@@ -2,7 +2,7 @@
 
 _pyname=angr
 pkgname=python-${_pyname}
-pkgver=9.2.197
+pkgver=10.0.6
 pkgrel=1
 pkgdesc='A powerful and user-friendly binary analysis platform'
 url='https://github.com/angr/angr'
@@ -12,33 +12,39 @@ depends=(
   'python'
   'python-cxxheaderparser'
   'python-gitpython'
+  'python-angr-data'
   'python-archinfo'
   'python-cachetools'
   'python-capstone'
   'python-cffi'
-  'python-claripy'
-  'python-cle>=9.2.197'
+  'python-cle'
   'python-lmdb'
   'python-msgspec'
   'python-mulpyplexer'
   'python-networkx'
   'python-protobuf'
   'python-psutil'
-  'python-pycparser'
+  'python-pycparser>=3.12'
+  'python-platformdirs'
   'python-pydemumble'
-  'python-pyformlang'
   'python-pypcode'
   'python-pyvex'
   'python-rich'
   'python-sortedcontainers'
-  'python-sympy'
   'python-typing_extensions'
-  'python-unicorn'
+  'python-z3-solver'
+)
+optdepends=(
+  'python-sqlalchemy: angrdb support'
+  'python-keystone: keystone support'
+  'python-opentelemetry-api: telemetry support'
+  'python-unicorn: unicorn support'
 )
 makedepends=(
   'gcc'
   'make'
   'python-build'
+  'python-grpcio-tools'
   'python-installer'
   'python-setuptools'
   'python-setuptools-rust'
@@ -46,16 +52,24 @@ makedepends=(
 )
 checkdepends=(
   'python-pytest'
+  # 'python-fastmcp'
 )
-source=("${url}/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha512sums=('a197ee6c39fa1672230f5c463902411848d92cae7e7caa964a0c4f7ca1888d10f26e94d40037e09684178998fd210be3891292c1d9f854150b5691289cf1826f')
-b2sums=('ccb9bc09726ac540fc99ace649250bb8dab10346fc61b98d596a4d7852e6cc5bfd21d77677b8f725a4522d3b9503292dbb4dbb304a47f47a2848c1f8631b22d9')
+source=("${url}/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz"
+        "angr-pycparser-3.12.patch::${url}/commit/9411b1b87d077d6ab954b0f7e433dc8f466a4857.patch")
+sha512sums=('6a7afaaf4eee72fb695c863cd6dbe361aef33960be64c31bb7345f48e5d511b54ee4043eb6fd49942e4e067b0d09ac6e53de6a41ab66f6ad5819305ddcae9c8d'
+            '0cdf1a9f465b0fd79838e0797b6363cb913df3cd75ba4e00224dde7732c0212b6e06c7fdfc929d1ea8fc82f7dbd43eebce4abda12a0d664cead3608d27d1f5cc')
+b2sums=('baccf1fd008027ee877dcf9823e636089f3dc7d010009e8459d9005e5862088fecb06741d62a15e38517f0fbc06ac3c7035619794f4d5f5ac5ab7f3af3b6574d'
+        '5319af0264342fa5e88f6d38a6eba840691f5b7386d211eeba812dcc1ce3e32c6614da7b6ee51f2b113b20b6e76b57db1e4cb85bdb394bea5a8c195f235a0987')
 
 prepare() {
+  # Fix python-pycparser compatibility
+  patch -d "${_pyname}-${pkgver}" -Np1 < "${srcdir}/angr-pycparser-3.12.patch"
   # we don't support version pinning
   sed -e 's/==/>=/g' -i "${_pyname}-${pkgver}/pyproject.toml"
   # we don't support post-release and developmental-release
   sed -e 's/\.\(post\|dev\)[0-9]*//g' -i "${_pyname}-${pkgver}/pyproject.toml"
+  # Fix libz3.so path
+  sed -e '/^import ctypes$/aimport ctypes.util' -e '/^def load() -> ctypes\.CDLL:$/,$s%return ctypes\.CDLL(\(.*\))%return ctypes.CDLL((\1) if (\1).exists() else ctypes.util.find_library("z3"))%' -i "${_pyname}-${pkgver}/angr/_z3.py"
 }
 
 build() {
@@ -72,7 +86,7 @@ check() {
   test-env/bin/python -m installer dist/*.whl
   test-env/bin/python -Ic 'import angr'
   # Full pytest might take a long time
-  # test-env/bin/python -Pm pytest -o addopts=''
+  # test-env/bin/python -Pm pytest tests
 }
 
 package() {
