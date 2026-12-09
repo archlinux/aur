@@ -1,6 +1,6 @@
 pkgbase = openwhispr-bin
 	pkgdesc = Voice-to-text dictation app with local Whisper/Parakeet and cloud models
-	pkgver = 1.12.2
+	pkgver = 1.12.5
 	pkgrel = 1
 	url = https://github.com/OpenWhispr/openwhispr
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = openwhispr-bin
 	conflicts = openwhispr-appimage
 	options = !strip
 	options = !debug
-	source = https://github.com/OpenWhispr/openwhispr/releases/download/v1.12.2/OpenWhispr-1.12.2-linux-x64.tar.gz
-	sha256sums = 22f20b472b2713200f00f4cba349e6af0f6cc94ab2461c7c943ff412f30f0e4d
+	source = https://github.com/OpenWhispr/openwhispr/releases/download/v1.12.5/OpenWhispr-1.12.5-linux-x64.tar.gz
+	sha256sums = 7713e9148f16d73756f6fdc57eb035ee849b2687079329caefa44545ef52eb86
 
 pkgname = openwhispr-bin
