@@ -1,6 +1,6 @@
 pkgbase = artcraft-launcher
 	pkgdesc = install and launch ArtCraft apps
-	pkgver = 0.20.7
+	pkgver = 0.20.9
 	pkgrel = 1
 	url = https://github.com/storytold/craft-launcher
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = artcraft-launcher
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
-	source = https://github.com/storytold/craft-launcher/archive/refs/tags/v0.20.7/craft-launcher-0.20.7.tar.gz
-	sha256sums = ddf57ea15716014513e95284c0c9e483195ce286a84ef00ea486ace80e365c29
+	source = https://github.com/storytold/craft-launcher/archive/refs/tags/v0.20.9/craft-launcher-0.20.9.tar.gz
+	sha256sums = ccf935a80a7a30064ad976d2f2c16b4d18445fe49dee040ff3b525f001d36b01
 
 pkgname = artcraft-launcher
 	depends = glibc
