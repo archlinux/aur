@@ -1,6 +1,6 @@
 pkgbase = nomnum
 	pkgdesc = A math arcade game for the terminal: eat the numbers that fit the rule, dodge the Snarks
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/aaronsb/nomnum
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = nomnum
 	depends = libgcc
 	options = !lto
 	options = !debug
-	source = git+https://github.com/aaronsb/nomnum.git#tag=v0.3.0?signed
+	source = git+https://github.com/aaronsb/nomnum.git#tag=v0.4.0?signed
 	validpgpkeys = 33F9B54FD2A4B6A4110749B3BA464FC9847A832A
 	sha256sums = SKIP
 
