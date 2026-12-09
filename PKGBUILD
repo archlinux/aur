@@ -1,7 +1,7 @@
 # Maintainer Chris Werner Rau <aur@cwrau.io>
 
 pkgname=nodejs-paperclipai
-pkgver=2026.1202.0 # renovate: datasource=npm depName=paperclipai
+pkgver=2026.1207.0 # renovate: datasource=npm depName=paperclipai
 pkgrel=1
 pkgdesc="Paperclip CLI — orchestrate AI agent teams to run a business"
 arch=("x86_64")
@@ -11,7 +11,7 @@ depends=("nodejs")
 makedepends=("npm" "python" "nodejs-addon-api")
 source=("https://registry.npmjs.org/${pkgname#nodejs-}/-/${pkgname#nodejs-}-${pkgver}.tgz")
 noextract=("${pkgname#nodejs-}-${pkgver}.tgz")
-sha512sums=('c0a46fc61a7e58c233ccb71412e4d915220a324a6b011a281fc05b217fd00b7c4e67a8442a53ca22e4c57bce4f72c7b15303f892a016525c05155a94f8359c5b')
+sha512sums=('6ed6748792f2baa97792cfcaa8b99af6bfb26470f71b8b8b1cf1360d0e3e994cee248ff3ee21777d5edff20b8a99cfe17f629e37ffe2e6fd4cfca986f5a0e0f9')
 
 package() {
   export NODE_PATH=/usr/lib/node_modules
