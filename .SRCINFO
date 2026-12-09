@@ -1,0 +1,37 @@
+pkgbase = axion-stream-bin
+	pkgdesc = Axion Stream, the Proton Stream build that also signs in to self-hosted Axion servers; not affiliated with Proton AG (binaries)
+	pkgver = 2.8.0
+	pkgrel = 1
+	url = https://github.com/narrrl/proton-stream
+	arch = x86_64
+	license = MIT
+	depends = mpv
+	depends = libsecret
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libsoup3
+	depends = cairo
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = dbus
+	depends = libglvnd
+	depends = libxkbcommon
+	depends = libx11
+	depends = wayland
+	depends = hicolor-icon-theme
+	depends = gcc-libs
+	depends = glibc
+	optdepends = gnome-keyring: credential storage over the Secret Service API
+	optdepends = kwallet: credential storage over the Secret Service API
+	provides = axion-stream=2.8.0
+	provides = pstr
+	conflicts = axion-stream
+	conflicts = proton-stream
+	conflicts = proton-stream-git
+	conflicts = proton-stream-bin
+	options = !strip
+	options = !debug
+	source = axion-stream-2.8.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/narrrl/proton-stream/releases/download/v2.8.0/axion-stream-2.8.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = 4524d269c005d2d466f2f2350800f4e6092585550b41a20d9f2b5dcff8556127
+
+pkgname = axion-stream-bin
