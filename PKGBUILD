@@ -1,21 +1,20 @@
 # Maintainer: Sato Ki <satoki at em dot advant dot click>
 # Co-Maintainer: C.Schmidpeter <>
 
-# Unsloth Desktop: the Tauri/WebKitGTK shell for Unsloth Studio, repackaged from
-# the upstream Ubuntu .deb. Distinct from the AUR `unsloth` package, which builds
-# the Python studio + web UI from source; the two share no files and may be
-# installed together.
-#
 # On first launch the app bootstraps a per-user Python environment under
 # ~/.unsloth/studio (PyTorch, llama.cpp, ...) by running the install.sh it ships
 # in /usr/lib/Unsloth. Nothing is written outside $HOME and no root is needed;
 # the script's apt/sudo paths are gated behind `command -v apt-get` and are dead
 # on Arch. It does hard-require a download transport, hence curl in depends.
+# Within $HOME it also symlinks ~/.local/bin/unsloth to the venv's CLI and
+# prepends ~/.local/bin to PATH in ~/.zshrc, ~/.profile, ~/.bashrc,
+# ~/.bash_profile and ~/.config/fish/conf.d/unsloth.fish (each marked
+# "# Added by Unsloth installer"); package removal does not undo these.
 
 pkgname=unsloth-desktop-bin
-pkgver=0.1.930.beta
+pkgver=0.1.931.beta
 pkgrel=1
-pkgdesc='Unsloth Desktop - train and run open models locally (prebuilt)'
+pkgdesc='Unsloth - train and run open models locally (prebuilt)'
 arch=('x86_64' 'aarch64')
 url='https://unsloth.ai/'
 license=('AGPL-3.0-only')
@@ -52,9 +51,9 @@ options=('!strip')
 
 _tag="v${pkgver/.beta/-beta}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb"::"https://github.com/unslothai/unsloth/releases/download/${_tag}/Unsloth-Desktop-Ubuntu.deb")
-sha256sums_x86_64=('5acbc9bb4e1fd32dced8bde99f2b269b2140c0b3ab2e0f6e49220d71ffd2acce')
+sha256sums_x86_64=('5797de64bf8627854d38e1fb0d74cac01a2debedf03a8dc06be556d6b96de3f6')
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb"::"https://github.com/unslothai/unsloth/releases/download/${_tag}/Unsloth-Desktop-Ubuntu-ARM64.deb")
-sha256sums_aarch64=('f22904dd789170f2c2a475ca8914c917694f12d3bd3223be9a44b1548ff5ceab')
+sha256sums_aarch64=('a806699b765783dbb3adbbf85bde41172fd43d250a07e7dcfff2adbfc8a7ee3d')
 
 package() {
 	bsdtar -xf data.tar.gz -C "$pkgdir"
@@ -67,13 +66,21 @@ package() {
 	# generic Wayland logo when that misses -- which is why Overview/alt-tab
 	# showed no icon while the Task Manager, which also matches on
 	# StartupWMClass, showed the right one. Renaming makes the lookup succeed.
-	# The unsloth:// scheme is handled by the app's own generated
-	# ~/.local/share/applications/unsloth-studio-handler.desktop, so nothing
-	# refers to the old basename.
+	# Nothing refers to the old basename: the entry keeps its own unsloth://
+	# MimeType, and on first launch the app also writes
+	# ~/.local/share/applications/unsloth-studio-handler.desktop for the same
+	# scheme, which takes precedence as the per-user entry. Both run
+	# /usr/bin/unsloth-studio.
 	mv "$_apps/Unsloth.desktop" "$_apps/unsloth-studio.desktop"
 
 	# Upstream ships an empty Categories= line, which desktop-file-validate
 	# rejects and some menu implementations choke on.
 	sed -i 's/^Categories=$/Categories=Development;Science;/' \
 		"$_apps/unsloth-studio.desktop"
+
+	# This polkit action lets the app pkexec itself as root with
+	# --install-debian-update, its in-app updater for the .deb (dpkg-query +
+	# apt-get). Updates on Arch go through pacman, so the action has no use here
+	# and only adds a root entry point outside the package manager.
+	rm -r "$pkgdir/usr/share/polkit-1"
 }
