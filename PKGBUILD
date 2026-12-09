@@ -21,7 +21,7 @@
 pkgname=sglang-rocm-gfx90a
 _commit=c79830bfaa50e62e794fc79c0b9e78a5bd675b15
 pkgver=0.5.12.r24486.gc79830b
-pkgrel=1
+pkgrel=2
 pkgdesc='Fast serving framework for LLMs and multimodal models (jdjingdian gfx90a/MI210 fork)'
 arch=('x86_64')
 url='https://github.com/jdjingdian/sglang'
@@ -64,7 +64,6 @@ depends=(
   'python-prometheus_client'
   'ninja'
   'python-blake3'
-  'python-compressed-tensors'
   'python-xgrammar'
   'python-llguidance'
   'python-mistral-common'
@@ -77,8 +76,10 @@ makedepends=(
   'python-wheel'
   'python-setuptools'
   'python-setuptools-scm'
+  'python-setuptools-rust'
 )
 optdepends=(
+  'python-compressed-tensors: compressed-tensor model quantization (W8A8/INT4)'
   'python-outlines: structured generation'
   'python-tilelang: DeepSeek V4 model support'
   'python-timm: vision model library'
