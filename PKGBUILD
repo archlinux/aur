@@ -1,7 +1,7 @@
 # Maintainer: Essem <smswessem@gmail.com>
 
 pkgname=vipsdisp
-pkgver=4.1.4
+pkgver=4.2.1
 pkgrel=1
 pkgdesc="Tiny libvips / gtk+4 image viewer"
 arch=('x86_64')
@@ -24,7 +24,7 @@ makedepends=(
   'glib2-devel'
 )
 source=("$pkgname-$pkgver.tar.xz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.xz")
-sha256sums=('c9d29b371782b550512e36abbe9191c105837ea34af5514958e55284a86a09f3')
+sha256sums=('885a12971eeb9f963cfcb3141c43b8f5e08836d8dcba2d97b7c5cce3b1b5ad70')
 
 build() {
   meson setup build $pkgname-$pkgver --prefix=/usr

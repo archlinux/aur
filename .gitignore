@@ -3,3 +3,4 @@
 *.tar.xz
 pkg/
 src/
+*.log
