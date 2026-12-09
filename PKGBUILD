@@ -7,7 +7,7 @@ _appalias=ch
 pkgname=${_appname}
 pkgdesc="💥 Blazing fast terminal file manager written in Rust, based on async I/O with true dual panel mode"
 
-pkgver=26.11.21
+pkgver=26.12.09
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,7 +28,7 @@ depends=('glibc' 'libgcc')
 options=('!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('efcfc0a60a989e3e0b95cb5c8f43b8606bb4cdff2c5aafac41f6617d0c0c0f9c')
+sha256sums=('e0ca08440a191ed2dededf061618520b60ff5a92bedd4b0c3cd9fca411c89e11')
 
 
 prepare() {
