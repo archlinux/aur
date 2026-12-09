@@ -1,6 +1,6 @@
 pkgbase = python-pyglm
 	pkgdesc = OpenGL Mathematics library for Python
-	pkgver = 2.8.4
+	pkgver = 2.8.5
 	pkgrel = 1
 	url = https://github.com/Zuzu-Typ/PyGLM
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = python-pyglm
 	makedepends = python-wheel
 	depends = glm
 	depends = python
-	source = python-pyglm::git+https://github.com/Zuzu-Typ/PyGLM.git#tag=2.8.4
-	sha256sums = 984aa98477e307bb5c715d214767e84b55548d8145cee6c8e12aafa32038abae
+	source = python-pyglm::git+https://github.com/Zuzu-Typ/PyGLM.git#tag=2.8.5
+	sha256sums = 34c557f7f910e5c4c3e61bd478ca9cc7b4ba8460067ffb1f8202f5439e921b57
 
 pkgname = python-pyglm
