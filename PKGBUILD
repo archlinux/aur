@@ -329,7 +329,7 @@ package() {
     local _dirs=(public common game/shared game/server game_shared dlls tier1 mathlib interfaces
       engine utils/lzma)
     for _dir in "${_dirs[@]}"; do
-      [[ -d "$_dir" ]] && cp -r --no-preserve=ownership --parents "$_dir" "$_dest/"
+      [[ -d "$_dir" ]] && cp -R --no-preserve=ownership --parents "$_dir" "$_dest/"
     done
     find lib linux_sdk \( -name '*.so' -o -name '*.a' \) -path '*linux*' 2>/dev/null |
       while read -r _lib; do install -Dm644 "$_lib" "$_dest/$_lib"; done
