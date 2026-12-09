@@ -1,6 +1,6 @@
 pkgbase = opencode-rune-git-bin
 	pkgdesc = OpenCode (Rune) desktop client (prebuilt dev binary)
-	pkgver = 0.0.0.dev.r4062.gfa17329
+	pkgver = 0.0.0.dev.r4066.g85e1c4b
 	pkgrel = 1
 	url = https://github.com/SashaMTR/opencode-rune-git
 	arch = x86_64
@@ -12,6 +12,6 @@ pkgbase = opencode-rune-git-bin
 	depends = opencode
 	provides = opencode-rune
 	conflicts = opencode-rune-git
-	source = opencode-rune-git-0.0.0.dev.r4063.g8e74176-1-x86_64.pkg.tar.zst::https://github.com/SashaMTR/opencode-rune-git/releases/download/bin-0.0.0.dev.r4062.gfa17329/opencode-rune-git-0.0.0.dev.r4063.g8e74176-1-x86_64.pkg.tar.zst
-	sha256sums = 3dae539998d1e9e516c0aae95793ba28cc1218d26eba3bcc6278e16fa4aa2259
+	source = opencode-rune-git-0.0.0.dev.r4068.g4403c57-1-x86_64.pkg.tar.zst::https://github.com/SashaMTR/opencode-rune-git/releases/download/bin-0.0.0.dev.r4066.g85e1c4b/opencode-rune-git-0.0.0.dev.r4068.g4403c57-1-x86_64.pkg.tar.zst
+	sha256sums = 73a60d210382fb25c4e2b1c80c11ecc70e630e795e8317a79b4f853f1ad24614
 pkgname = opencode-rune-git-bin
