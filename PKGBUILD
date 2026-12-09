@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=agent-workspace-linux-bin
-pkgver=0.6.6
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Isolated Linux desktop workspaces for AI agents over MCP"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/agent-s
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/agent-workspace-linux-x86_64-unknown-linux-gnu")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/agent-workspace-linux-aarch64-unknown-linux-gnu")
 sha256sums=('865367984df228c2bbf9df7e790b26c3b083376b705375db36a8a032daa03a25')
-sha256sums_x86_64=('95f720168993b3c0c8d4f9525e2e5cb833913fb30d3db9add8403e982c8ad629')
-sha256sums_aarch64=('259ae89fd95012442d009a73884931d13d879e2c21206156fb4e60136371cb95')
+sha256sums_x86_64=('a175e0139f09edae385137682360ff82c231f511446bbc1bae28c71bb6aeac34')
+sha256sums_aarch64=('c5b375a186c78d83a6123045633302c67bb7ccb96ece5bec1659c83f210a2d15')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/agent-workspace"
