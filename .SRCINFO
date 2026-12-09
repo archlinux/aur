@@ -1,6 +1,6 @@
 pkgbase = milkfrog-music-bin
 	pkgdesc = 第三方网易云音乐桌面客户端
-	pkgver = 0.3.4
+	pkgver = 0.3.5
 	pkgrel = 1
 	url = https://github.com/MilkFrogDevGroup/milkfrog-music
 	arch = x86_64
@@ -31,9 +31,9 @@ pkgbase = milkfrog-music-bin
 	conflicts = milkfrog-music
 	options = !strip
 	options = !debug
-	source_x86_64 = milkfrog-music-0.3.4-1-x86_64.pkg.tar.zst::https://github.com/MilkFrogDevGroup/milkfrog-music/releases/download/v0.3.4/milkfrog-music-0.3.4-1-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = 63cdfe4f90ba603cd05241627bd1da7e38ef8fee97d5d6ae3695e265550b38d6
-	source_aarch64 = milkfrog-music-0.3.4-1-aarch64.pkg.tar.zst::https://github.com/MilkFrogDevGroup/milkfrog-music/releases/download/v0.3.4/milkfrog-music-0.3.4-1-aarch64.pkg.tar.zst
-	sha256sums_aarch64 = 9e78bac311bf370cc673c1673d3530015b4978dd2bdfd685629e2366f1d7cec6
+	source_x86_64 = milkfrog-music-0.3.5-1-x86_64.pkg.tar.zst::https://github.com/MilkFrogDevGroup/milkfrog-music/releases/download/v0.3.5/milkfrog-music-0.3.5-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 5e4c364b4248bdddf5516044135deb16d9b900b4917d005dc0f27b58b81dbdf2
+	source_aarch64 = milkfrog-music-0.3.5-1-aarch64.pkg.tar.zst::https://github.com/MilkFrogDevGroup/milkfrog-music/releases/download/v0.3.5/milkfrog-music-0.3.5-1-aarch64.pkg.tar.zst
+	sha256sums_aarch64 = 5a8573ab65603c404c757731bdeb64a9eeee39e3a3c9031eb861459cd42b1b2f
 
 pkgname = milkfrog-music-bin
