@@ -1,7 +1,7 @@
 pkgbase = aur-security-dashboard
 	pkgdesc = A forensic-grade, local SIEM dashboard for Arch Linux to monitor system integrity, audit AUR packages, and hunt anomalies.
 	pkgver = 1.4.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/WgpArch/aur-security-dashboard
 	arch = any
 	license = GPL-3.0-only
