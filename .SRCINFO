@@ -1,6 +1,6 @@
 pkgbase = vencord
 	pkgdesc = The cutest Discord client mod
-	pkgver = 1.15.21
+	pkgver = 1.15.22
 	pkgrel = 1
 	url = https://vencord.dev
 	arch = any
@@ -8,8 +8,8 @@ pkgbase = vencord
 	makedepends = git
 	makedepends = nodejs
 	makedepends = pnpm
-	source = git+https://github.com/Vendicated/Vencord.git#tag=v1.15.21
-	sha256sums = 55ab0e562fc92326d1e58bae0b0565fb1512f88658f6a58569d97e4a6768960c
+	source = git+https://github.com/Vendicated/Vencord.git#tag=v1.15.22
+	sha256sums = 749b00734fa1e68cf7a793014dde155659311fa22fb7ab557cc5343d021e82ec
 
 pkgname = vencord
 	pkgdesc = The cutest Discord client mod (replaces Vesktop's built-in Vencord)
