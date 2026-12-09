@@ -10,7 +10,6 @@ pkgbase = zasm
 	depends = libgcc
 	depends = glibc
 	depends = zlib
-	provides = zasm
 	conflicts = zasm-git
 	source = git+https://github.com/Megatokio/zasm#tag=4.5.0
 	sha256sums = SKIP

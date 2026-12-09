@@ -13,8 +13,7 @@ url="https://k1.spdns.de/Develop/Projects/zasm/Distributions/"
 license=('BSD-2-Clause')
 depends=('libstdc++' 'libgcc' 'glibc' 'zlib')
 makedepends=('git')
-provides=('zasm')
-conflicts=('zasm-git')
+conflicts=("${pkgname}-git")
 
 source=("git+https://github.com/Megatokio/zasm#tag=$pkgver")
 sha256sums=('SKIP')
