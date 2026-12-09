@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=xgrep-sast
-pkgver=0.141.0
+pkgver=0.142.0
 pkgrel=1
 pkgdesc='Fast SAST, secrets, and SCA scanner with Semgrep-compatible rules'
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 
 source_x86_64=("${pkgname}-${pkgver}-amd64.tar.gz::https://releases.mondoo.com/xgrep/${pkgver}/xgrep_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-arm64.tar.gz::https://releases.mondoo.com/xgrep/${pkgver}/xgrep_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('84b18a0936cecb1d7267ecce7bf6cc64988ee96b5043e149d21223d56eaa2606')
-sha256sums_aarch64=('774b6f9c7018da8d83aae3c42ee8e919d2c3ea0ceb961fefac55beef1449dfca')
+sha256sums_x86_64=('8b05439ec75015cf774ea91bd5ff89f3154e103ac7bec9b232ec67862bee5311')
+sha256sums_aarch64=('0b3918efdf0b7bc7542be84e7cfadba1a3763a2f77f53c967c9a208465bdff9b')
 
 latestver() {
     curl -fsSL https://releases.mondoo.com/xgrep/ |
