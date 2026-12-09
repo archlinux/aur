@@ -37,7 +37,7 @@ package() {
   bundle="${bundle/aarch64/arm64}"
 
   install -d "$pkgdir/usr/lib/opencie"
-  cp -r "$bundle/." "$pkgdir/usr/lib/opencie/"
+  cp -R "$bundle/." "$pkgdir/usr/lib/opencie/"
   # Strip build-tree ($srcdir) references makepkg warns about:
   #  - Flutter bakes the build dir into plugin RUNPATHs; at runtime every
   #    bundled lib sits in the same dir, so reset those to $ORIGIN.
