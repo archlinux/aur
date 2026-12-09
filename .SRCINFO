@@ -1,6 +1,6 @@
 pkgbase = spotube
 	pkgdesc = Open source music client! Available for both desktop & mobile!
-	pkgver = 6.1.0
+	pkgver = 6.2.0
 	pkgrel = 1
 	url = https://spotube.org/
 	arch = x86_64
@@ -30,14 +30,10 @@ pkgbase = spotube
 	depends = libxext
 	depends = libx11
 	options = !lto
-	source = git+https://github.com/team-spotube/spotube.git#tag=v6.1.0
-	source = git+https://github.com/KRTirtho/ComposeNativeWebview.git#commit=b11ac748de1219f9432338c067a2c5dafef3072a
-	source = 0001-remove-compose-webview-non-linux.diff
+	source = git+https://github.com/team-spotube/spotube.git#tag=v6.2.0
 	source = 0002-remove-spotube-non-linux.diff
 	source = 0003-apply-build-flags.diff
-	sha256sums = b45e684e6a47e1340f99d7a7bff5a74f315ac76d75e8fd058785131dd12a70bd
-	sha256sums = b930c38a9bf078e6af72e06c282663f4f1513cd93f1c768828dac5d478d4abf1
-	sha256sums = 829f8f0e774654399c2d33741eee95bceaa7dae771860a27720d01293b858dec
+	sha256sums = 10dadf853c86ac0d0d12e81cec605f62299c1687b367438252a61fc99090c0c8
 	sha256sums = 5d22e66b0c70f4a5b709635e686755fcbe9afe7a2f9b9b588c8eaed78a16c458
 	sha256sums = be082df5c1d6ebabea5b0864b074913384f3e2ecee6013e7879bd83e0768f5de
 
