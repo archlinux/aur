@@ -4,16 +4,17 @@
 
 pkgname=kazakov_simple_components
 pkgver=4.83
-pkgrel=3
+pkgrel=4
 pkgdesc="A set of low-level Ada components by Dmitri Kazakov."
 arch=(x86_64)
 url=https://www.dmitry-kazakov.de/ada/components.htm
 license=('GPL-2.0-or-later WITH GNAT-exception')
 
-depends=(gnutls openssl unixodbc)
+depends=(gcc-ada gnutls openssl unixodbc)
 optdepends=('julia: for the Julia bindings'
             'python: for the Python bindings')
 makedepends=(gprbuild)
+options=(!lto)   # The installed objects would otherwise be slim LTO objects, which makepkg strips.
 
 source=(https://www.dmitry-kazakov.de/ada/components_${pkgver/./_}.tgz
         LICENSE)
@@ -27,35 +28,42 @@ build()
 {
    cd "$srcdir"
 
-   
-   gprbuild -P strings_edit.gpr
-   gprbuild -P tables.gpr
-   gprbuild -P xpm/xpm_parser.gpr
-   
-   gprbuild -P odbc/odbc.gpr
+   # Pass makepkg's flags to every project. Upstream's default 'Debug' mode sets no -O level, so they bring -O2.
+   # Nothing is linked, so LDFLAGS isn't needed.
+   #
+   local _ada_flags="${CFLAGS//-Wformat}"
+   _ada_flags="${_ada_flags//-Werror=format-security}"
 
-   gprbuild -P components.gpr
-   gprbuild -P components-sqlite.gpr
-   gprbuild -P components-python.gpr
-   gprbuild -P components-openssl.gpr
-   gprbuild -P components-odbc.gpr
-   gprbuild -P components-ntp.gpr
-   gprbuild -P components-julia.gpr
+   _gprbuild() { gprbuild "$@" -cargs:Ada $_ada_flags -cargs:C $CFLAGS -gargs; }
+
+   _gprbuild -P strings_edit.gpr
+   _gprbuild -P tables.gpr
+   _gprbuild -P xpm/xpm_parser.gpr
+   
+   _gprbuild -P odbc/odbc.gpr
+
+   _gprbuild -P components.gpr
+   _gprbuild -P components-sqlite.gpr
+   _gprbuild -P components-python.gpr
+   _gprbuild -P components-openssl.gpr
+   _gprbuild -P components-odbc.gpr
+   _gprbuild -P components-ntp.gpr
+   _gprbuild -P components-julia.gpr
    #   gprbuild -P components-json.gpr
-   gprbuild -P components-gnutls.gpr
+   _gprbuild -P components-gnutls.gpr
    
    #   gprbuild -P components-gnade.gpr
 
-   gprbuild -P components-connections_server.gpr
-   gprbuild -P components-connections_server-smtp.gpr
-   gprbuild -P components-connections_server-secure.gpr
-   gprbuild -P components-connections_server-openssl.gpr
-   gprbuild -P components-connections_server-mqtt.gpr
-   gprbuild -P components-connections_server-modbus.gpr
-   gprbuild -P components-connections_server-ldap.gpr
-   gprbuild -P components-connections_server-http_server.gpr
-   gprbuild -P components-connections_server-http_server-sqlite_browser.gpr
-   gprbuild -P components-connections_server-elv_max_cube.gpr
+   _gprbuild -P components-connections_server.gpr
+   _gprbuild -P components-connections_server-smtp.gpr
+   _gprbuild -P components-connections_server-secure.gpr
+   _gprbuild -P components-connections_server-openssl.gpr
+   _gprbuild -P components-connections_server-mqtt.gpr
+   _gprbuild -P components-connections_server-modbus.gpr
+   _gprbuild -P components-connections_server-ldap.gpr
+   _gprbuild -P components-connections_server-http_server.gpr
+   _gprbuild -P components-connections_server-http_server-sqlite_browser.gpr
+   _gprbuild -P components-connections_server-elv_max_cube.gpr
    
    #   gprbuild -P components-apq.gpr
 }
