@@ -4,7 +4,7 @@ _gitauthor=sassman
 _gitname=putzen-rs
 _appname=${_gitname%-rs}
 pkgname=${_appname}
-pkgver=3.3.3
+pkgver=3.3.4
 pkgrel=1
 pkgdesc="It helps keeping your disk clean of build and dependency artifacts safely."
 
@@ -20,7 +20,7 @@ depends=('glibc' 'libgcc')
 options=('!lto')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('7c402d8e3f33e38ea58986639e55fa1f2968c98365456d087c92599540eb11ee')
+sha256sums=('144a056594ba1fb6b22f45d8dd7f2adb03a1394d74df57a0e45168a7b49d2b72')
 
 prepare() {
 	cd "${_gitname}-${pkgver}" || exit
