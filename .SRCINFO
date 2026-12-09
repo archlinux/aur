@@ -1,0 +1,35 @@
+pkgbase = radiance-cdna2-git
+	pkgdesc = C++20/HIP inference server for AMD CDNA2 (gfx90a, MI200), OpenAI-compatible HTTP API
+	pkgver = 2.7.0.r1340.gffc6c53
+	pkgrel = 1
+	url = https://github.com/tocque/radiance-cdna2
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = git
+	makedepends = patchelf
+	makedepends = rocm-hip-sdk
+	depends = gcc-libs
+	depends = glibc
+	depends = ffmpeg
+	depends = rocm-hip-runtime
+	depends = openblas
+	optdepends = curl: hfget.sh model-download helper
+	optdepends = jq: hfget.sh
+	optdepends = python: rad-export tool
+	optdepends = python-huggingface-hub: rad-export HF checkpoint downloads
+	optdepends = python-safetensors: rad-export checkpoint conversion
+	optdepends = python-pytorch-rocm-gfx90a: rad-export finetuning on MI200
+	conflicts = radiance-inference
+	conflicts = radiance-inference-git
+	options = !lto
+	options = !debug
+	source = radiance-cdna2-git::git+https://github.com/tocque/radiance-cdna2.git#commit=ffc6c53ecaac7520807b5ca2483a076bd08732e1
+	source = inkling2-format-security.patch
+	source = qwenimageeditplus-format-security.patch
+	sha512sums = SKIP
+	sha512sums = dbd208b84a6b8c6dca48ea621b7001be1c26c28f5a19c6cb3c7d2407348300eebeaab756cc757be708ff97b364b0964b1bb65cf38f7f20866d53eb9c1d699cdd
+	sha512sums = ab886cacfa2413fa8ca9ee37dc0b7d43693025f37728e6039b96e72761795810c99a016834acd5366f34e1e0be3a8583637707eb6c0f2688f10141944b4014e5
+
+pkgname = radiance-cdna2-git

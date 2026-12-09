@@ -1,0 +1,11 @@
+--- a/radiance/arch/qwenimageeditplus/qwenimageeditplus.cpp
++++ b/radiance/arch/qwenimageeditplus/qwenimageeditplus.cpp
+@@ -280,7 +280,7 @@
+     Geom gq = g;
+     gq.max_tok = T;
+     auto decl_probe = [&](const char* suffix, std::initializer_list<int64_t> shp) {
+-        const char* full = nm.f(suffix);
++        const char* full = nm.f("%s", suffix);
+         return decl_b(b, full, RAD_BF16, shp,
+                       probe_buf_wants(full) ? RAD_BUF_PERSIST : RAD_BUF_TRANSIENT);
+     };

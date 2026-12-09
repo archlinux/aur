@@ -1,0 +1,11 @@
+--- a/radiance/arch/inkling2/inkling2.cpp
++++ b/radiance/arch/inkling2/inkling2.cpp
+@@ -682,7 +682,7 @@
+             cd.n_head_kv = 1;
+             cd.head_dim = widths[s];
+             cd.conv_width = kWidth;
+-            *gs[s] = rad_decl_kv_group(b, nm.f(names[s]), &cd);
++            *gs[s] = rad_decl_kv_group(b, nm.f("%s", names[s]), &cd);
+             if (!*gs[s]) return RAD_E_INVAL;
+         }
+         for (int a = 0; a < kApps; ++a) {
