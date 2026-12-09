@@ -13,7 +13,7 @@
 
 pkgname=strata-terminal-bin
 _relver=0.2.29
-pkgver=0.1.77
+pkgver=0.1.78
 pkgrel=1
 pkgdesc='Strata Terminal: run Qwen3.8-Flash-Next and DeepSeek V4.1-Flash locally with an OpenAI/Anthropic-compatible API (prebuilt)'
 arch=('x86_64')
@@ -29,7 +29,7 @@ source=(
 )
 noextract=("strata-terminal-${pkgver}-linux-x86_64.tar.gz")
 sha256sums=('949b9b0aada7476006469e58ee4ffb0e0f68c2d9137e90a356757b61a09d37f0'
-            '211d41214fe31399e2e84acf320ce56c974bf5eb5c000853a5e55165f6c9bc82')
+            '5b240a63b304ef15f5d02eb7997ff4a3a58aaa01675b412de74243d9f169eaa8')
 
 package() {
   install -dm755 "${pkgdir}/opt/strata-terminal"
