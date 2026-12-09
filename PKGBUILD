@@ -95,7 +95,7 @@ package_metamod-source() {
   # bin/linux64 for the 64-bit servers). In /usr/lib, as it's mostly libraries. Without a cd, which
   # namcap's parser, running the package functions in a restricted shell, can't do.
   install -d "$pkgdir/usr/lib/metamod"
-  cp -r --no-preserve=ownership "$srcdir/$pkgbase/build/package/addons" "$pkgdir/usr/lib/metamod/"
+  cp -R --no-preserve=ownership "$srcdir/$pkgbase/build/package/addons" "$pkgdir/usr/lib/metamod/"
 
   local _licenses="$pkgdir/usr/share/licenses/${FUNCNAME[0]#package_}"
   install -Dm644 "$srcdir/$pkgbase/LICENSE.txt" -t "$_licenses"
