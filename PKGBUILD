@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 
 pkgname=peerflix-server-git
-pkgver=317.b91ed60
+pkgver=247.f4d7aff
 pkgrel=1
 pkgdesc="Streaming torrent client for node.js with web ui"
 arch=('x86_64')
@@ -27,7 +27,7 @@ package() {
   cd peerflix-server
 
   mkdir -p "$pkgdir/opt/peerflix-server"
-  cp -r dist server node_modules LICENSE "$pkgdir/opt/peerflix-server/"
+  cp -R dist server node_modules LICENSE "$pkgdir/opt/peerflix-server/"
 
   # Clean up
   npm prune --production
