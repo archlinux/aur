@@ -1,7 +1,7 @@
 pkgbase = synergy4-dragon-beta-bin
 	pkgdesc = Synergy 4 Dragon Beta shares one keyboard and mouse across computers.
 	pkgver = 4.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://symless.com/synergy
 	install = synergy-dragon.install
 	arch = x86_64
