@@ -1,7 +1,7 @@
 # Maintainer: tarball <bootctl@gmail.com>
 
 pkgname=papersway
-pkgver=4.000
+pkgver=4.001
 pkgrel=1
 pkgdesc='PaperWM-like scrollable tiling window management for Sway/i3wm'
 arch=('any')
@@ -16,7 +16,7 @@ depends=(
 )
 
 source=("https://cpan.metacpan.org/authors/id/S/SP/SPWHITTON/App-papersway-$pkgver.tar.gz")
-sha256sums=('cddaba148612a66dac60d13fa002f6b7206626cf8aa627c6e2e3f71ecc8ffb6a')
+sha256sums=('9ec9d9e4ac06a8fd9ec5778c7cea7c29dcaf2b91ad2363be6771c632e320393f')
 
 build() {
   cd App-papersway-$pkgver
