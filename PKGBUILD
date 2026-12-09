@@ -5,11 +5,12 @@
 
 pkgname=nordvpn-bin
 pkgver=6.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc="NordVPN CLI tool for Linux"
 arch=('x86_64' 'i686' 'armv7h' 'aarch64' 'armeabi')
 url="https://nordvpn.com/download/linux/"
 license=('GPL3')
+depends=('libxslt')
 provides=('nordvpn')
 conflicts=('openvpn-nordvpn')
 install=nordvpn-bin.install

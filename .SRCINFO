@@ -1,7 +1,7 @@
 pkgbase = nordvpn-bin
 	pkgdesc = NordVPN CLI tool for Linux
 	pkgver = 6.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://nordvpn.com/download/linux/
 	install = nordvpn-bin.install
 	arch = x86_64
@@ -10,6 +10,7 @@ pkgbase = nordvpn-bin
 	arch = aarch64
 	arch = armeabi
 	license = GPL3
+	depends = libxslt
 	provides = nordvpn
 	conflicts = openvpn-nordvpn
 	options = !strip
