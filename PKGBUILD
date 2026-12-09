@@ -8,7 +8,9 @@ arch=('x86_64')
 url="https://github.com/Froststrap/Froststrap"
 license=('MPL-2.0' 'OFL-1.1')
 depends=('icu' 'dbus' 'fontconfig' 'hicolor-icon-theme')
-makedepends=('dotnet-sdk-10.0' 'git' 'rust' 'clang' 'zlib')
+# main targets net11.0; Arch extra does not ship an 11 SDK yet (CachyOS
+# provides it as dotnet-sdk-bin)
+makedepends=('dotnet-sdk-11.0' 'git' 'rust' 'clang' 'zlib')
 provides=('froststrap')
 conflicts=('froststrap')
 source=("git+${url}.git")
