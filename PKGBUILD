@@ -1,6 +1,6 @@
 # Maintainer:
 pkgname=pdfium-binaries-bin
-pkgver=7749
+pkgver=8193
 pkgrel=1
 pkgdesc='PDFium binaries built with scripts from pdfium-binaries'
 arch=('x86_64')
@@ -17,7 +17,7 @@ source=(
 )
 
 sha512sums=(
-	"554ea37e4c7819a7727777c9592b650659047c3c3272d787229fa1510993a1571ae1bd0daf3ee9945761e94b6d5659ac2822d92418d0f1433c755bcf592fb21f"
+	"7c097e505491b30ecb1ef0e9a53cfa1e4825381b7392b439d37e6e042c5b209169e7e6d2316aba03a2a294621a2b4de822f82e02c9a5d85b214d4b08216e9539"
 )
 
 prepare() {
