@@ -1,5 +1,5 @@
 pkgname=hyperledger-caliper-git
-pkgver=.
+pkgver=116.1ac646a
 pkgrel=1
 pkgdesc="A blockchain benchmark framework to measure performance of multiple blockchain solutions"
 arch=('x86_64')
@@ -17,7 +17,7 @@ package() {
   cd "$srcdir/${pkgname%%-git}"
   npm install
   mkdir -p "$pkgdir/usr/lib/node_modules/caliper/"
-  cp -r * "$pkgdir/usr/lib/node_modules/caliper/"
+  cp -R * "$pkgdir/usr/lib/node_modules/caliper/"
   install -Dm775 ../start.sh "$pkgdir/usr/bin/caliper"
 }
 
