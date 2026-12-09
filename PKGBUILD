@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=mise-musl-bin
-pkgver=2026.12.5
+pkgver=2026.12.6
 pkgrel=1
 pkgdesc="Portable musl build of mise: dev tools, env vars, task runner"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ conflicts=('mise' 'mise-bin' 'rtx')
 replaces=('rtx')
 source_x86_64=("https://github.com/jdx/mise/releases/download/v${pkgver}/mise-v${pkgver}-linux-x64-musl.tar.xz")
 source_aarch64=("https://github.com/jdx/mise/releases/download/v${pkgver}/mise-v${pkgver}-linux-arm64-musl.tar.xz")
-sha256sums_x86_64=('b2bd8eb4c719c861eded3611a2087f95ce24f2e2da37fa0e4f01342627231420')
-sha256sums_aarch64=('4f72607a5dc3221b6437d985349fac055ffdda0db67fb5117c74ff6871cb5d6c')
+sha256sums_x86_64=('684375bec062234d6bb6083cde98bd2da2e5e5d4c5c13e504bdb760f8ba3972f')
+sha256sums_aarch64=('4f93c588cc2522083d601fc8bdd23eb0c037059a7423ecb60185ca129e3ac0af')
 
 package() {
     install -Dm755 "${srcdir}/mise/bin/mise" "${pkgdir}/usr/bin/mise"
