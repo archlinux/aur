@@ -1,0 +1,28 @@
+pkgbase = tripod
+	pkgver = 0.0.2
+	pkgrel = 1
+	arch = x86_64
+	arch = aarch64
+	license = LicenseRef-proprietary
+	options = !strip
+	options = !debug
+	source = tripodd.service
+	source = sh.tripod.app.desktop
+	sha256sums = 023af59154959b8f3f87303c2d26b7137ac18ecc12ea919be9d35fb6fd3654fe
+	sha256sums = 707c4732751f6d19b75572d021a6ce9b7ec571ab530488c9851341f82c169cac
+	source_x86_64 = https://storage.googleapis.com/tripod-client/releases/0.0.2/tripod-0.0.2-linux-amd64.tar.gz
+	sha256sums_x86_64 = d48e1c73d426e967e37ab6ae932026ec6691f55fb24242b5ee47dc4fb21ce63f
+	source_aarch64 = https://storage.googleapis.com/tripod-client/releases/0.0.2/tripod-0.0.2-linux-arm64.tar.gz
+	sha256sums_aarch64 = 14c0cc623b36bc3a7590d79e1213f09abef1c698f7884f3ef47cfc407547311a
+
+pkgname = tripod
+	pkgdesc = Tripod tunnel client daemon and command line tool
+	install = tripod.install
+	depends = systemd
+
+pkgname = tripod-app
+	pkgdesc = Tripod tunnel client desktop app
+	depends = tripod=0.0.2
+	depends = gtk3
+	depends = libepoxy
+	depends = wayland

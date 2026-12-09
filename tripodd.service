@@ -1,0 +1,21 @@
+[Unit]
+Description=tripodd, the Tripod client daemon
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/tripodd
+User=tripod
+Group=tripod
+AmbientCapabilities=CAP_NET_ADMIN CAP_SYS_PTRACE CAP_DAC_READ_SEARCH
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_SYS_PTRACE CAP_DAC_READ_SEARCH
+NoNewPrivileges=yes
+RuntimeDirectory=tripod
+RuntimeDirectoryMode=0755
+StateDirectory=tripod
+StateDirectoryMode=0700
+Environment=LOGGER_LOGLEVEL=info
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
