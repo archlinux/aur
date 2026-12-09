@@ -29,7 +29,7 @@
 #######################################################################
 
 pkgname=powershell
-pkgver=7.6.10
+pkgver=7.6.11
 pkgrel=1
 pkgdesc="A cross-platform automation and configuration tool/framework"
 arch=(x86_64 aarch64)
@@ -149,7 +149,7 @@ source=("git+https://github.com/PowerShell/PowerShell.git#tag=v$pkgver"
   "update-pwsh-deps.ps1"
   "update-pwsh-deps"
   "powershell-deps.hook")
-sha512sums=('144a72752fceddcd89b741d745d9ace6bbdbef5275c63680c5a55d3bff9ee7f790ba4f49b478ca36b2ed15d23b992fab84f96cb04608a953aff6ef99478f5b3e'
+sha512sums=('eaa8ba83a24395748c7d68f003dc475e8367a60588af816985db16800cf0b3fcb0d0126759ffb243dbf7f3c6378fa30aa91f0ef8466993245a849f4de6c6e388'
   '673e931ea136511fa2c638035334a7ea1800aafb1d4100d94cf0adf1086888f765a3d92f9f294060c5f088eab4d4c12c2d70cc5dc5a4ec4f56b80f26d16cc644'
   '326b55c2eff49b21b427812c394afd000ef3e5b4da86dca087fb897e39e423be3b5c105e087f79da5dc39b0b268a9c0876f198ab67b845f31ee765caa4694aac'
   'c9efa8a5c497dad6dfb773c17f01e004f65e842bac4612c5842563efe0d07fff5d64a1729c8436e4bcdb5f4cac24202168855fded3c31e1cff764303718883c3'
@@ -168,7 +168,7 @@ sha512sums=('144a72752fceddcd89b741d745d9ace6bbdbef5275c63680c5a55d3bff9ee7f790b
   '01cc421451dda2428b3a62fa6476c87bb00b79277098dd3f02ee0095da7fe706565a5c4e449dd4b43e5b5651bb929a685e74a139c0f30fa122fbfa36d79e734c'
   '50912ff845d107ca0b3b3401b8253289bb8ee00f06191e657a37b2e49dd48fa56b1cf1f1d7d63cf54b123e1d88e2fc9b7f13341fd5d9c0609ccc579a86057fef'
   '3f82a01dd2077f29e067cfa449f88172a7a78b4318d1fd0ffbe7f23043134b654dc574500353e57b2c508b9c044b63660bb1fa3156704c072b098855126cf556'
-  '43471f378ab6201a42e8b312e0757bacf19575436386999790f739e1682cb1146644a543fc1aff5624ef35b280e29e0dbb9b8ef272578fd9813a75debbe3376e'
+  '669ca24ba025dbbba1c427bb017bfd5aca65c2c653855a73083df24f439896ae87cce5163cbcee23fdde1cec19ee565e70634e89830349300d7215b845ca7771'
   '9a08f25fceaf92c01dc178d4e54f41342de24be4710c0c57decc4cb80cf8a73cf73301d4eb23a7815d953a7e6ac16b92f1da3604833f373d6ef6904ab7b0e1ac'
   'd778770716591c573c8526a647eaafb4788338e2cc076b2c05d1e450cc8068f3cd101d4f415fd631b127344998038e7656ad454de14c6f442c19513250ff92f3'
   '7f0df1c1eadfc39f7075cf6de7b1d2b99959042b2a3ee1cc0158ead26128ae8086463c563178b22c325c965352d5d756d2b02abf1137ad91b116fd753aeed8b6'
@@ -181,7 +181,7 @@ sha512sums=('144a72752fceddcd89b741d745d9ace6bbdbef5275c63680c5a55d3bff9ee7f790b
   '501e304575a23c12d2e8466de14b51d1b4d25d72a64c633ea9170a6d64ef65df38fb542e1f42c6ffdaa5a55dbbfbca2327ff5c81b77cc6019fda717dbef68351'
   '1a6acc32f7cecbf0e32f540870cc1d19c5f6fa59a24334eab51c41245b6b039ae0b2f17ab644d9229291626a9887611e442815f916fd8fdd2193ab558762307b'
   '1afffe7e4797188f0ac2378f6032db5d0ffdeca12d5804250b62e0a946a65e7dab7a7d6c9674dedeebfb3e0501360b549e4d333841d0da6662c266b4589bdba0')
-b2sums=('68497c62186c5f6708fa58c34d9f21676c9477e228c88ec7f130410f3c9b76abdfeeb2db183a95b90a6756320a1fc7f5ae2a887679e59a1a739ce39149aaf37a'
+b2sums=('1e662dd54df6f2937d8e4d704c1e1e9ef761374917d7868cef38d07e0bb77a46e057a69b643ea89b236b8bc7c3306d6971ca5f2f09382546b676012dc8c48d62'
   '225d5b6a94fed8a1bb9c6b57412e719bfe2c5cc2ce8730fcd3ecd3193df4a3d54e0d12052b08ace97e5099ca75c59d39510005baf70d2b99b9b08abd243c2731'
   'ce0b02fbdcb1b179f2b04cc230ac2c720563f33f09cb6787e706056638ea7c105cd4c35b4d8dc240cb08191107fe5d0053b9060705b9e4fb1da44e50763e0032'
   '79b0ef16583d5c36f30319c377f4f6f1bca8f05eadb2aac1df5544ca6db82c7bc978ad2c45e6aebf99813c059dd0e523b8093dbd47285cf0b4a85c0b6cf35f59'
@@ -200,7 +200,7 @@ b2sums=('68497c62186c5f6708fa58c34d9f21676c9477e228c88ec7f130410f3c9b76abdfeeb2d
   '8f3bf0c3fb85e458d24a4ae11b24cc8c881c4c579d4fead5248557ca1a65a91e40d291d2d457cf8a2187540ccbaf1e8495e616256da1d829245067cfb62ef6c5'
   'b44a43b3cb575264177a75e720b5ace94c1a79c2b1b9793885ff06e0b27dfae11f1d5397712eb58a14fe9cadb69c593eca0cd9fddbd9ad1432842347211bea67'
   '48a060b49e1f1e4266896c5fbfe12b57348bb2efafc82ca7fe8b77f397cd6b5806d03029d41da0bba626f56499a58c8125dc4d121e4cfbe24126ff406a1dd404'
-  '267386ee4b025528587f7afb062492e85d93435d0ed5d816297e0dc862be8998fd52e2331e381f14119ae4186efde5d0bce9e1b06d7b0c39ab2a02b13e3e6aed'
+  '945bcf0d7f019d76161b1830f2040a5a2c37f310fa53e9d0da4f260e3561a526ea00b811c1a94be9e57b392dcaf6c032c74819df5b89734ae84daaf0e3bfb594'
   '07d61a4c195a13807f11655f479d71f8f3b668ed6cfd81f130caf879fa48f13dca4c98955826e6257fcc94acb2771250e622aa9523247a8012d8274a2a1de87b'
   'b1d5446a953a87aeaa6e58102c461b2c1bcd0b21da0333f44e08d1908f5f2568161043b3a14e25121fedf2a7da589f55ae9dbc3f24512488563ffa069947884f'
   '93382f5100b58b1cf763054c4a839546f4c7cc8a141cf11d34ddf3b01a7c7e6663630e5ad32df32f69ff84c1d50073ce6c43ef3e4a7a934bbe6b344156e5c54e'
@@ -575,7 +575,7 @@ prepare() {
   local _utility=src/Microsoft.PowerShell.Commands.Utility/Microsoft.PowerShell.Commands.Utility.csproj
   local _markdownrenderver
   _markdownrenderver=$(sed -n -E 's|.*<PackageReference Include="Microsoft.PowerShell.MarkdownRender" Version="([^"]+)".*|\1|p' "$_utility")
-  cp -r "$srcdir/MarkdownRender/src" "$_markdownrender"
+  cp -R "$srcdir/MarkdownRender/src" "$_markdownrender"
   sed -i -e 's|<DelaySign>true</DelaySign>|<PublicSign>true</PublicSign>|' \
     -e 's|<TargetFramework>|<Version>'"$_markdownrenderver"'</Version>\n    &|' \
     "$_markdownrender/Microsoft.PowerShell.MarkdownRender.csproj"
@@ -881,8 +881,15 @@ check() {
       test/tools/"$_project"
   done
 
-  # Microsoft.CSharp is part of .NET, and the warning about the needless reference (NU1510) is an error
-  sed -i '/Microsoft.CSharp/d' test/tools/NamedPipeConnection/src/code/Microsoft.PowerShell.NamedPipeConnection.csproj
+  # Microsoft.CSharp is part of .NET, and the warning about the needless reference (NU1510) is an error.
+  # Microsoft.PowerShell.CoreCLR.Eventing from the sources being tested rather than a published release
+  # from nuget.org, whose dependencies can be newer than the .NET we build with (7.6.10's need
+  # System.Diagnostics.EventLog 10.0.15)
+  local _namedpipe=test/tools/NamedPipeConnection/src/code/Microsoft.PowerShell.NamedPipeConnection.csproj
+  sed -i -E -e '/Microsoft.CSharp/d' \
+    -e 's|<PackageReference Include="Microsoft.PowerShell.CoreCLR.Eventing" Version="[^"]+" />|<ProjectReference Include="../../../../../src/Microsoft.PowerShell.CoreCLR.Eventing/Microsoft.PowerShell.CoreCLR.Eventing.csproj" />|' \
+    "$_namedpipe"
+  grep -q '<ProjectReference Include="[./]*src/Microsoft.PowerShell.CoreCLR.Eventing/' "$_namedpipe" || exit
   dotnet publish \
     --configuration Release \
     --no-self-contained \
@@ -905,7 +912,7 @@ check() {
   export PATH="$_test_pshome:$PWD/bin${PATH:+:${PATH}}"
 
   # The modules the tests use from the PowerShell Gallery (PSGalleryTestModules.csproj), from source
-  cp -r "$srcdir/SelfSignedCertificate/SelfSignedCertificate" test/tools/Modules/
+  cp -R "$srcdir/SelfSignedCertificate/SelfSignedCertificate" test/tools/Modules/
 
   # Pester from source as well, which build.psm1 saves from the PowerShell Gallery, rather than
   # powershell-pester-4, which needs powershell to build. The Gherkin parser comes from
@@ -916,7 +923,7 @@ check() {
   local _gherkin=/usr/share/nuget/packages/Gherkin.5.1.0.nupkg
   rm -rf "$srcdir/test-modules"
   mkdir -p "${_pester%/*}"
-  cp -r "$srcdir/Pester-$_pesterver" "$_pester"
+  cp -R "$srcdir/Pester-$_pesterver" "$_pester"
   rm -r "$_pester/lib/Gherkin/legacy" "$_pester/vendor"
   if [[ -f "$_gherkin" ]]; then
     rm -r "$_pester/lib/Gherkin/core"
