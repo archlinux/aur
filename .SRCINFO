@@ -1,19 +1,19 @@
 pkgbase = tinct-bin
 	pkgdesc = Generate colour palettes from images and apply system-wide theming
-	pkgver = 0.6.1
+	pkgver = 0.6.2
 	pkgrel = 1
 	url = https://github.com/jmylchreest/tinct
 	license = MIT
 	conflicts = tinct
 	provides = tinct
 	arch = aarch64
-	source_aarch64 = tinct-bin_0.6.1_aarch64.tar.gz::https://github.com/jmylchreest/tinct/releases/download/v0.6.1/tinct_0.6.1_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 83a5910611f2219b35b6e6f0d66c1f10badabb5b32d15d6c0b3363d6ecbfbe1e
+	source_aarch64 = tinct-bin_0.6.2_aarch64.tar.gz::https://github.com/jmylchreest/tinct/releases/download/v0.6.2/tinct_0.6.2_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 0cb1ab7ceb3b8b6a5694c202fc02aae3e3cfc6a19f38ca51ab4900fba6f9655a
 	arch = armv7h
-	source_armv7h = tinct-bin_0.6.1_armv7h.tar.gz::https://github.com/jmylchreest/tinct/releases/download/v0.6.1/tinct_0.6.1_Linux_armv7.tar.gz
-	sha256sums_armv7h = 968fafb6166611f8453b44461d9be33f5246c6692cd4b5738d30289cd2ea1908
+	source_armv7h = tinct-bin_0.6.2_armv7h.tar.gz::https://github.com/jmylchreest/tinct/releases/download/v0.6.2/tinct_0.6.2_Linux_armv7.tar.gz
+	sha256sums_armv7h = 0fab4ed47f1a172a51223d8ace25d9ea4882551b4d7382d2153aca1edcf5e211
 	arch = x86_64
-	source_x86_64 = tinct-bin_0.6.1_x86_64.tar.gz::https://github.com/jmylchreest/tinct/releases/download/v0.6.1/tinct_0.6.1_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = e31de27ff8150ddb2336e77d4d1e8938a861102afec97c3de00c2b5488ea9450
+	source_x86_64 = tinct-bin_0.6.2_x86_64.tar.gz::https://github.com/jmylchreest/tinct/releases/download/v0.6.2/tinct_0.6.2_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 6746ab580dfd5d080586131ed6e4d1ae4e1572f422088078e9b1abfe20b1c274
 	
 pkgname = tinct-bin
