@@ -1,6 +1,6 @@
 pkgbase = r-bambu
 	pkgdesc = Reference-guided isoform reconstruction and quantification for long read RNA-Seq data
-	pkgver = 3.16.0
+	pkgver = 3.16.1
 	pkgrel = 1
 	url = https://bioconductor.org/packages/bambu
 	arch = x86_64
@@ -44,7 +44,7 @@ pkgbase = r-bambu
 	optdepends = r-testthat
 	optdepends = r-txdb.hsapiens.ucsc.hg38.knowngene
 	optdepends = r-utils
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/bambu_3.16.0.tar.gz
-	sha256sums = 22a8461884f67d40c0e45140d87ead9a278a6cf2b68ee7860c918274653a7540
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/bambu_3.16.1.tar.gz
+	sha256sums = 7feea98319eb49dd2698beb368bd8bb41ce2f04c4851bee2366f35437ee458ff
 
 pkgname = r-bambu
