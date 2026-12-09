@@ -1,6 +1,6 @@
 pkgbase = miniter-bin
 	pkgdesc = Basic video editor (for simple tasks)
-	pkgver = 0.10.6
+	pkgver = 0.10.7
 	pkgrel = 1
 	url = https://github.com/mlm-games/miniter
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = miniter-bin
 	provides = miniter
 	conflicts = miniter
 	options = !strip
-	source_x86_64 = miniter-0.10.6-x86_64.AppImage::https://github.com/mlm-games/miniter/releases/download/0.10.6/miniter-0.10.6-x86_64.AppImage
-	sha256sums_x86_64 = 5ecc3ab4088dd274d243d9cae6e96d37360814c861cb6872c90b2b4cc4d56a4f
-	source_aarch64 = miniter-0.10.6-aarch64.AppImage::https://github.com/mlm-games/miniter/releases/download/0.10.6/miniter-0.10.6-aarch64.AppImage
-	sha256sums_aarch64 = 276c8e99bd6ea688918bb2c5c952ac9140e83a6248795766b8955fb5a5c7b238
+	source_x86_64 = miniter-0.10.7-x86_64.AppImage::https://github.com/mlm-games/miniter/releases/download/0.10.7/miniter-0.10.7-x86_64.AppImage
+	sha256sums_x86_64 = 319c712aa0105b403f2c43c1a485aff570d421f7035f8c438d8cd720e3b76750
+	source_aarch64 = miniter-0.10.7-aarch64.AppImage::https://github.com/mlm-games/miniter/releases/download/0.10.7/miniter-0.10.7-aarch64.AppImage
+	sha256sums_aarch64 = 15e831d07c6ba5f9ee9af3b06ed58fdd1e1b4fd7daf526d57d509e708ed15782
 
 pkgname = miniter-bin
