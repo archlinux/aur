@@ -1,7 +1,7 @@
 # Maintainer: Adityarup Laha <me@adityaruplaha.me>
 pkgname=plink1.9
-_pkgver=1.9.1
-pkgver=1.9.1
+_pkgver=1.9.2
+pkgver=1.9.2
 pkgrel=1
 pkgdesc="whole-genome association analysis toolset, version 1.9"
 arch=(x86_64)
@@ -10,7 +10,7 @@ url="https://www.cog-genomics.org/plink/1.9/"
 source=("plink-ng-${_pkgver}.tar.gz::https://github.com/chrchang/plink-ng/archive/refs/tags/v${_pkgver}.tar.gz"
         'bin-name.patch')
 depends=('glibc' 'libgcc' 'libstdc++' 'zlib>=1.2.4' 'blas' 'cblas' 'lapack')
-sha256sums=('c1da6fc12829108743affc94866391d96021d3c55ed52735e110b89654af85b3'
+sha256sums=('5db678dc0ccb1f2e23e099a29b8420706a7d39f71cc9a2f9d3609fb6f410a943'
             '24f570e751f51b6ab05c29f92cad4a57b0a54b7bb4a81dd067cf1cdc1c887327')
 
 prepare() {
