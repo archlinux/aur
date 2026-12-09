@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-nb-no
 	pkgdesc = Norwegian (Bokmål) language pack for Firefox Nightly
-	pkgver = 164.0a1.20261207.214853
+	pkgver = 164.0a1.20261208.215351
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-nb-no
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-nb-NO-164.0a1.20261207.214853.xpi
-	source = firefox-nightly-i18n-nb-NO-164.0a1.20261207.214853.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.nb-NO.langpack.xpi
-	sha256sums = a804c7f2d23efcfd33f4afb9108310e9beecd9d5ab61fc083c8c7b5802e0a5b2
+	noextract = firefox-nightly-i18n-nb-NO-164.0a1.20261208.215351.xpi
+	source = firefox-nightly-i18n-nb-NO-164.0a1.20261208.215351.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.nb-NO.langpack.xpi
+	sha256sums = 5722eabe368bf038bc2a83674dbd4055a35cf31923b0589fba716ee65e7ec84f
 
 pkgname = firefox-nightly-i18n-nb-no
