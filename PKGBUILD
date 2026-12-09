@@ -37,7 +37,7 @@ package() {
     cp -P "${pkgname}/Libraries/${_lib}"/*.so* "${_dest}/"
   done
 
-  cp -r "${pkgname}/Assets" "${_dest}/Assets"
+  cp -R "${pkgname}/Assets" "${_dest}/Assets"
   install -Dm644 "${pkgname}/GK3.ini" "${_dest}/GK3.ini"
 
   install -Dm755 "${srcdir}/${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
