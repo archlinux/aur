@@ -3,7 +3,7 @@
 # Contributor: Xavier Devlamynck <magicrhesus at ouranos dot be>
 
 pkgname=sipgrep
-pkgver=3.0.2
+pkgver=3.0.3
 pkgrel=1
 pkgdesc='Capture, display and troubleshoot SIP signaling over IP networks'
 arch=('x86_64')
@@ -11,7 +11,7 @@ url="https://github.com/sipcapture/${pkgname}"
 license=('GPL-3.0-or-later')
 makedepends=("go")
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz")
-sha256sums=('6875f24a3c0bff59289c5036e016a581b88f95542d1eb28c4d17f62ef55f1792')
+sha256sums=('a366a940f3788161213c725b3bc0d1b72c77e17253553c18d048ca9877cb4398')
 
 prepare() {
   cd "${pkgname}-${pkgver}"

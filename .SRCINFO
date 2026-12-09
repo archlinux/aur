@@ -1,12 +1,12 @@
 pkgbase = sipgrep
 	pkgdesc = Capture, display and troubleshoot SIP signaling over IP networks
-	pkgver = 3.0.2
+	pkgver = 3.0.3
 	pkgrel = 1
 	url = https://github.com/sipcapture/sipgrep
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = go
-	source = sipgrep-3.0.2.tar.gz::https://github.com/sipcapture/sipgrep/archive/3.0.2.tar.gz
-	sha256sums = 6875f24a3c0bff59289c5036e016a581b88f95542d1eb28c4d17f62ef55f1792
+	source = sipgrep-3.0.3.tar.gz::https://github.com/sipcapture/sipgrep/archive/3.0.3.tar.gz
+	sha256sums = a366a940f3788161213c725b3bc0d1b72c77e17253553c18d048ca9877cb4398
 
 pkgname = sipgrep
