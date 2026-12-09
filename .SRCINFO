@@ -1,6 +1,6 @@
 pkgbase = ofdrw
 	pkgdesc = Open Fixed layout Document Reader And Writer Libary(OFD-RW) provider developers to generate ofd document and edit it.
-	pkgver = 2.5.3
+	pkgver = 2.5.4
 	pkgrel = 1
 	url = https://github.com/ofdrw/ofdrw
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = ofdrw
 	depends = java-runtime
 	provides = ofdrw
 	conflicts = ofdrw
-	source = ofdrw::git+https://github.com/ofdrw/ofdrw.git#tag=2.5.3
-	sha256sums = b4f7b3461ce0fd4713c87ad79168e5a79f9f2ca0c8c75424a6fd7ccee9bbb762
+	source = ofdrw::git+https://github.com/ofdrw/ofdrw.git#tag=2.5.4
+	sha256sums = 826da2337fc1c91d73dc9906f6f046426e161b26d4c968719aee661b4a063fc0
 
 pkgname = ofdrw
