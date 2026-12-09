@@ -6,7 +6,7 @@ pkgrel=1
 pkgdesc='Fender Studio Pro 8 digital audio workstation (formerly PreSonus Studio One)'
 arch=('x86_64')
 url='https://www.fender.com/redirects/studiopro_product_page'
-license=('LicenseRef-proprietary')
+license=('LicenseRef-proprietary' 'BSD-3-Clause')
 depends=(
   'alsa-lib'
   'avahi'
@@ -41,12 +41,14 @@ source_x86_64=(
   "ffmpeg8-8.1.2-10-${CARCH}.pkg.tar.zst::https://archive.archlinux.org/packages/f/ffmpeg/ffmpeg-2%3A8.1.2-10-${CARCH}.pkg.tar.zst"
   "x265-4.2-2-${CARCH}.pkg.tar.zst::https://archive.archlinux.org/packages/x/x265/x265-4.2-2-${CARCH}.pkg.tar.zst"
   "libbluray-1.4.1-1-${CARCH}.pkg.tar.zst::https://archive.archlinux.org/packages/l/libbluray/libbluray-1.4.1-1-${CARCH}.pkg.tar.zst"
+  "libjxl-0.12.0-1-${CARCH}.pkg.tar.zst::https://archive.archlinux.org/packages/l/libjxl/libjxl-0.12.0-1-${CARCH}.pkg.tar.zst"
 )
 noextract=(
   "studiopro8-${pkgver}.deb"
   "ffmpeg8-8.1.2-10-${CARCH}.pkg.tar.zst"
   "x265-4.2-2-${CARCH}.pkg.tar.zst"
   "libbluray-1.4.1-1-${CARCH}.pkg.tar.zst"
+  "libjxl-0.12.0-1-${CARCH}.pkg.tar.zst"
 )
 sha256sums=('1840eafebe28cb020c14ccf7d6947ba75559a72d9da5abe793ffc0e5539032c2')
 sha256sums_x86_64=(
@@ -54,6 +56,7 @@ sha256sums_x86_64=(
   'a62451d12a395b95f4c15fb17b911367a97767a84ec2d86a596e0e603cf19fb7'
   'b45049a2d75051af6d2abd4b643d246a03d3f0e4ae466bfe800ec38cfe558b8f'
   'cc41033e93382c2529d23f8cdbe776385a6f3f409769198e7589d2058fca8853'
+  'a4e0f65e8ba3a2da1cc348aad4f7f8aee1b504b824a64838fb3d9b2f75cc9449'
 )
 
 prepare() {
@@ -79,6 +82,15 @@ prepare() {
     -C "$srcdir/compat-libs" \
     'usr/lib/libbluray.so.3' \
     'usr/lib/libbluray.so.3.1.0'
+
+  # FFmpeg 8 still needs the JPEG XL 0.12 ABI on hosts with libjxl 0.13.
+  bsdtar -xf "$srcdir/libjxl-0.12.0-1-${CARCH}.pkg.tar.zst" \
+    -C "$srcdir/compat-libs" \
+    'usr/lib/libjxl.so.0.12*' \
+    'usr/lib/libjxl_cms.so.0.12*' \
+    'usr/lib/libjxl_threads.so.0.12*' \
+    'usr/share/licenses/libjxl/LICENSE' \
+    'usr/share/licenses/libjxl/PATENTS'
 }
 
 package() {
@@ -97,4 +109,6 @@ package() {
 
   install -Dm644 "$pkgdir/opt/Fender/Studio Pro 8/license/EULA.txt" \
     "$pkgdir/usr/share/licenses/$pkgname/EULA.txt"
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/libjxl" \
+    "$srcdir/compat-libs/usr/share/licenses/libjxl/"{LICENSE,PATENTS}
 }
