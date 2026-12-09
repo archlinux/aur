@@ -1,4 +1,4 @@
-# Maintainer: Ismaïl Bahloul <i.bahloul01@gmail.com>
+# Maintainer: Ismaïl Bahloul <ismail@ismailbahloul.com>
 
 # TuxMix — Open-source TotalMix replacement for RME audio interfaces on Linux
 #
@@ -9,7 +9,7 @@
 # When a new version is released, update pkgver and run updpkgsums.
 
 pkgname=tuxmix-bin
-pkgver=0.3.15
+pkgver=0.3.16
 pkgrel=1
 pkgdesc="Open-source TotalMix replacement for RME audio interfaces on Linux (prebuilt)"
 arch=('x86_64')
@@ -26,7 +26,7 @@ provides=("tuxmix=${pkgver}")
 conflicts=('tuxmix')
 options=('!strip' '!debug')
 source=("${url}/releases/download/v${pkgver}/tuxmix-${pkgver}-x86_64.tar.gz")
-sha256sums=('9467478c1050ae1f452bdcd1c857d758ebd0399938903dc6375e87c954a2ebda')
+sha256sums=('99c819cb9776f7aa4165c95c22c95adc076630ae827ca81f7b5f5ea963460508')
 
 package() {
     # The tarball is the installed tree (tools/release/package.sh).
