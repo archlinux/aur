@@ -1,6 +1,6 @@
 # Maintainer: Dimitrije Randjelovic <m1z23r@gmail.com>
 pkgname=nikode
-pkgver=4.7.3
+pkgver=4.7.4
 pkgrel=1
 pkgdesc="A modern API client for developers"
 arch=('x86_64')
