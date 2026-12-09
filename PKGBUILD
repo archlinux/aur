@@ -1,6 +1,6 @@
 # Maintainer: Ural <uralkemal@gmail.com>
 pkgname=trello-tui
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc='Keyboard-driven Trello client for the terminal with vim-style bindings'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('780a0deadb3d8ed2c3a64fbfa2e982ca82af4c015f18f1b51cc49cc98a35023d')
+sha256sums=('8204c03260ec3ea97f3eeeb850434bc60475dc13a52d5e9ce8059ddc3037ca4e')
 
 prepare() {
   cd "$pkgname-$pkgver"
