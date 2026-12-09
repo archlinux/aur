@@ -1,7 +1,7 @@
 # Maintainer: Takahashi Rinta <1586182829@qq.com>
 
 pkgname=kanesumi-runtime
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc='Kanesumi runtime resources: UI translations and version stamp (data only)'
 arch=('any')
@@ -15,7 +15,7 @@ optdepends=(
   'xdg-desktop-portal-gtk: generic backend when the desktop does not ship one (portal backend)'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/ProjectArcturius/Kanesumi/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('7cf48ec55d98be3a0a734ee7593b196bb69232b3d25ce1e501c5e126c499b6a2')
+sha256sums=('32b96be732e28dea1b53cc186155d50d6b2ad0192aeb3497c49401c86c2ef515')
 
 prepare() {
   cd "Kanesumi-$pkgver"
