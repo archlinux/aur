@@ -1,6 +1,6 @@
 pkgbase = dev-proxy
 	pkgdesc = Simulate API failures, throttling, and chaos, all from your command line
-	pkgver = 4.0.0
+	pkgver = 4.1.0
 	pkgrel = 1
 	url = https://github.com/dotnet/dev-proxy
 	arch = x86_64
@@ -11,7 +11,9 @@ pkgbase = dev-proxy
 	depends = gcc-libs
 	depends = glibc
 	conflicts = dev-proxy-bin
-	source = dev-proxy-4.0.0.tar.gz::https://github.com/dotnet/dev-proxy/archive/refs/tags/v4.0.0.tar.gz
-	sha256sums = 8c4c7d6cef863593026d3c41a3bf6a1234c427143e7b7d8ab3e0e6ae5b67502e
+	source = dev-proxy-4.1.0.tar.gz::https://github.com/dotnet/dev-proxy/archive/refs/tags/v4.1.0.tar.gz
+	source = net10-compat.cs
+	sha256sums = 3ce7408d71f9de2cb0c25541477c8cfd9829b207cd37c64beb14ff8ae20a3fac
+	sha256sums = 6595ac792f8a0d7332d9c3e92f7142ec8dc3c4012ae98d0f9f4674cedcba8d81
 
 pkgname = dev-proxy
