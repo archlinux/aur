@@ -1,7 +1,7 @@
 # Maintainer: Rodney van den Velden <rodney@dfagaming.nl>
 
 pkgname=listen-moe-desktop
-pkgver=1.0.0
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Official LISTEN.moe Desktop Client"
 arch=('x86_64')
@@ -10,7 +10,7 @@ makedepends=('git' 'cargo')
 provides=(listen-moe)
 source=("git+$url#tag=${pkgver}"
         "listen-moe.desktop")
-sha256sums=('0fb108b1b6b3e20671422018e66b7bf5e22d597837737eda18db631d43a853f9'
+sha256sums=('1c72ab08b37b3aa6115a90304c58efe05be225da921d7c45eb3d1e88a9201cc3'
             '67c99dff3d2b47ff508f11c7b9bae3c3b3bfc299887850f942e9328dbbc342e7')
 options=(!lto)
 
