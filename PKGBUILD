@@ -3,7 +3,7 @@
 pkgname=python-connexion
 _name=${pkgname#python-}
 pkgver=3.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Connexion is a modern Python web framework that makes spec-first and api-first development easy"
 arch=(any)
 url="https://github.com/spec-first/$_name"
@@ -24,7 +24,7 @@ depends=(
 )
 makedepends=("python-build" "python-installer" "python-setuptools" "python-wheel")
 source=("${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('18ae3316e238fd2cdec6348ec9e1d176a057b74ba84550286bc3d23e2b6fc84c')
+sha256sums=('0d78e1dcafe3ea85fd17628c190b4241c250f0b469b864d15b890fd5a6b9596b')
 
 build() {
     cd "$_name-$pkgver"

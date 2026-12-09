@@ -1,7 +1,7 @@
 pkgbase = python-connexion
 	pkgdesc = Connexion is a modern Python web framework that makes spec-first and api-first development easy
 	pkgver = 3.4.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/spec-first/connexion
 	arch = any
 	license = Apache-2.0
@@ -22,6 +22,6 @@ pkgbase = python-connexion
 	depends = python-starlette
 	depends = python-werkzeug
 	source = https://github.com/spec-first/connexion/archive/refs/tags/3.4.0.tar.gz
-	sha256sums = 18ae3316e238fd2cdec6348ec9e1d176a057b74ba84550286bc3d23e2b6fc84c
+	sha256sums = 0d78e1dcafe3ea85fd17628c190b4241c250f0b469b864d15b890fd5a6b9596b
 
 pkgname = python-connexion
