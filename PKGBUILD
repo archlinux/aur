@@ -3,7 +3,7 @@
 pkgname=ada-web-server
 epoch=1
 pkgver=25.2.0
-pkgrel=7
+pkgrel=8
 pkgdesc='A complete embeddable web application framework for Ada.'
 
 arch=(x86_64)
@@ -52,6 +52,10 @@ prepare()
    # It still works with OpenSSL 3.
    #
    patch -Np1 -i $srcdir/openssl-4.patch
+
+   # Fix a typo for the '|CLOSE_ON_EXEC|' substitution, which showed as raw text in the user's guide.
+   #
+   sed -i 's/|CLOSE_ONE_EXEC|/|CLOSE_ON_EXEC|/' docs/source/using_aws.rst
 }
 
 
@@ -79,9 +83,12 @@ build()
 
    cd $srcdir/aws-$pkgver/docs
 
+   # The docs' output goes to log files, so show their ends if the build fails.
+   #
    make -j1 html latexpdf          \
         1> build_docs-warnings.log \
-        2> build_docs-errors.log
+        2> build_docs-errors.log   \
+     || { tail -n 40 build_docs-warnings.log build_docs-errors.log; false; }
 }
 
 

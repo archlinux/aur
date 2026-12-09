@@ -1,7 +1,7 @@
 pkgbase = ada-web-server
 	pkgdesc = A complete embeddable web application framework for Ada.
 	pkgver = 25.2.0
-	pkgrel = 7
+	pkgrel = 8
 	epoch = 1
 	url = https://github.com/AdaCore/aws
 	arch = x86_64
