@@ -2,7 +2,7 @@
 
 pkgname='pepecoin'
 pkgver='1.1.0'
-pkgrel=7
+pkgrel=8
 pkgdesc="The world's first fully decentralized and secure blockchain for Pepe."
 arch=('x86_64')
 url='https://github.com/pepecoinppc/pepecoin'
@@ -49,6 +49,9 @@ prepare() {
   cd "${pkgname}-${pkgver}"
 
   patch -p1 -i ../use-c++17.patch
+
+  # OpenSSL 3+ returns const X509_NAME* from X509_get_subject_name()
+  sed -i 's/X509_NAME \*certname = X509_get_subject_name(signing_cert);/const X509_NAME *certname = X509_get_subject_name(signing_cert);/' src/qt/paymentrequestplus.cpp
 
   # Regenerate protobuf headers to match system protobuf version
   protoc --cpp_out=src/qt --proto_path=src/qt src/qt/paymentrequest.proto
