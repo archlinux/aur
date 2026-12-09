@@ -1,7 +1,7 @@
 pkgbase = kwin-effect-snow
 	pkgdesc = Native KWin effect that renders falling snow on windows and panels
 	pkgver = 0.5.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/joepadmiraal/kwin-snow
 	arch = x86_64
 	license = GPL-2.0-or-later
