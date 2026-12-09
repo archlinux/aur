@@ -3,10 +3,10 @@
 # of git.kvt.nl/ict/rusty-teams. Next to kvt-rusty-teams-bin (prebuilt tarball from the release).
 # Bump _tag, _commit and pkgver together for a new release (see packaging/aur-source/README.md).
 pkgname=kvt-rusty-teams
-pkgver=0.6.1.kvt.14
+pkgver=0.7.0.kvt.1
 pkgrel=1
-_tag=v0.6.1-kvt.14
-_commit=5113b1a212efdea7f2399722ebc08a83b5dee5e8
+_tag=v0.7.0-kvt.1
+_commit=e2fed0f2c127e73f7ab1cbb1cef942e31d769483
 pkgdesc='Native Microsoft Teams client in Rust (KVT build, built from source)'
 arch=('x86_64')
 url='https://git.kvt.nl/ict/rusty-teams'
