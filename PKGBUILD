@@ -1,14 +1,15 @@
 # Maintainer: chadsr <git at ross dot ch>
 
 pkgname=sheprd
-pkgver=20261205.1 # renovate: datasource=github-releases depName=sheprd-labs/sheprd
+pkgver=20261209.1 # renovate: datasource=github-releases depName=sheprd-labs/sheprd
 pkgrel=1
 pkgdesc="Native GPUI client for an installed Herdr daemon (formerly herdr-gpui)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/sheprd-labs/sheprd"
 license=('Apache-2.0')
 depends=(
-	'libgcc'
+	'glibc'
+	'gcc-libs'
 	'libstdc++' # vendored C/C++ (Luau)
 	'sqlite'
 	'alsa-lib'
@@ -18,8 +19,13 @@ depends=(
 	'wayland'
 	'vulkan-icd-loader'
 	'hicolor-icon-theme'
+	'fontconfig'
+	'freetype2'
+	'gtk3'
+	'webkit2gtk-4.1'
+	'libsoup3'
 )
-makedepends=('cargo' 'fontconfig' 'freetype2') # -sys build scripts probe pkg-config
+makedepends=('cargo')
 checkdepends=('openssh')
 optdepends=(
 	'xdg-utils: open URLs in your browser'
@@ -27,15 +33,15 @@ optdepends=(
 	'openssh: remote workspaces and fleet/desktop pairing'
 	'wl-clipboard: clipboard on Wayland'
 	'xclip: clipboard on X11'
-	'vulkan-radeon: Vulkan driver for AMD GPUs'
-	'vulkan-intel: Vulkan driver for Intel GPUs'
+	'vulkan-radeon'
+	'vulkan-intel'
 )
 provides=('herdr-gpui')
 conflicts=('herdr-gpui' "$pkgname-bin")
 replaces=('herdr-gpui')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('cd78d65ed8489e98689fd8d93e70d6a903cbb212d879136242fed763514d6c7c67561950bbfe17f4f6c219b1ab32a029de4745f9c2372d262e9d943fa47ed0cd')
+b2sums=('50aa89e441adfa465654848f353b60c127f4677ff26d3061cdc2fa3632f60c0796f9dce7d8eaf90a0e998a06f4d284280a7e68de0fb291ceb56bdf1705440d46')
 
 prepare() {
 	cd "$pkgname-$pkgver"
