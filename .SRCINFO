@@ -1,13 +1,13 @@
 pkgbase = reverse-proxy-middleware
 	pkgdesc = A reverse proxy blocking bot requests.
-	pkgver = 0.0.149
+	pkgver = 0.0.150
 	pkgrel = 1
 	url = https://tsickert.com/reverse-proxy-middleware
 	arch = any
 	license = CC-BY-4.0
 	depends = docker
 	backup = srv/http/reverse-proxy-middleware/configuration.json
-	source = https://github.com/thaibault/reverse-proxy-middleware/archive/refs/tags/v0.0.149.tar.gz
-	sha256sums = 02ffedfa12b2f73fbadb4184df63dbdfe5f0be437f621aa83ee29d541ee0bc7e
+	source = https://github.com/thaibault/reverse-proxy-middleware/archive/refs/tags/v0.0.150.tar.gz
+	sha256sums = 61387c5562e6135bcc9af28f6462a5ae9e8ab7ec2244186f31ba8c3ffa11c6e2
 
 pkgname = reverse-proxy-middleware
