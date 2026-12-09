@@ -1,6 +1,6 @@
 # Maintainer: Lander
 pkgname=rmfakecloud
-pkgver=0.0.25
+pkgver=0.0.33
 pkgrel=1
 pkgdesc="host your own cloud for the remarkable"
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=(
 )
 makedepends=(
   'go'
-  'yarn'
+  'pnpm'
 )
 source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/ddvk/rmfakecloud/archive/v${pkgver}.tar.gz"
@@ -19,13 +19,23 @@ source=(
   "rmfakecloud.conf"
 )
 sha256sums=(
-  'c9b7b8e51c1d8bea835fd74232062a2da3db60589b34e6823c1507ff2d72e8c8'
+  'b118af8cdfe655be366e8ed96c96be06f2622f547e9d50885630e392f529b64e'
   '5f5ba109ab19df8f00bae6300f0f7028a7995f2b54d0505e703dd5f04d83468a'
   'f992a133142f9706e700531fc23ea7eb8ba7f2bfda97626bcccd121e06610a10'
 )
 backup=(
   'etc/rmfakecloud.conf'
 )
+
+prepare() {
+  cd "$srcdir/$pkgname-$pkgver/ui"
+  touch pnpm-workspace.yaml
+  grep -q '^allowBuilds:' pnpm-workspace.yaml || cat >> pnpm-workspace.yaml <<'EOF'
+allowBuilds:
+  '@swc/core': true
+  esbuild: true
+EOF
+}
 
 build() {
   export GOPATH="$srcdir"/gopath
