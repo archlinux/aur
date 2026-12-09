@@ -5,7 +5,7 @@ _pkgname=youtube-music-cli
 pkgname=${_pkgname}-bin
 pkgdesc="A powerful Terminal User Interface (TUI) music player for YouTube Music"
 
-pkgver=0.3.18
+pkgver=0.3.19
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -25,9 +25,9 @@ source=("SUGGESTIONS-${pkgver}.md::${_urlraw}/SUGGESTIONS.md"
 		"LICENSE-${pkgver}::${_urlraw}/LICENSE")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}::${url}/releases/download/${_pkgvername}/${_pkgname}")
 sha256sums=('9c277ce6494a5148cf04b0d11bc4ee4dba94a1017a1f94525ad5a522d8177ee5'
-            'e492d7459293147992eef3080313c992b06030e7555af482c2c5037f38162e49'
+            '94488feeb76115aebe6b453253c9842c3f656f03ac60b3a1e3a82f162325384b'
             '8e0fa698e1e37adc44d567345a8db5e099f99c78e13123d631416a3813c6832e')
-sha256sums_x86_64=('fe6e95102fac1e8ad7dced5b1b1fe9f9fe2180ed9811c24ad0a57be2d231dac9')
+sha256sums_x86_64=('038e2ba4806a82e9d1d1d960a1b5abdbb008fd83baa0665c737a61a6294d12d5')
 
 
 package() {
