@@ -1,6 +1,6 @@
 pkgbase = lynxhub-git
 	pkgdesc = Cross-platform, extensible terminal/browser for AI management.
-	pkgver = 3.6.1.r0.gd571de6
+	pkgver = 3.7.0.r3.g20d4f7f
 	pkgrel = 1
 	url = https://lynxhub.app/
 	arch = any
@@ -10,12 +10,15 @@ pkgbase = lynxhub-git
 	makedepends = gendesk
 	makedepends = nvm
 	makedepends = jq
-	depends = electron43
-	provides = lynxhub=3.6.1
+	makedepends = imagemagick
+	depends = electron45
+	provides = lynxhub=3.7.0
 	conflicts = lynxhub
 	source = lynxhub.git::git+https://github.com/KindaBrazy/LynxHub
+	source = lynxhub.js
 	source = lynxhub.sh
 	sha256sums = SKIP
-	sha256sums = cebedc3391cbab6d43f37fbf3a87ddaad16597cb5ea487a4d55b1f478d810082
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = lynxhub-git
