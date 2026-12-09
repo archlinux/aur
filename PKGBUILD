@@ -1,14 +1,14 @@
 # Maintainer: Tim Ebbeke <tim 06 tr (at) gmail dot com>
 
 pkgname=nui-sftp
-pkgver=1.12.2
+pkgver=1.13.0
 pkgrel=1
 pkgdesc="NUI-based SFTP application"
 arch=('x86_64')
 url="https://github.com/5cript/nui-sftp"
 license=('MIT')
 # The CEF binary distribution Nui pins (cmake/dependencies/cef_version.cmake in Nui).
-_cefversion=154.0.34+g14c5a08+chromium-154.0.8037.98
+_cefversion=158.0.7+g8900448+chromium-158.0.8127.108
 _cefdirectory="cef_binary_${_cefversion}_linux64_minimal"
 depends=(
     curl
@@ -62,10 +62,10 @@ source=(
     "${_cefdirectory}.tar.bz2::https://cef-builds.spotifycdn.com/cef_binary_${_cefversion//+/%2B}_linux64_minimal.tar.bz2"
 )
 sha256sums=(
-    'db679da1ed58473b09f20f7262bde6ebd4ac6a68ece21735b7512c0250b1bf6c'
+    '9738ebe87d283433df3f2f4e824623a407b5ca43d8c958909a3c697f8090e2e2'
     'cf0fc442069dfd28bd8b7769da6dfdca92111044ea9817197716ed9bfada3869'
-    'b25eb5e0898a44860b23f3492a25e9dd9e69446970a811b7f575561a8171fc67'
-    'e87e2c76304372dd28b899ceb6efa4b353f52700594ddc358a8237ec07ec6492'
+    '8fadf905b3a90286f01b88a74cc3fe008d3b0caddeb4a61f38e93d900b1172ec'
+    'c3000d1c405d083ecc8607908a1c211a1ea069c208a129de32d1fdf462381085'
 )
 
 prepare() {
