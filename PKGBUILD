@@ -25,7 +25,7 @@ optdepends=(
 provides=("hyprland=${pkgver%.p*}" wayland-compositor)
 conflicts=('hyprland')
 source=(
-  "hyprland-plus::git+https://github.com/trail-b1az3r/hyprland-plus.git#commit=339a4d69f770a4f3beab4e80abcd6c4e7e5e3477"
+  "hyprland-plus::git+https://github.com/trail-b1az3r/hyprland-plus.git#commit=3cbf5aa32d95ff7bf693f69d895106e604ed6608"
   "udis86::git+https://github.com/canihavesomecoffee/udis86.git#commit=${_udis86}"
 )
 sha256sums=('SKIP' 'SKIP')
