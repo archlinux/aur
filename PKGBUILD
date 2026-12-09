@@ -1,6 +1,6 @@
 # Maintainer: Vniverse77
 pkgname=homelab-remote
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Wake, shut down and work on your home PC from a laptop and phone over Tailscale (TUI setup wizard)"
 arch=('any')
@@ -18,7 +18,7 @@ optdepends=('tailscale: required for every remote connection'
             'mediamtx: camera RTSP server (AUR)'
             'ufw: firewall rules for the camera port')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('213118d00fb74f4e037686afac0b5711aa91f340b9dc15df36d9e37173adcb0b')
+sha256sums=('acc6085731052a48de4cbe03be01f39ac3c5c2fda4abb0528e8f84efccc8c987')
 
 package() {
 	cd "$pkgname-$pkgver"
