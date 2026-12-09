@@ -8,7 +8,7 @@
 readonly _pkgname="malva"
 
 pkgname="dprint-plugin-malva"
-pkgver="0.16.1"
+pkgver="0.16.2"
 pkgrel="1"
 pkgdesc="CSS, SCSS, Sass and Less code formatting plugin for dprint."
 arch=("any")
@@ -17,7 +17,7 @@ license=("MIT")
 depends=("dprint")
 makedepends=("rust" "rust-wasm")
 source=("${pkgname}-v${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=("6de1aaed4c805fa3e599e29ecdb90e1806023750557fe3b01926cdac28263b60cbe85675e27ee38325f80be35227dfd72f3f094b0f9196efa0cdf59fe126d318")
+sha512sums=("0dca8df5b5d9052d7b2b5494979eedb71f0560f5157d661755d8a4c44adb8c294f01dae4d95f36a8308113f4bbfaf5f10f37d6126ae0c9ca282f5e7f4eb75c9c")
 
 prepare()
 {
