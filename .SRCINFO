@@ -1,0 +1,24 @@
+pkgbase = qbittorrent-remote
+	pkgdesc = Native Qt desktop client for remote qBittorrent servers
+	pkgver = 0.9.0
+	pkgrel = 1
+	url = https://github.com/username227/qBittorrent-remote
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cmake
+	makedepends = ninja
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = qt6-base
+	depends = qt6-svg
+	depends = qtkeychain-qt6
+	depends = qt6-multimedia
+	depends = ca-certificates
+	depends = xdg-utils
+	conflicts = qbittorrent-remote-git
+	options = !debug
+	source = https://github.com/username227/qBittorrent-remote/releases/download/v0.9.0/qbittorrent-remote_0.9.0.orig.tar.xz
+	sha256sums = c0630caeb4e385c2138d55026670b41f404e238c80e5819f8148f3d92b57855d
+
+pkgname = qbittorrent-remote
