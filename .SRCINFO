@@ -1,6 +1,6 @@
 pkgbase = dart-sdk-dev
 	pkgdesc = The official Dart sdk from dart-lang project (Development branch)
-	pkgver = 3.15.0_196.0.dev
+	pkgver = 3.15.0_210.0.dev
 	pkgrel = 1
 	url = https://www.dartlang.org/tools/sdk/archive
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = dart-sdk-dev
 	depends = unzip
 	provides = dart=$pkgver
 	conflicts = dart
-	source = dartsdk-linux-x64-release-3.15.0_196.0.dev.zip::https://storage.googleapis.com/dart-archive/channels/dev/release/3.15.0-196.0.dev/sdk/dartsdk-linux-x64-release.zip
-	sha256sums = 5d96a4d1fd20b072197e9bdaaa2e8e32baa6b3acc56965aa8d7979335a527452
+	source = dartsdk-linux-x64-release-3.15.0_210.0.dev.zip::https://storage.googleapis.com/dart-archive/channels/dev/release/3.15.0-210.0.dev/sdk/dartsdk-linux-x64-release.zip
+	sha256sums = e4663d590121d1c4ed33bc77d50a7f74e4aa79113c68366dd3781c8f90ec1bcf
 
 pkgname = dart-sdk-dev

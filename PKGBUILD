@@ -1,6 +1,6 @@
 #Maintainer: KlarkKable <KlarkKable at protonmail dot com>
 pkgname=dart-sdk-dev
-pkgver=3.15.0_196.0.dev
+pkgver=3.15.0_210.0.dev
 pkgrel=1
 pkgdesc="The official Dart sdk from dart-lang project (Development branch)"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('unzip')
 conflicts=('dart')
 provides=('dart=$pkgver')
 source=(dartsdk-linux-x64-release-${pkgver}.zip::"https://storage.googleapis.com/dart-archive/channels/dev/release/${pkgver//_/-}/sdk/dartsdk-linux-x64-release.zip")
-sha256sums=('5d96a4d1fd20b072197e9bdaaa2e8e32baa6b3acc56965aa8d7979335a527452')
+sha256sums=('e4663d590121d1c4ed33bc77d50a7f74e4aa79113c68366dd3781c8f90ec1bcf')
 
 package() {
   # Uncompressed name is "dart-sdk" not "dart-sdk-dev"
