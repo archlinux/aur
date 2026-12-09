@@ -2,9 +2,9 @@
 # Contributor: Ain Ruiz Dorado <maxain201 at gmail dot com>
 
 pkgname=tidal-hifi-tidaluna
-pkgver=8.1.3
-_tidalunaver=1.17.1-beta
-pkgrel=3
+pkgver=9.0.1
+_tidalunaver=1.24.0-beta
+pkgrel=1
 pkgdesc="The web version of Tidal running in electron with hifi support thanks to widevine (with TidaLuna client mod)."
 conflicts=("tidal-hifi")
 arch=(x86_64)
@@ -16,8 +16,8 @@ source=("tidal-hifi-${pkgver}.tar.gz::https://github.com/Mastermindzh/tidal-hifi
         "luna-${_tidalunaver}.zip::https://github.com/Inrixia/TidaLuna/releases/download/${_tidalunaver}/luna.zip"
         "tidal-hifi-tidaluna.desktop")
 noextract=("luna-${_tidalunaver}.zip")
-sha256sums=('c63ffef62216a66148566c516bd04b894b6318c871579e05b1db160dde3d4bd4'
-            '8d60b1b3734b6658f380e109bd85c27c678037aec5fb8cc74211ed5981dfebd1'
+sha256sums=('771adb3a4a01898f927b85266f240923a2a0b183aa6054c05738450654213d97'
+            '9a95280d5d8e1b6de2bb64fe4e14697316d55415a98bb4a225dc9fe3da2569ef'
             '8fe1352dae97c301bf63be9419e56c9775683e124b0218e118f020588d95565b')
 
 build() {
