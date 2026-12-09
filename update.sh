@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+push=false
+for arg in "$@"; do
+  case "$arg" in
+    --push) push=true ;;
+    *) echo "Unknown arg: $arg" >&2; exit 1 ;;
+  esac
+done
+
 cd "$(dirname "$0")"
 
 repo="javy-fernandez/datacraft"
@@ -52,8 +60,11 @@ sed -i -E "s/^sha256sums_aarch64=.*/sha256sums_aarch64=('${sums[aarch64]}')/" PK
 
 makepkg --printsrcinfo > .SRCINFO
 
-git add PKGBUILD .SRCINFO
-git commit -m "Update to $latest"
-git push origin master
-
-echo "Updated datacraft-bin to $latest"
+if [[ "$push" == true ]]; then
+  git add PKGBUILD .SRCINFO
+  git commit -m "Update to $latest"
+  git push origin master
+  echo "Updated datacraft-bin to $latest"
+else
+  echo "Updated PKGBUILD and .SRCINFO for $latest. Review, then commit and push manually."
+fi
