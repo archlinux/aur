@@ -9,7 +9,7 @@
 # Maintainer: aksr <aksr at t-com dot me>
 pkgname=llpp-git
 pkgver=35.r88.g8818686
-pkgrel=1
+pkgrel=2
 pkgdesc='A graphical PDF viewer which aims to superficially resemble less(1).'
 arch=('i686' 'x86_64')
 url='http://repo.or.cz/w/llpp.git'
@@ -59,8 +59,10 @@ prepare() {
 	sed -i -e 's@-lmupdf@-lmupdf -lharfbuzz@' build.bash
 	# E.g.: variable ‘rootmediabox’ might be clobbered by ‘longjmp’ or ‘vfork’
 	sed -i -e 's/ -Werror//g' build.bash
-	## XXX
-	sed -i 's/^#u="/u="/' misc/getmupdf.sh
+	# XXX Main url hangs...
+	sed -i 's!u="[^"]*"!u="https://github.com/ArtifexSoftware/mupdf"!g' misc/getmupdf.sh
+	# XXX Fix build
+	sed -i 's/case "${ccd}" in/case "${ccd-}" in/' build.bash
 }
 
 build() {
