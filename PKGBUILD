@@ -1,6 +1,6 @@
 # Maintainer: erdii <me at erdii dot engineering>
 pkgname=backplane-cli
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=0
 pkgdesc="backplane-cli is a CLI tool to interact with backplane-api."
 arch=("any")
@@ -12,7 +12,7 @@ license=("Apache")
 depends=()
 makedepends=("go" "goreleaser" "mockgen")
 source=("backplane-cli-${pkgver}::git+https://github.com/openshift/backplane-cli#tag=v${pkgver}")
-sha256sums=('5d9c4ba6c25ef64d40acaf9fdd014867d204d415c2e76326bb2afeaf1a4a5bb2')
+sha256sums=('f4f9da3f8a127e04a1db4d24ff2bd02e1f193dc8fa7e761502c743f9e18a56e8')
 
 build() {
   cd "${srcdir}/backplane-cli-${pkgver}"
