@@ -6,7 +6,7 @@
 # generated from the rendered file rather than tracked.
 
 pkgname=rusticprofile
-pkgver=0.2.69
+pkgver=0.2.72
 pkgrel=1
 pkgdesc="A local, per-machine scheduler and orchestrator for rustic backups"
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ license=('GPL-3.0-or-later')
 depends=('gcc-libs' 'rustic')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ea80c3b494003c515ec7935377dd520140baa1e20d488139aa7a872d378857de')
+sha256sums=('cf8d9a1dd1a97c43768ce1cf88345d662aa3895d29be8db5760c6347b439851d')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -38,6 +38,7 @@ build() {
   ./target/release/rusticprofile --completions bash        > "$srcdir/rusticprofile.bash"
   ./target/release/rusticprofile --completions zsh         > "$srcdir/_rusticprofile"
   ./target/release/rusticprofile --completions fish        > "$srcdir/rusticprofile.fish"
+  ./target/release/rusticprofile --completions nushell     > "$srcdir/50rusticprofile-completions.nu"
 }
 
 check() {
@@ -59,7 +60,8 @@ package() {
   install -Dm0644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
   install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 
-  install -Dm0644 "$srcdir/rusticprofile.bash" "$pkgdir/usr/share/bash-completion/completions/$pkgname"
-  install -Dm0644 "$srcdir/_rusticprofile"     "$pkgdir/usr/share/zsh/site-functions/_$pkgname"
-  install -Dm0644 "$srcdir/rusticprofile.fish" "$pkgdir/usr/share/fish/vendor_completions.d/$pkgname.fish"
+  install -Dm0644 "$srcdir/rusticprofile.bash"           "$pkgdir/usr/share/bash-completion/completions/$pkgname"
+  install -Dm0644 "$srcdir/_rusticprofile"               "$pkgdir/usr/share/zsh/site-functions/_$pkgname"
+  install -Dm0644 "$srcdir/rusticprofile.fish"           "$pkgdir/usr/share/fish/vendor_completions.d/$pkgname.fish"
+  install -Dm0644 "$srcdir/50rusticprofile-completions.nu" "$pkgdir/usr/share/nushell/vendor/autoload/50$pkgname-completions.nu"
 }

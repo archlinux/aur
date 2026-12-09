@@ -1,6 +1,6 @@
 pkgbase = rusticprofile
 	pkgdesc = A local, per-machine scheduler and orchestrator for rustic backups
-	pkgver = 0.2.69
+	pkgver = 0.2.72
 	pkgrel = 1
 	url = https://github.com/l1a/rusticprofile
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = rusticprofile
 	makedepends = cargo
 	depends = gcc-libs
 	depends = rustic
-	source = rusticprofile-0.2.69.tar.gz::https://github.com/l1a/rusticprofile/archive/refs/tags/v0.2.69.tar.gz
-	sha256sums = ea80c3b494003c515ec7935377dd520140baa1e20d488139aa7a872d378857de
+	source = rusticprofile-0.2.72.tar.gz::https://github.com/l1a/rusticprofile/archive/refs/tags/v0.2.72.tar.gz
+	sha256sums = cf8d9a1dd1a97c43768ce1cf88345d662aa3895d29be8db5760c6347b439851d
 
 pkgname = rusticprofile
