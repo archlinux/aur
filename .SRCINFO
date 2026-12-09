@@ -1,19 +1,14 @@
 pkgbase = organize
 	pkgdesc = A command line utility to automate file organization tasks
-	pkgver = 3.3.0
-	pkgrel = 2
+	pkgver = 3.4.0
+	pkgrel = 1
 	url = https://github.com/tfeldmann/organize
 	arch = any
 	license = MIT
 	makedepends = python-build
 	makedepends = python-installer
-	makedepends = python-poetry
+	makedepends = python-setuptools
 	makedepends = python-wheel
-	depends = python
-	source = organize-3.3.0.tar.gz::https://github.com/tfeldmann/organize/archive/refs/tags/v3.3.0.tar.gz
-	sha256sums = 0b78928cc934cc60801ddf69f4910f8499e86070a1e256bb319c6863c71f73ea
-
-pkgname = organize
 	depends = python
 	depends = python-arrow
 	depends = python-jinja
@@ -28,3 +23,7 @@ pkgname = organize
 	depends = python-docx2txt
 	depends = python-exifread
 	depends = python-simplematch
+	source = organize-3.4.0.tar.gz::https://github.com/tfeldmann/organize/archive/refs/tags/v3.4.0.tar.gz
+	sha256sums = f76ea6360b9af0fafed4f4b7212a0eefa6418ae8e375c05b5351fa8b1219e737
+
+pkgname = organize
