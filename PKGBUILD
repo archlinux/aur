@@ -4,7 +4,7 @@
 # release version, pkgrel, source location, and checksum into the AUR metadata.
 
 pkgname=chan-desktop
-pkgver=0.137.0
+pkgver=0.138.0
 pkgrel=1
 pkgdesc='Supercharged terminal emulator, desktop app'
 # Native CI builds both architectures; aarch64 is observed-only for v0.73.0.
@@ -35,8 +35,8 @@ conflicts=('chan')
 # A 16 GiB guest's build/check peaked at 11.0/11.7 GiB without debug;
 # check() OOMed at 16 GiB with it. Cargo strips the binary; this drops chan-desktop-debug.
 options=(!lto !debug)
-source=('chan-0.137.0.tar.gz::https://github.com/fiorix/chan/archive/v0.137.0.tar.gz')
-sha256sums=('5958d5684e7f671d43c231d88a4ed8b6e9018da0237f0cd68ad8dc949a93f9b5')
+source=('chan-0.138.0.tar.gz::https://github.com/fiorix/chan/archive/v0.138.0.tar.gz')
+sha256sums=('0a6d7309daa7fb318206726a1cf38609d2bb8a675b200bf25e7bc3ef99a4fe81')
 
 # RUSTUP_TOOLCHAIN keeps the tree's rust-toolchain.toml pin from making a
 # rustup-provided cargo download a second toolchain mid-build, per Arch's Rust
