@@ -1,11 +1,12 @@
 pkgbase = hunspell-vi-git
 	pkgdesc = Vietnamese dictionaries for Hunspell
-	pkgver = 2.2.0.r35.g507d07e
-	pkgrel = 3
+	pkgver = 2.2.0.r42.g39cc647
+	pkgrel = 1
 	url = https://github.com/1ec5/hunspell-vi.git
 	arch = x86_64
-	license = GPL3
+	license = GPL-2.0
 	depends = hunspell
+	provides = hunspell-dictionary
 	provides = hunspell-vi
 	conflicts = hunspell-vi
 	source = git+https://github.com/1ec5/hunspell-vi.git
