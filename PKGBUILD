@@ -1,6 +1,6 @@
 pkgname=raid-util-bin
-pkgver=3.0.4
-pkgrel=2
+pkgver=3.0.5
+pkgrel=1
 pkgdesc="GUI and CLI for managing Linux software RAID (mdadm)."
 arch=('x86_64')
 license=('MIT')
@@ -17,8 +17,8 @@ depends=(
 
 options=('!debug' '!strip')
 
-source=("https://github.com/mijocecr/raid-util/releases/download/raid-util_v3.0.4/RAID-Util.tar.gz")
-sha256sums=('7736464f6fcf02546f22779652697a4aef23439487bce3aa6ddeebb695531ca3')
+source=("https://github.com/mijocecr/raid-util/releases/download/raid-util_v3.0.5/RAID-Util.tar.gz")
+sha256sums=('9ce08d5ed1f74eb987b1394655625cf0aad81175321e39fa05680a4a15a60127')
 
 package() {
   install -d "$pkgdir/usr/lib/raid-util"
