@@ -2,7 +2,7 @@
 # Installs the prebuilt burrow binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-burrow-bin
 _app=burrow
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="A fast, keyboard-friendly file browser for Linux, with previews and a trash (prebuilt binary)"
 arch=('x86_64')
@@ -10,6 +10,7 @@ url="https://github.com/soroistack/soroi-desktop"
 license=('MIT')
 depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'xdg-utils')
 optdepends=('glib2: move files on other drives to their trash'
+            'libarchive: extract and compress archives (bsdtar)'
             'gvfs: network shares and phones in the sidebar'
             'gvfs-mtp: Android phones'
             'gvfs-smb: Windows and NAS shares')
@@ -17,7 +18,7 @@ provides=('soroi-burrow')
 conflicts=('soroi-burrow' 'burrow')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('185e49d7ccf046f7675c1ecb47b9388ac20d433a8706c310536f1ed61a00ee0a')
+sha256sums_x86_64=('35828336464a12a5072f68acb00e0e7b29d39e7923640d252530f0f5777e5ea0')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
