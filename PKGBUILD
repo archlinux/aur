@@ -1,6 +1,6 @@
 # Maintainer: Amine Chniti <emin.chniti@esprit.tn>
 pkgname=shakedown-cli
-pkgver=0.3.6
+pkgver=0.3.7
 pkgrel=1
 pkgdesc="Migration rehearsal for databases"
 arch=('x86_64' 'aarch64')
