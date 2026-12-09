@@ -1,6 +1,6 @@
 pkgbase = croft-bin
 	pkgdesc = VS Code-style terminal UI editor
-	pkgver = 0.2.232
+	pkgver = 0.2.258
 	pkgrel = 1
 	url = https://github.com/vitali87/croft
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = croft-bin
 	provides = croft
 	conflicts = croft
 	options = !debug
-	source_x86_64 = croft-bin-0.2.232-x86_64.tar.gz::https://github.com/vitali87/croft/releases/download/v0.2.232/croft-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 2ef9ad75824e2c45a72a7913499712dd6ddc7cc68be1506bec3ed0bc24906278
-	source_aarch64 = croft-bin-0.2.232-aarch64.tar.gz::https://github.com/vitali87/croft/releases/download/v0.2.232/croft-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = 1daaac2b5935fd190924871c94a637b018dc318aadc9b79571555d0c0d6b4a4a
+	source_x86_64 = croft-bin-0.2.258-x86_64.tar.gz::https://github.com/vitali87/croft/releases/download/v0.2.258/croft-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 85381f53c933592d62739ce8db039c7015234489e136e5ed5a7c2e190e56a9af
+	source_aarch64 = croft-bin-0.2.258-aarch64.tar.gz::https://github.com/vitali87/croft/releases/download/v0.2.258/croft-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 2becbe0c0c3bc7567f809ccd3daa10e3ce9136464815724c40f83854b586bd6e
 
 pkgname = croft-bin
