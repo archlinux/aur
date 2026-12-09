@@ -1,7 +1,7 @@
 # Maintainer: Parham Alvani <parham.alvani@gmail.com>
 
 pkgname=daftar-bin
-pkgver=0.39.3
+pkgver=0.39.4
 pkgrel=1
 pkgdesc="A native GTK app and a command line for an Obsidian vault in a Git repository"
 arch=(x86_64)
@@ -17,7 +17,7 @@ provides=('daftar' 'daftar-cli')
 conflicts=('daftar' 'daftar-cli' 'daftar-cli-bin')
 source=("https://github.com/elcuaderno/daftar-linux/releases/download/v${pkgver}/daftar-${pkgver}-x86_64.tar.gz"
         "LICENSE-${pkgver}::https://raw.githubusercontent.com/elcuaderno/daftar-linux/v${pkgver}/LICENSE")
-sha256sums=('af0a252fafa2b1862cedd1a3dc66bf896c9f98219c028b83145044e5ac64e93a'
+sha256sums=('7d3f8555e9c64d837be76674a4204920f4893f9de195c250e7cb039910b64ecf'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 package() {
