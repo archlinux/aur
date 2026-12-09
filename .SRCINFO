@@ -1,13 +1,14 @@
 pkgbase = gnatcoll-bindings
 	pkgdesc = GNAT Components Collection - Language and library bindings.
 	pkgver = 27.0w
-	pkgrel = 4
+	pkgrel = 5
 	epoch = 1
 	url = https://github.com/AdaCore/gnatcoll-bindings
 	arch = x86_64
 	license = GPL-3.0-or-later WITH GCC-exception-3.1
 	makedepends = python
 	makedepends = gprbuild
+	depends = gcc-ada
 	depends = gnatcoll-core
 	options = !lto
 	source = https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/gnatcoll-bindings-src.tar.gz
@@ -21,39 +22,47 @@ pkgname = gnatcoll-gmp
 	pkgdesc = GNAT Components Collection - Bindings to GMP
 	license = GPL-3.0-or-later WITH GCC-exception-3.1
 	license = GPL-2.0-or-later
+	depends = gcc-ada
 	depends = gmp
 	depends = gnatcoll-core
 
 pkgname = gnatcoll-iconv
 	pkgdesc = GNAT Components Collection - Bindings to Libiconv
+	depends = gcc-ada
 	depends = gnatcoll-core
 
 pkgname = gnatcoll-lzma
 	pkgdesc = GNAT Components Collection - Bindings to LZMA
+	depends = gcc-ada
 	depends = xz
 	depends = gnatcoll-core
 
 pkgname = gnatcoll-omp
 	pkgdesc = GNAT Components Collection - Bindings to OpenMP
+	depends = gcc-ada
 	depends = gnatcoll-core
 
 pkgname = gnatcoll-python
 	pkgdesc = GNAT Components Collection - Interface to the python 3 interpreter.
 	license = GPL-3.0-or-later WITH GCC-exception-3.1
 	license = GPL-3.0-or-later
+	depends = gcc-ada
 	depends = python
 	depends = gnatcoll-core
 
 pkgname = gnatcoll-readline
 	pkgdesc = GNAT Components Collection - Bindings to readline
+	depends = gcc-ada
 	depends = readline
 	depends = gnatcoll-core
 
 pkgname = gnatcoll-syslog
 	pkgdesc = GNAT Components Collection - Bindings to the Syslog the system logger on Unix systems.
+	depends = gcc-ada
 	depends = gnatcoll-core
 
 pkgname = gnatcoll-zlib
 	pkgdesc = GNAT Components Collection - Bindings to Zlib.
+	depends = gcc-ada
 	depends = zlib
 	depends = gnatcoll-core

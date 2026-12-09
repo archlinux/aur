@@ -11,7 +11,7 @@ pkgname=(gnatcoll-gmp
          gnatcoll-zlib)
 pkgdesc='GNAT Components Collection - Language and library bindings.'
 pkgver=27.0w
-pkgrel=4
+pkgrel=5
 epoch=1
 
 url=https://github.com/AdaCore/gnatcoll-bindings
@@ -19,7 +19,7 @@ arch=(x86_64)
 license=('GPL-3.0-or-later WITH GCC-exception-3.1')
 options=(!lto)
 
-depends=(gnatcoll-core)
+depends=(gcc-ada gnatcoll-core)
 makedepends=(python gprbuild)
 
 source=(https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/gnatcoll-bindings-src.tar.gz
@@ -53,6 +53,7 @@ build()
     ADA_FLAGS="$CFLAGS"
     ADA_FLAGS="${ADA_FLAGS//-Wformat}"
     ADA_FLAGS="${ADA_FLAGS//-Werror=format-security}"
+    ADA_FLAGS="${ADA_FLAGS//-O2}"     # The flags come after the projects' switches. Keep gnatcoll-omp's -O3.
 
    _gpr_opts="-R -cargs $ADA_FLAGS -fPIC -largs $LDFLAGS"
 
@@ -104,7 +105,7 @@ package_gnatcoll-python()
 {
     pkgdesc='GNAT Components Collection - Interface to the python 3 interpreter.'
     license=('GPL-3.0-or-later WITH GCC-exception-3.1' GPL-3.0-or-later)   # 'python_support.c' has no runtime exception.
-    depends=(python gnatcoll-core)
+    depends=(gcc-ada python gnatcoll-core)
 
     cd $srcdir/$_source_dir/python3
     python setup.py install --prefix=$pkgdir/usr
@@ -116,7 +117,7 @@ package_gnatcoll-python()
 package_gnatcoll-readline()
 {
     pkgdesc='GNAT Components Collection - Bindings to readline'
-    depends=(readline gnatcoll-core)
+    depends=(gcc-ada readline gnatcoll-core)
 
     cd $srcdir/$_source_dir/readline
     python setup.py install --prefix=$pkgdir/usr
@@ -128,7 +129,7 @@ package_gnatcoll-readline()
 package_gnatcoll-iconv()
 {
     pkgdesc='GNAT Components Collection - Bindings to Libiconv'
-    depends=(gnatcoll-core)   # Uses the glibc iconv.
+    depends=(gcc-ada gnatcoll-core)   # Uses the glibc iconv.
 
     cd $srcdir/$_source_dir/iconv
     python setup.py install --prefix=$pkgdir/usr
@@ -141,7 +142,7 @@ package_gnatcoll-gmp()
 {
     pkgdesc='GNAT Components Collection - Bindings to GMP'
     license=('GPL-3.0-or-later WITH GCC-exception-3.1' GPL-2.0-or-later)   # 'gmp_support.c' and friends are GPL-2.0-or-later.
-    depends=(gmp gnatcoll-core)
+    depends=(gcc-ada gmp gnatcoll-core)
 
     cd $srcdir/$_source_dir/gmp
     python setup.py install --prefix=$pkgdir/usr
@@ -153,7 +154,7 @@ package_gnatcoll-gmp()
 package_gnatcoll-lzma()
 {
     pkgdesc='GNAT Components Collection - Bindings to LZMA'
-    depends=(xz gnatcoll-core)
+    depends=(gcc-ada xz gnatcoll-core)
 
     cd $srcdir/$_source_dir/lzma
     python setup.py install --prefix=$pkgdir/usr
@@ -165,7 +166,7 @@ package_gnatcoll-lzma()
 package_gnatcoll-omp()
 {
     pkgdesc='GNAT Components Collection - Bindings to OpenMP'
-    depends=(gnatcoll-core)
+    depends=(gcc-ada gnatcoll-core)
 
     cd $srcdir/$_source_dir/omp
     python setup.py install --prefix=$pkgdir/usr
@@ -177,7 +178,7 @@ package_gnatcoll-omp()
 package_gnatcoll-syslog()
 {
     pkgdesc='GNAT Components Collection - Bindings to the Syslog the system logger on Unix systems.'
-    depends=(gnatcoll-core)   # Uses the glibc syslog API.
+    depends=(gcc-ada gnatcoll-core)   # Uses the glibc syslog API.
 
     cd $srcdir/$_source_dir/syslog
     python setup.py install --prefix=$pkgdir/usr
@@ -189,7 +190,7 @@ package_gnatcoll-syslog()
 package_gnatcoll-zlib()
 {
     pkgdesc='GNAT Components Collection - Bindings to Zlib.'
-    depends=(zlib gnatcoll-core)
+    depends=(gcc-ada zlib gnatcoll-core)
 
     cd $srcdir/$_source_dir/zlib
     python setup.py install --prefix=$pkgdir/usr
