@@ -1,6 +1,6 @@
 # Maintainer: Antoine Lubineau <antoine@lubignon.info>
 pkgname=pyrefly
-pkgver=1.5.2
+pkgver=1.5.3
 pkgrel=1
 pkgdesc="A fast type checker and IDE for Python"
 arch=("x86_64" "aarch64")
@@ -12,7 +12,7 @@ makedepends=(
 )
 options=(!lto)
 source=("${pkgname}::git+https://github.com/facebook/pyrefly#tag=${pkgver}")
-b2sums=('e3215931f5b2cd5c31c9129c86bbbc5c2127ad54317e65560865abdba44c3d4bd65436e9574b22a6f9327832f144c2d129890db76fdc68574e8bbcd114cc7ae0')
+b2sums=('93fdb8d0eeb280223978dc17f78e92bc29b240919bfd419c25bd1584c76831215c9e344dc67996e8699a1703929b04ec0749a94dafd059a0fa9f1a95f970e42b')
 
 prepare() {
   cd "${srcdir}/${pkgname}/pyrefly"
