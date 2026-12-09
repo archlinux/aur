@@ -3,14 +3,16 @@
 pkgname=xdiff-ada
 pkgdesc='An Ada binding to the xdiff library.'
 pkgver=27.0w
-pkgrel=1
+pkgrel=2
 
 url='https://github.com/AdaCore/xdiff'
 
 arch=(x86_64)
 license=(GPL-3.0-only)
 
+depends=(gcc-ada)
 makedepends=(gprbuild)
+options=(!lto)   # The static libraries would otherwise ship slim LTO objects, which makepkg strips.
 
 source=(https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/xdiff-src.tar.gz)
 sha256sums=(8adb2af5c390bf1894b0cd1cf7dad1275d665bbda23d06804043ca67bba98a54)
@@ -20,7 +22,13 @@ build()
 {
    cd $srcdir/xdiff-27.0w-20260409-16729-src
 
-   make
+   # Run the Makefile's build command with makepkg's flags. ADAFLAGS comes before the project's -O3, so it needs no
+   # change. The C flags come after the project's -O3, so drop their -O2. Nothing is linked, so LDFLAGS isn't needed.
+   #
+   local _ada_flags="${CFLAGS//-Wformat}"
+   _ada_flags="${_ada_flags//-Werror=format-security}"
+
+   ADAFLAGS="$_ada_flags" gprbuild -p -P xdiff.gpr -cargs:C ${CFLAGS//-O2} -gargs
 }
 
 
