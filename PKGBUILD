@@ -2,7 +2,7 @@
 
 pkgname=wfweb-appimage
 _appname=wfweb
-pkgver=0.9.6
+pkgver=0.9.7
 pkgrel=1
 pkgdesc='Headless wfview fork: control Icom transceivers from a web browser (AppImage release)'
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ conflicts=("${_appname}")
 options=('!strip' '!debug')
 noextract=("${_appname}_${pkgver}-${CARCH}.AppImage")
 source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/adecarolis/${_appname}/v${pkgver}/LICENSE")
-source_x86_64=("${_appname}_${pkgver}-x86_64.AppImage::${url}/releases/download/v${pkgver}/${_appname}_${pkgver}-x86_64.AppImage")
-source_aarch64=("${_appname}_${pkgver}-aarch64.AppImage::${url}/releases/download/v${pkgver}/${_appname}_${pkgver}-aarch64.AppImage")
+source_x86_64=("${_appname}_${pkgver}-${CARCH}.AppImage::${url}/releases/download/v${pkgver}/${_appname}_${pkgver}-${CARCH}.AppImage")
+source_aarch64=("${_appname}_${pkgver}-${CARCH}.AppImage::${url}/releases/download/v${pkgver}/${_appname}_${pkgver}-${CARCH}.AppImage")
 
 prepare() {
     local _appimage="${_appname}_${pkgver}-${CARCH}.AppImage"
@@ -39,5 +39,5 @@ package() {
     install -Dm644 "LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 sha256sums=('8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903')
-sha256sums_x86_64=('5e3fe1addc8ee1daeeb366843c3475d7a5ffee6d92872bb4d8232a36c2589227')
-sha256sums_aarch64=('966ae2662e166e9f6ccaf643dfdf651ee63589ceab8e15201b6b2b518a62940c')
+sha256sums_x86_64=('95e2efef5eab8a5d78784e0752163afea3762b625e750f2b7bf4a27c301bebaf')
+sha256sums_aarch64=('7c67d515cfd4b8551eab050b1ad3aae014ee7aebd0226d7a0286b4c6eff96fb4')
