@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A distraction-free terminal text editor for prose"
 
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('653c322dab08e3636936eaf0a815263a71d6765696c80e13728a12a58704df4b')
-sha256sums_aarch64=('d1dfb190cb26be17f65146b55137e081437973aab0ea7d1fcacc2d03d1a27a34')
+sha256sums_x86_64=('529303dcbc58b73bee56907b2c6bd8ebee84f3802c11179e4125da41def0b19f')
+sha256sums_aarch64=('ec03d5ba69b4d5941693dbd64da2fd9b1b4424a7a16014012bd1dc996e202892')
 
 
 package() {
