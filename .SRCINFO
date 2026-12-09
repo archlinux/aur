@@ -1,6 +1,6 @@
 pkgbase = crowdsec
 	pkgdesc = The open-source and collaborative security suite
-	pkgver = 1.8.2
+	pkgver = 1.8.3
 	pkgrel = 1
 	url = https://www.crowdsec.net
 	install = crowdsec.install
@@ -28,7 +28,7 @@ pkgbase = crowdsec
 	backup = etc/crowdsec/notifications/sentinel.yaml
 	backup = etc/crowdsec/notifications/slack.yaml
 	backup = etc/crowdsec/notifications/splunk.yaml
-	source = git+https://github.com/crowdsecurity/crowdsec.git#tag=v1.8.2
-	sha256sums = f02eb20617a16cd9cb698546014bf8acd61434bc929c853c7058464e9a41e2cf
+	source = git+https://github.com/crowdsecurity/crowdsec.git#tag=v1.8.3
+	sha256sums = ceedfea9009dec3564907047f7fcdb3c1c9ccb0e9cbc1f1372f7a10513386b13
 
 pkgname = crowdsec

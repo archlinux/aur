@@ -3,7 +3,7 @@
 # Contributor: Stephen304
 
 pkgname=crowdsec
-pkgver=1.8.2
+pkgver=1.8.3
 pkgrel=1
 pkgdesc="The open-source and collaborative security suite"
 arch=('aarch64' 'x86_64')
@@ -17,7 +17,7 @@ backup=(etc/crowdsec/{acquis,config,console,profiles,simulation}.yaml
         etc/crowdsec/notifications/{email,file,http,sentinel,slack,splunk}.yaml)
 install=crowdsec.install
 source=("git+https://github.com/crowdsecurity/crowdsec.git#tag=v${pkgver}")
-sha256sums=('f02eb20617a16cd9cb698546014bf8acd61434bc929c853c7058464e9a41e2cf')
+sha256sums=('ceedfea9009dec3564907047f7fcdb3c1c9ccb0e9cbc1f1372f7a10513386b13')
 
 prepare() {
     cd "${pkgname}"
