@@ -4,14 +4,15 @@
 pkgname=libadalang-tools
 pkgdesc='Libadalang-based tools for Ada: gnatpp, gnatmetric and gnatstub.'
 pkgver=27.0w
-pkgrel=2
+pkgrel=3
 epoch=1
 
 url='https://github.com/AdaCore/libadalang-tools'
 arch=(x86_64)
 license=('GPL-3.0-or-later WITH GCC-exception-3.1')
 
-depends=(libadalang templates_parser vss-text)
+options=(!lto)   # The static libraries would otherwise ship slim LTO objects, which makepkg strips.
+depends=(gcc-ada libadalang templates_parser vss-text)
 makedepends=(gprbuild gpr which)
 
 _srcdir="libadalang-tools-27.0w-20260324-16542-src"
@@ -25,8 +26,16 @@ build() {
 
   export BUILD_MODE=prod
 
-  LIBRARY_TYPE=relocatable make lib
-  LIBRARY_TYPE=relocatable make bin
+  # Pass makepkg's flags, through the Makefile's gprbuild command. Strip -O2: the flags come after the prod mode's
+  # -Ofast. 'bin' re-checks the library project, so both steps need the same flags.
+  #
+  local _ada_flags="${CFLAGS//-Wformat}"
+  _ada_flags="${_ada_flags//-Werror=format-security}"
+  _ada_flags="${_ada_flags//-O2}"
+  local _gprbuild="gprbuild -v -k -p -j\$(PROCESSORS) \$(RELOCATE_BUILD) -cargs $_ada_flags -largs $LDFLAGS -gargs"
+
+  LIBRARY_TYPE=relocatable make lib GPRBUILD="$_gprbuild"
+  LIBRARY_TYPE=relocatable make bin GPRBUILD="$_gprbuild"
 }
 
 
