@@ -1,6 +1,6 @@
 pkgbase = coredeck-bin
 	pkgdesc = Native desktop command center for the Android SDK (AVDs, system images, APK inspection)
-	pkgver = 0.16.2
+	pkgver = 0.17.0
 	pkgrel = 1
 	url = https://coredeck.dev
 	arch = x86_64
@@ -18,11 +18,11 @@ pkgbase = coredeck-bin
 	conflicts = coredeck
 	options = !strip
 	options = !debug
-	source = CoreDeck-0.16.2-LICENSE::https://raw.githubusercontent.com/devmuaz/CoreDeck/v0.16.2/LICENSE
+	source = CoreDeck-0.17.0-LICENSE::https://raw.githubusercontent.com/devmuaz/CoreDeck/v0.17.0/LICENSE
 	sha256sums = d38b5905e96871c4c21563212bdb13d856663b2b94a57efcf8068ff537919706
-	source_x86_64 = coredeck-bin-0.16.2-x86_64.tar.gz::https://github.com/devmuaz/CoreDeck/releases/download/v0.16.2/coredeck-linux-x86-64.tar.gz
-	sha256sums_x86_64 = bb5176d722e2421326b70b3fefc23c53f7819ede3d2f790566fb5f7c17815ec0
-	source_aarch64 = coredeck-bin-0.16.2-aarch64.tar.gz::https://github.com/devmuaz/CoreDeck/releases/download/v0.16.2/coredeck-linux-arm64.tar.gz
-	sha256sums_aarch64 = 8c9fd97e4c036df4e5d1dc733835c3bead3f1bfb6e8fb3c51a3965441168f78f
+	source_x86_64 = coredeck-bin-0.17.0-x86_64.tar.gz::https://github.com/devmuaz/CoreDeck/releases/download/v0.17.0/coredeck-linux-x86-64.tar.gz
+	sha256sums_x86_64 = 46dc6432ca29833ca115c09fd030ec00cf0b80a7504945a891a7d9a222521534
+	source_aarch64 = coredeck-bin-0.17.0-aarch64.tar.gz::https://github.com/devmuaz/CoreDeck/releases/download/v0.17.0/coredeck-linux-arm64.tar.gz
+	sha256sums_aarch64 = 025c6c2fd7ebbbb11e1d435d7444b5b6c358b5301ef3fc49bb4effda6bb95188
 
 pkgname = coredeck-bin
