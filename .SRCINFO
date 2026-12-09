@@ -1,6 +1,6 @@
 pkgbase = cc-relay-bin
 	pkgdesc = Fast LLM API gateway
-	pkgver = 0.0.22
+	pkgver = 0.0.23
 	pkgrel = 1
 	url = https://github.com/omarluq/cc-relay
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = cc-relay-bin
 	provides = cc-relay
 	conflicts = cc-relay
 	options = !debug
-	source = cc-relay-bin-0.0.22-LICENSE::https://raw.githubusercontent.com/omarluq/cc-relay/v0.0.22/LICENSE
+	source = cc-relay-bin-0.0.23-LICENSE::https://raw.githubusercontent.com/omarluq/cc-relay/v0.0.23/LICENSE
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
-	source_x86_64 = cc-relay-bin-0.0.22-x86_64.tar.gz::https://github.com/omarluq/cc-relay/releases/download/v0.0.22/cc-relay_0.0.22_linux_x86_64.tar.gz
-	sha256sums_x86_64 = 23b130c3b4ea4bd2e3c87336ffcd08af8859df7044e869cbd5c658ef317b82e8
-	source_aarch64 = cc-relay-bin-0.0.22-aarch64.tar.gz::https://github.com/omarluq/cc-relay/releases/download/v0.0.22/cc-relay_0.0.22_linux_arm64.tar.gz
-	sha256sums_aarch64 = 182f71b3996ac512c8d8830c15ce2e6bed2489b722e8bc134c34f0ae5f46b154
+	source_x86_64 = cc-relay-bin-0.0.23-x86_64.tar.gz::https://github.com/omarluq/cc-relay/releases/download/v0.0.23/cc-relay_0.0.23_linux_x86_64.tar.gz
+	sha256sums_x86_64 = dee856db82749e0a7d9a5ff3adfabaa7839645ab3589d2324e32a2842849b0ff
+	source_aarch64 = cc-relay-bin-0.0.23-aarch64.tar.gz::https://github.com/omarluq/cc-relay/releases/download/v0.0.23/cc-relay_0.0.23_linux_arm64.tar.gz
+	sha256sums_aarch64 = 624e570703e192dd865d8c49c627f60d8e32b963960676d9286369b4c40f80f0
 
 pkgname = cc-relay-bin

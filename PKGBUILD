@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=cc-relay-bin
-pkgver=0.0.22
+pkgver=0.0.23
 pkgrel=1
 pkgdesc="Fast LLM API gateway"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/omarluq
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/cc-relay_${pkgver}_linux_x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/cc-relay_${pkgver}_linux_arm64.tar.gz")
 sha256sums=('0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
-sha256sums_x86_64=('23b130c3b4ea4bd2e3c87336ffcd08af8859df7044e869cbd5c658ef317b82e8')
-sha256sums_aarch64=('182f71b3996ac512c8d8830c15ce2e6bed2489b722e8bc134c34f0ae5f46b154')
+sha256sums_x86_64=('dee856db82749e0a7d9a5ff3adfabaa7839645ab3589d2324e32a2842849b0ff')
+sha256sums_aarch64=('624e570703e192dd865d8c49c627f60d8e32b963960676d9286369b4c40f80f0')
 
 package() {
   install -Dm755 "cc-relay" "${pkgdir}/usr/bin/cc-relay"
