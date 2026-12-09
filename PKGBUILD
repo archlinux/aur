@@ -4,12 +4,12 @@
 # sha256sums and pushes it here. Send changes there.
 
 pkgname=ibus-ngosen
-pkgver=1.6.5
+pkgver=1.7.0
 pkgrel=1
 pkgdesc="Ngó Sen, a Vietnamese input method for IBus"
 arch=('x86_64')
 url="https://github.com/ngosen/ibus-ngosen"
-license=('GPL-3.0-or-later' 'LGPL-2.1-or-later' 'MIT' 'GPL-2.0-or-later')
+license=('GPL-3.0-or-later' 'LGPL-2.1-or-later' 'MIT' 'GPL-2.0-or-later' 'CC-BY-SA-4.0' 'ODC-By-1.0' 'CC0-1.0')
 depends=('ibus' 'python' 'python-gobject' 'gtk4' 'libadwaita' 'hicolor-icon-theme'
          'glibc' 'gcc-libs' 'libxcb' 'wayland')
 makedepends=('cmake' 'rust')
@@ -18,7 +18,7 @@ conflicts=('fcitx5-ngosen')
 options=('!debug')
 # The release tarball, unlike the tag archive, carries the ngosen submodule.
 source=("$pkgname-$pkgver-$pkgrel.tar.gz::$url/releases/download/$pkgname-$pkgver-$pkgrel/$pkgname-$pkgver.tar.gz")
-sha256sums=('6f2047ca122697a2de579c5f6cb3daef6886e2614aeb4c5fe1f11d10a5927c33')
+sha256sums=('73459248975dc181e881efa806570aae6bae53d623280ac34efe5b67f372c3f2')
 
 build() {
     cmake -S "$pkgname-$pkgver" -B build \
@@ -38,4 +38,7 @@ package() {
     # bamboo-core, built into the engine, is the MIT part.
     install -Dm644 "$pkgname-$pkgver/ngosen/bamboo-rs/vendor/bamboo-core/LICENSE" \
         "$pkgdir/usr/share/licenses/$pkgname/LICENSE.bamboo-core"
+    # The tables of Đoán dấu, counted in Wikipedia and FineWeb-2.
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" "$pkgname-$pkgver/ngosen/LICENSES/CC-BY-SA-4.0.txt" \
+        "$pkgname-$pkgver/ngosen/LICENSES/ODC-By-1.0.txt"
 }
