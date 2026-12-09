@@ -5,7 +5,7 @@ pkgdesc='Provides the Distributed Systems Annex (DSA) to build distributed appli
 
 epoch=1
 pkgver=26.2
-pkgrel=6
+pkgrel=7
 
 arch=(x86_64)
 url='https://github.com/AdaCore/PolyORB'
@@ -22,6 +22,7 @@ makedepends=(git
              automake
              python-sphinx
              python-sphinx_rtd_theme
+             python-sphinxcontrib-bibtex
              texlive-meta)
 
 #source=(git+https://github.com/AdaCore/PolyORB.git#branch=$pkgver
@@ -57,6 +58,14 @@ prepare()
    # 'support/reconfig' does not generate the 'compile' and 'missing' files, so create them.
    #
    touch support/compile support/missing
+
+   # Enable the docs' bibliography, which upstream disabled while the Sphinx plug-in wasn't installed, so citations
+   # showed as raw ':cite:' text. Also fix the path of a file that the RT-CORBA chapter includes.
+   #
+   sed -i "s/^extensions = \['sphinx_rtd_theme'\]$/extensions = ['sphinxcontrib.bibtex', 'sphinx_rtd_theme']\nbibtex_bibfiles = ['polyorb_ug.bib']/" \
+       doc/conf.py
+   sed -i 's|^\.\. literalinclude:: polyorb-rtcorba_p-setup\.ads$|.. literalinclude:: ../src/corba/rtcorba/polyorb-rtcorba_p-setup.ads|' \
+       doc/RT-CORBA.rst
 }
 
 
@@ -84,9 +93,12 @@ build()
 
    make -j1
 
+   # The docs' output goes to log files, so show their ends if the build fails.
+   #
    make -j1 docs                   \
         1> build_docs-warnings.log \
-        2> build_docs-errors.log
+        2> build_docs-errors.log   \
+     || { tail -n 40 build_docs-warnings.log build_docs-errors.log; false; }
 }
 
 
