@@ -1,7 +1,7 @@
 pkgbase = handy
 	pkgdesc = Open source and extensible speech-to-text application that works completely offline
 	pkgver = 0.10.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/cjpais/Handy
 	arch = x86_64
 	arch = aarch64
@@ -33,7 +33,6 @@ pkgbase = handy
 	depends = webkit2gtk-4.1
 	depends = libappindicator-gtk3
 	depends = gtk-layer-shell
-	depends = openblas
 	optdepends = wtype: Wayland virtual input support
 	optdepends = xdotool: X11 virtual input support
 	optdepends = kwtype-git: KDE Plasma virtual input support

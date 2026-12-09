@@ -4,7 +4,7 @@ pkgname=handy
 pkgver=0.10.3
 # git rev-parse "v$pkgver"
 _tag=bd77b22ee33231114da09aff91b37810b9d0e955
-pkgrel=1
+pkgrel=2
 pkgdesc="Open source and extensible speech-to-text application that works completely offline"
 arch=(x86_64 aarch64)
 url="https://github.com/cjpais/Handy"
@@ -25,7 +25,6 @@ depends=(
   webkit2gtk-4.1
   libappindicator-gtk3
   gtk-layer-shell
-  openblas
 )
 makedepends=(
   appmenu-gtk-module
