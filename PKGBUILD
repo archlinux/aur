@@ -1,12 +1,15 @@
 # Maintainer: goatty-dev <https://github.com/goatty-dev/goatty>
 #
 # The AUR package goatty-bin, built from the release archive. release.yml
-# fills in pkgver and sha256sums (scripts/aur-pkgbuild.sh), tests it, and
+# fills in _ver, pkgver and sha256sums (scripts/aur-pkgbuild.sh), tests it, and
 # pushes it to ssh://aur@aur.archlinux.org/goatty-bin.git on every stable
 # release. Don't edit the copy on the AUR; change this file.
 pkgname=goatty-bin
 _pkgname=goatty
-pkgver=0.4.3
+# The release version. pkgver is the same, except that pacman doesn't allow
+# '-' in it, so a pre-release that release.yml tests (0.4.4-rc.1) becomes 0.4.4_rc.1.
+_ver=0.4.4
+pkgver=0.4.4
 pkgrel=1
 pkgdesc='GPU-rendered terminal with persistent sessions'
 arch=('x86_64')
@@ -29,11 +32,11 @@ provides=("$_pkgname")
 conflicts=("$_pkgname")
 # Already stripped (the dist profile); the remote goattyds (static Linux, signed macOS) must stay as built.
 options=('!strip' '!debug')
-source=("https://github.com/goatty-dev/goatty/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
-sha256sums=('747887dfa437d3b317be4d86958709df62f7941e7b7c03f288fc4229efd80717')
+source=("https://github.com/goatty-dev/goatty/releases/download/v$_ver/$_pkgname-$_ver-x86_64-linux.tar.gz")
+sha256sums=('ca5d5413d49d1a60807cf956bf670bf1a16924a73b36cefc53458d877ae1bbe4')
 
 package() {
-    cd "$_pkgname-$pkgver-x86_64-linux"
+    cd "$_pkgname-$_ver-x86_64-linux"
     install -Dm755 -t "$pkgdir/usr/bin" goatty goattyd
     # goatty looks for these in ../lib/goatty/remote next to its binary.
     install -Dm755 -t "$pkgdir/usr/lib/goatty/remote" remote/goattyd-*
