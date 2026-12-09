@@ -1,0 +1,26 @@
+pkgbase = pila-settings-git
+	pkgdesc = Pila's settings in a window: its config file, edited in place
+	pkgver = 0.13.0.r1630.gd0b3ca9
+	pkgrel = 1
+	url = https://github.com/igalmarino/pila
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = git
+	makedepends = pkgconf
+	depends = cairo
+	depends = glib2
+	depends = glibc
+	depends = gtk4
+	depends = libadwaita
+	depends = libgcc
+	depends = pango
+	depends = pila
+	depends = xkeyboard-config
+	provides = pila-settings
+	conflicts = pila-settings
+	source = pila::git+https://github.com/igalmarino/pila.git
+	sha256sums = SKIP
+
+pkgname = pila-settings-git
