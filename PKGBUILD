@@ -2,7 +2,7 @@
 
 pkgname=umbriel-git
 pkgver=0.1.0.r1225.2339fc3
-pkgrel=2
+pkgrel=3
 epoch=1
 pkgdesc='A Wayland compositor designed for daily use, with scrolling, dwindle, and master layouts, per-output workspaces, window rules, blur, shadows, and fluid animations'
 arch=('x86_64' 'aarch64')
@@ -19,18 +19,21 @@ depends=(
   'libei>=1.3'
   'libglvnd'
   'libinput'
+  'libudev.so'
   'libxcb'
   'libxkbcommon'
   'mesa'
   'pango'
   'pixman'
-  'systemd-libs'
   'tomlplusplus'
   'wayland'
   'xcb-util-wm'
   'xorg-xwayland'
   'xdg-desktop-portal-umbriel-git'
   'wlroots0.20>=0.20.1'
+)
+optdepends=(
+  'systemd-libs: systemd-localed keymap for keyboards with no XKB configuration'
 )
 makedepends=(
   'git'
