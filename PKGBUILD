@@ -10,7 +10,7 @@ _cratename=${_pkgname}-cli
 pkgname=${_cratename}
 pkgdesc="A CLI for fetching JIRA issue summaries, details, and current sprint tickets"
 
-pkgver=0.16.0
+pkgver=0.17.0
 pkgrel=1
 _pkgvername=${pkgver}
 
@@ -28,7 +28,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 
 source=("${_pkgname}-${_pkgvername}.crate::https://crates.io/api/v1/crates/${_cratename}/${_pkgvername}/download")
-sha256sums=('41b8a8eb3c1ab84a726b411903d17e636b58f55f711eb021ea79772148894c06')
+sha256sums=('e6f582f529fa82b0a114da5381f12c01cbd0a0e35005937f0799275b8fc3a601')
 
 
 build() {
