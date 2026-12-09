@@ -1,8 +1,8 @@
-# Maintainers: arraen, thadah
+# Maintainers: Thadah D. Denyse <thadahdenyse@protonmail.com>
 # Contributor: Vitalii Kuzhdin <vitaliikuzhdin@gmail.com>
 pkgname="synergy3-bin"
 pkgver="3.9.1"
-pkgrel="2"
+pkgrel="3"
 pkgdesc="Share a single mouse and keyboard between multiple computers"
 url="https://symless.com/synergy"
 license=('custom:Proprietary')
@@ -32,12 +32,12 @@ _prepare() {
   token=$(grep -oP '(?<=\\"token\\":\\")[^\\"]+' "${srcdir}/page.html" | head -n1)
   rm -f "${srcdir}/cookies.txt" "${srcdir}/page.html"
   if [[ -z "$token" ]]; then
-    echo "Failed to get download token."
+    echo "Failed to get download token. The permalink may have expired."
     return 1
   fi
 
   echo "Downloading .pkg.tar.zst file with permalink token..."
-  curl -fsSL -o "${srcdir}/${_pkgfile}" "https://symless.com/synergy/api/download/${_pkgfile}?token=${token}"
+  curl -fsSL -o "${_pkgfile}" "https://symless.com/synergy/api/download/${_pkgfile}?token=${token}"
 }
 export -f _prepare
 
