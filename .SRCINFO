@@ -1,14 +1,14 @@
 pkgbase = puck
 	pkgdesc = Program for the use and computation of kinship data
-	pkgver = 2.3.70
-	pkgrel = 2
+	pkgver = 2.3.71
+	pkgrel = 1
 	url = https://www.kintip.net/
 	arch = any
 	license = GPL-1.0-or-later
 	depends = jre8-openjdk
-	source = 261-puck-2-3-70.zip::https://www.kintip.net/component/jdownloads/send/3-logiciels/261-puck-2-3-70
+	source = puck-2.3.71.zip::https://www.devinsy.fr/Puck/puck-2.3.71.zip
 	source = puck.desktop
-	sha256sums = 20414f0c57a11885b143bfdd408babb999cd08b93725ef4c7006d3f7daafe710
+	sha256sums = 75cd2c3a0a942054e21817e81e3f5b19ddf5b816f5a2c4274d1be12a646f2d77
 	sha256sums = 068e53ce69005737d84ac37dfd7a65807a149293e10655952c92b214b6c4e34e
 
 pkgname = puck
