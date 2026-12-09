@@ -1,0 +1,34 @@
+diff --git a/lib.c b/lib.c
+index d191a790..cc6d4f29 100644
+--- a/lib.c
++++ b/lib.c
+@@ -764,7 +764,8 @@ static int seq_iter_peek_oop(seq_iter_t *it, val *pval)
+ static void seq_iter_mark_oop(seq_iter_t *it)
+ {
+   gc_mark(it->ui.iter);
+-  gc_mark(it->ul.next);
++  if (it->ul.next != nao)
++    gc_mark(it->ul.next);
+ }
+ 
+ static int seq_iter_get_fast_oop(seq_iter_t *it, val *pval)
+diff --git a/tests/012/oop-seq.tl b/tests/012/oop-seq.tl
+index 3bdd5ae7..e5dbd228 100644
+--- a/tests/012/oop-seq.tl
++++ b/tests/012/oop-seq.tl
+@@ -55,6 +55,15 @@
+ (test (list-seq (new counter-fast init 0 step 1 limit 0))
+       nil)
+ 
++;; The seq_iter object created by seq-begin stores nao in ul.next
++;; until the first peek.  This used to be passed to gc_mark,
++;; crashing under NaN boxing.
++(test
++  (let ((it (seq-begin (new counter-canon init 0 step 1 limit 0))))
++    (sys:gc)
++    (seq-next it nil))
++  nil)
++
+ (defstruct integers ()
+   item to next
+   (:method length-< (me len)

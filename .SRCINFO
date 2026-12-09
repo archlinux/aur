@@ -1,6 +1,6 @@
 pkgbase = txr-git
 	pkgdesc = A programming language for convenient data munging
-	pkgver = 277.r0.b78c33f2
+	pkgver = 304.r0.4d1d63e0
 	pkgrel = 1
 	url = http://nongnu.org/txr/
 	arch = i686
@@ -12,9 +12,12 @@ pkgbase = txr-git
 	depends = libxcrypt
 	provides = txr
 	conflicts = txr
+	options = !lto
 	source = git+http://kylheku.com/git/txr.git
 	source = ftdetect.vim
+	source = txr-seq-iter-gc.patch
 	sha256sums = SKIP
 	sha256sums = b884b3d595bcc45514d4a200ad11017d54506bcb9952497c5feaa2cf87871113
+	sha256sums = 7d608096bbe9b5fdbc6d0cb2c89629f760d61c898863bdd53880ca87207f76fb
 
 pkgname = txr-git
