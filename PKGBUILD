@@ -32,6 +32,30 @@ build()
 }
 
 
+check()
+{
+   cd $srcdir/xdiff-27.0w-20260409-16729-src
+
+   # Build upstream's two test programs with the same flags as build(), so that the library isn't recompiled.
+   #
+   local _ada_flags="${CFLAGS//-Wformat}"
+   _ada_flags="${_ada_flags//-Werror=format-security}"
+
+   ADAFLAGS="$_ada_flags" gprbuild -p -P testsuite/test.gpr -cargs:C ${CFLAGS//-O2} -gargs
+
+   # The programs print their results without checking them. test1 diffs two small Ada files, and its edits must be
+   # the lines that GNU diff reports. test2 diffs two long files and must find 464 edits.
+   #
+   cd testsuite
+   ./obj/test1 > test1.out
+   ./obj/test2 > test2.out
+
+   diff -u <(diff resources/basic1.adb resources/basic2.adb | sed -n 's/^< /- /p; s/^> /+ /p') \
+           <(grep -E '^[-+] ' test1.out)
+   grep -qx 'The number of textEdit is: 464' test2.out || { cat test2.out; false; }
+}
+
+
 package()
 {
    cd $srcdir/xdiff-27.0w-20260409-16729-src
