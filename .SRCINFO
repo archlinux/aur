@@ -1,6 +1,6 @@
 pkgbase = proton-ge-git
 	pkgdesc = Custom distribution of Valves Proton with various patches (built from git)
-	pkgver = GE.Proton11.16.r16.g6ab11fa
+	pkgver = GE.Proton11.17.r20.g742ae00
 	pkgrel = 1
 	url = https://github.com/GloriousEggroll/proton-ge-custom
 	install = proton-ge-git.install
