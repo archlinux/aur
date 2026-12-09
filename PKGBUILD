@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=zeron-bin
 pkgver=0.3.27
-pkgrel=1
+pkgrel=2
 pkgdesc="A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents"
 arch=('x86_64' 'aarch64')
 url="https://zeron.sh"
@@ -28,7 +28,16 @@ sha256sums_aarch64=('853039fe44878656aa550aade43b2ba243da37ffe99bc323f03844ea63d
 package() {
     local _appdir="zeron-${pkgver}-linux-${CARCH}"
 
-    install -Dm755 "${srcdir}/${_appdir}/zeron" "${pkgdir}/usr/bin/zeron"
+    # The executable looks for zeron-engine, ui/ and plugins-builtin/ next to
+    # itself. Upstream's install.sh likewise links to zeron inside the whole
+    # release directory, so install that directory intact.
+    install -dm755 "${pkgdir}/usr/lib/zeron"
+    cp -a "${srcdir}/${_appdir}/." "${pkgdir}/usr/lib/zeron/"
+    rm -f "${pkgdir}/usr/lib/zeron/install.sh"
+
+    install -dm755 "${pkgdir}/usr/bin"
+    ln -s ../lib/zeron/zeron "${pkgdir}/usr/bin/zeron"
+
     install -Dm644 "${srcdir}/${_appdir}/zeron.png" \
         "${pkgdir}/usr/share/icons/hicolor/1024x1024/apps/zeron.png"
 
