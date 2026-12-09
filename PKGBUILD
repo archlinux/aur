@@ -48,8 +48,6 @@ package() {
 	install -Dm755 "${_appname}" "${pkgdir}/usr/bin/${_appname}"
 	install -Dm755 "usr/bin/${_appname}-desktop" "${pkgdir}/usr/bin/${_appname}-desktop"
 
-	install -Dm644 "usr/lib/${_appname}-desktop/assets/app_icon.png" "${pkgdir}/usr/lib/${_appname}-desktop/assets/app_icon.png"
-
 	install -Dm644 "usr/share/applications/${_appname}-desktop.desktop" "${pkgdir}/usr/share/applications/${_appname}-desktop.desktop"
 
 	install -Dm644 "usr/share/icons/hicolor/512x512/apps/${_appname}-desktop.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${_appname}-desktop.png"
