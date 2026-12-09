@@ -36,7 +36,7 @@ package() {
 
   # Tauri resource dir; the exact path (spaces included) is what the app looks up
   install -dm755 "${pkgdir}/usr/lib"
-  cp -r --no-preserve=ownership "lib/${_appname}" "${pkgdir}/usr/lib/"
+  cp -R --no-preserve=ownership "lib/${_appname}" "${pkgdir}/usr/lib/"
   find "${pkgdir}/usr/lib/${_appname}" -type d -exec chmod 755 {} +
   find "${pkgdir}/usr/lib/${_appname}" -type f -exec chmod 644 {} +
   chmod 755 "${pkgdir}/usr/lib/${_appname}/engine/liborender.so.0"
