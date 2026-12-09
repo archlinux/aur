@@ -1,9 +1,9 @@
 pkgname=1password-beta
 
-_tarver=8.12.48-24.BETA
+_tarver=8.12.50-18.BETA
 _tar="1password-${_tarver}.x64.tar.gz"
 pkgver=${_tarver//-/_}
-pkgrel=24
+pkgrel=18
 conflicts=('1password' '1password-beta-bin')
 pkgdesc="Password manager and secure wallet"
 arch=('x86_64')
@@ -12,8 +12,8 @@ license=('LicenseRef-1Password-Proprietary')
 options=(!strip)
 install="1password.install"
 source=(https://downloads.1password.com/linux/tar/beta/${CARCH}/${_tar}{,.sig})
-sha256sums=('c1753ab40b01c4a1a1095c72a0b3bae9e68fdf41c4f5689bcc019d7fd6f7414e'
-            '071f5d07d6bdf3420923ffde8390d544929970712a99b85a56503b12d72857d6'
+sha256sums=('745df0ac6174b1fda63cf138c6ebeb3f5b0e696d2b2f01204d156f51c85dcd63'
+            '69931b5173639352090e43ddbd21c31ef7f5ec7ef32fe703ac27f29438582d7f'
 )
 validpgpkeys=('3FEF9748469ADBE15DA7CA80AC2D62742012EA22')
 
