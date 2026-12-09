@@ -19,7 +19,7 @@ pkgbase = trapezist
 	depends = libadwaita
 	depends = libmupdf
 	depends = pango
-	source = git+https://github.com/arrufat/trapezist.git#tag=v0.2.0
-	sha256sums = 0a394928a7950c4ddb05fceceaa30e792764ee3c187324879e6e049ef1db03b4
+	source = git+https://github.com/arrufat/trapezist.git#tag=0.2.0
+	sha256sums = e1aeafe59d0d113c31be1a956d3eae42d8d4347f15ed16a1bc8de43f239154d4
 
 pkgname = trapezist

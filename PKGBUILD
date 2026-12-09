@@ -10,8 +10,8 @@ license=('AGPL-3.0-or-later')
 depends=('cairo' 'glib2' 'glibc' 'graphene' 'gtk4' 'hicolor-icon-theme' 'libadwaita' 'libmupdf' 'pango')
 makedepends=('gettext' 'git' 'pkgconf' 'zig')
 # From the tag in git rather than a tarball; the checksum pins the tag's commit
-source=("git+$url.git#tag=v$pkgver")
-sha256sums=('0a394928a7950c4ddb05fceceaa30e792764ee3c187324879e6e049ef1db03b4')
+source=("git+$url.git#tag=$pkgver")
+sha256sums=('e1aeafe59d0d113c31be1a956d3eae42d8d4347f15ed16a1bc8de43f239154d4')
 
 _zig_build() {
   ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global-cache" zig build \
