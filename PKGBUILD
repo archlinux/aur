@@ -1,7 +1,7 @@
 # Maintainer: WgpArch <wgparch@riseup.net>
 pkgname=aur-security-dashboard
-pkgver=1.4.0
-pkgrel=2
+pkgver=1.5.0
+pkgrel=1
 pkgdesc="A forensic-grade, local SIEM dashboard for Arch Linux to monitor system integrity, audit AUR packages, and hunt anomalies."
 arch=('any')
 url="https://github.com/WgpArch/aur-security-dashboard"
