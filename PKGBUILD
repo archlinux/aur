@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A terminal app for GitHub that feels like opening a repo in your browser"
 
-pkgver=0.0.2
+pkgver=0.0.3
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,9 +27,9 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums=('ebdf7f54f2a527f1a55b382af542ef48d7144661f6f33266b8bb5a6e6282a5fe')
-sha256sums_x86_64=('9515a11885fde2a4af4aa37db3e1915d4be400a7e6f3937fcdd8343d5c1def20')
-sha256sums_aarch64=('65564ea18d93ee1c421a10045903f8a1ab1b0cf7e8dde0638dfadab591048845')
+sha256sums=('4f043e353f53d4a19f9e056280765bdc1b6d76761b5f0c5f8755e4dd39ca356e')
+sha256sums_x86_64=('d0a18d75dc2d187fa326ceebdaa8d880a15852bb9e7e5f7ae52853172ed1c481')
+sha256sums_aarch64=('c271379d22456756cd01f3c8f9a8bc65214060f936693ef8365518070876159b')
 
 
 case ${CARCH} in
