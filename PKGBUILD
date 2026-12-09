@@ -2,7 +2,7 @@
 
 _gemname=solargraph
 pkgname=ruby-$_gemname
-pkgver=0.62.2
+pkgver=0.63.0
 pkgrel=1
 pkgdesc="A Ruby language server"
 arch=(any)
@@ -52,9 +52,9 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/castwide/${_gemname}/archive/v${pkgver}.tar.gz"
   "gemspec-compatibility.patch"
 )
-sha256sums=('b9b1230439353c0b2b00d5922f907daa79d503662e93f59232e5e18bb3d2f3a1'
+sha256sums=('38e2fb428b3daa9083d7855979008ec1b88516a228eb8b88b5e677f54c3182cd'
             'a7b453c20228bcab72939e611cb7abc6598adfafdae664a5930dbb5d7afc203c')
-b2sums=('fa47e53ce279284f3397d885c3030025cbba67413b522db094348988df7aa60770a232ad383f92287711dda1c31c391b8572efbc82ee9033b28587013d0b1fbb'
+b2sums=('5a2722d5238f90c1cb74300ab95488476500585a0fc45563202cf5c457c78bce9cb034d849d4c9a7ccd7d481dc2a68c002e4c2c2e723666e9475aff79e3c013f'
         'abaa9f5ef3b0924596b9665389e930bbcf35f0253e8e48496f36cf7f1156da8ff8f64db93655f173b237706a4a70c912dc1024a903f5f79e1997384a5464b50b')
 
 prepare() {
