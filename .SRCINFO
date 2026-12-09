@@ -1,0 +1,24 @@
+pkgbase = protide-bin
+	pkgdesc = Native desktop API testing tool - HTTP, GraphQL, WebSocket, gRPC, tRPC, Socket.IO
+	pkgver = 0.1.0rc1
+	pkgrel = 1
+	url = https://dreygur.js.org/protide/
+	arch = x86_64
+	license = MIT
+	depends = gcc-libs
+	depends = glibc
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = openssl
+	depends = vulkan-icd-loader
+	optdepends = wayland: Wayland sessions
+	provides = protide
+	conflicts = protide
+	options = !debug
+	source = https://github.com/dreygur/protide/releases/download/v0.1.0-rc.1/protide-v0.1.0-rc.1-x86_64-linux.tar.gz
+	source = https://raw.githubusercontent.com/dreygur/protide/v0.1.0-rc.1/LICENSE
+	sha256sums = 3c673100ff215fc5d00fef9bf45385fafb038aceb71776c28baf61565024be80
+	sha256sums = 8faf91fdd995c34f7a33b955b28c02075d203b7c6686a79a704d68b1c52a799f
+
+pkgname = protide-bin
