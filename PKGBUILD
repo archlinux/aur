@@ -6,7 +6,7 @@
 
 pkgname=amp-desktop-bin
 _pkgname=amp-desktop
-pkgver=0.1.29947201
+pkgver=0.1.29947561
 pkgrel=1
 pkgdesc='Amp, the frontier coding agent, as a desktop app'
 arch=('x86_64' 'aarch64')
@@ -25,8 +25,8 @@ source_x86_64=("${_pkgname}-${pkgver}-x86_64.deb::${_url}-amd64.deb")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.deb::${_url}-arm64.deb")
 noextract=("${_pkgname}-${pkgver}-x86_64.deb" "${_pkgname}-${pkgver}-aarch64.deb")
 # Publishing (.buildkite/scripts/linux-desktop-build.sh) sets these to the debs' checksums.
-sha256sums_x86_64=('d16c1337e4400b7783e32a55a44dc9fad19f5f35b6ee5c6f4c7eb1e7d356f2c2')
-sha256sums_aarch64=('d7c7e784bb583b786876f5908e5f445dcedf756287f95ce349ff62f8b2051697')
+sha256sums_x86_64=('fd6b28729b2f9f6b0197b874e6f54c0bda273142908a4963c8cdb6b69415eed8')
+sha256sums_aarch64=('c7d3c0f78c9686603fade639f93715113d954f0cd25bcb82c752a005a1102073')
 
 package() {
 	bsdtar -xOf "${_pkgname}-${pkgver}-${CARCH}.deb" 'data.tar.*' | bsdtar -xf - -C "${pkgdir}"
