@@ -11,6 +11,7 @@ license=(Zlib)
 
 depends=(gcc-ada sdl2 sdl2_ttf sdl2_image)
 makedepends=(gprbuild)
+checkdepends=(aunit)
 options=(!lto)   # The static library would otherwise ship slim LTO objects, which makepkg strips.
 
 source=(https://github.com/ada-game-framework/sdlada/archive/refs/tags/v$pkgver.tar.gz)
@@ -37,6 +38,24 @@ build()
   _make -j1
 }
 
+
+check()
+{
+  cd $srcdir/$pkgname-$pkgver
+  cd build/gnat
+
+  # Run the unit tests, which need no display or audio. Use the same flags as build(), so that the library isn't
+  # recompiled.
+  #
+  _make unit_tests
+  gen/release/unit_tests/unit_tests > unit_tests.log
+  cat unit_tests.log
+
+  # The test runner exits with success even when tests fail, so check its summary.
+  #
+  grep -q '^Failed Assertions: *0 *$' unit_tests.log
+  grep -q '^Unexpected Errors: *0 *$' unit_tests.log
+}
 
 package() 
 {

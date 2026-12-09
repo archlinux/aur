@@ -5,6 +5,7 @@ pkgbase = sdlada
 	url = https://github.com/Lucretia/sdlada
 	arch = x86_64
 	license = Zlib
+	checkdepends = aunit
 	makedepends = gprbuild
 	depends = gcc-ada
 	depends = sdl2
