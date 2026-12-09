@@ -3,7 +3,7 @@
 # Source package - builds from source
 
 pkgname=fresh-editor
-pkgver=0.5.10
+pkgver=0.5.11
 pkgrel=1
 pkgdesc="A lightweight, fast terminal-based text editor with LSP support and TypeScript plugins"
 url="https://sinelaw.github.io/fresh/"
@@ -20,7 +20,7 @@ conflicts=("fresh-editor-bin")
 # version coupling; Rust's own LTO (profile.release) is unaffected.
 options=('!debug' '!lto')
 source=("fresh-editor-${pkgver}-source.tar.gz::https://github.com/sinelaw/fresh/releases/download/v${pkgver}/fresh-editor-${pkgver}-source.tar.gz")
-sha256sums=("7390718794b6561db7c7b6b13fae195049f794888a0e84795e29975492b2a8ee")
+sha256sums=("e5d0934e43990498dab78ce6059bdda5edb0d8f3cf6cb3aee6043c160f8aea2d")
 
 prepare() {
     cd "fresh-$pkgver"
