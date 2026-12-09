@@ -1,6 +1,6 @@
 pkgbase = ochami-bin
 	pkgdesc = Command line interface for OpenCHAMI services
-	pkgver = 0.11.0
+	pkgver = 0.11.1
 	pkgrel = 1
 	url = https://github.com/openchami/ochami
 	license = MIT
@@ -11,10 +11,10 @@ pkgbase = ochami-bin
 	provides = ochami
 	backup = etc/ochami/config.yaml
 	arch = aarch64
-	source_aarch64 = ochami-bin_0.11.0_aarch64.tar.gz::https://github.com/openchami/ochami/releases/download/v0.11.0/ochami_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 536019706808c0442668c9444d862922147da828fbb89a83de8c295f2b3ce2ff
+	source_aarch64 = ochami-bin_0.11.1_aarch64.tar.gz::https://github.com/openchami/ochami/releases/download/v0.11.1/ochami_Linux_arm64.tar.gz
+	sha256sums_aarch64 = fbf8422d3894a1ef311bbbcbeaae3349094000c907b7231eb96bcaa632e30728
 	arch = x86_64
-	source_x86_64 = ochami-bin_0.11.0_x86_64.tar.gz::https://github.com/openchami/ochami/releases/download/v0.11.0/ochami_Linux_x86_64v1.tar.gz
-	sha256sums_x86_64 = 04cf7e28c3192f137f986ccd78aeeb900bd83fad840b83528d617084c0fc89da
+	source_x86_64 = ochami-bin_0.11.1_x86_64.tar.gz::https://github.com/openchami/ochami/releases/download/v0.11.1/ochami_Linux_x86_64v1.tar.gz
+	sha256sums_x86_64 = 4d4c83a0dd376396980fd62638f19b95f8ceb678db7d1c01fd0b81beb160c317
 	
 pkgname = ochami-bin

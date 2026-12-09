@@ -2,7 +2,7 @@
 # Maintainer: Devon T. Bautista <devonb@lanl.gov>
 
 pkgname='ochami-bin'
-pkgver=0.11.0
+pkgver=0.11.1
 pkgrel=1
 pkgdesc='Command line interface for OpenCHAMI services'
 url='https://github.com/openchami/ochami'
@@ -14,10 +14,10 @@ optdepends=('bash-completion: for bash completion support' 'jq: for pretty-print
 backup=('etc/ochami/config.yaml')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/openchami/ochami/releases/download/v${pkgver}/ochami_Linux_arm64.tar.gz")
-sha256sums_aarch64=('536019706808c0442668c9444d862922147da828fbb89a83de8c295f2b3ce2ff')
+sha256sums_aarch64=('fbf8422d3894a1ef311bbbcbeaae3349094000c907b7231eb96bcaa632e30728')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/openchami/ochami/releases/download/v${pkgver}/ochami_Linux_x86_64v1.tar.gz")
-sha256sums_x86_64=('04cf7e28c3192f137f986ccd78aeeb900bd83fad840b83528d617084c0fc89da')
+sha256sums_x86_64=('4d4c83a0dd376396980fd62638f19b95f8ceb678db7d1c01fd0b81beb160c317')
 
 package() {
   # Binary
