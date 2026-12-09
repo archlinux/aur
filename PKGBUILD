@@ -3,7 +3,7 @@
 # For the latest master HEAD instead, use sidemark-git (PKGBUILD in the repo root).
 # pkgver + sha256sums are updated by publish.sh on every release.
 pkgname=sidemark
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="PDF viewer and annotator with a live markdown notes sidebar"
 arch=('any')
@@ -32,7 +32,7 @@ optdepends=(
 )
 conflicts=('sidemark-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('d918d00768beb04a592e63845a0b74dc5b87ffa9052c5d5d92ad4d0fb0130b4a')
+sha256sums=('44aa39dc7b74b3b22b5cc43cbfbe874f98bb65e4312732a13cec748eb1f77e81')
 
 package() {
     cd "$srcdir/$pkgname-$pkgver"

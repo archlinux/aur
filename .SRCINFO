@@ -1,6 +1,6 @@
 pkgbase = sidemark
 	pkgdesc = PDF viewer and annotator with a live markdown notes sidebar
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/brokkoli71/sidemark
 	arch = any
@@ -21,7 +21,7 @@ pkgbase = sidemark
 	optdepends = qrencode: show a QR code to share the PDF to a phone
 	optdepends = jq: recent-files menu for the walker launcher
 	conflicts = sidemark-git
-	source = sidemark-0.7.0.tar.gz::https://github.com/brokkoli71/sidemark/archive/refs/tags/0.7.0.tar.gz
-	sha256sums = d918d00768beb04a592e63845a0b74dc5b87ffa9052c5d5d92ad4d0fb0130b4a
+	source = sidemark-0.8.0.tar.gz::https://github.com/brokkoli71/sidemark/archive/refs/tags/0.8.0.tar.gz
+	sha256sums = 44aa39dc7b74b3b22b5cc43cbfbe874f98bb65e4312732a13cec748eb1f77e81
 
 pkgname = sidemark
