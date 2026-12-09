@@ -1,7 +1,7 @@
 # Maintainer: duanluan <duanluan@outlook.com>
 
 pkgname=uuway-bin
-pkgver=1.5.8
+pkgver=1.5.9
 pkgrel=1
 pkgdesc='UU Remote Linux host (prebuilt binary)'
 arch=('x86_64')
@@ -56,7 +56,7 @@ conflicts=('uuway' 'uuway-git')
 options=('!strip' '!debug')
 install=uuway-bin.install
 source_x86_64=("uuway-${pkgver}-1-x86_64.pkg.tar.zst::https://github.com/GaryOAO/UUWay/releases/download/v${pkgver}/uuway-${pkgver}-1-x86_64.pkg.tar.zst")
-sha256sums_x86_64=('a1ec5599af5a2a45f2e459f87de4e67b47b7b8c6f26db46e590ff962d23be8f5')
+sha256sums_x86_64=('18b874d3839c25c34d17d6526521a24f9fbe83dc075d93d2c7356b855d96a040')
 
 package() {
   # Repack upstream's own Arch package as-is.
