@@ -4,7 +4,7 @@ pkgbase=gpr
 pkgdesc='Parser for Ada GPR project files.'
 pkgname=(gpr gpr2tools)
 pkgver=27.0w
-pkgrel=4
+pkgrel=5
 
 _srcname=gpr2-27.0w-20260324-164D3-src
 
@@ -36,6 +36,10 @@ prepare()
     cd "$srcdir/$_srcname"
 
     sed -i 's/libexec/lib/g' tools/projects/gpr2tools.gpr
+
+    # Fix a typo for the ':samp:' role, which shows as raw text in the GPRbuild user's guide. Fixed upstream since.
+    #
+    sed -i 's/:smap:/:samp:/g' doc/gprbuild_ug/companion_tools.rst
 }
 
 
@@ -58,17 +62,19 @@ build()
     make -j1     # Building w/o -j1 can cause gcc to crash.
 
 
-    ## Generate documentation.
+    ## Generate documentation. Its output goes to log files, so show their ends if it fails.
     #
     make -C doc \
          html pdf \
          1>build-docs-warnings.log \
-         2>build-docs-errors.log
+         2>build-docs-errors.log \
+      || { tail -n 40 build-docs-warnings.log build-docs-errors.log; false; }
 
     make -C doc/gpr2_user_manual \
          all \
          1>build-user_manual-warnings.log \
-         2>build-user_manual-errors.log
+         2>build-user_manual-errors.log \
+      || { tail -n 40 build-user_manual-warnings.log build-user_manual-errors.log; false; }
 }
 
 
