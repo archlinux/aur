@@ -1,3 +1,4 @@
 [sourcetrail]
 source = "git"
 git = "https://github.com/petermost/Sourcetrail.git"
+include_regex = '[\d.]+'
