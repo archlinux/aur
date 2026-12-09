@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=mc-router-bin
-pkgver=1.57.2
+pkgver=1.57.3
 pkgrel=1
 pkgdesc="Route Minecraft client connections to backend servers by requested address"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/mc-router_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/mc-router_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('f7646432e0a0dcfd28589d2288d60464c8b970d013cef3101667cf393a01110a')
-sha256sums_aarch64=('324487eb1433e18c580c36bc1d115004e2bb40fe09e08e8507e3e4dd900211e7')
+sha256sums_x86_64=('e2662dbac3b1cc79f36f8999a7affd1cfb18a42aea0dfe378fa8507c8f0039ff')
+sha256sums_aarch64=('8821afe230ed25bb7d60b5b7e3ca4a579880435334a533a6e23bc03453d6a6a7')
 
 package() {
   install -Dm755 "mc-router" "${pkgdir}/usr/bin/mc-router"
