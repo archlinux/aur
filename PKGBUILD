@@ -4,7 +4,7 @@ pkgname=libsignal-client
 _pkgname=libsignal
 _libname=libsignal_jni
 _java_version=25
-pkgver=0.106.1
+pkgver=0.108.8
 pkgrel=1
 pkgdesc='Library for the Signal Protocol.'
 url="https://github.com/signalapp/${_pkgname}"
@@ -22,7 +22,7 @@ source=(
     #"boringssl::git+https://github.com/google/boringssl.git"
 )
 
-sha512sums=('195735794125ea781bb826bf9569095e6b36dc5254c940fca2db72feda9c9fb11cdc2c63c96ab43b006234a140e9cc71d6f59cae6101dbeead0bc54f6513909d'
+sha512sums=('fa1fd8da0f56427feb866ce66ba501065a3bf159b1104be4da5b541f099db4d29b4a57f35fb2631986aec9cc4dfc24466096fcecd1d906562b92ec31329ccff9'
             'SKIP'
             'SKIP'
             'SKIP')
