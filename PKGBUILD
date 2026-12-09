@@ -6,7 +6,7 @@
 # detects new releases via releases.atom and moves _tag/pkgver forward
 # together via pre_build_script (see lilac.yaml).
 # Torch/torchaudio come exclusively from the gfx90a-only AMD prebuilt stack
-# (python-pytorch-rocm-gfx90a-bin, which provides python-pytorch and
+# (python-pytorch-rocm-gfx90a, which provides python-pytorch and
 # python-torchaudio) — do not substitute the generic CPU/CUDA builds.
 # Upstream declares "modelscope" as a hard dependency; the CLI's default
 # --hub ms download path needs it, so it stays in depends (its AUR package is
@@ -23,7 +23,7 @@ license=('MIT')
 depends=(
   'python>=3.11'
   # gfx90a-only torch 2.15 / torchaudio 2.11 with MI210 kernels.
-  'python-pytorch-rocm-gfx90a-bin'
+  'python-pytorch-rocm-gfx90a'
   # audio / numerics core
   'python-numpy'
   'python-scipy'
@@ -60,8 +60,8 @@ optdepends=(
   'python-umap-learn: cam++ speaker diarization UMAP clustering backend'
 )
 makedepends=('git' 'python-build' 'python-installer' 'python-setuptools' 'python-wheel')
-provides=('funasr')
-conflicts=('funasr')
+provides=('funasr' 'funasr-rocm')
+conflicts=('funasr' 'funasr-rocm-git' 'funasr-rocm')
 source=(
   "funasr::git+https://github.com/modelscope/FunASR.git#tag=$_tag"
   funasr-gfx90a-example.md

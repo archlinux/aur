@@ -1,7 +1,19 @@
-# 默认忽略全部内容，再逐项排除（白名单）
+# 默认忽略全部内容，再逐项排除（白名单）需要提交的文件
+#
 *
+#
+*
+
+# --- 需要提交的文件 ---
+# 注意：.SRCINFO 故意不列白名单——umbrella 仓库不跟踪它，
+# lilac 推 AUR 时即时生成（见仓库根 .gitignore 与 LILAC.md）
 !.gitignore
 !PKGBUILD
-!.SRCINFO
+!lilac.yaml
 !funasr-gfx90a-example.md
 !funasr-lazy-kaldiio.patch
+
+# LICENSES/ 目录（父目录被 * 忽略，必须先放开目录本身）
+!LICENSE/
+!LICENSES/
+!LICENSES/*
