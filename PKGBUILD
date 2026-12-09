@@ -18,7 +18,7 @@
 pkgname=python-rocm-gfx1035
 _rocmver=10.2.0
 pkgver=10.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc='AMD ROCm Python wheel layer for gfx1035: rocm[libraries,device-gfx1035] incl. amdsmi bindings'
 arch=('x86_64')
 url='https://repo.amd.com/rocm/'
@@ -43,7 +43,7 @@ source=(
   "rocm_sdk_libraries-${_rocmver}-py3-none-linux_x86_64.whl::https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-libraries/rocm_sdk_libraries-${_rocmver}-py3-none-linux_x86_64.whl"
   "rocm_sdk_device_gfx1035-${_rocmver}-py3-none-linux_x86_64.whl::https://stable.repo.amd.com/rocm/whl-next/rocm-sdk-device-gfx1035/rocm_sdk_device_gfx1035-${_rocmver}-py3-none-linux_x86_64.whl"
 )
-sha512sums=( '9b8eb7a62c6b44898b790a19571005a3f9ac757073fcbcfcf2174e595b5e6ae200498d35176c9f688ac182371e881d3e18805ecb0321ec5be367171fcc526c0b'
+sha512sums=('9b8eb7a62c6b44898b790a19571005a3f9ac757073fcbcfcf2174e595b5e6ae200498d35176c9f688ac182371e881d3e18805ecb0321ec5be367171fcc526c0b'
             'f0460e5eb6dd5e68f0be89b3284f54f9f7bc3e037969a96bde06ee8e7f80323fcfae343ad3719f9c865965240a2cf4f0d6a5b75533dc7bf8ad01a1f6889ee438'
             '9302c8281223e75a9fb39adf40a39755146fcf8016195eeca1f4f9b7b894a62db45ddeb2ccc976c65454c90504faf70a9efd317739ec8c8e11f345730a70d9c9'
             '430011d6be43015d39ce02b8b0acef80aa179917fe67a42fd8af93173f5f9c0ac3240954593b36dce69680314a4b00d7c4247c0865538fd385a40d1bb7e986df')
