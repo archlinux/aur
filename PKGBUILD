@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=data-peek
 _pkgname=Data-Peek
-pkgver=0.40.0
+pkgver=0.41.0
 _electronversion=38
 _nodeversion=24
 pkgrel=1
@@ -20,7 +20,6 @@ makedepends=(
 	'git'
 	'gendesk'
 	'jq'
-	'imagemagick'
 )
 optdepends=(
 	'ollama'
@@ -30,8 +29,8 @@ source=(
 	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('88c0269ea9532a2fcd372649b485e37d6d0f47407cc515178fad3927b2cde72b'
-            '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
+sha256sums=('9b97c6c8f116b164d3f8f42baf8041c42ff7cccae2ffdb7aee682ab6c36e4a89'
+            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
 	local _d _f _t _bt= _best= _bs=0
@@ -45,7 +44,7 @@ _get_project_dir() {
 		for _f in "${_d}"/forge.config.*; do [[ -e ${_f} ]] && _t=electron-forge; done
 		for _f in "${_d}"/electron-builder.{yml,yaml,json,json5,toml}; do [[ -e ${_f} ]] && _t=electron-builder; done
 		(( 1 + (${#_t} > 0) > _bs )) && { _best=${_d}; _bt=${_t}; _bs=$((1 + (${#_t} > 0))); }
-	done < <(find "${srcdir}" \( -name '.*' -o -name node_modules \) -prune -o -type f -name package.json -printf '%h\n' 2>/dev/null)
+	done < <(find "${srcdir}" \( -name '.*' -o -name node_modules -o -name resources \) -prune -o -type f -name package.json -printf '%h\n' 2>/dev/null)
 	[[ -n ${_best} ]] || { echo "ERROR: no package.json depending on electron under ${srcdir}" >&2; return 1; }
 	[[ ${1} == tool ]] && printf '%s\n' "${_bt}" || printf '%s\n' "${_best}"
 }
@@ -66,14 +65,17 @@ _get_electron_version() {
 	(( ${_v} == _electronversion )) && echo -e "\033[1;32mElectron version: ${_v}\033[0m" || echo -e "\033[1;31mElectron version: ${_v} (expected ${_electronversion})\033[0m"
 }
 _delete_other_arch_files() {
-	local _archrem=$([[ "${CARCH}" == "aarch64" ]] && echo x64 || echo arm)
-	find "$(_get_app_dir)" -mindepth 1 -type d \
-		\( -name '*darwin*' -o -name '*android*' -o -name "*bsd*" -o -name "*musl*" -o -name "*loong*" -o -name "*riscv*" -o -name 'win32*' -o -name "*ia32*" -o -name "*${_archrem}*" \) \
-		-prune -exec rm -rf {} +
-	find "$(_get_app_dir)" -mindepth 1 -type f \
-		\( -name '*darwin*.node' -o -name '*android*.node' -o -name 'win32*.node' -o -name "*ia32*.node" -o -name "*${_archrem}*.node" \) \
-		-prune -exec rm -rf {} +
-	rm -rf "$(_get_app_dir)/resources/default_app.asar"
+	local _re='darwin|macos|android|bsd|musl|loong|riscv|win32|ia32'
+	if [[ ${CARCH} == aarch64 ]]; then
+		_re+='|x64|amd64|x86_64'
+	else
+		_re+='|arm64|aarch64|armv7'
+	fi
+	find "$(_get_app_dir)" -mindepth 1 -regextype posix-extended \
+		\( -iregex ".*/[^/]*(${_re})[^/]*\$" \
+		-o -iregex '.*/resources/(app-update\.yml|default_app\.asar)$' \
+		-o -iregex '.*/resources/(package-type|apparmor-profile)$' \
+		\) -prune -exec rm -rf {} +
 }
 _set_electron_build_env() {
 	export ELECTRON_DIST="/usr/lib/electron${_electronversion}"
@@ -82,46 +84,45 @@ _set_electron_build_env() {
 	export ELECTRON_BUILDER_OFFLINE=true
 	export SYSTEM_ELECTRON_VERSION="$(electron${_electronversion} -v | sed 's/^v//')"
 }
-_set_pnpm_build_env() {
+_set_build_cache() {
 	export HOME="${srcdir}/.home"
 	export XDG_CACHE_HOME="${HOME}/.cache"
 	export XDG_CONFIG_HOME="${HOME}/.config"
 	export XDG_DATA_HOME="${HOME}/.local/share"
 	export XDG_STATE_HOME="${HOME}/.local/state"
-	export PNPM_HOME="${HOME}/.pnpm/bin"
-	export pnpm_config_cache_dir="${HOME}/.pnpm_cache"
-	export pnpm_config_store_dir="${HOME}/.pnpm_store"
-	export pnpm_config_global_dir="${HOME}/.pnpm/global"
-	export pnpm_config_state_dir="${HOME}/.pnpm/state"
-	export pnpm_config_node_linker=hoisted
-	export pnpm_config_minimum_release_age=0
-	export pnpm_config_update_notifier=false
-	export COREPACK_NPM_REGISTRY="${COREPACK_NPM_REGISTRY:-${NPM_CONFIG_REGISTRY:-https://registry.npmjs.org}}"
-	export COREPACK_HOME="${HOME}/.corepack"
-	mkdir -p "${HOME}" "${PNPM_HOME}" "${pnpm_config_cache_dir}" "${pnpm_config_store_dir}" "${pnpm_config_global_dir}" "${pnpm_config_state_dir}" "${COREPACK_HOME}"
-	export PATH="${PNPM_HOME}:${PATH}"
-	local _detected=""
-	local _pkgjson="$(_get_project_dir)/package.json"
-	if [ -f "${_pkgjson}" ]; then
-		_detected="$(grep -o '"packageManager"[^,]*' "${_pkgjson}" 2>/dev/null | grep -oE 'pnpm@[^"+]+' | head -n1 | sed 's/^pnpm@//')"
-		if [ -z "${_detected}" ]; then
-			_detected="$(grep -oE '"pnpm"[[:space:]]*:[[:space:]]*"[^"]+"' "${_pkgjson}" 2>/dev/null | grep -oE '[0-9][0-9.]*' | head -n1)"
-		fi
-	fi
-	local _ver="${_pnpmver:-${_detected}}"
-	if [ -n "${_ver}" ]; then
-		npm install -g "pnpm@${_ver}" --prefix "${HOME}/.pnpm" \
-			--registry "${COREPACK_NPM_REGISTRY}"
-	fi
+	mkdir -p "${HOME}" "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_DATA_HOME}" "${XDG_STATE_HOME}"
 }
+_set_pnpm_build_env() {
+	_set_build_cache
+		export PNPM_HOME="${HOME}/.pnpm/bin" pnpm_config_cache_dir="${HOME}/.pnpm_cache" \
+		pnpm_config_store_dir="${HOME}/.pnpm_store" pnpm_config_global_dir="${HOME}/.pnpm/global" \
+		pnpm_config_state_dir="${HOME}/.pnpm/state" pnpm_config_node_linker=hoisted \
+		pnpm_config_minimum_release_age=0 pnpm_config_update_notifier=false \
+		pnpm_config_block_exotic_subdeps=false pnpm_config_strict_dep_builds=false \
+		COREPACK_HOME="${HOME}/.corepack" npm_config_cache="${HOME}/.npm_cache"
+	export COREPACK_NPM_REGISTRY="${COREPACK_NPM_REGISTRY:-${NPM_CONFIG_REGISTRY:-https://registry.npmjs.org}}"
+	export npm_config_registry="${COREPACK_NPM_REGISTRY}"
+	mkdir -p "${PNPM_HOME}" "${pnpm_config_cache_dir}" "${pnpm_config_store_dir}" "${pnpm_config_global_dir}" "${pnpm_config_state_dir}" "${COREPACK_HOME}" "${npm_config_cache}"
+	export PATH="${PNPM_HOME}:${PATH}"
+	local _pkgjson="$(_get_project_dir)/package.json" _ver
+	_ver="${_pnpmver:-$(grep -o '"packageManager"[^,]*' "${_pkgjson}" 2>/dev/null | grep -oE 'pnpm@[^"+]+' | head -n1 | sed 's/^pnpm@//')}"
+	[ -n "${_ver}" ] || _ver="$(grep -oE '"pnpm"[[:space:]]*:[[:space:]]*"[^"]+"' "${_pkgjson}" 2>/dev/null | grep -oE '[0-9][0-9.]*' | head -n1)"
+	[ -n "${_ver}" ] && npm install -g "pnpm@${_ver}" --prefix "${HOME}/.pnpm" --registry "${COREPACK_NPM_REGISTRY}" || :
+}
+makedepends+=('imagemagick')
 _generate_icons() {
-	local _src="$(_get_project_dir)/apps/desktop/resources/icon.png" _s _max _last=0 _sizes=()
-	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
-	for (( _s=16; _s<=_max; _s*=2 )); do
-		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }
-	done
-	for _s in "${_sizes[@]}"; do
-		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname}.png"
+	local _src _dir _max _size
+	_src="$(_get_project_dir)/resources/icon.png"
+	_dir="${pkgdir}/usr/share/icons/hicolor"
+	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
+	for _size in 16 24 32 48 64 96 128 256 512 1024; do
+		(( _size <= _max )) || continue
+		install -d "${_dir}/${_size}x${_size}/apps"
+		magick "$_src" -background none -filter Lanczos \
+			-resize "${_size}x${_size}^" -gravity center \
+			-extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 \
+			"${_dir}/${_size}x${_size}/apps/${pkgname}.png"
 	done
 }
 prepare() {
@@ -141,12 +142,14 @@ prepare() {
 	_set_electron_build_env
 	_set_pnpm_build_env
 	jq --arg ver "${SYSTEM_ELECTRON_VERSION}" '.devDependencies.electron = $ver' package.json > package.json.tmp && mv package.json.tmp package.json
-	find ./ -type f -name "pnpm-lock.yaml" -exec rm -rf {} +
+	find ./ -type f -name "pnpm-lock.yaml" -delete
+	cp ../../LICENSE.md ./
 	export NODE_ENV=development
+	cd ../../
 	pnpm install
 }
 build() {
-	cd "$(_get_project_dir)/apps/desktop"
+	cd "$(_get_project_dir)"
 	_ensure_local_nvm
 	_set_electron_build_env
 	_set_pnpm_build_env
