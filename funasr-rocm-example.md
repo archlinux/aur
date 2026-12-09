@@ -38,7 +38,7 @@ funasr 会议.wav --spk --timestamps -f json
 
 # 指定模型与语言
 funasr 录音.wav --model paraformer --language zh
-funasr 讲座.wav --model fun-asr-nano --hub hf      # 需要 optdepends python-transformers
+funasr 讲座.wav --model fun-asr-nano --hub hf      # LLM 模型，随包已依赖 transformers
 ```
 
 内置四个模型 preset：`sensevoice`（默认）、`paraformer`、`paraformer-en`、
@@ -90,16 +90,21 @@ python -c 'import torch; print(torch.__version__, torch.version.hip,
 
 提前 `funasr xxx.wav --verbose` 跑一次即可完成下载；之后离线可用。
 
-## 6. 可选依赖与已知边界
+## 6. 依赖与已知边界
 
-| 缺什么 | 影响 |
+以下随包作为必选依赖安装，无需手动补装：
+
+| 依赖 | 用途 |
 |---|---|
-| `python-transformers`（optdepends） | `--model fun-asr-nano` 及 Qwen/LLM 系列模型不可用，其余四模型无感 |
-| `python-vllm-rocm-arch-bundle`（optdepends） | FunASR JEV 模型的本地 vLLM 加速引擎（按 GPU 选择对应实现） |
-| `python-hydra-core`（optdepends） | `funasr-train` / `funasr-hydra` / `funasr-export` 入口不可用 |
-| `python-umap-learn`（optdepends） | cam++ 说话人日志的 UMAP 聚类后端 |
+| `python-transformers` | `--model fun-asr-nano` 及 Qwen/LLM 系列模型 |
+| `python-hydra-core` | `funasr-train` / `funasr-hydra` / `funasr-export` 入口 |
+| `python-tensorboardx` | `funasr-train` 训练日志 |
+| `python-umap-learn` | cam++ 说话人日志的 UMAP 聚类后端 |
 
-`import funasr` 对缺失的可选模块是容错的（记录在
+唯一的 optdepend 是 `python-vllm-rocm-arch-bundle`：FunASR JEV 模型的
+vLLM 加速引擎（按 GPU 选择对应实现），不装不影响其余功能。
+
+`import funasr` 对少数未随包安装的边缘模块仍是容错的（记录在
 `funasr.get_import_errors()`，不中断）；只有真正调用到对应模型/入口才会报错。
 
 ## 7. 机制与维护
