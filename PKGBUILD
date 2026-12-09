@@ -1,13 +1,9 @@
-# Maintainer:
-
-## links
-# https://pypi.org/project/machine68k
-# https://github.com/cnvogelg/machine68k
+# Maintainer: aur.chaotic.cx
 
 _module="machine68k"
 _pkgname="python-$_module"
 pkgname="$_pkgname"
-pkgver=0.4.1
+pkgver=0.5.2
 pkgrel=1
 pkgdesc="Cython binding for a m68k system emulator"
 url="https://github.com/cnvogelg/machine68k"
@@ -29,7 +25,7 @@ makedepends=(
 _pkgsrc="$_module-$pkgver"
 _pkgext="tar.gz"
 source=("$_pkgsrc.$_pkgext"::"https://files.pythonhosted.org/packages/source/${_module::1}/$_module/$_module-$pkgver.$_pkgext")
-sha256sums=('a58ae3f0f5f32639296e7eaf564f2aa96852462078e35b0c6d8e714d2510a9cb')
+sha256sums=('db184466f81a1926103cacb8d459b594633f89e556eb72fb4c7377cc3ac364ec')
 
 build() {
   cd "$_pkgsrc"
