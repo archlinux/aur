@@ -1,8 +1,8 @@
 pkgbase = cherry-studio-electron-bin
-	pkgdesc = AI productivity studio with smart chat, autonomous agents, and 300+ assistants. Unified access to frontier LLMs.
-	pkgver = 2.2.6
+	pkgdesc = Chat with multiple models, work with agents, build knowledge bases, create images, and automate everyday tasks in one place.
+	pkgver = 2.2.7
 	pkgrel = 1
-	url = https://cherryai.com/
+	url = https://cherryai.com
 	arch = aarch64
 	arch = x86_64
 	license = AGPL-3.0-or-later
@@ -17,17 +17,18 @@ pkgbase = cherry-studio-electron-bin
 	depends = uv
 	depends = mise
 	optdepends = ollama: Use your local LLM
-	provides = cherry-studio=2.2.6
+	provides = cherry-studio=2.2.7
 	conflicts = cherry-studio
-	source = LICENSE-2.2.6::https://raw.githubusercontent.com/CherryHQ/cherry-studio/v2.2.6/LICENSE
+	options = !emptydirs
+	source = LICENSE-2.2.7::https://raw.githubusercontent.com/CherryHQ/cherry-studio/v2.2.7/LICENSE
 	source = cherry-studio-electron.js
 	source = cherry-studio-electron.sh
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
-	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = cherry-studio-electron-2.2.6-aarch64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.6/Cherry-Studio-2.2.6-linux-arm64.deb
-	sha256sums_aarch64 = 83322cb71c0aed18a05f7a63dfe609a876495a16be682b20a88990d799d3ce74
-	source_x86_64 = cherry-studio-electron-2.2.6-x86_64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.6/Cherry-Studio-2.2.6-linux-x64.deb
-	sha256sums_x86_64 = d6aa392ff79e7373c39d63f3207ad22cf803977c8f0acd91f27737f00c36475b
+	source_aarch64 = cherry-studio-electron-2.2.7-aarch64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.7/Cherry-Studio-2.2.7-linux-arm64.deb
+	sha256sums_aarch64 = fd7cdea07c55d4adb8ad85c1ddc520a45d71c875ccc684b7d49c82a0b6b48063
+	source_x86_64 = cherry-studio-electron-2.2.7-x86_64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.7/Cherry-Studio-2.2.7-linux-x64.deb
+	sha256sums_x86_64 = b09551f1f62d5a67053a99bc8dca4f2be3d9eb129d5af91a6265188b18cd532a
 
 pkgname = cherry-studio-electron-bin
