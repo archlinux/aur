@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=linyaps-git
-pkgver=1.14.4.r145.b583a78
+pkgver=1.14.5.r167.befc2f9
 pkgrel=1
 pkgdesc='Next-Gen Universal Package Manager for Linux (linglong)'
 arch=($CARCH)
@@ -96,6 +96,11 @@ build() {
     -DCMAKE_INSTALL_LIBEXECDIR=lib \
     -DCPM_LOCAL_PACKAGES_ONLY=ON \
     -DLINGLONG_EXPORT_PATH=apps/share \
+    -DBUILD_TESTING=OFF \
+    -DENABLE_TESTING=OFF \
+    -Dlinglong_ENABLE_TESTING=OFF \
+    -Dlinglong_ENABLE_EXAMPLES=OFF \
+    -Dytj_ENABLE_TESTING=OFF \
     -Wno-author \
     -B build \
     -G Ninja
