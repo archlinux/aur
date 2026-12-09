@@ -1,6 +1,6 @@
 pkgbase = rapidraw-bin
 	pkgdesc = GPU-accelerated RAW image editor
-	pkgver = 1.7.2
+	pkgver = 1.7.3
 	pkgrel = 1
 	url = https://github.com/CyberTimon/RapidRAW
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = rapidraw-bin
 	depends = webkit2gtk-4.1
 	provides = RapidRAW
 	conflicts = rapidraw
-	source_x86_64 = RapidRAW-1.7.2-x86_64.deb::https://github.com/CyberTimon/RapidRAW/releases/download/v1.7.2/03_RapidRAW_v1.7.2_ubuntu-24.04_amd64.deb
-	sha256sums_x86_64 = 099f3b275f7431c15a878407c46a2d001c49ca0694819e8faa095866bd018e92
-	source_aarch64 = RapidRAW-1.7.2-aarch64.deb::https://github.com/CyberTimon/RapidRAW/releases/download/v1.7.2/03_RapidRAW_v1.7.2_ubuntu-24.04-arm_arm64.deb
-	sha256sums_aarch64 = 2dfbf26073c7f2d743c4a8a72907e7f0b5e468fff620dc6b5b8769407ef0483e
+	source_x86_64 = RapidRAW-1.7.3-x86_64.deb::https://github.com/CyberTimon/RapidRAW/releases/download/v1.7.3/03_RapidRAW_v1.7.3_ubuntu-24.04_amd64.deb
+	sha256sums_x86_64 = c83f9a89790d34f1a669475a7d994daa62ef6e6f63d39b27eb5cf3c3c2c722db
+	source_aarch64 = RapidRAW-1.7.3-aarch64.deb::https://github.com/CyberTimon/RapidRAW/releases/download/v1.7.3/03_RapidRAW_v1.7.3_ubuntu-24.04-arm_arm64.deb
+	sha256sums_aarch64 = 8725074296c349a70fd4eb939ff1f1ca69d0057a78c8a67773de2ac74873f9f2
 
 pkgname = rapidraw-bin

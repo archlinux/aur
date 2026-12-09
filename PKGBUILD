@@ -4,7 +4,7 @@
 
 _pkgname="RapidRAW"
 pkgname="${_pkgname,,}-bin"
-pkgver=1.7.2
+pkgver=1.7.3
 pkgrel=1
 pkgdesc="GPU-accelerated RAW image editor"
 
@@ -30,8 +30,8 @@ _debfile="03_RapidRAW_v${pkgver}_ubuntu-${_ubuntuver}"
 source_x86_64=("${_pkgname}-${pkgver}-${arch[0]}.deb"::"$url/releases/download/v${pkgver}/${_debfile}_amd64.deb")
 source_aarch64=("${_pkgname}-${pkgver}-${arch[1]}.deb"::"$url/releases/download/v${pkgver}/${_debfile}-arm_arm64.deb")
 
-sha256sums_x86_64=('099f3b275f7431c15a878407c46a2d001c49ca0694819e8faa095866bd018e92')
-sha256sums_aarch64=('2dfbf26073c7f2d743c4a8a72907e7f0b5e468fff620dc6b5b8769407ef0483e')
+sha256sums_x86_64=('c83f9a89790d34f1a669475a7d994daa62ef6e6f63d39b27eb5cf3c3c2c722db')
+sha256sums_aarch64=('8725074296c349a70fd4eb939ff1f1ca69d0057a78c8a67773de2ac74873f9f2')
 
 package() {
 	bsdtar -xf data.tar.* -C "$pkgdir" usr
