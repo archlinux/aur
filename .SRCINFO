@@ -1,7 +1,8 @@
 pkgbase = pila-desktop
 	pkgdesc = Pila with a desktop: its settings app, default wallpaper, bar, launcher, notifications, lock and keys
-	pkgver = 3
+	pkgver = 0.13.0.r1630.gd0b3ca9
 	pkgrel = 1
+	epoch = 1
 	url = https://github.com/igalmarino/pila
 	arch = any
 	license = GPL-3.0-or-later
