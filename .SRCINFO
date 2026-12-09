@@ -1,6 +1,6 @@
 pkgbase = python-oci
 	pkgdesc = Python SDK for Oracle Cloud Infrastructure
-	pkgver = 2.193.0
+	pkgver = 2.194.0
 	pkgrel = 1
 	url = https://github.com/oracle/oci-python-sdk
 	arch = any
@@ -19,7 +19,7 @@ pkgbase = python-oci
 	depends = python-pytz
 	depends = python-urllib3
 	options = !strip
-	source = python-oci-2.193.0.tar.gz::https://github.com/oracle/oci-python-sdk/archive/v2.193.0.tar.gz
-	sha256sums = 9fa105019c8f99f7bd6e8430a1dd75a75116015edd40f05a3ac553963528b012
+	source = python-oci-2.194.0.tar.gz::https://github.com/oracle/oci-python-sdk/archive/v2.194.0.tar.gz
+	sha256sums = 98475d920b128e8fe3eba57fefd800f5581c6f546c643f118377b6729622495d
 
 pkgname = python-oci
