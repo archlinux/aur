@@ -20,6 +20,12 @@ depends=(
   'ffmpeg'
   'rocm-hip-runtime'
   'openblas'
+  'curl'
+  'jq'
+  'python'
+  'python-huggingface-hub'
+  'python-safetensors'
+  'python-pytorch-rocm-gfx90a'
 )
 makedepends=(
   'cmake'
@@ -27,14 +33,6 @@ makedepends=(
   'git'
   'patchelf'
   'rocm-hip-sdk'
-)
-optdepends=(
-  'curl: hfget.sh model-download helper'
-  'jq: hfget.sh'
-  'python: rad-export tool'
-  'python-huggingface-hub: rad-export HF checkpoint downloads'
-  'python-safetensors: rad-export checkpoint conversion'
-  'python-pytorch-rocm-gfx90a: rad-export finetuning on MI200'
 )
 # Upstream radiance-inference on AUR installs the same binaries and data under
 # the same prefix; only one may be installed.
