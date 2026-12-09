@@ -1,15 +1,16 @@
 # Maintainer: Pig Monkey <pm@pig-monkey.com>
 
 pkgname=goesimage
-pkgver=0.1.4
+pkgver=0.1.5
 pkgrel=1
-pkgdesc="Download the latest image from a NOAA Geostationary Operational Environment Satellite and set it as the desktop background."
+pkgdesc="Download the latest image from a NOAA Geostationary Operational Environment Satellite, optionally setting it as the desktop background."
 arch=("any")
-depends=("feh" "imagemagick" "curl")
+depends=("bash" "curl" "imagemagick>=7")
+optdepends=("feh: set the image as the X wallpaper (without -o)")
 license=('custom: Public Domain')
 url="https://github.com/pigmonkey/goesimage"
 source=(${pkgname}-${pkgver}.tar.gz::https://github.com/pigmonkey/${pkgname}/archive/${pkgver}.tar.gz)
-sha256sums=('bae76e41871aba72542ea903c5ac61cc2934f8ebb2c4745407bc04d8272f3c82')
+sha256sums=('f8b3bbbd83a7fbfc88ee9ffef129e280c304eda3c782764fcf4ef0723c5be903')
 
 package() {
   cd "$pkgname-$pkgver"

@@ -1,14 +1,15 @@
 pkgbase = goesimage
-	pkgdesc = Download the latest image from a NOAA Geostationary Operational Environment Satellite and set it as the desktop background.
-	pkgver = 0.1.4
+	pkgdesc = Download the latest image from a NOAA Geostationary Operational Environment Satellite, optionally setting it as the desktop background.
+	pkgver = 0.1.5
 	pkgrel = 1
 	url = https://github.com/pigmonkey/goesimage
 	arch = any
 	license = custom: Public Domain
-	depends = feh
-	depends = imagemagick
+	depends = bash
 	depends = curl
-	source = goesimage-0.1.4.tar.gz::https://github.com/pigmonkey/goesimage/archive/0.1.4.tar.gz
-	sha256sums = bae76e41871aba72542ea903c5ac61cc2934f8ebb2c4745407bc04d8272f3c82
+	depends = imagemagick>=7
+	optdepends = feh: set the image as the X wallpaper (without -o)
+	source = goesimage-0.1.5.tar.gz::https://github.com/pigmonkey/goesimage/archive/0.1.5.tar.gz
+	sha256sums = f8b3bbbd83a7fbfc88ee9ffef129e280c304eda3c782764fcf4ef0723c5be903
 
 pkgname = goesimage
