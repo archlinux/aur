@@ -5,7 +5,7 @@
 # Contributor: Saghm Rossi <aur@saghm.com>
 
 pkgname=curseforge-appimage
-pkgver=1.328.0_43478
+pkgver=1.330.1_44697
 pkgrel=1
 pkgdesc="CurseForge desktop client for Linux (AppImage)"
 arch=('x86_64')
@@ -24,7 +24,7 @@ source=(
   "CurseForge-${pkgver/_/-}.AppImage::https://curseforge.overwolf.com/electron/linux/CurseForge-${pkgver/_/-}.AppImage"
   'overwolf.license'
 )
-sha256sums=('3921b9bc7998eb9e25b9a1c2fb480a6f405d8f19e7d35db3fab1aa5f9317e34c'
+sha256sums=('7c97cb76741c572600d18a723539cad0d0c957668c5653d092a2a7ea605bfe4e'
             '135c7ffeb81f4a7ee95a5879651b679e0d1ef9d13c7aa7c262386ad97b48d62f')
 
 prepare() {
