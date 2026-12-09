@@ -2,9 +2,8 @@
 
 pkgname=vercel-node
 _pkgname=vercel
-pkgver=68.6.0
+pkgver=68.9.0
 pkgrel=1
-_tarver=7.5.22
 pkgdesc='Command-line interface for Vercel'
 # Native payloads are available for x86_64 and aarch64. Add architectures
 # only after validating each required prebuilt for that target.
@@ -19,7 +18,7 @@ conflicts=('vercel')
 options=('!strip' '!debug')
 source=("${_pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_pkgname}/-/${_pkgname}-${pkgver}.tgz")
 noextract=("${_pkgname}-${pkgver}.tgz")
-sha256sums=('fbe35ea8b09bed647e22fab1fcf9638eaa0e4f0626a38bfaaf75d1134fdfb21a')
+sha256sums=('cf27eaae86ee34489b1e8868241e251bd4538fdfcb9a1e52457f76995589f927')
 
 package() {
     local _stagedir="${srcdir}/${_pkgname}-${pkgver}-stage"
@@ -30,15 +29,12 @@ package() {
         -C "${_stagedir}" \
         --strip-components 1
 
-    # @vercel/container still pins tar 7.5.11; other paths resolve through
-    # @mapbox/node-pre-gyp. Keep every runtime dependency path on the
-    # security-fixed tar release.
     # Dev dependencies are temporarily removed because the published manifest
-    # names private build-only packages. Restore them after resolving the
-    # runtime tree, while retaining the override as installed package metadata.
+    # names private build-only packages. Restore the upstream manifest after
+    # resolving the runtime tree. On Linux the tree is only the glibc native
+    # binary: @vercel/cli-support's `os` field excludes Linux.
     cp "${_stagedir}/package.json" "${_stagedir}/package.json.upstream"
     npm pkg delete devDependencies --prefix "${_stagedir}"
-    npm pkg set "overrides.tar=${_tarver}" --prefix "${_stagedir}"
     npm install \
         --omit=dev \
         --no-audit \
@@ -47,7 +43,6 @@ package() {
         --cache "${srcdir}/npm-cache" \
         --prefix "${_stagedir}"
     mv "${_stagedir}/package.json.upstream" "${_stagedir}/package.json"
-    npm pkg set "overrides.tar=${_tarver}" --prefix "${_stagedir}"
     rm -f \
         "${_stagedir}/package-lock.json" \
         "${_stagedir}/node_modules/.package-lock.json"
