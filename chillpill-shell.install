@@ -35,7 +35,7 @@ verify_optional_deps() {
     warn "Blueman not installed. The bluetooth module in the bar won't work — install 'blueman' if you need it."
   if command -v python3 &>/dev/null; then
     python3 -c "import holidays" &>/dev/null || \
-      warn "Python 'holidays' lib not installed. Calendar events won't show — run 'pipx install holidays' (needs python-pip/pipx)."
+      warn "Python 'holidays' lib probably not installed. Calendar events won't show — run 'pipx install holidays' (needs python-pip/pipx)."
   fi
 }
 
