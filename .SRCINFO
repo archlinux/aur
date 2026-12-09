@@ -1,7 +1,7 @@
 pkgbase = templates_parser
 	pkgdesc = Ada tools to create templated text streams, such as dynamic HTML documents.
 	pkgver = 27.0w
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/AdaCore/templates-parser
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -14,6 +14,7 @@ pkgbase = templates_parser
 	makedepends = texlive-latexextra
 	depends = gcc-ada
 	depends = xmlada
+	options = !lto
 	source = https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/templates_parser-src.tar.gz
 	sha256sums = 753e355a1cbd71996b161eb10253ad42a64f5a1588d2abc118bd3a541eabf359
 

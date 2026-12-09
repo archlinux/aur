@@ -3,13 +3,14 @@
 pkgname=templates_parser
 pkgdesc='Ada tools to create templated text streams, such as dynamic HTML documents.'
 pkgver=27.0w
-pkgrel=2
+pkgrel=3
 
 url='https://github.com/AdaCore/templates-parser'
 arch=(x86_64)
 license=(GPL-3.0-or-later 'GPL-3.0-or-later WITH GCC-exception-3.1')   # The tools have no runtime exception.
 
 
+options=(!lto)   # The static libraries would otherwise ship slim LTO objects, which makepkg strips.
 depends=(gcc-ada xmlada)
 
 makedepends=(
@@ -41,7 +42,12 @@ build() {
        TP_XMLADA=Installed \
        setup
 
-  make PROCESSORS=0
+  # Pass makepkg's flags. The project puts ADAFLAGS after the release mode's -O2, and already uses LDFLAGS.
+  #
+  local _ada_flags="${CFLAGS//-Wformat}"
+  _ada_flags="${_ada_flags//-Werror=format-security}"
+
+  ADAFLAGS="$_ada_flags" make PROCESSORS=0
 
   make build-doc \
     1>build-docs-warnings.log \
