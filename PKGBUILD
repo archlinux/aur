@@ -39,7 +39,7 @@ package() {
   cd "${srcdir}"
 
   mkdir -p "${pkgdir}/opt/"
-  cp -r squashfs-root "${pkgdir}/opt/${pkgname}"
+  cp -R squashfs-root "${pkgdir}/opt/${pkgname}"
   install -Dm755 orion-desktop.sh \
     "${pkgdir}/usr/bin/${pkgname}"
   install -Dm644 squashfs-root/meta/gui/icon.png \
