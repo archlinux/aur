@@ -5,7 +5,7 @@ _pkgname=agentsview
 pkgname=${_pkgname}-bin
 pkgdesc="A local-first desktop and web application for browsing, searching, and analyzing AI agent coding sessions. Supports Claude Code, Codex, Gemini, OpenCode, Copilot and many other agents."
 
-pkgver=0.50.0
+pkgver=0.51.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -25,10 +25,10 @@ source=("README-${pkgver}.md::${_urlraw}/README.md"
 		"LICENSE-${pkgver}::${_urlraw}/LICENSE")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums=('e115df6f501282ee6900a0e6a10cf63b0d1419208a46049004139a0808c9cfab'
+sha256sums=('503d7a8c3b8ad8a03dd34c3389bea26eafe7864440e4f57274e1b9fd89eec28a'
             'ffb1006bf3c32ec8da3ad6c5f693d8516eecb355df848a694332fa13174a77d4')
-sha256sums_x86_64=('4e2268b2b28bb4932f1e84b5e8bebe002da69e1d830d8835ef343c40070b32b6')
-sha256sums_aarch64=('8b90ac683e46ce6189dffccb53736d473e3d3f3b21365307de056fb95cd40d64')
+sha256sums_x86_64=('da370af547cf244d7365ffb59625f9d28a0c7b85ba66b3fc58fae5f7c409283a')
+sha256sums_aarch64=('51986982082b1258f4f309ac4857910bec169033783e336bc43f943e982d1818')
 
 
 package() {
