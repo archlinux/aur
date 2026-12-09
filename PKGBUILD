@@ -2,7 +2,7 @@
 # Maintainer: bethropolis <bethropolis at gmail dot com>
 
 pkgname='sift-context-bin'
-pkgver=1.10.0
+pkgver=1.12.0
 pkgrel=1
 pkgdesc='Sift a codebase into an LLM-friendly context document'
 url='https://github.com/bethropolis/sift'
@@ -13,10 +13,10 @@ conflicts=('sift')
 optdepends=('chromium: chromeless window for sift serve --app' 'git: repository cloning with sift clone and serve --allow-clone')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/bethropolis/sift/releases/download/v${pkgver}/sift_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('eb8721c931be788908abb015247939fb719cf8aa85ab601d4b547fae9ab12f7f')
+sha256sums_aarch64=('a52489f8fac21549549827a7a92e25a6765ec984f9be2fedd2f5a122a7894a37')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/bethropolis/sift/releases/download/v${pkgver}/sift_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('3507c607302c70f143848c59f2e12d83de6eadb7d5c9411112c66ad4df5a44a9')
+sha256sums_x86_64=('fec457690765506070bfbc1a38a696bf187fdd14f813fd4979e9e7aca434f86e')
 
 package() {
   install -Dm755 "./sift" "${pkgdir}/usr/bin/sift"
