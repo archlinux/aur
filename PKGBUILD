@@ -1,7 +1,7 @@
 # Maintainer: Adrià Arrufat <swiftscythe at gmail dot com>
 
 pkgname=trapezist-git
-pkgver=0.1.0.r257.gb4ae739
+pkgver=0.2.0.r80.g7e92887
 pkgrel=1
 pkgdesc='Read and edit PDFs and ebooks'
 arch=('x86_64' 'aarch64')
@@ -25,7 +25,7 @@ _zig_build() {
 
 pkgver() {
   cd trapezist
-  git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+  git describe --long --tags --abbrev=7 | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 prepare() {
