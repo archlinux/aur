@@ -1,6 +1,6 @@
 pkgbase = megacubo-bin
 	pkgdesc = A powerful, intuitive IPTV streaming app supporting M3U playlists, EPG, and community lists.
-	pkgver = 17.8.1
+	pkgver = 17.8.2
 	pkgrel = 1
 	url = https://megacubo.tv/
 	arch = aarch64
@@ -11,17 +11,17 @@ pkgbase = megacubo-bin
 	depends = electron45
 	depends = ffmpeg
 	depends = nodejs
-	provides = megacubo=17.8.1
+	provides = megacubo=17.8.2
 	conflicts = megacubo
 	options = !strip
 	options = !emptydirs
 	source = megacubo.js
 	source = megacubo.sh
-	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = megacubo-17.8.1-aarch64.tar.gz::https://github.com/EdenwareApps/Megacubo/releases/download/v17.8.1/Megacubo_17.8.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = b6578dcbce775ed4d7f9660a8c011691d53f834590606225988d3739a85e0680
-	source_x86_64 = megacubo-17.8.1-x86_64.tar.gz::https://github.com/EdenwareApps/Megacubo/releases/download/v17.8.1/Megacubo_17.8.1_linux_x64.tar.gz
-	sha256sums_x86_64 = 70ff4615e969cb47b7b3dce1bf2ccc26184a0a3def09583dde4f75761afabb08
+	source_aarch64 = megacubo-17.8.2-aarch64.tar.gz::https://github.com/EdenwareApps/Megacubo/releases/download/v17.8.2/Megacubo_17.8.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = e48163077c18f6fc9929765f346a060b417d55174fcf5333d0617ba13bec359a
+	source_x86_64 = megacubo-17.8.2-x86_64.tar.gz::https://github.com/EdenwareApps/Megacubo/releases/download/v17.8.2/Megacubo_17.8.2_linux_x64.tar.gz
+	sha256sums_x86_64 = d3b028945e6ffc9cdaec36926833a5e0788a73389507a7d148ab663632d2bd7a
 
 pkgname = megacubo-bin
