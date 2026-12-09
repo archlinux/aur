@@ -1,6 +1,6 @@
 pkgbase = agy-switch-cli-bin
 	pkgdesc = Headless multi-account manager, quota inspector, and credential switcher for Antigravity CLI (agy)
-	pkgver = 1.3.2
+	pkgver = 1.4.0
 	pkgrel = 1
 	url = https://github.com/MatrixC7/agy-switch-cli
 	arch = x86_64
@@ -8,13 +8,13 @@ pkgbase = agy-switch-cli-bin
 	license = CC-BY-NC-SA-4.0
 	optdepends = org.freedesktop.secrets: Desktop keyring storage for dual and keyring backend modes
 	optdepends = systemd: Manage background auto-switch service via daemon --install
-	provides = agy-switch-cli=1.3.2
+	provides = agy-switch-cli=1.4.0
 	conflicts = agy-switch-cli
 	options = !strip
 	options = !debug
-	source_x86_64 = agy-switch-cli-v1.3.2-x86_64-unknown-linux-musl.tar.gz::https://github.com/MatrixC7/agy-switch-cli/releases/download/v1.3.2/agy-switch-cli-v1.3.2-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = e9ff77ada807c2c5f11676219e74a71f4a551a72592e2e154262daee3f66db86
-	source_aarch64 = agy-switch-cli-v1.3.2-aarch64-unknown-linux-musl.tar.gz::https://github.com/MatrixC7/agy-switch-cli/releases/download/v1.3.2/agy-switch-cli-v1.3.2-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = dda22ea27662e9b555f7e63778d675541fadf1a3b7386947444cf93e553b73b3
+	source_x86_64 = agy-switch-cli-v1.4.0-x86_64-unknown-linux-musl.tar.gz::https://github.com/MatrixC7/agy-switch-cli/releases/download/v1.4.0/agy-switch-cli-v1.4.0-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 3a725e9962277bd14a2ce9b5aefb5bf85e61be3a36f2116547fc726df38e2c5c
+	source_aarch64 = agy-switch-cli-v1.4.0-aarch64-unknown-linux-musl.tar.gz::https://github.com/MatrixC7/agy-switch-cli/releases/download/v1.4.0/agy-switch-cli-v1.4.0-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = dd0957f7f913f45e401e6c706c9a2a0449844decb20a9298a9f0fb075a0b2ba8
 
 pkgname = agy-switch-cli-bin
