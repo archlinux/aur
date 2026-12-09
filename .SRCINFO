@@ -1,6 +1,6 @@
 pkgbase = plasma6-runners-emojirunner
 	pkgdesc = Search for emojis in Krunner and copy/paste them
-	pkgver = 3.0.5
+	pkgver = 3.1.0
 	pkgrel = 1
 	url = https://github.com/alex1701c/EmojiRunner
 	install = plasma6-runners-emojirunner.install
@@ -12,7 +12,7 @@ pkgbase = plasma6-runners-emojirunner
 	makedepends = kcmutils
 	depends = xdotool
 	depends = krunner
-	source = https://github.com/alex1701c/EmojiRunner/archive/3.0.5.tar.gz
-	sha256sums = 4bf4b1bccf655e41346d5ad203dc857acb0236d3b5e62be7510e54fab0377bd8
+	source = https://github.com/alex1701c/EmojiRunner/archive/3.1.0.tar.gz
+	sha256sums = 87d06e49634ca513ab330644c2e1256a76da638df8eef47511564e552f78409c
 
 pkgname = plasma6-runners-emojirunner
