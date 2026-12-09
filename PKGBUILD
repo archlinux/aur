@@ -6,7 +6,7 @@
 pkgname=gnatstudio
 pkgdesc='GNAT Programming Studio for Ada.'
 pkgver=27.0w
-pkgrel=2
+pkgrel=3
 epoch=1
 
 arch=(x86_64)
@@ -24,13 +24,13 @@ depends=(ada_language_server
          python-cairo
          python-yaml
          python-jedi
-         python-pycodestyle)
+         python-pycodestyle
+         python-setuptools)     # Provides 'distutils', which 'configure' and some Python plug-ins import.
 
 optdepends=('clang: for C and C++ support (clangd)')
 makedepends=(gprbuild
              python-sphinx
              python-sphinx_rtd_theme
-             python-setuptools   # Provides 'distutils', which 'configure' needs.
              texlive-meta
              graphviz)
 
