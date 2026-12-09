@@ -1,6 +1,6 @@
 pkgbase = openstack_tui
 	pkgdesc = Terminal User Interface for the OpenStack written in Rust
-	pkgver = 0.14.0
+	pkgver = 0.15.0
 	pkgrel = 1
 	url = https://github.com/gtema/openstack
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = openstack_tui
 	depends = gcc-libs
 	depends = glibc
 	options = !lto
-	source = git+https://github.com/gtema/openstack.git#tag=openstack_tui-v0.14.0
-	sha256sums = fe3efc192cd10605cb9171ec865f064037d0f930949db9bd7cde772edfd44296
+	source = git+https://github.com/gtema/openstack.git#tag=openstack_tui-v0.15.0
+	sha256sums = eb4ce05b8965f6ba48cb443d1bf21321c94d46a4435d7c214806f39e78e91037
 
 pkgname = openstack_tui
