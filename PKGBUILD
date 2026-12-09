@@ -1,7 +1,7 @@
 # Maintainer: Athulkrishna <athulkrishnasv2015@gmail.com>
 pkgname=wordcraft-bin
 _pkgname=wordcraft
-pkgver=0.20.2
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="Open-source native word processor, Word alternative (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ conflicts=("$_pkgname")
 options=('!strip')
 source_x86_64=("$_pkgname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-linux-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('90052c33b18bedfbbb1c767b1a2a9621be210aefa13804f2ca589591b659339a')
-sha256sums_aarch64=('cc0e304576cfc5da76abf690736401f1a6d89edcca015fc7069a4a95a382281b')
+sha256sums_x86_64=('c2528a92a18eed37bd19439323cf86fb67d05088b5c9ef925a5105c2e9b5dde7')
+sha256sums_aarch64=('ccc5fe7b0b705c13dd7ab136f16a62689f58a7abbd85f3f98da9735488b3b0be')
 
 package() {
 	local _root="$srcdir/$_pkgname-$pkgver-linux-$CARCH"
