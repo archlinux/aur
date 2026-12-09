@@ -2,7 +2,7 @@
 # Installs the prebuilt tailor binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-tailor-bin
 _app=tailor
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Settings and appearance hub for Hyprland: themes, fonts, cursor, keyboard, touchpad, brightness, night light and default apps (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-tailor')
 conflicts=('soroi-tailor' 'tailor')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('3ee80b2723afbe18a61e90c1c12a51828ad8ce83f3a4623523b60c3d2a4f0fb0')
+sha256sums_x86_64=('360093d4a6fcf9a5183c2628b04ec5057c02093b74b55755cfe5a0ce5bc0e2fa')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
