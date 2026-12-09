@@ -7,7 +7,7 @@ pkgname=(sourcemod-dev-scripting sourcemod-dev sourcemod-dev-src)
 # SourceMod's development builds: the tags of master's builds (1.13, released by upstream as
 # prereleases), <version>.<build>, the build being the number of commits, which SourceMod's
 # versioning counts with git
-pkgver=1.13.0.7499
+pkgver=1.13.0.7503
 pkgrel=1
 pkgdesc="SourceMod, the scripting and administration platform for Source engine game servers (development builds)"
 arch=(x86_64 aarch64)
@@ -67,7 +67,7 @@ source=("git+https://github.com/alliedmodders/sourcemod.git#tag=$_tag"
   sourcemod-plugins-relative-path.patch
   source-sdk.txt
   spcomp.sh)
-sha512sums=('d109b6fad6aa749829fca4cea11af2aa91e7897754964e336b6deaebce6864579ab8feb7ad4e1cf7322fe6523929f9d34f43c530ce1c49d1b12ec53e7c3997f0'
+sha512sums=('72298ce1cbda73b3bbf923074ee5639bcd424aaf70031a99097f21e92386011cf03c8464c7474513c98c7a1afa0f1f5d7aef89c975e12253c3dd530df9384aab'
   'SKIP'
   'SKIP'
   'SKIP'
@@ -92,7 +92,7 @@ sha512sums=('d109b6fad6aa749829fca4cea11af2aa91e7897754964e336b6deaebce6864579ab
   'f4e07de3fcc806cfa3387f32132c3db99a2b51681c3c8d0987e5daaa881ceb459b67d9d549ddec691f41f0cda14168fc65ae468fec72c15fb38c0323c1ba654e'
   'f427709e7137dd0249070ffa3aedaf9c04b434172d56d8d453ada2d0c439c2b31a9c82551da5c993468fc286edba756d86073268894394ba5190fc1475ca09b3'
   '3a4c60a485304553ee1ca87ac0e96ba636cb8f0a311c71a0a73b3926964a3ff700c7cca6d24ddef04547dd90bd58f6dec26d137da6286d1c409ebcd6e6ed2bf2')
-b2sums=('b202f79f7a53c1803f8417dd3ed494d378630b07b41e7ef18bf89a31be2db4f31386afa122d36ffff2cf367f8a7c6f271d3ac55a6467799f263d7dcfa212c04c'
+b2sums=('a7e2a6a8dc4c5e746e514484ce1d2f4908a9e36374985f245f2a62ecf5fedfff8a7da4af38881436fbda5656f0490635b3772f55bf3e669419c5ed839b41a568'
   'SKIP'
   'SKIP'
   'SKIP'
@@ -422,7 +422,7 @@ package_sourcemod-dev() {
   # include files, which sourcemod-dev-scripting has in the same folder. In /usr/lib, as it's mostly
   # libraries.
   install -d "$pkgdir/usr/lib/sourcemod"
-  cp -r --no-preserve=ownership "$srcdir"/sourcemod/build-games/package/{addons,cfg} "$pkgdir/usr/lib/sourcemod/"
+  cp -R --no-preserve=ownership "$srcdir"/sourcemod/build-games/package/{addons,cfg} "$pkgdir/usr/lib/sourcemod/"
   rm -r "$pkgdir"/usr/lib/sourcemod/addons/sourcemod/scripting/{spcomp64,include}
   # The GeoIP extension's database, which SourceMod's build doesn't have: geoipupdate's, kept up to
   # date by its timer. The extension loads the first .mmdb file of configs/geoip, following
