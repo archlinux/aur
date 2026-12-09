@@ -1,7 +1,7 @@
 # Contributor: Dmitriy Morozov <archlinux@foxcub.org>
 
 pkgname=ipe
-pkgver=7.3.1
+pkgver=7.3.2
 pkgrel=1
 pkgdesc="The extensible drawing editor"
 url="http://ipe.otfried.org/"
@@ -13,7 +13,7 @@ license=("GPL")
 conflicts=('ipe')
 source=("https://github.com/otfried/$pkgname/archive/refs/tags/$pkgver.tar.gz"
         "ipe.bash-completion")
-sha256sums=('a66fdbe794bb23c1c9f526137fcd4d241dc4c7e879628827f451984f2d7ba5a9'
+sha256sums=('abf53a65d9a7006b43e0fa22ff56ab732041ea3f60200a82ed5398ca70421c75'
             '7d8aa1af9758ce3ad43911bb3e616c28395221fcfccfbf8c4f72dbcc90877f35')
 
 _makeargs=(IPEPREFIX=/usr IPEUI=QT MOC=/usr/lib/qt6/moc IPE_SPELLCHECK=1 LUA_PACKAGE=lua)

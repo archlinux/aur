@@ -1,6 +1,6 @@
 pkgbase = ipe
 	pkgdesc = The extensible drawing editor
-	pkgver = 7.3.1
+	pkgver = 7.3.2
 	pkgrel = 1
 	url = http://ipe.otfried.org/
 	arch = i686
@@ -21,9 +21,9 @@ pkgbase = ipe
 	depends = libspiro
 	depends = qtspell
 	conflicts = ipe
-	source = https://github.com/otfried/ipe/archive/refs/tags/7.3.1.tar.gz
+	source = https://github.com/otfried/ipe/archive/refs/tags/7.3.2.tar.gz
 	source = ipe.bash-completion
-	sha256sums = a66fdbe794bb23c1c9f526137fcd4d241dc4c7e879628827f451984f2d7ba5a9
+	sha256sums = abf53a65d9a7006b43e0fa22ff56ab732041ea3f60200a82ed5398ca70421c75
 	sha256sums = 7d8aa1af9758ce3ad43911bb3e616c28395221fcfccfbf8c4f72dbcc90877f35
 
 pkgname = ipe
