@@ -1,6 +1,6 @@
 # Maintainer: huochenghai <huochenghai@gmail.com>
 pkgname="alma-desktop-bin"
-pkgver="0.4.1898"
+pkgver="0.4.2002"
 pkgrel=1
 pkgdesc="A beautiful desktop application that unifies your AI experience. Seamlessly switch between OpenAI, Anthropic, Google Gemini, and custom providers."
 arch=("x86_64")
@@ -12,7 +12,7 @@ provides=("alma=${pkgver}")
 conflicts=(alma-appimage)
 license=("LicenseRef-custom")
 source=("${_github_url}/releases/download/v${pkgver}/alma-${pkgver}-linux-amd64.deb")
-sha256sums=('4489c82eac8e045a7b5c2196f5ef5321c625048f45dc4a0b30f060ee5b7dddb7')
+sha256sums=('9bd970b8f9001d57b5ea292a88f79835b98c523c9884f125770d72ad4e647b28')
 
 prepare() {
         local deb="alma-${pkgver}-linux-amd64.deb" member
