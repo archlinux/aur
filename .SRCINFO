@@ -1,0 +1,18 @@
+pkgbase = cramfs-tools-git
+	pkgdesc = Tools to create a cramfs filesystem image
+	pkgver = 2.2.r4.ga95eecb
+	pkgrel = 1
+	url = https://github.com/npitre/cramfs-tools
+	arch = i686
+	arch = x86_64
+	license = GPL-2.0-or-later
+	makedepends = git
+	makedepends = zlib
+	depends = glibc
+	depends = libz.so
+	provides = cramfs-tools=2.2.r4.ga95eecb
+	conflicts = cramfs-tools
+	source = git+https://github.com/npitre/cramfs-tools.git
+	sha256sums = SKIP
+
+pkgname = cramfs-tools-git
