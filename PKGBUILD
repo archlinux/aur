@@ -47,9 +47,12 @@ build()
 
    make -j1 BUILD=PROD GPRBUILD_OPTIONS="-R -cargs $ADA_FLAGS -largs $LDFLAGS -gargs"
 
+   # The docs' output goes to log files, so show their ends if the build fails.
+   #
    make -C docs html latexpdf      \
         1> build-docs-warnings.log \
-        2> build-docs-errors.log
+        2> build-docs-errors.log   \
+     || { tail -n 40 build-docs-warnings.log build-docs-errors.log; false; }
 }
 
 
