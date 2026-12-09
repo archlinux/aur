@@ -39,11 +39,12 @@ build()
     gprbuild -j0 -p -P gnat/libgnatdoc.gpr -cargs $_ada_flags -largs $LDFLAGS -gargs
     gprbuild -j0 -p -P gnat/gnatdoc.gpr    -cargs $_ada_flags -largs $LDFLAGS -gargs
 
-    ## Build the documentation.
+    ## Build the documentation. Its output goes to log files, so show their ends if it fails.
     #
     make build-documentation   \
         1> make_docs-1.log     \
-        2> make_docs-2.log
+        2> make_docs-2.log     \
+      || { tail -n 40 make_docs-1.log make_docs-2.log; false; }
 }
 
 
@@ -72,7 +73,8 @@ package()
     PREFIX="$pkgdir/usr"                            \
     make -o build-documentation install-documentation  \
          1> install-docs-1.log  \
-         2> install-docs-2.log
+         2> install-docs-2.log  \
+      || { tail -n 40 install-docs-1.log install-docs-2.log; false; }
 
     ## Install the licenses.
     #
