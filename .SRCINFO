@@ -1,6 +1,6 @@
 pkgbase = labctl-bin
 	pkgdesc = Start remote iximiuz Labs microVM playgrounds from the command line
-	pkgver = 0.1.120
+	pkgver = 0.1.121
 	pkgrel = 1
 	url = https://github.com/iximiuz/labctl
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = labctl-bin
 	provides = labctl
 	conflicts = labctl
 	options = !debug
-	source_x86_64 = labctl-bin-0.1.120-x86_64.tar.gz::https://github.com/iximiuz/labctl/releases/download/v0.1.120/labctl_linux_amd64.tar.gz
-	sha256sums_x86_64 = 16219480c330ad96f1b8deb21c46515a1ec71b5fa5c9e0b0dd7f3cfe9765deb9
-	source_aarch64 = labctl-bin-0.1.120-aarch64.tar.gz::https://github.com/iximiuz/labctl/releases/download/v0.1.120/labctl_linux_arm64.tar.gz
-	sha256sums_aarch64 = cff5d8ca884a33e3d1a1606130c05242279530045e169636b6896fe52e243eab
+	source_x86_64 = labctl-bin-0.1.121-x86_64.tar.gz::https://github.com/iximiuz/labctl/releases/download/v0.1.121/labctl_linux_amd64.tar.gz
+	sha256sums_x86_64 = 8a94a92a45fdec4f9ce8df3658fd744c6a8cbb620c29271fdcde4f7f85a7a20b
+	source_aarch64 = labctl-bin-0.1.121-aarch64.tar.gz::https://github.com/iximiuz/labctl/releases/download/v0.1.121/labctl_linux_arm64.tar.gz
+	sha256sums_aarch64 = c06b0c667e3b5957715b1e2b6051cc72e858fd30b6e1410ca9f05b3f78979132
 
 pkgname = labctl-bin
