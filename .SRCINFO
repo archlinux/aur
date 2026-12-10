@@ -1,6 +1,6 @@
 pkgbase = gitmoire-bin
 	pkgdesc = Gitmoire desktop Git client (official Linux binary)
-	pkgver = 1.0.3
+	pkgver = 1.0.4
 	pkgrel = 1
 	url = https://github.com/davidsmorais/gitmoire
 	arch = x86_64
@@ -13,13 +13,13 @@ pkgbase = gitmoire-bin
 	depends = mesa
 	depends = openssl
 	depends = git
-	provides = gitmoire=1.0.3
+	provides = gitmoire=1.0.4
 	conflicts = gitmoire
 	options = !strip
 	options = !debug
 	source = LICENSE
-	source = https://github.com/davidsmorais/gitmoire/releases/download/v1.0.3/gitmoire_1.0.3_amd64.deb
+	source = https://github.com/davidsmorais/gitmoire/releases/download/v1.0.4/gitmoire_1.0.4_amd64.deb
 	sha256sums = 267ab8fadb162e0df4382eaa8880237b5cdbaaecec444239d0d7d1c34bf55a87
-	sha256sums = a0b03150d56b31e8454b3eeebf5244a27b5086bd1acc398d64b00b6fb5b89252
+	sha256sums = b8530a5871197a2db503825e043a48e51eb6a50f36a45bda4b09a17d2bc3f50d
 
 pkgname = gitmoire-bin
