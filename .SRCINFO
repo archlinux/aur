@@ -1,7 +1,7 @@
 pkgbase = trapezist
 	pkgdesc = Read and edit PDFs and ebooks
-	pkgver = 0.2.0
-	pkgrel = 2
+	pkgver = 0.3.0
+	pkgrel = 1
 	url = https://github.com/arrufat/trapezist
 	arch = x86_64
 	arch = aarch64
@@ -19,7 +19,7 @@ pkgbase = trapezist
 	depends = libadwaita
 	depends = libmupdf
 	depends = pango
-	source = git+https://github.com/arrufat/trapezist.git#tag=0.2.0
-	sha256sums = e1aeafe59d0d113c31be1a956d3eae42d8d4347f15ed16a1bc8de43f239154d4
+	source = git+https://github.com/arrufat/trapezist.git#tag=0.3.0
+	sha256sums = c1c0c763336fbcd4bdd2d2c45eb714047676c9cdb41c844781310aa3948a8ecc
 
 pkgname = trapezist

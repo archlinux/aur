@@ -1,8 +1,8 @@
 # Maintainer: Adrià Arrufat <swiftscythe at gmail dot com>
 
 pkgname=trapezist
-pkgver=0.2.0
-pkgrel=2
+pkgver=0.3.0
+pkgrel=1
 pkgdesc='Read and edit PDFs and ebooks'
 arch=('x86_64' 'aarch64')
 url='https://github.com/arrufat/trapezist'
@@ -11,12 +11,13 @@ depends=('cairo' 'glib2' 'glibc' 'graphene' 'gtk4' 'hicolor-icon-theme' 'libadwa
 makedepends=('gettext' 'git' 'pkgconf' 'zig')
 # From the tag in git rather than a tarball; the checksum pins the tag's commit
 source=("git+$url.git#tag=$pkgver")
-sha256sums=('e1aeafe59d0d113c31be1a956d3eae42d8d4347f15ed16a1bc8de43f239154d4')
+sha256sums=('c1c0c763336fbcd4bdd2d2c45eb714047676c9cdb41c844781310aa3948a8ecc')
 
 _zig_build() {
   ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global-cache" zig build \
     --system "$srcdir/$pkgname/zig-pkg" \
     -Dcpu=baseline \
+    -Dpie=true \
     -Doptimize=fast \
     "$@"
 }
@@ -35,4 +36,5 @@ build() {
 package() {
   cd "$pkgname"
   DESTDIR="$pkgdir" _zig_build --prefix /usr
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
 }
