@@ -1,6 +1,6 @@
 # Maintainer: monsoon <29970829+monsoon235@users.noreply.github.com>
 pkgname=llama.cpp-openvino-stable-bin
-pkgver=1.0.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc='llama.cpp official stable release prebuilt binaries with the OpenVINO backend'
 arch=('x86_64')
@@ -8,15 +8,18 @@ url='https://github.com/ggml-org/llama.cpp'
 license=('MIT')
 depends=('glibc' 'gcc-libs' 'openssl-3' 'level-zero-loader' 'intel-compute-runtime')
 optdepends=('intel-npu-driver: Intel NPU inference')
+# Conflicts with Arch's llama-cpp (both install /usr/bin/llama-*), but does not provide it:
+# its dependents (e.g. digikam) link libllama.so.1 from /usr/lib, while this package keeps
+# its libraries private under /usr/lib/llama.cpp-*.
 provides=('llama.cpp')
-conflicts=('llama.cpp' 'llama.cpp-rocm-bin' 'llama.cpp-sycl-bin' 'llama.cpp-sycl' 'llama.cpp-openvino' 'llama.cpp-openvino-bin')
+conflicts=('llama.cpp' 'llama.cpp-rocm-bin' 'llama.cpp-sycl-bin' 'llama.cpp-sycl' 'llama.cpp-openvino' 'llama.cpp-openvino-bin' 'llama-cpp')
 options=('!strip' '!debug')
-_openvinover=2026.4.1
+_openvinover=2026.5
 # Upstream stable releases (vX.Y.Z) carry no binaries; their nightly-tag.txt asset
 # names the build whose binaries make up the release.
-_build=b12359
+_build=b12977
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ggml-org/llama.cpp/releases/download/${_build}/llama-${_build}-bin-ubuntu-openvino-${_openvinover}-x64.tar.gz")
-sha256sums=('1db62f87b293588eb34724e074bd298819ea0a176d96c9af4f5b4e3129cf40e6')
+sha256sums=('0edee1d1305417614648490fb093edbcb594a36e8323d8debca1d2b65c3b7740')
 
 package() {
     local upstream="$srcdir/llama-$_build" executable
