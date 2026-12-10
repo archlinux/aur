@@ -1,5 +1,5 @@
 pkgname=wayloupe-git
-pkgver=0.1.1.r0.g30107d9
+pkgver=0.1.2.r0.g8b14530
 pkgrel=1
 pkgdesc='A Wayland screen magnifier with lens and fullscreen modes (git build)'
 arch=('x86_64')
