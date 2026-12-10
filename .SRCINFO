@@ -1,6 +1,6 @@
 pkgbase = bcu-git
 	pkgdesc = bcu (Board Control Utilities)
-	pkgver = 1.1.131.r3.g1e19891
+	pkgver = 1.1.132+r2+g9c58a7b
 	pkgrel = 1
 	url = https://github.com/nxp-imx/bcu
 	arch = x86_64

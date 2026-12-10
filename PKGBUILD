@@ -2,7 +2,7 @@
 
 pkgbase=bcu-git
 pkgname=bcu-git
-pkgver=1.1.131.r3.g1e19891
+pkgver=1.1.132+r2+g9c58a7b
 pkgrel=1
 epoch=
 pkgdesc="bcu (Board Control Utilities)"
@@ -42,7 +42,7 @@ sha256sums=('SKIP')
 
 pkgver() {
     cd "${srcdir}/${pkgbase%-git}"
-    git describe --long --tags | sed 's/\([^-]*-g\)/r\1/;s/bcu_//g;s/-/./g'
+    git describe --long --tags | sed 's/\([^-]*-g\)/r\1/;s/bcu_//g;s/-/+/g'
 }
 
 prepare() {
