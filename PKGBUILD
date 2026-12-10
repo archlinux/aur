@@ -6,7 +6,7 @@ _bin_name=devtunnel
 
 # there's no url versioning, so this will install the latest published version
 # regardless what the `pkgver` is set to
-pkgver=1.0.2115+e16833f284
+pkgver=1.0.2214+1f0bfebb14
 pkgrel=1
 pkgdesc="Microsoft Dev Tunnels CLI client"
 
@@ -36,8 +36,8 @@ source_x86_64=($_source_x86_64::https://tunnelsassets$_env.blob.core.windows.net
 source_aarch64=($_source_aarch64::https://tunnelsassets$_env.blob.core.windows.net/cli/linux-arm64-devtunnel)
 noextract=($_source_x86_64 $_source_aarch64)
 
-sha256sums_aarch64=('b537f270a55d57f23b7621cec0b09806aa9ada119713b33e9255284179b76bde')
-sha256sums_x86_64=('723d6aebdc226064aef321258fb17c8a2770c9cc2bd05004c0fb83e72b302c3f')
+sha256sums_aarch64=('dee0ac5e3867906d0e995f1f316b565f7052ad251983ed27f5d31a08a5270f5e')
+sha256sums_x86_64=('cd6e57213281b8fa41962e827e0068e0292601a3bf622250a774fc5956904b0a')
 
 validpgpkeys=()
 
