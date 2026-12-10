@@ -1,6 +1,6 @@
 pkgbase = tcode-bin
 	pkgdesc = A native desktop app for the coding agents you already use.
-	pkgver = 0.5.6
+	pkgver = 0.5.7
 	pkgrel = 1
 	url = https://github.com/Tryanks/tcode
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = tcode-bin
 	optdepends = vulkan-intel: Intel GPU Vulkan support
 	optdepends = vulkan-radeon: AMD GPU Vulkan support
 	optdepends = webkit2gtk-4.1: side-panel preview browser (everything else works without it)
-	source_x86_64 = tcode-0.5.6-linux-x64.tar.gz::https://github.com/Tryanks/tcode/releases/download/v0.5.6/tcode-0.5.6-linux-x64.tar.gz
-	sha256sums_x86_64 = c20993322bbb93ed0ab7232f2aaacc6cdc71d3d1e13773b52e6c34c02f4139f9
-	source_aarch64 = tcode-0.5.6-linux-arm64.tar.gz::https://github.com/Tryanks/tcode/releases/download/v0.5.6/tcode-0.5.6-linux-arm64.tar.gz
-	sha256sums_aarch64 = f01b970678e8604eba5e1eb76e6f5011212bf9e5823e75907588f94161a0f56d
+	source_x86_64 = tcode-0.5.7-linux-x64.tar.gz::https://github.com/Tryanks/tcode/releases/download/v0.5.7/tcode-0.5.7-linux-x64.tar.gz
+	sha256sums_x86_64 = 752373ad2eae5449bc3d7ff7b44234a2d657d90b3f7b942cf7a39371f095ccd5
+	source_aarch64 = tcode-0.5.7-linux-arm64.tar.gz::https://github.com/Tryanks/tcode/releases/download/v0.5.7/tcode-0.5.7-linux-arm64.tar.gz
+	sha256sums_aarch64 = a946f427b8ad16102ad953c67a0094ba3d22a847a0c24a2d63b3be7b9f151c61
 
 pkgname = tcode-bin
