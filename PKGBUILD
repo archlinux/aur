@@ -1,11 +1,12 @@
 # Maintainer: Christopher Fair <christopherpatrickfair@gmail.com>
 pkgname=bdm
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Best Display Manager - GTK4/Wayland/X11 display manager with Lua plugins and wscreensavers support"
 arch=('x86_64')
 url="https://github.com/chrisfair/bdm"
 license=('GPL-3.0-or-later')
+options=('!lto')
 install=bdm.install
 depends=('gtk4' 'gtk4-layer-shell' 'pam' 'systemd-libs' 'wscreensavers')
 makedepends=('cargo' 'pkgconf')
