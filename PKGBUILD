@@ -55,6 +55,9 @@ _dotnet_env() {
   # repository information usually comes from git, which would find the repository this PKGBUILD is
   # in instead. The packages from the source-built artifacts and the system feed are newer than the
   # versions referenced (NU1603).
+  # NuGet's audit warnings about vulnerable packages stay warnings as well (NU1903, NU1904): it
+  # flags .NET's own packages until Arch Linux's .NET has the fix, which comes with the installed
+  # runtime, not with what a library is built against. %3B is a ; that -p: doesn't split at.
   _build_arguments=(
     --configuration Release
     -p:Version="$pkgver"
@@ -67,7 +70,7 @@ _dotnet_env() {
     -p:RepositoryBranch="refs/heads/v${pkgver%.*}"
     -p:RepositoryCommit="$_commit"
     -p:RepositoryUrl="$url"
-    -p:WarningsNotAsErrors=NU1603
+    -p:WarningsNotAsErrors=NU1603%3BNU1903%3BNU1904
   )
 }
 
