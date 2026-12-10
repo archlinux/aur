@@ -1,6 +1,6 @@
 # Maintainer: Zachary Jones <jazzplayerl9@gmail.com>
 pkgname=hueforge-bin
-pkgver=0.9.4.4
+pkgver=0.9.4.5
 pkgrel=1
 pkgdesc="Color filament painting software for 3D printing"
 arch=('x86_64')
@@ -26,7 +26,7 @@ options=('!strip')
 # HueForge is proprietary software.
 # Place 'HueForge_Linux_v${pkgver}.AppImage' in the same directory as this PKGBUILD.
 source=("local://HueForge_Linux_v${pkgver}.AppImage")
-sha256sums=('f35fce870ec9939a8116b0ffd447561c4e0c76c89943b9d19c3d320178e8c649')
+sha256sums=('03fbf62eccd9fb2252c9228fe8a49cc515b3fd9bbacf589549949c3f9fac8ae8')
 
 prepare() {
     chmod +x "$srcdir/HueForge_Linux_v${pkgver}.AppImage"
@@ -47,7 +47,7 @@ prepare() {
     {
         echo "Comment=Color filament painting software for 3D printing"
         echo "StartupWMClass=HueForge"
-        echo "Keywords=3d;printing;filament;painting;hueforge;"
+        echo "Keywords=3d;printing;filament;painting;"
     } >> "squashfs-root/HueForge.desktop"
 }
 
