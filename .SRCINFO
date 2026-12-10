@@ -1,6 +1,6 @@
 pkgbase = rkdeveloptool-gui
 	pkgdesc = RKDevelopTool GUI is a graphical front-end for Rockchip's official rkdeveloptool
-	pkgver = 5.7.0
+	pkgver = 5.7.2
 	pkgrel = 1
 	url = https://github.com/gahingwoo/RKDevelopTool-GUI
 	arch = any
@@ -13,10 +13,11 @@ pkgbase = rkdeveloptool-gui
 	depends = hicolor-icon-theme
 	depends = pyside6
 	depends = python
+	depends = python-certifi
 	depends = rkdeveloptool
 	provides = rkdeveloptool-gui
 	conflicts = rkdeveloptool-gui
-	source = rkdeveloptool-gui::git+https://github.com/gahingwoo/RKDevelopTool-GUI.git#tag=5.7.0
-	sha256sums = a3532e4f783278d5644ed8ff1697c2c8cd58e7444fde8b80a12f52984794505f
+	source = rkdeveloptool-gui::git+https://github.com/gahingwoo/RKDevelopTool-GUI.git#tag=5.7.2
+	sha256sums = eacbbcffda53171f9a02efe33ae452303044ccdc34821cdf0d3f6d15f482ca0a
 
 pkgname = rkdeveloptool-gui
