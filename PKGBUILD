@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=pi-bolt-bin
-pkgver=1.4.0
+pkgver=1.4.1
 pkgrel=1
 pkgdesc='Pi coding agent compiled ahead of time to native code (prebuilt binary, x86-64 baseline and ARM64)'
 arch=('x86_64' 'aarch64')
@@ -35,8 +35,8 @@ esac
 
 source_x86_64=("${_payload_x86_64}-${pkgver}.tar.xz::${_release_url}/${_payload_x86_64}.tar.xz")
 source_aarch64=("${_payload_aarch64}-${pkgver}.tar.xz::${_release_url}/${_payload_aarch64}.tar.xz")
-sha256sums_x86_64=('6bf933f42ceb4b9121ffafd2ebc59e89995bae888e80fc588c3221a4f61f66f4')
-sha256sums_aarch64=('fac46a6b5c32f09a9b9906d9eb68bebad1207c1b0a15de205984c3eb54723f36')
+sha256sums_x86_64=('4266998dc03dd2157fbf48edbcdc1538a12501746682e0b76d0ba75b2e559170')
+sha256sums_aarch64=('bd44dbb8a97aa6d99f07ec1cfdee29baf74279b590543104805ecc84f762f535')
 
 latestver() {
   git ls-remote --tags "https://github.com/${_repo}.git" 'bolt-v[0-9]*' |
