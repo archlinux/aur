@@ -1,7 +1,7 @@
 # Maintainer: Stefan Gehr <stefan@gehr.xyz>
 
 pkgname=ed-up-launcher-bin
-pkgver=0.23.0
+pkgver=0.24.0
 pkgrel=1
 pkgdesc='Launcher for ED-UP (formerly EDVR), the unofficial patch for Elite Dangerous, running in its Proton/Wine prefix'
 arch=('any')
@@ -15,7 +15,7 @@ source=("https://github.com/characterecho-sean/ed-unofficial-patch/releases/down
         "LICENSE::https://raw.githubusercontent.com/characterecho-sean/ed-unofficial-patch/v$pkgver/LICENSE"
         "ed-up-launcher-wrapper.sh"
         "ed-up-launcher.desktop")
-sha256sums=('4cdabc688ac23aa3a8a5895d5a56e7d7fa467eb6461106de46267744012b312a'
+sha256sums=('8fd688fb669065c6a6b5c5ab4df2260dc5ceb0c1c8f9d01cee3af20369d0d99c'
             'e7d606f57bea13cad4819c81efc9e6ccb65802ffa7001f9618684cb5184ed3b5'
             'a666e97a1cb77c53054c14f0a6ccbd72a8db5691e74e0d9f5f497ad1335438e0'
             '7f72a299b7fbe93e2b560f9f2b1a19be942b3aadc804064654754af29dc8d593')
