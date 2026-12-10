@@ -1,6 +1,6 @@
 pkgbase = bibavpn-desktop-bin
 	pkgdesc = BibaVPN desktop GUI (Tauri): DPI-resistant SOCKS5/HTTP tunnel over TLS+WebSocket
-	pkgver = 1.7.2
+	pkgver = 1.7.3
 	pkgrel = 1
 	url = https://github.com/Eljaja/BibaVPN
 	arch = x86_64
@@ -16,9 +16,9 @@ pkgbase = bibavpn-desktop-bin
 	provides = bibavpn-desktop
 	conflicts = bibavpn-desktop
 	options = !debug
-	source_x86_64 = bibavpn-desktop-1.7.2.deb::https://github.com/Eljaja/BibaVPN/releases/download/v1.7.2/BibaVPN_0.2.0_amd64.deb
-	source_x86_64 = bibavpn-LICENSE::https://github.com/Eljaja/BibaVPN/raw/v1.7.2/LICENSE
-	sha256sums_x86_64 = f282354aab0f0b4cd09997bcc37e7e1885a5d36648e608638c17627c895b9b87
+	source_x86_64 = bibavpn-desktop-1.7.3.deb::https://github.com/Eljaja/BibaVPN/releases/download/v1.7.3/BibaVPN_0.2.0_amd64.deb
+	source_x86_64 = bibavpn-LICENSE::https://github.com/Eljaja/BibaVPN/raw/v1.7.3/LICENSE
+	sha256sums_x86_64 = 5e4e3ff11e133f1e7b57f27f708e2339eba8cdf6dddbe7194e7a64ca84c7bf4d
 	sha256sums_x86_64 = 2c9a8300f872e1a0170f8cd2bc9aa82448bec4d32d3f1c937834d538e901fef7
 
 pkgname = bibavpn-desktop-bin
