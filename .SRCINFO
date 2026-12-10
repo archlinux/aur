@@ -1,6 +1,6 @@
 pkgbase = photocraft-bin
 	pkgdesc = Layer-based image and photo editor (prebuilt binaries)
-	pkgver = 0.24.4
+	pkgver = 0.24.5
 	pkgrel = 1
 	url = https://github.com/storytold/photocraft
 	arch = x86_64
@@ -26,16 +26,16 @@ pkgbase = photocraft-bin
 	optdepends = vulkan-driver: hardware-accelerated Vulkan rendering
 	optdepends = xdg-desktop-portal: native file dialogs
 	optdepends = xdg-utils: open external links
-	provides = photocraft=0.24.4
+	provides = photocraft=0.24.5
 	conflicts = photocraft
 	options = !strip
-	source = photocraft-0.24.4-NOTICE.txt::https://raw.githubusercontent.com/storytold/photocraft/v0.24.4/NOTICE
-	source = photocraft-0.24.4-LICENSE-brand.txt::https://raw.githubusercontent.com/storytold/photocraft/v0.24.4/docs/brand/LICENSE-brand.txt
-	source = photocraft-0.24.4-LICENSE-app-icon.txt::https://raw.githubusercontent.com/storytold/photocraft/v0.24.4/assets/app-icon/LICENSE.txt
-	source = photocraft-0.24.4-LICENSE-SCOWL.txt::https://raw.githubusercontent.com/storytold/photocraft/v0.24.4/assets/dict/LICENSE-SCOWL.txt
-	source = photocraft-0.24.4-OFL-Inter.txt::https://raw.githubusercontent.com/storytold/photocraft/v0.24.4/assets/fonts/OFL-Inter.txt
-	source = photocraft-0.24.4-OFL-JetBrainsMono.txt::https://raw.githubusercontent.com/storytold/photocraft/v0.24.4/assets/fonts/OFL-JetBrainsMono.txt
-	source = photocraft-0.24.4-LICENSE-lucide.txt::https://raw.githubusercontent.com/storytold/photocraft/v0.24.4/assets/icons/LICENSE-lucide.txt
+	source = photocraft-0.24.5-NOTICE.txt::https://raw.githubusercontent.com/storytold/photocraft/v0.24.5/NOTICE
+	source = photocraft-0.24.5-LICENSE-brand.txt::https://raw.githubusercontent.com/storytold/photocraft/v0.24.5/docs/brand/LICENSE-brand.txt
+	source = photocraft-0.24.5-LICENSE-app-icon.txt::https://raw.githubusercontent.com/storytold/photocraft/v0.24.5/assets/app-icon/LICENSE.txt
+	source = photocraft-0.24.5-LICENSE-SCOWL.txt::https://raw.githubusercontent.com/storytold/photocraft/v0.24.5/assets/dict/LICENSE-SCOWL.txt
+	source = photocraft-0.24.5-OFL-Inter.txt::https://raw.githubusercontent.com/storytold/photocraft/v0.24.5/assets/fonts/OFL-Inter.txt
+	source = photocraft-0.24.5-OFL-JetBrainsMono.txt::https://raw.githubusercontent.com/storytold/photocraft/v0.24.5/assets/fonts/OFL-JetBrainsMono.txt
+	source = photocraft-0.24.5-LICENSE-lucide.txt::https://raw.githubusercontent.com/storytold/photocraft/v0.24.5/assets/icons/LICENSE-lucide.txt
 	sha256sums = 1c7f55355e7d821f9ae1071639d6d58f57480d65128715d409f0da79acff6d64
 	sha256sums = f0a582a0645a2ec9c979ac2619e9503315483a33f1bb39b56fe5b55632b0ca79
 	sha256sums = a5cf25f3f3c2fe2c6d294db04f1bfea7259ac21e8edde5c7fabaa4c379e94795
@@ -43,9 +43,9 @@ pkgbase = photocraft-bin
 	sha256sums = 262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a
 	sha256sums = a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697
 	sha256sums = b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57
-	source_x86_64 = https://github.com/storytold/photocraft/releases/download/v0.24.4/photocraft-0.24.4-linux-x86_64.tar.gz
-	sha256sums_x86_64 = fccac1da4b04a7e851b205a8dab3c0b7e5ff86dbea2d9a94f361feedb88c5973
-	source_aarch64 = https://github.com/storytold/photocraft/releases/download/v0.24.4/photocraft-0.24.4-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 86d2bbedeaef9adf3ac91459baf2a008b3fe0c82a49c376ef6b8d65a837dcdcb
+	source_x86_64 = https://github.com/storytold/photocraft/releases/download/v0.24.5/photocraft-0.24.5-linux-x86_64.tar.gz
+	sha256sums_x86_64 = b7697f9eda3fd40eaf834f32eea0e249a0d0161e0e507ae8d7bee46bd7dc7815
+	source_aarch64 = https://github.com/storytold/photocraft/releases/download/v0.24.5/photocraft-0.24.5-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 1475085350211b102e0ff2530d36fc400df581581304dd41acb9366a0de075bf
 
 pkgname = photocraft-bin
