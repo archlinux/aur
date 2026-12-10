@@ -1,5 +1,5 @@
 pkgbase = neoarch-git
-	pkgver = 3.9.0.r906.gff02b91
+	pkgver = 4.0.0.r914.gd1448f2
 	pkgrel = 1
 	pkgdesc = NeoArch Package Manager for Arch Linux (beta channel for dev builds; use 'neoarch' for stable)
 	url = https://github.com/sanjayadanushka712/Neoarch
