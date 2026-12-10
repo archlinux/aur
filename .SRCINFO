@@ -1,0 +1,21 @@
+pkgbase = qtrename-git
+	pkgdesc = Feature-rich bulk renamer for files and folders (Qt 6), development version
+	pkgver = 2.0.0.r1.g79c1beb
+	pkgrel = 1
+	url = https://github.com/amad3v/QtRename
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-uv-build
+	depends = hicolor-icon-theme
+	depends = python
+	depends = pyside6
+	provides = qtrename
+	conflicts = qtrename
+	source = qtrename::git+https://github.com/amad3v/QtRename.git
+	sha256sums = SKIP
+
+pkgname = qtrename-git
