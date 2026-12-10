@@ -1,7 +1,7 @@
 # Maintainer: Boris Brock <gabrielborisbrock@gmail.com>
 pkgname=hivemind-ai-bin
 _appname=Hivemind
-pkgver=1.1.3
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='Kanban board for running AI coding agents (Claude Code, OpenCode) across projects (prebuilt binary)'
 arch=('x86_64')
@@ -18,7 +18,7 @@ conflicts=('hivemind-ai' 'hivemind<=1.0.1' 'hivemind-git')
 options=('!strip' '!debug')
 source=("$pkgname-$pkgver.deb::$url/releases/download/v$pkgver/${_appname}_${pkgver}_amd64.deb"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/BorisBrock/Hivemind/v$pkgver/LICENSE")
-sha256sums=('8d5b72a217d901f1aa8db9b004934db6fb0784081bf494fcb25d7672ee57cf70'
+sha256sums=('18d3a3c21ea8458618b551b677edac513fa46059ba907f486f049003d90decad'
             '90bc9218c32fb04e7384d8acbbeac4ea255d0823d3c53fec70a3b6679ef604ae')
 
 package() {
