@@ -1,0 +1,17 @@
+[Unit]
+Description='Ducks for Ducks is a simply proxy service to geeksforgeeks.org'
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ducksforducks
+Group=ducksforducks
+SyslogIdentifier=ducksforducks
+EnvironmentFile=/etc/ducksforducks.env
+WorkingDirectory=/usr/share/ducksforducks-git
+ExecStart=/usr/bin/gunicorn app:app
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

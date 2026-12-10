@@ -1,0 +1,20 @@
+pkgbase = ducksforducks-git
+	pkgdesc = Ducks for Ducks is a simple proxy service to geeksforgeeks.org
+	pkgver = r10.35a11da
+	pkgrel = 1
+	url = https://git.private.coffee/PrivateCoffee/ducksforducks
+	arch = any
+	makedepends = git
+	depends = gunicorn
+	provides = ducksforducks
+	conflicts = ducksforducks
+	source = ducksforducks::git+https://git.private.coffee/PrivateCoffee/ducksforducks
+	source = ducksforducks.service
+	source = ducksforducks.sysusers
+	source = patch
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = ducksforducks-git

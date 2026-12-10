@@ -1,0 +1,13 @@
+diff --git a/src/ducksforducks/app.py b/src/ducksforducks/app.py
+index 846957e..6132a1a 100644
+--- a/src/ducksforducks/app.py
++++ b/src/ducksforducks/app.py
+@@ -23,7 +23,7 @@ handler.setLevel(logging.DEBUG)
+ logger.addHandler(handler)
+ 
+ # Remove the default Flask logger
+-app.logger.removeHandler(app.logger.handlers[0])
++# app.logger.removeHandler(app.logger.handlers[0])
+ 
+ GFG_BASE_URL = "https://www.geeksforgeeks.org/"
+ ALLOWED_PROXY_HOSTS = {"media.geeksforgeeks.org", "www.geeksforgeeks.org"}
