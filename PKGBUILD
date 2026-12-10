@@ -7,7 +7,7 @@
 # or use: $ curl -sSf https://dl.google.com/linux/chrome/deb/dists/stable/main/binary-amd64/Packages | grep -A1 "Package: google-chrome-beta" | awk '/Version/{print $2}' | cut -d '-' -f1
 
 pkgname=google-chrome-beta
-pkgver=160.0.8195.7
+pkgver=160.0.8195.19
 pkgrel=1
 pkgdesc="The popular web browser by Google (Beta Channel)"
 arch=(
@@ -42,8 +42,8 @@ source=(
 )
 sha512sums=('a225555c06b7c32f9f2657004558e3f996c981481dbb0d3cd79b1d59fa3f05d591af88399422d3ab29d9446c103e98d567aeafe061d9550817ab6e7eb0498396'
             '17827849624a365b501da6b4e9648f324dfa1ee081dbb46f8e9519de355c4b2996075c3acb254921afd7553e4814877fa6e4355ab29bbed5825c9cffa3032f03')
-sha512sums_x86_64=('8de831a4c7c6341f4bca1142cd1ba172d1cdbc15ef4c9ab1cd6ee271eae98be34d0789e1318547f5400e7defb80c1598625013057746289d6bc6c7d3828e347c')
-sha512sums_aarch64=('405577b533f08525564eb994ecbbd05665bb740a14bb4b2e7ca313f75890a941190a8753c93e4dddf65e9bdd7a1d1bb2312dcc7d7c109d08ed63e2f6a33ebfb6')
+sha512sums_x86_64=('ffccf04aa59b38692c117154dd475b97ad9d3ac8e7c990be193053e4da33bba8e7c1cda0cdf9c0d5e57e812bf712c1448c26fb5eeaa34eade79ddf07261448ad')
+sha512sums_aarch64=('5a2c59f70906d9c67bda31cd946ed1d2d0da64ad0d3d59c31ce36bba2b8349dbe19b20d9bcce0d2a64ed0984ea8b6d89bb527401f687178b01fd6f697ab1d9b0')
 
 source_x86_64=("https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-${_channel}/google-chrome-${_channel}_${pkgver}-1_amd64.deb")
 source_aarch64=("https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-${_channel}/google-chrome-${_channel}_${pkgver}-1_arm64.deb")
