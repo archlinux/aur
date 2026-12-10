@@ -2,7 +2,7 @@
 # Upstream release list: https://gigacode.ru/jarvis/versions (CLI_LINUX)
 pkgname=gigacode-cli-bin
 pkgver=26.11.141
-pkgrel=1
+pkgrel=2
 pkgdesc='GigaCode AI assistant for the terminal'
 arch=('x86_64')
 url='https://gitverse.ru/services/gigacode?instruction_ide=cli'
@@ -13,7 +13,7 @@ provides=("gigacode-cli=${pkgver}")
 conflicts=('gigacode-cli')
 options=('!strip' '!debug')
 source=("https://gigacode.ru/plugins/gigacode-cli-linux-${pkgver}.tar.gz")
-sha256sums=('81f7c053fe69a2e7d7dd3690cd00d71c4b249e5a7b661c86b6a85c7d58615372')
+sha256sums=('253cb102bfa5d84c70c788e9e400ff6808be9930a8fec27516f2e490de27e39e')
 
 package() {
   local upstream="${srcdir}/gigacode"
