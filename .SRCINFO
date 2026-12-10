@@ -1,25 +1,32 @@
 pkgbase = anytxt-bin
-	pkgdesc = Desktop search tool for file content.(Prebuilt version)
-	pkgver = 1.3.3235
+	pkgdesc = Desktop search tool for file content.
+	pkgver = 1.3.3822
 	pkgrel = 1
 	url = https://anytxt.net.cn/
 	arch = aarch64
 	arch = x86_64
 	license = LicenseRef-freeware
-	depends = gtk3
-	depends = gdk-pixbuf2
+	depends = mtdev
+	depends = libgudev
+	depends = xcb-util
+	depends = qt5-base
 	depends = libxcrypt-compat
 	depends = pcre
-	depends = qt5-declarative
-	depends = qt5-base
-	depends = qt5-wayland
-	provides = anytxt=1.3.3235
+	depends = libice
+	depends = libxml2-legacy
+	depends = libjpeg6-turbo
+	depends = libevdev
+	depends = libpng
+	depends = libxau
+	depends = hicolor-icon-theme
+	depends = libwebp
+	provides = anytxt=1.3.3822
 	conflicts = anytxt
 	source = anytxt.sh
-	sha256sums = db1db4c15024a45337e7e7190046e6414184603321be058797422a54ed5fc85d
-	source_aarch64 = anytxt-1.3.3235-aarch64.deb::https://sourceforge.net/projects/anytxt/files/Anytxt_1.3.3235_Linux_Arm_64.deb/download
-	sha256sums_aarch64 = c566f28c1bdff9d882ca1eb27ded085bcfeb5aeab07c2fd99175ae902c8da598
-	source_x86_64 = anytxt-1.3.3235-x86_64.deb::https://sourceforge.net/projects/anytxt/files/Anytxt_1.3.3235_Linux_X86_64.deb/download
-	sha256sums_x86_64 = 5b352290c951bc59eefe4d5cfe5d2fae12efa33a1aff82e9d5e2db974005477d
+	sha256sums = 435c115746fad1de33016432bde0d30c7937d57faa652ab714706ebb0a09fd7e
+	source_aarch64 = anytxt-1.3.3822-aarch64.deb::https://downloads.sourceforge.net/project/anytxt/Anytxt_1.3.3822_Linux_Arm_64.deb
+	sha256sums_aarch64 = e49d6426e40c6535fdfffc6ce7ba3264796cbd05ecbb1b6531cddbc0353e8802
+	source_x86_64 = anytxt-1.3.3822-x86_64.deb::https://downloads.sourceforge.net/project/anytxt/Anytxt_1.3.3822_Linux_X86_64.deb
+	sha256sums_x86_64 = 42ff2deeb445828ad3eaf2a6287ff45bfe606c9a77ff9eda4e6c9177d9b08d43
 
 pkgname = anytxt-bin
