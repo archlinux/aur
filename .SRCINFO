@@ -1,17 +1,17 @@
 pkgbase = qrcode-barcode-scanner-bin
 	pkgdesc = Command-line QR code and barcode scanner with QR quality diagnostics
-	pkgver = 0.12.3
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/qrcode-ai-com/qrcode-barcode-scanner
 	arch = x86_64
-	license = MIT
+	license = MIT AND Apache-2.0
 	depends = glibc
-	provides = qrcode-barcode-scanner=0.12.3
+	provides = qrcode-barcode-scanner=0.13.0
 	conflicts = qrcode-barcode-scanner
 	conflicts = qrscan
 	options = !strip
 	options = !debug
-	source = https://github.com/qrcode-ai-com/qrcode-barcode-scanner/releases/download/v0.12.3/qrcode-barcode-scanner-cli-0.12.3-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = c4d8126e84bb295b895f14b9050de6a1a670a6623cc1bd8fd62199647a7c9a03
+	source = https://github.com/qrcode-ai-com/qrcode-barcode-scanner/releases/download/v0.13.0/qrcode-barcode-scanner-cli-0.13.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = 97faaccc9ab0bdca5059c285538debfa41ca8bdaf92acc146efd138b35411265
 
 pkgname = qrcode-barcode-scanner-bin
