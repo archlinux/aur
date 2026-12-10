@@ -1,26 +1,22 @@
 pkgbase = megasync-bin
 	pkgdesc = Easy automated syncing between your computers and your MEGA cloud drive
-	pkgver = 6.7.1
-	pkgrel = 1
-	url = https://mega.nz/#sync
+	pkgver = 7.0.0
+	pkgrel = 2
+	url = https://mega.io/desktop
 	arch = x86_64
 	license = custom
-	depends = glibc>=2.33
-	depends = gcc-libs>=10.2.0
-	depends = qt5-base>=5.15
-	depends = qt5-svg
-	depends = qt5-x11extras
-	depends = qt5-graphicaleffects
-	depends = qt5-declarative
-	depends = qt5-quickcontrols2
-	depends = qt5-quickcontrols
-	optdepends = qt5-wayland: Wayland support
+	depends = qt6-base>=6.10
+	depends = qt6-declarative
+	depends = qt6-svg
+	depends = qt6-scxml
+	depends = qt6-imageformats
+	optdepends = qt6-wayland: Adwaita-style window decorations on GNOME Wayland
 	optdepends = xdg-desktop-portal: follow the desktop color scheme (using dbus)
 	optdepends = glib2: follow the desktop color scheme (using gsettings)
-	provides = megasync=6.7.1
+	provides = megasync=7.0.0
 	conflicts = megasync
 	conflicts = megatools
-	source = https://mega.nz/linux/repo/Arch_Extra/x86_64/megasync-6.7.1-1-x86_64.pkg.tar.zst
-	sha256sums = 98d3127e24a8be72769d26eea0739e90539252f8b6de73425f612a62de120eae
+	source = https://mega.nz/linux/repo/Arch_Extra/x86_64/megasync-7.0.0-2-x86_64.pkg.tar.zst
+	sha256sums = de8cdb5e60befe27af4f3842d0563c560a605e78ca5d5c5b296d126c9022c829
 
 pkgname = megasync-bin
