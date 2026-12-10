@@ -22,7 +22,7 @@ pkgbase = ghidra-mcp
 	makedepends = python-hatchling
 	makedepends = python-installer
 	makedepends = python-uv-dynamic-versioning
-	depends = ghidra
+	depends = ghidra=12.2
 	depends = python
 	depends = python-anyio
 	depends = python-cryptography
@@ -51,19 +51,3 @@ pkgbase = ghidra-mcp
 	b2sums = 46657aee55ce182ad3c5242765f90ecd4a9bc176209239b98cd03343582761bd5bd318c54a9847ac3f9c5a982e860f341461bfcf5d38258892bc7797e6d220fb
 
 pkgname = ghidra-mcp
-	depends = ghidra=
-	depends = python
-	depends = python-anyio
-	depends = python-cryptography
-	depends = python-httpx
-	depends = python-httpx-sse
-	depends = python-jsonschema
-	depends = python-pydantic
-	depends = python-pydantic-settings
-	depends = python-pyjwt
-	depends = python-python-multipart
-	depends = python-sse-starlette
-	depends = python-starlette
-	depends = python-typing-inspection
-	depends = python-typing_extensions
-	depends = uvicorn

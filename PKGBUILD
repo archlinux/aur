@@ -15,7 +15,7 @@ url="https://github.com/bethington/ghidra-mcp"
 # MIT: the MCP SDK
 license=(Apache-2.0 MIT)
 depends=(
-  ghidra
+  ghidra=12.2
   python
   python-anyio
   python-cryptography
@@ -104,10 +104,14 @@ check() {
 }
 
 package() {
-  # The version of Ghidra the extension is built for
-  local ghidra_version site
+  # The extension is built against the installed Ghidra: fail loudly if that isn't the
+  # version the package pins, so a stray /opt/ghidra can't ship a broken extension.
+  local ghidra_version
   ghidra_version=$(sed -n 's/^application\.version=//p' /opt/ghidra/Ghidra/application.properties)
-  depends=("${depends[@]/#ghidra/"ghidra=$ghidra_version"}")
+  if [[ $ghidra_version != 12.2 ]]; then
+    error "built against Ghidra ${ghidra_version}, but the package pins ghidra=12.2"
+    return 1
+  fi
 
   cd "$pkgname" || exit
 
@@ -121,6 +125,7 @@ package() {
   python -m installer --destdir="$pkgdir" --prefix=/usr/lib/ghidra-mcp \
     dist/*.whl "$srcdir"/python-sdk/dist/*.whl
   rm -r "$pkgdir/usr/lib/ghidra-mcp/bin"
+  local site
   site=$(python -c 'import sysconfig; print(sysconfig.get_path("purelib", vars={"base": "/usr/lib/ghidra-mcp"}))')
   sed "s|@SITE@|$site|" ../bridge-mcp-ghidra.sh | install -Dm755 /dev/stdin "$pkgdir/usr/bin/bridge-mcp-ghidra"
 
