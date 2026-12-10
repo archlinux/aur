@@ -1,7 +1,7 @@
 # Maintainer: oysterAV contributors
 # shellcheck disable=SC2034
 pkgname=oysterav
-pkgver=0.19.1
+pkgver=0.20.0
 pkgrel=1
 pkgdesc="Linux security orchestrator: oyst-cli backend + oysterAV GTK4 GUI"
 arch=('any')
@@ -30,10 +30,11 @@ optdepends=(
   'ufw: firewall tab (or firewalld)'
   'pacman-contrib: checks waiting updates against the package servers'
   'yara: extra Linux malware rules (oyst-cli yara on)'
+  'bubblewrap: open downloaded apps and scripts in a sandbox (oyst-cli sandbox run)'
   'uq: security tile and Settings page in the uQ desktop'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0761036b9429926d8ca874a045f561942cb1f81d06c37cdf6b03b15302b30fa2')
+sha256sums=('30d282c53155605e3fa2ce1ed877826b9e507a16c2bb51e3cc9cc9a4189ea9ee')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -59,6 +60,9 @@ EOF
   # Dolphin's "Scan with oysterAV" on files and folders.
   install -Dm644 packaging/oysterav/oysterav-scan.desktop \
     "$pkgdir/usr/share/kio/servicemenus/oysterav-scan.desktop"
+  # Dolphin's "Open in a sandbox" on AppImages, programs and scripts.
+  install -Dm644 packaging/oysterav/oysterav-sandbox.desktop \
+    "$pkgdir/usr/share/kio/servicemenus/oysterav-sandbox.desktop"
   install -Dm644 packaging/oysterav/io.github.asafelobotomy.OysterAV.metainfo.xml \
     "$pkgdir/usr/share/metainfo/io.github.asafelobotomy.OysterAV.metainfo.xml"
   install -Dm644 packaging/polkit/io.github.asafelobotomy.policy \
