@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Antumi
+Comment=Antumi desktop client
+Exec=/usr/bin/antumi %U
+Terminal=false
+Type=Application
+Icon=antumi
+StartupWMClass=Antumi
+Categories=Development;
