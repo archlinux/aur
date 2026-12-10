@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=liteparse-bin
-pkgver=2.23.1
+pkgver=2.23.3
 pkgrel=1
 pkgdesc='Fast local document parser for PDF, DOCX, XLSX, PPTX, and images with built-in OCR'
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ _gh_repo='run-llama/liteparse'
 
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/${_gh_repo}/releases/download/crates-v${pkgver}/lit-linux-x64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/${_gh_repo}/releases/download/crates-v${pkgver}/lit-linux-arm64.tar.gz")
-sha256sums_x86_64=('e2ed4641ecebe95a5c49b626432d288872cad360d89b9188ff06ccbaedaeaf5d')
-sha256sums_aarch64=('c290432b44ea35126a4e9a72c1f1528b3cfcec77554772add3dab44f037e4bb1')
+sha256sums_x86_64=('bcd9f78eec09fb4901efa242ce7b0e15195ad11bdbf018819751575e314f28b2')
+sha256sums_aarch64=('cbfc120da8853f4c96fa0385452b622f7803abac4980b560b698d5f37eaeffcb')
 
 latestver() {
     gh api --paginate "repos/${_gh_repo}/releases" --jq \
