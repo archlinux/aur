@@ -1,0 +1,13 @@
+# post_remove drops the login screen fallback Rexon writes on "Make default"
+# (/etc/rexon, rexon-dm-fallback.service and its drop-ins); no package owns it.
+
+post_remove() {
+  for f in /etc/systemd/system/*.service.d/50-rexon-fallback.conf; do
+    [ -e "$f" ] || continue
+    rm -f "$f"
+    rmdir "$(dirname "$f")" 2>/dev/null || true
+  done
+  rm -f /etc/systemd/system/rexon-dm-fallback.service
+  rm -rf /etc/rexon
+  if command -v systemctl >/dev/null 2>&1; then systemctl daemon-reload 2>/dev/null || true; fi
+}
