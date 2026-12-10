@@ -1,6 +1,6 @@
 pkgbase = lightdm-settings
 	pkgdesc = A configuration tool for the LightDM display manager
-	pkgver = 2.1.3
+	pkgver = 2.1.4
 	pkgrel = 1
 	url = https://github.com/linuxmint/lightdm-settings
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = lightdm-settings
 	depends = python-setproctitle
 	depends = python-xapp
 	optdepends = lightdm-guest: Enable guest session options
-	source = lightdm-settings-2.1.3.tar.gz::https://github.com/linuxmint/lightdm-settings/archive/2.1.3.tar.gz
-	sha256sums = bb88ab679021d57603d649a68ffc590f433b0978a885cdeac681ce47fe57532a
+	source = lightdm-settings-2.1.4.tar.gz::https://github.com/linuxmint/lightdm-settings/archive/2.1.4.tar.gz
+	sha256sums = a108568a89c7e9161a61161d872690b72518c5807eae00e1d1d157e9a5fc8136
 
 pkgname = lightdm-settings
