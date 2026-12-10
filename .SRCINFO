@@ -1,6 +1,6 @@
 pkgbase = paseo-bin
 	pkgdesc = One interface for all your Claude Code, Codex and OpenCode agents (Electron desktop app)
-	pkgver = 0.20.2
+	pkgver = 0.20.3
 	pkgrel = 1
 	url = https://paseo.sh
 	install = paseo-bin.install
@@ -30,19 +30,19 @@ pkgbase = paseo-bin
 	depends = nspr
 	depends = nss
 	depends = pango
-	provides = paseo=0.20.2
+	provides = paseo=0.20.3
 	conflicts = paseo
 	conflicts = paseo-desktop-bin
 	conflicts = paseo-appimage
 	options = !strip
 	options = !debug
-	source = paseo-bin-0.20.2.tar.gz::https://github.com/getpaseo/paseo/releases/download/v0.20.2/Paseo-0.20.2-x64.tar.gz
-	source = LICENSE-0.20.2::https://raw.githubusercontent.com/getpaseo/paseo/v0.20.2/LICENSE
+	source = paseo-bin-0.20.3.tar.gz::https://github.com/getpaseo/paseo/releases/download/v0.20.3/Paseo-0.20.3-x64.tar.gz
+	source = LICENSE-0.20.3::https://raw.githubusercontent.com/getpaseo/paseo/v0.20.3/LICENSE
 	source = paseo.desktop
 	source = paseo.sh
 	source = paseo.service
 	source = paseo-daemon-session.sh
-	sha256sums = b31e7f056996c511acb7c6bd68b1145b56daece41723303fb0d8b350f3a86120
+	sha256sums = 745912ae16d2fb1d1cd51e568ee06ce8fb6de24b09ab1ef30f17b1ef69e94e6a
 	sha256sums = 79d5aedce6aa0adc547336dc1bd34c5cc9308ba110fac7079ed97515ee573ad3
 	sha256sums = 2408b40f5551c3a090947aaeb2749a2784a0d3bded661a4ca28191cb17913af8
 	sha256sums = 635acff5ec0bcce1b9dd5aa373cb1d043b29022bb6918325f8db7304c8828af9
