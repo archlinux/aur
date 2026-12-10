@@ -1,6 +1,6 @@
 pkgbase = synkopa-bin
 	pkgdesc = Pattern-based digital audio workstation with channel rack, piano roll and vocal tuning
-	pkgver = 0.9.52
+	pkgver = 0.9.53
 	pkgrel = 1
 	url = https://github.com/miskibin/synkopa
 	arch = x86_64
@@ -11,12 +11,12 @@ pkgbase = synkopa-bin
 	optdepends = lilv: LV2 plugin support
 	provides = synkopa
 	conflicts = synkopa
-	noextract = synkopa-0.9.52-x86_64.deb
+	noextract = synkopa-0.9.53-x86_64.deb
 	options = !strip
 	options = !debug
-	source = synkopa-0.9.52-LICENSE::https://raw.githubusercontent.com/miskibin/synkopa/v0.9.52/LICENSE
+	source = synkopa-0.9.53-LICENSE::https://raw.githubusercontent.com/miskibin/synkopa/v0.9.53/LICENSE
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
-	source_x86_64 = synkopa-0.9.52-x86_64.deb::https://github.com/miskibin/synkopa/releases/download/v0.9.52/Synkopa_0.9.52_amd64.deb
-	sha256sums_x86_64 = 4fbe64dbcf33b38ea3f82c74775e8862a27a5bcc742d7c90971dc9bf0a853dca
+	source_x86_64 = synkopa-0.9.53-x86_64.deb::https://github.com/miskibin/synkopa/releases/download/v0.9.53/Synkopa_0.9.53_amd64.deb
+	sha256sums_x86_64 = 948b1dead15c1b012b5aad0a8d9355e91f3972225f04000d7378bfad75965dd1
 
 pkgname = synkopa-bin
