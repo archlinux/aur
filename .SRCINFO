@@ -1,6 +1,6 @@
 pkgbase = rqlite
 	pkgdesc = A lightweight, distributed relational database, which uses SQLite as its storage engine
-	pkgver = 10.9.0
+	pkgver = 10.9.1
 	pkgrel = 1
 	url = http://rqlite.io/
 	arch = x86_64
@@ -12,10 +12,10 @@ pkgbase = rqlite
 	source = rqlite.service
 	source = rqlite.sysusers
 	source = rqlite.tmpfiles
-	source = https://github.com/rqlite/rqlite/archive/refs/tags/v10.9.0.tar.gz
+	source = https://github.com/rqlite/rqlite/archive/refs/tags/v10.9.1.tar.gz
 	sha256sums = dada94e4161c48609567014e4ac48dc633437fd3a569ecf400e5c056b53dc3f9
 	sha256sums = c0132b51d5c28517545fb58ce4aa67b6e860020d662aa8317ecb6aab0264829a
 	sha256sums = 43c1094a6fdd04c18df738fdc85250f0cbcb87b2f8f23320f42f4ca0656f43fc
-	sha256sums = 9ff6b5923ced5e06e0a932b3231f3045a43ad116d2ed3c1ec1c14173be535c09
+	sha256sums = b8a72671652aa90b4ff6ce56a8c9117f872711a194d6d6d10f9ecfd547a72e79
 
 pkgname = rqlite
