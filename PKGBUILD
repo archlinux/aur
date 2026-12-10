@@ -3,10 +3,10 @@
 pkgname=organicmaps
 pkgver=2026.12.02_5
 _tag="${pkgver%%_*}-${pkgver##*_}-android"
-pkgrel=1
+pkgrel=2
 pkgdesc="Offline Maps"
 arch=(x86_64)
-makedepends=(cmake jq gcc ninja mold)
+makedepends=(cmake jq gcc ninja mold qt6-tools)
 depends=(mesa libglvnd freetype2 sqlite icu qt6-svg qt6-base zlib libpng glibc
   qt6-positioning gcc-libs harfbuzz libxrandr libxi libxcursor
   hicolor-icon-theme libxinerama python)

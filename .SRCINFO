@@ -1,7 +1,7 @@
 pkgbase = organicmaps
 	pkgdesc = Offline Maps
 	pkgver = 2026.12.02_5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://organicmaps.app
 	arch = x86_64
 	license = Apache-2.0
@@ -10,6 +10,7 @@ pkgbase = organicmaps
 	makedepends = gcc
 	makedepends = ninja
 	makedepends = mold
+	makedepends = qt6-tools
 	depends = mesa
 	depends = libglvnd
 	depends = freetype2
