@@ -11,7 +11,8 @@ pkgbase = ouro-cli
 	depends = gcc-libs
 	depends = glibc
 	options = !lto
+	options = !debug
 	source = ouro-cli-0.1.0.tar.gz::https://github.com/Moins-Technologies-Inc/OuroCLI/archive/refs/tags/v0.1.0.tar.gz
-	sha512sums = 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+	sha512sums = 1cfe2896bf6c536e541545a89ca77167d921938b3c601f6b8da18297f1fd860ec3f75f00c6514805d591196057d1c6066aa5e90a24cf48afe3df245a82377ebf
 
 pkgname = ouro-cli

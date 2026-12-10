@@ -10,16 +10,13 @@ license=('LicenseRef-FCL-1.0')
 depends=('gcc-libs' 'glibc')
 makedepends=('cargo' 'clang' 'mold')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Moins-Technologies-Inc/OuroCLI/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000') # staged: replace via scripts/aur-update-sha.py once v0.1.0 is tagged and public
-options=('!lto')
+sha512sums=('1cfe2896bf6c536e541545a89ca77167d921938b3c601f6b8da18297f1fd860ec3f75f00c6514805d591196057d1c6066aa5e90a24cf48afe3df245a82377ebf')
+options=('!lto' '!debug')
 
 # The source tree pins Rust 1.100.0 (rust-toolchain.toml) and links with
 # clang + mold (.cargo/config.toml). RUSTUP_TOOLCHAIN is unset so the pin applies.
 
 prepare() {
-  echo "BLOCKED: ouro-cli is staged pending public visibility of OuroCLI and its 5 private core deps (OuroIPC, OuroPrivileged, OuroRender, OuroGPU, OuroPlugin), root LICENSE file, and v${pkgver} tag (OuroCLI#7)." >&2
-  return 1
-
   unset RUSTUP_TOOLCHAIN
   cd "OuroCLI-${pkgver}"
   cargo fetch --locked --target "$(rustc --print host-tuple)"
@@ -28,7 +25,7 @@ prepare() {
 build() {
   unset RUSTUP_TOOLCHAIN
   export CARGO_TARGET_DIR=target
-  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=${srcdir}=/usr/src/debug/${pkgname}"
+  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=${srcdir}=/usr/src/debug/${pkgname} --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/usr/src/cargo"
   cd "OuroCLI-${pkgver}"
   cargo build --frozen --release --bin ouro
   mkdir -p target/completions
