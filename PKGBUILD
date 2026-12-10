@@ -1,4 +1,4 @@
-# Maintainer: RamazanBerk20 <119219364+RamazanBerk20@users.noreply.github.com>
+# Maintainer: RamazanBerk <119219364+RamazanBerk20@users.noreply.github.com>
 pkgname=erazer-control-git
 pkgver=0.1.0.r0.g80254a3
 pkgrel=1
