@@ -1,0 +1,21 @@
+pkgbase = wl-paper-git
+	pkgdesc = Live Wallpapers for Wayland compositors supporting wlr-layer-shell, using libvlc.
+	pkgver = r31.379477a
+	pkgrel = 1
+	url = https://github.com/Game-Glide/wl-paper
+	arch = x86_64
+	license = GPL-2.0-only
+	makedepends = git
+	depends = glibc
+	depends = wayland
+	depends = libglvnd
+	depends = libvlc
+	depends = vlc-plugins-base
+	depends = vlc-plugin-ffmpeg
+	optdepends = vlc-plugin-pulse: PulseAudio output
+	provides = wl-paper
+	conflicts = wl-paper
+	source = git+https://github.com/Game-Glide/wl-paper.git
+	sha256sums = SKIP
+
+pkgname = wl-paper-git
