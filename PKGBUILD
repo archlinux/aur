@@ -4,7 +4,7 @@
 # Squelch release, bump _squelch and keep depends and the whisper.cpp commit in
 # step with Squelch's PKGBUILD.
 pkgname=nullspace
-pkgver=1.2.2
+pkgver=1.2.3
 pkgrel=1
 _squelch=0.13.2
 pkgdesc='Tasks, notes, screen captures, voice notes and dictation from one key'
@@ -13,7 +13,7 @@ url='https://github.com/ieatfood314/nullspace'
 license=('MIT')
 depends=('python' 'python-pyqt6' 'python-pyqt6-webengine' 'qt6-svg'
          'qt6-imageformats' 'spectacle' 'libnotify' 'python-gobject'
-         'at-spi2-core' 'layer-shell-qt'
+         'at-spi2-core' 'layer-shell-qt' 'tesseract' 'tesseract-data-eng' 'tesseract-data-fra'
          # the dictation engine (Squelch's)
          'python-evdev' 'python-numpy' 'ydotool' 'wl-clipboard' 'pipewire'
          'vulkan-icd-loader' 'playerctl' 'polkit' 'qt6-tools' 'wireplumber'
@@ -26,7 +26,7 @@ conflicts=('squelch')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/desktop-v$pkgver.tar.gz"
         "squelch-$_squelch.tar.gz::https://github.com/ieatfood314/squelch/archive/refs/tags/v$_squelch.tar.gz"
         "whisper.cpp::git+https://github.com/ggml-org/whisper.cpp.git#commit=0c7be696371069e0baa2515ed7aa08d5a5473aa6")
-sha256sums=('520fb81c05b3c64b8e3241675f632830b68e15b060a8cb28a9b3154921e5a8a8'
+sha256sums=('7ca956ba86e95757f654080f0bbf1ffc50367ca6fbf52f370c0fae945eb2abc6'
             '9fc5aed333e01c4b166fe37ecc548470ee056be72891df3bec3c2da333afc0a3'
             'SKIP')
 options=('!debug')
