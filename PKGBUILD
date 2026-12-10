@@ -1,7 +1,7 @@
 # Maintainer: Vade <72322348+MetanoicArmor@users.noreply.github.com>
 # Checksums: ./packaging/refresh-checksums.sh vX.Y.Z
 pkgname=i2pchat-bin
-pkgver=1.7.2
+pkgver=1.8.0
 pkgrel=1
 pkgdesc="P2P (peer-to-peer) chat client over I2P network (GUI version)"
 arch=('x86_64' 'aarch64')
@@ -16,9 +16,9 @@ source_x86_64=("I2PChat-linux-x86_64-v${pkgver}.zip::${url}/releases/download/v$
                "${_icon}")
 source_aarch64=("I2PChat-linux-aarch64-v${pkgver}.zip::${url}/releases/download/v${pkgver}/I2PChat-linux-aarch64-v${pkgver}.zip"
                 "${_icon}")
-sha256sums_x86_64=('884186d21deeadf81b6dae30c9ebec7fc4a64515a1819fdefea828754bec4a0a'
+sha256sums_x86_64=('baa1ecdc7256baca43ecab3400e6f52a8954e773f30c091dd18b49dd2caeb275'
                    '2f27e90c85949ec4eabeaac6d12bca1449f679dbb10e4e9f07925e33b7d008b8')
-sha256sums_aarch64=('5238a0e229d0249924c518928799f435482cc681dae5cd275bb32cf510c404ec'
+sha256sums_aarch64=('60dc2f686597ff52cbc139ef479fcaaa21abe5defa514bfbe56d09886d4da2ec'
                     '2f27e90c85949ec4eabeaac6d12bca1449f679dbb10e4e9f07925e33b7d008b8')
 
 package() {
