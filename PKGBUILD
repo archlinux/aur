@@ -1,7 +1,7 @@
 # Maintainer: Amin Vakil <info AT aminvakil DOT com>
 
 pkgname=codex-security
-pkgver=0.12.1
+pkgver=0.13.0
 pkgrel=1
 pkgdesc="SDK and CLI for finding, validating, and fixing security vulnerabilities in code"
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ depends=('nodejs>=22' 'git')
 makedepends=('npm' 'pnpm')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/npm-v${pkgver}.tar.gz"
         "https://registry.npmjs.org/@openai/${pkgname}/-/${pkgname}-${pkgver}.tgz")
-sha256sums=('c0c57335f882784654ef5a5df449e82ca19af97c8f9575e48f27ef3b8191399a'
-            '136cbd0dea29f643ac782540d46372b035ffc7b60d649251989defbb5710b220')
+sha256sums=('378c0238580d0eb38ed165f7484f224594f95050c5508d07b38ebe9b2f85c356'
+            'ff9e023f746a6242689d28e3ef77f528937286f5df8d8f9b7e92e4795a643470')
 
 build() {
   cd "${pkgname}-npm-v${pkgver}/sdk/typescript"
