@@ -1,0 +1,6 @@
+*.deb
+*.pkg.tar.*
+src/
+pkg/
+__pycache__/
+*.pyc

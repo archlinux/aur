@@ -1,0 +1,24 @@
+pkgbase = kr-bank-guard
+	pkgdesc = Minimal GTK4 GUI and CLI toggle for Korean banking security daemons (ASTx, Delfino G3)
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://aur.archlinux.org/packages/kr-bank-guard
+	arch = any
+	license = MIT
+	depends = gtk4
+	depends = polkit
+	depends = procps-ng
+	depends = python
+	depends = python-gobject
+	optdepends = ahnlab-safe-transaction-bin: AhnLab Safe Transaction (ASTx) daemon
+	optdepends = delfino-g3-bin: Wizvera WizIN-Delfino G3 certificate client
+	source = kr-bank-guard
+	source = locales.json
+	source = kr-bank-guard.desktop
+	source = LICENSE
+	sha256sums = 0093c41446a0c9e20f3bcfa1ec0aba93e8fc5b9755614ed302131ec8d4a34f2d
+	sha256sums = 9f7537facbc500adb4e39565904d9839917cd05df2628dac5d2d06567b248618
+	sha256sums = 1df25bf31bb1c5f2a983c1bc8e84d632f0720d65811398860d5ac5e931630e0c
+	sha256sums = 6d6d6826bbab9d97ecd178b329f24a4fe1c670911728fa83d2fccd3670e2e9ef
+
+pkgname = kr-bank-guard

@@ -1,0 +1,409 @@
+#!/usr/bin/env python3
+"""
+kr-bank-guard: Minimal GTK4 GUI + CLI toggle for Korean banking security daemons
+(AhnLab Safe Transaction / astxdaemon + WizIN-Delfino G3).
+"""
+
+import glob
+import json
+import locale
+import os
+import subprocess
+import sys
+import threading
+import time
+
+ASTX_SERVICE = "astxdaemon.service"
+DELFINO_BIN = "/opt/wizvera/delfino/delfino"
+AUTOSTART_GLOB = os.path.expanduser("~/.config/autostart/delfino*.desktop")
+
+FALLBACK_EN: dict[str, str] = {
+    "window_title": "KR Bank Guard",
+    "heading": "Korean Banking Security",
+    "astx_name": "AhnLab Safe Transaction (ASTx)",
+    "astx_sub": "Firewall / keyboard daemon (requires password)",
+    "delfino_name": "WizIN-Delfino G3",
+    "delfino_sub": "Digital certificate client (autostart disabled)",
+    "btn_on": "Turn All On",
+    "btn_off": "Turn All Off",
+    "ready": "Ready.",
+    "applying": "Applying...",
+    "astx_missing": "ASTx is not installed.",
+    "astx_already_on": "ASTx is already running.",
+    "astx_already_off": "ASTx is already stopped.",
+    "astx_auth_err": "Authentication cancelled or systemctl error.",
+    "astx_on": "ASTx started.",
+    "astx_off": "ASTx stopped.",
+    "delfino_missing": "Delfino G3 is not installed.",
+    "delfino_already_on": "Delfino is already running.",
+    "delfino_on": "Delfino started (autostart removed).",
+    "delfino_fail": "Failed to start Delfino.",
+    "delfino_off": "Delfino stopped.",
+    "usage": "Usage: kr-bank-guard [status|on|off]",
+}
+
+
+def load_translations() -> dict[str, dict[str, str]]:
+    candidates = [
+        os.path.join(os.path.dirname(os.path.realpath(__file__)), "locales.json"),
+        "/usr/share/kr-bank-guard/locales.json",
+    ]
+    for path in candidates:
+        if os.path.isfile(path):
+            try:
+                with open(path, encoding="utf-8") as f:
+                    data = json.load(f)
+                if isinstance(data, dict):
+                    return data
+            except (OSError, json.JSONDecodeError):
+                pass
+    return {"en": FALLBACK_EN}
+
+
+TRANSLATIONS = load_translations()
+
+
+def _match_locale(raw: str) -> str | None:
+    if not raw:
+        return None
+    for part in raw.split(":"):
+        clean = part.split(".")[0].split("@")[0].strip().replace("-", "_")
+        if not clean:
+            continue
+        if clean in TRANSLATIONS:
+            return clean
+        lower = clean.lower()
+        if lower in ("zh_tw", "zh_hk", "zh_mo", "zh_hant"):
+            return "zh_TW" if "zh_TW" in TRANSLATIONS else None
+        if lower.startswith("zh"):
+            return "zh_CN" if "zh_CN" in TRANSLATIONS else None
+        base = lower.split("_")[0]
+        if base in TRANSLATIONS:
+            return base
+    return None
+
+
+def detect_lang() -> str:
+    for var in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
+        matched = _match_locale(os.environ.get(var, ""))
+        if matched:
+            return matched
+    try:
+        matched = _match_locale(locale.getlocale()[0] or "")
+        if matched:
+            return matched
+    except ValueError:
+        pass
+    return "en"
+
+
+LANG = detect_lang()
+
+
+def tr(key: str) -> str:
+    return TRANSLATIONS.get(LANG, FALLBACK_EN).get(key, FALLBACK_EN.get(key, key))
+
+
+def is_astx_installed() -> bool:
+    return os.path.exists("/opt/AhnLab/ASTx/astxdaemon")
+
+
+def is_delfino_installed() -> bool:
+    return os.path.exists(DELFINO_BIN)
+
+
+def is_astx_running() -> bool:
+    res = subprocess.run(
+        ["systemctl", "is-active", "--quiet", ASTX_SERVICE],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    return res.returncode == 0
+
+
+def is_delfino_running() -> bool:
+    res = subprocess.run(
+        ["pgrep", "-f", f"^{DELFINO_BIN}"],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    return res.returncode == 0
+
+
+def cleanup_delfino_autostart() -> None:
+    for path in glob.glob(AUTOSTART_GLOB):
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+
+
+def set_astx(enable: bool) -> tuple[bool, str]:
+    if not is_astx_installed():
+        return False, tr("astx_missing")
+    action = "start" if enable else "stop"
+    if enable == is_astx_running():
+        return True, tr("astx_already_on" if enable else "astx_already_off")
+    cmd = ["pkexec", "systemctl", action, ASTX_SERVICE]
+    if os.geteuid() == 0:
+        cmd = ["systemctl", action, ASTX_SERVICE]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0:
+        msg = (res.stderr or res.stdout).strip() or tr("astx_auth_err")
+        return False, msg
+    return True, tr("astx_on" if enable else "astx_off")
+
+
+def set_delfino(enable: bool) -> tuple[bool, str]:
+    if not is_delfino_installed():
+        return False, tr("delfino_missing")
+    if enable:
+        if is_delfino_running():
+            cleanup_delfino_autostart()
+            return True, tr("delfino_already_on")
+        env = os.environ.copy()
+        if not env.get("DISPLAY"):
+            env["DISPLAY"] = ":0"
+        with open(os.devnull, "wb") as devnull:
+            subprocess.Popen(
+                [DELFINO_BIN],
+                stdin=devnull,
+                stdout=devnull,
+                stderr=devnull,
+                start_new_session=True,
+                env=env,
+            )
+        time.sleep(1.0)
+        cleanup_delfino_autostart()
+        if is_delfino_running():
+            return True, tr("delfino_on")
+        return False, tr("delfino_fail")
+    else:
+        subprocess.run(
+            ["pkill", "-TERM", "-f", f"^{DELFINO_BIN}"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        for _ in range(20):
+            if not is_delfino_running():
+                break
+            time.sleep(0.1)
+        if is_delfino_running():
+            subprocess.run(
+                ["pkill", "-KILL", "-f", f"^{DELFINO_BIN}"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            for _ in range(10):
+                if not is_delfino_running():
+                    break
+                time.sleep(0.1)
+        cleanup_delfino_autostart()
+        if not is_delfino_running():
+            return True, tr("delfino_off")
+        return False, tr("delfino_fail")
+
+
+def run_cli(args: list[str]) -> int:
+    cmd = args[0].lower()
+    if cmd == "status":
+        astx = "ON" if is_astx_running() else "OFF"
+        delfino = "ON" if is_delfino_running() else "OFF"
+        print(f"astxdaemon : {astx}")
+        print(f"delfino-g3 : {delfino}")
+        return 0
+    if cmd in ("on", "start"):
+        ok1, m1 = set_delfino(True)
+        ok2, m2 = set_astx(True)
+        print(m1)
+        print(m2)
+        return 0 if (ok1 and ok2) else 1
+    if cmd in ("off", "stop"):
+        ok1, m1 = set_delfino(False)
+        ok2, m2 = set_astx(False)
+        print(m1)
+        print(m2)
+        return 0 if (ok1 and ok2) else 1
+    print(tr("usage"), file=sys.stderr)
+    return 2
+
+
+def run_gui() -> int:
+    import gi
+
+    gi.require_version("Gtk", "4.0")
+    from gi.repository import GLib, Gtk
+
+    class BankGuardWindow(Gtk.ApplicationWindow):
+        def __init__(self, app: Gtk.Application):
+            super().__init__(application=app, title=tr("window_title"))
+            self.set_default_size(380, 215)
+            self.set_resizable(False)
+            self._busy = False
+            self._updating_switches = False
+
+            root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+            root.set_margin_top(16)
+            root.set_margin_bottom(16)
+            root.set_margin_start(16)
+            root.set_margin_end(16)
+            self.set_child(root)
+
+            title = Gtk.Label(label=tr("heading"))
+            title.set_xalign(0)
+            title.add_css_class("title-3")
+            root.append(title)
+
+            self.astx_switch, self.astx_badge = self._make_row(
+                root,
+                tr("astx_name"),
+                tr("astx_sub"),
+                self._on_astx_toggled,
+            )
+
+            self.delfino_switch, self.delfino_badge = self._make_row(
+                root,
+                tr("delfino_name"),
+                tr("delfino_sub"),
+                self._on_delfino_toggled,
+            )
+
+            btn_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+            btn_box.set_homogeneous(True)
+            btn_box.set_margin_top(6)
+
+            self.btn_on = Gtk.Button(label=tr("btn_on"))
+            self.btn_on.add_css_class("suggested-action")
+            self.btn_on.connect("clicked", lambda *_: self._run_async(self._toggle_all, True))
+
+            self.btn_off = Gtk.Button(label=tr("btn_off"))
+            self.btn_off.add_css_class("destructive-action")
+            self.btn_off.connect("clicked", lambda *_: self._run_async(self._toggle_all, False))
+
+            btn_box.append(self.btn_on)
+            btn_box.append(self.btn_off)
+            root.append(btn_box)
+
+            self.status_label = Gtk.Label(label=tr("ready"))
+            self.status_label.set_xalign(0)
+            self.status_label.set_wrap(True)
+            self.status_label.add_css_class("dim-label")
+            root.append(self.status_label)
+
+            self._refresh_status()
+            GLib.timeout_add_seconds(2, self._poll_status)
+
+        def _make_row(self, parent, name, subtitle, callback):
+            row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+            text_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+            text_box.set_hexpand(True)
+
+            lbl_name = Gtk.Label(label=name)
+            lbl_name.set_xalign(0)
+            lbl_sub = Gtk.Label(label=subtitle)
+            lbl_sub.set_xalign(0)
+            lbl_sub.add_css_class("dim-label")
+            lbl_sub.add_css_class("caption")
+
+            text_box.append(lbl_name)
+            text_box.append(lbl_sub)
+
+            badge = Gtk.Label(label="OFF")
+            badge.set_width_chars(4)
+
+            sw = Gtk.Switch()
+            sw.set_valign(Gtk.Align.CENTER)
+            sw.connect("state-set", callback)
+
+            row.append(text_box)
+            row.append(badge)
+            row.append(sw)
+            parent.append(row)
+            return sw, badge
+
+        def _set_controls_sensitive(self, sensitive: bool):
+            self.astx_switch.set_sensitive(sensitive and is_astx_installed())
+            self.delfino_switch.set_sensitive(sensitive and is_delfino_installed())
+            self.btn_on.set_sensitive(sensitive)
+            self.btn_off.set_sensitive(sensitive)
+
+        def _refresh_status(self):
+            astx_on = is_astx_running()
+            delfino_on = is_delfino_running()
+            self._updating_switches = True
+            try:
+                self.astx_switch.set_state(astx_on)
+                self.astx_switch.set_active(astx_on)
+                self.delfino_switch.set_state(delfino_on)
+                self.delfino_switch.set_active(delfino_on)
+            finally:
+                self._updating_switches = False
+
+            self.astx_badge.set_label("ON" if astx_on else "OFF")
+            self.delfino_badge.set_label("ON" if delfino_on else "OFF")
+            if not self._busy:
+                self._set_controls_sensitive(True)
+
+        def _poll_status(self):
+            if not self._busy:
+                self._refresh_status()
+            return True
+
+        def _run_async(self, fn, *args):
+            if self._busy:
+                return
+            self._busy = True
+            self._set_controls_sensitive(False)
+            self.status_label.set_label(tr("applying"))
+
+            def worker():
+                ok, msg = fn(*args)
+                GLib.idle_add(self._on_done, ok, msg)
+
+            threading.Thread(target=worker, daemon=True).start()
+
+        def _on_done(self, _ok: bool, msg: str):
+            self._busy = False
+            self._refresh_status()
+            self.status_label.set_label(msg)
+            return False
+
+        def _on_astx_toggled(self, _sw, state: bool):
+            if self._updating_switches:
+                return False
+            self._run_async(set_astx, state)
+            return True
+
+        def _on_delfino_toggled(self, _sw, state: bool):
+            if self._updating_switches:
+                return False
+            self._run_async(set_delfino, state)
+            return True
+
+        def _toggle_all(self, enable: bool) -> tuple[bool, str]:
+            ok1, m1 = set_delfino(enable)
+            ok2, m2 = set_astx(enable)
+            return (ok1 and ok2), f"{m1} | {m2}"
+
+    class BankGuardApp(Gtk.Application):
+        def __init__(self):
+            super().__init__(application_id="org.jjunho.KrBankGuard")
+
+        def do_activate(self):
+            win = self.props.active_window
+            if not win:
+                win = BankGuardWindow(self)
+            win.present()
+
+    app = BankGuardApp()
+    return app.run(None)
+
+
+def main() -> int:
+    if len(sys.argv) > 1:
+        return run_cli(sys.argv[1:])
+    return run_gui()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
