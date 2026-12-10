@@ -1,6 +1,6 @@
 pkgbase = faro
 	pkgdesc = Terminal client for Signal, built for people who live in tmux
-	pkgver = 0.1.10
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://getfaro.dev
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = faro
 	optdepends = libsecret: read the remote transcription API key from the keyring
 	options = !lto
 	options = !debug
-	source = faro-0.1.10.tar.gz::https://github.com/harababurel/faro/archive/refs/tags/v0.1.10.tar.gz
-	sha256sums = 63b5eb6c04069ca1836385d3941fef8a8c33012a931e1e5f699cab3278e8db3d
+	source = faro-0.2.0.tar.gz::https://github.com/harababurel/faro/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 2b59dd9609904fafdef59f563f6001886f03063c3a5a3990e6c46e1f3d156da9
 
 pkgname = faro
