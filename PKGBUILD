@@ -6,7 +6,7 @@
 
 _pkgbase=webhid
 pkgname=${_pkgbase}-git
-pkgver=3.1.0.r96.g050c5e5
+pkgver=3.3.4
 pkgrel=1
 pkgdesc='WebHID implementation for Firefox via a native-messaging bridge and hidraw daemon'
 arch=('x86_64' 'aarch64')
