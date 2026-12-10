@@ -1,17 +1,17 @@
 pkgname=cloudflare-wrangler
 _npmname=wrangler
-pkgver=4.172.1
+pkgver=4.173.0
 pkgrel=1
 # Source-of-truth commit on cloudflare/workers-sdk for this npm publish,
 # extracted from the npm provenance (sigstore) attestation. Used to fetch
 # LICENSE files reproducibly because upstream `wrangler@<ver>` tags often
 # lag the npm publish by hours/days.
-_license_commit=cc229b0ee4c8291249d47fd111cef2e455b6a136
+_license_commit=8c48b7fdcc699bc7cc6adcfeebb64f6487f9f28b
 pkgdesc="Command-line interface for building and deploying Cloudflare Workers"
 arch=('x86_64' 'aarch64')
 url="https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler"
 license=('MIT' 'Apache-2.0')
-depends=('nodejs>=22.12.0' 'glibc' 'gcc-libs')
+depends=('nodejs>=22.19.0' 'glibc' 'gcc-libs')
 makedepends=('npm')
 optdepends=('git: required by `wrangler init` and template scaffolding')
 provides=("wrangler2=$pkgver")
@@ -25,7 +25,7 @@ source=("$_npmname-$pkgver.tgz::https://registry.npmjs.org/$_npmname/-/$_npmname
         "LICENSE-APACHE-$pkgver::https://raw.githubusercontent.com/cloudflare/workers-sdk/$_license_commit/LICENSE-APACHE"
         "LICENSE-MIT-$pkgver::https://raw.githubusercontent.com/cloudflare/workers-sdk/$_license_commit/LICENSE-MIT")
 noextract=("$_npmname-$pkgver.tgz")
-sha256sums=('4d8153b482306132e20439159b45674a4dced1c257fb67db64a8647d7c3bfb17'
+sha256sums=('14000dfb885dc6fa8157c84697c594cf90af3d4287c75688bbf3223cfc1aaeb7'
             '62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a'
             '9bb3b077cc8628334bab25961223dd8207252c8a56aa054195be38f1c042aaf4')
 # wrangler bundles platform-specific native binaries (workerd, esbuild).
