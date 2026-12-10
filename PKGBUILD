@@ -1,7 +1,7 @@
 # Maintainer: t4k1t <t4k1t plus aur at protonmail dot com>
 
 pkgname=battered
-pkgver=0.9.2
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="Regularly polls battery levels and reacts to crossing configurable thresholds."
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('gcc-libs')
 makedepends=('cargo' 'git')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/t4k1t/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('aedc7b92b29e855bb19d496312897ff52a913abcfc6a7333e0617c02fea6a2987e46ee79346e71559957407fbd645324c549b91c9b83782ea4291554e9222f6e')
+b2sums=('a744b7c0ada6984eb7fa38d18d9ba0482cc201d28de05efdbaa029c9854dbfeffbd1adfc23ada7e5f8f36411083308032627d2cb8fbe983745d93fbcaee39577')
 options=(!lto)
 
 build() {
