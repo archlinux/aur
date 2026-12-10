@@ -6,7 +6,7 @@ _execname=cjsh
 pkgname=${_execname}-bin
 pkgdesc="POSIX shell scripting meets Modern Shell Features"
 
-pkgver=2.0.1
+pkgver=2.0.2
 pkgrel=1
 _appversion=v${pkgver}
 
@@ -35,14 +35,14 @@ source=("LANGUAGE-COMPATIBILITY-${pkgver}.md::${_ghurlraw}/docs/reference/langua
         "INSTALL-${pkgver}.md::${_ghurlraw}/docs/how-to/install.md")
 source_x86_64=("${_execname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_appversion}/${_execname}-${_appversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_execname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_appversion}/${_execname}-${_appversion}-${_barch[1]}.tar.gz")
-sha256sums=('3a31beb8048011d995828824702a70f2f410ac6c2285ce8a29cd58ab611fd052'
-            'c1f3f816bbc1be6d1d93c864454f731a071d125fa57cfcc419b91e7bab8b591a'
+sha256sums=('1b50b82098227c5ccbdc4e38aeadafd0e086797b53feb043fdf356efbf019695'
+            '047b9969d882ea739574c6c144d9ecc4e8769a0a6c9ce749749e1e58552c5b11'
             '892d7ee677070c71d4d861f5e70a99183aad59b2598c55cbdbc032d0d507f0ce'
-            'beb656ab37de54cb860f6550adb1420f9ac756cd0106e82b946e9f582ce547f4'
-            '4c38cc4aa839122b6541ddd7462066e61d67672f9b2db3527977b3fb006850b0'
-            '598e03cbdedf88c272877b8c5b852fcdf47d293958f8bc224010e14571766ac9')
-sha256sums_x86_64=('7563959d27f140751849b5c1eb50d903e29e3f6e076f59ce168fbb20318559af')
-sha256sums_aarch64=('45e11a1dc51edf985f14ceaee862ee55566c146864837a04efb54a6f8180b34c')
+            '92e95eaf9b840d1ac77cec9f69d18ebb86a0c219248b46fc34f9a5878d2fd312'
+            '4c86c528a619d6f7398753b287a0c7c9f2258b8b040d6a7ac01bb3be265f3c77'
+            'ca221365ea43ba9e2469a93422067445ce8c9c82591c1d1fbc5134e12bbfed92')
+sha256sums_x86_64=('14dff0c36741128fd53cce0ab5db9163f5c2f3398fc088a384f5492741f39ecc')
+sha256sums_aarch64=('add973f4bb960655b86974154f69fd9dcf55e12806b1d2ce8a1c928400406afd')
 
 
 case ${CARCH} in
