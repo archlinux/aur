@@ -1,7 +1,7 @@
 pkgbase = libreget-bin
 	pkgdesc = Open-source download manager for courses (Udemy/Hotmart), YouTube, music & 1,800+ sites.
 	pkgver = 1.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://t.me/OpenSelena
 	arch = aarch64
 	arch = x86_64
