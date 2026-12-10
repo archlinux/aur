@@ -1,6 +1,6 @@
 pkgbase = runwisp-bin
 	pkgdesc = Cron job manager and process supervisor in one binary
-	pkgver = 1.12.0
+	pkgver = 1.13.0
 	pkgrel = 1
 	url = https://github.com/runwisp/runwisp
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = runwisp-bin
 	provides = runwisp
 	conflicts = runwisp
 	options = !debug
-	source = runwisp-bin-1.12.0-LICENSE::https://raw.githubusercontent.com/runwisp/runwisp/v1.12.0/LICENSE
+	source = runwisp-bin-1.13.0-LICENSE::https://raw.githubusercontent.com/runwisp/runwisp/v1.13.0/LICENSE
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
-	source_x86_64 = runwisp-bin-1.12.0-x86_64.tar.gz::https://github.com/runwisp/runwisp/releases/download/v1.12.0/runwisp-linux-x64.tar.gz
-	sha256sums_x86_64 = 827d10e71466b28ad935a166a4ce5716cc9001b989d7ec8923185f4e1155b7d5
-	source_aarch64 = runwisp-bin-1.12.0-aarch64.tar.gz::https://github.com/runwisp/runwisp/releases/download/v1.12.0/runwisp-linux-arm64.tar.gz
-	sha256sums_aarch64 = 360b806a0e54211774fa13834fefe0ae8d2626c88c88c3e123ead7cbdedfd0f7
+	source_x86_64 = runwisp-bin-1.13.0-x86_64.tar.gz::https://github.com/runwisp/runwisp/releases/download/v1.13.0/runwisp-linux-x64.tar.gz
+	sha256sums_x86_64 = 4bb33ff2bf39f3658fa45d09f6242c03eac7a5583c3a3f7efac95ccf4f142a66
+	source_aarch64 = runwisp-bin-1.13.0-aarch64.tar.gz::https://github.com/runwisp/runwisp/releases/download/v1.13.0/runwisp-linux-arm64.tar.gz
+	sha256sums_aarch64 = ff6d9fe82d20032813a3c67341270c6de9293e2598569f89cc77292923d92ac1
 
 pkgname = runwisp-bin
