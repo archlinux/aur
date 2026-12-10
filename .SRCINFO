@@ -1,4 +1,4 @@
-pkgbase = hypriv-bin
+pkgbase = hypriv
 	pkgdesc = An image viewer written in hyprtoolkit
 	pkgver = 0.1.0
 	pkgrel = 1
@@ -22,4 +22,4 @@ pkgbase = hypriv-bin
 	sha256sums = b5fd031653905a2bf67b0b8a5829cb2eef95cad68924fc502360bc3930a13977
 	sha256sums = 8e44d6bc2c01f20907b848a3cf6536a49304e13136849c955da2764c718ddd32
 
-pkgname = hypriv-bin
+pkgname = hypriv

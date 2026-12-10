@@ -1,6 +1,6 @@
-# Maintainer: alba4k <blaskoazzolaaaron[at]gmail.com>
+# Maintainer: Thomas Ludwig <business at tludwig dot dev>
 
-pkgname=hypriv-bin
+pkgname=hypriv
 _pkgname=hypriv
 pkgver=0.1.0
 pkgrel=1
@@ -24,6 +24,7 @@ makedepends=(
 provides=("$_pkgname=$pkgver")
 conflicts=(
   hypriv
+  hypriv-bin
   hypriv-git
 )
 
