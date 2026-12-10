@@ -1,6 +1,6 @@
 # Maintainer: patcito
 pkgname=regina-core
-pkgver=0.1.53
+pkgver=0.1.54
 pkgrel=1
 pkgdesc="Regina persistent terminal daemon and CLI (regina-core / rgn)"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ conflicts=('regina-core-bin')
 # The CLI's name: change it here only.
 _cli=rgn
 options=('!lto')
-source=("regina::git+https://github.com/patcito/regina.git#tag=v0.1.53")
+source=("regina::git+https://github.com/patcito/regina.git#tag=v0.1.54")
 sha256sums=('SKIP')
 
 prepare() {

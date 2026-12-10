@@ -1,6 +1,6 @@
 pkgbase = regina-core
 	pkgdesc = Regina persistent terminal daemon and CLI (regina-core / rgn)
-	pkgver = 0.1.53
+	pkgver = 0.1.54
 	pkgrel = 1
 	url = https://github.com/patcito/regina
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = regina-core
 	depends = gcc-libs
 	conflicts = regina-core-bin
 	options = !lto
-	source = regina::git+https://github.com/patcito/regina.git#tag=v0.1.53
+	source = regina::git+https://github.com/patcito/regina.git#tag=v0.1.54
 	sha256sums = SKIP
 
 pkgname = regina-core
