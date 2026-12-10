@@ -18,8 +18,8 @@
 # See DISCLAIMER and port.sh for the conversion steps.
 
 pkgname=workbuddy-intl-agent
-_pkgver=5.12.3.45607466
-_build=0c00400a
+_pkgver=5.12.4.46031840
+_build=59e2205b
 _hostver=5.11.8.45417984
 _hostbuild=2cb2a2cb
 _electron=37.10.3
@@ -28,7 +28,7 @@ _harness=0.2.0-beta.16
 # 载荷声明的 Node 版本；官方 deb 运行时尚未跟上时用它替换运行时 node。
 _nodever=22.23.4
 pkgver=${_pkgver}_${_build}
-pkgrel=3
+pkgrel=1
 pkgdesc='AI Agent for everyday office work - WorkBuddy international edition (unofficial Linux port)'
 arch=('x86_64' 'aarch64')
 url='https://www.workbuddy.ai'
@@ -89,14 +89,14 @@ sha256sums=(
   '57d01c547f248e072b3824355de9a1566d0b28b99c47e36d7b467d4e945e3436'  # DISCLAIMER
 )
 sha256sums_x86_64=(
-  '7a997465f14ebb41a39a0e92081043f45d91e193b049fb1c5a31855a51c2226f'
+  '29058c4ca4c39d5939d03bc2f879ea8f663a2091e9dffa1d01f2ddd3b92dd942'
   '916d1a8e08f33b0b6376d6fe99d30fe3e15ba680a03f7ebe50237ee8d7576a22'
   'faec0c15496165d53ddff2e6b25cff4f0475ba8ac1ca8a37c52ebdb17050eacb'
   '834fe6f1a07cecc42ffbd8ef263cc9a1eb08c515457ab1ca0121917cbb88ebe9'
   '1805bcd35e6815559bd2eb97db438d3fdb0eb3a5e6a977b7c1badca76337e9ce'
 )
 sha256sums_aarch64=(
-  '7a997465f14ebb41a39a0e92081043f45d91e193b049fb1c5a31855a51c2226f'
+  '29058c4ca4c39d5939d03bc2f879ea8f663a2091e9dffa1d01f2ddd3b92dd942'
   '1981b6665fcc1d1a356c438c54236c1d0e4559b40f5430da48da166e74113e3a'
   '2393f87f0b7aa4f5bfeaab6e48f36898b41f0029b8aba97b43df94267c3f4995'
   '6651fa80faac30d822a9ee3e44f342db26f381110c5da5ef3b931eb8c7d4e704'
