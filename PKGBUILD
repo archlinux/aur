@@ -2,7 +2,7 @@
 
 pkgname=crum-bs-bin
 _pkgname=crumbs
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=1
 pkgdesc="Find and remove app leftovers, caches and system bloat (static binary)"
 arch=('x86_64')
@@ -18,8 +18,8 @@ options=('!strip' '!debug')
 # unpacks it to $_pkgname-$pkgver/, so the binary has a different name.
 source=("$_pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver.tar.gz")
 source_x86_64=("$_pkgname-$pkgver-$CARCH-linux-musl::$url/releases/download/v$pkgver/$_pkgname-$pkgver-$CARCH-linux-musl")
-sha256sums=('d0bc3601aa82de8ceb362f7fe05b774d4032acefd0c38c2ce37eecac6aa2b5d7')
-sha256sums_x86_64=('3ecba23b002fe99c0b4d029436ffcd8ee9a639daf1b1b78a04724cab1a3f2f3c')
+sha256sums=('91273a7273b52322182de813d672b33e88778880afbf8401e504852ac73df65a')
+sha256sums_x86_64=('3150711dbccea99683dc6d63088cb46b2356a22c8c15c0418a20e244c6bd788c')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
