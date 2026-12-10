@@ -90,6 +90,7 @@ build() {
     -DLauncher_APP_BINARY_NAME="${_pkgname}" \
     -DLauncher_QT_VERSION_MAJOR="6" \
     -DLauncher_ENABLE_JAVA_DOWNLOADER=ON \
+    -DLauncher_ENABLE_GAMEMODE=ON \
     -DCMAKE_C_FLAGS="$CFLAGS -DNDEBUG" \
     -DCMAKE_CXX_FLAGS="$CXXFLAGS -DNDEBUG" \
     -Wno-dev
