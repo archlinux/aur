@@ -1,0 +1,60 @@
+--- a/viseron/components/hailo/__init__.py
++++ b/viseron/components/hailo/__init__.py
+@@ -10,8 +10,13 @@ from typing import TYPE_CHECKING, Any
+ 
+ import numpy as np
+ import voluptuous as vol
+-from hailo_platform import HEF, FormatType, HailoSchedulingAlgorithm, VDevice
+-from hailo_platform.pyhailort.pyhailort import AsyncInferJob, FormatOrder
++
++try:
++    from hailo_platform import HEF, FormatType, HailoSchedulingAlgorithm, VDevice
++    from hailo_platform.pyhailort.pyhailort import AsyncInferJob, FormatOrder
++except ModuleNotFoundError:
++    HEF = FormatType = HailoSchedulingAlgorithm = VDevice = None
++    AsyncInferJob = FormatOrder = None
+ 
+ from viseron.components.hailo.utils import (
+     get_hailo_arch,
+@@ -96,6 +101,9 @@ CONFIG_SCHEMA = vol.Schema(
+ 
+ def setup(vis: Viseron, _config: dict[str, Any]) -> bool:
+     """Set up hailo component."""
++    if VDevice is None:
++        LOGGER.error("hailo_platform is not installed")
++        return False
+     vis.data[COMPONENT] = {}
+     return True
+ 
+--- a/viseron/components/webserver/api/__init__.py
++++ b/viseron/components/webserver/api/__init__.py
+@@ -67,8 +67,9 @@ def get_handler(api_version: str, endpoi
+                     return getattr(module, handler_name)
+ 
+             except ImportError as error:
+-                LOGGER.debug(
++                LOGGER.warning(
+                     f"Error importing nested API handler {module_import_path}: {error}",
++                    exc_info=True,
+                 )
+                 continue
+ 
+--- a/viseron/components/webserver/api/v1/compreface.py
++++ b/viseron/components/webserver/api/v1/compreface.py
+@@ -4,7 +4,6 @@ import logging
+ from http import HTTPStatus
+ 
+ from viseron.components.compreface.const import COMPONENT
+-from viseron.components.compreface.face_recognition import FaceRecognition
+ from viseron.components.webserver.api.handlers import BaseAPIHandler
+ from viseron.domains.face_recognition.const import DOMAIN as FACE_RECOGNITION_DOMAIN
+ 
+@@ -31,6 +30,8 @@ class ComprefaceAPIHandler(BaseAPIHandle
+             )
+             return
+ 
++        from viseron.components.compreface.face_recognition import FaceRecognition
++
+         added_subjects = []
+         for face_rec in self._vis.get_registered_identifiers(
+             FACE_RECOGNITION_DOMAIN
