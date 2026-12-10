@@ -2,7 +2,7 @@
 # Maintainer: Guoyi <kuoi@bioarchlinux.org>
 
 _pkgname=h5mread
-_pkgver=1.5.7
+_pkgver=1.6.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//[:-]/.}
 pkgrel=1
@@ -34,8 +34,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('6b44ad2ef5bbec6ba4fda3e3b6a4766f')
-b2sums=('9c33d3f592c2946c0c161e34a4dfe7590df5432925b0d53008bc3c1ded3946dda4053d467b1dcbd36ae6dec24f00a2f149cbfd5239bd737ff4d04654ee445d30')
+md5sums=('fcdd69d11aff3cfe44ef6a5eb0a0b8c7')
+b2sums=('6d46a983da289b212254f361b85519bc1a8ffd38fb70f6a555d06ce9ae673f335a74f42f518116072842f958ea7f2f80e3185f9f4c8dadd114edd83504652f8c')
 
 build() {
   mkdir build
