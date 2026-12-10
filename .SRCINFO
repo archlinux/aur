@@ -1,7 +1,7 @@
 pkgbase = libnpy
 	pkgdesc = C++ library for reading and writing of numpy's .npy files
 	pkgver = 1.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/llohse/libnpy
 	arch = any
 	license = MIT
