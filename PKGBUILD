@@ -2,13 +2,16 @@
 
 pkgname=welp
 pkgver=1.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A very cool Wayland wallpaper daemon with shader transitions"
 arch=('x86_64' 'aarch64')
 url="https://github.com/qxb3/welp"
 license=('MIT')
 depends=('wayland' 'libffi' 'shaderc' 'ffmpeg')
 makedepends=('cargo' 'cmake' 'gcc' 'python' 'pkgconf')
+# zstd-sys compiles its bundled C sources with $CFLAGS; makepkg's default
+# -flto=auto produces objects rust-lld then cannot link (undefined ZSTD_*).
+options=(!lto)
 optdepends=(
   'mesa: GL backend'
   'vulkan-icd-loader: Vulkan backend'
