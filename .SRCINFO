@@ -1,0 +1,15 @@
+pkgbase = ur22c-ucm
+	pkgdesc = ALSA UCM2 VID:PID drop-in configuration for Steinberg UR22C USB Configuration 2
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/ray-powered/ur22c-ucm
+	install = ur22c-ucm.install
+	arch = any
+	license = BSD-3-Clause
+	depends = alsa-ucm-conf
+	optdepends = ur22c-dkms: patched snd-usb-audio kernel module for USB Configuration 2
+	optdepends = ur22c-control: terminal mixer, DSP editor, and udev rule for USB Configuration 2
+	source = ur22c-ucm-0.1.0.tar.gz::https://github.com/ray-powered/ur22c-ucm/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 9a599fba0172472c678e922bf5302136d6c5b781ca3073457e2a883fe2a605c0
+
+pkgname = ur22c-ucm
