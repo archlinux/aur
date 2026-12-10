@@ -17,7 +17,7 @@ pkgname=(
 	$_basename-server
 	$_basename-unixd-clients
 )
-pkgver=1.12.2
+pkgver=1.12.3
 _realver=${pkgver/_/-}
 pkgrel=1
 pkgdesc='A identity management service and clients.'
@@ -29,7 +29,7 @@ arch=(x86_64 aarch64)
 license=(MPL-2.0)
 makedepends=(cargo systemd clang tpm2-tss lld)
 options=(!buildflags)
-sha256sums=('4ed023d39ddf304cd24d829cd6c5b90689d8e50428a043c8033fc75e813a5b47')
+sha256sums=('0f52dd527e24f3b694b44d0c3bb99fd41e6362348ce0c6d04cd373e669e2c263')
 
 
 build () {

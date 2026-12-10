@@ -1,6 +1,6 @@
 pkgbase = kanidm
 	pkgdesc = A identity management service and clients.
-	pkgver = 1.12.2
+	pkgver = 1.12.3
 	pkgrel = 1
 	url = https://github.com/kanidm/kanidm
 	arch = x86_64
@@ -12,13 +12,13 @@ pkgbase = kanidm
 	makedepends = tpm2-tss
 	makedepends = lld
 	options = !buildflags
-	source = kanidm-1.12.2.tar.gz::https://github.com/kanidm/kanidm/archive/refs/tags/v1.12.2.tar.gz
-	sha256sums = 4ed023d39ddf304cd24d829cd6c5b90689d8e50428a043c8033fc75e813a5b47
+	source = kanidm-1.12.3.tar.gz::https://github.com/kanidm/kanidm/archive/refs/tags/v1.12.3.tar.gz
+	sha256sums = 0f52dd527e24f3b694b44d0c3bb99fd41e6362348ce0c6d04cd373e669e2c263
 
 pkgname = kanidm
-	depends = kanidm-server=1.12.2
-	depends = kanidm-clients=1.12.2
-	depends = kanidm-unixd-clients=1.12.2
+	depends = kanidm-server=1.12.3
+	depends = kanidm-clients=1.12.3
+	depends = kanidm-unixd-clients=1.12.3
 
 pkgname = kanidm-clients
 	pkgdesc = kanidm client to interact with kanidm identity management server.
