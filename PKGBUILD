@@ -6,7 +6,7 @@ _pkgname=ggc
 pkgname=${_pkgname}-bin
 pkgdesc="A modern Git CLI tool with both traditional command-line and interactive incremental-search UI"
 
-pkgver=8.7.7
+pkgver=8.7.8
 pkgrel=1
 _ghversion=v${pkgver}
 
@@ -23,8 +23,8 @@ conflicts=("${_pkgname}"{,-git})
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_ghversion}/${_pkgname}_${pkgver}_linux_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_ghversion}/${_pkgname}_${pkgver}_linux_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('df2b3825f54c3fd0cc49d8ff03b338cd5a653ac6ee1a00ec0d716e65a58822a7')
-sha256sums_aarch64=('15c7e0a702f5b771d14c95d5708fe69a203b04be840f6d179773fa503545cd62')
+sha256sums_x86_64=('89bf646d2e02eae1419e519dfaf1b83fcdcb95136222886da5c8d2a0956d75e0')
+sha256sums_aarch64=('e02765e03e8553b593639632d9b3111f329b3e712a333a369fefc348b4e4d5fe')
 
 
 build() {
