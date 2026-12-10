@@ -1,22 +1,22 @@
 pkgbase = hc-tui-bin
 	pkgdesc = Terminal UI for herdr-core (hc): sidebar with live agent status, tabs, splits, local or over SSH (unofficial)
-	pkgver = 0.1.31
+	pkgver = 0.1.32
 	pkgrel = 1
 	url = https://github.com/followcat/hc-tui
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
 	optdepends = herdr-core: local herdr-core (hc) backend, auto-started by hc-tui (not needed for --remote SSH mode)
-	provides = hc-tui=0.1.31
+	provides = hc-tui=0.1.32
 	conflicts = hc-tui
 	options = !debug
-	source = LICENSE-0.1.31::https://raw.githubusercontent.com/followcat/hc-tui/v0.1.31/LICENSE
-	source = NOTICE-0.1.31::https://raw.githubusercontent.com/followcat/hc-tui/v0.1.31/NOTICE
+	source = LICENSE-0.1.32::https://raw.githubusercontent.com/followcat/hc-tui/v0.1.32/LICENSE
+	source = NOTICE-0.1.32::https://raw.githubusercontent.com/followcat/hc-tui/v0.1.32/NOTICE
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 	sha256sums = 4badbab5f95176783601d5f44a05b9a2c36e9cefd6d3b252c9591d38b0b230cb
-	source_x86_64 = hc-tui-0.1.31-x86_64.tar.gz::https://github.com/followcat/hc-tui/releases/download/v0.1.31/hc-tui-0.1.31-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 2903deff3aca4bf68a385e8d94968a63b248609a85d2904d6c6e1d5dc0b8c7ab
-	source_aarch64 = hc-tui-0.1.31-aarch64.tar.gz::https://github.com/followcat/hc-tui/releases/download/v0.1.31/hc-tui-0.1.31-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = bfbe934ea7a4e2481afaffc8250f413b6c309a9bd86c4e8d24567f9a5296bdfa
+	source_x86_64 = hc-tui-0.1.32-x86_64.tar.gz::https://github.com/followcat/hc-tui/releases/download/v0.1.32/hc-tui-0.1.32-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 205d708b3a0805f22cd1c9298f2e1274ba7d2be4b4f55eaff5c02641cb9f8bf5
+	source_aarch64 = hc-tui-0.1.32-aarch64.tar.gz::https://github.com/followcat/hc-tui/releases/download/v0.1.32/hc-tui-0.1.32-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = d829018fb0ecb37a66ac8b168a7df1ba882e2108b037ccb0637a9a9c148e0cd9
 
 pkgname = hc-tui-bin
