@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=ecubus-pro-bin
-_tagname=0.8.67
+_tagname=0.8.70
 pkgver=${_tagname//-/_}
 pkgrel=1
 pkgdesc="A powerful automotive ECU development tool Easy of use, Cross platform, Multi dongle, Powerful script ability, CLI support"
@@ -20,11 +20,59 @@ depends=(
     libstdc++.so
     hicolor-icon-theme
     java-runtime
+    nspr
     systemd-libs
     python
+    python-argparse-addons
+    python-attrs
+    python-beautifulsoup4
+    python-bincopy
+    python-can
+    python-canopen
+    python-charset-normalizer
+    python-click
+    python-colorama
+    python-cryptography
+    python-defusedxml
+    python-deprecation
+    python-docutils
+    python-et-xmlfile
+    python-filelock
+    python-html5lib
+    python-humanfriendly
+    python-ldfparser
+    python-lxml
+    python-jinja
+    python-keyring
+    python-importlib-metadata
+    python-markdown-it-py
+    python-markdownify
+    python-markupsafe
+    python-mdurl
+    python-msgpack
+    python-openpyxl
+    python-packaging
+    python-pip
+    python-pyelftools
+    python-pygments
+    python-prompt_toolkit
+    python-soupsieve
+    python-rich
+    python-typing_extensions
+    python-pyopenssl
+    python-pyserial
+    python-pysocks
+    python-pyusb
+    python-wrapt
+    python-xlrd
+    python-xlwt
+    python-yaml
     # AUR
+    python-canalystii
     python-canmatrix
     python-doipclient
+    python-gs-usb
+    python-ics
     python-odxtools
     python-udsoncan
 )
@@ -37,7 +85,7 @@ options=(!debug !strip)
 install=
 _pkgname=EcuBus-Pro
 source=("${_pkgname}_${pkgver}_amd64.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
-sha256sums=('bf7fbf5a5ed462607ecbf5351b8df48a33c724ea699b47b3c3ea569371d5bcb9')
+sha256sums=('7c07e60e821222351e89a1ed1d24278d5b2a74fa761a7147314adf3b946f1385')
 noextract=("${_pkgname}_${pkgver}_amd64.deb")
 
 package() {
