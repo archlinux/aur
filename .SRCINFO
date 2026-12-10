@@ -1,6 +1,6 @@
 pkgbase = v77-remote-bin
 	pkgdesc = Control Claude Code from your phone over Tailscale (prebuilt daemon with bundled Java runtime)
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/Vniverse77/v77-remote
 	install = v77-remote-bin.install
@@ -19,12 +19,12 @@ pkgbase = v77-remote-bin
 	optdepends = claude-code: backend driven by the daemon
 	provides = v77-remote
 	conflicts = v77-remote
-	noextract = v77-remote-daemon-v0.4.0-linux-x86_64.tar.gz
+	noextract = v77-remote-daemon-v0.4.1-linux-x86_64.tar.gz
 	options = !strip
-	source = v77-remote-daemon-v0.4.0-linux-x86_64.tar.gz::https://github.com/Vniverse77/v77-remote/releases/download/v0.4.0/v77-remote-daemon-v0.4.0-linux-x86_64.tar.gz
-	source = LICENSE-0.4.0::https://raw.githubusercontent.com/Vniverse77/v77-remote/v0.4.0/LICENSE
+	source = v77-remote-daemon-v0.4.1-linux-x86_64.tar.gz::https://github.com/Vniverse77/v77-remote/releases/download/v0.4.1/v77-remote-daemon-v0.4.1-linux-x86_64.tar.gz
+	source = LICENSE-0.4.1::https://raw.githubusercontent.com/Vniverse77/v77-remote/v0.4.1/LICENSE
 	source = v77-remote.service
-	sha256sums = c7b014d411a59f7bf03450e161fde94cdf6a1b2155018ddd923b8eff1a90f6ab
+	sha256sums = eea3e409d9aa159afbd9ffafddfd8692807f7c25982648e521050ac38fc22b2c
 	sha256sums = 9ba121ce0fa96978f81738716b59bf942a45c0cb45546d8fca9f1916a29dc315
 	sha256sums = 40802d4d32cb0722e97572160a608700a177bf62cdf44a536da9a324d0185348
 
