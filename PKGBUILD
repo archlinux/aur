@@ -2,7 +2,7 @@
 # Maintainer: higorslva <higor.slva at outlook dot com>
 
 pkgname=pgadmin4-server
-pkgver=9.19
+pkgver=9.20
 pkgrel=1
 pkgdesc='The core server package for pgAdmin (binary from Ubuntu). pgAdmin is the most popular administration platform for PostgreSQL.'
 arch=('x86_64')
@@ -19,8 +19,8 @@ source=(
 
 # Real SHA256 of the pinned requirements file (maintained by the update script)
 sha256sums=(
-  '03b4baf0f48b9eebcf3676004bf02dce02aee8b8a93bbc0736dd85e7a930e0e1'
-  '5c3ad14b55a8694ea490e8d941edae70de89b6b85cc21f0711e68e735691ad68'
+  '468fead6288efdb07debee81c2d1686a6ac2827cebe694eade75f0469fda2ea8'
+  'c06a2e89776158160f3ad9decd63c0c194c5185d148cb3022445c58c8e9e3706'
 )
 
 prepare() {
