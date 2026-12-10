@@ -1,6 +1,6 @@
 pkgname=slskr-bin
-pkgver=0.2.107
-_release_tag=v0.2.107
+pkgver=0.2.108
+_release_tag=v0.2.108
 pkgrel=3
 pkgdesc='Rust Soulseek daemon with bundled Web UI'
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source=(
 source_x86_64=("slskr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/snapetech-org/slskr/releases/download/${_release_tag}/slskr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("slskr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/snapetech-org/slskr/releases/download/${_release_tag}/slskr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('308ec26e906beb290ae7a18ca3a8f1a898cee0591923da3ac0d66d0791d9da25' '384dc783fd133eadcee6d9575eb41209fd231bd0728b815a5cf4af2ff6c43629' 'efbe26e7b0765a17276981f4694d30d3174cba6799588e7ae6590acdd1fe73d9')
-sha256sums_x86_64=('20e64d1ff1ab048388a09bcfacae67ac700dc696b859cbfa6b61dcf3ef0e559b')
-sha256sums_aarch64=('e3e9daff1f75fbdbe244cd889c729d8755461df37d1eb86ca02e580462381c11')
+sha256sums_x86_64=('1050d332733ae297593810e4115d1bd48126e1ca3f5285ce6fae83e9c23caa71')
+sha256sums_aarch64=('835495de1cdd3eedb142aac23f6191aaabe8ae6f42adf815a0eb4752b70bb21b')
 
 package() {
   local target
