@@ -1,7 +1,7 @@
 # Maintainer: jinzhongjia <mail@nvimer.org>
 
 pkgname=onorca-bin
-pkgver=1.4.299
+pkgver=1.4.302
 pkgrel=1
 pkgdesc="Orca - next-gen IDE for working with a fleet of parallel coding agents"
 arch=('x86_64' 'aarch64')
@@ -62,8 +62,8 @@ source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::${_relurl}/orca-ide_${pkgver}_a
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::${_relurl}/orca-ide_${pkgver}_arm64.deb")
 
 sha256sums=('ff1b611f80580d49f4b97e93a97b24eb050b0671b26b8afe16341fab699112f3')
-sha256sums_x86_64=('f192276f79c9154125fa810aee690680ddc9984d67ac60377cc6c01ae69aa3f3')
-sha256sums_aarch64=('6834696366d5a099d9aa8a3dbb187fc94bbbc2235cc852229f41d37336a4b9c5')
+sha256sums_x86_64=('3996f0802fdd110f07038727de640d77abbffa91a6770c17424456f1dd882c03')
+sha256sums_aarch64=('7402e125fa5353d4adf307e2c2bd7359557960b60eddcab1c5bcc6e4957df52e')
 
 package() {
     cd "$srcdir"
