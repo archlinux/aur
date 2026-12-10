@@ -8,7 +8,7 @@ pkgname=mineru-rocm-gfx90a-git
 _pkgname=MinerU
 _tag=mineru-4.4.2-released
 pkgver=4.4.2
-pkgrel=4
+pkgrel=6
 pkgdesc='Practical document parsing tool (PDF/OFD/EPUB/HTML/images to Markdown/JSON), gfx90a ROCm stack'
 arch=('any')
 url='https://github.com/opendatalab/MinerU'
@@ -48,6 +48,11 @@ depends=(
   'python-rich'
   'python-jieba'
   'python-onnx'
+  # ROCm inference for layout/table CV models. The official amdsmi it
+  # pulls transitively (rccl) is satisfied in the build chroot by the
+  # injected rocm-gfx90a-bin, which provides amdsmi without shipping the
+  # site-packages/amdsmi tree that python-rocm-gfx* owns.
+  'python-onnxruntime-rocm'
   'python-ftfy'
   'python-shapely'
   'python-pyclipper'
@@ -71,11 +76,6 @@ depends=(
 )
 optdepends=(
   'python-vllm-rocm-aiter-gfx90a-git: gfx90a-patched vLLM from source, local VLM engine'
-  # The official python-onnxruntime-rocm pulls the official ROCm stack
-  # (rocm-hip-sdk -> amdsmi), whose site-packages/amdsmi tree conflicts
-  # with the one the python-rocm-gfx90a wheel layer installs — kept
-  # optional so the wheel-layer install path stays dependency-clean.
-  'python-onnxruntime-rocm: GPU ONNX backend (official ROCm stack; conflicts with the wheel amdsmi)'
 )
 provides=('mineru-rocm')
 conflicts=('mineru-rocm')
