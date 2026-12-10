@@ -1,12 +1,11 @@
 pkgbase = xerahs-git
 	pkgdesc = Cross-platform screen capture and sharing tool
-	pkgver = 0.34.1.r5223.gc6e7c77a
+	pkgver = 0.36.2.r5271.gdf3de719
 	pkgrel = 1
 	url = https://github.com/KovaForge/XerahS
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = git
-	makedepends = dotnet-sdk>=10.0
 	makedepends = python
 	makedepends = cmake
 	makedepends = ninja
@@ -42,9 +41,21 @@ pkgbase = xerahs-git
 	optdepends = tesseract-data-eng: English OCR data for the OmaSnap editor
 	provides = xerahs
 	conflicts = xerahs
+	noextract = dotnet-sdk-11.0.101-linux-x64.tar.gz
+	noextract = dotnet-sdk-10.0.405-linux-x64.tar.gz
 	options = !strip
 	options = !debug
-	source = xerahs::git+https://github.com/KovaForge/XerahS.git#commit=c6e7c77a
+	source = xerahs::git+https://github.com/KovaForge/XerahS.git#branch=develop
+	source = Avalonia::git+https://github.com/ShareX/Avalonia.git#commit=de26e5177dd3727a2b20b45a833370bf502b938c
+	source = git+https://github.com/kekekeks/XamlX.git
+	source = git+https://github.com/AvaloniaUI/Avalonia.DBus.git
 	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+	source_x86_64 = https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.101/dotnet-sdk-11.0.101-linux-x64.tar.gz
+	source_x86_64 = https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-linux-x64.tar.gz
+	sha256sums_x86_64 = 1cd08a89c9ec94222d3f2fdcc20afa744e1350c3d1f05f491eb294b3a6ccaef4
+	sha256sums_x86_64 = 503f51433c556f1e9c7dacfd2f30d0c77fa4a4d0d9fb0d80859255a15f7fd56f
 
 pkgname = xerahs-git
