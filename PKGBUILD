@@ -6,7 +6,7 @@
 pkgname=pila-git
 # Epoch 1, as pila-desktop's: the three show one version (tests/packaging.rs).
 epoch=1
-pkgver=0.14.0.r1652.gb393012
+pkgver=0.15.0.r1726.gd5653c5
 pkgrel=1
 pkgdesc='A stacking Wayland compositor built on Smithay'
 arch=(x86_64 aarch64)
