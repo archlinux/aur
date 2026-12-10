@@ -1,0 +1,10 @@
+# Start the VPN guard now if Tailscale already runs (it starts with tailscaled from then on).
+_guard() {
+  if systemctl is-active -q tailscaled.service 2>/dev/null; then
+    systemctl try-restart scale_tail-vpn-guard.service 2>/dev/null
+    systemctl start scale_tail-vpn-guard.service 2>/dev/null || true
+  fi
+}
+post_install() { _guard; }
+post_upgrade() { _guard; }
+pre_remove() { systemctl stop scale_tail-vpn-guard.service 2>/dev/null || true; }
