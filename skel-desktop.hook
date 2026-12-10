@@ -1,0 +1,10 @@
+[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
+Target = etc/skel/*
+
+[Action]
+Description = @NAME@: keeping the saved desktop of new users (/etc/skel) ...
+When = PostTransaction
+Exec = /usr/lib/@ID@/cc-helper skel-desktop reapply

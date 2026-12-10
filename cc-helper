@@ -1,0 +1,1042 @@
+#!/bin/bash
+# @NAME@ Control Center - privileged helper (run through pkexec, polkit action
+# org.@ID@.controlcenter). Every argument is checked; only these commands exist.
+#   cc-helper <command> [arguments]   (cc-helper help lists them)
+set -u
+export LANG=C.UTF-8 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ID=@ID@
+CC_MARK="# created by the @NAME@ Control Center"
+die() { echo "error: $*" >&2; exit 2; }
+[ "$(id -u)" -eq 0 ] || die "must run as root (through pkexec)"
+
+re_name='^[a-z_][a-z0-9_-]{0,31}$'                 # users, groups
+re_svc='^[A-Za-z0-9][A-Za-z0-9@:._-]{0,95}$'      # systemd units
+re_pkg='^[a-z0-9@._+-]{1,96}$'                     # packages
+re_host='^[A-Za-z0-9]([A-Za-z0-9.-]{0,252})$'      # host names
+re_ip4='^([0-9]{1,3}\.){3}[0-9]{1,3}$'
+re_ip6='^[0-9A-Fa-f:]{2,39}$'
+chk() { [[ "$2" =~ $1 ]] || die "invalid value: '$2'"; }
+nonl() { case "$1" in *$'\n'*|*$'\r'*) die "line breaks are not allowed" ;; esac; }
+is_ip() { [[ "$1" =~ $re_ip4 ]] || [[ "$1" =~ $re_ip6 ]]; }
+
+unit() { case "$1" in *.service|*.timer|*.socket|*.target|*.path|*.mount) echo "$1" ;; *) echo "$1.service" ;; esac; }
+have_unit() { # unit file installed (list-unit-files), or known to systemd some other way (systemctl cat)
+    [ -n "$(systemctl list-unit-files --no-legend --no-pager "$(unit "$1")" 2>/dev/null)" ] || systemctl cat "$(unit "$1")" >/dev/null 2>&1; }
+own_unit() { echo "/etc/systemd/system/$(unit "$1")"; }
+
+pac() { pacman --noconfirm --needed "$@"; }
+kernels() { cat /usr/lib/modules/*/pkgbase 2>/dev/null | sort -u; }   # installed kernel packages
+pacman_busy() { pgrep -x 'pacman|paru|yay|octphelper|pamac-daemon' >/dev/null 2>&1; }
+keyrings() { pacman -Qq 2>/dev/null | grep -E '^(archlinux|cachyos|chaotic)-keyring$'; }
+# pacman -S that also handles exact-version locks: an Arch [multilib] package that needs
+# one exact version ("lib32-libffi needs libffi=3.8.1") which the first repository with
+# that name (a CachyOS x86-64-v3 rebuild) doesn't have - the version from the repository
+# that has it is added as an explicit target (repo/name) and pacman tries again
+pac_pinned() {
+    local tg=("$@") log="/tmp/$ID-pacman.log" try dep n w r v vv new rc
+    for try in 1 2 3 4; do
+        pacman -S --needed --noconfirm "${tg[@]}" 2>&1 | tee "$log"; rc=${PIPESTATUS[0]}
+        [ "$rc" -eq 0 ] && return 0
+        new=0
+        while read -r dep; do
+            n=${dep%%=*}; w=${dep#*=}
+            case "$n" in lib32-*|*.so|*.so.*) continue ;; esac
+            for r in $(pacman-conf --repo-list 2>/dev/null); do
+                v=$(pacman -Si "$r/$n" 2>/dev/null | sed -n -E 's/^Version[[:space:]]*:[[:space:]]*//p' | head -n1)
+                [ -n "$v" ] || continue
+                if [[ "$w" == *-* ]]; then vv=$v; else vv=${v%-*}; fi
+                [ "$vv" = "$w" ] || continue
+                printf '%s\n' "${tg[@]}" | grep -Fxq -- "$r/$n" || { tg+=("$r/$n"); new=1; echo "==> version lock: $dep - taking $r/$n"; }
+                break
+            done
+        done < <(sed -n -E "s/.*unable to satisfy dependency '([^']+=[^']+)' required by .*/\1/p" "$log" | sort -u)
+        [ "$new" = 1 ] || return 1
+    done
+    return 1
+}
+# the gaming set (not on the ISO): Steam, Proton, Wine, Lutris, GameMode, MangoHud,
+# gamescope, the 32-bit Mesa / Vulkan drivers - and the 32-bit NVIDIA driver + OpenCL on
+# PCs with the NVIDIA driver. "a|b": the first one a repository has.
+GAMING=(steam "game-devices-udev|steam-devices" gamemode lib32-gamemode mangohud lib32-mangohud gamescope
+        lib32-mesa lib32-vulkan-radeon lib32-vulkan-intel lib32-vulkan-icd-loader
+        lutris wine wine-mono wine-gecko winetricks "protontricks|protontricks-git" vkbasalt lib32-vkbasalt goverlay
+        linuxconsole antimicrox "proton-cachyos-native|proton-cachyos-slr|proton-cachyos|proton-ge-custom-bin|proton-ge-custom"
+        "umu-launcher|umu-launcher-git" "faugus-launcher|faugus-launcher-git" "bpftune-gaming|bpftune")
+GAMING_NV=(lib32-nvidia-utils opencl-nvidia lib32-opencl-nvidia)
+
+mirror_file() { # LIST -> mirror list file
+    case "$1" in
+        arch) echo /etc/pacman.d/mirrorlist ;;
+        cachyos) echo /etc/pacman.d/cachyos-mirrorlist ;;  cachyos-v3|cachyos-v4) echo "/etc/pacman.d/$1-mirrorlist" ;;
+        chaotic) echo /etc/pacman.d/chaotic-mirrorlist ;;  *) return 1 ;;
+    esac
+}
+mirrors_rank() { # LIST COUNT: keeps the COUNT fastest mirrors (rate-mirrors, or a download speed test)
+    local l=$1 n=$2 f repo march tmp s url r code speed rc
+    f=$(mirror_file "$l") || return 1
+    [ -f "$f" ] || { echo "skipped $l: there is no $f"; return 0; }
+    case "$l" in
+        arch) repo=extra march=x86_64 ;;  cachyos) repo=cachyos march=x86_64 ;;
+        cachyos-v3) repo=cachyos-v3 march=x86_64_v3 ;;  cachyos-v4) repo=cachyos-v4 march=x86_64_v4 ;;  chaotic) repo=chaotic-aur march=x86_64 ;;
+    esac
+    # every known mirror stays in $f.all (a newer list from the package arrives as .pacnew)
+    if [ -f "$f.pacnew" ]; then mv -f "$f.pacnew" "$f.all"; elif [ ! -f "$f.all" ]; then cp -a "$f" "$f.all"; fi
+    tmp=$(mktemp -d)
+    echo "==> $l ($f): looking for the $n fastest mirrors"
+    if command -v rate-mirrors >/dev/null 2>&1 && { [ "$l" = arch ] || [ "$l" = cachyos ]; }; then
+        echo "rate-mirrors (the complete official mirror list) ..."
+        timeout 300 rate-mirrors --allow-root --protocol=https "$l" 2>/dev/null | grep -E '^Server[[:space:]]*=' | head -n "$n" > "$tmp/best" || true
+        [ -s "$tmp/best" ] || echo "rate-mirrors gave no result - measuring the download speed instead"
+    fi
+    if [ ! -s "$tmp/best" ]; then
+        cat "$f.all" "$f" | sed -nE 's/^[#[:space:]]*Server[[:space:]]*=[[:space:]]*(https:[^[:space:]]+).*/\1/p' | sort -u > "$tmp/cand"
+        echo "testing $(wc -l < "$tmp/cand") mirrors (download speed of $repo.db, 6 s each, 16 at a time) ..."
+        : > "$tmp/speed"
+        while read -r s; do
+            url=${s//\$repo/$repo}; url=${url//\$arch_v3/$march}; url=${url//\$arch_v4/$march}; url=${url//\$arch/$march}
+            ( r=$(curl -s -o /dev/null --connect-timeout 3 --max-time 6 -w '%{http_code} %{speed_download}' "$url/$repo.db"); rc=$?
+              read -r code speed <<<"$r"
+              if [ "${code:-0}" = 200 ] && { [ $rc -eq 0 ] || [ $rc -eq 28 ]; }; then printf '%s\t%s\n' "${speed%.*}" "$s" >> "$tmp/speed"; fi ) &
+            while [ "$(jobs -rp | wc -l)" -ge 16 ]; do wait -n; done
+        done < "$tmp/cand"
+        wait
+        sort -t "$(printf '\t')" -k1,1nr "$tmp/speed" | head -n "$n" | while IFS="$(printf '\t')" read -r speed s; do
+            echo "Server = $s" >> "$tmp/best"
+            printf '  %8s KiB/s  %s\n' "$((speed / 1024))" "$s"
+        done
+    fi
+    if [ ! -s "$tmp/best" ]; then echo "error: no mirror answered for $l - the list was not changed"; rm -rf "$tmp"; return 1; fi
+    cp -a "$f" "$f.cc-bak"
+    { echo "# $l: the $(wc -l < "$tmp/best") fastest mirrors, chosen by the @NAME@ Control Center on $(date '+%F %R')"
+      echo "# previous list: $f.cc-bak   every known mirror: $f.all"
+      cat "$tmp/best"; } > "$f"
+    cat "$f"; echo
+    rm -rf "$tmp"
+}
+
+nvidia_conf() { # nvidia_conf on|off: modprobe options, early KMS, kernel parameter
+    local MK=/etc/mkinitcpio.conf G=/etc/default/grub
+    if [ "$1" = on ]; then
+        echo "options nvidia_drm modeset=1 fbdev=1" > /etc/modprobe.d/50-nvidia-drm.conf
+        echo "blacklist nouveau" > /etc/modprobe.d/50-blacklist-nouveau.conf
+        if pacman -Qq cachyos-drm-awaiter >/dev/null 2>&1; then
+            sed -i -E '/^MODULES=/ { s/ ?nvidia_uvm\??//; s/ ?nvidia_modeset\??//; s/ ?nvidia_drm\??//; s/ ?nvidia\??([ )])/\1/; s/\( /(/ }' "$MK"
+            echo "cachyos-drm-awaiter: no early KMS - the login screen waits for the NVIDIA driver"
+        else
+            grep -q nvidia_drm "$MK" || sed -i -E 's/^MODULES=\((.*)\)/MODULES=(\1 nvidia? nvidia_modeset? nvidia_uvm? nvidia_drm?)/; s/^MODULES=\( /MODULES=(/' "$MK"
+        fi
+        sed -i -E '/^HOOKS=/ s/ kms( |\))/\1/' "$MK"
+        if [ -f "$G" ] && ! grep -q 'nvidia-drm.modeset=1' "$G"; then
+            sed -i -E 's/^GRUB_CMDLINE_LINUX_DEFAULT="(.*)"/GRUB_CMDLINE_LINUX_DEFAULT="\1 nvidia-drm.modeset=1 nvidia-drm.fbdev=1"/' "$G"
+        fi
+        for s in nvidia-suspend nvidia-hibernate nvidia-resume; do systemctl enable "$s.service" >/dev/null 2>&1 || true; done
+    else
+        rm -f /etc/modprobe.d/50-nvidia-drm.conf /etc/modprobe.d/50-blacklist-nouveau.conf
+        sed -i -E '/^MODULES=/ { s/ nvidia_uvm\??//; s/ nvidia_modeset\??//; s/ nvidia_drm\??//; s/ nvidia\??([ )])/\1/ }' "$MK"
+        pacman -Qq cachyos-drm-awaiter >/dev/null 2>&1 || grep -Eq '^HOOKS=.* kms' "$MK" || sed -i -E '/^HOOKS=/ s/ modconf / modconf kms /' "$MK"
+        [ -f "$G" ] && sed -i 's/ nvidia-drm.modeset=1//g; s/ nvidia-drm.fbdev=1//g' "$G"
+    fi
+    echo "==> initramfs"; mkinitcpio -P
+    boot_refresh
+}
+boot_refresh() {
+    echo "==> boot menu"
+    if [ -x /usr/lib/$ID/bootloader-refresh ]; then /usr/lib/$ID/bootloader-refresh
+    elif [ -f /boot/grub/grub.cfg ]; then grub-mkconfig -o /boot/grub/grub.cfg
+    elif command -v sdboot-manage >/dev/null 2>&1 && [ -d /boot/loader/entries ]; then sdboot-manage gen; fi
+}
+
+svc_on() { # svc_on NAME [NAME...]: enable + start the first systemd unit that exists
+    local s
+    for s in "$@"; do
+        have_unit "$s" || continue
+        systemctl enable --now "$(unit "$s")" && { echo "service $s: on (starts at boot)"; return 0; }
+    done
+    echo "no systemd unit: $*"; return 1
+}
+svc_off() { local s; for s in "$@"; do have_unit "$s" || continue
+    systemctl disable --now "$(unit "$s")" >/dev/null 2>&1; echo "service $s: off"; done; }
+pkg_try() { local p; for p in "$@"; do pacman -Si "$p" >/dev/null 2>&1 && pac -S "$p"; done; return 0; }
+fw_open() { # fw_open SERVICE|PORT/PROTO: in the firewall, when firewalld is installed
+    command -v firewall-offline-cmd >/dev/null 2>&1 || return 0
+    local op=--add-service; case "$1" in */*) op=--add-port ;; esac
+    if firewall-cmd --state >/dev/null 2>&1; then firewall-cmd --permanent "$op=$1" >/dev/null && firewall-cmd --reload >/dev/null
+    else firewall-offline-cmd "$op=$1" >/dev/null; fi && echo "firewall: $1 open"
+}
+LSM="lsm=landlock,lockdown,yama,integrity,apparmor,bpf"
+kparam() { # kparam add|del WORD: GRUB_CMDLINE_LINUX_DEFAULT, /etc/kernel/cmdline (rEFInd, Limine), sdboot-manage
+    local G=/etc/default/grub K=/etc/kernel/cmdline S=/etc/sdboot-manage.conf f cur new w
+    for f in "$G" "$K" "$S"; do
+        [ -f "$f" ] || continue
+        if [ "$f" = "$G" ]; then cur=$(sed -n 's/^GRUB_CMDLINE_LINUX_DEFAULT="\(.*\)"/\1/p' "$G" | head -n1)
+        elif [ "$f" = "$S" ]; then cur=$(sed -n 's/^LINUX_OPTIONS="\(.*\)"/\1/p' "$S" | head -n1)
+        else cur=$(cat "$K"); fi
+        new=""
+        for w in $cur; do
+            [ "$w" = "$2" ] && continue
+            case "$2:$w" in lsm=*:lsm=*) continue ;; esac     # one lsm= list only
+            new="$new $w"
+        done
+        [ "$1" = add ] && new="$new $2"
+        new=$(echo $new)
+        if [ "$f" = "$G" ]; then
+            awk -v v="$new" 'BEGIN{d=0} /^GRUB_CMDLINE_LINUX_DEFAULT=/ { if (!d) print "GRUB_CMDLINE_LINUX_DEFAULT=\"" v "\""; d=1; next } { print }' "$G" > "$G.cc.$$" && cat "$G.cc.$$" > "$G"; rm -f "$G.cc.$$"
+        elif [ "$f" = "$S" ]; then
+            awk -v v="$new" 'BEGIN{d=0} /^LINUX_OPTIONS=/ { if (!d) print "LINUX_OPTIONS=\"" v "\""; d=1; next } { print }' "$S" > "$S.cc.$$" && cat "$S.cc.$$" > "$S"; rm -f "$S.cc.$$"
+        else echo "$new" > "$K"; fi
+    done
+}
+usb_reauthorize_all() { # kernel default authorization back on, blocked USB devices allowed again
+    local f
+    for f in /sys/bus/usb/devices/usb*/authorized_default; do [ -w "$f" ] && echo 1 > "$f" 2>/dev/null; done
+    for f in /sys/bus/usb/devices/*/authorized; do
+        [ -w "$f" ] && [ "$(cat "$f" 2>/dev/null)" = 0 ] && echo 1 > "$f" 2>/dev/null
+    done
+    command -v udevadm >/dev/null 2>&1 && udevadm trigger --subsystem-match=usb --action=change 2>/dev/null
+    echo "kernel USB authorization restored, blocked USB devices re-authorized"
+}
+swap_path() { # swap file location: /swap/swapfile in its own btrfs subvolume (outside snapshots), /swapfile otherwise
+    if [ "$(findmnt -n -o FSTYPE /)" = btrfs ]; then echo /swap/swapfile; else echo /swapfile; fi
+}
+
+cmd=${1:-help}; shift || true
+case "$cmd" in
+# ------------------------------------------------------------------ systemd services
+svc-start|svc-stop|svc-restart)
+    chk "$re_svc" "${1:-}"; systemctl "${cmd#svc-}" "$(unit "$1")" ;;
+svc-enable)
+    chk "$re_svc" "${1:-}"; have_unit "$1" || die "no service $1"
+    systemctl enable --now "$(unit "$1")" && echo "$1 starts at boot" ;;
+svc-disable)
+    chk "$re_svc" "${1:-}"; systemctl disable "$(unit "$1")" && echo "$1 no longer starts at boot" ;;
+svc-create) # NAME TYPE COMMAND AFTER LOGFILE DESCRIPTION
+    name=${1:-} type=${2:-} command=${3:-} deps=${4:-} logf=${5:-} desc=${6:-}
+    chk "$re_svc" "$name"; name=${name%.service}
+    case "$type" in simple|forking|oneshot|notify|exec) ;; *) die "type must be simple, exec, forking, oneshot or notify" ;; esac
+    for v in "$command" "$deps" "$logf" "$desc"; do nonl "$v"; done
+    [ -n "$command" ] || die "a command is needed"
+    [[ "$command" =~ ^/ ]] || die "the command needs a full path (/usr/bin/...)"
+    f=$(own_unit "$name")
+    if [ -e "$f" ] && ! grep -qxF "$CC_MARK" "$f"; then die "$f exists and was not created by the Control Center"; fi
+    {
+        echo "$CC_MARK"
+        echo "[Unit]"
+        echo "Description=${desc:-$name}"
+        for d in $deps; do chk "$re_svc" "$d"; echo "After=$(unit "$d")"; echo "Wants=$(unit "$d")"; done
+        echo
+        echo "[Service]"
+        echo "Type=$type"
+        echo "ExecStart=$command"
+        [ "$type" = oneshot ] && echo "RemainAfterExit=yes"
+        [ "$type" = oneshot ] || echo "Restart=on-failure"
+        if [ -n "$logf" ]; then echo "StandardOutput=append:$logf"; echo "StandardError=append:$logf"; fi
+        echo
+        echo "[Install]"
+        echo "WantedBy=multi-user.target"
+    } > "$f"
+    systemctl daemon-reload; echo "created $f" ;;
+svc-delete)
+    chk "$re_svc" "${1:-}"; f=$(own_unit "$1")
+    grep -qxF "$CC_MARK" "$f" 2>/dev/null || die "only services created by the Control Center can be deleted"
+    systemctl disable --now "$(unit "$1")" 2>/dev/null; rm -f "$f"; systemctl daemon-reload; echo "deleted $1" ;;
+svc-list)
+    systemctl list-units --type=service --all --no-legend --no-pager --plain ;;
+users-status)
+    passwd -Sa 2>/dev/null ;;
+fw-info)
+    if firewall-cmd --state >/dev/null 2>&1; then F="firewall-cmd"; echo "state=running"; else F="firewall-offline-cmd"; echo "state=stopped"; fi
+    command -v firewall-offline-cmd >/dev/null 2>&1 || { echo "installed=no"; exit 0; }
+    echo "installed=yes"
+    echo "zone=$($F --get-default-zone 2>/dev/null)"
+    echo "zones=$($F --get-zones 2>/dev/null)"
+    echo "services=$($F --list-services 2>/dev/null)"
+    echo "ports=$($F --list-ports 2>/dev/null)"
+    echo "all_services=$($F --get-services 2>/dev/null)" ;;
+# ------------------------------------------------------------------ firewall
+fw-add-service|fw-remove-service)
+    chk '^[a-z0-9._-]{1,64}$' "${1:-}"
+    op=--add-service; [ "$cmd" = fw-remove-service ] && op=--remove-service
+    if firewall-cmd --state >/dev/null 2>&1; then firewall-cmd --permanent "$op=$1" && firewall-cmd --reload
+    else firewall-offline-cmd "$op=$1"; fi ;;
+fw-add-port|fw-remove-port)
+    chk '^[0-9]{1,5}(-[0-9]{1,5})?/(tcp|udp)$' "${1:-}"
+    op=--add-port; [ "$cmd" = fw-remove-port ] && op=--remove-port
+    if firewall-cmd --state >/dev/null 2>&1; then firewall-cmd --permanent "$op=$1" && firewall-cmd --reload
+    else firewall-offline-cmd "$op=$1"; fi ;;
+fw-zone)
+    chk '^[a-z0-9_-]{1,32}$' "${1:-}"
+    if firewall-cmd --state >/dev/null 2>&1; then firewall-cmd --set-default-zone="$1"; else firewall-offline-cmd --set-default-zone="$1"; fi ;;
+# ------------------------------------------------------------------ AppArmor
+aa-status)
+    aa-status --json 2>/dev/null || aa-status ;;
+aa-enforce|aa-complain|aa-disable)
+    p=${1:-}; nonl "$p"; [ -n "$p" ] || die "no profile"
+    # the profile file that defines it
+    f=$(grep -rlE "^[[:space:]]*(profile[[:space:]]+)?\"?${p//\//\\/}\"?[[:space:]]" /etc/apparmor.d --include='*' 2>/dev/null | grep -v '/abstractions/\|/tunables/\|/local/' | head -n1)
+    [ -n "$f" ] || f="/etc/apparmor.d/$p"
+    [ -f "$f" ] || die "no profile file for $p"
+    "$cmd" "$f" ;;
+# ------------------------------------------------------------------ SSH
+ssh-config) # PORT ROOTLOGIN PASSWORDAUTH
+    chk '^[0-9]{1,5}$' "${1:-}"; [ "$1" -ge 1 ] && [ "$1" -le 65535 ] || die "port 1-65535"
+    case "${2:-}" in yes|no|prohibit-password) ;; *) die "root login: yes, no or prohibit-password" ;; esac
+    case "${3:-}" in yes|no) ;; *) die "password login: yes or no" ;; esac
+    mkdir -p /etc/ssh/sshd_config.d
+    printf '%s\nPort %s\nPermitRootLogin %s\nPasswordAuthentication %s\nKbdInteractiveAuthentication %s\n' \
+        "$CC_MARK" "$1" "$2" "$3" "$3" > /etc/ssh/sshd_config.d/40-$ID-control-center.conf
+    sshd -t && echo "SSH settings saved" || die "sshd rejected the settings"
+    systemctl -q is-active sshd.service && systemctl restart sshd.service ;;
+remote-access)
+    chk "$re_name" "${1:-}"; /usr/lib/$ID/enable-remote-access --force "$1" ;;
+# ------------------------------------------------------------------ DNS: /etc/hosts and dnsmasq records
+hosts-add) # IP NAME [NAME...]
+    ip=${1:-}; shift || true; is_ip "$ip" || die "invalid IP address: $ip"
+    [ $# -gt 0 ] || die "no host name"
+    for n in "$@"; do chk "$re_host" "$n"; done
+    printf '%s\t%s\t%s\n' "$ip" "$*" "# $ID-cc" >> /etc/hosts; echo "added $ip $*" ;;
+hosts-remove) # IP NAME [NAME...]: removes the lines of IP that contain one of the names
+    ip=${1:-}; shift || true; is_ip "$ip" || die "invalid IP"; [ $# -gt 0 ] || die "no host name"
+    for n in "$@"; do chk "$re_host" "$n"; done
+    awk -v ip="$ip" -v names=" $* " '{ keep = 1; if ($1 == ip) for (i = 2; i <= NF; i++) if (index(names, " " $i " ")) keep = 0; if (keep) print }' /etc/hosts > /etc/hosts.cc.$$ \
+        && cat /etc/hosts.cc.$$ > /etc/hosts; rm -f /etc/hosts.cc.$$; echo "removed $ip $*" ;;
+nm-dns) # CONNECTION [SERVER...]: DNS servers of a NetworkManager connection (none: automatic)
+    con=${1:-}; shift || true; nonl "$con"; [ -n "$con" ] || die "no connection"
+    v4="" v6=""
+    for a in "$@"; do is_ip "$a" || die "invalid IP: $a"; case "$a" in *:*) v6="$v6 $a" ;; *) v4="$v4 $a" ;; esac; done
+    auto=no; [ $# -eq 0 ] && auto=yes
+    ign=yes; [ "$auto" = yes ] && ign=no
+    nmcli connection modify "$con" ipv4.dns "${v4# }" ipv4.ignore-auto-dns "$ign" ipv6.dns "${v6# }" ipv6.ignore-auto-dns "$ign" || exit 1
+    nmcli connection up "$con" >/dev/null 2>&1 || true
+    echo "DNS of $con: ${*:-automatic}" ;;
+dns-add-a|dns-add-ptr|dns-remove) # dnsmasq: A record (NAME IP), PTR record (IP NAME), remove (exact line)
+    C=/etc/dnsmasq.d/$ID-control-center.conf
+    command -v dnsmasq >/dev/null 2>&1 || die "dnsmasq is not installed"
+    mkdir -p /etc/dnsmasq.d; [ -f "$C" ] || echo "$CC_MARK" > "$C"
+    if [ -f /etc/dnsmasq.conf ] && ! grep -Eq '^conf-dir=/etc/dnsmasq.d' /etc/dnsmasq.conf; then
+        echo "conf-dir=/etc/dnsmasq.d/,*.conf" >> /etc/dnsmasq.conf
+    fi
+    case "$cmd" in
+        dns-add-a)   chk "$re_host" "${1:-}"; is_ip "${2:-}" || die "invalid IP"
+                     echo "address=/$1/$2" >> "$C" ;;
+        dns-add-ptr) is_ip "${1:-}" || die "invalid IP"; chk "$re_host" "${2:-}"
+                     if [[ "$1" =~ $re_ip4 ]]; then IFS=. read -r a b c d <<<"$1"; rev="$d.$c.$b.$a.in-addr.arpa"
+                     else rev=$(python3 -c 'import ipaddress,sys; print(ipaddress.ip_address(sys.argv[1]).reverse_pointer)' "$1"); fi
+                     echo "ptr-record=$rev,$2" >> "$C" ;;
+        dns-remove)  l=${1:-}; nonl "$l"; case "$l" in address=/*|ptr-record=*) ;; *) die "not a record line" ;; esac
+                     grep -vxF -- "$l" "$C" > "$C.$$"; cat "$C.$$" > "$C"; rm -f "$C.$$" ;;
+    esac
+    dnsmasq --test -C /etc/dnsmasq.conf 2>&1 | tail -n1
+    systemctl -q is-active dnsmasq.service && systemctl restart dnsmasq.service
+    echo "saved $C" ;;
+# ------------------------------------------------------------------ users and groups
+user-add) # NAME FULLNAME SHELL ADMIN(0|1)   (password: stdin, one line)
+    chk "$re_name" "${1:-}"; nonl "${2:-}"; sh=${3:-/bin/bash}; grep -qxF "$sh" /etc/shells || die "not a login shell: $sh"
+    case "${2:-}" in *:*) die "':' is not allowed in the full name" ;; esac
+    useradd -m -c "${2:-}" -s "$sh" -G users "$1" || exit 1
+    [ "${4:-0}" = 1 ] && usermod -aG wheel "$1"
+    for g in audio video render input lp; do getent group "$g" >/dev/null && usermod -aG "$g" "$1"; done
+    IFS= read -r pw || true
+    [ -n "$pw" ] && printf '%s:%s\n' "$1" "$pw" | chpasswd
+    echo "user $1 created" ;;
+user-passwd) # NAME (password: stdin)
+    chk "$re_name" "${1:-}"; IFS= read -r pw || true; [ -n "$pw" ] || die "empty password"
+    printf '%s:%s\n' "$1" "$pw" | chpasswd && echo "password of $1 changed" ;;
+user-mod) # NAME FULLNAME SHELL
+    chk "$re_name" "${1:-}"; nonl "${2:-}"; case "${2:-}" in *:*) die "':' is not allowed" ;; esac
+    grep -qxF "${3:-}" /etc/shells || die "not a login shell: ${3:-}"
+    usermod -c "$2" -s "$3" "$1" && echo "user $1 changed" ;;
+user-groups) # NAME group,group,...
+    chk "$re_name" "${1:-}"; gl=${2:-}
+    for g in ${gl//,/ }; do chk "$re_name" "$g"; getent group "$g" >/dev/null || die "no group $g"; done
+    usermod -G "$gl" "$1" && echo "groups of $1: $gl" ;;
+user-lock|user-unlock)
+    chk "$re_name" "${1:-}"; [ "$(id -u "$1")" -ge 1000 ] || die "system accounts are not changed here"
+    if [ "$cmd" = user-lock ]; then usermod -L -e 1 "$1"; else usermod -U -e "" "$1"; fi && echo "$cmd $1" ;;
+user-del) # NAME REMOVEHOME(0|1)
+    chk "$re_name" "${1:-}"; u=$(id -u "$1" 2>/dev/null) || die "no user $1"
+    [ "$u" -ge 1000 ] || die "system accounts can't be deleted here"
+    self=${CC_USER:-}; [ -z "$self" ] && [ -n "${PKEXEC_UID:-}" ] && self=$(id -nu "$PKEXEC_UID")
+    [ "$1" = "$self" ] && die "you can't delete your own account"
+    if [ "${2:-0}" = 1 ]; then userdel -r "$1"; else userdel "$1"; fi && echo "user $1 deleted" ;;
+group-add)
+    chk "$re_name" "${1:-}"; groupadd "$1" && echo "group $1 created" ;;
+group-del)
+    chk "$re_name" "${1:-}"; gid=$(getent group "$1" | cut -d: -f3); [ -n "$gid" ] || die "no group $1"
+    [ "$gid" -ge 1000 ] || die "system groups can't be deleted here"; groupdel "$1" && echo "group $1 deleted" ;;
+group-members) # GROUP user,user,...
+    chk "$re_name" "${1:-}"; for u in ${2//,/ }; do chk "$re_name" "$u"; done
+    gpasswd -M "${2:-}" "$1" && echo "members of $1: ${2:-none}" ;;
+# ------------------------------------------------------------------ packages, drivers, kernels
+pkg-install|pkg-remove)
+    [ $# -gt 0 ] || die "no package"; for p in "$@"; do chk "$re_pkg" "$p"; done
+    if [ "$cmd" = pkg-install ]; then pacman -Sy --noconfirm >/dev/null && pac_pinned "$@"; else pacman --noconfirm -Rns "$@"; fi ;;
+kernel-install|kernel-remove) # KERNEL (with its headers)
+    chk '^linux[a-z0-9-]*$' "${1:-}"; k=$1
+    if [ "$cmd" = kernel-install ]; then
+        pac -Sy "$k" "$k-headers" || exit 1
+    else
+        n=$(kernels | grep -vxF "$k" | wc -l)
+        [ "${n:-0}" -gt 0 ] || die "$k is the only kernel - install another one first"
+        [ "$(cat "/usr/lib/modules/$(uname -r)/pkgbase" 2>/dev/null)" = "$k" ] && echo "note: $k is the running kernel - it stays usable until the next reboot"
+        # shellcheck disable=SC2046
+        pacman --noconfirm -Rns "$k" $(pacman -Qq "$k-headers" 2>/dev/null) || exit 1
+    fi
+    boot_refresh ;;
+nvidia) # install-new | install-legacy | rebuild | remove
+    opt() { local p; for p in "$@"; do pacman -Si "$p" >/dev/null 2>&1 && pac -S "$p"; done; return 0; }
+    case "${1:-}" in
+        install-new)    mods=(); for k in $(kernels); do pacman -Si "$k-nvidia-open" >/dev/null 2>&1 && mods+=("$k-nvidia-open"); done
+                        # kernels without a prebuilt module package (custom kernels): nvidia-open-dkms
+                        dk=(); for k in $(kernels); do pacman -Si "$k-nvidia-open" >/dev/null 2>&1 || dk=(nvidia-open-dkms dkms); done
+                        # DKMS by choice (/etc/<id>/nvidia-dkms): headers for every kernel instead of module packages
+                        if [ -e "/etc/$ID/nvidia-dkms" ]; then
+                            mods=(); dk=(nvidia-open-dkms dkms); for k in $(kernels); do dk+=("$k-headers"); done
+                        fi
+                        # 32-bit driver + OpenCL only with the gaming set (Steam)
+                        g32=(); pacman -Qq lib32-mesa >/dev/null 2>&1 && g32=("${GAMING_NV[@]}")
+                        pacman -Sy --noconfirm >/dev/null || exit 1
+                        pac_pinned nvidia-utils nvidia-settings egl-wayland libva-nvidia-driver "${mods[@]}" "${dk[@]}" "${g32[@]}" || exit 1
+                        opt nvidia-prime ;;
+        install-legacy) pac -Sy nvidia-580xx-dkms nvidia-580xx-utils lib32-nvidia-580xx-utils dkms || exit 1
+                        opt nvidia-580xx-settings nvidia-prime ;;
+        rebuild)        command -v dkms >/dev/null 2>&1 && dkms autoinstall ;;
+        remove)         mapfile -t nv < <(pacman -Qq 2>/dev/null | grep -E '^(lib32-)?(nvidia|opencl-nvidia|libva-nvidia)|^linux[a-z0-9-]*-nvidia(-open)?$')
+                        [ ${#nv[@]} -eq 0 ] || pacman --noconfirm -Rns "${nv[@]}" || true
+                        kparam del nvidia-drm.modeset=1; kparam del nvidia-drm.fbdev=1
+                        nvidia_conf off; echo "==> done - reboot (nouveau)"; exit 0 ;;
+        *) die "install-new, install-legacy, rebuild or remove" ;;
+    esac
+    # modules for every kernel (headers, DKMS with clang for clang-built kernels), early KMS,
+    # kernel parameters, suspend services, initramfs + boot menu
+    [ -x /usr/lib/$ID/nvidia-setup ] || pac -S "$ID-kernel-tools" || true
+    if [ -x /usr/lib/$ID/nvidia-setup ]; then /usr/lib/$ID/nvidia-setup; else nvidia_conf on; fi
+    echo "==> reboot to use the NVIDIA driver" ;;
+nvidia-status)
+    for kd in /usr/lib/modules/*/; do
+        [ -f "$kd/pkgbase" ] || continue
+        m=no; find "$kd" -name 'nvidia.ko*' 2>/dev/null | grep -q . && m=yes
+        h=no; [ -e "$kd/build/Makefile" ] && h=yes
+        echo "kernel $(cat "$kd/pkgbase") $(basename "$kd") module=$m headers=$h"
+    done
+    echo "loaded $(grep -o '^nvidia[a-z_]*' /proc/modules 2>/dev/null | paste -sd, -)"
+    echo "dkms $(dkms status 2>/dev/null | paste -sd';' -)"
+    echo "cmdline $(cat /proc/cmdline)" ;;
+shell-set) # USER SHELL: login shell of a user (root included)
+    chk "$re_name" "${1:-}"; sh=${2:-}; nonl "$sh"
+    [[ "$sh" =~ ^/[A-Za-z0-9/_.+-]+$ ]] && [ -x "$sh" ] || die "not a program: $sh"
+    u=$(id -u "$1" 2>/dev/null) || die "no user $1"
+    [ "$u" -eq 0 ] || [ "$u" -ge 1000 ] || die "system accounts are not changed here"
+    grep -qxF "$sh" /etc/shells || { echo "$sh" >> /etc/shells; echo "added $sh to /etc/shells"; }
+    usermod -s "$sh" "$1" && echo "login shell of $1: $sh (new terminals and the next login use it)" ;;
+# ------------------------------------------------------------------ desktop of new users (/etc/skel) from konsave
+skel-desktop) # set USER /tmp/.../ARCHIVE.knsv | reset | reapply
+    SC=/etc/$ID/skel-custom; SB=/var/lib/$ID/skel-default.tar.gz
+    case "${1:-}" in
+        set)
+            chk "$re_name" "${2:-}"; a=${3:-}
+            [[ "$a" =~ ^/tmp/[A-Za-z0-9._/-]+\.knsv$ ]] && [[ "$a" != *..* ]] && [ -f "$a" ] && [ ! -L "$a" ] \
+                || die "not a konsave archive (.knsv in /tmp): $a"
+            mkdir -p "/var/lib/$ID" "/etc/$ID"
+            if [ ! -f "$SB" ]; then tar -C /etc -czf "$SB" skel && echo "the ${ID} default /etc/skel is saved ($SB)"; fi
+            T=$(mktemp -d) || exit 1
+            # konsave archive (zip): conf.yaml (where each group belongs: $HOME, $CONFIG_DIR ...),
+            # save/<group>/... and export/<group>/... - unpacked into a copy of the skel layout;
+            # nothing outside the home folder, no "..", no symlinks; paths into the
+            # exporting user's home become /etc/skel paths (wallpapers, colour schemes ...)
+            python3 -I - "$a" "$T" "$2" <<'PY' || { rm -rf "$T"; die "the archive could not be used"; }
+import os, posixpath, re, sys, zipfile
+arc, dest, user = sys.argv[1:4]
+z = zipfile.ZipFile(arc)
+names = z.namelist()
+confs = sorted((n for n in names if posixpath.basename(n) == "conf.yaml"), key=lambda n: n.count("/"))
+if not confs:
+    sys.exit("no conf.yaml - not a konsave archive")
+base = posixpath.dirname(confs[0])
+locs, sec, grp = {}, None, None
+for line in z.read(confs[0]).decode("utf-8", "replace").splitlines():
+    if not line.strip() or line.lstrip().startswith(("#", "-")):
+        continue
+    ind = len(line) - len(line.lstrip())
+    m = re.match(r"\s*([A-Za-z0-9_.-]+):\s*(.*)$", line)
+    if not m:
+        continue
+    k, v = m.group(1), m.group(2).strip().strip('"').strip("'")
+    if ind == 0:
+        sec, grp = k, None
+    elif k == "location":
+        if sec and grp:
+            locs[(sec, grp)] = v
+    elif k != "entries" and not v:
+        grp = k
+def target(loc):
+    for var, rep in (("$CONFIG_DIR", ".config"), ("$HOME", ""), ("~", "")):
+        if loc.startswith(var):
+            return posixpath.normpath(rep + "/" + loc[len(var):].lstrip("/")).lstrip("/")
+    return None                          # outside the home folder (/usr/share/..., sddm): skipped
+n = 0
+for name in names:
+    if name.endswith("/"):
+        continue
+    rel = name[len(base) + 1:] if base else name
+    parts = rel.split("/")
+    if len(parts) < 3 or parts[0] not in ("save", "export") or ".." in parts or rel.startswith("/"):
+        continue
+    t = target(locs.get((parts[0], parts[1]), ""))
+    if t is None:
+        continue
+    out = posixpath.normpath(posixpath.join(dest, t, *parts[2:]))
+    if not out.startswith(dest.rstrip("/") + "/"):
+        continue
+    info = z.getinfo(name)
+    if (info.external_attr >> 16) & 0o170000 == 0o120000:       # symlink entry
+        continue
+    data = z.read(name)
+    if len(data) < 4 << 20:
+        try:
+            txt = data.decode("utf-8")
+            for h in ("/home/%s/" % user, "file:///home/%s/" % user):
+                txt = txt.replace(h, h.replace("/home/%s/" % user, "/etc/skel/"))
+            data = txt.encode("utf-8")
+        except UnicodeDecodeError:
+            pass
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "wb") as f:
+        f.write(data)
+    n += 1
+if not n:
+    sys.exit("the archive has no files for the home folder")
+print("%d files" % n)
+PY
+            chown -R root:root "$T"; chmod -R u=rwX,go=rX "$T"
+            rm -rf "$SC"; mv "$T" "$SC"
+            cp -a "$SC/." /etc/skel/
+            echo "==> new users get this desktop (kept in $SC, applied again after package updates)" ;;
+        reset)
+            rm -rf "$SC"
+            if [ -f "$SB" ]; then
+                T=$(mktemp -d) && tar -C "$T" -xzf "$SB" && [ -d "$T/skel" ] && rm -rf /etc/skel && mv "$T/skel" /etc/skel
+                rm -rf "$T"; echo "==> /etc/skel is the ${ID} default again"
+            else
+                echo "no saved default - /etc/skel was never changed here"
+            fi ;;
+        reapply)                         # pacman hook: package updates rewrite /etc/skel
+            [ -d "$SC" ] && cp -a "$SC/." /etc/skel/
+            exit 0 ;;
+        *) die "set USER ARCHIVE | reset | reapply" ;;
+    esac ;;
+# ------------------------------------------------------------------ gaming set
+gaming) # install | remove
+    case "${1:-}" in
+        install)
+            pacman_busy && die "pacman (or paru / yay / Package Installer) is already running"
+            grep -q '^\[multilib\]' /etc/pacman.conf || die "[multilib] is not enabled in /etc/pacman.conf - Steam and the 32-bit drivers come from it"
+            echo "==> package databases"; pacman -Sy --noconfirm || exit 1
+            nv=(); pacman -Qq nvidia-utils >/dev/null 2>&1 && nv=("${GAMING_NV[@]}")
+            tg=(); nf=()
+            for g in "${GAMING[@]}" "${nv[@]}"; do
+                f=""; for a in ${g//|/ }; do pacman -Si "$a" >/dev/null 2>&1 && { tg+=("$a"); f=1; break; }; done
+                [ -n "$f" ] || nf+=("${g%%|*}")
+            done
+            [ ${#nf[@]} -eq 0 ] || echo "==> not in the repositories (AUR only): ${nf[*]}"
+            echo "==> ${#tg[@]} packages: ${tg[*]}"
+            pac_pinned "${tg[@]}" || { echo "error: the gaming set could not be installed (log: /tmp/$ID-pacman.log)" >&2; exit 1; }
+            have_unit bpftune.service && systemctl enable --now bpftune.service >/dev/null 2>&1 && echo "==> bpftune (gaming network tuning): on"
+            # NVIDIA: the 32-bit driver and OpenCL at exactly the version of nvidia-utils
+            if [ ${#nv[@]} -gt 0 ] && [ -x /usr/lib/$ID/nvidia-setup ]; then /usr/lib/$ID/nvidia-setup --no-rebuild || true; fi
+            echo "==> gaming set installed: Steam, Lutris, Proton, Wine, MangoHud, gamescope are in the application menu" ;;
+        remove)
+            pacman_busy && die "pacman (or paru / yay / Package Installer) is already running"
+            mapfile -t inst < <(for g in "${GAMING[@]}" "${GAMING_NV[@]}"; do for a in ${g//|/ }; do pacman -Qq "$a" 2>/dev/null; done; done)
+            [ ${#inst[@]} -gt 0 ] || { echo "the gaming set is not installed"; exit 0; }
+            pacman --noconfirm -Rns "${inst[@]}" ;;
+        *) die "install or remove" ;;
+    esac ;;
+eac) # install: the anti-cheat kernel, its signing key and prebuilt modules
+    case "${1:-}" in
+        install)
+            pacman_busy && die "pacman (or paru / yay / Package Installer) is already running"
+            echo "==> package databases"; pacman -Sy --noconfirm || exit 1
+            e=(linux-cachyos-eac cachyos-eac-signing-key)
+            for m in nvidia-open nvidia-580xx zfs r8125; do
+                pacman -Qq "linux-cachyos-$m" >/dev/null 2>&1 && e+=("linux-cachyos-eac-$m")
+            done
+            pacman -Qq zfs-utils >/dev/null 2>&1 && e+=(linux-cachyos-eac-zfs)
+            pacman -Qq nvidia-580xx-dkms >/dev/null 2>&1 && e+=(linux-cachyos-eac-nvidia-580xx)
+            pacman -Qq nvidia-open-dkms >/dev/null 2>&1 && e+=(linux-cachyos-eac-nvidia-open)
+            ok=(); for p in $(printf '%s\n' "${e[@]}" | awk '!s[$0]++'); do
+                if pacman -Si "$p" >/dev/null 2>&1; then ok+=("$p"); else echo "not in the repositories: $p"; fi
+            done
+            printf '%s\n' "${ok[@]}" | grep -qx linux-cachyos-eac || die "linux-cachyos-eac is not in the repositories"
+            echo "==> ${ok[*]}"
+            pac -S "${ok[@]}" || exit 1
+            boot_refresh
+            echo "==> installed - next: \"Set it up (eac-setup)\" (Secure Boot chain), then reboot into the EAC kernel" ;;
+        *) die "install" ;;
+    esac ;;
+# ------------------------------------------------------------------ updates, pacman, keyring, Chaotic-AUR, mirrors
+chaotic-aur-setup) # key + chaotic-keyring / chaotic-mirrorlist + [chaotic-aur] in pacman.conf
+    pacman_busy && die "pacman (or paru / yay / Package Installer) is already running"
+    echo "==> Chaotic-AUR signing key"
+    pacman-key --recv-key 3056513887B78AEB --keyserver keyserver.ubuntu.com || exit 1
+    pacman-key --lsign-key 3056513887B78AEB || exit 1
+    echo "==> chaotic-keyring + chaotic-mirrorlist"
+    pacman -U --noconfirm --needed \
+        'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst' \
+        'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst' || exit 1
+    if grep -q '^\[chaotic-aur\]' /etc/pacman.conf; then echo "==> [chaotic-aur] is already in /etc/pacman.conf"
+    else printf '\n[chaotic-aur]\nInclude = /etc/pacman.d/chaotic-mirrorlist\n' >> /etc/pacman.conf; echo "==> [chaotic-aur] added to /etc/pacman.conf"; fi
+    pacman -Syy ;;
+cachyos-rate-mirrors) # [CC,CC...]: ranks the CachyOS and Arch mirror lists (CachyOS's own tool), only in these countries
+    pacman_busy && die "pacman (or paru / yay / Package Installer) is already running"
+    command -v cachyos-rate-mirrors >/dev/null 2>&1 || pac -Sy cachyos-rate-mirrors || exit 1
+    ra=()
+    if [ -n "${1:-}" ]; then
+        chk '^[A-Za-z]{2}(,[A-Za-z]{2})*$' "$1"
+        if cachyos-rate-mirrors --help 2>&1 | grep -q -- '--include-countries'; then
+            ra=(--include-countries "${1^^}"); echo "==> only mirrors in: ${1^^}"
+        else echo "note: this cachyos-rate-mirrors has no --include-countries (update cachyos-rate-mirrors) - every country is rated"; fi
+    fi
+    cachyos-rate-mirrors "${ra[@]}" && pacman -Syy ;;
+sys-update)
+    pacman_busy && die "pacman (or paru / yay / Package Installer) is already running"
+    pacman -Syu --noconfirm && exit 0
+    # prebuilt NVIDIA modules (linux-cachyos-nvidia-open) need nvidia-utils of exactly their
+    # version: when another repository has a newer driver first, update everything else
+    if pacman -Qq 2>/dev/null | grep -q -- '-nvidia-open$'; then
+        echo "==> retrying without the NVIDIA driver packages (they follow the kernel module package)"
+        pacman -Syu --noconfirm --ignore nvidia-utils,lib32-nvidia-utils,opencl-nvidia,lib32-opencl-nvidia,nvidia-settings
+    else
+        exit 1
+    fi ;;
+db-refresh)
+    pacman -Syy ;;
+pacman-info)
+    echo "keys=$(pacman-key --list-keys 2>/dev/null | grep -c '^pub')"
+    if [ -e /var/lib/pacman/db.lck ]; then echo "lock=yes"; else echo "lock=no"; fi
+    if pacman_busy; then echo "busy=yes"; else echo "busy=no"; fi
+    echo "cache=$(du -sh /var/cache/pacman/pkg 2>/dev/null | cut -f1)"
+    kr=""; for k in /usr/share/pacman/keyrings/*.gpg; do [ -e "$k" ] && kr="$kr $(basename "$k" .gpg)"; done
+    echo "keyrings=${kr# }" ;;
+keyring-update)
+    mapfile -t kr < <(keyrings)
+    [ ${#kr[@]} -gt 0 ] || die "no keyring packages installed"
+    pacman -Sy --noconfirm "${kr[@]}" && pacman-key --populate && echo "==> keyrings updated: ${kr[*]}" ;;
+keyring-reset) # new pacman keyring: init + populate (the old one is kept as a backup)
+    pacman_busy && die "pacman (or paru / yay / Package Installer) is running - try again when it has finished"
+    gpgconf --homedir /etc/pacman.d/gnupg --kill all >/dev/null 2>&1
+    if [ -d /etc/pacman.d/gnupg ]; then b=/etc/pacman.d/gnupg.bak-$(date +%Y%m%d-%H%M%S); mv /etc/pacman.d/gnupg "$b"; echo "old keyring saved as $b"; fi
+    echo "==> pacman-key --init"; pacman-key --init || exit 1
+    echo "==> pacman-key --populate"; pacman-key --populate || exit 1
+    mapfile -t kr < <(keyrings)
+    if grep -q '^\[chaotic-aur\]' /etc/pacman.conf 2>/dev/null; then
+        echo "==> Chaotic-AUR key"
+        pacman-key --recv-key 3056513887B78AEB --keyserver keyserver.ubuntu.com >/dev/null 2>&1 && pacman-key --lsign-key 3056513887B78AEB >/dev/null 2>&1
+    fi
+    if [ ${#kr[@]} -gt 0 ]; then echo "==> newest keyrings: ${kr[*]}"; pacman -Sy --noconfirm "${kr[@]}" && pacman-key --populate; fi
+    echo "==> the keyring was rebuilt ($(pacman-key --list-keys 2>/dev/null | grep -c '^pub') keys)" ;;
+keyring-refresh)
+    pacman-key --refresh-keys; pacman-key --populate >/dev/null 2>&1; echo "==> keys refreshed" ;;
+pacman-unlock)
+    pacman_busy && die "pacman (or paru / yay / Package Installer) is running - the lock is in use"
+    if [ -e /var/lib/pacman/db.lck ]; then rm -f /var/lib/pacman/db.lck && echo "stale lock removed"; else echo "there is no lock"; fi ;;
+cache-clean)
+    find /var/cache/pacman/pkg -maxdepth 1 -name '*.part' -delete 2>/dev/null
+    if command -v paccache >/dev/null 2>&1; then paccache -rk2; paccache -ruk0; else pacman -Sc --noconfirm; fi
+    echo "package cache: $(du -sh /var/cache/pacman/pkg 2>/dev/null | cut -f1)" ;;
+mirrors-rank) # COUNT LIST...   (arch cachyos cachyos-v3 cachyos-v4 chaotic)
+    chk '^[0-9]{1,2}$' "${1:-}"; n=$1; shift; [ "$n" -ge 1 ] || die "count: 1-99"
+    [ $# -gt 0 ] || die "no mirror list"
+    for l in "$@"; do mirror_file "$l" >/dev/null || die "unknown mirror list: $l"; done
+    fail=0; for l in "$@"; do mirrors_rank "$l" "$n" || fail=1; done
+    echo "==> package databases"; pacman -Syy; exit $fail ;;
+mirrors-restore) # LIST...
+    for l in "$@"; do
+        f=$(mirror_file "$l") || die "unknown mirror list: $l"
+        if [ -f "$f.cc-bak" ]; then cp -a "$f.cc-bak" "$f" && echo "restored $f"; else echo "$l: no previous list"; fi
+    done
+    pacman -Syy ;;
+# ------------------------------------------------------------------ Flatpak (system installation)
+flatpak-install|flatpak-remove|flatpak-reset)
+    chk '^[A-Za-z0-9_.-]{3,255}$' "${1:-}"
+    case "$cmd" in
+        flatpak-install) flatpak install --system -y --noninteractive flathub "$1" ;;
+        flatpak-remove)  flatpak uninstall --system -y --noninteractive "$1" ;;
+        flatpak-reset)   flatpak override --system --reset "$1" && echo "permission changes of $1 reset" ;;
+    esac ;;
+flatpak-update)
+    flatpak update --system -y --noninteractive ;;
+flatpak-repair)
+    flatpak repair --system ;;
+# ------------------------------------------------------------------ boot loader (GRUB)
+grub-set) # KEY VALUE [KEY VALUE ...]  (only these keys)
+    G=/etc/default/grub; [ -f "$G" ] || die "no $G"
+    [ $# -ge 2 ] || die "KEY VALUE expected"
+    while [ $# -ge 2 ]; do
+        case "$1" in
+            GRUB_TIMEOUT|GRUB_DEFAULT|GRUB_CMDLINE_LINUX_DEFAULT|GRUB_DISABLE_OS_PROBER|GRUB_GFXMODE|GRUB_THEME|GRUB_DISABLE_SUBMENU|GRUB_TIMEOUT_STYLE|GRUB_SAVEDEFAULT|GRUB_BACKGROUND|GRUB_DISTRIBUTOR) ;;
+            *) die "this setting can't be changed here: $1" ;;
+        esac
+        v=$2; nonl "$v"; case "$v" in *\"*|*\`*|*\$*|*\\*) die "quotes, \`, \$ and \\ are not allowed" ;; esac
+        if grep -Eq "^#?$1=" "$G"; then
+            awk -v k="$1" -v v="$v" 'BEGIN { done = 0 } $0 ~ "^#?" k "=" { if (!done) print k "=\"" v "\""; done = 1; next } { print }' "$G" > "$G.cc.$$" \
+                && cat "$G.cc.$$" > "$G"; rm -f "$G.cc.$$"
+        else echo "$1=\"$v\"" >> "$G"; fi
+        echo "$1=\"$v\""; shift 2
+    done ;;
+grub-update)
+    boot_refresh ;;
+grub-entries)
+    [ -r /boot/grub/grub.cfg ] && grep -E "^[[:space:]]*(menuentry|submenu) " /boot/grub/grub.cfg | sed -E "s/^[[:space:]]*(menuentry|submenu) '([^']*)'.*/\2/; s/^[[:space:]]*(menuentry|submenu) \"([^\"]*)\".*/\2/" ;;
+grub-default) # ENTRY TITLE (GRUB_DEFAULT=saved)
+    v=${1:-}; nonl "$v"; grub-set-default "$v" && echo "default boot entry: $v" ;;
+# ------------------------------------------------------------------ security: firewall, AppArmor
+firewall-setup) # on|off
+    case "${1:-}" in
+        on)  command -v firewall-offline-cmd >/dev/null 2>&1 || pac -Sy firewalld || exit 1
+             [ -x /usr/lib/$ID/firewall-defaults ] && /usr/lib/$ID/firewall-defaults /
+             svc_on firewalld ;;
+        off) svc_off firewalld ;;
+        *) die "on or off" ;;
+    esac ;;
+apparmor-setup) # on|off: profiles at boot + kernel parameter (active after a reboot)
+    case "${1:-}" in
+        on)  command -v apparmor_parser >/dev/null 2>&1 || pac -Sy apparmor || exit 1
+             systemctl enable apparmor.service && echo "service apparmor: on (starts at boot)"
+             kparam add "$LSM"; boot_refresh; echo "==> AppArmor is active after a reboot" ;;
+        off) systemctl disable apparmor.service; kparam del "$LSM"; boot_refresh; echo "==> AppArmor is off after a reboot" ;;
+        *) die "on or off" ;;
+    esac ;;
+# ------------------------------------------------------------------ remote access: RDP, VNC
+rdp-setup) # on PORT | off
+    case "${1:-}" in
+        on)  chk '^[0-9]{1,5}$' "${2:-}"; [ "$2" -ge 1 ] && [ "$2" -le 65535 ] || die "port 1-65535"
+             command -v xrdp >/dev/null 2>&1 || pac -Sy xrdp xorgxrdp || exit 1
+             I=/etc/xrdp/xrdp.ini
+             [ -f "$I" ] && sed -i -E "0,/^port=.*/s//port=$2/" "$I"
+             svc_on xrdp; fw_open "$2/tcp" ;;
+        off) svc_off xrdp xrdp-sesman ;;
+        *) die "on PORT or off" ;;
+    esac ;;
+vnc-setup) # on USER GEOMETRY | off   (TigerVNC session :1 = port 5901, login with the user's password, TLS)
+    case "${1:-}" in
+        on)  chk "$re_name" "${2:-}"; id "$2" >/dev/null 2>&1 || die "no user $2"
+             chk '^[0-9]{3,4}x[0-9]{3,4}$' "${3:-}"
+             command -v vncsession >/dev/null 2>&1 || pac -Sy tigervnc || exit 1
+             mkdir -p /etc/tigervnc /etc/$ID
+             c=/etc/tigervnc/vncserver-config-mandatory
+             for kv in securitytypes=TLSPlain plainusers=* localhost=no; do
+                 k=${kv%%=*}; grep -q "^$k=" "$c" 2>/dev/null && sed -i "s|^$k=.*|$kv|" "$c" || echo "$kv" >> "$c"
+             done
+             c=/etc/tigervnc/vncserver-config-defaults
+             grep -q '^geometry=' "$c" 2>/dev/null && sed -i "s|^geometry=.*|geometry=$3|" "$c" || echo "geometry=$3" >> "$c"
+             grep -q '^:1=' /etc/tigervnc/vncserver.users 2>/dev/null && sed -i "s/^:1=.*/:1=$2/" /etc/tigervnc/vncserver.users \
+                 || echo ":1=$2" >> /etc/tigervnc/vncserver.users
+             echo "$2" > /etc/$ID/vnc-user
+             systemctl stop 'vncsession@:1.service' >/dev/null 2>&1
+             svc_on 'vncsession@:1'; fw_open vnc-server ;;
+        off) svc_off 'vncsession@:1' ;;
+        *) die "on USER GEOMETRY or off" ;;
+    esac ;;
+# ------------------------------------------------------------------ Samba (Windows file sharing)
+smb-setup) # on WORKGROUP [SERVER_STRING] [HOMES 1|0] [REGENERATE 1|0] | off
+    case "${1:-}" in
+        on)  chk '^[A-Za-z0-9_-]{1,15}$' "${2:-}"
+             srv=${3:-$(cat /etc/hostname 2>/dev/null || echo @NAME@)}
+             chk '^[A-Za-z0-9 ._()-]{1,64}$' "$srv"
+             homes=${4:-1}; regen=${5:-0}
+             chk '^[01]$' "$homes"; chk '^[01]$' "$regen"
+             command -v smbd >/dev/null 2>&1 || pac -Sy samba || exit 1
+             C=/etc/samba/smb.conf; mkdir -p /etc/samba /var/log/samba /var/lib/samba/usershares
+             chmod 1770 /var/lib/samba/usershares
+             if [ "$regen" = 1 ] && [ -s "$C" ]; then cp -a "$C" "$C.bak"; echo "the old $C is saved as $C.bak"; fi
+             if [ ! -s "$C" ] || [ "$regen" = 1 ]; then
+                 {
+                     printf '%s\n[global]\n' "$CC_MARK"
+                     printf '   workgroup = %s\n   server string = %s\n' "$2" "$srv"
+                     printf '   server role = standalone server\n   security = user\n   map to guest = Bad User\n'
+                     printf '   log file = /var/log/samba/%%m.log\n   max log size = 1000\n   dns proxy = no\n'
+                     printf '   usershare path = /var/lib/samba/usershares\n   usershare max shares = 100\n'
+                     printf '   usershare allow guests = yes\n   usershare owner only = yes\n'
+                     [ "$homes" = 1 ] && printf '\n[homes]\n   comment = Home Directories\n   browseable = no\n   writable = yes\n'
+                 } > "$C"
+                 echo "created $C"
+             else
+                 sed -i -E "s/^([[:space:]]*workgroup[[:space:]]*=).*/\1 $2/" "$C"
+                 if grep -qiE '^[[:space:]]*server string[[:space:]]*=' "$C"; then
+                     sed -i -E "s/^([[:space:]]*server string[[:space:]]*=).*/\1 $srv/I" "$C"
+                 else sed -i "/^\[global\]/a \   server string = $srv" "$C"; fi
+                 if [ "$homes" = 1 ]; then
+                     grep -qiE '^[[:space:]]*\[homes\]' "$C" || printf '\n[homes]\n   comment = Home Directories\n   browseable = no\n   writable = yes\n' >> "$C"
+                 else
+                     awk 'BEGIN{skip=0} /^[[:space:]]*\[/ { s=$0; gsub(/^[[:space:]]*\[|\][[:space:]]*$/, "", s); skip=(tolower(s)=="homes") } !skip { print }' "$C" > "$C.cc.$$" && cat "$C.cc.$$" > "$C"; rm -f "$C.cc.$$"
+                 fi
+                 echo "updated $C"
+             fi
+             testparm -s "$C" >/dev/null 2>&1 || die "smb.conf is not valid (testparm)"
+             svc_on smb; svc_on nmb || true
+             systemctl restart smb.service >/dev/null 2>&1; systemctl restart nmb.service >/dev/null 2>&1
+             fw_open samba ;;
+        off) svc_off smb nmb ;;
+        *) die "on WORKGROUP [SERVER_STRING] [HOMES] [REGENERATE] or off" ;;
+    esac ;;
+smb-conf-write) # the whole smb.conf from stdin - checked with testparm first, the old one kept as .bak
+    C=/etc/samba/smb.conf; mkdir -p /etc/samba
+    T=$(mktemp /etc/samba/.smb.conf.XXXXXX) || exit 1
+    cat > "$T"
+    if ! testparm -s "$T" >/dev/null 2>&1; then testparm -s "$T" 2>&1 | tail -n 20 >&2; rm -f "$T"; die "smb.conf not valid (testparm) - nothing was changed"; fi
+    [ -f "$C" ] && cp -a "$C" "$C.bak"
+    chmod 644 "$T"; mv -f "$T" "$C"
+    systemctl -q is-active smb.service && systemctl reload-or-restart smb.service
+    echo "saved $C (checked with testparm; the previous file is $C.bak)" ;;
+smb-share-add) # NAME PATH WRITABLE(yes|no) GUEST(yes|no) COMMENT
+    chk '^[A-Za-z0-9_.-]{1,32}$' "${1:-}"; case "$1" in global|homes|printers) die "reserved name" ;; esac
+    p=${2:-}; nonl "$p"; [[ "$p" =~ ^/[^\"\`\$]*$ ]] || die "invalid path"; [ -d "$p" ] || die "no folder $p"
+    case "${3:-}" in yes|no) ;; *) die "writable: yes or no" ;; esac
+    case "${4:-}" in yes|no) ;; *) die "guest: yes or no" ;; esac
+    c=${5:-}; nonl "$c"; case "$c" in *[\[\]]*) die "no brackets in the comment" ;; esac
+    C=/etc/samba/smb.conf; [ -f "$C" ] || die "Samba is not set up (smb-setup on)"
+    awk -v n="$1" 'BEGIN{skip=0} /^[[:space:]]*\[/ { s=$0; gsub(/^[[:space:]]*\[|\][[:space:]]*$/, "", s); skip=(tolower(s)==tolower(n)) } !skip { print }' "$C" > "$C.cc.$$"
+    printf '\n[%s]\n   comment = %s\n   path = %s\n   browseable = yes\n   read only = %s\n   guest ok = %s\n' \
+        "$1" "${c:-$1}" "$p" "$([ "$3" = yes ] && echo no || echo yes)" "$4" >> "$C.cc.$$"
+    testparm -s "$C.cc.$$" >/dev/null 2>&1 || { rm -f "$C.cc.$$"; die "the share makes smb.conf invalid"; }
+    cat "$C.cc.$$" > "$C"; rm -f "$C.cc.$$"
+    [ "$4" = yes ] && [ "$3" = yes ] && chmod o+rwx "$p"
+    smbcontrol all reload-config >/dev/null 2>&1; echo "share [$1] -> $p" ;;
+smb-share-del) # NAME
+    chk '^[A-Za-z0-9_.-]{1,32}$' "${1:-}"; C=/etc/samba/smb.conf
+    awk -v n="$1" 'BEGIN{skip=0} /^[[:space:]]*\[/ { s=$0; gsub(/^[[:space:]]*\[|\][[:space:]]*$/, "", s); skip=(tolower(s)==tolower(n)) } !skip { print }' "$C" > "$C.cc.$$" \
+        && cat "$C.cc.$$" > "$C"; rm -f "$C.cc.$$"
+    smbcontrol all reload-config >/dev/null 2>&1; echo "share [$1] removed" ;;
+smb-passwd) # USER (password: stdin) - Samba password of a system user
+    chk "$re_name" "${1:-}"; id "$1" >/dev/null 2>&1 || die "no user $1"
+    IFS= read -r pw || true; [ -n "$pw" ] || die "empty password"
+    printf '%s\n%s\n' "$pw" "$pw" | smbpasswd -s -a "$1" && smbpasswd -e "$1" >/dev/null && echo "Samba user $1 ready" ;;
+smb-user-del)
+    chk "$re_name" "${1:-}"; smbpasswd -x "$1" ;;
+smb-users)
+    pdbedit -L 2>/dev/null | cut -d: -f1 ;;
+# ------------------------------------------------------------------ snapshots (snapper), recovery, backups, ZFS
+snap-list)
+    snapper -c root list --columns number,type,date,description 2>/dev/null || snapper -c root list ;;
+snap-create) # DESCRIPTION
+    d=${1:-manual}; nonl "$d"; snapper -c root create -t single -c number -d "$d" && echo "snapshot created" ;;
+snap-delete) # NUMBER
+    chk '^[0-9]{1,6}$' "${1:-}"; [ "$1" -gt 0 ] || die "snapshot 0 is the running system"; snapper -c root delete "$1" && echo "snapshot $1 deleted" ;;
+snap-status) # NUMBER: what changed since then
+    chk '^[0-9]{1,6}$' "${1:-}"; snapper -c root status "$1..0" | head -n 5000 ;;
+snap-undo) # NUMBER: put the changed files back as they were in the snapshot (/home is a subvolume of its own)
+    chk '^[0-9]{1,6}$' "${1:-}"; [ "$1" -gt 0 ] || die "choose an older snapshot"
+    snapper -c root create -t single -c number -d "before restoring snapshot $1" >/dev/null 2>&1
+    snapper -c root undochange "$1..0" && echo "==> files restored to snapshot $1 - reboot now" ;;
+snap-config) # KEY VALUE (timeline settings)
+    case "${1:-}" in TIMELINE_CREATE|TIMELINE_CLEANUP|TIMELINE_LIMIT_HOURLY|TIMELINE_LIMIT_DAILY|TIMELINE_LIMIT_WEEKLY|TIMELINE_LIMIT_MONTHLY|TIMELINE_LIMIT_YEARLY|NUMBER_LIMIT|NUMBER_CLEANUP) ;; *) die "setting not allowed: ${1:-}" ;; esac
+    chk '^[A-Za-z0-9-]{1,10}$' "${2:-}"; snapper -c root set-config "$1=$2" && echo "$1=$2" ;;
+snap-setup) # snapper for / when it has no configuration yet (btrfs only)
+    [ "$(findmnt -n -o FSTYPE /)" = btrfs ] || die "snapshots need btrfs as the root file system"
+    command -v snapper >/dev/null 2>&1 || pac -Sy snapper || exit 1
+    if [ ! -f /etc/snapper/configs/root ]; then
+        if mountpoint -q /.snapshots; then umount /.snapshots; rmdir /.snapshots 2>/dev/null; m=1; else m=0; fi
+        snapper -c root create-config / || exit 1
+        if [ "$m" = 1 ]; then btrfs subvolume delete /.snapshots >/dev/null 2>&1; mkdir -p /.snapshots; mount -a; fi
+    fi
+    snapper -c root set-config TIMELINE_CREATE=yes TIMELINE_LIMIT_HOURLY=5 TIMELINE_LIMIT_DAILY=7 TIMELINE_LIMIT_WEEKLY=0 TIMELINE_LIMIT_MONTHLY=0 TIMELINE_LIMIT_YEARLY=0
+    systemctl enable --now snapper-timeline.timer snapper-cleanup.timer >/dev/null 2>&1
+    command -v grub-btrfsd >/dev/null 2>&1 && systemctl enable --now grub-btrfsd.service >/dev/null 2>&1
+    echo "snapper ready for / (hourly snapshots: snapper-timeline.timer)" ;;
+recovery-entries) # on|off: GRUB recovery entries + fallback initramfs images
+    case "${1:-}" in on) v=false; pre="'default' 'fallback'" ;; off) v=true; pre="'default'" ;; *) die "on or off" ;; esac
+    G=/etc/default/grub
+    if [ -f "$G" ]; then
+        if grep -Eq '^#?GRUB_DISABLE_RECOVERY=' "$G"; then sed -i -E "s|^#?GRUB_DISABLE_RECOVERY=.*|GRUB_DISABLE_RECOVERY=$v|" "$G"; else echo "GRUB_DISABLE_RECOVERY=$v" >> "$G"; fi
+    fi
+    for f in /etc/mkinitcpio.d/*.preset; do [ -f "$f" ] && sed -i -E "s/^PRESETS=.*/PRESETS=($pre)/" "$f"; done
+    [ "$1" = off ] && rm -f /boot/initramfs-*-fallback.img
+    echo "==> initramfs"; mkinitcpio -P; boot_refresh ;;
+backup-create) # DESTINATION FOLDER: rsync copy of the system (hard links to the previous backup)
+    dst=${1:-}; nonl "$dst"; [[ "$dst" =~ ^/[^\"\`\$]*$ ]] && [ -d "$dst" ] || die "no folder $dst"
+    command -v rsync >/dev/null 2>&1 || pac -Sy rsync || exit 1
+    b="$dst/@ID@-backup-$(date +%Y%m%d-%H%M%S)"; prev=$(ls -1d "$dst"/@ID@-backup-* 2>/dev/null | tail -n1)
+    ex=(--exclude=/dev/* --exclude=/proc/* --exclude=/sys/* --exclude=/tmp/* --exclude=/run/* --exclude=/mnt/* --exclude=/media/*
+        --exclude=/lost+found --exclude=/swapfile --exclude=/swap/* --exclude=/.snapshots/* --exclude=/var/cache/pacman/pkg/*
+        --exclude=/var/tmp/* --exclude="$dst/*" --exclude=/home/*/.cache/*)
+    echo "==> backup to $b ${prev:+(unchanged files linked to $prev)}"
+    rsync -aAXH --info=progress2 ${prev:+--link-dest="$prev"} "${ex[@]}" / "$b/" && echo "==> backup finished: $b" ;;
+backup-restore) # BACKUP FOLDER [dry]: copy a backup back over the system (dry: only list the changes)
+    src=${1:-}; nonl "$src"; [[ "$src" =~ ^/[^\"\`\$]*$ ]] && [ -d "$src/etc" ] && [ -d "$src/usr" ] || die "$src is not a system backup"
+    n=""; [ "${2:-}" = dry ] && n=--dry-run
+    rsync -aAXH --delete $n --itemize-changes --exclude=/dev/* --exclude=/proc/* --exclude=/sys/* --exclude=/tmp/* --exclude=/run/* \
+        --exclude=/mnt/* --exclude=/media/* --exclude=/swapfile --exclude=/swap/* --exclude=/.snapshots/* --exclude=/boot/efi/* \
+        "$src/" / | { [ -n "$n" ] && head -n 3000 || tail -n 50; }
+    [ -n "$n" ] && echo "==> (dry run: nothing was changed)" || echo "==> restored from $src - reboot now" ;;
+zfs-list)
+    zfs list -t snapshot -o name,used,creation -s creation 2>/dev/null; echo "---"; zfs list -o name,used,avail,mountpoint 2>/dev/null ;;
+zfs-snap) # DATASET NAME
+    chk '^[A-Za-z0-9_./:-]{1,200}$' "${1:-}"; chk '^[A-Za-z0-9_.:-]{1,64}$' "${2:-}"; zfs snapshot "$1@$2" && echo "snapshot $1@$2" ;;
+zfs-destroy|zfs-rollback) # DATASET@SNAPSHOT
+    chk '^[A-Za-z0-9_./:-]{1,200}@[A-Za-z0-9_.:-]{1,64}$' "${1:-}"
+    if [ "$cmd" = zfs-destroy ]; then zfs destroy "$1"; else zfs rollback -r "$1"; fi && echo "$cmd $1" ;;
+# ------------------------------------------------------------------ checks: boot, file systems
+boot-check)
+    echo "### failed"
+    systemctl --failed --no-legend --no-pager --plain 2>/dev/null || true
+    echo "### dmesg"
+    dmesg -T -l emerg,alert,crit,err,warn 2>/dev/null | tail -n 400
+    echo "### logs"
+    # UNIT <tab> MESSAGE
+    journalctl -b -p err --no-pager -o json 2>/dev/null | python3 -c '
+import json, sys
+for line in sys.stdin:
+    try:
+        o = json.loads(line)
+    except ValueError:
+        continue
+    msg = o.get("MESSAGE", "")
+    if isinstance(msg, list):
+        msg = bytes(msg).decode("utf-8", "replace")
+    msg = str(msg).replace("\n", " ").replace("\t", " ")
+    if msg:
+        print("%s\t%s" % (o.get("_SYSTEMD_UNIT") or o.get("SYSLOG_IDENTIFIER") or "kernel", msg))
+' | tail -n 200
+    echo "### end" ;;
+fs-list)
+    lsblk -J -o NAME,PATH,FSTYPE,SIZE,MOUNTPOINT,LABEL,TYPE 2>/dev/null ;;
+fs-check) # DEVICE
+    dev=${1:-}; [[ "$dev" =~ ^/dev/[A-Za-z0-9/_.-]+$ ]] && [ -b "$dev" ] || die "no block device $dev"
+    t=$(lsblk -no FSTYPE "$dev" | head -n1); mp=$(findmnt -n -o TARGET --source "$dev" | head -n1)
+    echo "==> $dev ($t)${mp:+, mounted on $mp}"
+    case "$t" in
+        btrfs) if [ -n "$mp" ]; then btrfs scrub start -B -d "$mp"; else btrfs check --readonly "$dev"; fi ;;
+        ext2|ext3|ext4) if [ -n "$mp" ]; then echo "(mounted: read-only check - a few 'errors' are normal while the system writes; for a full check use the live ISO)"; e2fsck -f -n "$dev"
+                        else e2fsck -f -y "$dev"; fi ;;
+        xfs) if [ -n "$mp" ]; then command -v xfs_scrub >/dev/null 2>&1 && xfs_scrub -n "$mp" || echo "xfs: mounted - use the live ISO (xfs_repair)"
+             else xfs_repair "$dev"; fi ;;
+        vfat) if [ -n "$mp" ]; then fsck.vfat -n "$dev"; else fsck.vfat -a "$dev"; fi ;;
+        exfat) if [ -n "$mp" ]; then echo "(mounted: read-only)"; fsck.exfat -n "$dev"; else fsck.exfat -y "$dev"; fi ;;
+        ntfs|ntfs3) command -v ntfsfix >/dev/null 2>&1 || pac -Sy ntfs-3g
+                    if [ -n "$mp" ]; then ntfsfix -n "$dev"; else ntfsfix "$dev"; fi ;;
+        f2fs) [ -n "$mp" ] && { echo "f2fs: mounted - use the live ISO"; exit 0; }; fsck.f2fs -f "$dev" ;;
+        *) die "no check for file system '$t'" ;;
+    esac ;;
+# ------------------------------------------------------------------ memory: swappiness, zram, swap file
+oomd) # on | off: systemd-oomd (CachyOS settings: swap-based, the user session is left alone)
+    case "${1:-}" in
+        on)  systemctl enable --now systemd-oomd.service && echo "systemd-oomd: on (starts at boot)" ;;
+        off) systemctl disable --now systemd-oomd.service && echo "systemd-oomd: off" ;;
+        *)   die "on or off" ;;
+    esac ;;
+swappiness) # 0-200
+    chk '^[0-9]{1,3}$' "${1:-}"; [ "$1" -le 200 ] || die "0-200"
+    echo "vm.swappiness = $1" > /etc/sysctl.d/99-$ID-swappiness.conf; sysctl -q -w vm.swappiness="$1" && echo "swappiness: $1" ;;
+zram) # on PERCENT ALGORITHM | off
+    case "${1:-}" in
+        on)  chk '^[0-9]{1,3}$' "${2:-}"; [ "$2" -ge 5 ] && [ "$2" -le 200 ] || die "size: 5-200 % of the RAM"
+             case "${3:-}" in zstd|lz4|lzo|lzo-rle) ;; *) die "algorithm: zstd, lz4, lzo or lzo-rle" ;; esac
+             command -v zram-generator >/dev/null 2>&1 || [ -x /usr/lib/systemd/system-generators/zram-generator ] || pac -Sy zram-generator || exit 1
+             printf '%s\n[zram0]\nzram-size = ram * %s / 100\ncompression-algorithm = %s\nswap-priority = 100\n' "$CC_MARK" "$2" "$3" > /etc/systemd/zram-generator.conf
+             systemctl daemon-reload; systemctl restart systemd-zram-setup@zram0.service; grep zram /proc/swaps ;;
+        off) printf '%s\n# no zram swap (an empty configuration overrides the defaults of cachyos-settings)\n' "$CC_MARK" > /etc/systemd/zram-generator.conf
+             systemctl stop systemd-zram-setup@zram0.service >/dev/null 2>&1; systemctl daemon-reload; echo "zram: off" ;;
+        *) die "on PERCENT ALGORITHM or off" ;;
+    esac ;;
+swapfile) # create SIZE_MB | remove
+    f=$(swap_path)
+    case "${1:-}" in
+        create) chk '^[0-9]{2,7}$' "${2:-}"; [ "$2" -ge 64 ] || die "at least 64 MiB"
+                if grep -q "^$f " /proc/swaps; then swapoff "$f" || exit 1; fi
+                rm -f "$f"
+                if [ "$f" = /swap/swapfile ]; then
+                    [ -d /swap ] || btrfs subvolume create /swap >/dev/null || exit 1
+                    btrfs filesystem mkswapfile --size "${2}m" "$f" || exit 1
+                else
+                    fallocate -l "${2}M" "$f" 2>/dev/null || dd if=/dev/zero of="$f" bs=1M count="$2" status=progress || exit 1
+                    chmod 600 "$f"; mkswap -q "$f" || exit 1
+                fi
+                swapon "$f" || exit 1
+                grep -q "^$f " /etc/fstab || printf '%s none swap defaults 0 0\n' "$f" >> /etc/fstab
+                echo "swap file $f: $2 MiB, on" ;;
+        remove) grep -q "^$f " /proc/swaps && swapoff "$f"
+                rm -f "$f"; awk -v f="$f" '$1 != f' /etc/fstab > /etc/fstab.cc.$$ && cat /etc/fstab.cc.$$ > /etc/fstab; rm -f /etc/fstab.cc.$$
+                [ "$f" = /swap/swapfile ] && btrfs subvolume delete /swap >/dev/null 2>&1
+                echo "swap file removed" ;;
+        *) die "create SIZE_MB or remove" ;;
+    esac ;;
+# ------------------------------------------------------------------ USB security
+usbguard-setup) # on|off
+    case "${1:-}" in
+        on)  command -v usbguard >/dev/null 2>&1 || pac -Sy usbguard || exit 1
+             R=/etc/usbguard/rules.conf
+             mkdir -p /etc/usbguard
+             if [ ! -s "$R" ]; then usbguard generate-policy > "$R.new" && mv "$R.new" "$R"; chmod 600 "$R"; echo "policy: the devices connected now are allowed"; fi
+             # keyboards and mice keep working on every port: devices whose interfaces are all HID (class 03)
+             if ! grep -q "^$CC_MARK - HID" "$R"; then
+                 { echo "$CC_MARK - HID: USB keyboards, mice and other pure input devices"
+                   echo "allow with-interface match-all { 03:*:* }"; cat "$R"; } > "$R.new" && mv "$R.new" "$R"
+                 chmod 600 "$R"; echo "keyboards and mice (HID-only devices) are always allowed"
+             fi
+             D=/etc/usbguard/usbguard-daemon.conf
+             if [ -f "$D" ]; then
+                 if grep -q '^InsertedDevicePolicy=' "$D"; then sed -i 's/^InsertedDevicePolicy=.*/InsertedDevicePolicy=apply-policy/' "$D"
+                 else echo "InsertedDevicePolicy=apply-policy" >> "$D"; fi
+             fi
+             svc_on usbguard; systemctl restart usbguard.service >/dev/null 2>&1 ;;
+        off) svc_off usbguard; usb_reauthorize_all ;;
+        *) die "on or off" ;;
+    esac ;;
+usbguard-reauthorize)
+    usb_reauthorize_all ;;
+usbguard-list)
+    usbguard list-devices 2>/dev/null ;;
+usbguard-allow|usbguard-block) # DEVICE-ID (permanent)
+    chk '^[0-9]{1,5}$' "${1:-}"
+    if [ "$cmd" = usbguard-allow ]; then usbguard allow-device -p "$1"; else usbguard block-device -p "$1"; fi && echo "$cmd $1" ;;
+usb-storage) # block|allow: USB sticks and disks
+    F=/etc/modprobe.d/50-$ID-usb-storage.conf
+    case "${1:-}" in
+        block) printf '%s\nblacklist usb_storage\nblacklist uas\ninstall usb_storage /bin/false\ninstall uas /bin/false\n' "$CC_MARK" > "$F"
+               modprobe -r uas usb_storage 2>/dev/null; echo "USB storage blocked" ;;
+        allow) rm -f "$F"; echo "USB storage allowed" ;;
+        *) die "block or allow" ;;
+    esac ;;
+# ------------------------------------------------------------------ system hardening (sysctl, modules, core dumps)
+harden-apply) # KEY=VALUE ... (only these keys) -> /etc/sysctl.d/90-<id>-hardening.conf
+    F=/etc/sysctl.d/90-$ID-hardening.conf; tmp=$F.cc.$$; echo "$CC_MARK" > "$tmp"
+    for kv in "$@"; do
+        k=${kv%%=*}; v=${kv#*=}; chk '^-?[0-9]{1,3}$' "$v"
+        case "$k" in
+            kernel.kptr_restrict|kernel.dmesg_restrict|kernel.unprivileged_bpf_disabled|net.core.bpf_jit_harden|kernel.yama.ptrace_scope|\
+            kernel.kexec_load_disabled|kernel.sysrq|kernel.perf_event_paranoid|fs.protected_symlinks|fs.protected_hardlinks|fs.protected_fifos|\
+            fs.protected_regular|fs.suid_dumpable|net.ipv4.tcp_syncookies|net.ipv4.conf.all.rp_filter|net.ipv4.conf.default.rp_filter|\
+            net.ipv4.conf.all.accept_redirects|net.ipv4.conf.default.accept_redirects|net.ipv6.conf.all.accept_redirects|\
+            net.ipv6.conf.default.accept_redirects|net.ipv4.conf.all.send_redirects|net.ipv4.conf.all.accept_source_route|\
+            net.ipv6.conf.all.accept_source_route|net.ipv4.icmp_echo_ignore_broadcasts|net.ipv4.conf.all.log_martians|dev.tty.ldisc_autoload) ;;
+            *) rm -f "$tmp"; die "setting not allowed: $k" ;;
+        esac
+        echo "$k = $v" >> "$tmp"
+    done
+    mv -f "$tmp" "$F"; sysctl -q -p "$F" 2>&1 | grep -v 'kexec_load_disabled' || true
+    echo "==> $(($(wc -l < "$F") - 1)) settings in $F" ;;
+harden-reset)
+    rm -f /etc/sysctl.d/90-$ID-hardening.conf; echo "hardening settings removed (defaults after a reboot)" ;;
+harden-modules) # on|off: rarely used network protocols and old file systems not loadable
+    F=/etc/modprobe.d/90-$ID-hardening.conf
+    case "${1:-}" in
+        on)  { echo "$CC_MARK"; for m in dccp sctp rds tipc n-hdlc ax25 netrom x25 rose decnet econet af_802154 ipx appletalk psnap p8023 p8022 can atm \
+                   cramfs freevxfs jffs2 hfs hfsplus udf; do echo "install $m /bin/false"; done; } > "$F"; echo "unused protocols / file systems blocked" ;;
+        off) rm -f "$F"; echo "unblocked" ;;
+        *) die "on or off" ;;
+    esac ;;
+coredumps) # on|off
+    F=/etc/security/limits.d/90-$ID-nocore.conf
+    case "${1:-}" in
+        off) mkdir -p /etc/security/limits.d /etc/systemd/coredump.conf.d; printf '%s\n* hard core 0\n' "$CC_MARK" > "$F"
+             printf '%s\n[Coredump]\nStorage=none\nProcessSizeMax=0\n' "$CC_MARK" > /etc/systemd/coredump.conf.d/90-$ID.conf
+             echo "core dumps off (new logins)" ;;
+        on)  rm -f "$F" /etc/systemd/coredump.conf.d/90-$ID.conf; echo "core dumps allowed" ;;
+        *) die "on or off" ;;
+    esac ;;
+# ------------------------------------------------------------------
+help|*)
+    sed -n '2,4p' "$0"
+    grep -oE '^[a-z0-9|-]+\)' "$0" | tr -d ')' | tr '|' '\n' | sort -u | paste -sd' ' -
+    [ "$cmd" = help ] || exit 2 ;;
+esac

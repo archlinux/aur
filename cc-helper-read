@@ -1,0 +1,6 @@
+#!/bin/sh
+# @NAME@ Control Center - read-only queries that need root (no password asked)
+case "${1:-}" in
+    svc-list|aa-status|grub-entries|users-status|fw-info|pacman-info|smb-users|snap-list|zfs-list|boot-check|fs-list|usbguard-list|nvidia-status) exec /usr/lib/@ID@/cc-helper "$1" ;;
+    *) echo "error: only read-only queries (state of services, users, firewall, AppArmor, pacman, Samba, snapshots, USB, boot)" >&2; exit 2 ;;
+esac

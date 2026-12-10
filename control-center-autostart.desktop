@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=@NAME@ Control Center
+Comment=Welcome page and system settings of @NAME@
+Exec=/usr/bin/@ID@-control-center --autostart
+Icon=@ID@-control-center
+Terminal=false
+NoDisplay=true
+X-KDE-autostart-phase=2
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Phase=Applications

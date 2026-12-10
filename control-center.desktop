@@ -1,0 +1,36 @@
+[Desktop Entry]
+Type=Application
+Name=@NAME@ Control Center
+GenericName=System Settings (administrator)
+Comment=Services, firewall, AppArmor, remote access, Samba, DNS, users, drivers, kernels, boot menu, snapshots, backup, swap, USB security, hardening, updates, software
+Exec=/usr/bin/@ID@-control-center %U
+Icon=@ID@-control-center
+Terminal=false
+Categories=Qt;KDE;Settings;System;
+Keywords=control;center;settings;yast;admin;services;systemd;firewall;apparmor;ssh;rdp;vnc;samba;dns;ptr;users;groups;drivers;nvidia;kernel;grub;boot;shell;snapper;snapshot;backup;swap;zram;usb;usbguard;hardening;fsck;printer;hardware;update;packageinstaller;mirrors;keyring;pacman;flatpak;flatseal;
+StartupWMClass=@ID@-control-center
+Actions=all;services;users;system;install;info;
+
+[Desktop Action all]
+Name=All modules
+Exec=/usr/bin/@ID@-control-center all
+
+[Desktop Action services]
+Name=Services
+Exec=/usr/bin/@ID@-control-center services
+
+[Desktop Action users]
+Name=Users & groups
+Exec=/usr/bin/@ID@-control-center users
+
+[Desktop Action system]
+Name=System (drivers, kernels, boot, shell)
+Exec=/usr/bin/@ID@-control-center system
+
+[Desktop Action install]
+Name=Install & update
+Exec=/usr/bin/@ID@-control-center install
+
+[Desktop Action info]
+Name=Info (about this OS)
+Exec=/usr/bin/@ID@-control-center info

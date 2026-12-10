@@ -1,0 +1,8 @@
+post_install() {
+    cat <<'MSG'
+:: KhellyOS Control Center: start it from the menu (KhellyOS Control Center) or with
+     khellyos-control-center
+   It asks for the administrator password once (polkit). Its welcome page opens at
+   every login; untick "Show when I log in" there to turn that off.
+MSG
+}

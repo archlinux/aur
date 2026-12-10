@@ -1,0 +1,51 @@
+#!/bin/bash
+# @NAME@ Control Center as root in the user's desktop session (started by pkexec):
+#   cc-root USER [VAR=value ...] -- [app arguments]
+# Only display, theme and language variables are taken over; the user's look (KDE
+# colours, fonts, icons, Kvantum, qt6ct) is copied into a private root-only folder.
+set -u
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+u=${1:-}; shift || true
+[[ "$u" =~ ^[a-z_][a-z0-9_-]{0,31}$ ]] || { echo "cc-root: invalid user" >&2; exit 2; }
+uid=$(id -u "$u" 2>/dev/null) || exit 2
+if [ -n "${PKEXEC_UID:-}" ] && [ "$PKEXEC_UID" != "$uid" ]; then echo "cc-root: user mismatch" >&2; exit 2; fi
+home=$(getent passwd "$u" | cut -d: -f6)
+keep=" DISPLAY XAUTHORITY WAYLAND_DISPLAY XDG_RUNTIME_DIR XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP
+ DESKTOP_SESSION KDE_FULL_SESSION KDE_SESSION_VERSION QT_QPA_PLATFORM QT_QPA_PLATFORMTHEME QT_STYLE_OVERRIDE
+ QT_SCALE_FACTOR QT_SCREEN_SCALE_FACTORS QT_AUTO_SCREEN_SCALE_FACTOR QT_ENABLE_HIGHDPI_SCALING QT_FONT_DPI
+ GDK_SCALE LANG LANGUAGE LC_ALL LC_MESSAGES DBUS_SESSION_BUS_ADDRESS XCURSOR_THEME XCURSOR_SIZE GTK_THEME "
+declare -A E=()
+while [ $# -gt 0 ] && [ "$1" != -- ]; do
+    k=${1%%=*} v=${1#*=}; shift
+    case "$v" in *$'\n'*) continue ;; esac
+    case "$keep" in *[[:space:]]"$k"[[:space:]]*) E[$k]=$v ;; esac
+done
+[ "${1:-}" = -- ] && shift
+base=/run/@ID@-control-center
+mkdir -p "$base"; chmod 700 "$base"
+run=$(mktemp -d "$base/$uid.XXXXXX") || exit 1
+mkdir "$run/config" "$run/runtime" "$run/cache"; chmod 700 "$run/runtime"
+for f in kdeglobals kcminputrc Kvantum qt6ct qt5ct fontconfig breezerc; do
+    [ -e "$home/.config/$f" ] && cp -r --no-preserve=ownership "$home/.config/$f" "$run/config/" 2>/dev/null
+done
+env_args=(HOME=/root USER=root LOGNAME=root SHELL=/bin/bash "PATH=$PATH" TERM=xterm-256color
+          "XDG_CONFIG_HOME=$run/config" "XDG_RUNTIME_DIR=$run/runtime" "XDG_CACHE_HOME=$run/cache"
+          "CC_USER=$u" "PKEXEC_UID=$uid")
+for k in "${!E[@]}"; do
+    env_args+=("CC_UENV_$k=${E[$k]}")            # for programs the app starts as the user
+    case "$k" in
+        XDG_RUNTIME_DIR|DBUS_SESSION_BUS_ADDRESS) ;; # root gets its own (the user's bus refuses root)
+        WAYLAND_DISPLAY)
+            w=${E[$k]}; [ "${w#/}" = "$w" ] && w="${E[XDG_RUNTIME_DIR]:-/run/user/$uid}/$w"
+            env_args+=("WAYLAND_DISPLAY=$w") ;;
+        *) env_args+=("$k=${E[$k]}") ;;
+    esac
+done
+if [ -n "${E[DISPLAY]:-}" ] && [ -z "${E[XAUTHORITY]:-}" ] && [ -f "$home/.Xauthority" ]; then
+    env_args+=("XAUTHORITY=$home/.Xauthority")
+fi
+dbus=(); command -v dbus-run-session >/dev/null 2>&1 && dbus=(dbus-run-session --)
+env -i "${env_args[@]}" "${dbus[@]}" /usr/bin/python3 /usr/lib/@ID@/control-center.py "$@"
+rc=$?
+rm -rf "$run"
+exit $rc

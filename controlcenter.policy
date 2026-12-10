@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>@NAME@</vendor>
+  <vendor_url>@URL@</vendor_url>
+  <action id="org.@ID@.controlcenter.app">
+    <description>Open the @NAME@ Control Center with administrator rights</description>
+    <message>The @NAME@ Control Center changes system settings and needs administrator rights</message>
+    <icon_name>@ID@-control-center</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/@ID@/cc-root</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+  </action>
+  <action id="org.@ID@.controlcenter">
+    <description>Change system settings with the @NAME@ Control Center</description>
+    <message>The @NAME@ Control Center needs administrator rights to change this setting</message>
+    <icon_name>@ID@-control-center</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/@ID@/cc-helper</annotate>
+  </action>
+  <action id="org.@ID@.controlcenter.read">
+    <description>Read the state of services, users, AppArmor, the firewall and pacman</description>
+    <message>The @NAME@ Control Center wants to read the system state</message>
+    <icon_name>@ID@-control-center</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/@ID@/cc-helper-read</annotate>
+  </action>
+</policyconfig>
