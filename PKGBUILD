@@ -1,9 +1,9 @@
 # Maintainer: Blair Bonnett <blair.bonnett@gmail.com>
 
 pkgname=python315
-pkgver=3.15.2
+pkgver=3.15.3
 pkgrel=1
-_pyver=3.15.2
+_pyver=3.15.3
 _pybasever=3.15
 _pymajver=3
 pkgdesc="Major release 3.15 of the Python high-level programming language"
@@ -42,17 +42,16 @@ source=(
   "https://www.python.org/ftp/python/${_pyver}/Python-${pkgver}.tar.xz"{,.sigstore}
 )
 sha256sums=(
-  '8b5536d280142ecf6cdfe15d12a21ba1c65e300bbf7b28a8d0cdb849575797de'
+  '56662f9aa410e0477977b21dcda5f81884e5e0083c915e7259d2f4ccde4fb1a8'
   'SKIP'
 )
 
 verify() {
   cosign verify-blob \
-    --new-bundle-format \
     --certificate-oidc-issuer 'https://github.com/login/oauth' \
     --certificate-identity 'hugo@python.org' \
-    --bundle ./Python-${pkgver}.tar.xz.sigstore \
-    ./Python-${pkgver}.tar.xz
+    --bundle "${SRCDEST}/Python-${pkgver}.tar.xz.sigstore" \
+    "${SRCDEST}/Python-${pkgver}.tar.xz"
 }
 
 prepare() {

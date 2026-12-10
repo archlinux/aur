@@ -1,6 +1,6 @@
 pkgbase = python315
 	pkgdesc = Major release 3.15 of the Python high-level programming language
-	pkgver = 3.15.2
+	pkgver = 3.15.3
 	pkgrel = 1
 	url = https://www.python.org/
 	arch = x86_64
@@ -25,9 +25,9 @@ pkgbase = python315
 	optdepends = tk: for tkinter
 	optdepends = xz: for lzma
 	options = !emptydirs
-	source = https://www.python.org/ftp/python/3.15.2/Python-3.15.2.tar.xz
-	source = https://www.python.org/ftp/python/3.15.2/Python-3.15.2.tar.xz.sigstore
-	sha256sums = 8b5536d280142ecf6cdfe15d12a21ba1c65e300bbf7b28a8d0cdb849575797de
+	source = https://www.python.org/ftp/python/3.15.3/Python-3.15.3.tar.xz
+	source = https://www.python.org/ftp/python/3.15.3/Python-3.15.3.tar.xz.sigstore
+	sha256sums = 56662f9aa410e0477977b21dcda5f81884e5e0083c915e7259d2f4ccde4fb1a8
 	sha256sums = SKIP
 
 pkgname = python315
