@@ -52,15 +52,15 @@ optdepends=(
   'python-psutil: triton testing utilities / torch test internals'
 )
 provides=(
-  'python-pytorch'
-  'python-torchvision'
-  'python-torchaudio'
-  'python-triton'
+  "python-pytorch=$_torchver"
+  "python-torchvision=$_tvver"
+  "python-torchaudio=$_taver"
+  "python-triton=$_tritonver"
   # Virtual meta package: this package is the gfx1250 implementation
   # of the torch-on-ROCm stack. Arch-neutral consumers (funasr-rocm-git,
   # mineru-rocm, ...) depend on the virtual name and let the user
   # pick an implementation at install time.
-  'python-pytorch-rocm-arch-bundle'
+  "python-pytorch-rocm-arch-bundle=$pkgver"
 )
 conflicts=('python-pytorch-rocm-arch-bundle' 'python-pytorch' 'python-torchvision' 'python-torchaudio' 'python-triton'
            'python-pytorch-rocm' 'python-pytorch-opt-rocm' 'python-pytorch-rocm-gfx1250-bin'
