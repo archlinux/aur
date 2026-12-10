@@ -1,6 +1,6 @@
 pkgbase = aquilum-bin
 	pkgdesc = Fast local-first Markdown knowledge base with live preview, search, graph, Dataview, book reader, and MCP
-	pkgver = 0.3.42
+	pkgver = 0.3.44
 	pkgrel = 1
 	url = https://github.com/Freaction/Aquilum
 	arch = x86_64
@@ -40,7 +40,7 @@ pkgbase = aquilum-bin
 	depends = wayland
 	provides = aquilum
 	conflicts = aquilum
-	source_x86_64 = https://github.com/Freaction/Aquilum/releases/download/v0.3.42/Aquilum_0.3.42_amd64.deb
-	sha256sums_x86_64 = 4137e2e1b935428fef1f419fb9767b9b3cea62e5779ac3150fdf94e82310944e
+	source_x86_64 = https://github.com/Freaction/Aquilum/releases/download/v0.3.44/Aquilum_0.3.44_amd64.deb
+	sha256sums_x86_64 = 1cd367100c34dfbce92ddc9ae4357cb6bd061eab1a762fbf4504ec537403c845
 
 pkgname = aquilum-bin
