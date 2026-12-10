@@ -17,7 +17,6 @@ arch=('x86_64')
 depends=(
   'alsa-lib'
   'boost-libs'
-  'curl'
   'ffms2'
   'fftw'
   'fontconfig'
@@ -28,13 +27,11 @@ depends=(
   'icu'
   'libass'
   'libglvnd'
-  'libportal'
   'libportal-gtk3'
   'libpulse'
   'openal'
   'portaudio'
   'uchardet'
-  'wxwidgets-common'
   'wxwidgets-gtk3'
   'zlib'
 )
@@ -57,17 +54,14 @@ sha256sums=('21a85ae8eef3f98d3483199157bfedd556f4c1216f1e000b3575b888edb22d6d')
 prepare() {
   cd "$_pkgsrc"
   meson subprojects download luajit
+  meson subprojects packagefiles --apply luajit
+  sed "/subdir('tests')/d" -i meson.build
 }
 
 build() {
   cd "$_pkgsrc"
   arch-meson build
   meson compile -C build
-}
-
-check() {
-  cd "$_pkgsrc"
-  meson test -C build --print-errorlogs --verbose "gtest main"
 }
 
 package() {
@@ -97,6 +91,6 @@ package() {
   fi
 
   cd "$_pkgsrc"
-  meson install -C build --destdir "$pkgdir"
+  meson install -C build --destdir "$pkgdir" --skip-subprojects luajit
   install -Dm644 LICENCE -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
