@@ -1,16 +1,17 @@
 # Maintainer: LIghtJUNction <https://github.com/LIghtJUNction>
 pkgname=zcall-omarchy
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc='Native Omarchy panel and controls for the zcalld AI gateway'
 arch=('any')
 url='https://github.com/LIghtJUNction/zcall-omarchy'
 license=('MIT')
-depends=('python>=3.11' 'gum' 'omarchy>=4.5.0' 'zcalld>=0.2.0')
+# Omarchy is an optional desktop integration, not an Arch package dependency.
+depends=('python>=3.11' 'gum' 'zcalld>=0.2.0')
 checkdepends=('git')
 optdepends=('zcalld-compat: community providers, OAuth, privacy and advanced routing')
 source=("$pkgname-$pkgver.tar::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar")
-sha256sums=('88858102e2f4986e1ee98038f2043871a5e5ff9c95a3346f12fed77922c348ca')
+sha256sums=('62aff1c1bb18605e4a7a29e537090ecc4d52b46089ab04cfd36c378367142a9e')
 
 check() {
   cd "$pkgname-$pkgver"

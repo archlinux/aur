@@ -1,6 +1,6 @@
 pkgbase = zcall-omarchy
 	pkgdesc = Native Omarchy panel and controls for the zcalld AI gateway
-	pkgver = 0.2.2
+	pkgver = 0.2.3
 	pkgrel = 1
 	url = https://github.com/LIghtJUNction/zcall-omarchy
 	arch = any
@@ -8,10 +8,9 @@ pkgbase = zcall-omarchy
 	checkdepends = git
 	depends = python>=3.11
 	depends = gum
-	depends = omarchy>=4.5.0
 	depends = zcalld>=0.2.0
 	optdepends = zcalld-compat: community providers, OAuth, privacy and advanced routing
-	source = zcall-omarchy-0.2.2.tar::https://github.com/LIghtJUNction/zcall-omarchy/releases/download/v0.2.2/zcall-omarchy-0.2.2.tar
-	sha256sums = 88858102e2f4986e1ee98038f2043871a5e5ff9c95a3346f12fed77922c348ca
+	source = zcall-omarchy-0.2.3.tar::https://github.com/LIghtJUNction/zcall-omarchy/releases/download/v0.2.3/zcall-omarchy-0.2.3.tar
+	sha256sums = 62aff1c1bb18605e4a7a29e537090ecc4d52b46089ab04cfd36c378367142a9e
 
 pkgname = zcall-omarchy
