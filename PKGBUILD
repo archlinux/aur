@@ -30,13 +30,12 @@ makedepends=(
     'ninja'
     'vulkan-headers'
     'pkg-config'
-    'rsync'
 )
 options=('!lto' '!debug' '!strip')
 install="${pkgname}.install"
 
 pkgver=0.6.1641
-pkgrel=2
+pkgrel=3
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/pnn64/deadsync/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('17a7b5511f462931e42e1937f091a5de6d8d39bf0f912883b466d72d8f1d10a9')
@@ -73,24 +72,9 @@ package() {
     install -Dm755 "target/release/deadsync" \
         "${pkgdir}/opt/deadsync/deadsync"
 
-    rsync -a --no-links \
-        --exclude=src \
-        --exclude=target \
-        --exclude=.git \
-        --exclude=.github \
-        --exclude=tests \
-        --exclude=docs \
-        --exclude=scripts \
-        --exclude=portable.txt \
-        --exclude=Cargo.toml \
-        --exclude=Cargo.lock \
-        --exclude=build.rs \
-        --exclude=flake.nix \
-        --exclude=flake.lock \
-        --exclude=.editorconfig \
-        --exclude=.gitignore \
-        --exclude=TRANSLATION_STATUS.md \
-        . "${pkgdir}/opt/deadsync/"
+    # Same file set as upstream's scripts/package-linux-release.sh, minus
+    # portable.txt, so source and -bin installs are interchangeable.
+    cp -r assets songs courses README.md LICENSE "${pkgdir}/opt/deadsync/"
 
     install -Dm755 /dev/stdin "${pkgdir}/usr/bin/deadsync" <<'EOF'
 #!/bin/sh
