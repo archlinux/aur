@@ -3,7 +3,7 @@
 
 _name=pyOCD
 pkgname=python-pyocd
-pkgver=0.46.1
+pkgver=0.47.0
 pkgrel=1
 pkgdesc="Programming and debugging Arm Cortex-M microcontrollers"
 arch=(any)
@@ -51,7 +51,7 @@ replaces=(pyocd)
 source=(
   $pkgname::git+$url.git#tag=v$pkgver
 )
-sha512sums=('046eb500a08f87925c8a1ffd3721340a9da5a8dc545612b81a997361ab4797c6745ceb2c7da3b7024698ee828a0bd8d270597ab40d4969a38e30dd32cbcb42ba')
+sha512sums=('1dff39fbf40792d8342dd2eb4d6fa08d97918fde6d6782a424c76b8548c88a02438ea9fd31fa7c882a2bad6872a9393ac5ae1028e99a6c8f6b4d911ac53a54f1')
 
 prepare() {
   git -C "${srcdir}/${pkgname}" clean -dfx
