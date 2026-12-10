@@ -5,7 +5,7 @@ _pkgname=gohan
 pkgname=${_pkgname}-bin
 pkgdesc="A simple, fast static site generator written in Go with differential builds"
 
-pkgver=1.10.0
+pkgver=1.10.1
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -22,8 +22,8 @@ conflicts=("${_pkgname}"{,-git})
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_linux_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_linux_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('ebb1fcfc3ec12c7fc1050d499a62447e81af539c0aff4cd7924c4abc9b101aee')
-sha256sums_aarch64=('6f9fea02b7b7367623caf4912c0fa965aa87a53b6bf107b5cb8c939017da1a76')
+sha256sums_x86_64=('5eafc9a28326cd360c114bb86b5be2e6c8e9cf94a09159ae789a91bf2e4c3f7a')
+sha256sums_aarch64=('a65ac0e31c552c4497153101d35004e100482cf78ce32314b5c13d373bae3895')
 
 
 package() {
