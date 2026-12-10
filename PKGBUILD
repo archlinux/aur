@@ -30,7 +30,7 @@ makedepends=(
 )
 _pkgsrc="${pkgname}-${pkgver}"
 source=(
-  "https://download-center.epson.com/f/module/f2ed983a-ee7c-416a-a92b-b33019a993c3/${pkgname}-${pkgver}-1.src.rpm"
+  "https://download-center.epson.com/f/module/f2ed983a-ee7c-416a-a92b-b33019a993c3/${_pkgsrc}-1.src.rpm"
   "${pkgname}_system_shared_libraries.patch"
 )
 sha256sums=('4e6da07ef9f247220c72e9adbb6f19c0bd4a7277759e5e016225b744aaeb4ad7'
