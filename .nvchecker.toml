@@ -1,7 +1,4 @@
 [epson-pc-fax]
-source = "regex"
-url = 'https://download.ebz.epson.net/dsc/du/02/DriverDownloadInfo.do?LG2=JA&CN2=US&CTI=411&PRN=Linux%20src.rpm%20package&OSC=LX'
-regex = 'epson-pc-fax-(.*).src.rpm'
-from_pattern = '-'
-to_pattern = '_'
-# user_agent = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36'
+source = "jq"
+url = "https://download-center.epson.com/api/v1/modules/?device_id=Artisan+810&os=DEBX64&region=US&language=en"
+filter = '.items[] | select(.module_name == "Epson PC-Fax Driver") | .version'
