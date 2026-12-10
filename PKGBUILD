@@ -1,9 +1,9 @@
-# Maintainer: Blaadick <null>
+# Maintainer: Blaadick <https://blaadick.blaadworks.org/>
 
 _architectures="${MINGW_W64_ARCHS:-x86_64-w64-mingw32}"
 
 pkgname="mingw-w64-libvips"
-pkgver="8.18.7"
+pkgver="8.19.0"
 pkgrel=1
 pkgdesc="A fast image processing library with low memory needs (mingw-w64)"
 arch=("any")
@@ -35,7 +35,7 @@ depends=(
 makedepends=("mingw-w64-meson")
 options=("!strip" "!buildflags" "staticlibs")
 source=("https://github.com/libvips/libvips/archive/refs/tags/v$pkgver.tar.gz")
-sha512sums=("4b8684a199b08118bf68c6286bca8390ea6d618c4f2373816beb420d16a954b4f51bd90d86143dc59ac5cb302bf41f92c1afc7d8fc20d4a9c951642703b5dcb3")
+sha512sums=("ac61a848a67c2c77bbc97c4d460441500cc3d8970a2e97cadc8881393a1db6a0567dd4e285fdecdeabb46ea0fcf3556f0a653aba8f296e12b549b95a0ef12600")
 
 build() {
     cd "libvips-$pkgver"
