@@ -1,8 +1,8 @@
 # Maintainer: panxuc <https://github.com/panxuc>
 
 pkgname=fcitx5-wetypex
-pkgver=3.0.2.689
-pkgrel=1
+pkgver=3.0.3.697
+pkgrel=2
 _source_revision=${pkgrel%%.*}
 pkgdesc="Native Linux compatibility layer for WeType on Fcitx5"
 arch=('x86_64' 'aarch64')
@@ -42,7 +42,7 @@ source=(
     "${pkgname}-${pkgver}-${_source_revision}.tar.gz::${url}/releases/download/v${pkgver}-${_source_revision}/${pkgname}-${pkgver}.tar.gz"
     'libkqueue::git+https://github.com/mheily/libkqueue.git#commit=46a3e130f88b0b0742575dcb01d77e336538024b'
 )
-sha256sums=("28da6ac99b9dfc0a9793e3b8537691672d956d8b08c53d97ec29b0bd33e54433" "SKIP") # first checksum is filled by the release workflow
+sha256sums=("095d825b161b754b596e0787faa924083bc9fb3a64ecb43763cb217c3c453c5f" "SKIP") # first checksum is filled by the release workflow
 install=fcitx5-wetypex.install
 
 

@@ -1,7 +1,7 @@
 pkgbase = fcitx5-wetypex
 	pkgdesc = Native Linux compatibility layer for WeType on Fcitx5
-	pkgver = 3.0.2.689
-	pkgrel = 1
+	pkgver = 3.0.3.697
+	pkgrel = 2
 	url = https://github.com/panxuc/fcitx5-wetypex
 	install = fcitx5-wetypex.install
 	arch = x86_64
@@ -43,9 +43,9 @@ pkgbase = fcitx5-wetypex
 	optdepends = kdialog: KDE update installation dialog when notification actions are unavailable
 	optdepends = qemu-user: original-engine compatibility for CPUs missing required instructions
 	options = !debug
-	source = fcitx5-wetypex-3.0.2.689-1.tar.gz::https://github.com/panxuc/fcitx5-wetypex/releases/download/v3.0.2.689-1/fcitx5-wetypex-3.0.2.689.tar.gz
+	source = fcitx5-wetypex-3.0.3.697-2.tar.gz::https://github.com/panxuc/fcitx5-wetypex/releases/download/v3.0.3.697-2/fcitx5-wetypex-3.0.3.697.tar.gz
 	source = libkqueue::git+https://github.com/mheily/libkqueue.git#commit=46a3e130f88b0b0742575dcb01d77e336538024b
-	sha256sums = 28da6ac99b9dfc0a9793e3b8537691672d956d8b08c53d97ec29b0bd33e54433
+	sha256sums = 095d825b161b754b596e0787faa924083bc9fb3a64ecb43763cb217c3c453c5f
 	sha256sums = SKIP
 	depends_x86_64 = curl>=8.9
 	depends_x86_64 = libcurl.so
