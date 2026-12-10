@@ -5,10 +5,10 @@
 # 别手改填出来的那份。
 
 pkgname=miyu-agent
-pkgver=2026.12.0rc12
+pkgver=2026.12.0
 pkgrel=1
 pkgdesc="A TUI agent harness that's user-friendly, RAM-efficient, good-looking and extensible."
 arch=('any')
 url='https://github.com/miyu-agent/miyu'
 license=('AGPL-3.0-or-later')
-depends=('miyu-core>=2026.12.0rc12' 'miyu-tui>=2026.12.0rc12')
+depends=('miyu-core>=2026.12.0' 'miyu-tui>=2026.12.0')
