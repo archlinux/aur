@@ -1,6 +1,6 @@
 pkgbase = openvector
 	pkgdesc = Raster-to-vector converter CLI: traces PNG, JPEG, GIF, BMP and TIFF into SVG, PDF, EPS, AI, DXF and EMF
-	pkgver = 0.1.8
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/Microck/openvector
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = openvector
 	provides = openvector
 	options = !lto
 	options = !debug
-	source = openvector::git+https://github.com/Microck/openvector.git#tag=v0.1.8
-	sha256sums = SKIP
+	source = openvector::git+https://github.com/Microck/openvector.git#tag=v0.2.0
+	sha256sums = 928441dc3cc7e31b0a658c46984e3c928d862214aa4e05b24425aee8124b4d1d
 
 pkgname = openvector
