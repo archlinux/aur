@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=SparseArray
-_pkgver=1.13.5
+_pkgver=1.14.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -30,8 +30,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('e8a059714ca678c203e4418424b563e7')
-b2sums=('28fbd6865dbf07f288c69c938acff2115806a57529de6e6bf177a3b7777d7933257fc9e9e77a64e9ef8c5ea88f9b917dd0f2eb906443ed4d3c6cae51ea1f9f0d')
+md5sums=('6a0a300eb5d4687fc18d72b25e6ec7d7')
+b2sums=('195ec96978af0ccf1cdb7b74cfef8c86586525c7b75f73ef1fbbfab6f72930d0fae6f856b381ae7e891b2cfc6886241e3b0d6a396102b96e84bd6982b378eeae')
 
 build() {
   mkdir build
