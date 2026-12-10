@@ -3,7 +3,7 @@
 pkgbase=openixsuit-bin
 pkgname=openixsuit-bin
 _pkgname=OpenixSuit
-pkgver=0.5.3
+pkgver=0.6.0
 pkgrel=1
 arch=('x86_64')
 _name=${_pkgname}_${pkgver}_amd64
@@ -33,7 +33,7 @@ url="https://github.com/YuzukiTsuru/OpenixSuit"
 install=${pkgname}.install
 source=("${url}/releases/download/v${pkgver}/${_name}.deb"
     ${pkgname}.install)
-sha256sums=('cab78a34e4a73e99aa2d773a56246f5f8087e10d768972871ef262b936c487c8'
+sha256sums=('3c4583aa7448e841393676ba495c7189a46d84da282b25447fbea02fb7a36fe2'
             '763f59e338643858260b27c93c510541616de1f81f4b7946c9dc81116bbba33f')
 # noextract=()
 
@@ -47,6 +47,6 @@ package() {
     bsdtar -xf "${srcdir}/data.tar.gz" --numeric-owner -C "${pkgdir}/"
     # install -Dm644 license -t ${pkgdir}/usr/share/licenses/${pkgname}/
     install -vDm0644 /dev/stdin "${pkgdir}/usr/lib/udev/rules.d/99-openixsuit.rules" << EOF
-ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="1f3a", ATTRS{idProduct}=="efe8", MODE="666", GROUP="uucp", TAG+="uaccess", ATTR{power/autosuspend}="-1"
+ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="1f3a", ATTRS{idProduct}=="efe8", MODE="666", TAG+="uaccess", TEST=="power/autosuspend", ATTR{power/autosuspend}="-1"
 EOF
 }
