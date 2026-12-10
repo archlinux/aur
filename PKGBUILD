@@ -1,6 +1,6 @@
 # Maintainer: Mark Collins <tera_1225 [aaht] hotmail ðot com>
 pkgname=minuimus
-pkgver="4.2"
+pkgver=4.2
 pkgrel=2
 pkgdesc="file optimiser: makes files smaller without compromising content"
 arch=(x86_64)
