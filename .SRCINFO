@@ -1,0 +1,25 @@
+pkgbase = ncrust-bin
+	pkgdesc = Third-party NetEase Cloud Music client built with Kanesumi TreeApp
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/GuitaristRin/Ncrust
+	arch = x86_64
+	license = MIT
+	depends = alsa-lib
+	depends = gtk3
+	depends = libsoup3
+	depends = libxkbcommon
+	depends = mesa
+	depends = wayland
+	depends = webkit2gtk-4.1
+	provides = ncrust
+	conflicts = ncrust
+	options = !debug
+	source = ncrust-bin-0.1.0.tar.gz::https://github.com/GuitaristRin/Ncrust/releases/download/CrateStack-20261210A/ncrust-linux-x86_64-0.1.0.tar.gz
+	source = LICENSE::https://github.com/GuitaristRin/Ncrust/raw/CrateStack-20261210A/LICENSE
+	source = ncrust.desktop
+	sha256sums = 8933b456ad9294f643fcd28e3f4bcae290577ac37961f0d8ad39c802ed3084e6
+	sha256sums = 1a2f5904fa2758bccc54dd2fb78009bb9a72b47a1720433ffc115eeb866ce64f
+	sha256sums = 2bb2df98900c0a6c0bfbc2dda4431daae812802c82e8d3705ee75803ab22fd57
+
+pkgname = ncrust-bin

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Ncrust
+GenericName=Music Player
+Comment=Third-party NetEase Cloud Music client
+Exec=ncrust
+Icon=multimedia-audio-player
+Terminal=false
+Categories=AudioVideo;Audio;Player;Network;
+StartupWMClass=ncrust
