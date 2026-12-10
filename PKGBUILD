@@ -8,7 +8,7 @@
 #      copies, which core/CMakeLists.txt's CONFIGURE_DEPENDS globs then archive twice.
 # (credit to aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=open-webui-desktop-bin for the directions):
 pkgname=radiance-inference
-pkgver=2.8.0
+pkgver=2.9.0
 pkgrel=1
 pkgdesc="C++20 LLM inference server for AMD GPUs (built for the newest detected GPU) with OpenAI-compatible HTTP API (release)"
 arch=('x86_64')
@@ -34,7 +34,7 @@ source=("https://codeberg.org/StillDeadcode/radiance/archive/v${pkgver}.tar.gz"
         inkling2-format-security.patch
         r4d-selftest-chrono-order.patch
         qwenimageeditplus-format-security.patch)
-sha256sums=('376ab5dd4ab48b24badc8ca3142daeb174a3bee7001a71cb8224666c28689d55'
+sha256sums=('9eb98e4f83704a68e352a77e8b73b5355b9595ffcc446882071c4e33f76f1243'
             'c903669f221faea09545b70525f780001d73648c66cfc472ac9b23df23956400'
             'f03e9c85f9540527b2d1a756238fb3dd25c1e4718c78b48eb0e0ef8b3313c9e5'
             'b688df0cef638cb046daa901c0d1861441fa9f23a0932a51a816977c0d5e5fd5'
