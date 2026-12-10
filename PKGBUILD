@@ -1,6 +1,6 @@
 # Maintainer: L.G. Sarmiento (Pico) <Luis.Sarmientop-ala-nuclear.lu.se>
 pkgname=geant4-radioactivedata
-pkgver=6.1.2
+pkgver=6.1.4
 pkgrel=1
 _varname='G4RADIOACTIVEDATA'
 _dataname="G4RadioactiveDecay"
@@ -9,7 +9,7 @@ pkgdesc="Data files for radioactive decay hadronic processes"
 url="http://geant4.cern.ch/"
 arch=('any')
 license=('GPL')
-optdepends=('geant4>=11.3')
+optdepends=('geant4>=11.5')
 install="${pkgname}.install"
 source=("https://cern.ch/geant4-data/datasets/${_dataname}.${pkgver}.tar.gz"
         "${pkgname}.install")
