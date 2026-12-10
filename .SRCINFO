@@ -1,6 +1,6 @@
 pkgbase = deadsync-git
 	pkgdesc = ITG/StepMania engine with Vulkan/OpenGL backends, focused on perfect sync (git)
-	pkgver = 0.6.0.r2.g85a4b85
+	pkgver = 0.6.1641.r0.g170e3e1
 	pkgrel = 1
 	url = https://github.com/pnn64/deadsync
 	install = deadsync-git.install
