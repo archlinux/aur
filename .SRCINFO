@@ -1,6 +1,6 @@
 pkgbase = python-myvaillant
 	pkgdesc = Python library for the myVaillant API
-	pkgver = 0.9.18
+	pkgver = 0.9.21
 	pkgrel = 1
 	url = https://github.com/signalkraft/myPyllant
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = python-myvaillant
 	makedepends = python-hatch-vcs
 	depends = python-aiohttp
 	depends = python-pydantic
-	source = python-myvaillant-0.9.18.tar.gz::https://github.com/signalkraft/myPyllant/archive/refs/tags/v0.9.18.tar.gz
-	sha256sums = 6f9e614217e036fed3b1792b771f3849f724e8fd13cfefa63b63be05460a7c86
+	source = python-myvaillant-0.9.21.tar.gz::https://github.com/signalkraft/myPyllant/archive/refs/tags/v0.9.21.tar.gz
+	sha256sums = 59ffe0450ce1d2ce4b1310b9e071a04ae3fb76a8d0c76cf8460bea4fe3b5896c
 
 pkgname = python-myvaillant

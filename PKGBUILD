@@ -2,7 +2,7 @@
 
 pkgname=python-myvaillant
 _name=myPyllant
-pkgver=0.9.18
+pkgver=0.9.21
 pkgrel=1
 pkgdesc='Python library for the myVaillant API'
 arch=(any)
@@ -19,7 +19,7 @@ makedepends=(
     python-hatch-vcs
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('6f9e614217e036fed3b1792b771f3849f724e8fd13cfefa63b63be05460a7c86')
+sha256sums=('59ffe0450ce1d2ce4b1310b9e071a04ae3fb76a8d0c76cf8460bea4fe3b5896c')
 
 build() {
     cd "$_name-$pkgver"
