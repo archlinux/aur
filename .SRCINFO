@@ -1,6 +1,6 @@
 pkgbase = open-suite-bin
 	pkgdesc = Intercepting proxy and web app security testing suite
-	pkgver = 20261209.223811
+	pkgver = 20261210.212549
 	pkgrel = 1
 	url = https://github.com/open-web-security/open-suite
 	arch = x86_64
@@ -36,18 +36,18 @@ pkgbase = open-suite-bin
 	depends = systemd-libs
 	optdepends = python: brands the testing browser window with the Open Suite icon
 	optdepends = xdg-utils: open links in the default browser
-	provides = open-suite=20261209.223811
+	provides = open-suite=20261210.212549
 	conflicts = open-suite
-	noextract = open-suite-bin-20261209.223811-x86_64.AppImage
-	noextract = open-suite-bin-20261209.223811-aarch64.AppImage
+	noextract = open-suite-bin-20261210.212549-x86_64.AppImage
+	noextract = open-suite-bin-20261210.212549-aarch64.AppImage
 	options = !strip
 	options = !debug
 	source = open-suite.desktop
 	sha256sums = 7d3d69acafc2cb434ef1231c852095bff9b850f666b6f9589308158d22e7d55d
-	source_x86_64 = open-suite-bin-20261209.223811-x86_64.AppImage::https://github.com/open-web-security/open-suite/releases/download/20261209-223811/opensuite-x86_64.appimage
-	sha256sums_x86_64 = d404a1311ebfc183c4be9b3f401142c09a45f75d58f757881a284d6432d3802a
-	source_aarch64 = open-suite-bin-20261209.223811-aarch64.AppImage::https://github.com/open-web-security/open-suite/releases/download/20261209-223811/opensuite-aarch64.appimage
+	source_x86_64 = open-suite-bin-20261210.212549-x86_64.AppImage::https://github.com/open-web-security/open-suite/releases/download/20261210-212549/opensuite-x86_64.appimage
+	sha256sums_x86_64 = dcd84b286f944e5d909df8ea1a3d3cf7c040a3436f6a05a6086fdb32f42cbcde
+	source_aarch64 = open-suite-bin-20261210.212549-aarch64.AppImage::https://github.com/open-web-security/open-suite/releases/download/20261210-212549/opensuite-aarch64.appimage
 	depends_aarch64 = chromium
-	sha256sums_aarch64 = fd263182331d80c77cd62cb80983410034e428714323cc329b43d639c5f14519
+	sha256sums_aarch64 = bfef5f2fcfd5fae13c204adb4e16580c7023feb33baf175d3e2b4b4bf34cf9ff
 
 pkgname = open-suite-bin
