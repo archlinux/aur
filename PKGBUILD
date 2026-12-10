@@ -17,7 +17,7 @@
 # commit that GitHub signs with its own key.
 
 pkgname=vtium-terminfo-git
-pkgver=0.1.0alpha.15.r0.gd6367ae
+pkgver=0.1.0alpha.15.1.r0.gd0551d9
 pkgrel=1
 pkgdesc='The terminfo entry xterm-vtium, for sessions in vtium (git main)'
 arch=('any')
