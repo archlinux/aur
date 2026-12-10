@@ -13,7 +13,7 @@ depends=('gcc-libs' 'glibc' 'python' 'sdl2')
 optdepends=('pyinstaller')
 makedepends=('cargo-nightly' 'clang' 'patchelf' 'python-installer' 'python-maturin')
 source=("pyxel-$pkgver.tar.gz::https://github.com/kitao/pyxel/archive/v$pkgver.tar.gz")
-sha256sums=('87d9777f1b2a058f1b38bdc98d5cdb4a2a3cdf4cae574b43d7e54b44fb2d3363')
+sha256sums=('247ca2e5a7ea5cdab5f813d0a3dd7c32bf4c91ade404e915a33831cf932a9cbd')
 
 options=('!debug')
 
