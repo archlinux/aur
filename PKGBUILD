@@ -1,7 +1,7 @@
 # Maintainer: Jack Reitano <thnikk645@gmail.com>
 pkgname=pybar-bin
 _pkgname=pybar
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="Statusbar for Sway and Hyprland"
 arch=('x86_64')
@@ -18,7 +18,7 @@ optdepends=(
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 source=("$pkgname-$pkgver.zip::$url/releases/download/v$pkgver/pybar-arch.zip")
-sha256sums=('85c727768d7573303d106465fa0d834ddc6982e8e74918a074997e74a28e4733')
+sha256sums=('ba0a34c76643cdff92b2a6b96b4df8db79aaa39a99ec50d16662e941d45aad7c')
 
 package() {
     # Install the application support files

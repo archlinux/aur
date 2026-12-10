@@ -1,6 +1,6 @@
 pkgbase = pybar-bin
 	pkgdesc = Statusbar for Sway and Hyprland
-	pkgver = 2.2.0
+	pkgver = 2.3.0
 	pkgrel = 1
 	url = https://github.com/thnikk/pybar
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = pybar-bin
 	optdepends = networkmanager: for network module
 	provides = pybar
 	conflicts = pybar
-	source = pybar-bin-2.2.0.zip::https://github.com/thnikk/pybar/releases/download/v2.2.0/pybar-arch.zip
-	sha256sums = 85c727768d7573303d106465fa0d834ddc6982e8e74918a074997e74a28e4733
+	source = pybar-bin-2.3.0.zip::https://github.com/thnikk/pybar/releases/download/v2.3.0/pybar-arch.zip
+	sha256sums = ba0a34c76643cdff92b2a6b96b4df8db79aaa39a99ec50d16662e941d45aad7c
 
 pkgname = pybar-bin
