@@ -1,24 +1,24 @@
 pkgbase = gdevelop-bin
 	pkgdesc = A full-featured, no-code, open-source game development software.
-	pkgver = 5.6.288
+	pkgver = 5.6.289
 	pkgrel = 1
 	url = https://gdevelop.io/
 	arch = aarch64
 	arch = x86_64
 	license = MIT
 	depends = electron45
-	provides = gdevelop=5.6.288
+	provides = gdevelop=5.6.289
 	conflicts = gdevelop
 	options = !strip
-	source = LICENSE-5.6.288.md::https://raw.githubusercontent.com/4ian/GDevelop/v5.6.288/LICENSE.md
+	source = LICENSE-5.6.289.md::https://raw.githubusercontent.com/4ian/GDevelop/v.5.6.289/LICENSE.md
 	source = gdevelop.js
 	source = gdevelop.sh
 	sha256sums = 0620d885ddbc88e952f99090d767de08671b6a81e5c10900ef5b949531460b92
-	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = gdevelop-5.6.288-aarch64.AppImage::https://github.com/4ian/GDevelop/releases/download/v5.6.288/GDevelop-5-5.6.288-arm64.AppImage
-	sha256sums_aarch64 = 96ed1af350f8bed333243e2ab355299639f197904fb73365a6462a2af2bbd3c2
-	source_x86_64 = gdevelop-5.6.288-x86_64.AppImage::https://github.com/4ian/GDevelop/releases/download/v5.6.288/GDevelop-5-5.6.288.AppImage
-	sha256sums_x86_64 = fd5d0724797226d08566a1a6bf7e240b77ee23b622fb0bfcbf264ac5585a8dc8
+	source_aarch64 = gdevelop-5.6.289-aarch64.AppImage::https://github.com/4ian/GDevelop/releases/download/v.5.6.289/GDevelop-5-5.6.289-arm64.AppImage
+	sha256sums_aarch64 = 67c07ec35572c45d7d158e079504bc36a971685cdee76a499f1d8626668479b9
+	source_x86_64 = gdevelop-5.6.289-x86_64.AppImage::https://github.com/4ian/GDevelop/releases/download/v.5.6.289/GDevelop-5-5.6.289.AppImage
+	sha256sums_x86_64 = b63fdcc05666a70c8adf915596d09c4cfa9904496535ee86b5d65fb5a833e59a
 
 pkgname = gdevelop-bin
