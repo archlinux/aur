@@ -1,20 +1,18 @@
 pkgbase = nomnum
 	pkgdesc = A math arcade game for the terminal: eat the numbers that fit the rule, dodge the Snarks
 	pkgver = 0.5.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/aaronsb/nomnum
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
-	makedepends = git
 	depends = alsa-lib
 	depends = glibc
 	depends = libgcc
 	options = !lto
 	options = !debug
-	source = git+https://github.com/aaronsb/nomnum.git#tag=v0.5.0?signed
-	validpgpkeys = 33F9B54FD2A4B6A4110749B3BA464FC9847A832A
-	sha256sums = SKIP
+	source = nomnum-0.5.0.tar.gz::https://github.com/aaronsb/nomnum/archive/refs/tags/v0.5.0.tar.gz
+	sha256sums = dcff2c92721aaac7ca76a64c650bd517478a99d4a8871e0352af527880a93101
 
 pkgname = nomnum
