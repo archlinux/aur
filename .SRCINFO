@@ -1,6 +1,6 @@
 pkgbase = course2md-gui-bin
 	pkgdesc = Native desktop app to turn course videos into illustrated notes
-	pkgver = 3.0.2
+	pkgver = 3.0.3
 	pkgrel = 1
 	url = https://github.com/mizorewww/course2md
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = course2md-gui-bin
 	provides = course2md-gui
 	conflicts = course2md-gui
 	options = !strip
-	source = course2md-gui-bin-3.0.2.tar.gz::https://github.com/mizorewww/course2md/releases/download/v3.0.2/course2md-desktop-linux-x86_64.tar.gz
-	sha256sums = c9217781820f78fe944c4371f879fa943d4da45860497e700407d5b94881531a
+	source = course2md-gui-bin-3.0.3.tar.gz::https://github.com/mizorewww/course2md/releases/download/v3.0.3/course2md-desktop-linux-x86_64.tar.gz
+	sha256sums = 70b6a6f8ef0d3d15733b6b9f2a5863864decbe6d7f61706877909b4ef69e6607
 
 pkgname = course2md-gui-bin
