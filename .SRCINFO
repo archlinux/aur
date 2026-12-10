@@ -1,0 +1,13 @@
+pkgbase = matrixclaw-bin
+	pkgdesc = Always-on local AI assistant and AI coding agent runtime in Go
+	pkgver = 0.2.5
+	pkgrel = 1
+	url = https://matrixclaw.foresko.com
+	arch = x86_64
+	license = MIT
+	provides = matrixclaw
+	conflicts = matrixclaw
+	source_x86_64 = https://github.com/Suren878/matrixclaw/releases/download/v0.2.5/matrixclaw-v0.2.5-linux-amd64.tar.gz
+	b2sums_x86_64 = 747c0b82dd146c75ca694a5f875fb4a0c1a811ced8027cc65f780a672c2e80fb831be68e926a257567ce86cbb8d4f245ebf04cb4fb8a5d353dad8d47ead530e8
+
+pkgname = matrixclaw-bin
