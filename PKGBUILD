@@ -4,7 +4,7 @@ _appname=code
 _pkgname="visual-studio-${_appname}"
 pkgname="${_pkgname}-electron-bin"
 _debname=com.microsoft.VSCode
-pkgver=1.149.1
+pkgver=1.150.0
 _electronversion=43
 pkgrel=1
 pkgdesc="Visual Studio Code (vscode): Editor for building and debugging modern web and cloud applications."
@@ -61,9 +61,9 @@ source_armv7h=("${pkgname%-bin}-${pkgver}-armv7h.rpm::https://update.code.visual
 source_x86_64=("${pkgname%-bin}-${pkgver}-${CARCH}.rpm::https://update.code.visualstudio.com/${pkgver}/linux-rpm-x64/stable")
 sha256sums=('a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '3211b90722e2c34c51d41c31726eb6f7c3cecbb6d215c4a281e47b264ba6239e')
-sha256sums_aarch64=('052cda7eccf5d555f88658ba2657df98abf1dcb302f1b6806df54b32675446c4')
-sha256sums_armv7h=('8de421887d7771293c4ab99d75651992731c003c97457076485265248a5178c1')
-sha256sums_x86_64=('b21a2c41ce6b939ff93884cf4c2c512a800cb21d5f8b81e172cfc4b6ee76d36b')
+sha256sums_aarch64=('9a3f0fe363f0e5f8618ffdbb95e86039d278faeae9f51e94d6bd1175b934e6e1')
+sha256sums_armv7h=('55395807772cfd73cc462420a45af63067f2e5f1d4c086d3b341a474e3e1495c')
+sha256sums_x86_64=('ef078bc5995a7b588c5c3ddcf4176f8eea758b775a92c97e8b7d6cf87a4c082e')
 pkgver() {
 	cat "${srcdir}/.pkgver" 2>/dev/null || echo "${pkgver}"
 }
