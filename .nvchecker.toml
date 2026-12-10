@@ -1,0 +1,6 @@
+[nextcloud-client]
+source = "git"
+git = "https://github.com/nextcloud-releases/desktop.git"
+include_regex = "v.*"
+exclude_regex = "v.*(pre|rc|alpha|beta).*"
+prefix = "v"

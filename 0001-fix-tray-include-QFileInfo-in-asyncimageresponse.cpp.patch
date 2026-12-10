@@ -1,0 +1,34 @@
+From 0e2d564e74711282d682fa80e6069de1480e39f5 Mon Sep 17 00:00:00 2001
+From: Christian Heusel <christian@heusel.eu>
+Date: Mon, 30 Nov 2026 12:30:51 +0100
+Subject: [PATCH] fix(tray): include QFileInfo in asyncimageresponse.cpp
+
+`AsyncImageResponse::processNextImage()` constructs a `QFileInfo` but
+the file never included `<QFileInfo>`, instead it relied on the header
+being pulled in transitively via `<QFileIconProvider>`.
+
+With Qt 6.12, `qabstractfileiconprovider.h` only forward-declares
+`QFileInfo`, so the build fails with "invalid use of incomplete type
+'class QFileInfo'".
+
+Assisted-by: ClaudeCode:claude-opus-5-5
+Signed-off-by: Christian Heusel <christian@heusel.eu>
+---
+ src/gui/tray/asyncimageresponse.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/gui/tray/asyncimageresponse.cpp b/src/gui/tray/asyncimageresponse.cpp
+index 53b9990609..27211bb56d 100644
+--- a/src/gui/tray/asyncimageresponse.cpp
++++ b/src/gui/tray/asyncimageresponse.cpp
+@@ -6,6 +6,7 @@
+ #include "asyncimageresponse.h"
+ #include "trayimageutils.h"
+ 
++#include <QFileInfo>
+ #include <QIcon>
+ #include <QMimeDatabase>
+ #include <QPainter>
+-- 
+2.56.1
+
