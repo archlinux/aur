@@ -1,6 +1,6 @@
 pkgbase = computer-use-linux
 	pkgdesc = Control a real Linux desktop from any MCP host (AT-SPI, portals, multi-compositor window targeting)
-	pkgver = 0.7.67
+	pkgver = 0.7.68
 	pkgrel = 1
 	url = https://github.com/agent-sh/computer-use-linux
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = computer-use-linux
 	checkdepends = dbus
 	checkdepends = python-gobject
 	makedepends = cargo
-	source = computer-use-linux-0.7.67.tar.gz::https://github.com/agent-sh/computer-use-linux/archive/refs/tags/v0.7.67.tar.gz
+	source = computer-use-linux-0.7.68.tar.gz::https://github.com/agent-sh/computer-use-linux/archive/refs/tags/v0.7.68.tar.gz
 	source = gnome-indicator-test.patch
-	sha256sums = 26280a2fd16403b8d3b64c75de6de963fb8612870c80228e9af31406f84e7754
+	sha256sums = 806c2f764cf2d9be0b2eb11bfed268d28c6828f99653694974c649bfa1037018
 	sha256sums = 3ee3fdbc16683dff37f012ae0f2a73954db3da3c67a226a1ee3776a811e1bf0d
 
 pkgname = computer-use-linux
