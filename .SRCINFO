@@ -1,7 +1,7 @@
 pkgbase = owovrc-cli-bin
 	pkgdesc = Yet another VRChat integration for the OWO Skin haptic vest.
 	pkgver = beta8
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/sync1211/owoskin-vrc
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -17,7 +17,7 @@ pkgbase = owovrc-cli-bin
 	source = owovrc-64x64.png
 	source = owovrc-32x32.png
 	sha256sums = 3e60423d229d7cd6b7296bb4328897a25e8003f815d4963e1a6926e595971d67
-	sha256sums = dd893c8b0852163fe16497a8662dac9324270f388fd988c51727aa24731d12a0
+	sha256sums = 1f24104724031f5a6ca8a358b002284d91246a43c1a9bb4ff6834c6174d81079
 	sha256sums = 1420bbf64c57cba914b7f5eb89e9b6191feb294726aec291f3571295ee0b06a9
 	sha256sums = 944e88525cfd75ea76392832adba591835a49d7998e63bd4a7efb080b8fdbc51
 	sha256sums = 53da2613bbd99b8e0ae5daf24a896caab13e803c6f2953d69cf9ee321b201eac
