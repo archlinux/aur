@@ -1,0 +1,14 @@
+diff --git a/tests/test_streaming_transparency.py b/tests/test_streaming_transparency.py
+--- a/tests/test_streaming_transparency.py
++++ b/tests/test_streaming_transparency.py
+@@ -417,6 +417,10 @@ class _FakeResponsesStream(ResponsesAPIStreamingIterator):
+         self._events = list(events)
+         self.http_response = MagicMock(aclose=AsyncMock())
+         self.response = self.http_response
++        self._outlives_its_consumer = False
++        self._settled_after_consumer_left = False
++        self._pending_upstream_read = None
++        self._unclaimed_close = None
+ 
+     def __aiter__(self) -> Any:
+         return self

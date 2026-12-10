@@ -2,7 +2,7 @@
 
 _name=openinference-instrumentation-litellm
 pkgname=python-$_name
-pkgver=0.1.62
+pkgver=0.1.63
 pkgrel=1
 pkgdesc="OpenInference liteLLM Instrumentation."
 arch=('any')
@@ -30,19 +30,16 @@ checkdepends=('python-pytest-asyncio'
               'python-tenacity')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$pkgname-v$pkgver.tar.gz"
         "fix-duplicated-thinking-text.patch"
-        "litellm-1.101-streaming-cost.patch"
-        "litellm-1.109-tests.patch")
-sha256sums=('8fabb961b631276dfcd4ff62915b47162127feda5773b839963d2ea7cd7f7432'
+        "litellm-1.113-tests.patch")
+sha256sums=('4b9a383900a7427cd39e06755afe16a0a1eefeace4a36e8bd7f3d389ff40e499'
             '40007b9e2e2557deae751e058df6d0a289aea0721eca29e64f97318beb635474'
-            '870faeb49e5a54bf88e1001ec7d77922fcc019369bc4cc14f1efd84a192d5613'
-            '74439d308362bc395b43d8829024563747ac727c0bc2603ac47d58d908beb3a3')
+            'd87ffcfdf04500dd930e0e528b49047638b2c7684239aa19da43dbf07471152f')
 
 prepare() {
   cd "${_name%%-*}-$pkgname-v$pkgver/${pkgname/-//instrumentation/}"
   patch -Np1 -i "$srcdir"/fix-duplicated-thinking-text.patch
-  patch -Np1 -i "$srcdir"/litellm-1.101-streaming-cost.patch
-  # litellm 1.109 dropped dall-e-2 and added close()/aclose() to the Responses stream iterators
-  patch -Np1 -i "$srcdir"/litellm-1.109-tests.patch
+  # litellm 1.113 reads new attributes set in ResponsesAPIStreamingIterator.__init__, which the test's fake stream skips
+  patch -Np1 -i "$srcdir"/litellm-1.113-tests.patch
 }
 
 build() {
