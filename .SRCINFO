@@ -1,13 +1,13 @@
 pkgbase = gguf-parser
 	pkgdesc = Review/check GGUF files and estimate memory usage and maximum tokens per second
-	pkgver = 0.29.0
+	pkgver = 0.30.0
 	pkgrel = 1
 	url = https://github.com/gpustack/gguf-parser-go
 	arch = x86_64
 	license = MIT
 	makedepends = go
 	depends = glibc
-	source = gguf-parser-0.29.0.tar.gz::https://github.com/gpustack/gguf-parser-go/archive/refs/tags/v0.29.0.tar.gz
-	sha256sums = b55ecc3cced75bd62bdbe99bdf8f269137e2cec869547289dcbbab8b7a7ed650
+	source = gguf-parser-0.30.0.tar.gz::https://github.com/gpustack/gguf-parser-go/archive/refs/tags/v0.30.0.tar.gz
+	sha256sums = 377da79ef0e70aaf7466397dd6361545826a3428e71790fa26ce67a1509845c4
 
 pkgname = gguf-parser
