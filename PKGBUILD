@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=obituary-bin
-pkgver=2.7.0
+pkgver=2.8.0
 pkgrel=1
 pkgdesc="Trash bin and lifespan guard for files deleted by AI coding agents (FileTomb)"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/obituary_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/obituary_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('cb35de1d10112fa729da4ec277520f634a5e1f7ac3b93c46fe7b3e6e0c3899f7')
-sha256sums_aarch64=('a4202d7616dc4d3a3a370939956ba86c9835ff8ab5053e46462c62897d0831f2')
+sha256sums_x86_64=('c438c11a5d445e52cac73eda3f9095c8fa34bf2cab158ea55599080cb7cc8f66')
+sha256sums_aarch64=('85c9df9bc742e9bd6607537ef71d464c0733718249c03c57270fa968101359e5')
 
 package() {
   install -Dm755 "obitd" "${pkgdir}/usr/bin/obitd"
