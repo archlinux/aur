@@ -1,6 +1,6 @@
 pkgbase = adbtop-bin
 	pkgdesc = Live performance for Android apps, in your terminal and your CI
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/aabolfazl/adbtop
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = adbtop-bin
 	provides = adbtop
 	conflicts = adbtop
 	options = !strip
-	source_x86_64 = adbtop-x86_64-0.2.0.tgz::https://github.com/aabolfazl/adbtop/releases/download/v0.2.0/adbtop-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 5cc49ddc781aaddd4c7eaa4a478b358362d299eb1515d1dfdfee8eb4653aa575
-	source_aarch64 = adbtop-aarch64-0.2.0.tgz::https://github.com/aabolfazl/adbtop/releases/download/v0.2.0/adbtop-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = 55ad4c22bebcc08f006cd1406786565d3a3187adc961efa8b52120728baea565
+	source_x86_64 = adbtop-x86_64-0.2.1.tgz::https://github.com/aabolfazl/adbtop/releases/download/v0.2.1/adbtop-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = c1aceb24756ca7b81f9e31d29a1b494f0e68da6a05a462970bcc9c85886eb27c
+	source_aarch64 = adbtop-aarch64-0.2.1.tgz::https://github.com/aabolfazl/adbtop/releases/download/v0.2.1/adbtop-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 2b26c8a678dd79a41c6630672b9d62a97f08788614a0e96733662a5d299a0c66
 
 pkgname = adbtop-bin
