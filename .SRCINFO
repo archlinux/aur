@@ -1,6 +1,6 @@
 pkgbase = vstbridge
 	pkgdesc = Windows VST2/VST3/CLAP plugins in Linux DAWs via Wine. A fork of yabridge by Robert Van Der Helm.
-	pkgver = 0.0.5
+	pkgver = 0.0.6
 	pkgrel = 1
 	url = https://github.com/rations/vstbridge
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = vstbridge
 	optdepends = winetricks: install DXVK and other Wine components
 	options = !strip
 	options = !debug
-	source = vstbridge-0.0.5-x86_64.tar.gz::https://github.com/rations/vstbridge/releases/download/v0.0.5/vstbridge-0.0.5-x86_64.tar.gz
-	sha256sums = c3fd659c27f2da4ee7c70f4b148fc76f8ea54a2e114b210a46e5760b12b35273
+	source = vstbridge-0.0.6-x86_64.tar.gz::https://github.com/rations/vstbridge/releases/download/v0.0.6/vstbridge-0.0.6-x86_64.tar.gz
+	sha256sums = d22189d976715c894b2b8ebfffb88a47fa5966aeab226d8cddfe966a229aca78
 
 pkgname = vstbridge
