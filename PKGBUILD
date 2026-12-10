@@ -2,7 +2,7 @@
 # riptide-browser-bin: the Linux release tarball (the binary and the CEF runtime).
 # The version and checksum are updated at each release.
 pkgname=riptide-browser-bin
-pkgver=0.26.1
+pkgver=0.27.0
 pkgrel=1
 pkgdesc="Keyboard-driven web browser with vim-like bindings, built on CEF"
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=('riptide-browser')
 conflicts=('riptide-browser' 'riptide' 'riptide-bin')
 options=('!strip' '!debug')
 source=("https://github.com/joshzcold/riptide/releases/download/v${pkgver}/riptide-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('154529ef6ac96f04bec82fe2c58a25c81b9baf9d365e025cfe1c2e28ae0bd55b')
+sha256sums=('50c8807521065c4111e587b5454d5aeb5bd40030142b35b35807f7f57de2a2cf')
 
 package() {
     cd "riptide-${pkgver}-linux-x86_64" || return 1
