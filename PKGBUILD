@@ -1,7 +1,7 @@
 # Maintainer: Aki-nyan <aur@catgirl.link>
 
 pkgname=nextpnr-ice40-nightly
-pkgver=20261209_nextpnr_0.11.1_147_g4a262a28
+pkgver=20261210_nextpnr_0.11.1_149_g0a04ec7c
 pkgrel=1
 epoch=1
 pkgdesc="nextpnr portable FPGA place and route tool - for ice40"
@@ -26,7 +26,7 @@ conflicts=(
 replaces=()
 provides=("nextpnr-ice40=$(cut -d _ -f 3 <<< "${pkgver}")")
 source=(
-	"nextpnr::git+https://github.com/YosysHQ/nextpnr.git#commit=4a262a28"
+	"nextpnr::git+https://github.com/YosysHQ/nextpnr.git#commit=0a04ec7c"
 )
 sha256sums=(
 	"SKIP"
