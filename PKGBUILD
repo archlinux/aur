@@ -4,8 +4,8 @@
 _pkgbase=tosu
 
 pkgname=${_pkgbase}-git
-pkgver=4.25.1.r68.gb1b0335
-pkgrel=2
+pkgver=4.26.3
+pkgrel=1
 pkgdesc="Memory reader and PP counters provider for osu! and osu! Lazer - git version"
 arch=('x86_64')
 url="https://github.com/tosuapp/tosu"
