@@ -18,7 +18,7 @@
 pkgname=python-rocm-gfx1036
 _rocmver=10.2.0
 pkgver=10.2.0
-pkgrel=2
+pkgrel=4
 pkgdesc='AMD ROCm Python wheel layer for gfx1036: rocm[libraries,device-gfx1036] incl. amdsmi bindings'
 arch=('x86_64')
 url='https://repo.amd.com/rocm/'
@@ -29,12 +29,16 @@ depends=('python')
 # architecture depend on python-rocm-arch-bundle and let the user pick an
 # implementation (currently this one).
 provides=("python-rocm-arch-bundle=$_rocmver")
-# Mutual exclusion with a generic python-rocm packaging (AMD's PyPI 'rocm'
-# wheel distribution ships the same site-packages trees: rocm_sdk/,
-# _rocm_sdk_*, amdsmi/). Declared even though no python-rocm package exists
-# in the official repos or the AUR yet — conflicts against a missing package
-# are inert until one appears.
-conflicts=('python-rocm' 'python-rocm-arch-bundle')
+# Mutual exclusions:
+# - a generic python-rocm packaging (AMD's PyPI 'rocm' wheel distribution
+#   ships the same site-packages trees: rocm_sdk/, _rocm_sdk_*, amdsmi/).
+#   Declared even though no python-rocm package exists yet — inert until
+#   one appears.
+# - the official extra/amdsmi: it installs the same site-packages/amdsmi
+#   tree that our wheel layer extracts. Versioned on purpose: rocm-gfx90a-bin's
+#   unversioned 'provides amdsmi' does not match a versioned conflict, so
+#   the /opt/rocm native stack keeps coexisting.
+conflicts=('python-rocm' 'python-rocm-arch-bundle' 'amdsmi>=10')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
 options=('!strip')
 source=(
