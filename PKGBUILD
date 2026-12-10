@@ -1,11 +1,12 @@
 # Maintainer: William Whittaker <william@mailliw.org>
 
 pkgname=cargo-cntp-bundle-git
-pkgver=95111ca
+pkgver=0.4.1.r1.g026a8d7
 pkgrel=1
+epoch=1
 pkgdesc="Bundle tool from the Contemporary project"
 arch=(x86_64 aarch64)
-url="https://github.com/hummingbird-player/hummingbird"
+url="https://github.com/vicr123/contemporary-rs"
 license=(Apache-2.0)
 groups=()
 depends=(
@@ -26,6 +27,7 @@ options=(!debug)
 source=("git+https://github.com/vicr123/contemporary-rs")
 sha256sums=(SKIP)
 provides=(cargo-cntp-bundle)
+conflicts=(cargo-cntp-bundle)
 
 prepare() {
 	cd "$srcdir/contemporary-rs/deploy_tool/cargo_cntp_bundle"
@@ -46,5 +48,8 @@ package() {
 
 pkgver() {
     cd "$srcdir/contemporary-rs"
-    git describe --long --tags --always | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+    ( set -o pipefail
+      git describe --long --tags --abbrev=7 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g' ||
+      printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+    )
 }
