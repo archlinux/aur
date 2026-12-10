@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=lvce-bin
-pkgver=0.129.5
+pkgver=0.129.10
 _electronversion=45
 pkgrel=1
 pkgdesc="VS Code inspired text editor that mostly runs in a webworker."
@@ -33,8 +33,8 @@ source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/downl
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}-v${pkgver}_amd64.deb")
 sha256sums=('a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('1b5df3fad29c804c74973ae0890eab42289005f13842206c6397fd9a1ea7cfb4')
-sha256sums_x86_64=('1b97f74875446a14e8f03bc36703823027b2ddfe7ad51cfcdcd52602c9803073')
+sha256sums_aarch64=('c7ad09e03511a95f781f373e92df145ddbc317e87d3db8b917c98707e9c03e8d')
+sha256sums_x86_64=('3c7091404bd7c2775f0bca8d2db89e0503d5991360f4128a55879d94855f806e')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
