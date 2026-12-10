@@ -1,6 +1,6 @@
 pkgbase = texturecraft
 	pkgdesc = vibe coded clean-room reimplementation of Adobe Substance 3D Painter
-	pkgver = 0.7.1
+	pkgver = 0.7.3
 	pkgrel = 1
 	url = https://getartcraft.com/apps/texturecraft
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = texturecraft
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
-	source = https://github.com/storytold/texturecraft/archive/refs/tags/v0.7.1/texturecraft-0.7.1.tar.gz
-	sha256sums = f28cfc25274fea8294536fb7b1a87e2c2ff840f8aa0ca4add7960a030e129760
+	source = https://github.com/storytold/texturecraft/archive/refs/tags/v0.7.3/texturecraft-0.7.3.tar.gz
+	sha256sums = 22363b2e05e9cf554e0dfdcdf63d2fdc945c084b681526ea93a6d2594b056570
 
 pkgname = texturecraft
 	depends = glibc

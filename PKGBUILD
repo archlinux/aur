@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=texturecraft
-pkgver=0.7.1
+pkgver=0.7.3
 pkgrel=1
 url="https://getartcraft.com/apps/$pkgname"
 _url="https://github.com/storytold/$pkgname"
@@ -14,7 +14,7 @@ depends=(glibc # libc.so libm.so
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('f28cfc25274fea8294536fb7b1a87e2c2ff840f8aa0ca4add7960a030e129760')
+sha256sums=('22363b2e05e9cf554e0dfdcdf63d2fdc945c084b681526ea93a6d2594b056570')
 
 _srcenv() {
 	cd "$_archive"
