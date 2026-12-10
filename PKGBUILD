@@ -1,7 +1,7 @@
 # Maintainer: jinzhongjia <mail@nvimer.org>
 
 pkgname=codebase-memory-mcp
-pkgver=0.12.1
+pkgver=0.13.0
 pkgrel=1
 pkgdesc="High-performance code intelligence MCP server with persistent knowledge graph"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ optdepends=('git: git-history change-coupling analysis')
 conflicts=("${pkgname}-bin" "${pkgname}-ui-bin" "${pkgname}-git")
 options=('!lto' '!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('1b4b1aa2857625dfedd3980cb297d155551ac7687e46111190498505c8b0b98b')
+sha256sums=('7efaa2fdb5c40f0d685b0f4a3fa4c2d8747d1c5ad3ce588b987eb6e7e7fa7d96')
 
 build() {
     cd "${pkgname}-${pkgver}"

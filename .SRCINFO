@@ -1,6 +1,6 @@
 pkgbase = codebase-memory-mcp
 	pkgdesc = High-performance code intelligence MCP server with persistent knowledge graph
-	pkgver = 0.12.1
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/DeusData/codebase-memory-mcp
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = codebase-memory-mcp
 	conflicts = codebase-memory-mcp-git
 	options = !lto
 	options = !debug
-	source = codebase-memory-mcp-0.12.1.tar.gz::https://github.com/DeusData/codebase-memory-mcp/archive/refs/tags/v0.12.1.tar.gz
-	sha256sums = 1b4b1aa2857625dfedd3980cb297d155551ac7687e46111190498505c8b0b98b
+	source = codebase-memory-mcp-0.13.0.tar.gz::https://github.com/DeusData/codebase-memory-mcp/archive/refs/tags/v0.13.0.tar.gz
+	sha256sums = 7efaa2fdb5c40f0d685b0f4a3fa4c2d8747d1c5ad3ce588b987eb6e7e7fa7d96
 
 pkgname = codebase-memory-mcp
