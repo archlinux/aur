@@ -1,7 +1,7 @@
 # Maintainer: Adrià Arrufat <swiftscythe at gmail dot com>
 
 pkgname=trapezist-git
-pkgver=0.2.0.r80.g7e92887
+pkgver=0.3.0.r2.gd2cc81b
 pkgrel=1
 pkgdesc='Read and edit PDFs and ebooks'
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,6 @@ _zig_build() {
   ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global-cache" zig build \
     --system "$srcdir/trapezist/zig-pkg" \
     -Dcpu=baseline \
-    -Dpie=true \
     -Doptimize=fast \
     "$@"
 }
@@ -42,4 +41,5 @@ build() {
 package() {
   cd trapezist
   DESTDIR="$pkgdir" _zig_build --prefix /usr
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
 }
