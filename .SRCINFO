@@ -1,0 +1,38 @@
+pkgbase = bcachefs-assistant
+	pkgdesc = Manage bcachefs filesystems, subvolumes and snapshots
+	pkgver = 0.7.0
+	pkgrel = 2
+	url = https://gitlab.com/zetrian-project/bcachefs-assistant
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	checkdepends = dbus
+	checkdepends = libxml2
+	makedepends = cargo
+	makedepends = cmake
+	makedepends = dbus
+	makedepends = pkgconf
+	makedepends = qt6-base
+	makedepends = qt6-svg
+	makedepends = qt6-tools
+	options = !debug
+	source = bcachefs-assistant-0.7.0.tar.gz::https://gitlab.com/zetrian-project/bcachefs-assistant/-/archive/0.7.0/bcachefs-assistant-0.7.0.tar.gz
+	sha256sums = 9e4c47dfbaa411827d766c786c8c235e4fad434b415fd97f5be28300a2f72aac
+
+pkgname = bcachefs-assistant
+	pkgdesc = Manage bcachefs filesystems, subvolumes and snapshots (desktop application, tray status and notifications)
+	depends = bcachefs-assistant-cli=0.7.0
+	depends = dbus
+	depends = qt6-base
+	depends = qt6-svg
+
+pkgname = bcachefs-assistant-cli
+	pkgdesc = Manage bcachefs filesystems, subvolumes and snapshots (helper and command line tool)
+	depends = dbus
+	depends = polkit
+	depends = bcachefs-tools
+	depends = util-linux
+	depends = rsync
+	depends = openssh
+	optdepends = cronie: scheduled snapshots and jobs on systems without systemd
+	backup = etc/bcachefs-assistant/bcachefs-assistant.toml
