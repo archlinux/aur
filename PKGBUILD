@@ -17,12 +17,14 @@ _commit='d5e038e15ac9166ba23091c07265b165b8b5543e'
 pkgname=python-modelscope-git
 _pkgname=modelscope
 pkgver=1.40.3.r2961.gd5e038e
-pkgrel=1
+pkgrel=2
 pkgdesc='ModelScope: bring the notion of Model-as-a-Service to life (git version)'
 arch=('any')
 url='https://github.com/modelscope/modelscope'
 license=('Apache-2.0')
-provides=('python-modelscope')
+# Versioned provide, rewritten by lilac pre_build from upstream version.py
+# at the pinned commit (same mechanism as python-modelscope-hub-git).
+provides=('python-modelscope=1.40.3')
 conflicts=('python-modelscope')
 depends=(
   'python'
