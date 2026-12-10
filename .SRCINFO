@@ -1,7 +1,7 @@
 pkgbase = hubble.md
 	pkgdesc = Local-first Markdown editor (Hubble desktop app)
 	pkgver = 0.4.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://hubble.md
 	arch = x86_64
 	arch = aarch64
@@ -11,6 +11,9 @@ pkgbase = hubble.md
 	makedepends = npm
 	makedepends = git
 	depends = electron42
+	depends = libsecret
+	depends = bash
+	optdepends = org.freedesktop.secrets: keyring for Chat sign-in (gnome-keyring, keepassxc or kwallet)
 	provides = hubble-md=0.4.1
 	conflicts = hubble.md-bin
 	options = !strip
