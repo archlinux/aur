@@ -1,6 +1,6 @@
 pkgbase = pen-dev-bin
 	pkgdesc = Pen: AI-powered design canvas (formerly Pencil) (bin)
-	pkgver = 2.0.1
+	pkgver = 2.0.2
 	pkgrel = 1
 	url = https://www.pen.dev
 	arch = x86_64
@@ -30,8 +30,8 @@ pkgbase = pen-dev-bin
 	depends = nspr
 	depends = nss
 	depends = pango
-	provides = pen-dev=2.0.1
-	provides = pencil-dev=2.0.1
+	provides = pen-dev=2.0.2
+	provides = pencil-dev=2.0.2
 	conflicts = pen-dev
 	conflicts = pen-dev-appimage
 	conflicts = pencil-dev
@@ -45,9 +45,9 @@ pkgbase = pen-dev-bin
 	sha256sums = 8d8a5cacedc15daea8974cbf6e33edaace4b9542a2117cf1df082dd413a00138
 	sha256sums = 5898e0189970c8995fc14978ad9b91483d787d2842a01369e29da928b49cc75a
 	sha256sums = 42b82acedd61dfb095f44aaadbc58b703fabaa1c25d60b6e133231a0c70c8c53
-	source_x86_64 = https://github.com/highagency/pen-desktop-releases/releases/download/v2.0.1/Pen-2.0.1-linux-x64.tar.gz
-	sha256sums_x86_64 = 8932ffd01d466aa72d268a34c8da2fe421722bbf53b4d58eb140b0ade365d463
-	source_aarch64 = https://github.com/highagency/pen-desktop-releases/releases/download/v2.0.1/Pen-2.0.1-linux-arm64.tar.gz
-	sha256sums_aarch64 = 900e5ebd04a65c3cdeefdb5f52d0fa30d731b225e38ef2abcfdf00e38a88d98b
+	source_x86_64 = https://github.com/highagency/pen-desktop-releases/releases/download/v2.0.2/Pen-2.0.2-linux-x64.tar.gz
+	sha256sums_x86_64 = 0f3b34a75bff9f48f19faf32dc3ad5e619364d742939f1141056a47cf2869989
+	source_aarch64 = https://github.com/highagency/pen-desktop-releases/releases/download/v2.0.2/Pen-2.0.2-linux-arm64.tar.gz
+	sha256sums_aarch64 = 8d3daa6cd72ff9b1610a734c2ee0fa7a04fd6d1d3e6cc3ac8e8d3562f26eb702
 
 pkgname = pen-dev-bin
