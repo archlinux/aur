@@ -1,0 +1,69 @@
+# Maintainer: lzsnyy <710080675@qq.com>
+#
+# TaroBird 官方发布包（headless Host + 内置 Web 客户端）。
+#
+# 上游没有 Linux 桌面 App：macOS / Windows 是桌面端，Linux 只支持用 Node CLI
+# 跑 Host，浏览器直连它自带的 Web 客户端。官方发布的 tgz 已经包含编译好的
+# dist/ 与 client/dist/，但不含 node_modules，因此这里按包内 npm-shrinkwrap.json
+# 安装生产依赖。
+#
+# 依赖里 sqlite3 是原生模块，会在构建时用 node-gyp 编译；node-pty 为可选依赖，
+# 其预编译包已覆盖 linux-x64 / linux-arm64。npm 12 默认拦截依赖的安装脚本，
+# 构建时向 package.json 写入 allowScripts 放行这两个包，避免得到缺 .node 的包。
+
+pkgname=tarobird
+pkgver=1.9.0
+pkgrel=1
+pkgdesc='TaroBird — self-hosted agentic development environment with a chat-style web client (headless host)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/cloveric/tarobird'
+license=('AGPL-3.0-only')
+depends=('gcc-libs' 'glibc' 'nodejs')
+makedepends=('gcc' 'make' 'npm' 'python')
+provides=('tarobot')
+conflicts=('tarobot')
+options=('!strip')
+
+source=(
+  "tarobird-${pkgver}.tgz::https://github.com/cloveric/tarobird/releases/download/v${pkgver}/tarobird-${pkgver}.tgz"
+  'tarobot.sh'
+)
+sha256sums=(
+  '6cbc59fed6b0830010ef8b709d332edf98595e38429127156314e38e040288e5'
+  620f935031473c76e624301157227c2c5c8bd9151ceb5cc61058e8854fe82fa4
+)
+
+build() {
+  cd "${srcdir}/package"
+
+  # npm 12 只允许 package.json 中显式放行的依赖执行安装脚本。
+  node --input-type=commonjs - <<'NODE'
+const fs = require('node:fs');
+const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+pkg.allowScripts = { sqlite3: true, 'node-pty': true };
+fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2));
+NODE
+
+  export npm_config_cache="${srcdir}/npm-cache"
+  export npm_config_audit=false
+  export npm_config_fund=false
+  export npm_config_update_notifier=false
+
+  npm install --omit=dev --no-audit --no-fund
+
+  # 原生模块必须真的可用，否则构建失败而不是产出静默损坏的包。
+  node --input-type=commonjs -e "require('sqlite3'); require('node-pty')"
+  node bin/tarobot.mjs --help > /dev/null
+}
+
+package() {
+  cd "${srcdir}/package"
+
+  install -dm755 "${pkgdir}/usr/lib/tarobird"
+  cp -a . "${pkgdir}/usr/lib/tarobird/"
+
+  install -Dm644 LICENSE \
+    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm755 "${srcdir}/tarobot.sh" "${pkgdir}/usr/bin/tarobot"
+  ln -s tarobot "${pkgdir}/usr/bin/tarobird"
+}
