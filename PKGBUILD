@@ -1,7 +1,7 @@
 # Maintainer: jinzhongjia <mail@nvimer.org>
 
 pkgname=codewhale-bin
-pkgver=0.10.4
+pkgver=0.10.5
 pkgrel=1
 # Upstream renamed DeepSeek-TUI → CodeWhale on 2026-05-24 and removed the
 # legacy `deepseek`/`deepseek-tui` stub binaries in v0.8.54.
@@ -29,8 +29,8 @@ _relurl="${url}/releases/download/v${pkgver}"
 
 source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/codewhale-hq/Codewhale/v${pkgver}/LICENSE")
 sha256sums=('25b5d5a7553af7604772f65aac936540d7e9f5562a9e6a8ca9d02e4f628e9d51')
-sha256sums_x86_64=('81d82a15cec265ea72f76515f991ced07aa3fbe377aa3dfb53b70fe4ea30ce60')
-sha256sums_aarch64=('4e809350514e7eb161e121227eca4a3ef6c753d4685d697b66d0819a2a3844a2')
+sha256sums_x86_64=('a9ae6909ae9535b9b90352375f63967db8e82d135fc1f45b94d8d93d7425af5d')
+sha256sums_aarch64=('3b65f6dd57e415ce2b5afffde5e9deecbe5954f81fc99465d4b4992241717844')
 
 # v0.9.5 folded the TUI into the CLI: upstream now uploads one 60 MB binary and
 # publishes it under all three release names (codewhale / codewhale-tui /

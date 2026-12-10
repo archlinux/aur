@@ -1,6 +1,6 @@
 pkgbase = codewhale-bin
 	pkgdesc = CodeWhale (formerly DeepSeek-TUI) - DeepSeek-first agentic terminal for open-source coding models
-	pkgver = 0.10.4
+	pkgver = 0.10.5
 	pkgrel = 1
 	url = https://github.com/codewhale-hq/Codewhale
 	arch = x86_64
@@ -22,11 +22,11 @@ pkgbase = codewhale-bin
 	conflicts = deepseek-tui-bin
 	replaces = deepseek-tui-bin
 	options = !strip
-	source = LICENSE-0.10.4::https://raw.githubusercontent.com/codewhale-hq/Codewhale/v0.10.4/LICENSE
+	source = LICENSE-0.10.5::https://raw.githubusercontent.com/codewhale-hq/Codewhale/v0.10.5/LICENSE
 	sha256sums = 25b5d5a7553af7604772f65aac936540d7e9f5562a9e6a8ca9d02e4f628e9d51
-	source_x86_64 = codewhale-0.10.4-x86_64::https://github.com/codewhale-hq/Codewhale/releases/download/v0.10.4/codewhale-linux-x64
-	sha256sums_x86_64 = 81d82a15cec265ea72f76515f991ced07aa3fbe377aa3dfb53b70fe4ea30ce60
-	source_aarch64 = codewhale-0.10.4-aarch64::https://github.com/codewhale-hq/Codewhale/releases/download/v0.10.4/codewhale-linux-arm64
-	sha256sums_aarch64 = 4e809350514e7eb161e121227eca4a3ef6c753d4685d697b66d0819a2a3844a2
+	source_x86_64 = codewhale-0.10.5-x86_64::https://github.com/codewhale-hq/Codewhale/releases/download/v0.10.5/codewhale-linux-x64
+	sha256sums_x86_64 = a9ae6909ae9535b9b90352375f63967db8e82d135fc1f45b94d8d93d7425af5d
+	source_aarch64 = codewhale-0.10.5-aarch64::https://github.com/codewhale-hq/Codewhale/releases/download/v0.10.5/codewhale-linux-arm64
+	sha256sums_aarch64 = 3b65f6dd57e415ce2b5afffde5e9deecbe5954f81fc99465d4b4992241717844
 
 pkgname = codewhale-bin
