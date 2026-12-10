@@ -1,7 +1,7 @@
 # Maintainer: Byeonghoon Yoo <bhyoo@bhyoo.com>
 pkgname=cloudflare-cf
 _npmname=cf
-pkgver=1.0.0
+pkgver=1.1.0
 _npmver=${pkgver/_/-}
 pkgrel=1
 # 1.0.0_rc.7 sorts after 1.0.0 in vercmp; the epoch keeps the final release an upgrade.
@@ -20,7 +20,7 @@ optdepends=('cloudflared: use the system binary for tunnels instead of a downloa
 conflicts=('cloudfoundry-cli' 'cloudfoundry6-cli')
 source=("$_npmname-$_npmver.tgz::https://registry.npmjs.org/$_npmname/-/$_npmname-$_npmver.tgz")
 noextract=("$_npmname-$_npmver.tgz")
-sha256sums=('05ec9bdfff58e45071ad28f0687f98b20b6b10be8f086b12bcf5b093121372c7')
+sha256sums=('c182ed45982e23f50ee88f0c75602b8a40d775a6b847f2b7c4f05fe78dc1e081')
 # Keep the bundled prebuilt workerd and sharp binaries untouched.
 options=('!strip' '!debug')
 
