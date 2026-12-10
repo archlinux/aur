@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A full-featured database client that lives in your terminal: light, fast, and safe by default"
 
-pkgver=0.48.1
+pkgver=0.49.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('9c930451e4e4fe63e4a5bd68f97fd0e469dab8d1ad5904ac854abbce40fd40c7')
-sha256sums_aarch64=('702c8b65612eabfd43b35129204cfb6c0feedaeb236dbaec8c624e4f15e1259b')
+sha256sums_x86_64=('4c7d816433613f789de173643aae56a3cd9a26aefefc1a2688733a1103c19639')
+sha256sums_aarch64=('4d81305299436f9571882d2b168f1d811dd3ecbe3c983f4714aa5672975842f0')
 
 
 case ${CARCH} in
