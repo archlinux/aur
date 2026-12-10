@@ -1,0 +1,26 @@
+pkgbase = clils-git
+	pkgdesc = Terminal file browser with thumbnails, mouse support and network locations
+	pkgver = 0.1.0.r4.g08e7d5e
+	pkgrel = 1
+	url = https://github.com/prietus/clils
+	arch = x86_64
+	arch = aarch64
+	license = BSD-3-Clause
+	makedepends = cargo
+	makedepends = git
+	depends = gcc-libs
+	depends = glibc
+	optdepends = ffmpeg: video thumbnails
+	optdepends = imagemagick: PDF, SVG and other thumbnails the built-in decoders do not handle
+	optdepends = libarchive: compress and extract (bsdtar)
+	optdepends = gvfs: network locations (sftp://, ftp://, dav://)
+	optdepends = gvfs-smb: smb:// network locations
+	optdepends = gvfs-nfs: nfs:// network locations
+	optdepends = xdg-utils: open files with the default application
+	optdepends = ripdrag: drag files out to other applications
+	provides = clils
+	conflicts = clils
+	source = clils-git::git+https://github.com/prietus/clils.git
+	sha256sums = SKIP
+
+pkgname = clils-git
