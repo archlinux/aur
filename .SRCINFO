@@ -1,7 +1,7 @@
 pkgbase = chatto-desktop-bin
 	pkgdesc = Team and group chat desktop application
-	pkgver = 0.6.0
-	pkgrel = 2
+	pkgver = 0.6.1
+	pkgrel = 1
 	url = https://github.com/chattocorp/chatto
 	arch = x86_64
 	arch = aarch64
@@ -41,9 +41,9 @@ pkgbase = chatto-desktop-bin
 	options = !debug
 	source = chatto-desktop.desktop
 	sha256sums = 1cf89029fc7da60e0e1b5d1d9b2af120a65baf904e7d4509282d16e18a8d8b7e
-	source_x86_64 = https://github.com/chattocorp/chatto/releases/download/v0.6.0/chatto-desktop_0.6.0_Linux_X64.tar.gz
-	sha256sums_x86_64 = 8a84c9b511b205890d4f30f0e66f4785c8e5b70431ddfb9cd558d30a22e1928f
-	source_aarch64 = https://github.com/chattocorp/chatto/releases/download/v0.6.0/chatto-desktop_0.6.0_Linux_ARM64.tar.gz
-	sha256sums_aarch64 = 6907e45c1d4e3b201a8b58b578e2af8c50ddb6e3e5988b9aa02f17e84053b2c4
+	source_x86_64 = https://github.com/chattocorp/chatto/releases/download/v0.6.1/chatto-desktop_0.6.1_Linux_X64.tar.gz
+	sha256sums_x86_64 = 53b144aefdb43922e4ce2286a395e0c5af7b376d412a24f309d3c3f5eda24dbe
+	source_aarch64 = https://github.com/chattocorp/chatto/releases/download/v0.6.1/chatto-desktop_0.6.1_Linux_ARM64.tar.gz
+	sha256sums_aarch64 = 3d98f279623dd6aa2d224bc847156ced7a0467d71c8deaeaf4c7a8f7a403aae7
 
 pkgname = chatto-desktop-bin
