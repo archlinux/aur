@@ -107,8 +107,8 @@
 #   vtium-fonts wait until the person activates them.
 
 pkgname=vtium-fonts
-_tag=v0.1.0-alpha.14
-pkgver=0.1.0alpha.14
+_tag=v0.1.0-alpha.15
+pkgver=0.1.0alpha.15
 pkgrel=1
 pkgdesc='vtium font set catalog, and the fonts its font sets draw with'
 arch=('any')
