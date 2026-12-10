@@ -1,0 +1,18 @@
+pkgbase = pomodoro-simple-golang
+	pkgdesc = Simple Golang pomodoro timer (AI vibe coded)
+	pkgver = 0.0.1
+	pkgrel = 1
+	url = https://git.sr.ht/~atomicfs/pomodoro
+	arch = x86_64
+	license = MIT
+	makedepends = go>=2:1.27.4
+	depends = glibc
+	optdepends = libnotify: desktop notifications (notify-send)
+	optdepends = libpulse: sound (paplay)
+	optdepends = sound-theme-freedesktop: sound file
+	conflicts = pomodoro
+	options = !debug
+	source = pomodoro-simple-golang-0.0.1.tar.gz::https://git.sr.ht/~atomicfs/pomodoro/archive/v0.0.1.tar.gz
+	sha256sums = b7d9c8c9d786d2b0298342b2fa858620c2b7b4d2655575f98df780d8b4cc7243
+
+pkgname = pomodoro-simple-golang
