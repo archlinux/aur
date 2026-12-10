@@ -1,6 +1,6 @@
 pkgbase = miao-bin
 	pkgdesc = Terminal AI coding agent that works with your own model providers
-	pkgver = 0.5.35
+	pkgver = 0.5.36
 	pkgrel = 1
 	url = https://github.com/mttydev/miao
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = miao-bin
 	conflicts = miao
 	options = !strip
 	options = !debug
-	source_x86_64 = miao-0.5.35-x86_64.tar.gz::https://github.com/mttydev/miao/releases/download/v0.5.35/miao-linux-x64.tar.gz
-	sha256sums_x86_64 = 932787b0f1a01e50972e447dce78c134c3bf9f0e636cd937d4b29f8ce62f6f81
-	source_aarch64 = miao-0.5.35-aarch64.tar.gz::https://github.com/mttydev/miao/releases/download/v0.5.35/miao-linux-arm64.tar.gz
-	sha256sums_aarch64 = 08002ccdb2e93fc75f12522c9cda9fb4b2c132a4edaef617cf4198f0bb1f4e93
+	source_x86_64 = miao-0.5.36-x86_64.tar.gz::https://github.com/mttydev/miao/releases/download/v0.5.36/miao-linux-x64.tar.gz
+	sha256sums_x86_64 = 12a3e61cf6732ed38119fc74e81cda342325fd7c57a11684c281c9742972c86e
+	source_aarch64 = miao-0.5.36-aarch64.tar.gz::https://github.com/mttydev/miao/releases/download/v0.5.36/miao-linux-arm64.tar.gz
+	sha256sums_aarch64 = ba6741ab29280751810cb928350a9761235090531cd3116b8938c00cb909a1eb
 
 pkgname = miao-bin
