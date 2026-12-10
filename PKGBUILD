@@ -1,23 +1,26 @@
 # Maintainer: Eyad Sibai <eyadsibai at users dot noreply dot github dot com>
 pkgname=beam-tv-git
 _pkgname=beam-tv
-pkgver=r90.a7ed4ec
+pkgver=r103.c843afc
 pkgrel=1
 pkgdesc="Beam: control LG, Samsung, Android/Google and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux"
 arch=('any')
 url="https://github.com/eyadsibai/beam-tv"
 license=('MIT')
-depends=('python' 'uv' 'jq' 'bash' 'ffmpeg' 'yt-dlp')
+# The same programs as the Homebrew formula and the Nix flake; docs/install.md says what each is for
+depends=('python' 'uv' 'jq' 'bash' 'ffmpeg' 'yt-dlp' 'iproute2')
 makedepends=('git')
 checkdepends=()
 optdepends=(
   'avahi: find LG TVs automatically (LGwebOSTV.local)'
-  'soco-cli: Sonos volume control (BEAM_SONOS)'
   'sunshine: use the TV as a wireless Hyprland monitor (tv-screen)'
   'hyprland: wireless monitor (tv-screen)'
   'ufw: beam firewall'
-  'android-tools: Android/Google TV apps list and text typing over ADB (optional)'
   'libcec: control the TV this computer is plugged into, over HDMI-CEC (cectv)'
+  "mpv: watch the LG TV's screen (lgtv peek)"
+  "openssh: read LG Developer Mode's token (lgtv devmode)"
+  'qrencode: a QR code for the phone remote (beam web)'
+  'soco-cli: beam sonos commands beyond volume, mute and playback'
 )
 provides=("$_pkgname")
 conflicts=("$_pkgname")
@@ -39,12 +42,21 @@ package() {
   cd "$_pkgname"
   # The scripts find their shared modules at ../share/beam next to their real path,
   # so they live together under /usr/lib and /usr/bin holds links to them.
-  local lib="$pkgdir/usr/lib/$_pkgname"
-  install -Dm755 -t "$lib/bin" .local/bin/*
-  install -Dm644 -t "$lib/share/beam" .local/share/beam/*.py .local/share/beam/*.html
+  local lib="$pkgdir/usr/lib/$_pkgname" f t
+  install -Dm644 -t "$lib/share/beam" .local/share/beam/*.py .local/share/beam/*.html .local/share/beam/*.lock
   install -d "$pkgdir/usr/bin"
   for f in .local/bin/*; do
-    ln -s "/usr/lib/$_pkgname/bin/${f##*/}" "$pkgdir/usr/bin/${f##*/}"
+    t=${f##*/}
+    if [[ $t == *.lock ]]; then install -Dm644 "$f" "$lib/bin/$t"; continue; fi
+    install -Dm755 "$f" "$lib/bin/$t"
+    if [[ -f $f.lock ]]; then
+      # A uv script: uv reads its lock (the versions CI tested) beside the path it runs,
+      # so /usr/bin runs the real file rather than linking to it
+      printf '#!/bin/sh\nexec /usr/lib/%s/bin/%s "$@"\n' "$_pkgname" "$t" >"$pkgdir/usr/bin/$t"
+      chmod 755 "$pkgdir/usr/bin/$t"
+    else
+      ln -s "/usr/lib/$_pkgname/bin/$t" "$pkgdir/usr/bin/$t"
+    fi
   done
 
   # Omarchy bar plugin: per user, copied in by the user (see the install message)
