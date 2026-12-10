@@ -23,7 +23,7 @@ optdepends=(
     'python-nautilus: Dynamic cascading context menus in GNOME Files'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('dfce0dc27e46686deeb6d9bdba680abc9738cd17200737f65734573cc9fa95cb')
+sha256sums=('0c6824bc2ff77efea11676cc68986303c2b41347bdb357e212911f6dfb77f6e2')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"

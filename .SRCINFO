@@ -27,6 +27,6 @@ pkgbase = konvert
 	optdepends = qpdf: PDF page split and reorder
 	optdepends = python-nautilus: Dynamic cascading context menus in GNOME Files
 	source = konvert-0.6.0.tar.gz::https://github.com/enesehs/konvert/archive/refs/tags/v0.6.0.tar.gz
-	sha256sums = dfce0dc27e46686deeb6d9bdba680abc9738cd17200737f65734573cc9fa95cb
+	sha256sums = 0c6824bc2ff77efea11676cc68986303c2b41347bdb357e212911f6dfb77f6e2
 
 pkgname = konvert
