@@ -6,9 +6,8 @@
 # installed, installs it alone so that programs there read the entry that
 # TERM=xterm-vtium names. No package ships an entry named kmscon: the
 # kmscon-terminfo package keeps that name. The maintainer signs the tag with
-# the PGP key in validpgpkeys, and makepkg checks the tag's signature before
-# it builds. Import the key once: gpg --import keys/pgp/*.asc, or
-# gpg --recv-keys 33F9B54FD2A4B6A4110749B3BA464FC9847A832A.
+# the SSH key in keys/ssh/allowed_signers, and prepare() checks the tag's
+# signature against that file before it builds.
 #
 # pkgver is the tag without its v and without the hyphen before a
 # pre-release: v0.1.0-alpha.1 is 0.1.0alpha.1, which pacman sorts before
@@ -22,10 +21,30 @@ pkgdesc='The terminfo entry xterm-vtium, for sessions in vtium'
 arch=('any')
 url='https://github.com/vtium/vtium'
 license=('MIT')
-makedepends=('git' 'ncurses')
-source=("vtium::git+https://github.com/vtium/vtium.git#tag=${_tag}?signed")
+makedepends=('git' 'openssh' 'ncurses')
+source=("vtium::git+https://github.com/vtium/vtium.git#tag=${_tag}")
 sha256sums=('SKIP')
-validpgpkeys=('33F9B54FD2A4B6A4110749B3BA464FC9847A832A') # Aaron Bockelie <aaronsb@gmail.com>
+
+# The maintainer signs each release tag with the SSH key in
+# keys/ssh/allowed_signers. _check_signature stops the build unless the tag
+# carries an SSH signature that git verifies against that file alone, by a
+# key the file names for the namespace git. makepkg checks only PGP
+# signatures, so the source carries no ?signed. git checks the signature
+# with ssh-keygen, from openssh.
+_check_signature() {
+  local tag
+  if ! tag=$(git -C "$srcdir/vtium" cat-file tag "$_tag") ||
+    ! grep -qxF -- '-----BEGIN SSH SIGNATURE-----' <<<"$tag"; then
+    printf 'The tag %s carries no SSH signature.\n' "$_tag" >&2
+    return 1
+  fi
+  git -C "$srcdir/vtium" -c gpg.ssh.allowedSignersFile="$startdir/keys/ssh/allowed_signers" \
+    -c gpg.minTrustLevel=fully verify-tag "$_tag"
+}
+
+prepare() {
+  _check_signature
+}
 
 # Everything below is the same in vtium-terminfo-git/PKGBUILD and
 # vtium-terminfo/PKGBUILD; aur-publish refuses a package whose copy differs
