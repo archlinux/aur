@@ -1,6 +1,6 @@
 pkgbase = ins
 	pkgdesc = A powerful command-line tool for managing dotfiles, system diagnostics, and instantOS configurations
-	pkgver = 0.18.0
+	pkgver = 0.20.0
 	pkgrel = 1
 	url = https://instantos.io
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = ins
 	makedepends = rust
 	depends = glibc
 	depends = gcc-libs
-	depends = fzf
+	depends = fzf>=0.71.0
 	depends = git
 	depends = sqlite
 	optdepends = instantmenu: for graphical menus and INS Open
@@ -32,7 +32,7 @@ pkgbase = ins
 	replaces = instantupdate
 	replaces = instantwelcome
 	options = !lto
-	source = ins-0.18.0.tar.gz::https://github.com/instantOS/instantCLI/archive/refs/tags/v0.18.0.tar.gz
-	sha256sums = 8c3afe4ed51f7eff3a29b367242f9af68a9009e6a85fdc821f7074e6a822e358
+	source = ins-0.20.0.tar.gz::https://github.com/instantOS/instantCLI/archive/refs/tags/v0.20.0.tar.gz
+	sha256sums = 68a06c2aed4302905b6998f310e283339dc25d17e06876db7b92af72b0513a14
 
 pkgname = ins

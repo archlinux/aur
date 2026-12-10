@@ -1,6 +1,6 @@
 # Maintainer: paperbenni <paperbenni@gmail.com>
 pkgname=ins
-pkgver=0.18.0
+pkgver=0.20.0
 pkgrel=1
 pkgdesc="A powerful command-line tool for managing dotfiles, system diagnostics, and instantOS configurations"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('GPL-2.0-only')
 provides=('instantpacman' 'instantsettings' 'instantupdate' 'instantwelcome')
 conflicts=('instantpacman' 'instantsettings' 'instantupdate' 'instantwelcome')
 replaces=('instantpacman' 'instantsettings' 'instantupdate' 'instantwelcome')
-depends=('glibc' 'gcc-libs' 'fzf' 'git' 'sqlite')
+depends=('glibc' 'gcc-libs' 'fzf>=0.71.0' 'git' 'sqlite')
 makedepends=('rust')
 checkdepends=('ntfs-3g' 'ntfsprogs' 'ffmpeg')
 optdepends=(
@@ -20,7 +20,7 @@ optdepends=(
     'ntfs-3g: for mounting Windows NTFS partitions (dual-boot)'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/instantOS/instantCLI/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8c3afe4ed51f7eff3a29b367242f9af68a9009e6a85fdc821f7074e6a822e358')
+sha256sums=('68a06c2aed4302905b6998f310e283339dc25d17e06876db7b92af72b0513a14')
 options=('!lto')  # Disable LTO as recommended for Rust packages
 
 prepare() {
