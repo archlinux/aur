@@ -1,7 +1,7 @@
 # Maintainer: Moins Technologies Inc. <https://github.com/Moins-Technologies-Inc>
 
 pkgname=ouro-terminal
-pkgver=0.1.5
+pkgver=0.1.6
 pkgrel=1
 pkgdesc="GPU-accelerated terminal emulator with native Zellij workspaces and Atuin history (Ourio)"
 arch=('x86_64')
@@ -28,7 +28,7 @@ optdepends=(
 )
 makedepends=('cargo' 'clang' 'mold')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Moins-Technologies-Inc/Ourio/archive/refs/tags/ourio-v${pkgver}.tar.gz")
-sha512sums=('ad91ded468b4266c644e40f03cf6aca55f227af5e5feff984d66bbd6cce1eeffefa75409289881d62851048d7b7849b422d67e39df80fb0036a10de807367505')
+sha512sums=('63096f4d7bc5e01c76619af10e4571bc58deb67ca5f41eeb310aa4a03ef40dadc7e4ae06e2b3cbb6bc018dfa564fd6b20828e3642f342f5a5af76661ab5f5005')
 options=('!lto' '!debug')
 
 # The source tree selects Rust 1.100.0 (rust-toolchain.toml) and links with
