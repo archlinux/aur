@@ -1,15 +1,13 @@
 pkgbase = bdf2psf
 	pkgdesc = Debian utility to convert BDF font files to PSF format
-	pkgver = 1.249
+	pkgver = 1.250
 	pkgrel = 1
 	epoch = 1
 	url = https://packages.debian.org/unstable/bdf2psf
 	arch = any
 	license = GPL-2.0-or-later
 	depends = perl
-	source = https://deb.debian.org/debian/pool/main/c/console-setup/bdf2psf_1.249_all.deb
-	source = 0001-print-help-when-no-args-provided.patch
-	sha256sums = eea7e9f60abeee4960713b844f0d97153dc0595e5b48d327ae7ce2a8bf24d8f1
-	sha256sums = e371f17d506ff0047818489f6e8af191d6c296bcdaf8b34217ea8cfeeaff9785
+	source = https://deb.debian.org/debian/pool/main/c/console-setup/bdf2psf_1.250_all.deb
+	sha256sums = 6b833798a039c30490beeb1f545ae475bce9a94f89df4d02f3252deb3b207687
 
 pkgname = bdf2psf
