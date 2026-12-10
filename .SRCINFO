@@ -1,6 +1,6 @@
 pkgbase = fabulous-git
 	pkgdesc = A WYSIWYG notebook with an exciting paper and literature management system.
-	pkgver = 3.12.3.r0.ge563623
+	pkgver = 3.12.7.r0.gfb993ac
 	pkgrel = 1
 	url = https://fb.creatorsn.com
 	arch = any
@@ -10,16 +10,17 @@ pkgbase = fabulous-git
 	makedepends = nvm
 	makedepends = gendesk
 	makedepends = jq
+	makedepends = imagemagick
 	depends = electron37-bin
 	depends = nodejs
 	depends = python
-	provides = fabulous=3.12.3
+	provides = fabulous=3.12.7
 	conflicts = fabulous
 	source = fabulous.git::git+https://github.com/Creator-SN/Fabulous.git
 	source = fabulous.js
 	source = fabulous.sh
 	sha256sums = SKIP
-	sha256sums = 03d27412abc18434c4b7935b8cb69bcbd70c96ec7c118cf2a521369c0e083a86
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = fabulous-git
