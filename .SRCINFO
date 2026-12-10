@@ -1,6 +1,6 @@
 pkgbase = gnome-shell-extension-quick-settings-audio-panel
 	pkgdesc = Quick Settings Audio Panel GNOME Extension
-	pkgver = 106
+	pkgver = 107
 	pkgrel = 1
 	url = https://github.com/Rayzeq/quick-settings-audio-panel
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = gnome-shell-extension-quick-settings-audio-panel
 	makedepends = glib2
 	makedepends = npm
 	depends = gnome-shell
-	source = v106.zip::https://github.com/Rayzeq/quick-settings-audio-panel/releases/download/v106/quick-settings-audio-panel@rayzeq.github.io.shell-extension.zip
-	sha256sums = ea71844e212938e889c8ecc4ae75a92513def9318e20818a3073c4e9e2546e24
+	source = v107.zip::https://github.com/Rayzeq/quick-settings-audio-panel/releases/download/v107/quick-settings-audio-panel@rayzeq.github.io.shell-extension.zip
+	sha256sums = 975f4879548a54a6641d0658c6c428a6aa6a1521835bc60beb161f547aa58d39
 
 pkgname = gnome-shell-extension-quick-settings-audio-panel
