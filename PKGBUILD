@@ -6,7 +6,7 @@ pkgname=plasmazones-bin
 # pkgver/pkgrel are placeholders; CI overwrites them with the release tag
 # before publishing. See update-aur.sh in this directory.
 pkgver=3.6.0
-pkgrel=1
+pkgrel=2
 # The GitHub release the tarball is downloaded from. v$pkgver for a normal
 # release; a rebuild-only republish lives on its own v$pkgver-r$pkgrel
 # release, because a published release is immutable and cannot take new
@@ -56,7 +56,7 @@ optdepends=(
 provides=('plasmazones')
 conflicts=('plasmazones' 'plasmazones-git')
 source=("$pkgname-$pkgver-$pkgrel.tar.gz::$url/releases/download/$_release/plasmazones-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('d18100b5104461dd1d8800b977b3993636c4d4711b7504d4f21e6652b89c5490')
+sha256sums=('738d749859f46ece4f95a060bcd3c3cc21b3cc756a3bbc274c8f00f02b9edd3b')
 install=plasmazones.install
 
 package() {
