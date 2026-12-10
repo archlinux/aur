@@ -1,6 +1,6 @@
 pkgbase = beam-tv-git
-	pkgdesc = Beam: control LG, Samsung, Android/Google and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux
-	pkgver = r103.c843afc
+	pkgdesc = Beam: control LG, Samsung, Android/Google, Chromecast and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux
+	pkgver = r106.34f2d40
 	pkgrel = 1
 	url = https://github.com/eyadsibai/beam-tv
 	install = beam-tv.install
