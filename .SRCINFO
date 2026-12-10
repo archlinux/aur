@@ -1,0 +1,21 @@
+pkgbase = ram-cli
+	pkgdesc = See which app is eating your memory, as it happens
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://github.com/cesarferreira/ram
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = rust
+	makedepends = pkgconf
+	makedepends = openssl
+	makedepends = libgit2
+	depends = glibc
+	depends = gcc-libs
+	depends = libgit2
+	provides = ram
+	conflicts = ram
+	source = ram-0.4.0.crate::https://crates.io/api/v1/crates/ram-cli/0.4.0/download
+	sha256sums = d7df9cdf69df75a5689d3c48ae3358f4ea94e10673e36b264e5e714b1abe55b8
+
+pkgname = ram-cli
