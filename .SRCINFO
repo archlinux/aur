@@ -1,6 +1,6 @@
 pkgbase = urxvt-tabbedex
 	pkgdesc = Tabbed plugin for rxvt-unicode with many enhancements
-	pkgver = 26.49
+	pkgver = 26.50
 	pkgrel = 1
 	url = https://github.com/mina86/urxvt-tabbedex
 	install = urxvt-tabbedex.install
@@ -8,9 +8,9 @@ pkgbase = urxvt-tabbedex
 	license = GPL-3.0-or-later
 	makedepends = perl
 	depends = rxvt-unicode
-	source = https://github.com/mina86/urxvt-tabbedex/releases/download/v26.49/urxvt-tabbedex-26.49.tar.bz2
+	source = https://github.com/mina86/urxvt-tabbedex/releases/download/v26.50/urxvt-tabbedex-26.50.tar.bz2
 	source = urxvt-tabbedex.install
-	sha256sums = 528c6d4fed60c4d845a132d3aea4971b9aec1d647755ef57799bb3bd8f8030d8
+	sha256sums = 04ad7d4fdbe5d7e21ff39e1af172b843017a7bdf48d03062ed027114f7686ea8
 	sha256sums = 7f723f5e3509e96fab53f1653b647947ee0350dc92127c9c3e7c2579dbcd4658
 
 pkgname = urxvt-tabbedex
