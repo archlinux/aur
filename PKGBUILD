@@ -1,11 +1,11 @@
 pkgname=zournal-git
 pkgver=r59.a3e0713
-pkgrel=1
+pkgrel=2
 pkgdesc="A journal app for detective games"
 arch=('x86_64' 'aarch64')
 url="https://github.com/SimoneFelici/Zournal"
 license=('MIT')
-makedepends=('git' 'zig>=0.17.0')
+makedepends=('git' 'zig>=0.17.1')
 source=("git+${url}.git")
 sha256sums=('SKIP')
 provides=('zournal')
@@ -16,14 +16,9 @@ pkgver() {
   printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
-prepare() {
-  cd "$srcdir/Zournal"
-  ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global-cache" zig build --fetch=all
-}
-
 build() {
   cd "$srcdir/Zournal"
-  ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global-cache" zig build -Doptimize=ReleaseSafe
+  zig build -Doptimize=ReleaseSafe
 }
 
 package() {
