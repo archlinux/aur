@@ -4,7 +4,7 @@
 # Contributor: Thomas Krug <t.krug@elektronenpumpe.de>
 
 pkgname=dsview-git
-pkgver=1.6.2+r28+g60cd705
+pkgver=1.6.2+r30+g5a5e608
 pkgrel=1
 pkgdesc='An open source multi-function instrument for everyone'
 arch=($CARCH)
@@ -58,7 +58,7 @@ pkgver() {
 prepare() {
   git -C "${srcdir}/${pkgname}" clean -dfx
   cd "${srcdir}"/${pkgname}/
-  sed -i 's#MODE="0666"#TAG+="uaccess"#' DSView/DreamSourceLab.rules
+  sed -i 's#GROUP="plugdev"#GROUP="uucp"#' DSView/DreamSourceLab.rules
 }
 
 build() {

@@ -1,6 +1,6 @@
 pkgbase = dsview-git
 	pkgdesc = An open source multi-function instrument for everyone
-	pkgver = 1.6.2+r28+g60cd705
+	pkgver = 1.6.2+r30+g5a5e608
 	pkgrel = 1
 	url = http://www.dreamsourcelab.com/
 	arch = x86_64
