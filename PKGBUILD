@@ -6,7 +6,7 @@ _appname=${_gitname%code}
 pkgname=${_gitname}-bin
 pkgdesc="A terminal IDE written in Rust"
 
-pkgver=0.30.2
+pkgver=0.30.3
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,8 +29,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_gitversion}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('d0cdbd06db065eab7bdca1231fbeca81b3fa34fd89d254d2e42f9869f2865af3')
-sha256sums_aarch64=('31af1e80f1a26d36d45d1531543590761c966f63b36030756875f9aa056f2340')
+sha256sums_x86_64=('35280e731601400b5709b4669427d0c2526889bdc0cb2cd9c35c0e11482be5d6')
+sha256sums_aarch64=('38f0b622ec012aad8eab028b0511c99884ed8c0137b17e8dca7ebc6e022c68a1')
 
 
 case ${CARCH} in
