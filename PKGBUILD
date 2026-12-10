@@ -1,6 +1,6 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 pkgname=proton-gallery-git
-pkgver=0.8.0.r0.g795a562
+pkgver=0.9.0.r0.gacbb3d8
 pkgrel=1
 pkgdesc="Unofficial Proton Photos and Drive gallery with a native photo and video viewer (git main)"
 arch=('x86_64')
