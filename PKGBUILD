@@ -1,14 +1,14 @@
 # Maintainer: Axel H. <noirbizarre@gmail.com>
 #
-# Prebuilt binary package. `0.14.0`, `8a591013d54b78552051ca5070b15ddf9e9236bf9493e65fe143dfc5af056b3e` and
-# `ac402ecb74f57ca6356f7dabc927fa817dc016e334eff9f01985a6a4dd1baf95` are substituted by .github/workflows/aur.yaml from the
+# Prebuilt binary package. `0.14.1`, `3b8ea5815c020e77711e6c67d3a9f1d35b2050874106be04620cda14fb3cb2ac` and
+# `7cd393e4d48f4ad9957c51c2f3d320a0dbd119a93ff41f98c4bbea2544215b99` are substituted by .github/workflows/aur.yaml from the
 # published release assets, and the result is pushed to the AUR. Edit this
 # template, never the PKGBUILD in the AUR repository: that one is
 # regenerated at every release.
 
 pkgname=over-bin
 _pkgname=over
-pkgver=0.14.0
+pkgver=0.14.1
 pkgrel=1
 pkgdesc="A git-based file overlay manager (dotfiles as overlays) (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -34,8 +34,8 @@ options=('!strip' '!debug')
 # and the musl build exists for the systems that are not this one.
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/$pkgver/over_${pkgver}_linux-amd64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/$pkgver/over_${pkgver}_linux-arm64.tar.gz")
-sha256sums_x86_64=('8a591013d54b78552051ca5070b15ddf9e9236bf9493e65fe143dfc5af056b3e')
-sha256sums_aarch64=('ac402ecb74f57ca6356f7dabc927fa817dc016e334eff9f01985a6a4dd1baf95')
+sha256sums_x86_64=('3b8ea5815c020e77711e6c67d3a9f1d35b2050874106be04620cda14fb3cb2ac')
+sha256sums_aarch64=('7cd393e4d48f4ad9957c51c2f3d320a0dbd119a93ff41f98c4bbea2544215b99')
 
 # Fetched separately because the release archive carries no licence file, and
 # MIT is not one of the licences Arch keeps in /usr/share/licenses/common —
