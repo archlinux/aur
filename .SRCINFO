@@ -1,5 +1,5 @@
 pkgbase = mistral-vibe-desktop-bin
-	pkgdesc = Desktop client for Mistral AI Vibe (official .deb repackaged for Arch Linux)
+	pkgdesc = Desktop client for Mistral Vibe
 	pkgver = 1.9.0
 	pkgrel = 1
 	url = https://mistral.ai/products/vibe/
