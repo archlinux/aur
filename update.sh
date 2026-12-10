@@ -13,6 +13,8 @@ if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
 fi
 
 pin=$(curl -fsSL https://update.sunbird.tools/discord.json | tr -d '\n' | sed -n 's/.*"linux-x86_64": *{\([^}]*\)}.*/\1/p')
+# The entry nests a "previous" build; only the current one is wanted.
+pin=${pin%%'"previous"'*}
 field() { sed -n "s/.*\"$1\": *\"\{0,1\}\([^\", }]*\).*/\1/p" <<<"$pin"; }
 new_ver=$(field version)
 url=$(field url)
