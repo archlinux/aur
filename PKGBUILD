@@ -4,8 +4,8 @@
 # lilac tracks the 0.8.x API feed.
 pkgname=python-docvortex
 _name=docvortex
-pkgver=0.8.4
-pkgrel=3
+pkgver=0.8.6
+pkgrel=1
 pkgdesc='Fast multi-format document parsing and conversion engine (MinerU dependency)'
 arch=('x86_64')
 url='https://github.com/opendatalab/DocVortex'
@@ -52,8 +52,8 @@ optdepends=(
 makedepends=('python-build' 'python-installer' 'python-wheel')
 # PyPI publishes only wheels for docvortex; use the manylinux cp311-abi3 build.
 # Keep the original wheel filename: python -m installer parses the tags in it.
-source=("https://files.pythonhosted.org/packages/3c/c0/ae9c92733aa5d581a3db668f23d0dbdcf3be978146fb29c53cf7915d2d20/docvortex-0.8.4-cp311-abi3-manylinux_2_28_x86_64.whl")
-sha512sums=('74eea34159954adb90f544a8e73758d73b8a6678a0f9bc564c9a7b80dab8c40e66a19b309350c91d1faf7c58f2a9570b32fc302719e72a19eb2e16e5b5a52c09')
+source=("https://files.pythonhosted.org/packages/a5/4f/860e9ed59cbdc84b79a9fb6e7cadb660710c191815b3f8e82c040ee3871b/docvortex-0.8.6-cp311-abi3-manylinux_2_28_x86_64.whl")
+sha512sums=('c5596485e72a00109ac6b5e73be9d73dbbb7a1ad60df73ed311e8343b40ccfaccada4cf6c6a7072a7468850ff140a1c561b934a24eb559764bc470ee85e7675c')
 
 package() {
   python -m installer --destdir="$pkgdir" "$srcdir"/"${_name}-${pkgver}"-cp311-abi3-manylinux_2_28_x86_64.whl
