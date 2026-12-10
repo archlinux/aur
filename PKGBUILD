@@ -22,11 +22,11 @@ makedepends=(
 options=('!lto' '!debug' '!strip')
 install="${pkgname}.install"
 
-pkgver=0.6.1602
+pkgver=0.6.1641
 pkgrel=1
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/pnn64/deadsync/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('3badc91ed07fb2b1fedb73b735d07b22cde793c46ef615ed50af88b748a93113')
+sha256sums=('17a7b5511f462931e42e1937f091a5de6d8d39bf0f912883b466d72d8f1d10a9')
 
 prepare() {
     cd "${srcdir}/deadsync-${pkgver}"
@@ -41,6 +41,9 @@ build() {
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
     unset CFLAGS CXXFLAGS
+    # aws-lc-sys auto-adopts a system AWS-LC; -L/usr/lib from libdbus-sys then
+    # resolves -lcrypto to OpenSSL and the link fails. Build the vendored copy.
+    export AWS_LC_SYS_USE_SYSTEM=0
 
     export RUSTFLAGS="${RUSTFLAGS} \
         --remap-path-prefix=${srcdir}=/build/source \
@@ -78,6 +81,13 @@ package() {
 
     install -Dm755 /dev/stdin "${pkgdir}/usr/bin/deadsync" <<'EOF'
 #!/bin/sh
+# Packaged installs update through pacman; keep the in-game installer off.
+ini="${XDG_DATA_HOME:-$HOME/.local/share}/deadsync/deadsync.ini"
+if [ ! -e "$ini" ]; then
+    mkdir -p "${ini%/*}" && printf '[Options]\nUpdaterInstallEnabled=0\n' > "$ini"
+elif ! grep -qx 'UpdaterInstallEnabled=0' "$ini"; then
+    sed -i --follow-symlinks '/^UpdaterInstallEnabled[[:space:]]*=/d; /^\[Options\]/a UpdaterInstallEnabled=0' "$ini"
+fi
 exec /opt/deadsync/deadsync "$@"
 EOF
 
