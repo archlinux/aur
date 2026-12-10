@@ -12,12 +12,25 @@ depends=(
     'libudev.so'
     'libasound.so'
     'hicolor-icon-theme'
+    'libxcb'
+    'libdbus-1.so'
+    # dlopen'd by winit; X11 is the fallback even in Wayland sessions
+    'libx11'
+    'libxcursor'
+    'libxi'
+    'libxkbcommon-x11'
+)
+optdepends=(
+    'wayland: native Wayland session support'
+    'libpulse: PulseAudio audio backend'
+    'jack: JACK audio backend'
+    'zenity: folder picker when the XDG portal is unavailable'
 )
 options=('!strip')
 install="${pkgname}.install"
 
 pkgver=0.6.1641
-pkgrel=1
+pkgrel=2
 
 # NOTE: aarch64 releases use "arm64" in the asset filename, not "aarch64".
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/pnn64/deadsync/releases/download/v${pkgver}/deadsync-v${pkgver}-x86_64-linux.tar.gz")
