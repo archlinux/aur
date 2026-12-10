@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=etcd-defrag-bin
-pkgver=0.48.0
+pkgver=0.49.0
 pkgrel=1
 pkgdesc="Smarter etcd defragmentation tool"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/ahrtr/e
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/etcd-defrag-v${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/etcd-defrag-v${pkgver}-linux-arm64.tar.gz")
 sha256sums=('58cb51bbe8ddf9ad37ab00a5cbb7bbb3d06c7155cca0229056c673083b74f43e')
-sha256sums_x86_64=('883d2406283754977e221008a440b72058ab3e38725fb09e627098a0cb1d6b67')
-sha256sums_aarch64=('24100ad0fd111ed826407e6ae9999a9954ee3f5167c33f91a2861b8c4ef1e20b')
+sha256sums_x86_64=('33a9fa2c9ca95ee74331104c732fec94d348724feab8dac0a0bf7adbdac01c94')
+sha256sums_aarch64=('e139b4cb3f0915492a8b0f37ba18b37c08de02654b90fb4f9ea52e3a4e8cee90')
 
 package() {
   local _dir
