@@ -1,6 +1,6 @@
 pkgbase = zen-browser-bin
 	pkgdesc = Official package for Zen, a privacy-focused, feature packed Firefox-based web browser
-	pkgver = 1.25.1b
+	pkgver = 1.26b
 	pkgrel = 1
 	url = https://github.com/zen-browser/desktop
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = zen-browser-bin
 	optdepends = pulse-native-provider: Audio support
 	optdepends = speech-dispatcher: Text-to-Speech
 	optdepends = hunspell-en_US: Spell checking, American English
-	provides = zen-browser=1.25.1b
+	provides = zen-browser=1.26b
 	conflicts = zen-browser
 	options = !strip
 	source = zen-browser.sh
@@ -28,9 +28,9 @@ pkgbase = zen-browser-bin
 	sha256sums = 642bcde5b15fddb712d10ed53299781108a265432237ab27a96c5c5c489718db
 	sha256sums = bfb347f0e0f6baccaf3b7b51b19a25e5b745d836734cec38611b32af842897f6
 	sha256sums = fd9572d178ea1a5edf427ca85bad3fb2d83be2e250e62bad13951d70d977bd0f
-	source_x86_64 = zen-browser-1.25.1b-1-x86_64.tar.xz::https://github.com/zen-browser/desktop/releases/download/1.25.1b/zen.linux-x86_64.tar.xz
-	sha256sums_x86_64 = 366cc544f6b4b041815e7f4752edc2b491e6a8b0a943d2bcb04fe7cd945aff29
-	source_aarch64 = zen-browser-1.25.1b-1-aarch64.tar.xz::https://github.com/zen-browser/desktop/releases/download/1.25.1b/zen.linux-aarch64.tar.xz
-	sha256sums_aarch64 = d2b81cc229a29a61d7873d9ac36b3279a5440a9a81cfcc475356b23d0e3d6c0b
+	source_x86_64 = zen-browser-1.26b-1-x86_64.tar.xz::https://github.com/zen-browser/desktop/releases/download/1.26b/zen.linux-x86_64.tar.xz
+	sha256sums_x86_64 = 2996c430c1d3e69cc0e18d562d42beaf10749a6b44c8f9104e145cee1e7f951d
+	source_aarch64 = zen-browser-1.26b-1-aarch64.tar.xz::https://github.com/zen-browser/desktop/releases/download/1.26b/zen.linux-aarch64.tar.xz
+	sha256sums_aarch64 = 15beb0ae577bf3d8338e89cf21c0841a233519b3ad8dd35aa399e52d11409539
 
 pkgname = zen-browser-bin
