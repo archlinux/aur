@@ -1,6 +1,6 @@
 # Maintainer: Nathan Chere <aur@nathanchere.com.au>
 pkgname="livebook"
-pkgver=0.19.11
+pkgver=0.19.12
 pkgrel=1
 pkgdesc="Automate code & data workflows with interactive Elixir notebooks"
 arch=('any')
