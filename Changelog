@@ -1,9 +1,16 @@
 -------------------------------------------------------
  Changelog    : ssl-mgr
- Tags         : 8.2.0 ➙ 8.5.0
-              : 2026-12-02 ➙ 2026-12-09
+ Tags         : 8.0.2 ➙ 8.6.0
+              : 2026-10-07 ➙ 2026-12-10
               : 6 tags. See Docs for full changelog
 -------------------------------------------------------
+
+ 2026-12-10   : 8.6.0
+              - **8.6.0**
+                * Fix html output
+                  Long lines were wrapped at 80 columns.
+ 2026-12-09   ⋯
+              - rst format fix for Changes-recent.rst
 
  2026-12-09   : 8.5.0
               - * Better output
@@ -23,7 +30,7 @@
                   - New dependency python-rich
                   - Note that while this touches a lot of files most are trivial changes to output loggin/messaging
 
- 2026-12-05   : 8.4.0, origin/master
+ 2026-12-05   : 8.4.0
               - **8.4.0**
                 * PQC : Add support for ML-DSA keys
                   - N.B. These are not yet supported by letsencrypt
@@ -49,3 +56,7 @@
                   /usr/lib/python3.14/site-packages/ssl_mgr/crypto_base/crypto_types.py:78:
                   CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release.
                   Use a more modern signature algorithm.
+
+ 2026-10-07   : 8.0.2
+              - **8.0.2**
+                * Documentation available on readthedocs https://ssl-mgr.readthedocs.io
