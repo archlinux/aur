@@ -1,6 +1,6 @@
 pkgbase = uqportal-bin
 	pkgdesc = uQ's file manager, file picker and Open with dialog (an xdg-desktop-portal backend) in the uQ theme (prebuilt)
-	pkgver = 0.17.0
+	pkgver = 0.18.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqportal
 	install = uqportal-bin.install
@@ -32,14 +32,15 @@ pkgbase = uqportal-bin
 	optdepends = btrfs-progs: format drives as Btrfs
 	optdepends = gvfs-smb: Windows and NAS shares
 	optdepends = oysterav: flagged files and the last scan shown in each folder
+	optdepends = uqexec: Windows programs and Wine prefixes on the right-click menu (0.1.7 or later)
 	optdepends = uq: Files page in uQ Settings
-	provides = uqportal=0.17.0
+	provides = uqportal=0.18.0
 	conflicts = uqportal
 	conflicts = uq<0.3.41
-	noextract = uqportal-0.17.0-1-x86_64.pkg.tar.zst
+	noextract = uqportal-0.18.0-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = uqportal-0.17.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.17.0/uqportal-0.17.0-1-x86_64.pkg.tar.zst
-	sha256sums = 51d289fd43c57d9df6ebabdb11224714a10970190a435c522bc2281503206a56
+	source = uqportal-0.18.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.18.0/uqportal-0.18.0-1-x86_64.pkg.tar.zst
+	sha256sums = 89adf1d9d34ca618a5c0de97ccf6c8909edcf1f8d4ae1b5874ea36c142598c8e
 
 pkgname = uqportal-bin
