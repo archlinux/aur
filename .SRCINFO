@@ -1,6 +1,6 @@
 pkgbase = massiveeq-git
 	pkgdesc = Per-device parametric EQ for PipeWire, with a GTK4 editor
-	pkgver = 1.1.0.r293.gef9653d
+	pkgver = 1.1.0.r295.gd9666de
 	pkgrel = 1
 	url = https://github.com/massiveadam/massiveeq
 	install = massiveeq.install
