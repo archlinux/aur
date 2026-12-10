@@ -1,6 +1,6 @@
 pkgbase = photocraft
 	pkgdesc = vibe coded clean-room reimplementation of Adobe Photoshop
-	pkgver = 0.24.4
+	pkgver = 0.24.5
 	pkgrel = 1
 	url = https://getartcraft.com/apps/photocraft
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = photocraft
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
-	source = https://github.com/storytold/photocraft/archive/refs/tags/v0.24.4/photocraft-0.24.4.tar.gz
-	sha256sums = 36cb40591d333d432527cff6ce46dc7063f8014b120dac4f1b54dd111d91bae6
+	source = https://github.com/storytold/photocraft/archive/refs/tags/v0.24.5/photocraft-0.24.5.tar.gz
+	sha256sums = d0a6d1a4774d4b1d878531538e6dcb4db36a57ec866d77ec4ecab440a78e8d94
 
 pkgname = photocraft
 	depends = glibc
