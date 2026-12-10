@@ -1,8 +1,8 @@
 # Maintainer: Nythera Dev <https://github.com/Nythera-Dev>
-# nythera-revision: 72766ec75007e31ddd2adc8087f04160db546460
+# nythera-revision: bebbe5e4cf6cbc77c95fb1eb0fe83d942a80755d
 _pkgname=nythera-files
 pkgname=${_pkgname}-git
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc='Nythera Files native Wayland file manager'
 arch=(x86_64)
@@ -31,7 +31,8 @@ sha256sums=(SKIP)
 
 build() {
   arch-meson "$srcdir/$_pkgname" "$srcdir/build" -Dtests=disabled -Darchives=enabled \
-    -Djemalloc=enabled -Dnative_optimizations=false --libexecdir=lib
+    -Djemalloc=enabled -Dnative_optimizations=false \
+    -Dabout_package_version="${epoch:+$epoch:}${pkgver}-${pkgrel}" --libexecdir=lib
   meson compile -C "$srcdir/build"
 }
 
@@ -39,7 +40,7 @@ package() {
   meson install -C "$srcdir/build" --no-rebuild --destdir "$pkgdir"
   install -Dm644 "$srcdir/$_pkgname/packaging/arch/dev.nythera.FileManager.desktop" \
     "$pkgdir/usr/share/applications/dev.nythera.FileManager.desktop"
-  install -Dm644 "$srcdir/$_pkgname/files-assets/concepts/nythera-files-icon.png" \
+  install -Dm644 "$srcdir/$_pkgname/files-assets/concepts/nythera-files-icon-git.png" \
     "$pkgdir/usr/share/pixmaps/dev.nythera.FileManager.png"
   install -Dm644 "$srcdir/$_pkgname/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
