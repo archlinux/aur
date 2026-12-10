@@ -1,18 +1,18 @@
 pkgbase = scdr-bin
 	pkgdesc = Process scheduling and priority daemon for EEVDF and sched_ext kernels (prebuilt)
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/scdr
 	arch = x86_64
 	license = MPL-2.0
-	noextract = scdr-0.7.0-1-x86_64.pkg.tar.zst
-	noextract = scx-devbox-0.7.0-1-x86_64.pkg.tar.zst
+	noextract = scdr-0.8.0-1-x86_64.pkg.tar.zst
+	noextract = scx-devbox-0.8.0-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = scdr-0.7.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.7.0/scdr-0.7.0-1-x86_64.pkg.tar.zst
-	source = scx-devbox-0.7.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.7.0/scx-devbox-0.7.0-1-x86_64.pkg.tar.zst
-	sha256sums = c63b5654d6be98ba7534cb109c636c726dadf8d6de42d586553dd2dc75ec18e8
-	sha256sums = 581b438ea9d0248a969d0b185e236d33fc7e952e55a77f8b91ac51fd87135cbb
+	source = scdr-0.8.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.8.0/scdr-0.8.0-1-x86_64.pkg.tar.zst
+	source = scx-devbox-0.8.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.8.0/scx-devbox-0.8.0-1-x86_64.pkg.tar.zst
+	sha256sums = 0018f651891630e82d5950b9492877cd16598e83be89aaf38c94d4111a1e4a0c
+	sha256sums = c0b3b2bf5cb01ac53af316a8eaea5c5c3f2e09e9ac4d1cbc9ace93962d27c53c
 
 pkgname = scdr-bin
 	pkgdesc = Process scheduling and priority daemon for EEVDF and sched_ext kernels (prebuilt)
@@ -32,7 +32,7 @@ pkgname = scdr-bin
 	optdepends = plasma-workspace: the SCDR panel widget in KDE Plasma
 	optdepends = kquickcharts: live graphs in the Plasma panel widget
 	optdepends = kcmutils: settings pages of the Plasma panel widget
-	provides = scdr=0.7.0
+	provides = scdr=0.8.0
 	conflicts = scdr
 	conflicts = uq<0.3.41
 
@@ -43,6 +43,6 @@ pkgname = scx-devbox-bin
 	depends = glibc
 	depends = libbpf
 	optdepends = scdr: per-process hints (batch builds, latency slices, nice) and focus hints
-	provides = scx-devbox=0.7.0
+	provides = scx-devbox=0.8.0
 	conflicts = scx-devbox
 	conflicts = uq<0.3.41
