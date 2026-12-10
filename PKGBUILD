@@ -1,4 +1,4 @@
-# Maintainer: RamazanBerk20 <119219364+RamazanBerk20@users.noreply.github.com>
+# Maintainer: RamazanBerk <119219364+RamazanBerk20@users.noreply.github.com>
 pkgname=erazer-control-bin
 pkgver=0.1.0
 pkgrel=1
