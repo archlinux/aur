@@ -1,6 +1,6 @@
 pkgbase = appofholding
 	pkgdesc = AppImage manager: menu integration, updates, launch options and sandboxing
-	pkgver = 0.13.1
+	pkgver = 0.13.2
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/appofholding
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = appofholding
 	conflicts = oysterav<0.5.0
 	conflicts = uq<0.3.41
 	options = !lto
-	source = appofholding-0.13.1.tar.gz::https://github.com/asafelobotomy/appofholding/archive/refs/tags/v0.13.1.tar.gz
-	sha256sums = 74939a28319f6bfc1404335b852383a93ea13000df50246efe9568e0eb8b0517
+	source = appofholding-0.13.2.tar.gz::https://github.com/asafelobotomy/appofholding/archive/refs/tags/v0.13.2.tar.gz
+	sha256sums = 51617db3e6b65ef6aae18c82db4f28b997fc3dae27772e3f1bcd35fcf291ed0d
 
 pkgname = appofholding
