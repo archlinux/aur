@@ -3,8 +3,8 @@
 # Repository: https://github.com/minpeter/aur-epic-games-launcher-bin
 
 pkgname=epic-games-launcher-bin
-pkgver=0.132.0
-_commit=g6db2b82
+pkgver=0.133.0
+_commit=g3dfbc8d
 pkgrel=1
 pkgdesc="Official Epic Games Store launcher (Preview)"
 arch=('x86_64')
@@ -36,7 +36,7 @@ options=('!debug' '!strip')
 _deb="EpicGamesLauncher-${pkgver}-${_commit}-x86_64.deb"
 source=("${_deb}::https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/${pkgver}%2B${_commit}/Linux/EpicGamesLauncher-x86_64.deb")
 noextract=("${_deb}")
-sha256sums=('2e71dee1dfa02bdac99ab183269b539179bfe1ba38e79ac5e224bf65da20f3ef')
+sha256sums=('b07417b49edc3eec15b3390bb512a036672f334eed7f4d3bcbcfb24945c35dfa')
 
 prepare() {
   rm -rf "${srcdir}/deb"
