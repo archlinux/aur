@@ -1,0 +1,26 @@
+# Runtime-only data and SDK log directories
+d /opt/ivms-4200/UserData 2775 root ivms-4200 -
+a+ /opt/ivms-4200/UserData - - - - d:group:ivms-4200:rwx
+d /opt/ivms-4200/iVMS-4200Client/Client/SDKLOG 2775 root ivms-4200 -
+a+ /opt/ivms-4200/iVMS-4200Client/Client/SDKLOG - - - - d:group:ivms-4200:rwx
+d /opt/ivms-4200/iVMS-4200Client/Server/SDKLOG 2775 root ivms-4200 -
+a+ /opt/ivms-4200/iVMS-4200Client/Server/SDKLOG - - - - d:group:ivms-4200:rwx
+
+# Packaged non-ELF data subdirectories (kept root:root 0775 in package so ACL mask matches st_mode)
+a+ /opt/ivms-4200/iVMS-4200Client/Client/maintain - - - - group::r-x,group:ivms-4200:rwx,d:group::r-x,d:group:ivms-4200:rwx
+a+ /opt/ivms-4200/iVMS-4200Client/Client/iVMS-4200.AlarmCenter.C/maintain - - - - group::r-x,group:ivms-4200:rwx,d:group::r-x,d:group:ivms-4200:rwx
+a+ /opt/ivms-4200/iVMS-4200Client/Client/iVMS-4200.DeviceManagement.C/maintain - - - - group::r-x,group:ivms-4200:rwx,d:group::r-x,d:group:ivms-4200:rwx
+a+ /opt/ivms-4200/iVMS-4200Client/Client/iVMS-4200.Video.C/maintain - - - - group::r-x,group:ivms-4200:rwx,d:group::r-x,d:group:ivms-4200:rwx
+a+ /opt/ivms-4200/iVMS-4200Client/Client/iVMS-4200.Video.C/WidgetLayout - - - - group::r-x,group:ivms-4200:rwx,d:group::r-x,d:group:ivms-4200:rwx
+a+ /opt/ivms-4200/iVMS-4200Client/Server/maintain - - - - group::r-x,group:ivms-4200:rwx,d:group::r-x,d:group:ivms-4200:rwx
+a+ /opt/ivms-4200/iVMS-4200Client/Server/iVMS-4200.AlarmCenter.S/maintain - - - - group::r-x,group:ivms-4200:rwx,d:group::r-x,d:group:ivms-4200:rwx
+a+ /opt/ivms-4200/iVMS-4200Client/Server/iVMS-4200.DeviceManagement.S/maintain - - - - group::r-x,group:ivms-4200:rwx,d:group::r-x,d:group:ivms-4200:rwx
+a+ /opt/ivms-4200/iVMS-4200Client/Server/iVMS-4200.DeviceManagement.S/Package - - - - group::r-x,group:ivms-4200:rwx,d:group::r-x,d:group:ivms-4200:rwx
+a+ /opt/ivms-4200/iVMS-4200Client/Server/iVMS-4200.DeviceManagement.S/Reflect - - - - group::r-x,group:ivms-4200:rwx,d:group::r-x,d:group:ivms-4200:rwx
+
+# Packaged runtime-writable config files (kept root:root 0664 in package and listed in backup)
+a+ /opt/ivms-4200/iVMS-4200Client/Client/Player/Setup.xml - - - - group::r--,group:ivms-4200:rw-
+a+ /opt/ivms-4200/iVMS-4200Client/Client/iVMS-4200.Video.C/WidgetLayout/CustomWidgetLayout.xml - - - - group::r--,group:ivms-4200:rw-
+a+ /opt/ivms-4200/iVMS-4200Client/Server/iVMS-4200.DeviceManagement.S/CloudP2PSetup.xml - - - - group::r--,group:ivms-4200:rw-
+a+ /opt/ivms-4200/iVMS-4200Client/Server/iVMS-4200.DeviceManagement.S/Package/Package.xml - - - - group::r--,group:ivms-4200:rw-
+a+ /opt/ivms-4200/iVMS-4200Client/Server/iVMS-4200.DeviceManagement.S/Reflect/ReflectTable.xml - - - - group::r--,group:ivms-4200:rw-

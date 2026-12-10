@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=iVMS-4200
+Name[zh_CN]=iVMS-4200客户端
+Comment=Hikvision iVMS-4200 Video Management Client
+Comment[zh_CN]=海康威视 iVMS-4200 视频监控客户端
+Exec=ivms-4200
+Icon=ivms-4200
+Terminal=false
+StartupNotify=true
+StartupWMClass=iVMS-4200.Framework-C
+Categories=AudioVideo;Video;

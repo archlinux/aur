@@ -1,0 +1,4 @@
+post_install() {
+    printf '==> Add your user to the "ivms-4200" group and re-login to run ivms-4200:\n'
+    printf '    sudo usermod -aG ivms-4200 <username>\n'
+}

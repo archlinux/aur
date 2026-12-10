@@ -1,0 +1,29 @@
+# Fix SIGABRT double-free on iVMS-4200.Framework.S exit
+#
+# Upstream compiled the same PermissionDefination.cpp translation unit into
+# both Server/libCommonMethod.so and Server/libFrameworklib.S.so, exporting
+# identical strong BSS definitions for 13 global std::map objects
+# (g_mapTuple*Permission[abi:cxx11]).
+#
+# Because libFrameworklib.S.so has DT_NEEDED libCommonMethod.so, ELF dynamic
+# symbol interposition resolves all 13 GOT entries in both libraries to the
+# single set of addresses in libCommonMethod.so. At startup, both libraries'
+# _GLOBAL__sub_I_PermissionDefination.cpp construct the 13 maps in-place at
+# those same addresses (leaking the first set of RB-tree nodes) and register
+# duplicate __cxa_atexit destructors. On exit, libFrameworklib.S.so frees the
+# RB-tree nodes first, and libCommonMethod.so then frees the same already-freed
+# nodes in std::_Rb_tree::_M_erase(), triggering a glibc double-free SIGABRT.
+#
+# Skipping _GLOBAL__sub_I_PermissionDefination.cpp in libFrameworklib.S.so
+# (which performs only those 13 map initializations and __cxa_atexit calls)
+# leaves libCommonMethod.so as the sole constructor and destructor.
+#
+# Equivalent source change (Server/libFrameworklib.S.so):
+#   Do not compile duplicate PermissionDefination.cpp into libFrameworklib.S.so;
+#   rely on the identical symbols already initialized by DT_NEEDED libCommonMethod.so.
+
+--- libFrameworklib.S.so
+
+@ 0x0e91b0  ; _GLOBAL__sub_I_PermissionDefination.cpp (VA 0xe91b0)
+- e9 7b ee ff ff  ; jmp 0xe8030 (__static_initialization_and_destruction_0)
++ c3 90 90 90 90  ; ret ; nop ; nop ; nop ; nop

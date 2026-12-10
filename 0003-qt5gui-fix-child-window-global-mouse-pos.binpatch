@@ -1,0 +1,57 @@
+# Fix Qt 5.9.6 child-window global mouse/enter/wheel coordinates on HiDPI
+#
+# Reference: QTBUG-62614 / QTBUG-57993
+#
+# QWindowSystemInterface::handle{Mouse,Enter,Wheel}Event() only converts
+# native globalPos using `window->screen()` (which accounts for screen origin)
+# when `window->isTopLevel()` is true. For native child windows (titlebar,
+# tab bar, home panel), Qt falls back to a screen-less conversion without
+# screen->origin(), corrupting globalPos on screens with non-zero origin and
+# causing unclickable areas and jumping window drags.
+#
+# Equivalent Qt source change (qtbase/src/gui/kernel/qwindowsysteminterface.cpp):
+#   - if (window && window->isTopLevel())
+#   + if (window)
+#         globalPoint = QHighDpi::fromNativePixels(globalPoint, window);
+
+--- libQt5Gui.so.5
+
+@ 0x113be1  ; handleMouseEvent<DefaultDelivery>+0x61 (after call QWindow::isTopLevel; test al, al)
+- 0f 85 c9 00 00 00  ; jne 0x113cb0
++ e9 ca 00 00 00 90  ; jmp 0x113cb0 ; nop
+
+@ 0x1128b1  ; handleMouseEvent<SynchronousDelivery>+0x61
+- 0f 85 c9 00 00 00  ; jne 0x112980
++ e9 ca 00 00 00 90  ; jmp 0x112980 ; nop
+
+@ 0x111581  ; handleMouseEvent<AsynchronousDelivery>+0x61
+- 0f 85 c9 00 00 00  ; jne 0x111650
++ e9 ca 00 00 00 90  ; jmp 0x111650 ; nop
+
+@ 0x112e99  ; handleEnterEvent<DefaultDelivery>+0x49
+- 0f 85 a9 00 00 00  ; jne 0x112f48
++ e9 aa 00 00 00 90  ; jmp 0x112f48 ; nop
+
+@ 0x111b69  ; handleEnterEvent<SynchronousDelivery>+0x49
+- 0f 85 a9 00 00 00  ; jne 0x111c18
++ e9 aa 00 00 00 90  ; jmp 0x111c18 ; nop
+
+@ 0x110839  ; handleEnterEvent<AsynchronousDelivery>+0x49
+- 0f 85 a9 00 00 00  ; jne 0x1108e8
++ e9 aa 00 00 00 90  ; jmp 0x1108e8 ; nop
+
+@ 0x10c1ae  ; handleWheelEvent+0x8e
+- 0f 85 cc 04 00 00  ; jne 0x10c680
++ e9 cd 04 00 00 90  ; jmp 0x10c680 ; nop
+
+@ 0x10c276  ; handleWheelEvent+0x156
+- 0f 85 e4 02 00 00  ; jne 0x10c560
++ e9 e5 02 00 00 90  ; jmp 0x10c560 ; nop
+
+@ 0x10c366  ; handleWheelEvent+0x246
+- 0f 85 64 01 00 00  ; jne 0x10c4d0
++ e9 65 01 00 00 90  ; jmp 0x10c4d0 ; nop
+
+@ 0x10c447  ; handleWheelEvent+0x327
+- 0f 85 a3 01 00 00  ; jne 0x10c5f0
++ e9 a4 01 00 00 90  ; jmp 0x10c5f0 ; nop

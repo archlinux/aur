@@ -1,0 +1,133 @@
+# Fix Server tray context menu positioning and dialog monitor placement
+#
+# Problem 1 (wrong tray context menu position on KDE Plasma Wayland / HiDPI):
+#   CFrameworkMgr::init() calls QSystemTrayIcon::setVisible(true) before
+#   initMenu() (and setContextMenu()) is ever called. Under KDE Plasma, Qt's
+#   QDBusTrayIcon registers /StatusNotifierItem with Menu=/NO_DBUSMENU, so
+#   right-clicking falls back to StatusNotifierItem.ContextMenu(x, y) ->
+#   CFrameworkMgr::onActivated(Context) -> m_pMenu->popup(QCursor::pos()).
+#   Under XWayland, XQueryPointer() cannot track pointer motion over native
+#   Wayland Plasma panels, returning a stale X11 cursor position (plus Qt 5.9.6
+#   multi-monitor HiDPI mismatch).
+#
+#   Fix: Defer setVisible(true) to the end of CFrameworkMgr::init() and call
+#   initMenu() + initMainWindow() beforehand so QDBusTrayIcon registers with
+#   Menu=/MenuBar (com.canonical.dbusmenu). Plasma then renders a native
+#   Wayland context menu directly at the tray icon on the current monitor.
+#
+# Problem 2 (exit/port dialogs always appear on primary monitor):
+#   When CMainWindow is hidden (triggered from tray menu), onCloseApp(),
+#   onEditPort(), and onModifyPort() compute:
+#     QRect rc = QApplication::desktop()->screenGeometry(this);
+#     dlg->move((rc.width() - W) / 2, (rc.height() - H) / 2);
+#   which queries the hidden CMainWindow (always screen 0) AND omits +rc.x()/+rc.y().
+#   Even without move(), QDialog::showEvent() calls QDialog::adjustPosition()
+#   against the hidden parent (again forcing primary-screen PPosition).
+#
+#   Fix:
+#   - Clear Qt::WA_Moved instead of calling move() in the hidden-CMainWindow
+#     branches of onEditPort() and onModifyPort(); in onCloseApp(), skip move()
+#     when hidden, create CWaringDlg with parent=nullptr, and destroy/clear
+#     m_pWaringDlg after exec() returns (with a re-entry guard while open) so
+#     re-opening the exit dialog never reuses a cached X11 window on an old monitor.
+#   - Rebind showEvent in the vtable relocations of CMainWindow, CEditPort,
+#     CEditOnePort, CEditPortDlg, and CWaringDlg from QDialog::showEvent to
+#     QWidget::showEvent so QDialog::adjustPosition() does not force PPosition
+#     on the primary monitor, letting KWin place the dialog on the active screen.
+
+--- iVMS-4200.Framework.S
+
+# 1. Skip premature QSystemTrayIcon::setVisible(true) in CFrameworkMgr::init()
+@ 0x0252a5  ; CFrameworkMgr::init()+0x155 (VA 0x4252a5)
+- e8 c6 70 ff ff  ; call QSystemTrayIcon::setVisible(bool)@plt
++ 90 90 90 90 90  ; nop x5
+
+# 2. Redirect end-of-init ~Connection() call to trampoline at VA 0x431530
+@ 0x0253e8  ; CFrameworkMgr::init()+0x298 (VA 0x4253e8)
+- e8 a3 76 ff ff  ; call QMetaObject::Connection::~Connection()@plt
++ e8 43 c1 00 00  ; call 0x431530 (trampoline)
+
+# 3. In CMainWindow::onCloseApp():
+#    - Guard re-entry while m_pWaringDlg is open and always allocate a fresh
+#      CWaringDlg when m_pWaringDlg == nullptr (0x031489 -> stub @ 0x43155b).
+#    - Skip broken primary-screen move() when CMainWindow is hidden (0x431514).
+#    - Destroy and clear m_pWaringDlg after exec() returns (0x031577 -> stub @
+#      0x431516) so subsequent opens get a fresh X11 window on the active screen.
+#    - Host the CFrameworkMgr::init() trampoline at VA 0x431530 in the freed space.
+@ 0x031489  ; CMainWindow::onCloseApp()+0x19 (VA 0x431489)
+- 0f 84 41 01 00 00  ; je 0x4315d0
++ e9 cd 00 00 00 90  ; jmp 0x43155b ; nop
+
+@ 0x031514  ; CMainWindow::onCloseApp()+0xa4..+0xf6 (VA 0x431514..0x431566)
+- e8 07 a3 fe ff 48 89 ee 48 89 c7 e8 1c ad fe ff
+- 48 8b bd 38 02 00 00 89 d1 48 c1 fa 20 29 c1 48 c1 f8 20 29 c2
+- 8d b1 99 fe ff ff 81 ea c5 00 00 00 89 f1 89 d0
+- c1 e9 1f c1 e8 1f 01 f1 48 89 de 01 c2 d1 f9 d1 fa
+- 89 4c 24 40 89 54 24 44 e8 39 ab fe ff
++ eb 51                 ; jmp 0x431567           (skip move() when hidden)
++ 41 89 c4              ; [post-exec @ 0x431516] mov %eax, %r12d
++ 31 ff                 ; xor %edi, %edi
++ 48 87 bd 38 02 00 00  ; xchg %rdi, 0x238(%rbp) (take & clear m_pWaringDlg)
++ e8 69 83 01 00        ; call CWaringDlg::~CWaringDlg() [deleting dtor @ 0x449890]
++ 41 83 fc 01           ; cmp $0x1, %r12d        (QDialog::Accepted?)
++ eb 4d                 ; jmp 0x43157a           (je accepted / return)
++ 90 90 90              ; pad to VA 0x431530
++ 48 83 ec 08           ; [trampoline @ 0x431530] sub $0x8, %rsp
++ e8 57 b5 fe ff        ; call QMetaObject::Connection::~Connection()@plt
++ 48 89 ef              ; mov %rbp, %rdi         (CFrameworkMgr*)
++ e8 bf 26 ff ff        ; call CFrameworkMgr::initMenu()
++ 48 89 ef              ; mov %rbp, %rdi         (CFrameworkMgr*)
++ e8 97 29 ff ff        ; call CFrameworkMgr::initMainWindow()
++ 48 8b 7d 30           ; mov 0x30(%rbp), %rdi   (m_pTrayIcon)
++ be 01 00 00 00        ; mov $0x1, %esi         (true)
++ 48 83 c4 08           ; add $0x8, %rsp
++ e9 15 ae fe ff        ; jmp QSystemTrayIcon::setVisible(bool)@plt
++ 74 73                 ; [re-entry @ 0x43155b] je 0x4315d0 (alloc if nullptr)
++ eb 1d                 ; jmp 0x43157c           (already open -> return)
++ 90 90 90 90 90 90 90 90  ; pad to VA 0x431567
+
+@ 0x031577  ; CMainWindow::onCloseApp()+0x107 (VA 0x431577)
+- 83 f8 01  ; cmp $0x1, %eax
++ eb 9d 90  ; jmp 0x431516 (destroy m_pWaringDlg & compare) ; nop
+
+# 4. Pass parent=nullptr to CWaringDlg in CMainWindow::onCloseApp()
+@ 0x0315da  ; CMainWindow::onCloseApp()+0x16a (VA 0x4315da)
+- 48 89 ee  ; mov %rbp, %rsi  (parent = this)
++ 31 f6 90  ; xor %esi, %esi ; nop  (parent = nullptr)
+
+# 5. Clear Qt::WA_Moved instead of move() in hidden branch of onEditPort()
+@ 0x0331ce  ; CMainWindow::onEditPort()+0x2ee (VA 0x4331ce)
+- 89 8c 24 b0 01 00 00 89 94 24 b4 01 00 00 e8 bf 8e fe ff
++ be 2b 00 00 00 31 d2 e8 06 8f fe ff 90 90 90 90 90 90 90
+
+# 6. Clear Qt::WA_Moved instead of move() in hidden branches of onModifyPort()
+@ 0x0340d2  ; CMainWindow::onModifyPort()+0x442 (VA 0x4340d2)
+- 89 8c 24 b0 00 00 00 89 94 24 b4 00 00 00 e8 bb 7f fe ff
++ be 2b 00 00 00 31 d2 e8 02 80 fe ff 90 90 90 90 90 90 90
+
+@ 0x034442  ; CMainWindow::onModifyPort()+0x7b2 (VA 0x434442, restart CWaringDlg)
+- 89 8c 24 88 00 00 00 89 94 24 8c 00 00 00 e8 4b 7c fe ff
++ be 2b 00 00 00 31 d2 e8 92 7c fe ff 90 90 90 90 90 90 90
+
+# 7. Rebind showEvent vtable relocations (.rela.dyn) from QDialog::showEvent
+#    (sym 0x205) to QWidget::showEvent (sym 0x03a) so QDialog::adjustPosition()
+#    does not force primary-screen PPosition hints.
+@ 0x015564  ; .rela.dyn for CMainWindow vtable @ 0x487048
+- 05 02 00 00
++ 3a 00 00 00
+
+@ 0x01557c  ; .rela.dyn for CEditPort vtable @ 0x4872e0
+- 05 02 00 00
++ 3a 00 00 00
+
+@ 0x015594  ; .rela.dyn for CEditOnePort vtable @ 0x487560
+- 05 02 00 00
++ 3a 00 00 00
+
+@ 0x0155ac  ; .rela.dyn for CEditPortDlg vtable @ 0x4877e0
+- 05 02 00 00
++ 3a 00 00 00
+
+@ 0x0155c4  ; .rela.dyn for CWaringDlg vtable @ 0x487e80
+- 05 02 00 00
++ 3a 00 00 00

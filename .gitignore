@@ -1,0 +1,8 @@
+pkg/
+src/
+*.deb
+*.log
+*.pkg.tar*
+*.src.tar*
+.ruff_cache/
+__pycache__/

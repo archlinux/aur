@@ -1,0 +1,23 @@
+# Suppress false-positive "屏幕分辨率改变，重启客户端后生效。" modal dialog
+#
+# clientframework::CMainWindow::OnDeskTopChangeTip() compares the current
+# screen's geometry and logical DPI against the previously recorded screen.
+# When the window is moved onto another monitor with a different resolution or
+# scaling factor, it mistakes the monitor switch for a system resolution change
+# and pops up a blocking CWarningDlg::ShowMessageInfo() dialog.
+#
+# Equivalent C++ source change (MainWindow.cpp:807):
+#   m_lastGeom = geom;
+#   m_lastScreen = scr;
+#   - if (!m_bNotified && changed) {
+#   -     CWarningDlg::ShowMessageInfo(title, tr("iVMS-4200_Client.dkdjdfjhffllyy562f.msg"), ...);
+#   - }
+#   + // Jump directly to cleanup/return at 0x57a13f (keeping m_lastGeom/m_lastScreen updated).
+
+--- iVMS-4200.Framework-C
+
+@ 0x17a2e2  ; clientframework::CMainWindow::OnDeskTopChangeTip()+0x452 (VA 0x57a2e2)
+- 4c 8d 65 b0     ; lea -0x50(%rbp), %r12
+- 4c 89 e7        ; mov %r12, %rdi
++ e9 58 fe ff ff  ; jmp 0x57a13f  (cleanup QList<QScreen*> and return)
++ 90 90           ; nop ; nop

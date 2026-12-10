@@ -1,0 +1,20 @@
+# Allow dragging custom titlebar across monitors on HiDPI multi-monitor setups
+#
+# iVMSGUIToolkit::CFancyTitle::mouseMoveEvent() implements custom client-side
+# window dragging via QWidget::move(), clamping event->globalPos() through
+# iVMSGUIToolkit::GetAvailablePoint(QPoint). Under Qt 5.9.6 HiDPI scaling,
+# screen origins stay in physical pixels while screen sizes are divided by DPR,
+# creating a logical-coordinate gap between adjacent monitors. Crossing the
+# screen edge drops globalPos into that gap and GetAvailablePoint() clamps it
+# right back to the original screen edge.
+#
+# Equivalent C++ source change:
+#   - QPoint pt = iVMSGUIToolkit::GetAvailablePoint(event->globalPos());
+#   + QPoint pt = event->globalPos();
+#   window->move(pt - m_dragOffset);
+
+--- libiVMSGUIToolkit.so
+
+@ 0x25b005  ; iVMSGUIToolkit::CFancyTitle::mouseMoveEvent(QMouseEvent*)+0x4f5 (VA 0x25b005)
+- e8 f6 b3 f1 ff  ; call iVMSGUIToolkit::GetAvailablePoint(QPoint)@plt
++ 48 89 f8 90 90  ; mov %rdi, %rax ; nop ; nop  (return input QPoint unchanged)

@@ -1,0 +1,88 @@
+# Fix Client CMainWindow startup monitor and off-screen placement
+#
+# Problem:
+#   In main(), CMainWindow::show() is immediately followed (synchronously, before
+#   app.exec() receives KWin's ConfigureNotify) by CMainWindow::InitTabOnceAfterShow()
+#   -> CMainWindow::InitTab().
+#   - On first launch (IsLoadSuccess() == false), InitTab() queries
+#     QApplication::desktop()->screenGeometry(this) (always primary screen 0 before
+#     ConfigureNotify) and calls:
+#       this->move((rc.width() - 1280) / 2, (rc.height() - 800) / 2);
+#     omitting +rc.x() and +rc.y(). On multi-monitor HiDPI layouts where the primary
+#     screen has a non-zero Y origin (e.g. y=+719), QWindow::setGeometry() maps
+#     native_y = origin.y + (y - origin.y) * dpr, pushing the upper half of the
+#     window off-screen above the monitor.
+#   - On subsequent launches (IsLoadSuccess() == true), CClientRestoreManager resets
+#     out-of-bounds geometries to (0, 0) on screen 0, and InitTab() unconditionally
+#     calls this->move(prop->x, prop->y) across all three restore branches, either
+#     forcing CMainWindow back to the primary/previous monitor or pushing it off-screen
+#     at y=0. Furthermore, maximized restore calls ShowSize(-1, -1) -> ShowMaximized()
+#     synchronously before ConfigureNotify, maximizing onto screen 0 instead of the
+#     active monitor.
+#
+# Fix:
+#   - Remove all four CMainWindow::move() calls in CMainWindow::InitTab() so
+#     QWindowPrivate::positionAutomatic remains true, letting KWin place CMainWindow
+#     cleanly on the current active monitor (matching the splash screen).
+#   - Defer maximized restore ShowSize(-1, -1) via QTimer::singleShotImpl(100 ms,
+#     m_pMainDragFrame, ...) hosted in the freed space of the first-launch move()
+#     block so ShowMaximized() runs after KWin places the window and maximizes on
+#     the active monitor.
+
+--- iVMS-4200.Framework-C
+
+# 1. Skip CMainWindow::move() in maximized restore branch of CMainWindow::InitTab()
+@ 0x1786b1  ; CMainWindow::InitTab()+0x81 (VA 0x5786b1)
+- e8 4a 63 f3 ff  ; call QWidget::move(QPoint const&)@plt
++ 90 90 90 90 90  ; nop x5
+
+# 2. Defer ShowSize(-1, -1) via QTimer::singleShotImpl(100ms) in CMainWindow::InitTab()
+@ 0x1786c8  ; CMainWindow::InitTab()+0x98..+0xaa (VA 0x5786c8..0x5786da)
+- ba ff ff ff ff 49 8b bd 88 00 00 00 89 d6 e8 65 f1 fe ff
++ bf 18 00 00 00  ; mov $0x18, %edi
++ e8 5e 80 f3 ff  ; call operator new(unsigned long)@plt (0x4b0730)
++ e8 99 05 00 00  ; call scheduleDeferredMax @ 0x578c70
++ 90 90 90 90     ; nop x4
+
+# 3. Skip CMainWindow::move() in non-maximized restore branch of CMainWindow::InitTab()
+@ 0x178c03  ; CMainWindow::InitTab()+0x5d3 (VA 0x578c03)
+- e8 f8 5d f3 ff  ; call QWidget::move(QPoint const&)@plt
++ 90 90 90 90 90  ; nop x5
+
+# 4. Skip screenGeometry(this) + broken move() in first-launch branch of InitTab()
+#    (preserving %r14 = -0x50(%rbp)), and host deferredMaxImpl @ 0x578c50 and
+#    scheduleDeferredMax @ 0x578c70 in the freed space.
+@ 0x178c4a  ; CMainWindow::InitTab()+0x61a..+0x66d (VA 0x578c4a..0x578c9d)
+- e8 01 38 f3 ff 4c 89 ee 48 89 c7 e8 f6 64 f3 ff
+- 4c 89 ef 89 d1 48 c1 fa 20 29 c1 48 c1 f8 20 29 c2
+- 8d b1 01 fb ff ff 8d 82 e1 fc ff ff 89 f1 89 c2
+- c1 e9 1f c1 ea 1f 01 f1 01 d0 d1 f9 d1 f8
+- 89 4d b0 89 45 b4 48 8d 45 b0 48 89 c6 49 89 c6 e8 62 5d f3 ff
++ 4c 8d 75 b0           ; lea -0x50(%rbp), %r14
++ eb 4e                 ; jmp 0x578c9e
++ 85 ff                 ; [deferredMaxImpl @ 0x578c50] test %edi, %edi
++ 74 13                 ; je 0x578c67 (Destroy)
++ 83 ff 01              ; cmp $0x1, %edi
++ 75 16                 ; jne 0x578c6f (other ops -> ret)
++ 48 8b 7e 10           ; mov 0x10(%rsi), %rdi  (CBaseDragFrame*)
++ 83 ca ff              ; or $-1, %edx
++ 89 d6                 ; mov %edx, %esi
++ e9 d9 eb fe ff        ; jmp CBaseDragFrame::ShowSize(int, int) (0x567840)
++ 48 89 f7              ; [Destroy @ 0x578c67] mov %rsi, %rdi
++ e9 11 21 f3 ff        ; jmp operator delete(void*)@plt (0x4aad80)
++ c3                    ; [ret @ 0x578c6f] ret
++ 49 8b 95 88 00 00 00  ; [scheduleDeferredMax @ 0x578c70] mov 0x88(%r13), %rdx
++ 48 8d 0d d2 ff ff ff  ; lea deferredMaxImpl(%rip), %rcx (0x578c50)
++ c7 00 01 00 00 00     ; movl $1, (%rax)       (QSlotObjectBase::m_ref = 1)
++ 48 89 48 08           ; mov %rcx, 0x8(%rax)   (m_impl)
++ 48 89 50 10           ; mov %rdx, 0x10(%rax)  (payload = m_pMainDragFrame)
++ 48 89 c1              ; mov %rax, %rcx        (slotObj)
++ 31 f6                 ; xor %esi, %esi        (Qt::PreciseTimer)
++ bf 64 00 00 00        ; mov $0x64, %edi       (100 ms)
++ e9 55 7b f3 ff        ; jmp QTimer::singleShotImpl@plt (0x4b07f0)
++ 90 90 90              ; pad to VA 0x578c9e
+
+# 5. Skip CMainWindow::move() in small-screen restore branch of CMainWindow::InitTab()
+@ 0x179025  ; CMainWindow::InitTab()+0x9f5 (VA 0x579025)
+- e8 d6 59 f3 ff  ; call QWidget::move(QPoint const&)@plt
++ 90 90 90 90 90  ; nop x5

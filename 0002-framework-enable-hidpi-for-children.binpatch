@@ -1,0 +1,24 @@
+# Enable HighDPI propagation to child component processes
+#
+# In clientframework::CClientConfigManager::isEnableHighDPI(), member
+# `m_bEnableHighDPI` (this+0x1b) defaults to false and is never populated on
+# Linux. As a result, Framework-C passes 0 to child component processes
+# (Video.C, DeviceManagement.C, AlarmCenter.C), which then set
+# Qt::AA_DisableHighDpiScaling while Framework-C runs with
+# Qt::AA_EnableHighDpiScaling, making all embedded child pages render with tiny
+# fonts on HiDPI displays.
+#
+# Equivalent C++ source change:
+#   bool CClientConfigManager::isEnableHighDPI() {
+#   -   return m_bEnableHighDPI;
+#   +   return true;
+#   }
+
+--- iVMS-4200.Framework-C
+
+@ 0x36c1c0  ; clientframework::CClientConfigManager::isEnableHighDPI() (VA 0x76c1c0)
+- 0f b6 47 1b     ; movzbl 0x1b(%rdi), %eax
+- c3              ; ret
+- 90              ; nop
++ b8 01 00 00 00  ; mov $0x1, %eax
++ c3              ; ret

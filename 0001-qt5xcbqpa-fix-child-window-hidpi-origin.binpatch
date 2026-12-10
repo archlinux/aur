@@ -1,0 +1,20 @@
+# Fix Qt 5.9.6 child-window HiDPI origin bug in QXcbWindow::create()
+#
+# Reference: QTBUG-55654 / QTBUG-60040
+#
+# In the `parent != nullptr` branch of QXcbWindow::create(), Qt 5.9.6
+# erroneously calls QHighDpiScaling::origin(parentScreen) and subtracts the
+# screen origin from parent-relative child window coordinates. On multi-monitor
+# HiDPI setups where the screen has a non-zero origin (e.g. y=+719), native
+# child X11 windows get shifted off-screen by `-origin`, causing large
+# unclickable regions.
+#
+# Equivalent Qt source change (qtbase/src/plugins/platforms/xcb/qxcbwindow.cpp):
+#   - QPoint origin = QHighDpiScaling::origin(parentScreen);
+#   + QPoint origin(0, 0);
+
+--- libQt5XcbQpa.so.5
+
+@ 0x055f5a  ; QXcbWindow::create()+0x8a (VA 0x55f5a)
+- e8 51 eb fd ff  ; call QHighDpiScaling::origin(QPlatformScreen const*)@plt
++ 31 c0 90 90 90  ; xor eax, eax ; nop ; nop ; nop  (QPoint(0, 0) in rax)
