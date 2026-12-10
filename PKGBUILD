@@ -1,7 +1,7 @@
 # Contributor: Nguyễn Quang Minh <minhnbnt at gmail dot com>
 
 pkgname=pyrefly-bin
-pkgver=1.5.2 # datasource=github-tags depName=facebook/pyrefly
+pkgver=1.5.3 # datasource=github-tags depName=facebook/pyrefly
 pkgrel=1
 pkgdesc='A faster Python type checker written in Rust'
 provides=('pyrefly')
@@ -14,9 +14,9 @@ source_aarch64=("https://open-vsx.org/api/meta/pyrefly/linux-arm64/${pkgver}/fil
 source_armv7h=("https://open-vsx.org/api/meta/pyrefly/linux-armhf/${pkgver}/file/meta.pyrefly-${pkgver}@linux-armhf.vsix")
 source_x86_64=("https://open-vsx.org/api/meta/pyrefly/linux-x64/${pkgver}/file/meta.pyrefly-${pkgver}@linux-x64.vsix")
 
-sha256sums_aarch64=('b902a3dd4ebb0652e12a6039b75aac85910fbacb689d23b064c87679a8447683')
-sha256sums_armv7h=('7c948eaa8e2b82d08a6090711502e04ac5b03336f11a1cb2dc27e8d6d623bbea')
-sha256sums_x86_64=('e9c34cfb30f6e45bc24bbaecee8da0b2b0626f16d22f4e08214bcc2b7d834969')
+sha256sums_aarch64=('35d98aa7e666974fbbe8213fb52d9ab6eb1253b9bbeced3072bd6707613a4c7d')
+sha256sums_armv7h=('9f76dc290a5b3487b68cfcbffdc57d7bbf038ad611bdcc6a01f0b0391f38ef9c')
+sha256sums_x86_64=('005f08270f3a7f28c734b822c804153af6d4df99f9d5c7601ca12f3768ffdb3a')
 
 package() {
 
