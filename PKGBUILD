@@ -13,7 +13,7 @@ _tvver=0.29.2+rocm10.2.0
 _taver=2.11.1+rocm10.2.0
 _tritonver=3.9.0+git0a6e13e6.rocm10.2.0
 pkgver=2.15.0
-pkgrel=1
+pkgrel=2
 pkgdesc='AMD prebuilt PyTorch 2.15.0 + ROCm 10.2 with gfx942 kernels'
 arch=('x86_64')
 url='https://repo.amd.com/rocm/'
@@ -52,15 +52,15 @@ optdepends=(
   'python-psutil: triton testing utilities / torch test internals'
 )
 provides=(
-  'python-pytorch'
-  'python-torchvision'
-  'python-torchaudio'
-  'python-triton'
+  "python-pytorch=$_torchver"
+  "python-torchvision=$_tvver"
+  "python-torchaudio=$_taver"
+  "python-triton=$_tritonver"
   # Virtual meta package: this package is the gfx942 implementation
   # of the torch-on-ROCm stack. Arch-neutral consumers (funasr-rocm-git,
   # mineru-rocm, ...) depend on the virtual name and let the user
   # pick an implementation at install time.
-  'python-pytorch-rocm-arch-bundle'
+  "python-pytorch-rocm-arch-bundle=$pkgver"
 )
 conflicts=('python-pytorch-rocm-arch-bundle' 'python-pytorch' 'python-torchvision' 'python-torchaudio' 'python-triton'
            'python-pytorch-rocm' 'python-pytorch-opt-rocm' 'python-pytorch-rocm-gfx942-bin'
@@ -78,12 +78,12 @@ source=(
 )
 # Source aliases keep canonical wheel filenames so python -m installer can
 # parse compatibility tags from them.
-sha512sums=(  '1c7feb72b62bf243617359b3ed9e7f318d87d542bcc25b8dae93ad090a3bc5e02df229ad4bd19a65d2cb2712c014b01530c4aca0430abf977db418f1f8bd0447'
-  '7b3279d8bf6ee4776f4207978763eac7fe1d880a31077d41cecb0ab92273ebd6ef715104ba1820d37fb727adbddb461faac5adc3bc6b17f3b989deaf29926444'
-  '8ad626f6a8a551e7ae23af047e2d224e03af1797d2feb32c1592b80482b5f1fbd61ea9ba2d04fbab4d2ff97015637861fe2789b4cc5ae3e67253a86eae313571'
-  'c4bb1bfc21904ad8c398e12205d8f138a661391ca53ed5e0f0a268745d7f8944158bc0e7b6a6666fcb3bc6db71ce0a4581e80b7a43d3507d8863cce410a2a54b'
-  '70a9932acc402c810bcf34c6209051da0169ed64e387591bbd97a7903cf5c6ad37c9dcc2d387c4a084f8fbd7be32283d4c7b21209d702f428690d9ad0002d859'
-  '02851132b233b41a7c2e06d795b79ae845029fd5ae7f3f48d3a68c332ee4faf70892ce3aebe3d91936bd3dc7227fe57c029655076bcc88239dbc1ec7a1e1a43a')
+sha512sums=('1c7feb72b62bf243617359b3ed9e7f318d87d542bcc25b8dae93ad090a3bc5e02df229ad4bd19a65d2cb2712c014b01530c4aca0430abf977db418f1f8bd0447'
+            '7b3279d8bf6ee4776f4207978763eac7fe1d880a31077d41cecb0ab92273ebd6ef715104ba1820d37fb727adbddb461faac5adc3bc6b17f3b989deaf29926444'
+            '8ad626f6a8a551e7ae23af047e2d224e03af1797d2feb32c1592b80482b5f1fbd61ea9ba2d04fbab4d2ff97015637861fe2789b4cc5ae3e67253a86eae313571'
+            'c4bb1bfc21904ad8c398e12205d8f138a661391ca53ed5e0f0a268745d7f8944158bc0e7b6a6666fcb3bc6db71ce0a4581e80b7a43d3507d8863cce410a2a54b'
+            '70a9932acc402c810bcf34c6209051da0169ed64e387591bbd97a7903cf5c6ad37c9dcc2d387c4a084f8fbd7be32283d4c7b21209d702f428690d9ad0002d859'
+            '02851132b233b41a7c2e06d795b79ae845029fd5ae7f3f48d3a68c332ee4faf70892ce3aebe3d91936bd3dc7227fe57c029655076bcc88239dbc1ec7a1e1a43a')
 
 
 package() {
