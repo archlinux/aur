@@ -3,8 +3,8 @@
 # install (binary, desktop entry, icons, SDK, license).
 pkgname=cheatgear-bin
 _pkgname=cheatgear
-pkgver=1.8.0
-pkgrel=3
+pkgver=1.8.1
+pkgrel=1
 pkgdesc="Game memory editing and reverse-engineering toolkit"
 arch=('x86_64')
 url="https://cheatgear.com"
@@ -15,8 +15,8 @@ provides=('cheatgear')
 # make the meta package uninstallable.
 options=('!strip' '!debug')
 install=cheatgear-bin.install
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/CheatGear/cg/releases/download/v1.8.0/cheatgear-v1.8.0-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('f3a5703042c0896020bd842e0975dc4b1eb496e177acf18be486c92e5763f69c')
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/CheatGear/cg/releases/download/v1.8.1/cheatgear-v1.8.1-x86_64-unknown-linux-gnu.tar.gz")
+sha256sums=('6b441cb630a6e5cc259472a123e93f9bbc9bb5430935563f1419fd14fb951dd1')
 
 package() {
   cp -a "${srcdir}/usr" "${pkgdir}/"
