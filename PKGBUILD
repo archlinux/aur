@@ -1,7 +1,7 @@
 # Maintainer: Santiago Burgos <santiago.burgos1089@gmail.com>
 
 pkgname=mint-x-icons
-pkgver=1.8.1
+pkgver=1.8.2
 pkgrel=1
 pkgdesc='A mint/metal theme based on mintified versions of Clearlooks Revamp, Elementary and Faenza'
 arch=('any')
@@ -15,7 +15,7 @@ depends=(
 )
 options=(!strip)
 source=("${_url}/${pkgname}_${pkgver}.tar.xz")
-sha256sums=('52cc9783e3bc3a46c6435c342c093c0215b68f05d177e0f9bf8599eca540c582')
+sha256sums=('1294e7f36128fba4d6c870be368f43d009b79031bffef6e55d8a83b2f412de1e')
 
 package() {
     cd "${srcdir}"/"${pkgname}"
