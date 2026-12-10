@@ -1,0 +1,17 @@
+[Unit]
+Description=Alternative front-end for GitHub written in Go.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=gothub
+Group=gothub
+SyslogIdentifier=gothub
+EnvironmentFile=/etc/gothub.env
+WorkingDirectory=/usr/share/gothub-git/
+ExecStart=/usr/share/gothub-git/gothub serve
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

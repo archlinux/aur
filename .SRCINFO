@@ -1,0 +1,21 @@
+pkgbase = gothub-git
+	pkgdesc = Alternative front-end for GitHub written in Go.
+	pkgver = r509.64c79f2
+	pkgrel = 1
+	url = https://codeberg.org/gothub/gothub
+	arch = x86_64
+	license = AGPL-3.0-only
+	makedepends = go
+	makedepends = git
+	provides = gothub
+	conflicts = gothub
+	conflicts = gothub-git
+	backup = etc/gothub.env
+	source = gothub-git::git+https://codeberg.org/gothub/gothub.git
+	source = gothub.service
+	source = gothub.sysusers
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = gothub-git
