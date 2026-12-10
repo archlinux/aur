@@ -5,8 +5,8 @@
 
 _name=msal
 pkgname=python-$_name
-pkgver=1.39.0
-pkgrel=2
+pkgver=1.40.0
+pkgrel=1
 pkgdesc="Authenticate with Microsoft Entra (Azure Active Directory) accounts using OAuth2 and OpenID Connect"
 arch=('any')
 url="https://github.com/AzureAD/microsoft-authentication-library-for-python"
@@ -22,8 +22,8 @@ checkdepends=('python-pytest'
               'python-pytest-benchmark'
               'python-perf_baseline')
 optdepends=('python-pymsalruntime: broker')
-source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('0228c50e8c55d846f3882d535d06f986d37fac20f7a2f52f908632beccc851f3')
+source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('230f5d26ca9cf6280e54bc2cab0f50bb62d767f6b612c1efcd393b010cbcdd9f')
 
 build() {
   cd "microsoft-authentication-library-for-python-$pkgver"
