@@ -1,6 +1,6 @@
 pkgbase = kiraws
 	pkgdesc = Kira web server, a simple yet flexible and scalable web server written in python
-	pkgver = 1.7.3.2
+	pkgver = 1.7.3.3
 	pkgrel = 1
 	url = https://gitlab.com/linuxbombay/kira
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = kiraws
 	license = GPL
 	makedepends = unzip
 	depends = python
-	source = https://gitlab.com/linuxbombay/kira/-/archive/1.7.3.2/kira-1.7.3.2.tar.bz2
-	sha256sums = bb2d460a5c4c1ad94d177163b295e327a7632c8df7b400b529d79f053353c475
+	source = https://gitlab.com/linuxbombay/kira/-/archive/1.7.3.3/kira-1.7.3.3.tar.bz2
+	sha256sums = 21429ebb9fde8d28999a01f1c09221c1e92f62a1beb60a44ec89c657e7c14d89
 
 pkgname = kiraws
