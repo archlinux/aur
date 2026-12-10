@@ -10,8 +10,8 @@
 # 也不 provides miyu，不冒充那个包。
 
 pkgname=miyu-core
-_version=2026.12.0-rc.12
-pkgver=2026.12.0rc12
+_version=2026.12.0
+pkgver=2026.12.0
 pkgrel=1
 pkgdesc='Miyu, an AI assistant that runs on your own computer: the core and the command line'
 arch=('x86_64' 'aarch64')
@@ -25,8 +25,8 @@ conflicts=('miyu<2026')
 options=('!strip' '!debug')
 source_x86_64=("miyu-core-${_version}-linux-x86_64.tar.gz::${url}/releases/download/v${_version}/miyu-core-${_version}-linux-x86_64.tar.gz")
 source_aarch64=("miyu-core-${_version}-linux-aarch64.tar.gz::${url}/releases/download/v${_version}/miyu-core-${_version}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('43d488de0cab59277f527f4f5ff7ffe61ce0fb27b1bb4c66881bcb61984ba468')
-sha256sums_aarch64=('b4a1cf99541e0608680025be3eb793d48ac2bae701f4ad0350d340696cebf585')
+sha256sums_x86_64=('b8127c71f4024c9a8f0b595926eb9ee2f2efb7d003693681b68dcb0b367998e6')
+sha256sums_aarch64=('de91c42e1716839868f8b2302c50c620d4cde644105467478e6bb3e7f948ec3e')
 
 package() {
   local dir="miyu-core-${_version}-linux-${CARCH}"
