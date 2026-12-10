@@ -24,6 +24,7 @@ package() {
         --exclude .BUILDINFO \
         --exclude .MTREE \
         --exclude .PKGINFO \
+        --exclude .INSTALL \
         -C "${pkgdir}"
 }
 
