@@ -3,7 +3,7 @@
 _pkgauthor=rqlite
 _pkgname=rqlite
 pkgname=${_pkgname}-bin
-pkgver=10.9.0
+pkgver=10.9.1
 pkgrel=1
 pkgdesc="A lightweight, distributed relational database, which uses SQLite as its storage engine"
 
@@ -22,7 +22,7 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
 source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linux-amd64.tar.gz")
 sha256sums=('eebaac1ed2a0deece5e8ea39c679bd2c8813aa8da3ec95cdda953b95ce349629'
             'dc7b0efea3e1a97f5ffdf1e6a0f6acdf46dfa59d8943bb3a1120e92263a0b901')
-sha256sums_x86_64=('6945fcc90d07f7289ebd7052435b03c2403d87cd8dfceabafc0b0c904bd4285a')
+sha256sums_x86_64=('42dc158302ff99b09b3e9c411873ee0b52f73793372f9cbc8c646c901fa8d1ad')
 
 
 package() {
