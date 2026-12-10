@@ -1,7 +1,7 @@
 # Maintainer: Nathan Chere <aur@nathanchere.com.au>
 pkgname=grayjay-bin
-pkgver=20
-pkgrel=2
+pkgver=25
+pkgrel=1
 pkgdesc="Grayjay Desktop - follow creators, not platforms (privacy- and freedom-respecting client for YouTube, Rumble, Twitch, Spotify etc)"
 arch=('x86_64')
 url="https://grayjay.app/desktop/"
@@ -14,7 +14,7 @@ install=grayjay-bin.install
 _filename="Grayjay.Desktop-linux-x64-v${pkgver}"
 source=("${_filename}.zip::https://updater.grayjay.app/Apps/Grayjay.Desktop/${pkgver}/${_filename}.zip"
         "Grayjay-${pkgver}-LICENSE.md::https://raw.githubusercontent.com/futo-org/Grayjay.Desktop/5cd07f79a7c9f64cd5eca174bdae36b04d1064c9/LICENSE.md")
-sha256sums=('cf35fbd4adb19b4a65bc7095dbc28648c4e024438d2cf77078b3fee3a14f9b30'
+sha256sums=('18ccf42faaa11f9752d7613ad89c3fe80c5afdf0402814221a0e166ea2e54e6b'
             '4d8522558ced82190b4b7e2d86d0955e4dc910d0fbb8eb2f01eed7cacd4f94ef')
 
 package() {
