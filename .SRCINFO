@@ -1,6 +1,6 @@
 pkgbase = konvert-bin
 	pkgdesc = Fast, lightweight, native right-click file converter and optimizer for Linux (prebuilt binary)
-	pkgver = 0.5.2
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/enesehs/konvert
 	arch = x86_64
@@ -20,11 +20,13 @@ pkgbase = konvert-bin
 	optdepends = libreoffice-fresh: DOCX/UDF to PDF conversion (soffice)
 	optdepends = potrace: Vector tracing for SVG output
 	optdepends = oxipng: Lossless PNG optimization
+	optdepends = qpdf: PDF page split and reorder
+	optdepends = python-nautilus: Dynamic cascading context menus in GNOME Files
 	provides = konvert
 	conflicts = konvert
-	source_x86_64 = konvert-bin-0.5.2-x86_64.tar.gz::https://github.com/enesehs/konvert/releases/download/v0.5.2/konvert-v0.5.2-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 4393295a81c68f3a8c1afabcc5a3076efad4a6ec3cb49d81dad878b144a6026c
-	source_aarch64 = konvert-bin-0.5.2-aarch64.tar.gz::https://github.com/enesehs/konvert/releases/download/v0.5.2/konvert-v0.5.2-linux-aarch64.tar.gz
-	sha256sums_aarch64 = e4724b6362ce17e9b35d382c605faf116f9808010d0e2c61a24e1715b176e09f
+	source_x86_64 = konvert-bin-0.6.0-x86_64.tar.gz::https://github.com/enesehs/konvert/releases/download/v0.6.0/konvert-v0.6.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 2ebbf08bf090068c686720a4253a163b5ba74288742d801eb27900fe326660e3
+	source_aarch64 = konvert-bin-0.6.0-aarch64.tar.gz::https://github.com/enesehs/konvert/releases/download/v0.6.0/konvert-v0.6.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 46aa5b68399581fbff4f9324b53374fe272ac207aa2fe5c27d473c0c43d93d83
 
 pkgname = konvert-bin

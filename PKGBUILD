@@ -1,6 +1,6 @@
 # Maintainer: enesehs <enesehs@protonmail.com>
 pkgname=konvert-bin
-pkgver=0.5.2
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Fast, lightweight, native right-click file converter and optimizer for Linux (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -18,13 +18,15 @@ optdepends=(
     'libreoffice-fresh: DOCX/UDF to PDF conversion (soffice)'
     'potrace: Vector tracing for SVG output'
     'oxipng: Lossless PNG optimization'
+    'qpdf: PDF page split and reorder'
+    'python-nautilus: Dynamic cascading context menus in GNOME Files'
 )
 provides=('konvert')
 conflicts=('konvert')
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/konvert-v$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/konvert-v$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('4393295a81c68f3a8c1afabcc5a3076efad4a6ec3cb49d81dad878b144a6026c')
-sha256sums_aarch64=('e4724b6362ce17e9b35d382c605faf116f9808010d0e2c61a24e1715b176e09f')
+sha256sums_x86_64=('2ebbf08bf090068c686720a4253a163b5ba74288742d801eb27900fe326660e3')
+sha256sums_aarch64=('46aa5b68399581fbff4f9324b53374fe272ac207aa2fe5c27d473c0c43d93d83')
 
 package() {
     local pkg_dir="$srcdir/konvert-v${pkgver}-linux-${CARCH}"
