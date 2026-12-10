@@ -1,0 +1,36 @@
+# Fix build with OpenCV 5: include <opencv2/features.hpp> for goodFeaturesToTrack
+# In OpenCV 5 goodFeaturesToTrack moved from <opencv2/imgproc.hpp> to
+# <opencv2/features.hpp>; the three files below use it but only included
+# imgproc.hpp (OpenCV 4). Same fix as upstream already uses in
+# src/privacy/PlateTracking.cpp. Reported upstream by the AUR maintainer.
+# Applies to orbis-reframe 0.12.0.
+--- a/lib/orbis-core/orbis-core/stab/ImageTurnTracker.cpp
++++ b/lib/orbis-core/orbis-core/stab/ImageTurnTracker.cpp
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: MIT OR Apache-2.0
+ #include <orbis-core/stab/ImageTurnTracker.h>
+ 
++#include <opencv2/features.hpp> // goodFeaturesToTrack (imgproc before 5)
+ #include <opencv2/imgproc.hpp>
+ #include <opencv2/video/tracking.hpp>
+ 
+--- a/lib/orbis-core/orbis-core/stab/ResidualPanEstimator.cpp
++++ b/lib/orbis-core/orbis-core/stab/ResidualPanEstimator.cpp
+@@ -4,6 +4,7 @@
+ #include <orbis-core/stab/GyroStabilizer.h> // orbiscore::leanWindowFromStrength
+ 
+ #include <opencv2/core.hpp>
++#include <opencv2/features.hpp> // goodFeaturesToTrack (imgproc before 5)
+ #include <opencv2/features2d.hpp>
+ #include <opencv2/imgproc.hpp>
+ #include <opencv2/video.hpp>
+--- a/lib/orbis-core/orbis-core/stab/SyncEstimator.cpp
++++ b/lib/orbis-core/orbis-core/stab/SyncEstimator.cpp
+@@ -9,6 +9,7 @@
+ #include <limits>
+ #include <numbers>
+ 
++#include <opencv2/features.hpp> // goodFeaturesToTrack (imgproc before 5)
+ #include <opencv2/features2d.hpp>
+ #include <opencv2/imgproc.hpp>
+ #include <opencv2/video/tracking.hpp>

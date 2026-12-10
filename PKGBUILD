@@ -2,7 +2,7 @@
 
 pkgname=orbis-reframe
 pkgver=0.12.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Native Linux editor for 360° footage'
 arch=('x86_64')
 url='https://github.com/Schabo/orbis-reframe'
@@ -38,11 +38,20 @@ optdepends=(
 )
 source=(
   "$url/releases/download/v$pkgver/$pkgname-$pkgver-source.tar.xz"
+  'opencv5-features-include.patch'
 )
 sha256sums=(
   'a496109e9f7cf9dd189e0b2e4a2f47af381cf816a5c4b3331c577e5eacb1dec6'
+  '476834c4dccc086e70e462ea0e7d86ceb5509a3841f67718e7f55d6c296d5eb1'
 )
 # Wayland + Vulkan GPU required at runtime (NVIDIA tested upstream; AMD/Intel best-effort).
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  # OpenCV 5: goodFeaturesToTrack moved from <opencv2/imgproc.hpp> to
+  # <opencv2/features.hpp>; fixed upstream in PlateTracking.cpp already.
+  patch -Np1 -i "$srcdir/opencv5-features-include.patch"
+}
 
 build() {
   local cmake_options=(
