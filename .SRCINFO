@@ -1,6 +1,6 @@
 pkgbase = ofdgo
 	pkgdesc = Native cross-platform pure-Go OFD / PDF / XPS rendering and viewing tool (with virtual printer)
-	pkgver = 1.3.7
+	pkgver = 1.3.8
 	pkgrel = 1
 	url = https://github.com/xiaoqidun/ofdgo
 	install = ofdgo.install
@@ -16,9 +16,9 @@ pkgbase = ofdgo
 	conflicts = ofdgo
 	conflicts = ofdgo-printer
 	options = !debug
-	source = ofdgo::git+https://github.com/xiaoqidun/ofdgo.git#tag=v1.3.7
+	source = ofdgo::git+https://github.com/xiaoqidun/ofdgo.git#tag=v1.3.8
 	source = ofdgo.install
-	sha256sums = 7e08683dd109c6a13cd6eb2b64d4c6c004cd812690a04796ad496e660d22ce7b
+	sha256sums = cdc87a1c41b26bb7f9d6152967480c1e8392ea02e8190da71ef4bb8848d85914
 	sha256sums = 49cd0bf7ce53fdea69f65ac4f9be5b13842cea8d6349a3a9c767ea2a716f9c8b
 
 pkgname = ofdgo
