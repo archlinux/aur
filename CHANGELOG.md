@@ -9,10 +9,17 @@ If this project saves you or your company time, consider [sponsoring](https://gi
 
 <!-- ## [Unreleased] -->
 
+## [2.27.3] - 2026-12-09
+
+### Changed
+- Colors in journal are according Adwaita palette
+- UX Unit's browser statistics are more reactive to width changes
+- UX Unit's browser search panel is more reactive to width changes
+
 ## [2.27.2] - 2026-12-07
 
 ### Changed
-- Smooter unit loading in browser
+- Smoother unit loading in browser
 - Russian translation
 
 ### Fixed
@@ -21,7 +28,7 @@ If this project saves you or your company time, consider [sponsoring](https://gi
 ## [2.27.1] - 2026-12-02
 
 ### Added
-- Include update metadata for appimage [Issue 90](https://github.com/plrigaux/sysd-manager/issues/90)
+- Include update metadata for Appimage [Issue 90](https://github.com/plrigaux/sysd-manager/issues/90)
 - Add a proxy switch for updating Systemd Manager properties
 
 ### Changed
@@ -77,12 +84,12 @@ If this project saves you or your company time, consider [sponsoring](https://gi
 - Russian translation
 
 ### Fixed
-- Provide a Flatpak workaround regading the no unit returned issues
+- Provide a Flatpak workaround regarding the no unit returned issues
 
 ## [2.24.6] - 2026-10-30
 
 ### Fixed
-- Provide a Flatpak workaround regading the no unit returned issues
+- Provide a Flatpak workaround regarding the no unit returned issues
 
 ## [2.24.5] - 2026-10-28
 
