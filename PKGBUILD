@@ -1,5 +1,5 @@
 pkgname=samba-util-bin
-pkgver=4.6.3
+pkgver=4.6.4
 pkgrel=1
 pkgdesc="GUI and CLI for managing Samba shares, users and services."
 arch=('x86_64')
@@ -23,9 +23,9 @@ optdepends=(
 
 options=('!debug' '!strip')
 
-source=("https://github.com/mijocecr/samba-util/releases/download/samba-util_v4.6.3/SAMBA-Util.tar.gz")
+source=("https://github.com/mijocecr/samba-util/releases/download/samba-util_v4.6.4/SAMBA-Util.tar.gz")
 
-sha256sums=('017401fe88bb3d620ce054a712c9f29357d36879b2d679f01de1f5f939fae6e0')
+sha256sums=('e78c86be08cacfa872738868b3bb47c9d560fd328b42e96ec4a3282e7ee92013')
 
 package() {
   # Create the destination tree under /usr/lib
