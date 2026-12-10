@@ -1,6 +1,6 @@
 pkgbase = gapic-showcase-bin
 	pkgdesc = Demo API showcasing Google generated API client features
-	pkgver = 0.46.0
+	pkgver = 0.47.1
 	pkgrel = 1
 	url = https://github.com/googleapis/gapic-showcase
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = gapic-showcase-bin
 	provides = gapic-showcase
 	conflicts = gapic-showcase
 	options = !debug
-	source = gapic-showcase-bin-0.46.0-LICENSE::https://raw.githubusercontent.com/googleapis/gapic-showcase/v0.46.0/LICENSE
+	source = gapic-showcase-bin-0.47.1-LICENSE::https://raw.githubusercontent.com/googleapis/gapic-showcase/v0.47.1/LICENSE
 	sha256sums = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-	source_x86_64 = gapic-showcase-bin-0.46.0-x86_64.tar.gz::https://github.com/googleapis/gapic-showcase/releases/download/v0.46.0/gapic-showcase-0.46.0-linux-amd64.tar.gz
-	sha256sums_x86_64 = 6b74b011c29fc25533fbbe6aecc25bf8e2febc29fee77889d6ade20a83564bf0
+	source_x86_64 = gapic-showcase-bin-0.47.1-x86_64.tar.gz::https://github.com/googleapis/gapic-showcase/releases/download/v0.47.1/gapic-showcase-0.47.1-linux-amd64.tar.gz
+	sha256sums_x86_64 = 66103943ea89422912c4a9c5e0ff96e2630333e59c9620da980a3535aa67d77f
 
 pkgname = gapic-showcase-bin

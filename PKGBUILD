@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=gapic-showcase-bin
-pkgver=0.46.0
+pkgver=0.47.1
 pkgrel=1
 pkgdesc="Demo API showcasing Google generated API client features"
 arch=('x86_64')
@@ -15,7 +15,7 @@ _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/googleapis/gapic-showcase/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/gapic-showcase-${pkgver}-linux-amd64.tar.gz")
 sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30')
-sha256sums_x86_64=('6b74b011c29fc25533fbbe6aecc25bf8e2febc29fee77889d6ade20a83564bf0')
+sha256sums_x86_64=('66103943ea89422912c4a9c5e0ff96e2630333e59c9620da980a3535aa67d77f')
 
 package() {
   install -Dm755 "gapic-showcase" "${pkgdir}/usr/bin/gapic-showcase"
