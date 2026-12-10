@@ -1,6 +1,6 @@
 # Maintainer: Nilesh Kevlani <njkevlani@gmail.com>
 pkgname=tolaria-bin
-pkgver=2026.11.18
+pkgver=2026.12.4
 pkgrel=1
 pkgdesc="Personal knowledge and life management app"
 arch=('x86_64')
@@ -16,8 +16,8 @@ optdepends=(
 options=('!emptydirs' '!strip')
 makedepends=('libarchive') # For bsdtar
 
-source=("https://github.com/refactoringhq/tolaria/releases/download/v2026-11-18/Tolaria_2026.11.18_amd64.deb")
-sha256sums=('441384f53af6e3a5cfbfdf85e4adab1e858b2785c3db43d571f19c5a3a4cfd97')
+source=("https://github.com/refactoringhq/tolaria/releases/download/v2026-12-04/Tolaria_2026.12.4_amd64.deb")
+sha256sums=('e93567e2d69c82e536725a2a12af16c6baa36b04e295b7ef1f3812ad2a855f82')
 
 package() {
 	bsdtar -xf data.tar.gz -C "$pkgdir/"
