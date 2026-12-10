@@ -1,6 +1,6 @@
 pkgbase = texturecraft-bin
 	pkgdesc = Paint PBR textures directly on 3D meshes (prebuilt binary)
-	pkgver = 0.7.2
+	pkgver = 0.7.3
 	pkgrel = 1
 	url = https://github.com/storytold/texturecraft
 	arch = x86_64
@@ -22,11 +22,11 @@ pkgbase = texturecraft-bin
 	provides = texturecraft
 	conflicts = texturecraft
 	options = !strip
-	source_x86_64 = texturecraft-0.7.2-linux-x86_64.tar.gz::https://github.com/storytold/texturecraft/releases/download/v0.7.2/texturecraft-0.7.2-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 9ce2efec546addf39cc089fee5563de96269690ae63217fd1b3f883235dc7e34
-	source_aarch64 = texturecraft-0.7.2-linux-aarch64.tar.gz::https://github.com/storytold/texturecraft/releases/download/v0.7.2/texturecraft-0.7.2-linux-aarch64.tar.gz
+	source_x86_64 = texturecraft-0.7.3-linux-x86_64.tar.gz::https://github.com/storytold/texturecraft/releases/download/v0.7.3/texturecraft-0.7.3-linux-x86_64.tar.gz
+	sha256sums_x86_64 = f60e0afed85e8a9a8eac5d8f880f1e0762c04ea36733cc2bd65ff2beac1e2d4e
+	source_aarch64 = texturecraft-0.7.3-linux-aarch64.tar.gz::https://github.com/storytold/texturecraft/releases/download/v0.7.3/texturecraft-0.7.3-linux-aarch64.tar.gz
 	depends_aarch64 = libxcb
 	optdepends_aarch64 = vulkan-icd-loader: GPU-accelerated rendering
-	sha256sums_aarch64 = 23ef9779d4dedd7298ecf2b520644d91251886478fd1f5a26ff1b2fd9801ae9d
+	sha256sums_aarch64 = f7d1efa88cf9c5186a46c7efb83a7dc6e3c92fd84e3792705f4f0e4ac09f2e47
 
 pkgname = texturecraft-bin
