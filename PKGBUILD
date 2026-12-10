@@ -1,7 +1,7 @@
 # Maintainer: Berrit Birkner <aur at bbirkner.de>
 
 pkgname=python-apkinspector
-pkgver=1.3.7
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="A tool to decode and manipulate android apks"
 arch=('any')
@@ -17,7 +17,7 @@ depends=(
   'python'
 )
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/erev0s/apkInspector/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('3156f6a2543b1cfbce2ee467d7336481e86c439e902182014d821be02cfbdbc5')
+sha256sums=('589b861f3e05880f6f0a12002d8ccd0dc0cfea9cc7400e3435e9b1172be6efad')
 
 build () {
   cd "${srcdir}/apkInspector-${pkgver}"
