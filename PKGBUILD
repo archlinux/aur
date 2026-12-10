@@ -1,7 +1,7 @@
 # Maintainer: Capricornus007 <sihaogang@gmail.com>
 
 pkgbase=linux-cjktty
-pkgver=7.3.7.arch1
+pkgver=7.3.8.arch1
 pkgrel=1
 pkgdesc='Linux (with cjktty-patches)'
 url='https://github.com/archlinux/linux'
@@ -41,16 +41,16 @@ validpgpkeys=(
   83BC8889351B5DEBBB68416EB8AC08600F108CDF  # Jan Alexander Steffens (heftig)
 )
 # https://www.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc
-sha256sums=('c4cbb90c12f90d59e49320b9ab0b5e7b7de0c15dd56ede5bc0c81ba16b30e59d'
+sha256sums=('92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec'
             'SKIP'
-            '23037457924ee72147064f56db027d8d59ad5a5717bf8579fe4b264d81531a51'
+            'a0ec177eb3a93f03227724b7a509f2aa91f78ed25cbfa24f0758b0b8fc927133'
             'SKIP'
             'b6e9aae6e8a89e341b9dcabd0bbd78bf789dbcc8754489e4916a45fa4e1e2865'
             'b9080cb91c14886043c4173759e1ba368c714a21b5f1d0824ad5e3ccd2af35be'
             'c648ff21f0a5714743bbae85d6c6e1ed2bf961b6bca976d4c6b4c8d3f6b2739f')
-b2sums=('3a1e78505f93384354c0e0561b88e46dbbb92e35d0a0187a65c385324a5c3491363dbba9fd7bf4f95a12e8b878fbdd74fbc216f1b461a1f4c1df516edd597efd'
+b2sums=('5873e9fbacb6f5e5e8fbea280bd0372bc3b4dfd532716ec64910fda23191e7890e9b63e7da2eb9349211e3bf8f7e33a55f5385c6febd389a78b49498e00971ad'
         'SKIP'
-        '5fd182a189e7b6874b5c94c6f2f1ad4a60fa09ccf83e8de4066ffcb6b32526943b4814018eb5c66f5a6b383c34615cea2edac25ea678e1dad13131f629c77fe8'
+        '3e04101dd7f3cd9f5d50f70a7d719e06be1e01e8d581c588198d43295297f4eb20ac34971860bb85515aa6169f24ecc27314debff79e3e8b15bc1c07f4de9798'
         'SKIP'
         '085591bef3104e4eb90caa6cae9644e3918bc4f0b135728dd3753b011a84dea1530b8a2f91c08512c361cebf1ba2c2c12bc878fa4f88f7d154762912ca0bec8d'
         'b24ca37c5371cd7aabcea64fe073c33e58434614e706d0fd014a0d1cd8ca960f5db99c73ee53dd1d913ca6dd8c8f2a4365936273f07677b21d5c70c30db965cf'
