@@ -1,6 +1,6 @@
 pkgbase = zccache
 	pkgdesc = compiler cache for C/C++/Rust; drop in replacement for sccache and ccache
-	pkgver = 1.15.27
+	pkgver = 1.15.29
 	pkgrel = 1
 	url = https://github.com/zackees/zccache
 	arch = x86_64
@@ -8,8 +8,8 @@ pkgbase = zccache
 	makedepends = cargo
 	depends = glibc
 	depends = libgcc
-	source = https://github.com/zackees/zccache/archive/refs/tags/1.15.27/zccache-1.15.27.tar.gz
-	sha256sums = c55fa9642daec6c3a4e326e6779f6e52ac6af291ea56b228506163831bbc6a7d
+	source = https://github.com/zackees/zccache/archive/refs/tags/1.15.29/zccache-1.15.29.tar.gz
+	sha256sums = f4b44df220fb05b85cbe126dfe0c700b156e2e4356d5da0ff35d4a52f715a587
 
 pkgname = zccache
 	depends = glibc
