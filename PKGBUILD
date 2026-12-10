@@ -6,7 +6,7 @@
 # scripts/render-packages.sh; do not edit the rendered copy by hand.
 # Maintainer: Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 pkgname=tunnelward-bin
-pkgver=0.0.37
+pkgver=0.0.38
 pkgrel=1
 pkgdesc='Serve AI agents from behind a firewall with no inbound port'
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ conflicts=('tunnelward')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/tunnelward-$pkgver-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/tunnelward-$pkgver-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('8a75198015d424d21a110b52dfcbaf5cdbfa913a7fc051b2a56f0091070506ad')
-sha256sums_aarch64=('58d066d1999d612c4e8f9204e1eaa05828265992af7a039e8b3d5c77a13f57a4')
+sha256sums_x86_64=('d33b8787322e022431ba79aece6e9c68a1c0bde6b37d47a36c62f13594127a24')
+sha256sums_aarch64=('f8043fa7b09dfc5cbb409d08bb2d571d4d381282b09270ce7d4de29f4f0939ee')
 
 package() {
   cd "tunnelward-$pkgver-$CARCH-unknown-linux-musl"
