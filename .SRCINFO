@@ -1,6 +1,6 @@
 pkgbase = momw-tools-pack-bin
 	pkgdesc = All the tools needed to automatically install and configure Modding-OpenMW.com mod lists
-	pkgver = 1.60
+	pkgver = 1.61
 	pkgrel = 1
 	url = https://modding-openmw.gitlab.io/momw-tools-pack/
 	arch = x86_64
@@ -44,9 +44,9 @@ pkgbase = momw-tools-pack-bin
 	conflicts = wraithguard-toolkit
 	options = !strip
 	options = !debug
-	source = momw-tools-pack-1.60-linux.tar.gz::https://gitlab.com/api/v4/projects/modding-openmw%2Fmomw-tools-pack/packages/generic/momw-tools-pack/1.60/momw-tools-pack-linux.tar.gz
+	source = momw-tools-pack-1.61-linux.tar.gz::https://gitlab.com/api/v4/projects/modding-openmw%2Fmomw-tools-pack/packages/generic/momw-tools-pack/1.61/momw-tools-pack-linux.tar.gz
 	source = momw-tools-pack.sh
-	sha256sums = 2a1aca2be3c2d0300de3dc8d95c4c209cebe14de8b1de9d365107eff1933660a
+	sha256sums = 3f2e82a57b6b6609abf5d3bff11383678bd39bc801462c57562e628ccc2ff94e
 	sha256sums = 4c9efca76d76130f3159d2ec5e3fc610d11c68ee3c6211a099b4f951f253bf37
 
 pkgname = momw-tools-pack-bin
