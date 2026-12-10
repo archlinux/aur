@@ -1,6 +1,6 @@
 pkgbase = lilbee-rocm
 	pkgdesc = The whole local AI stack in one executable: run and manage local AI models, and search your files, code, and crawled web pages, with cited answers (ROCm build)
-	pkgver = 0.6.90b693
+	pkgver = 0.6.90b694
 	pkgrel = 1
 	url = https://github.com/tobocop2/lilbee
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = lilbee-rocm
 	conflicts = lilbee
 	options = !strip
 	options = !debug
-	source = lilbee.service::https://github.com/tobocop2/lilbee/raw/v0.6.90b693/packaging/systemd/lilbee.service
+	source = lilbee.service::https://github.com/tobocop2/lilbee/raw/v0.6.90b694/packaging/systemd/lilbee.service
 	sha256sums = 8987137080f5b5353ca4a5bc82aa56c92c450c158e8558fa48fa8bff2cb1c69d
-	source_x86_64 = lilbee-0.6.90b693-rocm::https://github.com/tobocop2/lilbee/releases/download/v0.6.90b693/lilbee-linux-x86_64-rocm
-	sha256sums_x86_64 = 022ba4c7aba678fa3b94a656c8b0f00bff1c8e45a992a980a0d6fb30245548b4
+	source_x86_64 = lilbee-0.6.90b694-rocm::https://github.com/tobocop2/lilbee/releases/download/v0.6.90b694/lilbee-linux-x86_64-rocm
+	sha256sums_x86_64 = 8e5ebeef51ed9fc21b998642d7698c3f5551c87d6d1f503a037e62c2a544cfc1
 
 pkgname = lilbee-rocm
