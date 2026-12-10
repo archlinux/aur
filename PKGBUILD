@@ -2,7 +2,7 @@
 
 pkgname=quackshell-git
 pkgver=r0.0000000
-pkgrel=1
+pkgrel=2
 pkgdesc="A status bar inspired by ashell"
 arch=('x86_64' 'aarch64')
 url="https://github.com/SimoneFelici/quackshell"
@@ -22,12 +22,11 @@ pkgver() {
 
 prepare() {
 	cd "$srcdir/quackshell"
-	ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global-cache" zig build --fetch=all
 }
 
 build() {
 	cd "$srcdir/quackshell"
-	ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global-cache" zig build -Doptimize=safe -Dcpu=baseline
+	zig build -Doptimize=safe
 }
 
 package() {
