@@ -1,0 +1,34 @@
+pkgbase = easytier-gui-nightly-bin
+	pkgdesc = Mesh VPN with WireGuard support (nightly, prebuilt GUI)
+	pkgver = 2.7.1.r20261205.d6a1b6d
+	pkgrel = 1
+	url = https://github.com/EasyTier/EasyTier
+	arch = x86_64
+	arch = aarch64
+	license = LGPL-3.0-only
+	depends = cairo
+	depends = dbus
+	depends = gcc-libs
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = glibc
+	depends = gtk3
+	depends = hicolor-icon-theme
+	depends = libayatana-appindicator
+	depends = libsoup3
+	depends = polkit
+	depends = webkit2gtk-4.1
+	provides = easytier-gui=2.7.1.r20261205.d6a1b6d
+	conflicts = easytier-gui
+	conflicts = easytier-gui-bin
+	conflicts = easytier-gui-pre-bin
+	options = !strip
+	options = !debug
+	source = LICENSE
+	b2sums = 4f97bb19f3d6aa5af71bec5a070b4317c0742069d23f591092e435ff8805788f7279524a1bb8a10e67a1013e0391e4a719bb8d89ccdae728b4eb134d7697a3c8
+	source_x86_64 = easytier-gui-nightly-bin-x86_64-2.7.1.r20261205.d6a1b6d-1.deb::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-gui_2.7.1_amd64.deb
+	b2sums_x86_64 = 32e836c1a98849507f3ceb850ec3ba8cea7a1755e23fb45eb9a1d4b218cf43491f9384cafbc3488d11e53a52dd4d8048372e332ab2e477f53bd9535ce503046f
+	source_aarch64 = easytier-gui-nightly-bin-aarch64-2.7.1.r20261205.d6a1b6d-1.deb::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-gui_2.7.1_arm64.deb
+	b2sums_aarch64 = 2ea6b624e9360094b8c88871dd5f753a3412ec94113d241ed1837505ee87701e8d6edcbe8dc8c7dad27d801a90004eecad16f889107ddf29657244b2ab42a93f
+
+pkgname = easytier-gui-nightly-bin
