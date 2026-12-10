@@ -1,0 +1,21 @@
+pkgbase = python-icu4py
+	pkgdesc = Python bindings to the ICU (International Components for Unicode) library
+	pkgver = 1.2.0
+	pkgrel = 1
+	url = https://github.com/adamchainz/icu4py
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = icu
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	source = icu4py-1.2.0.tar.gz::https://github.com/adamchainz/icu4py/archive/1.2.0.tar.gz
+	sha256sums = 47bf67e7e8af945928ddb2cce36acfb4509de7572ffe19d2687a2fe64ed6de35
+
+pkgname = python-icu4py
