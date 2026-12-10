@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 _pkbase=cluster-api
 pkgname=clusterctl
-pkgver=1.14.4
+pkgver=1.15.0
 pkgrel=1
 pkgdesc='Cluster API command line interface'
 arch=('x86_64')
@@ -10,7 +10,7 @@ url="https://cluster-api.sigs.k8s.io/"
 license=('Apache-2.0')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/kubernetes-sigs/${_pkbase}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('0d22b58ffeb5b6bddb9085a1b35c059e2109507e8cfddec7b54b1fad87f49849')
+sha256sums=('4055a8b9ea3eda95937950df048a9f27f061a79d720e1205e2903d4ac1869235')
 
 prepare(){
   cd "$_pkbase-$pkgver"
