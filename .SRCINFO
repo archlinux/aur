@@ -1,23 +1,23 @@
 pkgbase = eclipse-jee-bin
 	pkgdesc = Highly extensible IDE (Enterprise Java and Web version)
-	pkgver = 4.41
+	pkgver = 4.42
 	pkgrel = 1
 	epoch = 2
 	url = https://www.eclipse.org/
 	arch = x86_64
 	arch = aarch64
 	license = EPL
-	depends = java-runtime>=21
+	depends = java-runtime>=25
 	depends = webkit2gtk-4.1
 	depends = unzip
-	provides = eclipse=4.41-1
+	provides = eclipse=4.42-1
 	conflicts = eclipse
 	options = !strip
 	source = eclipse.desktop
 	sha512sums = 9da29da1fe9e4ac4b8f1a4faef158155399574752a317addf90f6a068019ad62906f8ce1db11e543c7fee7dbf3dd8273aa34fc86ff2354420371cdf9b017cdf3
-	source_x86_64 = eclipse-jee-2026-09-R-linux-gtk-x86_64.tar.gz::https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-09/R/eclipse-jee-2026-09-R-linux-gtk-x86_64.tar.gz&r=1
-	sha512sums_x86_64 = f39ebacd86947a0c8b17e31db11a0debf11872caad23adb7b33c0d655a8a7dc8bdac4e78fee49493360c580a880d8f29170b6c7af670ea177667c3921241a52b
-	source_aarch64 = eclipse-jee-2026-09-R-linux-gtk-aarch64.tar.gz::https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-09/R/eclipse-jee-2026-09-R-linux-gtk-aarch64.tar.gz&r=1
-	sha512sums_aarch64 = fe002f5f1b68d23a59369a793296f3f02d7fc3f2e86ce6ce415c533d6876a789540dbf574c04b4750285db6022f093c026220bb68f537e2b152b2bd4f3ee0df8
+	source_x86_64 = eclipse-jee-2026-12-R-linux-gtk-x86_64.tar.gz::https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-12/R/eclipse-jee-2026-12-R-linux-gtk-x86_64.tar.gz&r=1
+	sha512sums_x86_64 = 273e394c043f186cf12308bcdca5cc87f4c7fc95d9b49a8e808b8fee494b078726b13e3bf65545852cb0dcd79f860fe84a895a6947667b77431c11c735778520
+	source_aarch64 = eclipse-jee-2026-12-R-linux-gtk-aarch64.tar.gz::https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-12/R/eclipse-jee-2026-12-R-linux-gtk-aarch64.tar.gz&r=1
+	sha512sums_aarch64 = ce9d79574eb6ca0a740e337ed80a4761cc1a8e15ca8a8d7fcfc0a5990e259363fc1d0dae6c637acaf82385e9b4f12dd77ff3b570e7f99b9847d2423992844064
 
 pkgname = eclipse-jee-bin

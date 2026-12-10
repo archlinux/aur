@@ -3,14 +3,14 @@
 pkgname=eclipse-jee-bin
 _pkgname=${pkgname%-bin}
 epoch=2
-pkgver=4.41
+pkgver=4.42
 pkgrel=1
-_release=2026-09/R
+_release=2026-12/R
 pkgdesc="Highly extensible IDE (Enterprise Java and Web version)"
 arch=('x86_64' 'aarch64')
 url="https://www.eclipse.org/"
 license=('EPL')
-depends=('java-runtime>=21' webkit2gtk-4.1 unzip)
+depends=('java-runtime>=25' webkit2gtk-4.1 unzip)
 makedepends=()
 provides=(eclipse=$pkgver-$pkgrel)
 conflicts=(eclipse)
@@ -23,8 +23,8 @@ source_x86_64=("$_srcfilename_x86_64::https://www.eclipse.org/downloads/download
 source_aarch64=("$_srcfilename_aarch64::https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/$_release/$_srcfilename_aarch64&r=1")
 
 sha512sums=('9da29da1fe9e4ac4b8f1a4faef158155399574752a317addf90f6a068019ad62906f8ce1db11e543c7fee7dbf3dd8273aa34fc86ff2354420371cdf9b017cdf3')
-sha512sums_x86_64=('f39ebacd86947a0c8b17e31db11a0debf11872caad23adb7b33c0d655a8a7dc8bdac4e78fee49493360c580a880d8f29170b6c7af670ea177667c3921241a52b')
-sha512sums_aarch64=('fe002f5f1b68d23a59369a793296f3f02d7fc3f2e86ce6ce415c533d6876a789540dbf574c04b4750285db6022f093c026220bb68f537e2b152b2bd4f3ee0df8')
+sha512sums_x86_64=('273e394c043f186cf12308bcdca5cc87f4c7fc95d9b49a8e808b8fee494b078726b13e3bf65545852cb0dcd79f860fe84a895a6947667b77431c11c735778520')
+sha512sums_aarch64=('ce9d79574eb6ca0a740e337ed80a4761cc1a8e15ca8a8d7fcfc0a5990e259363fc1d0dae6c637acaf82385e9b4f12dd77ff3b570e7f99b9847d2423992844064')
 
 source=("eclipse.desktop")
 
