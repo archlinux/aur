@@ -1,8 +1,8 @@
 # Maintainer: puddings233 <puddings233 at outlook dot com>
 #
-_build_rel='239'
+_build_rel='246'
 pkgname='hachimi-world-bin'
-pkgver='1.8.1'
+pkgver='1.9.1'
 pkgrel=1
 pkgdesc='A community-driven open-source meme culture music community, bin version.'
 arch=('x86_64')
@@ -14,7 +14,7 @@ source=(
   "hachimi_world.desktop"
 )
 sha256sums=(
-  '16f119b2b45dabb41a33b6e5ca138b19faa4d85d973d08dcc12c6fed6aeb059f'
+  'ab643d82357f84d2167e867de9eb910c58a4ec77c71a8a3c5eaeb53406ddda38'
   '6b0f18a105b54197adfd13cc762c93485d538ec2fcc5830cdc1f1b4ee493efc9'
 )
 
