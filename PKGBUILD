@@ -4,7 +4,7 @@
 
 pkgname=dotnet-roslyn
 pkgver=5.12.0
-pkgrel=1
+pkgrel=2
 pkgdesc="The .NET Compiler Platform for C#, Microsoft.CodeAnalysis.Common and .CSharp (NuGet packages)"
 arch=(any)
 url='https://github.com/dotnet/roslyn'
@@ -13,10 +13,10 @@ _dotnetsdkver="10.0"
 makedepends=(
   "dotnet-build-deps-$_dotnetsdkver"
 )
-# The commit the packages were published from (release/insiders), and the official build of them, see
-# the file version 5.900.26.35703 of their assemblies (Arcade encodes the date and build number in it)
+# The commit the packages were published from, and the official build of them, whose date and build
+# number Arcade encodes in the file version of their assemblies
 _commit="1324e1d34a0490454837a22370e75bbaeecffb87"
-_officialbuildid="20260707.3"
+_officialbuildid="20261002.2"
 # The git history is several gigabytes, the tarball of the commit is enough
 source=("roslyn-$_commit.tar.gz::$url/archive/$_commit.tar.gz")
 sha512sums=('58d53e2044cfe0f04dae4b787b4c5f1464f13b3b600bb706e23ba76bda49dd5acad846ebf665dd62d32446f740eeb0b55e9d215f612462190648dfade2c9ab2f')
