@@ -1,6 +1,6 @@
 pkgbase = pg_hardstorage-bin
 	pkgdesc = PostgreSQL backup with continuous WAL streaming and base backups
-	pkgver = 1.7.1
+	pkgver = 1.7.2
 	pkgrel = 1
 	url = https://github.com/cybertec-postgresql/pg_hardstorage
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = pg_hardstorage-bin
 	provides = pg_hardstorage
 	conflicts = pg_hardstorage
 	options = !debug
-	source_x86_64 = pg_hardstorage-bin-1.7.1-x86_64.tar.gz::https://github.com/cybertec-postgresql/pg_hardstorage/releases/download/v1.7.1/pg_hardstorage_1.7.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = 7c0f35170dc63cf36653a5856131b5e62724d53d058eadf0db48d22df5546dcb
-	source_aarch64 = pg_hardstorage-bin-1.7.1-aarch64.tar.gz::https://github.com/cybertec-postgresql/pg_hardstorage/releases/download/v1.7.1/pg_hardstorage_1.7.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = bc31f88ea763e249e8e7ad169f1a448e8200ccd39c02ee9a7b19f50b2eb83c0a
+	source_x86_64 = pg_hardstorage-bin-1.7.2-x86_64.tar.gz::https://github.com/cybertec-postgresql/pg_hardstorage/releases/download/v1.7.2/pg_hardstorage_1.7.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = a4b4ccd29ea2dff29e4e3d0a5fdf6a8f6bb56d81923d220f8881d1b44321d761
+	source_aarch64 = pg_hardstorage-bin-1.7.2-aarch64.tar.gz::https://github.com/cybertec-postgresql/pg_hardstorage/releases/download/v1.7.2/pg_hardstorage_1.7.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = 5baf84be8dbe42dc5ac31f82c335c07723fc0f88b8611181d2768cede49bd27f
 
 pkgname = pg_hardstorage-bin

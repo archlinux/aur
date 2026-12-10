@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=pg_hardstorage-bin
-pkgver=1.7.1
+pkgver=1.7.2
 pkgrel=1
 pkgdesc="PostgreSQL backup with continuous WAL streaming and base backups"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/pg_hardstorage_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/pg_hardstorage_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('7c0f35170dc63cf36653a5856131b5e62724d53d058eadf0db48d22df5546dcb')
-sha256sums_aarch64=('bc31f88ea763e249e8e7ad169f1a448e8200ccd39c02ee9a7b19f50b2eb83c0a')
+sha256sums_x86_64=('a4b4ccd29ea2dff29e4e3d0a5fdf6a8f6bb56d81923d220f8881d1b44321d761')
+sha256sums_aarch64=('5baf84be8dbe42dc5ac31f82c335c07723fc0f88b8611181d2768cede49bd27f')
 
 package() {
   install -Dm755 "pg_hardstorage" "${pkgdir}/usr/bin/pg_hardstorage"
