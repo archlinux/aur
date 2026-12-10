@@ -1,6 +1,6 @@
 pkgbase = dorker
 	pkgdesc = Docker for headless Android emulator environments
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/cesarferreira/dorker
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = dorker
 	depends = android-tools
 	provides = dorker
 	conflicts = dorker
-	source = dorker-0.2.0.crate::https://crates.io/api/v1/crates/dorker/0.2.0/download
-	sha256sums = b08f18e6488711832cb10f72611cc6a941d4201e1461c9c1aa4b053ef238e8ff
+	source = dorker-0.3.0.crate::https://crates.io/api/v1/crates/dorker/0.3.0/download
+	sha256sums = 04aa49a19f383b52ec2419a22652ddb40f6a1a80fa615ddd21eaf41d6f7e4b7e
 
 pkgname = dorker
