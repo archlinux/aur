@@ -3,23 +3,23 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=uqexec-bin
-pkgver=0.1.7
+pkgver=0.1.9
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/uqexec'
 pkgdesc='uQ'\''s Windows app support: install and run .exe and .msi programs in their own sandbox, with app menu entries (prebuilt)'
 license=('GPL-3.0-or-later' 'LGPL-2.1-or-later')
-depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'wine' 'wine-mono' 'wine-gecko' 'bubblewrap' 'xdg-dbus-proxy' 'icoutils' 'glib2' 'kwindowsystem' 'libx11' 'libxcb' 'libxtst' 'xcb-util' 'xcb-util-image' 'xcb-util-wm')
+depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'wine' 'wine-mono' 'wine-gecko' 'bubblewrap' 'xdg-dbus-proxy' 'icoutils' 'glib2' 'kwindowsystem' 'libx11' 'libxcb' 'libxtst' 'xcb-util' 'xcb-util-image' 'xcb-util-wm' 'openssl' 'p11-kit' 'polkit')
 optdepends=('umu-launcher: run apps and games on Proton (multilib)' 'qt6-wayland: run the window natively on Wayland' 'uq: Windows apps page in uQ Settings')
-provides=('uqexec=0.1.7')
+provides=('uqexec=0.1.9')
 conflicts=('uqexec' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('uqexec-0.1.7-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqexec/releases/download/v0.1.7/uqexec-0.1.7-1-x86_64.pkg.tar.zst')
-noextract=('uqexec-0.1.7-1-x86_64.pkg.tar.zst')
-sha256sums=('c7d39bd3299fc98c9164b6aa81d7bffb6f6d85df05adc1845a012d6f049c75e5')
+source=('uqexec-0.1.9-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqexec/releases/download/v0.1.9/uqexec-0.1.9-1-x86_64.pkg.tar.zst')
+noextract=('uqexec-0.1.9-1-x86_64.pkg.tar.zst')
+sha256sums=('5de7ea4bab349c1f9aa78d03ac5cba1fbcd3c6f15458874ee69252987074b337')
 
 package() {
-    bsdtar -xpf "$srcdir/uqexec-0.1.7-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/uqexec-0.1.9-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
     [ ! -d "$pkgdir/usr/share/licenses/uqexec" ] || mv "$pkgdir/usr/share/licenses/uqexec" "$pkgdir/usr/share/licenses/uqexec-bin"
 }
