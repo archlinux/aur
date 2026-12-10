@@ -3,14 +3,14 @@
 pkgname=eclipse-php-bin
 _pkgname=${pkgname%-bin}
 epoch=2
-pkgver=4.41
+pkgver=4.42
 pkgrel=1
-_release=2026-09/R
+_release=2026-12/R
 pkgdesc="Highly extensible IDE (PHP version)"
 arch=('x86_64' 'aarch64')
 url="https://www.eclipse.org/"
 license=('EPL')
-depends=('java-runtime>=21' webkit2gtk-4.1 unzip)
+depends=('java-runtime>=25' webkit2gtk-4.1 unzip)
 makedepends=()
 provides=(eclipse=$pkgver-$pkgrel)
 conflicts=(eclipse)
@@ -23,8 +23,8 @@ source_x86_64=("$_srcfilename_x86_64::https://www.eclipse.org/downloads/download
 source_aarch64=("$_srcfilename_aarch64::https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/$_release/$_srcfilename_aarch64&r=1")
 
 sha512sums=('910d235d1b170b850d91598af1949db5109671236d76f62ea51f9505a285b4b10fcdacae0bc60dc209ab57fbb44d98223fb4b584b31e220253396a933bc98a78')
-sha512sums_x86_64=('66b8676739f4162bf0638144d2daa8361d125843df716b3a6f692e9b58f81c14983f4422255f996dce3421e4daba071fef290a64073859ecd1df24b0ea16e01b')
-sha512sums_aarch64=('d6ba02bb9bbdffa39086ca58793997dabbc3b863a8905876352383b5d9c8317268d86614c3036b36c8d249f6f8902afed1cc6fa1094097baab7a8ecf99864977')
+sha512sums_x86_64=('17e815b5f27a878f8b6af669e925abdc8fb63e9ef2da1a5ae8c94a1d03f09a9287349be6126cefdc89137743e7ab2049563f83237d260072b0af7fae17f156ec')
+sha512sums_aarch64=('2935ec399264f0c42a763f43ea2a0a19373c3b9320819fbcad58191fc7a2afe02c8570025387927e3c4d9690802f2a7f2b0a4e40abad0c69fb890c7a1e329b8b')
 
 source=("eclipse.desktop")
 

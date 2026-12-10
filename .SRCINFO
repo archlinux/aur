@@ -1,23 +1,23 @@
 pkgbase = eclipse-php-bin
 	pkgdesc = Highly extensible IDE (PHP version)
-	pkgver = 4.41
+	pkgver = 4.42
 	pkgrel = 1
 	epoch = 2
 	url = https://www.eclipse.org/
 	arch = x86_64
 	arch = aarch64
 	license = EPL
-	depends = java-runtime>=21
+	depends = java-runtime>=25
 	depends = webkit2gtk-4.1
 	depends = unzip
-	provides = eclipse=4.41-1
+	provides = eclipse=4.42-1
 	conflicts = eclipse
 	options = !strip
 	source = eclipse.desktop
 	sha512sums = 910d235d1b170b850d91598af1949db5109671236d76f62ea51f9505a285b4b10fcdacae0bc60dc209ab57fbb44d98223fb4b584b31e220253396a933bc98a78
-	source_x86_64 = eclipse-php-2026-09-R-linux-gtk-x86_64.tar.gz::https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-09/R/eclipse-php-2026-09-R-linux-gtk-x86_64.tar.gz&r=1
-	sha512sums_x86_64 = 66b8676739f4162bf0638144d2daa8361d125843df716b3a6f692e9b58f81c14983f4422255f996dce3421e4daba071fef290a64073859ecd1df24b0ea16e01b
-	source_aarch64 = eclipse-php-2026-09-R-linux-gtk-aarch64.tar.gz::https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-09/R/eclipse-php-2026-09-R-linux-gtk-aarch64.tar.gz&r=1
-	sha512sums_aarch64 = d6ba02bb9bbdffa39086ca58793997dabbc3b863a8905876352383b5d9c8317268d86614c3036b36c8d249f6f8902afed1cc6fa1094097baab7a8ecf99864977
+	source_x86_64 = eclipse-php-2026-12-R-linux-gtk-x86_64.tar.gz::https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-12/R/eclipse-php-2026-12-R-linux-gtk-x86_64.tar.gz&r=1
+	sha512sums_x86_64 = 17e815b5f27a878f8b6af669e925abdc8fb63e9ef2da1a5ae8c94a1d03f09a9287349be6126cefdc89137743e7ab2049563f83237d260072b0af7fae17f156ec
+	source_aarch64 = eclipse-php-2026-12-R-linux-gtk-aarch64.tar.gz::https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-12/R/eclipse-php-2026-12-R-linux-gtk-aarch64.tar.gz&r=1
+	sha512sums_aarch64 = 2935ec399264f0c42a763f43ea2a0a19373c3b9320819fbcad58191fc7a2afe02c8570025387927e3c4d9690802f2a7f2b0a4e40abad0c69fb890c7a1e329b8b
 
 pkgname = eclipse-php-bin
