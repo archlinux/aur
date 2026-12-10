@@ -1,7 +1,7 @@
 # Maintainer: oysterAV contributors
 # shellcheck disable=SC2034
 pkgname=oysterav
-pkgver=0.17.0
+pkgver=0.18.0
 pkgrel=1
 pkgdesc="Linux security orchestrator: oyst-cli backend + oysterAV GTK4 GUI"
 arch=('any')
@@ -29,10 +29,11 @@ optdepends=(
   'fail2ban: SSH brute-force protection'
   'ufw: firewall tab (or firewalld)'
   'pacman-contrib: checks waiting updates against the package servers'
+  'yara: extra Linux malware rules (oyst-cli yara on)'
   'uq: security tile and Settings page in the uQ desktop'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('1c96f7561c9bc5497f2559b5a36b160e21df88183a0614fc134ac19d60478098')
+sha256sums=('a1f85db01d49cc26895c69e8d5d46f757022c2b704d3d1939bb6252b8a352f5d')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -66,7 +67,8 @@ EOF
   # Tamper protection: the guard's units and the root-owned state folders.
   install -Dm644 -t "$pkgdir/usr/lib/systemd/system" \
     packaging/systemd/oysterav-guard.service packaging/systemd/oysterav-guard.timer \
-    packaging/systemd/oysterav-rootkit.service packaging/systemd/oysterav-rootkit.timer
+    packaging/systemd/oysterav-rootkit.service packaging/systemd/oysterav-rootkit.timer \
+    packaging/systemd/oysterav-integrity.service packaging/systemd/oysterav-integrity.timer
   install -Dm644 packaging/systemd/oysterav.tmpfiles "$pkgdir/usr/lib/tmpfiles.d/oysterav.conf"
 
   # uQ integration (inert without uQ): uq/README.md lists what each file adds.
