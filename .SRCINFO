@@ -1,6 +1,6 @@
 pkgbase = axion-drive-linux-bin
 	pkgdesc = Axion build of Proton Drive for Linux, for self-hosted Axion servers (also signs in to Proton); not affiliated with Proton AG (binaries)
-	pkgver = 4.2.0
+	pkgver = 4.3.0
 	pkgrel = 1
 	url = https://proton-drive.narl.io
 	install = proton-drive.install
@@ -23,7 +23,7 @@ pkgbase = axion-drive-linux-bin
 	optdepends = xdg-utils: "Open folder" action in the tray menu
 	optdepends = fzf: search-as-you-type launcher (pdfs-prompt --fzf)
 	optdepends = foot: terminal that hosts pdfs-prompt --fzf when started from a keybinding
-	provides = axion-drive-linux=4.2.0
+	provides = axion-drive-linux=4.3.0
 	provides = pdfs
 	conflicts = axion-drive-linux
 	conflicts = proton-drive-linux
@@ -32,7 +32,7 @@ pkgbase = axion-drive-linux-bin
 	conflicts = proton-drive-for-linux-git
 	options = !strip
 	options = !debug
-	source = axion-drive-linux-4.2.0-x86_64.tar.gz::https://github.com/narrrl/proton-drive-linux/releases/download/v4.2.0/axion-drive-linux-4.2.0-x86_64.tar.gz
-	sha256sums = 2383123d31ce6b4139daf259c475cee0c82e7e1475fa12a4335b5ea016c63e13
+	source = axion-drive-linux-4.3.0-x86_64.tar.gz::https://github.com/narrrl/proton-drive-linux/releases/download/v4.3.0/axion-drive-linux-4.3.0-x86_64.tar.gz
+	sha256sums = 2dd72b1d9da660a8281aaab2826b3715294f0ca1555a39e3410c09b2e5007da7
 
 pkgname = axion-drive-linux-bin

@@ -1,7 +1,7 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 
 pkgname=axion-drive-linux-bin
-pkgver=4.2.0
+pkgver=4.3.0
 pkgrel=1
 pkgdesc="Axion build of Proton Drive for Linux, for self-hosted Axion servers (also signs in to Proton); not affiliated with Proton AG (binaries)"
 arch=('x86_64')
@@ -31,7 +31,7 @@ _tag="v$pkgver"
 # (desktop files, icon, user service, translations, completions) in a /usr-like
 # tree under one directory.
 source=("axion-drive-linux-$pkgver-x86_64.tar.gz::$_repo/releases/download/$_tag/axion-drive-linux-$pkgver-x86_64.tar.gz")
-sha256sums=('2383123d31ce6b4139daf259c475cee0c82e7e1475fa12a4335b5ea016c63e13')
+sha256sums=('2dd72b1d9da660a8281aaab2826b3715294f0ca1555a39e3410c09b2e5007da7')
 
 package() {
   cd "$srcdir/axion-drive-linux-$pkgver-x86_64"
