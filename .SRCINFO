@@ -1,6 +1,6 @@
 pkgbase = utumno
 	pkgdesc = Quickshell desktop shell for Wayland compositors (bar, launcher, dashboard, greeter)
-	pkgver = 0.5.2
+	pkgver = 0.5.3
 	pkgrel = 1
 	url = https://github.com/dani-77/utumno
 	arch = any
@@ -28,7 +28,7 @@ pkgbase = utumno
 	optdepends = greetd: native login greeter (greeter/, set up manually)
 	optdepends = dwl: compositor hosting the greeter (utumno greeter)
 	optdepends = xorg-xinit: X11 sessions from the greeter (startx)
-	source = utumno-0.5.2.tar.gz::https://github.com/dani-77/utumno/archive/refs/tags/0.5.2.tar.gz
-	sha256sums = 36286cbc7dd5aaa25c046f5a422502ef282a40b0174a9225ff4a3842e4f39e13
+	source = utumno-0.5.3.tar.gz::https://github.com/dani-77/utumno/archive/refs/tags/0.5.3.tar.gz
+	sha256sums = 6f9d0b7a2940fb9383034c1fb7258388a501cc78e717f9822fadcc82bbbc6c2d
 
 pkgname = utumno
