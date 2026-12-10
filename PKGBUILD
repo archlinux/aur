@@ -6,7 +6,7 @@
 _acnrev=95
 pkgname=magnitude-desktop
 pkgver=0.3.24
-pkgrel=1
+pkgrel=2
 pkgdesc="Discover and run local models"
 arch=('x86_64')
 url="https://magnitude.dev"
