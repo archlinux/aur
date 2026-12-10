@@ -3,7 +3,7 @@
 
 _pkgbase=vosu
 pkgname=${_pkgbase}-git
-pkgver=1.2.2.r0.gfe080ce
+pkgver=1.2.6
 pkgrel=1
 pkgdesc='Native osu! telemetry daemon with a local dashboard (git version)'
 arch=('x86_64')
