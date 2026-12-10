@@ -1,6 +1,6 @@
 pkgbase = nexis
 	pkgdesc = Linux system optimizer and monitoring tool
-	pkgver = 2.15.0
+	pkgver = 2.16.0
 	pkgrel = 1
 	url = https://github.com/s4solutionsllc/Nexis
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = nexis
 	depends = qt6-svg
 	depends = xdg-utils
 	options = !lto
-	source = nexis-2.15.0.tar.gz::https://github.com/s4solutionsllc/Nexis/releases/download/v2.15.0/nexis-2.15.0-source.tar.gz
-	sha256sums = bf33f44352287d8f0ff3158fa4c354a67fdda8fefe656b4249140e5960cade34
+	source = nexis-2.16.0.tar.gz::https://github.com/s4solutionsllc/Nexis/releases/download/v2.16.0/nexis-2.16.0-source.tar.gz
+	sha256sums = a76eec1510de788bf302ba35fe5b30a6e31b23a0330db0d20a857a8ae55c8a26
 
 pkgname = nexis

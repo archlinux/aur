@@ -1,6 +1,6 @@
 # Maintainer: Luke Simpson <luke@s4solutions.ai>
 pkgname=nexis
-pkgver=2.15.0
+pkgver=2.16.0
 pkgrel=1
 pkgdesc="Linux system optimizer and monitoring tool"
 arch=('x86_64' 'aarch64')
@@ -24,7 +24,7 @@ options=('!lto')
 # release that ships the asset (> 2.8.2); aur.yml's updpkgsums regenerates
 # sha256sums at publish time.
 source=("$pkgname-$pkgver.tar.gz::https://github.com/s4solutionsllc/Nexis/releases/download/v$pkgver/nexis-$pkgver-source.tar.gz")
-sha256sums=('bf33f44352287d8f0ff3158fa4c354a67fdda8fefe656b4249140e5960cade34')
+sha256sums=('a76eec1510de788bf302ba35fe5b30a6e31b23a0330db0d20a857a8ae55c8a26')
 
 build() {
     # GH#82: in-tree LLD auto-selection is now OFF by default (see
