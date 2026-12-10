@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=capri-desktop
-pkgver=1.0.1.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Unofficial Capri desktop companion: she sits on your windows, chats and does things for you"
 arch=('x86_64')
@@ -29,7 +29,7 @@ optdepends=('ollama: her brain on this computer'
             'scrot: screenshots on X11')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('189cae57dbd377fb8b80e77655ef31fb95eca9463b14bafb7f29bd54b77721cd')
+sha256sums=('349f65341c58817493f83fd9e156fa910e272bd4dddd3434c703aba50fdacdca')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
@@ -37,6 +37,17 @@ prepare() {
   export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
   # keep NuGet's cache inside the build tree instead of ~/.nuget
   export NUGET_PACKAGES="$srcdir/nuget"
+
+  # 1.0.2's cross project leaves out app/CapriCare.cs, which Brain.cs and
+  # PointsShop.cs need. Add it, with the Settings alias the other shared files
+  # use, until upstream does.
+  if [[ -f app/CapriCare.cs ]] && ! grep -q 'app/CapriCare.cs' cross/Capri.Cross.csproj; then
+    sed -i 's|^\( *\)<Compile Include="../app/Brain.cs" .*/>$|&\n\1<Compile Include="../app/CapriCare.cs" Link="Shared/CapriCare.cs" />|' \
+      cross/Capri.Cross.csproj
+    grep -q '^using Preferences = ' app/CapriCare.cs ||
+      sed -i '1i #if CROSS\nusing Preferences = CapriDesktop.Settings;\n#endif' app/CapriCare.cs
+  fi
+
   dotnet restore cross/Capri.Cross.csproj -r linux-x64
 }
 
