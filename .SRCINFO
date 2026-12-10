@@ -1,6 +1,6 @@
 pkgbase = plasma-fusion
 	pkgdesc = Plasma Fusion desktop for KDE Plasma 6
-	pkgver = 0.8.1
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/archledger/plasma-fusion
 	arch = x86_64
@@ -13,6 +13,8 @@ pkgbase = plasma-fusion
 	makedepends = python-numpy
 	makedepends = pyside6
 	makedepends = qt6-shadertools
+	makedepends = qt6-tools
+	makedepends = gettext
 	makedepends = librsvg
 	makedepends = libxml2
 	makedepends = desktop-file-utils
@@ -45,7 +47,7 @@ pkgbase = plasma-fusion
 	makedepends = systemsettings
 	makedepends = layer-shell-qt
 	makedepends = tesseract
-	source = plasma-fusion::git+https://github.com/archledger/plasma-fusion.git#tag=v0.8.1?signed
+	source = plasma-fusion::git+https://github.com/archledger/plasma-fusion.git#tag=v0.9.0?signed
 	validpgpkeys = F35053398E3C80FE20891B82C10B8492BD7F30C6
 	sha256sums = SKIP
 
@@ -75,7 +77,10 @@ pkgname = plasma-fusion
 	optdepends = plasma-fusion-settings: the Plasma Fusion page in System Settings
 	optdepends = plasma-fusion-quicklook: Quick Look (Space in Dolphin previews files)
 	optdepends = plasma-fusion-copytext: copy text from the screen with an instant selection
+	optdepends = plasma-fusion-style: Plasma Fusion Qt 6 widget style plugin
 	optdepends = plasma-fusion-navigation: tablet navigation gestures (convertibles)
+	optdepends = qt6-multimedia: a video as the ambient wallpaper
+	optdepends = ffmpeg: plasma-fusion wallpaper-video fit
 	optdepends = pyside6: draw app icons with QtSvg (else librsvg)
 	optdepends = librsvg: draw app icons when pyside6 is missing
 	optdepends = plasma-keyboard: on-screen keyboard in tablet posture
@@ -94,7 +99,7 @@ pkgname = plasma-fusion
 pkgname = plasma-fusion-decoration
 	pkgdesc = Plasma Fusion window decoration (KDecoration3 plugin)
 	license = GPL-2.0-or-later
-	depends = plasma-fusion=0.8.1
+	depends = plasma-fusion=0.9.0
 	depends = kdecoration
 	depends = kcoreaddons
 	depends = kconfig
@@ -107,7 +112,7 @@ pkgname = plasma-fusion-settings
 	pkgdesc = Plasma Fusion settings page for System Settings
 	license = GPL-2.0-or-later
 	license = CC-BY-SA-4.0
-	depends = plasma-fusion=0.8.1
+	depends = plasma-fusion=0.9.0
 	depends = systemsettings
 	depends = plasma-workspace
 	depends = kirigami
@@ -123,7 +128,7 @@ pkgname = plasma-fusion-settings
 pkgname = plasma-fusion-navigation
 	pkgdesc = Plasma Fusion tablet navigation gestures (KWin effect; rebuild after every kwin update)
 	license = GPL-2.0-or-later
-	depends = plasma-fusion=0.8.1
+	depends = plasma-fusion=0.9.0
 	depends = kwin
 	depends = plasma-activities
 	depends = kconfigwidgets
@@ -138,7 +143,7 @@ pkgname = plasma-fusion-navigation
 pkgname = plasma-fusion-quicklook
 	pkgdesc = Plasma Fusion Quick Look: preview files without opening them (Space in Dolphin)
 	license = GPL-2.0-or-later
-	depends = plasma-fusion=0.8.1
+	depends = plasma-fusion=0.9.0
 	depends = kio
 	depends = kdbusaddons
 	depends = kservice
@@ -163,11 +168,23 @@ pkgname = plasma-fusion-quicklook
 pkgname = plasma-fusion-copytext
 	pkgdesc = Plasma Fusion copy text: its own selection overlay (instead of Spectacle's)
 	license = GPL-2.0-or-later
-	depends = plasma-fusion=0.8.1
+	depends = plasma-fusion=0.9.0
 	depends = layer-shell-qt
 	depends = ki18n
 	depends = qt6-declarative
 	depends = qt6-base
 	depends = tesseract
+	depends = gcc-libs
+	depends = glibc
+
+pkgname = plasma-fusion-style
+	pkgdesc = Plasma Fusion Qt 6 widget style plugin (PlasmaFusion)
+	license = GPL-2.0-or-later
+	depends = plasma-fusion=0.9.0
+	depends = breeze
+	depends = kconfig
+	depends = kcolorscheme
+	depends = kwindowsystem
+	depends = qt6-base
 	depends = gcc-libs
 	depends = glibc

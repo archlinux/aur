@@ -4,20 +4,20 @@
 #
 # Plasma Fusion for Arch Linux (the AUR package plasma-fusion; this file in the Plasma Fusion
 # repository is its source of truth, docs/RELEASING.md). One split package: the shared themes,
-# widgets, icons, fonts and setup tools (any) and the five compiled parts (x86_64), built from the
+# widgets, icons, fonts and setup tools (any) and the six compiled parts (x86_64), built from the
 # signed release tag. The compiled parts use KWin's and KDecoration's API of the installed Plasma:
 # rebuild this package after every kwin or kdecoration update (a pacman hook says so; until then the
 # Plasma Fusion login check keeps the version-bound parts off).
 pkgbase=plasma-fusion
 pkgname=(plasma-fusion plasma-fusion-decoration plasma-fusion-settings plasma-fusion-navigation plasma-fusion-quicklook
-         plasma-fusion-copytext)
-pkgver=0.8.1
+         plasma-fusion-copytext plasma-fusion-style)
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Plasma Fusion desktop for KDE Plasma 6"
 arch=(x86_64)
 url="https://github.com/archledger/plasma-fusion"
 license=('GPL-2.0-or-later' 'CC-BY-SA-4.0' 'OFL-1.1')
-makedepends=(git python python-pillow python-numpy pyside6 qt6-shadertools librsvg libxml2
+makedepends=(git python python-pillow python-numpy pyside6 qt6-shadertools qt6-tools gettext librsvg libxml2
              desktop-file-utils cmake ninja extra-cmake-modules qt6-base qt6-declarative kwin
              kdecoration plasma-activities kcoreaddons kconfig kconfigwidgets kglobalaccel ki18n
              kwindowsystem kpackage kcolorscheme kcmutils kio kdbusaddons kservice vulkan-headers libepoxy libdrm
@@ -34,7 +34,7 @@ build() {
   QT_QPA_PLATFORM=offscreen bash generators/plymouth/build.sh "$srcdir/plymouth/plasma-fusion"
   bash packages/sddm-theme/build.sh "$srcdir/sddm"
   local p
-  for p in decoration kcm navigation quicklook; do
+  for p in decoration kcm navigation quicklook style; do
     cmake -S packages/$p-cpp -B "$srcdir/build-$p" -G Ninja -DCMAKE_BUILD_TYPE=None \
       -DCMAKE_INSTALL_PREFIX=/usr -DKDE_INSTALL_USE_QT_SYS_PATHS=ON -DBUILD_TESTING=OFF
     cmake --build "$srcdir/build-$p"
@@ -56,7 +56,10 @@ package_plasma-fusion() {
               'plasma-fusion-settings: the Plasma Fusion page in System Settings'
               'plasma-fusion-quicklook: Quick Look (Space in Dolphin previews files)'
               'plasma-fusion-copytext: copy text from the screen with an instant selection'
+              'plasma-fusion-style: Plasma Fusion Qt 6 widget style plugin'
               'plasma-fusion-navigation: tablet navigation gestures (convertibles)'
+              'qt6-multimedia: a video as the ambient wallpaper'
+              'ffmpeg: plasma-fusion wallpaper-video fit'
               'pyside6: draw app icons with QtSvg (else librsvg)'
               'librsvg: draw app icons when pyside6 is missing'
               'plasma-keyboard: on-screen keyboard in tablet posture'
@@ -121,4 +124,11 @@ package_plasma-fusion-copytext() {
   pkgdesc="Plasma Fusion copy text: its own selection overlay (instead of Spectacle's)"
   depends=("plasma-fusion=$pkgver" layer-shell-qt ki18n qt6-declarative qt6-base tesseract gcc-libs glibc)
   DESTDIR="$pkgdir" cmake --install "$srcdir/build-copytext"
+}
+
+package_plasma-fusion-style() {
+  license=('GPL-2.0-or-later')
+  pkgdesc="Plasma Fusion Qt 6 widget style plugin (PlasmaFusion)"
+  depends=("plasma-fusion=$pkgver" breeze kconfig kcolorscheme kwindowsystem qt6-base gcc-libs glibc)
+  DESTDIR="$pkgdir" cmake --install "$srcdir/build-style"
 }
