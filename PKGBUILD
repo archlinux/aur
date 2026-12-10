@@ -5,7 +5,7 @@
 pkgname=dotnet-system-clientmodel
 _nugetid=System.ClientModel
 pkgver=1.17.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Building blocks for .NET clients that call cloud services, System.ClientModel (NuGet package)"
 arch=(any)
 url='https://github.com/Azure/azure-sdk-for-net'
@@ -15,10 +15,10 @@ makedepends=(
   "dotnet-build-deps-$_dotnetsdkver"
   jq
 )
-# The commit the package was published from (tag System.ClientModel_1.16.0), and the official build
-# of it, see the file version 1.1600.26.46705 of its assemblies (encoding the date and build number)
+# The commit the package was published from, and the official build of it, whose date and build
+# number the file version of its assemblies encodes
 _commit="589eb9e6a05aec55b5fed98d9465e28b1e85739d"
-_officialbuildid="20260917.5"
+_officialbuildid="20261104.11"
 source=("azure-sdk-for-net-$_commit.tar.gz::$url/archive/$_commit.tar.gz")
 sha512sums=('dfc9d287cc3ca884753f9bb85b3a39eff14680e56dea9a234df480d004ef373765048b6f627e723a5e982535c548596069fcff5942284d55b6502cfb103f294e')
 b2sums=('6966a0b7d5e8df629b0adf3e1244ea02d8ae89d621f9da0ef614ae305e73af916c8f7c841335f91400073f343caf3f7df0f70286d92ffe2860384c84faacb9e3')
