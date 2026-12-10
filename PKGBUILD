@@ -2,8 +2,8 @@
 # Contributor: Manuel Hüsers <aur@huesers.de>
 
 pkgname=mintlocale
-pkgver=1.6.10
-pkgrel=2
+pkgver=1.6.11
+pkgrel=1
 pkgdesc="Language and locale selection tool"
 arch=('any')
 url='https://github.com/linuxmint/mintlocale'
@@ -21,7 +21,7 @@ depends=(
     'xapp'
 )
 source=("${pkgname}-${pkgver}.tar.xz::http://packages.linuxmint.com/pool/main/m/${pkgname}/${pkgname}_${pkgver}.tar.xz")
-sha256sums=('2866fc34a8626cf9da591205f178fbac843e39075e821170ce5e48389b2259df')
+sha256sums=('9a03817e0fe5d8af918a2b2ed9bb08228b53ce01cd7e06c4aa36ac50a07433fc')
 
 prepare() {
     cd "${pkgname}"
