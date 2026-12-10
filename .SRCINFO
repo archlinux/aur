@@ -1,6 +1,6 @@
 pkgbase = neo-writing
 	pkgdesc = A distraction-free word processor for authors
-	pkgver = 2.0.1
+	pkgver = 2.0.2
 	pkgrel = 1
 	url = https://github.com/hughhowey/neo
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = neo-writing
 	makedepends = npm
 	depends = electron43
 	options = !strip
-	source = neo::git+https://github.com/hughhowey/neo.git#tag=v2.0.1
-	sha256sums = 2ec79a3c66fbbf4b003721b7fe385be73100a31b099247573683ba68c415d260
+	source = neo::git+https://github.com/hughhowey/neo.git#tag=v2.0.2
+	sha256sums = 173a5c1c03b39400116d8fa2e07d8e89c9cbf2c72a178657be41795a628a03cf
 
 pkgname = neo-writing
