@@ -1,6 +1,6 @@
 pkgbase = tuiui-bin
 	pkgdesc = Terminal window manager and desktop with floating windows, dock and launcher
-	pkgver = 0.2.16
+	pkgver = 0.2.17
 	pkgrel = 1
 	url = https://github.com/jaylfc/tuiui
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = tuiui-bin
 	provides = tuiui
 	conflicts = tuiui
 	options = !debug
-	source = tuiui-bin-0.2.16-LICENSE::https://raw.githubusercontent.com/jaylfc/tuiui/v0.2.16/LICENSE
+	source = tuiui-bin-0.2.17-LICENSE::https://raw.githubusercontent.com/jaylfc/tuiui/v0.2.17/LICENSE
 	sha256sums = cc280429fa624fcef1426c9f778c9ab2a87e5c7494a55371d687de3c66262e9f
-	source_x86_64 = tuiui-bin-0.2.16-x86_64.tar.gz::https://github.com/jaylfc/tuiui/releases/download/v0.2.16/tuiui-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 57123497b0738e359ebc7d55bf91157b45b3bd8b7a7bd6abf2dc98303b8dbe1a
-	source_aarch64 = tuiui-bin-0.2.16-aarch64.tar.gz::https://github.com/jaylfc/tuiui/releases/download/v0.2.16/tuiui-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = a0b84a91db3e99274f582953155e7492c30fcc35a178f9370de789626c2311aa
+	source_x86_64 = tuiui-bin-0.2.17-x86_64.tar.gz::https://github.com/jaylfc/tuiui/releases/download/v0.2.17/tuiui-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = b3c412f73e0a43a538b926261e61a46a882eea0f9031eac9e22c8374d148149c
+	source_aarch64 = tuiui-bin-0.2.17-aarch64.tar.gz::https://github.com/jaylfc/tuiui/releases/download/v0.2.17/tuiui-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = ea132aa89d1d4f384c0ee6b20675048c1b9ab3be242e610e53b960f5b935a250
 
 pkgname = tuiui-bin
