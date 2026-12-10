@@ -1,7 +1,7 @@
 # Maintainer: Santiago Burgos <santiago.burgos1089@gmail.com>
 
 pkgname=mint-l-icons
-pkgver=1.8.6
+pkgver=1.8.7
 pkgrel=1
 pkgdesc="A flat, colorful, and modern theme based on Paper and Moka (legacy)."
 arch=('any')
@@ -17,7 +17,7 @@ optdepends=(
 )
 options=(!strip)
 source=("${pkgname}_${pkgver}.tar.xz::${_url}/${pkgname}_${pkgver}.tar.xz")
-sha256sums=('b57246d753e2584b9dd0337ddde01885429f36babb682aeb5264538d42e6622f')
+sha256sums=('5d0d3be1d268d22bc587d0c9b30e1fdb70a9cdd094f09f373816d2427fc00d1a')
 
 package() {
     cd "${srcdir}"/"${pkgname}"

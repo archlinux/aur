@@ -1,6 +1,6 @@
 pkgbase = mint-l-icons
 	pkgdesc = A flat, colorful, and modern theme based on Paper and Moka (legacy).
-	pkgver = 1.8.6
+	pkgver = 1.8.7
 	pkgrel = 1
 	url = https://github.com/linuxmint/mint-l-icons
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = mint-l-icons
 	depends = hicolor-icon-theme
 	optdepends = mint-x-icons: enable additional icons to inheritage
 	options = !strip
-	source = mint-l-icons_1.8.6.tar.xz::http://packages.linuxmint.com/pool/main/m/mint-l-icons/mint-l-icons_1.8.6.tar.xz
-	sha256sums = b57246d753e2584b9dd0337ddde01885429f36babb682aeb5264538d42e6622f
+	source = mint-l-icons_1.8.7.tar.xz::http://packages.linuxmint.com/pool/main/m/mint-l-icons/mint-l-icons_1.8.7.tar.xz
+	sha256sums = 5d0d3be1d268d22bc587d0c9b30e1fdb70a9cdd094f09f373816d2427fc00d1a
 
 pkgname = mint-l-icons
