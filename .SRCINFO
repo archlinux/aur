@@ -16,6 +16,7 @@ pkgbase = hyprscreenshot
 	depends = libxkbcommon
 	depends = pixman
 	provides = hyprscreenshot-bin
+	conflicts = hyprscreenshot
 	conflicts = hyprscreenshot-bin
 	conflicts = hyprscreenshot-git
 	source = hyprscreenshot-eb9d03e997cdec3547cd3c44841855a2322c6ac2.tar.gz::https://github.com/hyprwm/hyprscreenshot/archive/eb9d03e997cdec3547cd3c44841855a2322c6ac2.tar.gz

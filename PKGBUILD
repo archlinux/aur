@@ -9,7 +9,7 @@ arch=('x86_64' 'aarch64')
 url="https://github.com/hyprwm/hyprscreenshot"
 license=('BSD-3-Clause')
 provides=('hyprscreenshot-bin')
-conflicts=('hyprscreenshot-bin' 'hyprscreenshot-git')
+conflicts=('hyprscreenshot' 'hyprscreenshot-bin' 'hyprscreenshot-git')
 
 depends=(
   cairo
