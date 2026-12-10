@@ -1,0 +1,20 @@
+pkgbase = quackshell-bin
+	pkgdesc = A status bar inspired by ashell
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/SimoneFelici/quackshell
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = wayland
+	depends = fontconfig
+	optdepends = upower: battery module
+	optdepends = pipewire-pulse: audio module
+	provides = quackshell
+	conflicts = quackshell-git
+	source = https://github.com/SimoneFelici/quackshell/releases/download/v0.1.0/quackshell-0.1.0-x86_64.tar.xz
+	source = LICENSE::https://raw.githubusercontent.com/SimoneFelici/quackshell/v0.1.0/LICENSE
+	sha256sums = 4863a5abb400aa877fcb04641bb437444b70955d0897778633a8365a6885081c
+	sha256sums = 9885da9160b87bf2913771e6cd36c53c50170b778202109e7abe0beb5965a0fc
+
+pkgname = quackshell-bin
