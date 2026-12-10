@@ -1,0 +1,17 @@
+pkgbase = ouro-cli
+	pkgdesc = Command-line interface for Ouro desktop configuration, theme, render, GPU, and IPC tooling
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Moins-Technologies-Inc/OuroCLI
+	arch = x86_64
+	license = LicenseRef-FCL-1.0
+	makedepends = cargo
+	makedepends = clang
+	makedepends = mold
+	depends = gcc-libs
+	depends = glibc
+	options = !lto
+	source = ouro-cli-0.1.0.tar.gz::https://github.com/Moins-Technologies-Inc/OuroCLI/archive/refs/tags/v0.1.0.tar.gz
+	sha512sums = 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+pkgname = ouro-cli
