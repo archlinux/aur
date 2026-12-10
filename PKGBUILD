@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=navop-bin
 _pkgname=Navop
-pkgver=0.27.0
+pkgver=0.28.0
 pkgrel=1
 pkgdesc="A native, all-in-one workspace for databases, SSH, SFTP, terminals, remote desktop, monitoring, and AI."
 arch=(
@@ -20,13 +20,10 @@ depends=(
 	'libappindicator'
 	'libayatana-appindicator'
 )
-makedepends=(
-	'imagemagick'
-)
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_amd64.deb")
-sha256sums_aarch64=('93933e68ef2a7124e5bef6b8e4f4a366cc182e2b99a659eb75d139785391173e')
-sha256sums_x86_64=('4bbd7455e07c7237e64950ebee4e07f4909c85ef2c545fb3ecf241f72631c73c')
+sha256sums_aarch64=('bdc9d372a58c470b4bc4e8abee6b6d3130a4fd89bad7c6444c03029a0a7b1b6a')
+sha256sums_x86_64=('35a1c099a6c78725353ad0b4a1bec6090c89b336e41a8d937b980b735923148e')
 _install_icons() {
 	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
 	while IFS= read -r -d '' _i; do
