@@ -2,8 +2,8 @@
 # Contributor: Peter Mattern <pmattern at arcor dot de>
 
 pkgname=python-social-auth-core
-pkgver=7.3.0 # renovate: datasource=github-tags depName=python-social-auth/social-core
-pkgrel=2
+pkgver=7.4.0 # renovate: datasource=github-tags depName=python-social-auth/social-core
+pkgrel=1
 pkgdesc='Python Social Auth core component'
 arch=('any')
 url='https://github.com/python-social-auth/social-core'
@@ -17,7 +17,7 @@ makedepends=(
   'python-wheel'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz")
-sha256sums=('635beb2f1998b9ef4f74ecfdd7ab9891aa42fda90ef738326540e553f4ecc412')
+sha256sums=('fd6779673ad0ed23923a0c7795bc3734582df9b6b85b217ee306e3759854bd0d')
 
 build() {
   cd social-core-"${pkgver}"

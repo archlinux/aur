@@ -1,7 +1,7 @@
 pkgbase = python-social-auth-core
 	pkgdesc = Python Social Auth core component
-	pkgver = 7.3.0
-	pkgrel = 2
+	pkgver = 7.4.0
+	pkgrel = 1
 	url = https://github.com/python-social-auth/social-core
 	arch = any
 	license = BSD-3-Clause
@@ -17,7 +17,7 @@ pkgbase = python-social-auth-core
 	depends = python-requests
 	depends = python-requests-oauthlib
 	depends = python-saml
-	source = python-social-auth-core-7.3.0.tar.gz::https://github.com/python-social-auth/social-core/archive/7.3.0.tar.gz
-	sha256sums = 635beb2f1998b9ef4f74ecfdd7ab9891aa42fda90ef738326540e553f4ecc412
+	source = python-social-auth-core-7.4.0.tar.gz::https://github.com/python-social-auth/social-core/archive/7.4.0.tar.gz
+	sha256sums = fd6779673ad0ed23923a0c7795bc3734582df9b6b85b217ee306e3759854bd0d
 
 pkgname = python-social-auth-core
