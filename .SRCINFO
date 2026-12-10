@@ -1,6 +1,6 @@
 pkgbase = metacubexd
 	pkgdesc = Mihomo Dashboard, The Official One, XD
-	pkgver = 1.278.1
+	pkgver = 1.279.1
 	pkgrel = 1
 	url = https://github.com/MetaCubeX/metacubexd
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = metacubexd
 	optdepends = sing-box: The universal proxy platform
 	provides = metacubexd
 	conflicts = metacubexd
-	source = metacubexd-1.278.1.tar.gz::https://github.com/MetaCubeX/metacubexd/archive/refs/tags/v1.278.1.tar.gz
-	sha256sums = 39c4933e44c66b9e52511b6f1debfa7cb12c456399373bf1205ef6c2f4483f7d
+	source = metacubexd-1.279.1.tar.gz::https://github.com/MetaCubeX/metacubexd/archive/refs/tags/v1.279.1.tar.gz
+	sha256sums = 85787b380cfe29ffeca47d0adb66523951ab6b82724738a73d185f03f18c32cd
 
 pkgname = metacubexd
