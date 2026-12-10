@@ -1,6 +1,6 @@
 # Maintainer: monsoon <29970829+monsoon235@users.noreply.github.com>
 pkgname=stable-diffusion.cpp-vulkan-bin
-pkgver=master_1133_52491bd
+pkgver=master_1221_9e2415c
 pkgrel=1
 pkgdesc='stable-diffusion.cpp upstream Linux x86_64 prebuilt binaries with the Vulkan backend'
 arch=('x86_64')
@@ -10,11 +10,11 @@ depends=('glibc' 'gcc-libs' 'vulkan-icd-loader')
 provides=('stable-diffusion.cpp')
 conflicts=('stable-diffusion.cpp' 'stable-diffusion.cpp-git' 'stable-diffusion.cpp-rocm-bin')
 options=('!strip' '!debug')
-_upstream_tag=master-1133-52491bd
-_commit=52491bd
-_ubuntu=26.04
+_upstream_tag=master-1221-9e2415c
+_commit=9e2415c
+_ubuntu=24.04
 source=("${pkgname}-${pkgver}.zip::https://github.com/leejet/stable-diffusion.cpp/releases/download/${_upstream_tag}/sd-master-${_commit}-bin-Linux-Ubuntu-${_ubuntu}-x86_64-vulkan.zip")
-sha256sums=('b2803c094aad4b31393d0a48ef31bac0fff5132a14b8e8cbbc732933fc8b2618')
+sha256sums=('213228b823a942aed6e04409a51651cfd3d32a0fdcb3a96a6cbf406b990fc34e')
 
 package() {
     local upstream="$srcdir" executable license_file
