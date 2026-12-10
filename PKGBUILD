@@ -24,7 +24,9 @@ source=("${pkgname%-bin}-$pkgver-1-x86_64.pkg.tar.zst::$url/releases/download/v$
 
 # Import packaging key with:
 # gpg --import <( curl -s https://c9dev.github.io/penguin-mail/penguin-mail-archive-keyring.gpg )
-validpgpkeys=('FE3C3B6E699AF939DC4670DCF3A853035C3E2B8E')
+#
+# Disabled at the moment, because the key is not published.
+#validpgpkeys=('FE3C3B6E699AF939DC4670DCF3A853035C3E2B8E')
 sha256sums=('b2f9e4f93181192a2c1dd1eee2150cb067a540bb30bd17ecb80f4a95832501d0'
             '7abc776f1a0c2557fad8a80766699dcc8c014c671e6d2c5c81107b8d9ef2d0b9'
             'SKIP')
