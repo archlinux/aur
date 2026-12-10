@@ -1,9 +1,9 @@
 # Maintainer: Alexis Rossfelder <alexis.aur@liteapp.fr>
 pkgname=discord-phoenix-sunbird
 epoch=1
-pkgver=0.1.0.2498
-pkgrel=6
-_distro=2.0.1
+pkgver=2.0.100825
+pkgrel=1
+_distro=2.0.100825
 _loader=2026.12.08.1245-89e405e2b
 _sunbird=89e405e2bedbbe13d3a67b7416fed33046dea466
 pkgdesc="Native Rust Discord client (alpha) with the Sunbird plugin runtime preloaded"
@@ -32,7 +32,7 @@ source=("discord-phoenix-${pkgver}.distro::$_distrourl"
         "LICENSE-EUPL-1.2-${_sunbird}::https://raw.githubusercontent.com/sunbird-tools/sunbird/${_sunbird}/LICENSE"
         "discord-phoenix.desktop"
         "discord-phoenix.sh")
-sha256sums=('1c12ce8e1bc7c5b6a90bcc2de2cf85f51de03947c76538f117e437ce8fa523d7'
+sha256sums=('0d7c2f8b1e672ef96e0ed293e3a52b7ff204bc97ee136a5787fdfe57bdda5402'
             'a004dcdef7991affad4f7d3ebaa53615766e6774e6e5e0955efb7b278f04b8b0'
             '655cca4a63ddba8508d0657bdb035c76827e92958f0e87a51001616a977bb99b'
             '3cdbfd3335030f85ae0f10ba5ce72cfd687d294bc80eaf0c42fcb70f5e6657c0'
@@ -53,7 +53,9 @@ package() {
 	cp -a "$srcdir/app" "$pkgdir/opt/discord-phoenix/usr"
 	# Hicolor icons and docs belong in /usr/share; the image's own desktop entry is
 	# replaced by ours.
-	mv "$pkgdir/opt/discord-phoenix/usr/share/icons" "$pkgdir/usr/share/icons"
+	if [[ -d "$pkgdir/opt/discord-phoenix/usr/share/icons" ]]; then
+		mv "$pkgdir/opt/discord-phoenix/usr/share/icons" "$pkgdir/usr/share/icons"
+	fi
 	mv "$pkgdir/opt/discord-phoenix/usr/share/doc" "$pkgdir/usr/share/doc"
 	rm -rf "$pkgdir/opt/discord-phoenix/usr/share"
 	install -Dm644 "$pkgdir/usr/share/doc/discord-phoenix/ThirdPartyNotices.html" \
