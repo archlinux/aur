@@ -4,7 +4,7 @@
 # Releases: https://lumo.protondownload.com/code/<version>/
 
 pkgname=lumo-code-bin
-pkgver=0.6.1
+pkgver=0.6.4
 pkgrel=1
 pkgdesc="Official Lumo Code CLI — your private coding environment, Proton's privacy-first AI assistant"
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ source_x86_64=("https://lumo.protondownload.com/code/$pkgver/lumo-x86_64-unknown
 source_aarch64=("https://lumo.protondownload.com/code/$pkgver/lumo-aarch64-unknown-linux-musl.tar.gz")
 
 
-sha512sums_x86_64=('90a1132fb686146d607b8c7c3f07a4930524a0cda586ff9db4c12dca56de103f25a8f5e4606536048152c4dfd6575808eec87a9f4592601af5182298726cd264')
-sha512sums_aarch64=('5dd893724479efd3d03b4d73eb1184f43cf344660526166670aa1a0e2c12276e32eed402cf8ca8607f530de73c41d4245f7d4f30025d83f5084202ec0579ac06')
+sha512sums_x86_64=('29d5206ab4d79d743559b1b0f27f84c9e156c88623e1842dd5c08c91b22f58f1612f978705a02a959ff3055ff9c5493d7ad83d21ad0981afe5c7cc1e36d5b156')
+sha512sums_aarch64=('33cb028cbdf855a37ae08bc9795fd49b517d05866ed09b94351167196b7f0e823ae78d8460f46a4983a73cabaef139878a563310ad99a41f01b0513c026312eb')
 
 package() {
     # The archive extracts a single `lumo` binary at its root.
