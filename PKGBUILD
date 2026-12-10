@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=apkscope
-pkgver=0.13.0
+pkgver=0.14.0
 pkgrel=1
 pkgdesc="Android APK decompiler, xrefs, API recon and MCP server, with native viewer"
 arch=('x86_64')
@@ -29,7 +29,7 @@ makedepends=('cargo')
 # Cargo.toml's own `lto = true` still applies to the Rust code.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('225b9c0c98790910a1ef20c969128020987021df7340e6bd9296360fbcc2f497')
+sha256sums=('1684a33868b87592cb0f1101b65f2ee8bcf596728516860e78ccc0e6e9157228')
 
 # glutin's sys crates generate their bindings into target/ during the build and
 # rustc records the generated file's path in panic metadata, so the binary ships
