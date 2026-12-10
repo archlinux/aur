@@ -3,7 +3,7 @@
 
 pkgname=anki-sync-server
 _name="anki"
-pkgver=26.09.5
+pkgver=26.11
 pkgrel=1
 pkgdesc='Sync server for anki (official version)'
 url="https://github.com/ankitects/anki"
@@ -52,7 +52,7 @@ source=(
   "reproducible-sveltekit.patch"
 )
 
-b2sums=('b5b6b458c6b26980c05c821ad2a33ead9a563dad8265a84f822af3565069f12a09ad830aa492243dde83c211ba44c743a4b90badaee4358f9cadcfa72d2df07e'
+b2sums=('b586bb5a3bd0d5d29d2f0f7d122a9413c081e6c2801edb586f856d74727c097e6452ba544462c6be790e5a2efd5bf54bc495d3214f3bdc1b483ba420cc031905'
         'SKIP'
         'SKIP'
         'cff074619cd64cbccc74ed1c523213a3c591d14cd8d61b208576cfeee768e8b9b027bbb3d427751e6a25b234e7cd0552cf3eae256159e8cd8acec4152ac6689b'
