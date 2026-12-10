@@ -23,10 +23,8 @@
 #
 # The sets come from a release tag of vtium, so the recipe is a release
 # recipe: bump-release moves its _tag with the other release recipes. The
-# maintainer signs the tag with the PGP key in validpgpkeys, and makepkg
-# checks the tag's signature before it builds. Import the key once:
-# gpg --import keys/pgp/*.asc, or
-# gpg --recv-keys 33F9B54FD2A4B6A4110749B3BA464FC9847A832A.
+# maintainer signs the tag with the SSH key in keys/ssh/allowed_signers, and
+# prepare() checks the tag's signature against that file before it builds.
 #
 # The dependencies, and the sets and layers that draw with each one:
 #
@@ -134,7 +132,7 @@ optdepends=('noto-fonts-cjk: Noto Sans CJK, for the sets noto-cjk-jp, noto-cjk-k
             'ttf-sourcecodepro-nerd: SauceCodePro Nerd Font Mono, for the set sauce-code-pro'
             'ttf-terminus-nerd: Terminess Nerd Font Mono, for the set terminess')
 # perl runs Unscii's hex2bdf.pl in build().
-makedepends=('git' 'perl')
+makedepends=('git' 'openssh' 'perl')
 # The sets and layers that make install-fonts installs. pacman keeps a
 # user's edits to these files when it upgrades the package.
 backup=('etc/vtium/fonts/classic/dec-vt220.vtfrit'
@@ -178,7 +176,7 @@ backup=('etc/vtium/fonts/classic/dec-vt220.vtfrit'
         'etc/vtium/fonts/scripts/noto-thai-lao.vtfrit'
         'etc/vtium/fonts/scripts/noto-vietnamese.vtfrit'
         'etc/vtium/fonts/small/tiny5.vtfrit')
-source=("vtium::git+https://github.com/vtium/vtium.git#tag=${_tag}?signed"
+source=("vtium::git+https://github.com/vtium/vtium.git#tag=${_tag}"
         'https://web.archive.org/web/20261105221733id_/https://int10h.org/oldschool-pc-fonts/download/oldschool_pc_font_pack_v2.2_linux.zip'
         'https://github.com/svofski/glasstty/raw/845410289199833ca0d5d7697d06e1780bfe3715/Glass_TTY_VT220.ttf'
         'glasstty-LICENSE::https://github.com/svofski/glasstty/raw/845410289199833ca0d5d7697d06e1780bfe3715/LICENSE'
@@ -195,12 +193,29 @@ sha256sums=('SKIP'
             '03094f7fbab7085cf6a6b624cee61e47e71ce5d0c2f308c2f4436afdc17f776c'
             '4d1215d495e49d005ae70828ec1529e997049b9a7f152b9439d78c7e70c65b57'
             '7f3ce15babc1dd773537a78b9f108a0ddb80146ce7049cad22143999e62dee78')
-validpgpkeys=('33F9B54FD2A4B6A4110749B3BA464FC9847A832A') # Aaron Bockelie <aaronsb@gmail.com>
+
+# The maintainer signs each release tag with the SSH key in
+# keys/ssh/allowed_signers. _check_signature stops the build unless the tag
+# carries an SSH signature that git verifies against that file alone, by a
+# key the file names for the namespace git. makepkg checks only PGP
+# signatures, so the source carries no ?signed. git checks the signature
+# with ssh-keygen, from openssh.
+_check_signature() {
+  local tag
+  if ! tag=$(git -C "$srcdir/vtium" cat-file tag "$_tag") ||
+    ! grep -qxF -- '-----BEGIN SSH SIGNATURE-----' <<<"$tag"; then
+    printf 'The tag %s carries no SSH signature.\n' "$_tag" >&2
+    return 1
+  fi
+  git -C "$srcdir/vtium" -c gpg.ssh.allowedSignersFile="$startdir/keys/ssh/allowed_signers" \
+    -c gpg.minTrustLevel=fully verify-tag "$_tag"
+}
 
 # prepare() takes Px437 IBM VGA 9x16 and the pack's license, LICENSE.TXT,
 # out of the font pack's zip into px437/, and leaves the pack's other fonts
 # in the zip.
 prepare() {
+  _check_signature
   mkdir -p "$srcdir/px437"
   bsdtar -xf "$srcdir/oldschool_pc_font_pack_v2.2_linux.zip" -C "$srcdir/px437" \
     'ttf - Px (pixel outline)/Px437_IBM_VGA_9x16.ttf' LICENSE.TXT
