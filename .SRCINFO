@@ -1,0 +1,24 @@
+pkgbase = opensidian
+	pkgdesc = Local-first markdown vault editor
+	pkgver = 0.9.8
+	pkgrel = 1
+	url = https://github.com/jpzk/opensidian
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	depends = cairo
+	depends = dbus
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = glibc
+	depends = gtk3
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libsoup3
+	depends = webkit2gtk-4.1
+	options = !lto
+	source = opensidian-0.9.8.tar.gz::https://github.com/jpzk/opensidian/archive/refs/tags/v0.9.8.tar.gz
+	sha256sums = 9915a758ab6d282f812662c9ec716799d7d0be9fba93ecb3306fb9e05d1c6ad4
+
+pkgname = opensidian
