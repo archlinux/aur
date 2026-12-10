@@ -3,7 +3,7 @@
 # Maintainer: Carlos Alexandro Becker <carlos at becker dot software>
 
 pkgname='goreleaser-bin'
-pkgver=2.20.5
+pkgver=2.20.6
 pkgrel=1
 pkgdesc='Release engineering, simplified'
 url='https://goreleaser.com'
@@ -13,16 +13,16 @@ provides=('goreleaser')
 conflicts=('goreleaser')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/goreleaser/goreleaser/releases/download/v${pkgver}/goreleaser_Linux_arm64.tar.gz")
-sha256sums_aarch64=('c2abfb9d843cf9883274678ad169633c3c27889c531d72c814241b1032026eb3')
+sha256sums_aarch64=('c2186d626995175f51927d895e2a596dd2cf9da3be076349a39a20e7e0562b1b')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/goreleaser/goreleaser/releases/download/v${pkgver}/goreleaser_Linux_armv7.tar.gz")
-sha256sums_armv7h=('ef653cf45fda9bbe4f16f37cfc28efba49fcd76b90dbf9dd3392f0d14894110c')
+sha256sums_armv7h=('7528b65bb1fa26a0fb1481bc4d379a694fd350bd6e9dddd65a31a8bbea685479')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/goreleaser/goreleaser/releases/download/v${pkgver}/goreleaser_Linux_i386.tar.gz")
-sha256sums_i686=('72c5b3a77d703ed60d4ae3f57172c5e95a5d475d9ecdcd6e4271fb5400fd81b2')
+sha256sums_i686=('d292cb20779b8d07cab3f896749ad167aeaf1e1dafcf0f664d7a6a530175b21d')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/goreleaser/goreleaser/releases/download/v${pkgver}/goreleaser_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('ec0820f23721d75a7ab89286ef21d5bcc4693c499c8a4e2872de34bc7289fa7f')
+sha256sums_x86_64=('73322553fcadde34cb79b8f889d97f08065d9eb33d54aa99a14500fd3c3def02')
 
 package() {
   # bin
