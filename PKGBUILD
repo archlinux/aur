@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=goldilocks-bin
-pkgver=4.16.5
+pkgver=4.16.6
 pkgrel=1
 pkgdesc="Get your resource requests 'Just Right'"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/goldilocks_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/goldilocks_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('2e57b7c5cbfaa1e913ae016542debe56e0e6193825366c068c1704727d80fff2')
-sha256sums_aarch64=('3a617065316374836306c162ae194ff8f928caf31b0f8008d23585be92dd8293')
+sha256sums_x86_64=('3dc4db83dc84a482c7f6e69d64a13c43441536860ddaf89a7687363d7648c663')
+sha256sums_aarch64=('df1ae2f5b4b1b61a04648b40e5ff0a09467878326e5de50f021514cddeed7d1c')
 
 package() {
   install -Dm755 "goldilocks" "${pkgdir}/usr/bin/goldilocks"
