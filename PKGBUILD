@@ -14,11 +14,8 @@ depends=(
   'glibc'
   'graphene'
   'gtk4'
-#  'harfbuzz'
   'libadwaita'
-#  'libgirepository'
   'pango'
-#  'vulkan-icd-loader'
 )
 makedepends=(
   'git'
