@@ -1,6 +1,6 @@
 # Maintainer: Torleif Skår <torleif.skaar AT gmail DOT com>
 pkgname=gdscheck
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc="A fast, open source Design Rule Check (DRC) engine for GDSII layouts"
 arch=("i686" "x86_64" "armv6h" "armv7h")
@@ -17,7 +17,7 @@ makedepends=(
 provides=()
 conflicts=()
 source=("${pkgname}::git+${url}#tag=v${pkgver}")
-b2sums=('54f61a1871f585821aacaeb31153adb99c0314f9cfa0188c3a39904d72f3a6f3a8a27e73885154d7192f9f9d438f295f54dc8a73fc47e177e2398b7719e236c5')
+b2sums=('f61bfdee6c0a34a2f39175bcb00a7d6073ae0a250616a75679ba39a58f27a7d4e8258bfbd5c340c643bfc076f45c3e64afb4481a3ffc8bf10df900ae1a7ac498')
 options=()
 
 prepare() {
