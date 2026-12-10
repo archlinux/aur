@@ -2,7 +2,7 @@
 # Maintainer: Xavier Portilla Edo <xavierportillaedo at gmail dot com>
 
 pkgname='cxcli-bin'
-pkgver=1.239.0
+pkgver=1.240.1
 pkgrel=1
 pkgdesc='The missing CLI for your Dialogflow CX projects'
 url='https://cxcli.xavidop.me'
@@ -11,17 +11,17 @@ license=('Apache-2.0')
 provides=('dialogflow-cx-cli')
 conflicts=('dialogflow-cx-cli')
 
-source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/xavidop/dialogflow-cx-cli/releases/download/v1.239.0/cxcli_Linux_arm64.tar.gz")
-sha256sums_aarch64=('f0e6d5930de68e5343e0118ecb25bf6e4f6f92e0c5b8683e924e9c4d1085263d')
+source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/xavidop/dialogflow-cx-cli/releases/download/v${pkgver}/cxcli_Linux_arm64.tar.gz")
+sha256sums_aarch64=('c01fa24910dc169b491fd5dfd92b772017001719fcb432108d9bb1f5a18379f4')
 
-source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/xavidop/dialogflow-cx-cli/releases/download/v1.239.0/cxcli_Linux_armv7.tar.gz")
-sha256sums_armv7h=('8229dd83bc0dd1c96b1fe5bafb2099b8d01379d9eaf93ae3a78e4fc3568826ad')
+source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/xavidop/dialogflow-cx-cli/releases/download/v${pkgver}/cxcli_Linux_armv7.tar.gz")
+sha256sums_armv7h=('396394ff28c8c975b2addc11e08eba18f0b9fb0ea0bd96132433ab70f51d24e3')
 
-source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/xavidop/dialogflow-cx-cli/releases/download/v1.239.0/cxcli_Linux_i386.tar.gz")
-sha256sums_i686=('19292c7de807b00674d09b6a5517d6dd3046ddc1201c7b6e173789feb0fc3a29')
+source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/xavidop/dialogflow-cx-cli/releases/download/v${pkgver}/cxcli_Linux_i386.tar.gz")
+sha256sums_i686=('e0d78b822c918479ff3a2143ac4bad07dae91486a7ad2e8f37a76cc1c98c7d07')
 
-source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/xavidop/dialogflow-cx-cli/releases/download/v1.239.0/cxcli_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('30bae182bee23843ee44b19fa51ba819650f2e7475c5a92d4625ae58f1dc4619')
+source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/xavidop/dialogflow-cx-cli/releases/download/v${pkgver}/cxcli_Linux_x86_64.tar.gz")
+sha256sums_x86_64=('56d4d962e3d4ab628fa01dcc48f3bf47cdc9aa7a3590bb9cd7c072321b3588e8')
 
 package() {
   # bin
