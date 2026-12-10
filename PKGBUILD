@@ -4,7 +4,7 @@
 # 应用整体安装在独立 /opt 前缀，命令名 kimi-code-cn，与国际版可并存。
 
 pkgname=kimi-code-cn-bin
-pkgver=1.6.0
+pkgver=1.7.0
 pkgrel=1
 _appname='Kimi Code'
 _prefix='/opt/kimi-code-cn'
@@ -43,8 +43,8 @@ source=(
 )
 noextract=("KimiCode-${pkgver}-linux-amd64.deb")
 sha256sums=(
-  '784c262e026657ccfa818016c3bbb5d025a0964af44f3b248d68657fd8d078b7'
-  'f6329b48ddd40580645c48e399df988f28b4d3cdc265058d021e21cd1b69692d'
+  'dad2c1bcaf6557fdbebd2395de0f0f7a59a90ac64313db31dd27307c7c4b956d'
+  '9e3570916fcb938223ad4fa0f83cda7a9d54f7c4ebc671a9d201085a805ee080'
   'cd3a8e58ee3e369d19b17e1bf4d6ac9bdaa490f2994a2936a17910d3a81b7ab6'
   '85d85fd09213f93b5f05b36b366fa0198015ac37b6050b4e2779c4e33fbfd8c3'
   '2c26abb1ca0208f866db6975a894570d55bd94cb08fb2f1feb183a9d98443ba8'

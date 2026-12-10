@@ -75,7 +75,15 @@ if (region === 'mainland-cn') {
   let protocolPatched = 0;
   for (const filePath of jsFiles()) {
     let source = fs.readFileSync(filePath, 'utf8');
-    const protocols = source.split('protocol===`kimi-code:`').length - 1;
+    // 1.7.0 的深链判定改成 `t.protocol!==`kimi-code:` && ...`，两种比较都要统计。
+    const protocolChecks = [
+      'protocol===`kimi-code:`',
+      'protocol!==`kimi-code:`',
+    ];
+    const protocols = protocolChecks.reduce(
+      (n, needle) => n + source.split(needle).length - 1,
+      0
+    );
     // 协议常量只在真正做 protocol 判定的文件里改：1.6.0 的配置模块里另有
     // 同名常量（`managed:kimi-code` / `oauth/kimi-code` 旁边），改动会破坏配置。
     if (protocols === 0) continue;
@@ -84,9 +92,11 @@ if (region === 'mainland-cn') {
       schemePattern,
       (_all, name) => `const ${name}=\`kimi-code-cn\``
     );
-    source = source
-      .split('protocol===`kimi-code:`')
-      .join('protocol===`kimi-code-cn:`');
+    for (const needle of protocolChecks) {
+      source = source
+        .split(needle)
+        .join(needle.replace('`kimi-code:`', '`kimi-code-cn:`'));
+    }
     fs.writeFileSync(filePath, source);
     schemePatched += schemes.length;
     protocolPatched += protocols;
