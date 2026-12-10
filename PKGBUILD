@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=slater-bin
-pkgver=0.26.0
+pkgver=0.27.0
 pkgrel=1
 pkgdesc="Low-memory graph database with Bolt, encryption and vectors"
 arch=('x86_64')
@@ -15,7 +15,7 @@ _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/Hikari-Systems/slater/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/slater-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 sha256sums=('a4bfa88db8a3d1371ed0964ca11f0fe41edbfad0418e80dad3556864945c1eab')
-sha256sums_x86_64=('5b1e59aedb803f68fff0143fad7584a3588e722b194dce09a7783e2c76b0ddf5')
+sha256sums_x86_64=('cf3af4816530222fd2aee8c4b4d30fcf102270d54319fa0bc41bb289228b8a82')
 
 package() {
   install -Dm755 "slater" "${pkgdir}/usr/bin/slater"
