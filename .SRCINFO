@@ -1,18 +1,18 @@
 pkgbase = ewwii
 	pkgdesc = Eww fork with focus on extensibility, flexibility, and power.
 	pkgver = 0.10.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Ewwii-sh/ewwii
 	arch = x86_64
-	license = GPL
+	license = GPL-3.0-only
 	makedepends = cargo
 	makedepends = gtk4
 	makedepends = pkgconf
 	makedepends = gtk4-layer-shell
 	makedepends = graphene
-	provides = ewwii
-	conflicts = ewwii-bin
-	conflicts = ewwii-git
+	depends = gtk4
+	depends = gtk4-layer-shell
+	conflicts = ewwii
 	source = https://github.com/Ewwii-sh/ewwii/archive/refs/tags/v0.10.0.tar.gz
 	sha256sums = a4fcd63f7174bceee32a01e0f9b39e3651857d5e550035fedc7afb75679b89b2
 
