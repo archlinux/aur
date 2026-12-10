@@ -1,7 +1,7 @@
 # Maintainer: lzsnyy <710080675@qq.com>
 
 pkgname=trae-cn-ide
-pkgver=2.3.110868
+pkgver=2.3.115364
 pkgrel=1
 pkgdesc="AI-powered IDE by ByteDance (Chinese Domestic Version)"
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ source_x86_64=("Trae_CN-linux-x64-${pkgver}-${pkgrel}.tar.gz::https://lf-cdn.tra
 source_aarch64=("Trae_CN-linux-arm64-${pkgver}-${pkgrel}.tar.gz::https://lf-cdn.trae.com.cn/obj/trae-com-cn/pkg/app/releases/stable/${pkgver}/linux/TRAE_CN-linux-arm64.tar.gz")
 b2sums=('b16bf7b4e9a60d3f2d04fda6b7c6f2ca224009daffeae4e2b82a2b0f2f95d8821ebb45a6a2c394357b6a55b25c801181a3200f25a373202adb0c2637b7b9d5b0'
             '9e0d6934891325eeea1e83c4d79db3f80cc91a2507302601c10763f08cfd55dfbcb456d3b64540e44229b821786d445cfc2d7a5424446c2a233a742c69e55450')
-b2sums_x86_64=('c9e750003b413857ba859cb46b7f89cc14365cacfd02382aa66dd1756ef9f3239085f2c4402f634b0f67730271d12d316e26f5dd873df5da4ac55e8aa66f6290')
-b2sums_aarch64=('bb5f5cec19d144679c4a286002c648e3d2d9f3b7f772c80d0bc1a77e9eee088bf0da1132d05437e9c544501f0301c9af889777bacc4137c4b3db4ebb2d5a6dec')
+b2sums_x86_64=('c3a2672118c42d4f0369b24978f5b47bcc7020b6108c13e1e630d016dee759a9b2a19c67fb7545f68850a6b3b18b30003b10347801187ca7deb5be26e24c73a7')
+b2sums_aarch64=('438f08ef2b9e66654c99d9519749c22a2563e688817028e1033eddf7fb00efac509525bd5a81b946018f7a329e846eb79ab12b21e6e1fa58bd80dd463056ce6e')
 
 # 国内版图标与国际版同为上游 code.png，右下角合成 CN 角标以在启动器/任务栏区分。
 _badge_icon() {
