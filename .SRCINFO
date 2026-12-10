@@ -51,9 +51,9 @@ pkgbase = python-vllm-rocm-aiter-gfx90a-git
 	depends = python-uvloop
 	depends = python-loguru
 	depends = python-rocm-gfx90a
-	provides = python-vllm
-	provides = vllm
-	provides = python-vllm-rocm-arch-bundle
+	provides = python-vllm=0.28.1rc0.mi210.7
+	provides = vllm=0.28.1rc0.mi210.7
+	provides = python-vllm-rocm-arch-bundle=0.28.1rc0.mi210.7
 	conflicts = python-vllm
 	conflicts = python-vllm-rocm
 	conflicts = python-vllm-cuda

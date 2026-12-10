@@ -96,12 +96,12 @@ makedepends=(
 optdepends=(
   # AITER gfx90a kernels are built into the Docker image, not an AUR package.
 )
-provides=('python-vllm' 'vllm'
+provides=("python-vllm=$pkgver" "vllm=$pkgver"
   # Virtual meta package: this package is the gfx90a (MI210) implementation
   # of the ROCm vLLM stack. Arch-neutral consumers (funasr-rocm-git,
   # mineru-rocm, ...) optdepend on the virtual name and let the
   # user pick an implementation at install time.
-  'python-vllm-rocm-arch-bundle')
+  "python-vllm-rocm-arch-bundle=$pkgver")
 # pacman ignores a conflict with a virtual name we provide ourselves, while
 # keeping it prevents co-installing the real AUR python-vllm (both install
 # the same site-packages/vllm/ tree).
