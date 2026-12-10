@@ -2,7 +2,7 @@
 
 pkgname=obs-plugin-vertical-canvas-git
 _pkgname=obs-vertical-canvas
-pkgver=1.6.7
+pkgver=1.6.9
 pkgrel=1
 pkgdesc='OBS Studio plugin to record in vertical canvas by aitum.'
 arch=('x86_64')

@@ -1,6 +1,6 @@
 pkgbase = obs-plugin-vertical-canvas-git
 	pkgdesc = OBS Studio plugin to record in vertical canvas by aitum.
-	pkgver = 1.6.7
+	pkgver = 1.6.9
 	pkgrel = 1
 	url = https://github.com/Aitum/obs-vertical-canvas
 	arch = x86_64
