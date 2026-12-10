@@ -1,6 +1,6 @@
 pkgbase = sidecar-bin
 	pkgdesc = Diffs, file trees, history and tasks next to your CLI coding agent
-	pkgver = 1.17.1
+	pkgver = 1.18.0
 	pkgrel = 1
 	url = https://github.com/marcus/sidecar
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = sidecar-bin
 	provides = sidecar
 	conflicts = sidecar
 	options = !debug
-	source = sidecar-bin-1.17.1-LICENSE::https://raw.githubusercontent.com/marcus/sidecar/v1.17.1/LICENSE
+	source = sidecar-bin-1.18.0-LICENSE::https://raw.githubusercontent.com/marcus/sidecar/v1.18.0/LICENSE
 	sha256sums = e7a3e9a3051ab2804b2fb9a1471a47489b78c44b7688274210a3a977779828aa
-	source_x86_64 = sidecar-bin-1.17.1-x86_64.tar.gz::https://github.com/marcus/sidecar/releases/download/v1.17.1/sidecar_1.17.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = f0122d00e1e991eaeb4a7547893da805932d85393213b4be180ef717a23ea0e8
-	source_aarch64 = sidecar-bin-1.17.1-aarch64.tar.gz::https://github.com/marcus/sidecar/releases/download/v1.17.1/sidecar_1.17.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = f1f9630d52ec02df47fe25f5ff21dfeaffbe6512bc3aaba6e674c98fa841fa9e
+	source_x86_64 = sidecar-bin-1.18.0-x86_64.tar.gz::https://github.com/marcus/sidecar/releases/download/v1.18.0/sidecar_1.18.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = d8de674a64811fbadd4ef77523e036297ad326b83c42a1ed3a2d3d795de5c7bc
+	source_aarch64 = sidecar-bin-1.18.0-aarch64.tar.gz::https://github.com/marcus/sidecar/releases/download/v1.18.0/sidecar_1.18.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 6174a3d6ee87c01a598c9195954775a06301226ea9117c92abfe2ba33873a991
 
 pkgname = sidecar-bin
