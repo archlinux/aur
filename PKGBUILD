@@ -7,7 +7,7 @@
 # Contributor: Anders Bostrom <anders.bostrom@home.se>
 
 pkgname=thunderbird-globalmenu
-pkgver=160.0
+pkgver=161.0
 pkgrel=1
 pkgdesc='Standalone mail and news reader from mozilla.org'
 url='https://www.thunderbird.net/'
@@ -60,7 +60,7 @@ makedepends=(
   gawk perl findutils libotr wasi-compiler-rt wasi-libc wasi-libc++ wasi-libc++abi
 )
 options=(!emptydirs !makeflags !lto)
-commit=https://gitlab.archlinux.org/archlinux/packaging/packages/thunderbird/-/raw/b8063ab21ad84b4608dfaa2d7bb4997b96409a0f
+commit=https://gitlab.archlinux.org/archlinux/packaging/packages/thunderbird/-/raw/0fa79153aaaa52eebdd27467e1a826b66521c66f
 source=(https://archive.mozilla.org/pub/thunderbird/releases/${pkgver}/source/thunderbird-${pkgver}.source.tar.xz{,.asc}
         $commit/clang22-wasm32-wasip1.patch
         $commit/vendor-prefs.js
@@ -187,7 +187,7 @@ END
     "$pkgdir/usr/lib/thunderbird/thunderbird-bin"
 }
 
-sha512sums=('994992c3f3a82ae07a15142cc1dbdc410b71261df02b9b3d5db41dab7100225bed257f0211f0f87cf29c63bacee3d4bb861eab32dde80483c574a131fa3cbad0'
+sha512sums=('8570e4a92c79a7f9fe4d90cba9d8eb6be50c6089520330ed56686f0b31de2067361e2f834960ce222ee96076c7a897323d18235029003bdf27d7c5b3b4543a43'
             'SKIP'
             'b7097f0d620be87047f6f11f152bd096dc144b1745fe30dc75db7d7050242c4178382f7e504cc10ad3545a3455174ca17a83fa3113443dffe660f28de006cb0e'
             '6918c0de63deeddc6f53b9ba331390556c12e0d649cf54587dfaabb98b32d6a597b63cf02809c7c58b15501720455a724d527375a8fb9d757ccca57460320734'
@@ -201,5 +201,5 @@ sha512sums=('994992c3f3a82ae07a15142cc1dbdc410b71261df02b9b3d5db41dab7100225bed2
 provides=(thunderbird)
 conflicts=(thunderbird)
 
-source+=(https://github.com/Lexi-Ewald/unity-menubar/raw/61ed30704fab62e4d91b0773be1f3814d432e9c1/unity-menubar.patch)
-sha512sums+=(ec6cdc038918498c33a7c6e48e2d66551a7c566e47a1793b56a50b0018785d4ae1d83302c6c1f5fbb242b22faffb85aa9b511c58a1940a48c0caf2599127b3f8)
+source+=(https://github.com/Lexi-Ewald/unity-menubar/raw/7af8f13d21c7527c4ba79a0d2b3c12bfc3cdfc9d/unity-menubar.patch)
+sha512sums+=(cc0bf6aaa3f5f2fec143169a0ea6bc54d309a85bde8835b6521b05937c611eb882b9b3809374cc9a97edf542cbeff41a0fdbf8d342c0d36a7e989792cebd9df1)
