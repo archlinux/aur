@@ -1,6 +1,6 @@
 pkgbase = github-copilot-app-bin
 	pkgdesc = GitHub Copilot desktop application (Tauri)
-	pkgver = 1.6.2
+	pkgver = 1.7.0
 	pkgrel = 1
 	url = https://github.com/github/app
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = github-copilot-app-bin
 	depends = gtk3
 	optdepends = libayatana-appindicator: system tray icon support
 	optdepends = git: required for repository operations from the app
-	provides = github-copilot-app=1.6.2
+	provides = github-copilot-app=1.7.0
 	conflicts = github-copilot-app
 	options = !strip
 	options = !emptydirs
-	source_x86_64 = github-copilot-app-bin-1.6.2-x64.deb::https://github.com/github/app/releases/download/v1.6.2/GitHub-Copilot-linux-x64.deb
-	sha256sums_x86_64 = 954808a851989d562ddb23a34612a6ecd51894f460140d6012dd592948f6311b
-	source_aarch64 = github-copilot-app-bin-1.6.2-arm64.deb::https://github.com/github/app/releases/download/v1.6.2/GitHub-Copilot-linux-arm64.deb
-	sha256sums_aarch64 = bf30ab0687cc2ae3c68905d6a8b203c64ffcdb662021e8dfc688bea094b5e989
+	source_x86_64 = github-copilot-app-bin-1.7.0-x64.deb::https://github.com/github/app/releases/download/v1.7.0/GitHub-Copilot-linux-x64.deb
+	sha256sums_x86_64 = aabaabfda84c065174be5f8cfdfd6be89af8a676868cad4e5750989dd1c26beb
+	source_aarch64 = github-copilot-app-bin-1.7.0-arm64.deb::https://github.com/github/app/releases/download/v1.7.0/GitHub-Copilot-linux-arm64.deb
+	sha256sums_aarch64 = 17ad22431d6664d5a87fc238d8bb123ddec5f85a993f1e2dec976c3b1ac1a6a8
 
 pkgname = github-copilot-app-bin
