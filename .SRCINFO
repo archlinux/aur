@@ -1,6 +1,6 @@
 pkgbase = gitcrawl-bin
 	pkgdesc = Local-first GitHub issue and pull request crawler for maintainer triage
-	pkgver = 0.21.0
+	pkgver = 0.22.0
 	pkgrel = 1
 	url = https://github.com/openclaw/gitcrawl
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = gitcrawl-bin
 	provides = gitcrawl
 	conflicts = gitcrawl
 	options = !strip
-	source_x86_64 = gitcrawl-0.21.0.tar.gz::https://github.com/openclaw/gitcrawl/releases/download/v0.21.0/gitcrawl_0.21.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 499d8638c2a519a30067c96bbd0c93b9ae744e60f914981696663899f9964a34
-	source_aarch64 = gitcrawl-0.21.0.tar.gz::https://github.com/openclaw/gitcrawl/releases/download/v0.21.0/gitcrawl_0.21.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = ba6c34c4acfb6f4464d04b249526e9954f104289235d17361cc9ae3b2cce82cc
+	source_x86_64 = gitcrawl-0.22.0.tar.gz::https://github.com/openclaw/gitcrawl/releases/download/v0.22.0/gitcrawl_0.22.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 5818eef971a72cfee158eac6ba8e3a926150240cde5216163e8cfb3a32420656
+	source_aarch64 = gitcrawl-0.22.0.tar.gz::https://github.com/openclaw/gitcrawl/releases/download/v0.22.0/gitcrawl_0.22.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 1b46bee15c811aaf2e190883af16c9ca1c69e0eb1246d86a3b2a048a0facd0a3
 
 pkgname = gitcrawl-bin

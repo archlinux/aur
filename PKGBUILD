@@ -1,5 +1,5 @@
 pkgname=gitcrawl-bin
-_realver="0.21.0"
+_realver="0.22.0"
 pkgver="${_realver//[-+]/_}"
 pkgrel=1
 pkgdesc='Local-first GitHub issue and pull request crawler for maintainer triage'
@@ -13,8 +13,8 @@ options=('!strip')
 source_x86_64=("gitcrawl-${_realver}.tar.gz::https://github.com/openclaw/gitcrawl/releases/download/v${_realver}/gitcrawl_${_realver}_linux_amd64.tar.gz")
 source_aarch64=("gitcrawl-${_realver}.tar.gz::https://github.com/openclaw/gitcrawl/releases/download/v${_realver}/gitcrawl_${_realver}_linux_arm64.tar.gz")
 
-sha256sums_x86_64=('499d8638c2a519a30067c96bbd0c93b9ae744e60f914981696663899f9964a34')
-sha256sums_aarch64=('ba6c34c4acfb6f4464d04b249526e9954f104289235d17361cc9ae3b2cce82cc')
+sha256sums_x86_64=('5818eef971a72cfee158eac6ba8e3a926150240cde5216163e8cfb3a32420656')
+sha256sums_aarch64=('1b46bee15c811aaf2e190883af16c9ca1c69e0eb1246d86a3b2a048a0facd0a3')
 
 package() {
   cd "${srcdir}"
