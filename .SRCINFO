@@ -1,20 +1,20 @@
 pkgbase = moonstone-bin
 	pkgdesc = Modern, deterministic Lua project environments and package manager written in Zig
-	pkgver = 0.11.2
+	pkgver = 0.11.3
 	pkgrel = 1
 	url = https://github.com/moonstone-sh/moonstone
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
-	provides = moonstone=0.11.2
+	provides = moonstone=0.11.3
 	conflicts = moon
 	conflicts = moonbit
 	conflicts = moonstone
-	source = LICENSE-0.11.2::https://raw.githubusercontent.com/moonstone-sh/moonstone/v0.11.2/LICENSE
+	source = LICENSE-0.11.3::https://raw.githubusercontent.com/moonstone-sh/moonstone/v0.11.3/LICENSE
 	sha256sums = 34e0c3e08e21097a322600567c2bd824cd316a2ce34338131ec9a4af20846aac
-	source_x86_64 = https://github.com/moonstone-sh/moonstone/releases/download/v0.11.2/moon-v0.11.2-x86_64-linux-gnu.tar.gz
-	sha256sums_x86_64 = a8a6f68faa9f71e7ca4a319d9d2f042cc821498cae8c38333053bcf0d17d64a0
-	source_aarch64 = https://github.com/moonstone-sh/moonstone/releases/download/v0.11.2/moon-v0.11.2-aarch64-linux-gnu.tar.gz
-	sha256sums_aarch64 = eda958a6b317a21d2ee117f77ce679cc8cc4b7d7abaae070ea82d0be542d54c9
+	source_x86_64 = https://github.com/moonstone-sh/moonstone/releases/download/v0.11.3/moon-v0.11.3-x86_64-linux-gnu.tar.gz
+	sha256sums_x86_64 = 5996d4fb1ec4521aa64759bf24057f073d68f9a24647af110c220d2f1e45dcea
+	source_aarch64 = https://github.com/moonstone-sh/moonstone/releases/download/v0.11.3/moon-v0.11.3-aarch64-linux-gnu.tar.gz
+	sha256sums_aarch64 = 57e2c28ca09bee47ca1369b6d5cf499d60a19e93bfe853c6a5857220df00ba2b
 
 pkgname = moonstone-bin
