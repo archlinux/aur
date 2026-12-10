@@ -1,6 +1,6 @@
 pkgbase = python-openinference-instrumentation
 	pkgdesc = OpenInference instrumentation utilities.
-	pkgver = 0.1.84
+	pkgver = 0.1.85
 	pkgrel = 1
 	url = https://github.com/Arize-ai/openinference/tree/main/python/openinference-instrumentation
 	arch = any
@@ -19,7 +19,7 @@ pkgbase = python-openinference-instrumentation
 	depends = python-opentelemetry-sdk
 	depends = python-openinference-semantic-conventions
 	depends = python-wrapt
-	source = openinference-instrumentation-0.1.84.tar.gz::https://github.com/Arize-ai/openinference/archive/refs/tags/python-openinference-instrumentation-v0.1.84.tar.gz
-	sha256sums = 842392349e1213180c18f92af03aabaf7e3e3b4d48594265f75994775179568f
+	source = openinference-instrumentation-0.1.85.tar.gz::https://github.com/Arize-ai/openinference/archive/refs/tags/python-openinference-instrumentation-v0.1.85.tar.gz
+	sha256sums = fc47c57c4f60f41b8c9733ca68073295ff4555f10176b9e044edf7e09ce5316d
 
 pkgname = python-openinference-instrumentation
