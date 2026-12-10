@@ -1,6 +1,6 @@
 # Maintainer: Stanisław Jasiewicz <stjasiewicz@protonmail.com>
 pkgname=neverwinter.nim-bin
-pkgver=2.4.1
+pkgver=2.4.2
 pkgrel=1
 pkgdesc="A nim-lang library and utility collection to read and write data files used by Neverwinter Nights 1"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 conflicts=('neverwinter.nim')
 provides=('neverwinter.nim')
 source=("neverwinter-x86_64-linux-gnu_${pkgver}.zip::https://github.com/niv/neverwinter.nim/releases/download/$pkgver/neverwinter-x86_64-linux-gnu.zip")
-md5sums=('8c9c331f4ae4f5ae7d50551324f6d79d')
+md5sums=('a29cd2842f527db993e42ed86853c1dd')
 
 package() {
     install -Dm 755 "nwn_twoda" -t "$pkgdir/usr/bin"
