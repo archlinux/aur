@@ -1,0 +1,9 @@
+--- a/src/media/media.c
++++ b/src/media/media.c
+@@ -189,5 +189,6 @@
+ static void rvn_media_fail(rvn_media_player_t* player, const char* message) {
+ 	rvn_str_set(&player->error, message && message[0] ? message : "the media cannot be played");
+ 	player->want_play = R_FALSE;
++	if (player->told_state == R_MEDIA_ERROR) player->told_state = R_MEDIA_EMPTY;
+ 	rvn_media_set_state(player, R_MEDIA_ERROR);
+ }

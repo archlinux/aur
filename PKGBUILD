@@ -4,7 +4,7 @@ pkgname="libraven"
 pkgdesc="Lightweight multithreaded GUI library in C for editors and tools"
 url="https://github.com/oscar-soirey/Raven"
 license=("Apache-2.0" "OFL-1.1" "MIT OR Unlicense" "Zlib" "MIT")
-pkgver="0.2.2"
+pkgver="0.3.1"
 pkgrel=1
 arch=("x86_64")
 depends=(
@@ -23,6 +23,8 @@ optdepends=(
     "curl: remote images in Markdown"
     "chromium: web pages (raven_web)"
     "python: Python bindings"
+    "enchant: system spell checking"
+    "gst-plugins-base: audio and video playback"
 )
 makedepends=(
     "cmake"
@@ -34,8 +36,19 @@ checkdepends=(
     "wayland"
     "libxkbcommon"
 )
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=("ba58d97366b7f9dbfb552691ef266d6840743712188127de4d9f58f507cbd49568a70575e9e28f9dfa4fc43a45e990ce6bdf028c200d4c0356ff68dc598ccaf4")
+source=(
+    "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+    "media-error-event.patch"
+)
+b2sums=(
+    "1e3259634a636f0fa9fb85c325c8c7b6c2bd8305e18b41fa7629f3dcad81a2d9d6be372dfdde4b93f5e33e8efaf6e31d308be96cbd181ad1fb2e1a9be2d7515d"
+    "64535ec78d6cedefba71ba40fe52365f5d99e59ce93792a46d61d8e0aadb04a5ff6873910db5f245916ddbade98df55ff1a98fee71a6c44732e27100c34e6421"
+)
+
+prepare() {
+    cd "Raven-$pkgver"
+    patch -Np1 -i "$srcdir/media-error-event.patch"
+}
 
 build() {
     CFLAGS+=" -DNDEBUG"
