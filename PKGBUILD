@@ -1,6 +1,6 @@
 # Maintainer: Sokpiseth Thin <sokpiseth.thin@gmail.com>
 pkgname=rustzone
-pkgver=0.7.14
+pkgver=0.7.15
 pkgrel=1
 pkgdesc="Native student client for DMU LearningZone"
 arch=('x86_64')
@@ -25,7 +25,7 @@ optdepends=(
   'libnotify: desktop notifications for new grades, slides, and announcements'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e6b5c15481dc47b130f0f17df9a8c39f8b5701e2a5c284ddcc1d288270d93710')
+sha256sums=('84e1cfd42d537de4659bcb0dee7313df67fc033f13b83d381ba0910cf6010571')
 
 prepare() {
   cd "$pkgname-$pkgver"
