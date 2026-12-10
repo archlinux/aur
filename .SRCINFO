@@ -1,0 +1,15 @@
+pkgbase = analog
+	pkgdesc = Web server log file analyser (Analog CE)
+	pkgver = 6.0.18
+	pkgrel = 1
+	url = https://github.com/c-amie/analog-ce
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0-only
+	depends = glibc
+	optdepends = perl: anlgform.pl, the CGI front end for anlgform.html
+	backup = etc/analog.cfg
+	source = analog-6.0.18.tar.gz::https://github.com/c-amie/analog-ce/archive/refs/tags/6.0.18.tar.gz
+	sha256sums = 6c5d3f05643196b64eadeccb7b5063e2508c0155ac34c1fe848f6d055c371933
+
+pkgname = analog
