@@ -1,6 +1,6 @@
 pkgbase = netcatty
 	pkgdesc = AI-Powered SSH Client, SFTP Browser & Terminal Manager.
-	pkgver = 1.2.2
+	pkgver = 1.2.3
 	pkgrel = 1
 	url = https://netcatty.app/
 	arch = aarcb64
@@ -18,10 +18,10 @@ pkgbase = netcatty
 	options = !lto
 	options = !emptydirs
 	options = !debug
-	source = netcatty-1.2.2.tar.gz::https://github.com/binaricat/Netcatty/archive/refs/tags/v1.2.2.tar.gz
+	source = netcatty-1.2.3.tar.gz::https://github.com/binaricat/Netcatty/archive/refs/tags/v1.2.3.tar.gz
 	source = netcatty.js
 	source = netcatty.sh
-	sha256sums = 9420d2fe889ba0d4223bc0d2333ec4a28b27cd7ac7ab38a762dba4c8b1d60f35
+	sha256sums = 0799996d7a92839c8add06ca00104087f87b1551fc9d15a7c138ad6eb97c0110
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
