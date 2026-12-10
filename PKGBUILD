@@ -8,7 +8,7 @@ pkgdesc="A free, scalable cursor theme."
 arch=('any')
 makedepends=('inkscape' 'python3' 'xorg-xcursorgen' 'imagemagick')
 url="https://github.com/p-mng/${_reponame}"
-license=('MIT', 'CC-BY-SA-4.0')
+license=('MIT' 'CC-BY-SA-4.0')
 source=("git+https://github.com/p-mng/${_reponame}.git")
 sha512sums=('SKIP')
 
