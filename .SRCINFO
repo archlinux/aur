@@ -1,6 +1,6 @@
 pkgbase = codewhale
 	pkgdesc = CodeWhale (formerly DeepSeek-TUI) - DeepSeek-first agentic terminal for open-source coding models
-	pkgver = 0.10.4
+	pkgver = 0.10.5
 	pkgrel = 1
 	url = https://github.com/codewhale-hq/Codewhale
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = codewhale
 	conflicts = deepseek-tui-bin
 	options = !lto
 	options = !debug
-	source = codewhale-0.10.4.tar.gz::https://github.com/codewhale-hq/Codewhale/archive/refs/tags/v0.10.4.tar.gz
-	sha256sums = e87d1c15b7069e71fad72d6995ac2d5ffda46d2914092edfa5a00c8379763a2b
+	source = codewhale-0.10.5.tar.gz::https://github.com/codewhale-hq/Codewhale/archive/refs/tags/v0.10.5.tar.gz
+	sha256sums = 0054bc1e0cd0380e1d84a2176010e81dc8442a789601efe9bda20303c23b6d83
 
 pkgname = codewhale
