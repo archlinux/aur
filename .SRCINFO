@@ -1,7 +1,8 @@
 pkgbase = mingw-w64-spirv-cross
 	pkgdesc = A tool and library for parsing and converting SPIR-V to other shader languages (mingw-w64)
-	pkgver = 2021.01.15
-	pkgrel = 2
+	pkgver = 1.4.363.0
+	pkgrel = 1
+	epoch = 1
 	url = https://github.com/KhronosGroup/SPIRV-Cross/
 	arch = any
 	license = Apache
@@ -10,7 +11,7 @@ pkgbase = mingw-w64-spirv-cross
 	options = !strip
 	options = !buildflags
 	options = staticlibs
-	source = https://github.com/KhronosGroup/SPIRV-Cross/archive/2021-01-15.tar.gz
-	sha256sums = d700863b548cbc7f27a678cee305f561669a126eb2cc11d36a7023dfc462b9c4
+	source = spirv-cross-1.4.363.0.tar.gz::https://github.com/KhronosGroup/SPIRV-Cross/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz
+	sha256sums = f708982e88b763ef5b0394ed468fc2c3628f68cdab89f2e7a946cd628c04e721
 
 pkgname = mingw-w64-spirv-cross
