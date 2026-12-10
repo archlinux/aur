@@ -1,6 +1,6 @@
 pkgbase = xcursor-taiki-git
 	pkgdesc = A free, scalable cursor theme.
-	pkgver = r328.70e8d0d
+	pkgver = r13.38b58fa
 	pkgrel = 1
 	url = https://github.com/p-mng/taiki_cursor
 	arch = any
