@@ -55,10 +55,10 @@ optdepends=(
   'python-pytest: torch.testing'
 )
 provides=(
-  'python-pytorch'
-  'python-torchvision'
-  'python-torchaudio'
-  'python-triton'
+  "python-pytorch=$_torchver"
+  "python-torchvision=$_tvver"
+  "python-torchaudio=$_taver"
+  "python-triton=$_tritonver"
 )
 conflicts=('python-pytorch-rocm-arch-bundle' 'python-pytorch' 'python-torchvision' 'python-torchaudio' 'python-triton' 'python-pytorch-rocm' 'python-pytorch-opt-rocm'
            'python-pytorch-cuda' 'python-pytorch-opt' 'python-pytorch-opt-cuda' 'python-pytorch-xpu'
