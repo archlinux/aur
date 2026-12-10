@@ -1,6 +1,6 @@
 pkgbase = buggregator-bin
 	pkgdesc = Local debugging server that collects errors, dumps, emails, logs and profiles in one binary
-	pkgver = 2.20.0
+	pkgver = 2.21.0
 	pkgrel = 1
 	url = https://github.com/buggregator/server
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = buggregator-bin
 	provides = buggregator
 	conflicts = buggregator
 	options = !debug
-	source = buggregator-bin-2.20.0-LICENSE::https://raw.githubusercontent.com/buggregator/server/v2.20.0/LICENSE
+	source = buggregator-bin-2.21.0-LICENSE::https://raw.githubusercontent.com/buggregator/server/v2.21.0/LICENSE
 	sha256sums = 33ea533d6f7b831edfe84224e307e4760a84d2f0b133c9e8eee994af0c79c9c2
-	source_x86_64 = buggregator-bin-2.20.0-x86_64::https://github.com/buggregator/server/releases/download/v2.20.0/buggregator-linux-amd64
-	sha256sums_x86_64 = c5f851f2c112de9eeae2c006993071f08da3e6abc4711e32d1ac0e991838f09b
-	source_aarch64 = buggregator-bin-2.20.0-aarch64::https://github.com/buggregator/server/releases/download/v2.20.0/buggregator-linux-arm64
-	sha256sums_aarch64 = 3360083a6db99318b4b35f62f44eb42bb1c503397406c1f7d24660fbd2aed65e
+	source_x86_64 = buggregator-bin-2.21.0-x86_64::https://github.com/buggregator/server/releases/download/v2.21.0/buggregator-linux-amd64
+	sha256sums_x86_64 = c33cee076208fee95398a59cb2788c1b819a298c826568c21989d9e18a1a3d1c
+	source_aarch64 = buggregator-bin-2.21.0-aarch64::https://github.com/buggregator/server/releases/download/v2.21.0/buggregator-linux-arm64
+	sha256sums_aarch64 = d2820eaa7734a3e66b755d06f4b443b88f986fd365177dce17924a09684ec779
 
 pkgname = buggregator-bin
