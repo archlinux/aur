@@ -1,0 +1,11 @@
+pkgbase = vtium-full
+	pkgdesc = Terminal for the Linux console, drawn through KMS/DRM: everything vtium ships, the console with its whole catalog of font sets and fonts
+	pkgver = 0.1.0alpha.15.1
+	pkgrel = 1
+	url = https://github.com/vtium/vtium
+	arch = any
+	license = MIT
+	depends = vtium>=0.1.0alpha.15.1
+	depends = vtium-fonts>=0.1.0alpha.15.1
+
+pkgname = vtium-full
