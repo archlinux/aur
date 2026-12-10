@@ -1,0 +1,23 @@
+pkgbase = chorus
+	pkgdesc = A graphical client to display synced/plain lyrics for the current playing track
+	pkgver = 0.7.0
+	pkgrel = 1
+	url = https://github.com/f1nniboy/chorus
+	arch = x86_64
+	license = MIT
+	checkdepends = appstream
+	checkdepends = desktop-file-utils
+	makedepends = git
+	makedepends = go
+	depends = cairo
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = glibc
+	depends = graphene
+	depends = gtk4
+	depends = libadwaita
+	depends = pango
+	source = chorus-0.7.0.tar.gz::https://github.com/f1nniboy/chorus/archive/refs/tags/v0.7.0.tar.gz
+	sha256sums = 9dd10172b044ba8c85bc4fed8b6f06873c461bd0448c62bd76ba52812dfd0392
+
+pkgname = chorus
