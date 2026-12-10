@@ -27,7 +27,6 @@ sha512sums=('f27288c098caa3757027fbd863e44bf91538aad0a789cdc114c68fb10f5b3a455f6
 
 package() {
 	cd "${srcdir}/$_pkgname-x86_64/"  
-	ls
 	install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE" 
 	install -Dm755 "bin/quadra" "$pkgdir/usr/bin/quadra"  
 
