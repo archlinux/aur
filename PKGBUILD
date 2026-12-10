@@ -24,6 +24,7 @@ depends=(
 	'libgpgme.so'
 	'libldap'
 	'libnet'
+    'libpcap'
 	'libssh.so'
 	'libuuid.so'
 	'libxml2.so'

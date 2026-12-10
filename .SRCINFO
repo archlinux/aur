@@ -19,6 +19,7 @@ pkgbase = gvm-libs
 	depends = libgpgme.so
 	depends = libldap
 	depends = libnet
+	depends = libpcap
 	depends = libssh.so
 	depends = libuuid.so
 	depends = libxml2.so
