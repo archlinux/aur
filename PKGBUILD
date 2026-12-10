@@ -1,4 +1,5 @@
-# Maintainer: Sebastian Wiesner <sebastian@swsnr.de>
+# Maintainer: j.r <j.r@jugendhacker.de>
+# Contributor: Sebastian Wiesner <sebastian@swsnr.de>
 
 pkgname=gnome-shell-extension-nasa-apod
 epoch=1
