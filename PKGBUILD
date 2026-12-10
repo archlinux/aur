@@ -1,6 +1,6 @@
 # Maintainer: massiveadam <massiveadam@users.noreply.github.com>
 pkgname=massiveeq-git
-pkgver=1.1.0.r318.g17fe12b
+pkgver=1.1.0.r321.g11c83b7
 pkgrel=1
 pkgdesc='Per-device parametric EQ for PipeWire, with a GTK4 editor'
 arch=('x86_64')
