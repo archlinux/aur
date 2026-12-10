@@ -1,7 +1,7 @@
 # Maintainer: txtsd <aur.archlinux@ihavea.quest>
 
 pkgname=superseedr
-pkgver=1.0.17
+pkgver=1.0.18
 pkgrel=1
 pkgdesc='A BitTorrent Client in your Terminal'
 arch=(x86_64 aarch64)
@@ -17,7 +17,7 @@ makedepends=(cargo python)
 # checkdepends=(cargo)
 options=(!lto)
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f3d0f61aa910631d03f3cc649a8f7f80a5d838618902d5cd3e2bd577b330922e')
+sha256sums=('688bb9ffe87b3cfcd7f5a6769ac4d2d175cff8c3011f4d36e50d9b48b89092a7')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
