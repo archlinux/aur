@@ -3,7 +3,7 @@
 # GapGPT all rights reserved ©
 
 pkgname=gapgpt-desktop-bin
-pkgver=1.3.30
+pkgver=1.3.35
 pkgrel=1
 pkgdesc="GapGPT desktop AI workspace with a local GapCode agent server (unofficial package)"
 arch=('x86_64' 'aarch64')
@@ -37,8 +37,8 @@ options=('!strip' '!debug')
 _base=https://gapgpt.ir/releases/app/desktop
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::${_base}/linux/${pkgver}/GapGPT_${pkgver}_amd64-full.deb")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::${_base}/linux-arm64/${pkgver}/GapGPT_${pkgver}_arm64-full.deb")
-sha512sums_x86_64=('ecbd113024d80fa674e0747dd1607d04a3e2c9c0cf4e0c47addf79d9cf5f44eb8b50175ab6fbad4fd6fced24293604cc56d651afe6456745e160865fac2b5da7')
-sha512sums_aarch64=('2648337dd457ad0c0c2efac814318a3a29bd8567b049c044933b720106b19458597df9c387ff5a98c2956fb92dd864c856961dd31f444cd671a5af94013ab4ad')
+sha512sums_x86_64=('b210b3bab94d4c017ca86357021cb3739fa90dd6e08c14f8e92406034efd4b193ca24ef7ed3536e035f08f14191967b1692b4c2397e1acd3b01c6e722825e061')
+sha512sums_aarch64=('8ee84bd529f6c5bfa600b8af498be95cc7ff5ea1b14d617673e845d48c8071ca621cdc2233f43134dd5397a00a33f535593d017ce2c3aac2fe3db99deda0e632')
 noextract=("${pkgname}-${pkgver}-x86_64.deb" "${pkgname}-${pkgver}-aarch64.deb")
 
 package() {
