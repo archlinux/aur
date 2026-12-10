@@ -1,6 +1,6 @@
 pkgbase = elevenlabs-cli-bin
 	pkgdesc = Command line interface for ElevenLabs voice agents
-	pkgver = 1.17.0
+	pkgver = 1.17.1
 	pkgrel = 1
 	url = https://github.com/elevenlabs/cli
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = elevenlabs-cli-bin
 	provides = elevenlabs-cli
 	conflicts = elevenlabs-cli
 	options = !debug
-	source_x86_64 = elevenlabs-cli-bin-1.17.0-x86_64.tar.gz::https://github.com/elevenlabs/cli/releases/download/v1.17.0/elevenlabs-cli-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 44d55b4453d7f054ff6a8da09d1e5f6721628eaa967328b55ebbef15773eb60b
-	source_aarch64 = elevenlabs-cli-bin-1.17.0-aarch64.tar.gz::https://github.com/elevenlabs/cli/releases/download/v1.17.0/elevenlabs-cli-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 23e6d3d7f5e382c98c4dd33eda44f59abc4a92622d4e8393c05fd44a212a25cb
+	source_x86_64 = elevenlabs-cli-bin-1.17.1-x86_64.tar.gz::https://github.com/elevenlabs/cli/releases/download/v1.17.1/elevenlabs-cli-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 0edc5c70d0725edb25760cab587137d29258d2ab16a6115966cb4fb360c5a401
+	source_aarch64 = elevenlabs-cli-bin-1.17.1-aarch64.tar.gz::https://github.com/elevenlabs/cli/releases/download/v1.17.1/elevenlabs-cli-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 2298a44f39eb261191d64936a572991d63925bfa4c7831f8985a66e0dc693844
 
 pkgname = elevenlabs-cli-bin
