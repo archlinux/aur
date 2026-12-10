@@ -1,7 +1,7 @@
 # Maintainer: devome <evinedeng@hotmail.com>
 
 pkgname="backrest"
-pkgver=1.14.1
+pkgver=1.15.0
 pkgrel=1
 pkgdesc="A web UI and orchestrator for restic backup."
 arch=('i686' 'pentium4' 'x86_64' 'arm' 'armv7h' 'armv6h' 'aarch64' 'riscv64')
@@ -12,18 +12,9 @@ makedepends=("npm" "go" "unzip")
 source=("${pkgname}-${pkgver}.zip::${url}/archive/refs/tags/v${pkgver}.zip"
         "${pkgname}.service"
         "${pkgname}@.service")
-sha256sums=('e142bfefec6e506b2aff1a95886c111779fd5a809ca160b34a44a65581d441d6'
+sha256sums=('757e7c5d1fe8da301c803a9c698079ab79f1b6aed293d868701905ffc67e22ba'
             'ce8ae2ce067b354cdc20676919efc8e9a0f7793e0cfa11b013a7b3cecabde425'
             '957ffa5c171842fe0ded3705eb3755183c78a81d50124472d3f1dcda5ca5fc1d')
-
-prepare() {
-    export BACKREST_BUILD_VERSION="${pkgver}"
-
-    cd "${pkgname}-${pkgver}"
-    go mod tidy
-    npm --prefix webui install
-    go generate ./...
-}
 
 build() {
     export BACKREST_BUILD_VERSION="${pkgver}"
@@ -34,6 +25,9 @@ build() {
     local _commit=$(unzip -qz "${pkgname}-${pkgver}.zip")
 
     cd "${pkgname}-${pkgver}"
+    go mod tidy
+    npm --prefix=webui install
+    go generate ./...
     go build \
         -trimpath \
         -ldflags="-s -w -X main.version=${pkgver} -X main.commit=${_commit} -extldflags '${LDFLAGS}'" \
