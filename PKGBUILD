@@ -1,7 +1,7 @@
 # Maintainer: Braulio Oliveira <brauliobo@gmail.com>
 
 pkgname=zensmu-bin
-pkgver=0.12.1
+pkgver=0.13.0
 pkgrel=1
 pkgdesc="Rust CLI, live TUI, and unprivileged GUI for AMD Ryzen SMU control and telemetry (prebuilt binary)"
 arch=('x86_64')
@@ -25,7 +25,7 @@ conflicts=('zensmu' 'zensmu-git')
 install=zensmu.install
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/brauliobo/zensmu/releases/download/v${pkgver}/zensmu-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('c3aeae415cfdd31f66316a200a621f1c0e7e8dd12d7a37efa7477ca9ccc0013b')
+sha256sums=('155194850e78e722f6f81c20ac97158b7dcef2218ec44e55aea0a6cabea0a37b')
 
 package() {
     local root="${srcdir}/zensmu-v${pkgver}-x86_64-unknown-linux-gnu"
@@ -37,9 +37,13 @@ package() {
     install -Dm755 "${root}/zensmu" "${pkgdir}/usr/bin/zensmu"
     install -Dm755 "${root}/zensmu-gui" "${pkgdir}/usr/bin/zensmu-gui"
 
-    # Systemd boot apply service, user telemetry recorder & exporter services, & suspend/hibernate resume hook
+    # Systemd boot apply & enforce services, user telemetry recorder & exporter services, & suspend/hibernate resume hook
     install -Dm644 "${root}/packaging/systemd/zensmu-apply.service" \
         "${pkgdir}/usr/lib/systemd/system/zensmu-apply.service"
+    if [[ -f "${root}/packaging/systemd/zensmu-enforce.service" ]]; then
+        install -Dm644 "${root}/packaging/systemd/zensmu-enforce.service" \
+            "${pkgdir}/usr/lib/systemd/system/zensmu-enforce.service"
+    fi
     install -Dm644 "${root}/packaging/systemd/zensmu-record.service" \
         "${pkgdir}/usr/lib/systemd/user/zensmu-record.service"
     if [[ -f "${root}/packaging/systemd/zensmu-exporter.service" ]]; then
