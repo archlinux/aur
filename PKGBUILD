@@ -601,11 +601,11 @@ prepare() {
 
   # Packages from the system feed may satisfy a dependency with a newer version than its minimum
   # (e.g. Json.More.Net 2.2.0 for JsonPointer.Net's >= 2.1.1), keep that a warning, and
-  # NuGet's audit warnings about vulnerable packages too (NU1903, NU1904): it flags .NET's own
+  # NuGet's audit warnings about vulnerable packages too (NU1901 to NU1904): it flags .NET's own
   # packages until Arch Linux's .NET has the fix, which comes with the installed runtime, not with
   # what PowerShell is built against.
   # shellcheck disable=SC2016
-  sed -i 's|<TreatWarningsAsErrors>true</TreatWarningsAsErrors>|&\n    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1603;NU1903;NU1904</WarningsNotAsErrors>|' \
+  sed -i 's|<TreatWarningsAsErrors>true</TreatWarningsAsErrors>|&\n    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1603;NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>|' \
     PowerShell.Common.props test/Test.Common.props
 
   # There's no point to run analyzers in a PKGBUILD, see RunAnalyzersDuringBuild in build() as well
