@@ -1,6 +1,6 @@
 # Maintainer: Ismaïl Bahloul <i.bahloul01@gmail.com>
 pkgname=omenctl-git
-pkgver=r28.71e47c2
+pkgver=r32.cee111f
 pkgrel=1
 pkgdesc="Fans and power for HP OMEN laptops (fan control verified on 88D2; power/monitoring portable)"
 arch=('any')

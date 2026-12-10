@@ -1,6 +1,6 @@
 pkgbase = omenctl-git
 	pkgdesc = Fans and power for HP OMEN laptops (fan control verified on 88D2; power/monitoring portable)
-	pkgver = r28.71e47c2
+	pkgver = r32.cee111f
 	pkgrel = 1
 	url = https://github.com/ismail-bahloul/omenctl
 	install = omenctl-git.install

@@ -1,7 +1,8 @@
 post_install() {
   echo "omenctl installed."
   echo "Fan control is verified on board 88D2 only; check first: sudo omenctl probe"
-  echo "Enable the fan daemon: sudo systemctl enable --now omenctl"
+  echo "Enable the fan daemon + profile units:"
+  echo "  sudo systemctl enable --now omenctl omenctl-profile.service omenctl-profile.timer omenctl-watch.service"
   echo "Manual install before? Remove it first or its /etc unit shadows this one:"
   echo "  sudo ./uninstall.sh   # from the repo clone (drops /usr/local + /etc unit)"
   echo "  sudo systemctl daemon-reload"
