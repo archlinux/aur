@@ -9,17 +9,14 @@ pkgbase = hplip-plugin
 	arch = armv7h
 	arch = i686
 	license = LicenseRef-HPLIP-LICENSE
-	makedepends = python
 	depends = hplip>=3.26.10
 	options = !debug
 	backup = var/lib/hp/hplip.state
 	source = hplip-plugin-3.26.10.run::https://developers.hp.com/sites/default/files/2026-12/hplip-3.26.10-plugin.run
 	source = hplip-plugin-3.26.10.run.asc::https://developers.hp.com/sites/default/files/2026-12/hplip-3.26.10-plugin.run.asc
-	source = scan-plugin-spec.py
 	validpgpkeys = 82FFA7C6AA7411D934BDE173AC69536A2CF3A243
 	sha256sums = 7d5478ab8acfd225ca1ad1a8852dbf4bb95422f1a302523876cbefc69ccaf774
 	sha256sums = SKIP
-	sha256sums = c6da101f46546f2145ecc0bf9b7bbb3fb5ecb40e799274e62a7e9bc435924d25
 
 pkgname = hplip-plugin
 	depends = hplip>=3.26.10
@@ -28,3 +25,4 @@ pkgname = hplip-plugin
 	depends = glibc
 	depends = sane
 	depends = libusb-compat
+	optdepends = libjpeg9: For some sane plugins.
