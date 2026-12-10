@@ -5,11 +5,11 @@ pkgrel=1
 pkgdesc="Powerful and flexible widget system for Linux"
 arch=('x86_64')
 url="https://github.com/Ewwii-sh/ewwii"
-license=('GPL')
-depends=()
-makedepends=('cargo' 'gtk4' 'pkgconf' 'gtk-layer-shell' 'graphene')
+license=('GPL-3.0-only')
+depends=('gtk4' 'gtk4-layer-shell')
+makedepends=('cargo' 'pkgconf' 'graphene')
 provides=('ewwii')
-conflicts=('ewwii-bin' 'ewwii')
+conflicts=('ewwii')
 source=("git+https://github.com/Ewwii-sh/ewwii.git")
 sha256sums=('SKIP')
 
