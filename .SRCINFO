@@ -1,8 +1,9 @@
 pkgbase = scale_tail-bin
 	pkgdesc = System-tray control centre for the Tailscale CLI (prebuilt)
-	pkgver = 0.7.9
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/scale_tail
+	install = scale_tail-bin.install
 	arch = x86_64
 	license = MIT
 	depends = tailscale
@@ -10,20 +11,22 @@ pkgbase = scale_tail-bin
 	depends = glibc
 	depends = dbus
 	depends = hicolor-icon-theme
+	depends = iproute2
 	optdepends = libnotify: notifications (notify-send)
 	optdepends = xdg-utils: open login and release pages in the browser
 	optdepends = wl-clipboard: copy IPs and names (Wayland)
 	optdepends = xclip: copy IPs and names (X11)
 	optdepends = zenity: pick files to send with Taildrop
 	optdepends = polkit: ask once for the admin password that lets you control Tailscale
+	optdepends = nftables: open kill switches for Tailscale while another VPN is on
 	optdepends = uq: Tailscale tile in uQ quick settings instead of the tray
-	provides = scale_tail=0.7.9
+	provides = scale_tail=0.8.0
 	conflicts = scale_tail
 	conflicts = uq<0.3.41
-	noextract = scale_tail-0.7.9-1-x86_64.pkg.tar.zst
+	noextract = scale_tail-0.8.0-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = scale_tail-0.7.9-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scale_tail/releases/download/v0.7.9/scale_tail-0.7.9-1-x86_64.pkg.tar.zst
-	sha256sums = b5ea467b8659398910635ae8d67414ff54b12897381bf6220925cca4d0264a7d
+	source = scale_tail-0.8.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scale_tail/releases/download/v0.8.0/scale_tail-0.8.0-1-x86_64.pkg.tar.zst
+	sha256sums = 4bfadbcec3d70b9b0c3b456f97418d6f6ed866df8211ff7028de4422b6929ab6
 
 pkgname = scale_tail-bin
