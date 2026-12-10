@@ -1,15 +1,15 @@
 # Maintainer: balaraz <balaraz@tuta.io>
 
 pkgname=unity-test
-pkgver=2.6.1
+pkgver=2.7.0
 pkgrel=1
 pkgdesc="Simple unit testing for C"
 arch=('x86_64')
 url="https://github.com/throwtheswitch/unity"
 license=('MIT')
-makedepends=('cmake>=3.12')
+makedepends=('cmake>=3.12', 'make')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b41a66d45a6b99758fb3202ace6178177014d52fc524bf1f72687d93e9867292')
+sha256sums=('e84eb301ca7967831e68b1728f911e87fa2d345d8ddb64f897bc2f2ee24a321c')
 
 build() {
 	cmake \
