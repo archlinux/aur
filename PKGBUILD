@@ -4,7 +4,7 @@
 
 pkgname=qbittorrent-vuetorrent-bin
 _pkgname=vuetorrent
-pkgver=2.36.1
+pkgver=2.38.0
 pkgrel=1
 
 pkgdesc='The sleekest looking WebUI for qBittorrent made with Vue.js!'
@@ -21,7 +21,7 @@ optdepends=(
 install=qbittorrent-vuetorrent.install
 
 source=("${_pkgname}-$pkgver.zip::${url}/releases/download/v$pkgver/${_pkgname}.zip")
-sha512sums=('3b4e55ccc09575e1e4376a67186bffc02a3bb31296314ebf0765c1ba73b1adbba3a6652121883a80410ac4520f7aab4df1c3dc1ae3de6887a34acd9433f10943')
+sha512sums=('bd310d289e1e4550e13459013cbe83c03bd1a60ae43d88245664042cf6969eece71ec89dc4f9ac570be4fa5268a23ccd7645932ff3bbdbb1dd93f87398df560e')
 
 package() {
 	cd "$srcdir/vuetorrent"
