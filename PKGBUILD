@@ -1,7 +1,7 @@
 # Maintainer: Iyán Méndez Veiga <me (at) iyanmv (dot) com>
 _pkgname=qiskit-fermions
 pkgname=python-${_pkgname}
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="A toolkit for working with fermionic systems"
 arch=(x86_64)
@@ -36,7 +36,7 @@ checkdepends=(
 )
 provides=(libqiskit_fermions_cext.so)
 source=($_pkgname::git+https://github.com/Qiskit/$_pkgname#tag=$pkgver)
-b2sums=('976843ba2520b53b268fcd232eaab4ae5fb242d1dbd5bdb9ccd83071d7f79cbcac304866b758187c4d5f70aa8c058d5ed84403aeecb44d7b8b061e4f75331f76')
+b2sums=('f78c8b0e5846f02384c82e70b98500556f669f95659f9afca02cd299f4c495d51820fc889533a8fb948a5117a6dd7b463291c4611367cea171a0e6dc206a09f1')
 
 prepare() {
     cd $_pkgname
