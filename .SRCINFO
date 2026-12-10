@@ -29,11 +29,11 @@ pkgbase = python-pytorch-rocm-gfx1151
 	optdepends = python-pytest: torch.testing
 	optdepends = python-yaml: torch._library fake-profile (profiling) mode
 	optdepends = python-psutil: triton testing utilities / torch test internals
-	provides = python-pytorch
-	provides = python-torchvision
-	provides = python-torchaudio
-	provides = python-triton
-	provides = python-pytorch-rocm-arch-bundle
+	provides = python-pytorch=2.15.0+rocm10.2.0
+	provides = python-torchvision=0.29.2+rocm10.2.0
+	provides = python-torchaudio=2.11.1+rocm10.2.0
+	provides = python-triton=3.9.0+git0a6e13e6.rocm10.2.0
+	provides = python-pytorch-rocm-arch-bundle=2.15.0
 	conflicts = python-pytorch-rocm-arch-bundle
 	conflicts = python-pytorch
 	conflicts = python-torchvision
