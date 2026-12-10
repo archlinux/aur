@@ -1,7 +1,7 @@
 # Maintainer: Matthias Schabhüttl <matthias@matthiasschabhuettl.com>
 pkgname=bentwire-git
 _pkgname=bentwire
-pkgver=0.11.0.r0.gbfd4b1b
+pkgver=0.12.0.r0.g9aeb110
 pkgrel=1
 pkgdesc='Desktop characters (Microsoft Agent and Office Assistant formats) for Wayland (development version)'
 arch=(x86_64)
@@ -58,6 +58,7 @@ package() {
   cp -a --no-preserve=ownership clients/{shell,claude-code,git,systemd} \
     "$pkgdir/usr/share/bentwire/clients/"
   rm "$pkgdir"/usr/share/bentwire/clients/*/test.sh
+  install -Dm755 scripts/hardware-test.sh -t "$pkgdir/usr/share/bentwire/"
   sed 's|%h/.local/share/bentwire/systemd/|/usr/share/bentwire/clients/systemd/|' \
     clients/systemd/bentwire-failure@.service >bentwire-failure@.service
   install -Dm644 bentwire-failure@.service -t "$pkgdir/usr/lib/systemd/user/"
