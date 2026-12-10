@@ -49,7 +49,7 @@ _dotnet_env() {
   # git, which would find the repository this PKGBUILD is in instead.
   # Microsoft.IdentityModel.Abstractions from the source-built artifacts is newer than the version
   # referenced (NU1603).
-  # NuGet's audit warnings about vulnerable packages stay warnings as well (NU1903, NU1904): it
+  # NuGet's audit warnings about vulnerable packages stay warnings as well (NU1901 to NU1904): it
   # flags .NET's own packages until Arch Linux's .NET has the fix, which comes with the installed
   # runtime, not with what a library is built against. %3B is a ; that -p: doesn't split at.
   _build_arguments=(
@@ -59,7 +59,7 @@ _dotnet_env() {
     -p:RepositoryUrl="$url"
     -p:SourceRevisionId="$_commit"
     -p:EnableSourceControlManagerQueries=false
-    -p:WarningsNotAsErrors=NU1603%3BNU1903%3BNU1904
+    -p:WarningsNotAsErrors=NU1603%3BNU1901%3BNU1902%3BNU1903%3BNU1904
   )
 }
 
