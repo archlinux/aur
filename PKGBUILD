@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=clicd-bin
-pkgver=1.1.41
+pkgver=1.1.42
 pkgrel=1
 pkgdesc="CLICD is a lightweight LXC/KVM virtualization management panel featuring a web console, batch operations, image management, NAT networking, IPv6 allocation, WebSSH, VNC, resource and bandwidth controls, security monitoring, and delegated user access"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/MengMen
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/clicd-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/clicd-linux-arm64.tar.gz")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('eb28cd65e19261cb1e3e90dbb8aa1c040106624c02e5fc89330224622f1c3c8b')
-sha256sums_aarch64=('1e1dbe3754c8a0d9074465bb711f2cfeb140f4437261e2e69a49b4cda8a8ed73')
+sha256sums_x86_64=('7ee3fa359bd4563f9d6a62e761dab7d696bcc2ee200463473d890c08bc2a3eb5')
+sha256sums_aarch64=('fa49c2df5b1840631c7c9435d0faec1dd1a81bb2242012d96aca1dd4e7e5c484')
 
 package() {
   local _dir
