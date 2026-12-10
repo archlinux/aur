@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=streamtop-bin
-pkgver=1.9.0
+pkgver=1.10.0
 pkgrel=1
 pkgdesc="A terminal monitor for live video streams with real-time health checks"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/Jorji49
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/streamtop-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/streamtop-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('17ae2f4382f88ddcc4dafa488d59401dbb0d3a59d7f1a967c715cd13fbfa9f3d')
-sha256sums_x86_64=('43ed1d06c45f9f055b667db036eada36e34aefedab5d516795121291d4696f7c')
-sha256sums_aarch64=('449ae704bbf76d5dbcef4f18e7cb620d825fb8ef2267ba6750e4c87214850a4b')
+sha256sums_x86_64=('e9c4b212366fda74880f7210504ba7e461774eeb95559c2361d712f1f0e4e8a1')
+sha256sums_aarch64=('52e9a8541cd89fd01becb052bcea72c42abf5ecdf5c98ef46cfa1695a33c663f')
 
 package() {
   install -Dm755 "streamtop" "${pkgdir}/usr/bin/streamtop"
