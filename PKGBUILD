@@ -3,8 +3,8 @@
 
 pkgname=grok-build-bin
 pkgver=1.0.106
-pkgrel=1
-pkgdesc="SpaceXAI's coding agent harness and TUI. Fullscreen, mouse interactive, extensible."
+pkgrel=2
+pkgdesc="SpaceXAI's coding agent harness and TUI. Fullscreen, mouse interactive, extensible. (legacy 1.0.x channel)"
 arch=(
   'x86_64' 
   'aarch64'

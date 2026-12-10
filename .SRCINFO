@@ -1,7 +1,7 @@
 pkgbase = grok-build-bin
-	pkgdesc = SpaceXAI's coding agent harness and TUI. Fullscreen, mouse interactive, extensible.
+	pkgdesc = SpaceXAI's coding agent harness and TUI. Fullscreen, mouse interactive, extensible. (legacy 1.0.x channel)
 	pkgver = 1.0.106
-	pkgrel = 1
+	pkgrel = 2
 	url = https://x.ai/build
 	arch = x86_64
 	arch = aarch64
