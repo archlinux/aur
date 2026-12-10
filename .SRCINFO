@@ -1,6 +1,6 @@
 pkgbase = astroburst-bin
 	pkgdesc = Astronomical image processor built on WebGPU
-	pkgver = 0.9.2
+	pkgver = 0.9.5
 	pkgrel = 1
 	url = https://github.com/samuelkriegerbonini-dev/AstroBurst
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = astroburst-bin
 	provides = astroburst
 	conflicts = astroburst
 	options = !debug
-	source = astroburst-bin-0.9.2-LICENSE::https://raw.githubusercontent.com/samuelkriegerbonini-dev/AstroBurst/v0.9.2/LICENSE
+	source = astroburst-bin-0.9.5-LICENSE::https://raw.githubusercontent.com/samuelkriegerbonini-dev/AstroBurst/v0.9.5/LICENSE
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
-	source_x86_64 = astroburst-bin-0.9.2-x86_64.tar.gz::https://github.com/samuelkriegerbonini-dev/AstroBurst/releases/download/v0.9.2/astroburst-0.9.2-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 8d86b77416bdb36eb6a43fbbc964791711173acf33bfb0ed1001bac1a975e35b
+	source_x86_64 = astroburst-bin-0.9.5-x86_64.tar.gz::https://github.com/samuelkriegerbonini-dev/AstroBurst/releases/download/v0.9.5/astroburst-0.9.5-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 03b7b6c8fd5fdeaa730927be2efa1f851f3977f8fcb3c0a4e71b3c49244f4064
 
 pkgname = astroburst-bin

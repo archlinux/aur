@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=astroburst-bin
-pkgver=0.9.2
+pkgver=0.9.5
 pkgrel=1
 pkgdesc="Astronomical image processor built on WebGPU"
 arch=('x86_64')
@@ -15,7 +15,7 @@ _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/samuelkriegerbonini-dev/AstroBurst/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/astroburst-${pkgver}-linux-x86_64.tar.gz")
 sha256sums=('0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
-sha256sums_x86_64=('8d86b77416bdb36eb6a43fbbc964791711173acf33bfb0ed1001bac1a975e35b')
+sha256sums_x86_64=('03b7b6c8fd5fdeaa730927be2efa1f851f3977f8fcb3c0a4e71b3c49244f4064')
 
 package() {
   install -Dm755 "astroburst-${pkgver}/bin/astroburst" "${pkgdir}/usr/bin/astroburst"
