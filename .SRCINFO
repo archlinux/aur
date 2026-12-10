@@ -1,6 +1,6 @@
 pkgbase = agenvoy-bin
 	pkgdesc = Local AI agent harness that runs continuously with auto-built tools, MCP and Ollama
-	pkgver = 1.6.6
+	pkgver = 1.6.7
 	pkgrel = 1
 	url = https://github.com/pardnchiu/Agenvoy
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = agenvoy-bin
 	provides = agenvoy
 	conflicts = agenvoy
 	options = !debug
-	source = agenvoy-bin-1.6.6-LICENSE::https://raw.githubusercontent.com/pardnchiu/Agenvoy/v1.6.6/LICENSE
+	source = agenvoy-bin-1.6.7-LICENSE::https://raw.githubusercontent.com/pardnchiu/Agenvoy/v1.6.7/LICENSE
 	sha256sums = c0812640ad72afdf560e00c5039c13c9f7ebcc07f697fb67154db231163c569a
-	source_x86_64 = agenvoy-bin-1.6.6-x86_64.tar.gz::https://github.com/pardnchiu/Agenvoy/releases/download/v1.6.6/agen-v1.6.6-linux-amd64.tar.gz
-	sha256sums_x86_64 = ca4385d5598543ce39222e455aee77edd7c6bacac863e841ba87cac4803ecea0
-	source_aarch64 = agenvoy-bin-1.6.6-aarch64.tar.gz::https://github.com/pardnchiu/Agenvoy/releases/download/v1.6.6/agen-v1.6.6-linux-arm64.tar.gz
-	sha256sums_aarch64 = 94239656bf9318c5f4f944f5a4faa9d363af2c731c5dd2fde3abc90f2d74fe31
+	source_x86_64 = agenvoy-bin-1.6.7-x86_64.tar.gz::https://github.com/pardnchiu/Agenvoy/releases/download/v1.6.7/agen-v1.6.7-linux-amd64.tar.gz
+	sha256sums_x86_64 = ae8ca555931361827d9c2e966bfb60aef3d1abb6989a6131fe7d4b7ecad34d17
+	source_aarch64 = agenvoy-bin-1.6.7-aarch64.tar.gz::https://github.com/pardnchiu/Agenvoy/releases/download/v1.6.7/agen-v1.6.7-linux-arm64.tar.gz
+	sha256sums_aarch64 = 94e11728116e28fb6090a877cacbb1ac93c71064a26016a7fd300050b0a0e886
 
 pkgname = agenvoy-bin
