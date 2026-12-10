@@ -1,7 +1,7 @@
 # Maintainer: bromigOS <packages@bromigos.org>
 # Contributor: blackflame
 pkgname=bromigos-keyring
-pkgver=0.0.0.r3.g6f8c6e3c
+pkgver=0.0.0.r4.g0ddc5f64
 pkgrel=1
 pkgdesc='bromigOS package-signing key for pacman'
 arch=('any')
@@ -11,9 +11,9 @@ install=bromigos-keyring.install
 options=('!debug')
 url='https://github.com/bromigos-org/bromigOS'
 license=('MIT OR Apache-2.0')
-_tag=aur-bootstrap-6f8c6e3cc345
+_tag=aur-bootstrap-0ddc5f6410e8a47eab1486c02dd7738972bb3959
 source=("bromigos-$_tag.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('ea499760a23c382614c268f6059c78199ba3406a478fe86370cfa778722da0db')
+sha256sums=('5f470e3321cccf811ba6fa8f3b684ab28c31d6873541359be7244f71bd788a66')
 _source_root() { printf '%s' "$srcdir/bromigOS-${_tag#v}"; }
 
 build() {
