@@ -5,7 +5,7 @@
 
 pkgname="tilt-bin"
 _pkgname="tilt"
-pkgver=0.37.9
+pkgver=0.38.0
 pkgrel=1
 pkgdesc='Local Kubernetes development with no stress'
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -17,9 +17,9 @@ conflicts=("$_pkgname")
 source_x86_64=("https://github.com/tilt-dev/tilt/releases/download/v${pkgver}/${_pkgname}.${pkgver}.linux.${CARCH}.tar.gz")
 source_aarch64=("https://github.com/tilt-dev/tilt/releases/download/v${pkgver}/${_pkgname}.${pkgver}.linux.arm64.tar.gz")
 source_armv7h=("https://github.com/tilt-dev/tilt/releases/download/v${pkgver}/${_pkgname}.${pkgver}.linux.arm.tar.gz")
-sha256sums_x86_64=('e70bb856b8e1cddb249b1e4231c1b1edca1f78167415effbdc9a1e893b6b9a19')
-sha256sums_aarch64=('fb180544da945f346757eb64e12f23f5105a6b0ed67846845057861c99cb8d23')
-sha256sums_armv7h=('7623c97ba53384c483bbf89b2f7a5d0e2d1b0ec40be162eaacf457415b4da437')
+sha256sums_x86_64=('678bb3fbe9fe4ce6a62f67fd7c560cdc661b324a72e82cfd57e2e9b20ff03261')
+sha256sums_aarch64=('73d77eb5f1a3e7677006c2e624c0373585840d306c4c0f84d5d054c174306952')
+sha256sums_armv7h=('3d01964c27f5fb34abdf8d28714a835a949a0d2aa84b32dc5d26f634c02b3423')
 
 package() {
     install -D -m 0644 README.md "$pkgdir/usr/share/doc/tilt/README.md"
