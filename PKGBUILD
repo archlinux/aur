@@ -1,7 +1,7 @@
 # Maintainer: eltonff <https://github.com/eltonfabricio10/>
 _pkgname=freeshow
 pkgname=${_pkgname}-bin
-pkgver=1.6.7
+pkgver=1.6.8
 pkgrel=1
 pkgdesc="FreeShow is a free and open-source, user-friendly presenter software."
 arch=("x86_64")
@@ -20,7 +20,7 @@ depends=("gtk3"
          "libsecret")
 optdepends=("libappindicator-gtk3")
 source_x86_64=("$pkgname-$pkgver.deb::$url/releases/download/v${pkgver}/${provides}-${pkgver}-amd64.deb")
-sha256sums_x86_64=('b060639665c7df1f3bfafa76259272cb3c336fb05923f8c377f61ed5e4e8f02e')
+sha256sums_x86_64=('74c24c999e1e85cc118a562250673d5d749277aaa76d6dae571eb3aff8e08ec2')
 
 install=${pkgname}.install
 
