@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Croli
+Comment=Multi-agent AI coding workspace
+Exec=/usr/bin/croli %U
+Terminal=false
+Type=Application
+Icon=croli
+StartupWMClass=croli
+MimeType=x-scheme-handler/croli;
+Categories=Development;
