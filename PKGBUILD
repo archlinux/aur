@@ -1,7 +1,7 @@
 # Maintainer: Patrick Bergner <aur-contact@rldn.de>
 pkgname=setdown
-pkgver=1.0.0
-pkgrel=2
+pkgver=1.2.0
+pkgrel=1
 pkgdesc='Convert Markdown to typographically high-quality PDFs with an embedded Typst'
 arch=('x86_64' 'aarch64')
 url='https://github.com/patrickbergner/setdown'
@@ -29,7 +29,7 @@ noextract=('typst-x86_64-unknown-linux-musl.tar.xz'
           'JetBrainsMono-2.304.zip'
           'NotoEmoji%5Bwght%5D.ttf'
           'cmarker-0.1.10.tar.gz')
-sha256sums=('83146dcdb4a9788274e0608cfb4f33a04c461fdf990aadf659cad6ad69b47052'
+sha256sums=('23bb913008c39fa4966abb513cb37fdfa956def14f59104c736c44f8180bad14'
             '549fdb8f9a682bd06944298621404969f6de77c2e422ff3b8244a1dcd6a0c425'
             '75784a295293a8992f5a8d99210566e0064a012e6dab6731305e3787f15896c7'
             'a4ebbdea20b08ccbd7bf3665a9462454eefdd01d9a6307129d3b3d4672981074'
@@ -79,10 +79,7 @@ prepare() {
     for pair in "${_licenses[@]}"; do
         cp "$srcdir/${pair%%:*}" "$cache/${pair#*:}"
     done
-    # This version's tools/fetch takes Go's license only from $GOROOT/LICENSE, which Arch's go does not install
-    sed -i 's|"go-LICENSE", filepath.Join(goroot, "LICENSE")}}|"go-LICENSE", "/usr/share/licenses/go/LICENSE"}}; _ = goroot|' tools/fetch/main.go
-    grep -qF '"/usr/share/licenses/go/LICENSE"' tools/fetch/main.go
-    go run ./tools/fetch -target "linux/$(_goarch)"
+    go run ./tools/fetch -target "linux/$(_goarch)" -go-license /usr/share/licenses/go/LICENSE
 }
 
 build() {
