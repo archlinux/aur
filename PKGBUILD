@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=tiger-cli-bin
-pkgver=0.30.0
+pkgver=0.31.0
 pkgrel=1
 pkgdesc="Command-line interface for Tiger Cloud"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/tiger-cli_Linux_x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/tiger-cli_Linux_arm64.tar.gz")
-sha256sums_x86_64=('46733020d0218427dcf0f6b197dccdae40ef22973dbabeaf209f9f2edf92413f')
-sha256sums_aarch64=('b722d1010c98fb78e1b317444263c750ad362a059f995b91d00b75cac940c143')
+sha256sums_x86_64=('9f4780483536b7388f19b4415c128d34c8b0ca769e587d7a978e808e10159aa9')
+sha256sums_aarch64=('b94134662157ad52d1791eea918ff7bdedff00b6affbf4b4c44859d689eaa062')
 
 package() {
   install -Dm755 "tiger" "${pkgdir}/usr/bin/tiger"
