@@ -4,7 +4,7 @@
 # Contributor: Ivan Shapovalov <intelfx@intelfx.name>
 
 pkgname=hplip-plugin
-pkgver=3.26.6
+pkgver=3.26.10
 pkgrel=1
 pkgdesc="Binary plugin for HPs hplip printer driver library"
 arch=(x86_64 aarch64 armv6h armv7h i686)
@@ -17,11 +17,11 @@ depends=("hplip>=$pkgver")
 makedepends=(python)
 options=(!debug) # Binary package cannot produce correct debug information
 # https://developers.hp.com/hp-linux-imaging-and-printing/plugins
-_date=2026-09
+_date=2026-12
 source=("$pkgname-$pkgver.run::https://developers.hp.com/sites/default/files/$_date/hplip-$pkgver-plugin.run"
         "$pkgname-$pkgver.run.asc::https://developers.hp.com/sites/default/files/$_date/hplip-$pkgver-plugin.run.asc"
         "scan-plugin-spec.py")
-sha256sums=('bb830712bfacc4567e8714522f1359a749df344786256c8513ededf3e9455325'
+sha256sums=('7d5478ab8acfd225ca1ad1a8852dbf4bb95422f1a302523876cbefc69ccaf774'
             'SKIP'
             'c6da101f46546f2145ecc0bf9b7bbb3fb5ecb40e799274e62a7e9bc435924d25')
 validpgpkeys=('82FFA7C6AA7411D934BDE173AC69536A2CF3A243') # HPLIP (HP Linux Imaging and Printing) <hplip@hp.com>
