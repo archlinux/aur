@@ -3,7 +3,7 @@
 
 _pkgbase=vosulay
 pkgname=${_pkgbase}-bin
-pkgver=1.5.2
+pkgver=1.5.3
 pkgrel=1
 pkgdesc='In-game overlay for vosu and tosu-compatible counters (binary release)'
 arch=('x86_64')
@@ -39,7 +39,7 @@ conflicts=("${_pkgbase}")
 options=('!strip' '!debug')
 _pkgfile="${_pkgbase}-${pkgver}-1-${CARCH}.pkg.tar.zst"
 source=("${_pkgfile}::${url}/releases/download/v${pkgver}/${_pkgfile}")
-sha256sums=('79f562834ebe1b43de696dff3072984fc800974bda6c705e26056dc106ccc29a')
+sha256sums=('85dfa6409adc3afe5bcf012e5c47ebdc3b4ece36e4eb00bdb7e0930ee8b283e7')
 
 package() {
     bsdtar -xf "${srcdir}/${_pkgfile}" \
