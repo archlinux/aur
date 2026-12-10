@@ -1,6 +1,6 @@
 pkgbase = python-phonic
 	pkgdesc = The Phonic Python library provides convenient access to the Phonic APIs from Python.
-	pkgver = 0.33.15
+	pkgver = 0.33.16
 	pkgrel = 1
 	url = https://github.com/Phonic-Co/phonic-python
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = python-phonic
 	depends = python-pydantic-core
 	depends = python-typing_extensions
 	depends = python-websockets
-	source = phonic-0.33.15.tar.gz::https://github.com/Phonic-Co/phonic-python/archive/refs/tags/v0.33.15.tar.gz
-	sha256sums = c1442c9a16fe028bb41951fbac995d4b861db7b46cfe11b8a1fdf4a298ad117e
+	source = phonic-0.33.16.tar.gz::https://github.com/Phonic-Co/phonic-python/archive/refs/tags/v0.33.16.tar.gz
+	sha256sums = 6888bea4c5d8a90f7ca535d5df54aacbd86d7395cd4c3375340f8885eceb4400
 
 pkgname = python-phonic
