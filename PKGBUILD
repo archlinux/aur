@@ -2,7 +2,7 @@
 # Maintainer: higorslva <higor.slva at outlook dot com>
 
 pkgname=pgadmin4-desktop
-pkgver=9.19
+pkgver=9.20
 pkgrel=1
 pkgdesc='The desktop user interface for pgAdmin (binary from Ubuntu). pgAdmin is the most popular administration platform for PostgreSQL.'
 arch=('x86_64')
@@ -16,7 +16,7 @@ source=(
 )
 
 sha256sums=(
-  '79ce340d1a09ec828905dd7938b218bc5c06b15d4a77f109a07d344b473c7a7c'
+  'c09e53ed027220f0105411caa07634ce140c1d6c0e226db0eb193618cec92d90'
 )
 
 prepare() {
