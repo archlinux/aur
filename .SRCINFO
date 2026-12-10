@@ -1,6 +1,6 @@
 pkgbase = correlation
 	pkgdesc = Analysis tool for liquid and amorphous solid structures
-	pkgver = 4.12.1
+	pkgver = 4.13.0
 	pkgrel = 1
 	url = https://github.com/Isurwars/Correlation
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = correlation
 	depends = libxcb
 	depends = fftw
 	depends = vulkan-icd-loader
-	source = correlation-4.12.1.tar.gz::https://github.com/Isurwars/Correlation/archive/refs/tags/v4.12.1.tar.gz
-	sha256sums = efd1642ba6c55dccc2d15f9c5c05145b8d181b7ccc067801442bf0cd2765e308
+	source = correlation-4.13.0.tar.gz::https://github.com/Isurwars/Correlation/archive/refs/tags/v4.13.0.tar.gz
+	sha256sums = 464eca92c6effc59647c5430925cac2e5e5a1152a0f86bd864888f6a49f07dd6
 
 pkgname = correlation
