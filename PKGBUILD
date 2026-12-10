@@ -26,7 +26,7 @@ optdepends=(
   'libappindicator-gtk3: system tray icon'
   'xdotool: window automation features'
 )
-source=("vibe-${pkgver}-amd64-linux.deb::https://chat.mistral.ai/download/vibe-desktop/linux-deb?from=website")
+source=("https://storage.googleapis.com/mistralai-ci-desktop-app/vibe-${pkgver}-amd64-linux.deb")
 sha256sums=('bd12be14b4cc40c6252defda3f93ef409ac9574ee5fb399af1128c5c9e2ac0f6')
 options=(!strip)
 

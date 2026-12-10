@@ -21,7 +21,7 @@ pkgbase = mistral-vibe-desktop-bin
 	optdepends = libappindicator-gtk3: system tray icon
 	optdepends = xdotool: window automation features
 	options = !strip
-	source = vibe-1.9.0-amd64-linux.deb::https://chat.mistral.ai/download/vibe-desktop/linux-deb?from=website
+	source = https://storage.googleapis.com/mistralai-ci-desktop-app/vibe-1.9.0-amd64-linux.deb
 	sha256sums = bd12be14b4cc40c6252defda3f93ef409ac9574ee5fb399af1128c5c9e2ac0f6
 
 pkgname = mistral-vibe-desktop-bin
