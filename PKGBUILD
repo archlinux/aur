@@ -82,7 +82,7 @@ _dotnet_env() {
   # (from nuget.org) don't change the build. Source Link needs git, so the repository information is
   # passed in. The packages from the source-built artifacts and the system feed are newer than the
   # versions referenced (NU1603).
-  # NuGet's audit warnings about vulnerable packages stay warnings as well (NU1903, NU1904): it
+  # NuGet's audit warnings about vulnerable packages stay warnings as well (NU1901 to NU1904): it
   # flags .NET's own packages until Arch Linux's .NET has the fix, which comes with the installed
   # runtime, not with what a library is built against. %3B is a ; that -p: doesn't split at.
   _build_arguments=(
@@ -100,7 +100,7 @@ _dotnet_env() {
     -p:RepositoryCommit="$_commit"
     -p:RepositoryUrl="$url"
     -p:SkipDevBuildNumber=true
-    -p:WarningsNotAsErrors=NU1603%3BNU1903%3BNU1904
+    -p:WarningsNotAsErrors=NU1603%3BNU1901%3BNU1902%3BNU1903%3BNU1904
   )
 }
 
