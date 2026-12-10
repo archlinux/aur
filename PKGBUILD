@@ -1,7 +1,7 @@
 # Maintainer: Nathan Chere <aur@nathanchere.com.au>
 pkgname=neo-writing-bin
 _appname=neo-writing
-pkgver=2.0.0
+pkgver=2.0.2
 pkgrel=1
 pkgdesc="A distraction-free word processor for authors"
 arch=('x86_64')
@@ -14,7 +14,7 @@ options=('!strip' '!debug')
 _filename="NEO-${pkgver}.AppImage"
 source=("${_filename}::${url}/releases/download/v${pkgver}/${_filename}"
         "LICENSE::https://raw.githubusercontent.com/hughhowey/neo/v${pkgver}/LICENSE")
-sha256sums=('4eef0a75ad20a1436a59df17779f5a15e420341bda9716e3ee37c123f532fe7b'
+sha256sums=('d12750d590066d6e4518c8cc659b51b67ef331412f52670da88b66fda590c2bb'
             '2ca9751b685b12507fc5ce8e9cb172458d86c0e4db4baf95f950a911e29a975a')
 
 prepare() {
