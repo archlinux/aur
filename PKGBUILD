@@ -1,7 +1,7 @@
 # Maintainer: Matthias Schabhüttl <matthias@matthiasschabhuettl.com>
 pkgname=bentwire-bin
 _pkgname=bentwire
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc='Desktop characters (Microsoft Agent and Office Assistant formats) for Wayland (release binaries)'
 arch=(x86_64)
@@ -13,7 +13,7 @@ provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 options=(!debug)
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('5e0966079f3e5e1b457d4462c7e56521755bb47a4efe282826f85f157f67021e')
+sha256sums_x86_64=('c4d0204eb7b45ca4d0008fbb14b6cb624e9e95971535b4c1cd219ae6af4dbaae')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-unknown-linux-gnu"
@@ -27,6 +27,7 @@ package() {
   cp -a --no-preserve=ownership clients/{shell,claude-code,git,systemd} \
     "$pkgdir/usr/share/bentwire/clients/"
   rm "$pkgdir"/usr/share/bentwire/clients/*/test.sh
+  install -Dm755 hardware-test.sh -t "$pkgdir/usr/share/bentwire/"
   sed 's|%h/.local/share/bentwire/systemd/|/usr/share/bentwire/clients/systemd/|' \
     clients/systemd/bentwire-failure@.service >bentwire-failure@.service
   install -Dm644 bentwire-failure@.service -t "$pkgdir/usr/lib/systemd/user/"
