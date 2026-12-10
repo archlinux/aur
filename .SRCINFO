@@ -1,6 +1,6 @@
 pkgbase = easyextractunitypackage-bin
 	pkgdesc = Powerful tool to extract, inspect, and manage Unity packages (.unitypackage) without opening Unity Editor
-	pkgver = 2.10.7
+	pkgver = 2.10.8
 	pkgrel = 1
 	url = https://github.com/HakuSystems/EasyExtractUnitypackage
 	arch = x86_64
@@ -9,13 +9,13 @@ pkgbase = easyextractunitypackage-bin
 	depends = libstdc++
 	depends = zlib
 	depends = fontconfig
-	provides = easyextractunitypackage=2.10.7
+	provides = easyextractunitypackage=2.10.8
 	conflicts = easyextractunitypackage
 	options = !debug
 	options = !strip
-	source = easyextractunitypackage-bin-2.10.7.nupkg::https://github.com/HakuSystems/EasyExtractUnitypackage/releases/download/V2.10.7/EasyExtractCrossPlatform-2.10.7-linux-full.nupkg
+	source = easyextractunitypackage-bin-2.10.8.nupkg::https://github.com/HakuSystems/EasyExtractUnitypackage/releases/download/V2.10.8/EasyExtractCrossPlatform-2.10.8-linux-full.nupkg
 	source = easyextract.png::https://raw.githubusercontent.com/HakuSystems/EasyExtractUnitypackage/main/EasyExtractUnitypackageRework/EasyExtractCrossPlatform/Assets/AppLogo.png
-	sha256sums = 54629d58650256955be661fa71d490b99db25d2b85b05f51ba286becfc962be2
+	sha256sums = d74483bf5a303ed9190be9e32fa7f7bb70dc651e1fbe0705e1aaa291b0022a5a
 	sha256sums = 53efada8b952471ce2634f7e705abf99cfa802f744c13b02f2985afab35291c0
 
 pkgname = easyextractunitypackage-bin
