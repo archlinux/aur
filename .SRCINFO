@@ -1,6 +1,6 @@
 pkgbase = stable-diffusion.cpp-rocm-bin
 	pkgdesc = stable-diffusion.cpp upstream Linux x86_64 prebuilt binaries with the ROCm backend
-	pkgver = master_1133_52491bd
+	pkgver = master_1221_9e2415c
 	pkgrel = 1
 	url = https://github.com/leejet/stable-diffusion.cpp
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = stable-diffusion.cpp-rocm-bin
 	conflicts = stable-diffusion.cpp-vulkan-bin
 	options = !strip
 	options = !debug
-	source = stable-diffusion.cpp-rocm-bin-master_1133_52491bd.zip::https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1133-52491bd/sd-master-52491bd-bin-Linux-Ubuntu-24.04-x86_64-rocm-10.1.0.zip
-	sha256sums = 52d034fdf9778635f5d8ab454efb719d48b9d7f10c5df292c915734894c11cec
+	source = stable-diffusion.cpp-rocm-bin-master_1221_9e2415c.zip::https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1221-9e2415c/sd-master-9e2415c-bin-Linux-Ubuntu-24.04-x86_64-rocm-10.1.0.zip
+	sha256sums = 20ca6c64b09e9bbdf087f66c6561e08545056010e609d990c10e9a34b7066760
 
 pkgname = stable-diffusion.cpp-rocm-bin
