@@ -7,18 +7,18 @@ pkgname=intellij-idea-open-eap
 # yyyy.r or yyyy.r.n . In pre-release tags, these are suffixed with text such as "-eap-8", "-beta", "-rc-2", or
 # "-preview". Therefore, in order to ensure Arch vercmp sorting, while still including all version information, expand
 # upstream version to full yyyy.r.n.m format and include build number after version and before tag suffix.
-_version_yyyy_r_n_m=2026.3.1.0
+_version_yyyy_r_n_m=2026.3.2.0
 # Sources of build number, in preference order (as they're not consistently available):
 #   1. matching-hash build number tag at https://github.com/JetBrains/intellij-community/tags
 #   2. https://youtrack.jetbrains.com/articles/IDEA-A-21/IDEA-Latest-Builds-And-Release-Notes
 #   3. installing closed-source build via "snap install intellij-idea --classic --edge" and checking Help --> About
-_build_number=263.8311.190
+_build_number=263.9005.22
 # like "eap_5", "rc", etc.
-_pre_release_identifier_snake_case=
+_pre_release_identifier_snake_case=preview
 pkgver="$_version_yyyy_r_n_m.$_build_number${_pre_release_identifier_snake_case:+.$_pre_release_identifier_snake_case}"
 pkgrel=1
 
-_tag=idea/2026.3.1
+_tag=idea/2026.3.2-preview
 # Override Git hash if needed, for when they change a tag's hash and build number after pushing, as with
 # the "idea/2026.2.1" tag.
 _git_hash_override_idea=
@@ -52,8 +52,8 @@ optdepends=(
 source=("git+https://github.com/JetBrains/intellij-community.git#$_github_source_fragment_idea"
   idea-android::"git+https://github.com/JetBrains/android.git#$_github_source_fragment_android"
   idea.desktop)
-sha256sums=('a14dc9cf6f5867f63cbc51f1b1e5ec4b727cba7f5a0c93e26c141735331662ce'
-  'b1ce4cf494b9c9198d81a300a39305e5ef1dfdf6603f04161ef4be551488ed49'
+sha256sums=('6b9e8e8d999087ab2dd95a7df4aacfa40cecbc8365e1e3824450616cafc04047'
+  '44b267b0b42b35e69bbd162d0ac940c02ae4122dcf115d37557228e4f45a28a2'
   '077937dc8653ceb1a2bb20d0e2f1bca4046eba52d792b8d5fb2bf84e01ed5dc9')
 
 prepare() {
@@ -92,8 +92,8 @@ package() {
   cd idea-oss
 
   install -dm 755 "${pkgdir}"/usr/share/{licenses,idea,icons/hicolor/{128x128,scalable}/apps}
-  cp -dr --no-preserve='ownership' bin lib plugins jbr "${pkgdir}"/usr/share/idea/
-  cp -dr --no-preserve='ownership' license "${pkgdir}"/usr/share/licenses/idea
+  cp -dR --no-preserve='ownership' bin lib plugins jbr "${pkgdir}"/usr/share/idea/
+  cp -dR --no-preserve='ownership' license "${pkgdir}"/usr/share/licenses/idea
   ln -s /usr/share/idea/bin/idea.png "${pkgdir}"/usr/share/icons/hicolor/128x128/apps/
   ln -s /usr/share/idea/bin/idea.svg "${pkgdir}"/usr/share/icons/hicolor/scalable/apps/
   install -Dm 644 ../idea.desktop -t "${pkgdir}"/usr/share/applications/
