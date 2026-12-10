@@ -1,6 +1,6 @@
 pkgbase = gossamer
 	pkgdesc = Gossamer language toolchain
-	pkgver = 0.90.2
+	pkgver = 0.92.0
 	pkgrel = 1
 	url = https://github.com/danpozmanter/gossamer
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = gossamer
 	license = Apache-2.0
 	depends = gcc-libs
 	options = !strip
-	source_x86_64 = gossamer-0.90.2-linux-x86_64.tar.gz::https://github.com/danpozmanter/gossamer/releases/download/v0.90.2/gos-0.90.2-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 87d4571d3e80bbcb9df711f8fafbc919817817cb5124699d8e7cc50cd9eec629
-	source_aarch64 = gossamer-0.90.2-linux-aarch64.tar.gz::https://github.com/danpozmanter/gossamer/releases/download/v0.90.2/gos-0.90.2-linux-aarch64.tar.gz
-	sha256sums_aarch64 = e95e3a305ba6b1459b1fc9fddd918d2988ba7841ee680d9481cda02461206c62
+	source_x86_64 = gossamer-0.92.0-linux-x86_64.tar.gz::https://github.com/danpozmanter/gossamer/releases/download/v0.92.0/gos-0.92.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 77bb1093d64eb61d2ffe44502f670f14ae17b10e23f816a528c7735feb3f86b5
+	source_aarch64 = gossamer-0.92.0-linux-aarch64.tar.gz::https://github.com/danpozmanter/gossamer/releases/download/v0.92.0/gos-0.92.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 43d93edf04d410107571c975affe19648a6724e7692876bd1a16957993319bfc
 
 pkgname = gossamer
