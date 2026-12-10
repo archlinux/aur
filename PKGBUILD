@@ -10,7 +10,7 @@
 # der Starter meldet eine neue Version nur (signierte Liste, höchstens einmal am Tag, abschaltbar).
 
 pkgname=stargate-redial
-pkgver=0.1.9
+pkgver=0.2.0
 pkgrel=1
 _patchtag=3374-rc3
 _patchzip=OldUnreal-UT2004Patch3374-Windows-d906d39a.zip
@@ -64,12 +64,12 @@ noextract=(
 )
 sha256sums=('43e9182ae20bcbc0f6f4588fee6c1b336c261f1465403118a1973b09b1a22541'
             '16bd65fcf736163e1f00fbb9404a492489bea6869d87496dcd15c2fed4d96dd2'
-            '8ea662f721de3919fa39f7f0ad5e6a459125ca8674ac7e0e6c057d951e97f7a8'
-            'a77b748bd80d2f800f401cfac26bc9416d58750e2274d151721ccc457b09817b'
+            '881cf6ab20745a3ea8812c09d1fa8f1ffe4a842ab92658e42e93d6e26a0e3161'
+            '6cdcd500eff854b3a8dc348cd524cd22e668a46a95f8fde5c734d54c989d3549'
             'd70e15d5ceb479bb8443f2c0bcf2d8884f913a02033d7d8a8e33f80e622d47f4'
             '500ddf7957c8a132ab577b37e98256f5d1baa129c562da880de025c1fbca1633'
             'e80db2dad715a6c5adabe292d31ed54e11f4e9b99ca349827b50573b175891bc'
-            '8ae29b026eec5290d5493474b99468fa8d1741d74def17f09ed39d9d0bca88cd')
+            '75a08f29ae4d4b6d40e7ce21ebb14a9a347e521511f6843acff8a5e61d540fea')
 
 prepare() {
   bash "$srcdir/$_scripts/stargate-redial-build" verify-sig \
@@ -115,6 +115,6 @@ package() {
   if [[ -n $notice ]]; then
     bsdtar -xf "Stargate-Redial-Alliance-v$pkgver-win64.zip" -C "$srcdir" "$notice" "${notice%NOTICE.md}licenses"
     install -Dm644 "$srcdir/$notice" "$pkgdir/usr/share/licenses/$pkgname/redial/NOTICE.md"
-    cp -r "$srcdir/${notice%NOTICE.md}licenses" "$pkgdir/usr/share/licenses/$pkgname/redial/licenses"
+    cp -R "$srcdir/${notice%NOTICE.md}licenses" "$pkgdir/usr/share/licenses/$pkgname/redial/licenses"
   fi
 }

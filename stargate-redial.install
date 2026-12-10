@@ -17,9 +17,10 @@ MSG
 
 post_upgrade() {
   echo '==> Stargate Redial: Spielerordner werden beim nächsten Start mit der neuen Version abgeglichen.'
-  echo '==> Deine Sprache, Grafik- und Toneinstellungen und eigene Spielpfade bleiben.'
-  echo '==> Neu ab Redial 0.1.9: HD-Texturen (stargate-redial --texturen 2k|4k oder Options -> Video),'
-  echo '==>   Grafikeffekte und Voreinstellungen unter Options -> Video. Online brauchen alle 0.1.9.'
+  echo '==> Deine Sprache, Grafik- und Toneinstellungen, Tasten und eigene Spielpfade bleiben.'
+  echo '==> Neu ab Redial 0.2.0: Koop-Kampagne für bis zu vier Spieler (Hauptmenü -> Koop), Sprachchat'
+  echo '==>   (N halten; M: an alle) und Hosten aus dem Spiel über einen versteckten Server (UCC.exe).'
+  echo '==>   Online brauchen alle 0.2.0. N und M bekommen den Sprachchat, wo sie noch frei waren.'
   # $2: die bisherige Version. Bis 0.1.7 gab es kein vorgebackenes Gras; jetzt ist es Vorgabe.
   if [ -e /opt/stargate-redial/game/System/SGGrassBake.ini ] && [ "$(vercmp "${2:-0}" 0.1.8)" -lt 0 ]; then
     cat <<'MSG'
