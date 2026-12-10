@@ -1,6 +1,6 @@
 pkgbase = mcpd-bin
 	pkgdesc = Declaratively define and run MCP tools across environments
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/mozilla-ai/mcpd
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = mcpd-bin
 	provides = mcpd
 	conflicts = mcpd
 	options = !debug
-	source_x86_64 = mcpd-bin-0.8.0-x86_64.tar.gz::https://github.com/mozilla-ai/mcpd/releases/download/v0.8.0/mcpd_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = d4c30cf45e376a3fd209d7f47ea3ceff5226778667772baae1e5ae7b29fc9f5f
-	source_aarch64 = mcpd-bin-0.8.0-aarch64.tar.gz::https://github.com/mozilla-ai/mcpd/releases/download/v0.8.0/mcpd_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 5d77fa364c40bdc38a2b834ff899abf5757e05311e199bac3d342398a9bb3f29
+	source_x86_64 = mcpd-bin-0.9.0-x86_64.tar.gz::https://github.com/mozilla-ai/mcpd/releases/download/v0.9.0/mcpd_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = f35bd517ebec4d1c3d4f41f5228dd7a99d6265a6d0b834b7998bc0e85d9681b3
+	source_aarch64 = mcpd-bin-0.9.0-aarch64.tar.gz::https://github.com/mozilla-ai/mcpd/releases/download/v0.9.0/mcpd_Linux_arm64.tar.gz
+	sha256sums_aarch64 = a6d9c96868159d85481866b99cc884c3c54e796d37098923768332ed7796d83f
 
 pkgname = mcpd-bin
