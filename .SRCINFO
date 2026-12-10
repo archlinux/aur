@@ -1,14 +1,14 @@
 pkgbase = iris-autocomplete
 	pkgdesc = Shell auto-completion tool that works like code editors IntelliSense.
-	pkgver = 0.8.2
+	pkgver = 0.8.3
 	pkgrel = 1
 	url = https://github.com/versenilvis/iris
 	arch = x86_64
 	license = 0BSD
 	makedepends = go
 	depends = glibc
-	source = iris-autocomplete-0.8.2.tar.gz::https://github.com/versenilvis/iris/archive/refs/tags/v0.8.2.tar.gz
-	sha256sums = 1491dff737b7c31b457a752562587cf8d4b550d517482a464eb59d547a2a4173
+	source = iris-autocomplete-0.8.3.tar.gz::https://github.com/versenilvis/iris/archive/refs/tags/v0.8.3.tar.gz
+	sha256sums = 5d8fbb7cdda5fb96feeebefee96c1fb811379f4427f89377ceb200e0f2d43ae0
 
 pkgname = iris-autocomplete
 	optdepends = zsh
