@@ -1,0 +1,15 @@
+pkgbase = ttf-amaron
+	pkgdesc = Slab serif typeface for digital reading (wider variant of Bitter)
+	pkgver = 0.26
+	pkgrel = 1
+	url = https://github.com/nicoverbruggen/amaron
+	arch = any
+	license = OFL-1.1
+	source = ttf-amaron-0.26.zip::https://github.com/nicoverbruggen/amaron/releases/download/v0.26/Amaron.zip
+	source = LICENSE-0.26::https://raw.githubusercontent.com/nicoverbruggen/amaron/v0.26/LICENSE
+	source = COPYRIGHT-0.26::https://raw.githubusercontent.com/nicoverbruggen/amaron/v0.26/COPYRIGHT
+	sha256sums = d49348bef0a01f47e6665766e36c5761392849950595c138adc3b896cf9450fc
+	sha256sums = b4a1dd624f883654f8ece81ee8991241028c9ff467519c753ee4a51ce4abcb42
+	sha256sums = 0e3b91b6946e82f26bcce8824a08577ea674c01bc99d365786caf0cbd69fd1ad
+
+pkgname = ttf-amaron
