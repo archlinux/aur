@@ -1,19 +1,25 @@
 post_upgrade() {
-	if [ "$(vercmp "$2" 0.17.0)" -lt 0 ]; then
-		cat <<'EOF'
-==> tuber 0.17.0 writes WAL format v9, which 0.16 can't read. With a WAL
-    (TUBER_BINLOG_DIR, set in the packaged tuber.env) the server refuses to
-    start until it has been run once with --migrate-wal. tuber.service keeps
+	if [ "$(vercmp "$2" 0.24.0)" -lt 0 ]; then
+		cat <<EOF
+==> tuber 0.24.0 writes WAL format v10, which older versions can't read. With
+    a WAL (TUBER_BINLOG_DIR, set in the packaged tuber.env) the server refuses
+    to start until it has been run once with --migrate-wal. tuber.service keeps
     running the old binary until it restarts; to upgrade the WAL:
 
       systemctl stop tuber
-      cp -a /var/lib/tuber /var/lib/tuber.0.16-backup
+      cp -a /var/lib/tuber /var/lib/tuber.${2%-*}-backup
       systemctl set-environment TUBER_MIGRATE_WAL=true
       systemctl start tuber
       systemctl unset-environment TUBER_MIGRATE_WAL
 
-    To roll back, restore the backup before reinstalling 0.16.0: don't start
-    0.16.0 on a directory 0.17 has run on, as it can come up with no jobs.
+    To roll back, restore the backup before reinstalling ${2%-*}: don't start
+    an older tuber on a directory 0.24 has run on. One older than 0.21.0 can
+    come up with no jobs.
+
+==> A job lost (TTR expired, or its worker disconnected) five times in a row is
+    now buried, after waiting longer each time. To keep the old behaviour, set
+    TUBER_MAX_LOSSES=0 and TUBER_LOSS_DELAY=0 in /etc/tuber/tuber.env. Details:
+    https://github.com/tuberq/tuber/blob/v0.24.0/README.md#lost-jobs
 EOF
 	fi
 }
