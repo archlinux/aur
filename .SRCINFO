@@ -1,7 +1,7 @@
 pkgbase = python-docvortex
 	pkgdesc = Fast multi-format document parsing and conversion engine (MinerU dependency)
 	pkgver = 0.8.4
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/opendatalab/DocVortex
 	arch = x86_64
 	license = MIT
@@ -28,7 +28,7 @@ pkgbase = python-docvortex
 	depends = python-pylatexenc
 	depends = python-latex2mathml
 	depends = python-ziamath
-	depends = python-onnxruntime
+	depends = python-onnxruntime-rocm
 	optdepends = python-mammoth: DOCX analysis
 	optdepends = python-mineru-magika: document type detection (caller-managed ONNX Runtime)
 	optdepends = python-resvg_py>=0.5: SVG/OFD vector rasterisation (extra)

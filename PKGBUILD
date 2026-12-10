@@ -5,7 +5,7 @@
 pkgname=python-docvortex
 _name=docvortex
 pkgver=0.8.4
-pkgrel=1
+pkgrel=3
 pkgdesc='Fast multi-format document parsing and conversion engine (MinerU dependency)'
 arch=('x86_64')
 url='https://github.com/opendatalab/DocVortex'
@@ -32,13 +32,13 @@ depends=(
   'python-pylatexenc'
   'python-latex2mathml'
   'python-ziamath'
-  # Virtual name provided by all official onnxruntime variants (cpu/cuda/
-  # opt-cuda/opt-rocm/rocm). Depending on the -rocm variant directly pulls
-  # the official amdsmi, which conflicts with the site-packages/amdsmi tree
-  # from python-rocm-gfx* (blocked the lilac chroot build of mineru).
-  # GPU users who want ROCm inference should install python-onnxruntime-rocm
-  # explicitly — it provides this same virtual name.
-  'python-onnxruntime'
+  # ROCm inference is mandatory for MinerU's layout/table CV models: pin
+  # the -rocm variant, not the generic python-onnxruntime virtual name
+  # (which resolves to the CPU build and silently drops GPU inference).
+  # The official amdsmi it pulls is handled in the lilac chroot by
+  # injecting rocm-gfx90a-bin (provides amdsmi without shipping Python
+  # files); the versioned conflict on python-rocm-gfx* then stays intact.
+  'python-onnxruntime-rocm'
 )
 # DOCX/OFD/EPUB rendering paths. All now have AUR packages in this repo.
 optdepends=(
