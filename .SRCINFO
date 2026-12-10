@@ -1,0 +1,17 @@
+pkgbase = omarchy-himmelblau
+	pkgdesc = Experimental explicit Omarchy companion for an existing Himmelblau installation
+	pkgver = 0.7.2
+	pkgrel = 1
+	url = https://github.com/9spokes-oss/omarchy-himmelblau
+	arch = x86_64
+	license = MIT
+	makedepends = make
+	makedepends = git
+	depends = himmelblau>=4.0.8
+	depends = python
+	depends = patch
+	depends = pam
+	source = omarchy-himmelblau-0.7.2.tar.gz::https://github.com/9spokes-oss/omarchy-himmelblau/archive/refs/tags/v0.7.2.tar.gz
+	sha256sums = 7ea7f317634c6651f974834c74fdc200f66f25c63d65ef4b3f5e867e5a8d4a8c
+
+pkgname = omarchy-himmelblau
