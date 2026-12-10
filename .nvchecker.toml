@@ -1,0 +1,5 @@
+[clima]
+source = "github"
+github = "adriantaf/clima"
+use_latest_release = true
+prefix = ""
