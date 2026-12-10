@@ -2,7 +2,7 @@
 
 
 pkgname=cudatext-gtk3-bin
-pkgver=1.240.0.6
+pkgver=1.241.1.0
 pkgrel=1
 pkgdesc="Cross-platform text editor, written in Lazarus"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('cudatext')
 conflicts=('cudatext')
 options=('!strip')
 source=("https://sourceforge.net/projects/cudatext/files/release/${pkgver}/cudatext_${pkgver}-${pkgrel}_gtk3_amd64.deb")
-sha256sums=('e72a5ac7ed9de92889e80ca548fe4d05a5f3e1093b38d1cf2a964d16c5d46501')
+sha256sums=('3682f35d08cef7e4fe6baa9a52286468c525bd6636f28993e1d7137cba69b2f0')
 
 package() {
     tar xvf "${srcdir}/data.tar.zst" -C "${pkgdir}/"
