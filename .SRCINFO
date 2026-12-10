@@ -1,6 +1,6 @@
 pkgbase = slack-cli
 	pkgdesc = Command-line interface for building apps on the Slack Platform.
-	pkgver = 4.14.0
+	pkgver = 4.15.0
 	pkgrel = 1
 	url = https://github.com/slackapi/slack-cli/
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = slack-cli
 	makedepends = go
 	makedepends = git
 	depends = glibc
-	source = slack-cli-4.14.0.tar.gz::https://github.com/slackapi/slack-cli/archive/refs/tags/v4.14.0.tar.gz
-	b2sums = 5657a2ed995354ef7664d2237f6cd43db8f1ac37864f60654854fcde8f995efed60ac5c0cc37f5f3b0bba39a22bcdbb319dd3785c02b2bdcde81451a0796d1fa
+	source = slack-cli-4.15.0.tar.gz::https://github.com/slackapi/slack-cli/archive/refs/tags/v4.15.0.tar.gz
+	b2sums = b194cfb8616e3d39396079cf6825939e05ae21ea5250f4ef1ff441a263bbeb3a91ebff336cc501ada76b56de887c31c7e2831aab323f2e7244db885a229caa72
 
 pkgname = slack-cli
