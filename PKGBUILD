@@ -1,6 +1,6 @@
 # Maintainer: monsoon <29970829+monsoon235@users.noreply.github.com>
 pkgname=llama.cpp-rocm-stable-bin
-pkgver=1.0.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc='llama.cpp official stable release prebuilt binaries with the ROCm backend'
 arch=('x86_64')
@@ -8,15 +8,18 @@ url='https://github.com/ggml-org/llama.cpp'
 license=('MIT')
 # Upstream binaries link OpenSSL 3 (libssl.so.3); Arch's openssl is 4.x.
 depends=('glibc' 'gcc-libs' 'openssl-3' 'hip-runtime-amd' 'hipblas' 'rocblas')
+# Conflicts with Arch's llama-cpp (both install /usr/bin/llama-*), but does not provide it:
+# its dependents (e.g. digikam) link libllama.so.1 from /usr/lib, while this package keeps
+# its libraries private under /usr/lib/llama.cpp-*.
 provides=('llama.cpp')
-conflicts=('llama.cpp')
+conflicts=('llama.cpp' 'llama-cpp')
 options=('!strip' '!debug')
 # Upstream stable releases (vX.Y.Z) carry no binaries; their nightly-tag.txt asset
 # names the build whose binaries make up the release.
-_build=b12359
+_build=b12977
 _rocmver=10.0
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ggml-org/llama.cpp/releases/download/${_build}/llama-${_build}-bin-ubuntu-rocm-${_rocmver}-x64.tar.gz")
-sha256sums=('2d934c367e613ec67a5f78dffa450ee30bc3a6024f559b70c207896ee4bc9108')
+sha256sums=('5ceb725790715a57e3dce0f4098bb46e8794fcc7cebb1d8af828d033d6a5f911')
 
 package() {
     local upstream="$srcdir/llama-$_build" executable
