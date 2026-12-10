@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=ntoseye-bin
-pkgver=0.53.0
+pkgver=0.54.0
 pkgrel=1
 pkgdesc="WinDbg-like Windows kernel debugger for Linux"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/ntoseye-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::${_dl}/ntoseye-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('9d157a0da8c8bdc9ed0d5e572de98bdab9c1d3839bd5bb950bd08e50d6f28aef')
-sha256sums_aarch64=('0424bf12d20d621b934454a7185f2412cfd0ec74b9909190089e21a57cf4821c')
+sha256sums_x86_64=('0d2b4c17bcc8ee6503db42126bc1313bbfe7bea3e31df62dbbeb166019ea0238')
+sha256sums_aarch64=('7354f7e55a639a459b27bd2e2e12acc02bd40f83dbfa57a42d91fd4784fa5483')
 
 package() {
   local _dir
