@@ -1,15 +1,17 @@
+# Maintainer: Blaadick <https://blaadick.blaadworks.org/>
+
 pkgname=mingw-w64-spirv-tools
-pkgver=1.4.350.1
+pkgver=1.4.363.0
 pkgrel=1
 pkgdesc="API and commands for processing SPIR-V modules (mingw-w64)"
 arch=("any")
-url="https://github.com/KhronosGr2oup/SPIRV-Tools"
+url="https://github.com/KhronosGroup/SPIRV-Tools"
 license=("Apache")
 depends=("mingw-w64-crt")
-makedepends=("mingw-w64-cmake" "mingw-w64-spirv-headers" "git" "make" "python")
+makedepends=("mingw-w64-cmake" "mingw-w64-spirv-headers>=$pkgver" "git" "make" "python")
 options=("!strip" "!buildflags" "staticlibs")
 source=("https://github.com/KhronosGroup/SPIRV-Tools/archive/refs/tags/vulkan-sdk-${pkgver}.tar.gz")
-sha512sums=("97732eccca2292e80c1c2ca3d1a24fdd89ec342a4c312cb06949b29033c70b4ac3abc1551d8dacafe843e3719e4e160d4dd153195f7483584f40a646ecb74905")
+sha512sums=("8237e02f950736ef8cff7a2cfaa4800f8beaf10e171624da02f0e73193da302afbba107e6d1840dbacebe81d1aeb0f22a69a20d504cd01371cc7302f83395ec0")
 
 _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
 
