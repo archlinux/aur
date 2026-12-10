@@ -2,7 +2,7 @@
 # Maintainer: vyrx-dev <dev@vyrx.dev>
 
 pkgname='toofan-bin'
-pkgver=2.4.3
+pkgver=2.5.0
 pkgrel=1
 pkgdesc='A minimal, lightning-fast typing test for your terminal'
 url='https://github.com/vyrx-dev/toofan'
@@ -11,11 +11,11 @@ license=('MIT')
 provides=('toofan')
 conflicts=('toofan')
 
-source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/vyrx-dev/toofan/releases/download/v2.4.3/toofan_2.4.3_linux_arm64.tar.gz")
-sha256sums_aarch64=('3708c599dd25931ace04a2c002daa510923cdac5d009c873b6cd6d71a0edd532')
+source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/vyrx-dev/toofan/releases/download/v2.5.0/toofan_2.5.0_linux_arm64.tar.gz")
+sha256sums_aarch64=('f0d5c4e68ecfd19e467a29072b972c433e73492fb1716d4d36e01b0b16656693')
 
-source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/vyrx-dev/toofan/releases/download/v2.4.3/toofan_2.4.3_linux_amd64.tar.gz")
-sha256sums_x86_64=('69b8fa77afe265451c8a94002f4e4147d1eb68a3adbda4925a8075d90ba1fa03')
+source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/vyrx-dev/toofan/releases/download/v2.5.0/toofan_2.5.0_linux_amd64.tar.gz")
+sha256sums_x86_64=('f0d811a7a907614670ac374825b8c380b3f2c390ff5c21f60e92bc6a59330bb9')
 
 package() {
   # bin
