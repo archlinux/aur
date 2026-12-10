@@ -3,7 +3,7 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
 pkgname="olivetin-bin"
-pkgver=3000.24.0
+pkgver=3000.24.1
 pkgrel=1
 pkgdesc="Safe and simple access to predefined shell commands from a web interface"
 url="https://www.olivetin.app/"
@@ -18,9 +18,9 @@ source=("olivetin.service"
         "olivetin@.service")
 b2sums=('402097ad54be50688a22223b96f32a6630ec5479bcf4f99dbaf98d1b212cac4316c4adcf8dd7aeb9216d28dd815b5b80820023a4ca710ebe60f7603795931489'
         '90c4f129b8a481612a7b4c051b48930bce6259df1a1f02c7fcadcabe4eb3031feaa7bc620fd543ed66d2453464c7f5c383e58d7146019a01c98c333ccf382f25')
-b2sums_x86_64=('c77ca07c61c95f80418b825c6207094c65f0b3e1f5b30f55ddb971034baa0feed1668482c4ef0bfcf35e7acf03ebd848daa6b9d5bbc91e975239da3bb4d1ae48')
-b2sums_aarch64=('cd3ec37a6ccb58abaa51939c8e9259fefa7c162d3a8918b949972411a0fd066988665ac539e4abf5b247ccf0f745264a9662cbe28890d9864e040eee4f120217')
-b2sums_armv7h=('22a8ad6f7b97e89ab3f5e24e755b93a7eebb5bc6e103b2deeb85eb3191f72fa72d17e46ba00811123bfefaee23613ed29d1753b0da127bac88685bf4f63e995a')
+b2sums_x86_64=('61a998dab5bb005c3305eb81a5e69f462e8682e20dc10c4662f613e36736684249838d329495655b687088d6d6ed32c26c2efcdc52a9372fa09510a86b53b13e')
+b2sums_aarch64=('d51febd1b4fc73d00d5e203ed2abe52c82518c52ee7a37b4112075c22cd6d7334e5a7c59914fb4475ba84067eaaf50e6fe134b8aa81cf03668d3427fbca5603b')
+b2sums_armv7h=('c087fcc86ac471767bdf1b417160eb4b30e65d99c5cff9c23a7215745dff98550dc1fb6170f376c74a3b1285d033434d9feba758c0989b64980a3aa2d8e512a1')
 backup=("etc/olivetin/config.yaml")
 
 prepare(){
