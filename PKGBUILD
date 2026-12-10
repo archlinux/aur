@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=animathio-bin
 _pkgname=AniMathIO
-pkgver=2.10.0
+pkgver=2.11.0
 pkgrel=1
 pkgdesc="AniMathIO revolutionizes the creation of mathematical videos, tailored for educators, students, and professionals seeking to bring complex concepts to life."
 arch=('x86_64')
@@ -19,8 +19,8 @@ source=(
 	"${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb"
 	"LICENSE-${pkgver}::https://raw.githubusercontent.com/AniMathIO/AniMathIO/v${pkgver}/LICENSE"
 )
-sha256sums=('cd165d819e714633662bc5e8c3c42c39f3a6a845c054cd1f0f481f02409dac5e'
-            '48f6289b2552d107a41350b2ee3339010373d1e0dd59834b4c7de5ecab96df72')
+sha256sums=('5195634276a5c95d5a45d30600eceaa3632a41857e59d709e1eab94f69648dfb'
+			'48f6289b2552d107a41350b2ee3339010373d1e0dd59834b4c7de5ecab96df72')
 _install_icons() {
 	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
 	while IFS= read -r -d '' _i; do
@@ -38,7 +38,7 @@ prepare() {
 }
 package() {
 	install -Dm755 "${srcdir}/usr/bin/"* -t "${pkgdir}/usr/lib/${pkgname%-bin}"
-	cp -a "${srcdir}/usr/lib/${pkgname%-bin}/." "${pkgdir}/usr/lib/${pkgname%-bin}/"
+	[ -d "${srcdir}/usr/lib" ] && cp -a "${srcdir}/usr/lib" "${pkgdir}/usr/"
 	install -Dm755 -d "${pkgdir}/usr/bin"
 	ln -sf "/usr/lib/${pkgname%-bin}/${pkgname%-bin}" "${pkgdir}/usr/bin/${pkgname%-bin}"
 	ln -sf "/usr/lib/${pkgname%-bin}/${pkgname%-bin}-cli" "${pkgdir}/usr/bin/${pkgname%-bin}-cli"
