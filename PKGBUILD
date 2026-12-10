@@ -1,6 +1,6 @@
 # Maintainer: n0yd <deehark87 at gmail dot com>
 pkgname=nhl-hitz-pro-bin
-pkgver=1.1.4
+pkgver=1.1.6
 pkgrel=1
 pkgdesc='Native Linux recompilation of NHL Hitz Pro for the original Xbox'
 arch=('x86_64')
@@ -15,12 +15,12 @@ options=('!strip' '!debug')
 
 _archive="NHLHitzPro-${pkgver}-linux-Linux-x64.tar.gz"
 source=("$url/releases/download/v$pkgver/$_archive")
-sha256sums=('1d0c4cfcf17cedaffa16c63b55de5e2c618f25064602b71703501c80aecf29ec')
+sha256sums=('5be3bb8a3e2bd73a1c77e248b5e3e5d52903284ab6290a3e638ab79fd4380d2e')
 
 prepare() {
   local offset
   chmod +x "$srcdir/NHLHitzPro.AppImage"
-  offset=$("$srcdir/NHLHitzPro.AppImage" --appimage-offset) || return 1
+  offset=$(APPIMAGELAUNCHER_DISABLE=1 "$srcdir/NHLHitzPro.AppImage" --appimage-offset) || return 1
   if [[ ! $offset =~ ^[1-9][0-9]*$ ]]; then
     error "Could not locate the SquashFS payload in NHLHitzPro.AppImage"
     return 1
