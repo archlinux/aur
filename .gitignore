@@ -16,3 +16,6 @@ live_account*.json
 /*.pkg.tar.*
 /*.src.tar.*
 /*.sig
+
+*.gz
+LICENSE
