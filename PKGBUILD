@@ -1,6 +1,6 @@
 # Maintainer: monsoon <29970829+monsoon235@users.noreply.github.com>
 pkgname=llama.cpp-vulkan-stable-bin
-pkgver=1.0.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc='llama.cpp official stable release prebuilt binaries with the Vulkan backend'
 arch=('x86_64')
@@ -9,14 +9,17 @@ license=('MIT')
 # Vulkan loader is the system interface; users provide a Vulkan ICD for their GPU.
 # Upstream binaries link OpenSSL 3 (libssl.so.3); Arch's openssl is 4.x.
 depends=('glibc' 'gcc-libs' 'openssl-3' 'vulkan-icd-loader')
+# Conflicts with Arch's llama-cpp (both install /usr/bin/llama-*), but does not provide it:
+# its dependents (e.g. digikam) link libllama.so.1 from /usr/lib, while this package keeps
+# its libraries private under /usr/lib/llama.cpp-*.
 provides=('llama.cpp')
-conflicts=('llama.cpp')
+conflicts=('llama.cpp' 'llama-cpp')
 options=('!strip' '!debug')
 # Upstream stable releases (vX.Y.Z) carry no binaries; their nightly-tag.txt asset
 # names the build whose binaries make up the release.
-_build=b12359
+_build=b12977
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ggml-org/llama.cpp/releases/download/${_build}/llama-${_build}-bin-ubuntu-vulkan-x64.tar.gz")
-sha256sums=('19b60f00395a3f4954e46a5037695bc1d843404fc9d3124f82a612ecd8fbe9f0')
+sha256sums=('0c594d3959fc30b3bec61f7a6a488552bc78d97f3793ebd9e96400a4c168381a')
 
 package() {
     local upstream="$srcdir/llama-$_build" executable
