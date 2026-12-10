@@ -1,6 +1,6 @@
 # Maintainer: Ivan Potiienko (xxanqw)
 pkgname=gtasa-open-downgrader-git
-pkgver=0.3.3.r113.g0cb6d32
+pkgver=0.3.3.r114.g0956208
 pkgrel=1
 pkgdesc='Downgrade GTA San Andreas and manage mods and multiplayer clients (development version)'
 arch=('x86_64')
