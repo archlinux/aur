@@ -1,7 +1,7 @@
 # Maintainer: Aki-nyan <aur@catgirl.link>
 
 pkgname=prjtrellis-nightly
-pkgver=20261209_1.4_90_g40ce645
+pkgver=20261210_1.4_92_g2b85dc4
 pkgrel=1
 epoch=1
 pkgdesc="Documenting the Lattice ECP5 bit-stream format."
@@ -22,7 +22,7 @@ conflicts=(
 )
 replaces=()
 source=(
-	"prjtrellis::git+https://github.com/YosysHQ/prjtrellis.git#commit=40ce645"
+	"prjtrellis::git+https://github.com/YosysHQ/prjtrellis.git#commit=2b85dc4"
 	"prjtrellis-db::git+https://github.com/YosysHQ/prjtrellis-db.git#commit=9754ff4"
 )
 sha256sums=(
