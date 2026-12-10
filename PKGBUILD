@@ -2,8 +2,8 @@
 # Packaging repository: https://github.com/JasonLandbridge/Arch-Linux-AUR-Packages-Updater/tree/main/chrome-for-testing-bin
 
 pkgname=chrome-for-testing-bin
-pkgver=158.0.8127.107 # renovate: datasource=custom.chrome-for-testing depName=chrome-for-testing versioning=loose
-pkgrel=2
+pkgver=160.0.8195.19 # renovate: datasource=custom.chrome-for-testing depName=chrome-for-testing versioning=loose
+pkgrel=1
 pkgdesc="Official Google Chrome for Testing browser"
 arch=('x86_64')
 url="https://googlechromelabs.github.io/chrome-for-testing/"
@@ -40,7 +40,7 @@ options=('!emptydirs' '!strip')
 source=(
   "chrome-for-testing-${pkgver}-linux64.zip::https://storage.googleapis.com/chrome-for-testing-public/${pkgver}/linux64/chrome-linux64.zip"
 )
-sha256sums=('6cd5523dce2a8fe69e1578f36602afcee2ddda3d89ca8030abe25d60929353f7')
+sha256sums=('ba295919382ff9695960754ef033405f1143183b7e2801aeafa73371850e7e88')
 
 package() {
   local _install_dir="$pkgdir/opt/chrome-for-testing"
