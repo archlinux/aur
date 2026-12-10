@@ -1,7 +1,7 @@
 # Maintainer: willow <willow@purring.fyi>
 
 pkgname=foreman
-pkgver=1.7.2
+pkgver=1.7.3
 pkgrel=1
 pkgdesc='Toolchain manager for Roblox projects'
 arch=('aarch64' 'i686' 'x86_64')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-b2sums=('dd45f3beec45e2bd735b1c53a0642203f2d26bde734f6133d75a7de4d9d639de7efb428e90cd63e011a5df311a80723eab23e18a96de4ca639e08796a96e1d90')
+b2sums=('d092bfeac883e8b5e7d381cfadc2896f2dde63e31d1508678968cf8027a0b4c6f7c6c03917a0898aa039a902d9972e07dfa799ae4745256028baf34a6e46c89f')
 options=(!lto)
 
 prepare() {

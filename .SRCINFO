@@ -1,6 +1,6 @@
 pkgbase = foreman
 	pkgdesc = Toolchain manager for Roblox projects
-	pkgver = 1.7.2
+	pkgver = 1.7.3
 	pkgrel = 1
 	url = https://github.com/Roblox/foreman
 	arch = aarch64
@@ -11,7 +11,7 @@ pkgbase = foreman
 	depends = gcc-libs
 	depends = glibc
 	options = !lto
-	source = foreman-1.7.2.tar.gz::https://github.com/Roblox/foreman/archive/v1.7.2.tar.gz
-	b2sums = dd45f3beec45e2bd735b1c53a0642203f2d26bde734f6133d75a7de4d9d639de7efb428e90cd63e011a5df311a80723eab23e18a96de4ca639e08796a96e1d90
+	source = foreman-1.7.3.tar.gz::https://github.com/Roblox/foreman/archive/v1.7.3.tar.gz
+	b2sums = d092bfeac883e8b5e7d381cfadc2896f2dde63e31d1508678968cf8027a0b4c6f7c6c03917a0898aa039a902d9972e07dfa799ae4745256028baf34a6e46c89f
 
 pkgname = foreman
