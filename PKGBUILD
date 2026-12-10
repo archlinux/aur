@@ -2,7 +2,7 @@
 
 pkgname=indielinks-git
 _pkgname=${pkgname%-git}
-pkgver=v0.0.12.r19.ge377a53
+pkgver=v0.0.13.r15.gd87224e
 pkgrel=1
 pkgdesc="del.icio.us in the Fediverse (git version)"
 arch=('x86_64')
@@ -21,7 +21,7 @@ source=("${_pkgname}::git+https://github.com/sp1ff/indielinks.git"
         'indielinks.toml'
         'indielinks.service')
 sha256sums=('SKIP'
-            '068d7c6e834d421aa3eceeadde55b0488a3c86b05beffaa98463b5f32c6857cd'
+            'c8bbe14d028da29738204daa034dab4a4d2bfae693a06df26fb95e030197dbe0'
             '4254ea7c35897861c280e540d2a467227ac66451c3b19730ef59efb512848493')
 _nproc=$(($(nproc)/4))
 if [ $_nproc -eq 0 ]; then
