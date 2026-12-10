@@ -4,8 +4,8 @@
 # lilac tracks the 0.8.x API feed.
 pkgname=python-docvortex
 _name=docvortex
-pkgver=0.8.3
-pkgrel=2
+pkgver=0.8.4
+pkgrel=1
 pkgdesc='Fast multi-format document parsing and conversion engine (MinerU dependency)'
 arch=('x86_64')
 url='https://github.com/opendatalab/DocVortex'
@@ -32,7 +32,12 @@ depends=(
   'python-pylatexenc'
   'python-latex2mathml'
   'python-ziamath'
-  'python-onnxruntime-rocm'
+  # Generic name on purpose: python-onnxruntime (official, CPU) satisfies it
+  # out of the box, and the AUR python-onnxruntime-rocm provides the same
+  # name for GPU inference. Depending on the -rocm variant directly would
+  # pull the official amdsmi, which conflicts with the python-rocm-gfx*
+  # wheel layer (blocked the lilac chroot build of mineru).
+  'python-onnxruntime'
 )
 # DOCX/OFD/EPUB rendering paths. All now have AUR packages in this repo.
 optdepends=(
@@ -46,8 +51,8 @@ optdepends=(
 makedepends=('python-build' 'python-installer' 'python-wheel')
 # PyPI publishes only wheels for docvortex; use the manylinux cp311-abi3 build.
 # Keep the original wheel filename: python -m installer parses the tags in it.
-source=("https://files.pythonhosted.org/packages/0a/6c/3f2f95f958a1e99c9bacef3b71a38cf701321856898e359f106b36cc8b16/docvortex-0.8.3-cp311-abi3-manylinux_2_28_x86_64.whl")
-sha512sums=('1cd6cefcd8fc466b101c7ae2e416d103395953b120f658cfde5e39088536a5ee9c4c5243750efdff46c9d91679f63baf04f6c1b7208ed7aa976c529b304eb43a')
+source=("https://files.pythonhosted.org/packages/3c/c0/ae9c92733aa5d581a3db668f23d0dbdcf3be978146fb29c53cf7915d2d20/docvortex-0.8.4-cp311-abi3-manylinux_2_28_x86_64.whl")
+sha512sums=('74eea34159954adb90f544a8e73758d73b8a6678a0f9bc564c9a7b80dab8c40e66a19b309350c91d1faf7c58f2a9570b32fc302719e72a19eb2e16e5b5a52c09')
 
 package() {
   python -m installer --destdir="$pkgdir" "$srcdir"/"${_name}-${pkgver}"-cp311-abi3-manylinux_2_28_x86_64.whl
