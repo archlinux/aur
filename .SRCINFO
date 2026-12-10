@@ -1,0 +1,20 @@
+pkgbase = qhexview
+	pkgdesc = A versatile hexadecimal widget for Qt
+	pkgver = 5.1.4
+	pkgrel = 1
+	url = https://github.com/Dax89/QHexView
+	arch = any
+	license = MIT
+	makedepends = cmake
+	makedepends = pkgconf
+	makedepends = git
+	makedepends = vulkan-headers
+	depends = qt6-base
+	depends = libglvnd
+	provides = qhexview
+	source = https://github.com/Dax89/QHexView/archive/refs/tags/v5.1.4.tar.gz
+	source = shared.patch
+	sha256sums = a35d26468c3ed08f30676013e28004cca3c6182b6ee63950b7d59c1a1051112d
+	sha256sums = e3a0185b7168bdbd0810f26681f589c56578afa3cef896eef9ae1f7df2eedb9e
+
+pkgname = qhexview

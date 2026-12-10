@@ -1,0 +1,12 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -17,7 +17,7 @@
+     endif()
+ endif()
+ 
+-add_library(${PROJECT_NAME} STATIC)
++add_library(${PROJECT_NAME} SHARED)
+ 
+ set_target_properties(${PROJECT_NAME}
+     PROPERTIES
+
