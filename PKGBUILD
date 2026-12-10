@@ -1,15 +1,17 @@
 # Maintainer: xmengnet <my@liyp.cc>
 
 pkgname=bowel
-pkgver=0.4.13
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Desktop client for the mihomo proxy core, for non-commercial use'
 arch=('x86_64' 'aarch64')
 url='https://github.com/21stware/bowel'
 license=('PolyForm-Noncommercial-1.0.0')
-depends=('glibc' 'gtk3' 'hicolor-icon-theme' 'webkit2gtk-4.1')
+# Since 0.5.0 the interface is GTK 4, which the binary loads when it opens its
+# window; WebKitGTK is loaded only for a web view, which this release has none.
+depends=('glibc' 'gtk4>=4.14' 'hicolor-icon-theme')
 optdepends=(
-  'gtk-layer-shell: put the window of the app in the layer shell of Wayland'
+  'gtk4-layer-shell: put the window of the app in the layer shell of Wayland'
 )
 conflicts=('bowel-bin' 'bowel-git')
 makedepends=('go>=1.27.3')
@@ -17,10 +19,10 @@ makedepends=('go>=1.27.3')
 # update deltas are made against the executable mygo build produced.
 options=('!strip' '!debug')
 
-_mihomo_ver=1.19.33
+_mihomo_ver=1.19.34
 # The geo data upstream bundles, at the meta-rules-dat commit that release
 # shipped: mihomo refreshes it from its own URL once a day.
-_geo_commit=4c009c21ef2a76d210113a4951aa1299c4961331
+_geo_commit=993893eadac30eff36f70c6f63951d02c2c1028a
 
 source=(
   "$pkgname-$pkgver.tar.gz::https://github.com/21stware/bowel/archive/v$pkgver.tar.gz"
@@ -35,14 +37,14 @@ source_aarch64=("mihomo-$_mihomo_ver.gz::https://github.com/MetaCubeX/mihomo/rel
 # makepkg would gunzip the core into a file named like the source tarball's
 # top directory; prepare() writes it into the resources instead.
 noextract=("mihomo-$_mihomo_ver.gz")
-sha256sums=('d09607e7af54b7f6d65aa4130e7360c82da29a6abe1a4a1f1028273bc874dade'
+sha256sums=('f022a8be78b2e838b143f7f588c8a6498727769c686adfcdc39f451b9a0b4242'
             '29674d8efb4bb229267c3036e3c11aa17857f167a34b8723450bb767c7284c3e'
             'fdd6b28f92ddd5735bd495bfa45629aa8e34692ca0ec7e8d0764998ae49d3494'
-            'e7c596b37ff27ec487d19b1920f73e0c97a78067ea35766530ee9659ade72711'
-            'b58492b1c74cab52a97d2ec929480fd1978f94678de55fa23cfc9c8d56139b7a'
+            'e3284a44f1052f1c454c90d418faa244516c2470bf232b455ea18fc4f5fa6028'
+            '4ab2867e09489701a07be9c6626bf6035c8bd36d7638c07f27ffadcee39d5c96'
             '0b3e6165a886876714fd05881f3daa79093c46215f49214122dc046c4460080d')
-sha256sums_x86_64=('132f6f3edf9a65e62f04853aed3358472e0b2b7666daa8419edfa2ddf5bb6323')
-sha256sums_aarch64=('ba408b317080ee265c46cb923a50018c1b82cbd708551cdd46a1e3e307396187')
+sha256sums_x86_64=('223fab877e5795ce780ba39902e5f0b1113c1256ae244a7160f1165e017e9ccc')
+sha256sums_aarch64=('daaf78a6240a282cdfd75bcbf98fe321f6bd52765cc29e79f344191198f0b50f')
 
 if [[ $CARCH == x86_64 ]]; then
   _goarch=amd64
