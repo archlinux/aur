@@ -1,6 +1,6 @@
 pkgbase = paccor-bin
 	pkgdesc = Platform Attribute Certificate Creator: gather components, create, sign and validate TCG Platform Certificates
-	pkgver = 2.0r19
+	pkgver = 2.0r20
 	pkgrel = 1
 	url = https://github.com/nsacyber/paccor
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = paccor-bin
 	conflicts = paccor
 	options = !strip
 	options = !debug
-	source = paccor-2.0r19.zip::https://github.com/nsacyber/paccor/releases/download/v2.0r19/paccor.2.0r19.linux-x64.zip
-	sha256sums = 2a46139a04a49aaf312ffa8522a72a517580814e179f541bf4fe97d61c939cee
+	source = paccor-2.0r20.zip::https://github.com/nsacyber/paccor/releases/download/v2.0r20/paccor.2.0r20.linux-x64.zip
+	sha256sums = 7337c8fba5d5d7a17286f7c4add5bf1031c0cfeb107a09fd2f42bc9d0fcc1c1d
 
 pkgname = paccor-bin
