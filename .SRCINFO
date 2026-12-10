@@ -1,7 +1,7 @@
 pkgbase = himmelblau
 	pkgdesc = Azure Entra ID authentication for Linux (daemon, PAM, NSS, broker, SSO)
 	pkgver = 4.0.11
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/himmelblau-idm/himmelblau
 	install = himmelblau.install
 	arch = x86_64
@@ -53,6 +53,8 @@ pkgbase = himmelblau
 	backup = etc/opt/chrome/policies/managed/himmelblau.json
 	backup = etc/ssh/sshd_config.d/30-himmelblau.conf
 	source = himmelblau-4.0.11.tar.gz::https://github.com/himmelblau-idm/himmelblau/archive/refs/tags/4.0.11.tar.gz
+	source = skel-symlinks.patch
 	sha256sums = 574200a34d0609256b946efdfa5edd180253e820f4d30b59ffd81f78f126d360
+	sha256sums = 95fed4abfacc28622d12041027bd4574bbd70ead62fe2f5279dfc753c9019bfb
 
 pkgname = himmelblau

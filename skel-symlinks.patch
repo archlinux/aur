@@ -1,0 +1,222 @@
+Keep /etc/skel symlinks as symlinks when seeding a home.
+
+Upstream: https://github.com/himmelblau-idm/himmelblau/pull/2098 (commit 993cb395,
+issue #2097), rebased onto the 4.0.11 tag without changes. Drop this patch once a
+Himmelblau release includes it.
+
+diff --git a/src/daemon/src/tasks_daemon.rs b/src/daemon/src/tasks_daemon.rs
+index 067b85db..c53ea998 100644
+--- a/src/daemon/src/tasks_daemon.rs
++++ b/src/daemon/src/tasks_daemon.rs
+@@ -129,6 +129,61 @@ fn chown(path: &Path, uid: u32, gid: u32) -> Result<(), String> {
+     Ok(())
+ }
+ 
++/// Copy the contents of `skel_dir` into the new home `hd_path`, the way
++/// `useradd -m` does: symlinks are recreated as symlinks with the same target
++/// (never followed, so a link that dangles inside the skeleton is fine), and
++/// every created entry is owned by `uid`/`gid`.
++fn copy_skel(
++    skel_dir: &Path,
++    hd_path: &Path,
++    uid: u32,
++    gid: u32,
++    #[cfg(all(target_family = "unix", feature = "selinux"))] labeler: &selinux_util::SelinuxLabeler,
++    #[cfg(all(target_family = "unix", feature = "selinux"))] hd_path_raw: &str,
++) -> Result<(), String> {
++    for entry in WalkDir::new(skel_dir) {
++        // Skip what can't be read rather than abandon the rest of the copy.
++        let entry = match entry {
++            Ok(entry) => entry,
++            Err(e) => {
++                warn!("Skipping unreadable skeleton entry: {}", e);
++                continue;
++            }
++        };
++        let rel = entry
++            .path()
++            .strip_prefix(skel_dir)
++            .map_err(|e| e.to_string())?;
++        let dest = hd_path.join(rel);
++
++        #[cfg(all(target_family = "unix", feature = "selinux"))]
++        labeler.label_path(rel)?;
++
++        // DirEntry::file_type() does not follow symlinks.
++        let file_type = entry.file_type();
++        let copied = if file_type.is_symlink() {
++            fs::read_link(entry.path()).and_then(|target| symlink(target, &dest))
++        } else if file_type.is_dir() {
++            fs::create_dir_all(&dest)
++        } else if file_type.is_file() {
++            fs::copy(entry.path(), &dest).map(|_| ())
++        } else {
++            warn!(
++                "Skipping skeleton entry {} that is not a file, directory or symlink",
++                entry.path().display()
++            );
++            continue;
++        };
++        copied.map_err(|e| format!("Copying {}: {}", entry.path().display(), e))?;
++        chown(&dest, uid, gid)?;
++
++        // Create equivalence rule in the SELinux policy
++        #[cfg(all(target_family = "unix", feature = "selinux"))]
++        labeler.setup_equivalence_rule(hd_path_raw)?;
++    }
++    Ok(())
++}
++
+ fn create_home_directory(
+     info: &HomeDirectoryInfo,
+     home_prefix: &str,
+@@ -189,34 +244,16 @@ fn create_home_directory(
+         let skel_dir = Path::new("/etc/skel/");
+         if use_etc_skel && skel_dir.exists() {
+             info!("preparing homedir using /etc/skel");
+-            for entry in WalkDir::new(skel_dir).into_iter().filter_map(|e| e.ok()) {
+-                let dest = &hd_path.join(
+-                    entry
+-                        .path()
+-                        .strip_prefix(skel_dir)
+-                        .map_err(|e| e.to_string())?,
+-                );
+-
++            copy_skel(
++                skel_dir,
++                hd_path,
++                info.uid,
++                info.gid,
+                 #[cfg(all(target_family = "unix", feature = "selinux"))]
+-                {
+-                    let p = entry
+-                        .path()
+-                        .strip_prefix(skel_dir)
+-                        .map_err(|e| e.to_string())?;
+-                    labeler.label_path(p)?;
+-                }
+-
+-                if entry.path().is_dir() {
+-                    fs::create_dir_all(dest).map_err(|e| e.to_string())?;
+-                } else {
+-                    fs::copy(entry.path(), dest).map_err(|e| e.to_string())?;
+-                }
+-                chown(dest, info.uid, info.gid)?;
+-
+-                // Create equivalence rule in the SELinux policy
++                &labeler,
+                 #[cfg(all(target_family = "unix", feature = "selinux"))]
+-                labeler.setup_equivalence_rule(&hd_path_raw)?;
+-            }
++                &hd_path_raw,
++            )?;
+         }
+     }
+ 
+@@ -1264,4 +1301,106 @@ mod tests {
+         assert!(err.contains("Failed to validate tenant ID"));
+         assert!(!krb_conf_dir.exists());
+     }
++
++    /// A skeleton dir and an empty home in one temp dir. Ownership goes to the
++    /// current user, so lchown works unprivileged.
++    fn copy_test_skel(build: impl FnOnce(&Path)) -> tempfile::TempDir {
++        let tmpdir = tempfile::tempdir().expect("failed to create temp dir");
++        let skel = tmpdir.path().join("skel");
++        let home = tmpdir.path().join("home");
++        fs::create_dir(&skel).expect("failed to create skel");
++        fs::create_dir(&home).expect("failed to create home");
++        build(&skel);
++        let (uid, gid) = unsafe { (libc::geteuid(), libc::getegid()) };
++        copy_skel(&skel, &home, uid, gid).expect("copy_skel failed");
++        tmpdir
++    }
++
++    fn assert_symlink(path: &Path, target: &str) {
++        let meta = fs::symlink_metadata(path)
++            .unwrap_or_else(|e| panic!("{} is missing: {}", path.display(), e));
++        assert!(
++            meta.file_type().is_symlink(),
++            "{} is not a symlink",
++            path.display()
++        );
++        assert_eq!(fs::read_link(path).unwrap(), Path::new(target));
++    }
++
++    #[test]
++    fn copy_skel_keeps_dangling_symlink_and_copies_the_rest() {
++        // The shape Omarchy 4.6 ships: a relative link that only resolves
++        // inside a real home, next to ordinary files.
++        let target = "../../../../.local/state/omarchy/current/theme/neovim.lua";
++        let tmpdir = copy_test_skel(|skel| {
++            let plugins = skel.join(".config/nvim/lua/plugins");
++            fs::create_dir_all(&plugins).unwrap();
++            symlink(target, plugins.join("theme.lua")).unwrap();
++            fs::write(plugins.join("editor.lua"), "-- editor\n").unwrap();
++            fs::create_dir_all(skel.join(".config/hypr")).unwrap();
++            fs::write(skel.join(".config/hypr/hyprland.conf"), "# hypr\n").unwrap();
++            fs::write(skel.join(".bashrc"), "# bashrc\n").unwrap();
++        });
++        let home = tmpdir.path().join("home");
++
++        assert_symlink(&home.join(".config/nvim/lua/plugins/theme.lua"), target);
++        assert_eq!(
++            fs::read_to_string(home.join(".config/nvim/lua/plugins/editor.lua")).unwrap(),
++            "-- editor\n"
++        );
++        assert_eq!(
++            fs::read_to_string(home.join(".config/hypr/hyprland.conf")).unwrap(),
++            "# hypr\n"
++        );
++        assert_eq!(
++            fs::read_to_string(home.join(".bashrc")).unwrap(),
++            "# bashrc\n"
++        );
++    }
++
++    #[test]
++    fn copy_skel_keeps_symlink_to_directory() {
++        let tmpdir = copy_test_skel(|skel| {
++            fs::create_dir_all(skel.join("real/sub")).unwrap();
++            fs::write(skel.join("real/sub/file"), "data\n").unwrap();
++            symlink("real", skel.join("linked")).unwrap();
++        });
++        let home = tmpdir.path().join("home");
++
++        assert_symlink(&home.join("linked"), "real");
++        // Reached through the link, not duplicated under it.
++        assert_eq!(
++            fs::read_to_string(home.join("linked/sub/file")).unwrap(),
++            "data\n"
++        );
++        assert!(fs::symlink_metadata(home.join("real/sub"))
++            .unwrap()
++            .file_type()
++            .is_dir());
++    }
++
++    #[test]
++    fn copy_skel_copies_nested_files_and_dirs() {
++        let tmpdir = copy_test_skel(|skel| {
++            fs::create_dir_all(skel.join("a/b/c")).unwrap();
++            fs::create_dir_all(skel.join("empty")).unwrap();
++            fs::write(skel.join("a/top"), "top\n").unwrap();
++            fs::write(skel.join("a/b/c/deep"), "deep\n").unwrap();
++        });
++        let home = tmpdir.path().join("home");
++
++        assert_eq!(fs::read_to_string(home.join("a/top")).unwrap(), "top\n");
++        assert_eq!(
++            fs::read_to_string(home.join("a/b/c/deep")).unwrap(),
++            "deep\n"
++        );
++        assert!(home.join("empty").is_dir());
++        // Nothing beyond what the skeleton holds.
++        let mut top: Vec<_> = fs::read_dir(&home)
++            .unwrap()
++            .map(|e| e.unwrap().file_name())
++            .collect();
++        top.sort();
++        assert_eq!(top, ["a", "empty"]);
++    }
+ }
