@@ -1,7 +1,7 @@
 # Maintainer: Sync1211 <dpf12110@gmail.com>
 pkgname=owovrc-cli
 pkgver=beta8
-pkgrel=2
+pkgrel=3
 pkgdesc="Yet another VRChat integration for the OWO Skin haptic vest."
 arch=('x86_64')
 url="https://github.com/sync1211/owoskin-vrc"
@@ -21,7 +21,7 @@ source=(
 )
 sha256sums=(
   'SKIP'
-  'dd893c8b0852163fe16497a8662dac9324270f388fd988c51727aa24731d12a0'
+  '1f24104724031f5a6ca8a358b002284d91246a43c1a9bb4ff6834c6174d81079'
   '1420bbf64c57cba914b7f5eb89e9b6191feb294726aec291f3571295ee0b06a9'
   '944e88525cfd75ea76392832adba591835a49d7998e63bd4a7efb080b8fdbc51'
   '53da2613bbd99b8e0ae5daf24a896caab13e803c6f2953d69cf9ee321b201eac'
@@ -56,4 +56,6 @@ package() {
  done
 
  install -Dm644 "owovrc-cli.desktop" "$pkgdir/usr/share/applications/owovrc-cli.desktop"
+
+ mkdir -p $HOME/.config/OWOVRC/
 }

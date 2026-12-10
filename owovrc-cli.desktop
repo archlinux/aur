@@ -2,6 +2,7 @@
 Name=OWOVRC (CLI)
 Comment=Yet another VRChat integration for the OWO Skin haptic vest
 Exec=/usr/bin/OWOVRC.CLI
+Path=$HOME/.config/OWOVRC/
 Icon=owovrc
 Terminal=True
 Type=Application
