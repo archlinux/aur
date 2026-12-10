@@ -1,6 +1,6 @@
 pkgbase = sable-nightly-bin
 	pkgdesc = A Matrix client (nightly builds)
-	pkgver = 26.12.4.nightly.8.100.gbe9333
+	pkgver = 26.12.4.nightly.10.829.g2be671
 	pkgrel = 1
 	url = https://git.sable.moe/SableClient/sable-next
 	arch = x86_64
@@ -17,12 +17,12 @@ pkgbase = sable-nightly-bin
 	depends = xdg-utils
 	depends = hicolor-icon-theme
 	depends = desktop-file-utils
-	provides = sable-nightly=26.12.4.nightly.8.100.gbe9333
+	provides = sable-nightly=26.12.4.nightly.10.829.g2be671
 	conflicts = sable-nightly
 	options = !strip
 	options = !debug
-	noextract = sable-nightly-bin-26.12.4.nightly.8.100.gbe9333-amd64.deb
-	source_x86_64 = sable-nightly-bin-26.12.4.nightly.8.100.gbe9333-amd64.deb::https://git.sable.moe/SableClient/sable-next/releases/download/nightly-26.12.4-nightly.8.100.gbe9333/sable-26.12.4-nightly.8.100.gbe9333-amd64.deb
-	sha256sums_x86_64 = b6129fc35f02bf4a05048d09855ff7f3b15c3e50865959d539925175c263247a
+	noextract = sable-nightly-bin-26.12.4.nightly.10.829.g2be671-amd64.deb
+	source_x86_64 = sable-nightly-bin-26.12.4.nightly.10.829.g2be671-amd64.deb::https://git.sable.moe/SableClient/sable-next/releases/download/nightly-26.12.4-nightly.10.829.g2be671/sable-26.12.4-nightly.10.829.g2be671-amd64.deb
+	sha256sums_x86_64 = bc014141a9eb3d2f586622acd876146597ef49ef9e19a66a502e156442e1f9c3
 
 pkgname = sable-nightly-bin
