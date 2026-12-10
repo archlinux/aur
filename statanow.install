@@ -1,0 +1,35 @@
+post_install(){
+    if [[ ! -f /opt/statanow/stata.lic ]]; then
+        cat <<'EOF'
+StataNow requires a valid license before it can be used.
+
+To initialize your license, run the following commands as root:
+
+    # cd /opt/statanow
+    # ./stinit
+
+After initialization, launch the edition matching your license:
+
+    stata       (BE)
+    stata-se    (SE)
+    stata-mp    (MP)
+
+For the graphical interface, use xstata, xstata-se or xstata-mp.
+EOF
+    fi
+
+    cat <<'EOF'
+StataNow updates are managed by the package manager.
+Do not use Stata's "update all" command on this installation.
+
+You may use "update query" to check for upstream updates.
+If you notice the newest update is not yet available on the AUR, please flag this package as out-of-date.
+
+Community-contributed packages can be managed normally using
+"ssc install", "net install" and "ado update".
+EOF
+}
+
+post_upgrade(){
+    post_install
+}

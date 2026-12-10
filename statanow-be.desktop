@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=StataNow/BE
+GenericName=Statistical Software
+Comment=Statistics and data science
+Exec=xstata
+TryExec=xstata
+Icon=statanow
+Terminal=false
+Categories=Science;Math;
+Keywords=Data;Analysis;Regression;Econometrics;

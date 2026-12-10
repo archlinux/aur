@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=StataNow/MP
+GenericName=Statistical Software
+Comment=Statistics and data science
+Exec=xstata-mp
+TryExec=xstata-mp
+Icon=statanow
+Terminal=false
+Categories=Science;Math;
+Keywords=Data;Analysis;Regression;Econometrics;
