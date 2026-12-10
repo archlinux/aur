@@ -1,6 +1,6 @@
 pkgbase = llama.cpp-openvino-bin
 	pkgdesc = llama.cpp upstream prebuilt binaries with the OpenVINO backend
-	pkgver = b12752
+	pkgver = b13146
 	pkgrel = 1
 	url = https://github.com/ggml-org/llama.cpp
 	arch = x86_64
@@ -17,9 +17,10 @@ pkgbase = llama.cpp-openvino-bin
 	conflicts = llama.cpp-sycl-bin
 	conflicts = llama.cpp-sycl
 	conflicts = llama.cpp-openvino
+	conflicts = llama-cpp
 	options = !strip
 	options = !debug
-	source = https://github.com/ggml-org/llama.cpp/releases/download/b12752/llama-b12752-bin-ubuntu-openvino-2026.4.1-x64.tar.gz
-	sha256sums = fd33d5439651748862c9c3de96c03a657ba957cdb3f387a6c9c7c24764e25b81
+	source = https://github.com/ggml-org/llama.cpp/releases/download/b13146/llama-b13146-bin-ubuntu-openvino-2026.5-x64.tar.gz
+	sha256sums = b6671d90c3a2285d8368c9639b76cc19f5600bd9a8a1f058d9dbc6ace9392807
 
 pkgname = llama.cpp-openvino-bin
