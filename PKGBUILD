@@ -35,11 +35,15 @@ package() {
   install -dm 755 "${pkgdir}/usr/bin"
   ln -sf "/opt/hachimi-world/bin/Hachimi World" "${pkgdir}/usr/bin/Hachimi_World"
 
+  # licenses
+  install -dm 755 "${pkgdir}/usr/share/licenses"
+  install -Dm0644 "share/doc/copyright" "${pkgdir}/usr/share/licenses/hachimi-world/copyright"
+
   # desktop dir
   install -dm 755 "${pkgdir}/usr/share/applications"
   install -dm 755 "${pkgdir}/usr/share/icons/hicolor/512x512/apps"
   install -Dm0644 "../../hachimi_world.desktop" "${pkgdir}/usr/share/applications/hachimi-world.desktop"
-  install -Dm0644 "lib/Hachimi_World.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/hachimi-world.png"
+  install -Dm0644 "lib/Hachimi World.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/hachimi-world.png"
 }
 
 # vim: ts=2 sw=2 et:
