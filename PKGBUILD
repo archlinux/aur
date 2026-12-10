@@ -5,7 +5,7 @@
 pkgname=dotnet-azure-core
 _nugetid=Azure.Core
 pkgver=1.65.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Shared primitives, abstractions and helpers for .NET Azure SDK client libraries, Azure.Core (NuGet package)"
 arch=(any)
 url='https://github.com/Azure/azure-sdk-for-net'
@@ -23,10 +23,10 @@ checkdepends=(
   "aspnet-runtime-$_dotnetsdkver"
   procps-ng # pkill, which stops the test proxy after the tests
 )
-# The commit the package was published from (tag Azure.Core_1.64.0), and the official build of it,
-# see the file version 1.6400.26.52605 of its assemblies (encoding the date and build number)
+# The commit the package was published from, and the official build of it, whose date and build
+# number the file version of its assemblies encodes
 _commit="8523f10892616eea21961bae699420ddd2366b6a"
-_officialbuildid="20261026.5"
+_officialbuildid="20261109.4"
 # The recordings the tests play back, which upstream keeps in a separate repository, see
 # sdk/core/Azure.Core/assets.json
 _assetscommit="3adf93d405a7f3fcb2f99fe9dd519fa4d86eb480"
