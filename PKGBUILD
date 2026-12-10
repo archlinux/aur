@@ -1,6 +1,6 @@
 # Maintainer: fgonzalezurriola <fgonzalezurriola@gmail.com>
 pkgname=shaula-bin
-pkgver=0.1.12
+pkgver=0.1.13
 pkgrel=1
 pkgdesc='Capture, annotate, save, and copy screenshots on Wayland (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,8 @@ depends=(
 optdepends=(
   'grim: native capture on Niri, Sway, Hyprland, and other screencopy compositors'
   'niri: compositor-specific setup integration'
-  'quickshell: Noctalia Shell integration'
+  'quickshell: Noctalia 4 (noctalia-shell) bar integration'
+  'noctalia: Noctalia 5 bar integration'
   'ttf-geist: recommended UI font'
   'ttf-excalifont: recommended annotation font'
 )
@@ -37,8 +38,8 @@ source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${url}/releases/download/v
 # immutable LICENSE and release-archive hashes only inside the temporary AUR
 # clone.
 sha256sums=('51100d4e517c591b0c6fa0bf94f10b86d7309736a46a23d53b0c85bf4c86966a')
-sha256sums_x86_64=('54b2fcf048ab9fd553bd0851e8decc980ec6f92a23a5b93cd72854387ee62349')
-sha256sums_aarch64=('b46de1d64f9361c407b23f7b42b52a5c44e46bacddc6375ee497bfe3ce0a8ae2')
+sha256sums_x86_64=('65180c23cdc1f975ca45390d33d1dc4b7c3b9422d03664022db9cb4b8fcdfa88')
+sha256sums_aarch64=('de7c0d9005ebee63b6cb8efc8de837749d52f029c924016d0dc7f5da67a4218d')
 
 package() {
   install -d "${pkgdir}/usr"
