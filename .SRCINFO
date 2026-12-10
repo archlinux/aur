@@ -1,6 +1,6 @@
 pkgbase = gt-mod-manager-bin
 	pkgdesc = Desktop mod manager for GT3 Revisited and GT4 Revisited, packaged from the official Linux AppImage
-	pkgver = 1.1.0
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/sxdot/GT-Mod-Manager
 	arch = x86_64
@@ -23,15 +23,15 @@ pkgbase = gt-mod-manager-bin
 	depends = libsm
 	optdepends = gt3-revisited-bin: play the mods installed for Gran Turismo 3 Revisited
 	optdepends = gt4-revisited-bin: play the mods installed for Gran Turismo 4 Revisited
-	provides = gt-mod-manager=1.1.0
+	provides = gt-mod-manager=1.2.0
 	conflicts = gt-mod-manager
-	noextract = GTModManager-1.1.0.AppImage
+	noextract = GTModManager-1.2.0.AppImage
 	options = !strip
 	options = !debug
-	source = GTModManager-1.1.0.AppImage::https://github.com/sxdot/GT-Mod-Manager/releases/download/v1.1.0/GTModManager-1.1.0-linux-x86_64.AppImage
-	source = LICENSE-1.1.0::https://raw.githubusercontent.com/sxdot/GT-Mod-Manager/v1.1.0/LICENSE
-	source = COPYING-1.1.0::https://raw.githubusercontent.com/sxdot/GT-Mod-Manager/v1.1.0/COPYING
-	sha256sums = 050f5504ad9e13b3c9ab2abefcf3c78be067c4917ee61f11aa3f9711972a8236
+	source = GTModManager-1.2.0.AppImage::https://github.com/sxdot/GT-Mod-Manager/releases/download/v1.2.0/GTModManager-x86_64.AppImage
+	source = LICENSE-1.2.0::https://raw.githubusercontent.com/sxdot/GT-Mod-Manager/v1.2.0/LICENSE
+	source = COPYING-1.2.0::https://raw.githubusercontent.com/sxdot/GT-Mod-Manager/v1.2.0/COPYING
+	sha256sums = 4e2fc62d0194b299f1d8cb3cc7eac72c76f79f9f0443753a033ed2af3bc9f43c
 	sha256sums = 996af0513df21f7496288951c41428a03c174e9e4a9d63665c57d670f845ccb1
 	sha256sums = fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0
 

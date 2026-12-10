@@ -1,6 +1,6 @@
 # Maintainer: n0yd <deehark87 at gmail dot com>
 pkgname=gt-mod-manager-bin
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='Desktop mod manager for GT3 Revisited and GT4 Revisited, packaged from the official Linux AppImage'
 arch=('x86_64')
@@ -16,11 +16,11 @@ conflicts=('gt-mod-manager')
 options=('!strip' '!debug')
 
 _appimage="GTModManager-$pkgver.AppImage"
-source=("$_appimage::$url/releases/download/v$pkgver/GTModManager-$pkgver-linux-$CARCH.AppImage"
+source=("$_appimage::$url/releases/download/v$pkgver/GTModManager-$CARCH.AppImage"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/sxdot/GT-Mod-Manager/v$pkgver/LICENSE"
         "COPYING-$pkgver::https://raw.githubusercontent.com/sxdot/GT-Mod-Manager/v$pkgver/COPYING")
 noextract=("$_appimage")
-sha256sums=('050f5504ad9e13b3c9ab2abefcf3c78be067c4917ee61f11aa3f9711972a8236'
+sha256sums=('4e2fc62d0194b299f1d8cb3cc7eac72c76f79f9f0443753a033ed2af3bc9f43c'
             '996af0513df21f7496288951c41428a03c174e9e4a9d63665c57d670f845ccb1'
             'fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0')
 
