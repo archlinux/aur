@@ -1,2 +1,4 @@
 [epson-pc-fax2]
-source = "manual"
+source = "jq"
+url = "https://download-center.epson.com/api/v1/modules/?device_id=L14150+Series&os=DEBX64&region=US&language=en"
+filter = '.items[] | select(.module_name == "Epson PC-Fax 2 Driver") | .version'
