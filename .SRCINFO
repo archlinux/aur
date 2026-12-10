@@ -1,6 +1,6 @@
 pkgbase = trivalent-bin
 	pkgdesc = A hardened Chromium for desktop Linux inspired by Vanadium.
-	pkgver = 158.0.8127.107
+	pkgver = 159.0.8154.58
 	pkgrel = 1
 	url = https://github.com/secureblue/Trivalent
 	arch = x86_64
@@ -42,9 +42,9 @@ pkgbase = trivalent-bin
 	optdepends = kwallet: support for storing passwords in KWallet on Plasma
 	optdepends = upower: Battery Status API support
 	optdepends = qt6-base: QT UI support
-	source = https://repo.secureblue.dev/Packages/trivalent-158.0.8127.107-449040.x86_64.rpm
-	source = https://repo.secureblue.dev/Packages/trivalent-qt6-ui-158.0.8127.107-449040.x86_64.rpm
-	sha256sums = 3e0a1e2159517b7899b62849bd040106c4d3557429a7ad18a1906aa55a44f1a6
-	sha256sums = bb0a614def321e129df17f081f200e468c6de316b9b34512f03953a5bd9205a0
+	source = https://repo.secureblue.dev/Packages/trivalent-159.0.8154.58-449201.x86_64.rpm
+	source = https://repo.secureblue.dev/Packages/trivalent-qt6-ui-159.0.8154.58-449201.x86_64.rpm
+	sha256sums = a724262c2d2be6a0389419bf336a4f5e7c58de69a933c76d949ae9229f6cbe1a
+	sha256sums = 24983bcb1753cdb6f4721ec4dd4d174e5040dbf418797792a9200d36e7e3570c
 
 pkgname = trivalent-bin
