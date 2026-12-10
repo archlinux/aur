@@ -1,6 +1,6 @@
 pkgbase = snarkos-bin
 	pkgdesc = A Decentralized Operating System for ZK Applications
-	pkgver = 5.0.0
+	pkgver = 5.1.0
 	pkgrel = 1
 	url = https://github.com/aleo-labs-protocol/snarkOS
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = snarkos-bin
 	provides = snarkos
 	conflicts = snarkos
 	options = !debug
-	source = snarkos-bin-5.0.0-LICENSE::https://raw.githubusercontent.com/aleo-labs-protocol/snarkOS/v5.0.0/LICENSE.md
+	source = snarkos-bin-5.1.0-LICENSE::https://raw.githubusercontent.com/aleo-labs-protocol/snarkOS/v5.1.0/LICENSE.md
 	sha256sums = d1ee81266b96305cdec883e60fad804aa1d04b4698dccb5942ca51816b10df57
-	source_x86_64 = snarkos-bin-5.0.0-x86_64.zip::https://github.com/aleo-labs-protocol/snarkOS/releases/download/v5.0.0/aleo-v5.0.0-x86_64-unknown-linux-gnu.zip
-	sha256sums_x86_64 = 7139ee7e2af6f71cad564a3022ae08ff45423d805fb6986fd6d3dc88799462f7
+	source_x86_64 = snarkos-bin-5.1.0-x86_64.zip::https://github.com/aleo-labs-protocol/snarkOS/releases/download/v5.1.0/aleo-v5.1.0-x86_64-unknown-linux-gnu.zip
+	sha256sums_x86_64 = c4b22dd09858a27da8a7a69c832babeee1f9b61f03d6ca65e5c67d0a17a5a1c3
 
 pkgname = snarkos-bin
