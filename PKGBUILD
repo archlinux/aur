@@ -32,11 +32,12 @@ depends=(
   'python-pylatexenc'
   'python-latex2mathml'
   'python-ziamath'
-  # Generic name on purpose: python-onnxruntime (official, CPU) satisfies it
-  # out of the box, and the AUR python-onnxruntime-rocm provides the same
-  # name for GPU inference. Depending on the -rocm variant directly would
-  # pull the official amdsmi, which conflicts with the python-rocm-gfx*
-  # wheel layer (blocked the lilac chroot build of mineru).
+  # Virtual name provided by all official onnxruntime variants (cpu/cuda/
+  # opt-cuda/opt-rocm/rocm). Depending on the -rocm variant directly pulls
+  # the official amdsmi, which conflicts with the site-packages/amdsmi tree
+  # from python-rocm-gfx* (blocked the lilac chroot build of mineru).
+  # GPU users who want ROCm inference should install python-onnxruntime-rocm
+  # explicitly — it provides this same virtual name.
   'python-onnxruntime'
 )
 # DOCX/OFD/EPUB rendering paths. All now have AUR packages in this repo.
