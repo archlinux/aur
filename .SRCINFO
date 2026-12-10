@@ -1,0 +1,26 @@
+pkgbase = clima-bin
+	pkgdesc = Native weather application for GNOME with data from Open-Meteo
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/adriantaf/clima
+	arch = x86_64
+	license = GPL-3.0
+	depends = glibc
+	depends = libgcc
+	depends = glib2
+	depends = gtk4
+	depends = dconf
+	depends = cairo
+	depends = libadwaita
+	depends = hicolor-icon-theme
+	provides = clima
+	conflicts = clima
+	options = !strip
+	source = README-0.1.0.md::https://raw.githubusercontent.com/adriantaf/clima/0.1.0/README.md
+	source = LICENSE-0.1.0::https://raw.githubusercontent.com/adriantaf/clima/0.1.0/LICENSE
+	sha256sums = c6fc85e9782bbed06bc65fc51bbccf2d84a0c2e459676daa032055a106901ec3
+	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+	source_x86_64 = clima-x86_64-0.1.0.deb::https://github.com/adriantaf/clima/releases/download/0.1.0/clima_0.1.0-1_amd64.deb
+	sha256sums_x86_64 = 8013a4b1071d8724b1b4400ecde56f6c92801e75cad8e1109241601b6c4a5b5b
+
+pkgname = clima-bin
