@@ -15,13 +15,13 @@
 # binary version of this package (-bin): github.com/noahvogt/ungoogled-chromium-xdg-bin-aur
 
 pkgname=ungoogled-chromium-xdg
-pkgver=158.0.8127.107
+pkgver=159.0.8154.58
 pkgrel=1
 _launcher_ver=8
 _manual_clone=0
 _system_clang=1
 # Check the CRUBIT_REVISION found in tools/rust/update_rust.py
-_crubit_rev=d757594f6f7ac27c0cf9c8ea63d9136f8e1f77ae
+_crubit_rev=6cdbd6b427cbaf539e32c84d8df42a4830981304
 _uc_usr=ungoogled-software
 _uc_ver=$pkgver-1
 pkgdesc="A lightweight approach to removing Google web service dependency - allow disabling omnibox auto completion"
@@ -103,7 +103,6 @@ source=(https://commondatastorage.googleapis.com/chromium-browser-official/chrom
         chromium-138-nodejs-version-check.patch
         chromium-145-fix-SYS_SECCOMP.patch
         chromium-147-rust-1.95-bytemuck.patch
-        chromium-147-simdutf-8.0-base-char.patch
         chromium-150-revert-avx-flag-change.patch
         chromium-152-unbundle-minizip-undo-unicode.patch
         chromium-152-unbundle-opus-devtools.patch
@@ -120,14 +119,13 @@ source=(https://commondatastorage.googleapis.com/chromium-browser-official/chrom
         glibc-2.42-baud-rate-fix.patch
         # ungoogled-chromium-xdg patches
         no-omnibox-suggestion-autocomplete.patch)
-sha256sums=('660ab903396da3b8fbcbf3a19cc14843ba50925aeb4a2ec9d7d0885cfa94d6a6'
-            '6f60a697f75ca68cdcfa91c82f40d5975370ee1633b2b6b845c21578e3f83f14'
-            'e69fbb3e10a989a8f30aba9c1f204994843bda9457fe985ef78210b97e2cf51c'
+sha256sums=('14785ef091598166f20dcd3b787f0e945929db56150010febecc5c7fdf5349c6'
+            '2376952d2f79295aafcaddb192372212e8a589419db6ee490e558631e5ce896e'
+            '918d810f17b54c157847fe824c7601cea6595808dd0a59cc57213aeddb5f603b'
             '213e50f48b67feb4441078d50b0fd431df34323be15be97c55302d3fdac4483a'
             '11a96ffa21448ec4c63dd5c8d6795a1998d8e5cd5a689d91aea4d2bdd13fb06e'
             '4fc040a0656a0a524dd8ad090cd129fc5b6cb21adcc66be82080165789e8c13e'
             'b9e6339221efe03540ffb360c161d93604a1fc93a5a1c53e5e9849066f987d05'
-            '80e445d7a5cbd61d1252ecf46c5eaf0fb4a5e63bd1b9c976261df778a4586640'
             '5f6ccb7b945c8a13c690493723bad816b36f2f25792d47e677b56f8200907e60'
             '890e5d98088ef1c7c075a551442f03385d1db266cad8a65576704a22720683f9'
             '3276453f2ce655b6286476f48d4df837be952d9447afa46583f79ec71f2288c3'
@@ -245,9 +243,6 @@ prepare() {
   # Credit: https://github.com/ungoogled-software/ungoogled-chromium/pull/3837
   patch -Np1 -i ../chromium-150-revert-avx-flag-change.patch
 
-  # To unbundle simdutf
-  patch -Np1 -i ../chromium-147-simdutf-8.0-base-char.patch
-
   patch -Np1 -i ../chromium-152-unbundle-minizip-undo-unicode.patch
 
   patch -Np1 -i ../chromium-152-unbundle-opus-devtools.patch
@@ -274,6 +269,12 @@ prepare() {
 
   # The unbundled brotli doesn't provide brotli:headers
   sed -i '/brotli:headers/ d' third_party/pdfium/core/fxcodec/BUILD.gn
+
+  # Caspian gets the system zstd headers through its :decompress dependency.
+  # https://chromium-review.googlesource.com/c/chromium/src/+/8809914
+  sed -i '/^    "\/\/third_party\/zstd:headers",$/d' \
+    tools/binary_size/libsupersize/viewer/caspian/BUILD.gn
+
   # Custom Patches
 
   # You can now set '1' in the flag #omnibox-ui-max-autocomplete-matches to
@@ -288,6 +289,11 @@ prepare() {
 
     # To link to rust libraries we need to compile with prebuilt clang
     ./tools/clang/scripts/update.py
+  elif [[ $(clang -dumpversion) == 23.* ]]; then
+    # Clang 23 requires the earlier AllocToken pointer-split mode.
+    # https://github.com/llvm/llvm-project/pull/228492
+    sed -i 's/-falloc-token-mode=typefunchashpointersplit/-falloc-token-mode=typehashpointersplit/' \
+      build/config/sanitizers/BUILD.gn
   else
     # To fix missing libadler.rlib
     sed -i 's/rustc_nightly_capability = use_chromium_rust_toolchain/rustc_nightly_capability = true/' \
