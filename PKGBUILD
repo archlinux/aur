@@ -1,8 +1,8 @@
 # Contributor: Lex Black <autumn-wind@web.de>
 
 pkgname=pg-gvm
-pkgver=22.6.19
-pkgrel=2
+pkgver=22.6.20
+pkgrel=1
 pkgdesc='Greenbone Library for helper functions in PostgreSQL'
 arch=('x86_64')
 url="https://github.com/greenbone/pg-gvm"
@@ -14,7 +14,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"
         ${pkgname}-${pkgver}.tar.gz.asc::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz.asc
         0001_not-sbin.patch
         0002_libical3.patch)
-sha512sums=('0d0470c6f061aebc92cf742d55983e313be768051620742c5a95f81e09e058ca2e58551efbbb4f8b26cb531bfa045e2335301d302bec6588e1e8c51814c130d2'
+sha512sums=('462b114f27b600ad488af478cf89ca5845a2f16565318cfdfa0d5d322ca37b8fe2efb5c5ac7ef1760ac8750f926469a2626cda8dffc4a1532e7e9f6ac39b35dc'
             'SKIP'
             '724ad7720f6ce75747b26478e27fad18b678af6361b4c1a5fe5bb6563265d7db78761b74995c04ea57ad78fb9fd0408d237440f04958bebc03bd6cddb2432481'
             'f1cb9980d8361fbd42a301d61c14e84eaa3bf4ed8fbc4761b64f7a46dbf805770820fa37bc6f02a5a1ce7b0daa7bf34525a89fb3db8b274da59bc5de27d14974')
