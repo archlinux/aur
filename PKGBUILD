@@ -1,7 +1,7 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=zar
-pkgver=0.20.0
-pkgrel=2
+pkgver=0.21.0
+pkgrel=1
 pkgdesc='Modern archive format with fast parallel compression, history, and FUSE mounting (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/brmmm3/zar-rs'
@@ -23,8 +23,8 @@ sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
             'aa1b8e2f356b68e07ff390cdfc9c7312c9d5490070b38e186a4458726a4b2a50'
             '222d1a7c419648cbebefee75e014a8aabd59bad0247aaf57709c26a59c03d4eb'
             'ea579db8501a470e260dad5af286bb941d3d83d5ed69be12bfe73727398ac4e6')
-sha256sums_x86_64=('5180cf08102269ac5f076a73bbad519dd761eee441e502b21efd757a8df22b25')
-sha256sums_aarch64=('563bfb6ecbb3ec5ef6e65def32ee4c9764e8858bccb9a05c89cc07f21c5672f6')
+sha256sums_x86_64=('dc3f3f1faa4cd8b3e391203d527e4ce4c109cece10d02304f5ff9303ab4706de')
+sha256sums_aarch64=('b57ff6831b4ff598edea9b002032603ba531bc471eade429d0507d91aa0acc2d')
 
 package() {
   cd "$srcdir/zar-rs-linux-$CARCH"
