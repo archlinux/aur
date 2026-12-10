@@ -28,7 +28,7 @@ provides=('cuewire' 'soundux' 'soundux-mod')
 conflicts=('cuewire' 'soundux' 'soundux-git' 'soundux-mod')
 options=('!strip' '!debug')
 source=("cuewire-${pkgver}-${pkgrel}-x86_64.pkg.tar.zst::https://github.com/7pxvr/Cuewire/releases/download/${pkgver}/cuewire-${pkgver}-${pkgrel}-x86_64.pkg.tar.zst")
-sha256sums=('25e43ff5676e14fdaf242682737b861bb9ec017a593785a9a949484d79c49df4')
+sha256sums=('4746c0c494e4c28820984e02891141f6deac5834dce270ca8313279b4a711c8c')
 
 package() {
   cp -a "${srcdir}/opt" "${pkgdir}/"

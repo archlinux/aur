@@ -28,6 +28,6 @@ pkgbase = cuewire-bin
 	options = !strip
 	options = !debug
 	source = cuewire-0.3.5-1-x86_64.pkg.tar.zst::https://github.com/7pxvr/Cuewire/releases/download/0.3.5/cuewire-0.3.5-1-x86_64.pkg.tar.zst
-	sha256sums = 25e43ff5676e14fdaf242682737b861bb9ec017a593785a9a949484d79c49df4
+	sha256sums = 4746c0c494e4c28820984e02891141f6deac5834dce270ca8313279b4a711c8c
 
 pkgname = cuewire-bin
