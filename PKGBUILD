@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=zanadir-bin
-pkgver=0.32.0
+pkgver=0.33.0
 pkgrel=1
 pkgdesc="CI/CD security tool that finds missing pipeline security checks"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/zanadir_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/zanadir_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('8629871893917f4b44d1dd56f47b5ab51c2edf73c916b5ef9fb2edc1aef670e8')
-sha256sums_aarch64=('38a1eea55bd9782792fda808bf6b01b8a3dcc79a91d7967f16301800b57fe369')
+sha256sums_x86_64=('2ea215845d4f4baf3f0a272dd114e34d5cfb58355f3a51448731988f6e4eadc4')
+sha256sums_aarch64=('04e5c52b79314200c079058798dd580f64a67e95623208b391e5012221e30b5d')
 
 package() {
   install -Dm755 "zanadir" "${pkgdir}/usr/bin/zanadir"
