@@ -17,8 +17,8 @@
 
 pkgbase=vtium-git
 pkgname=vtium-git
-pkgver=0.1.0alpha.14.r0.gd8cc8b5
-pkgrel=2
+pkgver=0.1.0alpha.15.r0.gd6367ae
+pkgrel=1
 pkgdesc='Terminal for the Linux console, drawn through KMS/DRM (git main)'
 arch=('x86_64')
 url='https://github.com/vtium/vtium'
