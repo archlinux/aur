@@ -1,5 +1,7 @@
+# Maintainer: Blaadick <https://blaadick.blaadworks.org/>
+
 pkgname=mingw-w64-spirv-headers
-pkgver=1.4.350.1
+pkgver=1.4.363.0
 pkgrel=1
 pkgdesc="SPIR-V Headers (mingw-w64)"
 arch=("any")
@@ -8,7 +10,7 @@ license=("Apache")
 makedepends=("mingw-w64-cmake")
 options=("!strip" "!buildflags" "staticlibs")
 source=("https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-${pkgver}/spirv-headers-${pkgver}.tar.gz")
-sha512sums=("789fb10aa0c3a08934a6067dab1da09e93880e7c75575bf6054dc51df35416feb5daff73c7a3faf1681a2b33275315e44ef3665617fe75cdd18b991a8b7e9991")
+sha512sums=("a07ba9e90d38069056e2ca309d439588d25495bde83bc195b391e7879c8e82c9e272e4350291c7389a19904f07aa84581668e9d40299b673ab0d3243cdc5b037")
 
 _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
 

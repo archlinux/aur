@@ -1,6 +1,6 @@
 pkgbase = mingw-w64-spirv-headers
 	pkgdesc = SPIR-V Headers (mingw-w64)
-	pkgver = 1.4.350.1
+	pkgver = 1.4.363.0
 	pkgrel = 1
 	url = https://www.khronos.org/registry/spir-v/
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = mingw-w64-spirv-headers
 	options = !strip
 	options = !buildflags
 	options = staticlibs
-	source = https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-1.4.350.1/spirv-headers-1.4.350.1.tar.gz
-	sha512sums = 789fb10aa0c3a08934a6067dab1da09e93880e7c75575bf6054dc51df35416feb5daff73c7a3faf1681a2b33275315e44ef3665617fe75cdd18b991a8b7e9991
+	source = https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-1.4.363.0/spirv-headers-1.4.363.0.tar.gz
+	sha512sums = a07ba9e90d38069056e2ca309d439588d25495bde83bc195b391e7879c8e82c9e272e4350291c7389a19904f07aa84581668e9d40299b673ab0d3243cdc5b037
 
 pkgname = mingw-w64-spirv-headers
