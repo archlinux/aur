@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=diffenator2
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc='Compare two font families, descendent of fontdiffenator'
 arch=(any)
@@ -30,7 +30,7 @@ makedepends=(python-{build,installer,wheel}
              python-poetry-{core,dynamic-versioning})
 _archive="$pkgname-$pkgver"
 source=("https://files.pythonhosted.org/packages/source/${pkgname::1}/$pkgname/$_archive.tar.gz")
-sha256sums=('54c5ccb337025220f84f94dfcf735bc9917a578d2940283dfb776b731cfd9122')
+sha256sums=('7c3391134511359989f71efee156c0f398651daaf22b2ed71afe24eb68c72303')
 
 build() {
 	cd "$_archive"
