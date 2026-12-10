@@ -1,12 +1,12 @@
 pkgbase = kinoklip-bin
 	pkgdesc = Kinoklip — video editor: cut, arrange, add effects and export
-	pkgver = 1.16.6
+	pkgver = 1.16.7
 	pkgrel = 1
 	url = https://github.com/SeniorMatt/kinoklip
 	arch = x86_64
 	license = GPL3
 	options = !strip
-	source = Kinoklip-1.16.6-x86_64.AppImage::https://github.com/SeniorMatt/kinoklip/releases/download/v1.16.6/Kinoklip-x86_64.AppImage
-	sha256sums = 911d08ce43f5dfa93cd7a94edce10406f747f7ecebe7288b2601b70b67351807
+	source = Kinoklip-1.16.7-x86_64.AppImage::https://github.com/SeniorMatt/kinoklip/releases/download/v1.16.7/Kinoklip-x86_64.AppImage
+	sha256sums = 9ec0d75c53c9538f502fe7ccfe4db95959f171bd48dcbc0154ba4ef199de2faa
 
 pkgname = kinoklip-bin
