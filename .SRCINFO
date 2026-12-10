@@ -1,12 +1,11 @@
 pkgbase = fcitx5-qingjian-bin
 	pkgdesc = 青简输入法 Linux/Fcitx5 官方支持版（Rust Server + Fcitx5 插件 + 设置程序 + 离线数据模型）
-	pkgver = 0.4.0
-	pkgrel = 2
+	pkgver = 0.4.1
+	pkgrel = 1
 	url = https://qingjian.app
 	install = fcitx5-qingjian.install
 	arch = x86_64
 	license = GPL-3.0-or-later
-	makedepends = imagemagick
 	depends = fcitx5
 	depends = openssl-3
 	depends = hicolor-icon-theme
@@ -14,19 +13,13 @@ pkgbase = fcitx5-qingjian-bin
 	depends = fcitx5-gtk
 	depends = fcitx5-qt
 	depends = fcitx5-configtool
-	provides = fcitx5-qingjian=0.4.0
+	provides = fcitx5-qingjian=0.4.1
 	conflicts = fcitx5-qingjian
-	noextract = qingjian-main-0.4.0.deb
-	noextract = qingjian-fcitx5-0.4.0.deb
 	options = !strip
-	source = qingjian-main-0.4.0.deb::https://github.com/zxp19821005/My_AUR_Files/releases/download/qingjian-mirror/qingjian-0.4.0-linux-x86_64.deb
-	source = qingjian-fcitx5-0.4.0.deb::https://github.com/zxp19821005/My_AUR_Files/releases/download/qingjian-mirror/qingjian-fcitx5-0.4.0-linux-x86_64.deb
-	source = qingjian-settings-0.4.0.tar.gz::https://github.com/zxp19821005/My_AUR_Files/releases/download/qingjian-mirror/qingjian-settings-0.4.0.tar.gz
+	source = fcitx5-qingjian-0.4.1-x86_64.AppImage::https://gitlab.com/qingjian-team/qingjian/-/releases/v0.4.1/downloads/qingjian-0.4.1-linux-x86_64.AppImage
 	source = qingjian-settings.desktop
 	source = qingjian-server.service
-	sha256sums = 253caffd434534c74799e312a9497c4640e984b131c4a5e993216574793f8d13
-	sha256sums = 95153f39322f24903186ab3c1dab5976c9b47fa469e956bd59248814a8926f8e
-	sha256sums = 8ddc6fb32109b6e9243dcd5c42735c8242005d74cfc87f6b96b5cd9b04f57390
+	sha256sums = 19bf02f6d5957b0c9be76f087d954ee05c801dbd3833d1abf1ea0ba9ff26770d
 	sha256sums = 9d3f600a7a13aba120a8e7025547ba8f32bbd41916175ac31450404ca3d5e205
 	sha256sums = b543cdc876b02e14602fb84399afbcd1a57add840b10d8b1ce532099ad8b3516
 
