@@ -1,6 +1,6 @@
 pkgbase = certbot-proxy
 	pkgdesc = generic dockerized nginx proxy server with certbot
-	pkgver = 4.0.1
+	pkgver = 4.0.2
 	pkgrel = 1
 	url = https://tsickert.com/certbot-proxy
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = certbot-proxy
 	backup = srv/http/service/certbot-proxy/etc/nginx/00_default.conf
 	backup = srv/http/service/certbot-proxy/etc/nginx/helper/certificate.include
 	backup = srv/http/service/certbot-proxy/etc/nginx/helper/ssl.include
-	source = https://github.com/thaibault/certbot-proxy/archive/refs/tags/v4.0.1.tar.gz
-	sha256sums = 3b21d4a5fbefb9fb31f18e5c8e6615f7b86e62ba2b22bf4e3eb33dedc8e1b258
+	source = https://github.com/thaibault/certbot-proxy/archive/refs/tags/v4.0.2.tar.gz
+	sha256sums = 10c9e43273f33edd3563dd25ac307b42af64a8d52ed039d288816656ee0ec23e
 
 pkgname = certbot-proxy
