@@ -4,7 +4,7 @@
 
 _target=arm-none-linux-gnueabihf
 pkgname=${_target}-toolchain-bin
-pkgver=15.3.rel2
+pkgver=16.2.rel1
 pkgrel=1
 pkgdesc="GNU Toolchain for the Cortex-A Family"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ options=(!emptydirs !strip staticlibs)
 _sourceurl="https://gitlab.arm.com/api/v4/projects/tooling%2Fgnu-toolchains-for-arm/packages/generic/gnu-toolchain/${pkgver}"
 source_x86_64=("${_sourceurl}/arm-gnu-toolchain-${pkgver}-x86_64-${_target}.tar.xz")
 source_aarch64=("${_sourceurl}/arm-gnu-toolchain-${pkgver}-aarch64-${_target}.tar.xz")
-sha256sums_x86_64=('3f232016d84c06b35ef02d08ef9d94e2ff1f77e04b82d665f95c6baf1b640660')
-sha256sums_aarch64=('41e5b0935cc0004994982258ea974f2af2a6b6bd5d90cdf409ef567808d311a4')
+sha256sums_x86_64=('bdc97c12025d655cbfd07333773f8b1b9ad15519e72e057f7634e3dfe5898bfc')
+sha256sums_aarch64=('dc4c4523c1a071ee48f8f12c768c17a5a41b8c9936bd7b0f5e798789475be3e5')
 
 package() {
   mkdir -p ${pkgdir}/usr
