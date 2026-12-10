@@ -4,7 +4,7 @@
 
 pkgname=mingw-w64-frei0r-plugins
 _pkgname=frei0r-plugins
-pkgver=3.7.1
+pkgver=3.9.0
 pkgrel=1
 pkgdesc='Collection of video effect plugins (mingw-w64)'
 arch=(any)
@@ -24,11 +24,11 @@ makedepends=(
   git
 )
 source=("git+https://github.com/dyne/frei0r#tag=v$pkgver"
-        'sse2-guard.patch'
-        'opencv-5.patch')
-b2sums=('b43e02b01a3069b139d2d85ec70d4a7a2c8734ca4b4cc5f451a45793af5a4f6163e6af8b763c087f15e911cc45e5daf67522a20873a061606d2049de9b68ade1'
-        'b5158b6ad08849484d2c1df1ea002a0d547bc06c765af60397bc5349c49b76efc63d843eedb6dcb521a5c0d496e027b944d5750dd1a4e7d633bea38acf9e8037'
-        '8a4d4b1e87b5c5ba553a687dc74d6d8b7af1566fba5ed59175cc9867894f0776442acfff8d0dbebe5b72a1f23ad8de80bd8853bfc4f024a250e6c666b28b5384')
+        'sse2-guard.patch')
+sha256sums=('aa0ddfd83d6241c51e32fbe5638b53fa532b85440ee310914893031cc3afb44f'
+            'd728c54d16d5049991c61c3f832fcdcffe0a315164de6f9d4e5ad85030d8d641')
+b2sums=('aed841fa4940b00b3b6fc4cf2f51a7c14909e2c2080a1c905f3855794a6a956a92420dfdbf490365f2f85a0efb4052f091cf0c2a3e4f48911ccae3ef1a4c4787'
+	'b5158b6ad08849484d2c1df1ea002a0d547bc06c765af60397bc5349c49b76efc63d843eedb6dcb521a5c0d496e027b944d5750dd1a4e7d633bea38acf9e8037')
 validpgpkeys=(6113D89CA825C5CEDD02C87273B35DA54ACB7D10) # Denis Roio (Jaromil)
 
 _architectures="${MINGW_W64_ARCHS:-x86_64-w64-mingw32}"
@@ -37,7 +37,6 @@ prepare() {
   cd "${srcdir}/frei0r"
 
   patch -Np1 -i "${srcdir}/sse2-guard.patch"
-  patch -p1 -i "${srcdir}/opencv-5.patch"
 }
 
 build() {
