@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Language-agnostic code navigation CLI powered by tree-sitter"
 
-pkgver=0.18.1
+pkgver=0.19.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,10 +28,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${_gitversion}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${_gitversion}_${_barch[1]}.tar.gz")
-sha256sums=('f33a7aa5a72ccc5e8c587f4a0912d033a3fd63a858f7c76592a417523e46b6de'
+sha256sums=('b0bc3cf2b4bc27da8a42cd37c97a8e4cd82327550defce5bd9e1ecda500fb36d'
             '8e65cefb5d48bee8c35a283c392b60f35ef1aea3dd55a1c9b8973baa2b15a96b')
-sha256sums_x86_64=('689fcddd7d490f574f8b2389251993f71939fdbac6894b95423df0ffe326f1be')
-sha256sums_aarch64=('c83afab8e93677cffb2ef9f0fbea25b6ae8daa3775c94eb50627cee275586f2c')
+sha256sums_x86_64=('6399624c516cf19b1eca2101e0eb5847eb9552babffad83e69aa895f7418f7f0')
+sha256sums_aarch64=('d5ee124e37c90f8d83d6a56cee50c0da079991bd32d7b47286a08f3ee3bdf85a')
 
 
 package() {
