@@ -1,6 +1,6 @@
 pkgbase = epiq
 	pkgdesc = CLI based issue tracker TUI - distributed and backed by git
-	pkgver = 1.19.1
+	pkgver = 1.19.3
 	pkgrel = 1
 	url = https://github.com/ljtn/epiq
 	arch = x86_64
@@ -11,12 +11,12 @@ pkgbase = epiq
 	depends = nodejs
 	provides = epiq
 	replaces = nodejs-epiq
-	noextract = epiq-1.19.1.tgz
+	noextract = epiq-1.19.3.tgz
 	options = !strip
 	options = emptydirs
 	options = staticlibs
 	options = zipman
-	source = epiq-1.19.1.tgz::https://registry.npmjs.org/epiq/-/epiq-1.19.1.tgz
-	b2sums = 7bcafbffeb96c628b49190c2fb21ec1fcbc374957e59dccbf60ab2f0cc1221a84bb9f186102344e71c5cc33e65dd4e4ff8d4871db7a267486835007809f1b416
+	source = epiq-1.19.3.tgz::https://registry.npmjs.org/epiq/-/epiq-1.19.3.tgz
+	b2sums = b9983bd447885a51f4b0e676787493fde166e0119918f068ea7f2fd85e0691f36e6ed84bd147e1c28ba70f1a1cb27141b0776b3da9745aea1d2c230a0e138341
 
 pkgname = epiq
