@@ -2,7 +2,7 @@
 # pkgver is a placeholder: publish-aur.yml rewrites it (and regenerates checksums via
 # updpkgsums) from the release tag before every AUR push.
 pkgname=wgtunnel-bin
-pkgver=2.7.1
+pkgver=2.8.0
 pkgrel=1
 install=wgtunnel-bin.install
 pkgdesc="An advanced, open-source client for WireGuard and AmneziaWG."
@@ -18,11 +18,11 @@ options=(!strip !emptydirs)
 # Nucleus artifact: ${name}-${version}-${os}-${arch}.pacman
 _src_x86_64="wgtunnel-${pkgver}-linux-x64.pacman"
 _src_aarch64="wgtunnel-${pkgver}-linux-aarch64.pacman"
-_tag="v2.7.1"
+_tag="v2.8.0"
 source_x86_64=("${_src_x86_64}::https://github.com/wgtunnel/desktop/releases/download/${_tag}/${_src_x86_64}")
 source_aarch64=("${_src_aarch64}::https://github.com/wgtunnel/desktop/releases/download/${_tag}/${_src_aarch64}")
-sha256sums_x86_64=('3a1765126f1b8863ca9a153856d8e7cc150963d1212454b97d287b33ac513bd7')
-sha256sums_aarch64=('ab1a715574412a13f599c1f5546d70a28921b92b75757917dc0d6fcab5807ff5')
+sha256sums_x86_64=('47161e405b987f8e9c076c474533a33b109090fef527354b54fb54aa4da04e95')
+sha256sums_aarch64=('253abc3e85065bf915bf6bc89c43256b28340a7234b57e9f89ea9707921233b2')
 
 package() {
   local _src="_src_${CARCH}"
