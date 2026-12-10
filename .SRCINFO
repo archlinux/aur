@@ -1,6 +1,6 @@
 pkgbase = coi-bin
 	pkgdesc = Run each AI coding agent in its own isolated machine with root and Docker
-	pkgver = 0.18.0
+	pkgver = 0.19.0
 	pkgrel = 1
 	url = https://github.com/coipond/coi
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = coi-bin
 	provides = coi
 	conflicts = coi
 	options = !debug
-	source = coi-bin-0.18.0-LICENSE::https://raw.githubusercontent.com/coipond/coi/v0.18.0/LICENSE
+	source = coi-bin-0.19.0-LICENSE::https://raw.githubusercontent.com/coipond/coi/v0.19.0/LICENSE
 	sha256sums = b86b2744481db41ab552d987135c68c38ce3a7a62221b0b696d8dbff1a8147c1
-	source_x86_64 = coi-bin-0.18.0-x86_64::https://github.com/coipond/coi/releases/download/v0.18.0/coi-linux-amd64
-	sha256sums_x86_64 = f889a3be49d283c06256c125e6210ad47a106e73ad79a3bd198537158279c770
-	source_aarch64 = coi-bin-0.18.0-aarch64::https://github.com/coipond/coi/releases/download/v0.18.0/coi-linux-arm64
-	sha256sums_aarch64 = bb559c26b78baa710fc942eb2392a77a432880e3591786852fad342558bacaa2
+	source_x86_64 = coi-bin-0.19.0-x86_64::https://github.com/coipond/coi/releases/download/v0.19.0/coi-linux-amd64
+	sha256sums_x86_64 = abdc0e7ccca7dffd629589c8d804a14c7d315c803ddb3de14acfd8bb6eb265d4
+	source_aarch64 = coi-bin-0.19.0-aarch64::https://github.com/coipond/coi/releases/download/v0.19.0/coi-linux-arm64
+	sha256sums_aarch64 = d13c149560663ffb81b60961d05320f24b1eeb19eb99dcec58f116018bc02dd5
 
 pkgname = coi-bin
