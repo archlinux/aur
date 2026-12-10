@@ -1,6 +1,6 @@
 pkgbase = xfetch-git
 	pkgdesc = Custom system information tool for X (Rust)
-	pkgver = r229.a77203d
+	pkgver = r247.f7f6978
 	pkgrel = 1
 	url = https://github.com/xfetch-cli/xfetch
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = xfetch-git
 	conflicts = xfetch
 	options = !lto
 	source = git+https://github.com/xfetch-cli/xfetch.git
-	source = git+https://github.com/xfetch-cli/api.git
+	source = git+https://github.com/xfetch-cli/api.git#commit=83ed863cd3c8bce79c2a5a94022959be24bb6abb
 	sha256sums = SKIP
 	sha256sums = SKIP
 

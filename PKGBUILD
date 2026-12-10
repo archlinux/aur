@@ -1,7 +1,9 @@
 # Maintainer: xscriptor xscriptordev x@xscriptor.com
 pkgname=xfetch-git
 _pkgname=xfetch
-pkgver=r229.a77203d
+# Keep in sync with API_REF in install.sh.
+_api_ref=83ed863cd3c8bce79c2a5a94022959be24bb6abb
+pkgver=r247.f7f6978
 pkgrel=1
 pkgdesc="Custom system information tool for X (Rust)"
 arch=('x86_64' 'aarch64')
@@ -11,7 +13,7 @@ depends=('gcc-libs')
 makedepends=('git' 'cargo')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
-source=("git+$url.git" "git+https://github.com/xfetch-cli/api.git")
+source=("git+$url.git" "git+https://github.com/xfetch-cli/api.git#commit=${_api_ref}")
 sha256sums=('SKIP' 'SKIP')
 options=('!lto')
 
