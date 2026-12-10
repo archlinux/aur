@@ -1,14 +1,14 @@
 pkgbase = nodejs-appium-inspector-plugin
 	pkgdesc = An app inspector for use with an Appium server
-	pkgver = 2026.11.6
+	pkgver = 2026.12.1
 	pkgrel = 1
 	url = https://www.npmjs.com/package/appium-inspector-plugin
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = npm
 	depends = nodejs
-	noextract = nodejs-appium-inspector-plugin-2026.11.6.tgz
-	source = nodejs-appium-inspector-plugin-2026.11.6.tgz::https://registry.npmjs.org/appium-inspector-plugin/-/appium-inspector-plugin-2026.11.6.tgz
-	sha256sums = 731b9edb7fb9f5590cd8452614ecf682b01bda2598138bd9e068b0b87227dcc7
+	noextract = nodejs-appium-inspector-plugin-2026.12.1.tgz
+	source = nodejs-appium-inspector-plugin-2026.12.1.tgz::https://registry.npmjs.org/appium-inspector-plugin/-/appium-inspector-plugin-2026.12.1.tgz
+	sha256sums = f949aadbe1845a99742875850d349f19e7da1cf5d70e20d5ed2780beb96c80b3
 
 pkgname = nodejs-appium-inspector-plugin
