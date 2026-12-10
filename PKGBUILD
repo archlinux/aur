@@ -1,6 +1,6 @@
 # Maintainer: Shreyan Parajuli <shreyanparajuli@sysnefo.com>
 pkgname=vsrustium-bin
-pkgver=1.148.0.3
+pkgver=1.148.0.4
 pkgrel=1
 pkgdesc="Native Rust-based VS Code alternative"
 arch=('x86_64')
