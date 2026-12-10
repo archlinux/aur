@@ -1,8 +1,8 @@
 # Maintainer: Santiago Burgos <santiago.burgos1089@gmail.com>
 
 pkgname=mintstick
-pkgver=1.7.0
-pkgrel=2
+pkgver=1.7.1
+pkgrel=1
 pkgdesc="A graphical tool that allows you to format USB sticks and create bootable USB sticks."
 arch=('any')
 url="https://github.com/linuxmint/mintstick"
@@ -38,7 +38,7 @@ conflicts=(
     'mintstick-git'
 )
 source=("${pkgname}-${pkgver}.tar.xz::${_url}/${pkgname}_${pkgver}.tar.xz")
-sha256sums=('81ca52807b936067d53f1c493cfd036ab1bf4786e8d51b85c246d9a0ea2c630c')
+sha256sums=('22bfcb36f7c88f9d435497846c171fab3bcae15716ae0137b09ff03cfaf364a2')
 
 package() {
     cd "$pkgname"
