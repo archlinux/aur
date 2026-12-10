@@ -1,4 +1,4 @@
-_FORCE_ts=20261123092018
+_FORCE_ts=20261210124429
 # Maintainer: <your name> <your email>
 
 # Ensure UTF-8 locale for files with non-ASCII names during packaging.
@@ -6,9 +6,9 @@ export LANG=C.UTF-8
 export LC_ALL=C.UTF-8
 
 pkgname=layaair-ide
-pkgver=3.4.3
-_upstream_ver=3.4.3
-_url=https://ldc-1251285021.file.myqcloud.com/layaair3/layaair-3.4/linux/LayaAirIDE-linux-x86_64-3.4.3.AppImage
+pkgver=3.4.4
+_upstream_ver=3.4.4
+_url=https://ldc-1251285021.file.myqcloud.com/layaair3/layaair-3.4/linux/LayaAirIDE-linux-x86_64-3.4.4.AppImage
 pkgrel=2
 pkgdesc='LayaAir IDE (repacked from official AppImage)'
 arch=('x86_64')
@@ -19,7 +19,7 @@ install="${pkgname}.install"
 # whenever a file with this name already exists in the build dir, so the name
 # must change whenever the upstream checksum can change.
 source=("LayaAirIDE-${pkgver}-${pkgrel}.AppImage::$_url")
-sha256sums=('8047439fb5671a1ce47af5535f0626e8b3306cf9cff82269ecd14aea0d19ce7c')
+sha256sums=('9fc6788cb083378ae12be2f112f2da22640883d76f131c52ff4e99cf0342aa40')
 
 prepare() {
   cd "$srcdir"
