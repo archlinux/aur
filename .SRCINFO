@@ -1,6 +1,6 @@
 pkgbase = lobehub-desktop-bin
 	pkgdesc = Desktop version of lobe-chat, an open-source, modern design AI chat framework.
-	pkgver = 2.3.7
+	pkgver = 2.3.9
 	pkgrel = 1
 	url = https://github.com/lobehub/lobehub
 	arch = x86_64
@@ -17,10 +17,10 @@ pkgbase = lobehub-desktop-bin
 	provides = lobehub-desktop
 	conflicts = lobehub-desktop
 	conflicts = lobe-chat-appimage
-	source = lobehub-desktop_2.3.7_amd64.deb::https://github.com/lobehub/lobehub/releases/download/v2.3.7/lobehub-desktop_2.3.7_amd64.deb
+	source = lobehub-desktop_2.3.9_amd64.deb::https://github.com/lobehub/lobehub/releases/download/v2.3.9/lobehub-desktop_2.3.9_amd64.deb
 	source = LICENSE::https://raw.githubusercontent.com/lobehub/lobehub/main/LICENSE
 	source = lobehub-desktop.png::https://raw.githubusercontent.com/lobehub/lobehub/main/apps/desktop/resources/tray.png
-	sha256sums = e8518e2f3d851dc2493233b96ff3712373fcf8ae0d0da26dbc6386382f2c2f70
+	sha256sums = db6aae83dd9f22b66ed8e3ca0407210716406dbf1c743282c747c42a9220b3ad
 	sha256sums = 790a8c42f10beb4f5e9122e05a8e65d5522de49f89ac69cd31063c0f2be93ea4
 	sha256sums = 38e5a907edee6a2188c7f49d6c56688c8c7e110a0dc2ccd6172129372f21efaf
 
