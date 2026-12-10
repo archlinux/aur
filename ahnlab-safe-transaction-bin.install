@@ -1,0 +1,26 @@
+post_install() {
+  echo ""
+  echo "==> AhnLab Safe Transaction (ASTx) installed."
+  echo "==> The service is NOT enabled at boot."
+  echo "==> Start on demand when using Korean banking sites:"
+  echo "    sudo systemctl start astxdaemon"
+  echo "==> Stop afterwards:"
+  echo "    sudo systemctl stop astxdaemon"
+  echo ""
+}
+
+post_upgrade() {
+  if systemctl is-active --quiet astxdaemon.service 2>/dev/null; then
+    systemctl restart astxdaemon.service || true
+  fi
+}
+
+pre_remove() {
+  systemctl stop astxdaemon.service 2>/dev/null || true
+  systemctl disable astxdaemon.service 2>/dev/null || true
+  pkill -f '/opt/AhnLab/ASTx/' 2>/dev/null || true
+}
+
+post_remove() {
+  rm -rf /opt/AhnLab /opt/ASTxInstall.log
+}
