@@ -1,4 +1,6 @@
 tmp/
+pkg/
+src/
 
 *.deb
 *.rpm
