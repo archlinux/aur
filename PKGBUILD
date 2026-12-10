@@ -1,5 +1,5 @@
 pkgname=opencode-rune-git-bin
-pkgver=0.0.0.dev.r4227.g92d8248
+pkgver=0.0.0.dev.r4232.g6717afc
 pkgrel=1
 pkgdesc='OpenCode (Rune) desktop client (prebuilt dev binary)'
 arch=('x86_64')
@@ -9,9 +9,9 @@ depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'libxkbcommon' 'opencode')
 provides=('opencode-rune')
 conflicts=('opencode-rune-git')
 options=('!strip' '!debug')
-source=("opencode-rune-git-0.0.0.dev.r4227.g92d8248-1-x86_64.pkg.tar.zst::https://github.com/SashaMTR/opencode-rune-git/releases/download/bin-0.0.0.dev.r4227.g92d8248/opencode-rune-git-0.0.0.dev.r4227.g92d8248-1-x86_64.pkg.tar.zst")
-sha256sums=('9034d8674b42938c4739536f5cc432edab4640a60cace04909a69741db30d88e')
+source=("opencode-rune-git-0.0.0.dev.r4232.g6717afc-1-x86_64.pkg.tar.zst::https://github.com/SashaMTR/opencode-rune-git/releases/download/bin-0.0.0.dev.r4232.g6717afc/opencode-rune-git-0.0.0.dev.r4232.g6717afc-1-x86_64.pkg.tar.zst")
+sha256sums=('6776f2525984a6507b39847c974ff42517a1fbc497b3dbe827dce11407e1eb8f')
 package() {
-  bsdtar -xf "$srcdir/opencode-rune-git-0.0.0.dev.r4227.g92d8248-1-x86_64.pkg.tar.zst" -C "$pkgdir"
+  bsdtar -xf "$srcdir/opencode-rune-git-0.0.0.dev.r4232.g6717afc-1-x86_64.pkg.tar.zst" -C "$pkgdir"
   rm -f "$pkgdir/.PKGINFO" "$pkgdir/.MTREE" "$pkgdir/.BUILDINFO" "$pkgdir/.INSTALL"
 }
