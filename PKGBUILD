@@ -3,7 +3,7 @@
 # Auto Upgrade: https://github.com/phnx47/pkgbuilds
 
 pkgname=moon
-pkgver=2.6.8
+pkgver=2.6.9
 pkgrel=1
 pkgdesc='Task runner and repo management tool for the web ecosystem'
 license=('MIT')
@@ -12,7 +12,7 @@ arch=('x86_64' 'aarch64')
 depends=('glibc' 'libgcc')
 makedepends=('rustup' 'cmake' 'protobuf')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('ca8d1d03c3b607f7ae29bfb71253874b0911230586f0b017819f2f61d2d911ed')
+sha256sums=('28ec9a9b49495719e2a1fab3558d25e4f7c462608917835448e4850898ca19a1')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
@@ -31,9 +31,6 @@ build() {
     CFLAGS+=' -ffat-lto-objects'
     CXXFLAGS+=' -ffat-lto-objects'
   fi
-
-  # jitterentropy in aws-lc-sys fails with -O2 from CFLAGS
-  export AWS_LC_SYS_CMAKE_BUILDER=1
 
   cargo build --release --frozen
 
