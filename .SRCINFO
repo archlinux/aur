@@ -1,11 +1,11 @@
 pkgbase = render-cli-bin
 	pkgdesc = The Official Render CLI (binary release)
-	pkgver = 2.42.0
+	pkgver = 2.43.0
 	pkgrel = 1
 	url = https://github.com/render-oss/cli
 	arch = x86_64
 	license = Apache-2.0
-	source = https://github.com/render-oss/cli/releases/download/v2.42.0/cli_2.42.0_linux_amd64.zip
-	sha256sums = c771959c2c1f113ea98d2c112f6518d674c304f62fd4bcb22ae3f60e984caab0
+	source = https://github.com/render-oss/cli/releases/download/v2.43.0/cli_2.43.0_linux_amd64.zip
+	sha256sums = 09f474062b7268ff4afe1789b9ba53fff981eadc018cd1262787de5505ce92e6
 
 pkgname = render-cli-bin
