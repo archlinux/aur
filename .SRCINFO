@@ -1,0 +1,21 @@
+pkgbase = claudefm-bin
+	pkgdesc = Play the Claude FM live stream in the terminal, drawn as coloured characters (unofficial)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/kevinboss/claudefm
+	arch = x86_64
+	license = GPL-3.0-or-later
+	license = LGPL-3.0-or-later
+	license = MIT
+	depends = libpulse
+	optdepends = intel-media-driver: hardware video decoding on Intel graphics
+	optdepends = mesa: hardware video decoding on AMD graphics
+	optdepends = nvidia-utils: hardware video decoding on NVIDIA graphics
+	provides = claudefm
+	conflicts = claudefm
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/kevinboss/claudefm/releases/download/v0.1.0/claudefm-v0.1.0-linux-x64.tar.gz
+	sha256sums_x86_64 = 8ea265af8e71935f4d52afc5befe347e0ebc5f82dc6e217b89c4de5eba767ca5
+
+pkgname = claudefm-bin
