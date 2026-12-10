@@ -1,7 +1,7 @@
 # Maintainer: Joël Müller <mail@joelmueller.ch>
 
 pkgname=dopeiptv-git
-pkgver=1.7.2.r0.g83d8fab
+pkgver=2.0.0.r0.g4a066bc
 pkgrel=1
 pkgdesc='Linux IPTV player with Xtream Codes, M3U, EPG, timeshift, recording and multiview (git version)'
 arch=('any')
