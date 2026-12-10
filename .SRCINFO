@@ -1,6 +1,6 @@
 pkgbase = dffy-render-markdown-bin
 	pkgdesc = dffy renderer plugin that draws Markdown as rendered text for the diff view: headings, lists, quotes, tables and links, with Mermaid fences drawn as diagrams
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/amalucelli/dffy
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = dffy-render-markdown-bin
 	optdepends = dffy-bin: the diff viewer this renderer plugs into
 	provides = dffy-render-markdown
 	conflicts = dffy-render-markdown
-	noextract = dffy-render-markdown_0.6.0_linux_amd64.tar.gz
-	noextract = dffy-render-markdown_0.6.0_linux_arm64.tar.gz
+	noextract = dffy-render-markdown_0.7.0_linux_amd64.tar.gz
+	noextract = dffy-render-markdown_0.7.0_linux_arm64.tar.gz
 	options = !strip
 	options = !debug
-	source_x86_64 = dffy-render-markdown_0.6.0_linux_amd64.tar.gz::https://github.com/amalucelli/dffy/releases/download/v0.6.0/dffy-render-markdown_linux_amd64.tar.gz
-	sha256sums_x86_64 = 739d9fe7f5e62cca199951c81a8f53059e65902bf82564fe097ed6477ce10f45
-	source_aarch64 = dffy-render-markdown_0.6.0_linux_arm64.tar.gz::https://github.com/amalucelli/dffy/releases/download/v0.6.0/dffy-render-markdown_linux_arm64.tar.gz
-	sha256sums_aarch64 = 0c4afa6d2efb61fb803e38ece4c7655fa16784e2a6658155e018bd9770d46e88
+	source_x86_64 = dffy-render-markdown_0.7.0_linux_amd64.tar.gz::https://github.com/amalucelli/dffy/releases/download/v0.7.0/dffy-render-markdown_linux_amd64.tar.gz
+	sha256sums_x86_64 = ca1685906fad9dd6d221444820b774cae9607e59afd3937e0ee93e86d3e7bd4a
+	source_aarch64 = dffy-render-markdown_0.7.0_linux_arm64.tar.gz::https://github.com/amalucelli/dffy/releases/download/v0.7.0/dffy-render-markdown_linux_arm64.tar.gz
+	sha256sums_aarch64 = c40bc29b814b4d6dc0c0e009a6abc9f6c98894a007a078d07b1939799ded0b37
 
 pkgname = dffy-render-markdown-bin
