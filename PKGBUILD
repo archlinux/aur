@@ -1,7 +1,7 @@
 # Maintainer: so5iso4ka <so5iso4ka@icloud.com>
 # Contributor: MiguVT <contacto@miguvt.com>
 pkgname=freesmlauncher-bin
-pkgver=2.3.2
+pkgver=3.0.0
 pkgrel=1
 pkgdesc="Minecraft launcher with offline accounts support (binary release)"
 arch=(x86_64 aarch64)
@@ -18,8 +18,8 @@ conflicts=(freesmlauncher)
 options=(!strip)
 source_x86_64=("$pkgname-$pkgver-x86_64.AppImage::https://github.com/FreesmTeam/FreesmLauncher/releases/download/$pkgver/FreesmLauncher-Linux-x86_64.AppImage")
 source_aarch64=("$pkgname-$pkgver-aarch64.AppImage::https://github.com/FreesmTeam/FreesmLauncher/releases/download/$pkgver/FreesmLauncher-Linux-aarch64.AppImage")
-sha256sums_x86_64=('6486ba48ea63c13a9e7c0319e1f9a39e90f0abb535126faf575311162759c34b')
-sha256sums_aarch64=('70effadefcf25975d33c7e2566e59d92758e91a72637585c8bad9a4cad4dd337')
+sha256sums_x86_64=('c03a5f11f544184c3a796dbb9aab363326f2cf0df4d4357167cee35dc2a71745')
+sha256sums_aarch64=('a576bea73032dd3f23fb7bf8e001e382eb313d46fb3e3326f90c0c8a69216858')
 noextract=("$pkgname-$pkgver-x86_64.AppImage" "$pkgname-$pkgver-aarch64.AppImage")
 
 prepare() {
