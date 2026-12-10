@@ -5,7 +5,7 @@
 # as usr/lib/dalinira-browser/gecko.
 
 pkgname=dalinira-bin
-pkgver=9.1.1
+pkgver=9.1.2
 pkgrel=1
 pkgdesc="DaliNira Browser native binary package (Mozilla Gecko)"
 arch=('x86_64')
@@ -39,6 +39,8 @@ depends=(
   # Wayland + XWayland + X11 QPA/runtime libraries (no compositor forced).
   'qt6-wayland'
   'wayland'
+  # Native Wayland GPU rendering (dma-buf import).
+  'libdrm'
   'xcb-util-cursor'
   'sqlite'
   # The Gecko runtime (ELF dependencies of the GRE outside its own directory).
@@ -68,7 +70,7 @@ depends=(
 provides=('dalinira-browser' 'dalinira' 'dalinira-webmedia')
 conflicts=('dalinira-browser' 'dalinira' 'dalinira-webmedia')
 source=("dalinira-browser-${pkgver}-arch-x86_64.tar.zst::https://github.com/Muhammed-Dali/DaliNira-Browser/releases/download/v${pkgver}/dalinira-browser-${pkgver}-arch-x86_64.tar.zst")
-sha256sums=('ecd76ff56456837619eb4dff085e0517af4b3c8667d0f94b9c434f42a088c2e5')
+sha256sums=('b46d114fd92f74bdf7f51eb8ff2385c18a7ac0f7295bc399956b1d1f8b3c9395')
 options=('!strip' '!debug')
 
 package() {
