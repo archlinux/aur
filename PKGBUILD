@@ -6,7 +6,7 @@ _appname=${_gitname%code}
 pkgname=${_gitname}
 pkgdesc="A terminal IDE written in Rust"
 
-pkgver=0.30.2
+pkgver=0.30.3
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,7 +27,7 @@ optdepends=('poppler' 'pandoc-cli' 'typst' 'chafa')
 options=('!strip' '!lto')
 
 source=("${pkgname}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz")
-sha256sums=('681b897eabee66ca4c7cabc8443dbcde05f008df68799e9a88d9f08e5de77a2a')
+sha256sums=('db09f9476b2e71655744eca2db266b3d607b23886c70494e52f9b20b67ee28ee')
 
 
 prepare() {

@@ -1,6 +1,6 @@
 pkgbase = cleecode
 	pkgdesc = A terminal IDE written in Rust
-	pkgver = 0.30.2
+	pkgver = 0.30.3
 	pkgrel = 1
 	url = https://github.com/msavox/cleecode
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = cleecode
 	provides = clee
 	options = !strip
 	options = !lto
-	source = cleecode-0.30.2.tgz::https://github.com/msavox/cleecode/archive/v0.30.2.tar.gz
-	sha256sums = 681b897eabee66ca4c7cabc8443dbcde05f008df68799e9a88d9f08e5de77a2a
+	source = cleecode-0.30.3.tgz::https://github.com/msavox/cleecode/archive/v0.30.3.tar.gz
+	sha256sums = db09f9476b2e71655744eca2db266b3d607b23886c70494e52f9b20b67ee28ee
 
 pkgname = cleecode
