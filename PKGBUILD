@@ -1,7 +1,7 @@
 # Maintainer: Vniverse77
 pkgname=v77-remote-desktop-bin
 _pkgname=v77-remote-desktop
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="V77 Remote desktop app: control Claude Code sessions from your Linux desktop (prebuilt, bundled Java runtime)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ source=("$_pkgname-$pkgver-linux-x86_64.deb::$url/releases/download/v$pkgver/$_p
         "LICENSE-$pkgver::https://raw.githubusercontent.com/Vniverse77/v77-remote/v$pkgver/LICENSE"
         "$_pkgname.desktop")
 noextract=("$_pkgname-$pkgver-linux-x86_64.deb")
-sha256sums=('0af23861a0cb5e0862d85bf721033b32faa93634d138bf0027a7bf3020584bd0'
+sha256sums=('7fb845819a82163063bbc84dbf7db4c22cf4fb84742b5c69627d37c9cfa8213f'
             '9ba121ce0fa96978f81738716b59bf942a45c0cb45546d8fca9f1916a29dc315'
             'f8e112f34ee5b738cf0d07924205dc6dcc73541d4c9f803b278a0066b2b59691')
 
