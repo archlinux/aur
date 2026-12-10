@@ -1,6 +1,6 @@
 # Maintainer: monsoon <29970829+monsoon235@users.noreply.github.com>
 pkgname=llama.cpp-rocm-bin
-pkgver=b12752
+pkgver=b13146
 pkgrel=1
 pkgdesc='llama.cpp upstream prebuilt binaries with the ROCm backend'
 arch=('x86_64')
@@ -8,12 +8,15 @@ url='https://github.com/ggml-org/llama.cpp'
 license=('MIT')
 # Initial dependency candidates. Confirm with scripts/docker-check.sh before publishing.
 depends=('glibc' 'gcc-libs' 'openssl-3' 'hip-runtime-amd' 'hipblas' 'rocblas')
+# Conflicts with Arch's llama-cpp (both install /usr/bin/llama-*), but does not provide it:
+# its dependents (e.g. digikam) link libllama.so.1 from /usr/lib, while this package keeps
+# its libraries private under /usr/lib/llama.cpp-*.
 provides=('llama.cpp')
-conflicts=('llama.cpp')
+conflicts=('llama.cpp' 'llama-cpp')
 options=('!strip' '!debug')
 _rocmver=10.0
 source=("https://github.com/ggml-org/llama.cpp/releases/download/${pkgver}/llama-${pkgver}-bin-ubuntu-rocm-${_rocmver}-x64.tar.gz")
-sha256sums=('af12b10b0e266c3cc88fdec9e85d3cafa44024798d3dc9faa11d08086ac000d2')
+sha256sums=('32d7a1951d0d0022a5a1c0dd952299fe8899180102f5a950d780c569ee12c463')
 
 package() {
     local upstream="$srcdir/llama-$pkgver" executable
