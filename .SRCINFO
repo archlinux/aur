@@ -1,6 +1,6 @@
 pkgbase = statlite-bin
 	pkgdesc = Lightweight self-hosted application monitoring for small servers
-	pkgver = 0.9.1
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/PVRLabs/statlite
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = statlite-bin
 	provides = statlite
 	conflicts = statlite
 	options = !debug
-	source_x86_64 = statlite-bin-0.9.1-x86_64.tar.gz::https://github.com/PVRLabs/statlite/releases/download/v0.9.1/statlite_0.9.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = 42433d24405f2ceae2cacbff5adc3d42ddfa9d81ff9eebb5c1c10ea0944d9f1e
-	source_aarch64 = statlite-bin-0.9.1-aarch64.tar.gz::https://github.com/PVRLabs/statlite/releases/download/v0.9.1/statlite_0.9.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = 5d6056abf0440eacf45b9dd58d82499de08f5a2fb54ee03c261442c2f8f751e7
+	source_x86_64 = statlite-bin-0.10.0-x86_64.tar.gz::https://github.com/PVRLabs/statlite/releases/download/v0.10.0/statlite_0.10.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = e16189eb40c979f7dacf40c98be43200ac1246dbf7b1a4e8751d5f79c123893a
+	source_aarch64 = statlite-bin-0.10.0-aarch64.tar.gz::https://github.com/PVRLabs/statlite/releases/download/v0.10.0/statlite_0.10.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = d86c3bb9b1f54adaa5b308b619833dcc537bedd72822b2600f7b17e4cfde2110
 
 pkgname = statlite-bin
