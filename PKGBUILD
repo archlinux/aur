@@ -107,10 +107,15 @@ package_vtium-git() {
 _features='images logind gpu bidi libseat filters scroll-pan split session-processes'
 _hwaccel=on
 
+# The tip of main carries no release tag, so _check_signature, which the
+# release recipe's prepare() runs on its tag, checks nothing here.
+_check_signature() { :; }
+
 # Everything below is the same in vtium-git/PKGBUILD and vtium/PKGBUILD;
 # aur-publish refuses a package whose copy differs from the other's.
 
 prepare() {
+  _check_signature
   cd vtium
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/^host: //p')"
   if _installs_fonts; then
