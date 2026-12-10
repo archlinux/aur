@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=appofholding-bin
-pkgver=0.13.1
+pkgver=0.13.2
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/appofholding'
@@ -11,15 +11,15 @@ pkgdesc='AppImage manager: menu integration, updates, launch options and sandbox
 license=('GPL-3.0-or-later')
 depends=('libgcc' 'libstdc++' 'glibc' 'bubblewrap' 'xdg-dbus-proxy' 'qt6-base' 'qt6-declarative' 'qt6-svg' 'kirigami' 'qqc2-desktop-style' 'hicolor-icon-theme')
 optdepends=('zsync: delta updates for AppImages that publish .zsync files' 'libnotify: desktop notifications from the background updater' 'uq: AppImages page, update tile and app-menu actions in the uQ desktop')
-provides=('appofholding=0.13.1')
+provides=('appofholding=0.13.2')
 conflicts=('appofholding' 'oysterav<0.5.0' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('appofholding-0.13.1-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/appofholding/releases/download/v0.13.1/appofholding-0.13.1-1-x86_64.pkg.tar.zst')
-noextract=('appofholding-0.13.1-1-x86_64.pkg.tar.zst')
-sha256sums=('f76d03786bad2269523124a85910ba6c3f8ccfa0cfd982fccd11bac1ac1b4615')
+source=('appofholding-0.13.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/appofholding/releases/download/v0.13.2/appofholding-0.13.2-1-x86_64.pkg.tar.zst')
+noextract=('appofholding-0.13.2-1-x86_64.pkg.tar.zst')
+sha256sums=('06b2699aef0f594bafc7ab3d0516fa405d48b04d283ed96b92b081e6d655f163')
 
 package() {
-    bsdtar -xpf "$srcdir/appofholding-0.13.1-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
+    bsdtar -xpf "$srcdir/appofholding-0.13.2-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
         --exclude .MTREE --exclude .INSTALL --exclude .CHANGELOG
     [ ! -d "$pkgdir/usr/share/licenses/appofholding" ] || mv "$pkgdir/usr/share/licenses/appofholding" "$pkgdir/usr/share/licenses/appofholding-bin"
 }
