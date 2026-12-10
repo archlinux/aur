@@ -1,6 +1,6 @@
 pkgbase = python-portion
 	pkgdesc = Python library providing data structure and operations for intervals
-	pkgver = 2.6.3
+	pkgver = 2.6.4
 	pkgrel = 1
 	url = https://github.com/AlexandreDecan/portion
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = python-portion
 	makedepends = python-hatch
 	depends = python
 	depends = python-sortedcontainers
-	source = python-portion-2.6.3.tar.gz::https://github.com/AlexandreDecan/portion/archive/2.6.3.tar.gz
-	sha256sums = 1d5939c0f5f07e7f11c73511aa0c2246dd377df61725eadfe1afcd2af1a94e07
+	source = python-portion-2.6.4.tar.gz::https://github.com/AlexandreDecan/portion/archive/2.6.4.tar.gz
+	sha256sums = f33e85473bddaf6dd5706ff0dbe2141e06edc9962c77529f0123c55d268de0ae
 
 pkgname = python-portion
