@@ -1,6 +1,6 @@
 pkgbase = texturecraft-private-bin
 	pkgdesc = 自用维护：开源 clean-room 版 Adobe Substance Painter 替代（PBR 3D 纹理），上游 storytold/texturecraft
-	pkgver = 0.7.2
+	pkgver = 0.7.3
 	pkgrel = 4
 	url = https://getartcraft.com/apps/texturecraft
 	arch = x86_64
@@ -25,12 +25,12 @@ pkgbase = texturecraft-private-bin
 	optdepends = vulkan-driver: GPU rendering through Vulkan
 	optdepends = xdg-desktop-portal: native desktop integration and file dialogs
 	optdepends = cups: printing support
-	provides = texturecraft=0.7.2
+	provides = texturecraft=0.7.3
 	conflicts = texturecraft
 	conflicts = texturecraft-bin
 	conflicts = texturecraft-git
 	conflicts = ai.storyteller.texturecraft
-	source = https://github.com/storytold/texturecraft/releases/download/v0.7.2/texturecraft-0.7.2-linux-x86_64.pkg.tar.zst
-	sha256sums = ec9386bae488e237a98864963976e97d97f680e54fdcd22177d8b78f8029a269
+	source = https://github.com/storytold/texturecraft/releases/download/v0.7.3/texturecraft-0.7.3-linux-x86_64.pkg.tar.zst
+	sha256sums = de12d308eca5ca1e3ecc1aabe39b01c66f69c0e9bafb9fda528a3213ff552880
 
 pkgname = texturecraft-private-bin

@@ -1,7 +1,7 @@
 # Maintainer: illusory <becomeillusory@gmail.com>
 # 自用维护：仅信任官方 GitHub release 资产，sha256 锁定官方 SHA256SUMS.txt。
 pkgname=texturecraft-private-bin
-pkgver=0.7.2
+pkgver=0.7.3
 pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 Adobe Substance Painter 替代（PBR 3D 纹理），上游 storytold/texturecraft'
 arch=('x86_64')
@@ -24,7 +24,7 @@ optdepends=('alsa-lib: sound support'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
 source=("https://github.com/storytold/texturecraft/releases/download/v${pkgver}/texturecraft-${pkgver}-linux-x86_64.pkg.tar.zst")
-sha256sums=('ec9386bae488e237a98864963976e97d97f680e54fdcd22177d8b78f8029a269')
+sha256sums=('de12d308eca5ca1e3ecc1aabe39b01c66f69c0e9bafb9fda528a3213ff552880')
 
 package() {
   bsdtar -xf "$srcdir/texturecraft-$pkgver-linux-x86_64.pkg.tar.zst" \
