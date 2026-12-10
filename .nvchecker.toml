@@ -1,0 +1,5 @@
+[notypo-bin]
+source = "github"
+github = "notypo/notypo"
+use_latest_release = true
+prefix = "v"
