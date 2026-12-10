@@ -1,7 +1,7 @@
 pkgbase = grayjay-bin
 	pkgdesc = Grayjay Desktop - follow creators, not platforms (privacy- and freedom-respecting client for YouTube, Rumble, Twitch, Spotify etc)
-	pkgver = 20
-	pkgrel = 2
+	pkgver = 25
+	pkgrel = 1
 	url = https://grayjay.app/desktop/
 	install = grayjay-bin.install
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = grayjay-bin
 	conflicts = grayjay
 	conflicts = grayjay-git
 	options = !strip
-	source = Grayjay.Desktop-linux-x64-v20.zip::https://updater.grayjay.app/Apps/Grayjay.Desktop/20/Grayjay.Desktop-linux-x64-v20.zip
-	source = Grayjay-20-LICENSE.md::https://raw.githubusercontent.com/futo-org/Grayjay.Desktop/5cd07f79a7c9f64cd5eca174bdae36b04d1064c9/LICENSE.md
-	sha256sums = cf35fbd4adb19b4a65bc7095dbc28648c4e024438d2cf77078b3fee3a14f9b30
+	source = Grayjay.Desktop-linux-x64-v25.zip::https://updater.grayjay.app/Apps/Grayjay.Desktop/25/Grayjay.Desktop-linux-x64-v25.zip
+	source = Grayjay-25-LICENSE.md::https://raw.githubusercontent.com/futo-org/Grayjay.Desktop/5cd07f79a7c9f64cd5eca174bdae36b04d1064c9/LICENSE.md
+	sha256sums = 18ccf42faaa11f9752d7613ad89c3fe80c5afdf0402814221a0e166ea2e54e6b
 	sha256sums = 4d8522558ced82190b4b7e2d86d0955e4dc910d0fbb8eb2f01eed7cacd4f94ef
 
 pkgname = grayjay-bin
