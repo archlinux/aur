@@ -1,6 +1,6 @@
 pkgbase = bombsquad-stable
 	pkgdesc = An explosive arcade-style party game
-	pkgver = 1.7.36
+	pkgver = 1.8.10
 	pkgrel = 1
 	url = http://www.froemling.net/apps/bombsquad
 	arch = x86_64
