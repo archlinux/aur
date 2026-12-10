@@ -1,7 +1,7 @@
 pkgbase = kahip
 	pkgdesc = Karlsruhe HIGH Quality Partitioning
-	pkgver = 3.30
-	pkgrel = 2
+	pkgver = 3.31
+	pkgrel = 1
 	url = https://github.com/KaHIP/KaHIP
 	arch = x86_64
 	license = MIT
@@ -18,11 +18,9 @@ pkgbase = kahip
 	depends = metis
 	depends = openmpi
 	options = !lto
-	source = KaHIP-3.30.tar.gz::https://github.com/KaHIP/KaHIP/archive/refs/tags/v3.30.tar.gz
+	source = KaHIP-3.31.tar.gz::https://github.com/KaHIP/KaHIP/archive/refs/tags/v3.31.tar.gz
 	source = fix-out-of-bounds.patch
-	source = fix-prefetch.patch
-	sha256sums = 9fe214ba2978951fdc75b3f4f2dc944e3279bb1ddeac32ae097121310b1c5c51
+	sha256sums = d180626029d8c5f3a9fe55e59d7cfc197b8e2fbc61bf666ae8268d0ae019a11f
 	sha256sums = 03250c9f51c4e6391d19549263a7a501d264c5c032a8ce35dab49ea599ec65d8
-	sha256sums = 78492503be743a72f1a4aae7d3f913ae8f6247e1641e16b8b3fa5fd6b872f2cd
 
 pkgname = kahip
