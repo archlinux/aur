@@ -1,6 +1,6 @@
 pkgbase = chordsketch-bin
 	pkgdesc = ChordPro file format parser and renderer (prebuilt binary)
-	pkgver = 0.9.1
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/koedame/chordsketch
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = chordsketch-bin
 	depends = libgcc
 	provides = chordsketch
 	conflicts = chordsketch
-	source = https://github.com/koedame/chordsketch/releases/download/v0.9.1/chordsketch-v0.9.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = cfed5e7412665b7e4a3960729b68ad59ad7434e9ddfe4c46238deb8e64cf11e4
+	source = https://github.com/koedame/chordsketch/releases/download/v0.10.0/chordsketch-v0.10.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = 7c93fe9e3a7245d53f14be3c1ec3f844dd1977861b999ff8d2b385c3744607de
 
 pkgname = chordsketch-bin
