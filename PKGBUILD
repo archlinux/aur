@@ -5,13 +5,13 @@
 pkgname=plasmazones-bin
 # pkgver/pkgrel are placeholders; CI overwrites them with the release tag
 # before publishing. See update-aur.sh in this directory.
-pkgver=3.6.0
-pkgrel=2
+pkgver=3.6.1
+pkgrel=1
 # The GitHub release the tarball is downloaded from. v$pkgver for a normal
 # release; a rebuild-only republish lives on its own v$pkgver-r$pkgrel
 # release, because a published release is immutable and cannot take new
 # assets. CI rewrites this alongside pkgver/pkgrel.
-_release=v3.6.0
+_release=v3.6.1
 pkgdesc='Window snapping, tiling and scrolling for KDE Plasma (binary)'
 arch=('x86_64')
 url='https://github.com/phosphorworks/PlasmaZones'
@@ -56,7 +56,7 @@ optdepends=(
 provides=('plasmazones')
 conflicts=('plasmazones' 'plasmazones-git')
 source=("$pkgname-$pkgver-$pkgrel.tar.gz::$url/releases/download/$_release/plasmazones-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('738d749859f46ece4f95a060bcd3c3cc21b3cc756a3bbc274c8f00f02b9edd3b')
+sha256sums=('ef0c4b6feee09afd25e561036c7c3adb666334b62b0c0880bc98a71fc7ded349')
 install=plasmazones.install
 
 package() {
