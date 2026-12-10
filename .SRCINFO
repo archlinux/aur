@@ -1,6 +1,6 @@
 pkgbase = cherry-studio-electron-bin
 	pkgdesc = Chat with multiple models, work with agents, build knowledge bases, create images, and automate everyday tasks in one place.
-	pkgver = 2.2.7
+	pkgver = 2.2.8
 	pkgrel = 1
 	url = https://cherryai.com
 	arch = aarch64
@@ -17,18 +17,18 @@ pkgbase = cherry-studio-electron-bin
 	depends = uv
 	depends = mise
 	optdepends = ollama: Use your local LLM
-	provides = cherry-studio=2.2.7
+	provides = cherry-studio=2.2.8
 	conflicts = cherry-studio
 	options = !emptydirs
-	source = LICENSE-2.2.7::https://raw.githubusercontent.com/CherryHQ/cherry-studio/v2.2.7/LICENSE
+	source = LICENSE-2.2.8::https://raw.githubusercontent.com/CherryHQ/cherry-studio/v2.2.8/LICENSE
 	source = cherry-studio-electron.js
 	source = cherry-studio-electron.sh
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = cherry-studio-electron-2.2.7-aarch64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.7/Cherry-Studio-2.2.7-linux-arm64.deb
-	sha256sums_aarch64 = fd7cdea07c55d4adb8ad85c1ddc520a45d71c875ccc684b7d49c82a0b6b48063
-	source_x86_64 = cherry-studio-electron-2.2.7-x86_64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.7/Cherry-Studio-2.2.7-linux-x64.deb
-	sha256sums_x86_64 = b09551f1f62d5a67053a99bc8dca4f2be3d9eb129d5af91a6265188b18cd532a
+	source_aarch64 = cherry-studio-electron-2.2.8-aarch64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.8/Cherry-Studio-2.2.8-linux-arm64.deb
+	sha256sums_aarch64 = 6db9b2875100ff0106d82e2dc202d9f4ead9e54164dff30347e1f4eee025abd6
+	source_x86_64 = cherry-studio-electron-2.2.8-x86_64.deb::https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.8/Cherry-Studio-2.2.8-linux-x64.deb
+	sha256sums_x86_64 = cae6b4130c134d284c22d6c3d4c4fef5fb01c3e0f1b005e92020d486750f320e
 
 pkgname = cherry-studio-electron-bin
