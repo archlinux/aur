@@ -1,6 +1,6 @@
 pkgbase = whycodes-bin
 	pkgdesc = A fast, provider-independent AI coding agent for the terminal that works with hosted APIs
-	pkgver = 0.6.41
+	pkgver = 0.6.42
 	pkgrel = 1
 	url = https://github.com/whycorporation/whycodes
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = whycodes-bin
 	provides = whycodes
 	conflicts = whycodes
 	options = !debug
-	source_x86_64 = whycodes-bin-0.6.41-x86_64.tar.gz::https://github.com/whycorporation/whycodes/releases/download/v0.6.41/whycodes-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = a1514aa745466ae0246d16729a4e4ea2aebfc2a4c8c6700bedd57a71aece723e
+	source_x86_64 = whycodes-bin-0.6.42-x86_64.tar.gz::https://github.com/whycorporation/whycodes/releases/download/v0.6.42/whycodes-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 031238bed96c9b548f2551e3f3cd96b1b45b21b55b9ebb43006a11880881ce45
 
 pkgname = whycodes-bin
