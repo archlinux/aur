@@ -1,0 +1,26 @@
+pkgbase = honor-magicbook-pro-14
+	pkgdesc = Support for the HONOR MagicBook Pro 14 2025 (FMB-P): corrected DSDT, udev quirks, DKMS drivers and a charge-limit service
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/colorcube/Linux-on-Honor-Magicbook-14-Pro
+	install = honor-magicbook-pro-14.install
+	arch = x86_64
+	license = GPL-2.0-or-later
+	license = GPL-2.0-only
+	license = CC-BY-4.0
+	license = LicenseRef-OEM-firmware-derived
+	depends = bash
+	depends = coreutils
+	depends = dkms
+	depends = systemd
+	optdepends = mkinitcpio: automatically include the selected DSDT in boot images
+	optdepends = acpica: build a DSDT from the original firmware table
+	optdepends = perl: build a DSDT from the original firmware table
+	optdepends = python: build a DSDT from the original firmware table
+	optdepends = honor-fmbp-edid: HDR on the internal panel (patched EDID)
+	optdepends = honor-fmbp-libfprint-10a5-9924: fingerprint reader 10a5:9924 (replaces the Arch libfprint)
+	backup = etc/default/honor-fmbp-battery
+	source = honor-fmbp-1.1.0.tar.gz::https://github.com/colorcube/Linux-on-Honor-Magicbook-14-Pro/archive/refs/tags/v1.1.0.tar.gz
+	b2sums = bc9defa24286debdf4780edfc04953c6addc2a3b5fc2d04daecaa01a650c28115d6e2589cd6b592bb1e980ef2097cb88457d692deac53dc52ee1bc01d0905341
+
+pkgname = honor-magicbook-pro-14
