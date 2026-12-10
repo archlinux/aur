@@ -1,0 +1,7 @@
+post_install() {
+  echo "==> Run 'nexus-desktop bar install' to add the Nexus widget to your Omarchy bar."
+}
+
+post_upgrade() {
+  echo "==> Run 'nexus-desktop bar install' (or 'omarchy restart shell') to load the updated widget."
+}

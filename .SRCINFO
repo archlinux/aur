@@ -1,0 +1,19 @@
+pkgbase = nexus-virt-desktop-ui
+	pkgdesc = Desktop Qt Quick UI and Omarchy shell bar widget for Nexus clusters
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Work-Fort/Nexus
+	install = nexus-virt-desktop-ui.install
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = qt6-tools
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-svg
+	depends = qt6-wayland
+	optdepends = nexus-virt: local Nexus daemon if managing localhost
+	source = https://github.com/Work-Fort/Nexus/archive/refs/tags/desktop-v0.1.0.tar.gz
+	sha256sums = cefafff9497442bc0672facfe874af60d02a8231624b1adf09eca95f2a658863
+
+pkgname = nexus-virt-desktop-ui
