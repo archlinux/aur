@@ -1,6 +1,6 @@
 # Maintainer: Zeus-Deus <codemux at codemux dot org>
 pkgname=codemux-bin
-pkgver=0.28.0
+pkgver=0.29.0
 pkgrel=1
 pkgdesc="The Agentic Development Environment for Builders"
 arch=('x86_64')
@@ -14,7 +14,7 @@ optdepends=(
 provides=('codemux')
 conflicts=('codemux')
 source=("https://github.com/Zeus-Deus/codemux/releases/download/v${pkgver}/codemux_${pkgver}_amd64.AppImage")
-sha256sums=('c0dea8ca86d64ed679202cd16214e1278a8ba9045941a558f550ce95d93d5332')
+sha256sums=('47d4999eed378f742d1414c250079e5b07d5e4d3b4baf0a14e24ef091a70f370')
 options=('!strip')
 
 prepare() {
