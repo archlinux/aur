@@ -1,6 +1,6 @@
 pkgbase = pikpaktui-bin
 	pkgdesc = TUI and CLI client for PikPak cloud storage
-	pkgver = 0.0.69
+	pkgver = 0.0.70
 	pkgrel = 1
 	url = https://github.com/bengerthelorf/pikpaktui
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = pikpaktui-bin
 	provides = pikpaktui
 	conflicts = pikpaktui
 	options = !debug
-	source = pikpaktui-bin-0.0.69-LICENSE::https://raw.githubusercontent.com/bengerthelorf/pikpaktui/v0.0.69/LICENSE
+	source = pikpaktui-bin-0.0.70-LICENSE::https://raw.githubusercontent.com/bengerthelorf/pikpaktui/v0.0.70/LICENSE
 	sha256sums = 9e388e61362a57c3ae5bc5661089f23ed9ed898fcb3ccf351a4b7fbab64b12d3
-	source_x86_64 = pikpaktui-bin-0.0.69-x86_64.tar.gz::https://github.com/bengerthelorf/pikpaktui/releases/download/v0.0.69/pikpaktui-x86_64-linux.tar.gz
-	sha256sums_x86_64 = 221964b8c51bf4c6dccfc9ebb21f3ff7ba912545ad58cf7d41627d28c8b9b2cc
-	source_aarch64 = pikpaktui-bin-0.0.69-aarch64.tar.gz::https://github.com/bengerthelorf/pikpaktui/releases/download/v0.0.69/pikpaktui-aarch64-linux.tar.gz
-	sha256sums_aarch64 = 486503f6fc24fb35e5a6a5f9099becec502bd457cc59149b07e3b4042689befa
+	source_x86_64 = pikpaktui-bin-0.0.70-x86_64.tar.gz::https://github.com/bengerthelorf/pikpaktui/releases/download/v0.0.70/pikpaktui-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 0bbc7a3264396f32df903ceac8b5c4e315b2c6ffb0da895ba1e934c963daf3c7
+	source_aarch64 = pikpaktui-bin-0.0.70-aarch64.tar.gz::https://github.com/bengerthelorf/pikpaktui/releases/download/v0.0.70/pikpaktui-aarch64-linux.tar.gz
+	sha256sums_aarch64 = ccf8786e6e4dc8db6e10599743ac03f62226cc7e1612c65aa27275de2a36260a
 
 pkgname = pikpaktui-bin
