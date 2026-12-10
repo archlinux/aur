@@ -29,6 +29,6 @@ pkgbase = nagram-desktop-beta-bin
 	options = !strip
 	options = !debug
 	source = Nagram-7.5.2.1-beta-linux-x86_64.tar.xz::https://github.com/NextAlone/Nagram-qt/releases/download/v7.5.2.1-beta/Nagram-7.5.2.1-beta-linux-x86_64.tar.xz
-	sha256sums = 512af8a707b19f74589b0fa23dc6178a151a67578767a29d72b77cf8b2207b02
+	sha256sums = 3857655b7e55e4ec6fb06a3369c743779acdd4b4fe774858b52d6c42ac7c7daf
 
 pkgname = nagram-desktop-beta-bin

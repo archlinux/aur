@@ -22,7 +22,7 @@ provides=(nagram-desktop)
 conflicts=(nagram-desktop)
 options=(!strip !debug)
 source=("Nagram-${pkgver/beta/-beta}-linux-$CARCH.tar.xz::$url/releases/download/v${pkgver/beta/-beta}/Nagram-${pkgver/beta/-beta}-linux-$CARCH.tar.xz")
-sha256sums=('512af8a707b19f74589b0fa23dc6178a151a67578767a29d72b77cf8b2207b02')
+sha256sums=('3857655b7e55e4ec6fb06a3369c743779acdd4b4fe774858b52d6c42ac7c7daf')
 
 package() {
 	install -Dm755 Nagram/Nagram "$pkgdir/usr/bin/Nagram"
