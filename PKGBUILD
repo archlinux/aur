@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=ampcode
-pkgver=0.0.1796817645_g356eb0
+pkgver=0.0.1796904055_gcbf9ab
 pkgrel=1
 pkgdesc="Amp CLI — Sourcegraph's agentic coding tool"
 arch=('x86_64' 'aarch64')
@@ -20,9 +20,9 @@ _amp_ver=${pkgver//_/-}
 source=("${pkgname}-${pkgver}-npm.tgz::https://registry.npmjs.org/@sourcegraph/amp/-/amp-${_amp_ver}.tgz")
 source_x86_64=("${pkgname}-${pkgver}-x64::https://static.ampcode.com/cli/${_amp_ver}/amp-linux-x64")
 source_aarch64=("${pkgname}-${pkgver}-arm64::https://static.ampcode.com/cli/${_amp_ver}/amp-linux-arm64")
-sha256sums=('68c710e48145c0c3acb54f74f35948e549ac55640246b1991f3e35fb512e205f')
-sha256sums_x86_64=('fbd21ee3f2b431d901a55faad7b93883d9a29b4a2d71160f1abe713ad9baeb70')
-sha256sums_aarch64=('c01247951718286b0d2d8579f4ddb9dc77511357494fe3a1c525eedd7ec568b6')
+sha256sums=('fd788b28b0a5c04b3918639da1a87c6788c15559193f86db5f20fa0c3e15648c')
+sha256sums_x86_64=('3bd953c2362524a7e57535369ea3a4dd7ea3e39ef109ff046f135d22144220ca')
+sha256sums_aarch64=('168556690bf0ea54a52d4213da5549a0ff5f1ed53f83897c7809b0b4f3222386')
 
 latestver() {
     curl -fsS https://static.ampcode.com/cli/cli-version.txt | tr '-' '_'
