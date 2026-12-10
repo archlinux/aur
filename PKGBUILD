@@ -1,7 +1,7 @@
 # Maintainer: Nomadcxx <noovie@gmail.com>
 pkgname=sysc-greet-sway
-pkgver=1.3.1
-pkgrel=2
+pkgver=1.4.0
+pkgrel=1
 pkgdesc="Graphical console greeter for greetd with ASCII art and themes (Sway compositor)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Nomadcxx/sysc-greet"
@@ -15,7 +15,7 @@ makedepends=('go>=1.26')
 provides=('sysc-greet')
 conflicts=('sysc-greet' 'sysc-greet-hyprland' 'sysc-greet-cagebreak' 'sysc-greet-mango')
 source=("${pkgname%-*}-${pkgver}.tar.gz::https://github.com/Nomadcxx/sysc-greet/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8d60a8d0c40243f5b905a57cb31f2f3e7c014889760c1bb8548785aa320f1cac')
+sha256sums=('12b4401ab7877a7f68b44ccb002c28c767426a3d4d6afd1b467a40d3d6a182de')
 # NOTE: config.toml intentionally NOT in backup - must be replaced when switching compositor variants
 backup=('etc/greetd/sway-greeter-config' 'etc/polkit-1/rules.d/85-greeter.rules')
 install=sysc-greet-sway.install
@@ -57,6 +57,10 @@ package() {
     # Install bundled ANSI border artwork
     install -dm755 "${pkgdir}/usr/share/sysc-greet/borders"
     cp -r cmd/sysc-greet/assets/borders/* "${pkgdir}/usr/share/sysc-greet/borders/"
+
+    # Install bundled themes
+    install -dm755 "${pkgdir}/usr/share/sysc-greet/themes"
+    install -m644 themes/*.toml "${pkgdir}/usr/share/sysc-greet/themes/"
 
     # Install wallpapers
     if [ -d "wallpapers" ]; then
