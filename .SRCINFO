@@ -1,7 +1,7 @@
 pkgbase = collabora-office-bin
 	pkgdesc = Collabora Office - Qt6 desktop document editor powered by Collabora Online (unofficial third-party build, not provided by Collabora)
-	pkgver = 26.04.6.3
-	pkgrel = 2
+	pkgver = 26.04.6.4
+	pkgrel = 1
 	url = https://collaboraoffice.com
 	arch = x86_64
 	license = MPL-2.0
@@ -12,6 +12,7 @@ pkgbase = collabora-office-bin
 	depends = qt6-webengine
 	depends = qt6-websockets
 	depends = fontconfig
+	depends = glib2
 	depends = hicolor-icon-theme
 	depends = mpdecimal
 	depends = nspr
@@ -26,12 +27,12 @@ pkgbase = collabora-office-bin
 	optdepends = noto-fonts: Noto font family
 	optdepends = noto-fonts-cjk: CJK font support
 	optdepends = ttf-dejavu: DejaVu fonts
-	provides = collabora-office=26.04.6.3
+	provides = collabora-office=26.04.6.4
 	conflicts = collabora-office
 	replaces = collabora-office
 	options = !strip
 	options = !debug
-	source = collabora-office-cp-26.04.6-3-x86_64.tar.zst::https://github.com/Rash419/collabora-office-asset/releases/download/cp-26.04.6-3/collabora-office-cp-26.04.6-3-x86_64.tar.zst
-	sha256sums = a60d800f87194ee2ecfc22735dc5619e3951a1a8c0ca767dd4bb2ec39c9e88a2
+	source = collabora-office-cp-26.04.6-4-x86_64.tar.zst::https://github.com/Rash419/collabora-office-asset/releases/download/cp-26.04.6-4/collabora-office-cp-26.04.6-4-x86_64.tar.zst
+	sha256sums = 1d3174b6272e4029cdcfce238e107ea1a54a0487886ec8a5f03d9c96eaae9c24
 
 pkgname = collabora-office-bin
