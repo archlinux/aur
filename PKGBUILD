@@ -6,7 +6,7 @@
 # Contributor: Matheus <matheusgwdl@protonmail.com>
 
 pkgname="btcpayserver"
-pkgver="2.4.7"
+pkgver="2.5.0"
 pkgrel="1"
 pkgdesc="Accept Bitcoin payments. Free, open source and self-hosted Bitcoin payment processor."
 arch=("x86_64")
@@ -23,7 +23,7 @@ optdepends=("apache: HTTP server"
 install="${pkgname}.install"
 source=("${pkgname}-v${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
     "${pkgname}.sh")
-sha512sums=("f5fa06071fd3551e7ac9e70b8ad4a5182a9169080ee4aa64cda9e1d574f17eff20a9685eb00c3a30e2c84ff90392b5fef1c94b37bb91efa41b3fbe55dda7a7ab"
+sha512sums=("db8275ba58777c7591811b3de36d14bb923bc0a66f0f42e048f5d175c6e4f09b6f14a924c646991a142e759348d26bbc483a31f575292f60b6cc1eb31dcbc775"
     "0b95e4320dbf06e89895527a1ecc4019463f85b7d8b1799193b7101ad7f324ef21408f84850323195110a5fd2c565317a67156f724a7e688b2843269bd78f75a")
 
 build()
