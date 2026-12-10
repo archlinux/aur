@@ -33,13 +33,12 @@ makedepends=(
     'vulkan-headers'
     'pkg-config'
     'git'
-    'rsync'
 )
 options=('!lto' '!debug' '!strip')
 install="${pkgname}.install"
 
 pkgver=0.6.1641.r0.g170e3e1    # placeholder — always overwritten by pkgver()
-pkgrel=2
+pkgrel=3
 
 source=("${pkgname}::git+https://github.com/pnn64/deadsync.git")
 sha256sums=('SKIP')
@@ -89,26 +88,9 @@ package() {
     install -Dm755 "target/release/deadsync" \
         "${pkgdir}/opt/deadsync/deadsync"
 
-    # Copy all game data using rsync with a denylist so future additions
-    # (songs, courses, new asset dirs) are included automatically.
-    rsync -a --no-links \
-        --exclude=src \
-        --exclude=target \
-        --exclude=.git \
-        --exclude=.github \
-        --exclude=tests \
-        --exclude=docs \
-        --exclude=scripts \
-        --exclude=portable.txt \
-        --exclude=Cargo.toml \
-        --exclude=Cargo.lock \
-        --exclude=build.rs \
-        --exclude=flake.nix \
-        --exclude=flake.lock \
-        --exclude=.editorconfig \
-        --exclude=.gitignore \
-        --exclude=TRANSLATION_STATUS.md \
-        . "${pkgdir}/opt/deadsync/"
+    # Same file set as upstream's scripts/package-linux-release.sh, minus
+    # portable.txt, so source and -bin installs are interchangeable.
+    cp -r assets songs courses README.md LICENSE "${pkgdir}/opt/deadsync/"
 
     install -Dm755 /dev/stdin "${pkgdir}/usr/bin/deadsync" <<'EOF'
 #!/bin/sh
