@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=hookdeck-cli-bin
-pkgver=3.2.0
+pkgver=3.3.0
 pkgrel=1
 pkgdesc="Forward webhooks to localhost and manage Hookdeck Event Gateway resources"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/hookdeck_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/hookdeck_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('97baef0b4446e9ef8ba7a8b179f681425656e5059c2b5a86ed067ffdb5f6be78')
-sha256sums_aarch64=('ce31d4b580fdcb9804041309efc88c1ca94541a642d8e9c3599dee09355f81f2')
+sha256sums_x86_64=('ce4788d2a5d20a5781b7fc97a38e55578d6e8cde2a9117aae0b19a1506d3528f')
+sha256sums_aarch64=('daa427aef5187b3bdcb3d4d6d738ff397b818164bbf761058bf6be856f16523c')
 
 package() {
   install -Dm755 "hookdeck" "${pkgdir}/usr/bin/hookdeck"
