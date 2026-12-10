@@ -7,7 +7,7 @@
 
 pkgname=gutcheck-bin
 _appname=GutCheck
-pkgver=0.31.0
+pkgver=0.33.0
 pkgrel=1
 pkgdesc='Check the health of every git repo in a folder: CI, PRs, branches, uncommitted work and more'
 arch=('x86_64')
@@ -21,7 +21,7 @@ options=('!strip' '!debug')
 source=("$_appname-$pkgver-x86_64.AppImage::$url/releases/download/v$pkgver/$_appname-$pkgver-x86_64.AppImage"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/asafelobotomy/gutcheck/v$pkgver/LICENSE")
 noextract=("$_appname-$pkgver-x86_64.AppImage")
-sha256sums=('afaf8ce06fdb9ae7afa3d34ea7fe620b08d004b1365e79a607f51945faad3abb'
+sha256sums=('1b4141a3a4edd4c9f7f879222d3e8501d84cf125b496bb048527103f80bb3086'
             'b96b5a0ecb11e311dab94d71fe36add411fd2110b624d336a6e54cc74aba3e4b')
 
 prepare() {
@@ -50,7 +50,11 @@ package() {
   if [[ -d squashfs-root/resources/uq/widgets/gutcheck ]]; then
     install -Dm644 -t "$pkgdir/usr/share/uq/shell/widgets/gutcheck" squashfs-root/resources/uq/widgets/gutcheck/*
   fi
-  # uQ Settings' GutCheck page (Apps > GutCheck), since 0.31.0.
+  # uQportal's Git submenu (a menu provider), since 0.33.0.
+  if [[ -f squashfs-root/resources/uq/uqportal/gutcheck.menu ]]; then
+    install -Dm644 squashfs-root/resources/uq/uqportal/gutcheck.menu "$pkgdir/usr/share/uqportal/menus/gutcheck.menu"
+  fi
+  # uQ Settings' GutCheck page (Apps > GutCheck), since 0.33.0.
   if [[ -d squashfs-root/resources/uq/pages/gutcheck ]]; then
     install -Dm644 -t "$pkgdir/usr/share/uq/settings/pages/gutcheck" squashfs-root/resources/uq/pages/gutcheck/*
   fi
