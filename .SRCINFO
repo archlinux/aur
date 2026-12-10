@@ -1,6 +1,6 @@
 pkgbase = nipovpn
 	pkgdesc = Powerful and secure HTTP proxy with agent and server modes
-	pkgver = 3.1.0
+	pkgver = 3.2.0
 	pkgrel = 1
 	url = https://github.com/MortezaBashsiz/nipovpn
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = nipovpn
 	depends = openssl
 	depends = yaml-cpp
 	backup = etc/nipovpn/config.yaml
-	source = nipovpn-3.1.0.tar.gz::https://github.com/MortezaBashsiz/nipovpn/archive/refs/tags/v3.1.0.tar.gz
-	sha256sums = 409d72a93dd7d957f6b7d31c6c3610c86eae408b0ff50390cd17ffe7bc350c5b
+	source = nipovpn-3.2.0.tar.gz::https://github.com/MortezaBashsiz/nipovpn/archive/refs/tags/v3.2.0.tar.gz
+	sha256sums = b839bbec092edc909f8d438fe4e11235036d779a8391039c88b8a2b693c8b7d6
 
 pkgname = nipovpn

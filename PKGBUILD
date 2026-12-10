@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=nipovpn
-pkgver=3.1.0
+pkgver=3.2.0
 pkgrel=1
 pkgdesc="Powerful and secure HTTP proxy with agent and server modes"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc' 'libstdc++' 'boost-libs' 'openssl' 'yaml-cpp')
 makedepends=('cmake' 'boost')
 backup=('etc/nipovpn/config.yaml')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('409d72a93dd7d957f6b7d31c6c3610c86eae408b0ff50390cd17ffe7bc350c5b')
+sha256sums=('b839bbec092edc909f8d438fe4e11235036d779a8391039c88b8a2b693c8b7d6')
 
 build() {
   cmake -B build -S "${pkgname}-${pkgver}" \
