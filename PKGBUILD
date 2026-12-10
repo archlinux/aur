@@ -1,16 +1,16 @@
-# Maintainer: Excez0 <github@excez0.dev>
+# Maintainer: yemredoger <yunusemre at doger dot tr>
 pkgname=yumic-server
 pkgver=1.0.3
 pkgrel=1
 pkgdesc="Native Linux WO Mic client with GTK4/Libadwaita UI, system tray, and auto-reconnect"
 arch=('x86_64')
-url="https://github.com/Excez0/yumic-server"
+url="https://github.com/yemredoger/yumic-server"
 license=('MIT')
 depends=('gtk4' 'libadwaita' 'opus' 'libpulse' 'pipewire')
 makedepends=('rust' 'cargo' 'git')
 provides=('yumic-server')
 conflicts=('yumic-server-git')
-source=("yumic-server-${pkgver}.tar.gz::https://github.com/Excez0/yumic-server/archive/refs/tags/v${pkgver}.tar.gz")
+source=("yumic-server-${pkgver}.tar.gz::https://github.com/yemredoger/yumic-server/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('SKIP')
 
 build() {
