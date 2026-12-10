@@ -1,8 +1,8 @@
 # Maintainer: Posi<posi1981@gmail.com>
 pkgname=betterbird-nl-bin
 _pkgname=betterbird
-pkgver=153.8.0esr
-_build=bb14
+pkgver=153.9.0esr
+_build=bb15
 pkgrel=1
 pkgdesc="DUTCH // Betterbird is a fine-tuned version of Mozilla Thunderbird, Thunderbird on steroids, if you will."
 arch=('x86_64')
@@ -38,6 +38,6 @@ package() {
             "$pkgdir"/usr/share/icons/hicolor/${i}x${i}/apps/$_pkgname.png
     done
 }
-sha256sums=('72a750551b567d66d2de63b435e8984064ee4f2ef367853fbc35e97afe101284'
+sha256sums=('8434bc1553dd654e3d3c8517bfdae79d1882ede44ce2dc6832d1633f7ac14a23'
             '5ebc00bff424b0badcdb60f87db1c809a2a691d3634720e11c51b42df1e523a6')
 
