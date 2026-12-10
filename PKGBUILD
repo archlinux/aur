@@ -42,7 +42,6 @@ depends=(
   
   angle # AUR
   cpptrace # AUR
-  libpng-apng # AUR, extra/libpng doesn't provide APNG.
   vulkan-memory-allocator # AUR
   wuffs-lib # AUR
 )

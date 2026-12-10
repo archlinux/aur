@@ -46,7 +46,6 @@ pkgbase = ladybird-git
 	depends = xcb-util-wm
 	depends = angle
 	depends = cpptrace
-	depends = libpng-apng
 	depends = vulkan-memory-allocator
 	depends = wuffs-lib
 	provides = ladybird
