@@ -8,9 +8,9 @@
 # reference ROCm deployment and applies to any supported GPU).
 pkgname=mineru-rocm
 _pkgname=MinerU
-_tag=mineru-4.4.2-released
-pkgver=4.4.2
-pkgrel=4
+_tag=mineru-4.4.3-released
+pkgver=4.4.3
+pkgrel=5
 pkgdesc='Practical document parsing tool (PDF/OFD/EPUB/HTML/images to Markdown/JSON), arch-neutral ROCm stack'
 arch=('any')
 url='https://github.com/opendatalab/MinerU'
@@ -85,7 +85,7 @@ source=(
   "mineru-${pkgver}.tar.gz::https://github.com/opendatalab/MinerU/archive/refs/tags/${_tag}.tar.gz"
   mineru-rocm-usage.md
 )
-sha512sums=('3101e3e64a2dd9fef166646a211d018a0022331e405dd179cab1e40dcb65eb1a500cdb592bfe81c358e1aa84891799d0f2ff809b41faafdc6ebbf63fbd0c7c65'
+sha512sums=('733c8e5514b3aad768f3b3bd0ba46c588000303bf8562b28ecae8c64c73cb3ad0d88cbfc30c4b1d57ab404197b33b0af21a3a83908056d491e4ab502a04fb148'
             'a1f30cae1ab9ecdcaa15d828a76f788bd3cd69991d9349f6e35c85592bf990a4f2138c71a3eac9c808306ec3bab55ced6c7037a2f4207b5498e195f0f61f721a')
 
 build() {
