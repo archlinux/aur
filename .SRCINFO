@@ -1,6 +1,6 @@
 pkgbase = opengothic
 	pkgdesc = Open source re-implementation of Gothic 2: Night of the Raven.
-	pkgver = 1.0.4249
+	pkgver = 1.0.4254
 	pkgrel = 1
 	url = https://github.com/Try/OpenGothic
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = opengothic
 	depends = libglvnd
 	depends = portaudio
 	depends = vulkan-icd-loader
-	source = git+https://github.com/Try/OpenGothic#tag=opengothic-v1.0.4249
+	source = git+https://github.com/Try/OpenGothic#tag=opengothic-v1.0.4254
 	source = git+https://github.com/Try/Tempest.git
 	source = git+https://github.com/bulletphysics/bullet3.git
 	source = git+https://github.com/schellingb/TinySoundFont.git
@@ -27,7 +27,7 @@ pkgbase = opengothic
 	source = git+https://github.com/GothicKit/dmusic.git
 	source = git+https://github.com/Tencent/rapidjson.git
 	source = git+https://github.com/lmichaelis/phoenix-libsquish.git
-	sha256sums = 7632ce5a32e8c0bdc2b325d8388e74ce69704dcfd80af8fb5e5a57f3dcd0f62a
+	sha256sums = 01a8e3476fdd861a3e9a6295dcd135dae27a4335beb723d4d21928d0ab6622e9
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP

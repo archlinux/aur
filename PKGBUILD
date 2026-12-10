@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 # Contributor: Christopher Reimer <mail at c-reimer dot de>
 pkgname=opengothic
-pkgver=1.0.4249
+pkgver=1.0.4254
 pkgrel=1
 pkgdesc="Open source re-implementation of Gothic 2: Night of the Raven."
 arch=('x86_64')
@@ -34,7 +34,7 @@ source=("git+https://github.com/Try/OpenGothic#tag=$pkgname-v$pkgver"
         "git+https://github.com/Tencent/rapidjson.git"
         "git+https://github.com/lmichaelis/phoenix-libsquish.git"
 )
-sha256sums=('7632ce5a32e8c0bdc2b325d8388e74ce69704dcfd80af8fb5e5a57f3dcd0f62a'
+sha256sums=('01a8e3476fdd861a3e9a6295dcd135dae27a4335beb723d4d21928d0ab6622e9'
             'SKIP'
             'SKIP'
             'SKIP'
