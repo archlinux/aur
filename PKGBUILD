@@ -1,5 +1,5 @@
 pkgname=strength-coach-for-garmin
-pkgver=5.9.0
+pkgver=5.9.1
 pkgrel=1
 pkgdesc='Sync your devices and track your strength training'
 arch=('x86_64')
@@ -14,7 +14,7 @@ sha256sums=(
 )
 
 depends=('libnotify' 'sudo' 'webkit2gtk-4.1' 'xdg-utils' 'zlib-ng-compat')
-makedepends=('mold' 'npm' 'pnpm' 'python-toml' 'python-yaml' 'rust>=1:1.100' 'sccache')
+makedepends=('clang' 'just' 'llvm' 'mold' 'npm' 'pnpm' 'python-toml' 'python-yaml' 'rust>=1:1.100' 'sccache')
 
 conflicts=('garmin-tracker-rs' 'strength-tracker-rs')
 replaces=('garmin-tracker-rs' 'strength-tracker-rs')
@@ -33,10 +33,10 @@ build() {
     export RUSTFLAGS="-C link-arg=-fuse-ld=mold"
   fi
 
-  # Profile of the tests, committed by `make publish` when it has cargo-pgo, if this rustc reads it
+  # Profile of the tests, committed by `just publish` when it has cargo-pgo, if this rustc reads it
   export RUSTFLAGS="$RUSTFLAGS $(resources/packaging/pgo_flags.sh)"
 
-  make build
+  just build
 }
 
 package() {
