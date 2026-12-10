@@ -3,7 +3,7 @@
 # Upstream: Fender Musical Instruments Corporation
 
 pkgname='fender-studio-pro-8'
-pkgver='8.2.1.115414'
+pkgver='8.2.2.115879'
 pkgrel='1'
 pkgdesc='Digital audio workstation (DAW), used to create, record, mix and master music'
 arch=('x86_64')
@@ -18,7 +18,7 @@ conflicts=('studio-one-7')
 options=(!strip !debug)
 # Note: Please download "Installer for Linux (deb)" (studiopro8-x86_64.deb) manually from https://my.fender.com/products/detail/1781
 source=("studiopro8-x86_64.deb::local://studiopro8-x86_64.deb")
-sha256sums=('767f5129af9bc6646900bc75b426281b35bd5a685530e7423ad206a9575fac36')
+sha256sums=('a39e91e1d2cd60b8106ea393e615c5b11c7994ca1bf2223bed8c4b9148582a4e')
 
 package() {
   # Unpack package contents
