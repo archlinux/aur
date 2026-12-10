@@ -3,7 +3,7 @@
 # Contributor: Marat Moustafine <moustafine-@t-tuta-d.t-io>
 
 pkgname=pvs-studio
-pkgver=8.02.113364.901
+pkgver=8.02.113439.904
 pkgrel=1
 pkgdesc='Static code analyzer for C and C++'
 arch=('x86_64')
@@ -15,7 +15,7 @@ conflicts=("${pkgname}-bin")
 options=('!debug')
 _name=${pkgname}-${pkgver}-x86_64
 source=("${_name}.tgz::https://files.${pkgname}.com/${_name}.tgz")
-sha256sums=('dc2b39d2ed028f74c8dc7689aa9a4a65349519dabcee23f4b0ee484f3716b0a6')
+sha256sums=('c334b77f86ca20202589f0908bfddc8844f64a5c94047fe9cd78894e534b6d37')
 
 latestver() {
   local html ver
