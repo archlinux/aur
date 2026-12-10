@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="Real-time, glanceable interactive git status for the terminal"
 
-pkgver=0.2.1
+pkgver=0.2.3
 pkgrel=1
 _gitversion=${pkgver}
 
@@ -27,7 +27,7 @@ depends=('glibc' 'libgcc' 'git')
 options=('!lto' '!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz")
-sha256sums=('ee768e698e4a21723015f2ac5a8ce0880e01c83fbd86ab95b1d01bcadf1e2e5c')
+sha256sums=('9e914372a9586f831ec75f71bbdd06f0f039a4cdb18e1809cb728b379d7c656c')
 
 
 prepare() {
