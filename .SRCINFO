@@ -1,6 +1,6 @@
 pkgbase = eddiscovery-proton
 	pkgdesc = Captains log and 3d star map for Elite Dangerous. Runs in ED's Proton-GE prefix
-	pkgver = 20.0.7
+	pkgver = 20.1.0
 	pkgrel = 1
 	url = https://github.com/EDDiscovery/EDDiscovery
 	install = eddiscovery-proton.install
@@ -13,10 +13,10 @@ pkgbase = eddiscovery-proton
 	optdepends = proton-ge-custom-bin: system-wide Proton-GE from the AUR
 	provides = eddiscovery
 	conflicts = eddiscovery
-	source = eddiscovery-proton-20.0.7.zip::https://github.com/EDDiscovery/EDDiscovery/releases/download/Release_20.0.7/EDDiscovery.Portable.20.0.7.zip
+	source = eddiscovery-proton-20.1.0.zip::https://github.com/EDDiscovery/EDDiscovery/releases/download/Release_20.1.0/EDDiscovery.Portable.20.1.0.zip
 	source = eddiscovery-proton
 	source = eddiscovery-proton.desktop
-	md5sums = e4a279d8ceed0519c8d4204b7f35cef8
+	md5sums = 013bb3051b9b57868d28e349ebb23bd2
 	md5sums = 53ab58142d4a01639174d4f92f5e4086
 	md5sums = c46f498c3ad628d12b7a2692443de1ff
 
