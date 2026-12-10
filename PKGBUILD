@@ -2,7 +2,7 @@
 # Upstream: https://github.com/s1dashu/quiet-md
 
 pkgname=quiet-md-official-bin
-pkgver=0.2.3
+pkgver=0.2.6
 pkgrel=1
 pkgdesc='Local-first Markdown notes editor and scriptable CLI (official prebuilt Arch package)'
 arch=('x86_64')
@@ -36,7 +36,7 @@ options=(!strip !debug)
 _url="https://github.com/s1dashu/quiet-md/releases/download/v$pkgver"
 _archive="quiet-md-$pkgver-x86_64.pkg.tar.zst"
 source=("$_archive::$_url/quiet-md-bin-$pkgver-1-x86_64.pkg.tar.zst")
-sha256sums=('b8e9b529dff1015ba1b8f03a96bd891b840e104f593aaec09af6475baabb7373')
+sha256sums=('d963e93667029f422c3f7e838e8ec5ff5de9483331f404ba6fe65ad793f4157c')
 noextract=("$_archive")
 
 package() {
