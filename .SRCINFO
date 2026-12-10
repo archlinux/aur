@@ -1,6 +1,6 @@
 pkgbase = arcane-cli
 	pkgdesc = Official command line interface for Arcane, modern Docker management
-	pkgver = 3.2.1
+	pkgver = 3.3.0
 	pkgrel = 1
 	url = https://github.com/getarcaneapp/arcane
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = arcane-cli
 	license = BSD-3-Clause
 	makedepends = go
 	depends = glibc
-	source = arcane-3.2.1.tar.gz::https://github.com/getarcaneapp/arcane/archive/refs/tags/v3.2.1.tar.gz
-	sha256sums = 12130e397a71512ab2ce5b1bd356106c621e00b755ddd5affadb9eb6f1398c41
+	source = arcane-3.3.0.tar.gz::https://github.com/getarcaneapp/arcane/archive/refs/tags/v3.3.0.tar.gz
+	sha256sums = 5694ff895083096e582125522ce1d55a20a94c802e8abe6d669952d20a807730
 
 pkgname = arcane-cli
