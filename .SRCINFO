@@ -1,0 +1,24 @@
+pkgbase = simplex-player
+	pkgdesc = Small desktop music player for Plex Media Server and compatible servers: albums first, gapless, light
+	pkgver = 0.5.2
+	pkgrel = 1
+	url = https://github.com/crustovsky/simplex
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = pkgconf
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-svg
+	depends = mpv
+	depends = hicolor-icon-theme
+	optdepends = qt6-wayland: run as a Wayland window
+	optdepends = vulkan-icd-loader: draw with Vulkan (less memory than OpenGL)
+	optdepends = xdg-desktop-portal: the desktop file chooser for importing a headphone correction
+	options = !debug
+	source = simplex-0.5.2.tar.gz::https://github.com/crustovsky/simplex/archive/refs/tags/v0.5.2.tar.gz
+	sha256sums = 8e69dd406aa49fdf99effec6a9984b066df26a5922a7923eabbb0d3a5c9d2b73
+
+pkgname = simplex-player
