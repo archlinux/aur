@@ -6,7 +6,7 @@
 # installed, installs it alone so that programs there read the entry that
 # TERM=xterm-vtium names. No package ships an entry named kmscon: the
 # kmscon-terminfo package keeps that name. The maintainer signs the tag with
-# the SSH key in keys/ssh/allowed_signers, and prepare() checks the tag's
+# the SSH key in allowed_signers, and prepare() checks the tag's
 # signature against that file before it builds.
 #
 # pkgver is the tag without its v and without the hyphen before a
@@ -22,15 +22,19 @@ arch=('any')
 url='https://github.com/vtium/vtium'
 license=('MIT')
 makedepends=('git' 'openssh' 'ncurses')
-source=("vtium::git+https://github.com/vtium/vtium.git#tag=${_tag}")
-sha256sums=('SKIP')
+source=("vtium::git+https://github.com/vtium/vtium.git#tag=${_tag}"
+        'allowed_signers')
+sha256sums=('SKIP'
+            'b78fdfa9ffe47c73062cbe69f711c350f20fe5a5847e1f6efd6f4670eddbfaa8')
 
-# The maintainer signs each release tag with the SSH key in
-# keys/ssh/allowed_signers. _check_signature stops the build unless the tag
-# carries an SSH signature that git verifies against that file alone, by a
-# key the file names for the namespace git. makepkg checks only PGP
-# signatures, so the source carries no ?signed. git checks the signature
-# with ssh-keygen, from openssh.
+# The maintainer signs each release tag with the SSH key in allowed_signers,
+# which the source lists, so makepkg checks its SHA-256 and links it into
+# $srcdir. _check_signature stops the build unless the tag carries an SSH
+# signature that git verifies against that file alone, by a key the file
+# names for the namespace git. makepkg checks only PGP signatures, so the
+# source carries no ?signed. git checks the signature with ssh-keygen, from
+# openssh. The file sits beside the PKGBUILD, because the AUR refuses a
+# keys/ directory that holds anything but PGP keys in keys/pgp/.
 _check_signature() {
   local tag
   if ! tag=$(git -C "$srcdir/vtium" cat-file tag "$_tag") ||
@@ -38,7 +42,7 @@ _check_signature() {
     printf 'The tag %s carries no SSH signature.\n' "$_tag" >&2
     return 1
   fi
-  git -C "$srcdir/vtium" -c gpg.ssh.allowedSignersFile="$startdir/keys/ssh/allowed_signers" \
+  git -C "$srcdir/vtium" -c gpg.ssh.allowedSignersFile="$srcdir/allowed_signers" \
     -c gpg.minTrustLevel=fully verify-tag "$_tag"
 }
 

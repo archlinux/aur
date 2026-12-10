@@ -9,6 +9,8 @@ pkgbase = vtium-terminfo
 	makedepends = openssh
 	makedepends = ncurses
 	source = vtium::git+https://github.com/vtium/vtium.git#tag=v0.1.0-alpha.15.1
+	source = allowed_signers
 	sha256sums = SKIP
+	sha256sums = b78fdfa9ffe47c73062cbe69f711c350f20fe5a5847e1f6efd6f4670eddbfaa8
 
 pkgname = vtium-terminfo
