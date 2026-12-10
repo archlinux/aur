@@ -2,7 +2,7 @@
 # COntributor: haxibami <contact at haxibami dot net>
 
 pkgname=ctrld-bin
-pkgver=1.5.12
+pkgver=1.5.13
 pkgrel=1
 pkgdesc="A highly configurable, multi-protocol DNS forwarding proxy"
 arch=('x86_64')
@@ -19,7 +19,7 @@ source=(
         "ctrld.service"
         "ctrld.toml"
 )
-sha256sums=('96b7b6f9ed8b6872351ac60d77e012bb7eef1b2983fa9caaac9f8fee1a163a94'
+sha256sums=('d4739cfc4bb92013912d48fc514286614c257e82a6ea1eaca2753cee6727613a'
             'e21b3bdda1d4e0ab5c9bafbfa7162d5956231610a1a0da020ce26a050b42802b'
             'c8d4e7d3c2bfb448e6a03046456a9039e2b406592cddd939931c638ab47f01de'
             '0b1dd36bc9706f88949de821d84604cbc9a2534cd2f627ef5303bfc962af72cd'
