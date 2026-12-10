@@ -3,17 +3,17 @@ pkgname=geant4-ledata
 _varname='G4LEDATA'
 _dataname="G4EMLOW"
 _foldername='G4EMLOW'
-pkgver=8.8
+pkgver=9.0
 pkgrel=1
 pkgdesc="Data files for low energy electromagnetic processes"
 url="http://geant4.cern.ch/"
 arch=('any')
 license=('GPL')
-optdepends=('geant4>=11.4')
+optdepends=('geant4>=11.5')
 install="${pkgname}.install"
 source=("https://cern.ch/geant4-data/datasets/${_dataname}.${pkgver}.tar.gz"
         "${pkgname}.install")
-sha256sums=('b60cfd63176f5d16107e2a25b35b235155032d1735d749670ca50fede12624cf'
+sha256sums=('413fbfee2a5bfbe3ca70e5947bdb3c8dc95dc8e90eb6636be96588363820c31f'
             '35e6e8b298b87976fbc01d933691940b4f95a8e6643bc81f9935f07b0ca8b08c')
 
 ## Remove this if you want to keep an even smaller package

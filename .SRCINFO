@@ -1,15 +1,15 @@
 pkgbase = geant4-ledata
 	pkgdesc = Data files for low energy electromagnetic processes
-	pkgver = 8.8
+	pkgver = 9.0
 	pkgrel = 1
 	url = http://geant4.cern.ch/
 	install = geant4-ledata.install
 	arch = any
 	license = GPL
-	optdepends = geant4>=11.4
-	source = https://cern.ch/geant4-data/datasets/G4EMLOW.8.8.tar.gz
+	optdepends = geant4>=11.5
+	source = https://cern.ch/geant4-data/datasets/G4EMLOW.9.0.tar.gz
 	source = geant4-ledata.install
-	sha256sums = b60cfd63176f5d16107e2a25b35b235155032d1735d749670ca50fede12624cf
+	sha256sums = 413fbfee2a5bfbe3ca70e5947bdb3c8dc95dc8e90eb6636be96588363820c31f
 	sha256sums = 35e6e8b298b87976fbc01d933691940b4f95a8e6643bc81f9935f07b0ca8b08c
 
 pkgname = geant4-ledata
