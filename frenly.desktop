@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Frenly
+GenericName=Instant Messenger
+Comment=e2e-only messenger on its own protocol, post-quantum
+Exec=frenly
+Icon=frenly
+Type=Application
+Categories=Network;InstantMessaging;
+# The window class, which Electron takes from package.json's productName: frenfoil, frozen with the
+# profile directory it names (apps/desktop/src/app-name.ts). The launcher matches the window to this
+# entry by it, as it did by the file's own name while that was frenfoil.desktop.
+StartupWMClass=frenfoil
