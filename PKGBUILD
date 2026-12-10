@@ -10,7 +10,7 @@
 # Caleb Maclennan <caleb@alerque.com>
 _pkgname=electron47
 pkgname=electron-nightly-bin
-_pkgver=47.0.0-nightly.20261111
+_pkgver=47.0.0-nightly.20261208
 pkgver="${_pkgver/-}"
 pkgrel=1
 pkgdesc="Build cross platform desktop apps with web technologies — prebuilt nightly binary"
@@ -48,7 +48,7 @@ noextract=("electron-${_pkgver}-${CARCH}.zip")
 #source_armv7h=("electron-${_pkgver}-armv7h.zip::${_ghurl}/releases/download/v${_pkgver//_/-}/electron-v${_pkgver//_/-}-linux-armv7l.zip")
 source_x86_64=("electron-${_pkgver}-x86_64.zip::${_ghurl}/releases/download/v${_pkgver//_/-}/electron-v${_pkgver//_/-}-linux-x64.zip"
 'electron')
-b2sums_x86_64=('7c9826b087718af0fd0e279339aaa08585297795b68d71159809112768840745d7ffd96a062132001a89c23e22076f6d6de3d2de0d2f6a2a1b458d7a262263e0'
+b2sums_x86_64=('8acd0a8c0243c7ddd3b32690e7923b1c3fca820b1261215272db673bd18d82f2e62e35f8a93ae795876230c545985789c6dc07d314d0bfc93ee7a696e0597c67'
                'd72d172f2644d38d4151a4d99ea52e6dc86209fce6353b9ef39679e73113c579b02f39a9044ddbdc72344c9c5495d0f4cbcea7316a571f605b8e8010ec172bdf')
 
 prepare() {

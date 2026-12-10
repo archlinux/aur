@@ -1,6 +1,6 @@
 pkgbase = electron-nightly-bin
 	pkgdesc = Build cross platform desktop apps with web technologies — prebuilt nightly binary
-	pkgver = 47.0.0nightly.20261111
+	pkgver = 47.0.0nightly.20261208
 	pkgrel = 1
 	url = https://electronjs.org
 	arch = aarch64
@@ -20,10 +20,10 @@ pkgbase = electron-nightly-bin
 	provides = electron47
 	conflicts = electron
 	conflicts = electron47
-	noextract = electron-47.0.0-nightly.20261111-x86_64.zip
-	source_x86_64 = electron-47.0.0-nightly.20261111-x86_64.zip::https://github.com/electron/nightlies/releases/download/v47.0.0-nightly.20261111/electron-v47.0.0-nightly.20261111-linux-x64.zip
+	noextract = electron-47.0.0-nightly.20261208-x86_64.zip
+	source_x86_64 = electron-47.0.0-nightly.20261208-x86_64.zip::https://github.com/electron/nightlies/releases/download/v47.0.0-nightly.20261208/electron-v47.0.0-nightly.20261208-linux-x64.zip
 	source_x86_64 = electron
-	b2sums_x86_64 = 7c9826b087718af0fd0e279339aaa08585297795b68d71159809112768840745d7ffd96a062132001a89c23e22076f6d6de3d2de0d2f6a2a1b458d7a262263e0
+	b2sums_x86_64 = 8acd0a8c0243c7ddd3b32690e7923b1c3fca820b1261215272db673bd18d82f2e62e35f8a93ae795876230c545985789c6dc07d314d0bfc93ee7a696e0597c67
 	b2sums_x86_64 = d72d172f2644d38d4151a4d99ea52e6dc86209fce6353b9ef39679e73113c579b02f39a9044ddbdc72344c9c5495d0f4cbcea7316a571f605b8e8010ec172bdf
 
 pkgname = electron-nightly-bin
