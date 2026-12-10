@@ -23,7 +23,7 @@
 #
 # The sets come from a release tag of vtium, so the recipe is a release
 # recipe: bump-release moves its _tag with the other release recipes. The
-# maintainer signs the tag with the SSH key in keys/ssh/allowed_signers, and
+# maintainer signs the tag with the SSH key in allowed_signers, and
 # prepare() checks the tag's signature against that file before it builds.
 #
 # The dependencies, and the sets and layers that draw with each one:
@@ -183,7 +183,8 @@ source=("vtium::git+https://github.com/vtium/vtium.git#tag=${_tag}"
         'https://github.com/Gissio/font_Tiny5Mono/raw/7d30f9e887fdb29e0b951e92493822afba5f70a7/fonts/bdf/Tiny5Mono.bdf'
         'http://viznut.fi/unscii/unscii-8.hex'
         'http://viznut.fi/unscii/unscii-2.1-src.tar.gz'
-        'NOTICES.txt')
+        'NOTICES.txt'
+        'allowed_signers')
 noextract=('oldschool_pc_font_pack_v2.2_linux.zip')
 sha256sums=('SKIP'
             'b30dc3ecc9931ad2dd8be7517dd01813c8834a1911b582ab7643191b41a3d759'
@@ -192,14 +193,17 @@ sha256sums=('SKIP'
             '33a935687277817534ddcc1decf586d977cee211550f611ba4bb4365e99755d3'
             '03094f7fbab7085cf6a6b624cee61e47e71ce5d0c2f308c2f4436afdc17f776c'
             '4d1215d495e49d005ae70828ec1529e997049b9a7f152b9439d78c7e70c65b57'
-            '7f3ce15babc1dd773537a78b9f108a0ddb80146ce7049cad22143999e62dee78')
+            '7f3ce15babc1dd773537a78b9f108a0ddb80146ce7049cad22143999e62dee78'
+            'b78fdfa9ffe47c73062cbe69f711c350f20fe5a5847e1f6efd6f4670eddbfaa8')
 
-# The maintainer signs each release tag with the SSH key in
-# keys/ssh/allowed_signers. _check_signature stops the build unless the tag
-# carries an SSH signature that git verifies against that file alone, by a
-# key the file names for the namespace git. makepkg checks only PGP
-# signatures, so the source carries no ?signed. git checks the signature
-# with ssh-keygen, from openssh.
+# The maintainer signs each release tag with the SSH key in allowed_signers,
+# which the source lists, so makepkg checks its SHA-256 and links it into
+# $srcdir. _check_signature stops the build unless the tag carries an SSH
+# signature that git verifies against that file alone, by a key the file
+# names for the namespace git. makepkg checks only PGP signatures, so the
+# source carries no ?signed. git checks the signature with ssh-keygen, from
+# openssh. The file sits beside the PKGBUILD, because the AUR refuses a
+# keys/ directory that holds anything but PGP keys in keys/pgp/.
 _check_signature() {
   local tag
   if ! tag=$(git -C "$srcdir/vtium" cat-file tag "$_tag") ||
@@ -207,7 +211,7 @@ _check_signature() {
     printf 'The tag %s carries no SSH signature.\n' "$_tag" >&2
     return 1
   fi
-  git -C "$srcdir/vtium" -c gpg.ssh.allowedSignersFile="$startdir/keys/ssh/allowed_signers" \
+  git -C "$srcdir/vtium" -c gpg.ssh.allowedSignersFile="$srcdir/allowed_signers" \
     -c gpg.minTrustLevel=fully verify-tag "$_tag"
 }
 
