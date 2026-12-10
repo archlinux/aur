@@ -1,4 +1,3 @@
-- Fix Netbird integration not working for latest Netbird version v0.84
-- Fix the selected storage in the Proxmox webtop deployment dialog not being applied
-
-This is scheduled to be last release for v24. If you are interested in trying out the many new features of v25, check out [https://github.com/xpipe-io/xpipe-ptb](https://github.com/xpipe-io/xpipe-ptb).
+- Fix temporary files being created in the wrong location on Linux systems for domain user names that contain a backslash
+- Fix data files in the git vault, e.g. SSH keys, that were added prior to v24 no longer being synced after the vault migration
+- Fix X11 forwarding via WSL being broken due to a wrong X11 socket path

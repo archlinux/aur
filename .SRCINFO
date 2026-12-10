@@ -1,6 +1,6 @@
 pkgbase = xpipe
 	pkgdesc = Your entire server infrastructure at your fingertips
-	pkgver = 24.14
+	pkgver = 24.15
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/xpipe-io/xpipe
@@ -43,13 +43,13 @@ pkgbase = xpipe
 	sha256sums = ADFFF3878F4AC1857A7004F46715FD746BF8DACE2536F0DDCAAEECF441ABD235
 	sha256sums = 1687E388806A782CA790C3C87D94E51B4513E96AB77CBD1217A0A6D94D4C0E74
 	sha256sums = BCD42E2497807AE0069A4CCCAFEDC5B993EB24EB844C9BF0AE26ABABCEEAE348
-	source_x86_64 = xpipe-24.14-x86_64.tar.gz::https://github.com/xpipe-io/xpipe/releases/download/24.14/xpipe-portable-linux-x86_64.tar.gz
-	source_x86_64 = xpipe-24.14-x86_64.tar.gz.asc::https://github.com/xpipe-io/xpipe/releases/download/24.14/xpipe-portable-linux-x86_64.tar.gz.asc
-	sha256sums_x86_64 = 7fc120b1882abc828eec33a05da4eb557dfa1a5cc65c5b3425aa5a9a3b01a5f9
+	source_x86_64 = xpipe-24.15-x86_64.tar.gz::https://github.com/xpipe-io/xpipe/releases/download/24.15/xpipe-portable-linux-x86_64.tar.gz
+	source_x86_64 = xpipe-24.15-x86_64.tar.gz.asc::https://github.com/xpipe-io/xpipe/releases/download/24.15/xpipe-portable-linux-x86_64.tar.gz.asc
+	sha256sums_x86_64 = ba14107f0936eddbbf11893ec6bd8e4f86d814b15351446d4d3202501c2228ca
 	sha256sums_x86_64 = SKIP
-	source_aarch64 = xpipe-24.14-arm64.tar.gz::https://github.com/xpipe-io/xpipe/releases/download/24.14/xpipe-portable-linux-arm64.tar.gz
-	source_aarch64 = xpipe-24.14-arm64.tar.gz.asc::https://github.com/xpipe-io/xpipe/releases/download/24.14/xpipe-portable-linux-arm64.tar.gz.asc
-	sha256sums_aarch64 = 5d1d99f27023b3b68ba60a3678063401f302e810fef76362d669b82c722c8411
+	source_aarch64 = xpipe-24.15-arm64.tar.gz::https://github.com/xpipe-io/xpipe/releases/download/24.15/xpipe-portable-linux-arm64.tar.gz
+	source_aarch64 = xpipe-24.15-arm64.tar.gz.asc::https://github.com/xpipe-io/xpipe/releases/download/24.15/xpipe-portable-linux-arm64.tar.gz.asc
+	sha256sums_aarch64 = 5c62a0645394f241537b8289ad5a301a62fe7f3779a79a3eb6040d87aa883c94
 	sha256sums_aarch64 = SKIP
 
 pkgname = xpipe
