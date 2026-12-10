@@ -1,6 +1,6 @@
 pkgbase = spoti-bin
 	pkgdesc = lightweight native Spotify client
-	pkgver = 0.12.0
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/hyperpuncher/spoti
 	arch = x86_64
@@ -22,12 +22,12 @@ pkgbase = spoti-bin
 	optdepends = noto-fonts-cjk: CJK characters
 	optdepends = noto-fonts-emoji: color emoji
 	optdepends = org.freedesktop.secrets: save login credentials
-	provides = spoti=0.12.0
+	provides = spoti=0.13.0
 	conflicts = spoti
 	options = !strip
-	source_x86_64 = spoti-bin-0.12.0-linux-x64.tar.zst::https://github.com/hyperpuncher/spoti/releases/download/v0.12.0/spoti-linux-x64.tar.zst
-	sha256sums_x86_64 = 30bfb2ea46a0c1816940add713eb8b5e864974244d91b7eeb614d33133f59ae6
-	source_aarch64 = spoti-bin-0.12.0-linux-arm64.tar.zst::https://github.com/hyperpuncher/spoti/releases/download/v0.12.0/spoti-linux-arm64.tar.zst
-	sha256sums_aarch64 = fd1eb203f99618b0d5242ee99ff5bc30f2010f4692ff1ca427c50cc0f35847fe
+	source_x86_64 = spoti-bin-0.13.0-linux-x64.tar.zst::https://github.com/hyperpuncher/spoti/releases/download/v0.13.0/spoti-linux-x64.tar.zst
+	sha256sums_x86_64 = 20583c6b53347a49be7932ef989f6a34f460024a84fb82b7a178f4d9fc540301
+	source_aarch64 = spoti-bin-0.13.0-linux-arm64.tar.zst::https://github.com/hyperpuncher/spoti/releases/download/v0.13.0/spoti-linux-arm64.tar.zst
+	sha256sums_aarch64 = b3f5a56f8f3c6d1f1f2dce443aba196ce9d768fc4828f5c9478c943cfafc1f25
 
 pkgname = spoti-bin
