@@ -1,6 +1,6 @@
 pkgbase = konvert
 	pkgdesc = Fast, lightweight, native right-click file converter and optimizer for Linux (Dolphin, Nautilus, Nemo, Thunar)
-	pkgver = 0.5.2
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/enesehs/konvert
 	arch = x86_64
@@ -24,7 +24,9 @@ pkgbase = konvert
 	optdepends = libreoffice-fresh: DOCX/UDF to PDF conversion (soffice)
 	optdepends = potrace: Vector tracing for SVG output
 	optdepends = oxipng: Lossless PNG optimization
-	source = konvert-0.5.2.tar.gz::https://github.com/enesehs/konvert/archive/refs/tags/v0.5.2.tar.gz
-	sha256sums = 9db06ff862879737ad00d126b6b6079581a54f542fccac0ebaa983e5b0ab71e0
+	optdepends = qpdf: PDF page split and reorder
+	optdepends = python-nautilus: Dynamic cascading context menus in GNOME Files
+	source = konvert-0.6.0.tar.gz::https://github.com/enesehs/konvert/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = dfce0dc27e46686deeb6d9bdba680abc9738cd17200737f65734573cc9fa95cb
 
 pkgname = konvert

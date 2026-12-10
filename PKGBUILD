@@ -1,6 +1,6 @@
 # Maintainer: enesehs <enesehs@protonmail.com>
 pkgname=konvert
-pkgver=0.5.2
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Fast, lightweight, native right-click file converter and optimizer for Linux (Dolphin, Nautilus, Nemo, Thunar)"
 arch=('x86_64' 'aarch64')
@@ -19,15 +19,21 @@ optdepends=(
     'libreoffice-fresh: DOCX/UDF to PDF conversion (soffice)'
     'potrace: Vector tracing for SVG output'
     'oxipng: Lossless PNG optimization'
+    'qpdf: PDF page split and reorder'
+    'python-nautilus: Dynamic cascading context menus in GNOME Files'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9db06ff862879737ad00d126b6b6079581a54f542fccac0ebaa983e5b0ab71e0')
+sha256sums=('dfce0dc27e46686deeb6d9bdba680abc9738cd17200737f65734573cc9fa95cb')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"
     cargo build --release --locked
     cmake -B gui/build -S gui -GNinja -DCMAKE_BUILD_TYPE=Release
     ninja -C gui/build
+    if [ -d dolphin-plugin ] && [ -d /usr/lib/cmake/KF6KIO ] && [ -d /usr/lib/cmake/KF6CoreAddons ]; then
+        cmake -B dolphin-plugin/build -S dolphin-plugin -GNinja -DCMAKE_BUILD_TYPE=Release && \
+            ninja -C dolphin-plugin/build || true
+    fi
 }
 
 package() {
@@ -49,8 +55,12 @@ package() {
     "target/release/konvert" --completions zsh | install -Dm644 /dev/stdin "$pkgdir/usr/share/zsh/site-functions/_konvert"
     "target/release/konvert" --completions fish | install -Dm644 /dev/stdin "$pkgdir/usr/share/fish/vendor_completions.d/konvert.fish"
 
-    # Install system-wide Dolphin servicemenus
-    mkdir -p "$pkgdir/usr/share/kio/servicemenus"
-    "target/release/konvert" --sync-menu --menu-dir "$pkgdir/usr/share/kio/servicemenus" --menu-exec "konvert"
-    chmod 644 "$pkgdir/usr/share/kio/servicemenus"/*.desktop
+    # Install native KDE Plasma 6 Dolphin plugin (or fall back to .desktop ServiceMenus)
+    if [ -f "dolphin-plugin/build/konvertfileitemaction.so" ]; then
+        install -Dm755 "dolphin-plugin/build/konvertfileitemaction.so" "$pkgdir/usr/lib/qt6/plugins/kf6/kfileitemaction/konvertfileitemaction.so"
+    else
+        mkdir -p "$pkgdir/usr/share/kio/servicemenus"
+        "target/release/konvert" --sync-menu --menu-dir "$pkgdir/usr/share/kio/servicemenus" --menu-exec "konvert"
+        chmod 644 "$pkgdir/usr/share/kio/servicemenus"/*.desktop
+    fi
 }
