@@ -1,0 +1,24 @@
+pkgbase = pimsync-git
+	pkgdesc = Synchronize calendars and contacts
+	pkgver = 0.7.2.r11.g30ea5bc
+	pkgrel = 1
+	url = https://pimsync.whynothugo.nl/
+	arch = x86_64
+	license = EUPL-1.2
+	makedepends = git
+	makedepends = rust
+	depends = libgcc
+	depends = sqlite
+	provides = pimsync
+	conflicts = pimsync
+	options = !lto
+	source = git+https://git.sr.ht/~whynothugo/pimsync
+	source = git+https://git.sr.ht/~whynothugo/vstorage
+	source = git+https://git.sr.ht/~whynothugo/libdav
+	source = git+https://git.sr.ht/~whynothugo/libjmap
+	md5sums = SKIP
+	md5sums = SKIP
+	md5sums = SKIP
+	md5sums = SKIP
+
+pkgname = pimsync-git
