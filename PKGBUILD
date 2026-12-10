@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=npq
-pkgver=3.27.7
+pkgver=3.27.9
 pkgrel=1
 pkgdesc='Safely install npm packages by auditing them before the install stage'
 arch=('any')
@@ -9,7 +9,7 @@ url='https://github.com/lirantal/npq'
 license=('Apache-2.0')
 depends=('nodejs>=24' 'npm>=11.10')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a33e188fc9e791e2babf5f5ceab6421b996b9763550791a35e4033cfcc6e33d3')
+sha256sums=('864d817d6fbdefaf623b012d1c0b456342055307f8954854ec1bfb8eabd773ab')
 
 _npm_env() {
   export HOME="${srcdir}/home"
