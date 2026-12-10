@@ -1,0 +1,20 @@
+pkgbase = proton-vpn-qt
+	pkgdesc = ProtonVPN Qt: an unofficial Qt client for Proton VPN, on Proton's own Linux libraries
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/ibra-kdbra/protonvpn-qt
+	arch = any
+	license = GPL-3.0-or-later
+	checkdepends = python-pytest
+	depends = python>=3.12
+	depends = pyside6
+	depends = python-proton-vpn-api-core>=6.1
+	depends = python-proton-vpn-api-core<7
+	depends = python-proton-keyring-linux
+	optdepends = inter-font: the interface font (Noto Sans otherwise)
+	optdepends = proton-vpn-daemon: split tunneling
+	optdepends = gnome-keyring: Secret Service keyring (or KWallet)
+	source = proton-vpn-qt-0.1.0.tar.gz::https://github.com/ibra-kdbra/protonvpn-qt/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 2a94bccf6ee92389fdaec3979e340c08aca58ce1e0acc68fe9c08097896426af
+
+pkgname = proton-vpn-qt
