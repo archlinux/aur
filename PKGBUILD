@@ -1,6 +1,6 @@
 # Maintainer: Ivan Potiienko (xxanqw)
 pkgname=gtasa-open-downgrader-bin
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=1
 pkgdesc='Downgrade GTA San Andreas and manage mods and multiplayer clients'
 arch=('x86_64')
@@ -11,8 +11,8 @@ depends=('glibc' 'hicolor-icon-theme' 'libglvnd' 'libx11' 'libxcursor' 'libxi'
 provides=('gtasa-open-downgrader')
 conflicts=('gtasa-open-downgrader')
 options=('!strip' '!debug')
-source=("gtasa-open-downgrader-${pkgver}-linux-x86_64.tar.gz::$url/releases/download/v0.3.2/gtasa-open-downgrader-linux-x86_64.tar.gz")
-sha256sums=('83d66d640ef63b792aa4606fbeb25f6123053dbdfcba2e872f7a398d15ab64de')
+source=("gtasa-open-downgrader-${pkgver}-linux-x86_64.tar.gz::$url/releases/download/v0.3.3/gtasa-open-downgrader-linux-x86_64.tar.gz")
+sha256sums=('9cb834f565e1ee9d068a72e3cdef446e049e8087ce6b3850f366b6efd57cf0bb')
 
 package() {
     cd "$srcdir/gtasa-open-downgrader"
