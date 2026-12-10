@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=podgents-bin
 _pkgname=PodGents
-pkgver=0.1.0.4
+pkgver=0.1.0.5
 _electronversion=45
 pkgrel=1
 pkgdesc="Turn your coding agents into a team that ships. Source-available, self-hosted multi-agent workspace."
@@ -26,13 +26,13 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.AppImage::${_ghurl}/releases/download/v${pkgver}/PodGents-0.1.0-4-linux-arm64.AppImage")
-source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-0.1.0-4-linux-x86_64.AppImage")
+source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.AppImage::${_ghurl}/releases/download/v${pkgver}/PodGents-0.1.0-5-linux-arm64.AppImage")
+source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-0.1.0-5-linux-x86_64.AppImage")
 sha256sums=('6654c2bc00173d62379a14f7e57afa260f4442e75380b500444705abdf9e0e3e'
-			'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
-			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('dd356d05070ab30347d0c4c3d54ab58ddb5e4a1f22f5474127b6e960f6475efa')
-sha256sums_x86_64=('2470e8898ec42ac20231b9b9a1d300d7740f6ec4691644fb9169e57dfefc26c4')
+            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums_aarch64=('e8093246b081979605cf058fc4866b52271e81b3dcf554abe7a7ff1595e08dbb')
+sha256sums_x86_64=('1d7dc57671dbd9dbef14edd4d128c8135ad76b3ca078b2d0b9ece9e93491b9a6')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
@@ -65,7 +65,7 @@ _delete_other_arch_files() {
 	if [[ ${CARCH} == aarch64 ]]; then
 		_re+='|x64|amd64|x86_64'
 	else
-		_re+='|arm64|aarch64|armv7'
+		_re+='|arm64|aarch64|armv7|armv6'
 	fi
 	find "$(_get_app_dir)" -mindepth 1 -regextype posix-extended \
 		\( -iregex ".*/[^/]*(${_re})[^/]*\$" \
