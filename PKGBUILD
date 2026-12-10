@@ -13,7 +13,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
 changelog=aurutils.changelog
 install=aurutils.install
 sha256sums=('a43270458a3947a34b685db7b9cfada5f5ca25e551dcb9c5aa667045600672b4')
-depends=('git' 'pacutils' 'curl' 'perl' 'perl-json-xs' 'bash')
+depends=('git' 'pacutils' 'curl' 'perl' 'perl-json-xs' 'bash' 'trurl')
 optdepends=('bash-completion: bash completion'
             'zsh: zsh completion'
             'devtools: aur-chroot'

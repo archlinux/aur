@@ -13,6 +13,7 @@ pkgbase = aurutils
 	depends = perl
 	depends = perl-json-xs
 	depends = bash
+	depends = trurl
 	optdepends = bash-completion: bash completion
 	optdepends = zsh: zsh completion
 	optdepends = devtools: aur-chroot
