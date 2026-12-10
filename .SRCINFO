@@ -1,7 +1,7 @@
 pkgbase = ferrumpix-bin
 	pkgdesc = A powerful image editor with layers, RAW processing, image viewing and photo gallery features
 	pkgver = 0.9.98
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/Bitpainter75/FerrumPix
 	arch = x86_64
 	license = GPL-3.0-only
@@ -21,12 +21,12 @@ pkgbase = ferrumpix-bin
 	optdepends = dnglab: convert RAW files to DNG
 	provides = ferrumpix
 	conflicts = ferrumpix
-	noextract = FerrumPix-0.9.98-3-linux-x64.zip
+	noextract = FerrumPix-0.9.98-4-linux-x64.zip
 	options = !strip
-	source = FerrumPix-0.9.98-3-linux-x64.zip::https://github.com/Bitpainter75/FerrumPix/releases/download/latest/FerrumPix-0.9.98-3-linux-x64.zip
+	source = FerrumPix-0.9.98-4-linux-x64.zip::https://github.com/Bitpainter75/FerrumPix/releases/download/latest/FerrumPix-0.9.98-4-linux-x64.zip
 	source = io.github.Bitpainter75.FerrumPix.desktop
 	source = io.github.Bitpainter75.FerrumPix.png
-	sha256sums = 90f5435b533296b563024cd5a4295f4d6a43ef26acdfeb079af846e3043860e5
+	sha256sums = 0d637bb74982c88e38b7a4a5cd5bfa04b7f9646b423e6e23eafeb8e8394afb98
 	sha256sums = 652900c1b3d0442d543be326fc6484b3f8a0eb24e4fbf864233f48bcc6ac24e0
 	sha256sums = 27b9941afcef5738a56f6bd520ab88b9407754c766f5338d67375063510e7b1c
 
