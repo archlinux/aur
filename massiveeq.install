@@ -1,0 +1,14 @@
+post_install() {
+  printf '%s\n' \
+    'MassiveEQ is installed.' \
+    'Launch MassiveEQ from the application menu, or enable its login service with:' \
+    '  systemctl --user enable --now massiveeq.service massiveeq-tray.service' \
+    'Waybar/Omarchy: use the existing tray (expand its drawer on Omarchy).' \
+    'Setup guide: /usr/share/doc/massiveeq/waybar-omarchy.md'
+}
+
+post_remove() {
+  printf '%s\n' \
+    'If the user service is still loaded, disable it with:' \
+    '  systemctl --user disable --now massiveeq.service massiveeq-tray.service'
+}
