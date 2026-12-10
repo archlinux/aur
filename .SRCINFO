@@ -1,12 +1,13 @@
 pkgbase = python-pyvoy
 	pkgdesc = A Python application server implemented in Envoy.
-	pkgver = 1.5.1
+	pkgver = 1.6.0
 	pkgrel = 1
 	url = https://github.com/curioswitch/pyvoy
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	checkdepends = python-anyio
+	checkdepends = python-h2
 	checkdepends = python-opentelemetry-instrumentation-asgi
 	checkdepends = python-opentelemetry-proto
 	checkdepends = python-opentelemetry-sdk
@@ -28,9 +29,9 @@ pkgbase = python-pyvoy
 	depends = python-uvloop
 	depends = libgcc
 	depends = glibc
-	source = pyvoy-1.5.1.tar.gz::https://github.com/curioswitch/pyvoy/archive/refs/tags/v1.5.1.tar.gz
+	source = pyvoy-1.6.0.tar.gz::https://github.com/curioswitch/pyvoy/archive/refs/tags/v1.6.0.tar.gz
 	source = kosoku::git+https://github.com/curioswitch/kosoku.git
-	sha256sums = 90a65d2aca434e97c2e7f240048cbd24f2f78962ec979eacb787ac1383e09a81
+	sha256sums = 0d8077c9bdfe27db6a09ce72fbe30b43cb232909219770859ad06805226ba091
 	sha256sums = SKIP
 
 pkgname = python-pyvoy
