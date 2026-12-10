@@ -1,9 +1,9 @@
 # Maintainer: Faugus <felix.ribeiro@live.com>
 
 pkgname=faugus-launcher
-pkgver=2.6.3
+pkgver=2.6.4
 pkgrel=1
-pkgdesc="A simple and lightweight app for running Windows games using UMU-Launcher"
+pkgdesc="A lightweight and minimalist game launcher"
 arch=('any')
 url="https://github.com/Faugus/faugus-launcher"
 license=('MIT')
