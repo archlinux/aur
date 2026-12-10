@@ -1,6 +1,6 @@
 pkgbase = keshiki-git
 	pkgdesc = Animated wallpaper manager for X11
-	pkgver = 88cc9171
+	pkgver = 2be4b370
 	pkgrel = 1
 	url = https://github.com/Konqi0139/Keshiki.git
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = keshiki-git
 	optdepends = yt-dlp: Download a video to apply it as a wallpaper.
 	optdepends = ffmpegthumbnailer: Extract thumbnails for wallpapers.
 	provides = keshiki
-	source = keshiki-git::git+https://github.com/Konqi0139/Keshiki.git#commit=88cc9171baf936ea3b39410e203733393651cd70
+	source = keshiki-git::git+https://github.com/Konqi0139/Keshiki.git#commit=2be4b370232fedfaf6a892287a4c6010e255c0fa
 	sha256sums = SKIP
 
 pkgname = keshiki-git
