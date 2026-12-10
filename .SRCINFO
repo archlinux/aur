@@ -1,6 +1,6 @@
 pkgbase = sibawayh-bin
 	pkgdesc = The classical Arabic lexicon, with its books (offline)
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
 	url = https://github.com/studentofknowledge1/sibawayh-app
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = sibawayh-bin
 	conflicts = sibawayh
 	options = !strip
 	options = !debug
-	source = Sibawayh_1.0.1_amd64.deb::https://github.com/studentofknowledge1/sibawayh-app/releases/download/v1.0.1/Sibawayh_1.0.1_amd64.deb
-	sha256sums = aaf52c43242f8a62d24923c139b847595dce88be8433b0cef34ee1fb5e0181f1
+	source = Sibawayh_1.0.2_amd64.deb::https://github.com/studentofknowledge1/sibawayh-app/releases/download/v1.0.2/Sibawayh_1.0.2_amd64.deb
+	sha256sums = ecb3275fa1d3033f229c2894bd75eb2a7267fb2892b39ce4f8ea1c7cc25f583a
 
 pkgname = sibawayh-bin

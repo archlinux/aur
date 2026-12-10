@@ -4,7 +4,7 @@
 # they have just built, put beside it (makepkg then downloads nothing). tools/aur.sh copies it to the AUR with the
 # release's sha256 in place of SKIP.
 pkgname=sibawayh-bin
-_ver=1.0.1 # the app's version (src-tauri/tauri.conf.json); tools/package.sh checks they agree
+_ver=1.0.2 # the app's version (src-tauri/tauri.conf.json); tools/package.sh checks they agree
 pkgver=${_ver//-/}
 pkgrel=1
 pkgdesc='The classical Arabic lexicon, with its books (offline)'
@@ -16,7 +16,7 @@ provides=('sibawayh')
 conflicts=('sibawayh')
 options=('!strip' '!debug')
 source=("Sibawayh_${_ver}_amd64.deb::$url/releases/download/v${_ver}/Sibawayh_${_ver}_amd64.deb")
-sha256sums=('aaf52c43242f8a62d24923c139b847595dce88be8433b0cef34ee1fb5e0181f1')
+sha256sums=('ecb3275fa1d3033f229c2894bd75eb2a7267fb2892b39ce4f8ea1c7cc25f583a')
 
 package() {
   bsdtar -xf data.tar.gz -C "$pkgdir"
