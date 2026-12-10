@@ -1,0 +1,21 @@
+pkgbase = bitrate
+	pkgdesc = A simple speedtest app
+	pkgver = 0.6.1
+	pkgrel = 1
+	url = https://github.com/vani-tty1/velocity
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = blueprint-compiler
+	makedepends = meson
+	makedepends = ninja
+	depends = glib2
+	depends = gtk4
+	depends = libadwaita
+	depends = libepoxy
+	depends = libsoup3
+	options = !debug
+	source = bitrate-0.6.1.tar.gz::https://github.com/vani-tty1/velocity/archive/refs/tags/v0.6.1.tar.gz
+	sha256sums = 0028cbdd66b578fc3bff33a5ebaf947e2267731913f5850234088cac339944c9
+
+pkgname = bitrate
