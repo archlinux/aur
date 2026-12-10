@@ -1,6 +1,6 @@
 pkgbase = rg-sens
 	pkgdesc = A fast, customizable system monitoring dashboard for Linux
-	pkgver = 0.9.19
+	pkgver = 0.9.20
 	pkgrel = 1
 	url = https://github.com/hilgardt-collab/rg-Sens
 	install = rg-sens.install
@@ -21,7 +21,7 @@ pkgbase = rg-sens
 	provides = rg-sens
 	conflicts = rg-sens-git
 	options = !lto
-	source = rg-sens-0.9.19.tar.gz::https://github.com/hilgardt-collab/rg-Sens/archive/v0.9.19.tar.gz
-	sha256sums = bbe412707066e08964af76c99707c2fbad33073d495ab2c686478c6d35d1820a
+	source = rg-sens-0.9.20.tar.gz::https://github.com/hilgardt-collab/rg-Sens/archive/v0.9.20.tar.gz
+	sha256sums = 640abff1377a43626210aee54bdda037f9dcc76ee15d02bd01c1411ff7dc019d
 
 pkgname = rg-sens
