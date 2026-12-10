@@ -1,7 +1,7 @@
 # Maintainer: oysterAV contributors
 # shellcheck disable=SC2034
 pkgname=oysterav
-pkgver=0.20.1
+pkgver=0.20.2
 pkgrel=1
 pkgdesc="Linux security orchestrator: oyst-cli backend + oysterAV GTK4 GUI"
 arch=('any')
@@ -34,7 +34,7 @@ optdepends=(
   'uq: security tile and Settings page in the uQ desktop'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('be9a4f453cd07f20383674c3f6397794dc295bfa140c0ed67650302b24e1332c')
+sha256sums=('5e5174ebec6eaf1b83e415d2692ebc8b5a0745e0438bfd270b307a6ae5c290d5')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -72,7 +72,8 @@ EOF
   install -Dm644 -t "$pkgdir/usr/lib/systemd/system" \
     packaging/systemd/oysterav-guard.service packaging/systemd/oysterav-guard.timer \
     packaging/systemd/oysterav-rootkit.service packaging/systemd/oysterav-rootkit.timer \
-    packaging/systemd/oysterav-integrity.service packaging/systemd/oysterav-integrity.timer
+    packaging/systemd/oysterav-integrity.service packaging/systemd/oysterav-integrity.timer \
+    packaging/systemd/background.slice
   install -Dm644 packaging/systemd/oysterav.tmpfiles "$pkgdir/usr/lib/tmpfiles.d/oysterav.conf"
 
   # uQ integration (inert without uQ): uq/README.md lists what each file adds.
