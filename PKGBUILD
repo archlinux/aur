@@ -3,7 +3,7 @@
 
 _pkgbase=vosulay
 pkgname=${_pkgbase}
-pkgver=1.5.2
+pkgver=1.5.3
 pkgrel=1
 pkgdesc='In-game overlay for vosu and tosu-compatible counters'
 arch=('x86_64')
@@ -33,7 +33,9 @@ depends=(
     'wayland'
     'hicolor-icon-theme'
 )
-makedepends=('git' 'cargo')
+# rustup pins the toolchain from rust-toolchain.toml: build.rs expects the OUT_DIR
+# layout of that toolchain, and Arch's current rust nests it one level deeper.
+makedepends=('git' 'rustup')
 options=('!lto' '!strip' '!debug')
 source=("${_pkgbase}::git+${url}.git#tag=v${pkgver}")
 sha256sums=('SKIP')
