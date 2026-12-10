@@ -1,13 +1,13 @@
 pkgbase = mql
 	pkgdesc = Cloud-Native Query - Asset Inventory Framework
-	pkgver = 14.20.0
+	pkgver = 14.20.1
 	pkgrel = 1
 	url = https://mondoo.com
 	arch = x86_64
 	license = BUSL-1.1
 	conflicts = cnquery
 	replaces = cnquery
-	source = https://releases.mondoo.com/mql/14.20.0/mql_14.20.0_linux_amd64.tar.gz
-	sha256sums = cca56e2f158cae79fb29aed306b8562035931fd63420d817e749e9d3f59ba5ff
+	source = https://releases.mondoo.com/mql/14.20.1/mql_14.20.1_linux_amd64.tar.gz
+	sha256sums = 5405c3db075e3aba2aa642e1b5c9ef75dba61a636f10fdb93563130357b61235
 
 pkgname = mql
