@@ -1,6 +1,6 @@
 pkgbase = componentize-py-bin
 	pkgdesc = Build WebAssembly components from Python
-	pkgver = 0.25.1
+	pkgver = 0.26.0
 	pkgrel = 1
 	url = https://github.com/bytecodealliance/componentize-py
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = componentize-py-bin
 	provides = componentize-py
 	conflicts = componentize-py
 	options = !debug
-	source = componentize-py-bin-0.25.1-LICENSE::https://raw.githubusercontent.com/bytecodealliance/componentize-py/v0.25.1/LICENSE
+	source = componentize-py-bin-0.26.0-LICENSE::https://raw.githubusercontent.com/bytecodealliance/componentize-py/v0.26.0/LICENSE
 	sha256sums = 53b9cd9e8a1b8c1db8ef188751263b20ca20ac8e4bef558a7fb6167afaa53a08
-	source_x86_64 = componentize-py-bin-0.25.1-x86_64.tar.gz::https://github.com/bytecodealliance/componentize-py/releases/download/v0.25.1/componentize-py-v0.25.1-linux-amd64.tar.gz
-	sha256sums_x86_64 = 4c799e8f53101c58c57f696039d52e454ba95cd68e7f5eb4a746dca9017fb15b
-	source_aarch64 = componentize-py-bin-0.25.1-aarch64.tar.gz::https://github.com/bytecodealliance/componentize-py/releases/download/v0.25.1/componentize-py-v0.25.1-linux-aarch64.tar.gz
-	sha256sums_aarch64 = f6feee59d4cf4dd46ad019ad95226200882ee0689774a52eaf0df8783695141b
+	source_x86_64 = componentize-py-bin-0.26.0-x86_64.tar.gz::https://github.com/bytecodealliance/componentize-py/releases/download/v0.26.0/componentize-py-v0.26.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 8a65cb80f5cbb0667ec9b696cefdd4aa46d74451c35133469bcc1ec1fdbfe509
+	source_aarch64 = componentize-py-bin-0.26.0-aarch64.tar.gz::https://github.com/bytecodealliance/componentize-py/releases/download/v0.26.0/componentize-py-v0.26.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = f8863a4e4eae4fee1d96b433cd32345301681385cb389b5c2cfc8229eee3ea35
 
 pkgname = componentize-py-bin
