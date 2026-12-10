@@ -2,9 +2,9 @@
 # Prebuilt Linux release package for InventCraft.
 
 pkgname=inventcraft-bin
-pkgver=0.5.7
+pkgver=0.5.9
 pkgrel=2
-pkgdesc='Prebuilt parametric CAD application. A clean-room rewrite of Autodesk Inventor'
+pkgdesc='Parametric CAD for design and metal fabrication; familiar for Autodesk Inventor users'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Artis-98/inventcraft'
 license=('MIT')
@@ -47,8 +47,8 @@ options=('!strip')
 source_x86_64=(
   "InventCraft-${pkgver}-linux-x86_64.tar.gz::https://github.com/Artis-98/inventcraft/releases/download/v${pkgver}/InventCraft-${pkgver}-linux-x86_64.tar.gz"
 )
-sha256sums_x86_64=('3479410e15e634c511cde304781a426d864a2b1bf29241469fa5aba16fc7e919')
-sha256sums_aarch64=('5123cbb6d4c4ad32870b51372671f273e7c76a1773d9ab15fb9d4bd81401f04a')
+sha256sums_x86_64=('9f2e2cbb85b556bf4a6a6a4edb2393e818eb1b24d650d16a6362cbdf2bb8b707')
+sha256sums_aarch64=('74652db49e725632a880c3362cea29f420a7b28a5a0d63dea642b3553c40b5f9')
 
 source_aarch64=(
   "InventCraft-${pkgver}-linux-aarch64.tar.gz::https://github.com/Artis-98/inventcraft/releases/download/v${pkgver}/InventCraft-${pkgver}-linux-aarch64.tar.gz"
