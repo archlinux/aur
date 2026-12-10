@@ -1,6 +1,6 @@
 pkgbase = seq-db-bin
 	pkgdesc = Scalable, high-performance log storage and query database
-	pkgver = 0.84.0
+	pkgver = 0.84.1
 	pkgrel = 1
 	url = https://github.com/ozontech/seq-db
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = seq-db-bin
 	provides = seq-db
 	conflicts = seq-db
 	options = !debug
-	source_x86_64 = seq-db-bin-0.84.0-x86_64.tar.gz::https://github.com/ozontech/seq-db/releases/download/v0.84.0/seq-db_0.84.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 45df55b0b9f06e1a5a941032697d528e001be0108280618bd7eb2eae803a58d7
-	source_aarch64 = seq-db-bin-0.84.0-aarch64.tar.gz::https://github.com/ozontech/seq-db/releases/download/v0.84.0/seq-db_0.84.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 3acbab9e8cc1a3c56b30984abfa5821006861dd1924713698529463a0ef836ed
+	source_x86_64 = seq-db-bin-0.84.1-x86_64.tar.gz::https://github.com/ozontech/seq-db/releases/download/v0.84.1/seq-db_0.84.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 58d229cb884b240b8192f757c0916db77ada4e1a80a49f9d1569c5b9b3243c29
+	source_aarch64 = seq-db-bin-0.84.1-aarch64.tar.gz::https://github.com/ozontech/seq-db/releases/download/v0.84.1/seq-db_0.84.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = c13aab4ff93e2094c1a693d75cc6a031a4313f2ac5a38fd13e6289497d569394
 
 pkgname = seq-db-bin
