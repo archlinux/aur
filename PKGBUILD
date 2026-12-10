@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=cadmpeg-bin
-pkgver=0.7.1
+pkgver=0.7.2
 pkgrel=1
 pkgdesc="Convert between CAD formats"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/cadmpeg-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::${_dl}/cadmpeg-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('00d1827f7cd077190033d56ac832a79acbe0953ee323f2f6387aa124ab15c7b7')
-sha256sums_aarch64=('3fbaf35d92e50c2ce0561afbe54d4da54538de46731b24e42a742ff88e09526f')
+sha256sums_x86_64=('508aaa1c25a73c3c9675d768571bb6f5a2a8b1abbf466b68ad44df1888affeb4')
+sha256sums_aarch64=('eba8bb7a8d4c5e1271253fe1761784adc55bd3b41b991ba2cfbe6df308cfab12')
 
 package() {
   local _dir
