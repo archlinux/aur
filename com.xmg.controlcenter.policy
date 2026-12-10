@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>XMG Control Center</vendor>
+  <action id="com.xmg.controlcenter.set">
+    <description>Change laptop settings (power profile, CPU, fans, battery limit, keyboard keys, camera, touchpad)</description>
+    <message>XMG Control Center wants to change a hardware setting</message>
+    <icon_name>xmg-control-center</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/xmg-control-center/helper</annotate>
+  </action>
+  <action id="com.xmg.controlcenter.firmware">
+    <description>Back up or update the BIOS</description>
+    <message>XMG Control Center wants to read or update the BIOS firmware</message>
+    <icon_name>xmg-control-center</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/xmg-control-center/helper-firmware</annotate>
+  </action>
+</policyconfig>
+

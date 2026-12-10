@@ -1,0 +1,18 @@
+[Unit]
+Description=XMG Control Center service (restore settings, fan curve, AC/battery profiles)
+After=systemd-modules-load.service
+Wants=systemd-modules-load.service
+# no ordering against power-profiles-daemon: on CachyOS it starts after multi-user.target,
+# which would form a boot ordering cycle; xmg-ccd waits for it by itself instead
+
+[Service]
+Type=simple
+ExecStart=/usr/lib/xmg-control-center/xmg-ccd
+Restart=on-failure
+RestartSec=5
+# xmg-ccd sets the fans back to automatic when it stops
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target
+

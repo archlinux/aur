@@ -1,0 +1,339 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: MIT
+# xmg-ccd - XMG Control Center daemon (systemd: xmg-ccd.service, root)
+#   * applies /etc/xmg-control-center/settings.json at boot and after resume
+#     (/usr/lib/systemd/system-sleep/xmg-ccd restarts the service)
+#   * switches the power profile when the adapter is plugged/unplugged (if enabled)
+#   * drives the fans along the user's curve when the fan mode is "curve";
+#     falls back to the EC's automatic mode on any error and when it stops
+#   * owns the keyboard: applies the saved (or the "shown now") profile and streams the software
+#     animations at 20 frames/s. SIGUSR1 = the profile changed, SIGUSR2 = re-apply it.
+import json
+import os
+import queue
+import signal
+import struct
+import sys
+import threading
+import time
+
+sys.path.insert(0, os.environ.get("XMGCC_LIB", "/usr/lib/xmg-control-center"))
+import anim  # noqa: E402
+import ctl  # noqa: E402
+import hw  # noqa: E402
+import kbd  # noqa: E402
+
+INTERVAL = 2.0
+running = True
+wake = threading.Event()
+kbd_flag = {"changed": False, "force": False}
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def stop(*_):
+    global running
+    running = False
+    wake.set()
+
+
+def on_usr1(*_):
+    kbd_flag["changed"] = True
+    wake.set()
+
+
+def on_usr2(*_):
+    kbd_flag["force"] = True
+    wake.set()
+
+
+def mtime():
+    try:
+        return os.stat(hw.P(hw.SETTINGS)).st_mtime
+    except OSError:
+        return 0
+
+
+def curve_duty(curve, t):
+    if t <= curve[0][0]:
+        return curve[0][1]
+    for (t0, d0), (t1, d1) in zip(curve, curve[1:]):
+        if t <= t1:
+            return d0 + (d1 - d0) * (t - t0) / float(t1 - t0 or 1)
+    return 100
+
+
+class Fans:
+    def __init__(self):
+        self.active = False
+        self.last = None
+
+    def auto(self):
+        h = hw.hwmon_by_name("qc71_laptop.hwmon.pwm")
+        if h and self.active:
+            hw.wr(h + "/pwm1_enable", 2)
+            log("fans: back to automatic")
+        self.active = False
+        self.last = None
+
+    def tick(self, curve):
+        h = hw.hwmon_by_name("qc71_laptop.hwmon.pwm")
+        if not h:
+            self.active = False
+            return
+        t = hw.temps_summary()
+        temps = [v for v in (t.get("ec_cpu"), t.get("ec_gpu"), t.get("cpu")) if v]
+        if not temps:
+            log("fans: no temperature readable - automatic mode")
+            self.auto()
+            return
+        temp = max(temps)
+        duty = curve_duty(curve, temp)
+        if temp >= 92:
+            duty = 100
+        # hysteresis: go down only by more than 5 % at a time
+        if self.last is not None and self.last - 5 < duty < self.last:
+            duty = self.last
+        if not self.active:
+            if hw.wr(h + "/pwm1_enable", 1):
+                log("fans: manual mode refused - staying automatic")
+                return
+            self.active = True
+            log("fans: following the curve")
+        pwm = int(round(255 * duty / 100.0))
+        errs = [hw.wr(p, pwm) for p in hw.g(h + "/pwm[0-9]")]
+        if any(errs):
+            log("fans: writing pwm failed (%s) - automatic mode" % errs[0])
+            self.auto()
+            return
+        self.last = duty
+
+
+class Keyboard:
+    """applies keyboard profiles and runs software animations in a thread"""
+
+    def __init__(self):
+        self.key = None
+        self.thread = None
+        self.halt = threading.Event()
+
+    @staticmethod
+    def wanted(s):
+        try:
+            with open(ctl.KBD_RUN) as f:
+                return json.load(f), False          # shown now, not kept
+        except (OSError, ValueError):
+            return s.get("keyboard"), True
+
+    def stop_anim(self):
+        if self.thread and self.thread.is_alive():
+            self.halt.set()
+            self.thread.join(5)
+        self.thread = None
+        self.halt = threading.Event()
+
+    def sync(self, s, force=False):
+        prof, keep = self.wanted(s)
+        key = json.dumps([prof, keep], sort_keys=True)
+        running_anim = self.thread is not None and self.thread.is_alive()
+        if key == self.key and not force and (running_anim or not prof or prof.get("mode") != "anim"):
+            return
+        self.stop_anim()
+        self.key = key
+        if not prof:
+            return
+        if prof.get("mode") == "anim":
+            log("keyboard: animation %s" % prof.get("anim"))
+            self.thread = threading.Thread(target=self.animate, args=(prof, self.halt), daemon=True)
+            self.thread.start()
+            return
+        for attempt in range(2):
+            try:
+                kbd.apply(prof, save=keep)
+                log("keyboard: %s profile applied%s" % (prof.get("mode"), "" if keep else " (not kept)"))
+                return
+            except kbd.KbdError as e:
+                log("keyboard:", e)
+                if "no ITE" in str(e):
+                    return
+                time.sleep(1)
+
+    def animate(self, prof, halt):
+        sensors = anim.Sensors()
+        sess, t0, err = None, time.monotonic(), None
+        frame = 1.0 / anim.FPS
+        while not halt.is_set():
+            try:
+                if sess is None:
+                    sess = kbd.Session(prof.get("brightness", 35))
+                    err = None
+                sess.frame(anim.render(prof, time.monotonic() - t0, sensors.get()))
+                halt.wait(frame)
+            except Exception as e:      # noqa: BLE001 - unplugged, suspended, busy: retry later
+                if str(e) != err:
+                    log("keyboard animation:", e)
+                    err = str(e)
+                if sess is not None:
+                    sess.close()
+                    sess = None
+                halt.wait(5)
+        if sess is not None:
+            sess.close()
+
+
+KEY_KBDILLUMDOWN, KEY_KBDILLUMUP, KEY_PERFORMANCE = 229, 230, 0x2BD
+HOTKEY_DEVICE = "QC71 laptop input device"     # from the qc71_laptop driver (WMI hotkeys)
+EVENT = struct.Struct("llHHi")                  # struct input_event on 64-bit
+keyq = queue.Queue()
+
+
+class Hotkeys(threading.Thread):
+    """reads the EC driver's input device: keyboard-light keys and the performance button"""
+
+    def __init__(self):
+        super().__init__(daemon=True)
+
+    @staticmethod
+    def device():
+        for ev in hw.g("/sys/class/input/event*"):
+            if hw.rd(ev + "/device/name") == HOTKEY_DEVICE:
+                return hw.P("/dev/input/" + os.path.basename(ev))
+        return None
+
+    def run(self):
+        told = False
+        while running:
+            path = self.device()
+            if not path:
+                if not told:
+                    log("hotkeys: no '%s' (qc71_laptop not loaded?) - waiting" % HOTKEY_DEVICE)
+                    told = True
+                time.sleep(15)
+                continue
+            log("hotkeys: listening on %s" % path)
+            told = False
+            try:
+                with open(path, "rb", buffering=0) as f:
+                    while running:
+                        data = f.read(EVENT.size)
+                        if len(data) < EVENT.size:
+                            break
+                        _, _, etype, code, value = EVENT.unpack(data)
+                        if etype == 1 and value == 1 and code in (KEY_KBDILLUMDOWN, KEY_KBDILLUMUP, KEY_PERFORMANCE):
+                            keyq.put(code)
+                            wake.set()
+            except OSError as e:
+                log("hotkeys:", e)
+                time.sleep(5)
+
+
+PROFILE_CYCLE = ["silent", "balanced", "performance", "overboost"]
+
+
+def handle_key(code, s, keyboard):
+    if code == KEY_PERFORMANCE:
+        cur = s["profile"] if s["profile"] in PROFILE_CYCLE else "balanced"
+        nxt = PROFILE_CYCLE[(PROFILE_CYCLE.index(cur) + 1) % len(PROFILE_CYCLE)]
+        s = ctl.update(profile=nxt, auto_profile={"enabled": False})
+        log("performance button: profile %s" % nxt)
+        for p in ctl.apply_profile(nxt, s):
+            log("profile:", p)
+        return
+    prof, keep = keyboard.wanted(s)
+    prof = dict(prof or {"mode": "mono", "rgb": [141, 198, 63], "brightness": 0})
+    if prof.get("mode") == "off":
+        prof = dict(s.get("keyboard") or {}) if (s.get("keyboard") or {}).get("mode") not in (None, "off") \
+            else {"mode": "mono", "rgb": [141, 198, 63]}
+        prof["brightness"] = 0
+    b = int(prof.get("brightness", 25)) + (5 if code == KEY_KBDILLUMUP else -5)
+    prof["brightness"] = max(0, min(50, b))
+    log("keyboard light key: brightness %d" % prof["brightness"])
+    if keep:
+        ctl.update(keyboard=prof)
+    else:
+        with open(ctl.KBD_RUN, "w") as f:
+            json.dump(prof, f)
+    keyboard.sync(hw.load_settings())
+
+
+def main():
+    signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGINT, stop)
+    signal.signal(signal.SIGUSR1, on_usr1)
+    signal.signal(signal.SIGUSR2, on_usr2)
+    s = hw.load_settings()
+    if not hw.qc71_loaded():
+        hw.run(["modprobe", "qc71_laptop"], timeout=30)
+    problems = ctl.restore(s)
+    for p in problems:
+        log("restore:", p)
+    # power-profiles-daemon usually starts later in the boot: apply the profile again once it is up
+    ppd_wait = time.monotonic() + 300 if any("power-profiles-daemon" in p for p in problems) else 0
+    seen, ac = mtime(), hw.on_ac()
+    fans = Fans()
+    keyboard = Keyboard()
+    keyboard.sync(s, force=True)
+    if s.get("hotkeys", True):
+        Hotkeys().start()
+    while running:
+        try:
+            m = mtime()
+            if m != seen:
+                seen, s = m, hw.load_settings()
+                if s["fan"].get("mode") != "curve":
+                    fans.active = False      # the helper already set auto / boost
+            while not keyq.empty():
+                handle_key(keyq.get(), s, keyboard)
+                s = hw.load_settings()
+                seen = mtime()
+            if kbd_flag["changed"] or kbd_flag["force"]:
+                force = kbd_flag["force"]
+                kbd_flag["changed"] = kbd_flag["force"] = False
+                s = hw.load_settings()
+                keyboard.sync(s, force=force)
+            if ppd_wait and time.monotonic() < ppd_wait and hw.ppd_profiles()[1]:
+                ppd_wait = 0
+                name = s["profile"]
+                if s["auto_profile"].get("enabled"):
+                    name = s["auto_profile"]["ac" if hw.on_ac() else "battery"]
+                log("power-profiles-daemon is up: applying profile %s" % name)
+                for p in ctl.apply_profile(name, s):
+                    log("profile:", p)
+            elif ppd_wait and time.monotonic() >= ppd_wait:
+                ppd_wait = 0
+                log("power-profiles-daemon did not appear within 5 minutes - profiles set CPU options only")
+            now_ac = hw.on_ac()
+            if now_ac != ac:
+                ac = now_ac
+                if s["auto_profile"].get("enabled"):
+                    name = s["auto_profile"]["ac" if ac else "battery"]
+                    log("power source changed (%s): profile %s" % ("AC" if ac else "battery", name))
+                    for p in ctl.apply_profile(name, s):
+                        log("profile:", p)
+            if s["fan"].get("mode") == "curve":
+                try:
+                    fans.tick(ctl.validate_curve(s["fan"]["curve"]))
+                except Exception as e:      # noqa: BLE001 - never leave the fans in manual on errors
+                    log("fans:", e)
+                    fans.auto()
+        except Exception:      # noqa: BLE001 - one bad iteration must not stop the service
+            import traceback
+            log("error:", traceback.format_exc().strip())
+        wake.wait(INTERVAL)
+        wake.clear()
+    keyboard.stop_anim()
+    fans.auto()
+
+
+if __name__ == "__main__":
+    if os.geteuid() != 0:
+        sys.exit("xmg-ccd must run as root")
+    try:
+        main()
+    except Exception:          # noqa: BLE001 - leave the reason in the journal
+        import traceback
+        log("fatal:", traceback.format_exc().strip())
+        raise
+

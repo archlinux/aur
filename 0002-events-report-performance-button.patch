@@ -1,0 +1,14 @@
+From: XMG Control Center packaging
+Subject: [PATCH] events: report the performance mode button as KEY_PERFORMANCE
+
+--- a/events.c
++++ b/events.c
+@@ -55,6 +55,7 @@
+ 	 * handled automatically when it automatic mode
+ 	 */
+ 	{ KE_KEY,    0xa4, { KEY_RFKILL }},
++	{ KE_KEY,    0xb0, { KEY_PERFORMANCE }},	/* performance mode button */
+ 	{ KE_KEY,    0xb1, { KEY_KBDILLUMDOWN }},
+ 	{ KE_KEY,    0xb2, { KEY_KBDILLUMUP }},
+ 	{ KE_KEY,    0xb8, { KEY_FN_ESC }},
+

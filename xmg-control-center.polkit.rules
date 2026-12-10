@@ -1,0 +1,9 @@
+// everyday settings: no password for the logged-in wheel user at the local seat
+// (the BIOS actions always ask)
+polkit.addRule(function (action, subject) {
+    if (action.id == "com.xmg.controlcenter.set" &&
+        subject.local && subject.active && subject.isInGroup("wheel")) {
+        return polkit.Result.YES;
+    }
+});
+

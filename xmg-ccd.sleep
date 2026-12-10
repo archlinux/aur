@@ -1,0 +1,6 @@
+#!/bin/sh
+# after suspend / hibernate: re-apply the saved settings (the EC forgets some of them)
+case "$1" in
+    post) systemctl --no-block try-restart xmg-ccd.service ;;
+esac
+

@@ -1,0 +1,25 @@
+post_install() {
+    cat <<'EOF'
+:: XMG Control Center - three steps to finish the setup:
+   1. Load the EC driver (fans, charge limit, Fn lock); it also loads at every boot:
+        sudo modprobe qc71_laptop
+      DKMS builds it for every kernel that has its headers installed
+      (e.g. linux-cachyos-headers, linux-headers).
+   2. Start the background service now and at every boot (keyboard animations,
+      fan curve, restoring your settings after boot and resume):
+        sudo systemctl enable --now xmg-ccd.service
+   3. Log out and in once: the udev rule then lets your user drive the RGB keyboard.
+   The app shows a yellow bar with a "Start and enable at boot" button while the
+   service is off.
+EOF
+}
+
+post_upgrade() {
+    # a running service picks up the new version; an off service stays off
+    systemctl try-restart xmg-ccd.service 2>/dev/null || true
+}
+
+pre_remove() {
+    # xmg-ccd puts the fans back on automatic when it stops
+    systemctl disable --now xmg-ccd.service 2>/dev/null || true
+}

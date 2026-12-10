@@ -1,0 +1,124 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: MIT
+# XMG Control Center firmware helper - root through pkexec, polkit action com.xmg.controlcenter.firmware
+# (administrator password every time). Only two things are done here:
+#   backup                      read the BIOS region with flashrom into ~/XMG-BIOS-backups (read only)
+#   capsule FILE [--allow-older] hand a vendor UEFI capsule (.cap) to fwupd; the firmware itself
+#                               flashes it on the next reboot and refuses versions below
+#                               its lowest supported version (see the ESRT shown in the app)
+# Nothing here writes the SPI flash directly.
+import datetime
+import json
+import os
+import pwd
+import shutil
+import subprocess
+import sys
+
+sys.path.insert(0, os.environ.get("XMGCC_LIB", "/usr/lib/xmg-control-center"))
+import hw  # noqa: E402
+
+
+def die(msg, code=1):
+    print(msg, file=sys.stderr)
+    sys.exit(code)
+
+
+def user():
+    uid = os.environ.get("PKEXEC_UID", "")
+    if not uid.isdigit():
+        die("run through pkexec")
+    return pwd.getpwuid(int(uid))
+
+
+def battery_ok():
+    b = hw.battery()
+    if not hw.on_ac():
+        die("connect the power adapter first")
+    if b and b.get("capacity") and int(b["capacity"]) < 30:
+        die("charge the battery to at least 30 % first")
+
+
+def backup():
+    if not shutil.which("flashrom"):
+        die("flashrom is not installed (sudo pacman -S flashrom)")
+    u = user()
+    ver = hw.dmi()["bios_version"] or "unknown"
+    dest = os.path.join(u.pw_dir, "XMG-BIOS-backups")
+    os.makedirs(dest, exist_ok=True)
+    stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    out = os.path.join(dest, "bios-%s-%s.bin" % (ver, stamp))
+    tries = [["flashrom", "-p", "internal", "--ifd", "-i", "bios", "-r", out],
+             ["flashrom", "-p", "internal", "-r", out]]
+    log = ""
+    for cmd in tries:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+        log += "$ %s\n%s%s\n" % (" ".join(cmd), p.stdout, p.stderr)
+        if p.returncode == 0 and os.path.exists(out) and os.path.getsize(out) > 0:
+            break
+    else:
+        print(log)
+        die("flashrom could not read the flash chip (the chipset may lock reading; this is common "
+            "and harmless). Nothing was changed.")
+    sha = subprocess.run(["sha256sum", out], capture_output=True, text=True).stdout.split()[0]
+    with open(out + ".txt", "w") as f:
+        f.write("BIOS %s\nboard %s\nsha256 %s\n\n%s" % (ver, hw.dmi()["board_name"], sha, log))
+    for x in (dest, out, out + ".txt"):
+        os.chown(x, u.pw_uid, u.pw_gid)
+    print(out)
+
+
+def fwupd_system_device():
+    """the fwupd device id of the UEFI system firmware (capsule plugin)"""
+    p = subprocess.run(["fwupdtool", "get-devices", "--json"], capture_output=True, text=True, timeout=120)
+    try:
+        data = json.loads(p.stdout)
+    except ValueError:
+        return None
+    stack = list(data.get("Devices", []))
+    while stack:
+        dev = stack.pop()
+        stack += dev.get("Children", []) or []
+        if dev.get("Plugin") == "uefi_capsule" and "internal" in " ".join(dev.get("Flags", []) or []):
+            return dev.get("DeviceId")
+    return None
+
+
+def capsule(path, older):
+    if not shutil.which("fwupdtool"):
+        die("fwupd is not installed (sudo pacman -S fwupd)")
+    path = os.path.realpath(path)
+    if not os.path.isfile(path):
+        die("no such file: " + path)
+    size = os.path.getsize(path)
+    if not 64 * 1024 <= size <= 64 * 1024 * 1024:
+        die("this does not look like a firmware capsule (size %d bytes)" % size)
+    if not hw.esrt():
+        die("this firmware publishes no ESRT table, so it does not accept UEFI capsules from the OS. "
+            "Use the vendor's F7 / USB method shown on the BIOS page.")
+    battery_ok()
+    dev = fwupd_system_device()
+    if not dev:
+        die("fwupd does not list the system firmware as updatable (uefi_capsule plugin). "
+            "Check: fwupdtool get-devices --plugins uefi_capsule")
+    cmd = ["fwupdtool", "install-blob", path, dev, "--no-reboot-check"]
+    if older:
+        cmd += ["--allow-older", "--allow-reinstall"]
+    p = subprocess.run(cmd, capture_output=True, text=True, timeout=900, input="y\n")
+    print(p.stdout + p.stderr)
+    if p.returncode:
+        die("fwupd refused the capsule (see above). Nothing was flashed.")
+    print("The update is staged. Keep the adapter connected and restart; the firmware flashes it during boot.")
+
+
+if __name__ == "__main__":
+    if os.geteuid() != 0:
+        die("must run as root (pkexec)", 2)
+    a = sys.argv[1:]
+    if a[:1] == ["backup"] and len(a) == 1:
+        backup()
+    elif a[:1] == ["capsule"] and len(a) in (2, 3) and (len(a) == 2 or a[2] == "--allow-older"):
+        capsule(a[1], len(a) == 3)
+    else:
+        die("usage: helper-firmware backup | capsule FILE [--allow-older]")
+

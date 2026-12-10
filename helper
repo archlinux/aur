@@ -1,0 +1,235 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: MIT
+# XMG Control Center helper - runs as root through pkexec (polkit action com.xmg.controlcenter.set:
+# no password for active local users in the wheel group). Every argument is validated here;
+# the GUI never writes to sysfs itself.
+import json
+import os
+import sys
+
+sys.path.insert(0, os.environ.get("XMGCC_LIB", "/usr/lib/xmg-control-center"))
+import ctl  # noqa: E402
+import hw  # noqa: E402
+
+ONOFF = {"on": True, "off": False, "1": True, "0": False}
+
+
+def onoff(v):
+    if v not in ONOFF:
+        raise ctl.Err("expected on/off, got %r" % v)
+    return ONOFF[v]
+
+
+def jarg(v, limit=65536):
+    if len(v) > limit:
+        raise ctl.Err("argument too long")
+    try:
+        return json.loads(v)
+    except ValueError as e:
+        raise ctl.Err("bad JSON: %s" % e)
+
+
+def valid_kbd(p):
+    if not isinstance(p, dict) or p.get("mode") not in ("off", "mono", "perkey", "effect", "anim"):
+        raise ctl.Err("bad keyboard profile")
+    allowed = {"mode", "rgb", "rgb2", "random", "brightness", "base", "keys", "effect", "anim", "speed",
+               "direction", "reactive", "name"}
+    if set(p) - allowed:
+        raise ctl.Err("unknown keys in keyboard profile")
+    if p["mode"] == "anim":
+        import anim
+        if p.get("anim") not in anim.EFFECTS:
+            raise ctl.Err("unknown animation")
+    for k in ("rgb", "rgb2", "base"):
+        if k in p and p[k] is not None and (not isinstance(p[k], list) or len(p[k]) != 3 or
+                                             not all(isinstance(x, int) and 0 <= x <= 255 for x in p[k])):
+            raise ctl.Err("bad colour " + k)
+    if "keys" in p and (not isinstance(p["keys"], dict) or len(p["keys"]) > 200):
+        raise ctl.Err("bad key map")
+    return p
+
+
+def kbd_direct(p, save):
+    """no service running: apply a still profile right here (as root)"""
+    import kbd
+    if p and p.get("mode") == "anim":
+        print("note: animated effects run in the xmg-ccd service - sudo systemctl enable --now xmg-ccd")
+    if p:
+        kbd.apply(p, save=save)
+
+
+def to_custom(**changes):
+    """a single CPU tweak turns the active profile into "custom", starting from its values"""
+    st = hw.load_settings()
+    base = ctl.profile_values(st["profile"], st)
+    base.pop("fan", None)
+    base.pop("reduced_duty", None)
+    base.update(changes)
+    ctl.update(profile="custom", custom=base)
+
+
+def main(a):
+    if not a:
+        raise ctl.Err("no command")
+    cmd, args = a[0], a[1:]
+    need = {"governor": 1, "epp": 1, "turbo": 1, "perf": 2, "ppd": 1, "profile": 1, "custom-profile": 1,
+            "auto-profile": 3, "fan-mode": 1, "fan-curve": 1, "fan-flag": 2, "charge-limit": 1, "qc71": 2,
+            "lightbar": 1, "camera": 1, "touchpad": 1, "wifi-powersave": 1, "keyboard-save": 1, "keyboard-run": 1, "service": 1, "aspm": 1, "nvidia-rtd3": 1, "hotkeys": 1, "bios-read": 0, "load-module": 0, "restore": 0}
+    if cmd not in need:
+        raise ctl.Err("unknown command " + cmd)
+    if len(args) != need[cmd]:
+        raise ctl.Err("%s needs %d argument(s)" % (cmd, need[cmd]))
+
+    if cmd == "governor":
+        ctl.set_governor(args[0])
+        to_custom(governor=args[0])
+    elif cmd == "epp":
+        ctl.set_epp(args[0])
+        to_custom(epp=args[0])
+    elif cmd == "turbo":
+        ctl.set_turbo(onoff(args[0]))
+        to_custom(turbo=onoff(args[0]))
+    elif cmd == "perf":
+        ctl.set_perf(args[0], args[1])
+        to_custom(min_perf=int(args[0]), max_perf=int(args[1]))
+    elif cmd == "ppd":
+        r = ctl.set_ppd(args[0])
+        if r:
+            raise ctl.Err(r)
+    elif cmd == "profile":
+        if args[0] not in list(hw.PROFILES) + ["custom"]:
+            raise ctl.Err("unknown profile")
+        s = ctl.update(profile=args[0], auto_profile={"enabled": False})
+        for p in ctl.apply_profile(args[0], s):
+            print("note:", p)
+    elif cmd == "custom-profile":
+        v = jarg(args[0])
+        keys = {"ppd", "governor", "epp", "turbo", "min_perf", "max_perf"}
+        if not isinstance(v, dict) or set(v) - keys:
+            raise ctl.Err("bad custom profile")
+        s = ctl.update(custom=v, profile="custom")
+        for p in ctl.apply_profile("custom", s):
+            print("note:", p)
+    elif cmd == "auto-profile":
+        names = list(hw.PROFILES) + ["custom"]
+        if args[1] not in names or args[2] not in names:
+            raise ctl.Err("unknown profile")
+        s = ctl.update(auto_profile={"enabled": onoff(args[0]), "ac": args[1], "battery": args[2]})
+        if onoff(args[0]):
+            for p in ctl.apply_profile(args[1] if hw.on_ac() else args[2], s):
+                print("note:", p)
+    elif cmd == "fan-mode":
+        ctl.fan_mode(args[0])
+        ctl.update(fan={"mode": args[0]})
+    elif cmd == "fan-curve":
+        pts = ctl.validate_curve(jarg(args[0]))
+        ctl.update(fan={"curve": pts})
+    elif cmd == "fan-flag":
+        if args[0] not in ("reduced_duty", "always_on"):
+            raise ctl.Err("unknown fan flag")
+        ctl.fan_flag(args[0], onoff(args[1]))
+        ctl.update(fan={args[0]: onoff(args[1])})
+    elif cmd == "charge-limit":
+        ctl.charge_limit(args[0])
+        ctl.update(charge_limit=int(args[0]))
+    elif cmd == "qc71":
+        ctl.qc71_flag(args[0], onoff(args[1]))
+        if args[0] != "fn_lock_switch":
+            ctl.update(**{args[0]: onoff(args[1])})
+    elif cmd == "lightbar":
+        v = jarg(args[0])
+        if not isinstance(v, dict) or set(v) - {"on", "color", "rainbow", "s3"}:
+            raise ctl.Err("bad lightbar settings")
+        ctl.lightbar(v.get("on"), v.get("color"), v.get("rainbow"), v.get("s3"))
+        old = hw.load_settings().get("lightbar") or {}
+        old.update(v)
+        ctl.update(lightbar=old)
+    elif cmd == "camera":
+        ctl.camera(onoff(args[0]))
+        ctl.update(camera_enabled=onoff(args[0]))
+    elif cmd == "touchpad":
+        ctl.touchpad(onoff(args[0]))
+        ctl.update(touchpad_enabled=onoff(args[0]))
+    elif cmd == "wifi-powersave":
+        ctl.wifi_powersave(onoff(args[0]))
+        ctl.update(wifi_powersave=onoff(args[0]))
+    elif cmd in ("keyboard-save", "keyboard-run"):
+        v = jarg(args[0])
+        v = None if v is None else valid_kbd(v)
+        if cmd == "keyboard-save":
+            ctl.update(keyboard=v)
+            try:
+                os.unlink(ctl.KBD_RUN)
+            except OSError:
+                pass
+        else:
+            os.makedirs(os.path.dirname(ctl.KBD_RUN), mode=0o755, exist_ok=True)
+            tmp = ctl.KBD_RUN + ".tmp"
+            with open(tmp, "w") as f:
+                json.dump(v, f)
+            os.chmod(tmp, 0o644)
+            os.replace(tmp, ctl.KBD_RUN)
+        if not ctl.signal_service("SIGUSR1"):
+            import kbd
+            try:
+                kbd_direct(v, cmd == "keyboard-save")
+            except kbd.KbdError as e:
+                raise ctl.Err(str(e))
+    elif cmd == "service":
+        acts = {"enable": ["enable", "--now"], "disable": ["disable", "--now"], "restart": ["restart"],
+                "start": ["start"], "boot-on": ["enable"], "boot-off": ["disable"]}
+        if args[0] not in acts:
+            raise ctl.Err("service: enable, disable, start, restart, boot-on or boot-off")
+        hw.run(["systemctl", "daemon-reload"], timeout=30)
+        rc, out = hw.run(["systemctl"] + acts[args[0]] + ["xmg-ccd.service"], timeout=60)
+        if rc:
+            raise ctl.Err(out.strip() or "systemctl failed")
+        if args[0] in ("enable", "start", "restart"):
+            import time
+            time.sleep(1.5)                       # did it stay up?
+            if hw.run(["systemctl", "is-active", "--quiet", "xmg-ccd.service"])[0] != 0:
+                log = hw.run(["journalctl", "-b", "-u", "xmg-ccd.service", "-n", "15", "--no-pager"])[1]
+                raise ctl.Err("xmg-ccd started but stopped again:\n" + log.strip())
+    elif cmd == "aspm":
+        ctl.set_aspm(args[0])
+        ctl.update(aspm_policy=args[0])
+    elif cmd == "nvidia-rtd3":
+        for n in ctl.nvidia_rtd3(onoff(args[0])):
+            print("note:", n)
+    elif cmd == "hotkeys":
+        ctl.update(hotkeys=onoff(args[0]))
+        ctl.restart_daemon()
+    elif cmd == "bios-read":
+        # read-only: the Linux-relevant BIOS 0158 settings from the live Setup variable
+        if ".0158." not in (hw.dmi()["bios_version"] or ""):
+            raise ctl.Err("these offsets are for BIOS 0158 only (this is %s)" % hw.dmi()["bios_version"])
+        try:
+            with open(hw.P(hw.SETUP_VAR), "rb") as f:
+                raw = f.read()[4:]
+        except OSError as e:
+            raise ctl.Err("the BIOS does not expose its Setup variable to Linux (%s)" % e.strerror)
+        if len(raw) != 0x1345:
+            raise ctl.Err("unexpected Setup variable size %d (expected 4933) - not reading it" % len(raw))
+        print(json.dumps(hw.bios_linux_values(raw)))
+    elif cmd == "load-module":
+        ctl.load_module()
+        ctl.restart_daemon()
+    elif cmd == "restore":
+        for p in ctl.restore():
+            print("note:", p)
+        ctl.signal_service("SIGUSR2")      # the service re-applies the keyboard
+
+
+if __name__ == "__main__":
+    if os.geteuid() != 0:
+        print("xmg-control-center helper: must run as root (pkexec)", file=sys.stderr)
+        sys.exit(2)
+    try:
+        main(sys.argv[1:])
+    except ctl.Err as e:
+        print(str(e), file=sys.stderr)
+        sys.exit(1)
+    except (ValueError, TypeError, KeyError) as e:
+        print("invalid input: %s" % e, file=sys.stderr)
+        sys.exit(1)
+

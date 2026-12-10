@@ -1,0 +1,4 @@
+# ITE 8291 rev 0.03 RGB keyboard controller (Intel LAPQC71 / XMG): the user at the
+# active seat may drive it without root (XMG Control Center, ite8291r3-ctl)
+ACTION=="add|change", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="048d", ATTR{idProduct}=="ce00|6004|6006|600b", TAG+="uaccess"
+

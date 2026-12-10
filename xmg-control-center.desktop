@@ -1,0 +1,39 @@
+[Desktop Entry]
+Type=Application
+Name=XMG Control Center
+GenericName=Laptop control center
+GenericName[de]=Laptop-Kontrollzentrum
+GenericName[ro]=Centru de control laptop
+GenericName[ru]=Центр управления ноутбуком
+GenericName[es]=Centro de control del portátil
+GenericName[fr]=Centre de contrôle du portable
+Comment=Keyboard lighting, power profiles, CPU, fans, battery, wireless, camera, touchpad and BIOS
+Comment[de]=Tastaturbeleuchtung, Energieprofile, CPU, Lüfter, Akku, Drahtlos, Kamera, Touchpad und BIOS
+Comment[ro]=Iluminare tastatură, profiluri de energie, CPU, ventilatoare, baterie, wireless, cameră, touchpad și BIOS
+Comment[ru]=Подсветка клавиатуры, профили питания, ЦП, вентиляторы, батарея, беспроводная связь, камера, тачпад и BIOS
+Comment[es]=Iluminación del teclado, perfiles de energía, CPU, ventiladores, batería, inalámbrico, cámara, touchpad y BIOS
+Comment[fr]=Éclairage du clavier, profils d'énergie, CPU, ventilateurs, batterie, sans fil, caméra, pavé tactile et BIOS
+Exec=/usr/bin/xmg-control-center %U
+Icon=xmg-control-center
+Terminal=false
+Categories=Qt;KDE;Settings;HardwareSettings;
+Keywords=xmg;schenker;fan;keyboard;rgb;backlight;battery;charge;governor;cpu;turbo;power;profile;bios;camera;touchpad;wifi;bluetooth;nvidia;aspm;linux;hotkeys;language;
+StartupWMClass=xmg-control-center
+Actions=power;fans;keyboard;battery;
+
+[Desktop Action power]
+Name=Power and CPU
+Exec=/usr/bin/xmg-control-center power
+
+[Desktop Action fans]
+Name=Fans
+Exec=/usr/bin/xmg-control-center fans
+
+[Desktop Action keyboard]
+Name=Keyboard
+Exec=/usr/bin/xmg-control-center keyboard
+
+[Desktop Action battery]
+Name=Battery
+Exec=/usr/bin/xmg-control-center battery
+
