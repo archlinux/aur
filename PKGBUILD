@@ -1,6 +1,6 @@
 # Maintainer: Snoopey
 pkgname=omnigent-desktop
-pkgver=0.24.0
+pkgver=0.25.0
 pkgrel=1
 pkgdesc='Desktop client for collaborating with AI agents'
 arch=('x86_64')
@@ -18,7 +18,7 @@ replaces=('omnigent<=0.17.0-2')
 options=('!strip' '!debug')
 source=("omnigent-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         'omnigent-desktop' 'omnigent-desktop.desktop')
-sha256sums=('ba1fc3004c04cc24f522a56e9b81bf92bfa45e5cb551c7262d7418c82c2bc23b'
+sha256sums=('8733a4b452de3504cc0bcefc2fadba7a9ec1ef3d098209e765211526c544dcc8'
             '8393e46f4aac97b93894ca4ef7068fd78ad6f809b3339576171abda089d24654' 'c6eac7eefe6ab74a06f452e1ab106e25e8780c7044dfc337a742b35d9ed354fe')
 
 prepare() {
