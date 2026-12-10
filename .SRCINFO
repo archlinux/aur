@@ -1,6 +1,6 @@
 pkgbase = forgejo-bin
 	pkgdesc = A lightweight software forge
-	pkgver = 17.0.2
+	pkgver = 17.0.3
 	pkgrel = 1
 	url = https://forgejo.org
 	arch = x86_64
@@ -26,13 +26,13 @@ pkgbase = forgejo-bin
 	sha512sums = 7eb2766c06bb0e104da5860c16fbb9743220b01eec2760a84353b315d0d91a03a10939a105a8b06c6e074782cb76d26e0af8bf8f10881fef6e942dc43300208a
 	sha512sums = f18cbfa60912221b29e3b3b824c77571797ac76b90cacd28f2014f295c90c964990d4d5079822d280681fa6b0bb80248cd98d0479a3ac6441a3eaf8179f640a3
 	sha512sums = e2882f5b7fb4425ede97e8115a1960c0789a838340526b632c51b98ce6216e520c6fda7eec923bf4bc29966853785767c13370ad2dad24107bb9e78f8669d3f6
-	source_x86_64 = forgejo::https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-amd64
-	source_x86_64 = forgejo.asc::https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-amd64.asc
-	sha512sums_x86_64 = 8a02c3dfaad8afee9aaf97a2a807e8542aa2313b60474bcba331ae75bf26ad5d43aa557f1bbe10ccc6279c8c4bf9f3d2f41e9996fcef20c1b656c3d6ad619cf0
+	source_x86_64 = forgejo::https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-amd64
+	source_x86_64 = forgejo.asc::https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-amd64.asc
+	sha512sums_x86_64 = acc6c127ab5199c0d51ba8771fe70782c1d217eec70186ca692ae32ea0a5eb7db3b09ba53d87e16c8ec91b83500a30e1ace13be401a8dcde54fdd61ccb2e4862
 	sha512sums_x86_64 = SKIP
-	source_aarch64 = forgejo::https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-arm64
-	source_aarch64 = forgejo.asc::https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-arm64.asc
-	sha512sums_aarch64 = bfc1dd9af9c42a98dddf2adc6c0c9ac2b2908d15bec41cfccec14bd3437f090c713008dec50f3bc6c28b950221c1b4c7d20c18f777b1c9ac23cf7890d2e45eda
+	source_aarch64 = forgejo::https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-arm64
+	source_aarch64 = forgejo.asc::https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-arm64.asc
+	sha512sums_aarch64 = 1db4a125f14c29d77dd15c52ef8791f35baddccdb57e06470d4622910f56e10e87f83dc04474dee0a47f19d579fd6fedf91e1cb2138813519f902efe8c2d74b7
 	sha512sums_aarch64 = SKIP
 
 pkgname = forgejo-bin
