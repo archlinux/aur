@@ -1,7 +1,7 @@
 # Maintainer: mensylisir <710080675@qq.com>
 
 pkgname=catpaw-cn
-pkgver=2026.1030.1130
+pkgver=2026.1127.1736
 pkgrel=1
 _electron=42.11.2
 _node=24.18.0
@@ -29,7 +29,7 @@ optdepends=(
 options=('!strip' '!debug' '!lto')
 
 source=(
-  "catpaw-cn-${pkgver}.exe::https://s3plus.meituan.net/catpaw-external-resources/ide/win32-x64/stable/${pkgver}/17933315350539251937_妙手-${pkgver}-x64.exe"
+  "catpaw-cn-${pkgver}.exe::https://s3plus.meituan.net/catpaw-external-resources/ide/win32-x64/stable/${pkgver}/妙手-${pkgver}-x64.exe"
   "electron-v${_electron}-linux-x64.zip::https://github.com/electron/electron/releases/download/v${_electron}/electron-v${_electron}-linux-x64.zip"
   "node-v${_electron}-headers.tar.gz::https://artifacts.electronjs.org/headers/dist/v${_electron}/node-v${_electron}-headers.tar.gz"
   "node-v${_node}-linux-x64.tar.gz::https://nodejs.org/dist/v${_node}/node-v${_node}-linux-x64.tar.gz"
@@ -46,7 +46,7 @@ source=(
   'wecom-cli-linux-x64-1.1.0.tgz::https://registry.npmjs.org/@wecom/cli-linux-x64/-/cli-linux-x64-1.1.0.tgz'
   'ffmpeg-linux-x64-4.1.0.tgz::https://registry.npmjs.org/@ffmpeg-installer/linux-x64/-/linux-x64-4.1.0.tgz'
   'agent-browser-0.38.1.tgz::https://registry.npmjs.org/agent-browser/-/agent-browser-0.38.1.tgz'
-  'catpaw-cli-linux-x64-1.2.0-beta.45::https://s3plus.meituan.net/mcopilot-pub/cli/v1.2.0-beta.45/catpaw-cli-linux-x64'
+  'catpaw-cli-linux-x64-1.2.0-beta.87::https://s3plus.meituan.net/mcopilot-pub/cli/v1.2.0-beta.87/catpaw-cli-linux-x64'
   'convert.sh'
   'repack-asar.js'
   'patch-overlay-window.js'
@@ -70,7 +70,7 @@ source=(
   'innoextract-linux-amd64::https://github.com/crazy-max/innoextract/releases/download/v1.13.0/innoextract-linux-amd64'
 )
 sha256sums=(
-  '898f100638d1c36e295772d62ff759a586bf8263271dca8119ce247d7e5802ae'
+  '702baad7815bf2fe0ec6454bee5518efa3af0924b9619f36c8ea94d8d1ef6fa6'
   '1e0b2a6d59bb8836858a24dec454c36e15a904dd1000a1053c8e36ecc44333bc'
   'b586bf9cc6352053f9e075ed06a160a42653971742fd1746e8951e6942d55879'
   '783130984963db7ba9cbd01089eaf2c2efb055c7c1693c943174b967b3050cb8'
@@ -87,7 +87,7 @@ sha256sums=(
   '8da74fecd9b89a92876e72d663dad5e436c771c91bb051d99b2eb63a1d889516'
   'b836abe532912ae6c3388dbe713952af293a3d005fc9e4d34d52f14da99dda71'
   '89a7df4761ff335e4dd5367e4cf04cecb9ba4e2cc130a0220f798d188414dc6c'
-  '668bd37e0952c9c15f73abdc42d8db352bb5732016645a8dcedb1f5f42cc1e48'
+  '1e02acd06fef28c78c33bf84717bd860abda1e374dce495cd20f7b0b8f283938'
   'c052136557d699398f3c4903f37279463e2ff9dc5bc370d15c8ac99149af28c0'
   'ef50b80ae1d55a5f48c94db21cf74c3543723af4e89f85eb9d80c0900b1efdf1'
   'f3e0d720d575cb6521f639754157d86b7aed60b993bc62708b99ac37ae8e1248'
@@ -149,7 +149,7 @@ build() {
   export CANVAS_TGZ="$srcdir/canvas-linux-x64-gnu-1.0.8.tgz"
   export WECOM_TGZ="$srcdir/wecom-cli-linux-x64-1.1.0.tgz"
   export FFMPEG_LINUX_TGZ="$srcdir/ffmpeg-linux-x64-4.1.0.tgz"
-  export CATPAW_CLI_BIN="$srcdir/catpaw-cli-linux-x64-1.2.0-beta.45"
+  export CATPAW_CLI_BIN="$srcdir/catpaw-cli-linux-x64-1.2.0-beta.87"
   export AGENT_BROWSER_TGZ="$srcdir/agent-browser-0.38.1.tgz"
   export WORK_DIR="$srcdir/build-work"
   export OUT_DIR="$srcdir/app-out"
