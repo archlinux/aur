@@ -4,7 +4,7 @@
 # dependencies), about 2 GB on disk. It all goes under $srcdir, never ~/.gradle or ~/.konan, and none of it is installed.
 
 pkgname=whsp-cli
-pkgver=1.3.1
+pkgver=1.4.0
 pkgrel=1
 pkgdesc='End-to-end encrypted push notifications from the terminal: send alerts to your phone from scripts, cron and CI (ntfy alternative)'
 # x86_64 only: Kotlin/Native has no compiler for an ARM Linux host. On aarch64, use whsp-cli-bin.
@@ -21,7 +21,7 @@ provides=('whsp')
 conflicts=('whsp')
 makedepends=('jdk25-openjdk')
 source=("whsp-${pkgver}.tar.gz::https://github.com/whsp-dev/whsp/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('89aeec043e6e3cde8459c6464ebcd720ef2275397b78c3849680e3d5da5a946f')
+sha256sums=('765bd8ed46b27a35a79c32d4112d494dbccba0687e8926c29c7d5316ac83eab9')
 
 _gradle() {
   export JAVA_HOME=/usr/lib/jvm/java-25-openjdk
