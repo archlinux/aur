@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=docker-sbx-bin
-pkgver=0.55.2
-pkgrel=3
+pkgver=0.56.0
+pkgrel=1
 pkgdesc="Run AI coding agents in isolated Docker microVM sandboxes"
 arch=('x86_64' 'aarch64')
 url="https://www.docker.com/products/docker-sandboxes/"
@@ -34,8 +34,8 @@ conflicts=('docker-sbx' 'sbx')
 _releases_url="https://github.com/docker/sbx-releases"
 source_x86_64=("${pkgname}-${pkgver}-amd64.tar.gz::${_releases_url}/releases/download/v${pkgver}/DockerSandboxes-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-arm64.tar.gz::${_releases_url}/releases/download/v${pkgver}/DockerSandboxes-linux-arm64.tar.gz")
-sha256sums_x86_64=('aee3d107789227ad57377ee80c512008dcd79448e74ab126bdff7d9b5e233f49')
-sha256sums_aarch64=('1a442066968d6c9c8dfe93934fc0c51acc098d2d8cbbd2e635237b5270d312af')
+sha256sums_x86_64=('4fae2e0517af832b9a202ca1d26fa59292ee58be312559cc9b2225e29b455ed8')
+sha256sums_aarch64=('a4d4bd73f543b4e1a31804f3c48569c51311aebeec94eb72096d98fc68ff6985')
 
 package() {
     local _src="${srcdir}/docker-sbx"
