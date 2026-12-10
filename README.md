@@ -1,25 +1,33 @@
 # Jubbio for Arch Linux (`jubbio-bin`)
 
-Official desktop client for [Jubbio](https://jubbio.com) (community chat and voice platform) packaged for Arch Linux and Arch-based distributions.
+Desktop client for [Jubbio](https://jubbio.com) (community chat and voice platform) packaged for Arch Linux and Arch-based distributions.
 
-This package repackages the upstream pre-compiled Linux binary package from the official Jubbio CDN.
+Upstream is open source ([jubbio/jubbio](https://github.com/jubbio/jubbio), AGPL-3.0). This package repackages the official `Jubbio.deb` that upstream's GitHub Actions pipeline builds and publishes on every GitHub release.
+
+## Why the `.deb` and not the AppImage
+
+Upstream publishes an AppImage, a `.deb` and an `.rpm`. The `.deb` is repackaged because:
+
+- The AppImage updates itself by overwriting its own file, which does not belong in a pacman-managed install. With a deb/rpm install the app only shows the update address, so pacman stays in charge.
+- The payload is a plain `/usr` tree (binary, desktop entry, hicolor icon), so it uses the system WebKitGTK and GTK instead of a bundled runtime.
 
 ## Features
 
-- Packages the official Jubbio client (a Tauri application built on WebKitGTK) with the upstream desktop launcher, hicolor icon and `jubbio://` protocol handler.
-- Installs the upstream `Jubbio` binary and adds lowercase launcher symlinks: `jubbio` and `jubbio-client`.
-- Automated upstream release tracking via `nvchecker` and `latest-linux.yml`.
+- Native desktop client (Rust, GPUI), with voice, video and screen sharing over WebRTC.
+- Installs the upstream `Jubbio` binary, desktop entry, icon and `jubbio://` protocol handler.
+- Adds a lowercase `jubbio` launcher symlink.
+- Automated release tracking: `nvchecker` follows the latest upstream GitHub release.
 
 ## Repository Files
 
 - `PKGBUILD`: Arch Linux package build recipe.
 - `.SRCINFO`: Package metadata for the Arch User Repository (AUR).
-- `.nvchecker.toml`: Configuration for tracking new upstream releases automatically.
+- `.nvchecker.toml`: Tracks new upstream GitHub releases (`jubbio/jubbio`, tags like `v4.1.9`).
 - `.gitignore`: Ignores source archives and built packages.
 
 ## Installation
 
-### Using an AUR Helper (once published)
+### Using an AUR Helper
 
 ```bash
 paru -S jubbio-bin
@@ -27,35 +35,35 @@ paru -S jubbio-bin
 yay -S jubbio-bin
 ```
 
-### Manual Installation from Source
+### Manual Installation
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://aur.archlinux.org/jubbio-bin.git
-   cd jubbio-bin
-   ```
-
-2. **Build and install:**
-   ```bash
-   makepkg -si
-   ```
+```bash
+git clone https://aur.archlinux.org/jubbio-bin.git
+cd jubbio-bin
+makepkg -si
+```
 
 ## Usage
 
-After installation, you can launch Jubbio from:
-- Your desktop environment's application menu: **Jubbio**
-- The terminal:
-  ```bash
-  Jubbio
-  # or
-  jubbio
-  # or
-  jubbio-client
-  ```
+Launch **Jubbio** from your application menu, or from a terminal:
+
+```bash
+Jubbio
+# or
+jubbio
+```
+
+## Optional dependencies
+
+| Package | Enables |
+| --- | --- |
+| `libva` | Hardware accelerated video encoding/decoding (VA-API) |
+| `nvidia-utils` | NVENC/NVDEC hardware video codecs on NVIDIA GPUs |
+| `pipewire` | Screen sharing and camera capture through PipeWire |
+| `libpulse` | PulseAudio audio backend |
+| `gnome-keyring` | Secure storage for saved sign-ins (any Secret Service provider works) |
 
 ## Automated Version Checking (`nvchecker`)
-
-This package tracks upstream releases by checking the official Jubbio CDN:
 
 ```bash
 nvchecker -c .nvchecker.toml
@@ -68,12 +76,9 @@ updpkgsums
 makepkg --printsrcinfo > .SRCINFO
 ```
 
-## AUR Submission
+In the main repository this is done automatically by `scripts/update.sh` (GitHub Actions, daily).
 
-To push updates to AUR:
+## Licensing
 
-```bash
-git add PKGBUILD .SRCINFO .nvchecker.toml .gitignore README.md
-git commit -m "Update to v<version>"
-git push origin master
-```
+The Jubbio code is licensed under the [GNU AGPL v3](https://github.com/jubbio/jubbio/blob/main/LICENSE); third-party notices are installed to `/usr/share/licenses/jubbio-bin/`. The name "Jubbio", its logos and app icons are trademarks of their owner and are not covered by the code license.
+The `PKGBUILD` itself is MIT licensed (see `LICENSE`).
