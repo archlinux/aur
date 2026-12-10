@@ -1,0 +1,29 @@
+pkgbase = wininfo
+	pkgdesc = Which window is active, and the program in front, on Wayland and X11
+	pkgver = 0.4.1
+	pkgrel = 1
+	url = https://github.com/Cycatz/wininfo
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-maturin
+	options = staticlibs
+	source = wininfo-0.4.1.tar.gz::https://github.com/Cycatz/wininfo/archive/v0.4.1.tar.gz
+	sha256sums = 63af95955c71d309030fcc81860b4e154f48caf2424b0e887b7923937aabda38
+
+pkgname = wininfo
+	pkgdesc = Which window is active, and the program in front, on Wayland and X11 (CLI and C library)
+	depends = glibc
+	depends = libgcc
+	optdepends = wayland: Wayland backends
+
+pkgname = python-wininfo
+	pkgdesc = Which window is active, and the program in front, on Wayland and X11 (Python module)
+	depends = python
+	depends = glibc
+	depends = libgcc
+	optdepends = wayland: Wayland backends
+	provides = python-pywininfo
