@@ -1,6 +1,6 @@
 pkgbase = vosu-bin
 	pkgdesc = Native osu! telemetry daemon with a local dashboard
-	pkgver = 1.2.2
+	pkgver = 1.2.6
 	pkgrel = 1
 	url = https://github.com/18-lab-dev/vosu
 	install = vosu.install
@@ -17,7 +17,7 @@ pkgbase = vosu-bin
 	provides = vosu
 	conflicts = vosu
 	options = !strip
-	source = vosu-1.2.2-1-x86_64.pkg.tar.zst::https://github.com/18-lab-dev/vosu/releases/download/v1.2.2/vosu-1.2.2-1-x86_64.pkg.tar.zst
-	sha256sums = df5b72ab56a5b30188243e36fba048c47e2e52336c868f412d5a1366c33f1b08
+	source = vosu-1.2.6-1-x86_64.pkg.tar.zst::https://github.com/18-lab-dev/vosu/releases/download/v1.2.6/vosu-1.2.6-1-x86_64.pkg.tar.zst
+	sha256sums = 51d4ba1f93f6520c823ab6edffc9b300ae207e3338379ac1bc5c42d620b66adc
 
 pkgname = vosu-bin
