@@ -1,15 +1,13 @@
 # Maintainer: Aaron Bockelie <aaronsb@gmail.com>
 #
-# vtium's console built from a release tag (ADR-1500 D3). Its terminfo
-# entry comes from the vtium-terminfo package, which a recipe of its own
-# builds (ADR-1500 D8). The maintainer signs the tag with the PGP key in
-# validpgpkeys, and makepkg checks the tag's signature before it builds.
-# Import the key once: gpg --import keys/pgp/*.asc, or
-# gpg --recv-keys 33F9B54FD2A4B6A4110749B3BA464FC9847A832A.
-# The console is built for an ordinary desktop or laptop, with the features
-# images logind gpu bidi libseat filters scroll-pan split session-processes
-# and hwaccel on (ADR-1500 D8), and VTIUM_FEATURES in makepkg's environment
-# names other features (below).
+# vtium's console built from a release tag (ADR-1500 D3). Its terminfo entry
+# comes from the vtium-terminfo package, which a recipe of its own builds
+# (ADR-1500 D8). The maintainer signs the tag with the SSH key in
+# keys/ssh/allowed_signers, and prepare() checks the tag's signature against
+# that file before it builds. The console is built for an ordinary desktop
+# or laptop, with the features images logind gpu bidi libseat filters
+# scroll-pan split session-processes and hwaccel on (ADR-1500 D8), and
+# VTIUM_FEATURES in makepkg's environment names other features (below).
 #
 # pkgver is the tag without its v and without the hyphen before a
 # pre-release: v0.1.0-alpha.1 is 0.1.0alpha.1, which pacman sorts before
@@ -33,7 +31,7 @@ license=('MIT' 'OFL-1.1' 'Unicode-3.0' 'MIT-open-group' 'BSD-3-Clause'
          'Apache-2.0' 'CC-BY-4.0')
 # fontforge runs Nerd Fonts' font patcher, which builds Cullet Mono for a
 # tag from 0.1.0-alpha.10 on.
-makedepends=('cargo' 'git' 'libxkbcommon' 'seatd' 'systemd-libs' 'fontforge')
+makedepends=('cargo' 'git' 'openssh' 'libxkbcommon' 'seatd' 'systemd-libs' 'fontforge')
 options=('!debug')
 # vtium's own source, then the font sources vtium pins in
 # tools/fonts/pins.tsv and tools/cullet-mono/pins.tsv from 0.1.0-alpha.10
@@ -41,7 +39,7 @@ options=('!debug')
 # Terminus (TTF) 4.49.3 and Nerd Fonts' font patcher 3.4.0. prepare() hands
 # them to vtium's tools whole, so makepkg leaves them packed. An earlier
 # tag uses none of them.
-source=("vtium::git+https://github.com/vtium/vtium.git#tag=${_tag}?signed"
+source=("vtium::git+https://github.com/vtium/vtium.git#tag=${_tag}"
         'https://downloads.sourceforge.net/project/terminus-font/terminus-font-4.49/terminus-font-4.49.1.tar.gz'
         'https://files.ax86.net/terminus-ttf/files/4.49.3/terminus-ttf-4.49.3.zip'
         'https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/FontPatcher.zip')
@@ -50,7 +48,23 @@ sha256sums=('SKIP'
             'd961c1b781627bf417f9b340693d64fc219e0113ad3a3af1a3424c7aa373ef79'
             '0ead921d98d99a4590ffe6cd66dc037fc0a2ceea1c735d866ba73fe058257577'
             'a8f11e511ed7c69e96680858c06b50a643ea7752e26d5cd13dd5e5cc53ab1760')
-validpgpkeys=('33F9B54FD2A4B6A4110749B3BA464FC9847A832A') # Aaron Bockelie <aaronsb@gmail.com>
+
+# The maintainer signs each release tag with the SSH key in
+# keys/ssh/allowed_signers. _check_signature stops the build unless the tag
+# carries an SSH signature that git verifies against that file alone, by a
+# key the file names for the namespace git. makepkg checks only PGP
+# signatures, so the source carries no ?signed. git checks the signature
+# with ssh-keygen, from openssh.
+_check_signature() {
+  local tag
+  if ! tag=$(git -C "$srcdir/vtium" cat-file tag "$_tag") ||
+    ! grep -qxF -- '-----BEGIN SSH SIGNATURE-----' <<<"$tag"; then
+    printf 'The tag %s carries no SSH signature.\n' "$_tag" >&2
+    return 1
+  fi
+  git -C "$srcdir/vtium" -c gpg.ssh.allowedSignersFile="$startdir/keys/ssh/allowed_signers" \
+    -c gpg.minTrustLevel=fully verify-tag "$_tag"
+}
 
 package_vtium() {
   # seatd holds libseat.so, which the console links with libseat; installing
@@ -98,6 +112,7 @@ _hwaccel=on
 # aur-publish refuses a package whose copy differs from the other's.
 
 prepare() {
+  _check_signature
   cd vtium
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/^host: //p')"
   if _installs_fonts; then

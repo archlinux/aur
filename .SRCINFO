@@ -13,6 +13,7 @@ pkgbase = vtium
 	license = CC-BY-4.0
 	makedepends = cargo
 	makedepends = git
+	makedepends = openssh
 	makedepends = libxkbcommon
 	makedepends = seatd
 	makedepends = systemd-libs
@@ -21,11 +22,10 @@ pkgbase = vtium
 	noextract = terminus-ttf-4.49.3.zip
 	noextract = FontPatcher.zip
 	options = !debug
-	source = vtium::git+https://github.com/vtium/vtium.git#tag=v0.1.0-alpha.14?signed
+	source = vtium::git+https://github.com/vtium/vtium.git#tag=v0.1.0-alpha.14
 	source = https://downloads.sourceforge.net/project/terminus-font/terminus-font-4.49/terminus-font-4.49.1.tar.gz
 	source = https://files.ax86.net/terminus-ttf/files/4.49.3/terminus-ttf-4.49.3.zip
 	source = https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/FontPatcher.zip
-	validpgpkeys = 33F9B54FD2A4B6A4110749B3BA464FC9847A832A
 	sha256sums = SKIP
 	sha256sums = d961c1b781627bf417f9b340693d64fc219e0113ad3a3af1a3424c7aa373ef79
 	sha256sums = 0ead921d98d99a4590ffe6cd66dc037fc0a2ceea1c735d866ba73fe058257577
