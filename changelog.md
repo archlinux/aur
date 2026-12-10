@@ -1,16 +1,23 @@
-# Name: v2.4.1
-### URL: https://github.com/agalwood/Motrix/releases/tag/v2.4.1
-### published at '2026-11-09T17:07:13Z' by github-actions[bot]
+# Name: v2.5.2 
+### URL: https://github.com/agalwood/Motrix/releases/tag/v2.5.2
+### published at '2026-12-02T17:30:16Z' by github-actions[bot]
 ---
-# Motrix 2.4.1
+# Motrix 2.5.2
 
-English | [简体中文](https://github.com/agalwood/Motrix/blob/main/docs/release-notes/2.4.1.zh-CN.md)
+English | [简体中文](https://github.com/agalwood/Motrix/blob/main/docs/release-notes/2.5.2.zh-CN.md)
 
-## Changes since 2.4.0
+## Changes since 2.5.1
 
-- Bundle **aria2 1.37.0-motrix.24**. On Windows, the engine tries the remaining resolved addresses for a host after a connection fails. It reports a network error if all candidates fail. Existing DNS and IPv6 defaults are preserved.
-- Upgrade to **i18next 27.0.1** and **react-i18next 18.0.1**. The desktop app, Web UI and Server CLI continue to fall back to `en-US` for missing translations.
-- Refresh the form validation, IP database, proxy and WebSocket dependencies, along with the Vite build tools and the jsdom test environment.
+- **Windows engine probes (#2595):** Retry transient aria2 launch failures with bounded backoff. Preserve Windows loader status codes in notifications and diagnostic reports so persistent startup failures are easier to identify.
+- **DNS refresh after network changes (#2595):** Refresh the running aria2 engine’s stale DNS entries before adding, resuming or retrying downloads when interfaces, resolvers or the route change, including TUN interfaces. The heartbeat also checks for changes. The effective resolver choice and certificate verification remain intact.
+- **Video tool setup (#2594):** Check whether yt-dlp is ready before showing a video preview. New Task offers setup instructions and an Open settings action when the tool is missing or disabled; a failed tool check can be retried from the form.
+- **Media preferences (#2594):** Open settings scrolls to and focuses Media tools. Quality/subtitle selection, its optional 60-second timeout, and the default format are grouped under yt-dlp Advanced options on Desktop and Server. Existing saved preferences are retained; all 26 locales and both guides are updated.
+
+The bundled engine remains aria2 1.37.0-motrix.27. Dependency versions are unchanged from 2.5.1, including vscode-jsonrpc 9.0.3 and the minimatch 11.0.8 security fixes.
+
+## Media setup
+
+The yt-dlp extractor is opt-in and requires a working yt-dlp installation. Server users install it on the server or in its container. The macOS in-app installer requires CPython 3.11 or later; full YouTube support also needs a supported JavaScript runtime such as Deno. FFmpeg is needed to merge separate tracks. See the [media download guide](https://github.com/agalwood/Motrix/blob/v2.5.2/docs/ytdlp-media-downloads.md) for supported installers, setup and privacy boundaries.
 
 ## Upgrade compatibility
 
@@ -21,7 +28,7 @@ before restoring a verified backup to a separate path for a downgrade. Do not
 reset or delete the upgraded database as a substitute for recovery.
 
 Users migrating from Motrix v1 should follow the
-[migration guide](https://github.com/agalwood/Motrix/blob/v2.4.1/docs/legacy-migration.md)
+[migration guide](https://github.com/agalwood/Motrix/blob/v2.5.2/docs/legacy-migration.md)
 and retain the original profile and engine database backups.
 
 ## Downloads and updates
@@ -31,22 +38,23 @@ native x64 and ARM64 builds. No 32-bit desktop packages are provided. Official
 macOS packages require signing and notarization. Windows NSIS installers and ZIP
 archives are unsigned and may trigger SmartScreen; use official Release downloads.
 
-Stable publication updates both `latest*.yml` and `beta*.yml` feeds to 2.4.1.
+Stable publication updates both `latest*.yml` and `beta*.yml` feeds to 2.5.2.
 Flatpak bundles and Native Host companions remain separate downloads. Snap
 availability requires verified Store publication to edge and promotion of the
 same amd64/arm64 revisions through candidate to stable.
 
-Server images use `docker.io/motrixapp/motrix-server:2.4.1` and
-`ghcr.io/agalwood/motrix-server:2.4.1`. After public multi-platform runtime
-verification, `2.4`, `2`, `stable`, and `latest` advance to the same verified digest.
-See the [Docker Server guide](https://github.com/agalwood/Motrix/blob/v2.4.1/docs/docker-server.md).
+Server images use `docker.io/motrixapp/motrix-server:2.5.2` and
+`ghcr.io/agalwood/motrix-server:2.5.2`. After public multi-platform runtime
+verification, `2.5`, `2`, `stable`, and `latest` advance to the same verified digest.
+See the [Docker Server guide](https://github.com/agalwood/Motrix/blob/v2.5.2/docs/docker-server.md).
 
-[Full changelog](https://github.com/agalwood/Motrix/compare/v2.4.0...v2.4.1)
+[Full changelog](https://github.com/agalwood/Motrix/compare/v2.5.1...v2.5.2)
 
 
 ## What's Changed
-* fix(engine): bundle aria2 with windows connect failover by @agalwood in https://github.com/agalwood/Motrix/pull/2515
-* chore(release): upgrade translation dependencies and prepare 2.4.1 by @agalwood in https://github.com/agalwood/Motrix/pull/2516
+* fix(media): check video tools before showing download previews by @agalwood in https://github.com/agalwood/Motrix/pull/2594
+* fix(engine): improve Windows probe recovery and refresh stale aria2 DNS by @agalwood in https://github.com/agalwood/Motrix/pull/2595
+* chore(release): prepare 2.5.2 by @agalwood in https://github.com/agalwood/Motrix/pull/2596
 
 
-**Full Changelog**: https://github.com/agalwood/Motrix/compare/v2.4.0...v2.4.1
+**Full Changelog**: https://github.com/agalwood/Motrix/compare/v2.5.1...v2.5.2
