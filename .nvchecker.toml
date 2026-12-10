@@ -1,0 +1,5 @@
+[redisee]
+source = "github"
+github = "tiny-craft/redisee-app"
+use_latest_release = true
+prefix = "v"

@@ -1,0 +1,119 @@
+Source: https://redisee.com/terms
+
+# Terms of Service
+
+Effective date: July 31, 2026
+
+These Terms of Service ("Terms") govern your download, installation, purchase, and use of the Redisee desktop application, this website, license-management features, updates, and related support (collectively, the "Services") provided by Lykin Tech Studio ("Redisee," "we," "us," or "our").
+
+Please read these Terms carefully. By accessing or using the Services, you agree to these Terms. If you do not agree, do not use the Services. If you use the Services for an organization, you confirm that you have authority to bind that organization, and "you" includes that organization.
+
+Nothing in these Terms limits rights that cannot lawfully be limited, including mandatory consumer rights in your place of residence.
+
+---
+
+## 1. Eligibility
+
+You must have the legal capacity to enter into these Terms. If you have not reached the age of legal majority where you live, you may use the Services only with the consent and supervision of a parent or legal guardian.
+
+## 2. What Redisee Does
+
+Redisee is a desktop tool for connecting to and managing Redis-compatible databases. Depending on the edition and configuration, it may browse, create, edit, import, export, or delete data and execute commands against database servers you specify.
+
+Redisee is a client tool. We do not host, operate, monitor, or control the database servers you connect to. Features may vary by operating system, application version, license edition, Redis-compatible service, or server configuration.
+
+## 3. Your Systems, Credentials, and Data
+
+You are responsible for:
+
+- having permission to access every server, network, account, and dataset you connect to;
+- reviewing the target connection, database, command, and data before performing an operation;
+- protecting connection details, passwords, SSH keys, certificates, license keys, and access links;
+- maintaining appropriate, tested backups and recovery procedures; and
+- configuring network access, authentication, TLS, SSH, server permissions, and other security controls.
+
+Database operations can be irreversible. Commands, edits, imports, batch actions, and deletions may cause data loss, downtime, or security incidents. Use least-privilege credentials and test important operations in a non-production environment when practical.
+
+## 4. License to Use the Software
+
+Subject to these Terms, we grant you a limited, non-exclusive, non-transferable, non-sublicensable license to install and use Redisee for lawful purposes under the edition, device, and seat limits shown when you obtain or purchase the software.
+
+The free edition may be used without purchasing a paid license. A paid Pro license is a one-time purchase that grants a perpetual right to use the version obtained and the Pro updates we make generally available for that edition, subject to these Terms. "Perpetual" does not guarantee that every online feature, integration, third-party service, or operating system will remain available or compatible indefinitely.
+
+You may manage authorized devices through the license manager. You may not sell, share, publish, rent, lease, sublicense, or use a license key to provide access beyond the purchased device or seat limits. A license may be disabled after a refund, chargeback, fraud, unauthorized distribution, or material breach of these Terms.
+
+## 5. Purchases and Refunds
+
+Prices, currency, edition features, device or seat limits, and payment methods are displayed at checkout and form part of your purchase. You are responsible for providing an accurate email address because it is used to issue and manage your license. Taxes and payment-provider terms may apply.
+
+You may request a no-questions-asked refund within 7 calendar days after purchase by emailing support@redisee.com. If applicable law gives you a longer period or additional remedies, those rights remain unaffected. After a refund, the corresponding paid license will be disabled. The time for funds to appear depends on the payment provider.
+
+## 6. Acceptable Use
+
+You must not:
+
+- access systems or data without authorization, or use the Services to violate law or another person's rights;
+- distribute malware, interfere with the Services or license systems, or bypass security or technical restrictions;
+- misrepresent your identity or purchase information, commit payment fraud, or abuse refunds;
+- remove proprietary notices or use our trademarks in a way that suggests sponsorship or endorsement; or
+- reverse engineer, decompile, or circumvent the software except to the extent that applicable law or an applicable open-source license expressly permits it.
+
+## 7. Intellectual Property and Third-Party Software
+
+Redisee, its website, branding, interface, and original content are owned by us or our licensors and are protected by applicable intellectual-property laws. These Terms grant a right to use the Services, not ownership of them.
+
+Redisee may include open-source software and interact with third-party products and services. Open-source components remain governed by their applicable licenses. Third-party products, services, names, and trademarks belong to their respective owners and may be subject to separate terms. Redisee is an independent product and is not affiliated with or endorsed by Redis or Redis Ltd.
+
+## 8. Updates, Changes, and Availability
+
+We may provide fixes, security updates, improvements, or new versions. Updates may change or remove features when reasonably necessary for security, compatibility, legal compliance, or product development. We do not promise that the Services will always be uninterrupted, error-free, or compatible with every environment.
+
+We may suspend online or license-management features temporarily for maintenance, security, or circumstances beyond our reasonable control. We will use reasonable efforts to avoid unnecessary disruption.
+
+## 9. Support and Feedback
+
+Support is provided through the channels and on the terms published on our website. We do not guarantee a specific response or resolution time unless we separately agree to one in writing.
+
+If you provide suggestions or feedback, you allow us to use them without restriction or payment, but you retain ownership of any intellectual property you already own.
+
+## 10. Privacy
+
+Our Privacy Policy explains how we collect, use, and protect personal information. You are responsible for ensuring that your own use of Redisee, including any processing of database data, complies with applicable privacy and data-protection laws.
+
+## 11. Warranties and Disclaimers
+
+We will provide the Services with reasonable care and skill. Except for express commitments in these Terms and rights provided by law, the Services are provided "as is" and "as available." To the fullest extent permitted by law, we disclaim implied warranties of merchantability, fitness for a particular purpose, non-infringement, and uninterrupted or error-free operation.
+
+Redisee does not replace your own access controls, backups, testing, monitoring, or professional security and database-administration judgment. We are not responsible for third-party databases, infrastructure, networks, services, or changes to them.
+
+## 12. Limitation of Liability
+
+To the fullest extent permitted by law, neither party will be liable for indirect, incidental, special, consequential, or punitive losses, or for lost profits, revenue, business, goodwill, or data, arising from the Services. Our total liability arising from paid Services will not exceed the amount you paid us for the affected license during the 12 months before the event giving rise to the claim.
+
+These limits do not apply to fraud, willful misconduct, gross negligence, personal injury, infringement of intellectual-property rights, obligations that cannot legally be limited, or remedies available under mandatory consumer law.
+
+## 13. Suspension and Termination
+
+You may stop using the Services at any time. We may suspend or terminate access to online features or a license if you materially or repeatedly breach these Terms, use the Services unlawfully, or create a material security risk. Where reasonable, we will give notice and an opportunity to remedy the breach.
+
+On termination, the license granted under these Terms ends, except that a valid perpetual license continues unless it was refunded, lawfully disabled, or terminated for material breach. Provisions that by their nature should survive will remain in effect, including provisions on ownership, disclaimers, liability, and disputes.
+
+## 14. Changes to These Terms
+
+We may update these Terms to reflect changes to the Services, law, or our business. We will post the revised Terms and update the effective date. Material changes will apply prospectively, and we will provide additional notice when reasonably required. Your continued use after the revised Terms take effect constitutes acceptance, except where applicable law requires another form of consent.
+
+## 15. Governing Law and Disputes
+
+These Terms are governed by the laws of the People's Republic of China, without regard to conflict-of-law rules. This choice does not deprive consumers of mandatory protections provided by the law of their habitual residence.
+
+Before filing a formal claim, please contact us and allow 30 days for the parties to try to resolve the dispute. If it cannot be resolved, either party may bring the dispute before a court with jurisdiction under applicable law. Nothing in this section prevents either party from seeking urgent injunctive or other interim relief.
+
+## 16. General Terms
+
+If any provision is found unenforceable, it will be enforced to the maximum extent permitted and the remaining provisions will remain in effect. Our failure to enforce a provision is not a waiver. You may not transfer these Terms without our consent, but we may transfer them as part of a merger, reorganization, or sale of the relevant business, subject to applicable law.
+
+These Terms, the Privacy Policy, and the purchase information shown at checkout form the agreement between you and us concerning the Services. If purchase-specific terms conflict with these Terms, the purchase-specific terms control for that purchase.
+
+## 17. Contact Us
+
+Questions, refund requests, and complaints may be sent to support@redisee.com.
