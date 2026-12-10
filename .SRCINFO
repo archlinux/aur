@@ -1,6 +1,6 @@
 pkgbase = libdbusmenu-lxqt-git
 	pkgdesc = A library that provides a Qt implementation of the DBusMenu spec
-	pkgver = 0.1.0.r13.g50dc8f5
+	pkgver = 0.5.0.r7.gb6e9ce7
 	pkgrel = 1
 	url = https://github.com/lxqt/libdbusmenu-lxqt
 	arch = x86_64
@@ -8,10 +8,10 @@ pkgbase = libdbusmenu-lxqt-git
 	checkdepends = dbus
 	checkdepends = xorg-server-xvfb
 	makedepends = cmake
-	makedepends = doxygen
+	makedepends = lxqt-build-tools-git
 	makedepends = git
 	depends = qt6-base
-	provides = libdbusmenu-lxqt=0.1.0.r13.g50dc8f5
+	provides = libdbusmenu-lxqt=0.5.0.r7.gb6e9ce7
 	conflicts = libdbusmenu-lxqt
 	source = git+https://github.com/lxqt/libdbusmenu-lxqt
 	sha256sums = SKIP
