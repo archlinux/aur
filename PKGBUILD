@@ -44,12 +44,6 @@ makedepends=(
   'git'
   'meson'
 )
-optdepends=(
-  'avisynthplus: AviSynth source support'
-  'vapoursynth-plugin-lsmashsource: VapourSynth source plugin'
-  'vapoursynth-plugin-scxvid: VapourSynth plugin for keyframe generation'
-  'vapoursynth-plugin-wwxd: VapourSynth plugin for keyframe generation'
-)
 
 provides=("$_pkgname")
 conflicts=("$_pkgname")
