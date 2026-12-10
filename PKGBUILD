@@ -2,7 +2,7 @@
 # Automatically updated by GitHub Actions
 
 pkgname=zerx-lab-fluxdown-bin
-pkgver=0.6.10
+pkgver=0.6.12
 pkgrel=1
 pkgdesc="FluxDown - Rust 驱动的多协议下载管理器（HTTP/FTP/BitTorrent）"
 arch=('x86_64')
@@ -32,7 +32,7 @@ conflicts=('fluxdown')
 options=('!strip')
 
 source_x86_64=("FluxDown-${pkgver}-linux-x64.tar.gz::https://github.com/zerx-lab/FluxDown/releases/download/v${pkgver}/FluxDown-${pkgver}-linux-x64.tar.gz")
-sha256sums_x86_64=('e58f08683d270dd7ab25ed58abfd6a069b2a069ecb14cb519f6909fbeaf8c9cb')
+sha256sums_x86_64=('7b5c0c0faba7cddc99f38018720fd36da86371c0f9ef203eddc28841983ff88b')
 
 package() {
     cd "$srcdir/FluxDown-${pkgver}-linux-x64"
