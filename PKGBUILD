@@ -1,6 +1,6 @@
 # Maintainer: Ismaïl Bahloul <i.bahloul01@gmail.com>
 pkgname=omenctl-git
-pkgver=r18.41d2bb4
+pkgver=r28.71e47c2
 pkgrel=1
 pkgdesc="Fans and power for HP OMEN laptops (fan control verified on 88D2; power/monitoring portable)"
 arch=('any')
@@ -24,18 +24,17 @@ pkgver() {
   printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
+check() {
+  cd "$pkgname"
+  python3 test-failpaths.py
+  python3 test-render.py
+  python3 test-profile.py
+  python3 test-windows.py
+}
+
 package() {
   cd "$pkgname"
-  install -Dm755 omenctl.py "$pkgdir/usr/bin/omenctl"
-  install -Dm755 omenctl-run.sh "$pkgdir/usr/bin/omenctl-run.sh"
-  install -Dm755 omenctl-tui "$pkgdir/usr/bin/omenctl-tui"
-  install -Dm644 omenctl.service "$pkgdir/usr/lib/systemd/system/omenctl.service"
-  install -Dm644 omenctl.desktop "$pkgdir/usr/share/applications/omenctl.desktop"
-  install -Dm644 icons/hicolor/scalable/apps/omenctl.svg \
-    "$pkgdir/usr/share/icons/hicolor/scalable/apps/omenctl.svg"
-  sed -i 's|/usr/local/bin|/usr/bin|g' \
-    "$pkgdir/usr/bin/omenctl-run.sh" \
-    "$pkgdir/usr/lib/systemd/system/omenctl.service"
+  PREFIX=/usr DESTDIR="$pkgdir" ./install.sh
   install -Dm644 README.md "$pkgdir/usr/share/doc/omenctl/README.md"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/omenctl/LICENSE"
 }

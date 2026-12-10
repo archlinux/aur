@@ -1,9 +1,10 @@
 post_install() {
   echo "omenctl installed."
-  echo "Fan control is verified on board 88D2 only; run: sudo omenctl probe"
-  echo "To enable the fan daemon: sudo systemctl enable --now omenctl"
-  echo "If you installed manually before, remove:"
-  echo "  /usr/local/bin/omenctl /usr/local/bin/omenctl-run.sh /etc/systemd/system/omenctl.service"
+  echo "Fan control is verified on board 88D2 only; check first: sudo omenctl probe"
+  echo "Enable the fan daemon: sudo systemctl enable --now omenctl"
+  echo "Manual install before? Remove it first or its /etc unit shadows this one:"
+  echo "  sudo ./uninstall.sh   # from the repo clone (drops /usr/local + /etc unit)"
+  echo "  sudo systemctl daemon-reload"
 }
 
 post_upgrade() {
