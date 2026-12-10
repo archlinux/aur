@@ -5,9 +5,9 @@
 # x86_64 and aarch64.
 
 _pkgbase=webhid
-_tag=79a10e6dabc5ac50f0d20696af12f002a05c796f
+_tag=3cc610cc949ecabd57cdabfeec7af5267255e4e4
 pkgname=${_pkgbase}
-pkgver=3.3.3
+pkgver=3.3.4
 pkgrel=1
 pkgdesc='WebHID implementation for Firefox via a native-messaging bridge and hidraw daemon'
 arch=('x86_64' 'aarch64')
@@ -19,7 +19,7 @@ optdepends=('webhid-addon: Firefox browser extension (system-wide install)')
 install=webhid.install
 source=("${_pkgbase}::git+${url}.git?signed#tag=${_tag}")
 validpgpkeys=('787C5932BF4CDF5C36E071B9798FBBB05FCDD531')  # k4zoku <k4zoku@disr.it>
-sha256sums=('3ee29d8b47d42d6262bb9183d4335e723b1eeb8b78f00ebbed273a5ed1fdeff7')
+sha256sums=('308f49f964fa1eabbdb3c2045fe037119c0158e8d26cb677f87659996818bbed')
 options=('!lto' '!debug')
 
 prepare() {
