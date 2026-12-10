@@ -5,7 +5,7 @@ _pkgname='beeper'
 _install_path='opt'
 
 pkgname='beeper-bin'
-pkgver=4.3.386
+pkgver=4.3.412
 pkgrel=1
 epoch=1
 pkgdesc='The ultimate messaging app'
@@ -18,8 +18,8 @@ options=('!strip' '!debug')
 conflicts=('beeper' 'beeper-v4-bin')
 provides=('beeper')
 
-source=('Beeper-4.3.386-x86_64.AppImage::https://beeper-desktop.download.beeper.com/builds/Beeper-4.3.386-x86_64.AppImage')
-sha256sums=('09ab14c727903418015a22e7ee50078c899df9caaf86c48a926b5563d89a5837')
+source=('Beeper-4.3.412-x86_64.AppImage::https://beeper-desktop.download.beeper.com/builds/Beeper-4.3.412-x86_64.AppImage')
+sha256sums=('a35f1e0ecab75ed181b410e547f582d16a09ee1eaf0cac0a6ba662985a3a6309')
 
 build() {
   local _filename="Beeper-${pkgver}-x86_64.AppImage"
