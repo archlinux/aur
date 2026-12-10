@@ -1,6 +1,6 @@
 # Maintainer: massiveadam <massiveadam@users.noreply.github.com>
 pkgname=massiveeq-git
-pkgver=1.0.0.r245.g1c7aafe
+pkgver=1.0.0.r247.gef4ce42
 pkgrel=1
 pkgdesc='Device-aware system equalizer for PipeWire and Wayland desktops'
 arch=('x86_64')
