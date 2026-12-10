@@ -6,7 +6,7 @@
 # cleaner way without increasingly complicated hacky syncs and links. Suggestions
 # for improvements are most welcome.
 pkgname=qb64pe
-pkgver=4.7.0
+pkgver=4.8.0
 pkgrel=1
 pkgdesc='Modern cross-platform BASIC compatible with QBasic and QuickBASIC 4.5'
 arch=('x86_64')
@@ -23,7 +23,7 @@ if [[ "$pkgver" == 4.7.0 ]]; then
 fi
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/QB64-Phoenix-Edition/QB64pe/archive/refs/tags/${_tag}.tar.gz"
         "${pkgname}.desktop")
-sha256sums=('ad1bbed754d342ebb23d04060c27ca6cccb77232a8f555c2c012e1b2ca50f0e0'
+sha256sums=('6cdff74f10bbdad7fe641fff19f94a0afe24a3b6c68406f8dced07f7006d8cc4'
             'aa1020c75c718720f504300fadda67642b7d840a1456efc3498bf9b3f574d2cd')
 
 _srcdir="QB64pe-${_tag#v}"
