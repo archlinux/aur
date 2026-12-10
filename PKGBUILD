@@ -1,8 +1,8 @@
 # Maintainer: Jat <chat@jat.email>
 
 pkgname=corplink-bin
-pkgver=3.3.21
-_pkgrel=r9149_dad61a
+pkgver=3.4.11
+_pkgrel=r10193_400556
 pkgrel=1
 pkgdesc="Linux client of Feilian (veCorpLink) from Bytedance."
 arch=('x86_64')
@@ -13,7 +13,7 @@ optdepends=('networkmanager: NetworkManager integration')
 options=('!strip' '!emptydirs')
 install=${pkgname}.install
 source=("https://cdn.isealsuite.com/linux/FeiLian_Linux_amd64_v${pkgver}_$_pkgrel.deb")
-sha512sums=('d6ad5013ac3a6a7440db4f1555a964619679a5c40e4f9537b13c40ab8097da32b05667b206bf9f550ad7cfb2f6abccadbd67b11adbb46cbdfbe774aea15947f4')
+sha512sums=('3e88d7b15dc26f7e738584dd6bf753fd1ed04ad204325f705519dbde32d0297b543f4f4656a1d59a0b288a4c24c3417cabd4547aa215925ef86626dad507dacc')
 
 package() {
   # Extract package data
