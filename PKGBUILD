@@ -6,7 +6,7 @@
 pkgname=lumo-code-bin
 pkgver=0.6.1
 pkgrel=1
-pkgdesc="Lumo Code — your private coding environment (official static CLI from Proton)"
+pkgdesc="Official Lumo Code CLI — your private coding environment, Proton's privacy-first AI assistant"
 arch=('x86_64' 'aarch64')
 url="https://github.com/ProtonLumo/lumo-code"
 license=('GPL-3.0-only')

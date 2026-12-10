@@ -1,5 +1,5 @@
 pkgbase = lumo-code-bin
-	pkgdesc = Lumo Code — your private coding environment (official static CLI from Proton)
+	pkgdesc = Official Lumo Code CLI — your private coding environment, Proton's privacy-first AI assistant
 	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/ProtonLumo/lumo-code
