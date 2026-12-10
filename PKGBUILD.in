@@ -1,5 +1,5 @@
 define(`GIT_NAME', `pvr.hts')dnl
-define(`GIT_VERSION', `branch=Piers')dnl
+define(`GIT_VERSION', `branch=Omega')dnl
 define(`HTS_VERSION', `patsubst(include(`.version'), `-.*')')dnl
 pkgname=kodi-addon-pvr-hts
 pkgbase=${pkgname}
