@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=type!beat
+Comment=the free lyric typing rhythm game
+Exec=/opt/typebeat/typebeat-linux.AppImage
+Icon=typebeat
+Categories=Game;
+Terminal=false

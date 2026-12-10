@@ -1,0 +1,16 @@
+pkgbase = typebeat-bin
+	pkgdesc = the free lyric typing rhythm game
+	pkgver = 0.0.0
+	pkgrel = 1
+	url = https://typebeat.sh
+	arch = x86_64
+	license = custom
+	depends = fuse2
+	depends = hicolor-icon-theme
+	options = !strip
+	source = typebeat-linux.AppImage::https://typebeat.sh/download/game-linux
+	source = typebeat.desktop
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = typebeat-bin
