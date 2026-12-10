@@ -1,6 +1,6 @@
 pkgbase = oysterav
 	pkgdesc = Linux security orchestrator: oyst-cli backend + oysterAV GTK4 GUI
-	pkgver = 0.19.0
+	pkgver = 0.19.1
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/oysterAV
 	arch = any
@@ -30,7 +30,7 @@ pkgbase = oysterav
 	optdepends = yara: extra Linux malware rules (oyst-cli yara on)
 	optdepends = uq: security tile and Settings page in the uQ desktop
 	conflicts = uq<0.3.41
-	source = oysterav-0.19.0.tar.gz::https://github.com/asafelobotomy/oysterAV/archive/refs/tags/v0.19.0.tar.gz
-	sha256sums = c18f9ca7d97d8257375be32ac302c4c808af861db4033f0dbf97f9b42297b52a
+	source = oysterav-0.19.1.tar.gz::https://github.com/asafelobotomy/oysterAV/archive/refs/tags/v0.19.1.tar.gz
+	sha256sums = 0761036b9429926d8ca874a045f561942cb1f81d06c37cdf6b03b15302b30fa2
 
 pkgname = oysterav
