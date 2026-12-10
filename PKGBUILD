@@ -2,7 +2,7 @@
 # https://github.com/SimonSchubert/Braincup
 
 pkgname=braincup-bin
-pkgver=3.8.1
+pkgver=3.9.0
 pkgrel=1
 pkgdesc='Train your math skills, memory and focus'
 arch=('x86_64' 'aarch64')
@@ -19,11 +19,11 @@ options=('!strip')
 source_x86_64=("Braincup-${pkgver}-linux-x86_64.tar.gz::https://github.com/SimonSchubert/Braincup/releases/download/v${pkgver}/Braincup-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("Braincup-${pkgver}-linux-aarch64.tar.gz::https://github.com/SimonSchubert/Braincup/releases/download/v${pkgver}/Braincup-${pkgver}-linux-aarch64.tar.gz")
 
-sha256sums_x86_64=('3b7a3946c176803ebc94bc4fa71ed25159ec74ff17cea5beab95f9f5ff67ad45')
+sha256sums_x86_64=('543500155d365db5af591f6c551b95065ba84f49ac41b29c42967c7f17be6393')
 # v3.6.0 predates the aarch64 tarball, so there is nothing to hash yet. The
 # release job fills both sums in; zeros fail the integrity check rather than
 # ship an unverified download if it ever does not.
-sha256sums_aarch64=('9a061ff55389fb6af37acc62f203492ee3cbf8d478bf6247dbe70dd22125c135')
+sha256sums_aarch64=('8c6c96dc201b086d383a24c7ef35bfded628bb085a8235b4b0c0445a6625dbd0')
 
 package() {
     # Install application files
