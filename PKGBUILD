@@ -5,7 +5,7 @@
 
 basename='rq'
 pkgname=python-${basename}
-pkgver=3.0.1
+pkgver=3.1
 pkgrel=1
 pkgdesc="Simple job queues for Python"
 
@@ -18,7 +18,7 @@ makedepends=('python-hatch' 'python-installer')
 depends=('python' 'python-click' 'python-croniter' 'python-redis' 'python-setproctitle' 'python-typing_extensions' 'python-greenlet')
 
 source=("${basename}-${pkgver}.tgz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('ff9bfd8dd9469de023e5f0ced678ddf3a63ddf02bfb3f7a0840b1ca0d5045a03')
+sha256sums=('b96740452840c816dfaaaa6b379a836142925f47933ec607315bbfddee69d98f')
 
 build() {
     cd "${srcdir}/${basename}-${pkgver}"
