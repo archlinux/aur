@@ -2,8 +2,8 @@
 # Contributor: Liberty Raptor <libertyraptor at protonmail dot com>
 
 pkgname=xemu-bin
-pkgver=0.8.139
-pkgrel=3
+pkgver=0.8.140
+pkgrel=1
 pkgdesc="Emulator for the original Xbox console"
 arch=(x86_64)
 url="https://xemu.app"
@@ -12,7 +12,7 @@ provides=(xemu)
 conflicts=(xemu xemu-git)
 options=(!debug)
 source=(xemu-$pkgver.AppImage::https://github.com/xemu-project/xemu/releases/download/v$pkgver/xemu-$pkgver-x86_64.AppImage)
-sha256sums=('220282aacf09b30b35c55ba900a774fb6940c70deca1408bc70a4c9cc67c322f')
+sha256sums=('99f620d51e95d757348665073acdcb7c6ab41119322841a23f0379203016479f')
 
 prepare() {
   rm -rf "$srcdir"/{squashfs-root,xemu}
@@ -25,7 +25,7 @@ prepare() {
 
   # Workaround for broken window decorations
   cat <<EOF > "$srcdir"/xemu.sh
-#!/bin/bash
+#!/bin/sh
 export LD_PRELOAD=/usr/lib/libsystemd.so.0
 /opt/xemu/bin/xemu "\$@"
 EOF

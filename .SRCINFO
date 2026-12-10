@@ -1,7 +1,7 @@
 pkgbase = xemu-bin
 	pkgdesc = Emulator for the original Xbox console
-	pkgver = 0.8.139
-	pkgrel = 3
+	pkgver = 0.8.140
+	pkgrel = 1
 	url = https://xemu.app
 	arch = x86_64
 	license = GPL-2.0-only
@@ -9,7 +9,7 @@ pkgbase = xemu-bin
 	conflicts = xemu
 	conflicts = xemu-git
 	options = !debug
-	source = xemu-0.8.139.AppImage::https://github.com/xemu-project/xemu/releases/download/v0.8.139/xemu-0.8.139-x86_64.AppImage
-	sha256sums = 220282aacf09b30b35c55ba900a774fb6940c70deca1408bc70a4c9cc67c322f
+	source = xemu-0.8.140.AppImage::https://github.com/xemu-project/xemu/releases/download/v0.8.140/xemu-0.8.140-x86_64.AppImage
+	sha256sums = 99f620d51e95d757348665073acdcb7c6ab41119322841a23f0379203016479f
 
 pkgname = xemu-bin
