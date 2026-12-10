@@ -1,5 +1,7 @@
+# Maintainer: Blaadick <https://blaadick.blaadworks.org/>
+
 pkgname="mingw-w64-libde265"
-pkgver="1.1.1"
+pkgver="1.1.3"
 pkgrel=1
 pkgdesc="Open h.265 video codec implementation (mingw-w64)"
 arch=("any")
@@ -9,7 +11,7 @@ depends=("mingw-w64-crt")
 makedepends=("mingw-w64-cmake")
 options=("!buildflags" "staticlibs" "!strip")
 source=("https://github.com/strukturag/libde265/releases/download/v$pkgver/libde265-$pkgver.tar.gz")
-sha512sums=("7ecc2fc2d20bc85f2a117c16562e1abd6ad9ec92785f65dfb15a5c7038687b64ae885ad31d31beaf2fa5471b4ce4dbfee98191db9457b2a6b14eabda8c483cad")
+sha512sums=("2068396658d43f0b1a52f96d6ffc6836271cc39e0fad89ce21980445be04da2792e2191bfc49130b2c6f640c7592010594dce1d5928c9eaa7e3290cc3e4f81d8")
 
 _architectures=("i686-w64-mingw32" "x86_64-w64-mingw32")
 
