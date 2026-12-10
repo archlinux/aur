@@ -1,6 +1,6 @@
 pkgbase = bdash-bin
 	pkgdesc = Simple SQL Client for lightweight data analysis.
-	pkgver = 1.35.4
+	pkgver = 1.36.0
 	pkgrel = 1
 	url = https://bdash-app.github.io/
 	arch = x86_64
@@ -9,16 +9,16 @@ pkgbase = bdash-bin
 	depends = python
 	depends = python-setuptools
 	depends = nodejs
-	provides = bdash=1.35.4
+	provides = bdash=1.36.0
 	conflicts = bdash
 	options = !strip
-	source = bdash-1.35.4-x86_64.AppImage::https://github.com/bdash-app/bdash/releases/download/v1.35.4/Bdash-1.35.4.AppImage
-	source = LICENSE-1.35.4::https://raw.githubusercontent.com/bdash-app/bdash/v1.35.4/LICENSE
+	source = bdash-1.36.0-x86_64.AppImage::https://github.com/bdash-app/bdash/releases/download/v1.36.0/Bdash-1.36.0.AppImage
+	source = LICENSE-1.36.0::https://raw.githubusercontent.com/bdash-app/bdash/v1.36.0/LICENSE
 	source = bdash.js
 	source = bdash.sh
-	sha256sums = efb6f80bea765707d002e7bc1f97037cf3bb9f745b5645e06f81694157a51499
+	sha256sums = c74729068f48a9a56abcc5c233f040cf1679d90e056be867dfacd1574eb23a7f
 	sha256sums = 44e997a14d296ed01f24a68d2071280936534e98f4613fa8b875c9922e6b22d8
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = 9417ba033cfc980d6723978dc5fca100cbec6da78e5494f9e64960e4efec8c21
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = bdash-bin
