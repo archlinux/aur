@@ -57,8 +57,6 @@ pkgver() {
 
 prepare() {
   git -C "${srcdir}/${pkgname}" clean -dfx
-  cd "${srcdir}"/${pkgname}/
-  sed -i 's#GROUP="plugdev"#GROUP="uucp"#' DSView/DreamSourceLab.rules
 }
 
 build() {
@@ -72,6 +70,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_INSTALL_LIBDIR=lib \
     -DCMAKE_INSTALL_LIBEXECDIR=lib \
+    -DDSVIEW_UDEV_GROUP=uucp \
     -Wno-author \
     -B build \
     -G Ninja
