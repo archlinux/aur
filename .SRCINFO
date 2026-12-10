@@ -1,0 +1,27 @@
+pkgbase = chrome-profile-selector
+	pkgdesc = Interactive rofi-based Google Chrome profile selector using --profile-email
+	pkgver = 0.7.0
+	pkgrel = 1
+	url = https://gitlab.com/vybihal/chrome-profile-selector
+	install = chrome-profile-selector.install
+	arch = any
+	license = Unlicense
+	checkdepends = python-pytest
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = rofi
+	optdepends = google-chrome: default Google Chrome browser binary
+	optdepends = niri: per-profile workspace placement on the Niri Wayland compositor
+	optdepends = libnotify: desktop error and clipboard notifications (notify-send)
+	optdepends = wl-clipboard: copy URL shortcut on Wayland (wl-copy)
+	optdepends = xclip: copy URL shortcut on X11
+	optdepends = xsel: alternative copy URL shortcut on X11
+	optdepends = xdg-utils: register as default browser via xdg-settings/xdg-mime
+	source = chrome-profile-selector::git+https://gitlab.com/vybihal/chrome-profile-selector.git#tag=v0.7.0
+	sha256sums = SKIP
+
+pkgname = chrome-profile-selector

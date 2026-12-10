@@ -1,0 +1,10 @@
+post_install() {
+    cat <<'EOF'
+==> To set chrome-profile-selector as your default browser:
+    xdg-settings set default-web-browser chrome-profile-selector.desktop
+
+==> Optional configuration example (includes JSON Schema directive for TOML LSPs):
+    mkdir -p ~/.config/chrome-profile-selector
+    cp /usr/share/doc/chrome-profile-selector/config.example.toml ~/.config/chrome-profile-selector/config.toml
+EOF
+}
