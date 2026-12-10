@@ -1,7 +1,7 @@
 # Maintainer: t4k1t <t4k1t plus aur at protonmail dot com>
 _pkgname=siun
 pkgname=$_pkgname
-pkgver=2.1.0
+pkgver=2.2.2
 pkgrel=1
 pkgdesc="siun stands for, and tries to answer, the question Should I upgrade now?"
 arch=('any')
@@ -19,7 +19,7 @@ makedepends=(
 )
 provides=($_pkgname)
 source=(https://github.com/t4k1t/siun/archive/refs/tags/v"${pkgver}".tar.gz)
-b2sums=('90a63a4b61822dac2d15c747ad00f11f68a6f46c9382ed0c97e514e96f29010ce0b2cdd356708fe3fb90434ef5ee3b9709a4eaa9e9fbbfa672ee20ffaae98a6d')
+b2sums=('6633a2556c66b37cc1502729f7a476b5f27dc3dd4c7f613dfb40187f649e789b773c49dda57b6ae509dfccf46e0aee1e6437f29144a22297349e7b4c0e74c5a1')
 
 
 build() {
