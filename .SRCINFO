@@ -1,6 +1,6 @@
 pkgbase = xiu
 	pkgdesc = Simple, fast and secure live media server in pure Rust
-	pkgver = 0.15.0
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://github.com/harlanc/xiu
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = xiu
 	depends = opus
 	conflicts = xiu-bin
 	conflicts = xiu-git
-	source = xiu-0.15.0.tar.gz::https://github.com/harlanc/xiu/archive/v0.15.0.tar.gz
-	sha256sums = 518453e7f2dbc3ebb61982c1dec272f24f153697a6b19123c3f302a85a7080c1
+	source = xiu-0.16.0.tar.gz::https://github.com/harlanc/xiu/archive/v0.16.0.tar.gz
+	sha256sums = 1b2a97fa03bcf1621ff18e0927edde9c9742ffff22d3b199a414dde54b21dcbe
 
 pkgname = xiu
