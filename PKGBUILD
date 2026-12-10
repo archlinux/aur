@@ -1,8 +1,8 @@
 # Maintainer: logan_reed <liulingzhang.work@icloud.com>
 
 pkgname=antigravity-server-bin-beta
-pkgver=5.0.6_beta.5
-pkgrel=2
+pkgver=5.0.6_beta.6
+pkgrel=1
 pkgdesc="Headless web console and API proxy for Antigravity, tracking the upstream beta channel"
 arch=('x86_64' 'aarch64')
 url="https://github.com/lbjlaq/Antigravity-Manager"

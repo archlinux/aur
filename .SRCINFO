@@ -1,7 +1,7 @@
 pkgbase = antigravity-server-bin-beta
 	pkgdesc = Headless web console and API proxy for Antigravity, tracking the upstream beta channel
-	pkgver = 5.0.6_beta.5
-	pkgrel = 2
+	pkgver = 5.0.6_beta.6
+	pkgrel = 1
 	url = https://github.com/lbjlaq/Antigravity-Manager
 	install = antigravity-server-bin-beta.install
 	arch = x86_64
@@ -24,9 +24,9 @@ pkgbase = antigravity-server-bin-beta
 	b2sums = c64b92c11bd46d06d0f2d4ec16e4046d459e462ad9b819990fabf905c6a1196cfe719b57d99a5740bee06fb391e7a10dd3b78454e3784baff8fb89b68b0edcfc
 	b2sums = cff5666b8695bfa43e89f772b18511a91571d6a07b1292329fa121ea2c86c7b4a73036d6a6e66f1ea7818863a414f9374b4b94d089113ea09724ca6bda45a4b0
 	b2sums = 8351a96b02edbbc25713357f5a4a1e544ccc251eb54d20840ede5c977301bcf85a56f698522af94b97ce704fc6be71bb0011c02551099acb630f09a9a5d66025
-	source_x86_64 = antigravity-server-linux-x86_64-5.0.6_beta.5-2.tar.gz::https://github.com/lbjlaq/Antigravity-Manager/releases/download/preview/antigravity-server-linux-x86_64.tar.gz
+	source_x86_64 = antigravity-server-linux-x86_64-5.0.6_beta.6-1.tar.gz::https://github.com/lbjlaq/Antigravity-Manager/releases/download/preview/antigravity-server-linux-x86_64.tar.gz
 	b2sums_x86_64 = c97d0b0c52f491ad916810de0d30f4ad754d6dae35b331b8afacb6bf92bcbc37265a0fd9f56b9b506db449624053c8cac630103c6f9dfeab75764bc3f69b4457
-	source_aarch64 = antigravity-server-linux-aarch64-5.0.6_beta.5-2.tar.gz::https://github.com/lbjlaq/Antigravity-Manager/releases/download/preview/antigravity-server-linux-aarch64.tar.gz
+	source_aarch64 = antigravity-server-linux-aarch64-5.0.6_beta.6-1.tar.gz::https://github.com/lbjlaq/Antigravity-Manager/releases/download/preview/antigravity-server-linux-aarch64.tar.gz
 	b2sums_aarch64 = cd6b781db2259e9111450d61762dc74270b3e05d4c59a4ab63008bc6f72de5a738eebd079a9fe07e765a6511cc573a1dfd59569faeecbedd6be7283c902563dd
 
 pkgname = antigravity-server-bin-beta
