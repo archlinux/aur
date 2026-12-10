@@ -1,7 +1,7 @@
 # Maintainer: jinzhongjia <mail@nvimer.org>
 
 pkgname=dbx-mcp-server-bin
-pkgver=0.4.149
+pkgver=0.4.150
 pkgrel=1
 pkgdesc="MCP server for DBX — query databases from Claude Code, Cursor, and other AI agents"
 arch=('x86_64' 'aarch64')
@@ -28,9 +28,9 @@ source=("${pkgname}-${pkgver}-license.tgz::${_npm}/mcp-server/-/mcp-server-${pkg
 # instead of reusing a stale cached tarball ([[pkgbuild-source-filename-versioned]]).
 source_x86_64=("${pkgname}-${pkgver}-x64.tgz::${_npm}/mcp-linux-x64-gnu/-/mcp-linux-x64-gnu-${pkgver}.tgz")
 source_aarch64=("${pkgname}-${pkgver}-arm64.tgz::${_npm}/mcp-linux-arm64-gnu/-/mcp-linux-arm64-gnu-${pkgver}.tgz")
-sha256sums=('2c1dcc36e56512bb8e25e64227e2d8aaf1119176470c1571b2863d4b2ce40071')
-sha256sums_x86_64=('7eed18a3a153fbb10235afb85389755470338107d169b342aed9a5d53b80016a')
-sha256sums_aarch64=('8b16839567fae2853d05b294aba969cbf33535de4b989323fe60df4d866c3f9e')
+sha256sums=('c94cbe945967884a0ddf3cfd9214b62ba51f968aa35b5b8fb692dbc3ed1d1198')
+sha256sums_x86_64=('6ae85c3f7c168fe15e63bff7762e69c5fb1dbb3e1589658bcba3608676c5afb6')
+sha256sums_aarch64=('0517e44528ac56aaa2bb2b12cff831ca40292d330c25adf270a4f9429ac87687')
 
 package() {
     # Both tarballs unpack under srcdir/package/; the files we consume
