@@ -1,4 +1,4 @@
-_FORCE_ts=20261123091604
+_FORCE_ts=20261210124147
 # Maintainer: Geequlim
 #
 # The LayaAir CLI runtime is published by Layabox as a versioned ZIP on their
@@ -9,7 +9,7 @@ _FORCE_ts=20261123091604
 
 pkgname=layaair-cli
 pkgver=3.4.4
-pkgrel=1
+pkgrel=2
 _upstream_ver=3.4.4
 _url=https://ldc-1251285021.file.myqcloud.com/layaair3/layaair-3.4/cli/layaair-cli-3.4.4-linux-x64.zip
 pkgdesc='LayaAir command-line tool (official runtime)'
@@ -22,7 +22,7 @@ options=('!strip')
 # whenever a file with this name already exists in the build dir, so the name
 # must change whenever the upstream checksum can change.
 source=("layaair-cli-${pkgver}-${pkgrel}.zip::${_url}")
-sha256sums=('a0f79e27400ac9fe62f7672a3e8fb2b7f9e2b2f76115cbb91e07d5f751ece1c1')
+sha256sums=('3c5fc6ddee061cb062f33453a3b684c053a14d107a87d6f408777b0772e9a0ef')
 
 prepare() {
   cd "$srcdir"
