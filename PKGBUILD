@@ -1,13 +1,15 @@
-# Maintainer: alba4k <blaskoazzolaaaron[at]gmail.com>
+# Maintainer: Thomas Ludwig <business at tludwig dot dev>
 
 _pkgname="hyprscreenshot"
-pkgname="$_pkgname-bin"
+pkgname="$_pkgname"
 pkgver=0.1.0
 pkgrel=1
 pkgdesc="A hyprtoolkit-based screenshot utility"
 arch=('x86_64' 'aarch64')
 url="https://github.com/hyprwm/hyprscreenshot"
 license=('BSD-3-Clause')
+provides=('hyprscreenshot-bin')
+conflicts=('hyprscreenshot-bin' 'hyprscreenshot-git')
 
 depends=(
   cairo
@@ -22,9 +24,6 @@ makedepends=(
   cmake
   ninja
 )
-
-provides=("$_pkgname=$pkgver")
-conflicts=("$_pkgname" "$_pkgname-git")
 
 _commit=eb9d03e997cdec3547cd3c44841855a2322c6ac2
 _pkgsrc="$_pkgname-$_commit"
