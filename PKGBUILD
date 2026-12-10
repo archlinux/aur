@@ -12,6 +12,19 @@ depends=(
     'libudev.so'
     'libasound.so'
     'hicolor-icon-theme'
+    'libxcb'
+    'libdbus-1.so'
+    # dlopen'd by winit; X11 is the fallback even in Wayland sessions
+    'libx11'
+    'libxcursor'
+    'libxi'
+    'libxkbcommon-x11'
+)
+optdepends=(
+    'wayland: native Wayland session support'
+    'libpulse: PulseAudio audio backend'
+    'jack: JACK audio backend'
+    'zenity: folder picker when the XDG portal is unavailable'
 )
 makedepends=(
     'cargo'
@@ -26,7 +39,7 @@ options=('!lto' '!debug' '!strip')
 install="${pkgname}.install"
 
 pkgver=0.6.1641.r0.g170e3e1    # placeholder — always overwritten by pkgver()
-pkgrel=1
+pkgrel=2
 
 source=("${pkgname}::git+https://github.com/pnn64/deadsync.git")
 sha256sums=('SKIP')
