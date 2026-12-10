@@ -1,0 +1,27 @@
+pkgbase = mistral-vibe-desktop-bin
+	pkgdesc = Desktop client for Mistral AI Vibe (official .deb repackaged for Arch Linux)
+	pkgver = 1.9.0
+	pkgrel = 1
+	url = https://mistral.ai/products/vibe/
+	arch = x86_64
+	license = LicenseRef-Proprietary
+	depends = alsa-lib
+	depends = at-spi2-core
+	depends = gtk3
+	depends = libdrm
+	depends = libnotify
+	depends = libsecret
+	depends = libxkbfile
+	depends = libxss
+	depends = libxtst
+	depends = mesa
+	depends = nss
+	depends = util-linux-libs
+	depends = xdg-utils
+	optdepends = libappindicator-gtk3: system tray icon
+	optdepends = xdotool: window automation features
+	options = !strip
+	source = vibe-1.9.0-amd64-linux.deb::https://chat.mistral.ai/download/vibe-desktop/linux-deb?from=website
+	sha256sums = bd12be14b4cc40c6252defda3f93ef409ac9574ee5fb399af1128c5c9e2ac0f6
+
+pkgname = mistral-vibe-desktop-bin

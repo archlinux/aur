@@ -1,0 +1,21 @@
+post_install() {
+  if command -v update-desktop-database >/dev/null; then
+    update-desktop-database /usr/share/applications
+  fi
+  if command -v gtk-update-icon-cache >/dev/null; then
+    gtk-update-icon-cache -q /usr/share/icons/hicolor
+  fi
+}
+
+post_upgrade() {
+  post_install
+}
+
+post_remove() {
+  if command -v update-desktop-database >/dev/null; then
+    update-desktop-database /usr/share/applications
+  fi
+  if command -v gtk-update-icon-cache >/dev/null; then
+    gtk-update-icon-cache -q /usr/share/icons/hicolor
+  fi
+}
