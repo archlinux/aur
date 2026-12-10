@@ -1,6 +1,6 @@
 pkgbase = elixiroffice-bin
 	pkgdesc = Offline office suite with a Microsoft Office-style interface (beta)
-	pkgver = 0.9.7
+	pkgver = 0.9.8
 	pkgrel = 1
 	url = https://github.com/leag1234/elixiroffice
 	arch = x86_64
@@ -39,12 +39,12 @@ pkgbase = elixiroffice-bin
 	depends = systemd-libs
 	depends = util-linux-libs
 	depends = xdg-utils
-	provides = elixiroffice=0.9.7
+	provides = elixiroffice=0.9.8
 	conflicts = elixiroffice
-	noextract = ElixirOffice-0.9.7-linux-amd64.deb
+	noextract = ElixirOffice-0.9.8-linux-amd64.deb
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/leag1234/elixiroffice/releases/download/v0.9.7/ElixirOffice-0.9.7-linux-amd64.deb
-	sha256sums_x86_64 = d388fbb38cc4b2981a23806f8a86b42efb7a578d6098a13c04315a53b9d38c67
+	source_x86_64 = https://github.com/leag1234/elixiroffice/releases/download/v0.9.8/ElixirOffice-0.9.8-linux-amd64.deb
+	sha256sums_x86_64 = c0f81368f4db535aa9f8a427e4ffaa7aad1c5b63fe512fd57b7e0cdaf17eacab
 
 pkgname = elixiroffice-bin
