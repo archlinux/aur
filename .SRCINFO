@@ -1,6 +1,6 @@
 pkgbase = tokativ-bin
 	pkgdesc = Local dictation that types into the focused app as you speak
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/nolight132/tokativ
 	arch = x86_64
@@ -10,6 +10,7 @@ pkgbase = tokativ-bin
 	depends = libgcc
 	depends = libstdc++
 	depends = alsa-lib
+	depends = fontconfig
 	depends = libxkbcommon
 	depends = vulkan-icd-loader
 	depends = wayland
@@ -18,15 +19,15 @@ pkgbase = tokativ-bin
 	optdepends = nvidia-utils: Vulkan driver for NVIDIA GPUs
 	optdepends = pipewire-alsa: microphone input through PipeWire
 	optdepends = pulseaudio-alsa: microphone input through PulseAudio
-	provides = tokativ=0.7.0
+	provides = tokativ=0.8.0
 	conflicts = tokativ
 	options = !strip
 	options = !debug
-	source = https://github.com/nolight132/tokativ/archive/refs/tags/v0.7.0/tokativ-0.7.0.tar.gz
-	sha256sums = 384d8bf88164826267306d9fd7c8f74979975af46b9fe7bb1dc320206906da14
-	source_x86_64 = tokativ-0.7.0-x86_64::https://github.com/nolight132/tokativ/releases/download/v0.7.0/tokativ-v0.7.0-x86_64-unknown-linux-gnu
-	sha256sums_x86_64 = da206cc8b49a5b738ccdbcfbc9a325ffbf30207044d8b420abcd28ce2dd14be1
-	source_aarch64 = tokativ-0.7.0-aarch64::https://github.com/nolight132/tokativ/releases/download/v0.7.0/tokativ-v0.7.0-aarch64-unknown-linux-gnu
-	sha256sums_aarch64 = 90430b5f445e4f07fc24d0b1452c19f81f281e33fb7f13d561a87723d9b20b69
+	source = https://github.com/nolight132/tokativ/archive/refs/tags/v0.8.0/tokativ-0.8.0.tar.gz
+	sha256sums = ca952557a74a2c868a93e82829d881addcd435a82f47da5eddf84025c1984c08
+	source_x86_64 = tokativ-0.8.0-x86_64::https://github.com/nolight132/tokativ/releases/download/v0.8.0/tokativ-v0.8.0-x86_64-unknown-linux-gnu
+	sha256sums_x86_64 = d979b2373e9ec1501a347d7e96876e2cd779f4bc19d16431eb6663d642e55a33
+	source_aarch64 = tokativ-0.8.0-aarch64::https://github.com/nolight132/tokativ/releases/download/v0.8.0/tokativ-v0.8.0-aarch64-unknown-linux-gnu
+	sha256sums_aarch64 = 03bcba0ed2579085fcc105561cefe7942821fe67ee8b9c2cd5015673e04c8268
 
 pkgname = tokativ-bin
