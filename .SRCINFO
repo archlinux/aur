@@ -1,6 +1,6 @@
 pkgbase = bruin-bin
 	pkgdesc = Build data pipelines with SQL and Python, ingest data from different sources, add quality checks, and build end-to-end flows
-	pkgver = 0.11.849
+	pkgver = 0.11.850
 	pkgrel = 1
 	url = https://github.com/bruin-data/bruin
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = bruin-bin
 	provides = bruin
 	conflicts = bruin
 	options = !debug
-	source_x86_64 = bruin-bin-0.11.849-x86_64.tar.gz::https://github.com/bruin-data/bruin/releases/download/v0.11.849/bruin_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = c435aa5023d6cdcaff1d036ee4c10092db317fa29cbd61009b875717324a7998
-	source_aarch64 = bruin-bin-0.11.849-aarch64.tar.gz::https://github.com/bruin-data/bruin/releases/download/v0.11.849/bruin_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 01a1975be7c9b370bcbdfd5749fc4a2d9c0899a7a6e90fb513da138ee43c1f96
+	source_x86_64 = bruin-bin-0.11.850-x86_64.tar.gz::https://github.com/bruin-data/bruin/releases/download/v0.11.850/bruin_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = d3403aadb72fab95af45110344be4826feb4255cd844da239acf506b23a31c22
+	source_aarch64 = bruin-bin-0.11.850-aarch64.tar.gz::https://github.com/bruin-data/bruin/releases/download/v0.11.850/bruin_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 6cf91df56a21b7b57dd22a897d28d0f057322ae30a5fe35f87a95abf8b61af32
 
 pkgname = bruin-bin
