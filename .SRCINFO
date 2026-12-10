@@ -1,0 +1,22 @@
+pkgbase = retrotask
+	pkgdesc = A classic-style task manager with tabs, green CPU/memory graphs and a status bar
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/praneethashok14/retrotask
+	arch = any
+	license = MIT
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-pyqt6
+	depends = python-psutil
+	depends = hicolor-icon-theme
+	optdepends = wmctrl: list and switch between open windows on X11
+	optdepends = polkit: start and stop system services from the Services tab
+	source = retrotask::git+https://github.com/praneethashok14/retrotask.git#tag=v1.0.0
+	sha256sums = SKIP
+
+pkgname = retrotask
