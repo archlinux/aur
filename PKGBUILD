@@ -1,7 +1,7 @@
 # Maintainer: Audiolinux  audiolinux@fastmail.fm
 
 pkgname=audirvana-studio
-pkgver=3.4.2
+pkgver=3.4.4
 pkgrel=1
 pkgdesc="Audirvana Studio audio player"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ source_x86_64=("https://audirvana.com/delivery/linux/apt-repo/pool/non-free/audi
 source_aarch64=("https://audirvana.com/delivery/linux/apt-repo/pool/non-free/audirvana-studio/audirvana-studio_"$pkgver"_arm64.deb")
 source=('audirvanaStudio.service')
 sha256sums=('c677a4e78cd0f752babe89943f85f3e7a915f4657e7529abfc0a95ab5e26b5bd')
-sha256sums_x86_64=('5bcb2d89f2c2517a0ded715d51be3920f0d8e89517bb465bdbc417681c4fe3e0')
-sha256sums_aarch64=('6bf9a1dc4cfd45f533645182f3eec373592b795048b3114b2662e417d7d85570')
+sha256sums_x86_64=('b50d1cd60b4bc0c12b6bbf4cfccc7abb1868a72e45fc27d13e80fa62696e50ec')
+sha256sums_aarch64=('c18f7b43f1da3226ad8d276c6c2f3361a3c5c1dedd1713ad810dccc1b7cb812f')
 install=${pkgname}.install
 
 package() {
