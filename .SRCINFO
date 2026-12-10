@@ -2,7 +2,7 @@
 
 pkgbase = geant4
 	pkgdesc = A simulation toolkit for particle physics interactions.
-	pkgver = 11.4.3
+	pkgver = 11.5.0
 	pkgrel = 1
 	url = http://geant4.cern.ch/
 	install = geant4.install
@@ -22,7 +22,7 @@ pkgbase = geant4
 	optdepends = java-environment: for histogram visualizations and analysis
 	optdepends = tcsh: for C Shell support
 	optdepends = python: for G4Python support
-	optdepends = geant4-neutronhpdata: Experimental neutron data files with thermal cross sections
+	optdepends = geant4-neutronhpdata: Experime ntal neutron data files with thermal cross sections
 	optdepends = geant4-ledata: Data files for low energy electromagnetic processes
 	optdepends = geant4-levelgammadata: Data files for photon evaporation
 	optdepends = geant4-radioactivedata: Data files for radioactive decay hadronic processes
@@ -40,9 +40,9 @@ pkgbase = geant4
 	conflicts = geant4_devel
 	options = !emptydirs
 	options = !debug
-	source = http://geant4-data.web.cern.ch/releases/geant4-v11.4.3.tar.gz
+	source = http://geant4-data.web.cern.ch/releases/geant4-v11.5.0.tar.gz
 	source = geant4.install
-	sha256sums = f192bd580a6e3a4f606000e81c3f7d7089644de2906a42233d9f223b74b4a944
+	sha256sums = 14c38a468da75898d019817b56e1ea3cffaf954cf43e510338c883745a34d663
 	sha256sums = 0eae153900d995603b0b465c9f17225ba76dd8118377507916fc709360482058
 
 pkgname = geant4
