@@ -1,6 +1,6 @@
 pkgbase = gotomux
 	pkgdesc = Fuzzy tmux session picker with presets, zoxide and daemon-assisted cold start
-	pkgver = 0.4.10
+	pkgver = 0.4.11
 	pkgrel = 1
 	url = https://github.com/fm39hz/gotomux
 	install = gotomux.install
@@ -12,7 +12,7 @@ pkgbase = gotomux
 	optdepends = zoxide: frequent project paths in the picker
 	options = !lto
 	options = !debug
-	source = gotomux-0.4.10.tar.gz::https://github.com/fm39hz/gotomux/archive/v0.4.10.tar.gz
-	sha256sums = 3761a5720198ff307dc8fb97f8fe124df1c7410102375ad163d0f6155aee6bbb
+	source = gotomux-0.4.11.tar.gz::https://github.com/fm39hz/gotomux/archive/v0.4.11.tar.gz
+	sha256sums = 1f1ea56bd1142566cbe39490405d616f506f34861d83c026a69a479025a7801d
 
 pkgname = gotomux
