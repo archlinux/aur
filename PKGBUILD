@@ -8,7 +8,7 @@
 readonly _version_frappe="v16.65.0"
 
 pkgname="erpnext"
-pkgver="16.62.0"
+pkgver="16.63.0"
 pkgrel="1"
 pkgdesc="Free and open source Enterprise Resource Planning (ERP)."
 arch=("x86_64")
@@ -25,7 +25,7 @@ source=("${pkgname}-v${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.g
     "${pkgname}.sh"
     "${pkgname}.sysusers"
     "${pkgname}.tmpfiles")
-sha512sums=("7df59b8c1551ccfe867ff7bce9244de09a6b0ab08060187f5f7f1852702b37523dda81e25ae0d70aa7067325f230c0e55a42e499bfcaa7094df9ca87fb046e2a"
+sha512sums=("c682417fd147b17f65c71303e3bfea1429ecc19d08dcc0e62c57c24616dc077e7c38ad569c3d68d70feb3eeba4bc44d7965e7e00a31a9747b80d3e1b97abd7c0"
     "70baf45505c3cd21886fd7c820b528c655c5fa8c382f7991092ea14846eb42f43a8899232610f2dc213ea6a3cc6ead43130c083de676ecd4c93caca9283aa36e"
     "d8614473bd72404bec058981d2c9c3a91ed08b931539236a5d22209e5fdc6dc044ea719c8ed336bd8e64a49508cd290a5431bf339b87b0331bd9ede1d055e8ce"
     "661ca81b73544884c3024ec2c5fad689101c72f7467cf7720934bdded67eecdb666096365c4f8abe20c2fd13a1a5c831a990490872024fe3093e35459be8d47b")
