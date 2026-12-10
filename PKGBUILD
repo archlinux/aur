@@ -2,7 +2,7 @@
 # Maintainer: Rubin Simons <me@rubin55.org>
 
 pkgname=mistral-vibe
-pkgver=3.2.1
+pkgver=3.2.2
 pkgrel=1
 pkgdesc='Minimal CLI coding agent by Mistral'
 arch=('x86_64')
@@ -76,7 +76,7 @@ checkdepends=(
     "uv"
 )
 source=("git+${url}.git#tag=v${pkgver}")
-sha256sums=('98e6a446ff3e938710d47640bbce7b1ca29b8490a7d54d4a1410329ed9e090a5')
+sha256sums=('f6d1204ca5b3a726448171518bbacc521702602953acf4864fd65780e2b4e813')
 
 build() {
     cd "$pkgname"
@@ -155,9 +155,10 @@ check() {
     # tests. Force a non-blocking in-memory backend.
     export PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring
 
-    # tests/tools/test_bash.py asserts on the English strerror text of a
-    # failing `cat`. Since v2.23.0 the bash tool no longer pins LC_ALL for
-    # spawned shells, so a translated builder locale breaks that test.
+    # The suite asserts on the English stderr text of failing coreutils
+    # subprocesses (e.g. tests/app_server/test_unified_tool_projection.py
+    # expects "grep: missing-dir: No such file or directory"), so a
+    # translated builder locale breaks those tests.
     export LC_MESSAGES=C
 
     # The OIDC flow auto-selection (vibe/setup/auth/_oidc_config.py,
