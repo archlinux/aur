@@ -18,8 +18,8 @@
 # QoderWake service (https://qoder.com/).
 
 pkgname=qoderwake-bin
-_upstreamver=1.2.29
-pkgver=1.2.29
+_upstreamver=1.2.31
+pkgver=1.2.31
 pkgrel=1
 pkgdesc="QoderWake local CLI and daemon (official prebuilt Linux runtime)"
 arch=('x86_64' 'aarch64')
@@ -38,8 +38,8 @@ source_x86_64=(
 source_aarch64=(
   "qoderwake-${_upstreamver}-linux-arm64.tar.gz::https://download.qoder.com/qoderwake/releases/${_upstreamver}/qoderwake_${_upstreamver}_linux_arm64.tar.gz"
 )
-sha256sums_x86_64=('820c0de7f213e2497e58649dd3fb77b95cd48d795575508de306e3edc672b740')
-sha256sums_aarch64=('51db2166b59dcfaa6fc45103b03ed723278e558ea810dee483a6aa0cfa23f9d3')
+sha256sums_x86_64=('59826601592adca7947fa44bd95afdde34f4de3028248dd0d9e824eb6308880c')
+sha256sums_aarch64=('1375706dff68beb66f6e370f322f86c15e1919573fc6c228238c33ad2b9f8c7a')
 
 # 国际版与国内版共用上游 logo，右下角合成 INTL 角标以与国内版区分。
 _badge_icon() {
