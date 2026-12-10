@@ -1,38 +1,29 @@
-# Maintainer: MAGPINY BO <magpinyb@proton.me>
+# Maintainer: Samuel Wanjare <wanjare@magpiny.dev>
 pkgname=sysinfoviewer
-pkgver=0.3.3
+pkgver=1.1
 pkgrel=1
-pkgdesc="A comprehensive system information viewer built with wxWidgets"
-arch=('x86_64' 'aarch64')
-url="https://github.com/Magpiny/sysinfoviewer"
+pkgdesc="SysMon — Clean, fast Linux system monitor with interactive visual disk usage analysis"
+arch=('x86_64')
+url="https://github.com/Magpiny/sysmon"
 license=('MIT')
-depends=(
-  'wxwidgets-gtk3>=2.8'
-  'curl'
-  'alsa-lib'
-  'libdrm'
-)
-optdepends=(
-  'upower: Battery vendor, model, serial and accurate time-remaining'
-  'lspci: GPU name detection fallback'
-  'lm_sensors: Additional hardware monitoring support'
-  'smartmontools: Disk health information'
-)
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Magpiny/${pkgname}/releases/download/v${pkgver}/${pkgname}-${pkgver}-Linux.tar.gz")
-sha256sums=('0188f879572d881521382e3deea94b5ad9ccbfc63845e3652034361347a7cef8')
+provides=('sysmon')
+conflicts=('sysmon')
+depends=('wxwidgets-gtk3' 'curl' 'alsa-lib' 'libdrm' 'pciutils' 'upower' 'util-linux')
+makedepends=('cmake' 'gcc' 'git' 'pkgconf' 'boost')
+options=('!debug')
+source=("sysmon::git+https://github.com/Magpiny/sysmon.git#tag=v${pkgver}")
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir/sysmon"
+    cmake -B build \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DSYSMON_BUILD_TESTS=OFF
+    cmake --build build -j"$(nproc)"
+}
 
 package() {
-  cd "${srcdir}/${pkgname}-${pkgver}-Linux"
-
-  install -Dm755 "bin/${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
-
-  if [ -f "share/applications/${pkgname}.desktop" ]; then
-    install -Dm644 "share/applications/${pkgname}.desktop" \
-      "${pkgdir}/usr/share/applications/${pkgname}.desktop"
-  fi
-
-  if [ -f "share/icons/hicolor/256x256/apps/${pkgname}.png" ]; then
-    install -Dm644 "share/icons/hicolor/256x256/apps/${pkgname}.png" \
-      "${pkgdir}/usr/share/icons/hicolor/256x256/apps/${pkgname}.png"
-  fi
+    cd "$srcdir/sysmon"
+    DESTDIR="$pkgdir" cmake --install build
 }
