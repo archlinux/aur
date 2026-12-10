@@ -1,7 +1,7 @@
 pkgbase = python-json-repair-bin
 	pkgdesc = Repair broken JSON strings (prebuilt PyPI wheel)
 	pkgver = 0.64.10
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mangiucugna/json_repair
 	arch = any
 	license = MIT

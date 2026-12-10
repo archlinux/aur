@@ -8,13 +8,13 @@
 pkgname=python-json-repair-bin
 _name=json_repair
 pkgver=0.64.10
-pkgrel=1
+pkgrel=2
 pkgdesc='Repair broken JSON strings (prebuilt PyPI wheel)'
 arch=('any')
 url='https://github.com/mangiucugna/json_repair'
 license=('MIT')
 depends=('python')
-provides=('python-json-repair=0.64.10')
+provides=("python-json-repair=$pkgver")
 conflicts=('python-json-repair')
 makedepends=('python-installer')
 source=("${_name}-${pkgver}-py3-none-any.whl::https://files.pythonhosted.org/packages/6e/11/8cc9e39ff1c5766904ae793a054690831bab32ca314bc0da6fd325e92893/json_repair-0.64.10-py3-none-any.whl")
