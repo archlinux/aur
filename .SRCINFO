@@ -1,6 +1,6 @@
 pkgbase = deadsync-bin
 	pkgdesc = ITG/StepMania engine with Vulkan/OpenGL backends, focused on perfect sync and competitive-level performance - binary release
-	pkgver = 0.6.1602
+	pkgver = 0.6.1641
 	pkgrel = 1
 	url = https://github.com/pnn64/deadsync
 	install = deadsync-bin.install
@@ -16,9 +16,9 @@ pkgbase = deadsync-bin
 	conflicts = deadsync
 	conflicts = deadsync-git
 	options = !strip
-	source_x86_64 = deadsync-bin-0.6.1602-x86_64.tar.gz::https://github.com/pnn64/deadsync/releases/download/v0.6.1602/deadsync-v0.6.1602-x86_64-linux.tar.gz
-	sha256sums_x86_64 = 57b11b7f37301b7aabfd76da1789c5ab051c6f06fe3701ca8eb89d6d7bf2dd5a
-	source_aarch64 = deadsync-bin-0.6.1602-aarch64.tar.gz::https://github.com/pnn64/deadsync/releases/download/v0.6.1602/deadsync-v0.6.1602-arm64-linux.tar.gz
-	sha256sums_aarch64 = 65d278236f8507b98d25dc6691d154c9a07b02ac2899c4b07dc38534e36f1edf
+	source_x86_64 = deadsync-bin-0.6.1641-x86_64.tar.gz::https://github.com/pnn64/deadsync/releases/download/v0.6.1641/deadsync-v0.6.1641-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 82a1226504b75e988a321c8e7fb592c1f4bfc251fdf4f05924652b2cbd850f3e
+	source_aarch64 = deadsync-bin-0.6.1641-aarch64.tar.gz::https://github.com/pnn64/deadsync/releases/download/v0.6.1641/deadsync-v0.6.1641-arm64-linux.tar.gz
+	sha256sums_aarch64 = e058b145d2ffbde311ebb6d0d7ba2d1393323a2899e8af34daa07f592d1dbf16
 
 pkgname = deadsync-bin

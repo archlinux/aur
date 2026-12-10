@@ -16,14 +16,14 @@ depends=(
 options=('!strip')
 install="${pkgname}.install"
 
-pkgver=0.6.1602
+pkgver=0.6.1641
 pkgrel=1
 
 # NOTE: aarch64 releases use "arm64" in the asset filename, not "aarch64".
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/pnn64/deadsync/releases/download/v${pkgver}/deadsync-v${pkgver}-x86_64-linux.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/pnn64/deadsync/releases/download/v${pkgver}/deadsync-v${pkgver}-arm64-linux.tar.gz")
-sha256sums_x86_64=('57b11b7f37301b7aabfd76da1789c5ab051c6f06fe3701ca8eb89d6d7bf2dd5a')
-sha256sums_aarch64=('65d278236f8507b98d25dc6691d154c9a07b02ac2899c4b07dc38534e36f1edf')
+sha256sums_x86_64=('82a1226504b75e988a321c8e7fb592c1f4bfc251fdf4f05924652b2cbd850f3e')
+sha256sums_aarch64=('e058b145d2ffbde311ebb6d0d7ba2d1393323a2899e8af34daa07f592d1dbf16')
 
 package() {
     # The release tarball always extracts to a single "deadsync/" subdirectory.
@@ -40,6 +40,13 @@ package() {
 
     install -Dm755 /dev/stdin "${pkgdir}/usr/bin/deadsync" <<'EOF'
 #!/bin/sh
+# Packaged installs update through pacman; keep the in-game installer off.
+ini="${XDG_DATA_HOME:-$HOME/.local/share}/deadsync/deadsync.ini"
+if [ ! -e "$ini" ]; then
+    mkdir -p "${ini%/*}" && printf '[Options]\nUpdaterInstallEnabled=0\n' > "$ini"
+elif ! grep -qx 'UpdaterInstallEnabled=0' "$ini"; then
+    sed -i --follow-symlinks '/^UpdaterInstallEnabled[[:space:]]*=/d; /^\[Options\]/a UpdaterInstallEnabled=0' "$ini"
+fi
 exec /opt/deadsync/deadsync "$@"
 EOF
 
