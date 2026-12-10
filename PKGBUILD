@@ -21,7 +21,7 @@ package() {
   cp -r usr/share/applications "${pkgdir}"/usr/share/
   cp -r usr/share/icons "${pkgdir}"/usr/share/
   install -Dm755 usr/bin/rudesktop "${pkgdir}/usr/bin/rudesktop"
-  install -Dm664 usr/lib/libsciter-gtk.so "${pkgdir}/usr/lib/libsciter-gtk.so"
+  #install -Dm664 usr/lib/libsciter-gtk.so "${pkgdir}/usr/lib/libsciter-gtk.so"
   install -Dm644 usr/share/${pkgname}-client/files/systemd/${pkgname}.service      "${pkgdir}"/usr/lib/systemd/system/${pkgname}.service
   install -Dm644 usr/share/${pkgname}-client/files/systemd/${pkgname}-user.service "${pkgdir}"/usr/lib/systemd/user/${pkgname}.service
 }
