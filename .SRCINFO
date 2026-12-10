@@ -1,0 +1,19 @@
+pkgbase = erazer-control-bin
+	pkgdesc = Keyboard RGB lighting app and 'erazer' CLI for the Medion Erazer Beast 18 X1 (unofficial, prebuilt)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/RamazanBerk20/erazer-beast-linux
+	arch = x86_64
+	license = MIT
+	depends = qt6-base
+	depends = libxkbcommon
+	depends = hicolor-icon-theme
+	depends = gcc-libs
+	depends = glibc
+	optdepends = nvidia-utils: GPU and VRAM usage in the system overview
+	provides = erazer-control=0.1.0
+	conflicts = erazer-control
+	source = https://github.com/RamazanBerk20/erazer-beast-linux/releases/download/v0.1.0/erazer-control-0.1.0-x86_64.tar.gz
+	sha256sums = 70dff48dcccef63952edf4c4e1e7abae96ec0a0fe89f33859eaef78af454b5e5
+
+pkgname = erazer-control-bin
