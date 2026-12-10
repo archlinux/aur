@@ -2,7 +2,7 @@
 
 pkgname=flick-bin
 _pkgname=flick
-pkgver=0.1.3 # renovate: datasource=github-releases depName=MohtashamMurshid/flick
+pkgver=0.1.4 # renovate: datasource=github-releases depName=MohtashamMurshid/flick
 pkgrel=1
 pkgdesc="Rust media player with a monochrome GPUI interface and libmpv playback (binary release)"
 arch=(x86_64)
@@ -28,7 +28,7 @@ provides=(flick)
 conflicts=(flick)
 options=(!strip !debug)
 source=("${_pkgname}-${pkgver}-amd64.deb::${url}/releases/download/v${pkgver}/Flick-Linux-amd64.deb")
-sha256sums=('d012ca1cecef8d54fa91d8d01523c8ae21ecd633b2ceacc8f137f84308301139')
+sha256sums=('3da524fb2d9f173514a97c19435fd70749443ce48172ac2ba3f11864f2a649a7')
 noextract=("${_pkgname}-${pkgver}-amd64.deb")
 
 package() {
