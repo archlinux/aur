@@ -1,7 +1,7 @@
 # Maintainer: Aaron Bockelie <aaronsb@gmail.com>
 
 pkgname=ya-claude
-pkgver=18.35363.2
+pkgver=19.9903.0
 pkgrel=1
 pkgdesc="Claude Desktop from Anthropic's official Debian build, verified at build time against their signed apt index"
 arch=('x86_64')
@@ -66,7 +66,7 @@ source=("${_deb}::${_apt}/pool/main/c/claude-desktop/${_deb}"
 # upstream release, so no fixed hash exists; prepare() authenticates them by
 # signature instead. The .deb hash is pinned and additionally re-derived from
 # the signed index, so a wrong value fails twice.
-sha256sums=('524f1235f3d5b49bcd7351569def75c5744155d81db4f1c2d05c42e94f40ea40'
+sha256sums=('41a377c18e6e53ce02b7f7b7a2533f150c15613cb59b7a960bda9f839a8628ac'
             'SKIP'
             'SKIP'
             'SKIP'
