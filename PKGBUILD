@@ -4,7 +4,7 @@
 # Edit the template in the TideFTP repository, not this file.
 
 pkgname=tideftp-bin
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="Keyboard-first terminal file transfer client for SFTP, FTP and FTPS with a two-pane layout and a real transfer queue"
 arch=('x86_64' 'aarch64')
@@ -25,8 +25,8 @@ source=("LICENSE-$pkgver::$url/raw/v$pkgver/LICENSE")
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/tideftp-linux-x86_64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/tideftp-linux-aarch64.tar.gz")
 sha256sums=('7ded3abde5f4be92306e0ee24c6db97b1825e4eaa1b8fd473669c521f5a409dd')
-sha256sums_x86_64=('89d85b5547485b0f93b432bb8431ca072c8e5e741a5988d41b1fa22fbb887151')
-sha256sums_aarch64=('c34b99bdf720727da0f6aa120c7115f8957331cb345ab2133473cd698a496f5e')
+sha256sums_x86_64=('ac89a93411fc20133d50c80f477accfe05e9f3f83fe01dbb352ebf35c5cb9bda')
+sha256sums_aarch64=('c5899401ec654395711173bd9c984748fd21bfc14dcd55a2fa449c5ccc0675ea')
 
 package() {
   install -Dm755 "$srcdir/tideftp-linux-$CARCH" "$pkgdir/usr/bin/tideftp"
