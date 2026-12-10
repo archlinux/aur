@@ -14,8 +14,8 @@
 # 0.1.0 (vercmp).
 
 pkgname=vtium-terminfo
-_tag=v0.1.0-alpha.15
-pkgver=0.1.0alpha.15
+_tag=v0.1.0-alpha.15.1
+pkgver=0.1.0alpha.15.1
 pkgrel=1
 pkgdesc='The terminfo entry xterm-vtium, for sessions in vtium'
 arch=('any')
