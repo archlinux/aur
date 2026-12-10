@@ -1,7 +1,7 @@
 pkgbase = windwakerhd-bin
 	pkgdesc = Native PC port of The Legend of Zelda: The Wind Waker HD (requires your own game dump)
-	pkgver = 0.5.3
-	pkgrel = 2
+	pkgver = 0.6.2
+	pkgrel = 1
 	url = https://github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp
 	arch = x86_64
 	license = MPL-2.0
@@ -14,9 +14,9 @@ pkgbase = windwakerhd-bin
 	conflicts = windwakerhd
 	options = !strip
 	options = !debug
-	source = https://github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp/releases/download/v0.5.3/WindWakerHD-v0.5.3-linux-x86_64.zip
-	source = wind-waker-hd-0.5.3.png::https://raw.githubusercontent.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp/v0.5.3/android/icon/app_icon_1024.png
-	sha256sums = fa414953c8453b8387b41465442c13478e2f19ec5149dcfeacf23247d603db59
+	source = https://github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp/releases/download/v0.6.2/WindWakerHD-v0.6.2-linux-x86_64.zip
+	source = wind-waker-hd-0.6.2.png::https://raw.githubusercontent.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp/v0.6.2/android/icon/app_icon_1024.png
+	sha256sums = 72e9ccfb0c79cdebb1a53116dd6218104b67686dfff07973127775eee06dc032
 	sha256sums = a694242c9207b074fb2ec21ab1755ca0471374f06dba6c257ad5d38fd2fd319f
 
 pkgname = windwakerhd-bin
