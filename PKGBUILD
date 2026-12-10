@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=absotui-bin
-pkgver=0.15.2
+pkgver=0.16.0
 pkgrel=1
 pkgdesc="A fast, keyboard-driven TUI client for Audiobookshelf (self-hosted audiobook/podcast server)"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/pdwaldr
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/absotui-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/absotui-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('3a4ee3e50320a892704298d0ad18eddf717359b7a0ec6c0dcd38fd8a823d32e0')
-sha256sums_aarch64=('c1c3d0e6cc2357ea6dbfefd31c3df9db42218576021015eac15f44d4b56f50e5')
+sha256sums_x86_64=('c482a5042d7f202b42dc324bbdecdc7747a542ec4af016f318b3a25519e96837')
+sha256sums_aarch64=('2f4ae918632908ce64bf8ee80bd90faf5436ff734e85e0f0aff1581504970459')
 
 package() {
   install -Dm755 "absotui" "${pkgdir}/usr/bin/absotui"
