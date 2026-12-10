@@ -4,25 +4,27 @@
 # and macOS builds (its download API answers 400 for Linux), but a Debian
 # package of the Linux client (UOS/Kylin style layout, `Maintainer: iflytek`)
 # exists and is mirrored at the release below. The payload is a real Linux
-# build: `resources/app.asar` differs from the Windows one and carries
-# linux-x64 helper runtimes plus its own Electron 42.3.0, and there is not a
-# single Windows binary in it, so nothing runs under Wine.
+# build: since 2.0.0 the app lives in an unpacked `resources/app` directory
+# (no app.asar) with linux-x64 native modules and its own Electron 42.3.0.
+# Upstream also ships a few Windows-only helpers (pet-input.exe, opencode.exe,
+# win32-x64 artifact-labeler/desktop-control assets) in the same deb; they are
+# inert on Linux and kept as-is.
 #
 # Provenance caveat: the mirror is a personal GitHub repository, not a vendor
 # domain, so the chain of custody cannot be verified. The package is only as
 # trustworthy as that mirror; its release assets' sha256 digests are pinned
 # here and match the files we repacked.
 #
-# Known upstream limitations, kept as-is because they are inside app.asar:
-# - `/electron/main.js` calls `app.commandLine.appendSwitch("no-sandbox")`
-#   unconditionally, so Chromium's sandbox never engages and this package
-#   deliberately does not install a setuid chrome-sandbox.
-# - the @napi-rs/keyring and @napi-rs/canvas platform packages shipped in
-#   app.asar.unpacked are darwin-arm64 only (and the only Mach-O binding is
-#   msgpackr-extract-darwin-arm64), so those optional features fall back or
-#   fail on Linux.
-# - the only bundled opencode runtime is resources/opencode/linux-x64, so
-#   aarch64 is packaged but not smoke-tested and its local agent is absent.
+# Known upstream limitations, kept as-is because they are inside the payload:
+# - 2.0.0 no longer forces `--no-sandbox`; chrome-sandbox is left non-setuid
+#   exactly as the deb ships it, so Chromium's sandbox relies on unprivileged
+#   user namespaces (the Arch default).
+# - resources/native, resources/desktop-control, resources/artifact-labeler
+#   and resources/runtimes/skill-wheels only ship win32-x64 builds, so those
+#   optional helpers are absent on Linux.
+# - the aarch64 deb is a complete linux-arm64 tree (linux-arm64 native
+#   modules, same 2.0.0 payload) but is not smoke-tested; only its sha256 and
+#   layout are verified here.
 #
 # Differences from the existing loomy-bin AUR package: the bundled Electron and
 # Node are kept (no system electron42/nodejs dependency), no live HTML page is
@@ -30,7 +32,7 @@
 # no setuid helper is installed.
 
 pkgname=loomy-app-bin
-pkgver=0.9.39
+pkgver=2.0.0
 pkgrel=1
 _debver="${pkgver}.0"
 _debname='cn.xunfei.loomy.otohime'
@@ -85,8 +87,8 @@ source_aarch64=("loomy-${pkgver}-aarch64.deb::https://github.com/kota-rina3/hoke
 noextract=("loomy-${pkgver}-x86_64.deb"
            "loomy-${pkgver}-aarch64.deb")
 sha256sums=()
-sha256sums_x86_64=('437632c79b16bad0c7126e96e7729005eae4396ab211593340539627476c098d')
-sha256sums_aarch64=('a596546aaa9a41a700d5d78d14984cda46e042cb0a00e556a1e91b517ea33ae5')
+sha256sums_x86_64=('456457c3f814a4082bf6b54d509c604dfb414e6db7d5e78f47b9e8ab8ed9ecf3')
+sha256sums_aarch64=('b1bb34f2076d797d66a696eb290768216c69b9d0742896c197fb44e80b33dbcc')
 
 prepare() {
   local _deb _arch
@@ -105,7 +107,8 @@ prepare() {
   LC_ALL=C.UTF-8 bsdtar -C "${_tmp}" -xf "${_tmp}"/data.tar.*
 
   local _root="${_tmp}/opt/apps/${_debname}"
-  for _f in files/loomy files/resources/app.asar files/resources/app.asar.unpacked/package.json \
+  # 2.0.0 把 app.asar 换成了 resources/app 目录，可执行文件也从 loomy 改为 Loomy。
+  for _f in files/Loomy files/resources/app/package.json \
             files/LICENSE entries/applications/Loomy.desktop; do
     if [[ ! -e "${_root}/${_f}" ]]; then
       echo "error: ${_f} missing; the deb layout changed" >&2
@@ -114,28 +117,27 @@ prepare() {
   done
 
   # A dropped non-ASCII path would make the build succeed with a crippled
-  # skills tree; upstream ships 6945 entries, so require essentially all.
+  # skills tree; upstream ships ~65700 entries, so require essentially all.
   local _count
   _count="$(find "${_root}/files" | wc -l)"
-  if (( _count < 6900 )); then
-    echo "error: only ${_count} payload entries extracted (expected ~6945)" >&2
+  if (( _count < 65000 )); then
+    echo "error: only ${_count} payload entries extracted (expected ~65700)" >&2
     return 1
   fi
 
   # Refuse a payload whose binary does not match the source package's arch
   # (a repacked x86_64 tree behind the arm64 name would otherwise ship).
-  if ! file -b "${_root}/files/loomy" | grep -q "${_arch}"; then
-    echo "error: files/loomy is not ${_arch}; the deb does not match ${CARCH}" >&2
+  if ! file -b "${_root}/files/Loomy" | grep -q "${_arch}"; then
+    echo "error: files/Loomy is not ${_arch}; the deb does not match ${CARCH}" >&2
     return 1
   fi
 
   # The Linux build's own package.json is the authoritative version; a repack
   # of an older deb under a newer pkgver would otherwise go unnoticed.
   local _appver
-  _appver="$(head -n 6 "${_root}/files/resources/app.asar.unpacked/package.json" \
-    | grep -oP '"version"\s*:\s*"\K[^"]+' | head -1)"
+  _appver="$(grep -oP '"version"\s*:\s*"\K[^"]+' "${_root}/files/resources/app/package.json" | head -1)"
   if [[ "${_appver}" != "${pkgver}" ]]; then
-    echo "error: app.asar reports ${_appver}, PKGBUILD says ${pkgver}" >&2
+    echo "error: payload reports ${_appver}, PKGBUILD says ${pkgver}" >&2
     return 1
   fi
 }
@@ -146,23 +148,24 @@ package() {
   install -dm755 "${pkgdir}/opt/${pkgname}" "${pkgdir}/usr/bin" \
     "${pkgdir}/usr/share/applications"
 
-  # Flatten upstream's files/ directory to /opt/<pkgname>; app.asar resolves
-  # everything through process.resourcesPath and has no /opt/apps reference, so
-  # the UOS wrapper directory is not needed.
+  # Flatten upstream's files/ directory to /opt/<pkgname>; the payload resolves
+  # its resources relative to the executable and never references /opt/apps,
+  # so the UOS wrapper directory is not needed.
   cp -a "${_root}/files/." "${pkgdir}/opt/${pkgname}/"
-  ln -s "/opt/${pkgname}/loomy" "${pkgdir}/usr/bin/loomy"
+  ln -s "/opt/${pkgname}/Loomy" "${pkgdir}/usr/bin/loomy"
 
-  # Upstream's desktop file points at the UOS install path, passes the same
-  # --no-sandbox flag the app already forces, and leaves MimeType empty even
-  # though the app registers the loomy:// scheme. Rewrite those fields.
+  # Upstream's desktop file points at the UOS install path and leaves MimeType
+  # empty even though the app registers the loomy:// scheme. Rewrite those
+  # fields. StartupWMClass is kept verbatim: 2.0.0 renamed the app to
+  # loomy-desktop-v2 and the window class follows the upstream package.json.
   install -Dm644 "${_root}/entries/applications/Loomy.desktop" \
     "${pkgdir}/usr/share/applications/loomy.desktop"
   sed -i \
     -e 's|^Exec=.*|Exec=/usr/bin/loomy %U|' \
     -e 's|^Icon=.*|Icon=loomy|' \
-    -e 's|^StartupWMClass=.*|StartupWMClass=loomy\nMimeType=x-scheme-handler/loomy;|' \
-    -e '/^MimeType=$/d' \
+    -e '/^MimeType=/d' \
     -e '/^Encoding=/d' \
+    -e 's|^StartupWMClass=.*|&\nMimeType=x-scheme-handler/loomy;|' \
     "${pkgdir}/usr/share/applications/loomy.desktop"
 
   # Upstream ships 16-256 px icons; keep every size and its exact artwork.
