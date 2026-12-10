@@ -3,7 +3,7 @@
 # CI workspace and pushes the result to aur.archlinux.org only. Edit this
 # file for packaging logic changes; never commit a real version here.
 pkgname=openwork
-pkgver=0.18.78
+pkgver=0.18.79
 pkgrel=1 # pkgrel should change when PKGBUILD does. Standard is to change back to 1 next time. Any interger is valid.
 pkgdesc="An Open source alternative to Claude Cowork"
 arch=('x86_64' 'aarch64')
@@ -14,10 +14,10 @@ options=(!strip)
 
 # Architecture-specific sources and checksums
 source_x86_64=("${pkgname}-${pkgver}-x64.tar.gz::${url}/releases/download/v${pkgver}/openwork-linux-x64-${pkgver}.tar.gz")
-sha256sums_x86_64=('1a14005c835a4b869a0ceae807b82a1a664daf7f07521353eff954af1962a686')
+sha256sums_x86_64=('ed9a2320cbd73fdd9afb2985118f2658dcdfe073d0fad5cbf0a3d5218e4f286a')
 
 source_aarch64=("${pkgname}-${pkgver}-arm64.tar.gz::${url}/releases/download/v${pkgver}/openwork-linux-arm64-${pkgver}.tar.gz")
-sha256sums_aarch64=('01f160388ad1715119717f01ee6bf97b454686fed46f3549e71f37715d28e833')
+sha256sums_aarch64=('2b76358c8837182c65bc1ac29b734e9beb1914b02e60d78f43f2eef1524e3a7d')
 
 package() {
   cd "${srcdir}"
