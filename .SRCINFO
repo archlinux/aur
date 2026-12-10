@@ -1,6 +1,6 @@
 pkgbase = tildaz-bin
 	pkgdesc = Quake-style drop-down terminal for Wayland, built on libghostty-vt
-	pkgver = 0.11.0
+	pkgver = 0.11.1
 	pkgrel = 1
 	url = https://github.com/ensky0/tildaz
 	arch = x86_64
@@ -16,13 +16,13 @@ pkgbase = tildaz-bin
 	depends = libglvnd
 	depends = mesa
 	depends = xdg-utils
-	provides = tildaz=0.11.0
+	provides = tildaz=0.11.1
 	conflicts = tildaz
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/ensky0/tildaz/releases/download/v0.11.0/tildaz-v0.11.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 22be2954c3288830599d68677ac607ca5cecaffd14f4cd6a83fc266e0c3e0e0c
-	source_aarch64 = https://github.com/ensky0/tildaz/releases/download/v0.11.0/tildaz-v0.11.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = b656ed5e090569c2d4904e246c066ffb6dfc81f84b13dc377be28b99c1008285
+	source_x86_64 = https://github.com/ensky0/tildaz/releases/download/v0.11.1/tildaz-v0.11.1-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 958d2ea9b16f4f3ec4448d4958dd48a214a751dcb7810c0daf4c3fd748e8fe1e
+	source_aarch64 = https://github.com/ensky0/tildaz/releases/download/v0.11.1/tildaz-v0.11.1-linux-aarch64.tar.gz
+	sha256sums_aarch64 = deec831201ad4f15f32583fbce8e27bad7e23ad6100857f3b099960fcef91ebe
 
 pkgname = tildaz-bin
