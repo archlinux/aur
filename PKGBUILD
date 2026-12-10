@@ -4,7 +4,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
 pkgname=hornero-config
-pkgver=0.14.1
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="HorneroOS curated desktop defaults: Hornero Signal themes, compositor, terminal, GTK/Qt, fonts, XDG handlers"
 arch=('any')
@@ -83,7 +83,7 @@ optdepends=(
 # AUR chroot builds identical to local packaging/ builds.
 install=hornero-config.install
 backup=('etc/wireplumber/wireplumber.conf.d/51-hornero-bluetooth.conf')
-source=("config::git+https://github.com/HorneroOS/config.git#commit=bb97d3cd2a65d707c8e987820b8982d031990a6e")
+source=("config::git+https://github.com/HorneroOS/config.git#commit=aa177af694a54db4f3c06a29ceb4103b97db739c")
 sha256sums=('SKIP')
 
 # Locate the checkout root both when building from a local clone
@@ -364,6 +364,16 @@ package() {
   install -dm755 "$pkgdir/usr/share/hornero/nests"
   install -m644 "$nests_dir"/*.json "$pkgdir/usr/share/hornero/nests/"
 
+  # Hornero Visual Personalities (schema v1) ship alongside nests under
+  # /usr/share/hornero/personalities.
+  local personalities_dir="$stage/.local/share/hornero/personalities"
+  if [[ ! -d "$personalities_dir" || ! -f "$personalities_dir/personalities.json" || ! -f "$personalities_dir/personalities.schema.json" ]]; then
+    echo "error: staged Hornero personalities catalogue is missing" >&2
+    return 1
+  fi
+  install -dm755 "$pkgdir/usr/share/hornero/personalities"
+  install -m644 "$personalities_dir"/*.json "$pkgdir/usr/share/hornero/personalities/"
+
   # Brand identity (vector sources only, never binaries). This block owns
   # /usr/share/hornero/brand exclusively. Coordination: config-gtk work owns
   # desktop/gtk-theme* + /usr/share/themes — this block touches neither.
@@ -448,6 +458,12 @@ package() {
   # is what horneroctl config materialize resolves on packaged installs.
   install -Dm755 "$repo_root/scripts/seed-user.sh" \
     "$pkgdir/usr/share/hornero/seed-user.sh"
+
+  # Ship official Minisign public trust keys for horneroctl plugin verification.
+  install -Dm644 "$repo_root/keys/plugins-catalog.pub" \
+    "$pkgdir/etc/hornero/plugins-catalog.pub"
+  install -Dm644 "$repo_root/keys/registry.pub" \
+    "$pkgdir/etc/hornero/registry.pub"
 
   # Ship the license alongside the payload for offline inspection.
   install -Dm644 "$repo_root/LICENSE" \

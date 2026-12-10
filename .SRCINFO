@@ -1,6 +1,6 @@
 pkgbase = hornero-config
 	pkgdesc = HorneroOS curated desktop defaults: Hornero Signal themes, compositor, terminal, GTK/Qt, fonts, XDG handlers
-	pkgver = 0.14.1
+	pkgver = 0.15.0
 	pkgrel = 1
 	url = https://github.com/HorneroOS/config
 	install = hornero-config.install
@@ -67,7 +67,7 @@ pkgbase = hornero-config
 	optdepends = scx-scheds: optional sched_ext BPF CPU schedulers for Hornero performance profiles
 	optdepends = scx-tools: optional scx_loader D-Bus scheduler manager for Hornero performance profiles
 	backup = etc/wireplumber/wireplumber.conf.d/51-hornero-bluetooth.conf
-	source = config::git+https://github.com/HorneroOS/config.git#commit=bb97d3cd2a65d707c8e987820b8982d031990a6e
+	source = config::git+https://github.com/HorneroOS/config.git#commit=aa177af694a54db4f3c06a29ceb4103b97db739c
 	sha256sums = SKIP
 
 pkgname = hornero-config
