@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=solidcraft
-pkgver=0.60.1
+pkgver=0.60.2
 pkgrel=1
 url="https://$pkgname.io"
 _url="https://github.com/tangency-labs/$pkgname"
@@ -14,7 +14,7 @@ depends=(glibc # libc.so libm.so
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('3c871487aee0f79466237dc786f3f45d02fedb4c28a1a46aef6ce1078bc6b2fc')
+sha256sums=('a69f909f712221d51ecebc5c36117a0c3bb49c141dc658a703c2b73a04e29145')
 
 _srcenv() {
 	cd "$_archive"
