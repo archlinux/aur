@@ -1,7 +1,7 @@
 # Maintainer: pruefsumme <194605914+pruefsumme@users.noreply.github.com>
 
 pkgname=mavernix
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc='A lightweight Wayland desktop session with a classic look'
 arch=('x86_64')
@@ -38,7 +38,7 @@ optdepends=(
   'xdg-desktop-portal-wlr: screen sharing'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d50835a232e1e1afa46d1a90a9aca6fbb6e52a963d61341eea0d4c4182bcf7b9')
+sha256sums=('5b0c123099e9a92ea397aee40df192f6d409745da2896b662cc3f7d2fa8ed3f1')
 
 build() {
   arch-meson "$pkgname-$pkgver" build
