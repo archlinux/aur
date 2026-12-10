@@ -1,7 +1,7 @@
 # Maintainer: Petr Vilím <petr.vilim at proton dot com>
 # Thanks to <mti at tillenius dot com> whose packages the ps7 packages were based on
 pkgname=ps7_libpsospa
-pkgver=1.0.158_0r5815
+pkgver=1.1.9_0r6000
 pkgrel=1
 pkgdesc="Library for PicoScope 3000E series in PicoScope 7"
 arch=('x86_64')
@@ -18,7 +18,7 @@ options=(!strip)
 install=$pkgname.install
 changelog=
 source=("https://labs.picotech.com/picoscope7/debian/pool/main/libp/libpsospa/libpsospa_${pkgver//_/-}_amd64.deb")
-md5sums=('801c1d4c865b7df3f7bb41083376fb20')
+md5sums=('fc153027b383743fb393d47c94d9dc71')
 
 package() {
   tar -xf data.tar.* -C "${pkgdir}"
