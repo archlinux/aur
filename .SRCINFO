@@ -1,7 +1,7 @@
 pkgbase = vgshell-quickshell
 	pkgdesc = Flexible toolkit for making desktop shells with QtQuick
 	pkgver = 0.3.2.r7.g2b4501a
-	pkgrel = 7
+	pkgrel = 8
 	url = https://git.outfoxxed.me/quickshell/quickshell
 	arch = x86_64
 	arch = aarch64
@@ -31,14 +31,16 @@ pkgbase = vgshell-quickshell
 	conflicts = quickshell
 	conflicts = quickshell-git
 	options = !strip
-	source = quickshell::git+https://git.outfoxxed.me/quickshell/quickshell.git#commit=2b4501a282689792b62e94f3fb30d8f512324fe6
+	source = quickshell-2b4501a282689792b62e94f3fb30d8f512324fe6.tar::vgs-quickshell://2b4501a282689792b62e94f3fb30d8f512324fe6
+	source = quickshell-source.sh
 	source = quickshell-check.hook
 	source = vgs-989-deletelater.patch
 	source = vgs-1109-log-filter-mutex.patch
 	source = vgs-1993-managed-process-lifetime.patch
 	source = vgs-1129-fileview-read.patch
 	source = vgs-2641-presentation-feedback.patch
-	sha256sums = SKIP
+	sha256sums = def046a420af14407cffc0cb164057356f5d46bf4bb0bcb149a1a7ce917bf5b2
+	sha256sums = d45fad68acf4b86faf60b88692cae552e29737232c68776e73c988a146fc6cc7
 	sha256sums = 8543e21aeaaa5441b73a679160e7601a957f16c433e8d6bd9257e80bd0e94083
 	sha256sums = 053fe3488b504f05e4c6ff2a4f7248f4bc31f08760598fa424536c6d7d975c9c
 	sha256sums = d417a500ace6e3920c07f30873ce6a8dcf17ec96307fdb9e7e48f208c4c17951
