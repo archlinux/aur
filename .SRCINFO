@@ -1,6 +1,6 @@
 pkgbase = crossdesk-server-bin
 	pkgdesc = Relay server for CrossDesk remote desktop
-	pkgver = 1.1.50
+	pkgver = 1.1.52
 	pkgrel = 1
 	url = https://github.com/kunkundi/crossdesk-server
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = crossdesk-server-bin
 	provides = crossdesk-server
 	conflicts = crossdesk-server
 	options = !debug
-	source = crossdesk-server-bin-1.1.50-LICENSE::https://raw.githubusercontent.com/kunkundi/crossdesk-server/v1.1.50/LICENSE
+	source = crossdesk-server-bin-1.1.52-LICENSE::https://raw.githubusercontent.com/kunkundi/crossdesk-server/v1.1.52/LICENSE
 	sha256sums = ea8af5e789cb2d4e9b10bce3874982ade163b749b6bfbdb32e2df21c4d106de1
-	source_x86_64 = crossdesk-server-bin-1.1.50-x86_64::https://github.com/kunkundi/crossdesk-server/releases/download/v1.1.50/crossdesk_server-linux-amd64
-	sha256sums_x86_64 = 6882b10323a4b8a12b00b6d0e12b079ce35738754d2a2fb77c7cb68cfc0a751f
-	source_aarch64 = crossdesk-server-bin-1.1.50-aarch64::https://github.com/kunkundi/crossdesk-server/releases/download/v1.1.50/crossdesk_server-linux-arm64
-	sha256sums_aarch64 = 93049acbed62352ed7c2ae8ac7313ebdad2f263998b1f91a583a78b613eb088c
+	source_x86_64 = crossdesk-server-bin-1.1.52-x86_64::https://github.com/kunkundi/crossdesk-server/releases/download/v1.1.52/crossdesk_server-linux-amd64
+	sha256sums_x86_64 = 216c1ace02fdfc0cdadf6444cba1c45795db4a4cf60d34636f5a3d1cbf7042f2
+	source_aarch64 = crossdesk-server-bin-1.1.52-aarch64::https://github.com/kunkundi/crossdesk-server/releases/download/v1.1.52/crossdesk_server-linux-arm64
+	sha256sums_aarch64 = 776e54811f71901dda27e0052bbb70bae20d82b881a64cf7a342b223072c7f82
 
 pkgname = crossdesk-server-bin
