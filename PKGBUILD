@@ -1,8 +1,10 @@
 # Maintainer: Cycatz <24320926+Cycatz@users.noreply.github.com>
 pkgname=altype-git
 _name=altype
-pkgver=0.1.0.r50.g43d0000
+pkgver=0.1.0.r1.ga37bc3a
 pkgrel=1
+# The public history was squashed after r50, so versions restart at r1.
+epoch=1
 pkgdesc="Inline help for text you type or select, in any app (fcitx5)"
 arch=(x86_64 aarch64)
 url="https://github.com/Cycatz/altype"
