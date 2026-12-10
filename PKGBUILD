@@ -1,7 +1,7 @@
 # Maintainer: Byeonghoon Yoo <bhyoo@bhyoo.com>
 
 pkgname=stably-orca
-pkgver=1.4.302
+pkgver=1.4.304
 pkgrel=1
 pkgdesc='Stably AI Orca agentic coding IDE and headless runtime (built from source)'
 arch=('x86_64' 'aarch64')
@@ -63,7 +63,7 @@ _electronmajor=45
 # changes the payload, so pin the peeled commit of tag v$pkgver instead.
 # Version bumps must resolve `git ls-remote $url "refs/tags/v<ver>^{}"` and
 # update _commit together with pkgver and the source checksum.
-_commit=e83ff258fc5826a63feb2948c9f6f9b7800d029a
+_commit=4bc25c26e6925c18d440acee96522eb1917e4468
 source=(
   "$pkgname-$pkgver-$_commit.tar.gz::$url/archive/$_commit.tar.gz"
   "pnpm-$_pnpmver.tgz::https://registry.npmjs.org/pnpm/-/pnpm-$_pnpmver.tgz"
@@ -84,7 +84,7 @@ source_aarch64=(
   "pnpm-exe-linux-arm64-$_pnpmver.tgz::https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-$_pnpmver.tgz"
 )
 sha256sums=(
-  'cd2bf0f43afb49b8a65d31c4505bfae7137209e86d0e1d6757955ecc7650f7a6'
+  'd14e1cb1117dfa4073f98e33017a11190b9f7dd0f75dc67ea8c14234ae8325f2'
   '29d1d7d99bf6ec6d0a3dbb0ec5656f0d16e997e8be676ca45c581d11cb71f753'
   '44631efb6f8fbe5356304c93437c33d008dd94653222732234ad41efb23c52a4'
   '408f13e3c31e84cd268be94241954e25ca06d6fafa1fe563d06f68485ca5b281'
