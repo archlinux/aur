@@ -1,6 +1,6 @@
 # Kestrel's server as your own user, with your own config and recordings,
-# while you're logged in. Don't run it beside the desktop app, which runs its
-# own server on the same port.
+# while you're logged in. Don't run it beside the system service, which uses
+# the same port.
 #
 # Off until you turn it on: systemctl --user enable --now kestrel-nvr
 [Unit]

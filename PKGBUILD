@@ -6,29 +6,25 @@
 # workflow fills in pkgver and the checksums. Only released versions are
 # packaged, so the server and every client match.
 pkgname=kestrel-nvr-bin
-pkgver=0.7.38
+pkgver=0.7.39
 pkgrel=1
 pkgdesc="Your cameras, recordings and events in one place, with a server for every device (prebuilt)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/timmo001/kestrel"
 license=('Apache-2.0' 'MIT')
 depends=('glibc' 'gcc-libs')
-optdepends=('webkit2gtk-4.1: the desktop app'
-            'gtk3: the desktop app'
-            'libayatana-appindicator: the desktop app in the tray'
-            'libnotify: alerts from the desktop app'
-            'ffmpeg: recording cameras')
+optdepends=('ffmpeg: recording cameras')
 provides=('kestrel-nvr')
 # The AUR's kestrel, a file encryption tool, has a kestrel command too
 conflicts=('kestrel' 'kestrel-nvr')
 options=('!strip' '!debug')
 install=kestrel-nvr.install
-source=('kestrel-nvr.desktop' 'kestrel-nvr.user.service' 'kestrel-nvr.system.service' 'kestrel-nvr.sysusers' 'logo.svg')
+source=('kestrel-nvr.user.service' 'kestrel-nvr.system.service' 'kestrel-nvr.sysusers')
 source_x86_64=("kestrel-nvr-${pkgver}-linux-x86_64.tar.gz::$url/releases/download/${pkgver}/kestrel-nvr-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("kestrel-nvr-${pkgver}-linux-aarch64.tar.gz::$url/releases/download/${pkgver}/kestrel-nvr-${pkgver}-linux-aarch64.tar.gz")
-sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
-sha256sums_x86_64=('232d84d3dbe0f94beef3ebb4bd7587e52495a987c13c8a57b99f33a93d08cc57')
-sha256sums_aarch64=('dcf8d6e25bb58061fe07c0c785537d7aea01fa8241e65701773fe14f86cc95e8')
+sha256sums=('SKIP' 'SKIP' 'SKIP')
+sha256sums_x86_64=('e9c9e50cb5aba5d3d660a7d97168c8e656a1c980f7183784eefd20c33a314a86')
+sha256sums_aarch64=('40b982883015a9259d23695ad0f6eba8a16d1d2cb3f51beca1fa5ef7da9c0dbb')
 
 package() {
   local bundle="kestrel-nvr-${pkgver}-linux-${CARCH}/lib/kestrel-nvr"
@@ -37,9 +33,6 @@ package() {
   cp -a "$bundle" "$pkgdir/opt/kestrel-nvr"
   ln -s /opt/kestrel-nvr/Resources/app/kestrel "$pkgdir/usr/bin/kestrel"
 
-  install -Dm644 kestrel-nvr.desktop "$pkgdir/usr/share/applications/kestrel-nvr.desktop"
-  install -Dm644 logo.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/kestrel-nvr.svg"
-  install -Dm644 "$bundle/Resources/app/web/icons/icon-512.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/kestrel-nvr.png"
   install -Dm644 kestrel-nvr.user.service "$pkgdir/usr/lib/systemd/user/kestrel-nvr.service"
   install -Dm644 kestrel-nvr.system.service "$pkgdir/usr/lib/systemd/system/kestrel-nvr.service"
   install -Dm644 kestrel-nvr.sysusers "$pkgdir/usr/lib/sysusers.d/kestrel-nvr.conf"
