@@ -28,7 +28,7 @@ depends=('python')
 # the ROCm python layer. Consumers that do not care about the concrete GPU
 # architecture depend on python-rocm-arch-bundle and let the user pick an
 # implementation (currently this one).
-provides=('python-rocm-arch-bundle')
+provides=("python-rocm-arch-bundle=$_rocmver")
 # Mutual exclusion with a generic python-rocm packaging (AMD's PyPI 'rocm'
 # wheel distribution ships the same site-packages trees: rocm_sdk/,
 # _rocm_sdk_*, amdsmi/). Declared even though no python-rocm package exists
