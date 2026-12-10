@@ -1,6 +1,6 @@
 pkgbase = wscreensavers
 	pkgdesc = Native Wayland version of XScreenSaver with 33 built-in WebGL/Canvas ports, XScreenSaver XML bridge, PAM lock screen, and live desktop wallpaper mode
-	pkgver = 1.2.0
+	pkgver = 1.2.1
 	pkgrel = 1
 	url = https://github.com/chrisfair/wscreensavers
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = wscreensavers
 	optdepends = swaylock: Optional external Wayland lock provider
 	provides = wscreensavers
 	conflicts = wscreensavers
-	source = wscreensavers-1.2.0.tar.gz::https://github.com/chrisfair/wscreensavers/archive/refs/tags/v1.2.0.tar.gz
-	sha256sums = 94cd33d82395d6305a2b97f70f71be3ca108132c97d54262db24913a2667a3d0
+	source = wscreensavers-1.2.1.tar.gz::https://github.com/chrisfair/wscreensavers/archive/refs/tags/v1.2.1.tar.gz
+	sha256sums = 169cb02cd322629bf878242efae6a8cad5b407dc4fb52acbff45dd2c61258766
 
 pkgname = wscreensavers
