@@ -1,17 +1,18 @@
 pkgname=discord-phoenix
-pkgver=2.0.2
-pkgrel=2
+pkgver=2.0.101081
+pkgrel=1
 pkgdesc="Discord Phoenix (development channel) desktop client with the account access gate patched"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Vendicated/DiscordPhoenixPatcher"
 license=('custom')
 depends=('gtk3' 'libnotify' 'libxss' 'nss' 'xdg-utils' 'libxtst' 'at-spi2-core' 'libpulse')
 makedepends=('git' 'nodejs')
-source=("git+https://github.com/Vendicated/DiscordPhoenixPatcher.git")
-sha256sums=('SKIP')
+source=("git+https://github.com/Vendicated/DiscordPhoenixPatcher.git" "discord-phoenix.desktop")
+sha256sums=('SKIP' '8be0fce0efb4bed7fe51d6b7f2508e9631347f7bf95d8a17103c0b07c5ad3e7e')
 source_x86_64=("https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/$pkgver/full.distro")
-sha256sums_x86_64=('5689e6479bdccb547030349b3475df98b37b9874ed751b6d927ea683888ff084')
-source_aarch64=("https://development.dl2.discordapp.net/distro/phoenix/development/linux/arm64/$pkgver/full.distro")
+sha256sums_x86_64=('2be3fbdba3d3b467ded806071306d561c8cf4fe18463ac056d255991deb04cb6')
+# no 2.0.101081 arm64 build upstream yet, 2.0.2 is still the latest arm64 manifest
+source_aarch64=("https://development.dl2.discordapp.net/distro/phoenix/development/linux/arm64/2.0.2/full.distro")
 sha256sums_aarch64=('86d0af33f9defaaae2e30450b5edc7518e26c1c74f3fedf28d051ff59846c403')
 options=('!strip' '!debug' '!lto')
 COMPRESSZST=(zstd -c -T0 -6 -)
@@ -35,10 +36,22 @@ package() {
   install -dm755 "$pkgdir/opt/discord-phoenix"
   cp -a "$srcdir/app"/{bin,lib} "$pkgdir/opt/discord-phoenix/"
 
-  install -Dm644 "$srcdir/app/share/applications/com.discord.libdiscord.desktop" \
-    "$pkgdir/usr/share/applications/com.discord.libdiscord.desktop"
-  cp -a "$srcdir/app/share/icons" "$srcdir/app/share/doc" "$pkgdir/usr/share/"
+  # 2.0.101081+ ships bin/discord-phoenix plus a launcher and packaging metadata, 2.0.2 does not
+  if [[ -f $srcdir/app/DiscordDevelopment ]]; then
+    cp -a "$srcdir/app/DiscordDevelopment" "$srcdir/app/discord-packaging.json" \
+      "$pkgdir/opt/discord-phoenix/"
+    local exe=DiscordDevelopment
+  else
+    local exe=bin/DiscordDevelopment
+  fi
+
+  # 2.0.101081+ no longer ships a desktop entry or icons
+  install -dm755 "$pkgdir/usr/share"
+  cp -a "$srcdir/app/share/doc" "$pkgdir/usr/share/"
+  [[ -d $srcdir/app/share/icons ]] && cp -a "$srcdir/app/share/icons" "$pkgdir/usr/share/"
+  install -Dm644 "$srcdir/discord-phoenix.desktop" \
+    "$pkgdir/usr/share/applications/discord-phoenix.desktop"
 
   install -dm755 "$pkgdir/usr/bin"
-  ln -s /opt/discord-phoenix/bin/DiscordDevelopment "$pkgdir/usr/bin/discord-phoenix"
+  ln -s "/opt/discord-phoenix/$exe" "$pkgdir/usr/bin/discord-phoenix"
 }

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Discord Phoenix
+GenericName=Internet Messenger
+Comment=All-in-one voice and text chat for gamers that's free, secure, and works on both your desktop and phone.
+Exec=discord-phoenix %u
+Icon=com.discord.libdiscord
+StartupWMClass=com.discord.libdiscord
+Categories=Network;InstantMessaging;
+StartupNotify=true
+Terminal=false
