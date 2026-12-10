@@ -1,6 +1,6 @@
 pkgbase = scdr
 	pkgdesc = Process scheduling and priority daemon for EEVDF and sched_ext kernels
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/scdr
 	arch = x86_64
@@ -15,8 +15,8 @@ pkgbase = scdr
 	makedepends = dbus
 	makedepends = systemd
 	conflicts = uq<0.3.41
-	source = scdr-0.7.0.tar.gz::https://github.com/asafelobotomy/scdr/releases/download/v0.7.0/scdr-0.7.0.tar.gz
-	sha256sums = 6481448c2db1488648f3d9339ae1ece5decd6b86b3c0d2e731951f6bef59e7e4
+	source = scdr-0.8.0.tar.gz::https://github.com/asafelobotomy/scdr/releases/download/v0.8.0/scdr-0.8.0.tar.gz
+	sha256sums = de83e43369b4fde61904290b7c7e17178d2fde28de1740f394279d65294831a5
 
 pkgname = scdr
 	install = scdr.install
