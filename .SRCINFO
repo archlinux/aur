@@ -1,6 +1,6 @@
 pkgbase = macro-bin
 	pkgdesc = Macro is a unified workspace for teams: email, chat, docs, tasks, agents, calls, and CRM @-linked together with shared AI memory
-	pkgver = 2026.12.8.1
+	pkgver = 2026.12.10.0
 	pkgrel = 1
 	url = https://github.com/macro-inc/macro
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = macro-bin
 	provides = macro
 	conflicts = macro
 	options = !debug
-	source = macro-bin-2026.12.8.1-LICENSE::https://raw.githubusercontent.com/macro-inc/macro/v2026.12.8.1/LICENSE.txt
+	source = macro-bin-2026.12.10.0-LICENSE::https://raw.githubusercontent.com/macro-inc/macro/v2026.12.10.0/LICENSE.txt
 	sha256sums = b1e2de6a24d704320f17b92555c0ee445f2b2af16dabfac6ec26d3fdb38588d5
-	source_x86_64 = macro-bin-2026.12.8.1-x86_64.tar.gz::https://github.com/macro-inc/macro/releases/download/v2026.12.8.1/macrod-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 3db61789eb12bf4962b51b5b4f2182d9eca83fac8c6afbd6f98b478fbd49c96d
-	source_aarch64 = macro-bin-2026.12.8.1-aarch64.tar.gz::https://github.com/macro-inc/macro/releases/download/v2026.12.8.1/macrod-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 26dacf9de638cab498752477964c79f3a486fec7bdfb30fe472bda4d1a2b5945
+	source_x86_64 = macro-bin-2026.12.10.0-x86_64.tar.gz::https://github.com/macro-inc/macro/releases/download/v2026.12.10.0/macrod-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 6380522a45f646222e2a8f85859064fd955b77fc21e7addfee70931f389d1b49
+	source_aarch64 = macro-bin-2026.12.10.0-aarch64.tar.gz::https://github.com/macro-inc/macro/releases/download/v2026.12.10.0/macrod-linux-aarch64.tar.gz
+	sha256sums_aarch64 = bc03d6e3aa800c28dbeb57b709e8b719feb9063a67d99d9064ca28a922128e25
 
 pkgname = macro-bin
