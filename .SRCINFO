@@ -1,6 +1,6 @@
 pkgbase = mewline-qs
 	pkgdesc = Quickshell shell for Hyprland, niri and bspwm — bar, widgets and menus (successor of mewline)
-	pkgver = 2.7.2
+	pkgver = 2.8.0
 	pkgrel = 1
 	url = https://github.com/meowrch/mewline-qs
 	install = mewline-qs.install
@@ -37,7 +37,7 @@ pkgbase = mewline-qs
 	optdepends = wf-recorder: Wayland screen recording
 	optdepends = ffmpeg: screen recording (x11grab on X11)
 	optdepends = pawlette: palette/theme engine the shell follows live
-	source = https://github.com/meowrch/mewline-qs/archive/refs/tags/v2.7.2.tar.gz
-	sha256sums = 52f7206b771539569860867502a2d4e25bba4631a2ecc78c921bc1365ecf1209
+	source = https://github.com/meowrch/mewline-qs/archive/refs/tags/v2.8.0.tar.gz
+	sha256sums = c17ab58e73ac20d9a5e2df956cf9968d31d0f9a9c9879c9aefc18aeae963bace
 
 pkgname = mewline-qs
