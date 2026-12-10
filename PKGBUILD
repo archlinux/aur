@@ -2,7 +2,7 @@
 
 _name=vercel-oidc
 pkgname=python-$_name
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=1
 pkgdesc='OIDC helpers for Vercel Python applications.'
 arch=('any')
@@ -24,7 +24,7 @@ checkdepends=('python-pytest'
 optdepends=('python-pyjwt: verify'
             'python-cryptography: verify')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$_name-v$pkgver.tar.gz")
-sha256sums=('02f2c6b38b0323e28d1ed0ebcd8a798698203543943c171423f5a967ce17d673')
+sha256sums=('641c0a67b716edea3a8fc4356659350e479ab65838c49bc839499a3787b68869')
 
 prepare() {
   cd "vercel-py-$_name-v$pkgver/src/$_name"
