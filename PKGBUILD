@@ -10,7 +10,7 @@
 # so there is no per-release CSS to ship. On a libadwaita minor bump: raise
 # _adw_minor and pkgrel, rebuild.
 pkgname=mint-themes-libadwaita
-pkgver=2.4.6
+pkgver=2.4.9
 pkgrel=1
 pkgdesc='libadwaita theme stylesheets for mint-themes'
 url="https://github.com/linuxmint/mint-themes"
