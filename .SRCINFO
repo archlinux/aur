@@ -1,6 +1,6 @@
 pkgbase = v77-remote-desktop-bin
 	pkgdesc = V77 Remote desktop app: control Claude Code sessions from your Linux desktop (prebuilt, bundled Java runtime)
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/Vniverse77/v77-remote
 	install = v77-remote-desktop-bin.install
@@ -20,12 +20,12 @@ pkgbase = v77-remote-desktop-bin
 	optdepends = tailscale: network used to reach a remote daemon
 	provides = v77-remote-desktop
 	conflicts = v77-remote-desktop
-	noextract = v77-remote-desktop-0.4.0-linux-x86_64.deb
+	noextract = v77-remote-desktop-0.4.1-linux-x86_64.deb
 	options = !strip
-	source = v77-remote-desktop-0.4.0-linux-x86_64.deb::https://github.com/Vniverse77/v77-remote/releases/download/v0.4.0/v77-remote-desktop-0.4.0-linux-x86_64.deb
-	source = LICENSE-0.4.0::https://raw.githubusercontent.com/Vniverse77/v77-remote/v0.4.0/LICENSE
+	source = v77-remote-desktop-0.4.1-linux-x86_64.deb::https://github.com/Vniverse77/v77-remote/releases/download/v0.4.1/v77-remote-desktop-0.4.1-linux-x86_64.deb
+	source = LICENSE-0.4.1::https://raw.githubusercontent.com/Vniverse77/v77-remote/v0.4.1/LICENSE
 	source = v77-remote-desktop.desktop
-	sha256sums = d36c9a337a7581a512b34d5bab5a0831b48d15a36e790a6fa06100312a8d0000
+	sha256sums = 0af23861a0cb5e0862d85bf721033b32faa93634d138bf0027a7bf3020584bd0
 	sha256sums = 9ba121ce0fa96978f81738716b59bf942a45c0cb45546d8fca9f1916a29dc315
 	sha256sums = f8e112f34ee5b738cf0d07924205dc6dcc73541d4c9f803b278a0066b2b59691
 
