@@ -1,7 +1,7 @@
 # Maintainer: Braulio Oliveira <brauliobo@gmail.com>
 
 pkgname=zensmu-git
-pkgver=0.12.1.r0.g9aa9582
+pkgver=0.13.0.r0.g09581f4
 pkgrel=1
 pkgdesc="Rust CLI, live TUI, and unprivileged GUI for AMD Ryzen SMU control and telemetry"
 arch=('x86_64')
@@ -67,9 +67,11 @@ package() {
     install -Dm755 "target/release/zensmu" "${pkgdir}/usr/bin/zensmu"
     install -Dm755 "target/release/zensmu-gui" "${pkgdir}/usr/bin/zensmu-gui"
 
-    # Systemd boot apply service, user telemetry recorder & exporter services, & suspend/hibernate resume hook
+    # Systemd boot apply & enforce services, user telemetry recorder & exporter services, & suspend/hibernate resume hook
     install -Dm644 "packaging/systemd/zensmu-apply.service" \
         "${pkgdir}/usr/lib/systemd/system/zensmu-apply.service"
+    install -Dm644 "packaging/systemd/zensmu-enforce.service" \
+        "${pkgdir}/usr/lib/systemd/system/zensmu-enforce.service"
     install -Dm644 "packaging/systemd/zensmu-record.service" \
         "${pkgdir}/usr/lib/systemd/user/zensmu-record.service"
     install -Dm644 "packaging/systemd/zensmu-exporter.service" \
