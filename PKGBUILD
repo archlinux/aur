@@ -1,6 +1,6 @@
 # Maintainer: Paul Irofti <paul@irofti.net>
 pkgname=gtsam-git
-pkgver=r18873.c9498fe0c
+pkgver=r22844.5a74f7ff7
 pkgrel=1
 pkgdesc="A library of C++ classes that implement smoothing and mapping (SAM) in robotics and vision, using factor graphs and Bayes networks as the underlying computing paradigm rather than sparse matrices."
 url="https://gtsam.org/"
@@ -13,11 +13,9 @@ optdepends=('intel-tbb: Use Intel TBB to accelerate computations (add this to th
 provides=('gtsam')
 conflicts=('gtsam')
 source=("$pkgname::git+https://github.com/borglab/gtsam.git#branch=develop"
-        "rename-included-libmetis.patch"
-        "cmake-disable-werror.patch")
+        "rename-included-libmetis.patch")
 md5sums=('SKIP'
-         'de5c5b2be397050f435884139b1425c0'
-         '9591c2ea3867a367c8662bef1957795c')
+        'de5c5b2be397050f435884139b1425c0')
 
 
 pkgver() {
@@ -28,7 +26,6 @@ pkgver() {
 prepare() {
   cd "${srcdir}/${pkgname}"
   patch -p1 -i ../rename-included-libmetis.patch
-  patch -p1 -i ../cmake-disable-werror.patch
 }
 
 build() {
