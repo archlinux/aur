@@ -1,6 +1,6 @@
 pkgbase = huncrow
 	pkgdesc = A fast, lightweight code editor rendered in native Go, with built-in LSP, Git graph, Markdown preview and terminal
-	pkgver = 0.7.0
+	pkgver = 0.8.1
 	pkgrel = 1
 	url = https://github.com/Licoy/huncrow
 	arch = any
