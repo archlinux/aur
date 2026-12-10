@@ -4,20 +4,22 @@
 # published copy (version and checksum filled in, plus .SRCINFO) into its `aur` artifact.
 
 pkgname=uqexec
-pkgver=0.1.2
+pkgver=0.1.6
 pkgrel=1
 pkgdesc="uQ's Windows app support: install and run .exe and .msi programs in their own sandbox, with app menu entries"
 arch=('x86_64')
 url='https://github.com/asafelobotomy/uqexec'
-license=('GPL-3.0-or-later')
+license=('GPL-3.0-or-later' 'LGPL-2.1-or-later')
 depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'glibc' 'gcc-libs' 'hicolor-icon-theme'
-         'wine' 'wine-mono' 'wine-gecko' 'bubblewrap' 'xdg-dbus-proxy' 'icoutils' 'glib2')
+         'wine' 'wine-mono' 'wine-gecko' 'bubblewrap' 'xdg-dbus-proxy' 'icoutils' 'glib2'
+         # uqexec-tray, the tray bridge (KDE's xembed-sni-proxy, vendored)
+         'kwindowsystem' 'libx11' 'libxcb' 'libxtst' 'xcb-util' 'xcb-util-image' 'xcb-util-wm')
 makedepends=('cmake' 'ninja' 'qt6-tools')
 optdepends=('umu-launcher: run apps and games on Proton (multilib)'
             'qt6-wayland: run the window natively on Wayland'
             'uq: Windows apps page in uQ Settings')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c4b08f00115acef8eefe3ab63bd7572b26f3bcc965dbb9e819dcbbbea5d61a41')
+sha256sums=('66f96ea1afb28d451de17022f735eae1ede092f649da24adb27f523ad068e2b0')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
