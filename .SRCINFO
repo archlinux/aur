@@ -1,5 +1,5 @@
 pkgbase = altype-git
-	pkgdesc = Inline help for text you type or select, in any app (fcitx5)
+	pkgdesc = Inline help for text you type or select, in any app, through your input method
 	pkgver = 0.1.0.r1.ga37bc3a
 	pkgrel = 1
 	epoch = 1

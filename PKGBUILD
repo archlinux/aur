@@ -5,7 +5,7 @@ pkgver=0.1.0.r1.ga37bc3a
 pkgrel=1
 # The public history was squashed after r50, so versions restart at r1.
 epoch=1
-pkgdesc="Inline help for text you type or select, in any app (fcitx5)"
+pkgdesc="Inline help for text you type or select, in any app, through your input method"
 arch=(x86_64 aarch64)
 url="https://github.com/Cycatz/altype"
 license=(MIT)
