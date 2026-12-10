@@ -1,7 +1,7 @@
 # Maintainer: Edmundo Sanchez <zomundo at gmail dot com>
 pkgname=twos
 pkgbase=twos-appimage
-pkgver=1.26.2
+pkgver=1.27.0
 pkgrel=1
 epoch=1
 pkgdesc='A simple and beautiful way to capture your thoughts, organize your life, and get things done.'
@@ -12,7 +12,7 @@ depends=('gtk3' 'libxss' 'libindicator-gtk2' 'nss' 'dbus-glib' 'libdbusmenu-gtk2
 source=(
     "https://www.twosapp.com/api/desktop/updates/Twos-${pkgver}.AppImage"
 )
-sha256sums=('19b4d31d940368b137aca9b24562d2d42a365d0eb9512d1e48b1bc4882ceea8d')
+sha256sums=('d1c3b3095257e183f31879f0dbfc87d67ee1d85fb59c5d7ba3f1fe69e718918e')
 
 prepare() {
     chmod u+x ./Twos-${pkgver}.AppImage
