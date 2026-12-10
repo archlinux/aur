@@ -1,6 +1,6 @@
 pkgbase = welp
 	pkgdesc = A very cool Wayland wallpaper daemon with shader transitions
-	pkgver = 1.0.1
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/qxb3/welp
 	arch = x86_64
@@ -14,9 +14,10 @@ pkgbase = welp
 	depends = wayland
 	depends = libffi
 	depends = shaderc
+	depends = ffmpeg
 	optdepends = mesa: GL backend
 	optdepends = vulkan-icd-loader: Vulkan backend
-	source = welp-1.0.1.tar.gz::https://github.com/qxb3/welp/archive/v1.0.1.tar.gz
-	sha256sums = 29dc84e7f111f6f5fd610d518b85c9610e48ef371c620ff173619632b2caf030
+	source = welp-1.1.0.tar.gz::https://github.com/qxb3/welp/archive/v1.1.0.tar.gz
+	sha256sums = 6a676e1b6679697290f7f613c53adfe1dbd8c17a7c14356af8a41a9530cff5fa
 
 pkgname = welp
