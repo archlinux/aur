@@ -1,6 +1,6 @@
 # Maintainer: Vinícius dos Santos Oliveira <vini.ipsmaker@gmail.com>
 pkgname=emilua-easybox
-pkgver=0.1.3
+pkgver=0.1.5
 pkgrel=1
 pkgdesc="Emilua-easybox"
 arch=('i686' 'x86_64')
