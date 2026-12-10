@@ -1,6 +1,6 @@
 pkgbase = command-code-desktop
 	pkgdesc = Desktop app for Command Code, an AI coding agent that learns your coding taste
-	pkgver = 0.2.1
+	pkgver = 0.2.4
 	pkgrel = 1
 	url = https://commandcode.ai/desktop
 	install = command-code-desktop.install
@@ -20,9 +20,9 @@ pkgbase = command-code-desktop
 	replaces = commandcode-bin
 	options = !strip
 	options = !debug
-	source = command-code-desktop-0.2.1.deb::https://github.com/CommandCodeAI/desktop/releases/download/v0.2.1/CommandCode-0.2.1-amd64.deb
+	source = command-code-desktop-0.2.4.deb::https://github.com/CommandCodeAI/desktop/releases/download/v0.2.4/CommandCode-0.2.4-amd64.deb
 	source = LICENSE-command-code
-	sha256sums = 8c58aaba4921c97a7ce984622bdf564647ef02671c30230b73a0942c9584b2cb
+	sha256sums = db0c322e4572db4f7879d50968829344e910ebc8075e728b4f3da204e1be142e
 	sha256sums = 0ecb7f651dd3c281515717e87240db1e417cd846cd521b4661512868d2f03768
 
 pkgname = command-code-desktop
