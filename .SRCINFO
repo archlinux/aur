@@ -1,21 +1,21 @@
 pkgbase = kprompt-bin
 	pkgdesc = AI Kubernetes CLI: natural language to a reviewable plan, applied after approval
-	pkgver = 1.6.0
+	pkgver = 1.7.0
 	pkgrel = 1
 	url = https://kprompt.ai
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
 	optdepends = helm: plan Helm chart installs and upgrades
-	provides = kprompt=1.6.0
+	provides = kprompt=1.7.0
 	conflicts = kprompt
 	options = !strip
 	options = !debug
-	source = kprompt-1.6.0-NOTICE::https://raw.githubusercontent.com/kprompt/kprompt/v1.6.0/NOTICE
+	source = kprompt-1.7.0-NOTICE::https://raw.githubusercontent.com/kprompt/kprompt/v1.7.0/NOTICE
 	sha256sums = 3513bb19225b1e4d2f6ee1f8e5247b62063cefc71bd513beef65afc1e0f39150
-	source_x86_64 = https://github.com/kprompt/kprompt/releases/download/v1.6.0/kprompt_1.6.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 3e48a9f66107be2321b9b9c863b494aeb9a4ec59ee70a607cddbe5290910bc48
-	source_aarch64 = https://github.com/kprompt/kprompt/releases/download/v1.6.0/kprompt_1.6.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = a736685efd83ba7aa64d0780c2f50febd471ae4405cb5377b1ace66af5e251c5
+	source_x86_64 = https://github.com/kprompt/kprompt/releases/download/v1.7.0/kprompt_1.7.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 222ae8bc188b3f70f19550da37ab901410234fdc8664245a5fe6cb34f88a90a3
+	source_aarch64 = https://github.com/kprompt/kprompt/releases/download/v1.7.0/kprompt_1.7.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 005203b5ee872af981a1714c9b661df8b9f771107df0c1ecd612b80b5f17ea2e
 
 pkgname = kprompt-bin
