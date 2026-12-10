@@ -2,7 +2,7 @@
 # Maintainer: German Lashevich <german.lashevich@gmail.com>
 
 pkgname='gke-kubeconfiger-bin'
-pkgver=0.8.41
+pkgver=0.8.42
 pkgrel=1
 pkgdesc='Setup kubeconfigs for all accessible GKE clusters.'
 url='https://github.com/zebradil/gke-kubeconfiger'
@@ -12,10 +12,10 @@ provides=('gke-kubeconfiger')
 conflicts=('gke-kubeconfiger')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Zebradil/gke-kubeconfiger/releases/download/${pkgver}/gke-kubeconfiger_linux_arm64.tar.gz")
-sha256sums_aarch64=('22e36094762a27dd0ebc76ded7397d1b2edaf5c122c49f438b802945707308df')
+sha256sums_aarch64=('74c79455ce404975a65ede7e3a7423581a42d68bff0cfe4aa5d290cdf40be7b8')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Zebradil/gke-kubeconfiger/releases/download/${pkgver}/gke-kubeconfiger_linux_amd64.tar.gz")
-sha256sums_x86_64=('d5d0210ac819b37668a1f254558e5f5fbdeaaa7caa7636d7a41cc75d47566793')
+sha256sums_x86_64=('404dc84aa02c9780ec2b2c773521df2555f449a08ed9619319564cf6bc5904c7')
 
 package() {
   BIN=gke-kubeconfiger
