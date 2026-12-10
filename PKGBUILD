@@ -2,7 +2,7 @@
 # Maintainer: Chmouel Boudjnah <chmouel@chmouel.com>
 
 pkgname='tkn-pac'
-pkgver=0.54.1
+pkgver=0.55.0
 pkgrel=1
 pkgdesc='tkn-pac - A command line interface for interacting with Pipelines as Code'
 url='https://pipelinesascode.com'
@@ -12,8 +12,8 @@ provides=('pipelines-as-code')
 conflicts=('pipelines-as-code')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/openshift-pipelines/pipelines-as-code/releases/download/v$pkgver/tkn-pac_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('ea833a6b3677c0ea0ed02875ed0eb8f7101152a63e4c6b130d2a322861537cf2')
-sha256sums_x86_64=('1e0bcd9cdece18eb2cf74b8118f4287818f6c29cb9d96cad9af75676da54f4e7')
+sha256sums_aarch64=('ea7569bc7eb0bcfcc4b467c54e706d3c99faf4fcbae19f92cc883068b137b7f5')
+sha256sums_x86_64=('d30bec004469caba4c33f87cedfd45bdff11d7419c1355958ae34eb17254db62')
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/openshift-pipelines/pipelines-as-code/releases/download/v$pkgver/tkn-pac_${pkgver}_linux_x86_64.tar.gz")
 
 package() {
