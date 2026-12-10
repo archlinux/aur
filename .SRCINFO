@@ -1,0 +1,18 @@
+pkgbase = python-hydra-core-bin
+	pkgdesc = A framework for elegantly configuring complex applications (PyPI wheel)
+	pkgver = 1.3.8
+	pkgrel = 1
+	url = https://hydra.cc
+	arch = any
+	license = MIT
+	makedepends = python-installer
+	depends = python
+	depends = python-omegaconf
+	depends = python-antlr4
+	depends = python-packaging
+	provides = python-hydra-core=1.3.8
+	conflicts = python-hydra-core
+	source = hydra_core-1.3.8-py3-none-any.whl::https://files.pythonhosted.org/packages/13/69/8e5cf7ad847538fc180fbd06e8442b8bede53ee4852458a16e24231395e9/hydra_core-1.3.8-py3-none-any.whl
+	sha512sums = 9ab93f83edb656a2c7affdc98153260e0cc3d79997b7c0d8d3a2542134a836e4c985ff6b43f41e10c925cac7e1d798a56e90e97ad25ca103029c0863ee5273a7
+
+pkgname = python-hydra-core-bin
