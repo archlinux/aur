@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=nori-bin
-pkgver=1.3.2
+pkgver=1.3.3
 pkgrel=1
 pkgdesc="Music player for Navidrome, Subsonic, YouTube Music and SoundCloud"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/nori-cli-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/nori-cli-${pkgver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('cb831709533ef659d83f91a2734c67ee841886967f678be073ccebee9dc806dc')
-sha256sums_aarch64=('0e1099acbe4bbf0357c147959915116ca38473ab07b27cc29e07c47d6d0b3a94')
+sha256sums_x86_64=('3bfb5ca54ca5a610d9c7785bb4f381c86eb07f1c4a18b51b2b2b545ed8c295ab')
+sha256sums_aarch64=('36f978b274b8141548c153c0e2364c71c7084834797e52d4faaf60bf5df65a07')
 
 package() {
   local _dir

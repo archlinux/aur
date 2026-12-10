@@ -1,6 +1,6 @@
 pkgbase = nori-bin
 	pkgdesc = Music player for Navidrome, Subsonic, YouTube Music and SoundCloud
-	pkgver = 1.3.2
+	pkgver = 1.3.3
 	pkgrel = 1
 	url = https://github.com/norifm/nori
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = nori-bin
 	provides = nori
 	conflicts = nori
 	options = !debug
-	source_x86_64 = nori-bin-1.3.2-x86_64.tar.gz::https://github.com/norifm/nori/releases/download/v1.3.2/nori-cli-1.3.2-linux-x86_64.tar.gz
-	sha256sums_x86_64 = cb831709533ef659d83f91a2734c67ee841886967f678be073ccebee9dc806dc
-	source_aarch64 = nori-bin-1.3.2-aarch64.tar.gz::https://github.com/norifm/nori/releases/download/v1.3.2/nori-cli-1.3.2-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 0e1099acbe4bbf0357c147959915116ca38473ab07b27cc29e07c47d6d0b3a94
+	source_x86_64 = nori-bin-1.3.3-x86_64.tar.gz::https://github.com/norifm/nori/releases/download/v1.3.3/nori-cli-1.3.3-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 3bfb5ca54ca5a610d9c7785bb4f381c86eb07f1c4a18b51b2b2b545ed8c295ab
+	source_aarch64 = nori-bin-1.3.3-aarch64.tar.gz::https://github.com/norifm/nori/releases/download/v1.3.3/nori-cli-1.3.3-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 36f978b274b8141548c153c0e2364c71c7084834797e52d4faaf60bf5df65a07
 
 pkgname = nori-bin
