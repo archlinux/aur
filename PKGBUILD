@@ -1,8 +1,8 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=agav-bin
-pkgver=0.2.9
-pkgrel=2
+pkgver=0.3.0
+pkgrel=1
 pkgdesc="Terminal AI coding assistant for real repositories"
 arch=('x86_64' 'aarch64')
 url="https://github.com/prapaa-ai/agav"
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/prapaa-
 source_x86_64=("${pkgname}-${pkgver}-x86_64-agav::${_dl}/agav-linux-x64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64-agav::${_dl}/agav-linux-arm64")
 sha256sums=('04fc7cd47b2085b0fa51c6c4ada3586ea6b9dcb3ff4fe81f931f8a902af51961')
-sha256sums_x86_64=('0decbe64f21d333078e1efa466a0d172b6787134f34abb64b51f4b0638a8a832')
-sha256sums_aarch64=('f14fc1b9fca3ed46aef021b46ebfe17cc75274b1c09b18945c8e95705ea71189')
+sha256sums_x86_64=('4fd849e127347db9f585015cc32e868ed1aab289722b0973a8167685bbc51fc2')
+sha256sums_aarch64=('92e59fa43502b854a6cd6114c727401ed06e2b1c57de7f260ee49f2814d3d164')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}-agav" "${pkgdir}/usr/bin/agav"
