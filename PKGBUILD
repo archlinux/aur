@@ -1,7 +1,7 @@
 # Maintainer: Chapman <touch65536@gmail.com>
 
 pkgname=spacex-grok-bot
-pkgver=1.10.0
+pkgver=1.10.2
 pkgrel=1
 pkgdesc="Grok Bot (formerly Sand) desktop AI agent by SpaceX with native Wayland auto-detection and Fcitx5 IME support"
 arch=('x86_64' 'aarch64')
@@ -46,8 +46,8 @@ source=(
 )
 
 _apt_base="https://downloads.cursor.com/aptrepo"
-_deb_path_x86_64="pool/grok-bot/g/gr/grok-bot_1.10.0_amd64.deb"
-_deb_path_aarch64="pool/grok-bot/g/gr/grok-bot_1.10.0_arm64.deb"
+_deb_path_x86_64="pool/grok-bot/g/gr/grok-bot_1.10.2_amd64.deb"
+_deb_path_aarch64="pool/grok-bot/g/gr/grok-bot_1.10.2_arm64.deb"
 
 source_x86_64=("${pkgname}-${pkgver}-amd64.deb::${_apt_base}/${_deb_path_x86_64}")
 source_aarch64=("${pkgname}-${pkgver}-arm64.deb::${_apt_base}/${_deb_path_aarch64}")
@@ -60,10 +60,10 @@ sha256sums=(
 )
 
 sha256sums_x86_64=(
-    '9d6f651251b3e289679d896e6f73203a6718ba38251d16129312fa280fa7a6ab'
+    'ded5df465a6a15430694fd56d974b42f6ec77f5b41e5ff32864e706808ba7bd0'
 )
 sha256sums_aarch64=(
-    'a23d3891dea96c7a33ac85fa10d069fd2122b3060a9c4b1d8c2a725ffd9a4a1d'
+    '2cfaefdf79ae54e3fce2807194cbe62ad437677be775963ddf2c2488d0931a0b'
 )
 
 prepare() {
