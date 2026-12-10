@@ -1,6 +1,6 @@
 pkgbase = tabularis-nightly-bin
 	pkgdesc = Open-source desktop SQL workspace for PostgreSQL, MySQL/MariaDB, SQLite and 15+ more databases, with a built-in MCP server (nightly build)
-	pkgver = 0.35.1.nightly2
+	pkgver = 0.35.1.nightly3
 	pkgrel = 1
 	url = https://github.com/TabularisDB/tabularis
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = tabularis-nightly-bin
 	depends = libsecret
 	provides = tabularis
 	conflicts = tabularis
-	source = tabularis_0.35.1-2_amd64.deb::https://github.com/TabularisDB/tabularis/releases/download/nightly-20261209-540a6f4/tabularis_0.35.1-2_amd64.deb
-	sha256sums = edf397aecf032755d7d473480dad9f5f3e940a03a9d5594b9551375c15497b1a
+	source = tabularis_0.35.1-3_amd64.deb::https://github.com/TabularisDB/tabularis/releases/download/nightly-20261210-ae05e33/tabularis_0.35.1-3_amd64.deb
+	sha256sums = d25d27ca7e728f7a5dccd4f7da12809f9c68d3af6d79a47b10dd549f054b0da9
 
 pkgname = tabularis-nightly-bin
