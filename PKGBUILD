@@ -8,7 +8,7 @@ pkgver=7.1.0
 # The bridge needs the MCP SDK 1.x: it uses FastMCP and its internals, which the SDK 2.x of
 # python-mcp replaced (MCPServer). The package keeps the last 1.x release in its own folder.
 _mcpver=1.30.0
-pkgrel=1
+pkgrel=2
 pkgdesc="MCP server for Ghidra: a Ghidra extension with an HTTP API for reverse engineering, and the MCP bridge to it"
 arch=(any)
 url="https://github.com/bethington/ghidra-mcp"
@@ -127,6 +127,10 @@ package() {
   rm -r "$pkgdir/usr/lib/ghidra-mcp/bin"
   local site
   site=$(python -c 'import sysconfig; print(sysconfig.get_path("purelib", vars={"base": "/usr/lib/ghidra-mcp"}))')
+  # Without its commands, the SDK's command line and its WebSocket client are unreachable: nothing
+  # imports them, and they'd only want typer and websockets (the SDK's cli and ws extras)
+  rm -r "$pkgdir$site/mcp/cli" "$pkgdir$site/mcp/client/websocket.py" \
+    "$pkgdir$site"/mcp/client/__pycache__/websocket.*.pyc
   sed "s|@SITE@|$site|" ../bridge-mcp-ghidra.sh | install -Dm755 /dev/stdin "$pkgdir/usr/bin/bridge-mcp-ghidra"
 
   install -Dm644 README.md CHANGELOG.md -t "$pkgdir/usr/share/doc/$pkgname"

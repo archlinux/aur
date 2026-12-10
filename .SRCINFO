@@ -1,7 +1,7 @@
 pkgbase = ghidra-mcp
 	pkgdesc = MCP server for Ghidra: a Ghidra extension with an HTTP API for reverse engineering, and the MCP bridge to it
 	pkgver = 7.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/bethington/ghidra-mcp
 	arch = any
 	license = Apache-2.0
