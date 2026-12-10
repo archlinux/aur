@@ -31,12 +31,28 @@ source=("discord-phoenix-${pkgver}.distro::$_distrourl"
         "libphoenix-${_loader}.so::https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so"
         "LICENSE-EUPL-1.2-${_sunbird}::https://raw.githubusercontent.com/sunbird-tools/sunbird/${_sunbird}/LICENSE"
         "discord-phoenix.desktop"
-        "discord-phoenix.sh")
+        "discord-phoenix.sh"
+        "com.discord.libdiscord-16.png"
+        "com.discord.libdiscord-24.png"
+        "com.discord.libdiscord-32.png"
+        "com.discord.libdiscord-48.png"
+        "com.discord.libdiscord-64.png"
+        "com.discord.libdiscord-128.png"
+        "com.discord.libdiscord-256.png"
+        "com.discord.libdiscord-512.png")
 sha256sums=('0d7c2f8b1e672ef96e0ed293e3a52b7ff204bc97ee136a5787fdfe57bdda5402'
             'a004dcdef7991affad4f7d3ebaa53615766e6774e6e5e0955efb7b278f04b8b0'
             '655cca4a63ddba8508d0657bdb035c76827e92958f0e87a51001616a977bb99b'
             '3cdbfd3335030f85ae0f10ba5ce72cfd687d294bc80eaf0c42fcb70f5e6657c0'
-            'c582ff7ec775c6d398ec2b4e4101a62ded6557b522382054d5116f8b10486a75')
+            'c582ff7ec775c6d398ec2b4e4101a62ded6557b522382054d5116f8b10486a75'
+            '161642680b20e55521d1fcabc9e4a6b8e6dd274b166c66b986b3b37ed4c68ffc'
+            '3abf7f0dcce8d9eab71effc2970078fdfa8c67ed680da3153d2c9ede03636293'
+            'd4eb411c53727780bc4bb5620b4830c33b5d76d8a8266c0fde564e21530b0800'
+            '4063bc4aa0a697e5c405a87e3d3d1475054a641ec296482c14dd984cb379560a'
+            'c64eaeb81908a3421ed7ba6da6cdd3077952d5f054a16357cac7abfc7e7558fe'
+            'a3035879b73a7bd91385f29f5e26afb6375c1d4e448a29c718357efa0c6cd56a'
+            'dcc1ecc14eef35bd1e518b9e1e1aaa0babe60bdf462d69d53de94d1b02f2d0fd'
+            '59cb225ded53710e37dd2e1847e7c9e34ca497bc4887a28f0682be5421b7c107')
 
 prepare() {
 	# The package is a brotli-compressed tarball whose "files" directory is the app. It is
@@ -65,6 +81,14 @@ package() {
 	install -Dm755 "$srcdir/libphoenix-${_loader}.so" \
 		"$pkgdir/usr/lib/discord-phoenix/libphoenix.so"
 	install -Dm755 "$srcdir/discord-phoenix.sh" "$pkgdir/usr/bin/discord-phoenix"
+	# Named after the window's app_id (com.discord.libdiscord): on Wayland, KDE and others match a
+	# running window to its launcher by that name, not by StartupWMClass.
 	install -Dm644 "$srcdir/discord-phoenix.desktop" \
-		"$pkgdir/usr/share/applications/discord-phoenix.desktop"
+		"$pkgdir/usr/share/applications/com.discord.libdiscord.desktop"
+	# Phoenix 2.0.100825+ no longer ships its hicolor icons, so they are kept in this repo.
+	local _size
+	for _size in 16 24 32 48 64 128 256 512; do
+		install -Dm644 "$srcdir/com.discord.libdiscord-$_size.png" \
+			"$pkgdir/usr/share/icons/hicolor/${_size}x${_size}/apps/com.discord.libdiscord.png"
+	done
 }
