@@ -1,6 +1,6 @@
 pkgbase = soroi-pinhole-bin
 	pkgdesc = A fast image viewer: zoom, filmstrip, photo details and slideshows (prebuilt binary)
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = soroi-pinhole-bin
 	provides = soroi-pinhole
 	conflicts = soroi-pinhole
 	options = !debug
-	source_x86_64 = pinhole-0.4.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/pinhole-v0.4.0/pinhole-v0.4.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 61689d2f28d9ed68b018ea861c2bc91d1a2b4201f3400836ab35f1d5214212ca
+	source_x86_64 = pinhole-0.5.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/pinhole-v0.5.0/pinhole-v0.5.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = bbe843a1a70bf8e5dfb14a36c1387c98616dc5d1e6ab2e20bfafdee0092f35eb
 
 pkgname = soroi-pinhole-bin
