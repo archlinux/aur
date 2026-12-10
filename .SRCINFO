@@ -1,6 +1,6 @@
 pkgbase = proxsave-bin
 	pkgdesc = Configuration backup and disaster recovery for Proxmox VE and PBS hosts
-	pkgver = 0.47.2
+	pkgver = 0.47.3
 	pkgrel = 1
 	url = https://github.com/tis24dev/proxsave
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = proxsave-bin
 	provides = proxsave
 	conflicts = proxsave
 	options = !debug
-	source_x86_64 = proxsave-bin-0.47.2-x86_64.tar.gz::https://github.com/tis24dev/proxsave/releases/download/v0.47.2/proxsave_0.47.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = 0e9afe026751296f7ce064ca0cd303e01c63fbdedfad2565a12d0f41ac3afdea
+	source_x86_64 = proxsave-bin-0.47.3-x86_64.tar.gz::https://github.com/tis24dev/proxsave/releases/download/v0.47.3/proxsave_0.47.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = 4f131c496967b56f49786b507702c365240582afc39df51aaebb45edbcc7d7e9
 
 pkgname = proxsave-bin
