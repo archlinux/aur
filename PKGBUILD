@@ -6,7 +6,7 @@
 # maintainer-script work is reimplemented in uu-remote-official-bin.install.
 
 pkgname=uu-remote-official-bin
-pkgver=4.48.7.27441
+pkgver=4.50.0.7156
 pkgrel=1
 pkgdesc='UU远程官方 Linux 客户端'
 arch=('x86_64')
@@ -15,7 +15,7 @@ license=('custom')
 depends=(
   'glibc' 'gcc-libs' 'libatomic' 'systemd' 'systemd-libs'
   'ca-certificates' 'curl' 'dbus' 'glib2' 'fontconfig' 'freetype2'
-  'cairo' 'libpng' 'zlib' 'zstd'
+  'cairo' 'libpng' 'zlib' 'zstd' 'xz'
   'libx11' 'libxcb' 'libxext' 'libxfixes' 'libxi' 'libxrender' 'libxrandr' 'libxres'
   'xcb-util' 'xcb-util-image' 'xcb-util-keysyms' 'xcb-util-renderutil' 'xcb-util-wm'
   'libxkbcommon' 'libxkbcommon-x11' 'libdrm' 'libglvnd' 'vulkan-icd-loader'
@@ -35,7 +35,7 @@ install="$pkgname.install"
 # The installer verifies package name/arch/version only; we pin the checksum
 # instead - a new upstream release fails verification and needs `updpkgsums`.
 source=("uuyc.deb::https://api.nrd.nie.163.com/api/v1/release/dl/8?channel=gwqd")
-sha256sums=('7be456e8012bfcca8d0dad0863265a3bd2756d6c4c0ca7ba13cc65c1ef64cd00')
+sha256sums=('bab02c29816cbf4daa36177542849a657551e2084d668daf473216f4e68b9171')
 makedepends=('libarchive')
 
 # Re-derives pkgver from the control member so a release bump is just
