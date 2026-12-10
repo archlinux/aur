@@ -1,20 +1,21 @@
 # Maintainer: massiveadam <massiveadam@users.noreply.github.com>
 pkgname=massiveeq-git
-pkgver=1.0.0.r262.ge2f74ef
+pkgver=1.0.0.r266.gf5c4f60
 pkgrel=1
-pkgdesc='Device-aware system equalizer for PipeWire and Wayland desktops'
+pkgdesc='Per-device parametric EQ for PipeWire, with a GTK4 editor'
 arch=('x86_64')
 url='https://github.com/massiveadam/massiveeq'
 license=('MIT')
 depends=('pipewire>=1:1.4' 'libpipewire' 'wireplumber>=0.5' 'gtk4>=4.18' 'libadwaita>=1.8' 'glib2' 'cairo' 'libsndfile' 'libsamplerate' 'curl' 'glibc' 'libgcc' 'hicolor-icon-theme' 'inter-font')
-makedepends=('cargo' 'clang' 'git' 'python')
+makedepends=('cargo' 'clang' 'git')
+checkdepends=('python')
 optdepends=('carla: native VST3/LV2 microphone plugin hosting'
             'pipewire-jack: independent microphone plugin routing'
             'python: microphone companion'
             'lsp-plugins-lv2: microphone EQ, gate and compressor'
             'noise-suppression-for-voice: microphone RNNoise noise reduction')
-provides=('massiveeq')
-conflicts=('massiveeq')
+provides=("${pkgname%-git}")
+conflicts=("${pkgname%-git}")
 # makepkg's lto builds ring's C code as GCC LTO objects, which Rust's
 # default linker (rust-lld) cannot read.
 options=('!debug' '!lto')
@@ -24,26 +25,24 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "$pkgname"
-  local _base_pkgver='1.0.0'
-  local _described
-  _described=$(git describe --long --tags 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g') || true
-
-  if [[ -n "$_described" ]] && (( $(vercmp "$_described" "$_base_pkgver") >= 0 )); then
-    printf '%s' "$_described"
-  else
-    printf '%s.r%s.g%s' "$_base_pkgver" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
-  fi
+  # Base on the latest desktop tag (v1.0.0); android-v* and macos-v* tags
+  # version other apps. Count every commit so pkgver never goes backwards.
+  local _tag
+  _tag=$(git describe --tags --abbrev=0 --match 'v[0-9]*')
+  printf '%s.r%s.g%s' "${_tag#v}" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)" |
+    sed 's/-/./g'
 }
 
 prepare() {
   cd "$pkgname"
-  local _target
-  _target=$(rustc -vV | sed -n 's/^host: //p')
-  cargo fetch --locked --target "$_target"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
 }
 
 build() {
   cd "$pkgname"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
   # The desktop packages only; the workspace also holds the Android library.
   cargo build --release --frozen \
     -p massiveeq -p massiveeqd -p massiveeq-tray -p massiveeqctl
@@ -51,6 +50,8 @@ build() {
 
 check() {
   cd "$pkgname"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
   cargo test --workspace --exclude massiveeq-android --release --frozen
   PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p test_microphone.py -v
 }
