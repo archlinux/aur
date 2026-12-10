@@ -1,7 +1,7 @@
 # Maintainer: Marco Ziliani (rylos)
 pkgname=ryfile-git
 _pkgname=ryfile
-pkgver=0.8.19.r0.g63b7d00
+pkgver=0.8.22.r0.g53ce9f2
 pkgrel=1
 pkgdesc='Fast file manager for the Linux desktop in pure Rust: tabs, dual pane, SMB, SFTP and MTP, archives as folders, eza icons (development version)'
 arch=(x86_64 aarch64)
