@@ -1,6 +1,6 @@
 pkgbase = gnome-keyring-git
 	pkgdesc = Stores passwords and encryption keys
-	pkgver = 51.0+11+g45834efc
+	pkgver = 51.0+14+ga353b46a
 	pkgrel = 1
 	epoch = 1
 	url = https://wiki.gnome.org/Projects/GnomeKeyring
