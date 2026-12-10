@@ -3,7 +3,7 @@
 
 _pkgbase=vosu
 pkgname=${_pkgbase}
-pkgver=1.2.2
+pkgver=1.2.6
 pkgrel=1
 pkgdesc='Native osu! telemetry daemon with a local dashboard'
 arch=('x86_64')

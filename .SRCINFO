@@ -1,6 +1,6 @@
 pkgbase = vosu
 	pkgdesc = Native osu! telemetry daemon with a local dashboard
-	pkgver = 1.2.2
+	pkgver = 1.2.6
 	pkgrel = 1
 	url = https://github.com/18-lab-dev/vosu
 	install = vosu.install
@@ -22,7 +22,7 @@ pkgbase = vosu
 	depends = hicolor-icon-theme
 	options = !lto
 	options = !debug
-	source = vosu::git+https://github.com/18-lab-dev/vosu.git#tag=v1.2.2
+	source = vosu::git+https://github.com/18-lab-dev/vosu.git#tag=v1.2.6
 	sha256sums = SKIP
 
 pkgname = vosu
