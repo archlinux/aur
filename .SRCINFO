@@ -1,6 +1,6 @@
 pkgbase = orf-bin
 	pkgdesc = A Soulseek client: desktop app, command line and the orfd daemon with a slskd-compatible API (binary release)
-	pkgver = 0.1.2
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/M0Rf30/orf
 	arch = x86_64
@@ -24,9 +24,9 @@ pkgbase = orf-bin
 	conflicts = orf-git
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/M0Rf30/orf/releases/download/0.1.2/orf-0.1.2-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 2c34c385edadcc01d9cc40a0ca03ccd19361910929decbd56f1c3300cc9ae2a2
-	source_aarch64 = https://github.com/M0Rf30/orf/releases/download/0.1.2/orf-0.1.2-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 57bedc67501b82fbd1f6304c96fdbc328f57e477ae842d5e6fcace2104445118
+	source_x86_64 = https://github.com/M0Rf30/orf/releases/download/0.1.3/orf-0.1.3-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = ddc573b4372e9a1aaa2e5ea4dd1019fcd2d59388e8c72df60fbf65fab98b54be
+	source_aarch64 = https://github.com/M0Rf30/orf/releases/download/0.1.3/orf-0.1.3-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = bbbe4e8687f61d2fd639cdf1c05804217648d860d58dcd99c78074e31d6e55ea
 
 pkgname = orf-bin
