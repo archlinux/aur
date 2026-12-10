@@ -2,7 +2,7 @@
 
 pkgname=gufo
 pkgver=0.41.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast inference engine for AMD Strix Halo (gfx1151)"
 arch=(x86_64)
 url='https://github.com/gufo-org/gufo'
@@ -23,11 +23,18 @@ depends=(
   openssl
   rocblas
 )
+optdepends=(
+  'xrt: AMD XDNA NPU offload'
+  'xrt-plugin-amdxdna: AMD XDNA NPU offload'
+)
 makedepends=(
   cargo
   cmake
+  git
   hipcub
+  ninja
   pkgconf
+  python
   rocm-llvm
   rocprim
   rocwmma
