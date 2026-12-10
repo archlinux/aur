@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=ptouch-rs
-pkgver=0.15.10
+pkgver=0.16.0
 pkgrel=1
 pkgdesc="Brother P-Touch label printer driver and tools for Linux"
 arch=($CARCH)
@@ -24,10 +24,10 @@ optdepends=(
     "ttf-droid: General-purpose fonts released by Google as part of Android"
 )
 backup=()
-options=('!lto')
+options=('!lto' !debug !strip)
 install=
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('b21806f69f1e1b0b576041dd90907571adda01935cc0bb67327155b820080bce')
+sha256sums=('5e02dae7776a2569b9c3bc818b042102b7d728c904b6153a86ca30ee858cb88a')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx
