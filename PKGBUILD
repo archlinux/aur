@@ -1,8 +1,8 @@
 # Maintainer: Atharva Potdar <atharvapotdar07@gmail.com>
 
 pkgname=koreader-nightly-bin
-pkgver=2026.07.2_397_ge2c4915a3
-_realver=2026.07.2-397-ge2c4915a3
+pkgver=2026.07.2_400_g9daeac52a
+_realver=2026.07.2-400-g9daeac52a
 _pkgrel_x86_64=1
 _pkgrel_aarch64=1
 pkgrel=1
@@ -18,11 +18,11 @@ depends=('sdl3' 'noto-fonts' 'ttf-droid')
 options=('!strip' '!debug')
 
 # These lines are fully rewritten by CI on every run.
-source_x86_64=("koreader-nightly-x86_64-${pkgver}.deb::https://gitlab.com/koreader/nightly-builds/-/jobs/18787407798/artifacts/raw/koreader/koreader_2026.07.2-397-ge2c4915a3-1_amd64.deb")
-source_aarch64=("koreader-nightly-aarch64-${pkgver}.deb::https://gitlab.com/koreader/nightly-builds/-/jobs/18787407799/artifacts/raw/koreader/koreader_2026.07.2-397-ge2c4915a3-1_arm64.deb")
+source_x86_64=("koreader-nightly-x86_64-${pkgver}.deb::https://gitlab.com/koreader/nightly-builds/-/jobs/18829980924/artifacts/raw/koreader/koreader_2026.07.2-400-g9daeac52a-1_amd64.deb")
+source_aarch64=("koreader-nightly-aarch64-${pkgver}.deb::https://gitlab.com/koreader/nightly-builds/-/jobs/18829980925/artifacts/raw/koreader/koreader_2026.07.2-400-g9daeac52a-1_arm64.deb")
 
-sha256sums_x86_64=('58bc59c50d018838918dbe0ab9b5ca02d0a9573a83ad80b60cf8abe8361374f5')
-sha256sums_aarch64=('a56aafb5994e4c0d2c41c8e5790647a9c8573b40e5dfbf3bef461bdaf863ebef')
+sha256sums_x86_64=('70bf6eb00c944490bfab7650039db05a37b50d24e97c9ec065ede204630af252')
+sha256sums_aarch64=('ee03bb40435f910905b41dedde563557dedd8c9d9f18b259fd6b9e76321d4aa9')
 
 prepare() {
   rm -rf "${srcdir}/dpkgdir"
