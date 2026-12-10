@@ -1,6 +1,6 @@
 pkgbase = xpcog
 	pkgdesc = Audio player for the formats other players do not open
-	pkgver = 4.5.1
+	pkgver = 5.0.0
 	pkgrel = 1
 	url = https://cog.losno.co/xpcog
 	arch = x86_64
@@ -35,9 +35,9 @@ pkgbase = xpcog
 	depends = libmpcdec
 	depends = libsidplayfp
 	depends = hicolor-icon-theme
-	source = xpcog-4.5.1.tar.gz::https://github.com/losnoco/XPCog/archive/refs/tags/v4.5.1.tar.gz
+	source = xpcog-5.0.0.tar.gz::https://github.com/losnoco/XPCog/archive/refs/tags/v5.0.0.tar.gz
 	source = vcpkg::git+https://github.com/microsoft/vcpkg.git#commit=17f35ad2418007a895ced8a4cece4ab34068a58d
-	sha256sums = 7c3b0c94898d6175da3026e325fb8d766ce2ab9a0666713aacef07b3168400d9
+	sha256sums = c3219ea41144efacaf69f40c2458cd2c6d8fa860b69407ad060099a46ba549e0
 	sha256sums = SKIP
 
 pkgname = xpcog

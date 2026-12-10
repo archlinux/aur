@@ -15,7 +15,7 @@
 # and not the version; a build in a network-isolated chroot will still fail.
 
 pkgname=xpcog
-pkgver=4.5.1
+pkgver=5.0.0
 pkgrel=1
 pkgdesc="Audio player for the formats other players do not open"
 arch=('x86_64')
@@ -62,7 +62,7 @@ source=(
 # The release tarball is checksummed; the vcpkg tree is not, because a git
 # source is pinned by its commit and makepkg wants SKIP for one.
 sha256sums=(
-  '7c3b0c94898d6175da3026e325fb8d766ce2ab9a0666713aacef07b3168400d9'
+  'c3219ea41144efacaf69f40c2458cd2c6d8fa860b69407ad060099a46ba549e0'
   'SKIP'
 )
 
@@ -107,16 +107,8 @@ build() {
   # vcpkg ships a bootstrap script rather than a binary in the git tree.
   [ -x "$VCPKG_ROOT/vcpkg" ] || "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
 
-  # Four differences from linux-repo-release, each with a reason a package has
+  # Three differences from linux-repo-release, each with a reason a package has
   # and a developer build does not:
-  #
-  #   sentry OFF   -- crash reporting is the upstream project's, pointed at the
-  #                   project's own Sentry, and a distribution package is not
-  #                   the right thing to send reports from. It also drops
-  #                   sentry-native, crashpad and libunwind from the vcpkg
-  #                   build, and frees the system libcurl: cmake/XPCogSystemDeps
-  #                   forces vcpkg's curl whenever sentry is asked for, so that
-  #                   one process cannot end up holding two libcurls.
   #
   #   tests OFF    -- the suite is not what ships, and building it here would
   #                   pull Catch2 in for binaries the package discards.
@@ -141,7 +133,6 @@ build() {
       -DCMAKE_INSTALL_LIBDIR=lib/xpcog \
       -DXPCOG_USE_SYSTEM_LIBS=ON \
       -DXPCOG_BUILD_TESTS=OFF \
-      -DXPCOG_WITH_SENTRY=OFF \
       -DVCPKG_MANIFEST_FEATURES="ffmpeg;vgmstream;mgba;psf-cores;sid;musepack;adplug;libvgm" \
       -DXPCOG_WITH_FFMPEG=ON \
       -DXPCOG_WITH_VGMSTREAM=ON \
