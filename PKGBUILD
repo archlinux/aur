@@ -2,7 +2,7 @@
 # Automatically updated by GitHub Actions
 
 pkgname=fluxdown-cli-bin
-pkgver=0.6.10
+pkgver=0.6.11
 pkgrel=1
 pkgdesc="FluxDown CLI - 命令行客户端，管理 FluxDown App / Server 的下载任务（musl 静态链接）"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!strip')
 
 source_x86_64=("FluxDown-CLI-${pkgver}-linux-x64.tar.gz::https://github.com/zerx-lab/FluxDown/releases/download/v${pkgver}/FluxDown-CLI-${pkgver}-linux-x64.tar.gz")
 source_aarch64=("FluxDown-CLI-${pkgver}-linux-arm64.tar.gz::https://github.com/zerx-lab/FluxDown/releases/download/v${pkgver}/FluxDown-CLI-${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('30e81586a11c7030378f625c82f3a34dbd5b0142727cb885f09a5c2c9beddcac')
-sha256sums_aarch64=('cadc1ab6e707459b98cc598a4d1421ba6d64d13bb49319747110a459cbb5c3e5')
+sha256sums_x86_64=('7b214fb354e7022d62996d709d2e07419845d0c1f8d12a500f6cad7785d397c5')
+sha256sums_aarch64=('5681d5601797ae4643d53649fba396f96055cab380cf26d8412dc0e9f4968eb8')
 
 package() {
     local _platform
