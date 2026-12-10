@@ -1,7 +1,7 @@
 # Maintainer: Phillip Schichtel <phillip@schich.tel>
 
 pkgname=k0sctl
-pkgver=0.34.0
+pkgver=0.35.0
 pkgrel=1
 pkgdesc="A bootstrapping and management tool for k0s clusters."
 arch=('x86_64' 'armv7h' 'aarch64')
@@ -10,8 +10,8 @@ license=('Apache-2.0')
 makedepends=('go>=1.26')
 provides=(k0sctl)
 validpgpkeys=(5DE3E0509C47EA3CF04A42D34AEE18F83AFDEB23)
-source=("git+https://github.com/k0sproject/k0sctl.git#commit=84f7d200533b1033eade0698aaabe64ce796c59d")
-sha256sums=('09ec2149811235416e1032a67346c3b809579b99c1881f7b3e1bf0a85a1fc11c')
+source=("git+https://github.com/k0sproject/k0sctl.git#commit=c7979cca143a457576dc4c0955a1f408adadd408")
+sha256sums=('45db0190a632b3e4c637d50dfbfdbd8ba08c00794b0ef8296037edcdacc58a3d')
 
 build() {
   cd "k0sctl"
