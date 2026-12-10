@@ -1,6 +1,6 @@
 pkgbase = formualizer-bin
 	pkgdesc = Embeddable spreadsheet engine that parses and evaluates Excel workbooks
-	pkgver = 0.17.0
+	pkgver = 0.17.1
 	pkgrel = 1
 	url = https://github.com/PSU3D0/formualizer
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = formualizer-bin
 	provides = formualizer
 	conflicts = formualizer
 	options = !debug
-	source_x86_64 = formualizer-bin-0.17.0-x86_64.tar.gz::https://github.com/PSU3D0/formualizer/releases/download/v0.17.0/formualizer-cli-v0.17.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = dfc47050028aea9b8849d2cd89acd84db5579fac4981d7570b136b576c5b6fc3
-	source_aarch64 = formualizer-bin-0.17.0-aarch64.tar.gz::https://github.com/PSU3D0/formualizer/releases/download/v0.17.0/formualizer-cli-v0.17.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 03dbd9a06d7fa52e389600ab7c665537726e01606d1e613c8d84fbcf378cf61e
+	source_x86_64 = formualizer-bin-0.17.1-x86_64.tar.gz::https://github.com/PSU3D0/formualizer/releases/download/v0.17.1/formualizer-cli-v0.17.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 9cfd6919181e79c0e0919f37e011f6ee9fe13fde068fe92fc54331c6f03e96bc
+	source_aarch64 = formualizer-bin-0.17.1-aarch64.tar.gz::https://github.com/PSU3D0/formualizer/releases/download/v0.17.1/formualizer-cli-v0.17.1-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = fe7d5dc25d4bdaaae2a07f3dc3da2651c1c31e7fcd8a3288cfea1531626f3897
 
 pkgname = formualizer-bin
