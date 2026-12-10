@@ -3,7 +3,7 @@
 # vtium's console built from a release tag (ADR-1500 D3). Its terminfo entry
 # comes from the vtium-terminfo package, which a recipe of its own builds
 # (ADR-1500 D8). The maintainer signs the tag with the SSH key in
-# keys/ssh/allowed_signers, and prepare() checks the tag's signature against
+# allowed_signers, and prepare() checks the tag's signature against
 # that file before it builds. The console is built for an ordinary desktop
 # or laptop, with the features images logind gpu bidi libseat filters
 # scroll-pan split session-processes and hwaccel on (ADR-1500 D8), and
@@ -42,19 +42,23 @@ options=('!debug')
 source=("vtium::git+https://github.com/vtium/vtium.git#tag=${_tag}"
         'https://downloads.sourceforge.net/project/terminus-font/terminus-font-4.49/terminus-font-4.49.1.tar.gz'
         'https://files.ax86.net/terminus-ttf/files/4.49.3/terminus-ttf-4.49.3.zip'
-        'https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/FontPatcher.zip')
+        'https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/FontPatcher.zip'
+        'allowed_signers')
 noextract=('terminus-font-4.49.1.tar.gz' 'terminus-ttf-4.49.3.zip' 'FontPatcher.zip')
 sha256sums=('SKIP'
             'd961c1b781627bf417f9b340693d64fc219e0113ad3a3af1a3424c7aa373ef79'
             '0ead921d98d99a4590ffe6cd66dc037fc0a2ceea1c735d866ba73fe058257577'
-            'a8f11e511ed7c69e96680858c06b50a643ea7752e26d5cd13dd5e5cc53ab1760')
+            'a8f11e511ed7c69e96680858c06b50a643ea7752e26d5cd13dd5e5cc53ab1760'
+            'b78fdfa9ffe47c73062cbe69f711c350f20fe5a5847e1f6efd6f4670eddbfaa8')
 
-# The maintainer signs each release tag with the SSH key in
-# keys/ssh/allowed_signers. _check_signature stops the build unless the tag
-# carries an SSH signature that git verifies against that file alone, by a
-# key the file names for the namespace git. makepkg checks only PGP
-# signatures, so the source carries no ?signed. git checks the signature
-# with ssh-keygen, from openssh.
+# The maintainer signs each release tag with the SSH key in allowed_signers,
+# which the source lists, so makepkg checks its SHA-256 and links it into
+# $srcdir. _check_signature stops the build unless the tag carries an SSH
+# signature that git verifies against that file alone, by a key the file
+# names for the namespace git. makepkg checks only PGP signatures, so the
+# source carries no ?signed. git checks the signature with ssh-keygen, from
+# openssh. The file sits beside the PKGBUILD, because the AUR refuses a
+# keys/ directory that holds anything but PGP keys in keys/pgp/.
 _check_signature() {
   local tag
   if ! tag=$(git -C "$srcdir/vtium" cat-file tag "$_tag") ||
@@ -62,7 +66,7 @@ _check_signature() {
     printf 'The tag %s carries no SSH signature.\n' "$_tag" >&2
     return 1
   fi
-  git -C "$srcdir/vtium" -c gpg.ssh.allowedSignersFile="$startdir/keys/ssh/allowed_signers" \
+  git -C "$srcdir/vtium" -c gpg.ssh.allowedSignersFile="$srcdir/allowed_signers" \
     -c gpg.minTrustLevel=fully verify-tag "$_tag"
 }
 
