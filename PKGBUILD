@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_gitname}-bin
 pkgdesc="Mask secrets and personal data in Go logs, JSON and text"
 
-pkgver=0.22.0
+pkgver=0.23.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,9 +29,9 @@ _pkgsrc="${_gitname}-${pkgver}"
 source=("${_pkgsrc}-checksums.txt::${url}/releases/download/${_gitversion}/checksums.txt")
 source_x86_64=("${_pkgsrc}-${arch[0]}.tgz::${url}/releases/download/${_gitversion}/${_pkgsrc//-/_}_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgsrc}-${arch[1]}.tgz::${url}/releases/download/${_gitversion}/${_pkgsrc//-/_}_${_barch[1]}.tar.gz")
-sha256sums=('d48deb54c761da89a1a1da6910b624a1eb63de90d66ef0164df28f1979d7b849')
-sha256sums_x86_64=('bf763f70672d1d1feaee37a1416de8eee56506fb3f3afa953b8785229f689897')
-sha256sums_aarch64=('d71d1853ba82cff8d309e944ef7a7c548e386da37453293aab91784c0ab63d71')
+sha256sums=('734e941783805e02dfb3abfaa1ce563ee59be142ad3ed797de5faa9bda6a80c6')
+sha256sums_x86_64=('d82ccff490ca6ada1cc210f67f91cf781b8f67471dad1202a7bd9f2368dd2e84')
+sha256sums_aarch64=('943afcdd6452b3836845013fba3150ed4a30e3ffe26904de025bdd36e3b7db9f')
 
 
 verify() {
