@@ -1,7 +1,7 @@
 # Maintainer: Daniel Azevedo <daniazevedo77@posteo.net>
 
 pkgname=whiplash
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="Xmonad-style Wayland compositor and X11 WM with a Haskell brain"
 arch=('x86_64' 'aarch64')
@@ -20,7 +20,7 @@ optdepends=(
 backup=('etc/xdg-desktop-portal/whiplash-portals.conf'
         'etc/xdg/whiplash-x11/xdg-desktop-portal/whiplash-portals.conf')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d365519f1e9d30da013d160d9cba8543c3b5e8f28c3f8fb81069ee338614a9b8')
+sha256sums=('a927cde26a7f8c71177a5d864f41e6efe0804ea3c50800c18ca37d64a9c6bf2e')
 
 build() {
     cd "$pkgname-$pkgver"
