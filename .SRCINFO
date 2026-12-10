@@ -1,6 +1,6 @@
 pkgbase = paq8px
 	pkgdesc = Lossless data compressor achieving high compression ratios
-	pkgver = 217
+	pkgver = 218
 	pkgrel = 1
 	url = https://github.com/hxim/paq8px
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = paq8px
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
-	source = paq8px-217.tar.gz::https://github.com/hxim/paq8px/archive/refs/tags/v217.tar.gz
-	sha256sums = d00abfbc46cd926e88e37698abbb743267e53c282dec9ab21b31dde8f9314a58
+	source = paq8px-218.tar.gz::https://github.com/hxim/paq8px/archive/refs/tags/v218.tar.gz
+	sha256sums = 2e1d04c01fc4fc3a068caf3920608d91ac0681ac48dd3930357ef1601f18c821
 
 pkgname = paq8px
