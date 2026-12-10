@@ -1,6 +1,6 @@
 pkgbase = hydrus-docs
 	pkgdesc = Danbooru-like image tagging and searching system for the desktop (documentation)
-	pkgver = 697
+	pkgver = 698
 	pkgrel = 1
 	url = http://hydrusnetwork.github.io/hydrus/
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = hydrus-docs
 	makedepends = python-regex
 	makedepends = python-pymdown-extensions>=9.4
 	options = !strip
-	source = hydrus::git+https://github.com/hydrusnetwork/hydrus.git#commit=f1f0f222a3e2edbc6f4de62c593089436025e6bd
+	source = hydrus::git+https://github.com/hydrusnetwork/hydrus.git#commit=a9a5096fd2eb7d5646f4605c48fa2bffb0de6c53
 	sha256sums = SKIP
 
 pkgname = hydrus-docs

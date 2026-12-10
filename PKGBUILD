@@ -4,7 +4,7 @@ DOC_DIRS=(opt/hydrus/help)
 
 pkgname=hydrus-docs
 upstream_name=hydrus
-pkgver=697
+pkgver=698
 pkgrel=1
 pkgdesc="Danbooru-like image tagging and searching system for the desktop (documentation)"
 arch=(any)
@@ -12,7 +12,7 @@ license=(WTFPL)
 url=http://hydrusnetwork.github.io/hydrus/
 depends=()
 makedepends=(git 'mkdocs>=1.3.0' mkdocs-material python-regex 'python-pymdown-extensions>=9.4')
-source=("${upstream_name}::git+https://github.com/hydrusnetwork/${upstream_name}.git#commit=f1f0f222a3e2edbc6f4de62c593089436025e6bd")
+source=("${upstream_name}::git+https://github.com/hydrusnetwork/${upstream_name}.git#commit=a9a5096fd2eb7d5646f4605c48fa2bffb0de6c53")
 sha256sums=('SKIP')
 
 build() {
