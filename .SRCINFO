@@ -1,6 +1,6 @@
 pkgbase = agent-workspace-linux-bin
 	pkgdesc = Isolated Linux desktop workspaces for AI agents over MCP
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/agent-sh/agent-workspace-linux
 	arch = x86_64
@@ -14,11 +14,11 @@ pkgbase = agent-workspace-linux-bin
 	provides = agent-workspace-linux
 	conflicts = agent-workspace-linux
 	options = !debug
-	source = agent-workspace-linux-bin-0.7.0-LICENSE::https://raw.githubusercontent.com/agent-sh/agent-workspace-linux/v0.7.0/LICENSE
+	source = agent-workspace-linux-bin-0.8.0-LICENSE::https://raw.githubusercontent.com/agent-sh/agent-workspace-linux/v0.8.0/LICENSE
 	sha256sums = 865367984df228c2bbf9df7e790b26c3b083376b705375db36a8a032daa03a25
-	source_x86_64 = agent-workspace-linux-bin-0.7.0-x86_64::https://github.com/agent-sh/agent-workspace-linux/releases/download/v0.7.0/agent-workspace-linux-x86_64-unknown-linux-gnu
-	sha256sums_x86_64 = a175e0139f09edae385137682360ff82c231f511446bbc1bae28c71bb6aeac34
-	source_aarch64 = agent-workspace-linux-bin-0.7.0-aarch64::https://github.com/agent-sh/agent-workspace-linux/releases/download/v0.7.0/agent-workspace-linux-aarch64-unknown-linux-gnu
-	sha256sums_aarch64 = c5b375a186c78d83a6123045633302c67bb7ccb96ece5bec1659c83f210a2d15
+	source_x86_64 = agent-workspace-linux-bin-0.8.0-x86_64::https://github.com/agent-sh/agent-workspace-linux/releases/download/v0.8.0/agent-workspace-linux-x86_64-unknown-linux-gnu
+	sha256sums_x86_64 = d9f5a096021bb949812ff42e76fe3e1826c1878846a64fcc5f13ce65b788b692
+	source_aarch64 = agent-workspace-linux-bin-0.8.0-aarch64::https://github.com/agent-sh/agent-workspace-linux/releases/download/v0.8.0/agent-workspace-linux-aarch64-unknown-linux-gnu
+	sha256sums_aarch64 = 3bfc5cb9aa961b2e3eef583b9e9b874c6d7ab3afcea045e15b1a47d8024d8d4e
 
 pkgname = agent-workspace-linux-bin
