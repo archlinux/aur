@@ -3,14 +3,14 @@
 pkgname=eclipse-cpp-bin
 _pkgname=${pkgname%-bin}
 epoch=2
-pkgver=4.41
+pkgver=4.42
 pkgrel=1
-_release=2026-09/R
+_release=2026-12/R
 pkgdesc="Highly extensible IDE (C/C++ version)"
 arch=('x86_64' 'aarch64')
 url="https://www.eclipse.org/"
 license=('EPL')
-depends=('java-runtime>=21' webkit2gtk-4.1 unzip)
+depends=('java-runtime>=25' webkit2gtk-4.1 unzip)
 makedepends=()
 provides=(eclipse=$pkgver-$pkgrel)
 conflicts=(eclipse)
@@ -23,8 +23,8 @@ source_x86_64=("$_srcfilename_x86_64::https://www.eclipse.org/downloads/download
 source_aarch64=("$_srcfilename_aarch64::https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/$_release/$_srcfilename_aarch64&r=1")
 
 sha512sums=('96a532509459056c470e18bc5fde639cd9725b831ff69864a444ed8282dd87aefe71b23be92280f22a480f2321794c4e3f7b8026925fb03625f0bb954a06e139')
-sha512sums_x86_64=('9e1a49fea820ca3d20397e8e643f271185b333ebdea7ed2c55bb5d84800879eba279a7dcd86b095fd2d7671b52454c320b5e355d5d61b98af37bec58d5887d47')
-sha512sums_aarch64=('b7dcb530ef21439b0d5ccef5031e7a5560ed740dc7e333cb1dbd9e2ba0d4adfab078a018cd84f3ea751d9385ebe0e3e2b4330651704de0fb442f8cc97bfdaa94')
+sha512sums_x86_64=('8bb6dcf103d1e7ff6e04eb3f3b6ea26e67665a9a07bd54270bc695519b1ed3f23ce27d7edca6349c2cf73c9805af63e6129527a407280d1de46b45010736fa53')
+sha512sums_aarch64=('e744542d0ed88b1748f97c3a5192ad88c752ee1473de5c1ba142001bab3859bb3f6e267ce5a05248b8fc5bb3c327830db4dc8c107ef25bd1208b19b955f1a93c')
 
 source=("eclipse.desktop")
 
