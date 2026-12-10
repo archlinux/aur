@@ -1,7 +1,7 @@
 # Maintainer: Mikkel Larsen <mikkeloscar@gmail.com>
 
 pkgname=nebius-cli-bin
-pkgver=0.12.316
+pkgver=0.12.318
 pkgrel=1
 pkgdesc='Command-line interface for Nebius Cloud (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!strip')
 _url="https://storage.eu-north1.nebius.cloud/cli/release/${pkgver}/linux"
 source_x86_64=("nebius-${pkgver}-x86_64::${_url}/x86_64/nebius")
 source_aarch64=("nebius-${pkgver}-aarch64::${_url}/arm64/nebius")
-sha256sums_x86_64=('47785e296f8451bd12fb7ad9bea92734bc2c93df85fa201a0d3406f33f778867')
-sha256sums_aarch64=('467e770a81e5a414791f14f49968dcbe6476fc217e7c01c960e518c635fa8334')
+sha256sums_x86_64=('d580ef2e62d7939589aa7fa0a2f25206c22e96b5e8c1d308db723190cd28a7b4')
+sha256sums_aarch64=('eeaf3d55c86340028c07ee6be3bb8f97a49b0bc90003fc7e053d1b1e58f093b0')
 
 package() {
   local binary="${srcdir}/nebius-${pkgver}-${CARCH}"
