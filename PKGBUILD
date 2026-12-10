@@ -3,7 +3,7 @@
 # Contributor: Alexander F. Rødseth <xyproto@archlinux.org>
 
 pkgname=python-pyxel
-pkgver=3.0.5
+pkgver=3.0.6
 pkgrel=1
 pkgdesc='Retro game development environment'
 arch=('i686' 'x86_64')
