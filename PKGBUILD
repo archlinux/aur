@@ -1,8 +1,8 @@
 # Maintainer: Posi<posi1981@gmail.com>
 pkgname=betterbird-ja-bin
 _pkgname=betterbird
-pkgver=153.8.0esr
-_build=bb14
+pkgver=153.9.0esr
+_build=bb15
 pkgrel=1
 pkgdesc="JAPANESE // Betterbird is a fine-tuned version of Mozilla Thunderbird, Thunderbird on steroids, if you will."
 arch=('x86_64')
@@ -40,6 +40,6 @@ package() {
             "$pkgdir"/usr/share/icons/hicolor/${i}x${i}/apps/$_pkgname.png
     done
 }
-sha256sums=('97c43a673ec91492bffbc83d76cde5d6915158aa80655048d6fa0686ecde8330'
+sha256sums=('c0811862ac6f6828c109754b490e720b1007c896acd8d20d2525f862c8921d6c'
             '5ebc00bff424b0badcdb60f87db1c809a2a691d3634720e11c51b42df1e523a6')
 
