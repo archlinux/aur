@@ -1,0 +1,24 @@
+post_install() {
+  ldconfig
+  /opt/wizvera/delfino/delfino -c >/dev/null 2>&1 || true
+  echo ""
+  echo "==> Delfino G3 installed."
+  echo "==> To start the daemon and register the local browser CA, run as your regular user:"
+  echo "    /opt/wizvera/delfino/delfino &"
+  echo "==> (Note: Delfino creates a ~/.config/autostart/ entry; remove it if you prefer on-demand use.)"
+  echo ""
+}
+
+post_upgrade() {
+  post_install
+}
+
+pre_remove() {
+  pkill -f '/opt/wizvera/delfino/delfino' 2>/dev/null || true
+}
+
+post_remove() {
+  ldconfig
+  rm -rf /opt/wizvera/delfino
+  rmdir /opt/wizvera 2>/dev/null || true
+}
