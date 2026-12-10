@@ -1,0 +1,2 @@
+d /var/lib/wikiless-git 0700 wikiless wikiless -
+d /var/lib/wikiless-git/media 0700 wikiless wikiless -

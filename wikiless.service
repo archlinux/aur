@@ -1,0 +1,16 @@
+[Unit]
+Description=Wikiless is a free, open-source alternative Wikipedia front-end.
+Requires=redis.service
+After=redis.service
+
+[Service]
+Type=exec
+User=wikiless
+Group=wikiless
+SyslogIdentifier=wikiless
+WorkingDirectory=/usr/share/wikiless-git
+ExecStart=/usr/bin/npm start
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

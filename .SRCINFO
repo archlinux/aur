@@ -1,0 +1,23 @@
+pkgbase = wikiless-git
+	pkgdesc = Wikiless is a free, open-source Wikipedia alternative, focused on privacy.
+	pkgver = r735.169523f
+	pkgrel = 1
+	url = https://github.com/tiekoetter/wikiless
+	arch = x86_64
+	license = AGPL-3.0
+	makedepends = npm
+	makedepends = git
+	depends = redis
+	provides = wikiless
+	conflicts = wikiless
+	backup = usr/share/wikiless-git/wikiless.config
+	source = wikiless::git+https://github.com/tiekoetter/wikiless
+	source = wikiless.service
+	source = wikiless.sysusers
+	source = wikiless.tmpfiles
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = wikiless-git
