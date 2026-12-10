@@ -3,9 +3,9 @@
 # Repack of upstream's official Arch package. "_acnrev" is upstream's desktop
 # build revision embedded in the asset name; upstream increments it on every
 # desktop release — bump it together with pkgver.
-_acnrev=90
+_acnrev=95
 pkgname=magnitude-desktop
-pkgver=0.3.19
+pkgver=0.3.24
 pkgrel=1
 pkgdesc="Discover and run local models"
 arch=('x86_64')
@@ -17,14 +17,14 @@ depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'glib2' 'glibc>=2.34'
          'libxrandr' 'mesa' 'nspr' 'nss' 'pango' 'polkit' 'systemd-libs'
          'util-linux' 'xdg-utils')
 install=magnitude-desktop.install
-source=("magnitude-desktop-$pkgver-$_acnrev-x86_64.pkg.tar.zst::https://github.com/magnitudedev/magnitude/releases/download/%40magnitudedev%2Fcli%40$pkgver/magnitude-desktop-$pkgver-$_acnrev-x86_64.pkg.tar.zst")
-sha256sums=('b6aa46edaa92ddac187dd985152a78dfb4af5332750dde0ac0ebe785315ef524')
+source=("magnitude-desktop-$pkgver-${_acnrev}-x86_64.pkg.tar.zst::https://github.com/magnitudedev/magnitude/releases/download/%40magnitudedev%2Fcli%40$pkgver/magnitude-desktop-$pkgver-${_acnrev}-x86_64.pkg.tar.zst")
+sha256sums=('7a9f023eee455789b740a7429d3885fcf4b28bc1591be98da1ad1e51b01e43cc')
 options=('!strip' '!debug')
 
 package() {
   cd "$pkgdir"
 
-  bsdtar -xf "$srcdir/magnitude-desktop-$pkgver-$_acnrev-x86_64.pkg.tar.zst" \
+  bsdtar -xf "$srcdir/magnitude-desktop-$pkgver-${_acnrev}-x86_64.pkg.tar.zst" \
     --exclude='.PKGINFO' --exclude='.MTREE' --exclude='.INSTALL'
 
   # bsdtar drops the setuid bit when extracting as a non-root user
