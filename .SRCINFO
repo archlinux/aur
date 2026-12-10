@@ -1,0 +1,13 @@
+pkgbase = cstream
+	pkgdesc = General-purpose stream-handling tool like dd, with bandwidth limiting and reporting
+	pkgver = 4.0.0
+	pkgrel = 1
+	url = https://www.cons.org/cracauer/cstream.html
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	source = https://www.cons.org/cracauer/download/cstream-4.0.0.tar.gz
+	sha256sums = 6bc06d7c4386fb98d3a91713434c315d9e6d425c91c886281beaa254c0e096e3
+
+pkgname = cstream
