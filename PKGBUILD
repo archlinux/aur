@@ -1,16 +1,20 @@
 # Maintainer: Celti B. <celti@celti.name>
+# Contributor: devins.page <devin@devins.page>
 
 pkgname=restray
-pkgver=0.23.1
+pkgver=0.32.1
 pkgrel=1
 pkgdesc='powerful but friendly backup program that runs in your tray, powered by restic'
 arch=('x86_64')
 url='https://devins.page/restray'
 license=('GPL-3.0-only')
 depends=('glibc' 'hicolor-icon-theme' 'restic')
-makedepends=('go' 'imagemagick')
+makedepends=('go')
+optdepends=('zenity: dialogs and download progress'
+            'rustic: alternative backend to restic'
+            'rclone: rclone repositories')
 source=("$pkgname-v$pkgver.tar.gz::https://tangled.org/devins.page/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('b5fdbef863461838e92492418f7f7cab8ff58bc2c0795d8f2d5b95750c24c7bc9709b9afb377cd8581adb2bad10ce8017102d0efb2f6ba00ab6cd760892482d2')
+b2sums=('fa273527f3e3bf82454f1adc9daf257704f1f4cdbb84cd77e8eff9245cdd97f423e56dbef8e8ec7e3e16ba2c9f52866ca204a156ebf5759e8eac60e41b8b8c4c')
 
 prepare() {
   cd "${pkgname}-v${pkgver}"
@@ -26,7 +30,7 @@ build() {
   export CGO_LDFLAGS="${LDFLAGS}"
   export GOPATH="${srcdir}"
   export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
-  go build -o build/ ./cmd/...
+  go build -tags noupdate -o build/ ./cmd/...
 }
 
 check() {
@@ -40,11 +44,5 @@ package() {
   install -Dm644 packaging/linux/$pkgname-user.service "$pkgdir"/usr/lib/systemd/user/$pkgname.service
   install -Dm644 -t "$pkgdir"/usr/lib/systemd/system/ packaging/linux/$pkgname.service
   install -Dm644 -t "$pkgdir"/usr/share/applications/ packaging/linux/$pkgname.desktop
-  install -Dm644 -t "$pkgdir"/usr/share/icons/hicolor/1024x1024/apps/ packaging/linux/$pkgname.png
-
-  for size in 16 24 32 48 64 128 256 512; do
-    install -dm755 "$pkgdir"/usr/share/icons/hicolor/${size}x${size}/apps
-    magick packaging/linux/$pkgname.png -resize ${size}x${size} \
-      "$pkgdir"/usr/share/icons/hicolor/${size}x${size}/apps/$pkgname.png
-  done
+  install -Dm644 cmd/restray/icons/icon.svg "$pkgdir"/usr/share/icons/hicolor/scalable/apps/$pkgname.svg
 }
