@@ -8,7 +8,7 @@
 # Contributor: Fredrick Brennan <copypaste@kittens.ph>
 
 pkgname=mastodon
-pkgver=4.7.7
+pkgver=4.7.8
 pkgrel=1
 pkgdesc='Your self-hosted, globally interconnected microblogging community'
 arch=(x86_64)
@@ -49,7 +49,7 @@ source=(
         devise_pam.patch
 )
 
-sha256sums=('f3bec83926c117d063c8f3d20934f729da7e01906bccc9fb3aef7970c68b3fbe'
+sha256sums=('37085c1d8de7ffbd5217c33e10654f678546d0b937d4d6dcece51c2f6fff9d46'
             'e9928ced31f6490476100f02f2e158e41a076988dd7f3dff8f21d245bc2bb0ff'
             '1b67693f7de5802a34985b9ac969497fc6e6042dcae0b8abf6595b9fe15ee80e'
             '3fdd54dd1f374b7206c8beaebafdf890e74d30385f0c93f9cd99e1e4be92f8fa'
