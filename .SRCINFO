@@ -1,6 +1,6 @@
 pkgbase = ruffle-nightly
 	pkgdesc = A Flash Player emulator written in Rust. (Nightly version)
-	pkgver = 0.9.0+nightly+20261209
+	pkgver = 0.9.0+nightly+20261210
 	pkgrel = 1
 	url = https://ruffle.rs/
 	arch = x86_64
@@ -23,8 +23,8 @@ pkgbase = ruffle-nightly
 	makedepends = rust-src
 	makedepends = yq
 	options = !lto
-	source = git+https://github.com/ruffle-rs/ruffle.git#tag=nightly-2026-12-09
-	sha256sums = 9097dcc2a2db66698a5d30737e16e66d505c93eb3450bc7972ce224ab248d331
+	source = git+https://github.com/ruffle-rs/ruffle.git#tag=nightly-2026-12-10
+	sha256sums = 40123491310b100177ddc05472908d0833aa008b1286f97ae3af0010e8481287
 
 pkgname = ruffle-nightly
 	pkgdesc = A Flash Player emulator written in Rust. (Nightly version) (Desktop app and utils)
