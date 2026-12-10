@@ -1,6 +1,6 @@
 pkgbase = gzjam
 	pkgdesc = A simple, intuitive and useful DJ application.
-	pkgver = 1.10.0
+	pkgver = 1.12.0
 	pkgrel = 1
 	url = https://github.com/GemZombie/GZJam
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = gzjam
 	makedepends = dotnet-host
 	makedepends = dotnet-sdk
 	depends = dotnet-runtime
-	source = gzjam-1.10.0.zip::https://github.com/GemZombie/GZJam/archive/refs/tags/v1.10.0.zip
+	source = gzjam-1.12.0.zip::https://github.com/GemZombie/GZJam/archive/refs/tags/v1.12.0.zip
 	source = gzjam.desktop
-	sha256sums = 7a2bd861f25e097f4c382c4cf603f82efc4d541a08c7fce5304719591cae54bb
+	sha256sums = 34fb9fa5d68780c79589a7c9561cf816f76b60194be9b9fc1e0b05045a49ac1b
 	sha256sums = 98807df6f3aba3208db1a31c1a5b8fa8d44b918419d505ca1f843a9b861802da
-	b2sums = 71e30803e323d63c3e1e83d1ad464d146a6177ea06664bb1ebd18e9a3ecdb3eb54875f8fa26f5f1e9fa5d72452230090858496a9671e927f07eaf1c9bca957c8
+	b2sums = bd1db429d754aceaa18e1662eadb7a2f35ac31176bef4ce8f9f44cab0ecae097243d6adeba879c8e982d2e391bcf5eb685d052e267191033000fddc6a6397dce
 	b2sums = fcf8074ec46ab584775457a230da5d92c7caa0cea0accf7626b8bebc6bd6e78897f431953dd30025bc92d2aec50da5b842266adc767b4ecfbe2d0d99c19fda29
 
 pkgname = gzjam
