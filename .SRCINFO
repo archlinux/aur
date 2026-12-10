@@ -1,0 +1,32 @@
+pkgbase = jigit
+	pkgdesc = Tools for working with jigdo files and the Jigdo Template Export library
+	pkgver = 1.22
+	pkgrel = 1
+	url = https://www.einval.com/~steve/software/JTE/
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0-or-later
+	license = LGPL-2.1-or-later
+	makedepends = bzip2
+	makedepends = zlib
+	makedepends = bash
+	makedepends = perl
+	source = https://www.einval.com/~steve/software/JTE/download/jigit-1.22.tar.xz
+	sha256sums = 8a1da3fb7b817174c6c19d71ede19a4b8d0ae433fc5e967d33abf74b545f9954
+
+pkgname = jigit
+	pkgdesc = Tools for working with jigdo files
+	license = GPL-2.0-or-later
+	depends = glibc
+	depends = bash
+	depends = perl
+	depends = bzip2
+	depends = zlib
+
+pkgname = libjte
+	pkgdesc = Jigdo Template Export library, used by disc image tools to write jigdo files
+	license = LGPL-2.1-or-later
+	depends = glibc
+	depends = bzip2
+	depends = zlib
+	provides = libjte.so
