@@ -1,6 +1,6 @@
 pkgbase = mingw-w64-cfitsio
 	pkgdesc = A library of C and Fortran subroutines for reading and writing data files in FITS (Flexible Image Transport System) data format (mingw-w64)
-	pkgver = 4.6.4
+	pkgver = 4.7.0
 	pkgrel = 1
 	url = https://heasarc.gsfc.nasa.gov/fitsio/
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = mingw-w64-cfitsio
 	options = !strip
 	options = !buildflags
 	options = staticlibs
-	source = https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/cfitsio-4.6.4.tar.gz
-	sha512sums = 18ad3b94cc2bc792b932d4bc9ddd1537d350597792bf31136a1a488cfa13d953060de5007aa986b4f295224c5f3579404a2a125ce065830da7ffaada40b4f62c
+	source = cfitsio-4.7.0.tar.gz::https://github.com/HEASARC/cfitsio/archive/refs/tags/cfitsio-4.7.0.tar.gz
+	sha512sums = 8892efb8d248adb4882084da99aad9e0d2a58b393b16d74953f7eb2c219f285230276cbe99c3aa5a845e675c9901bdc81c90f3a667d58dc0416de8f730b9f12a
 
 pkgname = mingw-w64-cfitsio
