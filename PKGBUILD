@@ -2,7 +2,7 @@
 pkgname=aurora-player-git
 _pkgname=Aurora
 _zhsname='极光播放器'
-pkgver=0.13.0.r0.g1f1f3f5
+pkgver=0.15.0.r0.gea4e668
 _electronversion=44
 _nodeversion=24
 pkgrel=1
@@ -13,7 +13,6 @@ license=('MIT')
 depends=(
 	"electron${_electronversion}"
 	'nodejs'
-	'python'
 )
 makedepends=(
 	'npm'
@@ -30,8 +29,8 @@ source=(
 	"${pkgname%-git}.sh"
 )
 sha256sums=('SKIP'
-            '4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+			'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
 	local _d _f _t _bt= _best= _bs=0
 	while IFS= read -r _d; do
@@ -51,10 +50,10 @@ _get_project_dir() {
 pkgver() {
 	cd "$(_get_project_dir)" || return 1
 	local _t _n _s
-	_t=$(git tag --list --sort=-v:refname | grep -m1 -E '^v?[0-9]+(\.[0-9]+)+$' || :)
+	_t=$(git tag | grep -iE '^v?[0-9]+(\.[0-9]+)+$' | sort -rVf | head -n1)
 	_n=$(git rev-list --count "${_t:+$_t..}HEAD")
 	_s=$(git rev-parse --short=7 HEAD)
-	[[ -n $_t ]] && printf '%s.r%s.g%s\n' "${_t#v}" "$_n" "$_s" || printf 'r%s.%s\n' "$_n" "$_s"
+	[[ -n $_t ]] && printf '%s.r%s.g%s\n' "${_t#[vV]}" "$_n" "$_s" || printf 'r%s.%s\n' "$_n" "$_s"
 }
 _ensure_local_nvm() {
 	local NVM_DIR="${srcdir}/.nvm"
@@ -77,7 +76,7 @@ _delete_other_arch_files() {
 	if [[ ${CARCH} == aarch64 ]]; then
 		_re+='|x64|amd64|x86_64'
 	else
-		_re+='|arm64|aarch64|armv7'
+		_re+='|arm64|aarch64|armv7|armv6'
 	fi
 	find "$(_get_app_dir)" -mindepth 1 -regextype posix-extended \
 		\( -iregex ".*/[^/]*(${_re})[^/]*\$" \
@@ -144,11 +143,8 @@ prepare() {
 	jq --arg ver "${SYSTEM_ELECTRON_VERSION}" '.devDependencies.electron = $ver' package.json > package.json.tmp && mv package.json.tmp package.json
 	export NODE_ENV=development
 	npm install --replace-registry-host=always --no-audit --no-fund
-	local _kugou_dir="$(_get_project_dir)/vendor/KuGouMusicApi"
-	curl -fL --retry 3 -o "${srcdir}/.kugou-latest.tar.gz" "https://codeload.github.com/MakcRe/KuGouMusicApi/tar.gz/HEAD" || return 1
-	mkdir -p "${_kugou_dir}"
-	tar -xf "${srcdir}/.kugou-latest.tar.gz" -C "${_kugou_dir}" --strip-components=1
-	( cd "${_kugou_dir}" && npm install --omit=dev --no-audit --no-fund )
+	cd "$(_get_project_dir)/vendor/KuGouMusicApi"
+	npm install --omit=dev --no-audit --no-fund
 }
 build() {
 	cd "$(_get_project_dir)"
@@ -159,6 +155,8 @@ build() {
 	npx vite build
 	npm exec -c "electron-builder --linux dir -c.electronDist=${ELECTRON_DIST}"
 	_delete_other_arch_files
+	rm -rf "$(_get_app_dir)/resources/KuGouMusicApi/node_modules/.bin"
+	rm -rf "$(_get_app_dir)/resources/KuGouMusicApi/node_modules/safe-decode-uri-component/build"
 }
 package() {
 	install -Dm755 "${srcdir}/${pkgname%-git}.sh" "${pkgdir}/usr/bin/${pkgname%-git}"
