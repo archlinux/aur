@@ -4,7 +4,7 @@ _pyname=oauthenticator
 
 pkgname="python-jupyterhub-${_pyname}"
 pkgdesc="JupyterHub Authenticator for OAuth providers"
-pkgver=17.5.0
+pkgver=17.6.0
 pkgrel=1
 url="https://github.com/jupyterhub/oauthenticator"
 arch=('any')
@@ -40,7 +40,7 @@ checkdepends=(
 )
 
 source=("${_pyname}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz")
-b2sums=('c85f40d1a98562787d8b4c13f9d011c2316c33be61825cf238b61d68e0021a46622dcd0668ce6f87659c5b9deaa7588bd12a91f1219ea2dd442cb95fd8b0e1a2')
+b2sums=('e296f4de05fea4ddb78aa8287fc8c14a72ccb51ea3501710d45918c9c589eb87662a093ef0182af25abf9ec067187427df188cd918cbfebad0c66e1025dd8156')
 
 build() {
   cd "$_pyname-$pkgver"
