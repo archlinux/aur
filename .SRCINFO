@@ -1,6 +1,6 @@
 pkgbase = govctl-bin
 	pkgdesc = Governance harness for AI coding
-	pkgver = 0.24.0
+	pkgver = 0.25.1
 	pkgrel = 1
 	url = https://github.com/govctl-org/govctl
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = govctl-bin
 	provides = govctl
 	conflicts = govctl
 	options = !debug
-	source_x86_64 = govctl-bin-0.24.0-x86_64.tar.gz::https://github.com/govctl-org/govctl/releases/download/v0.24.0/govctl-v0.24.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 396e70850f7424dc6c6e2185cc5adf023fb13de3b37eb2843923aed01f73e557
-	source_aarch64 = govctl-bin-0.24.0-aarch64.tar.gz::https://github.com/govctl-org/govctl/releases/download/v0.24.0/govctl-v0.24.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = ce7fd37b6da9f42ed5e5e4ef412e3907ba00763466726d3798faf0ef3f99bd1a
+	source_x86_64 = govctl-bin-0.25.1-x86_64.tar.gz::https://github.com/govctl-org/govctl/releases/download/v0.25.1/govctl-v0.25.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = d1df772c525499bd64525f39a5e21dfb7da4e6a7ff8cf55ec939879a09b4ffed
+	source_aarch64 = govctl-bin-0.25.1-aarch64.tar.gz::https://github.com/govctl-org/govctl/releases/download/v0.25.1/govctl-v0.25.1-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 37298555ae09deb79cebc4eb6a76ac7200a3ecdb79b6a9218ca037669c2eda0d
 
 pkgname = govctl-bin
