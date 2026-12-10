@@ -1,6 +1,6 @@
 pkgbase = mise-browser-bin
 	pkgdesc = Minimalist, privacy-focused, keyboard-centric web browser engineered for Linux
-	pkgver = 1.10.1
+	pkgver = 1.10.2
 	pkgrel = 1
 	url = https://github.com/Rakosn1cek/Mise-browser
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = mise-browser-bin
 	sha256sums = ddef96e67b27c0d5e414b00eca783f6870035f355d1e951268b737b37bdaf068
 	sha256sums = f881e5cedbe81c2b4b2bc197837412f97498a9f546ba7c624b228a71b7e7504a
 	sha256sums = 6e87df509f054c560f1e228193a8dbc181f39847f12a8e24f1da862fe62390ea
-	source_x86_64 = https://github.com/Rakosn1cek/Mise-browser/releases/download/v1.10.1/mise-browser-1.10.1.tar.gz
-	sha256sums_x86_64 = e5158d3c62f49cf87033a9a8a5ed18578a9df3a1ae9eb49a0fa07fb03069d69e
+	source_x86_64 = https://github.com/Rakosn1cek/Mise-browser/releases/download/v1.10.2/mise-browser-1.10.2.tar.gz
+	sha256sums_x86_64 = be831646f37a4ccc7c8b214af1c5de124ff28f9e1e5b30af80e480afbe59adaf
 
 pkgname = mise-browser-bin
