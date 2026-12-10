@@ -2,8 +2,8 @@
 # Contributor: Raphaël Doursenaud <rdoursenaud@free.fr>
 
 pkgname=frescobaldi-git
-pkgver=4.0.4.r16.ge01f4a90
-pkgrel=2
+pkgver=4.0.7.r31.g73309afe
+pkgrel=1
 pkgdesc="A LilyPond sheet music text editor."
 arch=('any')
 url="http://www.frescobaldi.org/"
@@ -23,6 +23,7 @@ depends=(
   'python'
   'python-ly'
   'python-pyqt6'
+  'python-pyqt6-pdf'
   'python-pyqt6-webengine'
   'python-qpageview'
   'qt6-base'
