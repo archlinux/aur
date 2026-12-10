@@ -1,6 +1,6 @@
 pkgbase = rowtrail-bin
 	pkgdesc = Local read-only visual explorer for SQLite databases
-	pkgver = 0.1.0
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/juacker/rowtrail
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = rowtrail-bin
 	depends = libgcc
 	optdepends = glib2: open browsers through GIO on supported desktops
 	optdepends = qtxdg-tools: discover the default browser on LXQt
-	provides = rowtrail=0.1.0
+	provides = rowtrail=0.1.2
 	conflicts = rowtrail
 	options = !strip
 	options = !debug
-	source = rowtrail-0.1.0-linux-x86_64.tar.gz::https://github.com/juacker/rowtrail/releases/download/v0.1.0/rowtrail-linux-x86_64.tar.gz
-	sha256sums = 1a1783eaadc8bd00d772eba38199b6f3e631917de6978254562adbcd9535403a
+	source = rowtrail-0.1.2-linux-x86_64.tar.gz::https://github.com/juacker/rowtrail/releases/download/v0.1.2/rowtrail-linux-x86_64.tar.gz
+	sha256sums = 8e25850be80d58c9a228378ddc2fe2256ba23ef5feffe92718f60ce04f56f43d
 
 pkgname = rowtrail-bin
