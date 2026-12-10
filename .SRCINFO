@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-be
 	pkgdesc = Belarusian language pack for Firefox Nightly
-	pkgver = 164.0a1.20261209.085151
+	pkgver = 164.0a1.20261210.101207
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-be
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-be-164.0a1.20261209.085151.xpi
-	source = firefox-nightly-i18n-be-164.0a1.20261209.085151.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.be.langpack.xpi
-	sha256sums = 20756157ceea15f6d0c9b73f225c532a17bf931047e0e5aab894e0c51c9f2dcf
+	noextract = firefox-nightly-i18n-be-164.0a1.20261210.101207.xpi
+	source = firefox-nightly-i18n-be-164.0a1.20261210.101207.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.be.langpack.xpi
+	sha256sums = 2bf745cd0170847c913aad63d1830c682169030df0ce04c38c14f4fb7c6fdbc4
 
 pkgname = firefox-nightly-i18n-be
