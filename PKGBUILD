@@ -41,11 +41,11 @@ prepare() {
   }
 
   sed -i "/^export default {/a\\  electronDist: '/usr/lib/electron45'," \
-    "$srcdir/$_pkgname/_scripts/ebuilder.config.mjs"
+    "$srcdir/$_pkgname/_scripts/build/ebuilder.config.mjs"
   sed -i "/Platform\\.LINUX\\.createTarget/s/\\[[^]]*\\]/['dir']/" \
-    "$srcdir/$_pkgname/_scripts/build.mjs"
+    "$srcdir/$_pkgname/_scripts/build/build.mjs"
   grep -Fq "Platform.LINUX.createTarget(['dir'], arch)" \
-    "$srcdir/$_pkgname/_scripts/build.mjs" || {
+    "$srcdir/$_pkgname/_scripts/build/build.mjs" || {
     printf '%s\n' 'Failed to restrict the OpenTubeX build to the unpacked directory' >&2
     return 1
   }
