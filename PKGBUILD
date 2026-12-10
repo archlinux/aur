@@ -1,7 +1,7 @@
 # Maintainer: Iyán Méndez Veiga <me (at) iyanmv (dot) com>
 pkgname=drand-client
 _name=go-clients
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="The drand (go) client and gossipsub relay"
 arch=(x86_64)
@@ -10,7 +10,7 @@ license=('Apache-2.0 OR MIT')
 depends=(glibc)
 makedepends=(go)
 source=($pkgname-$pkgver.tar.gz::https://github.com/drand/$_name/archive/refs/tags/v$pkgver.tar.gz)
-b2sums=('02681fcf1aed9b1d84f161fbfbf0b089ae3e0d5bcf2aa343cf778421864687ef82dcb8390427795ba4ce9c567583e80f2aa3b5ec8e4cdf2562e0415885056c91')
+b2sums=('3781caaadf86fce643eca1fd82be61424b2109418ae560d1455387961a30350feb69ff8a53c74bd672815713af4eeb3b4edf7d3a665881e2e8e50b8a553d60b1')
 
 build() {
     cd $_name-$pkgver
