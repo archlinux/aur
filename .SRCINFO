@@ -1,6 +1,6 @@
 pkgbase = getnote-cli-bin
 	pkgdesc = Command-line client for the Get Notes app, for humans and AI agents
-	pkgver = 1.14.1
+	pkgver = 1.15.0
 	pkgrel = 1
 	url = https://github.com/iswalle/getnote-cli
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = getnote-cli-bin
 	provides = getnote-cli
 	conflicts = getnote-cli
 	options = !debug
-	source = getnote-cli-bin-1.14.1-LICENSE::https://raw.githubusercontent.com/iswalle/getnote-cli/v1.14.1/LICENSE
+	source = getnote-cli-bin-1.15.0-LICENSE::https://raw.githubusercontent.com/iswalle/getnote-cli/v1.15.0/LICENSE
 	sha256sums = e4f2c00f20e17094a2de1e4a770cdd97068eb6d815abd3b98b376c383c75638d
-	source_x86_64 = getnote-cli-bin-1.14.1-x86_64.tar.gz::https://github.com/iswalle/getnote-cli/releases/download/v1.14.1/getnote-cli_1.14.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = 32188858734b5b29b5009213d596a258d96c1a0d69b67564ed82e986916df721
-	source_aarch64 = getnote-cli-bin-1.14.1-aarch64.tar.gz::https://github.com/iswalle/getnote-cli/releases/download/v1.14.1/getnote-cli_1.14.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = 114847c2d7fdf142c92972cd35731b3e97a8f1ee36127d302d2195b768570149
+	source_x86_64 = getnote-cli-bin-1.15.0-x86_64.tar.gz::https://github.com/iswalle/getnote-cli/releases/download/v1.15.0/getnote-cli_1.15.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 68afc5ad7d81e9a9515ab4a2c1ef89838842ceb84a720be6f0160f21d4f124c8
+	source_aarch64 = getnote-cli-bin-1.15.0-aarch64.tar.gz::https://github.com/iswalle/getnote-cli/releases/download/v1.15.0/getnote-cli_1.15.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = bc2686e7e346f679851b5065482dbb13d6948e4aa5c530ffaae1839aceb1e7e5
 
 pkgname = getnote-cli-bin
