@@ -2,7 +2,7 @@
 # Maintainer: so5iso4ka <so5iso4ka@icloud.com>
 # Contributor: asyync1024 <asyync1024 at proton dot me>
 pkgname=freesmlauncher
-pkgver=2.3.2
+pkgver=3.0.0
 pkgrel=1
 pkgdesc="Minecraft launcher with offline accounts support"
 arch=(x86_64)
@@ -16,7 +16,6 @@ depends=(
   hicolor-icon-theme
   java-runtime
   libarchive
-  mesa-utils
   pciutils
   qrencode
   qt6-base
@@ -34,9 +33,10 @@ optdepends=(
   'visualvm: Profiling support'
   'xorg-xrandr: for older minecraft versions'
   'flite: minecraft voice narration'
+  'sdl3: to use system SDL libraries'
 )
 source=(https://github.com/FreesmTeam/FreesmLauncher/releases/download/${pkgver}/FreesmLauncher-${pkgver}.tar.gz)
-sha256sums=('a0a87486dc839db9c3591bf5f363b397edecf7a8ec8f694b48f3c978c015e1b8')
+sha256sums=('e80aa8f12c6152595876adcb87573d57d4bf596da0af4c6f3470df0e81f207f9')
 
 build() {
   export PATH="/usr/lib/jvm/java-17-openjdk/bin/:$PATH"
@@ -49,7 +49,7 @@ build() {
       -D CMAKE_INSTALL_PREFIX='/usr'
       -D Launcher_BUILD_PLATFORM='archlinux'
       -D Launcher_ENABLE_JAVA_DOWNLOADER=ON
-      -D Launcher_DISABLE_WERROR=ON
+      -D Launcher_ENABLE_GAMEMODE=ON
       -D CMAKE_C_FLAGS="$CFLAGS -DNDEBUG"
       -D CMAKE_CXX_FLAGS="$CXXFLAGS -DNDEBUG"
   )
