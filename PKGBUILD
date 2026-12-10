@@ -2,9 +2,8 @@
 
 _pkgname="epson-pc-fax"
 pkgname="${_pkgname}-bin"
-pkgver=1.1.2_1
-_pkgver="${pkgver//_/-}"
-pkgrel=3
+pkgver=1.1.3
+pkgrel=1
 pkgdesc="Epson PC-FAX driver used with CUPS"
 arch=(
   'x86_64'
@@ -24,7 +23,7 @@ depends=(
   'libstdc++'
 )
 makedepends=(
-  # 'curl'
+  'curl'
   'gzip'
 )
 provides=(
@@ -34,15 +33,15 @@ conflicts=(
   "${_pkgname}"
 )
 source_x86_64=(
-  "https://download3.ebz.epson.net/dsc/f/03/00/16/72/91/2f2b533c9f2d7b83d863d45f5d15fdf66dac8b79/${_pkgname}_${_pkgver}_amd64.deb"
+  "https://download-center.epson.com/f/module/1a25877f-1e9d-4810-8cac-4b7a8f54782a/${_pkgname}_${pkgver}-1_amd64.deb"
 )
 noextract=(
   "${source_x86_64[@]##*/}"
 )
-sha256sums_x86_64=('c68e5e3cd6e4800212df329326a4f524f2d7c1a61a253be4030e7d25431a2a26')
-# DLAGENTS+=(
-#   'https::/usr/bin/curl -A "Mozilla" -qgb "" -fLC - --retry 3 --retry-delay 3 -o %o %u'
-# )
+sha256sums_x86_64=('f7cc6b146eb5f464843ea1fc77cd2a076c3dfa68f40029bf1601c746e9b8647d')
+DLAGENTS=(
+  'https::/usr/bin/curl -A "Mozilla" -qgb "" -fLC - --retry 3 --retry-delay 3 -o %o %u'
+)
 
 prepare() {
   local source_array="source_${CARCH}[0]"
