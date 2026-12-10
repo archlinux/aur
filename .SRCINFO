@@ -1,6 +1,6 @@
 pkgbase = hdfs-bin
 	pkgdesc = Native Go client and CLI for HDFS no JVM or Hadoop install required
-	pkgver = 2.11.0
+	pkgver = 2.12.0
 	pkgrel = 1
 	url = https://github.com/colinmarc/hdfs
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = hdfs-bin
 	provides = hdfs
 	conflicts = hdfs
 	options = !debug
-	source_x86_64 = hdfs-bin-2.11.0-x86_64.tar.gz::https://github.com/colinmarc/hdfs/releases/download/v2.11.0/gohdfs-v2.11.0-linux-amd64.tar.gz
-	sha256sums_x86_64 = 717ef17c7c6c24103ea0c28e2a757f6c27cf29f9e03521f83eebf3ea44e6dca7
-	source_aarch64 = hdfs-bin-2.11.0-aarch64.tar.gz::https://github.com/colinmarc/hdfs/releases/download/v2.11.0/gohdfs-v2.11.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = a5877c835b4e1c4208655a663136397eae8d0e91964073ba46de9d1d8a5b1ddf
+	source_x86_64 = hdfs-bin-2.12.0-x86_64.tar.gz::https://github.com/colinmarc/hdfs/releases/download/v2.12.0/gohdfs-v2.12.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 77d3948b038b4c0c22c94604b14499d4003c31c8f387afa7b32f703a500cb3f5
+	source_aarch64 = hdfs-bin-2.12.0-aarch64.tar.gz::https://github.com/colinmarc/hdfs/releases/download/v2.12.0/gohdfs-v2.12.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 9ace68eaf4422437c24cc487267a002f915cc66bc1bbf4d42ab16849b5a846c3
 
 pkgname = hdfs-bin
