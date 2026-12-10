@@ -10,7 +10,7 @@ pkgbase = python-rocm-gfx1035
 	makedepends = python-wheel
 	makedepends = python-setuptools
 	depends = python
-	provides = python-rocm-arch-bundle
+	provides = python-rocm-arch-bundle=10.2.0
 	conflicts = python-rocm
 	conflicts = python-rocm-arch-bundle
 	options = !strip
