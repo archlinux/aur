@@ -4,14 +4,14 @@
 pkgname=eclipse-java-bin
 _pkgname=${pkgname%-bin}
 epoch=2
-pkgver=4.41
+pkgver=4.42
 pkgrel=1
-_release=2026-09/R
+_release=2026-12/R
 pkgdesc="Highly extensible IDE (Java version)"
 arch=('x86_64' 'aarch64')
 url="https://www.eclipse.org/"
 license=('EPL')
-depends=('java-environment>=21'
+depends=('java-environment>=25'
          'unzip'
          'webkit2gtk-4.1')
 provides=(eclipse=$pkgver-$pkgrel)
@@ -25,8 +25,8 @@ source_x86_64=("$_srcfilename_x86_64::https://www.eclipse.org/downloads/download
 source_aarch64=("$_srcfilename_aarch64::https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/$_release/$_srcfilename_aarch64&r=1")
 
 sha512sums=('676d79e18ef847fc27efc68d85e5f3c3af3eaaa9946acc98161998a3a0771d2a72c7197bdb6d8c180e1b59c2a0bb591150d15114b416c1a0a0f5dbdb06bdb13e')
-sha512sums_x86_64=('483af23506520a37e96857dbafc74e36194152b10471c558b1c2a31b34053f5f20af4a5d88509acb7cfa38bd2aff3fa7e6e45159ff827260cdf8838c46bd73a4')
-sha512sums_aarch64=('c95453e0170efff6294a746b53e2f83f857aeb2309dbc20b933de18664f7d7e717f071a08a96d46797c2191014e1c8505da8370e45fff83a91396636d29a3091')
+sha512sums_x86_64=('833558f92cf222b6adcffa3bc521fcad9478db840cbb4e08583a50995c90bef5f99105243b2e416798f6198f7345b1238e93f1d68329995c9c53ca072fb43241')
+sha512sums_aarch64=('b9780cc7dead0aaf9a1fb75781f364c698470c454530ce97226291f6ec866adfd896ea63ea8ac5aa4474ee7db590a9536a544b0d884c4d2504267f4bfd6cb403')
 
 source=("eclipse.desktop")
 
