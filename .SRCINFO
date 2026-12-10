@@ -1,6 +1,6 @@
 pkgbase = grok-bot-cursor
 	pkgdesc = Grok Bot desktop agent
-	pkgver = 1.10.1
+	pkgver = 1.10.2
 	pkgrel = 1
 	url = https://cursor.com
 	arch = x86_64
@@ -28,12 +28,12 @@ pkgbase = grok-bot-cursor
 	conflicts = sand
 	conflicts = grokbot-linux-port
 	conflicts = grokbot-linux-port-bin
-	noextract = grok-bot_1.10.1_amd64.deb
+	noextract = grok-bot_1.10.2_amd64.deb
 	options = !strip
 	options = !debug
-	source = grok-bot_1.10.1_amd64.deb::https://downloads.cursor.com/grokbot/stable/0076fb5d2e11c009908f1dc4476e7be70d373fa9/linux/x64/grok-bot_1.10.1_amd64.deb
+	source = grok-bot_1.10.2_amd64.deb::https://downloads.cursor.com/grokbot/stable/62da397d7885f0055b58246b825462d375963faf/linux/x64/grok-bot_1.10.2_amd64.deb
 	source = grok-bot.sh
-	sha256sums = aba3a10c098b75d03ce0a9b2f57825f74460164d5ef8c788d5ef95bba09aacee
+	sha256sums = ded5df465a6a15430694fd56d974b42f6ec77f5b41e5ff32864e706808ba7bd0
 	sha256sums = 9b3cccfada1dbe44ce794177181515aaf328603484327ef72a914234544bfbf8
 
 pkgname = grok-bot-cursor
