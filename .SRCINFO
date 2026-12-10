@@ -1,0 +1,34 @@
+pkgbase = easytier-gui-pre-bin
+	pkgdesc = Mesh VPN with WireGuard support (pre-release, prebuilt GUI)
+	pkgver = 2.7.1
+	pkgrel = 1
+	url = https://github.com/EasyTier/EasyTier
+	arch = x86_64
+	arch = aarch64
+	license = LGPL-3.0-only
+	depends = cairo
+	depends = dbus
+	depends = gcc-libs
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = glibc
+	depends = gtk3
+	depends = hicolor-icon-theme
+	depends = libayatana-appindicator
+	depends = libsoup3
+	depends = polkit
+	depends = webkit2gtk-4.1
+	provides = easytier-gui=2.7.1
+	conflicts = easytier-gui
+	conflicts = easytier-gui-bin
+	conflicts = easytier-gui-nightly-bin
+	options = !strip
+	options = !debug
+	source = LICENSE
+	b2sums = 4f97bb19f3d6aa5af71bec5a070b4317c0742069d23f591092e435ff8805788f7279524a1bb8a10e67a1013e0391e4a719bb8d89ccdae728b4eb134d7697a3c8
+	source_x86_64 = easytier-gui-pre-bin-x86_64-2.7.1-1.deb::https://github.com/EasyTier/EasyTier/releases/download/v2.7.1/easytier-gui_2.7.1_amd64.deb
+	b2sums_x86_64 = 51b2e24771fa0d1176682475c13971e83215505f604c2aab1e82759cc2ed9ef43a5e65fbe4ebfb1f47c77651ffde701531a55f70697ea821bdb3973b5f78df65
+	source_aarch64 = easytier-gui-pre-bin-aarch64-2.7.1-1.deb::https://github.com/EasyTier/EasyTier/releases/download/v2.7.1/easytier-gui_2.7.1_arm64.deb
+	b2sums_aarch64 = 46ad455afff7ddabac3346fddca7ba53297d6331ee4c1b7000e6ba24a8f9114aee2b37161ef0ea5e763883c40048f70ea448b4b34e0f5721b3409a3787b7e47b
+
+pkgname = easytier-gui-pre-bin
