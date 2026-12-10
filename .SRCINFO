@@ -1,6 +1,6 @@
 pkgbase = daintree-bin
 	pkgdesc = A review-first desktop habitat for running AI coding agents in parallel.
-	pkgver = 0.53.0
+	pkgver = 0.54.0
 	pkgrel = 1
 	url = https://daintree.org
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = daintree-bin
 	depends = npm
 	depends = nodejs
 	depends = github-cli
-	provides = daintree=0.53.0
+	provides = daintree=0.54.0
 	conflicts = daintree
-	source = daintree-0.53.0.deb::https://updates.daintree.org/releases/daintree_0.53.0_amd64.deb
+	source = daintree-0.54.0.deb::https://updates.daintree.org/releases/daintree_0.54.0_amd64.deb
 	source = daintree.js
 	source = daintree.sh
-	sha256sums = abc37a70b6d92366c2156f264182cbf0e80e9f58e1536b15924835f7945c5b1d
-	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = d6e733e67848b269d7cdd17a02ea46244ba18d7933063693016058634536f586
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = daintree-bin
