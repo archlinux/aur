@@ -6,7 +6,7 @@ _pkgname=ggc
 pkgname=${_pkgname}
 pkgdesc="A modern Git CLI tool with both traditional command-line and interactive incremental-search UI"
 
-pkgver=8.7.7
+pkgver=8.7.8
 pkgrel=1
 _ghversion=v${pkgver}
 
@@ -23,7 +23,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}"{-bin,-git})
 
 source=("${_pkgname}-${pkgver}.tgz::${url}/archive/${_ghversion}.tar.gz")
-sha256sums=('5d016e01d89e255c635e9d5a99d1be07639dc1a58b0b61aee95c34b58eea5eaa')
+sha256sums=('c804d454884aebbb748578d3100c5dc124eb64e15da8355c78478b7e9f43527e')
 
 
 prepare() {
