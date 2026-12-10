@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=sokuji-bin
 _pkgname=Sokuji
-pkgver=0.54.1
+pkgver=0.55.0
 _electronversion=44
 pkgrel=1
 pkgdesc="Real-time two-way speech translation for bilingual meetings — auto-detects the spoken language and translates both directions, cloud or fully offline on-device."
@@ -26,8 +26,8 @@ source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/downl
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_amd64.deb")
 sha256sums=('a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('f9a18cf96d30313519844a091cd03d061431733bad0eeaae907cf02ac0a056c3')
-sha256sums_x86_64=('64f2b0fabd130faa800416b79d43ba71197d3ffe88cc01d3b6e90826bfc6d32f')
+sha256sums_aarch64=('0b72f0f4f706b880507048e33b94ada0681c9b8e8062fb02d0bf85c0360757a1')
+sha256sums_x86_64=('a7b32ac1d2fcb6080f27a3306e47b56181ff9bfab3601866519e4a34335301b2')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
@@ -42,32 +42,26 @@ _check_electron_version() {
 }
 makedepends+=('imagemagick')
 _generate_icons() {
-	local _src _dir _max _size
-	_src="${srcdir}/usr/share/icons/hicolor/512x512/apps/${pkgname%-bin}.png"
-	_dir="${pkgdir}/usr/share/icons/hicolor"
+	local _src="${srcdir}/usr/share/icons/hicolor/512x512/apps/${pkgname%-bin}.png" _max _size
+	local _dir="${pkgdir}/usr/share/icons/hicolor"
 	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
 	for _size in 16 24 32 48 64 96 128 256 512 1024; do
 		(( _size <= _max )) || continue
 		install -d "${_dir}/${_size}x${_size}/apps"
-		magick "$_src" -background none -filter Lanczos \
-			-resize "${_size}x${_size}^" -gravity center \
-			-extent "${_size}x${_size}" -strip \
-			-define png:compression-level=9 \
-			"${_dir}/${_size}x${_size}/apps/${pkgname%-bin}.png"
+		magick "$_src" -background none -filter Lanczos -resize "${_size}x${_size}^" \
+			-gravity center -extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 "${_dir}/${_size}x${_size}/apps/${pkgname%-bin}.png"
 	done
 }
 _delete_other_arch_files() {
-	local _re='darwin|macos|android|bsd|musl|loong|riscv|win32|ia32'
-	if [[ ${CARCH} == aarch64 ]]; then
-		_re+='|x64|amd64|x86_64'
-	else
-		_re+='|arm64|aarch64|armv7'
-	fi
-	find "$(_get_app_dir)" -mindepth 1 -regextype posix-extended \
-		\( -iregex ".*/[^/]*(${_re})[^/]*\$" \
-		-o -iregex '.*/resources/(app-update\.yml|default_app\.asar)$' \
-		-o -iregex '.*/resources/(package-type|apparmor-profile)$' \
-		\) -prune -exec rm -rf {} +
+	local a r='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32' x; a="$(_get_app_dir)"
+	[[ -d $a/resources ]] && a+=/resources
+	[[ ${CARCH:-} == aarch64 ]] && r+='|x64|amd64|x86_64' || r+='|arm64|aarch64|armv[67]l?'
+	x=".*/([^/]*[^[:alnum:]])?($r)([^[:alnum:]].*)?$"
+	find "$a" -mindepth 1 -regextype posix-extended \
+		\( -ipath '*/assets/*' -o -ipath '*/icons/*' -o -ipath '*/locales/*' -o -ipath '*.appiconset*' -o -ipath '*.iconset*' \) -prune -o \
+		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "$x" \
+		-o \( -type f -iregex '.*/resources/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' \) \) -prune -exec rm -rf -- {} +
 }
 prepare() {
 	sed -i -e "
