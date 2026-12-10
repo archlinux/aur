@@ -1,6 +1,6 @@
 pkgbase = slskdn
 	pkgdesc = slskdN, an unofficial batteries-included fork of slskd with SongID, Discovery Graph, multi-source downloads, DHT mesh networking, auto-replace, wishlist, and security hardening.
-	pkgver = 2026120816.slskdn.357
+	pkgver = 2026121014.slskdn.358
 	pkgrel = 8
 	url = https://github.com/snapetech/slskdn
 	install = slskd.install
@@ -27,7 +27,7 @@ pkgbase = slskdn
 	noextract = dotnet-sdk-11.0.100-linux-x64.tar.gz
 	noextract = dotnet-sdk-11.0.100-linux-arm64.tar.gz
 	backup = etc/slskd/slskd.yml
-	source = slskdn-2026120816.slskdn.357.tar.gz::https://github.com/snapetech/slskdn/archive/refs/tags/v2026120816-slskdn.357.tar.gz
+	source = slskdn-2026121014.slskdn.358.tar.gz::https://github.com/snapetech/slskdn/archive/refs/tags/v2026121014-slskdn.358.tar.gz
 	source = slskd.service
 	source = slskd.yml
 	source = slskd.sysusers

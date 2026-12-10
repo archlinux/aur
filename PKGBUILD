@@ -2,8 +2,8 @@
 # slskdn - Unofficial slskd fork with batteries-included Soulseek features (build from source)
 pkgname=slskdn
 _pkgname=slskd
-pkgver=2026120816.slskdn.357
-_release_tag=v2026120816-slskdn.357
+pkgver=2026121014.slskdn.358
+_release_tag=v2026121014-slskdn.358
 pkgrel=8
 _archive_root="slskdN-${pkgver//.slskdn/-slskdn}"
 pkgdesc="slskdN, an unofficial batteries-included fork of slskd with SongID, Discovery Graph, multi-source downloads, DHT mesh networking, auto-replace, wishlist, and security hardening."
