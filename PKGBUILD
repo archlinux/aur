@@ -1,6 +1,6 @@
 # Maintainer: Iyán Méndez Veiga <me (at) iyanmv (dot) com>
 pkgname=drand
-pkgver=2.1.8
+pkgver=2.1.9
 pkgrel=1
 pkgdesc="A Distributed Randomness Beacon Daemon"
 arch=(x86_64)
@@ -12,7 +12,7 @@ makedepends=(
     go
 )
 source=($pkgname::git+https://github.com/$pkgname/$pkgname.git#tag=v$pkgver)
-b2sums=('1724ee48a96e29158b3f65a25dc9c71c0e8b583dc1a9f39f6dad53ace727555582ce8f35c8fa1f0746b70ae2065f876a521f0698f111820a53dd4c9741b76900')
+b2sums=('0faa81729c16dc1c68a1aa60be3531087f3028ead12e35874d034858696cf4c49e8f3e75703f6e5108acfadbb944aa9ae680d33a157fe3ef892d03a73b91e15d')
 
 build() {
     cd $pkgname
