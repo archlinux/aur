@@ -1,7 +1,8 @@
 # Maintainer: Sebastian Wiesner <sebastian@swsnr.de>
 
 pkgname=gnome-shell-extension-nasa-apod
-pkgver=49
+epoch=1
+pkgver=45.1.1
 pkgrel=1
 pkgdesc="Change your wallpaper daily to the NASA astronomy picture of the day"
 arch=('any')
@@ -9,8 +10,8 @@ url="https://github.com/Elinvention/${pkgname}"
 license=('GPL-3.0-only')
 depends=('gnome-shell')
 makedepends=('glib2' 'intltool')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/${pkgver}.tar.gz")
-sha512sums=('c34506fb0e944ae119a41378aa6ccf8cc6489f559d0168c411970ad2a49ec69217dcc90a98caf3a1b61f2de5cc1b2e10a8d9bd8eb84f76c964c5f5ac410bc928')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v${pkgver}.tar.gz")
+sha512sums=('36d6943db24fd5ac9fe78b7ba7025fb4388f82f86dfa7dfcf5892a286dba400d6840fdae27d66d55c2ccf16e1be1ce9e40391075d763d1febb685f4e978c0cdb')
 
 build() {
     cd "$pkgname-$pkgver"

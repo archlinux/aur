@@ -1,14 +1,15 @@
 pkgbase = gnome-shell-extension-nasa-apod
 	pkgdesc = Change your wallpaper daily to the NASA astronomy picture of the day
-	pkgver = 49
+	pkgver = 45.1.1
 	pkgrel = 1
+	epoch = 1
 	url = https://github.com/Elinvention/gnome-shell-extension-nasa-apod
 	arch = any
 	license = GPL-3.0-only
 	makedepends = glib2
 	makedepends = intltool
 	depends = gnome-shell
-	source = gnome-shell-extension-nasa-apod-49.tar.gz::https://github.com/Elinvention/gnome-shell-extension-nasa-apod/archive/49.tar.gz
-	sha512sums = c34506fb0e944ae119a41378aa6ccf8cc6489f559d0168c411970ad2a49ec69217dcc90a98caf3a1b61f2de5cc1b2e10a8d9bd8eb84f76c964c5f5ac410bc928
+	source = gnome-shell-extension-nasa-apod-45.1.1.tar.gz::https://github.com/Elinvention/gnome-shell-extension-nasa-apod/archive/v45.1.1.tar.gz
+	sha512sums = 36d6943db24fd5ac9fe78b7ba7025fb4388f82f86dfa7dfcf5892a286dba400d6840fdae27d66d55c2ccf16e1be1ce9e40391075d763d1febb685f4e978c0cdb
 
 pkgname = gnome-shell-extension-nasa-apod
