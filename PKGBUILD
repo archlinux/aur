@@ -3,8 +3,8 @@
 
 _pkgname=hermes-agent
 pkgname=python-${_pkgname}
-tag=1.0.0
-pkgver=1.0.0
+tag=1.0.2
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="The self-improving AI agent — creates skills from experience, improves them during use, and runs anywhere"
 arch=('any')
@@ -45,7 +45,7 @@ source=(
     "${url}/archive/refs/tags/v${tag}.tar.gz"
 )
 sha256sums=(
-    'e3f586ad2fa3fb701b945c900c15c2d78db439b18492da530fc31dff209e4098'
+    '59492b2b1db24563ed8597791d257ff09f4eb88da4789284d1061c919efed119'
 )
 
 prepare() {
