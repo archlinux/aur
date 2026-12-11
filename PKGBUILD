@@ -2,14 +2,14 @@
 # Co-Maintainer: Typology <mohammedkaabi64@gmail.com>
 
 pkgname=twitch-downloader-bin
-pkgver=1.56.5
+pkgver=1.56.7
 pkgrel=1
 pkgdesc="Twitch VOD/Clip Downloader - Chat Download/Render/Replay"
 arch=("x86_64")
 url="https://github.com/lay295/TwitchDownloader"
 license=("MIT")
 source=("https://github.com/lay295/TwitchDownloader/releases/download/${pkgver}/TwitchDownloaderCLI-${pkgver}-Linux-x64.zip")
-sha512sums=('b5ca2ecc0845d12aafda57d463c5d2781a5d243881a4e5a834e9d657bd8c9eb6f2594255d33acbf2506f865eb16001fd9fc6aa3f7ad6198a01583c3540970f11')
+sha512sums=('b16e95c4b4530893b91ef5688a4737c592a1c21ac2ca99bd5d154d48aee0bb1d86079c4363f37a54d7c05eee6f9976b454f64e8a7ef453de8f6c1c40892a84fd')
 optdepends=("ffmpeg: rendering videos")
 options=(!strip)
 
