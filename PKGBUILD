@@ -3,7 +3,7 @@
 # Contributor: Kyle Manna <kyle(at)kylemanna(dot)com>
 
 pkgname=slack-desktop
-pkgver=4.53.292
+pkgver=4.53.304
 pkgrel=1
 pkgdesc="Slack Desktop (Beta) for Linux"
 arch=('x86_64')
@@ -16,7 +16,7 @@ options=('!debug')
 source=("https://downloads.slack-edge.com/desktop-releases/linux/x64/${pkgver}/${pkgname}-${pkgver}-amd64.deb"
         "${pkgname}.patch")
 noextract=("${pkgname}-${pkgver}-amd64.deb")
-b2sums=('7ff7b2ad59bab89b8e94421dc3ec25de1541b4608b90a2f4ee1f212b137cd2be75749f43cf08e4484e8c485d1088055ce67c2b8d1f0262a4fe38c3022420e6b5'
+b2sums=('4c96360a2fd19c184587ed0dd97057838f2bd7487f39812aeab491ecd43f4354152e2b208e5f840e60f7002df55ef8c00e825509ea572f05ad129c6176c2ba45'
         '103447636acd7ac2789d7d89008483a2077d862a51a64427a66c51e64dc9eac588de187f13df2778ccb7b24110a36c259b33c0074ff69c9bab3f89283a1efaf1')
 
 package() {
