@@ -1,7 +1,7 @@
 # Maintainer: Joy Jasper <0x73757375@gmail.com>
 
 pkgname=alphallama-cuda-bin
-pkgver=2.0.13
+pkgver=2.0.14
 pkgrel=1
 pkgdesc='Fast local MoE LLM inference engine with OpenAI-compatible API (prebuilt NVIDIA CUDA 12.8)'
 arch=('x86_64')
@@ -21,7 +21,7 @@ source=(
   "${pkgname}-${pkgver}-${CARCH}.tar.zst::https://github.com/AlphaChat-dotcom/alphallama/releases/download/v${pkgver}/alphallama-v2-linux-x64-cuda12.tar.zst"
 )
 sha256sums=(
-  '248c5d54f3dbd6ee3b88a3ece1fafe34d51a357a73383f062664a84ad51032e7'
+  '645eeeb1b9b9e430c55bc6fd48aced8bc5f3fe99d989df5ea19338e6c1831082'
 )
 
 package() {
