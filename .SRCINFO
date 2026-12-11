@@ -1,7 +1,7 @@
 pkgbase = lightpanda-bin
 	pkgdesc = The headless browser designed for AI and data scripting
 	pkgver = 1.0.8
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/lightpanda-io/browser
 	arch = x86_64
 	arch = aarch64

@@ -1,7 +1,7 @@
 # Maintainer: Adria <adria@lightpanda.io>
 pkgname=lightpanda-bin
 pkgver=1.0.8
-pkgrel=1
+pkgrel=2
 pkgdesc="The headless browser designed for AI and data scripting"
 arch=('x86_64' 'aarch64')
 url="https://github.com/lightpanda-io/browser"
@@ -18,4 +18,14 @@ sha256sums_aarch64=('9f43f78b8737c4ac37b031a48b2943a9d81680a2c54bdca91d3db21517a
 
 package() {
     install -Dm755 "${srcdir}/${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/lightpanda"
+
+    # The completion scripts take the command name from argv[0], so generate
+    # them from the installed "lightpanda" binary.
+    local lp="${pkgdir}/usr/bin/lightpanda"
+    install -dm755 "${pkgdir}/usr/share/bash-completion/completions" \
+                   "${pkgdir}/usr/share/zsh/site-functions" \
+                   "${pkgdir}/usr/share/fish/vendor_completions.d"
+    "$lp" completion bash > "${pkgdir}/usr/share/bash-completion/completions/lightpanda"
+    "$lp" completion zsh  > "${pkgdir}/usr/share/zsh/site-functions/_lightpanda"
+    "$lp" completion fish > "${pkgdir}/usr/share/fish/vendor_completions.d/lightpanda.fish"
 }
