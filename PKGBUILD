@@ -1,6 +1,6 @@
 # Maintainer: dimflix <dimflix.official@gmail.com>
 pkgname=mewline-qs
-pkgver=2.9.0
+pkgver=2.10.0
 pkgrel=1
 pkgdesc="Quickshell shell for Hyprland, niri and bspwm — bar, widgets and menus (successor of mewline)"
 arch=('any')
@@ -41,7 +41,7 @@ optdepends=(
 )
 install=mewline-qs.install
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0ae7ffebd7063816acfe1bcb71c8666a3dd7f4115587b7cbae1ed9e5795e52c2')
+sha256sums=('6fb03f6e518ff7284f17372999dae782ab5e3d684609b50728a38c98b1fadc92')
 
 package() {
   cd "$srcdir/mewline-qs-$pkgver"
