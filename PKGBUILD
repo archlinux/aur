@@ -2,7 +2,7 @@
 
 _name=openinference-instrumentation
 pkgname=python-$_name
-pkgver=0.1.85
+pkgver=0.1.86
 pkgrel=1
 pkgdesc="OpenInference instrumentation utilities."
 arch=('any')
@@ -24,7 +24,7 @@ checkdepends=('python-pytest'
               'python-pytest-asyncio'
               'python-pytest-recording')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$pkgname-v$pkgver.tar.gz")
-sha256sums=('fc47c57c4f60f41b8c9733ca68073295ff4555f10176b9e044edf7e09ce5316d')
+sha256sums=('7e23852255558a7b33f010c296d44168b7b012579e5e500b403d2cb67423c5e3')
 
 build() {
   cd "openinference-$pkgname-v$pkgver/python/$_name"
