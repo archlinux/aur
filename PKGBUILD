@@ -1,14 +1,14 @@
 pkgname=giligili
-pkgver=0.1.10
+pkgver=0.1.11
 pkgrel=1
 pkgdesc='A native Bilibili desktop client'
 arch=(x86_64)
 url='https://github.com/mengdehong/GiliGili'
 license=('MIT')
-depends=(gcc-libs glib2 glibc libglvnd libxcb libxkbcommon libxkbcommon-x11 mesa mpv openssl wayland)
+depends=(gcc-libs glib-networking glib2 glibc libglvnd libxcb libxkbcommon libxkbcommon-x11 mesa mpv openssl wayland)
 makedepends=(fontconfig git rust)
 options=(!debug !lto !strip)
-source=("$pkgname::git+$url.git#commit=6cb5e857829d2975f794462fc705d01ec1bfdabe")
+source=("$pkgname::git+$url.git#commit=3eb7d433a7c07c206b499d2f5c48930fae61bb54")
 sha256sums=(SKIP)
 _cargo_profile=dist
 
@@ -28,5 +28,5 @@ package() {
     install -Dm644 scripts/linux/giligili.desktop "$pkgdir/usr/share/applications/giligili.desktop"
     install -Dm644 logo.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/giligili.svg"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-    install -Dm644 crates/app-ui/assets/iconoir/LICENSE "$pkgdir/usr/share/licenses/$pkgname/iconoir"
+    install -Dm644 crates/ui-kit/assets/iconoir/LICENSE "$pkgdir/usr/share/licenses/$pkgname/iconoir"
 }
