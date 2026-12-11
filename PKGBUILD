@@ -2,7 +2,7 @@
 # Contributor: Based on mmtrt's snap package
 
 pkgname=acroread-dc-wine
-pkgver=26.003.22182
+pkgver=26.003.22210
 pkgrel=1
 pkgdesc="Adobe Acrobat Reader DC - PDF viewer (via Wine)"
 arch=('x86_64')
@@ -53,7 +53,7 @@ source=(
     "acroread-dc.desktop"
     "acroread-dc.reg"
 )
-sha256sums=('ac7efa8d521e990947bbc75f4e6a83028c5547ba667bba7f083f07967f4a7dba'
+sha256sums=('10565a86df869c4f6f5071d8d198d6a322a23acf0aa443966c07104b2e97b209'
             '349941ca58b0bc175161716234a4eda3fe3ec5c5b1f3d256e327da2b66aa7107'
             'a0eec4268a0b990aa31eac35f007d9fd58d2a2f58e70a448ef27ceca6ec99e8b'
             'a69382a6c60b16e84ec10c65e0f0bcb771e739976d0ee503fd284bea621d48fc'
