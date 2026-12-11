@@ -1,6 +1,6 @@
 pkgbase = kptools-bin
 	pkgdesc = Patching and hooking the Linux kernel with only a stripped Linux kernel image.
-	pkgver = 0.13.9
+	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://github.com/bmax121/KernelPatch
 	arch = x86_64
@@ -8,8 +8,8 @@ pkgbase = kptools-bin
 	depends = glibc
 	depends = zlib
 	provides = kptools
-	conflicts = kptools=0.13.9
-	source_x86_64 = kptools::https://github.com/bmax121/KernelPatch/releases/download/0.13.9/kptools-linux
-	sha256sums_x86_64 = sha256:49f624f02afeb23c8c1d3c437f996c85f127fc9bc3f026f1e9182c866a6e57f0
+	conflicts = kptools=0.14.0
+	source_x86_64 = kptools::https://github.com/bmax121/KernelPatch/releases/download/0.14.0/kptools-linux
+	sha256sums_x86_64 = 4964fe04a3e97da486417c408af7c7a2a789e7ce873d8dde9a6b9ce3ff3b64e2
 
 pkgname = kptools-bin
