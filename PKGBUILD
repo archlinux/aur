@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=vilauncher
-pkgver=2.3.0
+pkgver=2.5.0
 pkgrel=1
 pkgdesc="Community launcher that installs, updates and starts VIctory-based game projects, with your own game files"
 arch=('x86_64')
@@ -20,7 +20,7 @@ optdepends=('git: install and update projects'
 # that links to nothing. !debug: the release profile strips symbols.
 options=('!lto' '!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('0f8d9072dfd0594a78496b9e04ac53287a92220fa860671f446b19b16e506968')
+sha256sums=('cdd4eb23d8bb608af5fa237694280c61388828a7b9d180beb3d4bda862aa457d')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
