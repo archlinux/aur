@@ -1,7 +1,7 @@
 pkgbase = python-pytorch-rocm-gfx90a
 	pkgdesc = AMD prebuilt PyTorch 2.15.0 + ROCm 10.2 with gfx90a (MI210) kernels
 	pkgver = 2.15.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://repo.amd.com/rocm/
 	arch = x86_64
 	license = BSD-3-Clause

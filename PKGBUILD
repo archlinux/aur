@@ -4,7 +4,7 @@
 # the exact wheels from AMD's whl-next index plus their gfx90a device packs.
 # The python-side ROCm layer (AMD's SDK wheel distribution) comes from
 # python-rocm-gfx90a, which ships the real rocm_sdk manager, AMD's bundled
-# ROCm libraries and the amdsmi bindings — this package therefore needs
+# ROCm libraries — this package therefore needs
 # neither rocm-gfx90a-bin nor /opt/rocm, and the rocm_sdk.py bridge shim used
 # by the old python-pytorch-rocm-gfx90a-bin layout is gone (the real SDK
 # module wins the import anyway).
@@ -18,7 +18,7 @@ _tvver=0.29.2+rocm10.2.0
 _taver=2.11.1+rocm10.2.0
 _tritonver=3.9.0+git0a6e13e6.rocm10.2.0
 pkgver=2.15.0
-pkgrel=2
+pkgrel=3
 pkgdesc='AMD prebuilt PyTorch 2.15.0 + ROCm 10.2 with gfx90a (MI210) kernels'
 arch=('x86_64')
 url='https://repo.amd.com/rocm/'
@@ -29,8 +29,9 @@ depends=(
   'python>=3.14'
   # AMD's SDK wheel layer (rocm[libraries,device-gfx90a]): provides the
   # importable rocm_sdk manager that torch's import-time preloader resolves
-  # against AMD's bundled ROCm libraries, plus the amdsmi bindings used by
-  # torch's ROCm paths (and vLLM's platform detection). Self-sufficient: no
+  # against AMD's bundled ROCm libraries. The importable amdsmi bindings
+  # used by torch/vLLM come from python-rocm-<arch> (which depends on
+  # python-amdsmi). Self-sufficient: no
   # system ROCm (/opt/rocm) required, unlike the generic official
   # rocm-hip-sdk, which is NOT a substitute.
   'python-rocm-gfx90a'
