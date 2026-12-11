@@ -1,15 +1,15 @@
 # Maintainer: Eyad Sibai <eyadsibai at users dot noreply dot github dot com>
 pkgname=beam-tv-git
 _pkgname=beam-tv
-pkgver=r106.34f2d40
+pkgver=r112.11e6655
 pkgrel=1
 pkgdesc="Beam: control LG, Samsung, Android/Google, Chromecast and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux"
-arch=('any')
+arch=('x86_64' 'aarch64')
 url="https://github.com/eyadsibai/beam-tv"
 license=('MIT')
 # The same programs as the Homebrew formula and the Nix flake; docs/install.md says what each is for
 depends=('python' 'uv' 'jq' 'bash' 'ffmpeg' 'yt-dlp' 'iproute2')
-makedepends=('git')
+makedepends=('git' 'go')
 checkdepends=()
 optdepends=(
   'avahi: find LG TVs automatically (LGwebOSTV.local)'
@@ -33,9 +33,20 @@ pkgver() {
   printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
+build() {
+  cd "$_pkgname/core"
+  # Arch's Go packaging guidelines: the system's flags, a PIE, no network
+  export CGO_CPPFLAGS="${CPPFLAGS}" CGO_CFLAGS="${CFLAGS}" CGO_CXXFLAGS="${CXXFLAGS}" CGO_LDFLAGS="${LDFLAGS}"
+  export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
+  go build -o beam-core ./cmd/beam-core
+}
+
 check() {
   cd "$_pkgname"
+  (cd core && go test ./...)
   python -B -m unittest discover -s tests
+  # The same contract tests, against the Go beam-core
+  BEAM_IMPL=go BEAM_CORE="$PWD/core/beam-core" python -B -m unittest discover -s tests/contract
 }
 
 package() {
@@ -45,6 +56,8 @@ package() {
   # so they live together under /usr/lib and /usr/bin holds links to them.
   local lib="$pkgdir/usr/lib/$_pkgname" f t
   install -Dm644 -t "$lib/share/beam" .local/share/beam/*.py .local/share/beam/*.html .local/share/beam/*.lock
+  # dlna runs beam-core when it's beside it (the Go core; see core/); not linked into /usr/bin
+  install -Dm755 core/beam-core "$lib/bin/beam-core"
   install -d "$pkgdir/usr/bin"
   for f in .local/bin/*; do
     t=${f##*/}
