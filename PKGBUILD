@@ -1,6 +1,6 @@
 # Maintainer: HexRebel (AUR: rebellen) <200467570+HexRebel@users.noreply.github.com>
 pkgname=mascot
-pkgver=0.8.2
+pkgver=0.8.3
 pkgrel=1
 pkgdesc="Shimeji-style desktop mascots for Wayland that you can talk to (a chat bubble for local or hosted language models)"
 arch=('x86_64')
@@ -19,7 +19,7 @@ source=("$pkgname::git+https://github.com/HexRebel/mascot.git#tag=v$pkgver"
         "py-qoi::git+https://github.com/mathpn/py-qoi.git")
 # The tag's checksum (makepkg -g after tagging, pacman 6.1 or newer): a tag moved
 # later does not build. The others only give the submodules, which Mascot pins
-sha256sums=('5c984442f75ad4ce22f0aa106ea90d89fb876a5c86155f4abbf1e08e5ed43395'
+sha256sums=('19e789f56b3eafd4f076c9adc9fae929bd9b39b4cfbbe6c24fc15f694b08b0e3'
             'SKIP'
             'SKIP'
             'SKIP')

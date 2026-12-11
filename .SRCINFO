@@ -1,6 +1,6 @@
 pkgbase = mascot
 	pkgdesc = Shimeji-style desktop mascots for Wayland that you can talk to (a chat bubble for local or hosted language models)
-	pkgver = 0.8.2
+	pkgver = 0.8.3
 	pkgrel = 1
 	url = https://github.com/HexRebel/mascot
 	install = mascot.install
@@ -21,11 +21,11 @@ pkgbase = mascot
 	optdepends = curl: keep a local model loaded while the bubble is open
 	optdepends = ttf-nerd-fonts-symbols: the icons in the chat bubble
 	optdepends = xdg-utils: mascot prototypes poses opens its page in the browser
-	source = mascot::git+https://github.com/HexRebel/mascot.git#tag=v0.8.2
+	source = mascot::git+https://github.com/HexRebel/mascot.git#tag=v0.8.3
 	source = json.h::git+https://github.com/sheredom/json.h.git
 	source = qoi::git+https://github.com/phoboslab/qoi.git
 	source = py-qoi::git+https://github.com/mathpn/py-qoi.git
-	sha256sums = 5c984442f75ad4ce22f0aa106ea90d89fb876a5c86155f4abbf1e08e5ed43395
+	sha256sums = 19e789f56b3eafd4f076c9adc9fae929bd9b39b4cfbbe6c24fc15f694b08b0e3
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
