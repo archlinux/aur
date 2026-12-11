@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A terminal text editor IDE"
 
-pkgver=1.14.0
+pkgver=2.0.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -31,10 +31,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_barch[0]}")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_barch[1]}")
-sha256sums=('427652ce923774dff658678339fc8f09e0aa6bfe69f63361517eedcbadeab1c3'
+sha256sums=('944d96e4a680cd15a36553bba5533d6b44b5099b43dafb33c976d3c5245fe05d'
             'c707616518e3fce85635504ec18ab7d12e204686a56f0b683601e300e6429aa2')
-sha256sums_x86_64=('f5e41a3d15683b9bf65b995c743ba4690bc7067f9d7786efe70297737433ab5d')
-sha256sums_aarch64=('899326d7e88512644042f8e1746b5ba095652d1c665b344cc624b93d53929693')
+sha256sums_x86_64=('723c77b93c10781f4df4e0d562fba112acee17d7e0ad7c990e48f913de06085e')
+sha256sums_aarch64=('9d6aaffd401f232a3f81db0aead0c9231d3c05e6b4d5a667cd9063f1e16a22ca')
 
 
 prepare() {
