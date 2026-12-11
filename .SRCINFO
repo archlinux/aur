@@ -22,6 +22,7 @@ pkgbase = xdg-desktop-portal-gpui-git
 	depends = xdg-desktop-portal
 	optdepends = cups: printing
 	provides = xdg-desktop-portal-gpui
+	provides = xdg-desktop-portal-impl
 	conflicts = xdg-desktop-portal-gpui
 	source = xdg-desktop-portal-gpui::git+https://github.com/M0Rf30/xdg-desktop-portal-gpui.git
 	sha256sums = SKIP

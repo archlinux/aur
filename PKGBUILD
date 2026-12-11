@@ -6,7 +6,7 @@ pkgdesc='An xdg-desktop-portal backend with GPUI dialogs: app chooser, notificat
 arch=(aarch64 x86_64)
 url=https://github.com/M0Rf30/xdg-desktop-portal-gpui
 license=('MIT OR Apache-2.0')
-provides=("${pkgname%%-git}")
+provides=("${pkgname%%-git}" xdg-desktop-portal-impl)
 conflicts=("${pkgname%%-git}")
 depends=(
   fontconfig
