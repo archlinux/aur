@@ -1,0 +1,26 @@
+pkgbase = stacks-game-git
+	pkgdesc = An UNO-style card game client built for the GNOME desktop
+	pkgver = 1.0.r23.gfae575f
+	pkgrel = 1
+	url = https://github.com/workonfire/Stacks
+	arch = any
+	license = MIT
+	makedepends = gettext
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-hatchling
+	makedepends = python-installer
+	makedepends = python-wheel
+	depends = gtk4
+	depends = hicolor-icon-theme
+	depends = libadwaita
+	depends = python
+	depends = python-gobject
+	depends = python-stackslib
+	depends = python-websockets
+	provides = stacks-game
+	conflicts = stacks-game
+	source = Stacks::git+https://github.com/workonfire/Stacks.git#branch=master
+	sha256sums = SKIP
+
+pkgname = stacks-game-git
