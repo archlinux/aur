@@ -1,0 +1,18 @@
+pkgbase = tui-containers
+	pkgdesc = Terminal UI for Docker and Podman containers
+	pkgver = 0.2.5
+	pkgrel = 1
+	url = https://github.com/tui-tools/tui-containers
+	arch = x86_64
+	groups = tui-tools
+	license = MIT
+	makedepends = go>=1.27
+	depends = glibc
+	optdepends = docker: Docker backend
+	optdepends = podman: Podman backend
+	options = !strip
+	options = !debug
+	source = tui-containers-0.2.5.tar.gz::https://github.com/tui-tools/tui-containers/archive/refs/tags/v0.2.5.tar.gz
+	sha256sums = 6fdf6d10e7e04a6e730b7e950cb497b79664abf52da6217d2f1b0be4a46eaedb
+
+pkgname = tui-containers
