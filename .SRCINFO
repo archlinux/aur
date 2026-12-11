@@ -1,10 +1,11 @@
 pkgbase = eusoft-eshelper-bin
 	pkgdesc = Authoritative Spanish dictionary software, an essential tool for Spanish language learners.西班牙语助手,权威的西班牙语词典软件,西班牙语学习者必备的工具.
-	pkgver = 13.5.2
+	pkgver = 26.11.4
 	pkgrel = 1
 	url = https://www.esdict.cn/
 	arch = x86_64
 	license = LicenseRef-custom
+	makedepends = imagemagick
 	depends = nss
 	depends = alsa-lib
 	depends = libdrm
@@ -19,7 +20,7 @@ pkgbase = eusoft-eshelper-bin
 	conflicts = eshelper
 	options = !strip
 	options = !emptydirs
-	source = eusoft-eshelper-13.5.2-x86_64.AppImage::https://static.eudic.net/pkg/eshelper.AppImage
+	source = eusoft-eshelper-26.11.4-x86_64.AppImage::https://static.eudic.net/pkg/eshelper.AppImage?v=26.11.4
 	source = LICENSE.html::https://dict.eudic.net/home/privacy
 	source = eusoft-eshelper.sh
 	sha256sums = 820cc6a27625cc12a0ca5a5069cd2ad03c82139719befcdde247c09b9021de0c
