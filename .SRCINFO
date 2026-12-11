@@ -1,6 +1,6 @@
 pkgbase = plotune-bin
 	pkgdesc = Signal recording, plotting and analysis for CAN, USB CAN interfaces, serial and PLTX recordings
-	pkgver = 2.0.3
+	pkgver = 2.0.4
 	pkgrel = 1
 	url = https://plotune.net
 	install = plotune-bin.install
@@ -21,10 +21,10 @@ pkgbase = plotune-bin
 	optdepends = gnome-keyring: keeps the sign-in in the Secret Service keyring (or another Secret Service provider)
 	provides = plotune
 	conflicts = plotune
-	noextract = plotune-desk_2.0.3_amd64.deb
+	noextract = plotune-desk_2.0.4_amd64.deb
 	options = !strip
 	options = !debug
-	source = plotune-desk_2.0.3_amd64.deb::https://api.plotune.net/v1/desk/download/linux
-	sha256sums = 157fc92b9fed9f448a706957acbb7ff13cd60555ca42e6e34e7d1a3d806c237a
+	source = plotune-desk_2.0.4_amd64.deb::https://api.plotune.net/v1/desk/download/linux
+	sha256sums = efe5580a4a8589737cb8d060aab254cee631280349226663feb7d859a2ac27b5
 
 pkgname = plotune-bin
