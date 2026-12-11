@@ -1,6 +1,6 @@
 pkgbase = dbx-mcp-server-bin
 	pkgdesc = MCP server for DBX — query databases from Claude Code, Cursor, and other AI agents
-	pkgver = 0.4.150
+	pkgver = 0.4.151
 	pkgrel = 1
 	url = https://github.com/t8y2/dbx/tree/main/packages/mcp-server
 	arch = x86_64
@@ -13,11 +13,11 @@ pkgbase = dbx-mcp-server-bin
 	conflicts = dbx-mcp-server
 	options = !strip
 	options = !debug
-	source = dbx-mcp-server-bin-0.4.150-license.tgz::https://registry.npmjs.org/@dbx-app/mcp-server/-/mcp-server-0.4.150.tgz
-	sha256sums = c94cbe945967884a0ddf3cfd9214b62ba51f968aa35b5b8fb692dbc3ed1d1198
-	source_x86_64 = dbx-mcp-server-bin-0.4.150-x64.tgz::https://registry.npmjs.org/@dbx-app/mcp-linux-x64-gnu/-/mcp-linux-x64-gnu-0.4.150.tgz
-	sha256sums_x86_64 = 6ae85c3f7c168fe15e63bff7762e69c5fb1dbb3e1589658bcba3608676c5afb6
-	source_aarch64 = dbx-mcp-server-bin-0.4.150-arm64.tgz::https://registry.npmjs.org/@dbx-app/mcp-linux-arm64-gnu/-/mcp-linux-arm64-gnu-0.4.150.tgz
-	sha256sums_aarch64 = 0517e44528ac56aaa2bb2b12cff831ca40292d330c25adf270a4f9429ac87687
+	source = dbx-mcp-server-bin-0.4.151-license.tgz::https://registry.npmjs.org/@dbx-app/mcp-server/-/mcp-server-0.4.151.tgz
+	sha256sums = e91076da0f212e1047820b45f6ed6c3142470a6cacf435212f602b7da9e41a09
+	source_x86_64 = dbx-mcp-server-bin-0.4.151-x64.tgz::https://registry.npmjs.org/@dbx-app/mcp-linux-x64-gnu/-/mcp-linux-x64-gnu-0.4.151.tgz
+	sha256sums_x86_64 = 030e64ed7ee506ff0d07d95dafad25d6ef60881b077a3ef2c801116e0eea43a6
+	source_aarch64 = dbx-mcp-server-bin-0.4.151-arm64.tgz::https://registry.npmjs.org/@dbx-app/mcp-linux-arm64-gnu/-/mcp-linux-arm64-gnu-0.4.151.tgz
+	sha256sums_aarch64 = 408bcc6d32fab36cdc3a370a0d5b833b2c077bd5193926ac19c1da0d939a4b34
 
 pkgname = dbx-mcp-server-bin
