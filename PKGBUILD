@@ -10,7 +10,7 @@ _cratename=${_pkgname}-cli
 pkgname=${_cratename}
 pkgdesc="See which app is eating your memory, as it happens"
 
-pkgver=0.4.2
+pkgver=0.6.1
 pkgrel=1
 _pkgvername=${pkgver}
 
@@ -28,7 +28,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 
 source=("${_pkgname}-${_pkgvername}.crate::https://crates.io/api/v1/crates/${_cratename}/${_pkgvername}/download")
-sha256sums=('189e1dec0af03c55019692bfb7f7f39991cf8b448abd5b2b21a072c04438a0c1')
+sha256sums=('3ecb9db3278eeb2bc60157deee98bb7869e69834a1c1c2f214fa2c884a2b1f51')
 
 
 build() {

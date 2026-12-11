@@ -1,6 +1,6 @@
 pkgbase = ram-cli
 	pkgdesc = See which app is eating your memory, as it happens
-	pkgver = 0.4.2
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/cesarferreira/ram
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = ram-cli
 	depends = libgit2
 	provides = ram
 	conflicts = ram
-	source = ram-0.4.2.crate::https://crates.io/api/v1/crates/ram-cli/0.4.2/download
-	sha256sums = 189e1dec0af03c55019692bfb7f7f39991cf8b448abd5b2b21a072c04438a0c1
+	source = ram-0.6.1.crate::https://crates.io/api/v1/crates/ram-cli/0.6.1/download
+	sha256sums = 3ecb9db3278eeb2bc60157deee98bb7869e69834a1c1c2f214fa2c884a2b1f51
 
 pkgname = ram-cli
