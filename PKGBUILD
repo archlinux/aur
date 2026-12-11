@@ -15,7 +15,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz
         'numpy-override.txt'
         'collect-web-licenses.py')
 sha256sums=('ff69593d99d878f4b26768782570298664681e8a13854452f0647885476f2842'
-            'ddc2feed0c39447a0e4c1de544c14778af50fd087b8d3740f296454c683ff2cd'
+            '9eacf6e9fe3f868fe1c481944956f2a0ecf7b450a09cccd39c433a3dd21d6779'
             '38d150a56e1f1c4d011b91f167656e2093e872123d1dbb44ce6795bd985f2f74'
             'b8eb4bfabc15976ccac077c97a7d3be8b03edc52ff7636c8c6fd13d10d03deda')
 

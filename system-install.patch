@@ -1,18 +1,3 @@
-diff --git a/packages/cli/src/repowise/cli/agent_targets/_data/codex_prompts/repowise-doctor.md b/packages/cli/src/repowise/cli/agent_targets/_data/codex_prompts/repowise-doctor.md
-index 14e4640..d039908 100644
---- a/packages/cli/src/repowise/cli/agent_targets/_data/codex_prompts/repowise-doctor.md
-+++ b/packages/cli/src/repowise/cli/agent_targets/_data/codex_prompts/repowise-doctor.md
-@@ -23,8 +23,8 @@ whether the index and stores are consistent with the repo.
- 
- ## Common findings
- 
--- **repowise not installed / not on PATH** → suggest `pip install repowise` (or
--  `python -m pip install repowise` on Windows), then `/prompts:repowise-init`.
-+- **repowise not installed / not on PATH** → install or rebuild the `repowise`
-+  AUR package, then `/prompts:repowise-init`.
- - **No API key for the configured provider** → show the exact `export` for the
-   provider in `.repowise/config.yaml`. This is not fatal for `init`, which falls
-   back to the template wiki. Only an explicitly named `--provider` errors out.
 diff --git a/packages/cli/src/repowise/cli/commands/serve_cmd/_frontend.py b/packages/cli/src/repowise/cli/commands/serve_cmd/_frontend.py
 index 3c37daa..989164e 100644
 --- a/packages/cli/src/repowise/cli/commands/serve_cmd/_frontend.py
@@ -169,18 +154,8 @@ index 3c37daa..989164e 100644
 +        env=env,
 +    )
 diff --git a/packages/cli/src/repowise/cli/commands/serve_cmd/command.py b/packages/cli/src/repowise/cli/commands/serve_cmd/command.py
-index 97a49a1..7be446d 100644
 --- a/packages/cli/src/repowise/cli/commands/serve_cmd/command.py
 +++ b/packages/cli/src/repowise/cli/commands/serve_cmd/command.py
-@@ -21,7 +21,7 @@ def _import_uvicorn() -> ModuleType:
-     try:
-         import uvicorn
-     except ImportError:
--        console.print("[red]uvicorn is not installed. Install it with: pip install repowise[/red]")
-+        console.print("[red]uvicorn is missing. Reinstall the repowise AUR package.[/red]")
-         raise SystemExit(1) from None
-     return uvicorn
- 
 @@ -141,7 +141,7 @@ def _maybe_open_browser(
  @click.option(
      "--refresh-ui",
@@ -199,30 +174,3 @@ index 97a49a1..7be446d 100644
  
      In an interactive terminal the web UI opens in your browser once it
      answers. Use --no-open to skip that, --no-ui to start only the API server.
-diff --git a/packages/cli/src/repowise/cli/uninstall/inventory.py b/packages/cli/src/repowise/cli/uninstall/inventory.py
-index d07dac7..8235486 100644
---- a/packages/cli/src/repowise/cli/uninstall/inventory.py
-+++ b/packages/cli/src/repowise/cli/uninstall/inventory.py
-@@ -508,6 +508,8 @@ def _package_uninstall_hint() -> str:
-     """
-     import sys
- 
-+    if sys.prefix == "/usr/lib/repowise":
-+        return "sudo pacman -R repowise"
-     executable = Path(sys.executable).resolve()
-     parts = {part.lower() for part in executable.parts}
-     if "pipx" in parts:
-diff --git a/packages/core/src/repowise/core/upgrade/release.py b/packages/core/src/repowise/core/upgrade/release.py
-index 477e58e..9bce0c4 100644
---- a/packages/core/src/repowise/core/upgrade/release.py
-+++ b/packages/core/src/repowise/core/upgrade/release.py
-@@ -113,6 +113,9 @@ def suggest_update_command(executable: str | None, python: str) -> tuple[str, st
-     ``(command, hint)``. When the install method is unknown, falls back to a
-     safe ``<python> -m pip install -U repowise``.
-     """
-+    if sys.prefix == "/usr/lib/repowise":
-+        return ("Rebuild/update the repowise AUR package", "pacman / AUR")
-+
-     path = (executable or "").replace("\\", "/").lower()
- 
-     if "pipx" in path:
