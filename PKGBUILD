@@ -1,7 +1,7 @@
 # Maintainer: Alex3236 <me@alex3236.moe>
 
 pkgname=zed-i18n-bin
-pkgver=1.31.0+i18n.1
+pkgver=1.32.0+i18n.1
 pkgrel=1
 pkgdesc="Localized build of the Zed editor (community i18n release)"
 arch=('x86_64')
@@ -36,7 +36,7 @@ options=('!debug' '!strip')
 _tag="v${pkgver/+i18n./-i18n.}"
 
 source=("${pkgname}-${pkgver}.deb::https://github.com/LI-NA/zed-i18n/releases/download/${_tag}/zed-i18n-linux-x86_64.deb")
-sha256sums=('b6ef7576f07964a6875b5042c9b6566e2c4c9c76e5a1a27a1679fa0d836ca9ca')
+sha256sums=('9d21725fa6b7cc03116d0c2af785913efefe49a0c152f67a3cbace95912adb8c')
 
 package() {
     cd "$srcdir"

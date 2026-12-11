@@ -1,6 +1,6 @@
 pkgbase = zed-i18n-bin
 	pkgdesc = Localized build of the Zed editor (community i18n release)
-	pkgver = 1.31.0+i18n.1
+	pkgver = 1.32.0+i18n.1
 	pkgrel = 1
 	url = https://github.com/LI-NA/zed-i18n
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = zed-i18n-bin
 	depends = vulkan-icd-loader
 	optdepends = git: Git integration
 	optdepends = vulkan-driver: GPU acceleration
-	provides = zed=1.31.0
+	provides = zed=1.32.0
 	provides = zed-i18n
 	conflicts = zed
 	conflicts = zed-bin
@@ -26,7 +26,7 @@ pkgbase = zed-i18n-bin
 	conflicts = zed-i18n
 	options = !debug
 	options = !strip
-	source = zed-i18n-bin-1.31.0+i18n.1.deb::https://github.com/LI-NA/zed-i18n/releases/download/v1.31.0-i18n.1/zed-i18n-linux-x86_64.deb
-	sha256sums = b6ef7576f07964a6875b5042c9b6566e2c4c9c76e5a1a27a1679fa0d836ca9ca
+	source = zed-i18n-bin-1.32.0+i18n.1.deb::https://github.com/LI-NA/zed-i18n/releases/download/v1.32.0-i18n.1/zed-i18n-linux-x86_64.deb
+	sha256sums = 9d21725fa6b7cc03116d0c2af785913efefe49a0c152f67a3cbace95912adb8c
 
 pkgname = zed-i18n-bin
