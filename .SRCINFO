@@ -1,13 +1,12 @@
 pkgbase = backend-ai-desktop-bin
 	pkgdesc = Provides a convenient environment for users, while allowing various commands to be executed without CLI. It also provides some visual features that are not provided by the CLI, such as dashboards and statistics.
-	pkgver = 26.10.1
+	pkgver = 26.10.2
 	pkgrel = 1
 	url = https://www.backend.ai/
 	arch = aarch64
 	arch = x86_64
 	license = LGPL-3.0-or-later
-	depends = electron44
-	provides = backend-ai-desktop=26.10.1
+	provides = backend-ai-desktop=26.10.2
 	conflicts = backend-ai-desktop
 	conflicts = backend.ai
 	conflicts = backend.ai-desktop
@@ -15,9 +14,10 @@ pkgbase = backend-ai-desktop-bin
 	source = backend-ai-desktop.sh
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = backend-ai-desktop-26.10.1-aarch64.deb::https://github.com/lablup/backend.ai-webui/releases/download/v26.10.1/backend.ai-desktop-26.10.1-linux-arm64.deb
-	sha256sums_aarch64 = 4fff85e3e1f158d13b912de3809cd5b464b36bbe535f6accde7150d5d96c86c1
-	source_x86_64 = backend-ai-desktop-26.10.1-x86_64.deb::https://github.com/lablup/backend.ai-webui/releases/download/v26.10.1/backend.ai-desktop-26.10.1-linux-x64.deb
-	sha256sums_x86_64 = cd5a8f6188f2a8acc08f325b6d7a02e71ec3206db8cb39237ed5956e0c34db46
+	source_aarch64 = backend-ai-desktop-26.10.2-aarch64.deb::https://github.com/lablup/backend.ai-webui/releases/download/v26.10.2/backend.ai-desktop-26.10.2-linux-arm64.deb
+	sha256sums_aarch64 = 1131952d9f7d539c2667c817e382ef9f4a4fc222ccc201e89577b89cf7fdd3d9
+	source_x86_64 = backend-ai-desktop-26.10.2-x86_64.deb::https://github.com/lablup/backend.ai-webui/releases/download/v26.10.2/backend.ai-desktop-26.10.2-linux-x64.deb
+	sha256sums_x86_64 = 876e831cca9b0fa93055f17aa748b12d568b7190ab4e066a2e2d1a298086cc63
 
 pkgname = backend-ai-desktop-bin
+	depends = electron
