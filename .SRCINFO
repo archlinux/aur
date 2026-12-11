@@ -1,0 +1,14 @@
+pkgbase = nexus-virt-amdgpu-clocks
+	pkgdesc = Privileged AMD GPU clock control plugin helper for Nexus
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Work-Fort/Nexus
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = go
+	optdepends = nexus-virt: Nexus VM and cluster scheduler daemon
+	source = https://github.com/Work-Fort/Nexus/archive/refs/tags/amdgpu-clocks-v0.1.0.tar.gz
+	sha256sums = fb099226c1135cd5f0c847c3badce7ba6869ff4b90ecae7d5c1a7dfb7bcceb1e
+
+pkgname = nexus-virt-amdgpu-clocks
