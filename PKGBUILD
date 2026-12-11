@@ -1,7 +1,7 @@
 # Maintainer: ensky0 <ensky0 at gmail dot com>
 pkgname=tildaz-bin
 _pkgname=tildaz
-pkgver=0.11.1
+pkgver=0.11.2
 pkgrel=1
 pkgdesc='Quake-style drop-down terminal for Wayland, built on libghostty-vt'
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('958d2ea9b16f4f3ec4448d4958dd48a214a751dcb7810c0daf4c3fd748e8fe1e')
-sha256sums_aarch64=('deec831201ad4f15f32583fbce8e27bad7e23ad6100857f3b099960fcef91ebe')
+sha256sums_x86_64=('0973d5fcf9580f5f54ed44ef0e599492b603b760fa24d23bc2a8d46a25a8c59f')
+sha256sums_aarch64=('8d93cccb8274773b3a42c2911b5268c702abfa023bae7356835319521da2415f')
 
 package() {
   cd "${srcdir}/${_pkgname}-v${pkgver}-linux-${CARCH}"
