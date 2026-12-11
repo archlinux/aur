@@ -5,13 +5,17 @@
 # Plasma Fusion for Arch Linux (the AUR package plasma-fusion; this file in the Plasma Fusion
 # repository is its source of truth, docs/RELEASING.md). One split package: the shared themes,
 # widgets, icons, fonts and setup tools (any) and the six compiled parts (x86_64), built from the
-# signed release tag. The compiled parts use KWin's and KDecoration's API of the installed Plasma:
-# rebuild this package after every kwin or kdecoration update (a pacman hook says so; until then the
-# Plasma Fusion login check keeps the version-bound parts off).
+# signed release tag. The compiled parts use KWin's and KDecoration's API of the installed Plasma,
+# and the widget style is used only with the Qt it was built against and with that KDE Frameworks
+# release or a later one of the same major version. After a kwin, kdecoration or qt6-base update,
+# or a kconfig older than the style's build or of another major version, a pacman hook names each
+# part due for a rebuild with its own split package (yay -S --rebuild plasma-fusion-style, for
+# example; a helper may install only the packages it is given). Until then the Plasma Fusion login
+# check keeps the version-bound parts off and the style Breeze.
 pkgbase=plasma-fusion
 pkgname=(plasma-fusion plasma-fusion-decoration plasma-fusion-settings plasma-fusion-navigation plasma-fusion-quicklook
          plasma-fusion-copytext plasma-fusion-style)
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc="Plasma Fusion desktop for KDE Plasma 6"
 arch=(x86_64)
