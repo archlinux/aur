@@ -1,6 +1,6 @@
 # Maintainer: Joop Kiefte <ikojba at gmail dot com>
 pkgname=lexington
-pkgver=1.85.1
+pkgver=1.86.0
 pkgrel=1
 pkgdesc="Screenplay converter: Fountain, Final Draft, PDF, HTML, LaTeX, DOCX/ODT and more"
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ optdepends=('pandoc-cli: EPUB and other pandoc output formats'
 _commit=758a3f29e7864501c0e38dbed87df0ac68ee83dd
 _date=2026-12-10T21:39:28Z
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('89c2fa21c17be7a27a2304355fa591661ed928b368182a2601f276b83c7fac54')
+sha256sums=('9a8c343022e3f59076ebe5a6246fc8f31c227ef22157d5679c3008c707dc487e')
 
 prepare() {
   cd "$pkgname-$pkgver"
