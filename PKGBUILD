@@ -1,7 +1,7 @@
 # Maintainer: Niyoko Yuliawan (niyoko on the AUR)
 
 pkgname=ytm-rs-bin
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 # Upstream returned to its 0.x version series after v2.0.2.
 epoch=1
@@ -11,8 +11,8 @@ url='https://github.com/grapedjuice/ytm-rs'
 license=('GPL-3.0-only' 'Apache-2.0')
 # AppIndicator is loaded at runtime. desktop-file-utils registers the Jam URL handler.
 depends=('alsa-lib' 'cairo' 'dbus' 'desktop-file-utils' 'gdk-pixbuf2' 'glib2'
-         'glibc' 'gtk3' 'libayatana-appindicator' 'libgcc' 'libsoup3' 'libstdc++'
-         'libxkbcommon-x11' 'webkit2gtk-4.1')
+         'glibc' 'gst-plugins-good' 'gtk3' 'libayatana-appindicator' 'libgcc'
+         'libsoup3' 'libstdc++' 'libxkbcommon-x11' 'webkit2gtk-4.1')
 optdepends=('libpulse: song recognition via parec')
 provides=("ytm-rs=$epoch:$pkgver")
 conflicts=('ytm-rs')
@@ -21,7 +21,7 @@ options=('!strip' '!debug')
 _archive="ytm-rs-$pkgver-1-${arch[0]}.pkg.tar.zst"
 source=("$url/releases/download/v$pkgver/$_archive")
 noextract=("$_archive")
-sha256sums=('7f03d6458ab3fa2caa10970d5e58e155da66b66e0b8ae46920e0986e3476df3a')
+sha256sums=('fa24cc40d8003c4ede006a2819e65a701a566fda87069de4ef104af1187a35f6')
 
 package() {
   # Copy the payload without the upstream pacman metadata.
