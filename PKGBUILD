@@ -7,7 +7,7 @@
 pkgname=rxvt-unicode-pixbuf
 _pkgname=${pkgname%-*}
 pkgver=9.32
-pkgrel=1
+pkgrel=2
 pkgdesc='Unicode enabled rxvt-clone terminal emulator (urxvt), with support for custom icons and backgrounds'
 arch=('i686' 'x86_64')
 url='http://software.schmorp.de/pkg/rxvt-unicode.html'
@@ -48,6 +48,9 @@ build() {
 
 	#We use the rxvt-unicode-terminfo package from extra, silently do nothing:
 	export TIC="/usr/bin/true"
+
+	#Handle urxvtd crash in 9.32 whith --enable-pixbuf
+     export CXXFLAGS+=" -fno-lifetime-dse"
 
 	./configure \
 		--prefix=/usr \
