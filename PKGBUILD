@@ -2,10 +2,10 @@
 # Maintainer: Asterisk <me [at] asterisk [dot] lol>
 
 
-#159.0.8154.58-449201
+#159.0.8154.58-449237
 pkgname=trivalent-bin
 pkgver=159.0.8154.58
-pkgrel=1
+pkgrel=2
 pkgdesc="A hardened Chromium for desktop Linux inspired by Vanadium."
 arch=('x86_64')
 url="https://github.com/secureblue/Trivalent"
@@ -22,8 +22,8 @@ optdepends=('pipewire: WebRTC desktop sharing under Wayland'
             'kwallet: support for storing passwords in KWallet on Plasma'
             'upower: Battery Status API support'
             'qt6-base: QT UI support')
-source=("https://repo.secureblue.dev/Packages/trivalent-159.0.8154.58-449201.x86_64.rpm" "https://repo.secureblue.dev/Packages/trivalent-qt6-ui-159.0.8154.58-449201.x86_64.rpm")
-sha256sums=('a724262c2d2be6a0389419bf336a4f5e7c58de69a933c76d949ae9229f6cbe1a' '24983bcb1753cdb6f4721ec4dd4d174e5040dbf418797792a9200d36e7e3570c')
+source=("https://repo.secureblue.dev/Packages/trivalent-159.0.8154.58-449237.x86_64.rpm" "https://repo.secureblue.dev/Packages/trivalent-qt6-ui-159.0.8154.58-449237.x86_64.rpm")
+sha256sums=('fd59332cc294009ff60d30d5a78491934e44445e7ff6aa636b16d6d9604128f1' '4e09140c4c9748d28145c0c0104798b1790618c16d1d5835cec7a1f43ae2b74e')
 prepare() {
 	mv "${srcdir}/usr/lib64" "${srcdir}/usr/lib"
 	sed -i 's/\[0-9\].so/[0-9]-arch[0-9].[0-9].so/' "${srcdir}/etc/trivalent/trivalent.conf"
