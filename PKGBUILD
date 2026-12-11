@@ -3,7 +3,7 @@
 
 pkgname=qownnotes
 pkgver=26.12.7
-tag="39c80c3b1b8e072545b64ca8e8403e083aa2be9b"
+tag="6ace24d2b7841c8b2655521377b3931d95421300"
 pkgrel=1
 pkgdesc="Plain-text file markdown note taking with Nextcloud/ownCloud integration"
 arch=('i686' 'x86_64' 'armv7h' 'aarch64')
@@ -13,7 +13,7 @@ groups=('qownnotes')
 depends=('qt6-base' 'qt6-svg' 'qt6-declarative' 'qt6-websockets' 'aspell' 'botan' 'libgit2' 'libsecret')
 makedepends=('qt6-tools' 'cmake')
 source=("https://github.com/pbek/QOwnNotes/releases/download/v${pkgver}/qownnotes-${pkgver}.tar.xz")
-sha256sums=('480495496d332df181f4d8134e4b6662d46eb36deff8103caab1736177c4b761')
+sha256sums=('8ffcffc12b1bef046d25de2ff279f5c929ac9a8679a4bc8cbaa351a23c730cae')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
