@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=jdk-openjdk-ea
-pkgver=29+1
+pkgver=29+2
 pkgrel=1
 _major=${pkgver%%+*}
 pkgdesc="OpenJDK ${_major} early access build, compiled from the openjdk/jdk sources"
@@ -43,7 +43,7 @@ source=("${pkgname}-${pkgver}.tar.gz::https://github.com/openjdk/jdk/archive/ref
         'java.desktop'
         'jconsole.desktop'
         'jshell.desktop')
-sha256sums=('8f5e23ebac32217b14924ec04e44a43d7eec483c19c70ad49ca77369fbaca2d0'
+sha256sums=('b88fe611478d2e65bc48fe39d3e86c5a23ee8573b524fafafdb2a9dd74f5db5c'
             '3682e4ff646bf279b111fd9ae6565fdc7bb6fc01fe6adf19cb9dd0c0899c9fe5'
             'cd3bcb8acec426d4194021ebfe0830c5712eaa2c0910bc3dd3fccc3acf0c639b'
             '4ef04dd2b586c17734d0dc82c59ae0bf08e67b0a8d58fa7e1bb144fc8e7143f8')
