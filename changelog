@@ -1,3 +1,6 @@
+2026-12-11 Gilrain <gilrain+libre.arch A_T castelmo DOT_ re>
+  * 7.0.0.12-1:
+    Fixed security issue where ASF did not properly verify proxy access of user executing loot& command to other bots (@JustArchi @zachariah-mithani GHSA-mc53-vp9p-9c23).
 2026-11-29 Gilrain <gilrain+libre.arch A_T castelmo DOT_ re>
   * 7.0.0.11-1:
     Adapted init scripts for docker and systemd to new .NET 11 requirements (@JustArchi).

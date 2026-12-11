@@ -9,7 +9,7 @@ pkgname=('asf-plugin-steamtokendumper'
          'asf-plugin-periodicgc'
          'asf-plugin-signinwithsteam'
          'asf')
-pkgver="7.0.0.11"
+pkgver="7.0.0.12"
 pkgrel=1
 arch=('x86_64' 'armv7h' 'aarch64')
 url="https://github.com/JustArchiNET/ArchiSteamFarm"
@@ -23,7 +23,7 @@ source=("asf::git+https://github.com/JustArchiNET/ArchiSteamFarm.git#tag=${pkgve
         "ASF.json"
         "NLog.config")
 validpgpkeys=('1268A81616AFDC20C55779ED6B138B4C64555AEA')
-sha256sums=('3404b5147d6237593b664076c429729491961a08033e5b3d5a05b2644aec4f48'
+sha256sums=('34a542e65dcb8ab78c113d0f5b5d3dcb538881152272b4371bb97d660fee19e5'
             'd9feae1da6f2cf22f477070351f3761b240cf60f26be6699e20963295630a001'
             'ec82f54a9b362e2305a775eb1473522636ab724f18d846828410c39344801db4'
             'c300c5ce63c0237d7558b5b303159b8e2a8e5323f581cc8435dd2a6f1ead5332'
