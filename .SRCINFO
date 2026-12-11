@@ -1,6 +1,6 @@
 pkgbase = yoji-bin
 	pkgdesc = Desktop app for tasks, calendar, inbox and AI agents, on a Convex backend you own
-	pkgver = 0.1.13
+	pkgver = 0.1.14
 	pkgrel = 1
 	url = https://github.com/firecrawl/yoji
 	arch = x86_64
@@ -37,10 +37,10 @@ pkgbase = yoji-bin
 	provides = yoji
 	conflicts = yoji
 	conflicts = yoji-git
-	noextract = yoji_0.1.13_amd64.deb
+	noextract = yoji_0.1.14_amd64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = yoji_0.1.13_amd64.deb::https://github.com/firecrawl/yoji/releases/download/v0.1.13/yoji_0.1.13_amd64.deb
-	sha256sums_x86_64 = 8959b7c3f8331e09aacb02ca362e9d500794aa0e6c35d30f8b0336525e7e6d00
+	source_x86_64 = yoji_0.1.14_amd64.deb::https://github.com/firecrawl/yoji/releases/download/v0.1.14/yoji_0.1.14_amd64.deb
+	sha256sums_x86_64 = 516f576a987a6e8165aea976ba58a477b638dc92a9d1cb2904c1e2e3d73de97c
 
 pkgname = yoji-bin
