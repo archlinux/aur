@@ -2,7 +2,7 @@
 # Builds swarm from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-swarm
 _app=swarm
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="A torrent client: magnet links, search, and streaming into the video player while it downloads, with Rosé Pine themes"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 optdepends=('soroi-matinee: plays streams while they download' 'xdg-utils: open folders and the default player')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('9a3c839efceda5ef2cce01bfbf6108f48f95faffabe32563e825654f64f35815')
+sha256sums=('9df6622e4cc7497964fe27dda239876fa7f12add673c96df39f065345f4548c1')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
