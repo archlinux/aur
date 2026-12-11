@@ -1,6 +1,6 @@
 pkgbase = kyanite-git
 	pkgdesc = A lightweight, graphical text editor
-	pkgver = r393.c3514eb
+	pkgver = r433.104ceba
 	pkgrel = 1
 	url = https://codeberg.org/pastthepixels/kyanite
 	arch = x86_64

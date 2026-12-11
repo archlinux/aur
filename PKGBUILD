@@ -1,7 +1,7 @@
 _basepkg=kyanite
 
 pkgname="${_basepkg}-git"
-pkgver=r393.c3514eb
+pkgver=r433.104ceba
 pkgrel=1
 pkgdesc='A lightweight, graphical text editor'
 arch=('x86_64' 'i686' 'aarch64' 'armv7')
@@ -47,4 +47,10 @@ package() {
 
 	# Copy Desktop Entry
 	install -Dm 0644 resources/metadata/ca.potatoe.Kyanite.desktop "${pkgdir}/usr/share/applications/ca.potatoe.Kyanite.desktop"
+
+	# Copy Icons
+	install -Dm 0644 resources/icons/scalable/apps/ca.potatoe.Kyanite.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/ca.potatoe.Kyanite.svg"
+	# Thanks to Spike for this!
+	cd resources/icons/scalable/mimetypes
+	find . -type f -exec install -Dm 0644 "{}" "${pkgdir}/usr/share/icons/hicolor/scalable/mimetypes/{}" \;
 }
