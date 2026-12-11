@@ -2,8 +2,8 @@
 
 _pkgname=skl2onnx
 pkgname=python-skl2onnx
-pkgver=1.20.0
-pkgrel=15
+pkgver=1.21.0
+pkgrel=1
 pkgdesc='Convert scikit-learn models to ONNX'
 arch=('any')
 url='https://github.com/onnx/sklearn-onnx'
@@ -40,54 +40,32 @@ optdepends=(
 )
 source=(
     "$pkgname-$pkgver.tar.gz::https://github.com/onnx/sklearn-onnx/archive/refs/tags/$pkgver.tar.gz"
-    'nearest-neighbor-radius.patch::https://github.com/onnx/sklearn-onnx/commit/1c9ef2845b313919b0d756d2c85e55b476a8ed68.patch'
-    'hist-gradient-boosting-float32.patch::https://github.com/onnx/sklearn-onnx/commit/3ca82079d98e74c0dabb91510e2cf1699fce5dc2.patch'
-    'tuned-threshold-classifier.patch::https://github.com/onnx/sklearn-onnx/commit/dd3bec163c3d77ac0b9f7a015e69f7aa99b2b966.patch'
-    'pipeline-raw-scores.patch::https://github.com/onnx/sklearn-onnx/commit/7bdfd51ac7653ae35e36781fbc1ffb5b0dd86d87.patch'
     'radius-safe-index.patch'
     'onnx-1.21-integer-tree-attributes.patch'
     'current-dependencies.patch'
     'onnxruntime-1.27-labels.patch'
     'threshold-fixture-margin.patch'
+    'scikit-learn-1.10-calibration.patch'
 )
 sha256sums=(
-    '80cfee91f8e545f2746c229855c5bf7c211aee374ad12b9584b6b64f38abfe1d'
-    '302f423c49014b268991b8ed83a843a8830fd3efde3092e7bb7d32cdcfce8301'
-    '4b4c062a491671db84eab6631ea973d4283244f8fb9f8325dfcc8021851beb10'
-    '6dfb419f513b625152df6a2c2cde9d8de3e26007d76b6fb9d8e5629e49fb41e8'
-    '16300e170569a1e577ad3b4c0d483fd5cda7966ac195aed49c4fc9a255c18198'
+    '06ee01f636aec4f99ee211bfde1eb8a256a31391538e4fafd19634b36799c30f'
     '69655b56eefb5940487a855bfeb38929cc936bbdc0ea29971a8d4da484307487'
     '97baba298c7dc4c4029bf3a51710d166424fabb104b120d5ea7fd0b736435955'
-    '1581c51ff4c2955201d23e2616d0d6dc2df1b841e542ca1aa1e3e3343a6b8254'
-    '6093d5e5468122c73da3264e64851e8f3d36a834cb81625b3376291ca3912adb'
-    'c7025879ecbe7aa9c59cf39f76708b8383a0c8ca62a720d3e8cf3b6814274750'
+    'd59c08223967859daf0caaa28c65c134b366d9be66f8f3f8af70444423a47b12'
+    '0ee180480a8989c7a0aab7bede770abeb4f7c0859a1e1da693bc68944120e11c'
+    'eabc0054eff1aab4ca553003dc49dc6698bd74b71a15b306e6b698a3be9dff86'
+    'fd580cbde223461b8a5c12ecbf9ee4706e3ec252d839ca9b35d2d2f2dc247bb2'
 )
 
 prepare() {
     cd "sklearn-onnx-$pkgver"
-
-    # Backport the converter fixes already merged upstream after 1.20.0.  Git
-    # can omit the rolling changelog hunk while still applying every code and
-    # regression-test hunk exactly.
-    local patch
-    for patch in \
-        nearest-neighbor-radius.patch \
-        hist-gradient-boosting-float32.patch \
-        tuned-threshold-classifier.patch \
-        pipeline-raw-scores.patch; do
-        # The extracted archive is not the parent AUR Git worktree. Prevent
-        # git apply from silently skipping source paths in a yay checkout.
-        GIT_CEILING_DIRECTORIES="$srcdir" \
-            git apply --check --exclude=CHANGELOGS.md "$srcdir/$patch"
-        GIT_CEILING_DIRECTORIES="$srcdir" \
-            git apply --verbose --exclude=CHANGELOGS.md "$srcdir/$patch"
-    done
 
     patch -Np1 --fuzz=0 -i "$srcdir/radius-safe-index.patch"
     patch -Np1 --fuzz=0 -i "$srcdir/onnx-1.21-integer-tree-attributes.patch"
     patch -Np1 --fuzz=0 -i "$srcdir/current-dependencies.patch"
     patch -Np1 --fuzz=0 -i "$srcdir/onnxruntime-1.27-labels.patch"
     patch -Np1 --fuzz=0 -i "$srcdir/threshold-fixture-margin.patch"
+    patch -Np1 --fuzz=0 -i "$srcdir/scikit-learn-1.10-calibration.patch"
 }
 
 build() {

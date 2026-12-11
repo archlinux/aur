@@ -1,11 +1,14 @@
 --- a/skl2onnx/_parse.py
 +++ b/skl2onnx/_parse.py
-@@ -536,9 +536,19 @@
+@@ -542,12 +542,19 @@
  
  def _parse_sklearn_classifier(scope, model, inputs, custom_parsers=None):
      options = scope.get_options(model, dict(zipmap=True))
+-    svc_no_probability = model.__class__ in [NuSVC, SVC] and getattr(
+-        model, "probability", False
+-    ) in [False, "deprecated"]
 -    no_zipmap = (isinstance(options["zipmap"], bool) and not options["zipmap"]) or (
--        isinstance(model, (NuSVC, SVC)) and not model.probability
+-        svc_no_probability
 -    )
 +    effective_probability = getattr(
 +        model, "_effective_probability", getattr(model, "probability", False)
@@ -16,7 +19,7 @@
 +            model.__class__.__name__ in {"NuSVC", "SVC"}
 +            and model.__class__.__module__.startswith("sklearn.svm")
 +        )
-+    ) and not effective_probability
++    ) and effective_probability in (False, "deprecated")
 +    no_zipmap = (
 +        isinstance(options["zipmap"], bool) and not options["zipmap"]
 +    ) or is_svc_without_probability
@@ -25,26 +28,22 @@
      )
 --- a/skl2onnx/common/utils_classifier.py
 +++ b/skl2onnx/common/utils_classifier.py
-@@ -57,7 +57,7 @@
+@@ -56,7 +56,7 @@
      if np.issubdtype(classes.dtype, np.floating) or classes.dtype == np.bool_:
          class_type = onnx_proto.TensorProto.INT32
          classes = np.array(list(map(lambda x: int(x), classes)))
 -    elif np.issubdtype(classes.dtype, np.signedinteger):
 +    elif np.issubdtype(classes.dtype, np.integer):
-         class_type = onnx_proto.TensorProto.INT32
+         class_type = onnx_proto.TensorProto.INT64
      else:
          classes = np.array([s.encode("utf-8") for s in classes])
 --- a/skl2onnx/operator_converters/decision_tree.py
 +++ b/skl2onnx/operator_converters/decision_tree.py
-@@ -25,7 +25,7 @@
-     get_default_tree_classifier_attribute_pairs,
-     get_default_tree_regressor_attribute_pairs,
+@@ -28,3 +28,3 @@
  )
 -from ..common.utils_classifier import get_label_classes
 +from ..common.utils_classifier import get_label_classes, _finalize_converter_classes
  from ..proto import onnx_proto
- 
- 
 @@ -88,7 +88,6 @@
  ):
      """Predict target and calculate probability scores."""

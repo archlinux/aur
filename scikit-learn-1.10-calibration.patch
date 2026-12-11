@@ -1,0 +1,199 @@
+--- a/skl2onnx/operator_converters/calibrated_classifier_cv.py
++++ b/skl2onnx/operator_converters/calibrated_classifier_cv.py
+@@ -3,6 +3,8 @@
+ import pprint
+ import numpy as np
+ from onnx import TensorProto
++from packaging.version import Version
++from sklearn import __version__ as sklearn_version
+ from ..common._apply_operation import (
+     apply_add,
+     apply_cast,
+@@ -17,16 +19,50 @@
+ )
+ from ..common._topology import Scope, Operator
+ from ..common._container import ModelComponentContainer
+-from ..common.data_types import Int64TensorType, guess_proto_type
++from ..common.data_types import DoubleTensorType, Int64TensorType, guess_proto_type
+ from ..common._registration import register_converter
+ from .._supported_operators import sklearn_operator_name_map
+ from sklearn.ensemble import RandomForestClassifier
++from sklearn.naive_bayes import MultinomialNB
++from sklearn.tree import DecisionTreeClassifier
+ from sklearn.pipeline import Pipeline
+ 
+ try:
+     from sklearn.frozen import FrozenEstimator
+ except ImportError:
+     FrozenEstimator = None
++
++
++# scikit-learn 1.10 prepares calibration responses using the estimator's
++# response method, and clips probabilities before converting them to logits.
++_SKLEARN_CLIPS_CALIBRATION_PROBABILITIES = Version(sklearn_version) >= Version("1.10")
++
++
++def _probability_logits(scope, container, value, proto_type, *, one_vs_rest=False):
++    epsilon = np.finfo(np.float64 if proto_type == TensorProto.DOUBLE else np.float32).eps
++    low = scope.get_unique_variable_name("calibration_clip_low")
++    high = scope.get_unique_variable_name("calibration_clip_high")
++    bounded_low = scope.get_unique_variable_name("calibration_bounded_low")
++    bounded = scope.get_unique_variable_name("calibration_bounded")
++    logged = scope.get_unique_variable_name("calibration_log")
++    container.add_initializer(low, proto_type, [], [epsilon])
++    container.add_initializer(high, proto_type, [], [1 - epsilon])
++    container.add_node("Max", [value, low], bounded_low)
++    container.add_node("Min", [bounded_low, high], bounded)
++    container.add_node("Log", bounded, logged)
++    if not one_vs_rest:
++        # Centering log probabilities is immaterial before Softmax.
++        return logged
++
++    unity = scope.get_unique_variable_name("calibration_one")
++    complement = scope.get_unique_variable_name("calibration_complement")
++    complement_log = scope.get_unique_variable_name("calibration_complement_log")
++    logit = scope.get_unique_variable_name("calibration_logit")
++    container.add_initializer(unity, proto_type, [], [1.0])
++    apply_sub(scope, [unity, bounded], complement, container)
++    container.add_node("Log", complement, complement_log)
++    apply_sub(scope, [logged, complement_log], logit, container)
++    return logit
+ 
+ 
+ def _transform_temperature(
+@@ -75,7 +111,10 @@
+         scores_name = binary_name
+ 
+     logits_name = scores_name
+-    if check_probabilities:
++    if _SKLEARN_CLIPS_CALIBRATION_PROBABILITIES:
++        if not raw_scores:
++            logits_name = _probability_logits(scope, container, scores_name, proto_type)
++    elif check_probabilities:
+         # _convert_to_logits checks the whole batch, including multiclass
+         # decision scores: values in [0, 1] and every row sum close to 1.
+         zero_name = scope.get_unique_variable_name("temperature_zero")
+@@ -557,6 +596,9 @@
+                 "Temperature scaling requires decision_function export for %r."
+                 % type(score_model)
+             )
++    if _SKLEARN_CLIPS_CALIBRATION_PROBABILITIES:
++        raw_scores = not callable(getattr(base_model, "predict_proba", None))
++        raw_scores = raw_scores and callable(getattr(base_model, "decision_function", None))
+     if raw_scores or (
+         model.method == "temperature"
+         and container.has_options(base_model, "raw_scores")
+@@ -564,10 +606,27 @@
+         container.add_options(id(base_model), {"raw_scores": raw_scores})
+         scope.add_options(id(base_model), {"raw_scores": raw_scores})
+     this_operator.inputs = operator.inputs
++    double_sigmoid = (
++        _SKLEARN_CLIPS_CALIBRATION_PROBABILITIES and model.method == "sigmoid"
++        and not raw_scores and isinstance(
++            base_model, (DecisionTreeClassifier, RandomForestClassifier, MultinomialNB)
++        )
++    )
++    if double_sigmoid and isinstance(base_model, MultinomialNB):
++        # sklearn's fitted MNB probabilities use float64 even for integer features.
++        original_input = operator.inputs[0]
++        double_input = scope.declare_local_variable(
++            "calibration_nb_input", DoubleTensorType(original_input.type.shape)
++        )
++        apply_cast(scope, original_input.full_name, double_input.full_name, container,
++                   to=TensorProto.DOUBLE)
++        this_operator.inputs = [double_input]
+     label_name = scope.declare_local_variable("label", Int64TensorType())
+     df_name = scope.declare_local_variable(
+         "uncal_probability", operator.inputs[0].type.__class__()
+     )
++    if double_sigmoid and isinstance(base_model, MultinomialNB):
++        df_name.type = DoubleTensorType()
+     this_operator.outputs.append(label_name)
+     this_operator.outputs.append(df_name)
+     df_inp = df_name.full_name
+@@ -626,6 +685,23 @@
+             name=scope.get_unique_operator_name("CaliAFE_%d_c%d" % (model_index, k)),
+             op_domain="ai.onnx.ml",
+         )
++        if (
++            model.method == "sigmoid"
++            and not raw_scores
++            and _SKLEARN_CLIPS_CALIBRATION_PROBABILITIES
++        ):
++            response_type = TensorProto.DOUBLE if double_sigmoid else proto_type2
++            if double_sigmoid and not isinstance(base_model, MultinomialNB):
++                double_name = scope.get_unique_variable_name("calibration_double_proba")
++                apply_cast(scope, df_col_name, double_name, container, to=TensorProto.DOUBLE)
++                df_col_name = double_name
++            df_col_name = _probability_logits(
++                scope, container, df_col_name, response_type, one_vs_rest=True
++            )
++            if response_type != proto_type2:
++                cast_name = scope.get_unique_variable_name("calibration_cast_logits")
++                apply_cast(scope, df_col_name, cast_name, container, to=proto_type2)
++                df_col_name = cast_name
+         if model.method == "sigmoid":
+             T = _transform_sigmoid(scope, container, model, df_col_name, k, proto_type)
+         elif model.method == "isotonic":
+--- a/tests/test_issues_2024.py
++++ b/tests/test_issues_2024.py
+@@ -63,7 +63,6 @@
+                 C=100,
+                 solver="sag",
+                 class_weight="balanced",
+-                n_jobs=-1,
+             )
+             if pv.Version(skl_version) >= pv.Version("1.8.0")
+             else sklearn.linear_model.LogisticRegression(
+@@ -71,7 +70,6 @@
+                 multi_class="multinomial",
+                 solver="sag",
+                 class_weight="balanced",
+-                n_jobs=-1,
+             )
+         )
+         tf = sklearn.feature_extraction.text.TfidfVectorizer(
+--- a/tests/test_sklearn_pipeline.py
++++ b/tests/test_sklearn_pipeline.py
+@@ -276,7 +276,6 @@
+         classifier = LogisticRegression(
+             C=0.01,
+             class_weight=dict(zip([False, True], [0.2, 0.8])),
+-            n_jobs=1,
+             max_iter=10,
+             solver="lbfgs",
+             tol=1e-3,
+--- a/tests/test_utils_sklearn.py
++++ b/tests/test_utils_sklearn.py
+@@ -144,7 +144,6 @@
+         classifier = LogisticRegression(
+             C=0.01,
+             class_weight=dict(zip([False, True], [0.2, 0.8])),
+-            n_jobs=1,
+             max_iter=10,
+             solver="lbfgs",
+             tol=1e-3,
+--- a/tests/test_sklearn_glm_classifier_converter.py
++++ b/tests/test_sklearn_glm_classifier_converter.py
+@@ -467,7 +467,9 @@
+         penalty = "l2"
+         model, X = fit_classification_model(
+             linear_model.LogisticRegression(
+-                solver="lbfgs", penalty=penalty, max_iter=10000
++                solver="lbfgs", max_iter=10000,
++                **({"l1_ratio": 0} if pv.Version(skl_version) >= pv.Version("1.10")
++                   else {"penalty": penalty})
+             ),
+             5,
+         )
+@@ -519,7 +521,9 @@
+         else:
+             model, X = fit_classification_model(
+                 linear_model.LogisticRegression(
+-                    solver="saga", penalty="elasticnet", l1_ratio=0.1, max_iter=10000
++                    solver="saga", l1_ratio=0.1, max_iter=10000,
++                    **({} if pv.Version(skl_version) >= pv.Version("1.10")
++                       else {"penalty": "elasticnet"})
+                 ),
+                 3,
+             )

@@ -1,18 +1,6 @@
 --- a/tests/test_sklearn_tuned_threshold_classifier.py
 +++ b/tests/test_sklearn_tuned_threshold_classifier.py
-@@ -154,7 +154,10 @@
-             X, y, stratify=y, random_state=42
-         )
-         classifier = RandomForestClassifier(random_state=0)
--        model = FixedThresholdClassifier(classifier, threshold=np.float32(0.4)).fit(
-+        # A forest probability of 0.4 is below float32(0.4) in sklearn's
-+        # float64 output, but rounds onto that threshold in ONNX float32.
-+        # Test the threshold operation away from this representation boundary.
-+        model = FixedThresholdClassifier(classifier, threshold=np.float32(0.375)).fit(
-             X_train, y_train
-         )
- 
-@@ -165,7 +168,12 @@
+@@ -174,7 +174,12 @@
          )
  
          sess = rt.InferenceSession(model_onnx.SerializeToString())
