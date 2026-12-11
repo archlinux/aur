@@ -4,7 +4,7 @@
 pkgname=vboot-utils
 pkgver=159.16883
 _tag=release-R${pkgver/\./-}.B
-pkgrel=1
+pkgrel=2
 pkgdesc='Chromium OS verified boot utilities'
 arch=(i686 x86_64)
 url='https://chromium.googlesource.com/chromiumos/platform/vboot_reference'
@@ -21,7 +21,7 @@ build() {
 
 check() {
   cd vboot_reference
-  export PATH="$PATH:$(pwd)/build/futility"
+  export PATH="$(pwd)/build/futility:$PATH"
   make runtests WERROR=
 }
 
