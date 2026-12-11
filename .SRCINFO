@@ -1,6 +1,6 @@
 pkgbase = r-forecast
 	pkgdesc = Forecasting Functions for Time Series and Linear Models
-	pkgver = 9.0.2
+	pkgver = 9.1.0
 	pkgrel = 1
 	url = https://cran.r-project.org/package=forecast
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = r-forecast
 	optdepends = r-seasonal
 	optdepends = r-testthat
 	optdepends = r-uroot
-	source = https://cran.r-project.org/src/contrib/forecast_9.0.2.tar.gz
-	sha256sums = 86dadffb846903b83fa6471d4e33d29e37435cc492641963a5b1daa925150653
+	source = https://cran.r-project.org/src/contrib/forecast_9.1.0.tar.gz
+	sha256sums = 9b85a848485222a67d36dc0037d8e77c27dee5b07f25e85469f4172e3670856a
 
 pkgname = r-forecast
