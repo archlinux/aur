@@ -1,8 +1,8 @@
 # Maintainer: deeadly at Discord
 
 pkgname=tapes
-pkgver=0.1.10beta.2
-_tag=v0.1.10-beta.2
+pkgver=0.1.11beta
+_tag=v0.1.11-beta
 pkgrel=1
 pkgdesc='Atomic dotfiles switcher for Linux and ricing'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs')
 makedepends=('cargo')
 conflicts=('tapes-bin' 'tapes-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('58dc4f3af058d6b91d47f69e9e459856f06261d527d3da68071bb5c8cb456341')
+sha256sums=('64e598a0b133be7bf9fff44aaed1f779a0ff7cd6a9caf5ecbbffbb6e29652780')
 
 prepare() {
   cd "$pkgname-${_tag#v}"
