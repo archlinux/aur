@@ -29,16 +29,23 @@ build() {
         -fno-semantic-interposition \
         -fomit-frame-pointer -fno-plt \
         -pipe -flto -Wall -Wno-unused \
-        -fstrict-aliasing -fno-rtti -fno-exceptions \
+        -fstrict-aliasing \
         -fmerge-all-constants -ffunction-sections \
-        -fdata-sections -fvisibility=hidden"
+        -fdata-sections -fvisibility=hidden \
+        -ftrivial-auto-var-init=zero \
+        -fstack-protector-strong -fstack-clash-protection -fcf-protection \
+        -fstrict-flex-arrays=3 \
+        -Wp,-D_FORTIFY_SOURCE=3 -fPIC"
 
-    BASE_CXXFLAGS="$BASE_CFLAGS"
-    BASE_LDFLAGS="-Wl,--icf=safe -Wl,--gc-sections -Wl,-O3 -flto -fno-plt"
+    # C++ flags
+    BASE_CXXFLAGS="$BASE_CFLAGS -fno-rtti -fno-exceptions"
+
+    # Complete linker hardening
+    BASE_LDFLAGS="-Wl,--icf=safe -Wl,--gc-sections -Wl,-O3 -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -Wl,-z,separate-code -flto -fno-plt"
 
     # Clang-only flags
     CLANG_EXTRA_CFLAGS="-fstrict-vtable-pointers -fno-asynchronous-unwind-tables"
-    CLANG_EXTRA_CXXFLAGS="$CLANG_EXTRA_CFLAGS"
+    CLANG_EXTRA_CXXFLAGS="-fstrict-vtable-pointers"
     CLANG_EXTRA_LDFLAGS="-fuse-ld=lld"
 
     # Detect compiler
