@@ -1,13 +1,18 @@
 pkgbase = r-lbfgs
-	pkgdesc = Limited-memory BFGS Optimization
-	pkgver = 1.2.1.2
-	pkgrel = 3
+	pkgdesc = Limited-Memory BFGS Optimization
+	pkgver = 1.2.4
+	pkgrel = 1
 	url = https://cran.r-project.org/package=lbfgs
 	arch = x86_64
 	license = GPL-2.0-or-later
 	depends = r-rcpp
-	source = https://cran.r-project.org/src/contrib/lbfgs_1.2.1.2.tar.gz
-	md5sums = 312c98ccb82f84b5a8e3ee662a866b36
-	b2sums = 9e6cbf5f1fe4870ba9a53eb7c90672e936d8d6e9ba098695d300b2ec6b64aaaf5a8fb41de3e28e48a98c62d0a4af652a5caa21e36bdd3e6280b5b2c5d0ff1172
+	optdepends = r-glmnet
+	optdepends = r-inline
+	optdepends = r-knitr
+	optdepends = r-microbenchmark
+	optdepends = r-rcpparmadillo
+	source = https://cran.r-project.org/src/contrib/lbfgs_1.2.4.tar.gz
+	md5sums = d2192bec4dbc65885fed4ad6001371f5
+	b2sums = f546c57c9b3592742932b7f24c531e47da376aa290f6b078e563665447da758fd27954a9a55a18aba98a61cd257ef2b6037b3f9ff419b6875696493b5eedd0cd
 
 pkgname = r-lbfgs

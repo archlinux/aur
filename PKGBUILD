@@ -1,20 +1,27 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=lbfgs
-_pkgver=1.2.1.2
+_pkgver=1.2.4
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
-pkgrel=3
-pkgdesc="Limited-memory BFGS Optimization"
+pkgrel=1
+pkgdesc="Limited-Memory BFGS Optimization"
 arch=(x86_64)
 url="https://cran.r-project.org/package=$_pkgname"
 license=('GPL-2.0-or-later')
 depends=(
   r-rcpp
 )
+optdepends=(
+  r-glmnet
+  r-inline
+  r-knitr
+  r-microbenchmark
+  r-rcpparmadillo
+)
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('312c98ccb82f84b5a8e3ee662a866b36')
-b2sums=('9e6cbf5f1fe4870ba9a53eb7c90672e936d8d6e9ba098695d300b2ec6b64aaaf5a8fb41de3e28e48a98c62d0a4af652a5caa21e36bdd3e6280b5b2c5d0ff1172')
+md5sums=('d2192bec4dbc65885fed4ad6001371f5')
+b2sums=('f546c57c9b3592742932b7f24c531e47da376aa290f6b078e563665447da758fd27954a9a55a18aba98a61cd257ef2b6037b3f9ff419b6875696493b5eedd0cd')
 
 build() {
   mkdir build
