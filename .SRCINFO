@@ -15,10 +15,10 @@ pkgbase = uqword-bin
 	optdepends = qt6-wayland: run natively on Wayland
 	optdepends = uq: Text editor page in uQ Settings, notes and recent files in the launcher
 	optdepends = polkit: edit system files as administrator
-	provides = uqword=0.2.3
+	provides = uqword=0.2.4
 	conflicts = uqword
 	conflicts = uq<0.3.41
-	noextract = uqword-0.2.3-1-x86_64.pkg.tar.zst
+	noextract = uqword-0.2.4-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
 	source = uqword-0.2.4-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqword/releases/download/v0.2.4/uqword-0.2.4-1-x86_64.pkg.tar.zst
