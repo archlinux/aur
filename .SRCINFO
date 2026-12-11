@@ -1,6 +1,6 @@
 pkgbase = agent-cli
 	pkgdesc = A suite of local AI-powered command-line tools
-	pkgver = 0.112.0
+	pkgver = 0.113.0
 	pkgrel = 1
 	url = https://github.com/basnijholt/agent-cli
 	arch = any
@@ -36,7 +36,7 @@ pkgbase = agent-cli
 	provides = agent-cli
 	conflicts = python-agent-cli
 	replaces = python-agent-cli
-	source = agent-cli-0.112.0.tar.gz::https://github.com/basnijholt/agent-cli/archive/refs/tags/v0.112.0.tar.gz
-	sha256sums = 264130f25c48c12f94ab22a67550f524c29eb91c47ba2af94383019f364de0bb
+	source = agent-cli-0.113.0.tar.gz::https://github.com/basnijholt/agent-cli/archive/refs/tags/v0.113.0.tar.gz
+	sha256sums = f64b38bd1375aac6d8eb9f138cc3f8ff29773f2a80cdeb5edffc126a4704a042
 
 pkgname = agent-cli

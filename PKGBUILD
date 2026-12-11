@@ -1,7 +1,7 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
 pkgname=agent-cli
-pkgver=0.112.0
+pkgver=0.113.0
 pkgrel=1
 pkgdesc="A suite of local AI-powered command-line tools"
 
@@ -23,7 +23,7 @@ depends=('bash' 'python' 'uvicorn' 'python-onnxruntime' 'python-yaml' 'python-ri
 
 # source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 source=("${pkgname}-${pkgver}.tar.gz::${_url_github}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('264130f25c48c12f94ab22a67550f524c29eb91c47ba2af94383019f364de0bb')
+sha256sums=('f64b38bd1375aac6d8eb9f138cc3f8ff29773f2a80cdeb5edffc126a4704a042')
 
 build() {
     cd "${srcdir}/${_pypi_package}-${_pypi_version}/"
