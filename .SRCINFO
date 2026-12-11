@@ -1,10 +1,10 @@
 pkgbase = tui-firewall
 	pkgdesc = Terminal UI for ufw, firewalld, iptables, and nftables
 	pkgver = 1.2.0
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/tui-tools/tui-firewall
 	arch = x86_64
-	groups = tui-tools
+	groups = tui-suite
 	license = MIT
 	makedepends = go>=1.27
 	depends = glibc

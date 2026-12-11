@@ -2,12 +2,13 @@
 
 pkgname=tui-firewall
 pkgver=1.2.0
-pkgrel=1
+pkgrel=3
 pkgdesc="Terminal UI for ufw, firewalld, iptables, and nftables"
 arch=('x86_64')
 url="https://github.com/tui-tools/tui-firewall"
 license=('MIT')
-groups=('tui-tools')
+groups=('tui-suite')
+groups=('tui-suite')
 depends=('glibc')
 makedepends=('go>=1.27')
 optdepends=(
