@@ -2,8 +2,8 @@
 
 _name="mpm"
 pkgname="matlab-${_name}"
-_commit="0468394dbc3c67f8f68ccd65861350c965024959"
-pkgver=2026.9+r166.g0468394
+_commit="b11ae555782e72382fd69723ba88af5602f1e689"
+pkgver=2026.10+r172.gb11ae55
 _pkgver="${pkgver%+*}"
 pkgrel=1
 epoch=1
@@ -40,8 +40,8 @@ source=(
 source_x86_64=(
   "${pkgname}-${_pkgver}-x86_64::https://ssd.mathworks.com/supportfiles/downloads/${_name}/${_pkgver}/glnxa64/${_name}"
 )
-sha256sums=('d85f2b6ea93483446f4daa2edf9a99983921507db6c1c95b72ecc342e25f1494')
-sha256sums_x86_64=('8cf07e9681c6231403974bf13a5e76c5b49f65248c0015e0d840133e43a648d3')
+sha256sums=('b1fa8f9b051a79a5f06cbb4f777da0c0b0e8a6427ef6d68ac8138964cc889b55')
+sha256sums_x86_64=('b083eb64b36ffa1fc02c34734bae28dc4fdb50e39fcdc772d283d9b01bdd64ed')
 
 prepare() {
   # comment out after updating _commit
