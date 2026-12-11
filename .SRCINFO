@@ -1,6 +1,6 @@
 pkgbase = cloudcmd
 	pkgdesc = Cloud Commander file manager for the web with console and editor.
-	pkgver = 19.25.2
+	pkgver = 19.25.3
 	pkgrel = 1
 	url = https://github.com/coderaiser/cloudcmd
 	changelog = changelog.md
@@ -15,12 +15,12 @@ pkgbase = cloudcmd
 	depends = python
 	provides = cloudcmd
 	replaces = nodejs-cloudcmd
-	noextract = cloudcmd-19.25.2.tgz
+	noextract = cloudcmd-19.25.3.tgz
 	options = !strip
 	options = emptydirs
 	options = staticlibs
 	options = zipman
-	source = cloudcmd-19.25.2.tgz::https://registry.npmjs.org/cloudcmd/-/cloudcmd-19.25.2.tgz
-	b2sums = 57e3f5547ebded6bc795c1dc03b9b74a17423bcff8e023a1390371d01ad8b470ff98e1f1f20fe177c4fbbba93b7624537b6f40ede9b2c4fd530276b5b1193890
+	source = cloudcmd-19.25.3.tgz::https://registry.npmjs.org/cloudcmd/-/cloudcmd-19.25.3.tgz
+	b2sums = 8ee65510cbc268c8c7a9f6f9100c0ace9f3246d21e218ed9521307025c1bbf2916747ac140a7c8f96d496670aead7ab6f45a530131383e753e8d07392b1857ef
 
 pkgname = cloudcmd
