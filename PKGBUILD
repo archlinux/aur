@@ -1,6 +1,6 @@
 pkgname=hyprshell-bin
 # x-release-please-start-version
-pkgver=4.10.10
+pkgver=4.10.11
 # x-release-please-end
 pkgrel=1
 pkgdesc="A modern GTK4-based window switcher and application launcher for Hyprland (binary release)"
@@ -31,5 +31,5 @@ package() {
     "$pkgdir/usr/bin/hyprshell" completions fish -p  "$pkgdir/usr/share/fish/vendor_completions.d"
     "$pkgdir/usr/bin/hyprshell" completions zsh -p   "$pkgdir/usr/share/zsh/site-functions"
 }
-sha256sums_x86_64=('0c83f4c4ff4578b144f646ddfb38212866aa2d90f0adf2447fac993e8a1382b6')
-sha256sums_aarch64=('40926e8c068324f66b974646cef665f637cad6087ebd6172a22c23fa2412ba9d')
+sha256sums_x86_64=('e1a9375325e3221ca671f385881c2fa4891cca96924c8bd910e581d18c443363')
+sha256sums_aarch64=('979584db264577d5d964a340b86d79c988ca40a0b1333b1b63f8b63f640b355b')
