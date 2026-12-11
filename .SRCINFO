@@ -1,14 +1,14 @@
 pkgbase = nodejs-appium-uiautomator2-driver
 	pkgdesc = UiAutomator2 integration for Appium
-	pkgver = 10.7.0
+	pkgver = 10.8.0
 	pkgrel = 1
 	url = https://www.npmjs.com/package/appium-uiautomator2-driver
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = npm
 	depends = nodejs
-	noextract = nodejs-appium-uiautomator2-driver-10.7.0.tgz
-	source = nodejs-appium-uiautomator2-driver-10.7.0.tgz::https://registry.npmjs.org/appium-uiautomator2-driver/-/appium-uiautomator2-driver-10.7.0.tgz
-	sha256sums = 61011e1246e56c7bfb382d48365ed836c61b0ac59ce4524cc6014f9058044942
+	noextract = nodejs-appium-uiautomator2-driver-10.8.0.tgz
+	source = nodejs-appium-uiautomator2-driver-10.8.0.tgz::https://registry.npmjs.org/appium-uiautomator2-driver/-/appium-uiautomator2-driver-10.8.0.tgz
+	sha256sums = 0eec632b5725da450c1b9c0f990f8925118e1264621413ee76c2d86d3f4b83ee
 
 pkgname = nodejs-appium-uiautomator2-driver
