@@ -1,14 +1,14 @@
 pkgbase = playwright-cli
 	pkgdesc = CLI for browser automation - record, generate code, inspect selectors, take screenshots
-	pkgver = 0.1.25
+	pkgver = 0.1.26
 	pkgrel = 1
 	url = https://playwright.dev/
 	arch = any
 	license = Apache-2.0
 	makedepends = npm
 	depends = nodejs
-	noextract = cli-0.1.25.tgz
-	source = https://registry.npmjs.org/@playwright/cli/-/cli-0.1.25.tgz
-	sha256sums = 4559e4674cb5d10a03e0c15e9f5c892dcfa4f5d8703c49146594b4af322480f4
+	noextract = cli-0.1.26.tgz
+	source = https://registry.npmjs.org/@playwright/cli/-/cli-0.1.26.tgz
+	sha256sums = aaf7dc16be49b2edd4f0ead0ba40f9de46970fc8f583117a6399e0b9757cc0be
 
 pkgname = playwright-cli
