@@ -1,7 +1,7 @@
 # Maintainer: Fred Mitchell <fred.mitchell@gmx.de>
 
 pkgname=hekate
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='Header-only C++23 command-line parser with nested sub-commands'
 arch=('any')
@@ -10,7 +10,7 @@ license=('MIT')
 makedepends=('cmake')
 checkdepends=('gtest')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('7cc4780d412c4b11e3b91d5821ec13f9870ea85e07470e21de8ca928dc3d50b3')
+sha256sums=('1bee26933533c6fc6bfffb7eeda7c0ad44297f4baadb88f7ea2f1cc9973d5ff0')
 
 build() {
   cmake -B build -S "$pkgname-$pkgver" \
