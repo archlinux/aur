@@ -1,7 +1,7 @@
 pkgbase = kastio
 	pkgdesc = Cast the desktop screen and sound to an LG webOS TV or a USB iPad, and receive casts from an Android phone
 	pkgver = 0.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Snoozyman/kastio
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -27,6 +27,7 @@ pkgbase = kastio
 	optdepends = libimobiledevice: cast to an iPad over USB (with the sideloaded receiver)
 	optdepends = usbmuxd: cast to an iPad over USB (with the sideloaded receiver)
 	options = !lto
+	options = !debug
 	source = kastio-0.2.0.tar.gz::https://github.com/Snoozyman/kastio/archive/refs/tags/v0.2.0.tar.gz
 	sha256sums = 6f619e409999198b8d86be7f737c77fa17e46645f3c1ea973fefd6e34d5057ba
 
