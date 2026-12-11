@@ -1,10 +1,10 @@
 # Maintainer: George Sofianos <george at sofianos dot dev>
 
-# Release notes https://github.com/Mesh-LLM/mesh-llm/releases/tag/v0.79.0
+# Release notes https://github.com/Mesh-LLM/mesh-llm/releases/tag/v0.81.0
 pkgname=mesh-llm
 pkgdesc="Mesh LLM lets you pool spare GPU capacity across machines and expose the result as one OpenAI-compatible API."
-pkgver=0.79.0
-_pkgver=0.79.0
+pkgver=0.81.0
+_pkgver=0.81.0
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/Mesh-LLM/mesh-llm'
@@ -20,7 +20,7 @@ source=(
 )
 
 sha256sums=(
-'60666ab66e50844a658ac0dbbdd9ad206ef7927275e6050619f1634ba96ab569'
+'9e6e0b1760b7f205ade59a0010a33c8a9ae3d9b5cebb2d017e52c3ca0856acac'
 )
 
 build() {
