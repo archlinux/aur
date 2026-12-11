@@ -1,0 +1,5 @@
+[votty-bin]
+source = "github"
+github = "tuna4ll/votty"
+use_latest_release = true
+prefix = "v"

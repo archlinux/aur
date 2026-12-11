@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=votty
+Comment=GPU-accelerated terminal emulator
+Exec=votty
+Icon=votty
+Terminal=false
+StartupNotify=true
+Categories=System;TerminalEmulator;
