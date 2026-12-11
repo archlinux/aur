@@ -1,14 +1,14 @@
 pkgbase = mcp-toolbox-bin
 	pkgdesc = MCP server for databases (prebuilt)
-	pkgver = 1.19.0
+	pkgver = 1.20.0
 	pkgrel = 1
 	url = https://github.com/googleapis/mcp-toolbox
 	arch = x86_64
 	license = Apache-2.0
 	depends = glibc
-	provides = mcp-toolbox=1.19.0
+	provides = mcp-toolbox=1.20.0
 	conflicts = mcp-toolbox
-	source = mcp-toolbox-1.19.0::https://storage.googleapis.com/mcp-toolbox-for-databases/v1.19.0/linux/amd64/toolbox
-	sha256sums = 084e17df89cb988fdeb9c6bc55f01623fb538baaf1c8f6f311a07ffea8c6026f
+	source = mcp-toolbox-1.20.0::https://storage.googleapis.com/mcp-toolbox-for-databases/v1.20.0/linux/amd64/toolbox
+	sha256sums = b4bd7d2499822ad0274dc1d5a5a69c9230c870885e2501ed5670d76bdb76e1a9
 
 pkgname = mcp-toolbox-bin
