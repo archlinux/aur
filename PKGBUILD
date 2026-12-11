@@ -1,7 +1,7 @@
 # Maintainer: Mohamed Amine Zghal (medaminezghal) <medaminezghal at outlook dot com>
 
 pkgname=hpddm
-pkgver=2.4.1
+pkgver=2.4.2
 pkgrel=1
 pkgdesc="High-performance unified framework for domain decomposition methods"
 arch=('x86_64')
@@ -23,7 +23,7 @@ checkdepends=('python-numpy'
               'python-scipy'
               'python-mpi4py')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2496e573f183e6044613331eeb040722e8cae1a710f72b107cb58325a7c6449c')
+sha256sums=('3334fde18be949eb22636f8dcc601da2c6c44c25d332f93eef94a1c93fd5c700')
 
 prepare() {
   cd "$pkgname-$pkgver"
