@@ -1,0 +1,16 @@
+pkgbase = tui-systemd
+	pkgdesc = Terminal UI for systemd units, journals, timers, and boot times
+	pkgver = 1.0.3
+	pkgrel = 1
+	url = https://github.com/tui-tools/tui-systemd
+	arch = x86_64
+	groups = tui-tools
+	license = MIT
+	makedepends = go>=1.27
+	depends = glibc
+	options = !strip
+	options = !debug
+	source = tui-systemd-1.0.3.tar.gz::https://github.com/tui-tools/tui-systemd/archive/refs/tags/v1.0.3.tar.gz
+	sha256sums = e8daca37b89154bca74b7613c4755cc29e29e04444f1bc616529eeb0ce2769e7
+
+pkgname = tui-systemd
