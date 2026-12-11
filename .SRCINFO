@@ -1,0 +1,19 @@
+pkgbase = aronnax-extensions
+	pkgdesc = Extensions for the Aronnax file manager
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/hoxton314/aronnax-extensions
+	arch = x86_64
+	license = GPL-2.0-or-later
+	makedepends = aronnax>=0.1.2
+	makedepends = glib2
+	makedepends = meson
+	source = aronnax-extensions-0.1.0.tar.gz::https://github.com/hoxton314/aronnax-extensions/releases/download/v0.1.0/aronnax-extensions-0.1.0.tar.gz
+	sha256sums = 71ec529c2924f173e73fcb42864f3979ae448fcba833ee13d3b7a301ac9132b6
+
+pkgname = aronnax-fileroller
+	pkgdesc = File Roller integration for Aronnax (Compress..., Extract Here)
+	depends = aronnax
+	depends = glib2
+	depends = glibc
+	depends = file-roller
