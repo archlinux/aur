@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=bnlearn
-_pkgver=5.2.1
+_pkgver=5.3
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -25,8 +25,8 @@ optdepends=(
   r-rmpfr
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('473c42a143892146bc2fa5ecc0f06da9')
-b2sums=('fd9c5dab771ba72c78e071bb43b62a92ca02fb6934b15234de0b07b9f09f0c4723bbe473294cca8ae8839caaf95a3ec6b20ce96a89f0844a12fc2cd250013fea')
+md5sums=('98c216b11467d1774bf9f8cc5b0ca224')
+b2sums=('cfcc4356d45ca7dc2702367b30aa4e953616b19e63c6a46a2b3394df29dfae005b08c274850c12e3fec648e885031a82ee82fcc69a7e7852d4adb2f8283644ca')
 
 build() {
   mkdir build
