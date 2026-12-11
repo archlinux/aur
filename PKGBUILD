@@ -2,9 +2,9 @@
 # Builds tether from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-tether
 _app=tether
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
-pkgdesc="A fast GPU terminal: tabs, splits, Kitty keyboard and graphics, kitty.conf import"
+pkgdesc="A fast GPU terminal: tabs, splits, Kitty keyboard and graphics, Kitty-style config"
 arch=('x86_64' 'aarch64')
 url="https://github.com/soroistack/soroi-desktop"
 license=('MIT')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 optdepends=('kitty-terminfo: TERM=xterm-kitty, so programs know every Kitty feature' 'xdg-utils: open links and files' 'less: open the last output in a pager')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('fe2d137854009d118b2b1eacd3d1ba59c5b0a75b68eb54b7ebe0346b549a6cfa')
+sha256sums=('e63b9cce6600df6061410c747ab99c8f116f02abeaa69bb20eb61649f227a5dc')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
