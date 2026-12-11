@@ -11,7 +11,7 @@
 
 pkgname=grml-systemd-boot-full
 _flavour=full
-pkgver=2026.09
+pkgver=2026.12
 pkgrel=1
 pkgdesc="grml-$_flavour live system as systemd-boot loader entry on the ESP, with grml-autoconfig scripts"
 url="https://wiki.archlinux.org/title/Systemd-boot#Grml_on_ESP"
@@ -61,8 +61,8 @@ source=(
 noextract=($_iso $_ais)
 # Michael Prokop <mika@grml.org>, signs the grml release ISOs
 validpgpkeys=('33CCB136401AFEC843A3876396A87872B7EA3737')
-sha256sums=('76e8019ff1b68ddb3e49cecb1ea35ecead9e0f1c1ba22c0e819c9b13de939e72'
-            'efcbeb9b68e985020303f45bb88f240458a93572a8b22b5220a9a594819b79ea'
+sha256sums=('c3ac6b0b0ec8224c1e52de18a3cd77a2fe67a5beb53fe852923e6eb0d0633178'
+            'ec620241ccbb4cd787b96bfa7e5319fce47cfcee5f1768165a70ae4d8d32d09a'
             '17d6b437fbb538b8c9b45d8cc85483fa2a34d9649faeba1850954ab700cfa536'
             '76feb18f40202755af803c3bd5f500f821d9542946064aca25ccff4cc0aa9d24'
             '22bb6e536e6f87e393711268fc2b14d89725238bbc2ad98732500a1770b551b3'
