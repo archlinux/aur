@@ -1,6 +1,6 @@
 pkgbase = strata-manager
 	pkgdesc = Desktop manager for the official Strata runtime (Tauri v2 app)
-	pkgver = 0.2.61
+	pkgver = 0.2.62
 	pkgrel = 1
 	url = https://github.com/hongfaqiu/strata-manager
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = strata-manager
 	depends = python-dbus
 	depends = sqlite
 	options = !lto
-	source = git+https://github.com/hongfaqiu/strata-manager.git#tag=v0.2.61
+	source = git+https://github.com/hongfaqiu/strata-manager.git#tag=v0.2.62
 	sha256sums = SKIP
 
 pkgname = strata-manager
