@@ -3,10 +3,10 @@
 pkgname=gogcli
 _pkgbin=gog
 pkgver=0.49.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Google Suite CLI: Gmail, GCal, GDrive, GContacts."
 arch=('x86_64' 'aarch64')
-url="https://github.com/steipete/gogcli"
+url="https://github.com/openclaw/gogcli"
 license=('MIT')
 provides=('gog')
 conflicts=('gog')
