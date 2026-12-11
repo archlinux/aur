@@ -1,7 +1,7 @@
 # Maintainer: Alex S. <shantanna_at_hotmail_dot_com>
 
 pkgname=kinoklip-bin
-pkgver=1.16.7
+pkgver=1.16.8
 pkgrel=1
 pkgdesc='Kinoklip — video editor: cut, arrange, add effects and export'
 arch=('x86_64')
@@ -11,7 +11,7 @@ options=(!strip)
 _appimage="Kinoklip-${pkgver}-x86_64.AppImage"
 
 source=("${_appimage}::https://github.com/SeniorMatt/kinoklip/releases/download/v${pkgver}/Kinoklip-x86_64.AppImage")
-sha256sums=('9ec0d75c53c9538f502fe7ccfe4db95959f171bd48dcbc0154ba4ef199de2faa')
+sha256sums=('4560edff5f921ee839f8b99a5128152f70c690115de3f3b9788996bdabae0e99')
 prepare() {
   cd "${srcdir}"
   chmod +x "${_appimage}"
