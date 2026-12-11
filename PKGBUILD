@@ -1,6 +1,6 @@
 pkgname="circadian-todos"
 pkgver="0.1.1"
-pkgrel="1"
+pkgrel="2"
 pkgdesc="A simple keyboard-first todo manager"
 arch=("x86_64")
 url="https://codeberg.org/wayfarer/Circadian"
