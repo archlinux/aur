@@ -1,7 +1,7 @@
 # Maintainer: Remco Stoeten <stoetenremco.rs@gmail.com>
 
 pkgname=dora
-pkgver=0.47.0
+pkgver=0.48.0
 pkgrel=1
 pkgdesc='Free, open source database client for PostgreSQL, MySQL, MariaDB, CockroachDB, SQLite, libSQL/Turso, Cloudflare D1 and DuckDB (prebuilt binary release)'
 arch=('x86_64' 'aarch64')
@@ -10,8 +10,8 @@ license=('GPL3')
 depends=('gtk3' 'webkit2gtk-4.1' 'libayatana-appindicator' 'openssl' 'libsoup3')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/remcostoeten/dora/releases/download/v${pkgver}/dora-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/remcostoeten/dora/releases/download/v${pkgver}/dora-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('1a8b47e730f2fed21b31ceb5daefb67e9dc6ba063a48a831eaa6378c837e5a38')
-sha256sums_aarch64=('8e294efa5de8dc16a8dfcb8b4cf994c654588e0bdfef5f111a38354a9e9e0cce')
+sha256sums_x86_64=('9dd2a40aa82efaee3e372598737ea733df3684ce73cda53e3f0762048ceda918')
+sha256sums_aarch64=('acbb557d8412f159c94579f85d04ebbfa1885e703d7969cbab6a40b91d308f4d')
 
 package() {
   cd "$srcdir/dora-${CARCH}-unknown-linux-gnu"

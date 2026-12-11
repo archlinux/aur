@@ -1,6 +1,6 @@
 pkgbase = dora
 	pkgdesc = Free, open source database client for PostgreSQL, MySQL, MariaDB, CockroachDB, SQLite, libSQL/Turso, Cloudflare D1 and DuckDB (prebuilt binary release)
-	pkgver = 0.47.0
+	pkgver = 0.48.0
 	pkgrel = 1
 	url = https://github.com/remcostoeten/dora
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = dora
 	depends = libayatana-appindicator
 	depends = openssl
 	depends = libsoup3
-	source_x86_64 = dora-0.47.0-x86_64.tar.gz::https://github.com/remcostoeten/dora/releases/download/v0.47.0/dora-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 1a8b47e730f2fed21b31ceb5daefb67e9dc6ba063a48a831eaa6378c837e5a38
-	source_aarch64 = dora-0.47.0-aarch64.tar.gz::https://github.com/remcostoeten/dora/releases/download/v0.47.0/dora-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 8e294efa5de8dc16a8dfcb8b4cf994c654588e0bdfef5f111a38354a9e9e0cce
+	source_x86_64 = dora-0.48.0-x86_64.tar.gz::https://github.com/remcostoeten/dora/releases/download/v0.48.0/dora-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 9dd2a40aa82efaee3e372598737ea733df3684ce73cda53e3f0762048ceda918
+	source_aarch64 = dora-0.48.0-aarch64.tar.gz::https://github.com/remcostoeten/dora/releases/download/v0.48.0/dora-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = acbb557d8412f159c94579f85d04ebbfa1885e703d7969cbab6a40b91d308f4d
 
 pkgname = dora
