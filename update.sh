@@ -17,6 +17,14 @@ echo "Updating pkgver: $oldver -> $newver"
 sed -i "s/^pkgver=.*/pkgver=$newver/" "$pkgbuild"
 sed -i "s/^pkgrel=.*/pkgrel=1/" "$pkgbuild"
 
+# Keep the upstream README on a version-unique filename. SRCDEST is shared
+# between packages, so a bare README.md can be served from another package's
+# cache and then fails checksum validation.
+sed -i \
+  -e 's|^  "README\.md::|  "README-$pkgver.md::|' \
+  -e 's|"\$srcdir/README\.md"|"$srcdir/README-$pkgver.md"|' \
+  "$pkgbuild"
+
 sha256_of() {
   local url="$1"
   curl -fsSL "$url" | sha256sum | awk '{print $1}'
@@ -29,7 +37,7 @@ readme_sum="$(sha256_of "https://raw.githubusercontent.com/perber/leafwiki/v$new
 amd64_sum="$(sha256_of "https://github.com/perber/leafwiki/releases/download/v$newver/leafwiki-v$newver-linux-amd64")"
 arm64_sum="$(sha256_of "https://github.com/perber/leafwiki/releases/download/v$newver/leafwiki-v$newver-linux-arm64")"
 
-# Replace the two-element sha256sums=() array (LICENSE, README.md)
+# Replace the two-element sha256sums=() array (LICENSE, README-$pkgver.md)
 python3 - "$pkgbuild" "$license_sum" "$readme_sum" "$amd64_sum" "$arm64_sum" <<'EOF'
 import re, sys
 
@@ -60,6 +68,11 @@ EOF
 
 echo "Regenerating .SRCINFO..."
 (cd "$dir" && makepkg --printsrcinfo > .SRCINFO)
+
+if [[ "${SKIP_VERIFY:-0}" != 1 ]]; then
+  echo "Validating sources..."
+  (cd "$dir" && makepkg --verifysource)
+fi
 
 echo "Done. New PKGBUILD:"
 cat "$pkgbuild"

@@ -1,7 +1,7 @@
 pkgbase = leafwiki-bin
 	pkgdesc = Lightweight self-hosted wiki with Markdown files on disk (prebuilt binary)
 	pkgver = 0.15.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/perber/leafwiki
 	arch = x86_64
 	arch = aarch64
@@ -9,7 +9,7 @@ pkgbase = leafwiki-bin
 	provides = leafwiki
 	conflicts = leafwiki-git
 	source = leafwiki-LICENSE::https://raw.githubusercontent.com/perber/leafwiki/v0.15.2/LICENSE
-	source = README.md::https://raw.githubusercontent.com/perber/leafwiki/v0.15.2/README.md
+	source = README-0.15.2.md::https://raw.githubusercontent.com/perber/leafwiki/v0.15.2/README.md
 	sha256sums = 782ab724cb38d2c97997712aacaea6cddde915fd2a0c1893e9f2c2971250cabf
 	sha256sums = 7982fbecf5af5834bc507e37f454bf75ebd53083a2e04b2f846d03075f6ca2cb
 	source_x86_64 = leafwiki-0.15.2-linux-amd64::https://github.com/perber/leafwiki/releases/download/v0.15.2/leafwiki-v0.15.2-linux-amd64

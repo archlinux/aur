@@ -2,7 +2,7 @@
 
 pkgname=leafwiki-bin
 pkgver=0.15.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Lightweight self-hosted wiki with Markdown files on disk (prebuilt binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/perber/leafwiki"
@@ -12,7 +12,7 @@ conflicts=('leafwiki-git')
 
 source=(
   "leafwiki-LICENSE::https://raw.githubusercontent.com/perber/leafwiki/v$pkgver/LICENSE"
-  "README.md::https://raw.githubusercontent.com/perber/leafwiki/v$pkgver/README.md"
+  "README-$pkgver.md::https://raw.githubusercontent.com/perber/leafwiki/v$pkgver/README.md"
 )
 sha256sums=(
   '782ab724cb38d2c97997712aacaea6cddde915fd2a0c1893e9f2c2971250cabf'
@@ -31,5 +31,5 @@ package() {
     aarch64) install -Dm755 "$srcdir/leafwiki-$pkgver-linux-arm64" "$pkgdir/usr/bin/leafwiki" ;;
   esac
   install -Dm644 "$srcdir/leafwiki-LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 "$srcdir/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 "$srcdir/README-$pkgver.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
