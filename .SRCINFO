@@ -1,7 +1,7 @@
 pkgbase = helix-vcs
 	pkgdesc = A modern version control system written in Rust
 	pkgver = 0.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/amirhosseinghanipour/helix
 	arch = x86_64
 	license = MIT
@@ -10,7 +10,8 @@ pkgbase = helix-vcs
 	depends = gcc
 	depends = openssl
 	depends = curl
-	source = helix-vcs-0.1.0.tar.gz::https://github.com/amirhosseinghanipour/helix/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = SKIP
+	options = !lto
+	source = helix-vcs-0.1.0-2.tar.gz::https://github.com/amirhosseinghanipour/helix/archive/6359f4aad00e4968e2f86ebcb54e953ac59b2b18.tar.gz
+	sha256sums = 65d42f93c2e1bba1430ba6e447b3d692b109208944525558f547e5682f7e23ca
 
 pkgname = helix-vcs
