@@ -1,6 +1,6 @@
 pkgbase = python-byten-verify
 	pkgdesc = Local forensic triage: hash sameness (BYTEN:PC-001), timestamp drift (BYTEN:TP-001), boleto and NF-e check digits
-	pkgver = 1.1.0
+	pkgver = 1.1.1
 	pkgrel = 1
 	url = https://byten.com.br
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = python-byten-verify
 	makedepends = python-installer
 	makedepends = python-setuptools
 	depends = python
-	source = https://github.com/CiceroAgustinho/byten-verify/releases/download/v1.1.0/byten_verify-1.1.0.tar.gz
-	sha256sums = 7e0f8764d098be89778a5233c937807439795bd2f8b80186135ad335fe051a6a
+	source = https://github.com/CiceroAgustinho/byten-verify/releases/download/v1.1.1/byten_verify-1.1.1.tar.gz
+	sha256sums = c8c7b57e887d67176e3dc8cf476aeabb22bf5e798ba0e684b4beefe7eb5de853
 
 pkgname = python-byten-verify
