@@ -1,6 +1,6 @@
 pkgbase = youtui
 	pkgdesc = A simple TUI YouTube Music player written in Rust aiming to implement an Artist->Albums workflow for searching for music, and using discoverability principles for navigation.
-	pkgver = 0.0.40
+	pkgver = 0.0.41
 	pkgrel = 1
 	url = https://github.com/nick42d/youtui
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = youtui
 	depends = alsa-lib
 	optdepends = yt-dlp: can be used as an alternative music downloader
 	options = !lto
-	source = youtui-0.0.40.tar.gz::https://static.crates.io/crates/youtui/youtui-0.0.40.crate
-	sha256sums = 8b215da46beaa14a8d47f068869d9c1516897080fd5845944c7550155ec133de
+	source = youtui-0.0.41.tar.gz::https://static.crates.io/crates/youtui/youtui-0.0.41.crate
+	sha256sums = 1155a04a283c4fecdae4fc6ba80fe1f0eed16c6a457987f8facd8d34e875963a
 
 pkgname = youtui
