@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=gnome-network-displays
 pkgver=0.99.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Screencasting for GNOME. Supports the Miracast and Chromecast protocols."
 arch=('x86_64')
 url="https://gitlab.gnome.org/GNOME/gnome-network-displays"
@@ -30,6 +30,10 @@ depends=(
 makedepends=(
   'glib2-devel'
   'meson'
+)
+checkdepends=(
+  'appstream'
+  'desktop-file-utils'
 )
 optdepends=('gstreamer-vaapi')
 source=("$url/-/archive/$pkgver/$pkgname-$pkgver.tar.gz")
