@@ -1,6 +1,6 @@
 pkgbase = tutabridge-bin
 	pkgdesc = Local IMAP/SMTP bridge for Tuta encrypted email (prebuilt headless CLI/daemon)
-	pkgver = 0.2.0rc3
+	pkgver = 0.2.0rc4
 	pkgrel = 1
 	url = https://github.com/spartanz51/tutabridge
 	arch = x86_64
@@ -12,10 +12,10 @@ pkgbase = tutabridge-bin
 	provides = tutabridge
 	conflicts = tutabridge
 	options = !debug
-	source = tutabridge-0.2.0rc3::https://github.com/spartanz51/tutabridge/releases/download/v0.2.0-rc.3/tutabridge-linux-x86_64
-	source = tutabridge.service::https://raw.githubusercontent.com/spartanz51/tutabridge/v0.2.0-rc.3/packaging/systemd/tutabridge.service
-	source = LICENSE::https://raw.githubusercontent.com/spartanz51/tutabridge/v0.2.0-rc.3/LICENSE
-	sha256sums = afbb7c7e0074d8bcf890922c6f824bd14ae969b910941211d386418e85f53e3e
+	source = tutabridge-0.2.0rc4::https://github.com/spartanz51/tutabridge/releases/download/v0.2.0-rc.4/tutabridge-linux-x86_64
+	source = tutabridge.service::https://raw.githubusercontent.com/spartanz51/tutabridge/v0.2.0-rc.4/packaging/systemd/tutabridge.service
+	source = LICENSE::https://raw.githubusercontent.com/spartanz51/tutabridge/v0.2.0-rc.4/LICENSE
+	sha256sums = be1e3546a0113062bc60386f390578dd2dd70038baa609b3ddcb8044b11d18fc
 	sha256sums = 9c398acf860036a8912a3f0686cfd6dc55cb714fc3ddbff68c21755777cd439f
 	sha256sums = 947215ddc328843b76022d5b77e1ca3b1152301778d33e24491e5064e92fc6cf
 

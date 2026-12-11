@@ -5,7 +5,7 @@
 # For a build-from-source VCS package, see tutabridge-git.
 
 pkgname=tutabridge-bin
-pkgver=0.2.0rc3
+pkgver=0.2.0rc4
 pkgrel=1
 pkgdesc="Local IMAP/SMTP bridge for Tuta encrypted email (prebuilt headless CLI/daemon)"
 arch=('x86_64')
@@ -20,11 +20,11 @@ conflicts=('tutabridge')
 # symbols into one, and it would hold the same /usr/lib/debug file as
 # tutabridge-git-debug, so switching between -bin and -git would fail.
 options=(!debug)
-_tag=v0.2.0-rc.3
+_tag=v0.2.0-rc.4
 source=("tutabridge-$pkgver::$url/releases/download/$_tag/tutabridge-linux-x86_64"
         "tutabridge.service::https://raw.githubusercontent.com/spartanz51/tutabridge/$_tag/packaging/systemd/tutabridge.service"
         "LICENSE::https://raw.githubusercontent.com/spartanz51/tutabridge/$_tag/LICENSE")
-sha256sums=('afbb7c7e0074d8bcf890922c6f824bd14ae969b910941211d386418e85f53e3e'
+sha256sums=('be1e3546a0113062bc60386f390578dd2dd70038baa609b3ddcb8044b11d18fc'
             '9c398acf860036a8912a3f0686cfd6dc55cb714fc3ddbff68c21755777cd439f'
             '947215ddc328843b76022d5b77e1ca3b1152301778d33e24491e5064e92fc6cf')
 
