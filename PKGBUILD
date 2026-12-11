@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=rpx
-pkgver=2.1.1 # renovate: datasource=github-releases depName=scalerail-solutions/rpx
+pkgver=2.2.0 # renovate: datasource=github-releases depName=scalerail-solutions/rpx
 pkgrel=1
 pkgdesc="A performant package manager for R"
 url="https://github.com/scalerail-solutions/rpx"
@@ -34,4 +34,4 @@ package() {
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha512sums=('c55dc670edfb803a00215303319b736603deb530bf685cf4699075ee12c35f84a0370de0c28f6f01c23ae36ede4d6e5c8989193c64ad3ae5d8f515f3214550f9')
+sha512sums=('d4165dec3a783a5dfb77a849f63cce569c9a65a692ed301d19f3fc5c2a70c40ae6c07266cdf679c2c3bef0d1b94b32b987192d9d2066608932060b35dbe58386')
