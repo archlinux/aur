@@ -2,7 +2,7 @@
 # Contributor: Rhinoceros <https://aur.archlinux.org/account/rhinoceros>
 
 pkgname=nagios
-pkgver=4.5.14
+pkgver=4.5.15
 pkgrel=1
 pkgdesc="Nagios is an open source host, service and network monitoring program."
 license=('GPL')
@@ -72,8 +72,7 @@ package() {
 
 }
 
-md5sums=('fbed55b626ef6fd4aa5469e923445317'
+md5sums=('de76d5f1cd337a733faf335c09fc9319'
          'e11fa7de430ed858269f82e179fc87ca')
-sha1sums=('6dab1cec4022f0462ca85b57206300f2de5145a5'
+sha1sums=('5926529f64f9eab37f8a93da46239fe0b5a84701'
           '04008cee208226e60b099550bd9ec7dc78cb1457')
-
