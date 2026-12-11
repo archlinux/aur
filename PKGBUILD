@@ -2,7 +2,7 @@
 
 _pkgname=klaviature
 pkgname="${_pkgname}-git"
-pkgver=r24.ff04c7f
+pkgver=r70.3658ef9
 pkgrel=1
 pkgdesc='A very customizable virtual keyboard for KDE Plasma Desktop and Mobile.'
 arch=('x86_64')
@@ -10,9 +10,14 @@ url="https://codeberg.org/The-World-Machine/${_pkgname}"
 license=('GPL-3.0-or-later')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
-depends=('qt6-base' 'qt6-tools' 'layer-shell-qt' 'libxkbcommon' 'hicolor-icon-theme')
+depends=('qt6-base' 'qt6-tools' 'layer-shell-qt' 'libxkbcommon' 'hicolor-icon-theme' 'rapidocrlite')
 makedepends=('git' 'wayland-protocols' 'cmake')
-optdepends=('ydotool: ydotool layouts')
+optdepends=(
+  'ydotool: ydotool layouts'
+  'rapidocr-pp-ocrv6-onnx-tiny: (one of tiny/small/medium) hand writing recognition'
+  'rapidocr-pp-ocrv6-onnx-small: (one of tiny/small/medium) hand writing recognition'
+  'rapidocr-pp-ocrv6-onnx-medium: (one of tiny/small/medium) hand writing recognition'
+)
 sha512sums=('SKIP')
 source=("${pkgname}::git+${url}.git")
 
