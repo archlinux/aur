@@ -4,7 +4,7 @@
 
 _pkgname=freetube
 pkgname=${_pkgname}-bin
-pkgver=0.26.0
+pkgver=0.26.1
 pkgrel=1
 pkgdesc="An open source desktop YouTube player built with privacy in mind."
 arch=('x86_64' 'aarch64')
@@ -29,5 +29,5 @@ package() {
     ln -s "/opt/FreeTube/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
 }
 
-sha256sums_x86_64=('b8ae0441283843ada8b6506792cb2c872637a26cd73fffaa2ce19c42e617daa3')
-sha256sums_aarch64=('a1e28c998b64fe682184a864610959425f63a0e8db87d4c290fb0c127aee5093')
+sha256sums_x86_64=('43312993944414c2bb96231268b557d11c9b13d56c0899de1fe60b0cc80ce398')
+sha256sums_aarch64=('ce66d59e967bb4c6f7781ad34edb10b9cfa0b6fbd6f2d3cfc811457ad5fa4473')
