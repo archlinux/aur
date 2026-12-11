@@ -1,6 +1,6 @@
 # Maintainer: Qingxu <me@linioi.com>
 pkgname=nowledge-mem
-pkgver=0.10.135
+pkgver=0.10.136
 pkgrel=1
 pkgdesc='Local-first memory and context management system for AI-powered workflows'
 url='https://mem.nowledge.co'
@@ -39,7 +39,7 @@ source_x86_64=(
 noextract=(
     "nowledge-mem-$pkgver.deb"
 )
-sha256sums_x86_64=('fdbd335b46a2d2b32dd52a1424c767e9f18c79317c899fbeb8e3b80cc47af0f2')
+sha256sums_x86_64=('b162e223be0fe7fe7da14cd96596bddbf8289df51bf61640bbfdb0d8e51632da')
 
 package() {
     local _deb="$srcdir/nowledge-mem-$pkgver.deb"
