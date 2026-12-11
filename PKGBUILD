@@ -3,7 +3,7 @@
 
 _model="201215w"
 _name="$(echo "${_model}" | tr '[:upper:]' '[:lower:]' | tr ' ' '-')"
-pkgname="epson-inkjet-printer-${_model}"
+pkgname="epson-inkjet-printer-${_name}"
 pkgver=1.0.2
 pkgrel=1
 pkgdesc="Epson inkjet printer driver (M100, M101, M105, M200, M201, M205)"
