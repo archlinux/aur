@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A constant/linear throughput load generator in Zig ⚡"
 
-pkgver=3.0.5
+pkgver=3.1.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,9 +29,9 @@ source=("LICENSE-${pkgver}::${_ghurlraw}/LICENSE"
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[1]}.tar.gz")
 sha256sums=('a9e7a0b2ca0bb923c316c0cc1b9f60e8407ebbeb974467cea6b808644b5dd611'
-            'fe9c8d815923afea1ed3a04bac9a9a686ed85ce11f9f1947cf70686c2fc5c291')
-sha256sums_x86_64=('7416bf9260b262ffe748f58201fdb919dee295489945c954898a8ab26ec866d6')
-sha256sums_aarch64=('6e2bea16e467193e9dcf6420e1692d3fb4e999f77fe7e374298516b8b330547b')
+            '1db8c17af3d00750ae9e02d5c382d071fe5eb6e4a280f2c138f50ff9bd830766')
+sha256sums_x86_64=('e9c413ab227a0c32a50041ad45d764ef79c27a8d9664f3c5b80e9b4d7f07bd77')
+sha256sums_aarch64=('9bb1ca6f124ae818e8e8eaee0ac4b682292b23fa1674c3687a07f8a5b220b627')
 
 
 package() {
