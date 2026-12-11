@@ -1,8 +1,8 @@
 # Maintainer: Remco Stoeten
 pkgname=kiekje-bin
-pkgver=0.1.0alpha14
+pkgver=0.1.0alpha15
 pkgrel=1
-_tag=0.1.0-alpha.14
+_tag=0.1.0-alpha.15
 pkgdesc='Capture, mark up and keep screenshots (release binary)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/remcostoeten/kiekje'
@@ -21,8 +21,8 @@ conflicts=('kiekje')
 options=('!strip' '!debug')
 source_x86_64=("kiekje-$_tag-x86_64-linux.tar.gz::$url/releases/download/v$_tag/kiekje-$_tag-x86_64-linux.tar.gz")
 source_aarch64=("kiekje-$_tag-aarch64-linux.tar.gz::$url/releases/download/v$_tag/kiekje-$_tag-aarch64-linux.tar.gz")
-sha256sums_x86_64=('2a15155fe0c70e9f4d1cb99e2da2dbbbc205d83aca5d5506b7c005565ffc5fe0')
-sha256sums_aarch64=('34b7a4b2cd7d88e5deeed8edf9e08f5aa3c92636c900e51a5c9a1cba9484aa7f')
+sha256sums_x86_64=('8aa73bf286de0680de60fbc8e07d7729326e8405c62d39eed664fbb0c6e6d68e')
+sha256sums_aarch64=('02eee843b72f74a67f7b3d3892dd30e9dee34a9f46440d53f996a231fd854540')
 
 package() {
     cd "kiekje-$_tag-$CARCH-linux"

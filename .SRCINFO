@@ -1,6 +1,6 @@
 pkgbase = kiekje-bin
 	pkgdesc = Capture, mark up and keep screenshots (release binary)
-	pkgver = 0.1.0alpha14
+	pkgver = 0.1.0alpha15
 	pkgrel = 1
 	url = https://github.com/remcostoeten/kiekje
 	arch = x86_64
@@ -27,9 +27,9 @@ pkgbase = kiekje-bin
 	conflicts = kiekje
 	options = !strip
 	options = !debug
-	source_x86_64 = kiekje-0.1.0-alpha.14-x86_64-linux.tar.gz::https://github.com/remcostoeten/kiekje/releases/download/v0.1.0-alpha.14/kiekje-0.1.0-alpha.14-x86_64-linux.tar.gz
-	sha256sums_x86_64 = 2a15155fe0c70e9f4d1cb99e2da2dbbbc205d83aca5d5506b7c005565ffc5fe0
-	source_aarch64 = kiekje-0.1.0-alpha.14-aarch64-linux.tar.gz::https://github.com/remcostoeten/kiekje/releases/download/v0.1.0-alpha.14/kiekje-0.1.0-alpha.14-aarch64-linux.tar.gz
-	sha256sums_aarch64 = 34b7a4b2cd7d88e5deeed8edf9e08f5aa3c92636c900e51a5c9a1cba9484aa7f
+	source_x86_64 = kiekje-0.1.0-alpha.15-x86_64-linux.tar.gz::https://github.com/remcostoeten/kiekje/releases/download/v0.1.0-alpha.15/kiekje-0.1.0-alpha.15-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 8aa73bf286de0680de60fbc8e07d7729326e8405c62d39eed664fbb0c6e6d68e
+	source_aarch64 = kiekje-0.1.0-alpha.15-aarch64-linux.tar.gz::https://github.com/remcostoeten/kiekje/releases/download/v0.1.0-alpha.15/kiekje-0.1.0-alpha.15-aarch64-linux.tar.gz
+	sha256sums_aarch64 = 02eee843b72f74a67f7b3d3892dd30e9dee34a9f46440d53f996a231fd854540
 
 pkgname = kiekje-bin
