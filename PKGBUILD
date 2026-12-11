@@ -5,7 +5,7 @@
 _pkgname=qdrant-client
 _pipname="${_pkgname//-/_}"
 pkgname="python-${_pkgname}"
-pkgver=1.20.0
+pkgver=1.20.1
 pkgrel=1
 pkgdesc="Client library for the Qdrant vector search engine"
 arch=('any')
@@ -38,13 +38,12 @@ checkdepends=(
 # package; the packaged CPU FastEmbed integration remains advertised.
 optdepends=(
     'python-fastembed: local embedding generation (fastembed extra)'
-    'python-orjson: faster JSON serialization (orjson extra)'
 )
 _archive="${_pkgname}-${pkgver}"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         'posix-file-locking.patch'
         'test-posix-locking.py')
-sha256sums=('96f62fca4d8910f9406da2037f4a70f0e8eadb2742f2d07207617f21faea5047'
+sha256sums=('be01c64c27a869d504e05b4b2d9db35874352edfaff6b1c6858fb3f36455b951'
             'e8869a82eef0a3f86582269d20e10b0baf4659efaaf905c3c779dc02f62fb1be'
             '91215605d593a304cd1637ac18c9100d99377c056ccb5cbdad00cf6fb29d2d61')
 
@@ -125,7 +124,7 @@ import tempfile
 
 from qdrant_client import QdrantClient, models
 
-assert importlib.metadata.version("qdrant-client") == "1.20.0"
+assert importlib.metadata.version("qdrant-client") == "1.20.1"
 with tempfile.TemporaryDirectory() as path:
     client = QdrantClient(path=path)
     client.create_collection(
