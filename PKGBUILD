@@ -1,6 +1,6 @@
 # Maintainer: Jack Danger <gzippy@jackdanger.com>
 pkgname=gzippy-bin
-pkgver=1.0.2
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="The fastest gzip implementation — drop-in replacement for gzip/gunzip/zcat"
 arch=('x86_64' 'aarch64')
@@ -10,10 +10,10 @@ provides=('gzippy')
 conflicts=('gzippy')
 optdepends=('gzippy-replace-gzip: replace system gzip/gunzip/zcat with gzippy')
 
-source_x86_64=("gzippy-x86_64-unknown-linux-gnu.tar.gz::https://github.com/JackDanger/gzippy/releases/download/v1.0.2/gzippy-x86_64-unknown-linux-gnu.tar.gz")
-source_aarch64=("gzippy-aarch64-unknown-linux-gnu.tar.gz::https://github.com/JackDanger/gzippy/releases/download/v1.0.2/gzippy-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('142f451f74c43e2ef8dd109e00273aa71e2d4b08dd17bbb918e31f2d20c10109')
-sha256sums_aarch64=('3c58c10cf454531a0b30eccc4faff00422ee62e538e78507f65dce963bbcbeab')
+source_x86_64=("gzippy-x86_64-unknown-linux-gnu.tar.gz::https://github.com/JackDanger/gzippy/releases/download/v1.1.0/gzippy-x86_64-unknown-linux-gnu.tar.gz")
+source_aarch64=("gzippy-aarch64-unknown-linux-gnu.tar.gz::https://github.com/JackDanger/gzippy/releases/download/v1.1.0/gzippy-aarch64-unknown-linux-gnu.tar.gz")
+sha256sums_x86_64=('f20e2621295ae8604928b8e4b4e3f04eb7b2784c3395390818d4ea1d82f99dd6')
+sha256sums_aarch64=('ce73c79fde911dad90d42a1bb4e14ec09e42cd4f310759b202aeac92d304b8ef')
 
 package() {
     install -Dm755 gzippy "$pkgdir/usr/bin/gzippy"
