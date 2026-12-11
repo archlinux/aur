@@ -1,6 +1,6 @@
 pkgbase = gohan
 	pkgdesc = A simple, fast static site generator written in Go with differential builds
-	pkgver = 1.10.1
+	pkgver = 1.10.2
 	pkgrel = 1
 	url = https://github.com/bmf-san/gohan
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = gohan
 	provides = gohan
 	conflicts = gohan-bin
 	conflicts = gohan-git
-	source = gohan-1.10.1.tgz::https://github.com/bmf-san/gohan/archive/v1.10.1.tar.gz
-	sha256sums = 272d0f1aa5916a741e9b877093a9b52061a12463d82981e4c9c53d714867b83f
+	source = gohan-1.10.2.tgz::https://github.com/bmf-san/gohan/archive/v1.10.2.tar.gz
+	sha256sums = 08c10e7d41abe2aa0e88567a7e1b7c6df8413536ab6cd0a35bbb29a4a788626f
 
 pkgname = gohan
