@@ -1,6 +1,6 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=nightingale
-pkgver=1.4.1
+pkgver=1.5.0
 pkgrel=1
 pkgdesc="Machine learning powered Karaoke app (with scores!)"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('GPL-3.0-or-later')
 depends=('glibc' 'libgcc' 'alsa-lib' 'glib2' 'webkit2gtk-4.1' 'cairo' 'gtk3' 'gdk-pixbuf2' 'libsoup3')
 makedepends=('cargo' 'pnpm')
 source=("$url/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ca3638dfefea75795d6cb1407d2bbc0d03ddae9d2b9697dcff2cb6a7879b3fee')
+sha256sums=('6103efbb4e5517cc5346accaa37dcff0c78149f725b307349860ddbaf3666e2c')
 
 prepare() {
 	cd "$srcdir/$pkgname-$pkgver"

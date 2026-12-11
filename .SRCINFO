@@ -1,6 +1,6 @@
 pkgbase = nightingale
 	pkgdesc = Machine learning powered Karaoke app (with scores!)
-	pkgver = 1.4.1
+	pkgver = 1.5.0
 	pkgrel = 1
 	url = https://github.com/rzru/nightingale
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = nightingale
 	depends = gtk3
 	depends = gdk-pixbuf2
 	depends = libsoup3
-	source = https://github.com/rzru/nightingale/archive/refs/tags/v1.4.1.tar.gz
-	sha256sums = ca3638dfefea75795d6cb1407d2bbc0d03ddae9d2b9697dcff2cb6a7879b3fee
+	source = https://github.com/rzru/nightingale/archive/refs/tags/v1.5.0.tar.gz
+	sha256sums = 6103efbb4e5517cc5346accaa37dcff0c78149f725b307349860ddbaf3666e2c
 
 pkgname = nightingale
