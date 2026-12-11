@@ -1,14 +1,14 @@
 # Maintainer: Daniel Honus <aur@danielhonus.com>
 
 pkgname=jellyfin-tui
-pkgver=1.6.1
+pkgver=1.6.2
 pkgrel=1
 pkgdesc='Music streaming TUI client for Jellyfin'
 arch=('x86_64')
 url="https://github.com/dhonus/$pkgname"
 license=('GPL-3.0-only')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('1a41878659a23abb52b24e31e35900deb7dc557789eebea30d08d4231c5630b4')
+sha256sums=('baccd4b4d1db620193a608aae834efd7aa84e22c9d0244a25d0e35d06cc1c4ef')
 depends=('openssl' 'mpv' 'gcc-libs' 'glibc' 'sqlite')
 makedepends=('cargo' 'pkgconf' 'sqlite')
 options=('!lto')

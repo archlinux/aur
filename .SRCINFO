@@ -1,6 +1,6 @@
 pkgbase = jellyfin-tui
 	pkgdesc = Music streaming TUI client for Jellyfin
-	pkgver = 1.6.1
+	pkgver = 1.6.2
 	pkgrel = 1
 	url = https://github.com/dhonus/jellyfin-tui
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = jellyfin-tui
 	depends = glibc
 	depends = sqlite
 	options = !lto
-	source = jellyfin-tui-1.6.1.tar.gz::https://github.com/dhonus/jellyfin-tui/archive/v1.6.1.tar.gz
-	sha256sums = 1a41878659a23abb52b24e31e35900deb7dc557789eebea30d08d4231c5630b4
+	source = jellyfin-tui-1.6.2.tar.gz::https://github.com/dhonus/jellyfin-tui/archive/v1.6.2.tar.gz
+	sha256sums = baccd4b4d1db620193a608aae834efd7aa84e22c9d0244a25d0e35d06cc1c4ef
 
 pkgname = jellyfin-tui
