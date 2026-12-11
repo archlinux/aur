@@ -3,7 +3,7 @@
 pkgname=jupyterlab-execute-time
 pkgdesc="JupyterLab extension to show execution time for each cell"
 url='https://github.com/deshaw/jupyterlab-execute-time'
-pkgver=3.3.0
+pkgver=3.4.0
 pkgrel=1
 license=('BSD-3-Clause')
 arch=('any')
@@ -25,7 +25,7 @@ source=(
   'install.json'
 )
 sha256sums=(
-  '900fd1aebbfd3d943d3625eef973eed555bb2745d49840402783959c8a1dfc3a'
+  '371ba38490d28d8a39cda1c6a47aee323282ef3b9d3f25dddf96b6ef84cb8fc7'
   'fcaf662d9c5fcc529b4add01452bf3f1809c418c75d9b7e55f7fd822d407f9a3'
 )
 

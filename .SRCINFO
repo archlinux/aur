@@ -1,6 +1,6 @@
 pkgbase = jupyterlab-execute-time
 	pkgdesc = JupyterLab extension to show execution time for each cell
-	pkgver = 3.3.0
+	pkgver = 3.4.0
 	pkgrel = 1
 	url = https://github.com/deshaw/jupyterlab-execute-time
 	arch = any
@@ -11,9 +11,9 @@ pkgbase = jupyterlab-execute-time
 	makedepends = python-hatch-jupyter-builder
 	makedepends = python-installer
 	depends = jupyterlab
-	source = https://files.pythonhosted.org/packages/source/j/jupyterlab_execute_time/jupyterlab_execute_time-3.3.0.tar.gz
+	source = https://files.pythonhosted.org/packages/source/j/jupyterlab_execute_time/jupyterlab_execute_time-3.4.0.tar.gz
 	source = install.json
-	sha256sums = 900fd1aebbfd3d943d3625eef973eed555bb2745d49840402783959c8a1dfc3a
+	sha256sums = 371ba38490d28d8a39cda1c6a47aee323282ef3b9d3f25dddf96b6ef84cb8fc7
 	sha256sums = fcaf662d9c5fcc529b4add01452bf3f1809c418c75d9b7e55f7fd822d407f9a3
 
 pkgname = jupyterlab-execute-time
