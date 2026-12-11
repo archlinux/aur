@@ -3,7 +3,7 @@
 # Maintainer: mcck < m.ckk at tuta dot io >
 
 pkgname=appflowy-bin
-pkgver=0.15.2
+pkgver=0.15.3
 pkgrel=1
 pkgdesc="AppFlowy is the open-source alternative to Notion. You are in charge of your data and customizations."
 arch=(x86_64)
@@ -19,7 +19,7 @@ source=(
 	"$_src/raw/$pkgver/LICENSE"
 	"$_src/releases/download/$pkgver/AppFlowy-$pkgver-linux-$arch.deb")
 b2sums=('6fa2a6adf165a614637f4aae5b323c427b99c2d13f9ab55eefae012dc3dbeebe5957cd2e2497e4c38426088a41dac89f6ac6284af6cf6a4a67a6780f409e8237'
-        'cc3851c56f7c02b8913e559a54aeedd4d0cddae67d41fe5309233005771baba3f87d7e9f11de80f7eaa236060f1ab62f586de11e0c79a39492bbe43deb9e8cc7')
+        '0cb78b0172ecfe82eae27f3719e24ec9fef9972e752c3e773822a2460ed0f5ee45169fb45a150d0859f97b34dfdd756ccd3fa8f6464aebc1501e678ebac7e253')
 
 package(){
 	cd "$pkgdir"
