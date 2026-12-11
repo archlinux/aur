@@ -4,7 +4,7 @@
  endif
  test('gtest', test_exe, args: gtest_args, env: sanitizer_env, suite: 'sanitizer',
 -     depends: gtest_depends)
-+     depends: gtest_depends, timeout: 300)
++     depends: gtest_depends, timeout: 600)
  
  # Telemetry hot-path microbenchmark (NVBug 5876558). The cases are DISABLED_ so
 --- a/test/unit/plugins/posix/nixl_posix_uring_test.cpp
