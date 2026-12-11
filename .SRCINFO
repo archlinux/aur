@@ -1,6 +1,6 @@
 pkgbase = bashlink
 	pkgdesc = A high reliable bash library.
-	pkgver = 2.0.6
+	pkgver = 2.0.7
 	pkgrel = 1
 	url = https://tsickert.com/bashlink
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = bashlink
 	provides = bashlink
 	provides = bashlink-doctest
 	provides = bashlink-document
-	source = https://registry.npmjs.org/bashlink/-/bashlink-2.0.6.tgz
-	sha256sums = b838618ce0fe34a2e0cfccc245ddb2536b6e764e6054af86267549530ea83985
+	source = https://registry.npmjs.org/bashlink/-/bashlink-2.0.7.tgz
+	sha256sums = 3cf7530a2b0f6cfffd4fd10ee59f9f01a36ec0a8872d145690eedb4d18d9c328
 
 pkgname = bashlink
