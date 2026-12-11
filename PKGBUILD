@@ -15,7 +15,7 @@ options=('!strip')
 source=("Correlation-${pkgver}-x86_64.AppImage::${url}/releases/download/v${pkgver}/Correlation_Analysis_Tool-x86_64.AppImage"
         "${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 noextract=("Correlation-${pkgver}-x86_64.AppImage")
-sha256sums=('d5f20fcef4e9f38578541c2f33b53a607642e6fd4c3e533d6300b603709a1273' '464eca92c6effc59647c5430925cac2e5e5a1152a0f86bd864888f6a49f07dd6')
+sha256sums=('6888a2bc1b533890e79f44767bb7cea7fc76eb17f43e05ab9ef8cc73c13182db' '7b6e96f81e2cca219c502284b921f18077cedabadc24f97f5c354634b07b5a26')
 
 prepare() {
   chmod +x "Correlation-${pkgver}-x86_64.AppImage"

@@ -16,7 +16,7 @@ pkgbase = correlation-bin
 	options = !strip
 	source = Correlation-4.13.0-x86_64.AppImage::https://github.com/Isurwars/Correlation/releases/download/v4.13.0/Correlation_Analysis_Tool-x86_64.AppImage
 	source = correlation-4.13.0.tar.gz::https://github.com/Isurwars/Correlation/archive/refs/tags/v4.13.0.tar.gz
-	sha256sums = d5f20fcef4e9f38578541c2f33b53a607642e6fd4c3e533d6300b603709a1273
-	sha256sums = 464eca92c6effc59647c5430925cac2e5e5a1152a0f86bd864888f6a49f07dd6
+	sha256sums = 6888a2bc1b533890e79f44767bb7cea7fc76eb17f43e05ab9ef8cc73c13182db
+	sha256sums = 7b6e96f81e2cca219c502284b921f18077cedabadc24f97f5c354634b07b5a26
 
 pkgname = correlation-bin
