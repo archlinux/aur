@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=bindle-bin
-pkgver=0.1.105
+pkgver=0.1.106
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/bindle'
@@ -14,9 +14,9 @@ optdepends=('snapper: a snapshot before each apply or update, and undo' 'libnoti
 provides=('bindle=0.1.105')
 conflicts=('bindle' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('bindle-0.1.105-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/bindle/releases/download/v0.1.105/bindle-0.1.105-1-x86_64.pkg.tar.zst')
+source=('bindle-0.1.106-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/bindle/releases/download/v0.1.106/bindle-0.1.106-1-x86_64.pkg.tar.zst')
 noextract=('bindle-0.1.105-1-x86_64.pkg.tar.zst')
-sha256sums=('ec7dd0f9f61f0b2cd2824ca6025a56ebc1d08ebaed8a50faaed6ef6ce481e808')
+sha256sums=('ec0026bf9e65e0bd22f15db075ac17f0277d9ac06596fc731508139789e9b452')
 
 package() {
     bsdtar -xpf "$srcdir/bindle-0.1.105-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \

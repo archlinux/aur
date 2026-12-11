@@ -1,6 +1,6 @@
 pkgbase = bindle-bin
 	pkgdesc = Fresh-install setup wizard and system updater (bindleUP) for Arch Linux (prebuilt)
-	pkgver = 0.1.105
+	pkgver = 0.1.106
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/bindle
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = bindle-bin
 	noextract = bindle-0.1.105-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = bindle-0.1.105-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/bindle/releases/download/v0.1.105/bindle-0.1.105-1-x86_64.pkg.tar.zst
-	sha256sums = ec7dd0f9f61f0b2cd2824ca6025a56ebc1d08ebaed8a50faaed6ef6ce481e808
+	source = bindle-0.1.106-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/bindle/releases/download/v0.1.106/bindle-0.1.106-1-x86_64.pkg.tar.zst
+	sha256sums = ec0026bf9e65e0bd22f15db075ac17f0277d9ac06596fc731508139789e9b452
 
 pkgname = bindle-bin
