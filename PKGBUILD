@@ -1,8 +1,8 @@
 # Maintainer: Byeonghoon Yoo <bhyoo@bhyoo.com>
 pkgname=promtool
-pkgver=3.16.0
+pkgver=3.17.0
 pkgrel=1
-_commit=e2e28adeee2c5883d000fc82aca6008cfbf7e96d
+_commit=09044a3c117f4690a75518ae0ef591a9c7181939
 pkgdesc='Tooling for the Prometheus monitoring system'
 arch=('x86_64' 'aarch64')
 url='https://github.com/prometheus/prometheus'
@@ -11,7 +11,7 @@ depends=('glibc')
 makedepends=('go')
 conflicts=('prometheus')
 source=("prometheus-v$pkgver-${_commit}.tar.gz::https://github.com/prometheus/prometheus/archive/${_commit}.tar.gz")
-sha256sums=('5691de55569c79ac40b5ddef0336cfd13f8b50ae85e541f401af16be45b9a270')
+sha256sums=('b6bb29827b35b44c6c14114111fc6a956ee9c712d84c40b2cfe7793d4119fb24')
 options=(!lto)
 
 build() {
