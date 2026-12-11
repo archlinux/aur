@@ -1,5 +1,5 @@
 pkgbase = sunshine-store
-	pkgver = 0.12.4
+	pkgver = 0.12.5
 	pkgrel = 1
 	url = https://github.com/tak0dan/sunshine-store
 	arch = any
@@ -8,9 +8,9 @@ pkgbase = sunshine-store
 	makedepends = python-installer
 	makedepends = python-setuptools
 	makedepends = python-wheel
-	source = sunshine-store-0.12.4.tar.gz::https://codeload.github.com/tak0dan/sunshine-store/tar.gz/refs/tags/v0.12.4
+	source = sunshine-store-0.12.5.tar.gz::https://codeload.github.com/tak0dan/sunshine-store/tar.gz/refs/tags/v0.12.5
 	source = uni-0.8.3.tar.gz::https://codeload.github.com/tak0dan/UNI-pkg-manager/tar.gz/refs/tags/v0.8.3
-	sha256sums = e135ec26a3ebb0bb26219b6d4626caa5a2b821e18af0f847722bfafb3c231edc
+	sha256sums = b9b16782128e52b71865ba90052a43bc79917af6e5ec911635daacd5937c20df
 	sha256sums = aca8f0f364fa954bdc1c2285d8252a8eb879f896e215a9713e7da245a92071c2
 
 pkgname = uni-pkg
@@ -22,7 +22,6 @@ pkgname = uni-pkg
 	depends = python-rich
 	depends = polkit
 	depends = libarchive
-	depends = pacman
 	optdepends = paru: install AUR packages
 	optdepends = yay: install AUR packages (alternative to paru)
 	optdepends = flatpak: install Flatpak apps

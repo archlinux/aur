@@ -2,7 +2,7 @@
 # Split package: UNI (the engine) is built first, Sunshine Store (its graphical front end) on top.
 pkgbase=sunshine-store
 pkgname=('uni-pkg' 'sunshine-store')
-pkgver=0.12.4
+pkgver=0.12.5
 pkgrel=1
 # The UNI release this version of the store is built on. A split package has one version, so
 # uni-pkg carries the store's version number and contains this UNI release.
@@ -16,7 +16,7 @@ license=('GPL-3.0-or-later')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("sunshine-store-$pkgver.tar.gz::https://codeload.github.com/tak0dan/sunshine-store/tar.gz/refs/tags/v$pkgver"
         "uni-$_univer.tar.gz::https://codeload.github.com/tak0dan/UNI-pkg-manager/tar.gz/refs/tags/v$_univer")
-sha256sums=('e135ec26a3ebb0bb26219b6d4626caa5a2b821e18af0f847722bfafb3c231edc'
+sha256sums=('b9b16782128e52b71865ba90052a43bc79917af6e5ec911635daacd5937c20df'
             'aca8f0f364fa954bdc1c2285d8252a8eb879f896e215a9713e7da245a92071c2')
 
 prepare() {
@@ -35,7 +35,7 @@ package_uni-pkg() {
   install=uni-pkg.install
   pkgdesc="UNI: one engine for native package managers and extra sources, with a command line, a catalogue, add-ons and widgets"
   url="https://github.com/tak0dan/UNI-pkg-manager"
-  depends=('python' 'python-rapidfuzz' 'python-rich' 'polkit' 'libarchive' 'pacman')
+  depends=('python' 'python-rapidfuzz' 'python-rich' 'polkit' 'libarchive')
   conflicts=('uni-pkg-git')
   optdepends=('paru: install AUR packages'
               'yay: install AUR packages (alternative to paru)'
