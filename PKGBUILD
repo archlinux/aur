@@ -1,18 +1,18 @@
 # shellcheck shell=bash
 # -*- sh -*-
 
-#  Maintainer: Klaus Alexander Seiﬆrup <$(echo 0x1fd+d59decfa=40 | tr 0-9+a-f=x ka-i@p-u.l)>
+# Contributor: Klaus Alexander Seiﬆrup <$(echo 0x1fd+d59decfa=40 | tr 0-9+a-f=x ka-i@p-u.l)>
 # Contributor: Mantas <grawity at gmail dot com>
 
 pkgname=nncp
 pkgdesc='Node-to-Node Copy Protocol utilities for secure store-and-forward'
 pkgver=8.13.0
-pkgrel=3
+pkgrel=4
 url='http://www.nncpgo.org/'
 install='nncp.install'
 changelog="$pkgname.changelog"
 arch=('aarch64' 'x86_64')
-license=('GPL-3.0-or-later')  # SPDX-License-Identifier: GPL-3.0-or-later
+license=('GPL-3.0-or-later')
 makedepends=('go')
 depends=('glibc')
 optdepends=(
@@ -85,16 +85,16 @@ package() {
 
   ./install
 
-  install -vDm0644 "$srcdir/nncp.sysusers" \
+  install -Dm0644 "$srcdir/nncp.sysusers" \
     "$pkgdir/usr/lib/sysusers.d/nncp.conf"
-  install -vDm0644 "$srcdir/nncp.tmpfiles" \
+  install -Dm0644 "$srcdir/nncp.tmpfiles" \
     "$pkgdir/usr/lib/tmpfiles.d/nncp.conf"
 
   # TODO: nncp-caller
   # TODO: nncp-toss
   # TODO: nncp-check
   for _unit in nncp-{daemon,uucp@}.service nncp-uucp.socket; do
-    install -vDm0644 "$srcdir/$_unit" \
+    install -Dm0644 "$srcdir/$_unit" \
       "$pkgdir/usr/lib/systemd/system/$_unit"
   done
 }
