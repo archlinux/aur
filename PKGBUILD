@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=soldr
-pkgver=0.9.65
+pkgver=0.9.67
 pkgrel=1
 pkgdesc='leverage crgx and zccache to run Rust tools with cached results'
 arch=(x86_64)
@@ -14,7 +14,7 @@ makedepends=(cargo)
 checkdepends=(clang)
 _archive="$pkgname-$pkgver"
 source=("$url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('fa5ad96238f7b7d7805f85838cfc41377a5947a8c6a0f3d7162a1b5a7bc4ef82')
+sha256sums=('6aaa3148a30ff85b40eb1b99c5f18366a99ccc02d4270866f3dee9a2c3fb0645')
 
 _srcenv() {
 	cd "$_archive"
