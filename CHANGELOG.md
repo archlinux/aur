@@ -9,6 +9,14 @@ If this project saves you or your company time, consider [sponsoring](https://gi
 
 <!-- ## [Unreleased] -->
 
+## [2.27.4] - 2026-12-11
+
+### Changed
+- Create unit: allow to fix automatically the unit name
+
+### Fixed
+- Create unit: always load the created unit
+
 ## [2.27.3] - 2026-12-09
 
 ### Changed
