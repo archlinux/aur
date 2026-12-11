@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=pgstream-bin
-pkgver=1.6.0
+pkgver=1.7.0
 pkgrel=1
 pkgdesc='PostgreSQL replication with DDL changes (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ conflicts=('pgstream')
 _release="${url}/releases/download/v${pkgver}"
 source_x86_64=("pgstream-${pkgver}.linux.amd64::${_release}/pgstream.linux.amd64")
 source_aarch64=("pgstream-${pkgver}.linux.arm64::${_release}/pgstream.linux.arm64")
-sha256sums_x86_64=('f9da5d0c299139db5236b63bdbd5cc20f6e1267db989c51d6444f429150c158b')
-sha256sums_aarch64=('cd4cca3a4b6bd705a762bfdfcd1ac99c01189ec39048d607854e1068df40f969')
+sha256sums_x86_64=('f861de8223a5e42ccaa7205ef936c8e02d62a3e27384b4ae114a6578f74adcd8')
+sha256sums_aarch64=('049f2bf24b83c61c638212e76578f0b8c7a694c071fe67275d001df2a1ad7943')
 
 build() {
   install -m755 "pgstream-${pkgver}".linux.* pgstream
