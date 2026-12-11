@@ -1,6 +1,6 @@
 pkgbase = nvrlink-git
 	pkgdesc = Desktop client for Reolink-compatible NVRs: live view, playback and alerts (not affiliated with Reolink; development version)
-	pkgver = models.v1.r0.gb20b926
+	pkgver = 0.6.0.r0.gb588f73
 	pkgrel = 1
 	url = https://github.com/mruiz42/nvrlink
 	arch = x86_64
@@ -25,12 +25,13 @@ pkgbase = nvrlink-git
 	optdepends = intel-media-driver: hardware decoding on Intel
 	optdepends = libva-nvidia-driver: hardware decoding on NVIDIA
 	optdepends = gnome-keyring: remember the password (any Secret Service provider works, e.g. KWallet)
+	optdepends = xdg-desktop-portal: the "Load model file…" dialog for AI labels (plus a backend, e.g. xdg-desktop-portal-gtk or -kde)
 	provides = nvrlink
 	conflicts = nvrlink
 	options = !debug
 	source = nvrlink::git+https://github.com/mruiz42/nvrlink.git
 	source = nvrlink.desktop
 	sha256sums = SKIP
-	sha256sums = 73eab597f824af658b0651c755fee8eebd1d31e6e9d3672ce4f046f364f3a9e5
+	sha256sums = e3c3478a0862c9f40af647a234b7ce443e386082b2eb5ee4fc128b09d40df8f6
 
 pkgname = nvrlink-git

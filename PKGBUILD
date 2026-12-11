@@ -2,7 +2,7 @@
 
 pkgname=nvrlink-git
 _pkgname=nvrlink
-pkgver=models.v1.r0.gb20b926
+pkgver=0.6.0.r0.gb588f73
 pkgrel=1
 pkgdesc='Desktop client for Reolink-compatible NVRs: live view, playback and alerts (not affiliated with Reolink; development version)'
 arch=('x86_64' 'aarch64')
@@ -22,6 +22,7 @@ optdepends=(
   'intel-media-driver: hardware decoding on Intel'
   'libva-nvidia-driver: hardware decoding on NVIDIA'
   'gnome-keyring: remember the password (any Secret Service provider works, e.g. KWallet)'
+  'xdg-desktop-portal: the "Load model file…" dialog for AI labels (plus a backend, e.g. xdg-desktop-portal-gtk or -kde)'
 )
 provides=("$_pkgname")
 conflicts=("$_pkgname")
@@ -29,7 +30,7 @@ options=('!debug')  # release profile already strips symbols
 source=("$_pkgname::git+$url.git"
         "$_pkgname.desktop")
 sha256sums=('SKIP'
-            '73eab597f824af658b0651c755fee8eebd1d31e6e9d3672ce4f046f364f3a9e5')
+            'e3c3478a0862c9f40af647a234b7ce443e386082b2eb5ee4fc128b09d40df8f6')
 
 pkgver() {
   cd "$_pkgname"
@@ -61,6 +62,10 @@ package() {
   install -Dm755 "target/release/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 NOTICE.md "$pkgdir/usr/share/licenses/$pkgname/NOTICE.md"
-  install -Dm644 -t "$pkgdir/usr/share/doc/$_pkgname" README.md CHANGELOG.md
+  install -Dm644 -t "$pkgdir/usr/share/doc/$_pkgname" README.md CHANGELOG.md SECURITY.md
   install -Dm644 "$srcdir/$_pkgname.desktop" "$pkgdir/usr/share/applications/$_pkgname.desktop"
+  for s in 32 48 128 256; do
+    install -Dm644 "assets/icon/$s.png" \
+      "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/$_pkgname.png"
+  done
 }
