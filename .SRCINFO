@@ -1,13 +1,13 @@
 pkgbase = lucide-font
 	pkgdesc = Beautiful & consistent icon toolkit made by the community.
-	pkgver = 1.89.0
+	pkgver = 1.90.0
 	pkgrel = 1
 	url = https://lucide.dev
 	arch = any
 	license = ISC
-	source = lucide-font-1.89.0.zip::https://github.com/lucide-icons/lucide/releases/download/1.89.0/lucide-font-1.89.0.zip
-	source = LICENSE-1.89.0::https://raw.githubusercontent.com/lucide-icons/lucide/1.89.0/LICENSE
-	sha256sums = 3fdec16592a90b7475e0be544ae525c13c717af0d6b56d49fc2d11ec6eb2617b
+	source = lucide-font-1.90.0.zip::https://github.com/lucide-icons/lucide/releases/download/1.90.0/lucide-font-1.90.0.zip
+	source = LICENSE-1.90.0::https://raw.githubusercontent.com/lucide-icons/lucide/1.90.0/LICENSE
+	sha256sums = acef006125fdf9df7ce69b42dd54d3d21b3dc23e6b6bd01165d366dc3699c5f9
 	sha256sums = b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57
 
 pkgname = eot-lucide-font
