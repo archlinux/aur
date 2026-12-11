@@ -2,12 +2,13 @@
 
 pkgname=tui-samba
 pkgver=0.2.5
-pkgrel=1
+pkgrel=3
 pkgdesc="Terminal UI for Samba shares, permissions, and active connections"
 arch=('x86_64')
 url="https://github.com/tui-tools/tui-samba"
 license=('MIT')
-groups=('tui-tools')
+groups=('tui-suite')
+groups=('tui-suite')
 depends=('glibc')
 makedepends=('go>=1.27')
 optdepends=(
