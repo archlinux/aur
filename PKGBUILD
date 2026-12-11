@@ -2,8 +2,8 @@
 
 _pkgname=Stacks
 pkgname=stacks-game-git
-pkgver=1.0.r23.gfae575f
-pkgrel=1
+pkgver=1.0.0.r24.gaa561ab
+pkgrel=2
 pkgdesc="An UNO-style card game client built for the GNOME desktop"
 arch=('any')
 url="https://github.com/workonfire/Stacks"
@@ -35,7 +35,7 @@ pkgver() {
     if git describe --long --tags --abbrev=7 >/dev/null 2>&1; then
         git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
     else
-        printf "1.0.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+        printf "1.0.0.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
     fi
 }
 

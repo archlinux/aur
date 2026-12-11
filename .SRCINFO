@@ -1,7 +1,7 @@
 pkgbase = stacks-game-git
 	pkgdesc = An UNO-style card game client built for the GNOME desktop
-	pkgver = 1.0.r23.gfae575f
-	pkgrel = 1
+	pkgver = 1.0.0.r24.gaa561ab
+	pkgrel = 2
 	url = https://github.com/workonfire/Stacks
 	arch = any
 	license = MIT
