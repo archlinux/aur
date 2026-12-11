@@ -1,6 +1,6 @@
 pkgbase = camofox-browser-git
 	pkgdesc = Stealth browser for AI agents with advanced fingerprint spoofing (git version)
-	pkgver = r213.c9ea6f8
+	pkgver = r662.31376c2
 	pkgrel = 1
 	url = https://github.com/jo-inc/camofox-browser
 	arch = x86_64
@@ -22,6 +22,8 @@ pkgbase = camofox-browser-git
 	provides = camofox-browser
 	conflicts = camofox-browser
 	source = git+https://github.com/jo-inc/camofox-browser.git
-	md5sums = SKIP
+	source = camofox.service
+	sha256sums = SKIP
+	sha256sums = 731296af3739930a44719033756b7fa9fae59959d929990d21653e556fbfb70a
 
 pkgname = camofox-browser-git

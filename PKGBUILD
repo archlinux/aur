@@ -1,7 +1,7 @@
 # Maintainer: Enzo Fuke <projects@milesonerd.aleeas.com>
 
 pkgname=camofox-browser-git
-pkgver=r213.c9ea6f8
+pkgver=r662.31376c2
 pkgrel=1
 pkgdesc="Stealth browser for AI agents with advanced fingerprint spoofing (git version)"
 arch=('x86_64')
@@ -12,8 +12,10 @@ makedepends=('git' 'npm')
 provides=('camofox-browser')
 conflicts=('camofox-browser')
 
-source=("git+https://github.com/jo-inc/camofox-browser.git")
-md5sums=('SKIP')
+source=("git+https://github.com/jo-inc/camofox-browser.git"
+        "camofox.service")
+sha256sums=('SKIP'
+            '731296af3739930a44719033756b7fa9fae59959d929990d21653e556fbfb70a')
 
 pkgver() {
   cd "$srcdir/camofox-browser"
@@ -30,14 +32,17 @@ package() {
   cd "$srcdir/camofox-browser"
 
   install -dm755 "$pkgdir/usr/lib/camofox-browser"
-  cp -r * "$pkgdir/usr/lib/camofox-browser"
+  cp -r . "$pkgdir/usr/lib/camofox-browser"
   
   rm -rf "$pkgdir/usr/lib/camofox-browser/.git" \
-		 "$pkgdir/usr/lib/camofox-browser/node_modules/.cache"
+	 "$pkgdir/usr/lib/camofox-browser/node_modules/.cache"
 		 
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 
+  install -Dm644 "$srcdir/camofox.service" "$pkgdir/usr/lib/systemd/user/camofox.service"
+
   install -dm755 "$pkgdir/usr/bin"
+
   cat <<EOF > "$pkgdir/usr/bin/camofox-browser"
 #!/bin/bash
 cd /usr/lib/camofox-browser

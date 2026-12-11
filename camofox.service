@@ -1,0 +1,14 @@
+[Unit]
+Description=Camofox Browser Server for AI Agents
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/camofox-browser
+Restart=on-failure
+RestartSec=5
+Environment=NODE_ENV=production
+EnvironmentFile=-%h/.config/camofox/env
+
+[Install]
+WantedBy=default.target
