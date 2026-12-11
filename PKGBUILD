@@ -4,7 +4,7 @@
 : "${MAKEPKG_MATLAB_ROOT:=${MAKEPKG_MATLAB_PREFIX}/MATLAB}"
 
 pkgname="matlab-mcp-server"
-pkgver=0.16.2
+pkgver=0.17.0
 pkgrel=1
 pkgdesc="Run MATLAB® using AI applications with the official MATLAB MCP Server from MathWorks®"
 arch=(
@@ -17,7 +17,7 @@ license=(
 )
 depends=(
   'glibc'
-  'matlab-release>=R2020b'
+  'matlab-release>=R2021a'
   'sh'
 )
 makedepends=(
@@ -39,7 +39,7 @@ source=(
   "${pkgname}.sh"
   # "${pkgname}_disable_telemetry.patch"
 )
-sha256sums=('9494adcbc0e29ebf79cd0888dab9b1966bd56a8e4ec02e9525e7861ea8c6b70f'
+sha256sums=('4851cabf05c78e4d11c7cdaab5ae8daf57ba4d23a004291e32779ed1b1c130e6'
             'baf366fb285ace6191a4abef69f003b3135c16ff9df043b274abaa4edc8df1bf')
 
 prepare() {

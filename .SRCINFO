@@ -1,6 +1,6 @@
 pkgbase = matlab-mcp-server
 	pkgdesc = Run MATLAB® using AI applications with the official MATLAB MCP Server from MathWorks®
-	pkgver = 0.16.2
+	pkgver = 0.17.0
 	pkgrel = 1
 	url = https://www.mathworks.com/products/matlab-mcp-server.html
 	arch = x86_64
@@ -8,14 +8,14 @@ pkgbase = matlab-mcp-server
 	makedepends = go
 	makedepends = git
 	depends = glibc
-	depends = matlab-release>=R2020b
+	depends = matlab-release>=R2021a
 	depends = sh
-	provides = matlab-mcp-core-server=0.16.2
+	provides = matlab-mcp-core-server=0.17.0
 	conflicts = matlab-mcp-core-server
 	replaces = matlab-mcp-core-server<=0.11.0-1
-	source = matlab-mcp-server::git+https://github.com/matlab/matlab-mcp-server.git#tag=v0.16.2
+	source = matlab-mcp-server::git+https://github.com/matlab/matlab-mcp-server.git#tag=v0.17.0
 	source = matlab-mcp-server.sh
-	sha256sums = 9494adcbc0e29ebf79cd0888dab9b1966bd56a8e4ec02e9525e7861ea8c6b70f
+	sha256sums = 4851cabf05c78e4d11c7cdaab5ae8daf57ba4d23a004291e32779ed1b1c130e6
 	sha256sums = baf366fb285ace6191a4abef69f003b3135c16ff9df043b274abaa4edc8df1bf
 
 pkgname = matlab-mcp-server
