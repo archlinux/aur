@@ -1,8 +1,8 @@
 pkgbase = bixsync-bin
-	pkgdesc = Peer-to-peer local network file synchronization tool
+	pkgdesc = A lightweight, peer-to-peer LAN folder synchronization tool written in Rust
 	pkgver = 2.30.11
 	pkgrel = 1
-	url = https://bixsync.vercel.app/
+	url = https://github.com/BIGBEASTISHANK/BixSync
 	arch = x86_64
 	license = GPL-3.0-only
 	depends = glibc
