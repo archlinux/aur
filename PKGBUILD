@@ -5,7 +5,7 @@ _pkgname=tmpo
 pkgname=${_pkgname}-bin
 pkgdesc="A minimal CLI time tracker for developers"
 
-pkgver=0.10.3
+pkgver=0.10.4
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -22,8 +22,8 @@ conflicts=("${_pkgname}")
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('9392664bfc904e10458763ea86214e1357b219a28357c714594e67c7605703ff')
-sha256sums_aarch64=('0777a048cf3a56855790c0cbac8474bc229207b294ea38460cc21383322009a5')
+sha256sums_x86_64=('f0b415cbe50c331b6d9820824cadfad0c46543a161dc2c7c2a59398146928b47')
+sha256sums_aarch64=('3e0e0b9e3a11a84f6352e11f4e3f5851192d89fd28e0597aff0f1c7aca82e5a6')
 
 
 package() {
