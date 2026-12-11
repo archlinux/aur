@@ -2,8 +2,8 @@
 
 pkgname=wshowkeys-mao-git
 _pkgname=wshowkeys
-pkgver=6d28cbe4
-pkgrel=1.4
+pkgver=0.1.1.r0.g35d7076
+pkgrel=1
 pkgdesc='Displays keys being pressed on a Wayland session for DreamMaoMao fork'
 arch=('x86_64' 'armv7h' 'aarch64')
 url='https://github.com/DreamMaoMao/wshowkeys'
@@ -19,7 +19,7 @@ pkgver() {
     cd "$srcdir/$_pkgname"
 
     ( set -o pipefail
-      git describe --long 2>/dev/null | sed 's/\([^-]*-g\)/r\1/;s/-/./g' ||
+      git describe --long --tags --abbrev=7 2>/dev/null | sed 's/\([^-]*-g\)/r\1/;s/-/./g' ||
       printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
     )
 }
