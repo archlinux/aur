@@ -1,6 +1,6 @@
 pkgbase = patchy-image-editor-bin
 	pkgdesc = PSD-oriented image editor repackaged from the upstream Flatpak bundle
-	pkgver = 1.50
+	pkgver = 1.51
 	pkgrel = 1
 	url = https://github.com/SethRobinson/Patchy
 	arch = x86_64
@@ -12,13 +12,13 @@ pkgbase = patchy-image-editor-bin
 	depends = qt6-svg
 	optdepends = kimageformats: additional image formats, including HEIC/HEIF
 	optdepends = libheif: HEIC/HEIF codec support
-	provides = patchy-image-editor=1.50
+	provides = patchy-image-editor=1.51
 	conflicts = patchy-image-editor-git
 	options = !debug
 	options = !strip
-	source = PatchyLinux-1.50.flatpak::https://github.com/SethRobinson/Patchy/releases/download/v1.50/PatchyLinux.flatpak
+	source = PatchyLinux-1.51.flatpak::https://github.com/SethRobinson/Patchy/releases/download/v1.51/PatchyLinux.flatpak
 	source = LICENSE
-	sha256sums = 8be1a03661200bb1dd58995c8d84cf1a9ebd0af54bc4436973b2c2b192305a69
+	sha256sums = 9baa2be59802219e66858d3cbcf59c2ea6151be84af9de1d0541c199ab119d4d
 	sha256sums = bbc50c8c376e0e5980939be7df6769feed1a30289c7efc6391b204dfb15de88d
 
 pkgname = patchy-image-editor-bin
