@@ -1,10 +1,10 @@
 pkgbase = tui-users
 	pkgdesc = Terminal UI for local accounts, groups, authorized keys, and sudo
 	pkgver = 1.0.0
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/tui-tools/tui-users
 	arch = x86_64
-	groups = tui-tools
+	groups = tui-suite
 	license = MIT
 	makedepends = go>=1.27
 	depends = glibc
