@@ -1,0 +1,19 @@
+pkgbase = sneakernet-git
+	pkgdesc = System for securely sending digital messages to other people without using the Internet.
+	pkgver = r128.85a14a4
+	pkgrel = 1
+	url = https://git.sr.ht/~sircmpwn/sneakernet
+	arch = any
+	license = EUPL-1.2
+	makedepends = git
+	depends = hare
+	depends = hare-ev
+	depends = hare-message
+	provides = sneakernet
+	conflicts = sneakernet
+	source = git+https://git.sr.ht/~sircmpwn/sneakernet
+	source = sneakerd.service
+	sha256sums = SKIP
+	sha256sums = 2f142c7a5f9e7242a79d4be8da8d866e505121f4f5c302ea96d83418b38efc8c
+
+pkgname = sneakernet-git

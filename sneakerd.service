@@ -1,0 +1,8 @@
+[Unit]
+Description=Sneakernet Daemon
+
+[Service]
+ExecStart=/usr/bin/sneakerd
+
+[Install]
+WantedBy=default.target
