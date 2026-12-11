@@ -1,6 +1,6 @@
 pkgbase = dbx
 	pkgdesc = Open-source database management tool (Tauri-based)
-	pkgver = 0.6.78
+	pkgver = 0.6.79
 	pkgrel = 1
 	url = https://github.com/t8y2/dbx
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = dbx
 	conflicts = dbx-bin
 	options = !lto
 	options = !debug
-	source = dbx-0.6.78.tar.gz::https://github.com/t8y2/dbx/archive/refs/tags/v0.6.78.tar.gz
-	sha256sums = 8e5324b71dc0ec87b50d90ea2b9bf91802dc53f2f76a7f6900c646783e1a1ff4
+	source = dbx-0.6.79.tar.gz::https://github.com/t8y2/dbx/archive/refs/tags/v0.6.79.tar.gz
+	sha256sums = 7931c0665224f23644db468c6c60172b3e12afd4157d8b2c866aeb12aa5d6837
 
 pkgname = dbx
