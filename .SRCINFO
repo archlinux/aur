@@ -1,6 +1,6 @@
 pkgbase = tiny-engineer-git
 	pkgdesc = CLI for the Tiny Engineer desk robot: IDE hooks, animations and audio over HTTP or USB serial (git)
-	pkgver = 0.4.1.r15.gb43d46d
+	pkgver = 0.5.0.r25.gc83a48d
 	pkgrel = 1
 	url = https://github.com/jamro/tiny-engineer
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = tiny-engineer-git
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
-	provides = tiny-engineer=0.4.1
+	provides = tiny-engineer=0.5.0
 	conflicts = tiny-engineer
 	options = !strip
 	options = !debug

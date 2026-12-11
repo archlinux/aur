@@ -3,7 +3,7 @@
 pkgname=tiny-engineer-git
 _pkgname=tiny-engineer
 _subdir=packages/tiny-engineer-cli
-pkgver=0.4.1.r15.gb43d46d
+pkgver=0.5.0.r25.gc83a48d
 pkgrel=1
 pkgdesc='CLI for the Tiny Engineer desk robot: IDE hooks, animations and audio over HTTP or USB serial (git)'
 arch=('x86_64' 'aarch64')
