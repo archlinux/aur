@@ -1,0 +1,107 @@
+# openchamber-desktop-bin
+# depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) from OpenChamber 2.9.1 amd64 deb, resolved against core+extra 2026-12-11
+pkgname=openchamber-desktop-bin
+pkgver=2.9.1
+pkgrel=2
+pkgdesc="Agentic Development Environment based on OpenCode AI agent"
+arch=('x86_64')
+url="https://openchamber.dev"
+license=('MIT')
+depends=('alsa-lib'
+         'at-spi2-core'
+         'cairo'
+         'dbus'
+         'expat'
+         'fontconfig'
+         'glib2'
+         'gtk3'
+         'hicolor-icon-theme'
+         'libcups'
+         'libgcc'
+         'libglvnd'
+         'libnotify'
+         'libsecret'
+         'libstdc++'
+         'libx11'
+         'libxcb'
+         'libxcomposite'
+         'libxdamage'
+         'libxext'
+         'libxfixes'
+         'libxkbcommon'
+         'libxrandr'
+         'mesa'
+         'nspr'
+         'nss'
+         'pango'
+         'systemd-libs'
+         'xdg-utils')
+conflicts=('openchamber-bin'
+           'openchamber-desktop'
+           'openchamber-desktop-appimage'
+           'openchamber-desktop-git')
+optdepends=('dunst: org.freedesktop.Notifications daemon for sessions without one'
+            'gnome-keyring: org.freedesktop.secrets credential storage'
+            'gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray host on GNOME'
+            'kwallet: org.freedesktop.secrets KDE Secret Service provider'
+            'plasma-desktop: org.kde.StatusNotifierItem tray host on KDE Plasma'
+            'waybar: org.kde.StatusNotifierItem tray host on wlroots compositors'
+            'xdg-desktop-portal: org.freedesktop.portal.FileChooser file dialogs, screen cast and settings')
+options=('!strip' '!debug')
+makedepends=('patchelf'
+             'xz')
+source=("OpenChamber-${pkgver}-linux-amd64.deb::https://github.com/openchamber/openchamber/releases/download/v${pkgver}/OpenChamber-${pkgver}-linux-amd64.deb"
+        "LICENSE::https://raw.githubusercontent.com/openchamber/openchamber/v${pkgver}/LICENSE")
+sha256sums=('27b52c9fa415c44ce8b6017b5694832798b631ef36efaf7a92943d4fde568280'
+            '1f6e869a3feff6b4eb07907afc89176562b1f4324389f163d9fd94f09864b44e')
+prepare() {
+    local deb="${srcdir}/OpenChamber-${pkgver}-linux-amd64.deb"
+    rm -rf "${srcdir}/extract"
+    mkdir -p "${srcdir}/extract"
+    ar x --output "${srcdir}/extract" "$deb"
+    for c in "${srcdir}/extract"/control.tar.*; do tar -xf "$c" -C "${srcdir}/extract"; done
+    for c in "${srcdir}/extract"/data.tar.*; do tar -xf "$c" -C "${srcdir}/extract"; done
+
+    shipped=$(sed -n 's/^Version:[[:space:]]*//p' "${srcdir}/extract/control" | head -n 1)
+    if [ "$shipped" != "$pkgver" ]; then
+        printf 'payload is version %s, pkgver is %s\n' "${shipped:-unknown}" "$pkgver" >&2
+        return 1
+    fi
+    if [ ! -x "${srcdir}/extract/opt/OpenChamber/openchamber" ]; then
+        printf 'payload has no executable opt/OpenChamber/openchamber\n' >&2
+        return 1
+    fi
+
+    find "${srcdir}/extract/opt/OpenChamber/resources/app.asar.unpacked" -type f \
+        \( -name '*.node' -o -name '*.so' \) \
+        -exec patchelf --set-rpath '$ORIGIN' {} +
+}
+package() {
+    install -dm755 "${pkgdir}/opt/${pkgname}"
+    cp -a "${srcdir}/extract/opt/OpenChamber/." "${pkgdir}/opt/${pkgname}/"
+    rm -f "${pkgdir}/opt/${pkgname}/chrome-sandbox" \
+          "${pkgdir}/opt/${pkgname}/resources/package-type" \
+          "${pkgdir}/opt/${pkgname}/resources/apparmor-profile"
+
+    install -dm755 "${pkgdir}/usr/bin"
+    cat > "${pkgdir}/usr/bin/openchamber-desktop" <<'WRAPPER_EOF'
+#!/bin/sh
+exec /opt/openchamber-desktop-bin/openchamber "$@"
+WRAPPER_EOF
+    chmod 755 "${pkgdir}/usr/bin/openchamber-desktop"
+
+    install -Dm644 "${srcdir}/extract/usr/share/applications/openchamber.desktop" \
+        "${pkgdir}/usr/share/applications/openchamber-desktop.desktop"
+    sed -i \
+        -e 's|^Exec=.*|Exec=openchamber-desktop %U|' \
+        -e 's|^Comment=.*|Comment=Agentic Development Environment based on OpenCode AI agent|' \
+        -e '/^Exec=/a MimeType=x-scheme-handler/openchamber;' \
+        "${pkgdir}/usr/share/applications/openchamber-desktop.desktop"
+
+    install -Dm644 "${srcdir}/extract/usr/share/icons/hicolor/512x512/apps/openchamber.png" \
+        "${pkgdir}/usr/share/icons/hicolor/512x512/apps/openchamber.png"
+    install -Dm644 "${srcdir}/extract/usr/share/icons/hicolor/512x512/apps/openchamber.png" \
+        "${pkgdir}/usr/share/pixmaps/openchamber.png"
+
+    install -Dm644 "${srcdir}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}
