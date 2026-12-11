@@ -1,0 +1,21 @@
+pkgbase = fb2cng
+	pkgdesc = Unified converter of FB2 files to EPUB2/3, KEPUB, AZW3, AZW8/KFX, PDF, TXT/MD
+	pkgver = 2.1.1
+	pkgrel = 1
+	url = https://github.com/rupor-github/fb2cng
+	arch = x86_64
+	arch = aarch64
+	arch = i686
+	license = GPL-3.0-only
+	makedepends = go
+	makedepends = git
+	makedepends = curl
+	makedepends = unzip
+	makedepends = wget
+	depends = glibc
+	provides = fbc
+	conflicts = fb2converter-bin
+	source = git+https://github.com/rupor-github/fb2cng.git#tag=v2.1.1
+	sha256sums = cbf6539cfc7ab1e8874b476179faccb78e0243ff5367c14c967e96b7270b3750
+
+pkgname = fb2cng
