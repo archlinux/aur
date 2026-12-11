@@ -2,7 +2,7 @@
 # Co-developer: Claude (Anthropic)
 
 pkgname=mindforge
-pkgver=0.1.13
+pkgver=0.1.14
 pkgrel=1
 pkgdesc="A working agreement between you and your AI assistant that does not decay: tiered context, explicit triggers, a closeout that can't be forgotten. Any Linux distribution, no desktop needed: a terminal tool (bash)"
 arch=('any')
@@ -17,7 +17,7 @@ optdepends=('github-cli: checks that a queued task'"'"'s issue is still open (ro
 checkdepends=('python')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz"
         "${pkgname}-${pkgver}.tar.gz.asc::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz.asc")
-sha256sums=('a536cfe40868641f18732dfc7f2378444a947fd095d1fc335416fdc09bfde8eb'
+sha256sums=('f520c925b5c57cd799c57221893c482d21be58ec4473a1f3ebf462d13df00f48'
             'SKIP')
 # Javier (jetomev) release-signing key — import via:
 #   curl -s https://github.com/jetomev.gpg | gpg --import
