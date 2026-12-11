@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A cross-platform TUI directory comparison tool"
 
-pkgver=0.15.1
+pkgver=0.16.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('a8cb5445b0ce5e480bb7d0c36920065eb496bd80c87acc70724f54c18f473161')
-sha256sums_aarch64=('922317b19c94a7366b26a6d5e466fe44f4ba06bda3ff36b7a6b0481d4664f075')
+sha256sums_x86_64=('0a0b3f8fc60f9c7d97b0244e4dd89d1a81e9d39e0a97d61b1a5b2ee7bbf885eb')
+sha256sums_aarch64=('05f7e55c4b20d81817f6ed60fdc5013d221ae981c21fb1225a46ffdce8a2faeb')
 
 
 case ${CARCH} in
