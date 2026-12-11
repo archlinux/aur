@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Panda Reader
+Comment=A fast, local-first RSS reader
+Exec=panda-reader
+Icon=panda-reader
+Terminal=false
+Categories=Network;News;Feed;
+Keywords=rss;atom;feed;news;reader;miniflux;freshrss;
+StartupWMClass=panda-reader
