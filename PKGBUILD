@@ -3,7 +3,7 @@
 # Contributor: frichtlm <frichtlm@gmail.com>
 
 _pkgname=bindr
-_pkgver=0.1.3
+_pkgver=0.2.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -21,8 +21,8 @@ optdepends=(
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('e18d3b4d2abf54bcd69b9c11a5785fe3')
-b2sums=('f50ea0e9bcf08adaf50014278683ec3a3a9806524b663c36379a84c64448ce4ca66b0aa294ca08605a302cb5aa36f6d40cae149d29cc8329ea51ba29650f08c0')
+md5sums=('32d4855d62b4ea9c3f467fbe10e65508')
+b2sums=('0ef533bb4d1b0aaec48d453292b0f717c1419ce8daae3a39ce66f0c96d13f8631d90ed76972a7cbce5020e71a9fe523ebcc2d59f9e1fe6f4fc1521bf9cf0e26f')
 
 build() {
   mkdir build
