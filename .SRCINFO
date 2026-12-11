@@ -1,6 +1,6 @@
 pkgbase = boomerangz-bin
 	pkgdesc = Property-driven ZFS snapshot and replication manager (prebuilt binary)
-	pkgver = 0.4.3
+	pkgver = 0.4.4
 	pkgrel = 1
 	url = https://github.com/pdf/boomerangz
 	install = boomerangz.install
@@ -12,9 +12,9 @@ pkgbase = boomerangz-bin
 	provides = boomerangz
 	conflicts = boomerangz
 	backup = etc/boomerangz/config.toml
-	source_aarch64 = boomerangz-bin_0.4.3_aarch64.tar.gz::https://github.com/pdf/boomerangz/releases/download/v0.4.3/boomerangz-v0.4.3-linux-arm64.tar.gz
-	sha256sums_aarch64 = 0b3346e3398bae239cd888ffcfc922e41154e196dd9f33c25ca5b48ca2dc796b
-	source_x86_64 = boomerangz-bin_0.4.3_x86_64.tar.gz::https://github.com/pdf/boomerangz/releases/download/v0.4.3/boomerangz-v0.4.3-linux-amd64.tar.gz
-	sha256sums_x86_64 = 4e07f8b80e746e80e4324ae69ca3762c98517efdf644f2085a325b649bff0778
+	source_aarch64 = boomerangz-bin_0.4.4_aarch64.tar.gz::https://github.com/pdf/boomerangz/releases/download/v0.4.4/boomerangz-v0.4.4-linux-arm64.tar.gz
+	sha256sums_aarch64 = b423b9689cd4e4e8d8876e526b50a3bc1c99f7a0925a57ed3614dbd32701c503
+	source_x86_64 = boomerangz-bin_0.4.4_x86_64.tar.gz::https://github.com/pdf/boomerangz/releases/download/v0.4.4/boomerangz-v0.4.4-linux-amd64.tar.gz
+	sha256sums_x86_64 = ff32d9535f0545d2633195d5a780fdf651430f016454e6922cb34b38c6e19f63
 
 pkgname = boomerangz-bin
