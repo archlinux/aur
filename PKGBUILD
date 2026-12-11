@@ -21,7 +21,7 @@ pkgname=(
   skwir-poppler skwir-mupdf skwir skwir-full skwir-mermaid skwir-math
   skwir-minimal
 )
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=1
 pkgdesc='An augmented file manager, for humans and agents'
 arch=('x86_64' 'aarch64')
@@ -45,7 +45,7 @@ source_x86_64=("pdfium-linux-x64-$_pdfium.tgz::https://github.com/bblanchon/pdfi
 source_aarch64=("pdfium-linux-arm64-$_pdfium.tgz::https://github.com/bblanchon/pdfium-binaries/releases/download/chromium%2F$_pdfium/pdfium-linux-arm64.tgz")
 # skwir's: filled by aur-prepare after the release tag is pushed; PDFium's: as
 # tools/package/pdfium.lock pins them.
-sha256sums=('4c95d9024067e39f332b8b083e3d046116ca1bc087a58c30b53c0e0acaf932fb')
+sha256sums=('1af19e5cc163286f3295eb4f958e530733ede6d7a6f22fc279474d0aa4e5a906')
 sha256sums_x86_64=('e1c3ce6e270cb5e0c20816b379ad9f2c1309972697c505f508de92bf5e7d6659')
 sha256sums_aarch64=('8b8818f2ec57d1b213d952ca6d7f0ffeca9d0110487d0e20ad83ba918bc92efa')
 
