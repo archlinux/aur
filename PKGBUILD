@@ -4,7 +4,7 @@
 # Contributor: envolution
 
 pkgname=harsh-bin
-pkgver=0.14.5
+pkgver=0.14.7
 pkgrel=1
 pkgdesc="CLI habit tracking for geeks"
 
@@ -16,7 +16,7 @@ provides=('harsh')
 conflicts=('harsh')
 
 source_x86_64=("${pkgname}-${pkgver}.tgz::${url}/releases/download/v${pkgver}/harsh_Linux_${arch[0]}.tar.gz")
-sha256sums_x86_64=('58baba31bdcd0ad4eced0a20b877a10d683d280bea5812ae58a1197bbb8ad909')
+sha256sums_x86_64=('7706c85165d83f549146abba5e35b22d002d082bcdb91c9f9dc7028a239935bf')
 
 package() {
     install -Dm755 harsh -t "${pkgdir}/usr/bin/"
