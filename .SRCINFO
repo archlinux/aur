@@ -1,6 +1,6 @@
 pkgbase = openkermit
 	pkgdesc = Portable network and serial communication and automation software
-	pkgver = 11.1.522
+	pkgver = 11.1.523
 	pkgrel = 1
 	url = https://github.com/OpenKermit/ckermit
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = openkermit
 	depends = openssl
 	depends = pam
 	conflicts = ckermit
-	source = openkermit-11.1.522.tar.gz::https://github.com/OpenKermit/ckermit/archive/refs/tags/v11.1.522.tar.gz
-	sha256sums = 0adec2faaefc43fc793466e57da7a4d596499cfcdc46adb4e36a79fc853d881a
+	source = openkermit-11.1.523.tar.gz::https://github.com/OpenKermit/ckermit/archive/refs/tags/v11.1.523.tar.gz
+	sha256sums = 9fcc0e763def5b7c22a49599ab0ac00e0cf9e9475e79d7e2992a5fc68217db68
 
 pkgname = openkermit
