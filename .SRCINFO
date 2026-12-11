@@ -1,7 +1,7 @@
 pkgbase = romacs-bin
 	pkgdesc = Extensible text editor (prebuilt binary)
 	pkgver = 0.1.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/romacs-org/romacs
 	arch = x86_64
 	license = GPL-3.0-only
@@ -12,6 +12,8 @@ pkgbase = romacs-bin
 	options = !strip
 	options = !debug
 	source = romacs-0.1.2-linux-x86_64.tar.gz::https://github.com/romacs-org/romacs/releases/download/v0.1.2/romacs-x86_64-linux.tar.gz
+	source = romacs.sh
 	sha256sums = fb433bc19a756292087f8aa3128b15840d9ba0fd87a3d60d1cafe481323da202
+	sha256sums = ceb74df3be332f0c6f2f5b5ca96cbc476c70603c45a8b8b64091ab90db0ec5b7
 
 pkgname = romacs-bin
