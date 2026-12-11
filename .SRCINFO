@@ -1,0 +1,15 @@
+pkgbase = inifra-bin
+	pkgdesc = A lightweight Rust CLI for managing reusable project templates, conventions, and presets with an interactive terminal interface
+	pkgver = 0.9.0
+	pkgrel = 1
+	url = https://github.com/Slyverr/inifra
+	arch = x86_64
+	license = Apache-2.0
+	license = MIT
+	provides = inifra
+	conflicts = inifra
+	options = !strip
+	source_x86_64 = inifra-x86_64-0.9.0.tgz::https://github.com/Slyverr/inifra/releases/download/v0.9.0/inifra-v0.9.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = a761cf0088315f3c26aac83d541f2d33148d412693fa29b09dd1cfafd92550a6
+
+pkgname = inifra-bin

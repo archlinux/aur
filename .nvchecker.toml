@@ -1,0 +1,5 @@
+[inifra-bin]
+source = "github"
+github = "Slyverr/inifra"
+use_latest_release = true
+prefix = "v"
