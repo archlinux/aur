@@ -1,6 +1,6 @@
 pkgbase = lumen-hue
 	pkgdesc = Desktop control for Philips Hue lights (local CLIP v2 API), with screen-sync ambilight
-	pkgver = 1.1.0
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/PierreSylla/Lumen
 	arch = any
@@ -23,9 +23,9 @@ pkgbase = lumen-hue
 	optdepends = xdg-desktop-portal: screen sync capture through the desktop portal
 	optdepends = ffmpeg: screen sync capture on X11
 	optdepends = avahi: find the bridge on the local network and follow it across IP changes
-	source = https://files.pythonhosted.org/packages/source/l/lumen_hue/lumen_hue-1.1.0.tar.gz
-	source = lumen.desktop::https://raw.githubusercontent.com/PierreSylla/Lumen/v1.1.0/packaging/lumen.desktop
-	sha256sums = 1838c53b77e80a8ee463697420e24bfbcd69668f270b8691ee892af649fbddd3
+	source = https://files.pythonhosted.org/packages/source/l/lumen_hue/lumen_hue-1.2.0.tar.gz
+	source = lumen.desktop::https://raw.githubusercontent.com/PierreSylla/Lumen/v1.2.0/packaging/lumen.desktop
+	sha256sums = 264fc08dcf6d75c336d0ed22d9cd234fb0dbc8d3917085b9805f8b2ff32cb23a
 	sha256sums = 027c1b5249182591170ed42c531ae16268fa1e18f92f9156ae3d286017a05cf1
 
 pkgname = lumen-hue

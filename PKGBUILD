@@ -1,7 +1,7 @@
 # Maintainer: Pierre Sylla
 
 pkgname=lumen-hue
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="Desktop control for Philips Hue lights (local CLIP v2 API), with screen-sync ambilight"
 arch=('any')
@@ -31,7 +31,7 @@ source=(
   "https://files.pythonhosted.org/packages/source/l/lumen_hue/lumen_hue-$pkgver.tar.gz"
   "lumen.desktop::https://raw.githubusercontent.com/PierreSylla/Lumen/v$pkgver/packaging/lumen.desktop"
 )
-sha256sums=('1838c53b77e80a8ee463697420e24bfbcd69668f270b8691ee892af649fbddd3'
+sha256sums=('264fc08dcf6d75c336d0ed22d9cd234fb0dbc8d3917085b9805f8b2ff32cb23a'
             '027c1b5249182591170ed42c531ae16268fa1e18f92f9156ae3d286017a05cf1')
 
 build() {
