@@ -2,7 +2,7 @@
 # Installs the prebuilt soroi-notes binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-notes-bin
 _app=soroi-notes
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="Notes: pages, links, tasks and images saved on this computer, with optional Soroi sync (prebuilt binary)"
 arch=('x86_64')
@@ -16,7 +16,7 @@ provides=('soroi-notes')
 conflicts=('soroi-notes')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('521056bd8c28ca4c97bf428b4cd8109a4fe69bad5c2eb1d2ac96d4b2b21431ed')
+sha256sums_x86_64=('38d6f446519c83e2fa9b1645c2a443f61444cece30acda89c540d440134d75e5')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
