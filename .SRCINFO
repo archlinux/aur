@@ -1,6 +1,6 @@
 pkgbase = plaintext-desktop-bin
 	pkgdesc = Password manager that encrypts your vaults on your devices before any server sees them
-	pkgver = 0.1.8_test.263
+	pkgver = 0.1.8_test.264
 	pkgrel = 1
 	url = https://getplaintext.org
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = plaintext-desktop-bin
 	conflicts = plaintext-desktop
 	options = !debug
 	options = !strip
-	source_x86_64 = plaintext-linux-0.1.8-test.263-1-x86_64.tar.gz::https://github.com/backmeupplz/plaintext/releases/download/apps-0.1.8-test.263/plaintext-linux-0.1.8-test.263-x86_64.tar.gz
-	sha256sums_x86_64 = 998bb78dbf85b80ff1d16da442d5fe6d32c5437a1e0d7921633b919a4223fd50
+	source_x86_64 = plaintext-linux-0.1.8-test.264-1-x86_64.tar.gz::https://github.com/backmeupplz/plaintext/releases/download/apps-0.1.8-test.264/plaintext-linux-0.1.8-test.264-x86_64.tar.gz
+	sha256sums_x86_64 = 191c3540a39e4c9e540248e3735981e949f497e0d833d23ab5a590c0c825c405
 
 pkgname = plaintext-desktop-bin
