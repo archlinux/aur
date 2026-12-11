@@ -1,6 +1,6 @@
 pkgbase = yet-another-electron-term
 	pkgdesc = All-in-one remote connection manager. SSH/Telnet/WinRM/Serial terminals, SCP/FTP/SMB/WebDav/S3 file explorer, VNC/SPICE/RDP remote desktop.
-	pkgver = 8.1.0
+	pkgver = 8.2.0
 	pkgrel = 1
 	url = https://github.com/invince/YAET
 	arch = any
@@ -15,10 +15,10 @@ pkgbase = yet-another-electron-term
 	depends = python
 	depends = libsecret
 	depends = nodejs
-	source = yet-another-electron-term-8.1.0.tar.gz::https://github.com/invince/YAET/archive/refs/tags/v8.1.0.tar.gz
+	source = yet-another-electron-term-8.2.0.tar.gz::https://github.com/invince/YAET/archive/refs/tags/v8.2.0.tar.gz
 	source = yet-another-electron-term.js
 	source = yet-another-electron-term.sh
-	sha256sums = 8f7e2fbd721b42967f2b700de51ba69cac0665fe5e937f2f0087924d95eba979
+	sha256sums = ebb4d1d740458d39d41bb04a37ba2ebed2964fe7ff599499c31042a5566b39e0
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 

@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=yet-another-electron-term
 _pkgname=YAET
-pkgver=8.1.0
+pkgver=8.2.0
 _electronversion=42
 _nodeversion=24
 pkgrel=1
@@ -27,9 +27,9 @@ source=(
 	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('8f7e2fbd721b42967f2b700de51ba69cac0665fe5e937f2f0087924d95eba979'
-			'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
-			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums=('ebb4d1d740458d39d41bb04a37ba2ebed2964fe7ff599499c31042a5566b39e0'
+            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
 	printf '%s\n' "${srcdir}/${_pkgname}-${pkgver}"
 }
