@@ -1,5 +1,5 @@
 pkgname=kathara
-pkgver=3.8.3
+pkgver=3.9.0
 pkgrel=1
 pkgdesc="A lightweight container-based network emulation tool."
 arch=('any')
@@ -7,6 +7,7 @@ url="https://www.kathara.org/"
 license=('GPL3')
 install="kathara.install"
 changelog="kathara.changelog"
+options=('!debug')
 makedepends=(
 	'python'
     'chrpath'
@@ -33,7 +34,7 @@ build() {
   cd $srcdir/Kathara-$pkgver/docs && make roff-build
   cd $srcdir/Kathara-$pkgver/scripts/autocompletion/ && $srcdir/venv/bin/python generate_autocompletion.py $srcdir/Kathara-$pkgver/scripts/autocompletion/kathara.bash-completion
   cd $srcdir/Kathara-$pkgver/ && $srcdir/venv/bin/python -m pytest tests
-  cp $srcdir/Kathara-$pkgver/scripts/Linux-Pkg/kathara.spec $srcdir/Kathara-$pkgver/src/
+  cp $srcdir/Kathara-$pkgver/scripts/common/* $srcdir/Kathara-$pkgver/src/
   cd $srcdir/Kathara-$pkgver/src/ && $srcdir/venv/bin/pyinstaller --distpath=./kathara.dist --workpath=./kathara.build kathara.spec
 }
 
