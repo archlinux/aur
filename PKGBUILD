@@ -4,7 +4,7 @@
 # Contributor: piernov <piernov nospamat piernov nospamdot org>
 
 pkgname=flexbv6-bin
-pkgver=6.0431
+pkgver=6.0494
 pkgrel=1
 pkgdesc="Paid version of the FlexBV6 boardview software"
 arch=("x86_64")
@@ -16,8 +16,8 @@ conflicts=("flexbv5-bin" "flexbv6-free-bin" "flexbv5-free-bin")
 
 source=("flexbv-std-${pkgver}-linux-x86_64.tar.gz::https://pldaniels.com/flexbv6/releases/flexbv-std-${pkgver}-linux-x86_64.tar.gz")
 
-sha512sums=('fee8d51d8d116e503e89e27e207566d3f7039cdfcd877ebd3e2362f2ccd51f776a325f467116f850221e97f5d3c30bb944d022f9c02d33c5a4050825bf6540b6')
-b2sums=('e40eab7597e1629ea70a000560285c35855528344b1d44d93fff99c48b4559e28e746b18805f1226f1a7540f05369736d9095ddc4fa6af5b29c37b51ee2ee1f8')
+sha512sums=('524be4d80f7d465203dab43302ed0e10275ccf9df721f1cc13ee1998473b965eae72019c509a443dc33537bde64abfc779c74075d72c2218cb672e5f14be5dec')
+b2sums=('6f47e218098be6eb9868fa5a4ef9ddf238cc8aee5b694b76e5f0fdbe3475709d8a67e0ffb7bfec3697cf65ac538a8c93dd73e06e4511f852d79c067cd414266e')
 
 package() {
 	cd "flexbv-std-${pkgver}-linux-x86_64"
