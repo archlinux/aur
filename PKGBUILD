@@ -8,7 +8,7 @@
 
 pkgname=sogo
 pkgver=5.12.14
-pkgrel=2
+pkgrel=3
 pkgdesc="Groupware server with a web interface for mail, calendars and contacts, CalDAV, CardDAV and ActiveSync"
 arch=(x86_64 aarch64)
 url="https://github.com/Alinto/$pkgname"
@@ -24,6 +24,7 @@ depends=(
   bash
   curl
   glibc
+  lasso
   libgcc
   libgnustep-base.so
   libmemcached-awesome
@@ -36,7 +37,8 @@ depends=(
   oath-toolkit
   openssl
 )
-makedepends=(gcc-objc gnustep-make)
+# Python runs the script that generates the classes of lasso's SAML2 exceptions
+makedepends=(gcc-objc gnustep-make python)
 optdepends=('memcached: the cache SOGo needs, when it runs on the same host'
   'postgresql: database server, when it runs on the same host'
   'mariadb: database server, when it runs on the same host'
@@ -124,12 +126,11 @@ build() {
   # - SSL with OpenSSL, as SOPE
   # - multi-factor authentication with TOTP (liboath); libsodium for the Argon2 password schemes is
   #   on by default
-  # - without SAML2 for now: its liblasso (lasso, AUR) doesn't build with xmlsec 1.3.13, which declares
-  #   xmlSecCryptoDLLoadLibrary in xmlsec/dl.h, a header lasso 2.9.0 doesn't include
+  # - SAML2 authentication with liblasso (lasso, AUR)
   # - not a debug build, which the script makes by default: debug=yes means -O0 (general.make) and
   #   -DDEBUG for extra log output (gnustep-make), not debug symbols, which general.make always adds
   # - not stripped, as makepkg strips and splits off the debug symbols
-  ./configure --disable-strip --disable-debug --with-ssl=ssl --enable-mfa
+  ./configure --disable-strip --disable-debug --with-ssl=ssl --enable-mfa --enable-saml2
   make
   # ActiveSync is a bundle of its own, outside the main build (as in upstream's Debian package)
   make -C ActiveSync

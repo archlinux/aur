@@ -1,7 +1,7 @@
 pkgbase = sogo
 	pkgdesc = Groupware server with a web interface for mail, calendars and contacts, CalDAV, CardDAV and ActiveSync
 	pkgver = 5.12.14
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/Alinto/sogo
 	install = sogo.install
 	arch = x86_64
@@ -12,10 +12,12 @@ pkgbase = sogo
 	license = LGPL-2.1-or-later
 	makedepends = gcc-objc
 	makedepends = gnustep-make
+	makedepends = python
 	depends = sope>=5.12.14
 	depends = bash
 	depends = curl
 	depends = glibc
+	depends = lasso
 	depends = libgcc
 	depends = libgnustep-base.so
 	depends = libmemcached-awesome
