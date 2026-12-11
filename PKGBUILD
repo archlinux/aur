@@ -2,7 +2,7 @@
 
 pkgname=welp-bin
 pkgver=1.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A very cool Wayland wallpaper daemon with shader transitions (prebuilt binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/qxb3/welp"
@@ -16,6 +16,10 @@ optdepends=(
 )
 provides=('welp')
 conflicts=('welp')
+# The prebuilt binary is already stripped; without this makepkg would still
+# generate a welp-bin-debug split package whose welp.debug path collides with
+# welp-debug from the source package.
+options=(!debug)
 source_x86_64=("https://github.com/qxb3/welp/releases/download/v$pkgver/welp-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("https://github.com/qxb3/welp/releases/download/v$pkgver/welp-$pkgver-linux-aarch64.tar.gz")
 sha256sums_x86_64=('95b4c0ac596907985300abbdd8e3dd70308c13bb3a23842079fe2b5e9fd59ef1')
