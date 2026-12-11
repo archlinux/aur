@@ -2,12 +2,13 @@
 
 pkgname=tui-logs
 pkgver=1.0.0
-pkgrel=1
+pkgrel=3
 pkgdesc="Terminal UI for filtering and vacuuming the systemd journal"
 arch=('x86_64')
 url="https://github.com/tui-tools/tui-logs"
 license=('MIT')
-groups=('tui-tools')
+groups=('tui-suite')
+groups=('tui-suite')
 depends=('glibc')
 makedepends=('go>=1.27')
 options=('!strip' '!debug')
