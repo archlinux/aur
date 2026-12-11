@@ -1,9 +1,8 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=qsoc-git
-pkgver=2.15.4.r0.g26c9e04
+pkgver=2.15.5.r0.gd498412
 pkgrel=1
-epoch=
 pkgdesc="QSoC - Quick System on Chip Studio"
 arch=($CARCH)
 url="https://github.com/vowstar/qsoc"
@@ -11,36 +10,50 @@ license=('Apache-2.0')
 _qt=qt6
 groups=()
 depends=(
-    glibc
     libgcc
     libstdc++
     hicolor-icon-theme
     $_qt-base
     $_qt-declarative
     $_qt-svg
-    $_qt-5compat
+    openssl
     zlib
+    sv-lang
+    yaml-cpp
+    gpds
+    qschematic
+    systemrdl-toolkit
+    fmt
+    cmark-gfm
+    lexbor
+    z3
 )
 makedepends=(
     cmake
     cppcheck
     boost
+    antlr4
+    tomlplusplus
+    inja
     ninja
+    nlohmann-json
+    libssh2
+    rapidcsv
     git
     $_qt-5compat
     $_qt-tools
     pkgconf
+    python
     sqlite
     vulkan-headers
 )
-optdepends=()
 checkdepends=()
 optdepends=()
 provides=(${pkgname%-git})
 conflicts=(${pkgname%-git})
 replaces=()
 backup=()
-options=('!makeflags' '!debug')
+options=('!makeflags' 'strip' '!debug')
 install=
 changelog=
 source=(
@@ -90,7 +103,7 @@ noextract=()
 
 pkgver() {
     cd "${srcdir}/${pkgname}"
-    ( 
+    (
         set -o pipefail
         git describe --long --tag --abbrev=7 2>/dev/null | sed 's/^v//g;s/\([^-]*-g\)/r\1/;s/-/./g' ||
         printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
@@ -110,7 +123,7 @@ prepare() {
     git config submodule.external/csv.url "$srcdir/csv"
     git config submodule.external/inja.url "$srcdir/inja"
     git config submodule.external/antlr4.url "$srcdir/antlr4"
-    git config submodule.external/mbedtls.url "$srcdir/systemrdl"
+    git config submodule.external/systemrdl.url "$srcdir/systemrdl"
     git config submodule.external/fmt.url "$srcdir/fmt"
     git config submodule.external/replxx.url "$srcdir/replxx"
     git config submodule.external/libssh2.url "$srcdir/libssh2"
@@ -127,7 +140,12 @@ prepare() {
 build() {
     cd "${srcdir}/${pkgname}"
 
-    cmake -D CMAKE_INSTALL_PREFIX=/usr \
+    export CFLAGS="${CFLAGS}"
+    export CXXFLAGS="${CXXFLAGS}"
+
+    cmake -D CMAKE_BUILD_TYPE=Release \
+        -D CMAKE_INSTALL_PREFIX=/usr \
+        -D QSOC_PREFER_SYSTEM_LIBS=ON \
         -D ENABLE_UNIT_TEST=OFF \
         -Wno-author \
         -B build \
@@ -138,19 +156,6 @@ build() {
 
 package() {
     cd "${srcdir}/${pkgname}"
-    DESTDIR="${pkgdir}" ninja -C "${srcdir}"/${pkgname}/build install
-    install -Dm644 LICENSE -t ${pkgdir}/usr/share/licenses/${pkgname}/
-    install -Dm644 resource/icon/light/scalable/applications-soc.svg ${pkgdir}/usr/share/icons/hicolor/scalable/apps/${pkgname}.svg
-
-    install -Dm644 /dev/stdin ${pkgdir}/usr/share/applications/${pkgname}.desktop <<EOF
-[Desktop Entry]
-Name=${pkgdesc}
-Comment=${pkgdesc}
-Exec=${pkgname} gui
-Terminal=false
-Type=Application
-StartupNotify=true
-Categories=Electronics;Engineering;Science;
-Icon=${pkgname}
-EOF
+    DESTDIR="${pkgdir}" ninja -C build install
+    install -Dm644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}/"
 }
