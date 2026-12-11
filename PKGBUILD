@@ -1,6 +1,6 @@
 # Maintainer: Wisbendji Fimerlus <archledger236@gmail.com>
 pkgname=(irlume irlume-kcm)
-pkgver=0.17.0
+pkgver=0.17.1
 pkgrel=1
 pkgdesc="Face authentication for Linux: IR cameras, consent-gated, photo-spoofing resistant, TPM-sealed, password always works"
 arch=('x86_64')
@@ -68,6 +68,33 @@ prepare() {
 
 build() {
     cd "$srcdir/irlume"
+    # rustc stores each source file's path for panic locations, in .rodata
+    # with or without debug information (#1524). By default the cargo
+    # registry, cargo's git checkouts and a rustup toolchain's standard-library
+    # sources lie under $HOME; the checkout is $srcdir/irlume. Both are mapped
+    # to fixed names. Cargo reads its flags from the first of these that is
+    # set: CARGO_ENCODED_RUSTFLAGS, RUSTFLAGS, the target.*.rustflags entries,
+    # then build.rustflags, whose environment form is CARGO_BUILD_RUSTFLAGS.
+    # The flags of the first, second or last kind that are set are kept, the
+    # two mappings are added, and the whole is passed in
+    # CARGO_ENCODED_RUSTFLAGS. RUSTFLAGS cannot carry a path with a space in
+    # it, since cargo splits it at whitespace; the unit separator can. A
+    # config.toml entry or a CARGO_TARGET_*_RUSTFLAGS variable is not read.
+    # Of several matching mappings rustc applies the last, so the checkout's
+    # follows the home directory's.
+    local unit=$'\x1f' # separates the flags of CARGO_ENCODED_RUSTFLAGS
+    local -a flags
+    if [[ -v CARGO_ENCODED_RUSTFLAGS ]]; then
+        IFS="$unit" read -r -d '' -a flags < <(printf '%s\0' "$CARGO_ENCODED_RUSTFLAGS")
+    elif [[ -v RUSTFLAGS ]]; then
+        read -r -d '' -a flags < <(printf '%s\0' "$RUSTFLAGS")
+    elif [[ -v CARGO_BUILD_RUSTFLAGS ]]; then
+        read -r -d '' -a flags < <(printf '%s\0' "$CARGO_BUILD_RUSTFLAGS")
+    fi
+    flags+=("--remap-path-prefix=$HOME=/build" "--remap-path-prefix=$srcdir/irlume=/build")
+    local encoded
+    encoded="$(IFS="$unit"; printf '%s' "${flags[*]}")"
+    export CARGO_ENCODED_RUSTFLAGS="$encoded"
     local features=()
     if [[ ${IRLUME_LITERT_CAPABLE:-} == 1 ]]; then
         features=(--features irlume-daemon/litert-backend)
