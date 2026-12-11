@@ -1,15 +1,15 @@
 pkgbase = nodenv-node-build
 	pkgdesc = Install NodeJS versions
-	pkgver = 5.4.64
+	pkgver = 5.4.65
 	pkgrel = 1
 	url = https://github.com/nodenv/node-build
 	arch = any
 	license = MIT
 	conflicts = nodenv-node-build-git
 	conflicts = node-build
-	source = nodenv-node-build-5.4.64.tar.gz::https://github.com/nodenv/node-build/archive/v5.4.64.tar.gz
-	source = nodenv-node-build-5.4.64-LICENSE::https://raw.githubusercontent.com/nodenv/node-build/refs/tags/v5.4.64/LICENSE
-	sha256sums = be415528c0c0ed69817e683779199ded9f195dfeadf41d5691028fe17c4928d8
+	source = nodenv-node-build-5.4.65.tar.gz::https://github.com/nodenv/node-build/archive/v5.4.65.tar.gz
+	source = nodenv-node-build-5.4.65-LICENSE::https://raw.githubusercontent.com/nodenv/node-build/refs/tags/v5.4.65/LICENSE
+	sha256sums = 90dbfee86f981591f678302c0f309154c39dc7d28a12cbb54e563e141237519b
 	sha256sums = 8549b8425f7e169ea9bd6bd02f3c97f57a74792609485b0c868bb53d5bf0cb9d
 
 pkgname = nodenv-node-build
