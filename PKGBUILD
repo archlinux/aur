@@ -1,7 +1,7 @@
 # Maintainer: Sosthène Guédon <dev@peertube-viewer.com>
 pkgname=peertube-viewer-rs-bin
 __pkgname=peertube-viewer-rs
-pkgver=1.8.13
+pkgver=1.8.15
 pkgrel=1
 pkgdesc="Peertube command line viewer inspired by youtube-viewer"
 arch=('x86_64')
@@ -15,7 +15,7 @@ depends=(
 )
 
 source=("https://peertube-viewer.sgued.fr/releases/linux/$__pkgname-v$pkgver.tar.gz")
-sha256sums=('1c7be1c9199eb77dd0cd8f1f004038d5eb0cfd3c48f94611eb5430a0cd931104')
+sha256sums=('f66347ddf1556e06a332b06eb6b21d93e82e372df99a28a67a06c8e89ebf85be')
 
 package() {
     install -Dm755 peertube-viewer-rs $pkgdir/usr/bin/peertube-viewer-rs
