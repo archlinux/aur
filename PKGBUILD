@@ -1,4 +1,4 @@
-# Maintainer: matheusvilano (https://aur.archlinux.org/account/matheusvilano)
+# Maintainer: Matheus Vilano <aur.negotiate177@passinbox.com>
 
 pkgname=kwin-tilewaffle
 pkgver=0.1.0
