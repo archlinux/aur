@@ -1,7 +1,7 @@
 # Maintainer: sitiyou <sitiyou7@gmail.com>
 
 pkgname=python-kara-templater
-pkgver=2.0.1
+pkgver=2.4.0
 pkgrel=1
 pkgdesc='Python karaoke engine compiling declarative scenes into libplacebo Hooks'
 arch=('x86_64')
@@ -30,8 +30,8 @@ checkdepends=(
 )
 source=("https://files.pythonhosted.org/packages/source/k/kara-templater/kara_templater-$pkgver.tar.gz"
         "check-core.sh")
-sha256sums=('f56e7492527a0602ca4cfd785e3df47dbaa807ecc61606efb31ce67201f4b154'
-            '83a539552692a075eaf7574d6ea819083a12948c7ad0e0f2988e8874e4fb71f7')
+sha256sums=('f052f30e487d9800aefe88f798d2c06e5ad4e7f5140b5c26c7ea0839f4d0839a'
+            'dc6c0258503fd715c2414ff07611c1596e97866aa581d8771c2b32f344c4a009')
 
 prepare() {
   cd "kara_templater-$pkgver"
