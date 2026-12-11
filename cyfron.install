@@ -1,0 +1,107 @@
+# pacman scriptlet for the cyfron package.
+#
+# pacman runs these as root, but cyfron-serviced lives under
+# `systemd --user`, which only the owning user can manage. Whenever
+# we can identify the invoking user (SUDO_USER / PKEXEC_UID), we
+# proxy the relevant `systemctl --user` calls back to them. On a
+# multi-user install or a non-interactive pacman run we fall back to
+# printing instructions and let the user do it.
+
+_target_uid() {
+    if [[ -n ${SUDO_UID:-} ]]; then
+        echo "$SUDO_UID"
+        return 0
+    fi
+    if [[ -n ${PKEXEC_UID:-} ]]; then
+        echo "$PKEXEC_UID"
+        return 0
+    fi
+    if [[ -n ${SUDO_USER:-} ]]; then
+        id -u "$SUDO_USER" 2>/dev/null && return 0
+    fi
+    return 1
+}
+
+_user_systemctl() {
+    local uid="$1"; shift
+    sudo -u "#${uid}" \
+        XDG_RUNTIME_DIR="/run/user/${uid}" \
+        DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/${uid}/bus" \
+        systemctl --user "$@" 2>/dev/null
+}
+
+_print_manual_hint() {
+    cat <<'EOF'
+
+Cyfron's background service is a per-user `systemd --user` unit. To
+enable it for your account:
+
+    systemctl --user daemon-reload
+    systemctl --user enable --now cyfron-serviced
+
+EOF
+}
+
+post_install() {
+    local uid
+    # Enable the per-user unit for every user at the system level. Runs as
+    # root, needs no uid detection, and autostarts the service on each
+    # user's next login. `systemctl --user enable` only covers one
+    # logged-in user, so it is now only a best-effort immediate start.
+    if command -v systemctl >/dev/null 2>&1; then
+        systemctl --global enable cyfron-serviced.service >/dev/null 2>&1 || true
+    fi
+    # Best effort: start it now for the installing user so they don't have
+    # to log out and back in. Needs a live `systemd --user` session.
+    if uid="$(_target_uid)"; then
+        _user_systemctl "$uid" daemon-reload || true
+        if _user_systemctl "$uid" start cyfron-serviced.service; then
+            echo ":: cyfron-serviced started (user uid=${uid})."
+            return
+        fi
+    fi
+    _print_manual_hint
+}
+
+post_upgrade() {
+    local uid
+    # Self-heal enablement in case an older package never set it up.
+    if command -v systemctl >/dev/null 2>&1; then
+        systemctl --global enable cyfron-serviced.service >/dev/null 2>&1 || true
+    fi
+    if uid="$(_target_uid)"; then
+        # Pick up any change to the unit file.
+        _user_systemctl "$uid" daemon-reload || true
+        # try-restart only restarts if the service is already active —
+        # so an upgrade silently rolls forward, but a service the user
+        # had stopped intentionally stays stopped.
+        if _user_systemctl "$uid" try-restart cyfron-serviced.service; then
+            echo ":: cyfron-serviced restarted (user uid=${uid})."
+        fi
+        cat <<'EOF'
+:: The desktop app (`cyfron`) is not restarted automatically — close
+   and relaunch it to pick up the new binary.
+EOF
+    else
+        cat <<'EOF'
+:: Could not detect the invoking user; the cyfron-serviced unit was
+   not auto-restarted. If it was running, restart it manually:
+
+       systemctl --user daemon-reload
+       systemctl --user try-restart cyfron-serviced
+
+EOF
+    fi
+}
+
+post_remove() {
+    local uid
+    # Undo the system-wide enablement created on install.
+    if command -v systemctl >/dev/null 2>&1; then
+        systemctl --global disable cyfron-serviced.service >/dev/null 2>&1 || true
+    fi
+    if uid="$(_target_uid)"; then
+        _user_systemctl "$uid" disable --now cyfron-serviced.service || true
+        _user_systemctl "$uid" daemon-reload || true
+    fi
+}
