@@ -1,6 +1,6 @@
 pkgbase = single-file-cli
 	pkgdesc = CLI tool for saving a faithful copy of a complete web page in a single HTML file
-	pkgver = 2.34.0
+	pkgver = 2.34.1
 	pkgrel = 1
 	url = https://github.com/gildas-lormeau/single-file-cli
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = single-file-cli
 	depends = nodejs
 	optdepends = chromium: for webdriver-chromium backend
 	optdepends = playwright: for playwright-{firefox,chromium} backend
-	source = single-file-cli-2.34.0.tar.gz::https://github.com/gildas-lormeau/single-file-cli/archive/v2.34.0.tar.gz
-	sha256sums = a6e233de79d79142aed1e005753ae99a597510d4118a3adec1aa462dbbe199f3
+	source = single-file-cli-2.34.1.tar.gz::https://github.com/gildas-lormeau/single-file-cli/archive/v2.34.1.tar.gz
+	sha256sums = 0fb5d4e64bf5ab31ddd380bf6d78cf81afdbdbc23b38deabcfb1f829b19af8b3
 
 pkgname = single-file-cli
