@@ -1,7 +1,7 @@
 # Maintainer: Amirhossein Ghanipour d3v1ll3n@gmail.com
 pkgname=archlink
 pkgver=0.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc="ArchLink helps Arch Linux users to find the right packages to install"
 arch=('x86_64')
 url="https://github.com/amirhosseinghanipour/archlink"
@@ -11,16 +11,17 @@ optdepends=('yay: for installing AUR packages'
             'paru: for installing AUR packages')
 makedepends=('cargo' 'git')  
 source=("git+$url.git#tag=v$pkgver")
-sha256sums=('48f43fa6425c4cc450a74ad2db4463da2c9c37a120515889ce0fc40fecbdf3c7')  
+sha256sums=('330875c86891639d2aa7783b7a25cb0b823bf252b95793ea2a7082915c84992b')
 
 prepare() {
   cd "$srcdir/$pkgname"
-  cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
+  cargo update -p openssl-sys -p openssl
+  cargo fetch --target "$CARCH-unknown-linux-gnu"
 }
 
 build() {
   cd "$srcdir/$pkgname"
-  cargo build --release --locked --target "$CARCH-unknown-linux-gnu"
+  cargo build --release --target "$CARCH-unknown-linux-gnu"
 }
 
 package() {
