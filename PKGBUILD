@@ -4,7 +4,7 @@
 
 pkgname=dangerzone-bin
 _pkgname=dangerzone
-pkgver=0.11.1
+pkgver=0.11.2
 pkgrel=1
 pkgdesc="Take potentially dangerous PDFs, office documents, or images and convert them to a safe PDF"
 url="https://github.com/freedomofpress/dangerzone"
@@ -14,7 +14,7 @@ depends=('python-appdirs' 'python-markdown' 'python-click' 'python-colorama' 'py
 makedepends=('python-setuptools')
 options=('!debug')
 source=("${_pkgname}-${pkgver}.deb::https://packages.freedom.press/apt-tools-prod/pool/main/d/dangerzone/dangerzone_${pkgver}_amd64.deb")
-sha256sums=('3de8a1cad4fcb984876a94bdaa13b3cc81c3d6b33a0bcc896f729d9a99b3bb68')
+sha256sums=('2b7f8fcd6886da4bc847b34fdf70fc17e5a336889ac89e7b2306b1f9f792dfe2')
 pythonpath="#!/usr/bin/env python3"
 
 package() {
