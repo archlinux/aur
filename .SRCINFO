@@ -1,6 +1,6 @@
 pkgbase = uqportal-bin
 	pkgdesc = uQ's file manager, file picker and Open with dialog (an xdg-desktop-portal backend) in the uQ theme (prebuilt)
-	pkgver = 0.20.1
+	pkgver = 0.20.2
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqportal
 	install = uqportal-bin.install
@@ -41,7 +41,7 @@ pkgbase = uqportal-bin
 	noextract = uqportal-0.20.1-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = uqportal-0.20.1-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.20.1/uqportal-0.20.1-1-x86_64.pkg.tar.zst
-	sha256sums = 9f51badcc4a6c753f9990cb73de2f1b965542d78c725824898cddd0d910c3a6e
+	source = uqportal-0.20.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.20.2/uqportal-0.20.2-1-x86_64.pkg.tar.zst
+	sha256sums = 9f2b49384fac4a1aee09d54941992ac3da2066206638c0a1a8dfe14d40fd7d8c
 
 pkgname = uqportal-bin

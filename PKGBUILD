@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=uqportal-bin
-pkgver=0.20.1
+pkgver=0.20.2
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/uqportal'
@@ -15,9 +15,9 @@ provides=('uqportal=0.20.1')
 conflicts=('uqportal' 'uq<0.3.41')
 install='uqportal-bin.install'
 options=('!strip' '!debug')
-source=('uqportal-0.20.1-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.20.1/uqportal-0.20.1-1-x86_64.pkg.tar.zst')
+source=('uqportal-0.20.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.20.2/uqportal-0.20.2-1-x86_64.pkg.tar.zst')
 noextract=('uqportal-0.20.1-1-x86_64.pkg.tar.zst')
-sha256sums=('9f51badcc4a6c753f9990cb73de2f1b965542d78c725824898cddd0d910c3a6e')
+sha256sums=('9f2b49384fac4a1aee09d54941992ac3da2066206638c0a1a8dfe14d40fd7d8c')
 
 package() {
     bsdtar -xpf "$srcdir/uqportal-0.20.1-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
