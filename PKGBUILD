@@ -1,7 +1,7 @@
 # Maintainer: Andres Morey <andres@kubetail.com>
 
 pkgname=kubetail-desktop-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Desktop app for Kubetail, a real-time logging dashboard for Kubernetes"
 arch=('x86_64' 'aarch64')
@@ -30,8 +30,8 @@ options=('!strip' '!debug')
 source_x86_64=("kubetail-desktop-${pkgver}-linux-amd64.deb::https://github.com/kubetail-org/kubetail/releases/download/desktop%2Fv${pkgver}/kubetail-desktop-${pkgver}-linux-amd64.deb")
 source_aarch64=("kubetail-desktop-${pkgver}-linux-arm64.deb::https://github.com/kubetail-org/kubetail/releases/download/desktop%2Fv${pkgver}/kubetail-desktop-${pkgver}-linux-arm64.deb")
 
-sha256sums_x86_64=('90a65d7e7e906c064a16b1125e18f6368346aba648ecdf7217b52753f4e9606c')
-sha256sums_aarch64=('d27a37ea17066e5563cb874c7bbd2765ddd04d404ca45022197e438b4a489410')
+sha256sums_x86_64=('47fc2f7f6fb7187f4acb668902b01ed49b9db53a04e25e5dc0ebce4a51c3f95f')
+sha256sums_aarch64=('3db98e2da391e2b99bf3b2813987b857fd1c547f13c0ec1f7901a46b4151fc6f')
 
 package() {
   bsdtar -xpf "${srcdir}"/data.tar.* -C "${pkgdir}"
@@ -40,4 +40,7 @@ package() {
   # namespaces, so nothing loads the .deb's profiles here.
   rm -r "${pkgdir}/usr/lib/kubetail-desktop/apparmor" \
     "${pkgdir}/usr/share/doc/kubetail-desktop/apparmor-LICENSE"
+
+  # Tells the app a package manager owns this install, so it makes no update check.
+  printf 'aur:%s\n' "${pkgname}" | install -Dm644 /dev/stdin "${pkgdir}/usr/lib/kubetail-desktop/install-channel"
 }
