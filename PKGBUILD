@@ -4,7 +4,7 @@
 # tools/aur.sh and publishes the result to the AUR.
 
 pkgname=kanso-tui-bin
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Terminal cockpit for Jira, GitLab merge requests and Claude Code'
 arch=('x86_64')
@@ -21,7 +21,7 @@ conflicts=('kanso-tui')
 # The release binary is already stripped and carries no debug info.
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/kanso-$pkgver-x86_64-linux.tar.gz")
-sha256sums=('8ff0e865505cb30d7989636ead55de377a2d8702cbb89118fe566e78388a6c3b')
+sha256sums=('c4c08b1780eafaff9e6b0bac5c26259669f542b171fba7473aa14d3323ed91c1')
 
 package() {
   cd "kanso-$pkgver-x86_64-linux"
