@@ -1,8 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=orca-ide-bin
 _pkgname=Orca
-pkgver=1.4.304
-_electronversion=45
+pkgver=1.4.305
 pkgrel=1
 pkgdesc="ADE for working with a fleet of parallel agents. Run any coding agent with your own subscription."
 arch=(
@@ -15,7 +14,6 @@ license=('MIT')
 conflicts=("${pkgname%-bin}")
 provides=("${pkgname%-bin}=${pkgver}")
 depends=(
-	"electron${_electronversion}"
 	'nodejs'
 	'python'
 	'python-gobject'
@@ -40,21 +38,19 @@ source=(
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_amd64.deb")
 sha256sums=('ff1b611f80580d49f4b97e93a97b24eb050b0671b26b8afe16341fab699112f3'
-			'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
-			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('afd42dd640cbb2458a968f29734659fadbf7c4d2b36807c9dc24041172f4c6cc')
-sha256sums_x86_64=('6377bd8211d5932ce6a303843feb3ff024fbe0133484bfda45996b343fe9f2c2')
+            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums_aarch64=('92ed8125370a032d3f9b9da90f3fa8c620e481ad455cd7b4c18f03b127453cb4')
+sha256sums_x86_64=('ebb3a1dc95db827de66fe40daa2a1edb520032d4f4ad388014a83c225d1ecf95')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
 }
 _check_electron_version() {
-	local _v; _v=$(strings "$(find "$(_get_app_dir)" -maxdepth 1 -type f \
-		-executable -printf '%s %p\n' | sort -nr | head -1 | cut -d' ' -f2-)" \
-		| grep -oP 'Electron/\K[0-9]+' | head -1)
-	[[ -z "$_v" ]] && { echo -e "\033[1;33mNote: Could not check version.\033[0m"; return; }
-	(( _v == _electronversion )) && c=32 || c=31
-	echo -e "Electron version: \033[1;${c}m$_v$([[ $c -eq 31 ]] && echo " (expected $_electronversion)")\033[0m"
+	local _v
+	_v=$(strings "$(find "$(_get_app_dir)" -maxdepth 1 -type f -executable -printf '%s %p\n' | sort -nr | head -1 | cut -d' ' -f2-)" | grep -oP 'Electron/\K[0-9]+' | head -1)
+	if [[ -n "$_v" ]]; then _electronversion=$_v; else echo "Electron version: ${_electronversion} (detection failed, using default)"; return; fi
+	echo -e "Electron version: \033[1;32m${_electronversion}\033[0m"
 }
 _install_icons() {
 	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
@@ -97,16 +93,21 @@ SH
 	sed -i -e "
 		s/@electronversion@/${_electronversion}/g
 		s/@appname@/${pkgname%-bin}/g
-	" "${srcdir}/${pkgname%-bin}.sh" "${_cli}"
+	" "${_cli}"
 	chmod 755 "${_cli}"
-	_check_electron_version
 	sed -i -e "
-		s/\/opt\/${_pkgname}\///g
+		s/^Exec=.*/Exec=${pkgname%-bin}/g
 		s/Utility/Development/g
 	" "${srcdir}/usr/share/applications/${pkgname%-bin}.desktop"
 	_delete_other_arch_files
 }
 package() {
+	_check_electron_version
+	depends+=("electron${_electronversion}")
+	sed -i -e "
+		s/@electronversion@/${_electronversion}/g
+		s/@appname@/${pkgname%-bin}/g
+	" "${srcdir}/${pkgname%-bin}.sh"
 	install -Dm755 "${srcdir}/${pkgname%-bin}.sh" "${pkgdir}/usr/bin/${pkgname%-bin}"
 	install -Dm644 "${srcdir}/${pkgname%-bin}.js" -t "${pkgdir}/usr/lib/${pkgname%-bin}"
 	cp -a "$(_get_app_dir)/resources/." "${pkgdir}/usr/lib/${pkgname%-bin}/"
