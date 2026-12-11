@@ -2,7 +2,7 @@
 
 _pkgname='aquilum'
 pkgname="${_pkgname}-bin"
-pkgver=0.3.44
+pkgver=0.3.45
 pkgrel=1
 pkgdesc="Fast local-first Markdown knowledge base with live preview, search, graph, Dataview, book reader, and MCP"
 arch=('x86_64')
@@ -11,7 +11,7 @@ license=('AGPL-3.0-only')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 source_x86_64=("${url}/releases/download/v${pkgver}/Aquilum_${pkgver}_amd64.deb")
-sha256sums_x86_64=('1cd367100c34dfbce92ddc9ae4357cb6bd061eab1a762fbf4504ec537403c845')
+sha256sums_x86_64=('29475d3b4cf11e21bac5e27ad15523da756e7654b40af7b599f10785cdf43785')
 makedepends=('libarchive')
 depends=(
     'gst-plugins-base'     # Provides libgstvideo-1.0.so.0
@@ -60,7 +60,7 @@ package() {
 }
 
 _update_pkg() {
-    curl -Ssf "${url}/releases.atom" | sed -nE 's@^.*/releases/tag/v([0-9][0-9\.]*)".*$@\1@gp' | head -n 1
+    curl -sf "${url}/releases.atom" | grep -m1 -oP 'releases/tag/v\K\d[\d.]*'
 }
 # To update package:
 # source PKGBUILD && pkgvernew=$(_update_pkg) && [[ $pkgvernew != $pkgver ]] && sed -i "s/^pkgver=.*/pkgver=$pkgvernew/" PKGBUILD && updpkgsums && makepkg && makepkg --printsrcinfo > .SRCINFO && git commit -m "update to ${pkgvernew}" .SRCINFO PKGBUILD
