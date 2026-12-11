@@ -6,7 +6,7 @@
 # Contributor: sowieso <sowieso@dukun.de>
 
 pkgname=bungeecord
-pkgver=2111
+pkgver=2117
 pkgrel=1
 pkgdesc='Proxy and API for teleporting players between multiple Minecraft servers'
 arch=('any')
@@ -36,7 +36,8 @@ backup=(
 install=$pkgname.install
 _server_root=/srv/bungeecord
 _subserver=proxy
-source=("$pkgname.$pkgver.jar::https://hub.spigotmc.org/jenkins/job/BungeeCord/$pkgver/artifact/bootstrap/target/BungeeCord.jar"
+source=("$pkgname.$pkgver.jar::https://github.com/SpigotMC/BungeeCord/releases/download/build/b$pkgver/BungeeCord.jar"
+        "LICENSE-$pkgver::https://raw.githubusercontent.com/SpigotMC/BungeeCord/refs/tags/build/b$pkgver/LICENSE"
         "$pkgname-backup@.service"
         "$pkgname-backup@.timer"
         "$pkgname@.service"
@@ -46,7 +47,8 @@ source=("$pkgname.$pkgver.jar::https://hub.spigotmc.org/jenkins/job/BungeeCord/$
         "$pkgname.tmpfiles"
         "$_subserver.conf")
 noextract=("$pkgname.$pkgver.jar")
-sha256sums=('1d9dbc31b57b22a37553f160ac1b61762717e9e4a6a1341f3dd27a1f6f2671fd'
+sha256sums=('819201e9257fb4c911e539868fb26181a2ebd8997c9e0ecf7eddd9f7ebf5b905'
+            'c3134e1f3e978c8bd093cec890bf48bc18910407cc70f1ea0e3ef464dc9c1d74'
             '2b98cc9285a83d17c86189b8fe44eed3b7101b90bd07df556b95a3e488a5afa9'
             '10316c2c479abdfdd60026714976ed692facf2630beac83e282a705e1a239514'
             'ce58471d1a8fd2f9118d73dc7676522a64926d527e8c787af05df737a569a9e4'
@@ -55,10 +57,6 @@ sha256sums=('1d9dbc31b57b22a37553f160ac1b61762717e9e4a6a1341f3dd27a1f6f2671fd'
             '76a7101d3f5803f1b8fbd5b629da05c11b1e7bde10b972412c17fbc2ef04d90d'
             '8401dc062f01d3b87179f068b867709d9507a279be8e032a0c1c10a7c5774b92'
             '73e821b2527671df679ae226dac3f0d299fbc1cf061baf3ced472406be9fbb98')
-
-prepare() {
-  bsdtar -xf "$pkgname.$pkgver.jar" LICENSE
-}
 
 package() {
   install -Dm644 "$pkgname.conf" "$pkgdir/etc/conf.d/$pkgname"
@@ -71,5 +69,5 @@ package() {
   install -Dm644 "$pkgname.$pkgver.jar" "$pkgdir/usr/share/java/$pkgname/BungeeCord.jar"
   install -Dm644 "$_subserver.conf" -t "$pkgdir$_server_root/servers"
 
-  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+  install -Dm644 "LICENSE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
