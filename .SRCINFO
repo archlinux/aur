@@ -1,6 +1,6 @@
 pkgbase = soroi-tether
 	pkgdesc = A fast GPU terminal: tabs, splits, Kitty keyboard and graphics, Kitty-style config
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = soroi-tether
 	optdepends = kitty-terminfo: TERM=xterm-kitty, so programs know every Kitty feature
 	optdepends = xdg-utils: open links and files
 	optdepends = less: open the last output in a pager
-	source = soroi-tether-0.1.1.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/tether-v0.1.1.tar.gz
-	sha256sums = e63b9cce6600df6061410c747ab99c8f116f02abeaa69bb20eb61649f227a5dc
+	source = soroi-tether-0.1.2.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/tether-v0.1.2.tar.gz
+	sha256sums = 8e4bb48fda8c1c9765f2c483893489dc1685412111f5bd3d5478e62c6fe41fd5
 
 pkgname = soroi-tether
