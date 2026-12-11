@@ -1,9 +1,9 @@
 # 由 packaging/aur/publish-aur.sh 填好推到 AUR：bennu-bin（正式版）和 bennu-preview-bin（测试版，
 # 出了正式版也跟上）用同一份。
 pkgname=bennu-preview-bin
-pkgver=0.6.2rc4
+pkgver=0.6.2rc5
 # GitHub 上的版本号：测试版是 0.6.2-rc.1，pkgver 里不能有横线，写成 0.6.2rc1。
-_tag=0.6.2-rc.4
+_tag=0.6.2-rc.5
 pkgrel=1
 pkgdesc='Bennu — Linux desktop file manager written in Rust and Iced (preview releases)'
 arch=('x86_64')
@@ -47,7 +47,7 @@ conflicts=('file-manager')
 # nothing to work on and gdb-add-index fails on every binary.
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/nsjsv/Bennu/releases/download/v${_tag}/bennu-${_tag}-x86_64.tar.xz")
-sha256sums_x86_64=('d1c6e0e59fda5108901935f99f3817d282dc4308f30ec816494e39d30f74b1a8')
+sha256sums_x86_64=('b519700345e8f0a975bbc78698f300b2534c84f999b7baae22a29a6c37afde31')
 
 package() {
     cp -a "${srcdir}/bennu-${_tag}-x86_64/usr" "${pkgdir}/"
