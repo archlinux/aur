@@ -2,7 +2,7 @@
 # Installs the prebuilt upkeep binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-upkeep-bin
 _app=upkeep
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc="See what a pacman and AUR upgrade changes, and what needs your attention, before you run it (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-upkeep')
 conflicts=('soroi-upkeep' 'upkeep')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('0e4994b60a28ef99db19cc78f1342860a9f60f6f6240840d5449640006159376')
+sha256sums_x86_64=('06080e6f485b1e3a6ac47f7b7649d0790e9f36054c7e7198e9c8ab6e8ca80e57')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
