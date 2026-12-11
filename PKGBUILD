@@ -5,7 +5,7 @@ _pkgname=bayesian-ssh
 pkgname=${_pkgname}-bin
 pkgdesc="A fast multi environment ssh connexion manager"
 
-pkgver=2.18.3
+pkgver=2.18.4
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -26,7 +26,7 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}::${url}/releases/download/${_pkgvername}/${_pkgname}-linux-${_barch[0]}")
 sha256sums=('b9836a6627fcb346bc64e118b2ff89f31ea834398cd30721e62855bd31199dbe'
             'cc5730d4f13aa3a382dd7cb05998088978b6a509d189bf971ce289fff423c445')
-sha256sums_x86_64=('d8af24ca5ddb2a4832f157d132c9440934d10fe0c90fdc8dd030816f9e9a5c5d')
+sha256sums_x86_64=('58214ce723af31e3013cd1771255e1e09e2e0067b93b98f6e613e56fbcbcb807')
 
 
 package() {
