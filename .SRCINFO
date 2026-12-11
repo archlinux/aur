@@ -1,0 +1,18 @@
+pkgbase = plasma6-applets-wallpaper-sync
+	pkgdesc = KDE Plasma widget that syncs the desktop wallpaper to all screens, lock, and login screen
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/luisbocanegra/plasma-wallpaper-sync
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = gcc
+	makedepends = extra-cmake-modules
+	makedepends = gettext
+	depends = kauth
+	depends = kconfig
+	depends = libplasma
+	optdepends = plasma-login-manager: login screen support
+	source = plasma-wallpaper-sync-0.2.0.tar.gz::https://github.com/luisbocanegra/plasma-wallpaper-sync/archive/v0.2.0/plasma-wallpaper-sync-0.2.0.tar.gz
+	sha256sums = 9f0b92a04b32a2427315fdcc9bf20ad19e8dd76aa494ac3b41d4db41f67f3e4d
+
+pkgname = plasma6-applets-wallpaper-sync
