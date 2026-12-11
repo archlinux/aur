@@ -1,6 +1,6 @@
 pkgbase = skwir-git
 	pkgdesc = An augmented file manager, for humans and agents (its last commit)
-	pkgver = 0.9.2.r0.gae7dbfd
+	pkgver = 0.9.3.r0.g1bab3cb
 	pkgrel = 1
 	url = https://skwir.org
 	arch = x86_64
@@ -54,7 +54,7 @@ pkgname = skwir-base-git
 	optdepends = udisks2: unmounting volumes from the sidebar
 	optdepends = inter-font: skwir's own interface font, when chosen
 	optdepends = ttf-jetbrains-mono: skwir's own code font, when chosen
-	provides = skwir-base=0.9.2.r0.gae7dbfd
+	provides = skwir-base=0.9.3.r0.g1bab3cb
 	conflicts = skwir-base
 	conflicts = skwir-minimal<0.9.2
 	conflicts = skwir-minimal-git<0.9.2
@@ -66,14 +66,14 @@ pkgname = skwir-documents-git
 	license = BSD-3-Clause
 	license = GPL-3.0-only
 	license = OFL-1.1
-	depends = skwir-base-git=0.9.2.r0.gae7dbfd
-	depends = skwir-print-git=0.9.2.r0.gae7dbfd
+	depends = skwir-base-git=0.9.3.r0.g1bab3cb
+	depends = skwir-print-git=0.9.3.r0.g1bab3cb
 	depends = libgcc
 	depends = glibc
 	depends = djvulibre
 	optdepends = libreoffice-fresh: office documents shown as pages
 	optdepends = pandoc-cli: text documents read by Pandoc
-	provides = skwir-documents=0.9.2.r0.gae7dbfd
+	provides = skwir-documents=0.9.3.r0.g1bab3cb
 	conflicts = skwir-documents
 	conflicts = skwir-mermaid<0.7.3
 	conflicts = skwir-math<0.7.3
@@ -84,7 +84,7 @@ pkgname = skwir-documents-git
 
 pkgname = skwir-media-git
 	pkgdesc = skwir's audio and video player, through GStreamer
-	depends = skwir-base-git=0.9.2.r0.gae7dbfd
+	depends = skwir-base-git=0.9.3.r0.g1bab3cb
 	depends = libgcc
 	depends = glibc
 	depends = gstreamer
@@ -94,23 +94,23 @@ pkgname = skwir-media-git
 	depends = gst-libav
 	optdepends = gst-plugins-bad: more audio and video formats
 	optdepends = gst-plugins-ugly: more audio and video formats
-	provides = skwir-media=0.9.2.r0.gae7dbfd
+	provides = skwir-media=0.9.3.r0.g1bab3cb
 	conflicts = skwir-media
 
 pkgname = skwir-maps-models-git
 	pkgdesc = skwir's 3D models, drawings and G-code drawn in its previews
 	license = Apache-2.0
 	license = LGPL-2.1-only
-	depends = skwir-base-git=0.9.2.r0.gae7dbfd
+	depends = skwir-base-git=0.9.3.r0.g1bab3cb
 	depends = libgcc
 	depends = glibc
 	optdepends = perl-image-exiftool: writing and removing pictures locations
-	provides = skwir-maps-models=0.9.2.r0.gae7dbfd
+	provides = skwir-maps-models=0.9.3.r0.g1bab3cb
 	conflicts = skwir-maps-models
 
 pkgname = skwir-remote-git
 	pkgdesc = skwir's remote folders, through sshfs and GVfs, and the phones KDE holds
-	depends = skwir-base-git=0.9.2.r0.gae7dbfd
+	depends = skwir-base-git=0.9.3.r0.g1bab3cb
 	depends = libgcc
 	depends = glibc
 	depends = fuse3
@@ -126,114 +126,114 @@ pkgname = skwir-remote-git
 	optdepends = rsync: copies to and from sftp servers in batches
 	optdepends = avahi: servers nearby, a NAS or a Mac
 	optdepends = wsdd: Windows PCs nearby
-	provides = skwir-remote=0.9.2.r0.gae7dbfd
+	provides = skwir-remote=0.9.3.r0.g1bab3cb
 	conflicts = skwir-remote
 
 pkgname = skwir-tools-git
 	pkgdesc = skwir's tools: Git's state and histories beside the files
-	depends = skwir-base-git=0.9.2.r0.gae7dbfd
-	depends = skwir-print-git=0.9.2.r0.gae7dbfd
+	depends = skwir-base-git=0.9.3.r0.g1bab3cb
+	depends = skwir-print-git=0.9.3.r0.g1bab3cb
 	depends = libgcc
 	depends = glibc
-	provides = skwir-tools=0.9.2.r0.gae7dbfd
+	provides = skwir-tools=0.9.3.r0.g1bab3cb
 	conflicts = skwir-tools
 
 pkgname = skwir-print-git
 	pkgdesc = skwir's printing, booklets and Smaller copies
-	depends = skwir-base-git=0.9.2.r0.gae7dbfd
+	depends = skwir-base-git=0.9.3.r0.g1bab3cb
 	depends = libgcc
 	depends = glibc
-	provides = skwir-print=0.9.2.r0.gae7dbfd
+	provides = skwir-print=0.9.3.r0.g1bab3cb
 	conflicts = skwir-print
 
 pkgname = skwir-heif-git
 	pkgdesc = HEIC and AVIF pictures read by libheif for skwir
-	depends = skwir-base-git=0.9.2.r0.gae7dbfd
+	depends = skwir-base-git=0.9.3.r0.g1bab3cb
 	depends = libgcc
 	depends = glibc
 	depends = libheif
-	provides = skwir-heif=0.9.2.r0.gae7dbfd
+	provides = skwir-heif=0.9.3.r0.g1bab3cb
 	conflicts = skwir-heif
 
 pkgname = skwir-tree-sitter-git
 	pkgdesc = Code colored in skwir by the tree-sitter grammars editors installed
-	depends = skwir-base-git=0.9.2.r0.gae7dbfd
+	depends = skwir-base-git=0.9.3.r0.g1bab3cb
 	depends = libgcc
 	depends = glibc
-	provides = skwir-tree-sitter=0.9.2.r0.gae7dbfd
+	provides = skwir-tree-sitter=0.9.3.r0.g1bab3cb
 	conflicts = skwir-tree-sitter
 
 pkgname = skwir-wasm-git
 	pkgdesc = skwir's plugins from outside that run as WebAssembly modules
-	depends = skwir-base-git=0.9.2.r0.gae7dbfd
+	depends = skwir-base-git=0.9.3.r0.g1bab3cb
 	depends = libgcc
 	depends = glibc
-	provides = skwir-wasm=0.9.2.r0.gae7dbfd
+	provides = skwir-wasm=0.9.3.r0.g1bab3cb
 	conflicts = skwir-wasm
 
 pkgname = skwir-poppler-git
 	pkgdesc = skwir's PDF reader through Poppler
 	license = GPL-3.0-only
-	depends = skwir-base-git=0.9.2.r0.gae7dbfd
+	depends = skwir-base-git=0.9.3.r0.g1bab3cb
 	depends = libgcc
 	depends = glibc
 	depends = poppler-glib
 	depends = cairo
 	depends = glib2
-	provides = skwir-poppler=0.9.2.r0.gae7dbfd
+	provides = skwir-poppler=0.9.3.r0.g1bab3cb
 	conflicts = skwir-poppler
 
 pkgname = skwir-mupdf-git
 	pkgdesc = skwir's MuPDF engine: PDFs, and books laid out into pages
 	license = AGPL-3.0-or-later
-	depends = skwir-base-git=0.9.2.r0.gae7dbfd
+	depends = skwir-base-git=0.9.3.r0.g1bab3cb
 	depends = libgcc
 	depends = glibc
-	provides = skwir-mupdf=0.9.2.r0.gae7dbfd
+	provides = skwir-mupdf=0.9.3.r0.g1bab3cb
 	conflicts = skwir-mupdf
 
 pkgname = skwir-git
-	depends = skwir-base-git=0.9.2.r0.gae7dbfd
-	depends = skwir-documents-git=0.9.2.r0.gae7dbfd
-	depends = skwir-media-git=0.9.2.r0.gae7dbfd
-	depends = skwir-maps-models-git=0.9.2.r0.gae7dbfd
-	depends = skwir-remote-git=0.9.2.r0.gae7dbfd
-	depends = skwir-tools-git=0.9.2.r0.gae7dbfd
-	depends = skwir-print-git=0.9.2.r0.gae7dbfd
-	depends = skwir-heif-git=0.9.2.r0.gae7dbfd
-	depends = skwir-tree-sitter-git=0.9.2.r0.gae7dbfd
+	depends = skwir-base-git=0.9.3.r0.g1bab3cb
+	depends = skwir-documents-git=0.9.3.r0.g1bab3cb
+	depends = skwir-media-git=0.9.3.r0.g1bab3cb
+	depends = skwir-maps-models-git=0.9.3.r0.g1bab3cb
+	depends = skwir-remote-git=0.9.3.r0.g1bab3cb
+	depends = skwir-tools-git=0.9.3.r0.g1bab3cb
+	depends = skwir-print-git=0.9.3.r0.g1bab3cb
+	depends = skwir-heif-git=0.9.3.r0.g1bab3cb
+	depends = skwir-tree-sitter-git=0.9.3.r0.g1bab3cb
 	optdepends = skwird: name searches answered from an index kept current
 	optdepends = skwir-full-git: the other PDF engines, WebAssembly plugins, more audio and video formats
-	provides = skwir=0.9.2.r0.gae7dbfd
+	provides = skwir=0.9.3.r0.g1bab3cb
 	conflicts = skwir
 
 pkgname = skwir-full-git
 	pkgdesc = An augmented file manager, for humans and agents, with everything it can use
-	depends = skwir-git=0.9.2.r0.gae7dbfd
-	depends = skwir-wasm-git=0.9.2.r0.gae7dbfd
-	depends = skwir-poppler-git=0.9.2.r0.gae7dbfd
-	depends = skwir-mupdf-git=0.9.2.r0.gae7dbfd
+	depends = skwir-git=0.9.3.r0.g1bab3cb
+	depends = skwir-wasm-git=0.9.3.r0.g1bab3cb
+	depends = skwir-poppler-git=0.9.3.r0.g1bab3cb
+	depends = skwir-mupdf-git=0.9.3.r0.g1bab3cb
 	depends = gst-plugins-bad
 	depends = gst-plugins-ugly
 	optdepends = skwird: name searches answered from an index kept current
-	provides = skwir-full=0.9.2.r0.gae7dbfd
+	provides = skwir-full=0.9.3.r0.g1bab3cb
 	conflicts = skwir-full
 
 pkgname = skwir-mermaid-git
 	pkgdesc = A transitional package: skwir-documents holds Mermaid diagrams now; it can be removed
-	depends = skwir-documents-git>=0.9.2.r0.gae7dbfd
-	provides = skwir-mermaid=0.9.2.r0.gae7dbfd
+	depends = skwir-documents-git>=0.9.3.r0.g1bab3cb
+	provides = skwir-mermaid=0.9.3.r0.g1bab3cb
 	conflicts = skwir-mermaid
 
 pkgname = skwir-math-git
 	pkgdesc = A transitional package: skwir-documents holds the formulas now; it can be removed
-	depends = skwir-documents-git>=0.9.2.r0.gae7dbfd
-	provides = skwir-math=0.9.2.r0.gae7dbfd
+	depends = skwir-documents-git>=0.9.3.r0.g1bab3cb
+	provides = skwir-math=0.9.3.r0.g1bab3cb
 	conflicts = skwir-math
 
 pkgname = skwir-minimal-git
 	pkgdesc = A transitional package: skwir-minimal is skwir-base now; before removing it, keep skwir-base-git: sudo pacman -D --asexplicit skwir-base-git
 	install = skwir-minimal-git.install
-	depends = skwir-base-git>=0.9.2.r0.gae7dbfd
-	provides = skwir-minimal=0.9.2.r0.gae7dbfd
+	depends = skwir-base-git>=0.9.3.r0.g1bab3cb
+	provides = skwir-minimal=0.9.3.r0.g1bab3cb
 	conflicts = skwir-minimal
