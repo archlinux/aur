@@ -8,7 +8,7 @@ elif [[ -d "${_APPDIR}/app" ]]; then _RUNNAME="${_APPDIR}/app"
 else echo "${0##*/}: no application entry found in ${_APPDIR} (need app.asar or app/)" >&2; exit 1; fi
 _SANDBOX_ARG=(); [[ "${EUID}" -eq 0 ]] && _SANDBOX_ARG=("--no-sandbox")
 _ozone_var="${_APPDIR##*/}"; _ozone_var="${_ozone_var^^}"; _ozone_var="${_ozone_var//[^A-Z0-9_]/_}_OZONE_PLATFORM"
-_OZONE_HINT="${!_ozone_var:-auto}"; _OZONE_ARG=()
+_OZONE_HINT="${!_ozone_var:-x11}"; _OZONE_ARG=()
 case "${_OZONE_HINT}" in
 	x11) _OZONE_ARG=("--ozone-platform=x11") ;;
 	wayland) _OZONE_ARG=("--enable-features=UseOzonePlatform" "--ozone-platform=wayland") ;;

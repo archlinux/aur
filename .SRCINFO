@@ -1,17 +1,16 @@
 pkgbase = qoder-bin
 	pkgdesc = Qoder new form, with programming agents as the core engine, from idea to implementation, easy to handle.
-	pkgver = 0.6.2
+	pkgver = 0.6.8
 	pkgrel = 1
 	url = https://qoder.com/
 	arch = aarch64
 	arch = x86_64
 	license = LicenseRef-custom
-	depends = electron43
 	depends = libsecret
 	depends = nodejs
 	optdepends = bash
 	optdepends = zsh
-	provides = qoder=0.6.2
+	provides = qoder=0.6.8
 	conflicts = qoder
 	options = !emptydirs
 	options = !strip
@@ -19,11 +18,14 @@ pkgbase = qoder-bin
 	source = qoder.js
 	source = qoder.sh
 	sha256sums = d93359b3ca57aec94960975eec23b6412dc8fc0c5b5fcbce57bee0931e01ec61
-	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
-	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = qoder-0.6.2-aarch64.deb::https://download.qoder.com/qoder-app/releases/latest/Qoder-linux-arm64.deb
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 524289f58f974006c1e6a3a526133a2c87b6cd5d640ab7a291dd4afb7777403d
+	source_aarch64 = qoder-0.6.8-aarch64.deb::https://download.qoder.com/qoder-app/releases/latest/Qoder-linux-arm64.deb
 	sha256sums_aarch64 = SKIP
-	source_x86_64 = qoder-0.6.2-x86_64.deb::https://download.qoder.com/qoder-app/releases/latest/Qoder-linux-amd64.deb
+	source_x86_64 = qoder-0.6.8-x86_64.deb::https://download.qoder.com/qoder-app/releases/latest/Qoder-linux-amd64.deb
 	sha256sums_x86_64 = SKIP
 
 pkgname = qoder-bin
+	depends = libsecret
+	depends = nodejs
+	depends = electron
