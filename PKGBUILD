@@ -1,7 +1,7 @@
 # Maintainer: John Whittington <aur {at} jbrengineering {dot} co {dot} uk>
 pkgname=cyme-bin
 _pkgname=cyme
-pkgver=3.0.2
+pkgver=3.1.0
 pkgrel=1
 pkgdesc="List system USB buses and devices; a modern cross-platform lsusb"
 arch=('x86_64' 'aarch64')
@@ -9,8 +9,8 @@ url="https://github.com/tuna-f1sh/cyme"
 license=('GPL')
 source_x86_64=("$pkgname-$pkgver.tar.gz::https://github.com/tuna-f1sh/cyme/releases/download/v${pkgver}/cyme-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$pkgname-$pkgver.tar.gz::https://github.com/tuna-f1sh/cyme/releases/download/v${pkgver}/cyme-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha512sums_x86_64=('ad9a75b79d488a61e548d3eb890952501ac11250c7836c99209d90104b2cafba4a776ddbbff60a4dd1569c969d738795635b1012e8d335a5578c54dcf58d2acc')
-sha512sums_aarch64=('e19a9cd067d41bdc677c1078ee072ef7793f3e2770f8583791579ff376940f8f557477074143ce3bcdc113336c98b83ddbee987118909812b4ba493ff8ad77f3')
+sha512sums_x86_64=('63f0a350fc6d4db1084a1004569ce2b94f295562095eb34eed021b3e9ada663f562a6c6d70701c0d0d412ecb394f06371b451cf543bdad3d8a460bc9fc478be6')
+sha512sums_aarch64=('d58e4fa097f3b0ac83d646ed84e0425ba6cc543d03de40b9248e3fc2b2878a56ae8909bdebefd9fee054749b3fc96a462bf57eac25f4878de792489c50a7deeb')
 
 package() {
   cd ${srcdir}/cyme-v${pkgver}-${CARCH}-unknown-linux-gnu
