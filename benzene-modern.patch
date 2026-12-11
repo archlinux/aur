@@ -1,0 +1,62 @@
+# Build benzene with current GCC/Boost: drop -ansi/-pedantic (C++98), replace removed
+# Boost.Filesystem APIs, and fix a void function returning a value
+--- a/configure.ac
++++ b/configure.ac
+@@ -128,8 +128,6 @@
+ AX_CXXFLAGS_WARN_ALL
+ dnl AX_CXXFLAGS_WARN_ALL should enable -pedantic and -ansi for GCC compilers
+ dnl but it doesn't always work 
+-AX_CXXFLAGS_GCC_OPTION(-pedantic)
+-AX_CXXFLAGS_GCC_OPTION(-ansi)
+ AX_CXXFLAGS_GCC_OPTION(-Wextra)
+ AX_CXXFLAGS_GCC_OPTION(-Wconversion)
+ 
+--- a/src/util/Misc.cpp
++++ b/src/util/Misc.cpp
+@@ -28,7 +28,7 @@
+ {
+     if (argc == 0 || argv == 0)
+         return;
+-    programDir = path(argv[0]).branch_path();
++    programDir = path(argv[0]).parent_path();
+ }
+ 
+ void MiscUtil::WordToBytes(unsigned word, byte* out)
+@@ -69,7 +69,7 @@
+     std::string dataFile;
+     {
+         path p = programDir / name;
+-        p.normalize();
++        p = p.lexically_normal();
+         programDirFile = p.string();
+         f.open(programDirFile.c_str());
+         if (f.is_open())
+@@ -77,7 +77,7 @@
+     }
+     {
+         path p = boost::filesystem::path(ABS_TOP_SRCDIR) / "share" / name;
+-        p.normalize();
++        p = p.lexically_normal();
+         absFile = p.string();
+         f.open(absFile.c_str());
+         if (f.is_open())
+@@ -85,7 +85,7 @@
+     }
+     {
+         path p = boost::filesystem::path(DATADIR) / name;
+-        p.normalize();
++        p = p.lexically_normal();
+         dataFile = p.string();
+         f.open(dataFile.c_str());
+         if (f.is_open())
+--- a/src/solver/SolverDB.hpp
++++ b/src/solver/SolverDB.hpp
+@@ -124,7 +124,7 @@
+ template<class HASH, class DB, class DATA>
+ void SolverDB<HASH, DB, DATA>::SetParameters(const SolverDBParameters& p)
+ {
+-    return m_param = p;
++    m_param = p;
+ }
+ 
+ template<class HASH, class DB, class DATA>

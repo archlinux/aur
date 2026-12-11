@@ -1,0 +1,23 @@
+# Fuego 1.1 vs Boost >= 1.85: path::normalize() and branch_path() were removed
+--- a/smartgame/SgStringUtil.cpp
++++ b/smartgame/SgStringUtil.cpp
+@@ -17,7 +17,7 @@
+ string SgStringUtil::GetNativeFileName(const boost::filesystem::path& file)
+ {
+     boost::filesystem::path normalizedFile = file;
+-    normalizedFile.normalize();
++    normalizedFile = normalizedFile.lexically_normal();
+     return normalizedFile.string();
+ }
+ 
+--- a/fuegomain/FuegoMain.cpp
++++ b/fuegomain/FuegoMain.cpp
+@@ -40,7 +40,7 @@
+ {
+     if (programPath == 0)
+         return "";
+-    return path(programPath).branch_path();
++    return path(programPath).parent_path();
+ }
+ 
+ path GetTopSourceDir()

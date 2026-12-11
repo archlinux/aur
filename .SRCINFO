@@ -1,20 +1,25 @@
 pkgbase = benzene-mohex
 	pkgdesc = Computer Hex engine by UAlberta. Winner of 2015 ICGA Olympiad.
 	pkgver = 1.0.1
-	pkgrel = 3
-	url = http://benzene.sourceforge.net
-	arch = i686
+	pkgrel = 4
+	url = https://github.com/apetresc/benzene
 	arch = x86_64
-	license = GPL3
+	license = LGPL-3.0-or-later
 	makedepends = boost
 	depends = boost-libs
 	depends = db
-	source = https://github.com/apetresc/benzene/archive/v1.0.1.tar.gz
-	source = https://github.com/apetresc/fuego/archive/v1.1.tar.gz
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	source = benzene-1.0.1.tar.gz::https://github.com/apetresc/benzene/archive/v1.0.1.tar.gz
+	source = fuego-1.1.tar.gz::https://github.com/apetresc/fuego/archive/v1.1.tar.gz
 	source = mohex-paths.patch
-	md5sums = 517c202987706c6f3dd70dbf57fe67fa
-	md5sums = 90a3e6c46f5a418f9fe5bdab46ca6b90
-	md5sums = e4862df92f36e9f404617678cc2131c5
+	source = fuego-boost.patch
+	source = benzene-modern.patch
+	sha256sums = bae6e37f290214de2f2dd627630072b4a021d04630d2d1f3d73152dfc6f11e48
+	sha256sums = 616daefa7e1d45da8c4b95c448b0a75648e64a0f7b0e8d4cf619ec455354e975
+	sha256sums = 0144c6f95eb6786e9d602723626f75f1e7b6ea92a155e141986249a7eda9e5ad
+	sha256sums = 63903ae9e8f3fa3461446872d208609cdb41a7e7a6752b06649ad622c9f97026
+	sha256sums = e8b854177981c6909d99ae0d1a2a444f0d1a48891871dc1bf74cc9795c53e580
 
 pkgname = benzene-mohex
-
