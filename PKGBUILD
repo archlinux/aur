@@ -9,10 +9,9 @@ pkgdesc="A simple daemon providing dynamic fan speed control based on temperatur
 arch=('x86_64' 'aarch64')
 url="https://github.com/markusressel/fan2go"
 license=('AGPL3')
-depends=('glibc')
+depends=('glibc' 'lm_sensors')
 makedepends=('go')
-optdepends=('lm_sensors: hwmon device detection with libsensors and /etc/sensors3.conf (loaded at runtime)'
-            'libnotify: desktop notifications on errors'
+optdepends=('libnotify: desktop notifications on errors'
             'nvidia-utils: NVIDIA GPU fan and temperature support')
 provides=("fan2go")
 conflicts=("fan2go-git")
