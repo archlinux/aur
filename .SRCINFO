@@ -1,0 +1,13 @@
+pkgbase = pixdump
+	pkgdesc = CLI client for the pixdump screenshot upload thingy
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://git.roshless.me/infra/pixdump
+	arch = x86_64
+	arch = i686
+	license = GPL3
+	makedepends = go
+	source = https://git.roshless.me/infra/pixdump/archive/1.0.tar.gz
+	sha512sums = 4fefae8cb583abaf51e1f73fb7cc7b5be19fab2d71b02faa4b313ffc5644153e26beb2251920f2a0bb76c80176c7e13660f8884694c904d3b100b064b0a1bd21
+
+pkgname = pixdump
