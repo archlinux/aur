@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=fleet-cli
-pkgver=0.17.0
+pkgver=0.17.1
 pkgrel=1
 pkgdesc='Deploy workloads from Git to large fleets of Kubernetes clusters'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc')
 makedepends=('git' 'go')
 conflicts=('fleet' 'fleet-rust-git')
 source=("fleet::git+${url}.git#tag=v${pkgver}")
-sha256sums=('07b767e848286ea2eb57b19553b8fb20a1ba07c6ebb4b68f10ab060141f0e1f9')
+sha256sums=('9a796c3c6691ee2c94f06b5e81c5d680d58616ab46aacc83a79a31abeadf2629')
 
 _go_env() {
   export HOME="${srcdir}/home"
