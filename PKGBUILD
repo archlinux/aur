@@ -26,7 +26,7 @@ pkgdesc="A Fabric (a modular, lightweight mod loader) enabled Minecraft server"
 arch=("any")
 url="https://fabricmc.net"
 license=("Apache-2.0")
-depends=("java-runtime-headless>=21" "tmux" "sudo" "bash" "awk" "sed")
+depends=("java-runtime-headless>=25" "tmux" "sudo" "bash" "awk" "sed")
 optdepends=("tar: required in order to create world backups"
 	"netcat: required in order to suspend an idle server")
 provides=("fabric-server=${pkgver}")

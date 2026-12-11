@@ -6,7 +6,7 @@ pkgbase = fabric-server
 	install = fabric-server.install
 	arch = any
 	license = Apache-2.0
-	depends = java-runtime-headless>=21
+	depends = java-runtime-headless>=25
 	depends = tmux
 	depends = sudo
 	depends = bash
