@@ -1,10 +1,11 @@
 pkgbase = eusoft-frhelper-bin
 	pkgdesc = Authoritative French dictionary software, an essential tool for French learners.法语助手,权威的法语词典软件,法语学习者必备的工具.
-	pkgver = 13.5.2
+	pkgver = 26.11.4
 	pkgrel = 1
 	url = https://www.eudic.net/v4/fr/app/frhelper
 	arch = x86_64
 	license = LicenseRef-custom
+	makedepends = imagemagick
 	depends = nss
 	depends = alsa-lib
 	depends = libdrm
@@ -19,7 +20,7 @@ pkgbase = eusoft-frhelper-bin
 	conflicts = frhelper
 	options = !strip
 	options = !emptydirs
-	source = eusoft-frhelper-13.5.2-x86_64.AppImage::https://static.eudic.net/pkg/frhelper.AppImage
+	source = eusoft-frhelper-26.11.4-x86_64.AppImage::https://static.eudic.net/pkg/frhelper.AppImage?v=26.11.4
 	source = LICENSE.html
 	source = eusoft-frhelper.sh
 	sha256sums = 54b3547355e4f80aa3e5eddd41437415137d2c2a09feda0944c39c47921af09c
