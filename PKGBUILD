@@ -1,11 +1,11 @@
 # Maintainer: Plotune
 pkgname=plotune-bin
-pkgver=2.0.0
+pkgver=2.0.3
 pkgrel=1
 pkgdesc='Signal recording, plotting and analysis for CAN, USB CAN interfaces, serial and PLTX recordings'
 arch=('x86_64')
 url='https://plotune.net'
-license=('LicenseRef-Proprietary')
+license=('LicenseRef-Proprietary' 'EPL-2.0' 'BSD-3-Clause')
 depends=('webkit2gtk-4.1' 'gtk3' 'glib2' 'cairo' 'gdk-pixbuf2' 'libsoup3' 'libusb' 'dbus' 'gcc-libs' 'glibc')
 optdepends=('gnome-keyring: keeps the sign-in in the Secret Service keyring (or another Secret Service provider)')
 provides=('plotune')
@@ -14,7 +14,7 @@ options=('!strip' '!debug')
 install=plotune-bin.install
 # The stable download route answers with the latest Linux build only; the file name pins this version's .deb.
 source=("plotune-desk_${pkgver}_amd64.deb::https://api.plotune.net/v1/desk/download/linux")
-sha256sums=('fb53992eb98e59b4f6330965a5b1d0f166912f721055cc02479c8dab5cc9e5dd')
+sha256sums=('157fc92b9fed9f448a706957acbb7ff13cd60555ca42e6e34e7d1a3d806c237a')
 noextract=("plotune-desk_${pkgver}_amd64.deb")
 
 package() {
