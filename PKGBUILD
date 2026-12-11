@@ -1,7 +1,7 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
 pkgname="python-mthds"
-pkgver=0.31.0
+pkgver=0.32.0
 pkgrel=1
 pkgdesc="The Python interface for methods — base structures for structured outputs and the base runner for executing methods via API"
 
@@ -17,7 +17,7 @@ depends=('python' 'python-semantic-version' 'python-pydantic' 'python-pydantic-c
 
 source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 # source=("${_pypi_package}-${_pypi_version}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('f2ff77de243684d266e0b4d8972eb0b08aee26495120fcf2d899c5cf1cb10b2b')
+sha256sums=('f57a92ba0e494e65173176975bb3eafe709009bb2f5914cdf810339848329cff')
 
 build() {
     cd "${srcdir}/${_pypi_package}-${_pypi_version}/"

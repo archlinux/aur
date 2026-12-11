@@ -1,6 +1,6 @@
 pkgbase = python-mthds
 	pkgdesc = The Python interface for methods — base structures for structured outputs and the base runner for executing methods via API
-	pkgver = 0.31.0
+	pkgver = 0.32.0
 	pkgrel = 1
 	url = https://pypi.org/project/mthds/
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = python-mthds
 	depends = python-tomlkit
 	depends = python-httpx
 	depends = python-typing_extensions
-	source = https://files.pythonhosted.org/packages/source/m/mthds/mthds-0.31.0.tar.gz
-	sha256sums = f2ff77de243684d266e0b4d8972eb0b08aee26495120fcf2d899c5cf1cb10b2b
+	source = https://files.pythonhosted.org/packages/source/m/mthds/mthds-0.32.0.tar.gz
+	sha256sums = f57a92ba0e494e65173176975bb3eafe709009bb2f5914cdf810339848329cff
 
 pkgname = python-mthds
