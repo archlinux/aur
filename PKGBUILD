@@ -4,7 +4,7 @@
 pkgname=jlink-systemview
 pkgver=4.12a
 pkgrel=2
-epoch=3
+epoch=4
 pkgdesc="Segger SystemView for Linux"
 arch=('x86_64')
 license=('custom')
