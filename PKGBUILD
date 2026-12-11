@@ -1,6 +1,6 @@
 # Maintainer: Ersin Can Karaca <canersinkaraca@gmail.com>
 pkgname=lapse-bin
-pkgver=2.3.0
+pkgver=2.4.0
 pkgrel=1
 pkgdesc="Save the last moments of your game and trim clips (replay recorder)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=('lapse')
 conflicts=('lapse' 'lapse-git')
 options=('!strip' '!debug')
 source=("https://github.com/canersin/Lapse/releases/download/v${pkgver}/Lapse-${pkgver}-x86_64.tar.gz")
-sha256sums=('5bc734d0abc22470536ac4aa8797a66d90279036fcd94cf99de1c041eccc21b6')
+sha256sums=('82f65fde2b9512e11fb073c92de1c5a8eef185ed41083cbe2399d77073127feb')
 
 package() {
     cd "Lapse-${pkgver}-x86_64"

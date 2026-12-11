@@ -1,6 +1,6 @@
 pkgbase = lapse-bin
 	pkgdesc = Save the last moments of your game and trim clips (replay recorder)
-	pkgver = 2.3.0
+	pkgver = 2.4.0
 	pkgrel = 1
 	url = https://github.com/canersin/Lapse
 	arch = x86_64
@@ -28,7 +28,7 @@ pkgbase = lapse-bin
 	conflicts = lapse-git
 	options = !strip
 	options = !debug
-	source = https://github.com/canersin/Lapse/releases/download/v2.3.0/Lapse-2.3.0-x86_64.tar.gz
-	sha256sums = 5bc734d0abc22470536ac4aa8797a66d90279036fcd94cf99de1c041eccc21b6
+	source = https://github.com/canersin/Lapse/releases/download/v2.4.0/Lapse-2.4.0-x86_64.tar.gz
+	sha256sums = 82f65fde2b9512e11fb073c92de1c5a8eef185ed41083cbe2399d77073127feb
 
 pkgname = lapse-bin
