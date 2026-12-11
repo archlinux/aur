@@ -1,0 +1,16 @@
+pkgbase = tui-cron
+	pkgdesc = Terminal UI for systemd timers and cron jobs
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/tui-tools/tui-cron
+	arch = x86_64
+	groups = tui-tools
+	license = MIT
+	makedepends = go>=1.27
+	depends = glibc
+	options = !strip
+	options = !debug
+	source = tui-cron-1.0.0.tar.gz::https://github.com/tui-tools/tui-cron/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = f2c140dc163fc94a82c7bfa01da3b069993d7957f12e5169e2c680404964b36e
+
+pkgname = tui-cron
