@@ -1,6 +1,6 @@
 pkgbase = neoshell
 	pkgdesc = Quickshell desktop shell for niri and umbriel
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/kjmcnamara1/neoshell
 	arch = any
@@ -37,7 +37,7 @@ pkgbase = neoshell
 	optdepends = tailscale: Tailscale
 	optdepends = proton-vpn-cli: Proton VPN
 	optdepends = greetd: login greeter (nsh greeter install [niri|umbriel])
-	source = neoshell-0.3.0.tar.gz::https://github.com/kjmcnamara1/neoshell/archive/v0.3.0.tar.gz
-	sha256sums = facf417818f14cc33fe0f6c1203a7905ad2911bb2f96b97bb388ffdaba2c9d51
+	source = neoshell-0.4.0.tar.gz::https://github.com/kjmcnamara1/neoshell/archive/v0.4.0.tar.gz
+	sha256sums = fb27faf67a2c933146905176c42c744e584d65f8fb2606c2423944edde1f26b8
 
 pkgname = neoshell
