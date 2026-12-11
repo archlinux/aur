@@ -1,7 +1,7 @@
 pkgbase = bungeecord
 	pkgdesc = Proxy and API for teleporting players between multiple Minecraft servers
 	pkgver = 2117
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.spigotmc.org/wiki/bungeecord/
 	install = bungeecord.install
 	arch = any
@@ -38,7 +38,7 @@ pkgbase = bungeecord
 	sha256sums = 10316c2c479abdfdd60026714976ed692facf2630beac83e282a705e1a239514
 	sha256sums = ce58471d1a8fd2f9118d73dc7676522a64926d527e8c787af05df737a569a9e4
 	sha256sums = 6ac4eba82c44f926e3d592c65a30cf1e750f8696f2082d799dfb3e9095d0ca92
-	sha256sums = 753e456f287977f74f6ed327b004ef30e9b642953556b0a308110827abc22366
+	sha256sums = 2c51d243d2a88b9396ced568435a311a66bfabfcde11ca426d4b38c15ea3823c
 	sha256sums = 76a7101d3f5803f1b8fbd5b629da05c11b1e7bde10b972412c17fbc2ef04d90d
 	sha256sums = 8401dc062f01d3b87179f068b867709d9507a279be8e032a0c1c10a7c5774b92
 	sha256sums = 73e821b2527671df679ae226dac3f0d299fbc1cf061baf3ced472406be9fbb98

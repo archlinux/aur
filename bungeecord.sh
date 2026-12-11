@@ -55,13 +55,15 @@ echo "Using subserver: ${subserver}"
 # The full command name, including the subserver
 declare -r fullname="${myname} ${subserver}"
 
-# Default stop and say commands
+# Default stop, say and list commands
 if [ ${subserver} == ${PROXY_NAME} ]; then
 	declare -r default_stop_command="end"
 	declare -r default_say_command="alert"
+	declare -r default_list_command="glist"
 else
 	declare -r default_stop_command="stop"
 	declare -r default_say_command="say"
+	declare -r default_list_command="list"
 fi
 
 # Subserver settings
@@ -75,6 +77,7 @@ fi
 [[ -n "${SESSION_NAME}" ]]    && declare -r SESSION_NAME=${SESSION_NAME}       || SESSION_NAME="${game}_${subserver}"
 [[ -n "${SAY_COMMAND}" ]]     && declare -r SAY_COMMAND=${SAY_COMMAND}         || SAY_COMMAND="${default_say_command}"
 [[ -n "${STOP_COMMAND}" ]]    && declare -r STOP_COMMAND=${STOP_COMMAND}       || STOP_COMMAND="${default_stop_command}"
+[[ -n "${LIST_COMMAND}" ]]    && declare -r LIST_COMMAND=${LIST_COMMAND}       || LIST_COMMAND="${default_list_command}"
 
 # Command and parameter declaration with which to start the server
 [[ -n "${SERVER_START_CMD}" ]] && declare -r SERVER_START_CMD=${SERVER_START_CMD} || SERVER_START_CMD="java -Xms512M -Xmx1024M -XX:ParallelGCThreads=1 -jar './${MAIN_EXECUTABLE}' nogui"
@@ -137,16 +140,24 @@ game_command() {
 	fi
 }
 
-# Check whether there are player on the server through list
+# Check whether there are player on the server through list (glist on the proxy)
 is_player_online() {
-	response="$(sleep_time=0.6 return_stdout=true game_command list)"
+	response="$(sleep_time=0.6 return_stdout=true game_command "${LIST_COMMAND}")"
 	# Delete leading line and free response string from fancy characters
 	response="$(echo "${response}" | sed -r -e 's/\x1B\[([0-9]{1,2}(;[0-9]{1,2})*)?[JKmsuG]//g')"
+	# The proxy's glist ends with "Total players online: " followed by the number of players.
+	total_players="$(echo "${response}" | sed -n -r -e 's/.*Total players online: ([0-9]+).*/\1/p' | tail -n 1)"
 	# The list command prints a line containing the usernames after the last occurrence of ": "
 	# and since playernames may not contain this string the clean player-list can easily be retrieved.
 	# Otherwise check the first digit after the last occurrence of "There are". If it is 0 then there
 	# are no players on the server. Should this test fail as well. Assume that a player is online.
-	if [[ $(echo "${response}" | grep ":" | sed -e 's/.*\: //' | tr -d '\n' | wc -c) -le 1 ]]; then
+	if [[ "${total_players}" == "0" ]]; then
+		# No player is connected to the proxy
+		return 0
+	elif [[ -n "${total_players}" ]]; then
+		# A player is connected to the proxy
+		return 1
+	elif [[ $(echo "${response}" | grep ":" | sed -e 's/.*\: //' | tr -d '\n' | wc -c) -le 1 ]]; then
 		# No player is online
 		return 0
 	elif [[ "x$(echo "${response}" | grep "There are" | sed -r -e 's/.*\: //' -e 's/^([^.]+).*$/\1/; s/^[^0-9]*([0-9]+).*$/\1/' | tr -d '\n')" == "x0" ]]; then
@@ -346,10 +357,15 @@ server_status() {
 	if ${SUDO_CMD} screen -S "${SESSION_NAME}" -Q select . > /dev/null; then
 		echo -e "Status:\e[39;1m running\e[0m"
 
-		# Calculating memory usage
-		for p in $(${SUDO_CMD} pgrep -f "${MAIN_EXECUTABLE}"); do
-			ps -p"${p}" -O rss | tail -n 1;
-		done | gawk '{ count ++; sum += $2 }; END {count --; print "Number of processes =", count, "(screen, bash,", count-2, "x server)"; print "Total memory usage =", sum/1024, "MB" ;};'
+		# Calculating memory usage of this subserver's screen session and the processes started in it
+		pids="$(${SUDO_CMD} screen -ls | gawk -v name="${SESSION_NAME}" 'index($1, ".") && substr($1, index($1, ".") + 1) == name { printf "%s%s", sep, substr($1, 1, index($1, ".") - 1); sep = "," }')"
+		children="${pids}"
+		while [[ -n "${children}" ]] && children="$(${SUDO_CMD} pgrep -d ',' -P "${children}")"; do
+			pids+=",${children}"
+		done
+		if [[ -n "${pids}" ]]; then
+			${SUDO_CMD} ps -o rss= -p "${pids}" | gawk '{ count ++; sum += $1 }; END {print "Number of processes =", count, "(screen, bash,", count-2, "x server)"; print "Total memory usage =", sum/1024, "MB" ;};'
+		fi
 	else
 		echo -e "Status:\e[39;1m stopped\e[0m"
 	fi
