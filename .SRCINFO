@@ -1,6 +1,6 @@
 pkgbase = nbfc-qt
 	pkgdesc = Graphical User Interface (GUI) for NBFC-Linux (Qt-based)
-	pkgver = 0.5.1
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/nbfc-linux/nbfc-qt
 	arch = any
@@ -8,7 +8,8 @@ pkgbase = nbfc-qt
 	makedepends = python3
 	depends = nbfc-linux>=0.4.0
 	depends = python-pyqt6
-	source = https://github.com/nbfc-linux/nbfc-qt/archive/refs/tags/0.5.1.tar.gz
-	sha256sums = 26f351be423e2fb1c913df7dd65b0a4ea367588489716799d32f61e286b64e99
+	depends = polkit
+	source = https://github.com/nbfc-linux/nbfc-qt/archive/refs/tags/0.6.0.tar.gz
+	sha256sums = 2125c77da2039476af5511bbe15f6c686a6a3a27acc2384263bf12ae24e5034b
 
 pkgname = nbfc-qt
