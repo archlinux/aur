@@ -1,7 +1,7 @@
 # Maintainer: Inky Quill
 
 pkgname=galley-pad-bin
-pkgver=1.9.2
+pkgver=1.9.3
 pkgrel=1
 pkgdesc="Desktop Markdown editor for plain .md files"
 arch=("x86_64")
@@ -16,7 +16,7 @@ provides=("galley-pad")
 conflicts=("galley-pad")
 options=("!strip")
 source=("${pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/Galley.Pad_${pkgver}_amd64.deb")
-sha256sums=("f564d25d8a9141b87de145273b832e1cc165b00ffe3105a5f169775a266f59f8")
+sha256sums=("dcd5cbfb32dc01baf98db19a967b1d536e2f0deaf0bfc699587d615571f869e9")
 
 package() {
   bsdtar -xf "${srcdir}/${pkgname}-${pkgver}.deb" -C "${srcdir}" data.tar.gz

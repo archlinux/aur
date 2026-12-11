@@ -1,6 +1,6 @@
 pkgbase = galley-pad-bin
 	pkgdesc = Desktop Markdown editor for plain .md files
-	pkgver = 1.9.2
+	pkgver = 1.9.3
 	pkgrel = 1
 	url = https://github.com/InkyQuill/galley-pad
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = galley-pad-bin
 	provides = galley-pad
 	conflicts = galley-pad
 	options = !strip
-	source = galley-pad-bin-1.9.2.deb::https://github.com/InkyQuill/galley-pad/releases/download/v1.9.2/Galley.Pad_1.9.2_amd64.deb
-	sha256sums = f564d25d8a9141b87de145273b832e1cc165b00ffe3105a5f169775a266f59f8
+	source = galley-pad-bin-1.9.3.deb::https://github.com/InkyQuill/galley-pad/releases/download/v1.9.3/Galley.Pad_1.9.3_amd64.deb
+	sha256sums = dcd5cbfb32dc01baf98db19a967b1d536e2f0deaf0bfc699587d615571f869e9
 
 pkgname = galley-pad-bin
