@@ -1,6 +1,6 @@
 pkgbase = terraform-provider-alicloud-bin
 	pkgdesc = Terraform AliCloud provider.
-	pkgver = 2.5.0
+	pkgver = 2.6.0
 	pkgrel = 1
 	url = https://www.terraform.io/docs/providers/alicloud/
 	arch = aarch64
@@ -9,15 +9,15 @@ pkgbase = terraform-provider-alicloud-bin
 	arch = x86_64
 	license = MPL-2.0
 	depends = terraform
-	provides = terraform-provider-alicloud=2.5.0
+	provides = terraform-provider-alicloud=2.6.0
 	conflicts = terraform-provider-alicloud
-	source_aarch64 = terraform-provider-alicloud-2.5.0-aarch64.zip::https://github.com/aliyun/terraform-provider-alicloud/releases/download/v2.5.0/terraform-provider-alicloud_2.5.0_linux_arm64.zip
-	sha256sums_aarch64 = 5f5b5b3ed9a0385c52dee6d29f874d4df5e690d8bde25374004e2b653035627e
-	source_armv7h = terraform-provider-alicloud-2.5.0-armv7h.zip::https://github.com/aliyun/terraform-provider-alicloud/releases/download/v2.5.0/terraform-provider-alicloud_2.5.0_linux_arm.zip
-	sha256sums_armv7h = 40c236885c2fcb8db5d2f416485b9011f3026ce5d239ba2518f22b9f26a695d4
-	source_i686 = terraform-provider-alicloud-2.5.0-i686.zip::https://github.com/aliyun/terraform-provider-alicloud/releases/download/v2.5.0/terraform-provider-alicloud_2.5.0_linux_386.zip
-	sha256sums_i686 = 0c7f02b2c13d922308bc62a84acdec77b63734d918da1352dddf605682ecd021
-	source_x86_64 = terraform-provider-alicloud-2.5.0-x86_64.zip::https://github.com/aliyun/terraform-provider-alicloud/releases/download/v2.5.0/terraform-provider-alicloud_2.5.0_linux_amd64.zip
-	sha256sums_x86_64 = f0273b0881ddcd684282aa077de0b9b50694f1e36c9dc066ed7f209d98c2373a
+	source_aarch64 = terraform-provider-alicloud-2.6.0-aarch64.zip::https://github.com/aliyun/terraform-provider-alicloud/releases/download/v2.6.0/terraform-provider-alicloud_2.6.0_linux_arm64.zip
+	sha256sums_aarch64 = a1ba015366a5928066e8b0e461aa8f3674755b3dbddd0fda14101d27a1551ae8
+	source_armv7h = terraform-provider-alicloud-2.6.0-armv7h.zip::https://github.com/aliyun/terraform-provider-alicloud/releases/download/v2.6.0/terraform-provider-alicloud_2.6.0_linux_arm.zip
+	sha256sums_armv7h = 24778535e9e5a5e17012a292b003620850b5924d82c4e99671fcb0f21bbef8a8
+	source_i686 = terraform-provider-alicloud-2.6.0-i686.zip::https://github.com/aliyun/terraform-provider-alicloud/releases/download/v2.6.0/terraform-provider-alicloud_2.6.0_linux_386.zip
+	sha256sums_i686 = 33935bfe0e4f4bebee9bff9230eb45a6e8fb7ee9eafc7180ff0277a40891e48e
+	source_x86_64 = terraform-provider-alicloud-2.6.0-x86_64.zip::https://github.com/aliyun/terraform-provider-alicloud/releases/download/v2.6.0/terraform-provider-alicloud_2.6.0_linux_amd64.zip
+	sha256sums_x86_64 = 4389141b317b5b713b05c8f735793c5763c8f05f5e569d0b1732f01f37686940
 
 pkgname = terraform-provider-alicloud-bin
