@@ -1,0 +1,119 @@
+#!/bin/bash
+# B580 ASRock Challenger OC - fija power limit y frecuencia sin LACT
+# Lee /etc/b580.conf, si no existe usa defaults.
+# Deteccion: driver xe + hwmon con power1_cap.
+# CARD explicito en /etc/b580.conf tiene prioridad sobre autodeteccion.
+set -u
+shopt -s nullglob
+
+if [ "${EUID:-$(id -u)}" -ne 0 ]; then
+  echo "Error: ejecuta este script con sudo o como root."
+  exit 1
+fi
+
+if [ -f /etc/b580.conf ]; then
+  # shellcheck source=/dev/null
+  . /etc/b580.conf
+fi
+
+# Autodeteccion solo si CARD no esta definida o esta vacia.
+if [ -z "${CARD:-}" ]; then
+  for dev in /sys/class/drm/card[0-9]*; do
+    grep -qx "DRIVER=xe" "$dev/device/uevent" 2>/dev/null || continue
+    for h in "$dev"/device/hwmon/hwmon*/power1_cap; do
+      [ -f "$h" ] || continue
+      CARD="$(basename "$dev")"
+      break 2
+    done
+  done
+fi
+CARD="${CARD:-card0}"
+
+# Validacion: enteros positivos, sin word splitting ni glob.
+case "${1:-${WATTS:-75}}" in
+  ''|*[!0-9]*) echo "Error: WATTS debe ser entero positivo."; exit 2 ;;
+  *) WATTS="${1:-${WATTS:-75}}" ;;
+esac
+case "${2:-${FREQ:-2650}}" in
+  ''|*[!0-9]*) echo "Error: FREQ debe ser entero positivo."; exit 2 ;;
+  *) FREQ="${2:-${FREQ:-2650}}" ;;
+esac
+
+MICRO=$((WATTS * 1000000))
+
+HWMON=""
+for h in /sys/class/drm/"$CARD"/device/hwmon/hwmon*; do
+  [ -f "$h/power1_cap" ] && HWMON="$h" && break
+done
+if [ -z "$HWMON" ]; then
+  echo "No encontre hwmon con power1_cap en /sys/class/drm/$CARD/device/hwmon/"
+  exit 1
+fi
+
+# Clamp PL2 (power1_cap) a limites reales del driver, si existen.
+PL2="$MICRO"
+if [ -f "$HWMON/power1_cap_min" ] && [ -f "$HWMON/power1_cap_max" ]; then
+  CAP_MIN="$(cat "$HWMON/power1_cap_min")"
+  CAP_MAX="$(cat "$HWMON/power1_cap_max")"
+  if [ "$PL2" -lt "$CAP_MIN" ]; then
+    echo "Aviso: PL2 ${WATTS}W < minimo ${CAP_MIN} uW, clamp a minimo."
+    PL2="$CAP_MIN"
+  elif [ "$PL2" -gt "$CAP_MAX" ]; then
+    echo "Aviso: PL2 ${WATTS}W > maximo ${CAP_MAX} uW, clamp a maximo."
+    PL2="$CAP_MAX"
+  fi
+fi
+
+# PL1 (power1_max): sostenido. Si existe, aplicar mismo MICRO.
+# Limites: power1_max_min/power1_max_max si existen (hwmon generico),
+# si no, power1_rated_max (TDP) como techo segun ABI xe. Fallo = aviso, no aborta.
+if [ -f "$HWMON/power1_max" ]; then
+  PL1="$MICRO"
+  if [ -f "$HWMON/power1_max_min" ] && [ -f "$HWMON/power1_max_max" ]; then
+    MAX_MIN="$(cat "$HWMON/power1_max_min")"
+    MAX_MAX="$(cat "$HWMON/power1_max_max")"
+    if [ "$PL1" -lt "$MAX_MIN" ]; then
+      echo "Aviso: PL1 ${WATTS}W < minimo ${MAX_MIN} uW, clamp a minimo."
+      PL1="$MAX_MIN"
+    elif [ "$PL1" -gt "$MAX_MAX" ]; then
+      echo "Aviso: PL1 ${WATTS}W > maximo ${MAX_MAX} uW, clamp a maximo."
+      PL1="$MAX_MAX"
+    fi
+  elif [ -f "$HWMON/power1_rated_max" ]; then
+    RATED_MAX="$(cat "$HWMON/power1_rated_max")"
+    if [ "$RATED_MAX" -gt 0 ] && [ "$PL1" -gt "$RATED_MAX" ]; then
+      echo "Aviso: PL1 ${WATTS}W > TDP ${RATED_MAX} uW, clamp a TDP."
+      PL1="$RATED_MAX"
+    fi
+  fi
+  if echo "$PL1" > "$HWMON/power1_max" 2>/dev/null; then
+    echo "PL1 (power1_max) aplicado: $(cat "$HWMON/power1_max") uW (pedido: $PL1 uW)"
+  else
+    echo "Aviso: no pude escribir power1_max, sigo con PL2 y frecuencia."
+  fi
+else
+  echo "Aviso: no existe power1_max en $HWMON, solo aplico PL2."
+fi
+
+echo "Placa detectada: $CARD"
+echo "HWMON: $HWMON"
+
+if ! echo "$PL2" > "$HWMON/power1_cap" 2>/dev/null; then
+  echo "Error: no pude escribir power1_cap (revisa permisos / valor / driver)."
+  exit 1
+fi
+echo "PL2 (power1_cap) aplicado: $(cat "$HWMON/power1_cap") uW (pedido: $PL2 uW)"
+
+APLICADO=0
+for P0 in /sys/class/drm/"$CARD"/device/tile*/gt*/freq0/max_freq; do
+  [ -f "$P0" ] || continue
+  TILE="$(basename "$(dirname "$(dirname "$(dirname "$P0")")")")"
+  GT="$(basename "$(dirname "$(dirname "$P0")")")"
+  if echo "$FREQ" > "$P0" 2>/dev/null; then
+    echo "Freq puesta en $TILE/$GT: $(cat "$P0") MHz"
+    APLICADO=1
+  else
+    echo "Error: no pude escribir $P0"
+  fi
+done
+[ "$APLICADO" -eq 1 ] || echo "Aviso: no se encontro ningun freq0/max_freq en $CARD."
