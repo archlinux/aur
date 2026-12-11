@@ -1,6 +1,6 @@
 # Maintainer: Sosthène Guédon <dev@peertube-viewer.com>
 pkgname=peertube-viewer-rs
-pkgver=1.8.14
+pkgver=1.8.15
 pkgrel=1
 pkgdesc="Peertube command line viewer inspired by youtube-viewer"
 arch=('any')
@@ -14,7 +14,7 @@ depends=(
   'gcc-libs'
 )
 source=("https://gitlab.com/peertube-viewer/peertube-viewer-rs/-/archive/v$pkgver/peertube-viewer-rs-v$pkgver.tar.gz")
-sha256sums=('ad3015d1d4d7dbba5952be5982e0c53ccfc2dcdc7d926b16832b3327a82ba352')
+sha256sums=('9828cf5e778195e4e7fa6b439adf7aaedb5abb254eb7ee3a4555195c5215b75d')
 
 options=(!lto)
 
