@@ -1,0 +1,19 @@
+pkgbase = orbiter-audio
+	pkgdesc = Handpan, gong, and bowl instrument and effect plugins (CLAP and VST3)
+	pkgver = 2.0.0
+	pkgrel = 1
+	url = https://orbiter.audio/
+	arch = x86_64
+	license = LicenseRef-proprietary
+	makedepends = binutils
+	makedepends = libarchive
+	depends = glibc
+	depends = libgcc
+	depends = libx11
+	depends = libxcb
+	noextract = orbiter-audio_2.0.0_amd64.deb
+	options = !strip
+	source_x86_64 = orbiter-audio_2.0.0_amd64.deb::https://downloads.orbiter.audio/latest/linux
+	sha256sums_x86_64 = aa3a275a37a1996e14486bd24c46434ecb11991e797a2675a4a8c8ef93d35fd2
+
+pkgname = orbiter-audio
