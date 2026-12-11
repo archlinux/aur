@@ -1,7 +1,7 @@
 # Maintainer: Finn Künstner <finn dot kuenstner at gmail dot com>
 
 pkgname=cinnabar
-pkgver=0.2.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc='Unofficial client compatible with Minecraft: Bedrock Edition, written in Rust'
 arch=('x86_64')
@@ -33,7 +33,7 @@ optdepends=(
 )
 options=('!debug' '!lto' '!strip')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('918a54f8a1956da83f25eecf0f03c7d8bfe4c07e13582e331c102ea13c96dd84')
+sha256sums=('06214dd940744cea173f532ad9057b89c8bb98abfb3a5314ac94f04cfe464ee4')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -43,7 +43,6 @@ prepare() {
 
   export GOPATH="$srcdir/go"
   go mod download -modcacherw
-  (cd tools/localserver && GOWORK=off go mod download -modcacherw)
 }
 
 build() {
@@ -68,9 +67,6 @@ build() {
   export GOFLAGS='-buildmode=pie -trimpath -mod=readonly -modcacherw'
   go build -ldflags "-linkmode=external -s -w $(bash packaging/common/core-ldflags.sh)" \
     -o "$CARGO_TARGET_DIR/release/bedrock-core" ./core/cmd/bedrock-core
-  cd tools/localserver
-  GOWORK=off go build -ldflags '-linkmode=external -s -w' \
-    -o "$CARGO_TARGET_DIR/release/bedrock-local-server" .
 }
 
 package() {
