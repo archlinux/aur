@@ -296,7 +296,10 @@ def dump_vdf(items) -> bytes:
         elif t == 0x01:
             out += str(val).encode() + b"\x00"
         elif t == 0x02:
-            out += struct.pack("<i", int(val))
+            v = int(val)
+            if v > 0x7FFFFFFF:
+                v -= 0x100000000
+            out += struct.pack("<i", v)
         elif t == 0x07:
             out += struct.pack("<Q", int(val))
     return bytes(out)
@@ -305,6 +308,21 @@ def dump_vdf(items) -> bytes:
 def steam_entry_appid() -> int:
     import zlib
     return (zlib.crc32((EXE + "LarpCity").encode()) | 0x80000000) & 0xFFFFFFFF
+
+
+def _entry_appid(entry) -> int:
+    """appid of one shortcut entry, as an unsigned 32-bit value."""
+    for t, k, v in entry:
+        if k == "appid":
+            return int(v) & 0xFFFFFFFF
+    return 0
+
+
+def _shortcuts_node(items) -> list | None:
+    for t, n, v in items:
+        if t == 0x00 and n == "shortcuts" and isinstance(v, list):
+            return v
+    return None
 
 
 def steam_shortcut() -> list:
@@ -348,17 +366,18 @@ def add_steam_shortcut() -> str:
             items = parse_vdf(vdf.read_bytes())[0] if vdf.exists() else []
         except (ValueError, IndexError):
             return tr("vdf_unsupported")
-        present = any(
-            t == 0x00 and isinstance(v, list) and any(k == "appid" and val == appid for _, k, val in v)
-            for t, _, v in items
-        )
-        if present:
+        node = _shortcuts_node(items)
+        if node is None:
+            node = []
+            items.append((0x00, "shortcuts", node))
+        if any(_entry_appid(v) == appid for t, _, v in node if t == 0x00 and isinstance(v, list)):
             done.append(f"{ud.name}: {tr('exists')}")
             continue
-        idx = max([int(n) for t, n, _ in items if t == 0x00 and str(n).isdigit()] + [-1]) + 1
+        idx = max([int(n) for t, n, _ in node if t == 0x00 and str(n).isdigit()] + [-1]) + 1
+        node.append((0x00, str(idx), steam_shortcut()))
         if vdf.exists():
             shutil.copy2(vdf, vdf.with_suffix(".vdf.bak"))
-        vdf.write_bytes(dump_vdf([(0x00, str(idx), steam_shortcut())] + items))
+        vdf.write_bytes(dump_vdf(items))
         done.append(f"{ud.name}: {tr('added')}")
     return "\n".join(done)
 
@@ -379,18 +398,20 @@ def remove_steam_shortcut() -> str:
             items = parse_vdf(vdf.read_bytes())[0]
         except (ValueError, IndexError):
             return tr("vdf_unsupported")
-        kept, removed = [], False
-        for t, name, val in items:
-            if t == 0x00 and isinstance(val, list):
-                ids = [v for _, k, v in val if k == "appid"]
-                if ids and ids[0] == appid:
-                    removed = True
-                    continue
-            kept.append((t, name, val))
-        if removed:
-            shutil.copy2(vdf, vdf.with_suffix(".vdf.bak"))
-            vdf.write_bytes(dump_vdf([(0x00, str(i), v) for i, (_, _, v) in enumerate(kept)]))
-            done.append(f"{ud.name}: {tr('removed')}")
+        node = _shortcuts_node(items)
+        if node is None:
+            continue
+        kept = [(t, n, v) for t, n, v in node
+                if not (t == 0x00 and isinstance(v, list) and _entry_appid(v) == appid)]
+        if len(kept) == len(node):
+            continue
+        for i, (t, n, v) in enumerate(items):
+            if t == 0x00 and n == "shortcuts":
+                items[i] = (t, n, [(0x00, str(j), v2) for j, (_, _, v2) in enumerate(kept)])
+                break
+        shutil.copy2(vdf, vdf.with_suffix(".vdf.bak"))
+        vdf.write_bytes(dump_vdf(items))
+        done.append(f"{ud.name}: {tr('removed')}")
     return "\n".join(done) or tr("no_entry")
 
 
@@ -509,9 +530,9 @@ class Window(QWidget):
         lbl.setWordWrap(True)
         v.addWidget(lbl)
         b1 = QPushButton(tr("steam_add"))
-        b1.clicked.connect(lambda: self.report(add_steam_shortcut()))
+        b1.clicked.connect(lambda: self.safe(add_steam_shortcut))
         b2 = QPushButton(tr("steam_remove"))
-        b2.clicked.connect(lambda: self.report(remove_steam_shortcut()))
+        b2.clicked.connect(lambda: self.safe(remove_steam_shortcut))
         v.addWidget(b1)
         v.addWidget(b2)
         users = steam_userdata()
@@ -568,6 +589,12 @@ class Window(QWidget):
         r = subprocess.run([str(exe), "zip-logs"], cwd=str(LIBDIR),
                            capture_output=True, text=True)
         self.report((r.stdout or r.stderr).strip()[-600:] or tr("done"))
+
+    def safe(self, fn) -> None:
+        try:
+            self.report(fn())
+        except Exception as exc:  # noqa: BLE001 - a slot must never raise
+            self.report(f"{type(exc).__name__}: {exc}")
 
     def report(self, msg: str) -> None:
         self.status.setText(msg)
