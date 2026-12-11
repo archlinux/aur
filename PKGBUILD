@@ -1,7 +1,7 @@
 # Maintainer: xihale <i@xihale.top>
 # Contributor: xihale <i@xihale.top>
 pkgname=strix-bin
-pkgver=1.8.0
+pkgver=1.8.1
 pkgrel=1
 pkgdesc='Open-source AI pentesting tool - autonomous AI hackers that find and fix your app vulnerabilities (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -18,10 +18,10 @@ install=strix.install
 source=('LICENSE::https://raw.githubusercontent.com/usestrix/strix/v'"$pkgver"'/LICENSE')
 sha256sums=('7db9697134251e314bd8d39257fe170c98b3e2ad9b2ed67e97acaf9613e7b9e3')
 source_x86_64=("$pkgname-$pkgver-$CARCH.tar.gz::https://github.com/usestrix/strix/releases/download/v$pkgver/strix-$pkgver-linux-x86_64.tar.gz")
-sha256sums_x86_64=('9312cd1792da2bb897f240df5e6c4ab88ebc1e7e63112950e2236f56f0cd6e78')
+sha256sums_x86_64=('22ba281c08ed12191555896fdaa83477b6530623039b3cbbc8f8e954b7c6b2bc')
 # Upstream names the arm64 artifacts with "arm64", not "aarch64".
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::https://github.com/usestrix/strix/releases/download/v$pkgver/strix-$pkgver-linux-arm64.tar.gz")
-sha256sums_aarch64=('3a8258e7c02ac0b3366ec97c74591e13bd31d625923f604c150a1f27cad6bed0')
+sha256sums_aarch64=('c55810dfb137df14c45e5a9e7f06be5b712e982dbec830e8e1879d92c83665b6')
 
 # Upstream tarball holds a single PyInstaller-built executable named
 # strix-$pkgver-linux-<arch> (x86_64 / arm64); makepkg already unpacked it.
