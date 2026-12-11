@@ -1,7 +1,7 @@
 # fortifone-bin
 
-AUR-Builddateien für FortiFone Softclient for Desktop **8.0.0, Build 67**
-(`pkgver=8.0.0.67`), ausschließlich für **x86_64**.
+AUR-Builddateien für FortiFone Softclient for Desktop **8.0.1, Build 76**
+(`pkgver=8.0.1.76`), ausschließlich für **x86_64**.
 
 Das `PKGBUILD` lädt das originale Debian-Paket von Fortinet und die von der
 Anwendung verlinkte Fortinet-EULA herunter, prüft beide mit SHA-256 und erstellt
@@ -49,6 +49,9 @@ Zugangsdaten wird ein laufender Secret Service benötigt, beispielsweise
 GNOME Keyring. Ein bereits vorhandener kompatibler Dienst kann weiterverwendet
 werden.
 
+Updates unter Arch über das AUR bzw. `pacman` einspielen. Der mitgelieferte
+Linux-Updater verwendet `apt` und `dpkg` und ist für Debian/Ubuntu ausgelegt.
+
 ## Dateien für das AUR
 
 - `PKGBUILD`: Download, Prüfsummen, Abhängigkeiten und Paketierung.
@@ -68,7 +71,7 @@ Die Veröffentlichung erfolgt per Git-Push an
 
 1. `pkgver` an die neue Version samt Build anpassen; bei einer neuen
    Upstream-Version `pkgrel` wieder auf `1` setzen. `_debname` leitet daraus
-   das aktuelle URL-Schema `FortiFone_linux_v8.0_b67.deb` ab. Ändert Fortinet
+   das aktuelle URL-Schema `FortiFone_linux_v8.0_b76.deb` ab. Ändert Fortinet
    dieses Schema, muss auch diese Zeile angepasst werden.
 2. Neues Debian-Paket, dessen Abhängigkeiten und gegebenenfalls die
    Debian-Installationsskripte prüfen.
@@ -90,12 +93,14 @@ und die enthaltenen Electron-/Chromium-Lizenzhinweise werden unter
 
 ## Durchgeführte Prüfung
 
-Die Herstellerdatei wurde erneut heruntergeladen und mit der vorhandenen
-`.deb` verglichen: Beide haben dieselbe SHA-256-Prüfsumme. Quellprüfung,
+Für **8.0.1, Build 76** wurden Downloadgröße und Hersteller-MD5 aus den
+HTTP-Headern geprüft und die SHA-256-Prüfsumme im `PKGBUILD` hinterlegt. Quellprüfung,
 `makepkg --cleanbuild`, Erzeugung des Quellarchivs und Validierung des
 Desktop-Eintrags waren erfolgreich. Im erzeugten Paket wurden `root:root`
 als Eigentümer, der Sandbox-Modus `4755`, die Symlinks und die Lizenzdateien
 geprüft. `.SRCINFO` stimmt mit `makepkg --printsrcinfo` überein.
+Debian-Abhängigkeiten, Debian-Installationsskripte, Desktop-Eintrag und benötigte
+ELF-Bibliotheken sind gegenüber Build 67 unverändert.
 
 `namcap` meldet bei diesem Herstellerpaket weiterhin:
 

@@ -1,7 +1,7 @@
 # Maintainer: infabo <der_ulmen@yahoo.de>
 
 pkgname=fortifone-bin
-pkgver=8.0.0.67
+pkgver=8.0.1.76
 pkgrel=1
 pkgdesc='Fortinet softclient for FortiVoice phone systems and FortiVoice Cloud'
 arch=('x86_64')
@@ -50,7 +50,7 @@ provides=("fortifone=${pkgver}")
 conflicts=('fortifone')
 options=('!strip' '!debug')
 
-# Upstream names the release 8.0.0.67, but omits the patch version in the URL.
+# Upstream omits the patch version from the download filename.
 _debname="FortiFone_linux_v${pkgver%.*.*}_b${pkgver##*.}.deb"
 source=(
   "https://fwimage.fortivoice-cloud.com/fortivoicecloud-firmware-prd/${_debname}"
@@ -58,7 +58,7 @@ source=(
 )
 noextract=("${_debname}" 'EULA.pdf')
 sha256sums=(
-  'e16c571c0173d096b1865aa345564ecb94188901f01486bec52b9ee9fa94960d'
+  'd3508c6d3a6f523020e17022e5f30073b493b9d6769ac4094b6cccd696281953'
   '6b8d3a60693e6f968a71f2bca5495d4ceff54f37b8c35844bb2a97a822ed533a'
 )
 
