@@ -3,8 +3,8 @@
 pkgname=proton-vpn-qt
 _repo=protonvpn-qt  # GitHub names the tarball folder after the repo
 pkgver=0.1.0
-pkgrel=4
-pkgdesc="ProtonVPN Qt: an unofficial Qt client for Proton VPN, on Proton's own Linux libraries"
+pkgrel=5
+pkgdesc="ProtonVPN Qt (protonvpn-qt): unofficial Qt client for Proton VPN, built on Proton's own Linux libraries (not the CLI)"
 arch=(any)
 url="https://github.com/ibra-kdbra/protonvpn-qt"
 license=(GPL-3.0-or-later)
