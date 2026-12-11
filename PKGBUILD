@@ -1,7 +1,7 @@
 # Maintainer: Luis Aranguren <pizzaman@hotmail.com>
 
 pkgname=specter-desktop-appimage
-pkgver=2.4.0
+pkgver=2.5.0
 _upkgname=Specter
 _lpkgname=specter
 _pkgname="${_lpkgname}_desktop"
@@ -20,7 +20,7 @@ options=('!strip' '!debug')
 source=("https://github.com/cryptoadvance/$__pkgname/releases/download/v$pkgver/$_pkgname-v$pkgver-$arch-linux-gnu.tar.gz"
         "specter.png"
         "https://raw.githubusercontent.com/cryptoadvance/specter-desktop/refs/heads/master/LICENSE")
-sha256sums=('d65de6e47aa35b77bd2e3af24c14e3e12387d60c42d47fc1089f3d8607885d3e'
+sha256sums=('e0367b5464c7065b2dbec3209c2cd18f8a1e0061ce0054c18d9c20942c0826ec'
             'ad1bd497b7fb631cbc161bd559596e0f47df926caa4698190197c127b756900f'
             'a230039985e2c4a8b522399e82b3ff6d74b1d0ff9629ec4c56aad7a5a68f0af5')
 
