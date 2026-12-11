@@ -3,8 +3,9 @@
 
 pkgname=pacmangr-git
 _pkgname=pacmangr
-pkgver=0.4.2.r2.g5e61923
+pkgver=0.4.r75.g302f0d8
 pkgrel=1
+epoch=1
 pkgdesc='Unified terminal and GTK interface for native package managers (git version)'
 arch=('any')
 url="https://github.com/HeiDumb/pacmangr"
@@ -35,8 +36,12 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "$_pkgname"
-  git describe --long --tags --always --abbrev=7 \
-    | sed -E 's/^v//; s/-([0-9]+)-g([0-9a-f]+)$/.r\1.g\2/'
+  # Upstream's tags aren't always on main, so take the version from the code
+  # and append the commit count + hash of HEAD.
+  printf '%s.r%s.g%s' \
+    "$(sed -n 's/^VERSION = "\(.*\)"$/\1/p' pacmangr_core/constants.py)" \
+    "$(git rev-list --count HEAD)" \
+    "$(git rev-parse --short=7 HEAD)"
 }
 
 check() {
