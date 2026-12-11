@@ -5,7 +5,8 @@ path = [
     "PKGBUILD",
     ".gitignore",
     "lilac.yaml",
-    "longcap-rocm",
+    "LICENSE",
+    "REUSE.toml",
 ]
 SPDX-FileCopyrightText = "Arch Linux contributors"
 SPDX-License-Identifier = "0BSD"

@@ -1,9 +1,9 @@
 pkgbase = longcap-code-rocm-git
 	pkgdesc = Hour-scale timestamped audio captioning and diarization (LongCap inference code, ROCm port)
 	pkgver = 0.1.0.rc4.r1.g2cf85f4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/jctian98/longcap-code
-	arch = x86_64
+	arch = any
 	license = Apache-2.0
 	makedepends = git
 	makedepends = python-build
@@ -24,12 +24,11 @@ pkgbase = longcap-code-rocm-git
 	depends = uvicorn
 	depends = python-multipart
 	depends = python-pydantic
+	depends = python-huggingface-hub
 	depends = libsndfile
 	source = longcap-code::git+https://github.com/jctian98/longcap-code.git#commit=2cf85f44a14aebcb50e0f3075ecaacaefcb47570
 	source = rocm.patch
-	source = longcap-rocm
 	sha512sums = SKIP
 	sha512sums = efb7d768629ed8facbd98a716e7c6814ba443f506e7902241e774f0ce109a55def0bc8a305e378e3636a46d7340361d2fe6e807a34adb548c2b0bf40f8177235
-	sha512sums = 1d61c1d5208a01f504f16a33fe6d4f7c0dfe4d96edbc849d18698ce45b2af53c7c3c22e5608df241170f25f6c7f1f00809bc55fae1c9b2a75a39bc9469207e15
 
 pkgname = longcap-code-rocm-git
