@@ -5,7 +5,7 @@ _pkgname=go-mitmproxy
 pkgname=${_pkgname}
 pkgdesc="Golang implementation of mitmproxy that supports man-in-the-middle attacks and parsing, monitoring, and tampering with HTTP/HTTPS traffic"
 
-pkgver=1.9.5
+pkgver=1.9.6
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -24,7 +24,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}"{-bin,-git})
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('f16a28f75f48fad5b7cc2fda7eaf582e4ba99945a145c25c34ccdb92f28630b7')
+sha256sums=('15cbd9b941294e235a91cd45a9a18cdbedfc067d5869278e68f9686445cef216')
 
 build() {
 	cd ${srcdir}/${pkgname}-${pkgver}/ || exit 1
