@@ -1,6 +1,6 @@
 pkgbase = uqtasks-bin
 	pkgdesc = uQ's task manager: apps and processes grouped by app, with CPU, memory and GPU use, scdr priorities and End task (prebuilt)
-	pkgver = 0.2.6
+	pkgver = 0.2.7
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqtasks
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = uqtasks-bin
 	noextract = uqtasks-0.2.6-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = uqtasks-0.2.6-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqtasks/releases/download/v0.2.6/uqtasks-0.2.6-1-x86_64.pkg.tar.zst
-	sha256sums = 0c6321e7ce09d2f5469e0d455b68298f17c38b452fceddc17dd1d8ef2d693b6a
+	source = uqtasks-0.2.7-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqtasks/releases/download/v0.2.7/uqtasks-0.2.7-1-x86_64.pkg.tar.zst
+	sha256sums = 8d4c22e722e72056923250a3eff7e73de4df4a55c35a554d47ad0eb0a2c1c3c1
 
 pkgname = uqtasks-bin
