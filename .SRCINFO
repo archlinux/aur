@@ -1,6 +1,6 @@
 pkgbase = signal-desktop-beta
 	pkgdesc = Signal Private Messenger for Linux - Beta version.
-	pkgver = 8.38.0beta1
+	pkgver = 8.39.0beta1
 	pkgrel = 1
 	url = https://signal.org
 	install = signal-desktop-beta.install
@@ -42,10 +42,10 @@ pkgbase = signal-desktop-beta
 	depends = nss
 	optdepends = xdg-desktop-portal: Screensharing with Wayland
 	conflicts = signal-desktop-beta-bin
-	source = signal-desktop-beta-8.38.0beta1.tar.gz::https://github.com/signalapp/Signal-Desktop/archive/v8.38.0-beta.1.tar.gz
+	source = signal-desktop-beta-8.39.0beta1.tar.gz::https://github.com/signalapp/Signal-Desktop/archive/v8.39.0-beta.1.tar.gz
 	source = signal beta.desktop
 	source = signal-desktop-beta.sh
-	sha512sums = 593cf23e3a385222e203d42a57773deb63968a4e4fa0a4dfeb825f82c579dd80b36886aab3cbac638c5ce3964c1c20a16a38aeacb6bd42df2f247a707d554c29
+	sha512sums = ad0053d0d2b24e0168a187ce3fb3853da834d71c04e0d1978ecd511ee73050d0be5da7c79715231d632c77613c6c32d9911c11dd1490a19c5d9551ac44f880f2
 	sha512sums = 5032201efb1089e2e8f78cf5cc06d458f2b068900a4de74b7c2ef87a0a0e7779cc681df7b95ce2d9af131ef9ea148f3621ee1fa2a9812982cdecc7aba9eeb87c
 	sha512sums = b3d8e56d0524711e13f5ef3770b49c5723ad3d7e50855ae578ea63f653b5e64edd7a9e68b56ba35c0240959f091195ece3580fc8550240ef40b00d0ad7fb97e8
 
