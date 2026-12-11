@@ -1,6 +1,6 @@
 pkgbase = wl-wordlens-git
 	pkgdesc = Wayland screenshot translation tool using vision language models
-	pkgver = r7.gbd9e598
+	pkgver = r9.g06dd143
 	pkgrel = 1
 	url = https://github.com/SHORiN-KiWATA/wl-wordlens
 	arch = any

@@ -2,7 +2,7 @@
 
 _pkgname=wl-wordlens
 pkgname=wl-wordlens-git
-pkgver=r7.gbd9e598
+pkgver=r9.g06dd143
 pkgrel=1
 pkgdesc="Wayland screenshot translation tool using vision language models"
 arch=('any')
