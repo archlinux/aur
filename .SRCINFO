@@ -1,6 +1,6 @@
 pkgbase = rpx-bin
 	pkgdesc = A performant package manager for R
-	pkgver = 2.1.1
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://github.com/scalerail-solutions/rpx
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = rpx-bin
 	depends = zlib
 	conflicts = rpx
 	options = !debug
-	source_x86_64 = rpx-bin-2.1.1-x86_64.tar.xz::https://github.com/scalerail-solutions/rpx/releases/download/v2.1.1/rpx-x86_64-unknown-linux-gnu.tar.xz
-	provides_x86_64 = rpx=2.1.1
-	sha256sums_x86_64 = d877d9d4e4ea5889bdb97f7744ac5637c06eb80f323fe97759afd0a31526f4aa
-	source_aarch64 = rpx-bin-2.1.1-aarch64.tar.xz::https://github.com/scalerail-solutions/rpx/releases/download/v2.1.1/rpx-aarch64-unknown-linux-gnu.tar.xz
-	provides_aarch64 = rpx=2.1.1
-	sha256sums_aarch64 = dc07cdf13a881d0c318a952e3bafc838c20691e1131f78af69651676adf9c50c
+	source_x86_64 = rpx-bin-2.2.0-x86_64.tar.xz::https://github.com/scalerail-solutions/rpx/releases/download/v2.2.0/rpx-x86_64-unknown-linux-gnu.tar.xz
+	provides_x86_64 = rpx=2.2.0
+	sha256sums_x86_64 = 7c5735d6e736dd6b6af9a4d888457e57f3017e672f4c4b9365c2131fe365b4ab
+	source_aarch64 = rpx-bin-2.2.0-aarch64.tar.xz::https://github.com/scalerail-solutions/rpx/releases/download/v2.2.0/rpx-aarch64-unknown-linux-gnu.tar.xz
+	provides_aarch64 = rpx=2.2.0
+	sha256sums_aarch64 = 6cc50f5b4f1740a5ecaa1ba5379337ad354da6c549ac9cd1ba52abbeff74711b
 
 pkgname = rpx-bin

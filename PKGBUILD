@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=rpx-bin
-pkgver=2.1.1 # renovate: datasource=github-releases depName=scalerail-solutions/rpx
+pkgver=2.2.0 # renovate: datasource=github-releases depName=scalerail-solutions/rpx
 pkgrel=1
 pkgdesc="A performant package manager for R"
 arch=('x86_64' 'aarch64')
@@ -22,5 +22,5 @@ package() {
     install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha256sums_x86_64=('d877d9d4e4ea5889bdb97f7744ac5637c06eb80f323fe97759afd0a31526f4aa')
-sha256sums_aarch64=('dc07cdf13a881d0c318a952e3bafc838c20691e1131f78af69651676adf9c50c')
+sha256sums_x86_64=('7c5735d6e736dd6b6af9a4d888457e57f3017e672f4c4b9365c2131fe365b4ab')
+sha256sums_aarch64=('6cc50f5b4f1740a5ecaa1ba5379337ad354da6c549ac9cd1ba52abbeff74711b')
