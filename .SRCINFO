@@ -1,19 +1,19 @@
 pkgbase = agentero-cli-bin
 	pkgdesc = Headless Vault and Catalog CLI for Agentero (official binary)
-	pkgver = 0.20.1
+	pkgver = 0.20.3
 	pkgrel = 1
 	url = https://github.com/poco-ai/Agentero
 	arch = x86_64
 	license = MIT
 	depends = glibc
 	depends = gcc-libs
-	provides = agentero-cli=0.20.1
+	provides = agentero-cli=0.20.3
 	conflicts = agentero-cli
 	options = !strip
 	options = !debug
-	source = https://github.com/poco-ai/Agentero/releases/download/v0.20.1/agentero-cli-0.20.1-x86_64-unknown-linux-gnu.tar.gz
-	source = LICENSE-0.20.1::https://github.com/poco-ai/Agentero/raw/refs/tags/v0.20.1/LICENSE
-	sha256sums = 83a2a7649a51be64451d29d127321b0cc7e9424c90a2b1ee641be948ba3694e5
+	source = https://github.com/poco-ai/Agentero/releases/download/v0.20.3/agentero-cli-0.20.3-x86_64-unknown-linux-gnu.tar.gz
+	source = LICENSE-0.20.3::https://github.com/poco-ai/Agentero/raw/refs/tags/v0.20.3/LICENSE
+	sha256sums = 3e06bc95ffd53af0f7c0d61a99872f779aab674bdceacbf3752c42b30af48f82
 	sha256sums = f2b7f0cc6fb11f63654ac171d46640de6a8f63407a1a9fa77181a5c43a841fcf
 
 pkgname = agentero-cli-bin
