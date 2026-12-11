@@ -1,22 +1,27 @@
 pkgbase = m3u8downloader-bin
-	pkgdesc = Yet another m3u8 downloader.(Prebuilt version.Use system-wide electron)
-	pkgver = 0.8.2
+	pkgdesc = Yet another m3u8 downloader.
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/gonwan/m3u8-downloader
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = gendesk
-	depends = electron28
+	makedepends = imagemagick
 	depends = nodejs
 	depends = ffmpeg
-	provides = m3u8downloader=0.8.2
+	provides = m3u8downloader=0.10.0
 	conflicts = m3u8downloader
 	options = !emptydirs
-	source = m3u8downloader-0.8.2.tar.gz::https://github.com/gonwan/m3u8-downloader/releases/download/v0.8.2/m3u8downloader-v0.8.2-linux-x64.tar.gz
-	source = m3u8downloader-0.8.2.png::https://raw.githubusercontent.com/gonwan/m3u8-downloader/v0.8.2/icons/icon256x256.png
+	source = m3u8downloader-0.10.0.tar.gz::https://github.com/gonwan/m3u8-downloader/releases/download/v0.10.0/m3u8downloader-v0.10.0-linux-x64.tar.gz
+	source = m3u8downloader-0.10.0.png::https://raw.githubusercontent.com/gonwan/m3u8-downloader/v0.10.0/icons/icon256x256.png
+	source = m3u8downloader.js
 	source = m3u8downloader.sh
-	sha256sums = f4917b6dcb35fbb42c264936a7490e85fddb13cb13421c5e4af8b5d667138dec
+	sha256sums = 8c221eae902fffb5d4050b96f7d0361921107f91ffa18fdb4990f4aa8465ee0c
 	sha256sums = c42b28b97e0485bf0298aac09ef9f9be169682b5467d8e3eb6334bd2b31129b3
-	sha256sums = 291f50480f5a61bc9c68db7d44cd0412071128706baa868a9cb854f8779a1980
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = m3u8downloader-bin
+	depends = nodejs
+	depends = ffmpeg
+	depends = electron
