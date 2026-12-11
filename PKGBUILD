@@ -2,7 +2,7 @@
 
 _name=connectrpc
 pkgname=python-$_name
-pkgver=0.13.0
+pkgver=0.14.0
 pkgrel=1
 pkgdesc='Server and client runtime library for Connect RPC.'
 arch=('any')
@@ -17,22 +17,20 @@ makedepends=('python-uv-build'
              'python-installer')
 checkdepends=('python-flask'
               'python-starlette'
+              'python-anyio'
               'python-asgiref'
               'python-brotli'
-              'python-hypercorn'
+              'python-protobuf'
               'python-pytest'
-              'python-pytest-asyncio'
-              'python-pytest-timeout'
               'python-trio'
-              'python-zstandard'
-              'python-protobuf')
+              'python-zstandard')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('cd9cc8c51efe27695a8a7041e79f18d8f38f06000833edc309280f1ca92e7ef5')
+sha256sums=('4371653557e0789ce8e82223a11803fe224f14dbbd94691cc5e4992059de953d')
 
 prepare() {
   cd "connect-py-$pkgver"
   # Use the uv_build version shipped by Arch
-  sed -i 's/uv_build>=0.13.0,<0.14.0/uv_build/' pyproject.toml example/pyproject.toml protoc-gen-connectrpc/pyproject.toml
+  sed -i '/^requires = /s/"uv_build[<>=!~][^"]*"/"uv_build"/' pyproject.toml example/pyproject.toml protoc-gen-connectrpc/pyproject.toml
 }
 
 build() {
