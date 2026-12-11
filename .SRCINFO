@@ -1,10 +1,11 @@
 pkgbase = ghostex-bin
 	pkgdesc = Ghostty-based desktop workspace for AI agent CLIs, with persistent terminals, browser panes, and a built-in IDE
-	pkgver = 13.0.0
+	pkgver = 13.1.0
 	pkgrel = 1
 	url = https://ghostex.dev
 	install = ghostex-bin.install
 	arch = x86_64
+	arch = aarch64
 	license = MIT
 	depends = alsa-lib
 	depends = at-spi2-core
@@ -35,13 +36,15 @@ pkgbase = ghostex-bin
 	depends = nss
 	depends = pango
 	optdepends = wmctrl: raise the running Ghostex window from the ghostex command on X11
-	provides = ghostex=13.0.0
+	provides = ghostex=13.1.0
 	conflicts = ghostex
 	options = !strip
 	options = !debug
-	source = ghostex-13.0.0-LICENSE::https://raw.githubusercontent.com/maddada/Ghostex/v13.0.0/LICENSE
-	source = https://github.com/maddada/Ghostex/releases/download/v13.0.0/ghostex-13.0.0-linux-x64.tar.zst
+	source = ghostex-13.1.0-LICENSE::https://raw.githubusercontent.com/maddada/Ghostex/v13.1.0/LICENSE
 	sha256sums = 50c3e6ee30c68e93ebed3e549770999eaee10b88618588d57c9d5355d0996509
-	sha256sums = 8a8ad3271b2af5f31caaf1ec8f2d5b3d26c16565ab2a04deaf5961bd410510b7
+	source_x86_64 = https://github.com/maddada/Ghostex/releases/download/v13.1.0/ghostex-13.1.0-linux-x64.tar.zst
+	sha256sums_x86_64 = 4d4d4f223e9abe3fefae58e7bc3feb71e1207e6417332bea59f96cac5575eda8
+	source_aarch64 = https://github.com/maddada/Ghostex/releases/download/v13.1.0/ghostex-13.1.0-linux-arm64.tar.zst
+	sha256sums_aarch64 = 1442a32c68fb8855d4e3f28c440df8923de2ef4e7802bc24188ac919c302fe72
 
 pkgname = ghostex-bin
