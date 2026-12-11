@@ -1,6 +1,6 @@
 pkgbase = openai-codex-reasoning
 	pkgdesc = OpenAI Codex CLI with raw reasoning traces enabled by default
-	pkgver = 0.177.0
+	pkgver = 0.177.1
 	pkgrel = 1
 	url = https://github.com/openai/codex
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = openai-codex-reasoning
 	conflicts = openai-codex-reasoning-bin
 	replaces = openai-codex-reasoning-bin
 	options = !lto
-	source = codex::git+https://github.com/openai/codex.git#commit=bc9a4ef2a0554de1e1f8f31733098cf4879efcab
+	source = codex::git+https://github.com/openai/codex.git#commit=68bee04c62461278e97c4b88a9b04770aaa8539b
 	source = default-raw-reasoning.patch
 	sha256sums = SKIP
 	sha256sums = dd39bdc924e771e1400f3fbb98c8b48767ed135f0c79a9b99b8ee7da95627758
