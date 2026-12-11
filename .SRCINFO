@@ -1,6 +1,6 @@
 pkgbase = sunshine-store-git
 	pkgdesc = App store on top of UNI, as a window and in the terminal: pacman, AUR, Flatpak, AppImage and Snap, with themes, add-ons and widgets (git version)
-	pkgver = 0.12.9.1.r1.gbd9bd09
+	pkgver = 0.12.10.r0.g0000000
 	pkgrel = 1
 	url = https://github.com/tak0dan/sunshine-store
 	install = sunshine-store.install
@@ -16,7 +16,7 @@ pkgbase = sunshine-store-git
 	optdepends = qt6-imageformats: extra image formats
 	optdepends = inter-font: interface font
 	optdepends = ttf-cormorant: heading font
-	provides = sunshine-store=0.12.9.1.r1.gbd9bd09
+	provides = sunshine-store=0.12.10.r0.g0000000
 	conflicts = sunshine-store
 	source = sunshine-store::git+https://github.com/tak0dan/sunshine-store.git
 	sha256sums = SKIP
