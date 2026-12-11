@@ -3,7 +3,7 @@
 
 pkgname=aspia-client-bin
 _pkgname=${pkgname%-bin}
-pkgver=3.7.1
+pkgver=3.8.3
 pkgrel=1
 pkgdesc="Remote desktop control and file transfer tool (client, official binary)"
 url="https://aspia.org/"
@@ -21,7 +21,7 @@ provides=(aspia-client)
 conflicts=(aspia-client)
 options=(!debug !strip)
 source_x86_64=("https://github.com/dchapyshev/aspia/releases/download/v${pkgver}/${_pkgname}-${pkgver}-${arch}.deb")
-sha256sums_x86_64=('0bd3d04feb31f9943e37d33770ce2155403a566076232798158325b52bf207d3')
+sha256sums_x86_64=('ea81eaafc643c91d223f410145a22011fde761776eca0ee7184d09739ad6a63f')
 
 package() {
   cd "${srcdir}"
