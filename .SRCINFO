@@ -1,0 +1,15 @@
+pkgbase = nbfc-xfce4-tray
+	pkgdesc = XFCE4 Panel Plugin for NBFC-Linux
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/nbfc-linux/nbfc-xfce4-tray
+	arch = i686
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = meson
+	makedepends = xfce4-panel
+	depends = xfce4-panel
+	source = nbfc-xfce4-tray-0.2.0.tar.gz::https://github.com/nbfc-linux/nbfc-xfce4-tray/archive/refs/tags/0.2.0.tar.gz
+	sha256sums = c8e379cba3a5db6dee8e6f6f36618ad4bf4080113c8a3fe9e14ca0a3c3398526
+
+pkgname = nbfc-xfce4-tray
