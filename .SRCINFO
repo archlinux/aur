@@ -1,6 +1,6 @@
 pkgbase = slideflare-git
 	pkgdesc = ⚡ Blazing fast, interactive presentation tool for developers, educators, and creators
-	pkgver = 0.1.4.r1.g8c929bd
+	pkgver = 0.1.4.r3.g197098b
 	pkgrel = 1
 	url = https://github.com/MeatyAri/slideflare
 	install = slideflare-git.install
