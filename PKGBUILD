@@ -2,7 +2,7 @@
 
 pkgname=lactea-bin
 _pkgname=lactea
-pkgver=0.3.3 # renovate: datasource=github-releases depName=M0Rf30/lactea extractVersion=^v(?<version>.*)$
+pkgver=0.3.4 # renovate: datasource=github-releases depName=M0Rf30/lactea extractVersion=^v(?<version>.*)$
 pkgrel=1
 pkgdesc="MilkDrop 2 / 3 and projectM-compatible music visualizer on wgpu, with C library (binary release)"
 arch=(x86_64)
@@ -32,7 +32,7 @@ source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linux
 sha256sums=('c2afe6af9683ff3c73ec628191f433bf778a1b75ab9a2c7a7118d6632237f537'
             '62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a'
             'f150af83189c671c23d26eb6e00aee841e6ca04a6b4575b91072dc58cfeef214')
-sha256sums_x86_64=('5ae2af85d831a0001c41b895164f72caadabb99106c896c28dad4b0fe2a39e5b')
+sha256sums_x86_64=('de6b69431e734844f6648348d4a6015a47c104a87e72db2403cf6b9e1c43dc7d')
 
 package() {
   cd "${_pkgname}-v${pkgver}-linux-x86_64"
