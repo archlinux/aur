@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=yet-another-electron-term-bin
 _pkgname=YetAnotherElectronTerm
-pkgver=8.0.3
+pkgver=8.2.0
 _electronversion=42
 pkgrel=1
 pkgdesc="All-in-one remote connection manager. SSH/Telnet/WinRM/Serial terminals, SCP/FTP/SMB/WebDav/S3 file explorer, VNC/SPICE/RDP remote desktop."
@@ -23,12 +23,16 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
+options=(
+	'!strip'
+	'!emptydirs'
+)
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${url}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_amd64.deb")
 sha256sums=('a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
 			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('851c47d54cd4d04f698908e8cabe633988fa9209c468a02cb3083faad4de00d0')
-sha256sums_x86_64=('4c485d2707ad3c8e323e80921b19920abd191942dae4df7511aece01c1d8b6e2')
+sha256sums_aarch64=('7c49ba10bc9721979a3f7e41b4f51d6677d29a4c5fc3da260a6c56919bcc617c')
+sha256sums_x86_64=('57f3e117a11db62206559966f116092da90e1c2d0bb4c7aafeb9a432b47076e3')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
