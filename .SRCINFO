@@ -1,7 +1,7 @@
 pkgbase = xdg-desktop-portal-gpui-bin
 	pkgdesc = An xdg-desktop-portal backend with GPUI dialogs: app chooser, notifications, inhibit, screen capture, printing and more, without GTK or Qt (binary release)
 	pkgver = 0.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/M0Rf30/xdg-desktop-portal-gpui
 	arch = x86_64
 	arch = aarch64
@@ -18,6 +18,7 @@ pkgbase = xdg-desktop-portal-gpui-bin
 	depends = xdg-desktop-portal
 	optdepends = cups: printing
 	provides = xdg-desktop-portal-gpui
+	provides = xdg-desktop-portal-impl
 	conflicts = xdg-desktop-portal-gpui
 	options = !strip
 	options = !debug

@@ -4,7 +4,7 @@ pkgname=xdg-desktop-portal-gpui-bin
 _pkgname=xdg-desktop-portal-gpui
 # renovate: datasource=github-releases depName=M0Rf30/xdg-desktop-portal-gpui
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='An xdg-desktop-portal backend with GPUI dialogs: app chooser, notifications, inhibit, screen capture, printing and more, without GTK or Qt (binary release)'
 arch=(x86_64 aarch64)
 url="https://github.com/M0Rf30/xdg-desktop-portal-gpui"
@@ -22,7 +22,7 @@ depends=(
   xdg-desktop-portal
 )
 optdepends=('cups: printing')
-provides=("${_pkgname}")
+provides=("${_pkgname}" xdg-desktop-portal-impl)
 conflicts=("${_pkgname}")
 options=(!strip !debug)
 source_x86_64=("${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
