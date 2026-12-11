@@ -1,36 +1,36 @@
 pkgbase = linux-zen-versioned-bin
 	pkgdesc = The Linux ZEN kernel and modules | repackaged with a unique package name for each version
-	pkgver = 7.3.7.zen1
+	pkgver = 7.3.8.zen1
 	pkgrel = 1
 	url = https://github.com/zen-kernel/zen-kernel
 	arch = x86_64
 	license = GPL2
-	noextract = linux-zen-7.3.7.zen1-1-x86_64.pkg.tar.zst
-	noextract = linux-zen-headers-7.3.7.zen1-1-x86_64.pkg.tar.zst
-	noextract = linux-zen-docs-7.3.7.zen1-1-x86_64.pkg.tar.zst
+	noextract = linux-zen-7.3.8.zen1-1-x86_64.pkg.tar.zst
+	noextract = linux-zen-headers-7.3.8.zen1-1-x86_64.pkg.tar.zst
+	noextract = linux-zen-docs-7.3.8.zen1-1-x86_64.pkg.tar.zst
 	options = !strip
-	source = https://archive.archlinux.org/packages/.all/linux-zen-7.3.7.zen1-1-x86_64.pkg.tar.zst
-	source = https://archive.archlinux.org/packages/.all/linux-zen-headers-7.3.7.zen1-1-x86_64.pkg.tar.zst
-	source = https://archive.archlinux.org/packages/.all/linux-zen-docs-7.3.7.zen1-1-x86_64.pkg.tar.zst
-	sha256sums = 59fc2e4bdccd2cf5f7b23193a38084cb2da4b8b2afacb948cc297ac8c373e044
-	sha256sums = d4390361f8022a24c0e7b1fa8c98fef9675e7449e6953caac79d1e8227409a79
-	sha256sums = e34aee481ef885d600a58100b10e68233435354d26419124ef3f0967e74cfe0b
+	source = https://archive.archlinux.org/packages/.all/linux-zen-7.3.8.zen1-1-x86_64.pkg.tar.zst
+	source = https://archive.archlinux.org/packages/.all/linux-zen-headers-7.3.8.zen1-1-x86_64.pkg.tar.zst
+	source = https://archive.archlinux.org/packages/.all/linux-zen-docs-7.3.8.zen1-1-x86_64.pkg.tar.zst
+	sha256sums = ad06bb710cb99c897aa972bbc6e5cd3415ccbeb5771452e9bc1f26d6acc19294
+	sha256sums = 5f2472c3be4278c9e7011ad56975e05ae05c9ce5c0a689339238611102063b4c
+	sha256sums = 4b32eba08056bf912a54ecb7ced1f8362da5aa3805c8081d7afb433a282a345f
 
 pkgname = linux-zen-versioned-bin
-	pkgdesc = Metapackage depending on linux7.3.7.zen1-1-zen-bin
-	depends = linux7.3.7.zen1-1-zen-bin
+	pkgdesc = Metapackage depending on linux7.3.8.zen1-1-zen-bin
+	depends = linux7.3.8.zen1-1-zen-bin
 	optdepends = grub-hook: to run grub-mkconfig when kernels are added/removed
 
 pkgname = linux-zen-versioned-headers-bin
-	pkgdesc = Metapackage depending on linux7.3.7.zen1-1-zen-headers-bin
-	depends = linux7.3.7.zen1-1-zen-headers-bin
+	pkgdesc = Metapackage depending on linux7.3.8.zen1-1-zen-headers-bin
+	depends = linux7.3.8.zen1-1-zen-headers-bin
 
 pkgname = linux-zen-versioned-docs-bin
-	pkgdesc = Metapackage depending on linux7.3.7.zen1-1-zen-docs-bin
-	depends = linux7.3.7.zen1-1-zen-docs-bin
+	pkgdesc = Metapackage depending on linux7.3.8.zen1-1-zen-docs-bin
+	depends = linux7.3.8.zen1-1-zen-docs-bin
 
-pkgname = linux7.3.7.zen1-1-zen-bin
-	pkgdesc = The Linux ZEN kernel and modules, version 7.3.7-zen1-1-zen
+pkgname = linux7.3.8.zen1-1-zen-bin
+	pkgdesc = The Linux ZEN kernel and modules, version 7.3.8-zen1-1-zen
 	depends = coreutils
 	depends = initramfs
 	depends = kmod
@@ -45,8 +45,8 @@ pkgname = linux7.3.7.zen1-1-zen-bin
 	provides = WIREGUARD-MODULE
 	conflicts = linux-zen
 
-pkgname = linux7.3.7.zen1-1-zen-headers-bin
-	pkgdesc = Headers and scripts for building modules for the Linux ZEN kernel 7.3.7-zen1-1-zen
+pkgname = linux7.3.8.zen1-1-zen-headers-bin
+	pkgdesc = Headers and scripts for building modules for the Linux ZEN kernel 7.3.8-zen1-1-zen
 	depends = binutils
 	depends = glibc
 	depends = libelf
@@ -59,6 +59,6 @@ pkgname = linux7.3.7.zen1-1-zen-headers-bin
 	provides = LINUX-HEADERS
 	conflicts = linux-zen-headers
 
-pkgname = linux7.3.7.zen1-1-zen-docs-bin
-	pkgdesc = Documentation for the Linux ZEN kernel 7.3.7-zen1-1-zen
+pkgname = linux7.3.8.zen1-1-zen-docs-bin
+	pkgdesc = Documentation for the Linux ZEN kernel 7.3.8-zen1-1-zen
 	conflicts = linux-zen-docs
