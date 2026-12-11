@@ -1,6 +1,6 @@
 pkgbase = reelo-bin
 	pkgdesc = uQ's media player: mpv's engine in a Qt Quick window that follows the uQ theme, with MPRIS (prebuilt)
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/reelo
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = reelo-bin
 	noextract = reelo-0.2.1-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = reelo-0.2.1-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/reelo/releases/download/v0.2.1/reelo-0.2.1-1-x86_64.pkg.tar.zst
-	sha256sums = 2bcbe313fa7bfc56f6dc9688c48af9347213c61ad17c86741a5763efcf3c04b2
+	source = reelo-0.2.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/reelo/releases/download/v0.2.2/reelo-0.2.2-1-x86_64.pkg.tar.zst
+	sha256sums = 66ac2505406072b6ebc01351354b5031d0b040839294f37f864d6d6e7c5be6b0
 
 pkgname = reelo-bin

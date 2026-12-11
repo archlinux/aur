@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=reelo-bin
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/reelo'
@@ -14,9 +14,9 @@ optdepends=('yt-dlp: play video pages (YouTube and the like) from an address' 'q
 provides=('reelo=0.2.1')
 conflicts=('reelo' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('reelo-0.2.1-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/reelo/releases/download/v0.2.1/reelo-0.2.1-1-x86_64.pkg.tar.zst')
+source=('reelo-0.2.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/reelo/releases/download/v0.2.2/reelo-0.2.2-1-x86_64.pkg.tar.zst')
 noextract=('reelo-0.2.1-1-x86_64.pkg.tar.zst')
-sha256sums=('2bcbe313fa7bfc56f6dc9688c48af9347213c61ad17c86741a5763efcf3c04b2')
+sha256sums=('66ac2505406072b6ebc01351354b5031d0b040839294f37f864d6d6e7c5be6b0')
 
 package() {
     bsdtar -xpf "$srcdir/reelo-0.2.1-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \
