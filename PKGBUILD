@@ -1,7 +1,7 @@
 # Maintainer: LycheeSlicer
 # Contributor: LycheeSlicer
 pkgname=lycheeslicer
-pkgver=8.0.5
+pkgver=8.0.7
 pkgrel=1
 pkgdesc="Lychee Slicer"
 arch=('x86_64')
@@ -20,7 +20,7 @@ source_x86_64=(
 	"local://lycheeslicer.xml"
 )
 sha512sums_x86_64=(
-	'73cf76a3fcfacb3fc017b1badc9b1497c670f2faae26ecc9ba192e05e332fa20d161ca8538db81ad75bfe7e460af5b41bfd27109ff2760ba97d80d8a5dd96a07'
+	'f4ee53a1e02cf6c18861ddee80f5fa80271a733ff3d873ffb121a70c30ce5f33bd47ff6a9eefd84e544b3ba2b502f76f47b38df8ae5bc73f8e8b6d12b144ce2d'
 	'aba52d9bd76619f66fac0688c1c04846e630f5b8acba6032c61f46a4bcf9ff9d5aa1eb11a3901e85bce33e179d4ccc1f574b06c9ad3f415a692ff4ad39c77f49'
 )
 
