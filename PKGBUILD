@@ -2,7 +2,7 @@
 
 pkgname=xdg-desktop-portal-umbriel-git
 pkgver=0.1.0.r0.0
-pkgrel=5
+pkgrel=6
 pkgdesc='xdg-desktop-portal backend for the Umbriel compositor'
 arch=('x86_64' 'aarch64')
 url='https://github.com/noctalia-dev/xdg-desktop-portal-umbriel'
@@ -39,7 +39,10 @@ makedepends=(
 optdepends=(
   'slurp: color picking'
 )
-provides=('xdg-desktop-portal-umbriel')
+provides=(
+  'xdg-desktop-portal-umbriel'
+  'xdg-desktop-portal-impl'
+)
 conflicts=('xdg-desktop-portal-umbriel')
 source=('git+https://github.com/noctalia-dev/xdg-desktop-portal-umbriel.git#branch=main')
 b2sums=('SKIP')
