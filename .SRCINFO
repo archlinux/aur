@@ -1,10 +1,12 @@
 pkgbase = gnome-network-displays-git
 	pkgdesc = Screencasting for GNOME. Supports the Miracast and Chromecast protocols.
-	pkgver = 0.98.0.r0.g38f830a
+	pkgver = 0.99.0.r35.g4c362f3
 	pkgrel = 1
 	url = https://gitlab.gnome.org/GNOME/gnome-network-displays
 	arch = x86_64
 	license = GPL-3.0-or-later
+	checkdepends = appstream
+	checkdepends = desktop-file-utils
 	makedepends = git
 	makedepends = glib2-devel
 	makedepends = meson

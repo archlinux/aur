@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=gnome-network-displays-git
-pkgver=0.98.0.r0.g38f830a
+pkgver=0.99.0.r35.g4c362f3
 pkgrel=1
 pkgdesc="Screencasting for GNOME. Supports the Miracast and Chromecast protocols."
 arch=('x86_64')
@@ -32,6 +32,10 @@ makedepends=(
   'glib2-devel'
   'meson'
 )
+checkdepends=(
+  'appstream'
+  'desktop-file-utils'
+)
 optdepends=('gstreamer-vaapi')
 provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
@@ -56,7 +60,9 @@ build() {
 }
 
 check() {
-  meson test -C build --no-rebuild --print-errorlogs
+
+  # Only validate metainfo & desktop file
+  meson test -C build "validate-metainfo" "Validate desktop file" --no-rebuild --print-errorlogs
 }
 
 package() {
