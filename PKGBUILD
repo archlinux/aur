@@ -1,6 +1,6 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=anime-games-launcher
-pkgver=2.3.0
+pkgver=2.3.1
 pkgrel=1
 pkgdesc="Universal linux launcher for anime games"
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=(
 	 'gamescope: Micro-Compositor'
 	 'gamemode: CPU Scaling Control')
 source=("$url/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('545fb450c1c268f444a2b17ce9e5a9c6a813a1bd24a54d01d84ac0f84192e15f')
+sha256sums=('935bd260849e8faab653e8e5557ff4ca97e6369edb317ae52ef9ae98df797f47')
 
 prepare() {
 	cd "$srcdir/$pkgname-$pkgver"
