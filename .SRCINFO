@@ -1,15 +1,15 @@
 pkgbase = misskey-notedeck-bin
-	pkgver = 1.111.3
+	pkgver = 1.112.0
 	pkgrel = 1
 	url = https://github.com/notedeck-dev/notedeck
 	arch = x86_64
 	license = AGPL-3.0-or-later
-	source = misskey-notedeck-bin-1.111.3.tar.gz::https://github.com/notedeck-dev/notedeck/releases/download/v1.111.3/NoteDeck-1.111.3-linux-x64.tar.gz
-	source = notecli-1.111.3-linux-amd64::https://github.com/notedeck-dev/notedeck/releases/download/v1.111.3/notecli-1.111.3-linux-amd64
+	source = misskey-notedeck-bin-1.112.0.tar.gz::https://github.com/notedeck-dev/notedeck/releases/download/v1.112.0/NoteDeck-1.112.0-linux-x64.tar.gz
+	source = notecli-1.112.0-linux-amd64::https://github.com/notedeck-dev/notedeck/releases/download/v1.112.0/notecli-1.112.0-linux-amd64
 	source = notedeck.desktop
-	source = notedeck-icon-128.png::https://raw.githubusercontent.com/notedeck-dev/notedeck/v1.111.3/src-tauri/icons/128x128.png
-	source = notedeck-icon-32.png::https://raw.githubusercontent.com/notedeck-dev/notedeck/v1.111.3/src-tauri/icons/32x32.png
-	sha256sums = c285461af0846db4231f4655373e5163ce58fb624acd53ca7b5cba477c51b8b1
+	source = notedeck-icon-128.png::https://raw.githubusercontent.com/notedeck-dev/notedeck/v1.112.0/src-tauri/icons/128x128.png
+	source = notedeck-icon-32.png::https://raw.githubusercontent.com/notedeck-dev/notedeck/v1.112.0/src-tauri/icons/32x32.png
+	sha256sums = b0a932e928cd1dcbf57b3a5dfc7675a869fa687c2a87d025f43021d90e3dfa0e
 	sha256sums = fc039f978f108bf3c8e2a8f983fc5bca7d2b33604cebc5c083d518e9ceedf207
 	sha256sums = 402b528d0bc1d1747ad0aba623994ab4b3efa24ad3877c80bb9c8e31d2775ba5
 	sha256sums = f31f9c3a4ac14b8aebadbf1ed1b0d0c094287192c86da8116c95728f4c152d37
@@ -22,7 +22,7 @@ pkgname = misskey-notedeck-bin
 	depends = libayatana-appindicator
 	depends = librsvg
 	depends = glib-networking
-	optdepends = notecli-bin=1.111.3: CLI
+	optdepends = notecli-bin=1.112.0: CLI
 	provides = notedeck
 	provides = notemaid
 	conflicts = notedeck
