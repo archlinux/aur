@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Bulk-rename and sort files with reviewable rules. Previews before changes, undo support, and CI checks"
 
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.txz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.xz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.txz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.xz")
-sha256sums_x86_64=('17d33141451b899865eb52e76fd2fb9d1067ed07d661c2007d71e8cd96cc6043')
-sha256sums_aarch64=('313791c9fa2307feb7d55dc4a6513fe22984fd2786f3e290f26548cbb3a14f22')
+sha256sums_x86_64=('bde5ffe5536608cb1f0125e3e5bcfa65a8bc01ba32ea3a534e5ae0e1b765d6f9')
+sha256sums_aarch64=('4c22356c76022d31c377a4dd739898a9e02307e9bf7b0066749f02529e07f572')
 
 
 case ${CARCH} in
