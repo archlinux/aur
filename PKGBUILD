@@ -13,9 +13,9 @@
 ## Contributor: Philip Abernethy <chais.z3r0@gmail.com>
 ## Contributor: sowieso <sowieso@dukun.de>
 
-_minecraft_ver="26.3"
+_minecraft_ver="26.4"
 _fabric_ver="1.1.2"
-_fabric_loader_ver="0.19.5"
+_fabric_loader_ver="0.20.1"
 _mng_ver=1.0.4
 
 pkgname="fabric-server"
@@ -76,7 +76,7 @@ package() {
 
 	# Install libraries
 	install -dm755 "libraries" "${pkgdir}${_server_root}/libraries"
-	cp -r libraries/* "${pkgdir}${_server_root}/libraries/"
+	cp -R libraries/* "${pkgdir}${_server_root}/libraries/"
 	find "${pkgdir}${_server_root}/libraries" -type d -exec chmod 755 {} +
 	find "${pkgdir}${_server_root}/libraries" -type f -exec chmod 644 {} +
 
