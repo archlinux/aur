@@ -1,17 +1,17 @@
 pkgbase = hashline-bin
 	pkgdesc = Hash-anchored line editing for AI coding agents — O(1) line addressing via content-hashed anchors and drift-safe surgical patches
-	pkgver = 0.9.27
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/quangdang46/hashline
 	arch = x86_64
 	license = MIT
 	license = Apache-2.0
-	provides = hashline=0.9.27
+	provides = hashline=0.10.0
 	conflicts = hashline
 	options = !debug
-	source = hashline-0.9.27-x86_64.tar.gz::https://github.com/quangdang46/hashline/releases/download/v0.9.27/hashline-v0.9.27-linux-x86_64.tar.gz
-	source = LICENSE-0.9.27::https://raw.githubusercontent.com/quangdang46/hashline/v0.9.27/LICENSE
-	sha256sums = 66138e1b188ac6116e9fccf203bee9addcf596053f9f05424eba8529c5109bb0
+	source = hashline-0.10.0-x86_64.tar.gz::https://github.com/quangdang46/hashline/releases/download/v0.10.0/hashline-v0.10.0-linux-x86_64.tar.gz
+	source = LICENSE-0.10.0::https://raw.githubusercontent.com/quangdang46/hashline/v0.10.0/LICENSE
+	sha256sums = 590cdbea6b168d9aee5b23c7b03454c3ec00053c662f241f24b8752e7451325c
 	sha256sums = ebb5e71bc9cf9a2b324d71576d646d2f69d613672dc12fca3b7ecc0f040596d7
 
 pkgname = hashline-bin

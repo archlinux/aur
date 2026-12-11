@@ -2,7 +2,7 @@
 
 pkgname=hashline-bin
 _pkgname=hashline
-pkgver=0.9.27
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="Hash-anchored line editing for AI coding agents — O(1) line addressing via content-hashed anchors and drift-safe surgical patches"
 arch=('x86_64')
@@ -14,7 +14,7 @@ conflicts=("$_pkgname")
 options=('!debug')
 source=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-v$pkgver-linux-x86_64.tar.gz"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/quangdang46/$_pkgname/v$pkgver/LICENSE")
-sha256sums=('66138e1b188ac6116e9fccf203bee9addcf596053f9f05424eba8529c5109bb0'
+sha256sums=('590cdbea6b168d9aee5b23c7b03454c3ec00053c662f241f24b8752e7451325c'
             'ebb5e71bc9cf9a2b324d71576d646d2f69d613672dc12fca3b7ecc0f040596d7')
 
 package() {
