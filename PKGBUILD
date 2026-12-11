@@ -1,7 +1,7 @@
 # Maintainer: Timothée Andres <andres.timothee+aur@gmail.com>
 # Contributor: Nikoloz Shvelidze <shveloo@gmail.com>
 pkgname=chronicler-bin
-pkgver=0.64.5_alpha
+pkgver=0.65.0_alpha
 pkgrel=1
 pkgdesc="The free offline worldbuilding tool for writers and GMs."
 arch=('x86_64')
@@ -14,7 +14,7 @@ source=(
     "${pkgname}_${pkgver}_amd64.deb::${url}/releases/download/v${pkgver//_/-}/Chronicler_${pkgver%_*}_amd64.deb"
     "LICENSE-${pkgname}_${pkgver}::https://raw.githubusercontent.com/mak-kirkland/${pkgname%-*}/v${pkgver//_/-}/LICENSE"
 )
-sha256sums=('5534ecc9870862220457b6e3b50d332e703dd69e11e81e9dd5e07cde3d33311a'
+sha256sums=('698be5469c3becab91f66325c10c2e9ebf10afa2283513f357d4a56800ae15e9'
             '4b4b7f846a2a8865f82a40eb0c475f534c9c044bd202536ad35e1060bd27dc5d')
 
 
