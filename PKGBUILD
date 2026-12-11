@@ -20,7 +20,7 @@ _prefix=/usr/lib/basalt
 
 pkgname=basalt-inference-git
 pkgver=0.6.0.76.gf9b29ea36
-pkgrel=1
+pkgrel=2
 pkgdesc='Local inference engine optimized for NVIDIA Blackwell (sm_120)'
 arch=(x86_64)
 url='https://github.com/jesdga95/basalt'

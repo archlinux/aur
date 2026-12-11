@@ -1,7 +1,7 @@
 pkgbase = basalt-inference-git
 	pkgdesc = Local inference engine optimized for NVIDIA Blackwell (sm_120)
 	pkgver = 0.6.0.76.gf9b29ea36
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/jesdga95/basalt
 	install = basalt-inference.install
 	arch = x86_64
