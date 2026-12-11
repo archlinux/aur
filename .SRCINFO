@@ -1,0 +1,14 @@
+pkgbase = noto-emoji-icons
+	pkgdesc = Noto Emoji PNG icons (emoji-*) installed as hicolor icon-theme drop-in
+	pkgver = 20260924
+	pkgrel = 1
+	url = https://github.com/googlefonts/noto-emoji
+	arch = any
+	license = MIT
+	makedepends = python-fonttools
+	makedepends = noto-fonts-emoji
+	depends = hicolor-icon-theme
+	source = extract.py
+	sha256sums = SKIP
+
+pkgname = noto-emoji-icons
