@@ -1,0 +1,66 @@
+# Maintainer: Stephano Cetola <stephano@cetola.net>
+
+_select_dtb_links() {
+    local model=""
+    local dtb_target=""
+
+    if [ ! -r /proc/device-tree/model ]; then
+        echo "Warning: /proc/device-tree/model not found"
+        echo "No DTB symlink will be created"
+        return 0
+    fi
+
+    model="$(tr -d '\0' < /proc/device-tree/model 2>/dev/null || true)"
+
+    case "$model" in
+        "MNT Pocket Reform with BPI-CM4 Module")
+            dtb_target="meson-g12b-bananapi-cm4-mnt-pocket-reform-7.4.0-rc5-reform1.dtb"
+            ;;
+        "MNT Pocket Reform with i.MX8MP Module")
+            dtb_target="imx8mp-mnt-pocket-reform-7.4.0-rc5-reform1.dtb"
+            ;;
+        "MNT Pocket Reform with RCORE RK3588 Module")
+            dtb_target="rk3588-mnt-pocket-reform-7.4.0-rc5-reform1.dtb"
+            ;;
+        "MNT Reform Next with RCORE RK3588 Module")
+            dtb_target="rk3588-mnt-reform-next-7.4.0-rc5-reform1.dtb"
+            ;;
+        "MNT Pocket Reform with Radxa CM5 RK3588S2 Module")
+            dtb_target="rk3588s-mnt-pocket-reform-7.4.0-rc5-reform1.dtb"
+            ;;
+        "MNT Pocket Reform with BPI-CM6 K1 Module")
+            dtb_target="k1-bananapi-cm6-mnt-pocket-reform-7.4.0-rc5-reform1.dtb"
+            ;;
+        *)
+            echo "Warning: Unknown device model: $model"
+            echo "No DTB symlink will be created"
+            return 0
+            ;;
+    esac
+
+    if [ -f "/boot/dtbs/$dtb_target" ]; then
+        ln -sf "dtbs/$dtb_target" "/boot/mnt-reform-rc-7.4.0-rc5-reform1.dtb"
+        ln -sf "mnt-reform-rc-7.4.0-rc5-reform1.dtb" /boot/mnt-reform-rc.dtb
+        echo "Created symlinks to $dtb_target for model: $model"
+    else
+        echo "Warning: Target DTB $dtb_target not found in /boot/dtbs"
+    fi
+}
+
+_extlinux_hint() {
+    echo "==> /boot/extlinux/extlinux.conf was not changed."
+    echo "    Run mnt-reform-rc-extlinux to print an entry for this kernel."
+}
+
+post_install() {
+    if [ -f /boot/Image-linux-mnt-reform-rc ]; then
+        _select_dtb_links
+        _extlinux_hint
+    fi
+}
+
+post_upgrade() {
+    if [ -f /boot/Image-linux-mnt-reform-rc ]; then
+        _select_dtb_links
+    fi
+}

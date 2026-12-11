@@ -1,0 +1,47 @@
+pkgbase = linux-mnt-reform-rc-bin
+	pkgver = 7.4rc5.reform1
+	pkgrel = 1
+	url = https://github.com/cetola/mnt-build
+	arch = aarch64
+	arch = x86_64
+	arch = riscv64
+	license = GPL-2.0-only
+	options = !strip
+	options = !docs
+	options = !emptydirs
+	source = extlinux.conf.example
+	source = linux-mnt-reform-rc-bin.install
+	source = mnt-reform-rc-initramfs.hook
+	source = mnt-reform-rc-initramfs.sh
+	source = mnt-reform-rc-extlinux
+	sha256sums = a3425774fa2330dcf254e566dc4be3ed1b4f163e72663d14eca47081f2ee76e7
+	sha256sums = 2b6d059b07ea0bcffe227b22aeadf561c98d06efdea8a0af13787e167c9e5192
+	sha256sums = f61ab5d6b9a6914fe5b458678bc711262f19b711a0104924ec7f4a238396fb1c
+	sha256sums = 831ed029cf7ea8be54e83775ae1e14e04ed841a2535a35b22b0600abc1cfb828
+	sha256sums = f7034121c57e8e99bc5d542baae8c1f4a90c8b70bace6ba655ef691bbb15f205
+	source_aarch64 = https://github.com/cetola/mnt-build/releases/download/pre-7.4-rc5.reform1-aarch64/kernel-7.4-rc5.reform1-aarch64.tar.gz
+	source_aarch64 = https://github.com/cetola/mnt-build/releases/download/pre-7.4-rc5.reform1-aarch64/headers-7.4-rc5.reform1-aarch64.tar.gz
+	sha256sums_aarch64 = 02da847ddc75cbb9242c1a97999e8b3aa7d40bd7d68a64fc31d2fbe3b8f07376
+	sha256sums_aarch64 = cfdb78f118fa8bba981be73ea692f9149f20a74c8bb00b476fa63dba7f4cd4fd
+	source_x86_64 = https://github.com/cetola/mnt-build/releases/download/pre-7.4-rc5.reform1-x86_64/kernel-7.4-rc5.reform1-x86_64.tar.gz
+	source_x86_64 = https://github.com/cetola/mnt-build/releases/download/pre-7.4-rc5.reform1-x86_64/headers-7.4-rc5.reform1-x86_64.tar.gz
+	sha256sums_x86_64 = 5f6c38ea0c3041d2960ea27506fced97aeb54fa52951b0db6275da913ab5e2be
+	sha256sums_x86_64 = 1890cc02ec09721c15a3f9ef1a4aedb9132b8655edbd33fb850ea60ecc044cf4
+	source_riscv64 = https://github.com/cetola/mnt-build/releases/download/pre-7.4-rc5.reform1-riscv64/kernel-7.4-rc5.reform1-riscv64.tar.gz
+	source_riscv64 = https://github.com/cetola/mnt-build/releases/download/pre-7.4-rc5.reform1-riscv64/headers-7.4-rc5.reform1-riscv64.tar.gz
+	sha256sums_riscv64 = 41151315c7b274000033ae2f11efffddc68410537930c103019e6d66666b31f2
+	sha256sums_riscv64 = 675f623c4c9866249b3a632dcd46b8de2463998aafcb954b72f435e505f4dee5
+
+pkgname = linux-mnt-reform-rc-bin
+	pkgdesc = Release-candidate Linux kernel for MNT Reform (installs alongside the stable kernel)
+	install = linux-mnt-reform-rc-bin.install
+	depends = coreutils
+	depends = dracut
+	depends = kmod
+	depends = cpio
+	optdepends = linux-mnt-reform-rc-bin-headers: for building modules
+
+pkgname = linux-mnt-reform-rc-bin-headers
+	pkgdesc = Header files and scripts for building modules for linux-mnt-reform-rc-bin kernel
+	depends = perl
+	depends = linux-mnt-reform-rc-bin=7.4rc5.reform1-1

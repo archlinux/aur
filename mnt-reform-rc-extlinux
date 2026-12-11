@@ -1,0 +1,25 @@
+#!/bin/bash
+set -euo pipefail
+
+example=/usr/share/linux-mnt-reform-rc-bin/extlinux.conf.example
+missing=0
+
+for f in /boot/Image-linux-mnt-reform-rc /boot/initramfs-linux-rc /boot/mnt-reform-rc.dtb; do
+  if [[ ! -e "$f" ]]; then
+    echo "warning: $f not found" >&2
+    missing=1
+  fi
+done
+
+if [[ ! -f "$example" ]]; then
+  echo "error: $example not found (this package ships it on aarch64 and riscv64 only)" >&2
+  exit 1
+fi
+
+if (( missing )); then
+  echo "warning: the entry below will not boot until those files exist" >&2
+fi
+
+echo "# Add to /boot/extlinux/extlinux.conf"
+echo
+cat "$example"

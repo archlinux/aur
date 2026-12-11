@@ -1,0 +1,6 @@
+label rc
+        menu label Arch mnt-reform (release candidate)
+        linux /Image-linux-mnt-reform-rc
+        initrd /initramfs-linux-rc
+        fdt /mnt-reform-rc.dtb
+        append   ro root=LABEL=ROOT no_console_suspend cryptomgr.notests ${bootargs} console=tty1 loglevel=3
