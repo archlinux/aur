@@ -1,7 +1,7 @@
 # Maintainer: Can Celasun <can[at]dcc[dot]im>
 
 pkgname=paradox-launcher
-pkgver=2026.14
+pkgver=2026.15
 pkgrel=1
 epoch=1
 pkgdesc="Paradox Interactive Game Launcher v2"
@@ -11,7 +11,7 @@ license=('custom')
 depends=("libnotify" "libxtst" "nss" "alsa-lib" "libxss")
 _source=https://launcher.paradoxinteractive.com/v2/paradox-launcher-installer-${pkgver//./_}.deb
 source=(${pkgname}-${pkgver}.deb::${_source})
-sha256sums=('35cb7cb2c0d411717e1108395be64cf356c5cf4b593db84cbc247015d6fd4cf6')
+sha256sums=('5b8519c45820fae3d0526c79c95d77727ab53e326d41edc30a56b50d43b08000')
 
 package() {
   mkdir -p "${pkgdir}"/opt
