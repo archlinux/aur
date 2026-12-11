@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=LarpCity
+GenericName=Xbox Series compatibility layer
+Comment=Run the Xbox Series build of the title through Wine/Proton
+Exec=larpcity
+Path=/opt/larpcity
+Icon=larpcity
+Terminal=false
+Categories=Game;Emulator;
+Keywords=LarpCity;Xbox;Proton;
+StartupNotify=false
+StartupWMClass=larp.exe

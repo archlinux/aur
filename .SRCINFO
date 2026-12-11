@@ -1,0 +1,30 @@
+pkgbase = larpcity-bin
+	pkgdesc = Xbox Series compatibility layer that runs the title through Wine/Proton (LarpCity, Linux/Proton build)
+	pkgver = 1.3.1rc4
+	pkgrel = 1
+	url = https://larpcity.xyz
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = bash
+	depends = hicolor-icon-theme
+	depends = umu-launcher
+	depends = winetricks
+	depends = cabextract
+	optdepends = mangohud: FPS/CPU/GPU overlay, enabled with MANGOHUD=1
+	provides = larpcity
+	conflicts = larpcity
+	conflicts = larpcity-git
+	options = !strip
+	options = !debug
+	source = larp-v1.3.1-linux-rc.4-linux-FULL.zip::https://github.com/larpcity/larp/releases/download/v1.3.1-linux-rc.4/larp-v1.3.1-linux-rc.4-linux-FULL.zip
+	source = larpcity.sh
+	source = larpcity.desktop
+	source = larpcity.svg
+	source = larpcity-256.png
+	sha256sums = 563c92d63fa9481085730c0edcd50ebd93394a82161132ee13f04791655cb1ef
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = larpcity-bin
