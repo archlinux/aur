@@ -1,6 +1,6 @@
 # Maintainer: Oliver Gasser <oliver@flowriver.net>
 pkgname=bgpkit-parser
-pkgver=0.25.0
+pkgver=0.25.1
 pkgrel=1
 pkgdesc="bgpkit-parser is a simple cli tool that allow parsing of individual MRT files"
 arch=('x86_64')
@@ -8,7 +8,7 @@ url="https://github.com/bgpkit/bgpkit-parser"
 license=('MIT')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/bgpkit/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha512sums=('ad8d20d6ead39f851d352590017cd60b3d1e2380e790b0bc25d8e58e15ad02176bdfd21ab2658a0f34100a8bdee9d0edc70dc95f8d5ba7853b2af213d65e0f6b')
+sha512sums=('71f6bd3ecf4e94c15ebc3a27e382d141f59786fee7cb9abad0d5d78e081474d63416e892fefd7d3ed5994bf4fa5c6fe72aaa0362a154133f79ed5790baf4d89f')
 # Disable buildflags in /etc/makepkg.conf to ensure build success
 options=('!buildflags')
 
