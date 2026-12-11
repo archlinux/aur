@@ -1,6 +1,6 @@
 pkgbase = kiln-agents-bin
 	pkgdesc = Native Claude and Codex session launcher with a paired phone client
-	pkgver = 0.40.3
+	pkgver = 0.40.4
 	pkgrel = 1
 	url = https://github.com/cjber/kiln
 	arch = x86_64
@@ -16,11 +16,11 @@ pkgbase = kiln-agents-bin
 	conflicts = kiln
 	conflicts = kiln-agents
 	options = !strip
-	source = kiln-0.40.3.tar.gz::https://github.com/cjber/kiln/archive/refs/tags/v0.40.3.tar.gz
-	sha256sums = c626306d43f2d5a9a8d66fa068362383f5cb05c76ecd32399201f059ee6ee70f
-	source_x86_64 = kiln-linux-x64-0.40.3::https://github.com/cjber/kiln/releases/download/v0.40.3/kiln-linux-x64
-	sha256sums_x86_64 = 920eeb5ffe0e10cbed6848c66ab426a36fba30a284ecf70d363726ca3d4b3d65
-	source_aarch64 = kiln-linux-arm64-0.40.3::https://github.com/cjber/kiln/releases/download/v0.40.3/kiln-linux-arm64
-	sha256sums_aarch64 = 95b526333b23975c31c29899db6173ee7624fc20620ef4a572bcb824f3ddeada
+	source = kiln-0.40.4.tar.gz::https://github.com/cjber/kiln/archive/refs/tags/v0.40.4.tar.gz
+	sha256sums = c4ee93fd3b124fb4cac007e8d1801c17774c4ad600171c57dd197c8c15d2aa15
+	source_x86_64 = kiln-linux-x64-0.40.4::https://github.com/cjber/kiln/releases/download/v0.40.4/kiln-linux-x64
+	sha256sums_x86_64 = f1db05af0359b536938e084c220a24ebff8f8683504293e676145fa12ee04f78
+	source_aarch64 = kiln-linux-arm64-0.40.4::https://github.com/cjber/kiln/releases/download/v0.40.4/kiln-linux-arm64
+	sha256sums_aarch64 = fb595e235ee3a59404b491c678ed85b3c278982db5e576e1c9f93ea0c13967d2
 
 pkgname = kiln-agents-bin
