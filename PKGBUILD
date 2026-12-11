@@ -5,7 +5,7 @@ _pkgname=go-mitmproxy
 pkgname=${_pkgname}-bin
 pkgdesc="Golang implementation of mitmproxy that supports man-in-the-middle attacks and parsing, monitoring, and tampering with HTTP/HTTPS traffic"
 
-pkgver=1.9.5
+pkgver=1.9.6
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -24,9 +24,9 @@ conflicts=("${_pkgname}"{,-git})
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_Linux_${_barch[0]}.tar.gz")
 source_i686=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_Linux_${_barch[1]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[2]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_Linux_${_barch[2]}.tar.gz")
-sha256sums_x86_64=('45ba75dbbc633fd1317ce581160277187b04cfe5495e2010b37d2daf91db5d97')
-sha256sums_i686=('d7d63b6b98e7d5710970147bc6edd8880c50d8a8d43b044b231bcff3202b8134')
-sha256sums_aarch64=('bcabaeb0bed52b98ae15a722e39d3bd4dee739702a22949732651ec4278368a7')
+sha256sums_x86_64=('8c8742a0dd3f4d8f055039b53473e6c46adb179f89c8f724866c8e2d0cc3113d')
+sha256sums_i686=('4c90d112bf536aad613fc3ee607a6993a49ab5b1356e957201acf270b0b57d0c')
+sha256sums_aarch64=('bf5bb92b86a60259a9df922e1338e97fd6eaa74d6bc5987589ae8daeaeb089d2')
 
 package() {
 	cd "${srcdir}/" || exit
