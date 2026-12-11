@@ -1,6 +1,6 @@
 pkgbase = r-msigdbr
 	pkgdesc = MSigDB Gene Sets for Multiple Organisms in a Tidy Data Format
-	pkgver = 26.1.1
+	pkgver = 26.2.0
 	pkgrel = 1
 	url = https://cran.r-project.org/package=msigdbr
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = r-msigdbr
 	optdepends = r-rmarkdown
 	optdepends = r-roxygen2
 	optdepends = r-testthat
-	source = https://cran.r-project.org/src/contrib/msigdbr_26.1.1.tar.gz
-	sha256sums = b66ffc38bde56230da60f6d9af3dd363d0cb7a0b4b7693e5001c3634cb5eb58f
+	source = https://cran.r-project.org/src/contrib/msigdbr_26.2.0.tar.gz
+	sha256sums = cddcdf979b046229dbd5e1818f245e8aacdb8a52826283fc95f079c6dbc22d26
 
 pkgname = r-msigdbr

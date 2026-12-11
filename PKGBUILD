@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=msigdbr
-_pkgver=26.1.1
+_pkgver=26.2.0
 pkgname=r-${_pkgname,,}
-pkgver=26.1.1
+pkgver=26.2.0
 pkgrel=1
 pkgdesc='MSigDB Gene Sets for Multiple Organisms in a Tidy Data Format'
 arch=('any')
@@ -27,7 +27,7 @@ optdepends=(
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('b66ffc38bde56230da60f6d9af3dd363d0cb7a0b4b7693e5001c3634cb5eb58f')
+sha256sums=('cddcdf979b046229dbd5e1818f245e8aacdb8a52826283fc95f079c6dbc22d26')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
