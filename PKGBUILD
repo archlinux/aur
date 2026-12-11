@@ -1,7 +1,7 @@
 # Maintainer: Kostiantyn Kushnir <chpock@gmail.com>
 
 pkgname=repowise
-pkgver=0.63.0
+pkgver=0.64.1
 pkgrel=1
 pkgdesc='Codebase intelligence, CLI, MCP server and web dashboard for AI coding agents'
 arch=('x86_64')
@@ -14,7 +14,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz
         'system-install.patch'
         'numpy-override.txt'
         'collect-web-licenses.py')
-sha256sums=('ff69593d99d878f4b26768782570298664681e8a13854452f0647885476f2842'
+sha256sums=('ce23faedde3ff41d8782a47858a8090c9d0b5c3da7ea745608cd14373ed07312'
             '9eacf6e9fe3f868fe1c481944956f2a0ecf7b450a09cccd39c433a3dd21d6779'
             '38d150a56e1f1c4d011b91f167656e2093e872123d1dbb44ce6795bd985f2f74'
             'b8eb4bfabc15976ccac077c97a7d3be8b03edc52ff7636c8c6fd13d10d03deda')
