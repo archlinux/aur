@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=mp4ff
-pkgver=0.64.0
+pkgver=0.65.0
 pkgrel=1
 pkgdesc='Tools for parsing and manipulating MP4/ISOBMFF files'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('glibc')
 makedepends=('git' 'go')
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('7098ea2fcfc1de793ec52294e803c853b38f3519a46948f6e721de307d989674')
+sha256sums=('33bc307c93cfa2ab9931c29a91ea6e6fc915ca08fcb08a33b9f0b7bc7b91e1e9')
 
 prepare() {
   cd "${pkgname}"
