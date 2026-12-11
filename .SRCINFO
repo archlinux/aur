@@ -15,10 +15,10 @@ pkgbase = uqtasks-bin
 	optdepends = qt6-wayland: run natively on Wayland
 	optdepends = uq: Task manager page in uQ Settings
 	optdepends = scdr: see and set app priorities
-	provides = uqtasks=0.2.6
+	provides = uqtasks=0.2.7
 	conflicts = uqtasks
 	conflicts = uq<0.3.41
-	noextract = uqtasks-0.2.6-1-x86_64.pkg.tar.zst
+	noextract = uqtasks-0.2.7-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
 	source = uqtasks-0.2.7-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqtasks/releases/download/v0.2.7/uqtasks-0.2.7-1-x86_64.pkg.tar.zst
