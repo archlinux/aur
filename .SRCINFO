@@ -1,0 +1,27 @@
+pkgbase = zeroclaw-desktop-bin
+	pkgdesc = ZeroClaw Desktop - Tauri-powered system tray app
+	pkgver = 0.9.0
+	pkgrel = 1
+	url = https://github.com/zeroclaw-labs/zeroclaw
+	arch = x86_64
+	license = Apache-2.0
+	license = MIT
+	makedepends = libarchive
+	depends = zeroclaw>=0.9.0
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	depends = libsoup3
+	depends = libayatana-appindicator
+	depends = hicolor-icon-theme
+	provides = zeroclaw-desktop
+	conflicts = zeroclaw-desktop
+	options = !strip
+	options = !debug
+	source = https://github.com/zeroclaw-labs/zeroclaw/releases/download/v0.9.0/ZeroClaw-linux-amd64.deb
+	source = LICENSE-MIT::https://raw.githubusercontent.com/zeroclaw-labs/zeroclaw/v0.9.0/LICENSE-MIT
+	source = LICENSE-APACHE::https://raw.githubusercontent.com/zeroclaw-labs/zeroclaw/v0.9.0/LICENSE-APACHE
+	sha256sums = f77837f24fbb9c05d349599975730a7987e3312b510312cf5c98538b2230071d
+	sha256sums = 69ad6d0b3c96424e823dd77c3625682fefbf7cc2871a624fa38f5d762c4bcc94
+	sha256sums = 62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a
+
+pkgname = zeroclaw-desktop-bin
