@@ -2,7 +2,7 @@
 # Contributor: LavaDesu <me@lava.moe>
 pkgname=opentabletdriver
 _pkgname=OpenTabletDriver
-pkgver=0.6.8
+pkgver=0.6.8.1
 pkgrel=1
 pkgdesc="A cross-platform open source tablet driver"
 arch=('x86_64')
@@ -26,7 +26,7 @@ source=("$_pkgname-$pkgver.tar.gz::https://github.com/OpenTabletDriver/OpenTable
         "notes.install"
         )
 
-sha256sums=('b2ecfdb5dd1bcdc980d478e2fc629cb8d746c77d137e5b032afc0ab7bbe1b62f'
+sha256sums=('a5e05d3a07e40edf9cf085a0e5c32e4c356a2e588c3d47105ca6585876f47584'
             '33e50caf00ab290463acaa09b024bcd8bcf6a39911db2fc506e88495171bf3e3')
 
 _srcdir="OpenTabletDriver-$pkgver"
