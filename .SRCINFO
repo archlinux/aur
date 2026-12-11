@@ -1,7 +1,7 @@
 pkgbase = python-rocm-gfx1030
-	pkgdesc = AMD ROCm Python wheel layer for gfx1030: rocm[libraries,device-gfx1030] incl. amdsmi bindings
+	pkgdesc = AMD ROCm Python wheel layer for gfx1030: rocm[libraries,device-gfx1030] incl. AMD SDK runtime
 	pkgver = 10.2.0
-	pkgrel = 7
+	pkgrel = 8
 	url = https://repo.amd.com/rocm/
 	arch = x86_64
 	license = MIT

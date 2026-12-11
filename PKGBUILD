@@ -3,7 +3,7 @@
 # AMD's official ROCm Python wheel layer for gfx1030, installed from
 # the whl-next wheel index, i.e. `rocm[libraries,device-gfx1030]==10.2.0`:
 #   rocm            meta package (rocm-sdk-core + extras below)
-#   rocm-sdk-core   host runtime + amd-smi CLI (+ the amdsmi Python bindings)
+#   rocm-sdk-core   host runtime + amd-smi CLI (native lib under rocm-sdk-core/lib)
 #   rocm-sdk-libraries            pre-built math/ML host libraries
 #   rocm-sdk-device-gfx1030        pre-compiled gfx1030 GPU kernels
 # This is the python-side ROCm layer, and since 2026-12-09 the ONLY ROCm
@@ -17,8 +17,8 @@
 pkgname=python-rocm-gfx1030
 _rocmver=10.2.0
 pkgver=10.2.0
-pkgrel=7
-pkgdesc='AMD ROCm Python wheel layer for gfx1030: rocm[libraries,device-gfx1030] incl. amdsmi bindings'
+pkgrel=8
+pkgdesc='AMD ROCm Python wheel layer for gfx1030: rocm[libraries,device-gfx1030] incl. AMD SDK runtime'
 arch=('x86_64')
 url='https://repo.amd.com/rocm/'
 license=('MIT')
