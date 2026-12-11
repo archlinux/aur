@@ -1,17 +1,18 @@
 #!/bin/sh
+# shellcheck shell=bash disable=SC2034,SC2154,SC2164
 # Maintainer: Aidan Timson (Timmo) <aidan@timmo.dev>
 # PKGBUILD for release package (builds from tagged source)
 # This is used for the AUR system-bridge package
 # pkgver and source checksum are replaced by prepare-aur.sh before publication
 
 pkgname=system-bridge
-pkgver=5.32.1
+pkgver=5.33.0
 epoch=2
 pkgrel=1
 pkgdesc="A bridge for your systems"
 makedepends=('git' 'mise')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/timmo001/system-bridge/archive/refs/tags/5.32.1.tar.gz")
-sha256sums=('af93e40b493e46110a941b97b705d44fbae9e1d86fc2582d22e08c6805ac11ce')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/timmo001/system-bridge/archive/refs/tags/5.33.0.tar.gz")
+sha256sums=('45ffa6715bd83d04f34b0da75a82026dc2ff93536c3dda51abc9d3cae363070f')
 conflicts=('system-bridge-git' 'system-bridge-git-debug')
 
 arch=('x86_64')
@@ -43,6 +44,10 @@ build() {
   # installs this repo's mise.toml tools (bun, go, node) instead of their
   # entire personal toolset.
   export MISE_CONFIG_DIR="${srcdir}/.config/mise"
+  # The linters and hooks in mise.toml aren't needed to build.
+  # Don't resolve every tool for every platform to refresh mise.lock either
+  export MISE_LOCKFILE=false
+  export MISE_DISABLE_TOOLS="golangci-lint,hk,pkl,python,uv,pipx:yamllint,npm:markdownlint-cli2,actionlint,shellcheck"
   export PATH="${MISE_DATA_DIR}/shims:${PATH}"
   export STATIC_EXPORT=true
   export CGO_ENABLED=1
