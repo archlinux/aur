@@ -1,7 +1,7 @@
 pkgbase = proton-vpn-qt
 	pkgdesc = ProtonVPN Qt: an unofficial Qt client for Proton VPN, on Proton's own Linux libraries
 	pkgver = 0.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ibra-kdbra/protonvpn-qt
 	arch = any
 	license = GPL-3.0-or-later

@@ -3,7 +3,7 @@
 pkgname=proton-vpn-qt
 _repo=protonvpn-qt  # GitHub names the tarball folder after the repo
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="ProtonVPN Qt: an unofficial Qt client for Proton VPN, on Proton's own Linux libraries"
 arch=(any)
 url="https://github.com/ibra-kdbra/protonvpn-qt"
@@ -19,7 +19,12 @@ sha256sums=('2a94bccf6ee92389fdaec3979e340c08aca58ce1e0acc68fe9c08097896426af')
 check() {
   cd "$_repo-$pkgver"
   # Fails the build if Proton's libraries changed something this app relies on.
-  PYTHONPATH=src QT_QPA_PLATFORM=offscreen python -m pytest -q tests/
+  # Clean builds (chroots, CI) have no /run/user/$UID; the tests also never touch the builder's
+  # own cache or config: Proton's libraries write to all three.
+  local run="$srcdir/xdg"
+  install -d -m700 "$run/runtime" "$run/cache" "$run/config"
+  XDG_RUNTIME_DIR="$run/runtime" XDG_CACHE_HOME="$run/cache" XDG_CONFIG_HOME="$run/config" \
+    PYTHONPATH=src QT_QPA_PLATFORM=offscreen python -m pytest -q tests/
 }
 
 package() {
