@@ -1,4 +1,4 @@
-XPipe 25 marks a major step forward for XPipe. While the previous update v24 was a bit rough with all the vault migrations and other breaking changes (which were very necessary going forward), XPipe 25 sees a lot of the existing features and some new features come together to create a much improved experience. Together with a lot of performance improvements, style improvements, and bug fixes, XPipe is starting to become what I envisioned it to be.
+XPipe 25 marks a major step forward for XPipe. While the previous update v24 was a bit rough with all the vault migrations and other breaking changes (which were very necessary going forward), XPipe 25 sees a lot of the existing features and some new features come together to create a much improved experience. Together with a lot of performance improvements, style improvements, and bug fixes, the vision of XPipe is coming together here. (At least once the initial release bugs are fixed)
 
 ## Agent integration
 
@@ -30,7 +30,7 @@ The MCP server also received several upgrades, improved background command suppo
 
 You can still use the MCP features with your own custom MCP client as before if you like.
 
-You can also disable this feature for certain categories as a whole:
+If you want to allow the agent usage, but only for select systems, you can disable this feature for certain categories as a whole:
 
 ![](https://xpipe.io/assets/images/BlogPage/agent-disable.png)
 
@@ -154,6 +154,8 @@ You can now create separate SFTP connection sub-entries for SSH connections to d
 - Add integration for early access Rex terminal on macOS
 - Terminal startup fails in quick launch mode will now trigger XPipe to perform a full connection attempt on the next try.
   This will fix situations where for example the host key changed but the failure was only present in the terminal
+- The webtop has been updated to support the new features and has seen various bug fixes
+- The python API has been rewritten. This includes some bug fixes and improved samples
 
 ## Fixes
 
@@ -161,10 +163,5 @@ You can now create separate SFTP connection sub-entries for SSH connections to d
 - Fix SSH config connections overriding the port configured elsewhere in the config, e.g. via wildcard hosts
 - Fix PowerShell commands failing for file paths and arguments containing quotes or trailing backslashes
 - Fix terminals for PowerShell remote session connections failing to open when a working directory or startup commands were involved
-- Fix file transfer cancellation being ignored while the connections were being reestablished
-- Fix cancelling a file transfer right after a file had finished forcing both connections to reconnect
-- Fix connection drops during file transfers being shown as an unexpected error instead of an interrupted connection
 - Fix background sessions of a host with broken streams not being restarted, causing actions to fail repeatedly
 - Fix terminal launches being delayed by several seconds on Windows as every CLI call to the daemon took a long time to complete
-- Fix synced key files in a git vault not being converted by the v24 vault migration, making them unavailable on other systems
-- Fix pageant check on Linux and macOS failing with an unexpected error when pageant was not running
