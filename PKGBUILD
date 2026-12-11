@@ -45,7 +45,7 @@ build() {
   make
 
   cd "${srcdir}"
-  echo "export PATH=\$PATH:/opt/AZURE2/bin" > Azure2.sh
+  echo "export PATH=\$PATH:/opt/Azure2/bin" > Azure2.sh
 
 }
 
