@@ -1,14 +1,18 @@
 pkgbase = epson-inkjet-printer-201308w
 	pkgdesc = Epson inkjet printer driver (XP-610, XP-710, XP-810)
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
-	url = https://download.ebz.epson.net/dsc/search/01/search/?OSC=LX
+	url = https://download.ebz.epson.net/man/linux/escp.html
 	arch = x86_64
 	license = custom:Epson End User Software License Agreement
+	makedepends = curl
 	depends = epson-inkjet-printer-filter
-	depends = gcc-libs
 	depends = glibc
-	source = https://download3.ebz.epson.net/dsc/f/03/00/15/65/29/887d77b7c080f7d932e997115a862a8db380230d/epson-inkjet-printer-201308w-1.0.1-1.src.rpm
-	sha256sums = c2065eb34b739d77d741a7b258b6a2843b06789f5518d76a5f8d0a06e13a21bf
+	depends = libgcc
+	depends = libstdc++
+	provides = libEpson_201308w.so
+	provides = libEpson_201308w.MT.so
+	source = https://download-center.epson.com/f/module/542c8857-d2ec-4c1a-bec1-74659e1e3928/epson-inkjet-printer-201308w-1.0.2-1.src.rpm
+	sha256sums = 68b0ace1a02f85f59f65ab5cad89af836a03320068095ba12d3c590ef7507909
 
 pkgname = epson-inkjet-printer-201308w

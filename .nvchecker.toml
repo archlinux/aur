@@ -1,0 +1,4 @@
+[epson-inkjet-printer-201308w]
+source = "jq"
+url = "https://download-center.epson.com/api/v1/modules/?device_id=XP-610+Series&os=DEBX64&region=US&language=en"
+filter = '.items[] | select(.module_name == "Epson Inkjet Printer Driver (ESC/P) for Linux" and .cti_category == "Sources") | .version'
