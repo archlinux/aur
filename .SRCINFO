@@ -1,6 +1,6 @@
 pkgbase = atago-bin
 	pkgdesc = End-to-end test runner for CLI tools
-	pkgver = 0.33.2
+	pkgver = 0.33.3
 	pkgrel = 1
 	url = https://github.com/nao1215/atago
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = atago-bin
 	provides = atago
 	conflicts = atago
 	options = !strip
-	source = atago-0.33.2-checksums.txt::https://github.com/nao1215/atago/releases/download/v0.33.2/checksums.txt
-	sha256sums = 19ad3dee8ae9da7835aad65f8a18bd3915123f6fb40a2e9e27a785085bb83a76
-	source_x86_64 = atago-0.33.2-x86_64.tgz::https://github.com/nao1215/atago/releases/download/v0.33.2/atago_0.33.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = 3459d9de6a549fc43880b79331dbe0b40f3b25c112a5e7efcdd0e64448a873d4
-	source_aarch64 = atago-0.33.2-aarch64.tgz::https://github.com/nao1215/atago/releases/download/v0.33.2/atago_0.33.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = 6b8da13628c17d95760759f0cccd0129002400fb5b593dade0ff2911d66b9aa8
+	source = atago-0.33.3-checksums.txt::https://github.com/nao1215/atago/releases/download/v0.33.3/checksums.txt
+	sha256sums = 215fc8274c182b32f84abf72e7710299dfb9e81a08df9da4cb2ce2c1109a71a0
+	source_x86_64 = atago-0.33.3-x86_64.tgz::https://github.com/nao1215/atago/releases/download/v0.33.3/atago_0.33.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = c8f883abbbced8dc60016ebd9f8d1e769a1621ce70ad751653a523517d4fe998
+	source_aarch64 = atago-0.33.3-aarch64.tgz::https://github.com/nao1215/atago/releases/download/v0.33.3/atago_0.33.3_linux_arm64.tar.gz
+	sha256sums_aarch64 = 8bf24f30d33f5aace6d0af430c8da1bc607a9bd0b7c0fb41b57dc596fe1be87d
 
 pkgname = atago-bin
