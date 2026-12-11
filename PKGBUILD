@@ -7,7 +7,7 @@
 
 pkgname=strax-bin
 _name=strax
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Lean text editor that starts in under 150 ms (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -37,8 +37,8 @@ conflicts=("$_name")
 options=('!debug' '!strip')
 source_x86_64=("$url/releases/download/v$pkgver/$_name-$pkgver-linux-x86_64.tar.xz")
 source_aarch64=("$url/releases/download/v$pkgver/$_name-$pkgver-linux-aarch64.tar.xz")
-sha256sums_x86_64=('de65bd3518c6a3819aac6fdf0923af8250d9d0e3317de5a1b3f6fea3e49da2ad')
-sha256sums_aarch64=('201673033a67f207f85315fc60f3fa2a2c205c60c8de6c62adaa9d6677732e2d')
+sha256sums_x86_64=('c32f64d011b857f3c236eac6fe6eb7652e43aa0a32d3cbd1b934b3db0fd62962')
+sha256sums_aarch64=('87119102c245cdf3d7fd72f7de1bcd752f882328729fe5bddb5740fc4f71e918')
 
 package() {
   cd "$_name-$pkgver-linux-$CARCH"
