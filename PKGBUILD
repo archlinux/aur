@@ -10,7 +10,7 @@
 # versions and checksums deliberately do not live in this source repository.
 
 pkgname=thumbgrid-bin
-pkgver=2026.11.6
+pkgver=2026.12.1
 pkgrel=1
 # pkgrel of the upstream thumbgrid release asset being repackaged.
 _srcrel=1
@@ -35,7 +35,7 @@ provides=('thumbgrid')
 conflicts=('thumbgrid')
 options=('!strip' '!debug')
 source=("thumbgrid-$pkgver-$_srcrel-x86_64.pkg.tar.zst::https://github.com/do-i/thumbgrid/releases/download/v$pkgver/thumbgrid-$pkgver-$_srcrel-x86_64.pkg.tar.zst")
-sha256sums=('f1bf1c43398983c86a69f511fb00cf207ea73d50d6a8c2fbdb55b9dff0f99f01')
+sha256sums=('6ad1735618d93637518b1c9355ec7c175a2bea9e82aa857eee3988c86d2edf62')
 
 package() {
   # The download is itself a complete pacman package; unpack it as-is and
