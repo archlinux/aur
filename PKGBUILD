@@ -2,12 +2,13 @@
 
 pkgname=tui-cert
 pkgver=1.1.1
-pkgrel=1
+pkgrel=3
 pkgdesc="Terminal UI for TLS certificates, local CAs, and expiry checks"
 arch=('x86_64')
 url="https://github.com/tui-tools/tui-cert"
 license=('MIT')
-groups=('tui-tools')
+groups=('tui-suite')
+groups=('tui-suite')
 depends=('glibc')
 makedepends=('go>=1.27')
 options=('!strip' '!debug')
