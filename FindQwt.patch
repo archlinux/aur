@@ -1,0 +1,18 @@
+--- cmake/Modules/FindQwt.cmake	2026-12-11 15:33:59.300322870 +0000
++++ cmake/Modules/FindQwt.cmake	2026-12-11 15:34:39.705103641 +0000
+@@ -43,7 +43,7 @@
+   if (PC_QWT_FOUND)
+     message(STATUS "Found Qwt via pkg-config")
+     find_library (QWT_LIBRARY
+-      NAMES qwt qwt-qt5 qwt-qt4 qwt-qt3
++      NAMES qwt-qt5 qwt qwt-qt4 qwt-qt3
+       HINTS ${PC_QWT_LIBRARY_DIRS} ${PC_QWT_PREFIX}/lib ${PC_QWT_PREFIX}
+     )
+     set(QWT_VERSION_STRING ${PC_QWT_VERSION})
+@@ -95,4 +95,4 @@
+    QWT_LIBRARY
+    QWT_LIBRARIES
+    QWT_INCLUDE_DIR
+-)
+\ No newline at end of file
++)
