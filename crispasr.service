@@ -1,0 +1,23 @@
+[Unit]
+Description=CrispASR Speech-to-Text and TTS HTTP Server
+After=network.target
+
+[Service]
+Type=simple
+User=crispasr
+Group=crispasr
+SupplementaryGroups=video render
+WorkingDirectory=/var/lib/crispasr
+Environment=HOME=/var/lib/crispasr
+EnvironmentFile=/etc/conf.d/crispasr
+ExecStart=/usr/bin/crispasr --server $CRISPASR_ARGS
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/crispasr
+
+[Install]
+WantedBy=multi-user.target

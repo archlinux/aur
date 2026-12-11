@@ -1,0 +1,3 @@
+u crispasr - "CrispASR Speech Server" /var/lib/crispasr
+m crispasr video
+m crispasr render
