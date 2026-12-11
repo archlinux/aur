@@ -1,7 +1,7 @@
 # Maintainer: txtsd <aur.archlinux@ihavea.quest>
 
 pkgname=melia-appimage
-pkgver=1.1.440
+pkgver=1.1.441
 pkgrel=1
 pkgdesc="A privacy-first desktop email client (AppImage)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=(melia)
 conflicts=(melia)
 options=(!strip !debug)
 source=("${pkgname}-${pkgver}.AppImage::https://github.com/buxjr311/melia-app/releases/download/v${pkgver}/melia_${pkgver}_x64.AppImage")
-sha256sums=('d886da636b0d24af4ee4f6ea5b165b571e8399c1ced68ed7442610a0f1bc3766')
+sha256sums=('2f387fca8adc7abad32c168b981df888229403026d584243a1a58886548d26c6')
 
 prepare() {
   chmod +x "${pkgname}-${pkgver}.AppImage"
