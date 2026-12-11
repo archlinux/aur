@@ -1,6 +1,6 @@
 pkgbase = cc-switch-cli
 	pkgdesc = Cross-platform CLI All-in-One assistant tool for Claude Code, Codex & Gemini CLI
-	pkgver = 5.12.1
+	pkgver = 5.13.0
 	pkgrel = 1
 	url = https://github.com/SaladDay/cc-switch-cli
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = cc-switch-cli
 	provides = cc-switch
 	conflicts = cc-switch
 	conflicts = cc-switch-cli-bin
-	source_x86_64 = cc-switch-cli-5.12.1-x86_64.tar.gz::https://github.com/SaladDay/cc-switch-cli/releases/download/v5.12.1/cc-switch-cli-linux-x64-musl.tar.gz
-	sha256sums_x86_64 = 888c356d9dc57cc5bd6f9b9785b3c04c910970ab07b1284604f15deb516bd182
-	source_aarch64 = cc-switch-cli-5.12.1-aarch64.tar.gz::https://github.com/SaladDay/cc-switch-cli/releases/download/v5.12.1/cc-switch-cli-linux-arm64-musl.tar.gz
-	sha256sums_aarch64 = 775150a25160021215b07f341b429852cbd2071d8ebc619604576f0439593d88
+	source_x86_64 = cc-switch-cli-5.13.0-x86_64.tar.gz::https://github.com/SaladDay/cc-switch-cli/releases/download/v5.13.0/cc-switch-cli-linux-x64-musl.tar.gz
+	sha256sums_x86_64 = ab7445fd71fff0f61a52356e87f198d5f1aaab6da6dd28eaf9cc7f68118bcf71
+	source_aarch64 = cc-switch-cli-5.13.0-aarch64.tar.gz::https://github.com/SaladDay/cc-switch-cli/releases/download/v5.13.0/cc-switch-cli-linux-arm64-musl.tar.gz
+	sha256sums_aarch64 = 56ba6479c66078685d1cb23ac10c71fe44141c02cf84083fb0d0bd1ab5079e35
 
 pkgname = cc-switch-cli
