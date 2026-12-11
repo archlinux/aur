@@ -1,6 +1,6 @@
 pkgbase = greenmask-git
 	pkgdesc = PostgreSQL dump, anonymization and restore tool (git version)
-	pkgver = r647.4c00bc0
+	pkgver = r655.df3ca73
 	pkgrel = 1
 	url = https://github.com/GreenmaskIO/greenmask
 	arch = x86_64
