@@ -1,6 +1,6 @@
 # Maintainer: Jürg Rechsteiner <info@computer-experte.ch>
 pkgname=virenscan
-pkgver=2.0.1
+pkgver=2.0.2
 pkgrel=2
 pkgdesc='Graphical front end for ClamAV (PyQt6)'
 arch=('any')
@@ -16,7 +16,7 @@ optdepends=('polkit: password prompt for updates and system-wide scans (pkexec)'
 # Hinweis: Das GitHub-Archiv enthält kein tests/-Verzeichnis, daher gibt es hier kein check().
 # Quelle: Tag v$pkgver auf GitHub (Repo = Paketname). Das Tag muss vor "updpkgsums" existieren.
 source=("$pkgname-$pkgver.tar.gz::https://github.com/wergosam/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e51a6bb3817a596813ab4330baf80162f950fe861c7fec4250d81ca016a6b726')
+sha256sums=('313a09232144d35f3f5e788fcf0a958803639a0c78edefbdbcbe469ce59441b9')
 
 build() {
   cd "$pkgname-$pkgver"

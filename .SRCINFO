@@ -1,6 +1,6 @@
 pkgbase = virenscan
 	pkgdesc = Graphical front end for ClamAV (PyQt6)
-	pkgver = 2.0.1
+	pkgver = 2.0.2
 	pkgrel = 2
 	url = https://computer-experte.ch
 	arch = any
@@ -19,7 +19,7 @@ pkgbase = virenscan
 	optdepends = xdg-utils: open the quarantine folder in the file manager
 	optdepends = cronie: scheduled scans on systems without systemd
 	optdepends = msmtp-mta: e-mail reports for scheduled scans (any sendmail provider works)
-	source = virenscan-2.0.1.tar.gz::https://github.com/wergosam/virenscan/archive/refs/tags/v2.0.1.tar.gz
-	sha256sums = e51a6bb3817a596813ab4330baf80162f950fe861c7fec4250d81ca016a6b726
+	source = virenscan-2.0.2.tar.gz::https://github.com/wergosam/virenscan/archive/refs/tags/v2.0.2.tar.gz
+	sha256sums = 313a09232144d35f3f5e788fcf0a958803639a0c78edefbdbcbe469ce59441b9
 
 pkgname = virenscan
