@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=uqword-bin
-pkgver=0.2.3
+pkgver=0.2.4
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/uqword'
@@ -14,9 +14,9 @@ optdepends=('qt6-wayland: run natively on Wayland' 'uq: Text editor page in uQ S
 provides=('uqword=0.2.3')
 conflicts=('uqword' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('uqword-0.2.3-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqword/releases/download/v0.2.3/uqword-0.2.3-1-x86_64.pkg.tar.zst')
+source=('uqword-0.2.4-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqword/releases/download/v0.2.4/uqword-0.2.4-1-x86_64.pkg.tar.zst')
 noextract=('uqword-0.2.3-1-x86_64.pkg.tar.zst')
-sha256sums=('c26eca87700dbca6452e42156d17c8ad5ee5ea641debcb9d2cdbb99a9abf2379')
+sha256sums=('84e007fa47aed46cc2793affe64620f4bfd00583265e6f77a19770b8a7fb3700')
 
 package() {
     bsdtar -xpf "$srcdir/uqword-0.2.3-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \

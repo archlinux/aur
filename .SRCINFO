@@ -1,6 +1,6 @@
 pkgbase = uqword-bin
 	pkgdesc = uQ's text editor: notes, plain text and code in a Qt Quick window that follows the uQ theme (prebuilt)
-	pkgver = 0.2.3
+	pkgver = 0.2.4
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqword
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = uqword-bin
 	noextract = uqword-0.2.3-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = uqword-0.2.3-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqword/releases/download/v0.2.3/uqword-0.2.3-1-x86_64.pkg.tar.zst
-	sha256sums = c26eca87700dbca6452e42156d17c8ad5ee5ea641debcb9d2cdbb99a9abf2379
+	source = uqword-0.2.4-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqword/releases/download/v0.2.4/uqword-0.2.4-1-x86_64.pkg.tar.zst
+	sha256sums = 84e007fa47aed46cc2793affe64620f4bfd00583265e6f77a19770b8a7fb3700
 
 pkgname = uqword-bin
