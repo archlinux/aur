@@ -1,4 +1,4 @@
-# Maintainer: Pablo Palazon <ppalazon@phyxor.com>
+# Maintainer: Pablo Palazon <git@ppalazon.dev>
 # Contributor: Jordan Rudess <jrudess@gmail.com>
 
 _pkgname=slang
