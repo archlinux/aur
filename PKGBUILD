@@ -1,7 +1,7 @@
 # Maintainer: Nemo <archlinux at captnemo dot in>
 # Co-maintainer: Eduard T <edu4rdshl>
 pkgname=signal-desktop-beta-bin
-pkgrel=2
+pkgrel=1
 pkgdesc="Private messaging from your desktop"
 arch=('x86_64')
 url='https://signal.org'
@@ -10,10 +10,10 @@ depends=('libnotify' 'libxtst' 'nss' 'xdg-utils' 'libxss')
 options=('!strip' '!emptydirs')
 provides=('signal-desktop-beta')
 conflicts=('signal-desktop-beta')
-_pkgver=8.38.0-beta.1
+_pkgver=8.39.0-beta.1
 pkgver=${_pkgver/-/}
 source=("https://updates.signal.org/desktop/apt/pool/s/signal-desktop-beta/signal-desktop-beta_${_pkgver}_amd64.deb")
-sha256sums=('645bff9622a4a37066f3709ae9d9cfa0e2f7cbeaeccb31b1a39bd9fc68d6d26e')
+sha256sums=('2d72512b63ec8547e43a230073ceb09927ddd183792ead1458da03435596b115')
 
 package(){
   # Extract package data
