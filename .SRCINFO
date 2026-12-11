@@ -19,10 +19,10 @@ pkgbase = uqbit-bin
 	optdepends = python: search through search plugins
 	optdepends = networkmanager: find the VPN for the kill switch (else by interface name)
 	optdepends = uq: Torrents page in uQ Settings, bar icon and quick settings tile
-	provides = uqbit=0.12.1
+	provides = uqbit=0.12.2
 	conflicts = uqbit
 	conflicts = uq<0.3.41
-	noextract = uqbit-0.12.1-1-x86_64.pkg.tar.zst
+	noextract = uqbit-0.12.2-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
 	source = uqbit-0.12.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqbit/releases/download/v0.12.2/uqbit-0.12.2-1-x86_64.pkg.tar.zst
