@@ -7,7 +7,7 @@ _kde_wayland() {
 post_install() {
     [ -n "${NGOSEN_INSTALLER:-}" ] && return 0
     echo "--- Cấu hình Ngó Sen ---"
-    echo "Mở 'Fcitx5 Configuration' và thêm bộ gõ Ngó Sen."
+    echo "Mở 'Fcitx5 Configuration' (gói fcitx5-configtool) và thêm bộ gõ Ngó Sen."
     if _kde_wayland; then
         echo "KDE Wayland: chọn 'Fcitx 5' trong System Settings → Virtual Keyboard."
     fi
