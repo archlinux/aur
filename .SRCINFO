@@ -1,6 +1,6 @@
 pkgbase = r-vgam
 	pkgdesc = Vector Generalized Linear and Additive Models
-	pkgver = 1.1.14
+	pkgver = 1.1.15
 	pkgrel = 1
 	url = https://cran.r-project.org/package=VGAM
 	arch = x86_64
@@ -8,8 +8,8 @@ pkgbase = r-vgam
 	makedepends = gcc-fortran
 	depends = r
 	optdepends = r-vgamextra
-	source = https://cran.r-project.org/src/contrib/VGAM_1.1-14.tar.gz
-	md5sums = 92f4ade7378be48cc79e26b884960c88
-	b2sums = 3b4feeae51424981dc90cc6c976f724a53ac405f78243d8b84776e4aaa36e9a145e4f99d85e17ab19b7fd30879aba076751b399f6bfc1c425c7e244bf4c46e9c
+	source = https://cran.r-project.org/src/contrib/VGAM_1.1-15.tar.gz
+	md5sums = e823bd123d3512717c97b52778136772
+	b2sums = 620019955f4b77cd55f205cc22b996f3f76d7ddf0e0b55ebba9798ba86f29634ca851db08420bbc73dab38d778bba6f5025323977dddd4d2c003325276d6f132
 
 pkgname = r-vgam
