@@ -1,6 +1,6 @@
 # Maintainer: osch <oliver@luced.de>
 pkgname=lexiftool
-pkgver=13.65.1
+pkgver=13.68.1
 pkgrel=1
 pkgdesc="Lua port of ExifTool: read and write image metadata, command-line tool and C API"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ makedepends=('git' 'pkgconf')
 # archive, which `make install` needs; no submodule: vendor/exiftool is
 # needed for the tests only
 source=("$pkgname::git+$url.git#tag=v$pkgver")
-sha256sums=('6cb313e60c7639ab7387d02069c9f6c7799b3e836f6b45791709e8bba8e909b0')
+sha256sums=('4c4a4490ddf88a08a7455cb33124fbcb13c292b56d50d84d8595dc03d1173391')
 
 build() {
     # lexiftool.sys and the C API as a shared library against the system's
