@@ -1,5 +1,5 @@
 pkgname=stealth-mission-89
-pkgver=0.20.0
+pkgver=0.21.0
 pkgrel=1
 pkgdesc='A Rust/Bevy remake of DOS-era 3D flight simulations with multiplayer, dynamic realtime campaign and VR support'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ makedepends=('cargo')
 optdepends=('openxr: VR headset support (--vr)')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('1ee413e6f61cde5b8cccbc90a165ec37925e871ef9f220f7901783ebee1a7b42')
+sha256sums=('cf097354eac12aca223fcb791e0b4365d46a5ee77e329bcf53a9daa565c361a0')
 
 prepare() {
   cd "$pkgname-$pkgver"
