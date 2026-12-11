@@ -2,9 +2,9 @@
 
 pkgname=python-unsloth
 _pkgname=unsloth
-pkgver=2026.12.5
+pkgver=2026.12.7
 # Pin the commit that introduces version 2026.12.5 in unsloth/_version.py.
-_commit=fb0f1f547c730d062a947162e905b52dd6b3d611
+_commit=339a5c8d1218c3ce7ba711466228466c8357ea16
 _source="${_pkgname}-${_commit}"
 pkgrel=1
 pkgdesc="2-5x faster LLM fine-tuning with 70% less memory"
@@ -21,7 +21,7 @@ depends=(
     'glibc'
     'gcc-libs'
     'python'
-    'python-unsloth-zoo>=2026.12.4'
+    'python-unsloth-zoo>=2026.12.6'
     'python-pytorch>=2.4'
     'python-pytorch<2.16'
     'python-torchvision'
@@ -43,7 +43,7 @@ depends=(
     'python-peft>=0.18'
     'python-peft<1'
     'python-trl>=0.18.2'
-    'python-trl<=1.19.0'
+    'python-trl<=1.20.0'
     'python-huggingface-hub>=0.34'
     # Current Arch Hub 2.x is a compatibility trial, verified separately.
     # Its epoch is part of the package constraint.
@@ -97,7 +97,7 @@ makedepends=(
     'python-setuptools-scm'
     'npm'
     'corepack'
-    'rust>=1:1.97'
+    'rust>=1:1.98'
     'cmake'
 )
 checkdepends=(
@@ -130,6 +130,7 @@ source=(
     'frontend-runtime-inventory.ts'
     'frontend-vite.config.ts'
     'arch-torchvision-pair.patch'
+    'monitor-grid-edit-wash.patch'
     'optional-hub-kernels.patch'
     'frontend-source-build.py'
     'frontend-sources.json'
@@ -180,8 +181,7 @@ source=(
     'packaging-studio-assets.py'
     'packaging-check-oxc.py'
     'packaging-check-studio-service.py'
-    'oxc-73e6b564737a29ecebf428d276421dcc492836df.tar.gz::https://codeload.github.com/oxc-project/oxc/tar.gz/73e6b564737a29ecebf428d276421dcc492836df'
-    'oxc-07ed78f4abde4020ca7919381ffea4da8616b78a.tar.gz::https://codeload.github.com/oxc-project/oxc/tar.gz/07ed78f4abde4020ca7919381ffea4da8616b78a'
+    'oxc-0601085d91bc88dc2427cac98de5947d074a9ca7.tar.gz::https://codeload.github.com/oxc-project/oxc/tar.gz/0601085d91bc88dc2427cac98de5947d074a9ca7'
     'oxc-notice-20538257cfb1812d4816.txt::https://raw.githubusercontent.com/oxc-project/nodejs-built-in-modules/9117efa38fe088325e8a1036a8ddea7f3546c1ac/LICENSE'
     'oxc-notice-23f18e03dc49df91622f.txt::https://raw.githubusercontent.com/cloudwego/sonic-rs/41ae6e8a5962da26eab34432d1412f35ea6d199e/licenses/serde_json/LICENSE-MIT'
     'oxc-notice-3f1ce66533302df3a32e.txt::https://raw.githubusercontent.com/napi-rs/napi-rs/8bab46ee5dfd48a7b51e8bad3d09aed315ada4df/LICENSE'
@@ -200,12 +200,13 @@ source=(
     'oxc-notice-c71d239df91726fc519c.txt::https://raw.githubusercontent.com/cloudwego/sonic-rs/41ae6e8a5962da26eab34432d1412f35ea6d199e/licenses/LICENSE-sonic'
 )
 sha256sums=(
-    '7d5aedf7766344e324a79a49e973e0b67584b32191353982f2980b2bf1384808'
+    '4b4aeffb7e4b26e73d37b9d6455dda6005c41da5791286a08ee450495485525c'
     '25fd9c2f251904b0ff5547c3b6023b22295028ebb33d436f2070dc395965fe1a'
     '7a6a453af08875e984ef1addb673122b0232bf3979c282435a96111e1183aa3f'
     '6f76ab18ae09ee637f89058bedafcf3c031f31e289922e78e23d83af9c3b4fba'
+    '1c0cfef974faf3db48bd22559e90573202d28585219cda21e62852dbd19cb933'
     'ded5f5458d2878726ff91831b759898777833726cec4fe7a39965e74a706d403'
-    '96778c766519fd65650f00dc808fb7ae2bad49f4e0852ee03ec3addd6498533c'
+    'debc17c2303d34335471c44abce2314c271a3a26bbfa61a665c84e83cbb7005e'
     '4123d9e19553658e388a25e2377b4405dba4a80c98278c05da86977c19bb1f39'
     '5ccf5e89f69b80acbce09bff9a3a90ce38785b1c97b0eb25a6f3d33ec5a9f0c4'
     'ce4f5e9b1e49deb17675625d78c2a61f7c65b1e567de823655b69828f5da1b94'
@@ -217,7 +218,7 @@ sha256sums=(
     '870dee83b650c48e2f715da5b8fb634de598f9ad624a7736d7a55b59161b282b'
     '4ec754cd4927cd7d780fa09ba431e2faa7bc046f41dd43723576651912fdff7e'
     '7b47e19e9eaa6241d374ad1fcf03726b450b94db5142071e06db1e177b8edc9b'
-    '6d25c12c6c513051ea4e25564c64613c8773dd2c3618e9b448fe40f946d3d920'
+    '32d27e0c83fbd2d91b8b36d82e0a800cd4fb7b24fc3b3ee916cb132b21c9cd18'
     '98aca09b6a625fa70683db185a32c31d566a959917a1ad31163a2dee29a6e56c'
     '7a1064a080ba9fdacb479f508c4e3dc5ed74cf4f20118d897c71bda345cb263c'
     '0222f09e02cbc80258de6e9d88e77ecee1374c1116c161549fc275090f4b972f'
@@ -248,14 +249,13 @@ sha256sums=(
     'c06b587892173a82f6d923ce24bcefd49d2b4dd18f36afe2dc06b3aea1e6af76'
     'e078ab4217332db9ac446cdf23e932eabd21d6db7c239a6495df4d3802251f20'
     'a568830569a01ce0075873bba1637dc2b188939b87b11eb63a20df7cc3460e13'
-    '3554d15691c9e23c3f90b0ea0315bdded30d5e75d6c613b656f09c4fb7155f65'
-    '9e700233b65df166274d89f914e1df2a52dc579ff812672bda8a20c7c0877ddc'
-    '328efe7c8b370c990ca3136a59ae865d682c106df18f6d4d79cec9e8a2521011'
+    '764b1b2816ebd6662789101be735cb7cb15d035bf9e549344d548eed9c3c85f4'
+    '695a376ed2b3dc4984d75559363f42cb016cd33c6876b9ff808f7d1a67b243da'
+    '19c816db2ccc022eaac46ccd91ae1e02205bfa95dc3009819033a1294a336efb'
     '1239e7c6132a67a3e9dffb8debe00de420d1887c4f24dc9dc8ad162ee16d909c'
     '1a6b0423beac129f25e7628e117bb289f076d8bf83be1959746c16fb2c5d9d84'
     '04fdda122c861e54a64ed03a929e6914b2b960c3b47996b7f8da8299bdc780f0'
-    '2983ca061220c0de4474301ad813a622b41ad4ec21512b40de58f6f196ddbc65'
-    'd2b9377ec7a4a9423b5b4a1c7ed9b46f44fe799168abd5075dfd7e72aef03519'
+    '83da8825cdc5d7f7a51bdc7fe2c498d4209c3aa2451a1e491bf788f992170d23'
     '20538257cfb1812d48164a7d11c0008a66b33c01b4debdfa0ec2a104fe00f028'
     '23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3'
     '3f1ce66533302df3a32edbfdfc0b78f0dd34659e4c1f5817162e5ea3c2297215'
@@ -281,12 +281,8 @@ prepare() {
     printf '%s  %s\n' 'bbfff7584a71e1775f8aef0a20efb983adcf70b8f1bf9376206c648f509e194d' "$srcdir/docs-ui-swagger-package-lock.json" | sha256sum -c -
     cd "$_source"
     patch -Np1 --fuzz=0 -i "$srcdir/arch-torchvision-pair.patch"
+    patch -Np1 --fuzz=0 -i "$srcdir/monitor-grid-edit-wash.patch"
     patch -Np1 --fuzz=0 -i "$srcdir/optional-hub-kernels.patch"
-    # The context panel now receives the render callback instead of a rendered node.
-    local _context_test=studio/frontend/tests/context-usage-compact.test.ts
-    grep -Fq 'renderPanel\(usage\)' "$_context_test"
-    sed -i 's/renderPanel\\(usage\\)/renderPanel\\(renderUsage\\)/' "$_context_test"
-    grep -Fq 'renderPanel\(renderUsage\)' "$_context_test"
     # TRL 0.28 exposes both a deprecated GKD shim and the experimental class.
     # Patch the actual class before the legacy walk can patch only its config.
     python - <<'PYGKD'
@@ -341,12 +337,7 @@ PY
     # Fetch pinned Cargo sources before the offline native build. No shared
     # Cargo home or prebuilt npm native module enters the package.
     export CARGO_HOME="$srcdir/oxc-cargo-cache"
-    local oxc_root
-    for oxc_root in \
-        "$srcdir/oxc-73e6b564737a29ecebf428d276421dcc492836df" \
-        "$srcdir/oxc-07ed78f4abde4020ca7919381ffea4da8616b78a"; do
-        cargo fetch --locked --manifest-path "$oxc_root/Cargo.toml"
-    done
+    cargo fetch --locked --manifest-path "$srcdir/oxc-0601085d91bc88dc2427cac98de5947d074a9ca7/Cargo.toml"
 }
 
 build() {
@@ -374,7 +365,7 @@ check() {
 from pathlib import Path
 import hashlib, sys
 root = Path(sys.argv[1])
-changes = [{'path': 'studio/frontend/tests/helpers/vite-env-loader.mjs', 'before_sha256': 'b69f78749189e7b45584a2c1a6aef2e9a63208607079f7fc0985eaeee793c813', 'after_sha256': '305f8ac561f583c9f52f9b0ed11ae9a9396252d134d4a33e3e30ab4b2fa120b4', 'changes': [{'before': 'export async function load(url, context, next) {', 'after': 'const sourceRoot = new URL("../../src/", import.meta.url).href;\n\nexport async function load(url, context, next) {'}, {'before': 'if (!url.includes("/src/") || result.source === undefined) return result;', 'after': 'if (!url.startsWith(sourceRoot) || result.source == null) return result;'}], 'test_declarations_unchanged': 0, 'assertion_calls_unchanged': 0}, {'path': 'studio/frontend/tests/desktop-stop-intent.test.ts', 'before_sha256': '7b3957a3ec96cfd7f4a1c9f034e85b667a20bbd493688c3cb09750ca31193137', 'after_sha256': '5cc35cd910a042eac99bec1af6d6faf11332d3812a00617594cfeedc86942960', 'changes': [{'before': 'owners.map((f) => f.slice(f.indexOf("/src/"))),', 'after': 'owners.map((f) => "/src/" + f.slice(new URL("../src/", import.meta.url).pathname.length)),'}], 'test_declarations_unchanged': 16, 'assertion_calls_unchanged': 33}, {'path': 'studio/frontend/tests/low-disk-cache-notice.test.ts', 'before_sha256': '51fffa97cddf70d389cd6ee009c11d942d370e8629a24d1545884cd4e15aa1a7', 'after_sha256': '0a77c6778ceca9255c80f03fc9706e1b8422a4fa4ebb226afee6aa39b3714538', 'changes': [{'before': 'callers.map((file) => file.pathname.split("/src/")[1]),', 'after': 'callers.map((file) => file.pathname.slice(new URL("../src/", import.meta.url).pathname.length)),'}], 'test_declarations_unchanged': 26, 'assertion_calls_unchanged': 80}]
+changes = [{'path': 'studio/frontend/tests/helpers/vite-env-loader.mjs', 'before_sha256': 'b69f78749189e7b45584a2c1a6aef2e9a63208607079f7fc0985eaeee793c813', 'after_sha256': '305f8ac561f583c9f52f9b0ed11ae9a9396252d134d4a33e3e30ab4b2fa120b4', 'changes': [{'before': 'export async function load(url, context, next) {', 'after': 'const sourceRoot = new URL("../../src/", import.meta.url).href;\n\nexport async function load(url, context, next) {'}, {'before': 'if (!url.includes("/src/") || result.source === undefined) return result;', 'after': 'if (!url.startsWith(sourceRoot) || result.source == null) return result;'}], 'test_declarations_unchanged': 0, 'assertion_calls_unchanged': 0}, {'path': 'studio/frontend/tests/desktop-stop-intent.test.ts', 'before_sha256': '684f46f0e7c3fda8c4e0b9739d11b624e3248ebfdf56efb83233082fe0ede43d', 'after_sha256': '341c5c6b80391d9301bf8bcb03086b3807fec2ab38a211a09a3d7a9d3b6f33f2', 'changes': [{'before': 'owners.map((f) => f.slice(f.indexOf("/src/"))),', 'after': 'owners.map((f) => "/src/" + f.slice(new URL("../src/", import.meta.url).pathname.length)),'}], 'test_declarations_unchanged': 16, 'assertion_calls_unchanged': 33}, {'path': 'studio/frontend/tests/low-disk-cache-notice.test.ts', 'before_sha256': '51fffa97cddf70d389cd6ee009c11d942d370e8629a24d1545884cd4e15aa1a7', 'after_sha256': '0a77c6778ceca9255c80f03fc9706e1b8422a4fa4ebb226afee6aa39b3714538', 'changes': [{'before': 'callers.map((file) => file.pathname.split("/src/")[1]),', 'after': 'callers.map((file) => file.pathname.slice(new URL("../src/", import.meta.url).pathname.length)),'}], 'test_declarations_unchanged': 26, 'assertion_calls_unchanged': 80}]
 for row in changes:
     path = root / row['path']
     data = path.read_text()

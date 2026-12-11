@@ -40,6 +40,7 @@ const browser = spawn('chromium', ['--headless', '--no-sandbox', '--disable-dev-
   '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-background-networking',
   '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank']);
 browser.stderr.on('data', b => stderr.push(b));
+const browserClosed = new Promise(resolve => browser.once('close', resolve));
 const delay = ms => new Promise(r => setTimeout(r, ms));
 let socket; const exceptions = []; let failure = null; let captureFailure;
 try {
@@ -109,8 +110,12 @@ try {
 } finally {
   await writeFile(join(evidence, 'browser-diagnostic.json'), JSON.stringify({ exceptions, failure, local_requests: requests }, null, 2) + '\n');
   socket?.close(); browser.kill('SIGTERM'); server.closeAllConnections(); await new Promise(r => server.close(r));
-  if (browser.exitCode === null) await Promise.race([new Promise(r => browser.once('exit', r)), delay(5000)]);
-  if (browser.exitCode === null) browser.kill('SIGKILL');
+  // The child can exit before Chromium's inherited streams and profile writers finish.
+  await Promise.race([browserClosed, delay(5000)]);
+  if (browser.exitCode === null && browser.signalCode === null) {
+    browser.kill('SIGKILL');
+    await Promise.race([browserClosed, delay(5000)]);
+  }
   await writeFile(join(evidence, 'chromium-stderr'), Buffer.concat(stderr));
-  await rm(profile, { recursive: true, force: true });
+  await rm(profile, { recursive: true, force: true, maxRetries: 8, retryDelay: 100 });
 }

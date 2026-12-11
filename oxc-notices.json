@@ -237,9 +237,9 @@
     },
     {
       "name": "napi",
-      "version": "3.14.2",
-      "cargo_manifest_sha256": "2976cd78981bc9fe93553c4ac82d7e9bc49925117ffa5d7058b8e77dcc2e8ed5",
-      "cargo_vcs_info_sha256": "61cdf7a01406c8059d4d65d95730ac52e183380f6367e5083efd409da427521c",
+      "version": "3.16.3",
+      "cargo_manifest_sha256": "caa0ad2374e92f546f15c682b1a92aa239bc62b61a2f05f55f4ecf09ff349ff5",
+      "cargo_vcs_info_sha256": "18e5e31612f7e9b1dca1839c6ecb301bb6d707c13edf463e0ea64d0de7bb9795",
       "declared_license": "MIT",
       "original_notice_status": "EXACT_UPSTREAM_NOTICE",
       "notices": [
@@ -247,16 +247,16 @@
           "filename": "oxc-notice-3f1ce66533302df3a32e.txt",
           "sha256": "3f1ce66533302df3a32edbfdfc0b78f0dd34659e4c1f5817162e5ea3c2297215",
           "output": "upstream/LICENSE",
-          "original_source_url": "https://raw.githubusercontent.com/napi-rs/napi-rs/8bab46ee5dfd48a7b51e8bad3d09aed315ada4df/LICENSE"
+          "original_source_url": "https://raw.githubusercontent.com/napi-rs/napi-rs/7c3a64925749715400e29d51c36395a9d4ed3783/LICENSE"
         }
       ],
       "retained_source_files": []
     },
     {
       "name": "napi-build",
-      "version": "2.6.0",
-      "cargo_manifest_sha256": "a98789d7687d7c9a48c8636f9c3e4b93572d1c7a46c964b3dcb52060015faf3f",
-      "cargo_vcs_info_sha256": "ab0db254baa56192392dfa8a058f15a6e6d306194faeb4858b7cbb6f71276685",
+      "version": "2.7.0",
+      "cargo_manifest_sha256": "58a962037071f67aa6fde992523f114f4191b28df96a6d420189fbef1dfffa4c",
+      "cargo_vcs_info_sha256": "403eb7363ad3804e13cf5f45d0d5a0a630b7425ddf3f318b1be17b1b0aac43e4",
       "declared_license": "MIT",
       "original_notice_status": "EXACT_UPSTREAM_NOTICE",
       "notices": [
@@ -264,16 +264,16 @@
           "filename": "oxc-notice-3f1ce66533302df3a32e.txt",
           "sha256": "3f1ce66533302df3a32edbfdfc0b78f0dd34659e4c1f5817162e5ea3c2297215",
           "output": "upstream/LICENSE",
-          "original_source_url": "https://raw.githubusercontent.com/napi-rs/napi-rs/a94cef33f62e74682963dd085e283f52dcec2600/LICENSE"
+          "original_source_url": "https://raw.githubusercontent.com/napi-rs/napi-rs/7c3a64925749715400e29d51c36395a9d4ed3783/LICENSE"
         }
       ],
       "retained_source_files": []
     },
     {
       "name": "napi-derive",
-      "version": "3.6.12",
-      "cargo_manifest_sha256": "82625c8ef8bb0103791232c71c5bb854e1e3b28abe00048e0939315315c936d3",
-      "cargo_vcs_info_sha256": "8d068ce86b74812fd96e8b77b81e3e9c8301071ada0cd25368a2cdef24761830",
+      "version": "3.7.2",
+      "cargo_manifest_sha256": "a09508315921ffc6310d760e91a34d7bb7aa0fa2e76d10d12cc29dc5c2d5ae59",
+      "cargo_vcs_info_sha256": "61af6d9874bae7c6fa2ad928d432ae71cdf2e09285696411f208fdd6953dd0fd",
       "declared_license": "MIT",
       "original_notice_status": "EXACT_UPSTREAM_NOTICE",
       "notices": [
@@ -281,16 +281,16 @@
           "filename": "oxc-notice-3f1ce66533302df3a32e.txt",
           "sha256": "3f1ce66533302df3a32edbfdfc0b78f0dd34659e4c1f5817162e5ea3c2297215",
           "output": "upstream/LICENSE",
-          "original_source_url": "https://raw.githubusercontent.com/napi-rs/napi-rs/8bab46ee5dfd48a7b51e8bad3d09aed315ada4df/LICENSE"
+          "original_source_url": "https://raw.githubusercontent.com/napi-rs/napi-rs/7c3a64925749715400e29d51c36395a9d4ed3783/LICENSE"
         }
       ],
       "retained_source_files": []
     },
     {
       "name": "napi-derive-backend",
-      "version": "6.1.5",
-      "cargo_manifest_sha256": "8f8a647b7fadfec81d4c510fcc3581352f4319c046a36c1687850f85ab5d4fff",
-      "cargo_vcs_info_sha256": "d9626aa42f0508e1cfb9555f8b07838ec377e5ce1e21b68b5fdc62d44cbf78d2",
+      "version": "8.0.0",
+      "cargo_manifest_sha256": "b541693c1b21e6f9ff4c210996874146161969c4789c6bd878f97744e32bb5f6",
+      "cargo_vcs_info_sha256": "6fdb265bd1ae1052edb00b8ad411b9e6d0726d56706dda772cd335043504fc0c",
       "declared_license": "MIT",
       "original_notice_status": "EXACT_UPSTREAM_NOTICE",
       "notices": [
@@ -298,16 +298,16 @@
           "filename": "oxc-notice-3f1ce66533302df3a32e.txt",
           "sha256": "3f1ce66533302df3a32edbfdfc0b78f0dd34659e4c1f5817162e5ea3c2297215",
           "output": "upstream/LICENSE",
-          "original_source_url": "https://raw.githubusercontent.com/napi-rs/napi-rs/4694e6d7c7d7eb2ac6b9a634374c3519a9e5851f/LICENSE"
+          "original_source_url": "https://raw.githubusercontent.com/napi-rs/napi-rs/7c3a64925749715400e29d51c36395a9d4ed3783/LICENSE"
         }
       ],
       "retained_source_files": []
     },
     {
       "name": "napi-sys",
-      "version": "3.4.0",
-      "cargo_manifest_sha256": "dd44d722e9064e2c8431509bc121bb5443b93e3944aeeae4b956217025445561",
-      "cargo_vcs_info_sha256": "e83464a4c378004e398379bcf42e57189e8840f671bc3ed57d12917a7d4dd9f1",
+      "version": "3.4.1",
+      "cargo_manifest_sha256": "53bfeff0f929e8a86aa8133bc99374a5fbeab3b9a485337987e9d586862b7bb2",
+      "cargo_vcs_info_sha256": "2a3eb2bd1135dbf07a332c93f714fc0ccf768187c7ece05d35009c3ccebb54fc",
       "declared_license": "MIT",
       "original_notice_status": "EXACT_UPSTREAM_NOTICE",
       "notices": [
@@ -315,7 +315,7 @@
           "filename": "oxc-notice-3f1ce66533302df3a32e.txt",
           "sha256": "3f1ce66533302df3a32edbfdfc0b78f0dd34659e4c1f5817162e5ea3c2297215",
           "output": "upstream/LICENSE",
-          "original_source_url": "https://raw.githubusercontent.com/napi-rs/napi-rs/37109f133043aff379a38edfb8b1548e7e9309e5/LICENSE"
+          "original_source_url": "https://raw.githubusercontent.com/napi-rs/napi-rs/d9cb526c15e63ba30e06b4d169068c9854180595/LICENSE"
         }
       ],
       "retained_source_files": []
@@ -350,23 +350,6 @@
           "sha256": "6fb8065469e053e7193bd6a82616740b2819725fbd12a027aa99534643247cca",
           "output": "upstream/LICENSE",
           "original_source_url": "https://raw.githubusercontent.com/oxc-project/oxc-browserslist/a9b49a18042671c91811dc1074e01b9c08331327/LICENSE"
-        }
-      ],
-      "retained_source_files": []
-    },
-    {
-      "name": "oxc_index",
-      "version": "5.0.0",
-      "cargo_manifest_sha256": "379e187364b5a29454b259f75ac0d06fd0955e009bd3dcbd1cbde64f0e05238f",
-      "cargo_vcs_info_sha256": "4e3ef30a54157d284228c8ec462f9217041a9c3de1434e697a4d0469a0cdf15e",
-      "declared_license": "MIT",
-      "original_notice_status": "EXACT_UPSTREAM_NOTICE",
-      "notices": [
-        {
-          "filename": "oxc-notice-95ced5ecf1133fbf41d4.txt",
-          "sha256": "95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3",
-          "output": "upstream/LICENSE",
-          "original_source_url": "https://raw.githubusercontent.com/oxc-project/oxc-index-vec/8e09fe324eb6df02f56e4eacdfac958930300380/LICENSE"
         }
       ],
       "retained_source_files": []
@@ -414,7 +397,6 @@
     "Apache-2.0 OR GPL-2.0-only",
     "Apache-2.0 OR MIT",
     "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
-    "Apache-2.0 WITH LLVM-exception OR BSL-1.0",
     "Apache-2.0/MIT",
     "BSD-3-Clause",
     "ISC",

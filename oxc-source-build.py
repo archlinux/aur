@@ -103,7 +103,7 @@ for source in manifest['sources']:
     assert json.loads((root / 'package.json').read_text())['packageManager'] == 'pnpm@' + source['pnpm_version']
     for component in source['components']:
         assert sha(root / component['path'] / 'package.json') == component['metadata_sha256']
-    filters = ['oxc-parser...', 'oxc-transform...'] if source['index'] == 0 else ['oxlint-app...']
+    filters = ['oxc-parser...', 'oxc-transform...', 'oxlint-app...']
     command = [
         'corepack', 'pnpm',
         '--store-dir', str(srcdir / 'oxc-pnpm-store'),
@@ -118,9 +118,9 @@ for source in manifest['sources']:
 
 # The added bundler plugin only records modules actually emitted into the main
 # oxlint runtime. The original optimization and native-binding behavior remain.
-oxlint_root = roots[1] / 'apps/oxlint'
+oxlint_root = roots[0] / 'apps/oxlint'
 config = oxlint_root / 'tsdown.config.ts'
-source = next(x for x in manifest['sources'] if x['index'] == 1)
+source = manifest['sources'][0]
 with tarfile.open(srcdir / source['filename']) as archive:
     member = archive.getmember(source['archive_prefix'] + '/apps/oxlint/tsdown.config.ts')
     assert member.isfile()
@@ -223,7 +223,7 @@ for package in manifest['packages']:
 # Parser's public declaration dependency is part of the same pinned source.
 types_root = roots[0] / 'npm/oxc-types'
 types_metadata = json.loads((types_root / 'package.json').read_text())
-assert types_metadata['name'] == '@oxc-project/types' and types_metadata['version'] == '0.155.0'
+assert types_metadata['name'] == '@oxc-project/types' and types_metadata['version'] == manifest['packages'][0]['version']
 copy_package_files(types_root, runtime / '@oxc-project/types', types_metadata)
 copy_file(roots[0] / 'LICENSE', runtime / '@oxc-project/types/LICENSE')
 

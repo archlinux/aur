@@ -1,6 +1,6 @@
 pkgbase = python-unsloth
 	pkgdesc = 2-5x faster LLM fine-tuning with 70% less memory
-	pkgver = 2026.12.5
+	pkgver = 2026.12.7
 	pkgrel = 1
 	url = https://github.com/unslothai/unsloth
 	arch = x86_64
@@ -33,12 +33,12 @@ pkgbase = python-unsloth
 	makedepends = python-setuptools-scm
 	makedepends = npm
 	makedepends = corepack
-	makedepends = rust>=1:1.97
+	makedepends = rust>=1:1.98
 	makedepends = cmake
 	depends = glibc
 	depends = gcc-libs
 	depends = python
-	depends = python-unsloth-zoo>=2026.12.4
+	depends = python-unsloth-zoo>=2026.12.6
 	depends = python-pytorch>=2.4
 	depends = python-pytorch<2.16
 	depends = python-torchvision
@@ -59,7 +59,7 @@ pkgbase = python-unsloth
 	depends = python-peft>=0.18
 	depends = python-peft<1
 	depends = python-trl>=0.18.2
-	depends = python-trl<=1.19.0
+	depends = python-trl<=1.20.0
 	depends = python-huggingface-hub>=0.34
 	depends = python-huggingface-hub<1:3
 	depends = python-hf-transfer
@@ -114,10 +114,11 @@ pkgbase = python-unsloth
 	options = !strip
 	options = !debug
 	options = !lto
-	source = unsloth-fb0f1f547c730d062a947162e905b52dd6b3d611.tar.gz::https://github.com/unslothai/unsloth/archive/fb0f1f547c730d062a947162e905b52dd6b3d611.tar.gz
+	source = unsloth-339a5c8d1218c3ce7ba711466228466c8357ea16.tar.gz::https://github.com/unslothai/unsloth/archive/339a5c8d1218c3ce7ba711466228466c8357ea16.tar.gz
 	source = frontend-runtime-inventory.ts
 	source = frontend-vite.config.ts
 	source = arch-torchvision-pair.patch
+	source = monitor-grid-edit-wash.patch
 	source = optional-hub-kernels.patch
 	source = frontend-source-build.py
 	source = frontend-sources.json
@@ -168,8 +169,7 @@ pkgbase = python-unsloth
 	source = packaging-studio-assets.py
 	source = packaging-check-oxc.py
 	source = packaging-check-studio-service.py
-	source = oxc-73e6b564737a29ecebf428d276421dcc492836df.tar.gz::https://codeload.github.com/oxc-project/oxc/tar.gz/73e6b564737a29ecebf428d276421dcc492836df
-	source = oxc-07ed78f4abde4020ca7919381ffea4da8616b78a.tar.gz::https://codeload.github.com/oxc-project/oxc/tar.gz/07ed78f4abde4020ca7919381ffea4da8616b78a
+	source = oxc-0601085d91bc88dc2427cac98de5947d074a9ca7.tar.gz::https://codeload.github.com/oxc-project/oxc/tar.gz/0601085d91bc88dc2427cac98de5947d074a9ca7
 	source = oxc-notice-20538257cfb1812d4816.txt::https://raw.githubusercontent.com/oxc-project/nodejs-built-in-modules/9117efa38fe088325e8a1036a8ddea7f3546c1ac/LICENSE
 	source = oxc-notice-23f18e03dc49df91622f.txt::https://raw.githubusercontent.com/cloudwego/sonic-rs/41ae6e8a5962da26eab34432d1412f35ea6d199e/licenses/serde_json/LICENSE-MIT
 	source = oxc-notice-3f1ce66533302df3a32e.txt::https://raw.githubusercontent.com/napi-rs/napi-rs/8bab46ee5dfd48a7b51e8bad3d09aed315ada4df/LICENSE
@@ -186,12 +186,13 @@ pkgbase = python-unsloth
 	source = oxc-notice-95ced5ecf1133fbf41d4.txt::https://raw.githubusercontent.com/oxc-project/oxc-index-vec/8e09fe324eb6df02f56e4eacdfac958930300380/LICENSE
 	source = oxc-notice-b05785f9f18e6716bab6.txt::https://raw.githubusercontent.com/spdx/license-list-data/d46e94e2c78ceede1cfc63cfa0396472d2798d4c/text/MIT.txt
 	source = oxc-notice-c71d239df91726fc519c.txt::https://raw.githubusercontent.com/cloudwego/sonic-rs/41ae6e8a5962da26eab34432d1412f35ea6d199e/licenses/LICENSE-sonic
-	sha256sums = 7d5aedf7766344e324a79a49e973e0b67584b32191353982f2980b2bf1384808
+	sha256sums = 4b4aeffb7e4b26e73d37b9d6455dda6005c41da5791286a08ee450495485525c
 	sha256sums = 25fd9c2f251904b0ff5547c3b6023b22295028ebb33d436f2070dc395965fe1a
 	sha256sums = 7a6a453af08875e984ef1addb673122b0232bf3979c282435a96111e1183aa3f
 	sha256sums = 6f76ab18ae09ee637f89058bedafcf3c031f31e289922e78e23d83af9c3b4fba
+	sha256sums = 1c0cfef974faf3db48bd22559e90573202d28585219cda21e62852dbd19cb933
 	sha256sums = ded5f5458d2878726ff91831b759898777833726cec4fe7a39965e74a706d403
-	sha256sums = 96778c766519fd65650f00dc808fb7ae2bad49f4e0852ee03ec3addd6498533c
+	sha256sums = debc17c2303d34335471c44abce2314c271a3a26bbfa61a665c84e83cbb7005e
 	sha256sums = 4123d9e19553658e388a25e2377b4405dba4a80c98278c05da86977c19bb1f39
 	sha256sums = 5ccf5e89f69b80acbce09bff9a3a90ce38785b1c97b0eb25a6f3d33ec5a9f0c4
 	sha256sums = ce4f5e9b1e49deb17675625d78c2a61f7c65b1e567de823655b69828f5da1b94
@@ -203,7 +204,7 @@ pkgbase = python-unsloth
 	sha256sums = 870dee83b650c48e2f715da5b8fb634de598f9ad624a7736d7a55b59161b282b
 	sha256sums = 4ec754cd4927cd7d780fa09ba431e2faa7bc046f41dd43723576651912fdff7e
 	sha256sums = 7b47e19e9eaa6241d374ad1fcf03726b450b94db5142071e06db1e177b8edc9b
-	sha256sums = 6d25c12c6c513051ea4e25564c64613c8773dd2c3618e9b448fe40f946d3d920
+	sha256sums = 32d27e0c83fbd2d91b8b36d82e0a800cd4fb7b24fc3b3ee916cb132b21c9cd18
 	sha256sums = 98aca09b6a625fa70683db185a32c31d566a959917a1ad31163a2dee29a6e56c
 	sha256sums = 7a1064a080ba9fdacb479f508c4e3dc5ed74cf4f20118d897c71bda345cb263c
 	sha256sums = 0222f09e02cbc80258de6e9d88e77ecee1374c1116c161549fc275090f4b972f
@@ -234,14 +235,13 @@ pkgbase = python-unsloth
 	sha256sums = c06b587892173a82f6d923ce24bcefd49d2b4dd18f36afe2dc06b3aea1e6af76
 	sha256sums = e078ab4217332db9ac446cdf23e932eabd21d6db7c239a6495df4d3802251f20
 	sha256sums = a568830569a01ce0075873bba1637dc2b188939b87b11eb63a20df7cc3460e13
-	sha256sums = 3554d15691c9e23c3f90b0ea0315bdded30d5e75d6c613b656f09c4fb7155f65
-	sha256sums = 9e700233b65df166274d89f914e1df2a52dc579ff812672bda8a20c7c0877ddc
-	sha256sums = 328efe7c8b370c990ca3136a59ae865d682c106df18f6d4d79cec9e8a2521011
+	sha256sums = 764b1b2816ebd6662789101be735cb7cb15d035bf9e549344d548eed9c3c85f4
+	sha256sums = 695a376ed2b3dc4984d75559363f42cb016cd33c6876b9ff808f7d1a67b243da
+	sha256sums = 19c816db2ccc022eaac46ccd91ae1e02205bfa95dc3009819033a1294a336efb
 	sha256sums = 1239e7c6132a67a3e9dffb8debe00de420d1887c4f24dc9dc8ad162ee16d909c
 	sha256sums = 1a6b0423beac129f25e7628e117bb289f076d8bf83be1959746c16fb2c5d9d84
 	sha256sums = 04fdda122c861e54a64ed03a929e6914b2b960c3b47996b7f8da8299bdc780f0
-	sha256sums = 2983ca061220c0de4474301ad813a622b41ad4ec21512b40de58f6f196ddbc65
-	sha256sums = d2b9377ec7a4a9423b5b4a1c7ed9b46f44fe799168abd5075dfd7e72aef03519
+	sha256sums = 83da8825cdc5d7f7a51bdc7fe2c498d4209c3aa2451a1e491bf788f992170d23
 	sha256sums = 20538257cfb1812d48164a7d11c0008a66b33c01b4debdfa0ec2a104fe00f028
 	sha256sums = 23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
 	sha256sums = 3f1ce66533302df3a32edbfdfc0b78f0dd34659e4c1f5817162e5ea3c2297215

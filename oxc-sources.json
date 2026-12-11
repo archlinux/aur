@@ -2,53 +2,37 @@
   "sources": [
     {
       "index": 0,
-      "name": "oxc-napi",
-      "commit": "73e6b564737a29ecebf428d276421dcc492836df",
-      "url": "https://codeload.github.com/oxc-project/oxc/tar.gz/73e6b564737a29ecebf428d276421dcc492836df",
-      "filename": "oxc-73e6b564737a29ecebf428d276421dcc492836df.tar.gz",
-      "archive_prefix": "oxc-73e6b564737a29ecebf428d276421dcc492836df",
-      "archive_sha256": "2983ca061220c0de4474301ad813a622b41ad4ec21512b40de58f6f196ddbc65",
+      "name": "oxc",
+      "commit": "0601085d91bc88dc2427cac98de5947d074a9ca7",
+      "url": "https://codeload.github.com/oxc-project/oxc/tar.gz/0601085d91bc88dc2427cac98de5947d074a9ca7",
+      "filename": "oxc-0601085d91bc88dc2427cac98de5947d074a9ca7.tar.gz",
+      "archive_prefix": "oxc-0601085d91bc88dc2427cac98de5947d074a9ca7",
+      "archive_sha256": "83da8825cdc5d7f7a51bdc7fe2c498d4209c3aa2451a1e491bf788f992170d23",
       "pnpm_version": "12.7.0",
-      "rust_msrv": "1.97.0",
-      "cargo_lock_sha256": "b7aef620c2020743879318100d4abbe85836a6c3f18b705ecb9e791fc20913f5",
-      "pnpm_lock_sha256": "cd6cb9f3d162c874280a6257bb5676e2eea04665c81afa25dd38405c7dc0ec18",
+      "rust_msrv": "1.98.0",
+      "cargo_lock_sha256": "63d4bb188fc8e5b1b1cc2c8ae405dd41856c63da3b4ccc2e80515730257562f5",
+      "pnpm_lock_sha256": "23d1f1578734f93202f24bcd7cc51634cddfb6a33e0224ba392a2eb39ca4be34",
       "license_sha256": "95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3",
       "components": [
         {
           "path": "napi/parser",
-          "metadata_sha256": "ee6e1d109d68d67efb0df075b9a9a5d731a666e082bcfba1d792ca39680f6132"
+          "metadata_sha256": "49ca8f8bc6e4675b5f8ae9e3be3dd6f63c86492b4699384b3cb6defd462236ad"
         },
         {
           "path": "napi/transform",
-          "metadata_sha256": "dfcf5da4fd2c07cb520dc346faaf43bcb7a10f9c084595172af43aff635a44f3"
+          "metadata_sha256": "06f4a46fa235109cbaa351ea844c23f182f3283f31eecd45697b99a1e995525b"
         },
         {
           "path": "npm/oxc-types",
-          "metadata_sha256": "ab398550cf8a4e1687416fad481dcbdbe3284f1f6ffbda195abcaabaab2f881b"
-        }
-      ]
-    },
-    {
-      "index": 1,
-      "name": "oxlint",
-      "commit": "07ed78f4abde4020ca7919381ffea4da8616b78a",
-      "url": "https://codeload.github.com/oxc-project/oxc/tar.gz/07ed78f4abde4020ca7919381ffea4da8616b78a",
-      "filename": "oxc-07ed78f4abde4020ca7919381ffea4da8616b78a.tar.gz",
-      "archive_prefix": "oxc-07ed78f4abde4020ca7919381ffea4da8616b78a",
-      "archive_sha256": "d2b9377ec7a4a9423b5b4a1c7ed9b46f44fe799168abd5075dfd7e72aef03519",
-      "pnpm_version": "12.7.0",
-      "rust_msrv": "1.97.0",
-      "cargo_lock_sha256": "b40489caf8a1731f4749485d266ae76136c1d9aad72860ce1d02dfe78f1e023f",
-      "pnpm_lock_sha256": "cd6cb9f3d162c874280a6257bb5676e2eea04665c81afa25dd38405c7dc0ec18",
-      "license_sha256": "95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3",
-      "components": [
+          "metadata_sha256": "a77836449baeb081a61cf952d5f22d5cddf1a287f6a6def75ac9809818638ce1"
+        },
         {
           "path": "apps/oxlint",
-          "metadata_sha256": "cb7c678822be43d732e2fce24abbd3703df85337405124675d3be149a983ddaf"
+          "metadata_sha256": "9f06573daf27872f57e8fbfa57b2547716faa632f5c9fb95f234023cabaabad2"
         },
         {
           "path": "npm/oxlint",
-          "metadata_sha256": "27a502b2568f35f5571fb483605fa7e9ff5fc086c27c7086f0721abae2cb15b3"
+          "metadata_sha256": "79e6fdb369228b7cca00213b574b85da81e9c05fcdac8cd6fba357a56a444fb1"
         }
       ]
     }
@@ -56,7 +40,7 @@
   "packages": [
     {
       "name": "oxc-parser",
-      "version": "0.155.0",
+      "version": "0.161.0",
       "source_index": 0,
       "path": "napi/parser",
       "native_directory": "src-js",
@@ -68,7 +52,7 @@
     },
     {
       "name": "oxc-transform",
-      "version": "0.155.0",
+      "version": "0.161.0",
       "source_index": 0,
       "path": "napi/transform",
       "native_directory": ".",
@@ -81,8 +65,8 @@
     },
     {
       "name": "oxlint",
-      "version": "1.89.0",
-      "source_index": 1,
+      "version": "1.96.0",
+      "source_index": 0,
       "path": "apps/oxlint",
       "native_directory": "dist",
       "native_filename": "oxlint.linux-x64-gnu.node",
