@@ -2,7 +2,7 @@
 # Contributor: Christian Holme (Nordwin) <hcmh [at] mailbox [dot] org>
 # Contributor: Nicolas Stalder <n+archlinux@stalder.io>
 pkgname=grml-full-systemd-boot
-pkgver=2026.09
+pkgver=2026.12
 pkgrel=1
 pkgdesc="GRML-full as systemd-boot loader entry"
 url="https://wiki.archlinux.org/title/Systemd-boot#Grml_on_ESP"
@@ -17,7 +17,7 @@ source=(
 )
 noextract=(grml-full-"${pkgver}"-amd64.iso)
 
-sha256sums=('76e8019ff1b68ddb3e49cecb1ea35ecead9e0f1c1ba22c0e819c9b13de939e72'
+sha256sums=('c3ac6b0b0ec8224c1e52de18a3cd77a2fe67a5beb53fe852923e6eb0d0633178'
             'c5fbdf83f1dcf220ad764175ab0eda013edd7d86ffccda747ea41ce1a8ba7b1f')
 
 prepare() {
