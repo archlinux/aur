@@ -1,8 +1,8 @@
 # rootapp-bin
-# depends: DT_NEEDED union + payload strings (ASCII/UTF-16) from Root 0.9.172 x86_64 AppImage, resolved against core+extra 2026-12-07
+# depends: DT_NEEDED union + payload strings (ASCII/UTF-16) from Root 0.9.173 x86_64 AppImage, resolved against core+extra 2026-12-11
 pkgname=rootapp-bin
-pkgver=0.9.172
-pkgrel=6
+pkgver=0.9.173
+pkgrel=1
 pkgdesc="Root App is a new Discord alternative, designed for gaming communities and large online groups"
 arch=('x86_64')
 url="https://www.rootapp.com"
@@ -80,7 +80,7 @@ optdepends=('xdg-desktop-portal: file-picker and screen-share dialogs'
 options=('!strip' '!debug')
 
 source=("Root-${pkgver}-x86_64.AppImage::https://installer.rootapp.com/installer/Linux/X64/Root.AppImage")
-sha256sums=('11f31c0c4b9aac9c58f2ac581addefb01ad26fdc53e5150622b0246a58874ee2')
+sha256sums=('f58f5bf4ba7ad341d855f7a756dc335a20376aa49a9b0aeb2e6fc16580c273ee')
 prepare() {
     chmod +x "${srcdir}/Root-${pkgver}-x86_64.AppImage"
     rm -rf "${srcdir}/squashfs-root"
@@ -97,6 +97,7 @@ prepare() {
 package() {
     install -dm755 "${pkgdir}/opt/${pkgname}"
     cp -a "${srcdir}/squashfs-root/." "${pkgdir}/opt/${pkgname}/"
+    rm -f "${pkgdir}/opt/${pkgname}/chrome-sandbox"
 
     rm -f "${pkgdir}/opt/${pkgname}/usr/bin/Root.dbg"
     rm -f "${pkgdir}/opt/${pkgname}/usr/bin/UpdateNix"

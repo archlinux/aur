@@ -1,7 +1,7 @@
 pkgbase = rootapp-bin
 	pkgdesc = Root App is a new Discord alternative, designed for gaming communities and large online groups
-	pkgver = 0.9.172
-	pkgrel = 6
+	pkgver = 0.9.173
+	pkgrel = 1
 	url = https://www.rootapp.com
 	arch = x86_64
 	license = LicenseRef-proprietary
@@ -77,7 +77,7 @@ pkgbase = rootapp-bin
 	conflicts = rootapp
 	options = !strip
 	options = !debug
-	source = Root-0.9.172-x86_64.AppImage::https://installer.rootapp.com/installer/Linux/X64/Root.AppImage
-	sha256sums = 11f31c0c4b9aac9c58f2ac581addefb01ad26fdc53e5150622b0246a58874ee2
+	source = Root-0.9.173-x86_64.AppImage::https://installer.rootapp.com/installer/Linux/X64/Root.AppImage
+	sha256sums = f58f5bf4ba7ad341d855f7a756dc335a20376aa49a9b0aeb2e6fc16580c273ee
 
 pkgname = rootapp-bin
