@@ -1,6 +1,6 @@
 pkgbase = aspia-relay-bin
 	pkgdesc = Remote desktop control and file transfer tool (relay, official binary)
-	pkgver = 3.7.1
+	pkgver = 3.8.3
 	pkgrel = 1
 	url = https://aspia.org/
 	install = aspia-relay.install
@@ -14,7 +14,7 @@ pkgbase = aspia-relay-bin
 	conflicts = aspia-relay
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/dchapyshev/aspia/releases/download/v3.7.1/aspia-relay-3.7.1-x86_64.deb
-	sha256sums_x86_64 = ac1216e0028338876d2b477cb7a78e994e1407a812509ac529e4803b7a75fddc
+	source_x86_64 = https://github.com/dchapyshev/aspia/releases/download/v3.8.3/aspia-relay-3.8.3-x86_64.deb
+	sha256sums_x86_64 = a2eb4b824b6105846d1466ba7ab5c0e73e4a605f9406027391f700fdfec33324
 
 pkgname = aspia-relay-bin
