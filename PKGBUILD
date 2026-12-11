@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_gitname}
 pkgdesc="Git TUI for the masses!!"
 
-pkgver=3.1.0
+pkgver=3.2.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -23,7 +23,7 @@ makedepends=('go')
 depends=('glibc' 'git')
 
 source=("${pkgname}-${pkgver}.tgz::https://github.com/${_gitauthor}/${_gitname}/archive/${_gitversion}.tar.gz")
-sha256sums=('d319826ece72913a0fbcc66c01d6d5e8ba0b59e3890cfbe473ec81cb6e5f1e94')
+sha256sums=('76c8beb156c33c9121e20bf3c60ce486cd2f881dea94968506945dee79d818f7')
 
 
 prepare() {
