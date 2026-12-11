@@ -1,7 +1,7 @@
 pkgbase = discord-phoenix-bin
 	pkgdesc = Native Rust Discord client, alpha build (needs Discord alpha channel access)
 	pkgver = 2.0.100825
-	pkgrel = 1
+	pkgrel = 2
 	url = https://sunbird.tools/
 	install = discord-phoenix-bin.install
 	arch = x86_64

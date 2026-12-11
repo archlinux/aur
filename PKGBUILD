@@ -1,7 +1,7 @@
 # Maintainer: Alexis Rossfelder <rossfelderalexis@gmail.com>
 pkgname=discord-phoenix-bin
 pkgver=2.0.100825
-pkgrel=1
+pkgrel=2
 _distro=2.0.100825
 pkgdesc="Native Rust Discord client, alpha build (needs Discord alpha channel access)"
 arch=('x86_64')
