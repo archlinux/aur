@@ -12,18 +12,17 @@
 # paths) needs lives here, and torch's import-time preloader resolves against
 # the bundled SDK libraries via the real rocm_sdk module shipped by the rocm
 # meta wheel — neither of those packages needs rocm-gfx1152-bin (/opt/rocm)
-# any more. There is deliberately no standalone 'amdsmi' package — the module
-# is extracted from AMD's own rocm-sdk-core wheel (share/amd_smi/amdsmi, the
-# same code AMD publishes on PyPI).
+# any more. The importable 'amdsmi' Python module now comes from the separate
+# python-amdsmi package (AMD's self-contained PyPI wheel).
 pkgname=python-rocm-gfx1152
 _rocmver=10.2.0
 pkgver=10.2.0
-pkgrel=4
+pkgrel=7
 pkgdesc='AMD ROCm Python wheel layer for gfx1152: rocm[libraries,device-gfx1152] incl. amdsmi bindings'
 arch=('x86_64')
 url='https://repo.amd.com/rocm/'
 license=('MIT')
-depends=('python')
+depends=('python' 'python-amdsmi')
 # Virtual meta package: this package is the gfx1152 implementation of
 # the ROCm python layer. Consumers that do not care about the concrete GPU
 # architecture depend on python-rocm-arch-bundle and let the user pick an
@@ -34,11 +33,7 @@ provides=("python-rocm-arch-bundle=$_rocmver")
 #   ships the same site-packages trees: rocm_sdk/, _rocm_sdk_*, amdsmi/).
 #   Declared even though no python-rocm package exists yet — inert until
 #   one appears.
-# - the official extra/amdsmi: it installs the same site-packages/amdsmi
-#   tree that our wheel layer extracts. Versioned on purpose: rocm-gfx90a-bin's
-#   unversioned 'provides amdsmi' does not match a versioned conflict, so
-#   the /opt/rocm native stack keeps coexisting.
-conflicts=('python-rocm' 'python-rocm-arch-bundle' 'amdsmi>=10')
+conflicts=('python-rocm' 'python-rocm-arch-bundle')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
 options=('!strip')
 source=(
@@ -82,10 +77,4 @@ package() {
   # wheels are merged, otherwise later wheels re-create usr/bin.
   rm -rf "${pkgdir:?}/usr/bin"
 
-  # Expose the amdsmi Python bindings (bundled in the SDK wheel under
-  # share/amd_smi/) as an importable top-level module, matching the layout
-  # of AMD's published 'amdsmi' PyPI wheel.
-  local _pydir
-  _pydir=$(python3 -c "import sysconfig; print(sysconfig.get_path('purelib').lstrip('/'))")
-  cp -R "$pkgdir/$_pydir/_rocm_sdk_core/share/amd_smi/amdsmi" "$pkgdir/$_pydir/amdsmi"
 }
