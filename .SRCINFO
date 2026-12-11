@@ -1,6 +1,6 @@
 pkgbase = fmeta
-	pkgdesc = Scan directories and list file metadata in a tabular format.
-	pkgver = 0.1.4
+	pkgdesc = A small package to scan directories and list file metadata in a tabular format.
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://pypi.org/project/fmeta/
 	arch = any
@@ -10,8 +10,9 @@ pkgbase = fmeta
 	makedepends = python-setuptools
 	makedepends = python-wheel
 	depends = python
+	depends = tk
 	depends = python-pandas
-	source = https://files.pythonhosted.org/packages/source/f/fmeta/fmeta-0.1.4.tar.gz
-	sha256sums = 14bbf1b69d1458d3e750ad8447214e956fd93b82b3a0947bcbee2f389be9d93e
+	source = https://files.pythonhosted.org/packages/source/f/fmeta/fmeta-1.1.0.tar.gz
+	sha256sums = 13543782f834d36745ab596631e39e158d8b04fbb1ba75a5155a554afc28cbe5
 
 pkgname = fmeta
