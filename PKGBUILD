@@ -1,8 +1,8 @@
 # Maintainer: chen-shuhan <2502820816@qq.com>
 # 非官方社区打包
 # dwproton-bin 的 GitHub 镜像源版本: dawn.wine 直连经常 TLS 断, 改用官方 mirror 仓库
-# 上游: https://dawn.wine/dawn-winery/dwproton
-# 镜像: https://github.com/dawn-winery/dwproton-mirror
+# 上游: https://github.com/dawn-winery/dwproton-mirror (官方 GitHub 镜像)
+# 原始源: https://dawn.wine/dawn-winery/dwproton
 # 安装路径与原包一致(/usr/share/steam/compatibilitytools.d/dwproton), 两者互斥
 
 _pkgname=dwproton
@@ -13,7 +13,7 @@ pkgrel=1
 epoch=1
 pkgdesc="Proton builds with the latest Dawn Winery fixes for gacha games, based on Proton-CachyOS. GitHub mirror source."
 arch=('x86_64')
-url="https://dawn.wine/dawn-winery/dwproton"
+url="https://github.com/dawn-winery/dwproton-mirror"
 license=('BSD-2-Clause' 'LGPL-2.1-only' 'Zlib' 'MIT' 'MPL-2.0' 'custom')
 options=(!strip emptydirs)
 provides=('proton' 'dwproton' 'dwproton-bin')
