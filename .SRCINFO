@@ -1,6 +1,6 @@
 pkgbase = withsecrets-bin
 	pkgdesc = Get rid of .env files. Pass env directly from GCP, AWS, Azure, Bitwarden and OpenBao.
-	pkgver = 3.0.0
+	pkgver = 3.0.1
 	pkgrel = 1
 	url = https://github.com/dont-be-evil-company/withsecrets
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = withsecrets-bin
 	license = MIT
 	provides = withsecrets
 	provides = ws
-	source = LICENSE::https://raw.githubusercontent.com/dont-be-evil-company/withsecrets/v3.0.0/LICENSE
+	source = LICENSE::https://raw.githubusercontent.com/dont-be-evil-company/withsecrets/v3.0.1/LICENSE
 	sha256sums = 9be55955a1292e7e0b31943c86edf8d173dce122219da900a48ee6cb9bc71491
-	source_x86_64 = withsecrets-bin-3.0.0::https://github.com/dont-be-evil-company/withsecrets/releases/download/v3.0.0/ws-linux-amd64
-	sha256sums_x86_64 = 79caaa96f57b6f8ac8f2a5ab09c24c5dac50aa5f497c112f3552eae6a0309249
-	source_i686 = withsecrets-bin-3.0.0::https://github.com/dont-be-evil-company/withsecrets/releases/download/v3.0.0/ws-linux-386
-	sha256sums_i686 = 79caaa96f57b6f8ac8f2a5ab09c24c5dac50aa5f497c112f3552eae6a0309249
+	source_x86_64 = withsecrets-bin-3.0.1::https://github.com/dont-be-evil-company/withsecrets/releases/download/v3.0.1/ws-linux-amd64
+	sha256sums_x86_64 = 93ee7b32e8859e7e36eec96f8076d5b4b6dc7e3bd415523a851b1d23cae595a4
+	source_i686 = withsecrets-bin-3.0.1::https://github.com/dont-be-evil-company/withsecrets/releases/download/v3.0.1/ws-linux-386
+	sha256sums_i686 = 93ee7b32e8859e7e36eec96f8076d5b4b6dc7e3bd415523a851b1d23cae595a4
 
 pkgname = withsecrets-bin
