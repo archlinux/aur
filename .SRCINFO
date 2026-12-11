@@ -1,6 +1,6 @@
 pkgbase = plasma6-applets-panel-colorizer
 	pkgdesc = Latte-Dock and WM status bar customization features for the KDE Plasma panels
-	pkgver = 8.2.0
+	pkgver = 8.3.0
 	pkgrel = 1
 	url = https://github.com/luisbocanegra/plasma-panel-colorizer
 	arch = any
@@ -12,8 +12,9 @@ pkgbase = plasma6-applets-panel-colorizer
 	depends = libplasma
 	depends = python
 	depends = python-dbus
+	depends = glib2
 	optdepends = spectacle: take preset preview support
-	source = plasma-panel-colorizer-8.2.0.tar.gz::https://github.com/luisbocanegra/plasma-panel-colorizer/archive/v8.2.0/plasma-panel-colorizer-8.2.0.tar.gz
-	sha256sums = 3756148efa227caa86126ec67f6a70bcc2fab97b94603ad37744dcc905e4e55e
+	source = plasma-panel-colorizer-8.3.0.tar.gz::https://github.com/luisbocanegra/plasma-panel-colorizer/archive/v8.3.0/plasma-panel-colorizer-8.3.0.tar.gz
+	sha256sums = 323c5d8dc3727e5caf417fe21475cecbbeb4088eff274d8125fb86348b5c1be3
 
 pkgname = plasma6-applets-panel-colorizer
