@@ -35,6 +35,6 @@ package() {
       -e "s/@PKGVER@/${pkgver}/" \
       -i "${pkgdir}/usr/src/${_pkgbase}-${pkgver}/dkms.conf"
 
-  # Blacklists conflicting b43 module and adds udev rules
+  # Blacklists the conflicting b43 module and adds udev rules
   DESTDIR="${pkgdir}" make install-config
 }
