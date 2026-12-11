@@ -1,18 +1,20 @@
 # Maintainer: Steve Holvoet <linux@steho.be>
 pkgname=ghidra-mcp-git
-pkgver=6.0.0.r283.gb3f8dfe
-pkgrel=3
+pkgver=7.0.0.rc.3.r119.g1a80932
+pkgrel=1
 pkgdesc="Production-ready Model Context Protocol server for Ghidra reverse engineering platform (latest git version)"
 arch=('any')
 url="https://github.com/bethington/ghidra-mcp"
 license=('Apache-2.0')
-depends=('ghidra' 'python' 'python-mcp')
-makedepends=('maven' 'java-environment>=25' 'java-environment<27' 'git' 'python-build' 'python-installer' 'python-hatchling' 'python-wheel')
+depends=('ghidra' 'python' 'python-mcp' 'python-mcp-types' 'python-pydantic')
+makedepends=('git' 'gradle' 'java-environment>=25' 'java-environment<27' 'python-build' 'python-hatchling' 'python-installer')
+checkdepends=('python-pytest' 'python-pytest-asyncio' 'python-pytest-mock' 'python-pytest-timeout'
+  'python-requests' 'python-requests-mock' 'python-responses' 'python-yaml' 'uv')
+optdepends=('python-rich: coloured log output of the bridge')
 provides=("${pkgname%-git}")
-conflicts=("${pkgname%-git}" "${pkgname}")
+conflicts=("${pkgname%-git}")
 source=("git+${url}.git")
 sha256sums=('SKIP')
-install=ghidra-mcp.install
 
 pkgver() {
   cd "${pkgname%-git}"
@@ -22,187 +24,112 @@ pkgver() {
 prepare() {
   cd "${pkgname%-git}"
 
-  # Standard Arch Linux path for Ghidra
-  local _ghidra_home="/opt/ghidra"
-  
-  if [ -d "/usr/share/ghidra" ]; then
-    _ghidra_home="/usr/share/ghidra"
-  fi
-  
-  msg2 "Using Ghidra installation at: ${_ghidra_home}"
-
-  if [ ! -f "${_ghidra_home}/Ghidra/application.properties" ]; then
-    error "Ghidra properties not found at ${_ghidra_home}/Ghidra/application.properties"
+  # The extension compiles against the installed Ghidra's class files: the JVM Gradle runs on
+  # (JAVA_HOME, else the PATH) must be able to read their bytecode version. Check upfront, so a
+  # too-old default JDK fails with an actionable error instead of a cryptic javac one.
+  local _ghidra_jar _ghidra_major _java_bin _java_major
+  _ghidra_jar=$(find /opt/ghidra -path '*/Framework/Generic/lib/Generic.jar' -print -quit)
+  if [[ -z $_ghidra_jar ]]; then
+    error "Ghidra's Generic.jar not found: is Ghidra installed at /opt/ghidra?"
     return 1
   fi
-
-  local _detected_version
-  _detected_version=$(grep "application.version=" "${_ghidra_home}/Ghidra/application.properties" | cut -d= -f2 | tr -d '\r')
-  
-  if [ -n "$_detected_version" ]; then
-    msg2 "Found Ghidra version: ${_detected_version}"
-    # Patch pom.xml to target installed Ghidra version
-    sed -i "s|<ghidra.version>.*</ghidra.version>|<ghidra.version>${_detected_version}</ghidra.version>|g" pom.xml
-  else
-    error "Failed to detect Ghidra version from properties file."
-    return 1
-  fi
-
-  # Ghidra is compiled with the JDK selected by its builder.  The MCP project
-  # targets Java 21, but javac must still be new enough to read Ghidra's class
-  # files.  A Java 25 compiler cannot consume Java 26 bytecode, for example.
-  # Check the installed Ghidra bytecode against Maven's actual Java runtime so
-  # the build fails with an actionable error instead of a cryptic javac error.
-  local _ghidra_jar
-  _ghidra_jar=$(find "${_ghidra_home}" -path '*/Framework/Generic/lib/Generic.jar' -print -quit)
-  if [ -z "$_ghidra_jar" ]; then
-    error "Could not find Ghidra Generic.jar for bytecode compatibility check."
-    return 1
-  fi
-
-  local _ghidra_class_major
-  _ghidra_class_major=$(javap -verbose -classpath "$_ghidra_jar" \
-    ghidra.framework.Application 2>/dev/null |
+  _ghidra_major=$(javap -verbose -classpath "$_ghidra_jar" ghidra.framework.Application 2>/dev/null |
     awk '/major version:/ { print $3; exit }')
-  if [[ ! $_ghidra_class_major =~ ^[0-9]+$ ]]; then
+  if [[ ! $_ghidra_major =~ ^[0-9]+$ ]]; then
     error "Could not determine the Ghidra class-file version from $_ghidra_jar."
     return 1
   fi
-
-  local _maven_java_version _maven_java_major _maven_class_major
-  _maven_java_version=$(mvn -version 2>/dev/null |
-    awk -F': ' '/^Java version:/ { print $2; exit }')
-  _maven_java_major=${_maven_java_version%%.*}
-  if [[ ! $_maven_java_major =~ ^[0-9]+$ ]]; then
-    error "Could not determine the Java version used by Maven."
+  _java_bin=${JAVA_HOME:+$JAVA_HOME/bin/java}
+  _java_bin=${_java_bin:-$(command -v java)}
+  _java_major=$("$_java_bin" -version 2>&1 |
+    awk -F'"' '/version/ { split($2, _v, "."); print _v[1]; exit }')
+  if [[ ! $_java_major =~ ^[0-9]+$ ]]; then
+    error "Could not determine the Java version Gradle will use."
     return 1
   fi
-  _maven_class_major=$((_maven_java_major + 44))
 
-  msg2 "Ghidra bytecode: major ${_ghidra_class_major}; Maven JDK: Java ${_maven_java_major}"
-  if (( _maven_class_major < _ghidra_class_major )); then
-    error "Maven is using Java ${_maven_java_major}, but Ghidra requires a JDK that can read class-file major ${_ghidra_class_major}."
+  msg2 "Ghidra bytecode: major ${_ghidra_major}; build JVM: Java ${_java_major}"
+  if (( _java_major + 44 < _ghidra_major )); then
+    error "Gradle will run on Java ${_java_major}, but Ghidra's class files need a JDK that reads major ${_ghidra_major}."
     error "Select a compatible Java environment with archlinux-java before rebuilding."
     return 1
   fi
 
-  # Upstream code calls dtm.remove(dataType, null), which requires
-  # DataTypeManager.remove(DataType, TaskMonitor). ghidra-git >= 12.2
-  # dropped that overload (it only forwarded to remove(DataType)), so the
-  # 3 call sites fail to compile against the installed Ghidra. Rewrite them
-  # to the single-arg form with identical semantics. Skip if the installed
-  # Ghidra still provides the old overload.
+  # Ghidra 12.3 (ghidra-git): Library is no longer a Namespace, so upstream's
+  # rename_external_location can't assign getExternalLibrary() to one. Rewrite it to the
+  # location's own parent namespace, which is what the call meant. No-op on Ghidra 12.2,
+  # where upstream's code compiles as-is, and once upstream adapts to the 12.3 API.
   local _sm_jar
-  _sm_jar=$(find "${_ghidra_home}" -name "SoftwareModeling.jar" | head -n 1)
-  if [ -n "$_sm_jar" ] && ! javap -cp "$_sm_jar" ghidra.program.model.data.DataTypeManager 2>/dev/null \
-      | grep -q "remove(ghidra.program.model.data.DataType, ghidra.util.task.TaskMonitor)"; then
-    msg2 "Patching DataTypeService.java for removed remove(DataType, TaskMonitor) API"
-    sed -i 's/dtm\.remove(dataType, null)/dtm.remove(dataType)/g; s/dtm\.remove(existing, null)/dtm.remove(existing)/g' \
-      src/main/java/com/xebyte/core/DataTypeService.java
+  _sm_jar=$(find /opt/ghidra -name 'SoftwareModeling.jar' -print -quit)
+  if [[ -n $_sm_jar ]] && javap -cp "$_sm_jar" ghidra.program.model.symbol.ExternalManager 2>/dev/null \
+      | grep -q 'ghidra\.program\.model\.listing\.Library getExternalLibrary'; then
+    msg2 "Patching SymbolLabelService for Ghidra 12.3's Library API"
+    sed -i 's|Namespace extLibNamespace = extMgr\.getExternalLibrary(finalLibName);|Namespace extLibNamespace = finalExtLoc.getParentNameSpace();|' \
+      src/main/java/com/xebyte/core/SymbolLabelService.java
+  fi
+
+  # Python 3.14 (PEP 749): functools.wraps no longer copies a post-hoc assigned
+  # __annotations__ dict to the wrapper, and the bridge's _preserve_error_text
+  # relies on exactly that. The SDK then loses sight of the ctx parameter: it
+  # leaks into every dynamic tool's input schema, and context injection (progress
+  # heartbeats) stops working. Upstream only tests Python <= 3.13. Drop the patch
+  # once upstream carries the fix.
+  if ! grep -q 'wrapper.__annotations__ = dict' python/bridge_mcp_ghidra/server.py; then
+    msg2 "Patching _preserve_error_text for Python 3.14's functools.wraps"
+    sed -i 's|^    wrapper\._ghidra_mcp_error_text = True$|    wrapper.__annotations__ = dict(fn.__annotations__)\n    wrapper._ghidra_mcp_error_text = True|' \
+      python/bridge_mcp_ghidra/server.py
   fi
 }
 
 build() {
   cd "${pkgname%-git}"
 
-  # Use the default system JDK (Ghidra JARs may require Java >= version used to compile them)
+  # The extension, built against the installed Ghidra, whose version it takes: Ghidra only loads
+  # extensions of its exact version. Offline, as it only needs Ghidra's own libraries (gson too).
+  export GRADLE_USER_HOME="$srcdir/gradle"
+  gradle --offline --no-daemon -PGHIDRA_INSTALL_DIR=/opt/ghidra buildExtension
 
-  # Determine Ghidra installation directory for dependencies
-  local _ghidra_home="/opt/ghidra"
-  if [ -d "/usr/share/ghidra" ]; then
-     _ghidra_home="/usr/share/ghidra"
-  fi
-  export GHIDRA_INSTALL_DIR="${_ghidra_home}"
+  # The bridge wheel. The development branch is built on the MCP SDK 2.x (mcp>=2.3.0,<3.0.0), the
+  # same SDK extra's python-mcp ships, so the wheel runs on the system python-mcp.
+  python -m build --wheel --no-isolation
+}
 
-  # Determine target version from pom.xml (which we patched in prepare)
-  local _ghidra_ver
-  _ghidra_ver=$(grep "<ghidra.version>" pom.xml | sed 's|.*<ghidra.version>\(.*\)</ghidra.version>.*|\1|')
+check() {
+  cd "${pkgname%-git}"
 
-  # Install local Ghidra JAR dependencies required for compilation
-  msg2 "Installing Ghidra dependencies to local Maven repository..."
-  local _ghidra_jars=(
-    "Generic"
-    "SoftwareModeling"
-    "Project"
-    "Docking"
-    "Decompiler"
-    "Utility"
-    "Base"
-    "Gui"
-    "FileSystem"
-    "Help"
-    "Emulation"
-    "Debugger-api"
-    "Framework-TraceModeling"
-    "Debugger-rmi-trace"
-    "DB"
-    "Graph"
+  # The bridge's tests that don't need a running Ghidra (tests/unit), and its end-to-end tests
+  # against a fake Ghidra (tests/offline), on the system's MCP SDK. The Java tests need JUnit and
+  # Mockito from Maven Central, and most of them a running Ghidra.
+  rm -rf "$srcdir/test-env"  # a reused srcdir must not leak the previous run's console script
+  python -m venv --system-site-packages "$srcdir/test-env"
+  "$srcdir/test-env/bin/python" -m installer dist/*.whl
+  local deselect=(
+    # These run ./gradlew, the Gradle wrapper, which downloads a prebuilt Gradle first (the package
+    # builds with Arch's gradle)
+    tests/unit/test_gradle_tasks.py::test_gradlew_tasks_lists_all_custom_tasks
+    tests/unit/test_gradle_tasks.py::test_gradlew_deploy_task_order
+    tests/unit/test_gradle_tasks.py::test_gradlew_verify_version_without_ghidra_dir
+    tests/unit/test_gradle_tasks.py::test_gradlew_build_extension_dry_run
+    tests/unit/test_gradle_tasks.py::test_gradlew_reads_version_from_pom
+    # Compares the release's DEFAULT_BRANCH with the clone's origin/HEAD: it checks the remote,
+    # not the code
+    tests/unit/test_ci_workflow_triggers.py::test_default_branch_constant_matches_git
   )
-
-  for _jar_name in "${_ghidra_jars[@]}"; do
-    local _found_jar
-    _found_jar=$(find "${GHIDRA_INSTALL_DIR}" -name "${_jar_name}.jar" | head -n 1)
-
-    if [ -f "$_found_jar" ]; then
-      mvn install:install-file \
-        -Dfile="$_found_jar" \
-        -DgroupId="ghidra" \
-        -DartifactId="$_jar_name" \
-        -Dversion="$_ghidra_ver" \
-        -Dpackaging="jar" \
-        -DgeneratePom=true \
-        -Dmaven.repo.local="$srcdir/.m2" \
-        -Dquiet=true
-    else
-      error "Required JAR '${_jar_name}.jar' not found in $GHIDRA_INSTALL_DIR"
-      return 1
-    fi
-  done
-
-  # Use -Dmaven.test.skip=true, not just -DskipTests: skipTests only skips
-  # test execution, but test sources still get compiled. Upstream's tests
-  # regularly reference Ghidra internals that ghidra-git removes without a
-  # deprecation cycle (e.g. ProjectPathsGhidraTest uses
-  # ghidra.program.database.DataTypeArchiveDB / DataTypeArchiveContentHandler,
-  # both removed from ghidra-git), which would break every build even though
-  # the tests are never run here and the artifacts don't include them.
-  msg2 "Building project..."
-  mvn clean package assembly:single -Dmaven.test.skip=true -Dmaven.repo.local="$srcdir/.m2"
+  "$srcdir/test-env/bin/python" -m pytest -o addopts='' -p no:cacheprovider \
+    "${deselect[@]/#/--deselect=}" tests/unit tests/offline
 }
 
 package() {
   cd "${pkgname%-git}"
 
-  # 1. Install MCP Bridge Python package (pyproject.toml at project root)
-  msg2 "Building and installing bridge Python package..."
-  python -m build --wheel --no-isolation
-  local _wheel
-  _wheel=$(find dist -name "*.whl" | head -n 1)
-  python -m installer --prefix=/usr --destdir="$pkgdir" "$_wheel"
-  msg2 "Bridge package installed"
+  # An extension of the installation, for every user: Ghidra lists it as installed, and the plugin
+  # only has to be enabled (File > Configure in the CodeBrowser)
+  install -d "$pkgdir/opt/ghidra/Ghidra/Extensions"
+  bsdtar -xf build/distributions/GhidraMCP-*.zip -C "$pkgdir/opt/ghidra/Ghidra/Extensions"
 
-  # 2. Install Ghidra Extension ZIP
-  local _ext_zip
-  _ext_zip=$(find target -name "GhidraMCP-*.zip" | head -n 1)
-  
-  # Standard location for extensions
-  local _ext_dest="$pkgdir/opt/ghidra/Extensions/Ghidra"
-  
-  if [ -f "$_ext_zip" ]; then
-    install -d "$_ext_dest"
-    install -m644 "$_ext_zip" "$_ext_dest/$(basename "$_ext_zip")"
-    msg2 "Extension ZIP installed to $_ext_dest"
-  else
-    error "Build artifact not found."
-    return 1
-  fi
+  # The bridge, on the system's python-mcp 2.x
+  python -m installer --destdir="$pkgdir" dist/*.whl
 
-  # 3. Install Documentation
-  install -Dm644 README.md "$pkgdir/usr/share/doc/${pkgname%-git}/README.md"
-  if [ -f "CLAUDE.md" ]; then
-    install -Dm644 CLAUDE.md "$pkgdir/usr/share/doc/${pkgname%-git}/CLAUDE.md"
-  fi
-
-  # 4. Clean up __pycache__ from package
-  find "$pkgdir" -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+  install -Dm644 README.md CHANGELOG.md -t "$pkgdir/usr/share/doc/$pkgname"
+  install -Dm644 NOTICE -t "$pkgdir/usr/share/licenses/$pkgname"
 }
