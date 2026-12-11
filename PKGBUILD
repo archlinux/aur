@@ -7,7 +7,7 @@
 # Contributor: Erez Raviv (erezraviv@gmail.com)
 
 pkgname=chirp-next
-pkgver=20261204
+pkgver=20261211
 pkgrel=1
 epoch=1
 pkgdesc="GUI tool for programming ham radios"
@@ -27,7 +27,7 @@ provides=(chirp)
 install=$pkgname.install
 source=("https://github.com/GaryScottMartin/chirp-next-mirror/releases/download/${pkgver}/chirp-${pkgver}.tar.gz")
 # SHA256 verified against the upstream release SHA256SUM.
-sha256sums=('d19e2da86da734dfb0a530b6d45e0dc38b7d8ea3b323df1d12766b0f89f7a78f')
+sha256sums=('07059df6f2800e98cbc3ed9f6e96c1d839551e38e117f469e39165df9d975755')
 
 prepare() {
     cd "chirp-${pkgver}"
