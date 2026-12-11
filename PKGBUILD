@@ -1,7 +1,7 @@
 # Maintainer: otaj
 
 pkgname=plymouth-theme-hexagon-alt-gruvbox
-pkgver=0.0.4
+pkgver=0.0.5
 pkgrel=1
 pkgdesc="Gruvbox recolorization of one of the hexagon plymouth themes"
 arch=('any')
@@ -10,7 +10,7 @@ license=('GPL')
 depends=('plymouth')
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.zip::${url}/archive/refs/tags/${pkgver}.zip")
-sha256sums=('1c04d9590ae005162d8e40d99233e3a5a3baf5c75aeee2a84638718ba66b99b9')
+sha256sums=('00322d55536a1f5db62cf3ab92fa0250b61ea85c548185bf2cc4304d7b8f744a')
 
 package() {
     cd "${srcdir}/${pkgname}-${pkgver}/hexagon-alt-gruvbox"

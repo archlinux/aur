@@ -1,13 +1,13 @@
 pkgbase = plymouth-theme-hexagon-alt-gruvbox
 	pkgdesc = Gruvbox recolorization of one of the hexagon plymouth themes
-	pkgver = 0.0.4
+	pkgver = 0.0.5
 	pkgrel = 1
 	url = https://github.com/otaj/plymouth-theme-hexagon-alt-gruvbox
 	install = plymouth-theme-hexagon-alt-gruvbox.install
 	arch = any
 	license = GPL
 	depends = plymouth
-	source = plymouth-theme-hexagon-alt-gruvbox-0.0.4.zip::https://github.com/otaj/plymouth-theme-hexagon-alt-gruvbox/archive/refs/tags/0.0.4.zip
-	sha256sums = 1c04d9590ae005162d8e40d99233e3a5a3baf5c75aeee2a84638718ba66b99b9
+	source = plymouth-theme-hexagon-alt-gruvbox-0.0.5.zip::https://github.com/otaj/plymouth-theme-hexagon-alt-gruvbox/archive/refs/tags/0.0.5.zip
+	sha256sums = 00322d55536a1f5db62cf3ab92fa0250b61ea85c548185bf2cc4304d7b8f744a
 
 pkgname = plymouth-theme-hexagon-alt-gruvbox
