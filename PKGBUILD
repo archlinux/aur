@@ -6,7 +6,7 @@ _appname=zl
 pkgname=${_gitname}-bin
 pkgdesc="A modern ls alternative written in Zig"
 
-pkgver=0.1.22
+pkgver=0.1.23
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,10 +29,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums=('e93a2d58db4aa7071ef7665f6825670a4a3f603dd1b4da0270c07c490246f7cb'
+sha256sums=('e9f618a34712cf85a4b7caf58f923ff61ba3d47530abb4308c816278956c513a'
             '0cc8677757eeadbb8743f51a8a5302af7af538ea75c0b8e1b301d277d0280c08')
-sha256sums_x86_64=('52544996ee522e0242d2963601dec7e9ede9f6555f1767fdf7760c3ea53bb88f')
-sha256sums_aarch64=('1190324d0fe0e79beae98153ac68758847ae7d96bb679395ccfe1a3fb19a6154')
+sha256sums_x86_64=('2f688ccf118ba742c5007fd06f1e14060eeea7be7da228a17341c72864962857')
+sha256sums_aarch64=('c58422e466eec3e4f35c60d41d4ee9449dc0efa6214ba9a14343ee80f095a156')
 
 
 case ${CARCH} in
