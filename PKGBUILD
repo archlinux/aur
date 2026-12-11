@@ -1,7 +1,7 @@
 # Maintainer: Umar Alfarouk <medrivia@gmail.com>
 
 pkgname=hashline
-pkgver=0.9.27
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="Hash-anchored line editing for AI coding agents — O(1) line addressing via content-hashed anchors and drift-safe surgical patches"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ conflicts=('hashline-bin')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/quangdang46/hashline/v$pkgver/LICENSE")
-sha256sums=('2523641ba3c2235d35effa88acdf865d23317ce073e7eaa05b8bb3da4d70c27f'
+sha256sums=('4b58560bdc54140ba458288d9233ab24c23319f4abcd7bb82667edaf2ecf0d49'
             'ebb5e71bc9cf9a2b324d71576d646d2f69d613672dc12fca3b7ecc0f040596d7')
 
 prepare() {
