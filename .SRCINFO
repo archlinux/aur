@@ -1,0 +1,31 @@
+pkgbase = strength-coach-for-garmin-git
+	pkgdesc = Sync your devices and track your strength training (development version)
+	pkgver = 5.10.0.r7.g067c01c
+	pkgrel = 1
+	url = https://github.com/Emiliopg91/strength-coach-for-garmin
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = clang
+	makedepends = git
+	makedepends = just
+	makedepends = llvm
+	makedepends = mold
+	makedepends = npm
+	makedepends = pnpm
+	makedepends = python-toml
+	makedepends = python-yaml
+	makedepends = rust>=1:1.100
+	makedepends = sccache
+	depends = libnotify
+	depends = sudo
+	depends = webkit2gtk-4.1
+	depends = xdg-utils
+	depends = zlib-ng-compat
+	provides = strength-coach-for-garmin
+	conflicts = strength-coach-for-garmin
+	conflicts = garmin-tracker-rs
+	conflicts = strength-tracker-rs
+	source = strength-coach-for-garmin::git+https://github.com/Emiliopg91/strength-coach-for-garmin.git#branch=main
+	sha256sums = SKIP
+
+pkgname = strength-coach-for-garmin-git
