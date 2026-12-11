@@ -2,7 +2,7 @@
 
 pkgname=rofi-emoji-git
 _pkgname=rofi-emoji
-pkgver=r73.7f68772
+pkgver=r143.29b9170
 pkgrel=1
 pkgdesc='A Rofi plugin for selecting emojis'
 url='https://github.com/Mange/rofi-emoji'
@@ -15,9 +15,10 @@ optdepends=(
   'xclip: X11 support'
   'wl-clipboard: Wayland support'
 )
-makedepnds=(
+makedepends=(
   "git"
   "autoconf"
+  "autoconf-archive"
   "automake"
   "libtool"
 )

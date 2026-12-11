@@ -1,11 +1,16 @@
 pkgbase = rofi-emoji-git
 	pkgdesc = A Rofi plugin for selecting emojis
-	pkgver = r73.7f68772
+	pkgver = r143.29b9170
 	pkgrel = 1
 	url = https://github.com/Mange/rofi-emoji
 	arch = x86_64
 	license = MIT
 	checkdepends = check
+	makedepends = git
+	makedepends = autoconf
+	makedepends = autoconf-archive
+	makedepends = automake
+	makedepends = libtool
 	depends = rofi
 	optdepends = xsel: X11 support
 	optdepends = xclip: X11 support
