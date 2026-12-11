@@ -1,13 +1,17 @@
 pkgbase = termpub
 	pkgdesc = Epubreader for the terminal
 	pkgver = 2020.12.06.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mdom/termpub
-	arch = x86_64
-	license = GPL
+	arch = any
+	license = AGPL-3.0-only
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
 	depends = python
-	source = https://github.com/mdom/termpub/archive/refs/tags/2020.12.06.1.tar.gz
-	md5sums = a014beb13d8185a6593753528e322489
+	optdepends = python-pyphen: hyphenation
+	source = termpub-2020.12.06.1.tar.gz::https://github.com/mdom/termpub/archive/refs/tags/2020.12.06.1.tar.gz
+	sha256sums = f67678dc40dca88ad2ab92df46401f8f960bfc883bf5936c905419c5bf0cdd87
 
 pkgname = termpub
-
