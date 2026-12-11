@@ -1,8 +1,9 @@
 # Original Maintainer: bko <aur at bil dot co dot ua>
 # Maintainer: higorslva <higor.slva at outlook dot com>
+# Contributor: Juan Francisco Miranda <aurarchlinux.sleek355 at passfwd dot com>
 
 pkgname=pgadmin4-desktop-bin
-pkgver=9.19
+pkgver=9.20
 pkgrel=1
 pkgdesc='The desktop user interface for pgAdmin (binary from Ubuntu). pgAdmin is the most popular administration platform for PostgreSQL.'
 arch=('x86_64')
@@ -18,7 +19,7 @@ source=(
 )
 
 sha256sums=(
-  'd7d55841743067bc6a97f84ce622cb1f236cd35d7a3f4954bdf18b1763b0d46f'
+  'a01934c22f254af681f3519ce5b77eb44c8bdc8571460e716836b1d3614f7dec'
 )
 
 prepare() {
