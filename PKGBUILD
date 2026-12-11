@@ -1,7 +1,7 @@
 # Maintainer: Iyán Méndez Veiga <me (at) iyanmv (dot) com>
 _name=pybufrkit
 pkgname=python-${_name}
-pkgver=0.2.25
+pkgver=0.2.26
 pkgrel=1
 pkgdesc="Pure Python toolkit to work with WMO BUFR messages"
 arch=(any)
@@ -18,7 +18,7 @@ makedepends=(
 )
 checkdepends=(python-pytest)
 source=($_name-$pkgver.tar.gz::https://github.com/ywangd/$_name/archive/refs/tags/v$pkgver.tar.gz)
-b2sums=('607b172a561ead28faf3270fe555261e80b814e02e76f1ef18586c98f2689ead7be05a6b289c3a2a0dfd71fa2ff7955436696872e4c892bd2425f5a912f9ddd9')
+b2sums=('dd2a677f66851c0f12da610f92b73940db3cbdb238edc146fa9655846054d521e4833092bfd84b44632f8f1df3e626ebba2742c84e975b2a86da81b9f72814a3')
 
 prepare() {
     sed -i 's/pytest-runner//' $_name-$pkgver/setup.py
