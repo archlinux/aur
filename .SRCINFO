@@ -1,0 +1,23 @@
+pkgbase = max-game-editor-bin
+	pkgdesc = Game engine and editor on top of Bevy
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/maxischmaxi/max-game-editor
+	arch = x86_64
+	license = GPL-3.0-or-later
+	license = MPL-2.0
+	depends = alsa-lib
+	depends = systemd-libs
+	depends = libxkbcommon
+	depends = wayland
+	depends = vulkan-icd-loader
+	depends = gcc-libs
+	depends = glibc
+	optdepends = rust: build and play the game crate of a project
+	optdepends = xdg-desktop-portal: file dialogs
+	provides = max-game-editor
+	conflicts = max-game-editor
+	source = https://github.com/maxischmaxi/max-game-editor/releases/download/v0.1.1/max-game-editor-0.1.1-linux-x86_64.tar.gz
+	sha256sums = dafb1983749dc14a02670dc0050a8990f71a028fc0f18e52a6779ad4e69d822a
+
+pkgname = max-game-editor-bin
