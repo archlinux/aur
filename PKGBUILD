@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=lvce-bin
-pkgver=0.129.10
+pkgver=0.129.18
 _electronversion=45
 pkgrel=1
 pkgdesc="VS Code inspired text editor that mostly runs in a webworker."
@@ -18,9 +18,6 @@ depends=(
 	'nodejs'
 	'python'
 )
-makedepends=(
-	'imagemagick'
-)
 options=(
 	'!strip'
 	'!emptydirs'
@@ -33,8 +30,8 @@ source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/downl
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}-v${pkgver}_amd64.deb")
 sha256sums=('a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('c7ad09e03511a95f781f373e92df145ddbc317e87d3db8b917c98707e9c03e8d')
-sha256sums_x86_64=('3c7091404bd7c2775f0bca8d2db89e0503d5991360f4128a55879d94855f806e')
+sha256sums_aarch64=('fb9142402de61a5debd030b9d195462ae9ca8ced4bf726d413529126fdb47c0a')
+sha256sums_x86_64=('a2c29172567265f8a2f4d4c110989790ae160e8cdee3100002ec0d2901fea41d')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
@@ -47,33 +44,28 @@ _check_electron_version() {
 	(( _v == _electronversion )) && c=32 || c=31
 	echo -e "Electron version: \033[1;${c}m$_v$([[ $c -eq 31 ]] && echo " (expected $_electronversion)")\033[0m"
 }
+makedepends+=('imagemagick')
 _generate_icons() {
-	local _src _dir _max _size
-	_src="${srcdir}/usr/share/pixmaps/${pkgname%-bin}.png"
-	_dir="${pkgdir}/usr/share/icons/hicolor"
+	local _src="${srcdir}/usr/share/pixmaps/${pkgname%-bin}.png" _max _size
+	local _dir="${pkgdir}/usr/share/icons/hicolor"
 	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
 	for _size in 16 24 32 48 64 96 128 256 512 1024; do
 		(( _size <= _max )) || continue
 		install -d "${_dir}/${_size}x${_size}/apps"
-		magick "$_src" -background none -filter Lanczos \
-			-resize "${_size}x${_size}^" -gravity center \
-			-extent "${_size}x${_size}" -strip \
-			-define png:compression-level=9 \
-			"${_dir}/${_size}x${_size}/apps/${pkgname%-bin}.png"
+		magick "$_src" -background none -filter Lanczos -resize "${_size}x${_size}^" \
+			-gravity center -extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 "${_dir}/${_size}x${_size}/apps/${pkgname%-bin}.png"
 	done
 }
 _delete_other_arch_files() {
-	local _re='darwin|macos|android|bsd|musl|loong|riscv|win32|ia32'
-	if [[ ${CARCH} == aarch64 ]]; then
-		_re+='|x64|amd64|x86_64'
-	else
-		_re+='|arm64|aarch64|armv7'
-	fi
-	find "$(_get_app_dir)" -mindepth 1 -regextype posix-extended \
-		\( -iregex ".*/[^/]*(${_re})[^/]*\$" \
-		-o -iregex '.*/resources/(app-update\.yml|default_app\.asar)$' \
-		-o -iregex '.*/resources/(package-type|apparmor-profile)$' \
-		\) -prune -exec rm -rf {} +
+	local a r='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32' x; a="$(_get_app_dir)"
+	[[ -d $a/resources ]] && a+=/resources
+	[[ ${CARCH:-} == aarch64 ]] && r+='|x64|amd64|x86_64' || r+='|arm64|aarch64|armv[67]l?'
+	x=".*/([^/]*[^[:alnum:]])?($r)([^[:alnum:]].*)?$"
+	find "$a" -mindepth 1 -regextype posix-extended \
+		\( -ipath '*/assets/*' -o -ipath '*/icons/*' -o -ipath '*/locales/*' -o -ipath '*.appiconset*' -o -ipath '*.iconset*' \) -prune -o \
+		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "$x" \
+		-o \( -type f -iregex '.*/resources/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' \) \) -prune -exec rm -rf -- {} +
 }
 prepare() {
 	sed -i -e "
