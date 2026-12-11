@@ -1,14 +1,14 @@
 # Maintainer: Bernardo Pinto Gomes <bernardopgomes@hotmail.com>
 # Development package: builds the latest commit of the main branch.
 pkgname=bitter-browser-git
-pkgver=0.8.0.r0.gef722df
+pkgver=0.9.0.r0.g6560dc4
 pkgrel=1
 pkgdesc='Focused, native web browser for the Linux desktop'
 arch=('x86_64')
 url='https://browser.bebitterbebetter.com.br/'
 license=('MPL-2.0')
-depends=('dconf' 'glib2' 'glibc' 'gtk4' 'hicolor-icon-theme' 'libadwaita' 'libgcc' 'libsoup3' 'pango' 'webkitgtk-6.0')
-optdepends=('gst-plugins-good: VP9, WebM and Opus video, as used by YouTube'
+depends=('dconf' 'glib2' 'glibc' 'gtk4' 'hicolor-icon-theme' 'libadwaita' 'libgcc' 'libsoup3' 'pango' 'webkitgtk-6.0' 'gstreamer' 'gst-plugins-base-libs')
+optdepends=('gst-plugins-good: VP9, WebM and Opus video, as used by YouTube, and videos of automated tabs'
             'xorg-server-xvfb: headless mode for automation (bitter-cli agent start --headless)'
             'libxtst: real pointer and key input in headless mode'
             'gst-plugins-bad: Media Source Extensions demuxers and AV1 decoding'
