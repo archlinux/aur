@@ -3,7 +3,7 @@
 # Contributor: Karsten Pufahl <contact@karstenpufahl.de>
 
 pkgname=stm32cubef7
-pkgver=1.17.4
+pkgver=1.18.0
 pkgrel=1
 pkgdesc="Embedded software for STM32 F7 series"
 arch=('any')
@@ -15,8 +15,12 @@ license=(
   'MIT'
   'IJG'
 )
-groups=()
-depends=('bash' 'perl' 'python')
+depends=(
+  'bash'
+  'perl'
+  'python'
+  'python-numpy'
+)
 optdepends=(
   'arm-none-eabi-gcc: ARM compiler'
   'arm-none-eabi-gdb: ARM GDB'
@@ -31,7 +35,7 @@ source=(
   'SLA0044.txt'
 )
 sha256sums=(
-  'bba46d95e11e23f9a93dc39c8320f6cf3799353551842a87b59f3f2c16f9cdd3'
+  'a23e11bc3a529e31d70a3d44787ff9fc8acbfe3e8e689b9fb48742a771d08821'
   '55ba65f78747449aef987ef7f4bfe27bf6927c0acdcca5eb5acc77c16d2dcc2e'
 )
 
