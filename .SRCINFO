@@ -17,10 +17,10 @@ pkgbase = uqview-bin
 	optdepends = uq: Set as wallpaper, the uQ theme and the uQview page in uQ Settings
 	optdepends = qt6-wayland: native Wayland window
 	optdepends = glib2: move pictures on other drives to their trash (gio)
-	provides = uqview=0.3.2
+	provides = uqview=0.3.3
 	conflicts = uqview
 	conflicts = uq<0.3.41
-	noextract = uqview-0.3.2-1-x86_64.pkg.tar.zst
+	noextract = uqview-0.3.3-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
 	source = uqview-0.3.3-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqview/releases/download/v0.3.3/uqview-0.3.3-1-x86_64.pkg.tar.zst
