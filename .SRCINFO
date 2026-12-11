@@ -1,6 +1,6 @@
 pkgbase = soroi-viewfinder-bin
 	pkgdesc = Screenshots and screen recordings for Hyprland: select an area, mark it up or trim the video (prebuilt binary)
-	pkgver = 0.5.1
+	pkgver = 0.5.2
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = soroi-viewfinder-bin
 	provides = soroi-viewfinder
 	conflicts = soroi-viewfinder
 	options = !debug
-	source_x86_64 = viewfinder-0.5.1-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/viewfinder-v0.5.1/viewfinder-v0.5.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = e92a2185540e48eb98a5cdf13717275038fa7067ac5bdc4babb08c0e2ac498b0
+	source_x86_64 = viewfinder-0.5.2-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/viewfinder-v0.5.2/viewfinder-v0.5.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 9f43996aa114326e81a1449d130c719d1c4127a70e201b2d0b34e6d5f8215c4a
 
 pkgname = soroi-viewfinder-bin

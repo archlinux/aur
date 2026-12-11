@@ -2,7 +2,7 @@
 # Installs the prebuilt viewfinder binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-viewfinder-bin
 _app=viewfinder
-pkgver=0.5.1
+pkgver=0.5.2
 pkgrel=1
 pkgdesc="Screenshots and screen recordings for Hyprland: select an area, mark it up or trim the video (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-viewfinder')
 conflicts=('soroi-viewfinder')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('e92a2185540e48eb98a5cdf13717275038fa7067ac5bdc4babb08c0e2ac498b0')
+sha256sums_x86_64=('9f43996aa114326e81a1449d130c719d1c4127a70e201b2d0b34e6d5f8215c4a')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
