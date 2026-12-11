@@ -1,0 +1,12 @@
+post_install() {
+  cat <<'EOF'
+==> Meta XR Simulator is registered but not the active OpenXR runtime.
+    For one app:   XR_RUNTIME_JSON=/usr/share/openxr/1/openxr_meta_xrsim.json <app>
+    For your user: mkdir -p ~/.config/openxr/1 && ln -s /usr/share/openxr/1/openxr_meta_xrsim.json ~/.config/openxr/1/active_runtime.json
+    Upstream documents a headless setup (Xvfb, Web XRSim, ~/.xrsim/env.sh) that needs
+    vulkan-swrast, xorg-server-xvfb, xorg-xkbcomp and godot:
+      GODOT_BIN=/usr/bin/godot /opt/meta/xr-simulator/scripts/hatch_setup.sh \
+        --bundle /opt/meta/xr-simulator --in-place --no-apt --no-space
+    That script also copies an agent skill into ~/.claude/skills and ~/.agents/skills.
+EOF
+}

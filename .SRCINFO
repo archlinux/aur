@@ -1,0 +1,33 @@
+pkgbase = meta-xr-simulator-bin
+	pkgdesc = Meta XR Simulator for Linux (unsupported alpha): an OpenXR runtime that simulates a Quest 3, with Web XRSim and the XR Operator API layer
+	pkgver = 207.0.0.0.123alpha12
+	pkgrel = 1
+	url = https://developers.meta.com/horizon/documentation/unity/xrsim-intro/
+	install = meta-xr-simulator-bin.install
+	arch = x86_64
+	license = LicenseRef-Meta-Platform-Technologies-SDK
+	depends = gcc-libs
+	depends = glibc
+	depends = libglvnd
+	depends = libx11
+	depends = libxau
+	depends = libxcb
+	depends = libxxf86vm
+	depends = python
+	depends = vulkan-driver
+	depends = vulkan-icd-loader
+	optdepends = vulkan-swrast: software Vulkan (lavapipe), for a host without a usable GPU
+	optdepends = xorg-server-xvfb: run apps without a display
+	optdepends = xorg-xkbcomp: keymaps for Xvfb
+	optdepends = xkeyboard-config: keymaps for Xvfb
+	optdepends = godot: run the bundled Godot 4 templates and playtests
+	optdepends = ffmpeg: video stream from the Godot templates
+	optdepends = metavr-bin: the Meta VR CLI, whose `xrsim` commands control XR Simulator
+	provides = meta-xr-simulator
+	conflicts = meta-xr-simulator
+	options = !strip
+	options = !debug
+	source = meta-xr-simulator_207.0.0.0.123~alpha.12_amd64.zip::https://securecdn.oculus.com/binaries/download/?id=28747213468274695
+	sha256sums = f3e520ce3115c502aae359b93930daf21aa34306aefdcdd2f80ca3a450e55e54
+
+pkgname = meta-xr-simulator-bin
