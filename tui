@@ -2,18 +2,19 @@
 set -euo pipefail
 
 declare -A DESCS=(
-  [cert]="Local CA and certificate issuance"
+  [cert]="TLS certificates, local CAs, and expiry checks"
   [containers]="Docker and Podman containers"
   [cron]="Systemd timers and cron jobs"
   [disk]="Disks, mounts, fstab, btrfs, and SMART health"
   [firewall]="Firewall rules, policies, and logging"
   [logs]="Systemd journal filter viewer"
   [network]="systemd-networkd links, routes, and DNS"
+  [samba]="Samba shares, permissions, and active connections"
   [secure]="Machine security posture audit"
   [snapper]="Btrfs snapshots via snapper"
   [ssh]="Effective sshd_config, sessions, and host keys"
   [systemd]="Systemd units, timers, journals, and boot times"
-  [tailscale]="Self-hosted Tailscale / Headscale management"
+  [tailscale]="Self-hosted Headscale / Tailscale management"
   [update]="Pending package updates (pacman/apt/dnf)"
   [users]="Local accounts, groups, SSH keys, and sudo"
 )
