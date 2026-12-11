@@ -2,7 +2,7 @@
 # Contributor: sh0rez <me@shorez.de>
 
 pkgname=gmailctl
-pkgver=0.11.0
+pkgver=0.13.0
 pkgrel=1
 pkgdesc="Declarative configuration for Gmail filters"
 arch=('i686' 'x86_64' 'arm' 'aarch64')
@@ -10,7 +10,7 @@ url="https://github.com/mbrt/gmailctl"
 license=('MIT')
 source=("https://github.com/mbrt/gmailctl/archive/refs/tags/v${pkgver}.tar.gz")
 makedepends=('git' 'go')
-b2sums=('2e963c992f3646666ab6fdc4fa554ba7e44d2b1f65ce183ac6a3b2f5a8af8ad2761b624afc685d1b78636cf76e93b7bc906d888b69fc746734ba9b5e555fe078')
+b2sums=('95ad5d5920cf047d6091192a4b4e1e99f62b7572b05addea2cbedc7f9b7fa3030382fd8274c4f8d81f5cf63d64531aba20ab1cb1da0f0005a885a77d2306eeef')
 
 build() {
   cd "$srcdir/gmailctl-${pkgver}"
