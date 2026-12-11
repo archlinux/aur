@@ -1,4 +1,3 @@
 #!/usr/bin/bash
 
-export DOTNET_ROOT=/opt/watt-toolkit/dotnet
-exec /opt/watt-toolkit/dotnet/dotnet /opt/watt-toolkit/assemblies/Steam++.dll "$@"
+exec /opt/watt-toolkit/Steam++ "$@"
