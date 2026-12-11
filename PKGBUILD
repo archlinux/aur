@@ -12,18 +12,17 @@
 # paths) needs lives here, and torch's import-time preloader resolves against
 # the bundled SDK libraries via the real rocm_sdk module shipped by the rocm
 # meta wheel — neither of those packages needs rocm-gfx1010-bin (/opt/rocm)
-# any more. There is deliberately no standalone 'amdsmi' package — the module
-# is extracted from AMD's own rocm-sdk-core wheel (share/amd_smi/amdsmi, the
-# same code AMD publishes on PyPI).
+# any more. The importable 'amdsmi' Python module now comes from the separate
+# python-amdsmi package (AMD's self-contained PyPI wheel).
 pkgname=python-rocm-gfx1010
 _rocmver=10.2.0
 pkgver=10.2.0
-pkgrel=6
+pkgrel=7
 pkgdesc='AMD ROCm Python wheel layer for gfx1010: rocm[libraries,device-gfx1010] incl. amdsmi bindings'
 arch=('x86_64')
 url='https://repo.amd.com/rocm/'
 license=('MIT')
-depends=('python' 'amdsmi')
+depends=('python' 'python-amdsmi')
 # Virtual meta package: this package is the gfx1010 implementation of
 # the ROCm python layer. Consumers that do not care about the concrete GPU
 # architecture depend on python-rocm-arch-bundle and let the user pick an
