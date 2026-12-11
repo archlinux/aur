@@ -1,6 +1,6 @@
 pkgbase = mux-media-bin
 	pkgdesc = CLI utility to mux (merge) video, audio, and subtitles
-	pkgver = 0.21.8
+	pkgver = 0.21.9
 	pkgrel = 1
 	url = https://github.com/nujievik/mux-media
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = mux-media-bin
 	provides = mux-media
 	conflicts = mux-media
 	options = !debug
-	source_x86_64 = https://github.com/nujievik/mux-media/releases/download/v0.21.8/mux-media-Linux-x64.zip
-	sha256sums_x86_64 = c366ee184f8c854788cc366a0e6dd63bec232fb3d6bded48f69d5a03724ecf91
-	source_i686 = https://github.com/nujievik/mux-media/releases/download/v0.21.8/mux-media-Linux-x32.zip
-	sha256sums_i686 = 50574b43337b961fcaa7c6c70023adcf8d9709abf75d07928b4f746ff9e2a31c
+	source_x86_64 = https://github.com/nujievik/mux-media/releases/download/v0.21.9/mux-media-Linux-x64.zip
+	sha256sums_x86_64 = 35e7e45d312e53756777305ecf66a0f8bf4e2c89dafd3e23757cfe4e188f6f94
+	source_i686 = https://github.com/nujievik/mux-media/releases/download/v0.21.9/mux-media-Linux-x32.zip
+	sha256sums_i686 = bdf07e7b9977ef77390a34325546ef95da0c42bf5ca89d0e4c021519c4f866fd
 
 pkgname = mux-media-bin
