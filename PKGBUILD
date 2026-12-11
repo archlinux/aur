@@ -1,6 +1,6 @@
 # Maintainer: Novaturiente
 pkgname=novabrowser
-pkgver=0.1.23
+pkgver=0.1.24
 pkgrel=1
 pkgdesc="AVX2-optimized keyboard-driven web browser on Chromium (CEF), configured in TypeScript"
 arch=(x86_64)
@@ -22,7 +22,7 @@ options=(strip !lto !debug)
 _cef=cef-158.0.3-novabrowser-x86_64-v3
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$_cef.tar.zst::$url/releases/download/cef-158.0.3-nova1/$_cef.tar.zst")
-sha256sums=('cff4ee1cb5dc0e7cc9a21a01cf3f9e19e7ef11582537efcc6002e753b9ea737f'
+sha256sums=('2e1505f244f9e9b605196bd86d532b415074b73e79c78d7c7e4f1e0b9a68e2cc'
             '51288605db103cb5454322cc54228e5ee993fe4490f8cbacb6c80745b051441a')
 _src=nova-browser-$pkgver
 
