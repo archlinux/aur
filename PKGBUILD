@@ -2,7 +2,7 @@
 # Maintainer: Chmouel Boudjnah <chmouel@chmouel.com>
 
 pkgname='lazyworktree-bin'
-pkgver=1.52.0
+pkgver=1.53.0
 pkgrel=1
 pkgdesc='lazyworktree - A TUI tool to manage git worktrees'
 url='https://github.com/chmouel/lazyworktree'
@@ -13,10 +13,10 @@ conflicts=('lazyworktree')
 depends=('git' 'git-delta' 'lazygit' 'less' 'tmux')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/chmouel/lazyworktree/releases/download/v${pkgver}/lazyworktree_Linux_arm64.tar.gz")
-sha256sums_aarch64=('0531a8c23187661221c045c394840e11b0329be536b037746905f1e587949d28')
+sha256sums_aarch64=('6cb4a09d3b64a1fe00c5e09347845858fe14c7e45d54851e538c73720573ac9c')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/chmouel/lazyworktree/releases/download/v${pkgver}/lazyworktree_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('1c67f9e0e55cbc5467b601dbc8a3aa64a404eb73e40f6d14709f9b32ea4022c6')
+sha256sums_x86_64=('4622d0c734c1e1bf66b484e088dfdc4ffd86d92fdd3e9979e4f66cf3da208aed')
 
 package() {
   # bin
