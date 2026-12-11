@@ -1,17 +1,20 @@
 pkgbase = yada
 	pkgdesc = Yet another dotfile aggregator
-	pkgver = 0.9.2
+	pkgver = 0.9.11
 	pkgrel = 1
 	url = https://github.com/apetresc/yada
 	arch = any
 	license = MIT
+	checkdepends = python-pyfakefs
+	checkdepends = python-pytest
 	makedepends = git
-	depends = python-click>=7
-	depends = python-click<8
-	depends = python-setuptools
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-poetry-core
+	depends = python
+	depends = python-click
 	depends = python-yaml
-	source = git+https://github.com/apetresc/yada.git#tag=v0.9.2
-	sha256sums = SKIP
+	source = git+https://github.com/apetresc/yada.git#commit=49b8b6bff7f5135f2beb8de89c0a5bcae965c1ee
+	sha256sums = 3104b46811e0d3d07096aaf7b86638a16d889ad725d6ba565e7e4450097a7759
 
 pkgname = yada
-
