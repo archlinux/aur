@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=openwren-bin
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Privacy-first mail app for Gmail and any IMAP account: mail stays in an encrypted database on your own computer, trackers are stripped and suspicious messages are flagged"
 arch=('x86_64')
@@ -24,7 +24,7 @@ source_x86_64=("${_deb_x86_64}::https://github.com/VinceGHER/openwren/releases/d
 noextract=("${_deb_x86_64}")
 sha256sums=('cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
             'fdfce49d71f86f938c9499d2a72ae70abd4078b9898d7d2f674853e559e4a39d')
-sha256sums_x86_64=('11155902e4c743585bc450ad84decb2a0916b1c57b088e36e0f806b06d3ad19d')
+sha256sums_x86_64=('8e5d7232eb5616dc708acd49de26e9fff651ca2328a8fc44568cc3d5c4e2ca3e')
 # The .deb carries no licence text, so take it from the release tag itself.
 source=("openwren-LICENSE::https://raw.githubusercontent.com/VinceGHER/openwren/v${pkgver}/LICENSE"
         "openwren-NOTICE::https://raw.githubusercontent.com/VinceGHER/openwren/v${pkgver}/NOTICE")
