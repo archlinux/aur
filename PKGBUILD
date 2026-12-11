@@ -1,8 +1,8 @@
 # Maintainer: Remco Stoeten
 pkgname=kiekje
-pkgver=0.1.0alpha14
+pkgver=0.1.0alpha15
 pkgrel=1
-_tag=0.1.0-alpha.14
+_tag=0.1.0-alpha.15
 pkgdesc='Capture, mark up and keep screenshots'
 arch=('x86_64' 'aarch64')
 url='https://github.com/remcostoeten/kiekje'
@@ -19,7 +19,7 @@ optdepends=(
 )
 options=('!lto')
 source=("$pkgname-$_tag.tar.gz::$url/archive/refs/tags/v$_tag.tar.gz")
-sha256sums=('7602122103ad76c6fc0131827fe44d075c129bf6d39945adb86e990c01ee5a81')
+sha256sums=('330bd079f80fbf9b4199c5d4ad05c43956fc1349cd17d0dd89c85c80a606d6da')
 
 prepare() {
     cd "$pkgname-$_tag"
