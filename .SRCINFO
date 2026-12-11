@@ -1,6 +1,6 @@
 pkgbase = openzro-ui-bin
 	pkgdesc = openZro desktop tray UI — system tray client for the daemon (prebuilt binary)
-	pkgver = 0.53.1.alpha.103
+	pkgver = 0.53.1.alpha.104
 	pkgrel = 1
 	url = https://openzro.io
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = openzro-ui-bin
 	optdepends = kde-appindicator-common: system-tray icon support on KDE Plasma
 	provides = openzro-ui
 	conflicts = openzro-ui
-	source_x86_64 = openzro-ui-0.53.1-alpha.103-x86_64.tar.gz::https://github.com/openzro/openzro/releases/download/v0.53.1-alpha.103/openzro-ui_0.53.1-alpha.103_linux_amd64.tar.gz
-	sha256sums_x86_64 = 81860a0815f8aede27853cb10085b4d4cbfc073a07dffab9fe0858de6241d2bf
+	source_x86_64 = openzro-ui-0.53.1-alpha.104-x86_64.tar.gz::https://github.com/openzro/openzro/releases/download/v0.53.1-alpha.104/openzro-ui_0.53.1-alpha.104_linux_amd64.tar.gz
+	sha256sums_x86_64 = 6b11a645429b5dbf14343d33ef52fc3a46e604b986ebafabd81f3928fc782a65
 
 pkgname = openzro-ui-bin
