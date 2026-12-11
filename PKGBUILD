@@ -3,7 +3,7 @@
 pkgname='azure2'
 _pkgname="Azure2"
 pkgver=v2.0.r10.gca2bb48
-pkgrel=1
+pkgrel=2
 pkgdesc='Bayesian R-Matrix Inference Code'
 url='https://azure2dev.github.io/AZURE2'
 provides=('azure2')
@@ -52,9 +52,5 @@ build() {
 package() {
   cd "${srcdir}/${_pkgname}/build"
   make DESTDIR="${pkgdir}" install
- # install -Dm755 src/Azure2 "${pkgdir}/opt/AZURE2/bin/AZURE2"
- # ln -s "${pkgdir}/opt/AZURE2/bin/AZURE2" "${pkgdir}/opt/AZURE2/bin/azure2"
- # install -Dm644 coul/src/libcoul.a "${pkgdir}/opt/AZURE2/lib/libcoul.a"
- # install -Dm644 gui/src/libAZURESetup.a "${pkgdir}/opt/AZURE2/lib/libAZURESetup.a"
- # install -Dm755 "${srcdir}/Azure2.sh" "${pkgdir}/etc/profile.d/Azure2.sh"
+  install -Dm755 "${srcdir}/Azure2.sh" "${pkgdir}/etc/profile.d/Azure2.sh"
 }

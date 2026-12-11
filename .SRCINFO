@@ -1,7 +1,7 @@
 pkgbase = azure2
 	pkgdesc = Bayesian R-Matrix Inference Code
 	pkgver = v2.0.r10.gca2bb48
-	pkgrel = 1
+	pkgrel = 2
 	url = https://azure2dev.github.io/AZURE2
 	arch = any
 	makedepends = root
