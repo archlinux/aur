@@ -1,6 +1,6 @@
 # Maintainer: Daniel Durling <dgdurling@pm.me>
 pkgname=circuitsimplusplus-bin
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="Rewrite of the classic CircuitSim logic simulator used in Georgia Tech's CS 2110/2200"
 arch=("x86_64")
@@ -11,7 +11,7 @@ options=(!strip)
 
 _appimage="CircuitSim++_${pkgver}_amd64.AppImage"
 source=("${_appimage}::https://github.com/CS2200/CircuitSimPlusPlus/releases/download/v${pkgver}/${_appimage}" "circuitsimplusplus.desktop")
-sha256sums=('e0bf7ae9def69cc5d10c6254367c7e1241059ecb492d90040cc97194a4e1fa3e'
+sha256sums=('56f44fbd34c3facd28e66e4b33ba848c5a7f3751dcd3bef0917859e1863c8513'
   '2517681bb748f8d232ebc2f9ec2a76e234563a34f4e46ddf548a4db0730dd188')
 
 prepare() {
