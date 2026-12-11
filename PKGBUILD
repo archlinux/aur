@@ -1,13 +1,13 @@
 # Maintainer: Roland Plüss <roland@dragondreams.ch>
 pkgname=('democap')
 pkgbase=democap
-pkgver=1.10
+pkgver=1.12
 pkgrel=1
 pkgdesc="Drag[en]gine motion capture using VR hardware"
 arch=('any')
 url="https://dragondreams.ch/index.php/democap"
 license=('GPL-3.0-only')
-depends=('dragengine'
+depends=('dragengine>=1.35.1'
          'hicolor-icon-theme'
          'xdg-utils')
 makedepends=('git'
@@ -16,8 +16,8 @@ _tag="v${pkgver}"
 _delgaVersion="${pkgver}"
 source=("${pkgname}-${pkgver}::git+https://github.com/LordOfDragons/democap.git#tag=$_tag"
         "https://github.com/LordOfDragons/democap/releases/download/v$_delgaVersion/DEMoCap-$_delgaVersion.delga")
-sha256sums=('ea3f847fd675d6046b8d8ff1d7f3c9e648eee271bd28bb9c434f70fa32cbf5b4'
-            '44f7068d0c47fd405414d30d8bc6751211c4f271a97505c285b4d6b2ca537e88')
+sha256sums=('6bdade5bdeb5476ab75f9b3cbc627a05a5c58d62338f06b4b15b13cba7f8b970'
+            'c91a85836056716010f50b0249a333aa0da06f1cc34571c8212d1a2946232d56')
 # Roland Plüss (roland@dragondreams.ch)
 # DragonDreams Build Bot (buildbot@dragondreams.ch)
 validpgpkeys=('E0ECD22F5F70777588450034446C9C667CFC1DF3'
