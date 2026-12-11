@@ -1,7 +1,7 @@
 pkgbase = krita-ai-diffusion
 	pkgdesc = Streamlined interface for generating images with AI in Krita. Inpaint and outpaint with optional text prompt, no tweaking required
-	pkgver = 1.54.0pre
-	pkgrel = 2
+	pkgver = 2.0.0beta
+	pkgrel = 1
 	url = https://github.com/Acly/krita-ai-diffusion
 	install = krita-ai-diffusion.install
 	arch = any
@@ -13,9 +13,9 @@ pkgbase = krita-ai-diffusion
 	depends = krita
 	depends = python-pyqt6
 	depends = qt6-imageformats
-	source = krita-ai-diffusion::git+https://github.com/Acly/krita-ai-diffusion.git#tag=v1.54.0-pre
+	source = krita-ai-diffusion::git+https://github.com/Acly/krita-ai-diffusion.git#tag=v2.0.0-beta
 	source = disable-self-update.patch
-	sha256sums = 4bd11be2d2634ccbd917f3274b9e61d43e78a26c1fc37c200050211e0df791ad
+	sha256sums = 7e2bd7592dffa039e7a39362dc2b5d45b9d659a1c63bad9e47efefeeffbb2312
 	sha256sums = a96809961a030a55159c60b8664897dd7cc50a96cb8f4d3c497fdff908910084
 
 pkgname = krita-ai-diffusion
