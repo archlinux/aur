@@ -1,6 +1,6 @@
 pkgbase = bindle-bin
 	pkgdesc = Fresh-install setup wizard and system updater (bindleUP) for Arch Linux (prebuilt)
-	pkgver = 0.1.102
+	pkgver = 0.1.105
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/bindle
 	arch = x86_64
@@ -20,13 +20,13 @@ pkgbase = bindle-bin
 	optdepends = snapper: a snapshot before each apply or update, and undo
 	optdepends = libnotify: the daily update-check notification
 	optdepends = uq: Bindle's page in uQ Settings (setup, updates, history)
-	provides = bindle=0.1.102
+	provides = bindle=0.1.105
 	conflicts = bindle
 	conflicts = uq<0.3.41
-	noextract = bindle-0.1.102-1-x86_64.pkg.tar.zst
+	noextract = bindle-0.1.105-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = bindle-0.1.102-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/bindle/releases/download/v0.1.102/bindle-0.1.102-1-x86_64.pkg.tar.zst
-	sha256sums = 683973df9101cdb1cf8c5a0644e9c4abd37c6cad3418391ee9bd243a2c4f6326
+	source = bindle-0.1.105-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/bindle/releases/download/v0.1.105/bindle-0.1.105-1-x86_64.pkg.tar.zst
+	sha256sums = ec7dd0f9f61f0b2cd2824ca6025a56ebc1d08ebaed8a50faaed6ef6ce481e808
 
 pkgname = bindle-bin
