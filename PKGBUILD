@@ -1,14 +1,14 @@
 # Maintainer: Bernardo Pinto Gomes <bernardopgomes@hotmail.com>
 # Release package: builds the tagged source archive.
 pkgname=bitter-browser
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='Focused, native web browser for the Linux desktop'
 arch=('x86_64')
 url='https://browser.bebitterbebetter.com.br/'
 license=('MPL-2.0')
-depends=('dconf' 'glib2' 'glibc' 'gtk4' 'hicolor-icon-theme' 'libadwaita' 'libgcc' 'libsoup3' 'pango' 'webkitgtk-6.0')
-optdepends=('gst-plugins-good: VP9, WebM and Opus video, as used by YouTube'
+depends=('dconf' 'glib2' 'glibc' 'gtk4' 'hicolor-icon-theme' 'libadwaita' 'libgcc' 'libsoup3' 'pango' 'webkitgtk-6.0' 'gstreamer' 'gst-plugins-base-libs')
+optdepends=('gst-plugins-good: VP9, WebM and Opus video, as used by YouTube, and videos of automated tabs'
             'gst-plugins-bad: Media Source Extensions demuxers and AV1 decoding'
             'gst-libav: H.264 and AAC video'
             'gst-plugin-va: hardware video decoding on Intel and AMD graphics'
@@ -22,7 +22,7 @@ conflicts=('bitter-browser-bin' 'bitter-browser-git')
 options=('!lto')
 # The release asset, not GitHub's generated archive, whose checksum is not stable.
 source=("https://github.com/bernardopg/bitter-browser/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('adabcd5cf9804a4c1dfa41202fcc9e7a675762e4c5850ca1529bb59acaa70326')
+sha256sums=('1fe85b45b455ef8f8ec32e6084665bdd5893b1ffa75c0b859f505d15a47692a6')
 
 prepare() {
     cd "$pkgname-$pkgver"
