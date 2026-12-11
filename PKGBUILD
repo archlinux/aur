@@ -53,4 +53,5 @@ package() {
   cd "${srcdir}/${_pkgname}/build"
   make DESTDIR="${pkgdir}" install
   install -Dm755 "${srcdir}/Azure2.sh" "${pkgdir}/etc/profile.d/Azure2.sh"
+  ln -s /opt/Azure2/bin/AZURE2 ${pkgdir}/opt/Azure2/bin/Azure2
 }
