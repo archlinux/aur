@@ -1,6 +1,6 @@
 pkgbase = soroi-moorings-bin
 	pkgdesc = Every dev server that runs on this computer: project, port, page title and state, with Rosé Pine themes (prebuilt binary)
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = soroi-moorings-bin
 	provides = soroi-moorings
 	conflicts = soroi-moorings
 	options = !debug
-	source_x86_64 = moorings-0.4.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/moorings-v0.4.0/moorings-v0.4.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = d22f7ef355f0f5791950048d419740bf32117f539c5f5e4cdff91904977978ca
+	source_x86_64 = moorings-0.4.1-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/moorings-v0.4.1/moorings-v0.4.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 2595fdea013357f284b4148f7fad5a06d85eb12fc1a02dc89ed7f2307fe8449f
 
 pkgname = soroi-moorings-bin
