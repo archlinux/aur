@@ -1,8 +1,9 @@
 # Original Maintainer: bko <aur at bil dot co dot ua>
 # Maintainer: higorslva <higor.slva at outlook dot com>
+# Contributor: Juan Francisco Miranda <aurarchlinux.sleek355 at passfwd dot com>
 
 pkgname=pgadmin4-server-bin
-pkgver=9.19
+pkgver=9.20
 pkgrel=1
 pkgdesc='The core server package for pgAdmin (binary from Debian). pgAdmin is the most popular administration platform for PostgreSQL.'
 arch=('x86_64')
@@ -20,8 +21,8 @@ source=(
 )
 
 # Real SHA256 of the pinned requirements file (maintained by the update script)
-sha256sums=('31bb45844e179ca8979b14fccf49d59c17b7febd40061c47175443a1d35f8186'
-            '5c3ad14b55a8694ea490e8d941edae70de89b6b85cc21f0711e68e735691ad68')
+sha256sums=('c0c43dd3dacfaa751d3c9911073086a163ac04c180f6c6eface342d0553095b9'
+            'c06a2e89776158160f3ad9decd63c0c194c5185d148cb3022445c58c8e9e3706')
 
 prepare() {
   msg2 "Extracting the debian package..."
