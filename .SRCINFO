@@ -1,0 +1,18 @@
+pkgbase = tui-tools-launcher
+	pkgdesc = Terminal UI launcher and manager for Linux sysadmin TUI utilities
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://github.com/tui-tools/tui-tools
+	arch = x86_64
+	groups = tui-suite
+	license = MIT
+	makedepends = go>=1.27
+	depends = glibc
+	provides = tui-tools
+	conflicts = tui-tools
+	options = !strip
+	options = !debug
+	source = tui-tools-0.4.0.tar.gz::https://github.com/tui-tools/tui-tools/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = 97cfaf84e8f9f4b788f99757396f2cc6affa2d7062b41f82eacb5532a90131e0
+
+pkgname = tui-tools-launcher
