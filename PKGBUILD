@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_gitname}-bin
 pkgdesc="Lazygit for SVN - a fast, keyboard-driven TUI for SVN"
 
-pkgver=1.7.9
+pkgver=1.7.11
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,10 +29,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
-sha256sums=('5d22c5cd7de1ea232bf6fe7277b88a265c80213df7f7135147d5389288979617'
+sha256sums=('67080a0ea6b900988bb486ec42093cb10dcace61cfc85c071f2acdd8db583401'
             'fa0744b49963fef94ca4dcce4d4dc94b9ea7d86849675f2b411c373fe5cc1aa7')
-sha256sums_x86_64=('f809f7b66e70a9a780151150d9293d8d26917fafce9516dcae8196ea469dbf5c')
-sha256sums_aarch64=('434eb17caebf27fa6b132d26e317f00036bc28c0325fe9abd6c3d8fabcfc1220')
+sha256sums_x86_64=('3715281fd119b022b26eaa2120a954b2bad25a633231a52540b394cb4a898ccd')
+sha256sums_aarch64=('828ac1ded798e5befaa9289b7b323f39c036eed0ef75062a1ff7d063e89b2cbc')
 
 
 package() {
