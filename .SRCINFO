@@ -1,6 +1,6 @@
 pkgbase = pgstream
 	pkgdesc = PostgreSQL replication with DDL changes
-	pkgver = 1.6.0
+	pkgver = 1.7.0
 	pkgrel = 1
 	url = https://github.com/xataio/pgstream
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = pgstream
 	makedepends = go
 	depends = glibc
 	depends = postgresql-libs
-	source = pgstream-1.6.0.tar.gz::https://github.com/xataio/pgstream/archive/refs/tags/v1.6.0.tar.gz
-	sha256sums = 4b9cf2c14d4f448b265bddf259da1ae79da58099e8257670bd47f7d225a821dd
+	source = pgstream-1.7.0.tar.gz::https://github.com/xataio/pgstream/archive/refs/tags/v1.7.0.tar.gz
+	sha256sums = 56a294ecc508d0eb708b99ac984580575871a504785d777b3f04c4c044dd0bea
 
 pkgname = pgstream
