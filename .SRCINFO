@@ -1,18 +1,18 @@
 pkgbase = fleet-cli-bin
 	pkgdesc = Deploy workloads from Git to large fleets of Kubernetes clusters (prebuilt)
-	pkgver = 0.17.0
+	pkgver = 0.17.1
 	pkgrel = 1
 	url = https://github.com/rancher/fleet
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
-	provides = fleet-cli=0.17.0
+	provides = fleet-cli=0.17.1
 	conflicts = fleet-cli
 	conflicts = fleet
 	conflicts = fleet-rust-git
-	source_x86_64 = fleet-0.17.0-linux-amd64::https://github.com/rancher/fleet/releases/download/v0.17.0/fleet-linux-amd64
-	sha256sums_x86_64 = 8796b459aa8940bd69a942e70def8b3d4cfafa1b978ce75e3a93c37e419e93a1
-	source_aarch64 = fleet-0.17.0-linux-arm64::https://github.com/rancher/fleet/releases/download/v0.17.0/fleet-linux-arm64
-	sha256sums_aarch64 = 4607272456d9e4ab86478f42e63aa1db045cac9ed4a7f0f0144b2762721267f2
+	source_x86_64 = fleet-0.17.1-linux-amd64::https://github.com/rancher/fleet/releases/download/v0.17.1/fleet-linux-amd64
+	sha256sums_x86_64 = a54218f2cceb1f0e4a8b3f4bb98773c80cccf19cdeabc16b6a1d65ba08b12d68
+	source_aarch64 = fleet-0.17.1-linux-arm64::https://github.com/rancher/fleet/releases/download/v0.17.1/fleet-linux-arm64
+	sha256sums_aarch64 = e1e3f5fdd35a0e6a192163cae1a714248ab93d6d0a156205fe22ca43f56b0902
 
 pkgname = fleet-cli-bin
