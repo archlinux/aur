@@ -1,0 +1,37 @@
+
+post_install() {
+    printf '%s\n' \
+        '' \
+        '========================================' \
+        ' BixSync has been installed successfully!' \
+        '========================================' \
+        '' \
+        'To enable and start BixSync, run:' \
+        '' \
+        '    systemctl --user enable --now bixsync.service' \
+        '' \
+        'To check its status:' \
+        '' \
+        '    systemctl --user status bixsync.service' \
+        '========================================' \
+        ''
+}
+
+post_upgrade() {
+    printf '%s\n' \
+        '' \
+        '==> BixSync has been upgraded.' \
+        '==> If BixSync is running, restart it with:' \
+        '    systemctl --user restart bixsync.service' \
+        ''
+}
+
+post_remove() {
+    printf '%s\n' \
+        '' \
+        '==> BixSync has been removed.' \
+        '==> If no longer needed, disable its user service with:' \
+        '    systemctl --user disable --now bixsync.service' \
+        ''
+}
+
