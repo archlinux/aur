@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=VIM
-_pkgver=7.3.1
+_pkgver=7.5.1
 pkgname=r-${_pkgname,,}
-pkgver=7.3.1
+pkgver=7.5.1
 pkgrel=1
 pkgdesc='Visualization and Imputation of Missing Values'
 arch=('x86_64')
@@ -53,7 +53,7 @@ optdepends=(
   r-withr
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('a8e7ece0819b811141eaef02cb8669e7724251eccc53375e9e10144010e4c549')
+sha256sums=('7986d1757475b657710f17709d153232e109ba81faf9ebc623b84622418c1e83')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

@@ -1,6 +1,6 @@
 pkgbase = r-vim
 	pkgdesc = Visualization and Imputation of Missing Values
-	pkgver = 7.3.1
+	pkgver = 7.5.1
 	pkgrel = 1
 	url = https://cran.r-project.org/package=VIM
 	arch = x86_64
@@ -44,7 +44,7 @@ pkgbase = r-vim
 	optdepends = r-tinytest
 	optdepends = r-validate
 	optdepends = r-withr
-	source = https://cran.r-project.org/src/contrib/VIM_7.3.1.tar.gz
-	sha256sums = a8e7ece0819b811141eaef02cb8669e7724251eccc53375e9e10144010e4c549
+	source = https://cran.r-project.org/src/contrib/VIM_7.5.1.tar.gz
+	sha256sums = 7986d1757475b657710f17709d153232e109ba81faf9ebc623b84622418c1e83
 
 pkgname = r-vim
