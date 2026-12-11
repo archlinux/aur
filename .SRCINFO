@@ -19,11 +19,11 @@ pkgbase = appofholding-bin
 	optdepends = zsync: delta updates for AppImages that publish .zsync files
 	optdepends = libnotify: desktop notifications from the background updater
 	optdepends = uq: AppImages page, update tile and app-menu actions in the uQ desktop
-	provides = appofholding=0.13.2
+	provides = appofholding=0.13.4
 	conflicts = appofholding
 	conflicts = oysterav<0.5.0
 	conflicts = uq<0.3.41
-	noextract = appofholding-0.13.2-1-x86_64.pkg.tar.zst
+	noextract = appofholding-0.13.4-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
 	source = appofholding-0.13.4-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/appofholding/releases/download/v0.13.4/appofholding-0.13.4-1-x86_64.pkg.tar.zst
