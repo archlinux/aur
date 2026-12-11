@@ -9,8 +9,9 @@ license=('MIT')
 depends=('nodejs>=22' 'himalaya')
 makedepends=('npm')
 optdepends=('xclip: clipboard tool for X11 desktops' 'wl-clipboard: Clipboard tools for Wayland desktops')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f85d60cfb6b9a08350806625683105e0214fd1abe74bdcefdc64393762787703')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz" "UPSTREAM_LICENSE")
+sha256sums=('f85d60cfb6b9a08350806625683105e0214fd1abe74bdcefdc64393762787703'
+            '52ef7ca48ba411603f76a2cb203cff0be8b15810e72699d5d7fd5b9d1aa4744f')
 
 build() {
   cd "$pkgname-$pkgver"
@@ -34,5 +35,5 @@ package() {
   ln -s "/usr/lib/$pkgname/dist/cli/index.js" "$pkgdir/usr/bin/$pkgname"
   install -Dm644 man/man1/*.1 -t "$pkgdir/usr/share/man/man1/"
   install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/README.md"
-  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$srcdir/UPSTREAM_LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
