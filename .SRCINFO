@@ -1,0 +1,35 @@
+pkgbase = arche-agentic-core
+	pkgdesc = Local agent runtimes and opt-in inference units
+	pkgver = 2.0.0
+	pkgrel = 4
+	url = https://github.com/archelinux/archelinux
+	arch = any
+	license = GPL-3.0-only
+	makedepends = python
+	makedepends = go
+	makedepends = uv
+	makedepends = bun
+	makedepends = cargo-binstall
+	makedepends = ast-grep
+	makedepends = tree-sitter-cli
+	optdepends = ollama: local model inference
+	optdepends = llama.cpp: GGUF inference server
+	source = config-0::https://raw.githubusercontent.com/archelinux/archelinux/4e9930202e5288a3295de256e4cc2bf3e5b62be6/pkgs/arche-agentic-core/files/usr/lib/systemd/user/ollama.service
+	source = config-1::https://raw.githubusercontent.com/archelinux/archelinux/4e9930202e5288a3295de256e4cc2bf3e5b62be6/pkgs/arche-agentic-core/files/usr/lib/systemd/user/llama-server.service
+	source = config-2::https://raw.githubusercontent.com/archelinux/archelinux/4e9930202e5288a3295de256e4cc2bf3e5b62be6/airootfs/etc/skel/.config/arche/llama-server.env
+	sha256sums = a9476193df799047b302de060c17c8bff72a0e8dfea4851d6d3f3b5d082a1cdd
+	sha256sums = 43446fd9661325bbf7bf8c822fdf66ed9f74603b8001330627f70bd12c4349dc
+	sha256sums = d02ecc9cdcdc9be7f6773e3d5392207da17f639bbe8fa08fc66edfcec57d7ab2
+
+pkgname = arche-agentic-core
+	depends = arche-inference-defaults
+	depends = python
+	depends = go
+	depends = uv
+	depends = bun
+	depends = cargo-binstall
+	depends = ast-grep
+	depends = tree-sitter-cli
+
+pkgname = arche-inference-defaults
+	pkgdesc = Opt-in user services for local model servers
