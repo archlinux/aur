@@ -2,9 +2,9 @@
 
 pkgbase=dm-tools-appimage
 pkgname=(dm-tools-appimage)
-_tagname=2.2.2.2-hotfix
+_tagname=2.2.4.0
 pkgver=${_tagname//-/+}
-pkgrel=2
+pkgrel=1
 pkgdesc="DM-USB2FDCAN (Damiao 达妙) host computer software supports DM-USB2FDCAN series CAN cards"
 arch=('x86_64')
 url="https://github.com/dmBots/motor-debugging-tool"

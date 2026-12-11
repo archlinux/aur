@@ -1,7 +1,7 @@
 pkgbase = dm-tools-appimage
 	pkgdesc = DM-USB2FDCAN (Damiao 达妙) host computer software supports DM-USB2FDCAN series CAN cards
-	pkgver = 2.2.2.2+hotfix
-	pkgrel = 2
+	pkgver = 2.2.4.0
+	pkgrel = 1
 	url = https://github.com/dmBots/motor-debugging-tool
 	arch = x86_64
 	license = LGPL-3.0-only AND LicenseRef-scancode-commercial-license
