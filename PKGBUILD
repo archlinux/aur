@@ -1,7 +1,7 @@
 # Contributor: Carlos Aznarán <caznaranl@uni.pe>
 # Contributor: Jameson Pugh <imntreal@gmail.com>
 pkgname=jaxb-api
-pkgver=4.0.5
+pkgver=4.0.6
 pkgrel=1
 pkgdesc="Java Architecture for XML Binding (JAXB) API"
 arch=(any)
@@ -10,7 +10,7 @@ license=(BSD-3-Clause)
 depends=(java-runtime)
 makedepends=(java-environment maven)
 source=(${pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz)
-sha512sums=('b3fe128ed240c61034035b977225639788b495a107929e59ee500dee319321875b573afd6efbcd1ecd1bcb08270429956292eb2daca6bd73474ca9f25ed13540')
+sha512sums=('7f2c8fa0daaa0789e660b5772f5752c90d1f4284e3b59212d08af1ab479939e42879657772b0dea8cb629e559e46265cab174fb2f4b46dcd260d71bc6280d283')
 _M2_REPO=$(mktemp -d)
 
 build() {
