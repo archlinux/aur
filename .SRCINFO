@@ -1,20 +1,21 @@
 pkgbase = altus-bin
 	pkgdesc = Desktop client for WhatsApp Web with themes, notifications and multiple account support.
-	pkgver = 5.9.0
+	pkgver = 5.10.0
 	pkgrel = 1
 	url = https://github.com/amanharwara/altus
 	arch = x86_64
 	license = GPL-3.0-only
+	makedepends = imagemagick
 	depends = electron45
-	provides = altus=5.9.0
+	provides = altus=5.10.0
 	conflicts = altus
 	options = !strip
 	options = !emptydirs
-	source = altus-5.9.0-x86_64.AppImage::https://github.com/amanharwara/altus/releases/download/5.9.0/Altus-5.9.0.AppImage
+	source = altus-5.10.0-x86_64.AppImage::https://github.com/amanharwara/altus/releases/download/5.10.0/Altus-5.10.0.AppImage
 	source = altus.js
 	source = altus.sh
-	sha256sums = 275a9d2937ea849edf4723f7c93c7255e00f7fa9e572c9b3bc0cda46beffe676
-	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = 31ff0ab81fdeb79a24e09b0df64c4de49a8325c4734862ea09f54e8ea73540e9
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = altus-bin
