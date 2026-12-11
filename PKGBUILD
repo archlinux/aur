@@ -1,7 +1,7 @@
 # Maintainer: Carlos Aznarán <caznaranl@uni.pe>
 _base=adaptive
 pkgname=python-${_base}
-pkgver=1.6.0
+pkgver=1.6.1
 pkgrel=1
 pkgdesc="Parallel active learning of mathematical functions"
 arch=(x86_64)
@@ -11,7 +11,7 @@ depends=(python-cloudpickle python-loky python-scipy python-sortedcollections py
 makedepends=(python-build python-installer python-setuptools python-wheel)
 checkdepends=(python-pytest-cov python-flaky)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('1584429c867ba3752f70b045805c3f08b899ab285f902e76722720e0d641426badf0922e0369ae23a1c9781d568c973e9e46af085bc20d16491b7209ba76aad8')
+sha512sums=('84bb045eff1ce3ab6997f237874d444e877a33141b2cef86fbaa327412f2df91821ae97271434ef6dbd6a53ebfc333569a915e5210051c2163fceec656f509cf')
 
 build() {
   cd ${_base}-${pkgver}

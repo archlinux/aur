@@ -1,6 +1,6 @@
 pkgbase = python-adaptive
 	pkgdesc = Parallel active learning of mathematical functions
-	pkgver = 1.6.0
+	pkgver = 1.6.1
 	pkgrel = 1
 	url = https://github.com/python-adaptive/adaptive
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = python-adaptive
 	depends = python-scipy
 	depends = python-sortedcollections
 	depends = python-versioningit
-	source = adaptive-1.6.0.tar.gz::https://github.com/python-adaptive/adaptive/archive/v1.6.0.tar.gz
-	sha512sums = 1584429c867ba3752f70b045805c3f08b899ab285f902e76722720e0d641426badf0922e0369ae23a1c9781d568c973e9e46af085bc20d16491b7209ba76aad8
+	source = adaptive-1.6.1.tar.gz::https://github.com/python-adaptive/adaptive/archive/v1.6.1.tar.gz
+	sha512sums = 84bb045eff1ce3ab6997f237874d444e877a33141b2cef86fbaa327412f2df91821ae97271434ef6dbd6a53ebfc333569a915e5210051c2163fceec656f509cf
 
 pkgname = python-adaptive
