@@ -1,6 +1,6 @@
 pkgbase = oxideterm-bin
 	pkgdesc = AI-native workspace for local shells and remote machines.Zero Webview, zero OpenSSL, zero telemetry, and no app subscription.
-	pkgver = 2.5.1
+	pkgver = 2.5.2
 	pkgrel = 1
 	url = https://oxideterm.app/
 	arch = aarch64
@@ -15,11 +15,11 @@ pkgbase = oxideterm-bin
 	depends = libxkbcommon-x11
 	depends = libappindicator
 	depends = libayatana-appindicator
-	provides = oxideterm=2.5.1
+	provides = oxideterm=2.5.2
 	conflicts = oxideterm
-	source_aarch64 = oxideterm-2.5.1-aarch64.deb::https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v2.5.1/OxideTerm_2.5.1_linux_arm64.deb
-	sha256sums_aarch64 = f2db6336f12f593be52d3286b598df31a4a3898f8f72c9383caabc8d05052123
-	source_x86_64 = oxideterm-2.5.1-x86_64.deb::https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v2.5.1/OxideTerm_2.5.1_linux_x64.deb
-	sha256sums_x86_64 = 28a9ded70b9f4fc9b5fbefa285fa4ac154f296993eedb989b6191f91350ce9d9
+	source_aarch64 = oxideterm-2.5.2-aarch64.deb::https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v2.5.2/OxideTerm_2.5.2_linux_arm64.deb
+	sha256sums_aarch64 = 5bfbb17396daf7c00762c18ede81f91b4443b9a7b9f3c663186212103b00028e
+	source_x86_64 = oxideterm-2.5.2-x86_64.deb::https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v2.5.2/OxideTerm_2.5.2_linux_x64.deb
+	sha256sums_x86_64 = b726e4ea73e770ac691cf757aee63264ccd4acb39113ba74bd60761d85a00573
 
 pkgname = oxideterm-bin
