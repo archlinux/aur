@@ -7,13 +7,13 @@
 # then push to the AUR repo.
 
 pkgname=ttymap
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Scriptable globe for the terminal — Mapbox Vector Tiles rendered as Unicode Braille'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Kohei-Wada/ttymap'
 license=('MIT' 'Apache-2.0')
-depends=('gcc-libs' 'openssl')
+depends=('gcc-libs' 'git' 'openssl')
 makedepends=('cargo')
 # mlua compiles Lua 5.4 from vendored C sources. Under makepkg's
 # default `lto` option that C code is built with -flto=auto, so the
@@ -21,7 +21,7 @@ makedepends=('cargo')
 # lua_* symbol comes back undefined at link time.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b94d58e862b71a6c40180e634f209317a909cd1623c55246f26d6d40abb5f339')
+sha256sums=('250c0b13ea3bac28793b2b1a48b0c5c83f121b2cdafb7a53eb6fcef6a50839f9')
 
 prepare() {
   cd "$pkgname-$pkgver"
