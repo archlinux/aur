@@ -3,7 +3,7 @@
 _pkgauthor="Duecki1"
 _pkgname="CalibRaw"
 pkgname="${_pkgname,,}-bin"
-pkgver=1.5.1
+pkgver=1.6.0
 pkgrel=1
 pkgdesc="CalibRaw is a fast, non-destructive, GPU-accelerated RAW photo editor"
 
@@ -20,8 +20,8 @@ conflicts=("${pkgname%-bin}")
 source_x86_64=("$url/releases/download/v${pkgver}/${_pkgname}-${arch[0]}.AppImage")
 source_aarch64=("$url/releases/download/v${pkgver}/${_pkgname}-${arch[1]}.AppImage")
 
-sha256sums_x86_64=('323e34967b29d7989ce280d0f2a0e1d65e50362e2faa0a7a39d23306b4bd1820')
-sha256sums_aarch64=('eb49087714110c04c5c28d5c8fe9f9b9c4f4c5674c75e6e87a5e4230228a2cfb')
+sha256sums_x86_64=('410171b48c5eb711c4a0b176e76201c579653f2edc53d00094ac590e473d3157')
+sha256sums_aarch64=('4d5edc4ce5d189c13213204c24d9f04866ebd0e79a9f98a646b26ab953b81eb5')
 
 _appimagefile="${_pkgname}-${CARCH}.AppImage"
 _root='squashfs-root'
