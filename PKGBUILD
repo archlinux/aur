@@ -31,7 +31,8 @@ build() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
-  # The editor checks GitHub releases for updates and installs this package.
+  # The editor checks GitHub releases. Its Update button opens a terminal
+  # that runs your AUR helper (yay -S massiveeq) for you to confirm.
   export MASSIVEEQ_UPDATE_CHANNEL=release
   # The desktop packages only; the workspace also holds the Android library.
   cargo build --release --frozen \
