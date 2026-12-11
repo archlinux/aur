@@ -4,7 +4,7 @@ _appauthor="tqdm"
 _appname="envwrap"
 
 pkgname="python-${_appname}"
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc="Override parameter defaults via environment variables & config files"
 
@@ -19,7 +19,7 @@ makedepends=('git' 'python-setuptools-scm' 'python-toml' 'python-build' 'python-
 depends=('python' 'python-toml' 'python-yaml' 'python-platformdirs')
 
 source=("$pkgname::git+${_url_github}#tag=v${pkgver}")
-sha256sums=('eac3342257c46025afc67d80b661642e7a8559f4f225053c6fef7d632c16b400')
+sha256sums=('0fab3a893658139cc6b89aa88c69ea44b6d2ddaf571ba55223ac4d2aeeb9c20e')
 
 build() {
     cd "${pkgname}/"
