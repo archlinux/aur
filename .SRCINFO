@@ -1,0 +1,17 @@
+pkgbase = tui-tailscale
+	pkgdesc = Terminal UI for self-hosted Headscale and Tailscale nodes
+	pkgver = 1.1.3
+	pkgrel = 1
+	url = https://github.com/tui-tools/tui-tailscale
+	arch = x86_64
+	groups = tui-tools
+	license = MIT
+	makedepends = go>=1.27
+	depends = glibc
+	optdepends = tailscale: Tailscale client daemon
+	options = !strip
+	options = !debug
+	source = tui-tailscale-1.1.3.tar.gz::https://github.com/tui-tools/tui-tailscale/archive/refs/tags/v1.1.3.tar.gz
+	sha256sums = 12b54a6eeea697b2339226f81b5508cb17e4b61882537fd17d9b610c753ed85d
+
+pkgname = tui-tailscale
