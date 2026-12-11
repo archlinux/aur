@@ -1,0 +1,30 @@
+pkgbase = digital-fish-tank-git
+	pkgdesc = A living alien ecosystem with Vulkan graphics and desktop wallpaper modes
+	pkgver = 0.5.2.r0.gde77023
+	pkgrel = 1
+	url = https://github.com/rabfulton/digital-fish-tank
+	arch = x86_64
+	license = MIT
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = pkgconf
+	makedepends = git
+	makedepends = shaderc
+	makedepends = vulkan-headers
+	makedepends = wayland-protocols>=1.31
+	depends = gcc-libs
+	depends = glibc
+	depends = sdl2
+	depends = sdl2_ttf
+	depends = vulkan-icd-loader
+	depends = libx11
+	depends = libxext
+	depends = wayland>=1.20
+	depends = ttf-dejavu
+	optdepends = vulkan-driver: a Vulkan driver for your GPU
+	provides = digital-fish-tank
+	conflicts = digital-fish-tank
+	source = digital-fish-tank::git+https://github.com/rabfulton/digital-fish-tank.git#branch=main
+	sha256sums = SKIP
+
+pkgname = digital-fish-tank-git
