@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=LarpCity Settings
+Name[zh_CN]=LarpCity 设置
+GenericName=LarpCity Configuration
+GenericName[zh_CN]=LarpCity 配置
+Comment=Proton version, MangoHud, graphics settings and the Steam library entry
+Comment[zh_CN]=Proton 版本、MangoHud、画质设置与 Steam 库导入
+Exec=larpcity-config
+Icon=larpcity
+Terminal=false
+Categories=Settings;Game;
+Keywords=LarpCity;Proton;MangoHud;
+StartupNotify=false
