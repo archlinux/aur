@@ -1,9 +1,9 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from SubQ Savant 1.4 Free.
+# Created with assistance from Hy4 flash.
 
 pkgname=b4-bin
 pkgver=1.95.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Network packet processor with a friendly UI for circumventing Deep Packet Inspection (DPI) systems"
 arch=('x86_64' 'i686' 'aarch64' 'riscv64' 'loong64' 'ppc64' 'ppc64le' 's390x')
 url="https://github.com/DanielLavrushin/b4"
