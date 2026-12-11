@@ -1,4 +1,4 @@
-# Maintainer: Fadilah Riczky (itsmefdil) <friczky@gmail.com>
+# Maintainer: afdulfauzan <magdoarch@gmail.com>
 
 pkgname=termimus-ssh-bin
 _pkgname=termimus
