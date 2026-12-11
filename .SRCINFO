@@ -1,0 +1,14 @@
+pkgbase = circadian-todos
+	pkgdesc = A simple keyboard-first todo manager
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://codeberg.org/wayfarer/Circadian
+	arch = x86_64
+	groups = wayfarer
+	license = GPL-3.0-only
+	depends = python-pyqt6
+	depends = python3
+	source = circadian-todos-0.1.0.zip::https://codeberg.org/wayfarer/Circadian/archive/v0.1.0.zip
+	sha512sums = 1eb8d276355b074588cdb7fb95bb058e75f0bd8541cde6f1856b7b4c85c5869a4aa215e0d9e9f3f58a0cf5f160ec091463829faa08b717ea7fdc885b34866ced
+
+pkgname = circadian-todos
