@@ -10,6 +10,7 @@ pkgbase = ttf-misans-latin-hinted
 	makedepends = python-fonttools
 	makedepends = python-freetype-py
 	makedepends = ttfautohint
+	makedepends = python-skia-pathops
 	provides = ttf-misans-latin
 	conflicts = ttf-misans-latin
 	options = !strip
