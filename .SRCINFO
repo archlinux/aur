@@ -1,10 +1,11 @@
 pkgbase = eusoft-dehelper-bin
 	pkgdesc = Authoritative German dictionary software, an essential tool for German learners.德语助手,权威的德语词典软件,德语学习者必备的工具.
-	pkgver = 13.5.2
+	pkgver = 26.11.4
 	pkgrel = 1
 	url = https://www.godic.net/
 	arch = x86_64
 	license = LicenseRef-custom
+	makedepends = imagemagick
 	depends = nss
 	depends = alsa-lib
 	depends = libdrm
@@ -19,11 +20,11 @@ pkgbase = eusoft-dehelper-bin
 	conflicts = dehelper
 	options = !strip
 	options = !emptydirs
-	source = eusoft-dehelper-13.5.2-x86_64.AppImage::https://static.eudic.net/pkg/dehelper.AppImage
+	source = eusoft-dehelper-26.11.4-x86_64.AppImage::https://static.eudic.net/pkg/dehelper.AppImage?v=26.11.4
 	source = LICENSE.html::https://dict.eudic.net/home/privacy
 	source = eusoft-dehelper.sh
 	sha256sums = 0cd5591bb38397368199e3a22f7975524cf70498ca98c8b5996daf0d95c91e02
-	sha256sums = 784242f3284491915024fdf032ae1a5225c7411a02d1e5f449802143a194ed74
+	sha256sums = 149a89836b63a744a78f105f9b9e6758069179fbb7f9e6ac369fcb9a71aa66a4
 	sha256sums = 201a36e0ee0aa94382edf92857d19862c819bb0878f367cdbbf23f2785223031
 
 pkgname = eusoft-dehelper-bin
