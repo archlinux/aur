@@ -1,7 +1,7 @@
 # Maintainer: Maxim Korotkov <maximkorotkov4@gmail.com>
 
 pkgname=anime-games-launcher-bin
-pkgver=2.3.0
+pkgver=2.3.1
 pkgrel=1
 pkgdesc="A launcher for various anime games"
 url="https://github.com/an-anime-team/anime-games-launcher"
@@ -37,7 +37,7 @@ source=(
 )
 
 md5sums=(
-    '05e460f8213e35fe59a354a627173174'
+    '3d7eb33bf2779e1e57697f54bc8dda7d'
     'b0ec5d3121b1b0766a9e53cdd0bc04ee'
     '8b61154766b80f75afa4936ca110dfd1'
 )
