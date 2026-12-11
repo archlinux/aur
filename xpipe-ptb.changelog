@@ -1,4 +1,6 @@
-XPipe 25 marks a major step forward for XPipe. While the previous update v24 was a bit rough with all the vault migrations and other breaking changes (which were very necessary going forward), XPipe 25 sees a lot of the existing features and some new features come together to create a much improved experience. Together with a lot of performance improvements, style improvements, and bug fixes, the vision of XPipe is coming together here. (At least once the initial release bugs are fixed)
+XPipe 25 marks a major step forward for XPipe. While the previous update v24 was a bit rough with all the vault migrations and other breaking changes (which were very necessary going forward), XPipe 25 sees a lot of the existing features and some new features come together to create a much improved experience. Together with a lot of performance improvements, style improvements, and bug fixes, the vision of XPipe is coming together here.
+
+(At least once the initial release bugs are fixed. If you prefer a more stable experience, give it some days to settle down)
 
 ## Agent integration
 
@@ -100,8 +102,6 @@ Furthermore, you can now connect to Hyper-V VMs via an RDP enhanced session thro
 
 Hyper-V RDP enhanced sessions are supported on Windows and with FreeRDP.
 
-RDP connections can now also prompt for an MFA code on launch and append it to the username or password, which is how solutions like AuthLite or xrdp with TOTP expect it. In addition, the Windows RDP integration supports Entra ID sign-in, Remote Credential Guard, and Restricted Admin mode via the additional RDP options `enablerdsaadauth:i:1`, `redirectedauthentication:i:1`, and `restrictedlogon:i:1` respectively.
-
 ## Password manager identity types
 
 Password manager identities can now be configured to retrieve a username + password, a username + SSH key, or all three combined. For password managers that don't store usernames for SSH keys, you can specify the username explicitly. This removes a major roadblock when using some password managers, as they made it unnecessarily difficult to have an identity with a username + key.
@@ -151,7 +151,7 @@ You can now create separate SFTP connection sub-entries for SSH connections to d
 - There is now a setting to choose the date format in the file browser
 - The git vault now tags the vault version for better compatibility checks across different XPipe versions
 - The MCP server setting has been renamed to external MCP server as it is no longer needed for the agent CLI integration
-- Add integration for early access Rex terminal on macOS
+- Add integration for Rex terminal on macOS
 - Terminal startup fails in quick launch mode will now trigger XPipe to perform a full connection attempt on the next try.
   This will fix situations where for example the host key changed but the failure was only present in the terminal
 - The webtop has been updated to support the new features and has seen various bug fixes
