@@ -1,6 +1,6 @@
 pkgbase = termaid
 	pkgdesc = Render Mermaid diagrams in your terminal or Python app
-	pkgver = 0.15.0
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://github.com/fasouto/termaid
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = termaid
 	provides = termaid
 	conflicts = python-termaid
 	replaces = python-termaid
-	source = termaid-0.15.0.tar.gz::https://github.com/fasouto/termaid/archive/refs/tags/v0.15.0.tar.gz
-	sha256sums = 47c7d77547a534e28ac29f89673d770a7338646fa3e985cfa6719b1e189a39c3
+	source = termaid-0.16.0.tar.gz::https://github.com/fasouto/termaid/archive/refs/tags/v0.16.0.tar.gz
+	sha256sums = 449072de0d8cc19d1311e1a0457dcd0c5293e503fa0de1b7dac10588f155d790
 
 pkgname = termaid
