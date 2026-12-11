@@ -1,7 +1,7 @@
 pkgbase = python-discord-ext-voice-recv-git
 	pkgdesc = Experimental voice receive extension for discord.py (Git version)
 	pkgver = r180.ac04ea7
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/imayhaveborkedit/discord-ext-voice-recv
 	arch = any
 	license = MIT
@@ -11,8 +11,9 @@ pkgbase = python-discord-ext-voice-recv-git
 	makedepends = python-wheel
 	makedepends = python-setuptools
 	depends = python
-	depends = python-discord>=2.5
+	depends = python-discord>=2.7
 	depends = python-pynacl
+	depends = python-davey
 	provides = python-discord-ext-voice-recv
 	conflicts = python-discord-ext-voice-recv
 	source = git+https://github.com/imayhaveborkedit/discord-ext-voice-recv.git

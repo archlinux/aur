@@ -1,4 +1,5 @@
 pkg/
 src/
-*.pkg.tar.zst
+discord-ext-voice-recv/
+*.pkg.tar*
 *.whl

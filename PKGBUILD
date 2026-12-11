@@ -2,12 +2,12 @@
 _pkgname=discord-ext-voice-recv
 pkgname=python-discord-ext-voice-recv-git
 pkgver=r180.ac04ea7 # This is a placeholder, pkgver() will update it
-pkgrel=2
+pkgrel=3
 pkgdesc="Experimental voice receive extension for discord.py (Git version)"
 arch=('any')
 url="https://github.com/imayhaveborkedit/discord-ext-voice-recv"
 license=('MIT')
-depends=('python' 'python-discord>=2.5' 'python-pynacl')
+depends=('python' 'python-discord>=2.7' 'python-pynacl' 'python-davey')
 makedepends=('git' 'python-build' 'python-installer' 'python-wheel' 'python-setuptools')
 provides=("python-discord-ext-voice-recv")
 conflicts=("python-discord-ext-voice-recv")
