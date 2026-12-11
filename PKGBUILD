@@ -3,7 +3,7 @@
 
 pkgname=python-open-clip-torch
 _pkgname=open_clip
-pkgver=4.2.2
+pkgver=4.3.0
 pkgrel=1
 pkgdesc="Open source implementation of OpenAI's CLIP (Contrastive Language-Image Pre-training)"
 arch=('any')
@@ -48,7 +48,7 @@ optdepends=(
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/mlfoundations/open_clip/archive/refs/tags/v$pkgver.tar.gz"
         'webdataset-url-list.patch')
-sha256sums=('7852a3d6e4d4d54593f56d38c66ea09570b0d25f3a43f811ab9addaa00405832'
+sha256sums=('2217f85c3f0b21d01db7f1709dec5c66eb5d4196a44d438eade40d0f790cd37e'
             '201c7ffb1ed633b590c21eb1556b8d5d01060927fc19b67494924701f9b0eec7')
 
 prepare() {
@@ -81,7 +81,7 @@ check() {
     # four live model configurations and pretrained checkpoints.
     pytest -v tests/test_hf_model.py::test_poolers
 
-    # Loss and tokenizer suites cover the 4.2.2 changes. The two TikToken
+    # Retain the loss and tokenizer suites. The two TikToken
     # cases download BPE encodings from openaipublic at first use.
     pytest -v tests/test_loss.py tests/test_tokenizer.py \
         --deselect=tests/test_tokenizer.py::test_tiktoken_special_token_controls \
