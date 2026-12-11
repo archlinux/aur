@@ -1,6 +1,6 @@
 pkgbase = lumo-bin
 	pkgdesc = Official desktop client for Lumo, Proton's privacy-first AI assistant
-	pkgver = 0.5.11
+	pkgver = 0.5.12
 	pkgrel = 1
 	url = https://lumo.proton.me
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = lumo-bin
 	provides = lumo
 	conflicts = lumo
 	options = !debug
-	source = Lumo_0.5.11_amd64.deb::https://proton.me/download/lumo/linux/0.5.11/Lumo_0.5.11_amd64.deb
-	sha512sums = ff938727a18e267f7a772683a0b453dc150feced7c168b596654a68af5a9f35224f391e3af24726fbe707875f4a88d0b2418b852356c4718357bc530040132ae
+	source = Lumo_0.5.12_amd64.deb::https://proton.me/download/lumo/linux/0.5.12/Lumo_0.5.12_amd64.deb
+	sha512sums = fb72e0c3f30e81e631b021b63db80057a50c0920b78740fd0710ccdd79db3c79461831fef559691b9748a7af212ec584a9f6bb6b59c9a30c9bf3051a62123639
 
 pkgname = lumo-bin
