@@ -1,7 +1,7 @@
 # Maintainer: Praneeth Ashok Kumar <praneethashok14@gmail.com>
 pkgname=nexus-hub
 _pkgname=nexus
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Productivity hub for KDE Plasma: multi-provider AI chat, system monitor, clipboard history, quick actions and automation"
 arch=('x86_64')
