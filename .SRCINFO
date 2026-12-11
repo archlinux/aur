@@ -1,0 +1,23 @@
+pkgbase = tamasha-git
+	pkgdesc = PotPlayer-style media player for Linux (PyQt6 + libmpv) - git version
+	pkgver = r0.0000000
+	pkgrel = 1
+	url = https://github.com/hoomaanf/tamasha
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = python
+	depends = python-pyqt6
+	depends = python-mpv
+	depends = mpv
+	optdepends = breeze: Breeze widget style and icons on KDE/Plasma
+	optdepends = papirus-icon-theme: alternative icon theme for the control bar
+	optdepends = ffmpeg: clip cutting and thumbnail fallback (planned)
+	optdepends = yt-dlp: play streams from URLs
+	optdepends = uchardet: subtitle encoding detection (planned)
+	provides = tamasha
+	conflicts = tamasha
+	source = tamasha::git+https://github.com/hoomaanf/tamasha.git
+	sha256sums = SKIP
+
+pkgname = tamasha-git
