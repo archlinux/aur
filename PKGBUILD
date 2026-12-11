@@ -2,7 +2,7 @@
 
 _pkgname=moonstone
 pkgname=moonstone-bin
-pkgver=0.11.3
+pkgver=0.11.4
 pkgrel=1
 pkgdesc="Modern, deterministic Lua project environments and package manager written in Zig"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ source=("LICENSE-$pkgver::https://raw.githubusercontent.com/moonstone-sh/$_pkgna
 source_x86_64=("https://github.com/moonstone-sh/$_pkgname/releases/download/v$pkgver/moon-v$pkgver-x86_64-linux-gnu.tar.gz")
 source_aarch64=("https://github.com/moonstone-sh/$_pkgname/releases/download/v$pkgver/moon-v$pkgver-aarch64-linux-gnu.tar.gz")
 sha256sums=('34e0c3e08e21097a322600567c2bd824cd316a2ce34338131ec9a4af20846aac')
-sha256sums_x86_64=('5996d4fb1ec4521aa64759bf24057f073d68f9a24647af110c220d2f1e45dcea')
-sha256sums_aarch64=('57e2c28ca09bee47ca1369b6d5cf499d60a19e93bfe853c6a5857220df00ba2b')
+sha256sums_x86_64=('7a8dd7b66ac4e56a7fc5b3dfa29606fd2f4ac080d093b02da222d0ec4a2f930b')
+sha256sums_aarch64=('2ee37d7f21f7a961e1348a43f1f589608c813f1fec23c455066505661081f61e')
 
 prepare() {
   cd "$srcdir"
