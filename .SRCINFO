@@ -1,6 +1,6 @@
 pkgbase = pen-dev-appimage
 	pkgdesc = Pen: AI-powered design canvas (formerly Pencil) (appimage)
-	pkgver = 2.0.2
+	pkgver = 2.0.3
 	pkgrel = 1
 	url = https://www.pen.dev
 	arch = x86_64
@@ -12,15 +12,15 @@ pkgbase = pen-dev-appimage
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = zlib
-	provides = pen-dev=2.0.2
-	provides = pencil-dev=2.0.2
+	provides = pen-dev=2.0.3
+	provides = pencil-dev=2.0.3
 	conflicts = pen-dev
 	conflicts = pen-dev-bin
 	conflicts = pencil-dev
 	conflicts = pencil-dev-bin
 	conflicts = pencil-dev-appimage
-	noextract = Pen-2.0.2-linux-x86_64.AppImage
-	noextract = Pen-2.0.2-linux-arm64.AppImage
+	noextract = Pen-2.0.3-linux-x86_64.AppImage
+	noextract = Pen-2.0.3-linux-arm64.AppImage
 	options = !strip
 	options = !debug
 	source = pen-dev.desktop
@@ -31,9 +31,9 @@ pkgbase = pen-dev-appimage
 	sha256sums = 5898e0189970c8995fc14978ad9b91483d787d2842a01369e29da928b49cc75a
 	sha256sums = 42b82acedd61dfb095f44aaadbc58b703fabaa1c25d60b6e133231a0c70c8c53
 	sha256sums = c488ed6256fd9663637e95d5e5e8632b523d22e5f873145c76ccf016d409081d
-	source_x86_64 = https://github.com/highagency/pen-desktop-releases/releases/download/v2.0.2/Pen-2.0.2-linux-x86_64.AppImage
-	sha256sums_x86_64 = 78f0fbc98e2128d2a289e85dfab94c90b8c166f70ce366dace17150e6a24bcda
-	source_aarch64 = https://github.com/highagency/pen-desktop-releases/releases/download/v2.0.2/Pen-2.0.2-linux-arm64.AppImage
-	sha256sums_aarch64 = cb8aa56888613bc3d5f8b93c7fc41e6347fcac4a3723938aa123d7e022817104
+	source_x86_64 = https://github.com/highagency/pen-desktop-releases/releases/download/v2.0.3/Pen-2.0.3-linux-x86_64.AppImage
+	sha256sums_x86_64 = 59dfd984bb5becc07a3f09106c327ce3ce87120ef06448c0b67db75d5e6ca8a2
+	source_aarch64 = https://github.com/highagency/pen-desktop-releases/releases/download/v2.0.3/Pen-2.0.3-linux-arm64.AppImage
+	sha256sums_aarch64 = 83bf280a3329e89edb30214c542df690451d197dcf77d77a0d3ee6c9f75c945f
 
 pkgname = pen-dev-appimage
