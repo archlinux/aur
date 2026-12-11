@@ -1,16 +1,16 @@
 pkgbase = conflict
 	pkgdesc = Displays conflicting filenames in your execution path
-	pkgver = 20250930
+	pkgver = 20261208
 	pkgrel = 1
 	url = https://invisible-island.net/conflict/conflict.html
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	depends = glibc
-	source = https://invisible-mirror.net/archives/conflict/conflict-20250930.tgz
-	source = https://invisible-mirror.net/archives/conflict/conflict-20250930.tgz.asc
+	source = https://invisible-mirror.net/archives/conflict/conflict-20261208.tgz
+	source = https://invisible-mirror.net/archives/conflict/conflict-20261208.tgz.asc
 	validpgpkeys = 19882D92DDA4C400C22C0D56CC2AF4472167BE03
-	sha256sums = 0a629a4d23df9f5fb22c2af90778c6da1176f3907b412405f8518a9fdf405f1d
+	sha256sums = 8d2b7cc6c0af236bbccbef9e24d529087f82a0d8f2c673eea548e2cd8a778df8
 	sha256sums = SKIP
 
 pkgname = conflict
