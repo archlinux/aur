@@ -19,6 +19,6 @@ pkgbase = correlation
 	depends = fftw
 	depends = vulkan-icd-loader
 	source = correlation-4.13.0.tar.gz::https://github.com/Isurwars/Correlation/archive/refs/tags/v4.13.0.tar.gz
-	sha256sums = 7b6e96f81e2cca219c502284b921f18077cedabadc24f97f5c354634b07b5a26
+	sha256sums = 7ca6039e10b043c9e58e18abf268e9228f4a0b8ddec5733b43eb8b7b348a0a0a
 
 pkgname = correlation
