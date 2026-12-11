@@ -1,6 +1,6 @@
 pkgbase = scale_tail-bin
 	pkgdesc = System-tray control centre for the Tailscale CLI (prebuilt)
-	pkgver = 0.8.0
+	pkgver = 0.8.2
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/scale_tail
 	install = scale_tail-bin.install
@@ -20,13 +20,13 @@ pkgbase = scale_tail-bin
 	optdepends = polkit: ask once for the admin password that lets you control Tailscale
 	optdepends = nftables: open kill switches for Tailscale while another VPN is on
 	optdepends = uq: Tailscale tile in uQ quick settings instead of the tray
-	provides = scale_tail=0.8.0
+	provides = scale_tail=0.8.2
 	conflicts = scale_tail
 	conflicts = uq<0.3.41
-	noextract = scale_tail-0.8.0-1-x86_64.pkg.tar.zst
+	noextract = scale_tail-0.8.2-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = scale_tail-0.8.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scale_tail/releases/download/v0.8.0/scale_tail-0.8.0-1-x86_64.pkg.tar.zst
-	sha256sums = 4bfadbcec3d70b9b0c3b456f97418d6f6ed866df8211ff7028de4422b6929ab6
+	source = scale_tail-0.8.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scale_tail/releases/download/v0.8.2/scale_tail-0.8.2-1-x86_64.pkg.tar.zst
+	sha256sums = 1d457477b18ade191156193c745dac5d60143dc88b47af700bd80f3a0b68a377
 
 pkgname = scale_tail-bin
