@@ -2,7 +2,7 @@
 
 _pkgname="matlab-mcp-server"
 pkgname="${_pkgname}-bin"
-pkgver=0.16.2
+pkgver=0.17.0
 pkgrel=1
 pkgdesc="Run MATLAB® using AI applications with the official MATLAB MCP Server from MathWorks®"
 arch=(
@@ -14,7 +14,7 @@ license=(
   'BSD-3-Clause'
 )
 depends=(
-  'matlab-release>=R2020b'
+  'matlab-release>=R2021a'
   'sh'
 )
 provides=(
@@ -39,9 +39,9 @@ source_x86_64=(
   "${_pkgsrc}-x86_64::${_url}/releases/download/v${pkgver}/${_pkgname}-linux-x64"
 )
 sha256sums=('baf366fb285ace6191a4abef69f003b3135c16ff9df043b274abaa4edc8df1bf'
-            '54587f19c33dd4c05abf971abc1a3a7240514d8e70d284cbb770d5f523483be8'
+            '6a5283394b1d62001ea2671438c690ee616d4cabb3a63fddc762602ffa7004a8'
             '2cb440d3a47c8ea1ea975d7b15175b87ec31173ab671d073112520d065ec4625')
-sha256sums_x86_64=('00e23e7bc8ec99ff34d7d76f2aed0d93582d4631b598ab0d942bcb6f81ab9828')
+sha256sums_x86_64=('b95c26e319df707c2a7953075d39519849ad1f6f87c23affb86bbba11d1f5a3a')
 
 package() {
   cd "${srcdir}"
