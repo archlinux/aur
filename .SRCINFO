@@ -1,0 +1,36 @@
+pkgbase = kokkos-kernels-rocm-gfx1103
+	pkgdesc = Math kernels (BLAS, sparse, graph, batched) built on Kokkos (with ROCm for GFX1103)
+	pkgver = 5.3.1
+	pkgrel = 1
+	url = https://github.com/kokkos/kokkos-kernels
+	arch = x86_64
+	license = Apache-2.0 WITH LLVM-exception
+	makedepends = cmake
+	makedepends = gcc-fortran
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = libgomp
+	depends = kokkos-rocm-gfx1103
+	depends = hip-runtime-amd
+	depends = rocm-openmp
+	depends = rocblas
+	depends = rocsparse
+	depends = rocsolver
+	depends = magma-hip
+	depends = blas
+	depends = lapack
+	depends = cblas
+	depends = lapacke
+	depends = suitesparse
+	depends = superlu
+	depends = metis
+	provides = kokkos-kernels=5.3.1
+	provides = kokkos-kernels-rocm=5.3.1
+	conflicts = kokkos-kernels
+	conflicts = kokkos-kernels-rocm
+	options = !lto
+	source = kokkos-kernels-5.3.1.tar.gz::https://github.com/kokkos/kokkos-kernels/archive/refs/tags/5.3.1.tar.gz
+	sha256sums = 7812c9923fd3b010c2a8571b7830ebc7638c935c6df8fe7fe53784e1afa515ce
+
+pkgname = kokkos-kernels-rocm-gfx1103
