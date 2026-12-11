@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-cli-bin
 pkgdesc="A cross-platform system information fetching tool written in Rust"
 
-pkgver=1.0.6
+pkgver=1.0.7
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('94a4241a4946ea7abd852ca5575a7017ef1d8db4fec7ce2c21ffc3b11a94ff64')
-sha256sums_aarch64=('27e29fceb167f42c2c13ade1e81ef13f86a6fe3396da2754f1d167fd6c5680a5')
+sha256sums_x86_64=('ed15058cf2581f50ddfbbd5e5e1a6dbdff0bfccf3460db8e7ad1cd41a89297ff')
+sha256sums_aarch64=('814e8aaa8bbcc38c7c7558ddbbc819a6f37b9ad5306fe7734dcd4243a627603e')
 
 
 package() {
