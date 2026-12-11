@@ -36,4 +36,4 @@ package() {
   install -Dm0755 $_realname-$pkgver/target/$CARCH-unknown-linux-gnu/release/spin "$pkgdir"/usr/bin/spin-cli
 }
 
-sha256sums=('91141a86589cd68e52aac00fb7f9c7e18bd56f57aaadb7fcf39d29106ca0048b')
+sha256sums=('66a9c57a52e51f0473f02c0dff09bc23f45906c2028cfc21fa22cee5404d1b17')
