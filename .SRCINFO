@@ -1,22 +1,22 @@
 pkgbase = shuli-bin
 	pkgdesc = Personal Knowledge Management Assistant.Double-chain, table, rich text, high performance, local first.书立，个体知识管理助手,双链、表格、富文本、高性能、本地优先
-	pkgver = 0.13.8
+	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://slinote.com/home
 	arch = aarch64
 	arch = x86_64
 	license = LicenseRef-custom
-	depends = electron45
-	provides = shuli=0.13.8
+	provides = shuli=0.14.0
 	conflicts = shuli
 	options = !emptydirs
 	source = shuli.js
 	source = shuli.sh
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
-	source_aarch64 = shuli-0.13.8-aarch64.deb::https://file.slinote.com/installer/linux-arm/shuli_0.13.8_arm64.deb
-	sha256sums_aarch64 = 1bb9cfc28c8d172f8f8775c0a5531020d10406a10f8fbc667e150a16ad29191e
-	source_x86_64 = shuli-0.13.8-x86_64.deb::https://file.slinote.com/installer/linux/shuli_0.13.8_amd64.deb
-	sha256sums_x86_64 = 7dc3fb66019fe773aea34c37589b699459237ee095f7855010680e5075e61664
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = shuli-0.14.0-aarch64.deb::https://file.slinote.com/installer/linux-arm/shuli_0.14.0_arm64.deb
+	sha256sums_aarch64 = 32a096d7bf753733ee1663cfad297a1f6d2f6477b257d8839934b1406f79fc0f
+	source_x86_64 = shuli-0.14.0-x86_64.deb::https://file.slinote.com/installer/linux/shuli_0.14.0_amd64.deb
+	sha256sums_x86_64 = c827819fe4a686861eda4adbbc99cb837b83c479ed8a1765a5f20709f4aa49f1
 
 pkgname = shuli-bin
+	depends = electron
