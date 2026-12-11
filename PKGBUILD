@@ -1,6 +1,6 @@
 # Maintainer: Patrick Bergner <aur-contact@rldn.de>
 pkgname=pit-bin
-pkgver=2.14.0
+pkgver=2.16.0
 pkgrel=1
 pkgdesc='Work with a directory tree of several git repositories as if it were one'
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ conflicts=('pit')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/pit-$pkgver-linux-amd64.zip")
 source_aarch64=("$url/releases/download/v$pkgver/pit-$pkgver-linux-arm64.zip")
-sha256sums_x86_64=('2ae63a0495de58919c7b6dc7a1eb5c796684bb3905c7c10ae31d90bb1ddc8a30')
-sha256sums_aarch64=('cb3e010c1e1f18bd70528e594a619b31336d849fafeb32077b842161bfed7d5f')
+sha256sums_x86_64=('9c0c82f64cb38422bc978e4880f90dc50e5a5c3b5bb93f9d304d3d0986d51785')
+sha256sums_aarch64=('2494c5262b857bce6b877afe49819051eeda8b7da220c2b1513bbf6e0293350c')
 
 package() {
     cd "pit-$pkgver"
