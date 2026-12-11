@@ -8,7 +8,7 @@ license=("GPL-3.0-only")
 groups=("wayfarer")
 depends=("python-pyqt6" "python3")
 source=("${pkgname}-${pkgver}.zip::${url}/archive/v${pkgver}.zip")
-sha512sums=("1eb8d276355b074588cdb7fb95bb058e75f0bd8541cde6f1856b7b4c85c5869a4aa215e0d9e9f3f58a0cf5f160ec091463829faa08b717ea7fdc885b34866ced")
+sha512sums=("2f10d62cde915685d526fc81a792b4a196e72be2ed9ffefba79a96fffd5c134b85f5bc101f1cd0c247f03a40e2d1e14415d1a7855b3dab79d9e03acc38a5ae26")
 
 package() {
 	install -Dm755 "${srcdir}/circadian/src/circadian.py" "${pkgdir}/usr/bin/circadian-todos"
