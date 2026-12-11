@@ -1,6 +1,6 @@
 pkgbase = sdrtop-git
 	pkgdesc = Terminal monitor for SDR hardware
-	pkgver = 0.8.3.r11.gea6f93a
+	pkgver = 0.8.3.r15.gb6b5655
 	pkgrel = 1
 	url = https://github.com/musithang/sdrtop
 	arch = x86_64
