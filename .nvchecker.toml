@@ -1,0 +1,5 @@
+[fw-fanctrl-gui]
+source = "github"
+github = "jslay88/fw-fanctrl-gui"
+prefix = "v"
+use_max_tag = true

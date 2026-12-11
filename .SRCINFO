@@ -1,0 +1,26 @@
+pkgbase = fw-fanctrl-gui
+	pkgdesc = Graphical fan curve editor and tray controller for fw-fanctrl on Framework laptops
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/jslay88/fw-fanctrl-gui
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = cargo-tauri
+	makedepends = npm
+	makedepends = typescript
+	depends = fw-fanctrl
+	depends = hicolor-icon-theme
+	depends = gtk3
+	depends = dbus
+	depends = glib2
+	depends = gdk-pixbuf2
+	depends = libsoup3
+	depends = webkit2gtk-4.1
+	depends = cairo
+	depends = libgcc
+	depends = glibc
+	source = fw-fanctrl-gui-0.1.1.tar.gz::https://github.com/jslay88/fw-fanctrl-gui/archive/refs/tags/v0.1.1.tar.gz
+	sha256sums = b68901eed8f76c5ca11a802807a4390891193330b6c486e801f1d08562f37ed3
+
+pkgname = fw-fanctrl-gui
