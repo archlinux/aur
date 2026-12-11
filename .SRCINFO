@@ -1,7 +1,7 @@
 pkgbase = python-amdsmi
 	pkgdesc = AMD System Management Interface (AMDSMI) Python bindings
 	pkgver = 27.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ROCm/rocm-systems/tree/develop/projects/amdsmi
 	arch = x86_64
 	license = MIT
