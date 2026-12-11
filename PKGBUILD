@@ -8,7 +8,7 @@
 # tarball checksum below.
 
 pkgname=tuxmix
-pkgver=0.3.18
+pkgver=0.3.19
 pkgrel=1
 pkgdesc="Open-source TotalMix replacement for RME audio interfaces on Linux"
 arch=('x86_64')
@@ -34,7 +34,7 @@ options=('!lto')
 # GitHub names the archive after the repo's real casing (TuxMix-*),
 # not the lowercase pkgname — build()/package() cd into that below.
 source=("${url}/archive/v${pkgver}/TuxMix-${pkgver}.tar.gz")
-sha256sums=('877f1b363fe6e08840b828052c4f746a43e6fbe085b8357a7787ae03079da198')
+sha256sums=('b5b62e507027173b3e2627a29df428170836c3b34cdaf569c9477034c0550a90')
 
 build() {
     cd "${srcdir}/TuxMix-${pkgver}"
