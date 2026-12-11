@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 # Contributor: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=veyon-bin
-pkgver=4.11.6
+pkgver=4.11.7
 pkgrel=1
 pkgdesc="Cross-platform computer monitoring and classroom management."
 arch=('x86_64')
@@ -24,7 +24,7 @@ depends=(
 	'qt6-base'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}.0-ubuntu.26.04_amd64.deb")
-sha256sums=('70901a8818ab6ffeed59ebfbcca762ee84eb2d3f06720f38b9363a2b7eb8b315')
+sha256sums=('9db9789299a6aa9d166e6d231e40dc424389ac3c265b045c1d90bb66781a4e11')
 prepare() {
 	bsdtar -xf "${srcdir}/data."*
 	sed -i "s/\/usr\/bin\///g" "${srcdir}/usr/share/applications/${pkgname%-bin}-"{master,configurator}.desktop
