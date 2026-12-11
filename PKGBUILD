@@ -2,12 +2,13 @@
 
 pkgname=tui-systemd
 pkgver=1.0.3
-pkgrel=1
+pkgrel=3
 pkgdesc="Terminal UI for systemd units, journals, timers, and boot times"
 arch=('x86_64')
 url="https://github.com/tui-tools/tui-systemd"
 license=('MIT')
-groups=('tui-tools')
+groups=('tui-suite')
+groups=('tui-suite')
 depends=('glibc')
 makedepends=('go>=1.27')
 options=('!strip' '!debug')
