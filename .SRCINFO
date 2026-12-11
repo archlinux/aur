@@ -1,6 +1,6 @@
 pkgbase = sonda-bin
 	pkgdesc = Debugger, disassembler and decompiler for native binaries (binary release)
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/M0Rf30/sonda
 	arch = x86_64
@@ -23,9 +23,9 @@ pkgbase = sonda-bin
 	conflicts = sonda
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/M0Rf30/sonda/releases/download/0.2.0/sonda-0.2.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 4ab00bc2bed9155c6fb9a1630e6021e8f50a8ed37c063a36214e3e979c0489b2
-	source_aarch64 = https://github.com/M0Rf30/sonda/releases/download/0.2.0/sonda-0.2.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 55506c3965e172386ec08fe9793595de691c818f8dbdbfa2229c5936e48c758d
+	source_x86_64 = https://github.com/M0Rf30/sonda/releases/download/0.3.0/sonda-0.3.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 129e2de9e4f547a16a2baddd86a5c67271b79877fbf9c50f9c97fab5afd0ff75
+	source_aarch64 = https://github.com/M0Rf30/sonda/releases/download/0.3.0/sonda-0.3.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 5120067e922a376be1767c56d5ccc80b76dab2d6f1e7285b66d6e961e15956c2
 
 pkgname = sonda-bin

@@ -2,9 +2,9 @@
 
 pkgname=sonda-bin
 _pkgname=sonda
-_appid=io.github.m0rf30.Sonda
+_appid=io.github.m0rf30.sonda
 # renovate: datasource=github-releases depName=M0Rf30/sonda
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Debugger, disassembler and decompiler for native binaries (binary release)"
 arch=(x86_64 aarch64)
@@ -32,8 +32,8 @@ conflicts=("${_pkgname}")
 options=(!strip !debug)
 source_x86_64=("${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('4ab00bc2bed9155c6fb9a1630e6021e8f50a8ed37c063a36214e3e979c0489b2')
-sha256sums_aarch64=('55506c3965e172386ec08fe9793595de691c818f8dbdbfa2229c5936e48c758d')
+sha256sums_x86_64=('129e2de9e4f547a16a2baddd86a5c67271b79877fbf9c50f9c97fab5afd0ff75')
+sha256sums_aarch64=('5120067e922a376be1767c56d5ccc80b76dab2d6f1e7285b66d6e961e15956c2')
 
 package() {
   cd "${_pkgname}-${pkgver}-${CARCH}-unknown-linux-gnu"
