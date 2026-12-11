@@ -1,6 +1,6 @@
 pkgbase = oxfuse-ldc2
 	pkgdesc = High-level binding to libfuse3 for the D programming language
-	pkgver = 0.9.1
+	pkgver = 0.9.2
 	pkgrel = 0
 	url = https://gitlab.com/os-18/oxfuse
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = oxfuse-ldc2
 	makedepends = ldc
 	depends = fuse3
 	depends = ldc
-	source = oxfuse-ldc2-0.9.1.tar.gz::https://gitlab.com/os-18/oxfuse/-/archive/v0.9.1/oxfuse-v0.9.1.tar.gz
-	sha256sums = d2393354e14ede064c02d893247780dc0b6190ff8c4142556975cd6ed8fb3083
+	source = oxfuse-ldc2-0.9.2.tar.gz::https://gitlab.com/os-18/oxfuse/-/archive/v0.9.2/oxfuse-v0.9.2.tar.gz
+	sha256sums = 4578b64301e435a0e11ee67091eb21f3957841816f309d9a00fe7ab5616d9217
 
 pkgname = oxfuse-ldc2
