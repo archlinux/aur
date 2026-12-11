@@ -1,6 +1,6 @@
 pkgbase = lite-anvil-bin
 	pkgdesc = Fast, Powerful, Lightweight Editor
-	pkgver = 2.18.4
+	pkgver = 2.18.5
 	pkgrel = 1
 	url = https://github.com/danpozmanter/lite-anvil
 	arch = x86_64
@@ -13,11 +13,11 @@ pkgbase = lite-anvil-bin
 	provides = note-anvil
 	conflicts = lite-anvil
 	options = !strip
-	source = README-2.18.4.md::https://raw.githubusercontent.com/danpozmanter/lite-anvil/v2.18.4/README.md
-	source = LICENSE-2.18.4::https://raw.githubusercontent.com/danpozmanter/lite-anvil/v2.18.4/LICENSE
+	source = README-2.18.5.md::https://raw.githubusercontent.com/danpozmanter/lite-anvil/v2.18.5/README.md
+	source = LICENSE-2.18.5::https://raw.githubusercontent.com/danpozmanter/lite-anvil/v2.18.5/LICENSE
 	sha256sums = b17a16cb3317a3fb57696ed6dd27ff0eb49bcf5a6f9da065e159922ae15a323e
 	sha256sums = 070760e7befa3976f7cde1cecd118cd37a03ce8407bb8ca8aff58b1856daa97a
-	source_x86_64 = lite-anvil-x86_64-2.18.4.tgz::https://github.com/danpozmanter/lite-anvil/releases/download/v2.18.4/lite-anvil-2.18.4-linux-x86_64.tar.gz
-	sha256sums_x86_64 = b664a28a87927be0a230d136e6006dc038261eddf1a17bfa3847d5c5dfa9e490
+	source_x86_64 = lite-anvil-x86_64-2.18.5.tgz::https://github.com/danpozmanter/lite-anvil/releases/download/v2.18.5/lite-anvil-2.18.5-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 20375149f32526c0a42d8705c77584abd0c7e251b416f63db9d13ad32a48562a
 
 pkgname = lite-anvil-bin
