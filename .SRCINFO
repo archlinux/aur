@@ -1,36 +1,36 @@
 pkgbase = linux-versioned-bin
 	pkgdesc = The Linux kernel and modules | repackaged with a unique package name for each version
-	pkgver = 7.3.7.arch1
+	pkgver = 7.3.8.arch1
 	pkgrel = 1
 	url = https://github.com/archlinux/linux
 	arch = x86_64
 	license = GPL2
-	noextract = linux-7.3.7.arch1-1-x86_64.pkg.tar.zst
-	noextract = linux-headers-7.3.7.arch1-1-x86_64.pkg.tar.zst
-	noextract = linux-docs-7.3.7.arch1-1-x86_64.pkg.tar.zst
+	noextract = linux-7.3.8.arch1-1-x86_64.pkg.tar.zst
+	noextract = linux-headers-7.3.8.arch1-1-x86_64.pkg.tar.zst
+	noextract = linux-docs-7.3.8.arch1-1-x86_64.pkg.tar.zst
 	options = !strip
-	source = https://archive.archlinux.org/packages/.all/linux-7.3.7.arch1-1-x86_64.pkg.tar.zst
-	source = https://archive.archlinux.org/packages/.all/linux-headers-7.3.7.arch1-1-x86_64.pkg.tar.zst
-	source = https://archive.archlinux.org/packages/.all/linux-docs-7.3.7.arch1-1-x86_64.pkg.tar.zst
-	sha256sums = 3f5270d48abdd9eaa6e18b84fa30a629eeb487f9f6903c4db3a63d7773d8900d
-	sha256sums = 75d58b2d16d031f9a590821d2029f53c6a76b0904a1a6bacd7ca1dd3ffe27f89
-	sha256sums = e89301c863bfce4e3f691805b8a5f7ba244c72d40d8240d0e648e8cac6d5d098
+	source = https://archive.archlinux.org/packages/.all/linux-7.3.8.arch1-1-x86_64.pkg.tar.zst
+	source = https://archive.archlinux.org/packages/.all/linux-headers-7.3.8.arch1-1-x86_64.pkg.tar.zst
+	source = https://archive.archlinux.org/packages/.all/linux-docs-7.3.8.arch1-1-x86_64.pkg.tar.zst
+	sha256sums = 2c9f4ee952d896612d1ed42837e388028339443666916f5dc0c3574c5683c121
+	sha256sums = ce4b2badf4a0a22e5b807170e55bf7d1e8a16c2992ad1854e83afcb627d1156d
+	sha256sums = 6dea8b7ff02ddd2aa7fb69203c51fcab30cda57302e4230d2633d182490b55b3
 
 pkgname = linux-versioned-bin
-	pkgdesc = Metapackage depending on linux7.3.7.arch1-1-bin
-	depends = linux7.3.7.arch1-1-bin
+	pkgdesc = Metapackage depending on linux7.3.8.arch1-1-bin
+	depends = linux7.3.8.arch1-1-bin
 	optdepends = grub-hook: to run grub-mkconfig when kernels are added/removed
 
 pkgname = linux-versioned-headers-bin
-	pkgdesc = Metapackage depending on linux7.3.7.arch1-1-headers-bin
-	depends = linux7.3.7.arch1-1-headers-bin
+	pkgdesc = Metapackage depending on linux7.3.8.arch1-1-headers-bin
+	depends = linux7.3.8.arch1-1-headers-bin
 
 pkgname = linux-versioned-docs-bin
-	pkgdesc = Metapackage depending on linux7.3.7.arch1-1-docs-bin
-	depends = linux7.3.7.arch1-1-docs-bin
+	pkgdesc = Metapackage depending on linux7.3.8.arch1-1-docs-bin
+	depends = linux7.3.8.arch1-1-docs-bin
 
-pkgname = linux7.3.7.arch1-1-bin
-	pkgdesc = The Linux kernel and modules, version 7.3.7-arch1-1
+pkgname = linux7.3.8.arch1-1-bin
+	pkgdesc = The Linux kernel and modules, version 7.3.8-arch1-1
 	depends = coreutils
 	depends = initramfs
 	depends = kmod
@@ -46,8 +46,8 @@ pkgname = linux7.3.7.arch1-1-bin
 	replaces = virtualbox-guest-modules-arch
 	replaces = wireguard-arch
 
-pkgname = linux7.3.7.arch1-1-headers-bin
-	pkgdesc = Headers and scripts for building modules for the Linux kernel 7.3.7-arch1-1
+pkgname = linux7.3.8.arch1-1-headers-bin
+	pkgdesc = Headers and scripts for building modules for the Linux kernel 7.3.8-arch1-1
 	depends = binutils
 	depends = glibc
 	depends = libelf
@@ -60,6 +60,6 @@ pkgname = linux7.3.7.arch1-1-headers-bin
 	provides = LINUX-HEADERS
 	conflicts = linux-headers
 
-pkgname = linux7.3.7.arch1-1-docs-bin
-	pkgdesc = Documentation for the Linux kernel 7.3.7-arch1-1
+pkgname = linux7.3.8.arch1-1-docs-bin
+	pkgdesc = Documentation for the Linux kernel 7.3.8-arch1-1
 	conflicts = linux-docs
