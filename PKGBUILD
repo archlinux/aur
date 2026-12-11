@@ -7,7 +7,7 @@ _execname=msb
 pkgname=${_appname}-bin
 pkgdesc="Easy, fast and local-first microVM runtime"
 
-pkgver=0.8.4
+pkgver=0.8.5
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -32,10 +32,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums=('fcd853c410a4bf7ef6dec915713f2436b621a7333d51db99c6d129791ea229be'
+sha256sums=('5929836be695fde97c3172f4d88bd5d2ad9215d7fb9a366ce6a091981a54b90c'
             'a276ca3381fefb9cde42fccae847856085c76027557d62eee83f057eb6c53433')
-sha256sums_x86_64=('1061fdaff3012ce365ba9bbaf2efeb065d2f0eb9666e4e91253412f9b18533c0')
-sha256sums_aarch64=('f5fde4a34c49e47aa4261787aab103fcb091023eec2c8992afb1bf8f36918472')
+sha256sums_x86_64=('2c1148cdc22d158a12e825fa597dda43234cce50d86134ed1f6d6ab23f630a2b')
+sha256sums_aarch64=('ecdaee4176898c22770769d346ad8710eb9b0b68afd643df1bd6a29b1cea281d')
 
 
 build() {
