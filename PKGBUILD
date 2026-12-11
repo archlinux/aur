@@ -1,8 +1,8 @@
 # Maintainer: Matheus Vilano <aur.negotiate177@passinbox.com>
 
 pkgname=kwin-tilewaffle
-pkgver=0.1.0
-pkgrel=2
+pkgver=0.2.0
+pkgrel=1
 pkgdesc="Native KWin tiling enhancements with a configurable exceptions editor (Wayland)"
 arch=('x86_64')
 url="https://github.com/matheusvilano/tilewaffle"
@@ -20,14 +20,13 @@ depends=(
   'kcmutils'
   'kwidgetsaddons'
 )
-makedepends=('cmake' 'extra-cmake-modules' 'ninja')
+makedepends=('cmake>=3.20' 'extra-cmake-modules>=6.0' 'ninja')
 checkdepends=('nodejs')
 source=("tilewaffle-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('1a165f3b1fbc568033013714d142fe13bd51a2051a79c0c170275ac7865f86f5')
+sha256sums=('112c2f0f244d37fbffd27d56cd0bddf86db7c4e53ff122404c878c183b15f440')
 
 build() {
   cmake -S "tilewaffle-${pkgver}" -B build -G Ninja \
-    -DBUILD_WITH_QT6=ON \
     -DCMAKE_BUILD_TYPE=None \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DKDE_INSTALL_LIBDIR=lib \

@@ -1,13 +1,13 @@
 pkgbase = kwin-tilewaffle
 	pkgdesc = Native KWin tiling enhancements with a configurable exceptions editor (Wayland)
-	pkgver = 0.1.0
-	pkgrel = 2
+	pkgver = 0.2.0
+	pkgrel = 1
 	url = https://github.com/matheusvilano/tilewaffle
 	arch = x86_64
 	license = GPL-3.0-or-later
 	checkdepends = nodejs
-	makedepends = cmake
-	makedepends = extra-cmake-modules
+	makedepends = cmake>=3.20
+	makedepends = extra-cmake-modules>=6.0
 	makedepends = ninja
 	depends = gcc-libs
 	depends = glibc
@@ -20,7 +20,7 @@ pkgbase = kwin-tilewaffle
 	depends = kconfigwidgets
 	depends = kcmutils
 	depends = kwidgetsaddons
-	source = tilewaffle-0.1.0.tar.gz::https://github.com/matheusvilano/tilewaffle/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = 1a165f3b1fbc568033013714d142fe13bd51a2051a79c0c170275ac7865f86f5
+	source = tilewaffle-0.2.0.tar.gz::https://github.com/matheusvilano/tilewaffle/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 112c2f0f244d37fbffd27d56cd0bddf86db7c4e53ff122404c878c183b15f440
 
 pkgname = kwin-tilewaffle
