@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=uqbit-bin
-pkgver=0.12.1
+pkgver=0.12.2
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/uqbit'
@@ -14,9 +14,9 @@ optdepends=('qt6-wayland: run natively on Wayland' 'oysterav: scan finished down
 provides=('uqbit=0.12.1')
 conflicts=('uqbit' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('uqbit-0.12.1-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqbit/releases/download/v0.12.1/uqbit-0.12.1-1-x86_64.pkg.tar.zst')
+source=('uqbit-0.12.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqbit/releases/download/v0.12.2/uqbit-0.12.2-1-x86_64.pkg.tar.zst')
 noextract=('uqbit-0.12.1-1-x86_64.pkg.tar.zst')
-sha256sums=('2720ac2937c8bb049150fba22d7fea22aedc34a66d5ed45e53e72ee961cac398')
+sha256sums=('fc84a9cfd7b8ae646423abf46bf3e89169741e3cdd3a4e2b9c74e948c53a977a')
 
 package() {
     bsdtar -xpf "$srcdir/uqbit-0.12.1-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \

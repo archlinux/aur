@@ -1,6 +1,6 @@
 pkgbase = uqbit-bin
 	pkgdesc = uQ's torrent app: a Qt Quick front-end for qBittorrent-nox that follows the uQ theme (prebuilt)
-	pkgver = 0.12.1
+	pkgver = 0.12.2
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqbit
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = uqbit-bin
 	noextract = uqbit-0.12.1-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = uqbit-0.12.1-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqbit/releases/download/v0.12.1/uqbit-0.12.1-1-x86_64.pkg.tar.zst
-	sha256sums = 2720ac2937c8bb049150fba22d7fea22aedc34a66d5ed45e53e72ee961cac398
+	source = uqbit-0.12.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqbit/releases/download/v0.12.2/uqbit-0.12.2-1-x86_64.pkg.tar.zst
+	sha256sums = fc84a9cfd7b8ae646423abf46bf3e89169741e3cdd3a4e2b9c74e948c53a977a
 
 pkgname = uqbit-bin
