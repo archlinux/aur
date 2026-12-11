@@ -2,12 +2,13 @@
 
 pkgname=tui-wireguard
 pkgver=0.6.3
-pkgrel=1
+pkgrel=3
 pkgdesc="Terminal UI for managing WireGuard interfaces and peers"
 arch=('x86_64')
 url="https://github.com/tui-tools/tui-wireguard"
 license=('MIT')
-groups=('tui-tools')
+groups=('tui-suite')
+groups=('tui-suite')
 depends=('glibc')
 makedepends=('go>=1.27')
 optdepends=(
@@ -15,7 +16,7 @@ optdepends=(
 )
 options=('!strip' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('de8fa02f73ea3abfd61e26812cb22684b820c2758c6e0558406dec8ce5bab765')
+sha256sums=('de8fa02f73ea3abfd61e26812cb22c84b820c2758c6e0558406dec8ce5bab765')
 
 prepare() {
   cd "$pkgname-$pkgver"
