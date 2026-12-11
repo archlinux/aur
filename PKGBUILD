@@ -5,12 +5,13 @@
 # so the tree can be pushed to the AUR.
 #
 # Bump pkgver, _commit, and the .deb checksum together, then commit that
-# version on its own. The stable download feed carries the release commit:
-#   https://cursor.com/api/download?platform=linux-x64&releaseTrack=stable
+# version on its own. releaseTrack=stable can lag the build Cursor offers:
+#   https://cursor.com/api/download?platform=linux-x64&releaseTrack=latest
+#   https://api2.cursor.sh/updates/api/update/linux-x64/cursor/<version>/stable
 #   https://downloads.cursor.com/production/<commit>/linux/x64/deb/amd64/deb/cursor_<version>_amd64.deb
 
 pkgname=grok-cursor-bin
-pkgver=3.33.38
+pkgver=3.34.8
 pkgrel=1
 pkgdesc='The AI Code Editor'
 arch=('x86_64')
@@ -40,13 +41,13 @@ optdepends=(
 provides=('cursor')
 conflicts=('cursor-bin' 'cursor-nightly-bin' 'cursor-early-access-bin' 'cursor-ide-bin')
 options=('!strip' '!debug')
-_commit=a8bfc87b85413db79ee7568771c0de26b85f5150
+_commit=c46d33c724e6701d300a14fedf90b9b3af416377
 source=(
     "cursor_${pkgver}_amd64.deb::https://downloads.cursor.com/production/${_commit}/linux/x64/deb/amd64/deb/cursor_${pkgver}_amd64.deb"
     cursor.sh
 )
 sha256sums=(
-    'e033b435e9b7e89fb72bada31112166d2c7236bab5ff000c42ff006b7b828b23'
+    '0eefcd8183a33e765f4daa460480b71b3124932635990b77eadb3792900d0fc2'
     '10c7832e987799a01a595290094a8a708b53fb0556bd71399ee4ccb72e1de850'
 )
 noextract=("cursor_${pkgver}_amd64.deb")
@@ -60,9 +61,9 @@ package() {
     install -Dm755 cursor.sh "${pkgdir}/usr/bin/cursor"
     install -Dm755 cursor.sh "${pkgdir}/usr/bin/grok-build"
 
-    # Desktop entries call /usr/share/cursor/grokbuild and would skip the wrapper.
+    # Desktop entries call the Electron binary and would skip the wrapper.
     # Keep the arguments; only the command changes.
-    sed -i 's|/usr/share/cursor/grokbuild|grok-build|g' \
+    sed -i 's|^Exec=/usr/share/cursor/cursor |Exec=cursor |' \
         "${pkgdir}/usr/share/applications/"*.desktop
 
     # Arch zsh reads site-functions, not the Debian vendor directory.
@@ -75,8 +76,9 @@ package() {
         "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.txt"
     install -Dm644 "${pkgdir}/usr/share/cursor/resources/app/ThirdPartyNotices.txt" \
         "${pkgdir}/usr/share/licenses/${pkgname}/ThirdPartyNotices.txt"
-    install -Dm644 "${pkgdir}/usr/share/cursor/LICENSES.chromium.html" \
-        "${pkgdir}/usr/share/licenses/${pkgname}/LICENSES.chromium.html"
+    install -d "${pkgdir}/usr/share/licenses/${pkgname}"
+    gzip -dc "${pkgdir}/usr/share/cursor/LICENSES.chromium.html.gz" \
+        > "${pkgdir}/usr/share/licenses/${pkgname}/LICENSES.chromium.html"
 
     rm -rf "${pkgdir}/usr/share/doc"
 
