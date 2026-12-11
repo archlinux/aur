@@ -2,7 +2,7 @@
 
 _name=vercel-sandbox
 pkgname=python-$_name
-pkgver=1.3.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc='Python SDK for Vercel Sandbox.'
 arch=('any')
@@ -27,7 +27,7 @@ checkdepends=('python-pytest'
               'python-hypothesis'
               'python-trio')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$_name-v$pkgver.tar.gz")
-sha256sums=('80fc3940af6ab9a06f100b37423f41968402f3f038611b95c115c1574c1b148c')
+sha256sums=('05e447739c71a888835f5b005a79cf7838dbb8a83cec1282fa27ac090b707524')
 
 prepare() {
   cd "vercel-py-$_name-v$pkgver/src/$_name"
