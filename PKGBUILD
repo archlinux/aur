@@ -2,7 +2,7 @@
 
 pkgname=unity-test
 pkgver=2.7.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Simple unit testing for C with fixtures extension"
 arch=('x86_64')
 url="https://github.com/throwtheswitch/unity"
@@ -12,6 +12,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('e84eb301ca7967831e68b1728f911e87fa2d345d8ddb64f897bc2f2ee24a321c')
 
 build() {
+	CFLAGS+=" -ffat-lto-objects"
 	cmake \
 		-B build \
 		-S "Unity-$pkgver" \
