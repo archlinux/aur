@@ -1,0 +1,18 @@
+pkgbase = dvdoc
+	pkgdesc = A simple cli documentation program that utilizes the documentation you already have
+	pkgver = 0.1.2
+	pkgrel = 1
+	url = https://github.com/mward25/dvdocs
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	depends = libcrypto-awslc
+	depends = sqlite
+	depends = zstd
+	source = dvdocs-0.1.2.tar.gz::https://github.com/mward25/dvdocs/archive/refs/tags/v0.1.2.tar.gz
+	sha256sums = 1f0891418859d752161cbc2e815f1abfa787faa4c6c564d33a80780a57a9df22
+
+pkgname = dvdoc
