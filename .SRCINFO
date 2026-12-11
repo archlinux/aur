@@ -1,6 +1,6 @@
 pkgbase = llama-swap-bin
 	pkgdesc = Model swapping for llama.cpp (or any local OpenAPI compatible server)
-	pkgver = 280
+	pkgver = 281
 	pkgrel = 1
 	url = https://github.com/mostlygeek/llama-swap
 	arch = x86_64
@@ -9,13 +9,13 @@ pkgbase = llama-swap-bin
 	provides = llama-swap
 	conflicts = llama-swap
 	backup = etc/llama-swap/config.yaml
-	source = CONFIG-280.yaml::https://raw.githubusercontent.com/mostlygeek/llama-swap/v280/docs/config.example.yaml
+	source = CONFIG-281.yaml::https://raw.githubusercontent.com/mostlygeek/llama-swap/v281/docs/config.example.yaml
 	source = llama-swap.service
-	sha256sums = 241312d59dc086208c31beda9fd0dbd5c5f9447d8e863c8a08a38b4ffadd5dff
+	sha256sums = 43d325eca76edc6cda9bc8f7eccac39404d45239a93ad5f3b590c3b55ddfbcd7
 	sha256sums = 685ccad3805b8b071490fb7b19ac5c616d144b48eac37a17fe89b68fcd13d04f
-	source_x86_64 = llama-swap-x86_64-280.tgz::https://github.com/mostlygeek/llama-swap/releases/download/v280/llama-swap_280_linux_amd64.tar.gz
-	sha256sums_x86_64 = 6aa9d1b4bd0d650bf766aaf80ec8c1b8a96f334b7463ab71828ddd5207b7c9b8
-	source_aarch64 = llama-swap-aarch64-280.tgz::https://github.com/mostlygeek/llama-swap/releases/download/v280/llama-swap_280_linux_arm64.tar.gz
-	sha256sums_aarch64 = 8aacb7a3ced9b8468beaa0223b6962dc187562ba04b5f391898ecbf634a6fcdd
+	source_x86_64 = llama-swap-x86_64-281.tgz::https://github.com/mostlygeek/llama-swap/releases/download/v281/llama-swap_281_linux_amd64.tar.gz
+	sha256sums_x86_64 = cb514df41f6be8adc3197850af85ec1375655f32be7fc417385d5cb94932abb4
+	source_aarch64 = llama-swap-aarch64-281.tgz::https://github.com/mostlygeek/llama-swap/releases/download/v281/llama-swap_281_linux_arm64.tar.gz
+	sha256sums_aarch64 = 24d792b976f7d3eb884d8ec203508ac2e1fb169970b02c26a55634e08f1675f0
 
 pkgname = llama-swap-bin
