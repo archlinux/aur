@@ -1,5 +1,5 @@
 pkgname="circadian-todos"
-pkgver="0.1.0"
+pkgver="0.1.1"
 pkgrel="1"
 pkgdesc="A simple keyboard-first todo manager"
 arch=("x86_64")
