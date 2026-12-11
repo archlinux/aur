@@ -1,0 +1,17 @@
+pkgbase = tui-disk
+	pkgdesc = Terminal UI for disks, mounts, fstab, btrfs, and SMART health
+	pkgver = 1.0.3
+	pkgrel = 1
+	url = https://github.com/tui-tools/tui-disk
+	arch = x86_64
+	groups = tui-tools
+	license = MIT
+	makedepends = go>=1.27
+	depends = glibc
+	optdepends = smartmontools: SMART drive health
+	options = !strip
+	options = !debug
+	source = tui-disk-1.0.3.tar.gz::https://github.com/tui-tools/tui-disk/archive/refs/tags/v1.0.3.tar.gz
+	sha256sums = 8c2fef94e6932c2882941931c7be0e8d136021c7e601152fc8975ec0ace107ef
+
+pkgname = tui-disk
