@@ -1,6 +1,6 @@
 pkgname=discord-phoenix
 pkgver=2.0.101081
-pkgrel=1
+pkgrel=2
 pkgdesc="Discord Phoenix (development channel) desktop client with the account access gate patched"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Vendicated/DiscordPhoenixPatcher"
@@ -40,7 +40,9 @@ package() {
   if [[ -f $srcdir/app/DiscordDevelopment ]]; then
     cp -a "$srcdir/app/DiscordDevelopment" "$srcdir/app/discord-packaging.json" \
       "$pkgdir/opt/discord-phoenix/"
-    local exe=DiscordDevelopment
+    # the launcher only execs bin/discord-phoenix relative to its own dir, and it
+    # breaks when reached via a symlink in /usr/bin, so point at the binary
+    local exe=bin/discord-phoenix
   else
     local exe=bin/DiscordDevelopment
   fi

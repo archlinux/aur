@@ -1,7 +1,7 @@
 pkgbase = discord-phoenix
 	pkgdesc = Discord Phoenix (development channel) desktop client with the account access gate patched
 	pkgver = 2.0.101081
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Vendicated/DiscordPhoenixPatcher
 	arch = x86_64
 	arch = aarch64
