@@ -3,7 +3,7 @@
 pkgname=pideck-bin
 _appname=PiDeck
 _binname=pideck
-pkgver=0.14.3
+pkgver=0.14.4
 pkgrel=1
 pkgdesc='Desktop workbench for managing local AI coding agent sessions (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -58,8 +58,8 @@ noextract=(
   "${_appname}_${pkgver}_arm64.deb"
 )
 sha256sums=('032c3da0b36939e15b0ba21974baeecf2d0afbdf410a66bd76c2ba28e5baccab')
-sha256sums_x86_64=('1b0611a9496b2fd7a6562fe963917ff0840d770a001095644858d603003d00c9')
-sha256sums_aarch64=('857ef3952ac0ad47420fb796975ada68079e4ff22b2a3afd3a35bc94af74d1ed')
+sha256sums_x86_64=('a28e214926d025c7f92d6f56a50bf1a808e1cc3c55b186995fcdc0771f377a36')
+sha256sums_aarch64=('bc3ca094a2e35a328f7f5028d6024f067cf4a914f11d934a8bbf1d6b94bf38b1')
 
 package() {
   local deb_arch
