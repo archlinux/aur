@@ -1,0 +1,16 @@
+pkgbase = tui-users
+	pkgdesc = Terminal UI for local accounts, groups, authorized keys, and sudo
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/tui-tools/tui-users
+	arch = x86_64
+	groups = tui-tools
+	license = MIT
+	makedepends = go>=1.27
+	depends = glibc
+	options = !strip
+	options = !debug
+	source = tui-users-1.0.0.tar.gz::https://github.com/tui-tools/tui-users/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = 7c099add1939348f2b788dd1ca768c343f9d6334aaf707ba5291a4422f895c77
+
+pkgname = tui-users
