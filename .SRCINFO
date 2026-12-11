@@ -1,6 +1,6 @@
 pkgbase = suzuri-bin
 	pkgdesc = Writing environment built on Zed: Obsidian-style live preview, Typst/LaTeX preview, PDF pane
-	pkgver = 0.8.1
+	pkgver = 0.8.2
 	pkgrel = 1
 	url = https://github.com/harrywang/suzuri
 	arch = x86_64
@@ -34,9 +34,9 @@ pkgbase = suzuri-bin
 	provides = suzuri
 	conflicts = suzuri
 	conflicts = suzuri-git
-	source_x86_64 = suzuri-bin-0.8.1-x86_64.tar.gz::https://github.com/harrywang/suzuri/releases/download/suzuri-v0.8.1/suzuri-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 63bffa554a2cf08e9988d933eabf73303aad2158aecddcfb431fbf9540898cd5
-	source_aarch64 = suzuri-bin-0.8.1-aarch64.tar.gz::https://github.com/harrywang/suzuri/releases/download/suzuri-v0.8.1/suzuri-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 3038294131ed9b45ccaa9d8196635fabf2389d5063421c2830d13d6162a4f044
+	source_x86_64 = suzuri-bin-0.8.2-x86_64.tar.gz::https://github.com/harrywang/suzuri/releases/download/suzuri-v0.8.2/suzuri-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 1095d914c6e5747abff24864d35894f2a56252e00bad217d2a7fe9a5defd4ffb
+	source_aarch64 = suzuri-bin-0.8.2-aarch64.tar.gz::https://github.com/harrywang/suzuri/releases/download/suzuri-v0.8.2/suzuri-linux-aarch64.tar.gz
+	sha256sums_aarch64 = a3d1e1a76e7d0e803792892fac7c8452316d81d165e5aef04c5a01718b177e17
 
 pkgname = suzuri-bin
