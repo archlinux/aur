@@ -1,10 +1,10 @@
 pkgbase = tui-ssh
 	pkgdesc = Terminal UI for effective sshd_config, live sessions, and host keys
 	pkgver = 1.0.0
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/tui-tools/tui-ssh
 	arch = x86_64
-	groups = tui-tools
+	groups = tui-suite
 	license = MIT
 	makedepends = go>=1.27
 	depends = glibc
