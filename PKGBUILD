@@ -1,6 +1,6 @@
 # Maintainer: Dmitriy Geels <dmitriy dot geels at gmail dot com>
 pkgname=rust-anything
-pkgver=5.2.0
+pkgver=5.3.1
 pkgrel=1
 pkgdesc='Incrementally port applications to Rust and verify them against recorded behavior'
 arch=('x86_64' 'aarch64')
@@ -28,7 +28,7 @@ optdepends=(
   'android-tools: provide adb for Android on-device recording and diffing'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2cdb4b3b528ae30e6dff9b2be917f323b48248c62fdd7d3a1ecb4b75f1dff014')
+sha256sums=('e1aa01b2c974900cb5febb47357f7e6a76c2af5b31630ae9926fd580c5865ade')
 
 prepare() {
   cd "$pkgname-$pkgver"

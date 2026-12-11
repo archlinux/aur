@@ -1,6 +1,6 @@
 pkgbase = rust-anything
 	pkgdesc = Incrementally port applications to Rust and verify them against recorded behavior
-	pkgver = 5.2.0
+	pkgver = 5.3.1
 	pkgrel = 1
 	url = https://github.com/erkamyaman/rust-anything
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = rust-anything
 	optdepends = android-tools: provide adb for Android on-device recording and diffing
 	conflicts = rust-anything-bin
 	options = !lto
-	source = rust-anything-5.2.0.tar.gz::https://github.com/erkamyaman/rust-anything/archive/refs/tags/v5.2.0.tar.gz
-	sha256sums = 2cdb4b3b528ae30e6dff9b2be917f323b48248c62fdd7d3a1ecb4b75f1dff014
+	source = rust-anything-5.3.1.tar.gz::https://github.com/erkamyaman/rust-anything/archive/refs/tags/v5.3.1.tar.gz
+	sha256sums = e1aa01b2c974900cb5febb47357f7e6a76c2af5b31630ae9926fd580c5865ade
 
 pkgname = rust-anything
