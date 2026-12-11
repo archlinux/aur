@@ -2,7 +2,7 @@
 # Contributor: Ersei <contact at ersei dot net>
 # Contributor: Paul <paul@mrarm.io>
 pkgname=mcpelauncher-ui
-pkgver=1.8.7
+pkgver=1.8.8
 pkgrel=1
 pkgdesc="Minecraft: PE Linux launcher UI"
 arch=('x86_64')
@@ -22,7 +22,7 @@ source=(
   'git+https://github.com/minecraft-linux/mcpelauncher-ui-qt.git'
   'git+https://github.com/minecraft-linux/playdl-signin-ui-qt.git'
 )
-sha256sums=('b5fd0d8119af9fbe47ca0f5dfa71d95097a8c9fd3c18b9aa93fe012581f28089'
+sha256sums=('b87336bad4e1d8c84ba43f0bf3067b546777ec2278084e82bbc3c4614e8f05ca'
             'SKIP'
             'SKIP'
             'SKIP'
