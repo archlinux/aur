@@ -1,0 +1,27 @@
+pkgbase = soroi-tether-bin
+	pkgdesc = A fast GPU terminal: tabs, splits, Kitty keyboard and graphics, kitty.conf import (prebuilt binary)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/soroistack/soroi-desktop
+	arch = x86_64
+	license = MIT
+	depends = gcc-libs
+	depends = glibc
+	depends = libglvnd
+	depends = libxkbcommon
+	depends = wayland
+	depends = libx11
+	depends = libxcursor
+	depends = libxi
+	depends = libxrandr
+	depends = vulkan-icd-loader
+	optdepends = kitty-terminfo: TERM=xterm-kitty, so programs know every Kitty feature
+	optdepends = xdg-utils: open links and files
+	optdepends = less: open the last output in a pager
+	provides = soroi-tether
+	conflicts = soroi-tether
+	options = !debug
+	source_x86_64 = tether-0.1.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/tether-v0.1.0/tether-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 768790692d2f255a4de3c5ced070265ef20c32b4c55d22997892789fb5764a6a
+
+pkgname = soroi-tether-bin
