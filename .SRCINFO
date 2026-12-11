@@ -1,0 +1,23 @@
+pkgbase = money-converter-bin
+	pkgdesc = Currency converter with the ECB reference rates, even offline
+	pkgver = 2.1.0
+	pkgrel = 127
+	url = https://juadde.github.io/money_converter/
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = gtk3
+	provides = money-converter
+	conflicts = money-converter
+	noextract = money-converter-linux-x64-127.tar.gz
+	options = !strip
+	options = !debug
+	source = money-converter-linux-x64-127.tar.gz::https://github.com/juadde/money_converter/releases/download/v2.1.0-127/money-converter-linux-x64.tar.gz
+	source = money-converter-2d53d11279edef61a5cd3b792bdabf8f59e31fc3.desktop::https://raw.githubusercontent.com/juadde/money_converter/2d53d11279edef61a5cd3b792bdabf8f59e31fc3/linux/packaging/money-converter.desktop
+	source = money-converter-2d53d11279edef61a5cd3b792bdabf8f59e31fc3.png::https://raw.githubusercontent.com/juadde/money_converter/2d53d11279edef61a5cd3b792bdabf8f59e31fc3/snap/gui/icon.png
+	source = LICENSE-2d53d11279edef61a5cd3b792bdabf8f59e31fc3::https://raw.githubusercontent.com/juadde/money_converter/2d53d11279edef61a5cd3b792bdabf8f59e31fc3/LICENSE
+	sha256sums = 477861212763530fd920f6c9b79d97671bc8c984d13856d54a19d9af87b63764
+	sha256sums = bc3562ceb81552c936afc6bc9db1043058459be10dafa985292a3988d2f3e76b
+	sha256sums = 643dce2dddfda74ffb06caea90fd9f13ef32eb6aa09bf4e8f68ad661e7e0eefc
+	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+
+pkgname = money-converter-bin
