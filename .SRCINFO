@@ -1,10 +1,11 @@
 pkgbase = eusoft-eudic-bin
 	pkgdesc = Authoritative English dictionary software, an essential tool for English learners.权威的英语词典软件,英语学习者必备的工具.
-	pkgver = 26.9.1
-	pkgrel = 2
+	pkgver = 26.11.4
+	pkgrel = 1
 	url = https://www.eudic.net/v4/en/app/eudic
 	arch = x86_64
 	license = LicenseRef-custom
+	makedepends = imagemagick
 	depends = nss
 	depends = alsa-lib
 	depends = libdrm
@@ -20,12 +21,12 @@ pkgbase = eusoft-eudic-bin
 	depends = libusb
 	depends = fribidi
 	depends = pango
-	provides = eudic=26.9.1
+	provides = eudic=26.11.4
 	conflicts = eusoft-eudic
 	conflicts = eudic
 	options = !strip
 	options = !emptydirs
-	source = eusoft-eudic-26.9.1-x86_64.AppImage::https://static.eudic.net/pkg/eudic.AppImage
+	source = eusoft-eudic-26.11.4-x86_64.AppImage::https://static.eudic.net/pkg/eudic.AppImage?v=26.11.4
 	source = LICENSE.html
 	source = eusoft-eudic.sh
 	sha256sums = 7839456abede4b8a47cacf2d3fcf24ce25c4296e305f9618920bd83cc21c83a6
