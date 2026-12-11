@@ -2,7 +2,7 @@
 # Binary variant — downloads the prebuilt Linux tarball from GitHub Releases,
 # itself repacked verbatim from xAI's official Linux .deb.
 pkgname=grokbot-linux-port-bin
-pkgver=1.10.2
+pkgver=1.11.1
 pkgrel=1
 pkgdesc="Grok Bot desktop agent (repacked from the official Linux .deb)"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ conflicts=('grok-bot')
 options=('!strip' '!debug')
 source_x86_64=("Grok_Bot_${pkgver}_linux_x64.tar.gz::https://github.com/Nichokas/grokbot-linux-port/releases/download/v${pkgver}/Grok_Bot_${pkgver}_linux_x64.tar.gz")
 source_aarch64=("Grok_Bot_${pkgver}_linux_arm64.tar.gz::https://github.com/Nichokas/grokbot-linux-port/releases/download/v${pkgver}/Grok_Bot_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('33f0eba9b776056b150e6455e7e955296143172726cc105a403dff35b30495a9')
-sha256sums_aarch64=('3273be90537ba7126419f63a1ddf7c6ae2c5a0cfd1c01869883901a11fccdc9d')
+sha256sums_x86_64=('7d2fd7a807fb68dd2a76b53f500a98dbbabfcd525c86483ac72310954e4ac760')
+sha256sums_aarch64=('560133aba85f046f4aed1ac33c32a97af939bb9d7afa291cc4e6c0ee7a54f928')
 
 package() {
   # Per-arch source arrays land the matching tarball under ${srcdir}; pick
