@@ -1,11 +1,11 @@
 # Maintainer: Ron Asimi <ron.asimi@gmail.com>
 pkgname=raveo-ttf-hinted
-_raveover=1.1
+_raveover=2.0
 _nfver=3.5.1
 _ftapi=1       # fonttune API this PKGBUILD was written for; the build stops if main moved to another one
 pkgver="${_raveover}"
-pkgrel=8
-pkgdesc='Raveo, a warmer modification of Inter with redrawn glyphs, tuned with fonttune, optionally Nerd Fonts patched'
+pkgrel=1
+pkgdesc='Raveo, a warm grotesque (variable, width axis, italics) derived from Inter, tuned with fonttune, optionally Nerd Fonts patched'
 arch=('any')
 url='https://github.com/jakubfoglar/raveo'
 license=('custom:OFL')
@@ -13,18 +13,26 @@ depends=('fontconfig')
 makedepends=('git' 'python' 'python-fonttools' 'python-freetype-py' 'python-skia-pathops' 'fontforge' 'parallel' 'ttfautohint' 'libarchive')
 conflicts=('raveo-ttf')
 source=(
-  "Raveo.${_raveover}.zip::https://github.com/jakubfoglar/raveo/releases/download/v${_raveover}/Raveo.${_raveover}.zip"
+  "Raveo-${_raveover}.zip::https://github.com/jakubfoglar/raveo/releases/download/v${_raveover}/Raveo-${_raveover}.zip"
   "font-patcher-$_nfver.zip::https://github.com/ryanoasis/nerd-fonts/releases/download/v$_nfver/FontPatcher.zip"
   "fonttune::git+${FONTTUNE_REPO:-https://github.com/gaou-piou/fonttune.git}#${FONTTUNE_REF:-branch=main}")
 noextract=("font-patcher-$_nfver.zip")
-sha256sums=('9c2adf3bd7cbeb39d335bf0e70c588c9c20e404d247bff21c403340040b77dfd' 'SKIP' 'SKIP')
+sha256sums=('e205bd35ff8d32bb858f35446e3af94f35371efa56cbad5aabe1b948cd7fdf06' 'SKIP' 'SKIP')
 
-# Raveo ships static OTF (CFF) and one variable TTF (RaveoVF.ttf).
-#   FONT_TYPE=variable|otf   default variable (asked on a TTY)
-# Static OTF are converted to TrueType by fonttune (otf2ttf): under hintslight
-# FreeType then autohints them instead of using the Adobe CFF engine.
+# Raveo 2.0 ships desktop/variable/{Raveo-VF,Raveo-Italic-VF}.ttf (axes opsz 14-32,
+# wght 300-900, wdth 60-125; the Display look is opsz, pango sets it from the point
+# size) and 84 static TrueType (desktop/static: Regular, Narrow, Wide, each with a
+# Display cut, upright and italic, Light to Black). The family is "Raveo" for every
+# static (Narrow/Wide/Display are only in nameID 1/17), "Raveo Variable" for the VFs.
+#   FONT_TYPE=variable|static   default variable (asked on a TTY); otf is the old
+#                               name of static
+#   WANT_ITALIC=true|false      the italics                       (default true)
+#   WANT_DISPLAY=true|false     static only: the Display cuts     (default true)
+#   WANT_WIDTHS=true|false      static only: Narrow and Wide      (default true)
+# The statics are TrueType already, so fonttune's otf2ttf has nothing to do.
 # NERD_PATCH=true needs static fonts (font-patcher destroys variable axes), so
-# it implies FONT_TYPE=otf. Everything else is asked by fonttune in prepare().
+# it implies FONT_TYPE=static; with all 84 styles it takes long: narrow the set
+# with WANT_*. Everything else is asked by fonttune in prepare().
 
 # Local fonttune, uncommitted edits included, only with FONTTUNE_DEV=true: the
 # tree in FONTTUNE_DEV_DIR, else the one saved by `fonttune dev set [path]`, else
@@ -62,6 +70,18 @@ _ft_local() {  # in prepare(): with FONTTUNE_DEV=true the local tree, if there i
   echo "==> fonttune: LOCAL tree $_t ($(<"$srcdir/fonttune-local/.rev"))" >&2
 }
 
+_ask() {  # _ask VAR "question" default(y|n): only on a TTY and when VAR is unset
+  local _v="$1" _a
+  [[ -n "${!_v:-}" ]] && return 0
+  if [[ -t 0 ]]; then
+    read -r -p "[$_v] $2 [$3] " _a
+    _a="${_a:-$3}"
+  else
+    _a="$3"
+  fi
+  [[ "$_a" =~ ^[yYtT] ]] && printf -v "$_v" true || printf -v "$_v" false
+}
+
 _ft_rev() { cat "$(_ft)/.rev" 2>/dev/null || git -C "$srcdir/fonttune" describe --always --dirty 2>/dev/null; }
 
 _check_fonttune() {
@@ -84,23 +104,39 @@ prepare() {
   fi
   NERD_PATCH="${NERD_PATCH:-false}"
   if [[ "$NERD_PATCH" == true ]]; then
-    FONT_TYPE=otf
+    FONT_TYPE=static
   elif [[ -z "${FONT_TYPE:-}" && -t 0 ]]; then
     local _a
-    read -r -p "[FONT_TYPE] variable or static otf (static: pixel grid possible) [V/o] " _a
-    [[ "$_a" =~ ^[oO] ]] && FONT_TYPE=otf
+    read -r -p "[FONT_TYPE] variable or static TrueType (static: pixel grid possible) [V/s] " _a
+    [[ "$_a" =~ ^[sSoO] ]] && FONT_TYPE=static
   fi
   FONT_TYPE="${FONT_TYPE:-variable}"
-  [[ "$FONT_TYPE" == static ]] && FONT_TYPE=otf
-  [[ "$FONT_TYPE" == variable || "$FONT_TYPE" == otf ]] || { echo "Error: FONT_TYPE must be variable or otf" >&2; exit 1; }
+  [[ "$FONT_TYPE" == otf ]] && FONT_TYPE=static
+  [[ "$FONT_TYPE" == variable || "$FONT_TYPE" == static ]] || { echo "Error: FONT_TYPE must be variable or static" >&2; exit 1; }
+  _ask WANT_ITALIC "Include the italics" y
+  if [[ "$FONT_TYPE" == static ]]; then
+    _ask WANT_DISPLAY "Include the Display cuts" y
+    _ask WANT_WIDTHS "Include Narrow and Wide" y
+  fi
   printf '%s\n%s\n' "$NERD_PATCH" "$FONT_TYPE" > "$srcdir/.opts"
 
+  local _d="$srcdir/Raveo-$_raveover/desktop" _f _b
   rm -rf "$srcdir/selected" "$srcdir/font-patcher"; mkdir -p "$srcdir/selected"
   if [[ "$FONT_TYPE" == variable ]]; then
-    cp "$srcdir/raveo/fonts/variable/RaveoVF.ttf" "$srcdir/selected/"
+    for _f in "$_d"/variable/*.ttf; do
+      [[ "$WANT_ITALIC" != true && "$_f" == *Italic* ]] && continue
+      cp "$_f" "$srcdir/selected/"
+    done
   else
-    cp "$srcdir/raveo/fonts/static/"*.otf "$srcdir/selected/"
+    for _f in "$_d"/static/*.ttf; do
+      _b=${_f##*/}
+      [[ "$WANT_ITALIC" != true && "$_b" == *Italic.ttf ]] && continue
+      [[ "$WANT_DISPLAY" != true && "$_b" == Raveo-Display* ]] && continue
+      [[ "$WANT_WIDTHS" != true && ( "$_b" == *Narrow* || "$_b" == *Wide* ) ]] && continue
+      cp "$_f" "$srcdir/selected/"
+    done
   fi
+  compgen -G "$srcdir/selected/*.ttf" >/dev/null || { echo "Error: no fonts selected. Has the zip layout changed?" >&2; exit 1; }
   if [[ "$NERD_PATCH" == true ]]; then
     mkdir -p "$srcdir/font-patcher"
     bsdtar xf "$srcdir/font-patcher-$_nfver.zip" -C "$srcdir/font-patcher"
@@ -115,11 +151,11 @@ build() {
   if [[ "$(sed -n 1p "$srcdir/.opts")" == true ]]; then
     printf "%b" "\e[1;33m==> WARNING:\e[0m Patching with Nerd Fonts glyphs, this takes a while...\n"
     rm -rf "$srcdir/patched"; mkdir -p "$srcdir/patched"
-    find "$srcdir/selected" -name '*.otf' -print0 | sort -z | \
+    find "$srcdir/selected" -name '*.ttf' -print0 | sort -z | \
       parallel --will-cite -0 -j"$(nproc)" python "$srcdir/font-patcher/font-patcher" \
         --variable-width-glyphs -q -c {} -out "$srcdir/patched" '>/dev/null'
-    compgen -G "$srcdir/patched/*.otf" >/dev/null || { echo "Error: font-patcher produced no output." >&2; exit 1; }
-    parallel --will-cite -j"$(nproc)" python "$(_ft)/fonttune/steps/fix_names.py" ::: "$srcdir/patched/"*.otf
+    compgen -G "$srcdir/patched/*.ttf" >/dev/null || { echo "Error: font-patcher produced no output." >&2; exit 1; }
+    parallel --will-cite -j"$(nproc)" python "$(_ft)/fonttune/steps/fix_names.py" ::: "$srcdir/patched/"*.ttf
     _src="$srcdir/patched"
   fi
   python "$(_ft)/bin/fonttune" run --config "$srcdir/fonttune.toml" --in-place \
@@ -136,7 +172,7 @@ package() {
     [[ -f "$_f" ]] && install -Dm644 -t "$_fontdir" "$_f"
   done
   compgen -G "$_fontdir/*" >/dev/null || { echo "Error: no fonts installed from $_src." >&2; exit 1; }
-  install -Dm644 "$srcdir/raveo/LICENSE.txt" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.txt"
+  install -Dm644 "$srcdir/Raveo-$_raveover/OFL.txt" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.txt"
   install -d "$pkgdir/usr/share/doc/$pkgname"
   _ft_rev > "$pkgdir/usr/share/doc/$pkgname/FONTTUNE_REV" 2>/dev/null || true
   install -m644 "$srcdir/fonttune.toml" "$pkgdir/usr/share/doc/$pkgname/fonttune.toml"
