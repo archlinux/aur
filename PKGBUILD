@@ -2,7 +2,7 @@
 
 pkgname=mailcraft-bin
 _pkgname=mailcraft
-pkgver=0.17.0
+pkgver=0.17.1
 pkgrel=1
 pkgdesc='Open-source native mail, calendar, contacts and tasks app, Outlook alternative (binary release)'
 arch=('x86_64' 'aarch64')
@@ -130,8 +130,8 @@ sha256sums=('262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a'
             'a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697'
             '6221ea8a1eaaed962e5d57657b8a409d5d6d4dc7d4ec565b36af5154ac23a5ea'
             'cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19')
-sha256sums_x86_64=('e0befd3657a39efaa645e010479a0bb97ce95de56b8e944702b8262c55789d6c')
-sha256sums_aarch64=('4f7cfff53ce6d6149b8e64b9ba4ea24a22508ef860bea7eefde4a238a7ecb65e')
+sha256sums_x86_64=('550fe0ca6e93eca8c1b3f996ce32b38fee1364cdba66cd6bdc19081be16c8174')
+sha256sums_aarch64=('e25a9184b7e4fdda4c76c03adbf8ebb1bac1da9dbf93b6270c6340821ed2eacb')
 
 package() {
   cd "$_pkgname-$pkgver-linux-$CARCH"

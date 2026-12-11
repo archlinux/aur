@@ -1,6 +1,6 @@
 pkgbase = mailcraft-bin
 	pkgdesc = Open-source native mail, calendar, contacts and tasks app, Outlook alternative (binary release)
-	pkgver = 0.17.0
+	pkgver = 0.17.1
 	pkgrel = 1
 	url = https://github.com/UCSLabs/mailcraft
 	arch = x86_64
@@ -48,23 +48,23 @@ pkgbase = mailcraft-bin
 	optdepends = vulkan-driver: Vulkan rendering (falls back to OpenGL/EGL without one)
 	optdepends = xdg-desktop-portal: native open and save dialogs
 	optdepends = xdg-utils: open links, sign-in pages and the data folder with xdg-open
-	provides = mailcraft=0.17.0
+	provides = mailcraft=0.17.1
 	conflicts = mailcraft
 	options = !strip
 	options = !debug
-	source = mailcraft-0.17.0-OFL-Inter.txt::https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.0/assets/fonts/OFL-Inter.txt
-	source = mailcraft-0.17.0-OFL-SourceSans3.txt::https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.0/assets/fonts/OFL-SourceSans3.txt
-	source = mailcraft-0.17.0-OFL-JetBrainsMono.txt::https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.0/assets/fonts/OFL-JetBrainsMono.txt
-	source = mailcraft-0.17.0-TRADEMARKS.md::https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.0/TRADEMARKS.md
+	source = mailcraft-0.17.1-OFL-Inter.txt::https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/assets/fonts/OFL-Inter.txt
+	source = mailcraft-0.17.1-OFL-SourceSans3.txt::https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/assets/fonts/OFL-SourceSans3.txt
+	source = mailcraft-0.17.1-OFL-JetBrainsMono.txt::https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/assets/fonts/OFL-JetBrainsMono.txt
+	source = mailcraft-0.17.1-TRADEMARKS.md::https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/TRADEMARKS.md
 	source = epaint_default_fonts-0.37.0.tar.gz::https://static.crates.io/crates/epaint_default_fonts/epaint_default_fonts-0.37.0.crate
 	sha256sums = 262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a
 	sha256sums = 56af9b9c6715597e458284a474dc118a50a4150e9d547c70f7b4a33c3e6a9328
 	sha256sums = a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697
 	sha256sums = 6221ea8a1eaaed962e5d57657b8a409d5d6d4dc7d4ec565b36af5154ac23a5ea
 	sha256sums = cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19
-	source_x86_64 = https://github.com/UCSLabs/mailcraft/releases/download/v0.17.0/mailcraft-0.17.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = e0befd3657a39efaa645e010479a0bb97ce95de56b8e944702b8262c55789d6c
-	source_aarch64 = https://github.com/UCSLabs/mailcraft/releases/download/v0.17.0/mailcraft-0.17.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 4f7cfff53ce6d6149b8e64b9ba4ea24a22508ef860bea7eefde4a238a7ecb65e
+	source_x86_64 = https://github.com/UCSLabs/mailcraft/releases/download/v0.17.1/mailcraft-0.17.1-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 550fe0ca6e93eca8c1b3f996ce32b38fee1364cdba66cd6bdc19081be16c8174
+	source_aarch64 = https://github.com/UCSLabs/mailcraft/releases/download/v0.17.1/mailcraft-0.17.1-linux-aarch64.tar.gz
+	sha256sums_aarch64 = e25a9184b7e4fdda4c76c03adbf8ebb1bac1da9dbf93b6270c6340821ed2eacb
 
 pkgname = mailcraft-bin
