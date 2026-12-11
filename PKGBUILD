@@ -1,7 +1,7 @@
 # Maintainer: Jürg Rechsteiner <info@computer-experte.ch>
 pkgname=virenscan
 pkgver=2.0.2
-pkgrel=2
+pkgrel=3
 pkgdesc='Graphical front end for ClamAV (PyQt6)'
 arch=('any')
 url='https://computer-experte.ch'

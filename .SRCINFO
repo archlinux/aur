@@ -1,7 +1,7 @@
 pkgbase = virenscan
 	pkgdesc = Graphical front end for ClamAV (PyQt6)
 	pkgver = 2.0.2
-	pkgrel = 2
+	pkgrel = 3
 	url = https://computer-experte.ch
 	arch = any
 	license = GPL-3.0-only
