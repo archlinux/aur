@@ -1,6 +1,6 @@
 pkgbase = snout-code-bin
 	pkgdesc = A native IDE for Java, Gradle, Maven and Spring (prebuilt)
-	pkgver = 1.0.24
+	pkgver = 1.0.25
 	pkgrel = 1
 	url = https://github.com/snoutdata/snout-code
 	arch = x86_64
@@ -26,9 +26,9 @@ pkgbase = snout-code-bin
 	conflicts = snout-code
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/snoutdata/snout-code/releases/download/v1.0.24/snout-code-1.0.24-1-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = f095f2e33e2aae307681241825bf0a2cae5b86ba5ad39a49e729b056fe797a42
-	source_aarch64 = https://github.com/snoutdata/snout-code/releases/download/v1.0.24/snout-code-1.0.24-1-aarch64.pkg.tar.zst
-	sha256sums_aarch64 = 5edb80988b093348ca17929ac11fccbfeb8f0c1ef6863748b9b7810aceeca7d9
+	source_x86_64 = https://github.com/snoutdata/snout-code/releases/download/v1.0.25/snout-code-1.0.25-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 277f46270dd95d5efb855d659c622ed6959fbbfbb9074de073674796422e1f12
+	source_aarch64 = https://github.com/snoutdata/snout-code/releases/download/v1.0.25/snout-code-1.0.25-1-aarch64.pkg.tar.zst
+	sha256sums_aarch64 = 4193aed56e809908ff161b192952c451671db7b6209fdc4183535270b3af453c
 
 pkgname = snout-code-bin
