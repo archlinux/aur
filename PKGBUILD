@@ -1,7 +1,7 @@
 # Maintainer: solsTiCe d'Hiver <solsticedhiver@gmail.com>
 pkgname=opennow
 _pkgname=OpenNOW
-pkgver=1.0.6
+pkgver=1.0.7
 _pkgver="$pkgver"
 pkgrel=3
 pkgdesc="custom GeForce Now client"
@@ -16,7 +16,7 @@ conflicts=('opennow-appimage')
 arch=('x86_64')
 source=(opennow-${pkgver}.tar.gz::https://github.com/OpenCloudGaming/OpenNOW/archive/refs/tags/v${_pkgver}.tar.gz)
 
-sha256sums=('eaefb74040500d95c0ec05e945098242e0c5993751019963ecaf5311726880ce')
+sha256sums=('0128f32258c7c2f66614333f8ef39b7db1dfce183232c4e91f8cae9a33e2fa33')
 
 #prepare() {
 #}
