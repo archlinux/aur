@@ -1,6 +1,6 @@
 pkgbase = lakekeeper-bin
 	pkgdesc = Apache Iceberg REST catalog (prebuilt)
-	pkgver = 0.15.2
+	pkgver = 0.15.3
 	pkgrel = 1
 	url = https://github.com/lakekeeper/lakekeeper
 	install = lakekeeper.install
@@ -9,13 +9,13 @@ pkgbase = lakekeeper-bin
 	license = Apache-2.0
 	depends = glibc
 	depends = libgcc
-	provides = lakekeeper=0.15.2
+	provides = lakekeeper=0.15.3
 	conflicts = lakekeeper
-	source = lakekeeper-0.15.2-NOTICE::https://raw.githubusercontent.com/lakekeeper/lakekeeper/v0.15.2/NOTICE
+	source = lakekeeper-0.15.3-NOTICE::https://raw.githubusercontent.com/lakekeeper/lakekeeper/v0.15.3/NOTICE
 	sha256sums = 13d28577ff9b20b8c7c31ce33c00168b83f84a87c06fa15a6c7ee17985a48a1b
-	source_x86_64 = lakekeeper-0.15.2-x86_64.tar.gz::https://github.com/lakekeeper/lakekeeper/releases/download/v0.15.2/lakekeeper-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = ebd78afc39c06fb533ac8bc3c1678dcfb00039a3f44c6d562c7c4f1c18dc0f8c
-	source_aarch64 = lakekeeper-0.15.2-aarch64.tar.gz::https://github.com/lakekeeper/lakekeeper/releases/download/v0.15.2/lakekeeper-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 359ce6c1f4b26fec5904f99013cb4c36a8de9e14d6d51db0fd733f6b45c60c2a
+	source_x86_64 = lakekeeper-0.15.3-x86_64.tar.gz::https://github.com/lakekeeper/lakekeeper/releases/download/v0.15.3/lakekeeper-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 86fb47407709dcd8950b44061836a2ed1fd21880fbfcfaf51dd493820cd46783
+	source_aarch64 = lakekeeper-0.15.3-aarch64.tar.gz::https://github.com/lakekeeper/lakekeeper/releases/download/v0.15.3/lakekeeper-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 994f312beea51817bb61e931e190f8870bb0471eb44ab07c9878be0eb80e45ba
 
 pkgname = lakekeeper-bin
