@@ -3,7 +3,7 @@
 # the same files and dependencies, without compiling anything.
 
 pkgname=uqexec-bin
-pkgver=0.1.11
+pkgver=0.1.12
 pkgrel=1
 arch=('x86_64')
 url='https://github.com/asafelobotomy/uqexec'
@@ -14,9 +14,9 @@ optdepends=('umu-launcher: run apps and games on Proton (multilib)' 'qt6-wayland
 provides=('uqexec=0.1.11')
 conflicts=('uqexec' 'uq<0.3.41')
 options=('!strip' '!debug')
-source=('uqexec-0.1.11-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqexec/releases/download/v0.1.11/uqexec-0.1.11-1-x86_64.pkg.tar.zst')
+source=('uqexec-0.1.12-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqexec/releases/download/v0.1.12/uqexec-0.1.12-1-x86_64.pkg.tar.zst')
 noextract=('uqexec-0.1.11-1-x86_64.pkg.tar.zst')
-sha256sums=('486d4e8ab8d3940e5772a642e0ed30bb6402c61adfa26072dcb3c342db1475bf')
+sha256sums=('1af1c8459a2dbbc043ee5afc12760103292bc3cb284c0abf0ba8a026aacf87f1')
 
 package() {
     bsdtar -xpf "$srcdir/uqexec-0.1.11-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude .PKGINFO --exclude .BUILDINFO \

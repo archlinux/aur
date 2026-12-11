@@ -1,6 +1,6 @@
 pkgbase = uqexec-bin
 	pkgdesc = uQ's Windows app support: install and run .exe and .msi programs in their own sandbox, with app menu entries (prebuilt)
-	pkgver = 0.1.11
+	pkgver = 0.1.12
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqexec
 	arch = x86_64
@@ -39,7 +39,7 @@ pkgbase = uqexec-bin
 	noextract = uqexec-0.1.11-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = uqexec-0.1.11-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqexec/releases/download/v0.1.11/uqexec-0.1.11-1-x86_64.pkg.tar.zst
-	sha256sums = 486d4e8ab8d3940e5772a642e0ed30bb6402c61adfa26072dcb3c342db1475bf
+	source = uqexec-0.1.12-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqexec/releases/download/v0.1.12/uqexec-0.1.12-1-x86_64.pkg.tar.zst
+	sha256sums = 1af1c8459a2dbbc043ee5afc12760103292bc3cb284c0abf0ba8a026aacf87f1
 
 pkgname = uqexec-bin
