@@ -15,10 +15,10 @@ pkgbase = reelo-bin
 	optdepends = yt-dlp: play video pages (YouTube and the like) from an address
 	optdepends = qt6-wayland: run natively on Wayland
 	optdepends = uq: Media player page in uQ Settings
-	provides = reelo=0.2.1
+	provides = reelo=0.2.2
 	conflicts = reelo
 	conflicts = uq<0.3.41
-	noextract = reelo-0.2.1-1-x86_64.pkg.tar.zst
+	noextract = reelo-0.2.2-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
 	source = reelo-0.2.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/reelo/releases/download/v0.2.2/reelo-0.2.2-1-x86_64.pkg.tar.zst
