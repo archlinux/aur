@@ -2,7 +2,7 @@
 # Contributor: XSilverTH <XSilverTH@proton.me>
 
 pkgname=adb-gui-kit-bin
-pkgver=2.2.0
+pkgver=2.2.1
 pkgrel=1
 pkgdesc="A modern desktop toolkit for ADB, Fastboot, and scrcpy"
 arch=('x86_64')
@@ -18,8 +18,8 @@ source=("adb-gui-kit.desktop"
         "${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/Drenzzz/ADBKit/v${_upstreamver}/LICENSE")
 sha256sums=('dea69b0a76f5cfdf4d0dce7c9d0a8ce40e814d8dca257941114e987df4427cbf'
             'e9efed4e8baf11848b57971ccca41cbf76b34eee6ac03926aff5b477d28834d7')
+sha256sums_x86_64=('e58954fa897056f43b295af204f8f551891e66d07a1546abd0031ce2aa395384')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.AppImage::https://github.com/Drenzzz/ADBKit/releases/download/v${_upstreamver}/adbkit-${_upstreamver}-linux-x86_64-system.AppImage")
-sha256sums_x86_64=('c63e97c2a2e02ddc8ab623d826a45fe6b1482af21057ddb81404a6aafe22e26d')
 
 prepare() {
     cd "$srcdir"
