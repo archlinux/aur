@@ -1,0 +1,17 @@
+pkgbase = tui-snapper
+	pkgdesc = Terminal UI for managing btrfs snapshots with snapper
+	pkgver = 0.2.6
+	pkgrel = 1
+	url = https://github.com/tui-tools/tui-snapper
+	arch = x86_64
+	groups = tui-tools
+	license = MIT
+	makedepends = go>=1.27
+	depends = glibc
+	optdepends = snapper: btrfs snapshot backend
+	options = !strip
+	options = !debug
+	source = tui-snapper-0.2.6.tar.gz::https://github.com/tui-tools/tui-snapper/archive/refs/tags/v0.2.6.tar.gz
+	sha256sums = 43439a418dc4b0f09d40a8accc400b5b71b3ab8d1f29ecbe71f443d40654b85c
+
+pkgname = tui-snapper
