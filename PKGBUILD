@@ -1,6 +1,6 @@
 # Maintainer: Kitty Dae Elliott <kdelliott@pm.me>
 pkgname=ruffle-bin
-pkgver=0.7.1
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="A Flash Player emulator written in Rust"
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ provides=(ruffle)
 conflicts=(ruffle)
 source_x86_64=("ruffle-${pkgver}-linux-x86_64.tgz::https://github.com/ruffle-rs/ruffle/releases/download/v${pkgver}/ruffle-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("ruffle-${pkgver}-linux-aarch64.tgz::https://github.com/ruffle-rs/ruffle/releases/download/v${pkgver}/ruffle-${pkgver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('67950dfdde643f9087ae478eb3637fe52e0deefc79bdb55fe43cd69dab9fdd99')
-sha256sums_aarch64=('36b222a53062709772c8dcd454fdd1dafa67ab743497e38a0a5d2ed8c0a6597f')
+sha256sums_x86_64=('3b11e856b7676fd95ec96175e252675b9a0dfdf9fe4de802f5a4196a399bfb79')
+sha256sums_aarch64=('3ca76fb9f300ba7bde57157597885d4dee6024a9214f5755c6b8c018617371b3')
 
 package() {
 	cd "$srcdir/"
