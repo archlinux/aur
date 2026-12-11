@@ -2,7 +2,7 @@
 # Builds lookout from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-lookout
 _app=lookout
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="A fast, good-looking system monitor with Rosé Pine themes, an htop replacement with a GUI"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ makedepends=('cargo')
 conflicts=('lookout')
 replaces=('lookout')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('8e5318876715a2bb82e62c61a3d384b68ec79ae81b42b53a32875c6e9feb1a25')
+sha256sums=('980a1b12cb176bd5701434dc9591ed976e5d8e1a81e8185d8e79d088c807a552')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
