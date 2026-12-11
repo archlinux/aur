@@ -1,6 +1,6 @@
 pkgbase = bennu-preview-bin
 	pkgdesc = Bennu — Linux desktop file manager written in Rust and Iced (preview releases)
-	pkgver = 0.6.2rc5
+	pkgver = 0.6.2rc6
 	pkgrel = 1
 	url = https://github.com/nsjsv/Bennu
 	arch = x86_64
@@ -16,7 +16,6 @@ pkgbase = bennu-preview-bin
 	depends = libnotify
 	depends = libxkbcommon
 	depends = wayland
-	depends = wl-clipboard
 	depends = xdg-utils
 	optdepends = 7zip: zip, 7z and rar preview and extraction, plus zip and 7z creation
 	optdepends = ffmpeg: audio and video preview and metadata support
@@ -38,7 +37,7 @@ pkgbase = bennu-preview-bin
 	conflicts = file-manager
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/nsjsv/Bennu/releases/download/v0.6.2-rc.5/bennu-0.6.2-rc.5-x86_64.tar.xz
-	sha256sums_x86_64 = b519700345e8f0a975bbc78698f300b2534c84f999b7baae22a29a6c37afde31
+	source_x86_64 = https://github.com/nsjsv/Bennu/releases/download/v0.6.2-rc.6/bennu-0.6.2-rc.6-x86_64.tar.xz
+	sha256sums_x86_64 = f74619b8552e41c79902d0b60ffead2dc657047f68b62e2b1282b155047d9b1f
 
 pkgname = bennu-preview-bin
