@@ -2,7 +2,7 @@
 # Contributor: George Rawlinson <grawlinson@archlinux.org>
 
 pkgname=single-file-cli
-pkgver=2.33.0
+pkgver=2.34.0
 pkgrel=1
 pkgdesc="CLI tool for saving a faithful copy of a complete web page in a single HTML file"
 arch=(any)
@@ -15,7 +15,7 @@ optdepends=(
   'playwright: for playwright-{firefox,chromium} backend'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('fd679326a0bd77eea674bcc86d8d6a2298b1f342116e0d7d6eac5f9359d06d36')
+sha256sums=('a6e233de79d79142aed1e005753ae99a597510d4118a3adec1aa462dbbe199f3')
 
 package() {
   cd $pkgname-$pkgver
