@@ -2,12 +2,13 @@
 
 pkgname=tui-containers
 pkgver=0.2.5
-pkgrel=1
+pkgrel=3
 pkgdesc="Terminal UI for Docker and Podman containers"
 arch=('x86_64')
 url="https://github.com/tui-tools/tui-containers"
 license=('MIT')
-groups=('tui-tools')
+groups=('tui-suite')
+groups=('tui-suite')
 depends=('glibc')
 makedepends=('go>=1.27')
 optdepends=(

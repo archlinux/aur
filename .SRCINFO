@@ -1,10 +1,10 @@
 pkgbase = tui-containers
 	pkgdesc = Terminal UI for Docker and Podman containers
 	pkgver = 0.2.5
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/tui-tools/tui-containers
 	arch = x86_64
-	groups = tui-tools
+	groups = tui-suite
 	license = MIT
 	makedepends = go>=1.27
 	depends = glibc
