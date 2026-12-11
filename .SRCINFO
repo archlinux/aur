@@ -1,6 +1,6 @@
 pkgbase = talanoa-bin
 	pkgdesc = Email that feels like a messenger. Your mail stays on your computer.
-	pkgver = 1.3.3
+	pkgver = 1.3.6
 	pkgrel = 1
 	url = https://talanoa.email
 	install = talanoa-bin.install
@@ -32,9 +32,9 @@ pkgbase = talanoa-bin
 	options = !debug
 	options = !strip
 	options = !emptydirs
-	source = https://github.com/talanoa-email/desktop-releases/releases/download/v1.3.3/talanoa_1.3.3_amd64.deb
+	source = https://github.com/talanoa-email/desktop-releases/releases/download/v1.3.6/talanoa_1.3.6_amd64.deb
 	source = LICENSE
-	sha224sums = 88f3334e0fbf91609152b0f71a518e9a22b375e480e1d8c0426b794a
+	sha224sums = e7fe782a693c4dc02aa1ead870849be2ba3f950d71adab0bb8c075c0
 	sha224sums = cc32da149ab7b236f9969f9e07fdb243c6db7ead53fef6c7256eca4e
 
 pkgname = talanoa-bin
