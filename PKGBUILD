@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=database-lab-git
-pkgver=r1967.21007a8
+pkgver=r1983.d79e623
 pkgrel=1
 pkgdesc='Database branching and thin cloning for any Postgres database, client tools (git version)'
 arch=('x86_64' 'aarch64')

@@ -1,6 +1,6 @@
 pkgbase = database-lab-git
 	pkgdesc = Database branching and thin cloning for any Postgres database, client tools (git version)
-	pkgver = r1967.21007a8
+	pkgver = r1983.d79e623
 	pkgrel = 1
 	url = https://gitlab.com/postgres-ai/database-lab
 	arch = x86_64
