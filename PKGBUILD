@@ -1,12 +1,14 @@
 # Maintainer: stelzo <stelzo@steado.de>
 pkgname=pelorus-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Resource-Aware Lidar-Inertial Odometry"
 arch=('x86_64' 'aarch64')
 url="https://pelorus.steado.tech"
 license=('MIT' 'Apache-2.0')
-depends=('libgcc' 'glibc' 'minot>=0.16.0' 'minot<0.17.0' 'dedrunk' 'marina')
+depends=('libgcc' 'glibc' 'minot>=0.17.0' 'minot<0.18.0' 'dedrunk' 'marina')
+# The binaries load the GPU drivers at startup and fall back to the CPU without them.
+optdepends=('nvidia-utils: CUDA backend' 'vulkan-icd-loader: Vulkan backend')
 makedepends=()
 options=('!lto' '!strip' '!debug')
 source_x86_64=(
