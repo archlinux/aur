@@ -1,12 +1,19 @@
 post_install() {
   echo ""
-  echo "leela-zero has downloaded the currently-best network to  "
-  echo "  /usr/share/leela-zero/networks/weights.txt             "
+  echo "The final Leela Zero network is installed at:"
+  echo "  /usr/share/leela-zero/networks/best-network.gz"
   echo ""
-  echo "You can find the new best network at any moment at:      "
-  echo "  http://zero.sjeng.org/best-network                     "
+  echo "Pass it to leelaz with:"
+  echo "  leelaz -w /usr/share/leela-zero/networks/best-network.gz"
   echo ""
-  echo "A network must be passed in when running leelaz, like:   "
-  echo "  leelaz -w /usr/share/leela-zero/networks/weights.txt   "
-  echo ""
+}
+
+post_upgrade() {
+  if [ "$(vercmp "$2" 0.17-2)" -lt 0 ]; then
+    echo ""
+    echo "The bundled network has moved from networks/weights.txt to"
+    echo "  /usr/share/leela-zero/networks/best-network.gz"
+    echo "(still the same final network, now kept gzipped)."
+    echo ""
+  fi
 }

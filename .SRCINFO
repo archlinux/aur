@@ -1,29 +1,31 @@
 pkgbase = leela-zero
 	pkgdesc = Go engine with no human-provided knowledge, modeled after the AlphaGo Zero paper.
 	pkgver = 0.17
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/leela-zero/leela-zero
 	install = leela-zero.install
 	arch = x86_64
-	license = GPLv3
+	license = GPL-3.0-or-later
 	makedepends = git
+	makedepends = boost
 	makedepends = opencl-headers
 	makedepends = cmake
-	makedepends = ocl-icd
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	depends = zlib
-	depends = openblas
-	depends = boost
-	depends = opencl-driver
+	depends = boost-libs
+	depends = opencl-icd-loader
 	depends = qt5-base
+	optdepends = opencl-driver: GPU acceleration
+	noextract = best-network.gz
 	source = leela-zero::git+https://github.com/leela-zero/leela-zero#tag=v0.17
 	source = git+https://github.com/google/googletest.git
 	source = git+https://github.com/eigenteam/eigen-git-mirror
-	source = weights.txt.gz::http://zero.sjeng.org/best-network
-	md5sums = SKIP
-	md5sums = SKIP
-	md5sums = SKIP
-	md5sums = SKIP
+	source = best-network.gz::https://zero.sjeng.org/networks/0e9ea880fd3c4444695e8ff4b8a36310d2c03f7c858cadd37af3b76df1d1d15f.gz
+	sha256sums = 3acad85d6d7a8dcfb5553f40f63628e5fdbc78c142d21417afd763eb41af68b0
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = 6937f00970b368c3a7f686f7152d3c0fc491a1ad580258c257de4d2bc58ac00d
 
 pkgname = leela-zero
-
