@@ -11,7 +11,7 @@
 #            silently refuse the corrected package)
 
 pkgname=gotomux
-pkgver=0.4.12
+pkgver=0.4.13
 pkgrel=1
 pkgdesc='Fuzzy tmux session picker with presets, zoxide and daemon-assisted cold start'
 arch=('x86_64' 'aarch64')
@@ -24,7 +24,7 @@ install=gotomux.install
 options=('!lto' '!debug')
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('bf6aecf1330480b465f383c8c9688db12fca60ca6a2a47c80f56f68799e152a5')
+sha256sums=('4ec9ee94063a41149560e30f88bf17f672dab40d5bddea7e2c698baa8dabfff3')
 
 prepare() {
   cd "${srcdir}/${pkgname}-${pkgver}"
