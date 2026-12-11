@@ -11,7 +11,7 @@ _appname=(stax st)
 pkgname=${_cratename}
 pkgdesc="The fastest stacked-branch workflow for Git"
 
-pkgver=0.123.1
+pkgver=0.124.0
 pkgrel=1
 _pkgvername=${pkgver}
 
@@ -29,7 +29,7 @@ provides=("${_appname[@]}")
 conflicts=("${_appname}")
 
 source=("${_pkgname}-${_pkgvername}.crate::https://crates.io/api/v1/crates/${_cratename}/${_pkgvername}/download")
-sha256sums=('457bf0d72ab195eedfaf095a7439398cbedffdbb04afc8609fe73ee7cc068fd9')
+sha256sums=('8d2bc770b4733f3bc7cc9150083d9d51731c18c3a48dc513736baa6a25d2791a')
 
 
 build() {
