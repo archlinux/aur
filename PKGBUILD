@@ -5,7 +5,7 @@ _pkgname=duodiff
 _execname=${_pkgname}
 
 pkgname=${_pkgname}
-pkgver=0.15.1
+pkgver=0.16.0
 pkgrel=1
 _pkgver=v${pkgver}
 pkgdesc="A cross-platform TUI directory comparison tool"
@@ -19,7 +19,7 @@ provides=("${_execname}")
 makedepends=('rust')
 
 source=("${pkgname}-${pkgver}.tgz::https://github.com/${_pkgauthor}/${_pkgname}/archive/${_pkgver}.tar.gz")
-sha256sums=('02488ded7580626a1cb48017335f4d5549538e1d87cd6a7c68b980afdf045d39')
+sha256sums=('a8620b71d8cc1f4fefb5210a3a093494b6d6ea76d5de5dcd549dd2d781b651a3')
 
 prepare() {
 	cd ${srcdir}/${pkgname}-${pkgver}/ || exit 1

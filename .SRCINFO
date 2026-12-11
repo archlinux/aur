@@ -1,6 +1,6 @@
 pkgbase = duodiff
 	pkgdesc = A cross-platform TUI directory comparison tool
-	pkgver = 0.15.1
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://github.com/akunzai/duodiff
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = duodiff
 	depends = glibc
 	depends = libgcc
 	provides = duodiff
-	source = duodiff-0.15.1.tgz::https://github.com/akunzai/duodiff/archive/v0.15.1.tar.gz
-	sha256sums = 02488ded7580626a1cb48017335f4d5549538e1d87cd6a7c68b980afdf045d39
+	source = duodiff-0.16.0.tgz::https://github.com/akunzai/duodiff/archive/v0.16.0.tar.gz
+	sha256sums = a8620b71d8cc1f4fefb5210a3a093494b6d6ea76d5de5dcd549dd2d781b651a3
 
 pkgname = duodiff
