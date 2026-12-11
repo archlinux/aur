@@ -1,0 +1,22 @@
+pkgbase = fastslm-rocm-git
+	pkgdesc = FastSLM long-form speech understanding SLM (EMNLP 2026 Findings; ROCm python stack)
+	pkgver = r135.g2cdc7ab
+	pkgrel = 1
+	url = https://github.com/Lee-junseok1025/FastSLM
+	arch = any
+	license = Apache-2.0
+	makedepends = git
+	depends = python
+	depends = python-pytorch-rocm-arch-bundle
+	depends = python-numpy
+	depends = python-einops
+	depends = python-transformers
+	depends = python-peft
+	depends = python-openai-whisper
+	optdepends = python-librosa: audio loading in the upstream inference example (librosa.load/resample)
+	optdepends = python-soundfile: audio I/O
+	optdepends = ffmpeg: audio decoding backend (required by the upstream README)
+	source = fastslm::git+https://github.com/Lee-junseok1025/FastSLM.git#commit=2cdc7aba481554282c5da9740c7166e537f7e094
+	sha512sums = SKIP
+
+pkgname = fastslm-rocm-git
