@@ -2,7 +2,7 @@
 # Contributor: Anton Kudelin <kudelin at protonmail dot com>
 
 pkgname=openchrom-bin
-pkgver=1.6.44
+pkgver=1.6.45
 pkgrel=1
 pkgdesc="Visualization and analysis of mass spectrometric and chromatographic data"
 arch=("x86_64")
@@ -14,7 +14,7 @@ source=("https://products.lablicate.com/openchrom/${pkgver}/openchrom_linux.x86_
         "openchrom.desktop"
         "openchrom.png")
 noextract=("openchrom_linux.x86_64_${pkgver}.tar.gz")
-sha256sums=('bd8e8c7c995bbc25ce681828083ecb68684d70173efe5ca56c47fe150843676b'
+sha256sums=('f80498f1c9e9edb615370fe49ba1c688e3271669480aaf2e224c6c7a722f80a0'
             '700aaa0a38757cd12d389598746a375df8e53c133ea7e73c59b5d3f252b336f1'
             'df4975ea529a48f3ea31445c060060562ec456aefa7debae6477706588a00466')
 depends=('org.freedesktop.secrets' 'webkit2gtk-4.1')

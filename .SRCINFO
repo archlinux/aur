@@ -1,20 +1,20 @@
 pkgbase = openchrom-bin
 	pkgdesc = Visualization and analysis of mass spectrometric and chromatographic data
-	pkgver = 1.6.44
+	pkgver = 1.6.45
 	pkgrel = 1
 	url = https://openchrom.net/
 	arch = x86_64
 	license = EPL-2.0
 	depends = org.freedesktop.secrets
 	depends = webkit2gtk-4.1
-	provides = openchrom=1.6.44-1
+	provides = openchrom=1.6.45-1
 	conflicts = openchrom
-	noextract = openchrom_linux.x86_64_1.6.44.tar.gz
+	noextract = openchrom_linux.x86_64_1.6.45.tar.gz
 	options = !strip
-	source = https://products.lablicate.com/openchrom/1.6.44/openchrom_linux.x86_64_1.6.44.tar.gz
+	source = https://products.lablicate.com/openchrom/1.6.45/openchrom_linux.x86_64_1.6.45.tar.gz
 	source = openchrom.desktop
 	source = openchrom.png
-	sha256sums = bd8e8c7c995bbc25ce681828083ecb68684d70173efe5ca56c47fe150843676b
+	sha256sums = f80498f1c9e9edb615370fe49ba1c688e3271669480aaf2e224c6c7a722f80a0
 	sha256sums = 700aaa0a38757cd12d389598746a375df8e53c133ea7e73c59b5d3f252b336f1
 	sha256sums = df4975ea529a48f3ea31445c060060562ec456aefa7debae6477706588a00466
 
