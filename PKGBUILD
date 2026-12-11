@@ -15,7 +15,7 @@ source=(
 )
 sha256sums=('8f86ad08b18fbe8670be992eb95a0a87cf5789a8dcfcbaabac6959d60e163802'
             '6100d692862db786d66a940a38deef2d11f831858e3d592f663fb717a93b9ec1'
-            'b818931c76bfd9d0ce4fad9fb8db512a1bd1884452d278c1599d51ff3848846b')
+            'e5ab96c72117b4605ae7f24e0d72f4a3c3bd70c86dac5b5ee94b14edf9331854')
 
 build() {
     cd "$srcdir"
