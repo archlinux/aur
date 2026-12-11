@@ -1,0 +1,27 @@
+pkgbase = luft
+	pkgdesc = Review your finished chess games and train on your own computer
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/MrGilfy/luft
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = nodejs
+	makedepends = npm
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libsoup3
+	depends = glib2
+	depends = cairo
+	depends = gdk-pixbuf2
+	depends = dbus
+	depends = glibc
+	depends = libgcc
+	depends = hicolor-icon-theme
+	optdepends = stockfish: the engine for the analysis (or choose another UCI engine in Settings)
+	options = !lto
+	options = !debug
+	source = luft-0.1.0.tar.gz::https://github.com/MrGilfy/luft/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 9b1dfa09bf7f6670af2db87c06316b03b343be63522cfd87bc5d0f55bedb5340
+
+pkgname = luft
