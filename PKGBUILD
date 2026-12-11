@@ -3,7 +3,7 @@
 # Hand-edits are fine but will be overwritten on the next tagged release.
 
 pkgname=pareto-ai-bin
-pkgver=0.1.3
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Pareto AI: local AI model router with a spend and quality console (headless server, prebuilt)"
 arch=('x86_64')
@@ -19,7 +19,7 @@ provides=('pareto-ai')
 conflicts=('pareto-ai' 'pareto-ai-desktop' 'pareto-ai-desktop-bin')
 source_x86_64=("https://github.com/mohamadkhani/pareto-ai/releases/download/v${pkgver}/pareto-ai-${pkgver}-linux-x86_64.tar.gz")
 # Checksum is injected by CI from the built release tarball (real b2sum, not SKIP).
-b2sums_x86_64=('0ec81933d5df9804078c512d37a2a15a303ccd80bd9f399398fff44f5f406398491539615c3003b4ce82b962be98a32f7ecba1ed25f26c52672c8b31a5d4090c')
+b2sums_x86_64=('ee7e4d37627f2cd02fd563897df332c29c790186a7d01f5a37ce9c74e25063e3614e379c01320c0a9ea0a1832bd0ddc5bb63e436eed3b038906d19eaa9c63c4a')
 
 package() {
   cd "$srcdir/pareto-ai-${pkgver}-linux-x86_64"
