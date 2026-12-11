@@ -4,7 +4,7 @@
 # and published to the AUR with packaging/aur/publish.sh (see RELEASING.md). Don't edit it on the AUR directly.
 pkgname=fan2go-git
 pkgver=0.16.0.r332.g50c8216
-pkgrel=1
+pkgrel=2
 pkgdesc="A simple daemon providing dynamic fan speed control based on temperature sensors"
 arch=('x86_64')
 url="https://github.com/markusressel/fan2go"

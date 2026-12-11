@@ -1,7 +1,7 @@
 pkgbase = fan2go-git
 	pkgdesc = A simple daemon providing dynamic fan speed control based on temperature sensors
 	pkgver = 0.16.0.r332.g50c8216
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/markusressel/fan2go
 	install = fan2go.install
 	arch = x86_64

@@ -52,7 +52,23 @@ EOF_NOTES
 	fi
 }
 
+# _fan2go_git_notice <version>: tells users of fan2go-git (versions like 0.16.0.r12.gab3397c-1) that it builds master
+_fan2go_git_notice() {
+	case "$1" in
+	*.r[0-9]*.g[0-9a-f]*)
+		echo "==> fan2go-git builds the latest master: it can contain breaking changes before they are released, and"
+		echo "    without upgrade warnings. For releases with upgrade warnings, switch to the fan2go package."
+		;;
+	esac
+}
+
+post_install() {
+	# $1: package version ("<pkgver>-<pkgrel>")
+	_fan2go_git_notice "$1"
+}
+
 post_upgrade() {
 	# $1: new package version, $2: old package version (both "<pkgver>-<pkgrel>")
 	_fan2go_print_notes "$2" "$1"
+	_fan2go_git_notice "$1"
 }
