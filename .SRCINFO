@@ -1,5 +1,5 @@
 pkgbase = sunshine-store
-	pkgver = 0.12.8
+	pkgver = 0.12.9
 	pkgrel = 1
 	url = https://github.com/tak0dan/sunshine-store
 	arch = any
@@ -8,10 +8,10 @@ pkgbase = sunshine-store
 	makedepends = python-installer
 	makedepends = python-setuptools
 	makedepends = python-wheel
-	source = sunshine-store-0.12.8.tar.gz::https://codeload.github.com/tak0dan/sunshine-store/tar.gz/refs/tags/v0.12.8
-	source = uni-0.8.3.tar.gz::https://codeload.github.com/tak0dan/UNI-pkg-manager/tar.gz/refs/tags/v0.8.3
-	sha256sums = e29200f7048a479bca115709827be8d86e2be9a925d47caeb5212218d448c27f
-	sha256sums = aca8f0f364fa954bdc1c2285d8252a8eb879f896e215a9713e7da245a92071c2
+	source = sunshine-store-0.12.9.tar.gz::https://codeload.github.com/tak0dan/sunshine-store/tar.gz/refs/tags/v0.12.9
+	source = uni-0.8.4.tar.gz::https://codeload.github.com/tak0dan/UNI-pkg-manager/tar.gz/refs/tags/v0.8.4
+	sha256sums = 9436403b4320a6cf645cb069a5c43b93c2c8d2a2af1475e355e907aa23ffac6a
+	sha256sums = 2d5f98255451be07b806aa470de3ed7f009635a466794c42c7cd99906aea460b
 
 pkgname = uni-pkg
 	pkgdesc = UNI: one engine for native package managers and extra sources, with a command line, a catalogue, add-ons and widgets
@@ -39,7 +39,7 @@ pkgname = sunshine-store
 	install = sunshine-store.install
 	license = GPL-3.0-or-later
 	license = LicenseRef-SunshineOS-Images
-	depends = uni-pkg>=0.8.3
+	depends = uni-pkg>=0.8.4
 	depends = python-pyqt6
 	depends = python-textual
 	depends = python-rich
