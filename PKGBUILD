@@ -22,6 +22,33 @@ build() {
 	cmake --build ./build
 }
 
+check() {
+    cat > build/unity-smoke.c <<'EOF'
+#include <unity.h>
+
+void setUp(void) {}
+void tearDown(void) {}
+
+static void test_basic_assertion(void) {
+    TEST_ASSERT_EQUAL_INT(42, 40 + 2);
+}
+
+int main(void) {
+    UNITY_BEGIN();
+    RUN_TEST(test_basic_assertion);
+    return UNITY_END();
+}
+EOF
+
+    cc ${CFLAGS} ${LDFLAGS} \
+        -I"Unity-$pkgver/src" \
+        build/unity-smoke.c \
+        build/libunity.a \
+        -o build/unity-smoke
+
+    build/unity-smoke
+}
+
 package() {
 	DESTDIR="$pkgdir" cmake --install build
 	install -Dm644 "Unity-$pkgver/LICENSE.txt" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
