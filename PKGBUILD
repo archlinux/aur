@@ -2,7 +2,7 @@
 
 pkgname=elph-nova-bin
 _pkgname=elph-nova
-pkgver=3.8.0
+pkgver=3.9.0
 pkgrel=1
 pkgdesc="A corporate communications hub designed for effective collaboration with colleagues"
 arch=("x86_64")
@@ -12,7 +12,7 @@ depends=('gtk3' 'libnotify' 'nss' 'libxss' 'libxtst' 'xdg-utils' 'at-spi2-core' 
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 source=("https://archive.eltex-co.ru/repository/elph-services-raw/${_pkgname}/${pkgver}/linux/${_pkgname}-${pkgver}-linux-x64.deb")
-sha256sums=('134d189a130e4c74008a557a8d65dd8b801b9c2d19a8ab3d9a887625910c8cb1')
+sha256sums=('5df9ae8a0453c412ec382292b22a16f2b3d08ea691c12bc3e6ada852b7c1cb27')
 
 prepare() {
   tar -xvf data.tar.xz
