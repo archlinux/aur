@@ -39,6 +39,7 @@ package() {
     cd "${pkgname}-${pkgver}"
     install -Dm0755 -t "${pkgdir}/usr/bin/" "target/release/${pkgname}"
     install -Dm0755 -t "${pkgdir}/usr/bin/" "target/release/${pkgname}-duckdb"
+    install -Dm0755 -t "${pkgdir}/usr/bin/" "target/release/${pkgname}-mongodb"
     install -Dm644  -t "${pkgdir}/usr/share/doc/${pkgname}" *.md docs/*.md
     install -Dm644 LICENSE-MIT "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-MIT"
     install -Dm644 LICENSE-APACHE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-APACHE"
