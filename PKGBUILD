@@ -4,13 +4,13 @@
 
 pkgname=lib32-mpg123
 pkgver=1.34.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Console based real time MPEG Audio Player for Layer 1, 2 and 3 (32-bit)"
 url="https://mpg123.de/"
 arch=(x86_64)
 license=(LGPL-2.1-only)
 depends=("lib32-alsa-lib" "mpg123")
-makedepends=("lib32-sdl2" "lib32-jack2" "lib32-libpulse")
+makedepends=("lib32-sdl2" "lib32-jack" "lib32-libpulse")
 optdepends=(
     "lib32-sdl2: for sdl audio support"
     "lib32-jack: for jack audio support"
