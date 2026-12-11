@@ -35,10 +35,10 @@ pkgbase = uqportal-bin
 	optdepends = uqexec: Windows programs and Wine prefixes on the right-click menu (0.1.7 or later)
 	optdepends = gutcheck: a Git submenu on folders (gutcheck-bin 0.32.0 or later)
 	optdepends = uq: Files page in uQ Settings
-	provides = uqportal=0.20.1
+	provides = uqportal=0.20.2
 	conflicts = uqportal
 	conflicts = uq<0.3.41
-	noextract = uqportal-0.20.1-1-x86_64.pkg.tar.zst
+	noextract = uqportal-0.20.2-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
 	source = uqportal-0.20.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.20.2/uqportal-0.20.2-1-x86_64.pkg.tar.zst
