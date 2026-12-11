@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Arena AI
+Comment=Unofficial lightweight standalone desktop client for arena.ai (WebKitGTK, zero Electron)
+GenericName=AI Model Arena
+Exec=arena.ai
+Icon=arena.ai
+Terminal=false
+Type=Application
+Categories=Network;Utility;Chat;
+StartupWMClass=Arena AI

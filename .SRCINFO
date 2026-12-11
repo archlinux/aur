@@ -1,0 +1,20 @@
+pkgbase = arena.ai
+	pkgdesc = Unofficial lightweight standalone desktop client for arena.ai (WebKitGTK, zero Electron)
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://arena.ai
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = pkgconf
+	makedepends = gcc
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	source = arena.c
+	source = arena.ai.desktop
+	source = arena.ai.svg::https://arena.ai/images/favicon-rebrand.svg
+	sha256sums = 8f86ad08b18fbe8670be992eb95a0a87cf5789a8dcfcbaabac6959d60e163802
+	sha256sums = 6100d692862db786d66a940a38deef2d11f831858e3d592f663fb717a93b9ec1
+	sha256sums = b818931c76bfd9d0ce4fad9fb8db512a1bd1884452d278c1599d51ff3848846b
+
+pkgname = arena.ai
