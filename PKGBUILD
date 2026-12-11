@@ -3,45 +3,29 @@
 
 pkgname=lizzie
 pkgver=0.7.4
-pkgrel=2
+pkgrel=3
 pkgdesc="Analysis interface for Leela Zero"
-arch=('x86_64')
+arch=('any')
 url="https://github.com/featurecat/lizzie"
-license=('GPLv3')
+license=('GPL-3.0-or-later')
 depends=('bash' 'java-runtime' 'leela-zero')
-makedepends=('git' 'maven' 'curl')
-source=("https://github.com/featurecat/lizzie/archive/${pkgver}.tar.gz"
+makedepends=('maven')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/featurecat/lizzie/archive/${pkgver}.tar.gz"
         'lizzie.sh'
-        'lizzie.desktop'
-        'lznetwork.gz::https://zero.sjeng.org/networks/0e9ea880fd3c4444695e8ff4b8a36310d2c03f7c858cadd37af3b76df1d1d15f.gz')
-noextract=('lznetwork.gz')
+        'lizzie.desktop')
 sha256sums=('9c984ebe6c44f5b4798c3396dabd337f335a91c5eca890bd03f6abef974e4c91'
-            '100e1c567f150ad64f0925c84ce773c2afe0b6fc780a39e31bdf77c19adc2bed'
-            'cf5d1651023f04294e580243aa7ef05bc9ebedb468631f4035fd3d5ce0f212f0'
-            '6937f00970b368c3a7f686f7152d3c0fc491a1ad580258c257de4d2bc58ac00d')
-
-prepare() {
-  cd $srcdir/$pkgname-$pkgver
-
-  # Use leela-zero-git's weights file instead of downloading a new one just for `mvn test`
-  ln -sf /usr/share/leela-zero/networks/weights.txt network.gz
-}
+            '1812e49fd066a9a8a1ef59607b35dd72d47cbc6b2f85280d3f76c67196477da6'
+            'b36a950ea984459fbb931ce2beb0aed9f6aafded97ceff70a8a734b19554a802')
 
 build() {
-  cd $srcdir/$pkgname-$pkgver
+  cd $pkgname-$pkgver
 
-  mvn package -DskipTests
-}
-
-check() {
-  cd $srcdir/$pkgname-$pkgver
-
-  mvn test
+  # No check(): upstream's pom.xml unconditionally skips its tests
+  mvn -B package -Dmaven.repo.local="$srcdir"/m2
 }
 
 package() {
   install -Dm644 "$pkgname-$pkgver"/target/lizzie-"$pkgver"-shaded.jar "$pkgdir"/usr/share/java/"$pkgname"/"$pkgname".jar
   install -Dm755 "$pkgname".sh "$pkgdir"/usr/bin/"$pkgname"
   install -Dm644 "$pkgname".desktop "$pkgdir"/usr/share/applications/"$pkgname".desktop
-  install -Dm644 lznetwork.gz "$pkgdir"/usr/local/share/lizzie/lznetwork.gz
 }

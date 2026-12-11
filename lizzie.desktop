@@ -6,4 +6,4 @@ Exec=/usr/bin/lizzie %U
 Terminal=false
 Type=Application
 Categories=Game;
-MimeTime=application/x-go-sgf;
+MimeType=application/x-go-sgf;
