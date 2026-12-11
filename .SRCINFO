@@ -1,0 +1,21 @@
+pkgbase = suspcheck
+	pkgdesc = Checks AUR packages for malware patterns, bad hosts, sanctioned sources and maintainer alerts before paru, yay or UNI builds them (with a settings window)
+	pkgver = 2.1.2
+	pkgrel = 1
+	url = https://github.com/tak0dan/suspcheck
+	install = suspcheck.install
+	arch = any
+	license = GPL-3.0-or-later
+	depends = python
+	depends = git
+	depends = pacman
+	optdepends = python-pyqt6: the settings window (suspcheck-gui)
+	optdepends = paru: checked through PreBuildCommand
+	optdepends = yay: checked through its AURPreInstall hook (yay 13)
+	conflicts = suscheck
+	replaces = suscheck
+	backup = etc/suspcheck/suspcheck.conf
+	source = suspcheck::git+https://github.com/tak0dan/suspcheck.git#tag=v2.1.2
+	sha256sums = SKIP
+
+pkgname = suspcheck

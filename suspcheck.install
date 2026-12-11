@@ -1,0 +1,9 @@
+post_install() {
+  /usr/bin/suspcheck setup --system
+  echo "suspcheck checks AUR packages before paru or yay builds them (suspcheck status)."
+  if [ -e /usr/bin/makepkg.real ]; then
+    echo "An old suscheck left /usr/bin/makepkg.real: reinstall pacman to restore makepkg (pacman -S pacman)."
+  fi
+}
+post_upgrade() { post_install; }
+post_remove() { sed -i '/^PreBuildCommand = .*suspcheck hook; fi$/d' /etc/paru.conf 2>/dev/null || true; }
