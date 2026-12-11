@@ -2,7 +2,7 @@
 # Maintainer: combor <163394+combor@users.noreply.github.com>
 
 pkgname='magnetowid-bin'
-pkgver=0.4.6
+pkgver=0.4.7
 pkgrel=1
 pkgdesc='Downloads movies and series from video-on-demand sites for Sonarr and Radarr.'
 url='https://github.com/combor/magnetowid'
@@ -16,10 +16,10 @@ backup=('etc/magnetowid/magnetowid.env')
 install=magnetowid.install
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/combor/magnetowid/releases/download/v${pkgver}/magnetowid_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('4364546f255c33d193e90f703f94dc667934e3cf873c3b385e223696245c2aa8')
+sha256sums_aarch64=('9b8bdff1e037b5b927b6fb1c438d32b4d17369623b11e7671d625c28fe3d3e3e')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/combor/magnetowid/releases/download/v${pkgver}/magnetowid_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('4e568917c66f52a587906e66b439b60555e79ea1a8e48d35e56f2774319ef520')
+sha256sums_x86_64=('17f551c2f48018fe6e6dc9168ed11349d2f3fcffd8a027b0b04d02e3759d4d72')
 
 package() {
   install -Dm755 "./magnetowid" "${pkgdir}/usr/bin/magnetowid"
