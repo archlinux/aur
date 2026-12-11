@@ -1,6 +1,6 @@
 pkgbase = boomerangz
 	pkgdesc = Property-driven ZFS snapshot and replication manager
-	pkgver = 0.4.3
+	pkgver = 0.4.4
 	pkgrel = 1
 	url = https://github.com/pdf/boomerangz
 	install = boomerangz.install
@@ -14,7 +14,7 @@ pkgbase = boomerangz
 	provides = boomerangz
 	conflicts = boomerangz-bin
 	backup = etc/boomerangz/config.toml
-	source = boomerangz_0.4.3.tar.gz::https://github.com/pdf/boomerangz/releases/download/v0.4.3/boomerangz-v0.4.3-source.tar.gz
-	sha256sums = de340b96f8c9e5808228fdfc08586596ce2b9307c3eba921c770f3f28368608d
+	source = boomerangz_0.4.4.tar.gz::https://github.com/pdf/boomerangz/releases/download/v0.4.4/boomerangz-v0.4.4-source.tar.gz
+	sha256sums = 31d09dd15039c6b5f5fb50be0e5314fb53bc0cfaad329c452a8f859ff30b3708
 
 pkgname = boomerangz
