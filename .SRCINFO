@@ -1,0 +1,25 @@
+pkgbase = llama-cpp-vulkan-git
+	pkgdesc = LLM inference in C/C++
+	pkgver = r13185.62e9a6c569
+	pkgrel = 1
+	url = https://github.com/ggml-org/llama.cpp
+	arch = x86_64
+	license = MIT
+	makedepends = cmake
+	makedepends = git
+	makedepends = ninja
+	makedepends = npm
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = openssl
+	provides = llama-cpp-vulkan-git
+	conflicts = llama-cpp-vulkan-git
+	replaces = llama-cpp
+	replaces = llama-cpp-rocm
+	replaces = llama-cpp-vulkan
+	options = !debug
+	source = git+https://github.com/ggml-org/llama.cpp.git
+	b2sums = SKIP
+
+pkgname = llama-cpp-vulkan-git
