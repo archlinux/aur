@@ -1,12 +1,12 @@
 pkgbase = polyfill-bundler
 	pkgdesc = Polyfill service.
-	pkgver = 1.0.140
+	pkgver = 1.0.142
 	pkgrel = 1
 	url = https://tsickert.com/polyfill-bundler
 	arch = any
 	license = CC-BY-4.0
 	depends = docker
-	source = https://github.com/thaibault/polyfill-bundler/archive/refs/tags/v1.0.140.tar.gz
-	sha256sums = 87e1f8f2208ae7b407e6603c160d47d8f370e372d013f6361d8e264c8e301890
+	source = https://github.com/thaibault/polyfill-bundler/archive/refs/tags/v1.0.142.tar.gz
+	sha256sums = a304ce2dac32b6bb3cb3ce88d796f66ac9d6420c2687a7a27fc471fd1c9eba29
 
 pkgname = polyfill-bundler

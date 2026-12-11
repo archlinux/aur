@@ -11,7 +11,7 @@
 # See https://creativecommons.org/licenses/by/4.0/deed.de
 # endregion
 pkgname=polyfill-bundler
-pkgver=1.0.140
+pkgver=1.0.142
 pkgrel=1
 pkgdesc='Polyfill service.'
 arch=(any)
@@ -21,7 +21,7 @@ depends=(docker)
 # NOTE: Only the service file is needed, the image is pulled from the
 # registry.
 source=("https://github.com/thaibault/polyfill-bundler/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('87e1f8f2208ae7b407e6603c160d47d8f370e372d013f6361d8e264c8e301890')
+sha256sums=('a304ce2dac32b6bb3cb3ce88d796f66ac9d6420c2687a7a27fc471fd1c9eba29')
 copy_to_aur=true
 
 package() {
