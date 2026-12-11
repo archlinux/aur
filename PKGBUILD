@@ -1,6 +1,6 @@
 # Maintainer: RshaCuDeVidro
 pkgname=larpercord-bin
-pkgver=0.8.1
+pkgver=0.8.2
 pkgrel=1
 pkgdesc='Native Discord client in Zig, with SDL3 and Dear ImGui'
 arch=('x86_64')
@@ -18,7 +18,7 @@ source=("larpercord-$pkgver::$url/releases/download/v$pkgver/larpercord-linux-x8
         "LICENSE-$pkgver::https://raw.githubusercontent.com/RshaCuDeVidro/larperCord/v$pkgver/LICENSE"
         'dev.larpercord.desktop')
 # Filled in at release time from the published files (updpkgsums).
-sha256sums=('549aeffc0822819266b69a1e2e90a68e3bb29431635b52d93532f361eafdf436'
+sha256sums=('03aee920dbadc59117b5b2b6ff6eca77b672ac50e29cec042caff8fb3070f3db'
             '115c2cc459d72c0945bbebfc4f15beee66279d0d9bcba23319e7eb59f00cc7c2'
             'fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0'
             '72055dfd886c493eace132db2d18d9363e649025e29b0c88878adee1f5bb41d9')
