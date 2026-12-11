@@ -1,12 +1,17 @@
 pkgbase = arcmd-bin
 	pkgdesc = Native Markdown editor with a rich-text canvas
 	pkgver = 0.8.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Ciao1019/ArcMD
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	depends = glibc
+	depends = gtk4>=1:4.14
+	depends = hicolor-icon-theme
+	depends = poppler-glib
+	optdepends = gtk4-layer-shell: layer-shell window support on Wayland
+	optdepends = libsecret: store credentials in the system keyring
 	provides = arcmd
 	conflicts = arcmd
 	options = !debug

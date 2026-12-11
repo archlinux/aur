@@ -2,12 +2,14 @@
 
 pkgname=arcmd-bin
 pkgver=0.8.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Native Markdown editor with a rich-text canvas"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Ciao1019/ArcMD"
 license=('MIT')
-depends=('glibc')
+depends=('glibc' 'gtk4>=1:4.14' 'hicolor-icon-theme' 'poppler-glib')
+optdepends=('gtk4-layer-shell: layer-shell window support on Wayland'
+            'libsecret: store credentials in the system keyring')
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 options=('!debug')
@@ -19,6 +21,9 @@ sha256sums_aarch64=('fada532fdec54f251a98b31e7bfd798860f9159d7c4c4f0f52be051bd44
 
 package() {
   install -Dm755 "arcmd" "${pkgdir}/usr/bin/arcmd"
+  install -Dm644 "arcmd.desktop" -t "${pkgdir}/usr/share/applications"
+  install -Dm644 "arcmd.png" -t "${pkgdir}/usr/share/icons/hicolor/512x512@2/apps"
+  install -Dm644 "arcmd.xml" -t "${pkgdir}/usr/share/mime/packages"
   install -Dm644 "LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
   install -Dm644 "third_party/bot-avatars/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
   install -Dm644 "third_party/cra/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
