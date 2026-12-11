@@ -1,6 +1,6 @@
 pkgbase = pinshot-bin
 	pkgdesc = Lightweight Wayland screenshot, screen-pinning, scrolling capture and GIF tool for GNOME Shell (prebuilt binary)
-	pkgver = 0.3.0
+	pkgver = 0.3.1
 	pkgrel = 1
 	url = https://github.com/dgxz99/pinshot
 	install = pinshot-bin.install
@@ -21,7 +21,7 @@ pkgbase = pinshot-bin
 	provides = pinshot
 	conflicts = pinshot
 	conflicts = pinshot-git
-	source_x86_64 = https://github.com/dgxz99/pinshot/releases/download/v0.3.0/pinshot-v0.3.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = b20083a3fbf367c3426a9a3252ce0f67883743500b871bb683f81e1883cac478
+	source_x86_64 = https://github.com/dgxz99/pinshot/releases/download/v0.3.1/pinshot-v0.3.1-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 18ee3cbb93e99eb8f98f344b8fc4ff0d4d683a7d5aa9f1dbb646b438ffdfd345
 
 pkgname = pinshot-bin
