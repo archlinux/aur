@@ -13,7 +13,7 @@
 # refreshes the license checksums when upstream edits them.
 
 pkgname=narsil-mcp-bin
-pkgver=1.8.0
+pkgver=1.9.0
 pkgrel=1
 pkgdesc="Rust MCP server for deep code intelligence: semantic search, call graphs, taint analysis, SBOM"
 arch=('x86_64' 'aarch64')
@@ -45,8 +45,8 @@ source_aarch64=(
 )
 # Both tarball hashes match the upstream .sha256 release assets; license
 # hashes are identical for both architectures (tag content, arch-agnostic).
-sha256sums_x86_64=('e27927d0e3422a7bf5bfa33979094d5096474342d2fe6a55b29effd9e3edeb2d' '22610661fd90ef80e47a421c4417fcd624c3e9571612d4f5e2401fd2b4fe68ef' '38140d0016ebc4e835fe7466764ec59e9bf8ae1678a9143a6bd3ebd87dcd32a6')
-sha256sums_aarch64=('e6d9ec84d8778125ee786d16aef05be668863e6dbafb0794815ddf5e34a70061' '22610661fd90ef80e47a421c4417fcd624c3e9571612d4f5e2401fd2b4fe68ef' '38140d0016ebc4e835fe7466764ec59e9bf8ae1678a9143a6bd3ebd87dcd32a6')
+sha256sums_x86_64=('6f4a82cf50e57eaa422a166f6acdb96f05c4c3cc40a8965deb4b2eb30bc91aeb' '22610661fd90ef80e47a421c4417fcd624c3e9571612d4f5e2401fd2b4fe68ef' '38140d0016ebc4e835fe7466764ec59e9bf8ae1678a9143a6bd3ebd87dcd32a6')
+sha256sums_aarch64=('b9e1ef0d92be294095f2a4d41cd5eed45fe6e95ce52d87912e0e572557c7d60e' '22610661fd90ef80e47a421c4417fcd624c3e9571612d4f5e2401fd2b4fe68ef' '38140d0016ebc4e835fe7466764ec59e9bf8ae1678a9143a6bd3ebd87dcd32a6')
 
 package() {
     # Tarball layout: a single ./narsil-mcp entry, already stripped by
