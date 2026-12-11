@@ -2,10 +2,10 @@
 # shellcheck shell=bash disable=SC2034,SC2154
 
 pkgname=pipeasio
-pkgver=1.10.0
+pkgver=1.10.1
 pkgrel=1
-# Upstream tags use semver prerelease hyphens (v1.0.0-rc1); pkgver maps '-' to '_'.
-_pkgtag="v${pkgver//_/-}"
+# Upstream tags use semver prerelease hyphens (v1.0.0-rc1). pkgver drops the one before the label (1.0.0rc1).
+_pkgtag="v${pkgver/[[:alpha:]]/-&}"
 _pkgsrc="${pkgname}-${_pkgtag#v}"
 pkgdesc='PipeWire-native ASIO driver for Wine, with a Qt install and settings manager'
 arch=('x86_64')
@@ -36,7 +36,7 @@ makedepends=(
 # !lto: winebuild reads symbols from the .o files; LTO bytecode breaks it.
 options=('!strip' '!debug' '!lto')
 source=("${_pkgsrc}.tar.gz::${url}/archive/refs/tags/${_pkgtag}.tar.gz")
-b2sums=('a5e2deb3d001fdaa586ee74c1800386c859426142303618ab886370ef0c13e27ed9ce5c11a7732d93c35b10a6e2ec49eebf4c43b5d8394b1cf7a8258b200e481')
+b2sums=('ef33e54dcf439829d5a0b79888fd55750e15b86bf9aae6cc5fafe144e31e3a1b13712aae7e1920f2af6b2deb45f0d4d69df6d5cd378308193b03f7e3da5b03f4')
 
 build() {
   local cmake_options=(
