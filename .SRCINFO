@@ -1,0 +1,20 @@
+pkgbase = metavr-bin
+	pkgdesc = Meta VR CLI (formerly hzdb): Quest device management, app installs, logs, profiling, Store uploads and an MCP server
+	pkgver = 1.11.0.60.18
+	pkgrel = 1
+	url = https://developers.meta.com/vr/downloads/package/meta-vr-cli/
+	arch = x86_64
+	license = LicenseRef-Meta-Platform-Technologies-SDK
+	optdepends = android-udev: udev rules that give your user USB access to a Quest
+	optdepends = android-tools: an external adb, for METAVR_USE_ADB or METAVR_ADB_PATH
+	optdepends = meta-xr-simulator-bin: XR Simulator for Linux, for `metavr xrsim` (alpha 207; metavr asks for 209+)
+	provides = metavr
+	conflicts = metavr
+	options = !strip
+	options = !debug
+	source = metavr-1.11.0.60.18.zip::https://securecdn.oculus.com/binaries/download/?id=29416069234722940
+	source = LICENSE
+	sha256sums = 2cee58e9f90ffa37c6718e4d56b750dc08fd4a0e65cc63a38a91ae69c9191569
+	sha256sums = 411a1f6015eccf621d17803aac96342fa79302b17378790a8e2c323fc1a9d7df
+
+pkgname = metavr-bin
