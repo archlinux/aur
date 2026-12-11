@@ -2,7 +2,7 @@
 # "anvil" was already taken on the AUR by an unrelated project, hence the
 # pkgname suffix below; the upstream project and repo are still just Anvil.
 pkgname=anvil-manager
-pkgver=0.7.19
+pkgver=0.7.20
 pkgrel=1
 pkgdesc="A self-hosted pacman GUI"
 arch=('any')
@@ -21,7 +21,7 @@ conflicts=('anvil')
 # $pkgname-$pkgver — the two diverge now that pkgname != the repo name.
 _srcdir="Anvil-$pkgver"
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Hamza-b93/anvil/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e516be4089713727fc635532effe6961b1dc46e6f9ace5dcca42df84b6e53e19')
+sha256sums=('9cc0ae10ffad87d0bb87fa4b71f8f218080c20d827e0e4511bc8dff8216cd013')
 
 build() {
   cd "$_srcdir"
