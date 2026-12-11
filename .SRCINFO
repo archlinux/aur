@@ -1,0 +1,17 @@
+pkgbase = tui-dc
+	pkgdesc = Terminal UI for administering a Samba Active Directory domain
+	pkgver = 0.2.6
+	pkgrel = 1
+	url = https://github.com/tui-tools/tui-dc
+	arch = x86_64
+	groups = tui-tools
+	license = MIT
+	makedepends = go>=1.27
+	depends = glibc
+	optdepends = samba: Samba Active Directory domain controller backend
+	options = !strip
+	options = !debug
+	source = tui-dc-0.2.6.tar.gz::https://github.com/tui-tools/tui-dc/archive/refs/tags/v0.2.6.tar.gz
+	sha256sums = c6411b8de5198b2a9e61e79cd4b8e27ca2e992c6fa3f9891551da94c4c03adeb
+
+pkgname = tui-dc
