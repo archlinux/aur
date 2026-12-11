@@ -1,0 +1,19 @@
+pkgbase = tui-router
+	pkgdesc = Terminal UI for Linux router interfaces, routing, NAT, and WireGuard
+	pkgver = 0.5.0
+	pkgrel = 1
+	url = https://github.com/tui-tools/tui-router
+	arch = x86_64
+	groups = tui-tools
+	license = MIT
+	makedepends = go>=1.27
+	depends = glibc
+	optdepends = iproute2: network interfaces and routing backend
+	optdepends = nftables: firewall and NAT backend
+	optdepends = wireguard-tools: WireGuard tunnel backend
+	options = !strip
+	options = !debug
+	source = tui-router-0.5.0.tar.gz::https://github.com/tui-tools/tui-router/archive/refs/tags/v0.5.0.tar.gz
+	sha256sums = 665608c6a8270109ef51ff93b9bcbb1528c240dbb1a8024c894080fc59d8e221
+
+pkgname = tui-router
