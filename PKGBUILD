@@ -1,12 +1,12 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
-_gitauthor=buntec
-_gitname=btmux
+_gitauthor=oodi-dev
+_gitname=oodi
 _appname=${_gitname}
 pkgname=${_appname}-bin
-pkgdesc="A browser-based terminal manager with tmux-inspired UI"
+pkgdesc="A persistent terminal workspace and session manager for desktop, browser, and mobile. tmux-style UI, built-in dev tools, and coding agent support"
 
-pkgver=0.0.245
+pkgver=0.0.248
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -19,6 +19,7 @@ url=${_ghurl}
 
 license=('MIT')
 
+replaces=('btmux-bin')
 provides=("${_appname}")
 conflicts=("${pkgname%-bin}")
 
@@ -30,10 +31,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
-sha256sums=('98585c5f76895a52a71c34496f488fcd89206f62a0fcadd31edd8a3a7a7a96b0'
+sha256sums=('fc39c1a6fb8a453c41b2b9b7d3a4eb7a0a4a81bdd1ecdb322153e5cb4148b199'
             '6767451d6f8834c148d0403d2a55fde5d5b70984059d28fe1c614ec8f08a3250')
-sha256sums_x86_64=('94569528eef00f070243f66b0e63244b4f7048fd4953658cf1bbd8dce021ea6d')
-sha256sums_aarch64=('99095bf905deea34d4192517d41f279bac608a8ae2c199a54afea77d1f5faa66')
+sha256sums_x86_64=('26fe026a999488e8e2d880b69f47867f745e54f33a419ac88249af5a121467d5')
+sha256sums_aarch64=('da3ba48a44858fed8ae67a2f9098b5aa09691acb36c9f84d74be9357e39153d5')
 
 
 package() {

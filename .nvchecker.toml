@@ -1,5 +1,5 @@
-[btmux-bin]
+[oodi-bin]
 source = "github"
-github = "buntec/btmux"
+github = "oodi-dev/oodi"
 use_latest_release = true
 prefix = "v"
