@@ -1,6 +1,6 @@
 pkgbase = iptvnator-electron-bin
 	pkgdesc = Cross-platform IPTV player application with multiple features, such as support of m3u and m3u8 playlists, favorites, TV guide, TV archive/catchup and more.
-	pkgver = 0.25.0
+	pkgver = 0.26.0
 	pkgrel = 1
 	url = https://4gray.github.io/iptvnator/
 	arch = aarch64
@@ -9,19 +9,19 @@ pkgbase = iptvnator-electron-bin
 	license = MIT
 	depends = electron43
 	depends = mpv
-	provides = iptvnator=0.25.0
+	provides = iptvnator=0.26.0
 	conflicts = iptvnator
-	source = LICENSE-0.25.0.md::https://raw.githubusercontent.com/4gray/iptvnator/v0.25.0/LICENSE.md
+	source = LICENSE-0.26.0.md::https://raw.githubusercontent.com/4gray/iptvnator/v0.26.0/LICENSE.md
 	source = iptvnator-electron.js
 	source = iptvnator-electron.sh
 	sha256sums = b60916d2da44b630140f8e933e5edff88c27285bce1a3d7d7cf2877e3ebf08c6
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = ace275e253744ca62d2572776df26b947f3c89616239985003126db635fc300e
-	source_aarch64 = iptvnator-electron-0.25.0-aarch64.deb::https://github.com/4gray/iptvnator/releases/download/v0.25.0/iptvnator-0.25.0-linux-arm64.deb
-	sha256sums_aarch64 = dc65f6b95e01d06d17e45dc6434a38a9d9ba4d1588234cc2a3d59f60087477d4
-	source_armv7h = iptvnator-electron-0.25.0-armv7h.deb::https://github.com/4gray/iptvnator/releases/download/v0.25.0/iptvnator-0.25.0-linux-armv7l.deb
-	sha256sums_armv7h = 143af70a1e9fa998dd977fa07b5c56a8952c767a493efddcff0f356ca24f738d
-	source_x86_64 = iptvnator-electron-0.25.0-x86_64.deb::https://github.com/4gray/iptvnator/releases/download/v0.25.0/iptvnator-0.25.0-linux-amd64.deb
-	sha256sums_x86_64 = 2d07bbdbaad76c16f1a357d29492af86099578bd81af89cd6e414992cd18ba49
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = iptvnator-electron-0.26.0-aarch64.deb::https://github.com/4gray/iptvnator/releases/download/v0.26.0/iptvnator-0.26.0-linux-arm64.deb
+	sha256sums_aarch64 = 065a86ff87739d1fbcaf2c87240ad30ef2eafaf6e529657c26f355a40bc5f409
+	source_armv7h = iptvnator-electron-0.26.0-armv7h.deb::https://github.com/4gray/iptvnator/releases/download/v0.26.0/iptvnator-0.26.0-linux-armv7l.deb
+	sha256sums_armv7h = 7498fdcda7edfe0c55c4158e907c6a899a52cdc0c18fd575cd5b4c42e576f55a
+	source_x86_64 = iptvnator-electron-0.26.0-x86_64.deb::https://github.com/4gray/iptvnator/releases/download/v0.26.0/iptvnator-0.26.0-linux-amd64.deb
+	sha256sums_x86_64 = b880e4ce7335fe8cd7e69ccd17a4c891184861f453b2be1642e7e01444b02016
 
 pkgname = iptvnator-electron-bin
