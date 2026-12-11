@@ -56,6 +56,13 @@ _util_revision=20261209
 _installer="StataNow${_majorver}Linux64.tar.gz"
 _update="statanow${_majorver}update_linux64"
 
+# Request full byte range because ordinary GET responses from update server may omit Content-Length
+# and terminate prematurely, resulting in truncated downloads.
+DLAGENTS=(
+    'https::/usr/bin/curl -qgb "" -fL --range 0- --retry 3 --retry-delay 3 -o %o %u'
+    "${DLAGENTS[@]}"
+)
+
 # Obtain the installer directly from StataCorp.
 source=(
     "${_installer}::local://${_installer}"
