@@ -1,7 +1,7 @@
 pkgbase = proton-vpn-qt
 	pkgdesc = ProtonVPN Qt (protonvpn-qt): unofficial Qt client for Proton VPN, built on Proton's own Linux libraries (not the CLI)
-	pkgver = 0.1.0
-	pkgrel = 5
+	pkgver = 0.1.1
+	pkgrel = 1
 	url = https://github.com/ibra-kdbra/protonvpn-qt
 	arch = any
 	license = GPL-3.0-or-later
@@ -17,7 +17,9 @@ pkgbase = proton-vpn-qt
 	optdepends = inter-font: the interface font (Noto Sans otherwise)
 	optdepends = proton-vpn-daemon: split tunneling
 	optdepends = gnome-keyring: Secret Service keyring (or KWallet)
-	source = proton-vpn-qt-0.1.0.tar.gz::https://github.com/ibra-kdbra/protonvpn-qt/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = 2a94bccf6ee92389fdaec3979e340c08aca58ce1e0acc68fe9c08097896426af
+	optdepends = qt6-wayland: run as a native Wayland client (XWayland otherwise)
+	optdepends = gnome-shell-extension-appindicator: tray icon on GNOME
+	source = proton-vpn-qt-0.1.1.tar.gz::https://github.com/ibra-kdbra/protonvpn-qt/archive/refs/tags/v0.1.1.tar.gz
+	sha256sums = cabb80df173078b5dfe28f2f4a6ff9f42956e0dd8eea652fa17568277f260bba
 
 pkgname = proton-vpn-qt

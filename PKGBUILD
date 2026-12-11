@@ -2,8 +2,8 @@
 # Building from a local checkout instead (what CI does): makepkg -p PKGBUILD.local
 pkgname=proton-vpn-qt
 _repo=protonvpn-qt  # GitHub names the tarball folder after the repo
-pkgver=0.1.0
-pkgrel=5
+pkgver=0.1.1
+pkgrel=1
 pkgdesc="ProtonVPN Qt (protonvpn-qt): unofficial Qt client for Proton VPN, built on Proton's own Linux libraries (not the CLI)"
 arch=(any)
 url="https://github.com/ibra-kdbra/protonvpn-qt"
@@ -11,10 +11,12 @@ license=(GPL-3.0-or-later)
 depends=('python>=3.12' pyside6 qt6-svg 'python-proton-vpn-api-core>=6.1' 'python-proton-vpn-api-core<7' python-proton-keyring-linux)
 optdepends=('inter-font: the interface font (Noto Sans otherwise)'
             'proton-vpn-daemon: split tunneling'
-            'gnome-keyring: Secret Service keyring (or KWallet)')
+            'gnome-keyring: Secret Service keyring (or KWallet)'
+            'qt6-wayland: run as a native Wayland client (XWayland otherwise)'
+            'gnome-shell-extension-appindicator: tray icon on GNOME')
 checkdepends=(python-pytest python-pyxdg qt6-tools)   # pyxdg: Proton then honours XDG_RUNTIME_DIR; qt6-tools: lrelease
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2a94bccf6ee92389fdaec3979e340c08aca58ce1e0acc68fe9c08097896426af')
+sha256sums=('cabb80df173078b5dfe28f2f4a6ff9f42956e0dd8eea652fa17568277f260bba')
 
 check() {
   cd "$_repo-$pkgver"
