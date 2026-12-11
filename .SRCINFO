@@ -1,22 +1,24 @@
 pkgbase = altarik-launcher-bin
-	pkgdesc = A Minecraft custom launcher developped to launch the game with our own modpack.(Prebuilt version.Use system-wide electron)
-	pkgver = 2.3.3
+	pkgdesc = A Minecraft custom launcher developped to launch the game with our own modpack.
+	pkgver = 2.4.0
 	pkgrel = 1
 	url = https://altarik.fr/
 	arch = x86_64
 	license = BSD-3-Clause
 	makedepends = gendesk
 	makedepends = imagemagick
-	depends = electron40
-	provides = altarik-launcher=2.3.3
+	depends = electron45
+	provides = altarik-launcher=2.4.0
 	conflicts = altarik-launcher
-	source = altarik-launcher-2.3.3.zip::https://github.com/AltarikMC/Launcher/releases/download/2.3.3/Altarik.Launcher-linux-x64-2.3.3.zip
-	source = LICENSE-2.3.3::https://raw.githubusercontent.com/AltarikMC/Launcher/2.3.3/LICENSE
-	source = altarik-launcher-2.3.3.ico::https://raw.githubusercontent.com/AltarikMC/Launcher/2.3.3/icon.ico
+	source = altarik-launcher-2.4.0.zip::https://github.com/AltarikMC/Launcher/releases/download/2.4.0/Altarik.Launcher-linux-x64-2.4.0.zip
+	source = LICENSE-2.4.0::https://raw.githubusercontent.com/AltarikMC/Launcher/2.4.0/LICENSE
+	source = altarik-launcher-2.4.0.ico::https://raw.githubusercontent.com/AltarikMC/Launcher/2.4.0/icon.ico
+	source = altarik-launcher.js
 	source = altarik-launcher.sh
-	sha256sums = d42103f478f4321a176c006a29f3a1c67a86bea3174bab6b94ec9d32ac9733f0
+	sha256sums = 8b4735869ad81166670fbba98fd8874bb64180059b6057508587b6cdb52056f8
 	sha256sums = 3a3a7d8474ca58bf2620f0a95275445faf654df7d4061afc209458b5fc8f8a2c
 	sha256sums = 5dbc783060b213ca39548ace82bbc9a2ffa35031b70728027a7a8e14dad2260a
-	sha256sums = 31ad33b633744f5361abd964be306cea53ae1050e760c787115f7eca60045ae6
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = altarik-launcher-bin
