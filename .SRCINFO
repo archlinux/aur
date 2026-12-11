@@ -1,6 +1,6 @@
 pkgbase = claude-desktop
 	pkgdesc = Official Claude AI desktop app from Anthropic — Chat, Cowork, and Claude Code
-	pkgver = 19.9903.0
+	pkgver = 19.9903.1
 	pkgrel = 1
 	url = https://claude.com/download
 	arch = x86_64
@@ -55,13 +55,13 @@ pkgbase = claude-desktop
 	options = !debug
 	source = claude-desktop.sh
 	sha256sums = 2b50c019e70b263750255c446bab8db6ab1e50c7396d37ef6547cf118131da65
-	source_x86_64 = https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.9903.0_amd64.deb
+	source_x86_64 = https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.9903.1_amd64.deb
 	depends_x86_64 = qemu-system-x86
 	depends_x86_64 = edk2-ovmf
-	sha256sums_x86_64 = 41a377c18e6e53ce02b7f7b7a2533f150c15613cb59b7a960bda9f839a8628ac
-	source_aarch64 = https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.9903.0_arm64.deb
+	sha256sums_x86_64 = 8b615bee7356063648abccaf8e8213bfd0bea095f57fb25415d0ab207a333ae3
+	source_aarch64 = https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_19.9903.1_arm64.deb
 	optdepends_aarch64 = qemu-system-aarch64: run Cowork tasks in a local virtual machine
 	optdepends_aarch64 = edk2-aarch64: UEFI firmware for the Cowork virtual machine
-	sha256sums_aarch64 = 9bcb6ad8c8b1b29314c18665cf85930ae09ff22c95c5d903248b872f6f3b1eab
+	sha256sums_aarch64 = 7bf6ae490c122f41d1ee5a7af7d4c035e87c44eebe346baab8e19bc2153194c0
 
 pkgname = claude-desktop
