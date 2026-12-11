@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=bitwarden-cli-bin
-pkgver=2026.11.1
+pkgver=2026.11.2
 pkgrel=1
 pkgdesc="The command line vault"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source=("LICENSE_BITWARDEN-$pkgver.txt::https://raw.githubusercontent.com/bitwar
 source_x86_64=("https://github.com/bitwarden/clients/releases/download/cli-v$pkgver/bw-bit-linux-$pkgver.zip")
 source_aarch64=("https://github.com/bitwarden/clients/releases/download/cli-v$pkgver/bw-bit-linux-arm64-$pkgver.zip")
 sha256sums=('955ba776275f22852e50034ca83acff1e9fffea58e7ffde9f5d1b0c6f0bce79a')
-sha256sums_x86_64=('4c074b8d7a4365075d6628a224f65f29e6797d806b0896850973997464346622')
-sha256sums_aarch64=('6e85ed7939414a768a58aa40fff53e2ba79584bb7de73e47b97b206bfb532497')
+sha256sums_x86_64=('977bd4e52e0164285cd0567fc1767d5ce768eb325ca3cf6fde07ae0782f480c1')
+sha256sums_aarch64=('194bb99a8c676440568a432d7411268e4cab5f8eed5a72facf21645f6f2e8730')
 
 build() {
 
