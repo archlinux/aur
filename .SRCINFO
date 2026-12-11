@@ -1,6 +1,6 @@
 pkgbase = workfort
 	pkgdesc = WorkFort service shell and proxy
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/Work-Fort/Scope
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = workfort
 	makedepends = pnpm
 	makedepends = pkg-config
 	depends = sqlite
-	source = https://github.com/Work-Fort/Scope/archive/refs/tags/v0.8.0.tar.gz
-	sha256sums = 8a385de18b7f9159b8b7f2470e22911775e148ba0cb1203d59e78563b8ee4c44
+	source = https://github.com/Work-Fort/Scope/archive/refs/tags/v0.9.0.tar.gz
+	sha256sums = c41a83d433aa60af499cee9c31b99314d1e28021ed9b5a65640db46fd4ce7cba
 
 pkgname = workfort
