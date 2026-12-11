@@ -1,6 +1,6 @@
 pkgbase = rsdm
 	pkgdesc = Standalone Rust TTY/TUI Wayland display manager and screen locker
-	pkgver = 2.5.0
+	pkgver = 3.0.0
 	pkgrel = 1
 	url = https://github.com/Frysuni/rsdm
 	install = rsdm.install
@@ -22,7 +22,7 @@ pkgbase = rsdm
 	backup = etc/pam.d/rsdm
 	backup = etc/pam.d/rsdm-lock
 	backup = etc/logrotate.d/rsdm
-	source = rsdm-2.5.0.tar.gz::https://github.com/Frysuni/rsdm/archive/refs/tags/v2.5.0.tar.gz
-	sha256sums = ee1dbaf3468f0b7279b692bc4ce0cbc86a1004a68f420b06a0286bedd8380d0d
+	source = rsdm-3.0.0.tar.gz::https://github.com/Frysuni/rsdm/archive/refs/tags/v3.0.0.tar.gz
+	sha256sums = ff624ded6369ea07a510e6549cbf19abf74e1f4432a1ed60631c8b14588f0fee
 
 pkgname = rsdm
