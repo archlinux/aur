@@ -1,14 +1,12 @@
 # Maintainer: Christian Schendel <doppelhelix@gmail.com>
 
 pkgname=gnome-shell-extension-gnome-clipboard-history-git
-pkgver=37.r283.g1d4ef66
+pkgver=37.r290.g806d852
 pkgrel=1
 pkgdesc="Gnome Clipboard History is a Gnome extension that saves what you've copied into an easily accessible, searchable history panel."
 arch=('any')
 url="https://github.com/SUPERCILEX/gnome-clipboard-history"
-license=(
-  'MIT'
-)
+license=('MIT')
 depends=(
   dconf
   'gnome-shell>=1:48'
@@ -22,6 +20,7 @@ provides=(
 )
 conflicts=(
   "${pkgname%-git}"
+  "gnome-shell-extension-clipboard-history"
   "gnome-shell-extension-clipboard-indicator-git"
   "gnome-shell-extension-clipboard-indicator"
 )
@@ -49,7 +48,7 @@ package() {
   cd "$(dirname "$(find . -name 'metadata.json' -print -quit)")"
 
   uuid=$(grep -Po '(?<="uuid": ")[^"]*' metadata.json)
-  schema=org.gnome.shell.extensions.clipboard-indicator.gschema.xml
+  schema=org.gnome.shell.extensions.clipboard-history.gschema.xml
   destdir="${pkgdir}/usr/share/gnome-shell/extensions/${uuid}"
 
   install -d "$pkgdir/usr/share/gnome-shell/extensions/${uuid}"
@@ -60,7 +59,9 @@ package() {
     "$pkgdir/usr/share/glib-2.0/schemas/"
   rm -rf "$pkgdir/usr/share/gnome-shell/extensions/${uuid}/schemas/"
 
-  cp -r --no-preserve=ownership "$pkgdir/usr/share/gnome-shell/extensions/${uuid}/locale" "$pkgdir/usr/share/"
+  cp -R --no-preserve=ownership \
+    "$pkgdir/usr/share/gnome-shell/extensions/${uuid}/locale" \
+    "$pkgdir/usr/share/"
   rm -rf "$pkgdir/usr/share/gnome-shell/extensions/${uuid}/locale/"
 
   install -Dm644 "$pkgdir/usr/share/gnome-shell/extensions/${uuid}/LICENSE" -t \
