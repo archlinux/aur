@@ -4,9 +4,10 @@ _archsuffix='-tinygo'
 source cc.deb.PKGBUILD
 pkgname=skywire-tinygo-bin
 pkgdesc="Skywire built with TinyGo (experimental). Skycoin.com. Debian package"
-_pkgarches=('amd64' 'arm64' 'armhf' 'armel' 'i386')
+# 1.3.118 has no linux-386 TinyGo build. Restore i386 next release.
+_pkgarches=('amd64' 'arm64' 'armhf' 'armel')
 _debconflicts='skywire-bin'
-_tgsource=("${source_x86_64[@]}" "${source_i686[@]}" "${source_aarch64[@]}" "${source_armv7[@]}" "${source_arm[@]}")
+_tgsource=("${source_x86_64[@]}" "${source_aarch64[@]}" "${source_armv7[@]}" "${source_arm[@]}")
 source=("${_source[@]}" "${_tgsource[@]}")
 noextract=("${_tgsource[@]}")
 unset source_x86_64 source_i686 source_aarch64 source_armv8 source_arm source_armv7 source_armv7l source_armv7h source_riscv64

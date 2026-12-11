@@ -4,6 +4,8 @@
 _archsuffix='-tinygo'
 source PKGBUILD
 unset source_riscv64
+# 1.3.118 has no linux-386 TinyGo build (kcp-go batch uses assembly). Restore i686 next release.
+unset source_i686 sha256sums_i686
 pkgname=skywire-tinygo-bin
 pkgdesc="Skywire built with TinyGo (experimental). Skycoin.com"
 conflicts=('skywire' 'skywire-bin')
