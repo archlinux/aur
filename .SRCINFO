@@ -1,23 +1,24 @@
 pkgbase = termark-bin
 	pkgdesc = One SSH client, for every device.Manage assets and credentials, connect hosts, transfer files, and use AI to handle daily operations more efficiently.(Prebuilt version.Use system-wide electron)
-	pkgver = 1.3.0
+	pkgver = 1.9.0
 	pkgrel = 1
 	url = https://www.termark.app
 	arch = aarch64
 	arch = x86_64
 	license = LicenseRef-custom
 	makedepends = asar
-	depends = electron41
-	depends = nodejs
-	provides = termark=1.3.0
+	provides = termark=1.9.0
 	conflicts = termark
 	source = LICENSE.html::https://www.termark.app/privacy.html
+	source = termark.js
 	source = termark.sh
-	sha256sums = ce2e251a5542df30cf43a6550c0502921a6e15bbd0b7b124575ea99854a101e8
-	sha256sums = a774c2f54fbbeeaac3cefc0f7250796d30c86d27f0fd40b7eaf9c0fdb021623d
-	source_aarch64 = termark-1.3.0-aarch64.AppImage::https://f.next-terminal.com/termark/Termark-1.3.0-arm64.AppImage
-	sha256sums_aarch64 = f600199fdef474aa1a77cd2af986c7689cfc6a5ff835aa141dc14ecdd98264ee
-	source_x86_64 = termark-1.3.0-x86_64.AppImage::https://f.next-terminal.com/termark/Termark-1.3.0.AppImage
-	sha256sums_x86_64 = 4b9a090884ac9d8e39096814974e1d453996c04e4cdf3689e151dbf147692c03
+	sha256sums = f89e5d58ec1a8d03d191b6ab3c171bf9eef9c87c82e66354e98497f64fce13fa
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = termark-1.9.0-aarch64.AppImage::https://f.next-terminal.com/termark/Termark-1.9.0-arm64.AppImage
+	sha256sums_aarch64 = 5e6109debd13843477e22d6cfd0a18a2442ea4d1e874d08be242a62da8f23bd9
+	source_x86_64 = termark-1.9.0-x86_64.AppImage::https://f.next-terminal.com/termark/Termark-1.9.0.AppImage
+	sha256sums_x86_64 = 947e45d57df21566d58c59cad0c908fcfe0d51afa6e86a8d02f2d7f670395818
 
 pkgname = termark-bin
+	depends = electron
