@@ -11,6 +11,7 @@ pkgbase = ttf-zen-maru-gothic-hinted
 	makedepends = python-freetype-py
 	makedepends = fontforge
 	makedepends = ttfautohint
+	makedepends = python-skia-pathops
 	provides = ttf-zen-maru-gothic
 	conflicts = ttf-zen-maru-gothic
 	noextract = font-patcher-3.5.1.zip
