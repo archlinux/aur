@@ -10,7 +10,7 @@
 
 pkgname=rakkomik-bin
 _pkgname=rakkomik
-pkgver=1.4.1
+pkgver=1.5.0
 pkgrel=1
 pkgdesc='Manga and comic downloader (prebuilt)'
 arch=('any')
@@ -23,7 +23,7 @@ _file="$_pkgname-$pkgver-1-any.pkg.tar.zst"
 source=("$url/releases/download/v$pkgver/$_file")
 # unpacked in package(), where fakeroot keeps the owner root of its files
 noextract=("$_file")
-sha256sums=('7fea2a9c6368f6a37a9c3dd2a44406fdea2607d7a2565fb567c3ae541ae15de7')
+sha256sums=('5621e440487a39b7d3ff8a9b0226d2fd60dd41d7dd67c50b160ac08f7eca77f3')
 
 package() {
     # only the files of the package, not the metadata of pacman (.PKGINFO, .BUILDINFO, .MTREE)
