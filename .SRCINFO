@@ -6,11 +6,13 @@ pkgbase = azure2
 	arch = any
 	makedepends = root
 	makedepends = qt5-base
-	makedepends = qwt
+	makedepends = qwt-qt5
 	makedepends = git
 	makedepends = cmake
 	provides = azure2
 	source = Azure2::git+https://github.com/AZURE2DEV/AZURE2.git
+	source = FindQwt.patch
 	sha256sums = SKIP
+	sha256sums = ecf675c5201fcc15cfc09dc4d33fcf9b32e74657211af98514a9677b2df33a95
 
 pkgname = azure2
