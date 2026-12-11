@@ -3,22 +3,21 @@
 # AMD's official ROCm Python wheel layer for gfx90a (MI210), installed from
 # the whl-next wheel index, i.e. `rocm[libraries,device-gfx90a]==10.2.0`:
 #   rocm            meta package (rocm-sdk-core + extras below)
-#   rocm-sdk-core   host runtime + amd-smi CLI (+ the amdsmi Python bindings)
+#   rocm-sdk-core   host runtime + amd-smi CLI (native lib under rocm-sdk-core/lib)
 #   rocm-sdk-libraries            pre-built math/ML host libraries
 #   rocm-sdk-device-gfx90a        pre-compiled gfx90a (MI210) GPU kernels
 # This is the python-side ROCm layer, and since 2026-12-09 the ONLY ROCm
 # layer for the python-pytorch-rocm-gfx90a / python-vllm-rocm-aiter-gfx90a-git
-# chain: everything `import amdsmi` (vLLM platform detection, torch ROCm
-# paths) needs lives here, and torch's import-time preloader resolves against
-# the bundled SDK libraries via the real rocm_sdk module shipped by the rocm
-# meta wheel — neither of those packages needs rocm-gfx90a-bin (/opt/rocm)
-# any more. The importable 'amdsmi' Python module now comes from the separate
-# python-amdsmi package (AMD's self-contained PyPI wheel).
+# chain: torch's import-time preloader resolves against the bundled SDK
+# libraries via the real rocm_sdk module shipped by the rocm meta wheel —
+# neither of those packages needs rocm-gfx90a-bin (/opt/rocm) any more.
+# The importable 'amdsmi' Python module comes from the separate python-amdsmi
+# package (AMD's self-contained PyPI wheel), not from this wheel layer.
 pkgname=python-rocm-gfx90a
 _rocmver=10.2.0
 pkgver=10.2.0
-pkgrel=7
-pkgdesc='AMD ROCm Python wheel layer for gfx90a: rocm[libraries,device-gfx90a] incl. amdsmi bindings'
+pkgrel=8
+pkgdesc='AMD ROCm Python wheel layer for gfx90a: rocm[libraries,device-gfx90a] incl. AMD SDK runtime'
 arch=('x86_64')
 url='https://repo.amd.com/rocm/'
 license=('MIT')
