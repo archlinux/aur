@@ -1,7 +1,7 @@
 # Maintainer: Chapman <touch65536@gmail.com>
 
 pkgname=spacex-grok-build
-pkgver=3.33.38
+pkgver=3.34.8
 pkgrel=1
 pkgdesc="Grok Build (formerly Cursor) AI code editor by SpaceX with native Wayland auto-detection and Fcitx5 IME support"
 arch=('x86_64' 'aarch64')
@@ -38,8 +38,8 @@ source=(
 )
 
 _apt_base="https://downloads.cursor.com/aptrepo"
-_deb_path_x86_64="pool/stable/c/cu/cursor_3.33.38_amd64.deb"
-_deb_path_aarch64="pool/stable/c/cu/cursor_3.33.38_arm64.deb"
+_deb_path_x86_64="pool/stable/c/cu/cursor_3.34.8_amd64.deb"
+_deb_path_aarch64="pool/stable/c/cu/cursor_3.34.8_arm64.deb"
 
 source_x86_64=("${pkgname}-${pkgver}-amd64.deb::${_apt_base}/${_deb_path_x86_64}")
 source_aarch64=("${pkgname}-${pkgver}-arm64.deb::${_apt_base}/${_deb_path_aarch64}")
@@ -52,10 +52,10 @@ sha256sums=(
 )
 
 sha256sums_x86_64=(
-    'e033b435e9b7e89fb72bada31112166d2c7236bab5ff000c42ff006b7b828b23'
+    '0eefcd8183a33e765f4daa460480b71b3124932635990b77eadb3792900d0fc2'
 )
 sha256sums_aarch64=(
-    '37bae1f6358efb4170fa82cbdfa966ea1ea144cc44a686e4ef41b8e541a92607'
+    'f6fb29d76607cca724163fe56135490a2ca285909451123cbff3c99ceeb87611'
 )
 
 prepare() {
