@@ -1,7 +1,7 @@
-# Maintainer: Sanidhya Kumar Verma <sanidhya.verma12345@gmail.com>
+# Maintainer: Sanidhya Kumar Verma <sanidhyyy@gmail.com>
 pkgname=infinix-mecha-bar
 _github_repo='infinix-gtbook-mecha-bar'
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc='Unofficial Linux CLI for Infinix GT Book rear Mecha bar (UART)'
 arch=('any')
@@ -17,7 +17,7 @@ makedepends=(
 options=('!strip')
 install=infinix-mecha-bar.install
 source=("$_github_repo-$pkgver.tar.gz::https://github.com/sanidhyy/$_github_repo/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('95eaaac4ae0162857535d0f3acf4111c35e3554a8ddcfa3f944310f7614c5f9d')
+sha256sums=('350b64fb8e5c7e85da7ff1aedfeb666623df68d211b9f283b99a1bb1c23e8f9a')
 
 build() {
   cd "$_github_repo-$pkgver"
