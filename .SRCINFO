@@ -1,6 +1,6 @@
 pkgbase = lightpanda-bin
 	pkgdesc = The headless browser designed for AI and data scripting
-	pkgver = 1.0.7
+	pkgver = 1.0.8
 	pkgrel = 1
 	url = https://github.com/lightpanda-io/browser
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = lightpanda-bin
 	depends = glibc
 	provides = lightpanda
 	conflicts = lightpanda
-	source_x86_64 = lightpanda-bin-1.0.7-x86_64::https://github.com/lightpanda-io/browser/releases/download/1.0.7/lightpanda-x86_64-linux
-	sha256sums_x86_64 = 955491863b0eec8c92a2093697205d331a8944174965ba3f772c67492e3a4d16
-	source_aarch64 = lightpanda-bin-1.0.7-aarch64::https://github.com/lightpanda-io/browser/releases/download/1.0.7/lightpanda-aarch64-linux
-	sha256sums_aarch64 = ab128c4ee3e4892781be117f0c1efe7ba00b71922fd12e507568ab4f48610511
+	source_x86_64 = lightpanda-bin-1.0.8-x86_64::https://github.com/lightpanda-io/browser/releases/download/1.0.8/lightpanda-x86_64-linux
+	sha256sums_x86_64 = 7352e539aa1e2f86355a1e29f07c93f39567302f183f0bc2ec36ffc6f1792eaa
+	source_aarch64 = lightpanda-bin-1.0.8-aarch64::https://github.com/lightpanda-io/browser/releases/download/1.0.8/lightpanda-aarch64-linux
+	sha256sums_aarch64 = 9f43f78b8737c4ac37b031a48b2943a9d81680a2c54bdca91d3db21517a981c8
 
 pkgname = lightpanda-bin
