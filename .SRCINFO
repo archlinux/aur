@@ -1,6 +1,6 @@
 pkgbase = everywhere-bin
 	pkgdesc = Context-aware AI assistant for your desktop
-	pkgver = 1.0.0canary.20261210.37
+	pkgver = 1.0.0canary.20261211.38
 	pkgrel = 1
 	url = https://github.com/Sylinko/Everywhere
 	arch = x86_64
@@ -32,13 +32,13 @@ pkgbase = everywhere-bin
 	optdepends = libnotify: desktop notifications
 	provides = everywhere
 	conflicts = everywhere
-	noextract = Everywhere-Linux-x64-v1.0.0-canary.20261210.37.tar.zst
-	noextract = Everywhere-Linux-arm64-v1.0.0-canary.20261210.37.tar.zst
-	source = https://github.com/pasical/Everywhere-AUR/releases/download/v1.0.0-canary.20261210.37/LICENSE
-	source = https://github.com/pasical/Everywhere-AUR/releases/download/v1.0.0-canary.20261210.37/Everywhere-icon.png
+	noextract = Everywhere-Linux-x64-v1.0.0-canary.20261211.38.tar.zst
+	noextract = Everywhere-Linux-arm64-v1.0.0-canary.20261211.38.tar.zst
+	source = https://github.com/pasical/Everywhere-AUR/releases/download/v1.0.0-canary.20261211.38/LICENSE
+	source = https://github.com/pasical/Everywhere-AUR/releases/download/v1.0.0-canary.20261211.38/Everywhere-icon.png
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
 	sha256sums = ef52179d078f3ee23a1eec9ded2dbb8a9529de49dd4412375fea7566f9f83c34
-	source_x86_64 = https://github.com/pasical/Everywhere-AUR/releases/download/v1.0.0-canary.20261210.37/Everywhere-Linux-x64-v1.0.0-canary.20261210.37.tar.zst
-	sha256sums_x86_64 = c840715b6dacf6e96146f571f08ab9619171ee26896eaa51b5df9271cc7f2f57
+	source_x86_64 = https://github.com/pasical/Everywhere-AUR/releases/download/v1.0.0-canary.20261211.38/Everywhere-Linux-x64-v1.0.0-canary.20261211.38.tar.zst
+	sha256sums_x86_64 = 68472857720aecc1af9340ed7d9f8a806fabf6ce900ae3b82ee8b67593247768
 
 pkgname = everywhere-bin
