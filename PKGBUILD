@@ -2,12 +2,13 @@
 
 pkgname=tui-update
 pkgver=1.0.0
-pkgrel=1
+pkgrel=3
 pkgdesc="Terminal UI for pending package updates across pacman, apt, and dnf"
 arch=('x86_64')
 url="https://github.com/tui-tools/tui-update"
 license=('MIT')
-groups=('tui-tools')
+groups=('tui-suite')
+groups=('tui-suite')
 depends=('glibc')
 makedepends=('go>=1.27')
 options=('!strip' '!debug')

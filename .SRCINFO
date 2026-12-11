@@ -1,10 +1,10 @@
 pkgbase = tui-update
 	pkgdesc = Terminal UI for pending package updates across pacman, apt, and dnf
 	pkgver = 1.0.0
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/tui-tools/tui-update
 	arch = x86_64
-	groups = tui-tools
+	groups = tui-suite
 	license = MIT
 	makedepends = go>=1.27
 	depends = glibc
