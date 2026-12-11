@@ -9,7 +9,7 @@ license=('Unlicense')
 url='https://github.com/ata4/bspsrc'
 groups=()
 depends=('java-runtime>=24')
-makedepends=('maven' 'java-environment>=24' 'git')
+makedepends=()
 conflicts=()
 provides=('bspsrc' 'bspinfo')
 options=()
