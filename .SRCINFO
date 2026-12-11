@@ -1,6 +1,6 @@
 pkgbase = upgr
 	pkgdesc = One frontend for every package manager: upgrade, search, install and remove from a CLI or a GUI
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://git.dhopcs.org/riley/upgr
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = upgr
 	optdepends = paru: AUR packages
 	optdepends = yay: AUR packages, when paru isn't installed
 	optdepends = xdg-desktop-portal: choosing a directory in the app
-	source = upgr-0.2.1.tar.gz::https://git.dhopcs.org/riley/upgr/archive/v0.2.1.tar.gz
-	sha256sums = 9ef266bbd8f5a88525d6ba9f9f3ea124af23e53226878dbf02729a786a8ac5b7
+	source = upgr-0.2.2.tar.gz::https://git.dhopcs.org/riley/upgr/archive/v0.2.2.tar.gz
+	sha256sums = 81b5f0e0c9fa32a8671e7b435b8c1692ed10b8431e53d88a884588c070aced3d
 
 pkgname = upgr
