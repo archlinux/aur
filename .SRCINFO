@@ -1,6 +1,6 @@
 pkgbase = aurora-player-git
 	pkgdesc = A multi-source music client side, combining multiple platforms, such as NetEase Cloud, QQ Music, Kugou, and soda music into a music library, and the same song or album on different platforms only occupies one position
-	pkgver = 0.15.0.r0.gea4e668
+	pkgver = 0.16.0.r1.g712987e
 	pkgrel = 1
 	url = https://github.com/LN334/aurora
 	arch = any
@@ -10,7 +10,6 @@ pkgbase = aurora-player-git
 	makedepends = nvm
 	makedepends = gendesk
 	makedepends = jq
-	makedepends = curl
 	makedepends = imagemagick
 	depends = electron44
 	depends = nodejs
