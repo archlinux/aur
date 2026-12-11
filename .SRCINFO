@@ -1,14 +1,14 @@
 pkgbase = nodejs-appium-universal-xml-plugin
 	pkgdesc = Appium plugin for making XML source and XPath queries the same across iOS and Android
-	pkgver = 4.0.2
+	pkgver = 5.0.0
 	pkgrel = 1
 	url = https://www.npmjs.com/package/@appium/universal-xml-plugin
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = npm
 	depends = nodejs
-	noextract = nodejs-appium-universal-xml-plugin-4.0.2.tgz
-	source = nodejs-appium-universal-xml-plugin-4.0.2.tgz::https://registry.npmjs.org/@appium/universal-xml-plugin/-/universal-xml-plugin-4.0.2.tgz
-	sha256sums = b8ec0c2870e948dec7582938f80d376aaf2a3854007233f204d034ca6e2a0000
+	noextract = nodejs-appium-universal-xml-plugin-5.0.0.tgz
+	source = nodejs-appium-universal-xml-plugin-5.0.0.tgz::https://registry.npmjs.org/@appium/universal-xml-plugin/-/universal-xml-plugin-5.0.0.tgz
+	sha256sums = c768fe0bfb0bcf27ee7ddbb60143d81d0f7f83f91a6e9644cc993a1d9c43c438
 
 pkgname = nodejs-appium-universal-xml-plugin
