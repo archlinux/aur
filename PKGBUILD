@@ -2,7 +2,7 @@
 
 _pkgname="fchat-horizon"
 pkgname="fchat-horizon-bin"
-pkgver=2.5.4
+pkgver=2.5.5
 pkgrel=1
 pkgdesc="Horizon is a modern, community-driven fork of the F-Chat 3.0 client with expanded customization."
 url="https://github.com/Fchat-Horizon/Horizon"
@@ -25,7 +25,7 @@ source=(
   "$_pkgname-v$pkgver.png::https://raw.githubusercontent.com/Fchat-Horizon/Horizon/refs/heads/main/electron/build/icon.png"
   "$_pkgname-v$pkgver-LICENSE::https://raw.githubusercontent.com/Fchat-Horizon/Horizon/refs/heads/main/LICENSE.md"
 )
-sha256sums=('b6d6c97824fb28eb064e99e4123620cbe6d77533d2d7f686525695a55a7a3916'
+sha256sums=('85ac54908419706c8e95bc9217058cf519a33ec1ed687796a940441757c0d038'
             '9bc353d08a505cceada49538defe13c69388085e8049ce747e19552419d860c1'
             'a1d0de75cc59576b1ae47eb592b10abe181f2cc6f605f4b1fffa03c818587d72'
             '2a98ef16ddd4579bb5d7232acc409ae942b244cd32011c344af56821417ea594'
