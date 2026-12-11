@@ -1,7 +1,7 @@
 # Maintainer: Nihal Kumar <2tv8xupqg at mozmail dot com>
 
 pkgname=onionmine
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='Onion Services keys and TLS certificates generator for vanity addresses'
 arch=('x86_64')

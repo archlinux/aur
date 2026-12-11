@@ -1,6 +1,6 @@
 pkgbase = onionmine
 	pkgdesc = Onion Services keys and TLS certificates generator for vanity addresses
-	pkgver = 1.1.0
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://gitlab.torproject.org/tpo/onion-services/onionmine
 	install = onionmine.install
@@ -18,7 +18,7 @@ pkgbase = onionmine
 	depends = rsync
 	optdepends = wipe: secure file deletion
 	optdepends = openbsd-netcat: for netcat support
-	source = git+https://gitlab.torproject.org/tpo/onion-services/onionmine.git#tag=1.1.0
+	source = git+https://gitlab.torproject.org/tpo/onion-services/onionmine.git#tag=1.2.0
 	sha256sums = SKIP
 
 pkgname = onionmine
