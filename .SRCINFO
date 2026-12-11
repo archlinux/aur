@@ -1,0 +1,14 @@
+pkgbase = arche-cuda
+	pkgdesc = Optional NVIDIA open drivers and CUDA toolkit
+	pkgver = 2.0.0
+	pkgrel = 1
+	url = https://github.com/archelinux/archelinux
+	arch = any
+	license = GPL-3.0-only
+	depends = arche-base
+	depends = nvidia-open-dkms
+	depends = nvidia-utils
+	depends = cuda
+	depends = cudnn
+
+pkgname = arche-cuda
