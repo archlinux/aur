@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=tauview-bin
 _pkgname=Tauview
-pkgver=0.1.5
+pkgver=0.1.7
 pkgrel=1
 pkgdesc="Minimalist image viewer based on Leaflet.js and Tauri."
 arch=('x86_64')
@@ -18,7 +18,7 @@ source=(
 	"${pkgname%-bin}-${pkgver}.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb"
 	"LICENSE-${pkgver}.md::https://raw.githubusercontent.com/sprout2000/tauview/v${pkgver}/LICENSE.md"
 )
-sha256sums=('4d1f03f20fcf54dc13870e631c725d12a03854b21e43001d0112359ca1b72daf'
+sha256sums=('bfae560e04b2df8810d63a53fe2358f8cbc141fde6ec164279ce34e50fadc2a5'
 			'b68cbd15f8aa5af28a19a93bf42d55e909d5ef19570af1855a6c6d4d41645db9')
 _install_icons() {
 	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
