@@ -2,7 +2,7 @@
 # Maintainer: InodeLabs
 
 pkgname='fern-bin'
-pkgver=1.8.1
+pkgver=1.8.2
 pkgrel=1
 pkgdesc='Terminal UI markdown note-taking, journalling, and knowledge manager.'
 url='https://codeberg.org/InodeLabs/fern'
@@ -12,13 +12,13 @@ provides=('fern')
 conflicts=('fern')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://codeberg.org/InodeLabs/fern/releases/download/v${pkgver}/fern_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('8804172fbb86b3c14e117ac1b1e34e3090b48bdb9a8a4e8b7cf006b8affa5ff5')
+sha256sums_aarch64=('9541cda14d9adbc0f46dc3cab186cd7ba270a67800003606c11f63b284c81e30')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://codeberg.org/InodeLabs/fern/releases/download/v${pkgver}/fern_${pkgver}_linux_386.tar.gz")
-sha256sums_i686=('7478bbcdfbc1108be85f57379c01419fa4f67e5a0fdef3e0d17d034910074626')
+sha256sums_i686=('9b5d881b499d0b0e4ed7e74e0d090e71227d5d96f5062c5c3385201fb6151db9')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://codeberg.org/InodeLabs/fern/releases/download/v${pkgver}/fern_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('968a008cd97ebe06001a8e0bc5ce01609e6d2ca80fe32de9db98dd7b2d3ef541')
+sha256sums_x86_64=('2bdf8516502c877e64294f465f9d16a17ebce6c882b3503b2cd78c16ef1731e9')
 
 package() {
   install -Dm755 "./fern" "${pkgdir}/usr/bin/fern"
