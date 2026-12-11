@@ -1,8 +1,8 @@
 pkgbase = screenix-bin
 	pkgdesc = Professional screen recorder with smooth zoom effects
 	pkgver = 2.1.10
-	pkgrel = 1
-	url = https://github.com/mathisdev7/screenix
+	pkgrel = 2
+	url = https://screenix.studio
 	arch = x86_64
 	license = LicenseRef-proprietary
 	depends = webkit2gtk-4.1
