@@ -23,6 +23,6 @@ pkgbase = anvil-manager
 	provides = anvil
 	conflicts = anvil
 	source = anvil-manager-0.8.0.tar.gz::https://github.com/Hamza-b93/anvil/archive/refs/tags/v0.8.0.tar.gz
-	sha256sums = 54b2555f50bcc274c820501b6d518440e8acc0aee772007e1465470225bd1430
+	sha256sums = 0899459a71d071ba8f126f328f9fa435820291e154d181dcb429634ecb07bf80
 
 pkgname = anvil-manager

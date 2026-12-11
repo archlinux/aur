@@ -21,7 +21,7 @@ conflicts=('anvil')
 # $pkgname-$pkgver — the two diverge now that pkgname != the repo name.
 _srcdir="Anvil-$pkgver"
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Hamza-b93/anvil/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('54b2555f50bcc274c820501b6d518440e8acc0aee772007e1465470225bd1430')
+sha256sums=('0899459a71d071ba8f126f328f9fa435820291e154d181dcb429634ecb07bf80')
 
 build() {
   cd "$_srcdir"
