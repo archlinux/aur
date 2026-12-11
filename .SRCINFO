@@ -1,6 +1,6 @@
 pkgbase = uni-pkg-git
 	pkgdesc = UNI: one engine for native package managers and extra sources, with a command line, a catalogue, add-ons and widgets
-	pkgver = 0.8.4.r67.g0b76f76
+	pkgver = 0.8.5
 	pkgrel = 1
 	url = https://github.com/tak0dan/UNI-pkg-manager
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = uni-pkg-git
 	depends = libarchive
 	optdepends = sunshine-store: the store on top of UNI, as a window and in the terminal
 	optdepends = suspcheck: checks every AUR recipe UNI builds for malware, sanctioned sources and maintainer alerts
-	provides = uni-pkg=0.8.4
+	provides = uni-pkg=0.8.5
 	conflicts = uni-pkg
 	source = uni-pkg-git::git+https://github.com/tak0dan/UNI-pkg-manager
 	sha256sums = SKIP
