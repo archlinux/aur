@@ -1,7 +1,7 @@
 # Maintainer: tmtaxman <tmtaxman2 at gmail dot com>
 
 pkgname=omnidb-server-bin
-pkgver=5.5.2
+pkgver=5.6.0
 pkgrel=1
 pkgdesc="OmniDB Server - web-based database management tool (headless server component)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ options=('!debug')
 
 source=("$pkgname-$pkgver.tar.gz::$_source/releases/download/v$pkgver/OmniDB-linux-x64.tar.gz"
   "$pkgname-LICENSE::https://raw.githubusercontent.com/heptau/omnidb/refs/heads/master/LICENSE")
-sha256sums=('ec3f3fe15827691141dbc37abab26b86c2614683c41da5af5ab4950bd733da04'
+sha256sums=('68f20ef49e9affd88a40f2c149feeaaf0264f26c4ba11f1c428865f73352f7c2'
             'f0d93a9344e68bfd296783b282d1fec6971a063ce44ced52f7dbd426ec68e4b6')
 
 package() {

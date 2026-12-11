@@ -1,6 +1,6 @@
 pkgbase = omnidb-server-bin
 	pkgdesc = OmniDB Server - web-based database management tool (headless server component)
-	pkgver = 5.5.2
+	pkgver = 5.6.0
 	pkgrel = 1
 	url = https://www.omnidb.net/
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = omnidb-server-bin
 	conflicts = omnidb-bin
 	conflicts = omnidb-server
 	options = !debug
-	source = omnidb-server-bin-5.5.2.tar.gz::https://github.com/heptau/omnidb/releases/download/v5.5.2/OmniDB-linux-x64.tar.gz
+	source = omnidb-server-bin-5.6.0.tar.gz::https://github.com/heptau/omnidb/releases/download/v5.6.0/OmniDB-linux-x64.tar.gz
 	source = omnidb-server-bin-LICENSE::https://raw.githubusercontent.com/heptau/omnidb/refs/heads/master/LICENSE
-	sha256sums = ec3f3fe15827691141dbc37abab26b86c2614683c41da5af5ab4950bd733da04
+	sha256sums = 68f20ef49e9affd88a40f2c149feeaaf0264f26c4ba11f1c428865f73352f7c2
 	sha256sums = f0d93a9344e68bfd296783b282d1fec6971a063ce44ced52f7dbd426ec68e4b6
 
 pkgname = omnidb-server-bin
