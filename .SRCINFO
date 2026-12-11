@@ -1,6 +1,6 @@
 pkgbase = gitframe-bin
 	pkgdesc = A terminal workspace for reviewing Git changes, browsing source, and exploring history
-	pkgver = 0.1.14
+	pkgver = 0.1.15
 	pkgrel = 1
 	url = https://github.com/hiroaqii/gitframe
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = gitframe-bin
 	provides = gitframe
 	conflicts = gitframe
 	options = !strip
-	source_x86_64 = gitframe-x86_64-0.1.14.tgz::https://github.com/hiroaqii/gitframe/releases/download/v0.1.14/gitframe-v0.1.14-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 830616aa29196523704a360f15d064b2c42f623eccc7f7a6891939b696714722
+	source_x86_64 = gitframe-x86_64-0.1.15.tgz::https://github.com/hiroaqii/gitframe/releases/download/v0.1.15/gitframe-v0.1.15-linux-x86_64.tar.gz
+	sha256sums_x86_64 = faa3c56f80d39aa72a45574a28b427c6a5670503c6e3bda390f4afa5d54530d2
 
 pkgname = gitframe-bin
