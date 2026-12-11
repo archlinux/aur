@@ -2,8 +2,9 @@
 # Contributor: HeiDumb <https://github.com/HeiDumb>
 
 pkgname=pacmangr
-pkgver=0.4.2
+pkgver=0.4
 pkgrel=1
+epoch=1
 pkgdesc='Unified terminal and GTK interface for native package managers'
 arch=('any')
 url="https://github.com/HeiDumb/pacmangr"
@@ -27,8 +28,8 @@ optdepends=(
   'luarocks: Lua package support'
 )
 conflicts=('pacmangr-git')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('f676f70ba126e525e2f9f27b4c5b41267449c6edf3a5a6811199876e92834a7b')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('1b65411d5c75822a48aa9902c602c7be95e92ace5d0361d0542150c46fca94c6')
 
 check() {
   cd "$pkgname-$pkgver"
