@@ -1,6 +1,6 @@
 pkgbase = pypy3-idna
 	pkgdesc = Internationalized Domain Names in Applications
-	pkgver = 3.21
+	pkgver = 3.22
 	pkgrel = 1
 	url = https://github.com/kjd/idna
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = pypy3-idna
 	makedepends = pypy3-installer
 	makedepends = pypy3-flit-core
 	depends = pypy3
-	source = idna-3.21.tar.gz::https://github.com/kjd/idna/archive/v3.21.tar.gz
-	sha512sums = 4caee40dbc6f557c8c0e7c547ff4064e29516a12cf041d98debf72f3dd0bc2d68c05b83cf513b44071b9414665627d462fc04425bff72d773bdb69712da32f23
+	source = idna-3.22.tar.gz::https://github.com/kjd/idna/archive/v3.22.tar.gz
+	sha512sums = b35009966c2ce40eb20cdc16065b4836749ea08025e0190ee5d0f79a13182beac0bc0d4b6ac42418ce08ed7f36d2a0d8be8575c3fcfaf5b386cd8ac573bd3148
 
 pkgname = pypy3-idna
