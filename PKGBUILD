@@ -1,7 +1,7 @@
 # Maintainer: sorou <contact@sorou.tech>
 pkgname=himalaya-mcp
 pkgver=2.2.2
-pkgrel=1
+pkgrel=2
 pkgdesc="MCP server and Claude Code plugin for email access through the himalaya CLI"
 arch=('any')
 url="https://github.com/Data-Wise/himalaya-mcp"
@@ -11,7 +11,7 @@ makedepends=('npm')
 optdepends=('xclip: clipboard tool for X11 desktops' 'wl-clipboard: Clipboard tools for Wayland desktops')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz" "UPSTREAM_LICENSE")
 sha256sums=('f85d60cfb6b9a08350806625683105e0214fd1abe74bdcefdc64393762787703'
-            '52ef7ca48ba411603f76a2cb203cff0be8b15810e72699d5d7fd5b9d1aa4744f')
+  '52ef7ca48ba411603f76a2cb203cff0be8b15810e72699d5d7fd5b9d1aa4744f')
 
 build() {
   cd "$pkgname-$pkgver"

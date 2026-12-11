@@ -1,7 +1,7 @@
 pkgbase = himalaya-mcp
 	pkgdesc = MCP server and Claude Code plugin for email access through the himalaya CLI
 	pkgver = 2.2.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Data-Wise/himalaya-mcp
 	arch = any
 	license = MIT
