@@ -3,7 +3,7 @@
 # Maintainer: Kaizhao Zhang <zhangkaizhao@gmail.com>
 
 pkgname=kotlin-native-bin
-pkgver=2.4.21
+pkgver=2.5.0
 pkgrel=1
 pkgdesc="An LLVM based backend for the Kotlin compiler and native implementation of the Kotlin standard library"
 arch=('x86_64')
@@ -25,7 +25,7 @@ source=(
   "https://github.com/JetBrains/kotlin/releases/download/v${pkgver}/kotlin-native-prebuilt-linux-x86_64-${pkgver}.tar.gz"
 )
 sha256sums=(
-  '4935d8c8da90a2d2a8ff51da7d2c264c0d6026e1d35a8f169e218d9209965678'
+  '1f45603592211f0bd5c23d31f9846625de4bc16a68c7c50011e2e1a82782c253'
 )
 
 package() {
