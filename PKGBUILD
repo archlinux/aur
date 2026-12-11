@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A fast, keyboard-driven terminal UI for todo.txt"
 
-pkgver=2026.8.1
+pkgver=2026.12.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
-sha256sums_x86_64=('b1ebbbc858b9bfda64631164e8fd5eeacda759e5a87165d1296ddc9d6b701d59')
-sha256sums_aarch64=('b1ebbbc858b9bfda64631164e8fd5eeacda759e5a87165d1296ddc9d6b701d59')
+sha256sums_x86_64=('648f9d77b75d25a96f751e3e6d7258d4d0c91fb29025d8d5f3773778c29422b8')
+sha256sums_aarch64=('648f9d77b75d25a96f751e3e6d7258d4d0c91fb29025d8d5f3773778c29422b8')
 
 
 case ${CARCH} in
