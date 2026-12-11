@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=neo4j-mcp
-pkgver=2.1.2
+pkgver=2.2.0
 pkgrel=1
 pkgdesc='Neo4j official MCP server'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc')
 makedepends=('go')
 install=neo4j-mcp.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('bbb679c6b1e7c7e7c2350875720be9fe666469c4842a0b65e2e531cc83fe1792')
+sha256sums=('fdbee836d0df8a474e94ba8f363ee452c09f60f8cc1b6faac081814b96985c25')
 
 prepare() {
   cd "mcp-${pkgver}"
