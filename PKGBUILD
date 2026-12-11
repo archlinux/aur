@@ -4,7 +4,7 @@
 # published copy (version and checksum filled in, plus .SRCINFO) into its `aur` artifact.
 
 pkgname=reelo
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="uQ's media player: mpv's engine in a Qt Quick window that follows the uQ theme, with MPRIS"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ optdepends=('yt-dlp: play video pages (YouTube and the like) from an address'
             'qt6-wayland: run natively on Wayland'
             'uq: Media player page in uQ Settings')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3f04e6f7410233ac7f4d994ee12b5c6a79cd640a436e141ad863f3d94f2a7ba2')
+sha256sums=('ccde5940b053e9acf956986f3028718debeb7c2d5e2669cd605ae09fe7f67346')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 

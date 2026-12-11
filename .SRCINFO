@@ -1,6 +1,6 @@
 pkgbase = reelo
 	pkgdesc = uQ's media player: mpv's engine in a Qt Quick window that follows the uQ theme, with MPRIS
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/reelo
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = reelo
 	optdepends = qt6-wayland: run natively on Wayland
 	optdepends = uq: Media player page in uQ Settings
 	conflicts = uq<0.3.41
-	source = reelo-0.2.1.tar.gz::https://github.com/asafelobotomy/reelo/archive/refs/tags/v0.2.1.tar.gz
-	sha256sums = 3f04e6f7410233ac7f4d994ee12b5c6a79cd640a436e141ad863f3d94f2a7ba2
+	source = reelo-0.2.2.tar.gz::https://github.com/asafelobotomy/reelo/archive/refs/tags/v0.2.2.tar.gz
+	sha256sums = ccde5940b053e9acf956986f3028718debeb7c2d5e2669cd605ae09fe7f67346
 
 pkgname = reelo
