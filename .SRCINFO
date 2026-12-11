@@ -1,6 +1,6 @@
 pkgbase = bb-desktop-bin
 	pkgdesc = Agentic IDE for orchestrating coding agents (official AppImage)
-	pkgver = 0.51.0
+	pkgver = 0.52.0
 	pkgrel = 1
 	url = https://github.com/get-bb/bb
 	arch = x86_64
@@ -36,14 +36,14 @@ pkgbase = bb-desktop-bin
 	depends = xdg-utils
 	optdepends = libappindicator: system tray integration
 	optdepends = xdg-desktop-portal: desktop integration on Wayland
-	provides = bb-desktop=0.51.0
+	provides = bb-desktop=0.52.0
 	conflicts = bb-desktop
-	noextract = bb-0.51.0-x86_64.AppImage
+	noextract = bb-0.52.0-x86_64.AppImage
 	options = !debug
 	options = !strip
-	source = bb-0.51.0-x86_64.AppImage::https://github.com/get-bb/bb/releases/download/desktop-v0.51.0/bb-0.51.0-x86_64.AppImage
-	source = bb-desktop-0.51.0-LICENSE::https://raw.githubusercontent.com/get-bb/bb/desktop-v0.51.0/LICENSE
-	sha256sums = bd5147c5eafcd36ae40e6a27f3502a3e9ed9e339bf0aed2c2c996332fa378bad
+	source = bb-0.52.0-x86_64.AppImage::https://github.com/get-bb/bb/releases/download/desktop-v0.52.0/bb-0.52.0-x86_64.AppImage
+	source = bb-desktop-0.52.0-LICENSE::https://raw.githubusercontent.com/get-bb/bb/desktop-v0.52.0/LICENSE
+	sha256sums = 0af5d80067a4ff667a585893dde7cf04a02b620edd732e186ec497d79a06cc87
 	sha256sums = d10816aa30183af920bdd789a81b16847bcf3e287e1b3419dd7d85f6e3e8e7b0
 
 pkgname = bb-desktop-bin

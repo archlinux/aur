@@ -2,7 +2,7 @@
 
 _pkgname=bb-desktop
 pkgname=${_pkgname}-bin
-pkgver=0.51.0
+pkgver=0.52.0
 pkgrel=1
 pkgdesc='Agentic IDE for orchestrating coding agents (official AppImage)'
 arch=('x86_64')
@@ -56,7 +56,7 @@ source=(
   "${_pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/get-bb/bb/desktop-v${pkgver}/LICENSE"
 )
 noextract=("${_appimage}")
-sha256sums=('bd5147c5eafcd36ae40e6a27f3502a3e9ed9e339bf0aed2c2c996332fa378bad'
+sha256sums=('0af5d80067a4ff667a585893dde7cf04a02b620edd732e186ec497d79a06cc87'
             'd10816aa30183af920bdd789a81b16847bcf3e287e1b3419dd7d85f6e3e8e7b0')
 
 prepare() {
