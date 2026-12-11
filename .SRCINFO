@@ -1,0 +1,32 @@
+pkgbase = ttf-syne-hinted
+	pkgdesc = Syne variable font (wght 400-800, Latin/Greek) by Bonjour Monde, tuned with fonttune
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://gitlab.com/bonjour-monde/fonderie/syne-typeface
+	arch = any
+	license = OFL-1.1
+	makedepends = git
+	makedepends = python
+	makedepends = python-fonttools
+	makedepends = python-freetype-py
+	makedepends = python-skia-pathops
+	makedepends = fontforge
+	makedepends = parallel
+	makedepends = ttfautohint
+	makedepends = libarchive
+	depends = fontconfig
+	conflicts = ttf-syne-variable
+	replaces = ttf-syne-variable
+	noextract = font-patcher-3.5.1.zip
+	options = !strip
+	options = !zipman
+	source = Syne-VariableFont_wght-8b0a1d0.ttf::https://raw.githubusercontent.com/google/fonts/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/syne/Syne%5Bwght%5D.ttf
+	source = OFL-8b0a1d0.txt::https://raw.githubusercontent.com/google/fonts/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/syne/OFL.txt
+	source = font-patcher-3.5.1.zip::https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/FontPatcher.zip
+	source = fonttune::git+https://github.com/gaou-piou/fonttune.git#branch=main
+	sha256sums = ce5ac77142a65cab2248a1a2ebb740b1d4d9c20b52488877d3ff664d1356104a
+	sha256sums = cc43cdce6f91c57989af8459341c276655e34224e954fa69c2ad700831a742d8
+	sha256sums = 42bcb32145499a35732274c7fc48deb434ad0d2e0e118f98527c1479c6fa251a
+	sha256sums = SKIP
+
+pkgname = ttf-syne-hinted
