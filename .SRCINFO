@@ -1,6 +1,6 @@
 pkgbase = slim-simulator
 	pkgdesc = A forwards-time population genetic simulator.
-	pkgver = 6.0.r0.g6f4f7809
+	pkgver = 6.0.1.r0.gdfcd8287
 	pkgrel = 1
 	url = https://messerlab.org/slim/
 	arch = x86_64
