@@ -1,6 +1,6 @@
 pkgbase = umbriel-git-v3-bin
 	pkgdesc = A Wayland compositor built on wlroots（自用维护，CI 自编译 x86-64-v3 重打包版）
-	pkgver = 1.0.0.r1919.gcb0e1e2
+	pkgver = 1.0.0.r1935.gc118764
 	pkgrel = 1
 	url = https://github.com/noctalia-dev/umbriel
 	arch = x86_64
@@ -31,7 +31,7 @@ pkgbase = umbriel-git-v3-bin
 	provides = umbriel
 	conflicts = umbriel
 	conflicts = umbriel-git
-	source = umbriel-git-v3-bin-1.0.0.r1919.gcb0e1e2.pkg.tar.zst::https://github.com/Become-ILLUSORY/aur-auto-update/releases/download/umbriel-latest/umbriel-1.0.0.r1919.gcb0e1e2-1-x86_64.pkg.tar.zst
-	sha256sums = ee8732f4aee96ac60f18e4a1b552cbbf6091d4cb99ed59d055294b86722f3625
+	source = umbriel-git-v3-bin-1.0.0.r1935.gc118764.pkg.tar.zst::https://github.com/Become-ILLUSORY/aur-auto-update/releases/download/umbriel-latest/umbriel-1.0.0.r1935.gc118764-1-x86_64.pkg.tar.zst
+	sha256sums = 0a0950b536f0efc57add33cb908ed38a69902c2b219c1c76a7948977f24c38d3
 
 pkgname = umbriel-git-v3-bin
