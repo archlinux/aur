@@ -1,19 +1,23 @@
-#!/bin/bash
 # Maintainer: Benevant Mathew <benevantmathewv@gmail.com>
 
 pkgname=postmansub
-pkgver=0.3
+pkgver=0.4
 pkgrel=1
 pkgdesc="A small package to sent post requests."
 arch=('any')
 url="https://pypi.org/project/postmansub/"
 license=('MIT')
-depends=('python' 'python-requests')
-makedepends=('python-setuptools')
-source=("https://files.pythonhosted.org/packages/42/95/96c9dca6be636ff05ea930115439c81b41f5ce0317c308d2407d175bcdab/postmansub-0.3.tar.gz")
-sha256sums=('1afbc4925747f8e10b6d6bfa3003b8f59d674ce415d04eaa04ad107c03735f38')
+depends=('python' 'tk' 'python-requests')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+source=("https://files.pythonhosted.org/packages/source/${pkgname:0:1}/${pkgname}/${pkgname}-${pkgver}.tar.gz")
+sha256sums=('7e3f04050a362d5431b8d7263704dba700a0206299743722ff11d0bec3ac816f')
+
+build() {
+    cd "$srcdir/$pkgname-$pkgver"
+    python -m build --wheel --no-isolation
+}
 
 package() {
     cd "$srcdir/$pkgname-$pkgver"
-    python setup.py install --root="$pkgdir" --optimize=1
+    python -m installer --destdir="$pkgdir" dist/*.whl
 }
