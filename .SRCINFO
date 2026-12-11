@@ -1,10 +1,10 @@
 pkgbase = tui-network
 	pkgdesc = Terminal UI for systemd-networkd links, routes, and DNS
 	pkgver = 0.4.0
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/tui-tools/tui-network
 	arch = x86_64
-	groups = tui-tools
+	groups = tui-suite
 	license = MIT
 	makedepends = go>=1.27
 	depends = glibc
