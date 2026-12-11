@@ -8,7 +8,7 @@ pkgbase = sunshine-store-git
 	license = GPL-3.0-or-later
 	license = LicenseRef-SunshineOS-Images
 	makedepends = git
-	depends = uni-pkg-git>=0.8.4
+	depends = uni-pkg-git
 	depends = python-pyqt6
 	depends = python-textual
 	depends = python-rich
