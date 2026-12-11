@@ -1,6 +1,6 @@
 # Maintainer: Linus Karlsson <linus.karlsson@debricked.com>
 pkgname=debricked
-pkgver=26.4.2
+pkgver=26.4.3
 pkgrel=1
 pkgdesc="A CLI tool to interact with Debricked"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('git' 'glibc')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('a1f2d39d7d18737f866a4e6d4723d44fe8044d0c768a71d0f4b924e9217043cb51cad0564222b96060d37e46ec614e54df78114288e57a22db7a9e416beffe72')
+b2sums=('80f5131b9a44f328be607121aae69c3310aef9ca22a86854181558abf0cf8cf6ee6840fb628fc70c96b4f4c671eae4aa6f5d2c367da9831b95d2750ef3726364')
 
 prepare() {
 	cd "cli-$pkgver"
