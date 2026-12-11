@@ -1,0 +1,61 @@
+# Maintainer: Praneeth Ashok Kumar <praneethashok14@gmail.com>
+pkgname=nexus-hub
+_pkgname=nexus
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Productivity hub for KDE Plasma: multi-provider AI chat, system monitor, clipboard history, quick actions and automation"
+arch=('x86_64')
+url="https://github.com/praneethashok14/nexus-hub"
+license=('MIT')
+depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'dbus' 'xdg-utils' 'hicolor-icon-theme' 'gcc-libs' 'glibc')
+makedepends=('git' 'cargo' 'npm')
+optdepends=('kwallet: store API keys in KDE Wallet (or any Secret Service provider)'
+            'ollama: run AI models locally'
+            'plasma-workspace: Klipper clipboard history in the background, notifications'
+            'spectacle: screenshot quick actions'
+            'konsole: terminal quick actions and pacman shortcuts'
+            'kinfocenter: system information quick action'
+            'pacman-contrib: count waiting updates in the Arch tools extension'
+            'pciutils: show GPU model names'
+            'nvidia-utils: live NVIDIA GPU stats')
+
+options=('!lto')
+source=("$_pkgname::git+$url.git#tag=v$pkgver")
+sha256sums=('SKIP')
+
+prepare() {
+  cd "$_pkgname"
+  npm ci --no-audit --no-fund
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --manifest-path src-tauri/Cargo.toml --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "$_pkgname"
+  npm run build
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol
+}
+
+check() {
+  cd "$_pkgname"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo test --frozen --manifest-path src-tauri/Cargo.toml
+}
+
+package() {
+  cd "$_pkgname"
+  install -Dm755 target/release/nexus "$pkgdir/usr/bin/nexus"
+  install -Dm644 data/io.github.praneethashok14.nexus.desktop "$pkgdir/usr/share/applications/io.github.praneethashok14.nexus.desktop"
+  # Lets Plasma's kglobalaccel pick up the default Meta+Space shortcut for Nexus Search
+  install -d "$pkgdir/usr/share/kglobalaccel"
+  ln -s /usr/share/applications/io.github.praneethashok14.nexus.desktop "$pkgdir/usr/share/kglobalaccel/io.github.praneethashok14.nexus.desktop"
+  install -Dm644 data/nexus.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/nexus.svg"
+  install -Dm644 src-tauri/icons/128x128.png "$pkgdir/usr/share/icons/hicolor/128x128/apps/nexus.png"
+  for ext in extensions/*/; do
+    install -Dm644 "$ext/manifest.json" "$pkgdir/usr/share/nexus/extensions/$(basename "$ext")/manifest.json"
+  done
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

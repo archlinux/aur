@@ -1,0 +1,32 @@
+pkgbase = nexus-hub
+	pkgdesc = Productivity hub for KDE Plasma: multi-provider AI chat, system monitor, clipboard history, quick actions and automation
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/praneethashok14/nexus-hub
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	makedepends = cargo
+	makedepends = npm
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libayatana-appindicator
+	depends = dbus
+	depends = xdg-utils
+	depends = hicolor-icon-theme
+	depends = gcc-libs
+	depends = glibc
+	optdepends = kwallet: store API keys in KDE Wallet (or any Secret Service provider)
+	optdepends = ollama: run AI models locally
+	optdepends = plasma-workspace: Klipper clipboard history in the background, notifications
+	optdepends = spectacle: screenshot quick actions
+	optdepends = konsole: terminal quick actions and pacman shortcuts
+	optdepends = kinfocenter: system information quick action
+	optdepends = pacman-contrib: count waiting updates in the Arch tools extension
+	optdepends = pciutils: show GPU model names
+	optdepends = nvidia-utils: live NVIDIA GPU stats
+	options = !lto
+	source = nexus::git+https://github.com/praneethashok14/nexus-hub.git#tag=v0.1.0
+	sha256sums = SKIP
+
+pkgname = nexus-hub
