@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=oasdiff-bin
-pkgver=1.42.0
+pkgver=1.43.0
 pkgrel=1
 pkgdesc='Diff and breaking changes for OpenAPI specifications (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('oasdiff')
 _release="${url}/releases/download/v${pkgver}"
 source_x86_64=("${_release}/oasdiff_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${_release}/oasdiff_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('38e86350eac8a1cb6e0dfe2e87b0fee04ebb44f552e2db693ce7284cbaed9462')
-sha256sums_aarch64=('6a61b7ae41de86fd9b2dcf3ef082ac8394fc1a34e26e6ad9f047578f944d0987')
+sha256sums_x86_64=('bbea2c3c731e5f68fca65d459a239cc8cd55b2e9a0b67322c001c0c2d1ffb4c5')
+sha256sums_aarch64=('486ec62e9bbd2c8e4f4223c873f5bac8348440bfb25e8c0b3cb8046e25745817')
 
 build() {
   for shell in bash fish zsh; do
