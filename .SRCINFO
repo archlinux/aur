@@ -1,6 +1,6 @@
 pkgbase = sharkfin-keyboard-bin
 	pkgdesc = Configurator for Attack Shark and other ROYUAN keyboards
-	pkgver = 0.13.4
+	pkgver = 0.13.5
 	pkgrel = 1
 	url = https://github.com/dniminenn/sharkfin
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = sharkfin-keyboard-bin
 	conflicts = sharkfin-keyboard
 	conflicts = sharkfin
 	options = !debug
-	source_x86_64 = https://github.com/dniminenn/sharkfin/releases/download/v0.13.4/sharkfin_0.13.4_amd64.deb
-	b2sums_x86_64 = dfdfe8f724bd3f565c2b0ca9108ffc017803fdcba1982a3c431c3391a0aa98496796e25530ffec30386a48853479498a3f3799185c17e1090099a4597fa7719d
+	source_x86_64 = https://github.com/dniminenn/sharkfin/releases/download/v0.13.5/sharkfin_0.13.5_amd64.deb
+	b2sums_x86_64 = fa5ad4e6c64b965e9651cf6f0f8bd9d7c98b001c63c9bb8c4bf0b2aef08b88247e87dfb003ef26d9cc9f0d401cf5a47d7809826a1f38269c24fcb4dc81f591e3
 
 pkgname = sharkfin-keyboard-bin
