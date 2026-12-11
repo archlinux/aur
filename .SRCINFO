@@ -1,6 +1,6 @@
 pkgbase = python-jacobi
 	pkgdesc = Compute numerical derivatives
-	pkgver = 0.10.1
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/HDembinski/jacobi
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = python-jacobi
 	makedepends = python-setuptools-scm
 	makedepends = python-wheel
 	depends = python-numpy
-	source = jacobi-0.10.1.tar.gz::https://github.com/HDembinski/jacobi/archive/v0.10.1.tar.gz
-	sha512sums = a5757e88ddb6e4ea5789505c9ef079885ac497415c63f7387fa8b79f3a74871690ebf847a5c254a65a9304dd57c5fa7063c99e05477994a2f8e2a5ee5ebfd834
+	source = jacobi-1.0.0.tar.gz::https://github.com/HDembinski/jacobi/archive/v1.0.0.tar.gz
+	sha512sums = 5ecd77710fc2033dd8b00c144bc48caa6e1e77669901643772586b6f53896ab381d53470208f249ce0a2fd36eb2aa2e72dfb5d663dab5053340efcbfcde0c616
 
 pkgname = python-jacobi
