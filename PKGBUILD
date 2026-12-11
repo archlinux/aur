@@ -1,7 +1,7 @@
 # Maintainer: David Kantun <dkantun@gmail.com>
 
 pkgname=libria
-pkgver=2.5.0
+pkgver=2.6.0
 pkgrel=1
 pkgdesc="Application for professional book creation and typesetting — book editor and layout tool with real-time preview, EPUB/DOCX/PDF export, spell checking, offline thesaurus, and offline voice dictation"
 arch=('x86_64')
@@ -9,18 +9,11 @@ url="https://github.com/Gargadon/libria"
 license=('AGPL-3.0-only')
 depends=('webkit2gtk-4.1' 'gtk3' 'openssl' 'libsecret' 'ghostscript' 'nodejs' 'nss' 'alsa-lib' 'vosk-api')
 makedepends=('bun' 'rust' 'npm' 'python' 'pkgconf')
-optdepends=('chromium: PDF export (one compatible browser required)'
-            'google-chrome: PDF export (alternative browser)'
-            'brave-bin: PDF export (alternative browser)'
-            'brave-origin-bin: PDF export (alternative browser)'
-            'opera: PDF export (alternative browser)'
-            'vivaldi: PDF export (alternative browser)')
 provides=("${pkgname}")
-# GCC LTO objects from ring cannot be linked by Rust's lld linker.
-options=('!lto')
-source=("${url}/archive/v${pkgver}.tar.gz" 'system-browser.patch' 'vivliostyle-csp.patch')
-sha256sums=('63d1f5d183dbe3822b132e9f6503ab2b3f831dd40e5fa019eca6012fef62578b'
-            '7b6e68c2643cef3f1a6e008914bac871047f1b6f8de62157f20b83a505776c9c'
+# Keep Chromium's shipped executables intact. GCC LTO objects from ring cannot be linked by Rust's lld linker.
+options=('!lto' '!strip' '!debug')
+source=("${url}/archive/v${pkgver}.tar.gz" 'vivliostyle-csp.patch')
+sha256sums=('8db3c67720c53cb8c5bbd9aa164e0bc6207f3343fd767dd5b63a2f4c731d04e1'
             'cc1ab2feba278b2c7dbb62d0f617b487e9d168501b8bb9a3291e75ca4fe1faf3')
 
 prepare() {
@@ -28,21 +21,10 @@ prepare() {
   # Release archives may use CRLF; the packaging patches use LF.
   python - <<'PY'
 from pathlib import Path
-for filename in ('scripts/pdf-export.mjs', 'src-tauri/src/main.rs'):
-    path = Path(filename)
-    path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n'))
+path = Path('src-tauri/src/main.rs')
+path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n'))
 PY
-  patch -Np1 -i "${srcdir}/system-browser.patch"
   patch -Np1 -i "${srcdir}/vivliostyle-csp.patch"
-  # Use the system browser instead of downloading a private Chrome runtime.
-  python - <<'PY'
-import json
-from pathlib import Path
-config = Path('src-tauri/tauri.conf.json')
-data = json.loads(config.read_text())
-data['build']['beforeBuildCommand'] = 'bun run build && bun run tauri:prepare --system-browser'
-config.write_text(json.dumps(data, indent=2) + '\n')
-PY
   bun install --frozen-lockfile
 }
 
@@ -54,6 +36,7 @@ build() {
 
 check() {
   cd "${srcdir}/libria-${pkgver}"
+  node scripts/smoke-pdf-runtime.mjs
   # All six models must load offline with the Vosk library supplied by Arch.
   test ! -d build/tauri-resources/vosk/engine || return 1
   test ! -d build/tauri-resources/vosk/host || return 1
@@ -68,9 +51,9 @@ package() {
   # Tauri resolves Linux resources using productName, whose spelling is "Libria".
   local _runtime="${pkgdir}/usr/lib/Libria/runtime"
   install -dm755 "${_runtime}"
-  # Exclude bundled runtimes, including leftovers from previous builds.
-  tar -C build/tauri-resources --exclude='./node' --exclude='./browsers' \
-    --exclude='./browser.json' --exclude='./vosk/engine' --exclude='./vosk/host' -cf - . | tar --no-same-owner -C "${_runtime}" -xf -
+  # Use system Node and Vosk. Keep the bundled Chromium PDF runtime.
+  tar -C build/tauri-resources --exclude='./node' \
+    --exclude='./vosk/engine' --exclude='./vosk/host' -cf - . | tar --no-same-owner -C "${_runtime}" -xf -
   # Keep installed resources readable and traversable by normal users.
   chmod -R u=rwX,go=rX "${_runtime}"
   ln -s /usr/bin/node "${_runtime}/node"
