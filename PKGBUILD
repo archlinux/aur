@@ -6,7 +6,7 @@
 # pkgver is replaced by prepare-aur.sh before publication
 
 pkgname=system-bridge-git
-pkgver=5.32.2.r7887.g3bcadf4
+pkgver=5.33.1.r7893.g9cd33d8
 pkgrel=1
 pkgdesc="A bridge for your systems (git version)"
 makedepends=('git' 'mise')
