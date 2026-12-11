@@ -1,6 +1,6 @@
 pkgbase = cinnabar-git
 	pkgdesc = Unofficial client compatible with Minecraft: Bedrock Edition, written in Rust
-	pkgver = 0.2.1.r293.gce130a4
+	pkgver = 0.3.2.r2.gbf24f09
 	pkgrel = 1
 	url = https://github.com/cinnabar-mc/cinnabar
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = cinnabar-git
 	optdepends = pulseaudio-alsa: sound on PulseAudio
 	optdepends = xdg-utils: open links and accept Discord invites
 	optdepends = zenity: file picker and dialogs without an XDG portal
-	provides = cinnabar=0.2.1.r293.gce130a4
+	provides = cinnabar=0.3.2.r2.gbf24f09
 	conflicts = cinnabar
 	options = !debug
 	options = !lto
