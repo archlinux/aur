@@ -1,19 +1,19 @@
 pkgbase = rakazo-bin
 	pkgdesc = Open-source Grok Bot alternative. Choose your own model and sandbox.
-	pkgver = 0.25.0
+	pkgver = 0.26.0
 	pkgrel = 1
 	url = https://rakazo.com/
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = imagemagick
-	depends = electron45
-	provides = rakazo=0.25.0
+	provides = rakazo=0.26.0
 	conflicts = rakazo
-	source = rakazo-0.25.0-x86_64.AppImage::https://github.com/elie222/rakazo/releases/download/v0.25.0/Rakazo-0.25.0.AppImage
+	source = rakazo-0.26.0-x86_64.AppImage::https://github.com/elie222/rakazo/releases/download/v0.26.0/Rakazo-0.26.0.AppImage
 	source = rakazo.js
 	source = rakazo.sh
-	sha256sums = ceb18b8969481608795ac4dd47c031ae2bcbff15a22c4ac93a04502878cc63a2
+	sha256sums = 393954bba486a6ce90120d2af2e9192b96cb5b28abd052321c442d37570461f6
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = rakazo-bin
+	depends = electron
