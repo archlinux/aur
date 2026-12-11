@@ -3,7 +3,7 @@
 # Hand-edits are fine but will be overwritten on the next tagged release.
 
 pkgname=pareto-ai
-pkgver=0.1.3
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Pareto AI: local AI model router with a spend and quality console (headless server)"
 arch=('x86_64')
@@ -28,7 +28,7 @@ options=(!lto)
 
 source=("$pkgname-$pkgver.tar.gz::https://github.com/mohamadkhani/pareto-ai/archive/refs/tags/v${pkgver}.tar.gz")
 # Checksum is injected by CI from the real tag tarball (not SKIP).
-b2sums=('2954a856a1c9750d12846f96b14fd4577a3d9a5ba690e8511840fa13b08f20cb8b245bfe304045d3a1ec0d1191d6a9d15d12582bbfb5f610ea95e10306248f9e')
+b2sums=('5707aa5ad051145f81228bd8fee216d22af166cac4bca0172053496644e7d93566e830cb78a9ff53e290145c793dbf9ba05c5dcb93d980558d58a46c720a5372')
 
 build() {
   cd "$srcdir/pareto-ai-${pkgver}"
@@ -37,13 +37,13 @@ build() {
   # come first (decision D43).
   (cd web && pnpm install --frozen-lockfile && pnpm run build)
 
-  cargo build --locked --release --manifest-path server/Cargo.toml
+  cargo build --locked --release --manifest-path Cargo.toml -p pareto-gateway
 }
 
 package() {
   cd "$srcdir/pareto-ai-${pkgver}"
 
-  install -Dm755 server/target/release/gateway \
+  install -Dm755 target/release/gateway \
     "$pkgdir/usr/bin/pareto-gateway"
 
   # Daemon: systemctl enable --now pareto-gateway
