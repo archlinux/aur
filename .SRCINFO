@@ -1,0 +1,36 @@
+pkgbase = moss-audio-rocm-git
+	pkgdesc = Open-source audio understanding model with HuggingFace inference CLI (ROCm python stack, git version)
+	pkgver = 0.1.0.r17.g66326e6
+	pkgrel = 1
+	url = https://github.com/OpenMOSS/MOSS-Audio
+	arch = any
+	license = Apache-2.0
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python>=3.10
+	depends = python-pytorch-rocm-arch-bundle
+	depends = python-transformers
+	depends = python-safetensors
+	depends = python-numpy
+	depends = python-soundfile
+	depends = python-tiktoken
+	depends = python-einops
+	depends = python-scipy
+	depends = python-tqdm
+	depends = python-packaging
+	depends = python-requests
+	optdepends = python-gradio: Gradio web demo (app.py)
+	optdepends = python-streamlit: extra demo frontends from upstream pyproject.toml
+	optdepends = ffmpeg: convert video/audio inputs to mp3 in the Gradio demo (app.py)
+	provides = moss-audio
+	provides = python-moss-audio
+	conflicts = moss-audio
+	source = moss-audio::git+https://github.com/OpenMOSS/MOSS-Audio.git#commit=66326e6e0db34f036c86a76ba005efa4830c69dd
+	source = LICENSE.Apache-2.0
+	sha512sums = SKIP
+	sha512sums = 2119dc201c12c69b8d63c9b0b63636e81df86cd22e3a4dfd7da8cc20a4555ced0ef388729590c407db612a492d13a38c10a544ceba749be2cbe3f5c9fe7f2e56
+
+pkgname = moss-audio-rocm-git

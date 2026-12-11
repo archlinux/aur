@@ -1,0 +1,15 @@
+# 默认忽略全部内容，再逐项排除（白名单）需要提交的文件
+*
+
+# --- 需要提交的文件 ---
+!.gitignore
+!PKGBUILD
+!.SRCINFO
+!LICENSE
+!LICENSE.Apache-2.0
+!REUSE.toml
+!moss-audio-rocm-usage.md
+
+# LICENSES/ 目录
+!LICENSES/
+!LICENSES/*

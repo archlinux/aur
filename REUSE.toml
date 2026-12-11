@@ -1,0 +1,21 @@
+version = 1
+
+[[annotations]]
+path = [
+    "PKGBUILD",
+    "README.md",
+    "moss-audio-rocm-usage.md",
+    "lilac.yaml",
+    ".SRCINFO",
+    ".gitignore",
+    "*.install",
+]
+SPDX-FileCopyrightText = "Arch Linux contributors"
+SPDX-License-Identifier = "0BSD"
+
+[[annotations]]
+path = [
+    "LICENSE.Apache-2.0",
+]
+SPDX-FileCopyrightText = "Apache Software Foundation"
+SPDX-License-Identifier = "Apache-2.0"
