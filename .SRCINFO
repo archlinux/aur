@@ -1,6 +1,6 @@
 pkgbase = hauler
 	pkgdesc = Fast, resumable download manager: segmented engine, systemd daemon and Kirigami app
-	pkgver = 0.6.3
+	pkgver = 0.6.4
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/hauler
 	install = hauler.install
@@ -22,7 +22,7 @@ pkgbase = hauler
 	conflicts = oysterav<0.5.0
 	conflicts = uq<0.3.41
 	options = !lto
-	source = hauler-0.6.3.tar.gz::https://github.com/asafelobotomy/hauler/archive/refs/tags/v0.6.3.tar.gz
-	sha256sums = c25ab3ac450dd9df84501eeefb1410dc05213307586327640d9d6c45848af6c5
+	source = hauler-0.6.4.tar.gz::https://github.com/asafelobotomy/hauler/archive/refs/tags/v0.6.4.tar.gz
+	sha256sums = fcfe87491d8a31d444446c884b4bc0125b464f46173983c13dc7b4453f79273e
 
 pkgname = hauler
