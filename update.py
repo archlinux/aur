@@ -22,7 +22,7 @@ def get_new_kernver(pkgbuild_path: Path) -> str:
         if line.startswith("pkgver="):
             pkgver = line.split("=", 1)[1]
             base, rev = pkgver.split(".reform", 1)
-            core, rc = re.match(r"^(.+?)(rc\d+)$", base).groups()
+            core, rc = re.match(r"^(.+?)\.(rc\d+)$", base).groups()
             if core.count(".") == 1:
                 core += ".0"
             return f"{core}-{rc}-reform{rev}"
@@ -30,7 +30,7 @@ def get_new_kernver(pkgbuild_path: Path) -> str:
 
 
 def tagver_from_pkgver(pkgver: str) -> str:
-    return pkgver.replace("rc", "-rc", 1)
+    return pkgver.replace(".rc", "-rc", 1)
 
 
 def get_current_kernver(content: str, prefix: str, suffix: str) -> str:

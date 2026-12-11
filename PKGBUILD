@@ -3,9 +3,9 @@
 
 pkgbase=linux-mnt-reform-rc-bin
 pkgname=('linux-mnt-reform-rc-bin' 'linux-mnt-reform-rc-bin-headers')
-pkgver=7.4rc5.reform1
+pkgver=7.4.rc5.reform1
 pkgrel=1
-_tagver="${pkgver/rc/-rc}"
+_tagver="${pkgver/.rc/-rc}"
 _base="${_tagver%%.reform*}"          # 7.4-rc5
 _core="${_base%%-*}"                  # 7.4
 _rc="${_base#*-}"                     # rc5

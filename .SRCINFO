@@ -1,5 +1,5 @@
 pkgbase = linux-mnt-reform-rc-bin
-	pkgver = 7.4rc5.reform1
+	pkgver = 7.4.rc5.reform1
 	pkgrel = 1
 	url = https://github.com/cetola/mnt-build
 	arch = aarch64
@@ -44,4 +44,4 @@ pkgname = linux-mnt-reform-rc-bin
 pkgname = linux-mnt-reform-rc-bin-headers
 	pkgdesc = Header files and scripts for building modules for linux-mnt-reform-rc-bin kernel
 	depends = perl
-	depends = linux-mnt-reform-rc-bin=7.4rc5.reform1-1
+	depends = linux-mnt-reform-rc-bin=7.4.rc5.reform1-1
