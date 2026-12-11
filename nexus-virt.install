@@ -4,6 +4,7 @@ post_install() {
     setcap cap_sys_admin+ep usr/bin/nexus-quota
     setcap cap_sys_admin,cap_fowner+ep usr/bin/nexus-btrfs
     setcap cap_net_bind_service+ep usr/bin/nexus-dns
+    setcap cap_net_admin+ep usr/bin/nexus-nft
 }
 
 post_upgrade() {

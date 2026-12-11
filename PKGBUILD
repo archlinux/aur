@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Maintainer: Kaz Walker <me@kazatron.com>
 pkgname=nexus-virt
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc='VM lifecycle daemon for containerd and Kata Containers, and a cluster job scheduler'
 arch=('x86_64' 'aarch64')
@@ -28,7 +28,7 @@ source_aarch64=("https://github.com/prometheus/node_exporter/releases/download/v
               "https://github.com/Work-Fort/Anvil/releases/download/v${_anvil_kernel_ver}/Image-${_anvil_kernel_ver}-aarch64.xz")
 noextract=("vmlinux-${_anvil_kernel_ver}-x86_64.xz"
            "Image-${_anvil_kernel_ver}-aarch64.xz")
-sha256sums=('1ca52312c0feff0eb1707e274c46f3bc9743104fd931780169b2e1e941877663')
+sha256sums=('8135ea845791c30d1872cc5f921e22819c9f31e07e94e9f1585998a9be26cd14')
 sha256sums_x86_64=('c46e5b6f53948477ff3a19d97c58307394a29fe64a01905646f026ddc32cb65b'
                    '6f12bb335921fdc1334c288e52ad7cbf60c10ceabc6a0d0c8ad10f55d66eadef')
 sha256sums_aarch64=('de69ec8341c8068b7c8e4cfe3eb85065d24d984a3b33007f575d307d13eb89a6'
@@ -55,6 +55,7 @@ build() {
     go build -trimpath -ldflags "-s -w" -o nexus-quota ./cmd/nexus-quota/
     go build -trimpath -ldflags "-s -w" -o nexus-btrfs ./cmd/nexus-btrfs/
     go build -trimpath -ldflags "-s -w" -o nexus-dns ./cmd/nexus-dns/
+    go build -trimpath -ldflags "-s -w" -o nexus-nft ./cmd/nexus-nft/
 }
 
 package() {
@@ -65,6 +66,7 @@ package() {
     install -Dm755 nexus-quota "${pkgdir}/usr/bin/nexus-quota"
     install -Dm755 nexus-btrfs "${pkgdir}/usr/bin/nexus-btrfs"
     install -Dm755 nexus-dns "${pkgdir}/usr/bin/nexus-dns"
+    install -Dm755 nexus-nft "${pkgdir}/usr/bin/nexus-nft"
     install -Dm644 dist/nexus.service "${pkgdir}/usr/lib/systemd/user/nexus.service"
     sed -i 's|^ExecStart=%h/.local/bin/nexus |ExecStart=/usr/bin/nexus |' "${pkgdir}/usr/lib/systemd/user/nexus.service"
     grep -q '^ExecStart=/usr/bin/nexus daemon$' "${pkgdir}/usr/lib/systemd/user/nexus.service"
