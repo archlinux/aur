@@ -4,7 +4,7 @@
 
 pkgname=omastation-bin
 _pkgname=omastation
-pkgver=0.1.0
+pkgver=0.1.1
 _rel=1
 pkgrel=1
 pkgdesc="RDP server for your Hyprland desktop"
@@ -22,7 +22,7 @@ options=(!debug !strip)
 install=$pkgname.install
 source=("$_pkgname-$pkgver-$_rel-x86_64.pkg.tar.zst::$url/releases/download/v$pkgver/$_pkgname-$pkgver-$_rel-x86_64.pkg.tar.zst")
 noextract=("$_pkgname-$pkgver-$_rel-x86_64.pkg.tar.zst")
-sha256sums=('d57e2099e7d9178ac2d71824216758f58f53ad50277da88fb9413a78bf0ae1ce')
+sha256sums=('8b2d4b1e37a1e5709a9c5d4da6be70262b6b370981a5ab472b0289b5dbdcc314')
 
 package() {
   bsdtar -xf "$_pkgname-$pkgver-$_rel-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude '.*'

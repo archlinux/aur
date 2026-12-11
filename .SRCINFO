@@ -1,6 +1,6 @@
 pkgbase = omastation-bin
 	pkgdesc = RDP server for your Hyprland desktop
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/realazizk/omastation
 	install = omastation-bin.install
@@ -25,13 +25,13 @@ pkgbase = omastation-bin
 	optdepends = openh264: H.264 in software without a VA-API GPU (NVIDIA, virtual machines)
 	optdepends = pipewire: audio to the client, the client microphone as a source (with wireplumber)
 	optdepends = ufw: firewall profile for port 3389 (TCP and UDP)
-	provides = omastation=0.1.0
+	provides = omastation=0.1.1
 	conflicts = omastation
-	noextract = omastation-0.1.0-1-x86_64.pkg.tar.zst
+	noextract = omastation-0.1.1-1-x86_64.pkg.tar.zst
 	options = !debug
 	options = !strip
 	backup = etc/ufw/applications.d/omastation
-	source = omastation-0.1.0-1-x86_64.pkg.tar.zst::https://github.com/realazizk/omastation/releases/download/v0.1.0/omastation-0.1.0-1-x86_64.pkg.tar.zst
-	sha256sums = d57e2099e7d9178ac2d71824216758f58f53ad50277da88fb9413a78bf0ae1ce
+	source = omastation-0.1.1-1-x86_64.pkg.tar.zst::https://github.com/realazizk/omastation/releases/download/v0.1.1/omastation-0.1.1-1-x86_64.pkg.tar.zst
+	sha256sums = 8b2d4b1e37a1e5709a9c5d4da6be70262b6b370981a5ab472b0289b5dbdcc314
 
 pkgname = omastation-bin
