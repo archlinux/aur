@@ -9,7 +9,7 @@
 
 pkgbase=nitid
 pkgname=(libnitid nitid nitid-qt nitid-cli)
-pkgver=0.12.2
+pkgver=0.13.0
 pkgrel=1
 pkgdesc='Video player that sharpens and smooths video on NVIDIA RTX: AI upscaling, frame generation, DLSS'
 arch=(x86_64)
@@ -51,7 +51,7 @@ for _f in "${_dlss_files[@]}"; do
   source+=("dlss-${_dlss_commit::12}-${_f//\//_}::https://raw.githubusercontent.com/NVIDIA/DLSS/$_dlss_commit/$_f")
 done
 noextract=("dlss-${_dlss_commit::12}-lib_Linux_x86_64_libnvsdk_ngx.a")
-sha256sums=('cb665e1f33cfb14b042b9bdb47cf0c384f6293a1854e05eefa23e512c164baba'
+sha256sums=('881a25d319ad1535990dbc2b4f517212b32ed1c4556d3d57aad2dcaceef459dc'
             'f7bf6bc76e5d79d40d751096663e6c5d18daf08129dd52e7f7b09e4251c8eeee'
             'ee3049816378ca612ad1b26044b7eaa202340d8c881c9ed5dde46050229650de'
             '3ca630f750f87aac6775abceeb1e9854d20341f7d03cf866f9e932af14d91197'

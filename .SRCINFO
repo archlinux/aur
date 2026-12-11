@@ -1,6 +1,6 @@
 pkgbase = nitid
 	pkgdesc = Video player that sharpens and smooths video on NVIDIA RTX: AI upscaling, frame generation, DLSS
-	pkgver = 0.12.2
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/GearHead87/Nitid
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = nitid
 	makedepends = nitid-vfx-runtime
 	makedepends = nitid-dlss-runtime
 	noextract = dlss-9981c6350dc5-lib_Linux_x86_64_libnvsdk_ngx.a
-	source = nitid-0.12.2.tar.gz::https://github.com/GearHead87/Nitid/archive/refs/tags/v0.12.2.tar.gz
+	source = nitid-0.13.0.tar.gz::https://github.com/GearHead87/Nitid/archive/refs/tags/v0.13.0.tar.gz
 	source = imgui-1.93.0.tar.gz::https://github.com/ocornut/imgui/archive/refs/tags/v1.93.0.tar.gz
 	source = vfx-f12bd18929e9-nvvfx_include_nvCVImage.h::https://raw.githubusercontent.com/NVIDIA-Maxine/Maxine-VFX-SDK/f12bd18929e9065cff4f24cb93ac5f4202dc1c4a/nvvfx/include/nvCVImage.h
 	source = vfx-f12bd18929e9-nvvfx_include_nvCVStatus.h::https://raw.githubusercontent.com/NVIDIA-Maxine/Maxine-VFX-SDK/f12bd18929e9065cff4f24cb93ac5f4202dc1c4a/nvvfx/include/nvCVStatus.h
@@ -59,7 +59,7 @@ pkgbase = nitid
 	source = dlss-9981c6350dc5-include_nvsdk_ngx_standalone_common.h::https://raw.githubusercontent.com/NVIDIA/DLSS/9981c6350dc58c0ce21f024fd65e31e851c31689/include/nvsdk_ngx_standalone_common.h
 	source = dlss-9981c6350dc5-include_nvsdk_ngx_standalone_cuda.h::https://raw.githubusercontent.com/NVIDIA/DLSS/9981c6350dc58c0ce21f024fd65e31e851c31689/include/nvsdk_ngx_standalone_cuda.h
 	source = dlss-9981c6350dc5-include_nvsdk_ngx_vk.h::https://raw.githubusercontent.com/NVIDIA/DLSS/9981c6350dc58c0ce21f024fd65e31e851c31689/include/nvsdk_ngx_vk.h
-	sha256sums = cb665e1f33cfb14b042b9bdb47cf0c384f6293a1854e05eefa23e512c164baba
+	sha256sums = 881a25d319ad1535990dbc2b4f517212b32ed1c4556d3d57aad2dcaceef459dc
 	sha256sums = f7bf6bc76e5d79d40d751096663e6c5d18daf08129dd52e7f7b09e4251c8eeee
 	sha256sums = ee3049816378ca612ad1b26044b7eaa202340d8c881c9ed5dde46050229650de
 	sha256sums = 3ca630f750f87aac6775abceeb1e9854d20341f7d03cf866f9e932af14d91197
@@ -119,7 +119,7 @@ pkgname = libnitid
 
 pkgname = nitid
 	pkgdesc = Video player that sharpens and smooths video on NVIDIA RTX: AI upscaling, frame generation, DLSS (light on-screen controls)
-	depends = libnitid=0.12.2
+	depends = libnitid=0.13.0
 	depends = sdl3
 	depends = vulkan-icd-loader
 	depends = libgcc
@@ -129,7 +129,7 @@ pkgname = nitid
 
 pkgname = nitid-qt
 	pkgdesc = Video player that sharpens and smooths video on NVIDIA RTX: AI upscaling, frame generation, DLSS (Qt Quick interface)
-	depends = libnitid=0.12.2
+	depends = libnitid=0.13.0
 	depends = qt6-base
 	depends = qt6-declarative
 	depends = qt6-wayland
@@ -141,7 +141,7 @@ pkgname = nitid-qt
 
 pkgname = nitid-cli
 	pkgdesc = Command-line tool for Nitid: export enhanced videos (NVENC), virtual camera, benchmarks, system check
-	depends = libnitid=0.12.2
+	depends = libnitid=0.13.0
 	depends = libgcc
 	depends = libstdc++
 	depends = glibc
