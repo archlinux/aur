@@ -2,7 +2,7 @@
 # Builds burrow from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-burrow
 _app=burrow
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="A fast, keyboard-friendly file browser for Linux, with previews and a trash"
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ optdepends=('glib2: move files on other drives to their trash'
 makedepends=('cargo')
 conflicts=('burrow')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('44c80dbd63e1e2195f17b5565feb22f591c3238e3a9a076f79047f63a7de38ee')
+sha256sums=('91dec34498e6ddaaab4e2f4bdb237fd7f042f585799778548b3b9b305eae76be')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
