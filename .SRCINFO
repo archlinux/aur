@@ -1,6 +1,6 @@
 pkgbase = dj-usb-tkit-bin
 	pkgdesc = Local-first DJ library manager: export playlists to USB for Pioneer CDJ/XDJ, rekordbox and Engine DJ players, and repair broken USB drives
-	pkgver = 0.7.9
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/haivala/dj-usb-tkit
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = dj-usb-tkit-bin
 	conflicts = dj-usb-tkit
 	options = !strip
 	options = !debug
-	source = dj-usb-tkit-0.7.9.deb::https://github.com/haivala/dj-usb-tkit/releases/download/v0.7.9/DJ_USB_Tkit_0.7.9_amd64.deb
-	sha256sums = c4e1cff1c3153ac10c198b5c8c6597385dac8fd0e667ed5cbe8429e81f196a5c
+	source = dj-usb-tkit-0.8.0.deb::https://github.com/haivala/dj-usb-tkit/releases/download/v0.8.0/DJ_USB_Tkit_0.8.0_amd64.deb
+	sha256sums = 41b879fa0eb19b32533de804a1e50ca89615299e23c7c4aa60ad7f624e1e5026
 
 pkgname = dj-usb-tkit-bin
