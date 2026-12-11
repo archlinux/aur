@@ -1,6 +1,6 @@
 pkgbase = signageos-cli
 	pkgdesc = signageOS command-line interface for developing applets and managing devices
-	pkgver = 4.5.2
+	pkgver = 4.5.3
 	pkgrel = 1
 	url = https://github.com/signageos/cli
 	arch = any
@@ -8,10 +8,10 @@ pkgbase = signageos-cli
 	makedepends = npm
 	depends = nodejs>=20
 	conflicts = sos
-	noextract = signageos-cli-4.5.2.tgz
+	noextract = signageos-cli-4.5.3.tgz
 	options = !strip
 	options = !debug
-	source = signageos-cli-4.5.2.tgz::https://registry.npmjs.org/@signageos/cli/-/cli-4.5.2.tgz
-	sha256sums = 9dac66cddfccf32dac69cb8396d3e06d5d027d01eb23a65a142794f15d6e5817
+	source = signageos-cli-4.5.3.tgz::https://registry.npmjs.org/@signageos/cli/-/cli-4.5.3.tgz
+	sha256sums = 651afb313cd5d0067b7660447c96e05b558e0a6bad4fdeb1a617de086a33e422
 
 pkgname = signageos-cli

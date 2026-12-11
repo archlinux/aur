@@ -3,7 +3,7 @@
 pkgname=signageos-cli
 _npmname=@signageos/cli
 _cmd=sos
-pkgver=4.5.2
+pkgver=4.5.3
 pkgrel=1
 pkgdesc='signageOS command-line interface for developing applets and managing devices'
 arch=('any')
@@ -17,7 +17,7 @@ options=(!strip !debug)
 
 source=("$pkgname-$pkgver.tgz::https://registry.npmjs.org/$_npmname/-/${_npmname#*/}-$pkgver.tgz")
 noextract=("$pkgname-$pkgver.tgz")
-sha256sums=('9dac66cddfccf32dac69cb8396d3e06d5d027d01eb23a65a142794f15d6e5817')
+sha256sums=('651afb313cd5d0067b7660447c96e05b558e0a6bad4fdeb1a617de086a33e422')
 
 package() {
   # The only install scripts in the tree are no-ops on Linux: the CLI's own
