@@ -2,7 +2,7 @@
 # Installs the prebuilt tidings binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-tidings-bin
 _app=tidings
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="Notifications for Wayland: popups, lasting history, do not disturb and per-app rules, with Rosé Pine themes (prebuilt binary)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=('soroi-tidings' 'notification-daemon')
 conflicts=('soroi-tidings')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('4edc31b7680551cc9fb272f9f7a3110ee8a4448ee2fcfaf4a9340b36bde23d75')
+sha256sums_x86_64=('22b4f20c3d953977fc5433ee07ee49f9177c0674d529bc40c4c9f017a2947902')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
