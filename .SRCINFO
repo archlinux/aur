@@ -1,6 +1,6 @@
 pkgbase = slit-scan
 	pkgdesc = Streaming slit-scan animations from images, videos and a camera
-	pkgver = 0.3.0
+	pkgver = 0.3.3
 	pkgrel = 1
 	url = https://github.com/flajann2/slit-scan-cpp
 	arch = x86_64
@@ -10,6 +10,7 @@ pkgbase = slit-scan
 	makedepends = ninja
 	makedepends = vtk
 	makedepends = hdf5
+	makedepends = hekate>=0.3
 	depends = gtkmm-4.0
 	depends = opencv
 	depends = yaml-cpp
@@ -20,9 +21,7 @@ pkgbase = slit-scan
 	depends = libsigc++-3.0
 	depends = gcc-libs
 	depends = glibc
-	source = slit-scan-0.3.0.tar.gz::https://github.com/flajann2/slit-scan-cpp/archive/refs/tags/v0.3.0.tar.gz
-	source = hekate-v0.1.1.tar.gz::https://github.com/flajann2/hekate/archive/refs/tags/v0.1.1.tar.gz
-	sha256sums = 9d9240252c596ca9b5f35e6100253052a66d0919c1ab3be1ea45302da773c76e
-	sha256sums = b3b121789e36cd662f93b689c50545d6668ab55fb0bc65280e9d1a26f070e3a9
+	source = slit-scan-0.3.3.tar.gz::https://github.com/flajann2/slit-scan-cpp/archive/refs/tags/v0.3.3.tar.gz
+	sha256sums = 19af88d490d9f0ea6faa5d57cf27092517e3462929ef46a8e51235278c43e756
 
 pkgname = slit-scan
