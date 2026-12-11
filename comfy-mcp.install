@@ -1,0 +1,47 @@
+_mcp_root="/opt/comfy-mcp"
+_mcp_venv="$_mcp_root/venv"
+_mcp_python="python"
+_comfy_mcp_version="0.11.0"
+_comfy_cli_version="1.30.0"
+
+_comfy_mcp_setup() {
+    if [ ! -x "$_mcp_venv/bin/python" ]; then
+        rm -rf "$_mcp_venv"
+        "$_mcp_python" -m venv "$_mcp_venv" || return 1
+    fi
+
+    "$_mcp_venv/bin/pip" install --no-cache-dir \
+        "comfy-mcp==$_comfy_mcp_version" \
+        "comfy-cli==$_comfy_cli_version" || return 1
+
+    chmod -R a+rX "$_mcp_root"
+}
+
+post_install() {
+    echo ":: Creating the comfy-mcp virtual environment..."
+    if _comfy_mcp_setup; then
+        echo ":: comfy-mcp installed."
+        echo ":: Configure your ComfyUI workspace as your user:"
+        echo "::   comfy-mcp-setup"
+        echo ":: The script detects an existing installation and asks for confirmation."
+    else
+        echo ":: ERROR: comfy-mcp installation failed." >&2
+        echo ":: Check your network connection, then reinstall the package." >&2
+    fi
+}
+
+post_upgrade() {
+    echo ":: Updating the comfy-mcp virtual environment..."
+    if _comfy_mcp_setup; then
+        echo ":: comfy-mcp updated."
+        echo ":: If your ComfyUI workspace is not configured yet, run:"
+        echo "::   comfy-mcp-setup"
+    else
+        echo ":: ERROR: comfy-mcp update failed." >&2
+    fi
+}
+
+pre_remove() {
+    echo ":: The virtual environment at $_mcp_venv has been preserved."
+    echo ":: To remove it manually: rm -rf $_mcp_root"
+}

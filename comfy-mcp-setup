@@ -1,0 +1,185 @@
+#!/bin/sh
+set -eu
+
+MCP_VENV="${COMFY_MCP_VENV:-/opt/comfy-mcp/venv}"
+COMFY="$MCP_VENV/bin/comfy"
+
+usage() {
+    echo "Usage: comfy-mcp-setup [--yes] [--dry-run] [PATH_TO_COMFYUI]" >&2
+}
+
+assume_yes=0
+dry_run=0
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -y|--yes) assume_yes=1; shift ;;
+        -n|--dry-run) dry_run=1; shift ;;
+        -h|--help) usage; exit 0 ;;
+        --) shift; break ;;
+        -*) echo "Unknown option: $1" >&2; usage; exit 1 ;;
+        *) break ;;
+    esac
+done
+explicit_path="${1:-}"
+
+if [ "$(id -u)" -eq 0 ]; then
+    echo "Do not run this script as root; it configures your user account." >&2
+    exit 1
+fi
+
+is_comfyui() {
+    [ -d "$1" ] && [ -f "$1/main.py" ] && { [ -d "$1/comfy" ] || [ -d "$1/comfy_extras" ]; }
+}
+
+mark_setup_nudged() {
+    "$MCP_VENV/bin/python" -c '
+from comfy_cli.config_manager import ConfigManager
+ConfigManager().set("setup_nudged", "1")
+' 2>/dev/null || true
+}
+
+tmpdir=$(mktemp -d)
+trap 'rm -rf "$tmpdir"' EXIT
+candidates="$tmpdir/candidates"
+: > "$candidates"
+
+add_candidate() {
+    [ -n "${1:-}" ] || return 0
+    printf '%s\n' "$1" >> "$candidates"
+}
+
+# 1. Explicit path.
+add_candidate "$explicit_path"
+
+# 2. Existing comfy-cli configuration.
+if [ -x "$COMFY" ]; then
+    existing=$("$COMFY" which 2>/dev/null | "$MCP_VENV/bin/python" -c '
+import json, sys
+try:
+    data = json.load(sys.stdin)
+    print(data.get("data", {}).get("workspace_path", ""))
+except Exception:
+    print("")
+' 2>/dev/null || true)
+    add_candidate "$existing"
+fi
+
+# 3. Running ComfyUI process, whatever launched it.
+for pid in /proc/[0-9]*; do
+    [ -r "$pid/cmdline" ] || continue
+    tr '\0' '\n' < "$pid/cmdline" 2>/dev/null \
+        | awk '/\/main\.py$/ { sub(/\/main\.py$/, ""); print }' \
+        | while IFS= read -r dir; do
+            add_candidate "$dir"
+        done
+done
+
+# 4. Known pacman packages.
+for pkg in comfyui comfyui-system comfyui-git comfyui-system-git; do
+    pacman -Qq "$pkg" >/dev/null 2>&1 || continue
+    pacman -Qlq "$pkg" 2>/dev/null \
+        | grep '/main\.py$' \
+        | sed 's|/main\.py$||' \
+        | while IFS= read -r dir; do
+            add_candidate "$dir"
+        done
+done
+
+# 5. Wrapper variables: _prefix="..." (comfyui) or PREFIX="..." (comfyui-system).
+if [ -r /usr/bin/comfyui ]; then
+    sed -n -e 's/^_prefix="\(.*\)"$/\1/p' -e 's/^PREFIX="\(.*\)"$/\1/p' /usr/bin/comfyui \
+        | while IFS= read -r dir; do
+            add_candidate "$dir"
+        done
+fi
+
+# 6. Common locations.
+for dir in \
+    /opt/comfyui \
+    /usr/lib/comfyui \
+    /usr/share/comfyui \
+    /usr/local/lib/comfyui \
+    "$HOME/comfy/ComfyUI" \
+    "$HOME/ComfyUI" \
+    "$HOME/.local/share/comfyui"
+do
+    add_candidate "$dir"
+done
+
+# Deduplicate while keeping order.
+awk '!seen[$0]++' "$candidates" > "$tmpdir/dedup"
+mv "$tmpdir/dedup" "$candidates"
+
+detected=""
+while IFS= read -r dir; do
+    if is_comfyui "$dir"; then
+        detected="$dir"
+        break
+    fi
+done < "$candidates"
+
+path=""
+if [ -n "$explicit_path" ]; then
+    path="$explicit_path"
+elif [ "$assume_yes" -eq 1 ]; then
+    path="$detected"
+elif [ -t 0 ]; then
+    if [ -n "$detected" ]; then
+        printf 'Detected ComfyUI installation: %s\n\n' "$detected"
+        while IFS= read -r dir; do
+            is_comfyui "$dir" || continue
+            [ "$dir" = "$detected" ] && continue
+            printf '  - other candidate: %s\n' "$dir"
+        done < "$candidates"
+        printf '\nNot the right path? Provide another path (leave blank to use the auto-detected path): '
+    else
+        printf 'No ComfyUI installation detected.\n\n'
+        printf 'ComfyUI installation path: '
+    fi
+    read -r answer
+    if [ -z "$answer" ]; then
+        path="$detected"
+    else
+        path="$answer"
+    fi
+else
+    path="$detected"
+fi
+
+if [ -z "$path" ]; then
+    echo "No ComfyUI path selected. Usage: comfy-mcp-setup /path/to/ComfyUI" >&2
+    exit 1
+fi
+
+original_path="$path"
+path=$(cd "$original_path" 2>/dev/null && pwd -P) || {
+    echo "Invalid path: $original_path" >&2
+    exit 1
+}
+
+if ! is_comfyui "$path"; then
+    echo "This does not look like a ComfyUI installation: $path" >&2
+    echo "Expected main.py and a comfy/ or comfy_extras/ directory." >&2
+    exit 1
+fi
+
+echo "Selected ComfyUI workspace: $path"
+if [ "$dry_run" -eq 1 ]; then
+    echo "Dry run: not writing comfy-cli configuration."
+    exit 0
+fi
+
+# Mark comfy-cli's one-time onboarding nudge as seen before the first
+# set-default, so users are not told to run a `comfy` command that is not
+# on their PATH. `comfy setup` is optional and not required by this package.
+mark_setup_nudged
+
+"$COMFY" set-default "$path"
+"$COMFY" which
+
+echo
+echo "The bundled comfy CLI is at: $COMFY"
+echo "You do not need 'comfy setup' for the MCP server; it is an optional"
+echo "onboarding wizard for Comfy Cloud, authentication, and agent skills."
+echo "If you want it, run:"
+echo "  $COMFY setup --where local --skip-skills --skip-verify"

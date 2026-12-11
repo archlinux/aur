@@ -1,0 +1,22 @@
+pkgbase = comfy-mcp
+	pkgdesc = Local MCP server for ComfyUI, wrapping comfy-cli over stdio
+	pkgver = 0.11.0
+	pkgrel = 1
+	url = https://github.com/Comfy-Org/comfy-mcp
+	install = comfy-mcp.install
+	arch = any
+	license = AGPL-3.0-or-later
+	depends = python
+	optdepends = comfyui: local ComfyUI installation managed by the comfyui package
+	optdepends = comfyui-system: local ComfyUI installation using system Python packages
+	optdepends = git: comfy-cli workspace and update commands
+	source = comfy-mcp.sh
+	source = comfy-mcp-setup
+	source = comfy-mcp.install
+	source = README.md
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = comfy-mcp
