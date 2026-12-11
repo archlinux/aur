@@ -1,6 +1,6 @@
 pkgbase = pypy3-platformdirs
 	pkgdesc = A small Python package for determining appropriate platform-specific dirs
-	pkgver = 4.14.9
+	pkgver = 4.14.10
 	pkgrel = 1
 	url = https://github.com/tox-dev/platformdirs
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = pypy3-platformdirs
 	makedepends = pypy3-installer
 	makedepends = pypy3-hatch-vcs
 	depends = pypy3
-	source = platformdirs-4.14.9.tar.gz::https://github.com/tox-dev/platformdirs/archive/4.14.9.tar.gz
-	sha512sums = b87cd4e54ed2c5452fabf7e5d60d5cfd803dbe3d6cb71ebc62d28d3aaccda721ab98e092ada3fa92e5007399e0237c71a94ed3d130ff988742773eb47d4a4b55
+	source = platformdirs-4.14.10.tar.gz::https://github.com/tox-dev/platformdirs/archive/4.14.10.tar.gz
+	sha512sums = 28733ce558584d73a8285614759f7b816109b1fe506551760366e5aae75f5a72bc4cde11fc5f1bffdc65eb15c74d0d25376605f8e37e360aa976081e5d9ad512
 
 pkgname = pypy3-platformdirs
