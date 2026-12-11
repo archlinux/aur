@@ -1,6 +1,6 @@
 pkgbase = shopify-cli
 	pkgdesc = A CLI tool to build for the Shopify platform
-	pkgver = 5.2.3
+	pkgver = 5.2.4
 	pkgrel = 1
 	url = https://github.com/Shopify/cli
 	arch = x86_64
@@ -9,8 +9,8 @@ pkgbase = shopify-cli
 	makedepends = jq
 	depends = nodejs
 	depends = libx11
-	noextract = cli-5.2.3.tgz
-	source = https://registry.npmjs.org/@shopify/cli/-/cli-5.2.3.tgz
-	sha256sums = baedc4188a6cfbd96cca3e3e192509e4e9dd6cd348af540b85dc2cbe13bff22f
+	noextract = cli-5.2.4.tgz
+	source = https://registry.npmjs.org/@shopify/cli/-/cli-5.2.4.tgz
+	sha256sums = a6c3ba6011f2fe57115ce4dcf8bb05ea97dab2720f37fbf32ecb827d97a3d652
 
 pkgname = shopify-cli
