@@ -33,10 +33,10 @@ pkgbase = uqexec-bin
 	optdepends = umu-launcher: run apps and games on Proton (multilib)
 	optdepends = qt6-wayland: run the window natively on Wayland
 	optdepends = uq: Windows apps page in uQ Settings
-	provides = uqexec=0.1.11
+	provides = uqexec=0.1.12
 	conflicts = uqexec
 	conflicts = uq<0.3.41
-	noextract = uqexec-0.1.11-1-x86_64.pkg.tar.zst
+	noextract = uqexec-0.1.12-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
 	source = uqexec-0.1.12-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqexec/releases/download/v0.1.12/uqexec-0.1.12-1-x86_64.pkg.tar.zst
