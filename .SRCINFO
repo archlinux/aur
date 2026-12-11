@@ -1,0 +1,23 @@
+pkgbase = somtum-launcher
+	pkgdesc = Official launcher for somtum.fun (TumThai, TumThai!Next, osu!(stable) and legacy clients)
+	pkgver = 2.0.0
+	pkgrel = 1
+	url = https://github.com/somtum-fun/somtum-launcher
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = glibc
+	depends = hicolor-icon-theme
+	optdepends = vulkan-icd-loader: GPU-accelerated UI and TumThai Vulkan renderer
+	optdepends = libglvnd: OpenGL renderer support
+	optdepends = wayland: native Wayland support
+	optdepends = libx11: X11 / XWayland support
+	optdepends = pipewire-pulse: low-latency audio
+	optdepends = fuse2: running TumThai AppImage builds
+	optdepends = wine: running osu!(stable) and 2008-2015 legacy clients
+	options = !lto
+	source = somtum-launcher-2.0.0.tar.gz::https://github.com/somtum-fun/somtum-launcher/archive/refs/tags/v2.0.0.tar.gz
+	sha256sums = 77aa125f8209a06ee736a91996bd1a21b266ca43467ec6f30768041e4114785d
+
+pkgname = somtum-launcher
