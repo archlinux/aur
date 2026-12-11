@@ -1,7 +1,7 @@
 # Maintainer: René 'r3j0' Jochum <r3j0@jochum.dev>
 
 pkgname=leafwiki-bin
-pkgver=0.15.0
+pkgver=0.15.2
 pkgrel=1
 pkgdesc="Lightweight self-hosted wiki with Markdown files on disk (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -16,14 +16,14 @@ source=(
 )
 sha256sums=(
   '782ab724cb38d2c97997712aacaea6cddde915fd2a0c1893e9f2c2971250cabf'
-  '1d52b1d4f2405c807f5eaede44342929401fe6bb64080c670aac4e36c002abbc'
+  '7982fbecf5af5834bc507e37f454bf75ebd53083a2e04b2f846d03075f6ca2cb'
 )
 
 source_x86_64=("leafwiki-$pkgver-linux-amd64::https://github.com/perber/leafwiki/releases/download/v$pkgver/leafwiki-v$pkgver-linux-amd64")
-sha256sums_x86_64=('41c0478010a076003dfbd268db72ac0a3e685951fafe56f4c2bdf297233941ea')
+sha256sums_x86_64=('45063047bddee358bb28bac5053ce034b673f9044b36d172ad48fb902cbfc0dc')
 
 source_aarch64=("leafwiki-$pkgver-linux-arm64::https://github.com/perber/leafwiki/releases/download/v$pkgver/leafwiki-v$pkgver-linux-arm64")
-sha256sums_aarch64=('90d7d52aaefcfefd49a37c0a5eb2e409cf47a29225c706038d252b98f6ac7536')
+sha256sums_aarch64=('c6ec377da7a53b0ecef8dbdd5f9a629e5c745395da945d14b484d18367aa6788')
 
 package() {
   case "$CARCH" in
