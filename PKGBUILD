@@ -1,7 +1,7 @@
 # Maintainer: Frys (Frysuni)
 pkgname=rsdm-bin
 _pkgname=rsdm
-pkgver=2.5.0
+pkgver=3.0.0
 pkgrel=1
 pkgdesc='Standalone Rust TTY/TUI Wayland display manager and screen locker (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ install='rsdm.install'
 _base="https://github.com/Frysuni/rsdm/releases/download/v$pkgver"
 source_x86_64=("$_base/rsdm-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$_base/rsdm-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('bc6102307f711662a3f1e045afa307bf5a3153b6b40f803766e93507fc6818fb')
-sha256sums_aarch64=('809b0cfb6b965beb503eec5a7e1c37a1917dfbbe6ba2acd904235363fe98b5ac')
+sha256sums_x86_64=('9d5e4c6f37a0ba816211b015e41963ed6df5b93bcb5695fd7ac5d5d5a6286c98')
+sha256sums_aarch64=('c7e1b15497fe5239a17698908a7b6af47d1ef60fd3801d6ba4ba448dd7cd6ff2')
 
 package() {
   cd "$srcdir"

@@ -1,6 +1,6 @@
 pkgbase = rsdm-bin
 	pkgdesc = Standalone Rust TTY/TUI Wayland display manager and screen locker (prebuilt binary)
-	pkgver = 2.5.0
+	pkgver = 3.0.0
 	pkgrel = 1
 	url = https://github.com/Frysuni/rsdm
 	install = rsdm.install
@@ -20,9 +20,9 @@ pkgbase = rsdm-bin
 	backup = etc/pam.d/rsdm
 	backup = etc/pam.d/rsdm-lock
 	backup = etc/logrotate.d/rsdm
-	source_x86_64 = https://github.com/Frysuni/rsdm/releases/download/v2.5.0/rsdm-2.5.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = bc6102307f711662a3f1e045afa307bf5a3153b6b40f803766e93507fc6818fb
-	source_aarch64 = https://github.com/Frysuni/rsdm/releases/download/v2.5.0/rsdm-2.5.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 809b0cfb6b965beb503eec5a7e1c37a1917dfbbe6ba2acd904235363fe98b5ac
+	source_x86_64 = https://github.com/Frysuni/rsdm/releases/download/v3.0.0/rsdm-3.0.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 9d5e4c6f37a0ba816211b015e41963ed6df5b93bcb5695fd7ac5d5d5a6286c98
+	source_aarch64 = https://github.com/Frysuni/rsdm/releases/download/v3.0.0/rsdm-3.0.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = c7e1b15497fe5239a17698908a7b6af47d1ef60fd3801d6ba4ba448dd7cd6ff2
 
 pkgname = rsdm-bin
