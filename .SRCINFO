@@ -1,6 +1,6 @@
 pkgbase = python-openinference-instrumentation-litellm
 	pkgdesc = OpenInference liteLLM Instrumentation.
-	pkgver = 0.1.63
+	pkgver = 0.1.64
 	pkgrel = 1
 	url = https://github.com/Arize-ai/openinference/tree/main/python/instrumentation/openinference-instrumentation-litellm
 	arch = any
@@ -24,10 +24,10 @@ pkgbase = python-openinference-instrumentation-litellm
 	depends = python-openinference-semantic-conventions
 	depends = python-wrapt
 	depends = python-setuptools
-	source = openinference-instrumentation-litellm-0.1.63.tar.gz::https://github.com/Arize-ai/openinference/archive/refs/tags/python-openinference-instrumentation-litellm-v0.1.63.tar.gz
+	source = openinference-instrumentation-litellm-0.1.64.tar.gz::https://github.com/Arize-ai/openinference/archive/refs/tags/python-openinference-instrumentation-litellm-v0.1.64.tar.gz
 	source = fix-duplicated-thinking-text.patch
 	source = litellm-1.113-tests.patch
-	sha256sums = 4b9a383900a7427cd39e06755afe16a0a1eefeace4a36e8bd7f3d389ff40e499
+	sha256sums = 86d73c19bd017e894fdcc561d7590e973b3089cd7d93cfbb22baf72604e4feeb
 	sha256sums = 40007b9e2e2557deae751e058df6d0a289aea0721eca29e64f97318beb635474
 	sha256sums = d87ffcfdf04500dd930e0e528b49047638b2c7684239aa19da43dbf07471152f
 
