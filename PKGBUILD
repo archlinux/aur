@@ -4,7 +4,7 @@
 
 pkgbase=libdxvk
 pkgname=('libdxvk' 'lib32-libdxvk')
-pkgver=3.2
+pkgver=3.2.1
 pkgrel=1
 pkgdesc="Vulkan-based implementation of D3D8, 9, 10 and 11 for Linux"
 arch=(x86_64)
@@ -19,7 +19,7 @@ source=("$pkgname::git+$url.git#tag=v${pkgver}"
 	"git+https://github.com/KhronosGroup/SPIRV-Headers.git"
 	"git+https://github.com/doitsujin/libdisplay-info.git"
 	"git+https://github.com/doitsujin/dxbc-spirv.git")
-sha256sums=('28291d3d8fba982e3156271304e6d8aaaa9374adcdfc9a0b14cd5b1ae2c44a79'
+sha256sums=('08a9c23e1fab157daefcbebecee66707b85e732445590be50a7040f0c32b7f40'
             'SKIP'
             'SKIP'
             'SKIP'
