@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=mesheryctl-bin
-pkgver=1.0.86
+pkgver=1.0.87
 pkgrel=1
 pkgdesc='Command line interface for the Meshery cloud native manager (prebuilt)'
 arch=('x86_64' 'aarch64' 'armv6h')
@@ -13,9 +13,9 @@ _release="${url}/releases/download/v${pkgver}"
 source_x86_64=("${_release}/mesheryctl_${pkgver}_Linux_x86_64.tar.gz")
 source_aarch64=("${_release}/mesheryctl_${pkgver}_Linux_arm64.tar.gz")
 source_armv6h=("${_release}/mesheryctl_${pkgver}_Linux_armv6.tar.gz")
-sha256sums_x86_64=('478a8e55b49aab9df32fc7c665f71f4df4567aab76cb9d1a54ff2ada9d5d78db')
-sha256sums_aarch64=('3732213f0d8340aada0b39ec52a965806b2e11c24516dfb595446f8a2f1f66fa')
-sha256sums_armv6h=('148411856b516b18b4ffbdd1a05ffd352332f4d5e949f1b78fa7af79d054fcff')
+sha256sums_x86_64=('c02144958332c37b2bc9b714d4b1d0925bf44d69476359a352bf5d79828bd3a0')
+sha256sums_aarch64=('6aa2467d54db10453189abc93187b508b245393398c21d970856a03746ac648e')
+sha256sums_armv6h=('64d936564bbd4b6ebd573623a0c16020ebc24b4d91ba625c1964364fd8307406')
 
 _home_env() {
   export HOME="${srcdir}/home"
