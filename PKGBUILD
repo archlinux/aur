@@ -1,7 +1,7 @@
 # Maintainer: hyperpuncher
 
 pkgname=pi-ui-bin
-pkgver=0.80.0
+pkgver=0.81.0
 pkgrel=1
 pkgdesc="Use pi-ui in your browser"
 arch=('x86_64' 'aarch64')
@@ -16,10 +16,10 @@ source=("LICENSE")
 sha256sums=('6b7faf66323093e92a63a7d6d0cd20ef3718b77a2192e06cb00466fe870f14cf')
 
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.zst::https://github.com/hyperpuncher/pi-ui/releases/download/v$pkgver/pi-ui-linux-x64.tar.zst")
-sha256sums_x86_64=('09c7d6ad6b9ce445e403bc41bc7b5ace3611d995ce8d0dbd267d41f4697f96f7')
+sha256sums_x86_64=('31d7fe9893ce8b738c2074d3f884f9beb72c0e834545a6923655a8b560e66a65')
 
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.zst::https://github.com/hyperpuncher/pi-ui/releases/download/v$pkgver/pi-ui-linux-arm64.tar.zst")
-sha256sums_aarch64=('471f0ee049097c79bac540105d88eea82d24b8ec9fa75ceaa57e6f83a6b07b62')
+sha256sums_aarch64=('4fc7460b059f640a01a8f0d788e386c03cbf28ee990be130715827ea927e6f71')
 
 package() {
   install -Dm755 "$srcdir/pi-ui" "$pkgdir/usr/bin/pi-ui"
