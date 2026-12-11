@@ -3,7 +3,7 @@
 # Contributor: Hidde Beydals <hello@hidde.co>
 
 pkgname=flux-bin
-pkgver=2.10.1
+pkgver=2.10.2
 pkgrel=1
 _srcname=flux
 pkgdesc="Open and extensible continuous delivery solution for Kubernetes"
@@ -24,9 +24,9 @@ source_armv7h=(
 source_aarch64=(
   "${pkgname}-${pkgver}_linux_arm64.tar.gz::https://github.com/fluxcd/flux2/releases/download/v${pkgver}/flux_${pkgver}_linux_arm64.tar.gz"
 )
-sha256sums_x86_64=('967365ff84aabc97871827ff33713ef0c09f62dd83c18759e3a5e39adcea9285')
-sha256sums_armv7h=('3ef5e1757e4f7e4d94630552aced763372d6e2ec31882968887f606e6e73eff2')
-sha256sums_aarch64=('da18ddb25c9614405d9e2f13ad014fd660bfcbe7218674cabf9325db73f811e2')
+sha256sums_x86_64=('bb8d4e122bbd22224ecbbd519e0ef65d74e2468410f4293ad56926d1db769544')
+sha256sums_armv7h=('95fd8d589fa02b81605b522107945b1973dcfd06bad4bf0d1d26e11099950461')
+sha256sums_aarch64=('08465ab8689552fa14cf595e83ce643f2a8576eb8b01251d7d7e5604302a82c6')
 
 package() {
 	install -Dm755 ${_srcname} "${pkgdir}/usr/bin/${_srcname}"
