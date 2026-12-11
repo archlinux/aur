@@ -3,10 +3,10 @@
 
 pkgname=pipeasio-bin
 _pkgname=pipeasio
-pkgver=1.10.0
+pkgver=1.10.1
 pkgrel=1
-# Upstream tags use semver prerelease hyphens (v1.0.0-rc1); pkgver maps '-' to '_'.
-_pkgtag="v${pkgver//_/-}"
+# Upstream tags use semver prerelease hyphens (v1.0.0-rc1). pkgver drops the one before the label (1.0.0rc1).
+_pkgtag="v${pkgver/[[:alpha:]]/-&}"
 pkgdesc='PipeWire-native ASIO driver for Wine, with a Qt install and settings manager (prebuilt)'
 arch=('x86_64')
 url='https://github.com/M0n7y5/pipeasio'
@@ -33,7 +33,7 @@ conflicts=("${_pkgname}")
 # Wine exports. !debug: nothing to split out of a prebuilt tarball.
 options=('!strip' '!debug')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/${_pkgtag}/${_pkgname}-${_pkgtag}-archlinux-x86_64.tar.gz")
-b2sums_x86_64=('837486f6a4a46247848d35d6435148f2e04a2b99d6f9279954c43363625c013c2643d54a802ea29d9df87f00d7947eee13a3ba9952d05772bbc301ac244d0b8f')
+b2sums_x86_64=('bce0bcbff8ffba850ca21ccb2c3928e669aec0da8640245d0aae46b19ac22de9e31ad90be7a896a419a5e0505145ee94699fd765c3c9914c3d1323da2f550d36')
 
 package() {
   # The tarball is rooted at the install prefix: bin/, lib/, share/.
