@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=nowledge-mem-bin
-pkgver=0.10.133
+pkgver=0.10.136
 pkgrel=1
 pkgdesc="你的智能体、AI 助手、代码工具，共享一套记忆"
 arch=('x86_64')
@@ -13,7 +13,7 @@ optdepends=('gnome-keyring: for credential storage'
 provides=("nowledge-mem=${pkgver}" "nmem-cli=${pkgver}")
 conflicts=('nowledge-mem' 'nmem-cli')
 source_x86_64=("nowledge-mem-${pkgver}.deb::https://download-mem.nowledge.co/app/${pkgver}/x86_64-unknown-linux-gnu.deb")
-sha256sums_x86_64=('b96611d933d6934698830a191fd4c25e1512f4467a3a01e2e08ec8d0fb41a3c9')
+sha256sums_x86_64=('b162e223be0fe7fe7da14cd96596bddbf8289df51bf61640bbfdb0d8e51632da')
 
 package() {
     local _debfile="nowledge-mem-${pkgver}.deb"
