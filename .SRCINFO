@@ -1,6 +1,6 @@
 pkgbase = qodana-cli-bin
 	pkgdesc = JetBrains Qodana CLI - code quality tool for analyzing projects
-	pkgver = 2026.3.2
+	pkgver = 2026.3.3
 	pkgrel = 1
 	url = https://github.com/JetBrains/qodana-cli
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = qodana-cli-bin
 	conflicts = qodana
 	conflicts = qodana-cli
 	options = !debug
-	source_x86_64 = qodana-cli-bin-2026.3.2-x86_64.tar.gz::https://github.com/JetBrains/qodana-cli/releases/download/v2026.3.2/qodana_linux_x86_64.tar.gz
-	sha256sums_x86_64 = ccc9e016a9fcaebb0c628f1028a0d750ed619382b8daf2994697537142e6f662
-	source_aarch64 = qodana-cli-bin-2026.3.2-aarch64.tar.gz::https://github.com/JetBrains/qodana-cli/releases/download/v2026.3.2/qodana_linux_arm64.tar.gz
-	sha256sums_aarch64 = 75ead5c0bf35ad686bf7100ddd2ba0c36033e4e4733276909a1d0bf132175a47
+	source_x86_64 = qodana-cli-bin-2026.3.3-x86_64.tar.gz::https://github.com/JetBrains/qodana-cli/releases/download/v2026.3.3/qodana_linux_x86_64.tar.gz
+	sha256sums_x86_64 = ff11e085677c62441c70f52d40537f2ec30f3c53786debc3ae71f8f1921bfbaf
+	source_aarch64 = qodana-cli-bin-2026.3.3-aarch64.tar.gz::https://github.com/JetBrains/qodana-cli/releases/download/v2026.3.3/qodana_linux_arm64.tar.gz
+	sha256sums_aarch64 = e22d5331aa8f7f237ca36261fb39905862d727cd680711ad633f134aa70d4417
 
 pkgname = qodana-cli-bin
