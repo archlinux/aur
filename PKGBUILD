@@ -2,7 +2,7 @@
 
 pkgname=kwin-tilewaffle
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Native KWin tiling enhancements with a configurable exceptions editor (Wayland)"
 arch=('x86_64')
 url="https://github.com/matheusvilano/tilewaffle"
@@ -27,6 +27,7 @@ sha256sums=('1a165f3b1fbc568033013714d142fe13bd51a2051a79c0c170275ac7865f86f5')
 
 build() {
   cmake -S "tilewaffle-${pkgver}" -B build -G Ninja \
+    -DBUILD_WITH_QT6=ON \
     -DCMAKE_BUILD_TYPE=None \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DKDE_INSTALL_LIBDIR=lib \
