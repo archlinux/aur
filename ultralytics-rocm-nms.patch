@@ -1,15 +1,15 @@
 --- a/ultralytics/utils/nms.py
 +++ b/ultralytics/utils/nms.py
-@@ -93,7 +93,7 @@
- 
+@@ -94,7 +94,7 @@
      prediction = prediction.transpose(-1, -2)  # shape(1,84,6300) to shape(1,6300,84)
- 
--    if bs > 1 and not (rotated or multi_label) and xc.is_cuda and TORCH_1_13 and "torchvision" in sys.modules:
-+    if bs > 1 and not (rotated or multi_label) and xc.is_cuda and TORCH_1_13 and _has_torchvision_nms(xc):
-         b, a = xc.nonzero(as_tuple=True)  # image and anchor index of every candidate in the batch
-         if len(b) <= min(max_nms, 8192):  # one NMS call for the whole batch, bounded by its suppression-mask memory
-             import torchvision
-@@ -175,12 +175,26 @@
+     b, a = xc.nonzero(as_tuple=True)  # image and anchor index of every candidate in the batch
+     # One NMS call for the whole batch, bounded by its suppression-mask memory
+-    batched = bs > 1 and not (rotated or multi_label) and xc.is_cuda and TORCH_1_13 and "torchvision" in sys.modules
++    batched = bs > 1 and not (rotated or multi_label) and xc.is_cuda and TORCH_1_13 and _has_torchvision_nms(xc)
+     batched &= len(b) <= min(max_nms, 8192)
+     box, cls, mask = prediction[b, a].split((4, nc, extra), 1)
+     if multi_label:
+@@ -148,12 +148,26 @@
      return (output, keepi) if return_idxs else output
  
  
