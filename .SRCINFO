@@ -1,0 +1,16 @@
+pkgbase = tui-update
+	pkgdesc = Terminal UI for pending package updates across pacman, apt, and dnf
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/tui-tools/tui-update
+	arch = x86_64
+	groups = tui-tools
+	license = MIT
+	makedepends = go>=1.27
+	depends = glibc
+	options = !strip
+	options = !debug
+	source = tui-update-1.0.0.tar.gz::https://github.com/tui-tools/tui-update/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = 780b51ae5d016c8731286b877ebbc9e9d7488851a727db54d3baa613dccecbaf
+
+pkgname = tui-update
