@@ -1,7 +1,7 @@
 # Maintainer: Simon <simon at gamersi dot at>
 pkgname=lrcget-bin
-pkgver=2.2.1
-pkgrel=2
+pkgver=2.2.2
+pkgrel=1
 options=(!debug)
 pkgdesc="Utility for mass-downloading LRC synced lyrics for your offline music library."
 arch=('x86_64')
