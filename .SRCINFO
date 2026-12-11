@@ -1,6 +1,6 @@
 pkgbase = siggy-bin
 	pkgdesc = Terminal-based Signal messenger client with vim keybindings
-	pkgver = 1.16.1
+	pkgver = 1.17.0
 	pkgrel = 1
 	url = https://github.com/johnsideserf/siggy
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = siggy-bin
 	depends = libgcc
 	provides = siggy
 	conflicts = siggy
-	source = README-1.16.1.md::https://raw.githubusercontent.com/johnsideserf/siggy/v1.16.1/README.md
-	source = LICENSE-1.16.1::https://raw.githubusercontent.com/johnsideserf/siggy/v1.16.1/LICENSE
-	sha256sums = 0afa4fab951cfcf6803a95967cb8620979f33f81e3119f91c725e7a72f0a9bea
+	source = README-1.17.0.md::https://raw.githubusercontent.com/johnsideserf/siggy/v1.17.0/README.md
+	source = LICENSE-1.17.0::https://raw.githubusercontent.com/johnsideserf/siggy/v1.17.0/LICENSE
+	sha256sums = aacef48756943c6a3e6bc1fd82741400fde4bbcd4874116b9e1e6e42256c375a
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
-	source_x86_64 = siggy-x86_64-1.16.1.tgz::https://github.com/johnsideserf/siggy/releases/download/v1.16.1/siggy-v1.16.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = bbef780ff300c007a72c980103cf996d14b203fe4cfe61e39ff870d771b0ae53
+	source_x86_64 = siggy-x86_64-1.17.0.tgz::https://github.com/johnsideserf/siggy/releases/download/v1.17.0/siggy-v1.17.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 999587913240003ba1e46e4ba865de4ea072694e81a3e5fe6ad8474763af55b9
 
 pkgname = siggy-bin
