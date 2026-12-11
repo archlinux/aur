@@ -1,6 +1,6 @@
 pkgbase = saiku
 	pkgdesc = DSH-powered coding agent with a terminal UI and headless workers
-	pkgver = 1.0.0
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/ProjectArcturius/saiku
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = saiku
 	depends = npm
 	depends = git
 	options = !lto
-	source = saiku-1.0.0-source.tar.gz::https://github.com/ProjectArcturius/saiku/releases/download/v1.0.0/saiku-1.0.0-source.tar.gz
-	sha256sums = d9a9898c3702249e348e5c315fde7acdea8f95432bbcb8bdecd6a7044b4aa01f
+	source = saiku-1.1.0-source.tar.gz::https://github.com/ProjectArcturius/saiku/releases/download/v1.1.0/saiku-1.1.0-source.tar.gz
+	sha256sums = 2d3578bfefcdc1b02f4b20e46bef5faa504d22ef14d26113558723f1a8049028
 
 pkgname = saiku
