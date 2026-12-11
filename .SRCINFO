@@ -1,0 +1,16 @@
+pkgbase = sunshine4
+	pkgdesc = Addons for end-4's dotfiles; the Sunshine Desktop addon turns Hyprland into a desktop with a grid, widgets and a taskbar
+	pkgver = 1.0.2
+	pkgrel = 1
+	url = https://github.com/tak0dan/sunshine4
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = python
+	depends = quickshell
+	optdepends = hyprland: autostart and stacking above the wallpaper
+	optdepends = illogical-impulse: launcher and wallpaper picker integration
+	source = sunshine4::git+https://github.com/tak0dan/sunshine4.git#tag=v1.0.2
+	sha256sums = SKIP
+
+pkgname = sunshine4
