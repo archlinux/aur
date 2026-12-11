@@ -1,8 +1,8 @@
 # Maintainer: Zorbatron <46525467+Zorbatron@users.noreply.github.com>
 
 pkgname=mcjoin
-pkgver=2.12
-pkgrel=2
+pkgver=2.13
+pkgrel=1
 
 pkgdesc="A simple and easy-to-use tool to test IPv4 and IPv6 multicast"
 arch=('x86_64')
@@ -12,7 +12,7 @@ makedepends=('git')
 depends=('glibc')
 conflicts=('mcjoin')
 source=("git+${url}#tag=v${pkgver}")
-sha256sums=('e3a222aff211ebe0ec753df28033ef8db6037e29ddfa1f3d4abd3ca33641cc08')
+sha256sums=('d6dba11895db4e40a8561984d723d055b5a2c73564b1225a6004c0a07e77d485')
 
 build() {
   cd "${pkgname}"
