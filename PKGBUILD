@@ -3,7 +3,7 @@
 pkgauthor="baairon"
 pkgname="soundcli"
 pkgdesc="Download your YouTube, SoundCloud, and Spotify libraries to your computer and play them offline, all from your terminal"
-pkgver=1.6.1
+pkgver=1.7.0
 pkgrel=1
 arch=("x86_64")
 url="https://github.com/${pkgauthor}/${pkgname}"
@@ -21,7 +21,7 @@ options=(!strip emptydirs staticlibs zipman)
 noextract=("${pkgname}-${pkgver}.tgz")
 
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/${_npmname}-${_npmver}.tgz")
-b2sums=('54231f5083cc4fec8e28bc5d18236052344b4638973742de1a92415a4908698cda7fe97d7ecc0216c6081b8d2c5fa876161bae9af08e66c2be258b7d5a718e95')
+b2sums=('7f87219823d1fa8c88e69899efda7669ec17034de2f882d100b2ab9d54517a0e7670733d71abe3dc15763d0a7991e652d84200356c22d665877ecb8403880dd3')
 
 
 package() {
