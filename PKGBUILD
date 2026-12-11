@@ -2,7 +2,7 @@
 # Development version of Sunshine Store (the window and terminal front end of UNI), built from the git repository.
 pkgname=sunshine-store-git
 _pkgname=sunshine-store
-pkgver=0.12.10.r0.g0000000
+pkgver=0.12.10.r0.gd870463
 pkgrel=1
 pkgdesc="App store on top of UNI, as a window and in the terminal: pacman, AUR, Flatpak, AppImage and Snap, with themes, add-ons and widgets (git version)"
 arch=('any')
