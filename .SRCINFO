@@ -1,6 +1,6 @@
 pkgbase = python-ultralytics-platform
 	pkgdesc = Typed Python SDK and command-line client for the Ultralytics Platform API
-	pkgver = 0.1.145
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/ultralytics/sdk
 	arch = any
@@ -11,9 +11,8 @@ pkgbase = python-ultralytics-platform
 	makedepends = python-uv-build>=0.12.3
 	makedepends = python-uv-build<0.14
 	depends = python>=3.11
-	depends = python-httpx>=0.28
-	depends = python-httpx<1
-	source = python-ultralytics-platform-0.1.145.tar.gz::https://github.com/ultralytics/sdk/archive/refs/tags/v0.1.145.tar.gz
-	sha256sums = 2ec924901b502c4dda6d383caf7991394ca53d7eee2a27468ea4c059cfecfc1a
+	depends = python-httpx2>=2.18.1
+	source = python-ultralytics-platform-0.2.1.tar.gz::https://github.com/ultralytics/sdk/archive/refs/tags/v0.2.1.tar.gz
+	sha256sums = c2b828b382adf8dc6e06c87dd2d9a9719353261e007a23585fa15028b4fb1415
 
 pkgname = python-ultralytics-platform
