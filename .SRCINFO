@@ -1,6 +1,6 @@
 pkgbase = python-model-hosting-container-standards
 	pkgdesc = Python toolkit for standardized model hosting container implementations with Amazon SageMaker integration
-	pkgver = 0.1.16
+	pkgver = 0.1.17
 	pkgrel = 1
 	url = https://github.com/aws/model-hosting-container-standards
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = python-model-hosting-container-standards
 	depends = python
 	depends = python-fastapi
 	depends = python-pydantic
-	source = model-hosting-container-standards-0.1.16.tar.gz::https://github.com/aws/model-hosting-container-standards/archive/refs/tags/v0.1.16.tar.gz
-	sha256sums = e5bc497c0aee81e505100707e82492d55f9250a69a95af448606bd5607af25e4
+	source = model-hosting-container-standards-0.1.17.tar.gz::https://github.com/aws/model-hosting-container-standards/archive/refs/tags/v0.1.17.tar.gz
+	sha256sums = 44b29d412b2551015545764dc0d6f5d3f8d5d3e51c761ad7e449daf7ffbd8fc0
 
 pkgname = python-model-hosting-container-standards
