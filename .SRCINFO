@@ -1,0 +1,69 @@
+pkgbase = python-httpx2-git
+	pkgdesc = A next generation HTTP client for Python
+	pkgver = 2.18.1.r4.gf38bf91
+	pkgrel = 1
+	url = https://github.com/pydantic/httpx2
+	arch = any
+	license = BSD-3-Clause
+	checkdepends = python-brotli
+	checkdepends = python-brotlicffi
+	checkdepends = python-chardet
+	checkdepends = python-click
+	checkdepends = python-cryptography
+	checkdepends = python-h2
+	checkdepends = python-pygments
+	checkdepends = python-pytest
+	checkdepends = python-pytest-codspeed
+	checkdepends = python-pytest-httpbin
+	checkdepends = python-pytest-trio
+	checkdepends = python-rich
+	checkdepends = python-socksio
+	checkdepends = python-starlette
+	checkdepends = python-trio
+	checkdepends = python-trustme
+	checkdepends = python-websockets
+	checkdepends = python-werkzeug
+	checkdepends = python-wsproto
+	checkdepends = uvicorn
+	makedepends = git
+	makedepends = python-anyio
+	makedepends = python-h11
+	makedepends = python-idna
+	makedepends = python-truststore
+	makedepends = python-build
+	makedepends = python-hatch-fancy-pypi-readme
+	makedepends = python-hatchling
+	makedepends = python-installer
+	makedepends = python-uv-dynamic-versioning
+	source = httpx2::git+https://github.com/pydantic/httpx2#branch=main
+	sha256sums = SKIP
+
+pkgname = python-httpx2-git
+	depends = python
+	depends = python-anyio
+	depends = python-httpcore2-git=2.18.1.r4.gf38bf91
+	depends = python-idna
+	depends = python-truststore
+	optdepends = python-brotli: for brotli response decompression
+	optdepends = python-brotlicffi: for brotli response decompression
+	optdepends = python-click: command line client support
+	optdepends = python-h2: HTTP/2 support
+	optdepends = python-pygments: command line client support
+	optdepends = python-rich: command line client support
+	optdepends = python-socksio: SOCKS proxy support
+	optdepends = python-trio: alternative async library
+	optdepends = python-wsproto: WebSocket support
+	provides = python-httpx2=2.18.1.r4.gf38bf91
+	conflicts = python-httpx2
+
+pkgname = python-httpcore2-git
+	pkgdesc = A minimal low-level HTTP client for Python
+	depends = python
+	depends = python-h11
+	depends = python-truststore
+	optdepends = python-anyio: asyncio support
+	optdepends = python-h2: HTTP/2 support
+	optdepends = python-socksio: SOCKS proxy support
+	optdepends = python-trio: trio async support
+	provides = python-httpcore2=2.18.1.r4.gf38bf91
+	conflicts = python-httpcore2
