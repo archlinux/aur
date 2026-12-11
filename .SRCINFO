@@ -1,0 +1,16 @@
+pkgbase = tui-logs
+	pkgdesc = Terminal UI for filtering and vacuuming the systemd journal
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/tui-tools/tui-logs
+	arch = x86_64
+	groups = tui-tools
+	license = MIT
+	makedepends = go>=1.27
+	depends = glibc
+	options = !strip
+	options = !debug
+	source = tui-logs-1.0.0.tar.gz::https://github.com/tui-tools/tui-logs/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = e30b1f33c2a5e6341fbbd5592cbfd3ccf229573b63c9d3721103df192286b6e1
+
+pkgname = tui-logs
