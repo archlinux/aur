@@ -36,7 +36,6 @@ builds python-olm (matrix-e2ee) there, which needs base-devel.
 import json
 import os
 import sys
-import tempfile
 from pathlib import Path
 
 tree, store = Path(sys.argv[1]), Path(sys.argv[2])
@@ -48,14 +47,11 @@ sys.path.insert(0, str(tree))
 # pm finds its store through the stamp's runtimeDir, the installed path: on
 # a machine that has the package installed, it would judge that store.
 # Pointed at this one, with the manifest in place, it judges the layout built
-# here. pm also records each pin in its home: a throwaway one keeps that out
-# of the builder's home.
+# here.
 store.mkdir(parents=True)
 (store.parent / "manifest.json").write_text(
     json.dumps({"comment": "selects pm's bundled layout for the system-tools store"}) + "\n")
 os.environ["HERMES_RUNTIME_DIR"] = str(store.resolve())
-home = tempfile.TemporaryDirectory(prefix="system-tools-")  # removed at exit
-os.environ["HERMES_HOME"] = home.name
 
 from pm import paths  # noqa: E402
 from pm.install import current_target  # noqa: E402

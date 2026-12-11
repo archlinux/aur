@@ -9,8 +9,8 @@
 # as in hermes-agent-bin, whose CI builds this PKGBUILD under that name
 # (https://github.com/jabla/hermes-agent-bin).
 pkgname=hermes-agent
-_pkgver_tag=v1.0.0
-_commit=2e0157dd930767521e3f9ed1a7f61a7b59a0576d
+_pkgver_tag=v1.0.2
+_commit=750c82d8c6ea29fe0d431cd71d4baef86692eb64
 _tagver=${_pkgver_tag#v}           # tag without the leading v — GitHub strips it from the archive dir
 _optname=hermes-agent              # fixed install dir (pkgname-independent, matches source pkg)
 _pyver=3.14                        # Arch's python minor; keep depends=() in step
@@ -18,8 +18,8 @@ _uvmin=0.13.5                      # pm's uv pin (pm/lock.json); check() stops w
 _pnpmver=12.15.0                   # pm's pnpm pin (pm/lock.json); prepare() stops when it moves
 # The venv's extras (see build()). system-tools.py records them for pm.
 _extras=all,messaging,anthropic,edge-tts,ddgs,doc-extract,keychain,feishu,matrix,matrix-e2ee,teams,google-chat
-pkgver=1.0.0
-pkgrel=2
+pkgver=1.0.2
+pkgrel=1
 pkgdesc="Locally-run AI agent with tool use, web browsing, and automation"
 arch=('x86_64')
 url='https://github.com/NousResearch/hermes-agent'
@@ -51,11 +51,11 @@ source=(
   'hermes-agent-gateway.hook'
   'hermes-agent-gateway-restart'
 )
-sha256sums=('e3f586ad2fa3fb701b945c900c15c2d78db439b18492da530fc31dff209e4098'
+sha256sums=('59492b2b1db24563ed8597791d257ff09f4eb88da4789284d1061c919efed119'
             'f6824d0250926db151b0a06043a8385a642d83048e2b73967625362076b7d818'
             '0d7ba134037ee7565f40091262eee82b18d089a63238a6bdca7c88d7f5eb324d'
             '196ba6f200257073a5f02bab284a11594e67bfe1e10470a83ab0fc9437ef777b'
-            '0d73829437d20c2fce3ff15cd12e8a122f83b9c65f21d0fd6970105de3d362bc'
+            'c6c0ab70ab20c6a0d8f13c1c7527b62276b47eb3d549e5b2c6dfb1a97d6dbe03'
             '7e0cd39185f3f8f430a8604c7c0a9b24098e6fd82d7427c6626ec690d7c746f8'
             '0e8b4aecdd406c3943215d93b3fb0c84b20bab36f767f8fd8ae20fac24c8e324'
             '686e47f54fc3278e979db8d65b1c11a19dfc85e6aca9cd2e1a5ee0ddec8927ae')
@@ -80,14 +80,37 @@ _pnpm_dir() {
   echo "${srcdir}/pnpm-${_pnpmver}"
 }
 
-# The pinned pnpm first on PATH: node-deps.mjs refuses any other version.
-# Its store, metadata cache and state stay in $srcdir.
-_pnpm_env() {
-  export PATH="$(_pnpm_dir):${PATH}"
-  export pnpm_config_store_dir="${srcdir}/pnpm-cache/store"
-  export pnpm_config_cache_dir="${srcdir}/pnpm-cache/cache"
-  export pnpm_config_state_dir="${srcdir}/pnpm-cache/state"
-  export pnpm_config_update_notifier=false
+# Every build tool runs through _run. It gets makepkg's build flags (also in
+# prepare(), before makepkg exports them) and the settings below, nothing else
+# of the builder's environment: the user's PATH, config files, desktop session
+# and variables (UV_*, NODE_OPTIONS, HERMES_*, ...) cannot change the package.
+# The pinned pnpm comes first on PATH (node-deps.mjs refuses any other
+# version) with its store, metadata cache and state in $srcdir. Each call gets
+# an empty home, runtime and temporary directory in $srcdir, removed after the
+# call. So temporary files stay where the package is built, not on a /tmp that
+# may be a small tmpfs. Caches stay in the builder's cache directory, since
+# lockfiles and hashes fix what they hold. git stops at $srcdir instead of
+# finding the repository around it.
+_run() {
+  local var flags=() home rc=0
+  for var in CARCH CHOST CPPFLAGS CFLAGS CXXFLAGS LDFLAGS RUSTFLAGS MAKEFLAGS \
+             SOURCE_DATE_EPOCH PYTHONHASHSEED; do
+    if [[ -v ${var} ]]; then flags+=("${var}=${!var}"); fi
+  done
+  home="$(mktemp -d "${srcdir}/home.XXXXXX")"
+  mkdir "${home}/tmp"
+  env -i "${flags[@]}" \
+    PATH="$(_pnpm_dir):/usr/bin" LANG=C.UTF-8 TZ=UTC \
+    HOME="${home}" XDG_RUNTIME_DIR="${home}" TMPDIR="${home}/tmp" \
+    XDG_CACHE_HOME="${XDG_CACHE_HOME:-${HOME}/.cache}" \
+    GIT_CEILING_DIRECTORIES="${srcdir}" \
+    pnpm_config_store_dir="${srcdir}/pnpm-cache/store" \
+    pnpm_config_cache_dir="${srcdir}/pnpm-cache/cache" \
+    pnpm_config_state_dir="${srcdir}/pnpm-cache/state" \
+    pnpm_config_update_notifier=false \
+    "$@" || rc=$?
+  rm -rf "${home}"
+  return "${rc}"
 }
 
 prepare() {
@@ -112,7 +135,7 @@ prepare() {
   # The executable and the launcher's dist/ in one directory, as pm unpacks
   # them.
   local pin
-  pin="$(node -p 'require("./pm/lock.json").packages.pnpm.version')"
+  pin="$(_run node -p 'require("./pm/lock.json").packages.pnpm.version')"
   if [[ "${pin}" != "${_pnpmver}" ]]; then
     printf 'ERROR: upstream pins pnpm %s (pm/lock.json), PKGBUILD downloads %s: move _pnpmver and sha256sums_x86_64\n' "${pin}" "${_pnpmver}"
     return 1
@@ -130,31 +153,28 @@ build() {
   # read .gitignore files. Creating an empty .git directory stops the scan.
   [ ! -d .git ] && mkdir .git
 
-  _pnpm_env
   # Upstream's install of a product's workspaces (scripts/build/node-deps.mjs):
   # the frozen lockfile, whose release-age gate upstream's CI checked when it
   # wrote the lock (--trust-lockfile). The bundles need no dependency build
   # scripts.
-  pnpm install --frozen-lockfile --trust-lockfile --prod=false --ignore-scripts \
+  _run pnpm install --frozen-lockfile --trust-lockfile --prod=false --ignore-scripts \
     --filter '{./web}...' --filter '{./ui-tui}...'
-  pnpm --dir web run build
-  pnpm --dir ui-tui run build:ink
-  pnpm --dir ui-tui run build
+  _run pnpm --dir web run build
+  _run pnpm --dir ui-tui run build:ink
+  _run pnpm --dir ui-tui run build
   # The browser-hosted Desktop (`hermes webapp`, new after v0.22.5). Hermes
   # would build it into its install root on first use, which is root-owned
   # here; HERMES_WEBAPP_DIST (launcher and hermes_agent_env.py) makes it
   # serve this bundle as it is. Its private pnpm workspace (.build/) stays out
   # of the package.
-  node apps/desktop/scripts/build-webapp.mjs
+  _run node apps/desktop/scripts/build-webapp.mjs
 
   # The venv runs on Arch's python (upstream supports 3.14 since v0.21.6,
   # requires-python ">=3.11,<3.15"). A venv only works on the minor version
   # it was built for, so depends=() pins it: when Arch moves python to the
   # next minor, pacman holds that update back until this package follows
   # (to the new minor if upstream supports it, else to a bundled CPython).
-  # /usr/bin/uv: the one depends=() checks, not an older uv earlier on the
-  # user's PATH.
-  UV_PYTHON_DOWNLOADS=never /usr/bin/uv venv \
+  _run UV_PYTHON_DOWNLOADS=never uv venv \
     --clear \
     --python "/usr/bin/python${_pyver}" \
     --relocatable \
@@ -167,10 +187,10 @@ build() {
   # side environment (`hermes pm environment documents`). python-olm
   # (matrix-e2ee) builds a vendored libolm whose cmake_minimum_required CMake
   # >= 4 rejects unless the policy minimum is raised.
-  CMAKE_POLICY_VERSION_MINIMUM=3.5 \
-  UV_PYTHON_DOWNLOADS=never \
+  _run CMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    UV_PYTHON_DOWNLOADS=never \
     UV_PROJECT_ENVIRONMENT="$PWD/venv" \
-    /usr/bin/uv sync --locked --no-dev --no-install-project --extra "${_extras}"
+    uv sync --locked --no-dev --no-install-project --extra "${_extras}"
 }
 
 check() {
@@ -179,8 +199,7 @@ check() {
   test -s hermes_cli/web_dist/index.html
   test -s ui-tui/dist/entry.js
   test -s apps/desktop/dist-webapp/index.html
-  # The import sets up a Hermes home: a throwaway one, not the builder's.
-  HERMES_HOME="${srcdir}/check-home" PYTHONPATH="$PWD" venv/bin/python -c \
+  _run PYTHONPATH="$PWD" venv/bin/python -c \
     'import hermes_cli.main, anthropic, edge_tts, ddgs, keyring, lark_oapi, mautrix, olm'
 
   # pm runs the system uv from the system-tools store. Plugins with Python
@@ -188,7 +207,7 @@ check() {
   # can fail (uv 0.13.4 on the v0.22.5 lock: NousResearch/hermes-agent#143254).
   # depends=() asks for at least the pin; stop when upstream moves it.
   local uv_pin
-  uv_pin="$(venv/bin/python -c 'import json, sys; print(json.load(open(sys.argv[1]))["packages"]["uv"]["version"])' pm/lock.json)"
+  uv_pin="$(_run venv/bin/python -c 'import json, sys; print(json.load(open(sys.argv[1]))["packages"]["uv"]["version"])' pm/lock.json)"
   if (( $(vercmp "${uv_pin}" "${_uvmin}") > 0 )); then
     printf 'ERROR: pm pins uv %s, depends=() asks for uv>=%s: raise _uvmin\n' "${uv_pin}" "${_uvmin}"
     return 1
@@ -225,11 +244,7 @@ package() {
   # "unknown"). Upstream's packager script writes it. "external" keeps hermes
   # from syncing the root-owned venv and marks the tree as not its own. The
   # commit time comes from prepare().
-  # The script fills gaps from CI variables (GITHUB_REF_NAME, ...) and from
-  # git, which would find this packaging repository around $srcdir: start it
-  # with a bare environment and keep git inside $srcdir.
-  env -i PATH="$PATH" GIT_CEILING_DIRECTORIES="$srcdir" \
-    venv/bin/python scripts/write_install_stamp.py \
+  _run venv/bin/python scripts/write_install_stamp.py \
     --output "$_optdir/install-stamp.json" \
     --commit "$_commit" \
     --commit-date "$(<"${srcdir}/commit-date")" \
@@ -242,7 +257,7 @@ package() {
   # tree. The script only offers upstream's own stewards, the runtime takes
   # any name. `runtimeDir` points pm at the system-tools store below; the
   # runtime resolves it as given (not relative to the stamp), so absolute.
-  venv/bin/python - "$_optdir/install-stamp.json" "/opt/${_optname}/system-store/tools" <<'PY'
+  _run venv/bin/python - "$_optdir/install-stamp.json" "/opt/${_optname}/system-store/tools" <<'PY'
 import json, sys
 path, store = sys.argv[1:]
 with open(path, encoding="utf-8") as f:
@@ -256,7 +271,7 @@ PY
 
   # pm's store of the tools depends=() provides: symlinks into /usr/bin under
   # the pins of pm/lock.json, plus the venv's extras (see system-tools.py).
-  venv/bin/python -B "$srcdir/system-tools.py" "$_optdir" "$_optdir/system-store/tools" "${_extras}"
+  _run venv/bin/python -B "$srcdir/system-tools.py" "$_optdir" "$_optdir/system-store/tools" "${_extras}"
 
   # Ship the prebuilt TUI into hermes_cli/tui_dist/ so _find_bundled_tui()
   # finds it and skips the npm install step (which would fail with EACCES on
@@ -288,7 +303,7 @@ PY
   # every mtime to SOURCE_DATE_EPOCH, which would turn timestamp-based .pyc
   # files stale. A .py edited in place still wins over its old .pyc.
   # -s/-p record the installed paths, not $pkgdir, in tracebacks.
-  "/usr/bin/python${_pyver}" -m compileall -q -j0 \
+  _run "/usr/bin/python${_pyver}" -m compileall -q -j0 \
     --invalidation-mode checked-hash -s "$pkgdir" -p / "$_optdir"
 
   # makepkg's own strip step inspects each of the ~37k files (about three
