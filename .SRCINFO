@@ -1,24 +1,25 @@
 pkgbase = onekey-wallet-bin
 	pkgdesc = Secure, open source and community driven crypto wallet runs on all platforms and trusted by millions.
-	pkgver = 6.7.0
+	pkgver = 6.8.0
 	pkgrel = 1
 	url = https://onekey.so/
 	arch = aarch64
 	arch = x86_64
 	license = Apache-2.0
-	depends = electron44
 	depends = nodejs
-	provides = onekey-wallet=6.7.0
+	provides = onekey-wallet=6.8.0
 	conflicts = onekey-wallet
 	options = !strip
 	options = !emptydirs
 	source = onekey-wallet.js
 	source = onekey-wallet.sh
-	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = onekey-wallet-6.7.0-aarch64.AppImage::https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.7.0/OneKey-Wallet-6.7.0-linux-arm64.AppImage
-	sha256sums_aarch64 = b714ad38e57b662fcd67b66e43396711cef04f87bf20c7b7c5ac28b459375c11
-	source_x86_64 = onekey-wallet-6.7.0-x86_64.AppImage::https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.7.0/OneKey-Wallet-6.7.0-linux-x86_64.AppImage
-	sha256sums_x86_64 = 43232d69fa2dc51f398610c5775290a5eb6e4ad8a94c342fd0a85e83ada45974
+	source_aarch64 = onekey-wallet-6.8.0-aarch64.AppImage::https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-linux-arm64.AppImage
+	sha256sums_aarch64 = 6525fc2c60d3758d6b231afbd44e648d9d9e861c9681d37f8ab6cf6c4d773aef
+	source_x86_64 = onekey-wallet-6.8.0-x86_64.AppImage::https://github.com/OneKeyHQ/app-monorepo/releases/download/v6.8.0/OneKey-Wallet-6.8.0-linux-x86_64.AppImage
+	sha256sums_x86_64 = fc359189911b649a4c479d26117b8f332df896923b5b1c18d6de4a1edd09c3f6
 
 pkgname = onekey-wallet-bin
+	depends = nodejs
+	depends = electron
