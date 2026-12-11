@@ -3,7 +3,7 @@
 
 _pkgname=neo4j-community
 pkgname=${_pkgname}-bin
-pkgver="2026.10.2"
+pkgver="2026.11.0"
 pkgrel="1"
 pkgdesc='A fully transactional graph database implemented in Java (binary package)'
 license=('GPL-3.0-only')
@@ -19,7 +19,7 @@ source=(
     "neo4j.tmpfiles"
 )
 # https://dist.neo4j.org/deb/neo4j_${pkgver}_all.deb.sha256
-sha256sums=('328d02b77d8d4492caea63b48c7e5c4d176ab9a83a94894cb70ff176947015f6'
+sha256sums=('451be522aa4576a382182452a530e1aa76ac17fee4e345affdb3e8f2d184d3b8'
             '440874201629f436b3817be05d7f8240c9bef603a11dc0a125634287c0376b5d'
             'a4a12084b93c357adfc54d1c0736d710ff507418824e08e33cc1f30bdc8a67f8')
 
