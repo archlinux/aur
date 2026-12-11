@@ -6,7 +6,7 @@
 # generated from the rendered file rather than tracked.
 
 pkgname=rusticprofile
-pkgver=0.2.72
+pkgver=0.2.74
 pkgrel=1
 pkgdesc="A local, per-machine scheduler and orchestrator for rustic backups"
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ license=('GPL-3.0-or-later')
 depends=('gcc-libs' 'rustic')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('cf8d9a1dd1a97c43768ce1cf88345d662aa3895d29be8db5760c6347b439851d')
+sha256sums=('38d3ff30c6e2aa644f148189bae5550a7b0ef30b315c1f4ce9a45f26552380a2')
 
 prepare() {
   cd "$pkgname-$pkgver"
