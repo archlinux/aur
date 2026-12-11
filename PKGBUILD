@@ -2,7 +2,7 @@
 
 pkgbase=ollama-bin
 pkgname=(ollama-bin ollama-cuda12-bin ollama-cuda13-bin ollama-vulkan-bin)
-pkgver=0.40.21
+pkgver=0.40.22
 pkgrel=1
 pkgdesc="Create, run and share large language models (LLMs)"
 
@@ -48,8 +48,8 @@ sha256sums=('5934ed2ce0d15154bcdb9c85203210abac0da4314af34081e36df4599f90b226'
             '14e2e267be85b6943f66dfe60e73f5e0a611eaf40ee69a4cc0d497d071392cf4'
             '137e1d50a5f3058c30a73b7bb3c323888d225e6a7ae47564be869827db0659a3'
             'c45babd58b56b10ece2c652b67ca3104ed0ceaf4d6041b846be4e71dbd669c2d')
-sha256sums_x86_64=('cd138f8e33433ad7d5c227859e7dc04f6333e69fb1ad1729da5d972602064d7b')
-sha256sums_aarch64=('3c1ea88ea926ff2996ded5d2062a4fca3cccde198b2b3997603b10d121a8be67')
+sha256sums_x86_64=('6145ff43ff5238ad5ff4ddec271f45ab87e6f068dd6be8c288b95417e78c4bc2')
+sha256sums_aarch64=('4bb660af9bfc4314f88ee6645860b95c261be56a1c8eaf1614cc97330dbaad1a')
 
 
 package_ollama-bin() {
