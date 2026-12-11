@@ -2,12 +2,13 @@
 
 pkgname=tui-snapper
 pkgver=0.2.6
-pkgrel=1
+pkgrel=3
 pkgdesc="Terminal UI for managing btrfs snapshots with snapper"
 arch=('x86_64')
 url="https://github.com/tui-tools/tui-snapper"
 license=('MIT')
-groups=('tui-tools')
+groups=('tui-suite')
+groups=('tui-suite')
 depends=('glibc')
 makedepends=('go>=1.27')
 optdepends=(
