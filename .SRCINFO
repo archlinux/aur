@@ -1,6 +1,6 @@
 pkgbase = emporio-bin
 	pkgdesc = A Flatpak app store: Flathub browsing, updates, permission overrides and repository management (binary release)
-	pkgver = 0.4.2
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/M0Rf30/emporio
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = emporio-bin
 	conflicts = emporio
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/M0Rf30/emporio/releases/download/0.4.2/emporio-0.4.2-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 741f69a499f9cdce369d998c9bcb8f6a927851f2d2d180c593e6eab74b4510f2
-	source_aarch64 = https://github.com/M0Rf30/emporio/releases/download/0.4.2/emporio-0.4.2-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 3038c04494548973557fb3fd070b546e99455be20cbf369db6a157fe09f03114
+	source_x86_64 = https://github.com/M0Rf30/emporio/releases/download/0.5.0/emporio-0.5.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 2f293e78717905bc0684a20d0904fc7fd7d971c5fc723b4c7f422af100d844af
+	source_aarch64 = https://github.com/M0Rf30/emporio/releases/download/0.5.0/emporio-0.5.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 8d593bcba63d8af81eaa461eda1346ce3ed291977a98666a93eb76c9841ecc0c
 
 pkgname = emporio-bin
