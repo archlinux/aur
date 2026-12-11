@@ -1,7 +1,7 @@
 pkgbase = python-nekos-git
 	pkgdesc = A Python module that uses Nekos API
 	pkgver = r19.e744f60
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Nekos-life/nekos.py
 	arch = any
 	license = GPL-3.0-only
@@ -12,6 +12,8 @@ pkgbase = python-nekos-git
 	makedepends = python-setuptools
 	depends = python
 	depends = python-requests
+	provides = python-nekos
+	conflicts = python-nekos
 	source = nekos::git+https://github.com/Nekos-life/nekos.py.git
 	sha256sums = SKIP
 
