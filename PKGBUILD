@@ -7,7 +7,7 @@
 # traceroute) that also installs /usr/bin/etr, hence the name and conflicts.
 
 pkgname=etr-terminal-bin
-pkgver=0.13.5
+pkgver=0.13.7
 pkgrel=1
 pkgdesc="Reconnecting remote shell over QUIC — a Rust implementation of Eternal Terminal (et)"
 arch=('x86_64' 'aarch64')
@@ -19,10 +19,10 @@ source_x86_64=("etr-${pkgver}-linux-x86_64::${url}/releases/download/v${pkgver}/
                "etrs-${pkgver}-linux-x86_64::${url}/releases/download/v${pkgver}/etrs-linux-x86_64")
 source_aarch64=("etr-${pkgver}-linux-aarch64::${url}/releases/download/v${pkgver}/etr-linux-aarch64"
                 "etrs-${pkgver}-linux-aarch64::${url}/releases/download/v${pkgver}/etrs-linux-aarch64")
-sha256sums_x86_64=('27c6a77b263e85c7c12cc4e149c6cc857dd517e17c2c568a941e90f9e317d361'
-                   '96f346171db71c6e1641d96260ebee152b589e6def052a18b1ad25bb5ed7ab5c')
-sha256sums_aarch64=('9a9f1fb830d244bdf4d0480ec9ac8a1112bff10f34d69e4930bc780ca265839e'
-                    '637f3bc57535052f144be494324c196580a1f56ec0c88ff01b02a0c5bd5ef430')
+sha256sums_x86_64=('82d17cbf8166680c31e55aa5772a27c4bbe1ee7f5de7c8e1ccf9ce87f590d413'
+                   '1ae055f5d41d69e991c960652059784c487f5e4b8fbfbc4905f1d7837a201756')
+sha256sums_aarch64=('2a2d2e6fc1ffe099203102691ec85f03144bead844adace7d3862cfa451e0b7b'
+                    'e7e9d9babe034e765efeafc51af06d04001e92e3d367319fb369431af8690aa7')
 
 # Arch-INDEPENDENT source, alongside the per-arch binaries above: one tarball carrying both
 # man pages and bash/zsh/fish completions for both binaries, built by the `extras` job in
@@ -38,7 +38,7 @@ sha256sums_aarch64=('9a9f1fb830d244bdf4d0480ec9ac8a1112bff10f34d69e4930bc780ca26
 # release workflow proves it rather than asserting it: both Linux runners generate a set
 # natively and the job hard-fails if they differ by a byte.
 source=("etr-extras-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/etr-extras.tar.gz")
-sha256sums=('1e4d85d980f6e4b956b955eaf51f67bdf6cf31b1c093c9ad8a92cf97ddafe7fe')
+sha256sums=('4dc22eb69d58f4b81de2350d7b8b244e330d515879aeb99db47ea794010cdd33')
 
 package() {
     install -Dm755 "${srcdir}/etr-${pkgver}-linux-${CARCH}" "${pkgdir}/usr/bin/etr"
