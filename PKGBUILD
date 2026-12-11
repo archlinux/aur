@@ -82,7 +82,7 @@ package() {
   cd "$srcdir/basalt"
   # Upstream has no install() rules: the binaries land in the source tree's bin/ and go in by hand.
   install -d "$pkgdir/usr/bin"
-  for b in basalt basalt-bench basalt-probe basalt-vision; do
+  for b in basalt basalt-bench basalt-vision; do
     install -Dm755 "bin/$b" "$pkgdir$_prefix/bin/$b"
     ln -sfn "$_prefix/bin/$b" "$pkgdir/usr/bin/basalt-inference${b#basalt}"
   done

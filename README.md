@@ -22,12 +22,11 @@ both own `/usr/bin/basalt`. So the package and its `PATH` commands are qualified
 | on PATH | runs |
 | --- | --- |
 | `basalt-inference` | `/usr/lib/basalt/bin/basalt` |
-| `basalt-inference-probe` | `/usr/lib/basalt/bin/basalt-probe` |
 | `basalt-inference-bench` | `/usr/lib/basalt/bin/basalt-bench` |
 | `basalt-inference-vision` | `/usr/lib/basalt/bin/basalt-vision` |
 
 Inside `/usr/lib/basalt/bin/` the files keep upstream's names, because that is the name they are found
-under: probe and bench start the `basalt` sitting beside themselves.
+under: bench starts the `basalt` sitting beside themselves.
 
 ## Build
 
@@ -39,8 +38,8 @@ BASALT_DEBUG=1 makepkg -si                        # -g, plus a separate -debug p
 ${AUR_HELPER} -S basalt-inference-git             # or via an AUR helper
 ```
 
-`makepkg` prints *"Package contains reference to $srcdir"* for `basalt`, `basalt-probe` and
-`basalt-bench`. Those are compiled-in fallback paths, which the installed layout makes unreachable, plus
+`makepkg` prints *"Package contains reference to $srcdir"* for `basalt` and `basalt-bench`.
+Those are compiled-in fallback paths, which the installed layout makes unreachable, plus
 some `__FILE__`-style log strings.
 
 ### Models
@@ -134,13 +133,13 @@ quit; if the supervisor dies first, the engine's lifeline kills it). Change it w
 
 ## What the package does
 
-- Binaries → `/usr/lib/basalt/bin/{basalt,basalt-bench,basalt-probe,basalt-vision}`, symlinked into
+- Binaries → `/usr/lib/basalt/bin/{basalt,basalt-bench,basalt-vision}`, symlinked into
   `/usr/bin` under the qualified names above. Upstream has no `install()` rules; it puts them in the
   source tree's `bin/`.
 - `serve/`, `tools/`, `data/` → `/usr/lib/basalt/`, next to `bin/`. `basalt serve` finds that tree by
   walking up from its own executable, chdirs there, runs `python3 -m serve.server`, and the engine reads
   `data/profiles/*.prof` — it refuses to serve a pack whose profile it cannot find.
-- `basalt-probe` and `basalt-bench` resolve the same way: the engine is the `basalt` **beside the running
+- `basalt-bench` resolve the same way: the engine is the `basalt` **beside the running
   program**, and the fixtures are `<root>/data/bench` two levels above it — `/usr/lib/basalt` either way,
   reached through `/proc/self/exe`, so a `PATH` symlink to `bin/` is enough. They fall back to their
   compiled-in build tree only when those are missing, which is why the files have to be laid down as
@@ -156,7 +155,7 @@ quit; if the supervisor dies first, the engine's lifeline kills it). Change it w
 
 Nothing about that layout is compiled in, so the layout *is* the configuration: `bin/basalt` next to
 `serve/` and `data/`, and `data/bench` under `/usr/lib/basalt`. Rearrange the packaging and nothing fails
-at build time — `serve`, probe and bench simply stop finding their files at run time.
+at build time — `serve` and bench simply stop finding their files at run time.
 
 ## When a build breaks
 
@@ -165,7 +164,6 @@ at build time — `serve`, probe and bench simply stop finding their files at ru
 | `configure` stops: `BASALT_MODELS is not set` | the argument is missing — see *Models* |
 | `configure` stops on an unknown model name | a name in `_basalt_models` went away upstream; the error prints the current list |
 | `configure` stops with `Failed to find nvcc` | the toolkit is not where `build()` looks: `CUDAToolkit_ROOT=/path makepkg -si` |
-| `basalt-probe: the engine binary … does not exist` | `bin/basalt` is not sitting beside it in `/usr/lib/basalt/bin` — see *What the package does* |
 | `basalt serve` starts and loads nothing | `serve/`, `tools/` or `data/` is not next to `bin/` under `/usr/lib/basalt` |
 
 To see what upstream wants without compiling anything:
@@ -174,5 +172,5 @@ To see what upstream wants without compiling anything:
 export PATH=/opt/cuda/bin:$PATH
 cmake -S src/basalt -B /tmp/cfg -G Ninja -DCMAKE_CUDA_ARCHITECTURES=120 -DBUILD_TESTING=OFF \
       -DBASALT_MODELS=all
-src/basalt/bin/basalt-probe --help | rg fixtures      # the path it actually resolves to
+src/basalt/bin/basalt-bench --help | rg fixtures      # the path it actually resolves to
 ```
