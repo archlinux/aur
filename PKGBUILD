@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=mailcraft
-pkgver=0.17.0
+pkgver=0.17.1
 pkgrel=1
 url="https://github.com/UCS-Care-Group/$pkgname"
 pkgdesc='vibe coded clean-room reimplementation of Microsoft Outlook'
@@ -13,7 +13,7 @@ depends=(glibc # libc.so libm.so
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('d167c7f8a457e8d101f8d3c13c946dc4c43e3da767fd02e67829154989539f20')
+sha256sums=('03646fb59203ce311bdb82f457bd27522ab70f83ce7f4f5c4b512933cd9a6b6a')
 
 _srcenv() {
 	cd "$_archive"
