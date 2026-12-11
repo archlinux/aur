@@ -1,7 +1,7 @@
 pkgbase = hermes-agent-bin
 	pkgdesc = Locally-run AI agent with tool use, web browsing, and automation (prebuilt binary, CI-built)
-	pkgver = 1.0.0
-	pkgrel = 2
+	pkgver = 1.0.2
+	pkgrel = 1
 	url = https://github.com/NousResearch/hermes-agent
 	arch = x86_64
 	license = MIT
@@ -30,12 +30,12 @@ pkgbase = hermes-agent-bin
 	optdepends = chromium: system browser for browser_exec (browser.executable_path)
 	optdepends = google-chrome: system browser for browser_exec (browser.executable_path, AUR)
 	optdepends = brave-bin: system browser for browser_exec (browser.executable_path, AUR)
-	provides = hermes-agent=1.0.0
+	provides = hermes-agent=1.0.2
 	conflicts = hermes-agent
-	noextract = hermes-agent-bin-1.0.0-2-prebuilt.tar.zst
+	noextract = hermes-agent-bin-1.0.2-1-prebuilt.tar.zst
 	options = !debug
 	options = !strip
-	source = hermes-agent-bin-1.0.0-2-prebuilt.tar.zst::https://github.com/jabla/hermes-agent-bin/releases/download/v1.0.0-2/hermes-agent-bin-1.0.0-2-x86_64.pkg.tar.zst
-	sha256sums = e84f53cd5125a056f74226d1d7e081df1661a7a5052e8626aa893bcdc13dc190
+	source = hermes-agent-bin-1.0.2-1-prebuilt.tar.zst::https://github.com/jabla/hermes-agent-bin/releases/download/v1.0.2-1/hermes-agent-bin-1.0.2-1-x86_64.pkg.tar.zst
+	sha256sums = cf41ed435ae0e2341d352b247668c4c380f0a0b4ba4c32ef8f01497baa799518
 
 pkgname = hermes-agent-bin
