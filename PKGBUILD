@@ -7,14 +7,14 @@
 # that release exists) skips the network fetch.
 pkgname=daily-you-bin
 pkgver=3.11.1
-pkgrel=1
-pkgdesc="Every day is worth remembering... (mood tracking, journaling)"
+pkgrel=2
+pkgdesc="Community fork of Daily You by Demizo (mood tracking, journaling); not the official app"
 arch=('x86_64')
 url="https://github.com/BigWebstas/Daily_You"
 license=('GPL3')
 provides=('daily-you')
 conflicts=('daily-you')
-depends=('gtk3' 'sqlite' 'mpv')
+depends=('gtk3' 'sqlite' 'mpv' 'librist')
 source=("daily_you.desktop"
         "logo.svg"
         "https://github.com/BigWebstas/Daily_You/releases/download/v$pkgver/DailyYou-$pkgver-linux-x86_64-bundle.tar.gz")
@@ -25,6 +25,11 @@ sha256sums=('5e65fec1284bddbf8b905d5adfc6975e0936429bc416fa86f8d9244ef2148934'
 package() {
   install -d "$pkgdir/usr/lib/daily_you"
   cp -r "$srcdir/bundle/"* "$pkgdir/usr/lib/daily_you/"
+
+  # The bundle ships Ubuntu's librist.so.4, which gets loaded first and then
+  # shadows Arch's newer one for mpv's libavformat ("undefined symbol:
+  # rist_peer_config_defaults_set_versioned"). Use the system librist.
+  rm -f "$pkgdir/usr/lib/daily_you/lib/librist.so.4"
 
   install -d "$pkgdir/usr/bin"
   ln -s /usr/lib/daily_you/daily_you "$pkgdir/usr/bin/daily_you"
