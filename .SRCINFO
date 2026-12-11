@@ -1,6 +1,6 @@
 pkgbase = m3u-viewer
 	pkgdesc = Fast terminal viewer for large M3U and M3U8 playlists
-	pkgver = 0.8.0
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/jvonscheidt/m3u-viewer
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = m3u-viewer
 	depends = glibc
 	optdepends = vlc: play selected channels
 	options = !lto
-	source = m3u-viewer-0.8.0.tar.gz::https://github.com/jvonscheidt/m3u-viewer/archive/refs/tags/v0.8.0.tar.gz
-	sha256sums = 398ccd49b8098201996e4b259b7572194da9e9c4e3803e308102fc52735dc0e9
+	source = m3u-viewer-1.0.0.tar.gz::https://github.com/jvonscheidt/m3u-viewer/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = 4a06139c9d71621d54e21ce804e72c740ecdae4d797091b681a2f7e1a786f68e
 
 pkgname = m3u-viewer
