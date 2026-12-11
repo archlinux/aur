@@ -2,7 +2,7 @@
 # depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) from OpenChamber 2.9.1 amd64 deb, resolved against core+extra 2026-12-11
 pkgname=openchamber-desktop-bin
 pkgver=2.9.1
-pkgrel=2
+pkgrel=3
 pkgdesc="Agentic Development Environment based on OpenCode AI agent"
 arch=('x86_64')
 url="https://openchamber.dev"
@@ -46,7 +46,11 @@ optdepends=('dunst: org.freedesktop.Notifications daemon for sessions without on
             'kwallet: org.freedesktop.secrets KDE Secret Service provider'
             'plasma-desktop: org.kde.StatusNotifierItem tray host on KDE Plasma'
             'waybar: org.kde.StatusNotifierItem tray host on wlroots compositors'
-            'xdg-desktop-portal: org.freedesktop.portal.FileChooser file dialogs, screen cast and settings')
+            'xdg-desktop-portal: org.freedesktop.portal.FileChooser file dialogs, screen cast and settings'
+            'xdg-desktop-portal-gtk: FileChooser portal backend on GTK desktops'
+            'xdg-desktop-portal-kde: FileChooser and ScreenCast portal backend on KDE Plasma'
+            'xdg-desktop-portal-gnome: FileChooser and ScreenCast portal backend on GNOME'
+            'xdg-desktop-portal-wlr: ScreenCast portal backend on wlroots compositors')
 options=('!strip' '!debug')
 makedepends=('patchelf'
              'xz')
