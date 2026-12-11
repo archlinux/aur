@@ -2,12 +2,12 @@
 
 pkgname=unity-test
 pkgver=2.7.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Simple unit testing for C with fixtures extension"
 arch=('x86_64')
 url="https://github.com/throwtheswitch/unity"
 license=('MIT')
-makedepends=('cmake>=3.12', 'make')
+makedepends=('cmake>=3.12')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('e84eb301ca7967831e68b1728f911e87fa2d345d8ddb64f897bc2f2ee24a321c')
 
@@ -19,10 +19,10 @@ build() {
 		-DUNITY_EXTENSION_FIXTURE=ON \
 		-DCMAKE_INSTALL_PREFIX='/usr' \
 		-Wno-dev
-	make -C build
+	cmake --build ./build
 }
 
 package() {
-	make -C build install DESTDIR="$pkgdir"
-	install -Dm 644 "Unity-$pkgver/LICENSE.txt" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+	DESTDIR="$pkgdir" cmake --install build
+	install -Dm644 "Unity-$pkgver/LICENSE.txt" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
