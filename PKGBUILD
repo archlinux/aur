@@ -1,7 +1,7 @@
 # Maintainer: Jürg Rechsteiner <info@computer-experte.ch>
 pkgname=virenscan
-pkgver=2.0.0
-pkgrel=1
+pkgver=2.0.1
+pkgrel=2
 pkgdesc='Graphical front end for ClamAV (PyQt6)'
 arch=('any')
 url='https://computer-experte.ch'
@@ -13,19 +13,14 @@ optdepends=('polkit: password prompt for updates and system-wide scans (pkexec)'
             'xdg-utils: open the quarantine folder in the file manager'
             'cronie: scheduled scans on systems without systemd'
             'msmtp-mta: e-mail reports for scheduled scans (any sendmail provider works)')
+# Hinweis: Das GitHub-Archiv enthält kein tests/-Verzeichnis, daher gibt es hier kein check().
 # Quelle: Tag v$pkgver auf GitHub (Repo = Paketname). Das Tag muss vor "updpkgsums" existieren.
 source=("$pkgname-$pkgver.tar.gz::https://github.com/wergosam/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('af993337a9447712f5c9533893e9b61ed886eb5cc6839a0dd38a59a90ce6f653')
+sha256sums=('e51a6bb3817a596813ab4330baf80162f950fe861c7fec4250d81ca016a6b726')
 
 build() {
   cd "$pkgname-$pkgver"
   python -m build --wheel --no-isolation
-}
-
-check() {
-  cd "$pkgname-$pkgver"
-  # Nur Logik-Tests (Attrappen statt GUI); die GUI-Smoke-Tests brauchen ein Display.
-  VIRENSCAN_TEST_STUBS=1 python -m unittest discover -s tests -t .
 }
 
 package() {
@@ -34,6 +29,10 @@ package() {
   # Menüeintrag, Icon, AppStream-Metainfo und Rechtsklick-Menü (Dolphin, Nemo)
   make install-data DESTDIR="$pkgdir" PREFIX=/usr
   # Dokumentation (DE/EN)
-  install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md MANUAL.md ANLEITUNG.md
+  for doc in README.md MANUAL.md ANLEITUNG.md; do
+    if [[ -f $doc ]]; then
+      install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" "$doc"
+    fi
+  done
   # GPL-3.0-only ist eine allgemeine Lizenz: Arch liefert den Text im Paket "licenses".
 }
