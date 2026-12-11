@@ -1,6 +1,6 @@
 pkgbase = python-langgraph-cli
 	pkgdesc = CLI for interacting with LangGraph API.
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/langchain-ai/langgraph/tree/main/libs/cli
 	arch = any
@@ -20,8 +20,9 @@ pkgbase = python-langgraph-cli
 	depends = python-pathspec
 	depends = python-dotenv
 	optdepends = python-langgraph-api: inmem
-	optdepends = python-langgraph-runtime-inmem: inmem
-	source = langgraph-cli-0.5.0.tar.gz::https://github.com/langchain-ai/langgraph/archive/refs/tags/cli==0.5.0.tar.gz
-	sha256sums = e50ddedf3a3acf3ac80166c162a4c42acea74d546b77f45cf7bf5747d9618a24
+	optdepends = python-blockbuster: inmem
+	optdepends = python-langgraph-api-core-bin: inmem
+	source = langgraph-cli-0.5.1.tar.gz::https://github.com/langchain-ai/langgraph/archive/refs/tags/cli==0.5.1.tar.gz
+	sha256sums = bc2372f1fa32ae2488f2cd8cd48b3d1a8d966fa6b7e5ba781457e38da9a2fbc1
 
 pkgname = python-langgraph-cli
