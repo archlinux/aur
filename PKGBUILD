@@ -1,6 +1,6 @@
 # Maintainer: Collen Jones <collenjones@gmail.com>
 pkgname=goose-lang
-pkgver=2026.4
+pkgver=2026.6
 pkgrel=1
 pkgdesc="Memory-safe systems language with no heap allocator, GC, or lifetime annotations"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ optdepends=('gcc: goose build (native executables)'
   'git: fetching packages into ~/.goose')
 conflicts=('goose' 'goose-bin' 'goose-cli' 'goose-cli-bin' 'goose-desktop' 'liamstask-goose-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('943d785fb191de7b52539e9cf16715701babcacd339323f786729c2132343d9b')
+sha256sums=('310b99af2f80c3ec87417c8e3141dd89735492a56730366a0dee119d2910f0e9')
 
 build() {
   cmake -S "goose-$pkgver" -B build \
