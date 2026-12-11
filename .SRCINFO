@@ -1,4 +1,4 @@
-pkgbase = llama-cpp-vulkan-git
+pkgbase = llama-cpp
 	pkgdesc = LLM inference in C/C++
 	pkgver = r13185.62e9a6c569
 	pkgrel = 1
@@ -13,13 +13,14 @@ pkgbase = llama-cpp-vulkan-git
 	depends = libgcc
 	depends = libstdc++
 	depends = openssl
-	provides = llama-cpp-vulkan-git
-	conflicts = llama-cpp-vulkan-git
-	replaces = llama-cpp
+	provides = llama-cpp
+	provides = ggml
+	conflicts = llama-cpp
+	conflicts = ggml
 	replaces = llama-cpp-rocm
 	replaces = llama-cpp-vulkan
 	options = !debug
 	source = git+https://github.com/ggml-org/llama.cpp.git
 	b2sums = SKIP
 
-pkgname = llama-cpp-vulkan-git
+pkgname = llama-cpp

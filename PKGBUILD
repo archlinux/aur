@@ -14,8 +14,8 @@ depends=(
   libstdc++
   openssl
 )
-conflicts=($pkgname)
-provides=($pkgname)
+conflicts=($pkgname ggml)
+provides=($pkgname ggml)
 replaces=(
   llama-cpp-rocm
   llama-cpp-vulkan
