@@ -8,7 +8,7 @@
 # by hand.
 pkgname=sharkfin-keyboard
 _pkgname=sharkfin
-pkgver=0.13.4
+pkgver=0.13.5
 pkgrel=1
 pkgdesc='Configurator for Attack Shark and other ROYUAN keyboards'
 arch=('x86_64')
@@ -25,7 +25,7 @@ conflicts=('sharkfin')
 # empty directory plus a dangling symlink. namcap flags both.
 options=('!lto' '!debug')
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('05058337b427688333c1ab4707c61b5b651b2404c155876146c99469ba135aa28c9944b7103ae6deff569deaffe98bae0399b4321a7aff5d3cbd24bf891d0133')
+b2sums=('027edf34be733a231cc174bf371c91e6ad8c6002713578f1c6ba7511f67f0b47f27f5f7aa46681e39b5c63ab4edb42d9a0dbe37322843dfedc5ddbf5fa2c1c81')
 
 prepare() {
   cd "$_pkgname-$pkgver/app"
