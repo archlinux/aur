@@ -3,7 +3,7 @@
 
 _gitname=vuln
 pkgname=govulncheck-git
-pkgver=1.8.0.r0.g709015412
+pkgver=1.11.0.r0.g039e9e7ff
 pkgrel=1
 pkgdesc='Database client and tools for the Go vulnerability database (git version)'
 url='https://go.googlesource.com/vuln/'
