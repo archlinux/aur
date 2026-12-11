@@ -1,6 +1,6 @@
 # Maintainer: Radhey Kalra <radheykalra901@gmail.com>
 pkgname=boxbox-bin
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc='Native Linux file manager for local files and self-hosted BoxBox servers'
 arch=('x86_64')
@@ -19,17 +19,28 @@ optdepends=('udisks2: disks and removable drives in the sidebar'
 provides=('boxbox')
 conflicts=('boxbox')
 options=('!debug')
-_archive_sha256=1d239ce305ce92d777c260421bbd6576602a12bcf2287f4bc919bd7ca2764840
+# The AUR workflow replaces this with the released archive checksum.
+_archive_sha256=bd6f7e949d607b9f5a8a11b4787c8576f4159f9e889cf1203bb224e57c548d16
 source=("$url/releases/download/v$pkgver/boxbox-desktop-v$pkgver-linux-amd64.tar.gz")
 sha256sums=("$_archive_sha256")
 
 package() {
   cd "boxbox-desktop-v$pkgver-linux-amd64"
   install -Dm755 boxbox "$pkgdir/usr/bin/boxbox"
+  if [[ -f dev.radhey.BoxBox.desktop ]]; then
+    desktop_id=dev.radhey.BoxBox
+    if [[ -f dev.radhey.BoxBox.metainfo.xml ]]; then
+      install -Dm644 dev.radhey.BoxBox.metainfo.xml "$pkgdir/usr/share/metainfo/dev.radhey.BoxBox.metainfo.xml"
+    fi
+  else
+    desktop_id=io.boxbox
+  fi
   install -dm755 "$pkgdir/usr/share/applications"
-  sed 's|@EXEC@|/usr/bin/boxbox|' io.boxbox.desktop > "$pkgdir/usr/share/applications/io.boxbox.desktop"
+  sed 's|@EXEC@|/usr/bin/boxbox|' "$desktop_id.desktop" > "$pkgdir/usr/share/applications/$desktop_id.desktop"
+  icon_id=$desktop_id
+  [[ "$desktop_id" != io.boxbox ]] || icon_id=io.boxbox.desktop
   for size in 16 24 32 48 64 128 256 512; do
-    install -Dm644 "icons/$size.png" "$pkgdir/usr/share/icons/hicolor/${size}x$size/apps/io.boxbox.desktop.png"
+    install -Dm644 "icons/$size.png" "$pkgdir/usr/share/icons/hicolor/${size}x$size/apps/$icon_id.png"
   done
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

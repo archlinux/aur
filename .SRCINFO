@@ -1,6 +1,6 @@
 pkgbase = boxbox-bin
 	pkgdesc = Native Linux file manager for local files and self-hosted BoxBox servers
-	pkgver = 0.4.1
+	pkgver = 0.4.2
 	pkgrel = 1
 	url = https://github.com/jR4dh3y/BoxBox
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = boxbox-bin
 	provides = boxbox
 	conflicts = boxbox
 	options = !debug
-	source = https://github.com/jR4dh3y/BoxBox/releases/download/v0.4.1/boxbox-desktop-v0.4.1-linux-amd64.tar.gz
-	sha256sums = 1d239ce305ce92d777c260421bbd6576602a12bcf2287f4bc919bd7ca2764840
+	source = https://github.com/jR4dh3y/BoxBox/releases/download/v0.4.2/boxbox-desktop-v0.4.2-linux-amd64.tar.gz
+	sha256sums = bd6f7e949d607b9f5a8a11b4787c8576f4159f9e889cf1203bb224e57c548d16
 
 pkgname = boxbox-bin
