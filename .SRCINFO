@@ -1,10 +1,10 @@
 pkgbase = tui-traffic
 	pkgdesc = Terminal UI for live per-interface network traffic and connections
 	pkgver = 0.1.5
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/tui-tools/tui-traffic
 	arch = x86_64
-	groups = tui-tools
+	groups = tui-suite
 	license = MIT
 	makedepends = go>=1.27
 	depends = glibc
