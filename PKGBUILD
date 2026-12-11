@@ -15,7 +15,7 @@ depends=(
   'libfabric'
   'libaio'
   'liburing'
-  'cuda'
+  'cuda>=13' # CUDA-enabled plugins link libcudart.so.13.
   'nvidia-utils'
   'hwloc'
   'numactl'

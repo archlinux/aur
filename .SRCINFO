@@ -26,7 +26,7 @@ pkgbase = nixl
 	depends = libfabric
 	depends = libaio
 	depends = liburing
-	depends = cuda
+	depends = cuda>=13
 	depends = nvidia-utils
 	depends = hwloc
 	depends = numactl
