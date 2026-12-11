@@ -3,9 +3,10 @@
 # upgrade) switches it off, like the RPM (%preun) and Debian (prerm) packages do: if the service was set up, it runs
 # "srs-burnerd --remove", which deletes the list of allowed users with the accepted agreement, the start-up profile and
 # the unit's NVIDIA drop-in, and warns about an open tuning session. Before that it says when SRS changed a graphics card
-# in this start of the PC (the card keeps those values until the PC restarts). Afterwards it says what stays: a limits
-# file in /etc/srs-burner (the administrator's own choice) and the service's notes in /var/lib/srs-burnerd, and how to
-# delete them. (The same steps are in packaging/debian/srs-sysinfo.prerm and packaging/rpm/srs-sysinfo.spec; tests:
+# in this start of the PC (the card keeps those values until the PC restarts). Afterwards it says what stays: the limits
+# files in /etc/srs-burner (limits.conf, and cpu.conf: the CPU's lowest CO and other CPU limits; the administrator's own
+# choice) and the service's notes in /var/lib/srs-burnerd, and how to delete them. The acceptance of the CPU agreement
+# (cpu_agreement in cpu.conf) goes with the service, and an open CPU session has its start values put back by --remove (a warning if that fails). (The same steps are in packaging/debian/srs-sysinfo.prerm and packaging/rpm/srs-sysinfo.spec; tests:
 # tests/package-hooks-test.sh.)
 # SRS is Copyright (C) 2026 by Eugene Flanagin. Licensed under GPL-3.0-or-later.
 
@@ -23,7 +24,7 @@ pre_remove() {
     echo "  SRS is removed. Restart the PC to get the card's factory settings (or LACT's) back."
   fi
   if [ -e "$srs_conf/srs-burnerd.conf" ] || [ -e "$srs_state/boot-profile" ] || [ -e "$srs_state/session" ] ||
-     [ -e "$srs_dropin/50-srs-nvidia.conf" ]; then
+     [ -e "$srs_dropin/50-srs-nvidia.conf" ] || [ -e "$srs_conf/cpu.conf" ] || [ -e "$srs_state/cpu-co-session" ]; then
     if [ -x "$srs_prog" ]; then
       echo "srs-sysinfo: SRS's GPU service was set up on this PC. Switching it off and removing its settings (srs-burnerd --remove):"
       "$srs_prog" --remove || echo "srs-sysinfo: srs-burnerd --remove did not finish (see above); the package removal goes on."
@@ -42,8 +43,38 @@ pre_remove() {
     echo "srs-sysinfo: the GPU service's list of allowed users and the accepted agreement were removed ($srs_conf/srs-burnerd.conf)."
   fi
   rm -f "$srs_state/boot-profile" "$srs_state/tuned" "$srs_state/session" 2>/dev/null || true
+  srs_cpu=$srs_conf/cpu.conf
+  # (4.0) the CPU part, for when the program was missing or --remove stopped early (--remove itself puts an open CPU session's start values back first): an open CPU session is warned
+  # about (the program's own warning already came when it ran), its records go, and the acceptance of the CPU agreement goes out of cpu.conf
+  # (else a later install would find it accepted without the administrator being asked); the limit lines and any comment stay, as limits.conf stays (the file goes only when nothing is left in it)
+  if [ -e "$srs_state/cpu-co-session" ]; then
+    echo "srs-sysinfo: WARNING: a CPU session of SRS was still open and its start values were not confirmed back. Nothing puts a CPU session's values (CO, limits, boost, highest clocks) back once SRS is removed:"
+    echo "  restart the PC to be sure the BIOS values are back."
+  fi
+  for srs_rec in cpu-co-session cpu-co-prev cpu-co-bad cpu-limits-prev cpu-boost-prev; do   # named, never deleted silently (the -prev / cpu-co-bad files are crash evidence)
+    if [ -e "$srs_state/$srs_rec" ]; then
+      if rm -f "$srs_state/$srs_rec" 2>/dev/null; then
+        echo "srs-sysinfo: the CPU session record $srs_state/$srs_rec was removed."
+      else
+        echo "srs-sysinfo: WARNING: the CPU session record $srs_state/$srs_rec could not be removed; delete it by hand if it stays."
+      fi
+    fi
+  done
+  if [ -f "$srs_cpu" ] && grep -q '^[[:space:]]*cpu_agreement[[:space:]]*=' "$srs_cpu" 2>/dev/null; then
+    if sed -i '/^[[:space:]]*cpu_agreement[[:space:]]*=/d' "$srs_cpu" 2>/dev/null; then
+      echo "srs-sysinfo: the administrator's acceptance of the CPU agreement was removed from $srs_cpu."
+    else
+      echo "srs-sysinfo: WARNING: the line cpu_agreement could not be taken out of $srs_cpu. Delete that line (or the file) yourself: otherwise a"
+      echo "  later install finds the CPU agreement already accepted."
+    fi
+  fi
+  if [ -f "$srs_cpu" ] && ! grep -q '[^[:space:]]' "$srs_cpu" 2>/dev/null; then rm -f "$srs_cpu" 2>/dev/null || true; fi
   rmdir "$srs_conf" 2>/dev/null || true
-  if [ -d "$srs_conf" ]; then
+  if [ -d "$srs_conf" ] && [ -e "$srs_cpu" ]; then
+    echo "srs-sysinfo: kept: $srs_conf (limits files an administrator set: limits.conf with --set-limit, and cpu.conf, the CPU's lowest CO and other"
+    echo "  CPU limits; the acceptance of the CPU agreement is out of cpu.conf). Delete it if you like:"
+    echo "  sudo rm -r $srs_conf"
+  elif [ -d "$srs_conf" ]; then
     echo "srs-sysinfo: kept: $srs_conf (a limits file an administrator set with --set-limit). Delete it if you like:"
     echo "  sudo rm -r $srs_conf"
   fi
@@ -56,4 +87,14 @@ pre_remove() {
 
 post_remove() {
   systemctl daemon-reload >/dev/null 2>&1 || true
+}
+
+# 4.0: /run/srs-smn.lock (srs-root and SRS's GPU service read the AMD memory controller one at a time; packaging/tmpfiles/
+# srs-smn.conf) is made at once, not only at the next start (pacman's tmpfiles hook does the same; this is harmless twice)
+post_install() {
+  systemd-tmpfiles --create srs-smn.conf >/dev/null 2>&1 || true
+}
+
+post_upgrade() {
+  post_install
 }
