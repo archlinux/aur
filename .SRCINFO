@@ -1,0 +1,19 @@
+pkgbase = tui-firewall
+	pkgdesc = Terminal UI for ufw, firewalld, iptables, and nftables
+	pkgver = 1.2.0
+	pkgrel = 1
+	url = https://github.com/tui-tools/tui-firewall
+	arch = x86_64
+	groups = tui-tools
+	license = MIT
+	makedepends = go>=1.27
+	depends = glibc
+	optdepends = ufw: ufw backend
+	optdepends = firewalld: firewalld backend
+	optdepends = nftables: nftables backend
+	options = !strip
+	options = !debug
+	source = tui-firewall-1.2.0.tar.gz::https://github.com/tui-tools/tui-firewall/archive/refs/tags/v1.2.0.tar.gz
+	sha256sums = 9ec94cc3f3a5778232bfe092fe691582b689245ac269007c02e9f31de891fb7e
+
+pkgname = tui-firewall
