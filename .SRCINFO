@@ -1,0 +1,23 @@
+pkgbase = kanso-tui-git
+	pkgdesc = Terminal cockpit for Jira, GitLab merge requests and Claude Code
+	pkgver = 0.1.0.r0.gc48d53b
+	pkgrel = 1
+	url = https://github.com/koenhendriks/kanso
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	depends = dbus
+	depends = gcc-libs
+	depends = glibc
+	optdepends = claude-code: start Claude Code sessions for tickets and merge requests
+	optdepends = tmux: open Claude in a tmux window or split
+	optdepends = gnome-keyring: keep tokens in the system keyring
+	provides = kanso-tui
+	conflicts = kanso-tui
+	options = !lto
+	source = kanso::git+https://github.com/koenhendriks/kanso.git
+	sha256sums = SKIP
+
+pkgname = kanso-tui-git
