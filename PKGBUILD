@@ -2,7 +2,7 @@
 
 _pkgname=transmission-rpc
 pkgname="python-${_pkgname}"
-pkgver=7.0.12
+pkgver=7.0.13
 pkgrel=1
 pkgdesc="Python module that implements the Transmission bittorent client JSON-RPC protocol"
 arch=('any')
@@ -12,7 +12,7 @@ depends=(python-requests python-typing_extensions)
 makedepends=(python-build python-installer python-setuptools)
 checkdepends=(python-coverage python-pytest python-yarl)
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('436cde595d3cd3fab834da67132538db3a41afed690bb7c6e79f5727f1a1d72c')
+sha256sums=('d29694bec8e6e1178da3d8eb9617673aea0ed1921a7f7e17623106072e7e0176')
 
 build() {
     cd "${_pkgname}-${pkgver}"
