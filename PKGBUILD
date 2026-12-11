@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A TUI based local web development stack"
 
-pkgver=1.1.6
+pkgver=1.2.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,10 +29,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums=('7dfa9b7d82091bdff78dbc039cb3ec094eec739cc2af424f5c9647a2811076b5'
+sha256sums=('4be8b49b3a78718023d4f9176ad1a3df9ab60d912547ee77691aecafcbbca3bf'
             'c13c90e64ceabc5dfe6450da43bb2479cd026feed99338bff3391677c65e1c6a')
-sha256sums_x86_64=('af5dca0774dbe01f0c5dde1e6faa199c8b4b880526d1aec53d6cd90ed106cc93')
-sha256sums_aarch64=('019f25d8d34a4ecdc8906a12fa45e9bc44dbde0dfc64cd2493bb5ba0240fd7ca')
+sha256sums_x86_64=('7ce8d936b605772bd030b67c6730df7696878c9e47ed18812039574c7b6c34e8')
+sha256sums_aarch64=('688434a5bb63da8c241e28f3e2d60e3ec5511465bd7f61438ad6edc3c5eab29d')
 
 
 package() {
