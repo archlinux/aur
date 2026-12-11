@@ -1,6 +1,6 @@
 pkgbase = zejtron-bin
 	pkgdesc = Read-only evidence ledger for the Linux host.
-	pkgver = 80.7.0
+	pkgver = 80.7.1
 	pkgrel = 1
 	url = https://github.com/oxyzenQ/zejtron
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = zejtron-bin
 	provides = zejtron
 	conflicts = zejtron
 	options = !strip
-	source = USAGE-80.7.0.md::https://raw.githubusercontent.com/oxyzenQ/zejtron/v80.7.0/docs/USAGE.md
+	source = USAGE-80.7.1.md::https://raw.githubusercontent.com/oxyzenQ/zejtron/v80.7.1/docs/USAGE.md
 	sha256sums = 4834e741f499b8fbf4113aa9c48e6427c2061e853d0ee9561ebd23f524f13b2b
-	source_x86_64 = zejtron-x86_64-80.7.0.tgz::https://github.com/oxyzenQ/zejtron/releases/download/v80.7.0/zejtron-v80.7.0-linux-amd64-v3-musl.tar.gz
-	sha256sums_x86_64 = 8f300a0ee3ba0382a54b59c16f46db0213c8bd907e0060ccd79d0356b27de3b9
+	source_x86_64 = zejtron-x86_64-80.7.1.tgz::https://github.com/oxyzenQ/zejtron/releases/download/v80.7.1/zejtron-v80.7.1-linux-amd64-v3-musl.tar.gz
+	sha256sums_x86_64 = ffa1dc0f41eab84e5a086b2d125031ab04f0650b671aaaa0cfc8130ba4cc489a
 
 pkgname = zejtron-bin
