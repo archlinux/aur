@@ -1,0 +1,17 @@
+pkgbase = firefox-disable-nova
+	pkgdesc = Turns off the Firefox Nova design, new tab page included, by locking its prefs to false (AutoConfig)
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://aur.archlinux.org/packages/firefox-disable-nova
+	install = firefox-disable-nova.install
+	arch = any
+	license = 0BSD
+	depends = firefox>=162
+	source = disable-nova.js
+	source = disable-nova.cfg
+	source = LICENSE
+	sha256sums = 9b2b3d584c18d2752ba217a5b7e5534cbc1cfb8a4afd463827617ae14f30c317
+	sha256sums = 5a3011186795ab5e6680a66fd71a2a0a6766f33475cca107b0838e82cb9999f0
+	sha256sums = 3485b1b0e916424ccc50cf43996bbadfe8b0e9627e19b218e07b0ae715623e23
+
+pkgname = firefox-disable-nova

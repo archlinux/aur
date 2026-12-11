@@ -1,0 +1,9 @@
+post_install() {
+  echo ":: Restart Firefox (close every window) to turn off the Nova design."
+}
+post_upgrade() {
+  post_install
+}
+post_remove() {
+  echo ":: Restart Firefox (close every window) to turn the Nova design back on."
+}
