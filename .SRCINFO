@@ -1,6 +1,6 @@
 pkgbase = browser360-bin
 	pkgdesc = 360 Browser stable version
-	pkgver = 13.4.1140.88
+	pkgver = 13.4.1140.89
 	pkgrel = 1
 	url = https://browser.360.net/gc/index.html
 	install = browser360.install
@@ -15,11 +15,11 @@ pkgbase = browser360-bin
 	depends = dmidecode
 	depends = libxcrypt-compat
 	depends = libcanberra
-	provides = browser360=13.4.1140.88
+	provides = browser360=13.4.1140.89
 	conflicts = browser360
-	source_aarch64 = browser360-13.4.1140.88-aarch64.deb::https://gedown.360safe.com/gc/browser360-cn-stable_13.4.1140.88-1_arm64.deb
-	sha256sums_aarch64 = a8f84b44c771206f3d5cb4c97183f29af28d2825e55c36d98662513cebcf3f74
-	source_x86_64 = browser360-13.4.1140.88-x86_64.deb::https://gedown.360safe.com/gc/signed_com.360.browser-stable_13.4.1140.88-1_amd64.deb
-	sha256sums_x86_64 = fc9be736386d488272e6b8a92383c9384a897d98816968bede6d90e2373d2475
+	source_aarch64 = browser360-13.4.1140.89-aarch64.deb::https://gedown.360safe.com/gc/browser360-cn-stable_13.4.1140.89-1_arm64.deb
+	sha256sums_aarch64 = 36934dc9e0e777383e31f3a9e748cc9e6624dc486b7863a59eb4eea4c3890095
+	source_x86_64 = browser360-13.4.1140.89-x86_64.deb::https://gedown.360safe.com/gc/signed_com.360.browser-stable_13.4.1140.89-1_amd64.deb
+	sha256sums_x86_64 = 98a4fae3a7cdae1e40358772e7e39b8e22cea082ff720796f57d591f587e6f9f
 
 pkgname = browser360-bin
