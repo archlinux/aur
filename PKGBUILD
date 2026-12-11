@@ -2,7 +2,7 @@
 
 pkgname=python-bitsandbytes
 _name=${pkgname#python-}
-pkgver=0.50.2
+pkgver=0.51.0
 pkgrel=1
 epoch=
 pkgdesc="k-bit optimizers and matrix multiplication routines."
@@ -41,7 +41,7 @@ optdepends=()
 options=('!strip')
 source=("${_name}::git+${url}.git#tag=$pkgver")
 noextract=()
-sha256sums=('8d96a4ad50b62516a60389887f0b89e01beec8a85f7133c216ffdd4b138cea9e')
+sha256sums=('8335579b8df0102c4ca5810601a447244418b17a5f1bffa74b5b6b3cc3a09eb0')
 
 build() {
     cd "${srcdir}/${_name}"
