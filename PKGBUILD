@@ -1,7 +1,6 @@
 # Maintainer: RamazanBerk20 <ramazanberksirin@protonmail.com>
 pkgname=sirinvpn
-# 1.0.0-rc.3 in SemVer: pkgver cannot hold a hyphen, and 1.0.0rc3 sorts before 1.0.0.
-pkgver=1.0.0rc3
+pkgver=1.0.0
 pkgrel=1
 _tag="v${pkgver/rc/-rc.}"
 _srcname="SirinVPN-${_tag#v}"
@@ -28,9 +27,9 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz"
         "sirinvpn-server-x86_64-$pkgver::$url/releases/download/$_tag/sirinvpn-server-x86_64"
         "sirinvpn-server-aarch64-$pkgver::$url/releases/download/$_tag/sirinvpn-server-aarch64")
 # Filled from the published release by scripts/update-aur-checksums.sh.
-sha256sums=('16bb8a320347865cdc5ed1589cdf43c2467429b50404c04c9051c5813ac4e016'
-            'f38ab9351f03e2b7624659ac783db4f5a446cda6f6fd17f8a962ac7099df34c8'
-            '1d68af4c623470f836c1c26b408e7896453c4110880cc09016446c6195b3ffbf')
+sha256sums=('437c9205767c2d5cdfce57b386f57851cc74ccd78db6086c4ec0af8e89cd8e78'
+            'ccf924c9f93d4b40b7465827f30e5895d59f11bea14a47dda78f6e79c72219f1'
+            'c979d1b4ae174bb7bf9c4cc9a69f99530977f051f8f10d8ae1fd03d969015e6f')
 
 prepare() {
   cd "$_srcname"

@@ -1,6 +1,6 @@
 pkgbase = sirinvpn
 	pkgdesc = Self-hosted WireGuard VPN: set up your own VPS and connect your devices
-	pkgver = 1.0.0rc3
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/RamazanBerk20/SirinVPN
 	install = sirinvpn.install
@@ -40,11 +40,11 @@ pkgbase = sirinvpn
 	options = !lto
 	options = !strip
 	options = !debug
-	source = sirinvpn-1.0.0rc3.tar.gz::https://github.com/RamazanBerk20/SirinVPN/archive/refs/tags/v1.0.0-rc.3.tar.gz
-	source = sirinvpn-server-x86_64-1.0.0rc3::https://github.com/RamazanBerk20/SirinVPN/releases/download/v1.0.0-rc.3/sirinvpn-server-x86_64
-	source = sirinvpn-server-aarch64-1.0.0rc3::https://github.com/RamazanBerk20/SirinVPN/releases/download/v1.0.0-rc.3/sirinvpn-server-aarch64
-	sha256sums = 16bb8a320347865cdc5ed1589cdf43c2467429b50404c04c9051c5813ac4e016
-	sha256sums = f38ab9351f03e2b7624659ac783db4f5a446cda6f6fd17f8a962ac7099df34c8
-	sha256sums = 1d68af4c623470f836c1c26b408e7896453c4110880cc09016446c6195b3ffbf
+	source = sirinvpn-1.0.0.tar.gz::https://github.com/RamazanBerk20/SirinVPN/archive/refs/tags/v1.0.0.tar.gz
+	source = sirinvpn-server-x86_64-1.0.0::https://github.com/RamazanBerk20/SirinVPN/releases/download/v1.0.0/sirinvpn-server-x86_64
+	source = sirinvpn-server-aarch64-1.0.0::https://github.com/RamazanBerk20/SirinVPN/releases/download/v1.0.0/sirinvpn-server-aarch64
+	sha256sums = 437c9205767c2d5cdfce57b386f57851cc74ccd78db6086c4ec0af8e89cd8e78
+	sha256sums = ccf924c9f93d4b40b7465827f30e5895d59f11bea14a47dda78f6e79c72219f1
+	sha256sums = c979d1b4ae174bb7bf9c4cc9a69f99530977f051f8f10d8ae1fd03d969015e6f
 
 pkgname = sirinvpn
