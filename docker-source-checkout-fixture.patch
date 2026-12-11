@@ -1,0 +1,18 @@
+--- a/tests/scripts/test_lerobot_env_server.py
++++ b/tests/scripts/test_lerobot_env_server.py
+@@ -202,6 +202,15 @@
+ 
+     monkeypatch.setattr(lerobot_env_server.subprocess, "run", run)
+     monkeypatch.delenv("ENVHUB_IMAGE", raising=False)
++    # This case intentionally simulates a source-checkout Docker launch.
++    # Keep importing the installed wheel, but point its checkout locator
++    # at the copied test fixtures for this case.
++    from pathlib import Path
++
++    checkout = Path(__file__).resolve().parents[2]
++    monkeypatch.setattr(
++        lerobot_env_server.lerobot, "__file__", str(checkout / "src/lerobot/__init__.py")
++    )
+     (tmp_path / "env.py").write_text("")
+     (tmp_path / "envhub.Dockerfile").write_text("FROM python:3.12-slim\n")
+     argv = [

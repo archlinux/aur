@@ -34,6 +34,6 @@
 +_check_hub_dependency()
 +del _check_hub_dependency
 +
- from lerobot.__version__ import __version__
+ from .__version__ import __version__
  
  # Maps optional extras to the CLI entry-points they unlock.
