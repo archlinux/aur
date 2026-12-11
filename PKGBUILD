@@ -1,0 +1,37 @@
+pkgname=bixsync-bin
+pkgver=2.30.11
+pkgrel=1
+pkgdesc='Peer-to-peer local network file synchronization tool'
+arch=('x86_64')
+options=('!debug')
+url='https://bixsync.vercel.app/'
+license=('GPL-3.0-only')
+depends=('glibc' 'gcc-libs')
+source=(
+  "bixsync-linux-x86_64::https://github.com/BIGBEASTISHANK/BixSync/releases/download/v${pkgver}/bixsync-linux-x86_64"
+  "bixsync.png::https://bixsync.vercel.app/BixSync.png"
+  "bixsync.service::https://github.com/BIGBEASTISHANK/BixSync/releases/download/v${pkgver}/bixsync.service"
+  "COPYING::https://raw.githubusercontent.com/BIGBEASTISHANK/BixSync/master/COPYING"
+)
+
+sha256sums=('a1b8c430816c5e29f5ef21581961ad7932c93f5ac5fac5dba3070ae724a58eef'
+            '212c62e393ed579f837717bc4bbd1911120a4f544a708b2ba3a1f4fe82c46f54'
+            'adf9221cc2ce4af4ea50c9a11e10a14015d36a6f7a5db1e8481a28fbb1da62ae'
+            '8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b')
+
+package() {
+  install -Dm755 "${srcdir}/bixsync-linux-x86_64" \
+    "${pkgdir}/opt/bixsync/bixsync-linux-x86_64"
+
+  install -d "${pkgdir}/usr/bin"
+  ln -s /opt/bixsync/bixsync-linux-x86_64 "${pkgdir}/usr/bin/bixsync"
+
+  install -Dm644 "${srcdir}/bixsync.png" \
+    "${pkgdir}/usr/share/pixmaps/bixsync.png"
+
+  install -Dm644 "${srcdir}/bixsync.service" \
+    "${pkgdir}/usr/lib/systemd/user/bixsync.service"
+
+  install -Dm644 "${srcdir}/COPYING" \
+    "${pkgdir}/usr/share/licenses/${pkgname}/COPYING"
+}

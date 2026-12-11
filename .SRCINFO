@@ -1,0 +1,20 @@
+pkgbase = bixsync-bin
+	pkgdesc = Peer-to-peer local network file synchronization tool
+	pkgver = 2.30.11
+	pkgrel = 1
+	url = https://bixsync.vercel.app/
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = glibc
+	depends = gcc-libs
+	options = !debug
+	source = bixsync-linux-x86_64::https://github.com/BIGBEASTISHANK/BixSync/releases/download/v2.30.11/bixsync-linux-x86_64
+	source = bixsync.png::https://bixsync.vercel.app/BixSync.png
+	source = bixsync.service::https://github.com/BIGBEASTISHANK/BixSync/releases/download/v2.30.11/bixsync.service
+	source = COPYING::https://raw.githubusercontent.com/BIGBEASTISHANK/BixSync/master/COPYING
+	sha256sums = a1b8c430816c5e29f5ef21581961ad7932c93f5ac5fac5dba3070ae724a58eef
+	sha256sums = 212c62e393ed579f837717bc4bbd1911120a4f544a708b2ba3a1f4fe82c46f54
+	sha256sums = adf9221cc2ce4af4ea50c9a11e10a14015d36a6f7a5db1e8481a28fbb1da62ae
+	sha256sums = 8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b
+
+pkgname = bixsync-bin
