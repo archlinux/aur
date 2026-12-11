@@ -11,6 +11,7 @@ pkgbase = ttf-didact-gothic-hinted
 	makedepends = python-freetype-py
 	makedepends = fontforge
 	makedepends = ttfautohint
+	makedepends = python-skia-pathops
 	provides = ttf-didact-gothic
 	conflicts = ttf-didact-gothic
 	noextract = font-patcher-3.5.1.zip
