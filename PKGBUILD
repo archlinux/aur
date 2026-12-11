@@ -3,7 +3,7 @@
 pkgname=gogcli-bin
 _internalname=gogcli
 _pkgbin=gog
-pkgver=0.48.3
+pkgver=0.49.0
 pkgrel=1
 pkgdesc="Google Suite CLI: Gmail, GCal, GDrive, GContacts."
 arch=('x86_64' 'aarch64')
@@ -17,10 +17,10 @@ source=("${_internalname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/o
   "${_internalname}-${pkgver}-README.md::https://raw.githubusercontent.com/openclaw/gogcli/v$pkgver/README.md"
   "${_internalname}-${pkgver}-CHANGELOG.md::https://raw.githubusercontent.com/openclaw/gogcli/v$pkgver/CHANGELOG.md")
 sha256sums=('14293556b79940745123d0160c71d27ed0e9fe9b8a848093f3ed78f4853caafe'
-            'ba3ca079c32fee912761678361a05383586ef97358aec3d60e34acfcb11bc3ab'
-            '8f6471b452bd9ecb5dc08e008f94defe7c20b1ce3f60b9f896dd1c58b16b1cf2')
-sha256sums_x86_64=('b39bcf79392def0f6df58d317c78b971dfbc7a3afae2a228b9fb1f675e0419e2')
-sha256sums_aarch64=('f204c043817812652aa2fc0ea07f6c1e704b534abd51a57563815a8a5c732dfb')
+            'ee785aff3dfc8040435d74d85816b7abaa1aa224fd7979a7c03eae168e395754'
+            '765fb794b97c020471efee92d05b30758526b77f7f66bcea592423b18360f1bc')
+sha256sums_x86_64=('f9e382a102ea6e0a4d5138b1f756768f9bc8b08e7d9fd84e22915cbd70ab5244')
+sha256sums_aarch64=('200c935e4d9fdc52106d7e29cdd0a845cfe27a15815cb6a47d9470a204487105')
 source_x86_64=("${_internalname}-${pkgver}-x86_64.tar.gz::$url/releases/download/v$pkgver/${_internalname}_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${_internalname}-${pkgver}-aarch64.tar.gz::$url/releases/download/v$pkgver/${_internalname}_${pkgver}_linux_arm64.tar.gz")
 
