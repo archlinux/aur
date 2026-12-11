@@ -1,6 +1,6 @@
 pkgbase = skriuw-bin
 	pkgdesc = A local-first notes app for writing, journaling, and linking notes together
-	pkgver = 0.56.9
+	pkgver = 0.56.10
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/remcostoeten/skriuw
@@ -14,7 +14,7 @@ pkgbase = skriuw-bin
 	conflicts = skriuw
 	options = !strip
 	options = !emptydirs
-	source = skriuw-0.56.9.deb::https://github.com/remcostoeten/skriuw/releases/download/v2-v0.56.9/Skriuw_0.56.9_amd64.deb
+	source = skriuw-0.56.10.deb::https://github.com/remcostoeten/skriuw/releases/download/v2-v0.56.10/Skriuw_0.56.10_amd64.deb
 	sha256sums = SKIP
 
 pkgname = skriuw-bin
