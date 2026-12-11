@@ -1,6 +1,6 @@
 pkgbase = whsp-cli-bin
 	pkgdesc = End-to-end encrypted push notifications from the terminal: send alerts to your phone from scripts, cron and CI (ntfy alternative)
-	pkgver = 1.4.0
+	pkgver = 1.4.1
 	pkgrel = 1
 	url = https://whsp.dev/
 	arch = x86_64
@@ -16,9 +16,9 @@ pkgbase = whsp-cli-bin
 	conflicts = whsp
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/whsp-dev/whsp/releases/download/v1.4.0/whsp-1.4.0-linux-x64.tar.gz
-	sha256sums_x86_64 = 96b15f216b6a35ba8547c8426b33c3159a39a49fb1a57eb8b01c7ec3fbc198d0
-	source_aarch64 = https://github.com/whsp-dev/whsp/releases/download/v1.4.0/whsp-1.4.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = 7cd042834b3962279198c414d90360f6292f59c7e819416c44ca8bc9e052a07f
+	source_x86_64 = https://github.com/whsp-dev/whsp/releases/download/v1.4.1/whsp-1.4.1-linux-x64.tar.gz
+	sha256sums_x86_64 = dd3a7675de855c312f910bbaf1e95d8cc9a358e0ecf8c66e17aefac87f46794b
+	source_aarch64 = https://github.com/whsp-dev/whsp/releases/download/v1.4.1/whsp-1.4.1-linux-arm64.tar.gz
+	sha256sums_aarch64 = bf38637602c26742aa75671eadf608b918bb5dcfa9642292c6781f2efe35ad69
 
 pkgname = whsp-cli-bin

@@ -1,7 +1,7 @@
 # The whsp command-line client, prebuilt. The source package is `whsp-cli`; whsp-server is never packaged.
 
 pkgname=whsp-cli-bin
-pkgver=1.4.0
+pkgver=1.4.1
 pkgrel=1
 pkgdesc='End-to-end encrypted push notifications from the terminal: send alerts to your phone from scripts, cron and CI (ntfy alternative)'
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ options=('!strip' '!debug')
 _release="https://github.com/whsp-dev/whsp/releases/download/v${pkgver}"
 source_x86_64=("${_release}/whsp-${pkgver}-linux-x64.tar.gz")
 source_aarch64=("${_release}/whsp-${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('96b15f216b6a35ba8547c8426b33c3159a39a49fb1a57eb8b01c7ec3fbc198d0')
-sha256sums_aarch64=('7cd042834b3962279198c414d90360f6292f59c7e819416c44ca8bc9e052a07f')
+sha256sums_x86_64=('dd3a7675de855c312f910bbaf1e95d8cc9a358e0ecf8c66e17aefac87f46794b')
+sha256sums_aarch64=('bf38637602c26742aa75671eadf608b918bb5dcfa9642292c6781f2efe35ad69')
 
 package() {
   local target=x64
