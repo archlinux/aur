@@ -4,7 +4,7 @@ INSTALL_PROGRAM=$(INSTALL) -Dm755
 INSTALL_DATA=$(INSTALL) -Dm644
 bindir=/usr/bin/
 man1dir=/usr/share/man/man1/
-CFLAGS+= -include linux_compat.h
+CFLAGS+= -include linux_compat.h -Wno-unused-result
 
 all: bsdsed
 
