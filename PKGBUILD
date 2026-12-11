@@ -1,7 +1,7 @@
 # Maintainer: Adam Wahab <awahab@busy.beaver.llc>
 
 _name=llama.cpp
-pkgname=${_name//./-}
+pkgname=${_name//./-}-vulkan-git
 pkgver=r13185.62e9a6c569
 pkgrel=1
 pkgdesc='LLM inference in C/C++'
@@ -17,6 +17,7 @@ depends=(
 conflicts=($pkgname ggml)
 provides=($pkgname ggml)
 replaces=(
+  llama-cpp
   llama-cpp-rocm
   llama-cpp-vulkan
 )
