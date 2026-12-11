@@ -12,6 +12,7 @@ pkgbase = ttf-google-sans-hinted
 	makedepends = parallel
 	makedepends = fontforge
 	makedepends = ttfautohint
+	makedepends = python-skia-pathops
 	provides = ttf-google-sans
 	conflicts = ttf-google-sans
 	noextract = GoogleSans-v14.000.zip
