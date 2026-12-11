@@ -21,6 +21,7 @@ pkgbase = strength-coach-for-garmin
 	depends = webkit2gtk-4.1
 	depends = xdg-utils
 	depends = zlib-ng-compat
+	conflicts = strength-coach-for-garmin-git
 	conflicts = garmin-tracker-rs
 	conflicts = strength-tracker-rs
 	replaces = garmin-tracker-rs

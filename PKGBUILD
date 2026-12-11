@@ -16,7 +16,7 @@ sha256sums=(
 depends=('libnotify' 'sudo' 'webkit2gtk-4.1' 'xdg-utils' 'zlib-ng-compat')
 makedepends=('clang' 'just' 'llvm' 'mold' 'npm' 'pnpm' 'python-toml' 'python-yaml' 'rust>=1:1.100' 'sccache')
 
-conflicts=('garmin-tracker-rs' 'strength-tracker-rs')
+conflicts=("${pkgname}-git" 'garmin-tracker-rs' 'strength-tracker-rs')
 replaces=('garmin-tracker-rs' 'strength-tracker-rs')
 
 install=${pkgname}.install
