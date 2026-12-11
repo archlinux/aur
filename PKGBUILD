@@ -7,7 +7,7 @@
 # at the same time. For a build-from-source VCS package, see
 # tutabridge-desktop-git.
 pkgname=tutabridge-desktop-bin
-pkgver=0.2.0rc3
+pkgver=0.2.0rc4
 pkgrel=1
 pkgdesc="Local IMAP/SMTP bridge for Tuta encrypted email (prebuilt desktop app)"
 arch=('x86_64')
@@ -23,11 +23,11 @@ conflicts=('tutabridge-desktop')
 # as tutabridge-desktop-git-debug, so switching between -bin and -git would
 # fail.
 options=(!debug)
-_tag=v0.2.0-rc.3
+_tag=v0.2.0-rc.4
 source=("TutaBridge-$pkgver.deb::$url/releases/download/$_tag/TutaBridge-Linux.deb"
         "LICENSE::https://raw.githubusercontent.com/spartanz51/tutabridge/$_tag/LICENSE")
 noextract=("TutaBridge-$pkgver.deb")
-sha256sums=('2b57087564ad451983fc6fb63a45d156f3241ac136c67bd2c4bd1fd07ecff3d5'
+sha256sums=('6cefe8633b7be932c97d64f5d64f5396e91016c0af2400efde37aaede2439927'
             '947215ddc328843b76022d5b77e1ca3b1152301778d33e24491e5064e92fc6cf')
 
 package() {
