@@ -1,26 +1,24 @@
 pkgbase = xterminal-bin
 	pkgdesc = Not only powerful SSH tools, but also local consoles, and more coming soon.(Prebuilt version.Use system-wide electron)不仅是强大的SSH工具,更提供本地控制台,以及更多即将推出的开发相关功能.
-	pkgver = 5.8.6
+	pkgver = 5.12.18
 	pkgrel = 1
 	url = https://www.xterminal.cn/
 	arch = aarch64
 	arch = x86_64
 	license = LicenseRef-custom
-	makedepends = asar
-	makedepends = nodejs
-	depends = electron40
-	provides = xterminal=5.8.6
+	provides = xterminal=5.12.18
 	conflicts = xterminal
 	options = !emptydirs
 	source = LICENSE.html
-	source = safe_extract_asar.js
+	source = xterminal.js
 	source = xterminal.sh
 	sha256sums = 8d08a959e0086a206ef3454cc0fc323454c73609cd764f102d8d2d076dafa0af
-	sha256sums = a273949f3f2352eb4c4347717b5330695ef3c155c687f19064af628ab47a9cda
-	sha256sums = a774c2f54fbbeeaac3cefc0f7250796d30c86d27f0fd40b7eaf9c0fdb021623d
-	source_aarch64 = xterminal-5.8.6-aarch64.rpm::https://cdn-cn.xterminal.cn/downloads/XTerminal-5.8.6-linux-aarch64.rpm
-	sha256sums_aarch64 = a8acc2b2aeb97f0c163b8b212f29d09cb030653ee084f416d69b805f28dc9418
-	source_x86_64 = xterminal-5.8.6-x86_64.rpm::https://cdn-cn.xterminal.cn/downloads/XTerminal-5.8.6-linux-x86_64.rpm
-	sha256sums_x86_64 = a89c9dbd14ac8323a45b040851a67537825e94345de2e29cf28283a0d4591753
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = xterminal-5.12.18-aarch64.deb::https://cdn-cn.xterminal.cn/downloads/XTerminal-5.12.18-linux-arm64.deb
+	sha256sums_aarch64 = 411cd19650842d39f21e0c4e0ea1b16fb4459272393f8cb449730f4131a33732
+	source_x86_64 = xterminal-5.12.18-x86_64.deb::https://cdn-cn.xterminal.cn/downloads/XTerminal-5.12.18-linux-amd64.deb
+	sha256sums_x86_64 = 7d79c472764f9bb2df474ec0c11b7ff59265d8a5bc91d8ed5683738367c5d458
 
 pkgname = xterminal-bin
+	depends = electron
