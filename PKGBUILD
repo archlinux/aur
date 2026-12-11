@@ -1,13 +1,14 @@
 # Maintainer: tak0dan
 pkgname=uni-pkg-git
-pkgver=0.8.2
+pkgver=0.8.3
 pkgrel=1
 pkgdesc="UNI: one engine for native package managers and extra sources, with a command line, a catalogue, add-ons and widgets"
 arch=('any')
 url="https://github.com/tak0dan/UNI-pkg-manager"
 license=('GPL-3.0-or-later')
 depends=('python' 'python-rapidfuzz' 'python-rich' 'polkit' 'libarchive')
-optdepends=('sunshine-store: the store on top of UNI, as a window and in the terminal')
+optdepends=('sunshine-store: the store on top of UNI, as a window and in the terminal'
+            'suspcheck: checks every AUR recipe UNI builds for malware, sanctioned sources and maintainer alerts')
 makedepends=('git' 'python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 provides=("uni-pkg=${pkgver%.r*}")       # the engine's own version, without the development suffix
 conflicts=('uni-pkg')
