@@ -1,6 +1,6 @@
 # Maintainer: Cristo Cola <hello@argyrolabs.com>
 pkgname=fast-folder
-pkgver=3.22.0
+pkgver=3.22.1
 pkgrel=1
 pkgdesc="Template-driven project folder generator with a guided TUI and CLI (fastf)"
 arch=(x86_64)
@@ -9,7 +9,7 @@ license=(MIT)
 depends=(gcc-libs)
 makedepends=(cargo)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('45dd25df0b408fe2c6e28e7b0657c659a1a2aa4d4564579bc3667a3f240ec4d3')
+sha256sums=('d9b5365dfca08c6a57e028e01fa35b35ef3e64e278a8bf073d3e96d54be9e7cb')
 
 prepare() {
   cd "$pkgname-$pkgver"

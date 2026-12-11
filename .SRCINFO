@@ -1,13 +1,13 @@
 pkgbase = fast-folder
 	pkgdesc = Template-driven project folder generator with a guided TUI and CLI (fastf)
-	pkgver = 3.22.0
+	pkgver = 3.22.1
 	pkgrel = 1
 	url = https://github.com/cristocola/fast-folder
 	arch = x86_64
 	license = MIT
 	makedepends = cargo
 	depends = gcc-libs
-	source = fast-folder-3.22.0.tar.gz::https://github.com/cristocola/fast-folder/archive/refs/tags/v3.22.0.tar.gz
-	sha256sums = 45dd25df0b408fe2c6e28e7b0657c659a1a2aa4d4564579bc3667a3f240ec4d3
+	source = fast-folder-3.22.1.tar.gz::https://github.com/cristocola/fast-folder/archive/refs/tags/v3.22.1.tar.gz
+	sha256sums = d9b5365dfca08c6a57e028e01fa35b35ef3e64e278a8bf073d3e96d54be9e7cb
 
 pkgname = fast-folder
