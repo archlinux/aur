@@ -1,14 +1,14 @@
-# Maintainer: sorou <contact@sorou.tech>
+# Maintainer: sorou <contact at sorou dot tech>
 pkgname=himalaya-mcp
 pkgver=2.2.2
-pkgrel=2
+pkgrel=3
 pkgdesc="MCP server and Claude Code plugin for email access through the himalaya CLI"
 arch=('any')
 url="https://github.com/Data-Wise/himalaya-mcp"
 license=('MIT')
 depends=('nodejs>=22' 'himalaya')
 makedepends=('npm')
-optdepends=('xclip: clipboard tool for X11 desktops' 'wl-clipboard: Clipboard tools for Wayland desktops')
+optdepends=('xclip: clipboard tool for X11 desktops')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz" "UPSTREAM_LICENSE")
 sha256sums=('f85d60cfb6b9a08350806625683105e0214fd1abe74bdcefdc64393762787703'
   '52ef7ca48ba411603f76a2cb203cff0be8b15810e72699d5d7fd5b9d1aa4744f')
@@ -34,6 +34,6 @@ package() {
   install -d "$pkgdir/usr/bin"
   ln -s "/usr/lib/$pkgname/dist/cli/index.js" "$pkgdir/usr/bin/$pkgname"
   install -Dm644 man/man1/*.1 -t "$pkgdir/usr/share/man/man1/"
-  install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/README.md"
-  install -Dm644 "$srcdir/UPSTREAM_LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/"
+  install -Dm644 "$srcdir/UPSTREAM_LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
