@@ -1,6 +1,6 @@
 pkgbase = lunar-client-bin
 	pkgdesc = All-in-one modpack with mods, settings and cosmetics for all Minecraft versions (upstream AppImage)
-	pkgver = 3.8.6
+	pkgver = 3.8.7
 	pkgrel = 1
 	url = https://lunarclient.com
 	arch = x86_64
@@ -42,7 +42,7 @@ pkgbase = lunar-client-bin
 	conflicts = lunarclient
 	options = !strip
 	options = !debug
-	source = lunarclient-3.8.6.AppImage::https://launcher-releases.lunarclientprod.com/master/6e18b5a4f4ebbd4c7ecff572f1700cedce1f248bcb157adce5ec49be9e081a23/Lunar%20Client-3.8.6-ow.AppImage
-	sha256sums = b10fb2ad6ac967949b1e6ba7be91a15a5cf97e16c240c3210b5067057b80eaf5
+	source = lunarclient-3.8.7.AppImage::https://launcher-releases.lunarclientprod.com/master/6e18b5a4f4ebbd4c7ecff572f1700cedce1f248bcb157adce5ec49be9e081a23/Lunar%20Client-3.8.7-ow.AppImage
+	sha256sums = c61d92f9ee7c152896955fe0ae130f15fba43d41289ae153ccfb7eef9892d26a
 
 pkgname = lunar-client-bin
