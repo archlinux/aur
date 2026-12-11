@@ -4,7 +4,7 @@
 # aur-publish.yml) does that on every release; see packaging/aur/README.md to
 # render it by hand.
 pkgname=grunden-work-beta-bin
-pkgver=0.18.4
+pkgver=0.18.5
 pkgrel=1
 pkgdesc="Grunden Cowork Beta desktop - sovereign AI workbench (prebuilt release)"
 arch=('x86_64')
@@ -19,7 +19,7 @@ provides=('grunden-work-beta')
 options=('!strip')
 source=("$pkgname-$pkgver.tar.gz::https://work.grunden.ai/installers/beta/grunden-work-beta-linux-x64-$pkgver.tar.gz"
         "$pkgname-$pkgver.tar.gz.asc::https://work.grunden.ai/installers/beta/grunden-work-beta-linux-x64-$pkgver.tar.gz.asc")
-sha256sums=('bb7c4412078430214c7f08f4140db0e7cdb62e77801758b817c1473fd9aeeeb8'
+sha256sums=('7ba0bb409070912f54754acf5f019d718e00e1489dd5742d3b259e6433a5f9fd'
             'SKIP')
 # Grunden's Linux release key (ADR 0123 Amendment 2); makepkg refuses a tarball
 # whose signature it cannot check against it. The key is also in this
