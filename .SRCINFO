@@ -1,23 +1,22 @@
 pkgbase = hexgui
 	pkgdesc = SGF editor and engine client for the board game Hex
-	pkgver = 0.9.3
-	pkgrel = 2
-	url = http://sourceforge.net/p/benzene/hexgui
-	install = hexgui.install
+	pkgver = 0.9.4
+	pkgrel = 1
+	url = https://github.com/apetresc/hexgui
 	arch = any
-	license = GPL3
+	license = GPL-3.0-or-later
 	makedepends = apache-ant
 	makedepends = java-environment
 	depends = bash
+	depends = hicolor-icon-theme
 	depends = java-runtime
-	source = https://github.com/apetresc/hexgui/archive/v0.9.3.tar.gz
+	source = hexgui-0.9.4.tar.gz::https://github.com/apetresc/hexgui/archive/v0.9.4.tar.gz
 	source = hexgui
 	source = hexgui.xml
 	source = hexgui.desktop
-	md5sums = 99ae008ed53249524bd3fe1c561e3a58
-	md5sums = 77035cf26c8a2e4c656ad874b44ccf29
-	md5sums = df0600845bfe27c7f5775f274ee12202
-	md5sums = 5f37d97676904740e1d05a60a8ca6375
+	sha256sums = 902ebcdf46ac9b90fec6ebd2e24e8d12f2fb291ea4ef711abe407f13c4301eb8
+	sha256sums = 950ac59d2141b358a372cfac4b5c6f9b99517456c23248bc83f4d3636f7a9c4c
+	sha256sums = a488ef41b6bdd288730a5140a6593aeb7e405b0d6f707d2c49ae35fc5a918d80
+	sha256sums = 7692f1abec5af5e55ceaf769b61dcc43f81a744483b9b604bb6da8bb2e76e153
 
 pkgname = hexgui
-
