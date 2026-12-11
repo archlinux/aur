@@ -1,0 +1,18 @@
+pkgbase = tsui-git
+	pkgdesc = An (experimental) elegant TUI for configuring tailscale
+	pkgver = 0.2.0.r10.g2018695
+	pkgrel = 1
+	url = https://github.com/neuralink/tsui
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = git
+	makedepends = go
+	depends = glibc
+	depends = libx11
+	provides = tsui
+	conflicts = tsui
+	source = git+https://github.com/neuralink/tsui.git
+	sha256sums = SKIP
+
+pkgname = tsui-git
