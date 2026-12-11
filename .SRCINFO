@@ -1,0 +1,18 @@
+pkgbase = rezo
+	pkgdesc = Your Resolve workflow assistant
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://pypi.org/project/rezo/
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = tk
+	depends = python-pandas
+	source = https://files.pythonhosted.org/packages/source/r/rezo/rezo-0.3.0.tar.gz
+	sha256sums = b8a900bcbcbf869e30d7e2afa3fc1bd0f7045e6133d7acbaceca5ab38409b21b
+
+pkgname = rezo
