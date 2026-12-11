@@ -2,7 +2,7 @@
 # depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) from Freebuff 0.0.211 amd64 deb, resolved against core+extra 2026-12-11
 pkgname=freebuff-desktop-bin
 pkgver=0.0.211
-pkgrel=1
+pkgrel=2
 pkgdesc="Desktop app for the Freebuff coding agent"
 arch=('x86_64')
 url="https://freebuff.com"
@@ -44,7 +44,11 @@ optdepends=('dunst: notification daemon for sessions without one'
             'kwallet: org.freedesktop.secrets KDE Secret Service provider'
             'plasma-desktop: org.kde.StatusNotifierItem tray host on KDE Plasma'
             'waybar: org.kde.StatusNotifierItem tray host on wlroots compositors'
-            'xdg-desktop-portal: org.freedesktop.portal.FileChooser file dialogs, screen cast and settings')
+            'xdg-desktop-portal: org.freedesktop.portal.FileChooser file dialogs, screen cast and settings'
+            'xdg-desktop-portal-gtk: FileChooser portal backend on GTK desktops'
+            'xdg-desktop-portal-kde: FileChooser and ScreenCast portal backend on KDE Plasma'
+            'xdg-desktop-portal-gnome: FileChooser and ScreenCast portal backend on GNOME'
+            'xdg-desktop-portal-wlr: ScreenCast portal backend on wlroots compositors')
 options=('!strip' '!debug')
 makedepends=('xz')
 source=("Freebuff-${pkgver}-linux-amd64.deb::https://github.com/CodebuffAI/codebuff-community/releases/download/freebuff-desktop-v${pkgver}/Freebuff-${pkgver}-linux-amd64.deb"
