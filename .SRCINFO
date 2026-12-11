@@ -1,10 +1,10 @@
 pkgbase = tui-secure
 	pkgdesc = Terminal UI for auditing Linux machine security posture
 	pkgver = 1.0.0
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/tui-tools/tui-secure
 	arch = x86_64
-	groups = tui-tools
+	groups = tui-suite
 	license = MIT
 	makedepends = go>=1.27
 	depends = glibc
