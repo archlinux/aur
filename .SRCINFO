@@ -1,31 +1,37 @@
 pkgbase = mycel
 	pkgdesc = A Typst-native workspace for notes and documents
-	pkgver = 0.3.0
+	pkgver = 0.1.0
 	pkgrel = 1
+	epoch = 1
 	url = https://github.com/getmycel/mycel
 	arch = x86_64
 	license = AGPL-3.0-or-later
 	makedepends = bun
 	makedepends = cargo
-	makedepends = rust-wasm
-	makedepends = wasm-bindgen
+	makedepends = git
 	depends = cairo
-	depends = dbus
-	depends = gdk-pixbuf2
+	depends = fontconfig
 	depends = glib2
 	depends = glibc
-	depends = gtk3
+	depends = graphene
+	depends = gtk4
+	depends = harfbuzz
 	depends = hicolor-icon-theme
 	depends = libgcc
-	depends = libsoup3
-	depends = wayland
-	depends = webkit2gtk-4.1
-	depends = xdg-desktop-portal
+	depends = pango
 	optdepends = xdg-desktop-portal-kde: native file dialogs on KDE Plasma
 	optdepends = xdg-desktop-portal-gnome: native file dialogs on GNOME
 	optdepends = xdg-desktop-portal-gtk: file dialogs on other desktops
+	noextract = nsh-0.9.0.tar.gz
 	options = !lto
-	source = mycel-0.3.0.tar.gz::https://github.com/getmycel/mycel/archive/refs/tags/v0.3.0.tar.gz
-	sha256sums = 0217349d58a3b961511e3020e48b77a299dbee8670a7486f698b58808119920e
+	options = !debug
+	source = mycel::git+https://github.com/getmycel/mycel.git#tag=v0.1.0
+	source = mycel-core::git+https://github.com/getmycel/mycel-core.git#commit=02fba8b6e4ee4449986710e812638fc32a21b2c4
+	source = nsh-0.9.0.tar.gz::https://github.com/longbridge/nsh/releases/download/v0.9.0/nsh-linux-x86_64.tar.gz
+	source = nsh-vue::git+https://github.com/Snoozyman/nsh-vue.git#tag=v0.1.4
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = d6fd87bed647299bafbe81da9b1f5d65a035e4c8af420a237c285cbd632cd200
+	sha256sums = SKIP
 
 pkgname = mycel
