@@ -11,7 +11,7 @@ _appname=${_cratename}
 pkgname=${_cratename}
 pkgdesc="Mirror and control Android devices in your terminal"
 
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 _pkgvername=${pkgver}
 
@@ -29,7 +29,7 @@ provides=("${_appname}")
 conflicts=("${_pkgname}")
 
 source=("${_pkgname}-${_pkgvername}.crate::https://crates.io/api/v1/crates/${_cratename}/${_pkgvername}/download")
-sha256sums=('c428f1fce857d15edd8a22052ed8e6b379eb9022362db15f3a77f13686ea7ecb')
+sha256sums=('86e3bc42d28449724ef7865329e2e55efb682c778add59daad78b0e8f81808ea')
 
 
 build() {
