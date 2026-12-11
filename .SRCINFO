@@ -1,0 +1,16 @@
+pkgbase = tui-cert
+	pkgdesc = Terminal UI for TLS certificates, local CAs, and expiry checks
+	pkgver = 1.1.1
+	pkgrel = 1
+	url = https://github.com/tui-tools/tui-cert
+	arch = x86_64
+	groups = tui-tools
+	license = MIT
+	makedepends = go>=1.27
+	depends = glibc
+	options = !strip
+	options = !debug
+	source = tui-cert-1.1.1.tar.gz::https://github.com/tui-tools/tui-cert/archive/refs/tags/v1.1.1.tar.gz
+	sha256sums = 166c7ac6db8772895172e6e36ce40ef3d5bb9996296a9e0001edcdcf642e8b5b
+
+pkgname = tui-cert
