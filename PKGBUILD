@@ -2,7 +2,7 @@
 
 pkgname=python-babelfont
 _pyname=${pkgname#python-}
-pkgver=3.2.1
+pkgver=3.2.2
 pkgrel=1
 pkgdesc='Interrogate and manipulate UFO, TTF and OTF fonts with a common interface'
 arch=(any)
@@ -18,7 +18,7 @@ makedepends=(python-{build,installer,wheel}
              python-setuptools-scm)
 _archive="$_pyname-$pkgver"
 source=("https://files.pythonhosted.org/packages/source/${_pyname::1}/$_pyname/$_archive.tar.gz")
-sha256sums=('f58b35438685cf73e00d74186f5032910127dbe1bd016b92f2de842bd85caca4')
+sha256sums=('1897e8c4783263b8db66caf087a4fdf06c2dcd039b1a349cc5bf9598df914ad6')
 
 build() {
 	cd "$_archive"
