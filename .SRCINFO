@@ -1,6 +1,6 @@
 pkgbase = catwalk-bin
 	pkgdesc = 🐈 A collection of LLM inference providers and models
-	pkgver = 3.7.8
+	pkgver = 3.7.9
 	pkgrel = 1
 	url = https://github.com/charmbracelet/catwalk
 	arch = x86_64
@@ -8,13 +8,13 @@ pkgbase = catwalk-bin
 	license = MIT
 	provides = catwalk
 	conflicts = catwalk
-	source = README-3.7.8.md::https://raw.githubusercontent.com/charmbracelet/catwalk/v3.7.8/README.md
-	source = LICENSE-3.7.8::https://raw.githubusercontent.com/charmbracelet/catwalk/v3.7.8/LICENSE
+	source = README-3.7.9.md::https://raw.githubusercontent.com/charmbracelet/catwalk/v3.7.9/README.md
+	source = LICENSE-3.7.9::https://raw.githubusercontent.com/charmbracelet/catwalk/v3.7.9/LICENSE
 	sha256sums = 3d3dfd93e5b340282fc0c99c9b36fe95fab5e79a3c52d560ab78c180f7d2662e
 	sha256sums = 8a77c755a1d1fbdc932e86f0449549121820b6f4cc1234b12fcfc8d38013c1de
-	source_x86_64 = catwalk-x86_64-3.7.8.tgz::https://github.com/charmbracelet/catwalk/releases/download/v3.7.8/catwalk_3.7.8_linux_amd64.tar.gz
-	sha256sums_x86_64 = 1ced4fa8d076b0db6b826e53b35ae19398e16b4ce6d09d65cdce996b2f155bca
-	source_aarch64 = catwalk-aarch64-3.7.8.tgz::https://github.com/charmbracelet/catwalk/releases/download/v3.7.8/catwalk_3.7.8_linux_arm64.tar.gz
-	sha256sums_aarch64 = f9ab8a52987eceb909144275cb1f170948075be794efa21f8f8f649fe289b5a6
+	source_x86_64 = catwalk-x86_64-3.7.9.tgz::https://github.com/charmbracelet/catwalk/releases/download/v3.7.9/catwalk_3.7.9_linux_amd64.tar.gz
+	sha256sums_x86_64 = 87997f67cbb07d715dabcf6989d10f22bff5aa243152d1573476c3d1129347ce
+	source_aarch64 = catwalk-aarch64-3.7.9.tgz::https://github.com/charmbracelet/catwalk/releases/download/v3.7.9/catwalk_3.7.9_linux_arm64.tar.gz
+	sha256sums_aarch64 = f099a1b134fd9a70e2cee4779fb719dce91b8025458c35a19737c0fd8a8e20ff
 
 pkgname = catwalk-bin
