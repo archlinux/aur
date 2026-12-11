@@ -2,12 +2,13 @@
 
 pkgname=tui-router
 pkgver=0.5.0
-pkgrel=1
+pkgrel=3
 pkgdesc="Terminal UI for Linux router interfaces, routing, NAT, and WireGuard"
 arch=('x86_64')
 url="https://github.com/tui-tools/tui-router"
 license=('MIT')
-groups=('tui-tools')
+groups=('tui-suite')
+groups=('tui-suite')
 depends=('glibc')
 makedepends=('go>=1.27')
 optdepends=(

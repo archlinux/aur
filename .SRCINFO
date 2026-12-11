@@ -1,10 +1,10 @@
 pkgbase = tui-router
 	pkgdesc = Terminal UI for Linux router interfaces, routing, NAT, and WireGuard
 	pkgver = 0.5.0
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/tui-tools/tui-router
 	arch = x86_64
-	groups = tui-tools
+	groups = tui-suite
 	license = MIT
 	makedepends = go>=1.27
 	depends = glibc
