@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=lakekeeper
-pkgver=0.15.2
+pkgver=0.15.3
 pkgrel=1
 pkgdesc='Apache Iceberg REST catalog'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ _swaggerui=5.17.14
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         "swagger-ui-${_swaggerui}.zip::https://github.com/swagger-api/swagger-ui/archive/refs/tags/v${_swaggerui}.zip")
 noextract=("swagger-ui-${_swaggerui}.zip")
-sha256sums=('fc4345f29ce68fe2359732b2234dbfe46c08b96201f05251cb2b42b1d229fa5a'
+sha256sums=('57c97268ee65e7ff88ac0f98ddd536c10c221e67f89d880c3d12b6bb1939c455'
             '481244d0812097b11fbaeef79f71d942b171617f9c9f9514e63acbe13e71ccdc')
 
 prepare() {

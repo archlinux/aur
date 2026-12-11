@@ -1,6 +1,6 @@
 pkgbase = lakekeeper
 	pkgdesc = Apache Iceberg REST catalog
-	pkgver = 0.15.2
+	pkgver = 0.15.3
 	pkgrel = 1
 	url = https://github.com/lakekeeper/lakekeeper
 	install = lakekeeper.install
@@ -17,9 +17,9 @@ pkgbase = lakekeeper
 	depends = openssl
 	noextract = swagger-ui-5.17.14.zip
 	options = !lto
-	source = lakekeeper-0.15.2.tar.gz::https://github.com/lakekeeper/lakekeeper/archive/refs/tags/v0.15.2.tar.gz
+	source = lakekeeper-0.15.3.tar.gz::https://github.com/lakekeeper/lakekeeper/archive/refs/tags/v0.15.3.tar.gz
 	source = swagger-ui-5.17.14.zip::https://github.com/swagger-api/swagger-ui/archive/refs/tags/v5.17.14.zip
-	sha256sums = fc4345f29ce68fe2359732b2234dbfe46c08b96201f05251cb2b42b1d229fa5a
+	sha256sums = 57c97268ee65e7ff88ac0f98ddd536c10c221e67f89d880c3d12b6bb1939c455
 	sha256sums = 481244d0812097b11fbaeef79f71d942b171617f9c9f9514e63acbe13e71ccdc
 
 pkgname = lakekeeper
