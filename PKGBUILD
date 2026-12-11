@@ -20,8 +20,8 @@ source=(
 source_x86_64=("Steam++_${pkgver}_x86_64.tar.gz::https://github.com/BeyondDimension/SteamTools/releases/download/${_tag}/Steam++_v${_tag}_linux_x64.tgz")
 source_aarch64=("Steam++_${pkgver}_aarch64.tar.gz::https://github.com/BeyondDimension/SteamTools/releases/download/${_tag}/Steam++_v${_tag}_linux_arm64.tgz")
 sha256sums=('50cfc2d50271e97d818004f1777826cedd666a16014bd08b288cdd35e3d47fb1'
-            '2dbf57bb3cfbc45f3307f2db63ae86907364044b81137f2592363cd120da4f3e'
-            'd5c6aa889c75750735c6629a8fd614af620a3dc8b073d018fb19ee7bf8dcdcd3'
+            'e23d17e3e81604b3512cd86423bad261065e2f3a575d8304c41971dfab44b97e'
+            '7363db04a480f84e0a06de64fd5558fc51b6863f4b50abc05f184deddd20a1d6'
             'da96b337ef8f79f170fb5976dffee4c52ecf5bc842e3dac9d8479a198887b8b1')
 sha256sums_x86_64=('56725757e5e0b30164959f28f38966a7d622ace17f10b679e0e16d71a4dadbfc')
 sha256sums_aarch64=('57addf1c84af557d8e4ff0f6f0f25250f9434c491c8c186ef21f69df1002a871')
@@ -45,29 +45,29 @@ package(){
     # See ./src/BD.WTTS.Client.Avalonia.App/BD.WTTS.Client.Avalonia.App.csproj#L8
     local -r _appid=net.steampp.app
 
-    mkdir -p "${pkgdir}/usr/lib/watt-toolkit" "${pkgdir}/usr/bin"
+    mkdir -p "${pkgdir}/opt/watt-toolkit" "${pkgdir}/usr/bin"
     # Keep the upstream layout: start from 3.2.0, the accelerator validates
     # <app>/dotnet/dotnet, <app>/assemblies/Steam++.dll and
     # <app>/modules/Accelerator/Steam++.Accelerator at startup.
-    cp -a --no-preserve=ownership -t "${pkgdir}/usr/lib/watt-toolkit" \
+    cp -a --no-preserve=ownership -t "${pkgdir}/opt/watt-toolkit" \
         "${srcdir}/assemblies" "${srcdir}/dotnet" "${srcdir}/modules" \
         "${srcdir}/native" "${srcdir}/Icons" "${srcdir}/script"
     # The upstream tarball ships files as 0700; normalize modes.
-    find "${pkgdir}/usr/lib/watt-toolkit" -type d -exec chmod 755 {} +
-    find "${pkgdir}/usr/lib/watt-toolkit" -type f -exec chmod 644 {} +
+    find "${pkgdir}/opt/watt-toolkit" -type d -exec chmod 755 {} +
+    find "${pkgdir}/opt/watt-toolkit" -type f -exec chmod 644 {} +
     # Restore the executable bit only on the files that need it.
-    chmod 755 "${pkgdir}/usr/lib/watt-toolkit/dotnet/dotnet"
-    find "${pkgdir}/usr/lib/watt-toolkit/dotnet" -maxdepth 1 -type f -name 'dnx' -exec chmod 755 {} +
-    find "${pkgdir}/usr/lib/watt-toolkit/dotnet" -type f -name 'createdump' -exec chmod 755 {} +
-    find "${pkgdir}/usr/lib/watt-toolkit/script" -type f -name '*.sh' -exec chmod 755 {} +
-    find "${pkgdir}/usr/lib/watt-toolkit/modules" -type f -name 'Steam++.*' -exec chmod 755 {} +
+    chmod 755 "${pkgdir}/opt/watt-toolkit/dotnet/dotnet"
+    find "${pkgdir}/opt/watt-toolkit/dotnet" -maxdepth 1 -type f -name 'dnx' -exec chmod 755 {} +
+    find "${pkgdir}/opt/watt-toolkit/dotnet" -type f -name 'createdump' -exec chmod 755 {} +
+    find "${pkgdir}/opt/watt-toolkit/script" -type f -name '*.sh' -exec chmod 755 {} +
+    find "${pkgdir}/opt/watt-toolkit/modules" -type f -name 'Steam++.*' -exec chmod 755 {} +
     # Strip only the app native libs, never the bundled runtime
-    find "${pkgdir}/usr/lib/watt-toolkit" -type f -name '*.so' ! -path '*/dotnet/*' -exec strip $STRIP_SHARED {} +
+    find "${pkgdir}/opt/watt-toolkit" -type f -name '*.so' ! -path '*/dotnet/*' -exec strip $STRIP_SHARED {} +
     install -Dm644 "${srcdir}/Icons/Watt-Toolkit.png" "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${_appid}.png"
-    install -Dm755 "${srcdir}/environment_check.sh" "${pkgdir}/usr/lib/watt-toolkit/script/environment_check.sh"
+    install -Dm755 "${srcdir}/environment_check.sh" "${pkgdir}/opt/watt-toolkit/script/environment_check.sh"
     install -Dm644 "${srcdir}/set-cap.hook" "${pkgdir}/usr/share/libalpm/hooks/watt-toolkit-set-cap.hook"
     install -Dm644 "${srcdir}/watt-toolkit.desktop" "${pkgdir}/usr/share/applications/${_appid}.desktop"
     # Steam++.sh is required by https://github.com/BeyondDimension/SteamTools/issues/3403
-    install -Dm755 "${srcdir}/watt-toolkit" "${pkgdir}/usr/lib/watt-toolkit/Steam++.sh"
-    ln -srfv "$pkgdir/usr/lib/watt-toolkit/Steam++.sh" "$pkgdir/usr/bin/watt-toolkit"
+    install -Dm755 "${srcdir}/watt-toolkit" "${pkgdir}/opt/watt-toolkit/Steam++.sh"
+    ln -srfv "$pkgdir/opt/watt-toolkit/Steam++.sh" "$pkgdir/usr/bin/watt-toolkit"
 }
