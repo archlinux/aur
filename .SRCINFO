@@ -1,6 +1,6 @@
 pkgbase = api-fox-bin
 	pkgdesc = Apifox API documentation, debugging, mocking, and automated testing tool
-	pkgver = 2.8.55
+	pkgver = 2.8.57
 	pkgrel = 1
 	url = https://apifox.com
 	arch = x86_64
@@ -38,17 +38,17 @@ pkgbase = api-fox-bin
 	depends = xdg-utils
 	optdepends = java-runtime: run the bundled Java database executors
 	optdepends = libappindicator-gtk3: system tray icon support
-	provides = apifox=2.8.55
+	provides = apifox=2.8.57
 	conflicts = apifox
 	conflicts = apifox-bin
 	conflicts = apifox-appimage
-	noextract = apifox-2.8.55-1-x86_64.zip
-	noextract = apifox-2.8.55-1-aarch64.zip
+	noextract = apifox-2.8.57-1-x86_64.zip
+	noextract = apifox-2.8.57-1-aarch64.zip
 	options = !debug
 	options = !strip
-	source_x86_64 = apifox-2.8.55-1-x86_64.zip::https://file-assets.apifox.com/download/Apifox-linux-deb-latest.zip?version=2.8.55
-	sha256sums_x86_64 = 4971e4b2bf471a5158e0880be3e9409269ab5a8ea0a1d10ccc9710c761e9648e
-	source_aarch64 = apifox-2.8.55-1-aarch64.zip::https://file-assets.apifox.com/download/Apifox-linux-arm64-deb-latest.zip?version=2.8.55
-	sha256sums_aarch64 = 136fa5003d705b4f7c362e1aeac66b6f31af46c57a6ebdc2030b3d30675ffb9f
+	source_x86_64 = apifox-2.8.57-1-x86_64.zip::https://file-assets.apifox.com/download/Apifox-linux-deb-latest.zip?version=2.8.57
+	sha256sums_x86_64 = 732874650222b21dc6851da84add6fbdec6f3ceb8fd3ffb068533723719bfe53
+	source_aarch64 = apifox-2.8.57-1-aarch64.zip::https://file-assets.apifox.com/download/Apifox-linux-arm64-deb-latest.zip?version=2.8.57
+	sha256sums_aarch64 = cc0b14b3c381cf8ec87e2cb30159392f2b21067cef0700aab749c56a98bcd4a4
 
 pkgname = api-fox-bin
