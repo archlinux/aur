@@ -3,7 +3,7 @@
 _Name="Lerc"
 _pkgname="${_Name,,}"
 pkgname="${_pkgname}-bin"
-pkgver=4.3.0
+pkgver=4.3.1
 pkgrel=1
 pkgdesc="Limited Error Raster Compression library"
 arch=(
@@ -33,8 +33,8 @@ source=(
   "${url}/archive/refs/tags/v${pkgver}/${_pkgsrc}.tar.gz"
   "${_pkgsrc}-all.zip::${url}/releases/download/v${pkgver}/bin.zip"
 )
-sha256sums=('28d74992e0bc0f13ecdda1dd9ca3b40b1a87009369b9ec5a599853f6f311fee7'
-            '8afec44ed9ebd5667ac1194e4da9de02edea283bad556ae7d1082bd50601f4c0')
+sha256sums=('38daedd29f8ad4648fe7176a5a0a846b6b9472d26ada08c626dde899cece0806'
+            '0955bcfbc37b3c723115ca40af1ce154795f2873d5fcb476d4d6c59a8eda4422')
 
 prepare() {
   cd "${srcdir}"
@@ -44,8 +44,8 @@ prepare() {
   cd "${_pkgsrc}"
   cp -v "${_Name}.pc.in" "${_Name}.pc"
   sed -e "s|@CMAKE_INSTALL_PREFIX@|/usr|g" \
-      -e "s|@CMAKE_INSTALL_INCLUDEDIR@|include|g" \
-      -e "s|@CMAKE_INSTALL_LIBDIR@|lib|g" \
+      -e "s|@LERC_PC_INCLUDEDIR@|\${prefix}/include|g" \
+      -e "s|@LERC_PC_LIBDIR@|\${prefix}/lib|g" \
       -e "s|@PROJECT_NAME@|${_Name}|g" \
       -e "s|@PROJECT_DESCRIPTION@|${pkgdesc% library}|g" \
       -e "s|@PROJECT_HOMEPAGE_URL@|${url}|g" \
@@ -59,15 +59,12 @@ package() {
     install -vDm644 "{}" "${pkgdir}/usr/lib/{}" \;
 
   cd "${_pkgsrc}"
-  install -vDm644 "NOTICE"    "${pkgdir}/usr/share/doc/${_pkgname}/NOTICE"
-  install -vDm644 "README.md" "${pkgdir}/usr/share/doc/${_pkgname}/README.md"
-  install -vDm644 "LICENSE"   "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE"
-
-  install -vDm644 "${_Name}.pc" "${pkgdir}/usr/lib/pkgconfig/${_Name}.pc"
+  install -vDm644 "${_Name}.pc" -t "${pkgdir}/usr/lib/pkgconfig"
+  install -vDm644 "NOTICE" "README.md" -t "${pkgdir}/usr/share/doc/${_pkgname}/NOTICE"
+  install -vDm644 "LICENSE" -t "${pkgdir}/usr/share/licenses/${_pkgname}"
 
   cd "src/LercLib"
-  find "include" -type f -name '*.h' -exec \
-    install -vDm644 "{}" "${pkgdir}/usr/{}" \;
+  cp -va --no-preserve=ownership "include" -t "${pkgdir}/usr"
 
   cd "${pkgdir}/usr/lib"
   for lib in lib*.so.*; do
