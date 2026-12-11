@@ -1,6 +1,6 @@
 pkgbase = ssmcp-git
 	pkgdesc = Publish local MCP servers, CLI tools, skills, and files over HTTPS
-	pkgver = 0.23.1.r2252.gb5d9ca5
+	pkgver = 0.24.0.r2254.ge428898
 	pkgrel = 1
 	url = https://github.com/LIghtJUNction/ssmcp
 	arch = x86_64
