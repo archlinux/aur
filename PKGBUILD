@@ -1,7 +1,7 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
 pkgname="python-pipelex-tools"
-pkgver=0.8.4
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Pipelex Tools as a Python library — MTHDS lint & format, importable as 'pipelex_tools'"
 
@@ -17,7 +17,7 @@ depends=('glibc' 'libgcc')
 
 source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 # source=("${_pypi_package}-${_pypi_version}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('0f8ca715add00b32b921e95ebfa793e58225790df6fbeb935c111d70851ff7d4')
+sha256sums=('1a6c5dd7f94fda102c24870e88cfc782367395a32d508b4586079ecf82b84572')
 
 build() {
     cd "${srcdir}/${_pypi_package//-/_}-${_pypi_version}/"
