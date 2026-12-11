@@ -1,0 +1,17 @@
+pkgbase = matlab-r2020b-mcp-server
+	pkgdesc = Run MATLAB® using AI applications with the official MATLAB MCP Server from MathWorks® (R2020b)
+	pkgver = 0.9.0
+	pkgrel = 1
+	url = https://github.com/matlab/matlab-mcp-server/tree/v0.9.0
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = go
+	makedepends = git
+	depends = glibc
+	depends = sh
+	source = matlab-mcp-server::git+https://github.com/matlab/matlab-mcp-server.git#tag=v0.9.0
+	source = matlab-mcp-server-versioned.sh
+	sha256sums = b4514110dd0c4f3d7980b2afb4d31856220fa5a1a07e2109f7bcba6a19723d46
+	sha256sums = 20330dfd2fcad8909d6d6560c3e90ef4a1e7a8706b0a33c3b2257912430e0ddf
+
+pkgname = matlab-r2020b-mcp-server
