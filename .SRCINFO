@@ -1,21 +1,21 @@
 pkgbase = atlassify-bin
 	pkgdesc = Atlassian notifications on your menu bar.
-	pkgver = 3.17.4
+	pkgver = 3.17.5
 	pkgrel = 1
 	url = https://atlassify.io/
 	arch = x86_64
 	license = MIT
-	depends = electron45
-	provides = atlassify=3.17.4
+	provides = atlassify=3.17.5
 	conflicts = atlassify
 	options = !emptydirs
-	source = atlassify-3.17.4.rpm::https://github.com/setchy/atlassify/releases/download/v3.17.4/atlassify-3.17.4.x86_64.rpm
-	source = LICENSE-3.17.4::https://raw.githubusercontent.com/setchy/atlassify/v3.17.4/LICENSE
+	source = atlassify-3.17.5.deb::https://github.com/setchy/atlassify/releases/download/v3.17.5/atlassify_3.17.5_amd64.deb
+	source = LICENSE-3.17.5::https://raw.githubusercontent.com/setchy/atlassify/v3.17.5/LICENSE
 	source = atlassify.js
 	source = atlassify.sh
-	sha256sums = 21c6772ac86745551fcb5131e50a59d2aa1932fbf7dc8911da077e0de5413f88
+	sha256sums = d7d4cd166213a515f79552ac2730dce3c2849c2a9dbbf773d4acc91b063210a0
 	sha256sums = 2030af44675d6523de146944f48720295a82c2e89023ec6f579661e22ad8be2d
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = ace275e253744ca62d2572776df26b947f3c89616239985003126db635fc300e
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = atlassify-bin
+	depends = electron
