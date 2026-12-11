@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Live, keyboard-driven terminal UI for Docker"
 
-pkgver=0.3.1
+pkgver=1.0.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,9 +28,9 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
-sha256sums=('04bde48e9358ecbee9f1636d3fcab0d5a451b1d5a5399de75290873e84595485'
+sha256sums=('f2a69ab633bbb5d9a25f23fe0830855227afe0d79fba2550037b274fad7a1ed1'
             '2384b94ba562b2e6b68d7195a66ecabd5d97bf0daec825a4d1ee4b1d13d9c24f')
-sha256sums_x86_64=('61db7b7ac678638411cbb5d78aa1f932a8bad2fb562446840a8a654a68cdfae3')
+sha256sums_x86_64=('60f6f01bbaf54d72a884057a2d3301df35a2a08ebe43e1b3ebf931897b99e064')
 
 
 package() {
