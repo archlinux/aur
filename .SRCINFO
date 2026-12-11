@@ -1,6 +1,6 @@
 pkgbase = bitter-browser-bin
 	pkgdesc = Focused, native web browser for the Linux desktop (prebuilt binary)
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://browser.bebitterbebetter.com.br/
 	arch = x86_64
@@ -15,7 +15,9 @@ pkgbase = bitter-browser-bin
 	depends = libsoup3
 	depends = pango
 	depends = webkitgtk-6.0
-	optdepends = gst-plugins-good: VP9, WebM and Opus video, as used by YouTube
+	depends = gstreamer
+	depends = gst-plugins-base-libs
+	optdepends = gst-plugins-good: VP9, WebM and Opus video, as used by YouTube, and videos of automated tabs
 	optdepends = xorg-server-xvfb: headless mode for automation (bitter-cli agent start --headless)
 	optdepends = libxtst: real pointer and key input in headless mode
 	optdepends = gst-plugins-bad: Media Source Extensions demuxers and AV1 decoding
@@ -25,12 +27,12 @@ pkgbase = bitter-browser-bin
 	optdepends = xdg-utils: make Bitter Browser the default browser on every desktop
 	optdepends = geoclue: location for sites you allow
 	optdepends = hunspell-en_us: spell checking dictionary (install the ones for your languages)
-	provides = bitter-browser=0.8.0
+	provides = bitter-browser=0.9.0
 	conflicts = bitter-browser
 	conflicts = bitter-browser-git
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/bernardopg/bitter-browser/releases/download/v0.8.0/bitter-browser-0.8.0-linux-x86_64.tar.xz
-	sha256sums_x86_64 = 499ce9933b768f7d16c107673306f14b327b1400eb10ce9b0c031bff5c02f1a2
+	source_x86_64 = https://github.com/bernardopg/bitter-browser/releases/download/v0.9.0/bitter-browser-0.9.0-linux-x86_64.tar.xz
+	sha256sums_x86_64 = 97740306014f1e97b344efd5664683d80cb94f330f3296599677d0f0924e2889
 
 pkgname = bitter-browser-bin
