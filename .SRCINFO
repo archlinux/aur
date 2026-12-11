@@ -1,6 +1,6 @@
 pkgbase = photocraft-private-bin
 	pkgdesc = 自用维护：开源 clean-room 版 Adobe Photoshop 替代（图像编辑），上游 storytold/photocraft
-	pkgver = 0.24.4
+	pkgver = 0.24.6
 	pkgrel = 4
 	url = https://getartcraft.com/apps/photocraft
 	arch = x86_64
@@ -25,12 +25,12 @@ pkgbase = photocraft-private-bin
 	optdepends = vulkan-driver: GPU rendering through Vulkan
 	optdepends = xdg-desktop-portal: native desktop integration and file dialogs
 	optdepends = cups: printing support
-	provides = photocraft=0.24.4
+	provides = photocraft=0.24.6
 	conflicts = photocraft
 	conflicts = photocraft-bin
 	conflicts = photocraft-git
 	conflicts = ai.storyteller.photocraft
-	source = https://github.com/storytold/photocraft/releases/download/v0.24.4/photocraft-0.24.4-linux-x86_64.pkg.tar.zst
-	sha256sums = 686b389cf3729b7db4dc39789c6e4a126c20cc160738f9969dd67ff4ba21739b
+	source = https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-x86_64.pkg.tar.zst
+	sha256sums = 86caa8862d6e1004fa35a410ebc6e32e921667309eefa0f287ea2bd47ec80b57
 
 pkgname = photocraft-private-bin
