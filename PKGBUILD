@@ -2,7 +2,7 @@
 # Created with assistance from SubQ Savant 1.4 Free.
 
 pkgname=b4-bin
-pkgver=1.95.1
+pkgver=1.95.2
 pkgrel=1
 pkgdesc="Network packet processor with a friendly UI for circumventing Deep Packet Inspection (DPI) systems"
 arch=('x86_64' 'i686' 'aarch64' 'riscv64' 'loong64' 'ppc64' 'ppc64le' 's390x')
@@ -28,14 +28,14 @@ source_ppc64=("${pkgname}-${pkgver}-ppc64.tar.gz::${_baseurl}/b4-linux-ppc64.tar
 source_ppc64le=("${pkgname}-${pkgver}-ppc64le.tar.gz::${_baseurl}/b4-linux-ppc64le.tar.gz")
 source_s390x=("${pkgname}-${pkgver}-s390x.tar.gz::${_baseurl}/b4-linux-s390x.tar.gz")
 
-sha256sums_x86_64=('eb8aa96d1f91735d6445bea38995244c3f2b6a148164629560e791614d07784c')
-sha256sums_i686=('5413a0d549a229ec7b056512100759f264fdb2f09b47972ab1d432c336a27427')
-sha256sums_aarch64=('f6828ff2c2700d370a0bad69212f861380e5eade3146dd602858572d2c2480bc')
-sha256sums_riscv64=('63509ab4929f9555a75982bd55286a441bcca69b695cd91c191ce7e66592d236')
-sha256sums_loong64=('8506fbaf539a1e6034ca52e840f8e32f1d36f2ede238da467c5ee0fccbf643e8')
-sha256sums_ppc64=('b5a2403df5971cce34272d43884814ff9a315bd6b806f1046130609250365e8f')
-sha256sums_ppc64le=('03b0308bc9634329adc87391c5a76a6baf925f8e9c59ffd73775d345a3660585')
-sha256sums_s390x=('be424250c10bfd8c605f4cbc9ce72b4602bb578f614fbaa1da896d2c40f1d213')
+sha256sums_x86_64=('799578fd5aa2724b6d960d4736f36f16f7aa73ac3ec8a69404a93977363aa620')
+sha256sums_i686=('7af2d6b68b591b472932e88909e0ab3862d0fc6761e24eb704f97f8e68d3952c')
+sha256sums_aarch64=('4207af92efc0e756ec20c895b95340dfe9d1c15212764f5de23537fb050f3622')
+sha256sums_riscv64=('d09ccb93681a2538b3bb2fd56f50a2213327b349cc6d2ce3250c5b31cb6a9b16')
+sha256sums_loong64=('3a6a8576fca95077d8a263a51a8387b5694d012d9afa21baba7e9ae58944ab01')
+sha256sums_ppc64=('a0d4b55c6f40bf07f3a8da2884caf919c370fa7d3d908b907df785477090906f')
+sha256sums_ppc64le=('fc8543dc75789168424b2b15f989887f82275df1d0760d569efb450fe51860d5')
+sha256sums_s390x=('47b1eaead38ea040b0a6b44c0b5cdc730f72f827c326041e9b13377d26decd99')
 
 package() {
     case "$CARCH" in
