@@ -3,7 +3,7 @@
 
 _name=KaHIP
 pkgname=${_name,,}
-pkgver=3.31
+pkgver=3.32
 pkgrel=1
 pkgdesc="Karlsruhe HIGH Quality Partitioning"
 arch=('x86_64')
@@ -23,7 +23,7 @@ makedepends=('cmake'
 options=('!lto')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "fix-out-of-bounds.patch")
-sha256sums=('d180626029d8c5f3a9fe55e59d7cfc197b8e2fbc61bf666ae8268d0ae019a11f'
+sha256sums=('94926d2de179ddbb403754dc44da16196c28691a80ecf253401202d0ff5740be'
             '03250c9f51c4e6391d19549263a7a501d264c5c032a8ce35dab49ea599ec65d8')
 
 prepare() {
