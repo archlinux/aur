@@ -1,7 +1,7 @@
 # Maintainer: xihale <i@xihale.top>
 # Contributor: xihale <i@xihale.top>
 pkgname=noir-audit-bin
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Desktop Android privacy audit TUI: audits app permissions, reporting endpoints and data flows over adb, with reversible fixes (prebuilt binary)'
 arch=('x86_64')
@@ -17,7 +17,7 @@ options=('!strip')
 source=('LICENSE::https://raw.githubusercontent.com/Verlintas/NOIR/v'"$pkgver"'/LICENSE')
 sha256sums=('5cff0504757e04b6c4cf1aed536a2618ac0f3df2c8f3365a67fbf12630bad7f4')
 source_x86_64=("$pkgname-$pkgver.zip::https://github.com/Verlintas/NOIR/releases/download/v$pkgver/noir-v$pkgver-Linux-portable.zip")
-sha256sums_x86_64=('f94a13fafb4e7345f6cc971dfd3a219470bf1f9e9ddc3d2c7ebfa3debcd93552')
+sha256sums_x86_64=('c431141dc83fae9d5a6ba0db53f5a900472d1747a479d867680250bc3899ee05')
 
 package() {
   local _dest="$pkgdir/opt/$pkgname"
