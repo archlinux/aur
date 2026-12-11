@@ -1,27 +1,28 @@
 pkgbase = trezor-suite-bin
 	pkgdesc = Desktop app for Trezor hardware wallets.
-	pkgver = 26.11.2
-	pkgrel = 2
+	pkgver = 26.12.1
+	pkgrel = 1
 	url = https://trezor.io/trezor-suite
 	arch = aarch64
 	arch = x86_64
 	license = LicenseRef-T-RSL
-	depends = electron44
 	depends = libusb
-	provides = trezor-suite=26.11.2
+	provides = trezor-suite=26.12.1
 	conflicts = trezor-suite
 	conflicts = trezor-suite-appimage
 	conflicts = trezor-udev
 	options = !strip
-	source = LICENSE-26.11.2.md::https://raw.githubusercontent.com/trezor/trezor-suite/v26.11.2/LICENSE.md
+	source = LICENSE-26.12.1.md::https://raw.githubusercontent.com/trezor/trezor-suite/v26.12.1/LICENSE.md
 	source = trezor-suite.js
 	source = trezor-suite.sh
 	sha256sums = 0bb9e6855d6aa4f013a87ed9ceb2ef47b6eddc44858cc85ed3faf5d53677f67a
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
-	source_aarch64 = trezor-suite-26.11.2-aarch64.AppImage::https://github.com/trezor/trezor-suite/releases/download/v26.11.2/Trezor-Suite-26.11.2-linux-arm64.AppImage
-	sha256sums_aarch64 = 08636f19bf55c7114fa9f8dc514d2ac3182559a9d1d5b471cfab1004de944d4f
-	source_x86_64 = trezor-suite-26.11.2-x86_64.AppImage::https://github.com/trezor/trezor-suite/releases/download/v26.11.2/Trezor-Suite-26.11.2-linux-x86_64.AppImage
-	sha256sums_x86_64 = ec440525be7f52607168226fbb15d412353023573b79724cdad688692f848e3d
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = trezor-suite-26.12.1-aarch64.AppImage::https://github.com/trezor/trezor-suite/releases/download/v26.12.1/Trezor-Suite-26.12.1-linux-arm64.AppImage
+	sha256sums_aarch64 = 140e84573ed2c4a21d1f7e29a40c6c6663ab1dc4a71f7df7da2f854c4851852a
+	source_x86_64 = trezor-suite-26.12.1-x86_64.AppImage::https://github.com/trezor/trezor-suite/releases/download/v26.12.1/Trezor-Suite-26.12.1-linux-x86_64.AppImage
+	sha256sums_x86_64 = 4d5cfe67c3e5870af1777d0af932193db9e2a3ec145b1ab889348a20805c89ee
 
 pkgname = trezor-suite-bin
+	depends = libusb
+	depends = electron
