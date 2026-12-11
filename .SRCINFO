@@ -1,6 +1,6 @@
 pkgbase = sindricad-beta
 	pkgdesc = Parametric CAD for 3D printing (rolling beta, official binary)
-	pkgver = 0.1.311
+	pkgver = 0.1.313
 	pkgrel = 1
 	url = https://github.com/MakerViking/sindricad
 	install = sindricad-beta.install
@@ -12,7 +12,7 @@ pkgbase = sindricad-beta
 	provides = sindricad
 	conflicts = sindricad
 	options = !strip
-	source = sindricad-beta-0.1.311.deb::https://github.com/MakerViking/sindricad/releases/download/beta/SindriCAD_0.1.311_amd64.deb
-	sha256sums = 01df94a874e2df91be13b0e4d8e0752516a63aa796ce5e61be33809bb6945974
+	source = sindricad-beta-0.1.313.deb::https://github.com/MakerViking/sindricad/releases/download/beta/SindriCAD_0.1.313_amd64.deb
+	sha256sums = ed1735c7890ffcd3f73c96dbbf781445e8037a607d05958f804e3114eb1f00c3
 
 pkgname = sindricad-beta
