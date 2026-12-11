@@ -1,0 +1,12 @@
+pkgbase = hare-message
+	pkgdesc = Internet message format implementation for Hare
+	pkgver = 0.26.3.0
+	pkgrel = 1
+	url = https://git.sr.ht/~sircmpwn/hare-message
+	arch = any
+	license = MPL-2.0
+	depends = hare
+	source = hare-message-0.26.3.0.tar.gz::https://git.sr.ht/~sircmpwn/hare-message/archive/0.26.3.0.tar.gz
+	b2sums = 5a8b7bc4c72e454b45ac6718fe5e1bf71a21ec5a9d69bf33353513086328e4eade514a65497937c345f00e129da3bd749755d733763146c53d6c561486164837
+
+pkgname = hare-message
