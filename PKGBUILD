@@ -1,16 +1,16 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: Apache-2.0
 # Maintainer: Kaz Walker <me@kazatron.com>
 pkgname=sharkfin
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='Messaging over MCP for agent/human development teams'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Work-Fort/Sharkfin'
-license=('AGPL-3.0-or-later')
+license=('Apache-2.0')
 makedepends=('go' 'nodejs' 'pnpm')
 
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('951f37c0c3d71eef9d7dc3a968b6226a3b7e78c29e54da2b5e9df9a6ac99c237')
+sha256sums=('d4dc954effd7a65e5096964c7d9f115eb4cd716b80201e27916b8c1d4d1954f6')
 
 build() {
     cd "Sharkfin-${pkgver}"
