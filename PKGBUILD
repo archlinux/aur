@@ -2,10 +2,10 @@
 
 pkgname='azure2'
 _pkgname="Azure2"
-pkgver=v1.0.r117.gd7deab6
-pkgrel=2
+pkgver=v2.0.r10.gca2bb48
+pkgrel=1
 pkgdesc='Bayesian R-Matrix Inference Code'
-url='https://azure.nd.edu/'
+url='https://azure2dev.github.io/AZURE2'
 provides=('azure2')
 arch=('any')
 makedepends=(
@@ -17,7 +17,8 @@ makedepends=(
 )
 source=(
 # "Azure2::git+https://github.com/rdeboer1/AZURE2#branch=qwt6"
-  "Azure2::git+https://github.com/rdeboer1/AZURE2#branch=api"
+#  "Azure2::git+https://github.com/rdeboer1/AZURE2#branch=api"
+  Azure2::git+https://github.com/AZURE2DEV/AZURE2.git
   )
 sha256sums=('SKIP')
 
@@ -33,7 +34,7 @@ build() {
   cd "${srcdir}/${_pkgname}"
   mkdir -p build
   cd build
-  cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DUSE_QWT=ON -DBUILD_LIBRARY=OFF -DCMAKE_INSTALL_PREFIX=/opt/Azure2 -DMINUIT2_INCLUDE_DIR=/usr/include/Minuit2 -DMINUIT2_LIBRARY_DIR=/usr/lib/root -DQWT_VERSION_STRING=6.2.0 -DQt5_DIR=/usr/lib/cmake/Qt5 -DQt5Widgets_DIR=/usr/lib/cmake/Qt5Widgets -DQt5PrintSupport_DIR=/usr/lib/cmake/Qt5PrintSupport -DQt5Gui_DIR=/usr/lib/cmake/Qt5Gui -DQt5Core_DIR=/usr/lib/cmake/Qt5Core -DROOT_DIR=/usr/lib/cmake/ROOT -Dnlohmann_json_DIR=/usr/share/cmake/nlohmann_json "${srcdir}/${_pkgname}"
+  cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DUSE_QWT=ON -DBUILD_LIBRARY=ON -DCMAKE_INSTALL_PREFIX=/opt/Azure2 -DMINUIT2_INCLUDE_DIR=/usr/include/Minuit2 -DMINUIT2_LIBRARY_DIR=/usr/lib/root -DQWT_VERSION_STRING=6.2.0 -DQt5_DIR=/usr/lib/cmake/Qt5 -DQt5Widgets_DIR=/usr/lib/cmake/Qt5Widgets -DQt5PrintSupport_DIR=/usr/lib/cmake/Qt5PrintSupport -DQt5Gui_DIR=/usr/lib/cmake/Qt5Gui -DQt5Core_DIR=/usr/lib/cmake/Qt5Core -DROOT_DIR=/usr/lib/cmake/ROOT -Dnlohmann_json_DIR=/usr/share/cmake/nlohmann_json "${srcdir}/${_pkgname}"
   make
 
   cd "${srcdir}"

@@ -1,8 +1,8 @@
 pkgbase = azure2
 	pkgdesc = Bayesian R-Matrix Inference Code
-	pkgver = v1.0.r117.gd7deab6
-	pkgrel = 2
-	url = https://azure.nd.edu/
+	pkgver = v2.0.r10.gca2bb48
+	pkgrel = 1
+	url = https://azure2dev.github.io/AZURE2
 	arch = any
 	makedepends = root
 	makedepends = qt5-base
@@ -10,7 +10,7 @@ pkgbase = azure2
 	makedepends = git
 	makedepends = cmake
 	provides = azure2
-	source = Azure2::git+https://github.com/rdeboer1/AZURE2#branch=api
+	source = Azure2::git+https://github.com/AZURE2DEV/AZURE2.git
 	sha256sums = SKIP
 
 pkgname = azure2
