@@ -3,8 +3,8 @@
 pkgname=xdg-desktop-portal-gpui-bin
 _pkgname=xdg-desktop-portal-gpui
 # renovate: datasource=github-releases depName=M0Rf30/xdg-desktop-portal-gpui
-pkgver=0.1.0
-pkgrel=2
+pkgver=0.2.0
+pkgrel=1
 pkgdesc='An xdg-desktop-portal backend with GPUI dialogs: app chooser, notifications, inhibit, screen capture, printing and more, without GTK or Qt (binary release)'
 arch=(x86_64 aarch64)
 url="https://github.com/M0Rf30/xdg-desktop-portal-gpui"
@@ -27,8 +27,8 @@ conflicts=("${_pkgname}")
 options=(!strip !debug)
 source_x86_64=("${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('661dd6b866d78c47a5fd99d1f336b456a799c2fb1248c639ec288c6dc839d33f')
-sha256sums_aarch64=('2a407e0c97a140c65a21f9fa9e96f2cc0ca335a063650dafd7e3f6986d765e6e')
+sha256sums_x86_64=('d2f17d3287c405a195b7b5dd507078bcaf221ca72651a555a64b3ccd805be96b')
+sha256sums_aarch64=('42555c7314b6db85fc5f1b08d2c961bb7bf287f43690862a7bd5924b38890fcc')
 
 package() {
   cd "${_pkgname}-${pkgver}-${CARCH}-unknown-linux-gnu"
