@@ -28,7 +28,7 @@ backup=('etc/autofs/auto.master'
 _mirror='https://mirrors.edge.kernel.org'
 _mirrorpath="${_mirror}/pub/linux/daemons/${pkgname}/v5"
 source=(${_mirrorpath}/${pkgname}-${pkgver}.tar.{xz,sign}
-        https://www.kernel.org/pub/linux/daemons/autofs/v5/5.2.1/autofs-5.2.0-fix-map-type-check-when-reading-master-map.patch{,.sign}
+        https://www.kernel.org/pub/linux/daemons/autofs/v5/patches-5.2.1/autofs-5.2.0-fix-map-type-check-when-reading-master-map.patch{,.sign}
         autofs-arch-configuration-path.patch)
 sha256sums=('131a642acbb9fe98a41fb52b05adc979e9094e025dd18a1ae7bef00ca72351b0'
             'SKIP'
