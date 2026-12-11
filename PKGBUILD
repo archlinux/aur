@@ -1,8 +1,8 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=ecubus-pro
-pkgver=0.8.69
-pkgrel=3
+pkgver=0.8.70
+pkgrel=1
 pkgdesc="A powerful automotive ECU development tool Easy of use, Cross platform, Multi dongle, Powerful script ability, CLI support"
 arch=(x86_64)
 url="https://github.com/ecubus/EcuBus-Pro"
@@ -22,6 +22,7 @@ depends=(
     python-udsoncan
 )
 makedepends=(
+    cargo
     git
     npm
     poppler
@@ -31,10 +32,10 @@ makedepends=(
 )
 optdepends=()
 backup=()
-options=(!debug !strip)
+options=(!debug !strip !lto)
 install=
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('06400262425b936398c99d1748081554de11301755de146f0ce525044b376a0c')
+sha256sums=('b2bc066ecab119a0673d4810df4b7ccb52fc0f538e0013740d3e7c0bd59efa64')
 # noextract=("${pkgname}-${pkgver}.tar.gz")
 
 _pkgname=EcuBus-Pro

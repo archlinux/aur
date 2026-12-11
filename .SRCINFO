@@ -1,10 +1,11 @@
 pkgbase = ecubus-pro
 	pkgdesc = A powerful automotive ECU development tool Easy of use, Cross platform, Multi dongle, Powerful script ability, CLI support
-	pkgver = 0.8.69
-	pkgrel = 3
+	pkgver = 0.8.70
+	pkgrel = 1
 	url = https://github.com/ecubus/EcuBus-Pro
 	arch = x86_64
 	license = Apache-2.0
+	makedepends = cargo
 	makedepends = git
 	makedepends = npm
 	makedepends = poppler
@@ -23,7 +24,8 @@ pkgbase = ecubus-pro
 	conflicts = ecubus-pro
 	options = !debug
 	options = !strip
-	source = ecubus-pro::git+https://github.com/ecubus/EcuBus-Pro.git#tag=v0.8.69
-	sha256sums = 06400262425b936398c99d1748081554de11301755de146f0ce525044b376a0c
+	options = !lto
+	source = ecubus-pro::git+https://github.com/ecubus/EcuBus-Pro.git#tag=v0.8.70
+	sha256sums = b2bc066ecab119a0673d4810df4b7ccb52fc0f538e0013740d3e7c0bd59efa64
 
 pkgname = ecubus-pro
