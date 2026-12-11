@@ -1,15 +1,17 @@
 # Maintainer: LIghtJUNction (https://github.com/LIghtJUNction)
 pkgname=ssmcp-git
-pkgver=0.13.4.r2155.g6c2a7b4
+pkgver=0.22.0.r2246.g2ed4a7d
 pkgrel=1
 pkgdesc='Publish local MCP servers, CLI tools, skills, and files over HTTPS'
 arch=('x86_64' 'aarch64')
 url='https://github.com/LIghtJUNction/ssmcp'
-license=('MIT')
+license=('MIT' 'Apache-2.0')
 depends=('glibc' 'libgcc_s.so')
 makedepends=('cargo' 'git')
 optdepends=('systemd: system and user service management'
-            'polkit: system service and configuration authorization in Omarchy')
+            'polkit: system service and configuration authorization in Omarchy'
+            'fuse3: native MCP filesystem mounting'
+            'bash: MCP filesystem tool wrappers')
 provides=('ssmcp')
 conflicts=('ssmcp' 'ssmcp-bin')
 # Cargo applies Rust LTO. Avoid applying makepkg's C LTO to ring.
@@ -45,5 +47,6 @@ package() {
   install -Dm644 -t "$pkgdir/usr/share/ssmcp/omarchy" packaging/omarchy/*.{qml,js,json}
   install -Dm644 -t "$pkgdir/usr/share/ssmcp/omarchy/i18n" packaging/omarchy/i18n/*.json
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/mcpfs" vendor/mcpfs/LICENSE vendor/mcpfs/NOTICE vendor/mcpfs/README.ssmcp.md
   install -Dm644 -t "$pkgdir/usr/share/doc/ssmcp" README.md README.zh-CN.md
 }
