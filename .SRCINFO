@@ -1,6 +1,6 @@
 pkgbase = soroi-burrow-bin
 	pkgdesc = A fast, keyboard-friendly file browser for Linux, with previews and a trash (prebuilt binary)
-	pkgver = 0.8.0
+	pkgver = 0.8.1
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = soroi-burrow-bin
 	conflicts = soroi-burrow
 	conflicts = burrow
 	options = !debug
-	source_x86_64 = burrow-0.8.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/burrow-v0.8.0/burrow-v0.8.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = b5ea60fad71140451c83cc658b0394f862069cc7bcf931e83ff23e52d3828c98
+	source_x86_64 = burrow-0.8.1-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/burrow-v0.8.1/burrow-v0.8.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = cc9da383445e35ba39618dce2d9c5b371781fbe37518cae2f216d9bc925215b8
 
 pkgname = soroi-burrow-bin
