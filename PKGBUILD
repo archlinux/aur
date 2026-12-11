@@ -1,7 +1,7 @@
 # Maintainer: Tomáš Karela Procházka <tomas.prochazka5d@gmail.com>
 
 pkgname=tiny-engineer
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='CLI for the Tiny Engineer desk robot: IDE hooks, animations and audio over HTTP or USB serial'
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ options=(!strip !debug)
 
 source=("$pkgname-$pkgver.tgz::https://registry.npmjs.org/$pkgname/-/$pkgname-$pkgver.tgz")
 noextract=("$pkgname-$pkgver.tgz")
-sha256sums=('42f5e041c7af0249f242d972a2d6ff6458a3bdd7577c934ec4c9edcb66bcb740')
+sha256sums=('ef53c403996681e9741288b593ae9485d333cab6e0c60e47af3cf395b9d05c7a')
 
 package() {
   # The only install script in the tree is @serialport/bindings-cpp's
