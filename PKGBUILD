@@ -1,15 +1,15 @@
 # Maintainer: Roy <roymedina@me.com>
 pkgname=observer-ai
-pkgver=3.3.0
+pkgver=3.3.5
 pkgrel=1
 pkgdesc="Observer - AI-powered application built with Tauri"
 arch=('x86_64')
 url="https://github.com/Roy3838/Observer"
 license=('MIT')
-depends=('cairo' 'desktop-file-utils' 'gdk-pixbuf2' 'glib2' 'gtk3' 'hicolor-icon-theme' 'libsoup' 'pango' 'webkit2gtk-4.1')
-makedepends=('git' 'openssl' 'libappindicator-gtk3' 'librsvg' 'cargo' 'pnpm' 'nodejs' 'cargo-tauri' 'clang')
+depends=('cairo' 'desktop-file-utils' 'gdk-pixbuf2' 'glib2' 'gtk3' 'hicolor-icon-theme' 'libsoup' 'pango' 'webkit2gtk-4.1' 'openssl-3')
+makedepends=('git' 'openssl-3' 'libappindicator-gtk3' 'librsvg' 'cargo' 'pnpm' 'nodejs' 'cargo-tauri' 'clang')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Roy3838/Observer/archive/v$pkgver.tar.gz")
-sha256sums=('6d03434634c6aaca81a4783329f9aeffcbde59b0bc7fca96d542e62dbd45a404')
+sha256sums=('b7c9ac19c1f78445c3a7d72de0c794127cb42a2315610ca1485f2493a79caac1')
 
 prepare() {
     cd "$srcdir/Observer-$pkgver/app"
@@ -36,6 +36,8 @@ build() {
     export CXX=g++
     export CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=gcc
     export PKG_CONFIG_ALLOW_SYSTEM_CFLAGS=1
+    # openssl-sys doesn't support OpenSSL 4 yet; build against the openssl-3 compat package
+    export PKG_CONFIG_PATH="/usr/lib/openssl-3/pkgconfig:$PKG_CONFIG_PATH"
     # Fix ring crate compilation issues
     export CFLAGS="-fPIC -O2"
     export CXXFLAGS="-fPIC -O2"
