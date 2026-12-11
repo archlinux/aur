@@ -1,6 +1,6 @@
 pkgbase = massiveeq
 	pkgdesc = Per-device parametric EQ for PipeWire, with a GTK4 editor
-	pkgver = 1.2.2
+	pkgver = 1.2.3
 	pkgrel = 1
 	url = https://github.com/massiveadam/massiveeq
 	install = massiveeq.install
@@ -32,7 +32,7 @@ pkgbase = massiveeq
 	optdepends = noise-suppression-for-voice: microphone RNNoise noise reduction
 	options = !debug
 	options = !lto
-	source = massiveeq-1.2.2.tar.gz::https://github.com/massiveadam/massiveeq/archive/refs/tags/v1.2.2.tar.gz
-	sha256sums = 9e6cdaac451cfb87548fc33b8311ab2386dc57e0141b20b3571d20be97c98fab
+	source = massiveeq-1.2.3.tar.gz::https://github.com/massiveadam/massiveeq/archive/refs/tags/v1.2.3.tar.gz
+	sha256sums = 5441ed79eb0b526c944095ee7ca4b933a6954f017d20b1eb91cbfd58fed42c7b
 
 pkgname = massiveeq
