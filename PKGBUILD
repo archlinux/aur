@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=kettu-bin
 _pkgname=Kettu
-pkgver=0.1.61
+pkgver=0.1.63
 _electronversion=44
 pkgrel=1
 pkgdesc="All your coding agents, side by side in one window that looks good and feels right."
@@ -30,8 +30,8 @@ source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.AppImage::${_ghurl}/releases/
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-x86_64.AppImage")
 sha256sums=('a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('c6554d02d95688e94187f073cb9a693071dacaf2327333b3439ec77a4ec98e66')
-sha256sums_x86_64=('3e5c18e0cee26c1d2bb7b6da4810cd4ab4d1319bcdb9053fcca799a3a64e8f23')
+sha256sums_aarch64=('d7c92ea659abb0da69b6c9210e8251535aa1f43abc572807f6eff06c3e8ac25e')
+sha256sums_x86_64=('e0aedfefbb86320efbdebef14822398642398402a4c8aec4340b4ed414b57e0c')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
@@ -49,25 +49,21 @@ _install_icons() {
 	while IFS= read -r -d '' _i; do
 		_e=${_i##*.}
 		_z=scalable
-		[[ $_e == png ]] && _z=$(od -An -tu4 --endian=big -j16 -N8 "$_i" | \
-			awk '{print $1"x"$2}')
+		[[ $_e == png ]] && _z=$(od -An -tu4 --endian=big -j16 -N8 "$_i" | awk '{print $1"x"$2}')
 		[[ $_z =~ ^[0-9]+x[0-9]+$ ]] || _z=scalable
 		install -Dm644 "$_i" "${pkgdir}/usr/share/icons/hicolor/$_z/apps/$_n.$_e"
 	done < <(find "$_s" \( -path '*icons/hicolor/*' -o -path '*/share/pixmaps/*' \) \
 		-type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
 }
 _delete_other_arch_files() {
-	local _re='darwin|macos|android|bsd|musl|loong|riscv|win32|ia32'
-	if [[ ${CARCH} == aarch64 ]]; then
-		_re+='|x64|amd64|x86_64'
-	else
-		_re+='|arm64|aarch64|armv7'
-	fi
-	find "$(_get_app_dir)" -mindepth 1 -regextype posix-extended \
-		\( -iregex ".*/[^/]*(${_re})[^/]*\$" \
-		-o -iregex '.*/resources/(app-update\.yml|default_app\.asar)$' \
-		-o -iregex '.*/resources/(package-type|apparmor-profile)$' \
-		\) -prune -exec rm -rf {} +
+	local a r='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32' x; a="$(_get_app_dir)"
+	[[ -d $a/resources ]] && a+=/resources
+	[[ ${CARCH:-} == aarch64 ]] && r+='|x64|amd64|x86_64' || r+='|arm64|aarch64|armv[67]l?'
+	x=".*/([^/]*[^[:alnum:]])?($r)([^[:alnum:]].*)?$"
+	find "$a" -mindepth 1 -regextype posix-extended \
+		\( -ipath '*/assets/*' -o -ipath '*/icons/*' -o -ipath '*/locales/*' -o -ipath '*.appiconset*' -o -ipath '*.iconset*' \) -prune -o \
+		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "$x" \
+		-o \( -type f -iregex '.*/resources/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' \) \) -prune -exec rm -rf -- {} +
 }
 prepare() {
 	sed -i -e "
