@@ -1,19 +1,38 @@
 pkgbase = lean
-	pkgdesc = Lean 4 programming language and theorem prover
-	pkgver = 4.27.0
+	pkgdesc = Functional programming language and interactive theorem prover
+	pkgver = 4.36.0
 	pkgrel = 1
 	url = https://github.com/leanprover/lean4
 	arch = x86_64
 	license = Apache-2.0
+	license = MIT
 	makedepends = ccache
-	makedepends = clang
 	makedepends = cmake
-	makedepends = git
-	depends = gmp
+	depends = clang
+	depends = curl
+	depends = git
+	depends = glibc
+	depends = gmp>=6.3.0
+	depends = libgcc
+	depends = libstdc++
 	depends = libuv
-	depends = llvm
+	depends = lld
+	depends = make
+	depends = openssl>=3
+	conflicts = lean-elan
+	noextract = cadical-2.1.2.tar.gz
+	noextract = mimalloc-3.4.5.tar.gz
 	options = ccache
-	source = lean-4.27.0.tar.gz::https://github.com/leanprover/lean4/archive/refs/tags/v4.27.0.tar.gz
-	sha256sums = 6e81a8b5ffdd73bb0911ad7bdb0b14616137c4b54610036b8c1b50856fe0b550
+	options = !lto
+	source = lean-4.36.0.tar.gz::https://github.com/leanprover/lean4/archive/refs/tags/v4.36.0.tar.gz
+	source = cadical-2.1.2.tar.gz::https://codeload.github.com/arminbiere/cadical/tar.gz/refs/tags/rel-2.1.2
+	source = mimalloc-3.4.5.tar.gz::https://codeload.github.com/microsoft/mimalloc/tar.gz/refs/tags/v3.4.5
+	source = https://github.com/digama0/leangz/releases/download/v0.1.20/leantar-v0.1.20-x86_64-unknown-linux-musl.tar.gz
+	source = cmake-packaging.patch
+	sha256sums = 9057b59c21958c68b2052fb0411e575f8ed5479b7f931a219b86be7833602eaf
+	sha256sums = 292c2bb8d712d6d05fce3d3df63b922b8fa45e03974a79f7bae5bf68c284f131
+	sha256sums = 19a43af0645c57d348e729d5b31e23e912582911bb1047f795790834d3416221
+	sha256sums = 1789878731efbd6eb56515dbe511f7836547defde237cf5e4b29e78eaedaeb86
+	sha256sums = SKIP
 
 pkgname = lean

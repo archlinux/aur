@@ -1,0 +1,90 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -74,8 +74,8 @@
+     ExternalProject_Add(
+       cadical
+       PREFIX cadical
+-      GIT_REPOSITORY https://github.com/arminbiere/cadical
+-      GIT_TAG rel-2.1.2
++      URL "${LEAN_CADICAL_ARCHIVE}"
++      DOWNLOAD_EXTRACT_TIMESTAMP FALSE
+       CONFIGURE_COMMAND ""
+       BUILD_COMMAND
+         $(MAKE) -f ${CMAKE_SOURCE_DIR}/src/cadical.mk CMAKE_EXECUTABLE_SUFFIX=${CMAKE_EXECUTABLE_SUFFIX}
+@@ -159,9 +159,8 @@
+ if(USE_MIMALLOC)
+   FetchContent_Declare(
+     mimalloc
+-    GIT_REPOSITORY https://github.com/microsoft/mimalloc
+-    GIT_BRANCH dev3
+-    GIT_TAG v3.4.5
++    URL "${LEAN_MIMALLOC_ARCHIVE}"
++    DOWNLOAD_EXTRACT_TIMESTAMP FALSE
+     # Unnecessarily deep directory structure, but it saves us from a complicated
+     # stage0 update for now. If we ever update the other dependencies like
+     # cadical, it might be worth reorganizing the directory structure.
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -670,14 +670,16 @@
+ # It is also the githash Lake always needs to use for its traces. It is passed via `LEAN_GITHASH`
+ # in `stdlib.make` and propagated to the cache steps by CI. This ensures that stage1 `.olean`s stay
+ # reusable across commits that do not touch stage0.
+-execute_process(
+-  COMMAND git rev-parse HEAD:stage0
+-  WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+-  OUTPUT_VARIABLE LAKE_LEAN_GITHASH
+-  OUTPUT_STRIP_TRAILING_WHITESPACE
+-  # Failure is handled below (jj fallback, then a fatal error when the cache needs it).
+-  ERROR_QUIET
+-)
++if(NOT DEFINED LAKE_LEAN_GITHASH)
++  execute_process(
++    COMMAND git rev-parse HEAD:stage0
++    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
++    OUTPUT_VARIABLE LAKE_LEAN_GITHASH
++    OUTPUT_STRIP_TRAILING_WHITESPACE
++    # Failure is handled below (jj fallback, then a fatal error when the cache needs it).
++    ERROR_QUIET
++  )
++endif()
+ # Fallback for jj workspaces where git cannot find .git directly.
+ # Use `jj git root` to find the backing git repo, then `jj log` to
+ # resolve the current workspace's commit (git HEAD points to the root
+@@ -721,7 +723,9 @@
+ file(WRITE "${CMAKE_BINARY_DIR}/lake-githash" "${LAKE_LEAN_GITHASH}")
+ 
+ # Git HASH
+-if(USE_GITHASH)
++if(DEFINED LEAN_RELEASE_GITHASH)
++  set(GIT_SHA1 "${LEAN_RELEASE_GITHASH}")
++elseif(USE_GITHASH)
+   include(GetGitRevisionDescription)
+   get_git_head_revision(GIT_REFSPEC GIT_SHA1 ALLOW_LOOKING_ABOVE_CMAKE_SOURCE_DIR)
+   if(GIT_SHA1 MATCHES "GITDIR-NOTFOUND")
+--- a/stage0/src/CMakeLists.txt
++++ b/stage0/src/CMakeLists.txt
+@@ -670,14 +670,16 @@
+ # It is also the githash Lake always needs to use for its traces. It is passed via `LEAN_GITHASH`
+ # in `stdlib.make` and propagated to the cache steps by CI. This ensures that stage1 `.olean`s stay
+ # reusable across commits that do not touch stage0.
+-execute_process(
+-  COMMAND git rev-parse HEAD:stage0
+-  WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+-  OUTPUT_VARIABLE LAKE_LEAN_GITHASH
+-  OUTPUT_STRIP_TRAILING_WHITESPACE
+-  # Failure is handled below (jj fallback, then a fatal error when the cache needs it).
+-  ERROR_QUIET
+-)
++if(NOT DEFINED LAKE_LEAN_GITHASH)
++  execute_process(
++    COMMAND git rev-parse HEAD:stage0
++    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
++    OUTPUT_VARIABLE LAKE_LEAN_GITHASH
++    OUTPUT_STRIP_TRAILING_WHITESPACE
++    # Failure is handled below (jj fallback, then a fatal error when the cache needs it).
++    ERROR_QUIET
++  )
++endif()
+ # Fallback for jj workspaces where git cannot find .git directly.
+ # Use `jj git root` to find the backing git repo, then `jj log` to
+ # resolve the current workspace's commit (git HEAD points to the root
