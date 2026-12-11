@@ -1,0 +1,26 @@
+pkgbase = presenconvert
+	pkgdesc = PresenConvert: local converter for supported portable Prezi Classic presentations
+	pkgver = 1.0.0rc6
+	pkgrel = 1
+	url = https://github.com/tbernardes83/presenconvert-release
+	arch = any
+	license = MIT
+	depends = python
+	depends = pyside6
+	depends = qt6-svg
+	depends = python-pillow>=13.0.0
+	depends = python-cairosvg
+	depends = python-defusedxml
+	depends = python-reportlab
+	depends = python-shapely>=2.0
+	depends = python-numpy
+	depends = cairo
+	depends = libarchive
+	depends = ffmpeg
+	depends = ttf-dejavu
+	provides = prezi-converter=1.0.0rc6
+	conflicts = prezi-converter
+	source = presenconvert-1.0.0rc6.tar.gz::https://github.com/tbernardes83/presenconvert-release/archive/refs/tags/v1.0.0-rc.6.tar.gz
+	sha256sums = df0c9320b87a2ddf8f6a3a489589bfcc112a24846ea8d6453319559c6a7d640e
+
+pkgname = presenconvert
