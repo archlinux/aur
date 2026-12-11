@@ -1,7 +1,7 @@
 # Maintainer: Vlad Pirlog <(firstname) at (lastname) dot com>
 
 pkgname=temporal-cli
-pkgver='1.10.1'
+pkgver='1.10.2'
 pkgrel=1
 pkgdesc='CLI for running Temporal Server and interacting with various parts of Temporal'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('glibc')
 makedepends=('go')
 options=('!debug')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/temporalio/cli/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('a160f2f60d6faa764cb314ba836588bb1131a74241e89bae7e58f70c976f7ef4363b9caef620eb7e035a3eb1130f6336ad26367ad24aef9a74136287fae2d699')
+b2sums=('d2307043aadaab12a8fe7d4009a514d42171a61ef7d44c7142e4daafcc41ee5d43c2b462c838a8ad5b99ed52a250abbc01d55c88478310f881ebf2aabf0bf84b')
 
 build() {
   cd "cli-${pkgver}"

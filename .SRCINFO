@@ -1,6 +1,6 @@
 pkgbase = temporal-cli
 	pkgdesc = CLI for running Temporal Server and interacting with various parts of Temporal
-	pkgver = 1.10.1
+	pkgver = 1.10.2
 	pkgrel = 1
 	url = https://github.com/temporalio/cli
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = temporal-cli
 	makedepends = go
 	depends = glibc
 	options = !debug
-	source = temporal-cli-1.10.1.tar.gz::https://github.com/temporalio/cli/archive/refs/tags/v1.10.1.tar.gz
-	b2sums = a160f2f60d6faa764cb314ba836588bb1131a74241e89bae7e58f70c976f7ef4363b9caef620eb7e035a3eb1130f6336ad26367ad24aef9a74136287fae2d699
+	source = temporal-cli-1.10.2.tar.gz::https://github.com/temporalio/cli/archive/refs/tags/v1.10.2.tar.gz
+	b2sums = d2307043aadaab12a8fe7d4009a514d42171a61ef7d44c7142e4daafcc41ee5d43c2b462c838a8ad5b99ed52a250abbc01d55c88478310f881ebf2aabf0bf84b
 
 pkgname = temporal-cli
