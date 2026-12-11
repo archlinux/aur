@@ -1,7 +1,7 @@
 # Maintainer: brave-prerelease <aur-prerelease@brave.com>
 
 pkgname=brave-origin-nightly-bin
-pkgver=1.103.7
+pkgver=1.103.31
 pkgrel=1
 pkgdesc='The minimalist browser from the makers of Brave (nightly binary release).'
 arch=(x86_64 aarch64)
@@ -20,8 +20,8 @@ source_x86_64=("https://github.com/brave/brave-browser/releases/download/v${pkgv
 source_aarch64=("https://github.com/brave/brave-browser/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_arm64.deb")
 sha512sums=('a9366d90e0e23cb098cae6a86fdd2ef102677df96a6caff27af8f48e7ddb3175829c8dbf32ef55cf6a13383aad9d3d9302826062d7e5743a8ac83960ec175e69')
 
-sha512sums_x86_64=('3bcb673409e248075e58b9ffcd3e307e1b1cbd6a3e3e9f3981666da1ec7bd7bfd9ce80440faf1defc6431fa0893f235aa9bf3793632f603a52c3914965710f45')
-sha512sums_aarch64=('b67243dcad8c92bb6d760098ff3b56ac0c4e707eb7e2dbd7538e3578162ed1dcaf501947bc30a12dfb4cd3ff670d96284c0414676118cf5190c22f3816f8fdee')
+sha512sums_x86_64=('ce0e7b89b07abfe23214d04d21740f6d227f4818e28f1d5dc74bea559ceec4af80422878d1e2cc14e796b554a3ce646a9848e65f01fb0013342ec15ae0f9a0e2')
+sha512sums_aarch64=('54a9683b4c41453f35d5c5919ea1ecd7fcf7e29437aa92c5f19e236fcd0851a86617c20dc6d73e9bbb57c86cbc351106907c588a21446fc53ff0487b1ce271ca')
 
 prepare() {
   mkdir -p brave
