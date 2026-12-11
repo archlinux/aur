@@ -1,6 +1,6 @@
 # Maintainer: nihilok <https://github.com/nihilok>
 pkgname=runtool
-pkgver=0.8.2
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="A.K.A. run - the bridge between human and AI tooling"
 arch=('x86_64' 'aarch64')
@@ -8,7 +8,7 @@ url="https://github.com/nihilok/run"
 license=('MIT')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/nihilok/run/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2ba697fa3b111ddd75a8b8f34a219ab03d7852afcf1bd036196b279002163c0e')
+sha256sums=('66b4f28df8da0136fda0ae875ba640120ff20f086d772e236f47da02a7e5d38a')
 
 prepare() {
     cd "run-$pkgver"
