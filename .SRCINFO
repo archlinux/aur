@@ -1,10 +1,10 @@
 pkgbase = unlinkmkv-git
 	pkgdesc = Merges ordered chapters / segmented MKVs back into a single file.
-	pkgver = r38.cadb872
+	pkgver = r80.06e17ac
 	pkgrel = 1
 	url = https://github.com/gnoling/UnlinkMKV
 	arch = any
-	license = GPL
+	license = MIT
 	makedepends = git
 	depends = perl
 	depends = mkvtoolnix-cli
@@ -15,6 +15,8 @@ pkgbase = unlinkmkv-git
 	depends = perl-file-which
 	depends = ffmpeg
 	depends = perl-json
+	provides = unlinkmkv
+	conflicts = unlinkmkv
 	source = git+https://github.com/gnoling/UnlinkMKV.git
 	sha256sums = SKIP
 
