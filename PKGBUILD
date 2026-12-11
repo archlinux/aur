@@ -3,7 +3,7 @@
 _pkgauthor=n0-computer
 _pkgname=sendme
 pkgname=${_pkgname}-bin
-pkgver=0.37.2
+pkgver=0.37.3
 pkgrel=1
 pkgdesc='A tool to send files and directories'
 url="https://github.com/${_pkgauthor}/${_pkgname}"
@@ -23,8 +23,8 @@ source_aarch64=("${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linu
 sha256sums=('2aa4c34073e5f174c9f43b2f7a1a1ecc0865574ebf765467fe7ac219d34438f0'
             '339060c99d5c80c2742cae417f765980afe6b0149a78f959bbf2a79f19ab3af5'
             '7953ad8cebf4e01199521a5faa221ef59bec5cee0a9856b179590613a8560cbc')
-sha256sums_x86_64=('88e0bb715d6f8f297c513569defa84d8d52cbf081c3a8b538c3a3fc9a4b24115')
-sha256sums_aarch64=('9c243be0c39ad0a30528f48ed0c1ce5b186d1e6ca7c799b54f4dbe2950a40f17')
+sha256sums_x86_64=('bf0abcf4e4317498ed14eb304bac948ccea0446a2bb8cd725012ad80fa5268fb')
+sha256sums_aarch64=('584e4c56cc59f8b0d88faeb4473fc5cae077c7f394fdcce8ca50b3251bc85960')
 
 package() {
   cd "${srcdir}/" || exit
