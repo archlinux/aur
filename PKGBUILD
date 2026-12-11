@@ -1,24 +1,38 @@
 # Maintainer: Raj-Jagadeesh-A-P <rajjagadeesh2006@gmail.com>
 pkgname=aino
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
-pkgdesc="Offline all-in-one CLI converter for PDF, images, documents and OCR"
+pkgdesc="Standalone offline CLI converter for PDF, images, office docs, text and OCR"
 arch=('any')
 url="https://github.com/Raj-Jagadeesh-A-P/aino"
 license=('GPL-3.0-or-later')
-depends=('python' 'poppler' 'qpdf' 'imagemagick')
+depends=(
+  'python'
+  'python-pymupdf'
+  'python-pillow'
+  'img2pdf'
+  'python-reportlab'
+  'python-markdown-it-py'
+  'python-docx'
+  'python-openpyxl'
+)
 optdepends=(
-  'img2pdf: lossless image to PDF'
-  'ghostscript: PDF compression and PDF/A'
-  'libreoffice-fresh: Office to/from PDF'
-  'python-pdf2docx: higher fidelity PDF to DOCX (AUR)'
-  'tesseract: OCR'
-  'ocrmypdf: higher quality PDF OCR'
-  'pandoc-cli: Markdown/HTML/text to PDF'
-  'typst: default PDF engine for pandoc'
+  'python-pptx: internal PPTX to PDF conversion (AUR)'
+  'python-xhtml2pdf: internal Markdown/HTML/text to PDF conversion (AUR)'
+  'python-pdf2docx: internal / high-fidelity PDF to DOCX (AUR)'
+  'python-rapidocr-onnxruntime: internal OCR engine (AUR)'
+  'poppler: external PDF utilities engine'
+  'qpdf: external PDF split/rotate engine'
+  'imagemagick: external image to PDF fallback'
+  'ghostscript: PDF compression and strict PDF/A-2'
+  'libreoffice-fresh: high-fidelity Office to PDF and PDF to DOCX'
+  'tesseract: external OCR engine'
+  'ocrmypdf: external PDF OCR engine'
+  'pandoc-cli: external Markdown/HTML/text to PDF'
+  'typst: default Pandoc PDF engine'
 )
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d086d7c8cd9ce1e4e6638b7370eeba65f893f334a5eb9e0d6263e6ce8e675e9e')
+sha256sums=('2c2cd98adda7363501ef8d2a9c8470154c30b7a2f6120b4d726083524ae0e9b9')
 
 package() {
   cd "$srcdir/aino-$pkgver"
