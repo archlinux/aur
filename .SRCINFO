@@ -1,6 +1,6 @@
 pkgbase = lapse-git
 	pkgdesc = Save the last moments of your game and trim clips (replay recorder, latest source)
-	pkgver = 2.3.0.r1.g0000000
+	pkgver = 2.4.0.r1.g0000000
 	pkgrel = 1
 	url = https://github.com/canersin/Lapse
 	arch = x86_64

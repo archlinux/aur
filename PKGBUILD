@@ -1,6 +1,6 @@
 # Maintainer: Ersin Can Karaca <canersinkaraca@gmail.com>
 pkgname=lapse-git
-pkgver=2.3.0.r1.g0000000
+pkgver=2.4.0.r1.g0000000
 pkgrel=1
 pkgdesc="Save the last moments of your game and trim clips (replay recorder, latest source)"
 arch=('x86_64')
