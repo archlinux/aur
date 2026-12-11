@@ -7,8 +7,8 @@ pkgname=(
   apparmor.d-base-git
   apparmor.d-tools-git
 )
-pkgver=v0.4910.0.r155.g95da007
-pkgrel=2
+pkgver=v0.4918.0.r0.g0721da4
+pkgrel=1
 pkgdesc="Full set of apparmor profiles"
 arch=('x86_64' 'armv6h' 'armv7h' 'aarch64')
 url="https://github.com/roddhjav/apparmor.d"
