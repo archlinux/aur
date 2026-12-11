@@ -1,0 +1,22 @@
+pkgbase = quantumpdf
+	pkgdesc = QuantumPDF desktop tools for merging, subsetting, decoding, and converting PDFs.
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://pypi.org/project/quantumpdf/
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = tk
+	depends = img2pdf
+	depends = python-pikepdf
+	depends = python-pillow
+	depends = python-pymupdf
+	depends = python-pypdf2
+	source = https://files.pythonhosted.org/packages/source/q/quantumpdf/quantumpdf-0.3.0.tar.gz
+	sha256sums = cc319d765b46ca738ea855f69e74fff63bc6d58e670c3937616162a05845c52a
+
+pkgname = quantumpdf
