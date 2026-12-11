@@ -4,7 +4,7 @@ pkgname=thinwire-nightly-bin
 _pkgname=thinwire
 # scripts/aur-nightly.sh in thinwire rewrites pkgver= and pkgrel= every
 # day, then runs updpkgsums and makepkg --printsrcinfo. Keep both lines plain.
-pkgver=0.1.0.r386.g166ecda
+pkgver=0.1.0.r416.g5a0cfa3
 pkgrel=1
 pkgdesc='Thin multi-protocol desktop messenger (nightly build of main)'
 arch=('x86_64')
@@ -15,9 +15,15 @@ url='https://github.com/jaysonsantos/thinwire'
 license=('MIT' 'AGPL-3.0-only' 'BSL-1.0' 'OFL-1.1' 'Apache-2.0 WITH LLVM-exception')
 # Linked: alsa-lib (libasound), glibc, libgcc (libgcc_s of the helpers).
 # Loaded with dlopen by winit and glutin: wayland, libxkbcommon, libglvnd,
-# and the X11 libraries.
+# and the X11 libraries. Linked for in-app video: gstreamer and
+# gst-plugins-base-libs. A clip plays with playbin (gst-plugins-base) and
+# qtdemux (gst-plugins-good).
 depends=(
   'alsa-lib'
+  'gst-plugins-base'
+  'gst-plugins-base-libs'
+  'gst-plugins-good'
+  'gstreamer'
   'hicolor-icon-theme'
   'glibc'
   'libgcc'
@@ -32,7 +38,11 @@ depends=(
   'wayland'
 )
 makedepends=('librsvg')
-optdepends=('xdg-utils: open links in the web browser')
+optdepends=(
+  'xdg-utils: open links in the web browser'
+  'gst-libav: play H.264 and AAC clips (most WhatsApp and Telegram videos)'
+  'gst-plugin-va: play clips with the VA-API decoder of the GPU'
+)
 provides=("$_pkgname")
 conflicts=("$_pkgname" "$_pkgname-git")
 options=('!debug')
@@ -42,7 +52,7 @@ source=(
   'thinwire.svg'
 )
 noextract=("thinwire-linux-x86_64-${pkgver}.tar.gz")
-sha256sums=('89f4e8aab29896a9d986d802dbd5116fc78d080daf9b4bab331a7a28d3571b2b'
+sha256sums=('c2f7cf9e5c17bcaab544e2cee68e451c9028ef94ad18cc1c635a68854efdb3fd'
             'ab5aee42e19c83ef29d941cdf2de29a24c5b198a3b49e750ffe802274605a26d'
             '98f6e18715c5cba816fa30e26b22f18582a2ac2d4e68ab38aa9701f8a5e615e6')
 
