@@ -1,6 +1,6 @@
 pkgbase = python-gwcs
 	pkgdesc = A python package for managing the World Coordinate System (WCS) of astronomical data
-	pkgver = 1.0.3
+	pkgver = 1.0.4
 	pkgrel = 1
 	url = http://gwcs.readthedocs.io
 	arch = any
@@ -12,14 +12,14 @@ pkgbase = python-gwcs
 	makedepends = python-setuptools-scm
 	makedepends = python-build
 	makedepends = python-installer
-	source = https://files.pythonhosted.org/packages/source/g/gwcs/gwcs-1.0.3.tar.gz
-	md5sums = 0437ae2bf1f6e4f6776185f328b14b33
+	source = https://files.pythonhosted.org/packages/source/g/gwcs/gwcs-1.0.4.tar.gz
+	md5sums = 2dccc3e12a5d6f00bc64f26c10a7965e
 
 pkgname = python-gwcs
-	depends = python>=3.11
+	depends = python>=3.12
 	depends = python-scipy>=1.14.1
 	depends = python-astropy>=6.0
-	depends = python-asdf>=3.3.0
+	depends = python-asdf>=4.0.0
 	depends = python-asdf_wcs_schemas>=0.5.0
 	depends = python-asdf-astropy>=0.8.0
 	optdepends = python-gwcs-doc: Documentation for Python-GWCS
