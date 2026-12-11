@@ -2,7 +2,7 @@
 pkgname=novadeck-bin
 _pkgname=Novadeck
 _debname="dev.mzpk.${pkgname%-bin}"
-pkgver=1.20.44
+pkgver=1.21.2
 _electronversion=45
 pkgrel=1
 pkgdesc="Desktop terminal for running Claude Code, Codex and Antigravity side by side, with one Inbox for when they need you."
@@ -21,9 +21,9 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('f022b0403b2969d261ee073a3e9a18375d7d516b5b4a85860cd0c6b893f9c40b'
-            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums=('acf32e80b663923500c69b9f689ac504ea3295c93fe3133a28b288281eaa1158'
+			'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
 	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
@@ -41,25 +41,21 @@ _install_icons() {
 	while IFS= read -r -d '' _i; do
 		_e=${_i##*.}
 		_z=scalable
-		[[ $_e == png ]] && _z=$(od -An -tu4 --endian=big -j16 -N8 "$_i" | \
-			awk '{print $1"x"$2}')
+		[[ $_e == png ]] && _z=$(od -An -tu4 --endian=big -j16 -N8 "$_i" | awk '{print $1"x"$2}')
 		[[ $_z =~ ^[0-9]+x[0-9]+$ ]] || _z=scalable
 		install -Dm644 "$_i" "${pkgdir}/usr/share/icons/hicolor/$_z/apps/$_n.$_e"
 	done < <(find "$_s" \( -path '*icons/hicolor/*' -o -path '*/share/pixmaps/*' \) \
 		-type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
 }
 _delete_other_arch_files() {
-	local _re='darwin|macos|android|bsd|musl|loong|riscv|win32|ia32'
-	if [[ ${CARCH} == aarch64 ]]; then
-		_re+='|x64|amd64|x86_64'
-	else
-		_re+='|arm64|aarch64|armv7'
-	fi
-	find "$(_get_app_dir)" -mindepth 1 -regextype posix-extended \
-		\( -iregex ".*/[^/]*(${_re})[^/]*\$" \
-		-o -iregex '.*/resources/(app-update\.yml|default_app\.asar)$' \
-		-o -iregex '.*/resources/(package-type|apparmor-profile)$' \
-		\) -prune -exec rm -rf {} +
+	local a r='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32' x; a="$(_get_app_dir)"
+	[[ -d $a/resources ]] && a+=/resources
+	[[ ${CARCH:-} == aarch64 ]] && r+='|x64|amd64|x86_64' || r+='|arm64|aarch64|armv[67]l?'
+	x=".*/([^/]*[^[:alnum:]])?($r)([^[:alnum:]].*)?$"
+	find "$a" -mindepth 1 -regextype posix-extended \
+		\( -ipath '*/assets/*' -o -ipath '*/icons/*' -o -ipath '*/locales/*' -o -ipath '*.appiconset*' -o -ipath '*.iconset*' \) -prune -o \
+		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "$x" \
+		-o \( -type f -iregex '.*/resources/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' \) \) -prune -exec rm -rf -- {} +
 }
 prepare() {
 	sed -i -e "
