@@ -2,7 +2,7 @@
 
 pkgbase=nixl
 pkgname=('nixl' 'python-nixl')
-pkgver=1.5.2
+pkgver=1.6.0
 pkgrel=1
 pkgdesc='NVIDIA Inference Xfer Library: high-throughput, low-latency point-to-point data transfer for distributed inference'
 arch=('x86_64')
@@ -35,7 +35,7 @@ makedepends=(
   'python-numpy'
   'python-pytorch'
   'gtest'
-  'gcc15'
+  'cuda>=13.5'
 )
 checkdepends=(
   'python-pytest'
@@ -47,17 +47,17 @@ source=(
   'system-prometheus-cpp.patch'
   'test-harness-fixes.patch'
   'posix-operation-lifetime.patch'
-  'asio-post-compatibility.patch'
   'gds-smoke-cli.patch'
+  'ucx-device-header-guard.patch'
 )
 sha256sums=(
-  '70f4ecf9fc10795bfad2eccd83f1c72ebd6e52e75cb6c64b2becdac0431fa050'
-  '158cf152d25c632bdd6317a4fff6bda13fcfe3fc4bd37955c7b34477df694384'
-  'bad9d6e32089cd06839be084cdd6135ffe0b7945d78ef53448c1f1e55a8f17af'
-  'f703808bc12e73aea8051440b35d83162b214fcbcaaa71c7f568221d515e6fd4'
+  'a90d09d74e5cc753527e52db02d7779eae231353cadee46881f436011c105b61'
+  'bbdc411a11f827b90641a18bceabbf4ef5f30abcf831b10a1c142fbabbcb24f4'
+  '4e03a9d4cfd93fc224578bbc853a2c9dee6199341551e0dc7a2d9c414f8f5564'
+  'f855848ae55ea77b910edc918365c5c8d0ccfd7880acd8c60c6e9dc1ebce4659'
   'bf31d44528faeaa13128b3768aa01ca54e39aa8898567620306566a530a4d5d9'
-  'a17e9820acaa9720c0ece2c32de0136448b9de779f3710d85274d17d1f996dde'
-  '5854a7499ace2d6fb9700836b0bf9b20b2f2e7bffcd80c07649afc54392b3d07'
+  'b5c2ef74ae22e46f6db9f11aaba5f3d0bd9f51f31e26e3e245c77fb17c833cc3'
+  'e55449587473f4f4c3d3a9ceb1217063ade43c55d1e0cc8f07836e97d24b3be2'
 )
 
 prepare() {
@@ -76,21 +76,42 @@ prepare() {
   patch -Np1 -i "$srcdir/test-harness-fixes.patch"
   # Requests outlive the caller's operation argument; retain its value.
   patch -Np1 -i "$srcdir/posix-operation-lifetime.patch"
-  # Current Asio exposes post as a free function taking the execution context.
-  patch -Np1 --fuzz=0 -i "$srcdir/asio-post-compatibility.patch"
-  # Meson's no-argument GDS smoke entry points must return the smoke result.
+  # Preserve a distinct skip status when the GDS backend is unavailable.
   # An unavailable backend is a skip, distinct from a successful data transfer.
   patch -Np1 --fuzz=0 -i "$srcdir/gds-smoke-cli.patch"
+  patch -Np1 --fuzz=0 -i "$srcdir/ucx-device-header-guard.patch"
 }
 
 build() {
   cd "$srcdir/nixl-$pkgver"
 
-  # nvcc 13.x cannot use gcc>=16 as host compiler; pin g++-15 (cuda_gds/GPU bits).
+  # CUDA 13.5 supports Arch’s GCC 16 for the GPU and GPUDirect Storage code.
   export CUDA_HOME=/opt/cuda
   export PATH="/opt/cuda/bin:${PATH}"
-  export CUDAHOSTCXX=/usr/bin/g++-15 NVCC_CCBIN=/usr/bin/g++-15
-  export CC=gcc-15 CXX=g++-15
+  export CUDAHOSTCXX=/usr/bin/g++ NVCC_CCBIN=/usr/bin/g++
+
+  # Meson forwards Arch's host LDFLAGS to nvcc for the mixed C++/CUDA
+  # test binary. Translate the option syntax so nvcc still device-links
+  # the relocatable CUDA object and preserves the host hardening flags.
+  cat > "$srcdir/nvcc-meson" <<'EOF'
+#!/bin/bash
+set -euo pipefail
+args=()
+for arg in "$@"; do
+  case "$arg" in
+    -Wl,*) args+=("-Xlinker=${arg#-Wl,}") ;;
+    -flto*) args+=("-Xcompiler=$arg") ;;
+    *) args+=("$arg") ;;
+  esac
+done
+exec /opt/cuda/bin/nvcc "${args[@]}"
+EOF
+  chmod 755 "$srcdir/nvcc-meson"
+  cat > "$srcdir/nvcc.ini" <<'EOF'
+[binaries]
+cuda = '@DIRNAME@/nvcc-meson'
+EOF
+
 
   # NIXL's Meson default prefix is /opt/nvidia/nvda_nixl; force /usr (Arch policy).
   # Meson only enters test/ for non-release build types. "plain" preserves the
@@ -110,7 +131,7 @@ build() {
   # deprecated, which nixl's src/core/sync.h still uses -> -Werror=deprecated-
   # declarations turns it fatal. The methods still work; un-fatal the warnings
   # (distro builds routinely relax upstream -Werror against newer toolchains/libs).
-  meson setup build \
+  meson setup build --native-file "$srcdir/nvcc.ini" \
     --prefix=/usr \
     --buildtype=plain \
     --wrap-mode=nodownload \
@@ -150,7 +171,7 @@ check() {
   # registers so cross-plugin lookups do not produce false missing-file errors.
   local _cpu_plugins="$PWD/build/test-plugins-cpu"
   local _gtest_plugins="$PWD/build/test/gtest/mocks"
-  local _prometheus_plugins="$PWD/build/src/plugins/telemetry/prometheus"
+  local _prometheus_plugins="$PWD/build/src/plugins/telemetry/prometheus_mp"
   local _nvtx_plugins="$PWD/build/src/plugins/tracing/nvtx"
   local _plugin
   mkdir -p "$_cpu_plugins"
@@ -179,9 +200,16 @@ check() {
       done
     done
 
-  NIXL_PLUGIN_DIR="$_cpu_plugins" \
-  NIXL_CI_NON_GPU=1 \
+  # The deferred-discovery case must start with an unloaded mock backend.
+  # Earlier tests in the same process can leave it loaded in the singleton.
+  local _deferred_test=LoadedPluginTestFixture.DeferredDiscoveryTest
+  export MESON_TEST_MAX_LINES=0
+  NIXL_PLUGIN_DIR="$_cpu_plugins" NIXL_CI_NON_GPU=1 \
+  GTEST_FILTER="-$_deferred_test" \
     meson test -C build --no-rebuild --print-errorlogs
+  NIXL_PLUGIN_DIR="$_cpu_plugins" NIXL_CI_NON_GPU=1 \
+  GTEST_FILTER="$_deferred_test" \
+    meson test -C build --no-rebuild --print-errorlogs gtest
 
   # Exercise the Python API against a staged Meson installation, not the source
   # tree. The nixl meta-dispatcher is a separate upstream wheel target, so stage
@@ -215,7 +243,9 @@ package_nixl() {
   rm -rf "$pkgdir/usr/bin"
   rm -f \
     "$pkgdir/usr/lib/libnixl_test_utils.so" \
-    "$pkgdir/usr/lib/plugins/libplugin_MOCK_BACKEND.so"
+    "$pkgdir"/usr/lib/plugins/libplugin_MOCK{,_STALE}_BACKEND.so \
+    "$pkgdir"/usr/lib/plugins/libtelemetry_exporter_mock_{bind_failed,stale}.so \
+    "$pkgdir"/usr/lib/plugins/libtrace_backend_{mock_stale,recorder}.so
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
 

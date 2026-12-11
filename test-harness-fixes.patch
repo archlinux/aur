@@ -1,14 +1,12 @@
 --- a/test/gtest/meson.build
 +++ b/test/gtest/meson.build
-@@ -174,7 +174,7 @@
- if get_option('sanitizer') != 'none'
-     gtest_args += '--gtest_filter=-MetadataExchangeTestFixture.*'
+@@ -207,5 +207,5 @@
  endif
--test('gtest', test_exe, args: gtest_args, env: sanitizer_env, suite: 'sanitizer')
-+test('gtest', test_exe, args: gtest_args, env: sanitizer_env, suite: 'sanitizer', timeout: 300)
+ test('gtest', test_exe, args: gtest_args, env: sanitizer_env, suite: 'sanitizer',
+-     depends: gtest_depends)
++     depends: gtest_depends, timeout: 300)
  
  # Telemetry hot-path microbenchmark (NVBug 5876558). The cases are DISABLED_ so
- # they never run in the normal 'gtest' suite; this dedicated entry opts them in.
 --- a/test/unit/plugins/posix/nixl_posix_uring_test.cpp
 +++ b/test/unit/plugins/posix/nixl_posix_uring_test.cpp
 @@ -222,6 +222,8 @@

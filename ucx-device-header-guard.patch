@@ -1,0 +1,14 @@
+--- a/src/api/device/gpu/impl/device_dispatch.cuh
++++ b/src/api/device/gpu/impl/device_dispatch.cuh
+@@ -22,7 +22,10 @@
+ #include <gpu/device_types.cuh>
+ #include <gpu/impl/level_utils.cuh>
+ 
+-#if __has_include(<ucp/api/device/ucp_device_impl.h>)
++// The installed UCX GPU headers can omit the mlx5 CUDA implementation.
++// Keep proxy mode usable when the direct implementation cannot be included.
++#if __has_include(<ucp/api/device/ucp_device_impl.h>) && \
++    __has_include(<uct/ib/mlx5/gdaki/gdaki.cuh>)
+ #include <gpu/impl/ucx/device_ucx.cuh>
+ 
+ namespace nixl::gpu::impl::ucx {

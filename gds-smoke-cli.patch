@@ -1,29 +1,3 @@
---- a/test/unit/plugins/cuda_gds/nixl_gds_test.cpp
-+++ b/test/unit/plugins/cuda_gds/nixl_gds_test.cpp
-@@ -210,6 +210,10 @@
- 
- int main(int argc, char *argv[])
- {
-+    // Meson invokes this executable without arguments for the path-mode smoke.
-+    if (argc == 1) {
-+        return runPathModeSmoke();
-+    }
-     nixl_status_t               ret = NIXL_SUCCESS;
-     void                        **vram_addr = NULL;
-     void                        **dram_addr = NULL;
---- a/test/unit/plugins/gds_mt/nixl_gds_mt_test.cpp
-+++ b/test/unit/plugins/gds_mt/nixl_gds_mt_test.cpp
-@@ -233,6 +233,10 @@
- 
- int
- main (int argc, char *argv[]) {
-+    // Meson invokes this executable without arguments for the path-mode smoke.
-+    if (argc == 1) {
-+        return runPathModeSmoke();
-+    }
-     nixl_status_t ret = NIXL_SUCCESS;
-     void **vram_addr = NULL;
-     void **dram_addr = NULL;
 --- a/test/unit/plugins/path_mode_common.h
 +++ b/test/unit/plugins/path_mode_common.h
 @@ -145,7 +145,7 @@
