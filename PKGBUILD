@@ -3,12 +3,12 @@
 pkgname=python-unsloth-zoo
 _pkgname=unsloth_zoo
 _archive=unsloth-zoo
-pkgver=2026.12.4
+pkgver=2026.12.6
 # Upstream does not tag releases. This is the version-bump commit immediately
 # preceding the PyPI upload.
-_commit=9f9f0135d3e4637669e9a3710bdc4660f97207d6
-# Match the Unsloth 2026.12.5 source release used as the staged test companion.
-_unsloth_commit=fb0f1f547c730d062a947162e905b52dd6b3d611
+_commit=18ac4ff93e91fd422675d1814e73b0c64e530514
+# Match the Unsloth 2026.12.6 source release used as the staged test companion.
+_unsloth_commit=339a5c8d1218c3ce7ba711466228466c8357ea16
 _source="${_archive}-${_commit}"
 _unsloth_source="unsloth-${_unsloth_commit}"
 pkgrel=1
@@ -41,7 +41,7 @@ depends=(
     'python-peft>=0.18.0'
     'python-peft<1'
     'python-trl>=0.18.2'
-    'python-trl<=1.19.0'
+    'python-trl<=1.20.0'
     'python-huggingface-hub>=0.34'
     # Arch's package has epoch 1; retain compatibility with its current 2.x line.
     'python-huggingface-hub<1:3'
@@ -84,8 +84,8 @@ source=(
     'preserve-installed-triton.patch'
     'arch-torchvision-pair.patch'
 )
-sha256sums=('afb8987fd7c217d1fbf68943a1ef653abf87cd2601bfcb49653fd58334fcd0ca'
-            '7d5aedf7766344e324a79a49e973e0b67584b32191353982f2980b2bf1384808'
+sha256sums=('4d30cda804ede8d87e3c0be32d621e246f40d859078d88af388cae614e51b3bd'
+            '4b4aeffb7e4b26e73d37b9d6455dda6005c41da5791286a08ee450495485525c'
             '35fe50103cf0bda8c86bb705d14d7035abc8775a745fa9e252897138970e6de0'
             '6f76ab18ae09ee637f89058bedafcf3c031f31e289922e78e23d83af9c3b4fba')
 
