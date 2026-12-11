@@ -35,7 +35,7 @@ prepare() {
 
   # https://gitlab.kitware.com/cmake/cmake/-/issues/25079
   # undefined reference to absl::lts_20250814::log_internal::LogMessageFatal::LogMessageFatal(char const*, int, char const*)
-  echo "target_link_libraries(vtkRemotingServerManager PRIVATE absl_log_internal_message)" >> Remoting/ServerManager/CMakeLists.txt
+  echo "target_link_libraries(vtkRemotingServerManager-objects PRIVATE absl_log_internal_message)" >> Remoting/ServerManager/CMakeLists.txt
 
   # absl/types/compare.h:60:12: error: 'partial_ordering' has not been declared in 'std'
   # abseil assumes client code use a higher c++ standard than how it was itself compiled (gcc default=c++20, paraview=c++17) and sets ABSL_OPTION_USE_STD_ORDERING=1
