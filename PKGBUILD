@@ -1,6 +1,6 @@
 # Maintainer: Armin Preiml <apreiml@strohwolke.at>
 pkgname=mailpit
-pkgver=1.34.1
+pkgver=1.35.0
 pkgrel=1
 pkgdesc="Web and API based SMTP testing"
 arch=("x86_64" "arm64")
@@ -28,5 +28,5 @@ package() {
 	cd "mailpit-${pkgver}"
 	install -D -m755 mailpit ${pkgdir}/usr/bin/mailpit
 }
-sha256sums=('216eeda7878a1f1a68036c443b7f8b6448315e7bdf538677e8197f5e416d6ae4'
+sha256sums=('879003b95c7f8b4835bab8ca0e04235f07a5d586001a1886daac6bbd0a10615b'
             '602494cc3d28d58fa430ec3c53fd66e694db9faa87e98e45effe00a844affc4b')
