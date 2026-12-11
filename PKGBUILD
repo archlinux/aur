@@ -1,7 +1,7 @@
 # Maintainer: Andres Morey <andres@kubetail.com>
 
 pkgname=kubetail-desktop
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Desktop app for Kubetail, a real-time logging dashboard for Kubernetes"
 arch=('x86_64' 'aarch64')
@@ -27,7 +27,7 @@ makedepends=('cargo' 'go' 'meson' 'ninja')
 # The release's vendored source: every Go module and crate the build needs,
 # and the webview prebuilt from apps/desktop/src/, so the build needs no Node.
 source=("https://github.com/kubetail-org/kubetail/releases/download/desktop%2Fv${pkgver}/kubetail-desktop-${pkgver}-vendored.tar.gz")
-sha256sums=('ec87cbfdbd7fca6dc0b7dfab11e101da7c55f08134bfbe334aa6e18d88530767')
+sha256sums=('4d93f2279fa6710458ae84a86ec6ebf2a7f7a158a99d2bc1d2e838bcb6c5ef3a')
 
 build() {
   cd "kubetail-desktop-${pkgver}/apps/desktop"
@@ -49,6 +49,8 @@ package() {
   install -Dm755 src-tauri/target/release/kubetail-desktop -t "${pkgdir}/usr/bin"
   install -Dm755 "src-tauri/binaries/kubetail-sidecar-${CARCH}-unknown-linux-gnu" "${pkgdir}/usr/bin/kubetail-sidecar"
   install -Dm755 src-tauri/linux/bwrap src-tauri/linux/pasta -t "${pkgdir}/usr/lib/kubetail-desktop"
+  # Tells the app a package manager owns this install, so it makes no update check.
+  printf 'aur:%s\n' "${pkgname}" | install -Dm644 /dev/stdin "${pkgdir}/usr/lib/kubetail-desktop/install-channel"
 
   install -Dm644 /dev/stdin "${pkgdir}/usr/share/applications/kubetail-desktop.desktop" <<EOF
 [Desktop Entry]
