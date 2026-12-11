@@ -1,6 +1,6 @@
 pkgbase = altype-git
 	pkgdesc = Inline help for text you type or select, in any app, through your input method
-	pkgver = 0.1.0.r1.ga37bc3a
+	pkgver = 0.2.0.r0.g6f196c8
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/Cycatz/altype

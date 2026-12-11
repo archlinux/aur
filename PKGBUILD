@@ -1,7 +1,7 @@
 # Maintainer: Cycatz <24320926+Cycatz@users.noreply.github.com>
 pkgname=altype-git
 _name=altype
-pkgver=0.1.0.r1.ga37bc3a
+pkgver=0.2.0.r0.g6f196c8
 pkgrel=1
 # The public history was squashed after r50, so versions restart at r1.
 epoch=1
@@ -20,7 +20,11 @@ sha256sums=(SKIP)
 
 pkgver() {
   cd "$_name"
-  printf "0.1.0.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+  if git describe --long --tags --abbrev=7 >/dev/null 2>&1; then
+    git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+  else
+    printf "0.2.0.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+  fi
 }
 
 build() {
