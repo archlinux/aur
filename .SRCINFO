@@ -1,6 +1,6 @@
 pkgbase = hyprvoid
 	pkgdesc = A highly customizable window minimization manager built for Hyprland.
-	pkgver = 1.0.0
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/noahsub/hyprvoid
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = hyprvoid
 	makedepends = patchelf
 	depends = hyprland
 	depends = grim
-	source = git+https://github.com/noahsub/hyprvoid.git#tag=v1.0.0
-	sha256sums = SKIP
+	source = git+https://github.com/noahsub/hyprvoid.git#tag=v1.1.0
+	sha256sums = 008be927b753598e62761f79082d3e401f846d0fb386471070e216dd6526408e
 
 pkgname = hyprvoid
