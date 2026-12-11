@@ -1,7 +1,7 @@
 pkgbase = pi-hole-ftl
 	pkgdesc = The Pi-hole FTL engine
 	pkgver = 6.9
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/pi-hole/FTL
 	install = pi-hole-ftl.install
 	arch = i686
@@ -28,9 +28,11 @@ pkgbase = pi-hole-ftl
 	source = pi-hole-ftl.tmpfile
 	source = pi-hole-ftl.sysuser
 	source = pi-hole-ftl.service
+	source = cve-2026-149676.patch
 	sha256sums = e7733980cbb5659e0a66046eb3e6832a639f60c639025b837d104a4931eb3bc2
 	sha256sums = 0feb4597a4afd9054553505d305b0feb7e1f6e1705b092561648ff37d0a2893c
 	sha256sums = dd1d2a341e774d4e549373ae75604031b9af0ee44debcd71a89259d9110d2a77
 	sha256sums = b8e81784ff08d3df0dd2b78303be8e9e4f84e8f143443e2e1661d9fa47da1976
+	sha256sums = d2d47c3345be970648fcaa98f2bf42dbe6b601ce7562ee1658f60ae4e430b54e
 
 pkgname = pi-hole-ftl
