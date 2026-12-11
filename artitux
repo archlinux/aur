@@ -1,0 +1,319 @@
+#!/bin/sh
+set -eu
+set -f
+
+lib='/usr/lib/Artitux.so'
+version='v1.1.5'
+
+check() {
+    failed=0
+    flags="$(grep -m1 '^flags' /proc/cpuinfo 2>/dev/null || true)"
+    if [ -n "$flags" ]; then flags=" ${flags#*:} "; fi
+    report() {
+        printf '  %-12s %-5s %s\n' "$1" "$2" "$3"
+        if [ "$2" = FAIL ]; then failed=1; fi
+    }
+    has_flag() {
+        case "$flags" in *" $1 "*) return 0 ;; esac
+        return 1
+    }
+
+    kmod_status=""
+    if [ -d /sys/module/artitux_kmod ]; then
+        kmod_status=$(cat /dev/artitux 2>/dev/null) || kmod_status=""
+    fi
+    kmod_has() {
+        case " $kmod_status " in *" $1 "*) return 0 ;; esac
+        return 1
+    }
+
+    echo "artitux $version"
+    if [ -r "$lib" ]; then
+        report library ok "$lib"
+    else
+        report library FAIL "not found: $lib (reinstall the artitux package)"
+    fi
+
+    if [ -z "$flags" ]; then
+        report UMIP unknown "cannot read the CPU flags from /proc/cpuinfo"
+    elif ! has_flag umip; then
+        report UMIP ok "disabled"
+    elif [ -d /sys/module/umip_patch ]; then
+        report UMIP ok "enabled, but the umip_patch module is loaded"
+    elif kmod_has umip=1 && [ "$(cat /sys/module/artitux_kmod/parameters/umip_global 2>/dev/null)" = Y ]; then
+        report UMIP ok "handled globally by artitux_kmod"
+    elif [ "${ARTITUX_UMIP-1}" != 0 ] && [ -w /dev/artitux ] && kmod_has umip=1; then
+        report UMIP ok "enabled, handled per-process by artitux_kmod"
+    elif [ "${ARTITUX_UMIP-1}" != 0 ] && [ -d /sys/module/artitux_kmod ] && ! kmod_has umip=0 && ! kmod_has umip=1; then
+        report UMIP unknown "could not read UMIP capability from /dev/artitux"
+    else
+        report UMIP FAIL "enabled (install artitux-kmod-dkms and load artitux_kmod; see /usr/share/doc/artitux/README.md)"
+    fi
+
+    if [ -z "$flags" ]; then
+        report CPUID unknown "cannot read the CPU flags from /proc/cpuinfo"
+    elif has_flag cpuid_fault; then
+        report CPUID ok "CPUID faulting is supported"
+    elif [ -d /sys/module/cpuid_fault_emulation ]; then
+        report CPUID ok "CPUID faulting comes from the cpuid_fault_emulation module"
+    else
+        report CPUID FAIL "CPUID faulting is not available (see \"Requirements\" in the README)"
+    fi
+
+    # VBS 2.0 needs XCR0 = 0x7 (x87, SSE, AVX). XGETBV is not available from
+    # the shell, but clearcpuid also removes the matching flags, so the flags
+    # show which state components the kernel enabled. Only VBS 2.0 needs this,
+    # so it is never a failure.
+    if [ -z "$flags" ]; then
+        report XCR0 unknown "cannot read the CPU flags from /proc/cpuinfo"
+    elif ! has_flag avx; then
+        report XCR0 info "no AVX, so VBS 2.0 cannot run on this CPU"
+    else
+        extra=""
+        if has_flag avx512f; then extra="avx512f"; fi
+        if has_flag ospke; then extra="${extra:+$extra,}pku"; fi
+        if has_flag amx_tile; then extra="${extra:+$extra,}amx_tile"; fi
+        if kmod_has xcr0_native=1; then
+            report XCR0 ok "0x7, ready for VBS 2.0"
+        elif [ -d /sys/module/artitux_kmod ]; then
+            if ! kmod_has xcr0_native=0; then
+                report XCR0 unknown "could not read XCR0 capability from /dev/artitux"
+            elif [ "${ARTITUX_XCR0:-${ARTITUX_VBS20:-1}}" = 0 ]; then
+                report XCR0 info "host XCR0 differs from 0x7; per-process arming is disabled"
+            elif kmod_has xcr0_hook=1 && [ -w /dev/artitux ]; then
+                report XCR0 ok "0x7 available per-process for VBS 2.0 via artitux_kmod"
+            elif kmod_has xcr0_hook=0 || [ ! -w /dev/artitux ]; then
+                report XCR0 info "per-process XCR0 is unavailable (see docs/vbs-2.0.md)"
+            else
+                report XCR0 unknown "could not read XCR0 hook capability from /dev/artitux"
+            fi
+        elif [ -z "$extra" ]; then
+            report XCR0 ok "CPU flags indicate 0x7, ready for VBS 2.0"
+        else
+            report XCR0 info "not 0x7; VBS 2.0 needs clearcpuid=$extra (see docs/vbs-2.0.md)"
+        fi
+    fi
+
+    # Artifact games need the kernel to allow FSGSBASE in user space
+    # (AT_HWCAP2 bit 1), the same test the library makes.
+    hwcap2="$(LD_SHOW_AUXV=1 /bin/true 2>/dev/null | sed -n 's/^AT_HWCAP2: *//p')"
+    case "$hwcap2" in
+        0x*[!0-9a-fA-F]*|"") report FSGSBASE unknown "cannot read AT_HWCAP2" ;;
+        0x*)
+            if [ $((hwcap2 & 2)) -ne 0 ]; then
+                report FSGSBASE ok "enabled for user space"
+            else
+                report FSGSBASE FAIL "not enabled for user space (check for nofsgsbase on the kernel command line)"
+            fi
+            ;;
+        *) report FSGSBASE unknown "cannot read AT_HWCAP2" ;;
+    esac
+
+    # Count the CPUs this process may run on, as the library does.
+    cpus=unknown
+    allowed="$(sed -n 's/^Cpus_allowed_list:[[:space:]]*//p' /proc/self/status 2>/dev/null || true)"
+    if [ -n "$allowed" ]; then
+        cpus=0
+        old_ifs=$IFS
+        IFS=,
+        for range in $allowed; do
+            case "$range" in
+                *-*) cpus=$((cpus + ${range#*-} - ${range%-*} + 1)) ;;
+                *) cpus=$((cpus + 1)) ;;
+            esac
+        done
+        IFS=$old_ifs
+    fi
+    if [ -n "${WINE_CPU_TOPOLOGY-}" ]; then
+        report CPUs info "$cpus available; WINE_CPU_TOPOLOGY is set, so Artitux uses that value"
+    elif [ "${ARTITUX_CPU_CAP-}" = 0 ]; then
+        report CPUs info "$cpus available; ARTITUX_CPU_CAP=0, so Wine sees all of them"
+    elif [ "$cpus" != unknown ] && [ "$cpus" -gt 16 ]; then
+        report CPUs info "$cpus available; Artitux limits Wine to the first 16"
+    elif [ "$cpus" != unknown ] && [ "$cpus" -gt 0 ] && [ "$cpus" -lt 16 ]; then
+        report CPUs info "$cpus available; Artitux shows Wine 16 CPUs by repeating them"
+    else
+        report CPUs ok "$cpus available"
+    fi
+
+    return "$failed"
+}
+
+case "${1-}" in
+    --version|--check)
+        if [ "$#" -ne 1 ]; then
+            echo "artitux: $1 does not accept additional arguments" >&2
+            exit 2
+        fi
+        if [ "$1" = --version ]; then
+            echo "artitux $version"
+            echo "library: $lib"
+            exit 0
+        fi
+        check && exit 0
+        exit 1
+        ;;
+esac
+
+if [ ! -r "$lib" ]; then
+    echo "artitux: library not found: $lib" >&2
+    echo "  Reinstall the artitux package" >&2
+    exit 1
+fi
+
+case "$lib" in
+    *:*)
+        echo "artitux: library path cannot contain ':' or whitespace when used in LD_PRELOAD" >&2
+        exit 1
+        ;;
+esac
+if [ "$(printf '%s.' "$lib" | tr -d '[:space:]')" != "${lib}." ]; then
+    echo "artitux: library path cannot contain ':' or whitespace when used in LD_PRELOAD" >&2
+    exit 1
+fi
+
+if [ "$#" -eq 0 ]; then
+    echo "artitux: no command given -- use it as a launch option:" >&2
+    echo "  $0 %command%" >&2
+    exit 1
+fi
+
+preload="${LD_PRELOAD-}"
+command_name="${1##*/}"
+filtered=
+old_ifs=$IFS
+IFS=":$old_ifs"
+for entry in $preload; do
+    [ -n "$entry" ] || continue
+    case "$entry" in
+        "$lib") continue ;;
+    esac
+    if [ "$command_name" = gamescope ]; then
+        case "${entry##*/}" in
+            gameoverlayrenderer.so) continue ;;
+        esac
+    fi
+    filtered="${filtered:+$filtered:}$entry"
+done
+IFS=$old_ifs
+
+# Steam emulators shipped with a release (gbe_fork, Goldberg) can take the
+# app ID from the IDs Steam sets for a non-Steam shortcut. Give them the ID
+# from the release's own steam_settings/steam_appid.txt instead.
+# ARTITUX_STEAM_IDS=0 turns this off.
+steam_ids() {
+    if [ "${ARTITUX_STEAM_IDS-1}" = 0 ]; then
+        return 0
+    fi
+    for arg in "$@"; do
+        case "$arg" in
+            *.[eE][xX][eE]) ;;
+            *) continue ;;
+        esac
+        if [ ! -f "$arg" ]; then
+            continue
+        fi
+        case "$arg" in
+            */*) dir=${arg%/*} ;;
+            *) dir=. ;;
+        esac
+        file="$dir/steam_settings/steam_appid.txt"
+        if [ ! -r "$file" ]; then
+            return 0
+        fi
+        appid=$(tr -d '[:space:]' <"$file" 2>/dev/null || true)
+        case "$appid" in
+            '' | *[!0-9]*) return 0 ;;
+        esac
+        if [ "${#appid}" -gt 10 ]; then
+            return 0
+        fi
+        export SteamAppId="$appid" SteamGameId="$appid" SteamOverlayGameId="$appid"
+        if [ "${ARTITUX_DEBUG-}" = 1 ]; then
+            echo "artitux: Steam app ID $appid from $file" >&2
+        fi
+        return 0
+    done
+}
+steam_ids "$@"
+
+# If artitux_kmod is loaded (/dev/artitux), arm per-process policies on this
+# shell PID right before exec so they survive fork, threads, exec, and
+# pressure-vessel containers. UMIP is armed by default; XCR0 = 0x7 is armed
+# only for VBS 2.0 releases (or when forced via ARTITUX_XCR0 / ARTITUX_VBS20).
+arm_kmod() {
+    if [ ! -w /dev/artitux ]; then
+        return 0
+    fi
+    want_umip=1
+    want_xcr0=0
+    if [ "${ARTITUX_UMIP-1}" = 0 ]; then
+        want_umip=0
+    fi
+    case "${ARTITUX_XCR0-}" in
+        1) want_xcr0=1 ;;
+        0) want_xcr0=0 ;;
+        "")
+            case "${ARTITUX_VBS20-}" in
+                1) want_xcr0=1 ;;
+                0) want_xcr0=0 ;;
+                "")
+                    for arg in "$@"; do
+                        case "$arg" in
+                            *.[eE][xX][eE]) ;;
+                            *) continue ;;
+                        esac
+                        [ -f "$arg" ] || continue
+                        case "$arg" in
+                            */*) dir=${arg%/*} ;;
+                            *) dir=. ;;
+                        esac
+                        found_dll=""
+                        if [ -r "$dir/artifact.dll" ]; then
+                            found_dll="$dir/artifact.dll"
+                        else
+                            # Launcher stub may sit in a subdir (e.g. steam/PBZ.exe -> ../platform/steam/artifact.dll)
+                            # or root above Binaries/Win64/artifact.dll. Check bounded game-local paths only.
+                            set +f
+                            for cand in \
+                                "$dir"/../artifact.dll \
+                                "$dir"/../../artifact.dll \
+                                "$dir"/../platform/*/artifact.dll \
+                                "$dir"/*/artifact.dll \
+                                "$dir"/*/*/artifact.dll \
+                                "$dir"/*/*/*/artifact.dll; do
+                                if [ -r "$cand" ]; then
+                                    found_dll="$cand"
+                                    break
+                                fi
+                            done
+                            set -f
+                        fi
+                        if [ -n "$found_dll" ] &&
+                           LC_ALL=C grep -Fqa "Run specifically the included VBS.cmd" "$found_dll" 2>/dev/null; then
+                            want_xcr0=1
+                        fi
+                        break
+                    done
+                    ;;
+            esac
+            ;;
+    esac
+
+    req=""
+    if [ "$want_umip" = 1 ]; then req="umip"; fi
+    if [ "$want_xcr0" = 1 ]; then req="${req:+$req }xcr0"; fi
+    if [ -n "$req" ]; then
+        if echo "$req" >/dev/artitux 2>/dev/null; then
+            if [ "${ARTITUX_DEBUG-}" = 1 ]; then
+                echo "artitux: armed /dev/artitux ($req)" >&2
+            fi
+        else
+            echo "artitux: failed to arm /dev/artitux ($req); continuing launch" >&2
+        fi
+    fi
+}
+arm_kmod "$@"
+
+export LD_PRELOAD="$lib${filtered:+:$filtered}"
+exec "$@"
