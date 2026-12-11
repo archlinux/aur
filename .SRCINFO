@@ -1,6 +1,6 @@
 pkgbase = tailscode
 	pkgdesc = Coding agents over Tailscale — a GTK4 client for Claude Code and opencode
-	pkgver = 1.85
+	pkgver = 2.0
 	pkgrel = 1
 	url = https://github.com/guitaripod/Tailscode
 	arch = x86_64
@@ -19,7 +19,8 @@ pkgbase = tailscode
 	depends = gtk4-layer-shell
 	depends = curl
 	optdepends = tailscale: reach the machine your agent runs on
-	source = tailscode-1.85.tar.gz::https://github.com/guitaripod/Tailscode/archive/refs/tags/v1.85.tar.gz
+	optdepends = mpv-mpris: a song playing in a chat answers the desktop media keys and panel
+	source = tailscode-2.0.tar.gz::https://github.com/guitaripod/Tailscode/archive/refs/tags/v2.0.tar.gz
 	sha256sums = SKIP
 
 pkgname = tailscode
