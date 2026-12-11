@@ -1,17 +1,17 @@
 pkgbase = x3dctl
 	pkgdesc = Lightweight utility for AMD X3D mode switching, IRQ steering, and per-process policy
-	pkgver = 1.4.1
+	pkgver = 2.0.0
 	pkgrel = 1
-	url = https://github.com/GrandBIRDLizard/X3Dctl
+	url = https://github.com/Unixcraft-Studios/X3Dctl
 	install = x3dctl.install
 	arch = x86_64
-	license = MIT
+	license = LicenseRef-BSD-3-Clause-GrandBIRDLizard
 	makedepends = make
 	makedepends = gcc
 	depends = sudo
 	depends = libcap
 	backup = etc/x3dctl.conf
-	source = x3dctl-1.4.1.tar.gz::https://github.com/GrandBIRDLizard/X3Dctl/archive/refs/tags/v1.4.1.tar.gz
-	sha256sums = 3ccb3da5c4248a560ee0be3dbfec7d0a5503d518d9a789f7a8f0a045f43bd4d8
+	source = x3dctl-2.0.0.tar.gz::https://github.com/Unixcraft-Studios/X3Dctl/archive/refs/tags/v2.0.0.tar.gz
+	sha256sums = 442d1866d3fccd4bbb265012042e9a48e3c11267b40f35a081b6c5b4beed1374
 
 pkgname = x3dctl
