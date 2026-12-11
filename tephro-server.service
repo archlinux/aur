@@ -13,7 +13,7 @@
 # /var/lib/tephro itself moves into default at its first start.
 # `systemctl reload tephro-server` re-reads tephro.toml for the settings that can
 # change live (the log names the rest, which need a restart).
-# `sudo tephro-server admin upgrade` replaces /usr/local/bin/tephro-server with the newest
+# `sudo tephro-server admin upgrade --data-dir /var/lib/tephro/default` replaces /usr/local/bin/tephro-server with the newest
 # signed release and the service re-executes it in place, same main PID.
 # `tephro-server admin restart` does the re-exec on its own. ProtectSystem=strict
 # is why the swap runs outside the unit.
