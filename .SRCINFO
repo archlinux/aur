@@ -1,6 +1,6 @@
 pkgbase = dsh-next-bin
 	pkgdesc = DSH Desktop NEXT - desktop client for DeepSeek Harness
-	pkgver = 2.0.24_next
+	pkgver = 2.0.25_next
 	pkgrel = 1
 	url = https://github.com/anywhere-labs/dsh-desktop
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = dsh-next-bin
 	depends = alsa-lib
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.24-next/DSH-NEXT-2.0.24-next-amd64.deb
-	sha256sums_x86_64 = f06eb77f9b94d82929d97813f085ae37fdac9d6aa93b10b1f6159b7cf3400fc2
+	source_x86_64 = https://github.com/anywhere-labs/dsh-desktop/releases/download/v2.0.25-next/DSH-NEXT-2.0.25-next-amd64.deb
+	sha256sums_x86_64 = 731eb87498dce95074b3bb9d1ac8a18660f9f184ae7390f18859895bf6610d96
 
 pkgname = dsh-next-bin
