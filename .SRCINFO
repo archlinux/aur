@@ -1,0 +1,25 @@
+pkgbase = cache-clean-git
+	pkgdesc = Bounded-memory cleanup of reproducible caches and build artifacts, including full disks
+	pkgver = r2.73f386e
+	pkgrel = 1
+	url = https://github.com/futpib/cache-clean
+	arch = x86_64
+	license = GPL-3.0-only
+	checkdepends = python
+	makedepends = cargo
+	depends = coreutils
+	depends = git
+	depends = glibc
+	depends = libgcc
+	optdepends = docker: optional Docker cache, image and network cleanup
+	optdepends = docker-buildx: inspect local BuildKit builders for pressure cleanup
+	optdepends = sudo: optional cleanup of root-owned package caches and journals
+	optdepends = systemd: scheduled cleanup with a user timer and optional journal cleanup
+	provides = cache-clean
+	conflicts = cache-clean
+	source = cache-clean::git+https://github.com/futpib/cache-clean.git#branch=master
+	source = README.arch
+	sha256sums = SKIP
+	sha256sums = d0d2d3961ac63b65b61f0ea0aeb0571ca5d3b31d1faea118a6282902ec3fed8e
+
+pkgname = cache-clean-git

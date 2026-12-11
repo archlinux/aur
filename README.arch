@@ -1,0 +1,33 @@
+cache-clean on Arch Linux
+=========================
+
+The package installs /usr/bin/cache-clean and user systemd units. It does not
+enable automatic cleanup. Run cache-clean --help for the available options;
+the default invocation previews cleanup without deleting anything.
+
+To configure and enable the five-minute pressure timer:
+
+    mkdir -p ~/.config
+    cp -n /usr/share/doc/cache-clean/cache-clean.conf ~/.config/cache-clean.conf
+    systemctl --user daemon-reload
+    systemctl --user enable --now cache-clean.timer
+
+The configuration copy preserves an existing file. The default pressure
+watermarks are 5% and 8%. The service has a 96 MiB soft memory limit and a
+128 MiB hard limit. Its EnvironmentFile reads ~/.config/cache-clean.conf.
+
+When migrating from the dotfiles/source installer, inspect the active command:
+
+    command -v cache-clean
+    systemctl --user cat cache-clean.service
+
+An old ~/.local/bin/cache-clean launcher takes precedence over /usr/bin when
+that directory comes first in PATH. Units in ~/.config/systemd/user likewise
+override the packaged units. Retire or adapt those old files when switching
+to the package, then run systemctl --user daemon-reload. Keep any custom
+settings and ~/.config/cache-clean.conf.
+
+Docker, Docker Buildx, sudo and systemd integrations are optional. Docker
+volumes are never pruned. Python and Cargo are needed only to test/build the
+package, not to run the installed binary. Compiling/installing requires disk
+space; the installed cleaner can start with no available blocks or inodes.

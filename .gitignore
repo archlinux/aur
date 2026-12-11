@@ -1,0 +1,6 @@
+/src/
+/pkg/
+/cache-clean/
+/*.pkg.tar.*
+/*.src.tar.*
+/validation/
