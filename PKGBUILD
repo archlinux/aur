@@ -4,7 +4,7 @@
 # published copy (version and checksum filled in, plus .SRCINFO) into its `aur` artifact.
 
 pkgname=uqportal
-pkgver=0.20.1
+pkgver=0.20.2
 pkgrel=1
 pkgdesc="uQ's file manager, file picker and Open with dialog (an xdg-desktop-portal backend) in the uQ theme"
 arch=('x86_64' 'aarch64')
@@ -29,7 +29,7 @@ optdepends=('qt6-wayland: run natively on Wayland'
             'uq: Files page in uQ Settings')
 install=uqportal.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('980d9c5d928e81b21e83e1ae190d70bfe7773f2f7550305fa89cacd73977065f')
+sha256sums=('f46a4b63dfaf3711275f8e590b5b5a730c0ab1294d0187774c780df97822886a')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
