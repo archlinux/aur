@@ -1,0 +1,15 @@
+#!/bin/sh
+# Launch LongCap from its private venv. The venv pins the upstream CPU/client
+# dependency versions; the ROCm torch/vllm stack comes from the system Python
+# and is made visible through PYTHONPATH at runtime.
+set -eu
+_pkgname=longcap-code-rocm-git
+_root=/opt/$_pkgname/venv
+_site=$(find "$_root/lib" -maxdepth 1 -type d -name 'python*' | head -n 1)/site-packages
+export PATH="$_root/bin:$PATH"
+export PYTHONPATH="$_site:/usr/lib/python3.14/site-packages${PYTHONPATH:+:$PYTHONPATH}"
+export LD_LIBRARY_PATH="/usr/lib:$_root/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+# Keep model caches inside the user's HF cache instead of /root or CWD.
+: "${HF_HOME:=${XDG_CACHE_HOME:-$HOME/.cache}/huggingface}"
+export HF_HOME
+exec "$_root/bin/longcap" "$@"

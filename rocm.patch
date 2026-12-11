@@ -1,0 +1,82 @@
+ROCm port for LongCap inference code.
+
+Drop CUDA-only dependency pins and the CUDA_HOME/nvcc probe; the ROCm stack is discovered by torch/vLLM itself. Relax the Python <3.13 ceiling because Arch ships a newer interpreter and the local ROCm torch/vLLM stack is built for it. Dependency resolution is handled by the package build environment.
+
+--- longcap-patchwork/pyproject.toml	2026-11-20 04:40:11.000000000 +0800
++++ longcap-patched/pyproject.toml	2026-12-12 01:08:31.071358436 +0800
+@@ -9,7 +9,7 @@
+ readme = "README.md"
+ license = "Apache-2.0"
+ license-files = ["LICENSE", "NOTICE", "docs/THIRD_PARTY_NOTICES.md"]
+-requires-python = ">=3.12,<3.13"
++requires-python = ">=3.12"
+ authors = [{ name = "The LongCap authors" }]
+ keywords = ["audio captioning", "timestamped audio captioning", "speaker diarization", "speech recognition", "long-form audio", "vllm"]
+ classifiers = [
+@@ -27,12 +27,11 @@
+ 
+ [project.optional-dependencies]
+ server = [
+-  "vllm==0.26.0", "torch==2.11.0+cu130", "torchaudio==2.11.0+cu130",
+-  "torchvision==0.26.0", "safetensors==0.8.0", "fastapi==0.136.3",
+-  "uvicorn==0.52.1", "flashinfer-python==0.6.14", "triton==3.6.0",
+-  "python-multipart==0.0.32",
++  "vllm", "torch", "torchaudio", "torchvision",
++  "safetensors", "fastapi", "uvicorn",
++  "python-multipart",
+ ]
+-test = ["pytest==8.1.1", "fastapi==0.136.3", "python-multipart==0.0.32"]
++test = ["pytest", "fastapi", "python-multipart"]
+ 
+ [project.urls]
+ Homepage = "https://jctian98.github.io/longcap/"
+--- longcap-patchwork/src/longcap/cli.py	2026-11-20 04:40:11.000000000 +0800
++++ longcap-patched/src/longcap/cli.py	2026-12-12 01:08:01.541201229 +0800
+@@ -35,20 +35,11 @@
+ 
+     LongCap decodes greedily, so vLLM's FlashInfer top-k/top-p sampler never
+     affects its output; turning it off avoids compiling it with nvcc at startup.
+-    Optional vLLM kernels such as DeepGEMM look for a CUDA toolkit when they are
+-    imported; without CUDA_HOME or CUDA_PATH, point them at the CUDA 13.0
+-    toolkit installed from server.lock. The Docker image sets its own CUDA_HOME.
++    ROCm builds use HIP instead of CUDA: torch and vLLM discover the ROCm
++    toolchain through their own initialization, so no CUDA_HOME probe is needed.
+     """
+     os.environ.setdefault("VLLM_USE_FLASHINFER_SAMPLER", "0")
+-    if os.environ.get("CUDA_HOME") or os.environ.get("CUDA_PATH"):
+-        return
+-    from importlib.util import find_spec
+-    spec = find_spec("nvidia")
+-    for base in (spec.submodule_search_locations or []) if spec else []:
+-        candidate = Path(base) / "cu13"
+-        if (candidate / "bin" / "nvcc").is_file():
+-            os.environ["CUDA_HOME"] = str(candidate)
+-            return
++    return
+ 
+ 
+ class _HelpFormatter(argparse.ArgumentDefaultsHelpFormatter):
+--- longcap-patchwork/docker/check_environment.py	2026-11-20 04:40:11.000000000 +0800
++++ longcap-patched/docker/check_environment.py	2026-12-12 01:08:06.995414965 +0800
+@@ -3,17 +3,12 @@
+ import json
+ import sys
+ 
+-EXPECTED = {
+-    'vllm': '0.26.0', 'torch': '2.11.0+cu130',
+-    'torchaudio': '2.11.0+cu130', 'transformers': '5.14.1',
+-    'tokenizers': '0.22.2', 'flashinfer-python': '0.6.14',
+-}
+-observed = {name: metadata.version(name) for name in EXPECTED}
+-assert observed == EXPECTED, {'expected': EXPECTED, 'observed': observed}
++REQUIRED = ('vllm', 'torch', 'torchaudio', 'transformers', 'tokenizers')
++observed = {name: metadata.version(name) for name in REQUIRED}
+ assert sys.version_info[:2] == (3, 12), sys.version
+ plugins = [p.name for p in metadata.entry_points(group='vllm.general_plugins')]
+ assert 'longcap_speechlm_captioner' in plugins, plugins
+ import torch
+-assert torch.version.cuda == '13.0', torch.version.cuda
++assert torch.version.hip, torch.version.cuda
+ print(json.dumps({'python': sys.version.split()[0], 'packages': observed,
+-                  'torch_cuda': torch.version.cuda, 'plugin_registered': True}))
++                  'torch_hip': torch.version.hip, 'plugin_registered': True}))
