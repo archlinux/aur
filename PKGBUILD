@@ -3,7 +3,7 @@
 # Contributer: Paul <paul@mrarm.io>
 
 pkgname=mcpelauncher-linux
-pkgver=1.8.7
+pkgver=1.8.8
 pkgrel=1
 pkgdesc="Minecraft: Pocket Edition launcher for Linux"
 arch=('x86_64')
@@ -51,7 +51,7 @@ source=(
   'git+https://github.com/minecraft-linux/android_core'
 )
 
-sha256sums=('a4878ec85adb7ae75fb008ceeb160798d47e40510d2910538d13a16eaf8c4d4a'
+sha256sums=('cbf607f1029d7f1324242a6fe9207bcac88480507f276997dbe98ea7fd99327c'
             'SKIP'
             'SKIP'
             'SKIP'
