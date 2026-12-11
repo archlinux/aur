@@ -1,0 +1,18 @@
+pkgbase = himalaya-mcp
+	pkgdesc = MCP server and Claude Code plugin for email access through the himalaya CLI
+	pkgver = 2.2.2
+	pkgrel = 1
+	url = https://github.com/Data-Wise/himalaya-mcp
+	arch = any
+	license = MIT
+	makedepends = npm
+	depends = nodejs>=22
+	depends = himalaya
+	optdepends = xclip: clipboard tool for X11 desktops
+	optdepends = wl-clipboard: Clipboard tools for Wayland desktops
+	source = himalaya-mcp-2.2.2.tar.gz::https://github.com/Data-Wise/himalaya-mcp/archive/refs/tags/v2.2.2.tar.gz
+	source = UPSTREAM_LICENSE
+	sha256sums = f85d60cfb6b9a08350806625683105e0214fd1abe74bdcefdc64393762787703
+	sha256sums = 52ef7ca48ba411603f76a2cb203cff0be8b15810e72699d5d7fd5b9d1aa4744f
+
+pkgname = himalaya-mcp
