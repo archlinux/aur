@@ -1,0 +1,15 @@
+pkgbase = langmeld-bin
+	pkgdesc = A Rust-first framework for building programming languages and DSLs with declarative definitions, extensible behavior, and automatically generated tooling
+	pkgver = 0.8.1
+	pkgrel = 1
+	url = https://github.com/Slyverr/langmeld
+	arch = x86_64
+	license = Apache-2.0
+	license = MIT
+	provides = langmeld
+	conflicts = langmeld
+	options = !strip
+	source_x86_64 = langmeld-x86_64-0.8.1.tgz::https://github.com/Slyverr/langmeld/releases/download/v0.8.1/langmeld-v0.8.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 7386a199dd8fe61ef952abb153ab80f0172262c95d9dcd5a4fbd05877dd88e56
+
+pkgname = langmeld-bin

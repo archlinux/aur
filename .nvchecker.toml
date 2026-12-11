@@ -1,0 +1,5 @@
+[langmeld-bin]
+source = "github"
+github = "Slyverr/langmeld"
+use_latest_release = true
+prefix = "v"
