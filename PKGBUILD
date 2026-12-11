@@ -5,7 +5,7 @@
 
 pkgname=pob-redux-bin
 _pkgname=pob-redux
-pkgver=0.9.15
+pkgver=0.9.16
 pkgrel=1
 pkgdesc="Path of Building for Path of Exile 1 and 2, rebuilt"
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ source=("LICENSE-$pkgver::https://raw.githubusercontent.com/pobredux/pob-redux/v
 source_x86_64=("$_pkgname-$pkgver-x86_64.deb::https://github.com/pobredux/pob-redux/releases/download/v$pkgver/PoB.Redux_${pkgver}_amd64.deb")
 source_aarch64=("$_pkgname-$pkgver-aarch64.deb::https://github.com/pobredux/pob-redux/releases/download/v$pkgver/PoB.Redux_${pkgver}_arm64.deb")
 sha256sums=('1724147fdca0d7d5be9f05217865af65e595ff3d17c8bcbd58683fe23e8909f7')
-sha256sums_x86_64=('62800593f0894176ca6959068220699c33a41036fe89b8ac7bfdad85cfcc9325')
-sha256sums_aarch64=('732f3e7467f3972e3c470672e4a55a7e5d9b95b6f489542afaf31268d0943771')
+sha256sums_x86_64=('27d6c163dd1f1e52868b04b7bdcc2c1cbc9b13687cbc64a5c55151180aa40442')
+sha256sums_aarch64=('54615115ff731392adaf3bcb9807d539c1c9ea9dbc546c11f4a56cde21ead8a1')
 
 package() {
   bsdtar -xf data.tar.* -C "$pkgdir"
