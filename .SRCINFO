@@ -1,6 +1,6 @@
 pkgbase = tuber-bin
 	pkgdesc = A fast job queue server with unique jobs, concurrency controls, and job group pipelines (prebuilt)
-	pkgver = 0.26.0
+	pkgver = 0.27.0
 	pkgrel = 1
 	url = https://github.com/tuberq/tuber
 	install = tuber-bin.install
@@ -10,13 +10,13 @@ pkgbase = tuber-bin
 	license = BUSL-1.1
 	depends = glibc
 	depends = gcc-libs
-	provides = tuber=0.26.0
+	provides = tuber=0.27.0
 	conflicts = tuber
 	options = !strip
 	options = !debug
 	backup = etc/tuber/tuber.env
-	source = tuber-0.26.0-LICENSE::https://github.com/tuberq/tuber/raw/v0.26.0/LICENSE
-	source = tuber-0.26.0-ee-LICENSE::https://github.com/tuberq/tuber/raw/v0.26.0/ee/LICENSE
+	source = tuber-0.27.0-LICENSE::https://github.com/tuberq/tuber/raw/v0.27.0/LICENSE
+	source = tuber-0.27.0-ee-LICENSE::https://github.com/tuberq/tuber/raw/v0.27.0/ee/LICENSE
 	source = tuber.service
 	source = tuber.sysusers
 	source = tuber.env
@@ -25,9 +25,9 @@ pkgbase = tuber-bin
 	sha256sums = 53505fbe3d7d52c14dbef6513dcc9fe1fd3b095d65a5f995162b9ac06d7b75de
 	sha256sums = 4964dedd39d417f365b69c6aff72d12591e693c40f6cf9a16650cd2fef2e09df
 	sha256sums = 4e9a4accd93bdefe158a49d639bd2c29d8f37c0c78bc6203c4d5198a5de4376f
-	source_x86_64 = tuber-0.26.0-x86_64.tar.gz::https://github.com/tuberq/tuber/releases/download/v0.26.0/tuber-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = ff0a96212848fbbafb1a07158468c2c030a88fa827b1d75ac02784a328392058
-	source_aarch64 = tuber-0.26.0-aarch64.tar.gz::https://github.com/tuberq/tuber/releases/download/v0.26.0/tuber-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 28fa83be291afc8439b0129d844ebc8771e231fbe3e6c1e7e85c48c5c3f075c6
+	source_x86_64 = tuber-0.27.0-x86_64.tar.gz::https://github.com/tuberq/tuber/releases/download/v0.27.0/tuber-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = eb933e274abf3872e3dc73d51b257d2ac76f6c70d1a7566da5189ebb6ee0a738
+	source_aarch64 = tuber-0.27.0-aarch64.tar.gz::https://github.com/tuberq/tuber/releases/download/v0.27.0/tuber-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 49fb4d21225f618c37bc0c2d2dc320dd8ba27168c0a20983ba2574f8789e0e41
 
 pkgname = tuber-bin

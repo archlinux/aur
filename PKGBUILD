@@ -2,7 +2,7 @@
 
 pkgname=tuber-bin
 _pkgname=tuber
-pkgver=0.26.0
+pkgver=0.27.0
 pkgrel=1
 pkgdesc="A fast job queue server with unique jobs, concurrency controls, and job group pipelines (prebuilt)"
 arch=('x86_64' 'aarch64')
@@ -28,8 +28,8 @@ sha256sums=('95cc6e5a91301df6ebb9d34681f02dbefc5dd1b234ddf93f77f29f93e3be8ff4'
             '53505fbe3d7d52c14dbef6513dcc9fe1fd3b095d65a5f995162b9ac06d7b75de'
             '4964dedd39d417f365b69c6aff72d12591e693c40f6cf9a16650cd2fef2e09df'
             '4e9a4accd93bdefe158a49d639bd2c29d8f37c0c78bc6203c4d5198a5de4376f')
-sha256sums_x86_64=('ff0a96212848fbbafb1a07158468c2c030a88fa827b1d75ac02784a328392058')
-sha256sums_aarch64=('28fa83be291afc8439b0129d844ebc8771e231fbe3e6c1e7e85c48c5c3f075c6')
+sha256sums_x86_64=('eb933e274abf3872e3dc73d51b257d2ac76f6c70d1a7566da5189ebb6ee0a738')
+sha256sums_aarch64=('49fb4d21225f618c37bc0c2d2dc320dd8ba27168c0a20983ba2574f8789e0e41')
 
 package() {
 	install -Dm755 "$srcdir/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
