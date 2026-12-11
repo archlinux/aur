@@ -1,6 +1,6 @@
 pkgbase = neferwl-git
 	pkgdesc = A Wayland compositor that spends its frames on your apps, not on itself (git version)
-	pkgver = 0.18.0.r0.g70768e7
+	pkgver = 0.19.0.r0.ga84f4b0
 	pkgrel = 1
 	url = https://git.bnema.dev/neferwl
 	install = neferwl.install
