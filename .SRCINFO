@@ -1,18 +1,13 @@
 pkgbase = gocloc
-	pkgdesc = A little fast cloc(Count Lines Of Code)
-	pkgver = 0.7.0
+	pkgdesc = A little fast cloc (Count Lines Of Code)
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/hhatto/gocloc
 	arch = x86_64
-	arch = i686
-	arch = pentium4
-	arch = arm
-	arch = armv6h
-	arch = armv7h
-	arch = aarch64
 	license = MIT
 	makedepends = go
-	source = gocloc-0.7.0.tar.gz::https://github.com/hhatto/gocloc/archive/refs/tags/v0.7.0.tar.gz
-	sha256sums = 9375f6699a7bffad42da661b4ba7988af23dd01191da4a4b21eca8f9bb676d9a
+	depends = glibc
+	source = gocloc-0.7.1.tar.gz::https://github.com/hhatto/gocloc/archive/refs/tags/v0.7.1.tar.gz
+	sha256sums = 1a1295e5814acfda39a3050cc5543084efff399b19a5d42d699a9fe59a18c1f1
 
 pkgname = gocloc
