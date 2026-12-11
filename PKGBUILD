@@ -2,8 +2,8 @@
 
 pkgname=unity-test
 pkgver=2.7.0
-pkgrel=1
-pkgdesc="Simple unit testing for C"
+pkgrel=2
+pkgdesc="Simple unit testing for C with fixtures extension"
 arch=('x86_64')
 url="https://github.com/throwtheswitch/unity"
 license=('MIT')
@@ -16,6 +16,7 @@ build() {
 		-B build \
 		-S "Unity-$pkgver" \
 		-DCMAKE_BUILD_TYPE=None \
+		-DUNITY_EXTENSION_FIXTURE=ON \
 		-DCMAKE_INSTALL_PREFIX='/usr' \
 		-Wno-dev
 	make -C build

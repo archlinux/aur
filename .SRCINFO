@@ -1,7 +1,7 @@
 pkgbase = unity-test
-	pkgdesc = Simple unit testing for C
+	pkgdesc = Simple unit testing for C with fixtures extension
 	pkgver = 2.7.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/throwtheswitch/unity
 	arch = x86_64
 	license = MIT
