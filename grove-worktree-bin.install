@@ -1,0 +1,8 @@
+post_install() {
+  cat <<'EOF'
+==> To let `gw go` change your shell's directory, add to your shell config:
+      bash/zsh:  eval "$(gw shell-init)"
+      nushell:   gw shell-init --shell nu | save -f ~/.config/nushell/grove.nu
+==> Then run `gw init` to register your repo directories.
+EOF
+}

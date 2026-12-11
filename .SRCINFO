@@ -1,0 +1,21 @@
+pkgbase = grove-worktree-bin
+	pkgdesc = Git worktree workspace orchestrator: one command creates a workspace with worktrees from multiple repos on the same branch
+	pkgver = 1.1.21
+	pkgrel = 1
+	url = https://github.com/nicksenap/grove
+	install = grove-worktree-bin.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = git
+	provides = grove-worktree
+	conflicts = grove-worktree
+	conflicts = gw
+	options = !strip
+	options = !debug
+	source_x86_64 = grove-worktree-bin-1.1.21-x86_64.tar.gz::https://github.com/nicksenap/grove/releases/download/v1.1.21/gw_1.1.21_linux_amd64.tar.gz
+	sha256sums_x86_64 = 5b9073061c89e9c5cba5a62cdcf3cd6e6355ea6a7fc729b9b79048428d7a41be
+	source_aarch64 = grove-worktree-bin-1.1.21-aarch64.tar.gz::https://github.com/nicksenap/grove/releases/download/v1.1.21/gw_1.1.21_linux_arm64.tar.gz
+	sha256sums_aarch64 = b2d76f9dcc8125551b27c60b8b9e40865f811885c403621b269b154723db10e3
+
+pkgname = grove-worktree-bin

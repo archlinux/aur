@@ -1,0 +1,7 @@
+# Only the files the AUR needs (plus the updater) are tracked
+*
+!.gitignore
+!PKGBUILD
+!.SRCINFO
+!grove-worktree-bin.install
+!update.sh
