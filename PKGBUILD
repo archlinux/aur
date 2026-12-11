@@ -1,5 +1,5 @@
 pkgname=mingw-w64-vtk-git
-pkgver=r99103.27b35226104
+pkgver=r103265.c9b44e1baa8
 pkgrel=1
 pkgdesc='Software system for 3D computer graphics, image processing, and visualization (mingw-w64)'
 arch=('any')
@@ -31,6 +31,7 @@ build() {
       -DCMAKE_BUILD_TYPE=Release \
       -DVTK_USE_EXTERNAL=ON \
       -DVTK_BUILD_TESTING=OFF \
+      -DVTK_ENBALE_KITS=ON \
       -DVTK_MODULE_USE_EXTERNAL_VTK_cli11=OFF \
       -DVTK_MODULE_USE_EXTERNAL_VTK_ioss=OFF \
       -DVTK_MODULE_USE_EXTERNAL_VTK_eigen=OFF \
