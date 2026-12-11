@@ -1,6 +1,6 @@
 # Maintainer: Sasha Marie te Rehorst <sasha.marieterehorst@gmail.com>
 pkgname=opencode-rune-git
-pkgver=0.0.0.dev.r4617.g6b3a5fa
+pkgver=0.0.0.dev.r4620.g4e4670e
 pkgrel=1
 pkgdesc='OpenCode (Rune) desktop client (dev branch)'
 arch=('x86_64')
