@@ -1,7 +1,7 @@
 # Maintainer: Valentin Batz <valentin.batz+archlinux@posteo.de>
 
 pkgname=mdns-tui-browser
-pkgver=1.50.0
+pkgver=1.50.1
 pkgrel=1
 pkgdesc="A terminal-based mDNS service browser"
 arch=('x86_64')
@@ -11,7 +11,7 @@ makedepends=('cargo' 'cargo-auditable' 'git' 'rust')
 options=('!strip' '!emptydirs')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/hrzlgnm/$pkgname/archive/refs/tags/v$pkgver.tar.gz"
         "$pkgname-$pkgver.tar.gz.asc::https://github.com/hrzlgnm/$pkgname/releases/download/v$pkgver/v$pkgver.tar.gz.asc")
-sha256sums=('19d4c1afb2c2662d2026875669b3caf0a3cbcf268d79be7d62a71f5f079088f9' 'SKIP')
+sha256sums=('13cc161f6acfab033642378a2e2683d91f78ba8732086e8d79b4ff98cd84e453' 'SKIP')
 validpgpkeys=('030E86C19549819CB9BA36B8A97DB931AA7EFF13')
 _builddir="$pkgname-$pkgver"
 prepare() {

@@ -1,6 +1,6 @@
 pkgbase = mdns-tui-browser
 	pkgdesc = A terminal-based mDNS service browser
-	pkgver = 1.50.0
+	pkgver = 1.50.1
 	pkgrel = 1
 	url = https://github.com/hrzlgnm/mdns-tui-browser
 	arch = x86_64
@@ -11,10 +11,10 @@ pkgbase = mdns-tui-browser
 	makedepends = rust
 	options = !strip
 	options = !emptydirs
-	source = mdns-tui-browser-1.50.0.tar.gz::https://github.com/hrzlgnm/mdns-tui-browser/archive/refs/tags/v1.50.0.tar.gz
-	source = mdns-tui-browser-1.50.0.tar.gz.asc::https://github.com/hrzlgnm/mdns-tui-browser/releases/download/v1.50.0/v1.50.0.tar.gz.asc
+	source = mdns-tui-browser-1.50.1.tar.gz::https://github.com/hrzlgnm/mdns-tui-browser/archive/refs/tags/v1.50.1.tar.gz
+	source = mdns-tui-browser-1.50.1.tar.gz.asc::https://github.com/hrzlgnm/mdns-tui-browser/releases/download/v1.50.1/v1.50.1.tar.gz.asc
 	validpgpkeys = 030E86C19549819CB9BA36B8A97DB931AA7EFF13
-	sha256sums = 19d4c1afb2c2662d2026875669b3caf0a3cbcf268d79be7d62a71f5f079088f9
+	sha256sums = 13cc161f6acfab033642378a2e2683d91f78ba8732086e8d79b4ff98cd84e453
 	sha256sums = SKIP
 
 pkgname = mdns-tui-browser
