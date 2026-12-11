@@ -1,7 +1,7 @@
 # Maintainer: Youknow-sys <samani0019 at gmail dot com>
 
 pkgname=dorion-bin
-pkgver=7.0.1
+pkgver=7.1.0
 _rpmrel=1
 pkgrel=1
 pkgdesc="Tiny alternative Discord client with a smaller footprint, snappier startup, themes, plugins and more!"
@@ -28,8 +28,8 @@ source_x86_64=("${pkgname}-${pkgver}-x86_64.rpm::${url}/releases/download/v${pkg
 # aarch64 needs cef, which is x86_64-only in the repos
 #source_aarch64=("${pkgname}-${pkgver}-aarch64.rpm::${url}/releases/download/v${pkgver}/Dorion_${pkgver}-${_rpmrel}.aarch64.rpm")
 
-sha256sums_x86_64=('fceddec2f93cbf094ff6df98ec830696a9d8af8dc42d3369919b70ac1e627bc5')
-#sha256sums_aarch64=('dcf05b1c713f642619a071c941594c7275a7564a2b4f4fef50be608b07006120')
+sha256sums_x86_64=('3c1c10435489e1d77d660a9335af44aef4a2a696047c70e2735e2277e060b607')
+#sha256sums_aarch64=('d40eec6d5972145af9f5dba87c3ff6f49d56c8bb00ebbea198fd3f0c2706848a')
 
 package() {
     cp -dr --no-preserve=ownership "${srcdir}/usr" "${pkgdir}/"

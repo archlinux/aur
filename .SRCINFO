@@ -1,6 +1,6 @@
 pkgbase = dorion-bin
 	pkgdesc = Tiny alternative Discord client with a smaller footprint, snappier startup, themes, plugins and more!
-	pkgver = 7.0.1
+	pkgver = 7.1.0
 	pkgrel = 1
 	url = https://github.com/SpikeHD/Dorion
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = dorion-bin
 	conflicts = dorion
 	options = !debug
 	options = !strip
-	source_x86_64 = dorion-bin-7.0.1-x86_64.rpm::https://github.com/SpikeHD/Dorion/releases/download/v7.0.1/Dorion_7.0.1-1.x86_64.rpm
-	sha256sums_x86_64 = fceddec2f93cbf094ff6df98ec830696a9d8af8dc42d3369919b70ac1e627bc5
+	source_x86_64 = dorion-bin-7.1.0-x86_64.rpm::https://github.com/SpikeHD/Dorion/releases/download/v7.1.0/Dorion_7.1.0-1.x86_64.rpm
+	sha256sums_x86_64 = 3c1c10435489e1d77d660a9335af44aef4a2a696047c70e2735e2277e060b607
 
 pkgname = dorion-bin
