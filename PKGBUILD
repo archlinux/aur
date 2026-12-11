@@ -3,7 +3,7 @@
 # Strata Manager AUR Package
 
 pkgname=strata-manager
-pkgver=0.2.61
+pkgver=0.2.62
 pkgrel=1
 pkgdesc="Desktop manager for the official Strata runtime (Tauri v2 app)"
 arch=('x86_64')
