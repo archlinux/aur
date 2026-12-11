@@ -1,0 +1,17 @@
+pkgbase = tui-wireguard
+	pkgdesc = Terminal UI for managing WireGuard interfaces and peers
+	pkgver = 0.6.3
+	pkgrel = 1
+	url = https://github.com/tui-tools/tui-wireguard
+	arch = x86_64
+	groups = tui-tools
+	license = MIT
+	makedepends = go>=1.27
+	depends = glibc
+	optdepends = wireguard-tools: WireGuard management backend
+	options = !strip
+	options = !debug
+	source = tui-wireguard-0.6.3.tar.gz::https://github.com/tui-tools/tui-wireguard/archive/refs/tags/v0.6.3.tar.gz
+	sha256sums = de8fa02f73ea3abfd61e26812cb22684b820c2758c6e0558406dec8ce5bab765
+
+pkgname = tui-wireguard
