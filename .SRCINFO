@@ -1,13 +1,13 @@
 pkgbase = anything-llm-appimage
 	pkgdesc = All-in-one AI desktop app: local or cloud LLMs, RAG and AI agents over your documents (AppImage)
-	pkgver = 1.20.0
+	pkgver = 1.21.0
 	pkgrel = 1
 	url = https://github.com/Mintplex-Labs/anything-llm
 	arch = x86_64
 	license = MIT
 	provides = anything-llm
 	conflicts = anything-llm
-	source = anything-llm-1.20.0.AppImage::https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.20.0/AnythingLLMDesktop.AppImage
-	sha256sums = bf101b602c590eae0a96e96c3fac609763565f4ad39f860434ed50ce2480daad
+	source = anything-llm-1.21.0.AppImage::https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.21.0/AnythingLLMDesktop.AppImage
+	sha256sums = ef166570c0dff34c360629987df1d774a44606f6b1e33548bf2a084c858d8137
 
 pkgname = anything-llm-appimage
