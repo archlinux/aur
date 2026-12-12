@@ -4,7 +4,7 @@
 _mayaver=2027
 
 pkgname=maya-lookdevx
-pkgver=2.1.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc='Artist-friendly look-development system with graph shading objects and USD materials'
 arch=('x86_64')
@@ -14,7 +14,7 @@ depends=("maya>=${_mayaver}" 'maya<2028' 'maya-usd')
 
 DLAGENTS+=('manual::/usr/bin/echo \ \ Note: Please unbundle the rpm from the Maya download')
 source=("manual://LookdevX-${pkgver}-${_mayaver}.el8.x86_64.rpm")
-b2sums=('fcb4902b812a5b68f30315e30a8de1f470ec0f43dd000b1d525b1bfdd1764420a8c110ebf1d780987f6aaf93cbd2fc43f996566f8e4a5a869d2dc4f1f550a4e3')
+b2sums=('134b5d3c99e9e7660411c32ee101b4ff5b70ec3e0a3b901b3e6c05577bcadcbbc8b2bf01b02ee8ea9b8424c3282473e400464b0a763997600925b2e4172a5647')
 
 options=(!strip)
 
