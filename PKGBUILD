@@ -1,7 +1,7 @@
 # Maintainer: MiguelRegueiro
 
 pkgname=elio
-pkgver=1.15.0
+pkgver=1.16.0
 pkgrel=1
 pkgdesc='Snappy, batteries-included terminal file manager with rich previews, inline images, bulk actions, and trash support'
 arch=('x86_64')
@@ -19,7 +19,7 @@ optdepends=(
   'libarchive: archive and ISO listing fallback through bsdtar'
 )
 source=("${pkgname}-${pkgver}.crate::https://static.crates.io/crates/${pkgname}/${pkgname}-${pkgver}.crate")
-sha256sums=('7e841699a5b32c143b3bb1aba9eb0277d48bf9d2993b974b04ee5f0c19d5dfb1')
+sha256sums=('c5a651e5deb554c3c601d6f5be6c108e734341786d98df380c919135c80aeddf')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
