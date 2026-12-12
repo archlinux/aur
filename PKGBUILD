@@ -3,7 +3,7 @@
 pkgauthor="baairon"
 pkgname="torlink"
 pkgdesc="A sleek, zero-setup torrent finder and downloader that lives right in your terminal"
-pkgver=1.12.0
+pkgver=1.12.1
 pkgrel=1
 arch=("x86_64")
 url="https://github.com/${pkgauthor}/${pkgname}"
@@ -21,7 +21,7 @@ options=(!strip emptydirs staticlibs zipman)
 noextract=("${pkgname}-${pkgver}.tgz")
 
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/${_npmname}-${_npmver}.tgz")
-b2sums=('56ff7be9cc253158e68db1339f7faea9404ca8c0734390aa44b65602705d2fb9d99e5884127d1001b5925febe4d228bc49e11372063ad3457536beab7e00f931')
+b2sums=('a612bc2e1491ec8bd28a7c9d31c55ecabf7ee6d25e26f980a03df2ee3ccf9046f124d0be51a00424fca34f60b203ca6b548eff09d44302978ab33877c0b44c65')
 
 
 package() {
