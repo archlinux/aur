@@ -2,7 +2,7 @@
 pkgname=go-chroma-bin
 _pkgname=chroma
 _binname=chroma
-pkgver=3.1.0
+pkgver=3.1.1
 pkgrel=1
 pkgdesc="A general purpose syntax highlighter in pure Go"
 arch=('x86_64' 'i686' 'aarch64')
@@ -12,9 +12,9 @@ provides=("${_binname}")
 source_x86_64=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/${_pkgname%-bin}-$pkgver-linux-amd64.tar.gz")
 source_i686=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/${_pkgname%-bin}-$pkgver-linux-386.tar.gz")
 source_aarch64=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/${_pkgname%-bin}-$pkgver-linux-arm64.tar.gz")
-sha256sums_x86_64=('a66bbe524cb0896a049ddb0913285a53567037c3b4627d52329844c6748a8d25')
-sha256sums_i686=('d08e997c71529d84c61fb5aadbdc63ddb5e9cf3c357aa4a3fe35b60013f8224f')
-sha256sums_aarch64=('0bf42139bed723247afeea691cfb62671df6625c31532b06b7405d033f1a4cca')
+sha256sums_x86_64=('6d29fa9052f6a3c3bbcfea6dc7d4a0e23f29bce07281396176c7aeda6c072898')
+sha256sums_i686=('398717309e6e0c637e4bfce13cd1429bc02937930b94e530f3dd34026e79a7c1')
+sha256sums_aarch64=('4a1ca059ba9ebeb7e7dd938571163ce98d63e127eb515e1e1c317fd613544a66')
 
 package() {
     install -Dm755 "${_binname}" -t "${pkgdir}/usr/bin"
