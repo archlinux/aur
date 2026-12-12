@@ -1,7 +1,7 @@
 # Maintainer: crux <crrvx@outlook.com>
 
 pkgname=dsh-bin
-pkgver=0.3.0_alpha.1
+pkgver=0.3.0_rc.1
 pkgrel=1
 pkgdesc='DeepSeek Harness: Everything is a Plugin'
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ options=('!strip')
 provides=('dsh')
 conflicts=('dsh' 'dsh-git' 'deepseek-harness' 'deepseek-harness-git' 'deepseek-harness-bin')
 source=("dsh-${pkgver}.tgz::https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-${pkgver//_/-}.tgz")
-sha256sums=('7f46c8e27cb8e0f727842e88f6414448e25fc4f852c311d768d6a5dd250f7349')
+sha256sums=('e1b856b5a025603c7e17a675cff8e20c1192b8b05c1f58870a9282cf8ac9ee3f')
 
 package() {
   npm install --global \
