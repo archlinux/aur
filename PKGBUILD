@@ -8,7 +8,7 @@
 
 pkgbase=prot
 pkgname=(protd prot)
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Your development servers, under control"
 arch=(x86_64 aarch64)
@@ -19,7 +19,7 @@ source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         protd.service
         protd.install)
 # The first checksum is filled in by the publish workflow (or `updpkgsums`) once the v$pkgver tag exists on GitHub.
-sha256sums=('8681ab4cacde3a8cd919f8c11ae918a104bfd04a9b34a189c1de2b8eceb35fae'
+sha256sums=('2384e14761da2179e2dd74961aca0ae39f05dde0029788f3d513a177b48eff25'
             '92f46be2caef8d87f8b8292d71d621c99a3ace4434d4fdedb0b4610c0a5d042f'
             '0ac18ee1337c27194d3d61396c31b087f53d5d6fc42e7823817bfeb84c123568')
 options=(!lto !debug)
