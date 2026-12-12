@@ -7,7 +7,7 @@
 #    没装 apparmor 则整段跳过。
 
 _fix_chrome_sandbox() {
-  local sandbox=/opt/dsh-desktop-linux-bin/chrome-sandbox
+  local sandbox=/opt/deepseek-harness-desktop/chrome-sandbox
   [[ -f "$sandbox" ]] || return 0
   if [[ -L /proc/self/ns/user ]] && unshare --user true 2>/dev/null; then
     chmod 0755 "$sandbox" || true

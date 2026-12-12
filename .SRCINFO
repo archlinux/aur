@@ -1,7 +1,8 @@
 pkgbase = dsh-desktop-linux-bin
 	pkgdesc = Official DeepSeek Harness desktop packaging ported to Linux (prebuilt)
-	pkgver = 0.3.0alpha.1
+	pkgver = 0.3.0alpha1
 	pkgrel = 1
+	epoch = 1
 	url = https://github.com/ffyfox/dsh-desktop-linux
 	install = dsh-desktop-linux-bin.install
 	arch = x86_64
@@ -23,12 +24,12 @@ pkgbase = dsh-desktop-linux-bin
 	optdepends = zenity: native directory dialogs on GTK desktops
 	optdepends = kdialog: native directory dialogs on Plasma
 	conflicts = deepseek-harness-desktop
+	conflicts = dsh-desktop-linux
+	noextract = dsh-desktop-linux-0.3.0alpha1-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
 	options = !emptydirs
-	source = dsh-desktop-linux-bin-0.3.0alpha.1.tar.gz::https://github.com/ffyfox/dsh-desktop-linux/releases/download/v0.3.0alpha1/deepseek-harness-0.3.0-alpha.1-linux-amd64-unsigned.deb
-	source = LICENSE
-	sha256sums = fec70ca8ea93afc0162238a9f1e95f4fbf23e0ff51e966d1011da061b3ea9f42
-	sha256sums = ebb4f09972aee8608be255debaf78451a68e95c290f55c240dec2ecfa16ea6be
+	source = dsh-desktop-linux-0.3.0alpha1-1-x86_64.pkg.tar.zst::https://github.com/ffyfox/dsh-desktop-linux/releases/download/v0.3.0alpha1/dsh-desktop-linux-0.3.0alpha1-1-x86_64.pkg.tar.zst
+	sha256sums = 6098fc98848763752ac6c7da97cae89abf40225d841715b49ccf5bc946ea0982
 
 pkgname = dsh-desktop-linux-bin
