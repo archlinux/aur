@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=IntEREst
-_pkgver=1.36.0
+_pkgver=1.38.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -37,8 +37,8 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('0482cd177de6dc3a787b277429fd1a43')
-b2sums=('30bdcab4c40f4678c7bd1204e2a97b49c7f5898a649424e56a43c1d4a623c33b3fcd87a81cf622b917ef9e88f4d97fe7e1910de0ed71993cb10cb363f5163a23')
+md5sums=('d828cf8894869564771450897276030f')
+b2sums=('82d95e5c80310452c42b8395e33ab25584841dad33188a477b698cf3c8b8dc1077a460769c32bee0a5cf82d0d71be245df6cc8e86aed4e8e4d3f11fd579e45b6')
 
 build() {
   mkdir build
