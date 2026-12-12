@@ -1,6 +1,6 @@
 pkgbase = r-rnamodr.ml
 	pkgdesc = Detecting patterns of post-transcriptional modifications using machine learning
-	pkgver = 1.26.0
+	pkgver = 1.28.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/RNAmodR.ML
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = r-rnamodr.ml
 	optdepends = r-rsamtools
 	optdepends = r-rtracklayer
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/RNAmodR.ML_1.26.0.tar.gz
-	sha256sums = 8eadccbd99c93598369ee4f0e142137a2526834af52f668b73a930bad75a75a8
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/RNAmodR.ML_1.28.0.tar.gz
+	sha256sums = 9244fa4e17f81e5485c310da55cd8501d16df398cf8a5b1e823823abcc35371f
 
 pkgname = r-rnamodr.ml
