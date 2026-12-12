@@ -1,0 +1,14 @@
+pkgbase = aoc-tui
+	pkgdesc = A terminal UI for Advent of Code
+	pkgver = 0.7.0
+	pkgrel = 1
+	url = https://github.com/craftty-org/aoc-tui
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	depends = gcc-libs
+	source = aoc-tui-0.7.0.tar.gz::https://github.com/craftty-org/aoc-tui/archive/refs/tags/v0.7.0.tar.gz
+	sha256sums = 30197b7e900bee5899300fade913ff21cb698bba6676ff22059a0835dcd7385a
+
+pkgname = aoc-tui
