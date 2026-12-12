@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=modrinth-enhanced-bin
-pkgver=0.24.1
+pkgver=0.24.2
 pkgrel=1
 pkgdesc="Modrinth App without ads or telemetry, with offline and Ely.by accounts and Linux fixes (upstream binary)"
 arch=('x86_64')
@@ -19,8 +19,8 @@ conflicts=('modrinth-enhanced')
 options=('!strip' '!debug')
 # A new revision of the patches on the same Modrinth App release is tagged
 # v0.21.2-2, which pkgver spells 0.21.2.r2; see pkg.sh.
-_tag="v0.24.1"
-_asset="Modrinth.Enhanced_0.24.1_amd64.deb"
+_tag="v0.24.2"
+_asset="Modrinth.Enhanced_0.24.2_amd64.deb"
 # With the NVIDIA driver WebKitGTK paces the app with a 60 fps timer whatever
 # the monitor's refresh rate. vblank-shim.c, preloaded by modrinth-enhanced.sh,
 # paces it at the monitor's rate instead and keeps the app on X11, the only
@@ -29,7 +29,7 @@ source=("${pkgname}-${pkgver}.deb::https://github.com/Felitendo/Modrinth-Enhance
         "vblank-shim.c"
         "modrinth-enhanced.sh")
 noextract=("${pkgname}-${pkgver}.deb")
-sha256sums=('383f991ef4fc0c5c46e7dd0ddcbc318f7cc0d0da0fdb3829bf76fa9709b744f3' '0190921b8ff2fb1deec3209cba71c01541ca1f013e3ba41680f1636e185fd455' 'b24872f82645c52ee4804599cd678d138876fb193c754403fa9c5cf92bd745b9')
+sha256sums=('b04c22bd1acb90d05afe73507e0137d8ccc68017de9a10b79330811d4b668d18' '0190921b8ff2fb1deec3209cba71c01541ca1f013e3ba41680f1636e185fd455' 'b24872f82645c52ee4804599cd678d138876fb193c754403fa9c5cf92bd745b9')
 
 build() {
   # GLib for its headers only: the shim looks GTK and GLib up at run time
