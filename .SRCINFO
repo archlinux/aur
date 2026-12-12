@@ -1,6 +1,6 @@
 pkgbase = ch-ui-bin
 	pkgdesc = Self-hosted web interface for ClickHouse
-	pkgver = 2.34.0
+	pkgver = 2.34.1
 	pkgrel = 1
 	url = https://github.com/caioricciuti/ch-ui
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = ch-ui-bin
 	provides = ch-ui
 	conflicts = ch-ui
 	options = !debug
-	source = ch-ui-bin-2.34.0-LICENSE::https://raw.githubusercontent.com/caioricciuti/ch-ui/v2.34.0/LICENSE.md
+	source = ch-ui-bin-2.34.1-LICENSE::https://raw.githubusercontent.com/caioricciuti/ch-ui/v2.34.1/LICENSE.md
 	sha256sums = f8334209415bdab2f5d7da244532dfe6e04dd587bbaa0829c63e3d144ec76f66
-	source_x86_64 = ch-ui-bin-2.34.0-x86_64::https://github.com/caioricciuti/ch-ui/releases/download/v2.34.0/ch-ui-linux-amd64
-	sha256sums_x86_64 = 2c66f6941bfce722c0917c040b7b5f41ab6f7b16c24df035fdeea2d44f9ee485
-	source_aarch64 = ch-ui-bin-2.34.0-aarch64::https://github.com/caioricciuti/ch-ui/releases/download/v2.34.0/ch-ui-linux-arm64
-	sha256sums_aarch64 = 7e03f99ed571fedcae61c394e0c52920078571263951d82b460a973440a612c6
+	source_x86_64 = ch-ui-bin-2.34.1-x86_64::https://github.com/caioricciuti/ch-ui/releases/download/v2.34.1/ch-ui-linux-amd64
+	sha256sums_x86_64 = b86e58eb8b24c7bea5a53fb89c0f8566afb6cc2af129446f2c13ed1e79495afa
+	source_aarch64 = ch-ui-bin-2.34.1-aarch64::https://github.com/caioricciuti/ch-ui/releases/download/v2.34.1/ch-ui-linux-arm64
+	sha256sums_aarch64 = e20ee080b24aa9ef780e84bcf7a3b8b10f8d1e5d35326a8efe30c246a59f0f6d
 
 pkgname = ch-ui-bin
