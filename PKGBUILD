@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=con-bin
-pkgver=0.1.0.beta.224
+pkgver=0.1.0.beta.227
 pkgrel=1
 pkgdesc="The Native Terminal Emulator with a builtin AI Harness"
 arch=('x86_64')
@@ -10,9 +10,9 @@ depends=('libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'gcc-libs')
 provides=('con')
 conflicts=('con')
 options=('!strip')
-_upstream_ver="0.1.0-beta.224"
+_upstream_ver="0.1.0-beta.227"
 source_x86_64=("con-${_upstream_ver}-linux-x86_64.tar.gz::https://github.com/nowledge-co/con-terminal/releases/download/v${_upstream_ver}/con-${_upstream_ver}-linux-x86_64.tar.gz")
-sha256sums_x86_64=('793b217043db21040beb80fa876ff347001888f79c8717a5f4b4e8f3a50d4e78')
+sha256sums_x86_64=('0ab5ead4d618330c75694d65fe50883cc515d2add4668c0ec7f03b4157fa70de')
 
 package() {
     cd "con-${_upstream_ver}-linux-x86_64"
