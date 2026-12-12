@@ -1,6 +1,6 @@
 pkgbase = omaread-git
 	pkgdesc = A fast, keyboard-first EPUB reader for Omarchy
-	pkgver = r69.a989e7f
+	pkgver = r71.d7ffd41
 	pkgrel = 1
 	url = https://github.com/sarrietav-dev/omaread
 	arch = x86_64
