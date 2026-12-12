@@ -60,7 +60,7 @@ package() {
 
 	local _site="$(python -c 'import site; print(site.getsitepackages()[0])')"
 	install -dv "${pkgdir}/usr/share/licenses/${pkgname}/"
-	ln -sv "${_site}/${pkgname}-${pkgver}.dist-info/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/"
+	ln -sv "${_site}/${pkgname}-${pkgver}.dist-info/licenses/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/"
 
 	install -Dvm644 "README.md" "ADVANCED_USAGE.md" -t "${pkgdir}/usr/share/doc/${pkgname}/"
 }
