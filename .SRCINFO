@@ -1,6 +1,6 @@
 pkgbase = r-chipxpress
 	pkgdesc = ChIPXpress: enhanced transcription factor target gene identification from ChIP-seq and ChIP-chip data using publicly available gene expression profiles
-	pkgver = 1.56.0
+	pkgver = 1.58.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/ChIPXpress
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = r-chipxpress
 	optdepends = r-mouse4302cdf
 	optdepends = r-mouse4302frmavecs
 	optdepends = r-runit
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/ChIPXpress_1.56.0.tar.gz
-	sha256sums = 70541f04f3dcdaa3b33e265a8ef8350a9fb1e90921b8bec36c72298657232bc7
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/ChIPXpress_1.58.0.tar.gz
+	sha256sums = 34f50ac7fa85012b8aa41007b26342905da795f1e49131bffddf4043ae2b81e8
 
 pkgname = r-chipxpress
