@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=laser
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="A simple CD ripper for the GNOME desktop."
 arch=('any')
@@ -27,7 +27,7 @@ makedepends=(
   'meson'
 )
 source=("git+https://codeberg.org/andreasknoben/Laser.git#tag=v$pkgver")
-sha256sums=('e219a58f2f89678247cdce315143ade4c30c0a077f92353bda3a5e911de42bb4')
+sha256sums=('bffbd62773bff131c6fd6f2fcffe77f1089d497e344e309eb6f2b3d93d21c341')
 
 build() {
   arch-meson Laser build
