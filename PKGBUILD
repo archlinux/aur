@@ -2,7 +2,7 @@
 
 _pypiname="array-api-extra"
 pkgname="python-${_pypiname}"
-pkgver=0.11.5
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="Extra array functions built on top of the array API standard"
 arch=(
@@ -14,8 +14,8 @@ license=(
   'MIT'
 )
 depends=(
-  'python>=3.11'
-  'python-array-api-compat>=1.15.0'
+  'python>=3.12'
+  'python-array-api-compat>=1.16.0'
 )
 # checkdepends=(
 #   'python-pytest'
@@ -39,7 +39,7 @@ _pkgsrc="${_url##*/}-${pkgver}"
 source=(
   "python-${_pkgsrc}.tar.gz::${_url}/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('1319f8016660ff087157d136c7e494d6179bc12fd8489d8a097a19fbad103850')
+sha256sums=('349f6536155f45a4336bc9d4d0ff5cb992867f655dab1ff1e0a572b6f636688f')
 
 build() {
   cd "${srcdir}/${_pkgsrc}"

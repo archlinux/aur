@@ -1,6 +1,6 @@
 pkgbase = python-array-api-extra
 	pkgdesc = Extra array functions built on top of the array API standard
-	pkgver = 0.11.5
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://data-apis.org/array-api-extra/
 	arch = any
@@ -9,12 +9,12 @@ pkgbase = python-array-api-extra
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-wheel
-	depends = python>=3.11
-	depends = python-array-api-compat>=1.15.0
+	depends = python>=3.12
+	depends = python-array-api-compat>=1.16.0
 	optdepends = python-dask
 	optdepends = python-jax
 	optdepends = python-pytorch
-	source = python-array-api-extra-0.11.5.tar.gz::https://github.com/data-apis/array-api-extra/archive/refs/tags/v0.11.5.tar.gz
-	sha256sums = 1319f8016660ff087157d136c7e494d6179bc12fd8489d8a097a19fbad103850
+	source = python-array-api-extra-0.12.0.tar.gz::https://github.com/data-apis/array-api-extra/archive/refs/tags/v0.12.0.tar.gz
+	sha256sums = 349f6536155f45a4336bc9d4d0ff5cb992867f655dab1ff1e0a572b6f636688f
 
 pkgname = python-array-api-extra
