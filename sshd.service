@@ -1,0 +1,20 @@
+[Unit]
+Description=puressh Secure Shell Daemon
+Documentation=https://github.com/KarpelesLab/puressh
+After=network.target sshdgenkeys.service
+Wants=sshdgenkeys.service
+
+[Service]
+Type=notify
+ExecStartPre=/usr/bin/sshd -t
+ExecStart=/usr/bin/sshd -D
+ExecReload=/usr/bin/sshd -t
+ExecReload=/bin/kill -HUP $MAINPID
+KillMode=process
+Restart=on-failure
+RestartPreventExitStatus=255
+RuntimeDirectory=sshd
+RuntimeDirectoryMode=0755
+
+[Install]
+WantedBy=multi-user.target
