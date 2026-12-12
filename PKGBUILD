@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=boflink-bin
-pkgver=0.6.3
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Linker for Beacon Object Files"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/boflink-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/boflink-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('9e4e88185ceee61cfc959dfd572ed22619301b76db47a357ebc9b766364f9c00')
-sha256sums_aarch64=('f18491cdaa2f56d90050f649e6dc97ec1564a5c86101b2e565aaf46dbe78835e')
+sha256sums_x86_64=('1f25cde7dfe1774a30b36df418b6bd54cf30816dc6e4b7a9b2f6a1d7974daae1')
+sha256sums_aarch64=('79f8795d3236e2e1ad4fb00086f9eb77290ec1465d978ce62f9faa03096a18a1')
 
 package() {
   local _dir
