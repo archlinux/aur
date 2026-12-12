@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=rustconn
 _app_id=io.github.totoshko88.RustConn
-pkgver=0.27.5
+pkgver=0.27.8
 pkgrel=1
 pkgdesc="Modern connection manager for SSH, RDP, VNC, SPICE and more"
 arch=('x86_64')
@@ -32,6 +32,7 @@ optdepends=(
   'bitwarden-cli: Password storage method option'
   'boundary: Boundary CLI'
   'cloudflared: Cloudflare CLI'
+  'evil-winrm: WinRM Client'
   'freerdp: External RDP client fallback'
   'google-cloud-cli: Google Cloud CLI'
   'gtk-vnc: VNC Client option'
@@ -57,7 +58,7 @@ optdepends=(
   'waypipe: Wayland application forwarding for SSH connections'
 )
 source=("RustConn-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('dd92b286e637af2663b92a75cf35c507205f009332ddd21128c3e9b6c6f29e49')
+sha256sums=('862b8944668ff5d5393ecb6ffb3ec4a04b48c1ac42a2702a08ca4d73dbb25202')
 
 prepare() {
   cd "RustConn-$pkgver"
