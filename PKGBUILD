@@ -1,9 +1,9 @@
 # Maintainer: Hash-AK <HashAKAUR [at] duck [dot] com>
 
 pkgname=slick-mod-bundled
-pkgver=2.0.169
+pkgver=2.0.170
 pkgrel=1
-_tag=169
+_tag=170
 pkgdesc="The most powerful and versatile Slack client mod (bundled Electron version)"
 arch=('x86_64')
 url="https://github.com/3kh0/slick"
@@ -24,7 +24,7 @@ source=(
     "slick-mod-bundled.install"
     "dev.slick.byoe.desktop"
 )
-sha256sums=('58172f45ba75f383a3c03f6990dfe3a7e50a0ecbcfbff6d9f6d9ecf2bb319faa'
+sha256sums=('b19d8064350ed239a879bdd5b2e8d71d98979cea49ffff4c3e4adb91ca5d33ff'
             'f2ec4e5998de279b20d7dff0003d10e49d05e56f4b8e9a22cf5f9b1818b0666a'
             '2473a343df0139faaeaa66a2bb1ca2ee77997499c40e3954944fba2c57313a9e')
 options=('!debug')
