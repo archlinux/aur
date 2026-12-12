@@ -3,9 +3,9 @@
 _pkgname=firedragon
 __pkgname=$_pkgname
 _rdns=org.garudalinux.$__pkgname
-_pkgver=13.14.1
+_pkgver=13.15.1
 _branding=dr460nized
-_gentoo=firefox-161-patches-01.tar.xz
+_gentoo=firefox-162-patches-02.tar.xz
 _gentoo_exclude=(0014-bgo-940031-wasm-support-firefox-155.patch)
 
 pkgname=$__pkgname
@@ -84,8 +84,8 @@ install=$_pkgname.install
 noextract=($_gentoo)
 source=($_pkgname-v$_pkgver.source.tar.xz::$url/-/releases/v$_pkgver/downloads/$_pkgname.source.tar.xz
   https://dev.gentoo.org/~juippis/mozilla/patchsets/$_gentoo)
-sha256sums=('e7c691eaf399d0d0a32f87906acd77d24a5960a1ac63295078811d5d11880879'
-  '1581b48d63f7da35f78d6bd25eb039761cf814de5d5d0a08fd5dc7b7e915be02')
+sha256sums=('0463bfd1a82efcd587d1a0f9efab221e4926b69c8579ebed002d4288c17653d7'
+  'bb1f349a2846d2daa1c49e995e120c9a1e78f399e3d3008afccde73ae00e17b1')
 
 prepare() {
   mkdir -p mozbuild pnpm
