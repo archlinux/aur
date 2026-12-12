@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Wireshark for MCP. A transparent proxy that shows every real tool call between your AI client and your MCP servers, live in your terminal."
 
-pkgver=0.28.0
+pkgver=0.29.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.tar.gz")
-sha256sums_x86_64=('bac69024ef8ef11674fa02461e3f22b4b740b144f5dc37a3c0fb879676a8a090')
-sha256sums_aarch64=('bac69024ef8ef11674fa02461e3f22b4b740b144f5dc37a3c0fb879676a8a090')
+sha256sums_x86_64=('482b68c61aee80794188bf98f98fc8fe2766310d4a042dbe7f7060d3e5a41a44')
+sha256sums_aarch64=('482b68c61aee80794188bf98f98fc8fe2766310d4a042dbe7f7060d3e5a41a44')
 
 
 package() {
