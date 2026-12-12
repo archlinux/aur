@@ -5,7 +5,7 @@ _pkgname=epialleleR
 _pkgver=1.22.0
 pkgname=r-${_pkgname,,}
 pkgver=1.22.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Fast, Epiallele-Aware Methylation Reporter'
 arch=('x86_64')
 url="https://bioconductor.org/packages/${_pkgname}"
@@ -23,7 +23,6 @@ depends=(
   r-rhtslib
   r-summarizedexperiment
   r-variantannotation
-  r-zlibbioc
 )
 optdepends=(
   r-ggplot2
