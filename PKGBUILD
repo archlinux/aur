@@ -3,7 +3,7 @@
 pkgname="litellm-bin"
 _name="${pkgname%-bin}"
 _py=cp310
-pkgver=1.113.2
+pkgver=1.113.3
 pkgrel=1
 pkgdesc="Library to easily interface with LLM API providers (prebuilt wheel)"
 arch=("x86_64" "aarch64")
@@ -144,8 +144,8 @@ conflicts=("$_name")
 source_x86_64=("https://files.pythonhosted.org/packages/$_py/${_name::1}/$_name/${_name//-/_}-$pkgver-$_py-abi3-manylinux_2_28_x86_64.whl")
 source_aarch64=("https://files.pythonhosted.org/packages/$_py/${_name::1}/$_name/${_name//-/_}-$pkgver-$_py-abi3-manylinux_2_28_aarch64.whl")
 noextract=("${_name//-/_}-$pkgver-$_py-abi3-manylinux_2_28_$CARCH.whl")
-sha256sums_x86_64=('f3bab76fc4d6b9b82985fea88ebbefaf8cdc6fb4e9dad6fe18f67007432ef7a0')
-sha256sums_aarch64=('28de9af03591e983e9708783ed7f78b7cf6851813c2e5f3a9fc61521e8573d93')
+sha256sums_x86_64=('d554afede6feb4f43b200633f78e2bcf913368efad782621cc5ce0437e8d3811')
+sha256sums_aarch64=('35754924d582dce64016dc9f0ffd94878c138d654df9938f28f6bc2873b29833')
 
 package(){
  python -m installer --destdir="$pkgdir" ./*.whl
