@@ -6,18 +6,6 @@
 #   2) 本项目 wecom-x11-hook（屏幕共享黑屏修复，直接用已编译好的 wecom-x11-hook.so）
 # 性质：deb -> pacman 包的重打包 + hook 注入，不编译任何源码，不改 Wine / prefix。
 #
-# 用法：
-#   1) makepkg -si                 # 联网下载 972 MB deb 后打包安装
-#   2) 已有 deb 想省流量：
-#        SRCDEST=/home/luosoy/下载/wecom相关 makepkg -si
-#      或直接把 deb 放进 ./src/ 后执行 makepkg -si（文件名必须一致）
-#   3) 只重打包不装：makepkg -f
-#   4) 更新 hook：替换同目录的 wecom-x11-hook.so（重新编译后）并同步 sha256
-#   5) 不带 hook 打包：删掉 source/sha256sums 后三项与 package() 末尾的 hook 段
-#   6) 清干净：makepkg -c
-#
-# 注意：安装（pacman -U/-S）会按文件清单覆盖 /opt/apps/com.qq.wecom.spark，
-#       hook 由本包自带（files/x11hook），旧的手工 .bak 不会保留，但不再需要。
 
 pkgname=com.qq.wecom.spark
 pkgver=5.0.13.8035_8rc12
@@ -67,7 +55,10 @@ package() {
 
   msg2 '释放 data.tar.xz 到 $pkgdir…'
   # -m 不恢复时间戳（不影响安装结果），--no-same-owner 避免 uid 还原失败
-  bsdtar -xf "${data}" -C "${pkgdir}" --no-same-owner -m
+  # makepkg 在 LC_ALL=C 下跑函数，bsdtar 无法把 UTF-8 中文名（企业微信.lnk 等）
+  # 转成 ASCII，会刷 "Can't translate pathname"；文件本身仍按原始字节落盘。
+  # 强制 UTF-8 locale 让转换成功，顺带消掉这些噪声。
+  LC_ALL=C.UTF-8 bsdtar -xf "${data}" -C "${pkgdir}" --no-same-owner -m
 
   # 目录权限：deb 里个别目录是 0750，pacman 下普通用户会读不到
   find "${pkgdir}/opt" "${pkgdir}/usr" -type d -exec chmod 755 {} +
@@ -80,6 +71,19 @@ package() {
   find "${pkgdir}${_appdir}/template" -type f \( -name '*.sh' -o -name '*.py' \) -exec chmod 755 {} +
 
   # 不提供 /usr/bin 入口：deb 里本来没有，启动只走桌面图标
+
+  # ---- 删除 Windows 快捷方式 ----
+  # template 里的 .lnk 是 Windows 开始菜单/桌面快捷方式，Linux 下没有任何用途；
+  # 而且中文名会让 makepkg 打包阶段的 LANG=C bsdtar 报
+  # "Can't translate pathname ... to UTF-8"（pax 头写成 hdrcharset=BINARY）。
+  # 一并清掉因此变空的快捷方式目录，再补回结构上仍需要的空目录。
+  local dc="${pkgdir}${_appdir}/template/drive_c"
+  find "${dc}" -type f -name '*.lnk' -delete
+  find "${dc}/ProgramData/Microsoft/Windows/Start Menu" -depth -type d -empty -delete
+  find "${dc}/users/Public/Desktop" -depth -type d -empty -delete
+  install -d -m755 \
+    "${dc}/ProgramData/Microsoft/Windows/Start Menu/Programs" \
+    "${dc}/users/Public/Desktop"
 
   # 许可证
   install -Dm644 "${pkgdir}/usr/share/doc/${pkgname}/copyright" \
