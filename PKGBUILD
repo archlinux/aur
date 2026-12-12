@@ -2,7 +2,7 @@
 
 _name=jsonschema-rs
 pkgname=python-$_name
-pkgver=0.65.0
+pkgver=0.66.0
 pkgrel=1
 pkgdesc="A high-performance JSON Schema validator for Python."
 arch=('x86_64' 'aarch64')
@@ -16,17 +16,18 @@ makedepends=('python-maturin'
              'python-installer'
              'mold'
              'git')
-checkdepends=('python-flask'
-              'python-hypothesis'
+checkdepends=('python-hypothesis'
               'python-pytest')
 options=(!strip lto)
 source=("$_name::git+$url.git#tag=python-v$pkgver"
         "git+https://github.com/json-schema-org/JSON-Schema-Test-Suite#commit=5b0ee16")
-sha256sums=('ea385c6b1f6406dcc77bace9d1463729d2a6c78a6e47344d225e87ef1a4ddfc2'
+sha256sums=('812ac77ea8d9e4de2b42731b9e252630c1e96c38a2ef013a5d6d335b5bc24194'
             '5477d894cb15fc844862d0baf5d0dfbd26b5a5f112087350a6802289b089c3b1')
 
 prepare() {
   cd "$_name"
+  # Remove stale build artifacts
+  git clean -dfx
   git submodule init crates/jsonschema/tests/suite
   git config submodule.testsuite.url "$srcdir"/JSON-Schema-Test-Suite
   git -c protocol.file.allow=always submodule update crates/jsonschema/tests/suite

@@ -1,12 +1,11 @@
 pkgbase = python-jsonschema-rs
 	pkgdesc = A high-performance JSON Schema validator for Python.
-	pkgver = 0.65.0
+	pkgver = 0.66.0
 	pkgrel = 1
 	url = https://github.com/Stranger6667/jsonschema
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	checkdepends = python-flask
 	checkdepends = python-hypothesis
 	checkdepends = python-pytest
 	makedepends = python-maturin
@@ -19,9 +18,9 @@ pkgbase = python-jsonschema-rs
 	depends = glibc
 	options = !strip
 	options = lto
-	source = jsonschema-rs::git+https://github.com/Stranger6667/jsonschema.git#tag=python-v0.65.0
+	source = jsonschema-rs::git+https://github.com/Stranger6667/jsonschema.git#tag=python-v0.66.0
 	source = git+https://github.com/json-schema-org/JSON-Schema-Test-Suite#commit=5b0ee16
-	sha256sums = ea385c6b1f6406dcc77bace9d1463729d2a6c78a6e47344d225e87ef1a4ddfc2
+	sha256sums = 812ac77ea8d9e4de2b42731b9e252630c1e96c38a2ef013a5d6d335b5bc24194
 	sha256sums = 5477d894cb15fc844862d0baf5d0dfbd26b5a5f112087350a6802289b089c3b1
 
 pkgname = python-jsonschema-rs
