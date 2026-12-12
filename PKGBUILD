@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=RNAmodR
-_pkgver=1.26.0
+_pkgver=1.28.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -45,8 +45,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('1f3259da0c2486bb808e4e8a618f6e33')
-b2sums=('d403f708670a3cec716b6c8eea5e8011c0b2cfaff16bd728a42a4506338f3388ea2986476d890ad6b0a74260525acee733edbf45b676f293e768fcef93fefab6')
+md5sums=('b647664e2258970e6f69a9178700b401')
+b2sums=('3eeb8f96dd6b8219be24f15dc5902bff5f3b46cdbdc4b809fb65eb08f85f2eb8f3c1b88e5e00ff949373c382958b6681dc3be1a8a20ad788d6fc00d50bcde58d')
 
 build() {
   mkdir build
