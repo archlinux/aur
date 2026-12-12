@@ -1,6 +1,6 @@
 # Maintainer: Kostiantyn Kushnir <chpock@gmail.com>
 pkgname=openusage-cli-git
-pkgver=0.1.0.r85.g863ad47
+pkgver=0.2.0.r97.gacb3769
 pkgrel=1
 pkgdesc="Local daemon and CLI for AI provider usage/quota via CrossUsage plugins"
 arch=('x86_64' 'aarch64')
