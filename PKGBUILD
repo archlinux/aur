@@ -9,10 +9,12 @@
 # The version comes from the repository's single version source (version.json).
 # Arch needs a pacman-legal pkgver, which the upstream tag is not: a hyphen is the
 # pkgver/pkgrel separator and cannot appear inside pkgver. The dot form is the same
-# version text with a legal separator, and vercmp keeps it monotonic (and orders
-# every preview before a later plain 0.1.0).
+# version text with a legal separator, and vercmp keeps preview revisions
+# monotonic. A plain 0.1.0 with the same epoch sorts *below* 0.1.0.preview37.
+# Before publishing stable, require vercmp(stable, highest published preview) > 0
+# (e.g. a higher base version, or a retained epoch on the same base).
 pkgname=fcitx5-chengyin
-pkgver=0.1.0.preview37
+pkgver=0.1.0.preview46
 pkgrel=1
 pkgdesc="Chengyin IME (preview) - Fcitx 5 full-pinyin input method with a bundled lexicon"
 arch=('x86_64')
@@ -20,22 +22,23 @@ url="https://github.com/zzttzzmyswy/chengyin-ime"
 # Code is GPL-3.0-or-later; the bundled lexicon is built from Apache-2.0 (Rime
 # pinyin-simp) and MIT (jieba, THUOCL, phrase-pinyin-data) sources.
 license=('GPL-3.0-or-later' 'Apache-2.0' 'MIT')
-# Runtime links come from the built module: libFcitx5{Core,Config,Utils} belongs
-# to fcitx5, libstdc++/libgcc_s to gcc-libs, and libc/libm to glibc. The Rust
-# core is linked statically, so no separate chengyin shared library is required.
-depends=('fcitx5' 'gcc-libs' 'glibc')
-# python is used in prepare() to re-derive pkgver from the single version source.
-# glib2 (gio) builds the D-Bus end-to-end test client; dbus supplies the private
-# session bus that test runs on.
-makedepends=('cargo' 'cmake' 'python' 'glib2')
-checkdepends=('dbus')
+# Runtime links come from the built module and `chengyin-sync`: libFcitx5{Core,Config,Utils}
+# belongs to fcitx5, libstdc++/libgcc_s to gcc-libs, libc/libm to glibc. Both link libsecret for the
+# Secret Service, and both link libcurl for the WebDAV transport. The Rust core is linked
+# statically, so no separate chengyin shared library is required.
+depends=('fcitx5' 'gcc-libs' 'glibc' 'glib2' 'libsecret' 'curl' 'python' 'ca-certificates')
+optdepends=('systemd: daily user timer for opt-in dictionary subscriptions')
+# The updater uses Python and the addon uses GLib to verify cached data. libsecret and curl are
+# build-time requirements as well: the module and `chengyin-sync` link them.
+makedepends=('cargo' 'cmake' 'pkgconf')
+checkdepends=('dbus' 'curl' 'openssl' 'gnome-keyring')
 options=('!debug')
 # Source is the release tag, so what is built is exactly what was published as
 # v${pkgver/.preview/-preview}. The tag archive is reproducible: repeated downloads
 # were byte-identical, so the checksum is verifiable rather than a one-off capture.
 _tag="v${pkgver/.preview/-preview}"
 source=("$pkgname-$pkgver.tar.gz::https://github.com/zzttzzmyswy/chengyin-ime/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('55ff3721e92f62325ff8eed6ef90be5e0b550ed6a0a162404ea110b9388ed3b0')
+sha256sums=('68e462ae498c459a4021058780b00a4cc2b26db44b335e15c61e033e9a838d41')
 
 prepare() {
   cd "$srcdir/chengyin-ime-${_tag#v}"
