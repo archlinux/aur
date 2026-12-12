@@ -1,6 +1,6 @@
 pkgbase = hotpath
 	pkgdesc = A Rust profiler for CPU, memory, async, SQL, I/O, and lock contention with a live TUI dashboard
-	pkgver = 0.33.3
+	pkgver = 0.34.0
 	pkgrel = 1
 	url = https://github.com/hotpath-rs/hotpath
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = hotpath
 	depends = glibc
 	depends = libgcc
 	options = !lto
-	source = hotpath-0.33.3.tar.gz::https://github.com/hotpath-rs/hotpath/archive/refs/tags/v0.33.3.tar.gz
-	sha256sums = 6fb00604697f42cb626a36a0eb1be386b076b6cbff5a65117d21123af178329d
+	source = hotpath-0.34.0.tar.gz::https://github.com/hotpath-rs/hotpath/archive/refs/tags/v0.34.0.tar.gz
+	sha256sums = cfe5e891d688016182cfbf487f1e9f0f6558ff5fae45c4e972a0f8069b25386a
 
 pkgname = hotpath
