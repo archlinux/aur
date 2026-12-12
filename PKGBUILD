@@ -1,7 +1,7 @@
 # Maintainer: Dominik Adrian Grzywak <starterx4 at gmail dot com>
 
 pkgname=spadfs-dkms
-pkgver=1.0.20
+pkgver=1.0.22
 pkgrel=1
 pkgdesc="SPAD filesystem kernel module (DKMS package)"
 arch=(x86_64)
@@ -11,7 +11,7 @@ depends=('dkms')
 optdepends=('spadfs-utils: mkfs and fsck')
 source=("http://www.jikos.cz/~mikulas/spadfs//download/spadfs-${pkgver}.tar.gz"
         'dkms.conf')
-sha256sums=('579a2b478dfd87c6dbc25faad25caf8e1d54c261f50b55ad7269e756f448627a'
+sha256sums=('bb7f249e0bfc44e301a791f563ae3dbabb741083fb5cb5dcc6d3d2df81483765'
             'c19fff6f84ad626459cb08f4accba1320635f9cd7d5a63505b3db527650ecd8d')
 
 package() {
