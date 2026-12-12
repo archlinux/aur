@@ -1,17 +1,21 @@
 pkgbase = ukrainealarm-client
-	pkgdesc = Linux client for receiving alarms in Ukraine (see https://www.ukrainealarm.com/). It's allows plays sounds like in Android app and execute custom script on alarms evenents.
-	pkgver = 0.2.0
-	pkgrel = 0
+	pkgdesc = Receive air raid alerts in Ukraine with sound notifications or a custom script
+	pkgver = 0.2.2
+	pkgrel = 1
 	url = https://www.ukrainealarm.com/linux-app
 	install = ukrainealarm-client.install
 	arch = x86_64
-	license = custom
+	license = LicenseRef-custom
 	depends = alsa-lib
+	depends = alsa-utils
 	depends = glibc
-	optdepends = libpulse: A featureful, general-purpose sound server.
-	provides = ukrainealarm-client
+	optdepends = pipewire-alsa: play sounds through PipeWire
+	optdepends = pulseaudio-alsa: play sounds through PulseAudio
+	provides = ukrainealarm-client=0.2.2
 	conflicts = ukrainealarm-client
-	source = https://apt.ukrainealarm.com/pool/main/u/ukrainealarm-client/ukrainealarm-client_0.2.0-0~bullseye0_amd64.deb
-	sha256sums = 482b648bafd5ff4753aa67acd61feff2ae08dce212db98638fce94a29b049f4b
+	options = !strip
+	backup = etc/ukrainealarm-client/config.ini
+	source = https://apt.ukrainealarm.com/pool/main/u/ukrainealarm-client/ukrainealarm-client_0.2.2-0~bullseye0_amd64.deb
+	sha256sums = b9bbbff64a19a5b45e34b832bbd69f8aec9982987fdf8e59f8ef69f2ac4e9b1e
 
 pkgname = ukrainealarm-client-bin
