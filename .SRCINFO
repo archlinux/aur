@@ -1,6 +1,6 @@
 pkgbase = freecontrol-bin
 	pkgdesc = scrcpy launcher for controlling Android devices from the PC
-	pkgver = 2.8.0
+	pkgver = 2.9.0
 	pkgrel = 1
 	url = https://github.com/pdone/FreeControl
 	arch = x86_64
@@ -14,10 +14,10 @@ pkgbase = freecontrol-bin
 	optdepends = android-tools: adb for connecting to devices
 	provides = freecontrol
 	conflicts = freecontrol
-	noextract = FreeControl_2.8.0_linux_amd64.deb
+	noextract = FreeControl_2.9.0_linux_amd64.deb
 	options = !strip
 	options = !debug
-	source = FreeControl_2.8.0_linux_amd64.deb::https://github.com/pdone/FreeControl/releases/download/v2.8.0/FreeControl_2.8.0_linux_amd64.deb
-	sha256sums = 3b2ae1d9e8a98495336890348f300d3ca6a9221cc08a673ef7d7d14782b49147
+	source = FreeControl_2.9.0_linux_amd64.deb::https://github.com/pdone/FreeControl/releases/download/v2.9.0/FreeControl_2.9.0_linux_amd64.deb
+	sha256sums = 28610e1b973553796529f9b5edc92ee6787f0c1d1ab8cb5b5a6e389f614e651f
 
 pkgname = freecontrol-bin

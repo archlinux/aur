@@ -28,7 +28,7 @@
 #   scrcpy is not bundled. On first launch the app downloads scrcpy from GitHub into FreeControl2; adb must be available for device access, so install android-tools.
 #   The scrcpy folder can be overridden in the app, in which case the data is stored outside FreeControl2.
 pkgname='freecontrol-bin'
-pkgver='2.8.0'
+pkgver='2.9.0'
 pkgrel=1
 pkgdesc='scrcpy launcher for controlling Android devices from the PC'
 arch=('x86_64')
@@ -42,9 +42,9 @@ conflicts=('freecontrol')
 replaces=()
 options=('!strip' '!debug')
 backup=()
-source=('FreeControl_2.8.0_linux_amd64.deb::https://github.com/pdone/FreeControl/releases/download/v2.8.0/FreeControl_2.8.0_linux_amd64.deb')
-sha256sums=('3b2ae1d9e8a98495336890348f300d3ca6a9221cc08a673ef7d7d14782b49147')
-noextract=('FreeControl_2.8.0_linux_amd64.deb')
+source=('FreeControl_2.9.0_linux_amd64.deb::https://github.com/pdone/FreeControl/releases/download/v2.9.0/FreeControl_2.9.0_linux_amd64.deb')
+sha256sums=('28610e1b973553796529f9b5edc92ee6787f0c1d1ab8cb5b5a6e389f614e651f')
+noextract=('FreeControl_2.9.0_linux_amd64.deb')
 
 prepare() {
 cd "$srcdir"
