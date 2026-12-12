@@ -1,14 +1,14 @@
 pkgbase = kirastudio-bin
 	pkgdesc = KiraStudio is a lightweight, cross-platform music studio built around clarity and automation.
-	pkgver = 1.1.2
-	pkgrel = 2
+	pkgver = 1.1.3
+	pkgrel = 1
 	url = https://kirastudio.org/
 	install = kirastudio.install
 	arch = x86_64
 	makedepends = unzip
 	depends = wine
 	depends = rsync
-	source = https://github.com/BleuBleu/KiraStudioPublic/releases/download/1.1.2/KiraStudio112-WinPortableExe.zip
+	source = https://github.com/BleuBleu/KiraStudioPublic/releases/download/1.1.3/KiraStudio113-WinPortableExe.zip
 	source = kirastudio.desktop
 	source = kirastudio.png
 	source = kirastudio-launcher
