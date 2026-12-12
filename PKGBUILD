@@ -2,7 +2,7 @@
 # Maintainer: araaha <ara.ahady at gmail dot com>
 
 pkgname='glimpse-pager-bin'
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='A terminal pager for files and streams'
 url='https://github.com/araaha/glimpse'
@@ -12,10 +12,10 @@ provides=('glimpse-pager')
 conflicts=('glimpse-pager' 'glimpse')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/araaha/glimpse/releases/download/v${pkgver}/glimpse_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('871cee9fcbd2f7bde0ff41ab43952a8442a0e4c459fd7a17f079687c9b2a8189')
+sha256sums_aarch64=('ce533c3622c22e733384b0eef29afb8eb2a2dbd78691c89baa8e3881c36dfbee')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/araaha/glimpse/releases/download/v${pkgver}/glimpse_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('7059f33cff4ef31be17b6103610dcf115a8f9a60d565d23cead942ad9925b6b5')
+sha256sums_x86_64=('26e65bca5b3e173707f1f0c7e2d990057036732ffe5fa553b37330f1acb70517')
 
 package() {
   install -Dm755 glimpse "${pkgdir}/usr/bin/glimpse"
