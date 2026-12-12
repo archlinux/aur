@@ -2,7 +2,7 @@
 # Issues and fixes: https://github.com/shbernal/aur-packages
 
 pkgname=freehire-cli
-pkgver=0.30.1
+pkgver=0.31.0
 pkgrel=1
 pkgdesc='CLI over the freehire job API for agents'
 arch=('x86_64' 'aarch64')
@@ -11,18 +11,14 @@ license=('MIT')
 depends=('glibc')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
-        "disable-self-update.patch"
-        "relay-test-teardown.patch")
-sha256sums=('b2b5e7b745816ad00b70a9e4999b6fef3a912a411377df565f2d5961b030f845'
-            '864a3c11939dfcd48fbe994d3771aa2a4f9d3e7332daa2e92b53fe02de212087'
-            '1a3190f99472b662095b658fb80a3e5f668ff53790b6119c114e547593677e6b')
+        "disable-self-update.patch")
+sha256sums=('53fd64482ec74062c1c01a940e293614cfe130386c127b6813b137cd30271eb3'
+            '864a3c11939dfcd48fbe994d3771aa2a4f9d3e7332daa2e92b53fe02de212087')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
 
   patch -Np1 -i ../disable-self-update.patch
-  # Flaky relay test teardown: https://github.com/strelov1/freehire-cli/pull/60
-  patch -Np1 -i ../relay-test-teardown.patch
 }
 
 build() {

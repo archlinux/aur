@@ -1,6 +1,6 @@
 pkgbase = freehire-cli
 	pkgdesc = CLI over the freehire job API for agents
-	pkgver = 0.30.1
+	pkgver = 0.31.0
 	pkgrel = 1
 	url = https://github.com/strelov1/freehire-cli
 	arch = x86_64
@@ -8,11 +8,9 @@ pkgbase = freehire-cli
 	license = MIT
 	makedepends = go
 	depends = glibc
-	source = freehire-cli-0.30.1.tar.gz::https://github.com/strelov1/freehire-cli/archive/refs/tags/v0.30.1.tar.gz
+	source = freehire-cli-0.31.0.tar.gz::https://github.com/strelov1/freehire-cli/archive/refs/tags/v0.31.0.tar.gz
 	source = disable-self-update.patch
-	source = relay-test-teardown.patch
-	sha256sums = b2b5e7b745816ad00b70a9e4999b6fef3a912a411377df565f2d5961b030f845
+	sha256sums = 53fd64482ec74062c1c01a940e293614cfe130386c127b6813b137cd30271eb3
 	sha256sums = 864a3c11939dfcd48fbe994d3771aa2a4f9d3e7332daa2e92b53fe02de212087
-	sha256sums = 1a3190f99472b662095b658fb80a3e5f668ff53790b6119c114e547593677e6b
 
 pkgname = freehire-cli
