@@ -1,4 +1,5 @@
-# Maintainer: onurmercury <onurmercury at proton dot me>
+# Maintainer: qiaozhi <qzsong [at] proton.me>
+# Contributor: onurmercury <onurmercury at proton dot me>
 
 # Releases and details about the project can be found at:
 # https://github.com/Stremio/stremio-service
@@ -9,7 +10,7 @@
 _debname=stremio-service
 
 pkgname="$_debname-bin"
-pkgver=0.1.15
+pkgver=0.1.22
 pkgrel=1
 pkgdesc="The companion app of Stremio Web"
 arch=('x86_64')
@@ -25,7 +26,7 @@ depends=('cairo'
 conflicts=("$_debname")
 provides=("$_debname")
 source=("${_debname}_v${pkgver}-${arch}.deb::https://github.com/Stremio/stremio-service/releases/download/v${pkgver}/${_debname}_amd64.deb")
-sha512sums=('f37b790ecc365f968fd8be3db7bb2a3782799d84d26c2ee710736e0bae4c6cfc1fd9e96a1f275bc683a35a46fc07b10382ab66aa1d5563fa35d8e792fb0d017b')
+sha512sums=('2c18b8030d88e530491db86ca2ca79c07da30858dcc22a5a681c8b62390e730e39e825462989f56a283b2403a851f029d06d17ff9784ec096799a7138c603d17')
 
 package() {
   bsdtar -xf data.tar.xz -C "$pkgdir/"
