@@ -1,6 +1,6 @@
 # Maintainer: Arnaud Gissinger <agissing@student.42.fr>
 pkgname=pen-dev-bin
-pkgver=2.0.2
+pkgver=2.0.3
 pkgrel=1
 pkgdesc='Pen: AI-powered design canvas (formerly Pencil) (bin)'
 arch=('x86_64' 'aarch64')
@@ -20,9 +20,9 @@ sha256sums=(
     '42b82acedd61dfb095f44aaadbc58b703fabaa1c25d60b6e133231a0c70c8c53'
 )
 source_x86_64=("${_release}/Pen-${pkgver}-linux-x64.tar.gz")
-sha256sums_x86_64=('0f3b34a75bff9f48f19faf32dc3ad5e619364d742939f1141056a47cf2869989')
+sha256sums_x86_64=('fd077a10abb4537319572e29b657f2c305fba000e273724f7bd0e8a7853d3b30')
 source_aarch64=("${_release}/Pen-${pkgver}-linux-arm64.tar.gz")
-sha256sums_aarch64=('8d3daa6cd72ff9b1610a734c2ee0fa7a04fd6d1d3e6cc3ac8e8d3562f26eb702')
+sha256sums_aarch64=('1d183363a5be4c455306a4d9a7cc6d58f211639279ee27c46bea33bea2311403')
 
 package() {
     local upstream_arch=x64
