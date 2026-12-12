@@ -1,16 +1,21 @@
 pkgbase = mopidy-scrobbler
 	pkgdesc = Mopidy extension for scrobbling played tracks to Last.fm
-	pkgver = 2.0.1
-	pkgrel = 2
+	pkgver = 3.1.1
+	pkgrel = 1
 	url = https://github.com/mopidy/mopidy-scrobbler
 	arch = any
 	license = Apache
-	depends = mopidy
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-setuptools-scm
+	makedepends = python-wheel
+	depends = mopidy>=4.0.2
 	depends = python
-	depends = python-setuptools
-	depends = python-pykka
-	depends = python-pylast
-	source = https://pypi.io/packages/source/M/Mopidy-Scrobbler/Mopidy-Scrobbler-2.0.1.tar.gz
-	sha256sums = 001920edc5433678091cb74c56e39c57ffcdb280396447b07d6fbe4eba7a7d87
+	depends = python-pylast>=5.3
+	depends = python-pykka>=4.1
+	depends = python-httpx
+	source = https://files.pythonhosted.org/packages/8f/5f/1fff221adf0c7d1b378896ae1ba472efde736ccdae2febec3b4fcac9b0ed/mopidy_scrobbler-3.1.1.tar.gz
+	sha256sums = 03af6d203784627e85ced3ad0670e45ff0a4b07a2ba51da0b8d105c1b845b78f
 
 pkgname = mopidy-scrobbler

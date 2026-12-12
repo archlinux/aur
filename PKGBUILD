@@ -3,32 +3,35 @@
 # Contributer: Alexandre Petitjean <alpetitjean at gmail dot com>
 
 pkgname=mopidy-scrobbler
-pkgver=2.0.1
-pkgrel=2
+pkgver=3.1.1
+pkgrel=1
 pkgdesc="Mopidy extension for scrobbling played tracks to Last.fm"
 arch=("any")
 url="https://github.com/mopidy/mopidy-scrobbler"
 license=("Apache")
 depends=(
-    "mopidy"
-    "python"
-    "python-setuptools"
-    "python-pykka"
-    "python-pylast"
+	"mopidy>=4.0.2"
+	"python"
+	"python-pylast>=5.3"
+	"python-pykka>=4.1"
+	"python-httpx"
 )
-source=("https://pypi.io/packages/source/M/Mopidy-Scrobbler/Mopidy-Scrobbler-2.0.1.tar.gz")
-sha256sums=("001920edc5433678091cb74c56e39c57ffcdb280396447b07d6fbe4eba7a7d87")
+makedepends=(
+	"python-build"
+	"python-installer"
+	"python-setuptools"
+	"python-setuptools-scm"
+	"python-wheel"
+)
+source=("https://files.pythonhosted.org/packages/8f/5f/1fff221adf0c7d1b378896ae1ba472efde736ccdae2febec3b4fcac9b0ed/mopidy_scrobbler-$pkgver.tar.gz")
+sha256sums=("03af6d203784627e85ced3ad0670e45ff0a4b07a2ba51da0b8d105c1b845b78f")
 
 build() {
-    cd "Mopidy-Scrobbler-${pkgver}"
-
-    python setup.py build
+	cd "mopidy_scrobbler-$pkgver"
+	python -m build --wheel --no-isolation
 }
 
 package() {
-    cd "Mopidy-Scrobbler-${pkgver}"
-
-    PYTHONHASHSEED=0 python setup.py install --root="${pkgdir}" --optimize=1 --skip-build
-
-    install -Dm644 README.rst "${pkgdir}/usr/share/doc/mopidy-scrobbler/README.rst"
+	cd "mopidy_scrobbler-$pkgver"
+	python -m installer --destdir="$pkgdir" dist/*.whl
 }
