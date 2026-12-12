@@ -5,8 +5,8 @@
 # Contributor: Sven Schulz <omee@archlinux.de>
 
 pkgname=ssldump
-pkgver=1.9
-pkgrel=2
+pkgver=2.0
+pkgrel=1
 pkgdesc='SSLv3/TLS network protocol analyzer'
 url=https://github.com/adulau/ssldump
 license=(BSD)
@@ -14,7 +14,7 @@ arch=(x86_64)
 depends=(json-c libnet libpcap openssl-3)
 makedepends=(cmake ninja)
 source=("$pkgname-$pkgver.tar.gz::https://github.com/adulau/ssldump/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c81ce58d79b6e6edb8d89822a85471ef51cfa7d63ad812df6f470b5d14ff6e48')
+sha256sums=('87ba2e0c9cbaea1ee5e4bd5cc49b6f01b97cec733b01578a7fa4fb7eaf77b497')
 
 prepare() {
   sed -i 's|/usr/local|/usr|' $pkgname-$pkgver/CMakeLists.txt
