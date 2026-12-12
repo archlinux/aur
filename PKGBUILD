@@ -1,7 +1,7 @@
 # Maintainer: LandWarderer2772 <navaneethbinoy@gmail.com>
 
 pkgname=yapfast-bin
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc='Native Discord client that stays light on memory (prebuilt binary)'
 arch=('x86_64')
@@ -47,7 +47,7 @@ optdepends=(
 )
 
 source=("https://github.com/yapfast/yapfast/releases/download/v${pkgver}/yapfast-${pkgver}-1-${CARCH}.pkg.tar.zst")
-sha256sums=('bf99e2b2572c65b5d9fa08323fb0620eae8e61eab7f3be9565ae93d654ba06a1')
+sha256sums=('72f72ab130a5142d34a4b11aab346485676fbeb1ef04f4ee840b98b1768da758')
 
 package() {
   cp -a "$srcdir/usr" "$pkgdir/"
