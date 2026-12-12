@@ -3,7 +3,7 @@
 # shellcheck disable=SC2164 # cd might fail
 # Maintainer: Štěpán Němec <stepnem@smrk.net>
 pkgname=bgpipe
-pkgver=0.28.0
+pkgver=0.30.0
 pkgrel=1
 pkgdesc='BGP reverse proxy and firewall'
 arch=(x86_64)
@@ -12,7 +12,7 @@ license=(MIT)
 depends=(glibc)
 makedepends=(go)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('710303d517b990134286f2e555b680f80cadaba1cbccdba218db07171b07c4db')
+sha256sums=('c07cde6a5ed0b76d553f3832c0b444dac7ed34354fd7705c68be2fe585f95066')
 
 build() {
   cd "$pkgname-$pkgver"
