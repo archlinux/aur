@@ -1,7 +1,7 @@
 # Maintainer: Benevant Mathew <benevantmathewv@gmail.com>
 
 pkgname=rezo
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Your Resolve workflow assistant"
 arch=('any')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('python' 'tk' 'python-pandas' 'ffmpeg')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("https://files.pythonhosted.org/packages/source/${pkgname:0:1}/${pkgname}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('98f87b66836eaea96b61af34488a07e31dd7876dc192f726aa6c7550c915535f')
+sha256sums=('482948aeca92be1fa1902b77362aa5558b51441147cf7da6c8b000610ace98fe')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"
