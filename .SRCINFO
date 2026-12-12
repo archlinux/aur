@@ -1,0 +1,29 @@
+pkgbase = compadre-rocm-gfx90a
+	pkgdesc = Performance portable toolkit for Generalized Moving Least Squares (GMLS) particle discretization and remap, with Python interface (with ROCm for GFX90A)
+	pkgver = 1.7.8
+	pkgrel = 1
+	url = https://github.com/sandialabs/compadre
+	arch = x86_64
+	license = BSD-2-Clause
+	makedepends = cmake
+	makedepends = nanobind
+	depends = python
+	depends = python-numpy
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = kokkos-rocm-gfx90a
+	depends = kokkos-kernels-rocm-gfx90a
+	depends = hip-runtime-amd
+	depends = rocm-openmp
+	depends = openmpi
+	depends = nanoflann
+	provides = compadre=1.7.8
+	provides = compadre-rocm=1.7.8
+	conflicts = compadre
+	conflicts = compadre-rocm
+	options = !lto
+	source = compadre-1.7.8.tar.gz::https://github.com/sandialabs/compadre/archive/refs/tags/v1.7.8.tar.gz
+	sha256sums = 498b7655ef2c121ad8913d1e24c66fbe460abe41184fa4e7ac0dc3805fc3d7e0
+
+pkgname = compadre-rocm-gfx90a
