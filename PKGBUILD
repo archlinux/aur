@@ -2,7 +2,7 @@
 
 pkgname=absmach-fluxmq
 _pkgname=fluxmq
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc='High-performance scalable message broker for modern event-driven applications'
 arch=(x86_64 aarch64)
@@ -12,7 +12,7 @@ makedepends=(go)
 provides=("$_pkgname")
 conflicts=("$_pkgname" "$_pkgname-bin" "$_pkgname-git")
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('15c2fc4c550286d4b8853723e9f810068ec15bf0a37339fa1d3862b337aa80de')
+sha256sums=('3c04c0811292794dd2ab2bdf467b61054518f58f34322079e8f44ede04d38485')
 
 build() {
   cd "$_pkgname-$pkgver"
