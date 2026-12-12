@@ -1,6 +1,6 @@
 pkgbase = threatdeck-bin
 	pkgdesc = Threat intelligence monitoring and alerting for the terminal
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/gripebomb/threatdeck
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = threatdeck-bin
 	provides = threatdeck
 	conflicts = threatdeck
 	options = !debug
-	source = threatdeck-bin-0.6.0-LICENSE::https://raw.githubusercontent.com/gripebomb/threatdeck/v0.6.0/LICENSE
+	source = threatdeck-bin-0.7.0-LICENSE::https://raw.githubusercontent.com/gripebomb/threatdeck/v0.7.0/LICENSE
 	sha256sums = e6440dcc77b029faa3e403ffa10960f903c1e6ad4619e362b0b0c4ecd6276c8d
-	source_x86_64 = threatdeck-bin-0.6.0-x86_64::https://github.com/gripebomb/threatdeck/releases/download/v0.6.0/ThreatDeck-x86_64-linux
-	sha256sums_x86_64 = 7734e067a6ba7e6d977ff853a1958a694ee93d5a112cf8f01fb3a825bc0b3287
+	source_x86_64 = threatdeck-bin-0.7.0-x86_64::https://github.com/gripebomb/threatdeck/releases/download/v0.7.0/ThreatDeck-x86_64-linux
+	sha256sums_x86_64 = d782368186f0abe0c6d99b97e72918202372b4d807ef8769abc3a5f52f5090bf
 
 pkgname = threatdeck-bin
