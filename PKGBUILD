@@ -2,7 +2,7 @@
 
 pkgbase=nvforest
 pkgname=(nvforest python-nvforest)
-pkgver=26.10.00
+pkgver=26.12.00
 pkgrel=1
 pkgdesc="Highly optimized and lightweight library for decision tree inference on NVIDIA GPUs and CPUs"
 url="https://github.com/rapidsai/nvforest"
@@ -15,8 +15,8 @@ source=(
     "system-lib.patch"
     "missing-pkg.patch"
 )
-sha256sums=('e48ff36136d3ed0353aa12a8bb5f1a6d9551278ec4d2a08fc5d348f9d16f5184'
-            '0fea440cf235ed8e0d3f52badc095b227b5bed42294f7b612765e2e316c4e854'
+sha256sums=('835bbb5a69113ddb2732ae4628cb1cd9c921b8b24898b1818e05d088d272a8e6'
+            'f0f7b5aa61f8c227c9d9ca71a4bb2aafc2af0c8b9d9a3e8a1ed09fd776cce589'
             '7c19730ce7fecf8570829f33815eeda7bf1d1f211fec48dd11ee0df9fb42cd8b')
 
 prepare() {

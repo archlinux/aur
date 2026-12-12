@@ -10,14 +10,13 @@
  create_logger_macros(NVFOREST "nvforest::default_logger()" include/nvforest/common)
  
  if(BUILD_NVFOREST_TESTS)
-@@ -197,12 +196,13 @@
+@@ -197,11 +196,13 @@
  endif()
  
  # CCCL before RMM, and RMM before RAFT
 -include(cmake/thirdparty/get_cccl.cmake)
 +find_package(CCCL REQUIRED)
  if(NVFOREST_ENABLE_GPU)
--  include(cmake/thirdparty/get_rmm.cmake)
 -  include(cmake/thirdparty/get_raft.cmake)
 +  find_package(nvtx3 REQUIRED)
 +  find_package(rmm REQUIRED)
