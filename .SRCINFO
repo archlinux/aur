@@ -1,6 +1,6 @@
 pkgbase = pixivbiu-bin
 	pkgdesc = Pixiv browsing and download client with a web UI
-	pkgver = 3.2.1
+	pkgver = 3.2.2
 	pkgrel = 1
 	url = https://github.com/txperl/PixivBiu
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = pixivbiu-bin
 	provides = pixivbiu
 	conflicts = pixivbiu
 	options = !debug
-	source_x86_64 = pixivbiu-bin-3.2.1-x86_64.tar.gz::https://github.com/txperl/PixivBiu/releases/download/v3.2.1/PixivBiu_3.2.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = 39ee9a3b419bb7a0ed5b114056c9d30f4c71128ac22d159b944d1e362d5df7f0
-	source_aarch64 = pixivbiu-bin-3.2.1-aarch64.tar.gz::https://github.com/txperl/PixivBiu/releases/download/v3.2.1/PixivBiu_3.2.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = 052a530bc6a7d8862ce5e73f669ea6296a34b92240407f2cf48b27ebb96bba00
+	source_x86_64 = pixivbiu-bin-3.2.2-x86_64.tar.gz::https://github.com/txperl/PixivBiu/releases/download/v3.2.2/PixivBiu_3.2.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = 0e51a696dae02201906ddd6a1faf09c73c3f142d9ee506f223016bacea39b535
+	source_aarch64 = pixivbiu-bin-3.2.2-aarch64.tar.gz::https://github.com/txperl/PixivBiu/releases/download/v3.2.2/PixivBiu_3.2.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = 502c9eeee19a650244c05beab6d90b1e81e611285a2268f9131fcbf98390931a
 
 pkgname = pixivbiu-bin
