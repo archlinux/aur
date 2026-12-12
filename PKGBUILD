@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=tidySummarizedExperiment
-_pkgver=1.22.0
+_pkgver=1.24.0
 pkgname=r-${_pkgname,,}
-pkgver=1.22.0
+pkgver=1.24.0
 pkgrel=1
 pkgdesc='Brings SummarizedExperiment to the Tidyverse'
 arch=('any')
@@ -15,6 +15,7 @@ depends=(
   r-dplyr
   r-ellipsis
   r-fansi
+  r-generics
   r-ggplot2
   r-lifecycle
   r-magrittr
@@ -27,6 +28,7 @@ depends=(
   r-stringr
   r-summarizedexperiment
   r-tibble
+  r-tidyprint
   r-tidyr
   r-tidyselect
   r-ttservice
@@ -39,7 +41,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('b0e36ac3c6b3a07067e25c2003c740ea082ce8b9ee0ab48eab6a5145289f770f')
+sha256sums=('f06992c3fb9fc1419cd27dd0812373bac4123342aed7ace8999859d6b30a309f')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
