@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=chihaya
-_pkgver=1.14.0
+_pkgver=1.14.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -14,6 +14,7 @@ depends=(
   r-hdf5array
   r-rcpp
   r-rhdf5
+  r-s4arrays
   zlib
 )
 makedepends=(
@@ -35,8 +36,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('8edd98519d34972c7110c6de31416bdc')
-b2sums=('2595f9bd2d8bb5d68b74217eed1df5b2a1541bbbfbd390f09a98f02ae5b2dd60d104d19920b22340f11b9424fb837bc141f21fa030c2bd3272b082a155fe06bc')
+md5sums=('cd133bd788ae2d30a06a9eee10d2ad9a')
+b2sums=('92100efa3bbdd60119df75a70f57f5a55f348037c551a825a32817c283a38376a50843762d9d5cb60a54c91b533958b38564e666ac783abb2d0e2d62ee4e4e8f')
 
 build() {
   mkdir build
