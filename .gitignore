@@ -13,3 +13,4 @@
 # LICENSES/ 目录
 !LICENSES/
 !LICENSES/*
+!moss-audio-infer
