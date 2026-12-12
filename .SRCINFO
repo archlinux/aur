@@ -1,6 +1,6 @@
 pkgbase = omaread-bin
 	pkgdesc = A fast, keyboard-first EPUB reader for Omarchy (prebuilt)
-	pkgver = 0.4.2
+	pkgver = 0.4.3
 	pkgrel = 1
 	url = https://github.com/sarrietav-dev/omaread
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = omaread-bin
 	provides = omaread
 	conflicts = omaread
 	options = !debug
-	source = https://github.com/sarrietav-dev/omaread/releases/download/v0.4.2/omaread-0.4.2-x86_64.tar.gz
-	sha256sums = 8fed19ff27b230d29e560591879bd35529a577ea1823759a50e256fea0163e14
+	source = https://github.com/sarrietav-dev/omaread/releases/download/v0.4.3/omaread-0.4.3-x86_64.tar.gz
+	sha256sums = c458e007e4168718575144fea7499cb18aac2625d5dbd7b4c66a25f6882e9098
 
 pkgname = omaread-bin
