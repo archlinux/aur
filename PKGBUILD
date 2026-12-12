@@ -5,7 +5,7 @@
 _pkgname=fchat
 
 pkgname="${_pkgname}"-horizon-appimage
-pkgver=2.5.2
+pkgver=2.5.5
 pkgrel=1
 pkgdesc="The Best F-Chat 3.0 Client, No exceptions! (Appimge release)"
 arch=('x86_64')
@@ -20,7 +20,7 @@ source_x86_64=("${_appimage}::https://github.com/Fchat-Horizon/Horizon/releases/
                "https://raw.githubusercontent.com/Fchat-Horizon/Horizon/v${pkgver}/LICENSE.md"
               )
 noextract=("${_appimage}")
-sha256sums_x86_64=('7e8307ab8a5547226b5a90cda2f8f52f381e5aa4cdceb606d5afdc70a3ad19ac'
+sha256sums_x86_64=('ed8438219c8a35ed18ab265bea3105d2f905b9f333510c089adc6089cf13e8e0'
                    'SKIP')
 
 prepare() {

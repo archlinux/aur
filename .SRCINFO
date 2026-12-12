@@ -1,17 +1,17 @@
 pkgbase = fchat-horizon-appimage
 	pkgdesc = The Best F-Chat 3.0 Client, No exceptions! (Appimge release)
-	pkgver = 2.5.2
+	pkgver = 2.5.5
 	pkgrel = 1
 	url = https://github.com/Fchat-Horizon/Horizon
 	arch = x86_64
 	license = GPL-3
 	provides = fchat
 	conflicts = fchat
-	noextract = fchat-horizon-appimage-2.5.2.AppImage
+	noextract = fchat-horizon-appimage-2.5.5.AppImage
 	options = !strip
-	source_x86_64 = fchat-horizon-appimage-2.5.2.AppImage::https://github.com/Fchat-Horizon/Horizon/releases/download/v2.5.2/F-Chat.Horizon-2.5.2-linux-x86_64.AppImage
-	source_x86_64 = https://raw.githubusercontent.com/Fchat-Horizon/Horizon/v2.5.2/LICENSE.md
-	sha256sums_x86_64 = 7e8307ab8a5547226b5a90cda2f8f52f381e5aa4cdceb606d5afdc70a3ad19ac
+	source_x86_64 = fchat-horizon-appimage-2.5.5.AppImage::https://github.com/Fchat-Horizon/Horizon/releases/download/v2.5.5/F-Chat.Horizon-2.5.5-linux-x86_64.AppImage
+	source_x86_64 = https://raw.githubusercontent.com/Fchat-Horizon/Horizon/v2.5.5/LICENSE.md
+	sha256sums_x86_64 = ed8438219c8a35ed18ab265bea3105d2f905b9f333510c089adc6089cf13e8e0
 	sha256sums_x86_64 = SKIP
 
 pkgname = fchat-horizon-appimage
