@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=zenith
-_pkgver=1.14.0
+_pkgver=1.16.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -40,8 +40,8 @@ optdepends=(
   r-tweedeseqcountdata
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('f8b7b672425d737622be4b2159aa28d5')
-b2sums=('7727976956aa464b3ec50c5369984e23a9e24e085efe789111c0979049445d1fc437aa2468ed895276b833f08277c8a2ffbda5173a6a5b4b299d24c9b0a54f09')
+md5sums=('deb3b8a7a22331b8d8b46cf4f1022ccf')
+b2sums=('a22af43a2c3d6436da2f7f57e7fcf6f1285ce2c9843ff513ae0fd2292b278b873a72b5a134ec13c67fe98aa2e47bed3ddc25db47b53c116d22805cd3c20a8376')
 
 build() {
   mkdir build
