@@ -1,6 +1,6 @@
 pkgbase = r-derfinderplot
 	pkgdesc = Plotting functions for derfinder
-	pkgver = 1.46.0
+	pkgver = 1.47.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/derfinderPlot
 	arch = any
@@ -31,7 +31,7 @@ pkgbase = r-derfinderplot
 	optdepends = r-sessioninfo
 	optdepends = r-testthat
 	optdepends = r-txdb.hsapiens.ucsc.hg19.knowngene
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/derfinderPlot_1.46.0.tar.gz
-	sha256sums = 1497f957d9626402b003b14c0a175a5cb8ceff8749f31a84dfc5f966c5d3008e
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/derfinderPlot_1.47.0.tar.gz
+	sha256sums = 9e4422592d3ebb64c6d1557778bbeb6ce7b7d3b76dbe794fd10f1cd55d593ad6
 
 pkgname = r-derfinderplot
