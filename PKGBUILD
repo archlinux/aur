@@ -1,11 +1,11 @@
 pkgname=linver-git
 pkgver=r2.121d877
-pkgrel=1
+pkgrel=2
 pkgdesc="winver, but for Linux (VCS master branch)"
 arch=('x86_64')
 url="https://github.com/itsflameee/linver"
 license=('GPL-3.0-or-later')
-depends=('qt6-base')
+depends=('qt6-base' 'qt6-tools')
 makedepends=('git' 'cmake' 'ninja')
 provides=('linver')
 conflicts=('linver' 'linver-bin')
