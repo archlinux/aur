@@ -1,6 +1,6 @@
 pkgbase = pelican-wings
 	pkgdesc = Pelican's server control daemon
-	pkgver = 1.0.0_rc.4
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/pelican/wings
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = pelican-wings
 	depends = docker
 	conflicts = pterodactyl-wings
 	conflicts = pterodactyl-wings-bin
-	source = pelican-wings-1.0.0_rc.4.tar.gz::https://github.com/pelican/wings/archive/refs/tags/v1.0.0-rc.4.tar.gz
+	source = pelican-wings-1.0.0.tar.gz::https://github.com/pelican/wings/archive/refs/tags/v1.0.0.tar.gz
 	source = pelican-wings.service
-	sha256sums = dfdb1c5c98f90cf7b4c2648bef75abe2ab1a881664d4c4062ba096d6bc6ee228
+	sha256sums = 4d47ba6f870a9e2b8a0f9fc777dedf77b718238c325875ea3d2095448bc5ad93
 	sha256sums = f1755e5ae48f8275ff3ff50bcae363f22a4010fa408d69f43625e3cc261a894b
 
 pkgname = pelican-wings
