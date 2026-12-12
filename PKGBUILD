@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=flowGate
-_pkgver=1.12.1
+_pkgver=1.14.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -16,24 +16,27 @@ depends=(
   r-flowworkspace
   r-ggcyto
   r-ggplot2
+  r-opencyto
   r-purrr
   r-rlang
   r-shiny
+  r-stringr
   r-tibble
 )
 checkdepends=(
   r-testthat
+  r-vdiffr
 )
 optdepends=(
   r-knitr
   r-rmarkdown
-  r-stringr
   r-testthat
   r-tidyverse
+  r-vdiffr
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('b12d8ceeb488381dd8bd0729ead344c1')
-b2sums=('1d9292f405aec37230df7a01ada6c96a379ab231705731c110f7c8cc7d6d38867b2ab94b5c6696ad48fbef68b206b6088aa937747881b829b2ff37a6fe57a312')
+md5sums=('851ddef980234f1aafbdc1f3ad00320e')
+b2sums=('9440f3e7e80f0f1dd74aa019475590e2a4cc931d1feb4497a79b69c7433bc0dc45e3952efbf60ff397747be4fcb3e6c0df002c8db437995cc935b3888c7eb56c')
 
 build() {
   mkdir build
