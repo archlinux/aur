@@ -1,6 +1,6 @@
 pkgbase = openmouse-desktop-git
 	pkgdesc = Native desktop app for configuring gaming mice and keyboards (GPUI/Rust, git version)
-	pkgver = 1.7.0.r199.g26feab7
+	pkgver = 1.8.0.r214.g2f4b611
 	pkgrel = 1
 	url = https://github.com/OpenMouse-Project/Desktop
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = openmouse-desktop-git
 	optdepends = vulkan-driver: Vulkan GPU driver, required to draw the window (vulkan-radeon, vulkan-intel, nvidia-utils, ...)
 	optdepends = curl: update checks
 	optdepends = polkit: "Fix permissions" button for hidraw access (not needed with the bundled udev rule)
-	provides = openmouse-desktop=1.7.0
+	provides = openmouse-desktop=1.8.0
 	conflicts = openmouse-desktop
 	conflicts = openmouse-desktop-bin
 	options = !lto

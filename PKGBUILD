@@ -5,7 +5,7 @@
 
 _pkgname=openmouse-desktop
 pkgname="$_pkgname-git"
-pkgver=1.7.0.r199.g26feab7
+pkgver=1.8.0.r214.g2f4b611
 pkgrel=1
 pkgdesc='Native desktop app for configuring gaming mice and keyboards (GPUI/Rust, git version)'
 arch=('x86_64')
