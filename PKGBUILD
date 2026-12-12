@@ -2,7 +2,7 @@
 pkgname=firmware-manager-git
 _app_id=com.system76.FirmwareManager
 pkgver=0.1.5.r15.ga45bdc7
-pkgrel=4
+pkgrel=5
 pkgdesc="Generic framework and GTK UI for firmware updates from system76-firmware and fwupd"
 arch=('x86_64' 'aarch64')
 url="https://github.com/pop-os/firmware-manager"
@@ -31,7 +31,7 @@ source=('git+https://github.com/pop-os/firmware-manager.git'
         "${_app_id}.policy"
         "${pkgname%-git}.sh")
 sha256sums=('SKIP'
-            '187bf684d9769bf15e20cde1fff21f069f200ce10e72db7ebc77c516c14a787f'
+            '268c08749d85d82195b012a423f75d43b813368a6041bf956b16ded057c91b5f'
             'caf5a4b2e5d51e61c34623820988607569cba419337854563a79a99d443ced36'
             '3d268c7f9675af3d7f661f141ee165e4ed5471ba0961bf7755059a423cac5319'
             'fb8395e19bfd54f756dad1d073135c5b41caa2ad27ee0621350fba50b2e7363b')
