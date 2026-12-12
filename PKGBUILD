@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=BOBaFIT
-_pkgver=1.16.0
+_pkgver=1.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -32,8 +32,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('2bbb9629f898b05e78340d4e8882bf04')
-b2sums=('942a2818038c6e083144567f6727b0957fbb407070b5154142d22363e4febe40f642c2cb4569dcd092e75fe6d5c2ced5f636e08e529b3d5dbdffbae9d720c48f')
+md5sums=('6665d706623e3e7d70ec6fb9a1b59fcf')
+b2sums=('099648bbd083216f52227f50acaca1349aa22e7784a462a0e395c8567ce46604928bd5008173e8c2222cb1bebdceec413c8b3c6ad1294b16e2ee47055945ea31')
 
 build() {
   mkdir build
