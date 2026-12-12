@@ -1,0 +1,2 @@
+# Installed by Turnstone for screen sharing (mouse and keyboard control).
+KERNEL=="uinput", SUBSYSTEM=="misc", OPTIONS+="static_node=uinput", TAG+="uaccess"
