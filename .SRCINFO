@@ -1,6 +1,6 @@
 pkgbase = azurehound-bin
 	pkgdesc = Azure data exporter for BloodHound
-	pkgver = 3.1.5
+	pkgver = 3.1.6
 	pkgrel = 1
 	url = https://github.com/SpecterOps/AzureHound
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = azurehound-bin
 	provides = azurehound
 	conflicts = azurehound
 	options = !debug
-	source = azurehound-bin-3.1.5-LICENSE::https://raw.githubusercontent.com/SpecterOps/AzureHound/v3.1.5/LICENSE.md
+	source = azurehound-bin-3.1.6-LICENSE::https://raw.githubusercontent.com/SpecterOps/AzureHound/v3.1.6/LICENSE.md
 	sha256sums = 01e2419d68912b7888cc2fd3889aba27b5291b693db4a42a1795428c925aba40
-	source_x86_64 = azurehound-bin-3.1.5-x86_64.zip::https://github.com/SpecterOps/AzureHound/releases/download/v3.1.5/AzureHound_v3.1.5_linux_amd64.zip
-	sha256sums_x86_64 = d00646d15e5f76c2bbee74e43bb29fe8baa9132a6f3d70e1e7b9d2fe3a9519e5
-	source_aarch64 = azurehound-bin-3.1.5-aarch64.zip::https://github.com/SpecterOps/AzureHound/releases/download/v3.1.5/AzureHound_v3.1.5_linux_arm64.zip
-	sha256sums_aarch64 = 71ab44edb4f5cc378f0d05ac77ee11f3d3a565848fa134f0d3550a9fe02816e6
+	source_x86_64 = azurehound-bin-3.1.6-x86_64.zip::https://github.com/SpecterOps/AzureHound/releases/download/v3.1.6/AzureHound_v3.1.6_linux_amd64.zip
+	sha256sums_x86_64 = 42a374587947aaeee82753a57b8940bba342886bbb182bb930c5b33f8960a037
+	source_aarch64 = azurehound-bin-3.1.6-aarch64.zip::https://github.com/SpecterOps/AzureHound/releases/download/v3.1.6/AzureHound_v3.1.6_linux_arm64.zip
+	sha256sums_aarch64 = 9c0d9a630ff4700265d75a2912b2cacfb438305b3d2bf2efd707ced9551b167d
 
 pkgname = azurehound-bin
