@@ -1,6 +1,6 @@
 pkgbase = sonoscli-bin
 	pkgdesc = Control Sonos speakers from your terminal
-	pkgver = 0.3.6
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/steipete/sonoscli
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = sonoscli-bin
 	provides = sonoscli
 	conflicts = sonoscli
 	options = !debug
-	source = sonoscli-bin-0.3.6-LICENSE::https://raw.githubusercontent.com/steipete/sonoscli/v0.3.6/LICENSE
+	source = sonoscli-bin-0.4.0-LICENSE::https://raw.githubusercontent.com/steipete/sonoscli/v0.4.0/LICENSE
 	sha256sums = 14293556b79940745123d0160c71d27ed0e9fe9b8a848093f3ed78f4853caafe
-	source_x86_64 = sonoscli-bin-0.3.6-x86_64.tar.gz::https://github.com/steipete/sonoscli/releases/download/v0.3.6/sonoscli_0.3.6_linux_amd64.tar.gz
-	sha256sums_x86_64 = 8af3567397b37822cf3260cd4d79cfa9fdffad5cdcf4a963c7506a2f5a4910db
-	source_aarch64 = sonoscli-bin-0.3.6-aarch64.tar.gz::https://github.com/steipete/sonoscli/releases/download/v0.3.6/sonoscli_0.3.6_linux_arm64.tar.gz
-	sha256sums_aarch64 = 2b419de3e7cacbf61576242464ab7ca2d594f5b7f2278f9c4d26a96a2f9b72ea
+	source_x86_64 = sonoscli-bin-0.4.0-x86_64.tar.gz::https://github.com/steipete/sonoscli/releases/download/v0.4.0/sonoscli_0.4.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = ff5be49a6c401bb92d52ad1e4e123ad16f4be12ba4981b82fa8864ff2a317c43
+	source_aarch64 = sonoscli-bin-0.4.0-aarch64.tar.gz::https://github.com/steipete/sonoscli/releases/download/v0.4.0/sonoscli_0.4.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = b9e59658505506e0dca8c31ce61a0c4b448dde6ea13b312a9f7b82abbe8a85d2
 
 pkgname = sonoscli-bin
