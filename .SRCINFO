@@ -1,7 +1,7 @@
 pkgbase = 0wgram
 	pkgdesc = Unofficial desktop version of Telegram messaging app
-	pkgver = 1.4.4
-	pkgrel = 2
+	pkgver = 1.4.5
+	pkgrel = 1
 	epoch = 1
 	url = https://github.com/clansty/tdesktop
 	arch = x86_64
@@ -9,6 +9,7 @@ pkgbase = 0wgram
 	license = GPL3
 	makedepends = boost
 	makedepends = boost-libs
+	makedepends = cargo
 	makedepends = cmake
 	makedepends = git
 	makedepends = glib2-devel
@@ -21,18 +22,22 @@ pkgbase = 0wgram
 	makedepends = range-v3
 	makedepends = tl-expected
 	depends = abseil-cpp
-	depends = ada
+	depends = cairo
 	depends = ffmpeg
+	depends = fontconfig
 	depends = glib2
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = hunspell
 	depends = kcoreaddons
 	depends = libavif
+	depends = libcbor
 	depends = libdispatch
+	depends = libfido2
 	depends = libgcc
 	depends = libheif
 	depends = libjxl
+	depends = libsrtp
 	depends = libstdc++
 	depends = libxcomposite
 	depends = libxdamage
@@ -43,6 +48,7 @@ pkgbase = 0wgram
 	depends = openal
 	depends = openh264
 	depends = openssl
+	depends = pango
 	depends = pipewire
 	depends = protobuf
 	depends = qt6-imageformats
@@ -51,16 +57,29 @@ pkgbase = 0wgram
 	depends = rnnoise
 	depends = xxhash
 	depends = zlib
+	depends = zstd
 	optdepends = geoclue: geoinformation support
 	optdepends = crow-translate: translation provider
 	optdepends = webkit2gtk-4.1: embedded browser features provided by webkit2gtk-4.1
 	optdepends = webkitgtk-6.0: embedded browser features provided by webkitgtk-6.0 (Wayland only)
 	optdepends = xdg-desktop-portal: desktop integration
-	source = git+https://github.com/clansty/tdesktop.git#commit=ccd109eb47
-	source = git+https://github.com/tdlib/td.git#tag=51743dfd01dff6179e2d8f7095729caa4e2222e9
-	source = fix-lzma-link.patch
-	sha512sums = 58f7bdeda6a5ebbe08044ac0390fb389673a2bc4b2530847b01f0fe765929812acaa310253bb7629b17ec7220b1e8bb35eff1a5e4cc119770919ff8cd1c3a4d4
-	sha512sums = d622b8f3580ee49415546d025c4ba45f5b2de50b315fc379dc57c0427c5f815c7cc3820cca937c12182ee461641bb61f87ebc99b6c74a1a666cea9a08f0f41a0
-	sha512sums = e15cdc8513793f17e4b6ca2dfab5b4bbf22d0934c1e88038957b9004865edb4101a3133482708aab6844de3c1dfdac9c98970de684c1508634180d90c84345f7
+	source = git+https://github.com/clansty/tdesktop.git#commit=ff5740a79c
+	source = git+https://github.com/tdlib/td.git#commit=51743dfd01dff6179e2d8f7095729caa4e2222e9
+	source = tdesktop-patches::git+https://github.com/desktop-app/patches.git#commit=cb0462cbe5e54f7db94d91a5986ecd32ce65943b
+	source = tlottie::git+https://github.com/dkaraush/tlottie.git#commit=92df98dc209bc39b1e567ec74a8c86a0af5239de
+	source = wallet-engine::git+https://github.com/i582/wallet-engine.git#commit=e59e0d89d7ee90c388bf36e3334c5b276f396697
+	source = tinyasr::git+https://github.com/dkaraush/tinyasr.git#commit=e034289132667fa8e87dd8d474a4dc59d447b2dc
+	source = tinylid::git+https://github.com/dkaraush/tinylid.git#commit=dc720ee2289ff0cbf5959a888294be1b928ac072
+	source = tmath::git+https://github.com/desktop-app/tmath.git#commit=07d318749f99f6fb876d94191fb816595eb32eb3
+	source = tmarkdown::git+https://github.com/desktop-app/tmarkdown.git#commit=dd7cf4866be733acc1e22becc257143f4720c198
+	sha512sums = SKIP
+	sha512sums = SKIP
+	sha512sums = SKIP
+	sha512sums = SKIP
+	sha512sums = SKIP
+	sha512sums = SKIP
+	sha512sums = SKIP
+	sha512sums = SKIP
+	sha512sums = SKIP
 
 pkgname = 0wgram

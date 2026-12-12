@@ -6,5 +6,12 @@ pkg/
 kcoreaddons*.tar.xz
 td
 tdesktop
+tdesktop-patches
+tinyasr
+tinylid
+tlottie
+tmarkdown
+tmath
+wallet-engine
 1
 *.zst
