@@ -1,11 +1,12 @@
 pkgbase = nkit-ui
 	pkgdesc = Graphical disc image tools. Convert/extract/verify/fix (NKit). Dedupe/mount (NKDS).
 	pkgver = 3.2.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Nanook/NKit
 	arch = x86_64
 	license = MIT
 	makedepends = dotnet-sdk-10.0
+	depends = nkit-common
 	optdepends = nkit: Command line interface version
 	options = !strip
 	options = !debug
