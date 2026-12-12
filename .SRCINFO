@@ -1,6 +1,6 @@
 pkgbase = playwright-mcp
 	pkgdesc = MCP server that provides browser automation capabilities using Playwright
-	pkgver = 0.0.86
+	pkgver = 0.0.87
 	pkgrel = 1
 	url = https://github.com/microsoft/playwright-mcp
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = playwright-mcp
 	depends = nodejs>=18
 	optdepends = chromium: use system Chromium instead of Playwright-managed browsers
 	optdepends = firefox: use system Firefox instead of Playwright-managed browsers
-	noextract = playwright-mcp-0.0.86.tgz
-	source = playwright-mcp-0.0.86.tgz::https://registry.npmjs.org/@playwright/mcp/-/mcp-0.0.86.tgz
-	sha256sums = a72b824664ebf803f3ae57ad9500a50ede12af44203482e74bcc64f9149d6ea1
+	noextract = playwright-mcp-0.0.87.tgz
+	source = playwright-mcp-0.0.87.tgz::https://registry.npmjs.org/@playwright/mcp/-/mcp-0.0.87.tgz
+	sha256sums = f5edce9e8ec1bc03bf6450f2923fba1749e4ce9681969a3426a721fcb7fa3033
 
 pkgname = playwright-mcp
