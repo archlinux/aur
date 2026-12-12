@@ -1,6 +1,6 @@
 # Maintainer: Sebastian Arrieta <sarrietav.dev@gmail.com>
 pkgname=omaread-bin
-pkgver=0.4.3
+pkgver=0.4.4
 pkgrel=1
 pkgdesc="A fast, keyboard-first EPUB reader for Omarchy (prebuilt)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('omaread')
 conflicts=('omaread')
 options=('!debug')
 source=("$url/releases/download/v$pkgver/omaread-$pkgver-x86_64.tar.gz")
-sha256sums=('c458e007e4168718575144fea7499cb18aac2625d5dbd7b4c66a25f6882e9098')
+sha256sums=('649e18ff0b970383fc006f0b1db803a463bd86e08f48d058d9b0668565850edf')
 
 package() {
   cd "omaread-$pkgver-x86_64"
