@@ -1,6 +1,6 @@
 pkgbase = metacubexd-desktop-bin
 	pkgdesc = MetaCubeXD Official Desktop Client (Precompiled version)
-	pkgver = 1.279.1
+	pkgver = 1.280.1
 	pkgrel = 1
 	url = https://github.com/MetaCubeX/metacubexd
 	arch = x86_64
@@ -34,11 +34,11 @@ pkgbase = metacubexd-desktop-bin
 	conflicts = metacubexd-desktop
 	conflicts = metacubexd-desktop-electron
 	conflicts = metacubexd-desktop-electron-bin
-	source = LICENSE::https://github.com/MetaCubeX/metacubexd/raw/v1.279.1/LICENSE
+	source = LICENSE::https://github.com/MetaCubeX/metacubexd/raw/v1.280.1/LICENSE
 	b2sums = e054b16548c555ae5bb461e634f18fd48956f976dbe546e6b0dae65954f12e19c99fa3f3b41fdb4faf5b9959266366e2430774d9bc072b22b09fffa09d231e37
-	source_x86_64 = metacubexd-desktop-bin-1.279.1-x64.pacman::https://github.com/MetaCubeX/metacubexd/releases/download/v1.279.1/MetaCubeXD-1.279.1-linux-x64.pacman
-	b2sums_x86_64 = 1d71bcd2c4b081391dffba382d3439ae474824f191cd85f7cba3be3d94a2e66135330fe4f64300113b30dfef7d3c8fdce2fda481366071f874b3701d3b483906
-	source_aarch64 = metacubexd-desktop-bin-1.279.1-aarch64.pacman::https://github.com/MetaCubeX/metacubexd/releases/download/v1.279.1/MetaCubeXD-1.279.1-linux-aarch64.pacman
-	b2sums_aarch64 = f29b6e46195a87a015899e73988cca8d2b2e466bb45b8d9a6ff463afa92799d1865949a3dad4482f4c91b4403836cf0c725011e692bfa1cc5932e15f17140298
+	source_x86_64 = metacubexd-desktop-bin-1.280.1-x64.pacman::https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/MetaCubeXD-1.280.1-linux-x64.pacman
+	b2sums_x86_64 = 6574a5c367ac272cd37e047d01655e67c9f363d442bf0810d267de3ed13a72e68713d632225c15904b85cabcd2c177fa719dbb9fc669d926752a0eebe2a80c97
+	source_aarch64 = metacubexd-desktop-bin-1.280.1-aarch64.pacman::https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/MetaCubeXD-1.280.1-linux-aarch64.pacman
+	b2sums_aarch64 = 3f98be41529b422ac672ebbaf9771b01bd26c6ee63922fbf09d0799ad6c82c374d4db98a308ba1c4010c1f9877df8479214d7047649ece250a6147fe2aa58ed1
 
 pkgname = metacubexd-desktop-bin
