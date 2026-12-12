@@ -1,7 +1,7 @@
 # Maintainer: Eduardo Parra <eduparra90@gmail.com>
 pkgname=toolhive-studio-bin
 _pkgname=toolhive-studio
-pkgver=0.43.0
+pkgver=0.44.0
 pkgrel=1
 pkgdesc="Desktop app to install, manage and run MCP servers and connect them to AI agents and clients (Electron, repackaged from upstream .deb)"
 arch=('x86_64')
@@ -31,7 +31,7 @@ provides=('toolhive-studio' 'toolhive')
 conflicts=('toolhive-studio')
 options=(!strip !debug emptydirs)
 source=("$pkgname-$pkgver.deb::$url/releases/download/v$pkgver/toolhive_${pkgver}_amd64.deb")
-sha256sums=('965c7264d4538f78abd3bb8c80a04ea58e621bb0cb60775504eb21912baeb845')
+sha256sums=('1fbbc4914e1cdbb2063da3a5cdf720ded26a4ac35925567fc735ed44b306fbf8')
 
 package() {
     # Extract the .deb (ar archive), then locate its data payload regardless

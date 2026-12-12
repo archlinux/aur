@@ -1,6 +1,6 @@
 pkgbase = toolhive-studio-bin
 	pkgdesc = Desktop app to install, manage and run MCP servers and connect them to AI agents and clients (Electron, repackaged from upstream .deb)
-	pkgver = 0.43.0
+	pkgver = 0.44.0
 	pkgrel = 1
 	url = https://github.com/stacklok/toolhive-studio
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = toolhive-studio-bin
 	options = !strip
 	options = !debug
 	options = emptydirs
-	source = toolhive-studio-bin-0.43.0.deb::https://github.com/stacklok/toolhive-studio/releases/download/v0.43.0/toolhive_0.43.0_amd64.deb
-	sha256sums = 965c7264d4538f78abd3bb8c80a04ea58e621bb0cb60775504eb21912baeb845
+	source = toolhive-studio-bin-0.44.0.deb::https://github.com/stacklok/toolhive-studio/releases/download/v0.44.0/toolhive_0.44.0_amd64.deb
+	sha256sums = 1fbbc4914e1cdbb2063da3a5cdf720ded26a4ac35925567fc735ed44b306fbf8
 
 pkgname = toolhive-studio-bin
