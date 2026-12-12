@@ -1,6 +1,6 @@
 pkgbase = r-reportingtools
 	pkgdesc = Tools for making reports in various formats
-	pkgver = 2.52.0
+	pkgver = 2.54.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/ReportingTools
 	arch = any
@@ -33,7 +33,7 @@ pkgbase = r-reportingtools
 	optdepends = r-rmarkdown
 	optdepends = r-runit
 	optdepends = r-shiny
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/ReportingTools_2.52.0.tar.gz
-	sha256sums = 543aebb4e7b109db4a7aebf56cff8ffbf0016b940b235a369fad23b942f24d8d
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/ReportingTools_2.54.0.tar.gz
+	sha256sums = ce0b9faebaf7d81a3bf5a73bc055d9e666bcb1eeb4985ffc533a3ae6565d6ed5
 
 pkgname = r-reportingtools
