@@ -1,7 +1,7 @@
 # Contributor: Nguyễn Quang Minh <minhnbnt at gmail dot com>
 
 pkgname=netbird-ui-bin
-pkgver=0.85.0 # datasource=github-releases depName=netbirdio/netbird
+pkgver=0.85.1 # datasource=github-releases depName=netbirdio/netbird
 pkgrel=1
 pkgdesc='Official GUI for the Netbird client'
 arch=('x86_64')
@@ -26,7 +26,7 @@ source=(
 	"netbird.png"
 )
 
-sha256sums=('6b43d67251e65e29b2db54c3cb0389f29e03ea56ba809d3a2182e02e650a6500'
+sha256sums=('21e6c4fd369f15f408aea26b94c2d8a35de9e2e5d06a0debb8b46e5a6c43b679'
             '2497362332dd3330c835e140549dd670f4097923a7000030dd30a443818055bc'
             '71b133636e91eb67f221f64592f64fa04a3b2337f4d616be36492efae0cff643')
 
