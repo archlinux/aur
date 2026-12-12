@@ -3,6 +3,7 @@ _reload() {
   udevadm control --reload-rules 2>/dev/null || true
   udevadm trigger --subsystem-match=hidraw --action=change 2>/dev/null || true
   udevadm trigger --subsystem-match=misc --sysname-match=uinput --action=change 2>/dev/null || true
+  udevadm trigger --subsystem-match=input --action=change 2>/dev/null || true
 }
 
 post_install() {
