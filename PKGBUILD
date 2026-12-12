@@ -1,6 +1,6 @@
 # Maintainer: AlphaJack <19962243+AlphaJack at users dot noreply dot github dot com>
 pkgname=mercurio-bin
-pkgver=0.2.5
+pkgver=0.2.6
 pkgrel=1
 pkgdesc="Apprise-compatible Rust library, CLI and HTTP server to send notifications to 150+ services via a single URL."
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -13,9 +13,9 @@ backup=('etc/mercurio/mercurio.env')
 source_x86_64=("$pkgname-$pkgver-x86_64-unknown-linux-musl.tar.xz::$url/releases/download/v$pkgver/mercurio-cli-x86_64-unknown-linux-musl.tar.xz")
 source_aarch64=("$pkgname-$pkgver-aarch64-unknown-linux-musl.tar.xz::$url/releases/download/v$pkgver/mercurio-cli-aarch64-unknown-linux-musl.tar.xz")
 source_armv7h=("$pkgname-$pkgver-armv7-unknown-linux-musleabihf.tar.xz::$url/releases/download/v$pkgver/mercurio-cli-armv7-unknown-linux-musleabihf.tar.xz")
-b2sums_x86_64=('bf16651f4e01fb557820ddaa75d3650b928d4fd79f2b9c09d5bcc7d46e9b6d84a56c8db34de5a0a05822f05de423d6cfde134ba027a23f16ed67d17777270216')
-b2sums_aarch64=('681fe9c7e5e9e91661d7ac08e466e739c8c1456ec7d00bf7b6ab20e61800d9bd5e1d07a73cc24f9f6de654e3040afc05a48f4b0363dfa2e18a0944e6d87a8fc6')
-b2sums_armv7h=('9977264ac477004889bbf8a6e2cb2ca8cc417ca048efd5000b86a911efbf882a35249b7956a8659d23bbd304d2a856953f020e3d90195d7543b2e4095d98ebf9')
+b2sums_x86_64=('743f2a330783dc4d2c88f2baf2e459a19039d6f6110b339564d8fa38edf8f03faf7b52c16bbe56ead3901c9369cb069dece4c8116ace3c3c99d2d49ca790537c')
+b2sums_aarch64=('6333b85630d1a198b1077900a1a5fcbb225b64dfb0379b03758b84a879c46f6bec5ac3359b744249d3ad05bd86a3f7c27cb395eb0f216e23128da7f9b1a6f828')
+b2sums_armv7h=('a07fdd5dd303dfcba3d280252d8f39ff7c627ee49d4c2680ce1f7729b604836ccc8c4db08b49d38bd387d2aac553aded1e6a6e6931bf9d244972b7d697c3a1c3')
 
 package() {
   local target
