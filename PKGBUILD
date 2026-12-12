@@ -2,8 +2,8 @@
 
 pkgbase=img2kvm-rs-git
 pkgname=img2kvm-rs-git
-pkgver=0.2.0.r0.g1c857ab
-pkgrel=4
+pkgver=0.3.0.r0.g9ee144f
+pkgrel=1
 pkgdesc="A utility that convert disk image in Proxmox VE."
 arch=('x86_64')
 url="https://github.com/ywjno/img2kvm-rs"
