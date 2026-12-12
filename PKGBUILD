@@ -9,8 +9,8 @@ url="https://github.com/KeremSoke/polo/"
 license=('GPL-3.0-or-later')
 depends=('gtk3' 'gtk-layer-shell' 'wayland' 'libxkbcommon' 'libinput' 'libevdev'
          'seatd' 'systemd' 'libdisplay-info' 'lcms2' 'libcanberra' 'libsm' 'libice'
-         'mate-desktop>=1.29.4' 'mate-session-manager>=1.29.0' 'libpulse' 'python-xlib'
-         'python-pyyaml' 'json-glib' 'xdg-desktop-portal-gtk')
+         'mate-desktop>=1.29.4' 'mate-session-manager>=1.29.0' 'libpulse'
+         'json-glib' 'xdg-desktop-portal-gtk')
 makedepends=('vala' 'meson' 'wayland-protocols')
 # The only python files are tests; I think we can skip these
 # makedepends+=('python-xlib' 'python-pyyaml')

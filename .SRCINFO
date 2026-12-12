@@ -24,8 +24,6 @@ pkgbase = polo
 	depends = mate-desktop>=1.29.4
 	depends = mate-session-manager>=1.29.0
 	depends = libpulse
-	depends = python-xlib
-	depends = python-pyyaml
 	depends = json-glib
 	depends = xdg-desktop-portal-gtk
 	optdepends = xdg-desktop-portal-wlr: screen sharing
