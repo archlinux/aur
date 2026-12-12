@@ -1,0 +1,19 @@
+pkgbase = lexim-git
+	pkgdesc = An LSP for QML that actually works, unlike qmlls
+	pkgver = r85.ee012bd
+	pkgrel = 1
+	url = https://github.com/soramanew/lexim
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = go
+	makedepends = git
+	makedepends = gcc
+	depends = glibc
+	provides = lexim
+	conflicts = lexim
+	options = !debug
+	source = lexim-git::git+https://github.com/soramanew/lexim.git
+	sha256sums = SKIP
+
+pkgname = lexim-git
