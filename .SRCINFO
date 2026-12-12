@@ -1,0 +1,22 @@
+pkgbase = r-multiplealignment
+	pkgdesc = Representation of multiple sequence alignments in Bioconductor
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://bioconductor.org/packages/MultipleAlignment
+	arch = any
+	license = Artistic-2.0
+	depends = r-biocgenerics
+	depends = r-biostrings
+	depends = r-iranges
+	depends = r-s4vectors
+	depends = r-seqinfo
+	optdepends = r-biocstyle
+	optdepends = r-knitr
+	optdepends = r-pwalign
+	optdepends = r-rmarkdown
+	optdepends = r-testthat
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/MultipleAlignment_1.0.0.tar.gz
+	md5sums = 4c9a4bacaf8239605d53de05cdaa544f
+	b2sums = d5d5fd219a2800491271baf5a4832f2daed99a1ad2dd347b9635307cff3d263f4089f63e53dc8f7b6d5c47706019165f9c2797511b179fcc711d7af87cf95a7f
+
+pkgname = r-multiplealignment
