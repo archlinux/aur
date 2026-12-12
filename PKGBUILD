@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=minfiData
-_pkgver=0.58.0
+_pkgver=0.60.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -15,8 +15,8 @@ depends=(
   r-minfi
 )
 source=("https://bioconductor.org/packages/release/data/experiment/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('968db10003339d810f5ec0b6a83a6531')
-b2sums=('3797e2152a739293d88108042879f08cd4b9b5bb5301ea5f7a1c284611cc7e83f35d38dcb1e94d981de438147cbce46a44c03a5f66b3c3d8c868237be26d41c1')
+md5sums=('6b4eaec9106ea57003c9f4e517417973')
+b2sums=('4c6d673846b16e76f0b717fb6cb7fab22dd19b0b2ed29d0a93f6db918fd66d34de4fee72cd407881a006c607f10b8647eb1b64dbd774e19fa2478e1034698451')
 
 build() {
   mkdir build
