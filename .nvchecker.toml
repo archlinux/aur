@@ -1,0 +1,5 @@
+# Meta's binary-info feed for the Linux x86_64 build; its version is pkgver as-is.
+[metavr-bin]
+source = "regex"
+url = "https://www.oculus.com/binary-info/26339444969052064/latest/"
+regex = '"version":\s*"([0-9.]+)"'
