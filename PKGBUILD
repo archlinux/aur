@@ -1,5 +1,5 @@
 pkgname=klc
-pkgver=1.0.3
+pkgver=1.0.4
 pkgrel=1
 pkgdesc='Fixes text typed in the wrong keyboard layout and common typos'
 arch=('any')
@@ -10,7 +10,7 @@ optdepends=('wl-clipboard: clipboard on Wayland without Klipper'
             'xclip: clipboard on X11'
             'libnotify: desktop notifications')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('76167c7f44569febf84a7991a7ca2e9fcf1cd1dc3aaeca2d451b35578e7a8107')
+sha256sums=('b36ef28e8e65c15288041aa050c30da4a9881834830423aa2578fc50d33e0763')
 
 package() {
   cd "$pkgname-$pkgver"
@@ -106,6 +106,7 @@ Icon=klc
 Terminal=false
 StartupNotify=false
 StartupWMClass=klc.qml
+X-KDE-Shortcuts=Meta+C
 Categories=Utility;TextTools;
 Keywords=keyboard;layout;spelling;typo;
 Keywords[ar]=keyboard;layout;spelling;لوحة المفاتيح;إملاء;أخطاء;
