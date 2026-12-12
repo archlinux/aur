@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=GEOmetadb
-_pkgver=1.74.0
+_pkgver=1.76.0
 pkgname=r-${_pkgname,,}
-pkgver=1.74.0
+pkgver=1.76.0
 pkgrel=1
 pkgdesc='A compilation of metadata from NCBI GEO'
 arch=('any')
@@ -23,7 +23,7 @@ optdepends=(
   r-wordcloud
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('edb100429f3c1f2660f5b543a2a0df83bb66e5cfea42eda663b22011f0129b33')
+sha256sums=('ecacdc6074cd7e74e2dca5f810094a496dc800acff198457a9ca0e0e69fc00e0')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
