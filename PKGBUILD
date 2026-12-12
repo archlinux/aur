@@ -2,13 +2,13 @@
 
 pkgbase=openmono-nerd
 pkgname=('ttf-openmono-nerd' 'woff2-openmono-nerd')
-pkgver=1.001
+pkgver=1.002
 pkgrel=1
 arch=('any')
 url="https://github.com/anomalyco/openmono"
 license=('OFL-1.1')
 source=("OpenMonoNerd-$pkgver.zip::https://github.com/anomalyco/openmono/releases/download/v$pkgver/OpenMonoNerd-$pkgver.zip")
-sha256sums=('1ce41fc09ec180244ecc1c15d01da2b755fe49128c47964b8a23e7631dc0e667')
+sha256sums=('77ecbe3fa29248543b679f8a9dbb16707074343dfe06fb42bd233fb5d11549ea')
 
 package_ttf-openmono-nerd() {
   pkgdesc="OpenMono monospace family with Nerd Fonts icons, for terminals"
