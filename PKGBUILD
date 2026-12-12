@@ -2,7 +2,7 @@
 
 _pkgname=stackslib
 pkgname=python-stackslib
-pkgver=1.1
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="UNO card game engine and multiplayer server"
 arch=('any')
@@ -11,7 +11,7 @@ license=('GPL-3.0-or-later')
 depends=('python' 'python-websockets')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-hatchling')
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('726232e03548ff7314a7d563db0808fac7366321d4f67714d7a704ca7c373e0b')
+sha256sums=('ac2341401daf5758d8877d325757ece22a036dd9b0de25bc82df06b4d7db7bbe')
 
 build() {
 	cd "$srcdir/${_pkgname}-${pkgver}"
