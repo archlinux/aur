@@ -1,6 +1,6 @@
 pkgbase = python-ftputil
 	pkgdesc = High-level FTP client library
-	pkgver = 5.1.0
+	pkgver = 5.2.0
 	pkgrel = 1
 	url = https://ftputil.sschwarzer.net/
 	changelog = announcements.txt
@@ -8,12 +8,13 @@ pkgbase = python-ftputil
 	license = BSD
 	checkdepends = python-pytest
 	checkdepends = python-freezegun
+	checkdepends = inetutils
 	makedepends = python-setuptools
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-wheel
 	depends = python
-	source = python-ftputil-5.1.0.tar.gz::https://files.pythonhosted.org/packages/source/f/ftputil/ftputil-5.0.4.tar.gz
-	sha256sums = e9e62d3fd307ef9c52e43b33fd92759fc94c04d8b5178f85f641b183906d4353
+	source = python-ftputil-5.2.0.tar.gz::https://files.pythonhosted.org/packages/source/f/ftputil/ftputil-5.2.0.tar.gz
+	sha256sums = d882ba51c5035cf8a8fb33240836075606d7629e456ac4bd0e80c0da381eef6d
 
 pkgname = python-ftputil

@@ -1,9 +1,12 @@
-# Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
+# Maintainer: Hash-AK <HashAKAUR [at] duck [dot] com>
+# Contributor: alhirzel (previous maintainer)
+# Contributor: cqzw555 <cqzw555@163.com>
+# Contributor: Luis Martinez <luis dot martinez at disroot dot org>
 # Contributor: Aaron DeVore <aaron.devore@gmail.com>
 
 pkgname=python-ftputil
 _pkg="${pkgname#python-}"
-pkgver=5.1.0
+pkgver=5.2.0
 pkgrel=1
 pkgdesc="High-level FTP client library"
 arch=('any')
@@ -11,10 +14,10 @@ url="https://ftputil.sschwarzer.net/"
 license=('BSD')
 depends=('python')
 makedepends=('python-setuptools' 'python-build' 'python-installer' 'python-wheel')
-checkdepends=('python-pytest' 'python-freezegun')
+checkdepends=('python-pytest' 'python-freezegun' 'inetutils')
 changelog=announcements.txt
 source=("$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/f/$_pkg/$_pkg-$pkgver.tar.gz")
-sha256sums=('e9e62d3fd307ef9c52e43b33fd92759fc94c04d8b5178f85f641b183906d4353')
+sha256sums=('d882ba51c5035cf8a8fb33240836075606d7629e456ac4bd0e80c0da381eef6d')
 
 prepare() {
 	## setup.py installs docs to an incorrect directory; exclude them
