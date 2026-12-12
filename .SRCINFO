@@ -1,0 +1,25 @@
+pkgbase = android-ndk-sbs
+	pkgdesc = Android NDK (Side by Side), latest
+	pkgver = 30_0
+	pkgrel = 1
+	url = https://developer.android.com/studio/index.html
+	arch = x86_64
+	license = LicenseRef-custom
+	depends = glibc
+	depends = libgcc
+	depends = zlib
+	depends = bash
+	optdepends = python: simpleperf and helper scripts
+	optdepends = perl: scan-build static analyzer
+	provides = android-sdk-ndk=30.0.16248370
+	provides = android-ndk-sbs-30.0.16248370
+	conflicts = android-ndk-sbs-30.0.16248370
+	options = !strip
+	options = !debug
+	options = staticlibs
+	source = https://dl.google.com/android/repository/android-ndk-r30-linux.zip
+	source = package.xml
+	sha256sums = 753611f410d002cfcd3f3dc2ef49aad532089d3180b436c060a90bf0fcb64df2
+	sha256sums = fe7263df3122ef5e99110c24006ab0928b8eebcb8088ae8a1caebef2073f4e3c
+
+pkgname = android-ndk-sbs

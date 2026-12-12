@@ -1,0 +1,6 @@
+src
+pkg
+*.zip
+*.zst
+*.tar
+*.log
