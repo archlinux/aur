@@ -1,6 +1,6 @@
 pkgbase = r-recountmethylation
 	pkgdesc = Access and analyze DNA methylation database compilations
-	pkgver = 1.22.0
+	pkgver = 1.24.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/recountmethylation
 	arch = any
@@ -28,7 +28,7 @@ pkgbase = r-recountmethylation
 	optdepends = r-minfidataepic
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/recountmethylation_1.22.0.tar.gz
-	sha256sums = 2482060cb82bc3ffc7e16759594f805f46a3430a8bdc2c55ab81bdcadd6ad132
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/recountmethylation_1.24.0.tar.gz
+	sha256sums = 8f86231e6e20d454decd32f95c937f4de6a959c26014a067e5dc2e43ba665e16
 
 pkgname = r-recountmethylation
