@@ -1,11 +1,13 @@
 pkgbase = animaple-git
 	pkgdesc = Anime streaming app — Flutter cross-platform client
-	pkgver = r23.5d8c54f
+	pkgver = 2.1.5.r0.gafcca6e
 	pkgrel = 1
+	epoch = 1
 	url = https://github.com/MapleProjects/AniMaple
 	arch = x86_64
 	license = MIT
 	makedepends = git
+	makedepends = fvm
 	makedepends = cmake
 	makedepends = ninja
 	makedepends = clang
