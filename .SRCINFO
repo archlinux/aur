@@ -1,15 +1,17 @@
 pkgbase = pseint-bin
 	pkgdesc = Tool to learn the basics of programming using a simple and intuitive pseudolanguage in Spanish
 	pkgver = 20250314
-	pkgrel = 2
+	pkgrel = 3
 	url = http://pseint.sourceforge.net
 	arch = x86_64
-	license = GPL2
+	license = GPL-2.0-only
 	makedepends = rsync
 	depends = wxwidgets-gtk3
+	depends = glu
+	provides = pseint
 	conflicts = pseint
 	noextract = creator.psz
-	source = pseint-20250314.tgz::https://cfhcable.dl.sourceforge.net/project/pseint/20250314/pseint-l64-20250314.tgz
+	source = pseint-20250314.tgz::https://downloads.sourceforge.net/project/pseint/20250314/pseint-l64-20250314.tgz
 	sha256sums = 871312634da8e1a0e45b0badbdcb8a0e67dbe51e4bf8cf5fe3ff37fd9817191b
 
 pkgname = pseint-bin
