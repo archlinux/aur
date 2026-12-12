@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=warden-bin
-pkgver=0.22.0
+pkgver=0.23.0
 pkgrel=1
 pkgdesc="Secure gateway connecting AI agents to enterprise systems"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/warden_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/warden_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('4676d21f063504108201440f17b5a3b9d6b7b10d17029a009a906493a76db7fd')
-sha256sums_aarch64=('f8c673cbb3bcd7f19d8957d87145e7f0e25836e73bb96d874aa9cf9ca882111d')
+sha256sums_x86_64=('2f1779d2504fd19ff3352dadc375f9a396e7c40b945ae79b340565a853af7cf7')
+sha256sums_aarch64=('0dbd9dbfc12f652be7b02de3ba1596a2585718f026089ec9572a2d2207176607')
 
 package() {
   install -Dm755 "warden" "${pkgdir}/usr/bin/warden"
