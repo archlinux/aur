@@ -1,5 +1,5 @@
 pkgname=giligili
-pkgver=0.1.12
+pkgver=0.1.13
 pkgrel=1
 pkgdesc='A native Bilibili desktop client'
 arch=(x86_64)
@@ -8,7 +8,7 @@ license=('MIT')
 depends=(gcc-libs glib-networking glib2 glibc libglvnd libxcb libxkbcommon libxkbcommon-x11 mesa mpv openssl wayland)
 makedepends=(fontconfig git rust)
 options=(!debug !lto !strip)
-source=("$pkgname::git+$url.git#commit=1851d7f6a31f9d66b8a060fb02fc4dbca61a5aef")
+source=("$pkgname::git+$url.git#commit=6f9539c3847488a466fb8b48b495cb6f4a02498a")
 sha256sums=(SKIP)
 _cargo_profile=dist
 
