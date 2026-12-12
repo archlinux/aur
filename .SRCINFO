@@ -1,6 +1,6 @@
 pkgbase = nythera-files-git
 	pkgdesc = Nythera Files native Wayland file manager
-	pkgver = 0.2.1
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/Nythera-Dev/Nythera-Files
 	arch = x86_64
@@ -46,7 +46,7 @@ pkgbase = nythera-files-git
 	optdepends = ripgrep: plain-text file content search
 	optdepends = ripgrep-all: extracted content search in supported files and archives
 	optdepends = pandoc: extended document content search
-	provides = nythera-files=0.2.1
+	provides = nythera-files=0.3.0
 	conflicts = nythera-files
 	options = !debug
 	source = nythera-files::git+https://github.com/Nythera-Dev/Nythera-Files.git#branch=testing
