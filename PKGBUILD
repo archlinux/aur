@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=surfaltr
-_pkgver=1.18.0
+_pkgver=1.20.0
 pkgname=r-${_pkgname,,}
-pkgver=1.18.0
+pkgver=1.20.0
 pkgrel=1
 pkgdesc='Rapid Comparison of Surface Protein Isoform Membrane Topologies Through surfaltr'
 arch=('any')
@@ -31,7 +31,7 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('f59187cecffd31dcc279eb74b6de3202cc61a0480dda681c9363e7db17cff21f')
+sha256sums=('d3b57c77e5eb71a58cb6d5f94c20e8df2c7e1c92a30f8ea71eea208a03925604')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
