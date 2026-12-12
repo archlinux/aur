@@ -1,8 +1,8 @@
 # Maintainer: Nythera Dev <https://github.com/Nythera-Dev>
-# nythera-revision: 53c3f9d84c083aa03fa6c46bd21569bf275b1fc2
+# nythera-revision: d806b92f52e36c7cbce25f158da8a7e01882b384
 _pkgname=nythera-lib
 pkgname=${_pkgname}-git
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Shared infrastructure for Nythera Shell and Files'
 arch=(x86_64)

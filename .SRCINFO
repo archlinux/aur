@@ -1,6 +1,6 @@
 pkgbase = nythera-lib-git
 	pkgdesc = Shared infrastructure for Nythera Shell and Files
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/Nythera-Dev/NytheraLib
 	arch = x86_64
@@ -44,7 +44,7 @@ pkgbase = nythera-lib-git
 	depends = tomlplusplus
 	depends = wayland
 	depends = zlib
-	provides = nythera-lib=0.4.0
+	provides = nythera-lib=0.5.0
 	provides = libnythera_lib.so
 	conflicts = nythera-lib
 	options = !debug
