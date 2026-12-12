@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=phantasus
-_pkgver=1.32.0
+_pkgver=1.34.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -51,8 +51,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('58fab5a3c5c66eebcbfc771417cc687a')
-b2sums=('174327e5aaef64c27bc45c7e29971dcb676268206f0663e5f514e201caa78d7669be38fe24a5ce98da2ec73c1c75b35a35fec0aec552afd267da3e737de543a6')
+md5sums=('d06930b92d6566e7be67e7dfd7446686')
+b2sums=('72dc75a1f41d1d70b31c3d40c0724a4aaadeaf017681c7c5230e18457a49b7c3d48bfc1d6cfb894334b5247b7519ec9f6af0f393dc202dbbd839f5f98a338f13')
 
 build() {
   mkdir build
