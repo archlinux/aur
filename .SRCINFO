@@ -1,0 +1,25 @@
+pkgbase = android-ndk-sbs-28
+	pkgdesc = Android NDK (Side by Side), version 28
+	pkgver = 28_2
+	pkgrel = 1
+	url = https://developer.android.com/studio/index.html
+	arch = x86_64
+	license = LicenseRef-custom
+	depends = glibc
+	depends = libgcc
+	depends = zlib
+	depends = bash
+	optdepends = python: simpleperf and helper scripts
+	optdepends = perl: scan-build static analyzer
+	provides = android-sdk-ndk=28.2.13676358
+	provides = android-ndk-sbs-28.2.13676358
+	conflicts = android-ndk-sbs-28.2.13676358
+	options = !strip
+	options = !debug
+	options = staticlibs
+	source = https://dl.google.com/android/repository/android-ndk-r28c-linux.zip
+	source = package.xml
+	sha256sums = dfb20d396df28ca02a8c708314b814a4d961dc9074f9a161932746f815aa552f
+	sha256sums = de7942c667fea2fa52d584d3460a2639b49e8a3c485a85a284f5b4182ea9ac84
+
+pkgname = android-ndk-sbs-28
