@@ -2,7 +2,7 @@
 
 pkgname=cnijfilter2-g3010
 pkgver=5.60
-pkgrel=2
+pkgrel=3
 pkgdesc='Canon PIXMA G3010/G4010 printer driver (G3410, G3411, G3415, G3510, G3515, G4410, G4411, G4510, G4511)'
 arch=('i686' 'x86_64')
 url='https://th.canon/en/support/PIXMA%20G3010/model'
