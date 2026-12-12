@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="TCP HTTP Load generator for linux"
 
-pkgver=0.13.2
+pkgver=0.14.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,7 +28,7 @@ conflicts=("${_appname}")
 options=(!strip)
 
 source=("${pkgname}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz")
-sha256sums=('971ff697bdaac860c2fee53944f05d22cdd1960339849287ae26499e0f5badaf')
+sha256sums=('1fa043acdc107c39d27f73b337fc2983f0950a0651997487a0954382cdf6dab0')
 
 
 build() {
