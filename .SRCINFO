@@ -1,0 +1,17 @@
+pkgbase = grft-bin
+	pkgdesc = Git-compatible command line built on the grft libraries (binary release)
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/kryptic-sh/grft
+	install = grft-bin.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = grft=0.1.1
+	conflicts = grft
+	source_x86_64 = grft-v0.1.1-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/grft/releases/download/v0.1.1/grft-v0.1.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = ac1fca8fcc9243e50b32d13db642faa761c916544de73efedd84e8f2f5a0d2f6
+	source_aarch64 = grft-v0.1.1-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/grft/releases/download/v0.1.1/grft-v0.1.1-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 0e70c598a320aac903703217b09dabba2a634c7e2928388c05c23734221f0202
+
+pkgname = grft-bin
