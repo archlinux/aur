@@ -1,3 +1,35 @@
+_set_initial_region() (
+    cd /etc/ukrainealarm-client || return 1
+    if [ -e .regions ]; then
+        return 0
+    fi
+    default_name=$(cat /usr/share/ukrainealarm-client/test-region-name) || return 1
+    if [ -e .region_name ] && [ "$(cat .region_name)" != "$default_name" ]; then
+        return 0
+    fi
+
+    # Publish the name first. The service can start once .regions exists.
+    umask 022
+    stage=$(mktemp -d .region-setup.XXXXXXXX) || return 1
+    trap 'rm -f -- "${stage:?}/name" "$stage/ids"; rmdir -- "$stage"' EXIT
+    printf '%s' "$default_name" > "$stage/name" || return 1
+    printf '%s' '0' > "$stage/ids" || return 1
+    if [ ! -e .region_name ]; then
+        ln -T -- "$stage/name" .region_name || return 1
+    fi
+    if ! ln -T -- "$stage/ids" .regions; then
+        if [ .region_name -ef "$stage/name" ]; then
+            rm -- .region_name
+        fi
+        return 1
+    fi
+)
+
 post_install() {
+    _set_initial_region || return 1
     printf '%s\n' 'sudo ukrainealarm-client reconfigure'
+}
+
+post_upgrade() {
+    _set_initial_region
 }

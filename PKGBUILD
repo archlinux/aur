@@ -38,6 +38,7 @@ prepare() {
 
 package() {
     cp -a etc usr "$pkgdir/"
+    printf '%s' 'Тестовий регіон' > "$pkgdir/usr/share/${pkgbase}/test-region-name"
     local service="$pkgdir/usr/lib/systemd/system/${pkgbase}.service"
     install -Dm644 "lib/systemd/system/${pkgbase}.service" "$service"
     sed -i '/^\[Unit\]$/a ConditionFileNotEmpty=/etc/ukrainealarm-client/.regions' "$service"
