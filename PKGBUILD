@@ -6,7 +6,7 @@ _folder_gpg="FOLDER14927774M"
 _driver_id="2FGYM"
 pkgname=dell-idractools
 pkgver=${_pkgver/-/.}
-pkgrel=3
+pkgrel=4
 pkgdesc="Dell iDRAC Tools (RACADM, VMCLI, IPMI Tool)"
 arch=('x86_64')
 url="https://www.dell.com/support/home/en-us/drivers/driversdetails?driverid=${_driver_id}"
