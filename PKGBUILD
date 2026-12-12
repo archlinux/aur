@@ -1,7 +1,7 @@
 # Maintainer: Damon Blais <damon.blais@gmail.com>
 
 pkgname=engined
-pkgver=0.3.7
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Local model door: one OpenAI-shaped endpoint that owns every inference container on the box"
 arch=('any')
@@ -20,15 +20,15 @@ optdepends=(
 install=engined.install
 # The release workflow builds this tarball once; nothing is built here.
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('abd9caec362753a08493ccab0749beb2fcf15918e06ab24ccc3a844e500ee217')
+sha256sums=('a9f8ecd69c395d817914fb6f5adc3c0bfd86971f92f3bac5e906466aa8ee9b1a')
 
 package() {
   cd "$pkgname-$pkgver"
   # main.js and the config UI's assets beside it, which it finds by relative path.
   install -d "$pkgdir/usr/lib/engined"
-  cp -r --no-preserve=ownership dist/. "$pkgdir/usr/lib/engined/"
+  cp -R --no-preserve=ownership dist/. "$pkgdir/usr/lib/engined/"
   install -Dm0644 deploy/Caddyfile.cursor "$pkgdir/usr/lib/engined/Caddyfile.cursor"
-  cp -r --no-preserve=ownership engines "$pkgdir/usr/lib/engined/engines"
+  cp -R --no-preserve=ownership engines "$pkgdir/usr/lib/engined/engines"
 
   # The CLI modes (--configsvc-url, --doctor, --hash-password) the install
   # message names run through this.
@@ -59,7 +59,7 @@ LAUNCHER
   install -Dm0644 config.example.toml "$pkgdir/usr/share/engined/config.example.toml"
   install -Dm0644 config.schema.json "$pkgdir/usr/share/engined/config.schema.json"
   install -Dm0644 HUMANS.md "$pkgdir/usr/share/doc/engined/HUMANS.md"
-  cp -r --no-preserve=ownership docs/. "$pkgdir/usr/share/doc/engined/"
+  cp -R --no-preserve=ownership docs/. "$pkgdir/usr/share/doc/engined/"
   install -Dm0644 LICENSE "$pkgdir/usr/share/licenses/engined/LICENSE"
   install -Dm0644 THIRD_PARTY_NOTICES.md "$pkgdir/usr/share/licenses/engined/THIRD_PARTY_NOTICES.md"
 }
