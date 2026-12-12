@@ -1,17 +1,19 @@
 # Maintainer: Praneeth Ashok Kumar <praneethashok14@gmail.com>
 pkgname=nexus-hub
 _pkgname=nexus
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
-pkgdesc="Productivity hub for KDE Plasma: multi-provider AI chat, system monitor, clipboard history, quick actions and automation"
+pkgdesc="Productivity hub for KDE Plasma: AI chat with tools, a top-of-screen notch with shelf, system monitor, clipboard history and automation"
 arch=('x86_64')
 url="https://github.com/praneethashok14/nexus-hub"
 license=('MIT')
-depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'dbus' 'xdg-utils' 'hicolor-icon-theme' 'gcc-libs' 'glibc')
+depends=('webkit2gtk-4.1' 'gtk3' 'gtk-layer-shell' 'libayatana-appindicator' 'dbus' 'xdg-utils' 'hicolor-icon-theme' 'gcc-libs' 'glibc')
 makedepends=('git' 'cargo' 'npm')
 optdepends=('kwallet: store API keys in KDE Wallet (or any Secret Service provider)'
             'ollama: run AI models locally'
             'plasma-workspace: Klipper clipboard history in the background, notifications'
+            'dolphin: Show in folder for Shelf items'
+            'networkmanager: network name in the Notch'
             'spectacle: screenshot quick actions'
             'konsole: terminal quick actions and pacman shortcuts'
             'kinfocenter: system information quick action'
