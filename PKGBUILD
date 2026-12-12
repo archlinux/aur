@@ -4,14 +4,15 @@
 pkgname=go-musicfox-bin
 _pkgname=go-musicfox
 pkgver=5.3.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Command-line Netease Cloud Music written in Go. (Precompiled version)'
 url='https://github.com/go-musicfox/go-musicfox'
 license=('GPL-3.0-or-later')
 arch=('x86_64' 'aarch64' 'armv7h')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}" "${_pkgname}-git")
-depends=('alsa-lib' 'flac1.3')
+depends=('alsa-lib' 'flac')
+makedepends=('patchelf')
 
 source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_amd64.zip")
 source_aarch64=("${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_arm64.zip")
@@ -29,6 +30,10 @@ declare -A _archmap=(
 
 _arch="${_archmap[$CARCH]}"
 options=(!strip !debug)
+
+prepare() {
+  patchelf --replace-needed libFLAC.so.8 libFLAC.so "${_pkgname}_${pkgver}_linux_${_arch}/musicfox"
+}
 
 package() {
   cd "${srcdir}/"

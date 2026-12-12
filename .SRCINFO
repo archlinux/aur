@@ -1,14 +1,15 @@
 pkgbase = go-musicfox-bin
 	pkgdesc = Command-line Netease Cloud Music written in Go. (Precompiled version)
 	pkgver = 5.3.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/go-musicfox/go-musicfox
 	arch = x86_64
 	arch = aarch64
 	arch = armv7h
 	license = GPL-3.0-or-later
+	makedepends = patchelf
 	depends = alsa-lib
-	depends = flac1.3
+	depends = flac
 	provides = go-musicfox
 	conflicts = go-musicfox
 	conflicts = go-musicfox-git
