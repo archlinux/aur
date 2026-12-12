@@ -1,6 +1,6 @@
 pkgbase = r-proactiv
 	pkgdesc = Estimate Promoter Activity from RNA-Seq data
-	pkgver = 1.22.0
+	pkgver = 1.24.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/proActiv
 	arch = any
@@ -29,8 +29,8 @@ pkgbase = r-proactiv
 	optdepends = r-rmarkdown
 	optdepends = r-rtsne
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/proActiv_1.22.0.tar.gz
-	md5sums = 95c51151a664d88bd4b72ce329216219
-	b2sums = ff4290926518b304393e48881c121fe3ad3d151b3e5ce25b21d7efae2ad235ac1bd20b850e8e6eb1d22582b09a8445bbe940a32c1881a813cdb65b7c24f31b59
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/proActiv_1.24.0.tar.gz
+	md5sums = 190b5fa85a593c001b8588a31bd36369
+	b2sums = f56cf7721b800a8f7c53e157e43db9f3d3199f4b4fd948f181e9c6491e288de215d0f32c586387efec107e87b4232c194a8f073ddcfdc6969915d6ca1f406f82
 
 pkgname = r-proactiv

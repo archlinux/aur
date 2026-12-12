@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=proActiv
-_pkgver=1.22.0
+_pkgver=1.24.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -38,8 +38,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('95c51151a664d88bd4b72ce329216219')
-b2sums=('ff4290926518b304393e48881c121fe3ad3d151b3e5ce25b21d7efae2ad235ac1bd20b850e8e6eb1d22582b09a8445bbe940a32c1881a813cdb65b7c24f31b59')
+md5sums=('190b5fa85a593c001b8588a31bd36369')
+b2sums=('f56cf7721b800a8f7c53e157e43db9f3d3199f4b4fd948f181e9c6491e288de215d0f32c586387efec107e87b4232c194a8f073ddcfdc6969915d6ca1f406f82')
 
 build() {
   mkdir build
