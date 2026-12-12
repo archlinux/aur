@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=debrowser
-_pkgver=1.40.0
+_pkgver=1.42.0
 pkgname=r-${_pkgname,,}
-pkgver=1.40.0
+pkgver=1.42.0
 pkgrel=1
 pkgdesc='Interactive Differential Expresion Analysis Browser'
 arch=('any')
@@ -15,6 +15,7 @@ depends=(
   r-annotationdbi
   r-apeglm
   r-ashr
+  r-bslib
   r-clusterprofiler
   r-colourpicker
   r-deseq2
@@ -27,6 +28,7 @@ depends=(
   r-gplots
   r-harman
   r-heatmaply
+  r-htmltools
   r-igraph
   r-iranges
   r-jsonlite
@@ -43,6 +45,7 @@ depends=(
   r-shinybs
   r-shinydashboard
   r-shinyjs
+  r-shinywidgets
   r-stringi
   r-summarizedexperiment
   r-sva
@@ -53,7 +56,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('0be5e15a02a06cd49790efbed812f1e921a1ccbded576685729c7b25d5983f51')
+sha256sums=('47509a56b232bcea55baab46a68755581d0ca612dea72bf86e7a093ca7f74ae8')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
