@@ -1,6 +1,6 @@
 pkgbase = r-bigmelon
 	pkgdesc = Illumina methylation array analysis for large experiments
-	pkgver = 1.38.0
+	pkgver = 1.40.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/bigmelon
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = r-bigmelon
 	optdepends = r-minfidata
 	optdepends = r-parallel
 	optdepends = r-runit
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/bigmelon_1.38.0.tar.gz
-	sha256sums = 6a97c9da2ea86c0efe97cac1df1b6939ad77b257f9f275e2b79e90b19999189b
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/bigmelon_1.40.0.tar.gz
+	sha256sums = b9d48dd8eadc1d2bb29395bfeb52ab76bc342fd1a1ba4163fae98e51feec925f
 
 pkgname = r-bigmelon
