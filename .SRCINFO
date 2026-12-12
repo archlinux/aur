@@ -1,7 +1,7 @@
 pkgbase = computer-use-linux-bin
 	pkgdesc = Linux desktop control over MCP — AT-SPI accessibility tree, multi-compositor window targeting (GNOME, KWin, Hyprland, i3, COSMIC), screencast portal screenshots, and ydotool input synthesis. Wayland-first, X11 best-effort.
 	pkgver = 0.7.68
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/agent-sh/computer-use-linux
 	install = computer-use-linux.install
 	arch = x86_64
@@ -11,6 +11,17 @@ pkgbase = computer-use-linux-bin
 	depends = at-spi2-core
 	depends = ydotool
 	optdepends = gnome-shell: GNOME Shell extension for window listing/focus
+	optdepends = grim: screenshots on wlroots compositors
+	optdepends = gnome-screenshot: screenshot fallback for background sessions
+	optdepends = wtype: text input on wlroots compositors
+	optdepends = xdotool: keyboard input on X11 sessions
+	optdepends = xorg-xprop: window PID hydration on X11
+	optdepends = wmctrl: window management on generic X11/EWMH
+	optdepends = kscreen: touchscreen rotation for scroll on KDE Wayland
+	optdepends = kconfig: KWin tablet settings for pen and touch input
+	optdepends = libnotify: completion notifications with COMPUTER_USE_LINUX_NOTIFY_ON_COMPLETE
+	optdepends = nodejs: the js REPL tools
+	optdepends = java-atk-wrapper-openjdk: accessibility for Java Swing apps, enabled with JAVA_TOOL_OPTIONS=-Djavax.accessibility.assistive_technologies=org.GNOME.Accessibility.AtkWrapper
 	options = !strip
 	options = !debug
 	source = computer-use-linux-0.7.68.tar.gz::https://github.com/agent-sh/computer-use-linux/archive/refs/tags/v0.7.68.tar.gz

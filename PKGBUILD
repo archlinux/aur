@@ -4,7 +4,7 @@
 pkgname=computer-use-linux-bin
 _pkgname=computer-use-linux
 pkgver=0.7.68
-pkgrel=1
+pkgrel=2
 pkgdesc='Linux desktop control over MCP — AT-SPI accessibility tree, multi-compositor window targeting (GNOME, KWin, Hyprland, i3, COSMIC), screencast portal screenshots, and ydotool input synthesis. Wayland-first, X11 best-effort.'
 arch=('x86_64' 'aarch64')
 url='https://github.com/agent-sh/computer-use-linux'
@@ -23,6 +23,17 @@ depends=(
 )
 optdepends=(
   'gnome-shell: GNOME Shell extension for window listing/focus'
+  'grim: screenshots on wlroots compositors'
+  'gnome-screenshot: screenshot fallback for background sessions'
+  'wtype: text input on wlroots compositors'
+  'xdotool: keyboard input on X11 sessions'
+  'xorg-xprop: window PID hydration on X11'
+  'wmctrl: window management on generic X11/EWMH'
+  'kscreen: touchscreen rotation for scroll on KDE Wayland'
+  'kconfig: KWin tablet settings for pen and touch input'
+  'libnotify: completion notifications with COMPUTER_USE_LINUX_NOTIFY_ON_COMPLETE'
+  'nodejs: the js REPL tools'
+  'java-atk-wrapper-openjdk: accessibility for Java Swing apps, enabled with JAVA_TOOL_OPTIONS=-Djavax.accessibility.assistive_technologies=org.GNOME.Accessibility.AtkWrapper'
 )
 install="${_pkgname}.install"
 
