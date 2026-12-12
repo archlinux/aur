@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=txdbmaker
-_pkgver=1.4.2
+_pkgver=1.9.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -25,23 +25,31 @@ depends=(
   r-rsqlite
   r-rtracklayer
   r-s4vectors
+  r-seqinfo
   r-ucsc.utils
 )
 checkdepends=(
+  r-genomeinfodbdata
   r-rmariadb
   r-runit
 )
 optdepends=(
   r-biocstyle
   r-ensembldb
+  r-genomeinfodbdata
   r-knitr
-  r-mirbase.db
   r-rmariadb
   r-runit
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('5f78e3991369ce8e5cc868069550f40a')
-b2sums=('654e6310cbd9bf4514a0e61fe0b1c31fe1b61472a6962d5319be8741029db1104f1b05d595b1d52ce67a01cff27d06e9463558defcc4bf0f91183dc787cc78bd')
+md5sums=('5cd2c8231a561e04d2238faf0eda5d47')
+b2sums=('2dbac781458078e24c3f9c3ff73eddc0274e5743b247e2d71ebbfcbc18d87c75ebcf72ab427959a7ced3a2995e7320751d6b1425b9cccbe0b3cf75f9ae187864')
+
+prepare() {
+  # These tests download from Ensembl and UCSC, which the build chroot cannot reach
+  rm "$_pkgname/inst/unitTests/test_makeTxDbFromBiomart.R"
+  rm "$_pkgname/inst/unitTests/test_makeTxDbFromUCSC.R"
+}
 
 build() {
   mkdir build
