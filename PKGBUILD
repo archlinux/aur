@@ -29,8 +29,8 @@
 
 pkgname=kahawai-gstreamer
 pkgver=1.28.9
-pkgrel=2
-_kahawai=0.0.27-rc.1
+pkgrel=3
+_kahawai=0.0.28-rc.1
 _prefix=/opt/kahawai-gstreamer
 pkgdesc="GStreamer with Kahawai's patches, isolated in /opt/kahawai-gstreamer"
 arch=(x86_64 aarch64)
@@ -86,7 +86,7 @@ source=(
 )
 sha256sums=('6f4074f5bdd071a074220a3642b5861410aa6929c179d903feff4af82d9a05d7'
             'e49ff884f5736a4123cd9a988112f5077c7448dacf74b9390c92d45b67a085a1'
-            '7d9344edb4bbc92609ae30d744317ee2e8c6a9502b030dfdc712d8bf494afaf6'
+            '739f1a56bb6f73351fd83bd245f87582f531e226d1f6475584c13aec81216a4d'
             'ae3fa961395406d8309f7d493a28c084e6350e639b009203d8bee59ef02f2086'
             '03e0c90ec30da621709fd3a645c3de1cfe528780fb4773686e15dcd3067422ae')
 
