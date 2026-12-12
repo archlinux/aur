@@ -1,7 +1,7 @@
 pkgbase = python-asynctools
 	pkgdesc = Python asynchronous tools.
-	pkgver = 0.2.2
-	pkgrel = 2
+	pkgver = 0.2.3.1
+	pkgrel = 1
 	url = https://pypi.org/project/python-asynctools
 	arch = any
 	license = MIT
@@ -16,7 +16,7 @@ pkgbase = python-asynctools
 	provides = python-asynctools
 	conflicts = python-asynctools
 	options = !strip
-	source = python_asynctools-0.2.2.tar.gz::https://files.pythonhosted.org/packages/source/p/python_asynctools/python_asynctools-0.2.2.tar.gz
-	sha256sums = ced033582186a242136a43c757d942b6b71a01997457d5a602f8161d4715865b
+	source = python_asynctools-0.2.3.1.tar.gz::https://files.pythonhosted.org/packages/source/p/python_asynctools/python_asynctools-0.2.3.1.tar.gz
+	sha256sums = 63a24697199dc60c4e218f529263ceda2d05c9650fc051be8a50d61420cc6d56
 
 pkgname = python-asynctools
