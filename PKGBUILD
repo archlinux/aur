@@ -1,6 +1,6 @@
 epoch=1
 pkgname=osu-radio-git
-pkgver=0.r10
+pkgver=0.r11
 pkgrel=1
 pkgdesc='Desktop music player for local osu! libraries (development version)'
 arch=('x86_64')
@@ -15,7 +15,10 @@ options=('!lto' '!debug')
 source=("osu-radio::git+$url.git#branch=dev")
 sha256sums=('SKIP')
 
-
+pkgver() {
+  cd "$srcdir/osu-radio"
+  printf '0.r11.%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
 
 build() {
   cd "$srcdir/osu-radio"
