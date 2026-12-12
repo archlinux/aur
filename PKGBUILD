@@ -6,7 +6,7 @@ _folder_gpg="FOLDER14927774M"
 _driver_id="2FGYM"
 pkgname=dell-idractools
 pkgver=${_pkgver/-/.}
-pkgrel=4
+pkgrel=5
 pkgdesc="Dell iDRAC Tools (RACADM, VMCLI, IPMI Tool)"
 arch=('x86_64')
 url="https://www.dell.com/support/home/en-us/drivers/driversdetails?driverid=${_driver_id}"
@@ -19,7 +19,7 @@ source=("https://dl.dell.com/${_folder_gpg}/1/Dell-iDRACTools-Web-LX-${_pkgver}_
         LICENSE)
 sha256sums=('SKIP'
             '17ef224d5cb4b646b87dbb4bff3f4f5af901bc7e3589f0f27142caa0b4a130b0'
-            '9bc2344836f09db9c0a9b7d1faa06ee59b6b77b5fff75ea2e607f71bd1a29f4e')
+            'b5b881bb6dc37eac319dcd4f7be4b78fefdd9a5c1d81d2f5fb2671c1c76f4d8b')
 validpgpkeys=("42550ABD1E80D7C1BC0BAD851285491434D8786F")
 
 # dl.dell.com doesn't like cURL

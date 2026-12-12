@@ -1,7 +1,7 @@
 pkgbase = dell-idractools
 	pkgdesc = Dell iDRAC Tools (RACADM, VMCLI, IPMI Tool)
 	pkgver = 11.4.2.0.1990
-	pkgrel = 4
+	pkgrel = 5
 	url = https://www.dell.com/support/home/en-us/drivers/driversdetails?driverid=2FGYM
 	install = dell-idractools.install
 	arch = x86_64
@@ -15,6 +15,6 @@ pkgbase = dell-idractools
 	validpgpkeys = 42550ABD1E80D7C1BC0BAD851285491434D8786F
 	sha256sums = SKIP
 	sha256sums = 17ef224d5cb4b646b87dbb4bff3f4f5af901bc7e3589f0f27142caa0b4a130b0
-	sha256sums = 9bc2344836f09db9c0a9b7d1faa06ee59b6b77b5fff75ea2e607f71bd1a29f4e
+	sha256sums = b5b881bb6dc37eac319dcd4f7be4b78fefdd9a5c1d81d2f5fb2671c1c76f4d8b
 
 pkgname = dell-idractools
