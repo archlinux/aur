@@ -1,12 +1,18 @@
 pkgbase = chibi-cli-bin
-	pkgdesc = Chibi for AniList - A lightweight anime & manga tracker CLI app powered by AniList.
-	pkgver = 1.2.1
+	pkgdesc = Chibi for AniList, an agent ready anime and manga tracker CLI.
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://chibi-cli.pages.dev/
+	license = GPL-3.0-only
+	depends = glibc
+	conflicts = chibi
+	conflicts = chibi-cli-git
+	provides = chibi
+	arch = aarch64
+	source_aarch64 = chibi-cli-bin_2.0.0_aarch64.tar.gz::https://github.com/CosmicPredator/chibi-cli/releases/download/v2.0.0/chibi_2.0.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 6765ae50dcd7d02d85fd3fb1041ac333779b238a69ecd69d25f1ef98c9d57a58
 	arch = x86_64
-	license = GPL3
-	options = !debug
-	source = https://github.com/CosmicPredator/chibi-cli/releases/download/1.2.1/chibi_1.2.1_amd64.deb
-	sha256sums = SKIP
-
+	source_x86_64 = chibi-cli-bin_2.0.0_x86_64.tar.gz::https://github.com/CosmicPredator/chibi-cli/releases/download/v2.0.0/chibi_2.0.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 66bc8ede572d71883f8a022a648945c5c1bd0d67f13f374b7c538294ed147644
+	
 pkgname = chibi-cli-bin
