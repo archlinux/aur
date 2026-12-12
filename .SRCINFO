@@ -1,14 +1,14 @@
 pkgbase = rosec-provider-protonpass-bin
 	pkgdesc = Proton Pass read-only provider for rosec (prebuilt)
-	pkgver = 0.2.0
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/jmylchreest/rosec
 	arch = any
 	license = GPL-3.0-or-later
-	depends = rosec>=0.2.0
+	depends = rosec>=0.2.2
 	provides = rosec-provider-protonpass
 	conflicts = rosec-provider-protonpass
-	source = rosec-provider-protonpass-0.2.0.wasm.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.2.0/rosec-provider-protonpass-0.2.0.wasm.tar.gz
-	sha256sums = 7a44747c8650fc2d0895fedccd1cdac9d92f98a83d1734f0b0ec5e9fa14a5de2
+	source = rosec-provider-protonpass-0.2.2.wasm.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.2.2/rosec-provider-protonpass-0.2.2.wasm.tar.gz
+	sha256sums = 6a96008dbf0cf80e915d8e8dbfc4890c9f4dead1aa1ced54079711381875c8b0
 
 pkgname = rosec-provider-protonpass-bin
