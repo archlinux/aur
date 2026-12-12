@@ -1,6 +1,6 @@
 pkgbase = python-firecrawl-py
 	pkgdesc = Python SDK for Firecrawl API
-	pkgver = 4.60.0
+	pkgver = 4.61.0
 	pkgrel = 1
 	url = https://github.com/mendableai/firecrawl
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = python-firecrawl-py
 	depends = python-pydantic
 	depends = python-requests
 	depends = python-websockets
-	source = firecrawl-py-4.60.0.tar.gz::https://files.pythonhosted.org/packages/source/f/firecrawl-py/firecrawl_py-4.60.0.tar.gz
-	sha256sums = 87598e2378eefb5792dfa26660c4c3f8f2309813f9f794f0198db164eb006010
+	source = firecrawl-py-4.61.0.tar.gz::https://files.pythonhosted.org/packages/source/f/firecrawl-py/firecrawl_py-4.61.0.tar.gz
+	sha256sums = eabafc1136c880adc24194cde477c6af7f027139dd5dd9908002adbcf43245f7
 
 pkgname = python-firecrawl-py
