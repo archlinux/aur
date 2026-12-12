@@ -1,0 +1,20 @@
+pkgbase = steam-controller-calibration-git
+	pkgdesc = Steam Controller Sticks Calibration Tool
+	pkgver = 1.2.0.r1.g1136cdb
+	pkgrel = 1
+	url = https://github.com/omltcat/steam-controller-calibration
+	arch = any
+	license = AGPL-3.0-or-later
+	makedepends = gendesk
+	makedepends = git
+	depends = python
+	depends = python-pysdl3
+	depends = sdl3
+	depends = hicolor-icon-theme
+	depends = bash
+	provides = steam-controller-calibration
+	conflicts = steam-controller-calibration
+	source = steam-controller-calibration::git+https://github.com/omltcat/steam-controller-calibration.git
+	sha256sums = SKIP
+
+pkgname = steam-controller-calibration-git
