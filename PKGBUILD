@@ -1,6 +1,6 @@
 # Maintainer: Marcel W. Wysocki <maci.stgn@gmail.com>
 pkgname=appattic-qt
-pkgver=3.6.0
+pkgver=3.8.0
 pkgrel=1
 pkgdesc="Leftovers, stale apps, unused packages, and disk usage"
 arch=('x86_64')
@@ -15,20 +15,20 @@ conflicts=('appattic-bin')
 options=('!buildflags')
 source=(
   "appattic-${pkgver}.tar.gz::https://github.com/maci0/appattic/archive/refs/tags/v${pkgver}.tar.gz"
-  "https://ziglang.org/download/0.17.0/zig-x86_64-linux-0.17.0.tar.xz"
+  "https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz"
   "https://github.com/bytecodealliance/wasmtime/releases/download/v28.0.0/wasmtime-v28.0.0-x86_64-linux-c-api.tar.xz"
 )
 sha256sums=(
-  '2ab4bedc3e9a2aef72759ac4515d4bb6f139925564e6b7e3b835814664cfb301'
-  '1cbe9df9f27e6b78d14ccbca43b6703a404ef79ef1c463de901d7f088d4e2026'
+  'b83c8da2a57ca4c0b71f85cb222adc24b354a2acaea0d95108e8b8109c5c6278'
+  '3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a'
   '23f282f333f07ec82a838928cbc86355cc4978c3618080d1a2e5714fec8411bf'
 )
 
 build() {
-  # .zig-version is 0.17.0 and the Wasmtime C API pin is v28.0.0. Neither is
+  # .zig-version is 0.17.1 and the Wasmtime C API pin is v28.0.0. Neither is
   # the distro package, and the link script rejects a different zig.
   unset CPPFLAGS CFLAGS CXXFLAGS LDFLAGS
-  export PATH="${srcdir}/zig-x86_64-linux-0.17.0:${PATH}"
+  export PATH="${srcdir}/zig-x86_64-linux-0.17.1:${PATH}"
   export WASMTIME_DIR="${srcdir}/wasmtime-v28.0.0-x86_64-linux-c-api"
   cd "appattic-${pkgver}"
   rm -rf ui/linux-qt/build-release
