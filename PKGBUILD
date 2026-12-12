@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=doubletrouble
-_pkgver=1.12.0
+_pkgver=1.14.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -32,8 +32,8 @@ optdepends=(
   r-txdbmaker
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('f2ada0824b8efff20dba0ef7bc4a765f')
-b2sums=('7875d57de8d941197ee55d58c708e601ea5f6f5f3c1420345a37af8eaa195d32943e5c1be1663e9c00f0e5fad2b4409b2f2c813f159bb8f317ba8e6cbe77ddd4')
+md5sums=('30815e4a24e3a1439acf89672c5a1ef5')
+b2sums=('f7bf78dae88dcaac9ca7b6266742ad80b0acabcbd6e920caaec90b39f093dea8e390e2223e99e6f93257a317a512e68fcbf4c3fbdc1074a447a4d4d9d5538ed7')
 
 build() {
   mkdir build
