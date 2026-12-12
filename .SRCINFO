@@ -1,6 +1,6 @@
 pkgbase = prot-desktop
 	pkgdesc = prot desktop app for managing development servers
-	pkgver = 0.2.1
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/terastal-hq/prot
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = prot-desktop
 	depends = gtk3
 	options = !lto
 	options = !debug
-	source = prot-desktop-0.2.1.tar.gz::https://github.com/terastal-hq/prot/archive/refs/tags/v0.2.1.tar.gz
-	sha256sums = 8681ab4cacde3a8cd919f8c11ae918a104bfd04a9b34a189c1de2b8eceb35fae
+	source = prot-desktop-0.3.0.tar.gz::https://github.com/terastal-hq/prot/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = 2384e14761da2179e2dd74961aca0ae39f05dde0029788f3d513a177b48eff25
 
 pkgname = prot-desktop
