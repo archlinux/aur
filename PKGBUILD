@@ -1,7 +1,7 @@
 # Maintainer: oysterAV contributors
 # shellcheck disable=SC2034
 pkgname=oysterav
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=1
 pkgdesc="Linux security orchestrator: oyst-cli backend + oysterAV GTK4 GUI"
 arch=('any')
@@ -28,13 +28,15 @@ optdepends=(
   'inotify-tools: maldet real-time monitoring'
   'fail2ban: SSH brute-force protection'
   'ufw: firewall tab (or firewalld)'
+  'opensnitch: Apps going online (which apps may connect out)'
+  'python-grpcio: read OpenSnitch rules (opensnitch pulls it in)'
   'pacman-contrib: checks waiting updates against the package servers'
   'yara: extra Linux malware rules (oyst-cli yara on)'
   'bubblewrap: open downloaded apps and scripts in a sandbox (oyst-cli sandbox run)'
   'uq: security tile and Settings page in the uQ desktop'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('29d411770230e1874589de37c82010a9b1147b9fb93c22fe2dce7d6823963a51')
+sha256sums=('d7cdcc2e3b9b21018f08d7d68550dd495716c962b8171a85ff8a35b37feb33c8')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 

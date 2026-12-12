@@ -1,6 +1,6 @@
 pkgbase = oysterav
 	pkgdesc = Linux security orchestrator: oyst-cli backend + oysterAV GTK4 GUI
-	pkgver = 0.21.0
+	pkgver = 0.22.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/oysterAV
 	arch = any
@@ -26,12 +26,14 @@ pkgbase = oysterav
 	optdepends = inotify-tools: maldet real-time monitoring
 	optdepends = fail2ban: SSH brute-force protection
 	optdepends = ufw: firewall tab (or firewalld)
+	optdepends = opensnitch: Apps going online (which apps may connect out)
+	optdepends = python-grpcio: read OpenSnitch rules (opensnitch pulls it in)
 	optdepends = pacman-contrib: checks waiting updates against the package servers
 	optdepends = yara: extra Linux malware rules (oyst-cli yara on)
 	optdepends = bubblewrap: open downloaded apps and scripts in a sandbox (oyst-cli sandbox run)
 	optdepends = uq: security tile and Settings page in the uQ desktop
 	conflicts = uq<0.3.41
-	source = oysterav-0.21.0.tar.gz::https://github.com/asafelobotomy/oysterAV/archive/refs/tags/v0.21.0.tar.gz
-	sha256sums = 29d411770230e1874589de37c82010a9b1147b9fb93c22fe2dce7d6823963a51
+	source = oysterav-0.22.0.tar.gz::https://github.com/asafelobotomy/oysterAV/archive/refs/tags/v0.22.0.tar.gz
+	sha256sums = d7cdcc2e3b9b21018f08d7d68550dd495716c962b8171a85ff8a35b37feb33c8
 
 pkgname = oysterav
