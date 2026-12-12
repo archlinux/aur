@@ -1,0 +1,17 @@
+pkgbase = python-refuse
+	pkgdesc = Cross-platform Python bindings for FUSE (libfuse 2) based on ctypes, a fork of fusepy
+	pkgver = 0.0.4
+	pkgrel = 1
+	url = https://github.com/pleiszenburg/refuse
+	arch = any
+	license = ISC
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = fuse2
+	source = https://files.pythonhosted.org/packages/source/r/refuse/refuse-0.0.4.tar.gz
+	sha256sums = b760e0711b3ed3b00621ce2ffead8f1bb838ffc66df559a64b46d74e2636e69a
+
+pkgname = python-refuse
