@@ -2,7 +2,7 @@
 # Co-Maintainer: William Tang <galaxyking0419@gmail.com>
 
 pkgname=adp-desktop-sdk
-pkgver=6.3.34
+pkgver=6.4.14
 pkgrel=1
 pkgdesc='ADP Desktop SDK'
 arch=('x86_64')
@@ -29,7 +29,7 @@ depends=(
 
 DLAGENTS+=('manual::/usr/bin/echo \ \ Note: Please download the package manually from the official website')
 source=("manual://adp-desktop-sdk.zip")
-b2sums=('390bcffbca2c16f4bc8ba85844405f45c13b58c1efa1a5652431f4fb3919fef8e2812132d2ea172d918f3fb0e5be4c3a7b52bacb3f9241970b146d13a19e793d')
+b2sums=('482e04a9b7114583e69ba6113d84943bb3adfebe3ad8d9a704cc82e9995c36145ba08dd1b2faa7b973a49c9654c1924bb70c30f60e1c0ff7b071ff1e9edd68de')
 
 options=(!strip)
 
