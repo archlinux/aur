@@ -1,0 +1,15 @@
+pkgbase = zeromouse-cursor-theme-git
+	pkgdesc = High-visibility neon XCursor theme for people with low vision
+	pkgver = r1.0000000
+	pkgrel = 1
+	url = https://github.com/ZeroDot1/ZeroMouse
+	arch = any
+	license = AGPL-3.0-or-later
+	makedepends = git
+	provides = zeromouse-cursor-theme
+	conflicts = zeromouse-cursor-theme
+	options = !strip
+	source = git+https://github.com/ZeroDot1/ZeroMouse.git
+	sha256sums = SKIP
+
+pkgname = zeromouse-cursor-theme-git
