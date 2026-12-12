@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=mia
-_pkgver=1.20.0
+_pkgver=1.22.1
 pkgname=r-${_pkgname,,}
-pkgver=1.20.0
+pkgver=1.22.1
 pkgrel=1
 pkgdesc='Microbiome analysis'
 arch=('x86_64')
@@ -27,6 +27,7 @@ depends=(
   r-matrixgenerics
   r-multiassayexperiment
   r-rcpp
+  r-rdpack
   r-rlang
   r-s4vectors
   r-scater
@@ -62,7 +63,7 @@ optdepends=(
   r-yaml
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('4bfd53ffb5c9944f982d8acb95d61c5df04055cd97e03a968613b5aa6a4ef284')
+sha256sums=('fef93955c6a864087d10fda7532451f923d908b3e391c8675c896dfa4b3f6882')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

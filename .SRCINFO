@@ -1,6 +1,6 @@
 pkgbase = r-mia
 	pkgdesc = Microbiome analysis
-	pkgver = 1.20.0
+	pkgver = 1.22.1
 	pkgrel = 1
 	url = https://bioconductor.org/packages/mia
 	arch = x86_64
@@ -22,6 +22,7 @@ pkgbase = r-mia
 	depends = r-matrixgenerics
 	depends = r-multiassayexperiment
 	depends = r-rcpp
+	depends = r-rdpack
 	depends = r-rlang
 	depends = r-s4vectors
 	depends = r-scater
@@ -53,7 +54,7 @@ pkgbase = r-mia
 	optdepends = r-topicdoc
 	optdepends = r-topicmodels
 	optdepends = r-yaml
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/mia_1.20.0.tar.gz
-	sha256sums = 4bfd53ffb5c9944f982d8acb95d61c5df04055cd97e03a968613b5aa6a4ef284
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/mia_1.22.1.tar.gz
+	sha256sums = fef93955c6a864087d10fda7532451f923d908b3e391c8675c896dfa4b3f6882
 
 pkgname = r-mia
