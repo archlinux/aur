@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=scDblFinder
-_pkgver=1.26.9
+_pkgver=1.28.1
 pkgname=r-${_pkgname,,}
-pkgver=1.26.9
+pkgver=1.28.1
 pkgrel=1
 pkgdesc='scDblFinder'
 arch=('any')
@@ -46,7 +46,7 @@ optdepends=(
   r-viridislite
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('8d09ea9982f0785d7e05989e3767f6daf56b32df2c4ba1a02a6e2e23740385f0')
+sha256sums=('1f23338e67ef5cb46a5667051a00eda62d3036e760aa8e643a614c985b9b4719')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
