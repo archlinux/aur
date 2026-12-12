@@ -1,7 +1,7 @@
 # Maintainer: kregonia <jiangchenglu2004@gmail.com>
 
 pkgname=babry-bin
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Smart boundary-aware screenshot tool with a graphical workbench for Linux Wayland and X11"
 arch=('x86_64')
@@ -17,7 +17,7 @@ provides=('babry')
 conflicts=('babry')
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/babry-amd64-linux-v${pkgver}.tar.gz")
-sha256sums_x86_64=('2c53caf86d47d0a6262efbc96ee0f95ccc6507e2d5e921117743801d798b8a80')
+sha256sums_x86_64=('74e3bf709648111b363fcd9bb171f40fc673558639c6200e0fe81d92bd9db51d')
 
 package() {
     local dist="${srcdir}/babry-amd64-linux-v${pkgver}"
