@@ -1,6 +1,6 @@
 # Maintainer: Nauris Steins <me@naurissteins.com>
 pkgname=matuwall
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Fast and lightweight wallpaper picker for Wayland"
 arch=('x86_64')
@@ -16,7 +16,7 @@ optdepends=(
 )
 conflicts=('matuwall-bin' 'matuwall-git')
 source=("$pkgname-$pkgver.tar.xz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.xz")
-sha256sums=('25706b5962e62a35fa9c9af4f81bfc2e114dba6122c486e37aa6436381d80396')
+sha256sums=('901bba77b18f082215de692786f5e1c0c1f5b466060a75519128d79bd4530401')
 
 build() {
   cd "$pkgname-$pkgver"
