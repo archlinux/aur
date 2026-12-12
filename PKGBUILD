@@ -2,7 +2,7 @@
 
 pkgname=python-crewai-core
 _pkgname=crewai_core
-pkgver=1.15.51
+pkgver=1.15.52
 pkgrel=1
 pkgdesc="Shared utilities for CrewAI: version, paths, user-data, telemetry, printer"
 arch=('any')
@@ -41,7 +41,7 @@ optdepends=(
 _archive="crewAI-$pkgver"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz"
         'test_lock_store.py')
-sha256sums=('25958f08d1bde58095f243fab9a14adba11b67f4b6e669ef4b1661b4c869a456'
+sha256sums=('0eea050e757e0142ccba1d0b59b4a468c5e225b47f74ae6b39e1ce64a6484441'
             'cc1979d4babc95f3461490e30a82384039110fea6d0ccf4bc7c7ef3d36a8bbcb')
 
 prepare() {
