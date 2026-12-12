@@ -1,18 +1,17 @@
 # Maintainer: broisnees <https://github.com/panelab>
-# The AUR's a1edit-bin. The release job (.github/workflows/build.yml) updates
-# pkgver and the checksums here and pushes it to the AUR.
+# Written by bin/package-manifests in https://github.com/panelab/a1edit; the release job pushes it here.
 
 pkgname=a1edit-bin
 pkgver=0.0.1beta
 pkgrel=1
-_tag=${pkgver/beta/-beta}
+_tag=0.0.1-beta
 pkgdesc='GPU-rendered non-linear video editor with a multitrack timeline, color grading and an audio mixer'
 arch=('x86_64' 'aarch64')
 url='https://github.com/panelab/a1edit'
 license=('MIT')
 depends=('glibc' 'libglvnd' 'fontconfig' 'freetype2' 'libxkbcommon' 'libx11' 'glib2'
-         'dbus' 'libva' 'libdrm' 'vulkan-icd-loader' 'libxcb' 'hicolor-icon-theme'
-         'shared-mime-info' 'desktop-file-utils')
+         'dbus' 'libva' 'libdrm' 'vulkan-icd-loader' 'libxcb' 'hicolor-icon-theme' 'shared-mime-info'
+         'desktop-file-utils')
 optdepends=('pipewire: audio playback and recording through PipeWire'
             'noto-fonts: the interface font')
 provides=('a1edit')
