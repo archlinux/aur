@@ -1,0 +1,32 @@
+pkgbase = keydex-wayland-bin
+	pkgdesc = Keyboard-driven pointer navigation and Vim-style text selection for Hyprland and Sway
+	pkgver = 2.0.0rc.1
+	pkgrel = 1
+	url = https://github.com/command-z-z/keydex
+	arch = x86_64
+	license = MIT
+	depends = at-spi2-core
+	depends = cairo
+	depends = glib2
+	depends = glibc>=2.39
+	depends = libgcc
+	depends = libxkbcommon
+	optdepends = hyprland: monitor and window detection with hyprctl, as an alternative to Sway
+	optdepends = sway: monitor and window detection with swaymsg, as an alternative to Hyprland
+	optdepends = grim: screenshots for visual hints and Vim mode
+	optdepends = tesseract: text recognition for hints and Vim mode
+	optdepends = tesseract-data-chi_sim: Simplified Chinese OCR
+	optdepends = tesseract-data-eng: English OCR
+	optdepends = wl-clipboard: copy and paste in Vim mode
+	optdepends = wtype: editing text in the focused application
+	optdepends = libnotify: optional desktop notifications via notify-send hooks
+	provides = keydex-wayland=2.0.0rc.1
+	conflicts = keydex-wayland
+	conflicts = keydex-bin
+	conflicts = keydex
+	options = !strip
+	options = !debug
+	source = https://github.com/command-z-z/keydex/releases/download/v2.0.0-rc.1/keydex-2.0.0-rc.1-linux-x86_64.tar.gz
+	sha256sums = b3a9b189e574da2f3b3d8d38373532a350cd7bf629933bf2c486571ebfe89bb0
+
+pkgname = keydex-wayland-bin
