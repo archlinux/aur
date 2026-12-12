@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=recoup
-_pkgver=1.40.0
+_pkgver=1.42.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -41,8 +41,8 @@ optdepends=(
   r-zoo
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('21fad17fb247a8c3af890dab6076a589')
-b2sums=('c8d309ddd111080ec039e4af4b7037bab091506034afb5de1e3a0faa7b566e98dd3e18a2c85ae42d616404276a7c867b76d3177e8985fcf029caaea33ab062df')
+md5sums=('18c3fc743c321ef755cb81d769e5cb95')
+b2sums=('41b63bf23314d61ef81f425ca53dc1b5ebadf3aeefd723b6d490471bf7c5a909c835b5d680e1dbe770d2a361f86640d746e56ca7624f8b5da7aac11ae804fc50')
 
 build() {
   mkdir build
