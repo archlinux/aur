@@ -1,6 +1,6 @@
 pkgbase = term-llm-bin
 	pkgdesc = Multipurpose LLM tool for the terminal
-	pkgver = 0.9.143
+	pkgver = 0.9.145
 	pkgrel = 1
 	url = https://github.com/term-llm/term-llm
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = term-llm-bin
 	provides = term-llm
 	conflicts = term-llm
 	options = !debug
-	source_x86_64 = term-llm-bin-0.9.143-x86_64.tar.gz::https://github.com/term-llm/term-llm/releases/download/v0.9.143/term-llm_0.9.143_linux_amd64.tar.gz
-	sha256sums_x86_64 = dbc0da3c7ae4540758ea82362f64634cc9f173d9a7d4db1a4010f08bf569fea1
-	source_aarch64 = term-llm-bin-0.9.143-aarch64.tar.gz::https://github.com/term-llm/term-llm/releases/download/v0.9.143/term-llm_0.9.143_linux_arm64.tar.gz
-	sha256sums_aarch64 = 9933651ffc8e325ed7279a492ed4c3cecb808f44f52394747522d90486e52d7b
+	source_x86_64 = term-llm-bin-0.9.145-x86_64.tar.gz::https://github.com/term-llm/term-llm/releases/download/v0.9.145/term-llm_0.9.145_linux_amd64.tar.gz
+	sha256sums_x86_64 = 47a809cb687c860059d1787e0b6028263f79f164aff977bc878890b815dcb2d0
+	source_aarch64 = term-llm-bin-0.9.145-aarch64.tar.gz::https://github.com/term-llm/term-llm/releases/download/v0.9.145/term-llm_0.9.145_linux_arm64.tar.gz
+	sha256sums_aarch64 = d4c8ad5c9dac8e41e3717289c563f2d7c7b2e694fc3fc972f2ef5ef619f9d512
 
 pkgname = term-llm-bin
