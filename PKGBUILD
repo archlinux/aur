@@ -15,7 +15,7 @@
 _commit='2cf85f44a14aebcb50e0f3075ecaacaefcb47570'
 pkgname=longcap-code-rocm-git
 pkgver=0.1.0.rc4.r1.g2cf85f4
-pkgrel=2
+pkgrel=3
 pkgdesc='Hour-scale timestamped audio captioning and diarization (LongCap inference code, ROCm port)'
 arch=('any')
 url='https://github.com/jctian98/longcap-code'
@@ -44,7 +44,7 @@ source=(
   rocm.patch
 )
 sha512sums=('SKIP'
-            'efb7d768629ed8facbd98a716e7c6814ba443f506e7902241e774f0ce109a55def0bc8a305e378e3636a46d7340361d2fe6e807a34adb548c2b0bf40f8177235')
+            '74655b3fc372adf5c6dbff21cbfc84fea82712e5cf277c2779afac1fbfec3a69472d2fda50dbe0e54225f0343c1864be028c08075b5269c57ff07fd1d315d04e')
 
 pkgver() {
   cd "$srcdir/longcap-code"

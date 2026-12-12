@@ -1,9 +1,9 @@
 ROCm port for LongCap inference code.
 
-Drop CUDA-only dependency pins and the CUDA_HOME/nvcc probe; the ROCm stack is discovered by torch/vLLM itself. Relax the Python <3.13 ceiling because Arch ships a newer interpreter and the local ROCm torch/vLLM stack is built for it. Dependency resolution is handled by the package build environment.
+Drop CUDA-only dependency pins and the CUDA_HOME/nvcc probe; relax the Python ceiling for Arch. Adapt three vLLM 0.28 API changes for the ROCm vLLM stack: the AutoWeightsLoader keyword rename, the new get_hf_processor() call (return a WhisperFeatureExtractor-based mel processor instead of an HF AutoProcessor that this checkpoint cannot provide), and dummy prompt text that tokenizes to the audio placeholder id so prompt replacement works.
 
---- longcap-patchwork/pyproject.toml	2026-11-20 04:40:11.000000000 +0800
-+++ longcap-patched/pyproject.toml	2026-12-12 01:08:31.071358436 +0800
+--- a/pyproject.toml	2026-11-20 04:40:11.000000000 +0800
++++ b/pyproject.toml	2026-12-12 09:57:18.287701246 +0800
 @@ -9,7 +9,7 @@
  readme = "README.md"
  license = "Apache-2.0"
@@ -30,8 +30,8 @@ Drop CUDA-only dependency pins and the CUDA_HOME/nvcc probe; the ROCm stack is d
  
  [project.urls]
  Homepage = "https://jctian98.github.io/longcap/"
---- longcap-patchwork/src/longcap/cli.py	2026-11-20 04:40:11.000000000 +0800
-+++ longcap-patched/src/longcap/cli.py	2026-12-12 01:08:01.541201229 +0800
+--- a/src/longcap/cli.py	2026-11-20 04:40:11.000000000 +0800
++++ b/src/longcap/cli.py	2026-12-12 09:57:18.287790728 +0800
 @@ -35,20 +35,11 @@
  
      LongCap decodes greedily, so vLLM's FlashInfer top-k/top-p sampler never
@@ -56,8 +56,8 @@ Drop CUDA-only dependency pins and the CUDA_HOME/nvcc probe; the ROCm stack is d
  
  
  class _HelpFormatter(argparse.ArgumentDefaultsHelpFormatter):
---- longcap-patchwork/docker/check_environment.py	2026-11-20 04:40:11.000000000 +0800
-+++ longcap-patched/docker/check_environment.py	2026-12-12 01:08:06.995414965 +0800
+--- a/docker/check_environment.py	2026-11-20 04:40:11.000000000 +0800
++++ b/docker/check_environment.py	2026-12-12 09:57:18.287858748 +0800
 @@ -3,17 +3,12 @@
  import json
  import sys
@@ -80,3 +80,78 @@ Drop CUDA-only dependency pins and the CUDA_HOME/nvcc probe; the ROCm stack is d
  print(json.dumps({'python': sys.version.split()[0], 'packages': observed,
 -                  'torch_cuda': torch.version.cuda, 'plugin_registered': True}))
 +                  'torch_hip': torch.version.hip, 'plugin_registered': True}))
+--- a/src/espnet2/speechlm/vllm/vllm_server/model.py	2026-11-20 04:40:11.000000000 +0800
++++ b/src/espnet2/speechlm/vllm/vllm_server/model.py	2026-12-12 09:57:18.287927419 +0800
+@@ -191,7 +191,16 @@
+         # subtree loader handles its own fusion (audio q/k/v->qkv in the tower
+         # subclass; GDN + qkv in the backbone). mtp.* is never exported but is
+         # skipped defensively.
+-        loader = AutoWeightsLoader(self, skip_prefixes=["mtp."])
++        # ROCm port: vLLM 0.28 renamed ``skip_prefixes`` to
++        # ``ignore_unexpected_prefixes``. Detect the supported keyword so the
++        # same source works with both the pinned 0.26 API and 0.28+ (as shipped
++        # by the gfx90a ROCm stack).
++        import inspect as _inspect
++        _kw = ('ignore_unexpected_prefixes'
++               if 'ignore_unexpected_prefixes' in
++               _inspect.signature(AutoWeightsLoader.__init__).parameters
++               else 'skip_prefixes')
++        loader = AutoWeightsLoader(self, **{_kw: ["mtp."]})
+         return loader.load_weights(weights)
+ 
+     # ---- IsHybrid (delegate to the Qwen3.5 backbone semantics) ------------
+--- a/src/espnet2/speechlm/vllm/vllm_server/multimodal.py	2026-11-20 04:40:11.000000000 +0800
++++ b/src/espnet2/speechlm/vllm/vllm_server/multimodal.py	2026-12-12 10:36:02.823062410 +0800
+@@ -74,6 +74,39 @@
+         # engine's ``limit_mm_per_prompt`` caps it per request.
+         return {"audio": None}
+ 
++    def get_hf_processor(self, **kwargs: object):
++        # ROCm port: vLLM 0.28 calls get_hf_processor() during multimodal
++        # initialization, which 0.26 never did. The default path builds an
++        # AutoProcessor from the model root and fails because this checkpoint
++        # ships only ``audio_processor/preprocessor_config.json`` (no top-level
++        # image processor). Return a callable that computes the exact same mel
++        # features from the packaged WhisperFeatureExtractor, so no HF
++        # AutoProcessor is ever constructed.
++        fe = self.get_feature_extractor()
++
++        def _processor(audios=None, **_unused):
++            input_features = []
++            audio_feature_lengths = []
++            for wav in (audios or []):
++                wav = np.asarray(wav, dtype=np.float32).reshape(-1)
++                before_length = wav.shape[0] // fe.hop_length
++                out = fe([wav], sampling_rate=fe.sampling_rate,
++                         truncation=False, do_normalize=True,
++                         max_length=wav.shape[0], return_attention_mask=True,
++                         return_tensors="np")
++                feat = out["input_features"][0][:, :before_length]
++                input_features.append(torch.from_numpy(
++                    np.ascontiguousarray(feat)))
++                audio_feature_lengths.append(int(before_length))
++            data = {}
++            if input_features:
++                data["input_features"] = torch.cat(input_features, dim=1)
++                data["audio_feature_lengths"] = torch.tensor(
++                    audio_feature_lengths, dtype=torch.long)
++            return BatchFeature(data=data)
++
++        return _processor
++
+     def get_feature_extractor(self, **kwargs: object) -> WhisperFeatureExtractor:
+         # The feature extractor is packaged next to the checkpoint (export
+         # writes ``audio_processor/preprocessor_config.json``). Loading it
+@@ -118,7 +151,11 @@
+     """Profiling inputs: one sentinel + one dummy waveform per audio item."""
+ 
+     def get_dummy_text(self, mm_counts: Mapping[str, int]) -> str:
+-        return SENTINEL * mm_counts.get("audio", 0)
++        # ROCm port: vLLM 0.28 encodes this text with the tokenizer and then
++        # searches for the audio placeholder token id (PAD = 0) to apply the
++        # prompt replacement. ``SENTINEL`` (a plain string) does not encode to
++        # id 0; each "!" does, so emit one "!" per audio seed.
++        return "!" * mm_counts.get("audio", 0)
+ 
+     def get_dummy_mm_data(
+         self,
