@@ -21,7 +21,8 @@ source=("https://gdlp01.c-wss.com/gds/0/0100009490/01/$_srcdir.tar.gz"
         'page-accounting.patch'
         'raster-tempfiles.patch'
         'filter-io.patch'
-        'direct-ip.patch')
+        'direct-ip.patch'
+        'cnijbe2.7')
 sha256sums=('187f986299ca9945397c72d30b735c216d115d91144502b937fe2850aa7cad40'
             '772e721a8adfe41937c3a93da8536fa1218c0f78f3dfb0ce93545d6a8bcd1a0e'
             'ff91f90d2b3959b85c368a59c1b16d5307f1b474742561f17e00c148e9285ddb'
@@ -29,7 +30,8 @@ sha256sums=('187f986299ca9945397c72d30b735c216d115d91144502b937fe2850aa7cad40'
             'ae399aace9944287d7d1121b16b462833a58b4bf34834a6e5eeb45dcf6ef012b'
             '3c5fe862f724f95eb0e6afa33a271f701662009f980c56cf7eb4fe93d426c2df'
             '31158b3177fb1c28ca35fef9eb3cf54279b40e8362f813178d4058acdac0be6b'
-            'f203e28ab447166279c1085348c5962ac63ae8583ec798b5f1249de5df258419')
+            'cbe0e38a888206ab42ca9ccb9794e1496064119856fe2989cd33caec583a51f8'
+            '07bfd697eb5e973bce158e64a488796352b97f12f37cabd770a9631949494722')
 
 # Canon supplies only binaries for the four protocol libraries.
 if [[ $CARCH == x86_64 ]]; then
@@ -70,6 +72,8 @@ check() {
   cc $CPPFLAGS $CFLAGS -std=gnu17 $LDFLAGS -Ilgmon3/src -o build/test/uri \
     lgmon3/src/cnijuri.c lgmon3/tests/uri.c
   build/test/uri
+  build/cnijbe2 --help >build/test/help.txt
+  grep -Fq 'cnijbe2://192.0.2.10/' build/test/help.txt
 
   # Exercise the newly built filters without a CUPS queue or printer.
   local -x LD_LIBRARY_PATH="$PWD/$_libdir" PPD="$PWD/ppd/canong3010.ppd"
@@ -131,5 +135,6 @@ package() {
 
   install -Dm644 -t "$pkgdir/usr/share/ppd" ppd/*.ppd
   install -Dm644 -t "$pkgdir/usr/share/doc/cnijfilter2" lproptions/*.txt
+  install -Dm644 "$srcdir/cnijbe2.7" "$pkgdir/usr/share/man/man7/cnijbe2.7"
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" doc/LICENSE*.txt
 }

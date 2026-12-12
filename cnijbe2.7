@@ -1,0 +1,57 @@
+.TH CNIJBE2 7 "2026-12-12" "cnijfilter2-g3010" "CUPS"
+.SH NAME
+cnijbe2 \- connect a Canon G3010 or G4010 series printer to CUPS by IPv4 address
+.SH DEVICE URI
+.EX
+cnijbe2://192.0.2.10/
+.EE
+.PP
+Replace 192.0.2.10 with the printer's current IPv4 address.
+Use only the address after the scheme.
+The trailing slash is optional.
+Hostnames, IPv6 addresses, port numbers such as :9100, paths and query
+parameters are unsupported in this form.
+.PP
+The cnijfilter2-g3010 package adds this URI to reach printers across
+subnets when automatic discovery fails.
+CUPS uses the address for Canon status requests and print data.
+Changing the URI updates the queue on this computer.
+To keep the address stable, consider a DHCP reservation on the router.
+.SH CHANGE AN EXISTING QUEUE
+Use a queue configured with the Canon driver for your model.
+Record its original URI so you can restore it later.
+.PP
+In
+.BR system-config-printer ,
+open the printer's Properties, select Settings, edit Device URI and apply
+the change.
+If prompted to choose a connection type, select Enter URI.
+.PP
+Alternatively, use the terminal.
+Replace Canon-G3010 with your queue name from the first command.
+.EX
+lpstat \-v
+sudo lpadmin \-p Canon\-G3010 \-v cnijbe2://192.0.2.10/
+lpstat \-v Canon\-G3010
+.EE
+.PP
+To restore the original connection, repeat the lpadmin command with the
+saved URI in single quotes.
+.SH CREATE A SEPARATE QUEUE
+Choose an unused name to leave the existing queue unchanged.
+For a G4010 series printer, substitute canong4010.ppd.
+.EX
+sudo lpadmin \-p Canon\-IP \-E \-v cnijbe2://192.0.2.10/ \e
+  \-P /usr/share/ppd/canong3010.ppd \-o printer\-is\-shared=false
+lpstat \-v Canon\-IP
+.EE
+.SH TROUBLESHOOTING
+If printing stops after an address change, update the URI.
+For the G3010 and G4010 series, check that the computer can reach the
+printer on TCP ports 80 for status and 9100 for print data.
+The original Canon USB and MAC-based URIs remain supported.
+.SH SEE ALSO
+.BR lp (1),
+.BR lpstat (1),
+.BR backend (7),
+.BR lpadmin (8)
