@@ -1,6 +1,6 @@
 pkgbase = xdelta3-gui
 	pkgdesc = GUI for xdelta3 application
-	pkgver = 26.07
+	pkgver = 26.12
 	pkgrel = 1
 	url = https://github.com/AdrianTM/xdelta3-gui
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = xdelta3-gui
 	depends = qt6-svg
 	depends = xdelta3
 	optdepends = progress: show progress while creating patches
-	source = https://github.com/AdrianTM/xdelta3-gui/archive/refs/tags/26.07.tar.gz
-	sha256sums = 3db6f060dc18993e79fd4ffb1af7c48c86c27432f85b99d5fdcbf40e1561d128
+	source = https://github.com/AdrianTM/xdelta3-gui/archive/refs/tags/26.12.tar.gz
+	sha256sums = a0c94e5c85414c47a303ee754423cc85d2153a5bb3d8ee8d5471da23a939823c
 
 pkgname = xdelta3-gui
