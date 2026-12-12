@@ -1,7 +1,7 @@
 pkgbase = r-nanomethviz
 	pkgdesc = Visualise methlation data from Oxford Nanopore sequencing
 	pkgver = 3.10.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://bioconductor.org/packages/NanoMethViz
 	arch = x86_64
 	license = Apache
@@ -41,7 +41,6 @@ pkgbase = r-nanomethviz
 	depends = r-tibble
 	depends = r-tidyr
 	depends = r-withr
-	depends = r-zlibbioc
 	optdepends = r-biocstyle
 	optdepends = r-covr
 	optdepends = r-dss

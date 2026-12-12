@@ -5,7 +5,7 @@ _pkgname=NanoMethViz
 _pkgver=3.10.0
 pkgname=r-${_pkgname,,}
 pkgver=3.10.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Visualise methlation data from Oxford Nanopore sequencing'
 arch=('x86_64')
 url="https://bioconductor.org/packages/${_pkgname}"
@@ -47,7 +47,6 @@ depends=(
   r-tibble
   r-tidyr
   r-withr
-  r-zlibbioc
 )
 optdepends=(
   r-biocstyle
