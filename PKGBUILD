@@ -2,7 +2,7 @@
 
 _pypiname="lxst"
 pkgname="python-${_pypiname}"
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc="Lightweight Extensible Signal Transport for Reticulum"
 arch=(
@@ -42,7 +42,7 @@ source=(
 noextract=(
   "${source[@]##*/}"
 )
-sha256sums=('824abfb95a8ed38adf9eb81cf19f8b320ece8376992cc1528fb31e72c8798998')
+sha256sums=('6e4822d3e70fa08f12ecee8514033f88b07af75ed4ea7fa21b5e7f4304bd9428')
 
 package() {
   local python_version="$(python -c 'import sys; print(".".join(map(str, sys.version_info[:2])))')"
