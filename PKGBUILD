@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=c2patool
-pkgver=0.29.0
+pkgver=0.29.1
 pkgrel=1
 pkgdesc='Tool for displaying and creating C2PA manifests'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc' 'openssl')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('e63fd122be91ea8c8cc99caa1471e86f06efa59d0e0e3e0ebb6f19483a1e977d')
+sha256sums=('8e84ba35f3c51bc76afcdaab136b5c5bddea08fc950cd1d0eb7af8e05e0dfc41')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
