@@ -6,7 +6,7 @@
 
 pkgname='dasel'
 pkgdesc='Select, put and delete data from CSV, HCL, INI, JSON, KDL, NDJSON, TOML, XML and YAML files with a single CLI tool'
-pkgver=3.12.0
+pkgver=3.12.1
 pkgrel=1
 url='https://github.com/TomWright/dasel'
 changelog="$pkgname.changelog"
@@ -82,10 +82,10 @@ package() {
 }
 
 sha256sums=(
-  '1564a6a5b7c8c83a25ba9b54a6f2785de9f082f8e3e56beb581dfbb1573fc63a'
+  '3f0357137f49afa6239a153082491042f8b196023b6c726bd496f7f45ce62402'
 )
 b2sums=(
-  'f4075ecdc21dab22a0084b4f07281274c347e1a5ad5fe6ef5a026cfc72a450692736793fb7236441548b773888324fb7b1fa805475f274facdbe006c56296cc0'
+  'b3990f72d7fb89779f461c951d33ac8389739ec4a707e05bc0e3dc2e94077d4fb939c28e9054931488ce8a672e1c4398530e72d3801cb076f722a5c99d635fd3'
 )
 
 # eof
