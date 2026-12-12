@@ -1,6 +1,6 @@
 pkgbase = scruple-bin
 	pkgdesc = Scruple (XSL / ℈) — minimalist, post-quantum (SQIsign + RandomX) UTXO cryptocurrency node and desktop wallet
-	pkgver = 0.0.6
+	pkgver = 0.0.7
 	pkgrel = 1
 	url = https://github.com/scruple-money/scruple
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = scruple-bin
 	conflicts = scruple
 	options = !strip
 	options = !debug
-	source = scruple-bin-0.0.6-x86_64-unknown-linux-gnu.tar.gz::https://github.com/scruple-money/scruple/releases/download/v0.0.6/scruple-v0.0.6-x86_64-unknown-linux-gnu.tar.gz
-	source = SHA256SUMS.txt::https://github.com/scruple-money/scruple/releases/download/v0.0.6/SHA256SUMS.txt
-	source = SHA256SUMS.txt.asc::https://github.com/scruple-money/scruple/releases/download/v0.0.6/SHA256SUMS.txt.asc
+	source = scruple-bin-0.0.7-x86_64-unknown-linux-gnu.tar.gz::https://github.com/scruple-money/scruple/releases/download/v0.0.7/scruple-v0.0.7-x86_64-unknown-linux-gnu.tar.gz
+	source = SHA256SUMS.txt::https://github.com/scruple-money/scruple/releases/download/v0.0.7/SHA256SUMS.txt
+	source = SHA256SUMS.txt.asc::https://github.com/scruple-money/scruple/releases/download/v0.0.7/SHA256SUMS.txt.asc
 	validpgpkeys = 5D253CCE56A9C4D771F07181017B5EE0BF31899A
-	sha256sums = 677cbd1e6c4a2fc51d9eb03d2e637c09d15584a276d55b3499a267b69bc581b0
+	sha256sums = 2dbf25a81fc386fcda0fc2d8cf9a8a26376a7def7757eed71671279b56ac2d02
 	sha256sums = SKIP
 	sha256sums = SKIP
 
