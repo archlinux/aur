@@ -2,7 +2,7 @@
 
 pkgname=python-crewai-cli
 pkgver=1.15.52
-pkgrel=1
+pkgrel=2
 pkgdesc="CLI for CrewAI: scaffold, run, deploy and manage AI agent crews"
 arch=('any')
 url="https://github.com/crewAIInc/crewAI"
@@ -97,6 +97,7 @@ main_integration = [
     "test_valid_json_crew_project_passes",
     "test_json_task_agent_mismatch_is_error",
     "test_json_runtime_fields_are_deploy_errors",
+    "test_json_crew_reports_project_metadata_before_invalid_json",
 ]
 # These agent cases load or import the generated agent through main crewai.
 agent_integration = [

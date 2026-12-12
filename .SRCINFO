@@ -1,7 +1,7 @@
 pkgbase = python-crewai-cli
 	pkgdesc = CLI for CrewAI: scaffold, run, deploy and manage AI agent crews
 	pkgver = 1.15.52
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/crewAIInc/crewAI
 	arch = any
 	license = MIT
