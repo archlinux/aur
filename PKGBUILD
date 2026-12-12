@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=ENmix
-_pkgver=1.48.4
+_pkgver=1.50.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -46,8 +46,8 @@ optdepends=(
   r-runit
 )
 source=("https://www.bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('351ec3904408e5b47888bfc641811421')
-b2sums=('d0b1677a3f0175c7254121d9c3f0249080660f1a284f312d405830c2a6b1d3904762593b4c3f672f7718ff3f510ff8feeebdde4d0a594f962a9054aeaf5347c7')
+md5sums=('4c4c6ca44ecf6cc70e32f9bf766bf689')
+b2sums=('ae90410ca3a27b53f441eb66de94cc06853a3491fc4852c5cf88df4af50953ba40b28e78f0e095f03995d7dc940a04da39ac82ff4e84a8c8495eeddc68f115b0')
 
 build() {
   mkdir build
