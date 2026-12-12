@@ -1,6 +1,6 @@
 pkgbase = twos-appimage
 	pkgdesc = A simple and beautiful way to capture your thoughts, organize your life, and get things done.
-	pkgver = 1.27.0
+	pkgver = 1.28.0
 	pkgrel = 1
 	epoch = 1
 	url = https://twosapp.com/
@@ -12,7 +12,7 @@ pkgbase = twos-appimage
 	depends = nss
 	depends = dbus-glib
 	depends = libdbusmenu-gtk2
-	source = https://www.twosapp.com/api/desktop/updates/Twos-1.27.0.AppImage
-	sha256sums = d1c3b3095257e183f31879f0dbfc87d67ee1d85fb59c5d7ba3f1fe69e718918e
+	source = https://www.twosapp.com/api/desktop/updates/Twos-1.28.0.AppImage
+	sha256sums = 9f256efb9ebab1b38a72fba1a956e249f09ecd27f63ab9cd24430a28af1bb618
 
 pkgname = twos
