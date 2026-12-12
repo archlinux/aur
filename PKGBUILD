@@ -2,9 +2,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=SingleR
-_pkgver=2.14.2
+_pkgver=2.16.0
 pkgname=r-${_pkgname,,}
-pkgver=2.14.2
+pkgver=2.16.0
 pkgrel=1
 pkgdesc='Reference-Based Single-Cell RNA-Seq Annotation'
 arch=('x86_64')
@@ -13,6 +13,7 @@ license=('GPL')
 depends=(
   r
   r-beachmat
+  r-biocgenerics
   r-biocneighbors
   r-biocparallel
   r-biocsingular
@@ -21,6 +22,9 @@ depends=(
   r-rcpp
   r-s4vectors
   r-summarizedexperiment
+)
+makedepends=(
+  r-assorthead
 )
 optdepends=(
   r-biocgenerics
@@ -41,7 +45,7 @@ optdepends=(
   r-viridis
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('65fe7d6a72cfbaa131dea4bf45825994f31701c04f86cdd0e3b0a09c14dc06e4')
+sha256sums=('97f74e76093cd2d7e8363a9b72c6565686029f9fd48b05c195781275f9f38134')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

@@ -1,12 +1,14 @@
 pkgbase = r-singler
 	pkgdesc = Reference-Based Single-Cell RNA-Seq Annotation
-	pkgver = 2.14.2
+	pkgver = 2.16.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/SingleR
 	arch = x86_64
 	license = GPL
+	makedepends = r-assorthead
 	depends = r
 	depends = r-beachmat
+	depends = r-biocgenerics
 	depends = r-biocneighbors
 	depends = r-biocparallel
 	depends = r-biocsingular
@@ -31,7 +33,7 @@ pkgbase = r-singler
 	optdepends = r-singlecellexperiment
 	optdepends = r-testthat
 	optdepends = r-viridis
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/SingleR_2.14.2.tar.gz
-	sha256sums = 65fe7d6a72cfbaa131dea4bf45825994f31701c04f86cdd0e3b0a09c14dc06e4
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/SingleR_2.16.0.tar.gz
+	sha256sums = 97f74e76093cd2d7e8363a9b72c6565686029f9fd48b05c195781275f9f38134
 
 pkgname = r-singler
