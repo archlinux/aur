@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=ExpressionAtlas
-_pkgver=2.4.0
+_pkgver=2.6.0
 pkgname=r-${_pkgname,,}
-pkgver=2.4.0
+pkgver=2.6.0
 pkgrel=1
 pkgdesc='Download datasets from EMBL-EBI Expression Atlas'
 arch=('any')
@@ -13,14 +13,28 @@ depends=(
   r
   r-biobase
   r-biocstyle
+  r-circlize
+  r-complexheatmap
+  r-dplyr
+  r-edger
+  r-genefilter
+  r-ggplot2
+  r-gplots
+  r-hdf5array
   r-httr
   r-jsonlite
   r-limma
   r-rcurl
+  r-reshape2
   r-s4vectors
+  r-singlecellexperiment
   r-summarizedexperiment
+  r-tidyr
+  r-viridis
   r-xml
   r-xml2
+  r-yaml
+  r-zellkonverter
 )
 optdepends=(
   r-knitr
@@ -28,7 +42,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('1bed3ea746d6f51ae603ce503e711042b7ca0111c05b9750ceb7dc5788afaae5')
+sha256sums=('ae83b8f13f9a84d7b822e19c507ad050eb7ed30be9c443f2cb7fb9f923a4296c')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
