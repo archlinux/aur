@@ -1,6 +1,6 @@
 pkgbase = cecil-bin
 	pkgdesc = Static site generator
-	pkgver = 9.35.0
+	pkgver = 9.38.0
 	pkgrel = 1
 	url = https://cecil.app/
 	install = cecil-bin.install
@@ -10,7 +10,7 @@ pkgbase = cecil-bin
 	depends = php-gd
 	options = !strip
 	options = staticlibs
-	source = cecil-9.35.0.phar::https://cecil.app/download/9.35.0/cecil.phar
-	sha256sums = b150655449b8d355f357c2597390686ef6ec9da92d583774a3b1154eb088a36e
+	source = cecil-9.38.0.phar::https://cecil.app/download/9.38.0/cecil.phar
+	sha256sums = 6d05e10768acbdc50e01a75147b24d18e3dc2e8b5df174501f0836bf3ee2863b
 
 pkgname = cecil-bin
