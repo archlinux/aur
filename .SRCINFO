@@ -1,6 +1,6 @@
 pkgbase = opencode-rune-git
 	pkgdesc = OpenCode (Rune) desktop client (dev branch)
-	pkgver = 0.0.0.dev.r4780.g7d60592
+	pkgver = 0.0.0.dev.r4786.g5fd1edb
 	pkgrel = 1
 	url = https://github.com/anomalyco/opencode-rune
 	arch = x86_64
