@@ -1,17 +1,17 @@
 pkgbase = marktext-rs-bin
 	pkgdesc = Быстрый редактор Markdown на Rust и WebKitGTK
-	pkgver = 0.1.3
+	pkgver = 0.1.4
 	pkgrel = 1
 	url = https://github.com/zsh-ncursed/marktext-rs
 	arch = x86_64
 	license = MIT
 	depends = gtk3
 	depends = webkit2gtk-4.1
-	provides = marktext-rs=0.1.3
+	provides = marktext-rs=0.1.4
 	conflicts = marktext-rs
 	options = !strip
 	options = !debug
-	source_x86_64 = marktext-rs-0.1.3-x86_64.tar.gz::https://github.com/zsh-ncursed/marktext-rs/releases/download/v0.1.3/marktext-rs-0.1.3-x86_64.tar.gz
-	sha256sums_x86_64 = 346b5b03ce6a91884894ed9face310ad464b092da355466840968a040d27ae53
+	source_x86_64 = marktext-rs-0.1.4-x86_64.tar.gz::https://github.com/zsh-ncursed/marktext-rs/releases/download/v0.1.4/marktext-rs-0.1.4-x86_64.tar.gz
+	sha256sums_x86_64 = 0e01fc3d8bf864bf7db8ca8686e4c09e32cb564064bb0feaf2fd7450ab277e7f
 
 pkgname = marktext-rs-bin
