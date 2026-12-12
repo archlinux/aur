@@ -1,6 +1,6 @@
 pkgbase = xtermium-nightly-bin
 	pkgdesc = Terminal and session manager for humans and agents (nightly build)
-	pkgver = 20261210.161724
+	pkgver = 20261212.184446
 	pkgrel = 1
 	url = https://xtermium.com
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = xtermium-nightly-bin
 	conflicts = xtermium
 	options = !strip
 	options = !debug
-	source = xtermium-20261210.161724.deb::https://github.com/xtermium/xtermium/releases/download/nightly/xtermium_nightly_amd64.deb
-	sha256sums = 48e52e2e7e27841acdabe822358d9707ab21c1349a3ba03804bee90e54ab1548
+	source = xtermium-20261212.184446.deb::https://github.com/xtermium/xtermium/releases/download/nightly/xtermium_nightly_amd64.deb
+	sha256sums = e4c8b94eefac9a08d65a7b4f54fe768cda0eb6adc10bec7e237e0718ec9873db
 
 pkgname = xtermium-nightly-bin
