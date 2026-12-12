@@ -4,7 +4,7 @@ BASE_NAME=oxfuse-dmd
 DESCR="High-level binding to libfuse3 for the D programming language"
 makedepends=("bash" "chrpath" "findutils" "pkg-config" "fuse3" "dmd")
 depends=("fuse3" "dmd")
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=0
 license=("BSL-1.0 or LGPL-3+")
 
@@ -19,7 +19,7 @@ arch=("x86_64")
 url="https://gitlab.com/os-18/${PROJECT}"
 TARBALL=${BASE_NAME}-${pkgver}.tar.gz
 source=("$TARBALL::$url/-/archive/v$pkgver/${PROJECT}-v${pkgver}.tar.gz")
-sha256sums=("4578b64301e435a0e11ee67091eb21f3957841816f309d9a00fe7ab5616d9217")
+sha256sums=("0628b25ee1d187c264b6a058c00ef731debfac1fb0c7e895337f1c4b27a61d2f")
 
 build() {
     cd "${PROJECT}-v${pkgver}"
