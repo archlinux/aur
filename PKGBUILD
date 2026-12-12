@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=gflow-cli
 _name=${pkgname//-/_}
-pkgver=0.116.0
+pkgver=0.117.0
 pkgrel=1
 pkgdesc="Command-line tool and MCP server that drives Google Flow for Nano Banana images and Veo video"
 arch=('any')
@@ -21,7 +21,7 @@ optdepends=('chromium: browser that drives Flow (or run "playwright install chro
             'python-edge-tts: local narration through Edge TTS (tts extra)')
 makedepends=('python-build' 'python-hatchling' 'python-installer' 'python-wheel')
 source=("https://files.pythonhosted.org/packages/source/${pkgname::1}/${pkgname}/${_name}-${pkgver}.tar.gz")
-sha256sums=('dcffdf035538376f15abb488d563a2fd95fd6ef7b1e6b1193ffedbcec82eb0c8')
+sha256sums=('1549c6f78b6b8a2339b259a24edd38a1f39e5925c75ea5e9cb53d94864444e00')
 
 latestver() {
   curl -fsSL "https://pypi.org/pypi/${pkgname}/json" |
