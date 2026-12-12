@@ -1,37 +1,26 @@
-"""Build a pm store whose required tools are the system's own binaries.
+"""Build a pm store whose tools are the system's own binaries.
 
-Usage: python system-tools.py <hermes tree> <store dir> <extra,...> [<system bin dir>]
+Usage: python system-tools.py <hermes tree> <store dir> <extra,...>
 
-Since v0.21.6 Hermes resolves node, npm, ffmpeg, ripgrep, python and uv
-through its package manager (pm), which never counts a PATH copy: without a
-pm store the TUI and npx/uvx MCP servers fail (lazy installs are disabled
-here). A partial per-user store makes every start warn "install out of
-sync". Each tool in TOOLS gets a store entry of symlinks into the system bin
-dir, recorded in facts.json under the pin the lockfile names, so pm treats
-the tools from depends=() as installed. A manifest.json beside the store
-selects pm's bundled layout: optional tools (browser, ...) still go to the
-user's own ~/.hermes/tools. This layout needs no build-only tool (pnpm): the
-package ships prebuilt UIs.
+Hermes resolves node, npm, ffmpeg, ripgrep, python and uv through pm, which
+never counts a copy on PATH. Lazy installs are off here, so each tool in
+TOOLS gets a store entry of symlinks into /usr/bin, recorded in facts.json
+under the pin of pm/lock.json. A manifest.json beside the store selects pm's
+bundled layout. Optional tools (the browser and others) still go to the
+user's ~/.hermes/tools.
 
-python and uv serve uvx MCP servers and pm's own runtime. Upstream would also
-run Hermes's children and service units on a store python, without the venv;
-keep-venv-interpreter.patch turns that off for this package.
+python and uv serve uvx MCP servers. keep-venv-interpreter.patch keeps
+Hermes itself on the venv.
 
-Only node and npm keep pm's PATH env: npx/node MCP servers find them through
-it. pm.activate() also puts these two dirs first on PATH for every process
-Hermes starts, so its children run the system node and npm even when the
-user's PATH prefers another one (nvm, volta); that is upstream's store-first
-design. The others carry no env, so pm puts no dir of theirs on PATH: Hermes
-only steps past PATH dirs inside its home when it resolves a user's bare MCP
-command, so such dirs would shadow the user's own python3, ffmpeg or rg there.
-Lookups through pm get the store binary directly.
+Only node and npm get pm's PATH env. pm puts their dirs first on PATH for
+every process Hermes starts, ahead of nvm or volta. The other tools stay off
+PATH, so they do not shadow the user's own python3, ffmpeg or rg for bare MCP
+commands.
 
-facts.json also records the venv's extras as pm's selection, as upstream's
-bundles do. Without it, installing any plugin made pm build an environment in
-the user's home with the core alone, which every later start ran instead of
-the venv. Now a plugin without Python dependencies leaves the venv in use. One
-with them gets an environment with these extras and its own dependencies: pm
-builds python-olm (matrix-e2ee) there, which needs base-devel.
+facts.json also records the venv's extras as pm's selection. A plugin without
+Python dependencies then keeps the venv in use. A plugin with them gets an
+environment with these extras and its own dependencies. pm builds python-olm
+(matrix-e2ee) there, which needs base-devel.
 """
 import json
 import os
@@ -41,7 +30,7 @@ from pathlib import Path
 tree, store = Path(sys.argv[1]), Path(sys.argv[2])
 extras = sorted(sys.argv[3].split(","))
 # Resolved: the symlinks store this path as written.
-sysbin = Path(sys.argv[4] if len(sys.argv) > 4 else "/usr/bin").resolve()
+sysbin = Path("/usr/bin").resolve()
 sys.path.insert(0, str(tree))
 
 # pm finds its store through the stamp's runtimeDir, the installed path: on
@@ -107,4 +96,3 @@ for name, commands in TOOLS.items():
 # pin, not on the tree's path: the installed tree computes the same one.
 facts.record_state("venv", Venv(tree.resolve()).expected_stamp(extras, plugin_dirs=[]), extras)
 print(f"system-tools: venv selection {', '.join(extras)}")
-(store / "facts.json").chmod(0o644)

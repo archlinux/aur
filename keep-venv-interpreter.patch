@@ -5,8 +5,8 @@
      (#131745). It still supplies the store when the tree records none.
      """
 +    # Arch packages: the venv runs on Arch's python. The packaged store
-+    # records the system python only so pm's uv resolves (uvx MCP servers);
-+    # there it is a tool, not the interpreter Hermes runs on.
++    # records the system python only so pm's uv resolves (uvx MCP servers).
++    # There it is a tool, not the interpreter Hermes runs on.
 +    from hermes_cli.steward import read_install_stamp
 +
 +    if read_install_stamp(Path(repo_root)).get("distribution") == "pacman":
