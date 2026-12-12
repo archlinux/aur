@@ -1,16 +1,19 @@
 # Maintainer: Keshav Bhatt <keshavnrj@gmail.com>
 
 pkgname=torrhunt
-pkgver=2.2.0
+pkgver=3.0.0
 pkgrel=1
-pkgdesc="Torrhunt - Torrent Search Engine for Linux and Windows Desktop"
+pkgdesc="Search torrents and open them in your torrent client"
 arch=('x86_64')
 url="https://ktechpit.com/USS/public/product.php?slug=torrhunt"
 license=('LicenseRef-proprietary')
 options=('!strip' '!debug')
 depends=(
   'qt6-base'
-  'qt6-webengine'
+  'qt6-svg'
+  'libxkbcommon'
+  'libxcb'
+  'libglvnd'
 )
 makedepends=(
   'squashfs-tools'
@@ -36,18 +39,17 @@ package() {
   install -Dm755 squashfs-root/usr/bin/torrhunt \
     "${pkgdir}/usr/bin/${pkgname}"
 
-  # Icon (hicolor 512x512)
-  install -Dm644 \
-    squashfs-root/usr/share/icons/hicolor/512x512/apps/com.ktechpit.torrhunt.png \
-    "${pkgdir}/usr/share/icons/hicolor/512x512/apps/com.ktechpit.torrhunt.png"
+  # Icons
+  install -dm755 "${pkgdir}/usr/share"
+  cp -r squashfs-root/usr/share/icons "${pkgdir}/usr/share/"
 
-  # Desktop file — the snap build rewrites Icon= to ${SNAP}/meta/gui/icon.png;
+  # Desktop file: the snap build rewrites Icon= to ${SNAP}/meta/gui/icon.png;
   # restore it to a plain icon name for the system installation.
   install -Dm644 \
-    squashfs-root/usr/share/applications/torrhunt.desktop \
-    "${pkgdir}/usr/share/applications/torrhunt.desktop"
+    squashfs-root/usr/share/applications/com.ktechpit.torrhunt.desktop \
+    "${pkgdir}/usr/share/applications/com.ktechpit.torrhunt.desktop"
   sed -i 's|^Icon=.*|Icon=com.ktechpit.torrhunt|' \
-    "${pkgdir}/usr/share/applications/torrhunt.desktop"
+    "${pkgdir}/usr/share/applications/com.ktechpit.torrhunt.desktop"
 
   # AppStream metainfo
   install -Dm644 \

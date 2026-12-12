@@ -1,6 +1,6 @@
 pkgbase = torrhunt
-	pkgdesc = Torrhunt - Torrent Search Engine for Linux and Windows Desktop
-	pkgver = 2.2.0
+	pkgdesc = Search torrents and open them in your torrent client
+	pkgver = 3.0.0
 	pkgrel = 1
 	url = https://ktechpit.com/USS/public/product.php?slug=torrhunt
 	arch = x86_64
@@ -9,10 +9,13 @@ pkgbase = torrhunt
 	makedepends = curl
 	makedepends = jq
 	depends = qt6-base
-	depends = qt6-webengine
+	depends = qt6-svg
+	depends = libxkbcommon
+	depends = libxcb
+	depends = libglvnd
 	options = !strip
 	options = !debug
-	source = torrhunt-2.2.0.snap::snap://api.snapcraft.io/v2/snaps/info/torrhunt
+	source = torrhunt-3.0.0.snap::snap://api.snapcraft.io/v2/snaps/info/torrhunt
 	source = snap-dlagent.sh
 	sha256sums = SKIP
 	sha256sums = c880bdde94b5d41416f14303e50380442404e21596223516de32c32d3cc96357
