@@ -1,23 +1,25 @@
 # Maintainer: xander-lin <xander-lin@users.noreply.github.com>
 
 pkgname=screenshot-niri
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc="Screenshot tool for niri compositor — normal and long/scroll capture with frozen-background selection overlay (prebuilt; x86_64 auto-selects v3/generic)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/xander-lin/screenshot-niri"
 license=('MIT')
 conflicts=('screenshot-plain')
+# Release binaries are already stripped. Preserve their bytes and avoid an empty debug package.
+options=('!strip' '!debug')
 source_x86_64=(
     "${pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}-niri/${pkgname}-${pkgver}-x86_64.tar.gz"
     "${pkgname}-${pkgver}-x86_64-generic.tar.gz::${url}/releases/download/v${pkgver}-niri/${pkgname}-${pkgver}-x86_64-generic.tar.gz"
 )
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${url}/releases/download/v${pkgver}-niri/${pkgname}-${pkgver}-aarch64.tar.gz")
 sha256sums_x86_64=(
-    '5db404228402a6a8b6e4b78b3095d91fc1b596032699b323fb96e134c7694c40'
-    '2957a54e92e8b715cd49d87611fae9053e0245178da165a399255656f1c6383c'
+    'd627a83b7e4cee82d6cbdd24971b6d78f40bcf77a133fb0dc7e6f820d8ab0d82'
+    '4d480207dad27b4455dac26eb6978ea935a426f7006c84e6cebfd929cab95331'
 )
-sha256sums_aarch64=('037d54fda1224145834b1051fd82421750f2c0b07ed2e8a078781d84e464266a')
+sha256sums_aarch64=('36f001b2031232212c22fd15e94b130bb29cb553b1ad880c68969023fd870d86')
 
 # Both x86_64 tarballs are downloaded; prepare() extracts only the one this CPU
 # can run. Keeping both in source_x86_64 makes .SRCINFO honest (it cannot
