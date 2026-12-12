@@ -1,5 +1,5 @@
 pkgname=python-home-assistant-frontend
-pkgver=20261125.5
+pkgver=20261125.6
 pkgrel=1
 pkgdesc="The Home Assistant frontend"
 arch=(any)
