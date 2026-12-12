@@ -1,7 +1,7 @@
 # Maintainer: crl <crl18039102576@126.com>
 
 pkgname=nvcomp
-pkgver=5.3.0.16
+pkgver=6.1.0.15
 pkgrel=1
 pkgdesc="NVIDIA nvCOMP is a high-speed data compression and decompression library optimized for NVIDIA GPUs."
 url="https://developer.nvidia.com/nvcomp"
@@ -9,7 +9,7 @@ arch=('x86_64')
 license=('custom')
 depends=('libgcc' 'libstdc++' 'cuda')
 source=("https://developer.download.nvidia.com/compute/nvcomp/redist/nvcomp/linux-x86_64/nvcomp-linux-x86_64-${pkgver}_cuda13-archive.tar.xz")
-sha256sums=('2c36f5af63c37e4afe13d14f912e84130e6a05f07b066547b3e028c4ca54c866')
+sha256sums=('6ae05e27ccab303fdb29009605a6ddf5abfc64be7fd95ae43c5e615bf69d3376')
 
 
 package() {
