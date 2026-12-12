@@ -6,7 +6,7 @@
 
 pkgname=subx-bin
 _pkgname=subx
-pkgver=1.3.8
+pkgver=1.3.9
 pkgrel=1
 pkgdesc='All-in-one fansub toolkit: extract/clean/shift/mux/convert/translate subs (prebuilt static binary)'
 arch=('x86_64' 'aarch64')
@@ -22,8 +22,8 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-musl.tar.xz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-unknown-linux-musl.tar.xz")
-sha256sums_x86_64=('bfdddcba3b6e29a1a9393a4d2cb667869a666fdd5c3cc3b0b46acd56c1de2499')
-sha256sums_aarch64=('95f860e082615050ac2e4b47d7c9fbe56ddd8d6aa5243918843bbc1f2745dc61')
+sha256sums_x86_64=('91108ca32cee9f8f1def9d2cea2470f00d5ec97fdad83f8620fcd60c652a94ef')
+sha256sums_aarch64=('f8fed1011a482f4515f28a81e584009fa6b4e089c4ba5048003e0ab851199c5c')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-unknown-linux-musl"
