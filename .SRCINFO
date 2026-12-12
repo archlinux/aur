@@ -1,0 +1,32 @@
+pkgbase = r-mev
+	pkgdesc = Modelling of Extreme Values
+	pkgver = 2.2
+	pkgrel = 1
+	url = https://cran.r-project.org/package=mev
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = r-rcpparmadillo
+	depends = blas
+	depends = lapack
+	depends = r-alabama
+	depends = r-nleqslv
+	depends = r-numderiv
+	depends = r-rcpp
+	depends = r-rsolnp
+	optdepends = r-cobs
+	optdepends = r-evd
+	optdepends = r-expint
+	optdepends = r-gmm
+	optdepends = r-ismev
+	optdepends = r-knitr
+	optdepends = r-mvpot
+	optdepends = r-mvtnorm
+	optdepends = r-revdbayes
+	optdepends = r-rmarkdown
+	optdepends = r-tinytest
+	optdepends = r-truncatednormal
+	source = https://cran.r-project.org/src/contrib/mev_2.2.tar.gz
+	md5sums = 1883fe7aeb08c29a8bce72b212b2f8c6
+	b2sums = c0f1a5dc6998628a36d4f4e324902584ac1ad6d47903e8c74e9b0ae571eba6e94c9eb84cd29e56157a1ee18283d1fadf8837daab9e657ef1939e3137c5825592
+
+pkgname = r-mev
