@@ -1,6 +1,6 @@
 # Maintainer: so1omon
 pkgname=plex-tui
-pkgver=0.17.37
+pkgver=0.18.0
 pkgrel=1
 pkgdesc="Standalone Plex terminal UI with mpv playback"
 arch=("any")
@@ -22,7 +22,7 @@ makedepends=(
   "python-wheel"
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=("da08e7250dbb513ec7b8e48c6e9d121eed1cf33a55c9f469bc37fcc0a7352532")
+sha256sums=("05cc3f0b2a687f2f57359eb376da5459faeb91c767516ef9400417338e584632")
 
 build() {
   cd "$pkgname-$pkgver"
