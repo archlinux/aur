@@ -2,7 +2,7 @@
 
 _pkgname=kiri
 pkgname=kwin-kiri
-pkgver=1.4
+pkgver=1.5
 pkgrel=1
 pkgdesc='Scrollable tiling KWin script in the style of niri (Karousel fork)'
 arch=(x86_64 i686 aarch64 armv7h)
@@ -15,7 +15,7 @@ makedepends=('cmake' 'extra-cmake-modules' 'git' 'vulkan-headers')
 
 _pkgver="${pkgver/./_}"
 source=("$_pkgname-$pkgver.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('9c3ba9c5b09015d3f126e207c43f252cf726392d2def4e7d8acf9da2d4fdee94')
+sha256sums=('bb554b1b480f0c1d56225be5026ad10163924879ddd34022a35a3491ac78d84f')
 
 build() {
     cmake -S "$srcdir/${_pkgname}_${_pkgver}/effect-cpp" \

@@ -1,6 +1,6 @@
 pkgbase = kwin-kiri
 	pkgdesc = Scrollable tiling KWin script in the style of niri (Karousel fork)
-	pkgver = 1.4
+	pkgver = 1.5
 	pkgrel = 1
 	url = https://github.com/SeniorMatt/kiri
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = kwin-kiri
 	depends = plasma-workspace
 	depends = qt6-declarative
 	optdepends = python: niri2kiri script
-	source = kiri-1.4.tar.gz::https://github.com/SeniorMatt/kiri/releases/download/v1.4/kiri_1_4.tar.gz
-	sha256sums = 9c3ba9c5b09015d3f126e207c43f252cf726392d2def4e7d8acf9da2d4fdee94
+	source = kiri-1.5.tar.gz::https://github.com/SeniorMatt/kiri/releases/download/v1.5/kiri_1_5.tar.gz
+	sha256sums = bb554b1b480f0c1d56225be5026ad10163924879ddd34022a35a3491ac78d84f
 
 pkgname = kwin-kiri
