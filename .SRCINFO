@@ -1,6 +1,6 @@
 pkgbase = python-appium-python-client
 	pkgdesc = Python language bindings for Appium
-	pkgver = 6.7.0
+	pkgver = 6.7.6
 	pkgrel = 1
 	url = https://github.com/appium/python-client
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = python-appium-python-client
 	depends = python
 	depends = python-selenium
 	depends = python-typing_extensions
-	source = python-appium-python-client-6.7.0.tar.gz::https://github.com/appium/python-client/archive/v6.7.0.tar.gz
-	sha256sums = c436bb084ed0b680b33e39e9961a0a4f793231bc086951d028c4d506ca627d0d
+	source = python-appium-python-client-6.7.6.tar.gz::https://github.com/appium/python-client/archive/v6.7.6.tar.gz
+	sha256sums = 1b5454cb5b6a2c688c95f7bdd627db50a07abf8b3d12457deb8dccc222baa676
 
 pkgname = python-appium-python-client
