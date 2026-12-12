@@ -1,17 +1,20 @@
 pkgbase = arprec
-	pkgdesc = An arbitrary precision math library for C++ and Fortran-90.
+	pkgdesc = Arbitrary precision floating-point arithmetic library for C++ and Fortran 90, with the mathtool interactive toolkit
 	pkgver = 2.2.19
 	pkgrel = 1
-	url = http://crd.lbl.gov/~dhbailey/mpdist/
-	changelog = arprec.changelog
+	url = https://github.com/BL-highprecision/ARPREC
 	arch = x86_64
-	arch = i686
-	license = custom:LBNL-BSD
-	makedepends = catdoc
-	source = http://crd.lbl.gov/~dhbailey/mpdist/arprec-2.2.19.tar.gz
-	source = http://crd.lbl.gov/~dhbailey/mpdist/LBNL-BSD-License.doc
-	sha512sums = 97cf090398aa169e31711077efd26dc6da1f62291ab37b241b133634838bdd44743f85b86b861a3be18d2696ae9132afb6cd1871502bedb9cc17dfb63fde2632
-	sha512sums = 5db2d242c249ccd6ed4e7fc59a6ebba7c83274b1cf330d0d12e97da32ea0da9b9b0b0c1f51c58f809658ea92f7afbf5d3a1c75d899f94ec38a0d91926608cf85
+	license = BSD-3-Clause-LBNL
+	makedepends = gcc-fortran
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = libgfortran
+	depends = libquadmath
+	depends = qd
+	source = arprec-2.2.19.tar.gz::https://src.fedoraproject.org/repo/pkgs/arprec/arprec-2.2.19.tar.gz/sha512/97cf090398aa169e31711077efd26dc6da1f62291ab37b241b133634838bdd44743f85b86b861a3be18d2696ae9132afb6cd1871502bedb9cc17dfb63fde2632/arprec-2.2.19.tar.gz
+	source = arprec-LICENSE.md::https://raw.githubusercontent.com/BL-highprecision/ARPREC/v2.2.20/LICENSE.md
+	sha256sums = c0d1143bd9659a2996f25898912c0ba48bd0dba38c7bb4ae8ea406c257f6184e
+	sha256sums = e13abfc7765829577357f092cefc760f1fa0ba6830297b86af0af8588e430dc0
 
 pkgname = arprec
-
