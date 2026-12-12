@@ -1,7 +1,7 @@
 pkgbase = d2rloader
 	pkgdesc = Launch and manage several Diablo II: Resurrected accounts
-	pkgver = 2.0.1
-	pkgrel = 2
+	pkgver = 2.0.2
+	pkgrel = 1
 	url = https://github.com/sh4nks/d2rloader
 	arch = x86_64
 	license = MIT
@@ -25,7 +25,7 @@ pkgbase = d2rloader
 	optdepends = steam: launch Steam accounts
 	optdepends = gamemode: run the game with GameMode
 	optdepends = breeze: Breeze widget style
-	source = d2rloader-2.0.1.tar.gz::https://github.com/sh4nks/d2rloader/archive/v2.0.1.tar.gz
-	sha256sums = 2569571264ed417f4460ec1d9e6cc0ec594904cdc816130771b31d633d80b11e
+	source = d2rloader-2.0.2.tar.gz::https://github.com/sh4nks/d2rloader/archive/v2.0.2.tar.gz
+	sha256sums = 0dec5ba48a023d2cd597e596adabbf1902c8fdd4392979f1952b83a032e97c6e
 
 pkgname = d2rloader

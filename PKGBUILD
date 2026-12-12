@@ -1,7 +1,7 @@
 # Maintainer: Peter Justin <peter.justin@outlook.com>
 pkgname=d2rloader
-pkgver=2.0.1
-pkgrel=2
+pkgver=2.0.2
+pkgrel=1
 pkgdesc='Launch and manage several Diablo II: Resurrected accounts'
 arch=('x86_64')
 url='https://github.com/sh4nks/d2rloader'
@@ -31,7 +31,7 @@ optdepends=(
   'breeze: Breeze widget style'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/sh4nks/d2rloader/archive/v$pkgver.tar.gz")
-sha256sums=('2569571264ed417f4460ec1d9e6cc0ec594904cdc816130771b31d633d80b11e')
+sha256sums=('0dec5ba48a023d2cd597e596adabbf1902c8fdd4392979f1952b83a032e97c6e')
 
 build() {
   cmake -B build -S d2rloader-$pkgver \
