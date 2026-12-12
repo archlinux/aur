@@ -1,6 +1,6 @@
 # Maintainer: munenick <https://github.com/MuNeNICK>
 pkgname=hypr-rdp
-pkgver=0.1.9
+pkgver=0.1.10
 pkgrel=1
 pkgdesc="Native RDP server for Hyprland"
 arch=('x86_64')
@@ -28,7 +28,7 @@ optdepends=(
     'libva-mesa-driver: VA-API hardware encoding for AMD GPUs'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/MuNeNICK/hypr-rdp/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('5c7b7545b2546eabd71b963684b32c96719da281b9a4fb726e601b16739e7984')
+sha256sums=('880cd79c5d86c04e0806005828a4555d29fce31a9dce221d38ed8d71e7c0c93c')
 
 prepare() {
     cd "$pkgname-$pkgver"
