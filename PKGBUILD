@@ -3,8 +3,8 @@
 
 _plug=zsmooth
 pkgname=vapoursynth-plugin-${_plug}
-pkgver=0.20.0
-pkgrel=2
+pkgver=0.20.1
+pkgrel=1
 pkgdesc="Plugin for VapourSynth: ${_plug}"
 arch=('x86_64')
 url='https://github.com/adworacz/zsmooth'
@@ -12,7 +12,7 @@ license=('MIT')
 depends=('vapoursynth')
 makedepends=('zig>=0.16' 'zig<0.17')
 source=("https://github.com/adworacz/zsmooth/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('218d141fe0b0e1cac2c6a16f2d653dd2fb4ea6f0b8d0792232dbbe2107469600')
+sha256sums=('7049b85bcce770713034879141fdf29c89832e8c1d90d844789b8c6659197684')
 
 build() {
 	cd "zsmooth-${pkgver}"
