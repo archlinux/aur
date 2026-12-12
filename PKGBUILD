@@ -1,7 +1,7 @@
 # Maintainer: Alper Ortac <alportac@gmail.com>
 # Adapted from the Infinitary Labs Arch package recipe.
 pkgname=infinitary-bin
-pkgver=0.8.17
+pkgver=0.8.18
 pkgrel=1
 pkgdesc="Your own AI studio: a first mate and crew that work for you"
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ _base="https://downloads.getinfinitary.com/releases/v${pkgver}/infinitary-${pkgv
 source_x86_64=("${_base}-amd64.deb")
 source_aarch64=("${_base}-arm64.deb")
 noextract=("infinitary-${pkgver}-linux-amd64.deb" "infinitary-${pkgver}-linux-arm64.deb")
-sha256sums_x86_64=('e4dc700b144fb9aac72d4e799cf63eff1f48ea50fa09962f5fb6486c05249aa7')
-sha256sums_aarch64=('1cb920c0c110e52b5046b06525b611db59e40bc79266bc47ff4970e40cba5f7e')
+sha256sums_x86_64=('93189fc4cbda3e65a76cc8b585542e2c179472516ef18fd1f5c410731a0a8c3a')
+sha256sums_aarch64=('854046a6c33066c268fca2814127387a946ada606842aeaa3d90063759df04d5')
 
 package() {
   local debarch=amd64
