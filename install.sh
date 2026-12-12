@@ -21,11 +21,11 @@ FRESH=0
 
 usage() {
     cat <<'HELP'
-Usage: ./install.sh [--fresh] [path/to/WorkBuddy.dmg | path/to/WorkBuddy.app]
+Usage: ./install.sh [--fresh] [path/to/WorkBuddy.dmg|.zip | path/to/WorkBuddy.app]
 
 Builds a local Linux Electron app from a user-owned official WorkBuddy
-macOS Intel/x64 DMG or extracted .app bundle. With no path, the installer
-expects exactly one official DMG in downloads/.
+macOS Intel/x64 DMG/ZIP or extracted .app bundle. With no path, the installer
+expects exactly one official archive in downloads/.
 
 Environment:
   WORKBUDDY_INSTALL_DIR     Output app directory (default: ./workbuddy-app)

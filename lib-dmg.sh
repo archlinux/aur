@@ -12,26 +12,27 @@ resolve_input_path() {
     fi
 
     if [ -d "$SCRIPT_DIR/downloads" ]; then
-        mapfile -d '' candidates < <(find "$SCRIPT_DIR/downloads" -maxdepth 1 -type f -name "*.dmg" -print0 | sort -z)
+        mapfile -d '' candidates < <(find "$SCRIPT_DIR/downloads" -maxdepth 1 -type f \
+            \( -name "*.dmg" -o -name "*.zip" \) -print0 | sort -z)
         if [ "${#candidates[@]}" -eq 1 ]; then
             realpath "${candidates[0]}"
             return 0
         fi
         if [ "${#candidates[@]}" -gt 1 ]; then
-            error "Multiple DMGs found in downloads/. Pass one explicitly."
+            error "Multiple archives found in downloads/. Pass one explicitly."
         fi
     fi
 
     if [ -d "$SCRIPT_DIR/build/app-extracted" ]; then
         mapfile -d '' candidates < <(find "$SCRIPT_DIR/build/app-extracted" -maxdepth 4 -name "*.app" -type d -print0 | sort -z)
         if [ "${#candidates[@]}" -eq 1 ]; then
-            warn "No DMG found in downloads/; using already extracted app fallback"
+            warn "No archive found in downloads/; using already extracted app fallback"
             realpath "${candidates[0]}"
             return 0
         fi
     fi
 
-    error "No input found. Pass a DMG/.app path or place one official DMG in downloads/."
+    error "No input found. Pass a DMG/ZIP/.app path or place one official archive in downloads/."
 }
 
 resolve_app_bundle() {
@@ -49,16 +50,16 @@ resolve_app_bundle() {
     seven_log="$WORK_DIR/7z.log"
     mkdir -p "$extract_dir"
 
-    info "Extracting DMG with $(basename "$seven_zip_cmd")"
+    info "Extracting archive with $(basename "$seven_zip_cmd")"
     status=0
     "$seven_zip_cmd" x -y -snl "$input_path" -o"$extract_dir" >"$seven_log" 2>&1 || status=$?
 
     app_bundle="$(find "$extract_dir" -maxdepth 5 -name "*.app" -type d | sort | head -n 1)"
     if [ "$status" -ne 0 ] && [ -z "$app_bundle" ]; then
         cat "$seven_log" >&2
-        error "Failed to extract DMG"
+        error "Failed to extract archive"
     fi
-    [ -n "$app_bundle" ] || error "Could not find .app bundle in DMG"
+    [ -n "$app_bundle" ] || error "Could not find .app bundle in archive"
 
     echo "$app_bundle"
 }

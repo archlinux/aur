@@ -4,8 +4,8 @@
 # project (see LICENSE.port-tool). Not affiliated with Tencent. See DISCLAIMER.
 
 pkgname=workbuddy-international-bin
-_pkgver=5.5.2.37849279
-_build=910352f0
+_pkgver=5.12.4.46031840
+_build=59e2205b
 _electronver=37.10.3
 pkgver=${_pkgver}_${_build}
 pkgrel=1
@@ -14,41 +14,36 @@ arch=('x86_64')
 url="https://www.workbuddy.ai"
 license=('custom')
 depends=('libsecret' 'libappindicator-gtk3' 'nss' 'alsa-lib' 'gtk3' 'libxss')
-makedepends=('nodejs' 'npm' 'p7zip' 'unzip' 'python' 'imagemagick')
+makedepends=('nodejs' 'npm' '7zip' 'unzip' 'python' 'imagemagick')
 optdepends=('nodejs-lts: frontend skills'
             'gnome-shell-extension-appindicator: tray icon support')
 options=(!strip !debug)
 
-# The international edition publishes no Linux package; the macOS x64 DMG is the
-# canonical source. Version and DMG sha256 are published by the official update
+# The international edition publishes no Linux package; the macOS x64 ZIP is the
+# canonical source. Version and ZIP sha256 are published by the official update
 # API:  curl 'https://www.workbuddy.ai/v2/update?platform=workbuddy-darwin-x64'
-# The Electron runtime version matches the one bundled in the DMG.
-_dmg="WorkBuddy-darwin-x64-${_pkgver}-${_build}.dmg"
+# The Electron runtime version matches the one bundled in the app.
+_zip="WorkBuddy-darwin-x64-${_pkgver}-${_build}.zip"
 _electronzip="electron-v${_electronver}-linux-x64.zip"
-source=("${_dmg}::https://codebuddy-1328495429.cos.accelerate.myqcloud.com/workbuddy/saas/darwin-x64/WorkBuddy-darwin-x64-${_pkgver}-${_build}.dmg"
+source=("${_zip}::https://download.codebuddy.ai/workbuddy/saas/darwin-x64/${_zip}"
         "${_electronzip}::https://github.com/electron/electron/releases/download/v${_electronver}/${_electronzip}"
         "workbuddy-international.desktop")
-sha256sums=('722065401d9e8fc0b49147662198e132f62e18df0ce03baee23336caf1687006'
+sha256sums=('666d2ceacf18d4124bb92363fa5c88b026beb572b834152c40ea3416beb13a7b'
             'c0b4edd6bd9858cda4cf7ab299e69a2d3ecd2e5fcca78507bc0851ba35614660'
             '6fcbfa4cba8e730e603b68fcca484c7963aacdaf56a3f6c5c47ff320a5189e85')
-
-prepare() {
-    # Extract the .app bundle out of the DMG
-    rm -rf "${srcdir}/dmg"
-    mkdir -p "${srcdir}/dmg"
-    7z x -o"${srcdir}/dmg" "${srcdir}/${_dmg}" -y >/dev/null
-}
 
 build() {
     # Run the vendored conversion toolchain: use the pre-seeded Linux Electron
     # runtime, rebuild native modules for Linux, apply runtime patches
-    # (anchor-tolerant; 5.5.x needs almost none of them).
+    # (the patcher skips anchors already fixed upstream).
     export WORKBUDDY_APP_ID="WorkBuddy AI"
     export WORKBUDDY_APP_DISPLAY_NAME="WorkBuddy AI (International)"
     export WORKBUDDY_INSTALL_DIR="${srcdir}/workbuddy-app"
     export WORKBUDDY_ELECTRON_ZIP="${srcdir}/${_electronzip}"
     local app_bundle
-    app_bundle="$(find "${srcdir}/dmg" -maxdepth 2 -name "*.app" -type d | head -1)"
+    # makepkg extracts the ZIP source automatically; the .app sits at the
+    # top level of $srcdir.
+    app_bundle="$(find "${srcdir}" -maxdepth 2 -name "*.app" -type d ! -path "*/__MACOSX/*" | head -1)"
     bash "${startdir}/install.sh" "${app_bundle}"
 }
 
