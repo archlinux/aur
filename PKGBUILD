@@ -2,10 +2,10 @@
 pkgname=discord-phoenix-sunbird
 epoch=1
 pkgver=2.0.100825
-pkgrel=2
+pkgrel=3
 _distro=2.0.100825
-_loader=2026.12.10.1147-771cf46b9
-_sunbird=771cf46b92cd22ccdd1e31ce1d4a046fb4559639
+_loader=2026.12.12.2131-2282a20fd
+_sunbird=2282a20fdf4fae8c2e643df545e6d4b140d5b497
 pkgdesc="Native Rust Discord client (alpha) with the Sunbird plugin runtime preloaded"
 arch=('x86_64')
 url="https://sunbird.tools/"
@@ -41,7 +41,7 @@ source=("discord-phoenix-${pkgver}.distro::$_distrourl"
         "com.discord.libdiscord-256.png"
         "com.discord.libdiscord-512.png")
 sha256sums=('0d7c2f8b1e672ef96e0ed293e3a52b7ff204bc97ee136a5787fdfe57bdda5402'
-            'bf0a68ff2edf6d51b1b04548b5a4a66abd43650f27e5002a55d73ae5263e3a65'
+            'd0d33d87d2bde9504eb85804228e9b9025c74cb36e215b1795b58193baeb9ab8'
             '655cca4a63ddba8508d0657bdb035c76827e92958f0e87a51001616a977bb99b'
             '3cdbfd3335030f85ae0f10ba5ce72cfd687d294bc80eaf0c42fcb70f5e6657c0'
             'c582ff7ec775c6d398ec2b4e4101a62ded6557b522382054d5116f8b10486a75'
