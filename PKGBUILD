@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=decompTumor2Sig
-_pkgver=2.28.1
+_pkgver=3.0.0
 pkgname=r-${_pkgname,,}
-pkgver=2.28.1
+pkgver=3.0.0
 pkgrel=1
 pkgdesc='Decomposition of individual tumors into mutational signatures by signature refitting'
 arch=('any')
@@ -14,6 +14,7 @@ depends=(
   r-biocgenerics
   r-biostrings
   r-bsgenome.hsapiens.ucsc.hg19
+  r-bsgenome.hsapiens.ucsc.hg38
   r-data.table
   r-genomeinfodb
   r-genomicfeatures
@@ -24,9 +25,11 @@ depends=(
   r-plyr
   r-quadprog
   r-readxl
+  r-rlang
   r-s4vectors
   r-summarizedexperiment
   r-txdb.hsapiens.ucsc.hg19.knowngene
+  r-txdb.hsapiens.ucsc.hg38.knowngene
   r-variantannotation
 )
 optdepends=(
@@ -35,7 +38,7 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('dc87241630bf12976500474d64c0df2e49f8f6a5b4b59f826794f906e48e9757')
+sha256sums=('c5a7247dae1c1c82f97a494f57f59245f9fdd93b2a98ddeb7a9c77f7b4a1bf59')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
