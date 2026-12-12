@@ -2,7 +2,7 @@
 # Maintainer: araaha <ara.ahady at gmail dot com>
 
 pkgname='glimpse-pager'
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='A terminal pager for files and streams'
 url='https://github.com/araaha/glimpse'
@@ -12,7 +12,7 @@ provides=('glimpse-pager')
 conflicts=('glimpse-pager-bin' 'glimpse')
 makedepends=('go')
 source=("${pkgname}_${pkgver}.tar.gz::https://github.com/araaha/glimpse/releases/download/v${pkgver}/glimpse-${pkgver}.tar.gz")
-sha256sums=('ffc889039d1e4eb07f67cbe1c1bff645e8d412754a7c37fba4da03884deabdff')
+sha256sums=('14e7e75b9540c8a393aec0c5fabc509be27bad7fec80a1d6cf9f2cf76be4ee28')
 prepare() {
   go mod download
 }
