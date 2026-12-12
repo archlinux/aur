@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=SingleCellSignalR
-_pkgver=1.20.0
+_pkgver=2.4.0
 pkgname=r-${_pkgname,,}
-pkgver=1.20.0
+pkgver=2.4.0
 pkgrel=1
 pkgdesc='Cell Signalling Using Single Cell RNAseq Data Analysis'
 arch=('any')
@@ -12,13 +12,17 @@ license=('GPL')
 depends=(
   r
   r-biocmanager
+  r-bulksignalr
   r-circlize
+  r-complexheatmap
   r-data.table
   r-edger
   r-foreach
+  r-ggplot2
   r-gplots
   r-igraph
   r-limma
+  r-matrixtests
   r-multtest
   r-pheatmap
   r-rtsne
@@ -30,7 +34,7 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('f8fc76c47ecc2e38aaa977fc5b5df05681130a37a9d5eb505e53001ed5466267')
+sha256sums=('71aaf8935356c68ce7f5bf10e82a7c4140129888e4183f5df88b61fb6d206a65')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
