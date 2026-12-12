@@ -1,7 +1,7 @@
 # Maintainer: Piliii <naifmohsenaziz@gmail.com>
 pkgname=librenotes-bin
 pkgver=1.7.5
-pkgrel=1
+pkgrel=2
 pkgdesc="Private, self-hosted, end-to-end encrypted note-taking app"
 arch=('x86_64')
 url="https://github.com/Piliii/LibreNotes"
@@ -11,6 +11,8 @@ optdepends=('xdg-utils: open links from notes'
             'libsecret: secret-tool, for librenotes-cli to read the note key')
 provides=('librenotes')
 conflicts=('librenotes')
+# dart compile exe appends its program to the ELF; strip would cut it off (lnotes: "not an AOT snapshot")
+options=('!strip')
 
 source_x86_64=("${pkgname}-${pkgver}-linux-x86_64.tar.gz::https://github.com/Piliii/LibreNotes/releases/download/v${pkgver}/LibreNotes-${pkgver}-linux-x86_64.tar.gz")
 sha256sums_x86_64=('1454b938417794e589035400c7812788270c2e15db71a0d628bfb5e38e7a834a')
