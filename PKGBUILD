@@ -12,6 +12,7 @@ license=('LicenseRef-custom')
 depends=(
     'dbus'
     'glibc'
+    'iproute2'
     'libglvnd'
     'libx11'
     'libxcursor'
@@ -19,6 +20,7 @@ depends=(
     'libxinerama'
     'libxrandr'
     'libxxf86vm'
+    'systemd'
     'ukrainealarm-client>=0.2.0'
 )
 optdepends=(
@@ -30,12 +32,17 @@ conflicts=("${pkgbase}")
 options=('!strip')
 source=(
     "https://apt.ukrainealarm.com/pool/main/u/${pkgbase}/${pkgbase}_${pkgver}-0~bullseye0_amd64.deb"
+    "${pkgbase}.sh"
 )
 sha256sums=(
     '7a30db5beb07abf7432abc975d9e5ba97b3227daf6c431da3f07841633872f2b'
+    '4bd413089902db6877c284ef7aead5ffc6d51aab952e04e86c0e9e9c67df115e'
 )
 
 package() {
     bsdtar --no-same-owner -xf data.tar.xz -C "$pkgdir" ./usr
+    install -d "$pkgdir/usr/lib/${pkgbase}"
+    mv "$pkgdir/usr/bin/${pkgbase}" "$pkgdir/usr/lib/${pkgbase}/"
+    install -m755 "${pkgbase}.sh" "$pkgdir/usr/bin/${pkgbase}"
     sed -i 's/^Categories=.*/Categories=Network;/' "$pkgdir/usr/share/applications/${pkgbase}.desktop"
 }

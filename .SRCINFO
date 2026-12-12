@@ -7,6 +7,7 @@ pkgbase = ukrainealarm-client-gui
 	license = LicenseRef-custom
 	depends = dbus
 	depends = glibc
+	depends = iproute2
 	depends = libglvnd
 	depends = libx11
 	depends = libxcursor
@@ -14,6 +15,7 @@ pkgbase = ukrainealarm-client-gui
 	depends = libxinerama
 	depends = libxrandr
 	depends = libxxf86vm
+	depends = systemd
 	depends = ukrainealarm-client>=0.2.0
 	optdepends = xorg-xwayland: run the GUI in a Wayland session
 	optdepends = gnome-shell-extension-appindicator: enable this extension to access the system tray menu in GNOME
@@ -21,6 +23,8 @@ pkgbase = ukrainealarm-client-gui
 	conflicts = ukrainealarm-client-gui
 	options = !strip
 	source = https://apt.ukrainealarm.com/pool/main/u/ukrainealarm-client-gui/ukrainealarm-client-gui_0.1.1-0~bullseye0_amd64.deb
+	source = ukrainealarm-client-gui.sh
 	sha256sums = 7a30db5beb07abf7432abc975d9e5ba97b3227daf6c431da3f07841633872f2b
+	sha256sums = 4bd413089902db6877c284ef7aead5ffc6d51aab952e04e86c0e9e9c67df115e
 
 pkgname = ukrainealarm-client-gui-bin
