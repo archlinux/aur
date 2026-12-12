@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=EpiMix
-_pkgver=1.14.0
+_pkgver=1.15.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -65,8 +65,8 @@ optdepends=(
   r-txdb.hsapiens.ucsc.hg19.knowngene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('9cfc3c222802f2bc91b77f7514793d17')
-b2sums=('2107235118cdd9dd4617ab27a717670772ccf9ba2a932ed00fecd3516ed6752c489019302ae8c36e8ca0e8a0fb33c0b4af6c1c60ec716357e197d1b6fb6f0866')
+md5sums=('289031be6ec1fd5b13ecae7e5983a503')
+b2sums=('990367f6aa75a12192c31e35b6ab82382a609f84fb120d3426ca6af67373455d6168abdf9afe66ed9f188b54541887733c68baf30128f0eaadf599b2f1820c89')
 
 build() {
   mkdir build
