@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=ribosomeProfilingQC
-_pkgver=1.24.0
+_pkgver=1.26.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -14,6 +14,7 @@ depends=(
   r-biocgenerics
   r-biostrings
   r-bsgenome
+  r-cigarillo
   r-edaseq
   r-genomeinfodb
   r-genomicalignments
@@ -51,8 +52,8 @@ optdepends=(
   r-vsn
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('b83739cb7f05c317a8bb6d386a2fa2e1')
-b2sums=('3dbafb7258ef62023e4e74c6270d0f6b72c4de0cd0d7aea5e188be050d59e7a736a4901468eeda28771246b1109d59d2f0e3da248fe379d5c1bcd8cf149581f0')
+md5sums=('934f7d67f10b219228b6c3acad115c0a')
+b2sums=('74c342e7ae20117d71a6bdbeb8541562731d5f9e2cfb7cfe762b233e112001d80b1bef77c1fe8f585ffa40380c214ae86ff457a8aa902c9786c0ebe637245d42')
 
 build() {
   mkdir build
