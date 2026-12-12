@@ -1,6 +1,6 @@
 pkgbase = smart-dnd
 	pkgdesc = Automated Do Not Disturb based on schedules and calendar events for Linux desktops
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/keithvassallomt/smart-dnd-linux
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = smart-dnd
 	optdepends = swaync: control SwayNotificationCenter
 	optdepends = dunst: control Dunst
 	conflicts = smart-dnd-git
-	source = smart-dnd-0.1.1.tar.gz::https://github.com/keithvassallomt/smart-dnd-linux/archive/refs/tags/v0.1.1.tar.gz
-	sha256sums = e14ca5533555e2f477f266db1b22f3d78e3fa9e586a7bc851c588471f48cab22
+	source = smart-dnd-0.1.2.tar.gz::https://github.com/keithvassallomt/smart-dnd-linux/archive/refs/tags/v0.1.2.tar.gz
+	sha256sums = 04e9ea53e8a0913a2c107e08ffaebca68a61cb3cf2c5dc66a7bc0a2a3fd510c2
 
 pkgname = smart-dnd

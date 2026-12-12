@@ -1,6 +1,6 @@
 # Maintainer: Keith Vassallo <keith@vassallo.cloud>
 pkgname=smart-dnd
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Automated Do Not Disturb based on schedules and calendar events for Linux desktops"
 arch=('any')
@@ -25,7 +25,7 @@ optdepends=(
 )
 conflicts=('smart-dnd-git')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('e14ca5533555e2f477f266db1b22f3d78e3fa9e586a7bc851c588471f48cab22')
+sha256sums=('04e9ea53e8a0913a2c107e08ffaebca68a61cb3cf2c5dc66a7bc0a2a3fd510c2')
 
 build() {
     cd "${srcdir}/smart-dnd-linux-${pkgver}"
