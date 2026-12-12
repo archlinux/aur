@@ -13,7 +13,7 @@
 # is an absolute symlink — safe by design.
 
 pkgname=c0wrk-zabbius-cuda-git
-pkgver=0.19.0.r1.gb6a93ae7
+pkgver=0.19.0.r79.gc8fa3775
 pkgrel=1
 pkgdesc='Desktop AI coding-agent built with Wails (Go + React) — CUDA flavor, git build'
 arch=(x86_64)
@@ -35,7 +35,7 @@ options=(!strip)
 # `wails` is NOT a makedepend: build() compiles the CLI from source at the
 # version the wails/v2 library pins in go.mod (v2.16.0).
 source=(
-  'c0wrk::git+https://github.com/zabbius/c0wrk.git#commit=b6a93ae7c4417c71ff6285e84b347b943af5b554'
+  'c0wrk::git+https://github.com/zabbius/c0wrk.git#commit=c8fa3775d0daaadff36d2f29619bfcc21f427e4d'
   'c0wrk.desktop'
 )
 sha256sums=(
