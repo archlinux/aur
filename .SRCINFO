@@ -1,0 +1,13 @@
+pkgbase = stor-bin
+	pkgdesc = A simpler GNU Stow alternative in Rust (prebuilt binary)
+	pkgver = 0.5.0
+	pkgrel = 1
+	url = https://github.com/levinion/stor
+	arch = x86_64
+	license = GPL-3.0-only
+	provides = stor
+	conflicts = stor
+	source_x86_64 = https://github.com/levinion/stor/releases/download/v0.5.0/stor-0.5.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = a1a3737694c527422de2e33e3b817143ecb270b32ce8af793546f892ea6faa44
+
+pkgname = stor-bin
