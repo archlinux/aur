@@ -2,9 +2,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=bluster
-_pkgver=1.22.0
+_pkgver=1.24.0
 pkgname=r-${_pkgname,,}
-pkgver=1.22.0
+pkgver=1.24.0
 pkgrel=1
 pkgdesc='Clustering Algorithms for Bioconductor'
 arch=('x86_64')
@@ -18,6 +18,9 @@ depends=(
   r-rcpp
   r-s4vectors
   gcc
+)
+makedepends=(
+  r-assorthead
 )
 optdepends=(
   r-apcluster
@@ -39,7 +42,7 @@ optdepends=(
   r-viridis
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('2d900372822e338b74c8dccc93a3a6879f5e116399c77ce86e2251124be6c038')
+sha256sums=('0355ddf389f367b15fd4da843b14566b0a4e13f9c1719f7d1f044cdfe685d086')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
