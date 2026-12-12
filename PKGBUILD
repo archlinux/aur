@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=phantasusLite
-_pkgver=1.10.0
+_pkgver=1.12.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -29,8 +29,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('b3a578c9da8f8f9944a3a0ee100c371d')
-b2sums=('8d9315f4cbb2e5d7605f4c845e8758be5c79546511320e449e73a57da3b216a6e73d70c98530a58106428b1ab011aa961ef90ce40b2a2b1e1d891ef3b4f9cfbb')
+md5sums=('bdf5a41c0af95d308900a139a4464365')
+b2sums=('913e24b3e0ae79bd052064a9a280e07fba816f8f9a559d09ecf504fcac15bbb4dc34b56653dd155662a438bbc609eb90225406e333d07263d4885cd7eb680dba')
 
 build() {
   mkdir build
