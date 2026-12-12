@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Maintainer: Kaz Walker <me@kazatron.com>
 pkgname=workfort
-pkgver=0.10.0
+pkgver=0.10.1
 pkgrel=1
 pkgdesc='WorkFort service shell and proxy'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('Apache-2.0')
 depends=('sqlite')
 makedepends=('rust' 'cargo' 'nodejs' 'pnpm' 'pkg-config')
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('bf62ada30226164ad2bb978d45679ed32cb4654e367b3d3d80e7f9f1f2ae9cac')
+sha256sums=('9852b8e27db7210ed15e83f38cfc72b26790e8ca26ac16b78bb2867ae17c76a9')
 
 build() {
     cd "Scope-${pkgver}"
