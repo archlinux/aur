@@ -2,7 +2,7 @@
 # Contributor: Oleksandr Natalenko <oleksandr@natalenko.name>
 
 pkgname=spadfs-utils
-pkgver=1.0.20
+pkgver=1.0.22
 pkgrel=1
 pkgdesc="SPAD filesystem userspace utilities"
 arch=(x86_64)
@@ -10,7 +10,7 @@ url="http://www.jikos.cz/~mikulas/spadfs/"
 license=(unknown)
 optdepends=('spadfs-dkms: DKMS kernel module')
 source=(http://www.jikos.cz/~mikulas/spadfs/download/spadfs-${pkgver}.tar.gz)
-sha256sums=('579a2b478dfd87c6dbc25faad25caf8e1d54c261f50b55ad7269e756f448627a')
+sha256sums=('bb7f249e0bfc44e301a791f563ae3dbabb741083fb5cb5dcc6d3d2df81483765')
 
 package() {
 	cd spadfs-${pkgver}
