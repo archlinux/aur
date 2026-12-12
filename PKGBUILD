@@ -12,7 +12,7 @@ depends=('rtmidi' 'sdl2')
 makedepends=('cmake' 'git')
 provides=('nuked-sc55')
 conflicts=('nuked-sc55')
-source=('git+https://github.com/nukeykt/Nuked-SC55.git#tag=${pkgver}')
+source=("git+https://github.com/nukeykt/Nuked-SC55.git#tag=${pkgver}")
 sha256sums=('b225c764af03f808f6dc21d05d868152af1427711065a531e0cf0d8b2b0a4a71')
 
 build() {

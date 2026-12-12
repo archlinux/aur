@@ -1,0 +1,9 @@
+# Git repo folder.
+Nuked-SC55/
+
+# makepkg work folders
+src/
+pkg/
+
+# Arch package.
+*.pkg.tar.zst

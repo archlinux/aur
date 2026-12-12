@@ -12,7 +12,7 @@ pkgbase = nuked-sc55
 	depends = sdl2
 	provides = nuked-sc55
 	conflicts = nuked-sc55
-	source = git+https://github.com/nukeykt/Nuked-SC55.git#tag=${pkgver}
+	source = git+https://github.com/nukeykt/Nuked-SC55.git#tag=final
 	sha256sums = b225c764af03f808f6dc21d05d868152af1427711065a531e0cf0d8b2b0a4a71
 
 pkgname = nuked-sc55
