@@ -3,7 +3,7 @@
 _pkgauthor=d99kris
 _pkgname=namp
 pkgname=${_pkgname}
-pkgver=2.69
+pkgver=2.72
 pkgrel=1
 _pkgvername=v${pkgver}
 pkgdesc="Terminal-based audio player"
@@ -18,7 +18,7 @@ depends=('glibc' 'libgcc' 'libstdc++' 'qt6-base' 'qt6-multimedia' 'libglvnd' 'nc
 makedepends=('qt6-base' 'qt6-tools' 'qtutilities-qt6' 'qt6-multimedia' 'qt6-multimedia-ffmpeg' 'qt6-imageformats' 'gstreamer' 'help2man')
 
 source=("${pkgname}-${pkgver}.tgz::https://github.com/${_pkgauthor}/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('fd8a46cfebdc2e3c7d16c0f58d9378b5a8da0b64ef44ec3851d9aee8c2c80ced')
+sha256sums=('5862bc3df0da252169adb41455d894af7b4d44305a21340046130cb4a70c0e5d')
 
 
 build() {
