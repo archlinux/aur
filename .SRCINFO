@@ -1,0 +1,16 @@
+pkgbase = checkhealth-bin
+	pkgdesc = Check your toolbelt, or your AI agent's sandbox, for necessary tools
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/pirafrank/checkhealth
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = checkhealth
+	conflicts = checkhealth
+	source_x86_64 = https://github.com/pirafrank/checkhealth/releases/download/v0.2.0/checkhealth-0.2.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = a0276f716758f4e5786434b87d3dba7a7df582d9d0d1f22aa574aca6383b5feb
+	source_aarch64 = https://github.com/pirafrank/checkhealth/releases/download/v0.2.0/checkhealth-0.2.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = c2afe618e150445ba9752eea9a8cbeec9fb9fd3707b2795bae66caf490340e15
+
+pkgname = checkhealth-bin
