@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=frps-onekey-bin
-pkgver=0.72.0
+pkgver=0.72.1
 pkgrel=1
 pkgdesc="Frp server one-click configuration script"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/frp_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/frp_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('daf719b32ca2778770bb92955e231a07414d754378b9af328aa2642862479804')
-sha256sums_aarch64=('02180b857480302fd934e9ddbd50fe2f73229f99062f88756abc6de9df5e95cf')
+sha256sums_x86_64=('2cd1ea94ad059d457d52a74a5346fa7807ed196187405e834f5547df20ee4394')
+sha256sums_aarch64=('3e871c34999cc25a20078fe3ccd3e58c6bdd339abe7a07320c5431cb08f0ce2d')
 
 package() {
   local _dir
