@@ -1,6 +1,6 @@
 pkgbase = python-docvortex
 	pkgdesc = Fast multi-format document parsing and conversion engine (MinerU dependency)
-	pkgver = 0.8.7
+	pkgver = 0.8.8
 	pkgrel = 1
 	url = https://github.com/opendatalab/DocVortex
 	arch = x86_64
@@ -35,7 +35,7 @@ pkgbase = python-docvortex
 	optdepends = python-mathml2omml: DOCX math conversion
 	optdepends = python-metafile-render: WMF/EMF embedded image rendering
 	optdepends = python-pypptx-with-oxml: PPTX analysis
-	source = https://files.pythonhosted.org/packages/d0/73/20fce5ca3beb3b17534cf1530af59ece3b759879c4744d4ef9896fdd5f88/docvortex-0.8.7-cp311-abi3-manylinux_2_28_x86_64.whl
-	sha512sums = acee13dbd8efe7d575c3316ffb44a59d04cdc902bdb4a09ffc1c09428767d7ef602fbb4e2efa1c44e39896d62a45611c2ef0ef03902aa43715dc03de5e7a9d83
+	source = https://files.pythonhosted.org/packages/fc/53/cb76829033cf09ab103976bf66f5c1acb8914dbde92188f066dafa235839/docvortex-0.8.8-cp311-abi3-manylinux_2_28_x86_64.whl
+	sha512sums = f58fb049ef29242e42b2bc326cb13aa6cac6ceec37a0f47b2e9ed8d777c974647ea2a484d281316ebfcf8e9f2217a7eb14d11e58dee7fdd9b2097e85134ec47a
 
 pkgname = python-docvortex
