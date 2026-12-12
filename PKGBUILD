@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=iron-proxy-bin
-pkgver=0.63.0
+pkgver=0.64.0
 pkgrel=1
 pkgdesc="Egress firewall for untrusted workloads"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/iron-proxy_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/iron-proxy_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('5ee29130a8af26dcbb3b6ff8887bbfe7b44170d6c571d7adb14ff5d9817f8c29')
-sha256sums_aarch64=('0a124a0658919c9a6f145845d92948a8368a6e91bd30ff343344898a6e181671')
+sha256sums_x86_64=('d4f650a756b6b12820a26fe72d57ab17b1fd66a3a77f0eafa54fd1863f044b33')
+sha256sums_aarch64=('e2707353cafe188eea49ebaa4912f4b34ec70c96c00e33645faf6df27c0a1f33')
 
 package() {
   install -Dm755 "iron-proxy" "${pkgdir}/usr/bin/iron-proxy"
