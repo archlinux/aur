@@ -2,7 +2,7 @@
 # Contributor: Stephanie Wilde-Hobbs <hi@stephanie.is>
 
 pkgname=megacmd
-pkgver=2.7.1
+pkgver=2.8.1
 pkgrel=1
 pkgdesc="MEGA Command Line Interactive and Scriptable Application"
 url="https://github.com/meganz/MEGAcmd"
@@ -22,11 +22,11 @@ depends=(
   'fuse2'
 )
 makedepends=('cmake' 'git')
-_sdkhash=81755609b860b0c839cd08e4d5c708d65a731d54
+_sdkhash=2b7be711a558bcd02823fc75e8560b08d64dc1e7
 source=("${pkgname}-${pkgver}-${pkgrel}.tar.gz::https://github.com/meganz/MEGAcmd/archive/${pkgver}_Linux.tar.gz"
         "mega-sdk-${_sdkhash}.tar.gz::https://github.com/meganz/sdk/archive/${_sdkhash}.tar.gz")
-sha512sums=('f870e8c3088786644e01e09bf075c95ea11d2ff1f86ed5c7478780033f9bb6be559fb76f54910be806019e4295160064a3784b3f0ef5ef6f69c4a810615c97ad'
-            '4a67e3190fa494aa49502d57631ee20e7fa9aa6baed8d902a9dc179f9d62b235e02ffbcb3173fa119d89edb09941c74aec5ff702ab0202469b1ffb4dca7e490f')
+sha512sums=('a17587f5dfa57d4ae78d7fdf946a5c7a941299a5ca01055139953c95b8ffb516619315445de6697344d07450fb042123fb5fe32e93f56e76d3639a0bd1af374c'
+            'b269801986ccebcb612c10fc81c17e988b77d0259230b9825930e5fa916cbe13c49462437602c6aaac21677b49b9e93f13df548dc71dad904f29de7296b69ad2')
 
 prepare() {
   # Remove existing directory if it exists
