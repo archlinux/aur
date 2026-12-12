@@ -1,6 +1,6 @@
 pkgbase = thunar-devel
 	pkgdesc = File manager for Xfce (development version)
-	pkgver = 4.21.7
+	pkgver = 4.21.8
 	pkgrel = 1
 	url = https://thunar.xfce.org
 	arch = i686
@@ -31,9 +31,9 @@ pkgbase = thunar-devel
 	optdepends = thunar-archive-plugin: create and deflate archives
 	optdepends = thunar-media-tags-plugin: view/edit id3/ogg tags
 	optdepends = catfish: file search
-	provides = thunar=4.21.7
+	provides = thunar=4.21.8
 	conflicts = thunar
-	source = https://archive.xfce.org/src/xfce/thunar/4.21/thunar-4.21.7.tar.xz
-	sha256sums = fcb196b2f89cbcb8a3f5130fa9a1a11bc49d66a6403bc91aff7676648d95d51f
+	source = https://archive.xfce.org/src/xfce/thunar/4.21/thunar-4.21.8.tar.xz
+	sha256sums = 1251624d9418787a174d1896c231eb9782a2aea31390d4653b811535104c4f79
 
 pkgname = thunar-devel
