@@ -1,6 +1,6 @@
 pkgbase = souko
 	pkgdesc = Provides an easy way to organize clones of remote git repositories
-	pkgver = 0.4.6
+	pkgver = 0.4.7
 	pkgrel = 1
 	url = https://github.com/gifnksm/souko
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = souko
 	provides = souko
 	conflicts = souko-bin
 	options = !lto
-	source = souko-0.4.6.tar.gz::https://github.com/gifnksm/souko/archive/refs/tags/v0.4.6.tar.gz
-	sha256sums = 7eea59212fc46c45912760a1e805d45d4cf3b02cc61bc00d888e60b8d46472a5
+	source = souko-0.4.7.tar.gz::https://github.com/gifnksm/souko/archive/refs/tags/v0.4.7.tar.gz
+	sha256sums = 9fcf45ecd6336127ac1cdb594462e200d8781c20f0563c9d77baac86bf389afe
 
 pkgname = souko
