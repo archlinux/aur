@@ -1,7 +1,7 @@
 # Maintainer: daguo <dgxz99@users.noreply.github.com>
 
 pkgname=pinshot
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Lightweight Wayland screenshot, screen-pinning, scrolling capture and GIF tool for GNOME Shell'
 arch=('x86_64')
@@ -28,7 +28,6 @@ checkdepends=(
   'ttf-dejavu'
 )
 optdepends=(
-  'satty: annotate screenshots and pins'
   'libnotify: desktop notifications'
 )
 conflicts=('pinshot-bin' 'pinshot-git')
@@ -41,7 +40,7 @@ source=(
   "ppocrv5-mobile-rec.yml::https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx/resolve/main/inference.yml"
 )
 sha256sums=(
-  '8212051154a166f45a04674772dddbc0fce19d4a18c9f15df3a098c7ad03a680'
+  '907d80dba1c85b2f21b5f91a5d9535f0a3a3a845a770044d4737a553a30e3cb1'
   'a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d'
   '98069072e1b6b37d727fd9d9f11725faa46d6ea0de012f2ed26caea011c37699'
   'da72dc72ca4dc220df0dfde68c1dedc31c58d3e76a25871122e5056227d50092'
