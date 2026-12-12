@@ -1,0 +1,25 @@
+pkgbase = freeze-shot
+	pkgdesc = Select regions and windows from a frozen Hyprland desktop
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/axxapy/freeze-shot
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = gcc
+	makedepends = pkgconf
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = hyprland
+	depends = hyprlang>=0.5.0
+	depends = libhyprlang.so
+	optdepends = wl-clipboard: copy screenshots to the clipboard
+	optdepends = libnotify: desktop notifications
+	optdepends = satty: annotate saved screenshots
+	options = !lto
+	source = freeze-shot-5c2461124e8ec86c54c24879ca409e53c2ce5be0.tar.gz::https://github.com/axxapy/freeze-shot/archive/5c2461124e8ec86c54c24879ca409e53c2ce5be0.tar.gz
+	sha256sums = 5529888324ff2a6d2d2ff71da9de7dd44551da8a430f5ca54769da6b55f7fc9d
+
+pkgname = freeze-shot
