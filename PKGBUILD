@@ -13,7 +13,7 @@ conflicts=('zephyr-clash')
 options=('!strip' '!debug')
 install=${pkgname}.install
 source_x86_64=("https://github.com/Juwan-Hwang/Zephyr/releases/download/v${pkgver}/Zephyr_${pkgver}_linux-x86_64-full.deb")
-sha256sums_x86_64=('c2bdcc4fe0c000873bdd980f71136048cb8de20578d6055c634eb0c627e1a86f')
+sha256sums_x86_64=('7f0c9fdc658b724fb0eecdd45bd526acbf4f62f9c48626564fb5d5a377353f2f')
 
 package() {
     bsdtar -xf data.tar.gz -C "$pkgdir/"
