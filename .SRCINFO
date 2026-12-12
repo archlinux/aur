@@ -1,7 +1,7 @@
 pkgbase = chntpw-gui
 	pkgdesc = Grafische Oberfläche (PyQt6) für chntpw zum Zurücksetzen/Ändern von Windows-Passwörtern
-	pkgver = 1.0.9
-	pkgrel = 7
+	pkgver = 1.0.10
+	pkgrel = 2
 	url = https://github.com/wergosam/chntpw-gui
 	arch = any
 	license = GPL3
