@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=RiboDiPA
-_pkgver=1.20.0
+_pkgver=1.22.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -35,8 +35,8 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('849254a451b7561dd6a47fa75c9d4d3d')
-b2sums=('9f18710df86c4b41c017d9676043e871cc7ea189693976fe21d76bed0e35b3443282ea9654269e6aea6681d797814e09e5658d3b6f1070e32f4a0fe063f2cecf')
+md5sums=('36296a88b0ccbc03fb46f85ab573c979')
+b2sums=('b40a9f04ac725faac03be52684bdb9b31d1b322e0647271d0d323bc811931ac9f838c191ee9dad18f6090f1a42619706532ed2c3a8248cfa823f9d16b203c4b0')
 
 build() {
   mkdir build
