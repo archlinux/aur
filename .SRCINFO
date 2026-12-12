@@ -1,16 +1,16 @@
 pkgbase = gklib
 	pkgdesc = A library of various helper routines and frameworks used by many of the lab's software
 	pkgver = 0.0.1
-	pkgrel = 1
+	pkgrel = 2
+	epoch = 1
 	url = https://github.com/KarypisLab/GKlib
 	arch = x86_64
-	license = Apache-2.0
-	license = LGPL-2.1-or-later
-	license = BSD-3-Clause
+	license = Apache-2.0 AND LGPL-2.1-or-later
 	makedepends = cmake
-	makedepends = git
 	depends = glibc
-	source = git+https://github.com/KarypisLab/GKlib.git#tag=v0.0.1
-	sha512sums = 3dae5af7bc254086f31c3af43fa69748b7986e18a153e2e4388071c80dedcd4158ce122232778ec51200922105b96db0cb71af837e952cc5deca6b9b95310436
+	depends = libgcc
+	depends = libgomp
+	source = GKlib-0.0.1.tar.gz::https://github.com/KarypisLab/GKlib/archive/refs/tags/v0.0.1.tar.gz
+	sha256sums = 9ab4e0b4c3e06fde1de5b83991b9bcd9a3f424e8fe435e46020045fdc8a8e2b9
 
 pkgname = gklib
