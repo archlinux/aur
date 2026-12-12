@@ -3,7 +3,7 @@
 _module="machine68k"
 _pkgname="python-$_module"
 pkgname="$_pkgname"
-pkgver=0.5.2
+pkgver=0.5.3
 pkgrel=1
 pkgdesc="Cython binding for a m68k system emulator"
 url="https://github.com/cnvogelg/machine68k"
@@ -25,7 +25,7 @@ makedepends=(
 _pkgsrc="$_module-$pkgver"
 _pkgext="tar.gz"
 source=("$_pkgsrc.$_pkgext"::"https://files.pythonhosted.org/packages/source/${_module::1}/$_module/$_module-$pkgver.$_pkgext")
-sha256sums=('db184466f81a1926103cacb8d459b594633f89e556eb72fb4c7377cc3ac364ec')
+sha256sums=('a072f69ce00a0dd841da431725ca8778822835e90815edc9f54ba196930b6e27')
 
 build() {
   cd "$_pkgsrc"
