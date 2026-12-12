@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=coMethDMR
-_pkgver=1.16.0
+_pkgver=1.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -33,8 +33,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('82148930122164508a0e205c21fd5f0a')
-b2sums=('9f04400a990875fec5ae58fcb42441fe26f8bdada9e006d2474d8e35ee6015c42361596b9c361ddb669fe6ca3bed5d01dfb019694c2f0c69c6e1b320723616f7')
+md5sums=('b74a6582b5cc19d9c336c871521a00e5')
+b2sums=('f3707ccc741169bb0ac1f6e42cddbc3559b1b72c47ab3a81571b067af5ca98eec4e48109c3e7f0e59ef737eecb5353d74583f39e1a376d7928d1dfe87a58421e')
 
 build() {
   mkdir build
