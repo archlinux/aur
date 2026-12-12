@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Dungeon Fray
+Comment=Fast-paced roguelike/puzzle game
+Exec=dungeonfray
+Icon=dungeonfray
+Terminal=false
+Categories=Game;RolePlaying;

@@ -1,0 +1,25 @@
+pkgbase = dungeonfray
+	pkgdesc = Fast-paced roguelike/puzzle game with random dungeons, turn-based combat and perma-death
+	pkgver = 0.8
+	pkgrel = 1
+	url = https://www.moddb.com/games/dungeon-fray
+	arch = x86_64
+	license = LicenseRef-dungeonfray
+	depends = lib32-glibc
+	depends = lib32-zlib
+	depends = lib32-alsa-lib
+	depends = lib32-libx11
+	depends = lib32-libxext
+	optdepends = lib32-sdl12-compat: scaled fullscreen and better behaviour on modern desktops
+	optdepends = lib32-pipewire: sound on PipeWire systems
+	optdepends = lib32-alsa-plugins: sound on PulseAudio systems
+	options = !strip
+	options = !debug
+	source = dungeonfray0.8full-linux-only.tar.gz
+	source = dungeonfray.sh
+	source = dungeonfray.desktop
+	sha256sums = d9538703dec5baa6d34b62a1a27b1acdeb334eb18313c01b1d1683d70aeb38f8
+	sha256sums = bb52bf94458d8d6d1ac2e120f53fd379a33c556a7b20cb68063265132ae07dc0
+	sha256sums = c8642a5cdde5f3f20c57135e342cfd77ead32a79cf1908defd6c91acb89cf042
+
+pkgname = dungeonfray
