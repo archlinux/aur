@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=iCOBRA
-_pkgver=1.40.0
+_pkgver=1.42.0
 pkgname=r-${_pkgname,,}
-pkgver=1.40.0
+pkgver=1.42.0
 pkgrel=1
 pkgdesc='Comparison and Visualization of Ranking and Assignment Methods'
 arch=('any')
@@ -15,6 +15,7 @@ depends=(
   r-dt
   r-ggplot2
   r-limma
+  r-patchwork
   r-prompter
   r-reshape2
   r-rlang
@@ -22,6 +23,7 @@ depends=(
   r-scales
   r-shiny
   r-shinydashboard
+  r-simpleupset
   r-upsetr
 )
 optdepends=(
@@ -30,7 +32,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('a45f62d74bc130284755ce66faf704f10885bd90ab801bedd621ac84fe9e693d')
+sha256sums=('d3815a4509b4c647db28821db81a8aeb90b42952cdb6a036dd16fade9cdd0be5')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
