@@ -1,6 +1,6 @@
 pkgbase = rime-wanxiang-base-bin
 	pkgdesc = Wanxiang Pinyin input schema for Rime (Base edition)
-	pkgver = 18.2.1
+	pkgver = 18.2.4
 	pkgrel = 1
 	url = https://github.com/amzxyz/rime-wanxiang
 	install = rime-wanxiang-base-bin.install
@@ -10,8 +10,8 @@ pkgbase = rime-wanxiang-base-bin
 	optdepends = rime-wanxiang-gram-zh-hans: Wanxiang Chinese grammar model for improved sentence input
 	provides = rime-wanxiang-base
 	conflicts = rime-wanxiang-base
-	noextract = rime-wanxiang-base-bin-18.2.1.zip
-	source = rime-wanxiang-base-bin-18.2.1.zip::https://github.com/amzxyz/rime-wanxiang/releases/download/v18.2.1/rime-wanxiang-base.zip
-	sha256sums = e74bd5fcc3636d6c50d0bb1198da9346d4de862407519bd20ea5cc335cc2d26b
+	noextract = rime-wanxiang-base-bin-18.2.4.zip
+	source = rime-wanxiang-base-bin-18.2.4.zip::https://github.com/amzxyz/rime-wanxiang/releases/download/v18.2.4/rime-wanxiang-base.zip
+	sha256sums = a62c2c580d343c679a0871c841fe7febae2caa612cdebe8efb553afe0dd0058d
 
 pkgname = rime-wanxiang-base-bin
