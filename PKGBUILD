@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=ethrex-bin
-pkgver=33.0.0
+pkgver=34.0.0
 pkgrel=1
 pkgdesc="Minimal, modular Ethereum protocol implementation in Rust"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/lambdac
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/ethrex-linux-x86_64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/ethrex-linux-aarch64")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('2148bc7c27b4739f073d06dbea68a081a6882bf092db8a263aaf6d81754baca9')
-sha256sums_aarch64=('5e68a9b168c14a82382392ef36ecb243ae18770fb63560e8489e1485be3de004')
+sha256sums_x86_64=('59ac88c1a07d5cc71370a70ab9c43213a90d30563a3a5c54b8371a29bafb7b99')
+sha256sums_aarch64=('1643c8ba7ff02b82a744d734bd167bd3db97a5aefe4e53426db869c2a458c2dd')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/ethrex"
