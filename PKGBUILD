@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=IsoformSwitchAnalyzeR
-_pkgver=2.12.0
+_pkgver=2.14.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -25,6 +25,7 @@ depends=(
   r-ggplot2
   r-gridextra
   r-iranges
+  r-jsonlite
   r-limma
   r-magrittr
   r-pfamanalyzer
@@ -54,8 +55,8 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('f66ebe47879bcca563011c4dfbe0797c')
-b2sums=('e3e51127f6a782a2d1e6c89a1017e01c77f5705aea768be6adc64fb1568042e70c74ad9fc0aab0d4d65e381fa0ade276ad8ab0cfd7c0f459467a2ea575f140bd')
+md5sums=('2310d8ac727531f29f1b6b6559e7e04c')
+b2sums=('c8d7b1a64dfba759f5dfd105a42a4e3dfc2369387341136aefe7a090d74fe1569e50141d3f4995a4856e92d3979e33932cf8b40e55539b9b08efd0558cd4e6fe')
 
 build() {
   mkdir build
