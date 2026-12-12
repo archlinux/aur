@@ -1,15 +1,17 @@
 pkgbase = vlp
-	pkgdesc = A cli tool that parses /var/log/pacman.log and shows installed packages, sync commands, and upgrades
-	pkgver = 0.1.2
+	pkgdesc = A cli tool that parses pacman.log
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/vani-tty1/vlp
 	arch = x86_64
 	arch = aarch64
-	license = GPL3
-	makedepends = meson
-	makedepends = ninja
-	depends = zlib
-	source = vlp-0.1.2.tar.gz::https://github.com/vani-tty1/vlp/archive/refs/tags/v0.1.2.tar.gz
-	b2sums = c50f2a7b21651a3e4aafe20ae4e60b84781b025bb7c6d0f58294d5ae440a6712b57cbd8cf7786358c31a3ea0b109f6ac25630e25b1f5105534d463f0e991d6cc
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	depends = gcc-libs
+	depends = glibc
+	optdepends = pacman-contrib: pacdiff support for --show-warnings
+	options = !debug
+	source = vlp-2.0.0.tar.gz::https://github.com/vani-tty1/vlp/archive/refs/tags/v2.0.0.tar.gz
+	sha256sums = acaa9ca594c3c51946a5d88b521e5227caf414e47bc29c8f92ef1cab0ed7251c
 
 pkgname = vlp
