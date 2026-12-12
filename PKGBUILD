@@ -6,7 +6,7 @@
 # the upstream repo and let `.github/workflows/release.yml` republish.
 pkgname=hjkl-bin
 _pkgname=hjkl
-pkgver=0.46.0
+pkgver=0.47.0
 pkgrel=1
 pkgdesc="Vim-modal terminal editor: standalone TUI built on the hjkl engine. (binary release)"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ depends=('libxcb')
 
 source_x86_64=("hjkl-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hjkl/releases/download/v${pkgver}/hjkl-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("hjkl-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hjkl/releases/download/v${pkgver}/hjkl-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('443926ebe7cbc039ef88b5b72ee555176ac4b440b6d3bc0767d0df195d1c334a')
-sha256sums_aarch64=('3f8b79ee472dddfd70f4715b386a1ef4a8dd817d848d8388d2015cb65b2a0a17')
+sha256sums_x86_64=('44aa4f47d641765886d515db0557a052fe426589f86355f43c21810f31e7378e')
+sha256sums_aarch64=('308f446a73ce7aabdfd19015f2325801ca8aee1fd1f3c02a92606b3c428ac7e2')
 
 package() {
     install -Dm755 "$srcdir/hjkl" "$pkgdir/usr/bin/hjkl"
