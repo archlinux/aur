@@ -1,0 +1,47 @@
+#!/bin/sh
+set -eu
+
+terminal_root=/usr/lib/strata-terminal
+system_components=/usr/lib/strata/components
+data_home=${XDG_DATA_HOME:-"$HOME/.local/share"}
+components=${STRATA_COMPONENTS_DIR:-"$data_home/strata/components"}
+
+clean_links() {
+  [ -d "$1" ] || return 0
+
+  local item target
+  for item in "$1"/*; do
+    [ -L "$item" ] || continue
+    target=$(readlink "$item")
+    case $target in
+      "$system_components"/*)
+        [ -e "$item" ] || rm -f "$item"
+        ;;
+    esac
+  done
+}
+
+link_components() {
+  [ -d "$1" ] || return 0
+
+  local source destination
+  mkdir -p "$2"
+  clean_links "$2"
+  for source in "$1"/*; do
+    [ -d "$source" ] || continue
+    destination="$2/${source##*/}"
+    if [ -e "$destination" ] && [ ! -L "$destination" ]; then
+      continue
+    fi
+    ln -sfn "$source" "$destination"
+  done
+}
+
+link_components "$system_components/engine" "$components/engine"
+
+for shape in "$system_components"/shapes/*; do
+  [ -d "$shape/engine" ] || continue
+  link_components "$shape/engine" "$components/shapes/${shape##*/}/engine"
+done
+
+exec "$terminal_root/bin/strata" "$@"
