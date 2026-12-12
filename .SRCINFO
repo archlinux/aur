@@ -1,5 +1,5 @@
 pkgbase = b43-next-dkms-git
-	pkgdesc = Drop-in replacement for the b43 driver with improved hardware support
+	pkgdesc = Fork of the b43 driver with improved hardware support
 	pkgver = r747.9805893
 	pkgrel = 1
 	url = https://github.com/aleferri/b43-next
