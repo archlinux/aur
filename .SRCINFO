@@ -1,6 +1,6 @@
 pkgbase = colophon-bin
 	pkgdesc = Themed Markdown static-site generator with pluggable publishers (prebuilt binary)
-	pkgver = 0.0.42
+	pkgver = 0.0.43
 	pkgrel = 1
 	url = https://github.com/jmylchreest/colophon
 	arch = x86_64
@@ -8,11 +8,11 @@ pkgbase = colophon-bin
 	license = Apache-2.0
 	provides = colophon
 	conflicts = colophon
-	source = LICENSE-0.0.42::https://raw.githubusercontent.com/jmylchreest/colophon/v0.0.42/LICENSE
+	source = LICENSE-0.0.43::https://raw.githubusercontent.com/jmylchreest/colophon/v0.0.43/LICENSE
 	sha256sums = 25066970ea0a1dc0f4a791b97ed2e5025450031637d0e9621c03d1bb3048929c
-	source_x86_64 = colophon-0.0.42-x86_64.tar.gz::https://github.com/jmylchreest/colophon/releases/download/v0.0.42/colophon_0.0.42_linux_amd64.tar.gz
-	sha256sums_x86_64 = 72bde0cebd6e990fb2e8ed2be97554522d000e4c24dd3ffb8e82b455b3c4c81e
-	source_aarch64 = colophon-0.0.42-aarch64.tar.gz::https://github.com/jmylchreest/colophon/releases/download/v0.0.42/colophon_0.0.42_linux_arm64.tar.gz
-	sha256sums_aarch64 = 44ad09a812e15b72ed63cd8f70e2612a4dc3ae9b03ea849ade8043d4aea2182f
+	source_x86_64 = colophon-0.0.43-x86_64.tar.gz::https://github.com/jmylchreest/colophon/releases/download/v0.0.43/colophon_0.0.43_linux_amd64.tar.gz
+	sha256sums_x86_64 = 08f7face6e3e123253866162ef5d6276ea696410c2a44bccab435884f0de9dde
+	source_aarch64 = colophon-0.0.43-aarch64.tar.gz::https://github.com/jmylchreest/colophon/releases/download/v0.0.43/colophon_0.0.43_linux_arm64.tar.gz
+	sha256sums_aarch64 = 74cf6184037119fe24a9d12de8126e34f85b8ef2ed53a6496d05b9149f2b7f9b
 
 pkgname = colophon-bin
