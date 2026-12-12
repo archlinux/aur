@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=fgsea
-_pkgver=1.38.0
+_pkgver=1.40.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -42,8 +42,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('28c46d9d5a638bcdfb3d8a69f274f470')
-b2sums=('75ec5671187ca9e238156bcec79b9af9929d56c6559180bc3a67f18f655a6e623131b44ca8732c2a3e7c08ef9f6f7489fcca13fc5130949ed1e3770d9a39894e')
+md5sums=('30037e81a9d348f593984be2338a71ab')
+b2sums=('392c1a4c824f61fd9b67056de0b77092ea7926a5493f7c7e35d57df77067db80c3d5cc413fe49bb9426fd85da4876e80b66cdc8e4f2061459d8883df4b93a017')
 
 build() {
   mkdir build
