@@ -2,7 +2,7 @@
 
 _pkgname="nmail"
 pkgname="$_pkgname-bin"
-pkgver=5.17.26
+pkgver=5.18.25
 pkgrel=1
 pkgdesc="Terminal-based email client for Linux and macOS with IMAP and SMTP support (prebuilt)"
 url="https://github.com/d99kris/nmail"
@@ -29,8 +29,8 @@ optdepends=(
 source_x86_64=("https://github.com/d99kris/nmail/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64-glibc.tar.gz")
 source_aarch64=("https://github.com/d99kris/nmail/releases/download/v$pkgver/$_pkgname-$pkgver-linux-arm64-glibc.tar.gz")
 
-sha256sums_x86_64=('3ac813639b05954c2139b681334639376937c5928b4bcd3e47022f1ac505b4b2')
-sha256sums_aarch64=('e83b159d9ea15a4daa27897fc78c8a0142189a0f64433b6cf6d7dcd8ce06dfef')
+sha256sums_x86_64=('a482c0df56db4c492d87df1822b3f23a355ea61299ce85727d107a4b3621a260')
+sha256sums_aarch64=('8a6e2de63d02657b858db1a6d94642af99546043daa8d56abf680bc5a454c5d0')
 
 package() {
   local _dir="$_pkgname-$pkgver-linux-${CARCH/aarch64/arm64}-glibc"
