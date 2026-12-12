@@ -1,5 +1,5 @@
 pkgname=fenriz-desktop-git
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Desktop shell for Wayland compositors"
 arch=('x86_64')
