@@ -11,7 +11,7 @@ url='https://github.com/Yukaii/misstype'
 license=('MIT' 'BSD-3-Clause' 'CC-BY-4.0' 'CC-BY-SA-4.0' 'Unicode-3.0')
 # gtk4: the engine's <setup> tool (Preferences in ibus-setup) links it.
 depends=('ibus' 'gtk4' 'gcc-libs' 'glibc')
-makedepends=('git' 'cmake' 'ninja' 'python' 'gtk4')
+makedepends=('git' 'git-lfs' 'cmake' 'ninja' 'python' 'gtk4')
 provides=('ibus-misstype')
 # Both packages ship libMisstypeCAPI.so, the lexicon and misstypectl.
 conflicts=('ibus-misstype' 'fcitx5-misstype-git' 'fcitx5-misstype')
@@ -60,6 +60,16 @@ pkgver() {
 
 prepare() {
     cd "$srcdir/misstype"
+    # Resources/word_model.bin is a Git LFS file. makepkg clones from its bare
+    # mirror, which has no LFS objects, so fetch them from the source itself:
+    # a local file:// checkout directly, GitHub through its LFS endpoint.
+    local _lfs=${MISSTYPE_SOURCE_URL:-$url.git}
+    _lfs=${_lfs%%#*}
+    [[ $_lfs == file://* ]] || _lfs+=/info/lfs
+    git lfs install --local
+    git config lfs.url "$_lfs"
+    git lfs pull
+    bash script/require_lfs.sh
     # Seed the upstream cache from makepkg's verified sources: no downloads
     # during prepare/build/check. Upstream verifies the manifests again.
     install -dm755 .cache/{mcbopomofo,naer,frequencywords}
