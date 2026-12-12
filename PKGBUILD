@@ -11,7 +11,7 @@
 # See https://creativecommons.org/licenses/by/4.0/deed.de
 # endregion
 pkgname=gocryptfs-standalone
-pkgver=1.7.5
+pkgver=1.7.6
 pkgrel=1
 pkgdesc='Synchronizes a gocryptfs (plaintext names) encrypted directory with a decrypted copy without needing FUSE or admin rights.'
 arch=(any)
@@ -23,7 +23,7 @@ optdepends=(
 )
 # NOTE: The published package contains the bundled command line interface.
 source=("https://registry.npmjs.org/gocryptfs-standalone/-/gocryptfs-standalone-${pkgver}.tgz")
-sha256sums=('47978191a80398965255155e7eb4cbe54d7c9217416ae8c9604032714cece96a')
+sha256sums=('8b53f460a7ce34d394f34a3aea240b0b7069b51a77049a4d8d04ceb516bc21e7')
 copy_to_aur=true
 
 package() {
