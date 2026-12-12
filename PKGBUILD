@@ -1,7 +1,7 @@
 # Maintainer: hyperpuncher
 pkgname=nemo-speech-vulkan-nightly-bin
-pkgver=20261113.092801
-pkgrel=2
+pkgver=20261212.132523
+pkgrel=1
 _release=nightly
 pkgdesc='Native speech recognition, synthesis, and translation with Vulkan support (nightly)'
 arch=('x86_64' 'aarch64')
@@ -25,8 +25,8 @@ conflicts=('nemo-speech')
 options=('!strip' '!debug')
 source_x86_64=("nemo-speech-${pkgver}-linux-x86_64-vulkan.tar.gz::${url}/releases/download/${_release}/nemo-speech-${_release}-linux-x86_64-vulkan.tar.gz")
 source_aarch64=("nemo-speech-${pkgver}-linux-aarch64-vulkan.tar.gz::${url}/releases/download/${_release}/nemo-speech-${_release}-linux-aarch64-vulkan.tar.gz")
-sha256sums_x86_64=('02cc349c518b6b4243667d6fc3883d0ac8d13092be2f0d831f3a97361083a555')
-sha256sums_aarch64=('0e54a982f310e996bf89fa015bec062e4232dd0ad5bfbbc165de3ce9d289addf')
+sha256sums_x86_64=('d014785f52d78d4188ee340cc3667af7e0610d6a5b974adbe3a1b5a235496bf3')
+sha256sums_aarch64=('86e2cdc75206e481df647297d0680e9a22a8dd3700597ad15791cbe8a665323b')
 
 package() {
 	# Keep the upstream layout and private libraries together for relative RPATHs.
