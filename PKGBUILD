@@ -1,7 +1,8 @@
-# Maintainer: Andersmmg <andersmmg at duck dot com>
+# Maintainer: Shadowbee <shadowbee dot contact at proton dot me>
+# Old Maintainer: Andersmmg <andersmmg at duck dot com>
 pkgname=python-hyprland-state
 _module=${pkgname#python-}
-pkgver=0.4.6
+pkgver=0.4.9
 pkgrel=1
 pkgdesc="Live state interface for Hyprland — options, animations, monitors, binds, and devices"
 url="https://github.com/BlueManCZ/hyprland-state"
@@ -10,7 +11,7 @@ makedepends=('python-build' 'python-installer' 'python-wheel' 'python-hatchling'
 license=('MIT')
 arch=('any')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('f28ac207f39e7a7f89913acd39caf9d7984b34294cf95cdfbd88806ed720dfd5')
+sha256sums=('a7c75d86b855a8ce758452b2cdd0bcc967298930b0d14e36ee309e51dac40e23')
 
 build() {
   cd "$_module-$pkgver"
