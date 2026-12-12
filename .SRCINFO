@@ -1,6 +1,6 @@
 pkgbase = r-champ
 	pkgdesc = Chip Analysis Methylation Pipeline for Illumina HumanMethylation450 and EPIC
-	pkgver = 2.42.0
+	pkgver = 2.44.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/ChAMP
 	arch = any
@@ -45,7 +45,7 @@ pkgbase = r-champ
 	depends = r-sva
 	depends = r-watermelon
 	optdepends = r-knitr
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/ChAMP_2.42.0.tar.gz
-	sha256sums = 3c4c626afed8f17526b565d4b1a822ed84441c2da59b42dad807aab6118541e0
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/ChAMP_2.44.0.tar.gz
+	sha256sums = da303919358ab3274d1e9d4097d136ee30896ee44f70cf2a83435a88774dff0a
 
 pkgname = r-champ
