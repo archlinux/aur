@@ -1,6 +1,6 @@
 pkgbase = t3code-bin
 	pkgdesc = Desktop control surface for local coding agents
-	pkgver = 0.1.15
+	pkgver = 0.1.16
 	pkgrel = 1
 	url = https://github.com/pingdotgg/t3code
 	arch = x86_64
@@ -36,15 +36,15 @@ pkgbase = t3code-bin
 	depends = xdg-utils
 	depends = zlib
 	optdepends = openai-codex: use the system-installed Codex CLI
-	provides = t3code=0.1.15
+	provides = t3code=0.1.16
 	conflicts = t3code
 	options = !debug
 	options = !strip
-	source = t3code-bin-0.1.15-LICENSE::https://raw.githubusercontent.com/pingdotgg/t3code/v0.1.15/LICENSE
+	source = t3code-bin-0.1.16-LICENSE::https://raw.githubusercontent.com/pingdotgg/t3code/v0.1.16/LICENSE
 	sha256sums = 935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43
-	source_x86_64 = T3-Code-0.1.15-x86_64.AppImage::https://github.com/pingdotgg/t3code/releases/download/v0.1.15/T3-Code-x86_64.AppImage
-	sha256sums_x86_64 = ae074f49116a0312f14274bbed140e36e91fd1fb4d3ff68795970fe9c27333a9
-	source_aarch64 = T3-Code-0.1.15-arm64.AppImage::https://github.com/pingdotgg/t3code/releases/download/v0.1.15/T3-Code-arm64.AppImage
-	sha256sums_aarch64 = 398d741f3c6aaa5b6eb3a09fcd5ef12a1fc0a29e0d7990c1a3d2f9f54e5c4fbf
+	source_x86_64 = T3-Code-0.1.16-x86_64.AppImage::https://github.com/pingdotgg/t3code/releases/download/v0.1.16/T3-Code-x86_64.AppImage
+	sha256sums_x86_64 = a2ac3008b3335247ec097d3e09d08caf43ce7187fd40f46f930f0d4e4313c8de
+	source_aarch64 = T3-Code-0.1.16-arm64.AppImage::https://github.com/pingdotgg/t3code/releases/download/v0.1.16/T3-Code-arm64.AppImage
+	sha256sums_aarch64 = 359f990bff8c9560baaadcc883c2c5524d2c5014b376744044b4dce0b3c3c7f9
 
 pkgname = t3code-bin
