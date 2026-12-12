@@ -1,6 +1,6 @@
 # Maintainer: Peter Justin <peter.justin@outlook.com>
 pkgname=appimage-integrator
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Integrate AppImages into the desktop"
 arch=(x86_64 aarch64)
@@ -16,7 +16,7 @@ provides=("appimage-integrator-cli=$pkgver")
 conflicts=(appimage-integrator-cli)
 options=(!lto !debug)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4118df131b43aef5e84929cff49e66acc168ced080a9009e94d913459231bf4c')
+sha256sums=('f3b97e999520936de380398a0e587b208547b7886e89bfa2f6d1622451f94bb2')
 
 prepare() {
   cd "$pkgname-$pkgver"
