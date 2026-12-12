@@ -1,6 +1,6 @@
 pkgbase = r-scruff
 	pkgdesc = Single Cell RNA-Seq UMI Filtering Facilitator (scruff)
-	pkgver = 1.30.0
+	pkgver = 1.32.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/scruff
 	arch = any
@@ -33,7 +33,7 @@ pkgbase = r-scruff
 	optdepends = r-knitr
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/scruff_1.30.0.tar.gz
-	sha256sums = 7b6f5e6dbff5164ae725d6c710405d671c272b8efaa9b145794d28edd9d74456
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/scruff_1.32.0.tar.gz
+	sha256sums = c038c5d6873cc144950757bbb8b9f4e8a306cc50149ec28c520214c7cc6fd8dd
 
 pkgname = r-scruff
