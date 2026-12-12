@@ -1,16 +1,16 @@
 pkgbase = backup-git-repos-bin
 	pkgdesc = Backs up every repository on a self-hosted GitLab or Forgejo instance, or a GitHub.com account, to a local, restorable copy.
-	pkgver = 1.15.10
+	pkgver = 1.15.11
 	pkgrel = 1
 	url = https://github.com/alrayyes/backup-git-repos
 	license = GPL3
 	conflicts = backup-git-repos
 	provides = backup-git-repos
 	arch = aarch64
-	source_aarch64 = https://github.com/alrayyes/backup-git-repos/releases/download/v1.15.10/backup-git-repos_1.15.10_linux_arm64.tar.gz
-	sha256sums_aarch64 = ba49ec4c93f99f19218f10c5f79150eb0263e43b4f6644d272127b0d147f6daf
+	source_aarch64 = https://github.com/alrayyes/backup-git-repos/releases/download/v1.15.11/backup-git-repos_1.15.11_linux_arm64.tar.gz
+	sha256sums_aarch64 = 629183b73dacd4f8443c398bb0caf06d101a4fe32413eb0dc07de06c82d89e11
 	arch = x86_64
-	source_x86_64 = https://github.com/alrayyes/backup-git-repos/releases/download/v1.15.10/backup-git-repos_1.15.10_linux_amd64.tar.gz
-	sha256sums_x86_64 = e6858dcc2ca33e95034567547db4734e72179be51708620c04ce7fc6be03cf8f
+	source_x86_64 = https://github.com/alrayyes/backup-git-repos/releases/download/v1.15.11/backup-git-repos_1.15.11_linux_amd64.tar.gz
+	sha256sums_x86_64 = 70f125f6a75a1676af50fb257b60daf7a16ef06af1412299d79cda1c82b1ce4c
 	
 pkgname = backup-git-repos-bin
