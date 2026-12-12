@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=RnBeads
-_pkgver=2.30.0
+_pkgver=2.32.0
 pkgname=r-${_pkgname,,}
-pkgver=2.30.0
+pkgver=2.32.0
 pkgrel=1
 pkgdesc='RnBeads'
 arch=('any')
@@ -12,6 +12,8 @@ license=('GPL')
 depends=(
   r
   r-biocgenerics
+  r-circlize
+  r-complexheatmap
   r-ff
   r-fields
   r-genomicranges
@@ -70,7 +72,7 @@ optdepends=(
   r-xml
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('991c43d727bfec3eb932efdd545e9c6c4ec834ad8485130382e7a704f5558c2a')
+sha256sums=('d641e9dc59b7f74bcf2ad0829aca59a95552058cbd680e501a6e5a817be863c2')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
