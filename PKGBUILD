@@ -14,7 +14,7 @@ optdepends=(
     'xorg-xauth: X11 forwarding support'
 )
 provides=('openssh')
-conflicts=('openssh')
+conflicts=('openssh' 'puressh-bin')
 backup=(
     'etc/pam.d/sshd'
     'etc/ssh/ssh_config'

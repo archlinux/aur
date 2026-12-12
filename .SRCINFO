@@ -15,6 +15,7 @@ pkgbase = puressh
 	optdepends = xorg-xauth: X11 forwarding support
 	provides = openssh
 	conflicts = openssh
+	conflicts = puressh-bin
 	backup = etc/pam.d/sshd
 	backup = etc/ssh/ssh_config
 	backup = etc/ssh/sshd_config
