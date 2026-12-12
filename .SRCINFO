@@ -1,10 +1,17 @@
 pkgbase = haxor-font-git
 	pkgdesc = Haxor Terminal bitmap fonts
-	pkgver = r46.1141244
-	pkgrel = 2
+	pkgver = r99.31e53c0
+	pkgrel = 1
 	url = https://github.com/metan-ucw/fonts
 	arch = any
+	license = GPL-2.0-or-later
 	makedepends = git
+	makedepends = xorg-bdftopcf
+	makedepends = coreutils
+	makedepends = awk
+	makedepends = grep
+	provides = haxor-font
+	conflicts = haxor-font
 	source = haxor-font-git::git+https://github.com/metan-ucw/fonts
 	sha256sums = SKIP
 
