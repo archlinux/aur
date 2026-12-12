@@ -1,0 +1,35 @@
+pkgbase = clipargo
+	pkgdesc = Fast, lightweight clipboard manager for Wayland
+	pkgver = 0.1.2
+	pkgrel = 1
+	url = https://github.com/genogenov/clipargo
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	makedepends = cargo
+	makedepends = glib2
+	makedepends = glibc
+	makedepends = gtk4
+	makedepends = gtk4-layer-shell
+	makedepends = libgcc
+	makedepends = pango
+	options = !debug
+	source = clipargo-0.1.2.tar.gz::https://github.com/genogenov/clipargo/archive/v0.1.2.tar.gz
+	source = THIRD-PARTY-LICENSES-0.1.2.txt::https://github.com/genogenov/clipargo/releases/download/v0.1.2/THIRD-PARTY-LICENSES.txt
+	sha256sums = 593e1b3ce7256af41c74483a2432a1cb6daffec819a1761a9952eb166af34fd6
+	sha256sums = a93e5729b3b2dc6db6533da7b36f1db168b6e4365b67bb71bc34cd476677bec7
+
+pkgname = clipargo
+	pkgdesc = Fast, lightweight clipboard manager for Wayland: history service and popup
+	depends = glib2
+	depends = glibc
+	depends = gtk4
+	depends = gtk4-layer-shell
+	depends = libgcc
+	depends = pango
+	optdepends = clipargo-cli: clipargo-copy and clipargo-paste commands
+
+pkgname = clipargo-cli
+	pkgdesc = Fast clipboard copy and paste commands for Wayland
+	depends = glibc
+	depends = libgcc
