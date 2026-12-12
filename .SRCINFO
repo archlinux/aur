@@ -1,6 +1,6 @@
 pkgbase = godns
 	pkgdesc = A dynamic DNS client tool, supports AliDNS, Cloudflare, Google Domains, DNSPod, HE.net & DuckDNS, written in Go
-	pkgver = 3.4.7
+	pkgver = 3.4.8
 	pkgrel = 1
 	url = https://github.com/timothyye/godns
 	arch = i686
@@ -16,7 +16,7 @@ pkgbase = godns
 	makedepends = bun
 	provides = godns
 	backup = etc/conf.d/godns.json
-	source = godns-3.4.7.tar.gz::https://github.com/TimothyYe/godns/archive/v3.4.7.tar.gz
-	sha256sums = 8eee3dab5c894ac42aaf3797508c889f7d2f431778a58ceeb7b13cf41eafc1f3
+	source = godns-3.4.8.tar.gz::https://github.com/TimothyYe/godns/archive/v3.4.8.tar.gz
+	sha256sums = a24bbc944d8f328b28ee83e6e61571eaae1150292f04fe4ccffb4be97fbec3d7
 
 pkgname = godns
