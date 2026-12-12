@@ -1,9 +1,9 @@
 # Maintainer: Leo LI <i@hardrain980.com>
-_raw_pkgver=02.09.02.62
+_raw_pkgver=02.09.02.65
 
 pkgname=bambu-studio
-pkgver=2.9.2
-pkgrel=2
+pkgver=2.9.2.65
+pkgrel=1
 pkgdesc="PC Software for BambuLab and other 3D printers"
 arch=('x86_64')
 url="https://github.com/bambulab/BambuStudio"
@@ -32,7 +32,7 @@ source=(
 	'cgal-fix-boost-mpl-include.patch'
 )
 sha256sums=(
-	'0c6b27d302ddb70fb34d3bd7e81aca001952a859945392978527672b82e12112'
+	'af853b7075bfe4c51822216708082554e869e5c3419389066cb0a4990d552721'
 	SKIP
 	SKIP
 	SKIP
