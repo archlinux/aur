@@ -1,6 +1,6 @@
 pkgbase = r-multihiccompare
 	pkgdesc = Normalize and detect differences between Hi-C datasets when replicates of each experimental condition are available
-	pkgver = 1.30.0
+	pkgver = 1.32.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/multiHiCcompare
 	arch = any
@@ -15,6 +15,7 @@ pkgbase = r-multihiccompare
 	depends = r-genomeinfodbdata
 	depends = r-genomicranges
 	depends = r-hiccompare
+	depends = r-metap
 	depends = r-pbapply
 	depends = r-pheatmap
 	depends = r-qqman
@@ -22,7 +23,7 @@ pkgbase = r-multihiccompare
 	optdepends = r-knitr
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/multiHiCcompare_1.30.0.tar.gz
-	sha256sums = 4a57390e903a0d0855d113805ffb8d4e76be91cee203caefda0e7b7d55b68f74
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/multiHiCcompare_1.32.0.tar.gz
+	sha256sums = 850347fbb41fd0f653ed04be0c362034623351c5e288768723624551db8ee2ed
 
 pkgname = r-multihiccompare
