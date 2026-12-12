@@ -1,11 +1,11 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=MSA2dist
-_pkgver=1.16.0
+_pkgver=1.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
-pkgdesc="MSA2dist calculates pairwise distances between all sequences of a DNAStringSet or a AAStringSet using a custom score matrix and conducts codon based analysis"
+pkgdesc="MSA2dist calculates pairwise distances for DNAStringSet/AAStringSet using custom scoring, conducts codon analyses (including dNdS), and estimates Dxy/FST"
 arch=(x86_64)
 url="https://bioconductor.org/packages/$_pkgname"
 license=('GPL-3.0-only')
@@ -17,6 +17,7 @@ depends=(
   r-foreach
   r-genomicranges
   r-iranges
+  r-multiplealignment
   r-pwalign
   r-rcpp
   r-rlang
@@ -41,8 +42,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('310921e3474f7eb69d6ffefe38650eef')
-b2sums=('e74feb86210bc21cd4e391b989f1d20139854f748c1851b6a706b7f0018904bd849c7f8f5aaa42bb285edd7781aa3b8428ca5a813ff42a2cc0b983623598b2f0')
+md5sums=('1c78df1ff918df0f249ecf83907ed930')
+b2sums=('35b1bfc43ed0c3ea7632c09aec210e808e283e41541e68b567381e2f0004569804444ef96d98523dba69936f1d9c04f99e87f208ab05a017f31308a7315ef0af')
 
 build() {
   mkdir build
