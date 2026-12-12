@@ -21,7 +21,7 @@
 # Maintainer: BastionGuard info@bastionguard.eu
 
 pkgname=bastionguard
-pkgver=2.1.1
+pkgver=2.1.2
 pkgrel=1
 pkgdesc="BastionGuard - transparent security control plane for Linux desktops "
 arch=('x86_64')
