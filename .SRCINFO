@@ -1,6 +1,6 @@
 pkgbase = plasma6-applets-appgrid
 	pkgdesc = A modern application launcher for KDE Plasma
-	pkgver = 1.9.6
+	pkgver = 1.9.7
 	pkgrel = 1
 	url = https://appgrid.xarbit.dev
 	install = plasma6-applets-appgrid.install
@@ -30,7 +30,7 @@ pkgbase = plasma6-applets-appgrid
 	depends = libplasma
 	depends = plasma-activities-stats
 	depends = appstream-qt
-	source = plasma6-applets-appgrid-1.9.6.tar.gz::https://github.com/xarbit/plasma6-applet-appgrid/archive/refs/tags/v1.9.6.tar.gz
-	sha256sums = cdbbc406a446665c36d2c0563d822c5bfa2894c23d094791cc7d18878b5dfd84
+	source = plasma6-applets-appgrid-1.9.7.tar.gz::https://github.com/xarbit/plasma6-applet-appgrid/archive/refs/tags/v1.9.7.tar.gz
+	sha256sums = 52d08cf4f5684d36ba5ba84617c42ff9b06978725ac6d5f1f59023a2392a49a8
 
 pkgname = plasma6-applets-appgrid

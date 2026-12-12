@@ -1,11 +1,11 @@
 # Maintainer: Jason Scurtu <code@xarbit.dev>
 # Contributor: HurricanePootis <hurricanepootis@protonmail.com>
 #
-# Canonical AUR PKGBUILD. CI renders 1.9.6 / cdbbc406a446665c36d2c0563d822c5bfa2894c23d094791cc7d18878b5dfd84 via envsubst
+# Canonical AUR PKGBUILD. CI renders 1.9.7 / 52d08cf4f5684d36ba5ba84617c42ff9b06978725ac6d5f1f59023a2392a49a8 via envsubst
 # and pushes the result to the AUR on every stable release — see
 # .github/workflows/publish.yml. Edit this template, not the AUR repo.
 pkgname=plasma6-applets-appgrid
-pkgver=1.9.6
+pkgver=1.9.7
 pkgrel=1
 pkgdesc="A modern application launcher for KDE Plasma"
 arch=('x86_64')
@@ -41,7 +41,7 @@ makedepends=(
     'extra-cmake-modules'
 )
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/xarbit/plasma6-applet-appgrid/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('cdbbc406a446665c36d2c0563d822c5bfa2894c23d094791cc7d18878b5dfd84')
+sha256sums=('52d08cf4f5684d36ba5ba84617c42ff9b06978725ac6d5f1f59023a2392a49a8')
 
 build() {
     cmake -B build -S "plasma6-applet-appgrid-${pkgver}" \
