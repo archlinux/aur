@@ -1,6 +1,6 @@
 pkgbase = recway
 	pkgdesc = Frontend for wf-recorder screen recorder
-	pkgver = 1.0.1
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/nabiko02/recway
 	arch = x86_64
@@ -9,7 +9,9 @@ pkgbase = recway
 	makedepends = rust
 	depends = wf-recorder
 	depends = wlr-randr
-	source = recway-1.0.1.tar.gz::https://github.com/nabiko02/recway/archive/v1.0.1.tar.gz
-	sha256sums = 46847a0723ea4c537147dd46926f070495f4610f0e24945b20d49c3f90bdbcfb
+	optdepends = slurp: region selection
+	optdepends = libpulse: audio source detection (pactl)
+	source = recway-1.1.0.tar.gz::https://github.com/nabiko02/recway/archive/v1.1.0.tar.gz
+	sha256sums = 8de215393692eff42fa34a6e855883cb726de840cb54be1db537f872459142d7
 
 pkgname = recway
