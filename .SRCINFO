@@ -1,12 +1,13 @@
 pkgbase = flac-verifier-bin
 	pkgdesc = Forensic FLAC authenticity verifier: detects lossy transcodes, AI upscales and fake Hi-Res (desktop app and CLI)
 	pkgver = 4.2.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/FraysKosher/flac-verifier
 	arch = x86_64
 	license = AGPL-3.0-or-later
 	depends = cairo
 	depends = dbus
+	depends = desktop-file-utils
 	depends = gdk-pixbuf2
 	depends = glib2
 	depends = glibc
