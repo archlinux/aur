@@ -2,7 +2,7 @@
 # Co-Maintainer: William Tang <galaxyking0419@gmail.com>
 
 pkgname=adskidentitymanager
-pkgver=1.19.1.8
+pkgver=1.21.2.2
 pkgrel=1
 pkgdesc='Autodesk Identity Manager'
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('webkit2gtk>=2')
 
 DLAGENTS+=('manual::/usr/bin/echo \ \ Note: Please download the package manually from the official website')
 source=("manual://adskidentitymanager${pkgver}-1.x86_64.rpm")
-b2sums=('48ca1c132e6663219bd6b6c062b9f4edc570b773473445ce7c33adf2e716a9ba358dc70c6c51bcaf1074c69836b339e200d3b34ea7f6689655011bfc85e216a6')
+b2sums=('e08afdfa5fd645590d517176faa9612626624420f0ad8bb069b68fb7f7a679a8052a7f0ac7138da10046a93f3e7dd158e6a649e8e7d92b9b6f30ccfa93c7a47f')
 
 options=(!strip)
 
