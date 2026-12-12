@@ -7,7 +7,9 @@ programs := build/cnijbe2 build/cnijlgmon3 build/cmdtocanonij2 build/cmdtocanoni
 all: $(programs)
 
 build/cnijbe2: cnijbe2/src/cnijbe.c
-build/rastertocanonij: rastertocanonij/src/*.c
+# Keep Canon's PPD code and run the two converters directly from our CUPS entry point.
+build/rastertocanonij: ../rastertocanonij.c $(filter-out rastertocanonij/src/main.c,$(wildcard rastertocanonij/src/*.c))
+build/rastertocanonij: CPPFLAGS += -Irastertocanonij/src
 build/cnijbe2 build/rastertocanonij: CPPFLAGS += -DPROG_PATH='"/usr/bin"'
 build/rastertocanonij: LDLIBS += -lcups
 

@@ -1,0 +1,385 @@
+Accept default PPD settings and replay file copies in one Canon job.
+Propagate raster read and write failures instead of reporting a blank page.
+
+--- a/rastertocanonij/src/getsettings.c
++++ b/rastertocanonij/src/getsettings.c
+@@ -30,7 +30,7 @@
+ int GetPrinterSettings( cups_option_t *p_cups_opt, int num_opt, ParamList **p_list, int *listNum )
+ {
+ 	char *p_ppd_name = getenv("PPD");
+-	ppd_file_t *p_ppd;
++	ppd_file_t *p_ppd = NULL;
+ 	ppd_choice_t *p_choice;
+ 	int result = -1;
+ 	PpdToOptKey *p_opt_key_table = alloc_opt_key_table(p_ppd_name);
+@@ -40,7 +40,7 @@
+ 	ParamList *local_p_list = NULL;
+ 	static const char *libpath;
+ 
+-	if ( (p_cups_opt == NULL) || (listNum == NULL) ) goto onErr;
++	if (!p_table || !listNum || (num_opt && !p_cups_opt)) goto onErr;
+ 	*listNum = 0;
+ 	
+ 
+@@ -80,6 +80,8 @@
+ 	*p_list = local_p_list;
+ 	result = 0;
+ onErr:
++	if (p_ppd) ppdClose(p_ppd);
++	free_opt_key_table(p_opt_key_table);
+ 	return result;
+ }
+ 
+--- a/tocnpwg/src/main.c
++++ b/tocnpwg/src/main.c
+@@ -69,6 +69,7 @@
+ 	OPT_PRINTABLE_WIDTH,
+ 	OPT_PRINTABLE_HEIGHT,
+ 	OPT_DUPLEXPRINT,
++	OPT_COPIES,
+ };
+ 
+ static char *StringToLower ( char *src ) 
+@@ -131,7 +132,7 @@
+ 	struct stat buf;
+ 	long result = -1;
+ 
+-	fstat( fd, &buf );
++	if (fstat(fd, &buf) < 0) return -1;
+ 	result = buf.st_size;
+ 	DEBUG_PRINT2( "DEBUG:[tocnpwg] PWGRaster File Size: %ld\n",result );
+ 
+@@ -247,16 +248,20 @@
+ 
+ 	if ( (p_data_buf = malloc( DATA_BUF_SIZE * sizeof(char) )) == NULL ) goto onErr;
+ 
+-	lseek( (int)(intptr_t)r->ctx, 0, SEEK_SET );
++	if (lseek((int)(intptr_t)r->ctx, 0, SEEK_SET) < 0) goto onErr;
+ 	while( 1 ) {
+ 		read_bytes = read( (int)(intptr_t)r->ctx, p_data_buf, DATA_BUF_SIZE );
++		if (read_bytes < 0) {
++			if (errno == EINTR) continue;
++			goto onErr;
++		}
+ 		if ( read_bytes > 0 ) {
+ 			char *p_current = p_data_buf;
+ 
+ 			do {
+ 				write_bytes = write( 1, p_current, read_bytes );
+-				if ( write_bytes < 0 ){
+-					if ( errno ==EINTR ) continue;
++				if ( write_bytes <= 0 ){
++					if (write_bytes < 0 && errno == EINTR) continue;
+ 					goto onErr;
+ 				}
+ 				read_bytes -= write_bytes;
+@@ -554,7 +559,7 @@
+ 		*/
+ 
+ 			if (memcmp(p, r->pcurrent, bytes)) {
+-				if (!cups_raster_write(r, r->pixels)) {
++				if (cups_raster_write(r, r->pixels) <= 0) {
+ 					return (0);
+ 				}
+ 				r->count = 0;
+@@ -581,10 +586,10 @@
+ 					r->remaining --;
+ 
+ 					if (r->remaining == 0) {
+-						return (cups_raster_write(r, r->pixels));
++						return cups_raster_write(r, r->pixels) > 0 ? len : 0;
+ 					}
+ 					else if (r->count == 256) {
+-						if (cups_raster_write(r, r->pixels) == 0) {
++						if (cups_raster_write(r, r->pixels) <= 0) {
+ 			  				return (0);
+ 						}
+ 						r->count = 0;
+@@ -618,7 +623,7 @@
+ 			r->remaining --;
+ 
+ 			if (r->remaining == 0)
+-				return (cups_raster_write(r, r->pixels));
++				return cups_raster_write(r, r->pixels) > 0 ? len : 0;
+ 			}
+ 		}
+ 	}
+@@ -637,10 +642,12 @@
+   	int page = 0;			/* Current page */
+ 	int opt, opt_index;
+ 	int is_rotate = 0;
++	long copies = 1;
+ 	struct option long_opt[] = {
+ 		{ "version", required_argument, NULL, OPT_VERSION }, 
+ 		{ "printable_width", required_argument, NULL, OPT_PRINTABLE_WIDTH }, 
+ 		{ "printable_height", required_argument, NULL, OPT_PRINTABLE_HEIGHT }, 
++		{ "copies", required_argument, NULL, OPT_COPIES },
+ 		{ "duplexprint", required_argument, NULL, OPT_DUPLEXPRINT }, 
+ 		{ 0, 0, 0, 0 }, 
+ 	};
+@@ -662,6 +669,12 @@
+ 				printable_height = atol( optarg );			
+ 				DEBUG_PRINT2( "[tocnpwg] printable_height : %ld\n", printable_height );
+ 				break;
++			case OPT_COPIES: {
++				char *end;
++				copies = strtol(optarg, &end, 10);
++				if (*end || copies < 1 || copies > 999) return 1;
++				break;
++			}
+ 			case OPT_DUPLEXPRINT:
+ 				DEBUG_PRINT3( "[tocnpwg] OPTION(%s):VALUE(%s)\n", long_opt[opt_index].name, optarg );
+ 				is_rotate = isRotate( optarg ); 
+@@ -674,14 +687,18 @@
+ 	int debug_fd = 0;		
+ #endif
+ 
+-	/* Open CupsRaster */
+-	fd = 0;
+-	inras  = cupsRasterOpen(fd, CUPS_RASTER_READ);
+-
++	/* Only file input is replayed. Keep the last page pending across
++	   copies so the printer sees one contiguous job. */
++	fd = STDIN_FILENO;
+ 	page = 1;
+ 	isPWGExist = 0;
+-	while (cupsRasterReadHeader2(inras, &inheader)) {
+-
++next_copy:
++	inras = cupsRasterOpen(fd, CUPS_RASTER_READ);
++	if (!inras || !cupsRasterReadHeader2(inras, &inheader)) {
++		fputs("ERROR: Cannot read CUPS raster header\n", stderr);
++		goto onErr;
++	}
++	do {
+ 		/* exist next page */
+ 		if ( isPWGExist ) {
+ 			if ( OutputPWGPageData( outras, 1, page) != 0 ) goto onErr;
+@@ -694,6 +711,13 @@
+ 		isPWGExist = 1;
+ 
+ 		page++;
++	} while (cupsRasterReadHeader2(inras, &inheader));
++
++	if (--copies > 0) {
++		cupsRasterClose(inras);
++		inras = NULL;
++		if (lseek(fd, 0, SEEK_SET) < 0) goto onErr;
++		goto next_copy;
+ 	}
+ 
+ 	/* not exist next page */
+@@ -883,7 +907,7 @@
+ 	memset( ptr, white, out_buf_size );
+ 
+ 	for ( i=0; i<line_num; i++ ){
+-		if (!pwgRasterWritePixels(outras, ptr, out_buf_size) < 0) {
++		if (!pwgRasterWritePixels(outras, ptr, out_buf_size)) {
+ 			DEBUG_PRINT( "DEBUG:[tocnpwg] Error in pwgRasterWritePixels\n" );
+ 			goto onErr2;
+ 		}
+@@ -908,7 +932,7 @@
+ 	memset( ptr, white, out_buf_size );
+ 
+ 	for ( i=0; i<line_num; i++ ){
+-		if ( write( fd, ptr, out_buf_size ) < 0 ){
++		if (write(fd, ptr, out_buf_size) != out_buf_size){
+ 			DEBUG_PRINT( "DEBUG:[tocnpwg] Error in pwgRasterWritePixels\n" );
+ 			goto onErr2;
+ 		}
+@@ -950,6 +974,7 @@
+    	memset( &CNData, 0x00, sizeof(CNDATA) );
+ 	CNData.magic_num = MAGIC_NUMBER_FOR_CNIJPWG;
+ 	CNData.image_size = pwgRasterGetFileSize(outras);
++	if (CNData.image_size <= 0) goto onErr;
+ 	CNData.next_page = isNextPage;
+ 	CNData.page_num = page;
+ 	if (write(1, &CNData, sizeof(CNData)) != sizeof(CNData)) goto onErr;
+@@ -1132,7 +1157,7 @@
+ 
+ 		/* Write Temp File ********************************************************************/
+ 		/* Write Top Margine */
+-		WriteWhiteLineToRAW( tmp_fd, white, out_buf_size, ofs_h );
++		if (WriteWhiteLineToRAW( tmp_fd, white, out_buf_size, ofs_h ) != 0) goto onErr3;
+ 		DEBUG_PRINT( "DEBUG:[tocnpwg] Rotate 180<2>\n" );
+ 
+ 		/* Write Print Data */
+@@ -1147,7 +1172,7 @@
+ 				prev_pos = curr_pos;
+ 
+ 				for( i=0; i<cnt; i++ ) {
+-					if ( cupsRasterReadPixels( inras, in_ptr,in_buf_size ) < 0) {
++					if (cupsRasterReadPixels(inras, in_ptr, in_buf_size) != in_buf_size) {
+ 						DEBUG_PRINT( "DEBUG:[tocnpwg] Error in cupsRasterReadPixels\n" );
+ 						goto onErr3;
+ 					}
+@@ -1164,8 +1189,7 @@
+ 			if ( mirror_raster( out_ptr, out_buf_size/outheader.cupsNumColors, outheader.cupsNumColors ) != 0 ) goto onErr3;
+ 
+ 			/* output data */
+-			//if (!pwgRasterWritePixels(outras, out_ptr, out_buf_size) < 0) {
+-			if ( write(tmp_fd, out_ptr, out_buf_size) < 0) {
++			if (write(tmp_fd, out_ptr, out_buf_size) != out_buf_size) {
+ 				DEBUG_PRINT( "DEBUG:[tocnpwg] Error in write\n" );
+ 				goto onErr3;
+ 			}
+@@ -1176,7 +1200,7 @@
+ 		DEBUG_PRINT( "DEBUG:[tocnpwg] Rotate 180<3>\n" );
+ 
+ 		/* Write Bottom Margine */
+-		WriteWhiteLineToRAW( tmp_fd, white, out_buf_size, (out_h - dst_h - ofs_h) );
++		if (WriteWhiteLineToRAW( tmp_fd, white, out_buf_size, (out_h - dst_h - ofs_h) ) != 0) goto onErr3;
+ 
+ 		/* Write Temp File ********************************************************************/
+ 		for ( y = 0; y < dst_h; y++ ) {
+@@ -1189,7 +1213,7 @@
+ 				goto onErr3;
+ 
+ 			/* output data */
+-			if (!pwgRasterWritePixels(outras, out_ptr, out_buf_size) < 0) {
++			if (!pwgRasterWritePixels(outras, out_ptr, out_buf_size)) {
+ 				DEBUG_PRINT( "DEBUG:[tocnpwg] Error in pwgRasterWritePixels\n" );
+ 				goto onErr3;
+ 			}
+@@ -1199,7 +1223,7 @@
+ 	}
+ 	else { /* Normal Print */
+ 		/* Write Top Margine */
+-		WriteWhiteLineToPWG( outras, white, out_buf_size, ofs_h );
++		if (WriteWhiteLineToPWG( outras, white, out_buf_size, ofs_h ) != 0) goto onErr3;
+ 
+ 		/* Write Print Data */
+ 		for ( y = 0; y < dst_h; y++ ){
+@@ -1213,7 +1237,7 @@
+ 				prev_pos = curr_pos;
+ 
+ 				for( i=0; i<cnt; i++ ) {
+-					if ( cupsRasterReadPixels( inras, in_ptr,in_buf_size ) < 0) {
++					if (cupsRasterReadPixels(inras, in_ptr, in_buf_size) != in_buf_size) {
+ 						DEBUG_PRINT( "DEBUG:[tocnpwg] Error in cupsRasterReadPixels\n" );
+ 						goto onErr3;
+ 					}
+@@ -1227,7 +1251,7 @@
+ 			if ( h_extend( in_ptr, out_ptr + ofs_w * outheader.cupsNumColors, in_w, dst_w, outheader.cupsNumColors ) != 0 )  goto onErr3;
+ 
+ 			/* output data */
+-			if (!pwgRasterWritePixels(outras, out_ptr, out_buf_size) < 0) {
++			if (!pwgRasterWritePixels(outras, out_ptr, out_buf_size)) {
+ 				DEBUG_PRINT( "DEBUG:[tocnpwg] Error in pwgRasterWritePixels\n" );
+ 				goto onErr3;
+ 			}
+@@ -1237,7 +1261,7 @@
+ 		}
+ 
+ 		/* Write Bottom Margine */
+-		WriteWhiteLineToPWG( outras, white, out_buf_size, (out_h - dst_h - ofs_h) );
++		if (WriteWhiteLineToPWG( outras, white, out_buf_size, (out_h - dst_h - ofs_h) ) != 0) goto onErr3;
+ 	}
+ 
+ 	result = 0;
+--- a/tocanonij/src/main.c
++++ b/tocanonij/src/main.c
+@@ -565,7 +565,7 @@
+ 		goto onErr3;
+ 	}
+ 	/* WriteData */
+-	retSize = write( 1, bufTop, writtenSize_long );
++	if (write(1, bufTop, writtenSize_long) != writtenSize_long) goto onErr3;
+ 
+ 	/* Write Page Data */
+ 	for (int page = 1; ; ++page) {
+@@ -579,26 +579,15 @@
+ 		memset( &CNData, 0, sizeof(CNDATA) );
+ 
+ 		/* read magic number */
+-		readBytes = read( fd, &CNData, sizeof(CNDATA) );
+-		if ( readBytes > 0 ){
+-			if ( CNData.magic_num != MAGIC_NUMBER_FOR_CNIJPWG ){
+-				fprintf( stderr, "Error illeagal MagicNumber\n" );
+-				goto onErr3;
+-			}
+-			if ( CNData.image_size < 0 ){
+-				fprintf( stderr, "Error illeagal dataSize\n" );
+-				goto onErr3;
+-			}
+-		}
+-		else if ( readBytes < 0 ){
+-			if ( errno == EINTR ) continue;
+-			fprintf( stderr, "DEBUG:[tocanonij] tocnij read error, %d\n", errno );
++		do {
++			readBytes = read(fd, &CNData, sizeof(CNData));
++		} while (readBytes < 0 && errno == EINTR);
++		if (readBytes == 0 && page > 1) break;
++		if (readBytes != sizeof(CNData) ||
++		    CNData.magic_num != MAGIC_NUMBER_FOR_CNIJPWG || CNData.image_size <= 0) {
++			fputs("ERROR: Missing or invalid Canon raster page\n", stderr);
+ 			goto onErr3;
+ 		}
+-		else {
+-			DEBUG_PRINT( "DEBUG:[tocanonij] !!!DATA END!!!\n" );
+-			break; /* data end */
+-		}
+ 
+ 		/* Write Next Page Info */
+ 		if ( CNData.next_page ) {
+@@ -622,39 +611,22 @@
+ 			goto onErr3;
+ 		}
+ 		/* WriteData */
+-		retSize = write( 1, bufTop, writtenSize_long );
+-
+-		while( readSize ){
+-			pCurrent = bufTop;
++		if (write(1, bufTop, writtenSize_long) != writtenSize_long) goto onErr3;
+ 
+-			if ( readSize - bufSize > 0 ){
+-				readBytes = read( fd, bufTop, bufSize );
+-				DEBUG_PRINT2( "[tocanonij] PASS tocanonij READ1<%d>\n", readBytes );
+-				if ( readBytes < 0 ) {
+-					if ( errno == EINTR ) continue;
+-				}
+-				readSize -= readBytes;
+-			}
+-			else {
+-				readBytes = read( fd, bufTop, readSize );
+-				DEBUG_PRINT2( "[tocanonij] PASS tocanonij READ2<%d>\n", readBytes );
+-				if ( readBytes < 0 ) {
+-					if ( errno == EINTR ) continue;
+-				}
+-				readSize -= readBytes;
+-			}
++		while (readSize > 0) {
++			readBytes = read(fd, bufTop, readSize < bufSize ? readSize : bufSize);
++			if (readBytes < 0 && errno == EINTR) continue;
++			if (readBytes <= 0) goto onErr3;
++			readSize -= readBytes;
+ 
+-			do {
+-				writeBytes = write( 1, pCurrent, readBytes );
+-				DEBUG_PRINT2( "[tocanonij] PASS tocanonij WRITE<%d>\n", writeBytes );
+-				if( writeBytes < 0){
+-					if ( errno == EINTR ) continue;
+-					goto onErr3;
+-				}
++			pCurrent = bufTop;
++			while (readBytes > 0) {
++				writeBytes = write(1, pCurrent, readBytes);
++				if (writeBytes < 0 && errno == EINTR) continue;
++				if (writeBytes <= 0) goto onErr3;
+ 				readBytes -= writeBytes;
+ 				pCurrent += writeBytes;
+-			} while( writeBytes > 0 );
+-
++			}
+ 		}
+ 
+ 		fprintf(stderr, "PAGE: %d 1\n", page);
+@@ -667,7 +639,7 @@
+ 
+ 	}
+ 	/* WriteData */
+-	retSize = write( 1, bufTop, writtenSize_long );
++	if (write(1, bufTop, writtenSize_long) != writtenSize_long) goto onErr3;
+ 	DEBUG_PRINT( "[tocanonij] to_cnijf <end>\n" );
+ 
+ 	result = 0;

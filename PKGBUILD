@@ -16,14 +16,18 @@ _srcdir="cnijfilter2-source-$pkgver-1"
 # https://th.canon/en/support/0100949001
 source=("https://gdlp01.c-wss.com/gds/0/0100009490/01/$_srcdir.tar.gz"
         'driver.mk'
+        'rastertocanonij.c'
         'compat.patch'
         'page-accounting.patch'
-        'raster-tempfiles.patch')
+        'raster-tempfiles.patch'
+        'filter-io.patch')
 sha256sums=('187f986299ca9945397c72d30b735c216d115d91144502b937fe2850aa7cad40'
-            '079cf943a66cb3fb529d126f903fc9d3924f8bade7a60751bb0b490f37bdd9d8'
+            '772e721a8adfe41937c3a93da8536fa1218c0f78f3dfb0ce93545d6a8bcd1a0e'
+            'ff91f90d2b3959b85c368a59c1b16d5307f1b474742561f17e00c148e9285ddb'
             '9f98d54022e6ea6cf8507d7f064e6b46343c7f0bdec5bbd15cb68e3cfd97afc5'
             'ae399aace9944287d7d1121b16b462833a58b4bf34834a6e5eeb45dcf6ef012b'
-            '3c5fe862f724f95eb0e6afa33a271f701662009f980c56cf7eb4fe93d426c2df')
+            '3c5fe862f724f95eb0e6afa33a271f701662009f980c56cf7eb4fe93d426c2df'
+            '31158b3177fb1c28ca35fef9eb3cf54279b40e8362f813178d4058acdac0be6b')
 
 # Canon supplies only binaries for the four protocol libraries.
 if [[ $CARCH == x86_64 ]]; then
@@ -40,6 +44,7 @@ prepare() {
   patch -Np1 -i "$srcdir/compat.patch"
   patch -Np1 -i "$srcdir/page-accounting.patch"
   patch -Np1 -i "$srcdir/raster-tempfiles.patch"
+  patch -Np1 -i "$srcdir/filter-io.patch"
 }
 
 build() {
@@ -62,9 +67,21 @@ check() {
   local -x LD_LIBRARY_PATH="$PWD/$_libdir" PPD="$PWD/ppd/canong3010.ppd"
   gs -q -dBATCH -dNOPAUSE -sDEVICE=cups -dcupsColorSpace=1 -dcupsBitsPerColor=8 \
     -g32x32 -sOutputFile=build/test/pages.ras -c 'showpage showpage'
-  build/rastertocanonij 1 test test 1 'media=A4' <build/test/pages.ras \
+  # Streamed copies are already expanded. Only replay input supplied by filename.
+  build/rastertocanonij 1 test test 2 'media=A4' <build/test/pages.ras \
     >/dev/null 2>build/test/raster.log
   diff -u <(printf 'PAGE: 1 1\nPAGE: 2 1\n') <(grep '^PAGE:' build/test/raster.log)
+  build/rastertocanonij 1 test test 2 '' build/test/pages.ras \
+    </dev/null >/dev/null 2>build/test/file.log
+  diff -u <(printf 'PAGE: %s 1\n' 1 2 3 4) <(grep '^PAGE:' build/test/file.log)
+  if grep -F 'unrecognized option' build/test/{file,raster}.log; then return 1; fi
+
+  # Neither a failed raster conversion nor an output error may report success.
+  if build/rastertocanonij 1 test test 1 'media=A4' </dev/null \
+      >/dev/null 2>build/test/input-error.log; then return 1; fi
+  if build/rastertocanonij 1 test test 1 'media=A4' <build/test/pages.ras \
+      >/dev/full 2>build/test/output-error.log; then return 1; fi
+  if grep '^PAGE:' build/test/{input,output}-error.log; then return 1; fi
 
   # Exercise both temporary raster paths with more pages than open file slots.
   gs -q -dBATCH -dNOPAUSE -sDEVICE=cups -dcupsColorSpace=1 -dcupsBitsPerColor=8 \
