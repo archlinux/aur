@@ -1,6 +1,6 @@
 pkgbase = comicrd-bin
 	pkgdesc = ComicRD desktop comic reader built with Flutter and Rust
-	pkgver = 2.10.11
+	pkgver = 2.11.0
 	pkgrel = 1
 	url = https://github.com/andrizan/comicRD
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = comicrd-bin
 	depends = libxi
 	provides = comicrd
 	conflicts = comicrd
-	source = comicrd-2.10.11-linux-x86_64.tar.gz::https://github.com/andrizan/comicRD/releases/download/v2.10.11/comicrd-2.10.11-linux-x86_64.tar.gz
-	sha256sums = 4c6f884c0a16a1139bde807886bcd8f1dec7d75613d0f02fd8ab6ca24fd0efcb
+	source = comicrd-2.11.0-linux-x86_64.tar.gz::https://github.com/andrizan/comicRD/releases/download/v2.11.0/comicrd-2.11.0-linux-x86_64.tar.gz
+	sha256sums = 0f1ae7cb5375f1cdade78d3d2867eff803d7c1434abeb639ad0e775189333abf
 
 pkgname = comicrd-bin
