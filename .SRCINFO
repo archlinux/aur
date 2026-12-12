@@ -1,6 +1,6 @@
 pkgbase = r-deconvr
 	pkgdesc = Simulation and Deconvolution of Omic Profiles
-	pkgver = 1.18.0
+	pkgver = 1.20.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/deconvR
 	arch = any
@@ -37,7 +37,7 @@ pkgbase = r-deconvr
 	optdepends = r-roxygen2
 	optdepends = r-sessioninfo
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/deconvR_1.18.0.tar.gz
-	sha256sums = 59f87e92bc60e2cc3f223e10186d6825a18002a1c53a9a217c574e3592b6b41c
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/deconvR_1.20.0.tar.gz
+	sha256sums = 9380df5727e9be64eb289e266c313158f2af3d920180e1eaf20baad2c1206aae
 
 pkgname = r-deconvr
