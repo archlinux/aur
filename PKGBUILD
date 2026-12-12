@@ -1,6 +1,6 @@
 # Maintainer: David Jetelina <sour.soap5197@jtl.email>
 pkgname=cheznav
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="TUI for chezmoi"
 arch=('any')
@@ -18,11 +18,12 @@ makedepends=(
   'python-wheel'
 )
 source=("cheznav-$pkgver.tar.gz::https://github.com/djetelina/cheznav/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('cfcd913dda70464e52e4ee88088d2183d7e720ee24b926201c36fe568373e22e')
+sha256sums=('afb59f1fd4ccabbd74777c07fba3ffec7d6518875591abbe3e5aea59ba33e24f')
 
 build() {
   cd "cheznav-$pkgver"
-  python -m build --wheel --no-isolation
+  # upstream pins uv_build<0.12.0 but newer versions build an identical wheel
+  python -m build --wheel --no-isolation --skip-dependency-check
 }
 
 package() {
