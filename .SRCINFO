@@ -1,0 +1,16 @@
+pkgbase = stor-git
+	pkgdesc = A simpler GNU Stow alternative in Rust (development version)
+	pkgver = r0.0000000
+	pkgrel = 1
+	url = https://github.com/levinion/stor
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = cargo
+	makedepends = git
+	provides = stor
+	conflicts = stor
+	source = git+https://github.com/levinion/stor.git
+	sha256sums = SKIP
+
+pkgname = stor-git
