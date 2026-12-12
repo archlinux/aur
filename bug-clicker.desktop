@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=BUG Clicker
+Comment=Customizable desktop pet clicker
+Exec=bug-clicker
+Icon=bug_clicker
+Terminal=false
+StartupWMClass=bug-clicker
+Categories=Game;Amusement;

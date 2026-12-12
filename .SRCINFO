@@ -1,0 +1,19 @@
+pkgbase = bug-clicker-bin
+	pkgdesc = Customizable desktop pet clicker
+	pkgver = 2.0.0
+	pkgrel = 1
+	url = https://bugndev.web.app/#clk
+	arch = any
+	license = unknown
+	makedepends = asar
+	depends = electron44
+	optdepends = xorg-xwayland: required for running under Wayland sessions
+	noextract = bug-clicker-2.0.0.asar
+	source = bug-clicker-2.0.0.asar::https://github.com/BUG-INVADE/Bug-Clicker-download/releases/download/v2.0.0/bug-clicker-2.0.0.asar
+	source = bug-clicker.sh
+	source = bug-clicker.desktop
+	sha256sums = d939e0a5b1e88b9478d574b04bcc34ec5d8b8f37b88fd97669e368983a5e4947
+	sha256sums = b596a32feac2f57a5477695bd80fc5807aadd7038771c64df73d3e831656ffc6
+	sha256sums = d2be2320d010908592fe869c88e86c2dd8666a3bbf86efa97dfc99894e7beedd
+
+pkgname = bug-clicker-bin
