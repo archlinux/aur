@@ -1,15 +1,14 @@
 pkgbase = flexibee-client
-	pkgdesc = Accounting economic system for person and business usage. Client-only package.
-	pkgver = 2025.7.7
+	pkgdesc = ABRA Flexi Economic System
+	pkgver = 2026.8.4
 	pkgrel = 1
-	url = http://www.flexibee.eu
-	install = flexibee.install
-	arch = i686
-	arch = x86_64
+	url = http://www.flexibee.eu/
+	arch = any
 	license = custom
+	makedepends = curl
 	depends = xdg-utils
-	depends = jdk11-temurin
-	source = https://download.flexibee.eu/download/2025.7/2025.7.7/flexibee-client_2025.7.7_all.deb
-	sha256sums = SKIP
+	depends = java-runtime=11
+	conflicts = flexibee
+	conflicts = flexibee-client-bin
 
 pkgname = flexibee-client
