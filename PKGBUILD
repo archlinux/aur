@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=q2
-pkgver=2.0.51 # renovate: datasource=github-releases depName=quarto-dev/q2
+pkgver=2.0.52 # renovate: datasource=github-releases depName=quarto-dev/q2
 pkgrel=1
 pkgdesc="Quarto 2 [experimental]"
 url="https://github.com/quarto-dev/q2"
@@ -36,4 +36,4 @@ package() {
     install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha512sums=('9c471633ba13a45e63d6480e9e0e05bcbbea02be41012b58287992efd7fa5db3dae210d587d63a9cf3cbfebd5ab4739394d572e7023c523719d1b26ab3d4ac63')
+sha512sums=('b9cef89cf28f2463881ff32deac2ee92951086ac99ef64c70ddc9e990a399cf60bf690e2d2099e6742cd0fcf7791546f8ccf12bb294330f391771242d86c2bc9')
