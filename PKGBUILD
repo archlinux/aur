@@ -2,7 +2,7 @@
 
 pkgname=vtun-ng
 _github_account=leakingmemory
-pkgver=3.1.1
+pkgver=3.1.3
 pkgrel=1
 pkgdesc='Easy network tunneling with encryption and traffic shaping and rewrite of vtun.'
 arch=(x86_64 i686 aarch64)
@@ -11,7 +11,7 @@ license=(GPL-2.0-or-later)
 makedepends=('cargo')
 depends=('net-tools')
 source=("https://github.com/${_github_account}/${pkgname}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('9abf39b71af14752b8cd212fd97d8cbafb11d289e79472ebf12e5f4de5c755d5')
+sha256sums=('676aeef169dbd30ffe20d7ac6d25bd5f61d5edae7a72b623314feb990ad6dfbe')
 
 prepare() {
   export RUSTUP_TOOLCHAIN=stable
