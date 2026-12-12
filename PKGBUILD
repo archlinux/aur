@@ -6,7 +6,7 @@
 # Contributor: dsboger <https://github.com/dsboger>
 pkgname=gtkd
 pkgver=3.11.0
-pkgrel=4
+pkgrel=5
 pkgdesc="D bindings for GTK+ and related libraries."
 arch=('x86_64')
 url="https://gtkd.org"
@@ -48,7 +48,7 @@ build() {
 
 check() {
   cd GtkD-$pkgver
-  make LDFLAGS='' test
+  make DC='ldc' LDFLAGS='' test
 }
 
 package() {
