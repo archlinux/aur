@@ -2,10 +2,10 @@
 # Co-Maintainer: Robert Zhou <meep (dot) aur (at) meepzh (dot) com>
 
 _mayasver=2027
-_mayaver=2027.1
+_mayaver=2027
 
 pkgname=maya-usd-bin
-pkgver=0.36.0
+pkgver=0.38.0
 pkgrel=1
 pkgdesc='Autodesk Maya Universal Scene Description Plugin'
 arch=('x86_64')
@@ -17,7 +17,7 @@ conflicts=('maya-usd')
 
 DLAGENTS+=('manual::/usr/bin/echo \ \ Note: Please download the package manually from the official website')
 source=("https://github.com/Autodesk/maya-usd/releases/download/v${pkgver}/MayaUSD_${pkgver}_Maya${_mayaver}_Linux.run")
-b2sums=('fb8ba019e045f728d6238c3fa8e620d869d8559c84d134a2fc9b0a1ea299a10250ba99106ee27392bec0a0a0697f9461b5bb78327246654606686727fa7b0f79')
+b2sums=('740115dd5d7fd39f7ed27beb30311c5ac1c45b2ae67f62b88d17d770ebc610d1c6761fa8c8e12598b91b8b3292869f886c4362563514b980129c9b92c84da6c6')
 
 options=(!strip)
 
