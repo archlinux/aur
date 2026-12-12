@@ -1,6 +1,6 @@
 # Maintainer: Valentin Radu
 pkgname=pent
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="Wrap any process in a filesystem and network sandbox"
 arch=('x86_64' 'aarch64')
@@ -8,7 +8,7 @@ url="https://github.com/valentinradu/Pent"
 license=('MIT')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/valentinradu/Pent/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8c9b51af2c7aecad4334857e7af43a232603e15cf1eda1fbd30e053f12031f7a')
+sha256sums=('8db248cdeec80db9c48d298042b7c401240061158e6a8f49b08e84e9add32bf9')
 
 prepare() {
     cd "Pent-$pkgver"
