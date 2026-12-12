@@ -1,6 +1,6 @@
 pkgbase = strata-engine-rocm
 	pkgdesc = Strata inference engine for AMD GPUs using ROCm/HIP
-	pkgver = 0.1.75.0
+	pkgver = 0.2.28
 	pkgrel = 1
 	url = https://github.com/Niko1221/Strata
 	arch = x86_64
@@ -16,8 +16,7 @@ pkgbase = strata-engine-rocm
 	depends = hipblas
 	depends = rocblas
 	provides = strata-engine
-	conflicts = strata-rocm
-	replaces = strata-rocm
+	provides = strata-engine-provider
 	options = !debug
 	options = !lto
 	options = !strip

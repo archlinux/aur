@@ -2,13 +2,12 @@
 # Contributor: monsoon <monsoon235@users.noreply.aur.archlinux.org>
 
 pkgname=strata-engine-rocm
-pkgver=0.1.75.0
+pkgver=0.2.28
 pkgrel=1
 pkgdesc='Strata inference engine for AMD GPUs using ROCm/HIP'
 arch=('x86_64')
 url='https://github.com/Niko1221/Strata'
 license=('MIT')
-_strata_tag=0.2.28
 depends=(
   'gcc-libs'
   'glibc'
@@ -23,11 +22,9 @@ makedepends=(
   'rocminfo'
   'rocm-llvm'
 )
-provides=('strata-engine')
-conflicts=('strata-rocm')
-replaces=('strata-rocm')
+provides=('strata-engine' 'strata-engine-provider')
 options=('!debug' '!lto' '!strip')
-source=("${pkgname}-${_strata_tag}.tar.gz::${url}/archive/refs/tags/v${_strata_tag}.tar.gz")
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('5719b253d42a4deaf642eb0633f4a75a3f8ac929b90d622223eb1a5ced7038cd')
 
 build() {
@@ -68,7 +65,7 @@ build() {
   fi
   archs="${archs//,/;}"
 
-  cmake -S "Strata-${_strata_tag}/engine" -B build -G Ninja \
+  cmake -S "Strata-${pkgver}/engine" -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_HIP_ARCHITECTURES="$archs" \
     -DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++ \
@@ -85,17 +82,26 @@ build() {
 }
 
 package() {
-  local component_dir="$pkgdir/usr/lib/strata/components/engine/${pkgver}-linux-x86_64-hip"
-  local archs
+  local archs component_dir component_version
 
   archs=$(<build/STRATA_HIP_ARCHITECTURES)
+  component_version=$(
+    sed -nE 's/^project\(strata VERSION ([0-9]+(\.[0-9]+)+) .*/\1/p' \
+      "Strata-${pkgver}/engine/CMakeLists.txt"
+  )
+  if [[ -z $component_version ]]; then
+    error 'Could not determine the Strata engine component version.'
+    return 1
+  fi
+  component_dir="$pkgdir/usr/lib/strata/components/engine/${component_version}-linux-x86_64-hip"
+
   install -Dm755 build/strata "$component_dir/strata"
   install -Dm755 build/strata-device "$component_dir/strata-device"
 
   # The manifest must hash the final files; makepkg must not strip them again.
   strip --strip-unneeded "$component_dir/strata" "$component_dir/strata-device"
 
-  python - "$component_dir" "$pkgver" "$archs" "v${_strata_tag}-arch${pkgrel}-rocm" <<'PY'
+  python - "$component_dir" "$component_version" "$archs" "v${pkgver}-arch${pkgrel}-rocm" <<'PY'
 import hashlib
 import json
 import sys
@@ -136,7 +142,7 @@ manifest = {
 )
 PY
 
-  PYTHONPATH="$srcdir/Strata-${_strata_tag}/terminal" \
+  PYTHONPATH="$srcdir/Strata-${pkgver}/terminal" \
     python - "$component_dir" <<'PY'
 import sys
 from pathlib import Path
@@ -147,6 +153,6 @@ component = engine_component.read_manifest_any(Path(sys.argv[1]))
 engine_component.verify(component, full=True)
 PY
 
-  install -Dm644 "Strata-${_strata_tag}/LICENSE" \
+  install -Dm644 "Strata-${pkgver}/LICENSE" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
