@@ -1,2 +1,8 @@
-[kcalutils]
-source = "manual"
+# Pinned to the 23.08 series: 23.08.5 is the last Qt5-based KDE Gear release
+# (24.02 moved release-service to Qt6). Same shape as kmime5/kidentitymanagement5.
+[kcalutils5]
+source = "git"
+git = "https://invent.kde.org/pim/kcalutils.git"
+prefix = "v"
+use_max_tag = true
+include_regex = 'v23\.08\.[0-9]+'
