@@ -1,6 +1,6 @@
 pkgbase = git-gl
 	pkgdesc = GitLab's version of Git
-	pkgver = 2.56.1.r591.ge1ec09b23c
+	pkgver = 2.98.0.rc1.r12.geffcdde351
 	pkgrel = 1
 	url = https://gitlab.com/gitlab-org/git
 	install = git.install
@@ -41,6 +41,8 @@ pkgbase = git-gl
 	source = git-daemon.socket
 	source = git-sysusers.conf
 	b2sums = SKIP
-	b2sums = 7630e8245526ad80f703fac9900a1328588c503ce32b37b9f8811674fcda4a45
+	b2sums = e5dd1553f74b57e2bddf024ee2604f579e27b599017c201be2f670d8b333660f00537de9420f858bb1d8fa0c12a771875a2a8ba9e0129fdd20b2950db9a37805
+	b2sums = 81a4afc12894a5c7efe384433a3a41e65d06f836bc7c90377b2518ad0fa77491b444db120122236a39ab2d0aa83b9fccfa8ba10b86e3dc18e060a1fb138bded4
+	b2sums = 8e1a43ddef48028304b9dee9e9ae0783a4372796c1888d69114c887ab4d380639aa36c5c0037f7a39bec958ab105a896ed5cee8cf65e0b0aa0fa7a783c96d674
 
 pkgname = git-gl
