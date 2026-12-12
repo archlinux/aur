@@ -1,7 +1,7 @@
 # Maintainer: Nauris Steins <me@naurissteins.com>
 pkgname=matuwall-bin
 _pkgname=matuwall
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Fast and lightweight wallpaper picker for Wayland"
 arch=('x86_64')
@@ -18,7 +18,7 @@ optdepends=(
 provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname" "$_pkgname-git")
 source=("$_pkgname-$pkgver-x86_64-linux.tar.xz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.xz")
-sha256sums=('09de2d5e84ad4cb8173786b457aca8b6a9b40910e0cc45b0ea876a39f7df1da1')
+sha256sums=('ed3dd310e0bef5129db24002eeb6ebeac4257d44152f4090cfb77b5c6cb97c9d')
 
 package() {
   # The tarball already carries the usr/ prefix
