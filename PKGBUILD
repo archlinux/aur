@@ -1,8 +1,8 @@
 # Maintainer: CelDaemon <celdaemon at voidgroup dot net>
 
 _major=25
-_minor=0.3
-_build=508.16
+_minor=0.5.1
+_build=635.117
 
 _javadir="/usr/lib/jvm/java-$_major-jetbrains"
 
@@ -30,10 +30,10 @@ provides=(
     "jre$_major-jetbrains-headless=$pkgver-$pkgrel"
 )
 conflicts=("jdk$_major-jetbrains" "jre$_major-jetbrains" "jre$_major-jetbrains-headless")
-source_x86_64=("$pkgname-$pkgver.tar.gz::https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk-$_major.$_minor-linux-x64-b$_build.tar.gz")
-sha512sums_x86_64=('cde0377bdcc47b3f04194540a472fbb29d43cb273095f413f2313fe44ed5a77bb50b4081103f9240518d61b56a010cf6ee9fcfc8b1176935fff80a7a0975715b')
-source_aarch64=("$pkgname-$pkgver.tar.gz::https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk-$_major.$_minor-linux-aarch64-b$_build.tar.gz")
-sha512sums_aarch64=('b46f25ba0cce323c01ce2fad0fa06c53afe430b577a5e3dd22ce8cdf90bd7cd90745c799a9ccdbfa8027b184b93811e1bc691e729f958ee03421622e560fea29')
+source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk-$_major.$_minor-linux-x64-b$_build.tar.gz")
+sha512sums_x86_64=('fa55f740a8d15d25bcb6953cc4bab75803f9ddc22436981232b074ef54277f1e9619635328a62595e467cbf1ee00b95d23f93cf49f6ffb1b00c68f99a16ac14a')
+source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk-$_major.$_minor-linux-aarch64-b$_build.tar.gz")
+sha512sums_aarch64=('161f7572d89e8a010d155b08360ef6765779ffb858fabe40fffe6ddc0099776185ce0718fede9974abc68cbc593c4a936a914c58367d1a305deec1523ec7e9f9')
 
 package() {
     local _arch
