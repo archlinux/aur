@@ -1,7 +1,7 @@
 # Maintainer: Danila Vershinin <ciapnz@gmail.com>
 pkgname=gixy-ng
 _pyname=gixy_ng
-pkgver=0.2.69
+pkgver=0.2.70
 pkgrel=1
 pkgdesc="NGINX configuration static analyzer focused on security (maintained fork of yandex/gixy)"
 arch=('any')
@@ -13,7 +13,7 @@ optdepends=('python-rich: prettier terminal output')
 provides=('gixy')
 conflicts=('gixy')
 source=("https://files.pythonhosted.org/packages/source/${_pyname:0:1}/${_pyname}/${_pyname}-${pkgver}.tar.gz")
-sha256sums=('13969455a767611529ba25becfdc01ce945f16d2b8e2e07deb9589cc026fdc9d')
+sha256sums=('5febdbeba6edcc04dfc37584bc6af4d8011df15885298a38950785ad6879d59d')
 
 build() {
   cd "${_pyname}-${pkgver}"
