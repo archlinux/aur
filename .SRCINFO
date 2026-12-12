@@ -1,6 +1,6 @@
 pkgbase = lib32-ghostscript
 	pkgdesc = An interpreter for the PostScript language (32-bit)
-	pkgver = 10.08.0
+	pkgver = 10.08.1
 	pkgrel = 1
 	url = https://www.ghostscript.com/
 	arch = x86_64
@@ -24,17 +24,18 @@ pkgbase = lib32-ghostscript
 	depends = lib32-gcc-libs
 	depends = lib32-leptonica
 	depends = lib32-tesseract>=4.1
-	depends = ghostscript>=10.08.0
+	depends = ghostscript>=10.08.1
 	provides = libgs.so
 	conflicts = lib32-ghostxps
 	conflicts = lib32-ghostpcl
 	replaces = lib32-ghostxps
 	replaces = lib32-ghostpcl
 	options = !lto
-	source = ghostscript-10.08.0.tar.xz::https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/ghostscript-10.08.0.tar.xz
+	options = !debug
+	source = ghostscript-10.08.1.tar.xz::https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/ghostscript-10.08.1.tar.xz
 	source = 2010_add_build_timestamp_setting.patch
 	source = gcc15.patch
-	sha512sums = 8006e2a32d03759a905b9548bdd83d4563173041006750e17e428b9eea24ad519aa4452ceecd7c073d3c420a68bf1b07ccc9e0533b1a05935f6b39ea8d9ce875
+	sha512sums = e299d97805904fbc89931ec267302022fb3369635898810965af0530d055d55137726665d57b6179216aa206618c50c2075dd2d3d64955baf3883e914a8c8afa
 	sha512sums = cd7794ee4f28b11177021b950196385200b610127ed6cb94a45e3202b690b721a0dfcc0276ff39448d4dab64c1b31a76e6c323696a8315aad9edc22077f18a3d
 	sha512sums = 248ff8c61f8988286705aec0931b891287546db5d0e60564fa6878198490b0b7b8922d61ef9a1d059aade200e1a3c856b8d39cde04f9f67ec076a616d868aeac
 

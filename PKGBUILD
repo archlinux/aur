@@ -5,7 +5,7 @@
 
 _name="ghostscript"
 pkgname="lib32-${_name}"
-pkgver=10.08.0
+pkgver=10.08.1
 pkgrel=1
 pkgdesc="An interpreter for the PostScript language"
 pkgdesc+=" (32-bit)"
@@ -24,12 +24,12 @@ makedepends=("${makedepends[@]/#/lib32-}")
 provides=('libgs.so') # 'lib32-ghost'{'xps','pcl'})
 conflicts=('lib32-ghost'{'xps','pcl'})
 replaces=('lib32-ghost'{'xps','pcl'})
-options=('!lto')
+options=('!lto' '!debug')
 _pkgsrc="${_name}-${pkgver}"
 source=("${_pkgsrc}.tar.xz::${_url}/releases/download/gs${pkgver//./}/${_pkgsrc}.tar.xz"
         '2010_add_build_timestamp_setting.patch'
         'gcc15.patch')
-sha512sums=('8006e2a32d03759a905b9548bdd83d4563173041006750e17e428b9eea24ad519aa4452ceecd7c073d3c420a68bf1b07ccc9e0533b1a05935f6b39ea8d9ce875'
+sha512sums=('e299d97805904fbc89931ec267302022fb3369635898810965af0530d055d55137726665d57b6179216aa206618c50c2075dd2d3d64955baf3883e914a8c8afa'
             'cd7794ee4f28b11177021b950196385200b610127ed6cb94a45e3202b690b721a0dfcc0276ff39448d4dab64c1b31a76e6c323696a8315aad9edc22077f18a3d'
             '248ff8c61f8988286705aec0931b891287546db5d0e60564fa6878198490b0b7b8922d61ef9a1d059aade200e1a3c856b8d39cde04f9f67ec076a616d868aeac')
 
