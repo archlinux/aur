@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=DrugVsDisease
-_pkgver=2.54.0
+_pkgver=2.56.0
 pkgname=r-${_pkgname,,}
-pkgver=2.54.0
+pkgver=2.56.0
 pkgrel=1
 pkgdesc='Comparison of disease and drug profiles using Gene set Enrichment Analysis'
 arch=('any')
@@ -28,7 +28,7 @@ depends=(
   r-xtable
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('4e2c722ad5ccfbd5e7344a10005dabc4cc8c944c7909afc6952fcd5adf835292')
+sha256sums=('c3289af408b9dd98a474828159973f5307b81f7eba0c7e75b0cecf1cd2fcf44c')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
