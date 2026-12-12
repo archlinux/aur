@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=MAGAR
-_pkgver=1.20.0
+_pkgver=1.22.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -46,8 +46,8 @@ optdepends=(
   r-venndiagram
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('68a9f4deaeb5dbb88937ce6a9051d82d')
-b2sums=('85bb310e3617188e492e8d62d3f92e6fc774af7e106c84c40201d07137cac70fe98cf1741b8a30d4185340c705ef4c7139860d3a75750aa4c2a31b48912d68b4')
+md5sums=('7dfcaff98b66852f8744e9f3b1c078ca')
+b2sums=('8a22d3a75afef8ec2211b0091d5285786dc761581b5d12d260830543f752b3b33f2054ee84a1345e7db24f9e8727c11a6e2b0a3a393a3612f5cea51eeb4f40db')
 
 build() {
   mkdir build
