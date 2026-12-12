@@ -1,0 +1,27 @@
+pkgbase = r-legendry
+	pkgdesc = Extended Legends and Axes for 'ggplot2'
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://cran.r-project.org/package=legendry
+	arch = any
+	license = MIT
+	depends = r-cli
+	depends = r-ggplot2
+	depends = r-gtable
+	depends = r-lifecycle
+	depends = r-rlang
+	depends = r-s7
+	depends = r-scales
+	depends = r-vctrs
+	optdepends = r-knitr
+	optdepends = r-ragg
+	optdepends = r-rmarkdown
+	optdepends = r-svglite
+	optdepends = r-testthat
+	optdepends = r-vdiffr
+	optdepends = r-withr
+	source = https://cran.r-project.org/src/contrib/legendry_0.3.0.tar.gz
+	md5sums = 8a44301b030791b317e8ecf7b11dd10a
+	b2sums = ee4eb3b579c7e3ff3865f02e26504177b9e4488981958d5597cc714c039347f78df72d7f6f3b4257aa50fc158ab6f81336df8e3f2b0799ab68881f7d987d74dc
+
+pkgname = r-legendry
