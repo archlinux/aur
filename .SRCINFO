@@ -1,6 +1,6 @@
 pkgbase = consult-llm-bin
 	pkgdesc = Get a second opinion from another AI model
-	pkgver = 3.0.42
+	pkgver = 3.0.43
 	pkgrel = 1
 	url = https://github.com/raine/consult-llm
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = consult-llm-bin
 	provides = consult-llm
 	conflicts = consult-llm
 	options = !debug
-	source = consult-llm-bin-3.0.42-LICENSE::https://raw.githubusercontent.com/raine/consult-llm/v3.0.42/LICENSE
+	source = consult-llm-bin-3.0.43-LICENSE::https://raw.githubusercontent.com/raine/consult-llm/v3.0.43/LICENSE
 	sha256sums = dfc0be306ac621b63914bf0f4854538a2e0a8d09ad24f20e7edd9a80ece241b2
-	source_x86_64 = consult-llm-bin-3.0.42-x86_64.tar.gz::https://github.com/raine/consult-llm/releases/download/v3.0.42/consult-llm-linux-x64.tar.gz
-	sha256sums_x86_64 = 0868b68db4d8d117ff285c8f61e44bca6ca4671ba97e660893bf4fb19b8d1522
-	source_aarch64 = consult-llm-bin-3.0.42-aarch64.tar.gz::https://github.com/raine/consult-llm/releases/download/v3.0.42/consult-llm-linux-arm64.tar.gz
-	sha256sums_aarch64 = aa1eb7ed478d7823c44d7a48355a420d2b071893918451851fab1ff90d47a55b
+	source_x86_64 = consult-llm-bin-3.0.43-x86_64.tar.gz::https://github.com/raine/consult-llm/releases/download/v3.0.43/consult-llm-linux-x64.tar.gz
+	sha256sums_x86_64 = ed0e96dda95a56fa2ada25b7cc236e640bd1a23ac31aad7fb1d1fd496157acc1
+	source_aarch64 = consult-llm-bin-3.0.43-aarch64.tar.gz::https://github.com/raine/consult-llm/releases/download/v3.0.43/consult-llm-linux-arm64.tar.gz
+	sha256sums_aarch64 = b1d0d1d6ba78e13249a1e241b5c82cc20baae0e9163a8030c3ca9909f80b6b31
 
 pkgname = consult-llm-bin
