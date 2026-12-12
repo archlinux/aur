@@ -5,7 +5,7 @@ _pkgname=csaw
 _pkgver=1.48.0
 pkgname=r-${_pkgname,,}
 pkgver=1.48.0
-pkgrel=1
+pkgrel=2
 pkgdesc='ChIP-Seq Analysis with Windows'
 arch=('x86_64')
 url="https://bioconductor.org/packages/${_pkgname}"
@@ -25,7 +25,6 @@ depends=(
   r-rsamtools
   r-s4vectors
   r-summarizedexperiment
-  r-zlibbioc
   gcc
   make
 )

@@ -1,7 +1,7 @@
 pkgbase = r-csaw
 	pkgdesc = ChIP-Seq Analysis with Windows
 	pkgver = 1.48.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://bioconductor.org/packages/csaw
 	arch = x86_64
 	license = GPL
@@ -19,7 +19,6 @@ pkgbase = r-csaw
 	depends = r-rsamtools
 	depends = r-s4vectors
 	depends = r-summarizedexperiment
-	depends = r-zlibbioc
 	depends = gcc
 	depends = make
 	optdepends = r-annotationdbi
