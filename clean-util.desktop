@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=CLEAN Util
+GenericName=System Cleaner
+Comment=Clean package caches and user data safely
+Exec=clean-util
+Icon=clean-util
+StartupWMClass=CLEAN-Util
+Terminal=false
+Type=Application
+Categories=System;
+Keywords=clean;cleanup;cache;disk;storage;system;

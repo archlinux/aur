@@ -1,0 +1,27 @@
+pkgbase = clean-util-bin
+	pkgdesc = GUI and CLI to scan and clean caches, snapshots and containers on Linux.
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/mijocecr/clean-util
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = sudo
+	depends = systemd
+	depends = util-linux
+	depends = xdg-utils
+	optdepends = pacman-contrib: paccache for safer package cache trimming
+	optdepends = flatpak: unused Flatpak runtime cleanup
+	optdepends = snapd: disabled Snap revision cleanup
+	optdepends = docker: stopped container, dangling image and unused volume cleanup
+	optdepends = podman: stopped container, dangling image and unused volume cleanup
+	optdepends = snapper: Snapper snapshot discovery and deletion
+	optdepends = btrfs-progs: native Btrfs snapshots and quota control
+	provides = clean-util
+	conflicts = clean-util
+	options = !debug
+	options = !strip
+	source = https://github.com/mijocecr/clean-util/releases/download/clean-util_v0.1.0/CLEAN-Util.tar.gz
+	sha256sums = 2b565f50a9ec244fa4dfc244ccf455e67e6dda7e07d3d081b19524345ae7756f
+
+pkgname = clean-util-bin
