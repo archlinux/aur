@@ -10,6 +10,7 @@ license=('custom')
 # CUPS uses Ghostscript via gstoraster to feed PDF jobs to rastertocanonij.
 depends=('cups' 'ghostscript' 'glibc' 'libcups' 'libgcc' 'libstdc++' 'libusb' 'libxml2-legacy')
 provides=("cnijfilter2=$pkgver")
+conflicts=('cnijfilter2')
 # Driver page https://www.canon-europe.com/support/consumer_products/products/fax__multifunctionals/inkjet/pixma_g_series/pixma-g3411.html?type=drivers&language=en&os=linux
 source=("https://gdlp01.c-wss.com/gds/8/0100009488/01/cnijfilter2-$pkgver-1-deb.tar.gz")
 sha256sums=('d75344561828eb180f34d6fd2d5b1a05eb03aca31365896589b7fcbcb75ab985')
