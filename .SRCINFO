@@ -1,7 +1,7 @@
 pkgbase = hyprmod
 	pkgdesc = Native GTK4/libadwaita settings app for Hyprland
-	pkgver = 0.4.0
-	pkgrel = 3
+	pkgver = 0.6.0
+	pkgrel = 1
 	url = https://github.com/BlueManCZ/hyprmod
 	arch = x86_64
 	license = GPL-3.0-only
@@ -18,7 +18,7 @@ pkgbase = hyprmod
 	depends = python-hyprland-schema
 	depends = python-hyprland-socket
 	depends = python-hyprland-state
-	source = hyprmod-0.4.0.tar.gz::https://github.com/BlueManCZ/hyprmod/archive/refs/tags/v0.4.0.tar.gz
-	sha256sums = fd3672ad5257bb65038fd7442553fd1a8cfb5c41a0320186797368a7f2abbc9f
+	source = hyprmod-0.6.0.tar.gz::https://github.com/BlueManCZ/hyprmod/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = 958da9d94e0ed9a0ebc348bcf0479fa4cb8604945ddf00410fb6920c8768bbf1
 
 pkgname = hyprmod
