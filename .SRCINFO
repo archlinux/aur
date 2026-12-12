@@ -1,6 +1,6 @@
 pkgbase = local-eml-bin
 	pkgdesc = Private, local archive and viewer for .eml email files
-	pkgver = 0.19.1
+	pkgver = 0.20.0
 	pkgrel = 1
 	url = https://github.com/hwhang0917/local-eml
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = local-eml-bin
 	conflicts = local-eml
 	options = !strip
 	options = !debug
-	source = local-eml-0.19.1-LICENSE.txt::https://github.com/hwhang0917/local-eml/releases/download/v0.19.1/LICENSE.txt
-	source = local-eml-0.19.1.png::https://raw.githubusercontent.com/hwhang0917/local-eml/v0.19.1/web/public/apple-touch-icon.png
+	source = local-eml-0.20.0-LICENSE.txt::https://github.com/hwhang0917/local-eml/releases/download/v0.20.0/LICENSE.txt
+	source = local-eml-0.20.0.png::https://raw.githubusercontent.com/hwhang0917/local-eml/v0.20.0/web/public/apple-touch-icon.png
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
 	sha256sums = 20223a579d4a89696d1b16ff72585907fed32313b3f88b3d00a5918302707b41
-	source_x86_64 = local-eml-0.19.1-x86_64::https://github.com/hwhang0917/local-eml/releases/download/v0.19.1/local-eml-linux-amd64
-	sha256sums_x86_64 = 9c0cc55c95efd2a64d65f983d74a57fd229f0024e153e614a22df25771e5264a
-	source_aarch64 = local-eml-0.19.1-aarch64::https://github.com/hwhang0917/local-eml/releases/download/v0.19.1/local-eml-linux-arm64
-	sha256sums_aarch64 = 3f05dc57da381272576c6826bdbb915625fa631632bfb030d3cc200a4a61c69a
+	source_x86_64 = local-eml-0.20.0-x86_64::https://github.com/hwhang0917/local-eml/releases/download/v0.20.0/local-eml-linux-amd64
+	sha256sums_x86_64 = c54c032c7ab67986b3864cb7639a2e785532ae1a7a5572b87905e76d058f949d
+	source_aarch64 = local-eml-0.20.0-aarch64::https://github.com/hwhang0917/local-eml/releases/download/v0.20.0/local-eml-linux-arm64
+	sha256sums_aarch64 = 2fce78676e41b8050dae39a22af6464af3e0ebac876a37ee3ff7578643827ea2
 
 pkgname = local-eml-bin
