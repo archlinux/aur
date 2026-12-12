@@ -1,6 +1,6 @@
 pkgbase = wu-bin
 	pkgdesc = Fast, native code editor in Rust that feels like VS Code
-	pkgver = 1.7.0
+	pkgver = 1.8.0
 	pkgrel = 1
 	url = https://github.com/farshed/wu
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = wu-bin
 	provides = wu
 	conflicts = wu
 	options = !debug
-	source_x86_64 = wu-bin-1.7.0-x86_64.tar.gz::https://github.com/farshed/wu/releases/download/v1.7.0/wu-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 08e4e5b8f6515f84d1168f6b8b3b1a4e8e48faa3c4b3218fb1cf14fe11994e80
-	source_aarch64 = wu-bin-1.7.0-aarch64.tar.gz::https://github.com/farshed/wu/releases/download/v1.7.0/wu-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 3411fcb80042b29fab75658211411b91a23db25a46296f7dd933c8949b2b7476
+	source_x86_64 = wu-bin-1.8.0-x86_64.tar.gz::https://github.com/farshed/wu/releases/download/v1.8.0/wu-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 8dcd0b4be5ee0fb7d1362c9d08d7718814c1f98e143724c69b444089f07ec945
+	source_aarch64 = wu-bin-1.8.0-aarch64.tar.gz::https://github.com/farshed/wu/releases/download/v1.8.0/wu-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 322bacf504093a0f711357c5f102c4dd6d3f3d39043cf2a4d61b655fecd45ee1
 
 pkgname = wu-bin
