@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Sophisticated command line file transfer program"
 
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,7 +27,7 @@ depends=('glibc' 'libgcc' 'openssl-3')
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
-sha256sums_x86_64=('ae066fb6fed147b2fbc9c51c7b63e31b28374609194e48743385425d22cfb6df')
+sha256sums_x86_64=('b19c27add3f372a6dd0784b941595085698a9e15c89d8db39e69e537729a4887')
 
 
 case ${CARCH} in
