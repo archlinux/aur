@@ -1,6 +1,6 @@
 pkgbase = primage
 	pkgdesc = A fast CLI for compressing and converting images (JPEG, PNG, WebP, AVIF, QOI)
-	pkgver = 0.2.1
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/imfing/primage
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = primage
 	provides = primage
 	options = !lto
 	options = !strip
-	source = primage-0.2.1.tgz::https://github.com/imfing/primage/archive/v0.2.1.tar.gz
-	sha256sums = 455530cb4852e99e86f625a680fbe92fbba31dd7ce7cce1a469802c2626bad5c
+	source = primage-0.3.0.tgz::https://github.com/imfing/primage/archive/v0.3.0.tar.gz
+	sha256sums = ba4bc00e13db8b7f1964df502e9bfe5469ab92c2e99497a68e07b5a346d1873a
 
 pkgname = primage

@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="A fast CLI for compressing and converting images (JPEG, PNG, WebP, AVIF, QOI)"
 
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,7 +26,7 @@ depends=('glibc' 'libgcc')
 options=('!lto' '!strip')
 
 source=("${_appname}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz")
-sha256sums=('455530cb4852e99e86f625a680fbe92fbba31dd7ce7cce1a469802c2626bad5c')
+sha256sums=('ba4bc00e13db8b7f1964df502e9bfe5469ab92c2e99497a68e07b5a346d1873a')
 
 
 prepare() {
