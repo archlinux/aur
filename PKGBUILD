@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=QuasR
-_pkgver=1.52.0
+_pkgver=1.54.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -47,8 +47,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('75ae709da1310fdb157cf187a4f51561')
-b2sums=('c329c28c1463d54030ad4982ce4b790c472652a311a6580966b25b2b4c1ddf8658f1c49ca047c661eba601bb6ef1a90fa9b8ba0a597ca563de7abc2e5d474f20')
+md5sums=('4712e749bcc702dc8cd4b59615f8122f')
+b2sums=('b46c8758c32d842b50ce5ddc93a3c3e81dbec032214c9343b73512f06a92d00171ada6f2670df95f47fc065c6a74a6464371775fb39a6aee5ba5ff4088276955')
 
 build() {
   mkdir build
