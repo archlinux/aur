@@ -1,5 +1,5 @@
 pkgname=giligili-bin
-pkgver=0.1.12
+pkgver=0.1.13
 pkgrel=1
 pkgdesc='A native Bilibili desktop client'
 arch=(x86_64)
@@ -10,7 +10,7 @@ provides=("giligili=$pkgver")
 conflicts=(giligili)
 options=(!strip !debug)
 source=("giligili-$pkgver-arch-x64.pkg.tar.zst::$url/releases/download/v$pkgver/giligili-arch-x64.pkg.tar.zst")
-sha256sums=('539b78f175190f0e3ce1c90aa071ec1241c0db2405017e45ee3716c84b3f885a')
+sha256sums=('e30523c3b722bea2752eebdbb7f9c08f6327da0df195bf8a425d77c393d200b9')
 
 package() {
     cp -a "$srcdir/usr" "$pkgdir/"
