@@ -1,8 +1,9 @@
 pkgbase = antigravity-latest-bin
-	pkgdesc = Google Antigravity 2.0 multi-agent orchestration platform (Prebuilt binary)
+	pkgdesc = DEPRECATED: no longer updated on the AUR. Use the pacman repository at https://github.com/DBeidachazi/antigravity-latest-bin
 	pkgver = 2.40.0
 	pkgrel = 1
 	url = https://antigravity.google/product/antigravity-2
+	install = antigravity-latest-bin.install
 	arch = aarch64
 	arch = x86_64
 	license = LicenseRef-Google-Antigravity

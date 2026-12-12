@@ -1,10 +1,13 @@
 # Maintainer: DBeidachazi <a269502169@gmail.com>
+# Deprecated: this AUR package is no longer updated.
+# Install from the pacman repository:
+# https://github.com/DBeidachazi/antigravity-latest-bin/releases/download/repo
 
 pkgname=antigravity-latest-bin
 pkgver=2.40.0
 pkgrel=1
 _build=5902526466359296
-pkgdesc='Google Antigravity 2.0 multi-agent orchestration platform (Prebuilt binary)'
+pkgdesc='DEPRECATED: no longer updated on the AUR. Use the pacman repository at https://github.com/DBeidachazi/antigravity-latest-bin'
 arch=('aarch64' 'x86_64')
 url='https://antigravity.google/product/antigravity-2'
 license=('LicenseRef-Google-Antigravity')
@@ -35,6 +38,7 @@ depends=(
 )
 provides=('antigravity')
 conflicts=('antigravity' 'antigravity-bin')
+install=antigravity-latest-bin.install
 options=('!strip' '!debug')
 source=(
     'antigravity.desktop'

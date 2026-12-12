@@ -1,0 +1,9 @@
+post_install() {
+    echo "antigravity-latest-bin on the AUR is deprecated and no longer updated."
+    echo "Use the pacman repository:"
+    echo "https://github.com/DBeidachazi/antigravity-latest-bin/releases/download/repo"
+}
+
+post_upgrade() {
+    post_install
+}
