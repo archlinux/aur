@@ -5,7 +5,7 @@ _pkgname=brick_james
 #pkgname='python-brick'
 #_pkgname='brick'
 pkgver=0.2.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Bayesian R-Matrix Inference Code Kit'
 url='https://pypi.org/project/brick-james/'
 provides=('python-brick' 'brick')
@@ -19,6 +19,7 @@ makedepends=(
   'python-wheel'
   'python-numpy'
   'python-matplotlib'
+  'python-tzdata'
 )
 depends=(
   'python-jupyter-core'

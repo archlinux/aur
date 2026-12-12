@@ -1,7 +1,7 @@
 pkgbase = python-brick-james
 	pkgdesc = Bayesian R-Matrix Inference Code Kit
 	pkgver = 0.2.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://pypi.org/project/brick-james/
 	arch = any
 	license = MIT
@@ -11,6 +11,7 @@ pkgbase = python-brick-james
 	makedepends = python-wheel
 	makedepends = python-numpy
 	makedepends = python-matplotlib
+	makedepends = python-tzdata
 	depends = python-jupyter-core
 	depends = python-corner
 	depends = python-seaborn
