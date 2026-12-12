@@ -2,7 +2,7 @@
 
 pkgbase=cuml
 pkgname=(libcuml python-cuml)
-pkgver=26.10.00
+pkgver=26.12.00
 pkgrel=1
 pkgdesc="cuML - RAPIDS Machine Learning Library"
 url="https://github.com/NVIDIA/cuml"
@@ -16,7 +16,7 @@ source=(
     "missing-include.patch"
     "missing-pkg.patch"
 )
-sha256sums=('cec6a85ef7bcc43863f7509dc496fbf6fad2e422344899460fb82576336c5ca6'
+sha256sums=('74722c75cf5d1986d4acc05dd38b4ee3ded04d7a48cec83014ac0a01a0c74fee'
             '97320c6ae6dc294b79da4b179e09712561a912805effd765d6bb29f00b8577fa'
             'e292e24a4dc3de5d0a723d61249cc547bbbdf2d3e42ee05885af54a06c07d520'
             '3d8d3fc39d35b415792e3f9d3957c32a5d9eb7a17cb65a5c6d4f68645c1ad81c')
