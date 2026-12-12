@@ -1,6 +1,6 @@
 # Maintainer: Friendships666 <tianfs6x6@gmail.com>
 pkgname=celoom
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
 pkgdesc="Celoom (细胞绽放) — Linux-native local AI agent with embedded web interface"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ conflicts=('justaiagent')
 replaces=('justaiagent')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('aeeed6bbdc0511a77e5b59d8ef94bb44472202ae5731b182050355f592e72da3')
+sha256sums=('dfb698304a5aaf54ff47daaf0f5d9a0cadfa2e0745c04f5377579ea1301eb4fa')
 
 prepare() {
   cd "${srcdir}/Celoom-${pkgver}"
