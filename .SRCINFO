@@ -1,0 +1,20 @@
+pkgbase = r-grumpy
+	pkgdesc = Read 'NumPy' '.npy' and '.npz' Files
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://cran.r-project.org/package=grumpy
+	arch = x86_64
+	license = MIT
+	depends = r
+	optdepends = r-bench
+	optdepends = r-quarto
+	optdepends = r-rarr
+	optdepends = r-reticulate
+	optdepends = r-rmarkdown
+	optdepends = r-testthat
+	optdepends = r-withr
+	source = https://cran.r-project.org/src/contrib/grumpy_1.0.0.tar.gz
+	md5sums = 40b5389443891ae970c8fb30bcc9a44c
+	b2sums = 0e805eaf744923f91446ec2caaa7613bc400199b4708fe128f98c9575c7834cae17a7861286e4140a901050fed8376fa420701e11683e4d06b3c3575670bdb1d
+
+pkgname = r-grumpy
