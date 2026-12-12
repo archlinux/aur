@@ -1,6 +1,6 @@
 # Maintainer: Julien Virey <julien.virey+aur@gmail.com>
 
-pkgname=teleport-client
+pkgname=teleport-client-18
 pkgver=18.11.10
 pkgrel=1
 pkgdesc="Modern SSH server for teams managing distributed infrastructure - Client-only (tsh, tctl)"
@@ -10,8 +10,8 @@ license=(AGPL-3.0-only)
 depends=(glibc libfido2)
 makedepends=(go git rustup clang llvm)
 options=(!lto)
-provides=(teleport-client tctl tsh)
-conflicts=(teleport teleport-client-bin tctl tsh)
+provides=(teleport-client-18 tctl-18 tsh-18)
+conflicts=(teleport-client-bin tctl tsh)
 source=(
   "${pkgname%-*}-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
   clean_lto_section.patch
@@ -20,14 +20,13 @@ sha256sums=('59462f339440cda54cef30e554e0e1322a05eadbff84d062d1085e4a8ed7eb6d'
             '264ab7109f42db54b6c3dbb472069902961cede06c3e832f7ed6d1de0879a3da')
 
 prepare() {
-  cd "${pkgname%-*}-${pkgver}"
+  cd "${pkgname%%-*}-${pkgver}"
   patch -p1 < ../clean_lto_section.patch
   rustup toolchain install
 }
 
 build() {
-  cd "${pkgname%-*}-${pkgver}"
-
+  cd "${pkgname%%-*}-${pkgver}"
   export GOMODCACHE="${GOMODCACHE:-$srcdir/gomod}"
   export CGO_CPPFLAGS="${CPPFLAGS}"
   export CGO_CFLAGS="${CFLAGS}"
@@ -42,8 +41,7 @@ build() {
 }
 
 package() {
-  cd "${pkgname%-*}-${pkgver}"
-
+  cd "${pkgname%%-*}-${pkgver}"
   install -Dm755 build/tctl "${pkgdir}/usr/bin/tctl"
   install -Dm755 build/tsh "${pkgdir}/usr/bin/tsh"
 }
