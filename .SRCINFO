@@ -1,0 +1,33 @@
+pkgbase = cujpegxl
+	pkgdesc = CUDA GPU-accelerated JPEG XL encoder
+	pkgver = 0.0.2
+	pkgrel = 1
+	url = https://github.com/m-pilia/cujpegxl
+	arch = x86_64
+	license = BSD-3-Clause
+	license = LicenseRef-NVIDIA-CUDA
+	license = GPL-3.0-or-later WITH GCC-exception-3.1
+	makedepends = bazelisk
+	makedepends = git
+	makedepends = python
+	makedepends = python-installer
+	options = !debug
+	options = staticlibs
+	source = cujpegxl-0.0.2.tar.gz::https://github.com/m-pilia/cujpegxl/archive/refs/tags/v0.0.2.tar.gz
+	sha256sums = 51e6bb92aea4df104317cf0b6939d1f8f391c4fc431f25f971b93851055d2830
+
+pkgname = cujpegxl
+	pkgdesc = CUDA GPU-accelerated JPEG XL encoder (library)
+	depends = glibc
+	depends = nvidia-utils
+	provides = libcujpegxl.so
+
+pkgname = python-cujpegxl
+	pkgdesc = CUDA GPU-accelerated JPEG XL encoder (Python bindings)
+	license = BSD-3-Clause
+	license = LicenseRef-NVIDIA-CUDA
+	license = GPL-3.0-or-later WITH GCC-exception-3.1
+	license = MIT
+	depends = glibc
+	depends = nvidia-utils
+	depends = python
