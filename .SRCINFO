@@ -1,6 +1,6 @@
 pkgbase = guitarist-tools-bin
 	pkgdesc = Unofficial binary package of Guitarist Tools for Arch Linux
-	pkgver = 2.20.1
+	pkgver = 2.21.0
 	pkgrel = 1
 	url = https://github.com/Guitarist-Tools/guitarist.tools
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = guitarist-tools-bin
 	depends = alsa-lib
 	depends = gstreamer
 	depends = gst-plugins-base-libs
-	source = guitarist-tools-2.20.1.deb::https://github.com/Guitarist-Tools/guitarist.tools/releases/download/v2.20.1/Guitarist.Tools_2.20.1_amd64.deb
-	source = LICENSE-MIT::https://raw.githubusercontent.com/Guitarist-Tools/guitarist.tools/v2.20.1/LICENSE
-	sha256sums = 68fb535ab7947ab6198978f459b45b85926796249f7ac9f01e28898f9dc65764
+	source = guitarist-tools-2.21.0.deb::https://github.com/Guitarist-Tools/guitarist.tools/releases/download/v2.21.0/Guitarist.Tools_2.21.0_amd64.deb
+	source = LICENSE-MIT::https://raw.githubusercontent.com/Guitarist-Tools/guitarist.tools/v2.21.0/LICENSE
+	sha256sums = 915b9dd558e1eb4b3d12a6d68cd8bae772599e7bd186b0e2d28074207ccf246c
 	sha256sums = 2130d8694c3b35ac340097c9ba4019a4fb0ef1d3b353b4308b5a6a2436eea200
 
 pkgname = guitarist-tools-bin

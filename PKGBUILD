@@ -2,7 +2,7 @@
 # Maintainer: n3m351S <71968220+n3m351S@users.noreply.github.com>
 
 pkgname=guitarist-tools-bin
-pkgver=2.20.1
+pkgver=2.21.0
 pkgrel=1
 pkgdesc="Unofficial binary package of Guitarist Tools for Arch Linux"
 arch=('x86_64')
@@ -24,8 +24,7 @@ source=(
   "LICENSE-MIT::https://raw.githubusercontent.com/Guitarist-Tools/guitarist.tools/v${pkgver}/LICENSE"
 )
 
-sha256sums=(
-  '68fb535ab7947ab6198978f459b45b85926796249f7ac9f01e28898f9dc65764'
+sha256sums=('915b9dd558e1eb4b3d12a6d68cd8bae772599e7bd186b0e2d28074207ccf246c'
   '2130d8694c3b35ac340097c9ba4019a4fb0ef1d3b353b4308b5a6a2436eea200'
 )
 
