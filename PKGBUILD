@@ -1,7 +1,7 @@
 # Maintainer: wergosam
 pkgname=kifix
-pkgver=1.1.2
-pkgrel=1
+pkgver=1.1.3
+pkgrel=2
 pkgdesc='KI-Shell-Assistent für Linux (PyQt6; Ollama, Anthropic oder OpenAI-kompatibel)'
 arch=('any')
 url='https://github.com/wergosam/kifix'
@@ -14,7 +14,7 @@ optdepends=('python-keyring: API-Keys im Passwortspeicher (KDE Wallet) statt in 
             'ksshaskpass: grafische sudo-Passwortabfrage unter KDE'
             'ollama: systemweite lokale KI (sonst richtet kifix eine eigene im Home-Verzeichnis ein)')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('ebca9a27d85d9002cf14e122fd8ad085c59da13d8bdbb71603bc7b66a0454094')
+sha256sums=('6bf0b0894beddecb3f3099bc49f3b94f8ef4e0ac08e97db3423a86854598f1c8')
 
 build() {
     cd "$pkgname-$pkgver"
