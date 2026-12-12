@@ -1,0 +1,13 @@
+post_install() {
+  /usr/lib/atc/rebuild-startup-cache
+  echo "ATC keeps its config in ~/.atc; run 'atc --init-global' to create one."
+  echo "If you switch JDKs with archlinux-java, run /usr/lib/atc/rebuild-startup-cache as root."
+}
+
+post_upgrade() {
+  /usr/lib/atc/rebuild-startup-cache
+}
+
+pre_remove() {
+  rm -rf /usr/share/atc/startup
+}

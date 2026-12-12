@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# (Re)builds the JVM startup cache (AOT on Java 25+, CDS on 21-24) for the packaged jars.
+# It must be built at the final path, so it runs at install time and after JDK upgrades,
+# not in package(). Sources the wrapper to reuse its cache logic, with the distro marker
+# check lifted for this one call.
+set -uo pipefail
+
+export ATC_CACHE_DIR=/usr/share/atc
+unset ATC_JAVA_OPTS JAVA_TOOL_OPTIONS
+startup="$ATC_CACHE_DIR/startup"
+
+rm -rf -- "$startup"
+command -v java >/dev/null 2>&1 || exit 0
+
+# shellcheck source=/dev/null
+source /usr/lib/atc/atc
+set +e
+is_distro_managed() { return 1; }
+( cmd_rebuild_cache ) >/dev/null 2>&1
+status=$?
+
+if [[ $status -eq 0 && -f "$startup/key.txt" ]]; then
+  # The wrapper writes the key owner-only; every user must be able to read it.
+  chmod 755 "$startup"
+  chmod 644 "$startup"/*
+else
+  rm -rf -- "$startup"
+  echo "atc: could not build the JVM startup cache; ATC will run without it." >&2
+fi
+exit 0

@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = usr/lib/jvm/*/lib/modules
+
+[Action]
+Description = Rebuilding the ATC JVM startup cache...
+When = PostTransaction
+Exec = /usr/lib/atc/rebuild-startup-cache
