@@ -1,8 +1,8 @@
 # Maintainer: ToRvaLDz <torvalds@github.com>
 pkgname=monique
-pkgver=0.8.3
+pkgver=1.0.0
 pkgrel=1
-pkgdesc='MONitor Integrated QUick Editor — graphical monitor configurator for Hyprland, Sway and Niri'
+pkgdesc='MONitor Integrated QUick Editor - graphical monitor configurator for Hyprland, Sway, Niri and Umbriel'
 arch=('any')
 url='https://github.com/ToRvaLDz/monique'
 license=('GPL-3.0-or-later')
@@ -17,6 +17,7 @@ optdepends=(
     'hyprland: Hyprland compositor support'
     'sway: Sway compositor support'
     'niri: Niri compositor support'
+    'umbriel: Umbriel compositor support'
     'sddm: login screen layout sync via Xsetup'
     'polkit: passwordless SDDM Xsetup writes'
     'python-pyudev: hardware hotplug detection for Niri'
@@ -28,7 +29,7 @@ makedepends=(
     'python-wheel'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/ToRvaLDz/monique/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('70e8ccc29d12d37253c46a6d4bb2c31b05b1535dccaaa1b37dbc72354a33a111')
+sha256sums=('27afc4a44f26dda8a0abb635b921c36431cf4839fd9a922f2e7536156c4fa02e')
 
 build() {
     cd "$pkgname-$pkgver"
