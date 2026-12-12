@@ -1,7 +1,7 @@
 # Maintainer: PixelcrafterEXE <57109813+PixelcrafterEXE@users.noreply.github.com>
 
 pkgname=studip-fuse
-pkgver=3.6
+pkgver=3.7
 pkgrel=1
 pkgdesc="FUSE driver that mounts the files of your Stud.IP courses as a read-only file system"
 arch=('any')
@@ -16,6 +16,7 @@ depends=(
   'python-attrs'
   'python-beautifulsoup4'
   'python-lxml'
+  'python-markdownify'
   'python-more-itertools'
   'python-oauthlib'
   'python-pyrsistent'
@@ -26,7 +27,7 @@ depends=(
 )
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('21dc3e12e9e5e2a1b606d9d0185e1ca99f9da7c82d9d2d62c341f64d98248136')
+sha256sums=('928eda1c16cba1402f4f606cb86a5049b2edabbfa724cceb8279758891569d0a')
 
 build() {
   cd "$pkgname-$pkgver"
