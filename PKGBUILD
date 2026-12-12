@@ -1,9 +1,9 @@
 # Maintainer: Nythera Dev <https://github.com/Nythera-Dev>
-# nythera-revision: 1ce4ed4ab920c85ec79e22e927576d71f569cac1
+# nythera-revision: e1730720e3f460f7fac6961be93c2861e66b82d5
 _pkgname=nythera-files
 pkgname=${_pkgname}-git
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Nythera Files native Wayland file manager'
 arch=(x86_64)
 url='https://github.com/Nythera-Dev/Nythera-Files'
