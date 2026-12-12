@@ -1,0 +1,5 @@
+[notecraft-bin]
+source = "github"
+github = "AlienTechSoftware/notecraft"
+use_latest_release = true
+prefix = "v"
