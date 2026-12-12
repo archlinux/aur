@@ -1,53 +1,58 @@
-# Maintainer:
 # Contributor: vinfehring <vinfehring at gmail dot com>
 # Contributor: Fhilipe Coelho <fhilipecoelho.dev@gmail.com>
 
+# The AUR package hydra-launcher-bin. .github/workflows/aur.yml sets pkgver,
+# pkgrel, _file and sha256sums to a stable release's deb and pushes this file
+# with its .SRCINFO to the AUR; edit everything else here.
+
 pkgname=hydra-launcher-bin
-pkgver=4.4.3
+pkgver=5.0.1
 pkgrel=1
-pkgdesc="Hydra Launcher is an open-source gaming platform created to be the single tool that you need in order to manage your gaming library."
+_file=Hydra-Neo-5.0.1-deb8057-amd64.deb
+pkgdesc="A gaming platform to manage your whole game library, from PC games to the classics"
 arch=('x86_64')
-url="https://github.com/hydralauncher/hydra"
-license=('MIT')
+url="https://hydralauncher.gg"
+license=('LicenseRef-Apache-2.0-with-Commons-Clause')
 provides=("${pkgname%-bin}")
+conflicts=("${pkgname%-bin}")
+# the deb's Depends (dpkg-shlibdeps), as Arch packages, plus Vulkan, which
+# GPUI loads at run time: the loader and a driver (mesa's vulkan-radeon or
+# vulkan-intel, nvidia-utils, ...)
 depends=('alsa-lib'
-         'at-spi2-core'
-         'bash'
-         'cairo'
-         'dbus'
-         'expat'
+         'dav1d'
+         'fontconfig'
          'gcc-libs'
          'gdk-pixbuf2'
          'glib2'
          'glibc'
          'gtk3'
-         'hicolor-icon-theme'
-         'libcups'
-         'libdrm'
+         'libpipewire'
+         'libsoup3'
+         'libva'
+         'libvdpau'
          'libx11'
          'libxcb'
-         'libxcomposite'
-         'libxdamage'
-         'libxext'
-         'libxfixes'
          'libxkbcommon'
-         'libxrandr'
-         'libxrender'
-         'mesa'
-         'nspr'
-         'nss'
-         'pango'
+         'libxkbcommon-x11'
+         'openssl'
+         'systemd-libs'
+         'vulkan-driver'
+         'vulkan-icd-loader'
+         'webkit2gtk-4.1'
          'zlib')
-options=('!strip')
-source=("${url}/releases/download/v${pkgver}/hydralauncher_${pkgver}_amd64.deb"
-        "${pkgname}-LICENSE::${url}/raw/refs/tags/v${pkgver}/LICENSE")
-sha256sums=('1091b3f2770b9f3669e57d6eba74a9aa226fb60852dbb9af8a848c7c3c86d458'
-            '32619612c2e0223e86c4908747ec14bef64c3c423fee80910c1aa944769b66f9')
+optdepends=('python: run Windows games through UMU and Proton'
+            'xdg-utils: open links and folders')
+options=('!strip' '!debug')
+source=("https://builds.hydralauncher.gg/neo/releases/${pkgver}/${_file}")
+sha256sums=('85806518fa17087403f07d14f49fabcc599c1b5de4e19fae25370c61891cbfe9')
 
 package() {
     bsdtar -xf data.tar.xz -C "${pkgdir}" --no-same-permissions
-    install -d "${pkgdir}/usr/bin"
-    ln -s /opt/Hydra/hydralauncher -t "${pkgdir}/usr/bin"
-    install -Dm644 "${pkgname}-LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    # the Electron app's command and executable, for scripts, shortcuts and
+    # its login item (~/.config/autostart/Hydra.desktop), which still call them
+    ln -s /opt/hydra-neo/hydra "${pkgdir}/usr/bin/hydralauncher"
+    install -d "${pkgdir}/opt/Hydra"
+    ln -s /opt/hydra-neo/hydra "${pkgdir}/opt/Hydra/hydralauncher"
+    install -d "${pkgdir}/usr/share/licenses/${pkgname}"
+    ln -s /opt/hydra-neo/LICENSE /opt/hydra-neo/NOTICE "${pkgdir}/usr/share/licenses/${pkgname}/"
 }
-
