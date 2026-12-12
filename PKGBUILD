@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Finance terminal, in your terminal"
 
-pkgver=0.20.29
+pkgver=0.20.30
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -31,8 +31,8 @@ source_x86_64=("${_gitname}-${arch[0]}-${pkgver}.gz::${_ghurl}/releases/download
 source_aarch64=("${_gitname}-${arch[1]}-${pkgver}.gz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_barch[1]}.gz")
 sha256sums=('18351ebcdd99ab7e97e417ed38b23f997ad0074205fb14ec7ade84c8e5d100f4'
             '621768803b2a602fa8033ee7434d90bbda73622041c2bd26d7ce739485178728')
-sha256sums_x86_64=('307763dd0748a79b9e52a6d18e93e987f206f57c71ba45dc556f573544c3ae20')
-sha256sums_aarch64=('61c2733fe9145a021477d1984ecd06ea40ea062452cbac64df3c9a057d6fa58f')
+sha256sums_x86_64=('d41fc5400f8ccac98e8532195f00092366940ef499fb9b58b8a12f975ba572ac')
+sha256sums_aarch64=('b93ba364c0e4a2d0b2abc104caaef7f5dab9207f94fb60a9148afaa099d51eb9')
 
 
 package() {
