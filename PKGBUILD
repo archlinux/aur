@@ -2,7 +2,7 @@
 pkgname=inara-git
 provides=('inara')
 conflicts=('inara')
-pkgver=0.8.14.r93.c40a6b8  # placeholder, overwritten by pkgver()
+pkgver=0.9.0.r.  # placeholder, overwritten by pkgver()
 pkgrel=1
 pkgdesc="Use mobile device as trackpad, graphics tablet, for PC."
 arch=('x86_64')
@@ -31,6 +31,12 @@ build() {
   export LDFLAGS=""
   export LTOFLAGS=""
   make -f Makefile
+}
+
+prepare() {
+    cd "$srcdir/desktop_remote_mobile_companion"
+    # pacman hooks generate these; shipping them causes file conflicts
+    sed -i -e '/gtk-update-icon-cache/d' -e '/update-desktop-database/d' Makefile
 }
 
 package() {
