@@ -1,11 +1,12 @@
 pkgbase = r-systempiperdata
 	pkgdesc = systemPipeRdata: Workflow templates and sample data
-	pkgver = 2.16.0
+	pkgver = 2.18.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/systemPipeRdata
 	arch = any
 	license = Artistic2.0
 	depends = r
+	depends = r-biocfilecache
 	depends = r-biocgenerics
 	depends = r-biostrings
 	depends = r-jsonlite
@@ -21,7 +22,7 @@ pkgbase = r-systempiperdata
 	optdepends = r-runit
 	optdepends = r-shortread
 	optdepends = r-systempiper
-	source = https://bioconductor.org/packages/release/data/experiment/src/contrib/systemPipeRdata_2.16.0.tar.gz
-	sha256sums = 916974b187fa69c06933c5eac0f4020f552456135f53fe806e3d6e1fab751e85
+	source = https://bioconductor.org/packages/release/data/experiment/src/contrib/systemPipeRdata_2.18.0.tar.gz
+	sha256sums = 89162b335c0561bd1a75d4fd5247c7b02b74bc47963f51b888d771dd3dd64656
 
 pkgname = r-systempiperdata
