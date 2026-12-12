@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=GEOquery
-_pkgver=2.80.1
+_pkgver=2.82.0
 pkgname=r-${_pkgname,,}
-pkgver=2.80.1
+pkgver=2.82.0
 pkgrel=1
 pkgdesc='Get data from NCBI Gene Expression Omnibus (GEO)'
 arch=('any')
@@ -26,6 +26,9 @@ depends=(
   r-s4vectors
   r-rvest
   r-httr2
+  r-jsonlite
+  r-rlang
+  r-biocfilecache
 )
 optdepends=(
   r-biocgenerics
@@ -36,7 +39,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('0b7d063cdd9cf684e37cf2dd2c77a3b493336239efae4ef77cbe453693e9f13a')
+sha256sums=('79d95e50d4c9e902d5ea8d3f4ebcb27438ac39ba92021e650a91c5ab157e2681')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
