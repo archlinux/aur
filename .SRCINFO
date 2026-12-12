@@ -1,6 +1,6 @@
 pkgbase = minecraft-server
 	pkgdesc = Minecraft server unit files, script, and jar
-	pkgver = 26.3
+	pkgver = 26.4
 	pkgrel = 1
 	url = https://minecraft.net/
 	install = minecraft-server.install
@@ -16,11 +16,11 @@ pkgbase = minecraft-server
 	optdepends = netcat: required in order to suspend an idle server
 	conflicts = minecraft-server-systemd
 	conflicts = minecraft-canary
-	noextract = minecraft_server.26.3.jar
+	noextract = minecraft_server.26.4.jar
 	backup = etc/conf.d/minecraft
-	source = minecraft_server.26.3n33680f5f.jar::https://launcher.mojang.com/v1/objects/33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c/server.jar
+	source = minecraft_server.26.4n61082a6d.jar::https://launcher.mojang.com/v1/objects/61082a6d523bb729ae1e775a0c3c74bdee576c27/server.jar
 	source = minecraft-server-1.0.4.tar.gz::https://github.com/Edenhofer/minecraft-server/archive/refs/tags/v1.0.4.tar.gz
-	sha512sums = b72752ccbf9be62d4ec6aa9c7c2f53c6842a8f1eb0ce418256150f5993abea65f859af7d7c30df12c5a1f2831250458df06831e1db10501015501452ad260968
+	sha512sums = 1758d8e514c1e3b1e952d236807755d32e3bf0c2aa604087ed158b7929ac574568f021dbb6e96369be9d0ca28cff943b6949c1d5e3a75373b4c8ca8913cd62cc
 	sha512sums = dd4d68ca061c97a1e3cb5c0bb68439f7d8d45b15092344f3c4dbd4f7f39fef433d566670ad440970061007d93055183b570c7bf98f09c111ecdf8ab0f208f556
 
 pkgname = minecraft-server
