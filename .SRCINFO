@@ -1,6 +1,6 @@
 pkgbase = dux-qt-base
 	pkgdesc = Quickshell QML runtime as a shared library with a C entry point
-	pkgver = 0.4.79
+	pkgver = 0.4.80
 	pkgrel = 1
 	url = https://github.com/duxlabs-dev/dux-qt-base
 	arch = x86_64
@@ -33,7 +33,7 @@ pkgbase = dux-qt-base
 	provides = libdux-qt-base.so
 	conflicts = dux-qt-base-git
 	conflicts = dux-qt-base-bin
-	source = dux-qt-base-0.4.79.tar.gz::https://github.com/duxlabs-dev/dux-qt-base/archive/refs/tags/v0.4.79.tar.gz
-	sha256sums = f42e7c9d47bc162194540c683b5f3855815e6ace49ce3005a07b5a4807b3d295
+	source = dux-qt-base-0.4.80.tar.gz::https://github.com/duxlabs-dev/dux-qt-base/archive/refs/tags/v0.4.80.tar.gz
+	sha256sums = a2531bce72277a50484f0475b1db69a0a259a3d2cdcbebbfe1da5b24b8a5f268
 
 pkgname = dux-qt-base
