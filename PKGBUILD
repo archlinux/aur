@@ -1,6 +1,6 @@
 # Maintainer: Nicholas Yang <nicolasyang243@proton.me>
 pkgname=rime-wanxiang-base-bin
-pkgver=18.2.1
+pkgver=18.2.4
 pkgrel=1
 pkgdesc="Wanxiang Pinyin input schema for Rime (Base edition)"
 arch=('any')
@@ -13,7 +13,7 @@ conflicts=('rime-wanxiang-base')
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.zip::https://github.com/amzxyz/rime-wanxiang/releases/download/v${pkgver}/rime-wanxiang-base.zip")
 noextract=("${pkgname}-${pkgver}.zip")
-sha256sums=('e74bd5fcc3636d6c50d0bb1198da9346d4de862407519bd20ea5cc335cc2d26b')
+sha256sums=('a62c2c580d343c679a0871c841fe7febae2caa612cdebe8efb553afe0dd0058d')
 
 _rime_data_files=(
   dicts/abbrev.dict.yaml
