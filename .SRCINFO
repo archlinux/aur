@@ -1,6 +1,6 @@
 pkgbase = python-dask-cuda
 	pkgdesc = Utilities for Dask and CUDA interactions
-	pkgver = 26.10.00
+	pkgver = 26.12.00
 	pkgrel = 1
 	url = https://github.com/rapidsai/dask-cuda
 	arch = any
@@ -19,7 +19,7 @@ pkgbase = python-dask-cuda
 	depends = python-pandas
 	depends = python-zict
 	depends = python-nvidia-ml-py
-	source = https://github.com/rapidsai/dask-cuda/archive/refs/tags/v26.10.00.tar.gz
-	sha256sums = 6637d9199c9a61554e84c229fd549780b6fe397f8b7752978a201ac9fc08cae9
+	source = https://github.com/rapidsai/dask-cuda/archive/refs/tags/v26.12.00.tar.gz
+	sha256sums = f579fdfd8d5c81d17682feea395bc6f818dd5ef95b1e960d47496f9abecf5e98
 
 pkgname = python-dask-cuda

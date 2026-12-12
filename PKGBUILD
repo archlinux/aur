@@ -2,7 +2,7 @@
 
 pkgname=python-dask-cuda
 _pkgname=dask-cuda
-pkgver=26.10.00
+pkgver=26.12.00
 pkgrel=1
 pkgdesc="Utilities for Dask and CUDA interactions"
 url="https://github.com/rapidsai/dask-cuda"
@@ -22,7 +22,7 @@ makedepends=('python-setuptools' 'python-scikit-build-core' 'python-rapids-build
 source=(
     "$url/archive/refs/tags/v$pkgver.tar.gz" 
 )
-sha256sums=('6637d9199c9a61554e84c229fd549780b6fe397f8b7752978a201ac9fc08cae9')
+sha256sums=('f579fdfd8d5c81d17682feea395bc6f818dd5ef95b1e960d47496f9abecf5e98')
 
 
 build() {
