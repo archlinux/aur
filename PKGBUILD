@@ -1,11 +1,11 @@
 # Maintainer: René Preuß <hello@ghostzero.de>
 pkgname=gleem-crossfade
 _pkgsrc=crossfade
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
-pkgdesc="Dual-mix virtual audio mixer for PipeWire"
+pkgdesc="Multi-mix virtual audio mixer for PipeWire"
 arch=('x86_64' 'aarch64')
-url="https://github.com/gleem-gg/crossfade"
+url="https://gleem.gg/crossfade"
 license=('Apache-2.0')
 depends=('gtk4' 'libadwaita' 'libpulse' 'alsa-lib' 'pipewire-pulse' 'hicolor-icon-theme')
 makedepends=('cargo')
@@ -17,8 +17,8 @@ optdepends=('lilv: LV2 effect plugin browser'
 provides=('openwave-mixer')
 conflicts=('openwave-mixer')
 replaces=('openwave-mixer')
-source=("$_pkgsrc-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('778832ffbe6a4d2ac36798c96af70837a8f46ca9b7dd4c030d814aa040cb7c37')
+source=("$_pkgsrc-$pkgver.tar.gz::https://github.com/gleem-gg/crossfade/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('f6764863879fe539437e4d36b47349947e4349e5c9c155064f03fba2b282371f')
 
 prepare() {
   cd "$_pkgsrc-$pkgver"
