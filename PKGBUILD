@@ -2,7 +2,7 @@
 
 pkgname=exdesktop-bin
 _pkgname=exdesktop
-pkgver=7.5.1.2
+pkgver=7.5.1.3
 pkgrel=1
 pkgdesc='Unofficial Telegram Desktop fork with exteraGram features, channel feed and Python plugins (prebuilt)'
 arch=('x86_64')
@@ -36,7 +36,7 @@ source=("exDesktop-linux-x64-$pkgver.tar.gz::$url/releases/download/v$pkgver/exD
         "$_pkgname.desktop"
         "$_pkgname.sh")
 noextract=("exDesktop-linux-x64-$pkgver.tar.gz")
-sha256sums=('52b892f8659fbd4eb3f119b4bc25b478c3ae65ed26dc7bd1f87f0e39912a31b6'
+sha256sums=('acf92cdfebfd7dfd8a696c0bec93ef303514ee47f7acafe111eb14765680be3c'
             'a728b65d02eeaf6b50c075a33b76107c652c3e5a12ff67f53682c83d47a23e1e'
             'f6ef428025d0edccb48197dd83b8b8aa0e27be368007bfc564b9e7684e888ce4'
             'd20934cdcf9cc29f30b8755f2bdd12185fa3b09fcce50327c7f4530f2ab76dff'
