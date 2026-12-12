@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=OmaDB
-_pkgver=2.28.0
+_pkgver=2.30.0
 pkgname=r-${_pkgname,,}
-pkgver=2.28.0
+pkgver=2.30.0
 pkgrel=1
 pkgdesc='R wrapper for the OMA REST API'
 arch=('any')
@@ -13,11 +13,14 @@ depends=(
   r
   r-ape
   r-biostrings
+  r-cachem
   r-genomicranges
   r-httr
+  r-httr2
   r-iranges
   r-jsonlite
   r-plyr
+  r-rlang
   r-topgo
 )
 optdepends=(
@@ -26,7 +29,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('762d8a199bcf52561e5dea88074c0d7a835060fc582388ea2e26c24250d98dbe')
+sha256sums=('f17826814dee380eda63b3f79da272c9d61c011b57a88b25460566755a3881b3')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
