@@ -2,7 +2,7 @@
 
 pkgbase=rmm
 pkgname=(rmm python-rmm)
-pkgver=26.10.00
+pkgver=26.12.00
 pkgrel=2
 pkgdesc="RAPIDS Memory Manager"
 url="https://github.com/rapidsai/rmm"
@@ -15,7 +15,7 @@ source=(
     "system-lib.patch"
     "missing-pkg.patch"
 )
-sha256sums=('bb7d66aeb83e9578b173728cc58eb38d104dd57a5d65e67d1d38e4c3fac5a82b'
+sha256sums=('e355f08b1ca18f75c7d481c099f6cfeacc12e292efb875a7b496a9a5446f5508'
             '61ea872a61846518804b698842d4d9b01f09847cc9b58480337173b5b6d8a509'
             '1c5d8c1f36bea1934d778124c8fb79a27e4f1b8e408e18a8afc7d5309acdac58')
 
