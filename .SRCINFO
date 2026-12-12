@@ -1,7 +1,7 @@
 pkgbase = gflow-cli
 	pkgdesc = Command-line tool and MCP server that drives Google Flow for Nano Banana images and Veo video
 	pkgver = 0.117.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ffroliva/gflow-cli
 	arch = any
 	license = MIT
@@ -21,7 +21,6 @@ pkgbase = gflow-cli
 	depends = python-pydantic-settings
 	depends = python-platformdirs
 	depends = python-playwright>=1.65.2
-	depends = python-playwright<1.66
 	depends = python-python-multipart
 	depends = python-rich
 	depends = python-starlette

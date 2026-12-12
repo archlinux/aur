@@ -2,17 +2,20 @@
 pkgname=gflow-cli
 _name=${pkgname//-/_}
 pkgver=0.117.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Command-line tool and MCP server that drives Google Flow for Nano Banana images and Veo video"
 arch=('any')
 url="https://github.com/ffroliva/gflow-cli"
 license=('MIT')
-# Playwright is pinned to one minor window upstream: its Flow selectors are validated only there.
 # python-python-multipart has no importer because starlette loads it lazily for the image-edit
 # endpoint, which answers 500 without it. uvicorn is imported as a library by gflow serve.
+# Upstream caps Playwright below 1.66 because an untested minor once made a video run hang
+# silently; 1.66 passed the offline suite and a live image generation here, so the cap stays
+# off until upstream widens it (it protects the video path, which we have not exercised).
+# 'python-playwright<1.66'
 depends=('python' 'python-anyio' 'python-browser-cookie3' 'python-click' 'python-dotenv'
          'python-fastapi' 'python-httpx' 'python-mcp' 'python-pydantic' 'python-pydantic-settings'
-         'python-platformdirs' 'python-playwright>=1.65.2' 'python-playwright<1.66'
+         'python-platformdirs' 'python-playwright>=1.65.2'
          'python-python-multipart' 'python-rich' 'python-starlette'
          'python-structlog' 'python-tenacity' 'uvicorn')
 optdepends=('chromium: browser that drives Flow (or run "playwright install chromium")'
