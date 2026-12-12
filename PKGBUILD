@@ -2,7 +2,7 @@
 # Contributor: missing-aur project <https://github.com/Cleboost/missing-aur>
 
 pkgname=pdfcraft-nightly
-pkgver=0.23.2_nightly.20261210.48502026417.1.gdeb20c391c10
+pkgver=0.23.2_nightly.20261212.48950674892.1.g4ba163843b92
 pkgrel=1
 pkgdesc="An open-source PDF reader and editor written from scratch in pure Rust"
 url="https://github.com/storytold/pdfcraft"
@@ -13,7 +13,7 @@ options=("!strip")
 license=("Apache-2.0")
 
 source=("pdfcraft-${pkgver}.tar.gz::https://github.com/storytold/pdfcraft/releases/download/v${pkgver/_/-}/pdfcraft-${pkgver/_/-}-linux-x86_64-nightly.tar.gz" "ai.storyteller.pdfcraft.desktop::https://raw.githubusercontent.com/storytold/pdfcraft/main/packaging/linux/ai.storyteller.pdfcraft.desktop")
-sha256sums=('ec0cbfbb775eae8df7356dc271275a9d3a1d4765c25d0972399b861e3ffdf1d8'
+sha256sums=('7b01c8a58720a8f58a5475df05175b934f462cc22c205c6059486a1444e1b7d4'
             '467d7ada3228b439c16d012d82c2ecd1b52c133cf7cbde9a14a9ac91e01f4677')
 
 package() {
