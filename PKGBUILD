@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A fast Jupyter notebook TUI with vim keys, inline plots and rendered LaTeX"
 
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('002c96a77584942652b88019ffcee6f9f72c025656feb5f44a0937deef430943')
-sha256sums_aarch64=('5bd9f45b05d66148b403481416ba73e4833cef24213562813d9ffc6175760588')
+sha256sums_x86_64=('67cf439baaf734ac94e0b3a2f897b2f149d7a3286882d35cb1a1d1bce73616a0')
+sha256sums_aarch64=('054376da60efc7b87eddefea93777df35d81333146b7e7323b64ef1783c26dff')
 
 
 package() {
