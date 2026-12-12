@@ -1,6 +1,6 @@
 # Maintainer: Carmine Paolino <carmine@paolino.me>
 pkgname=takt-bin
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
 pkgdesc="The agent-native job scheduler for your software factory"
 arch=('x86_64' 'aarch64')
@@ -11,10 +11,10 @@ optdepends=('systemd: user service and cgroup v2 resource limits for worker jobs
 provides=('takt')
 conflicts=('takt' 'takt-git')
 options=('!debug' '!strip')
-source_x86_64=("https://github.com/crmne/takt/releases/download/v0.1.3/takt_0.1.3_linux_amd64.tar.gz")
-source_aarch64=("https://github.com/crmne/takt/releases/download/v0.1.3/takt_0.1.3_linux_arm64.tar.gz")
-sha256sums_x86_64=('3da46f994d4a51b5739429d5fbd48999125b74ffaa90491b4ab2d13b4bae0620')
-sha256sums_aarch64=('3f63c7318135589b4e0eaa67bb5a020f963c793d83d4b17b8385428cb9411a30')
+source_x86_64=("https://github.com/crmne/takt/releases/download/v0.1.4/takt_0.1.4_linux_amd64.tar.gz")
+source_aarch64=("https://github.com/crmne/takt/releases/download/v0.1.4/takt_0.1.4_linux_arm64.tar.gz")
+sha256sums_x86_64=('50fea3f86699ce3fb685c567ee4997608552127085026a4cde296be47ffa029c')
+sha256sums_aarch64=('a520820b9dbd350c911c95d96e511ef198284fb3f37cf58a18a7bf5983863287')
 
 package() {
   cd "${srcdir}"
