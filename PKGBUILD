@@ -1,5 +1,5 @@
 pkgname=mediaharbor
-pkgver=3.1.0
+pkgver=3.1.1
 pkgrel=1
 pkgdesc="MediaHarbor is all-in-one music streaming and downloading application built with Tauri and React."
 arch=('x86_64' 'aarch64')
@@ -32,7 +32,7 @@ makedepends=(
 options=('!lto')
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/MediaHarbor/mediaharbor/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ce44b05bc4fef7158757611238c6134305f33fa7db612e9a978580ce7480e713')
+sha256sums=('81677868ed9a160f0691c324d49562fbf3154c12e4351a96986da6f1dd21a4ce')
 
 prepare() {
   cd "$srcdir/mediaharbor-${pkgver}"
