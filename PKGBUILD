@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=metaseqR2
-_pkgver=1.24.0
+_pkgver=1.26.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -50,7 +50,6 @@ depends=(
   r-seqinfo
   r-stringr
   r-summarizedexperiment
-  r-survcomp
   r-txdbmaker
   r-venndiagram
   r-vsn
@@ -66,8 +65,8 @@ optdepends=(
   r-runit
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('6e903be117a284b322ab266da86efcf7')
-b2sums=('46d689c1d8661493e841552406d24fb809afd27b516f518fe505263ecd803e8be4500ebbe86272f290241292b5b0366a7417a47a9c3030ef8cb9c0c12f25bb0d')
+md5sums=('eefa1309064f8eec22fb6cf708e4351c')
+b2sums=('dfe849b845f93da3a5282e98c2f520e50dc97253a910ae2e93975ec61f9dbb0d20fc993b0991be8b047faf3a4c52fc80eb60c2b1c1771d9bdcb8a4cec7e015a5')
 
 build() {
   mkdir build
