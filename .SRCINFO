@@ -1,6 +1,6 @@
 pkgbase = servonaut
 	pkgdesc = Manage AWS, Hetzner, OVH and custom servers from one TUI
-	pkgver = 2.36.1
+	pkgver = 2.37.0
 	pkgrel = 1
 	url = https://github.com/zb-ss/servonaut
 	arch = any
@@ -23,7 +23,7 @@ pkgbase = servonaut
 	optdepends = python-numpy: voice input
 	optdepends = python-requests: headless account sign-in
 	optdepends = python-gobject: desktop launcher
-	source = https://files.pythonhosted.org/packages/source/s/servonaut/servonaut-2.36.1.tar.gz
-	sha256sums = 3076517602e1eeab00768388278d809de7fd93cb3051b77599995a8233827565
+	source = https://files.pythonhosted.org/packages/source/s/servonaut/servonaut-2.37.0.tar.gz
+	sha256sums = 0fc67f408e6e599b4d7bd4e40e5bf307937e37740bfa09226be063ea80e45c94
 
 pkgname = servonaut
