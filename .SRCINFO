@@ -1,0 +1,14 @@
+pkgbase = r-javagd
+	pkgdesc = Java Graphics Device
+	pkgver = 0.6.6
+	pkgrel = 2
+	url = https://cran.r-project.org/package=JavaGD
+	arch = x86_64
+	license = GPL-2.0-only OR GPL-3.0-only
+	makedepends = java-environment
+	depends = r-rjava
+	source = https://cran.r-project.org/src/contrib/JavaGD_0.6-6.tar.gz
+	md5sums = 4582fb7f29dd5fafb06bbeaab8da4ade
+	b2sums = 33d40af1fd9f4c4b442906c7e37078e9d7d6e7199393389be49d51fdd8c39ba02c83ea1562358b79aa0c7a24b052709cc1f0ae6f3cf2146dc3e07f137f6c643e
+
+pkgname = r-javagd
