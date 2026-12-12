@@ -2,9 +2,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=msa
-_pkgver=1.44.1
+_pkgver=1.46.0
 pkgname=r-${_pkgname,,}
-pkgver=1.44.1
+pkgver=1.46.0
 pkgrel=1
 pkgdesc='Multiple Sequence Alignment'
 arch=('x86_64')
@@ -15,6 +15,7 @@ depends=(
   r-biocgenerics
   r-biostrings
   r-iranges
+  r-multiplealignment
   r-rcpp
   r-s4vectors
   make
@@ -27,7 +28,7 @@ optdepends=(
   r-seqinr
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('922db8b2355196d561a7ceb5e09737460ea9d63ba311d60549253d577874e0e0')
+sha256sums=('2dfc0085895780dd47d0e7a1277e7a8281935eaec7a65c783b96efa16f60d671')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

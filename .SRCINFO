@@ -1,6 +1,6 @@
 pkgbase = r-msa
 	pkgdesc = Multiple Sequence Alignment
-	pkgver = 1.44.1
+	pkgver = 1.46.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/msa
 	arch = x86_64
@@ -9,6 +9,7 @@ pkgbase = r-msa
 	depends = r-biocgenerics
 	depends = r-biostrings
 	depends = r-iranges
+	depends = r-multiplealignment
 	depends = r-rcpp
 	depends = r-s4vectors
 	depends = make
@@ -17,7 +18,7 @@ pkgbase = r-msa
 	optdepends = r-knitr
 	optdepends = r-phangorn
 	optdepends = r-seqinr
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/msa_1.44.1.tar.gz
-	sha256sums = 922db8b2355196d561a7ceb5e09737460ea9d63ba311d60549253d577874e0e0
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/msa_1.46.0.tar.gz
+	sha256sums = 2dfc0085895780dd47d0e7a1277e7a8281935eaec7a65c783b96efa16f60d671
 
 pkgname = r-msa
