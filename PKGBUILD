@@ -1,6 +1,6 @@
 # Maintainer: Neowutran <aur at neowutran dot ovh>
 pkgname="dnssec-without-root"
-pkgver="2026.11.28"
+pkgver="2026.12.12"
 pkgrel=1
 pkgdesc="DNSSEC keys without the '.' root"
 arch=('any')
