@@ -2,7 +2,7 @@
 
 pkgbase=python-cudf
 pkgname=(python-cudf python-dask-cudf python-cudf-polars python-cudf-streaming)
-pkgver=26.10.02
+pkgver=26.12.00
 pkgrel=1
 pkgdesc="cuDF - GPU DataFrame Library"
 url="https://github.com/NVIDIA/cudf"
@@ -21,17 +21,15 @@ depends=(
     python-numba-cuda
 )
 makedepends=(cuda gcc python-setuptools cmake python-scikit-build-core python-rapids-build-backend ninja cython libcudf-streaming python-rapidsmpf)
-source=("$url/archive/refs/tags/v$pkgver.tar.gz" "missing-pkg.patch" "system-cccl.patch" "missing-pkg-streaming.patch")
-sha256sums=('d184028ca8347573c053202d7cc08ac1be750cef8a096c71ee3a0aca2b103a9e'
+source=("$url/archive/refs/tags/v$pkgver.tar.gz" "missing-pkg.patch" "missing-pkg-streaming.patch")
+sha256sums=('0b7ff418ede728f3164b2d229d59ed237cc4b8576a7679a0cd87dd4cc9b53eb1'
             '72618631b71f51c4d0773f6964bb9bfe3a92ba0ebe5351fd7baedb56f833fcfa'
-            '1d05ed0fdd36bbf5d45017cab988dc43fd1016547c13948205d99d9f456aef03'
             '62846468452defffd2d268327e62db30e9f1c4c7a9dc102b551347747d31a2a1')
 
 
 prepare() {
     cd "$srcdir/cudf-$pkgver"
     patch -p1 "python/cudf/CMakeLists.txt" < "$srcdir/missing-pkg.patch"
-    patch -p1 "python/cudf/udf_cpp/CMakeLists.txt" < "$srcdir/system-cccl.patch"
     patch -p1 "python/cudf_streaming/CMakeLists.txt" < "$srcdir/missing-pkg-streaming.patch"
 }
 
