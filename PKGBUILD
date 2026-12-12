@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=trackViewer
-_pkgver=1.48.0
+_pkgver=1.50.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -17,7 +17,6 @@ depends=(
   r-genomicfeatures
   r-genomicranges
   r-grimport
-  r-gviz
   r-htmlwidgets
   r-interactionset
   r-iranges
@@ -33,6 +32,7 @@ depends=(
 optdepends=(
   r-biocstyle
   r-biomart
+  r-gviz
   r-htmltools
   r-httr
   r-knitr
@@ -44,8 +44,8 @@ optdepends=(
   r-variantannotation
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('0617a9fc933cd1f220372919ddbd6391')
-b2sums=('89c170cf9e3ddcb0b703ff359cf8103b4d960f0299ae168639a699233c157bb6120a494dcbe9ae461a528cfb15a63cd553ae5c9b07263a83352e4aca67f82516')
+md5sums=('6c600aa8d883b8819bc49aec547e458f')
+b2sums=('ea5e5b119cb9e2d4b181067b876c24b5a310974e8aaca14161e41f4a3e67a64bdc8bac795dd367c4797190a7d21cd287dca4b751ae034b2eae5e61b0c6524be9')
 
 build() {
   mkdir build
