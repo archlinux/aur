@@ -1,12 +1,12 @@
 pkgbase = geist-font
 	pkgdesc = A new font family for Vercel, created by Vercel in collaboration with Basement Studio
-	pkgver = 1.9.2
+	pkgver = 1.10.0
 	pkgrel = 1
 	url = https://vercel.com/font
 	arch = any
 	license = OFL-1.1
-	source = https://github.com/vercel/geist-font/releases/download/v1.9.2/geist-font-v1.9.2.zip
-	sha256sums = 15f066d58dcb99fb10014a49913009fdaf41e464cfb8851a44b44e593c95d3d8
+	source = https://github.com/vercel/geist-font/releases/download/v1.10.0/geist-font-v1.10.0.zip
+	sha256sums = d1d0044f445342e257e83689207d38c0ebb027906b37f353d31ffb773af13232
 
 pkgname = otf-geist
 
