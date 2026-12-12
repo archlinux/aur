@@ -19,7 +19,9 @@ options=('!strip' '!debug')
 #   https://www.moddb.com/games/dungeon-fray/downloads/dungeon-fray-08-full-version-for-linux
 # and put it next to this PKGBUILD before running makepkg.
 _archive=dungeonfray0.8full-linux-only.tar.gz
-source=("$_archive"
+_page=www.moddb.com/games/dungeon-fray/downloads/dungeon-fray-08-full-version-for-linux
+DLAGENTS+=("manual::/usr/bin/echo ==> Download $_archive by hand from https://$_page and put it next to the PKGBUILD, then run makepkg again.")
+source=("$_archive::manual://$_page"
         'dungeonfray.sh'
         'dungeonfray.desktop')
 sha256sums=('d9538703dec5baa6d34b62a1a27b1acdeb334eb18313c01b1d1683d70aeb38f8'
