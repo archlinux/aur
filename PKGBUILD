@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=casper
-_pkgver=2.42.0
+_pkgver=2.48.0
 pkgname=r-${_pkgname,,}
-pkgver=2.42.0
+pkgver=2.48.0
 pkgrel=1
 pkgdesc='Characterization of Alternative Splicing based on Paired-End Reads'
 arch=('x86_64')
@@ -16,7 +16,6 @@ depends=(
   r-coda
   r-ebarrays
   r-gaga
-  r-genomeinfodb
   r-genomicfeatures
   r-genomicranges
   r-gtools
@@ -25,14 +24,16 @@ depends=(
   r-rsamtools
   r-rtracklayer
   r-s4vectors
+  r-seqinfo
   r-sqldf
+  r-txdbmaker
   r-vgam
 )
 optdepends=(
   r-parallel
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('41d1fb2dc47469fe19f1ccce7df185fbce7e466e2ddde7c941a394aae853cc0a')
+sha256sums=('6a8921a424477d748349a715888f0190c2cf75a4f8ded8a04947bbded7e2f91c')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
