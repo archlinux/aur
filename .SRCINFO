@@ -1,5 +1,5 @@
 pkgbase = lexim-git
-	pkgdesc = An LSP for QML that actually works, unlike qmlls
+	pkgdesc = An LSP for QML that doesn't suck, unlike qmlls
 	pkgver = r85.ee012bd
 	pkgrel = 1
 	url = https://github.com/soramanew/lexim

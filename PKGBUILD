@@ -5,7 +5,7 @@
 pkgname='lexim-git'
 pkgver=r85.ee012bd
 pkgrel=1
-pkgdesc="An LSP for QML that actually works, unlike qmlls"
+pkgdesc="An LSP for QML that doesn't suck, unlike qmlls"
 arch=('x86_64' 'aarch64')
 url="https://github.com/soramanew/lexim"
 license=('MIT')
