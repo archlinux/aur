@@ -1,16 +1,17 @@
 # Maintainer: wasdxl <xiaotianjuewo@foxmail.com>
 pkgname=tauritavern-bin
-pkgver=2.2.0
+pkgver=2.5.1
 pkgrel=1
-pkgdesc="A Tauri-based frontend for SillyTavern (Custom build with thin titlebar)"
+pkgdesc="SillyTavern desktop client with a Rust backend and a compact native GTK title bar"
 arch=('x86_64')
 url="https://github.com/LX2000WASD/TauriTavern-aur"
-license=('AGPL-3.0')
-options=('!debug')
+license=('AGPL-3.0-only')
+options=('!debug' '!strip')
 depends=(
     'webkit2gtk-4.1'
     'gtk3'
     'libsoup3'
+    'dbus'
     'libsecret'
     'gstreamer'
     'gst-plugins-base'
@@ -19,29 +20,9 @@ depends=(
 provides=('tauritavern')
 conflicts=('tauritavern')
 
-source=("TauriTavern_2.2.0_amd64.deb::https://github.com/LX2000WASD/TauriTavern-aur/releases/download/v2.2.0-1/TauriTavern_2.2.0_amd64.deb")
-
-md5sums=('45d2b25637c62de617d0f010ea064af6')
+source=("$url/releases/download/v${pkgver}-${pkgrel}/TauriTavern_${pkgver}_amd64.deb")
+sha256sums=('39c3870181783b5825848fccc73a5a1d0791f19592fba2ac4ad66ca97ddf4088')
 
 package() {
-    cd "${srcdir}"
-
-    bsdtar -xf data.tar.gz
-
-    cp -r usr "${pkgdir}/"
-
-    DESKTOP_FILE="${pkgdir}/usr/share/applications/TauriTavern.desktop"
-
-    if [ -f "$DESKTOP_FILE" ]; then
-
-        sed -i 's|^Exec=tauritavern|Exec=env WEBKIT_DISABLE_DMABUF_RENDERER=1 tauritavern|' "$DESKTOP_FILE"
-
-        sed -i '/^Categories=/d' "$DESKTOP_FILE"
-
-        echo "Categories=Network" >> "$DESKTOP_FILE"
-
-        if ! grep -q '^Icon=tauritavern' "$DESKTOP_FILE"; then
-            echo "Icon=tauritavern" >> "$DESKTOP_FILE"
-        fi
-    fi
+    bsdtar -xf "$srcdir/data.tar.gz" --no-same-owner -C "$pkgdir" usr
 }
