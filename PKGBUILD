@@ -4,7 +4,7 @@ _pkgname=ncdfFlow
 _pkgver=2.60.0
 pkgname=r-${_pkgname,,}
 pkgver=2.60.0
-pkgrel=1
+pkgrel=2
 pkgdesc='ncdfFlow: A package that provides HDF5 based storage for flow cytometry data.'
 arch=('x86_64')
 url="https://bioconductor.org/packages/${_pkgname}"
@@ -17,7 +17,6 @@ depends=(
   r-cpp11
   r-flowcore
   r-rhdf5lib
-  r-zlibbioc
 )
 optdepends=(
   r-flowstats
