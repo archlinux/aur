@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=tximeta
-_pkgver=1.30.1
+_pkgver=1.32.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -40,8 +40,8 @@ optdepends=(
   r-tximportdata
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('46a8df4f4e0f8f70aca0c3ad1ec94c6b')
-b2sums=('05887284d2064b703f86a9f2abd052b8db0b8dcdaadec21893bb4d348b4da8252a56ca2188b5cb47a5b642245144d32a5195f732b6e425f8401dd080556bbfbf')
+md5sums=('425da4c8dab26ffc4961cba249db63fb')
+b2sums=('750f815002fec422e40935f5a717a53fa94f4c234c1a392f6358839e4e1006466f858ce34817178a5fdb54991eab782a147936739d9e5752612a7112435192d6')
 
 build() {
   mkdir build
