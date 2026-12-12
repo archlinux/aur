@@ -2,7 +2,7 @@
 
 _name="avisynthplus"
 pkgname="lib32-${_name}"
-pkgver=3.7.5
+pkgver=3.7.6
 pkgrel=1
 pkgdesc="An improved version of the AviSynth frameserver (32-bit)"
 arch=(
@@ -23,6 +23,7 @@ makedepends=(
   'lib32-soundtouch'
 
   'cmake'
+  'patchutils'
 )
 optdepends=(
   'lib32-devil: for ImageSeq plugin'
@@ -34,17 +35,15 @@ provides=(
 _pkgsrc="${_url##*/}-${pkgver}"
 source=(
   "${_url}/archive/refs/tags/v${pkgver}/${_pkgsrc}.tar.gz"
-  "010-avisynthplus-fix-symbol-conflict-with-vmaf.patch::${_url}/commit/d1a32d5229602f181574c95fa0db68bcf1762606.patch?full_index=1"
+  "010-avisynthplus-fix-lto.patch::${_url}/commit/b37efbea3c65611db454dc515861f9ac38cf1537.patch?full_index=1"
 )
-sha256sums=('2533fafe5b5a8eb9f14d84d89541252a5efd0839ef62b8ae98f40b9f34b3f3d5'
-            '37c63e98bfe3c5bd2b079b392f5a8e48127fd336bb0575c865d7abcbf74417c5')
+sha256sums=('8c019a934189688e73fe1cd85e6768cc0bc120fe1f4a3310c889060283c9e083'
+            'f7d47687a27b3c924025fb2ae3e46b0e971b1b422717d3bb601717e7954d5f41')
 
 prepare() {
   cd "${srcdir}/${_pkgsrc}"
-  # https://gitlab.archlinux.org/archlinux/packaging/packages/ffmpeg/-/issues/19
-  patch -Np1 -i "${srcdir}/010-avisynthplus-fix-symbol-conflict-with-vmaf.patch"
+  filterdiff -x '*.txt' -x '*.rst' "${srcdir}/010-avisynthplus-fix-lto.patch" | patch -Np1
 }
-
 
 build() {
   export CFLAGS+=" -m32"
@@ -52,29 +51,31 @@ build() {
   export LDFLAGS+=" -m32"
   export PKG_CONFIG_PATH='/usr/lib32/pkgconfig'
   local cmake_options=(
+    -B "${_pkgsrc}/build"
+    -S "${_pkgsrc}"
     -G 'Unix Makefiles'
-    -W no-dev
+    -W no-author
     -D CMAKE_BUILD_TYPE:STRING='None'
     -D CMAKE_INSTALL_PREFIX:PATH='/usr'
     -D CMAKE_INSTALL_LIBDIR:PATH='lib32'
   )
   
   cd "${srcdir}"
-  cmake -B "${_pkgsrc}/build" -S "${_pkgsrc}" "${cmake_options[@]}"
-  cmake --build "${_pkgsrc}/build"
+  cmake "${cmake_options[@]}"
+  cmake --build "${cmake_options[1]}"
 }
 
 # check() {
-#   local excluded_tests=""
-#   local ctest_flags=(
+#   local ctest_exclude_regex=""
+#   local ctest_options=(
 #     --test-dir "${_pkgsrc}/build"
 #     --output-on-failure
 #     --parallel "$(nproc)"
-#     --exclude-regex "${excluded_tests}"
+#     --exclude-regex "${ctest_exclude_regex}"
 #   )
 
 #   cd "${srcdir}"
-#   ctest "${ctest_flags[@]}"
+#   ctest "${ctest_options[@]}"
 # }
 
 package() {

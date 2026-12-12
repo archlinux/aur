@@ -1,6 +1,6 @@
 pkgbase = lib32-avisynthplus
 	pkgdesc = An improved version of the AviSynth frameserver (32-bit)
-	pkgver = 3.7.5
+	pkgver = 3.7.6
 	pkgrel = 1
 	url = https://avs-plus.net
 	arch = x86_64
@@ -8,15 +8,16 @@ pkgbase = lib32-avisynthplus
 	makedepends = lib32-devil
 	makedepends = lib32-soundtouch
 	makedepends = cmake
-	depends = avisynthplus>=3.7.5
+	makedepends = patchutils
+	depends = avisynthplus>=3.7.6
 	depends = lib32-gcc-libs
 	depends = lib32-glibc
 	optdepends = lib32-devil: for ImageSeq plugin
 	optdepends = lib32-soundtouch: for TimeStretch plugin
 	provides = libavisynth.so
-	source = https://github.com/AviSynth/AviSynthPlus/archive/refs/tags/v3.7.5/AviSynthPlus-3.7.5.tar.gz
-	source = 010-avisynthplus-fix-symbol-conflict-with-vmaf.patch::https://github.com/AviSynth/AviSynthPlus/commit/d1a32d5229602f181574c95fa0db68bcf1762606.patch?full_index=1
-	sha256sums = 2533fafe5b5a8eb9f14d84d89541252a5efd0839ef62b8ae98f40b9f34b3f3d5
-	sha256sums = 37c63e98bfe3c5bd2b079b392f5a8e48127fd336bb0575c865d7abcbf74417c5
+	source = https://github.com/AviSynth/AviSynthPlus/archive/refs/tags/v3.7.6/AviSynthPlus-3.7.6.tar.gz
+	source = 010-avisynthplus-fix-lto.patch::https://github.com/AviSynth/AviSynthPlus/commit/b37efbea3c65611db454dc515861f9ac38cf1537.patch?full_index=1
+	sha256sums = 8c019a934189688e73fe1cd85e6768cc0bc120fe1f4a3310c889060283c9e083
+	sha256sums = f7d47687a27b3c924025fb2ae3e46b0e971b1b422717d3bb601717e7954d5f41
 
 pkgname = lib32-avisynthplus
