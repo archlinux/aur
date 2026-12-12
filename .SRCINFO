@@ -1,6 +1,6 @@
 pkgbase = freetoken-desktop-bin
 	pkgdesc = FreeToken brings datacenter-scale model serving to your desktop. Run massive models locally, fast and efficiently.
-	pkgver = 0.2.0_beta.28
+	pkgver = 0.2.0_beta.29
 	pkgrel = 1
 	url = https://github.com/FlashML-org/FreeToken
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = freetoken-desktop-bin
 	provides = freetoken-desktop
 	conflicts = freetoken-desktop
 	options = !debug
-	source = freetoken-desktop-0.2.0_beta.28.pkg.tar.zst::https://github.com/FlashML-org/FreeToken-Web/releases/download/v0.2.0-beta.28/freetoken-desktop-x86_64.pkg.tar.zst
-	sha256sums = 71337951159c62374a61cac72cc1853d2ef427ba8b2b5f24a1ab3342680e665f
+	source = freetoken-desktop-0.2.0_beta.29.pkg.tar.zst::https://github.com/FlashML-org/FreeToken-Web/releases/download/v0.2.0-beta.29/freetoken-desktop-x86_64.pkg.tar.zst
+	sha256sums = ad3ef633a1a85fd7021f0f7383867b75e738763f1dd67cf049c57ba568cc3a85
 
 pkgname = freetoken-desktop-bin
