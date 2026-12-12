@@ -1,13 +1,14 @@
 pkgbase = linver
 	pkgdesc = winver, but for Linux
 	pkgver = 1.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/itsflameee/linver
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = cmake
 	makedepends = ninja
 	depends = qt6-base
+	depends = qt6-tools
 	provides = linver
 	conflicts = linver-bin
 	conflicts = linver-git
