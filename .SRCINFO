@@ -1,7 +1,7 @@
 pkgbase = open-quickshare-bin
 	pkgdesc = Complete Quick Share implementation for Linux with Bluetooth LE and Wi-Fi Direct
-	pkgver = 0.19.0
-	pkgrel = 3
+	pkgver = 0.20.0
+	pkgrel = 1
 	url = https://github.com/ignotusbucius/open-quickshare
 	arch = x86_64
 	license = GPL-3.0-only
@@ -20,9 +20,11 @@ pkgbase = open-quickshare-bin
 	optdepends = wpa_supplicant: Wi-Fi Direct support with a compatible NetworkManager backend
 	optdepends = bluez-utils: Bluetooth troubleshooting utilities
 	provides = open-quickshare
+	provides = r-quick-share
 	conflicts = open-quickshare
+	conflicts = r-quick-share
 	options = !debug
-	source = https://github.com/ignotusbucius/open-quickshare/releases/download/v0.19.0/open-quickshare_0.19.0_x86_64.deb
-	sha256sums = 9295e9efd2e1d7561d295280b74cca30c45a6a4ec02823cdedbb9a4fb300d2fd
+	source = https://github.com/ignotusbucius/open-quickshare/releases/download/v0.20.0/open-quickshare_0.20.0_x86_64.deb
+	sha256sums = 5baee18ce331ee21e242fb06aad755473403ee3d4a138b9482900316a659fa54
 
 pkgname = open-quickshare-bin

@@ -3,8 +3,8 @@
 
 pkgname=open-quickshare-bin
 _pkgname="${pkgname%-bin}"
-pkgver=0.19.0
-pkgrel=3
+pkgver=0.20.0
+pkgrel=1
 pkgdesc="Complete Quick Share implementation for Linux with Bluetooth LE and Wi-Fi Direct"
 arch=('x86_64')
 url="https://github.com/ignotusbucius/${_pkgname}"
@@ -32,24 +32,20 @@ optdepends=(
 
 provides=(
   "$_pkgname"
+  "r-quick-share"
 )
 
 conflicts=(
   "$_pkgname"
+  "r-quick-share"
 )
 
 options=('!debug')
 
 source=("$url/releases/download/v$pkgver/${_pkgname}_${pkgver}_x86_64.deb")
 
-sha256sums=('9295e9efd2e1d7561d295280b74cca30c45a6a4ec02823cdedbb9a4fb300d2fd')
+sha256sums=('5baee18ce331ee21e242fb06aad755473403ee3d4a138b9482900316a659fa54')
 
 package() {
   bsdtar -xf data.tar.* -C "$pkgdir/"
-  # Ensure consistent application naming for Wayland icon handling.
-  mv "$pkgdir/usr/bin/rquickshare" "$pkgdir/usr/bin/$_pkgname"
-  for _icon in "$pkgdir"/usr/share/icons/hicolor/*/apps/rquickshare.png; do
-    mv "$_icon" "${_icon%/*}/$_pkgname.png"
-  done
-  sed -i "s/rquickshare/$_pkgname/g" "$pkgdir/usr/share/applications/${_pkgname}.desktop"
 }
