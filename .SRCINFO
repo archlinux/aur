@@ -1,0 +1,24 @@
+pkgbase = alt-live-git
+	pkgdesc = Live key remapping and per-key colour for the Drop ALT (v1) keyboard
+	pkgver = r2.7410a4b
+	pkgrel = 1
+	url = https://github.com/prietus/alt-live
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = git
+	depends = gcc-libs
+	depends = glibc
+	depends = systemd-libs
+	depends = libxkbcommon
+	depends = libglvnd
+	optdepends = wayland: Wayland session support
+	optdepends = libx11: X11 session support
+	provides = alt-live
+	conflicts = alt-live
+	options = !lto
+	source = alt-live::git+https://github.com/prietus/alt-live.git
+	sha256sums = SKIP
+
+pkgname = alt-live-git
