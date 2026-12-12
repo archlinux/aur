@@ -1,10 +1,14 @@
-# Maintainer: Vain <aurmaint1 on host: uninformativ dot de>
-pkgname=asciiworld-git
-pkgver=23.12.1.g8d021b1
+# Maintainer: Felipe BF <fprgw32 at gmail dot com>
+# Contributor: Vain <aurmaint1 on host: uninformativ dot de>
+
+_name=asciiworld
+pkgname="${_name}-git"
+epoch=1
+pkgver=25.01.r0.gbe0d129
 pkgrel=1
 pkgdesc="ASCII world map and tools"
 arch=('i686' 'x86_64')
-url="https://uninformativ.de/git/asciiworld"
+url="https://uninformativ.de/git/${_name}"
 license=('MIT')
 depends=('gd' 'shapelib')
 makedepends=('git')
@@ -15,23 +19,25 @@ optdepends=('curl: Retrieving various data'
             'python-maxminddb: Reading GeoIP databases'
             'geoip-database-extra: An actual GeoIP database'
             'ncurses: For tput')
-provides=("${pkgname%-git}")
-conflicts=("${pkgname%-git}")
-source=('git+https://uninformativ.de/git/asciiworld.git')
-md5sums=('SKIP')
+provides=("${_name}")
+conflicts=("${_name}")
+
+source=("git+$url.git")
+sha256sums=('SKIP')
 
 pkgver() {
-  cd "$srcdir/${pkgname%-git}"
-  git describe --always | sed 's|-|.|g; s|v||'
+  cd "$srcdir/${_name}"
+  git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {
-  cd "$srcdir/${pkgname%-git}"
-  make DEFAULT_MAP=/usr/share/"${pkgname%-git}"/ne_110m_land.shp
+  cd "$srcdir/${_name}"
+  make DEFAULT_MAP=/usr/share/"${_name}"/ne_110m_land.shp
 }
 
 package() {
-  cd "$srcdir/${pkgname%-git}"
+  cd "$srcdir/${_name}"
   make DESTDIR="$pkgdir" prefix="/usr" install
-  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/${pkgname%-git}/LICENSE"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/${pkgname}/LICENSE"
 }
+
