@@ -1,6 +1,6 @@
 pkgbase = fenriz-bin
 	pkgdesc = A fast, stable tiling Wayland compositor (Binary Release)
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/zackb/fenriz
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = fenriz-bin
 	provides = fenriz
 	conflicts = fenriz
 	conflicts = fenriz-git
-	source = https://github.com/zackb/fenriz/releases/download/v0.2.0/fenriz-0.2.0.tar.gz
-	sha256sums = 0211cb9d31883ce2e2e54f34829a6add4451c9b214f7c1762f40cd708f779690
+	source = https://github.com/zackb/fenriz/releases/download/v0.2.1/fenriz-0.2.1.tar.gz
+	sha256sums = 91204559aae111480ba37229590de562540c0d2bb1c33973c997196a9639accf
 
 pkgname = fenriz-bin
