@@ -2,7 +2,7 @@
 
 pkgbase=libraft
 pkgname=(libraft python-pylibraft python-raft-dask)
-pkgver=26.10.00
+pkgver=26.12.00
 pkgrel=1
 pkgdesc="Reusable Accelerated Functions and Tools for Vector Search and More"
 url="https://github.com/NVIDIA/raft"
@@ -28,7 +28,7 @@ source=(
     "system-lib-dask.patch"
     "missing-include.patch"
 )
-sha256sums=('294cc0b5f1bfee9a4990d9ac99dc6188fd4c60cc8cc41a57190d1d21a2ea0a51'
+sha256sums=('13957f75c69ebc4d6afcff0932b7389fac60f99f9f96419071098cc2db2a13dc'
             '8bd0c372711f9320205179543bc2dbd7ff7b1b53e604dc4cef24fd140ee0e9a4'
             '81c9650b01a8b3810aaa92923fd85d43fad64d1692e8eb25b7086754599f5e95'
             'c1b4971c184c733d99c6abeec8ae24e6b5dc9bdd0780bc13a27934ba27f6e87e'
