@@ -216,6 +216,62 @@ if total == 0:
     sys.exit("kill-port pattern not found - upstream code changed")
 PY
 
+# --------------------------------------------- 5b. window resize fix --------
+# The window is a `BaseWindow` hosting the UI in `WebContentsView`s whose bounds
+# are recomputed by `updateViewBounds()` on the window's `resize` event. On
+# Linux the GTK3/X11 path emits `resize` only for WM drag-resizes: maximizing or
+# restoring emits `move` + `maximize`/`unmaximize` but *no* `resize`, and the
+# bounds readable at that instant are still the pre-resize ones, so the views
+# keep the old size and the editor stays pinned to a corner of the window until
+# a new tab recreates its view. Wire the missing handlers and re-apply the
+# bounds once the window manager has settled (measured: a single immediate call
+# still sees the transitional size, a later one sees the final size).
+log "Fixing WebContentsView bounds on maximize/unmaximize"
+python3 - "$OUT/resources/app/.vite/build" <<'PY'
+import pathlib, sys
+
+late = (
+	"setTimeout(()=>this.updateViewBounds(),250),"
+	"setTimeout(()=>this.updateViewBounds(),700),"
+)
+pairs = [
+	(
+		"onMaximize=()=>{this.onMaximizeChange()};"
+		"onUnmaximize=()=>{this.onMaximizeChange()}",
+		"onMaximize=()=>{this.updateViewBounds()," + late + "this.onMaximizeChange()};"
+		"onUnmaximize=()=>{this.updateViewBounds()," + late + "this.onMaximizeChange()}",
+	),
+	(
+		"onResStore=()=>{this.onMaximizeChange(),this.updateViewBounds(),",
+		"onResStore=()=>{this.onMaximizeChange(),this.updateViewBounds()," + late,
+	),
+	(
+		"onShow=()=>{rs.emit(ns.ShellWindowActive,{reason:`show`})}",
+		"onShow=()=>{this.updateViewBounds()," + late +
+		"rs.emit(ns.ShellWindowActive,{reason:`show`})}",
+	),
+	(
+		"onResize=()=>{this.updateViewBounds(),Id(()=>this.saveWindowState(),300)()}",
+		"onResize=()=>{this.updateViewBounds(),"
+		"Id(()=>{this.updateViewBounds(),this.saveWindowState()},300)()}",
+	),
+]
+root = pathlib.Path(sys.argv[1])
+applied = 0
+for path in sorted(root.glob("*.js")):
+	text = path.read_text(encoding="utf-8", errors="surrogateescape")
+	orig = text
+	for old, new in pairs:
+		if old in text:
+			text = text.replace(old, new, 1)
+			applied += 1
+	if text != orig:
+		path.write_text(text, encoding="utf-8", errors="surrogateescape")
+		print(f"    patched {path.name} ({applied})")
+if applied != len(pairs):
+	sys.exit(f"window-resize anchors not found ({applied}/{len(pairs)}) - upstream code changed")
+PY
+
 # ----------------------------------------------------------- 6. algo-server --
 log "Building the Wine IPC bridge for the algorithm worker"
 x86_64-w64-mingw32-gcc -O2 -o "$WORK/algo-ipc-bridge.exe" "$TOOLS/algo-ipc-bridge.c" -lws2_32
