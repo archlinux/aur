@@ -37,11 +37,11 @@
  
  # find CCCL
 -include(cmake/thirdparty/get_cccl.cmake)
-+find_package(CCCL REQUIRED)
  
  # find rmm, should come after including CCCL to allow overriding the CCCL version used for testing
 -include(cmake/thirdparty/get_rmm.cmake)
 +find_package(rmm REQUIRED)
++find_package(CCCL REQUIRED)
  
  # find croaring, needed by tests and benchmarks
  if(CUDF_BUILD_TESTS OR CUDF_BUILD_BENCHMARKS)
