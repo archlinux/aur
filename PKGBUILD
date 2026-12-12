@@ -11,21 +11,27 @@ license=('GPL-2.0-only' 'LicenseRef-Canon-IJ-Printer-Driver')
 depends=('cups' 'ghostscript' 'glibc' 'libcups' 'libgcc' 'libstdc++' 'libusb' 'libxml2-legacy')
 provides=("cnijfilter2=$pkgver")
 conflicts=('cnijfilter2')
+options=('!strip')
+
+# Canon's Debian release is independent of pkgrel.
+_debver="$pkgver-1"
 # https://th.canon/en/support/0100948801
-source=("https://gdlp01.c-wss.com/gds/8/0100009488/01/cnijfilter2-$pkgver-1-deb.tar.gz")
+source=("https://gdlp01.c-wss.com/gds/8/0100009488/01/cnijfilter2-${_debver}-deb.tar.gz")
 sha256sums=('d75344561828eb180f34d6fd2d5b1a05eb03aca31365896589b7fcbcb75ab985')
 
-prepare() {
-  local _pkgarch=$(echo -n "${CARCH}" | sed 's/x86_/amd/' | sed 's/i6/i3/')
-  local _debdir="cnijfilter2-${pkgver}-1-deb/packages"
-
-  ar -x "${_debdir}/cnijfilter2_${pkgver}-1_${_pkgarch}.deb" "data.tar.gz"
-  bsdtar -xzf data.tar.gz
-}
-
 package() {
-  cp -r usr ${pkgdir}
+  local debarch
+  if [[ $CARCH == x86_64 ]]; then
+    debarch=amd64
+  elif [[ $CARCH == i686 ]]; then
+    debarch=i386
+  else
+    return 1
+  fi
 
-  install -dm755 ${pkgdir}/usr/share/licenses/${pkgname}
-  mv ${pkgdir}/usr/share/doc/cnijfilter2/LICENSE* ${pkgdir}/usr/share/licenses/${pkgname}
+  local deb="cnijfilter2-${_debver}-deb/packages/cnijfilter2_${_debver}_${debarch}.deb"
+  bsdtar -xOf "$deb" data.tar.gz | bsdtar -xf - --no-same-owner -C "$pkgdir" ./usr
+
+  install -dm755 "$pkgdir/usr/share/licenses/$pkgname"
+  mv "$pkgdir/usr/share/doc/cnijfilter2"/LICENSE* "$pkgdir/usr/share/licenses/$pkgname/"
 }
