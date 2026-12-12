@@ -4,7 +4,7 @@
 _mayaver=2027
 
 pkgname=maya-substance
-pkgver=3.0.6
+pkgver=3.1.1
 pkgrel=1
 pkgdesc='Autodesk Maya Substance Plugin'
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=('maya-arnold: Arnold renderer support')
 
 DLAGENTS+=('manual::/usr/bin/echo \ \ Note: Please download the package manually from the official website')
 source=("manual://AdobeSubstance3DforMaya-${pkgver}-${_mayaver}-linux-x86_64.rpm")
-b2sums=('6d825a553b25f85ac94d9f409cad53b0cd2639a0819dd515362587b703fad4a3d8fc0a18cb8d12c6c7e2ea14275c5556d04bdc9d0ed54045a96db286cf2094e8')
+b2sums=('cbc6cfaffad7e2af2a352a259f6119b441d6896e7915bc869d4795bad1ecde56e84fe304c24dd3082435c4768e445daea96f1aaa030f9498fe32f892bb0abbf7')
 
 options=(!strip)
 
