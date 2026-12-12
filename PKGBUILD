@@ -3,7 +3,7 @@
 # Maintainer: Soramane <soramane32 at gmail dot com>
 
 pkgname='lexim-git'
-pkgver=1.7.0.r31.gca378df
+pkgver=r85.ee012bd
 pkgrel=1
 pkgdesc="An LSP for QML that doesn't suck, unlike qmlls"
 arch=('x86_64' 'aarch64')
@@ -19,14 +19,14 @@ sha256sums=('SKIP')
 
 pkgver() {
     cd "${pkgname}"
-    git describe --long --abbrev=7 --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+    printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
 build() {
     cd "${pkgname}"
     export CGO_CFLAGS="${CFLAGS}" CGO_CPPFLAGS="${CPPFLAGS}" CGO_CXXFLAGS="${CXXFLAGS}" CGO_LDFLAGS="${LDFLAGS}"
     export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
-    go build -ldflags="-linkmode=external -s -w -X main.version=v${pkgver}" -o lexim .
+    go build -ldflags="-linkmode=external -s -w -X main.version=${pkgver}" -o lexim .
 }
 
 package() {
