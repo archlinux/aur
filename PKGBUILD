@@ -2,7 +2,7 @@
 #
 # THIS IS A TEMPLATE. It is not a valid PKGBUILD as it stands, and that is the point.
 #
-# `0.28.9` and `ecdf2f7f856b3ee0bc84cf03f51c2a00608f8788cf1bfee32369040b54c2f971` are filled in by `scripts/render_packaging.py` at publish
+# `0.30.0` and `0f20dfb06993f59f430c4a23b6279a704fb46fd72150778089e5779bf0225c66` are filled in by `scripts/render_packaging.py` at publish
 # time, from the tag being released and the sha256 of the tarball that was actually
 # downloaded. `just aur-publish <version>` renders it, generates .SRCINFO from the result
 # with a real `makepkg --printsrcinfo`, and pushes both to the AUR.
@@ -15,7 +15,7 @@
 #
 # makepkg rejects `@` in pkgver, so this template cannot be built or published by accident.
 pkgname=retch
-pkgver=0.28.9
+pkgver=0.30.0
 pkgrel=1
 pkgdesc="A fast, feature-rich system information fetcher written in Rust"
 arch=('x86_64' 'aarch64')
@@ -25,7 +25,7 @@ depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ecdf2f7f856b3ee0bc84cf03f51c2a00608f8788cf1bfee32369040b54c2f971')
+sha256sums=('0f20dfb06993f59f430c4a23b6279a704fb46fd72150778089e5779bf0225c66')
 
 prepare() {
   cd "$pkgname-$pkgver"
