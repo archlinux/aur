@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=clarinet-bin
-pkgver=4.2.0
+pkgver=4.3.0
 pkgrel=1
 pkgdesc="Write, test and deploy smart contracts for the Stacks blockchain"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/stx-lab
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/clarinet-linux-x64-musl.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/clarinet-linux-arm64-musl.tar.gz")
 sha256sums=('b98fbb37db5b23bc5cfdcd16793206a5a7120a7b01f75374e5e0888376e4691c')
-sha256sums_x86_64=('1b8149a26c8429638333c78fd99ba973470156242bb2eacb667482cb1be242d3')
-sha256sums_aarch64=('aaa91475740a08a08f6b3ecf2f0b4c643e7fc8c184c800ece46bad9a51369f09')
+sha256sums_x86_64=('3471ff0275ebe2397909e31866bfdc94af8997a1f0449f9f16c9e8a0d3c62677')
+sha256sums_aarch64=('bd97b55ecb0b0d72f03f72ffa0f65003ef496a167d23b86a70ce38501e1ee492')
 
 package() {
   install -Dm755 "clarinet" "${pkgdir}/usr/bin/clarinet"

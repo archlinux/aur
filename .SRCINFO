@@ -1,6 +1,6 @@
 pkgbase = clarinet-bin
 	pkgdesc = Write, test and deploy smart contracts for the Stacks blockchain
-	pkgver = 4.2.0
+	pkgver = 4.3.0
 	pkgrel = 1
 	url = https://github.com/stx-labs/clarinet
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = clarinet-bin
 	provides = clarinet
 	conflicts = clarinet
 	options = !debug
-	source = clarinet-bin-4.2.0-LICENSE::https://raw.githubusercontent.com/stx-labs/clarinet/v4.2.0/LICENSE
+	source = clarinet-bin-4.3.0-LICENSE::https://raw.githubusercontent.com/stx-labs/clarinet/v4.3.0/LICENSE
 	sha256sums = b98fbb37db5b23bc5cfdcd16793206a5a7120a7b01f75374e5e0888376e4691c
-	source_x86_64 = clarinet-bin-4.2.0-x86_64.tar.gz::https://github.com/stx-labs/clarinet/releases/download/v4.2.0/clarinet-linux-x64-musl.tar.gz
-	sha256sums_x86_64 = 1b8149a26c8429638333c78fd99ba973470156242bb2eacb667482cb1be242d3
-	source_aarch64 = clarinet-bin-4.2.0-aarch64.tar.gz::https://github.com/stx-labs/clarinet/releases/download/v4.2.0/clarinet-linux-arm64-musl.tar.gz
-	sha256sums_aarch64 = aaa91475740a08a08f6b3ecf2f0b4c643e7fc8c184c800ece46bad9a51369f09
+	source_x86_64 = clarinet-bin-4.3.0-x86_64.tar.gz::https://github.com/stx-labs/clarinet/releases/download/v4.3.0/clarinet-linux-x64-musl.tar.gz
+	sha256sums_x86_64 = 3471ff0275ebe2397909e31866bfdc94af8997a1f0449f9f16c9e8a0d3c62677
+	source_aarch64 = clarinet-bin-4.3.0-aarch64.tar.gz::https://github.com/stx-labs/clarinet/releases/download/v4.3.0/clarinet-linux-arm64-musl.tar.gz
+	sha256sums_aarch64 = bd97b55ecb0b0d72f03f72ffa0f65003ef496a167d23b86a70ce38501e1ee492
 
 pkgname = clarinet-bin
