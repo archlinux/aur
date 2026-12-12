@@ -9,6 +9,7 @@ pkgbase = ukrainealarm-client
 	depends = alsa-lib
 	depends = alsa-utils
 	depends = glibc
+	depends = systemd
 	optdepends = pipewire-alsa: play sounds through PipeWire
 	optdepends = pulseaudio-alsa: play sounds through PulseAudio
 	provides = ukrainealarm-client=0.2.2
@@ -16,6 +17,12 @@ pkgbase = ukrainealarm-client
 	options = !strip
 	backup = etc/ukrainealarm-client/config.ini
 	source = https://apt.ukrainealarm.com/pool/main/u/ukrainealarm-client/ukrainealarm-client_0.2.2-0~bullseye0_amd64.deb
+	source = ukrainealarm-client.sysusers
+	source = ukrainealarm-client.tmpfiles
+	source = ukrainealarm-client.user.service
 	sha256sums = b9bbbff64a19a5b45e34b832bbd69f8aec9982987fdf8e59f8ef69f2ac4e9b1e
+	sha256sums = 2a497584f330df194b69a7faa3c45a820444f86c28fb6bdbd9b40f4737c47dc0
+	sha256sums = 07312e3243366dcfb987a8f21c49fdfef13f427ad60f7139a64fe4253997bf82
+	sha256sums = cbda8db8c4b6c1ecf497170763438f90a30fe963b90139360f315d0979a7ecfd
 
 pkgname = ukrainealarm-client-bin

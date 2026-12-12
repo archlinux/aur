@@ -1,0 +1,10 @@
+[Unit]
+Description=UkraineAlarm client
+ConditionFileNotEmpty=/etc/ukrainealarm-client/.regions
+
+[Service]
+ExecStart=/usr/bin/ukrainealarm-client
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
