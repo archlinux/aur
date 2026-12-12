@@ -1,6 +1,6 @@
 pkgbase = art-rawconverter-bin
 	pkgdesc = Raw image converter forked from RawTherapee with ease of use in mind
-	pkgver = 1.26.11
+	pkgver = 1.26.12
 	pkgrel = 1
 	url = https://github.com/artraweditor/ART
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = art-rawconverter-bin
 	conflicts = art-rawconverter
 	options = !strip
 	options = !debug
-	source_x86_64 = art-rawconverter-1.26.11-x86_64.tar.xz::https://github.com/artraweditor/ART/releases/download/1.26.11/ART-1.26.11-linux64.tar.xz
-	sha256sums_x86_64 = 07487ae62ea4d4d0dfa1b949e81b721438498d430cf50b75cfc865bf9fd60289
-	source_aarch64 = art-rawconverter-1.26.11-aarch64.tar.xz::https://github.com/artraweditor/ART/releases/download/1.26.11/ART-1.26.11-linux-aarch64.tar.xz
-	sha256sums_aarch64 = 5afe7f910cd6fbe7c9973032a152fd5a1a2f0ce7ae2c42449872cf5e3fc26eac
+	source_x86_64 = art-rawconverter-1.26.12-x86_64.tar.xz::https://github.com/artraweditor/ART/releases/download/1.26.12/ART-1.26.12-linux64.tar.xz
+	sha256sums_x86_64 = 35b10571b97281918e18038e34e3308eff097cb7fb6634124694476dc05d0b82
+	source_aarch64 = art-rawconverter-1.26.12-aarch64.tar.xz::https://github.com/artraweditor/ART/releases/download/1.26.12/ART-1.26.12-linux-aarch64.tar.xz
+	sha256sums_aarch64 = 265d16e8f5e1ce895e6bb5166f0822789c37fce012ecdfbade81912c23b94444
 
 pkgname = art-rawconverter-bin
