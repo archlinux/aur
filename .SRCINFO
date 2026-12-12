@@ -1,6 +1,6 @@
 pkgbase = bragibooks-bin
 	pkgdesc = Self-hosted audiobook library organizer with metadata matching and m4b merging
-	pkgver = 2.4.0
+	pkgver = 2.5.0
 	pkgrel = 1
 	url = https://github.com/djdembeck/bragibooks
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = bragibooks-bin
 	provides = bragibooks
 	conflicts = bragibooks
 	options = !debug
-	source_x86_64 = bragibooks-bin-2.4.0-x86_64.tar.gz::https://github.com/djdembeck/bragibooks/releases/download/v2.4.0/bragibooks_2.4.0_linux-amd64.tar.gz
-	sha256sums_x86_64 = 53217ab1c65de03f811c57eaab0ee363bc46a10bc7a2f60a6c1361432840647a
-	source_aarch64 = bragibooks-bin-2.4.0-aarch64.tar.gz::https://github.com/djdembeck/bragibooks/releases/download/v2.4.0/bragibooks_2.4.0_linux-arm64.tar.gz
-	sha256sums_aarch64 = 4e0ba0f534b1febf765768e99e22e945a9319d0482b8de46ce946e2687096a66
+	source_x86_64 = bragibooks-bin-2.5.0-x86_64.tar.gz::https://github.com/djdembeck/bragibooks/releases/download/v2.5.0/bragibooks_2.5.0_linux-amd64.tar.gz
+	sha256sums_x86_64 = fd0385dcbe4dab629ac02a698f94336572d079d54a3505f99bfb4d675cb619d7
+	source_aarch64 = bragibooks-bin-2.5.0-aarch64.tar.gz::https://github.com/djdembeck/bragibooks/releases/download/v2.5.0/bragibooks_2.5.0_linux-arm64.tar.gz
+	sha256sums_aarch64 = c0a81bdf4ad32536d69101e2f11dd3762db9c2ad9ce328e5b7d2b6c2b4f28536
 
 pkgname = bragibooks-bin
