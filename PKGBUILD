@@ -2,8 +2,8 @@
 # Contributor: Christian Neukirchen <chneukirchen@gmail.com>
 
 pkgname=ded
-pkgver=20250928
-_td_pkgver=20250928
+pkgver=20261207
+_td_pkgver=20261207
 pkgrel=1
 pkgdesc="directory editor, file manager similar to Emacs dired"
 arch=(i686 x86_64)
@@ -16,8 +16,8 @@ makedepends=(ed)
 source=(https://invisible-island.net/archives/ded/$pkgname-$pkgver.tgz
         https://invisible-island.net/archives/ded/td_lib-$_td_pkgver.tgz)
 sha256sums=(
-            b5bfb0850a70f3b1e64c9736e73d00788442bfc4c273b5b3d13f68f454a8c530
-            8854186a30eb4fd842397f54afe9309bfa53607bf60a9cf8e0b2a6b7231a35a3
+            79403f5359f3cf7b3ae44495258b5dba985067139d8bf704254bf04bf4e5ec67
+            16df6910a1205c56ae5f8cbd2a940bf5bc8306d553627d2d5ff7f24fad419d0d
            )
 
 build() {
