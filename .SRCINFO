@@ -1,0 +1,36 @@
+pkgbase = aegis-git
+	pkgdesc = GitOps for Docker Compose stacks: the CLI, the host agent and the controller
+	pkgver = 0.1.0.r0.g0000000
+	pkgrel = 1
+	url = https://github.com/jaoppb/aegis
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = cargo
+	makedepends = git
+	options = !lto
+	source = git+https://github.com/jaoppb/aegis.git
+	sha256sums = SKIP
+
+pkgname = aegis-git
+	pkgdesc = Command line to validate, diff, sync and bootstrap GitOps stacks
+	optdepends = docker: aegis bootstrap installs the agent and controller as containers
+	provides = aegis
+	conflicts = aegis
+
+pkgname = aegis-agent-git
+	pkgdesc = Host agent that converges Docker Compose stacks to the repository
+	depends = git
+	depends = docker
+	depends = docker-compose
+	depends = sops
+	depends = tailscale
+	provides = aegis-agent
+	conflicts = aegis-agent
+
+pkgname = aegis-controller-git
+	pkgdesc = Controller that fetches the repository and tells the agents what to run
+	depends = git
+	depends = tailscale
+	provides = aegis-controller
+	conflicts = aegis-controller
