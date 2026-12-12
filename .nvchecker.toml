@@ -1,0 +1,5 @@
+[llmfit-bin]
+source = "github"
+github = "AlexsJones/llmfit"
+use_latest_release = true
+prefix = "v"
