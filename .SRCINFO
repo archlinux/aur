@@ -1,14 +1,22 @@
 pkgbase = cosmostrix-bin
-	pkgdesc = Professional-grade cinematic Matrix rain renderer for serious terminal environments.
-	pkgver = 100.1.4
+	pkgdesc = Professional-grade cinematic Matrix rain renderer for serious terminal environments
+	pkgver = 100.2.1
 	pkgrel = 1
-	url = https://github.com/oxyzenQ/cosmostrix
+	url = https://github.com/oxyzenQ-systems/cosmostrix
 	arch = x86_64
-	license = AGPL-3.0-only OR Commercial
+	license = AGPL-3.0-only
+	license = Commercial
 	depends = curl
 	provides = cosmostrix
 	conflicts = cosmostrix
-	conflicts = cosmostrix-git
 	options = !strip
+	source_x86_64 = https://github.com/oxyzenQ-systems/cosmostrix/releases/download/v100.2.1/cosmostrix-v100.2.1-linux-amd64-v3-musl.tar.gz
+	source_x86_64 = https://github.com/oxyzenQ-systems/cosmostrix/releases/download/v100.2.1/cosmostrix-v100.2.1-linux-amd64-v3-musl.tar.gz.b3sum
+	source_x86_64 = https://github.com/oxyzenQ-systems/cosmostrix/releases/download/v100.2.1/cosmostrix-v100.2.1-linux-amd64-v3-musl.tar.gz.sha512sum
+	source_x86_64 = https://github.com/oxyzenQ-systems/cosmostrix/releases/download/v100.2.1/cosmostrix-v100.2.1-linux-amd64-v3-musl.tar.gz.shake256
+	sha256sums_x86_64 = 7c90a91058c8366c4695e5889f91a33196924853b74c1fe5df3390ae714f520f
+	sha256sums_x86_64 = cd6a88ef732acdb1e13779214c98245389a1be8caa7cb6f302a2490873fcefc9
+	sha256sums_x86_64 = 2dc079d7fc5168cfc6e85511701e5f17aba54c4b2e78224d087a0b6cf1dc886a
+	sha256sums_x86_64 = b8b496722efe53288fe0f72c06209edae3b4cf8cec969c324534f587e66c09e4
 
 pkgname = cosmostrix-bin

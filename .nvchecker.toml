@@ -1,0 +1,5 @@
+[cosmostrix-bin]
+source = "github"
+github = "oxyzenQ-systems/cosmostrix"
+use_latest_release = true
+prefix = "v"
