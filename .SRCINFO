@@ -1,6 +1,6 @@
 pkgbase = rezo
 	pkgdesc = Your Resolve workflow assistant
-	pkgver = 0.3.0
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://pypi.org/project/rezo/
 	arch = any
@@ -12,7 +12,8 @@ pkgbase = rezo
 	depends = python
 	depends = tk
 	depends = python-pandas
-	source = https://files.pythonhosted.org/packages/source/r/rezo/rezo-0.3.0.tar.gz
-	sha256sums = b8a900bcbcbf869e30d7e2afa3fc1bd0f7045e6133d7acbaceca5ab38409b21b
+	depends = ffmpeg
+	source = https://files.pythonhosted.org/packages/source/r/rezo/rezo-1.0.0.tar.gz
+	sha256sums = 98f87b66836eaea96b61af34488a07e31dd7876dc192f726aa6c7550c915535f
 
 pkgname = rezo
