@@ -1,6 +1,6 @@
 pkgbase = telesfor-bin
 	pkgdesc = Live TV from streaming services in Plex, as a virtual HDHomeRun tuner.
-	pkgver = 0.3.10
+	pkgver = 0.3.11
 	pkgrel = 1
 	url = https://github.com/combor/telesfor
 	license = BSD-3-Clause
@@ -11,10 +11,13 @@ pkgbase = telesfor-bin
 	backup = etc/telesfor/telesfor.env
 	install = telesfor.install
 	arch = aarch64
-	source_aarch64 = telesfor-bin_0.3.10_aarch64.tar.gz::https://github.com/combor/telesfor/releases/download/v0.3.10/telesfor_0.3.10_linux_arm64.tar.gz
-	sha256sums_aarch64 = 5cbfb82b3f936fd277da5f01ad8beb29070f92d30b8c984e19638a0cee00c152
+	source_aarch64 = telesfor-bin_0.3.11_aarch64.tar.gz::https://github.com/combor/telesfor/releases/download/v0.3.11/telesfor_0.3.11_linux_arm64.tar.gz
+	sha256sums_aarch64 = ac9f864c15186e0701478dc779f8d2d914752d83f71e07b9aca5ab297ae539a9
+	arch = armv7h
+	source_armv7h = telesfor-bin_0.3.11_armv7h.tar.gz::https://github.com/combor/telesfor/releases/download/v0.3.11/telesfor_0.3.11_linux_armv7.tar.gz
+	sha256sums_armv7h = 0f0dd68c0ab348e482a18b6615cc6de3d688c91045b5d4a90a852d86fc3f10eb
 	arch = x86_64
-	source_x86_64 = telesfor-bin_0.3.10_x86_64.tar.gz::https://github.com/combor/telesfor/releases/download/v0.3.10/telesfor_0.3.10_linux_amd64.tar.gz
-	sha256sums_x86_64 = 3951d92b173bf93825b25588ed4028fe1391313b9a41934db704848100b88bfa
+	source_x86_64 = telesfor-bin_0.3.11_x86_64.tar.gz::https://github.com/combor/telesfor/releases/download/v0.3.11/telesfor_0.3.11_linux_amd64.tar.gz
+	sha256sums_x86_64 = 01143c441b5657aa6eed0255bc1c6ceeb535280f8b3d4c164cc8f1fda9dbde9d
 	
 pkgname = telesfor-bin
