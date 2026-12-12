@@ -11,6 +11,7 @@ conflicts=('clean-util')
 
 depends=(
   'glibc'          # Base runtime
+  'gcc-libs'       # libstdc++/libgcc_s used by the .NET apphost
   'sudo'           # System cache and snapshot cleanup
   'systemd'        # journalctl (system journal and coredumps)
   'util-linux'     # findmnt

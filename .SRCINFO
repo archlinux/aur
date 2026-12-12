@@ -6,6 +6,7 @@ pkgbase = clean-util-bin
 	arch = x86_64
 	license = MIT
 	depends = glibc
+	depends = gcc-libs
 	depends = sudo
 	depends = systemd
 	depends = util-linux
