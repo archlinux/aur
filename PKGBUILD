@@ -1,7 +1,7 @@
 # Maintainer: Adrià Arrufat <swiftscythe at gmail dot com>
 
 pkgname=trapezist
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Read and edit PDFs and ebooks'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('cairo' 'glib2' 'glibc' 'graphene' 'gtk4' 'hicolor-icon-theme' 'libadwa
 makedepends=('gettext' 'git' 'pkgconf' 'zig')
 # From the tag in git rather than a tarball; the checksum pins the tag's commit
 source=("git+$url.git#tag=$pkgver")
-sha256sums=('c1c0c763336fbcd4bdd2d2c45eb714047676c9cdb41c844781310aa3948a8ecc')
+sha256sums=('d62ce15c912f6f29620319f4cc3016ef0be3eb913871d579209f988408f80c8d')
 
 _zig_build() {
   ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global-cache" zig build \
