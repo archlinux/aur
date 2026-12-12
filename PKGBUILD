@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=eisaR
-_pkgver=1.24.0
+_pkgver=1.26.0
 pkgname=r-${_pkgname,,}
-pkgver=1.24.0
+pkgver=1.26.0
 pkgrel=1
 pkgdesc='Exon-Intron Split Analysis (EISA) in R'
 arch=('any')
@@ -14,8 +14,10 @@ depends=(
   r-biocgenerics
   r-edger
   r-genomicranges
+  r-ggplot2
   r-iranges
   r-limma
+  r-rlang
   r-s4vectors
   r-summarizedexperiment
 )
@@ -36,7 +38,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('c8ea1f59d659293aac39ca29cac3b186f24054a848d2992f07132db5ba14fd70')
+sha256sums=('36cb3084e4b9cd9741a5e7625c44dddf273445ee13501a0fd7df07567a7f49c7')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
