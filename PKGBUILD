@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=BgeeCall
-_pkgver=1.24.0
+_pkgver=1.30.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -10,29 +10,39 @@ arch=(any)
 url="https://bioconductor.org/packages/$_pkgname"
 license=('GPL-3.0-only')
 depends=(
-  r-biomart
+  r-annotationdbi
   r-biostrings
+  r-curl
   r-data.table
   r-dplyr
   r-genomicfeatures
+  r-ggplot2
+  r-iranges
   r-jsonlite
+  r-rcurl
+  r-readr
   r-rhdf5
   r-rslurm
+  r-rsqlite
   r-rtracklayer
+  r-scales
   r-sjmisc
+  r-spatstat.univar
+  r-stringr
   r-txdbmaker
   r-tximport
 )
 optdepends=(
   r-annotationhub
+  r-genomeinfodb
   r-httr
   r-knitr
   r-rmarkdown
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('a1170835d1eaa6144bd8b55ecb2110ad')
-b2sums=('7b68f0ad1c30e9c8b4a1a31632d642812d81afb7c00529b86779a4ca6d67c84657b4e72bc6361f0a09df806ce6c3bc5d3f3487010d3c460a8d039979c2c4e969')
+md5sums=('3e69aaaf36d41bcf19b7e11794b4269b')
+b2sums=('4a49700c7e020fa83cc297be42655645b56ecd716a867f2124da3b74a459c82dd921d3ec56ff671c944e3d858f3b1cc80420ee1e66ba072237310bc45893a184')
 
 build() {
   mkdir build
