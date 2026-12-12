@@ -1,6 +1,6 @@
 pkgbase = libindi-avalon
 	pkgdesc = INDI driver for products manufactured by indi-avalon
-	pkgver = 2.2.6
+	pkgver = 2.2.6.1
 	pkgrel = 1
 	url = http://www.indilib.org/index.php?title=Main_Page
 	arch = i686
@@ -10,8 +10,8 @@ pkgbase = libindi-avalon
 	makedepends = cmake
 	depends = libnova
 	depends = gcc-libs
-	depends = libindi=2.2.6
-	source = https://github.com/indilib/indi-3rdparty/archive/v2.2.6.tar.gz
-	sha256sums = 4184de834c0b81ade5ffbb7cb9627641db8bdff72f840deac2db1c75b8794e7f
+	depends = libindi=2.2.6.1
+	source = https://github.com/indilib/indi-3rdparty/archive/v2.2.6.1.tar.gz
+	sha256sums = 3576a773f50dfc22ac1392d64ac4c3e70641eecbc9895784fd738a4b104291df
 
 pkgname = libindi-avalon
