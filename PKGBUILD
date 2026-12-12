@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=msqrob2
-_pkgver=1.20.0
+_pkgver=1.22.0
 pkgname=r-${_pkgname,,}
-pkgver=1.20.0
+pkgver=1.22.0
 pkgrel=1
 pkgdesc='Robust statistical inference for quantitative LC-MS proteomics'
 arch=('any')
@@ -14,6 +14,7 @@ depends=(
   r-assertthat
   r-biocparallel
   r-dplyr
+  r-estimability
   r-ggplot2
   r-limma
   r-lme4
@@ -51,7 +52,7 @@ optdepends=(
   r-tidyverse
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('49164d8a9a31323778aa8482fd5631bb23f0b6d3cf4ee1c423874ddb5131461b')
+sha256sums=('53390d74918d8dde24f0bea43b2b390edfea84ed2cb319d3e8c17780fcc5c9e4')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
