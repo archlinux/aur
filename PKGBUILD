@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=signifinder
-_pkgver=1.6.0
+_pkgver=1.16.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -22,6 +22,7 @@ depends=(
   r-ggridges
   r-gsva
   r-iranges
+  r-legendry
   r-magrittr
   r-matrixstats
   r-maxstat
@@ -29,7 +30,7 @@ depends=(
   r-org.hs.eg.db
   r-patchwork
   r-rcolorbrewer
-  r-sparrow
+  r-scales
   r-spatialexperiment
   r-summarizedexperiment
   r-survminer
@@ -50,8 +51,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('1d53f15acfd9181d1fe5b78e93891373')
-b2sums=('b6a7efe722e9929012bc74aef4a7d3f8f0200066aa78ab3e88f25dbe3cc346dd8395091da54e37a13d727b538bb57e1e7ad298a81267b70c0717558e121ddbdd')
+md5sums=('be227e422e53e711e578b9f9094dae25')
+b2sums=('5a6b959b1d67441194cedc87cf561835d2e092b1b29f75d069821ae86d713727c42b6801e231a00ee7d8db15d400c307d98b3778bec652ad3630d2cdf8cc311b')
 
 build() {
   mkdir build
