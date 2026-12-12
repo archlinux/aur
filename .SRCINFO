@@ -1,7 +1,7 @@
 pkgbase = gnosis-vpn-bin
 	pkgdesc = Decentralized, trustless VPN over the HOPR mixnet (client service, CLI and tray app)
 	pkgver = 1.4.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://vpn.gnosis.eth.limo/
 	install = gnosis-vpn.install
 	arch = x86_64
@@ -22,7 +22,6 @@ pkgbase = gnosis-vpn-bin
 	depends = logrotate
 	depends = systemd
 	depends = webkit2gtk-4.1
-	optdepends = systemd-resolved: route DNS through the tunnel via the resolved stub
 	optdepends = openresolv: route DNS through the tunnel via resolvconf
 	provides = gnosis-vpn
 	provides = gnosisvpn
