@@ -1,10 +1,10 @@
 # Maintainer: Adityarup Laha <me@adityaruplaha.me>
 
 _pkgname=treelayout
-_pkgver=0.1.1
+_pkgver=0.1.2
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
-pkgrel=2
+pkgrel=1
 pkgdesc="Tree Layout Algorithms for Phylogenetic Trees and Other Tree-Like Structures"
 arch=(x86_64)
 url="https://cran.r-project.org/package=$_pkgname"
@@ -22,8 +22,8 @@ optdepends=(
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('769f60ba40287b5fd7915e11eb3347b0')
-b2sums=('5bca5c0526cacf9b528d37b62113b9333ed4cec06e94c72db064e252913b6ff91f4d605c97162aeafa3195c7535b571ea56a2a8813af366d054d1f1516428f74')
+md5sums=('105daa694fa03f84d0f33dafc47bf8ea')
+b2sums=('835022c65f603e9660eec08b799b0ca97073bcfa07e123c01cf89b044a1802f0245f81305ba01bc7899493eae180f023c8086029b1ea9c9dd40ea76f313c24e2')
 
 build() {
   mkdir build
