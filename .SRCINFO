@@ -1,16 +1,16 @@
 pkgbase = nfpm-bin
 	pkgdesc = nFPM is Not FPM - a simple deb, rpm, apk, ipk, and arch linux packager written in Go.
-	pkgver = 2.49.1
+	pkgver = 2.49.2
 	pkgrel = 1
 	url = https://nfpm.goreleaser.com
 	license = MIT
 	conflicts = nfpm
 	provides = nfpm
 	arch = aarch64
-	source_aarch64 = nfpm-bin_2.49.1_aarch64.tar.gz::https://github.com/goreleaser/nfpm/releases/download/v2.49.1/nfpm_2.49.1_Linux_arm64.tar.gz
-	sha256sums_aarch64 = c28f963b7fca909f4cd26d2b3b0103bd091dcf528850e82bda9beb6ffd610a6d
+	source_aarch64 = nfpm-bin_2.49.2_aarch64.tar.gz::https://github.com/goreleaser/nfpm/releases/download/v2.49.2/nfpm_2.49.2_Linux_arm64.tar.gz
+	sha256sums_aarch64 = c8fbda66464c76d0dff238ac6edbca5d818c14b333a10611f7dd9a492b7cefde
 	arch = x86_64
-	source_x86_64 = nfpm-bin_2.49.1_x86_64.tar.gz::https://github.com/goreleaser/nfpm/releases/download/v2.49.1/nfpm_2.49.1_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 381db5efc5b65219f14b91aae0493577191ac399d1108abd5d1387a6ff900dd6
+	source_x86_64 = nfpm-bin_2.49.2_x86_64.tar.gz::https://github.com/goreleaser/nfpm/releases/download/v2.49.2/nfpm_2.49.2_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 494554fc9105c0bcea5c5e8e6cb9b4ac155ff5b22f27501c9e9e8d8803ca1c15
 	
 pkgname = nfpm-bin
