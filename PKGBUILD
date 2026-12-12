@@ -2,7 +2,7 @@
 
 pkgname=easytier-gui-nightly-bin
 pkgver=2.7.1.r20261211.454979c
-pkgrel=1
+pkgrel=2
 pkgdesc="Mesh VPN with WireGuard support (nightly, prebuilt GUI)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/EasyTier/EasyTier"
@@ -26,8 +26,8 @@ source=('LICENSE')
 source_x86_64=("${pkgname}-x86_64-${pkgver}-${pkgrel}.deb::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-gui_2.7.1_amd64.deb")
 source_aarch64=("${pkgname}-aarch64-${pkgver}-${pkgrel}.deb::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-gui_2.7.1_arm64.deb")
 b2sums=('4f97bb19f3d6aa5af71bec5a070b4317c0742069d23f591092e435ff8805788f7279524a1bb8a10e67a1013e0391e4a719bb8d89ccdae728b4eb134d7697a3c8')
-b2sums_x86_64=('a076f5c424b22e9580a60a412ae522cac21e519bec13a316123a214c337ba4aaa2f47b3890a616bcf19993040185a7bf36ac03129f2bfa7098ed67a5cf815c3e')
-b2sums_aarch64=('f33b2688db2aac671cf96a75da571076160b59d54049c5ddb19a1bd1ec1b5bebb23b2eed880f4306c06dbbf3cb86cef9b12237f9aa5e4bd7365dcffd46fa11a2')
+b2sums_x86_64=('22736c96217014279f43b8cc11e73ec609c5dbea7ce5526aa317fa24370124dc34ec3e518a6140916e0483f6032be48842a5a8a4aa564de276373675d8cfb2ea')
+b2sums_aarch64=('c315f90aeecc2a76a9836825b0e3f2109a63a2e320122772b4411afa7caf113d2d21fee59eada15dbef249e9c448472c993177a6f60befd5426f60ed183c7245')
 
 package() {
     # makepkg 已把 deb 的 control/data 归档解到 srcdir
