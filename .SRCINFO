@@ -1,6 +1,6 @@
 pkgbase = vapoursynth-plugin-cranexpr-bin
 	pkgdesc = Plugin for VapourSynth: cranexpr (binary release)
-	pkgver = 0.12.0
+	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://github.com/sgt0/cranexpr
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = vapoursynth-plugin-cranexpr-bin
 	depends = vapoursynth>=75
 	provides = vapoursynth-plugin-cranexpr
 	conflicts = vapoursynth-plugin-cranexpr
-	source = cranexpr-v0.12.0.zip::https://github.com/sgt0/cranexpr/releases/download/v0.12.0/cranexpr-x86_64-unknown-linux-gnu.zip
-	sha256sums = 4cb7feb337ec89159fc2e04f4b1c52738e199e1f12dd7e5cd04a6208ef87a8e8
+	source = cranexpr-v0.14.0.zip::https://github.com/sgt0/cranexpr/releases/download/v0.14.0/cranexpr-x86_64-unknown-linux-gnu.zip
+	sha256sums = 3e800596af8bfe5f33f7720618b5ad1de1aaf5e08a2fb4f3a7fcade07893665d
 
 pkgname = vapoursynth-plugin-cranexpr-bin
