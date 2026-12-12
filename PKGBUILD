@@ -6,7 +6,7 @@
 # the upstream repo and let `.github/workflows/ci.yml` republish.
 pkgname=gpur-bin
 _pkgname=gpur
-pkgver=0.14.0
+pkgver=0.14.1
 pkgrel=1
 pkgdesc="btop-style GPU monitor TUI — NVIDIA, AMD, Intel, Apple Silicon (binary release)"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ conflicts=("$_pkgname")
 
 source_x86_64=("gpur-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/gpur/releases/download/v${pkgver}/gpur-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("gpur-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/gpur/releases/download/v${pkgver}/gpur-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('cb47c3d482efafe1269de3c1601817caf599194f3ba90afd2fa4741ab2312289')
-sha256sums_aarch64=('43c97832c458077dc3bacc3d8830553db7c8649a3fff94c651a90cffccb25a80')
+sha256sums_x86_64=('20756e76c9c8b1b5da05bbe82a27eb1e2b2e218038b4ce06d954266ae691874d')
+sha256sums_aarch64=('2d04e648663ddd0470a973fe8f9e90512c8f9b9bc1ecb354c0414cc5b098630f')
 
 package() {
     install -Dm755 "$srcdir/gpur" "$pkgdir/usr/bin/gpur"
