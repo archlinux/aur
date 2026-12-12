@@ -4,7 +4,7 @@
 
 # Maintainer: Štěpán Němec <stepnem@smrk.net>
 pkgname=knfmt
-pkgver=5.3.0
+pkgver=5.3.2
 pkgrel=1
 pkgdesc='C code formatter (OpenBSD KNF, limited .clang-format support)'
 arch=(x86_64)
@@ -12,7 +12,7 @@ url=https://github.com/mptre/knfmt
 license=(ISC)
 depends=(gcc-libs glibc)
 source=(https://github.com/mptre/knfmt/releases/download/v"$pkgver"/knfmt-"$pkgver".tar.gz)
-sha256sums=('7e5db953839e6d4ad4dac8d8e791173c431528ffddf9574dc3b19681bd4c6d56')
+sha256sums=('d82d0d65a9da625460f4b6e3cee0a88ca15118ebc93433a787e72f32957c7763')
 
 build() {
 	cd "$pkgname-$pkgver"
