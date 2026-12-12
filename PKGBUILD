@@ -1,7 +1,7 @@
 # Maintainer: gifnksm <makoto.nksm+aur@gmail.com>
 _pkgname=cargo-sync-rdme
 pkgname=${_pkgname}-bin
-pkgver=0.8.8
+pkgver=0.8.9
 pkgrel=1
 epoch=
 pkgdesc="Cargo subcommand to synchronize README with crate documentation"
@@ -13,8 +13,8 @@ conflicts=('cargo-sync-rdme')
 provides=('cargo-sync-rdme')
 source_x86_64=("https://github.com/gifnksm/$_pkgname/releases/download/v$pkgver/$_pkgname-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("https://github.com/gifnksm/$_pkgname/releases/download/v$pkgver/$_pkgname-v$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('3ec5c5fdde6eeb1cccd52beaf03703e235b635680dae0082e1adb3510bd1dae8')
-sha256sums_aarch64=('1dfa6a0f7a8c19fa4a60c652bb1f08ecffdf03288aa8a12573b7ad63450bdd4c')
+sha256sums_x86_64=('ad9606a0ba89cd64c6f789d06279d176b6370e0556f290581d6a09b8a29969ea')
+sha256sums_aarch64=('f1d4a9706f507738378b904f0c13ed807d9ec908a2f30e4431e221e4e84e82dc')
 
 package() {
         cd "$srcdir/"
