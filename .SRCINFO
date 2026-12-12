@@ -1,6 +1,6 @@
 pkgbase = aronnax
 	pkgdesc = Nemo fork that doubles as the system file chooser (xdg-desktop-portal FileChooser backend)
-	pkgver = 0.1.2
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/hoxton314/aronnax
 	arch = x86_64
@@ -46,7 +46,7 @@ pkgbase = aronnax
 	optdepends = libgsf: search helpers support for MS Office files
 	optdepends = libreoffice: search helpers support for legacy MS PowerPoint files
 	optdepends = poppler: search helpers support for PDF files
-	source = aronnax-0.1.2.tar.gz::https://github.com/hoxton314/aronnax/releases/download/v0.1.2/aronnax-0.1.2.tar.gz
-	sha256sums = 30d10846c3ab64e068e0818ca64a70cbf8bca66769c5d5812f8d23f32bf92ad4
+	source = aronnax-0.1.3.tar.gz::https://github.com/hoxton314/aronnax/releases/download/v0.1.3/aronnax-0.1.3.tar.gz
+	sha256sums = 40a7c1e27c95aad6b26d07975de9b21199f8fe5e8a7096e7ec336667306c6c52
 
 pkgname = aronnax
