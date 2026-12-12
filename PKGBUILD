@@ -1,4 +1,6 @@
 
+# Maintainer: n3m351S <71968220+n3m351S@users.noreply.github.com>
+
 pkgname=guitarist-tools-bin
 pkgver=2.20.1
 pkgrel=1
@@ -19,7 +21,7 @@ makedepends=('libarchive')
 
 source=(
   "guitarist-tools-${pkgver}.deb::https://github.com/Guitarist-Tools/guitarist.tools/releases/download/v${pkgver}/Guitarist.Tools_${pkgver}_amd64.deb"
-  "LICENSE::https://raw.githubusercontent.com/Guitarist-Tools/guitarist.tools/v${pkgver}/LICENSE"
+  "LICENSE-MIT::https://raw.githubusercontent.com/Guitarist-Tools/guitarist.tools/v${pkgver}/LICENSE"
 )
 
 sha256sums=(
@@ -61,10 +63,14 @@ package() {
 
   cp -a "$root/usr/share/icons/hicolor" "$pkgdir/usr/share/icons/"
 
-  install -Dm644 "$root/usr/share/icons/hicolor/512x512/apps/guitarist-tools-desktop.png" "$pkgdir/usr/share/pixmaps/guitarist-tools-arch.png"
+  install -Dm644 \
+    "$root/usr/share/icons/hicolor/512x512/apps/guitarist-tools-desktop.png" \
+    "$pkgdir/usr/share/pixmaps/guitarist-tools-arch.png"
 
-  sed -i "s|^Name=.*|Name=Guitarist Tools (Arch)|; s|^Icon=.*|Icon=/usr/share/pixmaps/guitarist-tools-arch.png|" "$pkgdir/usr/share/applications/Guitarist Tools.desktop"
+  sed -i \
+    "s|^Name=.*|Name=Guitarist Tools (Arch)|; s|^Icon=.*|Icon=/usr/share/pixmaps/guitarist-tools-arch.png|" \
+    "$pkgdir/usr/share/applications/Guitarist Tools.desktop"
 
-  install -Dm644 "$srcdir/LICENSE" \
-    "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$srcdir/LICENSE-MIT" \
+    "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
 }
