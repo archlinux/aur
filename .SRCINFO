@@ -1,0 +1,27 @@
+pkgbase = parolu
+	pkgdesc = Simple offline text-to-speech application built on Piper
+	pkgver = 0.1.2
+	pkgrel = 1
+	url = https://github.com/wbernard/Parolu
+	arch = any
+	license = GPL-3.0-or-later
+	checkdepends = appstream
+	checkdepends = desktop-file-utils
+	makedepends = meson
+	depends = gst-plugins-base
+	depends = gst-plugins-good
+	depends = gstreamer
+	depends = gtk4
+	depends = hicolor-icon-theme
+	depends = libadwaita
+	depends = piper-tts
+	depends = python
+	depends = python-gobject
+	depends = python-numpy
+	depends = python-requests
+	source = parolu-0.1.2.tar.gz::https://github.com/wbernard/Parolu/archive/refs/tags/0.1.2.tar.gz
+	source = fix-system-paths.patch
+	sha256sums = add94e16eee3daf49389e61171eef363a4e92fa0d061007204cbe365a6d9d3c1
+	sha256sums = 117351a3b10139b68ebc3e87d5d3ae63415719feb6003fcfd7e50bd62198281d
+
+pkgname = parolu

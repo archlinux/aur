@@ -1,0 +1,76 @@
+diff --git a/models/meson.build b/models/meson.build
+index d71647b..9ee0b39 100644
+--- a/models/meson.build
++++ b/models/meson.build
+@@ -1,15 +1,15 @@
+ install_data('eo-ludoviko-medium.onnx',
+-  install_dir: get_option('datadir') / 'eo' / 'eo-ludoviko-medium'
++  install_dir: get_option('datadir') / meson.project_name() / 'models' / 'eo' / 'eo-ludoviko-medium'
+ )
+ 
+ install_data('eo-ludoviko-medium.onnx.json',
+-  install_dir: get_option('datadir') / 'eo' / 'eo-ludoviko-medium'
++  install_dir: get_option('datadir') / meson.project_name() / 'models' / 'eo' / 'eo-ludoviko-medium'
+ )
+ 
+ install_data('eo-gosia-medium.onnx',
+-  install_dir: get_option('datadir') / 'eo' / 'eo-gosia-medium'
++  install_dir: get_option('datadir') / meson.project_name() / 'models' / 'eo' / 'eo-gosia-medium'
+ )
+ 
+ install_data('eo-gosia-medium.onnx.json',
+-  install_dir: get_option('datadir') / 'eo' / 'eo-gosia-medium'
+-)
+\ No newline at end of file
++  install_dir: get_option('datadir') / meson.project_name() / 'models' / 'eo' / 'eo-gosia-medium'
++)
+diff --git a/src/pipervoice.py b/src/pipervoice.py
+index a721df7..fd762f9 100644
+--- a/src/pipervoice.py
++++ b/src/pipervoice.py
+@@ -1,5 +1,6 @@
+ import os
+ import json
++import shutil
+ from gi.repository import Gtk, Adw, GLib
+ import requests
+ 
+@@ -13,9 +14,17 @@ class VoiceManager:
+         )
+         os.makedirs(self.voices_dir, exist_ok=True)
+ 
+-        # Install EO voices
+-        in_path = "/app/share/eo"
+-        os.system(f'cp -r {in_path} {self.voices_dir}')
++        # Install bundled EO voices if missing
++        for in_path in ("/usr/share/parolu/models/eo", "/app/share/eo"):
++            if os.path.isdir(in_path):
++                eo_dest = os.path.join(self.voices_dir, "eo")
++                os.makedirs(eo_dest, exist_ok=True)
++                for entry in os.listdir(in_path):
++                    src = os.path.join(in_path, entry)
++                    dst = os.path.join(eo_dest, entry)
++                    if os.path.isdir(src) and not os.path.exists(dst):
++                        shutil.copytree(src, dst)
++                break
+ 
+     def get_installed_voices(self, lang_code):
+         """Gibt installierte Stimmen für eine Sprache zurück"""
+diff --git a/src/reader.py b/src/reader.py
+index af0379d..64d056a 100644
+--- a/src/reader.py
++++ b/src/reader.py
+@@ -68,9 +68,11 @@ class Reader():
+         """Sucht nach Stimmen in Nutzerdaten oder Flatpak-Pfad."""
+         # Pfade in Prioritätsreihenfolge
+         search_paths = [
+-            # Nutzerverzeichnis (z. B. ~/.var/app/.../models/de_DE-kerstin-low.onnx)
++            Path(GLib.get_user_data_dir()) / "parolu" / "models",
++            Path("/usr/share/parolu/models"),
++            Path("/usr/share/piper"),
++            # Legacy Flatpak fallbacks
+             Path.home() / ".var" / "app" / "im.bernard.Parolu" / "data" / "parolu" / "models",
+-            # Flatpak-Systempfad
+             Path("/app/share/piper")
+         ]
+         # print ('voice_name  = ', voice_name)
