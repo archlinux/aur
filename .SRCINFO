@@ -1,6 +1,6 @@
 pkgbase = hyprland-plus-bin
 	pkgdesc = Precompiled Hyprland Plus binary package
-	pkgver = 0.57.2.p6
+	pkgver = 0.57.2.p7
 	pkgrel = 1
 	url = https://github.com/trail-b1az3r/hyprland-plus
 	arch = x86_64
@@ -53,10 +53,10 @@ pkgbase = hyprland-plus-bin
 	provides = wayland-compositor
 	conflicts = hyprland
 	conflicts = hyprland-plus
-	noextract = hyprland-plus-0.57.2.p6-x86_64.pkg.tar.zst
-	noextract = hyprland-plus-0.57.2.p6-libjxl0.12-x86_64.pkg.tar.zst
-	source = hyprland-plus-0.57.2.p6-x86_64.pkg.tar.zst::https://github.com/trail-b1az3r/hyprland-plus/releases/download/v0.57.2.p6/hyprland-plus-0.57.2.p6-x86_64.pkg.tar.zst
-	source = hyprland-plus-0.57.2.p6-libjxl0.12-x86_64.pkg.tar.zst::https://github.com/trail-b1az3r/hyprland-plus/releases/download/v0.57.2.p6/hyprland-plus-0.57.2.p6-libjxl0.12-x86_64.pkg.tar.zst
+	noextract = hyprland-plus-0.57.2.p7-x86_64.pkg.tar.zst
+	noextract = hyprland-plus-0.57.2.p7-libjxl0.12-x86_64.pkg.tar.zst
+	source = hyprland-plus-0.57.2.p7-x86_64.pkg.tar.zst::https://github.com/trail-b1az3r/hyprland-plus/releases/download/v0.57.2.p7/hyprland-plus-0.57.2.p7-x86_64.pkg.tar.zst
+	source = hyprland-plus-0.57.2.p7-libjxl0.12-x86_64.pkg.tar.zst::https://github.com/trail-b1az3r/hyprland-plus/releases/download/v0.57.2.p7/hyprland-plus-0.57.2.p7-libjxl0.12-x86_64.pkg.tar.zst
 	sha256sums = SKIP
 	sha256sums = SKIP
 
