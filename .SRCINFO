@@ -1,6 +1,6 @@
 pkgbase = r-dmrcate
 	pkgdesc = Methylation array and sequencing spatial analysis methods
-	pkgver = 3.8.0
+	pkgver = 3.10.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/DMRcate
 	arch = any
@@ -32,7 +32,7 @@ pkgbase = r-dmrcate
 	optdepends = r-knitr
 	optdepends = r-runit
 	optdepends = r-tissuetreg
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/DMRcate_3.8.0.tar.gz
-	sha256sums = 7dfc8225ff4bdb21563404eb16c442abed4008027fdf5d907c0c22360bd0e949
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/DMRcate_3.10.0.tar.gz
+	sha256sums = b975ab04da885f45a5bdcd0e08170b591ab989f8a94372823a1a8821e36a2b47
 
 pkgname = r-dmrcate
