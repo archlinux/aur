@@ -1,8 +1,8 @@
 # Maintainer: MeoArch <https://github.com/QwQdoge>
-_srcdir=meo-kde-3663bfdbc62c041727b9379ba5a34829a1763328
+_srcdir=meo-kde-70c06de301277bce19979dced8921b612710b301
 pkgname=meo-icon-studio-beta
 pkgver=0.1.0
-pkgrel=2
+pkgrel=5
 pkgdesc="MeoArch per-application icon renderer and reviewed identity source sheet (Beta channel)"
 arch=('any')
 conflicts=('meo-icon-studio')
@@ -16,8 +16,8 @@ depends=('meo-icons>=0.4.0' 'hicolor-icon-theme' 'python-pillow' 'pyside6' 'qt6-
 # migration has reached supported upgrades.
 backup=('usr/bin/meo-app-icon-studio')
 install=meo-icon-studio.install
-source=('meo-kde-3663bfdbc62c041727b9379ba5a34829a1763328.tar.gz::https://codeload.github.com/QwQdoge/meo-kde/tar.gz/3663bfdbc62c041727b9379ba5a34829a1763328')
-sha256sums=('c1e543ae72968283ce06c6eaf813f9d5db516bb840419bd99858523142c6a982')
+source=('meo-kde-70c06de301277bce19979dced8921b612710b301.tar.gz::https://codeload.github.com/QwQdoge/meo-kde/tar.gz/70c06de301277bce19979dced8921b612710b301')
+sha256sums=('1fbd94490f5cd134b92ccd04efd6d55cd14715c1e4a08fb3faac1a2ef71f57ab')
 
 package() {
   install -Dm755 "$srcdir/$_srcdir/tools/icons/app_icon_studio.py" \

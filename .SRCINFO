@@ -1,7 +1,7 @@
 pkgbase = meo-icon-studio-beta
 	pkgdesc = MeoArch per-application icon renderer and reviewed identity source sheet (Beta channel)
 	pkgver = 0.1.0
-	pkgrel = 2
+	pkgrel = 5
 	url = https://github.com/QwQdoge/meo-kde
 	install = meo-icon-studio.install
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = meo-icon-studio-beta
 	provides = meo-icon-studio=0.1.0
 	conflicts = meo-icon-studio
 	backup = usr/bin/meo-app-icon-studio
-	source = meo-kde-3663bfdbc62c041727b9379ba5a34829a1763328.tar.gz::https://codeload.github.com/QwQdoge/meo-kde/tar.gz/3663bfdbc62c041727b9379ba5a34829a1763328
-	sha256sums = c1e543ae72968283ce06c6eaf813f9d5db516bb840419bd99858523142c6a982
+	source = meo-kde-70c06de301277bce19979dced8921b612710b301.tar.gz::https://codeload.github.com/QwQdoge/meo-kde/tar.gz/70c06de301277bce19979dced8921b612710b301
+	sha256sums = 1fbd94490f5cd134b92ccd04efd6d55cd14715c1e4a08fb3faac1a2ef71f57ab
 
 pkgname = meo-icon-studio-beta
