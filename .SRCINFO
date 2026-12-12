@@ -1,6 +1,6 @@
 pkgbase = rosec-bin
 	pkgdesc = Multi-provider Secret Service daemon with SSH agent, FUSE mount, and PAM unlock
-	pkgver = 0.2.0
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/jmylchreest/rosec
 	install = rosec.install
@@ -19,13 +19,13 @@ pkgbase = rosec-bin
 	optdepends = rosec-provider-keepassxc-file-bin: KeePassXC (.kdbx file) read-only provider (experimental)
 	optdepends = rosec-provider-protonpass-bin: Proton Pass read-only provider (experimental)
 	optdepends = rosec-uhid-bin: FIDO2/WebAuthn virtual authenticator (serve passkeys to browsers)
-	provides = rosec=0.2.0
+	provides = rosec=0.2.2
 	provides = org.freedesktop.secrets
 	conflicts = rosec
 	backup = etc/pam.d/rosec-enroll
-	source_x86_64 = rosec-0.2.0-x86_64.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.2.0/rosec-0.2.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = bcf35634ebf4a4bf07ba453d302a84c3823e3388348b03118050ae271e9fed55
-	source_aarch64 = rosec-0.2.0-aarch64.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.2.0/rosec-0.2.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 69f226faf45c9b8640f497fa264c70a50128c4a230cdcb947234e0c29c1c0499
+	source_x86_64 = rosec-0.2.2-x86_64.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.2.2/rosec-0.2.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 303ad53005d6b261d2daddd08ab401bc858205fbeb9903768063a0efe136cd2c
+	source_aarch64 = rosec-0.2.2-aarch64.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.2.2/rosec-0.2.2-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 9b66a14a333e5b74ca14eb5c8b4f361ec35fc3571a553fad3ce361647718a74d
 
 pkgname = rosec-bin
