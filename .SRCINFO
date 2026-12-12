@@ -1,6 +1,6 @@
 pkgbase = redisinsight-bin
 	pkgdesc = Redis Insight is an intuitive and efficient GUI for Redis, allowing you to interact with your databases and manage your data.
-	pkgver = 3.8.0
+	pkgver = 3.10.2
 	pkgrel = 1
 	url = https://redis.io/insight/
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = redisinsight-bin
 	depends = xdg-utils
 	provides = redisinsight
 	conflicts = redisinsight
-	source = Redis-Insight-linux-x86_64-3.8.0.AppImage::https://download.redisinsight.redis.com/releases/3.8.0/Redis-Insight-linux-x86_64.AppImage
-	sha512sums = 142ffe07bb8a94600c8e003db2d00e94788a84aacf8df4c3317deae956c8ae219adcef9f773dc43627583bb0050ec1c4fb58cbfe2b80424ff0aaee8c6b785be8
+	source = Redis-Insight-linux-x86_64-3.10.2.AppImage::https://download.redisinsight.redis.com/releases/3.10.2/Redis-Insight-linux-x86_64.AppImage
+	sha512sums = da702f8aeb48b906bfb8c2d6dcf260c98e88ded78feec009a42deae57702007f16a72678484852e716bc0589e8c073282b215cb997885ac41cb7257f43a7fff1
 
 pkgname = redisinsight-bin
