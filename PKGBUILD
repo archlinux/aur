@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=GenomAutomorphism
-_pkgver=1.14.0
+_pkgver=1.16.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -20,6 +20,7 @@ depends=(
   r-genomicranges
   r-iranges
   r-matrixstats
+  r-multiplealignment
   r-numbers
   r-s4vectors
   r-seqinfo
@@ -36,8 +37,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('3e98576d4b0226d3d737483fe840254f')
-b2sums=('30edea4e504958d2f2556a8844ecf6befd3ba29920127fff5f77436a8df8dcc6384de91a89e75bd276780107ca929c6f149c5ac227baca7deb34378b8ceb13a5')
+md5sums=('edd0ffaba2d9153f203601c38996e7e4')
+b2sums=('484c0c666e51f55312dad42f4f372867fa7d870dd63f2c67c42567dfdced82bcb5f19618004ebbe45663605a74a885b2713a7226f3792850ff33f477b4568d6c')
 
 build() {
   mkdir build
