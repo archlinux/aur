@@ -2,7 +2,7 @@
 
 pkgbase=td-system-tools
 pkgname=td-system-tools
-pkgver=2.7.16
+pkgver=3.0.0
 pkgrel=1
 groups=()
 pkgdesc="Tools for Basic System Management"
@@ -12,10 +12,10 @@ license=('GPL-3.0-only')
 provides=(${pkgname} ${pkgname#td-})
 conflicts=(${pkgname} ${pkgname#td-})
 depends=(
-    bash
-    glibc
+    sh
     python
-    python-netifaces
+    python-psutil
+    systemd-libs
 )
 makedepends=(
     gettext
@@ -29,7 +29,7 @@ checkdepends=()
 optdepends=()
 options=('!debug')
 source=("${pkgname}::git+${url}.git#tag=${pkgname}-${pkgver}")
-sha256sums=('401dd5e600eb5862e48af6e26ae5b721369528985151b27be3c8f964ff65ff2d')
+sha256sums=('73967cee8010c7e1850fbcf9450ea780fa4e40db15ddc391e01456df451947f0')
 
 prepare()
 {

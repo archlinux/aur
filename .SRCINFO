@@ -1,6 +1,6 @@
 pkgbase = td-system-tools
 	pkgdesc = Tools for Basic System Management
-	pkgver = 2.7.16
+	pkgver = 3.0.0
 	pkgrel = 1
 	url = https://github.com/dreibh/system-tools
 	arch = x86_64
@@ -11,16 +11,16 @@ pkgbase = td-system-tools
 	makedepends = cmake
 	makedepends = ninja
 	makedepends = pkgconf
-	depends = bash
-	depends = glibc
+	depends = sh
 	depends = python
-	depends = python-netifaces
+	depends = python-psutil
+	depends = systemd-libs
 	provides = td-system-tools
 	provides = system-tools
 	conflicts = td-system-tools
 	conflicts = system-tools
 	options = !debug
-	source = td-system-tools::git+https://github.com/dreibh/system-tools.git#tag=td-system-tools-2.7.16
-	sha256sums = 401dd5e600eb5862e48af6e26ae5b721369528985151b27be3c8f964ff65ff2d
+	source = td-system-tools::git+https://github.com/dreibh/system-tools.git#tag=td-system-tools-3.0.0
+	sha256sums = 73967cee8010c7e1850fbcf9450ea780fa4e40db15ddc391e01456df451947f0
 
 pkgname = td-system-tools
