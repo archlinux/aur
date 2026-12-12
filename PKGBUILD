@@ -3,7 +3,7 @@
 
 pkgname=shiny-server-git
 _pkgname=${pkgname%-git}
-pkgver=1.5.24.1047.r2.g4445750
+pkgver=1.5.25.1059.r2.g694c3fe
 pkgrel=1
 epoch=1
 pkgdesc="Host Shiny applications over the web"
