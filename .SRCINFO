@@ -1,6 +1,6 @@
 pkgbase = klc
 	pkgdesc = Fixes text typed in the wrong keyboard layout and common typos
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/SatoshiMota/klc
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = klc
 	optdepends = wl-clipboard: clipboard on Wayland without Klipper
 	optdepends = xclip: clipboard on X11
 	optdepends = libnotify: desktop notifications
-	source = klc-1.0.0.tar.gz::https://github.com/SatoshiMota/klc/archive/refs/tags/v1.0.0.tar.gz
-	sha256sums = c0202a1a74620200c302f234f57bfc6e839fe3dcefa47884420c3b3d93a168a4
+	source = klc-1.0.1.tar.gz::https://github.com/SatoshiMota/klc/archive/refs/tags/v1.0.1.tar.gz
+	sha256sums = 11545a1bac7b8018c11ebc9727fb70cc27e949474c2f7e3cb92f13db113669dc
 
 pkgname = klc
