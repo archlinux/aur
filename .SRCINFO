@@ -1,7 +1,7 @@
 pkgbase = r-methylkit
 	pkgdesc = DNA methylation analysis from high-throughput bisulfite sequencing results
 	pkgver = 1.40.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://bioconductor.org/packages/methylKit
 	arch = x86_64
 	license = Artistic2.0
@@ -22,7 +22,6 @@ pkgbase = r-methylkit
 	depends = r-rsamtools
 	depends = r-rtracklayer
 	depends = r-s4vectors
-	depends = r-zlibbioc
 	depends = make
 	optdepends = r-biocmanager
 	optdepends = r-genomation

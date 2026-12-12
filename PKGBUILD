@@ -5,7 +5,7 @@ _pkgname=methylKit
 _pkgver=1.40.0
 pkgname=r-${_pkgname,,}
 pkgver=1.40.0
-pkgrel=1
+pkgrel=2
 pkgdesc='DNA methylation analysis from high-throughput bisulfite sequencing results'
 arch=('x86_64')
 url="https://bioconductor.org/packages/${_pkgname}"
@@ -28,7 +28,6 @@ depends=(
   r-rsamtools
   r-rtracklayer
   r-s4vectors
-  r-zlibbioc
   make
 )
 optdepends=(
