@@ -10,7 +10,7 @@ _udev_rules="/etc/udev/rules.d/60-dygma.rules"
 
 pkgname="bazecor"
 pkgver=${_pkgver/-/.}
-pkgrel=2
+pkgrel=3
 pkgdesc="Graphical configurator for Dygma keyboards"
 url="https://github.com/Dygmalab/Bazecor"
 license=("GPL-3.0-only")
@@ -53,6 +53,9 @@ build() {
   chmod -R a-x+rX squashfs-root/usr
   # Do not use Capital B for exec
   sed -i "s/Exec=Bazecor/Exec=bazecor/" "squashfs-root/${pkgname/b/B}.desktop"
+  # Use pkgdesc as the menu tooltip; drop any upstream Comment so there's only one
+  sed -i -e "/^Comment=/d" -e "0,/^Name=/s|^Name=.*|&\nComment=${pkgdesc}|" \
+    "squashfs-root/${pkgname/b/B}.desktop"
 
 }
 
