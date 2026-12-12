@@ -1,22 +1,25 @@
 # Maintainer: BANANASJIM <77719403+BANANASJIM@users.noreply.github.com>
 
 pkgname=bitwig-agent
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Thin MCP/CLI bridge and controller extension for Bitwig Studio'
 arch=('any')
 url='https://github.com/BANANASJIM/bitwig-agent'
 license=('MIT' 'Apache-2.0')
-depends=('python>=3.11' 'python-mcp>=2.3.0' 'python-mcp<3'
-         'python-pydantic>=2.12' 'python-pydantic<3')
+depends=('python>=3.11' 'python-mcp>=2.3.0' 'python-mcp<3' 'python-mido>=1.3' 'python-mido<2'
+         'python-pydantic>=2.12' 'python-pydantic<3' 'python-wcwidth>=0.3' 'python-wcwidth<1')
 makedepends=('python-build' 'python-hatchling' 'python-installer')
-checkdepends=('python-pytest' 'python-numpy' 'python-scipy' 'python-soundfile')
-optdepends=('bitwig-studio: native host; private APIs require exact-JAR-gated 6.1.4 or 6.1.7, Linux evidence is bounded')
+checkdepends=('python-pytest' 'python-hypothesis' 'python-numpy' 'python-scipy' 'python-soundfile')
+optdepends=('bitwig-studio: native host; private APIs require exact-JAR-gated 6.1.4, 6.1.7 or 6.1.10, Linux evidence is bounded'
+            'python-numpy: audio analyze'
+            'python-scipy: audio analyze'
+            'python-soundfile: audio analyze')
 source=("${url}/releases/download/v${pkgver}/bitwig_agent-${pkgver}.tar.gz"
         "BitwigAgent-${pkgver}.bwextension::${url}/releases/download/v${pkgver}/BitwigAgent.bwextension")
 noextract=("BitwigAgent-${pkgver}.bwextension")
-sha256sums=('9f77f36ef2e4e4249c1ef221b85032d331226a3033c325b102e80b066b72c7bb'
-            'ade15ec18d25a6c6351624699ae27fa367f1aa7383a328943554e3ca6254869f')
+sha256sums=('4f4fe348f069b49e0333ca4e20a0093c549e993c2b1b85ffddfa4560652db0e6'
+            '1c1ffb06bad83b8644ab2e10e94f0b4842a074ddfc204cef06551e47e3bfdb20')
 
 build() {
     cd "bitwig_agent-${pkgver}"
