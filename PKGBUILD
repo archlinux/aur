@@ -1,6 +1,6 @@
 # Maintainer: Fabian Schmieder <fabian@schmieder.eu>
 pkgname=ugos-cli-bin
-pkgver=0.28.0
+pkgver=0.29.0
 pkgrel=1
 pkgdesc="CLI and MCP server for UGREEN NAS (UGOS) management"
 arch=('x86_64' 'aarch64')
@@ -13,10 +13,10 @@ url="https://github.com/metaneutrons/ugos-cli"
 license=('GPL-3.0-or-later')
 provides=('ugos-cli')
 conflicts=('ugos-cli')
-source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/metaneutrons/ugos-cli/releases/download/v0.28.0/ugos-cli-x86_64-unknown-linux-gnu.tar.gz")
-source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/metaneutrons/ugos-cli/releases/download/v0.28.0/ugos-cli-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('feadeb9d95b21a05c388f52b3f7a8691b7d8e6c1694329e3180dd7ef92c00f6e')
-sha256sums_aarch64=('392dd0d33534de38226df0538b5ee5c23cf60cbcd04302eeb2333002eed35d6c')
+source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/metaneutrons/ugos-cli/releases/download/v0.29.0/ugos-cli-x86_64-unknown-linux-gnu.tar.gz")
+source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/metaneutrons/ugos-cli/releases/download/v0.29.0/ugos-cli-aarch64-unknown-linux-gnu.tar.gz")
+sha256sums_x86_64=('cb2c1cbe38dbd0d6b3e60b278613684e22a606978be745bc2d64ef6544372449')
+sha256sums_aarch64=('d7fe2187835f22dbd52c27f898c2818442442d80bbf2a99b6482b43bbd6ae781')
 
 package() {
   install -Dm755 "${srcdir}/ugos-cli" "${pkgdir}/usr/bin/ugos-cli"

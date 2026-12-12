@@ -1,6 +1,6 @@
 pkgbase = ugos-cli-bin
 	pkgdesc = CLI and MCP server for UGREEN NAS (UGOS) management
-	pkgver = 0.28.0
+	pkgver = 0.29.0
 	pkgrel = 1
 	url = https://github.com/metaneutrons/ugos-cli
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = ugos-cli-bin
 	conflicts = ugos-cli
 	options = !strip
 	options = !debug
-	source_x86_64 = ugos-cli-bin-0.28.0-x86_64.tar.gz::https://github.com/metaneutrons/ugos-cli/releases/download/v0.28.0/ugos-cli-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = feadeb9d95b21a05c388f52b3f7a8691b7d8e6c1694329e3180dd7ef92c00f6e
-	source_aarch64 = ugos-cli-bin-0.28.0-aarch64.tar.gz::https://github.com/metaneutrons/ugos-cli/releases/download/v0.28.0/ugos-cli-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 392dd0d33534de38226df0538b5ee5c23cf60cbcd04302eeb2333002eed35d6c
+	source_x86_64 = ugos-cli-bin-0.29.0-x86_64.tar.gz::https://github.com/metaneutrons/ugos-cli/releases/download/v0.29.0/ugos-cli-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = cb2c1cbe38dbd0d6b3e60b278613684e22a606978be745bc2d64ef6544372449
+	source_aarch64 = ugos-cli-bin-0.29.0-aarch64.tar.gz::https://github.com/metaneutrons/ugos-cli/releases/download/v0.29.0/ugos-cli-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = d7fe2187835f22dbd52c27f898c2818442442d80bbf2a99b6482b43bbd6ae781
 
 pkgname = ugos-cli-bin
