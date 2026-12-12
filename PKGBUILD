@@ -2,7 +2,7 @@
 pkgname=cranky-git
 # A placeholder, not kept up to date: pkgver() sets the version from the
 # tags when the package is built.
-pkgver=0.15.0.r98.g026f3ba
+pkgver=0.15.0.r207.g8303cd5
 pkgrel=1
 pkgdesc="A minimalist, performant, and modular bar for Hyprland (git version)"
 arch=('x86_64' 'aarch64')
@@ -49,7 +49,7 @@ build() {
 	export CARGO_HOME="${srcdir}/cargo-home"
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
-	# A package build may use a newer Rust than rust-toolchain.toml pins; the
+	# A package build may use a newer Rust than the one flake.lock pins; the
 	# lints Cargo.toml denies must not fail it.
 	export RUSTFLAGS="${RUSTFLAGS:-} --cap-lints warn"
 	# makepkg strips, and splits cranky-git-debug when makepkg.conf asks for it;
