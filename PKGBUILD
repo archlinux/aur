@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=np
-_pkgver=0.80-2
+_pkgver=0.80-3
 pkgname=r-${_pkgname,,}
-pkgver=0.80.2
+pkgver=0.80.3
 pkgrel=1
 pkgdesc='Nonparametric Kernel Smoothing Methods for Mixed Data Types'
 arch=('x86_64')
@@ -12,6 +12,7 @@ license=('GPL')
 depends=(
   r
   r-crs
+  r-matrixstats
   r-quadprog
   r-quantreg
 )
@@ -21,7 +22,7 @@ optdepends=(
   r-mass
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('3d319b1091a8c21ba63226d357f58be1c107d931ef57fc5c9225f17db9221062')
+sha256sums=('69a05902ad4a97494fee28585f9aa590f46083fb28839b9b04c23a355f4342d7')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

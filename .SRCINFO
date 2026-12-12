@@ -1,18 +1,19 @@
 pkgbase = r-np
 	pkgdesc = Nonparametric Kernel Smoothing Methods for Mixed Data Types
-	pkgver = 0.80.2
+	pkgver = 0.80.3
 	pkgrel = 1
 	url = https://cran.r-project.org/package=np
 	arch = x86_64
 	license = GPL
 	depends = r
 	depends = r-crs
+	depends = r-matrixstats
 	depends = r-quadprog
 	depends = r-quantreg
 	optdepends = r-ks
 	optdepends = r-logspline
 	optdepends = r-mass
-	source = https://cran.r-project.org/src/contrib/np_0.80-2.tar.gz
-	sha256sums = 3d319b1091a8c21ba63226d357f58be1c107d931ef57fc5c9225f17db9221062
+	source = https://cran.r-project.org/src/contrib/np_0.80-3.tar.gz
+	sha256sums = 69a05902ad4a97494fee28585f9aa590f46083fb28839b9b04c23a355f4342d7
 
 pkgname = r-np
