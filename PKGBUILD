@@ -1,10 +1,10 @@
 # Maintainer: fkzys <fkzys at proton dot me>
 
 pkgname=transformers_ocr-git
-pkgver=2a7c3c4
+pkgver=0.22.0.r0.g862f92b
 pkgrel=1
 GITFLAGS=('--depth=0')
-pkgdesc="An OCR tool for manga using Transformers (maintained fork)"
+pkgdesc="Maintained fork of transformers_ocr"
 arch=(any)
 url="https://github.com/fkzys/transformers_ocr"
 license=('GPL-3.0-or-later')
