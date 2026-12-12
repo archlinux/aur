@@ -1,7 +1,7 @@
 pkgbase = oranglauncher-bin
 	pkgdesc = Orange Launcher for Arch Linux
 	pkgver = 10.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://oranges.lt
 	arch = x86_64
 	license = GPL3
@@ -12,10 +12,10 @@ pkgbase = oranglauncher-bin
 	provides = oranglauncher
 	conflicts = oranglauncher
 	options = !debug
-	source = https://github.com/Orang-Studio/OrangLaunch/releases/download/10.0.0-Linux/launcher_x64_linux_10.0.0.tar.gz
+	source = https://github.com/Orang-Studio/OrangLaunch/releases/download/10.0.0/launcher_x64_linux_10.0.0.tar.gz
 	source = LICENSE
 	source = oranglauncher-mime.xml
-	sha256sums = ccc6ccc4e1e4ac209a804ae4927b8197de66b7649c6ec05885bb28747fc4d8ea
+	sha256sums = ed0e43ab986fb1e71123391c1abfa8591b45a15c601176c6ba6f8701727d331e
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
 	sha256sums = 2d0cdbad857e3b7fe79c41f981a89ad1c595d54e43884b3fd5d89892ec0bf07c
 
