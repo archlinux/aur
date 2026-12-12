@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=epimutacions
-_pkgver=1.16.2
+_pkgver=1.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -11,18 +11,32 @@ url="https://bioconductor.org/packages/$_pkgname"
 license=('MIT')
 depends=(
   r-annotationdbi
-  r-annotationhub
   r-biocgenerics
   r-biocparallel
   r-biomart
   r-bumphunter
-  r-ensembldb
   r-epimutacionsdata
-  r-experimenthub
   r-genomeinfodb
   r-genomicfeatures
   r-genomicranges
   r-ggplot2
+  r-iranges
+  r-isotree
+  r-matrixstats
+  r-minfi
+  r-robustbase
+  r-s4vectors
+  r-summarizedexperiment
+  r-tibble
+)
+checkdepends=(
+  r-testthat
+)
+optdepends=(
+  r-a4base
+  r-annotationhub
+  r-biocstyle
+  r-experimenthub
   r-ggrepel
   r-gridextra
   r-gviz
@@ -31,35 +45,20 @@ depends=(
   r-illuminahumanmethylation450kmanifest
   r-illuminahumanmethylationepicanno.ilm10b2.hg19
   r-illuminahumanmethylationepicmanifest
-  r-iranges
-  r-isotree
-  r-matrixstats
-  r-minfi
+  r-kableextra
+  r-knitr
   r-purrr
   r-reshape2
-  r-robustbase
+  r-rmarkdown
   r-rtracklayer
-  r-s4vectors
-  r-summarizedexperiment
-  r-tibble
+  r-testthat
   r-txdb.hsapiens.ucsc.hg18.knowngene
   r-txdb.hsapiens.ucsc.hg19.knowngene
   r-txdb.hsapiens.ucsc.hg38.knowngene
 )
-checkdepends=(
-  r-testthat
-)
-optdepends=(
-  r-a4base
-  r-biocstyle
-  r-kableextra
-  r-knitr
-  r-rmarkdown
-  r-testthat
-)
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('390d77f06c30d4988f68061418c66ae7')
-b2sums=('7a4efaa81a22e822ff41791a18b063e4a0ad4a758c9f0f0d809325ef90df10ddebde11bf07e46573fddcd75b00122b9a3c4d8f89929833fd4e50f6f4e8af9ced')
+md5sums=('8ee5cacf8a84d497dc53831ed44c64f4')
+b2sums=('d1c7451bf891b3300311bd703c2c23cfe6c7a92fa6c73f9bc286c4006d68c08692692000b6c1b12fa931468f830b42c329bcc59595eedb378732e2c900a50e1f')
 
 build() {
   mkdir build
