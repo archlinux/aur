@@ -1,6 +1,6 @@
 pkgbase = emutastic-bin
 	pkgdesc = Beautiful retro game library and emulation frontend (libretro)
-	pkgver = 1.9.6
+	pkgver = 1.9.7
 	pkgrel = 1
 	url = https://github.com/codingncaffeine/Emutastic-For-Linux
 	arch = x86_64
@@ -16,12 +16,12 @@ pkgbase = emutastic-bin
 	optdepends = vulkan-icd-loader: the Xbox core (Midway Verdant) draws with Vulkan
 	provides = emutastic
 	conflicts = emutastic
-	noextract = Emutastic-1.9.6-linux-x64.tar.gz
+	noextract = Emutastic-1.9.7-linux-x64.tar.gz
 	options = !strip
-	source = https://github.com/codingncaffeine/Emutastic-For-Linux/releases/download/v1.9.6/Emutastic-1.9.6-linux-x64.tar.gz
-	source = https://github.com/codingncaffeine/Emutastic-For-Linux/raw/v1.9.6/LICENSE
-	source = emutastic-logo.png::https://github.com/codingncaffeine/Emutastic-For-Linux/raw/v1.9.6/src/Emutastic/Assets/banners%20and%20icons/emutastic-logo.png
-	sha256sums = 77f004b7f5cbc156ad218fdfbf3fa9936a23be2ee0423391b48cfdf017d85297
+	source = https://github.com/codingncaffeine/Emutastic-For-Linux/releases/download/v1.9.7/Emutastic-1.9.7-linux-x64.tar.gz
+	source = https://github.com/codingncaffeine/Emutastic-For-Linux/raw/v1.9.7/LICENSE
+	source = emutastic-logo.png::https://github.com/codingncaffeine/Emutastic-For-Linux/raw/v1.9.7/src/Emutastic/Assets/banners%20and%20icons/emutastic-logo.png
+	sha256sums = e1ec9efbb71082bd32d9b29507b93a227480127d115523c5172886d09396f9ea
 	sha256sums = SKIP
 	sha256sums = SKIP
 
