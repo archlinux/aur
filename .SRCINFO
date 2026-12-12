@@ -1,6 +1,6 @@
 pkgbase = fenriz-desktop-bin
 	pkgdesc = Desktop shell for Wayland compositors (Binary Release)
-	pkgver = 0.1.22
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/zackb/fenriz
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = fenriz-desktop-bin
 	conflicts = fenriz-desktop
 	conflicts = fenriz-desktop-git
 	backup = etc/pam.d/fenriz-desktop
-	source = https://github.com/zackb/fenriz/releases/download/v0.1.22/fenriz-desktop-0.1.22.tar.gz
-	sha256sums = b3f75044fbcb3c4cdb06d4d5273a9701be6704feef220eb00cbb517a4bdaad7f
+	source = https://github.com/zackb/fenriz/releases/download/v0.2.0/fenriz-desktop-0.2.0.tar.gz
+	sha256sums = 742e175356a67825459789857f9771b5ac6dac07a7079c1f107eabbb033d61c2
 
 pkgname = fenriz-desktop-bin
