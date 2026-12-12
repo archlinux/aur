@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=showagent-bin
-pkgver=0.18.0
+pkgver=0.19.0
 pkgrel=1
 pkgdesc="Find local coding agent sessions and switch agents mid-task without losing the conversation"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/showagent_v${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/showagent_v${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('eb7b31f9a06add117593a8f6bede5b972eac380b6c9f025979c6a63dd2848dcf')
-sha256sums_aarch64=('37950af46330bd258e80ba67080c6961c6a6d751926d00cc88de0fd5bf8f8496')
+sha256sums_x86_64=('de4b551e9c24861a4701ba0d4954a3bec46bd9b04f2354d103011c33cac02617')
+sha256sums_aarch64=('685c3c5369e8db6bcab035ef1cb9a703145231aada6cdfcb1f2ef8c48e497b12')
 
 package() {
   install -Dm755 "showagent" "${pkgdir}/usr/bin/showagent"
