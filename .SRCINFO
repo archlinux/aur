@@ -1,6 +1,6 @@
 pkgbase = frostwire
 	pkgdesc = An easy to use cloud downloader, BitTorrent client
-	pkgver = 7.1.6
+	pkgver = 7.2.0
 	pkgrel = 1
 	url = https://www.frostwire.com
 	arch = any
@@ -11,9 +11,9 @@ pkgbase = frostwire
 	makedepends = java-environment
 	depends = bash
 	depends = java-runtime
-	source = git+https://github.com/frostwire/frostwire.git#tag=frostwire-desktop-7.1.6-build-339
+	source = git+https://github.com/frostwire/frostwire.git#tag=frostwire-desktop-7.2.0-build-340
 	source = frostwire.sh
-	sha256sums = 14066bd47f8e5a75cface2ed3ba2818dd2bc398f1a465a486e321a88331d05bc
+	sha256sums = feb0c038a4cc2728b9841210501cd178d68a6c9dd4a62953366165808f913da0
 	sha256sums = 40b5ba9e018022270c57b7cc7e11124b7829d2a50035dc07382e60409e2e0152
 
 pkgname = frostwire
