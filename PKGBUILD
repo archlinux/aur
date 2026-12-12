@@ -1,6 +1,6 @@
 # Maintainer: Chris Sutcliff <chris@sutcliff.me>
 pkgname=keychron-battery-dkms
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
 pkgdesc="HID driver for Keychron mouse battery reporting via power_supply subsystem"
 arch=('x86_64')
@@ -14,7 +14,7 @@ optdepends=('linux-headers: build the module against the Arch stock kernel'
 provides=('keychron-battery')
 conflicts=('keychron-battery')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('7656e36d383a7082272edf3de78b0aadc975806d067662e5a24f00160cd4798d')
+sha256sums=('8503cb1d25ff76c9fab80fb4c88c4491a909e23dbf9a2d4a56b7e16b927b943e')
 
 package() {
     local install_dir="${pkgdir}/usr/src/${pkgname%-dkms}-${pkgver}"
