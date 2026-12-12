@@ -4,7 +4,7 @@
 
 pkgname=libpamac-full
 _pkgname=libpamac
-pkgver=12.0.0
+pkgver=12.0.1
 pkgrel=1
 epoch=1
 pkgdesc='Library for Pamac package manager based on libalpm - flatpak and snap support enabled'
@@ -28,7 +28,7 @@ options=(!emptydirs)
 provides=($_pkgname)
 conflicts=('libpamac-aur' 'libpamac-flatpak' $_pkgname 'libpamac-full-dev')
 source=("git+${url}.git#tag=${pkgver}")
-sha256sums=('051e1101ef03b3ff161d6f934f49dfdc46e6661f6dfeabcc01879e189ee9979d')
+sha256sums=('c2cd792f5f0ca4147a5ee9675b7a72b9f1c38ea9b7808dec4833996556bf15aa')
 install='pamac.install'
 
 _srcdir="$_pkgname"
