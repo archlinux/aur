@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=RCAS
-_pkgver=1.38.0
+_pkgver=1.40.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -45,8 +45,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('8c08a45aa587c7e33806e434fc361777')
-b2sums=('b32bf4bee15538c819cde98bbed0b901b3ffb0a61f922dfffedaff5b296b7a330bdcdaf821701b25cc088b4fe7cb8169b80af820c4870f9aaedf0d10ad94cf00')
+md5sums=('cc3f7d460243835cea1b2acc00dcafd2')
+b2sums=('3c73d602c73fcb89b87884d80756eebb54f005eb71c35dcbdf7fae124c21b57e5b426f5d2dfce7e322856976e9520c22923b9683ff3bea4e7ab04ec06010a0cd')
 
 build() {
   mkdir build
