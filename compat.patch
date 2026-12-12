@@ -1,0 +1,77 @@
+--- a/lgmon3/src/keytext.c
++++ b/lgmon3/src/keytext.c
+@@ -37 +37,2 @@
+-#include <unistd.h>
++#include <unistd.h>
++#include <stdlib.h>
+--- a/lgmon3/src/cnijifnet2.c
++++ b/lgmon3/src/cnijifnet2.c
+@@ -92 +92 @@
+-int (*GET_PROTOCOL)(char *, size_t);
++extern int (*GET_PROTOCOL)(char *, size_t);
+@@ -765 +765,6 @@
+-		err = CNNET3_Read( chmpWriter, buffer, &bufferSize, &flag );
++		unsigned long chunk = bufferSize - total;
++		if (chunk == 0) {
++			result = CN_NET3_READ_DATA_FAIL;
++			goto EXIT;
++		}
++		err = CNNET3_Read(chmpWriter, buffer, &chunk, &flag);
+@@ -772,2 +777,6 @@
+-			total += bufferSize;
+-			buffer += bufferSize;
++			if (chunk > bufferSize - total) {
++				result = CN_NET3_READ_DATA_FAIL;
++				goto EXIT;
++			}
++			total += chunk;
++			buffer += chunk;
+--- a/lgmon3/src/cnijlgmon3.c
++++ b/lgmon3/src/cnijlgmon3.c
+@@ -929,2 +929,7 @@
+-			cmdBuffer_big = strncat(cmdBuffer_big, tmpBuffer_big, CN_READ_SIZE_BIG);
+-			sumsize += read_size;
++			if (read_size >= CN_READ_SIZE_BIG) {
++				err = CN_NET3_READ_DATA_FAIL;
++				goto onErr;
++			}
++			memcpy(cmdBuffer_big, tmpBuffer_big, read_size);
++			cmdBuffer_big[read_size] = 0;
++			sumsize = read_size;
+@@ -987 +992 @@
+-		if( supportID != '\0' ) {
++		if( *supportID != '\0' ) {
+@@ -1059 +1064 @@
+-						if( supportID != '\0' ){
++						if( *supportID != '\0' ){
+--- a/cmdtocanonij2/filter/cmdtocanonij.c
++++ b/cmdtocanonij2/filter/cmdtocanonij.c
+@@ -134 +134 @@
+-	char c[3];
++	char c[5];
+@@ -146 +146 @@
+-		fgets(&line_buffer[0], sizeof(line_buffer)-1, fp);
++		if (!fgets(line_buffer, sizeof(line_buffer) - 1, fp)) break;
+--- a/tocnpwg/src/main.c
++++ b/tocnpwg/src/main.c
+@@ -238 +238 @@
+-	lseek( (int)r->ctx, 0, SEEK_SET );
++	lseek( (int)(intptr_t)r->ctx, 0, SEEK_SET );
+@@ -240 +240 @@
+-		read_bytes = read( (int)r->ctx, p_data_buf, DATA_BUF_SIZE );
++		read_bytes = read( (int)(intptr_t)r->ctx, p_data_buf, DATA_BUF_SIZE );
+@@ -272 +272 @@
+-	return ( GetFileSize((int)r->ctx) );
++	return ( GetFileSize((int)(intptr_t)r->ctx) );
+@@ -940 +940 @@
+-	write( 1, &CNData, sizeof(CNDATA) );
++	if (write(1, &CNData, sizeof(CNData)) != sizeof(CNData)) goto onErr;
+@@ -943 +943 @@
+-	pwgRasterDump(outras);
++	if (pwgRasterDump(outras) != 0) goto onErr;
+@@ -1171,2 +1171,3 @@
+-			lseek( tmp_fd, read_top, SEEK_SET);
+-			read( tmp_fd, out_ptr, out_buf_size );
++			if (lseek(tmp_fd, read_top, SEEK_SET) < 0 ||
++			    read(tmp_fd, out_ptr, out_buf_size) != out_buf_size)
++				goto onErr3;

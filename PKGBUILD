@@ -2,36 +2,77 @@
 
 pkgname=cnijfilter2-g3010
 pkgver=5.60
-pkgrel=3
+pkgrel=4
 pkgdesc='Canon PIXMA G3010/G4010 printer driver (G3410, G3411, G3415, G3510, G3515, G4410, G4411, G4510, G4511)'
 arch=('i686' 'x86_64')
 url='https://th.canon/en/support/PIXMA%20G3010/model'
 license=('GPL-2.0-only' 'LicenseRef-Canon-IJ-Printer-Driver')
 # CUPS uses Ghostscript via gstoraster to feed PDF jobs to rastertocanonij.
-depends=('cups' 'ghostscript' 'glibc' 'libcups' 'libgcc' 'libstdc++' 'libusb' 'libxml2-legacy')
+depends=('cups' 'ghostscript' 'glibc' 'libcups' 'libgcc' 'libstdc++' 'libusb' 'libxml2')
 provides=("cnijfilter2=$pkgver")
-conflicts=('cnijfilter2')
-options=('!strip')
+conflicts=('cnijfilter2' 'cnijfilter2-g3010-bin')
 
-# Canon's Debian release is independent of pkgrel.
-_debver="$pkgver-1"
-# https://th.canon/en/support/0100948801
-source=("https://gdlp01.c-wss.com/gds/8/0100009488/01/cnijfilter2-${_debver}-deb.tar.gz")
-sha256sums=('d75344561828eb180f34d6fd2d5b1a05eb03aca31365896589b7fcbcb75ab985')
+_srcdir="cnijfilter2-source-$pkgver-1"
+# https://th.canon/en/support/0100949001
+source=("https://gdlp01.c-wss.com/gds/0/0100009490/01/$_srcdir.tar.gz"
+        'driver.mk'
+        'compat.patch')
+sha256sums=('187f986299ca9945397c72d30b735c216d115d91144502b937fe2850aa7cad40'
+            '079cf943a66cb3fb529d126f903fc9d3924f8bade7a60751bb0b490f37bdd9d8'
+            '9f98d54022e6ea6cf8507d7f064e6b46343c7f0bdec5bbd15cb68e3cfd97afc5')
+
+# Canon supplies only binaries for the four protocol libraries.
+if [[ $CARCH == x86_64 ]]; then
+  _libdir=com/libs_bin64
+elif [[ $CARCH == i686 ]]; then
+  _libdir=com/libs_bin32
+fi
+
+prepare() {
+  cd "$_srcdir" || return 1
+
+  # Normalize Canon's CRLF file before applying the GCC and buffer fixes.
+  sed -i 's/\r$//' lgmon3/src/cnijlgmon3.c
+  patch -Np1 -i "$srcdir/compat.patch"
+}
+
+build() {
+  cd "$_srcdir" || return 1
+  make -f ../driver.mk CANON_LIBDIR="$_libdir"
+
+  local po
+  for po in lgmon3/po/*.po; do
+    msgfmt "$po" -o "build/$(basename "$po" .po).mo"
+  done
+}
+
+check() {
+  cd "$_srcdir" || return 1
+  # CUPS checks for root-owned filters. Test the new files, even on a first install.
+  install -Dm755 -t build/test/usr/lib/cups/filter build/{cmdtocanonij2,cmdtocanonij3,rastertocanonij}
+  fakeroot cupstestppd -q -R "$PWD/build/test" ppd/*.ppd
+}
 
 package() {
-  local debarch
-  if [[ $CARCH == x86_64 ]]; then
-    debarch=amd64
-  elif [[ $CARCH == i686 ]]; then
-    debarch=i386
-  else
-    return 1
-  fi
+  cd "$_srcdir" || return 1
 
-  local deb="cnijfilter2-${_debver}-deb/packages/cnijfilter2_${_debver}_${debarch}.deb"
-  bsdtar -xOf "$deb" data.tar.gz | bsdtar -xf - --no-same-owner -C "$pkgdir" ./usr
+  install -Dm755 -t "$pkgdir/usr/bin" build/{cnijlgmon3,tocanonij,tocnpwg}
+  install -Dm755 -t "$pkgdir/usr/lib/cups/backend" build/cnijbe2
+  install -Dm755 -t "$pkgdir/usr/lib/cups/filter" build/{cmdtocanonij2,cmdtocanonij3,rastertocanonij}
+  install -Dm644 -t "$pkgdir/usr/lib" "$_libdir"/*.so.*
+  install -Dm644 -t "$pkgdir/usr/lib/bjlib2" com/ini/cnnet.ini
 
-  install -dm755 "$pkgdir/usr/share/licenses/$pkgname"
-  mv "$pkgdir/usr/share/doc/cnijfilter2"/LICENSE* "$pkgdir/usr/share/licenses/$pkgname/"
+  local filter mo lang
+  for filter in cmdtocanonij2 cmdtocanonij3; do
+    install -Dm644 -t "$pkgdir/usr/share/$filter" "$filter"/utilfiles/*.utl
+  done
+  install -Dm644 -t "$pkgdir/usr/share/cnijlgmon3" lgmon3/keytext/*.res
+  for mo in build/*.mo; do
+    lang=$(basename "$mo" .mo)
+    install -Dm644 "$mo" "$pkgdir/usr/share/locale/$lang/LC_MESSAGES/cnijlgmon3.mo"
+  done
+
+  install -Dm644 -t "$pkgdir/usr/share/ppd" ppd/*.ppd
+  install -Dm644 -t "$pkgdir/usr/share/doc/cnijfilter2" lproptions/*.txt
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" doc/LICENSE*.txt
 }

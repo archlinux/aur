@@ -1,7 +1,7 @@
 pkgbase = cnijfilter2-g3010
 	pkgdesc = Canon PIXMA G3010/G4010 printer driver (G3410, G3411, G3415, G3510, G3515, G4410, G4411, G4510, G4511)
 	pkgver = 5.60
-	pkgrel = 3
+	pkgrel = 4
 	url = https://th.canon/en/support/PIXMA%20G3010/model
 	arch = i686
 	arch = x86_64
@@ -14,11 +14,15 @@ pkgbase = cnijfilter2-g3010
 	depends = libgcc
 	depends = libstdc++
 	depends = libusb
-	depends = libxml2-legacy
+	depends = libxml2
 	provides = cnijfilter2=5.60
 	conflicts = cnijfilter2
-	options = !strip
-	source = https://gdlp01.c-wss.com/gds/8/0100009488/01/cnijfilter2-5.60-1-deb.tar.gz
-	sha256sums = d75344561828eb180f34d6fd2d5b1a05eb03aca31365896589b7fcbcb75ab985
+	conflicts = cnijfilter2-g3010-bin
+	source = https://gdlp01.c-wss.com/gds/0/0100009490/01/cnijfilter2-source-5.60-1.tar.gz
+	source = driver.mk
+	source = compat.patch
+	sha256sums = 187f986299ca9945397c72d30b735c216d115d91144502b937fe2850aa7cad40
+	sha256sums = 079cf943a66cb3fb529d126f903fc9d3924f8bade7a60751bb0b490f37bdd9d8
+	sha256sums = 9f98d54022e6ea6cf8507d7f064e6b46343c7f0bdec5bbd15cb68e3cfd97afc5
 
 pkgname = cnijfilter2-g3010
