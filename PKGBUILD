@@ -1,7 +1,7 @@
 # Maintainer: theorangeguo
 # Packaging Repo: https://github.com/theorangeguo/aur-packages/tree/main/packages/cpa-usage-keeper-bin
 pkgname=cpa-usage-keeper-bin
-pkgver=2.2.1
+pkgver=2.2.2
 pkgrel=1
 pkgdesc=Standalone\ CLIProxyAPI\ usage\ persistence\ and\ dashboard\ service
 arch=(x86_64 aarch64 )
@@ -19,10 +19,10 @@ install=cpa-usage-keeper-bin.install
 source=(cpa-usage-keeper.env.example cpa-usage-keeper.service )
 sha256sums=('484bf3aeb083742ecd5116d29d5c7aa73290da64c386ac46a530c7033ad68ac8'
             '181e37963e289946319ec014253d5cb9a4d6c540d0b0c2d8215e4695811e06c0')
-sha256sums_x86_64=('4bca3ead351d42b2c1f21deffd2573388b703890000cfa42e4aeb36f3ec8225f')
-sha256sums_aarch64=('c4f3db1e1a960b7eabd465c411212a50de54fae9c8e5e847fa8588efccc3445c')
-source_x86_64=(cpa-usage-keeper-bin-2.2.1-x86_64.tar.gz::https://github.com/Willxup/cpa-usage-keeper/releases/download/v2.2.1/cpa-usage-keeper_v2.2.1_linux_amd64.tar.gz )
-source_aarch64=(cpa-usage-keeper-bin-2.2.1-aarch64.tar.gz::https://github.com/Willxup/cpa-usage-keeper/releases/download/v2.2.1/cpa-usage-keeper_v2.2.1_linux_arm64.tar.gz )
+sha256sums_x86_64=('7fc03f037416ea1451fbb57537450f27e42f8b39d293d39162d761deb44d2a5b')
+sha256sums_aarch64=('eb37f4e6c8d22dd7f4001c3de2ccd8e6d9f761ab1211fc4a1118e142e0506f3d')
+source_x86_64=(cpa-usage-keeper-bin-2.2.2-x86_64.tar.gz::https://github.com/Willxup/cpa-usage-keeper/releases/download/v2.2.2/cpa-usage-keeper_v2.2.2_linux_amd64.tar.gz )
+source_aarch64=(cpa-usage-keeper-bin-2.2.2-aarch64.tar.gz::https://github.com/Willxup/cpa-usage-keeper/releases/download/v2.2.2/cpa-usage-keeper_v2.2.2_linux_arm64.tar.gz )
 
 _binary_source_path=\*/cpa-usage-keeper
 _install_bin_path=/usr/bin/cpa-usage-keeper
