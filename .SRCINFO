@@ -1,6 +1,6 @@
 pkgbase = servo-bin
 	pkgdesc = A prototype web browser engine written in the Rust language
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://servo.org
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = servo-bin
 	depends = zlib
 	provides = servo
 	conflicts = servo
-	source = servo-bin-0.8.0.tar.gz::https://github.com/servo/servo/releases/download/v0.8.0/servo-x86_64-linux-gnu.tar.gz
-	sha256sums = 02a78892746e69bc39d471da2bb012fd8ce228e464cda5a017334d0e88c61de1
+	source = servo-bin-0.9.0.tar.gz::https://github.com/servo/servo/releases/download/v0.9.0/servo-x86_64-linux-gnu.tar.gz
+	sha256sums = c4426acafa27794883e852bda70a68abf04e26dbe1ffe8d8099571bba3bac9ab
 
 pkgname = servo-bin
