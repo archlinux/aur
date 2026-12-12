@@ -1,0 +1,24 @@
+diff --git a/app/tsconfig.json b/app/tsconfig.json
+index 6406387..db5b3ce 100644
+--- a/app/tsconfig.json
++++ b/app/tsconfig.json
+@@ -8,6 +8,7 @@
+     "experimentalDecorators": true,
+     "module": "commonjs",
+     "target": "es2015",
++    "skipLibCheck": true,
+     "types": [
+       "node"
+     ],
+diff --git a/app/tsconfig.prod.json b/app/tsconfig.prod.json
+index c3f3d28..1d7c403 100644
+--- a/app/tsconfig.prod.json
++++ b/app/tsconfig.prod.json
+@@ -7,6 +7,7 @@
+     "experimentalDecorators": true,
+     "module": "commonjs",
+     "target": "es2015",
++    "skipLibCheck": true,
+     "types": [
+       "node"
+     ],
