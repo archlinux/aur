@@ -4,7 +4,7 @@ _pkgname=affyPLM
 _pkgver=1.90.0
 pkgname=r-${_pkgname,,}
 pkgver=1.90.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Methods for fitting probe-level models'
 arch=('x86_64')
 url="https://bioconductor.org/packages/${_pkgname}"
@@ -16,7 +16,6 @@ depends=(
   r-biocgenerics
   r-gcrma
   r-preprocesscore
-  r-zlibbioc
 )
 optdepends=(
   r-affydata
