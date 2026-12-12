@@ -1,0 +1,15 @@
+pkgbase = hatter-icon-theme-bin
+	pkgdesc = Rounded-square icon theme for GNOME with colour and Yaru variants
+	pkgver = 4.3
+	pkgrel = 1
+	url = https://github.com/Mibea/Hatter
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = rsync
+	depends = gtk-update-icon-cache
+	depends = hicolor-icon-theme
+	optdepends = adwaita-icon-theme: fallback icons inherited by the base theme (Inherits=Adwaita,hicolor)
+	source = Hatter-4.3.tar.gz::https://github.com/Mibea/Hatter/archive/refs/tags/V4.3.tar.gz
+	sha256sums = e990efd55eef7d53723bb6c2661744bccd24d5df46ce75c2d7e74e71c139870f
+
+pkgname = hatter-icon-theme-bin
