@@ -3,7 +3,7 @@
 # Contributor: articpenguin <julia.schweinz at mailfence dot com>
 
 _pkgname=argparse
-_pkgver=2.3.1
+_pkgver=2.3.3
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -26,15 +26,8 @@ optdepends=(
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('5b410d180316d945aba03f744fccc904')
-b2sums=('83babf79a34f83d7dd948f4b0bdf29cfd3f6574d654fd696ee7a802963070988fe634ea804115eb5308f5e31b19c347eaa9aa132168efc043d78a0ea4547a1e7')
-
-prepare() {
-  # fix tests
-  sed -e 's/test-argparse.R/run-all.R/' \
-      -e 's/usage: PROGRAM/usage: run-all.R/' \
-      -i "$_pkgname/tests/testthat/test-argparse.R"
-}
+md5sums=('43f50b7d10aab0c43d0498a53eb2d911')
+b2sums=('24d336181359c6849436b707a8dd2fb5f208afb16bafb521425dacc0b254b6ec3ce7cf91c1838c8375395e05683e9603f8a67f2d0e8b492b1278661e09032346')
 
 build() {
   mkdir build
@@ -43,7 +36,7 @@ build() {
 
 check() {
   cd "$_pkgname/tests"
-  R_LIBS="$srcdir/build" NOT_CRAN=true Rscript --vanilla run-all.R
+  R_LIBS="$srcdir/build" NOT_CRAN=true R --vanilla -s -f run-all.R
 }
 
 package() {

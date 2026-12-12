@@ -1,6 +1,6 @@
 pkgbase = r-argparse
 	pkgdesc = Command Line Optional and Positional Argument Parser
-	pkgver = 2.3.1
+	pkgver = 2.3.3
 	pkgrel = 1
 	url = https://cran.r-project.org/package=argparse
 	arch = any
@@ -13,8 +13,8 @@ pkgbase = r-argparse
 	optdepends = r-knitr
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://cran.r-project.org/src/contrib/argparse_2.3.1.tar.gz
-	md5sums = 5b410d180316d945aba03f744fccc904
-	b2sums = 83babf79a34f83d7dd948f4b0bdf29cfd3f6574d654fd696ee7a802963070988fe634ea804115eb5308f5e31b19c347eaa9aa132168efc043d78a0ea4547a1e7
+	source = https://cran.r-project.org/src/contrib/argparse_2.3.3.tar.gz
+	md5sums = 43f50b7d10aab0c43d0498a53eb2d911
+	b2sums = 24d336181359c6849436b707a8dd2fb5f208afb16bafb521425dacc0b254b6ec3ce7cf91c1838c8375395e05683e9603f8a67f2d0e8b492b1278661e09032346
 
 pkgname = r-argparse
