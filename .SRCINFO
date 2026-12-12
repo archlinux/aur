@@ -1,0 +1,22 @@
+pkgbase = open-video-enhancer-bin
+	pkgdesc = Enhance old film, VHS and DV movies while keeping their original character
+	pkgver = 1.10.0+16
+	pkgrel = 1
+	url = https://openvideoenhancer.org
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = gcc-libs
+	depends = gtk3
+	depends = libglvnd
+	depends = vulkan-icd-loader
+	provides = open-video-enhancer
+	conflicts = open-video-enhancer
+	options = !strip
+	options = !debug
+	source = Open-Video-Enhancer-1.10.0-linux-x64.tar.gz::https://github.com/spydon/open_video_enhancer/releases/download/v1.10.0%2B16/Open-Video-Enhancer-1.10.0-linux-x64.tar.gz
+	source = LICENSE
+	sha256sums = 65167d19d52aac3b0bfc37930bea8340548bc6d6eed617624e9cd5b40b4e84ed
+	sha256sums = 7e2b8ef58f4a710f8956bea86a0964b572553d22d922ba34227d7f6b21ca173c
+
+pkgname = open-video-enhancer-bin
