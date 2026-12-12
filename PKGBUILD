@@ -2,7 +2,7 @@
 
 pkgname=codeaf-bin
 _pkgname=codeaf
-pkgver=0.8.4
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Open-source software factory for open models"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${_pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/agent-
 source_x86_64=("${_pkgname}-${pkgver}-x86_64::${_dl}/codeaf-linux-amd64")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64::${_dl}/codeaf-linux-arm64")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('0af6241aa8822be7ed97c9cf14b302393ff0dbac481a74c213cceba94f2a4315')
-sha256sums_aarch64=('bf4c485c77d98a40c7163e9ccdd452d3c06065491d9b045f4e83fad4df13a39e')
+sha256sums_x86_64=('33c288fd2b2c97415b36cd2a0403ee3f84c449465374d95953f70e99a2f3fe6e')
+sha256sums_aarch64=('fbb6b56111c297d3fea74e8efa9efbefd3b417b2dd354be9e5857ee3859220f8')
 
 package() {
   install -Dm755 "${_pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/codeaf"
