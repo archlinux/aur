@@ -3,7 +3,7 @@
 _pkgauthor='charles-001'
 _pkgname='dolphie'
 pkgname=${_pkgname}
-pkgver=6.18.0
+pkgver=6.18.1
 pkgrel=1
 pkgdesc="Your single pane of glass for real-time analytics into MySQL/MariaDB & ProxySQL"
 
@@ -23,7 +23,7 @@ depends=('python' 'python-sqlparse' 'python-pygments' 'python-pymysql' 'python-p
 
 # source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('6a97128516d0a0abc25dae4c2ade77fe15c73b0968e10132412d0cfcee151393')
+sha256sums=('e0d4ff8ad40e73c233967a8b386742d7cc007e3bff587750229364f65c8645fa')
 
 build() {
     cd "${srcdir}/${_pypi_package}-${_pypi_version}/"

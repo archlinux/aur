@@ -1,6 +1,6 @@
 pkgbase = dolphie
 	pkgdesc = Your single pane of glass for real-time analytics into MySQL/MariaDB & ProxySQL
-	pkgver = 6.18.0
+	pkgver = 6.18.1
 	pkgrel = 1
 	url = https://github.com/charles-001/dolphie
 	arch = any
@@ -26,7 +26,7 @@ pkgbase = dolphie
 	depends = python-packaging
 	depends = python-myloginpath
 	provides = dolphie
-	source = dolphie-6.18.0.tar.gz::https://github.com/charles-001/dolphie/archive/refs/tags/6.18.0.tar.gz
-	sha256sums = 6a97128516d0a0abc25dae4c2ade77fe15c73b0968e10132412d0cfcee151393
+	source = dolphie-6.18.1.tar.gz::https://github.com/charles-001/dolphie/archive/refs/tags/6.18.1.tar.gz
+	sha256sums = e0d4ff8ad40e73c233967a8b386742d7cc007e3bff587750229364f65c8645fa
 
 pkgname = dolphie
