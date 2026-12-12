@@ -1,6 +1,6 @@
 pkgbase = chibi-cli-git
 	pkgdesc = Chibi for AniList - Git but for your anime lists (upstream Git).
-	pkgver = 0.0.0.r8.ge8b6904
+	pkgver = 2.0.0.r0.g0bf5a22
 	pkgrel = 1
 	url = https://chibi-cli.pages.dev/
 	arch = x86_64
