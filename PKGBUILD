@@ -1,6 +1,6 @@
 # Maintainer: Omni <team@omni.dev>
 pkgname=omnidotdev-run-cli-bin
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Self-hosting made simple (pre-built)"
 arch=('x86_64')
@@ -16,5 +16,5 @@ package() {
   install -Dm755 "run" "$pkgdir/usr/bin/run"
   install -Dm644 "$pkgname-$pkgver-LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
-sha256sums=('5d78ef84f3bae046af79a43b9e2f79a84e11e8b2fa47bd091e19ae20980fb766'
+sha256sums=('f2ebbe9c9670684e5ede7944925c233890db920c0e9b89e5367986172df1668e'
             '64d90764a9baac9d5f0797d6d9a7dfb26823396df09c872557e971cf76cc0a92')
