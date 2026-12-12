@@ -1,6 +1,6 @@
 pkgbase = octet-bin
 	pkgdesc = Fast, extensible coding agent with multimodal inputs
-	pkgver = 0.10.8
+	pkgver = 0.10.9
 	pkgrel = 1
 	url = https://github.com/skaft-software/octet
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = octet-bin
 	provides = octet
 	conflicts = octet
 	options = !debug
-	source_x86_64 = octet-bin-0.10.8-x86_64.tgz::https://github.com/skaft-software/octet/releases/download/v0.10.8/octet-linux-x64-gnu-0.10.8.tgz
-	sha256sums_x86_64 = 6c178f198baa6b416722bfba50ff48ec80fa015a0d3d1d75ee2490160e7dac9b
+	source_x86_64 = octet-bin-0.10.9-x86_64.tgz::https://github.com/skaft-software/octet/releases/download/v0.10.9/octet-linux-x64-gnu-0.10.9.tgz
+	sha256sums_x86_64 = da1411ca287c7c04c9a2109678f3b501e0552b0795b2dec4021d81e88543df0f
 
 pkgname = octet-bin
