@@ -1,6 +1,6 @@
 pkgbase = r-skewr
 	pkgdesc = Visualize Intensities Produced by Illumina's Human Methylation 450k BeadChip
-	pkgver = 1.44.0
+	pkgver = 1.46.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/skewr
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = r-skewr
 	optdepends = r-geoquery
 	optdepends = r-knitr
 	optdepends = r-minfidata
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/skewr_1.44.0.tar.gz
-	sha256sums = a1dbd1ea632b22ab1d6593af3774bebf4acfd524e7273a44d866560f920351f5
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/skewr_1.46.0.tar.gz
+	sha256sums = 671ee1b1a4e2ae55b9a813edc691d3829bd5d332471ad15d0015a0e75c671576
 
 pkgname = r-skewr
