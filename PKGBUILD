@@ -1,6 +1,6 @@
 # Maintainer: Kostiantyn Kushnir <chpock@gmail.com>
 pkgname=openusage-cli
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Local daemon and CLI for AI provider usage/quota via CrossUsage plugins"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ optdepends=('opencode: AI assistant integration')
 provides=("$pkgname=$pkgver")
 conflicts=('openusage-cli-git')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/chpock/openusage-cli/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d42227aa4447dc8b7f00b6bb06f45eeaa339da8cbc4d15efc269b1dcef994fdc')
+sha256sums=('dcfe3611d35075d214e86fbffc8c3336ecf00f54fd484342bb3845c09db6c470')
 
 build() {
     cd "$pkgname-$pkgver"
