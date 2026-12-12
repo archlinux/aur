@@ -130,7 +130,6 @@ source=(
     'frontend-runtime-inventory.ts'
     'frontend-vite.config.ts'
     'arch-torchvision-pair.patch'
-    'monitor-grid-edit-wash.patch'
     'optional-hub-kernels.patch'
     'frontend-source-build.py'
     'frontend-sources.json'
@@ -204,7 +203,6 @@ sha256sums=(
     '25fd9c2f251904b0ff5547c3b6023b22295028ebb33d436f2070dc395965fe1a'
     '7a6a453af08875e984ef1addb673122b0232bf3979c282435a96111e1183aa3f'
     '6f76ab18ae09ee637f89058bedafcf3c031f31e289922e78e23d83af9c3b4fba'
-    '1c0cfef974faf3db48bd22559e90573202d28585219cda21e62852dbd19cb933'
     'ded5f5458d2878726ff91831b759898777833726cec4fe7a39965e74a706d403'
     'debc17c2303d34335471c44abce2314c271a3a26bbfa61a665c84e83cbb7005e'
     '4123d9e19553658e388a25e2377b4405dba4a80c98278c05da86977c19bb1f39'
@@ -281,7 +279,6 @@ prepare() {
     printf '%s  %s\n' 'bbfff7584a71e1775f8aef0a20efb983adcf70b8f1bf9376206c648f509e194d' "$srcdir/docs-ui-swagger-package-lock.json" | sha256sum -c -
     cd "$_source"
     patch -Np1 --fuzz=0 -i "$srcdir/arch-torchvision-pair.patch"
-    patch -Np1 --fuzz=0 -i "$srcdir/monitor-grid-edit-wash.patch"
     patch -Np1 --fuzz=0 -i "$srcdir/optional-hub-kernels.patch"
     # TRL 0.28 exposes both a deprecated GKD shim and the experimental class.
     # Patch the actual class before the legacy walk can patch only its config.
