@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=xcms
-_pkgver=4.10.1
+_pkgver=4.12.0
 pkgname=r-${_pkgname,,}
-pkgver=4.10.1
+pkgver=4.12.0
 pkgrel=1
 pkgdesc='LC-MS and GC-MS Data Analysis'
 arch=('x86_64')
@@ -14,6 +14,7 @@ depends=(
   r-biobase
   r-biocgenerics
   r-biocparallel
+  r-chromatograms
   r-data.table
   r-iranges
   r-massspecwavelet
@@ -49,7 +50,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('fc2ae5ea496fcc425757b262f36379c729be26ef100fc26ca5cfde41d172d0f9')
+sha256sums=('304d0bc91b36562e01cef775029bd25055f6756f6c584eacef3411c5721285b4')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
