@@ -1,6 +1,6 @@
 pkgbase = dispofold-bin
 	pkgdesc = Dienstplanung für Leitstellen: Dienstplan, Wünsche, Abwesenheiten und automatische Planung (Desktop-Programm)
-	pkgver = 0.47.0
+	pkgver = 0.48.0
 	pkgrel = 1
 	url = https://github.com/mschabhuettl/dispofold
 	arch = x86_64
@@ -25,9 +25,9 @@ pkgbase = dispofold-bin
 	conflicts = dispofold
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/mschabhuettl/dispofold/releases/download/v0.47.0/Dispofold-0.47.0-linux-amd64.deb
-	sha256sums_x86_64 = 669e22ca9487069c38ecdf4da5a4a49c6b4f0f1c9a8275015eaf8216eb36e0fc
-	source_aarch64 = https://github.com/mschabhuettl/dispofold/releases/download/v0.47.0/Dispofold-0.47.0-linux-arm64.deb
-	sha256sums_aarch64 = 25d04a40be2f9567a097d36490f620cd11fb34899ae7ec679a25b3ccf71cd724
+	source_x86_64 = https://github.com/mschabhuettl/dispofold/releases/download/v0.48.0/Dispofold-0.48.0-linux-amd64.deb
+	sha256sums_x86_64 = 60c4fde3588c8cd0060db07c8b69a7409c906521dd2bfc98b99b735a887d7b36
+	source_aarch64 = https://github.com/mschabhuettl/dispofold/releases/download/v0.48.0/Dispofold-0.48.0-linux-arm64.deb
+	sha256sums_aarch64 = 9568f93c95581f47a9fa5fa282331c3bfa1775ecf8e070b6c58677b7acd2e153
 
 pkgname = dispofold-bin
