@@ -4,8 +4,6 @@
 _archsuffix='-tinygo'
 source PKGBUILD
 unset source_riscv64
-# 1.3.118 has no linux-386 TinyGo build (kcp-go batch uses assembly). Restore i686 next release.
-unset source_i686 sha256sums_i686
 pkgname=skywire-tinygo-bin
 pkgdesc="Skywire built with TinyGo (experimental). Skycoin.com"
 conflicts=('skywire' 'skywire-bin')
@@ -30,11 +28,11 @@ sha256sums=('40c80ccce9e89ae559050b943be1f09d905476c614a72d74fac2a58c821ac058'
             'c78f1404b73181334da4c7bf973f757967f70f5353fa41c970167af3d56ba09f'
             '60cd97d7ff821f793de68f38aad4468fc83fcddf31449397227d16a746cc8a92'
             '2f1511abbd2b42f4bfebf2a872295de5992fe98d81163ac9ab7744d61608af5e')
-sha256sums_i686=('4fa6fa21f535d93ec737c64a2fa4da37a502eadef1a263cffb50536d97b25c80')
-sha256sums_x86_64=('8ccf91c3fbdbc172554acd018a820f6c96bd7b0b014020411d57e2d18a929526')
-sha256sums_aarch64=('36660fd47a3c94eb09b9cc354d55792b817d851278996ac4e49dd173f7fbbb68')
-sha256sums_armv8=('36660fd47a3c94eb09b9cc354d55792b817d851278996ac4e49dd173f7fbbb68')
-sha256sums_armv7=('8c4d81a4ea1d16265947eb768faeca1f5a9dffc45e2adb5e87ed1f62a7a15c3e')
-sha256sums_armv7l=('8c4d81a4ea1d16265947eb768faeca1f5a9dffc45e2adb5e87ed1f62a7a15c3e')
-sha256sums_armv7h=('8c4d81a4ea1d16265947eb768faeca1f5a9dffc45e2adb5e87ed1f62a7a15c3e')
-sha256sums_arm=('ca5f77e3f527fdcc87b7424a6156cc1569825451115fec34c8a747f1d32eafe6')
+sha256sums_i686=('f5abfde0f70b1db653267b0f1beec0885d7c0090db03f557ded590e7f1e8d09e')
+sha256sums_x86_64=('94cb69b0639cee632ce5d2df65d2206429625b1070d96f0869e1a0b419a2c57d')
+sha256sums_aarch64=('b75a78dabd3010e654860f1c5794ce80328739c07886ba6b177f99c102636782')
+sha256sums_armv8=('b75a78dabd3010e654860f1c5794ce80328739c07886ba6b177f99c102636782')
+sha256sums_armv7=('00eaf28e941b2120867d8a552773c6043051053afa6499d41c9c6d42bbb3d54a')
+sha256sums_armv7l=('00eaf28e941b2120867d8a552773c6043051053afa6499d41c9c6d42bbb3d54a')
+sha256sums_armv7h=('00eaf28e941b2120867d8a552773c6043051053afa6499d41c9c6d42bbb3d54a')
+sha256sums_arm=('983c9ec4123dba07860e4a363bf6127515626e23eb1045cb708d9ca2e2a1f249')

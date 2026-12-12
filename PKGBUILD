@@ -3,7 +3,7 @@ pkgname=skywire-bin
 _pkgname=${pkgname/-bin/}
 _githuborg=skycoin
 pkgdesc="Skywire: Building a new Internet. Skycoin.com"
-pkgver='1.3.118'
+pkgver='1.3.119'
 pkgrel='1'
 _rc=''
 #_rc='-pr1'
@@ -71,14 +71,14 @@ sha256sums=('40c80ccce9e89ae559050b943be1f09d905476c614a72d74fac2a58c821ac058'
             'c78f1404b73181334da4c7bf973f757967f70f5353fa41c970167af3d56ba09f'
             '60cd97d7ff821f793de68f38aad4468fc83fcddf31449397227d16a746cc8a92'
             '2f1511abbd2b42f4bfebf2a872295de5992fe98d81163ac9ab7744d61608af5e')
-sha256sums_i686=('51c621697a0dc053ce8926aca932d3ec08b16d554eecc53fbdae460a854b2440')
-sha256sums_x86_64=('743c089524fd49be0edb0a2fbb4511bc7869ea50bd5ee675ff3ca6f9d3f3a163')
-sha256sums_aarch64=('4e621af18540cb081823048e8d7dfcf9cf528468f49d20dd5ab039dd503203f5')
-sha256sums_armv8=('4e621af18540cb081823048e8d7dfcf9cf528468f49d20dd5ab039dd503203f5')
-sha256sums_armv7=('555991bed3b2899d5b920d3df1de27dd1f728517fa074d8e9de57e9ac630c531')
-sha256sums_armv7l=('555991bed3b2899d5b920d3df1de27dd1f728517fa074d8e9de57e9ac630c531')
-sha256sums_armv7h=('555991bed3b2899d5b920d3df1de27dd1f728517fa074d8e9de57e9ac630c531')
-sha256sums_arm=('a1700a7c4d3d56bb3ec45219236d6267dfae8a4ebd973c7ea1a7714d52a336b7')
+sha256sums_i686=('38b9eba4d894e3adf16fc29eb49281cc7f39d6dfbb0587397448f266b80b6a69')
+sha256sums_x86_64=('e69c441a4b8c58be18724c7c3ff64f075340d507fdcca218c5f207e04c3affe2')
+sha256sums_aarch64=('377abed95bf68f5af739f71c89865fdad7a37faf5310b79856b5bda8c42374d1')
+sha256sums_armv8=('377abed95bf68f5af739f71c89865fdad7a37faf5310b79856b5bda8c42374d1')
+sha256sums_armv7=('dd019d30ed2bd9e8d24a53127178c24548efe221fc161906934982c5d623619b')
+sha256sums_armv7l=('dd019d30ed2bd9e8d24a53127178c24548efe221fc161906934982c5d623619b')
+sha256sums_armv7h=('dd019d30ed2bd9e8d24a53127178c24548efe221fc161906934982c5d623619b')
+sha256sums_arm=('3b4306216d7f3320f4682d5c613b2cb6491b88c77a4db0735ebfb1a33eede926')
 _binarchive=("${_pkgname}-${_tag_ver}-linux")
 _release_url=("${url}/releases/download/${_tag_ver}/${_binarchive}")
 source_x86_64=("${_release_url}-amd64${_archsuffix}.tar.xz")
