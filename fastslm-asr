@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+# Maintainer: lucas007 <lucaszhou007@163.com>
+"""Clippy-simple ASR CLI for the fastslm-rocm-git AUR package.
+
+Usage:
+    fastslm-asr AUDIO [AUDIO ...]        # transcribe one or more files
+    fastslm-asr --task ssum AUDIO        # speech summarisation
+    fastslm-asr --sample                 # transcribe the bundled sample
+
+Weights are downloaded automatically on first use into $HF_HOME.
+"""
+
+import argparse
+import sys
+
+from fastslm_loader import DEFAULT_REPO, FastSLMInference
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="fastslm-asr", description="FastSLM speech recognition (ROCm)")
+    p.add_argument("audio", nargs="*", help="audio file(s) to transcribe")
+    p.add_argument("--task", default="asr", choices=["asr", "ast", "ssum", "sqqa"],
+                   help="task token (default: asr)")
+    p.add_argument("--repo", default=DEFAULT_REPO, help="Hugging Face repo id")
+    p.add_argument("--max-tokens", type=int, default=256, help="max new tokens (default: 256)")
+    p.add_argument("--sample", action="store_true", help="transcribe the bundled English sample")
+    p.add_argument("-v", "--verbose", action="store_true", help="show loading progress")
+    args = p.parse_args(argv)
+
+    files = list(args.audio)
+    if args.sample:
+        files.append("/usr/share/fastslm-rocm-git/sample_audio/English_audio.flac")
+    if not files:
+        p.error("provide at least one audio file (or use --sample)")
+
+    try:
+        asr = FastSLMInference(repo=args.repo, verbose=args.verbose)
+    except Exception as exc:
+        print(f"fastslm-asr: failed to load model: {exc}", file=sys.stderr)
+        return 1
+
+    rc = 0
+    for path in files:
+        try:
+            text = asr.transcribe(path, task=args.task, max_new_tokens=args.max_tokens)
+        except Exception as exc:
+            print(f"fastslm-asr: {path}: {exc}", file=sys.stderr)
+            rc = 1
+            continue
+        if len(files) > 1:
+            print(f"=== {path} ===")
+        print(text)
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())
