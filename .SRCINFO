@@ -1,0 +1,27 @@
+pkgbase = fenriz-maintenance-bin
+	pkgdesc = System updates and maintenance for Arch Linux (Binary Release)
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/zackb/fenriz
+	arch = x86_64
+	license = MIT
+	depends = gtk4
+	depends = glib2
+	depends = json-glib
+	depends = libsoup3
+	depends = pacman
+	depends = flatpak
+	depends = fwupd
+	depends = polkit
+	optdepends = git: AUR updates
+	optdepends = base-devel: AUR updates
+	optdepends = pacman-contrib: merge config files
+	optdepends = sudo: merge config files
+	optdepends = fenriz-bar: indicator on the bar
+	provides = fenriz-maintenance
+	conflicts = fenriz-maintenance
+	conflicts = fenriz-maintenance-git
+	source = https://github.com/zackb/fenriz/releases/download/v0.2.0/fenriz-maintenance-0.2.0.tar.gz
+	sha256sums = c78dd0ab206fbc7d079b328a8a85cc24197f9c3248786f674d64a0bcfaf48c46
+
+pkgname = fenriz-maintenance-bin
