@@ -1,4 +1,4 @@
-# Maintainer: Joel Tony <github at jaytau dot com>
+# Contributor: Joel Tony <github at jaytau dot com>
 
 pkgname=turnstone-bin
 _pkgname=turnstone
