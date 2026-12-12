@@ -2,7 +2,7 @@
 # Maintainer: Justin Kromlinger <hashworks@archlinux.org>
 
 pkgname="shlink"
-pkgver=5.1.9
+pkgver=5.2.0
 pkgrel=1
 _phpver=8.5
 pkgdesc="The definitive self-hosted URL shortener"
@@ -18,7 +18,7 @@ optdepends=("mariadb: database"
             "apache: web server"
             "nginx: web server")
 source=("https://github.com/shlinkio/shlink/releases/download/v${pkgver}/${pkgname}${pkgver}_php${_phpver}_dist.zip")
-b2sums=('3dea0f7dc69e1762d094b2d1cb0da2470dfb157e5623d2df412f2873742e845a668429631aa388f842939a619bd18eed20888f8b5c2414075be981370d3c48fc')
+b2sums=('4ff886d2efcc9864e87940ef0b36b06dd5c36a6f5352faa63b863092da83425ebb49ab8e3286c61d4bf074b9a1f24138a4a69c95acba86e455027e51ed900601')
 install="$pkgname.install"
 options=("!strip")
 backup=("etc/webapps/shlink/generated_config.php")
