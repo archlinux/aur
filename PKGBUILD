@@ -6,8 +6,8 @@
 # Contributor: gue5t <gue5t@aur.archlinux.org>
 _base=Mastodon.py
 pkgname=python-mastodon
-pkgver=2.3.3
-pkgrel=2
+pkgver=2.4.0
+pkgrel=1
 pkgdesc="Python wrapper for the Mastodon API"
 arch=(any)
 url="https://github.com/halcy/${_base}"
@@ -22,13 +22,11 @@ optdepends=(
   'python-magic: use libmagic for file type identification'
 )
 checkdepends=(
-    python-pytest-runner
     python-pytest-cov
     python-vcrpy
     python-pytest-recording
     python-pytest-mock
     python-requests-mock
-    python-pytz
 
     python-cryptography
     python-graphemeu
@@ -37,7 +35,7 @@ checkdepends=(
     python-magic
 )
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('0036509e27ef7cca9942c39af1b0a2a75c6e1f0a3b5483b7730f4fc867a4f09ec7b5e17452ff91615a84ca2afa9f60b01a43e4436090389ba5d3d9c20596254b')
+sha512sums=('5ecdc4325922ed13e108e959a3e18604be63c545a8d4be7fab73c49a950ec01325bdf50e4b13d137dbab33e842a387ed8610a10742814418ec1ad6f78cb262cc')
 
 build() {
   cd ${_base}-${pkgver}
