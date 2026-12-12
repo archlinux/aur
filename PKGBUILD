@@ -2,9 +2,9 @@
 # Written by bin/package-manifests in https://github.com/panelab/a1edit; the release job pushes it here.
 
 pkgname=a1edit-bin
-pkgver=0.0.1beta
+pkgver=0.0.2beta
 pkgrel=1
-_tag=0.0.1-beta
+_tag=0.0.2-beta
 pkgdesc='GPU-rendered non-linear video editor with a multitrack timeline, color grading and an audio mixer'
 arch=('x86_64' 'aarch64')
 url='https://github.com/panelab/a1edit'
@@ -20,8 +20,8 @@ conflicts=('a1edit')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$_tag/a1edit_${_tag}_amd64.deb")
 source_aarch64=("$url/releases/download/v$_tag/a1edit_${_tag}_arm64.deb")
-sha256sums_x86_64=('aee4c57f47a27b6dbee7ef714d6b86eb10dd1f172a1b47107e033afba75e3d1d')
-sha256sums_aarch64=('b1356b584f609aa55b59d87ee36532235f91a9379203a3888fcc54b30a0f1bf9')
+sha256sums_x86_64=('c6557c9261841315724737e5158f330616d27b7d2d19c08eaff1d0ecaa582593')
+sha256sums_aarch64=('0da51b93564f18519a7a972ea4e3e8eddb6ba1645ff7f4f25101c65aae2518b3')
 noextract=("a1edit_${_tag}_amd64.deb" "a1edit_${_tag}_arm64.deb")
 
 package() {

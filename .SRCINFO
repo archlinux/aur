@@ -1,6 +1,6 @@
 pkgbase = a1edit-bin
 	pkgdesc = GPU-rendered non-linear video editor with a multitrack timeline, color grading and an audio mixer
-	pkgver = 0.0.1beta
+	pkgver = 0.0.2beta
 	pkgrel = 1
 	url = https://github.com/panelab/a1edit
 	arch = x86_64
@@ -25,13 +25,13 @@ pkgbase = a1edit-bin
 	optdepends = noto-fonts: the interface font
 	provides = a1edit
 	conflicts = a1edit
-	noextract = a1edit_0.0.1-beta_amd64.deb
-	noextract = a1edit_0.0.1-beta_arm64.deb
+	noextract = a1edit_0.0.2-beta_amd64.deb
+	noextract = a1edit_0.0.2-beta_arm64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/panelab/a1edit/releases/download/v0.0.1-beta/a1edit_0.0.1-beta_amd64.deb
-	sha256sums_x86_64 = aee4c57f47a27b6dbee7ef714d6b86eb10dd1f172a1b47107e033afba75e3d1d
-	source_aarch64 = https://github.com/panelab/a1edit/releases/download/v0.0.1-beta/a1edit_0.0.1-beta_arm64.deb
-	sha256sums_aarch64 = b1356b584f609aa55b59d87ee36532235f91a9379203a3888fcc54b30a0f1bf9
+	source_x86_64 = https://github.com/panelab/a1edit/releases/download/v0.0.2-beta/a1edit_0.0.2-beta_amd64.deb
+	sha256sums_x86_64 = c6557c9261841315724737e5158f330616d27b7d2d19c08eaff1d0ecaa582593
+	source_aarch64 = https://github.com/panelab/a1edit/releases/download/v0.0.2-beta/a1edit_0.0.2-beta_arm64.deb
+	sha256sums_aarch64 = 0da51b93564f18519a7a972ea4e3e8eddb6ba1645ff7f4f25101c65aae2518b3
 
 pkgname = a1edit-bin
