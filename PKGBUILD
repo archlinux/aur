@@ -1,6 +1,6 @@
 # Maintainer: levinion <https://github.com/levinion>
 pkgname=stor
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="A simpler GNU Stow alternative in Rust"
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ license=('GPL-3.0-only')
 conflicts=('stor-bin' 'stor-git')
 makedepends=('cargo')
 source=("stor-${pkgver}.tar.gz::https://github.com/levinion/stor/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('4d261d2675658d1778d83e0f501881c217f2610f3a33dc11b5e7ecc5b1701986')
+sha256sums=('1ad885c7df174f882cfd048d88479330a110a9b8d6648d3e8474bfaa4874d540')
 
 build() {
   cd "${srcdir}/stor-${pkgver}" && cargo build --release --locked

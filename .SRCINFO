@@ -1,6 +1,6 @@
 pkgbase = stor
 	pkgdesc = A simpler GNU Stow alternative in Rust
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/levinion/stor
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = stor
 	makedepends = cargo
 	conflicts = stor-bin
 	conflicts = stor-git
-	source = stor-0.5.0.tar.gz::https://github.com/levinion/stor/archive/refs/tags/v0.5.0.tar.gz
-	sha256sums = 4d261d2675658d1778d83e0f501881c217f2610f3a33dc11b5e7ecc5b1701986
+	source = stor-0.6.0.tar.gz::https://github.com/levinion/stor/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = 1ad885c7df174f882cfd048d88479330a110a9b8d6648d3e8474bfaa4874d540
 
 pkgname = stor
