@@ -1,4 +1,14 @@
+# Python 2.7.18 is the final CPython 2 release, so python.org can never report
+# anything new -- what actually moves is Gentoo's patchset. Reports
+# pkgver_p<latest>; .nvchecker-have.sh supplies pkgver_p<pinned> as the baseline
+# to compare it against. Rationale: memory/python2.md.
 [python2]
-source = "regex"
-url = "https://www.python.org/ftp/python/"
-regex = '(2\.7\.[0-9]+)/'
+source = "cmd"
+cmd = '''
+v=$(sed -n 's/^pkgver=//p' PKGBUILD)
+new=$(curl -sf --max-time 30 https://packages.gentoo.org/packages/dev-lang/python.json \
+  | jq -r --arg v "$v" '.versions[].version|select(startswith($v+"_p"))' \
+  | sed 's/.*_p//;s/-.*//' | sort -n | tail -1)
+[ -n "$new" ] || exit 0
+echo "${v}_p${new}"
+'''
