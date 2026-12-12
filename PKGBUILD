@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=biotmle
-_pkgver=1.36.1
+_pkgver=1.38.0
 pkgname=r-${_pkgname,,}
-pkgver=1.36.1
+pkgver=1.38.0
 pkgrel=1
 pkgdesc='Targeted Learning with Moderated Statistics for Biomarker Discovery'
 arch=('any')
@@ -19,6 +19,7 @@ depends=(
   r-ggplot2
   r-ggsci
   r-limma
+  r-patchwork
   r-s4vectors
   r-summarizedexperiment
   r-superheat
@@ -38,7 +39,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('40ac7551a457900ae45578f79d352e568de1d63cfb8d588747807e9766f60f72')
+sha256sums=('c588ee86235d64f6be08de3d6b1e8b6e7122f8358e81e6a9da5ae0fa3421468e')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
