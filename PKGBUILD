@@ -1,0 +1,109 @@
+# Maintainer: luosoy <luosoy@localhost>
+#
+# 打包对象：
+#   1) pujx233/wecom-linux 发布的官方 deb
+#      （企业微信 5.0.13.8035-8~rc12，内置私有 Wine 11.20）
+#   2) 本项目 wecom-x11-hook（屏幕共享黑屏修复，直接用已编译好的 wecom-x11-hook.so）
+# 性质：deb -> pacman 包的重打包 + hook 注入，不编译任何源码，不改 Wine / prefix。
+#
+# 用法：
+#   1) makepkg -si                 # 联网下载 972 MB deb 后打包安装
+#   2) 已有 deb 想省流量：
+#        SRCDEST=/home/luosoy/下载/wecom相关 makepkg -si
+#      或直接把 deb 放进 ./src/ 后执行 makepkg -si（文件名必须一致）
+#   3) 只重打包不装：makepkg -f
+#   4) 更新 hook：替换同目录的 wecom-x11-hook.so（重新编译后）并同步 sha256
+#   5) 不带 hook 打包：删掉 source/sha256sums 后三项与 package() 末尾的 hook 段
+#   6) 清干净：makepkg -c
+#
+# 注意：安装（pacman -U/-S）会按文件清单覆盖 /opt/apps/com.qq.wecom.spark，
+#       hook 由本包自带（files/x11hook），旧的手工 .bak 不会保留，但不再需要。
+
+pkgname=com.qq.wecom.spark
+pkgver=5.0.13.8035_8rc12
+pkgrel=1
+pkgdesc='企业微信 5.0.13.8035，内置私有 Wine 11.20 的 Linux amd64 适配版'
+arch=('x86_64')
+url='https://github.com/pujx233/wecom-linux'
+license=('custom:wecom')
+# 2.7 GiB 预制前缀 + PE/CEF 资源，strip 会破坏 Wine 与升级包，务必关掉
+options=('!strip' '!debug' '!lto' '!emptydirs')
+
+_debver='5.0.13.8035-8.rc12'
+_debname="com.qq.wecom.spark_${_debver}_amd64.deb"
+_appdir="/opt/apps/${pkgname}/files"
+
+# 屏幕共享黑屏修复 hook（本项目 wecom-x11-hook 的预编译产物，直接装进包）
+_hookso='wecom-x11-hook.so'
+_hooklauncher='launch-wecom-x11hook.sh'
+_hookrollback='rollback.sh'
+
+# 依赖：按要求不声明。deb 的 Depends/Recommends 未映射到 pacman，
+# 安装时 pacman 不会检查也不会自动拉库，运行所需库需自行保证。
+depends=()
+optdepends=()
+
+provides=('wecom')
+conflicts=('wecom' 'wecom-bin' 'wecom-linux')
+
+source_x86_64=(
+  "https://github.com/pujx233/wecom-linux/releases/download/v5.0.13.8035-8-rc12/${_debname}"
+  "${_hookso}"
+  "${_hooklauncher}"
+  "${_hookrollback}"
+)
+sha256sums_x86_64=(
+  'ddab69636a81872fe89a072f3b0ca1c812297b07965b4cd7ff8c2a1a1d864224'
+  '77bac8661af3bdb013274fc5639feafdec550f6a08371337e9a22ebf986c228b'
+  'ee822881b91a118194c159fc20a3997dafd9c3c3c6d3c70e130fa401bd168168'
+  '6ef90c241d643646b3500ed377568aa74f407b527d9a1c2b5639ba82385bd846'
+)
+
+package() {
+  # makepkg 自己会先把 .deb 当 ar 归档解开，srcdir 里就有 data.tar.xz；
+  # 若用 --noextract 或换实现，则这里直接从 deb 中取出。
+  local data="${srcdir}/data.tar.xz"
+  [[ -f ${data} ]] || bsdtar -xf "${srcdir}/${_debname}" -C "${srcdir}" data.tar.xz
+
+  msg2 '释放 data.tar.xz 到 $pkgdir…'
+  # -m 不恢复时间戳（不影响安装结果），--no-same-owner 避免 uid 还原失败
+  bsdtar -xf "${data}" -C "${pkgdir}" --no-same-owner -m
+
+  # 目录权限：deb 里个别目录是 0750，pacman 下普通用户会读不到
+  find "${pkgdir}/opt" "${pkgdir}/usr" -type d -exec chmod 755 {} +
+
+  msg2 '修正可执行位…'
+  find "${pkgdir}${_appdir}" -maxdepth 1 -name '*.sh' -exec chmod 755 {} +
+  find "${pkgdir}${_appdir}" -maxdepth 1 -name '*.py' -exec chmod 755 {} +
+  chmod 755 "${pkgdir}${_appdir}/wine/bin/"*
+  # template 下的辅助脚本同样需要可执行
+  find "${pkgdir}${_appdir}/template" -type f \( -name '*.sh' -o -name '*.py' \) -exec chmod 755 {} +
+
+  # 不提供 /usr/bin 入口：deb 里本来没有，启动只走桌面图标
+
+  # 许可证
+  install -Dm644 "${pkgdir}/usr/share/doc/${pkgname}/copyright" \
+    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+
+  # ---- 屏幕共享黑屏修复 hook ----
+  msg2 '安装 x11hook…'
+  install -d "${pkgdir}${_appdir}/x11hook"
+  install -m755 "${srcdir}/${_hookso}" "${pkgdir}${_appdir}/x11hook/"
+  install -m755 "${srcdir}/${_hooklauncher}" "${pkgdir}${_appdir}/x11hook/"
+  install -m755 "${srcdir}/${_hookrollback}" "${pkgdir}${_appdir}/x11hook/"
+
+  msg2 '注入 hook 到 launch.sh…'
+  # 唯一改动：末尾 exec 从官方 launch-wecom.sh 换成 x11hook 包装脚本
+  local launcher="${pkgdir}${_appdir}/launch.sh"
+  # 留一份未改动副本，供 x11hook/rollback.sh 回退（pacman 包里没有 .bak）
+  install -m755 "${launcher}" "${pkgdir}${_appdir}/x11hook/launch.sh.orig"
+  sed -i \
+    -e 's|exec bash "\$root/template/wecom-compat/scripts/launch-wecom\.sh"|exec bash "$root/x11hook/launch-wecom-x11hook.sh"|' \
+    "${launcher}"
+
+  if ! grep -q 'x11hook/launch-wecom-x11hook.sh' "${launcher}"; then
+    error 'launch.sh 注入失败：上游脚本结构已变化，请检查 exec 行'
+  fi
+  # 防止重复注入（幂等）
+  [[ $(grep -c 'launch-wecom' "${launcher}") -eq 1 ]] || error 'launch.sh 出现多处 launch-wecom 调用'
+}

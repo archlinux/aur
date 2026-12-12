@@ -1,0 +1,25 @@
+pkgbase = com.qq.wecom.spark
+	pkgdesc = 企业微信 5.0.13.8035，内置私有 Wine 11.20 的 Linux amd64 适配版
+	pkgver = 5.0.13.8035_8rc12
+	pkgrel = 1
+	url = https://github.com/pujx233/wecom-linux
+	arch = x86_64
+	license = custom:wecom
+	provides = wecom
+	conflicts = wecom
+	conflicts = wecom-bin
+	conflicts = wecom-linux
+	options = !strip
+	options = !debug
+	options = !lto
+	options = !emptydirs
+	source_x86_64 = https://github.com/pujx233/wecom-linux/releases/download/v5.0.13.8035-8-rc12/com.qq.wecom.spark_5.0.13.8035-8.rc12_amd64.deb
+	source_x86_64 = wecom-x11-hook.so
+	source_x86_64 = launch-wecom-x11hook.sh
+	source_x86_64 = rollback.sh
+	sha256sums_x86_64 = ddab69636a81872fe89a072f3b0ca1c812297b07965b4cd7ff8c2a1a1d864224
+	sha256sums_x86_64 = 77bac8661af3bdb013274fc5639feafdec550f6a08371337e9a22ebf986c228b
+	sha256sums_x86_64 = ee822881b91a118194c159fc20a3997dafd9c3c3c6d3c70e130fa401bd168168
+	sha256sums_x86_64 = 6ef90c241d643646b3500ed377568aa74f407b527d9a1c2b5639ba82385bd846
+
+pkgname = com.qq.wecom.spark
