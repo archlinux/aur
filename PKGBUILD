@@ -1,5 +1,5 @@
 pkgname=termix-bin
-pkgver=26.11.3
+pkgver=26.12.1
 pkgrel=1
 pkgdesc="Modern cross-platform SSH client built with Electron"
 arch=('x86_64')
@@ -22,7 +22,7 @@ source=(
   "termix.png"
 )
 
-sha256sums=('289d1845d444917d199acc9f29c69381a16394680e792cd0048e4ccf64a8e42a'
+sha256sums=('f4abd835426707ba964acebb2f0d306457ae4c04484a1eceeb1e1f940a3fd404'
             'e7e212579407ecb581d2c22ef115fbbe4b2a0b07781515cd714a2499904e4623'
             '028538b18db920510c0f52887c897ca7f2d753be1bbe675e87cd9710c5081086')
 
