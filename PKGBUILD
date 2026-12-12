@@ -1,6 +1,6 @@
 # Maintainer: Ulises Jeremias <ulisescf.24@gmail.com>
 pkgname=vulpi
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="Cross-platform desktop application framework CLI written in V (source build)"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ optdepends=(
 provides=('vulpi')
 conflicts=('vulpi-bin')
 source=("vulpi-${pkgver}.tar.gz::https://github.com/vulpi-apps/vulpi/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('9dab901d3d9e595d0237c82d366f451c875961a389c8268e6da640da4a124484')
+sha256sums=('9e58235e274a31f417ce79bac346388155e16d9a1f85f0fd01f8095c1b9424fa')
 
 build() {
   cd "${srcdir}/vulpi-${pkgver}" || return 1
