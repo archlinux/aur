@@ -1,15 +1,16 @@
 pkgbase = metis
 	pkgdesc = Serial Graph Partitioning and Fill-reducing Matrix Ordering
 	pkgver = 5.2.1
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/KarypisLab/METIS
 	arch = x86_64
-	license = Apache
+	license = Apache-2.0
 	makedepends = cmake
+	makedepends = git
 	depends = glibc
 	depends = gklib
 	options = docs
-	source = METIS-5.2.1.tar.gz::https://github.com/KarypisLab/METIS/archive/v5.2.1.tar.gz
-	sha512sums = 69127b7a777f9ba14cf399a7122000af9d6094a5f44be600a28384cfc0495c024fb0c6eab37c4473a5763ec1077cd9f30d9bcbb3c952462f6c9ead31c6b9e790
+	source = METIS::git+https://github.com/KarypisLab/METIS.git#tag=v5.2.1
+	sha256sums = 8c6994fdb6d844f87f6e9405a133f303ed89a64eaecdffdba7c74992aa907a3c
 
 pkgname = metis
