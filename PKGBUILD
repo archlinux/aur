@@ -2,7 +2,7 @@
 
 _pkgname=privacynotes
 pkgname=${_pkgname}-bin
-pkgver=0.974.1
+pkgver=0.992.0
 pkgrel=1
 pkgdesc='End-to-end encrypted notes, tasks, files, passwords, journal and bookmarks. (deb version)'
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ options=(!debug)
 
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/PrivacyNotes_${pkgver}_amd64.deb")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.deb::${url}/releases/download/v${pkgver}/PrivacyNotes_${pkgver}_arm64.deb")
-sha256sums_x86_64=('4190186372d964e1286509bad82cd70add69e9c2a6324340a1b9e3fb043cdc4c')
-sha256sums_aarch64=('ed013f3f0e396773397b44dba7d76749448599770564cf3e097235451cb303c0')
+sha256sums_x86_64=('900103e7d98e8292f4c37f9de8ce3301ae0a3f8976ae86acfd0adca7804ddb0b')
+sha256sums_aarch64=('9b440b77d2c486ebe7e144b7feee3f71591f971e0ecadda16004984b022adcd0')
 
 package() {
 
