@@ -1,6 +1,6 @@
 pkgbase = rizoma
 	pkgdesc = File manager for Linux, a Genoma app in Bioma's style
-	pkgver = 1.0.2
+	pkgver = 1.0.3
 	pkgrel = 1
 	url = https://github.com/AkusenArcade/Rizoma
 	arch = any
@@ -13,7 +13,8 @@ pkgbase = rizoma
 	optdepends = ffmpegthumbnailer: thumbnails of videos
 	optdepends = poppler-glib: thumbnails of PDFs
 	optdepends = xdg-terminal-exec: the desktop's own terminal
-	source = rizoma-1.0.2.tar.gz::https://github.com/AkusenArcade/Rizoma/archive/refs/tags/v1.0.2.tar.gz
-	sha256sums = 5e52594968839ec261924c3bc8098ae936597e0cd33a4006c554e0b9075e5c34
+	optdepends = ttf-ibm-plex: the names' serif when the desktop names no font
+	source = rizoma-1.0.3.tar.gz::https://github.com/AkusenArcade/Rizoma/archive/refs/tags/v1.0.3.tar.gz
+	sha256sums = 223e71b8755ffefbb3b9798d94c6f5ef059d640f8492e7a92bb9e8f543a98521
 
 pkgname = rizoma
