@@ -1,13 +1,13 @@
 pkgbase = r-flowsorted.blood.450k
 	pkgdesc = Illumina HumanMethylation data on sorted blood cell populations
-	pkgver = 1.50.0
+	pkgver = 1.52.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/FlowSorted.Blood.450k
 	arch = any
 	license = Artistic2.0
 	depends = r
 	depends = r-minfi
-	source = https://bioconductor.org/packages/release/data/experiment/src/contrib/FlowSorted.Blood.450k_1.50.0.tar.gz
-	sha256sums = 6276d619fb1fe8596925afa9383be913ddbe104508702ce0ad85ab0e3d077f02
+	source = https://bioconductor.org/packages/release/data/experiment/src/contrib/FlowSorted.Blood.450k_1.52.0.tar.gz
+	sha256sums = be5e95b0e2283548ed5402b9bf6befbad2a831b96f9d24ca3773809bb159a599
 
 pkgname = r-flowsorted.blood.450k
