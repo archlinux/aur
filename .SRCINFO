@@ -1,6 +1,6 @@
 pkgbase = ib-tws
 	pkgdesc = Electronic trading platform from discount brokerage firm Interactive Brokers (IBKR)
-	pkgver = 10.53.1d
+	pkgver = 10.53.1e
 	pkgrel = 1
 	epoch = 1
 	url = http://interactivebrokers.com/
@@ -40,7 +40,7 @@ pkgbase = ib-tws
 	source = ib-gw
 	source = ib-gw.conf
 	source = ib-gw.desktop
-	source = tws-10.53.1d-standalone-linux-x64.sh::https://download2.interactivebrokers.com/installers/tws/latest-standalone/tws-latest-standalone-linux-x64.sh
+	source = tws-10.53.1e-standalone-linux-x64.sh::https://download2.interactivebrokers.com/installers/tws/latest-standalone/tws-latest-standalone-linux-x64.sh
 	sha256sums = 4b65b33dc88d77fef6e7ba1bdc1ae88b149296d3e1eb87db251bfcdf119a1f22
 	sha256sums = c55d87d80de620a9bc97de3b5e36cb28203338c78345c2b6a5496c0f0e60e85e
 	sha256sums = b359c8b5ccc7d884316ba9c88395450ff3a5dfd6af376741f091f837a5db7c26
@@ -48,6 +48,6 @@ pkgbase = ib-tws
 	sha256sums = 7ace18d6e3e6c8050ea8efd9933331708313e122742e5074aa1d83ce7bc4e6ef
 	sha256sums = 21070fa89c9053dff06ba799b6f9838bfd5ff209fd8dd710c5a97c3fc684af44
 	sha256sums = 9f74a204c45d47f551861cb231de89f2536f9966942da41f95d8f0ce5bcd13a4
-	sha256sums = 264dbe4ed9582af829576326088847fb8f004f637831a361b54fc245ec5e5509
+	sha256sums = 37d089ccc3f0a8d9bfe81569d91337e7292034a2b56080917dffb9c2ae3f795d
 
 pkgname = ib-tws

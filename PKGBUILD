@@ -3,7 +3,7 @@
 # Contributor: bgh <aur at bgh dot io>
 
 pkgname=ib-tws
-pkgver=10.53.1d
+pkgver=10.53.1e
 pkgrel=1
 epoch=1
 pkgdesc='Electronic trading platform from discount brokerage firm Interactive Brokers (IBKR)'
@@ -30,7 +30,7 @@ sha256sums=('4b65b33dc88d77fef6e7ba1bdc1ae88b149296d3e1eb87db251bfcdf119a1f22'
             '7ace18d6e3e6c8050ea8efd9933331708313e122742e5074aa1d83ce7bc4e6ef'
             '21070fa89c9053dff06ba799b6f9838bfd5ff209fd8dd710c5a97c3fc684af44'
             '9f74a204c45d47f551861cb231de89f2536f9966942da41f95d8f0ce5bcd13a4'
-            '264dbe4ed9582af829576326088847fb8f004f637831a361b54fc245ec5e5509')
+            '37d089ccc3f0a8d9bfe81569d91337e7292034a2b56080917dffb9c2ae3f795d')
 
 build() {
   cd ${srcdir}
