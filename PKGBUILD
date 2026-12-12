@@ -1,4 +1,4 @@
-# Maintainer: Ryan Kes <alias+packages@ryankes.eu>
+# Maintainer: Ryan Kes <alias+aur@ryankes.eu>
 #
 # Binary package, not built from source: goreleaser already cross-compiles
 # this on every release (.goreleaser.yml), and pulling in a Go toolchain
@@ -6,7 +6,7 @@
 # to offer over downloading it.
 #
 pkgname=hush-hush-cli-bin
-pkgver=1.25.2
+pkgver=1.26.0
 pkgrel=1
 pkgdesc="Client for the hush-hush secrets object store"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ conflicts=('hush-hush-cli')
 # (rules/pkgbuild.md).
 source_x86_64=("$url/releases/download/v$pkgver/hush-hush-cli_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/hush-hush-cli_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('e83f553ab486c6556fc96f68f4e132d2a0ce8957afc34134cb2e695f0efcd7ba')
-sha256sums_aarch64=('d3d9fcc8ad4bc7bb596309566af180f10250ca1d3842e62e5f6a14bf38d5bcf4')
+sha256sums_x86_64=('dd3bc0e521014734cdfd7f49df59e957974b40191e2321d1b15bfae752a630bd')
+sha256sums_aarch64=('44b6fc12e895483f0d3cdd903593d60b666fecb4e12d81945d154dcca5832726')
 
 package() {
   install -Dm755 hush-hush-cli "$pkgdir/usr/bin/hush-hush-cli"
