@@ -1,6 +1,6 @@
 pkgbase = siftool-bin
 	pkgdesc = Singularity Image Format (SIF) reference implementation (siftool)
-	pkgver = 2.25.0
+	pkgver = 2.26.0
 	pkgrel = 1
 	url = https://github.com/apptainer/sif
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = siftool-bin
 	provides = siftool
 	conflicts = siftool
 	options = !debug
-	source_x86_64 = siftool-bin-2.25.0-x86_64.tar.gz::https://github.com/apptainer/sif/releases/download/v2.25.0/sif_2.25.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = a2a154288930c348faef2ac0fce05942acd0070b7528105e4d25ad5b246ff714
-	source_aarch64 = siftool-bin-2.25.0-aarch64.tar.gz::https://github.com/apptainer/sif/releases/download/v2.25.0/sif_2.25.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 4bb55599bf0de0f56e471c8681df7efe043b6ebc3b7466e20ed6b8a4ec7f80ca
+	source_x86_64 = siftool-bin-2.26.0-x86_64.tar.gz::https://github.com/apptainer/sif/releases/download/v2.26.0/sif_2.26.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = ec4e9b0a4b840f286845a73b5c70f9ff4fbb8498698788cb7322180f2e1c32fd
+	source_aarch64 = siftool-bin-2.26.0-aarch64.tar.gz::https://github.com/apptainer/sif/releases/download/v2.26.0/sif_2.26.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = d7a2c2bc1e7290c4fb787cbfc8e164b5990841f0cf014262b4fc010b7c00c1b7
 
 pkgname = siftool-bin
