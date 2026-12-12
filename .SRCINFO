@@ -1,6 +1,6 @@
 pkgbase = easytier-gui-nightly-bin
 	pkgdesc = Mesh VPN with WireGuard support (nightly, prebuilt GUI)
-	pkgver = 2.7.1.r20261210.0897615
+	pkgver = 2.7.1.r20261211.454979c
 	pkgrel = 1
 	url = https://github.com/EasyTier/EasyTier
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = easytier-gui-nightly-bin
 	depends = libsoup3
 	depends = polkit
 	depends = webkit2gtk-4.1
-	provides = easytier-gui=2.7.1.r20261210.0897615
+	provides = easytier-gui=2.7.1.r20261211.454979c
 	conflicts = easytier-gui
 	conflicts = easytier-gui-bin
 	conflicts = easytier-gui-pre-bin
@@ -26,9 +26,9 @@ pkgbase = easytier-gui-nightly-bin
 	options = !debug
 	source = LICENSE
 	b2sums = 4f97bb19f3d6aa5af71bec5a070b4317c0742069d23f591092e435ff8805788f7279524a1bb8a10e67a1013e0391e4a719bb8d89ccdae728b4eb134d7697a3c8
-	source_x86_64 = easytier-gui-nightly-bin-x86_64-2.7.1.r20261210.0897615-1.deb::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-gui_2.7.1_amd64.deb
-	b2sums_x86_64 = 8569540ca741254e36f319d47c161b09ea39a8cc311da5c2a69e13f761a3ec7565da40c4a62d127d09866d38d084799e9087f22e367c84db6823ad7594a34063
-	source_aarch64 = easytier-gui-nightly-bin-aarch64-2.7.1.r20261210.0897615-1.deb::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-gui_2.7.1_arm64.deb
-	b2sums_aarch64 = 8a3ca51fb21b8b84f0684d56d3ba912de70e908fe5924844ac87eb3df34b64db2c1d1d498cb82c6113ccc2d62717717c43d7a8ae46355239c113e017315568f3
+	source_x86_64 = easytier-gui-nightly-bin-x86_64-2.7.1.r20261211.454979c-1.deb::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-gui_2.7.1_amd64.deb
+	b2sums_x86_64 = a076f5c424b22e9580a60a412ae522cac21e519bec13a316123a214c337ba4aaa2f47b3890a616bcf19993040185a7bf36ac03129f2bfa7098ed67a5cf815c3e
+	source_aarch64 = easytier-gui-nightly-bin-aarch64-2.7.1.r20261211.454979c-1.deb::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-gui_2.7.1_arm64.deb
+	b2sums_aarch64 = f33b2688db2aac671cf96a75da571076160b59d54049c5ddb19a1bd1ec1b5bebb23b2eed880f4306c06dbbf3cb86cef9b12237f9aa5e4bd7365dcffd46fa11a2
 
 pkgname = easytier-gui-nightly-bin
