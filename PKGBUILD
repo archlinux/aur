@@ -1,37 +1,32 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=Statial
-_pkgver=1.14.0
+_pkgver=1.16.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
 pkgdesc="A package to identify changes in cell state relative to spatial associations"
-arch=(any)
+arch=(x86_64)
 url="https://bioconductor.org/packages/$_pkgname"
 license=('GPL-3.0-only')
 depends=(
   r-biocparallel
-  r-concaveman
   r-data.table
   r-dplyr
   r-edger
   r-ggplot2
   r-limma
-  r-magrittr
-  r-plotly
-  r-purrr
   r-ranger
-  r-s4vectors
+  r-rcpp
+  r-rhpcblasctl
   r-singlecellexperiment
   r-spatialexperiment
-  r-spatstat.explore
   r-spatstat.geom
+  r-spicyr
   r-stringr
   r-summarizedexperiment
   r-tibble
   r-tidyr
-  r-tidyselect
-  r-treekor
 )
 checkdepends=(
   r-testthat
@@ -42,12 +37,13 @@ optdepends=(
   r-ggsurvfit
   r-knitr
   r-lisaclust
-  r-spicyr
+  r-plotly
   r-testthat
+  r-treekor
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('67e13cc0855e76ac4c4ead4e07ba630a')
-b2sums=('b5611ad77e3a21ad0d4d2cd033e898c21f8757891f4c7f71dc5240d2e20c6ea7e156e5482db7b460723215beedd0572d8d6a19de6c6a4cb8992fd1045ec76dd6')
+md5sums=('c070be801068227772ff3720702a588f')
+b2sums=('958e566f71fefa58f160720e14f9817c68ef141e3cdb037f4ff40a35ce588ed307deab4ea903782efa889f5a3332c864e7a216068e16db7c275174b7fc074b92')
 
 build() {
   mkdir build
