@@ -2,7 +2,7 @@
 
 pkgname=nsky-protondrive-client-bin
 _pkgname=nsky-protondrive-client
-pkgver=0.4.4
+pkgver=0.4.5
 pkgrel=1
 pkgdesc='Unofficial Proton Drive command-line client with bidirectional folder sync'
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ options=('!strip' '!debug')
 
 source_x86_64=("$url/releases/download/v$pkgver/protondrive-$pkgver-linux-x64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/protondrive-$pkgver-linux-arm64.tar.gz")
-sha256sums_x86_64=('8c9f6cd0537b954893bd8657124c3ef9af3693edbedc66d2e8ec3a4107bf29b6')
-sha256sums_aarch64=('d3e5a66931d5744bd554673ad5b541a4990a69bbf7d451e988611b1786aea7c2')
+sha256sums_x86_64=('35a0bb0417f78c198d310350683295895ab7a8a627d53ae3d1170478732d4d5e')
+sha256sums_aarch64=('15bd26750ba24334600419ee113e2d1bde26b5bb47ad0e995a4d3004f7334f54')
 
 _rid() {
   case "$CARCH" in
