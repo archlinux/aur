@@ -2,14 +2,16 @@
 # Published by TheGuit/arkeep-aur.
 pkgname='arkeep-agent'
 pkgver=0.13.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Arkeep backup agent (restic-based), built from source'
 url='https://github.com/arkeep-io/arkeep'
 arch=('aarch64' 'armv7h' 'x86_64')
 license=('Apache-2.0')
 makedepends=('go')
 optdepends=('docker: automatic container and volume discovery')
-conflicts=('arkeep-agent-bin')
+# arkeep-bin, an earlier AUR package of the agent, installs
+# the same /usr/bin/arkeep-agent.
+conflicts=('arkeep-agent-bin' 'arkeep-bin')
 backup=('etc/arkeep/agent.env')
 install=arkeep-agent.install
 # The debug split package of a Go binary is empty of sources and namcap rejects it.

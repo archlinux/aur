@@ -1,7 +1,7 @@
 pkgbase = arkeep-agent
 	pkgdesc = Arkeep backup agent (restic-based), built from source
 	pkgver = 0.13.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/arkeep-io/arkeep
 	install = arkeep-agent.install
 	arch = aarch64
@@ -11,6 +11,7 @@ pkgbase = arkeep-agent
 	makedepends = go
 	optdepends = docker: automatic container and volume discovery
 	conflicts = arkeep-agent-bin
+	conflicts = arkeep-bin
 	options = !debug
 	backup = etc/arkeep/agent.env
 	source = arkeep-agent-0.13.2.tar.gz::https://github.com/arkeep-io/arkeep/archive/refs/tags/v0.13.2.tar.gz
