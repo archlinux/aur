@@ -1,7 +1,7 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=lcevcdec
-pkgver=4.3.1
+pkgver=4.3.2
 pkgrel=1
 pkgdesc='Low Complexity Enhancement Video Codec Decoder (LCEVC_DEC)'
 arch=('x86_64')
@@ -19,7 +19,7 @@ makedepends=(
     'rapidjson')
 options=('!emptydirs')
 source=("git+https://github.com/v-novaltd/LCEVCdec.git#tag=${pkgver}")
-sha256sums=('31690ba04b261159f4db020299856dd48f42def0acbe907a466d82c3f954a62c')
+sha256sums=('b4b656fe136256213d173aa8cceed463742b370fe61810be0a40b7982249d896')
 
 export GIT_LFS_SKIP_SMUDGE='1'
 
