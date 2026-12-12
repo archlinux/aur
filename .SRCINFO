@@ -1,6 +1,6 @@
 pkgbase = r-cosmiq
 	pkgdesc = cosmiq - COmbining Single Masses Into Quantities
-	pkgver = 1.46.0
+	pkgver = 1.48.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/cosmiq
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = r-cosmiq
 	optdepends = r-biocgenerics
 	optdepends = r-biocstyle
 	optdepends = r-runit
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/cosmiq_1.46.0.tar.gz
-	sha256sums = fadbf631b7548e7c68d76f82ecb850fe56151cfce25f79e6f82d9e8ea69a2b92
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/cosmiq_1.48.0.tar.gz
+	sha256sums = 660aae9cd71bf13cb05e6b7c9561f2f7609c12ee9108cf4fbbc2bc9ec30efa4d
 
 pkgname = r-cosmiq
