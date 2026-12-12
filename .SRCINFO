@@ -1,7 +1,7 @@
 pkgbase = python-fastapi-offline
 	pkgdesc = FastAPI without reliance on CDNs for documentation assets
 	pkgver = 1.7.7
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/tomaszmichalak/fastapi-offline
 	arch = any
 	license = MIT
