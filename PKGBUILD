@@ -2,8 +2,8 @@
 
 _pkgname=nyxt
 pkgname="${_pkgname}-cef"
-pkgver=5.1.0
-pkgrel=5
+pkgver=5.2.0
+pkgrel=1
 pkgdesc="The hacker's web browser, built on Common Lisp and CEF (default renderer)"
 arch=('x86_64')
 url="https://nyxt-browser.com"
@@ -17,9 +17,8 @@ install=nyxt.install
 
 depends=(
   'sbcl' 'curl' 'openssl' 'sqlite' 'libfixposix'
-  'gtk3'
-  'nss' 'glib2' 'alsa-lib' 'libxcomposite' 'libxdamage'
-  'libxrandr' 'libxtst' 'libxkbcommon'
+  'gtk3' 'nss' 'glib2' 'alsa-lib' 'libxcomposite' 'libxdamage'
+  'libxrandr' 'libxtst' 'libxkbcommon' 'libghostty-vt'
 )
 
 makedepends=(
@@ -48,7 +47,7 @@ source=(
   "nyxt-cef-flags.lisp"
 )
 
-sha256sums=('c452362fe2c33117251bcd1c3ed89c38b39277f10622116691e1748f5e9c13a6'
+sha256sums=('00b774e48677bedce6862e8f2305f6d5683498b699ab5411862d57d6aa76c509'
             'd63964452b43b1272c6a3a2884e1b6626894662b8a10dab76304bd9fe6d1dea8'
             '88d936258531f216c762b6d4a2e86d6d0fd3e5d396940395e03e4685c9e60b59'
             '7ee2be1965fe1652fe6c317c27d731a4d79056623b43ae56a5bf554e4d80972a'
@@ -107,7 +106,18 @@ prepare() {
   sed -i 's|(asdf:system-relative-pathname :cl-cef "build/cl-cef-helper")|#P"/usr/lib/nyxt/cl-cef-helper"|g' "$_core"
   sed -i 's|(asdf:system-relative-pathname :cl-cef "build/libcl-cef.so")|#P"/usr/lib/nyxt/libcl-cef.so"|g' "$_lib"
 
-  # Extract CEF into the source tree so CMake can find it
+  # ------------------------------------------------------------------
+  # PATCH 3: internal page geometry + app-shell horizontal boundary.
+  # 1. 100vh -> 100%: kills the vertical scrollbar feedback loop.
+  # 2. html overflow-x hidden: clips the two measured horizontal
+  #    overflows (ul.list -17px pull = 7px; document 12px safe-area
+  #    shift) at the viewport edge. Internal pages are app shells;
+  #    they never scroll horizontally by design.
+  # ------------------------------------------------------------------
+  sed -i 's/:min-height "100vh"/:min-height "100%"/g' source/help.lisp
+  sed -i 's/`(body/`(html :overflow-x "hidden") `(body/' source/help.lisp
+
+ # Extract CEF into the source tree so CMake can find it
   tar -xjf "${srcdir}/cef_binary.tar.bz2"
 
   # CEF hardcodes -Werror and -D_FORTIFY_SOURCE=2; Arch injects =3.
