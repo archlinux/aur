@@ -7,8 +7,9 @@ pkgrel=1
 pkgdesc="The Ultimate Chess Toolkit"
 arch=('x86_64')
 url="https://github.com/franciscoBSalgueiro/en-croissant"
-license=('GPL-3.0')
+license=('GPL-3.0-only')
 conflicts=("en-croissant")
+options=('!debug')
 depends=('hicolor-icon-theme'
 	pango
 	webkit2gtk-4.1
@@ -21,6 +22,7 @@ depends=('hicolor-icon-theme'
 	glibc
 	dbus
 )
+optdepends=('xdg-utils: register the encroissant:// link handler')
 
 source_x86_64=("https://github.com/franciscoBSalgueiro/en-croissant/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
 sha256sums_x86_64=('886c1f3fd31a471e01364631ee004928854aa156d5501058dc5e1c58b425e660')
