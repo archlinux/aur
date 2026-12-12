@@ -1,0 +1,23 @@
+pkgbase = vrturner
+	pkgdesc = Smooth or snap turning on the right stick for any PC VR game, on SteamVR and WiVRn
+	pkgver = 0.1.3
+	pkgrel = 1
+	url = https://github.com/Patola/vrturner
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libstdc++
+	depends = openvr
+	depends = openxr
+	depends = qt6-base
+	depends = qt6-declarative
+	optdepends = steam: for the SteamVR backend (SteamVR is installed through Steam)
+	optdepends = wivrn-server: for the WiVRn backend
+	options = !lto
+	source = vrturner-0.1.3.tar.gz::https://github.com/Patola/vrturner/archive/refs/tags/v0.1.3.tar.gz
+	sha256sums = afbf87087dacd75b8863db6c2f378da6d27618413b6f1c146c14e2c2bca93468
+
+pkgname = vrturner
