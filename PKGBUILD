@@ -1,7 +1,7 @@
 # Maintainer: AlphaJack <alphajack at tuta dot io>
 
 pkgname='teams-for-linux-bin'
-pkgver=2.33.1
+pkgver=2.34.0
 pkgrel=1
 pkgdesc='Unofficial Microsoft Teams for Linux client (binary version)'
 url='https://github.com/IsmaelMartinez/teams-for-linux'
@@ -16,8 +16,8 @@ conflicts=('teams-for-linux'
 depends=('gtk3' 'libxss' 'nss' 'alsa-lib' 'nodejs')
 source_x86_64=("$url/releases/download/v$pkgver/teams-for-linux_${pkgver}_amd64.deb")
 source_aarch64=("$url/releases/download/v$pkgver/teams-for-linux_${pkgver}_arm64.deb")
-b2sums_x86_64=('149981fb0e51f20b4b2cef013de808cb38dd685e331ae99812fb32aa8e4cbbb9a7b61e6ae8f3289875aa6c90bb54def6d7d316f515d3705692165042822dc9c7')
-b2sums_aarch64=('b212d930081b716a736f9e217e804e2bc556841d60d6cc1b1bf38b4c134ce764a614ce292c77d42d62bf21a066f7735a1994551671fc0a200818280b06e93010')
+b2sums_x86_64=('dbd730ab3544f8cfc8a95181bfc8728ece81e53f7875c02743c0ca3d2a2c90da4325533c8702684cdb66f11d0d5a832ba63659622626549625a2d5fa67f82321')
+b2sums_aarch64=('6c2a3746299ac82764baeb30a72cc49ed3df46e17dde8969e1a8acfdd69f48b4936ebe66be8d0774dc80d28a28c07a25d23f2f1db8ca6c849e3da6875e8cbe60')
 options=('!strip')
 
 prepare(){
