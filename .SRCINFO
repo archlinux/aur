@@ -1,6 +1,6 @@
 pkgbase = easypostman-bin
 	pkgdesc = An open-source API debugging and stress testing tool inspired by Postman and JMeter
-	pkgver = 6.3.7
+	pkgver = 6.3.8
 	pkgrel = 1
 	url = https://github.com/lakernote/easy-postman
 	arch = x86_64
@@ -26,9 +26,9 @@ pkgbase = easypostman-bin
 	conflicts = easypostman
 	options = !strip
 	options = !debug
-	source = https://github.com/lakernote/easy-postman/releases/download/v6.3.7/EasyPostman-6.3.7-linux-amd64.deb
-	source = LICENSE::https://github.com/lakernote/easy-postman/raw/v6.3.7/LICENSE
-	sha256sums = 5ec445584a922e53a513f5565d5d95ef1a8d0026c0b13d599a4c3a0d91ab78c4
+	source = https://github.com/lakernote/easy-postman/releases/download/v6.3.8/EasyPostman-6.3.8-linux-amd64.deb
+	source = LICENSE::https://github.com/lakernote/easy-postman/raw/v6.3.8/LICENSE
+	sha256sums = ad4a673cd41216fb6412915cb205d441fe99d6c685f8dd3ab9e252d4e95c41d5
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 
 pkgname = easypostman-bin
