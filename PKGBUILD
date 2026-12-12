@@ -1,6 +1,6 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=kwi-git
-pkgver=0.1.0.r9.gc2ba966
+pkgver=0.2.0.r32.ga8a7566
 pkgrel=1
 epoch=
 pkgdesc="Kwi is a modern and fast terminal for KDE Plasma and other desktops built on libghostty-vt"
