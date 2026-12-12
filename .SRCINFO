@@ -1,7 +1,7 @@
 pkgbase = chntpw-gui
 	pkgdesc = Eine moderne grafische Benutzeroberfläche für **chntpw** – das bekannte Tool zum Zurücksetzen von Windows-Passwörtern unter Linux.
 	pkgver = 1.0.8
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/wergosam/chntpw-gui
 	arch = x86_64
 	license = GPL-3.0-or-later

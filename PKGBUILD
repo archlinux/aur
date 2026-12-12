@@ -1,7 +1,7 @@
 # Maintainer: Jürg Rechsteiner <>
 pkgname=chntpw-gui
 pkgver=1.0.8
-pkgrel=4
+pkgrel=5
 pkgdesc="Eine moderne grafische Benutzeroberfläche für **chntpw** – das bekannte Tool zum Zurücksetzen von Windows-Passwörtern unter Linux."
 arch=('x86_64')
 url="https://github.com/wergosam/chntpw-gui"
