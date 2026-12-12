@@ -17,11 +17,13 @@ _srcdir="cnijfilter2-source-$pkgver-1"
 source=("https://gdlp01.c-wss.com/gds/0/0100009490/01/$_srcdir.tar.gz"
         'driver.mk'
         'compat.patch'
-        'page-accounting.patch')
+        'page-accounting.patch'
+        'raster-tempfiles.patch')
 sha256sums=('187f986299ca9945397c72d30b735c216d115d91144502b937fe2850aa7cad40'
             '079cf943a66cb3fb529d126f903fc9d3924f8bade7a60751bb0b490f37bdd9d8'
             '9f98d54022e6ea6cf8507d7f064e6b46343c7f0bdec5bbd15cb68e3cfd97afc5'
-            'ae399aace9944287d7d1121b16b462833a58b4bf34834a6e5eeb45dcf6ef012b')
+            'ae399aace9944287d7d1121b16b462833a58b4bf34834a6e5eeb45dcf6ef012b'
+            '3c5fe862f724f95eb0e6afa33a271f701662009f980c56cf7eb4fe93d426c2df')
 
 # Canon supplies only binaries for the four protocol libraries.
 if [[ $CARCH == x86_64 ]]; then
@@ -37,6 +39,7 @@ prepare() {
   sed -i 's/\r$//' lgmon3/src/cnijlgmon3.c
   patch -Np1 -i "$srcdir/compat.patch"
   patch -Np1 -i "$srcdir/page-accounting.patch"
+  patch -Np1 -i "$srcdir/raster-tempfiles.patch"
 }
 
 build() {
@@ -62,6 +65,13 @@ check() {
   build/rastertocanonij 1 test test 1 'media=A4' <build/test/pages.ras \
     >/dev/null 2>build/test/raster.log
   diff -u <(printf 'PAGE: 1 1\nPAGE: 2 1\n') <(grep '^PAGE:' build/test/raster.log)
+
+  # Exercise both temporary raster paths with more pages than open file slots.
+  gs -q -dBATCH -dNOPAUSE -sDEVICE=cups -dcupsColorSpace=1 -dcupsBitsPerColor=8 \
+    -g32x32 -sOutputFile=build/test/long.ras -c '60 {showpage} repeat' 2>build/test/gs.log
+  (ulimit -Sn 24 && build/tocnpwg --duplexprint duplexnotumble \
+    <build/test/long.ras >build/test/long.pwg)
+  [[ $(grep -ao 'RaS2' build/test/long.pwg | wc -l) == 60 ]] || return 1
 
   local filter
   for filter in cmdtocanonij3 cmdtocanonij2; do

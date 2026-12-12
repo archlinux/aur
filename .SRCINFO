@@ -22,9 +22,11 @@ pkgbase = cnijfilter2-g3010
 	source = driver.mk
 	source = compat.patch
 	source = page-accounting.patch
+	source = raster-tempfiles.patch
 	sha256sums = 187f986299ca9945397c72d30b735c216d115d91144502b937fe2850aa7cad40
 	sha256sums = 079cf943a66cb3fb529d126f903fc9d3924f8bade7a60751bb0b490f37bdd9d8
 	sha256sums = 9f98d54022e6ea6cf8507d7f064e6b46343c7f0bdec5bbd15cb68e3cfd97afc5
 	sha256sums = ae399aace9944287d7d1121b16b462833a58b4bf34834a6e5eeb45dcf6ef012b
+	sha256sums = 3c5fe862f724f95eb0e6afa33a271f701662009f980c56cf7eb4fe93d426c2df
 
 pkgname = cnijfilter2-g3010

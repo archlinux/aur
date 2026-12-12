@@ -1,0 +1,126 @@
+Unlink temporary PWG and raw raster files before writing page data.
+Close the PWG descriptor when each page is released, including on errors.
+
+--- a/tocnpwg/src/main.c
++++ b/tocnpwg/src/main.c
+@@ -182,25 +182,39 @@
+ }
+ 
+ 
++/* Keep the descriptor, but never leave page data linked in /var/tmp. */
++static int openRasterTemp(char *path)
++{
++	int fd = mkstemp(path);
++	if (fd < 0) {
++		perror("ERROR: Cannot create temporary raster file");
++		return -1;
++	}
++	if (unlink(path) < 0) {
++		perror("ERROR: Cannot unlink temporary raster file");
++		close(fd);
++		return -1;
++	}
++	return fd;
++}
++
+ /*
+  * for write
+  */
+ static pwg_raster_s *pwgRasterTempOpen( void )
+ {
+-	char tmpName[64];
++	char tmpName[] = CNIJPWG_TEMP;
+ 	pwg_raster_s *r = NULL;
+-	static int pwgtmp_fd;
++	int pwgtmp_fd = -1;
+ 	DEBUG_PRINT( "DEBUG:[tocnpwg] pwgRasterTempOpen<1>\n" );
+ 
+-	strncpy( tmpName, CNIJPWG_TEMP, 64 );
+-
+ 	if ((r = calloc(sizeof(pwg_raster_s), 1)) == NULL) {
+ 		goto onErr;
+ 	}
+ 
+ 	DEBUG_PRINT( "DEBUG:[tocnpwg] pwgRasterTempOpen<2>\n" );
+-	//r->ctx  = (void *)((intptr_t)fd);
+-	pwgtmp_fd = mkstemp( tmpName );
++	pwgtmp_fd = openRasterTemp(tmpName);
++	if (pwgtmp_fd < 0) goto onErr;
+ 	r->ctx = (void *)((intptr_t)pwgtmp_fd);
+ 	r->iocb = cups_write_fd;
+ 
+@@ -215,13 +229,11 @@
+ 	}
+ 
+ 	DEBUG_PRINT( "DEBUG:[tocnpwg] pwgRasterTempOpen<4>\n" );
+-EXIT:
+-	return (r);
++	return r;
+ onErr:
+-	if ( r != NULL ){
+-		free( r );
+-	}
+-	goto EXIT;
++	if (pwgtmp_fd >= 0) close(pwgtmp_fd);
++	free(r);
++	return NULL;
+ }
+ 
+ /*
+@@ -275,6 +287,7 @@
+ static void pwgRasterClose( pwg_raster_s *r )
+ {
+ 	if ( r != NULL ) {
++		close((int)(intptr_t)r->ctx);
+ 		if ( r->buffer != NULL ) {
+ 			free( r->buffer );
+ 		}
+@@ -676,7 +689,7 @@
+ 			isPWGExist = 0;
+ 		}
+ 
+-		InitPWGPageData( &outras );
++		if (InitPWGPageData(&outras) != 0) goto onErr;
+ 		if ( CreatePWGPageData( page, &inheader, inras, outras, printable_width, printable_height, is_rotate ) != 0 ) goto onErr;
+ 		isPWGExist = 1;
+ 
+@@ -695,6 +708,7 @@
+ #endif
+ 	result = 0;
+ onErr:
++	pwgRasterClose(outras);
+ 	if ( inras != NULL ){
+ 		cupsRasterClose(inras);
+ 	}
+@@ -918,6 +932,7 @@
+ 	if ( outras == NULL ) goto onErr;
+ 
+ 	*outras = pwgRasterTempOpen();
++	if (*outras == NULL) goto onErr;
+ 
+ 	result = 0;
+ onErr:
+@@ -1113,6 +1128,7 @@
+ 	if ( is_rotate && (page%2) ) {	/* Rotate 180 degree */
+ 		DEBUG_PRINT( "DEBUG:[tocnpwg] Rotate 180<1>\n" );
+ 		tmp_fd = rawRasterTempOpen();
++		if (tmp_fd < 0) goto onErr3;
+ 
+ 		/* Write Temp File ********************************************************************/
+ 		/* Write Top Margine */
+@@ -1246,13 +1262,8 @@
+  */
+ static int rawRasterTempOpen( void )
+ {
+-	char tmpName[64];
+-	int fd;
+-
+-	strncpy( tmpName, CNIJRAW_TEMP, 64 );
+-	fd = mkstemp( tmpName );
+-
+-	return fd;
++	char tmpName[] = CNIJRAW_TEMP;
++	return openRasterTemp(tmpName);
+ }
+ 
+ static short mirror_raster( unsigned char *buf, long width, short bpp )
