@@ -1,0 +1,25 @@
+pkgbase = android-ndk-sbs-26
+	pkgdesc = Android NDK (Side by Side), version 26
+	pkgver = 26_3
+	pkgrel = 1
+	url = https://developer.android.com/studio/index.html
+	arch = x86_64
+	license = LicenseRef-custom
+	depends = glibc
+	depends = libgcc
+	depends = zlib
+	depends = bash
+	optdepends = python: simpleperf and helper scripts
+	optdepends = perl: scan-build static analyzer
+	provides = android-sdk-ndk=26.3.11579264
+	provides = android-ndk-sbs-26.3.11579264
+	conflicts = android-ndk-sbs-26.3.11579264
+	options = !strip
+	options = !debug
+	options = staticlibs
+	source = https://dl.google.com/android/repository/android-ndk-r26d-linux.zip
+	source = package.xml
+	sha256sums = eefeafe7ccf177de7cc57158da585e7af119bb7504a63604ad719e4b2a328b54
+	sha256sums = 0ca6e200852d098357b7f38cdd3232d84df8260f9c7a448278a099f74110ea4d
+
+pkgname = android-ndk-sbs-26
