@@ -1,7 +1,7 @@
 # Maintainer: D. Can Celasun <can[at]dcc[dot]im>
 
 pkgname=knbud
-pkgver=1.0.5
+pkgver=1.0.6
 pkgrel=1
 pkgdesc="Scales Kubernetes workloads safely for NFS maintenance"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('glibc')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('7f27753418c6e91dfe13940fc3758231b43904940e7a4c4dd8cf4b106cb2bce6')
+sha256sums=('023b93d0d53a09f4f78bc4770a84d47dbd1a37c945c12998deea68b13933e011')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
