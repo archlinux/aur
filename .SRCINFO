@@ -1,17 +1,19 @@
 pkgbase = jello
-	pkgdesc = Filter JSON and JSON Lines data with Python syntax
-	pkgver = 1.6.0
+	pkgdesc = CLI tool to filter JSON and JSON Lines data with Python syntax. (Similar to jq)
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/kellyjonbrazil/jello
-	changelog = CHANGELOG
 	arch = any
 	license = MIT
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-setuptools
 	makedepends = python-wheel
+	depends = python
 	depends = python-pygments
-	source = jello-1.6.0.tar.gz::https://github.com/kellyjonbrazil/jello/archive/v1.6.0.tar.gz
-	sha256sums = e27d8a7843ffbdb3a5f7cde92b3629029b29d75f7b726b4ef5759b0ee43d4ec9
+	provides = jello
+	options = !strip
+	source = jello-2.1.0.tgz::https://github.com/kellyjonbrazil/jello/archive/v2.1.0.tar.gz
+	sha256sums = 7ec84455c455a6a2b602fffff15b841be77c8a76a328bcc7b1d72f421641b60a
 
 pkgname = jello

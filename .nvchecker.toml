@@ -1,0 +1,5 @@
+[jello]
+source = "github"
+github = "kellyjonbrazil/jello"
+use_latest_release = true
+prefix = "v"
