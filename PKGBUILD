@@ -3,7 +3,7 @@
 pkgname=wallcycle-git
 pkgver=0.7.6.5.r71.dfe5757
 pkgrel=1
-pkgdesc="Cross-platform wallpaper slideshow with real-time clock overlay and BT.709 luminance filter (Lazarus/FPC)"
+pkgdesc="Cross-platform wallpaper slideshow with real-time clock overlay and BT.709 luminance filter (Lazarus/FPC) and OpenGL transition (included shell extension for Gnome/mutter)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/nightranger73/WallCycle"
 license=('Apache-2.0')
