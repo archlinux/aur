@@ -1,6 +1,6 @@
 pkgbase = linuxfiles-bin
 	pkgdesc = LinuxFiles, Files for Linux: unofficial port of Files by the Files Community (Uno Platform), prebuilt binaries
-	pkgver = 0.1.0alpha14
+	pkgver = 0.1.0alpha15
 	pkgrel = 1
 	url = https://github.com/MemerGamer/LinuxFiles
 	arch = x86_64
@@ -27,13 +27,13 @@ pkgbase = linuxfiles-bin
 	optdepends = webkit2gtk-4.1: rendered HTML previews
 	provides = linuxfiles
 	conflicts = linuxfiles
-	noextract = linuxfiles-bin-0.1.0alpha14.tar.gz
-	noextract = linuxfiles-bin-packaging-0.1.0alpha14.tar.gz
+	noextract = linuxfiles-bin-0.1.0alpha15.tar.gz
+	noextract = linuxfiles-bin-packaging-0.1.0alpha15.tar.gz
 	options = !strip
 	options = !debug
-	source = linuxfiles-bin-0.1.0alpha14.tar.gz::https://github.com/MemerGamer/LinuxFiles/releases/download/linux-v0.1.0-alpha14/files-linux-x64.tar.gz
-	source = linuxfiles-bin-packaging-0.1.0alpha14.tar.gz::https://github.com/MemerGamer/LinuxFiles/releases/download/linux-v0.1.0-alpha14/files-packaging.tar.gz
-	sha256sums = d96752326797b7a135e1c42cdeb35f1b101e91af4025a5caab9d754e4f044ade
-	sha256sums = 14abc0859710e4e50f7329842c0af647dc2cdb5929ad30a9a44c1d20f51166d1
+	source = linuxfiles-bin-0.1.0alpha15.tar.gz::https://github.com/MemerGamer/LinuxFiles/releases/download/linux-v0.1.0-alpha15/files-linux-x64.tar.gz
+	source = linuxfiles-bin-packaging-0.1.0alpha15.tar.gz::https://github.com/MemerGamer/LinuxFiles/releases/download/linux-v0.1.0-alpha15/files-packaging.tar.gz
+	sha256sums = 07124b26dac21f27497938f4b8b0493891357fb4d22bc9e0550cef04d289044f
+	sha256sums = a3849e98095548fb507263b09bdfa54bacea817f52a2fbe899da4a8346fc59a7
 
 pkgname = linuxfiles-bin
