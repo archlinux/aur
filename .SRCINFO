@@ -1,7 +1,7 @@
 pkgbase = mineru-rocm
 	pkgdesc = Practical document parsing tool (PDF/OFD/EPUB/HTML/images to Markdown/JSON), arch-neutral ROCm stack
 	pkgver = 4.4.4
-	pkgrel = 6
+	pkgrel = 7
 	url = https://github.com/opendatalab/MinerU
 	arch = any
 	license = LicenseRef-MinerU-Open-Source-License

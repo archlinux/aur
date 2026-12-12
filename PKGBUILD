@@ -10,7 +10,7 @@ pkgname=mineru-rocm
 _pkgname=MinerU
 _tag=mineru-4.4.4-released
 pkgver=4.4.4
-pkgrel=6
+pkgrel=7
 pkgdesc='Practical document parsing tool (PDF/OFD/EPUB/HTML/images to Markdown/JSON), arch-neutral ROCm stack'
 arch=('any')
 url='https://github.com/opendatalab/MinerU'
@@ -50,10 +50,9 @@ depends=(
   'python-rich'
   'python-jieba'
   'python-onnx'
-  # ROCm inference for layout/table CV models. The official amdsmi it
-  # pulls transitively (rccl) is satisfied in the build chroot by the
-  # injected rocm-gfx90a-bin, which provides amdsmi without shipping the
-  # site-packages/amdsmi tree that python-rocm-gfx* owns.
+  # ROCm inference for layout/table CV models. The official extra/amdsmi it
+  # pulls transitively (rccl) is harmless: python-amdsmi lives in
+  # /opt/amdsmi-py behind a .pth and shares no file with it.
   'python-onnxruntime-rocm'
   'python-ftfy'
   'python-shapely'
