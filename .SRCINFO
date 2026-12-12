@@ -1,6 +1,6 @@
 pkgbase = alphai-tui-bin
 	pkgdesc = Terminal stock dashboard with live charts, AI-scored news and SEC Form 4 trades
-	pkgver = 0.46.0
+	pkgver = 0.46.1
 	pkgrel = 1
 	url = https://github.com/makeev/alphai-tui
 	arch = x86_64
@@ -8,12 +8,12 @@ pkgbase = alphai-tui-bin
 	license = MIT
 	depends = gcc-libs
 	depends = glibc
-	provides = alphai-tui=0.46.0
+	provides = alphai-tui=0.46.1
 	conflicts = alphai-tui
 	options = !debug
-	source_x86_64 = alphai-tui-0.46.0-x86_64.tar.xz::https://github.com/makeev/alphai-tui/releases/download/v0.46.0/alphai-tui-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 01dbe58562ea77fe867c885f4f902d3548b9b2ae9970d222ffd0e7661ecd873e
-	source_aarch64 = alphai-tui-0.46.0-aarch64.tar.xz::https://github.com/makeev/alphai-tui/releases/download/v0.46.0/alphai-tui-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = 5f0d18cccb9e259852374c513312df9dd7f8efda90ebb9eaebe2a7e64534d6aa
+	source_x86_64 = alphai-tui-0.46.1-x86_64.tar.xz::https://github.com/makeev/alphai-tui/releases/download/v0.46.1/alphai-tui-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = ff52f2d0ce033828e011ed4a5f005d3a67a98e6bd96b50148d32fab4b2fa04d5
+	source_aarch64 = alphai-tui-0.46.1-aarch64.tar.xz::https://github.com/makeev/alphai-tui/releases/download/v0.46.1/alphai-tui-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = 7405788f54c9b26e6f1aa49219845563415e7b5a6f612c60378e8318efdb5ee3
 
 pkgname = alphai-tui-bin
