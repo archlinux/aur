@@ -6,7 +6,7 @@
 
 _pkgname=pamac
 pkgname=${_pkgname}-all
-pkgver=12.0.0
+pkgver=12.0.1
 pkgrel=1
 pkgdesc='A GUI frontend for libalpm (everything in one package - snap, flatpak, appindicator, aur, appstream)'
 arch=('i686' 'x86_64' 'arm' 'armv6h' 'armv7h' 'aarch64')
@@ -27,7 +27,7 @@ conflicts=('pamac' 'pamac-gtk' 'pamac-common' 'pamac-aur' 'pamac-aur-git' 'pamac
 provides=("pamac=$pkgver-$pkgrel")
 options=(!emptydirs)
 source=("git+${url}.git#tag=${pkgver}")
-sha256sums=('01ca2514ea9ba93aab4a474b4059f8b5aed899742e2b05ffbaeb867ed1eb9601')
+sha256sums=('fc19a87be6d51081e6fb835e6bc949ba88872850ab5af2b33eb65cbc29489503')
 
 _srcdir="$_pkgname"
 
