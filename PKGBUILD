@@ -5,7 +5,7 @@
 _name=rusticlone
 pkgname=$_name-bin
 # Set by .github/workflows/aur.yml at each release.
-pkgver=2.1.0
+pkgver=2.1.1
 pkgrel=1
 pkgdesc="Scheduled 3-2-1-1-0 backups for desktops and servers built on rustic profiles, with UI and notifications"
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ options=('!strip' '!debug')
 backup=("etc/$_name/$_name.env")
 source_x86_64=("$pkgname-$pkgver-x86_64-unknown-linux-musl.tar.gz::$url/releases/download/v$pkgver/$_name-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64-unknown-linux-musl.tar.gz::$url/releases/download/v$pkgver/$_name-aarch64-unknown-linux-musl.tar.gz")
-b2sums_x86_64=('04046ec99e3e7786bc7ed1f0c0e0e291330b5d99af440011c42507afe90fbc0607892e5ef12c2916c39c6c3f509d837da433b3262c13b092995e035b1fe12ba6')
-b2sums_aarch64=('25fa2139b51075258bf090dfa60f5d4623d9c7619492c7119dcb7526707be1574d811730295c946419f85223a6fff5a255eed95897f4fe4398fc84e2d7982d32')
+b2sums_x86_64=('053bebe0ffd340c265f72e5ddd9d34d93ce3ea27329101056da4e6b3c4140bf7ca4a707962cde4794a4817f3315f6e76b5be6757e4d05ec43462dd3386f80793')
+b2sums_aarch64=('9dbf41702bb24a68ce4dcf9c084184865ba9972aae222b8755756de9581dd1ad9d60f13588a55617f895e407c5df5005343f6aeb9cf23974919b16063610bbb6')
 
 
 _completion(){
