@@ -1,7 +1,7 @@
 pkgbase = r-rfastp
 	pkgdesc = An Ultra-Fast and All-in-One Fastq Preprocessor (Quality Control, Adapter, low quality and polyX trimming) and UMI Sequence Parsing).
 	pkgver = 1.24.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://bioconductor.org/packages/Rfastp
 	arch = x86_64
 	license = GPL
@@ -11,7 +11,6 @@ pkgbase = r-rfastp
 	depends = r-reshape2
 	depends = r-rhtslib
 	depends = r-rjson
-	depends = r-zlibbioc
 	depends = make
 	optdepends = r-biocstyle
 	optdepends = r-knitr
