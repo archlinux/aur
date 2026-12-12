@@ -1,6 +1,6 @@
 pkgbase = beam-tv
 	pkgdesc = Beam: control LG, Samsung, Android/Google, Chromecast and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux
-	pkgver = 0.6.1
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/eyadsibai/beam-tv
 	install = beam-tv.install
@@ -26,7 +26,7 @@ pkgbase = beam-tv
 	optdepends = soco-cli: beam sonos commands beyond volume, mute and playback
 	conflicts = beam-tv-git
 	conflicts = beam-tv-bin
-	source = beam-tv-0.6.1.tar.gz::https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.6.1.tar.gz
-	sha256sums = 7ed7ed467814ee7f34dfe68d3a7bc39f2a34a10525a70b5f4ab1b687f2f8ca01
+	source = beam-tv-0.7.0.tar.gz::https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.7.0.tar.gz
+	sha256sums = 8f98e0a4baec8d64aef5231d04210fc9eaa82bffba182199dd594a58d23c4c47
 
 pkgname = beam-tv

@@ -2,7 +2,7 @@
 # Built from a release's source. The release workflow (.github/workflows/release.yml) fills in
 # pkgver and the checksum for each tag; beam-tv-bin is the same package, prebuilt.
 pkgname=beam-tv
-pkgver=0.6.1
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Beam: control LG, Samsung, Android/Google, Chromecast and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux"
 arch=('x86_64' 'aarch64')
@@ -24,7 +24,7 @@ makedepends=('go')
 conflicts=('beam-tv-git' 'beam-tv-bin')
 install=beam-tv.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('7ed7ed467814ee7f34dfe68d3a7bc39f2a34a10525a70b5f4ab1b687f2f8ca01')
+sha256sums=('8f98e0a4baec8d64aef5231d04210fc9eaa82bffba182199dd594a58d23c4c47')
 
 build() {
   cd "$pkgname-$pkgver/core"
@@ -38,7 +38,7 @@ check() {
   # The Go core's own tests; the whole suite ran in CI on this tag, and parts of it
   # depend on the machine (network namespaces, coreutils), so it isn't repeated here
   cd "$pkgname-$pkgver/core"
-  go test ./...
+  BEAM_NO_DISCOVERY=1 go test ./...
 }
 
 package() {
