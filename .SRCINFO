@@ -1,8 +1,8 @@
 pkgbase = ropy-bin
 	pkgdesc = A clipboard manager built with Rust and GPUI (prebuilt binary)
-	pkgver = 0.7.4
+	pkgver = 0.7.5
 	pkgrel = 1
-	url = https://github.com/StudentWeis/ropy
+	url = https://github.com/weihyo/ropy
 	arch = x86_64
 	license = MIT
 	depends = glibc
@@ -13,15 +13,15 @@ pkgbase = ropy-bin
 	depends = libglvnd
 	depends = wayland
 	optdepends = xdg-desktop-portal: desktop-approved global shortcuts (requires a compatible backend)
-	provides = ropy=0.7.4
+	provides = ropy=0.7.5
 	conflicts = ropy
 	options = !strip
 	options = !debug
-	source = ropy-0.7.4.png::https://github.com/StudentWeis/ropy/raw/refs/tags/0.7.4/assets/logo.png
+	source = ropy-0.7.5.png::https://github.com/weihyo/ropy/raw/refs/tags/0.7.5/assets/logo.png
 	source = ropy.desktop
 	sha256sums = b168d3d148545cecfcee795741048d2296f066ea48a03f064d6e0a6e159ab06f
 	sha256sums = 4246519d23a0b2b6399674d56690ed6b703f5f03671b31463441ebe63caa27ec
-	source_x86_64 = ropy-0.7.4-x86_64.tar.xz::https://github.com/StudentWeis/ropy/releases/download/0.7.4/ropy-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 287c6ee80377e7b421decd162f7adc0fdd928099f0622bbdc5b0e8bc5080f49f
+	source_x86_64 = ropy-0.7.5-x86_64.tar.xz::https://github.com/weihyo/ropy/releases/download/0.7.5/ropy-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = e35ef402b96c12fe8754549d57fde90bb90dd27f112ca6bc98d1c8046589483a
 
 pkgname = ropy-bin
