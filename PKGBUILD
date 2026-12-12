@@ -1,7 +1,7 @@
 # Maintainer: chen-shuhan <2502820816@qq.com>
 # 非官方社区打包
 pkgname=vantage-browser-appimage
-pkgver=153.8.0
+pkgver=153.9.0
 pkgrel=1
 pkgdesc="Vantage 浏览器 - 基于 Firefox ESR (AppImage 封装) - 非官方社区打包"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ provides=('vantage-browser')
 conflicts=('vantage-browser' 'vantage-browser-bin')
 source_x86_64=("https://github.com/asystech-chen/Vantage/releases/download/v${pkgver}-${pkgrel}/vantage-${pkgver}-${pkgrel}.x86_64.AppImage")
 source_aarch64=("https://github.com/asystech-chen/Vantage/releases/download/v${pkgver}-${pkgrel}/vantage-${pkgver}-${pkgrel}.aarch64.AppImage")
-sha256sums_x86_64=('e573143f0edadd0eb394bcfddb1a83e78113dd682a6616450d704aea95c32d92')
-sha256sums_aarch64=('ff43c5a483662f132469257ae69fcc38325555191198aaf44ea6dd31fce8255a')
+sha256sums_x86_64=('54741b38e5b435952db85dc0214539bb3de043274fe658dbe2e5421de88b3d07')
+sha256sums_aarch64=('8c9d27faa7f9212b2bf07ebd8cd80840c3ff6260a46e0874949fb17d30b32cbd')
 
 noextract=("vantage-${pkgver}-${pkgrel}.x86_64.AppImage" "vantage-${pkgver}-${pkgrel}.aarch64.AppImage")
 
