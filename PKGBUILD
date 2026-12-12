@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=cloofy-bin
-pkgver=0.5.3
+pkgver=0.5.4
 pkgrel=1
 pkgdesc="Spotify and YouTube Music client that plays on its own, with Home, Spotify's DJ, synced lyrics"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/cloofy-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/cloofy-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('6be30daa03bd648aa7cf4b20f7e161440889b5b394fe5aecc53bb9cd1ddadddb')
-sha256sums_aarch64=('869a45af400007be187cd2e1bd08df87aec4b1aabcc3742d42a8e1578e8f6419')
+sha256sums_x86_64=('27e66d14be5c230e061c84d5697454926a01c47d77f3a74d3f494e4d6318978f')
+sha256sums_aarch64=('ee206bc2544a3c58b73a65d7acfc71447034d88283f9228ba4bc4f42a6970323')
 
 package() {
   install -Dm755 "cloofy" "${pkgdir}/usr/bin/cloofy"
