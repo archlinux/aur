@@ -1,6 +1,6 @@
 pkgbase = r-agimicrorna
 	pkgdesc = Processing and Differential Expression Analysis of Agilent microRNA chips
-	pkgver = 2.62.0
+	pkgver = 2.64.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/AgiMicroRna
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = r-agimicrorna
 	optdepends = r-gplots
 	optdepends = r-gtools
 	optdepends = r-marray
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/AgiMicroRna_2.62.0.tar.gz
-	sha256sums = 9b08583cf6b67f32a0f5725609b6e8eacdc9d5975bdca963b29395ffb29e7237
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/AgiMicroRna_2.64.0.tar.gz
+	sha256sums = 8ac402eef465fdf2c97f214fc33555664cde06f6275dce04d163ed236aae121c
 
 pkgname = r-agimicrorna
