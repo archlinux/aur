@@ -1,0 +1,14 @@
+pkgbase = kubediff
+	pkgdesc = Capture Kubernetes resource snapshots and diff them - see what changed in your cluster
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/mrtoadie/go-kubediff
+	arch = x86_64
+	license = MIT
+	provides = kubediff
+	conflicts = kubediff
+	options = !strip
+	source = kubediff-0.3.0::https://github.com/mrtoadie/go-kubediff/releases/download/v0.3.0/kubediff-linux-amd64
+	sha256sums = 62da0d44c1ab4b5ee2301f2ac81ce85f89c667a4b97cd62ec43c6221e1cee966
+
+pkgname = kubediff
