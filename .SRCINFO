@@ -1,0 +1,39 @@
+pkgbase = cujpegxl-bin
+	pkgdesc = CUDA GPU-accelerated JPEG XL encoder
+	pkgver = 0.0.2
+	pkgrel = 1
+	url = https://github.com/m-pilia/cujpegxl
+	arch = x86_64
+	license = BSD-3-Clause
+	license = LicenseRef-NVIDIA-CUDA
+	license = GPL-3.0-or-later WITH GCC-exception-3.1
+	makedepends = python
+	makedepends = python-installer
+	noextract = cujpegxl-sdk-0.0.2-manylinux_2_28_x86_64.tar.gz
+	noextract = cujpegxl-0.0.2-cp312-abi3-manylinux_2_28_x86_64.whl
+	options = !debug
+	options = staticlibs
+	source = https://github.com/m-pilia/cujpegxl/releases/download/v0.0.2/cujpegxl-sdk-0.0.2-manylinux_2_28_x86_64.tar.gz
+	source = https://github.com/m-pilia/cujpegxl/releases/download/v0.0.2/cujpegxl-0.0.2-cp312-abi3-manylinux_2_28_x86_64.whl
+	sha256sums = f51f6c564558a236471be9e16d7042b9fcdc884b370ce1958cc960d9ff7c1966
+	sha256sums = 198281751f480e84475c4e0f5dd21a8cd2db24f8f9691661a0ff388e14da6454
+
+pkgname = cujpegxl-bin
+	pkgdesc = CUDA GPU-accelerated JPEG XL encoder (library, prebuilt)
+	depends = glibc
+	depends = nvidia-utils
+	provides = cujpegxl=0.0.2
+	provides = libcujpegxl.so
+	conflicts = cujpegxl
+
+pkgname = python-cujpegxl-bin
+	pkgdesc = CUDA GPU-accelerated JPEG XL encoder (Python bindings, prebuilt)
+	license = BSD-3-Clause
+	license = LicenseRef-NVIDIA-CUDA
+	license = GPL-3.0-or-later WITH GCC-exception-3.1
+	license = MIT
+	depends = glibc
+	depends = nvidia-utils
+	depends = python
+	provides = python-cujpegxl=0.0.2
+	conflicts = python-cujpegxl
