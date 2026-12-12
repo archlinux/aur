@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=ggsc
-_pkgver=1.10.1
+_pkgver=1.12.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -34,6 +34,7 @@ makedepends=(
   r-rcpparmadillo
 )
 checkdepends=(
+  r-ggforce
   r-scuttle
   r-testthat
 )
@@ -60,8 +61,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('1374c26e6ba4de60ee86f3558aad7d1f')
-b2sums=('7974cbc5ffce8c08c285d9137ef470a475abb2946536ab6128126fe139da6e87c7fac72a1792bd89273b16de645d36b9af04f04303654be46712f57112c53123')
+md5sums=('17add8edd49bc8b76ee49571062761dd')
+b2sums=('5faac9b16f44b106da3e8621b81abc29aa4097ca2991536c634363ee332193738dfcf21b9d822d28dd3010bbea060b875d4d9aa8c548ef1e8813206c19e77156')
 
 build() {
   mkdir build
