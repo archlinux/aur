@@ -2,8 +2,8 @@
 # Contributor: Yurenev Nikolay <yurnik2004 at gmail.com>
 
 pkgname='zvm'
-pkgver='0.9.6'
-pkgrel='2'
+pkgver='0.9.7'
+pkgrel='1'
 pkgdesc='Version manager for Zig compilers'
 arch=('x86_64' 'armv7h')
 url='https://github.com/tristanisham/zvm'
@@ -13,7 +13,7 @@ source=(
     "$pkgname-$pkgver.tar.gz::https://github.com/tristanisham/zvm/archive/refs/tags/v$pkgver.tar.gz"
 )
 
-md5sums=('052b3bd2364ab401dedd96f550a2cdc2')
+md5sums=('d8b56f932a4503421711bc7244288cd8')
 
 build() {
     cd $pkgname-$pkgver

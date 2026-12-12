@@ -1,13 +1,13 @@
 pkgbase = zvm
 	pkgdesc = Version manager for Zig compilers
-	pkgver = 0.9.6
-	pkgrel = 2
+	pkgver = 0.9.7
+	pkgrel = 1
 	url = https://github.com/tristanisham/zvm
 	arch = x86_64
 	arch = armv7h
 	license = MIT
 	makedepends = go
-	source = zvm-0.9.6.tar.gz::https://github.com/tristanisham/zvm/archive/refs/tags/v0.9.6.tar.gz
-	md5sums = 052b3bd2364ab401dedd96f550a2cdc2
+	source = zvm-0.9.7.tar.gz::https://github.com/tristanisham/zvm/archive/refs/tags/v0.9.7.tar.gz
+	md5sums = d8b56f932a4503421711bc7244288cd8
 
 pkgname = zvm
