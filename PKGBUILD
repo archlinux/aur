@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=mboost
-_pkgver=2.9-14
+_pkgver=2.9-15
 pkgname=r-${_pkgname,,}
-pkgver=2.9.14
+pkgver=2.9.15
 pkgrel=1
 pkgdesc='Model-Based Boosting'
 arch=('x86_64')
@@ -31,7 +31,7 @@ optdepends=(
   r-th.data
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('c3e53d1ec4347edf74344cc942d63b5cc8351b98b6e415455e3d47dc96ed4d8f')
+sha256sums=('0161040bafce4b42573943b15967af700e5aab524207ab155ce99639e39e1afa')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

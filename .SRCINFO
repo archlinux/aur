@@ -1,6 +1,6 @@
 pkgbase = r-mboost
 	pkgdesc = Model-Based Boosting
-	pkgver = 2.9.14
+	pkgver = 2.9.15
 	pkgrel = 1
 	url = https://cran.r-project.org/package=mboost
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = r-mboost
 	optdepends = r-rpart
 	optdepends = r-testthat
 	optdepends = r-th.data
-	source = https://cran.r-project.org/src/contrib/mboost_2.9-14.tar.gz
-	sha256sums = c3e53d1ec4347edf74344cc942d63b5cc8351b98b6e415455e3d47dc96ed4d8f
+	source = https://cran.r-project.org/src/contrib/mboost_2.9-15.tar.gz
+	sha256sums = 0161040bafce4b42573943b15967af700e5aab524207ab155ce99639e39e1afa
 
 pkgname = r-mboost
