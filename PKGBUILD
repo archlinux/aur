@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=spatialHeatmap
-_pkgver=2.18.2
+_pkgver=2.20.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -18,7 +18,7 @@ depends=(
   r-ggplot2
   r-ggplotify
   r-gridextra
-  r-grimport
+  r-grimport2
   r-igraph
   r-reshape2
   r-rsvg
@@ -41,6 +41,7 @@ checkdepends=(
   r-wgcna
 )
 optdepends=(
+  r-animation
   r-annotationdbi
   r-av
   r-biobase
@@ -51,15 +52,18 @@ optdepends=(
   r-biocstyle
   r-bluster
   r-cachem
+  r-clusterprofiler
   r-delayedarray
   r-dendextend
   r-deseq2
   r-dt
   r-dynamictreecut
+  r-enrichplot
   r-expressionatlas
   r-flashclust
   r-geoquery
   r-ggdendro
+  r-gplots
   r-hdf5array
   r-htmltools
   r-htmlwidgets
@@ -81,9 +85,11 @@ optdepends=(
   r-rmarkdown
   r-rtsne
   r-runit
+  r-scater
   r-scrapper
   r-seurat
   r-shinybs
+  r-shinydashboardplus
   r-shinyjs
   r-shinywidgets
   r-sortable
@@ -95,12 +101,10 @@ optdepends=(
   r-wgcna
   r-xlsx
   r-yaml
-  r-gplots
-  r-scater
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('b3f1d49c2c3b32704f7f7d9ac5b01342')
-b2sums=('92601c5f6fbd617dab5a1401c5096c8f1101727c80df30d36dec09c6568e32a2450d2ca28cbe9a6374d48a2ba081de86a0340c8ebd5fec67a1b7b210fad92edd')
+md5sums=('f1d3468cbf7461e554eb5e40035907fb')
+b2sums=('6e3577b3d8935fbdf52d529b59adc98ef0170a32e9851bb8c32b57e9139689db2ee073c931eb193aa6ee8ed333064653c496f3f2345ff32950bd199e06311461')
 
 build() {
   mkdir build
