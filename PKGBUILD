@@ -3,7 +3,7 @@
 # Contributor: Alex Branham <alex.branham@gmail.com>
 
 _pkgname=StanHeaders
-_pkgver=2.39.1.1
+_pkgver=2.39.2
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -28,9 +28,9 @@ optdepends=(
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz"
         "fix-flags.patch")
-md5sums=('21a6037e8e740becb5b3665707dcf0de'
+md5sums=('d44913e14b2d791d47d9ea208e1560c9'
          'fe22ab5369c21c8018635c2d61308830')
-b2sums=('209aa6e3716e81f678db16e2b3b91965739cb9bdd513c9ca86c0ab2d1e1f0f838a838ca92adcbb8a102239b8f051aa42435c59833f8517b1c67cee1f10bffae2'
+b2sums=('903604aa504b88ffee67831e414a2720cec9c2ce4e95dc42fbd544501eea72cc4926e841c5431240be7ff640bf8e5480b366ede35011c8f5777f1201fff5f2bb'
         '67c49e39f6445bb8335684d92c115d2295d46af8404abe344ef5a5dd027c007520cf69603392f5984a8d2bf25fa611462849260b4540d83f1b83fe8187204b4a')
 
 prepare() {
