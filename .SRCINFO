@@ -1,6 +1,6 @@
 pkgbase = resterm-bin
 	pkgdesc = Terminal REST client for .http/.rest files with HTTP, GraphQL and gRPC support
-	pkgver = 1.18.3
+	pkgver = 1.18.4
 	pkgrel = 1
 	url = https://github.com/unkn0wn-root/resterm
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = resterm-bin
 	optdepends = resterm-runner
 	provides = resterm
 	conflicts = resterm
-	source = LICENSE-1.18.3::https://raw.githubusercontent.com/unkn0wn-root/resterm/v1.18.3/LICENSE
-	source = README-1.18.3.md::https://raw.githubusercontent.com/unkn0wn-root/resterm/v1.18.3/README.md
+	source = LICENSE-1.18.4::https://raw.githubusercontent.com/unkn0wn-root/resterm/v1.18.4/LICENSE
+	source = README-1.18.4.md::https://raw.githubusercontent.com/unkn0wn-root/resterm/v1.18.4/README.md
 	sha256sums = 69bc8d0e826b5bb133e6ff78837f6aa210020479c0202068eaca6ae8ee988418
 	sha256sums = e00ceacae8ea43a871abc9f7e4087fb3dd95cef7f7499319fb4015dcfe7bf429
-	source_x86_64 = resterm-x86_64-1.18.3::https://github.com/unkn0wn-root/resterm/releases/download/v1.18.3/resterm_Linux_x86_64
-	sha256sums_x86_64 = 1b0d8d563b3356ab5af392223745649392c92660ce9651810f408db1ddc7d5cd
-	source_aarch64 = resterm-aarch64-1.18.3::https://github.com/unkn0wn-root/resterm/releases/download/v1.18.3/resterm_Linux_arm64
-	sha256sums_aarch64 = 008da38db56b94aef047a3b45b47ee8c918c9fb8221951e4541141fdea22acd8
+	source_x86_64 = resterm-x86_64-1.18.4::https://github.com/unkn0wn-root/resterm/releases/download/v1.18.4/resterm_Linux_x86_64
+	sha256sums_x86_64 = 0c5bdc7a0edb68737482a141070fe6e81d1633a34a9ab7820575c4d97cb29e13
+	source_aarch64 = resterm-aarch64-1.18.4::https://github.com/unkn0wn-root/resterm/releases/download/v1.18.4/resterm_Linux_arm64
+	sha256sums_aarch64 = d1e2ada7f299af9d6f957210e4dc4d75713e4455d82f71a5f765988f932f6545
 
 pkgname = resterm-bin

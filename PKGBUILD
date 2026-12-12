@@ -3,7 +3,7 @@
 _pkgauthor=unkn0wn-root
 _pkgname=resterm
 pkgname=${_pkgname}-bin
-pkgver=1.18.3
+pkgver=1.18.4
 _pkgvername=v${pkgver}
 pkgrel=1
 pkgdesc='Terminal REST client for .http/.rest files with HTTP, GraphQL and gRPC support'
@@ -26,8 +26,8 @@ source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}::${url}/releases/download/${_p
 
 sha256sums=('69bc8d0e826b5bb133e6ff78837f6aa210020479c0202068eaca6ae8ee988418'
             'e00ceacae8ea43a871abc9f7e4087fb3dd95cef7f7499319fb4015dcfe7bf429')
-sha256sums_x86_64=('1b0d8d563b3356ab5af392223745649392c92660ce9651810f408db1ddc7d5cd')
-sha256sums_aarch64=('008da38db56b94aef047a3b45b47ee8c918c9fb8221951e4541141fdea22acd8')
+sha256sums_x86_64=('0c5bdc7a0edb68737482a141070fe6e81d1633a34a9ab7820575c4d97cb29e13')
+sha256sums_aarch64=('d1e2ada7f299af9d6f957210e4dc4d75713e4455d82f71a5f765988f932f6545')
 
 package() {
     cd "${srcdir}" || exit 1
