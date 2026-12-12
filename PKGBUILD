@@ -1,7 +1,7 @@
 # Contributor: Nguyễn Quang Minh <minhnbnt at gmail dot com>
 
 pkgname=opencode-rune-bin
-pkgver=0.0.0-dev-595 # datasource=github-tags depName=anomalyco/opencode-rune
+pkgver=0.0.0-dev-600 # datasource=github-tags depName=anomalyco/opencode-rune
 pkgver=${pkgver//-/_}
 pkgrel=1
 pkgdesc='OpenCode (Rune) desktop client and embeddable Rune session crates'
@@ -16,8 +16,8 @@ _pkgver=${pkgver//_/-}
 source_aarch64=("${url}/releases/download/v${_pkgver}/OpenCode-Rune-${_pkgver}-linux-arm64.AppImage")
 source_x86_64=("${url}/releases/download/v${_pkgver}/OpenCode-Rune-${_pkgver}-linux-x64.AppImage")
 
-sha256sums_aarch64=('069412d956764ae8cdadb44571d9406c494c283401a01c11da94a9b6475817ec')
-sha256sums_x86_64=('abedf0fc0d3bee39f479aaf763f59a7bed93127949193b94797aaa5c37026587')
+sha256sums_aarch64=('41cf303f282fe3d50f1c0fef49a86f2dd84544427832d1cdfeb69fa2fe715110')
+sha256sums_x86_64=('e2743f45a5b20b9fc663e9b4a901fdd7c232595fa44fe20792ef2fad7f255ec9')
 
 package() {
 
