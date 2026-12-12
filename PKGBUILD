@@ -1,8 +1,8 @@
 # Maintainer: Qingxu <me@linioi.com>
 pkgname=positron-ide-bin
-pkgver=2026.11.1.4
+pkgver=2026.12.0.353
 _upstream_pkgver=${pkgver%.*}-${pkgver##*.}
-pkgrel=2
+pkgrel=1
 pkgdesc='A next-generation data science IDE from Posit'
 arch=(
     'x86_64'
@@ -69,8 +69,8 @@ noextract=(
     "$pkgname-$pkgver-x86_64.deb"
     "$pkgname-$pkgver-aarch64.deb"
 )
-sha256sums_x86_64=('3569815ed54083add81a7856f81b33a2d64b3c8e349e2b0cff8154d8fbf29106')
-sha256sums_aarch64=('e6b8e47c5dd438499ecdc44c1aa98f96cb7b44cf8e79a31ace917c8d0a078867')
+sha256sums_x86_64=('6a5e8d815d55ef440a5e0e20b972a48d5378fcd22acfeccd724b610b97d6878b')
+sha256sums_aarch64=('1f34e4de13d1b60658d8b3137d1fbd4414816e36b4a6f4e00cfa04152c1ce972')
 
 package() {
     local _deb
@@ -97,9 +97,16 @@ package() {
         -e 's|^Exec=/usr/share/positron/positron --new-window %F$|Exec=/usr/bin/positron --new-window %F|' \
         "$pkgdir/usr/share/applications/positron.desktop"
 
-    sed -i \
-        -e 's|^Exec=/usr/share/positron/positron --open-url %U$|Exec=/usr/bin/positron --open-url %U|' \
-        "$pkgdir/usr/share/applications/positron-url-handler.desktop"
+    local _url_handler
+    for _url_handler in \
+        "$pkgdir/usr/share/applications/positron.UrlHandler.desktop" \
+        "$pkgdir/usr/share/applications/positron-url-handler.desktop"; do
+        if [[ -f "$_url_handler" ]]; then
+            sed -i \
+                -e 's|^Exec=/usr/share/positron/positron --open-url %U$|Exec=/usr/bin/positron --open-url %U|' \
+                "$_url_handler"
+        fi
+    done
 
     chmod 4755 "$pkgdir/usr/share/positron/chrome-sandbox"
 
