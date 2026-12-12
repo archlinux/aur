@@ -1,0 +1,12 @@
+[Unit]
+Description=puressh per-connection SSH daemon
+Documentation=https://github.com/KarpelesLab/puressh
+After=network.target sshdgenkeys.service
+Wants=sshdgenkeys.service
+
+[Service]
+ExecStart=-/usr/bin/sshd -i
+StandardInput=socket
+StandardError=journal
+RuntimeDirectory=sshd
+RuntimeDirectoryMode=0755

@@ -1,0 +1,14 @@
+# Set SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket" in your environment.
+[Unit]
+Description=puressh key agent
+Documentation=https://github.com/KarpelesLab/puressh
+ConditionEnvironment=!SSH_AGENT_PID
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/rm -f %t/ssh-agent.socket
+ExecStart=/usr/bin/ssh-agent -D -a %t/ssh-agent.socket
+SuccessExitStatus=2
+
+[Install]
+WantedBy=default.target
