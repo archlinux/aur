@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Fy1Sync
+GenericName=Esports Video Sync Player
+GenericName[zh_CN]=电竞双路视频对齐播放器
+Comment=Watch esports videos, commentary and danmaku in sync
+Comment[zh_CN]=同步观看电竞赛事视频、解说和弹幕
+Exec=fy1sync %U
+Icon=fy1sync
+Terminal=false
+Categories=AudioVideo;Video;Player;
+StartupWMClass=fy1sync
