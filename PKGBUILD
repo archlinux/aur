@@ -3,7 +3,7 @@
 
 pkgname=freetube
 _pkgname=FreeTube
-pkgver=0.26.0
+pkgver=0.26.1
 _electron=electron44
 pkgrel=3
 pkgdesc='An open source desktop YouTube player built with privacy in mind.'
@@ -15,7 +15,7 @@ url=https://freetubeapp.io
 source=(https://github.com/FreeTubeApp/FreeTube/archive/v$pkgver-beta.tar.gz
         freetube.desktop
         freetube.sh)
-sha256sums=('6732e4092bebf351b77a7eb946b05a19f2d0c3856b3473db3118fe5538f06704'
+sha256sums=('343c372b75bcd76abbf9b49b34621b711392e4b572ad3d522ca632f98a12a46b'
             'ada2b4b8f6a1e8896acbce4f4d311228d2c86026c273ffa00afa3247294f8b1e'
             '1b202a62d3ba821df518926bdea76f6a4532f6c30a5c21d44cb9b9b374e543f7')
 
