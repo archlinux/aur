@@ -1,0 +1,5 @@
+[steam-controller-calibration]
+source = "github"
+github = "omltcat/steam-controller-calibration"
+prefix = "v"
+use_max_tag = true
