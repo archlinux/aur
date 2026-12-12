@@ -1,0 +1,138 @@
+Windows Registry Editor Version 5.00
+
+; WeCom on Linux - open chat attachments with the host desktop application.
+;
+; Every extension listed below maps to a native class whose open command is
+;   "C:\windows\system32\winebrowser.exe" "%1"
+; winebrowser converts the Windows path to a unix path and calls xdg-open, so
+; the file opens in the desktop default app (WPS / LibreOffice / text editor)
+; instead of silently failing with SE_ERR_NOASSOC inside the prefix.
+;
+; Import (WeCom must be closed):
+;   WINEPREFIX=~/.local/share/wecom/prefix \
+;   WINESERVER=/opt/apps/com.qq.wecom.spark/files/wine/bin/wineserver \
+;   /opt/apps/com.qq.wecom.spark/files/wine/bin/wine reg import native-file-open.reg
+
+; ---------------- Word documents ----------------
+[HKEY_CLASSES_ROOT\.doc]
+@="WeCom.NativeWord"
+
+[HKEY_CLASSES_ROOT\.docx]
+@="WeCom.NativeWord"
+
+[HKEY_CLASSES_ROOT\.docm]
+@="WeCom.NativeWord"
+
+[HKEY_CLASSES_ROOT\.dot]
+@="WeCom.NativeWord"
+
+[HKEY_CLASSES_ROOT\.dotx]
+@="WeCom.NativeWord"
+
+[HKEY_CLASSES_ROOT\.dotm]
+@="WeCom.NativeWord"
+
+[HKEY_CLASSES_ROOT\.rtf]
+@="WeCom.NativeWord"
+
+[HKEY_CLASSES_ROOT\WeCom.NativeWord]
+@="Native desktop document"
+
+[HKEY_CLASSES_ROOT\WeCom.NativeWord\shell]
+@="open"
+
+[HKEY_CLASSES_ROOT\WeCom.NativeWord\shell\open]
+@=""
+
+[HKEY_CLASSES_ROOT\WeCom.NativeWord\shell\open\command]
+@="\"C:\\windows\\system32\\winebrowser.exe\" \"%1\""
+
+; ---------------- Spreadsheets ----------------
+[HKEY_CLASSES_ROOT\.xls]
+@="WeCom.NativeSpreadsheet"
+
+[HKEY_CLASSES_ROOT\.xlsx]
+@="WeCom.NativeSpreadsheet"
+
+[HKEY_CLASSES_ROOT\.xlsm]
+@="WeCom.NativeSpreadsheet"
+
+[HKEY_CLASSES_ROOT\.xlsb]
+@="WeCom.NativeSpreadsheet"
+
+[HKEY_CLASSES_ROOT\.xlt]
+@="WeCom.NativeSpreadsheet"
+
+[HKEY_CLASSES_ROOT\.xltx]
+@="WeCom.NativeSpreadsheet"
+
+[HKEY_CLASSES_ROOT\.xltm]
+@="WeCom.NativeSpreadsheet"
+
+[HKEY_CLASSES_ROOT\.csv]
+@="WeCom.NativeSpreadsheet"
+
+[HKEY_CLASSES_ROOT\.tsv]
+@="WeCom.NativeSpreadsheet"
+
+[HKEY_CLASSES_ROOT\WeCom.NativeSpreadsheet]
+@="Native desktop spreadsheet"
+
+[HKEY_CLASSES_ROOT\WeCom.NativeSpreadsheet\shell]
+@="open"
+
+[HKEY_CLASSES_ROOT\WeCom.NativeSpreadsheet\shell\open]
+@=""
+
+[HKEY_CLASSES_ROOT\WeCom.NativeSpreadsheet\shell\open\command]
+@="\"C:\\windows\\system32\\winebrowser.exe\" \"%1\""
+
+; ---------------- Plain text ----------------
+[HKEY_CLASSES_ROOT\.txt]
+@="WeCom.NativeText"
+
+[HKEY_CLASSES_ROOT\.log]
+@="WeCom.NativeText"
+
+[HKEY_CLASSES_ROOT\WeCom.NativeText]
+@="Native desktop text file"
+
+[HKEY_CLASSES_ROOT\WeCom.NativeText\shell]
+@="open"
+
+[HKEY_CLASSES_ROOT\WeCom.NativeText\shell\open]
+@=""
+
+[HKEY_CLASSES_ROOT\WeCom.NativeText\shell\open\command]
+@="\"C:\\windows\\system32\\winebrowser.exe\" \"%1\""
+
+; ---------------- Presentations ----------------
+[HKEY_CLASSES_ROOT\.ppt]
+@="WeCom.NativePresentation"
+
+[HKEY_CLASSES_ROOT\.pptx]
+@="WeCom.NativePresentation"
+
+[HKEY_CLASSES_ROOT\.pptm]
+@="WeCom.NativePresentation"
+
+[HKEY_CLASSES_ROOT\.pps]
+@="WeCom.NativePresentation"
+
+[HKEY_CLASSES_ROOT\.ppsx]
+@="WeCom.NativePresentation"
+
+[HKEY_CLASSES_ROOT\.potx]
+@="WeCom.NativePresentation"
+
+[HKEY_CLASSES_ROOT\WeCom.NativePresentation]
+@="Native desktop presentation"
+
+[HKEY_CLASSES_ROOT\WeCom.NativePresentation\shell]
+@="open"
+
+[HKEY_CLASSES_ROOT\WeCom.NativePresentation\shell\open]
+@=""
+
+[HKEY_CLASSES_ROOT\WeCom.NativePresentation\shell\open\command]
+@="\"C:\\windows\\system32\\winebrowser.exe\" \"%1\""

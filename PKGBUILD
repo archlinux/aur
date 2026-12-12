@@ -9,7 +9,7 @@
 
 pkgname=com.qq.wecom.spark
 pkgver=5.0.13.8035_8rc12
-pkgrel=2
+pkgrel=3
 pkgdesc='企业微信 5.0.13.8035，内置私有 Wine 11.20 的 Linux amd64 适配版'
 arch=('x86_64')
 url='https://github.com/pujx233/wecom-linux'
@@ -27,6 +27,9 @@ _hookso='wecom-x11-hook.so'
 _hooklauncher='launch-wecom-x11hook.sh'
 _hookrollback='rollback.sh'
 
+# 聊天窗口点击附件 -> 宿主机默认程序（winebrowser -> xdg-open）的扩展名关联
+_nativereg='native-file-open.reg'
+
 # 依赖：按要求不声明。deb 的 Depends/Recommends 未映射到 pacman，
 # 安装时 pacman 不会检查也不会自动拉库，运行所需库需自行保证。
 depends=()
@@ -41,12 +44,14 @@ source_x86_64=(
   "${_hookso}"
   "${_hooklauncher}"
   "${_hookrollback}"
+  "${_nativereg}"
 )
 sha256sums_x86_64=(
   'ddab69636a81872fe89a072f3b0ca1c812297b07965b4cd7ff8c2a1a1d864224'
   '77bac8661af3bdb013274fc5639feafdec550f6a08371337e9a22ebf986c228b'
   'ee822881b91a118194c159fc20a3997dafd9c3c3c6d3c70e130fa401bd168168'
   '6ef90c241d643646b3500ed377568aa74f407b527d9a1c2b5639ba82385bd846'
+  '52f58186db615bf1a0c4ac4954d3dbfb3c61d35801c36910eb91c124f17b2d43'
 )
 
 package() {
@@ -90,6 +95,15 @@ package() {
   # 许可证
   install -Dm644 "${pkgdir}/usr/share/doc/${pkgname}/copyright" \
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+
+  # ---- 聊天窗口附件 -> 宿主机默认程序 ----
+  # deb 自带的 native-spreadsheet-open.reg 只覆盖 .xls/.xlsx，而且没有任何自动
+  # 导入逻辑；这里换成覆盖 doc/docx/dot*/xls/xlsx/xlsm/xlsb/xlt*/csv/tsv/txt/
+  # ppt*/pps* 的完整版，引导 winebrowser.exe -> xdg-open -> 默认应用。
+  msg2 '安装原生打开关联…'
+  local cfg="${pkgdir}${_appdir}/template/wecom-compat/configs"
+  install -m644 "${srcdir}/${_nativereg}" "${cfg}/${_nativereg}"
+  rm -f "${cfg}/native-spreadsheet-open.reg"
 
   # ---- 屏幕共享黑屏修复 hook ----
   msg2 '安装 x11hook…'
