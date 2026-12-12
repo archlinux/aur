@@ -1,0 +1,22 @@
+pkgbase = smooly-bin
+	pkgdesc = Smooth scrolling, button remapping and gestures for any mouse (release build)
+	pkgver = 0.6.1
+	pkgrel = 1
+	url = https://github.com/panelab/smooly
+	install = smooly.install
+	arch = x86_64
+	license = MIT
+	license = GPL-3.0-or-later
+	license = OFL-1.1
+	depends = hicolor-icon-theme
+	provides = smooly
+	conflicts = smooly
+	noextract = smooly-0.6.1.AppImage
+	options = !strip
+	options = !debug
+	source = smooly-0.6.1.AppImage::https://github.com/panelab/smooly/releases/download/v0.6.1/smooly-0.6.1-x86_64.AppImage
+	source = smooly-0.6.1-setup-files.tar.gz::https://github.com/panelab/smooly/releases/download/v0.6.1/smooly-0.6.1-linux-setup-files.tar.gz
+	sha256sums = 6775684155300af263c1a0b6e621de6f1e38292b0f30a59a361edc596a0eafcc
+	sha256sums = 83c326d6c83eb43d731ce6fc76e866bf4eb91764e875a9b534a165b9f65679ad
+
+pkgname = smooly-bin
