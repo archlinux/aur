@@ -1,6 +1,6 @@
 pkgbase = rogctl
 	pkgdesc = Battery status, settings and panel widgets for ASUS mice
-	pkgver = 2.9.0
+	pkgver = 2.10.0
 	pkgrel = 1
 	url = https://github.com/humblemonk/rogctl
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = rogctl
 	makedepends = cargo
 	depends = libgcc
 	depends = glibc
-	source = rogctl-2.9.0.tar.gz::https://github.com/humblemonk/rogctl/archive/refs/tags/v2.9.0.tar.gz
-	sha256sums = 862a4cd028b7912a274e86a3db95b639cbba0beffa3d467dca46099895357e4e
+	source = rogctl-2.10.0.tar.gz::https://github.com/humblemonk/rogctl/archive/refs/tags/v2.10.0.tar.gz
+	sha256sums = 736a5300a0bc599c77b29306f64c14f1ca4150ff9512bacd74c3777965182d4e
 
 pkgname = rogctl
