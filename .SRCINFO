@@ -1,7 +1,7 @@
 pkgbase = r-makecdfenv
 	pkgdesc = CDF Environment Maker
 	pkgver = 1.90.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://bioconductor.org/packages/makecdfenv
 	arch = x86_64
 	license = GPL
@@ -9,7 +9,6 @@ pkgbase = r-makecdfenv
 	depends = r-affy
 	depends = r-affyio
 	depends = r-biobase
-	depends = r-zlibbioc
 	source = https://bioconductor.org/packages/release/bioc/src/contrib/makecdfenv_1.90.0.tar.gz
 	sha256sums = b9f156cdf0dd4a96c01b326f702e11ef452a111f9f70ee24d4aa21e47343572e
 
