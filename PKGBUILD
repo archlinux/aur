@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=GenomicPlot
-_pkgver=1.10.0
+_pkgver=1.12.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -48,8 +48,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('b32c9204d8f95090c9004a223c6c0056')
-b2sums=('94ff4089c7d112ae98986f0e615b68c64c1de8e87d4456464d19a97161a348ab9f3cda5d29032339915f58ff0df65991ed8eff7d09074851def19a5dbd7db161')
+md5sums=('bbd25e07c1405d51ffb9a83f592f01a8')
+b2sums=('b451f4ab392512f70ecc0b762e99eece908c32ab129c78cb6410c37c866ab55a0b79229f22d49f605ee4ba4bff74c08f343932eddf8a3d47084240aa6bac94c8')
 
 build() {
   mkdir build
