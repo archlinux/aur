@@ -15,7 +15,7 @@ url='https://pypi.org/project/condense-json/'
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name//-/_}/${_name//-/_}-$pkgver.tar.gz")
 sha256sums=('c455b54bbbab89a69f598b09f2003a89b738df20d30e6aa341c495401ec5b349')
 
-depends=()
+depends=("python")
 makedepends=(
   "python-build"
   "python-installer"
