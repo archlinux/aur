@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=doppelgangR
-_pkgver=1.40.0
+_pkgver=1.42.0
 pkgname=r-${_pkgname,,}
-pkgver=1.40.0
+pkgver=1.42.0
 pkgrel=1
 pkgdesc='Identify likely duplicate samples from genomic or meta-data'
 arch=('any')
@@ -14,6 +14,8 @@ depends=(
   r-biobase
   r-biocparallel
   r-digest
+  r-future
+  r-future.apply
   r-impute
   r-mnormt
   r-summarizedexperiment
@@ -27,7 +29,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('5ce8eebbccfdec0bbe77a65673d81973725ae6950de2ac4362157347c55ae4b9')
+sha256sums=('0d3ee460e988eb66060fbe9bfc8a478b3c890e989ffb58cc5199c2ec6c04bd03')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
