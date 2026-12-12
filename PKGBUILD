@@ -17,6 +17,7 @@ depends=(
     'xdg-utils'
 )
 optdepends=(
+    'clamav: optional OS antivirus second-opinion scanning in Mise Sentinel'
     'kitty: clipboard-mediated terminal integration'
     'alacritty: clipboard-mediated terminal integration'
     'foot: clipboard-mediated terminal integration'

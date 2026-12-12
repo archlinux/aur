@@ -12,6 +12,7 @@ pkgbase = mise-browser-bin
 	depends = libxtst
 	depends = nss
 	depends = xdg-utils
+	optdepends = clamav: optional OS antivirus second-opinion scanning in Mise Sentinel
 	optdepends = kitty: clipboard-mediated terminal integration
 	optdepends = alacritty: clipboard-mediated terminal integration
 	optdepends = foot: clipboard-mediated terminal integration
