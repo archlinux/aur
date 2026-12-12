@@ -1,6 +1,6 @@
 pkgbase = dbt-fusion-bin
 	pkgdesc = The next-generation engine for dbt
-	pkgver = 2.0.19
+	pkgver = 2.0.20
 	pkgrel = 1
 	url = https://www.getdbt.com/product/fusion
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = dbt-fusion-bin
 	license = custom
 	source = https://raw.githubusercontent.com/dbt-labs/dbt-fusion/refs/heads/main/LICENSES.md
 	b2sums = 02b4a21de1049ad3fb76f90c5b8d21b6db163fc5b0beefa770558594a92bb9c1b7aa60039ba675c5e57389d9525814397a6a563c8467fb8973a5d206df7b41c2
-	source_x86_64 = https://public.cdn.getdbt.com/fs/cli/fs-v2.0.19-x86_64-unknown-linux-gnu.tar.gz
-	b2sums_x86_64 = fe151e19b1ace9dbaf54e0f4ad3b3a80527269a2d1e79ed1f662f299f190fbfa533df225901b5018de17fc0eb602b00a7e5017f5ed9ecf406f0270fd876aaed6
-	source_aarch64 = https://public.cdn.getdbt.com/fs/cli/fs-v2.0.19-aarch64-unknown-linux-gnu.tar.gz
-	b2sums_aarch64 = 51e26d6b53c4a978ff4f54d8fd6c32947453210dc18d71ef40f47b391af703148665db50b72b17c3ab9e1833311b58cb80d4ce3449a03bf1c8bf1c692ab84502
+	source_x86_64 = https://public.cdn.getdbt.com/fs/cli/fs-v2.0.20-x86_64-unknown-linux-gnu.tar.gz
+	b2sums_x86_64 = b73ed796423adec141165b5725022c7294c20ecc1fb024935683b42f326e1d1fd92c7bba9d809ef1ddfdb577e9a69a4303881385885aa491be0c4a2eba82cb37
+	source_aarch64 = https://public.cdn.getdbt.com/fs/cli/fs-v2.0.20-aarch64-unknown-linux-gnu.tar.gz
+	b2sums_aarch64 = bd8a8f43756153d208f665ea58e00b306dd3afc63e2b2c505faca90690d2a3071ca90b03a7ffabe7be9f497593749ada82ebf8394a0e803654cc390833715102
 
 pkgname = dbt-fusion-bin
