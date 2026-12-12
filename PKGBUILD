@@ -1,4 +1,4 @@
-# Maintainer: BurekOne
+# Maintainer: BurekOne <zaludjenik at hotmail dot com>
 
 pkgname=dungeonfray
 pkgver=0.8
