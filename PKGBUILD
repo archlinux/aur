@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=bonedry
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Pure-Rust headless 3D and 2D rigging, cloth and kinematics engine, CLI and MCP server"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('MIT' 'Apache-2.0')
 depends=('glibc' 'libgcc')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ddd3b75bfcb6b87e84a498943e72f52ae79304ebdd05e0c4347fed156c7bab19')
+sha256sums=('232aa9e717c4e767f199021a7cb0c257b7ecfd3cdf1479be718df99b53f2ab8b')
 
 _repo=wrong-nebula/bonedry
 
