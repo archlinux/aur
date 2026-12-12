@@ -1,7 +1,7 @@
 # Maintainer:  Vitalii Kuzhdin <vitaliikuzhdin@gmail.com>
 
 pkgname="libe57format"
-pkgver=3.4.1
+pkgver=3.5.0
 pkgrel=1
 pkgdesc="Library for reading & writing the E57 file format"
 arch=(
@@ -27,7 +27,7 @@ _pkgsrc="${url##*/}-${pkgver}"
 source=(
   "${url}/archive/refs/tags/v${pkgver}/${_pkgsrc}.tar.gz"
 )
-b2sums=('9e057d2db3298455933f65d22fb6dc6dbca35c99c1d8511374cee7195937ce6e15150e20dc1812f8549b24ceac4f97ca3cdd4012a2b12e6cdca8dfc85f07c6f6')
+b2sums=('c2ee6d8ea6f04f6f1a723510c1060f9e3b8af53f69e05221e31094d028c1e3fb272b299f5a134d8068587196734ba8b6e5b9511a21061dd1bb7f9c6012c076cd')
 
 build() {
   local cmake_options=(
