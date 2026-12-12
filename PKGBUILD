@@ -1,27 +1,27 @@
-# Maintainer: Butui Hu <hot123tea123@gmail.com>
+# Maintainer: Felipe BF <fprgw32 at gmail dot com>
+# Contributor: Butui Hu <hot123tea123@gmail.com>
 
 _pkgname=camelot
-pkgname=python-camelot
-pkgver=2.0.0
+pkgname="python-${_pkgname}"
+pkgver=2.2.0
 pkgrel=1
 pkgdesc='A Python library to extract tabular data from PDFs'
 arch=('any')
-url='https://github.com/camelot-dev/camelot'
+url="https://github.com/camelot-dev/${_pkgname}"
 license=('MIT')
 depends=(
   ghostscript
   python-chardet
   python-click
-  python-ghostscript
   python-matplotlib
   python-numpy
   python-opencv
   python-openpyxl
   python-pandas
   python-pdfminer
-  python-pdftopng
   python-pypdf
   python-tabulate
+  python-pypdfium2
   tk
 )
 makedepends=(
@@ -31,13 +31,14 @@ makedepends=(
   python-setuptools-scm
   python-wheel
 )
-source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/camelot-dev/camelot/archive/v${pkgver}.tar.gz")
-sha512sums=('1f17fcacafbbfb66f974fffd199161df3ced1d827746ef899468a16001c67eeac3eea30fe11b744660d649144c8db1e8ece5f3a8d2acc799c996fe920909d1bd')
+
+source=("${_pkgname}-${pkgver}.tar.gz::$url/archive/v${pkgver}.tar.gz")
+sha512sums=('047d5723a76c018a7484ba9d763f803980e6fd530001920625a88f4148f6e2a31edbdd1d601df8f13010aabc4b28196a5fcb1ed2701188928f028efd6617dca3')
 
 build() {
   cd "${_pkgname}-${pkgver}"
   SETUPTOOLS_SCM_PRETEND_VERSION=${pkgver} \
-  python -m build --wheel --no-isolation
+    python -m build --wheel --no-isolation
 }
 
 package() {
