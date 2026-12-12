@@ -1,6 +1,6 @@
 pkgbase = linuxqq-wayland-fix
 	pkgdesc = 修复 Linux QQ 在 Wayland 下的屏幕共享、共享电脑声音、剪贴板和截图问题
-	pkgver = 0.2.31
+	pkgver = 0.2.32
 	pkgrel = 1
 	url = https://github.com/SHORiN-KiWATA/linuxqq-wayland-fix
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = linuxqq-wayland-fix
 	conflicts = linuxqq-wayland-fix-git
 	conflicts = linuxqq-clipsync
 	options = !debug
-	source = linuxqq-wayland-fix-0.2.31.tar.gz::https://github.com/SHORiN-KiWATA/linuxqq-wayland-fix/archive/refs/tags/v0.2.31.tar.gz
-	sha256sums = 761566d4b63f69eb02d4305d8ab59c2c6d5f98255e80b754c09c33a87a5d7d2d
+	source = linuxqq-wayland-fix-0.2.32.tar.gz::https://github.com/SHORiN-KiWATA/linuxqq-wayland-fix/archive/refs/tags/v0.2.32.tar.gz
+	sha256sums = 902026165fc8591997c7e0a7fadd570f2adf37d34b384a69d62d03ab113a8fa3
 
 pkgname = linuxqq-wayland-fix
