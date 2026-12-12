@@ -1,10 +1,10 @@
 # Maintainer: Sokpiseth Thin <sokpiseth.thin@gmail.com>
 pkgname=rustzone
-pkgver=0.8.0
+pkgver=0.8.4
 pkgrel=1
 pkgdesc="Native student client for DMU LearningZone"
 arch=('x86_64')
-url="https://github.com/qwlp/rustzone"
+url="https://github.com/qwlsp/rustzone"
 license=('MIT')
 # Native TLS objects do not link reliably with makepkg's C/C++ LTO flags.
 options=('!lto')
@@ -25,7 +25,7 @@ optdepends=(
   'libnotify: desktop notifications for new grades, slides, and announcements'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d194444192fe7afb24c80c780392f08b0ecc15d870b28c9826dfd63d3fc7a134')
+sha256sums=('c23d939c7cd38d5284faf0784af6991d68050732c602c85f784a623bcf1c5744')
 
 prepare() {
   cd "$pkgname-$pkgver"
