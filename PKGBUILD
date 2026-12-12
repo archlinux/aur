@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=iNETgrate
-_pkgver=1.10.0
+_pkgver=1.12.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -36,8 +36,8 @@ optdepends=(
   r-tcgabiolinks
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('35cff7010388389764abcab1cd96088f')
-b2sums=('a9a2da611a3396d6484bde8c662109f3614851bce7b09b4332e7f417fd6d766fba11165187424552e24a881cc4a055f88b2ca6a3445a6b3864980b154e2f0bb0')
+md5sums=('7c128ea179af79a143cc142977c98744')
+b2sums=('3933eee4e260f013b4f42e10e3fa0f22dbb3a03caeb3cb0d891a88414c08be54d6de5fb011683c0eb0feb058d772da97209b4df7fa7a4988d583c0064772573b')
 
 build() {
   mkdir build
