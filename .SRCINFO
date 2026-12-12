@@ -1,6 +1,6 @@
 pkgbase = openmouse-desktop-bin
 	pkgdesc = Native desktop app for configuring gaming mice and keyboards (GPUI/Rust, prebuilt)
-	pkgver = 1.7.0
+	pkgver = 1.8.0
 	pkgrel = 1
 	url = https://github.com/OpenMouse-Project/Desktop
 	arch = x86_64
@@ -16,16 +16,16 @@ pkgbase = openmouse-desktop-bin
 	optdepends = vulkan-driver: Vulkan GPU driver, required to draw the window (vulkan-radeon, vulkan-intel, nvidia-utils, ...)
 	optdepends = curl: update checks
 	optdepends = polkit: "Fix permissions" button for hidraw access (not needed with the bundled udev rule)
-	provides = openmouse-desktop=1.7.0
+	provides = openmouse-desktop=1.8.0
 	conflicts = openmouse-desktop
-	noextract = openmouse-desktop-1.7.0-x86_64.tar.gz
+	noextract = openmouse-desktop-1.8.0-x86_64.tar.gz
 	options = !strip
 	options = !debug
-	source = openmouse-desktop-1.7.0-x86_64.tar.gz::https://github.com/OpenMouse-Project/Desktop/releases/download/v1.7.0/openmouse-desktop-linux-x86_64.tar.gz
-	source = LICENSE-1.7.0::https://raw.githubusercontent.com/OpenMouse-Project/Desktop/v1.7.0/LICENSE
-	source = install-linux-1.7.0.sh::https://raw.githubusercontent.com/OpenMouse-Project/Desktop/v1.7.0/install-linux.sh
-	sha256sums = 6d96189f8e2bf0ecc9b216655f8612d51b8dd19c5a4f8183da28983b59253a33
+	source = openmouse-desktop-1.8.0-x86_64.tar.gz::https://github.com/OpenMouse-Project/Desktop/releases/download/v1.8.0/openmouse-desktop-linux-x86_64.tar.gz
+	source = LICENSE-1.8.0::https://raw.githubusercontent.com/OpenMouse-Project/Desktop/v1.8.0/LICENSE
+	source = install-linux-1.8.0.sh::https://raw.githubusercontent.com/OpenMouse-Project/Desktop/v1.8.0/install-linux.sh
+	sha256sums = f4882ca279bc9dbb763f03805b6e1aab18a75725c934adb6e6a9b75c51db7930
 	sha256sums = 429cc8696668f427bbce064e7527bc1ed0f74ad0e99f44419af22836993d73b3
-	sha256sums = 0a73a7d1f0405d8543d01a885270b78bce9a6072505d1bc98afb631a70d630ab
+	sha256sums = 00bc4bc092429809bd693e5cd4d09066b19dd7dffb25682ba5e78fc9900a7223
 
 pkgname = openmouse-desktop-bin
