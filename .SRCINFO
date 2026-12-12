@@ -1,6 +1,6 @@
 pkgbase = r-chromote
 	pkgdesc = Headless Chrome Web Browser Interface
-	pkgver = 0.5.1
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://cran.r-project.org/package=chromote
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = r-chromote
 	optdepends = r-rmarkdown
 	optdepends = r-showimage
 	optdepends = r-testthat
-	source = https://cran.r-project.org/src/contrib/chromote_0.5.1.tar.gz
-	sha256sums = b0caa76507a2dea3c524c84d99ca0ac77eb8b46b60adc02fbc80c67741b354b5
+	source = https://cran.r-project.org/src/contrib/chromote_0.6.0.tar.gz
+	sha256sums = f6c0b0772021cdf0dba598390cf5514a362e277db67fea74b8840538e953c60d
 
 pkgname = r-chromote
