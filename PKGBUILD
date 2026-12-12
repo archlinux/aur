@@ -4,7 +4,7 @@
 
 pkgname='bitwig-studio-earlyaccess'
 _basever='6.2'
-_betaver='1'
+_betaver='2'
 pkgver=${_basever}b${_betaver}
 #pkgver=${_basever}
 pkgrel='1'
@@ -25,7 +25,7 @@ source=("bitwig-studio-${_basever}-beta-${_betaver}.deb::https://www.bitwig.com/
 #RELEASE SOURCE
 #source=("bitwig-studio-${_basever}.deb::https://www.bitwig.com/dl/Bitwig%20Studio/${_basever}/installer_linux/")
 
-sha256sums=('bf06d00d5821e7e2e07b6ba6da22e0962dc252893cb1103da1f9a978790f9761')
+sha256sums=('204a95a94b5ea85350dacc1bb0c6d31c48bf30ae3695aa640df4835d6dd7a68a')
 
 package() {
   # Unpack package contents
