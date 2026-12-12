@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=ELMER.data
-_pkgver=2.36.0
+_pkgver=2.38.0
 pkgname=r-${_pkgname,,}
-pkgver=2.36.0
+pkgver=2.38.0
 pkgrel=1
 pkgdesc='Data for the ELMER package'
 arch=('any')
@@ -11,7 +11,9 @@ url="https://bioconductor.org/packages/${_pkgname}"
 license=('GPL')
 depends=(
   r
+  r-biostrings
   r-genomicranges
+  r-multiassayexperiment
 )
 optdepends=(
   r-biocstyle
@@ -22,7 +24,7 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/data/experiment/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('664675699574d9b64a7e0be7d6777b28b7d10ede739081c43e0f289ea30fb289')
+sha256sums=('82d1b228ab831736b67fcec69e486983ab0fa6d94deefdbba0236b80a54ab555')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
