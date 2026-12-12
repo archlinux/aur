@@ -1,6 +1,6 @@
 pkgbase = r-rnaseqsamplesize
 	pkgdesc = RnaSeqSampleSize
-	pkgver = 2.22.0
+	pkgver = 2.24.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/RnaSeqSampleSize
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = r-rnaseqsamplesize
 	optdepends = r-biocstyle
 	optdepends = r-knitr
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/RnaSeqSampleSize_2.22.0.tar.gz
-	sha256sums = f4076b022f782ddcddd405181ac5f2e59b7d2f0b0e45c7843c05d1572cf2348b
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/RnaSeqSampleSize_2.24.0.tar.gz
+	sha256sums = 15a1e5beb5049b6a9a904a0287393edeef10fd916ba83139623b369e84bfd73d
 
 pkgname = r-rnaseqsamplesize
