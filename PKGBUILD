@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Per-app network rate limiter and traffic monitor for Linux. Pure eBPF. Boring and silent but killer."
 
-pkgver=80.4.0
+pkgver=80.5.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,8 +29,8 @@ options=('!strip')
 
 source=("USAGE-${pkgver}.md::${_ghurlraw}/docs/USAGE.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
-sha256sums=('501642e1bb5aa6988e8a5f1b606aed8480a988f786d1865445edc9bf573ea4e8')
-sha256sums_x86_64=('2ac53c09b22026156ddb82b2462ab953b451c94952e8a8a3ca26af2f01f3ca93')
+sha256sums=('a43843f4a1691dd1b1c6a4a202cd5895c4c3c88a39b7ec8b2b170a83df1da78d')
+sha256sums_x86_64=('6b366c5b2b15713c185545dc4928a678e13bd44cf3f6cd4d94c72f51e8ced7eb')
 
 
 package() {
