@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
-  <mime-type type="application/x-mrpack">
+  <mime-type type="application/x-modrinth-modpack+zip">
     <comment>Modrinth Modpack</comment>
     <comment xml:lang="lt">Modrinth modpaketas</comment>
     <icon name="oranglauncher"/>
     <glob pattern="*.mrpack"/>
+  </mime-type>
+  <mime-type type="application/x-orangpack">
+    <comment>OrangLauncher Modpack</comment>
+    <icon name="oranglauncher"/>
+    <glob pattern="*.orangpack"/>
   </mime-type>
 </mime-info>
