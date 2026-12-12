@@ -1,0 +1,49 @@
+Report each completed output page to CUPS. All supplied PPDs use
+cupsManualCopies, so the raster stream already includes each copy.
+Use per-page increments so multiple documents in one job add up.
+
+--- a/tocanonij/src/main.c
++++ b/tocanonij/src/main.c
+@@ -568,7 +568,7 @@
+ 	retSize = write( 1, bufTop, writtenSize_long );
+ 
+ 	/* Write Page Data */
+-	while ( 1 ) {
++	for (int page = 1; ; ++page) {
+ 		int readBytes = 0;
+ 		int writeBytes;
+ 		char *pCurrent;
+@@ -656,6 +656,8 @@
+ 			} while( writeBytes > 0 );
+ 
+ 		}
++
++		fprintf(stderr, "PAGE: %d 1\n", page);
+ 	}
+ 
+ 	/* CNCL_GetPrintCommand */
+--- a/cmdtocanonij3/filter/cmdtocanonij.c
++++ b/cmdtocanonij3/filter/cmdtocanonij.c
+@@ -592,6 +592,8 @@
+ 		goto error_exit;
+ 	}
+ 
++	if (dType == CMD_TEST_PRINT)
++		fputs("PAGE: 1 1\n", stderr);
+ 	rtn = PROC_SUCCEEDED;
+ 
+ 
+--- a/cmdtocanonij2/filter/cmdtocanonij.c
++++ b/cmdtocanonij2/filter/cmdtocanonij.c
+@@ -417,7 +417,10 @@
+ 		}
+ 
+ 		// perform only first command.
+-		return write_command(mnt_command);
++		int result = write_command(mnt_command);
++		if (result == PROC_SUCCEEDED && strcmp(mnt_command, "@TestPrint=NozzleCheck") == 0)
++			fputs("PAGE: 1 1\n", stderr);
++		return result;
+ 	}
+ 
+ 	fprintf(stderr, "DEBUG: [cmdtocanonij] cannot detect command.\n");
