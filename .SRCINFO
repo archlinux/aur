@@ -1,6 +1,6 @@
 pkgbase = unsloth-desktop-bin
 	pkgdesc = Unsloth - train and run open models locally (prebuilt)
-	pkgver = 0.1.933.beta
+	pkgver = 0.1.934.beta
 	pkgrel = 1
 	url = https://unsloth.ai/
 	arch = x86_64
@@ -23,9 +23,9 @@ pkgbase = unsloth-desktop-bin
 	provides = unsloth
 	conflicts = unsloth
 	options = !strip
-	source_x86_64 = unsloth-desktop-bin-0.1.933.beta-x86_64.deb::https://github.com/unslothai/unsloth/releases/download/v0.1.933-beta/Unsloth-Desktop-Ubuntu.deb
-	sha256sums_x86_64 = d45a96ece090940b5cf345ffb64f2386ef7dea6fd43401125d2c463373289ad9
-	source_aarch64 = unsloth-desktop-bin-0.1.933.beta-aarch64.deb::https://github.com/unslothai/unsloth/releases/download/v0.1.933-beta/Unsloth-Desktop-Ubuntu-ARM64.deb
-	sha256sums_aarch64 = 47a9280f1c96fc6f4c85821fe06a1542537960846e6fdb5d2c0897f7b087e503
+	source_x86_64 = unsloth-desktop-bin-0.1.934.beta-x86_64.deb::https://github.com/unslothai/unsloth/releases/download/v0.1.934-beta/Unsloth-Desktop-Ubuntu.deb
+	sha256sums_x86_64 = b0b71c60263fb709ac918fb1526a9292c8ec8d44d5c1673fdf5a33ff9b80ade8
+	source_aarch64 = unsloth-desktop-bin-0.1.934.beta-aarch64.deb::https://github.com/unslothai/unsloth/releases/download/v0.1.934-beta/Unsloth-Desktop-Ubuntu-ARM64.deb
+	sha256sums_aarch64 = 5fa8ed4a6b40260c3d6a167ba7da65258e3684bfef15f1a951657803228f4490
 
 pkgname = unsloth-desktop-bin

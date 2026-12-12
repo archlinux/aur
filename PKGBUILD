@@ -12,7 +12,7 @@
 # "# Added by Unsloth installer"); package removal does not undo these.
 
 pkgname=unsloth-desktop-bin
-pkgver=0.1.933.beta
+pkgver=0.1.934.beta
 pkgrel=1
 pkgdesc='Unsloth - train and run open models locally (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -51,9 +51,9 @@ options=('!strip')
 
 _tag="v${pkgver/.beta/-beta}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.deb"::"https://github.com/unslothai/unsloth/releases/download/${_tag}/Unsloth-Desktop-Ubuntu.deb")
-sha256sums_x86_64=('d45a96ece090940b5cf345ffb64f2386ef7dea6fd43401125d2c463373289ad9')
+sha256sums_x86_64=('b0b71c60263fb709ac918fb1526a9292c8ec8d44d5c1673fdf5a33ff9b80ade8')
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb"::"https://github.com/unslothai/unsloth/releases/download/${_tag}/Unsloth-Desktop-Ubuntu-ARM64.deb")
-sha256sums_aarch64=('47a9280f1c96fc6f4c85821fe06a1542537960846e6fdb5d2c0897f7b087e503')
+sha256sums_aarch64=('5fa8ed4a6b40260c3d6a167ba7da65258e3684bfef15f1a951657803228f4490')
 
 package() {
 	bsdtar -xf data.tar.gz -C "$pkgdir"
