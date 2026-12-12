@@ -1,6 +1,6 @@
 pkgbase = protonaut-git
 	pkgdesc = A desktop companion dashboard for your Steam/Proton library on Linux, built with Wails (Go + React)
-	pkgver = 0.1.10.r0.g8a04763
+	pkgver = 0.1.11.r0.g86a57e1
 	pkgrel = 1
 	url = https://github.com/Eloreden/protonaut
 	arch = x86_64
