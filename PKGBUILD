@@ -1,4 +1,5 @@
-# Maintainer: Matthew Gamble <git@matthewgamble.net>
+# Maintainer: Nina Mayhew <ninamayhew@pm.me>
+# Contributor: Matthew Gamble <git@matthewgamble.net>
 # Contributor: Fergus Longley <ferguslongley at gmail dot com>
 # Contributer: Alexandre Petitjean <alpetitjean at gmail dot com>
 
