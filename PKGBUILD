@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=miaViz
-_pkgver=1.20.0
+_pkgver=1.22.0
 pkgname=r-${_pkgname,,}
-pkgver=1.20.0
+pkgver=1.22.0
 pkgrel=1
 pkgdesc='Microbiome Analysis Plotting and Visualization'
 arch=('any')
@@ -58,7 +58,7 @@ optdepends=(
   r-vipor
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('436115872a89a9d973c04e9a78ca42a7ea2912a072b224a03ffea0f142e2e467')
+sha256sums=('4c98192e29ffbcec1fdefd317f8a5fa82bddf1c12b3adf19d61808c6c6c4a139')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
