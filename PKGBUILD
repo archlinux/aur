@@ -2,7 +2,7 @@
 
 pkgname='nkit-ui-git'
 pkgver=3
-pkgrel=1
+pkgrel=2
 
 _pkgname='NKit'
 _gc_gh_ver='GrindCore-20261105-230'
@@ -16,6 +16,7 @@ arch=('x86_64')
 url='https://github.com/Nanook/NKit'
 license=('MIT')
 
+depends=("nkit-common")
 makedepends=(git "dotnet-sdk-$_dotnet_sdk")
 conflicts=("${pkgname%-*}")
 provides=("${pkgname%-*}")
@@ -83,10 +84,6 @@ build() {
 
 package() {
   cd "${srcdir}/${_pkgname}"
-  install -Dm644 'LICENSE'           "$pkgdir/usr/share/licenses/${_pkgname,,}/LICENSE"
-  install -Dm644 'README.md'         "$pkgdir/usr/share/doc/${_pkgname,,}/README.md"
-  install -Dm644 'RELEASE_NOTES.md'  "$pkgdir/usr/share/doc/${_pkgname,,}/RELEASE_NOTES.md"
-
   install -Dm644 'NKit.UI/Assets/NKit.png'  "$pkgdir/usr/share/icons/hicolor/256x256/apps/nkit.png"
   install -Dm644 'NKDS.UI/Assets/NKDS.png'  "$pkgdir/usr/share/icons/hicolor/256x256/apps/nkds.png"
 
@@ -98,11 +95,6 @@ package() {
   install -Dm755 'nkds-ui'              "$pkgdir/usr/bin/nkds-ui"
   install -Dm755 'libHarfBuzzSharp.so'  "$pkgdir/usr/lib/libHarfBuzzSharp.so"
   install -Dm755 'libSkiaSharp.so'      "$pkgdir/usr/lib/libSkiaSharp.so"
-
-  cd 'defaults/fix'
-  for fix_file in *.yaml; do
-    install -Dm644 "$fix_file" "$pkgdir/usr/share/${_pkgname,,}/fix/$fix_file"
-  done
 
   install -d "$pkgdir/usr/share/applications"
   cat << EOF > "$pkgdir/usr/share/applications/nkit-nkit-ui.desktop"
