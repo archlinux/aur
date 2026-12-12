@@ -1,6 +1,6 @@
 pkgbase = nightcap-mac-bin
 	pkgdesc = Runs Roblox's macOS client on Linux (release package)
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/CoderDayton/nightcap-mac
 	arch = x86_64
@@ -39,10 +39,10 @@ pkgbase = nightcap-mac-bin
 	provides = nightcap-mac
 	conflicts = nightcap-mac
 	conflicts = nightcap-mac-git
-	noextract = nightcap-mac-0.2.1-1-x86_64.pkg.tar.zst
+	noextract = nightcap-mac-0.2.2-1-x86_64.pkg.tar.zst
 	options = !debug
 	options = !strip
-	source = https://github.com/CoderDayton/nightcap-mac/releases/download/v0.2.1/nightcap-mac-0.2.1-1-x86_64.pkg.tar.zst
-	sha256sums = 4258f387ea65cb22139433921ef1773ff4ca8bd7465fabb792d73a03bce69b5f
+	source = https://github.com/CoderDayton/nightcap-mac/releases/download/v0.2.2/nightcap-mac-0.2.2-1-x86_64.pkg.tar.zst
+	sha256sums = c19be1e9d2ce7f8f35b6bd95351ae6bbf52c42be4277ef65bafc117d5da94c81
 
 pkgname = nightcap-mac-bin
