@@ -4,7 +4,7 @@
 _mayaver=2027
 
 pkgname=maya-arnold
-pkgver=5.6.4
+pkgver=5.6.4.2
 pkgrel=1
 pkgdesc='Autodesk Maya Arnold Renderer Plugin'
 arch=('x86_64')
@@ -15,19 +15,24 @@ optdepends=('maya-usd: Universal scene description support'
             'maya-bifrost: Bifrost effects support')
 
 DLAGENTS+=('manual::/usr/bin/echo \ \ Note: Please download the package manually from Autodesk.com')
-source=("manual://package.tgz")
-b2sums=('13d65265086e4f481bfe0bf15e41a7b03022195c0157411564e730566dfc63ad5c8a8a67776f617e0f0e7081e0aa710e7d6315e5fafc45473392881e34565c5e')
+source=("manual://MtoA-${pkgver}-linux-${_mayaver}.run")
+b2sums=('746beb79f775274b1844f38b60b02e90366063b63b0d70ca66eeb8b42aece4286b3fdf0a652915523911be6b98e6bac90ac3e04a915c01218aa75638dfb15aa6')
 
 options=(!strip)
 
 prepare() {
-    sed -i "s|any .|any /usr/autodesk/maya${_mayaver}/plug-ins/arnold|g" mtoa.mod
+    rm -Rf extracted
+    chmod +x ./MtoA-${pkgver}-linux-${_mayaver}.run
+    ./MtoA-${pkgver}-linux-${_mayaver}.run --tar xvf
+    mkdir extracted
+    echo 'Extracting tgz...'
+    bsdtar -xf *.tgz --directory extracted
+    sed -i "s|any .|any /usr/autodesk/maya${_mayaver}/plug-ins/arnold|g" extracted/mtoa.mod
 }
 
 package() {
-    unlink package.tgz
     mkdir -p "$pkgdir/usr/autodesk/maya${_mayaver}/"{modules,plug-ins/arnold}
 
-    mv mtoa.mod "$pkgdir/usr/autodesk/maya${_mayaver}/modules/"
-    mv * "$pkgdir/usr/autodesk/maya${_mayaver}/plug-ins/arnold/"
+    mv extracted/mtoa.mod "$pkgdir/usr/autodesk/maya${_mayaver}/modules/"
+    mv extracted/* "$pkgdir/usr/autodesk/maya${_mayaver}/plug-ins/arnold/"
 }
