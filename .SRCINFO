@@ -1,6 +1,6 @@
 pkgbase = xefm
 	pkgdesc = A dual-pane file manager for the desktop and the terminal
-	pkgver = 1.19.0
+	pkgver = 1.20.0
 	pkgrel = 1
 	url = https://github.com/crftwr/xefm
 	arch = any
@@ -21,7 +21,7 @@ pkgbase = xefm
 	depends = python-puikit
 	provides = xefm
 	conflicts = python-xefm
-	source = xefm-1.19.0.tar.gz::https://github.com/crftwr/xefm/archive/refs/tags/v1.19.0.tar.gz
-	sha256sums = 3d617036e1176332e5792b3ffe8f16458dd4379bad49ebf54447aca6cd0acbbe
+	source = xefm-1.20.0.tar.gz::https://github.com/crftwr/xefm/archive/refs/tags/v1.20.0.tar.gz
+	sha256sums = dc1d2f4cf6da8702c3c439aa21018f8482b239d2d5a254c701eed5f652dddd2a
 
 pkgname = xefm
