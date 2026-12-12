@@ -3,7 +3,7 @@
 
 pkgname=lib32-jemalloc
 _pkgbasename=jemalloc
-pkgver=5.3.0
+pkgver=5.4.0
 pkgrel=1
 pkgdesc='General-purpose scalable concurrent malloc implementation (32-bit)'
 arch=('x86_64')
@@ -15,7 +15,7 @@ options=('!lto')
 provides=('libjemalloc.so')
 optdepends=("${_pkgbasename}")
 source=("https://github.com/jemalloc/jemalloc/releases/download/${pkgver}/${_pkgbasename}-${pkgver}.tar.bz2")
-sha256sums=('2db82d1e7119df3e71b7640219b6dfe84789bc0537983c3b7ac4f7189aecfeaa')
+sha256sums=('200776fac271093e7c2f21edd6d62657ecd2be578d9328633f2a86bfa6ef4f1d')
 
 build() {
   cd "${srcdir}/${_pkgbasename}-${pkgver}"
