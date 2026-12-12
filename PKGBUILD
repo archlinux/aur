@@ -5,7 +5,7 @@ _pkgname=bamsignals
 _pkgver=1.46.0
 pkgname=r-${_pkgname,,}
 pkgver=1.46.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Extract read count signals from bam files'
 arch=('x86_64')
 url="https://bioconductor.org/packages/${_pkgname}"
@@ -17,7 +17,6 @@ depends=(
   r-iranges
   r-rcpp
   r-rhtslib
-  r-zlibbioc
   make
 )
 optdepends=(

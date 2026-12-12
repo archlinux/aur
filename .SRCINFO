@@ -1,7 +1,7 @@
 pkgbase = r-bamsignals
 	pkgdesc = Extract read count signals from bam files
 	pkgver = 1.46.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://bioconductor.org/packages/bamsignals
 	arch = x86_64
 	license = GPL
@@ -11,7 +11,6 @@ pkgbase = r-bamsignals
 	depends = r-iranges
 	depends = r-rcpp
 	depends = r-rhtslib
-	depends = r-zlibbioc
 	depends = make
 	optdepends = r-biocstyle
 	optdepends = r-knitr
