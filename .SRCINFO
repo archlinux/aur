@@ -1,6 +1,6 @@
 pkgbase = matty-bin
 	pkgdesc = Fast native Mattermost client written in Rust with GPUI (prebuilt)
-	pkgver = 0.1.0beta.35
+	pkgver = 0.1.0beta.36
 	pkgrel = 1
 	url = https://github.com/karyalabs/matty
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = matty-bin
 	conflicts = matty
 	options = !strip
 	options = !debug
-	source = https://github.com/karyalabs/matty/releases/download/v0.1.0-beta.35/Matty-0.1.0-beta.35-linux-x86_64.tar.gz
-	sha256sums = 84ae4ba297b52e2b4d6c2599f7c5911f8657fb6b0de9e7feed7ca45eb1132ec0
+	source = https://github.com/karyalabs/matty/releases/download/v0.1.0-beta.36/Matty-0.1.0-beta.36-linux-x86_64.tar.gz
+	sha256sums = b8aaaa55dccfd5d9010d95a384199e22f70cf45b9996d7bd7d3fe4d709b7309f
 
 pkgname = matty-bin
