@@ -13,10 +13,10 @@ conflicts=('chibi' 'chibi-cli-git')
 depends=('glibc')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/CosmicPredator/chibi-cli/releases/download/v${pkgver}/chibi_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('6765ae50dcd7d02d85fd3fb1041ac333779b238a69ecd69d25f1ef98c9d57a58')
+sha256sums_aarch64=('cdfc2d8a20814b575949d47321d632ad5f0a7f1df418f74e50ea0e64cbd48d94')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/CosmicPredator/chibi-cli/releases/download/v${pkgver}/chibi_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('66bc8ede572d71883f8a022a648945c5c1bd0d67f13f374b7c538294ed147644')
+sha256sums_x86_64=('455b463632329e3fe84563e60d0597ceba1485fefbcfb6d52227a2c9c6f264c9')
 
 package() {
   install -Dm755 "./chibi" "${pkgdir}/usr/bin/chibi"
