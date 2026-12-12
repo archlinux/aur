@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=RegionalST
-_pkgver=1.10.0
+_pkgver=1.12.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -39,8 +39,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('4389931e6a1b874cd28b9c9cdba4bf90')
-b2sums=('1e43d6fb74445f3e0071a66361c290bdc6356331a6ac5aaedb106a13b032ca3434fa5fead7074e145a22fb213ddb9920c225b2a9d153ea1ace8b8a282bef78a9')
+md5sums=('8bff7aaa2bf1a80a730c676bfcd86e91')
+b2sums=('8b8e7a53019c4d40cc17a631cbb598b66e488a6abe762aad46eb5b1afedceef8d93ec2c11bb934301eeeff60dc66bd92ee0f60468c9aa555f456e3d4fa4c272a')
 
 build() {
   mkdir build
