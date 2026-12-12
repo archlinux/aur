@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=git-mirror-bin
-pkgver=0.14.18
+pkgver=0.14.19
 pkgrel=1
 pkgdesc="Mirror external repositories to GitLab, GitHub and more"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/git-mirror-v${pkgver}-linux-x86_64.tar.gz")
-sha256sums_x86_64=('95298efebb75e522c709bd6a1453fad522254bceb80184f24696eedf3bf6e579')
+sha256sums_x86_64=('b699b7079b7883280d4873900e2d36a0276a81c866347cdc35a97f74eda71502')
 
 package() {
   install -Dm755 "git-mirror" "${pkgdir}/usr/bin/git-mirror"
