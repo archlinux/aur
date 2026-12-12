@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=celq-bin
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Query and transform JSON, YAML, TOML, XML, and JSON5 data with CEL expressions"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE-MIT::https://raw.githubusercontent.com/Iva
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/IvanIsCoding/celq/releases/download/v${pkgver}/celq-linux-x86_64-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/IvanIsCoding/celq/releases/download/v${pkgver}/celq-linux-aarch64-gnu.tar.gz")
 sha256sums=('c73e3f239b267fb3f998a0535e250920e1e520ec3b5b567894798f76f56b9bb9')
-sha256sums_x86_64=('7aa67373bd5e1b18f9a397a1163e272b744c58a2ddaa70cd6296c73ad0fa1a5d')
-sha256sums_aarch64=('20b89df839b473ff53dc33b49630e98d73b117ccace5ef72b1884edec92a57b5')
+sha256sums_x86_64=('24f50b6f3d9d67aa6887303ddbad5824d485eda42c753e7051c7c28f8034cfdd')
+sha256sums_aarch64=('882dae00340138c9dac6802f257af55d52f32f3ebab65ddaa1b5611abba35f99')
 
 latestver() {
     gh api --paginate repos/IvanIsCoding/celq/releases --jq '.[] | select(.prerelease == false and .draft == false and any(.assets[]; .name == "celq-linux-x86_64-gnu.tar.gz") and any(.assets[]; .name == "celq-linux-aarch64-gnu.tar.gz")) | .tag_name' |
