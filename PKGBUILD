@@ -8,7 +8,7 @@
 #
 
 pkgname=com.qq.wecom.spark
-pkgver=5.0.13.8035_8rc13
+pkgver=5.0.13.8035_8rc12
 pkgrel=1
 pkgdesc='企业微信 5.0.13.8035，内置私有 Wine 11.20 的 Linux amd64 适配版'
 arch=('x86_64')
@@ -18,6 +18,7 @@ license=('custom:wecom')
 options=('!strip' '!debug' '!lto' '!emptydirs')
 
 _debver='5.0.13.8035-8.rc12'
+_urlver='5.0.13.8035-8-rc12'
 _debname="com.qq.wecom.spark_${_debver}_amd64.deb"
 _appdir="/opt/apps/${pkgname}/files"
 
@@ -35,7 +36,7 @@ provides=('wecom')
 conflicts=('wecom' 'wecom-bin' 'wecom-linux')
 
 source_x86_64=(
-  "https://github.com/pujx233/wecom-linux/releases/download/${_debver}/${_debname}"
+  "https://github.com/pujx233/wecom-linux/releases/download/v${_urlver}/${_debname}"
   "${_hookso}"
   "${_hooklauncher}"
   "${_hookrollback}"
