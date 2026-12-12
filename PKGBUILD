@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=scider
-_pkgver=1.10.0
+_pkgver=1.12.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -23,9 +23,9 @@ depends=(
   r-janitor
   r-knitr
   r-lwgeom
+  r-patchwork
   r-pheatmap
   r-plotly
-  r-rbioformats
   r-s4vectors
   r-sf
   r-shiny
@@ -36,6 +36,7 @@ depends=(
   r-spatstat.geom
   r-summarizedexperiment
   r-uwot
+  r-withr
 )
 checkdepends=(
   r-edger
@@ -43,11 +44,12 @@ checkdepends=(
 )
 optdepends=(
   r-edger
+  r-rbioformats
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('1344a174d2a3edeb5a2d2d509dc0a44b')
-b2sums=('493f00fef77945c7ce14a3b2e7b384ddcd33e0c02b0dfb1155bc0156aab6fe6873cb124e764574c5bd0befa5455183f09304b3b615725fff544753ab117b524c')
+md5sums=('10a2cbba287495a4d6ff791b02641210')
+b2sums=('bc03291f219c5e21262b5e3b8bb0c69e9f624349929c0691607c591ab351cc2d8871db78d045f9181b21f5c52f684d574fc013e2e769aea6be492ee17432bf2e')
 
 build() {
   mkdir build
