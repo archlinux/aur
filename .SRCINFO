@@ -1,0 +1,18 @@
+pkgbase = attack-shark-linux
+	pkgdesc = Attack Shark mouse configuration utility for Linux
+	pkgver = 2.2
+	pkgrel = 1
+	url = https://github.com/iago-fragnan/attack-shark-linux
+	arch = x86_64
+	license = GPL3
+	makedepends = cmake
+	depends = qt6-base
+	depends = systemd
+	depends = libusb
+	provides = attackshark-x11
+	conflicts = attackshark-x11
+	replaces = attackshark-x11
+	source = attack-shark-linux-2.2.tar.gz::https://github.com/iago-fragnan/attack-shark-linux/archive/refs/tags/v2.2.tar.gz
+	sha256sums = fbd691fbc6139d696af2a8bb165035f3ac9c5b449c38675ed9b1ff001d59300d
+
+pkgname = attack-shark-linux
