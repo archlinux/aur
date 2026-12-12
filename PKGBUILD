@@ -2,7 +2,7 @@
 _pkgname=en-croissant
 
 pkgname="${_pkgname}"-bin
-pkgver=0.16.1
+pkgver=0.16.2
 pkgrel=1
 pkgdesc="The Ultimate Chess Toolkit"
 arch=('x86_64')
@@ -23,7 +23,7 @@ depends=('hicolor-icon-theme'
 )
 
 source_x86_64=("https://github.com/franciscoBSalgueiro/en-croissant/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
-sha256sums_x86_64=('8ce8e48dd69914c853bfebe9a1a5813bf0e34db85f03ef5c4dc060b396a07a61')
+sha256sums_x86_64=('886c1f3fd31a471e01364631ee004928854aa156d5501058dc5e1c58b425e660')
 
 package() {
 	bsdtar -xf data.tar.* -C $pkgdir
