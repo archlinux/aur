@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=dreamlet
-_pkgver=1.2.1
+_pkgver=1.12.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -27,19 +27,21 @@ depends=(
   r-iranges
   r-irlba
   r-limma
-  r-lme4
   r-mashr
   r-matrixgenerics
   r-metafor
   r-purrr
   r-rcpp
   r-rdpack
+  r-reformulas
   r-remacor
   r-reshape2
   r-rlang
+  r-s4arrays
   r-s4vectors
   r-scattermore
   r-singlecellexperiment
+  r-sparsearray
   r-sparsematrixstats
   r-summarizedexperiment
   r-tidyr
@@ -58,6 +60,7 @@ optdepends=(
   r-experimenthub
   r-knitr
   r-muscat
+  r-muscdata
   r-pander
   r-rmarkdown
   r-runit
@@ -65,8 +68,8 @@ optdepends=(
   r-scuttle
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('c3e81ef429221ca65b0477fb6c354736')
-b2sums=('10497482c85fadd6fd5f8f1529bcf028086ed572f14f3fba4b5f4e8f8bd57860451db36a03558ff6dcf879cc89cb7264ee50bc5ac2326994dcdcbb9256ad3249')
+md5sums=('381b989adf8aa0c5a00c3ce23c5e9c5c')
+b2sums=('9f7fd52a52809b4c850279736990cd39f8901a5eb8d14fff450484ab69f0020ee7a87899724a932ca3307bc1be0103e4ec9c993c9c19dba225a5e47420b749e8')
 
 build() {
   mkdir build
