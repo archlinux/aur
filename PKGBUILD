@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=sitadela
-_pkgver=1.20.1
+_pkgver=1.22.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -34,8 +34,8 @@ optdepends=(
   r-runit
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('e32f3560136c33e74bdb51c1c372e3dc')
-b2sums=('90c78068c5fe1d33e8e20d5a50557f7dc26264629540bce9f7bbbebd164ff5207e98ba0e58c3daaf933f0dfada8c19bbdf3d0c27ea9a0e488586388d1b9df4c7')
+md5sums=('45a5f54908616879472bf69453128771')
+b2sums=('b69c61a8dcaae966f2d4293e537253a1c53e90f14c5463c1782ec91d747b530384200541a4d40ad6e5dbcee5e9687f29db2ac328a6b6aefe59741fc66a9eaded')
 
 build() {
   mkdir build

@@ -1,6 +1,6 @@
 pkgbase = r-sitadela
 	pkgdesc = An R package for the easy provision of simple but complete tab-delimited genomic annotation from a variety of sources and organisms
-	pkgver = 1.20.1
+	pkgver = 1.22.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/sitadela
 	arch = any
@@ -25,8 +25,8 @@ pkgbase = r-sitadela
 	optdepends = r-rmarkdown
 	optdepends = r-rmysql
 	optdepends = r-runit
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/sitadela_1.20.1.tar.gz
-	md5sums = e32f3560136c33e74bdb51c1c372e3dc
-	b2sums = 90c78068c5fe1d33e8e20d5a50557f7dc26264629540bce9f7bbbebd164ff5207e98ba0e58c3daaf933f0dfada8c19bbdf3d0c27ea9a0e488586388d1b9df4c7
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/sitadela_1.22.0.tar.gz
+	md5sums = 45a5f54908616879472bf69453128771
+	b2sums = b69c61a8dcaae966f2d4293e537253a1c53e90f14c5463c1782ec91d747b530384200541a4d40ad6e5dbcee5e9687f29db2ac328a6b6aefe59741fc66a9eaded
 
 pkgname = r-sitadela
