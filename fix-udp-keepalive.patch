@@ -1,0 +1,22 @@
+diff --git a/discord/ext/voice_recv/reader.py b/discord/ext/voice_recv/reader.py
+index 25a4173..549fb89 100644
+--- a/discord/ext/voice_recv/reader.py
++++ b/discord/ext/voice_recv/reader.py
+@@ -383,7 +383,7 @@ class SpeakingTimer(threading.Thread):
+ 
+ # TODO: unify into a single thread that does all keepalives
+ class UDPKeepAlive(threading.Thread):
+-    delay: int = 5000
++    delay: float = 5.0
+ 
+     def __init__(self, voice_client: VoiceRecvClient):
+         super().__init__(daemon=True, name=f"voice-udp-keepalive-{id(self):x}")
+@@ -416,7 +416,7 @@ class UDPKeepAlive(threading.Thread):
+                 break
+             else:
+                 self.counter += 1
+-                time.sleep(self.delay)
++                self._end_thread.wait(self.delay)
+ 
+     def stop(self) -> None:
+         self._end_thread.set()
