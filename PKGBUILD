@@ -1,7 +1,7 @@
 # Maintainer: SFN
 
 pkgname=material-maker
-pkgver=1.6
+pkgver=1.8
 pkgrel=1
 pkgdesc="A procedural textures authoring and 3D model painting tool based on the Godot game engine"
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('hicolor-icon-theme' 'libglvnd' 'libxcursor' 'libxi' 'libxinerama' 'libxrandr' 'libvulkan.so')
 makedepends=('godot' 'godot-export-templates-linux')
 source=("git+https://github.com/RodZill4/material-maker.git#tag=${pkgver}")
-b2sums=('dae64d8d5d88e6f78c146b654c854e73df1ac8401deedef468a4dee664ad6039a293c03393ea0ab7879eec2569c1da3d07fe1f0858dab458be0a105e77031f27')
+b2sums=('b6ae4941d9737ccf92ec7d113adae7b43d40805edc796417e918fca0d033dfeda8c6b0159910eaaede8afdcb17b039e1978a0a1df58863e5428574e874eec31d')
 
 prepare() {
   # Set godot templates location
