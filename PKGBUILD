@@ -2,7 +2,7 @@
 
 _name=vercel-internal-core
 pkgname=python-$_name
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=1
 pkgdesc='Shared internal runtime for Vercel Python packages.'
 arch=('any')
@@ -21,7 +21,7 @@ checkdepends=('python-pytest'
               'python-hypothesis'
               'python-trio')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$_name-v$pkgver.tar.gz")
-sha256sums=('1e22d8b4de67108fa4972876d3088bbeedf57af3787ce1504fd3d8540c101912')
+sha256sums=('aa923dfa76952f46dcdf3ceac2ae7544b3c3fef26a861cd59e48b1072faa5b40')
 
 prepare() {
   cd "vercel-py-$_name-v$pkgver/src/$_name"
