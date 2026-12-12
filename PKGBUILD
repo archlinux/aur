@@ -1,13 +1,13 @@
 # Maintainer: Praneeth Ashok Kumar <praneethashok14@gmail.com>
 pkgname=nexus-widgets
 _repo=nexus-widgets
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
-pkgdesc="KDE Plasma 6 desktop and panel widgets for NEXUS: Nexus Search, Ask AI, System Monitor and Clipboard"
+pkgdesc="KDE Plasma 6 desktop and panel widgets for NEXUS: Nexus Search, Ask AI (with model choice), System Monitor and Clipboard"
 arch=('any')
 url="https://github.com/praneethashok14/nexus-widgets"
 license=('MIT')
-depends=('nexus-hub>=0.1.1' 'plasma-workspace' 'libplasma' 'plasma5support' 'kirigami'
+depends=('nexus-hub>=1.0.0' 'plasma-workspace' 'libplasma' 'plasma5support' 'kirigami'
          'libksysguard' 'ksystemstats' 'sqlite' 'qt6-tools' 'util-linux')
 makedepends=('git')
 checkdepends=('jq' 'kpackage' 'qt6-declarative')

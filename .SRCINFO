@@ -1,6 +1,6 @@
 pkgbase = nexus-widgets
-	pkgdesc = KDE Plasma 6 desktop and panel widgets for NEXUS: Nexus Search, Ask AI, System Monitor and Clipboard
-	pkgver = 1.0.0
+	pkgdesc = KDE Plasma 6 desktop and panel widgets for NEXUS: Nexus Search, Ask AI (with model choice), System Monitor and Clipboard
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/praneethashok14/nexus-widgets
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = nexus-widgets
 	checkdepends = kpackage
 	checkdepends = qt6-declarative
 	makedepends = git
-	depends = nexus-hub>=0.1.1
+	depends = nexus-hub>=1.0.0
 	depends = plasma-workspace
 	depends = libplasma
 	depends = plasma5support
@@ -19,7 +19,7 @@ pkgbase = nexus-widgets
 	depends = sqlite
 	depends = qt6-tools
 	depends = util-linux
-	source = nexus-widgets::git+https://github.com/praneethashok14/nexus-widgets.git#tag=v1.0.0
+	source = nexus-widgets::git+https://github.com/praneethashok14/nexus-widgets.git#tag=v1.1.0
 	sha256sums = SKIP
 
 pkgname = nexus-widgets
