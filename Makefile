@@ -27,4 +27,6 @@ verify:
 	namcap PKGBUILD *.pkg.tar.zst
 
 release:
-	git add . && git commit -m "Bump to version " -e && git push
+	git add .SRCINFO PKGBUILD
+	git commit -e -m "Bump to version $$(source ./PKGBUILD && echo $$pkgver)"
+	git push
