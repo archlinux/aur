@@ -1,15 +1,15 @@
 pkgbase = omnidotdev-cli-bin
 	pkgdesc = Agentic CLI for the Omni ecosystem (pre-built)
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://cli.omni.dev
 	arch = x86_64
-	license = MIT
+	license = Apache-2.0
 	provides = omnidotdev-cli
 	conflicts = omnidotdev-cli
-	source = omnidotdev-cli-bin-0.6.0.tar.gz::https://github.com/omnidotdev/cli/releases/download/v0.6.0/omni-x86_64-unknown-linux-gnu.tar.gz
-	source = omnidotdev-cli-bin-0.6.0-LICENSE::https://raw.githubusercontent.com/omnidotdev/cli/v0.6.0/LICENSE.md
-	sha256sums = e3bb95a7fb71ffc7556a8bf73abd15c13014ce930f2f2af16e1aa29112fc2790
-	sha256sums = 1de6fd7d97dd4debdf6719f5a8b90a3cb856532edfd4b81222e60c2489e7e0cd
+	source = omnidotdev-cli-bin-0.7.0.tar.gz::https://github.com/omnidotdev/cli/releases/download/v0.7.0/omni-x86_64-unknown-linux-gnu.tar.gz
+	source = omnidotdev-cli-bin-0.7.0-LICENSE::https://raw.githubusercontent.com/omnidotdev/cli/v0.7.0/LICENSE.md
+	sha256sums = 6ae0b0c5fdfd4fdaa1d760f4a1d706809e1cb0492566fac4f14d0c72581627b4
+	sha256sums = 64d90764a9baac9d5f0797d6d9a7dfb26823396df09c872557e971cf76cc0a92
 
 pkgname = omnidotdev-cli-bin

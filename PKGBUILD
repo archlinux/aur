@@ -1,11 +1,11 @@
 # Maintainer: Omni <team@omni.dev>
 pkgname=omnidotdev-cli-bin
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Agentic CLI for the Omni ecosystem (pre-built)"
 arch=('x86_64')
 url="https://cli.omni.dev"
-license=('MIT')
+license=('Apache-2.0')
 depends=()
 provides=('omnidotdev-cli')
 conflicts=('omnidotdev-cli')
@@ -16,5 +16,5 @@ package() {
   install -Dm755 "omni" "$pkgdir/usr/bin/omni"
   install -Dm644 "$pkgname-$pkgver-LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
-sha256sums=('e3bb95a7fb71ffc7556a8bf73abd15c13014ce930f2f2af16e1aa29112fc2790'
-            '1de6fd7d97dd4debdf6719f5a8b90a3cb856532edfd4b81222e60c2489e7e0cd')
+sha256sums=('6ae0b0c5fdfd4fdaa1d760f4a1d706809e1cb0492566fac4f14d0c72581627b4'
+            '64d90764a9baac9d5f0797d6d9a7dfb26823396df09c872557e971cf76cc0a92')
