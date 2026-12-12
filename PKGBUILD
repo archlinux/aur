@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=GeneTonic
-_pkgver=3.6.0
+_pkgver=3.8.0
 pkgname=r-${_pkgname,,}
-pkgver=3.6.0
+pkgver=3.8.0
 pkgrel=1
 pkgdesc='Enjoy Analyzing And Integrating The Results From Differential Expression Analysis And Functional Enrichment Analysis'
 arch=('any')
@@ -61,7 +61,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('f6d2868e9239485b57cd3f6b72c83a632b120bd73fe1bcd7bcfbfa1450b08a02')
+sha256sums=('50741d95776bc7005eee320866b4523de70b0a3aa3b3782552eb797ce7ced697')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
