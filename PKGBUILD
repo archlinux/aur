@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=tmprl-bin
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Temporal TUI that takes you from a history event to the code behind it"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/tmprl-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::${_dl}/tmprl-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('73460a6224145182464c35328f710b30e302879724f5966c6cbd6871940ceace')
-sha256sums_aarch64=('488f66590fd0784def871a060d75ea891ba9718e43719be191c62378ee75a980')
+sha256sums_x86_64=('3d3cc9f0c4d8313c968242a059e5a33de69c3b48e90c5ff83c5e0f7befe673b1')
+sha256sums_aarch64=('0af0426558a878082456aa2ce7541c347ce5d3b2e43cc2e20809aecb34679b8c')
 
 package() {
   local _dir
