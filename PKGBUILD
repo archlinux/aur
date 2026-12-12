@@ -12,9 +12,11 @@ makedepends=('gcc' 'make' 'git' 'cmake' 'cpp-httplib' 'nlohmann-json')
 _commit="8aff3ab161c25b904a20c5a02b266fb4f7d760bc"
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/whelanh/scidCommunity/archive/${_commit}.tar.gz"
         "scid-web-frontend-${pkgver}.tar.gz::https://github.com/whelanh/scidCommunity/releases/download/v${pkgver}/scid-web-frontend-${pkgver}.tar.gz")
-# The archive is pinned by commit hash. The web page is a release asset: run
-# updpkgsums after bumping pkgver to record its checksum.
-sha256sums=('43da0a069a6859131c4c9564bc1062c175d173f60d712af02570b7c93d2851c6'
+# The archive is pinned by commit hash; GitHub regenerates archives, so its
+# checksum is not stable (SKIP; do not run updpkgsums). The web page is a
+# release asset with a fixed checksum, set by scidCommunity's
+# scripts/release-packaging.sh.
+sha256sums=('SKIP'
             '81e3a6cb43090f8ffa0d041609c6bb2790f8e75052ebbd3274e94664cb2921ad')
 noextract=("scid-web-frontend-${pkgver}.tar.gz")
 
