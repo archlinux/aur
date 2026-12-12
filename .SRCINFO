@@ -1,6 +1,6 @@
 pkgbase = teleport-client
 	pkgdesc = Modern SSH server for teams managing distributed infrastructure - Client-only (tsh, tctl)
-	pkgver = 18.11.10
+	pkgver = 19.0.2
 	pkgrel = 1
 	url = https://github.com/gravitational/teleport
 	arch = x86_64
@@ -22,9 +22,9 @@ pkgbase = teleport-client
 	conflicts = tctl
 	conflicts = tsh
 	options = !lto
-	source = teleport-18.11.10.tar.gz::https://github.com/gravitational/teleport/archive/refs/tags/v18.11.10.tar.gz
+	source = teleport-19.0.2.tar.gz::https://github.com/gravitational/teleport/archive/refs/tags/v19.0.2.tar.gz
 	source = clean_lto_section.patch
-	sha256sums = 59462f339440cda54cef30e554e0e1322a05eadbff84d062d1085e4a8ed7eb6d
+	sha256sums = 4ebbc70768a06b64284d76cfea21f9f05c5733830db92fe8d8d766ce9fe187a5
 	sha256sums = 264ab7109f42db54b6c3dbb472069902961cede06c3e832f7ed6d1de0879a3da
 
 pkgname = teleport-client
