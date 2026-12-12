@@ -1,5 +1,5 @@
 pkgname=waft-bin
-pkgver=0.1.8
+pkgver=0.1.9
 pkgrel=1
 pkgdesc="Waft central daemon and plugin ecosystem (prebuilt release binaries)"
 arch=('x86_64')
@@ -27,7 +27,7 @@ optdepends=(
 provides=('waft')
 conflicts=('waft' 'waft-git' 'waft-overview-git' 'waft-settings-git' 'waft-launcher-git')
 source_x86_64=("waft-${pkgver}-x86_64.tar.gz::https://github.com/ReadyPlayerNaN/waft/releases/download/v${pkgver}/waft-${pkgver}-x86_64.tar.gz")
-sha256sums_x86_64=('ca46670bbbc597bc3702a4e9ae694edf7c9353e027b59c1b5a5afe2080973812')
+sha256sums_x86_64=('6888b1c3986226341bb598a0843c44a1c5853418b0e8aaf56e35464b65d3fd70')
 
 package() {
   local root="$srcdir/waft-${pkgver}-x86_64"
