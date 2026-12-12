@@ -1,6 +1,6 @@
 pkgbase = ekphos
 	pkgdesc = A lightweight, fast, terminal-based markdown research tool inspired by Obsidian
-	pkgver = 0.60.50
+	pkgver = 0.70.20
 	pkgrel = 1
 	url = https://github.com/nostacks/ekphos
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = ekphos
 	depends = glibc
 	depends = gcc-libs
 	provides = ekphos
-	source = ekphos-0.60.50.tgz::https://github.com/nostacks/ekphos/archive/refs/tags/v0.60.50.tar.gz
-	sha256sums = b5a0726978cebe61744152c64255880e38fb30259b95ff30f78e6b2026bccf46
+	source = ekphos-0.70.20.tgz::https://github.com/nostacks/ekphos/archive/refs/tags/v0.70.20.tar.gz
+	sha256sums = 53b24168f810e0d5c0b3ac835961e45c22593e89c04e16e3200b87114c68b07c
 
 pkgname = ekphos

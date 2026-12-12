@@ -5,7 +5,7 @@ _pkgname=ekphos
 pkgname=${_pkgname}
 pkgdesc="A lightweight, fast, terminal-based markdown research tool inspired by Obsidian"
 
-pkgver=0.60.50
+pkgver=0.70.20
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -22,7 +22,7 @@ provides=("${pkgname}")
 makedepends=('rust')
 
 source=("${_pkgname}-${pkgver}.tgz::https://github.com/${_pkgauthor}/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('b5a0726978cebe61744152c64255880e38fb30259b95ff30f78e6b2026bccf46')
+sha256sums=('53b24168f810e0d5c0b3ac835961e45c22593e89c04e16e3200b87114c68b07c')
 
 build() {
 	cd ${pkgname}-${pkgver} || exit 1
