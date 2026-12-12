@@ -4,7 +4,7 @@
 # and published to the AUR with packaging/aur/publish.sh (see RELEASING.md). Don't edit it on the AUR directly.
 pkgname=xtouch-daemon-bin
 _pkgname=xtouch-daemon
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Use a Behringer X-Touch Extender as a hardware mixer for PipeWire: motor faders, meters, scribble strips"
 arch=('x86_64')
@@ -13,6 +13,7 @@ url="https://github.com/markusressel/xtouch-daemon"
 license=('AGPL-3.0-or-later' 'PSF-2.0')
 depends=('glibc' 'libpulse' 'pipewire')
 optdepends=('pipewire-pulse: the PulseAudio server of PipeWire, which the daemon controls (or PulseAudio)'
+            'pipewire-audio: pw-record, for the LED meters of the daemon and the meters of the mixer'
             'xtouch-daemon-gui-bin: the GUI'
             'mumble: voip strips with the people of a Mumble channel (the plugin is in /usr/share/xtouch-daemon)'
             'teamspeak3: voip strips with the people of a TeamSpeak channel (the plugin is in /usr/share/xtouch-daemon)')
@@ -21,7 +22,7 @@ conflicts=("${_pkgname}")
 # the bundled Python comes ready to run: stripping breaks its binaries
 options=('!strip' '!debug')
 source=("${_pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}-x86_64.tar.gz")
-sha256sums=('98bae912f9303dffc490b61e7aab9164671382ced12610208061b75bb3d4ccde')
+sha256sums=('53d6f9f518a7939236b51c8c9b94ad193543866818155e84a1dda56c16d31c07')
 
 check() {
 	cd "${srcdir}/${_pkgname}-${pkgver}-x86_64"
