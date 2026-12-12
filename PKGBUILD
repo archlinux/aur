@@ -1,7 +1,7 @@
 # Maintainer: Daniel Bermond <dbermond@archlinux.org>
 
 pkgname=autotrace-nomagick
-pkgver=0.31.14
+pkgver=0.40.1
 pkgrel=1
 epoch=1
 pkgdesc='A program for converting bitmap to vector graphics (no ImageMagick dependency)'
@@ -22,7 +22,7 @@ checkdepends=(
 provides=('autotrace')
 conflicts=('autotrace')
 source=("https://github.com/autotrace/autotrace/archive/${pkgver}/autotrace-${pkgver}.tar.gz")
-sha256sums=('9473f55f35b0f1cef05dbbbbba6f4e1f7db1194c99f4ea3f2cb6645aa4feb567')
+sha256sums=('ee302e9debc516571c9ff2bc60d8c9d7e7830e9f8b9099ce8b25ac1e3fef0df3')
 
 prepare() {
     cd "autotrace-${pkgver}"
