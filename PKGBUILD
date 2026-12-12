@@ -6,7 +6,7 @@ _appname=dskDitto
 pkgname=dsk-ditto
 pkgdesc="Ultra fast and easy duplicate file finder. Awesome TUI/GUI to manage results."
 
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 epoch=1
 _gitversion=v${pkgver}
@@ -23,7 +23,7 @@ makedepends=('go')
 depends=('glibc')
 
 source=("${pkgname}-${pkgver}.tgz::https://github.com/${_gitauthor}/${_gitname}/archive/${_gitversion}.tar.gz")
-sha256sums=('4e3d51aa29657e243e1dbcf1c6e0595a554d64d6932cb32ee2be5307f840d717')
+sha256sums=('f7fe86b18b007bcd2506d356664574635563c4db14b57980921bedf2856ab118')
 
 
 prepare() {
