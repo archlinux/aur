@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=statsExpressions
-_pkgver=1.6.2
+_pkgver=2.2.2
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -19,7 +19,6 @@ depends=(
   r-effectsize
   r-glue
   r-insight
-  r-magrittr
   r-parameters
   r-performance
   r-pmcmrplus
@@ -29,7 +28,6 @@ depends=(
   r-tidyr
   r-withr
   r-wrs2
-  r-zeallot
 )
 optdepends=(
   r-ggplot2
@@ -42,8 +40,8 @@ optdepends=(
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('5dd904c3c2c04090a5dc35288289f352')
-b2sums=('1bc230d98392eaf9b76e81d0c128a5211350b26b22cf071366c2211cd3b4ededc805522a728959b87acbe5f7315861e4725245117af6f8f426eaa875cdc8a2fe')
+md5sums=('9a1d9c7d67b702bc9c0162e01a8822d9')
+b2sums=('6062f24a4eff064162a9c60a27cb95312564b127cd57536fe201f6f0b3359fa33bef84014c1bf7703d7f2fe8139d4b38c1e2ce6d66a32ecbc5cd1a5f26fcaf27')
 
 build() {
   mkdir build

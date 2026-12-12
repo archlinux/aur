@@ -1,6 +1,6 @@
 pkgbase = r-statsexpressions
 	pkgdesc = Tidy Dataframes and Expressions with Statistical Details
-	pkgver = 1.6.2
+	pkgver = 2.2.2
 	pkgrel = 1
 	url = https://cran.r-project.org/package=statsExpressions
 	arch = any
@@ -14,7 +14,6 @@ pkgbase = r-statsexpressions
 	depends = r-effectsize
 	depends = r-glue
 	depends = r-insight
-	depends = r-magrittr
 	depends = r-parameters
 	depends = r-performance
 	depends = r-pmcmrplus
@@ -24,7 +23,6 @@ pkgbase = r-statsexpressions
 	depends = r-tidyr
 	depends = r-withr
 	depends = r-wrs2
-	depends = r-zeallot
 	optdepends = r-ggplot2
 	optdepends = r-knitr
 	optdepends = r-metabma
@@ -33,8 +31,8 @@ pkgbase = r-statsexpressions
 	optdepends = r-patrick
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://cran.r-project.org/src/contrib/statsExpressions_1.6.2.tar.gz
-	md5sums = 5dd904c3c2c04090a5dc35288289f352
-	b2sums = 1bc230d98392eaf9b76e81d0c128a5211350b26b22cf071366c2211cd3b4ededc805522a728959b87acbe5f7315861e4725245117af6f8f426eaa875cdc8a2fe
+	source = https://cran.r-project.org/src/contrib/statsExpressions_2.2.2.tar.gz
+	md5sums = 9a1d9c7d67b702bc9c0162e01a8822d9
+	b2sums = 6062f24a4eff064162a9c60a27cb95312564b127cd57536fe201f6f0b3359fa33bef84014c1bf7703d7f2fe8139d4b38c1e2ce6d66a32ecbc5cd1a5f26fcaf27
 
 pkgname = r-statsexpressions
