@@ -1,6 +1,6 @@
 pkgbase = r-mcsea
 	pkgdesc = Methylated CpGs Set Enrichment Analysis
-	pkgver = 1.32.0
+	pkgver = 1.34.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/mCSEA
 	arch = any
@@ -28,7 +28,7 @@ pkgbase = r-mcsea
 	optdepends = r-minfidata
 	optdepends = r-rmarkdown
 	optdepends = r-runit
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/mCSEA_1.32.0.tar.gz
-	sha256sums = 742e9662ed04537f0e8b217b657460c842a2efe96b0dc940495c29435c80f67d
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/mCSEA_1.34.0.tar.gz
+	sha256sums = cbfc007ccf1cbd473fd5c1fd012f0b1bfe194fc10743498f4b7b588ff6846397
 
 pkgname = r-mcsea
