@@ -6,7 +6,7 @@ _appname=myna
 pkgname=${_gitname}-bin
 pkgdesc="A terminal social media manager. Log in, write, schedule and post to 25 networks from one TUI."
 
-pkgver=0.58.3
+pkgver=0.59.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,10 +28,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
-sha256sums=('aab31b98db678c637418df29204ffa6db77e59cac306e867b423d1ba6aa6746e'
+sha256sums=('7c9ddb701206c9f694413fc6da6a1a889a3683faf4c378f0654ca1d462ab0525'
             'de1b680e8cf8ebf3641646e14f5c0730f726da2d9d6d211d498032c20d0d9e2c')
-sha256sums_x86_64=('6574f20278b1d2b78dd9efde19a8a5ded6e62eeba6f671f6ccf6ad95e05e5ec6')
-sha256sums_aarch64=('ee15ea4365cd4b6dd8e55285a48a1a57137afc3de8566de1282a2fa5088015a6')
+sha256sums_x86_64=('d1ec2fb0c26930df336cc7960b02793692bdca460886e374a6428987c3e7dfc8')
+sha256sums_aarch64=('18f725df6708ddc8d167460fd370355ba7016089acce0b2cbaeb166face1150c')
 
 
 prepare() {
