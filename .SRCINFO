@@ -1,6 +1,6 @@
 pkgbase = gearlever
 	pkgdesc = Manage AppImages with ease
-	pkgver = 4.5.5
+	pkgver = 4.6.2
 	pkgrel = 1
 	url = https://gearlever.mijorus.it/
 	arch = x86_64
@@ -34,7 +34,7 @@ pkgbase = gearlever
 	optdepends = libxml2-legacy: required for LibreOffice appimage
 	options = !strip
 	options = !debug
-	source = gearlever-4.5.5.tar.gz::https://github.com/mijorus/gearlever/archive/refs/tags/4.5.5.tar.gz
-	sha256sums = dc2a5f72f4b76ffc461f3c25572965eb9726208b36e2a1911f67cca155b0db44
+	source = gearlever-4.6.2.tar.gz::https://github.com/mijorus/gearlever/archive/refs/tags/4.6.2.tar.gz
+	sha256sums = 9f8f7a43d51e8ddcb66ee1d9aa5e6d1b9f5948c70e51be89e5bac045a01bd9ca
 
 pkgname = gearlever

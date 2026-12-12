@@ -1,6 +1,7 @@
-# Maintainer: Luke Featherston <lukefeatherston1223 at gmail dot com>
+# Maintainer: Hash-AK <HashAKAUR [at] duck [dot] com>
+# Contributor: Luke Featherston <lukefeatherston1223 at gmail dot com> (previous maintainer)
 pkgname=gearlever
-pkgver=4.5.5
+pkgver=4.6.2
 pkgrel=1
 pkgdesc="Manage AppImages with ease"
 arch=('x86_64' 'aarch64')
@@ -15,7 +16,7 @@ checkdepends=('appstream' 'desktop-file-utils')
 optdepends=('libxml2-legacy: required for LibreOffice appimage')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.tar.gz"::"https://github.com/mijorus/gearlever/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('a2ffab70b7adafcf22ce1915034b2054fb2b7e3709c5e8443400afff5c97ace7')
+sha256sums=('9f8f7a43d51e8ddcb66ee1d9aa5e6d1b9f5948c70e51be89e5bac045a01bd9ca')
 
 prepare() {
    cd "${srcdir}/${pkgname}-${pkgver}"
