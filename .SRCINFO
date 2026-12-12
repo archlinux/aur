@@ -1,6 +1,6 @@
 pkgbase = strata-engine-git
 	pkgdesc = Run Qwen3.8-Flash-Next (125B MoE) on one consumer NVIDIA GPU plus system RAM, with a local OpenAI/Anthropic-compatible API (git version)
-	pkgver = 0.1.39.r845.g6f32ec07
+	pkgver = 0.2.21.r0.gd46f5f2
 	pkgrel = 1
 	url = https://github.com/Niko1221/Strata
 	arch = x86_64
@@ -31,8 +31,6 @@ pkgbase = strata-engine-git
 	options = !lto
 	options = !debug
 	source = Strata::git+https://github.com/Niko1221/Strata.git
-	source = llama.cpp::git+https://github.com/ggml-org/llama.cpp.git#commit=3cf03257f219afbe7334045ff7c6a06ac68c627d
-	sha256sums = SKIP
 	sha256sums = SKIP
 
 pkgname = strata-engine-git
