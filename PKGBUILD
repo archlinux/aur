@@ -15,7 +15,7 @@ depends=(
 )
 optdepends=('start-stop-daemon: sysv support')
 makedepends=(cargo git curl pkgconf openssl)
-sha256sums=('e9298967b336804f30ba25f940ec83e4090c7b71f5d0b31912eeb56d645ea7cb')
+sha256sums=('a0efc671263eac949bb9daa0439ca4ed7c8e07e2c60bf1cd9d525774bf8f6dc4')
 source=("git+https://git.sr.ht/~yukikoo/dane_without_root?signed#tag=dane-${pkgver}")
 validpgpkeys=('FB798BFB115895C9C95900649C2B29DD4A62ED27')
 backup=(
@@ -25,6 +25,7 @@ install='proxy_certificate.install'
 
 export RUSTUP_TOOLCHAIN=stable
 export CARGO_TARGET_DIR=target
+export AWS_LC_SYS_STATIC=1
 export CFLAGS+=' -ffat-lto-objects'
 
 prepare() {
