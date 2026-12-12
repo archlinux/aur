@@ -1,7 +1,7 @@
 # Maintainer: Alex3236 <me@alex3236.moe>
 
 pkgname=pineapple-notepad-bin
-pkgver=2.1.0
+pkgver=2.1.1
 pkgrel=1
 pkgdesc="A Qt 6, KDE Framework and Scintilla-based Cross-Platform Notepad++ Alternative"
 arch=('x86_64')
@@ -35,8 +35,8 @@ source=(
     "${pkgname}-${pkgver}-debian.deb::https://github.com/BLumia/pineapple-notepad/releases/download/${pkgver}/pineapple-notepad-debian-trixie-x86_64-${pkgver}.deb"
     "LICENSE"
 )
-sha256sums=('6797cb85bfdc5feeb3e5385fcf9f80b43a26ba47e7308660572c494f05301976'
-            '9fe38865b8e276ad991f5be7c25df553e37e2a2a5360a8d003e60aacfc15da66'
+sha256sums=('37fef2276209f6e6c0e1d2c3b25a2b6b38310da9b7ea9a3d47a3845304568c6b'
+            '5798641b54c421e11ee8e35bfa23b9f672042aacca5956a5057827ca6f6112e6'
             '8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903')
 
 package() {

@@ -1,6 +1,6 @@
 pkgbase = pineapple-notepad-bin
 	pkgdesc = A Qt 6, KDE Framework and Scintilla-based Cross-Platform Notepad++ Alternative
-	pkgver = 2.1.0
+	pkgver = 2.1.1
 	pkgrel = 1
 	url = https://github.com/BLumia/pineapple-notepad
 	arch = x86_64
@@ -26,11 +26,11 @@ pkgbase = pineapple-notepad-bin
 	provides = pineapple-notepad
 	conflicts = pineapple-notepad
 	options = !debug
-	source = pineapple-notepad-bin-2.1.0-deepin.deb::https://github.com/BLumia/pineapple-notepad/releases/download/2.1.0/pineapple-notepad-deepin-crimson-x86_64-2.1.0.deb
-	source = pineapple-notepad-bin-2.1.0-debian.deb::https://github.com/BLumia/pineapple-notepad/releases/download/2.1.0/pineapple-notepad-debian-trixie-x86_64-2.1.0.deb
+	source = pineapple-notepad-bin-2.1.1-deepin.deb::https://github.com/BLumia/pineapple-notepad/releases/download/2.1.1/pineapple-notepad-deepin-crimson-x86_64-2.1.1.deb
+	source = pineapple-notepad-bin-2.1.1-debian.deb::https://github.com/BLumia/pineapple-notepad/releases/download/2.1.1/pineapple-notepad-debian-trixie-x86_64-2.1.1.deb
 	source = LICENSE
-	sha256sums = 6797cb85bfdc5feeb3e5385fcf9f80b43a26ba47e7308660572c494f05301976
-	sha256sums = 9fe38865b8e276ad991f5be7c25df553e37e2a2a5360a8d003e60aacfc15da66
+	sha256sums = 37fef2276209f6e6c0e1d2c3b25a2b6b38310da9b7ea9a3d47a3845304568c6b
+	sha256sums = 5798641b54c421e11ee8e35bfa23b9f672042aacca5956a5057827ca6f6112e6
 	sha256sums = 8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
 
 pkgname = pineapple-notepad-bin
