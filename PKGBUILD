@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=papirus-folder-icons
 pkgver=0.1.0
-pkgrel=5
+pkgrel=6
 pkgdesc="An expanded set of custom folder icons for the Papirus Icon Theme using Font Awesome symbolics."
 arch=('any')
 url="https://gitlab.com/benleppke/papirus-folder-icons"
@@ -11,7 +11,7 @@ makedepends=('setconf')
 options=('!strip')
 source=("$url/-/archive/v$pkgver/$pkgname-v$pkgver.tar.gz"
         'setup.patch')
-sha256sums=('938b6e35218bb392608a2b119b20463efc215306676cbb901b20e7fc58f59645'
+sha256sums=('55bab11d833b9d08731621d80af6b434b897e41863650383b50e0ff402ee612b'
             '587cdcf8ee81ab101a8880ca11a48e2cfa8456c31c87a2962583bd882931b215')
 
 prepare() {
