@@ -6,8 +6,14 @@ pkgbase = cnijfilter2-g3010
 	arch = i686
 	arch = x86_64
 	license = custom
+	depends = cups
+	depends = ghostscript
+	depends = glibc
 	depends = libcups
-	depends = libxml2
+	depends = libgcc
+	depends = libstdc++
+	depends = libusb
+	depends = libxml2-legacy
 	provides = cnijfilter2=5.60
 	source = https://gdlp01.c-wss.com/gds/8/0100009488/01/cnijfilter2-5.60-1-deb.tar.gz
 	sha256sums = d75344561828eb180f34d6fd2d5b1a05eb03aca31365896589b7fcbcb75ab985

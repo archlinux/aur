@@ -7,7 +7,8 @@ pkgdesc='Canon InkJet Printer Driver, PIXMA G3010 series (PIXMA G3410, PIXMA G34
 arch=('i686' 'x86_64')
 url='https://th.canon/en/support/PIXMA%20G3010/model'
 license=('custom')
-depends=('libcups' 'libxml2')
+# CUPS uses Ghostscript via gstoraster to feed PDF jobs to rastertocanonij.
+depends=('cups' 'ghostscript' 'glibc' 'libcups' 'libgcc' 'libstdc++' 'libusb' 'libxml2-legacy')
 provides=("cnijfilter2=$pkgver")
 # Driver page https://www.canon-europe.com/support/consumer_products/products/fax__multifunctionals/inkjet/pixma_g_series/pixma-g3411.html?type=drivers&language=en&os=linux
 source=("https://gdlp01.c-wss.com/gds/8/0100009488/01/cnijfilter2-$pkgver-1-deb.tar.gz")
