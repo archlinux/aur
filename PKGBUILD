@@ -1,6 +1,6 @@
 # Maintainer: Stefan Wimmer <info@stefanwimmer128.xyz>
 
-_pkgver=0.2.0-rc.3
+_pkgver=0.2.0-rc.4
 
 pkgname=tutabridge-desktop
 pkgver=${_pkgver//-/_}
@@ -28,7 +28,7 @@ optdepends=('gnome-keyring: persist the Tuta session across reboots (Secret Serv
             'kwallet: alternative Secret Service provider')
 options=(!lto)
 source=($pkgname::git+https://github.com/spartanz51/tutabridge.git#tag=v$_pkgver)
-sha256sums=('43f1a8ec44d698df78cd7cb51a3d5a83424622529afa4176ae4f01c15a8461b3')
+sha256sums=('e4c708ebed3dda874d9f3dda7466cec7609172885705e153f9e1306ea177283f')
 
 prepare() {
   cd "$pkgname"
