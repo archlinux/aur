@@ -21,6 +21,8 @@ pkgver() {
 
 package() {
   install -dm755 "$pkgdir/usr/share/icons/ZeroMouse"
-  cp -a "$srcdir/ZeroMouse/zeromouse/." "$pkgdir/usr/share/icons/ZeroMouse/"
+  cp -a --no-preserve=ownership "$srcdir/ZeroMouse/zeromouse/." "$pkgdir/usr/share/icons/ZeroMouse/"
   install -Dm644 "$srcdir/ZeroMouse/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$srcdir/ZeroMouse/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 "$srcdir/ZeroMouse/CHANGELOG.md" "$pkgdir/usr/share/doc/$pkgname/CHANGELOG.md"
 }
