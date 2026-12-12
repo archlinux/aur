@@ -1,6 +1,6 @@
 pkgbase = r-muscat
 	pkgdesc = Multi-sample multi-group scRNA-seq data analysis tools
-	pkgver = 1.26.0
+	pkgver = 1.27.4
 	pkgrel = 1
 	url = https://bioconductor.org/packages/muscat
 	arch = any
@@ -24,6 +24,7 @@ pkgbase = r-muscat
 	depends = r-s4vectors
 	depends = r-scales
 	depends = r-scater
+	depends = r-scrapper
 	depends = r-sctransform
 	depends = r-scuttle
 	depends = r-singlecellexperiment
@@ -43,7 +44,7 @@ pkgbase = r-muscat
 	optdepends = r-statmod
 	optdepends = r-testthat
 	optdepends = r-upsetr
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/muscat_1.26.0.tar.gz
-	sha256sums = 59298f754214fef55ed7e727f56a4e3e69c033599e33919937a3135a808664cc
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/muscat_1.27.4.tar.gz
+	sha256sums = 965ddd1fd7d9f349d13b990d6f8a9bd1da9d24257035c5589326cebe8c0ecfd7
 
 pkgname = r-muscat

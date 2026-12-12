@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=muscat
-_pkgver=1.26.0
+_pkgver=1.27.4
 pkgname=r-${_pkgname,,}
-pkgver=1.26.0
+pkgver=1.27.4
 pkgrel=1
 pkgdesc='Multi-sample multi-group scRNA-seq data analysis tools'
 arch=('any')
@@ -29,6 +29,7 @@ depends=(
   r-s4vectors
   r-scales
   r-scater
+  r-scrapper
   r-sctransform
   r-scuttle
   r-singlecellexperiment
@@ -52,7 +53,7 @@ optdepends=(
   r-upsetr
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('59298f754214fef55ed7e727f56a4e3e69c033599e33919937a3135a808664cc')
+sha256sums=('965ddd1fd7d9f349d13b990d6f8a9bd1da9d24257035c5589326cebe8c0ecfd7')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
