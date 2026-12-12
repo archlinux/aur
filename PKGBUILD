@@ -1,6 +1,6 @@
 # Maintainer: Meron Bossin Meronbssn@gmail.com
 pkgname=mcat-bin
-pkgver=0.6.9
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Terminal image, video, and Markdown viewer"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ conflicts=('mcat')
 source_x86_64=("https://github.com/Skardyy/mcat/releases/download/v$pkgver/mcat-v$pkgver-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("https://github.com/Skardyy/mcat/releases/download/v$pkgver/mcat-v$pkgver-aarch64-unknown-linux-gnu.tar.xz")
 
-sha256sums_x86_64=('cbad4ed30bc078f23139b430bd075eadd614cbd2715e14daea812e286d2db600')
-sha256sums_aarch64=('089775ed29e5b6a17be3c977e6d52a601eaba6bdb6d24912fbf05a3253cd7619')
+sha256sums_x86_64=('719ac345a9584475bd1f1fce5c5d131c73a63873aa7aae93c17c1c805252f32b')
+sha256sums_aarch64=('52631b48bee7351b135fd4f3b0cb9cf2b6bc9e9295ecd6ea3fecabfcbb2fab87')
 
 package() {
     cd "$srcdir/mcat-v$pkgver-$CARCH-unknown-linux-gnu"
