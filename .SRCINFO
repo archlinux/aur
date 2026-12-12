@@ -1,0 +1,25 @@
+pkgbase = android-ndk-sbs-27
+	pkgdesc = Android NDK (Side by Side), version 27
+	pkgver = 27_3
+	pkgrel = 1
+	url = https://developer.android.com/studio/index.html
+	arch = x86_64
+	license = LicenseRef-custom
+	depends = glibc
+	depends = libgcc
+	depends = zlib
+	depends = bash
+	optdepends = python: simpleperf and helper scripts
+	optdepends = perl: scan-build static analyzer
+	provides = android-sdk-ndk=27.3.13750724
+	provides = android-ndk-sbs-27.3.13750724
+	conflicts = android-ndk-sbs-27.3.13750724
+	options = !strip
+	options = !debug
+	options = staticlibs
+	source = https://dl.google.com/android/repository/android-ndk-r27d-linux.zip
+	source = package.xml
+	sha256sums = 601246087a682d1944e1e16dd85bc6e49560fe8b6d61255be2829178c8ed15d9
+	sha256sums = 7550a161600ca8f0a59399e4d5ac0c1aa464e1dbe487c187fe1587206832369a
+
+pkgname = android-ndk-sbs-27
