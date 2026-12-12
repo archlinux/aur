@@ -1,7 +1,7 @@
 pkgbase = r-maftools
 	pkgdesc = Summarize, Analyze and Visualize MAF Files
 	pkgver = 2.30.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://bioconductor.org/packages/maftools
 	arch = x86_64
 	license = MIT
@@ -10,7 +10,6 @@ pkgbase = r-maftools
 	depends = r-data.table
 	depends = r-rcolorbrewer
 	depends = r-rhtslib
-	depends = r-zlibbioc
 	depends = r-dnacopy
 	depends = r-pheatmap
 	optdepends = r-berryfunctions

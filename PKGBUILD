@@ -5,7 +5,7 @@ _pkgname=maftools
 _pkgver=2.30.0
 pkgname=r-${_pkgname,,}
 pkgver=2.30.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Summarize, Analyze and Visualize MAF Files'
 arch=('x86_64')
 url="https://bioconductor.org/packages/${_pkgname}"
@@ -15,7 +15,6 @@ depends=(
   r-data.table
   r-rcolorbrewer
   r-rhtslib
-  r-zlibbioc
   r-dnacopy
   r-pheatmap
 )
