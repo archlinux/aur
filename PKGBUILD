@@ -1,6 +1,6 @@
 # Contributor: CountMurphy <spartan1086@gmail.com>
 pkgname=grimmory
-pkgver=3.5.1
+pkgver=3.6.0
 pkgrel=1
 pkgdesc="Self hosted ebook reader and library"
 arch=('x86_64')
@@ -21,7 +21,7 @@ grimmory.tmpfiles
 grimmory.install
 )
 sha512sums_x86_64=(
-2632c69ee3bee3f31d4a025d9696594c6b9fc822848ef5be4190c7a15e261806a15d1c5a8f11d382ec6cb403234a07d70882cae2637e346ed311f7a8937c4544
+5d4def7c71aa74847f3ec5cc14944888f90b840857e1ee93387ade61940e4600abad96391a4034e53976e17a00fe4de6c5895ec2ffce5749c335ae969f81ee40
 'SKIP'
 'SKIP'
 'SKIP'
@@ -46,7 +46,9 @@ build() {
     sed -i 's|/bookdrop|/var/lib/grimmory/bookdrop|' src/main/resources/application.yaml
     export APP_VERSION=$pkgver
     sed -i 's|6060|'$_PORT'|' src/main/resources/application.yaml
-    ./gradlew build  || (echo -e "\033[31m Java build failed. Try: 'sudo archlinux-java set java-25-openjdk' and rebuild  \033[0m" && exit)
+    # Grimmory now requires unit tests be run inside of docker to work
+    # Exclude running unit tests
+    ./gradlew build -x test -x databaseTest
     
 }
 
