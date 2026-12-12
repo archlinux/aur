@@ -33,8 +33,11 @@
 
 pkgname=loomy-app-bin
 pkgver=2.0.0
-pkgrel=1
+pkgrel=2
 _debver="${pkgver}.0"
+# 镜像的 release tag 并不总是 Loomy<pkgver>：2.0.0 用 Loomy2.0.0.0，
+# 0.9.39 用的是 Loomy0.9.39。每次升级都要先核对 tag，否则 404。
+_debtag='Loomy2.0.0.0'
 _debname='cn.xunfei.loomy.otohime'
 pkgdesc='Loomy AI desktop assistant from iFLYTEK (Linux build, repacked)'
 arch=('x86_64' 'aarch64')
@@ -82,8 +85,8 @@ optdepends=(
 provides=("loomy=${pkgver}")
 conflicts=('loomy-bin')
 options=('!strip')
-source_x86_64=("loomy-${pkgver}-x86_64.deb::https://github.com/kota-rina3/hokeshi/releases/download/Loomy${pkgver}/${_debname}_${_debver}_amd64.deb")
-source_aarch64=("loomy-${pkgver}-aarch64.deb::https://github.com/kota-rina3/hokeshi/releases/download/Loomy${pkgver}/${_debname}_${_debver}_arm64.deb")
+source_x86_64=("loomy-${pkgver}-x86_64.deb::https://github.com/kota-rina3/hokeshi/releases/download/${_debtag}/${_debname}_${_debver}_amd64.deb")
+source_aarch64=("loomy-${pkgver}-aarch64.deb::https://github.com/kota-rina3/hokeshi/releases/download/${_debtag}/${_debname}_${_debver}_arm64.deb")
 noextract=("loomy-${pkgver}-x86_64.deb"
            "loomy-${pkgver}-aarch64.deb")
 sha256sums=()
