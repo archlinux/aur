@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=RNAmodR.Data
-_pkgver=1.26.0
+_pkgver=1.28.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -25,8 +25,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/data/experiment/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('bb9299def3e05d339d86a6caae0cb099')
-b2sums=('eedc3fb078dd14af95087ba870a740ef66984c5231948b485754702310d89e6ca2ef7a71c054d6eaedd540f34f7c8e5e323db888775ecdaaf226c0619e369902')
+md5sums=('3211128daf4791af0d135d2cba313662')
+b2sums=('80f24af0cbcb7ad201885a2e30d138c11900e3a50fb4d2c61aab89ae5968e215938db1cbdbbd7c5b5b181d32976ad7b8aa3d9d0bc9eab7b20c22bd5efdabf731')
 
 build() {
   mkdir build
