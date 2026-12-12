@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=wasmi-bin
-pkgver=2.0.5
+pkgver=2.0.6
 pkgrel=1
 pkgdesc="Efficient and lightweight WebAssembly interpreter (CLI)"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/wasmi-v${pkgver}-x86_64-linux-full.tar.xz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::${_dl}/wasmi-v${pkgver}-aarch64-linux-full.tar.xz")
-sha256sums_x86_64=('4533dba50f10e14e4741ca0b9c572e1a78403588cea29c59776dc9520ad7fe95')
-sha256sums_aarch64=('7a27031cdc00ad2b047f513d80edbf334eb9a7b20c4f535678139c10c74bab48')
+sha256sums_x86_64=('81d44401c701268bfa9893dd254f3104c7a04541b4528e2d321a791a3c6570d6')
+sha256sums_aarch64=('e3936938b0b7bbc27706b2abae595698028860156e8df556dfdd65a7fd93697e')
 
 package() {
   local _dir
