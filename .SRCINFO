@@ -1,6 +1,6 @@
 pkgbase = corvid-lang-bin
 	pkgdesc = Programming language that checks your AI before it runs
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/Micrurus-Ai/Corvid-lang
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = corvid-lang-bin
 	provides = corvid-lang
 	conflicts = corvid-lang
 	options = !debug
-	source = corvid-lang-bin-0.2.1-LICENSE::https://raw.githubusercontent.com/Micrurus-Ai/Corvid-lang/v0.2.1/LICENSE
+	source = corvid-lang-bin-0.2.2-LICENSE::https://raw.githubusercontent.com/Micrurus-Ai/Corvid-lang/v0.2.2/LICENSE
 	sha256sums = 48a0f393143d8f884273ef484c6d753c0a27486d6d775aebb8c63fde12281550
-	source_x86_64 = corvid-lang-bin-0.2.1-x86_64.tar.gz::https://github.com/Micrurus-Ai/Corvid-lang/releases/download/v0.2.1/corvid-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 46b1558223aa9b1a01acfa313b14f2696c514407b70f0d743b0f825247192f95
+	source_x86_64 = corvid-lang-bin-0.2.2-x86_64.tar.gz::https://github.com/Micrurus-Ai/Corvid-lang/releases/download/v0.2.2/corvid-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 4233833d600048ba8c2629d19207203c418da0e39b2d90e045687a36f1f8bbf4
 
 pkgname = corvid-lang-bin
