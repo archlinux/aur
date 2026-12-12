@@ -1,13 +1,23 @@
 pkgbase = vmchamp-bin
-	pkgdesc = Simple and fast creation of throwaway VMs on your local machine.
-	pkgver = v0.0.7
+	pkgdesc = Sandboxed VMs and containers for projects, tests and AI agents (QEMU embedded)
+	pkgver = 0.1.0beta.2
 	pkgrel = 1
 	url = https://github.com/wubbl0rz/VmChamp
 	arch = x86_64
-	license = unknown
-	depends = zlib
-	depends = libvirt
-	source = VmChamp-linux-v0.0.7-amd64::https://github.com/wubbl0rz/VmChamp/releases/download/v0.0.7/VmChamp-linux-v0.0.7-amd64
-	sha256sums = SKIP
+	license = GPL-3.0-only
+	optdepends = docker: container machines
+	optdepends = podman: container machines (rootless)
+	provides = vmchamp=0.1.0beta.2
+	conflicts = vmchamp
+	options = !strip
+	options = !debug
+	source = vmchamp-0.1.0beta.2::https://github.com/wubbl0rz/VmChamp/releases/download/v0.1.0-beta.2/vmchamp-linux-amd64
+	source = LICENSE-0.1.0beta.2::https://raw.githubusercontent.com/wubbl0rz/VmChamp/v0.1.0-beta.2/LICENSE
+	source = THIRD-PARTY.md-0.1.0beta.2::https://raw.githubusercontent.com/wubbl0rz/VmChamp/v0.1.0-beta.2/THIRD-PARTY.md
+	source = THIRD-PARTY-GO.txt-0.1.0beta.2::https://github.com/wubbl0rz/VmChamp/releases/download/v0.1.0-beta.2/THIRD-PARTY-GO.txt
+	sha256sums = 774d3293ec77dcaaf7a08a7400598b66573cc8ca6af22652a6087402f138ad42
+	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+	sha256sums = 287c1147f04db55db60b45b4ed7f5df8f6282fc3612a61659e7b9df5bc11195f
+	sha256sums = f53ac5912dfa7a2131f2a6cfec6efd4ca7d39d1edf49ee2a29e89d120226e397
 
 pkgname = vmchamp-bin
