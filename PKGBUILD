@@ -2,7 +2,7 @@
 
 _pkgname="ksud"
 pkgname="${_pkgname}-bin"
-pkgver=3.2.1
+pkgver=3.3.2
 pkgrel=1
 pkgdesc="KernelSU userspace CLI"
 arch=(
@@ -34,8 +34,8 @@ source_x86_64=(
   "${_pkgsrc}-x86_64::${_url}/releases/download/v${pkgver}/${_pkgname}-x86_64-unknown-linux-musl"
 )
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_aarch64=('94df883b619dd21c1cd2cc5fe0022add64df3361022f67e639a63af1f740c124')
-sha256sums_x86_64=('41fca2926b828eab026386d31f7723ac49f67ba21282e850d5fa60b0b32bf67d')
+sha256sums_aarch64=('f8315b6f2cc7c69f1998eea7604bd2a79e12d5a07aad8bec04ee1d825823a366')
+sha256sums_x86_64=('a9c4fffe1750e13e7f354fa68f59b70ca6c63c3e2c507a6e335fa5658a775b28')
 
 package() {
   cd "${srcdir}"
