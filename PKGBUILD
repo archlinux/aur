@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=lefser
-_pkgver=1.22.0
+_pkgver=1.24.5
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -42,8 +42,8 @@ optdepends=(
   r-withr
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('11a943a83d06cd40e43db45894509461')
-b2sums=('d0592b1243302dfbc3859f67b6a06f1194aa8281eb3234d4fdaa47b1426a12d88b6e549aa0e6621991e06aa51908005dc8a237026bc7ab186fa10184a0e553bc')
+md5sums=('1ef7372d941f9d6788661458441c5a98')
+b2sums=('4d9a85dd5155b6e0284cea3bd4df3c8730d49014be3f736a7b3226471d8aa986812ce3cbdae90396f027346f6bb3b6e68c3353a3199ff44cce527829cfb80825')
 
 build() {
   mkdir build

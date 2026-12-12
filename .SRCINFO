@@ -1,6 +1,6 @@
 pkgbase = r-lefser
 	pkgdesc = R implementation of the LEfSE method for microbiome biomarker discovery
-	pkgver = 1.22.0
+	pkgver = 1.24.5
 	pkgrel = 1
 	url = https://bioconductor.org/packages/lefser
 	arch = any
@@ -31,8 +31,8 @@ pkgbase = r-lefser
 	optdepends = r-pkgdown
 	optdepends = r-rmarkdown
 	optdepends = r-withr
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/lefser_1.22.0.tar.gz
-	md5sums = 11a943a83d06cd40e43db45894509461
-	b2sums = d0592b1243302dfbc3859f67b6a06f1194aa8281eb3234d4fdaa47b1426a12d88b6e549aa0e6621991e06aa51908005dc8a237026bc7ab186fa10184a0e553bc
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/lefser_1.24.5.tar.gz
+	md5sums = 1ef7372d941f9d6788661458441c5a98
+	b2sums = 4d9a85dd5155b6e0284cea3bd4df3c8730d49014be3f736a7b3226471d8aa986812ce3cbdae90396f027346f6bb3b6e68c3353a3199ff44cce527829cfb80825
 
 pkgname = r-lefser
