@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=cytoviewer
-_pkgver=1.12.0
+_pkgver=1.14.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -14,15 +14,21 @@ depends=(
   r-colourpicker
   r-cytomapper
   r-ebimage
+  r-ggplot2
+  r-ggraph
+  r-htmlwidgets
   r-rcolorbrewer
+  r-rlang
   r-s4vectors
   r-shiny
   r-shinycssloaders
   r-shinydashboard
   r-singlecellexperiment
+  r-spatialexperiment
   r-summarizedexperiment
   r-svglite
   r-svgpanzoom
+  r-tidygraph
   r-viridis
 )
 checkdepends=(
@@ -36,8 +42,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('d6f011976b7ca0e3ba938f8cad838f57')
-b2sums=('c9b81784307b8b489a1c026edb7988569836bc07cbc72d451bd149246004f9f4285858eaa6384f5ab26f89d6e938898616ce5bf5012dc9f3e1f5b90efd768c61')
+md5sums=('57464583785815621d8afd47409c4dfe')
+b2sums=('a403976b9292c5200618b7d087fa1e5063adcefea21d7aeaf96903bcdd75c04bfeb673381b463dc61e604b5711669f1326030ce4277c224cf900ce49181e8fc7')
 
 build() {
   mkdir build
