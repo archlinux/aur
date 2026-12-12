@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=msgbsR
-_pkgver=1.36.0
+_pkgver=1.37.0
 pkgname=r-${_pkgname,,}
-pkgver=1.36.0
+pkgver=1.37.0
 pkgrel=1
 pkgdesc='msgbsR: methylation sensitive genotyping by sequencing (MS-GBS) R functions'
 arch=('any')
@@ -32,7 +32,7 @@ optdepends=(
   r-roxygen2
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('76f7bc1c7d97fc28f8cf119585cc5cbacafb1e40c67937db7fdde361214d1ee3')
+sha256sums=('b937ae9463ce24f2afd0a4ddf9330c425c6fec066235375d0c14f84758552318')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
