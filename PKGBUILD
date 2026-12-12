@@ -2,7 +2,7 @@
 
 pkgname='nkit'
 pkgver='3.2.2'
-pkgrel=1
+pkgrel=2
 
 _pkgname='NKit'
 _gc_gh_ver='GrindCore-20261105-230'
@@ -16,6 +16,7 @@ arch=('x86_64')
 url='https://github.com/Nanook/NKit'
 license=('MIT')
 
+depends=("nkit-common")
 makedepends=("dotnet-sdk-$_dotnet_sdk")
 optdepends=('nkit-ui: Graphical interface version')
 options=('!strip' '!debug')
@@ -71,20 +72,8 @@ build() {
 }
 
 package() {
-  cd "${srcdir}/${_pkgname}-${pkgver}"
-  install -Dm644 'LICENSE'           "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 'README.md'         "$pkgdir/usr/share/doc/$pkgname/README.md"
-  install -Dm644 'RELEASE_NOTES.md'  "$pkgdir/usr/share/doc/$pkgname/RELEASE_NOTES.md"
+  cd "${srcdir}/${_pkgname}-${pkgver}/publish"
 
-  cd 'publish'
   install -Dm755 'nkit'  "$pkgdir/usr/bin/nkit"
   install -Dm755 'nkds'  "$pkgdir/usr/bin/nkds"
-
-  cd 'defaults'
-  install -Dm644 'nkit.yaml' "$pkgdir/usr/share/$pkgname/nkit.yaml"
-
-  cd 'fix'
-  for fix_file in *.yaml; do
-    install -Dm644 "$fix_file" "$pkgdir/usr/share/$pkgname/fix/$fix_file"
-  done
 }
