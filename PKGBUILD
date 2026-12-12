@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=lini
-pkgver=1.1.1
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="Small language for diagrams and figures from plain text"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('7768fdf5b6f201d5978dba48d880cc56b87b45d46bd0467f747ba8b2d3947e45')
+sha256sums=('59f1d9b5abfb6779ead7eb91344716e9550c93ccbb872a52b4a0d1da5be58840')
 
 prepare() {
   cd "lini-${pkgver}"
