@@ -1,6 +1,6 @@
 pkgbase = studip-fuse
 	pkgdesc = FUSE driver that mounts the files of your Stud.IP courses as a read-only file system
-	pkgver = 3.3
+	pkgver = 3.4
 	pkgrel = 1
 	url = https://github.com/PixelcrafterEXE/studip-fuse
 	arch = any
@@ -24,7 +24,7 @@ pkgbase = studip-fuse
 	depends = python-tabulate
 	depends = python-yaml
 	depends = python-yarl
-	source = studip-fuse-3.3.tar.gz::https://github.com/PixelcrafterEXE/studip-fuse/archive/refs/tags/v3.3.tar.gz
-	sha256sums = 7fc0e84f3589e76d0d59bdaf882cec87a4ade7186834364033bd6040158b9883
+	source = studip-fuse-3.4.tar.gz::https://github.com/PixelcrafterEXE/studip-fuse/archive/refs/tags/v3.4.tar.gz
+	sha256sums = 432e1b3ba440a7cc05c07d956d70ec18e09abecb2e7fcc359906e88d9ee70683
 
 pkgname = studip-fuse
