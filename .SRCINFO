@@ -1,6 +1,6 @@
 pkgbase = dsh-tauri-desktop-appimage
 	pkgdesc = Native desktop application for DeepSeek Harness (official AppImage repack)
-	pkgver = 0.35.2
+	pkgver = 0.35.3
 	pkgrel = 1
 	url = https://github.com/dsh-tauri/deepseek-harness-desktop
 	arch = x86_64
@@ -41,17 +41,17 @@ pkgbase = dsh-tauri-desktop-appimage
 	depends = xdg-utils
 	optdepends = git: Git integration and workspace operations
 	optdepends = xdg-desktop-portal: Native directory selection (requires a desktop-specific backend)
-	provides = dsh-tauri-desktop=0.35.2
+	provides = dsh-tauri-desktop=0.35.3
 	conflicts = dsh-tauri-desktop
 	conflicts = dsh-tauri-desktop-bin
 	conflicts = deepseek-harness-desktop
 	options = !strip
 	options = !debug
-	source = dsh-tauri-desktop-appimage-0.35.2-LICENSE::https://raw.githubusercontent.com/dsh-tauri/deepseek-harness-desktop/v0.35.2/LICENSE
-	source = dsh-tauri-desktop-appimage-0.35.2-LICENSE.details::https://raw.githubusercontent.com/dsh-tauri/deepseek-harness-desktop/v0.35.2/LICENSE.details
+	source = dsh-tauri-desktop-appimage-0.35.3-LICENSE::https://raw.githubusercontent.com/dsh-tauri/deepseek-harness-desktop/v0.35.3/LICENSE
+	source = dsh-tauri-desktop-appimage-0.35.3-LICENSE.details::https://raw.githubusercontent.com/dsh-tauri/deepseek-harness-desktop/v0.35.3/LICENSE.details
 	sha256sums = a9a6b4fb724c6a42f68cc377969ee2816035367ab127aceba7f6af9da3656e5d
 	sha256sums = 3d1e8bb97f9047b71888b14c063b12ed1ee3d5980f122f02c1f150dab6e5f8d0
-	source_x86_64 = https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.35.2/Deepseek.Harness.Desktop_0.35.2_amd64.AppImage
-	sha256sums_x86_64 = 6cf1eb2eaaea460dd8b8c7c46e031a42481dd0c4e550852723076aeb70803536
+	source_x86_64 = https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.35.3/Deepseek.Harness.Desktop_0.35.3_amd64.AppImage
+	sha256sums_x86_64 = 55ee281ce42ddfa41e5cf3d9b6f1398d8977a44f812980ddcb6a44926f60b166
 
 pkgname = dsh-tauri-desktop-appimage
