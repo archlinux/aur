@@ -1,7 +1,7 @@
 pkgbase = elio-bin
 	pkgdesc = Snappy, batteries-included terminal file manager with rich previews, inline images, bulk actions, and trash support (prebuilt binary)
-	pkgver = 1.15.0
-	pkgrel = 2
+	pkgver = 1.16.0
+	pkgrel = 1
 	url = https://github.com/elio-fm/elio
 	arch = x86_64
 	arch = aarch64
@@ -14,11 +14,11 @@ pkgbase = elio-bin
 	optdepends = resvg: SVG rasterization
 	optdepends = 7zip: archive and comic archive preview fallback
 	optdepends = libarchive: archive and ISO listing fallback through bsdtar
-	provides = elio=1.15.0
+	provides = elio=1.16.0
 	conflicts = elio
-	source_x86_64 = elio-1.15.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/elio-fm/elio/releases/download/v1.15.0/elio-1.15.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 068f486964901b7dc159f0d7e46783f7053732d1ed6322edb2ff8cf1eb0dfe72
-	source_aarch64 = elio-1.15.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/elio-fm/elio/releases/download/v1.15.0/elio-1.15.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = d52749ee550cd1ada17ef167f43976d82a10fd484cbc5cb4a037579558f0531c
+	source_x86_64 = elio-1.16.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/elio-fm/elio/releases/download/v1.16.0/elio-1.16.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 0aed0d883a7c9cd8e599f6a98f3028c2a884c65aa61b10ee1a5aba3780b87368
+	source_aarch64 = elio-1.16.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/elio-fm/elio/releases/download/v1.16.0/elio-1.16.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = ded726bd5f6097e0772634011f3732d7a5e73a913ded1cfb6a39ffc32dc16931
 
 pkgname = elio-bin
