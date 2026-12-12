@@ -1,6 +1,6 @@
 # Maintainer: eugene0923
 pkgname=keydex-wayland-bin
-pkgver=2.0.0rc.1
+pkgver=2.0.0
 pkgrel=1
 pkgdesc='Keyboard-driven pointer navigation and Vim-style text selection for Hyprland and Sway'
 arch=('x86_64')
@@ -21,12 +21,11 @@ optdepends=(
 provides=("keydex-wayland=$pkgver")
 conflicts=('keydex-wayland' 'keydex-bin' 'keydex')
 options=('!strip' '!debug')
-_version=${pkgver/rc/-rc}
-source=("$url/releases/download/v$_version/keydex-$_version-linux-x86_64.tar.gz")
-sha256sums=('b3a9b189e574da2f3b3d8d38373532a350cd7bf629933bf2c486571ebfe89bb0')
+source=("$url/releases/download/v$pkgver/keydex-$pkgver-linux-x86_64.tar.gz")
+sha256sums=('4d16731aca7d206ef13765004b3159f11487b6f87de1fb3f2a8f449bad4cdd1e')
 
 package() {
-    cd "keydex-$_version"
+    cd "keydex-$pkgver"
 
     install -Dm755 keydex "$pkgdir/usr/bin/keydex"
     install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE LICENSE-NERU THIRD-PARTY-NOTICES

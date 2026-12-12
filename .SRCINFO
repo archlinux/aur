@@ -1,6 +1,6 @@
 pkgbase = keydex-wayland-bin
 	pkgdesc = Keyboard-driven pointer navigation and Vim-style text selection for Hyprland and Sway
-	pkgver = 2.0.0rc.1
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/command-z-z/keydex
 	arch = x86_64
@@ -20,13 +20,13 @@ pkgbase = keydex-wayland-bin
 	optdepends = wl-clipboard: copy and paste in Vim mode
 	optdepends = wtype: editing text in the focused application
 	optdepends = libnotify: optional desktop notifications via notify-send hooks
-	provides = keydex-wayland=2.0.0rc.1
+	provides = keydex-wayland=2.0.0
 	conflicts = keydex-wayland
 	conflicts = keydex-bin
 	conflicts = keydex
 	options = !strip
 	options = !debug
-	source = https://github.com/command-z-z/keydex/releases/download/v2.0.0-rc.1/keydex-2.0.0-rc.1-linux-x86_64.tar.gz
-	sha256sums = b3a9b189e574da2f3b3d8d38373532a350cd7bf629933bf2c486571ebfe89bb0
+	source = https://github.com/command-z-z/keydex/releases/download/v2.0.0/keydex-2.0.0-linux-x86_64.tar.gz
+	sha256sums = 4d16731aca7d206ef13765004b3159f11487b6f87de1fb3f2a8f449bad4cdd1e
 
 pkgname = keydex-wayland-bin
