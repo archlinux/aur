@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=gokvm-bin
-pkgver=0.0.7
+pkgver=0.0.8
 pkgrel=1
 pkgdesc="Tiny KVM-based x86 hypervisor that boots Linux"
 arch=('x86_64')
@@ -12,7 +12,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/gokvm_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('346f5de8344907088987808c46672b05487816e35ab581b3a15928453475a461')
+sha256sums_x86_64=('0a3791e8ad63235d6c4c8d4e7b872781a946df733cce5f68dad46d3f92207d7a')
 
 package() {
   install -Dm755 "gokvm" "${pkgdir}/usr/bin/gokvm"

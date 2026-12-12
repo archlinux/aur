@@ -1,6 +1,6 @@
 pkgbase = gokvm-bin
 	pkgdesc = Tiny KVM-based x86 hypervisor that boots Linux
-	pkgver = 0.0.7
+	pkgver = 0.0.8
 	pkgrel = 1
 	url = https://github.com/bobuhiro11/gokvm
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = gokvm-bin
 	provides = gokvm
 	conflicts = gokvm
 	options = !debug
-	source_x86_64 = gokvm-bin-0.0.7-x86_64.tar.gz::https://github.com/bobuhiro11/gokvm/releases/download/v0.0.7/gokvm_0.0.7_linux_amd64.tar.gz
-	sha256sums_x86_64 = 346f5de8344907088987808c46672b05487816e35ab581b3a15928453475a461
+	source_x86_64 = gokvm-bin-0.0.8-x86_64.tar.gz::https://github.com/bobuhiro11/gokvm/releases/download/v0.0.8/gokvm_0.0.8_linux_amd64.tar.gz
+	sha256sums_x86_64 = 0a3791e8ad63235d6c4c8d4e7b872781a946df733cce5f68dad46d3f92207d7a
 
 pkgname = gokvm-bin
