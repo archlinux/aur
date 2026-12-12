@@ -1,6 +1,6 @@
 pkgbase = atlas-filemanager-bin
 	pkgdesc = Modern file manager built with Rust and GPUI
-	pkgver = 0.1.10
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://atlasnative.com
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = atlas-filemanager-bin
 	conflicts = atlas
 	conflicts = atlas-filemanager
 	options = !strip
-	source = https://github.com/neondeex/atlas-filemanager/releases/download/v0.1.10/atlas-0.1.10-linux-x86_64.tar.gz
-	sha256sums = abb3ade00df3b15bcfad5387e4a7e4a3e406666664fb107710ec580532798072
+	source = https://github.com/neondeex/atlas-filemanager/releases/download/v0.3.0/atlas-0.3.0-linux-x86_64.tar.gz
+	sha256sums = 4afc952c0f48cbb42f4e73e2646afc5260a909e5b163ba136b90eb7212be345a
 
 pkgname = atlas-filemanager-bin
