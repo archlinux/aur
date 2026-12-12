@@ -2,8 +2,8 @@
 # Co-Maintainer: Robert Zhou <meep (dot) aur (at) meepzh (dot) com>
 
 pkgname=adsklicensing
-pkgver=16.5.0.16154
-pkgrel=1
+pkgver=16.0.3.14414
+pkgrel=2
 pkgdesc='Autodesk License Checking Software'
 arch=('x86_64')
 url="https://www.autodesk.com/"
@@ -12,7 +12,7 @@ depends=('adskidentitymanager>=1.18' 'openssl-1.1')
 
 DLAGENTS+=('manual::/usr/bin/echo \ \ Note: Please download the package manually from the official website')
 source=("manual://adsklicensing${pkgver}-0-0.x86_64.rpm")
-b2sums=('c003a1ad65a13a2cde518ab84d2ec069aee41a32eaa1ce5b2a3f2276a310e49906086ac88d0d846ae8c6aaefabde8ae90d621b601ebb6ede569295d01dd77f48')
+b2sums=('e5f25c87b3ef6c8dbfa008d8c0a410a7bc48b53fb28c91ce86fedd37b57b631d16f3f0360837a8a4ac7312257b4f50e64380b1d9dc36590efe7c86d0019de79e')
 
 options=(!strip)
 install='adsklicensing.install'
