@@ -1,7 +1,7 @@
-pkgbase = chntpw-gui-git
+pkgbase = chntpw-gui
 	pkgdesc = Grafische Oberfläche (PyQt6) für chntpw zum Zurücksetzen/Ändern von Windows-Passwörtern
 	pkgver = 1.0.9
-	pkgrel = 4
+	pkgrel = 7
 	url = https://github.com/wergosam/chntpw-gui
 	arch = any
 	license = GPL3
@@ -16,4 +16,4 @@ pkgbase = chntpw-gui-git
 	source = chntpw-gui::git+https://github.com/wergosam/chntpw-gui.git
 	sha256sums = SKIP
 
-pkgname = chntpw-gui-git
+pkgname = chntpw-gui

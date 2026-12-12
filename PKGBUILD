@@ -1,8 +1,8 @@
 # Maintainer: Jürg Rechsteiner <info@computer-experte.ch>
-pkgname=chntpw-gui-git
+pkgname=chntpw-gui
 _pkgname=chntpw-gui
 pkgver=1.0.9
-pkgrel=4
+pkgrel=7
 pkgdesc="Grafische Oberfläche (PyQt6) für chntpw zum Zurücksetzen/Ändern von Windows-Passwörtern"
 arch=('any')
 url="https://github.com/wergosam/chntpw-gui"
