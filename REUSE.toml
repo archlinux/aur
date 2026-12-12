@@ -12,6 +12,11 @@ SPDX-FileCopyrightText = "Arch Linux contributors"
 SPDX-License-Identifier = "0BSD"
 
 [[annotations]]
-path = ["rocm.patch"]
+path = ["rocm.patch", "sitecustomize.py"]
 SPDX-FileCopyrightText = "2026 lucas007"
 SPDX-License-Identifier = "0BSD"
+
+[[annotations]]
+path = ["triton_block_ptr_compat.py"]
+SPDX-FileCopyrightText = "2026 NVIDIA CORPORATION (adapted from SGLang)"
+SPDX-License-Identifier = "Apache-2.0"
