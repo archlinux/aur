@@ -6,7 +6,7 @@
 # to offer over downloading it.
 #
 pkgname=hush-hush-cli-bin
-pkgver=1.27.0
+pkgver=1.28.0
 pkgrel=1
 pkgdesc="Client for the hush-hush secrets object store"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ conflicts=('hush-hush-cli')
 # (rules/pkgbuild.md).
 source_x86_64=("$url/releases/download/v$pkgver/hush-hush-cli_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/hush-hush-cli_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('8f2888cef3fb09bcf020757549ba550080bd5ca3499b623bc3f6ca77562be3d6')
-sha256sums_aarch64=('bfd2a7d818c27b95d93ab5379174f4dc3356c202608b9f60958018a905014cb7')
+sha256sums_x86_64=('122f77f2d9c052362a2c599a473c2c8f5844b722d44f6d85bb50d5514920623f')
+sha256sums_aarch64=('198e9b2176e72146972b51b3bc1bff4f9324531bae61862be861dfed25c7c5c9')
 
 package() {
   install -Dm755 hush-hush-cli "$pkgdir/usr/bin/hush-hush-cli"

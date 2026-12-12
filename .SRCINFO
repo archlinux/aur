@@ -1,6 +1,6 @@
 pkgbase = hush-hush-cli-bin
 	pkgdesc = Client for the hush-hush secrets object store
-	pkgver = 1.27.0
+	pkgver = 1.28.0
 	pkgrel = 1
 	url = https://github.com/alrayyes/hush-hush-cli
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = hush-hush-cli-bin
 	license = GPL-3.0-only
 	provides = hush-hush-cli
 	conflicts = hush-hush-cli
-	source_x86_64 = https://github.com/alrayyes/hush-hush-cli/releases/download/v1.27.0/hush-hush-cli_1.27.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 8f2888cef3fb09bcf020757549ba550080bd5ca3499b623bc3f6ca77562be3d6
-	source_aarch64 = https://github.com/alrayyes/hush-hush-cli/releases/download/v1.27.0/hush-hush-cli_1.27.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = bfd2a7d818c27b95d93ab5379174f4dc3356c202608b9f60958018a905014cb7
+	source_x86_64 = https://github.com/alrayyes/hush-hush-cli/releases/download/v1.28.0/hush-hush-cli_1.28.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 122f77f2d9c052362a2c599a473c2c8f5844b722d44f6d85bb50d5514920623f
+	source_aarch64 = https://github.com/alrayyes/hush-hush-cli/releases/download/v1.28.0/hush-hush-cli_1.28.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 198e9b2176e72146972b51b3bc1bff4f9324531bae61862be861dfed25c7c5c9
 
 pkgname = hush-hush-cli-bin
