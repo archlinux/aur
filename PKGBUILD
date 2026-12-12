@@ -1,7 +1,7 @@
 # Maintainer: Adityarup Laha <me@adityaruplaha.me>
 
 _pkgname=mosdef
-_pkgver=1.8.0
+_pkgver=1.10.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=2
@@ -38,8 +38,8 @@ optdepends=(
   r-txdb.hsapiens.ucsc.hg38.knowngene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('52379b66b0fbf27d9f5228c0ecadd8c8')
-b2sums=('d9b0fbbc4ff96d926be47f466086745db08a3ff14e7b806064bf44e249a5e65745ac1aaa6ba974c610539845c5261c86f9a5893892447db6b895a7be8ac6d026')
+md5sums=('5b9430cb266ec9b164acc8d57faaecb3')
+b2sums=('77fbd87056110d56275b7851fdd4285e777b24baa74f892083833f8c9f4c8cefbd4dfe121bb0c370574b168390d3360b096bd39e92d4003097bbfcad01f8a0aa')
 
 build() {
   mkdir build
