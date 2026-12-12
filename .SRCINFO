@@ -1,6 +1,6 @@
 pkgbase = visual-studio-code-insiders-bin
 	pkgdesc = Visual Studio Code Insiders (vscode): Editor for building and debugging modern web and cloud applications (official binary version)
-	pkgver = 1796981308
+	pkgver = 1797046091
 	pkgrel = 1
 	url = https://code.visualstudio.com/
 	install = visual-studio-code-insiders-bin.install
@@ -33,10 +33,10 @@ pkgbase = visual-studio-code-insiders-bin
 	options = !strip
 	source = visual-studio-code-insiders-bin.sh
 	sha256sums = bf8abef6671392bf1f11d203fd940cc44e764e9c6352be7799880535c2f15087
-	source_x86_64 = code_x64_1796981308.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/20d998eddb6e754209acfd380463fa0567ac93c2/code-insiders_1.151.0-1796981308_amd64.deb
-	sha256sums_x86_64 = 662464d2feb986c12b8e5d4dee78dc90d9a9b1228c13a9a38344be227254e572
-	source_aarch64 = code_arm64_1796981205.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/20d998eddb6e754209acfd380463fa0567ac93c2/code-insiders_1.151.0-1796981205_arm64.deb
-	sha256sums_aarch64 = ca1580731daae44ab79392c137c77fcb8e1298db38f1c62e942b384a8610c8e0
+	source_x86_64 = code_x64_1797046091.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/fe7fbeb4f45333484fdc51dac4c1a2b532cb33a2/code-insiders_1.151.0-1797046091_amd64.deb
+	sha256sums_x86_64 = c5fe711f652abb91ca40f607e2a47e6615d38701743f831c66bcaed472bc58c7
+	source_aarch64 = code_arm64_1797046024.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/fe7fbeb4f45333484fdc51dac4c1a2b532cb33a2/code-insiders_1.151.0-1797046024_arm64.deb
+	sha256sums_aarch64 = 572d5d847868a39290843b55497dc436a2b44293a23ba1d2eba9bd960742d44b
 	source_armv7h = code_armhf_1796981001.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/20d998eddb6e754209acfd380463fa0567ac93c2/code-insiders_1.151.0-1796981001_armhf.deb
 	sha256sums_armv7h = 3fd7d89f322697be3a855712ad7fbffd2cd4aa9d0fbd64bec09c9edf03bf4d37
 
