@@ -24,7 +24,9 @@ pkgbase = ukrainealarm-client-gui
 	options = !strip
 	source = https://apt.ukrainealarm.com/pool/main/u/ukrainealarm-client-gui/ukrainealarm-client-gui_0.1.1-0~bullseye0_amd64.deb
 	source = ukrainealarm-client-gui.sh
+	source = ukrainealarm-client-gui.desktop
 	sha256sums = 7a30db5beb07abf7432abc975d9e5ba97b3227daf6c431da3f07841633872f2b
 	sha256sums = 4bd413089902db6877c284ef7aead5ffc6d51aab952e04e86c0e9e9c67df115e
+	sha256sums = d68f4b6e35030400f8368dcc902a96ffb2d2f45b3a47eaa9246be8918df9d72d
 
 pkgname = ukrainealarm-client-gui-bin

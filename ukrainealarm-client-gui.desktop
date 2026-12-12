@@ -1,0 +1,15 @@
+[Desktop Entry]
+Name=Ukrainealarm client
+Name[uk]=Повітряна тривога
+GenericName=Ukrainealarm Client GUI
+GenericName[uk]=Клієнт сповіщень про тривоги
+Comment=Application for receiving alarms in Ukraine
+Comment[uk]=Отримуйте сповіщення про тривоги в Україні
+Exec=ukrainealarm-client-gui
+Icon=/usr/share/ukrainealarm-client-gui/icons/Icon.png
+Terminal=false
+Type=Application
+Categories=Network;
+Keywords=alarm;alarms;ukrainealarm;
+Keywords[uk]=тривога;сирена;сповіщення;Україна;ukrainealarm;
+StartupNotify=false
