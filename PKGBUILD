@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=POMA
-_pkgver=1.22.0
+_pkgver=1.24.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -53,8 +53,8 @@ optdepends=(
   r-tidyverse
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('f19ee12429469ff7e069a22a5c19a3d7')
-b2sums=('ca6a1f783a870ce44593386459e022b472813b155f044aeacb569225199970688f5044fc0e0157ed005e2dbfc51062f7cfac7ea0b854baffd7d97aae8de7021b')
+md5sums=('120d6be8eb0d0884a391b407e885b9ff')
+b2sums=('fdc272e8d80d86f470a62a60eb067dacf2d0d543495f160cdbdd3001fc0bd262e113a0b9f6cec5086b69bc70229e1affe75578043fb6dba467ecd063a1c9e953')
 
 build() {
   mkdir build

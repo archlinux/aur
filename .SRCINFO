@@ -1,6 +1,6 @@
 pkgbase = r-poma
 	pkgdesc = Tools for Omics Data Analysis
-	pkgver = 1.22.0
+	pkgver = 1.24.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/POMA
 	arch = any
@@ -44,8 +44,8 @@ pkgbase = r-poma
 	optdepends = r-plotly
 	optdepends = r-testthat
 	optdepends = r-tidyverse
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/POMA_1.22.0.tar.gz
-	md5sums = f19ee12429469ff7e069a22a5c19a3d7
-	b2sums = ca6a1f783a870ce44593386459e022b472813b155f044aeacb569225199970688f5044fc0e0157ed005e2dbfc51062f7cfac7ea0b854baffd7d97aae8de7021b
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/POMA_1.24.0.tar.gz
+	md5sums = 120d6be8eb0d0884a391b407e885b9ff
+	b2sums = fdc272e8d80d86f470a62a60eb067dacf2d0d543495f160cdbdd3001fc0bd262e113a0b9f6cec5086b69bc70229e1affe75578043fb6dba467ecd063a1c9e953
 
 pkgname = r-poma
