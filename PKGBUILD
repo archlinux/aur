@@ -2,7 +2,7 @@
 # Installs the static musl binaries of an Aegis release. `just arch-update <version>` bumps pkgver and the checksums.
 pkgbase=aegis-bin
 pkgname=(aegis-bin aegis-agent-bin aegis-controller-bin)
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc='GitOps for Docker Compose stacks: the CLI, the host agent and the controller (release binaries)'
 arch=(x86_64 aarch64)
@@ -13,9 +13,9 @@ options=(!strip !debug)
 source=("aegis-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
 source_x86_64=("aegis-v$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/aegis-v$pkgver-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("aegis-v$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/aegis-v$pkgver-aarch64-unknown-linux-musl.tar.gz")
-sha256sums=('246d8153d40ccbb23278dce4e4b57362692a08bf5d30c625a19a0fec1013f668')
-sha256sums_x86_64=('15f1809c2b4e4ffe37030b72d32ec57c9ba1f0b938da883bf272d24c6b854188')
-sha256sums_aarch64=('3bdcb8b182aab869fbae67c0e22c151a1f0653e69a8e0ea5a4818a165e1f4b44')
+sha256sums=('a11bb6f8145d861a4d1b1a4f2989a154607d7e0a4828891782d73fb2753818a7')
+sha256sums_x86_64=('58ceb884183bc7e233a15d74108cf420a78d41f78769ec355f536e579b67698f')
+sha256sums_aarch64=('422eb50c3573c16d144ec723ce4e8784692cf0f8579e5c0a2dc25d59b44224cd')
 
 package_aegis-bin() {
   pkgdesc='Command line to validate, diff, sync and bootstrap GitOps stacks'
