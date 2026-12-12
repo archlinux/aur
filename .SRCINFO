@@ -13,8 +13,8 @@ pkgbase = linux-galaxyaudio-bin
 	source = linux-galaxyaudio-7.3.8-1-x86_64.pkg.tar.zst::https://github.com/antpln/linux-galaxyaudio/releases/download/v7.3.8/linux-galaxyaudio-7.3.8-1-x86_64.pkg.tar.zst
 	source = linux-galaxyaudio-headers-7.3.8-1-x86_64.pkg.tar.zst::https://github.com/antpln/linux-galaxyaudio/releases/download/v7.3.8/linux-galaxyaudio-headers-7.3.8-1-x86_64.pkg.tar.zst
 	source = linux-galaxyaudio.preset
-	sha256sums = 1e4374afff12f24500c8d08329a0b0805bfceb59662bdb6daeb00bd010fcc7c4
-	sha256sums = c112c94895e1a74e9243fec4c8ad3b978915ceee8d7c94ae5a77c2ccfd7743ea
+	sha256sums = d05ac62adb6afea28f3f88bb69ff32966e71ef5bad63a9d8d515418ad18da3db
+	sha256sums = eee2d9c820e506dd6d0661a5a02e517d1b2f02a4a3ef8bd0c37ba423c8f6cb01
 	sha256sums = ed5f628f80039519b190f5ee5d529d167b6521a041ab20701f0c86a76a4ae963
 
 pkgname = linux-galaxyaudio-bin
