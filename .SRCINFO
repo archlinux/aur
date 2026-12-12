@@ -1,6 +1,6 @@
 pkgbase = yapfast
 	pkgdesc = Native Discord client that stays light on memory
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://yapfast.com
 	arch = x86_64
@@ -45,9 +45,9 @@ pkgbase = yapfast
 	optdepends = libxfixes: screen sharing on X11
 	optdepends = libxrandr: screen sharing on X11
 	options = !lto
-	source = yapfast-0.5.0.tar.gz::https://github.com/yapfast/yapfast/archive/refs/tags/v0.5.0.tar.gz
+	source = yapfast-0.5.1.tar.gz::https://github.com/yapfast/yapfast/archive/refs/tags/v0.5.1.tar.gz
 	source = webrtc-51ef663-linux-x64-release.zip::https://github.com/livekit/rust-sdks/releases/download/webrtc-51ef663/webrtc-linux-x64-release.zip
-	sha256sums = 5440b8c016b8e013bcb9c1ba82b27e757511cf88dcce19942f1d315e9700e24f
+	sha256sums = 8adbe8c33bf7f7155824c224beb9d3ca3c4b388bf203d202f2e875e092a35a28
 	sha256sums = dce9d9414cd8e2cc9a471c054481851b257ad2a879112ce5be56369b4fefdaed
 
 pkgname = yapfast

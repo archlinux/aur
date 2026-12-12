@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=yapfast
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 _id=io.github.yapfast.Yapfast
 # The native library nix/native.nix pins for this release: LiveKit's libwebrtc (x86_64 archive).
@@ -43,7 +43,7 @@ source=(
   "$pkgname-$pkgver.tar.gz::https://github.com/yapfast/yapfast/archive/refs/tags/v$pkgver.tar.gz"
   "$_webrtc-linux-x64-release.zip::https://github.com/livekit/rust-sdks/releases/download/$_webrtc/webrtc-linux-x64-release.zip"
 )
-sha256sums=('5440b8c016b8e013bcb9c1ba82b27e757511cf88dcce19942f1d315e9700e24f'
+sha256sums=('8adbe8c33bf7f7155824c224beb9d3ca3c4b388bf203d202f2e875e092a35a28'
             'dce9d9414cd8e2cc9a471c054481851b257ad2a879112ce5be56369b4fefdaed')
 
 prepare() {
