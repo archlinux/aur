@@ -7,6 +7,11 @@ post_install() {
     echo "(Krita needs to be restarted now)"
     echo ">>> To show the plugin docker:"
     echo "Settings -> Dockers -> AI Image Generation"
+    echo
+    echo ">>> If you installed the plugin manually before, remove:"
+    echo "\$HOME/.local/share/krita/pykrita/ai_diffusion"
+    echo "\$HOME/.local/share/krita/pykrita/ai_diffusion.desktop"
+    echo "Otherwise Krita keeps loading that old copy instead of this package."
 }
 
 post_upgrade() {
