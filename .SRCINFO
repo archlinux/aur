@@ -1,6 +1,6 @@
 pkgbase = maya-arnold
 	pkgdesc = Autodesk Maya Arnold Renderer Plugin
-	pkgver = 5.6.3.2
+	pkgver = 5.6.4
 	pkgrel = 1
 	url = https://arnoldrenderer.com/download/
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = maya-arnold
 	optdepends = maya-usd: Universal scene description support
 	optdepends = maya-bifrost: Bifrost effects support
 	options = !strip
-	source = manual://MtoA-5.6.3.2-linux-2027.run
-	b2sums = 46b425120875af87257f805a6e6bf60cc6791ce7af642d1f06f89bb125f098b041822d5b9353fd5f858e3c992dd6987ca33a27c3d79778ff02d9f99e6d7a3c54
+	source = manual://package.tgz
+	b2sums = 13d65265086e4f481bfe0bf15e41a7b03022195c0157411564e730566dfc63ad5c8a8a67776f617e0f0e7081e0aa710e7d6315e5fafc45473392881e34565c5e
 
 pkgname = maya-arnold
