@@ -1,6 +1,14 @@
 post_install() {
-  cat<<EOF
+  cat <<EOF
 By installing this package, you accept the terms of the Dell Software License Agreement.
+
+To use local RACADM (not required for remote RACADM), initialize HAPI by enabling and starting:
+  sudo systemctl enable --now instsvcdrv.service
+
+Note: Official Arch Linux kernels do not include the dell_rbu module, which causes
+instsvcdrv.service to exit with status 155 unless configured in /etc/hapi.cfg:
+  hapi.loaddrivers=none      # skip kernel module loading (if Linux already manages IPMI)
+  hapi.loaddrivers=baseonly  # load dcdbas and OpenIPMI modules, skipping dell_rbu
 EOF
 }
 
