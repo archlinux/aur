@@ -8,4 +8,4 @@ src/
 *.tar.gz
 *.zip
 
-linux-amd64-gtk40-nui-app
+nui-*
