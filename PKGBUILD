@@ -2,8 +2,8 @@
 # Adapted from deepseek-harness-bin by Byeonghoon Yoo <bhyoo@bhyoo.com> (https://aur.archlinux.org/packages/deepseek-harness-bin)
 
 pkgname=dsh-tui-bin
-_npmver=0.20.2
-pkgver=0.20.2
+_npmver=0.21.1
+pkgver=0.21.1
 pkgrel=1
 pkgdesc='Claude Code style fullscreen TUI launcher for DeepSeek Harness (dsh)'
 arch=('x86_64')
@@ -16,7 +16,7 @@ options=('!strip')
 provides=('dsh-tui')
 conflicts=('dsh-tui' 'dsh-git')
 source=("dsh-tui-${_npmver}.tgz::https://registry.npmjs.org/@deepseek-harness-tui/dsh-tui/-/dsh-tui-${_npmver}.tgz")
-sha256sums=('f289a94805d4e233c64ff5faa3be3dc2f3652581bf73f0f906182ec3a7449ba3')
+sha256sums=('d792ab62ffd44a372fde5d1f63c38b3f97dcbd492c257e0c4ec40fdfb288cf6a')
 
 prepare() {
     rm -rf npm-root npm-cache
