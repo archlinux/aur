@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=ChromSCape
-_pkgver=1.17.0
+_pkgver=1.24.0
 pkgname=r-${_pkgname,,}
-pkgver=1.17.0
+pkgver=1.24.0
 pkgrel=1
 pkgdesc='Analysis of single-cell epigenomics datasets with a Shiny App'
 arch=('x86_64')
@@ -21,6 +21,7 @@ depends=(
   r-dplyr
   r-dt
   r-edger
+  r-flexdashboard
   r-forcats
   r-fs
   r-genomicranges
@@ -35,7 +36,7 @@ depends=(
   r-matrixtests
   r-msigdbr
   r-plotly
-  r-qs
+  r-qs2
   r-qualv
   r-rcpp
   r-rlist
@@ -75,7 +76,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('ffe8a93cca68c65be6e5d484653507ec6f503ee8d397136e8defd701311075db')
+sha256sums=('5accb3e4a654f8acf1fd5b694454c8844b0ec5dfe9c7ab308b752108d6ea5bb8')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
