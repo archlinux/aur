@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=ORFik
-_pkgver=1.32.0
+_pkgver=1.33.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -52,8 +52,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('0041f5dff4429c64f68039c8920032e1')
-b2sums=('70ea4e55f535bd6c87bb7debfbcd13b8d8e2341e97fd43fcbe4cc948e3b9d7981c10e6ff2f7c4aafbde9c96310c54f6b83daeaca8fa665f7558862c82ec23d44')
+md5sums=('3c09f956d41c21b040bd1d0d88991473')
+b2sums=('225314513cecd3ed6c3cd8859469cdfe622aa9b27b307ac1b6a5cb754f80eb768c6d91ac933dbf98aa87c8b5cbb6bf4ea338918759f1f034598305051bfe9a67')
 
 build() {
   mkdir build
