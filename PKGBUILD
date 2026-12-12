@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=MOSim
-_pkgver=2.8.0
+_pkgver=2.10.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -50,8 +50,8 @@ optdepends=(
   r-tidyr
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('27cd525f0a3e44cb392da4d3c61e1457')
-b2sums=('4bbd09d7f1c4a69b36de67c062e416dbd00ffbb96dafc8f4ce1721859c2ea8c6142f07ac0d53d3812c279f2b44b2fb1957867b94d8ad79f9b63a8c727e5c2de9')
+md5sums=('acbbb844c2ea0e4fdd1287f8d66681b3')
+b2sums=('de0c623e35cce3a67089a669a041c3808fe95589ab39161e9f2cdb958a4962e4c8634e6c87537ace26f3e0bb61e2d43468563f6c7b1940a466316e0beecc546a')
 
 build() {
   mkdir build
