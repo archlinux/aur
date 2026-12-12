@@ -3,7 +3,7 @@
 
 _pkgname=nperf-gui
 pkgname=nperf-gui-appimage
-pkgver=3.0.1
+pkgver=3.0.2
 pkgrel=1
 pkgdesc="Nperf wide-area network speed test application."
 arch=('x86_64')
@@ -13,7 +13,7 @@ depends=('fuse3')
 provides=('nperf-gui')
 _filename="nPerf-${pkgver}-${arch}.AppImage"
 source=("https://repo.nperf.com/linux/nperf/nPerf-${pkgver}-${arch}.AppImage")
-sha256sums=('cb5b4dd91907293e325e9776eebffeff919ac43860b97c9976b1816613accfb1')
+sha256sums=('66925cba770334b9f16e36dd0c7f91c98bd1aa75140b9564bed09af91ce1b473')
 options=('!strip' '!debug')
 prepare() 
 {
