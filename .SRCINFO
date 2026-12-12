@@ -1,7 +1,7 @@
 pkgbase = mineru-rocm-gfx90a-git
 	pkgdesc = Practical document parsing tool (PDF/OFD/EPUB/HTML/images to Markdown/JSON), gfx90a ROCm stack
-	pkgver = 4.4.3
-	pkgrel = 7
+	pkgver = 4.4.4
+	pkgrel = 8
 	url = https://github.com/opendatalab/MinerU
 	arch = any
 	license = LicenseRef-MinerU-Open-Source-License
@@ -57,9 +57,9 @@ pkgbase = mineru-rocm-gfx90a-git
 	optdepends = python-vllm-rocm-aiter-gfx90a-git: gfx90a-patched vLLM from source, local VLM engine
 	provides = mineru-rocm
 	conflicts = mineru-rocm
-	source = mineru-4.4.3.tar.gz::https://github.com/opendatalab/MinerU/archive/refs/tags/mineru-4.4.3-released.tar.gz
+	source = mineru-4.4.4.tar.gz::https://github.com/opendatalab/MinerU/archive/refs/tags/mineru-4.4.4-released.tar.gz
 	source = gfx90a-mineru-usage.md
-	sha512sums = 733c8e5514b3aad768f3b3bd0ba46c588000303bf8562b28ecae8c64c73cb3ad0d88cbfc30c4b1d57ab404197b33b0af21a3a83908056d491e4ab502a04fb148
+	sha512sums = 1a721b5379d3a503e7124da2ecda4ddf329933d4288a8037365467d76bf52c7e9f7fc4faaa78b8516f481393b684d8249a366b884a604f6d1039b1add0677ab0
 	sha512sums = 6ea7593df858a1e332332d44267daaa3db27dfbe6bd4c29bcef2e2fea97163f79612228b152b5590069de16828e36bc53eb523959d93bf6f48d96eace0b361be
 
 pkgname = mineru-rocm-gfx90a-git
