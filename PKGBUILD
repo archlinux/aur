@@ -1,7 +1,7 @@
 # Maintainer: Kriblin
 pkgname=wfinfo-ng-bin
 _pkgname=wfinfo-ng
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Linux-compatible Warframe relic reward value overlay (WFinfo port) - prebuilt binary"
 arch=('x86_64')
@@ -16,7 +16,7 @@ provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source=("$_pkgname-$pkgver-x86_64-linux.tar.gz::https://gitlab.com/api/v4/projects/kriblin-tools%2Fwfinfo-ng/packages/generic/$_pkgname/$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
-sha256sums=('b8de654833d07afed1850ddc305ff4b3df5d9db8012d66c053fc966dbe4d694d')
+sha256sums=('fa42ccefd907383f48702809e0ead330bf593c615f691dfe4d84e59a53bf6050')
 
 package() {
   cd "$srcdir/$_pkgname-$pkgver-x86_64-linux"
