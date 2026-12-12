@@ -1,6 +1,6 @@
 pkgbase = agtop
 	pkgdesc = Terminal UI for monitoring AI coding agents (Claude Code, Codex, Aider, Cursor, Gemini, Goose, ...) — like top, but for agents.
-	pkgver = 2.5.0
+	pkgver = 2.5.1
 	pkgrel = 1
 	url = https://github.com/mbrassey/agtop
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = agtop
 	makedepends = cargo
 	depends = gcc-libs
 	options = !debug
-	source = agtop-2.5.0.tar.gz::https://github.com/mbrassey/agtop/archive/v2.5.0.tar.gz
-	sha256sums = 89ee7110d43044d777378e91b974869a9f1e688cd399bab51b9d4a0fdf10662e
+	source = agtop-2.5.1.tar.gz::https://github.com/mbrassey/agtop/archive/v2.5.1.tar.gz
+	sha256sums = 9eec5482e738a60bb63eb1b61012fa12ca12af8b4e6354dde376b17d09dfebed
 
 pkgname = agtop
