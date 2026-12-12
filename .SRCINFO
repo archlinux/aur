@@ -1,6 +1,6 @@
 pkgbase = ttymap
 	pkgdesc = Scriptable globe for the terminal — Mapbox Vector Tiles rendered as Unicode Braille
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/Kohei-Wada/ttymap
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = ttymap
 	depends = git
 	depends = openssl
 	options = !lto
-	source = ttymap-0.5.0.tar.gz::https://github.com/Kohei-Wada/ttymap/archive/refs/tags/v0.5.0.tar.gz
-	sha256sums = 250c0b13ea3bac28793b2b1a48b0c5c83f121b2cdafb7a53eb6fcef6a50839f9
+	source = ttymap-0.6.0.tar.gz::https://github.com/Kohei-Wada/ttymap/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = 5413ebeaa201b60bde8a75d1a07c95be1db3f344bd154a8eee52aac1cc2012f2
 
 pkgname = ttymap
