@@ -28,10 +28,7 @@ depends=(
     'util-linux-libs'
     'xdg-utils'
 )
-optdepends=(
-    'apparmor: load the shipped userns profile'
-    'libappindicator: system tray icon support'
-)
+optdepends=('apparmor: load the shipped userns profile')
 provides=('sand')
 conflicts=(
     'sand'

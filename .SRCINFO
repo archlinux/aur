@@ -20,7 +20,6 @@ pkgbase = grok-bot
 	depends = util-linux-libs
 	depends = xdg-utils
 	optdepends = apparmor: load the shipped userns profile
-	optdepends = libappindicator: system tray icon support
 	provides = sand
 	conflicts = sand
 	conflicts = grok-bot-bin
