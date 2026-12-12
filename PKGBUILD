@@ -3,7 +3,7 @@
 # Contributor: Sebastian Baberowski <sebastian@baberowski.com>
 
 pkgname=libqsi
-pkgver=2.2.6
+pkgver=2.2.6.1
 pkgrel=1
 pkgdesc="libqsi used by INDI QSI drivers. Please note that for sake of simplicity package version follows libindi versionning."
 url="http://www.indilib.org/index.php?title=Main_Page"
@@ -12,7 +12,7 @@ arch=(i686 x86_64 aarch64)
 depends=(gcc-libs glibc libftdi)
 makedepends=(cmake)
 source=("https://github.com/indilib/indi-3rdparty/archive/v${pkgver}.tar.gz")
-sha256sums=("4184de834c0b81ade5ffbb7cb9627641db8bdff72f840deac2db1c75b8794e7f")
+sha256sums=("3576a773f50dfc22ac1392d64ac4c3e70641eecbc9895784fd738a4b104291df")
 
 prepare() {
   mkdir -p build
