@@ -1,6 +1,6 @@
 pkgbase = r-spectra
 	pkgdesc = Spectra Infrastructure for Mass Spectrometry Data
-	pkgver = 1.24.0
+	pkgver = 1.24.1
 	pkgrel = 1
 	url = https://bioconductor.org/packages/Spectra
 	arch = any
@@ -26,7 +26,7 @@ pkgbase = r-spectra
 	optdepends = r-roxygen2
 	optdepends = r-testthat
 	optdepends = r-vdiffr
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/Spectra_1.24.0.tar.gz
-	sha256sums = 11b3e5b543b3472b169a345cd6df0fdd0ad089ea52143a13ea3a73fefb7e8275
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/Spectra_1.24.1.tar.gz
+	sha256sums = c12635baed11005f920491d5a70b0f31e35a12a477277a6f378e054737542b0f
 
 pkgname = r-spectra
