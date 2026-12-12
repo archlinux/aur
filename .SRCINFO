@@ -1,6 +1,6 @@
 pkgbase = gephgui-wry-bin
 	pkgdesc = Geph desktop GUI
-	pkgver = 5.9.3
+	pkgver = 5.9.4
 	pkgrel = 1
 	url = https://github.com/geph-official/gephgui-wry
 	install = gephgui-wry-bin.install
@@ -22,7 +22,7 @@ pkgbase = gephgui-wry-bin
 	conflicts = geph5-app-git
 	options = !strip
 	options = !debug
-	source = gephgui-wry-bin-5.9.3.flatpak::https://f001.backblazeb2.com/file/geph4-dl/geph-releases/linux-stable/5.9.3/Geph-x86_64.flatpak
-	sha256sums = a037abeaade58e82678974b1bffa10b514f79a4ef16ea7c08e0ed0e8c6037859
+	source = gephgui-wry-bin-5.9.4.flatpak::https://f001.backblazeb2.com/file/geph4-dl/geph-releases/linux-stable/5.9.4/Geph-x86_64.flatpak
+	sha256sums = 2646fd3a43b8882886e20f4a6d6d1144a0fdd829e32a43e36f26d4dc68f6cc65
 
 pkgname = gephgui-wry-bin

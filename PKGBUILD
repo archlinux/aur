@@ -1,5 +1,5 @@
 pkgname=gephgui-wry-bin
-pkgver=5.9.3
+pkgver=5.9.4
 pkgrel=1
 pkgdesc="Geph desktop GUI"
 arch=('x86_64')
@@ -20,7 +20,7 @@ options=('!strip' '!debug')
 source=(
   "gephgui-wry-bin-$pkgver.flatpak::https://f001.backblazeb2.com/file/geph4-dl/geph-releases/linux-stable/$pkgver/Geph-x86_64.flatpak"
 )
-sha256sums=('a037abeaade58e82678974b1bffa10b514f79a4ef16ea7c08e0ed0e8c6037859')
+sha256sums=('2646fd3a43b8882886e20f4a6d6d1144a0fdd829e32a43e36f26d4dc68f6cc65')
 
 prepare() {
   rm -rf geph-repo geph-app
