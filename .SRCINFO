@@ -1,0 +1,11 @@
+pkgbase = nkit-common
+	pkgdesc = Common files for all the nkit packages.
+	pkgver = 3.2.2
+	pkgrel = 1
+	url = https://github.com/Nanook/NKit
+	arch = x86_64
+	license = MIT
+	source = nkit-3.2.2.tar.gz::https://github.com/Nanook/NKit/archive/v3.2.2.tar.gz
+	b2sums = c6189dd319b1f323d3332bbfca1661e889de7f0a055e6696f900011be3bd903af53f126ee2e8df520e4acc8747062cc8660a30ac50803e95cbfa1f704fa956e7
+
+pkgname = nkit-common
