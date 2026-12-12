@@ -1,5 +1,5 @@
 pkgname=patchy-image-editor-bin
-pkgver=1.51
+pkgver=1.52
 pkgrel=1
 pkgdesc="PSD-oriented image editor repackaged from the upstream Flatpak bundle"
 arch=('x86_64')
@@ -23,7 +23,7 @@ source=(
   "PatchyLinux-${pkgver}.flatpak::https://github.com/SethRobinson/Patchy/releases/download/v${pkgver}/PatchyLinux.flatpak"
   'LICENSE'
 )
-sha256sums=('9baa2be59802219e66858d3cbcf59c2ea6151be84af9de1d0541c199ab119d4d'
+sha256sums=('6f416413e7339e14b1cafda4da7ceb6d08ddf9b2feb5c3236b0f2feacaa028a3'
             'bbc50c8c376e0e5980939be7df6769feed1a30289c7efc6391b204dfb15de88d')
 
 prepare() {
