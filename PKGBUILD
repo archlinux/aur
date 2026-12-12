@@ -3,7 +3,7 @@
 # Contributor: Boudhayan Gupta <bgupta@kde.org>
 
 _npmname=netlify-cli
-_npmver=27.23.1
+_npmver=27.29.0
 
 pkgname=netlify
 pkgver=${_npmver}
@@ -17,7 +17,7 @@ license=('MIT')
 options=('!strip')
 source=("https://registry.npmjs.org/${_npmname}/-/${_npmname}-${_npmver}.tgz")
 noextract=("${_npmname}-${_npmver}.tgz")
-sha256sums=('4db540ca076538bf59ea46fb3ffcf24c505983c29d41ee9ee3715e1df3393ba2')
+sha256sums=('c2ff781ef44d56033161e46fe79906763900e549402d72abfe00fa468d8ab65f')
 
 package() {
     cd ${srcdir}
