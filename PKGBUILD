@@ -2,7 +2,7 @@
 # Upstream: https://github.com/elboletaire/manga-downloader
 
 pkgname=manga-downloader-gui-bin
-pkgver=28.1.0
+pkgver=28.2.0
 pkgrel=1
 pkgdesc="Desktop GUI for Manga Downloader"
 arch=('x86_64' 'aarch64')
@@ -28,7 +28,7 @@ source_aarch64=(
 
 # The manifest is pinned; individual archive hashes are verified in prepare().
 sha256sums=(
-  'fc0d2295b70c43bcdadcb914dae0a8785c44f73be808565ad1ba63017259ea3f'
+  'c0408b0ec16211c756a0040ca6cbddc7b719852aa1978e27c13d9ccab50b12ca'
 )
 
 sha256sums_x86_64=('SKIP')

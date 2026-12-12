@@ -1,6 +1,6 @@
 pkgbase = manga-downloader-gui-bin
 	pkgdesc = Desktop GUI for Manga Downloader
-	pkgver = 28.1.0
+	pkgver = 28.2.0
 	pkgrel = 1
 	url = https://github.com/elboletaire/manga-downloader
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = manga-downloader-gui-bin
 	depends = webkit2gtk-4.1
 	provides = manga-downloader-gui
 	conflicts = manga-downloader-gui
-	source = manga-downloader-gui-v28.1.0-SHA256SUMS.txt::https://github.com/elboletaire/manga-downloader/releases/download/v28.1.0/manga-downloader-gui-v28.1.0-SHA256SUMS.txt
-	sha256sums = fc0d2295b70c43bcdadcb914dae0a8785c44f73be808565ad1ba63017259ea3f
-	source_x86_64 = manga-downloader-gui-v28.1.0-linux-amd64.tar.gz::https://github.com/elboletaire/manga-downloader/releases/download/v28.1.0/manga-downloader-gui-v28.1.0-linux-amd64.tar.gz
+	source = manga-downloader-gui-v28.2.0-SHA256SUMS.txt::https://github.com/elboletaire/manga-downloader/releases/download/v28.2.0/manga-downloader-gui-v28.2.0-SHA256SUMS.txt
+	sha256sums = c0408b0ec16211c756a0040ca6cbddc7b719852aa1978e27c13d9ccab50b12ca
+	source_x86_64 = manga-downloader-gui-v28.2.0-linux-amd64.tar.gz::https://github.com/elboletaire/manga-downloader/releases/download/v28.2.0/manga-downloader-gui-v28.2.0-linux-amd64.tar.gz
 	sha256sums_x86_64 = SKIP
-	source_aarch64 = manga-downloader-gui-v28.1.0-linux-arm64.tar.gz::https://github.com/elboletaire/manga-downloader/releases/download/v28.1.0/manga-downloader-gui-v28.1.0-linux-arm64.tar.gz
+	source_aarch64 = manga-downloader-gui-v28.2.0-linux-arm64.tar.gz::https://github.com/elboletaire/manga-downloader/releases/download/v28.2.0/manga-downloader-gui-v28.2.0-linux-arm64.tar.gz
 	sha256sums_aarch64 = SKIP
 
 pkgname = manga-downloader-gui-bin
