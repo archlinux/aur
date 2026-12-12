@@ -1,14 +1,14 @@
 pkgbase = gaze-cinnamon-extension-bin
 	pkgdesc = Cinnamon Spices extension for Gaze
-	pkgver = 0.6.1
+	pkgver = 0.6.2
 	pkgrel = 1
 	url = https://gaze.gundulabs.com
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = cinnamon
-	provides = gaze-cinnamon-extension=0.6.1-1
+	provides = gaze-cinnamon-extension=0.6.2-1
 	conflicts = gaze-cinnamon-extension
-	source = gaze-cinnamon-extension-0.6.1-1-x86_64.pkg.tar.zst::https://packages.gundulabs.com/arch/packages/gaze-cinnamon-extension-0.6.1-1-x86_64.pkg.tar.zst
-	sha256sums = 1d1d30f12527eacfda7f62ed5f1283413220df8f7a55991628434a0436603d3e
+	source = gaze-cinnamon-extension-0.6.2-1-x86_64.pkg.tar.zst::https://packages.gundulabs.com/arch/packages/gaze-cinnamon-extension-0.6.2-1-x86_64.pkg.tar.zst
+	sha256sums = 37b46dae3909dbe0db314c4ad1ef563aa86dc8c5f7d724fc51079777a06fcf13
 
 pkgname = gaze-cinnamon-extension-bin
