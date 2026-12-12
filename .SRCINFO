@@ -1,6 +1,6 @@
 pkgbase = morphe-desktop
 	pkgdesc = Tool for patching Android apps using Morphe Desktop (CLI & GUI)
-	pkgver = 2.6.3
+	pkgver = 2.7.0
 	pkgrel = 1
 	url = https://morphe.software
 	arch = any
@@ -8,12 +8,12 @@ pkgbase = morphe-desktop
 	depends = java-runtime>=21
 	optdepends = android-tools: for installing patched APKs via ADB
 	conflicts = morphe-cli
-	noextract = morphe-desktop-2.6.3.jar
+	noextract = morphe-desktop-2.7.0.jar
 	options = !debug
-	source = morphe-desktop-2.6.3.jar::https://github.com/MorpheApp/morphe-desktop/releases/download/v2.6.3/morphe-desktop-2.6.3-all.jar
-	source = morphe-logo-2.6.3.png::https://raw.githubusercontent.com/MorpheApp/morphe-desktop/v2.6.3/src/main/resources/morphe_logo.png
-	source = NOTICE-2.6.3::https://raw.githubusercontent.com/MorpheApp/morphe-desktop/v2.6.3/NOTICE
-	sha256sums = 21f8c7a3f92a809d1d0f1927e6cd132eb3c0b5cc044341f55a3892ae90254628
+	source = morphe-desktop-2.7.0.jar::https://github.com/MorpheApp/morphe-desktop/releases/download/v2.7.0/morphe-desktop-2.7.0-all.jar
+	source = morphe-logo-2.7.0.png::https://raw.githubusercontent.com/MorpheApp/morphe-desktop/v2.7.0/src/main/resources/morphe_logo.png
+	source = NOTICE-2.7.0::https://raw.githubusercontent.com/MorpheApp/morphe-desktop/v2.7.0/NOTICE
+	sha256sums = 7d6a28a58bd772f80646f6c4aa3bf5fae7836ded0702705750a5bd5d6144b583
 	sha256sums = cbfcb7b7a8274e8da1b9fbb4ac9655f4322a720ca9efbe02f42a9ea53ffdb30d
 	sha256sums = bdcf92e9b5ebd1f18ed6862539e017d132c50b7115e4e4e9c9a41ac31e2b22f7
 
