@@ -3,7 +3,7 @@
 
 _pkgname="nchat"
 pkgname="$_pkgname"
-pkgver=5.20.39
+pkgver=5.21.36
 pkgrel=1
 pkgdesc="Console-based chat client with support for Telegram"
 url="https://github.com/d99kris/nchat"
@@ -28,7 +28,7 @@ makedepends=(
 _pkgsrc="$_pkgname-$pkgver"
 _pkgext="tar.gz"
 source=("$_pkgsrc.$_pkgext"::"$url/archive/refs/tags/v$pkgver.$_pkgext")
-sha256sums=('eb9161175247f357d4a931dc931838bff609a43b77aa4328946137333b2c57b4')
+sha256sums=('000e99fcf88e53a2fff5b28d78078da273a928ee8d4982f01c7285eb179cccbb')
 
 build() {
   export GOFLAGS+=' -buildvcs=false'

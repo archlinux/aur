@@ -1,6 +1,6 @@
 pkgbase = nchat
 	pkgdesc = Console-based chat client with support for Telegram
-	pkgver = 5.20.39
+	pkgver = 5.21.36
 	pkgrel = 1
 	url = https://github.com/d99kris/nchat
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = nchat
 	depends = python
 	depends = sqlite
 	depends = zlib
-	source = nchat-5.20.39.tar.gz::https://github.com/d99kris/nchat/archive/refs/tags/v5.20.39.tar.gz
-	sha256sums = eb9161175247f357d4a931dc931838bff609a43b77aa4328946137333b2c57b4
+	source = nchat-5.21.36.tar.gz::https://github.com/d99kris/nchat/archive/refs/tags/v5.21.36.tar.gz
+	sha256sums = 000e99fcf88e53a2fff5b28d78078da273a928ee8d4982f01c7285eb179cccbb
 
 pkgname = nchat
