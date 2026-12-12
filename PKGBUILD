@@ -2,13 +2,15 @@
 # Published by TheGuit/arkeep-aur until arkeep-io/arkeep#334 lets GoReleaser publish it.
 pkgname='arkeep-agent-bin'
 pkgver=0.13.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Arkeep backup agent (restic-based), prebuilt binary'
 url='https://github.com/arkeep-io/arkeep'
 arch=('aarch64' 'armv7h' 'x86_64')
 license=('Apache-2.0')
 provides=('arkeep-agent')
-conflicts=('arkeep-agent')
+# arkeep-bin, an earlier AUR package of the agent, installs
+# the same /usr/bin/arkeep-agent.
+conflicts=('arkeep-agent' 'arkeep-bin')
 optdepends=('docker: automatic container and volume discovery')
 backup=('etc/arkeep/agent.env')
 install=arkeep-agent.install
