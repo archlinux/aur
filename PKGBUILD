@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=enhancerHomologSearch
-_pkgver=1.18.0
+_pkgver=1.20.0
 pkgname=r-${_pkgname,,}
-pkgver=1.18.0
+pkgver=1.20.0
 pkgrel=1
 pkgdesc='Identification of putative mammalian orthologs to given enhancer'
 arch=('x86_64')
@@ -22,9 +22,12 @@ depends=(
   r-iranges
   r-jsonlite
   r-motifmatchr
+  r-multiplealignment
+  r-pwalign
   r-rcpp
   r-rtracklayer
   r-s4vectors
+  r-seqinfo
 )
 optdepends=(
   r-bsgenome.drerio.ucsc.danrer10
@@ -41,7 +44,7 @@ optdepends=(
   r-txdb.mmusculus.ucsc.mm10.knowngene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('855ab048e8e73480eac44702b7b6b4d0dc56d900016c6443b8b197c6a70faf89')
+sha256sums=('999dba8263bbaebba598da692d910c3e997947ea4abe4265810d167e34f9784a')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
