@@ -1,12 +1,11 @@
 pkgbase = eglantine-pgo-bin
 	pkgdesc = Nintendo Switch 2 emulator binary (stable PGO build).
 	pkgver = 1.0.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Eglantine-Community/Eglantine
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = patchelf
-	depends = alsa-lib
 	depends = brotli
 	depends = hicolor-icon-theme
 	depends = libdrm
@@ -16,17 +15,14 @@ pkgbase = eglantine-pgo-bin
 	depends = libva
 	depends = libvdpau
 	depends = libx11
-	depends = libxkbcommon
 	depends = lz4
-	depends = opus
 	depends = qt6-base>=6.8
-	depends = qt6-charts>=6.8
+	depends = qt6-charts
+	depends = qt6-svg
+	depends = vulkan-driver
 	depends = vulkan-icd-loader
-	depends = xcb-util-cursor
-	depends = xcb-util-image
-	depends = xcb-util-keysyms
-	depends = xcb-util-renderutil
-	depends = xcb-util-wm
+	depends = zlib
+	optdepends = pulse-native-provider: PulseAudio-compatible audio server (e.g. PipeWire or PulseAudio)
 	provides = eglantine
 	conflicts = eglantine
 	conflicts = eglantine-bin

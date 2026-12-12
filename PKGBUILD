@@ -5,14 +5,13 @@ _pkgname=eglantine
 
 pkgname=eglantine-pgo-bin
 pkgver=1.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Nintendo Switch 2 emulator binary (stable PGO build)."
 arch=('x86_64')
 url="https://github.com/Eglantine-Community/Eglantine"
 license=('GPL-3.0-or-later')
 
 depends=(
-  'alsa-lib'
   'brotli'
   'hicolor-icon-theme'
   'libdrm'
@@ -22,17 +21,17 @@ depends=(
   'libva'
   'libvdpau'
   'libx11'
-  'libxkbcommon'
   'lz4'
-  'opus'
   'qt6-base>=6.8'
-  'qt6-charts>=6.8'
+  'qt6-charts'
+  'qt6-svg'
+  'vulkan-driver'
   'vulkan-icd-loader'
-  'xcb-util-cursor'
-  'xcb-util-image'
-  'xcb-util-keysyms'
-  'xcb-util-renderutil'
-  'xcb-util-wm'
+  'zlib'
+)
+
+optdepends=(
+  'pulse-native-provider: PulseAudio-compatible audio server (e.g. PipeWire or PulseAudio)'
 )
 
 makedepends=('patchelf')
@@ -62,7 +61,7 @@ sha256sums=('51cdbd6400d5ef81fca0dc9e815e5c11920b04e6f3e6b9d6f47e0fe99fec270e'
             'cfb13fb470acc7b45bc8708ff2839c9ff85dbf711166b3009d1c3d716b3f8c5a')
 
 package() {
-  # Install the upstream executables in the package's private directory.
+  # Install the upstream executables.
   install -Dm755 "${srcdir}/eglantine" \
     "${pkgdir}/usr/lib/${pkgname}/eglantine"
 
@@ -80,7 +79,7 @@ package() {
       "${pkgdir}/usr/lib/${pkgname}/eden-cli"
   fi
 
-  # Provide the main executable in the user's PATH.
+  # Provide the main executable in PATH.
   install -d "${pkgdir}/usr/bin"
 
   ln -s "/usr/lib/${pkgname}/eglantine" \
@@ -88,12 +87,12 @@ package() {
 
   # Desktop integration.
   install -Dm644 "${srcdir}/dev.eglantine.eglantine.desktop" \
-    "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
+    "${pkgdir}/usr/share/applications/dev.eglantine.eglantine.desktop"
 
   sed -i \
     -e "s|^Exec=.*|Exec=/usr/bin/${_pkgname} %U|" \
     -e "s|^Icon=.*|Icon=dev.eglantine.eglantine|" \
-    "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
+    "${pkgdir}/usr/share/applications/dev.eglantine.eglantine.desktop"
 
   install -Dm644 "${srcdir}/dev.eden_emu.eden.svg" \
     "${pkgdir}/usr/share/icons/hicolor/scalable/apps/dev.eglantine.eglantine.svg"
