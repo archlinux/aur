@@ -1,19 +1,22 @@
 pkgbase = r-echarts4r
 	pkgdesc = Create Interactive Graphs with 'Echarts JavaScript' Version 5
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://cran.r-project.org/package=echarts4r
 	arch = any
 	license = Apache
 	depends = r
 	depends = r-broom
+	depends = r-cli
 	depends = r-corrplot
 	depends = r-countrycode
+	depends = r-crosstalk
 	depends = r-dplyr
 	depends = r-htmltools
 	depends = r-htmlwidgets
 	depends = r-jsonlite
 	depends = r-purrr
+	depends = r-rlang
 	depends = r-rstudioapi
 	depends = r-scales
 	depends = r-shiny
@@ -25,7 +28,7 @@ pkgbase = r-echarts4r
 	optdepends = r-testthat
 	optdepends = r-tibble
 	optdepends = r-tidyr
-	source = https://cran.r-project.org/src/contrib/echarts4r_0.5.0.tar.gz
-	sha256sums = fcbe73189a13ab345994afb462334a3b11837843d1740f35205d7d1db7b2fbb2
+	source = https://cran.r-project.org/src/contrib/echarts4r_0.6.0.tar.gz
+	sha256sums = ce50ca7d346969b99d4fae7db80cd8cf7e2f378a59f80d1760718928416d1f2c
 
 pkgname = r-echarts4r
