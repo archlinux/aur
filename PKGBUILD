@@ -1,5 +1,5 @@
 pkgname=fenriz-maintenance-git
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="System updates and maintenance for Arch Linux"
 arch=('x86_64')
