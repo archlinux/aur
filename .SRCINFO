@@ -1,6 +1,6 @@
 pkgbase = luxtide-git
 	pkgdesc = Automatic screen brightness that follows the sun, for DDC/CI monitors and laptop panels (development version)
-	pkgver = 2.0.0.r29.gb6a1ee0
+	pkgver = 2.0.0.r36.gc7d05ab
 	pkgrel = 1
 	url = https://github.com/MikolajQ/luxtide
 	install = luxtide.install
@@ -8,6 +8,7 @@ pkgbase = luxtide-git
 	license = MIT
 	makedepends = git
 	makedepends = fakeroot
+	makedepends = gettext
 	makedepends = make
 	depends = gtk4
 	depends = python

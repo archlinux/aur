@@ -2,16 +2,16 @@
 
 pkgname=luxtide-git
 _name=luxtide
-pkgver=2.0.0.r29.gb6a1ee0
+pkgver=2.0.0.r36.gc7d05ab
 pkgrel=1
 pkgdesc='Automatic screen brightness that follows the sun, for DDC/CI monitors and laptop panels (development version)'
 arch=('any')
 url='https://github.com/MikolajQ/luxtide'
 license=('MIT')
 depends=('gtk4' 'python' 'python-cairo' 'python-gobject')
-# fakeroot and make are part of base-devel, which AUR packages usually take
+# fakeroot, gettext and make are part of base-devel, which AUR packages usually take
 # for granted; listed so that an AUR helper installs them where it is missing.
-makedepends=('git' 'fakeroot' 'make')
+makedepends=('git' 'fakeroot' 'gettext' 'make')
 optdepends=('ddcutil: external monitors over DDC/CI'
             'gnome-shell-extension-appindicator: tray icon on GNOME'
             'geoclue: find the location automatically'
