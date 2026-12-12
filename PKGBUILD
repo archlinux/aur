@@ -4,7 +4,7 @@ BASE_NAME=vitis
 DESCR="Semantic file system"
 makedepends=("bash" "chrpath" "findutils" "glib2" "amalthea-ldc2" "oxfuse-ldc2" "fuse3" "ldc")
 depends=("ufo" "pageguard" "mediafragmenter" "glib2" "amalthea-ldc2" "oxfuse-ldc2" "fuse3")
-pkgver=0.33.8
+pkgver=0.34.0
 pkgrel=0
 license=("BSL-1.0 or GPL-3+")
 
@@ -17,7 +17,7 @@ arch=("x86_64")
 url="https://gitlab.com/os-18/${PROJECT}"
 TARBALL=${BASE_NAME}-${pkgver}.tar.gz
 source=("$TARBALL::$url/-/archive/v$pkgver/${PROJECT}-v${pkgver}.tar.gz")
-sha256sums=("2de41ee91feb16cca43c19a58fac38f31d0b59ecdb7b0b7810bbd14c78dd4c28")
+sha256sums=("c00b792cf508f71c2b4c9cf22fcfee31fa2b496b7c954d473a7782c0bbde18ac")
 
 build() {
     cd "${PROJECT}-v${pkgver}"
