@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=proBAMr
-_pkgver=1.46.0
+_pkgver=1.48.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -24,8 +24,8 @@ optdepends=(
   r-runit
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('1b33d4c1f2ec911e0e5f66d380100e8e')
-b2sums=('fa4747f1c45dd0d84ba412c9f68601702fa711da2e52afabaeec123ab051bf1564c40daeb40bc764b6de990ce23e4c855baba32a40b511cfaca4ec99a014a710')
+md5sums=('63cbe49eff60edf1c2502b8a05970ea2')
+b2sums=('e813f0a7ef70c40e8745c5ffb1b22a25d9df074e3082c67c7a491039a2d1065644a846cefe25d1b89079a218b0f3f8102a1075ec9d9ec2fc98e13584f97e9ed7')
 
 build() {
   mkdir build
