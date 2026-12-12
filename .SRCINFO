@@ -1,0 +1,25 @@
+pkgbase = r-simpleupset
+	pkgdesc = Create Upset Plots
+	pkgver = 0.1.6
+	pkgrel = 1
+	url = https://cran.r-project.org/package=SimpleUpset
+	arch = any
+	license = GPL-3.0-only
+	depends = r-dplyr
+	depends = r-ggplot2
+	depends = r-patchwork
+	depends = r-rlang
+	depends = r-s7
+	depends = r-scales
+	depends = r-tidyr
+	depends = r-tidyselect
+	optdepends = r-knitr
+	optdepends = r-pander
+	optdepends = r-pkgdown
+	optdepends = r-testthat
+	optdepends = r-tidyverse
+	source = https://cran.r-project.org/src/contrib/SimpleUpset_0.1.6.tar.gz
+	md5sums = 8bd9fdd972b7c1391617476beb97ce00
+	b2sums = 0a5dd6f664ced19703d8cbf27cce75310cee9702f8a3e4962d8b237a8b5d4bdea7566236760e408ee7b6667d9f887f38b2e6858d2d166e841a014e49b31ae27f
+
+pkgname = r-simpleupset
