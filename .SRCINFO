@@ -1,6 +1,6 @@
 pkgbase = r-epitxdb
 	pkgdesc = Storing and accessing epitranscriptomic information using the AnnotationDbi interface
-	pkgver = 1.24.0
+	pkgver = 1.26.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/EpiTxDb
 	arch = any
@@ -35,8 +35,8 @@ pkgbase = r-epitxdb
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
 	optdepends = r-txdb.hsapiens.ucsc.hg38.knowngene
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/EpiTxDb_1.24.0.tar.gz
-	md5sums = 087ad9d1ee14b1ec69c4dc45ede0ebae
-	b2sums = e2f88b94bc1f675dc5cdbddc9a4e801dd8baf4948aa5a14baed43fe65271f8627bbe190ab3259338055e78a4786f7d45603211e542617968c6e3862970f7a4bc
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/EpiTxDb_1.26.0.tar.gz
+	md5sums = 0c1aed75f272ca1e134ee093a7a2257a
+	b2sums = 6f46af951f4c19e61ef3f85763924340415317c23035fdd2114273e627031319739e305147fc144ea24339c6f3298cf5ef529934e81deee1a594713faa584e41
 
 pkgname = r-epitxdb
