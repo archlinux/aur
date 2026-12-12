@@ -1,7 +1,7 @@
 pkgbase = tui-tools-launcher
 	pkgdesc = Terminal UI launcher and manager for Linux sysadmin TUI utilities
 	pkgver = 0.4.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/tui-tools/tui-tools
 	arch = x86_64
 	groups = tui-suite

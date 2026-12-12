@@ -3,11 +3,12 @@
 pkgname=tui-tools-launcher
 _pkgname=tui-tools
 pkgver=0.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Terminal UI launcher and manager for Linux sysadmin TUI utilities"
 arch=('x86_64')
 url="https://github.com/tui-tools/tui-tools"
 license=('MIT')
+groups=('tui-suite')
 groups=('tui-suite')
 depends=('glibc')
 makedepends=('go>=1.27')
