@@ -1,0 +1,69 @@
+Subject: Avoid a predictable startup temporary file
+
+Read program lookup results directly and remove the PID-prefix cleanup.
+
+--- a/gt5
++++ b/gt5
+@@ -202,11 +202,6 @@
+     done
+ }
+ 
+-Grep () {
+-    # Return only $? status code: matched or not
+-    echo "$*" | egrep -e "$1" > /dev/null 2>&1
+-}
+-
+ Initialize () {
+ 
+     if [ -e /vmlinuz ]; then
+@@ -216,25 +211,11 @@
+ 	Requirebin $REQUIRED_PROGRAMS
+     fi
+ 
+-    Grep '/$' "$_tmpdir" || _tmpdir="$_tmpdir/"  # verify trailing slash
+-
+-    local _tmpdir
+-    _tmpdir=${TMPDIR:-/tmp}
+-
+-    local _tmpfile
+-    _tmpfile=$_tmpdir/$$.tmp
+-
+-    WhichList $GT5_BROWSER $SUPPORTED_BROWSERS > $_tmpfile
+-    BROWSER=$(cat $_tmpfile)
+-
+-    if [ ! "$BROWSER" ]; then
++    if ! BROWSER=$(WhichList $GT5_BROWSER $SUPPORTED_BROWSERS); then
+ 	Die "ERROR: Can't set browser from \$GT5_BROWSER or list: $SUPPORTED_BROWSERS"
+     fi
+ 
+-    WhichList $GT5_AWK gawk awk > $_tmpfile
+-    AWK=$(cat $_tmpfile)
+-
+-    if [ ! "$AWK" ]; then
++    if ! AWK=$(WhichList $GT5_AWK gawk awk); then
+ 	Die "ERROR: Can't set awk from \$GT5_AWK or list gawk awk"
+     fi
+ 
+@@ -250,11 +231,6 @@
+     if [ "$test_in" != "$test_out" ] ; then
+ 	Die "ERROR: sort options -k1 -k2 do not work correctly."
+     fi
+-
+-    unset test_in test_out
+-
+-    rm -f $_tmpfile
+-    unset _tmpdir _tmpfile
+ }
+ 
+ Initialize_tempdir () {
+@@ -293,10 +269,6 @@
+ }
+ 
+ At_exit () {
+-    #  From Initialize()
+-
+-    rm -f ${TMPDIR:-/tmp}/$$*
+-
+     # From Initialize_tempdir()
+ 
+     if [ "$TMP" ]; then
