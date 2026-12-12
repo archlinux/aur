@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=DegNorm
-_pkgver=1.22.0
+_pkgver=1.24.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -37,8 +37,8 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('eef998e06eb573e4cf202ed3d43164f3')
-b2sums=('66968d1177d51b9a3049a8cdd14e59a4349b6516af6b1f32e6d84cf84e1b7ba57134a932066ef0ffeecbe2c722b021fc34e83111d6bd2b22cfa1409144d83f74')
+md5sums=('f023beb45a86557afabb54f6f2c6baf9')
+b2sums=('3b25daba37af0fd2319a93eb1a52583337f7f02a0283b2416064b71b194a5cee7fe40d881ec85427e6d5516e8ec1ece6e25e48d726d6117d22b59b52537edcca')
 
 build() {
   mkdir build
