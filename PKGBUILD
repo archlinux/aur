@@ -1,7 +1,7 @@
 # Maintainer: kregonia <jiangchenglu2004@gmail.com>
 
 pkgname=babry-bin
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="Smart boundary-aware screenshot tool with a graphical workbench for Linux Wayland and X11"
 arch=('x86_64')
@@ -10,14 +10,15 @@ license=('Apache-2.0')
 depends=('bash' 'coreutils' 'fontconfig' 'glibc' 'libgcc' 'libxcb'
          'libxkbcommon' 'libxkbcommon-x11' 'systemd' 'wayland' 'wl-clipboard')
 optdepends=('libnotify: desktop notifications'
+            'python: install and run the built-in OCR engines'
             'xdg-desktop-portal: file chooser for the graphical workbench'
-            'zenity: save-as dialog for pinned images'
+            'zenity: save-as dialog for pinned images and custom OCR names and commands'
             'kdialog: save-as dialog for pinned images')
 provides=('babry')
 conflicts=('babry')
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/babry-amd64-linux-v${pkgver}.tar.gz")
-sha256sums_x86_64=('74e3bf709648111b363fcd9bb171f40fc673558639c6200e0fe81d92bd9db51d')
+sha256sums_x86_64=('8b3ad212a1c8c35dc06c3d052ddd3977a0baa2c5c0028ff522f4f7620c092d59')
 
 package() {
     local dist="${srcdir}/babry-amd64-linux-v${pkgver}"
