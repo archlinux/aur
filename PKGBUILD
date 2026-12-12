@@ -4,10 +4,10 @@ pkgver=1.1.1
 pkgrel=1
 pkgdesc="Project creation and management for i3-wm"
 arch=("any")
-url="https://github.com/zzelman/i3-projects"
+url="https://github.com/kyle-avrett/i3-projects"
 license=('GPL3')
 depends=('i3-wm' 'python3' 'zenity')
-source=("git+https://github.com/zzelman/i3-projects.git#tag=release/1.1.1")
+source=("git+https://github.com/kyle-avrett/i3-projects.git#tag=release/1.1.1")
 md5sums=("SKIP")
 
 package() {
