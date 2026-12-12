@@ -1,16 +1,18 @@
-# Maintainer: Giulio Girardi <giulio at rapgenic.it>
-
+# Maintainer: username227 [gfrank227 [at] gmail [dot] com]
 pkgname=cinnamon-remove-application
-pkgver=0.0.3
+pkgver=1.0.0
 pkgrel=1
-pkgdesc="Arch linux version of cinnamon-remove-application (enables the uninstall option in the right click Cinnamon application menu)"
+pkgdesc='Native Cinnamon Uninstall menu handler for Arch using pacman'
 arch=('any')
-url="https://github.com/rapgenic/cinnamon-remove-application"
-license=('GPL2')
-source=("https://github.com/rapgenic/${pkgname}/archive/${pkgver}.zip")
-md5sums=('9cffd6cb171dbb3cfcc1c4f01bfd3d78')
-depends=('cinnamon')
+url='https://github.com/username227/cinnamon-remove-application'
+license=('GPL-2.0-or-later')
+depends=('cinnamon' 'python' 'python-gobject' 'gtk3' 'polkit' 'pacman')
+optdepends=('flatpak: Flatpak uninstall support' 'mint-translations: dialog translations')
+source=("${pkgname}-v${pkgver}.tar.gz::https://github.com/username227/cinnamon-remove-application/archive/refs/tags/${pkgver}.tar.gz")
+sha256sums=('137e6a54e2bbe630f227abea89a0f44c293995cac88886eec6caedc95006995c')
 
 package() {
-  install -Dm0755 "$srcdir/${pkgname}-${pkgver}/usr/bin/cinnamon-remove-application" "$pkgdir/usr/bin/cinnamon-remove-application"
+  install -Dm755 "$srcdir/$pkgname-${pkgver}/usr/bin/cinnamon-remove-application" -t "$pkgdir/usr/bin/"
+  install -Dm644 "$srcdir/$pkgname-${pkgver}/usr/lib/cinnamon-remove-application/operations.py" "$pkgdir/usr/lib/cinnamon-remove-application/operations.py"
+  install -Dm644 "$srcdir/$pkgname-${pkgver}/usr/lib/cinnamon-remove-application/appearance.py" "$pkgdir/usr/lib/cinnamon-remove-application/appearance.py"
 }

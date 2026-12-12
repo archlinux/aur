@@ -1,13 +1,19 @@
 pkgbase = cinnamon-remove-application
-	pkgdesc = Arch linux version of cinnamon-remove-application (enables the uninstall option in the right click Cinnamon application menu)
-	pkgver = 0.0.3
+	pkgdesc = Native Cinnamon Uninstall menu handler for Arch using pacman
+	pkgver = 1.0.0
 	pkgrel = 1
-	url = https://github.com/rapgenic/cinnamon-remove-application
+	url = https://github.com/username227/cinnamon-remove-application
 	arch = any
-	license = GPL2
+	license = GPL-2.0-or-later
 	depends = cinnamon
-	source = https://github.com/rapgenic/cinnamon-remove-application/archive/0.0.3.zip
-	md5sums = 9cffd6cb171dbb3cfcc1c4f01bfd3d78
+	depends = python
+	depends = python-gobject
+	depends = gtk3
+	depends = polkit
+	depends = pacman
+	optdepends = flatpak: Flatpak uninstall support
+	optdepends = mint-translations: dialog translations
+	source = cinnamon-remove-application-v1.0.0.tar.gz::https://github.com/username227/cinnamon-remove-application/archive/refs/tags/1.0.0.tar.gz
+	sha256sums = 137e6a54e2bbe630f227abea89a0f44c293995cac88886eec6caedc95006995c
 
 pkgname = cinnamon-remove-application
-
