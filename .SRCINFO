@@ -1,6 +1,6 @@
 pkgbase = nagram-desktop
 	pkgdesc = An independent Telegram client built with Qt.
-	pkgver = 7.4.6.1
+	pkgver = 7.5.2.2
 	pkgrel = 1
 	url = https://github.com/NextAlone/Nagram-Qt
 	arch = x86_64
@@ -12,7 +12,6 @@ pkgbase = nagram-desktop
 	makedepends = git
 	makedepends = glib2-devel
 	makedepends = gobject-introspection
-	makedepends = just
 	makedepends = qt6-shadertools
 	makedepends = gperf
 	makedepends = libtg_owt
@@ -30,6 +29,7 @@ pkgbase = nagram-desktop
 	depends = hunspell
 	depends = kcoreaddons
 	depends = libavif
+	depends = libdispatch
 	depends = libfido2
 	depends = libgcc
 	depends = libheif
@@ -54,13 +54,14 @@ pkgbase = nagram-desktop
 	depends = openssl
 	depends = opus
 	depends = pipewire
+	depends = qrcodegencpp-cmake
 	depends = qt6-base
 	depends = qt6-declarative
 	depends = qt6-imageformats
 	depends = qt6-svg
 	depends = qt6-wayland
 	depends = rnnoise
-	depends = tlottie
+	depends = ttf-opensans
 	depends = xxhash
 	depends = zlib
 	optdepends = crow-translate: translation provider
@@ -69,10 +70,15 @@ pkgbase = nagram-desktop
 	optdepends = webkit2gtk-4.1: embedded browser features provided by webkit2gtk-4.1 (gtk3)
 	optdepends = webkitgtk-6.0: embedded browser features provided by webkitgtk-6.0 (gtk4)
 	optdepends = xdg-desktop-portal: desktop integration
-	source = git+https://github.com/NextAlone/Nagram-Qt.git#tag=v7.4.6.1
-	source = git+https://github.com/tdlib/td.git#commit=c15d3f5a5de6e3ba5839822c451152e5e18bb700
-	source = wallet-engine-0.0.7.tar.gz::https://github.com/i582/wallet-engine/archive/refs/tags/v0.0.7.tar.gz
-	source = https://github.com/desktop-app/patches/raw/8a28b8433af70771c3d101c776ad837a94bd47ec/wallet-engine.patch
+	source = git+https://github.com/NextAlone/Nagram-Qt.git#tag=v7.5.2.2
+	source = git+https://github.com/tdlib/td.git#commit=d18edaa2992e9caf2968d44b5fb8bec52ebd1e66
+	source = git+https://github.com/dkaraush/tlottie.git#commit=92df98dc209bc39b1e567ec74a8c86a0af5239de
+	source = git+https://github.com/i582/wallet-engine.git#commit=e59e0d89d7ee90c388bf36e3334c5b276f396697
+	source = git+https://github.com/dkaraush/tinyasr.git#commit=e034289132667fa8e87dd8d474a4dc59d447b2dc
+	source = git+https://github.com/dkaraush/tinylid.git#commit=dc720ee2289ff0cbf5959a888294be1b928ac072
+	source = git+https://github.com/desktop-app/tmath.git#commit=07d318749f99f6fb876d94191fb816595eb32eb3
+	source = git+https://github.com/desktop-app/tmarkdown.git#commit=dd7cf4866be733acc1e22becc257143f4720c198
+	source = tdesktop-rust.lib.rs
 	source = git+https://github.com/Microsoft/GSL.git
 	source = git+https://github.com/Cyan4973/xxHash.git
 	source = git+https://github.com/lz4/lz4.git
@@ -103,8 +109,6 @@ pkgbase = nagram-desktop
 	source = git+https://github.com/desktop-app/libprisma.git
 	source = git+https://github.com/flatpak/xdg-desktop-portal.git
 	source = git+https://github.com/desktop-app/lib_translate.git
-	source = git+https://github.com/desktop-app/cmark-gfm.git
-	source = git+https://github.com/desktop-app/MicroTeX.git
 	source = git+https://github.com/tzcnt/TooManyCooks.git
 	source = git+https://github.com/PJK/libcbor.git
 	source = git+https://github.com/Yubico/libfido2.git
@@ -115,11 +119,16 @@ pkgbase = nagram-desktop
 	source = git+https://github.com/martinmoene/expected-lite.git
 	source = git+https://github.com/TelegramMessenger/quickjs.git
 	source = git+https://github.com/TelegramMessenger/nova-safe.git
-	sha512sums = f3fd311f2671cc0e4396835531d96095c1f3074b01688795a730fbd9aa3d28801c13a01411a8f7f38ef442c9a3d5d25628cbf1be40d8e5f0073049b3fcd63609
-	sha512sums = dd4741b3621c5e76ba7c9eee44ffd41b1e6b6c24fdb19988efd780d307aff79a9dcfd710be9ad63db6857cbbd71c273c54d82be524a5326fc22f1233d9eb6ca2
-	sha512sums = f1a38de20459c5b780c98aaab037fdf34357980e7f3b93c4b523636d016ca4ffc9d9679c2ee4a246b138ef0474b8190d2db1874b204c006b0f30b3c950c62ff6
-	sha512sums = 02a56630652d9fbf80a78a4aba46d64a6a32cc9768dab8465a5ede75686895d10716b9ade03957eefdbec50abb4d93788352bf507f782a7e9b9f890ff2eca91d
-	sha512sums = SKIP
+	source = git+https://github.com/desktop-app/patches.git
+	sha512sums = c091f50fb221669be0372c8f73b7f7cb847d98a493bd63a7f5473f2d53e9ddcca399350d7daddf6023b8f3e2f1f1e7d90ff05f73d4e6797768dca39236bb1db4
+	sha512sums = b224a8488ce904af4c9aa03384878811af2fb779aee2bd7daa76acbd3adfd5e0688340e4eea619f069c324397dc0422002526b2f9445c9f3bc0344c767fbbd54
+	sha512sums = a7314f2d08e5a18e83f2d152f7b16f2279e8f43e5825b70f789cd3212d9455067251503dd18c9ae95a6a5ef764467a02aa1b177d196229ed4c9122669c0f95e1
+	sha512sums = 65bcdd86fa48896d4640f813c6e363b96310396ccb14db80539b4eefabe554c732e8771dec25a11b08382a4cd974d04d57e940c887d8e6497c9354edfe2e2f41
+	sha512sums = 412b129e16e9c3eea91d542fc10f8b448a5a733df8fc82f17a9e502dfdd7bd95c0a12dfa6fb1447aec31ff4b440ff0757bf9f01f0351279b2aeeb5ddf9de2be7
+	sha512sums = d1470cce77a8c4d3260e0800b256b9f10a2195fe3804fcc3403e11b3abb6303c5c659104d15cbeebc1f2d91d496732af776f5374ed73b779db06110673f8648e
+	sha512sums = 2517312b5a11bd147b3f17e115cbd28568aed1a1e3575f528f23077b143f94afbabd093828ef9e60c7ad0232ad5961d38eefc32ab62cb81c5980d217194e1b2c
+	sha512sums = 2572fc73e83e1eabc0fa96d3784173898f93ee69fcb0c236e9d154b36b9d76c89eb56e0579e937efac3f60bb162f3ab279eae4e07833b5207b62f8a88a7a8567
+	sha512sums = d495686b7993dbc3f92de5e0198d06d5248d987c4580f9814bb784a6593cd2ec1447e735472ed0ef80371a25f405ca4aa6fa8825721ffb89472fec704b1ad05b
 	sha512sums = SKIP
 	sha512sums = SKIP
 	sha512sums = SKIP
