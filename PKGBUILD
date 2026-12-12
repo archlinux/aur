@@ -1,7 +1,7 @@
 # Maintainer: Aaron <aarongonzal@gmail.com>
 
 pkgname=restic-box
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="A simple GTK3 tray applet for restic backups over SSH, local, or rclone remotes"
 arch=('any')
@@ -26,7 +26,7 @@ makedepends=(
   'python-setuptools'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Shikaku2/restic-box/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('53b78dd3c942c1f934e041cef1c67eb9d591121a034a4d8ee0287665188707ae')
+sha256sums=('86e0198a1560f3a7f571aa597e34a5802d8755d64889e8bc8533a663853f36c5')
 
 build() {
   cd "$pkgname-$pkgver"
