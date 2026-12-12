@@ -1,0 +1,26 @@
+pkgbase = freeze-shot-bin
+	pkgdesc = Select regions and windows from a frozen Hyprland desktop (prebuilt binaries)
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/axxapy/freeze-shot
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	license = LGPL-3.0-only
+	license = BSD-3-Clause
+	license = GPL-3.0-or-later WITH GCC-exception-3.1
+	depends = glibc
+	depends = hyprland
+	optdepends = wl-clipboard: copy screenshots to the clipboard
+	optdepends = libnotify: desktop notifications
+	optdepends = satty: annotate saved screenshots
+	provides = freeze-shot=0.3.0
+	conflicts = freeze-shot
+	options = !strip
+	options = !debug
+	source_x86_64 = freeze-shot-bin-v0.3.0-x86_64.tar.gz::https://github.com/axxapy/freeze-shot/releases/download/v0.3.0/freeze-shot-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 33f583b50f535f86798e7cd7b9dc4e6025ed69e275aed20ff7c6c097e478f302
+	source_aarch64 = freeze-shot-bin-v0.3.0-aarch64.tar.gz::https://github.com/axxapy/freeze-shot/releases/download/v0.3.0/freeze-shot-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 1615db24f2b2619ef980de255cf7f2773429871bbcef60ac3a69687dfd45e8fa
+
+pkgname = freeze-shot-bin
