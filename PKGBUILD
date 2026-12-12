@@ -3,7 +3,7 @@
 _pkgauthor=Fruchix
 _pkgname=star
 pkgname=${_pkgname}-bin
-pkgver=2.2.0
+pkgver=2.2.1
 pkgrel=1
 _pkgvername=v${pkgver}
 pkgdesc="A Unix command line bookmark manager"
@@ -17,7 +17,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${pkgver}.tar.gz")
-sha256sums_x86_64=('3d1fccdac41c290a14acaccdf3ceee5699e5b2fce73084d2c1cb926e265a3565')
+sha256sums_x86_64=('daf7810d4ed262a052c8d6b2a876074814fa585df44eb198bf8f5396149ee71f')
 
 build() {
 	cd "${srcdir}/${_pkgname}-${pkgver}" || exit
