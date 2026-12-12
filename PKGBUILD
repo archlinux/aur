@@ -1,42 +1,41 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=mplot
-_pkgver=1.0.6
+_pkgver=1.1.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
-pkgrel=2
+pkgrel=1
 pkgdesc="Graphical Model Stability and Variable Selection Procedures"
 arch=(any)
 url="https://cran.r-project.org/package=$_pkgname"
 license=('GPL-2.0-or-later')
 depends=(
   r-bestglm
-  r-doparallel
-  r-dorng
   r-dplyr
-  r-foreach
+  r-furrr
+  r-future
   r-ggplot2
   r-glmnet
   r-googlevis
   r-leaps
-  r-magrittr
   r-plyr
-  r-reshape2
+  r-rlang
   r-scales
   r-shiny
   r-shinydashboard
   r-tidyr
 )
 optdepends=(
-  r-dt
   r-glmulti
   r-knitr
   r-mvoutlier
+  r-rhpcblasctl
   r-rmarkdown
+  r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('78087394e1789662440a3a99a036c03c')
-b2sums=('c23cebea73fd1ca40304b3dbb6bff6ce6923e7707c9c88769ae672bd03d5f70a70eee7d2b1122c9943a3b56e270bf050c8ca40ba2569b3e6c7165d15cf9964ab')
+md5sums=('5699b5f49fded8f4c00aeec625ebe4a1')
+b2sums=('76df4645f28a387b37d97ca79f0b86e6fae307a886e65b6ec0bc8338043a5b1d1de47cbf0907cc0c34db5a63684d9bbfdfd1d24267f1f74efb223629101c6b3c')
 
 build() {
   mkdir build
