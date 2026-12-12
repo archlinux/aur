@@ -1,6 +1,6 @@
 pkgbase = agent-lsp-bin
 	pkgdesc = MCP server that orchestrates language servers for AI agents
-	pkgver = 0.27.1
+	pkgver = 0.28.0
 	pkgrel = 1
 	url = https://github.com/blackwell-systems/agent-lsp
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = agent-lsp-bin
 	provides = agent-lsp
 	conflicts = agent-lsp
 	options = !debug
-	source = agent-lsp-bin-0.27.1-LICENSE::https://raw.githubusercontent.com/blackwell-systems/agent-lsp/v0.27.1/LICENSE
+	source = agent-lsp-bin-0.28.0-LICENSE::https://raw.githubusercontent.com/blackwell-systems/agent-lsp/v0.28.0/LICENSE
 	sha256sums = a0a5e156f85c30d7b1dbf2427dc376b2bc84052d5aa3e95e6d6b0e7f42cf379a
-	source_x86_64 = agent-lsp-bin-0.27.1-x86_64.tar.gz::https://github.com/blackwell-systems/agent-lsp/releases/download/v0.27.1/agent-lsp_linux_amd64.tar.gz
-	sha256sums_x86_64 = 38e5f2204a9e058b10825b366b98a864a5c081ad099ec84fa5e954d2a8121994
-	source_aarch64 = agent-lsp-bin-0.27.1-aarch64.tar.gz::https://github.com/blackwell-systems/agent-lsp/releases/download/v0.27.1/agent-lsp_linux_arm64.tar.gz
-	sha256sums_aarch64 = 9680a0e363e2ae30e82473b2d3b30cf40bb59b647f285d2cea3cebf778be8500
+	source_x86_64 = agent-lsp-bin-0.28.0-x86_64.tar.gz::https://github.com/blackwell-systems/agent-lsp/releases/download/v0.28.0/agent-lsp_linux_amd64.tar.gz
+	sha256sums_x86_64 = 94c3f99da0e50eb4d0a409b68028f9d964afd314dc0619e3ce2c4a6e290a7903
+	source_aarch64 = agent-lsp-bin-0.28.0-aarch64.tar.gz::https://github.com/blackwell-systems/agent-lsp/releases/download/v0.28.0/agent-lsp_linux_arm64.tar.gz
+	sha256sums_aarch64 = 8160d8933eefcaddbe2c622adc552cef04925519519b68f4774d5801d671f0c5
 
 pkgname = agent-lsp-bin
