@@ -1,7 +1,7 @@
 pkgbase = r-norce
 	pkgdesc = NoRCE: Noncoding RNA Sets Cis Annotation and Enrichment
 	pkgver = 1.26.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://bioconductor.org/packages/NoRCE
 	arch = any
 	license = MIT
@@ -31,7 +31,6 @@ pkgbase = r-norce
 	depends = r-stringr
 	depends = r-summarizedexperiment
 	depends = r-tidyr
-	depends = r-zlibbioc
 	optdepends = r-biocgenerics
 	optdepends = r-knitr
 	optdepends = r-markdown

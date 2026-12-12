@@ -4,7 +4,7 @@ _pkgname=NoRCE
 _pkgver=1.26.0
 pkgname=r-${_pkgname,,}
 pkgver=1.26.0
-pkgrel=1
+pkgrel=2
 pkgdesc='NoRCE: Noncoding RNA Sets Cis Annotation and Enrichment'
 arch=('any')
 url="https://bioconductor.org/packages/${_pkgname}"
@@ -36,7 +36,6 @@ depends=(
   r-stringr
   r-summarizedexperiment
   r-tidyr
-  r-zlibbioc
 )
 optdepends=(
   r-biocgenerics
