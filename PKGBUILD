@@ -11,7 +11,7 @@
 # See https://creativecommons.org/licenses/by/4.0/deed.de
 # endregion
 pkgname=reverse-proxy-middleware
-pkgver=0.0.151
+pkgver=0.0.152
 pkgrel=1
 pkgdesc='A reverse proxy blocking bot requests.'
 arch=(any)
@@ -22,7 +22,7 @@ backup=(srv/http/reverse-proxy-middleware/configuration.json)
 # NOTE: Only the service file is needed, the image is pulled from the
 # registry.
 source=("https://github.com/thaibault/reverse-proxy-middleware/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('57949ec713ce29bb5619bfa16fe1f9ca65630f6a918d6ffc92015a94be925e65')
+sha256sums=('ffeb57c6720b84ea4f29a0829cc9d6854080ca12e27467a0246b8503f5a77319')
 copy_to_aur=true
 
 package() {
