@@ -15,9 +15,9 @@ license=('GPL-3.0-or-later' 'LicenseRef-CareWare')
 depends=('java-environment' 'bash' 'desktop-file-utils')
 makedepends=('curl')
 
-source=("$_pkgname-$pkgver.jar::https://www.arachnoid.com/$pkgname/$_pkgname.jar"
-        "https://www.arachnoid.com/lutusp/old_articles/careware.rtf"
-        "https://www.arachnoid.com/$pkgname/index.php"
+source=("$_pkgname-$pkgver.jar::http://www.arachnoid.com/$pkgname/$_pkgname.jar"
+        "http://www.arachnoid.com/lutusp/old_articles/careware.rtf"
+        "http://www.arachnoid.com/$pkgname/index.php"
         "${pkgname}.desktop"
         "${pkgname}.sh")
 sha256sums=('131763f167ab011692b0a2bc4772b635de4b3c72d231f6a6533dc36fec662b49'
