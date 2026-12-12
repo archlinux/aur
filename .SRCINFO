@@ -1,6 +1,6 @@
 pkgbase = podliner-bin
 	pkgdesc = Podliner: TUI podcast player (prebuilt binary)
-	pkgver = 2.5.0
+	pkgver = 2.5.1
 	pkgrel = 1
 	url = https://github.com/timkicker/podliner
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = podliner-bin
 	provides = podliner
 	conflicts = podliner
 	options = !strip
-	source_x86_64 = podliner-2.5.0-linux-x64.tar.gz::https://github.com/timkicker/podliner/releases/download/v2.5.0/podliner-linux-x64.tar.gz
-	sha256sums_x86_64 = cb7c848778de4879cb14d9dae88973bcdc6c6da7eb4d348fa9558a1b6175e15d
-	source_aarch64 = podliner-2.5.0-linux-arm64.tar.gz::https://github.com/timkicker/podliner/releases/download/v2.5.0/podliner-linux-arm64.tar.gz
-	sha256sums_aarch64 = 9297acdb5bf1155eaa1112c480e1fae950f33b0bd05e75800c0f5d8928ff8bbc
+	source_x86_64 = podliner-2.5.1-linux-x64.tar.gz::https://github.com/timkicker/podliner/releases/download/v2.5.1/podliner-linux-x64.tar.gz
+	sha256sums_x86_64 = 0d8a544837410c7408dd0f8498f5770121685d6499b3b6b12c14a8fe44a59cf5
+	source_aarch64 = podliner-2.5.1-linux-arm64.tar.gz::https://github.com/timkicker/podliner/releases/download/v2.5.1/podliner-linux-arm64.tar.gz
+	sha256sums_aarch64 = bb24ee8da1e528c438f260976ff46eac65ce4b2ac82a125a4eeb5bf612632695
 
 pkgname = podliner-bin
