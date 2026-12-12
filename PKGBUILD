@@ -1,23 +1,33 @@
+# Maintainer: CPT-Dawn <ping@cptdawn.dev>
 pkgname=lucent-bin
 _pkgname=lucent
-pkgver=1.0.1
+pkgver=2.2.0
 pkgrel=1
-pkgdesc="A blazing-fast, D-Bus activated Wayland notification daemon (Pre-compiled)"
-arch=('x86_64')
+pkgdesc="Wayland notification daemon and volume/brightness OSD that exits when idle: no memory, no wakeups until it's needed (prebuilt binary)"
+arch=('x86_64' 'aarch64')
 url="https://github.com/CPT-Dawn/Lucent"
 license=('MIT')
-depends=('glib2' 'gtk4' 'gtk4-layer-shell' 'dbus')
-provides=("${_pkgname}")
-conflicts=("${_pkgname}" "${_pkgname}-git")
-source=("${_pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-x86_64.tar.gz")
-sha256sums=('3b48e297fab78557228cfe845a64d3731bfd4c664a74658bb8eb152a8a78df65') 
+depends=('cairo' 'pango' 'glib2' 'dbus' 'libgcc' 'glibc')
+optdepends=('wireplumber: lucent osd volume and mic'
+            'brightnessctl: lucent osd brightness')
+provides=("${_pkgname}=${pkgver}")
+conflicts=("${_pkgname}")
+# Upstream already strips the binary: ship it byte-for-byte, with no empty
+# debug package.
+options=('!strip' '!debug')
+source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-x86_64.tar.gz")
+source_aarch64=("${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-aarch64.tar.gz")
+sha256sums_x86_64=('dce48976014589f4ea4a36f63c40ca328fa00b546a1bb89ab5fe4f22d5cb3e92')
+sha256sums_aarch64=('956a47bb28e47665e6ce939ca2dba7d939fae7058bb8154d5a14d55db46d2594')
 
 package() {
-  # Install the binary
-  install -Dm755 "${srcdir}/lucent" "${pkgdir}/usr/bin/lucent"
+  cd "${_pkgname}-${pkgver}-${CARCH}"
 
-  # Install the D-Bus activation file
-  install -Dm644 \
-    "${srcdir}/org.freedesktop.Notifications.service" \
-    "${pkgdir}/usr/share/dbus-1/services/org.freedesktop.Notifications.service"
+  install -Dm755 lucent "${pkgdir}/usr/bin/lucent"
+  install -Dm644 dev.cptdawn.Lucent.service \
+    "${pkgdir}/usr/share/dbus-1/services/dev.cptdawn.Lucent.service"
+
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 README.md "${pkgdir}/usr/share/doc/${_pkgname}/README.md"
+  install -Dm644 config.toml "${pkgdir}/usr/share/doc/${_pkgname}/config.toml"
 }
