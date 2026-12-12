@@ -1,7 +1,7 @@
 pkgbase = r-elmer
 	pkgdesc = Inferring Regulatory Element Landscapes and Transcription Factor Networks Using Cancer Methylomes
-	pkgver = 2.35.1
-	pkgrel = 2
+	pkgver = 2.38.0
+	pkgrel = 1
 	url = https://bioconductor.org/packages/ELMER
 	arch = any
 	license = GPL
@@ -55,7 +55,7 @@ pkgbase = r-elmer
 	optdepends = r-sesamedata
 	optdepends = r-testthat
 	optdepends = r-webshot
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/ELMER_2.35.1.tar.gz
-	sha256sums = 4112a0e0c3eee715c092dfd98cd69ede8454b65ad94ed6f7f87562cf6b10ba04
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/ELMER_2.38.0.tar.gz
+	sha256sums = fe928ed927256e7ad975f7c6577b9859f004d15fcb9ca4f0b2b5654423e31040
 
 pkgname = r-elmer
