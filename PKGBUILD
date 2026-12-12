@@ -2,7 +2,7 @@
 
 _pkgname=plannotator-tui
 pkgname=plannotator-tui-bin
-pkgver=0.21.1
+pkgver=0.22.0
 pkgrel=1
 pkgdesc="Annotate Markdown in the terminal: select, comment, looks-good, delete; send the review to your agent"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("LICENSE-v${pkgver}::https://raw.githubusercontent.com/plannotator/${_pk
 source_x86_64=("${_pkgname}-x86_64-v${pkgver}::${url}/releases/download/v${pkgver}/${_pkgname}-x86_64-unknown-linux-gnu")
 source_aarch64=("${_pkgname}-aarch64-v${pkgver}::${url}/releases/download/v${pkgver}/${_pkgname}-aarch64-unknown-linux-gnu")
 sha256sums=('5f1c1dc8da2d0456bd0ae1f6f88d75b807cdba3fe5cff3e71ec31632bd62915c')
-sha256sums_x86_64=('6a83377ce13f315cabc38528e5f7e59e793bd1545bd8a150678506353e35341d')
-sha256sums_aarch64=('44ca51a08e7e6cd6a5d01a17713aaa7ca99bbead91711d25bcf84c2be2374816')
+sha256sums_x86_64=('4b5a18f548d198caae80aa13c00b4802c0c2c0d1d7b1628c7afc2a5bbbb895d8')
+sha256sums_aarch64=('684da392eca868ac55e7df5fd15bea538b681ccf1f8d4abf8cc264a66c1a3e3d')
 
 package() {
   install -Dm755 "${_pkgname}-${CARCH}-v${pkgver}" "${pkgdir}/usr/bin/${_pkgname}"
