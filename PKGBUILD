@@ -3,7 +3,7 @@
 # version and the sum for each release (from the release's signed SHA256SUMS), and its test-builds workflow for each
 # test build, and pushes it here.
 pkgname=plaintext-desktop-bin
-pkgver=0.1.8_test.270
+pkgver=0.1.8_test.276
 pkgrel=1
 pkgdesc='Password manager that encrypts your vaults on your devices before any server sees them'
 arch=('x86_64')
@@ -19,8 +19,8 @@ provides=('plaintext-desktop')
 conflicts=('plaintext-desktop')
 options=('!debug' '!strip') # built and stripped already
 # pkgrel in the local name, so a rebuild (next pkgrel) never meets an AUR helper's cached copy of the old tarball
-source_x86_64=("plaintext-linux-${pkgver//_/-}-$pkgrel-$CARCH.tar.gz::https://github.com/backmeupplz/plaintext/releases/download/apps-0.1.8-test.270/plaintext-linux-${pkgver//_/-}-$CARCH.tar.gz")
-sha256sums_x86_64=('0c46ff30e9d54d5c481cd0c8199f407547431ced8466c46f1af73b5dfa2a9248')
+source_x86_64=("plaintext-linux-${pkgver//_/-}-$pkgrel-$CARCH.tar.gz::https://github.com/backmeupplz/plaintext/releases/download/apps-0.1.8-test.276/plaintext-linux-${pkgver//_/-}-$CARCH.tar.gz")
+sha256sums_x86_64=('9a4edc259b9dead0e9a6a05465a2414f5dc2bb708d34f6de0c3c7dfc4ed4d930')
 
 package() {
   cp -a usr "$pkgdir/"
