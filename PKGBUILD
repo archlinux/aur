@@ -8,7 +8,7 @@ arch=('x86_64' 'aarch64')
 url='https://github.com/Yukaii/misstype'
 license=('MIT' 'BSD-3-Clause' 'CC-BY-4.0' 'CC-BY-SA-4.0' 'Unicode-3.0')
 depends=('fcitx5' 'gcc-libs' 'glibc')
-makedepends=('git' 'cmake' 'ninja' 'python' 'gtk4')
+makedepends=('git' 'git-lfs' 'cmake' 'ninja' 'python' 'gtk4')
 optdepends=('fcitx5-configtool: add Misstype to your input methods'
             'gtk4: misstype-dictionary-editor'
             'fcitx5-gtk: GTK application integration'
@@ -62,6 +62,16 @@ pkgver() {
 
 prepare() {
     cd "$srcdir/misstype"
+    # Resources/word_model.bin is a Git LFS file. makepkg clones from its bare
+    # mirror, which has no LFS objects, so fetch them from the source itself:
+    # a local file:// checkout directly, GitHub through its LFS endpoint.
+    local _lfs=${MISSTYPE_SOURCE_URL:-$url.git}
+    _lfs=${_lfs%%#*}
+    [[ $_lfs == file://* ]] || _lfs+=/info/lfs
+    git lfs install --local
+    git config lfs.url "$_lfs"
+    git lfs pull
+    bash script/require_lfs.sh
     # Until the matching CMake fix is available in upstream Git.
     if ! grep -q 'set(CMAKE_CXX_STANDARD 20)' linux/fcitx5/CMakeLists.txt; then
         patch -Np1 -i "$srcdir/cxx20.patch"

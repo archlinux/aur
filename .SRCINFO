@@ -11,6 +11,7 @@ pkgbase = fcitx5-misstype-git
 	license = CC-BY-SA-4.0
 	license = Unicode-3.0
 	makedepends = git
+	makedepends = git-lfs
 	makedepends = cmake
 	makedepends = ninja
 	makedepends = python
