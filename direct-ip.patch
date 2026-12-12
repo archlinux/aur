@@ -1,0 +1,516 @@
+Support cnijbe2://IPv4/ on routed networks without broadcast discovery.
+Use the selected address for both print data and Canon status requests.
+Keep the USB and MAC address forms, and let CUPS see job failures.
+
+--- a/cnijbe2/src/cnijbe.c
++++ b/cnijbe2/src/cnijbe.c
+@@ -79,5 +79,5 @@
+ // #define _DEBUG_MODE_
+ 
+-pid_t pid = -1;
++static volatile sig_atomic_t pid = -1;
+ 
+ /*
+@@ -93,11 +93,6 @@
+      char *argv[])	/* I - Command-line arguments */
+ {
+-	//FILE *fp;
+-	//char	resource[1024],			/* Resource info (device and options) */
+-	//		*options;				/* Pointer to options 				*/
+-	char copies[2];					/* Number of copies to print 		*/
+-	char printer_uri[64];
+-	int status = 0;
+-	//char discover[2] = "0";
++	int status;
++	const char *copies = argc == 7 ? argv[4] : "1";
+ 
+ 	CNIF_SetSignal(SIGTERM);
+@@ -107,98 +102,34 @@
+ 
+ 	setbuf(stderr, NULL);
+-	memset(printer_uri, 0, sizeof(printer_uri));
+-	/*
+-	* Check command-line...
+-	*/
+-	if (argc == 1) {
+-		//strncpy(discover, "1", sizeof(discover));
+-	} else if (argc < 6 || argc > 7){
++	/* Pass the full URI to cnijlgmon3, which validates both URI formats. */
++	if (argc != 1 && argc != 6 && argc != 7) {
+ 		fputs("ERROR: Illegal argument.\n", stderr);
+-		fputs("Usage: cnijbe\n", stderr);
+-		return (1);
+-	} else if(strstr(argv[0], "port") == NULL) {
+-		fputs("ERROR: Illegal argument.\n", stderr);
+-		fputs("Usage: cnijbe\n", stderr);
+-		return (1);
++		return 1;
+ 	}
+-	
+-	strncpy(printer_uri, argv[0], sizeof(printer_uri));
+-
+-	/*
+-	* If we have 7 arguments, print the file named on the command-line.
+-	* Otherwise, send stdin instead...
+-	*/
+-
+-	if (argc == 6) {
+-		strncpy(copies, "1", sizeof(copies));
+-	} else if (argc == 7) {
+-		/*
+-		* Try to open the print file...
+-		*/
+-
+-		if ((stdin = fopen(argv[6], "rb")) == NULL)
+-		{
+-#ifdef _DEBUG_MODE_
+-			perror("ERROR: unable to open print file\n");
+-#endif
+-			return (1);
+-		}
+-
+-		strncpy(copies, argv[4], sizeof(copies));
++	if (argc == 7 && !freopen(argv[6], "rb", stdin)) {
++		perror("ERROR: Cannot open print file");
++		return 1;
+ 	}
+-	
+-	int err = 0;
+-	/* Divid Process */
++
+ 	pid = fork();
+-	
+-	if (pid < 0){
+-#ifdef _DEBUG_MODE_
+-		fprintf(stderr, "ERROR: cnjibe fork error\n");
+-#endif
+-		exit(1);
++	if (pid < 0) {
++		perror("ERROR: Cannot fork cnijlgmon3");
++		return 1;
+ 	}
+-	
+-	if (pid > 0){
+-		close(STDIN_FILENO);
+-		waitpid(pid, &status, 0);
+-#ifdef _DEBUG_MODE_
+-		fprintf(stderr, "DEBUG: -------------Write process end\n");
+-#endif
+-		if (WIFEXITED(status)){
+-			err = 0;
+-			err = WEXITSTATUS(status);
+-			if (err == 0) {
+-				
+-#ifdef _DEBUG_MODE_
+-				fprintf(stderr, "DEBUG: cnijlgmon3 normal exit\n");
+-#endif
+-			} else {
+-#ifdef _DEBUG_MODE_
+-				fprintf(stderr, "DEBUG: cnijlgmon3 exit error.(%d)\n", err);
+-#endif
+-			}
+-		} else if (WIFSIGNALED(status)){
+-#ifdef _DEBUG_MODE_
+-			fprintf(stderr, "DEBUG: cnijlgmon3 signal, sig = %d\n", WTERMSIG(status));
+-#endif
+-		} else {
+-#ifdef _DEBUG_MODE_
+-			fprintf(stderr, "DEBUG: cnijlgmon3 other err\n");
+-#endif
+-		}
+-	} else {
+-#ifdef _DEBUG_MODE_
+-		fprintf(stderr, "DEBUG: Write process start--------------\n");
+-#endif
+-		if (argc == 1) {
++	if (pid == 0) {
++		if (argc == 1)
+ 			execl(CNIJ_LGMON2_PATH, "cnijlgmon3", NULL);
+-		} else {
+-			// execl(CNIJ_LGMON2_PATH, "cnijlgmon3", printer_uri, copies, NULL);
+-			execl(CNIJ_LGMON2_PATH, "cnijlgmon3", printer_uri, copies, argv[5], argv[1], NULL);
+-		}
++		else
++			execl(CNIJ_LGMON2_PATH, "cnijlgmon3", argv[0], copies, argv[5], argv[1], NULL);
++		perror("ERROR: Cannot run cnijlgmon3");
++		_exit(1);
+ 	}
+-	
+-	return 0;
+ 
++	close(STDIN_FILENO);
++	while (waitpid(pid, &status, 0) < 0) {
++		if (errno != EINTR)
++			return 1;
++	}
++	return WIFEXITED(status) && WEXITSTATUS(status) == 0 ? 0 : 1;
+ }
+ 
+@@ -242,5 +173,4 @@
+ void CNIF_SigCatch(int sign)
+ {
+-	fprintf(stderr, "DEBUG: cnijbe_process catch the interrupt signal %d\n", sign);//DEBUG_MSG
+ 	if( pid > 0 ) {
+ 		kill(pid, SIGTERM);
+--- a/lgmon3/src/cnijcomif.h
++++ b/lgmon3/src/cnijcomif.h
+@@ -46,4 +46,5 @@
+ 	CNIF_TYPE ifType;
+ 	int isIVEC;
++	int directIP;
+ } CNIF_INFO;
+ 
+@@ -57,5 +58,5 @@
+ int CNIF_Cancel(CNIF_INFO *_if_info);
+ int CNIF_Discover(CNIF_INFO *_if_info, int installer);
+-int CNIF_GetSerialNum(CNIF_INFO *if_info, uint8_t *buffer, size_t bufferSize, char *serial);
++int CNIF_ParseDeviceURI(CNIF_INFO *info, const char *uri, char *id, size_t size);
+ int CNIF_MakeDeviceUri(CNIF_INFO *if_info, uint8_t *uri_buffer, size_t size);
+ int CNIF_KeepSession(CNIF_INFO *_if_info);
+--- a/lgmon3/src/cnijcomif.c
++++ b/lgmon3/src/cnijcomif.c
+@@ -55,5 +55,5 @@
+ 			return CNIF_Network_Open(_deviceID, _if_info);
+ 		case CNIF_TYPE_NET2:
+-			return CNIF_Network2_Open(_deviceID);
++			return CNIF_Network2_Open(_deviceID, _if_info->directIP);
+ 
+ 		default:
+@@ -169,69 +169,4 @@
+ }
+ 
+-int CNIF_GetSerialNum(CNIF_INFO *_if_info, uint8_t *buffer, size_t bufferSize, char *serial_num) {
+-	char keyword[] = "serial";
+-	char *tp = NULL;
+-	char *head = NULL;
+-	char *name = NULL;
+-	char *value = NULL;
+-	char *dev_uri = NULL;
+-	
+-	head = (char *)malloc(64);
+-	if(head == NULL){
+-		goto onErr;
+-	}
+-	
+-	name = (char *)malloc(20);
+-	if(name == NULL){
+-		goto onErr;
+-	}
+-	
+-	value = (char *)malloc(32);
+-	if(value == NULL){
+-		goto onErr;
+-	}
+-	
+-	dev_uri = (char *)malloc(CN_DEVICE_URI_LEN);
+-	if(dev_uri == NULL){
+-		goto onErr;
+-	}
+-	
+-	memset(head, 0, 64);
+-	memset(name, 0, 20);
+-	memset(value, 0, 32);
+-	strncpy(dev_uri, (const char *)buffer, CN_DEVICE_URI_LEN);
+-	
+-	sscanf(dev_uri, "cnijbe2://Canon/?%63s", head);
+-	
+-	tp = strtok(head, "&");
+-	if(tp != NULL) {
+-		sscanf(tp, "%19[a-z]=%31[0-9a-zA-Z%-]", name, value);
+-		if(!strncmp(name, "port", 20)){
+-			if(!strcmp(value, "net")){
+-				_if_info->ifType = CNIF_TYPE_NET;
+-			}
+-			if(!strcmp(value, "usb")){
+-				_if_info->ifType = CNIF_TYPE_USB;
+-			}
+-		} else {
+-			goto onErr;
+-		}
+-	}
+-	while(tp != NULL){
+-		tp = strtok(NULL, "&");
+-		if(tp != NULL) {
+-			memset(name, 0, 20);
+-			memset(value, 0, 32);
+-			sscanf(tp, "%19[a-z]=%31[0-9a-zA-Z%-]", name, serial_num);
+-			if(!strncmp(name, keyword, 20)){
+-				return CN_LGMON_OK;
+-			}
+-		}
+-	}
+-	
+-onErr:
+-	return CN_LGMON_ERROR;
+-}
+-
+ int CNIF_Discover(CNIF_INFO *_if_info, int installer)
+ {
+--- a/lgmon3/src/cnijifnet.c
++++ b/lgmon3/src/cnijifnet.c
+@@ -80,5 +80,8 @@
+ 		int found=0;
+ 		memset(ipaddr, 0x00, STRING_SHORT);
+-		if (CNNL_GetIPAddressEx(hnd, CACHE_PATH, _deviceID, ipaddr, STRING_SHORT, CNNET_SEARCH_AUTO, 1, 5000) == CNNL_RET_SUCCESS){
++		if (_if_info->directIP) {
++			snprintf(ipaddr, sizeof(ipaddr), "%s", _deviceID);
++			found=1;
++		} else if (CNNL_GetIPAddressEx(hnd, CACHE_PATH, _deviceID, ipaddr, STRING_SHORT, CNNET_SEARCH_AUTO, 1, 5000) == CNNL_RET_SUCCESS){
+ 			found=1;
+ 		}
+--- a/lgmon3/src/cnijifnet2.h
++++ b/lgmon3/src/cnijifnet2.h
+@@ -97,5 +97,5 @@
+ 
+ 
+-CNNET3_ERROR CNIF_Network2_Open( const char *_deviceID );
++CNNET3_ERROR CNIF_Network2_Open(const char *deviceID, int directIP);
+ CNNET3_ERROR CNIF_Network2_StartSession();
+ CNNET3_ERROR CNIF_Network2_EndSession();
+--- a/lgmon3/src/cnijifnet2.c
++++ b/lgmon3/src/cnijifnet2.c
+@@ -96,5 +96,5 @@
+ 
+ 
+-CNNET3_ERROR CNIF_Network2_Open( const char *macAddr )
++CNNET3_ERROR CNIF_Network2_Open(const char *deviceID, int directIP)
+ {
+ 	CNNET3_ERROR ret = CN_NET3_SUCCEEDED;
+@@ -117,5 +117,7 @@
+ 	memset( ipAddr, '\0', LEN_IP_ADDR );
+ 
+-	if( CNIF_Network2_ResolveIPAddr( macAddr ) != 0 ){
++	if (directIP) {
++		snprintf(ipAddr, LEN_IP_ADDR, "%s", deviceID);
++	} else if (CNIF_Network2_ResolveIPAddr(deviceID) != 0) {
+ 		ret = CN_NET3_FAILED;
+ 		goto ERROR;
+--- a/lgmon3/src/cnijlgmon3.c
++++ b/lgmon3/src/cnijlgmon3.c
+@@ -45,5 +45,5 @@
+ static char	uuid[UUID_LEN + 1];
+ static int	isPrinting = CNNET3_FALSE;
+-static int	isCanceled = CNNET3_FALSE;
++static volatile sig_atomic_t isCanceled = CNNET3_FALSE;
+ static char	_jobID[10] = "";
+ static int	prot = 0;
+@@ -51,5 +51,5 @@
+ // #define _DEBUG_MODE_
+ 
+-int interrupt_sign = 0;
++static volatile sig_atomic_t interrupt_sign = 0;
+ int (*GET_RESPONSE)(char *, int, int *, char *, int **);
+ int (*GET_STATUS)(char *, int, int *, int * , char *);
+@@ -66,5 +66,5 @@
+ 
+ 	/*--------------param setting-----------------*/
+-	CNIF_INFO if_info;
++	CNIF_INFO if_info = { .ifType = -1 };
+ 	FILE *fp = stdin;
+ 	//ppd_file_t *ppd;
+@@ -81,6 +81,5 @@
+ 	char *job_id = NULL;
+ 	char *temp_job = NULL;
+-	char *dev_uri = NULL;
+-	char *deviceID = NULL;
++	char deviceID[CN_DEVICE_ID_LEN];
+ 	char *library_path = NULL;
+ 	char model_number[] = "com2";
+@@ -129,16 +128,4 @@
+ 	}
+ 
+-	dev_uri = (char *)malloc(CN_DEVICE_URI_LEN);
+-	if(dev_uri == NULL) {
+-		err = CN_LGMON_OTHER_ERROR;
+-		goto onErr;
+-	}
+-
+-	deviceID = (char *)malloc(CN_DEVICE_ID_LEN);
+-	if(deviceID == NULL) {
+-		err = CN_LGMON_OTHER_ERROR;
+-		goto onErr;
+-	}
+-
+ 	library_path = (char *)malloc(CN_LIB_PATH_LEN);
+ 	if(library_path == NULL) {
+@@ -151,6 +138,4 @@
+ 	memset(job_id, 			'\0', CN_IVEC_JOBID_LEN);
+ 	memset(temp_job, 		'\0', CN_IVEC_JOBID_LEN);
+-	memset(dev_uri, 		'\0', CN_DEVICE_URI_LEN);
+-	memset(deviceID, 		'\0', CN_DEVICE_ID_LEN);
+ 	memset(library_path, 	'\0', CN_LIB_PATH_LEN);
+ 
+@@ -207,4 +192,8 @@
+ 		// case 3:
+ 		case 5:
++			if (CNIF_ParseDeviceURI(&if_info, argv[1], deviceID, sizeof(deviceID)) < 0) {
++				fputs("ERROR: Invalid cnijbe2 device URI.\n", stderr);
++				return 1;
++			}
+ 			copies = atoi(argv[2]);
+ 			break;
+@@ -287,26 +276,4 @@
+ 	}
+ 
+-	/*--------------duplicate device uri-----------------*/
+-#ifdef _DEBUG_MODE_
+-	fprintf(stderr, "DEBUG: dynamic link ok!!\n");
+-#endif
+-
+-	strncpy(dev_uri, argv[1], CN_DEVICE_URI_LEN);
+-
+-#ifdef _DEBUG_MODE_
+-	fprintf(stderr, "DEBUG: dev_uri = %s\n", dev_uri);
+-#endif
+-
+-	/*--------------get deviceID-----------------*/
+-	err = CNIF_GetSerialNum(&if_info, (uint8_t *)dev_uri, CN_DEVICE_URI_LEN, deviceID);
+-	if(err < 0) {
+-		err = CN_LGMON_OTHER_ERROR;
+-		goto onErr;
+-	}
+-
+-#ifdef _DEBUG_MODE_
+-	fprintf(stderr, "DEBUG: serial = %s\n", deviceID);
+-#endif
+-
+ 	memset( uuid, '\0', UUID_LEN + 1 );
+ 
+@@ -362,5 +329,9 @@
+ 		if(err < 0) {
+ 			fprintf(stderr, "INFO: %s\n", LookupText( "LBM_PREPARING" ));
+-			sleep(30);
++			/* Stop retrying if CUPS cancels a job during discovery. */
++			for (int i = 0; i < 30 && !interrupt_sign; i++)
++				sleep(1);
++			if (interrupt_sign)
++				return 1;
+ 		}
+ 	} while (err < 0);
+@@ -698,10 +669,10 @@
+ 	
+ 	fprintf(stderr, "INFO: \n");
++	/* A positive Canon status (e.g. idle) also means the job completed. */
++	err = 0;
+ 	goto OK;
+-	
++
+ onErr:
+-	if(err < 0) {
+-		err = 1;
+-	}
++	err = 1;
+ 	
+ 	CNIF_Reset(&if_info);
+@@ -719,6 +690,4 @@
+ 	free(job_id);
+ 	free(temp_job);
+-	free(dev_uri);
+-	free(deviceID);
+ 	free(library_path);
+ 	//free(model_number);
+--- /dev/null
++++ b/lgmon3/src/cnijuri.c
+@@ -0,0 +1,55 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include <arpa/inet.h>
++#include <string.h>
++#include "cnijcomif.h"
++
++/* Canon's USB serial or network MAC, or a literal IPv4 address without discovery. */
++int CNIF_ParseDeviceURI(CNIF_INFO *info, const char *uri, char *id, size_t size)
++{
++	static const char scheme[] = "cnijbe2://";
++	static const char canon[] = "Canon/?port=";
++	size_t len;
++
++	if (strncmp(uri, scheme, sizeof(scheme) - 1) != 0)
++		return -1;
++	uri += sizeof(scheme) - 1;
++
++	if (strncmp(uri, canon, sizeof(canon) - 1) == 0) {
++		uri += sizeof(canon) - 1;
++		if (strncmp(uri, "usb&", 4) == 0)
++			info->ifType = CNIF_TYPE_USB;
++		else if (strncmp(uri, "net&", 4) == 0)
++			info->ifType = CNIF_TYPE_NET;
++		else
++			return -1;
++
++		const char *serial = strstr(uri, "&serial=");
++		if (!serial)
++			return -1;
++		serial += sizeof("&serial=") - 1;
++		len = strcspn(serial, "&");
++		if (!len || len >= size || len != strspn(serial,
++		    "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%-"))
++			return -1;
++		memcpy(id, serial, len);
++		id[len] = '\0';
++		info->directIP = 0;
++		return 0;
++	}
++
++	/* cnijbe2://IPv4 with an optional trailing slash, no port, path or query. */
++	struct in_addr addr;
++	len = strcspn(uri, "/");
++	if (!len || len >= INET_ADDRSTRLEN || len >= size ||
++	    (uri[len] && uri[len + 1]))
++		return -1;
++	memcpy(id, uri, len);
++	id[len] = '\0';
++	if (inet_pton(AF_INET, id, &addr) != 1 ||
++	    addr.s_addr == INADDR_ANY || addr.s_addr == INADDR_BROADCAST ||
++	    IN_MULTICAST(ntohl(addr.s_addr)))
++		return -1;
++	info->ifType = CNIF_TYPE_NET;
++	info->directIP = 1;
++	return 0;
++}
+--- /dev/null
++++ b/lgmon3/tests/uri.c
+@@ -0,0 +1,44 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include <stdio.h>
++#include <string.h>
++#include "cnijcomif.h"
++
++int main(void)
++{
++	static const struct {
++		const char *uri;
++		CNIF_TYPE type;
++		int direct;
++		const char *id;
++	} valid[] = {
++		{"cnijbe2://192.0.2.10/", CNIF_TYPE_NET, 1, "192.0.2.10"},
++		{"cnijbe2://198.100.200.123", CNIF_TYPE_NET, 1, "198.100.200.123"},
++		{"cnijbe2://Canon/?port=usb&serial=ABC123", CNIF_TYPE_USB, 0, "ABC123"},
++		{"cnijbe2://Canon/?port=net&serial=00-11-22-33-44-55", CNIF_TYPE_NET, 0, "00-11-22-33-44-55"},
++	};
++	static const char *invalid[] = {
++		"socket://192.0.2.10/", "cnijbe2://", "cnijbe2:///",
++		"cnijbe2://0.0.0.0/", "cnijbe2://255.255.255.255/", "cnijbe2://224.0.0.1/",
++		"cnijbe2://300.1.2.3/", "cnijbe2://192.0.2/", "cnijbe2://192.0.2.10:9100/",
++		"cnijbe2://192.0.2.10/path", "cnijbe2://192.0.2.10/?port=usb",
++		"cnijbe2://printer.local/", "cnijbe2://Canon/?port=usb&serial=",
++		"cnijbe2://Canon/?port=net&serial=01234567890123456789012345678901",
++	};
++	CNIF_INFO info = {0};
++	char id[32];
++	for (size_t i = 0; i < sizeof(valid)/sizeof(*valid); i++) {
++		if (CNIF_ParseDeviceURI(&info, valid[i].uri, id, sizeof(id)) ||
++		    info.ifType != valid[i].type || info.directIP != valid[i].direct ||
++		    strcmp(id, valid[i].id)) {
++			fprintf(stderr, "Wrong device for %s\n", valid[i].uri);
++			return 1;
++		}
++	}
++	for (size_t i = 0; i < sizeof(invalid)/sizeof(*invalid); i++) {
++		if (CNIF_ParseDeviceURI(&info, invalid[i], id, sizeof(id)) >= 0) {
++			fprintf(stderr, "Accepted invalid URI %s\n", invalid[i]);
++			return 1;
++		}
++	}
++	return 0;
++}
