@@ -1,6 +1,6 @@
 # Maintainer: Roland Rodriguez <roland@govcraft.ai>
 pkgname=emergent-bin
-pkgver=0.15.0
+pkgver=0.16.0
 pkgrel=1
 pkgdesc="Event-driven workflow engine using publish-subscribe primitives"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source_x86_64=("${url}/releases/download/v${pkgver}/emergent-${pkgver}-x86_64-un
                "${url}/releases/download/v${pkgver}/emergent-${pkgver}-x86_64-unknown-linux-gnu.tar.gz.asc")
 source_aarch64=("${url}/releases/download/v${pkgver}/emergent-${pkgver}-aarch64-unknown-linux-gnu.tar.gz"
                 "${url}/releases/download/v${pkgver}/emergent-${pkgver}-aarch64-unknown-linux-gnu.tar.gz.asc")
-sha256sums_x86_64=('62c77fcff56d5c5c0d36b80195592d5e94968a76130339d3a83c788140ebc4a4' 'SKIP')
-sha256sums_aarch64=('a69832631768c161f32d117b194b716c39c72479147adb53f29fc56a6fd3169e' 'SKIP')
+sha256sums_x86_64=('900f040637911b218f1917183fd476b5fb5ba820e49bfc8bd494ba21ee28d70c' 'SKIP')
+sha256sums_aarch64=('1d2e14d576d3d0cac7e9024986f086b2534804b5b78d867e4cf66e314d5a7d11' 'SKIP')
 
 package() {
     install -Dm755 emergent "${pkgdir}/usr/bin/emergent"
