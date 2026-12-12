@@ -1,5 +1,6 @@
 *
 !PKGBUILD
 !.gitignore
+!.nvchecker.toml
 !.SRCINFO
 !*.patch
