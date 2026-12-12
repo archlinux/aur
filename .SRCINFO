@@ -1,6 +1,6 @@
 pkgbase = r-wavcluster
 	pkgdesc = Sensitive and highly resolved identification of RNA-protein interaction sites in PAR-CLIP data
-	pkgver = 2.42.0
+	pkgver = 2.48.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/wavClusteR
 	arch = any
@@ -20,12 +20,12 @@ pkgbase = r-wavcluster
 	depends = r-s4vectors
 	depends = r-seqinr
 	depends = r-stringr
+	depends = r-txdbmaker
 	optdepends = r-biocstyle
 	optdepends = r-bsgenome.hsapiens.ucsc.hg19
-	optdepends = r-domc
 	optdepends = r-knitr
 	optdepends = r-rmarkdown
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/wavClusteR_2.42.0.tar.gz
-	sha256sums = 49a136dd39c21f7e9fc34dcc5035d4b6debcac093731f3edd18c6f83b02645f8
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/wavClusteR_2.48.0.tar.gz
+	sha256sums = b27e87ada084401fb56b6abe18ec8ef5c6d0e8fed07da3a77bf070896efbf862
 
 pkgname = r-wavcluster
