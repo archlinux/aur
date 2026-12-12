@@ -1,13 +1,13 @@
 pkgbase = openspec
 	pkgdesc = AI-native system for spec-driven development
-	pkgver = 2.3.0
+	pkgver = 2.4.0
 	pkgrel = 1
 	url = https://github.com/Fission-AI/OpenSpec
 	arch = any
 	license = MIT
 	makedepends = pnpm
 	depends = nodejs
-	source = openspec-2.3.0.tar.gz::https://github.com/Fission-AI/OpenSpec/archive/v2.3.0.tar.gz
-	sha256sums = 841a29e62214ebed348f0cb54e23225f7bc547d54b0d3ca4706f30c5b6d5a59b
+	source = openspec-2.4.0.tar.gz::https://github.com/Fission-AI/OpenSpec/archive/v2.4.0.tar.gz
+	sha256sums = aa9561435ae5df0dd24bb84b9c2e504fd972a5b67a804636fac8ee763b2a9680
 
 pkgname = openspec
