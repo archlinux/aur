@@ -2,9 +2,9 @@
 # Contributor: Robert Greener <me@r0bert.dev>
 
 _pkgname=FSA
-_pkgver=0.10.1
+_pkgver=0.10.2
 pkgname=r-${_pkgname,,}
-pkgver=0.10.1
+pkgver=0.10.2
 pkgrel=1
 pkgdesc='Simple Fisheries Stock Assessment Methods'
 arch=('any')
@@ -17,6 +17,8 @@ depends=(
   r-flexparamcurve
   r-lmtest
   r-plotrix
+  r-purrr
+  r-stringdist
   r-withr
 )
 optdepends=(
@@ -38,7 +40,7 @@ optdepends=(
   r-tibble
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('0c427b44dbb193cd27820850e3cd4624f4f3f2c5d54f9fcaa885335e2e444573')
+sha256sums=('5d48b1097d0619f6f5696439d7679caa3b67484ac4a7a27702e179fd1833973f')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

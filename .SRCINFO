@@ -1,6 +1,6 @@
 pkgbase = r-fsa
 	pkgdesc = Simple Fisheries Stock Assessment Methods
-	pkgver = 0.10.1
+	pkgver = 0.10.2
 	pkgrel = 1
 	url = https://cran.r-project.org/package=FSA
 	arch = any
@@ -11,6 +11,8 @@ pkgbase = r-fsa
 	depends = r-flexparamcurve
 	depends = r-lmtest
 	depends = r-plotrix
+	depends = r-purrr
+	depends = r-stringdist
 	depends = r-withr
 	optdepends = r-covr
 	optdepends = r-desctools
@@ -28,7 +30,7 @@ pkgbase = r-fsa
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
 	optdepends = r-tibble
-	source = https://cran.r-project.org/src/contrib/FSA_0.10.1.tar.gz
-	sha256sums = 0c427b44dbb193cd27820850e3cd4624f4f3f2c5d54f9fcaa885335e2e444573
+	source = https://cran.r-project.org/src/contrib/FSA_0.10.2.tar.gz
+	sha256sums = 5d48b1097d0619f6f5696439d7679caa3b67484ac4a7a27702e179fd1833973f
 
 pkgname = r-fsa
