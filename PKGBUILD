@@ -6,7 +6,7 @@
 # the upstream repo and let `.github/workflows/ci.yml` republish.
 pkgname=tmxr-bin
 _pkgname=tmxr
-pkgver=0.18.0
+pkgver=0.18.1
 pkgrel=1
 pkgdesc="tmux-style terminal multiplexer for Linux, macOS and Windows (binary release)"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ conflicts=("$_pkgname")
 
 source_x86_64=("tmxr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/tmxr/releases/download/v${pkgver}/tmxr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("tmxr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/tmxr/releases/download/v${pkgver}/tmxr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('e44182d7d8567cc5f2b0c17bb1d00017b9836db64d5f87a116be09f9f8f6bfd5')
-sha256sums_aarch64=('8f8a3bcc117903663c652f2acddc09a6cdf462a7ca150b710eb609d16aae7087')
+sha256sums_x86_64=('c6e0a1185c40e8f0eb7b22c425f8fa4bdd9964ef45eb69ef51c69ac36ad6319b')
+sha256sums_aarch64=('e86a51ed9baca170063211a234ec0501f7f5ee30999fb591844105df8bb238ff')
 
 package() {
     install -Dm755 "$srcdir/tmxr" "$pkgdir/usr/bin/tmxr"
