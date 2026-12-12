@@ -1,6 +1,6 @@
 pkgbase = calf-no-gui
 	pkgdesc = LV2 plug-in suite and standalone Jack host - GUI disabled
-	pkgver = 0.90.8
+	pkgver = 0.90.9
 	pkgrel = 1
 	url = https://calf-studio-gear.org
 	arch = x86_64
@@ -13,7 +13,9 @@ pkgbase = calf-no-gui
 	depends = jack
 	provides = calf
 	conflicts = calf
-	source = https://github.com/calf-studio-gear/calf/archive/refs/tags/0.90.8.tar.gz
-	sha512sums = a90e4780ee9006b450525d90142f325e7d93594c875984bd2590964e9a45a68daeaa35bcc68c7c0806ba39fc28ef79250744c3406647906447ce43b238cbd432
+	source = https://github.com/calf-studio-gear/calf/archive/refs/tags/0.90.9.tar.gz
+	source = cmake-4.5-install-code.patch
+	sha512sums = dcde27f42f00f189c1ff8f276799cc3db2f0518f41461f9db1eca30cc8376fc475db3d3230413a45a30638b394e4d5f564468c8231d6bae77270161eb251698b
+	sha512sums = b1315983a6b825ffe83ed56b8d678093ec9af3329260147069c7fac4065b3e4affaa7aa5dcafb5428fd381f80f31bedb320a31aab71f3e24fb1f961d31151db3
 
 pkgname = calf-no-gui
