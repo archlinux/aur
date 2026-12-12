@@ -1,0 +1,19 @@
+pkgbase = wodecc-bin
+	pkgdesc = WodeCC desktop client: cloud Claude Code / Codex workspace that reads and edits your local projects
+	pkgver = 0.6.2
+	pkgrel = 1
+	url = https://wodecc.com
+	arch = x86_64
+	license = LicenseRef-proprietary
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libayatana-appindicator
+	provides = wodecc
+	conflicts = wodecc
+	noextract = WodeCC-0.6.2-linux-x64.deb
+	options = !strip
+	options = !debug
+	source = WodeCC-0.6.2-linux-x64.deb::https://api.wodecc.com/downloads/WodeCC-0.6.2-linux-x64.deb
+	sha256sums = 77d7fe4f9899119439da52bc26d593d5b7d74d7f01a64e873da06cd727b901fb
+
+pkgname = wodecc-bin
