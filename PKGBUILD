@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=EventPointer
-_pkgver=3.16.0
+_pkgver=3.22.0
 pkgname=r-${_pkgname,,}
-pkgver=3.16.0
+pkgver=3.22.0
 pkgrel=1
 pkgdesc='An effective identification of alternative splicing events using junction arrays and RNA-Seq data'
 arch=('x86_64')
@@ -13,6 +13,7 @@ depends=(
   r
   r-abind
   r-affxparser
+  r-aroma.light
   r-biostrings
   r-bsgenome
   r-cobs
@@ -20,7 +21,7 @@ depends=(
   r-fgsea
   r-foreach
   r-genomeinfodb
-  r-genomicfeatures
+  r-genomicalignments
   r-genomicranges
   r-glmnet
   r-graph
@@ -36,11 +37,13 @@ depends=(
   r-qvalue
   r-rbgl
   r-rhdf5
+  r-rsamtools
   r-s4vectors
   r-sgseq
   r-speedglm
   r-stringr
   r-summarizedexperiment
+  r-txdbmaker
   r-tximport
 )
 optdepends=(
@@ -53,7 +56,7 @@ optdepends=(
   r-runit
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('53ab72356a8e75ce2c8e93db9b6fa5ff3427fd5db684951f7631c73a1922914e')
+sha256sums=('48118f067e73c6734020f3f3fec61f6eacfefb0093e51c11aee06f2ac1406711')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
