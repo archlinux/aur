@@ -1,6 +1,6 @@
 pkgbase = nfpm
 	pkgdesc = nFPM is a simple, 0-dependencies, deb, rpm and apk packager.
-	pkgver = 2.49.1
+	pkgver = 2.49.2
 	pkgrel = 1
 	url = https://nfpm.goreleaser.com
 	arch = aarch64
@@ -11,7 +11,7 @@ pkgbase = nfpm
 	conflicts = nfpm
 	provides = nfpm
 	
-	source = nfpm_2.49.1.tar.gz::https://github.com/goreleaser/nfpm/releases/download/v2.49.1/nfpm_2.49.1_source.tar.gz
-	sha256sums = 776df1765ac76379d69cdba4f44f9f378bacaeca8310dec207a7a357e33086b4
+	source = nfpm_2.49.2.tar.gz::https://github.com/goreleaser/nfpm/releases/download/v2.49.2/nfpm_2.49.2_source.tar.gz
+	sha256sums = 0ec09644d50a694e4262c297c719979f0fc8300b8be52581ba80aa467200b566
 	
 pkgname = nfpm
