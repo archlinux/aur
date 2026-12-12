@@ -1,6 +1,6 @@
 pkgbase = r-pcaexplorer
 	pkgdesc = Interactive Visualization of RNA-seq Data Using a Principal Components Approach
-	pkgver = 3.6.0
+	pkgver = 3.8.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/pcaExplorer
 	arch = any
@@ -43,7 +43,7 @@ pkgbase = r-pcaexplorer
 	optdepends = r-markdown
 	optdepends = r-org.hs.eg.db
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/pcaExplorer_3.6.0.tar.gz
-	sha256sums = 73bd9534b637aa45c22cb3679b4ccdf0643d2d0bc7ed93eafd59080102b0fa64
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/pcaExplorer_3.8.0.tar.gz
+	sha256sums = d17c8a579e8b8df938a4775236f41ffe6f30e6e0da8034e8be8f166afe7294ea
 
 pkgname = r-pcaexplorer
