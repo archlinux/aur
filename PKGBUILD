@@ -1,6 +1,3 @@
-# This file is part of BlackArch Linux ( https://www.blackarch.org/ ).
-# See COPYING for license details.
-
 pkgname=sdns
 pkgver=1.9.2
 pkgrel=1
