@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=powerTCR
-_pkgver=1.32.0
+_pkgver=1.34.0
 pkgname=r-${_pkgname,,}
-pkgver=1.32.0
+pkgver=1.34.0
 pkgrel=1
 pkgdesc='Model-Based Comparative Analysis of the TCR Repertoire'
 arch=('any')
@@ -16,6 +16,7 @@ depends=(
   r-evmix
   r-foreach
   r-magrittr
+  r-mev
   r-purrr
   r-truncdist
   r-vegan
@@ -29,7 +30,7 @@ optdepends=(
   r-runit
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('488864ce385981a2aa37948758744d1a0a32e08c45948baaf68338f716d3e271')
+sha256sums=('2337500d056df9a723bf80ee04ee1adf236d01fa64c1945097ae039a62daf91a')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
