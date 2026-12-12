@@ -2,7 +2,7 @@
 
 pkgname=parseable-bin
 _pkgname=parseable
-pkgver=3.2.8
+pkgver=3.2.9
 pkgrel=1
 pkgdesc="Observability platform for logs, metrics and traces on object storage"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source=("${_pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/parsea
 source_x86_64=("${_pkgname}-${pkgver}-x86_64::${_dl}/Parseable_OSS_x86_64-unknown-linux-gnu")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64::${_dl}/Parseable_OSS_aarch64-unknown-linux-gnu")
 sha256sums=('8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef')
-sha256sums_x86_64=('3d5c2d3f47a4d1440c4507a21e04e463da01f06d5a66fc4a8836b2108cee252b')
-sha256sums_aarch64=('026ee14c56c8c4c6eb28989a362f383723ddc0868ecf39b1ba06ce14ec414718')
+sha256sums_x86_64=('4c0711ddbc322b334a77a64434083281c1f1d5f14cd6de855e86c912ac4e7c0b')
+sha256sums_aarch64=('2edf82253420d1b7ef796071a688e0551c8c288e0752142a0229956f1c661b11')
 
 package() {
   install -Dm755 "${_pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/${_pkgname}"
