@@ -1,5 +1,5 @@
 pkgname=driftwm-bin
-pkgver=0.21.0
+pkgver=0.22.1
 pkgrel=1
 pkgdesc="Trackpad-first infinite canvas Wayland compositor - Prebuilt binary distribution"
 arch=('x86_64')
@@ -12,7 +12,7 @@ provides=("driftwm=$pkgver")
 conflicts=('driftwm')
 
 source=("https://github.com/qofqoflop/driftwm-bin/releases/download/v${pkgver}/driftwm-linux-x86_64.tar.gz")
-sha256sums=('d28d20b23174451ba2ff149cab6a21c8e745c494a8d1ab735185eceb770689d2')
+sha256sums=('b9ba5dfe7035d9bd600782432d92288cbb88fe7bb36dc290bfe9403dd5a8b5cd')
 
 noextract=('driftwm-linux-x86_64.tar.gz')
 
