@@ -1,7 +1,7 @@
 pkgbase = kazakov_simple_components
 	pkgdesc = A set of low-level Ada components by Dmitri Kazakov.
-	pkgver = 4.83
-	pkgrel = 5
+	pkgver = 4.84
+	pkgrel = 1
 	url = https://www.dmitry-kazakov.de/ada/components.htm
 	arch = x86_64
 	license = GPL-2.0-or-later WITH GNAT-exception
@@ -13,13 +13,9 @@ pkgbase = kazakov_simple_components
 	optdepends = julia: for the Julia bindings
 	optdepends = python: for the Python bindings
 	options = !lto
-	source = https://www.dmitry-kazakov.de/ada/components_4_83.tgz
+	source = https://www.dmitry-kazakov.de/ada/components_4_84.tgz
 	source = LICENSE
-	source = fix-generic_discrete_map-double-finalize.patch
-	source = fix-single_file-create-ignores-parameters.patch
-	sha256sums = cb373e350e299037d728532a503ce825f0b974a4783b46529e3b383d0af9d8f4
+	sha256sums = 315dc841389b18934f2815e4c4b433f5c8068e759f6d76250c636b42c0375289
 	sha256sums = 3718d08bc7d42a49e6ce06d6d942f4e310e0db3c4336de1c9fd91dc6c3711615
-	sha256sums = af66c1158a17b2f2e9277ac7392bafb993403449a194c57f970e2e213cc41db4
-	sha256sums = e69a2bb32ee420e75dc9be35a149fb67e53f24a4b8111c470e082eed1221432f
 
 pkgname = kazakov_simple_components

@@ -3,8 +3,8 @@
 # Commented out lines are problematic and will be addressed in a future PKGBUILD release.
 
 pkgname=kazakov_simple_components
-pkgver=4.83
-pkgrel=5
+pkgver=4.84
+pkgrel=1
 pkgdesc="A set of low-level Ada components by Dmitri Kazakov."
 arch=(x86_64)
 url=https://www.dmitry-kazakov.de/ada/components.htm
@@ -17,29 +17,13 @@ makedepends=(gprbuild)
 options=(!lto)   # The installed objects would otherwise be slim LTO objects, which makepkg strips.
 
 source=(https://www.dmitry-kazakov.de/ada/components_${pkgver/./_}.tgz
-        LICENSE
-        fix-generic_discrete_map-double-finalize.patch
-        fix-single_file-create-ignores-parameters.patch)
-sha256sums=('cb373e350e299037d728532a503ce825f0b974a4783b46529e3b383d0af9d8f4'
-            '3718d08bc7d42a49e6ce06d6d942f4e310e0db3c4336de1c9fd91dc6c3711615'
-            'af66c1158a17b2f2e9277ac7392bafb993403449a194c57f970e2e213cc41db4'
-            'e69a2bb32ee420e75dc9be35a149fb67e53f24a4b8111c470e082eed1221432f')
+        LICENSE)
+sha256sums=('315dc841389b18934f2815e4c4b433f5c8068e759f6d76250c636b42c0375289'
+            '3718d08bc7d42a49e6ce06d6d942f4e310e0db3c4336de1c9fd91dc6c3711615')
 
 export Target_OS=Linux
    
    
-prepare()
-{
-   cd "$srcdir"
-
-   # Fixes for two upstream bugs that the tests found: a discrete map that shares its data frees it too early, and
-   # Persistent.Single_File.Create returns a storage that was never opened. Each patch describes its bug.
-   #
-   patch -Np1 -i fix-generic_discrete_map-double-finalize.patch
-   patch -Np1 -i fix-single_file-create-ignores-parameters.patch
-}
-
-
 build()
 {
    cd "$srcdir"
@@ -115,8 +99,9 @@ check()
    _gprbuild -P test_tables/tables-test.gpr             test_tables.adb
    _gprbuild -P test_components/components-tests.gpr    "${_components_tests[@]/%/.adb}"
 
-   # test_ieee_754 checks for an overflow by calling a function of a Pure package and ignoring its result. Ada lets the
-   # optimizer drop such a call (RM 10.2.1(18)), and -O2 does, so build that test without optimization.
+   # Two of test_ieee_754's overflow checks (Integer_128 "+", in 4.84) call a function of a Pure package and ignore
+   # its result. Ada lets the optimizer drop such a call (RM 10.2.1(18)), and -O2 does, so build that test without
+   # optimization.
    #
    gprbuild -P test_components/components-tests.gpr test_ieee_754.adb -cargs:Ada $_ada_flags -O0 -gargs
    _components_tests+=(test_ieee_754)
