@@ -1,6 +1,6 @@
 pkgbase = ersatztv-bin
 	pkgdesc = Software for configuring and streaming custom live channels using your media library
-	pkgver = 26.15.0
+	pkgver = 26.16.0
 	pkgrel = 1
 	url = https://ersatztv.org/
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = ersatztv-bin
 	sha256sums = 27b89ea376c06600ae7871f4e9db6cafb446e38e59334bdf31983bfa9f8bc550
 	sha256sums = b8fc55ba6da728a51e2d0ce5add05e8a9500a0e7626c55b042d6b55763bc1ad5
 	sha256sums = 95bb7e34c04af1288af7765940fd73c6807bba3fd276a9cb32f243b029d20d66
-	source_x86_64 = https://github.com/ErsatzTV/legacy/releases/download/v26.15.0/ErsatzTV-Legacy-v26.15.0-linux-x64.tar.gz
-	sha256sums_x86_64 = 22f5f1377018cddcfde06a7d519b470ecb11349ea132c729b073cb765663215c
-	source_aarch64 = https://github.com/ErsatzTV/legacy/releases/download/v26.15.0/ErsatzTV-Legacy-v26.15.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = e99c87670d27068cf16516f6ecc165b51fe46d4bba287c2b7dcde12a048bd3fa
+	source_x86_64 = https://github.com/ErsatzTV/legacy/releases/download/v26.16.0/ErsatzTV-Legacy-v26.16.0-linux-x64.tar.gz
+	sha256sums_x86_64 = 1eaa1faa9ca5dfee355e4889be3036d5753b7438ceb97ff3bc8371f03312c7a5
+	source_aarch64 = https://github.com/ErsatzTV/legacy/releases/download/v26.16.0/ErsatzTV-Legacy-v26.16.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 6816f29b0746a68346538bfbf8186f71c08c5db9ad9f605f02922e12fdb97249
 
 pkgname = ersatztv-bin

@@ -2,7 +2,7 @@
 pkgname=ersatztv-bin
 _pkgname=ersatztv
 pkgnamecaps=ErsatzTV
-pkgver=26.15.0
+pkgver=26.16.0
 pkgrel=1
 pkgdesc="Software for configuring and streaming custom live channels using your media library"
 url="https://ersatztv.org/"
@@ -17,8 +17,8 @@ source_aarch64=("https://github.com/$pkgnamecaps/legacy/releases/download/v$pkgv
 sha256sums=('27b89ea376c06600ae7871f4e9db6cafb446e38e59334bdf31983bfa9f8bc550'
             'b8fc55ba6da728a51e2d0ce5add05e8a9500a0e7626c55b042d6b55763bc1ad5'
             '95bb7e34c04af1288af7765940fd73c6807bba3fd276a9cb32f243b029d20d66')
-sha256sums_x86_64=('22f5f1377018cddcfde06a7d519b470ecb11349ea132c729b073cb765663215c')
-sha256sums_aarch64=('e99c87670d27068cf16516f6ecc165b51fe46d4bba287c2b7dcde12a048bd3fa')
+sha256sums_x86_64=('1eaa1faa9ca5dfee355e4889be3036d5753b7438ceb97ff3bc8371f03312c7a5')
+sha256sums_aarch64=('6816f29b0746a68346538bfbf8186f71c08c5db9ad9f605f02922e12fdb97249')
 
 package() {
 	cd "$srcdir"
