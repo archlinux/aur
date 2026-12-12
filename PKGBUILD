@@ -34,7 +34,7 @@ depends=(
   'yt-dlp'
   'python-onnx')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
-checkdepends=(ipython)
+checkdepends=('ipython' 'python-pytest')
 optdepends=('ipython: notebook output for environment checks'
             'python-tensorflow: TensorFlow model export and inference')
 license=('AGPL-3.0-or-later')
@@ -52,6 +52,28 @@ prepare() {
 build() {
   cd "${_pkgdir}"
   python -m build --wheel --no-isolation
+}
+
+check() {
+  local _test_root _site_packages
+  _test_root=$(mktemp -d "${srcdir}/check.XXXXXX")
+  _site_packages=$(python -c "import sysconfig; print(sysconfig.get_paths()['purelib'])")
+  python -m installer --destdir="${_test_root}" "${srcdir}/${_pkgdir}"/dist/*.whl
+  cd "${_test_root}"
+
+  # Exercise the packaged wheel without downloaded weights, external services,
+  # accelerator hardware or optional model-export backends.
+  PYTHONPATH="${_test_root}${_site_packages}:${srcdir}/${_pkgdir}" \
+    PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 YOLO_AUTOINSTALL=false \
+    YOLO_CONFIG_DIR="${_test_root}/config" MPLBACKEND=Agg OMP_NUM_THREADS=2 \
+    python -P -m pytest -q --import-mode=importlib \
+      "${srcdir}/${_pkgdir}/tests/test_python.py::test_track_second_association_indices" \
+      "${srcdir}/${_pkgdir}/tests/test_python.py::test_track_split_detections_degenerate_boxes" \
+      "${srcdir}/${_pkgdir}/tests/test_python.py::test_track_second_association_low_conf_keeps_id" \
+      "${srcdir}/${_pkgdir}/tests/test_python.py::test_tracktrack_new_lifecycle" \
+      "${srcdir}/${_pkgdir}/tests/test_python.py::test_track_reid_auto_user_detections" \
+      "${srcdir}/${_pkgdir}/tests/test_python.py::test_results_plot_instance_keypoints_track_color" \
+      "${srcdir}/${_pkgdir}/tests/test_python.py::test_nms_end2end_classes_before_max_det"
 }
 
 package() {

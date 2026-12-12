@@ -6,6 +6,7 @@ pkgbase = python-ultralytics
 	arch = any
 	license = AGPL-3.0-or-later
 	checkdepends = ipython
+	checkdepends = python-pytest
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-setuptools
