@@ -9,7 +9,7 @@
 # Contributor: Marijan Smetko <msmetko@msmetko.xyz>
 
 pkgname=android-studio-canary
-pkgver=2026.3.1.5
+pkgver=2026.3.1.6
 pkgrel=1
 pkgdesc="The Official Android IDE (Canary branch)"
 arch=('i686' 'x86_64')
@@ -20,9 +20,9 @@ depends=('freetype2' 'libxrender' 'libxtst')
 optdepends=('gtk2: GTK+ look and feel'
             'libgl: emulator support')
 options=('!strip')
-source=("https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.3.1.5/android-studio-stingray1-canary5-linux.tar.gz"
+source=("https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.3.1.6/android-studio-stingray1-canary6-linux.tar.gz"
         "$pkgname.desktop")
-sha256sums=('ddcbd36d4e32588c0b20436728cbdcaaec6d699199dd07ea53358ace15bada1b'
+sha256sums=('107f6fcee693fdf1098fe9ee2fd6a46add40474ef00ecd57de0b6e5f86aef107'
             '12ff377490cff386ba7b3ab9c94adfc2ca99515fdfad4773813268217dcd56b7')
 
 if [ "$CARCH" = "i686" ]; then
