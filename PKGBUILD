@@ -2,13 +2,13 @@
 
 pkgbase=rapidsmpf
 pkgname=(rapidsmpf python-rapidsmpf)
-pkgver=26.10.00
-pkgrel=2
+pkgver=26.12.00
+pkgrel=1
 pkgdesc="Collection of multi-GPU, distributed memory algorithms"
 url="https://github.com/rapidsai/rapidsmpf"
 arch=('x86_64')
 license=('Apache-2.0')
-depends=('cuda' 'rmm' 'ucxx' 'nvtx3' 'rapids-logger' 'openmpi' 'openpmix' 'numactl')
+depends=('cuda' 'rmm' 'ucxx' 'kvikio' 'nvtx3' 'rapids-logger' 'openmpi' 'openpmix' 'numactl')
 makedepends=('cuda' 'gcc' 'cmake' 'ninja' 'cccl' 'cucollections'
              'openmpi' 'openpmix' 'numactl'
              'python' 'python-build' 'python-installer' 'python-wheel'
@@ -26,12 +26,12 @@ source=(
     "missing-pkg.patch"
     "fix-libcoro-version.patch"
 )
-sha256sums=('934489f5a71b8c3a980e6a6c5db708f1837e1447b65a5b65f54048bbe852eede'
+sha256sums=('464f54563a1c75a2732214e6eee7a98f9e5893eeb3bedccba774e63d52529450'
             '02f18b0488d3f3ba6c89deb74d72d1480c43bca352c030d2b00f16ae0be2d3ac'
             '2bf1126f3b820bd9829608bc293704ad0099dc3085f686966ea08a15b214da0d'
             'fbbe78009ba7116039257ca8174ab8863b74242437f497dc5fd4988188b26e05'
             '2020b4fc42dba44817983e06342e682ecfc3d2f484a581f11cc5731fbe4dce8a'
-            '970b408620127d15c9a66989918e6775af01652145f00743f83cdbcdd4083869'
+            '5d77db59dc63ac672ebf10ee22e58a257fbf189240008fac4be2e973c3d73d7e'
             '05bb382870203838443c879d7269aa47ab53f03bb387bec871894b7ac06b53c0'
             '364949b0b393cfc1881e61674f5f779e6e308852685834ddd65f7edc13768a79')
 

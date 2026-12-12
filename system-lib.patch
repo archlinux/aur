@@ -12,11 +12,11 @@
 +find_package(rmm REQUIRED)
 +find_package(cuco REQUIRED)
  include(../cmake/thirdparty/get_cucascade.cmake)
+ include(../cmake/thirdparty/get_kvikio.cmake)
  
- if(RAPIDSMPF_HAVE_UCXX)
 --- a/cmake/thirdparty/get_cucascade.cmake
 +++ b/cmake/thirdparty/get_cucascade.cmake
-@@ -9,20 +9,18 @@
+@@ -9,19 +9,17 @@
  #
  # We build cuCascade as a static library to avoid packaging issues with wheels.
  function(find_and_configure_cucascade)
@@ -25,7 +25,7 @@
 -    GLOBAL_TARGETS cuCascade::cucascade_topology_discovery
 -    CPM_ARGS
 -    GIT_REPOSITORY https://github.com/NVIDIA/cuCascade.git
--    GIT_TAG d515bb0536b8766bae61ec60a530df394467af64
+-    GIT_TAG main
 -    OPTIONS "CUCASCADE_BUILD_TESTS OFF"
 -            "CUCASCADE_BUILD_BENCHMARKS OFF"
 -            "CUCASCADE_BUILD_SHARED_LIBS OFF"
