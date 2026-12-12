@@ -8,6 +8,7 @@ pkgbase = puressh
 	license = MIT
 	makedepends = cargo
 	makedepends = rust
+	depends = gcc-libs
 	depends = glibc
 	depends = pam
 	optdepends = libfido2: FIDO/U2F security-key support

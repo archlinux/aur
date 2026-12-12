@@ -7,7 +7,7 @@ pkgdesc="Pure-Rust SSH client and server suite (drop-in replacement for OpenSSH)
 arch=('x86_64' 'aarch64')
 url="https://github.com/KarpelesLab/puressh"
 license=('MIT')
-depends=('glibc' 'pam')
+depends=('gcc-libs' 'glibc' 'pam')
 makedepends=('cargo' 'rust')
 optdepends=(
     'libfido2: FIDO/U2F security-key support'
