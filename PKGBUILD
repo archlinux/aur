@@ -37,4 +37,5 @@ sha256sums=(
 
 package() {
     bsdtar --no-same-owner -xf data.tar.xz -C "$pkgdir" ./usr
+    sed -i 's/^Categories=.*/Categories=Network;/' "$pkgdir/usr/share/applications/${pkgbase}.desktop"
 }
