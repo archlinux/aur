@@ -2,7 +2,7 @@
 
 pkgbase=cuvs
 pkgname=(libcuvs python-cuvs)
-pkgver=26.10.00
+pkgver=26.12.00
 pkgrel=1
 pkgdesc="cuVS - a library for vector search and clustering on the GPU"
 url="https://github.com/NVIDIA/cuvs"
@@ -18,7 +18,7 @@ source=(
     "missing-include.patch"
     "disable-warning.patch"
 )
-sha256sums=('cb00ebb793d4832cc2fb8ce8e3ad90d56bf5197dad9a911e464c0d2733d8989c'
+sha256sums=('77cc2bb2c3a35ca71f4ce88658e82e750c5c333954320d381057bb959415e948'
             '9825a0b62797856b166a1fb60f940497263bf04aef891d0f1be3c6e31c0b60fa'
             '39dc828373f8583ca29e13eeafb68230a95deaba5a682b1aa0c732a8830e727f'
             '4391f34eab05396af8a6c6dac3cf918ae4fe0200c7a302052225be22950d820b'
