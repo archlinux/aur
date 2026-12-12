@@ -8,10 +8,10 @@
 # https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=kahawai-gstreamer
 
 pkgname=kahawai
-_tag=0.0.27-rc.1
+_tag=0.0.28-rc.1
 # The stamped commit the release was built from, which `kahawai --version`
 # and a satellite's hello report. From the release notes.
-_commit=0ba414c5e13f72b11d20c1412d14430dffc769e3
+_commit=ec1ce1e2be818f51cf8f1aab80d1a96b43578f19
 pkgver=${_tag/-rc./rc}
 pkgrel=1
 # The GStreamer this release's patch set was built for. Exact: kahawai and
@@ -43,7 +43,7 @@ source=("https://github.com/iksteen/kahawai/releases/download/v$_tag/kahawai-$_t
         kahawai-hub.service
         kahawai-mediahost.service
         kahawai-transcoder.service)
-sha256sums=('7d9344edb4bbc92609ae30d744317ee2e8c6a9502b030dfdc712d8bf494afaf6'
+sha256sums=('739f1a56bb6f73351fd83bd245f87582f531e226d1f6475584c13aec81216a4d'
             'd865db520499a83a564a1dd7ff586db8944de0d4015056f69e224359c0b190db'
             'defd1b5741b7bc13ad1c66c368daf1e93075a8e940cd7810bc642aa0e385ff23'
             '73baebedb951be68563bf9ccfd8ec3c7203caf5080cead15069d8ebc6bbc76e6'
