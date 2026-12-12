@@ -1,6 +1,6 @@
 pkgbase = rosec-provider-keepassxc-file-bin
 	pkgdesc = KeePassXC (file) read-only provider for rosec (prebuilt, experimental)
-	pkgver = 0.2.0
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/jmylchreest/rosec
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = rosec-provider-keepassxc-file-bin
 	depends = rosec
 	provides = rosec-provider-keepassxc-file
 	conflicts = rosec-provider-keepassxc-file
-	source = rosec-provider-keepassxc-file-0.2.0.wasm.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.2.0/rosec-provider-keepassxc-file-0.2.0.wasm.tar.gz
-	sha256sums = 4f38b7e84c5ae92f349e4b3f08a94fc51a526b3d81cf3b48e3439d49c44bdf24
+	source = rosec-provider-keepassxc-file-0.2.2.wasm.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.2.2/rosec-provider-keepassxc-file-0.2.2.wasm.tar.gz
+	sha256sums = f57df35c36a6d02af3460ebd423eef1e528893db7d3c39bf5518887da9784d52
 
 pkgname = rosec-provider-keepassxc-file-bin

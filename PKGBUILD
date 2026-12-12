@@ -9,13 +9,13 @@
 # This provider is currently marked EXPERIMENTAL upstream — interfaces and
 # on-disk caching behaviour may change between releases.
 #
-# The release workflow renders this file by substituting 0.2.0 and
-# 4f38b7e84c5ae92f349e4b3f08a94fc51a526b3d81cf3b48e3439d49c44bdf24 before committing to the AUR.
+# The release workflow renders this file by substituting 0.2.2 and
+# f57df35c36a6d02af3460ebd423eef1e528893db7d3c39bf5518887da9784d52 before committing to the AUR.
 #
 # To build manually, replace the placeholders and run makepkg -si.
 
 pkgname=rosec-provider-keepassxc-file-bin
-pkgver=0.2.0
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="KeePassXC (file) read-only provider for rosec (prebuilt, experimental)"
 arch=('any')
@@ -30,7 +30,7 @@ conflicts=('rosec-provider-keepassxc-file')
 source=(
     "rosec-provider-keepassxc-file-${pkgver}.wasm.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v${pkgver}/rosec-provider-keepassxc-file-${pkgver}.wasm.tar.gz"
 )
-sha256sums=('4f38b7e84c5ae92f349e4b3f08a94fc51a526b3d81cf3b48e3439d49c44bdf24')
+sha256sums=('f57df35c36a6d02af3460ebd423eef1e528893db7d3c39bf5518887da9784d52')
 
 package() {
     install -Dm644 "${srcdir}/rosec_keepassxc_file.wasm" \
