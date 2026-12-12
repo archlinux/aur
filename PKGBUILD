@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=secretless-broker-bin
-pkgver=2.0.0
+pkgver=2.1.0
 pkgrel=1
 pkgdesc="Connect apps to services without handling secrets"
 arch=('x86_64')
@@ -12,7 +12,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/secretless-broker_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('7d7c88cfdcb704a94b9cc5547298eb010ac760a98f7f85b7d8bd0f746ac2d571')
+sha256sums_x86_64=('8a2048e7b360e2a10478cda6c92de7d2b4b83242d167f1842fd224668da4763c')
 
 package() {
   install -Dm755 "secretless-broker_${pkgver}_linux_amd64/summon2" "${pkgdir}/usr/bin/summon2"
