@@ -1,7 +1,7 @@
 # Maintainer:  Vitalii Kuzhdin <vitaliikuzhdin@gmail.com>
 
 pkgname="usacloud"
-pkgver=1.22.12
+pkgver=1.22.13
 pkgrel=1
 pkgdesc="CLI client for the Sakura Cloud"
 arch=(
@@ -25,7 +25,7 @@ _pkgsrc="${url##*/}"
 source=(
   "${_pkgsrc}::git+${url}.git#tag=v${pkgver}"
 )
-sha256sums=('21753770213b8a0c287764b54c48f178164b42fba2c2c47fc4b43d9b0e45b38c')
+sha256sums=('0e9f4a4b3f8a9ca87624c250494f4b70588537d8e9fc99255c5b33cac371280d')
 
 prepare() {
   export GOMODCACHE="${srcdir}/go-mod-cache"

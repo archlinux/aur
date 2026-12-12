@@ -1,6 +1,6 @@
 pkgbase = usacloud
 	pkgdesc = CLI client for the Sakura Cloud
-	pkgver = 1.22.12
+	pkgver = 1.22.13
 	pkgrel = 1
 	url = https://github.com/sacloud/usacloud
 	arch = aarch64
@@ -11,7 +11,7 @@ pkgbase = usacloud
 	makedepends = git
 	makedepends = go
 	depends = glibc
-	source = usacloud::git+https://github.com/sacloud/usacloud.git#tag=v1.22.12
-	sha256sums = 21753770213b8a0c287764b54c48f178164b42fba2c2c47fc4b43d9b0e45b38c
+	source = usacloud::git+https://github.com/sacloud/usacloud.git#tag=v1.22.13
+	sha256sums = 0e9f4a4b3f8a9ca87624c250494f4b70588537d8e9fc99255c5b33cac371280d
 
 pkgname = usacloud
