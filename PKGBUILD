@@ -1,7 +1,7 @@
 # Maintainer: colegeming <collegeming@outlook.com>
 
 pkgname=siyuan-unlock-bin
-pkgver=3.8.12
+pkgver=3.9.0
 pkgrel=1
 pkgdesc='Privacy-first personal knowledge management software (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -12,9 +12,9 @@ provides=('siyuan' 'siyuan-unlock')
 conflicts=('siyuan' 'siyuan-unlock')
 options=('!strip')
 source_x86_64=("https://github.com/appdev/siyuan-unlock/releases/download/v${pkgver}/siyuan-${pkgver}-linux.tar.gz")
-sha256sums_x86_64=('a29df9e7bfcdf26cb513476c9a4dfc7c420a84c5e305381d7ee9e51c2f2d72b0')
+sha256sums_x86_64=('fcfb0d5c8b53fa9ff210398eb1985b32e3d9156565d09e5e1e104e44a2a5f356')
 source_aarch64=("https://github.com/appdev/siyuan-unlock/releases/download/v${pkgver}/siyuan-${pkgver}-linux-arm64.tar.gz")
-sha256sums_aarch64=('7c33aa2069410dee05ee8aa09a8de79618030a81fe990cd9e50a1ffc161a2dac')
+sha256sums_aarch64=('9706aafe9daeaa1dd530fb55a04db2141a4bf1b779c7b2bcc90940150dc759ee')
 
 package() {
     local appdir="${pkgdir}/opt/siyuan"
