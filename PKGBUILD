@@ -1,12 +1,12 @@
 # Maintainer: Alex3236 <me@alex3236.moe>
 
 pkgname=pineapple-notepad-bin
-pkgver=1.5.0
+pkgver=2.1.0
 pkgrel=1
 pkgdesc="A Qt 6, KDE Framework and Scintilla-based Cross-Platform Notepad++ Alternative"
 arch=('x86_64')
 url="https://github.com/BLumia/pineapple-notepad"
-license=('LicenseRef-Pineapple-Notepad-EULA')
+license=('GPL-3.0-only')
 options=('!debug')
 depends=(
     'gcc-libs'
@@ -22,6 +22,7 @@ depends=(
     'kxmlgui'
     'qt6-5compat'
     'syntax-highlighting'
+    'sonnet'
     'qt6-base'
     'hicolor-icon-theme'
 )
@@ -30,13 +31,13 @@ optdepends=('breeze: Breeze widget style for Qt (recommended for best experience
 provides=('pineapple-notepad')
 conflicts=('pineapple-notepad')
 source=(
-    "${pkgname}-${pkgver}-deepin.deb::https://github.com/BLumia/pineapple-notepad/releases/download/${pkgver}-freeware/pineapple-notepad-deepin-crimson-x86_64-${pkgver}.deb"
-    "${pkgname}-${pkgver}-debian.deb::https://github.com/BLumia/pineapple-notepad/releases/download/${pkgver}-freeware/pineapple-notepad-debian-trixie-x86_64-${pkgver}.deb"
-    "EULA::https://raw.githubusercontent.com/BLumia/pineapple-notepad/master/LICENSE"
+    "${pkgname}-${pkgver}-deepin.deb::https://github.com/BLumia/pineapple-notepad/releases/download/${pkgver}/pineapple-notepad-deepin-crimson-x86_64-${pkgver}.deb"
+    "${pkgname}-${pkgver}-debian.deb::https://github.com/BLumia/pineapple-notepad/releases/download/${pkgver}/pineapple-notepad-debian-trixie-x86_64-${pkgver}.deb"
+    "LICENSE"
 )
-sha256sums=('a4ff98eebdd6ff75223154eb4f155fea32c01a54ef1375281a76dd5f896523fd'
-            'd2ba6e960c50ef568574bc562e82008cc48bae1de2eba9c116496252f1364cd7'
-            'f514b2154d0e975b6117368273d091e0b15833d09fc61cfd968c8dce130f639f')
+sha256sums=('6797cb85bfdc5feeb3e5385fcf9f80b43a26ba47e7308660572c494f05301976'
+            '9fe38865b8e276ad991f5be7c25df553e37e2a2a5360a8d003e60aacfc15da66'
+            '8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903')
 
 package() {
     cd "$srcdir"
@@ -74,5 +75,5 @@ package() {
             "$pkgdir/usr/share/locale/${lang}/LC_MESSAGES/pineapple-notepad.mo"
     done
 
-    install -Dm644 "$srcdir/EULA" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

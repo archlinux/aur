@@ -1,0 +1,12 @@
+# nvchecker config for pineapple-notepad-bin
+# Usage: nvchecker -c nvchecker.toml
+# Tags were "1.5.0-freeware" until the project went open source at 2.0.0 and
+# dropped the suffix; match the version prefix either way.
+# git source: uses ls-remote, no GitHub API rate limit.
+[pineapple-notepad]
+source = "git"
+git = "https://github.com/BLumia/pineapple-notepad.git"
+use_max_tag = true
+tag_sort = "version"
+from_pattern = '(\d+\.\d+\.\d+)'
+to_pattern = '\1'
