@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=rushdb-bin
-pkgver=3.0.18
+pkgver=3.0.19
 pkgrel=1
 pkgdesc="Graph, vector and analytics database for AI agents"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/rushdb-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/rushdb-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('9a696c7948e1e652013576b532729c2e3368f97f529261598d0af670dceac303')
-sha256sums_aarch64=('9f6ab18d6e1f907364e59b79d4328c2ce919be2af86f9df5841d55866bf335e7')
+sha256sums_x86_64=('de1f5282d2a3adb16fb25e0359cdca3bf30c5154f70ae320a80abaefd245462b')
+sha256sums_aarch64=('bc94f0998bdc8b684b284f3add60f03b2e8c8400cc5927716ac00dd4cb419302')
 
 package() {
   install -Dm755 "rushdb" "${pkgdir}/usr/bin/rushdb"
