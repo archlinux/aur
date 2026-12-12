@@ -10,7 +10,7 @@
 
 pkgname=lilypond-devel
 _pkgname=lilypond
-pkgver=2.27.5
+pkgver=2.27.6
 pkgrel=1
 pkgdesc="Lilypond music engraving program (development release)"
 arch=('x86_64')
@@ -30,8 +30,8 @@ optdepends=(
 provides=('lilypond=${pkgver}')
 conflicts=('lilypond')
 source=("https://lilypond.org/downloads/sources/v${pkgver%.*}/$_pkgname-$pkgver.tar.gz")
-sha512sums=('57c8905a2f7e18f8f9a69790a22eb64bcdba73d94710c91482b16bdfb0e286088f145a19c50a23948ab328f983f3af5a7fd4b5a7cd2f16288968897c37695725')
-b2sums=('82a59b86c5a9aee64d440ead6bf6922c1012b8f426db6ead0999aebc55d35c608a9191131933d94d8883ba4d4f867a9db2debc806c92e6c83a857069bcc5b8ce')
+sha512sums=('4e722a8c416c68f5c502faa3d360f547c7393b4950f685893589803197891a242fb083b51363c875dc8658243118551fa2cacc5a6ef181cb139a10e3002da640')
+b2sums=('1185e0c61fcebce151313a72b2ef86ae9161193c047c93311e2dbe6be47da04aca738617e71ca1e8c07e479301211047694e2cd862ca82d7d1df4c6e43f6e9a4')
 
 prepare() {
   cd "$_pkgname-$pkgver"
