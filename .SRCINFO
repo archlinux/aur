@@ -1,17 +1,17 @@
 pkgbase = fzfmenu
 	pkgdesc = An application launcher based on fzf
-	pkgver = r14.e2d9810
+	pkgver = 0.6.0
 	pkgrel = 1
+	epoch = 1
 	url = https://github.com/levinion/fzfmenu
-	arch = any
-	license = GPLv3
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
 	makedepends = cargo
-	makedepends = git
-	depends = gcc-libs
-	depends = glibc
 	depends = fzf
-	provides = fzfmenu
-	source = fzfmenu::git+https://github.com/levinion/fzfmenu.git
-	sha256sums = SKIP
+	conflicts = fzfmenu-bin
+	conflicts = fzfmenu-git
+	source = fzfmenu-0.6.0.tar.gz::https://github.com/levinion/fzfmenu/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = 1680cd3dd0b8e411a49e3fce6f40dd62d9ab09a85ceb4d9dbdd022af42f97c39
 
 pkgname = fzfmenu
