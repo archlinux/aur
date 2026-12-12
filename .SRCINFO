@@ -1,20 +1,20 @@
 pkgbase = xtouch-daemon-gui-bin
-	pkgdesc = The GUI of xtouch-daemon: edit the configuration of the X-Touch Extender, with a live view of the device
-	pkgver = 0.7.0
+	pkgdesc = The GUI of xtouch-daemon: edit the configuration of the X-Touch Extender with a live view of the device, and the mixer xtouch-mixer
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/markusressel/xtouch-daemon
 	arch = any
 	license = AGPL-3.0-or-later
-	depends = xtouch-daemon-bin>=0.7.0
+	depends = xtouch-daemon-bin>=0.8.0
 	depends = python>=3.14
 	depends = python<3.15
 	depends = python-pyqt6
 	depends = qt6-base
 	depends = qt6-declarative
 	depends = tk
-	provides = xtouch-daemon-gui=0.7.0
+	provides = xtouch-daemon-gui=0.8.0
 	conflicts = xtouch-daemon-gui
-	source = xtouch-daemon-gui-0.7.0-any.tar.gz::https://github.com/markusressel/xtouch-daemon/releases/download/0.7.0/xtouch-daemon-gui-0.7.0-any.tar.gz
-	sha256sums = d3c28d878a59d80809d7fbbfb614e7f50c1bb1a369fb5d9f0e188818f5602796
+	source = xtouch-daemon-gui-0.8.0-any.tar.gz::https://github.com/markusressel/xtouch-daemon/releases/download/0.8.0/xtouch-daemon-gui-0.8.0-any.tar.gz
+	sha256sums = f0def7baaa0df9e604907c1f2b4a541e4e981ae5b01e3c5b8ed4333ab3deb342
 
 pkgname = xtouch-daemon-gui-bin
