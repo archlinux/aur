@@ -1,0 +1,26 @@
+pkgbase = myxterm
+	pkgdesc = Open-source SSH client and connection manager (MobaXterm alternative)
+	pkgver = 0.1.2
+	pkgrel = 1
+	url = https://myxterm.org
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = git
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = glibc
+	depends = gcc-libs
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = libxcb
+	depends = wayland
+	depends = fontconfig
+	depends = freetype2
+	depends = hicolor-icon-theme
+	optdepends = openssh: ssh-agent and ~/.ssh/config support
+	options = !lto
+	options = !debug
+	source = myxterm::git+https://github.com/adramelech/MyXterm.git#tag=v0.1.2
+	sha256sums = SKIP
+
+pkgname = myxterm
