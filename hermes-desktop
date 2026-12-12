@@ -13,13 +13,11 @@ if [[ -r "${flags_file}" ]]; then
 fi
 
 export HERMES_DESKTOP_IS_PACKAGED=1
-export HERMES_DESKTOP_RESOURCES_PATH=/usr/lib/hermes-agent-desktop
 export HERMES_DESKTOP_PACKAGE_MANAGED_RUNTIME=1
 
-# Reuse the hermes-agent runtime package (hermes-agent or hermes-agent-bin) as the
-# only local agent runtime.
-# Do not set HERMES_DESKTOP_HERMES_ROOT to /opt — that path is read-only and
-# must not be treated as a writable checkout. The CLI wrapper owns the venv.
+# The app runs /usr/bin/hermes of the hermes-agent package.
+# HERMES_DESKTOP_HERMES_ROOT stays unset: /opt/hermes-agent is read-only, not a
+# checkout.
 if [[ -z "${HERMES_DESKTOP_HERMES:-}" ]]; then
   export HERMES_DESKTOP_HERMES=/usr/bin/hermes
 fi
@@ -27,10 +25,8 @@ if [[ ! -x "${HERMES_DESKTOP_HERMES}" ]]; then
   printf '%s\n' "hermes-desktop: ${HERMES_DESKTOP_HERMES} is missing or not executable. Install hermes-agent (or hermes-agent-bin); this app will not bootstrap a private agent tree." >&2
 fi
 
-# No browser export: browser_exec takes browser.executable_path, then pm's
-# Chromium, then a system Chrome, Chromium or Brave (hermes-agent's
-# system-browser-fallback.patch). The config migration to v52 would write an
-# exported AGENT_BROWSER_EXECUTABLE_PATH into the user's config.yaml.
+# No AGENT_BROWSER_EXECUTABLE_PATH export: Hermes would write it into the
+# user's config.yaml.
 
 exec /usr/bin/electron44 "${flags[@]}" \
   /usr/lib/hermes-agent-desktop/app.asar "$@"

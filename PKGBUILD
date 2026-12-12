@@ -8,15 +8,15 @@
 pkgname=hermes-agent-desktop
 _pkgname=hermes-desktop          # /usr/bin launcher name (AUR convention, lowercase)
 _upstream=Hermes                 # productName + executableName
-_pkgver_tag=v1.0.2
-_commit=750c82d8c6ea29fe0d431cd71d4baef86692eb64
+_pkgver_tag=v1.0.3
+_commit=0d1146454c1f98757ec420f14ab480c29dc8367e
 # Arch's Electron runtime: the major upstream locks, or a newer one. prepare()
 # stops when upstream locks a newer major and points the launcher and its
 # test at this one.
 _electron=electron44
 # pm's pnpm pin (pm/lock.json); prepare() stops when it moves.
 _pnpmver=12.15.0
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
 pkgdesc="Desktop UI for Hermes Agent (chat, voice, files, settings)"
 arch=('x86_64')
@@ -41,7 +41,6 @@ optdepends=(
   'libayatana-appindicator: tray indicator support'
 )
 makedepends=('nodejs')
-checkdepends=('nodejs')
 conflicts=('hermes-agent-desktop-bin')
 options=('!debug')
 source=(
@@ -53,12 +52,12 @@ source=(
   'launcher.test.cjs'
 )
 # Run updpkgsums after editing a local file.
-sha256sums=('59492b2b1db24563ed8597791d257ff09f4eb88da4789284d1061c919efed119'
+sha256sums=('96c6c3eabdbde66f184b2af241ad77816d19cb2d634b9c90f99af95a0162986b'
             '18ee62e959e3e3a806869861a45959da7aa9dcad99d080f7c028f912cff23c07'
             '412ad7b2b6bc5149a8d236ad2cb9be54d2ac0ab78dbd3c8e16deb4f4e683713f'
             'ac4077eb2846f90d36858c69d8fe99988606caa0059e85a9606273bb7bc29077'
-            'eec8d504e034fc7dd06382184c6ebb313390b98c72ea1980a651a47d6d75d9d3'
-            '01700c07523710df165b72bbc0c2931415d118576e78868b1b02eec6bffda034')
+            '06182fa2bbe81b62f28cacc8f5d6132875bd9e52cd0fdc43e5cc49686380c2a5'
+            'c0f93b81d63b274324a796e069bfeaff15e278d81aba11f2a1593b953a7459a1')
 # pnpm as upstream pins it (pm/lock.json): the native executable and the
 # launcher package, whose dist/ holds the node-gyp the executable runs, the
 # two artifacts pm installs.
@@ -71,11 +70,7 @@ noextract=("pnpm-exe-${_pnpmver}.tgz" "pnpm-${_pnpmver}.tgz")
 sha256sums_x86_64=('402f7045b1e0587acb1542f18d38afbccb6babf3c7451394e6fb3d9f0160c6ca'
                    'f5173f6127cc505cdb36ec17719fe54a8511c6fd8560c7ceb4bf7c73e3b4458b')
 
-# NOTE: ${srcdir} is empty at the top level of a PKGBUILD — makepkg only sets
-# it inside the function scope of prepare()/build()/package(). Computing the
-# extracted directory once at the top (as `_srcdir=...`) silently produces a
-# root-prefixed path (`/hermes-agent-2026.7.1`) and `cd` fails. Define a helper
-# and call it from each function instead.
+# makepkg sets srcdir only inside its functions.
 _extract_dir() {
   echo "${srcdir}/hermes-agent-${_pkgver_tag#v}"
 }
@@ -155,8 +150,7 @@ prepare() {
   patch --batch --fuzz=0 -Np1 -i "${srcdir}/package-managed-runtime.patch"
   patch --batch --fuzz=0 -Np1 -i "${srcdir}/package-managed-bootstrap.patch"
   patch --batch --fuzz=0 -Np1 -i "${srcdir}/harden-hud-modifier-monitor.patch"
-  # Keep desktop metadata aligned with the Agent release, not the separately
-  # versioned upstream desktop package.json.
+  # Upstream's apps/desktop/package.json carries 0.0.0.
   _run pnpm --dir apps/desktop pkg set "version=${pkgver}"
   # Every workspace project, as upstream's Desktop CI installs them: check()'s
   # typecheck also covers tests-js and tests/install (tsconfig.e2e.json). The
@@ -181,15 +175,12 @@ prepare() {
     return 1
   fi
 
-  # The runtime used here (_electron) is the major upstream locks or a newer
-  # one: the package ran on electron42 while upstream locked 40.x. The
-  # opposite direction is not safe: an app written against a newer major may
-  # call APIs this runtime lacks, so stop instead of shipping that build.
+  # Stop on a lock newer than _electron.
   local locked_electron system_electron
   locked_electron="$(_run node -p 'require(process.argv[1]).version' "${electron_dir}/package.json")"
   system_electron="$(< "/usr/lib/${_electron}/version")"
   if (( ${locked_electron%%.*} > ${system_electron%%.*} )); then
-    printf 'ERROR: upstream locks Electron %s, newer than the system runtime %s — move _electron to a newer electronNN\n' \
+    printf 'ERROR: upstream locks Electron %s, newer than the system runtime %s: move _electron to a newer electronNN\n' \
       "${locked_electron}" "${system_electron}"
     return 1
   elif (( ${locked_electron%%.*} < ${system_electron%%.*} )); then
@@ -227,19 +218,8 @@ prepare() {
 build() {
   cd "$(_extract_dir)/apps/desktop"
   # Keep upstream's package.json and lockfile pins intact for deterministic
-  # frozen installs. electron-builder still prepares a throwaway Electron zip
-  # for the packager; package() keeps only the app resources and the launcher
-  # runs Arch's ${_electron}.
+  # frozen installs.
   _run pnpm_config_offline=true pnpm run build
-
-  # Upstream writes the wall clock into the bundled install stamp. Normalize it
-  # to makepkg's reproducible-build epoch before electron-builder consumes it.
-  local build_time
-  build_time="$(date -u -d "@${SOURCE_DATE_EPOCH}" '+%Y-%m-%dT%H:%M:%S.000Z')"
-  sed -i -E \
-    "s|(\"builtAt\": \")[^\"]+(\")|\1${build_time}\2|" \
-    build/install-stamp.json
-  grep -Fq "\"builtAt\": \"${build_time}\"" build/install-stamp.json
 
   # Upstream's prepared-packaging gate admits `--dir`, not a bare `dir` token,
   # and rejects `-c.electronVersion=...` overrides. Omit --x64: an explicit
@@ -284,12 +264,9 @@ check() {
   cd "$(_extract_dir)"
   _run HERMES_LAUNCHER_PATH="${srcdir}/hermes-desktop" node "${srcdir}/launcher.test.cjs"
 
-  # Upstream's full vitest suite (~1700 files) runs in upstream's CI; here it
-  # took ~90% of the build time and exercised upstream code on Arch's system
-  # Node, which the app does not run on. Run the tests that cover what the
-  # patches change instead: the patched tests and every test importing a
-  # patched module. The file list follows the patches automatically; diff -u
-  # style headers carry a tab and a timestamp after the path.
+  # Upstream's CI runs the full vitest suite. Here only the tests related to
+  # the patched files run. A diff -u header may carry a tab and a timestamp
+  # after the path.
   local patched=() file
   mapfile -t patched < <(sed -n 's|^+++ b/\([^\t]*\).*|\1|p' "${srcdir}"/*.patch | sort -u)
   # A misparsed header would select no tests and pass (--passWithNoTests).
@@ -334,15 +311,11 @@ check() {
   (cd apps/desktop && _run pnpm_config_offline=true HERMES_PYTHON=python3 \
     pnpm exec vitest related --run --passWithNoTests "${projects[@]}" "${related[@]}")
 
-  # Tailwind v4 skips sources that a parent directory's .gitignore excludes
-  # when the build directory is no git checkout (this repository ignores
-  # src/). The renderer then ships without its utility classes: the window
-  # shows unstyled text while the app itself boots fine. The utilities live
-  # in the stylesheet of the main chunk (index-*.css until v0.22.5, when the
-  # renderer entry was src/main.tsx).
+  # The renderer must ship Tailwind's utilities (see the empty .git in
+  # prepare()). They live in the stylesheet of the main chunk.
   local css=(apps/desktop/release/linux-unpacked/resources/app.asar.unpacked/dist/assets/main-*.css)
   if ! grep -q '\.flex{' "${css[@]}"; then
-    printf 'ERROR: the renderer CSS lacks Tailwind utilities (%s) — build from a git checkout or without a parent .gitignore excluding src/\n' \
+    printf 'ERROR: the renderer CSS lacks Tailwind utilities (%s): build from a git checkout or without a parent .gitignore excluding src/\n' \
       "${css[*]##*/}"
     return 1
   fi
@@ -374,9 +347,9 @@ package() {
     return 1
   fi
   # Only the first three resources are installed. The skipped ones are
-  # upstream's Windows icon, electron-updater metadata (Hermes ships no
-  # electron-updater) and Electron's own default app, which the system
-  # Electron provides. Anything else is a new runtime resource the app would miss on
+  # upstream's Windows icon, app-update.yml (the feed of upstream's own
+  # updater) and Electron's own default app, which the system Electron
+  # provides. Anything else is a new runtime resource the app would miss on
   # Linux, so stop until it is packaged or deliberately added here.
   local entry
   for entry in "${resources}"/*; do
@@ -384,16 +357,14 @@ package() {
       app.asar|app.asar.unpacked|install-stamp.json) ;;
       icon.ico|app-update.yml|default_app.asar) ;;
       *)
-        printf 'ERROR: unexpected electron-builder resource %s — install it or allowlist it in package()\n' \
+        printf 'ERROR: unexpected electron-builder resource %s: install it or allowlist it in package()\n' \
           "${entry##*/}"
         return 1
         ;;
     esac
   done
-  # Install dir stays version-independent of pkgname: the launcher and the
-  # packaged app reference /usr/lib/hermes-agent-desktop by path. The
-  # conflicts=() entry guarantees only one variant (source or -bin) is
-  # installed, so a fixed dir cannot collide.
+  # Both package variants install to /usr/lib/hermes-agent-desktop, which the
+  # launcher names. They conflict.
   local libdir="/usr/lib/hermes-agent-desktop"
   install -dm755 "${pkgdir}${libdir}"
   install -Dm644 "${resources}/app.asar" \
@@ -402,8 +373,6 @@ package() {
     "${pkgdir}${libdir}/app.asar.unpacked"
   install -Dm644 "${resources}/install-stamp.json" \
     "${pkgdir}${libdir}/install-stamp.json"
-  # The agent runtime comes from the hermes-agent dependency (/usr/bin/hermes).
-  # This package must not ship or run an installer that writes an agent tree.
   install -Dm755 "${srcdir}/hermes-desktop" "${pkgdir}/usr/bin/${_pkgname}"
   install -Dm644 /dev/stdin "${pkgdir}/usr/share/applications/${_pkgname}.desktop" <<EOF
 [Desktop Entry]
