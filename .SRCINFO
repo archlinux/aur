@@ -1,7 +1,7 @@
 pkgbase = r-diffhic
 	pkgdesc = Differential Analyis of Hi-C Data
 	pkgver = 1.46.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://bioconductor.org/packages/diffHic
 	arch = x86_64
 	license = GPL
@@ -24,7 +24,6 @@ pkgbase = r-diffhic
 	depends = r-rtracklayer
 	depends = r-s4vectors
 	depends = r-summarizedexperiment
-	depends = r-zlibbioc
 	depends = gcc
 	depends = make
 	optdepends = r-bsgenome.ecoli.ncbi.20080805

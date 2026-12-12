@@ -5,7 +5,7 @@ _pkgname=diffHic
 _pkgver=1.46.0
 pkgname=r-${_pkgname,,}
 pkgver=1.46.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Differential Analyis of Hi-C Data'
 arch=('x86_64')
 url="https://bioconductor.org/packages/${_pkgname}"
@@ -30,7 +30,6 @@ depends=(
   r-rtracklayer
   r-s4vectors
   r-summarizedexperiment
-  r-zlibbioc
   gcc
   make
 )
