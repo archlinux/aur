@@ -1,6 +1,6 @@
 pkgbase = proton-ge-custom-bin
 	pkgdesc = A fancy custom distribution of Valves Proton with various patches
-	pkgver = GE_Proton11_17
+	pkgver = GE_Proton11_18
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/GloriousEggroll/proton-ge-custom
@@ -28,7 +28,7 @@ pkgbase = proton-ge-custom-bin
 	optdepends = lapack: Vosk speech recognition support
 	optdepends = lib32-lapack: Vosk speech recognition support for 32bit applications
 	provides = proton
-	provides = proton-ge-custom=GE.Proton11_17
+	provides = proton-ge-custom=GE.Proton11_18
 	conflicts = proton-ge-custom
 	conflicts = proton-ge-bin
 	options = !strip
@@ -40,9 +40,9 @@ pkgbase = proton-ge-custom-bin
 	sha512sums = 5636a04abcb87100df5ad6af642357e72c5ea6dbcb411f242c71935a67983c10fdca26a4a92c2cc9a3aef784e6756cb75ee3af3aa290bb8aa10cedc6095bb8ed
 	sha512sums = 78ede6d50f9c43407da511c8b37dcf60aae2ddbd461c0081f0d0ce3de08ace3a84dee86e9253acbac829b47c5818ef4e1a354ccb05feaa9853ce279dc3f903fd
 	sha512sums = 60bcb1ad899d108fca9c6267321d11871feae96b696e44607ef533becc6decb493e93cbe699382e8163ad83f35cfa003a059499c37278f31afeba4700be6e356
-	source_x86_64 = GE-Proton11-17_1-x86_64.tar.gz::https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-17/GE-Proton11-17-x86_64.tar.gz
-	sha512sums_x86_64 = 2647ad987bfb49c8a1c86214a1b8c2b09e7d37247717bbd0a57001c0d5970ff4867991c081cc25ff83e2b53d8effc36d144ae45608e7ddf6a62c366776124016
-	source_aarch64 = GE-Proton11-17_1-aarch64.tar.gz::https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-17/GE-Proton11-17-aarch64.tar.gz
-	sha512sums_aarch64 = abb594c14aaafbc630f2027fc87d0cbb5518c1bf7a8a966721f563258dd5ff22cbb254b5601b805e1b16a956106e7a47dfbcc764197369125eb363c2d5aef87d
+	source_x86_64 = GE-Proton11-18_1-x86_64.tar.gz::https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-18/GE-Proton11-18-x86_64.tar.gz
+	sha512sums_x86_64 = 230e7bb99d35f3755203dbde878fabad0add8449647beb3ba761acdadb3170480ce4456cb4ae58324f2b3713c7471cb64439b9dfd6249f705636178a5d045b93
+	source_aarch64 = GE-Proton11-18_1-aarch64.tar.gz::https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-18/GE-Proton11-18-aarch64.tar.gz
+	sha512sums_aarch64 = 471aece482a90d534461022ab9ccd6e3d20f7a2bd58863fc02941b23363c2bd52c56e3c3f80b7e51466f5d988d272682ccacdf5ff7c85fa86fc8806ee424966d
 
 pkgname = proton-ge-custom-bin
