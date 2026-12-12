@@ -37,16 +37,32 @@ this package ships a private virtualenv at
   4.57.1, tokenizers 0.22.2, huggingface-hub 0.36.2.
 
 Your system `python-transformers` is **not** modified. Always launch
-MOSS-Audio through the wrapper so the pinned versions are used:
+MOSS-Audio through `moss-audio-infer` so the pinned versions are used.
+
+## Usage
+
+The command is ready to use — no `infer.py` and no source checkout needed:
 
 ```bash
-moss-audio-infer infer.py          # instead of `python infer.py`
-moss-audio-infer app.py            # Gradio web demo
-moss-audio-infer -c 'import transformers; print(transformers.__version__)'
+# text-only query with the default model (OpenMOSS-Team/MOSS-Audio)
+moss-audio-infer
+
+# with a local audio file and a custom prompt
+moss-audio-infer /path/to/audio.mp3 "Describe this audio."
+
+# pick a specific model (id or local path), greedy decoding, shorter output
+moss-audio-infer --model OpenMOSS-Team/MOSS-Audio-4B-Thinking \
+  --max-new-tokens 256 --no-sample audio.wav "Transcribe this audio."
+
+# see all options
+moss-audio-infer --help
 ```
 
-The wrapper accepts any arguments a normal `python` would; only the
-interpreter is swapped.
+Environment variables understood by the upstream code also work, e.g.
+`MOSS_AUDIO_MODEL_ID=<id-or-path> moss-audio-infer ...` to set the default
+model. Escape hatch: `moss-audio-infer --python <script.py> [args...]`
+runs an arbitrary python script (e.g. the upstream `infer.py` or `app.py`)
+with the venv interpreter.
 
 ## Quick start
 
@@ -58,13 +74,12 @@ scripts are installed as reference docs. Download the model weights first
 hf download OpenMOSS-Team/MOSS-Audio-4B-Thinking --local-dir ./weights/MOSS-Audio-4B-Thinking
 ```
 
-Then, from a checkout of the repo (needed for the audio fixtures and to
-point `infer.py` at the weights), run through the wrapper:
+Then run inference directly (no repo checkout needed); point `--model` at
+the downloaded weights:
 
 ```bash
-moss-audio-infer infer.py
-# or override the model id via the environment used by src/hf_inference.py:
-MOSS_AUDIO_MODEL_ID=OpenMOSS-Team/MOSS-Audio moss-audio-infer app.py
+moss-audio-infer --model ./weights/MOSS-Audio-4B-Thinking \
+  ./test/test_kr.mp3 "Describe this audio."
 ```
 
 Model weights are not bundled — they download on first use via

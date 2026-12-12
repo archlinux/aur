@@ -1,18 +1,22 @@
 #!/bin/sh
-# Launch a Python program (default: upstream MOSS-Audio infer.py) inside
-# moss-audio's private venv.
+# Run MOSS-Audio inference (or an arbitrary python program) inside its
+# private venv.  With no arguments, a ready-to-use inference CLI runs:
 #
-# The venv is created with --system-site-packages, so ALL system pacman python
-# packages (torch/torchaudio/ROCm, numpy, safetensors, scipy, ...) are reused
-# unchanged. Only three tightly-coupled packages are pinned inside the venv:
-#   transformers 4.57.1  (MOSS-Audio's trust_remote_code model code targets
-#                         this API; 5.x corrupts the audio encoder batch dim)
-#   tokenizers 0.22.2    (transformers 4.57.1 requires <=0.23.0)
-#   huggingface-hub 0.36.2 (transformers 4.57.1 requires <1.0)
-# The system site-packages are left untouched — no global version conflict.
+#   moss-audio-infer                              # text-only query, default model
+#   moss-audio-infer audio.mp3 "Describe this audio."
+#   moss-audio-infer --model <id-or-path> audio.wav "Transcribe this."
+#   moss-audio-infer --python infer.py [args...]  # escape hatch: run a .py file
 #
-# Usage:
-#   moss-audio-infer [python args...]   # e.g. moss-audio-infer infer.py
+# The venv uses --system-site-packages, so torch/torchaudio/ROCm, numpy,
+# safetensors, scipy, ... are all reused from system pacman packages; only
+# transformers 4.57.1 + tokenizers 0.22.2 + huggingface-hub 0.36.2 are pinned.
 set -e
 
-exec /usr/lib/moss-audio-rocm-git/venv/bin/python "$@"
+_venv=/usr/lib/moss-audio-rocm-git/venv
+
+if [ "${1:-}" = "--python" ]; then
+    shift
+    exec "$_venv/bin/python" "$@"
+fi
+
+exec "$_venv/bin/python" /usr/lib/moss-audio-rocm-git/moss_infer_cli.py "$@"

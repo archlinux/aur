@@ -33,7 +33,7 @@ pkgname=moss-audio-rocm-git
 _pkgname=MOSS-Audio
 _commit='66326e6e0db34f036c86a76ba005efa4830c69dd'
 pkgver=0.1.0.r17.g66326e6
-pkgrel=3
+pkgrel=4
 pkgdesc='Open-source audio understanding model with HuggingFace inference CLI (ROCm python stack, git version)'
 arch=('x86_64')
 url='https://github.com/OpenMOSS/MOSS-Audio'
@@ -76,12 +76,14 @@ source=(
   "tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl::https://files.pythonhosted.org/packages/2e/76/932be4b50ef6ccedf9d3c6639b056a967a86258c6d9200643f01269211ca/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
   "huggingface_hub-0.36.2-py3-none-any.whl::https://files.pythonhosted.org/packages/a8/af/48ac8483240de756d2438c380746e7130d1c6f75802ef22f3c6d49982787/huggingface_hub-0.36.2-py3-none-any.whl"
   moss-audio-infer
+  moss_infer_cli.py
 )
 sha512sums=('SKIP'
             '2119dc201c12c69b8d63c9b0b63636e81df86cd22e3a4dfd7da8cc20a4555ced0ef388729590c407db612a492d13a38c10a544ceba749be2cbe3f5c9fe7f2e56'
             'bff27bb7e4961c8381d7709cf30fbba7d34601f47740f60df9e2cbbfa1ce51cfd41c259f809aa7bf873eeb58c4c097079c76116f2886f273de2927794a3cb3e4'
             'b2ef1f68fe7bc28e3bc7ac0c288a482c768dadecb95fa5bd65257bd95c5bdc2482cdba58a0ba90772267166ba89b3b4a6e1965e2af57e4c66d676f284c1ced45'
             'c44de84ef8a69e279ea77a8a2d35dc54a3916a28d73d84b16200b4f39d43f2eaf342d27f5d78662e693073575d75ae07488ae11886bd93e05de6359546573236'
+            'SKIP'
             'SKIP')
 
 pkgver() {
@@ -116,6 +118,7 @@ package() {
 
   # Wrapper that runs infer.py (or any python program) with the venv python.
   install -Dm755 "$srcdir/moss-audio-infer" "$pkgdir/usr/bin/moss-audio-infer"
+  install -Dm644 "$srcdir/moss_infer_cli.py" "$pkgdir/usr/lib/$pkgname/moss_infer_cli.py"
 
   # Upstream ships no license file; README declares Apache-2.0 for the models.
   install -Dm644 "$srcdir/LICENSE.Apache-2.0" \
