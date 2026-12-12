@@ -1,6 +1,6 @@
 pkgbase = python-vercel-drives
 	pkgdesc = Python SDK for Vercel Drives.
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/vercel/vercel-py/tree/main/src/vercel-drives
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = python-vercel-drives
 	depends = python-anyio
 	depends = python-httpx2
 	depends = python-pydantic
-	source = vercel-drives-0.2.1.tar.gz::https://github.com/vercel/vercel-py/archive/refs/tags/vercel-drives-v0.2.1.tar.gz
-	sha256sums = f49058b2bb18fe637d2cc9b1a499049371cc6b7d910ee0cbb2313063a151de72
+	source = vercel-drives-0.2.2.tar.gz::https://github.com/vercel/vercel-py/archive/refs/tags/vercel-drives-v0.2.2.tar.gz
+	sha256sums = d2d2811ff388643e3aff7e3cc689cc1542bd50f876d990d74826949104522ef9
 
 pkgname = python-vercel-drives
