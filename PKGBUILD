@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=HiCDOC
-_pkgver=1.14.0
+_pkgver=1.16.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -18,6 +18,7 @@ depends=(
   r-ggplot2
   r-gridextra
   r-gtools
+  r-hicparser
   r-interactionset
   r-multihiccompare
   r-pbapply
@@ -39,8 +40,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('3c72b372a788851f70865cfe4ee7d2da')
-b2sums=('072ffd5ff20bfba95671b84c805796e6364578ca3919e221be1158c6005da055e7e25d3b93accc36a71444f864f6e71efcc764e7edea71d63c1284ec69087dd3')
+md5sums=('8aec13c58ba66edb71c53b285da9811c')
+b2sums=('e32b4610bb07a07da775c44a477e8dcb4b083037695cf3a5194f75bc820c414145d536ade886da1c99d75546ab76ffacc3485e52981d4f6b77e4d6c086ceafee')
 
 build() {
   mkdir build
