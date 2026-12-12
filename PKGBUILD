@@ -15,11 +15,11 @@
 pkgname=frenly-bin
 _pkgname=frenly
 _former=frenfoil
-pkgver=0.63.23
+pkgver=0.63.24
 pkgrel=1
 pkgdesc='e2e-only messenger on its own protocol, post-quantum'
 arch=('x86_64')
-url='https://git.josf.dev/josefandersson/frenfoil'
+url='https://git.josf.dev/josefandersson/frenly'
 license=('AGPL-3.0-only')
 depends=('gtk3' 'nss' 'alsa-lib' 'libxss')
 provides=("$_pkgname" "$_former")
@@ -37,7 +37,7 @@ source=("${_pkgname}-${pkgver}-linux-x64.zip::${_relbase}/${_pkgname}-${pkgver}-
         "${_pkgname}.desktop")
 # Placeholders, not SKIP: an unverified download is worse than a build that refuses to start.
 # CI substitutes the real hashes; building this dir by hand fails until `updpkgsums` is run.
-sha256sums=('81d63bf880846ab5c6df1dc4309dcaf8805486074c8f122261d0fc778fbeb2cb' '2ef78774ddd2bea74ee773690a8510996d2f9217fa34252494fcc0f32449e388')
+sha256sums=('8fbe3d6f7563459f5cef880d08ac8adcb31bf5225019302221bbfac67c60eda0' '2ef78774ddd2bea74ee773690a8510996d2f9217fa34252494fcc0f32449e388')
 
 package() {
 	install -dm755 "$pkgdir/opt/$_pkgname"
