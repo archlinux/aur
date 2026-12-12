@@ -2,9 +2,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=infercnv
-_pkgver=1.24.0
+_pkgver=1.30.0
 pkgname=r-${_pkgname,,}
-pkgver=1.24.0
+pkgver=1.30.0
 pkgrel=1
 pkgdesc='Infer Copy Number Variation from Single-Cell RNA-Seq Data'
 arch=('any')
@@ -50,7 +50,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('24f71bfc2221382cac2e192b95ea133291c760a2ad3958b8b4abaeb02c4b3d2e')
+sha256sums=('93c80b5bbf95fdc78487d85dbc961dca99fb4e933fe2f01af9741ea01f1584e0')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
