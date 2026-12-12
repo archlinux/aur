@@ -1,8 +1,10 @@
 # Maintainer: Nguyen Hong Hiep <syaorancode@gmail.com>
 
+# pkgver and the checksums are filled in by the release workflow's `aur` job;
+# the values here are placeholders and lag behind the AUR.
 pkgname=jotty-bin
 _pkgname=jotty
-pkgver=2.5.0
+pkgver=2.6.0
 pkgrel=1
 pkgdesc='An opinionated, Wayland-native terminal emulator that supports both CPU and GPU renderer'
 arch=('x86_64' 'aarch64')
@@ -13,8 +15,8 @@ provides=("$_pkgname")
 conflicts=("$_pkgname")
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-linux.tar.gz")
-sha256sums_x86_64=('d2bd40fe93805503b02c217faa6aa0148b80e4e54d5c46524423ab8f591b5503')
-sha256sums_aarch64=('706129648fcdabcb805616ced1b167d1e9b0ce856c028e5458d6916f791007e0')
+sha256sums_x86_64=('b64b25e17fdb1163b2c110f1f2a4d5f8cff1ab4c89bdb2024010cc87de120a5c')
+sha256sums_aarch64=('966f3205f456c3c6db841d399e3009de0f64c8e7841a630cdedf986d2f190b5b')
 options=('!debug' '!strip')
 
 package() {
