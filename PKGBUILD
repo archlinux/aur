@@ -1,7 +1,7 @@
 # Maintainer: Scrimas
 # A bot publishes each new full release here within about 2 hours. Pre-releases: mhgurecomp-prerelease-bin.
 pkgname=mhgurecomp-bin
-pkgver=0.22.1
+pkgver=0.22.2
 pkgrel=1
 pkgdesc='Native PC port of Monster Hunter Generations Ultimate (needs your own 1.4.0 game files)'
 arch=('x86_64')
@@ -15,7 +15,7 @@ source=("mhgurecomp-$pkgver.tar.gz::$url/releases/download/$pkgver/Linux-MHGURec
         "mhgurecomp-$pkgver.png::https://raw.githubusercontent.com/morerokk/MHGURecomp/$pkgver/extras/icon/mhgurecomp-128.png"
         'mhgurecomp.sh'
         'mhgurecomp.desktop')
-sha256sums=('2f77647f8d7006ef123591e42cfabd655093135d0c61866a8dbb153d3d7b999d'
+sha256sums=('e4130311d015e1d60791e81d67f6f71046de36af9ff5022e8561002e57741c1b'
             '1c9c8316f2e7a4de691d2fc2d4fe3e5d756c535686217bbbb764ee8e39a077cd'
             '31c925020bce9e704320bc86abbde5b9c60762ae8974c4deaf20994c40756f29'
             'f3d265394e31e23ded3733fc5995cc4394c6860792545363b11db2c4bfd239dd')
