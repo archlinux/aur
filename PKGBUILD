@@ -5,7 +5,7 @@
 # Contributor: Luca Weiss <luca (at) z3ntu (dot) xyz>
 
 pkgname=maya
-pkgver=2027.1
+pkgver=2027.3
 _majorver="${pkgver%%.*}"
 pkgrel=1
 pkgdesc='Autodesk Maya 3D Animation, Modelling, Simulation and Rendering Software'
@@ -86,22 +86,25 @@ depends=(
 optdepends=('opencl-driver: OpenCL support')
 
 DLAGENTS+=('manual::/usr/bin/echo \ \ Note: Please download the package manually from the official website')
-source=("manual://Maya${_majorver}_64-${pkgver}-4277.x86_64.rpm"
+source=("manual://Maya${_majorver}_64-${pkgver}-2385.x86_64.rpm"
         'application-home-workaround.patch')
-b2sums=('9a231e9d347d2f0f9731c392eacf5d43929b889c2a1b93771d02fe7c37be03ac9d00cad36c9b9d5dc4ca85f5c36abe4368ab67c219b18fb8cf4bcdfa63b7fef7'
+b2sums=('1850bc7f4a3faad1777b76cec1e075bfcdbfd78b1fe7d1c134e1ad280e3d663891ee78033a685b425498f39061aaf8aefb075f3101d0b423a444a1cfbf69dea8'
         'b4f09a64402e54e0067ca381efbc921a7f3cd595aef10135d423fc4a405b105b7cbd4d6907851cf9563cf02be3ec514d48d0a555a976f5daa7d4a66edee594ee')
 
 options=(!strip)
 install="${pkgname}.install"
 
 prepare() {
-    # Patch launch script
+    # Patch launch script for home screen issues
     patch usr/autodesk/${pkgname}${_majorver}/bin/${pkgname}${_majorver} application-home-workaround.patch
+
+    # Preserve default XDG_DATA_DIRS when unset so GLib/WebKitGTK can locate GSettings schemas
+    sed -i 's|export XDG_DATA_DIRS=\$MAYA_LOCATION/mimetypes|export XDG_DATA_DIRS=/usr/local/share:/usr/share:$MAYA_LOCATION/mimetypes|' usr/autodesk/${pkgname}${_majorver}/bin/${pkgname}${_majorver}
 
     # Fix tmp directory
     ln -sf /tmp usr/tmp
 
-    # Move destop file
+    # Move desktop file
     sed -i "s/maya/${pkgname}${_majorver}/g" usr/autodesk/${pkgname}${_majorver}/desktop/Autodesk-Maya.desktop
     mkdir -p usr/share/applications
     mv usr/autodesk/${pkgname}${_majorver}/desktop/Autodesk-Maya.desktop usr/share/applications/${pkgname}.desktop
