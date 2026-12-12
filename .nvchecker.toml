@@ -1,2 +1,8 @@
+# Maui releases are versioned subdirs under download.kde.org.
+# The upstream dir is "station" -- not always the pkgname.
+# The regex is anchored on href= on purpose: a bare '([0-9.]+)/' also matches
+# the page's LinkedIn share link (company/29561/), which then wins as "newest".
 [maui-station]
-source = "manual"
+source = "regex"
+url = "https://download.kde.org/stable/maui/station/"
+regex = 'href="([0-9.]+)/"'
