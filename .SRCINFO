@@ -1,6 +1,6 @@
 pkgbase = python-iterutils
 	pkgdesc = Python another itertools.
-	pkgver = 0.3.2
+	pkgver = 0.3.3
 	pkgrel = 1
 	url = https://pypi.org/project/python-iterutils
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = python-iterutils
 	conflicts = python-iterutils
 	options = !strip
 	options = !debug
-	source = python_iterutils-0.3.2.tar.gz::https://files.pythonhosted.org/packages/source/p/python_iterutils/python_iterutils-0.3.2.tar.gz
-	sha256sums = 9130449b6d82d8b81f43be349ac257148fb5d122498e02921d2555cc948de2ea
+	source = python_iterutils-0.3.3.tar.gz::https://files.pythonhosted.org/packages/source/p/python_iterutils/python_iterutils-0.3.3.tar.gz
+	sha256sums = 9fc1c627e6a89bb8316ac2f20f9322a540f826c737367cfddb2903530f2c255a
 
 pkgname = python-iterutils

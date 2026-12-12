@@ -2,7 +2,7 @@
 
 pkgname=python-iterutils
 _name=${pkgname//-/_}
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=1
 epoch=
 pkgdesc="Python another itertools."
@@ -28,7 +28,7 @@ makedepends=(
 options=('!strip' '!debug')
 source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
 noextract=()
-sha256sums=('9130449b6d82d8b81f43be349ac257148fb5d122498e02921d2555cc948de2ea')
+sha256sums=('9fc1c627e6a89bb8316ac2f20f9322a540f826c737367cfddb2903530f2c255a')
 
 build() {
     cd "${srcdir}/${_name}-${pkgver}"
