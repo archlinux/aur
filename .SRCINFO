@@ -1,6 +1,6 @@
 pkgbase = gcannon
 	pkgdesc = TCP HTTP Load generator for linux
-	pkgver = 0.15.0
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://github.com/MDA2AV/gcannon
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = gcannon
 	provides = gcannon
 	conflicts = gcannon
 	options = !strip
-	source = gcannon-0.15.0.tgz::https://github.com/MDA2AV/gcannon/archive/v0.15.0.tar.gz
-	sha256sums = 71c6ecab6afc8d1da363fba7d2bf209993c4f205ae6ffe1a87dc2a251ef7d61a
+	source = gcannon-0.16.0.tgz::https://github.com/MDA2AV/gcannon/archive/v0.16.0.tar.gz
+	sha256sums = 715ae6ef969afed67701be1f0809e1176fe9fd18737e0507d84f18d2b1ac6916
 
 pkgname = gcannon
