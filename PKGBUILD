@@ -7,7 +7,7 @@
 # this file to the AUR (package gkey-config).
 
 pkgname=gkey-config
-pkgver=1.9.0
+pkgver=1.10.0
 pkgrel=1
 pkgdesc="Configuration tool for the gaming keys of Logitech G keyboards (hid-lg-g15)"
 arch=('x86_64')
@@ -22,7 +22,7 @@ optdepends=('polkit: allow LED control from the configuration tool'
 conflicts=('linux-g13-driver' 'linux-g13-driver-git')
 install=gkey-config.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9b96787c0a247f72382a6f9ad8b0033ac59251d75035ca08313a4fcc0923592f')
+sha256sums=('7a3bb175f6d0d718b63fd34d2e936b975e26cf469389b8724a78aef69ea042be')
 
 build() {
     cmake -S "$pkgname-$pkgver" -B build \
