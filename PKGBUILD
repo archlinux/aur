@@ -1,7 +1,7 @@
 # Maintainer: Aki-nyan <aur@catgirl.link>
 
 pkgname=yosys-nightly
-pkgver=20261211_v0.71_232_gbf5b04a45
+pkgver=20261212_v0.71_243_gf67048a5f
 pkgrel=1
 epoch=1
 pkgdesc="Yosys Open SYnthesis Suite, A framework for RTL synthesis"
@@ -17,7 +17,7 @@ conflicts=("yosys" "yosys-git" "python-yosys")
 replaces=("yosys" "yosys-git" "python-yosys")
 provides=("yosys=$(cut -d _ -f 3 <<< "${pkgver}")")
 source=(
-	"yosys::git+https://github.com/YosysHQ/yosys.git#commit=bf5b04a45"
+	"yosys::git+https://github.com/YosysHQ/yosys.git#commit=f67048a5f"
 	"yosys.conf"
 )
 sha256sums=(
