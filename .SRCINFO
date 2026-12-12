@@ -1,0 +1,39 @@
+pkgbase = aegis-bin
+	pkgdesc = GitOps for Docker Compose stacks: the CLI, the host agent and the controller (release binaries)
+	pkgver = 0.2.2
+	pkgrel = 1
+	url = https://github.com/jaoppb/aegis
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	options = !strip
+	options = !debug
+	source = aegis-0.2.2.tar.gz::https://github.com/jaoppb/aegis/archive/v0.2.2.tar.gz
+	sha256sums = 246d8153d40ccbb23278dce4e4b57362692a08bf5d30c625a19a0fec1013f668
+	source_x86_64 = aegis-v0.2.2-x86_64.tar.gz::https://github.com/jaoppb/aegis/releases/download/v0.2.2/aegis-v0.2.2-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 15f1809c2b4e4ffe37030b72d32ec57c9ba1f0b938da883bf272d24c6b854188
+	source_aarch64 = aegis-v0.2.2-aarch64.tar.gz::https://github.com/jaoppb/aegis/releases/download/v0.2.2/aegis-v0.2.2-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 3bdcb8b182aab869fbae67c0e22c151a1f0653e69a8e0ea5a4818a165e1f4b44
+
+pkgname = aegis-bin
+	pkgdesc = Command line to validate, diff, sync and bootstrap GitOps stacks
+	optdepends = docker: aegis bootstrap installs the agent and controller as containers
+	provides = aegis
+	conflicts = aegis
+
+pkgname = aegis-agent-bin
+	pkgdesc = Host agent that converges Docker Compose stacks to the repository
+	depends = git
+	depends = docker
+	depends = docker-compose
+	depends = sops
+	depends = tailscale
+	provides = aegis-agent
+	conflicts = aegis-agent
+
+pkgname = aegis-controller-bin
+	pkgdesc = Controller that fetches the repository and tells the agents what to run
+	depends = git
+	depends = tailscale
+	provides = aegis-controller
+	conflicts = aegis-controller
