@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A fast CLI for compressing and converting images (JPEG, PNG, WebP, AVIF, QOI)"
 
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('988302b5e34834f0774fd126f3f9481c653c9092f299683eeeec1cdd318b330e')
-sha256sums_aarch64=('720efe4ac149bf372f7cfb9fc625b85320b088891d5ebad7744da42fd932b7a0')
+sha256sums_x86_64=('85ae18bb5918bb8b4e2656509a2c55f3b3266dbbdb72e91f90c6e07e9ad2deea')
+sha256sums_aarch64=('a262979999948a8008e0ee4d63322882576e92a39b63d94e8fc6290c692f5fcb')
 
 
 package() {

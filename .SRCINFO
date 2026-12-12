@@ -1,6 +1,6 @@
 pkgbase = primage-bin
 	pkgdesc = A fast CLI for compressing and converting images (JPEG, PNG, WebP, AVIF, QOI)
-	pkgver = 0.2.1
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/imfing/primage
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = primage-bin
 	provides = primage
 	conflicts = primage
 	options = !strip
-	source_x86_64 = primage-x86_64-0.2.1.tgz::https://github.com/imfing/primage/releases/download/v0.2.1/primage-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 988302b5e34834f0774fd126f3f9481c653c9092f299683eeeec1cdd318b330e
-	source_aarch64 = primage-aarch64-0.2.1.tgz::https://github.com/imfing/primage/releases/download/v0.2.1/primage-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 720efe4ac149bf372f7cfb9fc625b85320b088891d5ebad7744da42fd932b7a0
+	source_x86_64 = primage-x86_64-0.3.0.tgz::https://github.com/imfing/primage/releases/download/v0.3.0/primage-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 85ae18bb5918bb8b4e2656509a2c55f3b3266dbbdb72e91f90c6e07e9ad2deea
+	source_aarch64 = primage-aarch64-0.3.0.tgz::https://github.com/imfing/primage/releases/download/v0.3.0/primage-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = a262979999948a8008e0ee4d63322882576e92a39b63d94e8fc6290c692f5fcb
 
 pkgname = primage-bin
