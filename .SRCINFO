@@ -1,7 +1,7 @@
 pkgbase = com.qq.wecom.spark
 	pkgdesc = 企业微信 5.0.13.8035，内置私有 Wine 11.20 的 Linux amd64 适配版
 	pkgver = 5.0.13.8035_8rc12
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/pujx233/wecom-linux
 	arch = x86_64
 	license = custom:wecom
