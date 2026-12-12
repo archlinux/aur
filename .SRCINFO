@@ -1,6 +1,6 @@
 pkgbase = tempest-cli-bin
 	pkgdesc = MCP CLI tool for AI-assisted remote access and automation (official binary)
-	pkgver = 3.18.4
+	pkgver = 3.18.5
 	pkgrel = 1
 	url = https://gotempest.app
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = tempest-cli-bin
 	conflicts = tempest-cli
 	options = !strip
 	options = !debug
-	source_x86_64 = tempest-cli_3.18.4-1_amd64.deb::https://download.gotempest.app/cli/tempest-cli_3.18.4-1_amd64.deb
-	sha256sums_x86_64 = 2f7e71b73303a62ff255f41efcac3bf9997930a8a1fbc1716a735ec7daca0a95
-	source_aarch64 = tempest-cli_3.18.4-1_arm64.deb::https://download.gotempest.app/cli/tempest-cli_3.18.4-1_arm64.deb
-	sha256sums_aarch64 = ff74eef56966b193c9f2fbd9e643827bbead07a7d709d3cd181edbb55934925d
+	source_x86_64 = tempest-cli_3.18.5-1_amd64.deb::https://download.gotempest.app/cli/tempest-cli_3.18.5-1_amd64.deb
+	sha256sums_x86_64 = ab681f260274ec9386ad477cadf8bc70cf91b970eec6612f6823c69017cbead5
+	source_aarch64 = tempest-cli_3.18.5-1_arm64.deb::https://download.gotempest.app/cli/tempest-cli_3.18.5-1_arm64.deb
+	sha256sums_aarch64 = c6ff4576ab8c0682c0e25d9a4b4aa80a48a58fe081a0d39851a62c2242ca023b
 
 pkgname = tempest-cli-bin
