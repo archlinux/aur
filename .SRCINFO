@@ -1,6 +1,6 @@
 pkgbase = open-code-review-bin
 	pkgdesc = Alibaba's open-source AI-powered code review CLI tool
-	pkgver = 1.14.10
+	pkgver = 1.14.12
 	pkgrel = 1
 	url = https://github.com/alibaba/open-code-review
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = open-code-review-bin
 	provides = open-code-review
 	conflicts = ocr
 	conflicts = open-code-review
-	source_x86_64 = open-code-review-bin-1.14.10::https://github.com/alibaba/open-code-review/releases/download/v1.14.10/opencodereview-linux-amd64
-	sha256sums_x86_64 = f9f94d264a238ab76b8034393cfb649dcab5f5cf1f0a9b2a75fbe2e41fd5c00f
+	source_x86_64 = open-code-review-bin-1.14.12::https://github.com/alibaba/open-code-review/releases/download/v1.14.12/opencodereview-linux-amd64
+	sha256sums_x86_64 = 233f436d90f22e5e38e01a5dc62f61516f34285a887de696253ebdff3475731f
 
 pkgname = open-code-review-bin
