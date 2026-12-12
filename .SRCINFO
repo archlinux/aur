@@ -1,6 +1,6 @@
 pkgbase = zot-agent-bin
 	pkgdesc = Lightweight coding agent harness
-	pkgver = 0.5.1
+	pkgver = 0.5.5
 	pkgrel = 1
 	url = https://github.com/patriceckhart/zot
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = zot-agent-bin
 	conflicts = zot-agent
 	conflicts = zot
 	options = !debug
-	source_x86_64 = zot-agent-bin-0.5.1-x86_64.tar.gz::https://github.com/patriceckhart/zot/releases/download/v0.5.1/zot_0.5.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = 8eb3c40d3d5cbe7130b32f5eca66c6ce5086ba4c2688cf7a2fef69d29b02fdcb
-	source_aarch64 = zot-agent-bin-0.5.1-aarch64.tar.gz::https://github.com/patriceckhart/zot/releases/download/v0.5.1/zot_0.5.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = 48339e8926db60a9ee082cc0cf5e75cca3474cf940acfcde8f0988be8994ca12
+	source_x86_64 = zot-agent-bin-0.5.5-x86_64.tar.gz::https://github.com/patriceckhart/zot/releases/download/v0.5.5/zot_0.5.5_linux_amd64.tar.gz
+	sha256sums_x86_64 = 8cf8162b22f5b75f7210dd3e0c664d71925af04fe34c5b20fbbb5bc6e77a13c6
+	source_aarch64 = zot-agent-bin-0.5.5-aarch64.tar.gz::https://github.com/patriceckhart/zot/releases/download/v0.5.5/zot_0.5.5_linux_arm64.tar.gz
+	sha256sums_aarch64 = 14346a4a200fc4397c81039d3257d6df00348d3dbef71cda9abeb1c940891022
 
 pkgname = zot-agent-bin
