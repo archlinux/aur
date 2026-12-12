@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=profileplyr
-_pkgver=1.28.3
+_pkgver=1.30.0
 pkgname=r-${_pkgname,,}
-pkgver=1.28.3
+pkgver=1.30.0
 pkgrel=1
 pkgdesc='Visualization and annotation of read signal over genomic ranges with profileplyr'
 arch=('any')
@@ -56,7 +56,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('0403609d812ffa285c5b11406764fc72bb9e89428181b6815eb29b9097006de3')
+sha256sums=('10b23b4c1b5128d529d3a10d6057915762eaceb02a195f56fd396fe83d24a6a9')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
