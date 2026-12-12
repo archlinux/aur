@@ -1,6 +1,6 @@
 pkgbase = flare
 	pkgdesc = Chat with your friends on Signal
-	pkgver = 0.23.0
+	pkgver = 0.23.1
 	pkgrel = 1
 	url = https://gitlab.com/schmiddi-on-mobile/flare
 	arch = i686
@@ -21,7 +21,7 @@ pkgbase = flare
 	optdepends = feedbackd: for vibrating notifications
 	optdepends = libspelling: for spell-checking support
 	options = !lto
-	source = https://gitlab.com/schmiddi-on-mobile/flare/-/archive/0.23.0/flare-0.23.0.tar.gz
-	sha256sums = 9939399d90dce0303568653004d416c3ed79e258e48c554eb5239703db056202
+	source = https://gitlab.com/schmiddi-on-mobile/flare/-/archive/0.23.1/flare-0.23.1.tar.gz
+	sha256sums = 0fc8a1d875805526213cbcad9cc1370c68e32c2b6408798bf215a0b3873f01a5
 
 pkgname = flare
