@@ -10,8 +10,8 @@
 # Maintainer: Kordian Bruck <k@bruck.me>
 
 pkgname=android-studio
-pkgver=2026.2.2.11
-_vername="rabbit2-patch3"
+pkgver=2026.2.3.6
+_vername="rabbit3"
 pkgrel=1
 pkgdesc="The official Android IDE (Stable branch)"
 arch=('x86_64')
@@ -29,7 +29,7 @@ options=('!strip')
 source=("https://dl.google.com/dl/android/studio/ide-zips/$pkgver/android-studio-$_vername-linux.tar.gz"
         "$pkgname.desktop"
         "license.html")
-b2sums=('42fc708a382878452a5803bd19730d24d07ae85e2653734512ff0b9bdd3d51be31ac461fbd4d32f3a285db4952092cd77e217b4c1f1d7223e1de98ebcd30dba3'
+b2sums=('92d415b3b483ff06e48eeccdf90e7cd624b32fcd7c6a12e7a6e6a451ee38e0397a743b0b8e530e5c6ff8ad0c20b623ef0a54fd28f01b6c8cdd94a54a6ff82e9a'
         '0b978b7fdbcd277cf432080572b141a760ad169984c9cb09f11c6f3ca0be807483545685c86853329bc4622bf516c7a668148bd25ada906fa7289bb9a7c7ccf8'
         '43b288fb81656cd72826a52620e41fbd0daa65d37246cb5b7dbff9c326022eabf18344513517b16134b557d6ae86535f44f863ebd06d6fe0410f92117c1a8c67')
 
