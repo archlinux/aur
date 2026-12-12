@@ -2,7 +2,7 @@
 
 pkgname=metavr-bin
 _pkgname=metavr
-pkgver=1.11.0.60.18
+pkgver=1.12.0.48.6
 pkgrel=1
 pkgdesc='Meta VR CLI (formerly hzdb): Quest device management, app installs, logs, profiling, Store uploads and an MCP server'
 arch=(x86_64)
@@ -14,15 +14,15 @@ optdepends=('android-udev: udev rules that give your user USB access to a Quest'
             'meta-xr-simulator-bin: XR Simulator for Linux, for `metavr xrsim` (alpha 207; metavr asks for 209+)')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
-# Already stripped, and 88 MB: stripping again or splitting debug info gains nothing.
+# Already stripped, and about 100 MB: stripping again or splitting debug info gains nothing.
 options=(!strip !debug)
 # Each build has its own CDN id. To update, read version, url and sha256 from the
 # Linux x86_64 feed: https://www.oculus.com/binary-info/26339444969052064/latest/
 # (the same values npm's @meta-quest/metavr bakes into download.js).
-_binid=29416069234722940
+_binid=29514068244923038
 source=("$_pkgname-$pkgver.zip::https://securecdn.oculus.com/binaries/download/?id=$_binid"
         LICENSE)
-sha256sums=('2cee58e9f90ffa37c6718e4d56b750dc08fd4a0e65cc63a38a91ae69c9191569'
+sha256sums=('c667d4e064b60667ec875183e819c319e2561d48d7c792593fb47dba003dc201'
             '411a1f6015eccf621d17803aac96342fa79302b17378790a8e2c323fc1a9d7df')
 
 package() {
