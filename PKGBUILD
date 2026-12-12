@@ -4,8 +4,8 @@
 
 pkgname=room-arranger
 _pkgname=rooarr
-pkgver=11.3.0
-pkgrel=2
+pkgver=12.0.0
+pkgrel=1
 pkgdesc="3D room / apartment / floor planner with simple user interface."
 arch=('x86_64')
 license=('custom')
@@ -15,7 +15,7 @@ options=('!strip' '!debug')
 source=("https://f000.backblazeb2.com/file/rooarr/rooarr${pkgver//./}-linux64.tar.gz"
         "${_pkgname}_run.sh"
         "${pkgname//-/}.desktop")
-sha512sums=('65371fde9f55b8c41064ed2cf3bc27de12daa9f56c938253190f8f03889d8a5687dbc9147300038d2bd2c3b5196d76366fee4fafd2e716c795e716d472e926df'
+sha512sums=('3509b82f378a4171c49dd2dd4719aced986c48f25e3e9968afedffb1e21bf7bdaae8d737f106da61c3a5869ea8fce75f4be8d9971fa04ef689cd5935d5b93f3a'
             '4fb685442c7527ae8494cc700c6e06dd37cdf1e21d3beb1b2479e98840329b612ec8ffb2f6b5e8e43a7cfda57800b2aee2b8bf0e1608f5fb510f68558be19663'
             '73799a47527485f0b2102ee1eba33ad8e86bf3b269697588390064467323e4ed44fc49d8b6a18b113d0a62ddf81178e8b0dbca2f321d4c52016ee2d8afeb165d')
 
