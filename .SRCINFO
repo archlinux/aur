@@ -1,6 +1,6 @@
 pkgbase = r-psichomics
 	pkgdesc = Graphical Interface for Alternative Splicing Quantification, Analysis and Visualisation
-	pkgver = 1.38.1
+	pkgver = 1.40.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/psichomics
 	arch = x86_64
@@ -49,7 +49,7 @@ pkgbase = r-psichomics
 	optdepends = r-rstudioapi
 	optdepends = r-spelling
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/psichomics_1.38.1.tar.gz
-	sha256sums = 8d3c1a98a9661b65153b6fa285a10268b74cab0fd71c59838433fe0a96e51bde
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/psichomics_1.40.0.tar.gz
+	sha256sums = 457ccf45c2a93fd647c126720b3ead3b5f34c30f604ef53d024ea56241c012f2
 
 pkgname = r-psichomics
