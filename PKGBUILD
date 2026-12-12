@@ -6,7 +6,7 @@ _appname=${_gitname,,}
 pkgname=${_appname}-bin
 pkgdesc="Free, open-source desktop Git client with visual history, GitHub workflows, conflict resolution, secret scanning and optional AI-assisted commits"
 
-pkgver=3.4.0
+pkgver=3.4.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,9 +30,9 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${pkgver}-${_barch[0]}.deb")
-sha256sums=('c11d3f663d9dfcb94df90026db798b864d45beaada12ac939ce09ae3f3e5366f'
+sha256sums=('cdba3e5c46d974d091e0204b2d0ef14f0d1f60e224ef68c08a811882ab7ec977'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('0791ad9c1c17cd749dbc3a37e6fc3b10ee67e60f118bd171b971375ffdcde6a6')
+sha256sums_x86_64=('f124d06f00e41d108de95a8863c0391240c954fb4f3b16e7987b582a4f50c6cd')
 
 
 package() {
