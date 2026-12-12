@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 pkgname=ghidra-extension-kuna-bin
 _pkgname=kuna
-pkgver=1.1016 # renovate: datasource=github-releases depName=Noelo-Lab/kuna
+pkgver=1.1018 # renovate: datasource=github-releases depName=Noelo-Lab/kuna
 # Ghidra release the extension zip is built against; it is part of the asset name
 _ghidraver=12.1.2
 pkgrel=1
@@ -16,7 +16,7 @@ options=('!strip')
 source=("${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-KunaDecompiler-ghidra_${_ghidraver}.zip"
   "${_pkgname}-${pkgver}-LICENSE::${url}/raw/v${pkgver}/LICENSE"
   "${_pkgname}-${pkgver}-NOTICE::${url}/raw/v${pkgver}/NOTICE")
-sha256sums=('4e9b6172bd6279e98ef811272809071ba7afaa846570e7b00969915d2a8bdafc'
+sha256sums=('5f0e65bcaa1f96d6e795222b1f765d9d663cebd9dc03152b5f8971aadbc6592c'
             'c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4'
             'dc86cac2cd13817e36076dde7db74f9400daaab0369b6e7365dde1ca2c583daf')
 
