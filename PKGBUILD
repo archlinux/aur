@@ -1,6 +1,6 @@
 # Maintainer: Max Berggren <maxberggren@gmail.com>
 pkgname=jotite
-pkgver=2.6.1
+pkgver=2.6.2
 pkgrel=1
 pkgdesc="A lightweight, fun, distraction-free markdown note-taking app with live markdown rendering"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('gjs' 'gtk4' 'libadwaita' 'fontconfig')
 install=jotite.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('8393fcbf67e19918ce78c7428e399a83226699b7fa2bf5554268d43a52ef3f2d')
+sha256sums=('c73583db3dd0689ded30809c9f7b6c7108877641270ed7f55bb5ebb7324954b9')
 
 package() {
     cd "$srcdir/$pkgname-$pkgver"
