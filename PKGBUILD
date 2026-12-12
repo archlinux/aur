@@ -1,4 +1,5 @@
-# Maintainer:  Vitalii Kuzhdin <vitaliikuzhdin@gmail.com>
+# Maintainer: kobe koto <k at koto dot cc>
+# Contributor:  Vitalii Kuzhdin <vitaliikuzhdin@gmail.com>
 
 _pkgname="ksud"
 pkgname="${_pkgname}-bin"
