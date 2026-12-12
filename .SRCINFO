@@ -1,6 +1,6 @@
 pkgbase = digcrawl-bin
 	pkgdesc = Local-first content crawler for AI agents
-	pkgver = 1.0.6
+	pkgver = 1.0.7
 	pkgrel = 1
 	url = https://github.com/originaleric/digcrawl
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = digcrawl-bin
 	provides = digcrawl
 	conflicts = digcrawl
 	options = !debug
-	source_x86_64 = digcrawl-bin-1.0.6-x86_64.tar.gz::https://github.com/originaleric/digcrawl/releases/download/v1.0.6/digcrawl_1.0.6_linux_amd64.tar.gz
-	sha256sums_x86_64 = f6b3b6226577d7da63ff75ae5c3fffa1e0ebbb6077ad719e9f9fb37689353548
-	source_aarch64 = digcrawl-bin-1.0.6-aarch64.tar.gz::https://github.com/originaleric/digcrawl/releases/download/v1.0.6/digcrawl_1.0.6_linux_arm64.tar.gz
-	sha256sums_aarch64 = 2e206ead503c16914e3cac764d3bd68e53aa4e9aafcfba991071635f69a47fe2
+	source_x86_64 = digcrawl-bin-1.0.7-x86_64.tar.gz::https://github.com/originaleric/digcrawl/releases/download/v1.0.7/digcrawl_1.0.7_linux_amd64.tar.gz
+	sha256sums_x86_64 = b2b4c758462f4d841dff45bc7bd3ab395be571854f09f1907634d42a7011adad
+	source_aarch64 = digcrawl-bin-1.0.7-aarch64.tar.gz::https://github.com/originaleric/digcrawl/releases/download/v1.0.7/digcrawl_1.0.7_linux_arm64.tar.gz
+	sha256sums_aarch64 = 073adf2d0802f2921140c10b3af9e76a38d2e11bda1f10fca8acd10844269401
 
 pkgname = digcrawl-bin
