@@ -1,8 +1,8 @@
 # Maintainer: AkusenArcade <akudesyn@gmail.com>
 
 pkgname=bioma-shell
-_tag=v1.0.0-beta.88
-pkgver=1.0.0beta88
+_tag=v1.0.0-beta.89
+pkgver=1.0.0beta89
 pkgrel=1
 pkgdesc="Desktop shell for niri, Hyprland and Umbriel: living surfaces rather than a bar"
 arch=('x86_64' 'aarch64')
@@ -19,7 +19,7 @@ depends=(
     # the version this release was made against, within the same minor series.
     # Never an exact pin: AUR helpers install a rebuilt dependency in its own
     # transaction, and an exact pin on the installed shell refuses it.
-    'genoma>=0.1.29'
+    'genoma>=0.1.31'
     'genoma<0.2.0'
     'python'
     # The calendar's recurrences, and the feed addresses it keeps in the
@@ -115,7 +115,7 @@ install=bioma-shell.install
 # but one switched off here must not come back with the next update.
 backup=('etc/xdg/autostart/bioma.desktop')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('66d770b11fade7e3d9041dbf591cbcab5513af7bb5f015b3a53a81a0cad30efe')
+sha256sums=('32b4c273aa010958f830b8d0c33c99c6075957bd2c58710355edc94382210fd7')
 
 _srcdir() {
     printf '%s/Bioma-%s' "$srcdir" "${_tag#v}"
