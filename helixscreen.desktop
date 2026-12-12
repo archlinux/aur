@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=HelixScreen
+GenericName=3D Printer Control
+Comment=Control a Klipper 3D printer
+Exec=helixscreen
+Icon=helixscreen
+Terminal=false
+Categories=Utility;
+StartupWMClass=helix-screen
