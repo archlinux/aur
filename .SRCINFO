@@ -14,7 +14,6 @@ pkgbase = compiledb
 	depends = python
 	depends = python-click
 	depends = python-bashlex
-	depends = python-shutilwhich
 	replaces = compiledb-generator
 	source = https://github.com/nickdiego/compiledb/releases/download/0.10.7/compiledb-0.10.7.tar.gz
 	sha256sums = 97752d8810b6977654a11a22cdc41bf6b71473bcdb5da312bc135f36d6af8271

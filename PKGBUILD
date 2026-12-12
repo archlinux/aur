@@ -21,7 +21,6 @@ depends=(
     "python-click"
     # AUR dependencies
     "python-bashlex"
-    "python-shutilwhich"
 )
 makedepends=(
     "python-build"
