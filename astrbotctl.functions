@@ -128,11 +128,11 @@ _write_upserted_conf() {
         while IFS= read -r line || [ -n "$line" ]; do
             if [[ "$line" == "$key="* ]]; then
                 if [ "$found" -eq 0 ]; then
-                    printf '%s="%s"\n' "$key" "$escaped" || return $?
+                    printf '%s="%s"\n' "$key" "$escaped" || return
                     found=1
                 fi
             else
-                printf '%s\n' "$line" || return $?
+                printf '%s\n' "$line" || return
             fi
         done <"$path" || return $?
     fi
@@ -174,7 +174,7 @@ _restore_instance_config_baseline() {
     for key in $keys; do
         unset "$key" || return $?
         if [[ ${_ASTRBOT_CONFIG_BASELINE[$key]+present} ]]; then
-            printf -v "$key" '%s' "${_ASTRBOT_CONFIG_BASELINE[$key]}" || return $?
+            printf -v "$key" '%s' "${_ASTRBOT_CONFIG_BASELINE[$key]}" || return
         fi
     done
     return 0
@@ -328,9 +328,9 @@ _write_runtime_env() {
         ASTRBOT_SSL_ENABLE ASTRBOT_SSL_CERT ASTRBOT_SSL_KEY ASTRBOT_SSL_CA_CERTS
         http_proxy https_proxy no_proxy"
     for var in $vars; do
-        printf '%s=%q\n' "$var" "${!var-}" || return $?
+        printf '%s=%q\n' "$var" "${!var-}" || return
     done
-    printf 'VIRTUAL_ENV=%q\nPATH=%q\n' "$UV_PROJECT_ENVIRONMENT" "$UV_PROJECT_ENVIRONMENT/bin:$PATH" || return $?
+    printf 'VIRTUAL_ENV=%q\nPATH=%q\n' "$UV_PROJECT_ENVIRONMENT" "$UV_PROJECT_ENVIRONMENT/bin:$PATH" || return
     return 0
 }
 

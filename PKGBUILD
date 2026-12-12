@@ -3,7 +3,7 @@
 pkgname=astrbot-git
 _pkgname=astrbot
 _srcname=AstrBot
-pkgver=4.29.0.beta.1.r6.g9d4f52346
+pkgver=4.30.4.r26.ge49716550
 pkgrel=1
 
 pkgver() {
@@ -42,11 +42,11 @@ source=(
 )
 
 sha256sums=('SKIP'
-    '51e1c989e1039c84f7b1c89d48e1baa68e71b9e732ea6001e86061ff2453f277'
-    'cddeed1472636290b18062b2f604a93a54592a91be810b0276460d14bf08d357'
+    '1447237e72553a161978e9842a498d56345c671b284db9dc482bfbe541c78a93'
+    '8ace9ba6f96ff5883d256f4ef76b9aa6ab77cd11f4819f6cd616255ca0d5bc5a'
     '30d88bd2ade1ac0963e8c09721dbfc5c0fa72c0a1d6ec71ef04824dbe06a5372'
     '3e957409c2386f1730a1c4aac174a5a2390bf430646f0af752a750199df19e5f'
-    'd5081794e8b9bdf1330a4227c9b8aa492c15a88bef930afac4301006ed703663')
+    'e6578fa3b374308bf906a2a821895ca3eb20072641b75ce5b8beb6a0fd661220')
 
 install=astrbot-git.install
 
@@ -55,8 +55,8 @@ prepare() {
     cd "$srcdir/$_srcname" || return 1
 
     local target="astrbot/dashboard/server.py"
-    local preimage_hash="728780b66a7a154694461d968c30dbcc5c034991b83796b70a547d3073a5be89"
-    local postimage_hash="0d7a205df0854dbacef3efc8b2308028f30e40bd7666b1f75e9e558908a76845"
+    local preimage_hash="735e4a88a2462cd83458656126f1bb1016008b91044932797a471191403f857f"
+    local postimage_hash="cf4b73914eb4079d150e834cfb1cbda1d80a224fb3979203e46d931c1041cd90"
     local observed_hash
 
     _dashboard_credentials_hash() {

@@ -332,7 +332,7 @@ certbot)
         domain_args+=(-d "$domain")
     done
 
-    ss -lntH "( sport = :80 )" 2>/dev/null | grep -q . && {
+    ss -lntH "( sport = :80 )" 2>/dev/null | grep . >/dev/null && {
         echo "❌ Error: Port 80 is in use. Stop the process using it, then retry." >&2
         exit 1
     }

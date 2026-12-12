@@ -1,6 +1,6 @@
 pkgbase = astrbot-git
 	pkgdesc = Agentic IM Chatbot infrastructure with systemd multi-instance support
-	pkgver = 4.29.0.beta.1.r6.g9d4f52346
+	pkgver = 4.30.4.r26.ge49716550
 	pkgrel = 1
 	url = https://github.com/AstrBotDevs/AstrBot
 	install = astrbot-git.install
@@ -21,10 +21,10 @@ pkgbase = astrbot-git
 	source = tmpl.conf
 	source = no-dashboard-password-in-startup-log.patch
 	sha256sums = SKIP
-	sha256sums = 51e1c989e1039c84f7b1c89d48e1baa68e71b9e732ea6001e86061ff2453f277
-	sha256sums = cddeed1472636290b18062b2f604a93a54592a91be810b0276460d14bf08d357
+	sha256sums = 1447237e72553a161978e9842a498d56345c671b284db9dc482bfbe541c78a93
+	sha256sums = 8ace9ba6f96ff5883d256f4ef76b9aa6ab77cd11f4819f6cd616255ca0d5bc5a
 	sha256sums = 30d88bd2ade1ac0963e8c09721dbfc5c0fa72c0a1d6ec71ef04824dbe06a5372
 	sha256sums = 3e957409c2386f1730a1c4aac174a5a2390bf430646f0af752a750199df19e5f
-	sha256sums = d5081794e8b9bdf1330a4227c9b8aa492c15a88bef930afac4301006ed703663
+	sha256sums = e6578fa3b374308bf906a2a821895ca3eb20072641b75ce5b8beb6a0fd661220
 
 pkgname = astrbot-git
