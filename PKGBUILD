@@ -1,6 +1,6 @@
 # Maintainer: Tim Culverhouse <tim@timculverhouse.com>
 pkgname=monstar-bin
-pkgver=1.4.1
+pkgver=1.5.0
 pkgrel=1
 pkgdesc="wayland terminal based on libghostty"
 arch=('x86_64' 'aarch64')
@@ -25,11 +25,11 @@ optdepends=(
   'xdg-desktop-portal: open links and files through a desktop portal'
   'xdg-utils: open links when a desktop portal is unavailable'
 )
-_release="https://github.com/rockorager/monstar/releases/download/v1.4.1"
-source_x86_64=("monstar-1.4.1-x86_64-linux.tar.gz::${_release}/monstar-1.4.1-x86_64-linux.tar.gz")
-source_aarch64=("monstar-1.4.1-aarch64-linux.tar.gz::${_release}/monstar-1.4.1-aarch64-linux.tar.gz")
-sha256sums_x86_64=('76869601b8243ddc088c83a801bdc2d7d2b488ae3ea439a494c84ca64ea44c86')
-sha256sums_aarch64=('7f25f4ac0a0ccfeecc0b1043e2bba6e64280187bc344620a223db82bfe436506')
+_release="https://github.com/rockorager/monstar/releases/download/v1.5.0"
+source_x86_64=("monstar-1.5.0-x86_64-linux.tar.gz::${_release}/monstar-1.5.0-x86_64-linux.tar.gz")
+source_aarch64=("monstar-1.5.0-aarch64-linux.tar.gz::${_release}/monstar-1.5.0-aarch64-linux.tar.gz")
+sha256sums_x86_64=('6347fc4f00e1d3e9d9b36d24812faad1972b78949d4e580754c61408f7a16c0a')
+sha256sums_aarch64=('ec4802666c782f3bad46a91fd7e7c00dd57a20a219b7c3ef9bf094608e2c6797')
 
 build() {
   :
