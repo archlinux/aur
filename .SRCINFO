@@ -1,0 +1,19 @@
+pkgbase = mz-nf610-dkms
+	pkgdesc = Linux drivers and userspace tools for the Sony MZ-NF610 NetMD recorder (DKMS kernel modules + netmd-ctl)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/sagaciouszu/mz-nf610-driver
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0-only
+	makedepends = gcc
+	makedepends = make
+	makedepends = pkgconf
+	depends = dkms
+	depends = libusb
+	depends = libgcrypt
+	backup = etc/udev/rules.d/99-netmd.rules
+	source = mz-nf610-dkms-0.1.0.tar.gz::https://github.com/sagaciouszu/mz-nf610-driver/releases/download/v0.1.0/mz-nf610-driver-0.1.0.tar.gz
+	sha256sums = ca3ef8560fb2f0d6ab8f6b242919c6452fc49749201554aaa86a201f9e72f489
+
+pkgname = mz-nf610-dkms
