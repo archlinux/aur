@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=nautilus-custom-icon-name
-pkgver=0.6.3
-pkgrel=3
+pkgver=0.6.4
+pkgrel=1
 pkgdesc="A Nautilus-python extension that enables setting custom folder icons using a theme-aware icon name"
 arch=('any')
 url="https://gitlab.com/benleppke/nautilus-custom-icon-name"
@@ -19,7 +19,7 @@ optdepends=(
   'papirus-folder-icons: extra folder icons for the Papirus theme'
 )
 source=("$url/-/archive/v$pkgver/$pkgname-v$pkgver.tar.gz")
-sha256sums=('e5b9c623ac265e28c3b8f09438c41965d34fe8b226905dae7ba6ef69c10afed8')
+sha256sums=('c23d48a33f2a960dad99ba53cec868c868543ad5bf4fb4cdfd7d52df5fb0edc0')
 
 package() {
   cd "$pkgname-v$pkgver"
