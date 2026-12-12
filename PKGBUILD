@@ -1,8 +1,8 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=cronopete-bin
-pkgver=5.2.1
-pkgrel=2
+pkgver=5.3.0
+pkgrel=1
 pkgdesc="A graphical backup utility based on Apple Time Machine idea."
 arch=('x86_64')
 url="https://www.rastersoft.com/programas/cronopete.html"
@@ -16,7 +16,7 @@ conflicts=('cronopete')
 depends=('dconf' 'gcc-libs' 'gtk3' 'hicolor-icon-theme' 'libayatana-appindicator' 'libgee' 'libnotify' 'rsync' 'sshpass' 'udisks2')
 options=('!strip' '!debug')
 source=("cronopete-${pkgver}-1-x86_64.pkg.tar.zst::https://www.rastersoft.com/descargas/cronopete/cronopete-${pkgver}-1-x86_64.pkg.tar.zst")
-sha256sums=('cd614a85ad93ffff7ff5944119f5e2bf3f6ecd54a30f6f41649f8118442905d1')
+sha256sums=('40d4a2df1913413a9a04d593e1d758306658cbbbaf12985fa477a9717f352c70')
 
 latestver() {
   # The Arch download link is the version source rather than the page's own
