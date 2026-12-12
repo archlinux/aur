@@ -1,0 +1,6 @@
+*.deb
+*.deb.asc
+src/
+pkg/
+*.pkg.tar.*
+*.log
