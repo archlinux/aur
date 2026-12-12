@@ -8,7 +8,7 @@ url='https://sr.ht/~yukikoo/dane_without_root/'
 license=(AGPL-3.0-or-later)
 validpgpkeys=('FB798BFB115895C9C95900649C2B29DD4A62ED27')
 source=("git+https://git.sr.ht/~yukikoo/dane_without_root#tag=dnssec-${pkgver}?signed")
-sha256sums=('e6d33f643569080addb02060613f6047c3ae6499b3cc9f1aeddc3fb6812c87af')
+sha256sums=('022893c13a53249fee52ab36d4cec14ce240b551a4519aa7218d8edf8d114d60')
 
 package() {
   cp -R "${srcdir}/dane_without_root/dnssec_keys/usr/" "${pkgdir}"
