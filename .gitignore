@@ -1,4 +1,4 @@
 *.deb
-*.pkg.tar.zst
+*.pkg.tar.*
 pkg/
 src/

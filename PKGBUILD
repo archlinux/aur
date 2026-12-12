@@ -1,27 +1,78 @@
-# Maintainer: petrouil
+# Maintainer: spl1ce0
+# Contributor: petrouil
+
+# Upstream update feed (provides latest version and commit hash):
+#   https://api2.cursor.sh/updates/api/update/linux-x64/sand/0.0.0/00000000-0000-0000-0000-000000000000/stable
+
 pkgname=grok-bot
-pkgver=0.20.0
+pkgver=1.11.2
 pkgrel=1
+_commit=fbd6f860e21a4bbff413c1768682f7b80d35cee2
 pkgdesc='Grok Bot desktop agent'
 arch=('x86_64')
 url='https://cursor.com'
-license=('custom')
-depends=('gtk3' 'libnotify' 'nss' 'libxss' 'libxtst' 'xdg-utils' 'at-spi2-core' 'util-linux-libs' 'libsecret')
-optdepends=('libappindicator-gtk3: tray support')
-makedepends=('dpkg')
-options=('!strip')
-source=("${pkgname}_${pkgver}.deb::https://downloads.cursor.com/grokbot/stable/ca2c2b6f79b6130a4822d8189711b0f79f9d4661/linux/x64/Grok_Bot_${pkgver}.deb")
-sha256sums=('67a6eb6164ab233a5c5d4d50665efada2cbaae9f22efade85e934a65fdfbb20d')
-
-prepare() {
-    rm -rf "${srcdir}/deb"
-    dpkg-deb -x "${pkgname}_${pkgver}.deb" "${srcdir}/deb"
-}
+license=('LicenseRef-Proprietary')
+depends=(
+    'alsa-lib'
+    'at-spi2-core'
+    'gtk3'
+    'hicolor-icon-theme'
+    'libdrm'
+    'libnotify'
+    'libsecret'
+    'libxkbcommon'
+    'libxss'
+    'libxtst'
+    'mesa'
+    'nss'
+    'util-linux-libs'
+    'xdg-utils'
+)
+optdepends=(
+    'apparmor: load the shipped userns profile'
+    'libappindicator: system tray icon support'
+)
+provides=('sand')
+conflicts=(
+    'sand'
+    'grok-bot-bin'
+    'grok-bot-cursor'
+    'grok-bot-desktop'
+    'grok-bot-desktop-bin'
+    'grokbot-linux-port'
+    'grokbot-linux-port-bin'
+)
+options=('!strip' '!debug')
+source=(
+    "${pkgname}_${pkgver}_amd64.deb::https://downloads.cursor.com/grokbot/stable/${_commit}/linux/x64/${pkgname}_${pkgver}_amd64.deb"
+    'grok-bot.sh'
+)
+noextract=("${pkgname}_${pkgver}_amd64.deb")
+sha256sums=('2430aee53ebcf1460f7c346d87221b5ca880952f4896cea97cca6758d82b59f2'
+            'b7de857d8eba06cb9c71ac38ec0032beefac0956b405f2c7be88cecf0cf5c1fa')
 
 package() {
-    cp -a "${srcdir}/deb/." "${pkgdir}/"
-    install -Dm644 "${srcdir}/deb/usr/share/icons/hicolor/1024x1024/apps/grok-bot.png" \
-        "${pkgdir}/usr/share/icons/hicolor/512x512/apps/grok-bot.png"
+    bsdtar -O -xf "${srcdir}/${pkgname}_${pkgver}_amd64.deb" data.tar.xz \
+        | bsdtar -C "${pkgdir}" -xJf -
+
+    # Install launcher wrapper (Debian postinst uses update-alternatives)
+    install -Dm755 "${srcdir}/grok-bot.sh" "${pkgdir}/usr/bin/grok-bot"
+    ln -s grok-bot "${pkgdir}/usr/bin/sand"
+
+    # Install bundled AppArmor profile (Debian postinst copies it to /etc/apparmor.d)
+    install -Dm644 "${pkgdir}/opt/Grok Bot/resources/apparmor-profile" \
+        "${pkgdir}/etc/apparmor.d/grok-bot"
+
+    # Install bundled Electron/Chromium licenses
+    install -Dm644 "${pkgdir}/opt/Grok Bot/LICENSE.electron.txt" \
+        "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.electron.txt"
+    install -Dm644 "${pkgdir}/opt/Grok Bot/LICENSES.chromium.html" \
+        "${pkgdir}/usr/share/licenses/${pkgname}/LICENSES.chromium.html"
+
+    # Remove Debian-specific changelog directory
+    rm -rf "${pkgdir}/usr/share/doc"
+
+    # SUID chrome-sandbox is only needed when unprivileged user namespaces are unavailable
     if ! { [[ -L /proc/self/ns/user ]] && unshare --user true; }; then
         chmod 4755 "${pkgdir}/opt/Grok Bot/chrome-sandbox"
     fi
