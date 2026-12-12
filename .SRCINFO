@@ -1,6 +1,6 @@
 pkgbase = fenriz-bar-bin
 	pkgdesc = Status bar for Wayland compositors (Binary Release)
-	pkgver = 0.1.22
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/zackb/fenriz
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = fenriz-bar-bin
 	provides = fenriz-bar
 	conflicts = fenriz-bar
 	conflicts = fenriz-bar-git
-	source = https://github.com/zackb/fenriz/releases/download/v0.1.22/fenriz-bar-0.1.22.tar.gz
-	sha256sums = 596d77526d120128ff2fe4bc36cd8c394e8264d1ad15289ed0a34111d320445c
+	source = https://github.com/zackb/fenriz/releases/download/v0.2.0/fenriz-bar-0.2.0.tar.gz
+	sha256sums = c9d6e5798c312700812ee63719bf762aca5232135eb92a01f2afef71d0dd14ba
 
 pkgname = fenriz-bar-bin
