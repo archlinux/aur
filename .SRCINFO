@@ -1,6 +1,6 @@
 pkgbase = r-meal
 	pkgdesc = Perform methylation analysis
-	pkgver = 1.42.0
+	pkgver = 1.43.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/MEAL
 	arch = any
@@ -31,7 +31,7 @@ pkgbase = r-meal
 	optdepends = r-minfidata
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/MEAL_1.42.0.tar.gz
-	sha256sums = e0c30514f95bc7c321b70c837169a5cac28f9c8196eda271e92166b2849a545f
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/MEAL_1.43.0.tar.gz
+	sha256sums = caa0edff19b4a964cb2683ffea73a3fe29d49331ff719ec8370795dc1da57a82
 
 pkgname = r-meal
