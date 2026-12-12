@@ -1,8 +1,10 @@
 # Maintainer: Nguyen Hong Hiep <syaorancode@gmail.com>
 
+# pkgver and the checksums are filled in by the release workflow's `aur` job;
+# the values here are placeholders and lag behind the AUR.
 pkgname=jotty-git
 _pkgname=jotty
-pkgver=2.5.0.r0.g25a8ef6
+pkgver=2.6.0.r0.g9766cd4
 pkgrel=1
 pkgdesc='An opinionated, Wayland-native terminal emulator that supports both CPU and GPU renderer'
 arch=('x86_64' 'aarch64')
