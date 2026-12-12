@@ -1,7 +1,7 @@
 # Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
 
 pkgname=azion-cli
-pkgver=4.28.0
+pkgver=4.29.0
 pkgrel=1
 pkgdesc="Efficient creation and management of applications on Azion Edge Platform"
 arch=(x86_64 aarch64 i686 armv7h)
@@ -10,7 +10,7 @@ license=(MIT)
 depends=(glibc)
 makedepends=(go)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha256sums=('b9b8a8b85e09a6ae91642fc3f243c1b7556e695bedc47ca09393edab87fbf503')
+sha256sums=('a61e123fb3a9d700de134dd7fdab5792d70006f4d3f4814b51f299face6a9463')
 
 prepare() {
     export GOPATH="$srcdir"
