@@ -1,6 +1,6 @@
 pkgbase = r-cafe
 	pkgdesc = Chromosmal Aberrations Finder in Expression data
-	pkgver = 1.48.0
+	pkgver = 1.50.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/CAFE
 	arch = any
@@ -19,7 +19,7 @@ pkgbase = r-cafe
 	optdepends = r-biocgenerics
 	optdepends = r-biocstyle
 	optdepends = r-runit
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/CAFE_1.48.0.tar.gz
-	sha256sums = 74cf0fb0502d1f4921269b7b46caeb120464f8fa7639ecab9917f1cc435b55b9
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/CAFE_1.50.0.tar.gz
+	sha256sums = 8a2aa237747fa3fb505c99271e79aaddae256423ec3435b8f811d235dfdf9a44
 
 pkgname = r-cafe
