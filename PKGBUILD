@@ -17,7 +17,7 @@
 # ELECTRON_RUN_AS_NODE。
 
 pkgname=dsh-desktop-linux-bin
-pkgver=0.2.3alpha.4
+pkgver=0.3.0alpha.1
 pkgrel=1
 pkgdesc='Official DeepSeek Harness desktop packaging ported to Linux (prebuilt)'
 arch=('x86_64')
@@ -43,15 +43,15 @@ conflicts=('deepseek-harness-desktop')
 options=('!strip' '!debug' '!emptydirs')
 install="$pkgname.install"
 
-_debrel=v0.2.3alpha4
-_debname=deepseek-harness-0.2.3-alpha.4-linux-amd64-unsigned.deb
+_debrel=v0.3.0alpha1
+_debname=deepseek-harness-0.3.0-alpha.1-linux-amd64-unsigned.deb
 # 产物自身的安装前缀,以及本包的安装前缀。
 _artprefix="/opt/DeepSeek Harness"
 _pkgprefix="/opt/$pkgname"
 
 source=("$pkgname-$pkgver.tar.gz::https://github.com/ffyfox/dsh-desktop-linux/releases/download/$_debrel/$_debname"
         'LICENSE')
-sha256sums=('1b7d2b6ddcc777f9bfbe53bb2021cd6730b6fe4687940c9ea6350f3129947649'
+sha256sums=('fec70ca8ea93afc0162238a9f1e95f4fbf23e0ff51e966d1011da061b3ea9f42'
             'ebb4f09972aee8608be255debaf78451a68e95c290f55c240dec2ecfa16ea6be')
 
 package() {
