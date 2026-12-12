@@ -1,6 +1,6 @@
 pkgbase = mouseforge-git
 	pkgdesc = Configure any mouse on Linux: DPI, polling rate, lighting, sensitivity, button remapping, macros and per-app profiles (git version)
-	pkgver = 1.0.2.r0.gdaa95d4
+	pkgver = 1.1.0.r0.g584771a
 	pkgrel = 1
 	url = https://github.com/StuartW-Source/mouseforge
 	install = mouseforge.install
@@ -20,6 +20,7 @@ pkgbase = mouseforge-git
 	optdepends = libratbag: hardware settings for Logitech, ASUS ROG, Roccat, many SteelSeries and older Glorious mice
 	optdepends = openrazer-daemon: hardware settings for Razer mice (add your user to the openrazer group)
 	optdepends = rivalcfg: hardware settings for SteelSeries mice
+	optdepends = solaar: hardware settings for Logitech MX, M-series and other mice libratbag lacks
 	optdepends = libnotify: notifications for profile switches and low battery
 	optdepends = xorg-xprop: per-app profiles on X11 desktops
 	provides = mouseforge
