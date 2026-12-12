@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=dzgui-bin
-pkgver=7.0.0b31
+pkgver=7.0.0b32
 pkgrel=1
 pkgdesc="DayZ server browser and mod manager"
 arch=('x86_64')
@@ -12,7 +12,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/dzgui-${pkgver}-x86_64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('259e290deccbb3d94da05528bdedaa0c5a9e60d6163484d6d481e5511f7f40fa')
+sha256sums_x86_64=('0a6147445c738e42d5e0afc3c432f22f4b5f0fa3fd9c7a4a99f94af126e6f608')
 
 package() {
   install -Dm755 "dzgui/dzgui" "${pkgdir}/usr/bin/dzgui"

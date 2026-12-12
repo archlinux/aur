@@ -1,6 +1,6 @@
 pkgbase = dzgui-bin
 	pkgdesc = DayZ server browser and mod manager
-	pkgver = 7.0.0b31
+	pkgver = 7.0.0b32
 	pkgrel = 1
 	url = https://github.com/aclist/dzgui
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = dzgui-bin
 	provides = dzgui
 	conflicts = dzgui
 	options = !debug
-	source_x86_64 = dzgui-bin-7.0.0b31-x86_64.tar.gz::https://github.com/aclist/dzgui/releases/download/7.0.0b31/dzgui-7.0.0b31-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 259e290deccbb3d94da05528bdedaa0c5a9e60d6163484d6d481e5511f7f40fa
+	source_x86_64 = dzgui-bin-7.0.0b32-x86_64.tar.gz::https://github.com/aclist/dzgui/releases/download/7.0.0b32/dzgui-7.0.0b32-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 0a6147445c738e42d5e0afc3c432f22f4b5f0fa3fd9c7a4a99f94af126e6f608
 
 pkgname = dzgui-bin
