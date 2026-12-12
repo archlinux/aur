@@ -2,7 +2,7 @@
 # Contributor: Daniel Alejandro <dalejan051@gmail.com>
 
 pkgname=simpmusic-bin
-pkgver=2.7.0
+pkgver=2.8.0
 pkgrel=1
 pkgdesc="A simple free music player app based on YouTube Music"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('simpmusic')
 conflicts=('simpmusic')
 _appimage="SimpMusic-x86_64.AppImage"
 source=("${pkgname}-${pkgver}.AppImage::${url}/releases/download/v${pkgver}/${_appimage}")
-sha256sums=('f98f3ffd672157350921a3c73b7d09b878c6846e03fb0c3e2f65b48e3eb81bca')
+sha256sums=('e267abb50c13e5f04c17f6012013aebeb5506b2f9166a92c4069875aec2b05c2')
 
 prepare() {
     chmod +x "${pkgname}-${pkgver}.AppImage"
