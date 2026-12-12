@@ -1,18 +1,18 @@
 pkgbase = chibi-cli-git
-	pkgdesc = Chibi for AniList - A lightweight anime & manga tracker CLI app powered by AniList (Upstream GIT).
-	pkgver = 1.2.1.8.g755ffce
+	pkgdesc = Chibi for AniList - Git but for your anime lists (upstream Git).
+	pkgver = 0.0.0.r7.g9ddfec3
 	pkgrel = 1
 	url = https://chibi-cli.pages.dev/
 	arch = x86_64
 	license = GPL3
 	makedepends = git
-	makedepends = go>=1.25
+	makedepends = go>=1.23
 	depends = glibc
 	provides = chibi
 	conflicts = chibi
 	conflicts = chibi-cli-bin
 	options = !debug
-	source = git+https://github.com/CosmicPredator/chibi-cli.git
+	source = chibi-cli::git+https://github.com/CosmicPredator/chibi-cli.git#branch=v2
 	sha256sums = SKIP
 
 pkgname = chibi-cli-git
