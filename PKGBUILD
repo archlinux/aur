@@ -2,7 +2,7 @@
 
 pkgname=python-pycapnp
 _name=pycapnp
-pkgver=2.2.4
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="A cython wrapping of the C++ Cap'n Proto library"
 url="https://github.com/capnproto/pycapnp"
@@ -32,7 +32,7 @@ checkdepends=(
 )
 optdepends=()
 source=("git+$url#tag=v$pkgver")
-sha512sums=('9126a9e74920f52d10018d1d531609b95d629836b50397027a9a5087d3e14ae4483de3cde392b45472fd63da7455171765869194548607700e58243158dc3307')
+sha512sums=('143b96dc85f865c730edc60d947209b3aca4499e70f956f7a9a0d9a7d979ab304d2944312e3fb2afb6b26167385a4bc753b7c3ce66ba996ef26641cbd8f69973')
 
 prepare() {
     git -C $_name clean -dfx

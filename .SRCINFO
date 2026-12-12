@@ -1,6 +1,6 @@
 pkgbase = python-pycapnp
 	pkgdesc = A cython wrapping of the C++ Cap'n Proto library
-	pkgver = 2.2.4
+	pkgver = 2.3.0
 	pkgrel = 1
 	url = https://github.com/capnproto/pycapnp
 	arch = x86_64
@@ -21,8 +21,8 @@ pkgbase = python-pycapnp
 	depends = libstdc++
 	depends = python
 	depends = python-jinja
-	source = git+https://github.com/capnproto/pycapnp#tag=v2.2.4
-	sha512sums = 9126a9e74920f52d10018d1d531609b95d629836b50397027a9a5087d3e14ae4483de3cde392b45472fd63da7455171765869194548607700e58243158dc3307
+	source = git+https://github.com/capnproto/pycapnp#tag=v2.3.0
+	sha512sums = 143b96dc85f865c730edc60d947209b3aca4499e70f956f7a9a0d9a7d979ab304d2944312e3fb2afb6b26167385a4bc753b7c3ce66ba996ef26641cbd8f69973
 
 pkgname = python-pycapnp
 	depends = glibc
