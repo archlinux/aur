@@ -1,7 +1,7 @@
 pkgbase = openchamber-desktop-bin
 	pkgdesc = Agentic Development Environment based on OpenCode AI agent
-	pkgver = 2.9.1
-	pkgrel = 3
+	pkgver = 2.10.0
+	pkgrel = 1
 	url = https://openchamber.dev
 	arch = x86_64
 	license = MIT
@@ -53,9 +53,9 @@ pkgbase = openchamber-desktop-bin
 	conflicts = openchamber-desktop-git
 	options = !strip
 	options = !debug
-	source = OpenChamber-2.9.1-linux-amd64.deb::https://github.com/openchamber/openchamber/releases/download/v2.9.1/OpenChamber-2.9.1-linux-amd64.deb
-	source = LICENSE::https://raw.githubusercontent.com/openchamber/openchamber/v2.9.1/LICENSE
-	sha256sums = 27b52c9fa415c44ce8b6017b5694832798b631ef36efaf7a92943d4fde568280
+	source = OpenChamber-2.10.0-linux-amd64.deb::https://github.com/openchamber/openchamber/releases/download/v2.10.0/OpenChamber-2.10.0-linux-amd64.deb
+	source = LICENSE::https://raw.githubusercontent.com/openchamber/openchamber/v2.10.0/LICENSE
+	sha256sums = 3e2ad6909b9c3534fdbbeb94f1ca207302ccc8f0f01b0627143dfa4e97e43da5
 	sha256sums = 1f6e869a3feff6b4eb07907afc89176562b1f4324389f163d9fd94f09864b44e
 
 pkgname = openchamber-desktop-bin
