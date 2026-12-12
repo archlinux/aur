@@ -1,0 +1,25 @@
+pkgbase = hypr-share-picker-bin
+	pkgdesc = Live window, display and region picker for xdg-desktop-portal-hyprland (prebuilt binaries)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/axxapy/hypr-share-picker
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	license = LGPL-3.0-only
+	license = BSD-3-Clause
+	license = GPL-3.0-or-later WITH GCC-exception-3.1
+	depends = glibc
+	depends = libgcc
+	depends = hyprland
+	optdepends = xdg-desktop-portal-hyprland: portal integration
+	provides = hypr-share-picker=0.1.0
+	conflicts = hypr-share-picker
+	options = !strip
+	options = !debug
+	source_x86_64 = hypr-share-picker-bin-v0.1.0-x86_64.tar.gz::https://github.com/axxapy/hypr-share-picker/releases/download/v0.1.0/hypr-share-picker-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 4dc85ae1070c0b17b16806dcbfbb5cbefdbc22381c0ea82f08decde264e46f33
+	source_aarch64 = hypr-share-picker-bin-v0.1.0-aarch64.tar.gz::https://github.com/axxapy/hypr-share-picker/releases/download/v0.1.0/hypr-share-picker-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 16e8e0a205cd81ec4d5631bb82e9cf36fee34d91a1a4ada2deb610ef4bee4717
+
+pkgname = hypr-share-picker-bin
