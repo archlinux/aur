@@ -2,7 +2,7 @@
 # Contributor: Chiwan Park <chiwanpark@hotmail.com>
 
 pkgname=mendeley-reference-manager
-pkgver=2.153.0
+pkgver=2.154.0
 pkgrel=1
 pkgdesc="Mendeley Reference Manager"
 arch=('x86_64')
@@ -36,7 +36,7 @@ depends=('alsa-lib'
          'systemd-libs')
 options=('!strip')
 source=("https://static.mendeley.com/bin/desktop/${pkgname}-${pkgver}-x86_64.AppImage")
-sha256sums=('2696fb6cd2c310285ae9a38742d26ea934e53a276288468a9ed9bf4d70949e16')
+sha256sums=('d5e9e9b6419bed4e28294ae1641f2710a82a034390b2962ec65d866c46ad6339')
 
 prepare() {
     chmod +x "${pkgname}-${pkgver}-${CARCH}.AppImage"
