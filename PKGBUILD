@@ -2,9 +2,9 @@
 
 pkgname=python-unsloth
 _pkgname=unsloth
-pkgver=2026.12.7
+pkgver=2026.12.8
 # Pin the commit that introduces version 2026.12.5 in unsloth/_version.py.
-_commit=339a5c8d1218c3ce7ba711466228466c8357ea16
+_commit=d42b2e35c3fa45c2b1017ecbe5898c3c81d46c8c
 _source="${_pkgname}-${_commit}"
 pkgrel=1
 pkgdesc="2-5x faster LLM fine-tuning with 70% less memory"
@@ -200,7 +200,7 @@ source=(
     'oxc-notice-c71d239df91726fc519c.txt::https://raw.githubusercontent.com/cloudwego/sonic-rs/41ae6e8a5962da26eab34432d1412f35ea6d199e/licenses/LICENSE-sonic'
 )
 sha256sums=(
-    '4b4aeffb7e4b26e73d37b9d6455dda6005c41da5791286a08ee450495485525c'
+    'bfe79e9aa72778338c4c10d65ab1c7308069b834830f4e936315304165ee7329'
     '25fd9c2f251904b0ff5547c3b6023b22295028ebb33d436f2070dc395965fe1a'
     '7a6a453af08875e984ef1addb673122b0232bf3979c282435a96111e1183aa3f'
     '6f76ab18ae09ee637f89058bedafcf3c031f31e289922e78e23d83af9c3b4fba'
