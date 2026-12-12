@@ -6,7 +6,7 @@ _appname=mmex
 pkgname=${_gitname}-bin
 pkgdesc="MoneyManagerEx is an easy-to-use personal finance suite."
 
-pkgver=1.9.4
+pkgver=1.9.5
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,9 +30,9 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}-${_barch[0]}.deb")
-sha256sums=('64e583de625960a6049167d3e6d47e7cfb5f05f6bc548a3e68f7d373edacff96'
+sha256sums=('1d99ac0fba782cbad14a1b4fd280654a174ed739b64dbb2f28f47391ec004199'
             'f86aeb5c80e9784a1b6dc04b5e2f5c0aac31b7d3ab9b842a2e813419e4abea93')
-sha256sums_x86_64=('f410d50eeecb0a4b61578b048a2b3d501fcc69bac3eddd6a0a4b391f13332a34')
+sha256sums_x86_64=('b36482c62dfeb3a98c1fd59f441ea0cd17bdbad9de8ff284b197f5572678658f')
 
 
 package() {
