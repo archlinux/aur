@@ -1,37 +1,39 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=Rarr
-_pkgver=1.4.0
+_pkgver=2.2.2
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
-pkgdesc="Read Zarr Files in R"
+pkgdesc="A Simple and Performant Native R Reader & Writer for Zarr Arrays"
 arch=(x86_64)
 url="https://bioconductor.org/packages/$_pkgname"
 license=('MIT')
 depends=(
-  blosc
-  r-httr
+  r-curl
+  r-grumpy
   r-jsonlite
   r-paws.storage
   r-r.utils
-  r-stringr
+  r-rlang
+  blosc
   zstd
 )
 checkdepends=(
-  r-mockery
-  r-tinytest
+  r-testthat
+  r-withr
 )
 optdepends=(
   r-biocstyle
-  r-covr
   r-knitr
-  r-mockery
-  r-tinytest
+  r-progressr
+  r-rmarkdown
+  r-testthat
+  r-withr
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('b4ccf32bada187fdbb1ce37b6c49b23f')
-b2sums=('1b13a23377f723ea5d33e2b832edf10b79c92b1a6eca513859b3307b334b5a686bfc64a409a43dececda5840e093facd105b8582310a3c160f87954eccf57112')
+md5sums=('3b64cee2b4250a8b42096ceabbdbfc06')
+b2sums=('9fc0d0880c58e6bccc970a15121481804f4e21fabce1253140bb4c0f267a15c8822b4824b5cc826d2f2f4a1d8f203ee2ef8a58d1c44aa1da48e53fd374209e21')
 
 build() {
   mkdir build
@@ -40,7 +42,7 @@ build() {
 
 check() {
   cd "$_pkgname/tests"
-  R_LIBS="$srcdir/build" Rscript --vanilla tinytest.R
+  R_LIBS="$srcdir/build" NOT_CRAN=true Rscript --vanilla testthat.R
 }
 
 package() {
