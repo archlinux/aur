@@ -1,6 +1,6 @@
 pkgbase = dalfox-bin
 	pkgdesc = Powerful open-source XSS scanner and utility focused on automation (binary release)
-	pkgver = 3.2.3
+	pkgver = 3.3.0
 	pkgrel = 1
 	url = https://github.com/hahwul/dalfox
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = dalfox-bin
 	provides = dalfox
 	conflicts = dalfox
 	options = !strip
-	source = LICENSE.txt::https://github.com/hahwul/dalfox/raw/v3.2.3/LICENSE.txt
+	source = LICENSE.txt::https://github.com/hahwul/dalfox/raw/v3.3.0/LICENSE.txt
 	sha256sums = ffb8b51dc4186526fa4cc8226e458f8655dcfa2feed8e90a8543d77441b8e572
-	source_x86_64 = dalfox-v3.2.3-x86_64.tar.gz::https://github.com/hahwul/dalfox/releases/download/v3.2.3/dalfox-v3.2.3-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 3b059b6bb55e686b5f240852ea6a6750aa5e35a3b404e4027ffe505e2b60a470
-	source_aarch64 = dalfox-v3.2.3-aarch64.tar.gz::https://github.com/hahwul/dalfox/releases/download/v3.2.3/dalfox-v3.2.3-linux-aarch64.tar.gz
-	sha256sums_aarch64 = a7074d1001bb66664c1ed2db35d4b892a8f11da4d07f4deede1da8bfe7992d2b
+	source_x86_64 = dalfox-v3.3.0-x86_64.tar.gz::https://github.com/hahwul/dalfox/releases/download/v3.3.0/dalfox-v3.3.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 7b6deb400cda5a100b7a8978e46ef974133df61e9ad1df5ed014c37093037a1c
+	source_aarch64 = dalfox-v3.3.0-aarch64.tar.gz::https://github.com/hahwul/dalfox/releases/download/v3.3.0/dalfox-v3.3.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 2af849a6fbeb28326d6e52d0f3e3684e5afd0b789302d84717aa64fe50d752e5
 
 pkgname = dalfox-bin
