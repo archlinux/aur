@@ -8,7 +8,7 @@
 # recipes with packaging/aur/sync.sh rather than editing pkgver by hand.
 
 pkgname=unisic
-pkgver=0.8.10
+pkgver=0.8.11
 pkgrel=1
 pkgdesc='Capture, annotate, record and share your screen on Linux Wayland'
 arch=('x86_64')
@@ -91,7 +91,7 @@ conflicts=('unisic-bin')
 # a complete one (superproject + kit concatenated) and attaches it under this
 # name; unisic-bin already sources a release asset the same way.
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('4fc0dc7c43d4125cf6011338bc7fc9bd08627cff0a74f83326f845c487d7c3a6')
+sha256sums=('7651b816f2198a634dcc7a20f1c50ec687b0854d207853b80567ffaf87058ece')
 
 build() {
     # Without an explicit build number CMake defaults UNISIC_BUILD to "dev",

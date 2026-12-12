@@ -1,6 +1,6 @@
 pkgbase = unisic
 	pkgdesc = Capture, annotate, record and share your screen on Linux Wayland
-	pkgver = 0.8.10
+	pkgver = 0.8.11
 	pkgrel = 1
 	url = https://github.com/unisic/unisic
 	arch = x86_64
@@ -47,9 +47,9 @@ pkgbase = unisic
 	depends = onnxruntime
 	optdepends = xdg-desktop-portal-kde: KDE portal backend for screenshots and screen recording
 	optdepends = xdg-desktop-portal-gtk: generic portal backend on non-KDE desktops
-	provides = unisic=0.8.10
+	provides = unisic=0.8.11
 	conflicts = unisic-bin
-	source = unisic-0.8.10.tar.gz::https://github.com/unisic/unisic/releases/download/v0.8.10/unisic-0.8.10.tar.gz
-	sha256sums = 4fc0dc7c43d4125cf6011338bc7fc9bd08627cff0a74f83326f845c487d7c3a6
+	source = unisic-0.8.11.tar.gz::https://github.com/unisic/unisic/releases/download/v0.8.11/unisic-0.8.11.tar.gz
+	sha256sums = 7651b816f2198a634dcc7a20f1c50ec687b0854d207853b80567ffaf87058ece
 
 pkgname = unisic
