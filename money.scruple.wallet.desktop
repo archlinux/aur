@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Scruple
+Comment=Post-quantum SQIsign + RandomX cryptocurrency node and wallet
+Exec=scruple-gui
+Icon=money.scruple.wallet
+Terminal=false
+Categories=Finance;Network;
+Keywords=wallet;cryptocurrency;node;miner;XSL;
+StartupWMClass=scruple-gui

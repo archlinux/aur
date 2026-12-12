@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>money.scruple.wallet</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <name>Scruple</name>
+  <summary>Post-quantum cryptocurrency wallet, node and miner</summary>
+  <developer id="money.scruple">
+    <name>Scruple Developers</name>
+  </developer>
+
+  <description>
+    <p>Scruple (XSL) is a minimalist, CPU-mineable UTXO cryptocurrency secured by post-quantum SQIsign signatures and RandomX proof of work. This app is the full desktop client, written in pure Rust.</p>
+    <ul>
+      <li>An HD wallet with 24-word recovery phrases, multisig and watch-only support</li>
+      <li>An embedded full node that verifies the chain itself</li>
+      <li>A solo and pool miner for the CPU</li>
+      <li>A block explorer and charts for the chain it follows</li>
+    </ul>
+    <p>The scruple command-line node is included and runs with: flatpak run --command=scruple money.scruple.wallet. It shares the desktop wallet's chain data and wallets unless given other paths.</p>
+  </description>
+
+  <launchable type="desktop-id">money.scruple.wallet.desktop</launchable>
+  <provides>
+    <binary>scruple-gui</binary>
+    <binary>scruple</binary>
+  </provides>
+
+  <url type="homepage">https://scruple.money</url>
+  <url type="bugtracker">https://github.com/scruple-money/scruple/issues</url>
+  <url type="vcs-browser">https://github.com/scruple-money/scruple</url>
+
+  <categories>
+    <category>Finance</category>
+    <category>Network</category>
+  </categories>
+
+  <requires>
+    <display_length compare="ge">940</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="0.0.6" date="2026-12-09">
+      <description>
+        <p>Pool mining, multi-rig LAN solo mining with persistent RPC tokens, P2P reconnect backoff and SQIsign mempool hardening.</p>
+      </description>
+    </release>
+  </releases>
+</component>
