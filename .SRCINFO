@@ -1,0 +1,24 @@
+pkgbase = qsgreet-git
+	pkgdesc = A greetd greeter built with Quickshell, running in Hyprland
+	pkgver = r17.45437ae
+	pkgrel = 1
+	url = https://github.com/dimgerasimou/qsgreet
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = qt6-shadertools
+	depends = greetd
+	depends = hyprland
+	depends = qt6-declarative
+	depends = quickshell
+	depends = ttf-nerd-fonts-symbols
+	optdepends = qt6-multimedia: video backgrounds
+	provides = qsgreet=r17.45437ae
+	conflicts = qsgreet
+	options = !debug
+	backup = etc/qsgreet/config.json
+	backup = etc/qsgreet/hyprland.lua
+	source = qsgreet::git+https://github.com/dimgerasimou/qsgreet.git
+	sha256sums = SKIP
+
+pkgname = qsgreet-git
