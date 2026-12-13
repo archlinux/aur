@@ -1,7 +1,7 @@
 # Maintainer:  Markus Hansmair <archlinux at zendro dot de>
 
 pkgname=mkinitcpio-systemd-extras
-pkgver=0.10.4
+pkgver=0.10.5
 pkgrel=1
 pkgdesc="Collection of mkinitcpio install hooks for systemd based initramfs"
 arch=('any')
@@ -19,7 +19,7 @@ optdepends=('tinyssh: for sd-tinyssh'
             'nftables: for sd-nftables')
 conflicts=('mkinitcpio-netconf' 'mkinitcpio-tinyssh' 'mkinitcpio-dropbear')
 source=("https://github.com/wolegis/mkinitcpio-systemd-extras/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('3154df8ad481f0744d5fab1b4d4e8eeeb7440f2353c5e50ddcc5d491b27f6b96')
+sha256sums=('92901649243547190141bcdbc4db40a2090cb940f1eb22bb709bf2c4892c543b')
 
 package() {
     mkdir -p "${pkgdir}/usr/lib/initcpio/"{install,functions.d}
