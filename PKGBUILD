@@ -3,7 +3,7 @@
 # Thank you inversechi and eschwartz
 
 pkgname=lando
-pkgver=3.26.2
+pkgver=3.26.5
 _target_version=${pkgver//_/-}
 pkgrel=1
 pkgdesc="A free, open source, cross-platform, local development environment and DevOps tool built on Docker container technology"
@@ -15,7 +15,7 @@ optdepends=('gcc-libs')
 makedepends=('npm' 'git')
 source=("${pkgname}-core::git+https://github.com/lando/core.git#tag=v${_target_version}"
         "lando.sh")
-sha256sums=('4a44d9343351a54e97be467d04310d7e4aa417e4f0daed02919035e4c7ad0405'
+sha256sums=('e4f3c4ad6b29b749f3f751fe9c5ce4697c54570bdc01275475d4e629fa53254c'
             'e539ba6ea3311d9fb012a9e751998543a1518a6ae0b9fd508d77ae145a1d210b')
 conflicts=("lando-git")
 provides=("lando")
