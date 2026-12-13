@@ -1,0 +1,25 @@
+pkgbase = plumb
+	pkgdesc = Plasma system tray applet to route audio between apps and devices (PipeWire)
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/LabyStudio/plumb
+	arch = x86_64
+	license = MIT
+	makedepends = cmake
+	makedepends = extra-cmake-modules
+	makedepends = ninja
+	makedepends = plasma-wayland-protocols
+	makedepends = qt6-wayland
+	makedepends = wayland
+	depends = plasma-workspace
+	depends = libplasma
+	depends = kservice
+	depends = kcoreaddons
+	depends = kiconthemes
+	depends = pipewire
+	depends = qt6-declarative
+	depends = kirigami
+	source = plumb-1.0.0.tar.gz::https://github.com/LabyStudio/plumb/releases/download/v1.0.0/plumb-1.0.0.tar.gz
+	sha256sums = 88f3428fd55d5658e8c9d3255c13556bd2762a30d70dab537c8384deb528e826
+
+pkgname = plumb
