@@ -1,0 +1,24 @@
+pkgbase = wirecat-tg-cli-bin
+	pkgdesc = Personal-account Telegram CLI and MCP server for agents
+	pkgver = 0.148.3
+	pkgrel = 1
+	url = https://wirecat.dev/en/docs/tg
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = npm
+	depends = nodejs>=22.19.0
+	depends = glibc
+	depends = libgcc
+	optdepends = ffmpeg: audio and video conversion
+	provides = wirecat-tg-cli=0.148.3
+	conflicts = wirecat-tg-cli
+	noextract = wirecat-tg-cli-bin-0.148.3.tgz
+	options = !debug
+	options = !strip
+	source = wirecat-tg-cli-bin-0.148.3.tgz::https://registry.npmjs.org/@wirecat/tg-cli/-/tg-cli-0.148.3.tgz
+	source = wirecat-tg
+	sha256sums = cf54474e18468d1be6938a19e7634f2e97795e69915504787528df7d8aa954e6
+	sha256sums = 2b43fca302985ce034b1be423cf1524297d272a29f2c401e9695577c7a0b94fb
+
+pkgname = wirecat-tg-cli-bin
