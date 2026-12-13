@@ -6,7 +6,7 @@ _pkgname=jsongrep
 pkgname=${_pkgname}-bin
 pkgdesc="A JSONPath-inspired query language over JSON documents"
 
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -22,7 +22,7 @@ provides=("${_appname}")
 conflicts=("${_pkgname}")
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-${pkgver}-${_barch[0]}.tar.gz")
-sha256sums_x86_64=('ae18af564e553d0918c783f5f7cc5a71d7b1cb2e65319280f8251755f78ae9e6')
+sha256sums_x86_64=('ba3e101db2cad519802c82238aaa6293bf3c8122ac759cf64c9841effbf4edde')
 
 
 case ${CARCH} in
