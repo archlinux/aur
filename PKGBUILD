@@ -1,7 +1,7 @@
 # Maintainer: xifan <xifan2333@gmail.com>
 pkgname=fcitx5-vinput-bin
 _pkgname=fcitx5-vinput
-pkgver=3.0.0
+pkgver=3.0.1
 pkgrel=1
 pkgdesc="Offline voice input addon for Fcitx5 with optional OpenAI-compatible postprocess"
 arch=('x86_64')
@@ -18,7 +18,7 @@ conflicts=("${_pkgname}" 'fcitx5-vinput-lite' 'fcitx5-vinput-lite-bin' 'ibus-vin
 options=(!strip)
 install="${pkgname}.install"
 source_x86_64=("${_pkgname}-${pkgver}-1-x86_64.pkg.tar.zst::https://github.com/vinput-universe/vinput/releases/download/v${pkgver}/${_pkgname}-${pkgver}-1-x86_64.pkg.tar.zst")
-sha256sums_x86_64=('ba1c10fee17ceb20d5ac4463f47eac93abed73f6eb2033eb80a35a13410b9280')
+sha256sums_x86_64=('032d4a4245166bfcb3b3a791177d938957525d05ca44d6d5b9df1f9cabe8c44c')
 
 package() {
 	cd "${srcdir}"
