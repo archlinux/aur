@@ -1,6 +1,6 @@
 pkgbase = caelestia-cli
 	pkgdesc = The main cli for the Caelestia dotfiles
-	pkgver = 1.1.3
+	pkgver = 1.1.4
 	pkgrel = 1
 	url = https://github.com/caelestia-dots/cli
 	install = message.install
@@ -24,10 +24,11 @@ pkgbase = caelestia-cli
 	depends = cliphist
 	depends = fuzzel
 	depends = git
+	depends = ffmpeg
 	optdepends = caelestia-shell: shell control and screenshot function
 	provides = caelestia-cli
 	conflicts = caelestia-cli-git
-	source = https://github.com/caelestia-dots/cli/releases/download/v1.1.3/caelestia-1.1.3.tar.gz
-	sha256sums = f31447efdd94a18556e338bcf8a38236f34660a56b241657817e6cbe80b067e3
+	source = https://github.com/caelestia-dots/cli/releases/download/v1.1.4/caelestia-1.1.4.tar.gz
+	sha256sums = 61573a740cd9524dd218b7b9907f611464d4788a1190de3b82d5eb735d4068b8
 
 pkgname = caelestia-cli
