@@ -1,6 +1,6 @@
 # Maintainer: Fgaoxing <fgaoxing0206@163.com>
 pkgname=axolotl-launcher-bin
-pkgver=1.11.3
+pkgver=1.11.4
 pkgrel=1
 pkgdesc="A free, cross-platform Minecraft launcher built on the Modrinth ecosystem"
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ sha256sums=(
 
 source_x86_64=("${url}/releases/download/v${pkgver}/Axolotl.Launcher_${pkgver}_amd64.deb")
 source_aarch64=("${url}/releases/download/v${pkgver}/Axolotl.Launcher_${pkgver}_arm64.deb")
-sha256sums_x86_64=('551fc4d72c91c88ba51f6ef302b1dd7397ad6e186f27c5f34fbf6cf85cd2066d')
-sha256sums_aarch64=('cf7320e8f628330c7819a5c441918267c689ffdb862bd98d4b3696947f3c52cd')
+sha256sums_x86_64=('7da58857e7e61580d6f0eb5b2ba6986f9a8fb7d90645d1c27f269216779ffc60')
+sha256sums_aarch64=('07e978b6119ef4b589dfcebb09e8774b77736fa040acc533b791b4206268e725')
 options=('!strip')
 
 package() {
