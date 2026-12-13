@@ -5,7 +5,7 @@ _pkgname=Mediarium
 _appname=${_pkgname,,}
 pkgname=${_appname}-bin
 
-pkgver=4.1.4
+pkgver=4.1.5
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -30,8 +30,8 @@ source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tar.gz::${_gurl}/releases/downl
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tar.gz::${_gurl}/releases/download/${_pkgvername}/${_appname}_${pkgver}_${_barch[1]}.tar.gz")
 sha256sums=('b9ed5becafa699a8c3f058473ccc997a853c63ed5ad1167716d1d3fc0e30dccf'
             '4227a0b0f667a3821d2924a84089f76df8d3b6c5dcd861ae0c881f942f04ca9a')
-sha256sums_x86_64=('3689aa33574ea9b36318b51bfd5f9bf142504967b8b4693061aa115e1c4d6cd5')
-sha256sums_aarch64=('d06c2bfe5c456c10372cb8636f32d419ebb795b0b3aacb742acb551369f3bc85')
+sha256sums_x86_64=('17591352d8c56dc49da74f442df830dd38b61cac68fa644275f59a4d38be4d81')
+sha256sums_aarch64=('6c248a27935c68e35ed083ec1b6a21e1eedf132ce8f56bc8f469121de8d7ff53')
 
 
 case ${CARCH} in
