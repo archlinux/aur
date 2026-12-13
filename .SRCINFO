@@ -1,6 +1,6 @@
 pkgbase = mingw-w64-harfbuzz
 	pkgdesc = OpenType text shaping engine (mingw-w64)
-	pkgver = 14.2.1
+	pkgver = 15.2.0
 	pkgrel = 1
 	url = https://harfbuzz.github.io/
 	arch = any
@@ -19,12 +19,12 @@ pkgbase = mingw-w64-harfbuzz
 	options = !strip
 	options = staticlibs
 	options = !buildflags
-	source = git+https://github.com/harfbuzz/harfbuzz?signed#tag=14.2.1
+	source = git+https://github.com/harfbuzz/harfbuzz?signed#tag=15.2.0
 	validpgpkeys = 053D20F17CCCA9651B2C6FCB9AB24930C0B997A2
 	validpgpkeys = 9F377DDB6D3153A48EB3EB1E63CC496475267693
 	validpgpkeys = 2277650A4E8BDFE4B7F6BE419FEE04E5D3531115
 	validpgpkeys = EACF64F53455E2771BA661A4803B21859F015E4E
-	b2sums = d80685d75ede714d417bae26fb7ce14c905bd4bb96e7be3e49d427fd56c3e52dc843184f92dd35bfe96e52bb982773c117b57c4123e9ca09c2c545694496f0d5
+	b2sums = 21cab6154cf3c6c8c0c4dc8efe6b40b7124de98efec7adcf0c4926f2cd40708dfc3e5fcc375389abfda3cc26277c4b5e583786bc366e8fd7abd312239c791fdb
 
 pkgname = mingw-w64-harfbuzz
 

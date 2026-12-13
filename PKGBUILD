@@ -5,7 +5,7 @@ _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
 
 pkgbase=mingw-w64-harfbuzz
 pkgname=('mingw-w64-harfbuzz' 'mingw-w64-harfbuzz-icu')
-pkgver=14.2.1
+pkgver=15.2.0
 pkgrel=1
 pkgdesc="OpenType text shaping engine (mingw-w64)"
 arch=('any')
@@ -24,7 +24,7 @@ makedepends=('glib2-devel'
              'git')
 options=('!strip' 'staticlibs' '!buildflags')
 source=("git+https://github.com/harfbuzz/harfbuzz?signed#tag=$pkgver")
-b2sums=('d80685d75ede714d417bae26fb7ce14c905bd4bb96e7be3e49d427fd56c3e52dc843184f92dd35bfe96e52bb982773c117b57c4123e9ca09c2c545694496f0d5')
+b2sums=('21cab6154cf3c6c8c0c4dc8efe6b40b7124de98efec7adcf0c4926f2cd40708dfc3e5fcc375389abfda3cc26277c4b5e583786bc366e8fd7abd312239c791fdb')
 validpgpkeys=(
   053D20F17CCCA9651B2C6FCB9AB24930C0B997A2 # Khaled Hosny <khaled@aliftype.com> (@khaledhosny)
   9F377DDB6D3153A48EB3EB1E63CC496475267693 # Caleb Maclennan <caleb@alerque.com> (@alerque)
