@@ -1,13 +1,13 @@
 pkgbase = python-project-generator-bin
 	pkgdesc = Generates a Python project structure.
-	pkgver = 4.2.2
+	pkgver = 4.2.3
 	pkgrel = 1
 	url = https://github.com/sanders41/python-project-generator
 	arch = x86_64
 	license = MIT
 	provides = python-project-generator
 	conflicts = python-project-generator
-	source = https://github.com/sanders41/python-project-generator/releases/download/v4.2.2/python-project-generator-4.2.2-x86_64.tar.gz
-	sha256sums = edf9d7d673b0d02f35548e17a315ff6be186ff6a0e8b0afd80b86c98e5d6547d
+	source = https://github.com/sanders41/python-project-generator/releases/download/v4.2.3/python-project-generator-4.2.3-x86_64.tar.gz
+	sha256sums = ba0bfb5d99227a462275ad5e5da15f200878297070438a27a142310848b2a22c
 
 pkgname = python-project-generator-bin
