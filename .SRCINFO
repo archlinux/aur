@@ -1,5 +1,5 @@
 pkgbase = bananadashboard-bin
-	pkgdesc = Live system monitoring, tools, and services in one place
+	pkgdesc = A cross-platform desktop utility app
 	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/BananaBrother77/BananaDashboard

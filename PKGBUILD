@@ -1,10 +1,10 @@
-# Maintainer: BananaBrother77 <me@bananabrother77.online>
+# Maintainer: BananaBrother77 <bananabrother77@coritan.gg>
 
 _pkgname=bananadashboard
 pkgname=${_pkgname}-bin
 pkgver=0.2.0
 pkgrel=1
-pkgdesc="Live system monitoring, tools, and services in one place"
+pkgdesc="A cross-platform desktop utility app"
 arch=('x86_64')
 url="https://github.com/BananaBrother77/BananaDashboard"
 license=('MIT')
