@@ -1,0 +1,71 @@
+function post_install() {
+# pacman runs this after it first installs rex-keyring, with the new version as
+# $1:
+#
+#   post_install 2026.09.18-1
+#
+# It does what an upgrade does, which post-upgrade.sh explains. nfpm puts both
+# scripts in the same .INSTALL file, so post_upgrade is defined here too.
+#
+# The pacman-key check skips the work on a system without pacman-key, such as
+# an image whose packages are unpacked by another tool. Otherwise the function
+# returns what post_upgrade returns, so pacman reports a failed populate.
+if [ -x usr/bin/pacman-key ]; then
+    post_upgrade "$@"
+fi
+
+}
+
+function post_upgrade() {
+# pacman runs this after it upgrades or downgrades rex-keyring, with the new
+# version as $1 and the old version as $2:
+#
+#   post_upgrade 2027.03.01-1 2026.09.18-1
+#
+# post-install.sh runs it too, after a first install. It adds Rex's signing keys
+# to pacman's keyring, as archlinux-keyring does for Arch's own keys:
+#
+#   pacman-key --populate rex
+#
+# That reads three files the package installs in /usr/share/pacman/keyrings:
+#
+#   rex.gpg       Rex's public keys. pacman-key imports every key in it.
+#   rex-trusted   The keys to trust. pacman-key signs each one with the machine's
+#                 own key, skipping any the machine has signed already, such as
+#                 the ones install.sh signed. When it signs any, it also sets the
+#                 ownertrust of every key listed to 4, marginal.
+#   rex-revoked   The keys to stop trusting. pacman-key disables each one.
+#
+# So a new key reaches every machine with an ordinary upgrade, as long as it
+# ships at least one release before anything is signed with it. pacman checks
+# every package's signature before it installs any of them, so a key that
+# arrives in the same upgrade as the first package it signed comes too late.
+#
+# pacman-key -l fails when the machine has no pacman keyring at all. Then
+# pacman can't be checking signatures, so there is nothing to update, and the
+# script says nothing. pacman-key --init makes the keyring, but the package
+# leaves that choice to the administrator, as archlinux-keyring does.
+#
+# populate prints what it does. When it fails, the function returns populate's
+# status, and pacman adds a line of its own. pacman still installs the package,
+# as with archlinux-keyring. The common case is the archlinux Docker image,
+# which has a keyring but not the machine's own key until someone runs
+# pacman-key --init. pacman-key -l succeeds there, and pacman shows:
+#
+#   ==> ERROR: There is no secret key available to sign with.
+#   ==> Use 'pacman-key --init' to generate a default secret key.
+#   error: command failed to execute correctly
+#
+# That is the advice the administrator needs, so it is shown, not hidden. When
+# pacman-key -l fails instead, the if leaves a status of 0, so a machine with
+# no keyring sees nothing.
+#
+# The path is relative because pacman runs the script from the root of the
+# install, which is / except when pacman installs into another root with -r.
+# pre-install.sh in ../arch explains why these files have no shebang.
+if usr/bin/pacman-key -l >/dev/null 2>&1; then
+    usr/bin/pacman-key --populate rex
+fi
+
+}
+

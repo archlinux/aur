@@ -1,0 +1,14 @@
+pkgbase = rex-keyring
+	pkgdesc = OpenPGP keys that sign the Superlogical Rex pacman repository
+	pkgver = 2026.09.18
+	pkgrel = 1
+	url = https://www.superlogical.com/rex
+	install = rex-keyring.install
+	arch = any
+	license = LicenseRef-Proprietary
+	makedepends = libarchive
+	noextract = upstream-rex-keyring-2026.09.18-1-any.pkg.tar.zst
+	source = upstream-rex-keyring-2026.09.18-1-any.pkg.tar.zst::https://pkgs.superlogical.com/rex/arch/snapshot/x86_64/rex-keyring-2026.09.18-1-any.pkg.tar.zst
+	sha256sums = 7fb7eb9b0276c6d450b8cc1993d92abf96e0fdd373e5d6abb4b6315fa1f443c9
+
+pkgname = rex-keyring
