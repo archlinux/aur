@@ -9,7 +9,7 @@ pkgname=(
   # Embedded - Standalone binary with embedded web dashboard and all assets
   $pkgbase
 )
-pkgver=4.0.2
+pkgver=4.0.3
 pkgrel=1
 pkgdesc='Replication Manager for MySQL / MariaDB / Percona Server'
 arch=('x86_64' 'aarch64')
@@ -34,12 +34,12 @@ source_aarch64=(
   "${pkgbase%-*}-$pkgver-arm64.tar.gz::$url/releases/download/v$pkgver/${pkgbase%-*}-linux-arm64.tar.gz"
 )
 
-sha256sums_x86_64=('63af2387981602200f2abb9798a213cfc303769b8716dbcf225b3b07fcc783c7'
-                   'd3579eb87ee70451fac8985df7135b04110b01bb2a857eef8914d73c1deac684'
-                   'f808575b23b126532a9e040ded4668cd73ad90bea58e401a74e97722fd8eb5a9')
-sha256sums_aarch64=('6b358483a470121b48fde1b13db475689d03ea92c41b13920f2a9029d7c4e999'
-                    '29cf37e6a3bebf9fd4c4a8256350ba70942b7a2caf4e904955a255efee10e920'
-                    '78ff766e52852d216e2d607c41524b544f2eab75d34870769bf2ab79508befe2')
+sha256sums_x86_64=('13cbf13f739e1e58d3f6c5e14cc35b2b82186f2f89719766c40a9543a71c2fbd'
+                   '9375fcc1099db8c8ccf420d92a25eba2fedc0434148cfae1088d934a787f573f'
+                   '8fb51ccd0a4593265e9bd969798537eaf04114721fa6155f6e7cd029f0cdfc35')
+sha256sums_aarch64=('e76093e860788c28b25d3ccd06d38dee41a73a98cbd18742c28a14f12347eeaf'
+                    'a366476a189d54b8dbe4a68f2f3d827f8704b0cc91604df2dcf6e8e081377829'
+                    '844014d7b71a753e9c3d2c9705434eb1a9e740c0ad1db9208296eaf31d179502')
 
 package_replication-manager-bin-cli() {
   pkgdesc='Replication Manager for MySQL / MariaDB / Percona Server - CLI client only'
