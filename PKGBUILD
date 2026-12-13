@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=rkdeveloptool-gui
-pkgver=5.7.2
+pkgver=5.7.3
 pkgrel=1
 pkgdesc="RKDevelopTool GUI is a graphical front-end for Rockchip's official rkdeveloptool"
 arch=(any)
@@ -31,7 +31,7 @@ backup=()
 install=
 source=(
     "${pkgname}::git+${url}.git#tag=${pkgver}")
-sha256sums=('eacbbcffda53171f9a02efe33ae452303044ccdc34821cdf0d3f6d15f482ca0a')
+sha256sums=('763da47498c42eb917d48bf2fedeef7d0bffd4a1f5c8cfd7a76473313f9442ba')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx
