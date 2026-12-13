@@ -1,0 +1,36 @@
+pkgbase = crychic-git
+	pkgdesc = Crychic Matrix client
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/crychic-dev/crychic
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-or-later
+	makedepends = git
+	makedepends = go
+	depends = cairo
+	depends = fontconfig
+	depends = glib2
+	depends = gtk4>=4.14
+	depends = hicolor-icon-theme
+	depends = libepoxy
+	depends = libglvnd
+	depends = pango
+	optdepends = alsa-lib: audio output
+	optdepends = glycin: sandboxed image decoding
+	optdepends = gst-libav: H.264 and AAC video decoding
+	optdepends = gst-plugins-bad: GstPlay video playback backend
+	optdepends = gst-plugins-base: core video playback plugins
+	optdepends = gst-plugins-good: common media demuxers and decoders
+	optdepends = gstreamer: video playback and notification sounds
+	optdepends = icu: select Chinese and Japanese text word by word
+	optdepends = org.freedesktop.secrets: store login credentials in the system keyring
+	optdepends = xdg-desktop-portal: native file chooser and system settings integration
+	provides = crychic
+	conflicts = crychic
+	options = !strip
+	options = !debug
+	source = git+https://github.com/crychic-dev/crychic.git
+	sha256sums = SKIP
+
+pkgname = crychic-git
