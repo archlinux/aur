@@ -3,7 +3,7 @@
 # Contributor: Pang LAN <wopanglan@gmail.com>
 
 pkgname=opencommit
-pkgver=4.0.0
+pkgver=4.0.1
 pkgrel=1
 pkgdesc='Auto-generate meaningful commits in a second. Killing lame commits with AI'
 arch=(any)
@@ -11,8 +11,9 @@ url='https://github.com/di-sukharev/opencommit'
 license=(MIT)
 depends=(nodejs)
 makedepends=(jq npm)
+checkdepends=(git)
 source=($url/archive/v$pkgver/$pkgname-$pkgver.tar.gz)
-b2sums=('bd4a80e02bf224fada213142176065c2c4f335878ee136f48f255e2404e4f60687a8726f175735adf02aaa88e00099f33e8e217f5f82faeeb4da8bb1c3bb6939')
+b2sums=('cfee802778a173290d286218e8e903ccb3ef803d8ff6414bd66e0d63a8d340a9dc7162859dd97b881c8f77f4beae431029c113fc60778a09ad40089c6ec24b89')
 
 prepare() {
     cd $pkgname-$pkgver
