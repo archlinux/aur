@@ -1,4 +1,4 @@
 [proton-mail-bin]
 source = "jq"
 url = "https://proton.me/download/mail/linux/version.json"
-filter = ".Releases[] | .Version"
+filter = '.Releases[] | select(.CategoryName == "Stable") | .Version'
