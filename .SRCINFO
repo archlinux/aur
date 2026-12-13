@@ -1,0 +1,12 @@
+pkgbase = evb
+	pkgdesc = EasyVoxBox helper script
+	pkgver = 10.2.0
+	pkgrel = 1
+	url = https://github.com/voxpupuli/container-voxbox
+	arch = any
+	license = AGPL-3.0-only
+	depends = bash
+	source = container-voxbox-10.2.0.tar.gz::https://github.com/voxpupuli/container-voxbox/archive/refs/tags/v10.2.0.tar.gz
+	sha256sums = fd07c713352ac0f827d18e017020bfdfd21db8c0f17be7313203eb2b26889db3
+
+pkgname = evb
