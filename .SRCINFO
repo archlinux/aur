@@ -1,6 +1,6 @@
 pkgbase = lolka-x-bin
 	pkgdesc = Native desktop client for lolka.app - chat and voice with friends
-	pkgver = 2.0.63
+	pkgver = 2.0.64
 	pkgrel = 1
 	url = https://lolka.app
 	arch = x86_64
@@ -31,12 +31,12 @@ pkgbase = lolka-x-bin
 	optdepends = libva-intel-driver: hardware video encoding/decoding (VAAPI) on Intel up to Haswell
 	optdepends = nvidia-utils: hardware video encoding (NVENC) on NVIDIA
 	optdepends = gtk3: native GTK dialogs and theme
-	provides = lolka-x=2.0.63
+	provides = lolka-x=2.0.64
 	conflicts = lolka-x
-	noextract = lolka-x-2.0.63-x86_64.pkg.tar.zst
+	noextract = lolka-x-2.0.64-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = lolka-x-2.0.63-x86_64.pkg.tar.zst::https://cdn.lolka.app/desktop/linux/2.0.63/lolka-x-bin-2.0.63-1-x86_64.pkg.tar.zst
-	sha512sums = 60d4f274fa5da36dedd56cb347269b739bf2887c9069166c5279e63f945067ac8abd250015fdf4e80e5f59004b4d76fa9d1506204c391bce158d3cc7d48512a1
+	source = lolka-x-2.0.64-x86_64.pkg.tar.zst::https://cdn.lolka.app/desktop/linux/2.0.64/lolka-x-bin-2.0.64-1-x86_64.pkg.tar.zst
+	sha512sums = 718bade6cf697dd5dacebd99b85427b2ea46ca0da1b402ecaecf0075239f5d79900934c10e4ae3c20792dfb676db3cf2f47bb9a8c39dc5352b4da0d62a4eded7
 
 pkgname = lolka-x-bin
