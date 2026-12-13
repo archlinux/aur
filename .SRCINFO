@@ -1,11 +1,21 @@
 pkgbase = kwin-alt-shift-plugin-git
-	pkgdesc = Kwin plugin for switching languages ​​using Alt-Shift (Wayland)
-	pkgver = 1.0.0
+	pkgdesc = KWin plugin to switch keyboard layouts with Left Alt+Shift on Wayland
+	pkgver = 1.0.0.r0.g83a27dc
 	pkgrel = 1
 	url = https://github.com/Azq2/kwin-alt-shift-plugin
-	arch = any
+	arch = x86_64
 	license = MIT
+	checkdepends = qt6-tools
 	makedepends = cmake
+	makedepends = extra-cmake-modules
+	makedepends = git
+	makedepends = vulkan-headers
+	depends = kwin
+	depends = qt6-base
+	depends = glibc
+	depends = libstdc++
+	provides = kwin-alt-shift-plugin=1.0.0.r0.g83a27dc
+	conflicts = kwin-alt-shift-plugin
 	source = git+https://github.com/Azq2/kwin-alt-shift-plugin
 	sha256sums = SKIP
 
