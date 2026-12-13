@@ -1,6 +1,6 @@
 _basepgkname=cosmopolitan
 pkgname="${_basepgkname}-bin"
-pkgver=4.0.2
+pkgver=5.0.0
 pkgrel=1
 pkgdesc="Build-once run-anywhere c library."
 arch=('x86_64' 'aarch64')
@@ -13,31 +13,29 @@ source=(
         )
 
 sha256sums=(
-            '85b8c37a406d862e656ad4ec14be9f6ce474c1b436b9615e91a55208aced3f44'
+            'a452a98100902479a8f36eda9c2b5f99556784127799609b01bb4cffc345efe0'
             '0a5d918ef46aaf764293fb18794eac021cb93637fe6abed7c9d3f06b7b2f4cad'
             '9351247b53d34dc584170c435512954b8eb1a69c7b3ff0bee43ce21264b8d467'
           )
 
 provides=(
         'ape'
-        'readelf'
-        'ar'
-        'cpp'
-        'c++filt'
-        'addr2line'
-        'elfedit'
-        'g++'
-        'cc'
-        'strip'
-        'nm'
-        'size'
-        'c++'
-        'objcopy'
-        'as'
-        'ld'
-        'objdump'
-        'ranlib'
-        'gcc'
+        'cosmoaddr2line'
+        'cosmoar'
+        'cosmoas'
+        'cosmoc++'
+        'cosmoc++filt'
+        'cosmoelfedit'
+        'cosmog++'
+        'cosmogcc'
+        'cosmold'
+        'cosmonm'
+        'cosmoobjcopy'
+        'cosmoobjdump'
+        'cosmoranlib'
+        'cosmoreadelf'
+        'cosmosize'
+        'cosmostrip'
     )
 
 conflicts=('cosmopolitan-git' 'wine' 'wine-staging')
@@ -60,19 +58,6 @@ checkBinary() {
 cleanBinaryName(){
   binary=$1
   echo $(echo $binary | sed "s/^${current_arch}-${current_os}-//" | sed 's/-//g')
-}
-
-build() {
-
-  for binary in $(ls "${srcdir}/bin"); do
-    # echo $binary
-    if checkBinary $binary;
-    then
-      # echo $(cleanBinaryName $binary)
-      provides+=$(cleanBinaryName $binary)
-    fi
-  done
-
 }
 
 package() {
