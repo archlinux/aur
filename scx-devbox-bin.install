@@ -2,12 +2,10 @@
 # Sourced by pacman (no shebang).
 post_install() {
   cat <<'MSG'
-==> scx_devbox is installed but not running. Either let scdr run it: pick
-    "devbox" as a scheduler in [sched_ext] (or on the Scheduling page), and
-    scdr starts and stops the unit itself. Or run it by hand with scdr's
-    [sched_ext] off: stop any other scheduler first (scxctl stop), then
-      systemctl enable --now scx_devbox
-    and back to EEVDF with: systemctl disable --now scx_devbox
+==> scdr runs scx_devbox itself on kernels with sched_ext and switches its
+    mode as you work (restart scdrd once: systemctl restart scdrd). Don't
+    enable the unit as well. Back to the kernel's own scheduler: set
+    [sched_ext] default = "eevdf", or turn it off on the Scheduling page.
 MSG
 }
 

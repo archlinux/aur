@@ -1,18 +1,18 @@
 pkgbase = scdr-bin
 	pkgdesc = Process scheduling and priority daemon for EEVDF and sched_ext kernels (prebuilt)
-	pkgver = 0.8.2
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/scdr
 	arch = x86_64
 	license = MPL-2.0
-	noextract = scdr-0.8.2-1-x86_64.pkg.tar.zst
-	noextract = scx-devbox-0.8.2-1-x86_64.pkg.tar.zst
+	noextract = scdr-0.9.0-1-x86_64.pkg.tar.zst
+	noextract = scx-devbox-0.9.0-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = scdr-0.8.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.8.2/scdr-0.8.2-1-x86_64.pkg.tar.zst
-	source = scx-devbox-0.8.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.8.2/scx-devbox-0.8.2-1-x86_64.pkg.tar.zst
-	sha256sums = d7dbb41fd3c229ffd4fa902059ec3fdad57831a41630e41079dd72bcc07a0131
-	sha256sums = 38a8762ff60b4f4a1d0a73956edebe9489580e9510eb800e8fb2d72fb471bc37
+	source = scdr-0.9.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.9.0/scdr-0.9.0-1-x86_64.pkg.tar.zst
+	source = scx-devbox-0.9.0-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/scdr/releases/download/v0.9.0/scx-devbox-0.9.0-1-x86_64.pkg.tar.zst
+	sha256sums = 06d17876571ea7bbe7e2db4f7f1fa146764b403a05e44b6908522238a6c3604d
+	sha256sums = 2c486ea4824b8c13701263920efcd9f3288a7b8f474a6114bd857994b24f118f
 
 pkgname = scdr-bin
 	pkgdesc = Process scheduling and priority daemon for EEVDF and sched_ext kernels (prebuilt)
@@ -22,9 +22,7 @@ pkgname = scdr-bin
 	depends = glibc
 	depends = dbus
 	depends = systemd
-	optdepends = scx-scheds: sched_ext schedulers ([sched_ext])
-	optdepends = scx-tools: scx_loader, which scdr drives ([sched_ext])
-	optdepends = scx-devbox: sched_ext scheduler that follows scdr profiles
+	depends = scx-devbox
 	optdepends = pipewire: audio-client role (pw-dump)
 	optdepends = gamemode: game role
 	optdepends = power-profiles-daemon: per-power-profile roles
@@ -32,7 +30,7 @@ pkgname = scdr-bin
 	optdepends = plasma-workspace: the SCDR panel widget in KDE Plasma
 	optdepends = kquickcharts: live graphs in the Plasma panel widget
 	optdepends = kcmutils: settings pages of the Plasma panel widget
-	provides = scdr=0.8.2
+	provides = scdr=0.9.0
 	conflicts = scdr
 	conflicts = uq<0.3.41
 
@@ -42,7 +40,7 @@ pkgname = scx-devbox-bin
 	license = GPL-2.0-only
 	depends = glibc
 	depends = libbpf
-	optdepends = scdr: per-process hints (batch builds, latency slices, nice) and focus hints
-	provides = scx-devbox=0.8.2
+	optdepends = scdr: runs it, switches its mode, and sends per-process and focus hints
+	provides = scx-devbox=0.9.0
 	conflicts = scx-devbox
 	conflicts = uq<0.3.41
