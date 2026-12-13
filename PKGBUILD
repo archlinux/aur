@@ -3,7 +3,7 @@
 _pkgname=opentubex
 _ghurl='https://github.com/OpenTubeX/OpenTubeX'
 pkgname=${_pkgname}-nightly-bin
-pkgver=0.38.6.nightly.4136
+pkgver=0.38.6.nightly.4144
 pkgrel=1
 # Nightlies follow the release they are numbered after, so 0.37.0.nightly.2527
 # sorts between 0.37.0 and 0.37.1. Earlier versions of this package used epoch 1.
@@ -38,5 +38,5 @@ package() {
     ln -s "/opt/OpenTubeX/$_pkgname" "$pkgdir/usr/bin/$_pkgname"
 }
 
-sha256sums_x86_64=('0bdbf869092476b475c26c3d04cc69e37775d3a48e3a58b1558434ad28157265')
-sha256sums_aarch64=('fd74ce131a81c6b68d3eb3e56b71b9178df5ee343ea2faa22d8c3aff4ffde283')
+sha256sums_x86_64=('a4fcde353e34963dd528e47055ce7702044fb334a34480bb1c92714d26f410d0')
+sha256sums_aarch64=('c621d8d50bddfa0c8e58a5a75d5c86ff7fabb0d5b21d71b288d142ddd4ab530d')
