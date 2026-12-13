@@ -1,6 +1,6 @@
-# Maintainer: Ryan Kes <ryan@andthensome.nl>
+# Maintainer: Ryan Kes <alias+aur@ryankes.eu>
 pkgname=linkwarden-obsidian-sync
-pkgver=2.6.9
+pkgver=2.6.10
 pkgrel=1
 pkgdesc="Keeps a directory of Obsidian notes in sync with your saved Linkwarden links"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ license=('GPL-3.0-only')
 options=('!debug')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/alrayyes/linkwarden-obsidian-sync/archive/v$pkgver.tar.gz")
-sha256sums=('41a1959943ae773eec2bca6b562c911cf9cd65add0979b19715c3b8b7b93f7fd')
+sha256sums=('9dbbbbc6bd555a532e08da2a6d9973bfd1b5659ccbccd60bade984dd33e1db9e')
 
 build() {
   cd "$pkgname-$pkgver"
