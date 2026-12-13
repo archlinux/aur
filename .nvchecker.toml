@@ -1,2 +1,7 @@
+# Current Qt6 line -- unpinned, unlike maintained/kcalutils5 which is deliberately
+# held at the last Qt5 release (23.08.5). Arch shipped a blank "manual" config.
 [kcalutils]
-source = "manual"
+source = "git"
+git = "https://invent.kde.org/pim/kcalutils.git"
+prefix = "v"
+use_max_tag = true
