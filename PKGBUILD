@@ -1,7 +1,7 @@
 # Maintainer: Cycl0o0 <contact@cyclooo.fr>
 # OpenDeezer terminal client (builds from the tagged source).
 pkgname=opendeezer
-pkgver=3.2.0
+pkgver=3.2.1
 pkgrel=1
 pkgdesc="Native terminal client for browsing and streaming a Deezer library"
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('alsa-lib')
 makedepends=('go' 'git')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0a3d2ae9c03bd5e3e365afee22072b893e4bd52094cb5622ab747706139aa305')
+sha256sums=('26fa4f1324ff03414235c5b381740c3c9082a348b4796bc760b18dd37e39a37f')
 
 prepare() {
   cd "OpenDeezer-$pkgver"
