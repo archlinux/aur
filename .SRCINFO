@@ -1,13 +1,13 @@
 pkgbase = rkdeveloptool-gui-appimage
 	pkgdesc = RKDevelopTool GUI is a graphical front-end for Rockchip's official rkdeveloptool
-	pkgver = 5.7.2
+	pkgver = 5.7.3
 	pkgrel = 1
 	url = https://github.com/gahingwoo/RKDevelopTool-GUI
 	arch = x86_64
 	license = GPL-3.0-only
 	depends = fuse2
 	options = !strip
-	source = rkdeveloptool-gui-v5.7.2-x86_64.AppImage::https://github.com/gahingwoo/RKDevelopTool-GUI/releases/download/5.7.2/RKDevelopTool-GUI-5.7.2-x86_64.AppImage
-	sha256sums = 146e6b567a399dbfdf7a94a43ade5c62118719d41b2ab4431c5b664dca9be368
+	source = rkdeveloptool-gui-v5.7.3-x86_64.AppImage::https://github.com/gahingwoo/RKDevelopTool-GUI/releases/download/5.7.3/RKDevelopTool-GUI-5.7.3-x86_64.AppImage
+	sha256sums = f768d252498baada104bac77babab84b4c57af5b36e41a9cb5e964e7b11196db
 
 pkgname = rkdeveloptool-gui-appimage
