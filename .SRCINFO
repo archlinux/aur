@@ -1,0 +1,23 @@
+pkgbase = rumu-nightly-bin
+	pkgdesc = Small, calm AI agent with a good memory (nightly build)
+	pkgver = 0.1.0.nightly.202612131622
+	pkgrel = 1
+	url = https://github.com/rumu-dev/rumu
+	install = rumu.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	license = Apache-2.0
+	depends = glibc
+	depends = libgcc
+	provides = rumu
+	conflicts = rumu
+	options = !debug
+	source = rumu.service
+	sha256sums = 541836b01e9d91406014ce82d32af6b154ba06ded96824610404e37afdc83916
+	source_x86_64 = rumu-nightly-bin-0.1.0.nightly.202612131622-x86_64.tar.gz::https://github.com/rumu-dev/rumu/releases/download/nightly/rumu-0.1.0-nightly.202612131622-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 076ca26a76643ac0fe0f069b97c1208e8a0fbaf3484521492bf71f2d64730ac2
+	source_aarch64 = rumu-nightly-bin-0.1.0.nightly.202612131622-aarch64.tar.gz::https://github.com/rumu-dev/rumu/releases/download/nightly/rumu-0.1.0-nightly.202612131622-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 11de102090b5664296fdb084dba77eff8aa87781120c10b200147ef66216105a
+
+pkgname = rumu-nightly-bin

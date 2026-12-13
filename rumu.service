@@ -1,0 +1,14 @@
+[Unit]
+Description=rumu AI agent server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Through the user's login shell, so the agent's bash tool sees the
+# same PATH as a terminal rather than systemd's minimal one.
+ExecStart=/bin/sh -c 'exec "$${SHELL:-/bin/sh}" -lc "exec /usr/bin/rumu"'
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

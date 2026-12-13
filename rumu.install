@@ -1,0 +1,4 @@
+post_install() {
+  echo "Start rumu with: systemctl --user enable --now rumu"
+  echo "Then open http://localhost:7878/#token=<contents of ~/.rumu/token>"
+}
