@@ -1,17 +1,16 @@
 pkgbase = mingw-w64-rhash
 	pkgdesc = Utility for verifying hash sums of files (mingw-w64)
-	pkgver = 1.3.9
+	pkgver = 1.4.6
 	pkgrel = 1
 	url = https://github.com/rhash/RHash
 	arch = any
-	license = BSD
+	license = 0BSD
 	makedepends = mingw-w64-gcc
 	depends = mingw-w64-crt
-	options = !buildflags
 	options = !strip
 	options = staticlibs
-	source = https://github.com/rhash/RHash/archive//v1.3.9.tar.gz
-	sha256sums = 42b1006f998adb189b1f316bf1a60e3171da047a85c4aaded2d0d26c1476c9f6
+	options = !buildflags
+	source = RHash-1.4.6.tar.gz::https://github.com/rhash/RHash/archive/v1.4.6.tar.gz
+	b2sums = 15ee0bc55745937a3e2f7d7e7b4193a19691e2678cdbc0a2caf19f16a7742100174e283edfef0449854fd24624e708078877643ce062c3babbc9b57992f73b81
 
 pkgname = mingw-w64-rhash
-
