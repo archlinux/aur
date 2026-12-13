@@ -2,7 +2,7 @@
 # Contributor: François-Xavier Bru <francoisxavier.bru at orange dot com>
 
 pkgname=dependency-check-cli
-pkgver=13.0.0 # renovate: datasource=github-tags depName=dependency-check/DependencyCheck
+pkgver=13.1.0 # renovate: datasource=github-tags depName=dependency-check/DependencyCheck
 pkgrel=1
 pkgdesc="Dependency-Check is a Software Composition Analysis (SCA) tool that attempts to detect publicly disclosed vulnerabilities contained within a project's dependencies."
 arch=('any')
@@ -23,4 +23,4 @@ package() {
     "${pkgdir}"/usr/bin/dependency-check
 }
 
-sha256sums=('44d920d1ec03e948df862a253f0912782a31b9beee8a7c8895b9cb95760176ed')
+sha256sums=('978733c2db2c55f60638deb2ea35f5dd05873e8417f408493f1e54aa7b4a525d')
