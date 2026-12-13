@@ -3,7 +3,7 @@
 
 pkgname=helm-ls
 pkgver=0.5.5
-pkgrel=1
+pkgrel=2
 _commit=4525406b9e09d66390ff326351fd64b09654c09d
 pkgdesc='Language server for Helm'
 license=(MIT)
@@ -16,7 +16,10 @@ md5sums=('SKIP')
 arch=(x86_64)
 depends=(glibc)
 makedepends=(git go)
-checkdepends=(yaml-language-server)
+checkdepends=(
+  'yaml-language-server>=2.0.0'
+  # yaml-language-server-git
+)
 optdepends=('yaml-language-server: yamlls integration')
 options=('!debug')
 
