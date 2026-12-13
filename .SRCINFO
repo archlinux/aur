@@ -1,13 +1,13 @@
 pkgbase = pi-ext-goal
 	pkgdesc = Autonomous goal loop for the Pi coding agent: keeps working until the goal is verified complete
-	pkgver = 0.55.13
+	pkgver = 0.56.0
 	pkgrel = 1
 	url = https://github.com/narumiruna/pi-extensions
 	install = pi-ext-goal.install
 	arch = any
 	license = MIT
 	makedepends = npm
-	source = pi-goal-0.55.13.tgz::https://registry.npmjs.org/@narumitw/pi-goal/-/pi-goal-0.55.13.tgz
-	sha256sums = 073e638b194e29b65352f8a3c92793c6ff85c7974f6c403f9b1056146f905eb4
+	source = pi-goal-0.56.0.tgz::https://registry.npmjs.org/@narumitw/pi-goal/-/pi-goal-0.56.0.tgz
+	sha256sums = e7a547123abba62a2abbf6a4275aa77e9787778e4587df4e469115f29d5a4f0e
 
 pkgname = pi-ext-goal

@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=pi-ext-goal
-pkgver=0.55.13
+pkgver=0.56.0
 pkgrel=1
 pkgdesc='Autonomous goal loop for the Pi coding agent: keeps working until the goal is verified complete'
 arch=('any')
@@ -16,7 +16,7 @@ _npmname=@narumitw/pi-goal
 _tarball=pi-goal
 
 source=("${_tarball}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/${_tarball}-${pkgver}.tgz")
-sha256sums=('073e638b194e29b65352f8a3c92793c6ff85c7974f6c403f9b1056146f905eb4')
+sha256sums=('e7a547123abba62a2abbf6a4275aa77e9787778e4587df4e469115f29d5a4f0e')
 
 latestver() {
   curl -fsSL "https://registry.npmjs.org/${_npmname}/latest" | jq -r '.version'
