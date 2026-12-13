@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A GPU terminal where every workspace is a node on a canvas, built for running coding agents side by side"
 
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -33,7 +33,7 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/downloa
 sha256sums=('a77981adb2c5d555e519db4f9aff03877b4b99b6649d937b13b2d1e6c1051342'
             'e57f1c320b8cf8798a7d2ff83a6f9e06a33a03585f6e065fea97f1d86db84052'
             '34665cbafd2a6cc642a22ab9d1d98df2747ab06c8717a68e40443fc62594c902')
-sha256sums_x86_64=('aeaaea6645066d8a30c62dd1fc7dc71893d46c1d7a654707696b16234adaf0da')
+sha256sums_x86_64=('720f35d672d53c9e8499456f7911062ebb7863b3d562f9d805d787be6807c118')
 
 
 package() {
