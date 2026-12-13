@@ -5,8 +5,8 @@
 # Contributor: Filipe Nascimento <flipee at tuta dot io>
 
 pkgname=dstask
-pkgdesc='Git-powered terminal-based todo/note manager with full markdown note for each task'
-pkgver=1.2.0
+pkgdesc='Git-powered terminal-based todo/note manager with a markdown note page per task'
+pkgver=1.3.0
 pkgrel=1
 url='https://github.com/naggie/dstask'
 arch=('aarch64' 'armv6h' 'armv7h' 'i686' 'x86_64' )
@@ -14,7 +14,7 @@ license=('MIT')
 makedepends=('git' 'go')
 depends=('glibc')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b3128e88b4d55ff335e6ca61e04034c04fc7734952283bb66f74641b455c3c2a')
+sha256sums=('15ad4db9c5f1999e748d8a78b13b9a93078ffbca312bf6d3c8bb93c1bee5ce2d')
 
 build() {
   _commit=$(zcat "$pkgname-$pkgver.tar.gz" | git get-tar-commit-id)
