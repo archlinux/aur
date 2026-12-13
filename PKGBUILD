@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=merry-bin
-pkgver=0.1.5
+pkgver=0.1.6
 pkgrel=1
 pkgdesc="Lightweight terminal coding agent with a CLI and TUI"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/merry-v${pkgver}-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/merry-v${pkgver}-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('ef6ca87a340ec78e8c0f39da34a818a7da5828ab7922fd9c47491ea06c5c9689')
-sha256sums_aarch64=('6cac61e875030bb1e685c528048d8e8bea8ef106092b417140ceb579f38c7a96')
+sha256sums_x86_64=('46549d8f295cdcbac0fd33e34006b0e4060fe1294ffb85ce9a4329220a34e65a')
+sha256sums_aarch64=('c1007fb13cde326a2227588172a6deaf59d4be53dde3004e8dadd58ff2612c57')
 
 package() {
   local _dir
