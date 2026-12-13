@@ -1,10 +1,10 @@
 # Maintainer: sukanka <su975853527@gmail.com>
 
 _pkgname=tsDyn
-_pkgver=11.0.5.2
+_pkgver=11.0.6
 pkgname=r-${_pkgname,,}
-pkgver=11.0.5.2
-pkgrel=5
+pkgver=11.0.6
+pkgrel=1
 pkgdesc='Nonlinear Time Series Models with Regime Switching'
 arch=('x86_64')
 url="https://cran.r-project.org/package=${_pkgname}"
@@ -27,7 +27,7 @@ optdepends=(
   r-tidyverse
 )
 source=("https://cran.r-project.org/src/contrib/Archive/${_pkgname}/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('e748c601827920fbaefa7c3d9f9f2fce0e91726d56bdb58dfc5180815c81c06c')
+sha256sums=('5ae8676077e0f2ff7a1c24de3c7394330dae9f21bfd6666dbd77bc51928eb9f4')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

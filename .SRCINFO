@@ -1,7 +1,7 @@
 pkgbase = r-tsdyn
 	pkgdesc = Nonlinear Time Series Models with Regime Switching
-	pkgver = 11.0.5.2
-	pkgrel = 5
+	pkgver = 11.0.6
+	pkgrel = 1
 	url = https://cran.r-project.org/package=tsDyn
 	arch = x86_64
 	license = GPL
@@ -18,7 +18,7 @@ pkgbase = r-tsdyn
 	optdepends = r-scatterplot3d
 	optdepends = r-sm
 	optdepends = r-tidyverse
-	source = https://cran.r-project.org/src/contrib/Archive/tsDyn/tsDyn_11.0.5.2.tar.gz
-	sha256sums = e748c601827920fbaefa7c3d9f9f2fce0e91726d56bdb58dfc5180815c81c06c
+	source = https://cran.r-project.org/src/contrib/Archive/tsDyn/tsDyn_11.0.6.tar.gz
+	sha256sums = 5ae8676077e0f2ff7a1c24de3c7394330dae9f21bfd6666dbd77bc51928eb9f4
 
 pkgname = r-tsdyn
