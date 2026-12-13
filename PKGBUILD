@@ -4,8 +4,8 @@
 
 _pkgname=dbeaver
 pkgname=dbeaver-ce-bin
-pkgver=26.2.5.2
-pkgrel=2
+pkgver=26.3.0
+pkgrel=1
 pkgdesc="Free universal SQL Client for developers and database administrators (community edition)"
 arch=('x86_64' 'aarch64')
 url="https://dbeaver.io/"
@@ -21,8 +21,8 @@ source_x86_64=("${_pkgname}-${pkgver}.linux-x86_64.tar.gz"::"https://github.com/
 sha256sums=('9480a7d08f680e10c399db070c5a04cbabf282442602a2ef83d1159fe7c3e88b'
             '406a2980806c394670e88b1ae70134900be376c2ea4a4216610591cc8b557526'
             '603f7aa912685b69ca558ca7586585b7a314ca1b743be574db7bcd7a31c2ea2d')
-sha256sums_x86_64=('315ab02e6e4bb09d6fe43ab156ceb22def1d074d911558795bd2ee8fdc0f4b6b')
-sha256sums_aarch64=('1cd92d8ccb7461fce787d35258bbf24104f5059871bef235c6445a5e3ea843aa')
+sha256sums_x86_64=('3d0653a4afbf0ffc7e7927ea793f1a59afb245c48702b5db757b83fd963a02d5')
+sha256sums_aarch64=('2141c907f7d43f402370ef7ac07fea8e88c7d05f8e533cb3e508a90d956c083f')
 install="${pkgname}.install"
 
 prepare() {
