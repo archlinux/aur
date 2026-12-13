@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=The Ground Gives Way
+GenericName=Roguelike
+Comment=A coffeebreak roguelike by BtS
+Exec=tggw
+Icon=tggw
+Terminal=false
+Categories=Game;RolePlaying;
+Keywords=tggw;dungeon;
+StartupWMClass=conhost.exe

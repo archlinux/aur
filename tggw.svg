@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="8" fill="#000" stroke="#00a8a8" stroke-width="3" stroke-dasharray="6 3"/>
+  <text x="32" y="45" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="40" font-weight="bold" fill="#55ffff" text-anchor="middle">@</text>
+</svg>
