@@ -1,0 +1,35 @@
+pkgbase = sweets-bin
+	pkgdesc = Dynamic Wayland compositor with Lua configuration (prebuilt)
+	pkgver = 0.15.0beta.6
+	pkgrel = 1
+	url = https://github.com/sweetwm/Sweets
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	depends = cairo
+	depends = glib2
+	depends = glibc
+	depends = libgcc
+	depends = libglvnd
+	depends = libinput>=1.23
+	depends = libxkbcommon
+	depends = mesa
+	depends = pango
+	depends = seatd
+	depends = systemd-libs
+	depends = wayland
+	optdepends = foot: default terminal shortcut
+	optdepends = xorg-xwayland: run X11 applications
+	optdepends = xdg-desktop-portal-gtk: file chooser and other desktop portals
+	optdepends = xdg-desktop-portal-wlr: screenshot and screen sharing portals
+	provides = sweets=0.15.0beta.6
+	conflicts = sweets
+	conflicts = sweets-git
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/sweetwm/Sweets/releases/download/v0.15.0-beta.6/sweets-0.15.0-beta.6-x86_64-linux.tar.xz
+	sha256sums_x86_64 = 06e9f0bd8be78a5b18844c4930042638649d9a9b5c343f2f2ea582c0d47f8efc
+	source_aarch64 = https://github.com/sweetwm/Sweets/releases/download/v0.15.0-beta.6/sweets-0.15.0-beta.6-aarch64-linux.tar.xz
+	sha256sums_aarch64 = 581c9c1af042552484b7f0e2a082c74a3b3bdb1b3967d5c7c398c04ad586bf89
+
+pkgname = sweets-bin
