@@ -2,7 +2,7 @@
 
 pkgauthor="anlar"
 pkgname="tewi"
-pkgver=5.0.0
+pkgver=6.0.0
 pkgrel=1
 pkgdesc="Text-based interface for BitTorrent clients (Transmission, qBittorrent, Deluge, rTorrent)"
 
@@ -23,7 +23,7 @@ optdepends=('python-debugpy: remote debugging with --debug')
 
 source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 # source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a31c8ec8335873547b186ce1624688b31007edb6835bfa56f36e3482772cb0ef')
+sha256sums=('08b2287291fd2983dee15a68adff41aaee2461d8841e06056dc8acd36db7491e')
 
 build() {
     cd "${srcdir}/${_pypi_package//-/_}-${pkgver}/" || exit
