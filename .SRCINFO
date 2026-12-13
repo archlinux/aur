@@ -1,11 +1,12 @@
 pkgbase = soia-bin
 	pkgdesc = Media player based on libmpv, with DLNA, SMB and WebDAV support
-	pkgver = 0.2.11
+	pkgver = 0.2.15
 	pkgrel = 1
 	url = https://github.com/FengZeng/soia
 	arch = x86_64
 	license = GPL-3.0-only
 	depends = libselinux
+	depends = libpulse
 	depends = gtk3
 	depends = webkit2gtk-4.1
 	depends = libayatana-appindicator
@@ -17,10 +18,10 @@ pkgbase = soia-bin
 	conflicts = soia
 	options = !strip
 	options = !debug
-	source = Soia-v0.2.11-Linux-x64-wayland.AppImage::https://github.com/FengZeng/soia/releases/download/v0.2.11/Soia-v0.2.11-Linux-x64-wayland.AppImage
+	source = Soia-v0.2.15-Linux-x64-wayland.AppImage::https://github.com/FengZeng/soia/releases/download/v0.2.15/Soia-v0.2.15-Linux-x64-wayland.AppImage
 	source = soia.desktop
-	source = soia.png::https://raw.githubusercontent.com/FengZeng/soia/v0.2.11/src-tauri/icons/128x128.png
-	sha256sums = 1aef71d080dee02e3dd6a8f6894db0a3314e31df5676f45504bde0d3d86c7113
+	source = soia.png::https://raw.githubusercontent.com/FengZeng/soia/v0.2.15/src-tauri/icons/128x128.png
+	sha256sums = dc2f96c325d3b18eec7a10b0f5d979faa38cba4649550a59cb8f7587de47b7f3
 	sha256sums = aa486e81f520b1d02f62a55977218032a863b5f065e2bb086054e28d09b5428d
 	sha256sums = d5eb173344a8548a2cb290bb74b1dec85500a1eae35e07647451e3b54ed35fcd
 
