@@ -1,19 +1,11 @@
 # Maintainer: ZCode-CE <https://github.com/Zcode-CE/Zcode-CE/issues>
-#
-# 为什么直接安装官方构建的 pacman 包，而不是用系统 Electron 重新组装：
-# 上游的 zcode-bin 走「下载 .deb + asar 解包 + 系统 Electron 启动」的路线，体积小，
-# 但把 Electron 版本耦合给了发行版 —— Electron 大版本升级时应用可能起不来。
-# 本包直接安装我们 CI 产出的 .pkg.tar.zst：它自带 Electron，与 Release 里的产物完全一致，
-# 用户装到的就是我们构建并测试过的那一份。
-#
-# 该包由 electron-builder 用 fpm 生成，依赖、桌面文件、图标、chrome-sandbox 处理都已就绪，
-# 因此这里不需要额外加工，只做下载与校验。
-
+# 直接安装社区版 CI 的 pacman 包，沿用随包 Electron。
 pkgname=zcode-ce-bin
 _pkgname=ZCode-CE
-pkgver=3.17.2.ce.1
-# 上游版本号形如 3.14.1-ce.1；pacman 的 pkgver 不允许连字符，改用点号。
-# 与包内 .PKGINFO 的 3.14.1_ce.1 对应，语义相同。
+# 只跟随已有 pacman 资产的稳定版；pkgver 不允许连字符。
+_upstream_ver=4.2.0-ce.1
+_upstream_tag="v${_upstream_ver}"
+pkgver=${_upstream_ver//-/.}
 pkgrel=1
 pkgdesc="ZCode 的开源社区版：移除遥测、保留官方服务权益、开源文档与桌面自动化能力"
 arch=('x86_64')
@@ -36,15 +28,10 @@ install=zcode-ce-bin.install
 # 产物已由上游构建与体积审计，不需要本地 strip。
 options=('!strip')
 
-# 上游的版本号与 tag 形如 3.14.1-ce.1（含连字符），而 pacman 的 pkgver 不允许连字符，
-# 所以 pkgver 用点号形式 3.14.1.ce.1，下载地址仍按上游原样拼接。
-_upstream_ver=3.17.2-ce.1
-_upstream_tag=v3.17.2-ce.1
-
 source=(
     "${pkgname}-${pkgver}.pkg.tar.zst::https://github.com/Zcode-CE/Zcode-CE/releases/download/${_upstream_tag}/${_pkgname}-${_upstream_ver}-linux-x64.pkg.tar.zst"
 )
-sha256sums=('65517eb7e235543d710df402a89dc8c72363f0b889b701a31cb4d3dd1443001d')
+sha256sums=('3be161982faf5e27707bcb5d039fcb5981347be40d047ccc046cc3b277a22d40')
 
 package() {
     # 源就是我们自己的 pacman 包：直接解到 ${pkgdir} 即可，不需要再打包一次。

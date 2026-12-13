@@ -1,6 +1,6 @@
 pkgbase = zcode-ce-bin
 	pkgdesc = ZCode 的开源社区版：移除遥测、保留官方服务权益、开源文档与桌面自动化能力
-	pkgver = 3.17.2.ce.1
+	pkgver = 4.2.0.ce.1
 	pkgrel = 1
 	url = https://github.com/Zcode-CE/Zcode-CE
 	install = zcode-ce-bin.install
@@ -15,7 +15,7 @@ pkgbase = zcode-ce-bin
 	depends = mesa
 	depends = xdg-utils
 	options = !strip
-	source = zcode-ce-bin-3.17.2.ce.1.pkg.tar.zst::https://github.com/Zcode-CE/Zcode-CE/releases/download/v3.17.2-ce.1/ZCode-CE-3.17.2-ce.1-linux-x64.pkg.tar.zst
-	sha256sums = 65517eb7e235543d710df402a89dc8c72363f0b889b701a31cb4d3dd1443001d
+	source = zcode-ce-bin-4.2.0.ce.1.pkg.tar.zst::https://github.com/Zcode-CE/Zcode-CE/releases/download/v4.2.0-ce.1/ZCode-CE-4.2.0-ce.1-linux-x64.pkg.tar.zst
+	sha256sums = 3be161982faf5e27707bcb5d039fcb5981347be40d047ccc046cc3b277a22d40
 
 pkgname = zcode-ce-bin
