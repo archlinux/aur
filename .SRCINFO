@@ -1,25 +1,33 @@
 pkgbase = winghexexplorer2
 	pkgdesc = 一个自由强大跨平台的十六进制编辑器 / A free, powerful, cross-platform hex editor
-	pkgver = 2.3.8
+	pkgver = 3.0.0
 	pkgrel = 1
 	url = https://github.com/Wing-summer/WingHexExplorer2
-	install = winghexexplorer2.install
 	arch = x86_64
 	arch = aarch64
+	arch = riscv64
 	license = AGPL-3.0-only
 	makedepends = git
 	makedepends = cmake
-	makedepends = gcc
-	makedepends = clang
-	makedepends = qt6-tools
-	makedepends = qt6-translations
-	makedepends = nodejs
 	makedepends = ninja
+	makedepends = clang
+	makedepends = python
+	makedepends = python-pip
+	makedepends = qt6-doc
+	makedepends = patchelf
 	depends = qt6-base
-	optdepends = qt6-translations: translations
+	depends = qt6-svg
+	depends = qt6-tools
+	depends = openssl
+	depends = libffi
+	depends = shared-mime-info
+	depends = desktop-file-utils
+	depends = hicolor-icon-theme
+	optdepends = qt6-translations: Qt dialog translations
 	conflicts = winghexexplorer2-git
 	options = !strip
-	source = git+https://github.com/Wing-summer/WingHexExplorer2.git#tag=v2.3.8
+	source = git+https://github.com/Wing-summer/WingHexExplorer2.git#tag=v3.0.0
 	sha256sums = SKIP
+	makedepends_riscv64 = zstd
 
 pkgname = winghexexplorer2

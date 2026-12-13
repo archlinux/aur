@@ -1,78 +1,70 @@
 # Maintainer: wingsummer <wing-summer@qq.com>
 
 pkgname=winghexexplorer2
-pkgver=2.3.8
+pkgver=3.0.0
 pkgrel=1
 pkgdesc='一个自由强大跨平台的十六进制编辑器 / A free, powerful, cross-platform hex editor'
-url="https://github.com/Wing-summer/WingHexExplorer2"
-
-arch=(x86_64 aarch64)
+arch=(x86_64 aarch64 riscv64)
+url='https://github.com/Wing-summer/WingHexExplorer2'
 license=(AGPL-3.0-only)
+depends=(qt6-base qt6-svg qt6-tools openssl libffi shared-mime-info desktop-file-utils hicolor-icon-theme)
+makedepends=(git cmake ninja clang python python-pip qt6-doc patchelf)
+makedepends_riscv64=(zstd)
+optdepends=('qt6-translations: Qt dialog translations')
 conflicts=(winghexexplorer2-git)
-
-depends=('qt6-base')
-makedepends=('git' 'cmake' 'gcc' 'clang' 'qt6-tools' 'qt6-translations' 'nodejs' 'ninja')
-optdepends=('qt6-translations: translations')
-source=("git+$url.git#tag=v$pkgver")
-sha256sums=('SKIP')
-options=('!strip')
-
-install=winghexexplorer2.install
+source=("git+${url}.git#tag=v${pkgver}")
+sha256sums=(SKIP)
+options=(!strip)
 
 prepare() {
     cd "$srcdir/WingHexExplorer2"
-    sed -i 's|git@github.com:|https://github.com/|g' .gitmodules
-    git submodule sync
-    git submodule update --init
-    git submodule foreach --recursive "
-        if [ -f .gitmodules ]; then
-            sed -i 's|git@github.com:|https://github.com/|g' .gitmodules
-            git submodule sync
-        fi
-    "
-    git submodule update --init --recursive
+    git -c url.https://github.com/.insteadOf=git@github.com: submodule update --init --recursive
+    if [[ $CARCH == riscv64 ]]; then
+        # The generator's bundled libclang has no RISC-V wheel.
+        python -m venv "$srcdir/codegen"
+        "$srcdir/codegen/bin/python" packaging/release.py prepare-system-codegen
+    fi
 }
 
 build() {
-    cd "$srcdir/WingHexExplorer2"
-    local _flags=(
-        -D CMAKE_INSTALL_PREFIX=/opt
-        -D CMAKE_BUILD_TYPE=Release
-        -D WINGHEX_USE_FRAMELESS=ON
-        -D WINGHEX_BUILD_TEST_PLUGIN=OFF
-        -D WINGHEX_BUILD_SHARED_MEM_EXT=OFF
-        -D WINGHEX_ANGEL_LSP=ON
-        -D WINGHEX_OPTIMIZE_FOR_NATIVE=ON
-    )
-    cmake -G Ninja -S . -B build "${_flags[@]}"
-    cmake --build build -- -j"$(nproc)"
-}
-
-check() {
-    true
+    local flags=(-DCMAKE_BUILD_TYPE=Release "-DWINGHEX_PACKAGE_VERSION=$pkgver")
+    if [[ $CARCH == riscv64 ]]; then
+        flags+=(
+            -DWINGHEX_USE_SYSTEM_CLANG=ON
+            -DWINGLUAUQT_BOOTSTRAP_PYTHON=OFF
+            "-DPython3_EXECUTABLE=$srcdir/codegen/bin/python"
+            -DCPPTRACE_USE_EXTERNAL_ZSTD=ON
+            -DWINGHEX_ENABLE_IPO=OFF
+        )
+    fi
+    cmake -S "$srcdir/WingHexExplorer2" -B "$srcdir/build" -G Ninja "${flags[@]}"
+    cmake --build "$srcdir/build"
 }
 
 package() {
-    cd "$srcdir/WingHexExplorer2"
-    local _optdir="$pkgdir/opt/WingHexExplorer2"
-    local _mkinst="mkinstaller/pyscript"
+    local app=WingHexExplorer2 id=com.wingsummer.winghexexplorer2
+    local prefix="$pkgdir/usr/lib/$pkgname" share="$pkgdir/usr/share"
+    local file component
+    cd "$srcdir/$app"
 
-    mkdir -p "$_optdir"
-    install -Dm755 build/WingHexExplorer2 "$_optdir/WingHexExplorer2"
-    install -Dm644 build/WingPlugin/libWingPlugin.so "$_optdir/libWingPlugin.so"
-
-    for _sub in plugin scripts certs; do
-        mkdir -p "$_optdir/$_sub"
+    for component in WingHexPayload LuauModules LuauDefinitions; do
+        cmake --install "$srcdir/build" --prefix "$prefix" --component "$component"
     done
+    install -d "$prefix/scripts" "$prefix/plugin" "$prefix/certs" "$pkgdir/usr/bin"
+    patchelf --set-rpath '$ORIGIN/lib' "$prefix/$app"
+    ln -s "../lib/$pkgname/$app" "$pkgdir/usr/bin/$app"
 
-    cp -a "$_mkinst/share" "build/lang" "build/lsp" "$_optdir/"
+    install -Dm644 -t "$share/applications" packaging/"$id"*.desktop
+    install -Dm644 packaging/"$id.appdata.xml" "$share/metainfo/$id.appdata.xml"
+    install -Dm644 packaging/x-winghex.xml "$share/mime/packages/x-winghex.xml"
+    local icons="$share/icons/hicolor/scalable"
+    install -Dm644 images/application.svg "$icons/apps/$id.svg"
+    install -Dm644 shared/app-diff.svg "$icons/apps/$id.WingHexDiff.svg"
+    install -Dm644 shared/app-script.svg "$icons/apps/$id.WingHexScript.svg"
+    install -Dm644 images/project.svg "$icons/mimetypes/application-x-winghex.svg"
 
-    for _f in LICENSE authorband.svg licenseband.svg screenshot.png README.md images/author.jpg; do
-        install -Dm644 "$srcdir/WingHexExplorer2/${_f}" "$_optdir/${_f##*/}"
+    install -Dm644 LICENSE "$share/licenses/$pkgname/LICENSE"
+    for file in README.md README_en.md authorband.svg licenseband.svg screenshot.png Donate.jpg CONTRIBUTING.md CODE_OF_CONDUCT.md images/author.jpg images/application.svg; do
+        install -Dm644 "$file" "$share/doc/$pkgname/$file"
     done
-
-    local md5=$(md5sum "$_optdir/WingHexExplorer2" | cut -d' ' -f1 | tr '[:lower:]' '[:upper:]')
-    echo "$md5" > "$_optdir/md5sums"
-
-    install -Dm644 "$_mkinst/com.wingsummer.winghexexplorer2.desktop" "$pkgdir/usr/share/applications/com.wingsummer.winghexexplorer2.desktop"
 }
