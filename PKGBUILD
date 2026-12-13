@@ -1,6 +1,6 @@
 # Maintainer: Christopher Patrick Fair <christopherpatrickfair@gmail.com>
 pkgname=latinwords
-pkgver=0.1.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="Go Whitaker's WORDS with plain-English grammar, full declensions/conjugations, paragraph translator, CLI, and Wails GUI"
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ license=('MIT' 'LicenseRef-PublicDomain')
 depends=('gtk3' 'webkit2gtk-4.1')
 makedepends=('go' 'nodejs' 'npm' 'pkgconf')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/chrisfair/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('05023d46266dc61ce2f8cf9b489866dd416655f0e04f683a6e8701e44cb45b7a')
+sha256sums=('592aa35d879b3ff3d6b9b3bca52ff7a4834cf3dfc12a4e373dc7c0dd1fd80469')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
@@ -39,6 +39,7 @@ package() {
   cd "${srcdir}/${pkgname}-${pkgver}"
   install -Dm755 bin/latinwords "${pkgdir}/usr/bin/latinwords"
   install -Dm755 build/bin/latinwords-gui "${pkgdir}/usr/bin/latinwords-gui"
+  install -Dm644 packaging/latinwords.1 "${pkgdir}/usr/share/man/man1/latinwords.1"
   install -Dm644 packaging/latinwords.desktop "${pkgdir}/usr/share/applications/latinwords.desktop"
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
