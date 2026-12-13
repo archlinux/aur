@@ -1,7 +1,7 @@
 pkgbase = thrive
 	pkgdesc = the evolution game Thrive.
-	pkgver = 1.9.0
-	pkgrel = 2
+	pkgver = 2.0.0
+	pkgrel = 1
 	url = https://revolutionarygamesstudio.com/
 	arch = x86_64
 	arch = aarch64
@@ -20,15 +20,17 @@ pkgbase = thrive
 	depends = glibc
 	noextract = godot-mono-export-templates-4.7.2.zip
 	options = !lto
-	source = git+https://github.com/Revolutionary-Games/Thrive.git#tag=v1.9.0
+	source = git+https://github.com/Revolutionary-Games/Thrive.git#tag=v2.0.0
 	source = git+https://github.com/Revolutionary-Games/RevolutionaryGamesCommon.git
 	source = git+https://github.com/jrouwe/JoltPhysics.git
 	source = git+https://github.com/cameron314/concurrentqueue.git
 	source = git+https://github.com/godotengine/godot-cpp.git
 	source = git+https://github.com/Revolutionary-Games/Arch.Extended.git
 	source = git+https://github.com/Revolutionary-Games/Arch.git
+	source = git+https://github.com/hhyyrylainen/GodotPckTool.git
 	source = godot-mono-export-templates-4.7.2.zip::https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_mono_export_templates.tpz
-	sha256sums = 607c9a2b31cff06ddbb6b5edf2649e974a6eedbe410d986ab9584196d39a2088
+	sha256sums = 7531d80946b2ec3a0d8dd0fb7dce786d3171a172f0b63741f1e5a0712bb7a8dd
+	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP

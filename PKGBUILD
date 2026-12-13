@@ -4,8 +4,8 @@ _godot=4.7.2
 _system_godot=${MAKEPKG_THRIVE_SYSTEM_GODOT:-false}
 
 pkgname=thrive
-pkgver=1.9.0
-pkgrel=2
+pkgver=2.0.0
+pkgrel=1
 pkgdesc="the evolution game Thrive."
 arch=("x86_64" "aarch64")
 url="https://revolutionarygamesstudio.com/"
@@ -18,8 +18,10 @@ source=("git+https://github.com/Revolutionary-Games/Thrive.git#tag=v$pkgver"
         "git+https://github.com/cameron314/concurrentqueue.git"
         "git+https://github.com/godotengine/godot-cpp.git"
         "git+https://github.com/Revolutionary-Games/Arch.Extended.git"
-        "git+https://github.com/Revolutionary-Games/Arch.git")
-sha256sums=('607c9a2b31cff06ddbb6b5edf2649e974a6eedbe410d986ab9584196d39a2088'
+        "git+https://github.com/Revolutionary-Games/Arch.git"
+        "git+https://github.com/hhyyrylainen/GodotPckTool.git")
+sha256sums=('7531d80946b2ec3a0d8dd0fb7dce786d3171a172f0b63741f1e5a0712bb7a8dd'
+            'SKIP'
             'SKIP'
             'SKIP'
             'SKIP'
