@@ -1,0 +1,17 @@
+pkgbase = openvox-editor-services
+	pkgdesc = Language server implementation for openvox
+	pkgver = 4.0.3
+	pkgrel = 1
+	url = https://github.com/voxpupuli/openvox-editor-services
+	arch = any
+	license = Apache-2.0
+	depends = bash
+	depends = ruby
+	depends = openvox
+	depends = puppet-lint
+	provides = puppet-editor-services
+	conflicts = puppet-editor-services
+	source = openvox-editor-services-4.0.3.tar.gz::https://github.com/voxpupuli/openvox-editor-services/archive/v4.0.3.tar.gz
+	sha256sums = ec5f801e99cb9c4b256a5cda3faa9e4cf1973d20e74fdd7b56187bd4af51bfe1
+
+pkgname = openvox-editor-services
