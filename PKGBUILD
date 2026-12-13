@@ -7,7 +7,7 @@
 pkgname=web-ext
 # https://github.com/mozilla/web-ext/releases
 pkgver=10.10.0
-pkgrel=1
+pkgrel=2
 pkgdesc='A command line tool to help build, run, and test web extensions'
 arch=(any)
 url='https://developer.mozilla.org/en-US/Add-ons/WebExtensions'
@@ -30,7 +30,7 @@ prepare() {
   cd "$srcdir"
 
   # -build for running webpack and tests, and the original for actual packaging
-  cp -r $pkgname-$pkgver{,-build}
+  cp -a $pkgname-$pkgver{,-build}
 }
 
 build() {
@@ -57,7 +57,7 @@ package() {
   local _npmdir="$pkgdir/usr/lib/node_modules/"
 
   install -Ddm755 "$_npmdir"
-  cp -r --no-preserve=ownership $pkgname-$pkgver "$_npmdir/$pkgname"
+  cp -a --no-preserve=ownership $pkgname-$pkgver "$_npmdir/$pkgname"
 
   install -Ddm755 "$pkgdir/usr/bin"
   ln -s "/usr/lib/node_modules/$pkgname/bin/$pkgname.js" "$pkgdir/usr/bin/$pkgname"
