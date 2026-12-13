@@ -1,6 +1,6 @@
 pkgbase = gtw
 	pkgdesc = Wikipedia in your terminal: cached reading, rich rendering, inline media, and offline lists
-	pkgver = 0.2.4
+	pkgver = 0.2.5
 	pkgrel = 1
 	url = https://github.com/craftty-org/gtw
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = gtw
 	depends = gcc-libs
 	depends = glibc
 	options = !lto
-	source = gtw-0.2.4.tar.gz::https://github.com/craftty-org/gtw/archive/refs/tags/v0.2.4.tar.gz
-	sha256sums = e6c1a93d837b8dad09d02458e10a5f5954873591323fb89015b817afa660ccc1
+	source = gtw-0.2.5.tar.gz::https://github.com/craftty-org/gtw/archive/refs/tags/v0.2.5.tar.gz
+	sha256sums = 73a066d48e0a91810339514de4c03d43bd708ff09f371dad6e284614feedfb89
 
 pkgname = gtw
