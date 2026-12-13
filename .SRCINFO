@@ -1,6 +1,6 @@
 pkgbase = thunderdome-planning-poker-bin
 	pkgdesc = Agile planning poker, sprint retro and story mapping tool
-	pkgver = 5.30.0
+	pkgver = 5.32.0
 	pkgrel = 1
 	url = https://github.com/StevenWeathers/thunderdome-planning-poker
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = thunderdome-planning-poker-bin
 	provides = thunderdome-planning-poker
 	conflicts = thunderdome-planning-poker
 	options = !debug
-	source_x86_64 = thunderdome-planning-poker-bin-5.30.0-x86_64.tar.gz::https://github.com/StevenWeathers/thunderdome-planning-poker/releases/download/v5.30.0/thunderdome-planning-poker_5.30.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = a257efe32be5220efd058d5c21c6712ca5770958b04c36c48414bbb01157d276
-	source_aarch64 = thunderdome-planning-poker-bin-5.30.0-aarch64.tar.gz::https://github.com/StevenWeathers/thunderdome-planning-poker/releases/download/v5.30.0/thunderdome-planning-poker_5.30.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 5385db6b8b0fcbc2889650610ce29398e45a18708ffbe4cfc53c77696c6cbbf5
+	source_x86_64 = thunderdome-planning-poker-bin-5.32.0-x86_64.tar.gz::https://github.com/StevenWeathers/thunderdome-planning-poker/releases/download/v5.32.0/thunderdome-planning-poker_5.32.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 98f8e96bd221ed35466f54ca9bc0d712bd978b714b83b56f533f52c2dff80b2d
+	source_aarch64 = thunderdome-planning-poker-bin-5.32.0-aarch64.tar.gz::https://github.com/StevenWeathers/thunderdome-planning-poker/releases/download/v5.32.0/thunderdome-planning-poker_5.32.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = c083c7e855b5b40dd4d7e1c9ed8aab8286dfd868d631c7b997b07da724045ff6
 
 pkgname = thunderdome-planning-poker-bin
