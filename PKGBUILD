@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=emaki
-pkgver=0.7.0 # renovate: datasource=github-releases depName=alkaline-software/emaki
+pkgver=0.8.0 # renovate: datasource=github-releases depName=alkaline-software/emaki
 pkgrel=1
 pkgdesc="An agentic development environment"
 url="https://github.com/alkaline-software/emaki"
@@ -57,4 +57,4 @@ EOF
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha512sums=('8afdd248d38a604806501a733aaae08f34e451a0b5aba0d829e6c7c6d5abb90c04be39b30ffe5518f29cdcf00e746993470f57000bb16b251b11c9e64a9e0d5a')
+sha512sums=('a145a340884a56ecf7a319a1d74696ba414a6d3edd928aef259875520c814e7eea32a5d4a6b6dc31e712369647eb1bb9ae6a4af51195b7b2d018a16e27a889d6')

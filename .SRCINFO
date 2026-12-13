@@ -1,6 +1,6 @@
 pkgbase = emaki
 	pkgdesc = An agentic development environment
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/alkaline-software/emaki
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = emaki
 	conflicts = emaki-bin
 	options = !lto
 	options = !debug
-	source = emaki-0.7.0.tar.gz::https://github.com/alkaline-software/emaki/archive/v0.7.0.tar.gz
-	sha512sums = 8afdd248d38a604806501a733aaae08f34e451a0b5aba0d829e6c7c6d5abb90c04be39b30ffe5518f29cdcf00e746993470f57000bb16b251b11c9e64a9e0d5a
+	source = emaki-0.8.0.tar.gz::https://github.com/alkaline-software/emaki/archive/v0.8.0.tar.gz
+	sha512sums = a145a340884a56ecf7a319a1d74696ba414a6d3edd928aef259875520c814e7eea32a5d4a6b6dc31e712369647eb1bb9ae6a4af51195b7b2d018a16e27a889d6
 
 pkgname = emaki
