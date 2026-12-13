@@ -1,6 +1,6 @@
 # Maintainer: Cláudio Sampaio <patola at gmail dot com>
 pkgname=x4vrmod
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Unofficial VR mod for native Linux X4: Foundations (not affiliated with Egosoft)"
 arch=('x86_64')
