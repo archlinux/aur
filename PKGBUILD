@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=flowBeads
-_pkgver=1.50.0
+_pkgver=1.52.0
 pkgname=r-${_pkgname,,}
-pkgver=1.50.0
+pkgver=1.52.0
 pkgrel=1
 pkgdesc='flowBeads: Analysis of flow bead data'
 arch=('any')
@@ -21,7 +21,7 @@ optdepends=(
   r-flowviz
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('96aad0fc27283333ea6538cf717f2dc877d696953f5092fa22f5de6d0afdd9b0')
+sha256sums=('d40d5ded48bc6653fa0fa3af6ae2dbc83ca508a0c1dab136d33b3f3a0570f658')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
