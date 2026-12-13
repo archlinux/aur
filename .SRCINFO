@@ -1,6 +1,6 @@
 pkgbase = bdu-bin
 	pkgdesc = Fast disk usage analyzer with streaming TUI written in safe Blood
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://blood-lang.org/bdu
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = bdu-bin
 	conflicts = bdu
 	options = !debug
 	options = !strip
-	source_x86_64 = bdu-0.1.1-linux-x64-baseline.tar.gz::https://anoma.ly/release/bdu/files/9d4875763887e141a9c507ea4c7f121a33640fefab545ee5d0d5ca8e0ecf5255/bdu-0.1.1-linux-x64-baseline.tar.gz
-	sha256sums_x86_64 = 9d4875763887e141a9c507ea4c7f121a33640fefab545ee5d0d5ca8e0ecf5255
-	source_aarch64 = bdu-0.1.1-linux-arm64.tar.gz::https://anoma.ly/release/bdu/files/49f96197631804b044d2c21aeb243f243c2e2559ff3d804d1b280da67b6d755f/bdu-0.1.1-linux-arm64.tar.gz
-	sha256sums_aarch64 = 49f96197631804b044d2c21aeb243f243c2e2559ff3d804d1b280da67b6d755f
+	source_x86_64 = bdu-0.1.2-linux-x64-baseline.tar.gz::https://anoma.ly/release/bdu/files/3584958248c2a4d61c65a00290368b93af52f00f26263a0ecab7161d3b586ff3/bdu-0.1.2-linux-x64-baseline.tar.gz
+	sha256sums_x86_64 = 3584958248c2a4d61c65a00290368b93af52f00f26263a0ecab7161d3b586ff3
+	source_aarch64 = bdu-0.1.2-linux-arm64.tar.gz::https://anoma.ly/release/bdu/files/fa61ebb5d0a6a69c70f9fc0930821cbb99ec336b061316523f905c2bbcfc4cb1/bdu-0.1.2-linux-arm64.tar.gz
+	sha256sums_aarch64 = fa61ebb5d0a6a69c70f9fc0930821cbb99ec336b061316523f905c2bbcfc4cb1
 
 pkgname = bdu-bin
