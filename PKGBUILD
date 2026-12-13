@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 # Contributor: Christopher Arndt <aur -at- chrisarndt -dot- de>
 pkgname=pipdeptree
-pkgver=4.2.20
+pkgver=4.2.21
 pkgrel=1
 pkgdesc="Command line utility to show dependency tree of Python packages"
 arch=('x86_64' 'aarch64')
@@ -30,7 +30,7 @@ makedepends=(
   'python-wheel'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('b8b4b719bebe3e169521260abe268df92f8a1339e5dbdb125a8ff42d2f3a354c')
+sha256sums=('3c1a0f81440a7b8f31982d364b0c184564b5ac077430a9d8bf093dd05ebfaab1')
 
 prepare() {
   cd "$pkgname-$pkgver"
