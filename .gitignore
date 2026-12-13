@@ -1,4 +1,5 @@
-b2-linux
+b2-linux-*
+backblaze-b2-bin-LICENSE-*
 *.pkg.tar.zst
 src/
 pkg/
