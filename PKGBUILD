@@ -1,6 +1,6 @@
 # Maintainer: Nathan Chere <aur@nathanchere.com.au>
 pkgname=pacmate
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc="Interactive terminal UI wrapper for pacman"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('pacman')
 makedepends=('go' 'git' 'make')
 optdepends=('sudo: default privilege escalation helper')
 source=("pacmate::git+https://gitlab.com/nathanchere/pacmate.git#tag=v${pkgver}")
-sha256sums=('408734d1ecc27cfbe0d0c5f208b66f3225cad8e02722f738f82121d02c532024')
+sha256sums=('4b8802363f06ebdb0cd3fb07fd14b67b60f0ab2170fb63020d1cfb83e0b83dc7')
 
 build() {
     cd "${srcdir}/pacmate"

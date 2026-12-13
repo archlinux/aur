@@ -1,6 +1,6 @@
 pkgbase = pacmate
 	pkgdesc = Interactive terminal UI wrapper for pacman
-	pkgver = 1.3.0
+	pkgver = 1.3.1
 	pkgrel = 1
 	url = https://gitlab.com/nathanchere/pacmate
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = pacmate
 	makedepends = make
 	depends = pacman
 	optdepends = sudo: default privilege escalation helper
-	source = pacmate::git+https://gitlab.com/nathanchere/pacmate.git#tag=v1.3.0
-	sha256sums = 408734d1ecc27cfbe0d0c5f208b66f3225cad8e02722f738f82121d02c532024
+	source = pacmate::git+https://gitlab.com/nathanchere/pacmate.git#tag=v1.3.1
+	sha256sums = 4b8802363f06ebdb0cd3fb07fd14b67b60f0ab2170fb63020d1cfb83e0b83dc7
 
 pkgname = pacmate
