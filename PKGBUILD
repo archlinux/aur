@@ -1,7 +1,7 @@
 # Maintainer: Eldeberen <eldeberen@middleearth.fr>
 pkgname=cahute
-pkgver=0.7
-pkgrel=2
+pkgver=0.8
+pkgrel=1
 pkgdesc="A toolkit to handle communication and file formats related to CASIO calculators"
 arch=('x86_64')
 url="https://cahuteproject.org"
@@ -14,7 +14,7 @@ replaces=('p7' 'libp7' 'p7screen')
 options=(!strip)
 install="$pkgname.install"
 source=("https://ftp.cahuteproject.org/releases/$pkgname-$pkgver.tar.gz")
-b2sums=("d22ab40cff8b3e29cf748e8ade9891d34e0add426ebb161af331f2dc914966b0a7a74b70e5956b62501d2519ce65eafefa3c189492c54030696da08a3207fa95")
+b2sums=("da900f2b3216b0b9a79f52e900b628482545bc2475e1fd0afb23d18730cb9dfb37563f2381782a14b3acbd89955bf695eab580e398a9d25dac7030645f1c191c")
 
 prepare() {
   cd "$pkgname-$pkgver"
