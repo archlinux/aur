@@ -1,6 +1,6 @@
 pkgbase = opencode-git
 	pkgdesc = The open source coding agent
-	pkgver = 1.14.48.r38.gcddab63
+	pkgver = 2.5.1.r5404.g6396465
 	pkgrel = 1
 	url = https://github.com/anomalyco/opencode
 	arch = aarch64
@@ -20,7 +20,7 @@ pkgbase = opencode-git
 	conflicts = opencode
 	options = !debug
 	options = !strip
-	source = opencode::git+https://github.com/anomalyco/opencode.git
+	source = opencode::git+https://github.com/anomalyco/opencode.git#branch=dev
 	source = models.dev-api.json::https://models.dev/api.json
 	sha256sums = SKIP
 	sha256sums = SKIP

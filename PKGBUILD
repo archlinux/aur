@@ -1,10 +1,11 @@
-# Maintainer: pngdeity <pngdeity@tutanota.com>
+# Maintainer: Sasha Marie te Rehorst <sasha.marieterehorst@gmail.com>
+# Contributor: pngdeity <pngdeity@tutanota.com>
 # Contributor: robertfoster <morf3089@gmail.com>
 _pkgname=opencode
 
 pkgname=${_pkgname}-git
 _githubname=anomalyco/opencode
-pkgver=1.14.48.r38.gcddab63
+pkgver=2.5.1.r5404.g6396465
 pkgrel=1
 pkgdesc="The open source coding agent"
 url="https://github.com/${_githubname}"
@@ -18,7 +19,7 @@ optdepends=('wl-clipboard: clipboard support on Wayland'
             'xclip: clipboard support on X11')
 options=('!debug' '!strip')
 source=(
-  "$_pkgname::git+${url}.git"
+  "$_pkgname::git+${url}.git#branch=dev"
   # Live AI model catalog from models.dev — embedded at build time so
   # opencode can display available models without runtime network access.
   'models.dev-api.json::https://models.dev/api.json'
@@ -29,10 +30,10 @@ sha256sums=('SKIP'
 _target_arch() {
   case "${CARCH}" in
     'x86_64')
-      printf 'x64-baseline\n'
+      printf 'linux-x64-baseline\n'
       ;;
     'aarch64')
-      printf 'arm64\n'
+      printf 'linux-arm64\n'
       ;;
     *)
       printf 'Unsupported architecture: %s\n' "${CARCH}" >&2
@@ -43,9 +44,10 @@ _target_arch() {
 
 pkgver() {
   cd "$_pkgname"
+  git fetch --quiet --tags origin 2>/dev/null || true
   local version tag base rev hash
 
-  version=$(sed -n 's/^[[:space:]]*"version": "\([^"]*\)",$/\1/p' packages/opencode/package.json | head -n1)
+  version=$(sed -n 's/^[[:space:]]*"version": "\([^"]*\)",$/\1/p' package.json | head -n1)
   tag="v${version}"
   base=$(git merge-base HEAD "${tag}")
   rev=$(git rev-list --count "${base}..HEAD")
@@ -60,14 +62,15 @@ prepare() {
 }
 
 build() {
-  cd "$_pkgname"
+  cd "$_pkgname/packages/cli"
   OPENCODE_VERSION=$pkgver \
-    MODELS_DEV_API_JSON="${srcdir}/models.dev-api.json" \
-    bun run --cwd packages/opencode build --single --baseline --skip-install
+  OPENCODE_MODELS_SNAPSHOT="${srcdir}/models.dev-api.json" \
+  OPENCODE_TARGET=$(_target_arch) \
+    bun run script/build.ts --skip-install --skip-web-ui
 }
 
 check() {
-  cd "$_pkgname/packages/opencode"
+  cd "$_pkgname/packages/cli"
 
   # Tests currently fail due to https://github.com/oven-sh/bun/issues/30014
   # Revisit once the bug is fixed.
@@ -85,7 +88,7 @@ package() {
   target="$(_target_arch)"
 
   install -Dm755 \
-    "packages/opencode/dist/opencode-linux-${target}/bin/opencode" \
+    "packages/cli/dist/cli-${target}/bin/opencode" \
     "${pkgdir}/usr/bin/opencode"
 
   SHELL=/bin/bash "${pkgdir}/usr/bin/opencode" completion \
