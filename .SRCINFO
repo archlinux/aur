@@ -1,0 +1,20 @@
+pkgbase = curto-serif
+	pkgdesc = Contemporary high-contrast serif typeface (static, variable, TTF/OTF/WOFF2)
+	pkgver = 1.001
+	pkgrel = 1
+	url = https://github.com/dqev/curto
+	arch = any
+	license = OFL-1.1
+	source = curto-serif-1.001.zip::https://github.com/dqev/curto/raw/dc4119f1e8af93cec51654140023944efd668c5e/releases/CurtoSerif-1.001.zip
+	source = OFL-1.001::https://github.com/dqev/curto/raw/dc4119f1e8af93cec51654140023944efd668c5e/OFL.txt
+	sha256sums = 400a963861843ffe42ea3fb48b033262f1ece29a17de1cb524067a936a6cc09f
+	sha256sums = 2bf601b908459a90ce17b2438296197e08db73b0578169ef60d03a22fe95dd39
+
+pkgname = ttf-curto-serif
+	pkgdesc = Contemporary high-contrast serif typeface (static and variable TTFs)
+
+pkgname = otf-curto-serif
+	pkgdesc = Contemporary high-contrast serif typeface (static OTFs)
+
+pkgname = woff2-curto-serif
+	pkgdesc = Contemporary high-contrast serif typeface (WOFF2 webfonts)
