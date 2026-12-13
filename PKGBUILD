@@ -1,6 +1,6 @@
 
 pkgname=mindwtr-bin
-pkgver=1.3.9
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="A complete Getting Things Done (GTD) productivity system - Mind Like Water"
 arch=('x86_64')
@@ -11,7 +11,7 @@ optdepends=('evolution-data-server: GNOME system calendar integration')
 provides=('mindwtr')
 conflicts=('mindwtr')
 source_x86_64=("${url}/releases/download/v${pkgver}/mindwtr_${pkgver}_amd64.deb")
-sha256sums_x86_64=('bd0dea355e526855ec6c419dd557fe77fc7244132c16346fa8ab3bcd4e094f7b')
+sha256sums_x86_64=('b8723e5d65daca5de90bc1bd87397fbd2ab3be015ff0e009f25d2941214b33f6')
 
 package() {
     tar -xf data.tar.zst -C "${pkgdir}" || tar -xf data.tar.gz -C "${pkgdir}"
