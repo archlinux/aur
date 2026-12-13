@@ -1,0 +1,18 @@
+pkgbase = exiflite
+	pkgdesc = Fast read-only C99 metadata reader that reports a small set of tags exactly as exiftool does
+	pkgver = 0.0.1
+	pkgrel = 1
+	url = https://github.com/blitzview-org/exiflite
+	arch = x86_64
+	arch = aarch64
+	license = Artistic-1.0-Perl OR GPL-1.0-or-later
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	depends = glibc
+	depends = zlib
+	provides = libexiflite.so
+	source = exiflite::git+https://github.com/blitzview-org/exiflite.git#tag=v0.0.1
+	sha256sums = SKIP
+
+pkgname = exiflite
