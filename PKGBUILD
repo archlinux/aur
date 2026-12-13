@@ -2,7 +2,7 @@
 # pkgver/pkgrel/sha256sums are stamped by CI at release time
 # (.github/workflows/release.yml, `aur` job) and pushed to the AUR.
 pkgname=oryxis-bin
-pkgver=0.23.0
+pkgver=0.24.0
 pkgrel=1
 pkgdesc='Modern SSH client built in Rust (encrypted vault, P2P sync, AI, Kubernetes)'
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ conflicts=('oryxis')
 options=('!strip' '!debug')
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/oryxis-linux-x86_64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/oryxis-linux-aarch64.tar.gz")
-sha256sums_x86_64=('3c6bc08e80d70c8b6e85040606a562dbc573099cda205d37dc7aa3c18bf3c09d')
-sha256sums_aarch64=('aca4cf0c4fc0472e51e1a3de24174a7868ec5f6deea7cc5d6779e461eef880f3')
+sha256sums_x86_64=('a1579dc4fa66f560b1c867935b8c4c4e0caf5966dc441d52f6c7db47f3c77d2f')
+sha256sums_aarch64=('0b788ca4a4a98c3286630f901f569cb7ef0c27ad4b44d50c2b5f1b7dbc3cbfbe')
 
 package() {
     install -Dm755 "$srcdir/oryxis" "$pkgdir/usr/bin/oryxis"
