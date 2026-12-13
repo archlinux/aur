@@ -2,7 +2,7 @@
 # https://github.com/orhun/pkgbuilds
 
 pkgname=oxker
-pkgver=0.13.4
+pkgver=0.14.0
 pkgrel=1
 pkgdesc="A simple TUI to view & control Docker containers"
 arch=('x86_64')
@@ -11,7 +11,7 @@ license=('MIT')
 depends=('gcc-libs')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('fbb3a24fbbc753054f5a60b2aba59539c9b9f34df4400b05e566c78cf30b0a92')
+sha256sums=('d4da96238dd8769cfebb56537ceb51de70638637fc2efbe480cf3abe84480ace')
 
 prepare() {
   cd "$pkgname-$pkgver"
