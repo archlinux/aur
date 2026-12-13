@@ -6,7 +6,7 @@ pkgname=(
 pkgbase=mini-eq
 _app_id="io.github.bhack.$pkgbase"
 _uuid=mini-eq@bhack.github.io
-pkgver=0.8.11
+pkgver=0.8.12
 pkgrel=1
 pkgdesc="Compact PipeWire system-wide parametric EQ"
 arch=('any')
@@ -38,7 +38,7 @@ checkdepends=(
   'python-pytest'
 )
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('783af1775ef39f44f752d7031ee47ec982522addada90ca29b4d6b8e802eac99')
+sha256sums=('871f1409d289dbc88bc1ef5d3e842e850836929ef1690056cac619513610430b')
 
 prepare() {
   cd "$pkgbase-$pkgver"
