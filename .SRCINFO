@@ -1,6 +1,6 @@
 pkgbase = quickshell-dusk-git
 	pkgdesc = Quickshell with faster startup through QML scanning and disk-cache optimizations, plus ii memory patches
-	pkgver = 0.3.2.r31.g6b56d39
+	pkgver = 0.3.2.r34.g2b8e360
 	pkgrel = 1
 	url = https://github.com/totti786/quickshell-dusk
 	arch = x86_64
