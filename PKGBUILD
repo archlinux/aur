@@ -5,7 +5,7 @@
 _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
 
 pkgname=mingw-w64-dbus
-pkgver=1.16.2
+pkgver=1.16.6
 pkgrel=1
 pkgdesc="Freedesktop.org message bus system (mingw-w64)"
 arch=('any')
@@ -18,7 +18,7 @@ makedepends=('mingw-w64-meson'
 provides=('mingw-w64-libdbus')
 options=('!strip' 'staticlibs' '!buildflags')
 source=("git+https://gitlab.freedesktop.org/dbus/dbus.git#tag=dbus-${pkgver}")
-b2sums=('669cd4203fbac908db3a20c5b51355d9e84b68c9cc94f8de52e35544a636c6d5d1df8ee2bbdfd6dead53a6bd9865db547aa4af0e913bac697b138c698840d3ce')
+b2sums=('9d8cad65a88053eb55a25ab5fafd9614e95b565e57168219a3fb6d6f39c525f72b276f25fe73532be53574e693bd52d68ffd9f046c1b79673d71b87c8318c0d1')
 
 build() {
   cd "${srcdir}/dbus"
