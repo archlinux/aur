@@ -1,0 +1,22 @@
+pkgbase = python-supacsv
+	pkgdesc = Fast SIMD-accelerated RFC 4180 CSV/TSV parser and encoder for Python (Rust core)
+	pkgver = 0.1.2
+	pkgrel = 1
+	url = https://github.com/CyrusNuevoDia/supacsv
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	checkdepends = python-pytest
+	checkdepends = python-pytest-asyncio
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-maturin
+	makedepends = cargo
+	depends = python
+	depends = glibc
+	depends = libgcc
+	source = supacsv-0.1.2.tar.gz::https://github.com/CyrusNuevoDia/supacsv/archive/refs/tags/py-v0.1.2.tar.gz
+	sha256sums = 92df6575229bd35887d9e8dec850b87eaad308fc72cbe54d9d50fee1ee55c5e1
+
+pkgname = python-supacsv
