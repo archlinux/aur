@@ -1,8 +1,11 @@
 post_install() {
-  echo " +---------------------------------------------------------------------+"
-  echo " | To enable and start the layout-switcher daemon, run:                |"
-  echo " |   systemctl --user enable --now layout-switcher.service             |"
-  echo " | To bind layout-switcher to a hotkey, configure your compositor:     |"
-  echo " |   pkill -USR1 layout-switcher                                       |"
-  echo " +---------------------------------------------------------------------+"
+  echo 'Check your Wayland session with layout-switcher --doctor.'
+  echo 'For a single correction, bind a shortcut to layout-switcher --once.'
+  echo 'For repeated corrections, run systemctl --user enable --now layout-switcher.service'
+  echo 'and bind a shortcut to pkill -USR1 -x layout-switcher.'
+}
+
+post_upgrade() {
+  echo 'If the daemon is running, run systemctl --user daemon-reload'
+  echo 'and systemctl --user restart layout-switcher.service to use the new version.'
 }
