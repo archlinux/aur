@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=IgGeneUsage
-_pkgver=1.26.0
+_pkgver=1.28.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -39,8 +39,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('a97ea6aaea91c8989e2df2efb47ddaac')
-b2sums=('6fd476c2d3f0147f45a97acfc22427775e106cfd0447a5beda3b351028ca10bae156fa6040dc068a33db9bd8356d80e8d3d50325db3939a59883e7a865cbdbf5')
+md5sums=('6bc69d3edcb1709c4d9f294e4d879741')
+b2sums=('c5fb4a46d4fd6cd175e8f5b559ded7f04ba3abeca44a6440870abbd1d09202ec34476063efcc203c7eec84a1fabe6c5662daa9d00142663ad0c349db972c4f24')
 
 build() {
   mkdir build

@@ -1,6 +1,6 @@
 pkgbase = r-iggeneusage
 	pkgdesc = Differential gene usage in immune repertoires
-	pkgver = 1.26.0
+	pkgver = 1.28.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/IgGeneUsage
 	arch = x86_64
@@ -25,8 +25,8 @@ pkgbase = r-iggeneusage
 	optdepends = r-patchwork
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/IgGeneUsage_1.26.0.tar.gz
-	md5sums = a97ea6aaea91c8989e2df2efb47ddaac
-	b2sums = 6fd476c2d3f0147f45a97acfc22427775e106cfd0447a5beda3b351028ca10bae156fa6040dc068a33db9bd8356d80e8d3d50325db3939a59883e7a865cbdbf5
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/IgGeneUsage_1.28.0.tar.gz
+	md5sums = 6bc69d3edcb1709c4d9f294e4d879741
+	b2sums = c5fb4a46d4fd6cd175e8f5b559ded7f04ba3abeca44a6440870abbd1d09202ec34476063efcc203c7eec84a1fabe6c5662daa9d00142663ad0c349db972c4f24
 
 pkgname = r-iggeneusage
