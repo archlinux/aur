@@ -1,8 +1,8 @@
 # Maintainer: logan_reed <liulingzhang.work@icloud.com>
 
 pkgname=wechat-devtools-linux
-pkgver=2.02.2609250_2
-pkgrel=2
+pkgver=2.02.2612010_1
+pkgrel=1
 # 上游 tag 用 -2（连字符），pkgver 不允许，按 PKGBUILD 规范换下划线；
 # 下游 AUR 包用 epoch=2 抬高版本，本包是新包名，不需要
 pkgdesc="WeChat DevTools for Linux (miniprogram IDE)"
@@ -24,13 +24,13 @@ options=('!strip' '!debug')
 # pkgver 用下划线，两者不能共用模板
 source=("wechat-devtools.sh" "wechat-devtools-cli.sh" "wechat-devtools.desktop"
         "wechat-devtools.png" "LICENSE")
-source_x86_64=("https://github.com/msojocs/wechat-web-devtools-linux/releases/download/v2.02.2609250-2/WeChat_Dev_Tools_v2.02.2609250-2_x86_64_linux.tar.gz")
+source_x86_64=("https://github.com/msojocs/wechat-web-devtools-linux/releases/download/v2.02.2612010-1/WeChat_Dev_Tools_v2.02.2612010-1_x86_64_linux.tar.gz")
 b2sums=('1b376459f02d0be2bc4638d431a2b1d2932c9bd8e019a509121760f963ca52bb3bc46b33cea652449bd411736af3464696b4bc0f8f0303ffd4f128c106d24748'
         'a5c1a7fee9a07ea533f16dffa9789598c1cb632ed5df9fb235ab02a33211d6edd032ce8b48c97ae3697f4b0378e8d6906c8cf9cdc7c2307b44fc47ab7d371d36'
         '57edcad90cad871ee139a16415c8b3cca0e4089f3b443d00ec206fff8371199d5c00fcfb24739ce6d13f9d8c61c35220054b4f5e78e8d35abe96e4d89d330c4a'
         '271ad67d8fc7d77f36b1f3e84ec34a1d8b650e2ecbd57fe15fc247f943b0cc2f9a8fd33b9cb3380b8f67a64bbc42dda2af2c8ded0c69721a52d968551724625d'
         'a7d689919bee9c455187992f776801713079768ffe190b9eaa0f1f5fdaf27bec440426987ff43b5fb2e075a90c9afa14b67a783d572ce43af06ace2af3f690bb')
-b2sums_x86_64=('c5a26b884e9d70761eea8bb05d2d6c817e3d27c320eebab18e7ee80209ae888493ea1bcd0134be36eb0a7d4a6de9bdbb31da9352172d1246626ce5b6ceb2ee55')
+b2sums_x86_64=('71dd9d10d7d647c2ea0c632707ffef410836f6df8602365f9ee0667b636890f9b35f02d49d7a30a6c999f8f0f26ff386757b022279f86f3d14eaa5fe2e2d515b')
 
 package() {
     local _dst="${pkgdir}/opt/${pkgname}"
