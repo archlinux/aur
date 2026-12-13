@@ -1,7 +1,7 @@
 # Maintainer: Alex S. <shantanna_at_hotmail_dot_com>
 
 pkgname=freellmapi-desktop-bin
-pkgver=0.16.71
+pkgver=0.16.72
 pkgrel=1
 pkgdesc="FreeLLMAPI menu-bar app — local OpenAI-compatible LLM router"
 arch=('x86_64')
@@ -11,7 +11,7 @@ options=(!strip)
 _appimage="FreeLLMAPI-${pkgver}.AppImage"
 
 source=("FreeLLMAPI-${pkgver}.AppImage::https://github.com/tashfeenahmed/freellmapi/releases/download/v${pkgver}/FreeLLMAPI-${pkgver}.AppImage")
-sha256sums=('11c868f27c54a7fb5a43c7ccd15066ebf753ea25bbc2542b8793331c51c0197b')
+sha256sums=('d73a332b5e202908b991ade350e9db330cb19f19a6639ee8fd224d15980ba207')
 prepare() {
   cd "${srcdir}"
   chmod +x "${_appimage}"
