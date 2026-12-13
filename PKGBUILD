@@ -1,7 +1,7 @@
 # Maintainer: CosmicPredator <cosmicpredator@proton.me>
 pkgname=chibi-cli-git
 _pkgname=chibi-cli
-pkgver=2.0.0.r0.gc9a23fa
+pkgver=2.0.0.r1.gc36523e
 pkgrel=1
 pkgdesc='Chibi for AniList - Git but for your anime lists (upstream Git).'
 arch=('x86_64')
