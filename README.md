@@ -8,14 +8,21 @@ This repository holds only the build recipe. The game is not redistributed here 
 
 ## Install
 
-1. Download `dungeonfray0.8full-linux-only.tar.gz` from
-   [ModDB](https://www.moddb.com/games/dungeon-fray/downloads/dungeon-fray-08-full-version-for-linux).
-   ModDB blocks automated downloads, so this step is manual.
-2. Put it next to the `PKGBUILD` and run:
+ModDB blocks automated downloads and the game's license doesn't allow hosting a copy anywhere else,
+so the game itself has to be downloaded in a browser:
+
+1. Open <https://www.moddb.com/downloads/start/111916> in your browser: the download of
+   `dungeonfray0.8full-linux-only.tar.gz` starts by itself (ModDB's
+   [page for it](https://www.moddb.com/games/dungeon-fray/downloads/dungeon-fray-08-full-version-for-linux)).
+   Save it to your Downloads folder.
+2. Install the package:
 
    ```bash
-   makepkg -si
+   paru -S dungeonfray-linux
    ```
+
+   The build picks the archive up from your Downloads folder (or from next to the `PKGBUILD`) and checks
+   its checksum. If you run the install before downloading, it stops and tells you what to do.
 
 The `[multilib]` repository must be enabled, because the game is a 32-bit build.
 

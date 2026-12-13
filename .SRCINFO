@@ -1,7 +1,7 @@
 pkgbase = dungeonfray-linux
-	pkgdesc = Fast-paced roguelike/puzzle game with random dungeons, turn-based combat and perma-death
+	pkgdesc = Fast-paced roguelike/puzzle game with random dungeons, turn-based combat and perma-death (game download from ModDB by hand)
 	pkgver = 0.8
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.moddb.com/games/dungeon-fray
 	arch = x86_64
 	license = LicenseRef-dungeonfray

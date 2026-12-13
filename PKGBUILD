@@ -2,8 +2,8 @@
 
 pkgname=dungeonfray-linux
 pkgver=0.8
-pkgrel=1
-pkgdesc="Fast-paced roguelike/puzzle game with random dungeons, turn-based combat and perma-death"
+pkgrel=2
+pkgdesc="Fast-paced roguelike/puzzle game with random dungeons, turn-based combat and perma-death (game download from ModDB by hand)"
 arch=('x86_64')
 url="https://www.moddb.com/games/dungeon-fray"
 license=('LicenseRef-dungeonfray')
@@ -16,13 +16,14 @@ replaces=('dungeonfray')
 # The game is a PyInstaller one-file binary: stripping it destroys the embedded archive.
 options=('!strip' '!debug')
 
-# ModDB sits behind a Cloudflare check, so the archive cannot be fetched automatically.
-# Download it by hand from
+# ModDB blocks scripted downloads and the game's license forbids mirroring it, so
+# the archive has to be downloaded in a browser from
 #   https://www.moddb.com/games/dungeon-fray/downloads/dungeon-fray-08-full-version-for-linux
-# and put it next to this PKGBUILD before running makepkg.
+# fetch-archive.sh picks it up from the Downloads folder (or it can be put next to
+# this PKGBUILD); if it isn't found, it explains what to do.
 _archive=dungeonfray0.8full-linux-only.tar.gz
 _page=www.moddb.com/games/dungeon-fray/downloads/dungeon-fray-08-full-version-for-linux
-DLAGENTS+=("manual::/usr/bin/echo ==> Download $_archive by hand from https://$_page and put it next to the PKGBUILD, then run makepkg again.")
+DLAGENTS+=("manual::/bin/sh $startdir/fetch-archive.sh %u %o")
 source=("$_archive::manual://$_page"
         'dungeonfray.sh'
         'dungeonfray.desktop')
