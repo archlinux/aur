@@ -1,7 +1,7 @@
 pkgbase = tidal-hifi-tidaluna
 	pkgdesc = The web version of Tidal running in electron with hifi support thanks to widevine (with TidaLuna client mod).
 	pkgver = 9.0.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Mastermindzh/tidal-hifi
 	arch = x86_64
 	license = custom:MIT
@@ -11,16 +11,16 @@ pkgbase = tidal-hifi-tidaluna
 	makedepends = python
 	makedepends = unzip
 	makedepends = git
+	makedepends = pnpm
 	depends = libxss
 	depends = nss
 	depends = gtk3
 	conflicts = tidal-hifi
-	noextract = luna-1.24.0-beta.zip
 	source = tidal-hifi-9.0.1.tar.gz::https://github.com/Mastermindzh/tidal-hifi/archive/refs/tags/9.0.1.tar.gz
-	source = luna-1.24.0-beta.zip::https://github.com/Inrixia/TidaLuna/releases/download/1.24.0-beta/luna.zip
+	source = git+https://github.com/Inrixia/TidaLuna.git#tag=1.25.0-beta
 	source = tidal-hifi-tidaluna.desktop
 	sha256sums = 771adb3a4a01898f927b85266f240923a2a0b183aa6054c05738450654213d97
-	sha256sums = 9a95280d5d8e1b6de2bb64fe4e14697316d55415a98bb4a225dc9fe3da2569ef
+	sha256sums = 1b5dc4ed888cb0210068ff4414800a9b11beff5e4b0770b0ef7811a9e6abbd63
 	sha256sums = 8fe1352dae97c301bf63be9419e56c9775683e124b0218e118f020588d95565b
 
 pkgname = tidal-hifi-tidaluna
