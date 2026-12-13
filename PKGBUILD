@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=threatcl-bin
-pkgver=0.6.14
+pkgver=0.6.15
 pkgrel=1
 pkgdesc="Document threat models with HCL"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/threatcl_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/threatcl_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('2d7ad88dca69f3e7318db7d089b6a348d497adbf352fd10664ba8d26c0e08c44')
-sha256sums_aarch64=('4f57398a5b5ab7b399f0df623f7ab96955e6617cafd13355637e5c24566036cf')
+sha256sums_x86_64=('f59343fa71045ad9021be2d7686506b1db5c71bbe207bf5a8856802b31c49dba')
+sha256sums_aarch64=('acff809b3d97dd532574d91082c3f50fac4ed54549a4a638fcd07bd204299053')
 
 package() {
   install -Dm755 "threatcl" "${pkgdir}/usr/bin/threatcl"
