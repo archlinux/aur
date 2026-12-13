@@ -1,8 +1,8 @@
 # Maintainer: Ashintosh <ash[at]ashinto[dot]sh>
 
 pkgname=squawker-vpn-bin
-pkgver=1.0.0
-pkgrel=4
+pkgver=2.0.0
+pkgrel=1
 pkgdesc='TryHackMe Squawker VPN Client'
 arch=('x86_64' 'aarch64')
 url='https://tryhackme.com'
@@ -20,10 +20,10 @@ provides=('squawker-vpn')
 conflicts=('squawker-vpn')
 
 source_x86_64=("${pkgname}-x86_64-${pkgver}.deb"::https://squawker-vpn.vm.tryhackme.com/latest/squawker-vpn_${pkgver}_amd64.deb)
-sha256sums_x86_64=('38a00ceac379b2cbfbc87bd103d96ee8214fc3b5a7dc52210e28af13deab188c')
+sha256sums_x86_64=('590bf2b4dbecd96aa2a920fca20cc46c6289f48822ce98219be87d8668b32d9d')
 
 source_aarch64=("${pkgname}-aarch64-${pkgver}.deb"::https://squawker-vpn.vm.tryhackme.com/latest/squawker-vpn_${pkgver}_arm64.deb)
-sha256sums_aarch64=('32494cfae221503912f9222a447e49e93fe272c2269a3e7ad9af58016a1c21a3')
+sha256sums_aarch64=('cea6dd240d68e4f70bb4fc20a1d499a396dfd50b7f652582bfe478bdb26e510e')
 
 install="${pkgname}.install"
 
