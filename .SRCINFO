@@ -1,0 +1,37 @@
+pkgbase = limine-bootsmith
+	pkgdesc = Read, edit, and deploy Limine boot configurations
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Nekumiko/limine-bootsmith
+	arch = x86_64
+	license = MIT AND GPL-2.0-only
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	depends = pacman
+	depends = util-linux
+	optdepends = booster: build initramfs images with Booster
+	optdepends = cryptsetup: resolve encrypted root devices
+	optdepends = efibootmgr: register Limine in UEFI firmware
+	optdepends = dracut: build initramfs images with dracut
+	optdepends = limine: deploy the EFI loader and enroll a configuration hash
+	optdepends = limine-bootsmith-hooks: automate pacman updates and support CachyOS snapshot rollback
+	optdepends = mkinitcpio: build initramfs images with mkinitcpio
+	optdepends = sbsigntools: sign and verify EFI images
+	optdepends = systemd-ukify: build unified kernel images with ukify
+	source = limine-bootsmith-0.1.0::git+https://github.com/Nekumiko/limine-bootsmith.git#tag=v0.1.0
+	sha256sums = 6da8b21099b37409ce2a1621904bd68b6054ee9bc78d74277dec6f16d903fb8b
+
+pkgname = limine-bootsmith
+
+pkgname = limine-bootsmith-hooks
+	pkgdesc = Pacman hooks and CachyOS Recovery callbacks for Limine Bootsmith
+	depends = limine-bootsmith=0.1.0-1
+	depends = bash
+	depends = initramfs
+	depends = limine>=12
+	optdepends = cachyos-recovery: CachyOS Recovery environment for snapshot rollback
+	conflicts = limine-entry-tool
+	conflicts = limine-initramfs
+	backup = etc/pacman.d/hooks/90-mkinitcpio-install.hook

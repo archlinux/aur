@@ -1,0 +1,90 @@
+# Maintainer: Nekomiko <nekomiko.moe at gmail dot com>
+# SPDX-FileCopyrightText: Arch Linux contributors
+# SPDX-License-Identifier: 0BSD
+
+pkgbase=limine-bootsmith
+pkgname=('limine-bootsmith' 'limine-bootsmith-hooks')
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Read, edit, and deploy Limine boot configurations'
+arch=('x86_64')
+url='https://github.com/Nekumiko/limine-bootsmith'
+license=('MIT AND GPL-2.0-only')
+depends=('glibc' 'libgcc' 'pacman' 'util-linux')
+# The v0.1.0 Cargo manifest requires Rust 1.100.1 or later.
+makedepends=('cargo' 'git')
+optdepends=(
+  'booster: build initramfs images with Booster'
+  'cryptsetup: resolve encrypted root devices'
+  'efibootmgr: register Limine in UEFI firmware'
+  'dracut: build initramfs images with dracut'
+  'limine: deploy the EFI loader and enroll a configuration hash'
+  'limine-bootsmith-hooks: automate pacman updates and support CachyOS snapshot rollback'
+  'mkinitcpio: build initramfs images with mkinitcpio'
+  'sbsigntools: sign and verify EFI images'
+  'systemd-ukify: build unified kernel images with ukify'
+)
+
+_source_dir="$pkgbase-$pkgver"
+_rust_target="$CARCH-unknown-linux-gnu"
+source=("$_source_dir::git+$url.git#tag=v$pkgver")
+sha256sums=('6da8b21099b37409ce2a1621904bd68b6054ee9bc78d74277dec6f16d903fb8b')
+
+prepare() {
+  cd "$srcdir/$_source_dir"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$_rust_target"
+}
+
+build() {
+  cd "$srcdir/$_source_dir"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo build --frozen --release --bin "$pkgbase" \
+    --target "$_rust_target" --target-dir "$srcdir/target"
+}
+
+_install_licenses() {
+  local licensedir="$pkgdir/usr/share/licenses/$pkgname"
+  install -Dm644 LICENSE THIRD_PARTY_NOTICES.md -t "$licensedir"
+  install -Dm644 LICENSES/GPL-2.0-only.txt -t "$licensedir/LICENSES"
+}
+
+package_limine-bootsmith() {
+  cd "$srcdir/$_source_dir"
+  install -Dm755 "$srcdir/target/$_rust_target/release/$pkgbase" "$pkgdir/usr/bin/$pkgbase"
+  _install_licenses
+
+  local docdir="$pkgdir/usr/share/doc/$pkgname"
+  install -Dm644 README.md -t "$docdir"
+  install -Dm644 packaging/arch/{README.md,settings.toml.example,*.hook} \
+    -t "$docdir/packaging/arch"
+  install -Dm755 packaging/arch/{limine-bootsmith-hook,limine-mkinitcpio-install,limine-update} \
+    -t "$docdir/packaging/arch"
+}
+
+package_limine-bootsmith-hooks() {
+  pkgdesc='Pacman hooks and CachyOS Recovery callbacks for Limine Bootsmith'
+  depends=("limine-bootsmith=$pkgver-$pkgrel" 'bash' 'initramfs' 'limine>=12')
+  optdepends=('cachyos-recovery: CachyOS Recovery environment for snapshot rollback')
+  conflicts=('limine-entry-tool' 'limine-initramfs')
+  backup=('etc/pacman.d/hooks/90-mkinitcpio-install.hook')
+
+  cd "$srcdir/$_source_dir"
+  _install_licenses
+
+  cd packaging/arch
+  install -Dm755 limine-bootsmith-hook limine-mkinitcpio-install \
+    -t "$pkgdir/usr/share/libalpm/scripts"
+  install -Dm755 limine-update "$pkgdir/usr/bin/limine-update"
+  install -Dm644 {60-limine-bootsmith-record-removals,95-limine-bootsmith-reconcile-removals,96-limine-bootsmith-refresh}.hook \
+    -t "$pkgdir/usr/share/libalpm/hooks"
+
+  local hookdir="$pkgdir/etc/pacman.d/hooks"
+  install -Dm644 90-mkinitcpio-install.hook -t "$hookdir"
+
+  # Bootsmith owns kernel image generation and removal for these generators.
+  local hook
+  for hook in 60-booster-remove 90-booster-install 60-dracut-remove 90-dracut-install 60-mkinitcpio-remove; do
+    ln -s /dev/null "$hookdir/$hook.hook"
+  done
+}
