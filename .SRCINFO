@@ -1,0 +1,30 @@
+pkgbase = bark-and-bake
+	pkgdesc = Local image-to-3D workspace for separately installed AMD ROCm models and backends
+	pkgver = 0.r36.g16886a4
+	pkgrel = 1
+	url = https://github.com/TheAssFoundation/BarkAndBake
+	arch = any
+	license = GPL-3.0-only
+	license = MIT
+	depends = bash
+	depends = coreutils
+	depends = python
+	depends = python-fastapi
+	depends = python-gradio=6.32.0
+	depends = python-numpy
+	depends = python-pillow
+	depends = python-scipy
+	depends = systemd
+	depends = uvicorn
+	optdepends = blender: optional TRELLIS.2 geometry finishing
+	optdepends = libnotify: desktop completion notifications
+	source = bark-and-bake-16886a4.tar.gz::https://codeload.github.com/TheAssFoundation/BarkAndBake/tar.gz/16886a487b32be18964d2666e63e89cd9390d519
+	source = bark-and-bake
+	source = README.Arch
+	source = loopback.patch
+	sha256sums = bee8946c2e0b9411a723db62c240468117df3414e434272047bc8f2f8176f933
+	sha256sums = 6ce5c9dd552576b5f31caac24ceec9fd4116027127273b451f833175eb22c9a6
+	sha256sums = 46e084f1156d52e5c10425ff216e40828476146e8db5fb4e8ccf7a6d872e94fd
+	sha256sums = 56fa82597b759557abc7fefaeb213dab4a11ae1ad25cb59349e428aa2d592bca
+
+pkgname = bark-and-bake

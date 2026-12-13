@@ -1,0 +1,7 @@
+#!/bin/bash
+set -euo pipefail
+
+export PYTHONPATH=/usr/lib/bark-and-bake
+export PYTHONSAFEPATH=1
+export GRADIO_ANALYTICS_ENABLED=False
+exec /usr/bin/python -m bark_and_bake "$@"

@@ -1,0 +1,22 @@
+Bark & Bake on Arch Linux
+========================
+
+Run bark-and-bake from your regular desktop session and open
+http://127.0.0.1:7862. The frontend works without inference models.
+
+For generation, install the ROCm workers and model weights separately.
+Follow the Model Lab instructions in docs/model-lab.md:
+https://github.com/TheAssFoundation/BarkAndBake/blob/main/docs/model-lab.md
+
+With your model library and workers prepared, invoke the packaged command:
+
+    bark-and-bake --port 7872 \
+      --model-library "$MODEL_LIBRARY" \
+      --backend-root "$BACKEND_SOURCE" \
+      --backend-python "$BACKEND_RUNTIME/bin/python" \
+      --real-esrgan "$REALESRGAN_CHECKPOINT" \
+      --native-cli "$TRELLIS_CLI"
+
+Use /usr/bin/bark-and-bake if an older installation has a launcher named
+bark-and-bake under ~/.local/bin. Your existing data and weights are not
+managed by this package.

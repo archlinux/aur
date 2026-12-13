@@ -1,0 +1,21 @@
+--- a/bark_and_bake/application.py
++++ b/bark_and_bake/application.py
+@@ -101,6 +101,18 @@
+                                 native_choices=self.native_choices, native_detail_available=self.native_detail_available,
+                                 paint_budget=self.hunyuan.paint_budget if self.hunyuan else None)
+             app = self.web_app(window)
++            local_hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
++            local_origins = {f"http://{address}" for address in local_hosts}
++
++            @app.middleware("http")
++            async def local_requests_only(request: Request, call_next):
++                if request.headers.get("host") not in local_hosts:
++                    return Response(status_code=403)
++                origin = request.headers.get("origin")
++                if origin is not None and origin not in local_origins:
++                    return Response(status_code=403)
++                return await call_next(request)
++
+             try:
+                 uvicorn.run(app, host=host, port=port, access_log=False)
+             finally:
