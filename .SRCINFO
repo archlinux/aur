@@ -1,10 +1,11 @@
 pkgbase = wfinfo-rs-bin
 	pkgdesc = Linux-compatible Warframe relic reward value overlay (WFinfo port) - prebuilt binary
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://gitlab.com/kriblin-tools/wfinfo-rs
 	arch = x86_64
 	license = GPL-3.0-only
+	license = OFL-1.1
 	depends = gcc-libs
 	depends = glibc
 	depends = libx11
@@ -16,11 +17,11 @@ pkgbase = wfinfo-rs-bin
 	depends = wayland
 	optdepends = xdg-desktop-portal: screen capture on Wayland
 	optdepends = pipewire: screen capture on Wayland
-	provides = wfinfo-rs=0.5.0
+	provides = wfinfo-rs=0.6.0
 	conflicts = wfinfo-rs
 	options = !strip
 	options = !debug
-	source = wfinfo-rs-0.5.0-x86_64-linux.tar.gz::https://gitlab.com/api/v4/projects/kriblin-tools%2Fwfinfo-rs/packages/generic/wfinfo-rs/0.5.0/wfinfo-rs-0.5.0-x86_64-linux.tar.gz
-	sha256sums = 4d4078fbc11cea5c5031bec431a31362f8b1db3a6a3866aaa78239edbc27bf18
+	source = wfinfo-rs-0.6.0-x86_64-linux.tar.gz::https://gitlab.com/api/v4/projects/kriblin-tools%2Fwfinfo-rs/packages/generic/wfinfo-rs/0.6.0/wfinfo-rs-0.6.0-x86_64-linux.tar.gz
+	sha256sums = 63e7c8901fe132645dd47fc35c7944e0c6851ba9b33b3f3ec660f1cc7b413b49
 
 pkgname = wfinfo-rs-bin
