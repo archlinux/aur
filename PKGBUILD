@@ -3,7 +3,7 @@
 
 _pkgname=rustingstrata
 pkgname="${_pkgname}-bin"
-pkgver=1.8.2
+pkgver=1.8.3
 pkgrel=1
 pkgdesc="Pure-Rust inference engine for Qwen GGUF models. Precompiled binaries"
 url="https://github.com/RustingStudio/RustingStrata"
@@ -20,7 +20,7 @@ source=(
 source_x86_64=("${_pkgname%}-${pkgver}-${pkgrel}"::"${url}/releases/download/v${pkgver}/rustingstrata-linux-$CARCH")
 sha256sums=('a3dd82788e3d978508ca7bb5565f36b7dedf8e6762fa6f641bb4b348098d4d2c'
             '4c9f9033588ba45efa888d96a6d3d7354a075300a984722acf28013b9c8c4e57')
-sha256sums_x86_64=('52ada220b4dcef5f6aff731ed013ce2900cd9c7e159bdd3b17dae1e32fcac3e4')
+sha256sums_x86_64=('471c8ce3f6397fbda6bdf1cf0ed8aa9c6821ee21eec6ad190b4c89b49206fb74')
 
 
 package() {
