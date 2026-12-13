@@ -1,6 +1,6 @@
 pkgbase = jennifer-bin
 	pkgdesc = Jennifer programming language interpreter (prebuilt binary)
-	pkgver = 0.29.0
+	pkgver = 0.30.0
 	pkgrel = 1
 	url = https://github.com/jennifer-language/jennifer
 	install = jennifer.install
@@ -10,12 +10,12 @@ pkgbase = jennifer-bin
 	optdepends = shared-mime-info: registers the .j file extension with file managers
 	optdepends = vim: syntax highlighting for .j files
 	optdepends = bat: syntax highlighting for .j files (run `bat cache --build` after install)
-	provides = jennifer=0.29.0
+	provides = jennifer=0.30.0
 	conflicts = jennifer
 	conflicts = jennifer-git
-	source_x86_64 = jennifer-0.29.0-linux-amd64.tar.gz::https://github.com/jennifer-language/jennifer/releases/download/0.29.0/jennifer-0.29.0-linux-amd64.tar.gz
-	sha256sums_x86_64 = ad53ba66fc2e3bc4bd41a807f6a040b1250879d91220b32de9effc8242ad64e2
-	source_aarch64 = jennifer-0.29.0-linux-arm64.tar.gz::https://github.com/jennifer-language/jennifer/releases/download/0.29.0/jennifer-0.29.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = 92f51a5e8eb067b748b00d961b3d5c774c88a36272ac2b35fff8dd4a5826f610
+	source_x86_64 = jennifer-0.30.0-linux-amd64.tar.gz::https://github.com/jennifer-language/jennifer/releases/download/0.30.0/jennifer-0.30.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 1aeb3742e2708d28f19af2276fdd5a70323fac45e7b9d881daa6ea6c8b9cb28b
+	source_aarch64 = jennifer-0.30.0-linux-arm64.tar.gz::https://github.com/jennifer-language/jennifer/releases/download/0.30.0/jennifer-0.30.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = d0e87ecc01a1b4fb10fc1dac669941c0f7a4bbf3bcb1eb8bd4c4d6433ca98bd8
 
 pkgname = jennifer-bin

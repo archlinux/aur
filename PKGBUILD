@@ -10,7 +10,7 @@
 
 pkgname=jennifer-bin
 _realname=jennifer
-pkgver=0.29.0
+pkgver=0.30.0
 pkgrel=1
 pkgdesc='Jennifer programming language interpreter (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -31,8 +31,8 @@ source_aarch64=("$_realname-$pkgver-linux-arm64.tar.gz::$url/releases/download/$
 # update these on each release. AUR maintainer note: replace SKIP
 # with the real sums when you bump pkgver. CI publishes a
 # pre-filled PKGBUILD-bin as a release asset; copy from there.
-sha256sums_x86_64=('ad53ba66fc2e3bc4bd41a807f6a040b1250879d91220b32de9effc8242ad64e2')
-sha256sums_aarch64=('92f51a5e8eb067b748b00d961b3d5c774c88a36272ac2b35fff8dd4a5826f610')
+sha256sums_x86_64=('1aeb3742e2708d28f19af2276fdd5a70323fac45e7b9d881daa6ea6c8b9cb28b')
+sha256sums_aarch64=('d0e87ecc01a1b4fb10fc1dac669941c0f7a4bbf3bcb1eb8bd4c4d6433ca98bd8')
 
 # The release tarball lays out as `jennifer-X.Y.Z-linux-ARCH/` with
 # both binaries at the top of that directory.
@@ -99,4 +99,6 @@ package() {
 
     # Language reference for coding assistants (also a human quick-reference).
     install -Dm644 JENNIFER.md "$pkgdir/usr/share/doc/jennifer/JENNIFER.md"
+    # The symbol index (M31.21): every builtin and module symbol, for local tools.
+    install -Dm644 symbols.json "$pkgdir/usr/share/doc/jennifer/symbols.json"
 }
