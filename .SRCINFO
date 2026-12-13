@@ -1,6 +1,6 @@
 pkgbase = google-chrome-dev
 	pkgdesc = The popular web browser by Google (Dev Channel)
-	pkgver = 161.0.8198.0
+	pkgver = 161.0.8212.0
 	pkgrel = 1
 	url = https://www.google.com/chrome
 	install = google-chrome-dev.install
@@ -26,9 +26,9 @@ pkgbase = google-chrome-dev
 	source = google-chrome-unstable.sh
 	sha512sums = a225555c06b7c32f9f2657004558e3f996c981481dbb0d3cd79b1d59fa3f05d591af88399422d3ab29d9446c103e98d567aeafe061d9550817ab6e7eb0498396
 	sha512sums = 445eb36a588f49af018ded3d852b63e0523ffac20c25be721f3ef4663591256849432bebb3d9f352e4f53cbe1fb77fa67cf8911c9161f826490a21adbdcc81f4
-	source_x86_64 = https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-unstable/google-chrome-unstable_161.0.8198.0-1_amd64.deb
-	sha512sums_x86_64 = f8b2977550106c18cdfa7d654475f468dcea9e695bf8a903eea86c7024a52f3db26bbb493dbcffa3a5659cbf09ba7c51ef17967e9a32343d37249fb4557ad5b1
-	source_aarch64 = https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-unstable/google-chrome-unstable_161.0.8198.0-1_arm64.deb
-	sha512sums_aarch64 = 0e18010f0fdf372c7622b842e650dd2343233fa228722d82fe80cd955b5971feb2fc626dc9752aa5b207a8c4ee379483fe718c9de6454890abf8354c664254f8
+	source_x86_64 = https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-unstable/google-chrome-unstable_161.0.8212.0-1_amd64.deb
+	sha512sums_x86_64 = c6575fdd18bf88f33390f6de8cdcc6c2f082c5d4f094143b19827c8634ca30ad7fdb99ee02708686c83542648ed4ecffa9993e8d84fdd254a50b3234a25abea1
+	source_aarch64 = https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-unstable/google-chrome-unstable_161.0.8212.0-1_arm64.deb
+	sha512sums_aarch64 = e01af09b170b49d57c76c336d1294de6fb36826e7cabbc37925ca0d9845f6b9e455bbf1585300feee02c598539528e7946cb68b3c9879f0ea60e21dcbe5b5030
 
 pkgname = google-chrome-dev
