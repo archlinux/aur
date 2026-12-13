@@ -1,6 +1,6 @@
 pkgbase = hop-bin
 	pkgdesc = Hop from server to server without ever leaving your terminal.
-	pkgver = 0.14.2
+	pkgver = 0.15.0
 	pkgrel = 1
 	url = https://github.com/p-arndt/hop
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = hop-bin
 	provides = hop
 	conflicts = hop
 	options = !strip
-	source = README-0.14.2.md::https://raw.githubusercontent.com/p-arndt/hop/v0.14.2/README.md
+	source = README-0.15.0.md::https://raw.githubusercontent.com/p-arndt/hop/v0.15.0/README.md
 	sha256sums = a9b371a7cabf468c5afc525f7b77bbc20a5c4c4184e490c830d379737209c76d
-	source_x86_64 = hop-x86_64-0.14.2.tgz::https://github.com/p-arndt/hop/releases/download/v0.14.2/hop_0.14.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = 5161e803606474e579ef249542cac84accc1d6ae4e10bc1deea0c954d181d327
-	source_aarch64 = hop-aarch64-0.14.2.tgz::https://github.com/p-arndt/hop/releases/download/v0.14.2/hop_0.14.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = af0d9906076eded8d2b14c4f861a125125b8840617b9d05408a71d6f7c78577a
+	source_x86_64 = hop-x86_64-0.15.0.tgz::https://github.com/p-arndt/hop/releases/download/v0.15.0/hop_0.15.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = d04dbe9e33d2373f311a56d03be73768cfa6f35b9c7ca0afa6a6540603929d25
+	source_aarch64 = hop-aarch64-0.15.0.tgz::https://github.com/p-arndt/hop/releases/download/v0.15.0/hop_0.15.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 4e75271cb53f266159cebff0f5555a5b855a64c4c5811156646b80f12dc08c5b
 
 pkgname = hop-bin
