@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=bigtext-bin
-pkgver=0.23.0
+pkgver=0.25.0
 pkgrel=1
 pkgdesc="Editor and log viewer for very large files"
 arch=('x86_64')
@@ -15,7 +15,7 @@ _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/erkinbek/bigtext/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/bigtext-linux-x64.tar.gz")
 sha256sums=('1abe148c0be194a1fcdb711bc2668141a2db0fa6a03974698ff27905448966bf')
-sha256sums_x86_64=('cd5a19bab3769f7a4b070a23ed31a5b372ba8ed35e1a4a54a9f2e3c78cf7d574')
+sha256sums_x86_64=('81090f4d07b14ed0083c269957b3b1b553aa27ab8d55a70c7e1bc4925b6781d6')
 
 package() {
   install -Dm755 "bigtext-linux-x64/bigtext" "${pkgdir}/usr/bin/bigtext"
