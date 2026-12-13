@@ -1,6 +1,6 @@
 # Maintainer: danalec
 pkgname=rgx-search-znver4-bin
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Ripgrep-compatible search inside PDFs, Office documents, archives, 3D models, LLM checkpoints, databases and e-mail (AMD Zen 4 optimized binary release)"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('glibc' 'gcc-libs')
 provides=('rgx-search-bin')
 conflicts=('rgx-search-bin' 'rgx-search-v2-bin' 'rgx-search-avx2-bin' 'rgx-search-v4-bin')
 source=("rgx-v${pkgver}-znver4-linux.tar.gz::https://github.com/danalec/rgx/releases/download/rgx-v${pkgver}/rgx-v${pkgver}-znver4-linux.tar.gz")
-sha256sums=('22ff399c3811f8d62df5d06f25d107165fabb0e3a257dfe113041ec972801212')
+sha256sums=('58b0ed399cd918cd63164e4ddc547d80e1a61794402458c79c890c62183d98b3')
 options=('!strip')
 
 package() {
