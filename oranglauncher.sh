@@ -44,8 +44,4 @@ if [ -x "${LIBDIR}/launcher.bin" ]; then
   exec "${LIBDIR}/launcher.bin" "$@"
 fi
 
-if [ -d "${LIBDIR}/vendor" ]; then
-  export PYTHONPATH="${LIBDIR}/vendor${PYTHONPATH:+:${PYTHONPATH}}"
-fi
-
 exec python3 "${LIBDIR}/launcher.py" "$@"

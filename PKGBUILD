@@ -32,7 +32,7 @@ source=("OrangLaunch-${pkgver}.tar.gz::https://github.com/Orang-Studio/OrangLaun
         "LICENSE"
         "oranglauncher-mime.xml")
 sha256sums=('03be1831902981d271590cb23fa18a779a680189a7dcbc49d1c5482e75a9eede'
-            '62c0b873ffe591f0d461f3653ff413c20d5fdbc22d5f56efc0e583ede37f8b8d'
+            'f56c5a1bcb47fe61cbbb6b6be3c237cd60218b5251c68ea84a6f7cd09d0ef848'
             '3599e5fe7459761e7ebf98e42549ab7e7ca1558c6cf9b2190b4c40c6a9dcfb56'
             'ddbe0ca155b67fcfc1fecdba1cbc6a3aac5a2011316bbb4a222e1f48f8987968'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
@@ -41,18 +41,14 @@ sha256sums=('03be1831902981d271590cb23fa18a779a680189a7dcbc49d1c5482e75a9eede'
 build() {
     cd "$srcdir/OrangLaunch-${pkgver}"
     # Build standalone Nuitka binary when PySide6 + Nuitka can compile cleanly;
-    # fall back to system-Python + vendored minecraft_launcher_lib on architectures
+    # fall back to system Python on architectures
     # where Nuitka/PySide6 wheels are unavailable (e.g. i686, riscv64).
     if python -c "import PySide6, nuitka" >/dev/null 2>&1; then
         python -m venv --system-site-packages build-venv
-        build-venv/bin/pip install --no-cache-dir --no-deps minecraft_launcher_lib
-        MLIB_VERSION_TXT=$(build-venv/bin/python -c "import pathlib, minecraft_launcher_lib; print(pathlib.Path(minecraft_launcher_lib.__file__).parent / 'version.txt')")
         build-venv/bin/python -m nuitka \
             --standalone \
             --assume-yes-for-downloads \
             --include-data-dir=oranglauncher=oranglauncher \
-            --include-package=minecraft_launcher_lib \
-            --include-data-files="$MLIB_VERSION_TXT=minecraft_launcher_lib/version.txt" \
             --enable-plugin=pyside6 \
             --include-qt-plugins=sensible,multimedia \
             --noinclude-qt-translations \
@@ -60,10 +56,6 @@ build() {
             --output-dir=build \
             --remove-output \
             launcher.py || true
-    fi
-    if [ ! -x build/launcher.dist/launcher.bin ]; then
-        mkdir -p build/vendor
-        python -m pip install --no-cache-dir --no-deps --no-compile --target build/vendor minecraft_launcher_lib
     fi
 }
 
@@ -75,7 +67,6 @@ package() {
     else
         install -Dm644 launcher.py "$pkgdir/usr/lib/oranglauncher/launcher.py"
         cp -r oranglauncher "$pkgdir/usr/lib/oranglauncher/oranglauncher"
-        cp -r build/vendor "$pkgdir/usr/lib/oranglauncher/vendor"
     fi
     chmod -R a+rX "$pkgdir/usr/lib/oranglauncher"
     find "$pkgdir/usr/lib/oranglauncher" -type d -exec chmod 0755 {} +
