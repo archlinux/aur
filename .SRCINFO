@@ -1,0 +1,24 @@
+pkgbase = r-gcptools
+	pkgdesc = Tools for working with gcloud and gsutil
+	pkgver = 1.4.0
+	pkgrel = 2
+	url = https://bioconductor.org/packages/GCPtools
+	arch = any
+	license = Artistic-2.0
+	depends = r-anvilbase
+	depends = r-biocbaseutils
+	depends = r-dplyr
+	depends = r-httr
+	depends = r-rlang
+	depends = r-tibble
+	depends = r-tidyr
+	optdepends = google-cloud-cli: the gcloud tool
+	optdepends = r-biocstyle
+	optdepends = r-knitr
+	optdepends = r-rmarkdown
+	optdepends = r-testthat
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/GCPtools_1.4.0.tar.gz
+	md5sums = b4fdf3c7fb4829ddbc66f40924058994
+	b2sums = 0c9a0e212cf7719c7398d6dd02fa8ebc901f8e2746534c9c7ccc01b58bca6e5e9407cf43dee1c0378c8bbd0ea12712c353005f955a07c8b558f0cf77c898dfee
+
+pkgname = r-gcptools
