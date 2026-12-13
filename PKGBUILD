@@ -3,7 +3,7 @@
 # Contributor: tee < teeaur at duck dot com >
 
 pkgname=weaviate-bin
-pkgver=1.41.2
+pkgver=1.41.3
 pkgrel=1
 pkgdesc='An open source vector database written in Go'
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ sha256sums=('a375b1c55be48563ea3284a264352f1673c3f8e8f83bfd337c2ddfaeb532ce6d'
             '1507f4003ed6d3d5230cc9570e6f69c3be6177b52496b976f10a93519626b86a'
             'a644fc4eaa46e97381df09b5321e60a9ca1cfdac67277b8fe103fb4bd96d4fa0'
             '557f6c52ca3c4dc261a5ff11e4d998b9f66690c8ee2075450a2a225107b58f57')
-sha256sums_x86_64=('c36d6f9a914b80051fe5d7373534cd9e1049ea3f5233bd03d4f162128090a63c')
-sha256sums_aarch64=('658f5c1e74afdafa88dfed473dd41205812a7d95e1eb427ed20c3696552a130c')
+sha256sums_x86_64=('c41b2135283ab73e750c2e82b9c34a14f7abe91b0f4ae5d38a8d79d51e86c274')
+sha256sums_aarch64=('d55aa99b23af7a064e30296b2931c388074f5ed597522f8ec6d433755abd6975')
 
 package() {
   # binary
