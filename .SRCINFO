@@ -1,10 +1,11 @@
 pkgbase = bombadillo-git
 	pkgdesc = A non-web client for the terminal, supporting Gopher, Gemini and much more.
-	pkgver = r462.757305d
-	pkgrel = 4
-	url = https://tildegit.org/sloum/bombadillo.git
+	pkgver = 2.4.0.r6.g89affd4
+	pkgrel = 1
+	epoch = 1
+	url = https://tildegit.org/sloum/bombadillo
 	arch = x86_64
-	license = GPL
+	license = GPL-3.0-only
 	makedepends = go
 	makedepends = git
 	depends = glibc
@@ -12,8 +13,7 @@ pkgbase = bombadillo-git
 	conflicts = bombadillo
 	source = bombadillo::git+https://tildegit.org/sloum/bombadillo.git
 	source = remove-update-desktop-database.patch
-	md5sums = SKIP
-	md5sums = 181db34d11c1986d541ed8a134402f5a
+	sha256sums = SKIP
+	sha256sums = 1edf9c3874265264b2dad6323691c1ba579d99c5b0af58abcbb9b812614f4365
 
 pkgname = bombadillo-git
-
