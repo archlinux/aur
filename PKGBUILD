@@ -2,7 +2,7 @@
 
 pkgname=mangowm-wlonly
 stablecommit=34c64196def4d53936dc8d7b5408f5d85ca00187
-pkgver='0.19.5'
+pkgver=0.19.15
 pkgrel=1
 pkgdesc="mangowm without scenefx"
 url="https://github.com/mangowm/mango/tree/wl-only"
