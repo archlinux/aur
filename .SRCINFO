@@ -1,6 +1,6 @@
 pkgbase = asscode
 	pkgdesc = Coding-agent workspace: Claude, Codex and Ollama work through governed, sandboxed tools in your folders
-	pkgver = 1.0.0
+	pkgver = 1.0.1
 	pkgrel = 1
 	url = https://github.com/LucipurrsDad/asscode
 	install = asscode.install
@@ -21,7 +21,7 @@ pkgbase = asscode
 	optdepends = ollama: local models
 	optdepends = python: web search for models (SearXNG, installed per user)
 	options = !lto
-	source = asscode-1.0.0.tar.gz::https://github.com/LucipurrsDad/asscode/archive/refs/tags/v1.0.0.tar.gz
-	sha256sums = 7e07e623b77740e163325ef87d6fad76d5e7022fe2514b947653db38c364db32
+	source = asscode-1.0.1.tar.gz::https://github.com/LucipurrsDad/asscode/archive/refs/tags/v1.0.1.tar.gz
+	sha256sums = d5ae83645e8fc60a7007d85a32e2a1111bed9de9471a90f58372fb79435d0e8b
 
 pkgname = asscode
