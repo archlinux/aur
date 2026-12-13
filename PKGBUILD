@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=yorkie-bin
-pkgver=0.7.31
+pkgver=0.7.32
 pkgrel=1
 pkgdesc="Document store for collaborative applications"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/yorkie-
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/yorkie-v${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/yorkie-v${pkgver}-linux-arm64.tar.gz")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('e334763dd67460038c16231e2226592bd098df5b613e0f885f7fb8fdbfbda541')
-sha256sums_aarch64=('543711e0ce167e998a53c4ef4be2f0ba030da2d9ac5d48ea93cb308c61bb837a')
+sha256sums_x86_64=('095c63e5cc1a1fa882166694b14e63d20d97797e083f029094ebbe6c7eb65050')
+sha256sums_aarch64=('022ff89ea23d39f450c5f4098265dc9d1768ed1399e57e2316146490c90a3486')
 
 package() {
   local _dir
