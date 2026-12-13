@@ -1,6 +1,6 @@
 pkgbase = lando-bin
 	pkgdesc = A free, open source, cross-platform, local development environment and DevOps tool built on Docker container technology
-	pkgver = 3.26.2
+	pkgver = 3.26.9
 	pkgrel = 2
 	url = https://docs.lando.dev/
 	install = lando-bin.install
@@ -12,7 +12,7 @@ pkgbase = lando-bin
 	provides = lando
 	conflicts = lando
 	options = !strip
-	source_x86_64 = lando-bin-3.26.2::https://github.com/lando/core/releases/download/v3.26.2/lando-linux-x64-v3.26.2
-	sha256sums_x86_64 = 06809a475eaaf6076dca302f9f746377616f76c0c979099f2b6e6b1384f6b0a3
+	source_x86_64 = lando-bin-3.26.9::https://github.com/lando/core/releases/download/v3.26.9/lando-linux-x64-v3.26.9
+	sha256sums_x86_64 = 7a868b71efffb1f8ecc5cc3377bcbeea9926618a082c5138ba19803b9bba5011
 
 pkgname = lando-bin
