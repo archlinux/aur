@@ -1,7 +1,7 @@
 # Maintainer: Georg Nagel <g.schlmm at gmail dot com>
 # Contributor: Leonardo Eugênio <lelgenio@disroot.org>
 pkgname=blade-formatter
-pkgver=1.44.4
+pkgver=1.44.6
 pkgrel=1
 pkgdesc="An opinionated blade template formatter for Laravel that respects readability"
 arch=(any)
@@ -12,7 +12,7 @@ makedepends=('npm')
 optdepends=()
 source=(https://registry.npmjs.org/$pkgname/-/$pkgname-$pkgver.tgz)
 noextract=($pkgname-$pkgver.tgz)
-sha256sums=('f71388bf77051936cce72d9ab562d59876b066bbeeac6da7d43a04c654b5d6cd')
+sha256sums=('e87c904e63d66438678fc86c1472044a5155bb3c4fcad4a67fe4eb94302c2608')
 
 package() {
     local _npmdir="$pkgdir/usr/lib/node_modules/"
