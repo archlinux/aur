@@ -1,6 +1,6 @@
 pkgbase = mingw-w64-fontconfig
 	pkgdesc = A library for configuring and customizing font access (mingw-w64)
-	pkgver = 2.18.1
+	pkgver = 2.18.4
 	pkgrel = 1
 	url = https://www.freedesktop.org/wiki/Software/fontconfig/
 	arch = any
@@ -17,9 +17,9 @@ pkgbase = mingw-w64-fontconfig
 	options = !strip
 	options = staticlibs
 	options = !buildflags
-	source = git+https://gitlab.freedesktop.org/fontconfig/fontconfig.git#tag=2.18.1
+	source = git+https://gitlab.freedesktop.org/fontconfig/fontconfig.git#tag=2.18.4
 	source = 0007-pkgconfig.mingw.patch
-	b2sums = e9c71a0340c0a6323b1457e981fe321a39c939024c930ff73ce2f0c0b0aa3f8f3488f63bf65c3eb14bf1dcbcd7bff4e0417dc81ef7a309902ee679912b4918a2
+	b2sums = 64649736bf97d4bf936bf685d5cb4232117ab5945a85105fc5aec4df53426dcda8527b2b1b971691eb5d80644b9afb3765759dfc315cb382b3c133b1d9745346
 	b2sums = 2e63a8467b940cd56af9e9b13c04848d07466f3b0b778b74405bbea47f8db87625cd65e6d42e446169c930374544cca9a01ac77df6bffc8790cc455f72b5a56b
 
 pkgname = mingw-w64-fontconfig
