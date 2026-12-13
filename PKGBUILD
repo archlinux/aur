@@ -1,6 +1,6 @@
 # Maintainer: Rafael Medeiros <rafamedeiros0@gmail.com>
 pkgname=perssua-bin
-pkgver=0.28.3
+pkgver=0.28.6
 pkgrel=1
 pkgdesc="Your AI companion for LeetCode - because sometimes we all feel stupid"
 arch=('x86_64')
@@ -14,7 +14,7 @@ options=('!strip' '!emptydirs')
 install="${pkgname}.install"
 source=("https://downloads.perssua.com/Perssua-${pkgver}-amd64.deb"
         "hyprland-perssua.conf")
-sha256sums=('6b9fad0286cfca6fe2188060d06cc266d0b158f11811f9d92d6ed707c5a36c58'
+sha256sums=('59b348b198d59472a394d3e44e0727881018526c2482540f067816f86f482abc'
             'SKIP')
 
 package() {

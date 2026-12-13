@@ -1,6 +1,6 @@
 pkgbase = perssua-bin
 	pkgdesc = Your AI companion for LeetCode - because sometimes we all feel stupid
-	pkgver = 0.28.3
+	pkgver = 0.28.6
 	pkgrel = 1
 	url = https://perssua.com/
 	install = perssua-bin.install
@@ -20,9 +20,9 @@ pkgbase = perssua-bin
 	conflicts = perssua
 	options = !strip
 	options = !emptydirs
-	source = https://downloads.perssua.com/Perssua-0.28.3-amd64.deb
+	source = https://downloads.perssua.com/Perssua-0.28.6-amd64.deb
 	source = hyprland-perssua.conf
-	sha256sums = 6b9fad0286cfca6fe2188060d06cc266d0b158f11811f9d92d6ed707c5a36c58
+	sha256sums = 59b348b198d59472a394d3e44e0727881018526c2482540f067816f86f482abc
 	sha256sums = SKIP
 
 pkgname = perssua-bin
