@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OpenCode Desktop
+Exec=env OPENCODE_FLAGS=full_codemode opencode-desktop %u
+Icon=opencode-desktop
+StartupWMClass=opencode-desktop
+Categories=Development;
+Terminal=false
+MimeType=x-scheme-handler/opencode-rune-dev;

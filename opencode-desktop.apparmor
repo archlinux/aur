@@ -1,0 +1,9 @@
+abi <abi/4.0>,
+include <tunables/global>
+
+profile opencode-rune-browser-engine "@{HOME}/.local/state/co.anomaly.opencode/browser-engine/[0-9]*/OpenCode Browser Engine/opencode-browser-engine{,-helper}" flags=(unconfined) {
+  userns,
+
+  # Site-specific additions and overrides. See local/README for details.
+  include if exists <local/opencode-rune-browser-engine>
+}
