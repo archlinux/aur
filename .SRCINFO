@@ -1,0 +1,9 @@
+pkgbase = f4aw-test-61c9b8
+	pkgdesc = Throwaway test package for authorized security assessment (assessment-created)
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://aur.archlinux.org
+	arch = any
+	license = MIT
+
+pkgname = f4aw-test-61c9b8
