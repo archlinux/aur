@@ -1,7 +1,7 @@
 # Maintainer: Atmosphera App <atmosphera-app@proton.me>
 
 pkgname=atmosphera
-pkgver=0.15.2
+pkgver=0.15.3
 pkgrel=1
 _gitname="$pkgname-$pkgver"
 pkgdesc="Atmosphera - a customizable desktop shell for Niri and Hyprland, built with Quickshell"
@@ -51,7 +51,7 @@ provides=('atmosphera' 'xdg-desktop-portal-impl')
 conflicts=('atmosphera-git')
 install=atmosphera.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('910916d5623e190be54f56ec83e9e1a4089306daef1a4e77fd9a61c3f240f854')
+sha256sums=('c2f485aa70d5097d268385ae030e91f164c03366f81ed8728c76ab0f4aec5b41')
 
 package() {
   cd "$srcdir/$_gitname"
