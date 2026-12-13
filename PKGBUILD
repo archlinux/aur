@@ -1,17 +1,22 @@
 # Maintainer: MCbabel <https://github.com/MCbabel>
 pkgname=steam-manifest-downloader-bin
 _pkgname=steam-manifest-downloader
-pkgver=1.5.0
+pkgver=2.0.0
 pkgrel=1
-pkgdesc="Download Steam game depots and manifests via a modern Tauri GUI (precompiled)"
+pkgdesc="Download Steam game depots and manifests with a native desktop app (precompiled)"
 arch=('x86_64')
 url="https://github.com/MCbabel/Steam-Manifest-Downloader"
 license=('GPL-2.0-or-later')
 depends=(
-  'webkit2gtk-4.1'
-  'gtk3'
-  'libayatana-appindicator'
-  'openssl'
+  'gcc-libs'
+  'glibc'
+  'libxkbcommon'
+  'hicolor-icon-theme'
+)
+optdepends=(
+  'vulkan-driver: hardware accelerated rendering'
+  'xdg-desktop-portal: file and folder dialogs'
+  'zenity: file and folder dialogs without a desktop portal'
 )
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
@@ -20,10 +25,8 @@ source=(
   "${_pkgname}-${pkgver}.AppImage::${url}/releases/download/v${pkgver}/Steam.Manifest.Downloader_${pkgver}_amd64.AppImage"
   "LICENSE-${pkgver}::${url}/raw/v${pkgver}/LICENSE"
 )
-sha256sums=(
-  '30789457418f8b273b11f203b5b19ac8685423e3cf7daa5b9299ee6150ca6b24'
-  'f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505'
-)
+sha256sums=('a82288c5608184cf00b1a7786f055287f9909072a0e6e4b50f8f9e9cd8009958'
+            'f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505')
 noextract=("${_pkgname}-${pkgver}.AppImage")
 
 prepare() {

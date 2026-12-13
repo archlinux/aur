@@ -1,21 +1,24 @@
 pkgbase = steam-manifest-downloader-bin
-	pkgdesc = Download Steam game depots and manifests via a modern Tauri GUI (precompiled)
-	pkgver = 1.5.0
+	pkgdesc = Download Steam game depots and manifests with a native desktop app (precompiled)
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/MCbabel/Steam-Manifest-Downloader
 	arch = x86_64
 	license = GPL-2.0-or-later
-	depends = webkit2gtk-4.1
-	depends = gtk3
-	depends = libayatana-appindicator
-	depends = openssl
-	provides = steam-manifest-downloader=1.5.0
+	depends = gcc-libs
+	depends = glibc
+	depends = libxkbcommon
+	depends = hicolor-icon-theme
+	optdepends = vulkan-driver: hardware accelerated rendering
+	optdepends = xdg-desktop-portal: file and folder dialogs
+	optdepends = zenity: file and folder dialogs without a desktop portal
+	provides = steam-manifest-downloader=2.0.0
 	conflicts = steam-manifest-downloader
-	noextract = steam-manifest-downloader-1.5.0.AppImage
+	noextract = steam-manifest-downloader-2.0.0.AppImage
 	options = !strip
-	source = steam-manifest-downloader-1.5.0.AppImage::https://github.com/MCbabel/Steam-Manifest-Downloader/releases/download/v1.5.0/Steam.Manifest.Downloader_1.5.0_amd64.AppImage
-	source = LICENSE-1.5.0::https://github.com/MCbabel/Steam-Manifest-Downloader/raw/v1.5.0/LICENSE
-	sha256sums = 30789457418f8b273b11f203b5b19ac8685423e3cf7daa5b9299ee6150ca6b24
+	source = steam-manifest-downloader-2.0.0.AppImage::https://github.com/MCbabel/Steam-Manifest-Downloader/releases/download/v2.0.0/Steam.Manifest.Downloader_2.0.0_amd64.AppImage
+	source = LICENSE-2.0.0::https://github.com/MCbabel/Steam-Manifest-Downloader/raw/v2.0.0/LICENSE
+	sha256sums = a82288c5608184cf00b1a7786f055287f9909072a0e6e4b50f8f9e9cd8009958
 	sha256sums = f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505
 
 pkgname = steam-manifest-downloader-bin
