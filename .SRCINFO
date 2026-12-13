@@ -1,6 +1,6 @@
 pkgbase = tide-bin
 	pkgdesc = Terminal RSS reader built with Bubble Tea
-	pkgver = 1.4.0
+	pkgver = 1.4.2
 	pkgrel = 1
 	url = https://github.com/allisonhere/tide
 	arch = x86_64
@@ -10,15 +10,15 @@ pkgbase = tide-bin
 	optdepends = wl-clipboard: clipboard support on Wayland
 	optdepends = xclip: clipboard support on X11
 	optdepends = xsel: clipboard support on X11 (alternative to xclip)
-	provides = tide=1.4.0
+	provides = tide=1.4.2
 	conflicts = tide
 	options = !strip
 	options = !debug
-	source = LICENSE-1.4.0::https://github.com/allisonhere/tide/raw/v1.4.0/LICENSE
+	source = LICENSE-1.4.2::https://github.com/allisonhere/tide/raw/v1.4.2/LICENSE
 	sha256sums = 7ded3abde5f4be92306e0ee24c6db97b1825e4eaa1b8fd473669c521f5a409dd
-	source_x86_64 = tide-bin-1.4.0-x86_64.tar.gz::https://github.com/allisonhere/tide/releases/download/v1.4.0/tide-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 4b5915aa262d7889707426c169f4b0c2f1821a662cb4c670af95f4b380416c4a
-	source_aarch64 = tide-bin-1.4.0-aarch64.tar.gz::https://github.com/allisonhere/tide/releases/download/v1.4.0/tide-linux-aarch64.tar.gz
-	sha256sums_aarch64 = dbe505baec04c93cea91528090fe9d5f9f0293c7a40abf168d3719124f2ac421
+	source_x86_64 = tide-bin-1.4.2-x86_64.tar.gz::https://github.com/allisonhere/tide/releases/download/v1.4.2/tide-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 363dd83237a6c263adf2178a69919d9beebb7f8238c5f948f54a221523a95441
+	source_aarch64 = tide-bin-1.4.2-aarch64.tar.gz::https://github.com/allisonhere/tide/releases/download/v1.4.2/tide-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 25333815ae3baf97e810544339fb69b3a59fd7dd1f8ae0df9fdd6d266d559e33
 
 pkgname = tide-bin
