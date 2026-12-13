@@ -2,7 +2,7 @@
 # depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) from Freebuff 0.0.211 amd64 deb, resolved against core+extra 2026-12-11
 pkgname=freebuff-desktop-bin
 pkgver=0.0.211
-pkgrel=2
+pkgrel=3
 pkgdesc="Desktop app for the Freebuff coding agent"
 arch=('x86_64')
 url="https://freebuff.com"
@@ -50,7 +50,8 @@ optdepends=('dunst: notification daemon for sessions without one'
             'xdg-desktop-portal-gnome: FileChooser and ScreenCast portal backend on GNOME'
             'xdg-desktop-portal-wlr: ScreenCast portal backend on wlroots compositors')
 options=('!strip' '!debug')
-makedepends=('xz')
+makedepends=('xz'
+             'zstd')
 source=("Freebuff-${pkgver}-linux-amd64.deb::https://github.com/CodebuffAI/codebuff-community/releases/download/freebuff-desktop-v${pkgver}/Freebuff-${pkgver}-linux-amd64.deb"
         "LICENSE::https://raw.githubusercontent.com/CodebuffAI/codebuff-community/freebuff-desktop-v${pkgver}/LICENSE")
 sha256sums=('3567965d91bcf2a0160cfac603a0c07197316200b11d89f4f569dcaeb8d26f59'
