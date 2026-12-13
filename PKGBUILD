@@ -2,7 +2,7 @@
 # Created with assistance from Hy4 flash Free.
 
 pkgname=telegram-drive-appimage
-pkgver=4.2.1
+pkgver=4.6.0
 pkgrel=1
 pkgdesc="Turn your Telegram account into an unlimited, secure cloud storage drive (from AppImage)"
 arch=('x86_64')
@@ -27,8 +27,8 @@ optdepends=(
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.AppImage::https://github.com/caamer20/Telegram-Drive/releases/download/v${pkgver}/Telegram.Drive_${pkgver}_amd64.AppImage"
         "LICENSE::https://raw.githubusercontent.com/caamer20/Telegram-Drive/v${pkgver}/packaging/arch/UPSTREAM-LICENSE-NOTICE")
-sha256sums=('994546caa2ca92e6e2b8e0075ee299a11e55dabc02798d7e9604cdd9150d3d37'
-            '164994ae2a66a7215deca4a6ebf5822cc1d67737c5c1e1ba2f32b28016e0d6fb')
+sha256sums=('9ad772fac6728187a0622622f1c3868a199f0b0abbd8a2c4e6bbd0fd15768246'
+            '85303149f56d33ff4bdd4d2701d6aa6715335b558099afe380ddca8a7b64e4c7')
 
 prepare() {
     cp -L "${srcdir}/${pkgname}-${pkgver}.AppImage" "${srcdir}/real-appimage"
