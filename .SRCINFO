@@ -1,6 +1,6 @@
 pkgbase = tenuo-bin
 	pkgdesc = Task-scoped authorization for AI agents
-	pkgver = 0.3.10
+	pkgver = 0.3.11
 	pkgrel = 1
 	url = https://github.com/tenuo-ai/tenuo
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = tenuo-bin
 	provides = tenuo
 	conflicts = tenuo
 	options = !debug
-	source = tenuo-bin-0.3.10-LICENSE::https://raw.githubusercontent.com/tenuo-ai/tenuo/v0.3.10/LICENSE
+	source = tenuo-bin-0.3.11-LICENSE::https://raw.githubusercontent.com/tenuo-ai/tenuo/v0.3.11/LICENSE
 	sha256sums = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-	source_x86_64 = tenuo-bin-0.3.10-x86_64.tar.gz::https://github.com/tenuo-ai/tenuo/releases/download/v0.3.10/tenuo-authorizer-v0.3.10-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 922964aae1a7a73e566bc78e93926fe2a30ae545f472349688a1e1b03bab1737
-	source_aarch64 = tenuo-bin-0.3.10-aarch64.tar.gz::https://github.com/tenuo-ai/tenuo/releases/download/v0.3.10/tenuo-authorizer-v0.3.10-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = b7b8f41db6696cc8ad465cd7a4497320cf00745612033f86ad6bb188460bdad4
+	source_x86_64 = tenuo-bin-0.3.11-x86_64.tar.gz::https://github.com/tenuo-ai/tenuo/releases/download/v0.3.11/tenuo-authorizer-v0.3.11-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = e592c67f32d08d6bcd69db12d4db68f9870c56825b63dfa57cc906c77cc3cdb9
+	source_aarch64 = tenuo-bin-0.3.11-aarch64.tar.gz::https://github.com/tenuo-ai/tenuo/releases/download/v0.3.11/tenuo-authorizer-v0.3.11-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = ec7f157134ebec2e6c364e3478abd4678e641050f7da272cad95b69b12849397
 
 pkgname = tenuo-bin
