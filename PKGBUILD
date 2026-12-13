@@ -1,7 +1,7 @@
 # Maintainer: Praneeth Ashok Kumar <praneethashok14@gmail.com>
 pkgname=nexus-hub
 _pkgname=nexus
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Productivity hub for KDE Plasma: AI chat with tools, a top-of-screen notch with shelf, system monitor, clipboard history and automation"
 arch=('x86_64')
@@ -54,7 +54,6 @@ package() {
   # Lets Plasma's kglobalaccel pick up the default Meta+Space shortcut for Nexus Search
   install -d "$pkgdir/usr/share/kglobalaccel"
   ln -s /usr/share/applications/io.github.praneethashok14.nexus.desktop "$pkgdir/usr/share/kglobalaccel/io.github.praneethashok14.nexus.desktop"
-  # PNG sizes only: the logo's glass effect uses SVG filters, which Qt's SVG renderer ignores
   for size in 16 22 24 32 48 64 128 256 512; do
     install -Dm644 "data/icons/nexus-$size.png" "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/nexus.png"
   done
