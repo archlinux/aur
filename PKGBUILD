@@ -2,7 +2,7 @@
 # Maintainer: basxto <archlinux basxto de>
 
 pkgname=gbm
-pkgver=1.4.3
+pkgver=1.4.6
 pkgrel=1
 pkgdesc="Game Backup Monitor monitors games and backs up their savegames"
 url="https://mikemaximus.github.io/gbm-web/linux.html"
@@ -13,8 +13,8 @@ depends=('mono-basic' 'sqlite' 'p7zip')
 optdepends=('libnotify')
 source_x86_64=("https://github.com/MikeMaximus/gbm/releases/download/v${pkgver}/GBM.v${pkgver}.64-bit.7z")
 source_i686=("https://github.com/MikeMaximus/gbm/releases/download/v${pkgver}/GBM.v${pkgver}.32-bit.7z")
-b2sums_x86_64=('9edb7dcee0d60a8acfeb6cab29235550f98f68697e3f985d3abb6d7ab9b964281a6f4b2a22a501a59ef40d8b12f3362d5ee6b20334f701a0bc638aa0069d74a6')
-b2sums_i686=('15c66737e7d6803f4238902690cb98ee5db40728b68cec8bfaaad75308fda98d1fb0b9c2232ff8cb3ed6053e6389760f5ba4448857279fead5dcd24214f62317')
+b2sums_x86_64=('9f9e4d56cca99d82a3143d8aff400c92a2a482d915da79cf5c0966ca1c85a2d6073f3cb8009951f59ec56367a3f0416fcdee2e45816813f54eb4bbe9adabd045')
+b2sums_i686=('c50782824867c93a5f7a545a16fa182828463c302ce632fee2ef6b6808cffaf5e72f9596c9a076582d0c13e66afed1343570c34021e723eefb03753c67898f8e')
 package() {
   #fix new lines
   sed -e $'s/\r$//' -i ${srcdir}/gbm.sh
