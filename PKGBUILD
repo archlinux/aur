@@ -2,7 +2,7 @@
 
 pkgname=mauikit-calendar
 pkgver=4.0.2
-pkgrel=3
+pkgrel=4
 pkgdesc='Calendar support components for Maui applications'
 url='https://mauikit.org/'
 arch=(x86_64)
@@ -11,6 +11,7 @@ depends=(akonadi
          akonadi-calendar
          glibc
          kcalendarcore
+         kcalutils # KPim6CalendarUtils, no longer pulled in via akonadi-calendar
          kconfig
          kcontacts
          kcoreaddons
