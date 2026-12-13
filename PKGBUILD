@@ -2,7 +2,7 @@
 pkgname=ember-p2p-bin
 _pkgname=ember
 _appname=Ember
-pkgver=1.8.5 # renovate: datasource=github-releases depName=untaimed18/Ember-P2P
+pkgver=1.8.6 # renovate: datasource=github-releases depName=untaimed18/Ember-P2P
 pkgrel=1
 pkgdesc="Modern eMule KAD client built with Rust and Tauri"
 arch=('x86_64')
@@ -59,4 +59,4 @@ package() {
 }
 
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('d4caffafa09916ce20559aaa694415fa036aae72ceaa5fabb5fdf9a314c67cb5')
+sha256sums_x86_64=('6ade6c524f7f564d8b29ee785d13d0510c2056cb7db0a328b8e3ba36d36b11b1')
