@@ -7,7 +7,7 @@
 
 pkgname=av-morning-star
 _reponame=AV-Morning-Star
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc='Video and audio downloader for YouTube, Odysee and 1000+ sites (a yt-dlp front end)'
 arch=('any')
@@ -18,7 +18,7 @@ optdepends=('deno: YouTube proof-of-origin tokens (recommended by yt-dlp)'
             'nodejs: YouTube proof-of-origin tokens, if deno is not installed'
             'python-syncedlyrics: more lyrics sources when LRCLIB has none')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f24aed9b752bf5372405239fe0e944b61eea7fec7dfdf5c5b849a565871061c6')
+sha256sums=('5886409ccd30a4064784e2339a46ed4b83ed705bfe7b37f71e9582e6a97b0102')
 
 _appdir=/usr/share/av-morning-star
 
@@ -38,7 +38,7 @@ check() {
 package() {
   cd "$_reponame-$pkgver"
   local f
-  for f in main.py browser_utils.py dialogs.py settings.py single_instance.py ffmpeg_progress.py filter_pass.py hauler_track.py threads.py ui_widgets.py av-morning-star.png; do
+  for f in main.py background_priority.py browser_utils.py dialogs.py settings.py single_instance.py ffmpeg_progress.py filter_pass.py hauler_track.py threads.py ui_widgets.py av-morning-star.png; do
     install -Dm644 "$f" "$pkgdir$_appdir/$f"
   done
   for f in app_mixins/*.py constants/*.py extractors/*.py lyrics/*.py themes/*.py themes/*.qss; do
