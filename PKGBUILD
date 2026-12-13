@@ -1,13 +1,14 @@
 # Maintainer: darksworm <https://github.com/darksworm>
 pkgname=argonaut-git
 _pkgname=argonaut
-pkgver=2.20.1.r2.g806247c
+pkgver=2.20.1.r3.g0d17cd4
 pkgrel=1
 pkgdesc="A GitOps CLI tool for managing ArgoCD applications (git version)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/darksworm/argonaut"
 license=('GPL-3.0-or-later')
 depends=('glibc')
+optdepends=('git-delta: coloured side-by-side diffs')
 makedepends=('go' 'git')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}" "${_pkgname}-bin")
