@@ -1,4 +1,4 @@
-# Maintainer: Samet G <YOUR_AUR_EMAIL_HERE>
+# Maintainer: Samet Güzeldemirci <samet@guzeldemirci.com>
 pkgname=higgsfield-cli-bin
 pkgver=1.2.3
 pkgrel=3
