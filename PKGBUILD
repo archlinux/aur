@@ -10,6 +10,7 @@ url="https://www.gnu.org/software/binutils"
 license=('GPL')
 groups=(i386-elf-toolchain)
 makedepends=(gcc)
+checkdepends=(dejagnu)
 depends=(xz)
 source=("http://ftpmirror.gnu.org/binutils/binutils-$pkgver.tar.xz")
 sha512sums=("3126a1064374d8da40d4d70630c204ed1e75d542c447d53fca9778c7ceff095c28e9b445e15a313fef9729082d7966471ee6b5b715d479aa6d568528743e1d98")
