@@ -1,6 +1,6 @@
 pkgbase = mark-shot-native-bin
 	pkgdesc = Native screenshot, annotation and recording tool for Wayland and X11
-	pkgver = 0.2.8
+	pkgver = 0.2.9
 	pkgrel = 1
 	url = https://github.com/jswysnemc/mark-shot
 	arch = x86_64
@@ -24,10 +24,10 @@ pkgbase = mark-shot-native-bin
 	conflicts = mark-shot
 	conflicts = mark-shot-bin
 	conflicts = mark-shot-arch-bin
-	noextract = mark-shot-bin-0.2.8-1-x86_64.pkg.tar.zst
+	noextract = mark-shot-bin-0.2.9-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = mark-shot-bin-0.2.8-1-x86_64.pkg.tar.zst::https://github.com/jswysnemc/mark-shot/releases/download/v0.2.8/mark-shot-bin-0.2.8-1-x86_64.pkg.tar.zst
-	sha256sums = 0273010ca372bdfde4e6b57bcc3c0bed05c553fb9f18cae188ffb30359aae9b7
+	source = mark-shot-bin-0.2.9-1-x86_64.pkg.tar.zst::https://github.com/jswysnemc/mark-shot/releases/download/v0.2.9/mark-shot-bin-0.2.9-1-x86_64.pkg.tar.zst
+	sha256sums = a860f60e57e2d2cfbcf23be272aa131e7110dabfeb3838b808e9ad6fb2fd59b8
 
 pkgname = mark-shot-native-bin
