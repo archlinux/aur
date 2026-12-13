@@ -6,7 +6,7 @@ _pkgname=StanHeaders
 _pkgver=2.39.2
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
-pkgrel=1
+pkgrel=3
 pkgdesc="C++ Header Files for Stan"
 arch=(x86_64)
 url="https://cran.r-project.org/package=$_pkgname"
@@ -29,9 +29,9 @@ optdepends=(
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz"
         "fix-flags.patch")
 md5sums=('d44913e14b2d791d47d9ea208e1560c9'
-         'fe22ab5369c21c8018635c2d61308830')
+         '08c0c83b4fa0e3b999f5f5571398f91a')
 b2sums=('903604aa504b88ffee67831e414a2720cec9c2ce4e95dc42fbd544501eea72cc4926e841c5431240be7ff640bf8e5480b366ede35011c8f5777f1201fff5f2bb'
-        '67c49e39f6445bb8335684d92c115d2295d46af8404abe344ef5a5dd027c007520cf69603392f5984a8d2bf25fa611462849260b4540d83f1b83fe8187204b4a')
+        '4dfdb4828933b11b694450594a1d7bdadcfe7390378af93f11e51329f963514380bd1cc0fb21006755d6c95b355b5899531807a156559630ef4679cda374fa3f')
 
 prepare() {
   # fix onetbb build flags
