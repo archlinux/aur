@@ -1,6 +1,6 @@
 # Maintainer: meanlint <meanlint@outlook.com>
 pkgname=gproxy-bin
-pkgver=4.3.4
+pkgver=4.3.5
 pkgrel=1
 pkgdesc="Self-hosted LLM API gateway (OpenAI/Claude/Gemini-compatible), prebuilt binary"
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ source_aarch64=(
     "gproxy-linux-aarch64-${pkgver}.zip::https://github.com/LeenHawk/gproxy/releases/download/v${pkgver}/gproxy-linux-aarch64.zip"
 )
 
-sha256sums_x86_64=('53469ad6bf4b2fd1e608293dd475777f2ccd938181c0b8c25c7bbc72a1cf5453')
-sha256sums_aarch64=('700c7df334256fcd378f022248a5bda93b64188cdf0514a81afabd531c44a587')
+sha256sums_x86_64=('3f591cdb8f8890477121809898bc87b7217f39a8efcf44c726ef4f33e4e862a9')
+sha256sums_aarch64=('c7d2cb093e157f5000862548bff7476d8b33e3aa232e0039c3808bf2381e8127')
 
 source=(
     "gproxy.service"
