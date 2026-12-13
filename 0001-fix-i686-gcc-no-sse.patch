@@ -1,0 +1,48 @@
+From c41c3c7516ea8d0d78a53b96b30bed3a29745cc6 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Martin=20Storsj=C3=B6?= <martin@martin.st>
+Date: Mon, 12 Oct 2026 10:38:04 +0300
+Subject: [PATCH] Fix building i686 with GCC (without SSE globally enabled)
+
+Using the SSE intrinsics (like _mm_getcsr and _mm_setcsr) require the
+calling function to be compiled with SSE enabled.
+
+By using target attributes for this (rather than forcing -msse), there
+shouldn't be any unexpected SSE code generation elsewhere.
+
+This attribute is available since GCC 4.4 and Clang 3.7 (i.e. a very
+long time ago), so not adding any further version conditionals around
+its use.
+
+This fixes errors like this:
+
+    /usr/lib/gcc/x86_64-linux-gnu/13/include/xmmintrin.h:827:1: error: inlining failed in call to 'always_inline' '_mm_getcsr': target specific option mismatch
+      827 | _mm_getcsr (void)
+          | ^~~~~~~~~~
+    xhe-aac/mathlib/src/opt/fpucontrol_opt.h:109:10: note: called from here
+      109 |   return _mm_getcsr();
+          |          ^~~~~~~~~~~~
+---
+ xhe-aac/mathlib/src/opt/fpucontrol_opt.h | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/xhe-aac/mathlib/src/opt/fpucontrol_opt.h b/xhe-aac/mathlib/src/opt/fpucontrol_opt.h
+index 35c519ed..ee3528f0 100644
+--- a/xhe-aac/mathlib/src/opt/fpucontrol_opt.h
++++ b/xhe-aac/mathlib/src/opt/fpucontrol_opt.h
+@@ -105,10 +105,16 @@ amm-info@iis.fraunhofer.de
+ #include <x86intrin.h>
+ #endif
+ 
++#ifdef __GNUC__
++__attribute__((__target__("sse")))
++#endif
+ static unsigned int fpuctrl_getSSE_mxcsr(void) {
+   return _mm_getcsr();
+ }
+ 
++#ifdef __GNUC__
++__attribute__((__target__("sse")))
++#endif
+ static unsigned int fpuctrl_setSSE_mxcsr(unsigned int ctrlWord) {
+   _mm_setcsr(ctrlWord);
+   return _mm_getcsr();

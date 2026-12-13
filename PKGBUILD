@@ -6,7 +6,7 @@
 _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
 
 pkgname=mingw-w64-libfdk-aac
-pkgver=2.0.3
+pkgver=3.0.0
 pkgrel=1
 pkgdesc="Fraunhofer FDK AAC codec library (mingw-w64)"
 arch=('any')
@@ -15,8 +15,15 @@ license=('custom')
 depends=('mingw-w64-crt')
 makedepends=('mingw-w64-configure')
 options=('!strip' 'staticlibs' '!buildflags')
-source=("https://downloads.sourceforge.net/opencore-amr/fdk-aac-${pkgver}.tar.gz")
-sha256sums=('829b6b89eef382409cda6857fd82af84fabb63417b08ede9ea7a553f811cb79e')
+source=("https://downloads.sourceforge.net/opencore-amr/fdk-aac-${pkgver}.tar.gz"
+        "0001-fix-i686-gcc-no-sse.patch")
+sha256sums=('70b95857b958fb8f794489307a87845dde4cc1fcea060f3f29f40e4b2fe16c82'
+            'fa8eb627bafae53cfd1bdbb2b68729a006e0842ad0e8b0b19c14327434d55c56')
+
+prepare() {
+  cd "${srcdir}/fdk-aac-${pkgver}"
+  patch -Np1 -i "${srcdir}/0001-fix-i686-gcc-no-sse.patch"
+}
 
 build() {
   cd "${srcdir}/fdk-aac-${pkgver}"
