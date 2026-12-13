@@ -4,16 +4,15 @@
 pkgname=claude-desktop-aegix-bin
 _pkgname=claude-desktop
 pkgver=19.9903.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Desktop application for Claude.ai (official Linux build, repackaged for Arch/Artix/Aegix)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/aegixlinux/claude-desktop-aegix"
 license=('LicenseRef-Anthropic')
 depends=('gtk3' 'libnotify' 'nss' 'xdg-utils' 'at-spi2-core' 'libdrm' 'mesa'
          'libxcb' 'libsecret' 'glibc' 'libxtst' 'util-linux-libs' 'pipewire'
-         'xdg-desktop-portal' 'alsa-lib')
+         'xdg-desktop-portal' 'alsa-lib' 'org.freedesktop.secrets')
 optdepends=('xdg-desktop-portal-gtk: file chooser dialogs outside GNOME/KDE (dwm, i3, etc.)'
-            'gnome-keyring: secret storage for login tokens'
             'libappindicator-gtk3: tray icon'
             'bubblewrap: sandboxing for Claude Code / cowork features'
             'socat: cowork VM helper'
