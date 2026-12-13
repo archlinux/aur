@@ -1,0 +1,37 @@
+pkgbase = nexus-shell
+	pkgdesc = NEXUS Shell: a standalone Wayland desktop built around NEXUS, using KWin as compositor
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/praneethashok14/nexus-shell
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = git
+	makedepends = cmake
+	makedepends = extra-cmake-modules
+	depends = kwin
+	depends = xorg-xwayland
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-wayland
+	depends = qt6-svg
+	depends = layer-shell-qt
+	depends = kconfig
+	depends = kded
+	depends = dbus
+	depends = systemd
+	depends = xdg-desktop-portal-kde
+	depends = polkit-kde-agent
+	depends = powerdevil
+	depends = nexus-hub>=1.0.2
+	optdepends = plasma-integration: KDE apps keep their Breeze look and file dialogs
+	optdepends = breeze: window decorations and cursor theme
+	optdepends = breeze-icons: icon theme
+	optdepends = kscreen: Display Settings from the desktop menu
+	optdepends = systemsettings: KDE settings until NEXUS Settings is ready
+	optdepends = konsole: terminal from the desktop menu
+	optdepends = dolphin: file manager
+	source = nexus-shell::git+https://github.com/praneethashok14/nexus-shell.git#tag=v0.1.0
+	sha256sums = SKIP
+
+pkgname = nexus-shell
