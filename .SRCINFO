@@ -1,6 +1,6 @@
 pkgbase = noble-bin
 	pkgdesc = A HUD terminal workspace with tabs and splits, git projects, system sensors and AI coding quota
-	pkgver = 1.16.1
+	pkgver = 1.16.2
 	pkgrel = 1
 	url = https://github.com/MertSoylu/noble
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = noble-bin
 	provides = noble
 	conflicts = noble
 	options = !debug
-	source_x86_64 = noble-bin-1.16.1-x86_64.tar.gz::https://github.com/MertSoylu/noble/releases/download/v1.16.1/noble-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 9b713980d36722b0941ed69e8b3bb475e86259c5c757147a6fdd39677dd4d689
-	source_aarch64 = noble-bin-1.16.1-aarch64.tar.gz::https://github.com/MertSoylu/noble/releases/download/v1.16.1/noble-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 7931b9bf878e8eef7c042e7d7ca26325a5d4e96ca87dab11300e9f31af4db4c0
+	source_x86_64 = noble-bin-1.16.2-x86_64.tar.gz::https://github.com/MertSoylu/noble/releases/download/v1.16.2/noble-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 942d1465b95797d252ca1b2c1aa6482fc88b906d3beae35315cad5e3301f09c3
+	source_aarch64 = noble-bin-1.16.2-aarch64.tar.gz::https://github.com/MertSoylu/noble/releases/download/v1.16.2/noble-linux-aarch64.tar.gz
+	sha256sums_aarch64 = d6aac5e393acf65bdb35365d750fef417ab1043603f0cebf509e732829ad038f
 
 pkgname = noble-bin
