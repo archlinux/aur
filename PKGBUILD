@@ -1,7 +1,7 @@
 #Maintainer: zayatura <zayatura@mailbox.org>
 pkgname=infra-arcana
-pkgver=23.0.0
-pkgrel=2
+pkgver=24.0.0
+pkgrel=1
 epoch=
 pkgdesc="Roguelike game inspired by H.P. Lovecraft"
 arch=('i686' 'x86_64')
@@ -18,7 +18,7 @@ source=("ia_linux_x64_v$pkgver.zip::https://gitlab.com/martin-tornqvist/ia/-/job
     "${pkgname}.install"
     "${pkgname}.desktop"
     "${pkgname}")
-sha256sums=('ef59f3c0468258b1a5645cc1b8a71f32ea94c883dbb6c7e7d584807edf8e35d4'
+sha256sums=('89839aba9eba1857b2de8cabcd4e8ad5149aad077991164bea78380b0a510ac9'
          '5c5b0b435e5effead5a700bc870aaf227536f32e736348f23956048d7c3225fd'
          '3675cbaa28ce7e9e99271914f957cdbec942799aef0f88584cd99ddd642360d2'
          'cc38ecfb7529cefabb350c9269349477f028629f8d32d75aaea03b7bb3571869'
@@ -31,17 +31,8 @@ prepare() {
 package() {
   cd $srcdir/ia_linux_x64_v$pkgver
   
-  #install licenses
-  install -DTm644 "./LICENSE.txt"\
-    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.txt"
-  install -DTm644 "./LICENSE-FONT-SPECIAL-ELITE.txt" \
-    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-FONT-SPECIAL-ELITE.txt"
-  install -DTm644 "./LICENSE-AUDIO.txt"\
-    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-AUDIO.txt"
-  install -DTm644 "./LICENSE-FONT-DEJAVU.txt"\
-    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-FONT-DEJAVU.txt"
-  install -DTm644 "./LICENSE-FONTS.txt"\
-    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-FONTS.txt"
+  #install licenses (glob, since the set of license files changes between releases)
+  install -Dm644 -t "${pkgdir}/usr/share/licenses/${pkgname}/" ./LICENSE*.txt
 
   #install docs
   install -DTm644 "./contact.txt" \
