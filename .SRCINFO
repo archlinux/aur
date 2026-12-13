@@ -1,6 +1,6 @@
 pkgbase = mangowm-wlonly
 	pkgdesc = mangowm without scenefx
-	pkgver = 0.19.14
+	pkgver = 0.19.5
 	pkgrel = 1
 	url = https://github.com/mangowm/mango/tree/wl-only
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = mangowm-wlonly
 	provides = wayland-compositor
 	conflicts = mangowm
 	conflicts = mangowm-git
-	source = mangowm-wlonly::git+https://github.com/mangowm/mango.git#commit=fb7a3d1e18ea77ca2a724a9dba68a22afba4e14c
+	source = mangowm-wlonly::git+https://github.com/mangowm/mango.git#commit=34c64196def4d53936dc8d7b5408f5d85ca00187
 	md5sums = SKIP
 
 pkgname = mangowm-wlonly
