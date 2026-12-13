@@ -1,30 +1,29 @@
-# Maintainer: Dariusz Pelowski <dariusz pelowski gmail com>
+# Maintainer: tiziodcaio <dbas dot so at poul dot org>
+# Contributor: Dariusz Pelowski <dariusz pelowski gmail com>
 
 pkgname=opkg
-pkgver=0.8.0
-pkgrel=2
+pkgver=0.10.0
+pkgrel=1
 pkgdesc="Opkg is a lightweight package management system based upon ipkg"
 arch=('i386' 'x86_64')
-url="https://git.yoctoproject.org/cgit/cgit.cgi/opkg"
+url="https://git.yoctoproject.org/opkg"
 license=('GPL')
 depends=('curl' 'libarchive' 'gpgme' 'libsolv>=0.7.14' 'zstd')
-source=("https://git.yoctoproject.org/opkg/snapshot/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('def0d6e95b4106be074c0fce5a0caa0e8d737f21fe31fbeef1588597bad39666')
+source=("git+https://git.yoctoproject.org/opkg#tag=v${pkgver}")
+sha256sums=('9b81beb20b2e9eff807aee7ca22752addaf73a21947811a4574e8ffc65f2b814')
 
 build() {
-    cd ${pkgname}-${pkgver}
-
-    ./autogen.sh
-    ./configure --prefix=/usr \
-        --sysconfdir=/etc \
-        --localstatedir=/var \
-        --with-libsolv \
-        --enable-zstd
-    make
+    local cmake_options=(
+    -B build
+    -S $pkgname
+    -W no-author
+    -D CMAKE_BUILD_TYPE=None
+    -D CMAKE_INSTALL_PREFIX=/usr
+    )
+    cmake "${cmake_options[@]}"
+    cmake --build build
 }
 
 package() {
-    cd ${pkgname}-${pkgver}
-
-    make DESTDIR="${pkgdir}/" install
+    DESTDIR="$pkgdir" cmake --install build
 }

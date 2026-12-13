@@ -1,8 +1,8 @@
 pkgbase = opkg
 	pkgdesc = Opkg is a lightweight package management system based upon ipkg
-	pkgver = 0.8.0
-	pkgrel = 2
-	url = https://git.yoctoproject.org/cgit/cgit.cgi/opkg
+	pkgver = 0.10.0
+	pkgrel = 1
+	url = https://git.yoctoproject.org/opkg
 	arch = i386
 	arch = x86_64
 	license = GPL
@@ -11,7 +11,7 @@ pkgbase = opkg
 	depends = gpgme
 	depends = libsolv>=0.7.14
 	depends = zstd
-	source = https://git.yoctoproject.org/opkg/snapshot/opkg-0.8.0.tar.gz
-	sha256sums = def0d6e95b4106be074c0fce5a0caa0e8d737f21fe31fbeef1588597bad39666
+	source = git+https://git.yoctoproject.org/opkg#tag=v0.10.0
+	sha256sums = 9b81beb20b2e9eff807aee7ca22752addaf73a21947811a4574e8ffc65f2b814
 
 pkgname = opkg
