@@ -1,6 +1,6 @@
 pkgbase = tutabridge-desktop
 	pkgdesc = Local IMAP/SMTP bridge for Tuta encrypted email (desktop app)
-	pkgver = 0.2.0_rc.4
+	pkgver = 0.2.0_rc.5
 	pkgrel = 1
 	url = https://github.com/spartanz51/tutabridge
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = tutabridge-desktop
 	optdepends = gnome-keyring: persist the Tuta session across reboots (Secret Service)
 	optdepends = kwallet: alternative Secret Service provider
 	options = !lto
-	source = tutabridge-desktop::git+https://github.com/spartanz51/tutabridge.git#tag=v0.2.0-rc.4
-	sha256sums = e4c708ebed3dda874d9f3dda7466cec7609172885705e153f9e1306ea177283f
+	source = tutabridge-desktop::git+https://github.com/spartanz51/tutabridge.git#tag=v0.2.0-rc.5
+	sha256sums = 4470870ed72ad2afda932c4f7b2c5573b337cb1687e989ad151869978710c805
 
 pkgname = tutabridge-desktop
