@@ -1,0 +1,24 @@
+pkgbase = safe-c-bin
+	pkgdesc = C and C++ with compile-time memory safety checks (safecc, safec++), prebuilt binary
+	pkgver = 0.5.12
+	pkgrel = 1
+	url = https://safe-c-project.github.io
+	arch = x86_64
+	license = Apache-2.0 WITH LLVM-exception
+	depends = glibc
+	depends = gcc-libs
+	depends = zlib
+	depends = zstd
+	depends = linux-api-headers
+	provides = safe-c=0.5.12
+	conflicts = safe-c
+	options = !strip
+	options = !debug
+	options = !lto
+	options = staticlibs
+	source = safe-c-bin-0.5.12-x86_64.tar.gz::https://github.com/safe-c-project/safe-c/releases/download/safe-c-v0.5.12/safe-c-linux-x86_64.tar.gz
+	source = LICENSE-0.5.12.TXT::https://raw.githubusercontent.com/safe-c-project/safe-c/safe-c-v0.5.12/LICENSE.TXT
+	sha256sums = 46ff1387907e6d4f29aff8b4b31fcb9bd2113736d50258d4be23ea14a779eb6e
+	sha256sums = 8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee
+
+pkgname = safe-c-bin
