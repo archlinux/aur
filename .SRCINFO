@@ -1,0 +1,12 @@
+pkgbase = rgx-ripgrep-compat
+	pkgdesc = Drop-in ripgrep compatibility shim: symlinks /usr/bin/rg to rgx and satisfies ripgrep dependencies
+	pkgver = 0.3.2
+	pkgrel = 1
+	url = https://github.com/danalec/rgx
+	arch = any
+	license = Apache-2.0
+	depends = rgx
+	provides = ripgrep
+	conflicts = ripgrep
+
+pkgname = rgx-ripgrep-compat
