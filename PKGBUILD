@@ -1,6 +1,6 @@
 # Maintainer: Himalian <Himalian9227@proton.me>, phucvinh57 <npvinh0507@gmail.com>
 pkgname=biopass-bin
-pkgver=2.0.0
+pkgver=2.1.0
 pkgrel=1
 pkgdesc="An alternative to Windows Hello/Howdy"
 arch=('x86_64' 'aarch64')
@@ -10,8 +10,8 @@ depends=('fprintd' 'webkit2gtk-4.1' 'gtk3' 'hicolor-icon-theme' 'gst-plugins-goo
 makedepends=('patchelf')
 provides=('biopass')
 conflicts=('biopass')
-sha256sums_x86_64=('896334427c8283fe5628cc6d652ecb899d0225b20016de9220edc86f77f39051')
-sha256sums_aarch64=('61c2ac68daa80111979d59f3aa0a801de3671fee4a7093cd3c453e4847183f06')
+sha256sums_x86_64=('cd67543e71155ef6650886744ccca7d6417c4e3b7580eda54ce1cfe6cfefe30c')
+sha256sums_aarch64=('a77739c4635878b7d1346c5615236d9fcae160a29b14885cbf71776d383a2f90')
 _apt_pool="https://packages.phucvinh57.dev/biopass/apt/pool/main/b/biopass"
 source_x86_64=("biopass_${pkgver}_amd64.deb::${_apt_pool}/${sha256sums_x86_64[0]}/biopass_${pkgver}_amd64.deb")
 source_aarch64=("biopass_${pkgver}_arm64.deb::${_apt_pool}/${sha256sums_aarch64[0]}/biopass_${pkgver}_arm64.deb")
