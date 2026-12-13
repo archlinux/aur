@@ -1,16 +1,16 @@
 pkgbase = panabit-iwan
 	pkgdesc = iWAN desktop VPN client. Unprivileged Flutter desktop UI and system-managed VPN backend.
-	pkgver = 2.5.1.b6
+	pkgver = 3.0.1.b3
 	pkgrel = 1
 	arch = x86_64
 	arch = aarch64
 	license = unknown
 	options = !strip
 	options = !debug
-	source_x86_64 = panabit-iwan-2.5.1.b6-x86_64.deb::https://download.gsase.com/app/linux/iwan_2.5.1+b6_amd64.deb
-	sha256sums_x86_64 = cbf684556623f470ad32848ca8566dd813c78604fed11c5f71d53c9ef7deb441
-	source_aarch64 = panabit-iwan-2.5.1.b6-aarch64.deb::https://download.gsase.com/app/linux/iwan_2.5.1+b6_arm64.deb
-	sha256sums_aarch64 = 319e83774e38e0245f0fa36473f11db6f0c5a62310c1b0765574c0eb1de1c89b
+	source_x86_64 = panabit-iwan-3.0.1.b3-x86_64.deb::https://download.gsase.com/app/linux/iwan_3.0.1+b3_amd64.deb
+	sha256sums_x86_64 = 6f0bb026e745587f01a761d7c2c3e1307e222f60b98ec0b3ec4849ce938caaf2
+	source_aarch64 = panabit-iwan-3.0.1.b3-aarch64.deb::https://download.gsase.com/app/linux/iwan_3.0.1+b3_arm64.deb
+	sha256sums_aarch64 = 4b5521d8abe51fc1ffca16261bae4a8a1f095ccd632df7c35a6a79d6e32a6463
 
 pkgname = panabit-iwan
 	depends = at-spi2-core
