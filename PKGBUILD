@@ -1,7 +1,7 @@
 # Maintainer: Byeonghoon Yoo <bhyoo@bhyoo.com>
 pkgname=python-ouroboros-ai
 _name=${pkgname#python-}
-pkgver=0.65.7
+pkgver=0.65.8
 pkgrel=1
 pkgdesc="Specification-first workflow engine for AI coding agents"
 arch=('any')
@@ -41,7 +41,7 @@ optdepends=(
   'python-watchdog: Live skill hot-reload support'
 )
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name//-/_}/${_name//-/_}-${pkgver}.tar.gz")
-sha256sums=('00226b8cc3d178cdccc2a63ab2c2f93ccf3bc241b5bdee6b127126569fa28d17')
+sha256sums=('0c35636ca958a6c858a319b817042324f8134b5447ecb2b54eb04e9fff5d6f29')
 install=${pkgname}.install
 
 build() {
