@@ -1,6 +1,6 @@
 # Maintainer: athulkrishna <athulkrishnasv2015@gmail.com>
 pkgname=kcircle
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=1
 pkgdesc='Circle to Search for KDE Plasma on Wayland: search anything on screen'
 arch=('any')
@@ -12,6 +12,7 @@ depends=(
   'python-pyqt6-webengine'
   'python-pillow'
   'python-chrome-lens-py'
+  'qt6-wayland'
   'spectacle'
 )
 makedepends=(
@@ -23,14 +24,21 @@ makedepends=(
 optdepends=(
   'python-zxing-cpp: QR code and barcode decoding'
 )
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('08783af72abee2899bd10ded7929af82e8e9e84c4ffcc0765bcbfd97395a543e')
+# The workflow-built sdist release asset (stable bytes), not GitHub's
+# generated source archive, whose compression has changed underfoot before.
+source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('0e8cf24e5905cb689dd5e125b4c35f5c1e46ff1a927b0b79e08903b76f578792')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
   # Shared-data in the wheel puts the desktop entry and icon under /usr/share
   # when installed with python-installer.
   python -m build --wheel --no-isolation
+}
+
+check() {
+  cd "$srcdir/$pkgname-$pkgver"
+  QT_QPA_PLATFORM=offscreen python tests/test_matrix.py
 }
 
 package() {
