@@ -1,7 +1,7 @@
 # Maintainer: xifan <xifan2333@gmail.com>
 pkgname=ibus-vinput-lite-bin
 _pkgname=ibus-vinput-lite
-pkgver=3.0.0
+pkgver=3.0.1
 pkgrel=1
 pkgdesc="Cloud voice input for IBus, built without local ASR (binary release)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ conflicts=('ibus-vinput' 'ibus-vinput-bin' 'fcitx5-vinput' 'fcitx5-vinput-bin' '
 options=(!strip)
 install="${pkgname}.install"
 source_x86_64=("${_pkgname}-${pkgver}-1-x86_64.pkg.tar.zst::https://github.com/vinput-universe/vinput/releases/download/v${pkgver}/${_pkgname}-${pkgver}-1-x86_64.pkg.tar.zst")
-sha256sums_x86_64=('f2f099b537175c21111404658d5d588e5ccf6b2f89a69521b5ed069ca2447832')
+sha256sums_x86_64=('29fa5a59bde6924afcd89f11690cf25a64dd3217291f185408dc316cea5d8186')
 
 package() {
 	cd "${srcdir}"
