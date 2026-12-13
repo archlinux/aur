@@ -1,6 +1,6 @@
 # Maintainer: Augusto Elesbão <aelesbao@gmail.com>
 pkgname=crit.md-bin
-pkgver=0.23.2
+pkgver=0.25.1
 pkgrel=1
 pkgdesc="Review agent plans, diffs, and web apps in the browser"
 arch=("x86_64" "aarch64")
@@ -22,9 +22,9 @@ source_aarch64=("crit-$pkgver-linux-arm64::$url/releases/download/v$pkgver/crit-
 noextract=("crit-$pkgver-linux-amd64" "crit-$pkgver-linux-arm64")
 
 sha256sums=('2cf35fdedf349b666381d909b857baf5641314024edf7064e16d553c59f67345'
-            '226fa475c452a355dd520a8a266a5395a8a3fce90521c9d774a62ec15fabd2f9')
-sha256sums_x86_64=('10aa756a3146362be3a349cc8223955e23a1cd6daa0abbb13dd500741f793a90')
-sha256sums_aarch64=('fc1cc46624d5573157336e96bc3b93c965cd649eb8168f966b8b93f77c0b4072')
+            '0cbb934762fe2bfc1f067110161799c1de3f1a010a2447b89bba0bf23959cc91')
+sha256sums_x86_64=('6dd709c99ede6d832b0f554649aa6f6643530f4d3f36755f14a7ec2e75bc41b0')
+sha256sums_aarch64=('99a3f4a675bbf9627a046a63c680e6cda2b4eda535be6f1f30646c986923d5d4')
 
 package() {
   case "$CARCH" in
