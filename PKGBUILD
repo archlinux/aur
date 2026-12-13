@@ -2,7 +2,7 @@
 # Contributor: Jeff Henson <jeff@henson.io>
 
 pkgname=jqp
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="A TUI playground to experiment with jq"
 arch=('x86_64' 'i686')
@@ -11,7 +11,7 @@ license=('MIT')
 depends=('glibc')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('c70e83975edb1c1dacb0fb067a0685e9632e21360805ade3dda03e54751e4855')
+sha256sums=('9867603fa20773b6bc701b15cfd1b1ea984c741151825eb83e8d6778fde6d18a')
 
 build() {
 	cd "${pkgname}-${pkgver}"
