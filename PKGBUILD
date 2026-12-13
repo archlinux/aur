@@ -5,7 +5,7 @@
 # BUILD INSTRUCTIONS:
 #
 # 1. Log in to xilinx.com
-# 2. Go to https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vitis.html
+# 2. Go to https://www.amd.com/en/support/downloads/adaptive-socs-and-fpgas/development-tools.html
 # 3. Download "AMD Unified Installer for FPGAs & Adaptive SoCs [...] SFD (TAR/GZIP)" - WARNING: This file is >100GB in size
 # 4. Place the .tar.gz in the same directory as the PKGBUILD
 # 5. Build!
@@ -14,8 +14,8 @@
 #
 # SOME MORE NOTES:
 #
-# This package is huge. The download alone is a 105GB tar (in SI units),
-# and the final zstd-compressed package is another 65GB.
+# This package is huge. The download alone is a 106GB tar (in SI units),
+# and the final zstd-compressed package is another 69GB.
 # Reserve at least 384GB in total for building.
 #
 # It can also take several hours to build,
@@ -30,9 +30,9 @@
 
 pkgname=vitis
 _srcname=FPGAs_AdaptiveSoCs_Unified_SDI
-_pkgver=2025.2.1  # used in install paths
+_pkgver=2026.2  # used in install paths
 pkgver=${_pkgver}
-_more_ver=0320_0604
+_more_ver=1109_1430
 pkgrel=1
 pkgdesc="FPGA/CPLD design suite for Xilinx devices"
 url="https://www.xilinx.com/products/design-tools/vitis.html"
@@ -44,16 +44,17 @@ makedepends=('gawk' 'python')
 # lib paths appropriately.
 depends=(
     'gcc-libs'                  # libgcc_s.so.1 libgomp.so.1 libstdc++.so.6
-    'gtk2'                      # libgdk-x11-2.0.so.0 libgtk-x11-2.0.so.0
     'gtk3'                      # libgdk-3.so.0 libgtk-3.so.0
     ## According to toplevel installLibs.sh:
     'gcc'                       # for Vitis
     'git'                       # for Vitis
     'inetutils'                 # `hostname` for setupEnv.sh
     'libsecret'                 # libsecret-1.so.0
+    'libtool'                   # for Vitis
     'libxcrypt-compat'          # needed by setup tools
-    'ncurses5-compat-libs'      # albeit provided internally -- still needed?
-    'openssl-1.1'               # formerly needed for DocNav, perhaps unneeded since v2025.2.1
+    'libyaml'                   # libyaml-0.so.2
+    'ncurses'                   # libpanelw.so.6 libncursesw.so.6
+    'ncurses5-compat-libs'
     'unzip'                     # for Vitis
     'zip'                       # for Vitis
     ## The following are required but presumably satisfied indirectly:
@@ -61,16 +62,13 @@ depends=(
     'cairo'                     # libcairo-gobject.so.2 libcairo.so.2
     'fontconfig'                # libfontconfig.so.1
     'freetype2'                 # libfreetype.so.6
-    'gdk-pixbuf2'               # libgdk_pixbuf-2.0.so.0
+    'gdk-pixbuf2'               # (via gtk3) libgdk_pixbuf-2.0.so.0
     'glib2'                     # for libsecret
     'glibc'                     # libc.so libm.so
     'libglvnd'                  # (via gtk3) libEGL.so.1 libGL.so.1
-    'libpcap'                   # libpcap.so.1
+    'libp11-kit'                # libp11-kit.so.0
     'libpfm'                    # libpfm.so.4
-    'libx11'                    # libX11-xcb.so.1
-    'libxcursor'                # libXcursor.so.1
     'libxft'                    # libXft.so.2
-    'libxshmfence'              # libxshmfence.so.1
     'libxxf86vm'                # libXxf86vm.so.1
     'pango'                     # libpango-1.0.so.0 libpangocairo-1.0.so.0 libpangoft2-1.0.so.0
     'pcre2'                     # for glib2
@@ -98,25 +96,29 @@ optdepends=(
     'alsa-lib'                  # libasound.so.2
     'ffmpeg4.4'                 # libavcodec.so.58 libavformat.so.58
     'glu'                       # libGLU.so.1
+    'gst-plugins-base-libs'     # libgst{allocators,app,audio,pbutils,video}-1.0.so.0
+    'gstreamer'                 # libgstbase-1.0.so.0 libgstreamer-1.0.so.0
     'lib32-glibc'               # lib32/ld-linux.so.2 lib32/libc.so lib32/libm.so
     'lib32-zlib'                # lib32/libz.so.1
     'libice'                    # libICE.so.6
+    'libpulse'                  # libpulse-mainloop-glib.so.0 libpulse.so.0
     'libsm'                     # libSM.so.6
+    'libspeechd'                # libspeechd.so.2
     'libstdc++5'                # libstdc++.so.5
-    'libunwind'                 # libunwind.so.8
     'libxkbfile'                # libxkbfile.so.1
-    'libyaml'                   # libyaml-0.so.2
-    'onetbb'                    # libtbb.so.2 libtbbmalloc.so.2
-                                # Note: current onetbb provides libtbb.so.12 instead of libtbb.so.2
-                                # Note: intel-oneapi-basekit has copies of libtbb.so.2 in /opt
+    'onetbb'                    # libtbbmalloc.so.2
+    'postgresql-libs'           # libpq.so.5
+    'qt5-webengine'             # libQt5Pdf.so.5 libQt5WebEngine.so.5
+    'systemd-libs'              # (via dbus) libudev.so.1
+    'unixodbc'                  # libodbc.so.2
 )
 provides=(vivado)
 conflicts=(vivado)
 source=("file:///${_srcname}_${pkgver}_${_more_ver}.tar"
         'spoof_homedir.c')
 
-# checksum from https://www.xilinx.com/support/download.html
-md5sums=('11183f1b399d176a4ff4424a7c0603f5'
+# checksum from https://www.amd.com/en/support/downloads/adaptive-socs-and-fpgas/development-tools.html
+md5sums=('13ce79164b4c850c55683d425d3e2f50'
          '69d14ad64f6ec44e041eaa8ffcb6f87c')
 
 # takes forever for probably minimal gain
@@ -157,20 +159,34 @@ package() {
         install -Dm644 -t "$pkgdir/usr/share/applications/" "$deskfile"
     done
 
-    # Remove $pkgdir from load paths in binaries
-    _relocator=$pkgdir/opt/Xilinx/${_pkgver}/data/emulation/qemu/comp/qemu/relocate_sdk
-    # old_prefix is hardcoded in the relocator script,
-    # but the relocator has already run, so we need to update it.
-    sed -i -e '/old_prefix *=[^=]/s|"[^"]*"|"'"${_relocator%/*}"'"|' \
-        "$_relocator".py
-    # Only remove $pkgdir in the to-be-stored strings, i.e. 2nd, 3rd occurrence,
-    # but leave $pkgdir where needed to find files
-    sed -i -e "/^\\\${PYTHON}/{;s|$pkgdir||2;s|$pkgdir||2;}" "$_relocator".sh
-    # Run the fixed relocator
-    "$_relocator".sh
-    # Now remove the remaining traces of $pkgdir
-    sed -i -e "s|$pkgdir||g" "$_relocator".* \
-        "${_relocator%/*}"/environment-setup-*
+    local qdir _relocator
+    # Follow qemu_plnx's example: Remove dll arch check
+    # to avoid requiring existence of the dll outside $pkgdir yet
+    cp "$pkgdir/opt/Xilinx/${_pkgver}/data/emulation/"{qemu_plnx,qemu}/comp/qemu_edf/relocate_sdk.py
+    for qdir in Vitis/data/emulation/qemu data/emulation/qemu_plnx; do
+        # Remove $pkgdir from load paths in binaries
+        _relocator=$pkgdir/opt/Xilinx/${_pkgver}/$qdir/comp/qemu_edf/relocate_sdk
+        # old_prefix is hardcoded in the relocator script,
+        # but the relocator has already run, so we need to update it.
+        sed -i -e '/old_prefix *=[^=]/s|"[^"]*"|"'"${_relocator%/*}"'"|' \
+            "$_relocator".py
+        # Only remove $pkgdir in the to-be-stored strings,
+        # i.e. 2nd, 3rd argument of python invocation,
+        # but leave $pkgdir where needed to find files.
+        # One of the relocators has the 3rd argument specified as $dl_path.
+        sed -i -e "
+            /^ *for dl_path in /s|$pkgdir||g
+            /^ *\\\${PYTHON}/{
+                s|\\\$dl_path|$pkgdir&|
+                s|$pkgdir||2
+                s|$pkgdir||2
+            }" "$_relocator".sh
+        # Run the fixed relocator
+        "$_relocator".sh
+        # Now remove the remaining traces of $pkgdir
+        sed -i -e "s|$pkgdir||g" "$_relocator".{py,sh} \
+            "${_relocator%/*}"/environment-setup-*
+    done
     find "$pkgdir/opt/Xilinx" -name '*settings64*' -type f \
         -exec sed -i -e "s|$pkgdir||g" '{}' \+
 

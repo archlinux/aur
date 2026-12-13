@@ -1,4 +1,4 @@
 [vitis]
 source = 'regex'
-url = 'https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vitis.html'
+url = 'https://www.amd.com/en/support/downloads/adaptive-socs-and-fpgas/development-tools.html'
 regex = '\?filename=FPGAs_AdaptiveSoCs_Unified_SDI_([.0-9]+)_[0-9_]+\.tar(?:\.gz)?"'
