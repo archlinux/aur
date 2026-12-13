@@ -1,16 +1,18 @@
 pkgbase = rgbds-git
-	pkgdesc = Rednex GameBoy Development System (development version)
-	pkgver = 0.9.0.rrc1.25.gcf851463
-	pkgrel = 2
-	url = https://github.com/rednex/rgbds/
+	pkgdesc = Rednex Game Boy Development System (development version)
+	pkgver = 1.0.4.r113.g86d50615
+	pkgrel = 1
+	url = https://github.com/gbdev/rgbds
 	arch = i686
 	arch = x86_64
 	license = MIT
 	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
 	depends = libpng
 	provides = rgbds
 	conflicts = rgbds
-	source = rgbds-git::git+https://github.com/rednex/rgbds
-	md5sums = SKIP
+	source = rgbds-git::git+https://github.com/gbdev/rgbds.git
+	sha256sums = SKIP
 
 pkgname = rgbds-git
