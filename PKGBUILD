@@ -3,8 +3,8 @@
 pkgname=piclist
 _pkgname=PicList
 pkgver=3.7.0
-pkgrel=1
-_electronversion=39
+pkgrel=2
+_electronversion=44
 pkgdesc="A powerful cloud storage and image hosting management tool"
 arch=('x86_64')
 url='https://piclist.cn/'

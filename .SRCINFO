@@ -1,7 +1,7 @@
 pkgbase = piclist
 	pkgdesc = A powerful cloud storage and image hosting management tool
 	pkgver = 3.7.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://piclist.cn/
 	arch = x86_64
 	license = MIT
@@ -9,7 +9,7 @@ pkgbase = piclist
 	makedepends = pnpm
 	makedepends = npm
 	makedepends = git
-	depends = electron39
+	depends = electron44
 	depends = bash
 	depends = hicolor-icon-theme
 	source = piclist-3.7.0.tar.gz::https://github.com/Kuingsmile/PicList/archive/refs/tags/v3.7.0.tar.gz
