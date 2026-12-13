@@ -1,7 +1,7 @@
 # Maintainer: Anand Pant
 
 pkgname=foundry-cli-bin
-pkgver=0.2.34
+pkgver=0.2.35
 pkgrel=1
 pkgdesc="Foundry DevOps automation CLI"
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=('foundry-cli')
 conflicts=('foundry-cli')
 
 _asset="foundry-cli_${pkgver}_linux_amd64.tar.gz"
-_sha256='e75d692e679655a3b2f462c113c9a669737689285077fc93b26f901ac59fd7f1'
+_sha256='de3d646d0d2f690eb182b659407a5f8683e5b5ab592514b95220e3135f6e2679'
 
 prepare() {
   gh release download "v${pkgver}" \
