@@ -1,10 +1,10 @@
 pkgbase = lufux-git
 	pkgdesc = Create bootable USB drives on Linux, including Windows To Go
-	pkgver = 1.4.2.r1.g7024388
+	pkgver = 1.5.0.r0.g0cd1678
 	pkgrel = 1
 	url = https://github.com/Advnirr/lufux
 	arch = any
-	license = GPL3
+	license = GPL-3.0-or-later
 	makedepends = git
 	makedepends = gettext
 	depends = python-gobject
@@ -16,6 +16,7 @@ pkgbase = lufux-git
 	depends = udisks2
 	optdepends = grub: boot MBR/NTFS Windows media on Legacy BIOS
 	provides = lufux
+	conflicts = lufux
 	source = git+https://github.com/Advnirr/lufux.git
 	sha256sums = SKIP
 
