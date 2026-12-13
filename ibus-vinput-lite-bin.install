@@ -1,0 +1,11 @@
+post_install() {
+	echo "==> To enable vinput-daemon and reload IBus:"
+	echo "    systemctl --user enable --now vinput-daemon.service"
+	echo "    ibus restart"
+}
+
+post_upgrade() {
+	echo "==> vinput-daemon updated. Reload and restart the service if running:"
+	echo "    systemctl --user daemon-reload && systemctl --user restart vinput-daemon.service"
+	echo "    ibus restart"
+}
