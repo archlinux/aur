@@ -1,7 +1,7 @@
 pkgbase = tarobird
 	pkgdesc = TaroBird — self-hosted agentic development environment with a chat-style web client (headless host)
 	pkgver = 1.9.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/cloveric/tarobird
 	arch = x86_64
 	arch = aarch64
@@ -13,14 +13,17 @@ pkgbase = tarobird
 	depends = gcc-libs
 	depends = glibc
 	depends = nodejs
+	depends = xdg-utils
 	provides = tarobot
 	conflicts = tarobot
 	options = !strip
 	source = tarobird-1.9.0.tgz::https://github.com/cloveric/tarobird/releases/download/v1.9.0/tarobird-1.9.0.tgz
 	source = tarobot.sh
 	source = tarobird.desktop
+	source = tarobird-launch.sh
 	sha256sums = 6cbc59fed6b0830010ef8b709d332edf98595e38429127156314e38e040288e5
 	sha256sums = 620f935031473c76e624301157227c2c5c8bd9151ceb5cc61058e8854fe82fa4
-	sha256sums = f36a4f7e5e632595621b37e40ae2c60001521c84fe4cd3e9c987e24a71de9287
+	sha256sums = be2c5296fc7e405c34ccf62e1adb505ef693d7fbc851acd8eab26e745781bc69
+	sha256sums = ada7c65d27fed5cfab459ca85bdf342e1c21b182792d5a738db62239354b6700
 
 pkgname = tarobird

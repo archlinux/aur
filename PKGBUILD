@@ -13,12 +13,12 @@
 
 pkgname=tarobird
 pkgver=1.9.0
-pkgrel=2
+pkgrel=3
 pkgdesc='TaroBird — self-hosted agentic development environment with a chat-style web client (headless host)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/cloveric/tarobird'
 license=('AGPL-3.0-only')
-depends=('gcc-libs' 'glibc' 'nodejs')
+depends=('gcc-libs' 'glibc' 'nodejs' 'xdg-utils')
 makedepends=('gcc' 'make' 'npm' 'python')
 provides=('tarobot')
 conflicts=('tarobot')
@@ -28,11 +28,13 @@ source=(
   "tarobird-${pkgver}.tgz::https://github.com/cloveric/tarobird/releases/download/v${pkgver}/tarobird-${pkgver}.tgz"
   'tarobot.sh'
   'tarobird.desktop'
+  'tarobird-launch.sh'
 )
 sha256sums=(
   '6cbc59fed6b0830010ef8b709d332edf98595e38429127156314e38e040288e5'
   620f935031473c76e624301157227c2c5c8bd9151ceb5cc61058e8854fe82fa4
-  f36a4f7e5e632595621b37e40ae2c60001521c84fe4cd3e9c987e24a71de9287
+  be2c5296fc7e405c34ccf62e1adb505ef693d7fbc851acd8eab26e745781bc69
+  ada7c65d27fed5cfab459ca85bdf342e1c21b182792d5a738db62239354b6700
 )
 
 build() {
@@ -77,8 +79,10 @@ package() {
   ln -s tarobot "${pkgdir}/usr/bin/tarobird"
 
   # Upstream has no Linux desktop app: Linux support is this headless host plus
-  # the bundled web client. Still ship an app-grid entry that opens the host in
-  # a terminal, using the logo from the web client.
+  # the bundled web client. The launcher starts the host when needed, issues a
+  # one-time browser pairing link and opens it in the default browser.
+  install -Dm755 "${srcdir}/tarobird-launch.sh" \
+    "${pkgdir}/usr/bin/tarobird-launch"
   local _icons=("${srcdir}/package"/client/dist/assets/tarobot-*.png)
   if (( ${#_icons[@]} != 1 )); then
     echo "error: expected one tarobot logo, found ${#_icons[@]}" >&2
@@ -89,10 +93,11 @@ package() {
   install -Dm644 "${srcdir}/tarobird.desktop" \
     "${pkgdir}/usr/share/applications/tarobird.desktop"
 
-  if ! grep -qx 'Icon=tarobird' \
+  if ! grep -qx 'Exec=tarobird-launch' \
     "${pkgdir}/usr/share/applications/tarobird.desktop" ||
+    [[ ! -x "${pkgdir}/usr/bin/tarobird-launch" ]] ||
     [[ ! -r "${pkgdir}/usr/share/icons/hicolor/256x256/apps/tarobird.png" ]]; then
-    echo "error: desktop entry or icon missing" >&2
+    echo "error: desktop entry, launcher or icon missing" >&2
     return 1
   fi
 }
