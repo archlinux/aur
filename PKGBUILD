@@ -3,151 +3,144 @@
 # Contributor: Galen Sampson <galen.sampson at gmail dot com>
 # Contributor: David Roheim <david dot roheim at gmail dot com>
 
-pkgname='trafficserver'
-pkgver=9.2.4
+pkgname=trafficserver
+pkgver=10.2.1
 pkgrel=1
 pkgdesc="Apache Traffic Server"
+arch=('x86_64' 'aarch64')
 url="http://trafficserver.apache.org/"
 license=('Apache')
-arch=('i686' 'x86_64')
-depends=('hwloc' 'curl' 'libunwind' 'pcre' 'geoip' 'luajit' 'perl' 'brotli' 'libmaxminddb')
-makedepends=('flex' 'python-sphinx')
-
-# Temporary check disable
-BUILDENV+=('!check')
-
-source=(
-    http://dlcdn.apache.org/"${pkgname}"/"${pkgname}"-"${pkgver}".tar.bz2
-    trafficserver.tmpfiles
-    trafficserver.sysusers
-    trafficserver.service.in.patch
-    trafficserver.lib_perl_Makefile.in.patch
-    trafficserver.src_tscore_unit_tests.patch)
-
-sha256sums=('fd4601677817de55d841376bb2deecf731f1adf317387148cf9a02f11375b7e4'
-            '8c9dbabfe7a8e0ecf9f3edb3673d1ff0cd63bf79551389047a723479b8d21fac'
-            'a4e6a00dea61aa3f98413f092711afb90795ef35676f6a8e3970f4163d360202'
-            'fc0b437ef9f9c56ceaaa99eea7075abe15200ff540cfc505e42b0a8f762128b1'
-            '6fb98a044637d6a6d7365b5e49e4a481f556b26d143898ab430e8e8dd7004277'
-            'cc56ee24659be4f81f0d70d3e4b0df0954e51647e77599baee4598d4c0339020')
-
-install=${pkgname}.install
-changelog=${pkgname}.changelog
-
-_missing_user_message="Trafficserver must not run as root and systemd will
-prevent it from running as the user nobody. This package requires that the
-'trafficserver' OS user and group exist when building to ensure correct file
-ownership during the build process. This package uses systemd-sysusers as
-other arch packages do. Run the following command as root before building this
-package.
-
-    # echo 'u trafficserver - \"Apache Traffic Server\"' | \\
-          systemd-sysusers --replace=/usr/lib/sysusers.d/trafficserver.conf -
-
-Note that the UID and GID assigned must match on the arch install where the
-package when be deployed.  This can be accomplished by noting the values for
-the UID and GID of the trafficserver user on the build server and then creating
-sysusers overrides for the trafficserver user where the package will be
-installed.  For example (on the server where the package will be deployed):
-
-    # echo 'u trafficserver 999:999 \"Apache Traffic Server\" -' > /etc/sysusers.d/trafficserver.conf
-
-This ensures that the post install steps do not clobber administrator defined
-or existing cache ownership at the expense of requiring the trafficserver user
-be defined the same way on the package build server and package deployment
-host.  See https://bbs.archlinux.org/viewtopic.php?id=241480"
-
-backup=(
-    'etc/trafficserver/hosting.config'
-    'etc/trafficserver/parent.config'
-    'etc/trafficserver/records.config'
-    'etc/trafficserver/socks.config'
-    'etc/trafficserver/trafficserver-release'
-    'etc/trafficserver/splitdns.config'
-    'etc/trafficserver/storage.config'
-    'etc/trafficserver/sni.yaml'
-    'etc/trafficserver/volume.config'
-    'etc/trafficserver/remap.config'
-    'etc/trafficserver/ssl_multicert.config'
-    'etc/trafficserver/strategies.yaml'
-    'etc/trafficserver/cache.config'
-    'etc/trafficserver/body_factory/default/access#ssl_forbidden'
-    'etc/trafficserver/body_factory/default/transcoding#unsupported'
-    'etc/trafficserver/body_factory/default/request#syntax_error'
-    'etc/trafficserver/body_factory/default/connect#failed_connect'
-    'etc/trafficserver/body_factory/default/default'
-    'etc/trafficserver/body_factory/default/response#bad_version'
-    'etc/trafficserver/body_factory/default/interception#no_host'
-    'etc/trafficserver/body_factory/default/cache#not_in_cache'
-    'etc/trafficserver/body_factory/default/response#bad_response'
-    'etc/trafficserver/body_factory/default/request#scheme_unsupported'
-    'etc/trafficserver/body_factory/default/redirect#moved_permanently'
-    'etc/trafficserver/body_factory/default/connect#dns_failed'
-    'etc/trafficserver/body_factory/default/README'
-    'etc/trafficserver/body_factory/default/redirect#moved_temporarily'
-    'etc/trafficserver/body_factory/default/timeout#activity'
-    'etc/trafficserver/body_factory/default/timeout#inactivity'
-    'etc/trafficserver/body_factory/default/access#denied'
-    'etc/trafficserver/body_factory/default/cache#read_error'
-    'etc/trafficserver/body_factory/default/request#no_content_length'
-    'etc/trafficserver/body_factory/default/request#cycle_detected'
-    'etc/trafficserver/body_factory/default/access#proxy_auth_required'
-    'etc/trafficserver/body_factory/default/request#uri_len_too_long'
-    'etc/trafficserver/body_factory/default/.body_factory_info'
-    'etc/trafficserver/body_factory/default/urlrouting#no_mapping'
-    'etc/trafficserver/body_factory/default/request#no_host'
-    'etc/trafficserver/body_factory/default/connect#hangup'
-    'etc/trafficserver/body_factory/default/request#invalid_content_length'
-    'etc/trafficserver/plugin.config'
-    'etc/trafficserver/logging.yaml'
-    'etc/trafficserver/ip_allow.yaml'
+depends=(
+  'brotli'
+  'glibc'
+  'hwloc'
+  'libcap'
+  'libgcc'
+  'libmaxminddb'
+  'libstdc++'
+  'libunwind'
+  'luajit'
+  'ncurses'
+  'openssl'
+  'pcre2'
+  'xz'
+  'yaml-cpp'
+  'zlib'
+  'zstd'
 )
+makedepends=('cmake' 'ninja')
+optdepends=(
+  'python-colorama: convert2yaml.py, converts records.config of 9.x to records.yaml'
+  'python-jsonschema: convert2yaml.py, converts records.config of 9.x to records.yaml'
+  'python-yaml: convert2yaml.py, converts records.config of 9.x to records.yaml'
+)
+options=('!lto')
+backup=(
+  'etc/trafficserver/cache.config'
+  'etc/trafficserver/hosting.config'
+  'etc/trafficserver/ip_allow.yaml'
+  'etc/trafficserver/jsonrpc.yaml'
+  'etc/trafficserver/logging.yaml'
+  'etc/trafficserver/parent.config'
+  'etc/trafficserver/plugin.config'
+  'etc/trafficserver/records.yaml'
+  'etc/trafficserver/remap.config'
+  'etc/trafficserver/sni.yaml'
+  'etc/trafficserver/socks.config'
+  'etc/trafficserver/splitdns.config'
+  'etc/trafficserver/ssl_multicert.config'
+  'etc/trafficserver/storage.config'
+  'etc/trafficserver/strategies.yaml'
+  'etc/trafficserver/volume.config'
+  'etc/trafficserver/body_factory/default/access#denied'
+  'etc/trafficserver/body_factory/default/access#proxy_auth_required'
+  'etc/trafficserver/body_factory/default/access#ssl_forbidden'
+  'etc/trafficserver/body_factory/default/cache#not_in_cache'
+  'etc/trafficserver/body_factory/default/cache#read_error'
+  'etc/trafficserver/body_factory/default/connect#all_down'
+  'etc/trafficserver/body_factory/default/connect#dns_failed'
+  'etc/trafficserver/body_factory/default/connect#failed_connect'
+  'etc/trafficserver/body_factory/default/connect#hangup'
+  'etc/trafficserver/body_factory/default/default'
+  'etc/trafficserver/body_factory/default/interception#no_host'
+  'etc/trafficserver/body_factory/default/redirect#moved_permanently'
+  'etc/trafficserver/body_factory/default/redirect#moved_temporarily'
+  'etc/trafficserver/body_factory/default/request#cycle_detected'
+  'etc/trafficserver/body_factory/default/request#invalid_content_length'
+  'etc/trafficserver/body_factory/default/request#no_content_length'
+  'etc/trafficserver/body_factory/default/request#no_host'
+  'etc/trafficserver/body_factory/default/request#scheme_unsupported'
+  'etc/trafficserver/body_factory/default/request#syntax_error'
+  'etc/trafficserver/body_factory/default/request#uri_len_too_long'
+  'etc/trafficserver/body_factory/default/response#bad_response'
+  'etc/trafficserver/body_factory/default/response#bad_version'
+  'etc/trafficserver/body_factory/default/timeout#activity'
+  'etc/trafficserver/body_factory/default/timeout#inactivity'
+  'etc/trafficserver/body_factory/default/transcoding#unsupported'
+  'etc/trafficserver/body_factory/default/urlrouting#no_mapping'
+)
+install="${pkgname}.install"
+source=(
+  "https://downloads.apache.org/${pkgname}/${pkgname}-${pkgver}.tar.bz2"{,.asc}
+  "${pkgname}.sysusers"
+  "${pkgname}.tmpfiles"
+)
+sha256sums=('352957dc55cab2dd9accfa6b02f1c827109a6b6bb34607381743dbfb8de3b87f'
+            'SKIP'
+            'SKIP'
+            'SKIP')
+validpgpkeys=('894CE665B46B08390F3E6DB1A733550146C06766')
 
 prepare() {
-    cd "${srcdir}"/"${pkgname}-${pkgver}"
-    patch -Np0 -u -i ../trafficserver.service.in.patch
-    patch -Np0 -u -i ../trafficserver.lib_perl_Makefile.in.patch
-    patch -Np0 -u -i ../trafficserver.src_tscore_unit_tests.patch
+  cd "${pkgname}-${pkgver}"
+  sed -i 's|${CMAKE_INSTALL_PREFIX}/${CONFIG_DEST_PATH}|${CONFIG_DEST_PATH}|' cmake/install_configs.cmake
+  sed -i 's|set(CMAKE_INSTALL_RPATH .*|set(CMAKE_INSTALL_RPATH "${CMAKE_INSTALL_FULL_LIBDIR}")|' CMakeLists.txt
+  sed -i 's|set(rel_cachedir var/trafficserver)|set(rel_cachedir ${CMAKE_INSTALL_FULL_CACHEDIR})|' CMakeLists.txt
+  sed -i 's|/etc/sysconfig/trafficserver|/etc/conf.d/trafficserver|' rc/trafficserver.service.in
 }
 
 build() {
-    # This check is defined here instead of in prepare() in case the package
-    # builder is skipping the prepare step.
-    if ! ( getent passwd trafficserver || getent group trafficserver ); then
-        echo "$_missing_user_message"
-        return 1
-    fi
-
-    cd "${srcdir}"/"${pkgname}-${pkgver}"
-
-    ./configure SPHINXBUILD=sphinx-build \
-        --with-user=trafficserver \
-        --with-group=trafficserver \
-        --enable-layout=Arch
-    make
+  export CFLAGS+=" -ffile-prefix-map=${srcdir}=/usr/src/debug/${pkgbase}"
+  export CXXFLAGS+=" -ffile-prefix-map=${srcdir}=/usr/src/debug/${pkgbase}"
+  cmake -B build -S "${pkgname}-${pkgver}" -G Ninja -Wno-author \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib/trafficserver \
+    -DCMAKE_INSTALL_LIBEXECDIR=lib/trafficserver/plugins \
+    -DCMAKE_INSTALL_SYSCONFDIR=/etc/trafficserver \
+    -DCMAKE_INSTALL_LOCALSTATEDIR=/var \
+    -DCMAKE_INSTALL_RUNSTATEDIR=/run/trafficserver \
+    -DCMAKE_INSTALL_LOGDIR=/var/log/trafficserver \
+    -DCMAKE_INSTALL_CACHEDIR=/var/cache/trafficserver \
+    -DWITH_USER=trafficserver \
+    -DWITH_GROUP=trafficserver \
+    -DENABLE_HWLOC=ON \
+    -DENABLE_LUAJIT=ON \
+    -DENABLE_POSIX_CAP=ON \
+    -DENABLE_QUIC=ON \
+    -DENABLE_UNWIND=ON \
+    -DEXTERNAL_YAML_CPP=ON \
+    -DCMAKE_DISABLE_FIND_PACKAGE_ImageMagick=ON
+  cmake --build build
 }
 
 check() {
-    cd "${srcdir}"/"${pkgname}-${pkgver}"
-    make check
+  ctest --test-dir build --output-on-failure
 }
 
-package()
-{
-    cd "${srcdir}"/"${pkgname}-${pkgver}"
-    make install DESTDIR="${pkgdir}"
-
-    rm -rf "${pkgdir}"/run
-    rm -rf "${pkgdir}"/usr/lib/perl5
-    rm -rf "${pkgdir}"/usr/share
-
-    install -D -m 644 "${srcdir}"/trafficserver.tmpfiles \
-        "${pkgdir}"/usr/lib/tmpfiles.d/trafficserver.conf
-
-    install -D -m 644 "${srcdir}"/trafficserver.sysusers \
-        "${pkgdir}"/usr/lib/sysusers.d/trafficserver.conf
-
-    install -D -m 644 \
-        "${srcdir}"/"${pkgname}-${pkgver}"/rc/trafficserver.service \
-        "${pkgdir}"/usr/lib/systemd/system/trafficserver.service
+package() {
+  DESTDIR="${pkgdir}" cmake --install build
+  cd "${pkgname}-${pkgver}"
+  # The SysV script, and directories that the tmpfiles entry creates for the
+  # trafficserver user; a packaged copy would differ from them on every upgrade
+  rm "${pkgdir}/usr/bin/trafficserver"
+  rmdir "${pkgdir}"/{run/trafficserver,run,var/log/trafficserver,var/log,var/cache/trafficserver,var/cache,var}
+  install -d "${pkgdir}/usr/lib/pkgconfig"
+  mv "${pkgdir}/usr/lib/trafficserver/pkgconfig/ts.pc" "${pkgdir}/usr/lib/pkgconfig/"
+  rmdir "${pkgdir}/usr/lib/trafficserver/pkgconfig"
+  install -Dm644 "${srcdir}/build/rc/trafficserver.service" -t "${pkgdir}/usr/lib/systemd/system"
+  install -Dm644 "${srcdir}/${pkgname}.sysusers" "${pkgdir}/usr/lib/sysusers.d/${pkgname}.conf"
+  install -Dm644 "${srcdir}/${pkgname}.tmpfiles" "${pkgdir}/usr/lib/tmpfiles.d/${pkgname}.conf"
+  install -Dm755 tools/records/convert2yaml.py -t "${pkgdir}/usr/share/${pkgname}"
+  install -Dm644 NOTICE -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }

@@ -1,1 +1,3 @@
-d /run/trafficserver 750 trafficserver trafficserver -
+d /run/trafficserver 0750 trafficserver trafficserver -
+d /var/log/trafficserver 0750 trafficserver trafficserver -
+d /var/cache/trafficserver 0750 trafficserver trafficserver -
