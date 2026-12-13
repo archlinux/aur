@@ -1,5 +1,5 @@
 pkgname=rea-agents-git
-pkgver=7.0.0.r12169.769753f140
+pkgver=7.0.0.r14255.22f3292724
 pkgrel=1
 pkgdesc="Reverse engineer anything from your terminal or agent with one CLI and MCP server (git version)"
 arch=('x86_64')
