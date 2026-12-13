@@ -1,7 +1,7 @@
 # Maintainer: Iyán Méndez Veiga <me (at) iyanmv (dot) com>
 pkgname=python-liboqs
 _name=liboqs-python
-pkgver=0.16.0.2
+pkgver=0.17.0
 pkgrel=1
 pkgdesc="Python 3 bindings for liboqs"
 arch=(any)
@@ -23,7 +23,7 @@ checkdepends=(
     python-pyasn1-alt-modules
 )
 source=($_name::git+https://github.com/open-quantum-safe/$_name.git#tag=$pkgver)
-b2sums=('3f8b2d006c2c091cc01671a99ede1762bc00a728d1171b583dd5206a162b5bff3067f6b06d420dc2c33f8528d099f33b06e22c9f52dd0eafa0597625fdeac246')
+b2sums=('e8df6adbac7ee7dcf3fdfb25c9d1012a952e4c46b4e25f59d8117277178b2f3662fffcb546e287bc39c4ec680e17eaf06c9636eb4f1a84f44034645c4091b543')
 
 build() {
     cd $_name
