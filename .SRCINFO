@@ -1,6 +1,6 @@
 pkgbase = dictate
 	pkgdesc = Local live dictation for niri on Wayland (whisper.cpp CUDA, Parakeet ONNX)
-	pkgver = 0.3.2
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/derblub/dictate
 	install = dictate.install
@@ -35,7 +35,7 @@ pkgbase = dictate
 	optdepends = lm_sensors: temperature probe in the Linux diagnosis
 	conflicts = dictate-cpu
 	options = !lto
-	source = dictate-0.3.2.tar.gz::https://github.com/derblub/dictate/archive/refs/tags/v0.3.2.tar.gz
-	sha256sums = 45a12d547a130b9eb96cae88902e3898b8e421a56777f23a39bd68a9b35efd60
+	source = dictate-0.4.0.tar.gz::https://github.com/derblub/dictate/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = 7e4ccf8b6517100e7efdbf383dfc21e4c8b18e1231d72fcb3dae4bfdeaf5256d
 
 pkgname = dictate
