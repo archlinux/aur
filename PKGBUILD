@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=xylem-bin
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="An XTree/ZTreeWin-style file manager with a directory tree, tagging, batch operations"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/xy-v${pkgver}-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/xy-v${pkgver}-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('b743fd6409860d8d71ed018eaf5040ca80cb387b53f3a2e37270993709095dde')
-sha256sums_aarch64=('6675c984aea668cab3ac353ced180feb8ab00d80a3f478e9543752bfab804b16')
+sha256sums_x86_64=('a129a5e27a8ad991e27deb23e73bbe61524e222186f77fa084c61de997ad75d4')
+sha256sums_aarch64=('d6b4f3305f30025d1547e3dfe49935cb4b291d93e8f419b4c33f4d1af5e3dec5')
 
 package() {
   local _dir
