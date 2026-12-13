@@ -2,38 +2,41 @@
 
 pkgname=mutmap
 _name=MutMap
-pkgver=2.4.1
-pkgrel=1
+pkgver=3.0.0
+pkgrel=2
 pkgdesc='Pipeline to identify causative mutations responsible for a phenotype. https://doi.org/10.7717/peerj.13170'
-arch=('x86_64')
+arch=('any')
 url="https://github.com/YuSugihara/MutMap"
-license=('GPL')
+license=('GPL-3.0-or-later')
 depends=(
-         'bwa'
+         'minibwa'
          'samtools'
-         'snpeff'
          'bcftools'
-         'trimmomatic'
+         'htslib'
+         'fastp'
          'python-matplotlib'
          'python-numpy'
          'python-pandas'
-         'python-seaborn'
          )
+optdepends=(
+            'snpeff: legacy SnpEff variant annotation (-e/--snpEff)'
+            )
 makedepends=(
+            'python-build'
+            'python-installer'
             'python-setuptools'
-            'cython'
-            'python-setuptools-scm'
+            'python-wheel'
             )
 options=(!emptydirs)
-source=($_name-$pkgver::"https://github.com/YuSugihara/MutMap/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('badcc6c66e242bff219149ddadcf59f27221f8a5b74377c71a10c94d13c26b70')
+source=($_name-$pkgver.tar.gz::"https://github.com/YuSugihara/MutMap/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('ceb8ed0fd334d8117a270b616164aeb3384ccf71de19a4839d3f980f03533261')
 
 build() {
   cd "$srcdir/$_name-$pkgver"
-  python setup.py build
+  python -m build --wheel --no-isolation
 }
 
 package() {
   cd "$srcdir/$_name-$pkgver"
-  python setup.py install --root="$pkgdir/" --optimize=1 --skip-build
+  python -m installer --destdir="$pkgdir" dist/*.whl
 }
