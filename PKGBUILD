@@ -1,7 +1,7 @@
 # Maintainer: Kppqju77 <ju.adde-gmail-com>
 
-_rev=3
 _sdkint=26
+_rev=3
 _build=11579264
 _fullrev="${_sdkint}.${_rev}.${_build}"
 _alphabet=('' {b..z}) # r27, r27b, r27c...: no letter for x.0
