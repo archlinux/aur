@@ -1,8 +1,8 @@
 # Maintainer: WindustH <windusth2006@gmail.com>
 
 pkgname=wish-agent
-pkgver=0.2.13
-pkgrel=2
+pkgver=0.3.1
+pkgrel=1
 pkgdesc="Self-hosted AI agent server and web app: long-lived sessions, shell tools and many model providers"
 arch=('x86_64' 'aarch64')
 url="https://github.com/WindustH/wish-app"
@@ -12,7 +12,7 @@ depends=('glibc' 'libgcc')
 makedepends=('git' 'cargo' 'nodejs' 'corepack' 'python' 'python-fonttools' 'python-brotli' 'python-numpy' '7zip')
 conflicts=("$pkgname-bin" "$pkgname-git" 'tk')
 options=('!lto' '!debug')
-source=("wish-core::git+https://github.com/WindustH/wish-app.git#tag=v$pkgver"
+source=("wish-app::git+https://github.com/WindustH/wish-app.git#tag=v$pkgver"
         "wish-web::git+https://github.com/WindustH/wish-web.git#tag=v$pkgver"
         "wish-agent.service")
 sha256sums=('SKIP'
@@ -24,7 +24,7 @@ prepare() {
   ./pnpmw install --frozen-lockfile
   # Downloads the pinned fonts into .cache; the build reuses them.
   python3 tools/fonts.py
-  cd ../wish-core
+  cd ../wish-app
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
@@ -32,7 +32,7 @@ prepare() {
 build() {
   cd wish-web
   ./pnpmw build
-  cd ../wish-core
+  cd ../wish-app
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   cargo build --frozen --release
@@ -40,11 +40,11 @@ build() {
 
 package() {
   # The program finds its web app beside it; /usr/bin holds a link. Tk's `wish` is the same path.
-  install -Dm755 wish-core/target/release/wish "$pkgdir/usr/lib/$pkgname/wish"
+  install -Dm755 wish-app/target/release/wish "$pkgdir/usr/lib/$pkgname/wish"
   cp -r wish-web/dist "$pkgdir/usr/lib/$pkgname/web"
   install -dm755 "$pkgdir/usr/bin"
   ln -s "/usr/lib/$pkgname/wish" "$pkgdir/usr/bin/wish"
   install -Dm644 wish-agent.service "$pkgdir/usr/lib/systemd/user/wish-agent.service"
-  install -Dm644 wish-core/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 wish-core/README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 wish-app/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 wish-app/README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
