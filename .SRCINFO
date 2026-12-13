@@ -1,6 +1,6 @@
 pkgbase = uniclipboard-git
 	pkgdesc = Cross-device clipboard synchronization
-	pkgver = 2.0.1.r853.gcdb43f026
+	pkgver = 2.5.0.r2031.gc3d14decf
 	pkgrel = 1
 	url = https://uniclipboard.app
 	arch = x86_64
@@ -9,11 +9,14 @@ pkgbase = uniclipboard-git
 	makedepends = git
 	makedepends = go
 	makedepends = python
-	depends = gtk3
-	depends = libappindicator-gtk3
+	depends = gtk4>=1:4.14
+	depends = gtk4-layer-shell
+	depends = libxext
+	depends = libpulse
 	provides = uniclipboard
 	conflicts = uniclipboard
 	conflicts = uniclipboard-bin
+	conflicts = uniclipboard-official-bin
 	options = !strip
 	options = !debug
 	options = !lto

@@ -1,15 +1,15 @@
 # Source-built Desktop snapshot; its CLI/service still use the exact source lock.
 pkgname=uniclipboard-git
-pkgver=2.0.1.r853.gcdb43f026
+pkgver=2.5.0.r2031.gc3d14decf
 pkgrel=1
 pkgdesc='Cross-device clipboard synchronization'
 arch=('x86_64' 'aarch64')
 url='https://uniclipboard.app'
 license=('AGPL-3.0-only')
-depends=('gtk3' 'libappindicator-gtk3')
+depends=('gtk4>=1:4.14' 'gtk4-layer-shell' 'libxext' 'libpulse')
 makedepends=('git' 'go' 'python')
 provides=('uniclipboard')
-conflicts=('uniclipboard' 'uniclipboard-bin')
+conflicts=('uniclipboard' 'uniclipboard-bin' 'uniclipboard-official-bin')
 source=('uniclipboard::git+https://github.com/UniClipboard/UniClipboard.git#branch=main')
 sha256sums=('SKIP')
 options=('!strip' '!debug' '!lto')
