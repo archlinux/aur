@@ -7,7 +7,7 @@
 
 _pkgname="jitsi-meet-desktop"
 pkgname="$_pkgname"
-pkgver=2026.12.0
+pkgver=2026.12.1
 pkgrel=1
 pkgdesc="Jitsi Meet desktop application"
 url="https://github.com/jitsi/jitsi-meet-electron"
@@ -25,7 +25,7 @@ makedepends=(
 _pkgsrc="jitsi-meet-electron-$pkgver"
 _pkgext="tar.gz"
 source=("$_pkgname-$pkgver.$_pkgext"::"$url/archive/v$pkgver.$_pkgext")
-sha256sums=('5f9a06c79aaf67e80777eb9c8bc26bed14c975e43739df5eb6c558a993ab9200')
+sha256sums=('861fd469668c6ec55b8d01520b74660c1e4020e4398df69a52a6058a7d014682')
 
 prepare() (
   cd "$_pkgsrc"
