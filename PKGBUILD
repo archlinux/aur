@@ -1,6 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=(
   'python-nab'
+  'python-nab-candidates'
   'python-nab-index'
   'python-nab-markersets'
   'python-nab-project'
@@ -9,7 +10,7 @@ pkgname=(
 )
 pkgbase=python-nab
 _name=${pkgbase#python-}
-pkgver=0.0.32
+pkgver=0.0.33
 pkgrel=1
 pkgdesc="PubGrub-based dependency resolver for Python packages."
 arch=('any')
@@ -22,13 +23,14 @@ makedepends=(
   'python-wheel'
 )
 source=("${_name}-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4673e3e24d6d8f463a2398a2b2f45be0d73093714932e3dac47c880abdac5e4f')
+sha256sums=('d12ac259e00cd1222541c31439c4d2455239367b0cb19b017ac0ca7d2ab012d9')
 
 build() {
   cd "${_name}-$pkgver"
   python -m build --wheel --no-isolation
 
   _modules=(
+    "${_name}-candidates"
     "${_name}-index"
     "${_name}-markersets"
     "${_name}-project"
@@ -44,6 +46,7 @@ build() {
 
 package_python-nab() {
   depends=(
+    'python-nab-candidates'
     'python-nab-index'
     'python-nab-markersets'
     'python-packaging'
@@ -51,7 +54,6 @@ package_python-nab() {
     'python-nab-provider'
     'python-nab-resolver'
     'python-tomli'
-    'python-typing_extensions'
   )
 
   cd "${_name}-$pkgver"
@@ -60,19 +62,26 @@ package_python-nab() {
   install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
 
-package_python-nab-index() {
-  pkgdesc="PyPI Simple-API client and on-disk cache for nab"
+package_python-nab-candidates() {
+  pkgdesc="Choose compatible Python package files using metadata from your installer"
   depends=(
-    'python-nab-provider'
     'python-nab-resolver'
     'python-packaging'
-    'python-truststore'
-    'python-typing_extensions'
-    'python-urllib3'
   )
+
+   cd "${_name}-$pkgver/${pkgname#python-}"
+   python -m installer --destdir="$pkgdir" dist/*.whl
+
+   install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
+}
+
+package_python-nab-index() {
+  pkgdesc="PyPI Simple-API client and on-disk cache for nab"
+  depends=('python-packaging')
   optdepends=(
     'python-httpx: Alternative HTTP backend'
     'python-httpx2: Alternative HTTP backend'
+    'python-urllib3: Default HTTP backend'
   )
 
   cd "${_name}-$pkgver/${pkgname#python-}"
@@ -83,10 +92,7 @@ package_python-nab-index() {
 
 package_python-nab-markersets() {
   pkgdesc="PEP 508 marker algebra: markers as sets of environments"
-  depends=(
-    'python-nab-resolver'
-    'python-packaging'
-  )
+  depends=('python-packaging')
 
   cd "${_name}-$pkgver/${pkgname#python-}"
   python -m installer --destdir="$pkgdir" dist/*.whl
@@ -97,16 +103,16 @@ package_python-nab-markersets() {
 package_python-nab-project() {
   pkgdesc="Python project resolution, lockfiles and downloads for nab"
   depends=(
-    'python-build'
-    'python-installer'
+    'python-nab-candidates'
     'python-nab-index'
+    'python-installer'
     'python-nab-markersets'
-    'python-nab-provider'
-    'python-nab-resolver'
     'python-packaging'
+    'python-nab-provider'
     'python-pyproject-hooks'
+    'python-nab-resolver'
     'python-tomli'
-    'python-typing_extensions'
+    'python-urllib3'
   )
   conflicts=('python-nab-python')
 
@@ -119,10 +125,11 @@ package_python-nab-project() {
 package_python-nab-provider() {
   pkgdesc="Python package rules and candidate selection for nab"
   depends=(
+    'python-nab-candidates'
+    'python-nab-index'
     'python-nab-markersets'
     'python-nab-resolver'
     'python-packaging'
-    'python-typing_extensions'
   )
   conflicts=('python-nab-python')
 

@@ -1,6 +1,6 @@
 pkgbase = python-nab
 	pkgdesc = PubGrub-based dependency resolver for Python packages.
-	pkgver = 0.0.32
+	pkgver = 0.0.33
 	pkgrel = 1
 	url = https://github.com/notatallshaw/nab
 	arch = any
@@ -9,10 +9,11 @@ pkgbase = python-nab
 	makedepends = python-hatchling
 	makedepends = python-installer
 	makedepends = python-wheel
-	source = nab-0.0.32.tar.gz::https://github.com/notatallshaw/nab/archive/refs/tags/v0.0.32.tar.gz
-	sha256sums = 4673e3e24d6d8f463a2398a2b2f45be0d73093714932e3dac47c880abdac5e4f
+	source = nab-0.0.33.tar.gz::https://github.com/notatallshaw/nab/archive/refs/tags/v0.0.33.tar.gz
+	sha256sums = d12ac259e00cd1222541c31439c4d2455239367b0cb19b017ac0ca7d2ab012d9
 
 pkgname = python-nab
+	depends = python-nab-candidates
 	depends = python-nab-index
 	depends = python-nab-markersets
 	depends = python-packaging
@@ -20,44 +21,44 @@ pkgname = python-nab
 	depends = python-nab-provider
 	depends = python-nab-resolver
 	depends = python-tomli
-	depends = python-typing_extensions
+
+pkgname = python-nab-candidates
+	pkgdesc = Choose compatible Python package files using metadata from your installer
+	depends = python-nab-resolver
+	depends = python-packaging
 
 pkgname = python-nab-index
 	pkgdesc = PyPI Simple-API client and on-disk cache for nab
-	depends = python-nab-provider
-	depends = python-nab-resolver
 	depends = python-packaging
-	depends = python-truststore
-	depends = python-typing_extensions
-	depends = python-urllib3
 	optdepends = python-httpx: Alternative HTTP backend
 	optdepends = python-httpx2: Alternative HTTP backend
+	optdepends = python-urllib3: Default HTTP backend
 
 pkgname = python-nab-markersets
 	pkgdesc = PEP 508 marker algebra: markers as sets of environments
-	depends = python-nab-resolver
 	depends = python-packaging
 
 pkgname = python-nab-project
 	pkgdesc = Python project resolution, lockfiles and downloads for nab
-	depends = python-build
-	depends = python-installer
+	depends = python-nab-candidates
 	depends = python-nab-index
+	depends = python-installer
 	depends = python-nab-markersets
-	depends = python-nab-provider
-	depends = python-nab-resolver
 	depends = python-packaging
+	depends = python-nab-provider
 	depends = python-pyproject-hooks
+	depends = python-nab-resolver
 	depends = python-tomli
-	depends = python-typing_extensions
+	depends = python-urllib3
 	conflicts = python-nab-python
 
 pkgname = python-nab-provider
 	pkgdesc = Python package rules and candidate selection for nab
+	depends = python-nab-candidates
+	depends = python-nab-index
 	depends = python-nab-markersets
 	depends = python-nab-resolver
 	depends = python-packaging
-	depends = python-typing_extensions
 	conflicts = python-nab-python
 
 pkgname = python-nab-resolver
