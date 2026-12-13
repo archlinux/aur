@@ -5,12 +5,12 @@
 # Contributor: userwithuid < userwithuid at gmail dot com >
 
 _pkgname=rust
-_date=2026-04-16
-_rustc=1.95.0
+_date=2026-10-01
+_rustc=1.99.0
 
 pkgname=mingw-w64-rust
 _prefix=opt/rust
-pkgver=1.96.1
+pkgver=1.100.1
 pkgrel=1
 pkgdesc="Systems programming language focused on safety, speed and concurrency (mingw-w64)"
 arch=('x86_64')
@@ -38,15 +38,15 @@ source=("https://static.rust-lang.org/dist/rustc-${pkgver}-src.tar.xz"{,.asc}
 noextract=("rust-std-${_rustc}-x86_64-unknown-linux-gnu.tar.xz"
            "rustc-${_rustc}-x86_64-unknown-linux-gnu.tar.xz"
            "cargo-${_rustc}-x86_64-unknown-linux-gnu.tar.xz")
-b2sums=('b8a489293a232faf24a7eaaa439f752bc46848faecc67f5a6462632b33116628a76af8687ce27d42ac0a8662403ee83610e628059ff56651be67aaee88cdfa53'
+b2sums=('3e0e6e84d1f7b0ff36b505811c598e34c42d25029ed6b488a41060cb4eea0cceb29271cf1146753270d13e7f27fcff0bc66ffd9083cc9fb68df3e1541be21876'
         'SKIP'
-        'd9162a15fd23c9699353d2275e39aa8c50e2e0cbabd3b41ac4ed0d8f9f62ef6294f92924f2ad14501652e1e05dda874415e7719546d010f805c1112d701c9e19'
+        'cedd340752ae3fb2f6edd818e9ef5431d8b459d2c05cc89261b6f91f7281b7b6190c83bfd778ab88603c12f58c6e6d378db1a33e80ecb58650b3a17b80dda220'
         'SKIP'
-        'c5478584cb4fa89b7be0ad385994bc5961d4afdb3047796ab5b90402afec41faf191f1c2efff60642c30c9fa5ed91c8e199696b92e967512c0c38086f2b8703d'
+        '3df90d0feb52c8e567e712f595cd98037697c66ca3a05e80ba90b68c930423421577dbdaeee162efcef4994160b76ac249725f19db7c172fb0c7d03f40314862'
         'SKIP'
-        '71f8ef756657571873ae0bc7e4eb1edfe621af38e4940bf64ae55af1d833096a3713ca28301d3ece8ac3b1f0ec222b902f9c7b418a9b4bb32227476eef1f775a'
+        'cf040a9beec83d97429d2da229593f7a49b192c77f09d534bdf9700192f2df9654fd73f1462ed24a770e552fbb02f22b88f4791f1eb06b5be3a4839a43a167cd'
         'SKIP'
-        '8bf68d1a1a81240149daa0a5154d0751944d50ccf3055f01e2f2a290cd2f4cf0c2427da8bda735551786c64934a9592187a68c470d26c6caac6d283669f735fa')
+        'bca8f8260a2aa79e96e14cc0fe7f8e7bca256ae91b0e43cc267fead62fb5dff9d564ae1ae88667fb7d784da3d57184d2711e3d673bc0580437dce99abed68fb3')
 validpgpkeys=('108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE') # Rust Language (Tag and Release Signing Key) <rust-key@rust-lang.org>
 
 backup=("opt/rust/cargo/config")
