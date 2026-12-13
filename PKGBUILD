@@ -2,7 +2,7 @@
 
 pkgname=oarfish-bin
 _pkgname=oarfish
-pkgver=0.13.0
+pkgver=0.14.0
 pkgrel=1
 pkgdesc="Suite of tools for working with long-read transcriptome data (RNA-seq) from PacBio and Oxford Nanopore"
 arch=('x86_64')
@@ -15,7 +15,7 @@ source=(
   "https://github.com/COMBINE-lab/oarfish/releases/download/v${pkgver}/oarfish-x86_64-unknown-linux-gnu.tar.xz"
   "https://raw.githubusercontent.com/COMBINE-lab/oarfish/v${pkgver}/LICENSE"
 )
-sha256sums=('259f913da9efa85c7ea26ed301bd1965bcac5adfce6ea237652406251a3f36a6'
+sha256sums=('35cb715d996b7a0cd4328386571fd4cda43fa1a46f7859c7b3ca7c51be1cbc46'
             '54e1dcacaa7246fa5e4decdfce6462843d5a09ac2e2d5a846c02b40f15027d9f')
 
 package() {
