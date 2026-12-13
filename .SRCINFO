@@ -1,6 +1,6 @@
 pkgbase = libmpq
-	pkgdesc = A C library for reading and creating Blizzard MPQ archives
-	pkgver = 0.9.0
+	pkgdesc = A cross-platform C library for manipulating Blizzard MPQ (MoPaQ) v1-v4 archives with encryption, compression and signing support
+	pkgver = 0.9.1
 	pkgrel = 1
 	url = https://libmpq.org/
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = libmpq
 	depends = bzip2
 	depends = xz
 	depends = zlib
-	source = https://github.com/mbroemme/libmpq/releases/download/v0.9.0/libmpq-0.9.0.tar.gz
-	sha256sums = b68ace5131b82753f3518831dc7aa02b9a68b33d0e4350952ffeaba864354702
+	source = https://github.com/mbroemme/libmpq/releases/download/v0.9.1/libmpq-0.9.1.tar.gz
+	sha256sums = f509600b927859b953a675ba7c35b6eca29d972ba1c1b00f9ce29d2cdb4c6a0a
 
 pkgname = libmpq
