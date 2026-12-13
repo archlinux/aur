@@ -1,6 +1,6 @@
 pkgbase = romforge
 	pkgdesc = Identify, tidy and play your ROM collection
-	pkgver = 0.28.1
+	pkgver = 0.28.2
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/romforge
 	arch = x86_64
@@ -33,7 +33,7 @@ pkgbase = romforge
 	conflicts = oysterav<0.5.0
 	conflicts = uq<0.3.86
 	options = !lto
-	source = romforge-0.28.1.tar.gz::https://github.com/asafelobotomy/romforge/archive/refs/tags/v0.28.1.tar.gz
-	sha256sums = 56d7d83e4cdb19abca56656656b0868a6e58d7fdfa364d24699fa516db0fceeb
+	source = romforge-0.28.2.tar.gz::https://github.com/asafelobotomy/romforge/archive/refs/tags/v0.28.2.tar.gz
+	sha256sums = f1b89a667464677c8ac70ce75dd3f3149c0b1fd44ef180c7412f19fae5ad5557
 
 pkgname = romforge
