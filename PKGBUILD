@@ -11,7 +11,7 @@
 
 pkgname=stratagram-bin
 _pkgname=stratagram
-pkgver=1.2.1
+pkgver=1.3.0
 pkgrel=1
 pkgdesc='Network diagram editor: standardized stencils and line types, quick add and auto layout (prebuilt)'
 arch=('x86_64')
@@ -23,7 +23,7 @@ provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 options=('!debug')
 source=("$_pkgname-$pkgver-linux-x86_64.tar.gz::https://github.com/shinsterneck/stratagram/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('7582f3abf9fa5f2fea9694e8483da88fd23795ad0c6281a4599eaf7dfa66bb06')
+sha256sums=('eee401fbc2ead030bc8192db1e80dd27854eac8c10eef87029ff2aa526933d00')
 
 package() {
   cd "$_pkgname-$pkgver-linux-x86_64"
