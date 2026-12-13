@@ -1,11 +1,12 @@
 pkgbase = froststrap
 	pkgdesc = A fork of Fishstrap/Bloxstrap, focused on performance and customization
-	pkgver = 2.0.8
+	pkgver = 2.0.9
 	pkgrel = 3
 	url = https://github.com/Froststrap/Froststrap
 	arch = x86_64
 	license = MPL-2.0
-	makedepends = dotnet-sdk-10.0
+	license = OFL-1.1
+	makedepends = dotnet-sdk-11.0
 	makedepends = git
 	makedepends = rust
 	makedepends = clang
@@ -14,7 +15,7 @@ pkgbase = froststrap
 	depends = dbus
 	depends = fontconfig
 	depends = hicolor-icon-theme
-	source = git+https://github.com/Froststrap/Froststrap.git#tag=v2.0.8
+	source = git+https://github.com/Froststrap/Froststrap.git#tag=v2.0.9
 	sha256sums = SKIP
 
 pkgname = froststrap
