@@ -1,6 +1,6 @@
 # Maintainer: Fred Junior <https://github.com/fredjunior54>
 pkgname=clipwire-bin
-pkgver=0.1.23
+pkgver=0.1.26
 pkgrel=1
 pkgdesc="Sync the clipboard across Linux machines over TLS"
 arch=('x86_64')
@@ -14,7 +14,7 @@ options=('!strip' '!debug')
 provides=("clipwire=$pkgver")
 conflicts=('clipwire')
 source=("${url}/releases/download/v${pkgver}/clipwire-${pkgver}-linux-${CARCH}.tar.gz")
-sha256sums=('12a8abd816f75ed8100a80a6e10d742e6bf811ef0c515c4f76cd0b5eb8b058cf')
+sha256sums=('656c02c071c1604f3b4243b1f78d10501c35329c3fe93e0388962b9ea6833aef')
 
 package() {
     install -Dm755 "${srcdir}/clipwire" "${pkgdir}/usr/bin/clipwire"
