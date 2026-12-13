@@ -1,6 +1,6 @@
 pkgbase = python-ffsim
 	pkgdesc = Faster simulation of fermionic quantum circuits
-	pkgver = 0.0.86
+	pkgver = 0.0.87
 	pkgrel = 1
 	url = https://github.com/qiskit-community/ffsim
 	arch = x86_64
@@ -14,11 +14,10 @@ pkgbase = python-ffsim
 	depends = python-jax
 	depends = python-numpy
 	depends = python-opt_einsum
-	depends = python-orjson
 	depends = python-pyscf
 	depends = python-scipy
 	optdepends = python-qiskit: Qiskit interoperability
-	source = ffsim::git+https://github.com/qiskit-community/ffsim#tag=v0.0.86
-	b2sums = 5cac15e565b2e8d2eac5d2f75f3e15cdd4daf3e110a4ab965efa08ff7343a82f0f2699d35801462078314549c951bc598b474b45c3b4ebc3b7807ff49809e799
+	source = ffsim::git+https://github.com/qiskit-community/ffsim#tag=v0.0.87
+	b2sums = 7c9226d744199dfa50d04ad3657aa90076791ae62add1a136caa3011edc79277336ad13db1b69af72ec690fc97ac0a56774021c5c3a57dd4fbc82ddf154a31c8
 
 pkgname = python-ffsim
