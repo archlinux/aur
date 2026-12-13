@@ -10,6 +10,7 @@ url="https://www.gnu.org/software/gdb"
 license=('GPL-3.0-or-later')
 groups=(i386-elf-toolchain)
 makedepends=(gmp mpfr)
+checkdepends=(dejagnu)
 depends=(xz libmpc i386-elf-gcc gdb) # GDB is included to prevent conflicts with it - otherwise this package won't function
 source=(
     "http://ftpmirror.gnu.org/gdb/gdb-$pkgver.tar.xz"
@@ -25,6 +26,12 @@ build() {
 
     # Build
     make
+}
+
+check() {
+    cd "i386-gdb-$pkgver-build/gdb/testsuite"
+    make site.exp
+    runtest --tool gdb gdb.base/help.exp gdb.base/default.exp
 }
 
 package() {
