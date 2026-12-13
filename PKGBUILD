@@ -2,7 +2,7 @@
 
 _reponame="PT-depiler"
 pkgname="${_reponame,,}"
-pkgver=0.0.6.2182
+pkgver=0.0.6.2205
 pkgrel=1
 pkgdesc="A web extension that can improve the efficiency of PT sites, based on PT-Plugin-Plus and Manifest v3."
 arch=("any")
@@ -13,7 +13,7 @@ license=("MIT")
 makedepends=("git" "nodejs" "pnpm")
 optdepends=("ptd-cli: Command-line interface for the PT-Depiler")
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('16274c9e2d72da6b8f4049a67e8be4ea7b3a4e12d3c4c45f0f5f644c0a73fe1d')
+sha256sums=('9f512ac99803183a1783aa7358ffd79085dc29e973725621d943673a30806769')
 
 build() {
     cd "${pkgname}"
