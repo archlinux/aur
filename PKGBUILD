@@ -3,8 +3,8 @@
 # Contributor: taotieren <admin@taotieren.com>
 
 pkgname=moltis
-pkgver=20261023.01
-_commit=177f8f1
+pkgver=20261211.01
+_commit=dae3f4d
 pkgrel=1
 pkgdesc="A secure persistent personal agent server in Rust"
 arch=(x86_64 aarch64)
@@ -30,7 +30,7 @@ makedepends=(
     just)
 options=(!lto !debug)
 source=("$pkgname::git+$url#commit=${_commit}?signed")
-sha256sums=('c9cfef4f3ce6bc6207ea97d46259cec8dcb400d9c1aaa79b302651e07ceea3b4')
+sha256sums=('2317213e697d9735acf5908ed933c8dd3aff85efa24c2d92cfe26e9046357164')
 validpgpkeys=('310320A8CC1C5BA86AD09040C0451BADF7649BBF')
 
 prepare() {
