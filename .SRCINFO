@@ -1,6 +1,6 @@
 pkgbase = bjq-bin
 	pkgdesc = Streaming jq-compatible JSON processor written in safe Blood
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://blood-lang.org/bjq
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = bjq-bin
 	conflicts = bjq
 	options = !debug
 	options = !strip
-	source_x86_64 = bjq-0.1.1-linux-x64-baseline.tar.gz::https://anoma.ly/release/bjq/files/297a13bbde745e8641748737c7400282a1cd6998e93f7a2ffc32925571bae520/bjq-0.1.1-linux-x64-baseline.tar.gz
-	sha256sums_x86_64 = 297a13bbde745e8641748737c7400282a1cd6998e93f7a2ffc32925571bae520
-	source_aarch64 = bjq-0.1.1-linux-arm64.tar.gz::https://anoma.ly/release/bjq/files/dafdd0d39d5e096682cea2df058cc15fe16807b1e1dd5e530861427d77a1f573/bjq-0.1.1-linux-arm64.tar.gz
-	sha256sums_aarch64 = dafdd0d39d5e096682cea2df058cc15fe16807b1e1dd5e530861427d77a1f573
+	source_x86_64 = bjq-0.1.2-linux-x64-baseline.tar.gz::https://anoma.ly/release/bjq/files/20d6d71c8ceeabf250dbb4a508ef7efd6f6315ac42099fea71f4c82c1f0e35e8/bjq-0.1.2-linux-x64-baseline.tar.gz
+	sha256sums_x86_64 = 20d6d71c8ceeabf250dbb4a508ef7efd6f6315ac42099fea71f4c82c1f0e35e8
+	source_aarch64 = bjq-0.1.2-linux-arm64.tar.gz::https://anoma.ly/release/bjq/files/27865a29cc932edbf5f8b4791d7190de9bc5b0781dbd7b99c6d795a58f451ca5/bjq-0.1.2-linux-arm64.tar.gz
+	sha256sums_aarch64 = 27865a29cc932edbf5f8b4791d7190de9bc5b0781dbd7b99c6d795a58f451ca5
 
 pkgname = bjq-bin
