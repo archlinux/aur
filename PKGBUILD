@@ -4,7 +4,7 @@
 _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
 
 pkgname=mingw-w64-pango
-pkgver=1.58.0
+pkgver=1.59.0
 pkgrel=1
 pkgdesc="A library for layout and rendering of text (mingw-w64)"
 arch=('any')
@@ -25,7 +25,7 @@ makedepends=('glib2-devel'
              'git')
 options=('!strip' 'staticlibs' '!buildflags')
 source=("git+https://gitlab.gnome.org/GNOME/pango.git#tag=${pkgver}")
-b2sums=('7dd0165514f32f1167c7960e3d92227570527732daf5f3fa4645e48f72657494df080d6e07f2f8bc0a3983a20888d1439d57a46d7feb406b18c7da000644ab69')
+b2sums=('445be757fbc5e1ff6a00b1d1f8c37b8ec0f05d5f12674f1e62776030fa7bd05845bdf7b2840999a210ea0b17ba04ff410315ca9e38fea04add064253506d607d')
 
 build() {
   export NEED_WINE=1
