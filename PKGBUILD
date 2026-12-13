@@ -15,8 +15,8 @@ pkgname=dotnet-build-deps-$_dotnetver
 # The version of the source-built .NET of Arch Linux (dotnet-sdk-10.0): the runtime version and the
 # SDK's feature band and patch. The packages built from the VMR are pinned to exactly that release, so
 # the build never mixes packages of two VMR releases.
-pkgver=10.0.14.sdk114
-pkgrel=2
+pkgver=10.0.16.sdk116
+pkgrel=1
 _runtimever=${pkgver%.sdk*}
 _sdkver=$_dotnetver.${pkgver##*.sdk}
 pkgdesc="Build dependencies of the .NET packages from the source-built .NET $_dotnetver of Arch Linux (meta package)"
