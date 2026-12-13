@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=agx
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="Terminal step-through debugger for AI agent traces (Claude Code, Codex, Gemini, LangChain, Vercel AI SDK, OpenTelemetry GenAI)"
 arch=('x86_64')
@@ -17,7 +17,7 @@ makedepends=('cargo')
 _tag="agx-tui-v${pkgver}"
 _srcdir="${pkgname}-${_tag}"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz")
-sha256sums=('03bc58bf1a2a10905658428aeb5a64568a1c3e7707fbc3740c346b1499db95ff')
+sha256sums=('02084283a683640a5e5cf71a3bc8644c84101a4d0138ba9747559db84d8e972d')
 
 # latestver: track agx-tui release tags only (agx-core / agx-mcp tag
 # independently in the same monorepo). Maintainer-only — gh is not a build dep.

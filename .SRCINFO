@@ -1,13 +1,13 @@
 pkgbase = agx
 	pkgdesc = Terminal step-through debugger for AI agent traces (Claude Code, Codex, Gemini, LangChain, Vercel AI SDK, OpenTelemetry GenAI)
-	pkgver = 0.4.1
+	pkgver = 0.4.2
 	pkgrel = 1
 	url = https://github.com/brevity1swos/agx
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = cargo
 	depends = gcc-libs
-	source = agx-0.4.1.tar.gz::https://github.com/brevity1swos/agx/archive/refs/tags/agx-tui-v0.4.1.tar.gz
-	sha256sums = 03bc58bf1a2a10905658428aeb5a64568a1c3e7707fbc3740c346b1499db95ff
+	source = agx-0.4.2.tar.gz::https://github.com/brevity1swos/agx/archive/refs/tags/agx-tui-v0.4.2.tar.gz
+	sha256sums = 02084283a683640a5e5cf71a3bc8644c84101a4d0138ba9747559db84d8e972d
 
 pkgname = agx
