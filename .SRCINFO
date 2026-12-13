@@ -1,6 +1,6 @@
 pkgbase = plasma6-applets-appgrid-git
 	pkgdesc = A modern application launcher for KDE Plasma (development build)
-	pkgver = 2.0.0.r984.ge2fb2ea
+	pkgver = 2.0.0.r995.g6212eb4
 	pkgrel = 1
 	url = https://appgrid.xarbit.dev
 	install = plasma6-applets-appgrid.install
@@ -9,28 +9,36 @@ pkgbase = plasma6-applets-appgrid-git
 	makedepends = cmake
 	makedepends = extra-cmake-modules
 	makedepends = git
+	makedepends = gettext
 	depends = plasma-workspace>=6.8
-	depends = kservice
-	depends = layer-shell-qt
+	depends = libplasma>=6.8
 	depends = qt6-base
+	depends = qt6-declarative
+	depends = layer-shell-qt
+	depends = kservice
+	depends = ki18n
+	depends = kio
+	depends = krunner
 	depends = kirigami
 	depends = kiconthemes
 	depends = ksvg
-	depends = glibc
-	depends = kio
-	depends = krunner
 	depends = kdeclarative
-	depends = qt6-declarative
-	depends = libstdc++
-	depends = libgcc
 	depends = kcoreaddons
 	depends = kcolorscheme
 	depends = kconfig
+	depends = kcompletion
+	depends = kjobwidgets
+	depends = kwidgetsaddons
 	depends = kwindowsystem
 	depends = kcmutils
-	depends = libplasma>=6.8
+	depends = plasma-activities
 	depends = plasma-activities-stats
 	depends = appstream-qt
+	depends = libx11
+	depends = libglvnd
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
 	provides = plasma6-applets-appgrid
 	conflicts = plasma6-applets-appgrid
 	source = plasma6-applet-appgrid::git+https://github.com/xarbit/plasma6-applet-appgrid.git#branch=main

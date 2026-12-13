@@ -1,12 +1,12 @@
 # Maintainer: Jason Scurtu <code@xarbit.dev>
 # Contributor: HurricanePootis <hurricanepootis@protonmail.com>
 #
-# Development AUR package — builds the latest `main`. CI renders 2.0.0.r984.ge2fb2ea
+# Development AUR package — builds the latest `main`. CI renders 2.0.0.r995.g6212eb4
 # with the current VCS version (base.r<count>.g<sha>) so the AUR page
 # shows a live version; pkgver() recomputes it at build time. CI keeps
 # this in sync — edit this template, not the AUR repo.
 pkgname=plasma6-applets-appgrid-git
-pkgver=2.0.0.r984.ge2fb2ea
+pkgver=2.0.0.r995.g6212eb4
 pkgrel=1
 pkgdesc="A modern application launcher for KDE Plasma (development build)"
 arch=('x86_64')
@@ -17,32 +17,40 @@ conflicts=('plasma6-applets-appgrid')
 install='plasma6-applets-appgrid.install'
 depends=(
     'plasma-workspace>=6.8'
-    'kservice'
-    'layer-shell-qt'
+    'libplasma>=6.8'
     'qt6-base'
+    'qt6-declarative'
+    'layer-shell-qt'
+    'kservice'
+    'ki18n'
+    'kio'
+    'krunner'
     'kirigami'
     'kiconthemes'
     'ksvg'
-    'glibc'
-    'kio'
-    'krunner'
     'kdeclarative'
-    'qt6-declarative'
-    'libstdc++'
-    'libgcc'
     'kcoreaddons'
     'kcolorscheme'
     'kconfig'
+    'kcompletion'
+    'kjobwidgets'
+    'kwidgetsaddons'
     'kwindowsystem'
     'kcmutils'
-    'libplasma>=6.8'
+    'plasma-activities'
     'plasma-activities-stats'
     'appstream-qt'
+    'libx11'
+    'libglvnd'
+    'glibc'
+    'libgcc'
+    'libstdc++'
 )
 makedepends=(
     'cmake'
     'extra-cmake-modules'
     'git'
+    'gettext'
 )
 source=("plasma6-applet-appgrid::git+https://github.com/xarbit/plasma6-applet-appgrid.git#branch=main")
 sha256sums=('SKIP')
