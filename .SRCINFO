@@ -1,6 +1,6 @@
 pkgbase = livekit
 	pkgdesc = LiveKit: Real-time video, audio and data for developers
-	pkgver = 1.13.11
+	pkgver = 1.14.0
 	pkgrel = 1
 	url = https://livekit.io/
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = livekit
 	makedepends = git
 	optdepends = redis
 	backup = etc/livekit/config.yaml
-	source = https://github.com/livekit/livekit/archive/refs/tags/v1.13.11.tar.gz
+	source = https://github.com/livekit/livekit/archive/refs/tags/v1.14.0.tar.gz
 	source = livekit.service
-	sha256sums = c8d9b7ba9d66c8b5f314a438c0c2493815e7e70085e37706b888cab3c4ab8f8d
+	sha256sums = be703c4c2c70b644039ffe4eec44e88fdb72eb6556c8dc5dc48120987873532d
 	sha256sums = c23c7576f6ab9e94cde3501581a5732e3678bd51321903cff3171906456c40bf
 
 pkgname = livekit
