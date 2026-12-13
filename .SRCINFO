@@ -1,6 +1,6 @@
 pkgbase = takt-bin
 	pkgdesc = The agent-native job scheduler for your software factory
-	pkgver = 0.1.4
+	pkgver = 0.1.5
 	pkgrel = 1
 	url = https://takt.now
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = takt-bin
 	conflicts = takt-git
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/crmne/takt/releases/download/v0.1.4/takt_0.1.4_linux_amd64.tar.gz
-	sha256sums_x86_64 = 50fea3f86699ce3fb685c567ee4997608552127085026a4cde296be47ffa029c
-	source_aarch64 = https://github.com/crmne/takt/releases/download/v0.1.4/takt_0.1.4_linux_arm64.tar.gz
-	sha256sums_aarch64 = a520820b9dbd350c911c95d96e511ef198284fb3f37cf58a18a7bf5983863287
+	source_x86_64 = https://github.com/crmne/takt/releases/download/v0.1.5/takt_0.1.5_linux_amd64.tar.gz
+	sha256sums_x86_64 = 0aea55790803c2baa98ad19aead77459bd336a8b4f657d9e91a92840d0e0500c
+	source_aarch64 = https://github.com/crmne/takt/releases/download/v0.1.5/takt_0.1.5_linux_arm64.tar.gz
+	sha256sums_aarch64 = 20f30f5cc11fcf040195b6e2fcd10eb951d6a50be5589bf038d3de190ab0e4f2
 
 pkgname = takt-bin
