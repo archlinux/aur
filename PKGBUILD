@@ -12,7 +12,7 @@
 
 pkgname=decker-linux
 pkgver=1.12.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Shawn Overcash's cyberpunk hacking RPG Decker, native port with palparepa's fixes and changes"
 url='https://github.com/BurekOne/decker-linux'
 arch=('x86_64' 'aarch64')
@@ -26,7 +26,7 @@ sha256sums=('ac1b0ceb30dd2704b777bcbcde90ef169e7aff2909e303c93a1b9f11497727ad')
 
 build() {
     cd "decker-linux-$pkgver"
-    make
+    make PREFIX=/usr
 }
 
 package() {
