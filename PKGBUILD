@@ -5,7 +5,7 @@
 _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
 
 pkgname=mingw-w64-cairo
-pkgver=1.18.4
+pkgver=1.18.6
 pkgrel=1
 pkgdesc="2D graphics library with support for multiple output devices (mingw-w64)"
 arch=('any')
@@ -25,9 +25,11 @@ conflicts=("${pkgname}-bootstrap")
 replaces=("${pkgname}-bootstrap")
 options=('!strip' '!buildflags' 'staticlibs')
 source=("git+https://gitlab.freedesktop.org/cairo/cairo.git#tag=$pkgver"
-        "0026-create-argb-fonts.all.patch")
-b2sums=('10dd8012e5a24307aa1c9fc7b2418c4385dceba81e034520e098a5864992cc202c2ff65bd398234d532695a62e5b11da60b071ddf36c547ce064c4cbe4f568b4'
-        '62c63b4ecfec80e179bad977dcaea53e2818d2a3f58a9753f0441b9c0f776a8ef104bb188305692fd134c2c0e8559f7dc713689efb3876fec6b3115d8259b064')
+        "0026-create-argb-fonts.all.patch"
+        "0001-win32-fix-build-dwrite-disabled.patch")
+b2sums=('131350b2dbb42b957131a1fa46dbce65eac33b7680f65e59a9087296802bbe301d949ce6574efeac84140e34fec86748e2cb1a0ea9dc352b251c627cfc73252a'
+        '62c63b4ecfec80e179bad977dcaea53e2818d2a3f58a9753f0441b9c0f776a8ef104bb188305692fd134c2c0e8559f7dc713689efb3876fec6b3115d8259b064'
+        'b7ed80f2dfb200443f6a75dd9b1c4bb4438618687966e59d10b020f32a1776e3309a542a674e60baf41b20a9271553d239885633b4411d2058b8c9d605dc2de3')
 
 pkgver() {
   cd "${srcdir}/cairo"
@@ -37,6 +39,7 @@ pkgver() {
 prepare() {
   cd "${srcdir}/cairo"
   patch -p1 -i ${srcdir}/0026-create-argb-fonts.all.patch
+  patch -p1 -i ${srcdir}/0001-win32-fix-build-dwrite-disabled.patch
 }
 
 build() {
