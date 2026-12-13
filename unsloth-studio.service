@@ -1,0 +1,26 @@
+[Unit]
+Description=Unsloth Studio (AUR source build, ROCm python stack)
+Documentation=https://github.com/unslothai/unsloth/tree/main/studio
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=unsloth
+Group=unsloth
+EnvironmentFile=/etc/unsloth-studio/env
+WorkingDirectory=/var/lib/unsloth/studio
+ExecStart=/usr/bin/unsloth studio --port 8888 --host 127.0.0.1
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=120
+SyslogIdentifier=unsloth-studio
+NoNewPrivileges=true
+PrivateTmp=true
+# Studio must read model files under users' home directories; do not use
+# ProtectHome. Only the AUR packages own the runtime; update checks are
+# disabled in EnvironmentFile so nothing can self-update or overwrite files.
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

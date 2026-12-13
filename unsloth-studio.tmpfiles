@@ -1,0 +1,6 @@
+d /var/lib/unsloth 0750 unsloth unsloth -
+d /var/lib/unsloth/studio 0750 unsloth unsloth -
+# The system-wheel CLI checks `sys.prefix == STUDIO_HOME/unsloth_studio` to
+# decide it is "in the Studio venv". Point that path at /usr so the wheel
+# installed by pacman is seen as the active Studio runtime (no pip venv).
+L+ /var/lib/unsloth/studio/unsloth_studio - - - - /usr
