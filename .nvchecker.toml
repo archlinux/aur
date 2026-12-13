@@ -1,0 +1,4 @@
+[firefox-tridactyl-native]
+source = "github"
+github = "tridactyl/tridactyl"
+use_latest_tag = true
