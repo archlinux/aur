@@ -1,7 +1,7 @@
 # Maintainer: Niyoko Yuliawan (niyoko on the AUR)
 
 pkgname=ytm-rs-nightly-bin
-pkgver=0.4.3nightly.20261211
+pkgver=0.4.3nightly.20261213
 pkgrel=1
 pkgdesc='Native YouTube Music client (nightly binary build)'
 arch=('x86_64')
@@ -20,7 +20,7 @@ options=('!strip' '!debug')
 _archive="ytm-rs-${pkgver/nightly/.nightly}-1-${arch[0]}.pkg.tar.zst"
 source=("$url/releases/download/v${pkgver/nightly/-nightly}/$_archive")
 noextract=("$_archive")
-sha256sums=('ff16e0ee8373d6d9d4b7bf15283a44bffb50d7e62a6760f27cdb694eb776b0c1')
+sha256sums=('0e348cef9b757c42a3e4ad1e7e15a7a443011309578d86e9b53acc653577ddd7')
 
 package() {
   # Copy the payload without the upstream pacman metadata.
