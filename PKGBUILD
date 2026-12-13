@@ -1,6 +1,6 @@
 # Maintainer: danalec
 pkgname=rgx-search-bin
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="Ripgrep-compatible search inside PDFs, Office documents, archives, 3D models, LLM checkpoints, databases and e-mail (binary release)"
 arch=('x86_64')
@@ -8,7 +8,7 @@ url="https://github.com/danalec/rgx"
 license=('Apache-2.0')
 depends=('glibc' 'gcc-libs')
 source=("rgx-v${pkgver}-x86_64-linux-gnu.tar.gz::https://github.com/danalec/rgx/releases/download/rgx-v${pkgver}/rgx-v${pkgver}-x86_64-linux-gnu.tar.gz")
-sha256sums=('a6e9dd17762768b2ab49729758143980a1c7e9cb05857f14a83334f3fc5b009d')
+sha256sums=('ce38712e1edda72b18f5f4f3f2203c7ca326204e68eb7b969960571452740ca8')
 conflicts=('rgx-search-v2-bin' 'rgx-search-avx2-bin' 'rgx-search-v4-bin' 'rgx-search-znver4-bin')
 options=('!strip')
 
