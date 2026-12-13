@@ -1,10 +1,10 @@
 pkgbase = android-google-apis-x86-system-image
 	pkgdesc = Android with Google APIs x86 Atom System Image, latest API (No release of x86 image since API 30, you might want to use the updated x86_64 image instead)
 	pkgver = 30_r16
-	pkgrel = 2
+	pkgrel = 3
 	url = https://software.intel.com/en-us/android/tools
 	arch = any
-	license = custom
+	license = LicenseRef-custom
 	provides = android-google-apis-x86-system-image-30
 	conflicts = android-google-apis-x86-system-image-30
 	options = !strip

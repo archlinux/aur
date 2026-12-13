@@ -1,3 +1,6 @@
-*.zst
-*.log
+src
+pkg
 *.zip
+*.zst
+*.tar
+*.log
