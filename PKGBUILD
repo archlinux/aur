@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=fds
-_pkgver=2.1
+_pkgver=2.2
 pkgname=r-${_pkgname,,}
-pkgver=2.1
+pkgver=2.2
 pkgrel=1
 pkgdesc='Functional Data Sets'
 arch=('any')
@@ -15,7 +15,7 @@ depends=(
   r-rainbow
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('a3a4309ef95d5e6376f362716617ad7a37e75c3a71794c43bb97f5732bea40ab')
+sha256sums=('d6ab63f0f6a3b25ce64b50c770861dfb6cffa9fa5bdedea168a231344f849637')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

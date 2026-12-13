@@ -1,6 +1,6 @@
 pkgbase = r-fds
 	pkgdesc = Functional Data Sets
-	pkgver = 2.1
+	pkgver = 2.2
 	pkgrel = 1
 	url = https://cran.r-project.org/package=fds
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = r-fds
 	depends = r
 	depends = r-httr
 	depends = r-rainbow
-	source = https://cran.r-project.org/src/contrib/fds_2.1.tar.gz
-	sha256sums = a3a4309ef95d5e6376f362716617ad7a37e75c3a71794c43bb97f5732bea40ab
+	source = https://cran.r-project.org/src/contrib/fds_2.2.tar.gz
+	sha256sums = d6ab63f0f6a3b25ce64b50c770861dfb6cffa9fa5bdedea168a231344f849637
 
 pkgname = r-fds
