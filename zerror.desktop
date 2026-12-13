@@ -1,7 +1,7 @@
 [Desktop Entry]
 Categories=Education;
 Comment=AI question bank app with OCS, custom AI providers and models
-Exec=zerror
+Exec=/usr/bin/zerror
 StartupWMClass=zerror
 Icon=zerror
 Name=ZError

@@ -1,7 +1,7 @@
 # Maintainer: shuhai <shuhai at nako dot foo>
 pkgname=zerror-bin
 pkgver=2.3.1
-pkgrel=2
+pkgrel=3
 pkgdesc="Tauri + Vue based AI question bank app with OCS, custom AI providers and models"
 arch=('x86_64')
 url="https://app.zerror.cc"
