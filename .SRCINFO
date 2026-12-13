@@ -1,6 +1,6 @@
 pkgbase = arch-update-manager-git
 	pkgdesc = A Linux Mint inspired GTK4-based update manager for Arch Linux (latest git)
-	pkgver = 3.6.1.r2.ga877081
+	pkgver = 3.6.1.r3.g49074a5
 	pkgrel = 1
 	url = https://github.com/destbg/arch-update-manager
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = arch-update-manager-git
 	optdepends = rate-mirrors: refresh and rank the pacman mirror list
 	provides = arch-update-manager
 	conflicts = arch-update-manager
-	source = arch-update-manager-git::git+https://github.com/destbg/arch-update-manager.git#commit=a8770816b1c95746103cb519d36d27e2c7b62646
+	source = arch-update-manager-git::git+https://github.com/destbg/arch-update-manager.git#commit=49074a55896ba9c1dc3b940f141bcd0deb78d4d0
 	sha256sums = SKIP
 
 pkgname = arch-update-manager-git
