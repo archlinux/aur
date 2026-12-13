@@ -1,7 +1,7 @@
 # Maintainer: Andres Morey <andres@kubetail.com>
 
 pkgname=kubetail-desktop
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Desktop app for Kubetail, a real-time logging dashboard for Kubernetes"
 arch=('x86_64' 'aarch64')
@@ -30,7 +30,7 @@ options=('!lto')
 # The release's vendored source: every Go module and crate the build needs,
 # and the webview prebuilt from apps/desktop/src/, so the build needs no Node.
 source=("https://github.com/kubetail-org/kubetail/releases/download/desktop%2Fv${pkgver}/kubetail-desktop-${pkgver}-vendored.tar.gz")
-sha256sums=('4d93f2279fa6710458ae84a86ec6ebf2a7f7a158a99d2bc1d2e838bcb6c5ef3a')
+sha256sums=('2a85b9174bf7db38e215d04ca05f983947d99cb4ddde6954f41a097430c5befb')
 
 build() {
   cd "kubetail-desktop-${pkgver}/apps/desktop"

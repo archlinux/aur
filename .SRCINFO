@@ -1,6 +1,6 @@
 pkgbase = kubetail-desktop
 	pkgdesc = Desktop app for Kubetail, a real-time logging dashboard for Kubernetes
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/kubetail-org/kubetail
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = kubetail-desktop
 	depends = libcap
 	depends = libsoup3
 	depends = webkit2gtk-4.1
-	source = https://github.com/kubetail-org/kubetail/releases/download/desktop%2Fv0.1.1/kubetail-desktop-0.1.1-vendored.tar.gz
-	sha256sums = 4d93f2279fa6710458ae84a86ec6ebf2a7f7a158a99d2bc1d2e838bcb6c5ef3a
+	source = https://github.com/kubetail-org/kubetail/releases/download/desktop%2Fv0.1.2/kubetail-desktop-0.1.2-vendored.tar.gz
+	sha256sums = 2a85b9174bf7db38e215d04ca05f983947d99cb4ddde6954f41a097430c5befb
 
 pkgname = kubetail-desktop
