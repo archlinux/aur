@@ -5,14 +5,14 @@
 _branch=main
 _pkgname=yaml-language-server
 pkgname=${_pkgname}-git
-pkgver=r1519.30e72750
+pkgver=2.0.0.r15.g2c00ba1d
 pkgrel=1
 pkgdesc='YAML Language Server, git main build'
 url="https://github.com/redhat-developer/${_pkgname}"
 license=(MIT)
 arch=(any)
 conflicts=(yaml-language-server)
-provides=(yaml-language-server)
+provides=("${_pkgname}=${pkgver}")
 depends=(nodejs)
 makedepends=(jq yarn)
 source=("${pkgname}::git+${url}.git#branch=${_branch}")
@@ -20,7 +20,8 @@ sha256sums=('SKIP')
 
 pkgver() {
 	cd "${srcdir}/${pkgname}"
-	printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+	# Upstream has stray tags (untagged-*, list), so match numeric only
+	git describe --long --tags --match '[0-9]*' | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {
