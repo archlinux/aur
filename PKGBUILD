@@ -1,7 +1,7 @@
 # Maintainer: Thomas Touhey <thomas@touhey.fr>
 _pkgname=cahute
 pkgname=mingw-w64-$_pkgname
-pkgver=0.7
+pkgver=0.8
 pkgrel=1
 pkgdesc="A toolkit to handle communication and file formats related to CASIO calculators (mingw-w64)"
 url="https://cahute.org"
@@ -13,7 +13,7 @@ provides=("mingw-w64-cahute")
 conflicts=("mingw-w64-cahute")
 options=('!buildflags' '!strip')
 source=("https://ftp.cahute.org/releases/$_pkgname-$pkgver.tar.gz")
-b2sums=('d22ab40cff8b3e29cf748e8ade9891d34e0add426ebb161af331f2dc914966b0a7a74b70e5956b62501d2519ce65eafefa3c189492c54030696da08a3207fa95')
+b2sums=('da900f2b3216b0b9a79f52e900b628482545bc2475e1fd0afb23d18730cb9dfb37563f2381782a14b3acbd89955bf695eab580e398a9d25dac7030645f1c191c')
 
 _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
 
