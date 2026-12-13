@@ -1,6 +1,6 @@
 pkgbase = merman-bin
 	pkgdesc = Mermaid.js, but headless, in Rust (prebuilt)
-	pkgver = 0.12.3
+	pkgver = 0.12.4
 	pkgrel = 1
 	url = https://github.com/Latias94/merman
 	arch = x86_64
@@ -8,15 +8,15 @@ pkgbase = merman-bin
 	license = MIT OR Apache-2.0
 	depends = glibc
 	depends = libgcc
-	provides = merman=0.12.3
+	provides = merman=0.12.4
 	conflicts = merman
-	source_x86_64 = merman-cli-0.12.3-x86_64.tar.xz::https://github.com/Latias94/merman/releases/download/v0.12.3/merman-cli-x86_64-unknown-linux-gnu.tar.xz
-	source_x86_64 = merman-lsp-0.12.3-x86_64.tar.xz::https://github.com/Latias94/merman/releases/download/v0.12.3/merman-lsp-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = a97f41b8e60425b2a2a9b81c5707ff233716692785922775b179549a4d895c55
-	sha256sums_x86_64 = 8d46afcd834b2d3cd1b7fced47408e94ffc170e005afb9898931e02107d068ae
-	source_aarch64 = merman-cli-0.12.3-aarch64.tar.xz::https://github.com/Latias94/merman/releases/download/v0.12.3/merman-cli-aarch64-unknown-linux-gnu.tar.xz
-	source_aarch64 = merman-lsp-0.12.3-aarch64.tar.xz::https://github.com/Latias94/merman/releases/download/v0.12.3/merman-lsp-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = 1e5b0ae8e366f236878f2e1c227e0f956af8b85bad68297043026690a1c0b3be
-	sha256sums_aarch64 = 30f3f319072ea0a6bdcfcf3932a9e13779af2fb29a58c1416e5638feae54585d
+	source_x86_64 = merman-cli-0.12.4-x86_64.tar.xz::https://github.com/Latias94/merman/releases/download/v0.12.4/merman-cli-x86_64-unknown-linux-gnu.tar.xz
+	source_x86_64 = merman-lsp-0.12.4-x86_64.tar.xz::https://github.com/Latias94/merman/releases/download/v0.12.4/merman-lsp-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 91850ad63259a23e08fe797c615e96c9c1df63fa6ef978df875b70a01eb64d10
+	sha256sums_x86_64 = f1286141ec5e844ace78b386f414cfef0c26d37d1510679ae356169de9eb38e9
+	source_aarch64 = merman-cli-0.12.4-aarch64.tar.xz::https://github.com/Latias94/merman/releases/download/v0.12.4/merman-cli-aarch64-unknown-linux-gnu.tar.xz
+	source_aarch64 = merman-lsp-0.12.4-aarch64.tar.xz::https://github.com/Latias94/merman/releases/download/v0.12.4/merman-lsp-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = a927e06f6ce9881d945756cebdc851727079f8a6cec158b90069ac70c7aae77d
+	sha256sums_aarch64 = 9a46a0116c1f2c1caca381b63cf33845178d36d67225684f0c351c76bd0ba296
 
 pkgname = merman-bin
