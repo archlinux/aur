@@ -1,6 +1,6 @@
 pkgbase = turnable-bin
 	pkgdesc = VPN core for tunneling through TURN or SFU servers
-	pkgver = 0.9.1
+	pkgver = 0.10.3
 	pkgrel = 1
 	url = https://github.com/TheAirBlow/Turnable
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = turnable-bin
 	provides = turnable
 	conflicts = turnable
 	options = !debug
-	source = turnable-bin-0.9.1-LICENSE::https://raw.githubusercontent.com/TheAirBlow/Turnable/v0.9.1/LICENSE
-	sha256sums = 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
-	source_x86_64 = turnable-bin-0.9.1-x86_64::https://github.com/TheAirBlow/Turnable/releases/download/v0.9.1/turnable-linux-amd64
-	sha256sums_x86_64 = f65d91ef206b236ecea6a04fba434b71110726dc204fc2d05fa57936289ee5f3
-	source_aarch64 = turnable-bin-0.9.1-aarch64::https://github.com/TheAirBlow/Turnable/releases/download/v0.9.1/turnable-linux-arm64
-	sha256sums_aarch64 = 3bce200e597c10aa0c6977d00b2a38def3e46e788dc3ef064fd6fa442e7b6b09
+	source = turnable-bin-0.10.3-LICENSE::https://raw.githubusercontent.com/TheAirBlow/Turnable/v0.10.3/LICENSE
+	sha256sums = 41aa4ab43a77000f2121a7bfd2bc51675a95eaa21107343020140b7a6fcf2af6
+	source_x86_64 = turnable-bin-0.10.3-x86_64::https://github.com/TheAirBlow/Turnable/releases/download/v0.10.3/turnable-linux-amd64
+	sha256sums_x86_64 = d2fac124878973df9a7216f9e6f492505464520efd7e888471908ca0924cac45
+	source_aarch64 = turnable-bin-0.10.3-aarch64::https://github.com/TheAirBlow/Turnable/releases/download/v0.10.3/turnable-linux-arm64
+	sha256sums_aarch64 = 8e6ced9911105aa8ab3e4579edf166ea1ddfdd62d5c59a686469535356a164b5
 
 pkgname = turnable-bin
