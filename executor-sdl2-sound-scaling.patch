@@ -1,0 +1,609 @@
+diff --git a/src/config/front-ends/sdl2/CMakeLists.txt b/src/config/front-ends/sdl2/CMakeLists.txt
+index 0fa73e1..09afe1b 100644
+--- a/src/config/front-ends/sdl2/CMakeLists.txt
++++ b/src/config/front-ends/sdl2/CMakeLists.txt
+@@ -4,6 +4,7 @@ if(SDL2_FOUND)
+     add_library(front-end-sdl2
+         default_vdriver.h
+         sdl2.h sdl2.cpp
++        sdl2sound.h sdl2sound.cpp
+         keycode_map.cpp
+     )
+ 
+diff --git a/src/config/front-ends/sdl2/sdl2.cpp b/src/config/front-ends/sdl2/sdl2.cpp
+index bebe55c..8d1b9fa 100644
+--- a/src/config/front-ends/sdl2/sdl2.cpp
++++ b/src/config/front-ends/sdl2/sdl2.cpp
+@@ -7,29 +7,105 @@
+ 
+ #include <cstdio>
+ #include <cstdlib>
++#include <cmath>
++#include <cstring>
++#include <algorithm>
++
++#include "sdl2sound.h"
+ 
+ using namespace Executor;
+ 
+ namespace
+ {
+ SDL_Window *sdlWindow;
+-/*SDL_Renderer *sdlRenderer;
+-SDL_Texture *sdlTexture;*/
+-SDL_Surface *sdlSurface;
++SDL_Renderer *sdlRenderer;
++SDL_Texture *sdlTexture;      // guest pixels, 1:1, nearest
++SDL_Texture *sdlUpscaled;     // integer-upscaled copy, sampled linearly
++SDL_Surface *sdlSurface;      // guest framebuffer (indexed or direct)
++SDL_Surface *sdlConverted;    // ARGB8888 copy of the framebuffer
++int upscaleFactor = 1;
++
++/* Sharp scaling: blow the guest image up by the smallest integer factor
++ * that covers the output with nearest-neighbour, then let the GPU shrink
++ * that linearly to the exact output size.  Text stays crisp at
++ * non-integer scales such as 640x480 on a 768-pixel-high screen. */
++void ensureUpscaled(int outW, int outH, int w, int h)
++{
++    int f = std::max(1, (int)std::ceil(std::min((double)outW / w, (double)outH / h) - 1e-6));
++    if(sdlUpscaled && f == upscaleFactor)
++        return;
++    if(sdlUpscaled)
++        SDL_DestroyTexture(sdlUpscaled);
++    upscaleFactor = f;
++    SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "linear");
++    sdlUpscaled = SDL_CreateTexture(sdlRenderer, SDL_PIXELFORMAT_ARGB8888,
++                                    SDL_TEXTUREACCESS_TARGET, w * f, h * f);
++}
++
++void present(int w, int h)
++{
++    int outW, outH;
++    SDL_GetRendererOutputSize(sdlRenderer, &outW, &outH);
++    ensureUpscaled(outW, outH, w, h);
++
++    SDL_SetRenderTarget(sdlRenderer, sdlUpscaled);
++    SDL_RenderCopy(sdlRenderer, sdlTexture, nullptr, nullptr);
++    SDL_SetRenderTarget(sdlRenderer, nullptr);
++
++    double s = std::min((double)outW / w, (double)outH / h);
++    SDL_Rect dst;
++    dst.w = (int)std::lround(w * s);
++    dst.h = (int)std::lround(h * s);
++    dst.x = (outW - dst.w) / 2;
++    dst.y = (outH - dst.h) / 2;
++    SDL_SetRenderDrawColor(sdlRenderer, 0, 0, 0, 255);
++    SDL_RenderClear(sdlRenderer);
++    SDL_RenderCopy(sdlRenderer, sdlUpscaled, nullptr, &dst);
++    SDL_RenderPresent(sdlRenderer);
++}
++
++/* Map a window coordinate to a guest coordinate. */
++void toGuest(int wx, int wy, int w, int h, int &gx, int &gy)
++{
++    int winW, winH, outW, outH;
++    SDL_GetWindowSize(sdlWindow, &winW, &winH);
++    SDL_GetRendererOutputSize(sdlRenderer, &outW, &outH);
++    double px = winW ? (double)outW / winW : 1.0;
++    double py = winH ? (double)outH / winH : 1.0;
++    double s = std::min((double)outW / w, (double)outH / h);
++    double ox = (outW - w * s) / 2, oy = (outH - h * s) / 2;
++    gx = std::clamp((int)std::floor((wx * px - ox) / s), 0, w - 1);
++    gy = std::clamp((int)std::floor((wy * py - oy) / s), 0, h - 1);
++}
++
++void toggleFullscreen()
++{
++    bool fs = SDL_GetWindowFlags(sdlWindow) & SDL_WINDOW_FULLSCREEN_DESKTOP;
++    SDL_SetWindowFullscreen(sdlWindow, fs ? 0 : SDL_WINDOW_FULLSCREEN_DESKTOP);
++}
+ }
+ 
+ SDL2VideoDriver::SDL2VideoDriver(Executor::IEventListener *listener, int& argc, char* argv[])
+     : VideoDriver(listener)
+ {
+-    if(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS) != 0)
++    if(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS | SDL_INIT_AUDIO) != 0)
+     {
+         SDL_Log("Failed to initialize SDL: %s", SDL_GetError());
+         throw std::runtime_error("Failed to initialize SDL.");
+     }
+     wakeEventType_ = SDL_RegisterEvents(2);
++
++    sound_driver = new SDLSound();
+ }
+ 
+ 
++SDL2VideoDriver::~SDL2VideoDriver()
++{
++    /* Release the audio thread before SDL tears the device down. */
++    if(sound_driver)
++        sound_driver->sound_shutdown();
++}
++
+ void SDL2VideoDriver::endEventLoop()
+ {
+     SDL_Event evt;
+@@ -84,19 +160,40 @@ bool SDL2VideoDriver::setMode(int width, int height, int bpp, bool grayscale_p)
+ 
+         framebuffer_ = Framebuffer(width, height, bpp);
+ 
+-        sdlWindow = SDL_CreateWindow("Window",
+-                                    SDL_WINDOWPOS_UNDEFINED,
+-                                    SDL_WINDOWPOS_UNDEFINED,
+-                                    width, height,
+-                                    0);
+-        //SDL_WINDOW_FULLSCREEN_DESKTOP);
+-
+-        /*sdlRenderer = SDL_CreateRenderer(sdlWindow, -1, 0);
++        const char *title = std::getenv("EXECUTOR_WINDOW_TITLE");
++        const char *mode = std::getenv("EXECUTOR_WINDOW_MODE"); // window, maximized, fullscreen
++        Uint32 flags = SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI;
++        if(mode && !strcmp(mode, "fullscreen"))
++            flags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
++        else if(!mode || !strcmp(mode, "maximized"))
++            flags |= SDL_WINDOW_MAXIMIZED;
++        double sc = screen_scale > 0 ? screen_scale : 1.0;
+ 
+-        SDL_RenderSetLogicalSize(sdlRenderer, vdriver_width, vdriver_height);
+-        SDL_SetRenderDrawColor(sdlRenderer, 128, 128, 128, 255);
+-        SDL_RenderClear(sdlRenderer);
+-        SDL_RenderPresent(sdlRenderer);*/
++        if(!sdlWindow)
++        {
++            sdlWindow = SDL_CreateWindow(title ? title : "Executor",
++                                        SDL_WINDOWPOS_CENTERED,
++                                        SDL_WINDOWPOS_CENTERED,
++                                        (int)std::lround(width * sc),
++                                        (int)std::lround(height * sc),
++                                        flags);
++            SDL_SetWindowMinimumSize(sdlWindow, width / 2, height / 2);
++            SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "nearest");
++            sdlRenderer = SDL_CreateRenderer(sdlWindow, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_TARGETTEXTURE);
++            if(!sdlRenderer)
++                sdlRenderer = SDL_CreateRenderer(sdlWindow, -1, SDL_RENDERER_TARGETTEXTURE);
++        }
++        if(sdlTexture)
++            SDL_DestroyTexture(sdlTexture);
++        if(sdlUpscaled)
++            SDL_DestroyTexture(sdlUpscaled);
++        sdlUpscaled = nullptr;
++        if(sdlConverted)
++            SDL_FreeSurface(sdlConverted);
++        SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "nearest");
++        sdlTexture = SDL_CreateTexture(sdlRenderer, SDL_PIXELFORMAT_ARGB8888,
++                                       SDL_TEXTUREACCESS_STREAMING, width, height);
++        sdlConverted = SDL_CreateRGBSurfaceWithFormat(0, width, height, 32, SDL_PIXELFORMAT_ARGB8888);
+ 
+         uint32_t pixelFormat;
+ 
+@@ -171,12 +268,20 @@ void SDL2VideoDriver::runEventLoop()
+         switch(event.type)
+         {
+             case SDL_MOUSEMOTION:
+-                callbacks_->mouseMoved(event.motion.x, event.motion.y);
++            {
++                int gx, gy;
++                toGuest(event.motion.x, event.motion.y, framebuffer_.width, framebuffer_.height, gx, gy);
++                callbacks_->mouseMoved(gx, gy);
+                 break;
++            }
+             case SDL_MOUSEBUTTONDOWN:
+             case SDL_MOUSEBUTTONUP:
+-                callbacks_->mouseButtonEvent(event.button.state == SDL_PRESSED, event.button.x, event.button.y);
++            {
++                int gx, gy;
++                toGuest(event.button.x, event.button.y, framebuffer_.width, framebuffer_.height, gx, gy);
++                callbacks_->mouseButtonEvent(event.button.state == SDL_PRESSED, gx, gy);
+                 break;
++            }
+             case SDL_MOUSEWHEEL:
+             {
+                 int dx = event.wheel.x;
+@@ -206,6 +311,14 @@ void SDL2VideoDriver::runEventLoop()
+                 init_sdlk_to_mkv();
+                 down_p = (event.key.state == SDL_PRESSED);
+ 
++                if(event.key.keysym.sym == SDLK_F11
++                   || (event.key.keysym.sym == SDLK_RETURN && (event.key.keysym.mod & KMOD_ALT)))
++                {
++                    if(down_p && !event.key.repeat)
++                        toggleFullscreen();
++                    break;
++                }
++
+                 /*if(ROMlib_use_scan_codes)
+                     mkvkey = ibm_virt_to_mac_virt[event.key.keysym.scancode];
+                 else*/
+@@ -219,21 +332,40 @@ void SDL2VideoDriver::runEventLoop()
+                 callbacks_->keyboardEvent(down_p, mkvkey);
+             }
+             break;
+-            case SDL_WINDOWEVENT_FOCUS_GAINED:
+-                //if(!we_lost_clipboard())
+-                callbacks_->resumeEvent(false);
+-                //else
+-                //{
+-                //    ZeroScrap();
+-                //    sendresumeevent(true);
+-                //}
+-                break;
+-            case SDL_WINDOWEVENT_FOCUS_LOST:
+-                callbacks_->suspendEvent();
++            case SDL_WINDOWEVENT:
++                switch(event.window.event)
++                {
++                    case SDL_WINDOWEVENT_FOCUS_GAINED:
++                        callbacks_->resumeEvent(false);
++                        break;
++                    case SDL_WINDOWEVENT_FOCUS_LOST:
++                        callbacks_->suspendEvent();
++                        break;
++                    case SDL_WINDOWEVENT_SIZE_CHANGED:
++                    case SDL_WINDOWEVENT_EXPOSED:
++                        if(sdlTexture)
++                            present(framebuffer_.width, framebuffer_.height);
++                        break;
++                }
+                 break;
+             case SDL_QUIT:
++            {
++                /* First close: ask the app politely (Cmd-Q), so it can
++                 * offer to save.  Some screens ignore Cmd-Q, so a second
++                 * close request after a moment ends the session. */
++                static Uint32 firstQuit = 0;
++                Uint32 now = SDL_GetTicks();
++                if(firstQuit && now - firstQuit > 500)
++                {
++                    if(sound_driver)
++                        sound_driver->sound_shutdown();
++                    std::_Exit(0);
++                }
++                if(!firstQuit)
++                    firstQuit = now ? now : 1;
+                 callbacks_->requestQuit();
+                 break;
++            }
+             default:
+                 if(event.type == wakeEventType_ + 1)
+                     return;
+@@ -258,10 +390,10 @@ void SDL2VideoDriver::runEventLoop()
+                 sdlR.w = r.right - r.left;
+                 sdlR.h = r.bottom - r.top;
+ 
+-                SDL_BlitSurface(sdlSurface, &sdlR, SDL_GetWindowSurface(sdlWindow), &sdlR);
++                SDL_BlitSurface(sdlSurface, &sdlR, sdlConverted, &sdlR);
+             }
+-            
+-            SDL_UpdateWindowSurface(sdlWindow);
++            SDL_UpdateTexture(sdlTexture, nullptr, sdlConverted->pixels, sdlConverted->pitch);
++            present(framebuffer_.width, framebuffer_.height);
+         }
+     }
+ }
+diff --git a/src/config/front-ends/sdl2/sdl2.h b/src/config/front-ends/sdl2/sdl2.h
+index e59f331..6a29fbb 100644
+--- a/src/config/front-ends/sdl2/sdl2.h
++++ b/src/config/front-ends/sdl2/sdl2.h
+@@ -9,6 +9,7 @@ class SDL2VideoDriver : public Executor::VideoDriver
+ {
+ public:
+     SDL2VideoDriver(Executor::IEventListener *listener, int& argc, char* argv[]);
++    ~SDL2VideoDriver() override;
+ 
+     bool isAcceptableMode(int width, int height, int bpp, bool grayscale_p) override;
+     bool setMode(int width, int height, int bpp, bool grayscale_p) override;
+diff --git a/src/config/front-ends/sdl2/sdl2sound.cpp b/src/config/front-ends/sdl2/sdl2sound.cpp
+new file mode 100644
+index 0000000..072498d
+--- /dev/null
++++ b/src/config/front-ends/sdl2/sdl2sound.cpp
+@@ -0,0 +1,228 @@
++/* Copyright 1995-2005 by Abacus Research and
++ * Development, Inc.  All rights reserved.
++ */
++
++/*
++ * This is a hacked up copy of linux-sound.c that is being used to test
++ * a different way to drive SDL's sound.
++ */
++
++#include <base/common.h>
++#include <vdriver/vdriver.h>
++#include <sound/sounddriver.h>
++#include <base/m68kint.h>
++#include "sdl2sound.h"
++
++#include <SDL.h>
++#include <algorithm>
++#include <chrono>
++#include <cstdlib>
++#include <cstring>
++
++using namespace Executor;
++
++enum
++{
++    NON_RUNNING_SOUND_RATE = 22255
++};
++
++static char *sdl_audio_driver_name = nullptr;
++
++void
++ROMlib_set_sdl_audio_driver_name(const char *str)
++{
++    if(sdl_audio_driver_name)
++        free(sdl_audio_driver_name);
++    if(str)
++        sdl_audio_driver_name = strdup(str);
++    else
++        sdl_audio_driver_name = nullptr;
++}
++
++bool SDLSound::sound_works()
++{
++    return have_sound_p;
++}
++
++void SDLSound::sound_go()
++{
++    sound_on = 1;
++
++    SDL_PauseAudio(0);
++}
++
++void SDLSound::sound_stop()
++{
++    sound_on = 0;
++}
++
++/* Do any bookkeeping needed to start feeding a hungry device */
++
++HungerInfo SDLSound::HungerStart()
++{
++    std::unique_lock<std::mutex> lock(mutex_);
++
++    cond_.wait(lock, [this] { return state_ == BufferState::empty || shutdown_; });
++
++    HungerInfo info;
++
++    if(shutdown_)
++    {
++        /* No device any more: mix into a scratch buffer ("pretend"). */
++        info.buf = nullptr;
++        info.bufsize = buffersize_ ? buffersize_ : BUFSIZE;
++        info.rate = rate_;
++        info.t2 = t1;
++        info.t3 = info.t2 + info.bufsize;
++        return info;
++    }
++    state_ = BufferState::filling;
++
++    info.buf = buffer_;
++    info.bufsize = buffersize_;
++    info.rate = rate_;
++
++    info.t2 = t1;
++    info.t3 = info.t2 + buffersize_;
++
++    return info;
++}
++
++/* Assuming that the information returned by snd_get_hunger_info was
++   honored, send the samples off to the device. */
++
++void SDLSound::HungerFinish()
++{
++    t1 += buffersize_;
++
++    std::unique_lock<std::mutex> lock(mutex_);
++
++    if(state_ == BufferState::filling)
++        state_ = BufferState::full;
++    cond_.notify_all();
++}
++
++void SDLSound::sound_shutdown()
++{
++    {
++        std::lock_guard<std::mutex> lock(mutex_);
++        shutdown_ = true;
++        cond_.notify_all();
++    }
++    if(have_sound_p)
++    {
++        SDL_CloseAudio(); /* waits for a running callback, which now returns */
++        have_sound_p = false;
++    }
++}
++
++bool SDLSound::sound_silent()
++{
++    return false;
++}
++
++
++void SDLSound::audioCallback(uint8_t *buffer, int len)
++{
++    std::unique_lock<std::mutex> lock(mutex_);
++
++    /* Executor's mixer adds each channel into the buffer, so it must start
++     * out silent.  SDL 1.2 pre-filled the stream; SDL 2/3 do not, and the
++     * leftover memory came out as loud noise. */
++    memset(buffer, silence_, len);
++
++    /* Nothing playing, or shutting down: don't interrupt the emulator. */
++    if(shutdown_ || !sound_on)
++        return;
++
++    state_ = BufferState::empty;
++    buffer_ = buffer;
++    buffersize_ = len;
++
++    interrupt_generate(M68K_SOUND_PRIORITY);
++    cond_.notify_all();
++
++    /* Never block the audio thread on a busy (or finished) emulator for
++     * long: if it hasn't started mixing within 250 ms, play silence. */
++    auto ready = [this] { return state_ == BufferState::full || shutdown_; };
++    if(!cond_.wait_for(lock, std::chrono::milliseconds(250), ready))
++    {
++        if(state_ == BufferState::empty)
++        {
++            state_ = BufferState::none;
++            buffer_ = nullptr;
++            return;
++        }
++        /* It is mixing into our buffer right now; that is quick. */
++        cond_.wait(lock, ready);
++    }
++    if(shutdown_ && state_ != BufferState::full)
++    {
++        state_ = BufferState::none;
++        buffer_ = nullptr;
++        memset(buffer, silence_, len);
++        return;
++    }
++    state_ = BufferState::none;
++    buffer_ = nullptr;
++
++    /* Classic Mac sounds are mastered at full 8-bit scale; scale them down
++     * (EXECUTOR_VOLUME, 0-100, default 100) before they reach the device. */
++    if(volume_ != 256)
++        for(int i = 0; i < len; i++)
++            buffer[i] = (uint8_t)(128 + (((int)buffer[i] - 128) * volume_) / 256);
++}
++
++bool SDLSound::sound_init()
++{
++    SDL_AudioSpec spec;
++    syn68k_addr_t my_callback;
++
++    sound_on = 0; /* 1 if we are generating interrupts */
++    t1 = 0;
++
++    have_sound_p = false;
++
++    if(sound_disabled_p)
++        return false;
++
++    if(SDL_AudioInit(sdl_audio_driver_name) != 0)
++    {
++        const char *err;
++
++        err = SDL_GetError();
++        fprintf(stderr, "SDL_Init(SDL_INIT_AUDIO) failed: '%s'\n",
++                err ? err : "(nullptr)");
++        return false;
++    }
++
++    memset(&spec, 0, sizeof spec);
++
++    spec.freq = 22255;
++    spec.format = AUDIO_U8;
++    spec.channels = 1;
++    spec.samples = BUFSIZE;
++    spec.callback = [](void* userData, Uint8* buffer, int len) {
++        reinterpret_cast<SDLSound*>(userData)->audioCallback(buffer, len);
++    };
++    spec.userdata = this;
++
++    if(SDL_OpenAudio(&spec, nullptr) < 0)
++    {
++        fprintf(stderr, "SDL_OpenAudio failed '%s'\n", SDL_GetError());
++        return false;
++    }
++
++    rate_ = spec.freq;
++    silence_ = 0x80; /* AUDIO_U8 silence; SDL converts to the device format */
++    if(const char *v = getenv("EXECUTOR_VOLUME"))
++        volume_ = std::clamp(atoi(v), 0, 100) * 256 / 100;
++
++    my_callback = callback_install(sound_callback, nullptr);
++    *(GUEST<syn68k_addr_t> *)SYN68K_TO_US(M68K_SOUND_VECTOR * 4) = my_callback;
++
++    have_sound_p = true;
++
++    /* Success! */
++    return true;
++}
+diff --git a/src/config/front-ends/sdl2/sdl2sound.h b/src/config/front-ends/sdl2/sdl2sound.h
+new file mode 100644
+index 0000000..467781d
+--- /dev/null
++++ b/src/config/front-ends/sdl2/sdl2sound.h
+@@ -0,0 +1,61 @@
++#pragma once
++
++#include <sound/sounddriver.h>
++#include <mutex>
++#include <atomic>
++#include <condition_variable>
++
++#define LOGBUFSIZE 11 /* Must be between 7 and 17 decimal */
++
++/*
++   * There's what appears to be a bug in some of the SDLs out there that
++   * results in SDL choosing to use one half the number of samples that we ask
++   * for.  As such, we're going to make room for twice the amount we want and
++   * then ask for twice the amount.  If we get it, oh well, it just means
++   * more latency.
++   */
++
++#define BUFSIZE (1 << (LOGBUFSIZE + 1)) /* +1 as bug workaround */
++
++class SDLSound : public Executor::SoundDriver
++{
++public:
++    virtual bool sound_init();
++    virtual void sound_shutdown();
++    virtual bool sound_works();
++    virtual bool sound_silent();
++    virtual void sound_go();
++    virtual void sound_stop();
++    virtual Executor::HungerInfo HungerStart();
++    virtual void HungerFinish();
++
++private:
++    std::mutex mutex_;
++    std::condition_variable cond_;
++
++    enum class BufferState
++    {
++        none,
++        empty,
++        filling,
++        full,
++    };
++    BufferState state_ = BufferState::none;
++
++    std::atomic<int> sound_on{0}; /* 1 if we are generating interrupts */
++    bool have_sound_p; /* true if sound is supported */
++
++    Executor::snd_time t1;
++
++    uint8_t* buffer_;
++    size_t buffersize_;
++    int rate_;
++    uint8_t silence_ = 0x80;
++    int volume_ = 256; /* 256 = 100% */
++    bool shutdown_ = false;
++
++    void audioCallback(uint8_t *buffer, int len);
++};
++
++//extern bool sound_sdl_init (sound_driver_t *s);
++extern void ROMlib_set_sdl_audio_driver_name(const char *str);
+diff --git a/src/main.cpp b/src/main.cpp
+index 74c32a6..f00103a 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -323,7 +323,7 @@ static std::vector<std::string> parseCommandLine(int& argc, char **argv)
+ 
+     po::options_description sound("Sound");
+     sound.add_options()
+-        ("nosound", pox::inverted_bool_switch(&sound_disabled_p), "disabe sound output")
++        ("nosound", po::bool_switch(&sound_disabled_p), "disabe sound output")
+         ;
+     desc.add(sound);
+ 

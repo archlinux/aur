@@ -1,0 +1,11 @@
+*
+!.gitignore
+!PKGBUILD
+!.SRCINFO
+!LICENSE
+!README.md
+!mission-thunderbolt
+!mission-thunderbolt.desktop
+!mt-prepare.py
+!macres.py
+!executor-sdl2-sound-scaling.patch

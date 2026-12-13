@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Application
+Name=Mission: THUNDERBOLT
+GenericName=Sci-fi Roguelike
+Comment=JauntTrooper commando adventure (classic Mac OS, via Executor)
+Exec=mission-thunderbolt
+Icon=mission-thunderbolt
+Terminal=false
+Categories=Game;RolePlaying;AdventureGame;
+Keywords=jaunttrooper;roguelike;mac;executor;
+StartupWMClass=mission-thunderbolt
+SingleMainWindow=true
+Actions=Fullscreen;Setup;
+
+[Desktop Action Fullscreen]
+Name=Play Fullscreen
+Exec=mission-thunderbolt --fullscreen
+
+[Desktop Action Setup]
+Name=Re-import Game Folder…
+Exec=mission-thunderbolt --setup

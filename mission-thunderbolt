@@ -1,0 +1,133 @@
+#!/bin/bash
+# Mission: THUNDERBOLT launcher.
+#
+# Runs your own copy of the classic Mac OS game under Executor 2000 (a
+# re-implementation of the classic Mac OS Toolbox; no Apple ROM or system
+# software needed).  On first run it asks for the game folder, converts it
+# into the layout Executor reads, and installs the game's own icon.
+#
+# Everything the game writes (saved characters, preferences, scoreboard)
+# lives in ${XDG_DATA_HOME:-~/.local/share}/mission-thunderbolt.
+#
+#   mission-thunderbolt [--setup [GAME_FOLDER]] [--fullscreen|--window]
+#                       [--nosound] [--overview]
+#
+# The map starts in the game's Close-up View (large tiles); --overview
+# starts it zoomed out instead.
+#
+# Sound volume: MT_VOLUME=0..100 (default 35; the original 8-bit sounds are
+# mastered very loud).  F11 or Alt+Enter toggles fullscreen.  If the game
+# ignores a window close (e.g. on its title screen), close it again.
+
+APP=mission-thunderbolt
+TITLE="Mission: THUNDERBOLT"
+LIBDIR="${MT_LIBDIR:-/usr/lib/$APP}"
+DATA="${XDG_DATA_HOME:-$HOME/.local/share}/$APP"
+GAME="$DATA/game"
+EXEC_HOME="$DATA/executor"
+ICONS="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor"
+APPNAME="Mission THUNDERBOLT"
+
+die() {
+    if command -v kdialog >/dev/null; then kdialog --title "$TITLE" --error "$1"
+    elif command -v zenity >/dev/null; then zenity --error --title="$TITLE" --text="$1"
+    else echo "$APP: $1" >&2; fi
+    exit 1
+}
+
+ask_folder() {
+    local msg="Choose your Mission: THUNDERBOLT game folder (the one containing \"Mission THUNDERBOLT\")."
+    if command -v kdialog >/dev/null; then
+        kdialog --title "$msg" --getexistingdirectory "$HOME"
+    elif command -v zenity >/dev/null; then
+        zenity --file-selection --directory --title="$msg"
+    else
+        echo "$APP: run '$APP --setup /path/to/game-folder' first" >&2
+        return 1
+    fi
+}
+
+# Accept the game folder itself or its parent (e.g. the folder holding
+# "Mission THUNDERBOLT™" and the manual).
+find_game_dir() {
+    local d="$1" sub
+    if [ -e "$d/$APPNAME.rsrc" ]; then echo "$d"; return 0; fi
+    for sub in "$d"/*/; do
+        if [ -e "$sub$APPNAME.rsrc" ]; then echo "${sub%/}"; return 0; fi
+    done
+    return 1
+}
+
+setup() {
+    local src="$1" dir
+    [ -n "$src" ] || src="$(ask_folder)" || exit 1
+    [ -n "$src" ] || exit 1
+    dir="$(find_game_dir "$src")" ||
+        die "No Mission: THUNDERBOLT game found in:
+$src
+
+Pick the folder that contains \"$APPNAME.rsrc\"."
+    mkdir -p "$GAME" || die "Cannot create $GAME"
+    python3 -I "$LIBDIR/mt-prepare.py" "$dir" "$GAME" "$ICONS" ||
+        die "Could not convert the game files from $dir"
+    touch "$ICONS" 2>/dev/null
+    command -v gtk-update-icon-cache >/dev/null &&
+        gtk-update-icon-cache -q -t "$ICONS" 2>/dev/null
+    return 0
+}
+
+MODE=maximized
+SOUND=on
+CLOSEUP=1
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --setup)
+            shift
+            if [ -n "$1" ] && [ "${1#--}" = "$1" ]; then setup "$1"; shift; else setup ""; fi
+            continue ;;
+        --fullscreen) MODE=fullscreen ;;
+        --window) MODE=window ;;
+        --nosound) SOUND=off ;;
+        --overview) CLOSEUP=0 ;;
+        -h|--help) sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        *) ;;
+    esac
+    shift
+done
+
+[ -e "$GAME/$APPNAME" ] || setup ""
+
+# Start in Close-up View (or overview).  The game keeps its settings in
+# "Preferences" as CR-separated lines, e.g. "CloseUp-View:1,0,367,0,271".
+[ -f "$GAME/Preferences" ] &&
+    sed -i "s/CloseUp-View:[01],/CloseUp-View:$CLOSEUP,/" "$GAME/Preferences"
+
+# Executor's own state goes next to the game, not in ~/.executor.
+mkdir -p "$EXEC_HOME/Configuration" "$EXEC_HOME/System Folder" "$EXEC_HOME/images"
+# Per-application Executor settings.  Executor looks the file up by the
+# application's name.
+rm -f "$EXEC_HOME/Configuration/44447462.ecf"   # wrong name used by 1st builds
+printf '// Mission: THUNDERBOLT, written by %s on every start\nOptions = {%s};\n' \
+    "$APP" "$([ "$SOUND" = on ] && echo SoundOn || echo SoundOff)" \
+    > "$EXEC_HOME/Configuration/$APPNAME.ecf"
+
+export Configuration="$EXEC_HOME/Configuration"
+export SystemFolder="$EXEC_HOME/System Folder"
+export ExecutorDirectoryMap="$EXEC_HOME/cnidmap1"
+export MacVolumes="$EXEC_HOME/images"
+export OffsetFile="$EXEC_HOME/offset_file"
+export PrintersIni="$EXEC_HOME/printers.ini"
+export PrintDef="$EXEC_HOME/printdef.ini"
+export ScreenDumpFile="$DATA/screenshot*.tif"
+
+export EXECUTOR_WINDOW_TITLE="$TITLE"
+export EXECUTOR_WINDOW_MODE="$MODE"
+export SDL_APP_ID="$APP"              # Wayland app_id -> matches $APP.desktop
+export SDL_VIDEO_X11_WMCLASS="$APP"   # same for X11 sessions
+export SDL_APP_NAME="$TITLE"          # name shown in the volume mixer
+export SDL_AUDIO_DEVICE_APP_NAME="$TITLE"
+export EXECUTOR_VOLUME="${MT_VOLUME:-35}"
+
+cd "$GAME" || die "Game folder missing: $GAME"
+exec "$LIBDIR/executor-sdl2" --bpp 8 --size 640x480 --nodrivesearch \
+    "$APPNAME" >"$DATA/last-run.log" 2>&1
