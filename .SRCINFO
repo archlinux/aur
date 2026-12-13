@@ -1,14 +1,20 @@
 pkgbase = ffnightman-git
-	pkgdesc = Siemens filesystem extractor.
-	pkgver = 0.0.1
-	pkgrel = 4
+	pkgdesc = Filesystem extractor for Siemens phone flash dumps
+	pkgver = 0.0.2.r72.g171713f
+	pkgrel = 1
 	url = https://github.com/siemens-mobile-hacks/ffnightman
-	arch = any
+	arch = x86_64
 	license = MIT
 	makedepends = cmake
-	depends = libffshit-git
-	depends = spdlog
+	makedepends = git
 	depends = fmt
+	depends = glibc
+	depends = libffshit-git
+	depends = libgcc
+	depends = libstdc++
+	depends = spdlog
+	provides = ffnightman=0.0.2.r72.g171713f
+	conflicts = ffnightman
 	source = git+https://github.com/siemens-mobile-hacks/ffnightman
 	sha256sums = SKIP
 
