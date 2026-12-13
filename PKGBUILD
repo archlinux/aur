@@ -64,7 +64,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX='/usr' \
     -DSYSTEMD_SERVICE_INSTALL_DIR='/usr/lib/systemd/system' \
     -DWITH_QT6=ON -DVEYON_DEBUG=ON \
-    -Wno-dev
+    -Wno-author
   cmake --build build
 }
 
