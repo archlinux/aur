@@ -3,7 +3,7 @@
 pkgname=rhythmbox-album-shuffle
 _foldername=albumshuffle
 pkgver=2.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Continuous album shuffle plugin for Rhythmbox"
 arch=('x86_64')
 url="https://github.com/username227/Rhythmbox-Album-Shuffle"
@@ -17,4 +17,5 @@ package() {
     install -Dm644 $_foldername/$_foldername.py -t "${pkgdir}/usr/lib/rhythmbox/plugins/$_foldername"
     install -Dm644 $_foldername/$_foldername.plugin -t "${pkgdir}/usr/lib/rhythmbox/plugins/$_foldername"
     install -Dm644 $_foldername/album-shuffle.svg -t "$pkgdir/usr/lib/rhythmbox/plugins/$_foldername"
+    install -Dm644 $_foldername/groupdeck.py -t "$pkgdir/usr/lib/rhythmbox/plugins/$_foldername"
 }
