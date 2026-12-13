@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=cbaf
-_pkgver=1.30.0
+_pkgver=1.36.0
 pkgname=r-${_pkgname,,}
-pkgver=1.30.0
+pkgver=1.36.0
 pkgrel=1
 pkgdesc='Automated functions for comparing various omic data from cbioportal.org'
 arch=('any')
@@ -17,6 +17,7 @@ depends=(
   r-gplots
   r-openxlsx
   r-rcolorbrewer
+  r-zip
 )
 optdepends=(
   r-biocstyle
@@ -24,7 +25,7 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('08dd9ee4e848c87bd2f07fa99b750274b88ddaaf1d0c467170d1214d2fdab4e1')
+sha256sums=('22d316d11ee94c9af29620d5389625a936746fa247518faaabc65e114415efe2')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
