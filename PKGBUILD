@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=greenmask-bin
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc='PostgreSQL dump, anonymization and restore tool (prebuilt)'
 arch=('x86_64' 'aarch64' 'armv7h' 'armv6h' 'riscv64' 'powerpc64le')
@@ -17,12 +17,12 @@ source_armv7h=("greenmask-${pkgver}-armv7.tar.gz::${_release}/greenmask-linux-ar
 source_armv6h=("greenmask-${pkgver}-armv6.tar.gz::${_release}/greenmask-linux-armv6.tar.gz")
 source_riscv64=("greenmask-${pkgver}-riscv64.tar.gz::${_release}/greenmask-linux-riscv64.tar.gz")
 source_powerpc64le=("greenmask-${pkgver}-ppc64le.tar.gz::${_release}/greenmask-linux-ppc64le.tar.gz")
-sha256sums_x86_64=('d19d48adb5c217a2d1b60a1cf09b6a92b04e431a67f27a043ef41cc5e25d685c')
-sha256sums_aarch64=('388378c698bbc99f3ec55edecdef1492eb9f7b60d603233f6a18090d1fef4a4f')
-sha256sums_armv7h=('482809ad08eeb437d9135e7dcdca38d6199b932f545a50cacbf28e463b6403d3')
-sha256sums_armv6h=('f66e80d0c61f3419d9af35384c4b7c821fe86081cafec5c3d3804418b7011183')
-sha256sums_riscv64=('43951e99fff577e38a48149a296df3172914b2e55164af3d64ed711eb9b81afd')
-sha256sums_powerpc64le=('105b72486126490f11fa3f8b1b5322c3a524e5e64f10a515c5c94fe04dc4f611')
+sha256sums_x86_64=('99cb64d6f42f897eee54b7c4a8251bd32e2d1201615152f8acf38e3b52640ed7')
+sha256sums_aarch64=('e8a9ea709d27ef762dcdfff3d25bb1559979148fd2649e7a2c9caffe7b6a79d2')
+sha256sums_armv7h=('895dff855f4150fb5357317cc7cbdd6010d834674cae022eed4eed7786b5e250')
+sha256sums_armv6h=('e69cdf6201c65838f1491eda4f5eb38547fd4db69b882a40701707059308e2e6')
+sha256sums_riscv64=('4bda7f3ea7dc5ecd3139c10a8792ea2d3e553697937ac22a9de9a6e26cf9d07a')
+sha256sums_powerpc64le=('2b508193ca611ae1d62075dc32402b99df9b9a56220f47657958edba124c7f7c')
 
 build() {
   for shell in bash fish zsh; do
