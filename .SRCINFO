@@ -1,6 +1,6 @@
 pkgbase = cartero-git
 	pkgdesc = Make HTTP requests and test APIs
-	pkgver = v25.0.r1.9f2ee16
+	pkgver = v26.0.r103.25c3a46
 	pkgrel = 1
 	url = https://cartero.danirod.es
 	arch = x86_64

@@ -1,6 +1,6 @@
 # Maintainer: Dani Rodríguez <dani@danirod.es>
 pkgname=cartero-git
-pkgver=v25.0.r1.9f2ee16
+pkgver=v26.0.r103.25c3a46
 pkgrel=1
 pkgdesc="Make HTTP requests and test APIs"
 arch=('x86_64')
@@ -33,5 +33,5 @@ check() {
 }
 
 package() {
-	meson install -C build --destdir "$pkgdir"
+	meson install -C build --no-rebuild --destdir "$pkgdir"
 }
