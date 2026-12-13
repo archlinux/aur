@@ -8,7 +8,7 @@
 
 _pack=audio
 pkgname=octave-$_pack
-pkgver=2.0.12
+pkgver=2.0.13
 pkgrel=1
 pkgdesc="Audio recording, processing and playing tools."
 arch=(any)
@@ -24,7 +24,7 @@ install=$pkgname.install
 _archive=$_pack-$pkgver.tar.gz
 source=("https://github.com/gnu-octave/$pkgname/releases/download/release-$pkgver/$_archive")
 noextract=("$_archive")
-b2sums=('dd89d4d2e80b56725514f205a48959699c147991543c4741245632fda6781eea1020b81cfd9c3f01a7fa73ded877ce40cffa08f19ebd9f7c5e143be26aa600c0')
+b2sums=('6269d5294d5c8d36d21894b2e6047ea20812d1060180263f2da050eb392a5b8d4aad07bd44e257ea12f7288f015c699bf0a99e57731c75f7375c3304f3ca8b91')
 
 _octave_run() {
 	octave --no-history --no-init-file --no-window-system -q -f --eval "$*"
