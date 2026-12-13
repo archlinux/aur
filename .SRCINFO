@@ -1,6 +1,6 @@
 pkgbase = openixcli-bin
 	pkgdesc = Open Source CLI Tools for Flash Allwinner Firmware to Devices
-	pkgver = 0.2.4
+	pkgver = 0.2.5
 	pkgrel = 1
 	url = https://github.com/YuzukiTsuru/OpenixCLI
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = openixcli-bin
 	conflicts = openixcli
 	options = !strip
 	options = !debug
-	source = https://github.com/YuzukiTsuru/OpenixCLI/releases/download/v0.2.4/openixcli-v0.2.4-x86_64-unknown-linux-gnu.deb
-	sha256sums = d54c2dba54ea915e27e8e368060700ef8d7be7e77bfe34051352751fd225078a
+	source = https://github.com/YuzukiTsuru/OpenixCLI/releases/download/v0.2.5/openixcli-v0.2.5-x86_64-unknown-linux-gnu.deb
+	sha256sums = ce70ff611eee808b07ce4b98d0a50256570dff5963fee42106a78c0321c31805
 
 pkgname = openixcli-bin
