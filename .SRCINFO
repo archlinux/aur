@@ -1,6 +1,6 @@
 pkgbase = mavernix
 	pkgdesc = A lightweight Wayland desktop session with a classic look
-	pkgver = 0.8.0
+	pkgver = 0.8.1
 	pkgrel = 1
 	url = https://github.com/Mavernix/mavernix
 	arch = x86_64
@@ -55,7 +55,7 @@ pkgbase = mavernix
 	optdepends = hwdata: the graphics card's name in About This Computer
 	optdepends = xdg-desktop-portal-gtk: file choosers for sandboxed programs
 	optdepends = xdg-desktop-portal-wlr: screen sharing
-	source = mavernix-0.8.0.tar.gz::https://github.com/Mavernix/mavernix/archive/refs/tags/v0.8.0.tar.gz
-	sha256sums = e738c9d40de1f9db18bc8a4578449fdb94609b7e99231fe5a196bb4e4358f035
+	source = mavernix-0.8.1.tar.gz::https://github.com/Mavernix/mavernix/archive/refs/tags/v0.8.1.tar.gz
+	sha256sums = 4b9596a532a8b28138c2e9befdcaf3c34a210d0d64308db552bf70b56c1ad32c
 
 pkgname = mavernix
