@@ -1,7 +1,7 @@
 # Maintainer: Eli Fereira <eli@fereira.net>
 
 pkgname=colibri-social
-pkgver=0.8.3
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Call, chat, and hang out on a platform built for you!"
 url="https://github.com/colibri-social/colibri.social"
@@ -27,6 +27,7 @@ depends=(
   'libpipewire'
   'libdrm'
   'mesa'
+  'libglvnd'
   'libxkbcommon'
   'libxcomposite'
   'libxdamage'
@@ -41,7 +42,7 @@ makedepends=(
 source=(
   "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('af5105f1329a213082bce914fde68f5977da6c80120cd44fe712bda42005573a')
+sha256sums=('83af1a971affec157a9d9a1e56756ae6b5b4a884b0fd089c7179387713173327')
 
 _srcdir="colibri.social-${pkgver}"
 
@@ -72,8 +73,6 @@ import { join } from "node:path";
 const release = "src-tauri/target/release";
 const names = [
   "libcef.so",
-  "libEGL.so",
-  "libGLESv2.so",
   "libvk_swiftshader.so",
   "libvulkan.so.1",
   "vk_swiftshader_icd.json",
