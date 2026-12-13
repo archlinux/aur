@@ -1,0 +1,22 @@
+pkgbase = expert-lsp-bin
+	pkgdesc = Official Elixir language server (release binary)
+	pkgver = 0.2.6
+	pkgrel = 1
+	url = https://github.com/expert-lsp/expert
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	optdepends = elixir: compiles the project Expert indexes
+	optdepends = erlang-sasl: Expert project nodes fail to start without it
+	provides = expert
+	conflicts = expert
+	conflicts = expert-git
+	options = !strip
+	source = expert-lsp-bin-0.2.6-LICENSE::https://raw.githubusercontent.com/expert-lsp/expert/v0.2.6/LICENSE
+	sha256sums = a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9
+	source_x86_64 = expert-lsp-bin-0.2.6-x86_64::https://github.com/expert-lsp/expert/releases/download/v0.2.6/expert_linux_amd64
+	sha256sums_x86_64 = e06c0c4b482582150475413cc2bd0a1bb3f2f1ec7b9a19cdda560d7b35f5e559
+	source_aarch64 = expert-lsp-bin-0.2.6-aarch64::https://github.com/expert-lsp/expert/releases/download/v0.2.6/expert_linux_arm64
+	sha256sums_aarch64 = 862a89d360bbb158d0e4454f1c46ca95496ce586a54b53eeae313826bb2a5f6f
+
+pkgname = expert-lsp-bin
