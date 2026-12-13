@@ -1,7 +1,7 @@
 # Maintainer: hiruocha <hiruocha[at]outlook[dot]com>
 
 pkgname=nipaplay-reload
-pkgver=1.11.12
+pkgver=1.11.13
 pkgrel=1
 pkgdesc="A cross platform danmaku video player"
 arch=('x86_64')
@@ -40,7 +40,7 @@ makedepends=('clang'
              'meson'
              'vulkan-headers')
 source=("git+https://github.com/AimesSoft/NipaPlay-Reload.git#tag=v$pkgver"
-        "Erika::git+https://github.com/AimesSoft/liberika.git#tag=v0.3.8"
+        "Erika::git+https://github.com/AimesSoft/liberika.git#tag=v0.3.9"
         "git+https://github.com/AimesSoft/media-kit.git"
         "git+https://github.com/AimesSoft/libmpv-darwin-build.git"
         "git+https://github.com/AimesSoft/mpv.git"
@@ -48,8 +48,8 @@ source=("git+https://github.com/AimesSoft/NipaPlay-Reload.git#tag=v$pkgver"
         "libass-0.17.5.tar.xz::https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.xz"
         "fix-dart-path.patch"
 	"use-system-cargo.patch")
-sha256sums=('6851d0aaeb5eeb21c2160aa2cc87c1ce533bedefe8d8f2cfead3e49e39b2c00c'
-            '7020fbc4a00bb28380a00446e836f64146af81f2c9eff1ba5f66cd7d5dcea95c'
+sha256sums=('1460d9d6de00efa33e8cf51b2cb3c65f03b0982dae2add4491bd235a7deb8078'
+            '9c7cc2cf7e930600c0417c22a08dc51eae7d2b91c19b905962232e00edc7e103'
             'SKIP'
             'SKIP'
             'SKIP'
