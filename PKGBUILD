@@ -1,7 +1,7 @@
 # Maintainer: bitcoinlizard <bitcoinlizard at fastmail dot com>
 
 pkgname=ride-the-lightning
-pkgver=0.15.16
+pkgver=0.15.18
 pkgrel=1
 pkgdesc="RTL is a full function, device agnostic, web user interface to help manage lightning node operations."
 arch=(any)
@@ -20,7 +20,7 @@ source=("https://github.com/Ride-The-Lightning/RTL/archive/refs/tags/v${pkgver}.
 	"RTL.tmpfiles")
 
 #noextract=("v${pkgver}.tar.gz")
-sha256sums=('6954337b3e43134523675076bc1bdc945f17aa7b6eba95ce50f6b04c54735b5a'
+sha256sums=('7475b836566f38408cf1aefe760859830d3bf07b0d3a665f5bc91fe05bfc2d75'
             'SKIP'
             '8018bd40de57b45b282943c27887d3eba35e3b0bae26a5a4f6b833b3aff66a7e'
             '0898aaf7835abde7680b17b4dc9969ae4d1d3e173328e49c57617bd3e3fa0b95'
