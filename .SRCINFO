@@ -1,12 +1,13 @@
 pkgbase = rgx-search-bin
 	pkgdesc = Ripgrep-compatible search inside PDFs, Office documents, archives, 3D models, LLM checkpoints, databases and e-mail (binary release)
 	pkgver = 0.3.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/danalec/rgx
 	arch = x86_64
 	license = Apache-2.0
 	depends = glibc
 	depends = gcc-libs
+	provides = rgx
 	conflicts = rgx-search-v2-bin
 	conflicts = rgx-search-avx2-bin
 	conflicts = rgx-search-v4-bin
