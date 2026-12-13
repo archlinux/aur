@@ -1,6 +1,6 @@
 pkgbase = colibri-social-bin
 	pkgdesc = Call, chat, and hang out on a platform built for you!
-	pkgver = 0.8.3
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/colibri-social/colibri.social
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = colibri-social-bin
 	depends = alsa-lib
 	conflicts = colibri-social
 	conflicts = colibri-social-beta
-	source = colibri-social-bin-0.8.3.tar.gz::https://github.com/colibri-social/colibri.social/releases/download/v0.8.3/Colibri.Social_0.8.3_amd64.deb
-	source = LICENSE_0.8.3::https://raw.githubusercontent.com/colibri-social/colibri.social/refs/tags/v0.8.3/LICENSE
-	sha256sums = 2987e9aad47701c8c0433379bd6edd04c6b7663640fde749723533cb7f0a7336
+	source = colibri-social-bin-0.9.0.tar.gz::https://github.com/colibri-social/colibri.social/releases/download/v0.9.0/Colibri.Social_0.9.0_amd64.deb
+	source = LICENSE_0.9.0::https://raw.githubusercontent.com/colibri-social/colibri.social/refs/tags/v0.9.0/LICENSE
+	sha256sums = e4367f9eca53217b73bae88008aa7850e7a5cb3eb9f1093b60e280ff5b7d3c13
 	sha256sums = SKIP
 
 pkgname = colibri-social-bin
