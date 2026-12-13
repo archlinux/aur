@@ -2,7 +2,7 @@
 # Maintainer: Cosmic Predator <cosmicpredator@proton.me>
 
 pkgname='chibi-cli-bin'
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc='Chibi for AniList, an agent ready anime and manga tracker CLI.'
 url='https://chibi-cli.pages.dev/'
@@ -13,11 +13,12 @@ conflicts=('chibi' 'chibi-cli-git')
 depends=('glibc')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/CosmicPredator/chibi-cli/releases/download/v${pkgver}/chibi_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('cdfc2d8a20814b575949d47321d632ad5f0a7f1df418f74e50ea0e64cbd48d94')
+sha256sums_aarch64=('9bb93ac325d4de41c259e477c76221032a69e037249c91c9dbed28631609251c')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/CosmicPredator/chibi-cli/releases/download/v${pkgver}/chibi_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('455b463632329e3fe84563e60d0597ceba1485fefbcfb6d52227a2c9c6f264c9')
+sha256sums_x86_64=('02d8e5713346173517319bb46e90988d95c6aee93260ffa669473015f767ae62')
 
 package() {
   install -Dm755 "./chibi" "${pkgdir}/usr/bin/chibi"
+  install -Dm644 "./man/chibi.1" "${pkgdir}/usr/share/man/man1/chibi.1"
 }
