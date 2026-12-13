@@ -19,10 +19,11 @@ makedepends=(
 _commit="12702d51d9758687726bc4056729aeb58fbbf717"
 _officialbuildid="20261016.1"
 # Arcade from dotnet-eng with dotnet-build-deps-10.0-bin (Microsoft's .NET, e.g. on Arch Linux ARM):
-# the .NET 10 servicing one the VMR builds .NET with (global.json of dotnet/dotnet v10.0.114).
+# the .NET 10 servicing one the VMR builds the release of dotnet-build-deps-10.0 with (global.json of
+# dotnet/dotnet at its tag); with dotnet-build-deps-10.0, the source-built artifacts' (prepare()).
 # Upstream's (a 12.0 beta) targets an unreleased .NET SDK and won't load on the released one
 # (MSB4062, Microsoft.Build.Framework.IMultiThreadableTask). It also sets the version of XliffTasks.
-_servicingarcadever="10.0.0-beta.26422.108"
+_servicingarcadever="10.0.0-beta.26529.108"
 # The packages of the release, apart from System.ServiceModel.Federation, which needs
 # Microsoft.IdentityModel (not packaged from source yet). dotnet-svcutil is released on its own.
 _packages=(
