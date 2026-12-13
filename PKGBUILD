@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=Rcpi
-_pkgver=1.48.0
+_pkgver=1.50.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -25,8 +25,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('399ff0c8f417481cafd22e47ca3423ab')
-b2sums=('f49ed946b742142ca1e3fd4127a85c9c732ec7135dfeee7da9aecf0ee8d0b95f8d1c15fed196f03192dec3adcd39a91af7bed29006884e9e581fe569e817ab1f')
+md5sums=('e410613faca955d04b8ba65f2338d564')
+b2sums=('a279402cd2a8d04d40326e452fef70d2c0517e9ed01a3eb99719b16c40c1aa1b4056462fc8b40752959faa81679755c83e246737cd20d8e106b0a276d5f3c65f')
 
 build() {
   mkdir build
