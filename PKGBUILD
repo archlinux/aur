@@ -16,7 +16,7 @@
 
 pkgname=kettu-appimage-bin
 pkgver=0.1.65
-pkgrel=1
+pkgrel=2
 pkgdesc='Desktop workbench for terminal coding agents, side by side (official Linux AppImage)'
 arch=('x86_64' 'aarch64')
 url='https://www.kettu.sh/'
@@ -119,8 +119,11 @@ prepare() {
     return 1
   fi
 
-  # Upstream ships some directories 0700, which breaks non-root use.
-  find "${_appdir}/resources" -type d -perm 700 -exec chmod 755 {} +
+  # The squashfs carries directories as 0700 (including the root), so a normal
+  # user cannot traverse /usr/lib/kettu at all. GLib then refuses to load the
+  # desktop entry because its Exec target is not executable, and GNOME never
+  # lists the app. Normalize the whole tree, keeping existing exec bits.
+  chmod -R a+rX "${_appdir}"
 
   # AppRun only exists to mount the image and to add --no-sandbox because a
   # setuid helper cannot work from the FUSE mount; this package installs the
@@ -140,6 +143,8 @@ package() {
   install -dm755 "${pkgdir}/usr/lib/kettu" "${pkgdir}/usr/bin" \
     "${pkgdir}/usr/share/applications"
   cp -a "${_appdir}/." "${pkgdir}/usr/lib/kettu/"
+  # Keep the install root traversable even if cp -a restored upstream's mode.
+  chmod 755 "${pkgdir}/usr/lib/kettu"
   rm -f "${pkgdir}/usr/lib/kettu/AppRun" "${pkgdir}/usr/lib/kettu/.DirIcon"
 
   ln -s /usr/lib/kettu/kettu "${pkgdir}/usr/bin/kettu"
