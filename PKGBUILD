@@ -1,34 +1,31 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=decontX
-_pkgver=1.6.0
+_pkgver=1.12.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
-pkgdesc="Decontamination of single cell genomics data"
+pkgdesc="Decontamination of Single Cell Genomics Data"
 arch=(x86_64)
 url="https://bioconductor.org/packages/$_pkgname"
 license=('MIT')
 depends=(
-  onetbb
-  r-celda
   r-dbscan
   r-delayedarray
   r-ggplot2
   r-mcmcprecision
   r-patchwork
-  r-plyr
   r-rcpp
   r-rcppparallel
-  r-reshape2
   r-rstan
   r-rstantools
   r-s4vectors
-  r-scater
-  r-seurat
+  r-scrapper
+  r-seuratobject
   r-singlecellexperiment
   r-summarizedexperiment
   r-withr
+  onetbb
 )
 makedepends=(
   r-bh
@@ -40,17 +37,19 @@ checkdepends=(
 )
 optdepends=(
   r-biocstyle
-  r-dplyr
+  r-covr
   r-knitr
   r-rmarkdown
+  r-scater
   r-scran
+  r-seurat
   r-singlecellmultimodal
   r-tenxpbmcdata
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('3e8bb59b59d977702d9acdcbee2c522a')
-b2sums=('7ea57919917777c334ae6eab818254fd96dcd774f51ef70c3886873032ccc65e2c218c1f40d8ef51a9f35e684bc7c56c8ce98b72f8cc222fb8137de576446a39')
+md5sums=('9b89706cefd7bf24b3674c31b1f57498')
+b2sums=('cc56d2740f4c61e7c1b83878805e1875309153bc2372e9a2121b8cb07abb68d328ef28983966baa1e677fcf1793ce296a9fc3d0a1ed8a80314a7f2a0b21ed0ad')
 
 build() {
   mkdir build
