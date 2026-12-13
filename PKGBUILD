@@ -11,7 +11,7 @@ pkgdesc="The Ground Gives Way, a freeware coffeebreak roguelike by BtS, run unde
 arch=('x86_64')
 url="https://www.thegroundgivesway.com/"
 license=('LicenseRef-freeware')
-depends=('wine')
+depends=('wine' 'xorg-xprop' 'ttf-liberation')
 # The official download link for v2.6 (TGGW-v2_6.zip) from the game's download page.
 source=("TGGW-v${pkgver/./_}.zip::https://www.thegroundgivesway.com/?ddownload=3016"
         'tggw.sh'
@@ -19,7 +19,7 @@ source=("TGGW-v${pkgver/./_}.zip::https://www.thegroundgivesway.com/?ddownload=3
         'tggw.svg')
 noextract=("TGGW-v${pkgver/./_}.zip")
 sha256sums=('e8b6f65dd717dd172a67be7e612e7e8e253d1f684119c7d8c60ad6d06c7575e0'
-            'c24b9053207efdcfe4a534f7ab9f2448870ee20591b4e3eab793b1d2d0e82f65'
+            '047ae99d19e95aaa5aaa3490ea01cc5d8564754045f4105dafedf52bb86cde14'
             '67facc2bf76235192099dbdbae699521247b37c3f3a39cb4b05ea26c86d5c56b'
             'fcc806664a26381e9bd6737d5448dc3342e394b82d9ddc12afa1a21cbaa671fa')
 
