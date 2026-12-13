@@ -1,17 +1,17 @@
 # Maintainer: Tripod Networks Inc. <support@tripod.sh>
 pkgbase=tripod
 pkgname=(tripod tripod-app)
-pkgver=0.0.2
+pkgver=0.0.3
 pkgrel=1
 arch=(x86_64 aarch64)
 license=('LicenseRef-proprietary')
 options=(!strip !debug)
 source=(tripodd.service sh.tripod.app.desktop)
 sha256sums=('023af59154959b8f3f87303c2d26b7137ac18ecc12ea919be9d35fb6fd3654fe' '707c4732751f6d19b75572d021a6ce9b7ec571ab530488c9851341f82c169cac')
-source_x86_64=('https://storage.googleapis.com/tripod-client/releases/0.0.2/tripod-0.0.2-linux-amd64.tar.gz')
-sha256sums_x86_64=('d48e1c73d426e967e37ab6ae932026ec6691f55fb24242b5ee47dc4fb21ce63f')
-source_aarch64=('https://storage.googleapis.com/tripod-client/releases/0.0.2/tripod-0.0.2-linux-arm64.tar.gz')
-sha256sums_aarch64=('14c0cc623b36bc3a7590d79e1213f09abef1c698f7884f3ef47cfc407547311a')
+source_x86_64=('https://storage.googleapis.com/tripod-client/releases/0.0.3/tripod-0.0.3-linux-amd64.tar.gz')
+sha256sums_x86_64=('d3a7d6d16c4471989d6dddccd214937242816274f35c164c0381855a2d9f8a9c')
+source_aarch64=('https://storage.googleapis.com/tripod-client/releases/0.0.3/tripod-0.0.3-linux-arm64.tar.gz')
+sha256sums_aarch64=('9cac64804708955c0c9ca89296c9cbaefbc2c83cb701358e351bbb33f9162a1e')
 
 _tarball_top() {
 	case "$CARCH" in
