@@ -1,6 +1,6 @@
 pkgbase = yosys-nightly
 	pkgdesc = Yosys Open SYnthesis Suite, A framework for RTL synthesis
-	pkgver = 20261212_v0.71_243_gf67048a5f
+	pkgver = 20261213_v0.71_243_gf67048a5f
 	pkgrel = 1
 	epoch = 1
 	url = https://yosyshq.net/yosys/
