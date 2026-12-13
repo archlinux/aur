@@ -1,4 +1,4 @@
-# Maintainer: edombek <edombek at yandex dot com>
+# Maintainer: edombek <edombek@yandex.ru>
 
 pkgname=shellrs
 pkgver=0.1.23
@@ -7,9 +7,12 @@ pkgdesc="High-performance native SSH client in Rust, GPU-rendered with GPUI"
 arch=('x86_64' 'aarch64')
 url="https://github.com/since2006/shell-rs"
 license=('GPL-3.0-only')
-depends=('gcc-libs' 'fontconfig' 'freetype2' 'libxkbcommon' 'libxkbcommon-x11'
-         'wayland' 'libxcb' 'dbus' 'openssl' 'vulkan-icd-loader'
-         'hicolor-icon-theme' 'xdg-utils')
+# Runtime libraries verified against the built binary (ldd): the font stack
+# (fontdb/zed-font-kit) and TLS (rustls/aws-lc) are pure Rust, D-Bus is
+# spoken over a socket, and the Vulkan loader is opened at runtime by wgpu.
+depends=('gcc-libs' 'libxau' 'libxdmcp' 'libxcb' 'libxkbcommon'
+         'libxkbcommon-x11' 'vulkan-icd-loader' 'hicolor-icon-theme'
+         'xdg-utils')
 makedepends=('base-devel' 'rust' 'cmake' 'clang' 'pkgconf' 'vulkan-headers' 'git')
 optdepends=('gnome-keyring: store passwords in the system keyring (Secret Service)'
             'keepassxc: alternative Secret Service provider for the keyring')
@@ -18,6 +21,13 @@ sha256sums=('2e3f2b3c49667e25119f0649b1c9076577b0cd7df68c48a5d165a0d0aa12653f')
 
 build() {
   cd "$srcdir/shell-rs-$pkgver"
+  # Arch's default CFLAGS/CXXFLAGS include -flto=auto. The C code compiled by
+  # the build scripts (cc-rs and cmake: AWS-LC, SQLite, tree-sitter grammars)
+  # would become GCC LTO IR objects, which the final rust-lld link cannot
+  # resolve (undefined aws_lc_* symbols). A trailing -fno-lto wins over
+  # -flto=auto and keeps the objects native.
+  export CFLAGS="$CFLAGS -fno-lto"
+  export CXXFLAGS="$CXXFLAGS -fno-lto"
   # SHELLRS_UPDATE_CHANNEL is intentionally unset: the built-in updater
   # stays off and pacman manages updates. The commit is stamped so bug
   # reports can say exactly what was built.
