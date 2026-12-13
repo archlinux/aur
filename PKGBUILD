@@ -1,8 +1,8 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from Gemini 3 Flash.
+# Created with assistance from Hy4 flash.
 
 pkgname=tun2proxy
-pkgver=0.8.7
+pkgver=0.8.8
 pkgrel=1
 pkgdesc="Tunnel (TUN) interface for SOCKS and HTTP proxies"
 url='https://github.com/tun2proxy/tun2proxy'
@@ -12,7 +12,7 @@ depends=('glibc' 'gcc-libs')
 makedepends=(cargo)
 options=('!debug')
 source=("https://github.com/tun2proxy/${pkgname}/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('6264bdd7fbede43fb74fa1f0c3eb19d3f5b5ba4628ba8efedaf3ba2d3eaae622')
+sha256sums=('1e65ba775f9136ccae0836f956a973f50179014865c8e9517b902d9a78f863f3')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
