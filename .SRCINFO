@@ -1,6 +1,6 @@
 pkgbase = ungoogled-chromium-widevine-bin
 	pkgdesc = A lightweight approach to removing Google web service dependency (with Widevine)
-	pkgver = 158.0.8127.88
+	pkgver = 159.0.8154.58
 	pkgrel = 1
 	url = https://github.com/ungoogled-software/ungoogled-chromium
 	arch = x86_64
@@ -63,15 +63,15 @@ pkgbase = ungoogled-chromium-widevine-bin
 	optdepends = qt6-base: Qt support
 	optdepends = org.freedesktop.secrets: password storage backend on GNOME, KDE and Xfce
 	optdepends = upower: Battery Status API support
-	provides = chromium=158.0.8127.88
-	provides = chromedriver=158.0.8127.88
+	provides = chromium=159.0.8154.58
+	provides = chromedriver=159.0.8154.58
 	conflicts = chromium
 	conflicts = chromedriver
-	noextract = google-chrome-stable_158.0.8127.88-1_amd64.deb
+	noextract = google-chrome-stable_159.0.8154.58-1_amd64.deb
 	options = !strip
-	source = ungoogled-chromium-158.0.8127.88-1-x86_64.pkg.tar.zst::https://github.com/ungoogled-software/ungoogled-chromium-archlinux/releases/download/158.0.8127.88-1/ungoogled-chromium-158.0.8127.88-1-x86_64.pkg.tar.zst
-	source = google-chrome-stable_158.0.8127.88-1_amd64.deb::https://dl.google.com/linux/deb/pool/main/g/google-chrome-stable/google-chrome-stable_158.0.8127.88-1_amd64.deb
-	sha256sums = 6c2383b7d34a26a5b9e091a8d26973ddb0bda00c02b50ca9fb1ef0d89272db59
-	sha256sums = a656b2db00a8cb7f13a1d754f6aad91f84014906452c6dfb7f3ead93035da03b
+	source = ungoogled-chromium-159.0.8154.58-1-x86_64.pkg.tar.zst::https://github.com/ungoogled-software/ungoogled-chromium-archlinux/releases/download/159.0.8154.58-1/ungoogled-chromium-159.0.8154.58-1-x86_64.pkg.tar.zst
+	source = google-chrome-stable_159.0.8154.58-1_amd64.deb::https://dl.google.com/linux/deb/pool/main/g/google-chrome-stable/google-chrome-stable_159.0.8154.58-1_amd64.deb
+	sha256sums = 2569bc9c417134d4d540ef798b77ddbc3ea751a98f865191bd080288e0f71451
+	sha256sums = 5ab9d93f3a84a2b1d9b5f40ef0561a5f67a242c073988054654f97ba2fa98e9a
 
 pkgname = ungoogled-chromium-widevine-bin

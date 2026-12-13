@@ -1,7 +1,7 @@
 # Maintainer: Ahmet Arda Kavakcı <ahmetardakavakci@gmail.com>
 
 pkgname=ungoogled-chromium-widevine-bin
-pkgver=158.0.8127.88
+pkgver=159.0.8154.58
 pkgrel=1
 _upstream_rel=1
 pkgdesc="A lightweight approach to removing Google web service dependency (with Widevine)"
@@ -78,8 +78,8 @@ source=(
   "google-chrome-stable_${pkgver}-1_amd64.deb::https://dl.google.com/linux/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${pkgver}-1_amd64.deb"
 )
 noextract=("google-chrome-stable_${pkgver}-1_amd64.deb")
-sha256sums=('6c2383b7d34a26a5b9e091a8d26973ddb0bda00c02b50ca9fb1ef0d89272db59'
-            'a656b2db00a8cb7f13a1d754f6aad91f84014906452c6dfb7f3ead93035da03b')
+sha256sums=('2569bc9c417134d4d540ef798b77ddbc3ea751a98f865191bd080288e0f71451'
+            '5ab9d93f3a84a2b1d9b5f40ef0561a5f67a242c073988054654f97ba2fa98e9a')
 
 prepare() {
   mkdir -p "$srcdir/chrome_extract"
