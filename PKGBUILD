@@ -89,6 +89,7 @@ package() {
   install -Dm755 "target/release/waft-overview" "$pkgdir/usr/bin/waft-overview"
   install -Dm755 "target/release/waft-settings" "$pkgdir/usr/bin/waft-settings"
   install -Dm755 "target/release/waft-launcher" "$pkgdir/usr/bin/waft-launcher"
+  install -Dm755 "target/release/waft-activity-viewer" "$pkgdir/usr/bin/waft-activity-viewer"
 
   local b
   for b in "${_plugin_bins[@]}"; do
@@ -101,5 +102,7 @@ package() {
     "$pkgdir/usr/lib/systemd/user/waft.service"
   install -Dm644 "data/waft-settings.desktop" \
     "$pkgdir/usr/share/applications/waft-settings.desktop"
+  install -Dm644 "data/waft-activity-viewer.desktop" \
+    "$pkgdir/usr/share/applications/waft-activity-viewer.desktop"
   install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
