@@ -1,0 +1,17 @@
+pkgbase = tarpi
+	pkgdesc = Roleplay from the command line (character-card terminal chat client)
+	pkgver = 0.10.2
+	pkgrel = 1
+	url = https://github.com/qxb3/tarpi
+	arch = x86_64
+	arch = aarch64
+	arch = armv7h
+	license = MIT
+	makedepends = cargo
+	depends = glibc
+	depends = gcc-libs
+	conflicts = tarpi-bin
+	source = tarpi-0.10.2.tar.gz::https://github.com/qxb3/tarpi/archive/refs/tags/v0.10.2.tar.gz
+	sha256sums = 59dd6762a008dd11260a8f8a509407867d289b753e1d77cb7cbf161848a185e7
+
+pkgname = tarpi
