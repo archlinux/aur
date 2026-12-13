@@ -7,11 +7,11 @@
 # All credit for the game goes to Shawn Overcash, and for the fixes and
 # changes to palparepa.
 #
-# The game installs as decker-overcash (binary, data and config folders),
-# because "decker" on the AUR is a different program.
+# The game installs as "decker" (/usr/bin/decker), so it conflicts with the
+# AUR's decker / decker-bin, a different program of the same name.
 
 pkgname=decker-linux
-pkgver=1.12
+pkgver=1.12.1
 pkgrel=1
 pkgdesc="Shawn Overcash's cyberpunk hacking RPG Decker, native port with palparepa's fixes and changes"
 url='https://github.com/BurekOne/decker-linux'
@@ -19,10 +19,10 @@ arch=('x86_64' 'aarch64')
 license=('GPL-3.0-or-later')
 depends=('sdl2' 'sdl2_ttf' 'sdl2_mixer' 'fontconfig' 'ttf-liberation' 'xdg-utils' 'gcc-libs' 'glibc')
 makedepends=('python')
-conflicts=('decker-overcash')
+conflicts=('decker' 'decker-overcash')
 replaces=('decker-overcash')
 source=("decker-linux-$pkgver.tar.gz::https://github.com/BurekOne/decker-linux/releases/download/v$pkgver/decker-linux-$pkgver.tar.gz")
-sha256sums=('e7a3bec4c811e6da1483f1c576cee9b5af467d90472416597fb2ffa2462119ac')
+sha256sums=('ac1b0ceb30dd2704b777bcbcde90ef169e7aff2909e303c93a1b9f11497727ad')
 
 build() {
     cd "decker-linux-$pkgver"

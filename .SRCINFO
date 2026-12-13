@@ -1,6 +1,6 @@
 pkgbase = decker-linux
 	pkgdesc = Shawn Overcash's cyberpunk hacking RPG Decker, native port with palparepa's fixes and changes
-	pkgver = 1.12
+	pkgver = 1.12.1
 	pkgrel = 1
 	url = https://github.com/BurekOne/decker-linux
 	arch = x86_64
@@ -15,9 +15,10 @@ pkgbase = decker-linux
 	depends = xdg-utils
 	depends = gcc-libs
 	depends = glibc
+	conflicts = decker
 	conflicts = decker-overcash
 	replaces = decker-overcash
-	source = decker-linux-1.12.tar.gz::https://github.com/BurekOne/decker-linux/releases/download/v1.12/decker-linux-1.12.tar.gz
-	sha256sums = e7a3bec4c811e6da1483f1c576cee9b5af467d90472416597fb2ffa2462119ac
+	source = decker-linux-1.12.1.tar.gz::https://github.com/BurekOne/decker-linux/releases/download/v1.12.1/decker-linux-1.12.1.tar.gz
+	sha256sums = ac1b0ceb30dd2704b777bcbcde90ef169e7aff2909e303c93a1b9f11497727ad
 
 pkgname = decker-linux
