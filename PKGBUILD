@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=tree-ring-memory-bin
-pkgver=0.15.13
+pkgver=0.15.16
 pkgrel=1
 pkgdesc="A local-first memory system for AI agents with SQLite full-text search, auditing, forgetting"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/tree-ring-memory-${pkgver}-linux-x86_64.tar.gz")
-sha256sums_x86_64=('a83d9c9fde6c1e4f280394c50aba34ca8b5e3c408d1b70ea9bc50e7485b7554d')
+sha256sums_x86_64=('c1b71b03aea0cbcbe2cdb405bd7228144af00700da16fb779bcfbc6c19e822f7')
 
 package() {
   cd "tree-ring-memory-${pkgver}-linux-x86_64"
