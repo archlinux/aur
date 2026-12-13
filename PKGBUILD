@@ -1,4 +1,4 @@
-# Maintainer: Rod Kay <rodakay5 at gnmail.com>
+# Maintainer: Rod Kay <rodakay5 at gmail.com>
 
 pkgname=sdlada
 pkgver=2.5.20
