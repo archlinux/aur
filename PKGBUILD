@@ -1,17 +1,17 @@
 # Maintainer: Himalian <Himalian9227@proton.me>, phucvinh57 <npvinh0507@gmail.com>
 pkgname=biopass-bin
 pkgver=2.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="An alternative to Windows Hello/Howdy"
 arch=('x86_64' 'aarch64')
 url="https://github.com/phucvinh57/biopass"
 license=('MIT')
-depends=('fprintd' 'webkit2gtk-4.1' 'gtk3' 'hicolor-icon-theme' 'gst-plugins-good' 'pam' 'libjpeg-turbo' 'libyaml' 'libglvnd' 'polkit' 'tpm2-tss' 'libxcrypt-compat')
+depends=('fprintd' 'webkit2gtk-4.1' 'gtk3' 'hicolor-icon-theme' 'gst-plugins-good' 'pam' 'libjpeg-turbo' 'libyaml' 'libglvnd' 'polkit' 'tpm2-tss' 'trousers' 'libxcrypt-compat')
 makedepends=('patchelf')
 provides=('biopass')
 conflicts=('biopass')
-sha256sums_x86_64=('cd67543e71155ef6650886744ccca7d6417c4e3b7580eda54ce1cfe6cfefe30c')
-sha256sums_aarch64=('a77739c4635878b7d1346c5615236d9fcae160a29b14885cbf71776d383a2f90')
+sha256sums_x86_64=('b858c845b0db8d19136b94a94fa4c8dbd3221e23011805c2144ddfe8f4a6c7e4')
+sha256sums_aarch64=('bcb06055ceea2cccc5fec261473bc388c4d6f2d1c218fcab592cee72d0b852a5')
 _apt_pool="https://packages.phucvinh57.dev/biopass/apt/pool/main/b/biopass"
 source_x86_64=("biopass_${pkgver}_amd64.deb::${_apt_pool}/${sha256sums_x86_64[0]}/biopass_${pkgver}_amd64.deb")
 source_aarch64=("biopass_${pkgver}_arm64.deb::${_apt_pool}/${sha256sums_aarch64[0]}/biopass_${pkgver}_arm64.deb")
