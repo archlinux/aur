@@ -2,7 +2,7 @@
 
 pkgname=nuclear-player-bin
 _pkgname=nuclear-player
-pkgver=1.58.0
+pkgver=1.59.0
 pkgrel=1
 pkgdesc='Nuclear is a free, open-source music player without ads or tracking.'
 arch=(x86_64)
@@ -17,11 +17,11 @@ optdepends=(
     'gst-plugins-ugly: Patented codec support'
 )
 source=(
-    "nuclear-player-1.58.0.deb::https://github.com/nukeop/nuclear/releases/download/player@1.58.0/Nuclear_1.58.0_amd64.deb"
-    "https://raw.githubusercontent.com/nukeop/nuclear/player@1.58.0/LICENSE"
+    "nuclear-player-1.59.0.deb::https://github.com/nukeop/nuclear/releases/download/player@1.59.0/Nuclear_1.59.0_amd64.deb"
+    "https://raw.githubusercontent.com/nukeop/nuclear/player@1.59.0/LICENSE"
 )
-noextract=("nuclear-player-1.58.0.deb")
-sha256sums=('b17629713e8bd12b65d93d8e3af0abea6ee70ebded7742c1ee7d42d349c5cd2f'
+noextract=("nuclear-player-1.59.0.deb")
+sha256sums=('4a784bfff80b3e37a76c33f4b1205271e1830a83b3dba6ff6d2e567a326e8532'
             'SKIP')
 
 package() {
