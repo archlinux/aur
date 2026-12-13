@@ -1,10 +1,10 @@
 # Maintainer: Wavecode <dev at wavecode dot hr>
-# Generated for CoderView 1.3.0 by scripts/arch-pkgbuild.ts in the desktop repository.
+# Generated for CoderView 1.4.1 by scripts/arch-pkgbuild.ts in the desktop repository.
 # Build and install: makepkg -si -p <this file>
 pkgname=coderview-bin
-pkgver=1.3.0
+pkgver=1.4.1
 pkgrel=1
-_tag=v1.3.0
+_tag=v1.4.1
 pkgdesc='Desktop coding assistant with private screen capture and bring-your-own-key AI'
 arch=('x86_64')
 url='https://coderview.app'
@@ -24,7 +24,7 @@ provides=('coderview')
 conflicts=('coderview')
 options=('!strip' '!debug')
 source=("CoderView-${pkgver}-linux-x64.deb::https://coderview.app/download/${_tag}/linux-x64-deb")
-sha256sums=('b49f4782028bb9c0c95d84b766b37196b58c2fdba332c8fab8e776479a749e99')
+sha256sums=('4e69bed0e732dca5cb76271cff99f070b71188f349e2708b5f725b6770aeedd3')
 
 package() {
   bsdtar -xpf data.tar.* -C "$pkgdir" --exclude ./usr/share/doc
