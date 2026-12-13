@@ -1,6 +1,6 @@
 pkgbase = cytopia-git
 	pkgdesc = A city building simulation game
-	pkgver = r2838.2c670ec2
+	pkgver = r2871.c70bbce3
 	pkgrel = 1
 	url = https://www.cytopia.net/
 	arch = x86_64
@@ -14,6 +14,8 @@ pkgbase = cytopia-git
 	depends = sdl2_image
 	depends = sdl2_ttf
 	depends = zlib
+	provides = cytopia
+	conflicts = cytopia
 	source = git+https://github.com/CytopiaTeam/Cytopia.git
 	sha256sums = SKIP
 
