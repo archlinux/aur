@@ -1,7 +1,7 @@
 # Maintainer: Fermín Olaiz <fermin@olaiz.net>
 
 pkgname=aerion
-pkgver=0.3.5
+pkgver=0.3.6
 pkgrel=1
 pkgdesc="An Open Source Lightweight E-Mail Client"
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('at-spi2-core' 'cairo' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3' 'harfbuzz' 
 makedepends=('go' 'wails')
 provides=('aerion')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/hkdb/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('24bcc1bcb667c35dafdc9d36ea1cf8f30b94aa6badb9ee28377ab79f31e874f8')
+sha256sums=('5aa38f1b1b4662b9d6a8352cdc961d94241a04f42053776d97a75bbfc6f7ec21')
 
 build() {
 	cd "$srcdir/$pkgname-$pkgver"
