@@ -1,0 +1,14 @@
+pkgbase = rhythmbox-track-shuffle
+	pkgdesc = A replacement for Rhythmbox's native shuffle mode, with non-repeating track randomization, persistent playback order, and independent library browsing.
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/username227/Rhythmbox-Track-Shuffle
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = rhythmbox
+	depends = libpeas
+	depends = python-gobject
+	source = rhythmbox-track-shuffle-1.0.tar.gz::https://github.com/username227/Rhythmbox-Track-Shuffle/archive/refs/tags/v1.0.tar.gz
+	sha256sums = f7722f849bd8cb98aca63dc992ce526c21bb506784968f700a554ad4a4914098
+
+pkgname = rhythmbox-track-shuffle
