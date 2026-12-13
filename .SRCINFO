@@ -1,6 +1,6 @@
 pkgbase = bookokrat-bin
 	pkgdesc = Terminal-based EPUB and PDF reader with rich TUI
-	pkgver = 0.3.12
+	pkgver = 0.3.14
 	pkgrel = 1
 	url = https://github.com/bugzmanov/bookokrat
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = bookokrat-bin
 	depends = glibc
 	provides = bookokrat
 	conflicts = bookokrat
-	source_x86_64 = https://github.com/bugzmanov/bookokrat/releases/download/v0.3.12/bookokrat-v0.3.12-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = fa7091a3482c00e723a327146b5d256559282be783ac7e0b82f4b408563760f3
-	source_aarch64 = https://github.com/bugzmanov/bookokrat/releases/download/v0.3.12/bookokrat-v0.3.12-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 114739619aa85051566358fb2fc3c36840d2e77920a80b8d7310b15465089676
+	source_x86_64 = https://github.com/bugzmanov/bookokrat/releases/download/v0.3.14/bookokrat-v0.3.14-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 9f166acf8eab272ed517cca5225bbcae436b347f17e139a7b3b29bda78466e60
+	source_aarch64 = https://github.com/bugzmanov/bookokrat/releases/download/v0.3.14/bookokrat-v0.3.14-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = ef58db0044988d2576950ff97944e626f844d50b45c5b4ce668a0bce3b9dce3c
 
 pkgname = bookokrat-bin
