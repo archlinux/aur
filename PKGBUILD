@@ -3,7 +3,7 @@
 # Published to the AUR by .github/workflows/release.yml, which fills in pkgver
 # and the checksum from each release's tag.
 pkgname=allot
-pkgver=0.15.3
+pkgver=0.15.4
 pkgrel=1
 pkgdesc="Each project's share of your Claude plan, with a budget Claude Code respects"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ depends=('qt6-base' 'qt6-declarative' 'qt6-wayland' 'libnotify')
 optdepends=('claude-code: the sessions allot measures and budgets')
 install=allot.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c568f1e23c4c6401dfa38b375a35ebbcb5a2f759b6c2fbc78974616ff867a6a4')
+sha256sums=('924093b438a9073258eca607786fbb4b4953dbcd1ba76e889e4114a7085745a7')
 
 build() {
   cd "$pkgname-$pkgver"
