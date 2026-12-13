@@ -1,11 +1,11 @@
 # Maintainer: Kriblin
 pkgname=wfinfo-rs
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Linux-compatible Warframe relic reward value overlay (WFinfo port)"
 arch=('x86_64')
 url="https://gitlab.com/kriblin-tools/wfinfo-rs"
-license=('GPL-3.0-only')
+license=('GPL-3.0-only' 'OFL-1.1')
 depends=('gcc-libs' 'glibc' 'leptonica' 'libcrypto-awslc' 'libx11' 'libxcb' 'libxkbcommon'
          'libxtst' 'mesa' 'tesseract' 'tesseract-data-eng' 'wayland')
 makedepends=('cargo' 'clang' 'cmake' 'pkgconf')
@@ -14,7 +14,7 @@ optdepends=('xdg-desktop-portal: screen capture on Wayland'
 conflicts=('wfinfo-rs-bin')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/-/archive/v$pkgver/$pkgname-v$pkgver.tar.gz")
-sha256sums=('bcc430b8a8e4ee012effa24825de153cd1457b9480552f65e4d2d76f7ed1dc64')
+sha256sums=('83ceb54aba29f1b619d8b4bd306283a6b04538f0f803ae040a530fce3431780d')
 
 _srcdir() { echo "$srcdir/$pkgname-v$pkgver"; }
 
@@ -38,4 +38,5 @@ package() {
   install -Dm644 packaging/wfinfo-rs.desktop "$pkgdir/usr/share/applications/wfinfo-rs.desktop"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/fonts" assets/fonts/*.txt
 }
