@@ -1,7 +1,7 @@
 # Maintainer: Andres Morey <andres@kubetail.com>
 
 pkgname=kubetail-desktop-bin
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Desktop app for Kubetail, a real-time logging dashboard for Kubernetes"
 arch=('x86_64' 'aarch64')
@@ -30,8 +30,8 @@ options=('!strip' '!debug')
 source_x86_64=("kubetail-desktop-${pkgver}-linux-amd64.deb::https://github.com/kubetail-org/kubetail/releases/download/desktop%2Fv${pkgver}/kubetail-desktop-${pkgver}-linux-amd64.deb")
 source_aarch64=("kubetail-desktop-${pkgver}-linux-arm64.deb::https://github.com/kubetail-org/kubetail/releases/download/desktop%2Fv${pkgver}/kubetail-desktop-${pkgver}-linux-arm64.deb")
 
-sha256sums_x86_64=('47fc2f7f6fb7187f4acb668902b01ed49b9db53a04e25e5dc0ebce4a51c3f95f')
-sha256sums_aarch64=('3db98e2da391e2b99bf3b2813987b857fd1c547f13c0ec1f7901a46b4151fc6f')
+sha256sums_x86_64=('ea5908fc9d7185f6dded51ea8f45ef7026e133c26d0ea830a159507037ac68c6')
+sha256sums_aarch64=('129ad876bd9ee37f2d60033ce4fd03cf05d0244d6136ca650ff66213b825ff28')
 
 package() {
   bsdtar -xpf "${srcdir}"/data.tar.* -C "${pkgdir}"
