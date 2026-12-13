@@ -1,13 +1,19 @@
 pkgbase = libffshit-git
-	pkgdesc = Siemens filesystem library.
-	pkgver = 0.0.1
-	pkgrel = 4
+	pkgdesc = Library for reading Siemens phone filesystems from flash dumps
+	pkgver = 0.0.2.r110.g274e6a9
+	pkgrel = 1
 	url = https://github.com/siemens-mobile-hacks/libffshit
-	arch = any
+	arch = x86_64
 	license = MIT
 	makedepends = cmake
-	depends = spdlog
+	makedepends = git
 	depends = fmt
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	provides = libffshit=0.0.2.r110.g274e6a9
+	provides = libffshit.so
+	conflicts = libffshit
 	source = git+https://github.com/siemens-mobile-hacks/libffshit
 	sha256sums = SKIP
 
