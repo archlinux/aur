@@ -1,6 +1,6 @@
 pkgbase = caelestia-shell
 	pkgdesc = The desktop shell for the Caelestia dotfiles
-	pkgver = 2.5.0
+	pkgver = 2.6.0
 	pkgrel = 1
 	url = https://github.com/caelestia-dots/shell
 	arch = x86_64
@@ -28,6 +28,7 @@ pkgbase = caelestia-shell
 	depends = qt6-base
 	depends = qt6-declarative
 	depends = qt6-imageformats
+	depends = qt6-multimedia
 	depends = qt6-m3shapes-git
 	depends = swappy
 	depends = fish
@@ -37,7 +38,7 @@ pkgbase = caelestia-shell
 	optdepends = howdy-next: face unlock for the lock screen
 	provides = caelestia-shell
 	conflicts = caelestia-shell-git
-	source = https://github.com/caelestia-dots/shell/releases/download/v2.5.0/caelestia-shell-v2.5.0.tar.gz
-	sha256sums = 6bef9feff9f9c6afeb6fdf0b9bb1cfc3cfd7dff4c2a020e8079d6720975f3b6a
+	source = https://github.com/caelestia-dots/shell/releases/download/v2.6.0/caelestia-shell-v2.6.0.tar.gz
+	sha256sums = 575a7d6b762280bbf0abc4af07d39f5d7e086e953cfb2bf9299df8e927776ebd
 
 pkgname = caelestia-shell
