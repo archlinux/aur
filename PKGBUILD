@@ -2,7 +2,7 @@
 
 pkgname=cockpit-tools
 _pkgname=cockpit-tools
-pkgver=1.5.10
+pkgver=1.6.0
 _pkgvername=v${pkgver}
 pkgrel=1
 pkgdesc="Universal AI IDE account manager for Antigravity / Codex / GitHub Copilot / Windsurf / Kiro / Cursor / Gemini-cli / CodeBuddy"
@@ -36,7 +36,7 @@ depends=(
 
 source=("${_pkgname}::git+${url}.git#tag=v${pkgver}")
 
-sha256sums=('baa95e6caf1c02a6c681ebb455594b8261538d8fba4373ab6f314bf8f6e1d3ef')
+sha256sums=('4a36faef87de9e507a2192d58b494e58b709e34ccc12ad256dd912a9306a95d3')
 
 prepare() {
   echo "Generating .desktop file..."
