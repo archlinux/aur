@@ -1,6 +1,6 @@
 pkgbase = kite-desktop-bin
 	pkgdesc = Desktop app of Kite, a modern Kubernetes dashboard (beta, prebuilt binary)
-	pkgver = 0.20.0
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/kite-org/kite
 	arch = x86_64
@@ -15,13 +15,13 @@ pkgbase = kite-desktop-bin
 	optdepends = libsecret: store credentials in the system keyring
 	provides = kite-desktop
 	conflicts = kite-desktop
-	noextract = kite-0.20.0-linux-amd64.tar.gz
+	noextract = kite-0.21.0-linux-amd64.tar.gz
 	options = !strip
 	options = !debug
-	source = kite-0.20.0-linux-amd64.tar.gz::https://github.com/kite-org/kite/releases/download/v0.20.0/kite-0.20.0-linux-amd64.tar.gz
-	source = update-linux-amd64-0.20.0.json::https://github.com/kite-org/kite/releases/download/v0.20.0/update-linux-amd64.json
-	source = LICENSE-0.20.0::https://raw.githubusercontent.com/kite-org/kite/v0.20.0/LICENSE
-	sha256sums = 90926d23e9cbad98b2616e2290c9c5cf885bdc775cd71b249ba017ecbc057308
+	source = kite-0.21.0-linux-amd64.tar.gz::https://github.com/kite-org/kite/releases/download/v0.21.0/kite-0.21.0-linux-amd64.tar.gz
+	source = update-linux-amd64-0.21.0.json::https://github.com/kite-org/kite/releases/download/v0.21.0/update-linux-amd64.json
+	source = LICENSE-0.21.0::https://raw.githubusercontent.com/kite-org/kite/v0.21.0/LICENSE
+	sha256sums = 53bf8811f91a89ae45c3adc4ff75fd7e9f0e6b0aaf321575464242ec1b9047d8
 	sha256sums = SKIP
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 
