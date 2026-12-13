@@ -1,6 +1,6 @@
 # Maintainer: Nicholas Yang <nicolasyang243@proton.me>
 pkgname=rime-wanxiang-base-bin
-pkgver=18.2.4
+pkgver=18.4.0
 pkgrel=1
 pkgdesc="Wanxiang Pinyin input schema for Rime (Base edition)"
 arch=('any')
@@ -13,7 +13,7 @@ conflicts=('rime-wanxiang-base')
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.zip::https://github.com/amzxyz/rime-wanxiang/releases/download/v${pkgver}/rime-wanxiang-base.zip")
 noextract=("${pkgname}-${pkgver}.zip")
-sha256sums=('a62c2c580d343c679a0871c841fe7febae2caa612cdebe8efb553afe0dd0058d')
+sha256sums=('2531f0749f6b86b126c53bdca089fcd2e4052dce5d34e2cdeb9488fefb31d5d6')
 
 _rime_data_files=(
   dicts/abbrev.dict.yaml
@@ -35,10 +35,10 @@ _rime_data_files=(
   lua/data/others.txt
   lua/data/sentence.txt
   lua/data/tips_show.txt
+  lua/data/predict.userdb.txt
   lua/wanxiang/auto_phrase.lua
   lua/wanxiang/bit.lua
   lua/wanxiang/charset_filter.lua
-  lua/wanxiang/context_reorder.lua
   lua/wanxiang/custom_phrase.lua
   lua/wanxiang/force_upper_aux.lua
   lua/wanxiang/input_statistics.lua
@@ -60,6 +60,7 @@ _rime_data_files=(
   lua/wanxiang/super_symbols.lua
   lua/wanxiang/super_tips.lua
   lua/wanxiang/unicode_conversion.lua
+  lua/wanxiang/user_predict.lua
   lua/wanxiang/userdb.lua
   lua/wanxiang/version_display.lua
   lua/wanxiang/wanxiang.lua
