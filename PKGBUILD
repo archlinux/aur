@@ -1,7 +1,7 @@
 # Maintainer: Damon Blais <damon.blais@gmail.com>
 
 pkgname=engined
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Local model door: one OpenAI-shaped endpoint that owns every inference container on the box"
 arch=('any')
@@ -13,6 +13,7 @@ license=('MIT')
 depends=('bun>=1.4.2')
 optdepends=(
   'docker: run the inference engines and the Cursor TLS bridge'
+  'docker-buildx: build the engine images that use --build-context'
   'bubblewrap: sandbox every agentic engine runs under'
   'passt: network namespace every agentic engine runs under'
   'libsecret: keyring for engine API keys'
@@ -20,7 +21,7 @@ optdepends=(
 install=engined.install
 # The release workflow builds this tarball once; nothing is built here.
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('a9f8ecd69c395d817914fb6f5adc3c0bfd86971f92f3bac5e906466aa8ee9b1a')
+sha256sums=('04f90cf36cf7cfd699967f0c2e184487669a65fcccc37333cd7d9e56e78d9826')
 
 package() {
   cd "$pkgname-$pkgver"

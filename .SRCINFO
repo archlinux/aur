@@ -1,6 +1,6 @@
 pkgbase = engined
 	pkgdesc = Local model door: one OpenAI-shaped endpoint that owns every inference container on the box
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/Rethunk-Tech/engined
 	install = engined.install
@@ -8,12 +8,13 @@ pkgbase = engined
 	license = MIT
 	depends = bun>=1.4.2
 	optdepends = docker: run the inference engines and the Cursor TLS bridge
+	optdepends = docker-buildx: build the engine images that use --build-context
 	optdepends = bubblewrap: sandbox every agentic engine runs under
 	optdepends = passt: network namespace every agentic engine runs under
 	optdepends = libsecret: keyring for engine API keys
 	options = !strip
 	options = !debug
-	source = https://github.com/Rethunk-Tech/engined/releases/download/v0.5.0/engined-0.5.0.tar.gz
-	sha256sums = a9f8ecd69c395d817914fb6f5adc3c0bfd86971f92f3bac5e906466aa8ee9b1a
+	source = https://github.com/Rethunk-Tech/engined/releases/download/v0.6.0/engined-0.6.0.tar.gz
+	sha256sums = 04f90cf36cf7cfd699967f0c2e184487669a65fcccc37333cd7d9e56e78d9826
 
 pkgname = engined
