@@ -7,9 +7,9 @@
 # a pre-release suffix because pacman orders `1.0.0beta1` below `1.0.0`, while
 # `1.0.0beta.1` would be seen as newer (see build-aux/release.sh's arch_version).
 pkgname=regent
-pkgver=0.9.5
+pkgver=0.9.6
 pkgrel=1
-_tag=0.9.5
+_tag=0.9.6
 _fingerprint=5306FC8F1361E469C2E4CF5637036C356E56CC51
 pkgdesc="Nostr signer for Linux"
 arch=('x86_64')
@@ -27,7 +27,7 @@ options=('!lto')
 _release="https://gitea.kosmos.org/raucao/regent/releases/download/v$_tag"
 source=("$pkgname-$_tag.tar.xz::$_release/$pkgname-$_tag.tar.xz"
         "$pkgname-$_tag.tar.xz.asc::$_release/$pkgname-$_tag.tar.xz.asc")
-sha256sums=('a85b4bffd22a19dedf8f1ddf6a957a15bcb34edd5be256fce7f2dba4274ee53b' 'SKIP')
+sha256sums=('b4faf6a3b374f681455f5468cafb483257f141a5196214abec0a0a1780bd85c7' 'SKIP')
 validpgpkeys=("$_fingerprint")
 
 prepare() {
