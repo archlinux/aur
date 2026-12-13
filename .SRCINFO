@@ -1,0 +1,24 @@
+pkgbase = ferric
+	pkgdesc = RDP connection manager for Hyprland/Niri/KDE Wayland (xfreerdp3), in Rust
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/auditor3d/ferric
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = freerdp
+	depends = libnotify
+	optdepends = quickshell: selector and view-only shield UI
+	optdepends = walker: fallback profile picker
+	optdepends = wofi: fallback profile picker
+	optdepends = rofi: fallback profile picker
+	optdepends = hyprland: Hyprland window management
+	optdepends = niri: Niri window management
+	optdepends = wireguard-tools: VPN check
+	provides = rdp-connect
+	conflicts = rdp-connect
+	source = ferric-0.2.0.tar.gz::https://github.com/auditor3d/ferric/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 54868a5da23c2671d7881705917732d35fff3d8b8b3ecfb6baeba331d83becde
+
+pkgname = ferric
