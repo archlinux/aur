@@ -7,8 +7,8 @@
 # out here with the author's attribution.
 
 pkgname=fibertools-rs
-_tag=v0.13.1
-pkgver=0.13.1
+_tag=v0.14.0
+pkgver=0.14.0
 pkgrel=1
 pkgdesc="Fiber-seq toolkit for creating and interacting with Fiber-seq BAM files"
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,7 @@ depends=('glibc' 'libgcc' 'bzip2')
 makedepends=('rust' 'cmake')
 conflicts=('fibertools-rs-bin')
 source=("$pkgname-$pkgver.tar.gz::https://crates.io/api/v1/crates/$pkgname/$pkgver/download")
-sha256sums=('0ade4a43a28f5d1f9215046aef5d63b415f4385ad9a8ed554770e781737570a9')
+sha256sums=('4830e8005ce8b6a8a95330373a752d7d17aba28eda21ae1fefff4a02ebdbffe7')
 
 # hts-sys compiles its own bundled htslib (zlib-ng, lzma, curl and openssl
 # vendored statically; bzip2-sys prefers the system libbz2 via pkg-config), so
