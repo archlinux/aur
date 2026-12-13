@@ -1,13 +1,13 @@
 pkgbase = pinwin
 	pkgdesc = Layer-shell app host: runs an app in a panel at one edge of a Wayland output
-	pkgver = 0.5.2
+	pkgver = 0.5.3
 	pkgrel = 1
 	url = https://github.com/slatkin/pinwin
 	arch = x86_64
 	license = GPL3
 	depends = fontconfig
 	depends = libxkbcommon
-	source = pinwin-0.5.2-linux-x86_64.tar.gz::https://github.com/slatkin/pinwin/releases/download/v0.5.2/pinwin-0.5.2-linux-x86_64.tar.gz
-	sha256sums = 8515e0f9278da625d8ed33f22bf9ec87ef701111abeb48802635104279bead4d
+	source = pinwin-0.5.3-linux-x86_64.tar.gz::https://github.com/slatkin/pinwin/releases/download/v0.5.3/pinwin-0.5.3-linux-x86_64.tar.gz
+	sha256sums = d0c792a302c24751a471e8e81363a61e3de302f6b81ff24a5e3971f232f5a853
 
 pkgname = pinwin
