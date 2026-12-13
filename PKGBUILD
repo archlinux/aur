@@ -1,7 +1,7 @@
 # Maintainer: Gillwilljam <gillbilljam@gmail.com>
 pkgname=quadrahq-bin 
 _pkgname=Quadra
-pkgver=0.53.0
+pkgver=0.54.0
 pkgrel=1
 epoch=
 pkgdesc="Play macOS Roblox on Linux via Rosemary."
@@ -22,7 +22,7 @@ backup=()
 options=()
 source=("$pkgname-$pkgver.tar.gz::${_repo}/releases/download/v$pkgver/$_pkgname-v${pkgver}-x86_64.tar.gz")
 noextract=()
-sha512sums=('f27288c098caa3757027fbd863e44bf91538aad0a789cdc114c68fb10f5b3a455f6b7506dd202acda9ca524cef9884bd904b88817ccc0fb262f45260003a9b91') 
+sha512sums=('b4271a3897894bdd045fd1c3c49c89fcf37585ce928bc51117b96d80e7c2686e3fe4f4473badbea387387c4f087528b9dd335735279642fde5c7d03b485fbdbb')
 
 
 package() {
