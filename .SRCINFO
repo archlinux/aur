@@ -1,7 +1,7 @@
 pkgbase = electerm-bin
 	pkgdesc = An electron-based SSH/SFTP Connection manager and terminal
-	pkgver = 6.3.6
-	pkgrel = 2
+	pkgver = 6.5.8
+	pkgrel = 1
 	url = https://electerm.org/
 	arch = x86_64
 	license = MIT
@@ -9,9 +9,9 @@ pkgbase = electerm-bin
 	conflicts = electerm
 	conflicts = electerm-giti
 	conflicts = electerm-live-bin
-	source = https://github.com/electerm/electerm/releases/download/v6.3.6/electerm-6.3.6-linux-amd64.deb
+	source = https://github.com/electerm/electerm/releases/download/v6.5.8/electerm-6.5.8-linux-amd64.deb
 	source = https://raw.githubusercontent.com/electerm/electerm/master/LICENSE
-	sha256sums = 956674f0f33e316ac44663216c061d0bec9888dc334c5da99bcaf47a7c6e0f71
+	sha256sums = bdb482ff1133571f5a6f06057ed6489c971b525eba537899de99f603bb7f92fe
 	sha256sums = a9b7ccf11bec7796b217a7575d3324c16613a46bfc899e72ec2c11da28d0991e
 
 pkgname = electerm-bin

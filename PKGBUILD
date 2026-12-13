@@ -1,8 +1,8 @@
 # Maintainer: Michael Asher <michael@wesolveeverything.com>
 
 pkgname=electerm-bin
-pkgver=6.3.6
-pkgrel=2
+pkgver=6.5.8
+pkgrel=1
 pkgdesc="An electron-based SSH/SFTP Connection manager and terminal"
 arch=('x86_64')
 url="https://electerm.org/"
@@ -30,6 +30,6 @@ package() {
         install -Dm644 ${srcdir}/LICENSE "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE"
 }
 
-sha256sums=('956674f0f33e316ac44663216c061d0bec9888dc334c5da99bcaf47a7c6e0f71'
+sha256sums=('bdb482ff1133571f5a6f06057ed6489c971b525eba537899de99f603bb7f92fe'
             'a9b7ccf11bec7796b217a7575d3324c16613a46bfc899e72ec2c11da28d0991e')
 
