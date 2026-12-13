@@ -19,24 +19,26 @@ _basalt_models=all
 _prefix=/usr/lib/basalt
 
 pkgname=basalt-inference-git
-pkgver=0.6.0.76.gf9b29ea36
-pkgrel=2
+pkgver=0.7.3.432.g2f0ccd71e
+pkgrel=1
 pkgdesc='Local inference engine optimized for NVIDIA Blackwell (sm_120)'
 arch=(x86_64)
 url='https://github.com/jesdga95/basalt'
 license=(MIT)
-depends=(cuda python python-numpy python-jinja python-markupsafe
-         python-regex python-yaml python-tqdm python-pillow python-psutil)
+# The server's Python packages are not system python-* ones: package() builds a venv from upstream's
+# uv.lock into $_prefix/.venv, which `basalt serve` runs the server with by default.  Only the
+# interpreter itself is a runtime dependency.
+depends=(cuda python)
 # Video input dlopens libav{format,codec,util} and libswscale at run time; nothing is linked against
 # them, so installing ffmpeg later needs no rebuild.  Without it the server runs with video off.
 optdepends=('ffmpeg: video input')
-makedepends=(git cmake ninja)
+makedepends=(git cmake ninja uv)
 # The hook only prints how to enable the unit: an install must not map tens of gigabytes and take a GPU
 install=basalt-inference.install
 source=("basalt::git+https://github.com/jesdga95/basalt.git#branch=main"
         basalt-inference.service)
 sha256sums=('SKIP'
-            '629c96b83a3cbd2b6aa75165c7e1c33d78a656e3c487f302d791e99b7fb88f7f')
+            'fe5fd2d9ce5edc62f0fd85db012b515f37086b4d2fc68a29bc89d6f7c6f708ff')
 
 # BASALT_DEBUG=1 makepkg -si builds with -g and splits off a -debug package (gdb reports file:line).
 [[ -n ${BASALT_DEBUG:-} ]] && options=('debug' '!lto')
@@ -92,6 +94,21 @@ package() {
     cp -a "$d" "$pkgdir$_prefix/"
   done
   find "$pkgdir$_prefix" -name '__pycache__' -type d -prune -exec rm -rf {} +
+
+  # The server's Python environment, the same shape as upstream's release archives and Dockerfile: a
+  # .venv beside the tree holding exactly the packages uv.lock pins, which `basalt serve` finds as its
+  # interpreter and `basalt doctor` checks against the shipped uv.lock (hence both files below).  uv is
+  # build-time only; the venv's bin/python symlinks to the system one.  A Python soname bump (3.14 ->
+  # 3.15) orphans the venv's lib/pythonX.Y/site-packages, so rebuild after such an update.
+  install -Dm644 pyproject.toml "$pkgdir$_prefix/pyproject.toml"
+  install -m644 uv.lock "$pkgdir$_prefix/uv.lock"
+  UV_PROJECT_ENVIRONMENT="$pkgdir$_prefix/.venv" \
+    uv sync --locked --project "$srcdir/basalt" --python /usr/bin/python3 --python-preference only-system
+  # The venv's helper scripts bake the build-time path into their shebangs and VIRTUAL_ENV lines; point
+  # them at the installed location so they work after install and makepkg's $pkgdir-reference check
+  # stays quiet.  bin/python is a symlink and is left alone (-type f).
+  find "$pkgdir$_prefix/.venv/bin" -type f -exec sed -i "s|$pkgdir/|$_prefix/|g" {} +
+
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -m644 THIRD_PARTY_LICENSES "$pkgdir$_prefix/THIRD_PARTY_LICENSES"
 

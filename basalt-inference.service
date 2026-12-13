@@ -21,7 +21,7 @@ Type=exec
 ExecStart=/usr/bin/basalt-inference serve --config %h/.config/basalt/basalt_config.json
 WorkingDirectory=%h
 
-# `basalt-inference serve` replaces itself with `python3 -m serve.server --engine-bin
+# `basalt-inference serve` replaces itself with `.venv/bin/python -m serve.server --engine-bin
 # /usr/lib/basalt/bin/basalt --config ...`, which forks the engine as its child: one foreground tree,
 # no daemonising and no pid file, so nothing here needs Type=forking.  SIGTERM is the server's own
 # shutdown path (it sends QUIT to the engine, and the engine's lifeline kills it outright if the

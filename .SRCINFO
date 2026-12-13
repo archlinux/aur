@@ -1,7 +1,7 @@
 pkgbase = basalt-inference-git
 	pkgdesc = Local inference engine optimized for NVIDIA Blackwell (sm_120)
-	pkgver = 0.6.0.76.gf9b29ea36
-	pkgrel = 2
+	pkgver = 0.7.3.432.g2f0ccd71e
+	pkgrel = 1
 	url = https://github.com/jesdga95/basalt
 	install = basalt-inference.install
 	arch = x86_64
@@ -9,20 +9,13 @@ pkgbase = basalt-inference-git
 	makedepends = git
 	makedepends = cmake
 	makedepends = ninja
+	makedepends = uv
 	depends = cuda
 	depends = python
-	depends = python-numpy
-	depends = python-jinja
-	depends = python-markupsafe
-	depends = python-regex
-	depends = python-yaml
-	depends = python-tqdm
-	depends = python-pillow
-	depends = python-psutil
 	optdepends = ffmpeg: video input
 	source = basalt::git+https://github.com/jesdga95/basalt.git#branch=main
 	source = basalt-inference.service
 	sha256sums = SKIP
-	sha256sums = 629c96b83a3cbd2b6aa75165c7e1c33d78a656e3c487f302d791e99b7fb88f7f
+	sha256sums = fe5fd2d9ce5edc62f0fd85db012b515f37086b4d2fc68a29bc89d6f7c6f708ff
 
 pkgname = basalt-inference-git
