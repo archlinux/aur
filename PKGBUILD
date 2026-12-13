@@ -1,7 +1,7 @@
 # Maintainer: cyqsimon <28627918+cyqsimon@users.noreply.github.com>
 
 pkgname=what-the-port
-pkgver=0.5.7
+pkgver=0.5.8
 pkgrel=1
 pkgdesc="Quickly lookup what a port is used for."
 arch=("x86_64" "i686" "armv6h" "armv7h" "aarch64")
@@ -10,7 +10,7 @@ license=("AGPL-3.0-or-later")
 depends=("libgcc")
 makedepends=("cargo")
 source=("${pkgname}-${pkgver}.tar.gz::https://static.crates.io/crates/${pkgname}/${pkgname}-${pkgver}.crate")
-sha512sums=('83f5e9b2b29a0508c1e6c7d4e174d3ca9d87ffcf030cd944131482219cd3e490dd79b18a2d8fe4f06f725d6eb84179f1e16e9b7cfd63cba3cd78cca5fc331407')
+sha512sums=('ee8b7216f9fbba815496b978fcda092788167b66c68b9845387980dcbcbe8d76c7ac206462f0746e203408785e6ab2c6659c138f1e45996e473196db9912efca')
 
 prepare() {
   cd ${pkgname}-${pkgver}
