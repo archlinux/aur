@@ -1,6 +1,6 @@
 # Maintainer: osha
 pkgname=perch-terminal-bin
-pkgver=2.5.12
+pkgver=2.5.13
 pkgrel=1
 pkgdesc='Perch Terminal desktop app (proprietary, prebuilt AppImage)'
 arch=('x86_64')
@@ -18,7 +18,7 @@ depends=(
 )
 options=('!strip' '!debug' 'docs' 'libtool' 'staticlibs' 'emptydirs' '!zipman' '!purge')
 source=("https://download.perchai.app/desktop/$pkgver/linux-x64.AppImage")
-sha512sums=('e618292fe23909eb73aeac3ea0b9523480e21bb8cd4797227e12d595b18a8378e280042893a66eb2817b7f843b8c34acdf9206cc78426d476307912b3977a2d2')
+sha512sums=('048330f997b7f9d5758ee2d66082e295c5da9aef2566d7e06a9e913d58e8b4ede1dacbd8c87b8727f5536e1512eb0174552a919389b6e8d38515c18bfcb1be55')
 
 prepare() {
   local appimage="$srcdir/linux-x64.AppImage"
