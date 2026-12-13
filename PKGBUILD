@@ -6,7 +6,7 @@ _pkgname=spotatui
 pkgname=${_pkgname}-bin
 pkgdesc="A Spotify client for the terminal written in Rust, powered by Ratatui"
 
-pkgver=0.49.0
+pkgver=0.50.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -27,8 +27,8 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-linux-${_barch[0]}.tar.gz")
 
 
-sha256sums=('b47ad91f512f5ae715df2888abf19ff0172c75de71b6423f836174bae8f8161e' '173d3b26c177df3bfe947ae7f965243dd53d482492a09670e78d129f9bc57962')
-sha256sums_x86_64=('fed99486196b3bdfa6f410e855e52fab0da590a3822a5b254383b78a87842055')
+sha256sums=('b47ad91f512f5ae715df2888abf19ff0172c75de71b6423f836174bae8f8161e' 'dbc91ce039a03f6363273f66a025057d7f78eaf439c5571cdc0a463d2c112fa3')
+sha256sums_x86_64=('8a287f83196dad21dd502381ac21f96c3d66f6f4831badf95d9479dc35e7456d')
 package() {
 	cd "${srcdir}/" || exit
 
