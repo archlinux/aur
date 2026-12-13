@@ -2,7 +2,7 @@
 # Contributor: Wes Jackson <icebal dot 7 at gmail dot com>
 
 pkgname=nfs-ganesha
-pkgver=15.13
+pkgver=15.14
 pkgrel=1
 pkgdesc="NFS and 9P protocols in user mode."
 arch=(x86_64 i686 armv7h aarch64)
@@ -42,7 +42,7 @@ source=("git+https://github.com/nfs-ganesha/nfs-ganesha.git#tag=V${pkgver}"
         "git+https://github.com/nfs-ganesha/ntirpc.git"
         "git+https://github.com/biaks/prometheus-cpp-lite.git"
         )
-sha256sums=('6313c090433eef8acb370f4417af4c7f52730da878370fb069a1690f15561ae6'
+sha256sums=('c81191319ee37618daf9c0d03e3546765d4d8e22cb32537f5b5ff9ab386100a0'
             'SKIP'
             'SKIP')
 backup=(etc/ganesha/ganesha.conf) #etc/sysconfig/ganesha
