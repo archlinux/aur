@@ -1,6 +1,6 @@
 pkgbase = clausura-bin
 	pkgdesc = CI-native agent CLI for deterministic pipeline gating
-	pkgver = 1.13.1
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/liuyanghejerry/Clausura
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = clausura-bin
 	provides = clausura
 	conflicts = clausura
 	options = !debug
-	source = clausura-bin-1.13.1-LICENSE::https://raw.githubusercontent.com/liuyanghejerry/Clausura/v1.13.1/LICENSE
+	source = clausura-bin-2.0.0-LICENSE::https://raw.githubusercontent.com/liuyanghejerry/Clausura/v2.0.0/LICENSE
 	sha256sums = 2e26b89e002af54f06397f66e2a4aa3baa72225fbc16e099a69a87439fd6b06e
-	source_x86_64 = clausura-bin-1.13.1-x86_64.tar.gz::https://github.com/liuyanghejerry/Clausura/releases/download/v1.13.1/clausura-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 34e9974c4a0f8e0cf0e976d8b603b007bfb81526e34207205a1113140e0072c0
-	source_aarch64 = clausura-bin-1.13.1-aarch64.tar.gz::https://github.com/liuyanghejerry/Clausura/releases/download/v1.13.1/clausura-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 9dffecca974531c622e80d0d18424c94efcbe819ab092f72c7d4bca7cbb114f6
+	source_x86_64 = clausura-bin-2.0.0-x86_64.tar.gz::https://github.com/liuyanghejerry/Clausura/releases/download/v2.0.0/clausura-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = e84fc6a6a930dc6f7ab0858bdf2180f5c514cb4c6edc7f06c1ecbaec2b5ee372
+	source_aarch64 = clausura-bin-2.0.0-aarch64.tar.gz::https://github.com/liuyanghejerry/Clausura/releases/download/v2.0.0/clausura-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 929b1af9c598e2f1e3bfd3ee543ef844b3cc462d399006d7fe05626ad24c6b56
 
 pkgname = clausura-bin
