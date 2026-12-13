@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=terraTCGAdata
-_pkgver=1.8.0
+_pkgver=1.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -11,6 +11,7 @@ url="https://bioconductor.org/packages/$_pkgname"
 license=('Artistic-2.0')
 depends=(
   r-anvil
+  r-anvilgcp
   r-biocfilecache
   r-dplyr
   r-genomicranges
@@ -25,15 +26,17 @@ checkdepends=(
   r-testthat
 )
 optdepends=(
+  r-anvilbase
   r-biocstyle
+  r-gcptools
   r-knitr
   r-rmarkdown
   r-testthat
   r-withr
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('632cb9eca5d80133fe84378065a1875a')
-b2sums=('1908cafa3970c9b8b77c4cad4a57a2fa50c2ddcaf23dc626681c5d09315a7c1b568647deb54545ff2e05fccb1844a7b30caa6078e8d172e4a92210796553114a')
+md5sums=('cc94feed5ced012320c456a19d6b4c90')
+b2sums=('d4ec1553d7a33dc58ba45affa7124b4c894f408e3e2b7721c040a26e288c68e42c0cdc8f43261bb64b09556374ebfae82813b07728e08973dedca22308085d81')
 
 build() {
   mkdir build
