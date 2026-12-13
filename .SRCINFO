@@ -1,6 +1,6 @@
 pkgbase = git-dupe
 	pkgdesc = Plain Git versioning for the files that are yours, not the project's: notes, scripts, skills, and agent instructions
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/BrianWeiHaoMa/git-dupe
 	arch = i686
@@ -13,7 +13,7 @@ pkgbase = git-dupe
 	depends = glibc
 	depends = libgcc
 	options = !debug
-	source = git-dupe-0.6.0.tar.gz::https://github.com/BrianWeiHaoMa/git-dupe/archive/refs/tags/v0.6.0.tar.gz
-	sha256sums = 2bc8d36b3260df0f342f129228680063cd782735c06921806850eab9a2364c89
+	source = git-dupe-0.6.1.tar.gz::https://github.com/BrianWeiHaoMa/git-dupe/archive/refs/tags/v0.6.1.tar.gz
+	sha256sums = 5a113368b79d77d68fa604e29d08101bc088a6ccda8574535b2857dafe740e72
 
 pkgname = git-dupe
