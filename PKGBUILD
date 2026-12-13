@@ -1,9 +1,9 @@
-# Maintainer: envolution
+# Maintainer: Andrey Kolchenko <andrey@kolchenko.me>
 # Contributor: Ben Brooks <ben@bbrks.me>
 # shellcheck shell=bash disable=SC2034,SC2154
 
 pkgname=portainer-bin
-pkgver=2.37.0
+pkgver=2.45.5
 pkgrel=1
 epoch=2
 pkgdesc="A lightweight docker management UI (STS)"
@@ -26,11 +26,11 @@ source_armv7h=("${url}/releases/download/${pkgver}/portainer-${pkgver}-linux-arm
 sha256sums=('37274c8bc36ec81eae0307b9c58f1c09b34680fe7cb3cb330f253cbb4f8e704b'
             '8cb50d80f1463cef0a907b7f26ec6387b792182959f51f8cd19dcb6f955b886e'
             '82f7fca2af76e52147397c3b7b07091b72c1be7c82da6bc47e53001306759635'
-            '9ede9744c63cccb382f5481e99cdcf6a2ad8112422526d7f93190cf30c50e66c')
-sha256sums_armv6h=('c1ffc783f623f1e23e317856b0d927a33feccf0aa1de102edd40ba2887d44bb2')
-sha256sums_armv7h=('c1ffc783f623f1e23e317856b0d927a33feccf0aa1de102edd40ba2887d44bb2')
-sha256sums_aarch64=('2f491e0b98173553843981e354b806c92d0eeaacbd7df56867ce621082a6cc25')
-sha256sums_x86_64=('c0d5c37968b62538caa737d9f83e6f62206ff89608c25bf2ed22998e17f50125')
+            '6d3e5a991f16a77d32e9a5e1987550184b2a947b47bdda31ad874587aaa7b227')
+sha256sums_armv6h=('e130e30f7d666390c6fcafd689fcd51228ab9e9bca37711ba5b37c0fdab56f00')
+sha256sums_armv7h=('e130e30f7d666390c6fcafd689fcd51228ab9e9bca37711ba5b37c0fdab56f00')
+sha256sums_aarch64=('3732d5e7e821c50f7845a076be4a51255bd4b056d1d42edf42c6d62b93c859b9')
+sha256sums_x86_64=('8c00eb5380a32420233035ccfe866ec4a9d948d09638d001f1eceacff1a33e87')
 
 package() {
   install -Dm644 "${srcdir}/portainer-${pkgver}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
