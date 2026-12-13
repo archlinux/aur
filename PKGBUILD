@@ -2,7 +2,7 @@
 pkgname=wirecat-tg-cli
 _pkgname=@wirecat/tg-cli
 pkgver=0.148.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Personal-account Telegram CLI and MCP server for agents'
 arch=('x86_64' 'aarch64')
 url='https://wirecat.dev/en/docs/tg'
@@ -11,7 +11,7 @@ depends=('nodejs>=22.19.0' 'glibc' 'libgcc')
 makedepends=('pnpm>=11' 'npm')
 checkdepends=('git')
 optdepends=('ffmpeg: audio and video conversion')
-options=('!debug')
+options=('!debug' '!strip')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/WireCatLabs/tg-cli/archive/refs/tags/v${pkgver}.tar.gz"
         'wirecat-tg')
 sha256sums=('812873e70c8dd4daa9c962bcee0007c4747a576e729026228c4e86552a64cc0a'
@@ -37,48 +37,42 @@ build() {
     cd "tg-cli-${pkgver}"
     _pnpm run build
     npm pack --ignore-scripts --pack-destination "$srcdir"
+
+    # The pnpm workspace overrides cli-core with its development build even after pruning.
+    # Install our own tarball outside that workspace to resolve its release dependencies.
+    cd "$srcdir"
+    rm -rf "$srcdir/runtime"
+    npm install -g --prefix "$srcdir/runtime" --omit=dev --ignore-scripts --no-audit --no-fund --engine-strict \
+        "$srcdir/${pkgname}-${pkgver}.tgz"
 }
 
 check() {
     cd "tg-cli-${pkgver}"
-    _pnpm test
+    # Concurrent CLI subprocesses can exhaust the per-test deadline on busy builders.
+    _pnpm test --no-file-parallelism
+
+    cd "$srcdir/runtime/lib/node_modules/$_pkgname"
+    # npm can silently omit the native optional packages for the target platform.
+    node --input-type=module -e '
+        import "@napi-rs/keyring"
+        import { libraryFor, extensionFor } from "@wirecat/cli-core-sqlite"
+        if (!libraryFor() || !extensionFor()) throw new Error("Missing SQLite or vector extension")
+    '
+    TG_NO_UPDATE_CHECK=1 node dist/bin/tg.js --version | grep -Fx "$pkgver"
 }
 
 package() {
     cd "tg-cli-${pkgver}"
-    _pnpm prune --prod --ignore-scripts
+    cd "$srcdir/runtime/lib/node_modules/$_pkgname"
     local dest="${pkgdir}/usr/lib/${pkgname}"
     install -d "$dest"
-    bsdtar -xf "${srcdir}/${pkgname}-${pkgver}.tgz" -C "$dest" --strip-components=1
-    cp -r --no-preserve=ownership node_modules "$dest/"
+    cp -r --no-preserve=ownership . "$dest/"
     # Generated module labels retain the bundler's absolute build directory.
     find "$dest/dist" -type f -name '*.js' -exec \
         sed -i "s|^// common-js-names:${srcdir}/|// common-js-names:|" {} +
 
-    local platform
-    case "$CARCH" in
-        x86_64) platform=x64 ;;
-        aarch64) platform=arm64 ;;
-    esac
-    local dir sqlite_dir
-    for sqlite_dir in "$dest"/node_modules/.pnpm/@wirecat+cli-core-sqlite@*/node_modules/@wirecat/cli-core-sqlite; do
-        [[ -d $sqlite_dir/lib ]] || continue
-        for dir in "$sqlite_dir"/lib/*; do
-            [[ ${dir##*/} == "linux-${platform}-gnu" ]] || rm -rf "$dir"
-        done
-    done
-    for sqlite_dir in "$dest"/node_modules/.pnpm/@wirecat+cli-core-sqlite-*@*/node_modules/@wirecat/cli-core-sqlite-*; do
-        [[ -e $sqlite_dir ]] || continue
-        [[ ${sqlite_dir##*/} == "cli-core-sqlite-linux-${platform}-gnu" ]] || rm -rf "$sqlite_dir"
-    done
-    for dir in "$dest"/node_modules/.pnpm/@wirecat+cli-core-onnx@*/node_modules/@wirecat/cli-core-onnx/native/*; do
-        [[ -d $dir && ${dir##*/} != "linux-${platform}" ]] && rm -rf "$dir"
-    done
     rm -rf "$dest/node_modules/.bin"
-    rm -f "$dest/node_modules/.modules.yaml" "$dest/node_modules/.pnpm-workspace-state-v1.json"
     find "$dest" -type f -exec chmod 644 {} +
-    find "$dest" -type d -exec chmod 755 {} +
-    find "$dest" -type f \( -name '*.node' -o -name '*.so*' \) -exec chmod 755 {} +
     install -d "${pkgdir}/usr/bin"
     install -Dm755 "${srcdir}/wirecat-tg" "${pkgdir}/usr/bin/tg"
     ln -s tg "${pkgdir}/usr/bin/wcat-tg"
