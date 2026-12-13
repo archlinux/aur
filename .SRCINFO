@@ -1,6 +1,6 @@
 pkgbase = web-ext
 	pkgdesc = A command line tool to help build, run, and test web extensions
-	pkgver = 10.9.0
+	pkgver = 10.10.0
 	pkgrel = 1
 	url = https://developer.mozilla.org/en-US/Add-ons/WebExtensions
 	arch = any
@@ -8,12 +8,10 @@ pkgbase = web-ext
 	makedepends = npm
 	makedepends = node-gyp
 	depends = nodejs
-	depends = python
 	provides = nodejs-web-ext
 	conflicts = nodejs-web-ext
 	replaces = nodejs-web-ext
-	options = !strip
-	source = https://github.com/mozilla/web-ext/archive/refs/tags/10.9.0.tar.gz
-	sha256sums = 7a015fecfc8b24f1e3c3378d98b4f29202b614937355a66b65e816dbafbbfae3
+	source = web-ext-10.10.0.tar.gz::https://github.com/mozilla/web-ext/archive/refs/tags/10.10.0.tar.gz
+	sha256sums = bf598d2a7f9a03a92da1587eb85e9e79af55896451ebadc40a75aa65cd9da7ff
 
 pkgname = web-ext
