@@ -1,0 +1,11 @@
+pkgbase = hat-mae-ramphueng
+	pkgdesc = Although Hat-Mae-Ramphuang is not affiliated with LY Corporation, it installs LINE on Wine.
+	pkgver = 0.0.1
+	pkgrel = 1
+	url = https://github.com/veer66/hat-mae-ramphueng
+	arch = x86_64
+	license = BSD-2-Clause
+	source = hat-mae-ramphueng-0.0.1.tar.gz::https://github.com/veer66/hat-mae-ramphueng/archive/v0.0.1.tar.gz
+	sha256sums = 4e24ecae896215936039470571811fc25e6e440de99b40a2aff5629050b4b0e3
+
+pkgname = hat-mae-ramphueng
