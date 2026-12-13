@@ -1,5 +1,5 @@
 pkgname=orbolay-bin
-pkgver=4.3.1
+pkgver=4.4.0
 pkgrel=1
 pkgdesc="Quick, small, native Discord overlay alternative for modded clients"
 arch=('x86_64')
@@ -11,7 +11,7 @@ source=(
     "https://github.com/SpikeHD/Orbolay/releases/download/v${pkgver}/orbolay-x86_64-unknown-linux-gnu"
     orbolay.desktop
     )
-sha256sums=('73080a05d479236168998e628a7e7aff0f2e514a5422a6a78bf5b61e2997ccf4'
+sha256sums=('3127269d4f6e9d390885bef6c1c25b070f0337aa8c5ae681913671e745e82f09'
             'cc5613c5d0da99342e8ffb87d9949180b0feeac81bc1550ca6bae1bc10598f4b')
 
 package() {
