@@ -1,43 +1,48 @@
 # Maintainer: Victor Coscrato <vcoscrato@users.noreply.github.com>
 
 pkgname=speshell-git
-pkgver=r33.g042a13f
+pkgver=r40.g7181a40
 pkgrel=1
-pkgdesc="A desktop shell built with Quickshell: a bar and its panels, a launcher, and animated themes"
-arch=('any')
+pkgdesc="A desktop shell for Wayland: a bar and its panels, a launcher, and animated themes"
+arch=('x86_64')
 url="https://github.com/vcoscrato/speshell"
-license=('MIT')
+license=('MIT' 'LicenseRef-Slint-Royalty-free-2.0')
 depends=(
   'bash'
   'bluez'
   'coreutils'
   'curl'
   'diffutils'
+  'fontconfig'
+  'gcc-libs'
+  'glibc'
   'jq'
-  'libnotify'
+  'libglvnd'
+  'libxkbcommon'
   'networkmanager'
+  'pam'
   'pipewire'
-  'procps-ng'
+  'pipewire-pulse'
   'polkit'
   'pyalpm'
   'python'
-  'quickshell>=0.3.0'
   'sudo'
   'systemd'
   'upower'
   'util-linux'
+  'wayland'
   'wireplumber'
+  'xdg-utils'
 )
-makedepends=('git' 'just' 'qt6-shadertools')
+makedepends=('cargo' 'git')
+# Cargo strips the release binary, so a debug package would hold nothing.
+options=('!debug')
 optdepends=(
-  'hyprland: workspaces in the bar and the Displays panel'
-  'hyprsunset: night light'
+  'hyprland: workspaces in the bar, the Displays panel, and turning the displays off on idle'
   'hyprshutdown: closing apps gracefully on logging out of Hyprland'
   'tailscale: Tailscale in the Network panel'
   'paru: AUR packages in speshell system (or yay)'
-  'brightnessctl: brightness and keyboard backlight controls, and dimming on idle'
   'power-profiles-daemon: the system power profile following the power mode'
-  'cliphist: clipboard history'
   'greetd: the login screen'
   'matugen: theming other apps from the Speshell palette'
   'openconnect: OpenConnect VPN logins'
@@ -48,12 +53,10 @@ optdepends=(
   'swappy: annotating screenshots'
   'tesseract: copy text tool (with a tesseract-data package per language)'
   'wf-recorder: record tool'
-  'pipewire-audio: dictation tool, recording the microphone'
   'whisper-cpp: dictation tool, its speech server'
-  'wl-clipboard: clipboard capture, copy actions, and the tools'
+  'wl-clipboard: the tools copying what they capture'
   'wtype: dictation tool, typing the text'
   'zbar: scan code tool'
-  'xdg-utils: opening the config when VISUAL and EDITOR are unset or no terminal is found'
 )
 provides=('speshell')
 conflicts=('speshell')
@@ -67,26 +70,36 @@ pkgver() {
     "$(git rev-parse --short=7 HEAD)"
 }
 
+prepare() {
+  cd speshell
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
 build() {
   cd speshell
-  just shaders
+  # The binary finds its themes, icons, and scripts where package() puts shell/.
+  # Keep the absolute path to Slint's generated Rust out of the executable.
+  SPESHELL_DIR=/usr/share/speshell cargo rustc --bin speshell --release --locked --offline \
+    -- --remap-path-prefix="$srcdir/speshell=."
 }
 
 package() {
   cd speshell
 
-  # Speshell's two commands find the shell through their links.
-  install -d "$pkgdir/usr/share/speshell" "$pkgdir/usr/bin"
+  install -Dm755 target/release/speshell "$pkgdir/usr/bin/speshell"
+  install -d "$pkgdir/usr/share/speshell"
   cp -r shell/. "$pkgdir/usr/share/speshell/"
-  ln -s ../share/speshell/speshell "$pkgdir/usr/bin/speshell"
   ln -s ../share/speshell/greeter/speshell-greeter "$pkgdir/usr/bin/speshell-greeter"
 
   install -Dm644 README.md "$pkgdir/usr/share/doc/speshell/README.md"
+  install -Dm644 docs/MadeWithSlint-logo-whitebg.png -t "$pkgdir/usr/share/doc/speshell/docs"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 LICENSES/LicenseRef-Slint-Royalty-free-2.0.md -t "$pkgdir/usr/share/licenses/$pkgname"
+  ln -s "../../licenses/$pkgname" "$pkgdir/usr/share/doc/speshell/LICENSES"
+  ln -s LICENSES/LICENSE "$pkgdir/usr/share/doc/speshell/LICENSE"
   install -Dm644 shell/icons/tabler/LICENSE \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE.tabler-icons"
 
-  install -Dm644 packaging/speshell.desktop "$pkgdir/usr/share/applications/speshell.desktop"
   install -Dm644 packaging/speshell.service "$pkgdir/usr/lib/systemd/user/speshell.service"
   install -Dm644 -t "$pkgdir/usr/lib/systemd/system" packaging/speshell-greeter-theme@.{path,service}
   install -Dm755 packaging/speshell-greeter-theme.generator \
