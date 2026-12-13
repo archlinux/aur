@@ -2,7 +2,7 @@
 
 
 pkgname=cudatext-gtk2-bin
-pkgver=1.241.1.0
+pkgver=1.242.0.0
 pkgrel=1
 pkgdesc="Cross-platform text editor, written in Lazarus"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('cudatext')
 conflicts=('cudatext')
 options=('!strip')
 source=("https://sourceforge.net/projects/cudatext/files/release/${pkgver}/cudatext_${pkgver}-${pkgrel}_gtk2_amd64.deb")
-sha256sums=('9c0b7843d7e34d0b1dcfd891158e49996496c6544755d8a60196ef25b95ac805')
+sha256sums=('129ca4a4097dc705d5637ec39ac46c63ce1bea3ec0a36ff3533d385c0510889e')
 
 package() {
     tar xvf "${srcdir}/data.tar.zst" -C "${pkgdir}/"
