@@ -1,6 +1,6 @@
 # Maintainer: ねらひかだ <hkshirorom@yahoo.co.jp>
 pkgname=letsnote-wheelpad-bin
-pkgver=0.2.3
+pkgver=0.2.4
 pkgrel=1
 pkgdesc='Panasonic Let’s Note WheelPad circular touchpad scrolling daemon'
 arch=('x86_64')
@@ -47,7 +47,7 @@ source=(
 )
 noextract=("${_deb_file}")
 sha256sums=(
-  '8ff25e3950e355ca725a947fd37a57ad33636ec228fe791e0407a5953effde5c'
+  'be3265d3c635d13ef44eba18458c6165286e4497e5383d5e3ad3ba0238404ac2'
   '963692d01e1df2294eb7ec011eafe3b86f062bc22284a5a21101a642806e73e5'
   '62c7dfe96fc45903fd47c1d3a6cf61b37a7afc3fa32d472bfea7ed355d24e29a'
   '5e9c53d73c2ab62bf3ab4c090534874a66cb333852d4222b1a95d7a961cf9540'
