@@ -1,6 +1,6 @@
 pkgbase = clementine
 	pkgdesc = A modern music player and library organizer
-	pkgver = 1.4.8
+	pkgver = 1.4.9
 	pkgrel = 1
 	url = https://github.com/clementine-player/Clementine
 	arch = x86_64
@@ -39,7 +39,7 @@ pkgbase = clementine
 	optdepends = gst-plugins-ugly: "Ugly" plugin libraries
 	optdepends = gst-libav: FFmpeg plugin
 	optdepends = gvfs: Various devices support
-	source = git+https://github.com/clementine-player/Clementine.git#tag=1.4.8
-	sha256sums = 7829032c2b20a608806fd33e467fca097c61755667632266f99d3a4b4265a092
+	source = git+https://github.com/clementine-player/Clementine.git#tag=1.4.9
+	sha256sums = 9aadaa2fc6de10002ae6b2d91341724dd6a55dceb3d51148c3aaf7a2053e91c2
 
 pkgname = clementine
