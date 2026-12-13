@@ -1,0 +1,21 @@
+pkgbase = decker-overcash
+	pkgdesc = Shawn Overcash's cyberpunk hacking RPG Decker, native port with palparepa's fixes and changes
+	pkgver = 1.12
+	pkgrel = 1
+	url = https://github.com/BurekOne/decker-linux
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = python
+	depends = sdl2
+	depends = sdl2_ttf
+	depends = sdl2_mixer
+	depends = fontconfig
+	depends = ttf-liberation
+	depends = xdg-utils
+	depends = gcc-libs
+	depends = glibc
+	source = decker-linux-1.12.tar.gz::https://github.com/BurekOne/decker-linux/releases/download/v1.12/decker-linux-1.12.tar.gz
+	sha256sums = e7a3bec4c811e6da1483f1c576cee9b5af467d90472416597fb2ffa2462119ac
+
+pkgname = decker-overcash
