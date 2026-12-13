@@ -5,7 +5,7 @@
 _name=runawk
 pkgname="${_name}-git"
 pkgver=1.7.0.r1.f2755d4
-pkgrel=2
+pkgrel=3
 pkgdesc="AWK wrapper that provides support for modules"
 arch=('i686' 'x86_64')
 url="https://github.com/cheusov/${_name}"
@@ -39,13 +39,13 @@ build() {
   export PREFIX=/usr SYSCONFDIR=/etc MANDIR=/usr/share/man
   export SUBPRJ_DFLT='runawk modules examples a_getopt doc'
   
-  mkcmake all
+  MAKE=bmake mkcmake all
 }
 
 check() {
   cd "$srcdir/${_name}"
 
-  mkcmake test
+  MAKE=bmake mkcmake test
 }
 
 package() {
@@ -54,7 +54,7 @@ package() {
   export PREFIX=/usr SYSCONFDIR=/etc MANDIR=/usr/share/man
   export SUBPRJ_DFLT='runawk modules examples a_getopt doc'
   
-  mkcmake DESTDIR="$pkgdir" install
+  MAKE=bmake mkcmake DESTDIR="$pkgdir" install
 
   install -Dm644 <(sed -n '2,22p' "${_name}/${_name}.c" | sed 's/^.\*.//; s/^.\*//') "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
