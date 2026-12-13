@@ -1,6 +1,6 @@
 pkgbase = plumb
 	pkgdesc = Plasma system tray applet to route audio between apps and devices (PipeWire)
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
 	url = https://github.com/LabyStudio/plumb
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = plumb
 	depends = pipewire
 	depends = qt6-declarative
 	depends = kirigami
-	source = plumb-1.0.1.tar.gz::https://github.com/LabyStudio/plumb/releases/download/v1.0.1/plumb-1.0.1.tar.gz
-	sha256sums = e18938e098a2f294c7c2c555f99d940512923e802a24003fe1fe37c7a6f855d3
+	source = plumb-1.0.2.tar.gz::https://github.com/LabyStudio/plumb/releases/download/v1.0.2/plumb-1.0.2.tar.gz
+	sha256sums = 5c69d1ac3ed4de6eb5d415eea98826d32d301539f9bcf89766a6586258624b27
 
 pkgname = plumb
