@@ -1,4 +1,4 @@
-# Maintainer: Zhanibek Adilbekov <zhanibek.adilbekov@pm.me>
+# Maintainer: Frestein <fresteinart@gmail.com>
 # shellcheck disable=SC2034,SC2154
 pkgname=firefox-tridactyl-native-bin
 pkgver=1.25.1
