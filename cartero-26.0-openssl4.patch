@@ -1,0 +1,35 @@
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -495,9 +495,9 @@
+ 
+ [[package]]
+ name = "curl-sys"
+-version = "0.4.83+curl-8.15.0"
++version = "0.4.91+curl-8.22.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5830daf304027db10c82632a464879d46a3f7c4ba17a31592657ad16c719b483"
++checksum = "cd39579123e45bf762716bb893d43886ed1cabe6289455be29a4f1d4e37afb06"
+ dependencies = [
+  "cc",
+  "libc",
+@@ -506,7 +506,7 @@
+  "openssl-sys",
+  "pkg-config",
+  "vcpkg",
+- "windows-sys 0.59.0",
++ "windows-sys 0.60.2",
+ ]
+ 
+ [[package]]
+@@ -1859,9 +1859,9 @@
+ 
+ [[package]]
+ name = "openssl-sys"
+-version = "0.9.109"
++version = "0.9.118"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "90096e2e47630d78b7d1c20952dc621f957103f8bc2c8359ec81290d75238571"
++checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
+ dependencies = [
+  "cc",
+  "libc",

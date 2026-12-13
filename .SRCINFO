@@ -18,6 +18,8 @@ pkgbase = cartero
 	options = !lto
 	options = !strip
 	source = cartero-26.0.tar.xz::https://github.com/danirod/cartero/releases/download/v26.0/cartero-26.0.tar.xz
+	source = cartero-26.0-openssl4.patch
 	sha256sums = b8a6a610622b606e91f8971ad54b85f0bc971a69329b48ece297207b19bf3812
+	sha256sums = c59c7c6c135f6acadf8465e3477f5c91e8f7fb67992cb41e1576eafbcd13af7d
 
 pkgname = cartero
