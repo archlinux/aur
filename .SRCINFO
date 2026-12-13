@@ -1,6 +1,6 @@
 pkgbase = r-infinityflow
 	pkgdesc = Augmenting Massively Parallel Cytometry Experiments Using Multivariate Non-Linear Regressions
-	pkgver = 1.22.0
+	pkgver = 1.24.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/infinityFlow
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = r-infinityflow
 	optdepends = r-knitr
 	optdepends = r-rmarkdown
 	optdepends = r-tensorflow
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/infinityFlow_1.22.0.tar.gz
-	sha256sums = dde1f410013578da0b975de8592a0c287589f2298493ab005779dfad62aa7166
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/infinityFlow_1.24.0.tar.gz
+	sha256sums = 8cc4ccf28737259144c280bc6795853942ff441b34037484250f4c127e3cc136
 
 pkgname = r-infinityflow
