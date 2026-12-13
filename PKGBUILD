@@ -6,22 +6,22 @@
 # Contributor: even <kessiapinheiro @ gmail . com>
 
 pkgname=greenfoot
-pkgver=3.9.0
+pkgver=4.0.0
 pkgrel=1
 pkgdesc="Educational software designed to make learning programming easy and fun."
 arch=('any')
 url="https://www.${pkgname}.org"
 license=('GPL2' 'Apache' 'BSD' 'CPL' 'LGPL2' 'LGPL2.1' 'MIT' 'custom')
 depends=('archlinux-java-run' 'java-runtime=21' 'java-environment=21' 'java-openjfx=21')
-source=("https://www.${pkgname}.org/download/files/Greenfoot-linux-x64-${pkgver//.}.deb"
+source=("https://github.com/k-pet-group/BlueJ-Greenfoot/releases/download/GREENFOOT-RELEASE-${pkgver}/Greenfoot-linux-x64-${pkgver}.deb"
         "${pkgname}"
         "${pkgname}.desktop"
         "${pkgname}.xml")
-sha256sums=('406f0241b1fc013aaed44d2e92d8c80780c9fa2787a1f130c17fbc84849d5f49'
-            'fbc3ce24cceeadd5ef910582d1b4ea9cc4952187fd15aff7be66e22ac0407dd6'
+sha256sums=('5b392d31bd2a3c794f88b1457309ff2ea2857abe40729efdb21d06dd22851f68'
+            '1fda3aa6df8f420136beda015f8848ab9b19105d23f10d6ce4efb3aebe93cb3e'
             'b980d0084fbafbb3ea335bb3840d858898c692822f1c671969a91982e86c1b4f'
             'f1ea33e8289dfe31b9a0c4d88482a5ca5f75d663ba82ca986519f290e44789e4')
-	    
+
 prepare() {
   cd "${srcdir}"
   echo "Extracting archive ..."
