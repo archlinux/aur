@@ -3,7 +3,7 @@
 pkgname=paseo-cli
 _pkgname=cli
 _npmscope=@getpaseo
-pkgver=0.21.2
+pkgver=0.21.3
 pkgrel=1
 pkgdesc='Command-line interface for controlling Paseo AI coding agents'
 arch=('x86_64' 'aarch64')
@@ -14,9 +14,9 @@ makedepends=('npm')
 provides=('paseo')
 conflicts=('paseo' 'paseo-bin' 'paseo-cli-bun')
 source=("${_pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmscope}/${_pkgname}/-/${_pkgname}-${pkgver}.tgz"
-        "LICENSE-${pkgver}::https://raw.githubusercontent.com/getpaseo/paseo/9cba276aeb07d8cdaa7e397fe7887554b641ed69/LICENSE")
+        "LICENSE-${pkgver}::https://raw.githubusercontent.com/getpaseo/paseo/78ce8ef31e010c3aaa8045b946b644d2a57e6db1/LICENSE")
 noextract=("${_pkgname}-${pkgver}.tgz")
-sha256sums=('b66930904bb393735ed8d591358919ef6294a5f6253d0f8284209912ff179154'
+sha256sums=('ea977d026c471053ea8bd8439c15123e2987a29725fe0d28dc5f1f1651ecbc18'
             '79d5aedce6aa0adc547336dc1bd34c5cc9308ba110fac7079ed97515ee573ad3')
 options=('!strip' '!debug')
 
