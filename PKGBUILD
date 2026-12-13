@@ -1,6 +1,6 @@
 # Maintainer: Matt Brassey <matt@brassey.io>
 pkgname=agtop
-pkgver=2.5.1
+pkgver=2.5.2
 pkgrel=1
 pkgdesc="Terminal UI for monitoring AI coding agents (Claude Code, Codex, Aider, Cursor, Gemini, Goose, ...) — like top, but for agents."
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('gcc-libs')
 makedepends=('cargo')
 source=("agtop-${pkgver}.tar.gz::https://github.com/mbrassey/agtop/archive/v${pkgver}.tar.gz")
-sha256sums=('9eec5482e738a60bb63eb1b61012fa12ca12af8b4e6354dde376b17d09dfebed')
+sha256sums=('c683c724b20522e02e1a50490e9d2599dbdb31ded588b3dc6cd9edb7ea75c6d8')
 options=('!debug')
 
 prepare() {
