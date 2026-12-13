@@ -1,6 +1,6 @@
 pkgbase = lyrune-bin
 	pkgdesc = Fast native QQ Music desktop client built with Rust and GPUI (prebuilt binary)
-	pkgver = 1.9.1
+	pkgver = 1.10.0
 	pkgrel = 1
 	url = https://github.com/amtoaer/lyrune
 	arch = x86_64
@@ -18,17 +18,17 @@ pkgbase = lyrune-bin
 	depends = vulkan-icd-loader
 	depends = wayland
 	optdepends = org.freedesktop.secrets: persist QQ Music credentials
-	provides = lyrune=1.9.1
+	provides = lyrune=1.10.0
 	conflicts = lyrune
 	options = !debug
 	options = !strip
-	source = lyrune.desktop::https://raw.githubusercontent.com/amtoaer/lyrune/v1.9.1/packaging/linux/lyrune.desktop
-	source = lyrune.svg::https://raw.githubusercontent.com/amtoaer/lyrune/v1.9.1/packaging/linux/lyrune.svg
+	source = lyrune.desktop::https://raw.githubusercontent.com/amtoaer/lyrune/v1.10.0/packaging/linux/lyrune.desktop
+	source = lyrune.svg::https://raw.githubusercontent.com/amtoaer/lyrune/v1.10.0/packaging/linux/lyrune.svg
 	sha256sums = 91ef70cfb609f0b32808f0cd40004f6800f43a176cb26a5819628d16c4af9f44
 	sha256sums = 68913e1ef3f2c4be855b046d7ec69d21371653cff22d40803a90c42cbf231abe
-	source_x86_64 = lyrune-v1.9.1-linux-amd64.tar.gz::https://github.com/amtoaer/lyrune/releases/download/v1.9.1/lyrune-v1.9.1-linux-amd64.tar.gz
-	sha256sums_x86_64 = 266acf3b2459e4839513bd4875464c44cfbb640f655a364caa920dfef5dbf88b
-	source_aarch64 = lyrune-v1.9.1-linux-arm64.tar.gz::https://github.com/amtoaer/lyrune/releases/download/v1.9.1/lyrune-v1.9.1-linux-arm64.tar.gz
-	sha256sums_aarch64 = 9905f4d0054556eadf1406374a1542f2efef4f59df9a78070a60cf955632dcb4
+	source_x86_64 = lyrune-v1.10.0-linux-amd64.tar.gz::https://github.com/amtoaer/lyrune/releases/download/v1.10.0/lyrune-v1.10.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 554ffaa0553c51ac9f6a726af150fe207c12eb37d3bd6fcfda3544187a80a351
+	source_aarch64 = lyrune-v1.10.0-linux-arm64.tar.gz::https://github.com/amtoaer/lyrune/releases/download/v1.10.0/lyrune-v1.10.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 4c607007fb8c932c23e2b3931043da7fcc5bd4bac7ca0a0a7b730ea50167d506
 
 pkgname = lyrune-bin
