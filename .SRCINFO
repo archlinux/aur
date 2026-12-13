@@ -1,6 +1,6 @@
 pkgbase = compozy-bin
 	pkgdesc = An operating system for AI agents
-	pkgver = 0.8.6
+	pkgver = 0.8.7
 	pkgrel = 1
 	url = https://github.com/compozy/compozy
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = compozy-bin
 	provides = compozy
 	conflicts = compozy
 	options = !debug
-	source_x86_64 = compozy-bin-0.8.6-x86_64.tar.gz::https://github.com/compozy/compozy/releases/download/v0.8.6/compozy_linux_x86_64.tar.gz
-	sha256sums_x86_64 = 8bcb8a26d9f97a20fbf79e5821c4ae15e633f38d161b96bc849ca621aaadacba
-	source_aarch64 = compozy-bin-0.8.6-aarch64.tar.gz::https://github.com/compozy/compozy/releases/download/v0.8.6/compozy_linux_arm64.tar.gz
-	sha256sums_aarch64 = edc68245a516a72fc12b5c76c8fc4fc25123c78ce44f7e05e4f1ef8ca1c17d5b
+	source_x86_64 = compozy-bin-0.8.7-x86_64.tar.gz::https://github.com/compozy/compozy/releases/download/v0.8.7/compozy_linux_x86_64.tar.gz
+	sha256sums_x86_64 = 5c638b9727bed442747f67284b452a670ac463cd2dd1d8f4919b2258bf14f2eb
+	source_aarch64 = compozy-bin-0.8.7-aarch64.tar.gz::https://github.com/compozy/compozy/releases/download/v0.8.7/compozy_linux_arm64.tar.gz
+	sha256sums_aarch64 = 60060a862cee3ada512b16399c4a9a0496604be5212e806e645b952b1a913021
 
 pkgname = compozy-bin
