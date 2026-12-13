@@ -10,7 +10,7 @@
 # set pkgver, run `updpkgsums` and `makepkg --printsrcinfo > .SRCINFO`.
 
 pkgname=stratagram
-pkgver=1.3.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc='Network diagram editor: standardized stencils and line types, quick add and auto layout'
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ optdepends=('xdg-desktop-portal: the desktop'"'"'s own open and save dialogs')
 # which the Rust linker cannot read.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/shinsterneck/stratagram/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('1f7a004afa5d38d833a2690277f1581fbd7448c7e637bb18f357b283a91920bd')
+sha256sums=('13175f966095c689ce989b32459856ee728e00e8b8c7bf02efd39c32fbfcf17f')
 
 prepare() {
   cd "$pkgname-$pkgver"
