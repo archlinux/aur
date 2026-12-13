@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=certgraph-bin
-pkgver=0.1.3
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="OSINT tool that crawls the graph of certificate alternate names"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/certgraph_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/certgraph_linux_arm64.tar.gz")
-sha256sums_x86_64=('0245801ed916d248f861385af7ccc7a6865a280d627221568170c9867543ef02')
-sha256sums_aarch64=('3ba5e34d282f757600f05a300f4c99fa707e1c4bfeb896e82b6a858f6670f694')
+sha256sums_x86_64=('57d30122ae7e54668dc48d2577d06225af2bc340437604a6e4aba0715f4d1e29')
+sha256sums_aarch64=('64a75668ed18a3c6bb35db6d70355d71a91c5bfffd565890a04ed0ed4773f834')
 
 package() {
   install -Dm755 "certgraph" "${pkgdir}/usr/bin/certgraph"
