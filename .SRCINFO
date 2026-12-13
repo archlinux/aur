@@ -1,6 +1,6 @@
 pkgbase = stalker-gamma-server-bin
 	pkgdesc = companion server for stalker-gamma-cli (appimage)
-	pkgver = 1.50.0
+	pkgver = 1.51.0
 	pkgrel = 1
 	url = https://github.com/FaithBeam/stalker-gamma-cli
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = stalker-gamma-server-bin
 	license = GPL-3.0-or-later
 	depends = fuse2
 	options = !strip
-	source_x86_64 = stalker-gamma-server+linux.x64-1.50.0.AppImage::https://github.com/FaithBeam/stalker-gamma-cli/releases/download/1.50.0/stalker-gamma-server+linux.x64.AppImage
-	sha256sums_x86_64 = 4a0c5437b3b1d1110850726db706cc3627e9d496295fc0d470223a0944b126a1
-	source_aarch64 = stalker-gamma-server+linux.arm64-1.50.0.AppImage::https://github.com/FaithBeam/stalker-gamma-cli/releases/download/1.50.0/stalker-gamma-server+linux.arm64.AppImage
-	sha256sums_aarch64 = 2e828b27ffe6d78a9137b488731377b8393a25daf1015ece5e30a8119937b63e
+	source_x86_64 = stalker-gamma-server+linux.x64-1.51.0.AppImage::https://github.com/FaithBeam/stalker-gamma-cli/releases/download/1.51.0/stalker-gamma-server+linux.x64.AppImage
+	sha256sums_x86_64 = 69786bfd3de84db0e5580dffbf559091a4d4e4ffbf4dba8040cf546db50e6742
+	source_aarch64 = stalker-gamma-server+linux.arm64-1.51.0.AppImage::https://github.com/FaithBeam/stalker-gamma-cli/releases/download/1.51.0/stalker-gamma-server+linux.arm64.AppImage
+	sha256sums_aarch64 = 8f55792a266607743989d98f49fccf347875fcaffad47b939967fd9c80f773d2
 
 pkgname = stalker-gamma-server-bin
