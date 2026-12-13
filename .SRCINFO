@@ -1,6 +1,6 @@
 pkgbase = kiekje
 	pkgdesc = Capture, mark up and keep screenshots
-	pkgver = 0.1.0alpha15
+	pkgver = 0.1.0alpha16
 	pkgrel = 1
 	url = https://github.com/remcostoeten/kiekje
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = kiekje
 	optdepends = tesseract: copying the text in a region
 	optdepends = tesseract-data-eng: English for text capture; add tesseract-data-nld and others for more languages
 	options = !lto
-	source = kiekje-0.1.0-alpha.15.tar.gz::https://github.com/remcostoeten/kiekje/archive/refs/tags/v0.1.0-alpha.15.tar.gz
-	sha256sums = 330bd079f80fbf9b4199c5d4ad05c43956fc1349cd17d0dd89c85c80a606d6da
+	source = kiekje-0.1.0-alpha.16.tar.gz::https://github.com/remcostoeten/kiekje/archive/refs/tags/v0.1.0-alpha.16.tar.gz
+	sha256sums = e74d5642b8468e27efddf7da0827907769084f2a4f79202b793fb73d8784de09
 
 pkgname = kiekje
