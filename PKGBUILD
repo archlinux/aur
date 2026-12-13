@@ -6,7 +6,7 @@
 # sit on the same machine without pacman having to pick one.
 
 pkgname=heatsync-tui
-pkgver=0.18.1
+pkgver=0.18.2
 pkgrel=1
 pkgdesc='heat-sorted live multichat in the terminal — twitch, kick + youtube (read-only), real emotes, vim keys'
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,7 @@ options=('!lto')
 depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate")
-sha256sums=('d44f21d6204f33af942a1300a4c4a23282a551865f27a0919df556519de242ca')
+sha256sums=('b312bb9cf3b7dd436a261c5fa4c7b19e532358c55fc068d2b24009c5a05688b6')
 
 prepare() {
   cd "$pkgname-$pkgver"
