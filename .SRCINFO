@@ -1,6 +1,6 @@
 pkgbase = nexus-shell
 	pkgdesc = NEXUS Shell: a standalone Wayland desktop built around NEXUS, using KWin as compositor
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/praneethashok14/nexus-shell
 	arch = x86_64
@@ -46,7 +46,7 @@ pkgbase = nexus-shell
 	optdepends = systemsettings: the KDE settings pages NEXUS Settings links to
 	optdepends = konsole: terminal from the desktop menu
 	optdepends = dolphin: file manager
-	source = nexus-shell::git+https://github.com/praneethashok14/nexus-shell.git#tag=v0.2.1
+	source = nexus-shell::git+https://github.com/praneethashok14/nexus-shell.git#tag=v0.2.2
 	sha256sums = SKIP
 
 pkgname = nexus-shell
