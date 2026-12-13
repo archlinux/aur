@@ -2,13 +2,13 @@
 # Development version of Sunshine Store (the window and terminal front end of UNI), built from the git repository.
 pkgname=sunshine-store-git
 _pkgname=sunshine-store
-pkgver=0.12.10.r2.g8d09ab5
+pkgver=0.12.15.r0.g4a510e7
 pkgrel=1
 pkgdesc="App store on top of UNI, as a window and in the terminal: pacman, AUR, Flatpak, AppImage and Snap, with themes, add-ons and widgets (git version)"
 arch=('any')
 url="https://github.com/tak0dan/sunshine-store"
 license=('GPL-3.0-or-later' 'LicenseRef-SunshineOS-Images')   # the images are not under the GPL
-depends=('uni-pkg-git' 'python-pyqt6' 'python-textual' 'python-rich')
+depends=('uni-pkg-git>=0.8.7' 'python-pyqt6' 'python-textual' 'python-rich')
 makedepends=('git')
 optdepends=('libjxl: icons of repository apps'
             'qt6-imageformats: extra image formats'
