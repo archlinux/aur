@@ -1,0 +1,23 @@
+pkgbase = munquet
+	pkgdesc = Convert data files into efficient Parquet format
+	pkgver = 0.2.3
+	pkgrel = 1
+	url = https://gitlab.com/zulfian1732/munquet
+	arch = any
+	license = GPL-3.0-or-later
+	checkdepends = appstream
+	checkdepends = desktop-file-utils
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = gtk4
+	depends = hicolor-icon-theme
+	depends = libadwaita
+	depends = python
+	depends = python-gobject
+	depends = python-pyarrow
+	source = https://gitlab.com/zulfian1732/munquet/-/archive/v0.2.3/munquet-v0.2.3.tar.gz
+	sha256sums = 4f6e4535bcbf6c94d478b2c314db59c33dfbd80a15b93c6364f2916f3b61d271
+
+pkgname = munquet
