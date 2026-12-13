@@ -4,6 +4,12 @@ Bark & Bake on Arch Linux
 Run bark-and-bake from your regular desktop session and open
 http://127.0.0.1:7862. The frontend works without inference models.
 
+The package contains the published Gradio wheel in a private directory.
+It uses the same HTTPX2 and MCP compatibility backports as the Arch AUR
+python-gradio recipe, based on Gradio upstream changes #13920 and #13921.
+The package runs Bark & Bake's CPU tests and doesn't rebuild Gradio or depend
+on its optional Transformers, kernels, or audio test stack.
+
 For generation, install the ROCm workers and model weights separately.
 Follow the Model Lab instructions in docs/model-lab.md:
 https://github.com/TheAssFoundation/BarkAndBake/blob/main/docs/model-lab.md
