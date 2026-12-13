@@ -2,7 +2,7 @@
 # Contributor: Iswad
 
 pkgname=touchdesigner-linux
-pkgver=1.10.7
+pkgver=1.10.8
 pkgrel=1
 pkgdesc="Run TouchDesigner on Linux"
 arch=('x86_64')
@@ -19,7 +19,8 @@ depends=(
     'lib32-libxrandr' 'lib32-libxi' 'lib32-libxcursor'
     'lib32-libxfixes' 'lib32-libxinerama' 'lib32-libxxf86vm'
     'lib32-libxcomposite' 'lib32-gnutls' 'lib32-freetype2'
-    'lib32-fontconfig' 'lib32-alsa-lib' 'xorg-xwayland'
+    'lib32-fontconfig' 'lib32-alsa-lib' 'lib32-libunwind'
+    'libunwind' 'xorg-xwayland'
 )
 makedepends=()
 optdepends=('nvidia-utils: NVIDIA GPU acceleration')
@@ -110,7 +111,15 @@ build() {
     export WINEPREFIX="${srcdir}/prefix-template" WINEDLLOVERRIDES="mscoree="
     export PATH="${srcdir}/soda-wine/bin:${PATH}"
     mkdir -p "${WINEPREFIX}"
-    wine64 wineboot -u >/dev/null 2>&1 || true
+    # Keep the log: when Wine cannot start (missing libunwind, no display...)
+    # the real reason is in here, not in the later "installer did not
+    # complete" message.
+    wine64 wineboot -u >"${srcdir}/wineboot.log" 2>&1 || true
+    if [ ! -d "${WINEPREFIX}/drive_c/windows/system32" ]; then
+        error "Wine could not initialise its prefix."
+        tail -n 20 "${srcdir}/wineboot.log" >&2 2>/dev/null || true
+        return 1
+    fi
     "${srcdir}/dxvk/setup_dxvk.sh" install >/dev/null 2>&1 || true
     "${srcdir}/winetricks" -q corefonts >/dev/null 2>&1 || true
     msg2 "Wine prefix ready."
