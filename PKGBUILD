@@ -13,9 +13,13 @@ pkgrel=1
 epoch=2
 pkgdesc="FireDragon is a cross-platform, feature-rich and privacy-focused web browser"
 url="https://gitlab.com/garuda-linux/firedragon/firedragon13"
-arch=(x86_64 aarch64)
+arch=(
+  x86_64
+  aarch64
+)
 license=(MPL-2.0)
-depends=(alsa-lib
+depends=(
+  alsa-lib
   at-spi2-core
   bash
   cairo
@@ -44,26 +48,31 @@ depends=(alsa-lib
   nspr
   nss
   pango
-  ttf-font)
+  ttf-font
+)
 makedepends=(git)
-optdepends=('hunspell-en_US: Spell checking, American English'
+optdepends=(
+  'hunspell-en_US: Spell checking, American English'
   'libnotify: Notification integration'
   'networkmanager: Location detection via available WiFi networks'
   'speech-dispatcher: Text-to-Speech'
-  'xdg-desktop-portal: Screensharing with Wayland')
+  'xdg-desktop-portal: Screensharing with Wayland'
+)
 provides=($_pkgname)
 conflicts=($_pkgname)
 replaces=($__pkgname-next-bin)
 options=(!emptydirs)
 install=$_pkgname.install
-noextract=($__pkgname-v$_pkgver.linux-x64.tar.xz
-  $__pkgname-v$_pkgver.linux-arm64.tar.xz)
+noextract=(
+  $__pkgname-v$_pkgver.linux-x64.tar.xz
+  $__pkgname-v$_pkgver.linux-arm64.tar.xz
+)
 source=($_pkgname::git+$url.git#tag=v$_pkgver)
 source_x86_64=($__pkgname-v$_pkgver.linux-x64.tar.xz::$url/-/releases/v$_pkgver/downloads/$__pkgname.linux-x64.tar.xz)
 source_aarch64=($__pkgname-v$_pkgver.linux-arm64.tar.xz::$url/-/releases/v$_pkgver/downloads/$__pkgname.linux-arm64.tar.xz)
-sha256sums=('36161d4a1bbce97c2d3e23add40102fd440cec19f7ba20c5e125caa75166e3cc')
-sha256sums_x86_64=('d03a8cf94d6c5b6cb079fac0130b8e9d06961e12eed2ed1ecc21fa9b2e4030f9')
-sha256sums_aarch64=('f97487d64dc7845cd25d65c0388aed2e27ff87e96983d077b07458a7ed96cbd2')
+sha256sums=(36161d4a1bbce97c2d3e23add40102fd440cec19f7ba20c5e125caa75166e3cc)
+sha256sums_x86_64=(d03a8cf94d6c5b6cb079fac0130b8e9d06961e12eed2ed1ecc21fa9b2e4030f9)
+sha256sums_aarch64=(f97487d64dc7845cd25d65c0388aed2e27ff87e96983d077b07458a7ed96cbd2)
 
 package() {
   mkdir -p "$pkgdir/usr/lib"
