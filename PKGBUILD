@@ -7,8 +7,8 @@
 pkgname=plasmazones
 # pkgver/pkgrel are placeholders; CI rewrites them against the release tag
 # before publishing. See update-aur.sh in this directory.
-pkgver=3.6.1
-pkgrel=2
+pkgver=3.6.2
+pkgrel=1
 pkgdesc='Window snapping, tiling and scrolling for KDE Plasma'
 arch=('x86_64')
 url='https://github.com/phosphorworks/PlasmaZones'
@@ -72,9 +72,9 @@ conflicts=('plasmazones-bin' 'plasmazones-git')
 # contain them.
 source=(
     "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
-    "phosphor-libs-4fa4a48676ce2f47e643131d77ed8db1b1770731.tar.gz::https://github.com/phosphorworks/phosphor-libs/archive/4fa4a48676ce2f47e643131d77ed8db1b1770731.tar.gz"
-    "phosphor-engine-libs-d233b7e120c183ee9ea3aa1b53bf636f6957184e.tar.gz::https://github.com/phosphorworks/phosphor-engine-libs/archive/d233b7e120c183ee9ea3aa1b53bf636f6957184e.tar.gz"
-    "phosphor-components-b281975a8f03206b92d7d199f9fe96da1cd831c2.tar.gz::https://github.com/phosphorworks/phosphor-components/archive/b281975a8f03206b92d7d199f9fe96da1cd831c2.tar.gz"
+    "phosphor-libs-718e1545c54de14661129b49ec63cd2a83dcbd8a.tar.gz::https://github.com/phosphorworks/phosphor-libs/archive/718e1545c54de14661129b49ec63cd2a83dcbd8a.tar.gz"
+    "phosphor-engine-libs-c3df911f5ebdbb2b2b494ef095e14a2555d3d40e.tar.gz::https://github.com/phosphorworks/phosphor-engine-libs/archive/c3df911f5ebdbb2b2b494ef095e14a2555d3d40e.tar.gz"
+    "phosphor-components-775ce0cf5eced9800b580d4963f6e9fbb28673de.tar.gz::https://github.com/phosphorworks/phosphor-components/archive/775ce0cf5eced9800b580d4963f6e9fbb28673de.tar.gz"
     "phosphor-branding-0.3.1.tar.gz::https://github.com/phosphorworks/branding/releases/download/v0.3.1/phosphor-branding-0.3.1.tar.gz"
     "phosphor-shader-packs-c740fbad13fe8d166a5ebca0de18285ef045772c.tar.gz::https://github.com/phosphorworks/phosphor-shader-packs/archive/c740fbad13fe8d166a5ebca0de18285ef045772c.tar.gz"
     "luau-0.745.tar.gz::https://github.com/luau-lang/luau/archive/refs/tags/0.745.tar.gz"
@@ -83,9 +83,9 @@ source=(
     "plasmazones-refresh-sycoca"
 )
 noextract=(
-    'phosphor-libs-4fa4a48676ce2f47e643131d77ed8db1b1770731.tar.gz'
-    'phosphor-engine-libs-d233b7e120c183ee9ea3aa1b53bf636f6957184e.tar.gz'
-    'phosphor-components-b281975a8f03206b92d7d199f9fe96da1cd831c2.tar.gz'
+    'phosphor-libs-718e1545c54de14661129b49ec63cd2a83dcbd8a.tar.gz'
+    'phosphor-engine-libs-c3df911f5ebdbb2b2b494ef095e14a2555d3d40e.tar.gz'
+    'phosphor-components-775ce0cf5eced9800b580d4963f6e9fbb28673de.tar.gz'
     'phosphor-branding-0.3.1.tar.gz'
     'phosphor-shader-packs-c740fbad13fe8d166a5ebca0de18285ef045772c.tar.gz'
     'luau-0.745.tar.gz'
@@ -97,10 +97,10 @@ noextract=(
 # awk rewrite in the publish-aur job, and update-aur.sh). Keep one entry per
 # line with the release tarball's first: that rewrite relies on both.
 sha256sums=(
-    'ee868bac1f448929dcd6ff73cad5d3f504f9fe06ceff5876763d07f3b24750c0'
-    '80e75cb22638cd13d7e31f6e76aa933b3f9d9170cb0168e0c31c729f943c5f1e' # phosphor-libs-4fa4a48676ce2f47e643131d77ed8db1b1770731.tar.gz
-    '652283ac06356237456ec07085565c4f76a5536dddd3ae42cb054541a82a6560' # phosphor-engine-libs-d233b7e120c183ee9ea3aa1b53bf636f6957184e.tar.gz
-    '7d74225a9b907d521118b3271a9fc96132c47c0c6b65f36accd7bc3774083acf' # phosphor-components-b281975a8f03206b92d7d199f9fe96da1cd831c2.tar.gz
+    '2b6f50dd9bb6c153c2b99f9501e73dca75a0bb56d06f8fc2d7a29ee8026c7e99'
+    'c83d45fa5892442dd52ded4916ca6be415c5123707c182ffd01aff89237de32d' # phosphor-libs-718e1545c54de14661129b49ec63cd2a83dcbd8a.tar.gz
+    '7d0b33a950e75864b8f8fcf44bb472c2c8dedd94a0d464d01d02751a2b15447e' # phosphor-engine-libs-c3df911f5ebdbb2b2b494ef095e14a2555d3d40e.tar.gz
+    'd639436e039e1b4c9e02ede6ff1bd74114e8117af311a25aa9c43215ea7e9932' # phosphor-components-775ce0cf5eced9800b580d4963f6e9fbb28673de.tar.gz
     'd6ec9261d4391148f5c21dfb02be410214d42ea675f1558a826042d63f495094' # phosphor-branding-0.3.1.tar.gz
     '12307d154468138887a90534777be9102654ac53b593bbfd18e0fce11881c57a' # phosphor-shader-packs-c740fbad13fe8d166a5ebca0de18285ef045772c.tar.gz
     '53c22773bace6cabbabaead576fbc08d11a0317fce11a3dbf9d027dda6849248' # luau-0.745.tar.gz
@@ -111,7 +111,9 @@ sha256sums=(
 install=plasmazones.install
 
 build() {
-    cmake -B build -S "PlasmaZones-$pkgver" \
+    # Ninja runs a few more jobs than the machine has CPUs. With make, --parallel
+    # with no number starts every job at once, and the build runs out of memory.
+    cmake -B build -S "PlasmaZones-$pkgver" -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/usr \
         -DCMAKE_INSTALL_LIBDIR=lib \
@@ -142,6 +144,43 @@ package() {
     # `cmake --install` above also installs PlasmaZones' private copy of
     # the Phosphor libraries and their layer-shell plugin in
     # /usr/lib/phosphor-works/plasmazones, and the notices of the code they
-    # compile in, in /usr/share/licenses/plasmazones. It installs no headers,
-    # CMake packages or files in Qt's directories.
+    # compile in, in /usr/share/licenses/plasmazones. It installs no headers or
+    # CMake packages. The two control modules of the settings app go to
+    # /usr/lib/qt6/plugins/phosphor-works/control, and find the private
+    # libraries through their run path.
+
+    _check_settings_modules "PlasmaZones-$pkgver"
+}
+
+# The settings app loads its two control modules through its module catalog,
+# and reads its translations and the placement host file at run time. A missing
+# file shows as a missing page or an untranslated one, not as an error. Thus
+# the package fails here when one of them is missing, and when a module cannot
+# find the private libraries. The run path counts four levels up from the
+# module, from /usr/lib/qt6/plugins/phosphor-works/control to /usr/lib.
+# The argument is the source tree.
+# A tree of the 3.6 line builds no control modules (its settings app holds its
+# pages), so the modules are checked only in a tree that builds them.
+_check_settings_modules() {
+    local tree=$1 module file dyn
+    if [[ -f $tree/settings/modules/plasmazones/CMakeLists.txt ]]; then
+        for module in placement plasmazones; do
+            file="$pkgdir/usr/lib/qt6/plugins/phosphor-works/control/$module.so"
+            [[ -f $file ]] || { echo "missing: $file" >&2; return 1; }
+            dyn=$(readelf -d "$file")
+            printf '%s\n' "$dyn" | grep -E 'Library r(un)?path: \[\$ORIGIN/\.\./\.\./\.\./\.\./phosphor-works/plasmazones\]' >/dev/null ||
+                { echo "wrong run path: $file" >&2; return 1; }
+        done
+    else
+        echo "This tree builds no control modules. Their check is skipped."
+    fi
+    for file in \
+        usr/lib/phosphor-works/plasmazones/libPhosphorControl.so.0 \
+        usr/share/phosphor-works/placement-hosts/plasmazones.json \
+        usr/share/phosphor-works/plasmazones/translations/control-module-placement_de.qm \
+        usr/share/phosphor-works/plasmazones/translations/control-module-plasmazones_de.qm \
+        usr/share/phosphor-works/plasmazones/translations/facet_de.qm \
+        usr/share/phosphor-works/plasmazones/translations/plasmazones_de.qm; do
+        [[ -f $pkgdir/$file ]] || { echo "missing: /$file" >&2; return 1; }
+    done
 }
