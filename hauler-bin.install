@@ -6,11 +6,21 @@ post_upgrade() {
   fi
 }
 
+# While hauler is still there, it undoes exactly what it did (Firefox policies included).
+pre_remove() {
+  if [ -f /var/lib/hauler/browser/id ]; then
+    /usr/bin/hauler browser remove >/dev/null 2>&1 || true
+  fi
+}
+
+# Whatever is left (an older layout, or `remove` failed).
 post_remove() {
   rm -f /etc/opt/chrome/policies/managed/hauler.json /etc/chromium/policies/managed/hauler.json \
     /etc/brave/policies/managed/hauler.json /etc/opt/vivaldi/policies/managed/hauler.json \
     /etc/opt/edge/policies/managed/hauler.json \
     /etc/opt/chrome/native-messaging-hosts/io.github.asafelobotomy.hauler.json \
     /etc/chromium/native-messaging-hosts/io.github.asafelobotomy.hauler.json
+  rm -f /usr/lib/mozilla/native-messaging-hosts/io.github.asafelobotomy.hauler.json \
+    /usr/lib/firefox/browser/extensions/hauler@asafelobotomy.github.io.xpi
   rm -rf /var/lib/hauler/browser
 }
