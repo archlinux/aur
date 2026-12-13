@@ -1,7 +1,7 @@
 # Maintainer: Igor Kalicinski <igorkalicinski@gmail.com>
 # Updated by .github/workflows/release.yml: pkgver and sha256sums are filled in per release.
 pkgname=openmasterhub-bin
-pkgver=2.5.0
+pkgver=2.6.0
 pkgrel=1
 pkgdesc="Service and desktop app for the Cooler Master MasterHUB modular controller"
 arch=('x86_64')
@@ -21,7 +21,7 @@ provides=('openmasterhub')
 conflicts=('openmasterhub' 'openmasterhub-git')
 install=openmasterhub.install
 source=("openmasterhub-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/openmasterhub-${pkgver}-x86_64.tar.gz")
-sha256sums=('7c7ef3da6d71fb5f24a8657558ea6d153a6b1e7f0f0c91c1d87b003aea88d8a4')
+sha256sums=('2a2b64bad9c2647dfef42ba015ae0d83da2178e6a3a21eb39969878190bff079')
 
 package() {
   cd "openmasterhub-${pkgver}-x86_64"
