@@ -1,6 +1,6 @@
 pkgbase = quickshare-bin
 	pkgdesc = Quick and simple file sharing between devices
-	pkgver = 0.11.4
+	pkgver = 0.12.2
 	pkgrel = 1
 	url = https://github.com/ihexxa/quickshare
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = quickshare-bin
 	provides = quickshare
 	conflicts = quickshare
 	options = !debug
-	source = quickshare-bin-0.11.4-LICENSE::https://raw.githubusercontent.com/ihexxa/quickshare/v0.11.4/LICENSE
+	source = quickshare-bin-0.12.2-LICENSE::https://raw.githubusercontent.com/ihexxa/quickshare/v0.12.2/LICENSE
 	sha256sums = 8e1c608ff068dae9f02ca7ed877d310f4877376f20b8458ab568152297031efc
-	source_x86_64 = quickshare-bin-0.11.4-x86_64.zip::https://github.com/ihexxa/quickshare/releases/download/v0.11.4/quickshare_linux_amd64.zip
-	sha256sums_x86_64 = 36256309c20e5494bafc499f5b9288c41c3d12ac63c4ffced25aae6754ae4ce0
-	source_aarch64 = quickshare-bin-0.11.4-aarch64.zip::https://github.com/ihexxa/quickshare/releases/download/v0.11.4/quickshare_linux_arm64.zip
-	sha256sums_aarch64 = b8434a01bba52feeed64d462a1d2ce110aa36aa7b020376ad0df37718230e7e7
+	source_x86_64 = quickshare-bin-0.12.2-x86_64.zip::https://github.com/ihexxa/quickshare/releases/download/v0.12.2/quickshare_linux_amd64.zip
+	sha256sums_x86_64 = 884f88084ccb5f32aeee7f405455b42c2f75fb9a6fd7b8abbcb3bfeda271b701
+	source_aarch64 = quickshare-bin-0.12.2-aarch64.zip::https://github.com/ihexxa/quickshare/releases/download/v0.12.2/quickshare_linux_arm64.zip
+	sha256sums_aarch64 = 48241256e8f7fe0712f86cc0e1435ff1be7ef7024bbddd67cdf0b171baf5834e
 
 pkgname = quickshare-bin
