@@ -1,4 +1,5 @@
-# Maintainer: Daniël Nazarkin <aur@danicatgames.nl>
+# Maintainer: agony <27015 at riseup dot net>
+# Contributor: Daniël Nazarkin <aur@danicatgames.nl>
 
 pkgname=zensical-bin
 pkgver=0.0.69
