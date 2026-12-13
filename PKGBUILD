@@ -2,7 +2,7 @@
 
 _pkgname=PKHeX
 pkgname=pkhex-bin
-pkgver=26.10.18
+pkgver=26.12.02
 pkgrel=1
 pkgdesc="Pokémon core series save editor, programmed in C#."
 arch=('x86_64')
@@ -14,7 +14,7 @@ source=("https://downloads.iusearchbtw.nl/PKHeX-${pkgver}.tar.gz"
         "launcher"
         "icon.png"
         "pkhex.desktop")
-sha256sums=('355635f05a66baa3707e8f7637a286797dcbd2989eb77f5b4a97a2f02e1978c8'
+sha256sums=('bc882f97c95ba8bcc3e53a204e85151f7032bb8c204367a2784d57ea879a2a48'
             '719553125841d37c233adfe2265a3f3802a218093cd42a79e1f2fe2937bf468d'
             '688456b442d51a9cdcffeb053099f23e3333e492c5b9d9266e97da7cd077b89b'
             'aa7d55c6d05a79671d38f8c4133b1fbf01d5106200d97c47658e78421e62b0d4')
