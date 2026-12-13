@@ -11,7 +11,7 @@
 pkgname=uefi-manager
 pkgrel=1
 pkgdesc="A graphical tool for managing UEFI boot entries"
-pkgver=26.11
+pkgver=26.12
 arch=('x86_64' 'i686')
 url="https://mxlinux.org"
 license=('GPL-3.0-or-later')
@@ -19,11 +19,11 @@ depends=('efibootmgr' 'qt6-base' 'polkit')
 optdepends=('cryptsetup: unlock encrypted partitions'
             'xdg-utils: open help and license links')
 makedepends=('cmake' 'ninja' 'qt6-tools')
-source=("https://github.com/MX-Linux/uefi-manager/archive/refs/tags/26.11.tar.gz")
-sha256sums=('1c2e3ffe61b68a323ed47f233d6ab523fa82f7d8d2c7bdd2aaf1a330adcec0db')
+source=("https://github.com/MX-Linux/uefi-manager/archive/refs/tags/26.12.tar.gz")
+sha256sums=('d0f6aa879cfd17aef63fc7e31bb0c66c1967c2fe58f19675116981ccaa39c8b1')
 
 # dpkg-source packed the tarball from a directory called "src".
-_srcdir="uefi-manager-26.11"
+_srcdir="uefi-manager-26.12"
 
 build() {
     cd "${srcdir}/${_srcdir}"
