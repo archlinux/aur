@@ -1,6 +1,6 @@
 # Maintainer: Praneeth Ashok Kumar <praneethashok14@gmail.com>
 pkgname=nexus-shell
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="NEXUS Shell: a standalone Wayland desktop built around NEXUS, using KWin as compositor"
 arch=('x86_64' 'aarch64')
