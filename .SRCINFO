@@ -1,6 +1,6 @@
 pkgbase = xournalpp-git
 	pkgdesc = Xournal++ is a handwriting Notetaking software with PDF annotation support. Supports Pen input like Wacom Tablets.
-	pkgver = 1.2.8.r544.g3aeb44b7b
+	pkgver = 1.3.8.r224.g0638d7b5d
 	pkgrel = 1
 	url = https://github.com/xournalpp/xournalpp
 	arch = i686

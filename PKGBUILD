@@ -6,7 +6,7 @@
 _pkgname="xournalpp"
 pkgname="${_pkgname}-git"
 
-pkgver=1.2.8.r544.g3aeb44b7b
+pkgver=1.3.8.r224.g0638d7b5d
 pkgrel=1
 pkgdesc='Xournal++ is a handwriting Notetaking software with PDF annotation support. Supports Pen input like Wacom Tablets.'
 arch=('i686' 'x86_64' 'aarch64')
@@ -47,7 +47,7 @@ build() {
 check() {
   cd "${srcdir}/${_pkgname}/build"
 
-  ./test/test-units
+  LC_ALL=C.UTF-8 ./test/test-units
 }
 
 package() {
