@@ -4,7 +4,7 @@
 pkgname=echobird-bin
 _pkgname=echobird
 _appname=EchoBird
-pkgver=6.5.6
+pkgver=6.5.7
 pkgrel=1
 pkgdesc='Desktop hub to manage AI coding tools, accounts and quota with smart routing (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -33,8 +33,8 @@ noextract=(
   "EchoBird_${pkgver}_Linux_arm64.deb"
 )
 sha256sums=('80fe40d09a2f2c7a3b7a6a59b6d52f3e4b41d51642b279ad78de53a6d318fc64')
-sha256sums_x86_64=('14828fa92c53d6edccecc8cea4597e953996a6444a1f56d630c202270f5c6dbe')
-sha256sums_aarch64=('cf2b35284101d8be12b9145515858987940964dab6f10e8f4c8c9a55dd6dcf83')
+sha256sums_x86_64=('0dbfc71919aa76ddc6e3b9a446496505efeb3d1175c93e52f1a3a85c76e6c8e6')
+sha256sums_aarch64=('fd5845daaa5c4b5678e8262edf6cd14fc51ac6bf076c818b6b9dd8fd176b980d')
 
 package() {
   local deb
