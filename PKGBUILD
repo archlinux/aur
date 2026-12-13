@@ -5,7 +5,7 @@
 _name=runawk
 pkgname="${_name}"
 pkgver=1.7.0
-pkgrel=1
+pkgrel=2
 pkgdesc="AWK wrapper that provides support for modules"
 arch=('i686' 'x86_64')
 url="https://github.com/cheusov/${_name}"
@@ -15,32 +15,7 @@ depends=('bash')
 makedepends=('git' 'bmake' 'mk-configure')
 
 source=("${_name}::git+${url}.git#tag=${_name}-$pkgver")
-sha256sums=('SKIP')
-
-_clean_flags() {
-  local input=$1 patterns=${2-}
-  local -a flags=() kept=() pats=()
-  local f pat
-
-  read -ra flags <<< "$input"
-
-  if [[ -n $patterns ]]; then
-    IFS='|' read -ra pats <<< "$patterns"
-  fi
-
-  for f in "${flags[@]}"; do
-    for pat in "${pats[@]}"; do
-      # unquoted on purpose: glob match
-      # shellcheck disable=SC2254
-      case $f in
-        $pat) continue 2 ;;
-      esac
-    done
-    kept+=("$f")
-  done
-
-  printf '%s\n' "${kept[*]}"
-}
+sha256sums=('4ab21f6f0361b9f391e0aef7be05ea058ed09ffed3dc94333139137b1505add9')
 
 prepare() {
   cd "$srcdir/${_name}"
@@ -57,16 +32,13 @@ build() {
   export PREFIX=/usr SYSCONFDIR=/etc MANDIR=/usr/share/man
   export SUBPRJ_DFLT='runawk modules examples a_getopt doc'
 
-  # https://github.com/cheusov/runawk/issues/8#issuecomment-7126719338
-  export MAKEFLAGS=$(_clean_flags "$MAKEFLAGS" '-j*')
-
-  mkcmake all
+  MAKE=bmake mkcmake all
 }
 
 check() {
   cd "$srcdir/${_name}"
 
-  mkcmake test
+  MAKE=bmake mkcmake test
 }
 
 package() {
@@ -75,7 +47,7 @@ package() {
   export PREFIX=/usr SYSCONFDIR=/etc MANDIR=/usr/share/man
   export SUBPRJ_DFLT='runawk modules examples a_getopt doc'
   
-  mkcmake DESTDIR="$pkgdir" install
+  MAKE=bmake mkcmake DESTDIR="$pkgdir" install
 
   install -Dm644 <(sed -n '2,22p' "${_name}/${_name}.c" | sed 's/^.\*.//; s/^.\*//') "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
