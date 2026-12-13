@@ -1,0 +1,5 @@
+[linesolv-bin]
+source = "github"
+github = "rkriad585/LineSolv"
+use_latest_release = true
+prefix = ""

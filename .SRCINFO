@@ -1,0 +1,27 @@
+pkgbase = linesolv-bin
+	pkgdesc = Cross-platform desktop natural-language calculator
+	pkgver = 0.17.0
+	pkgrel = 1
+	url = https://github.com/rkriad585/LineSolv
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = glib2
+	depends = gtk3
+	depends = gdk-pixbuf2
+	depends = libsoup3
+	depends = webkit2gtk-4.1
+	provides = linesolv
+	conflicts = linesolv
+	options = !strip
+	source = USER_GUIDE-0.17.0.md::https://raw.githubusercontent.com/rkriad585/LineSolv/0.17.0/docs/user-guide.md
+	source = README-0.17.0.md::https://raw.githubusercontent.com/rkriad585/LineSolv/0.17.0/README.md
+	source = LICENSE-0.17.0::https://raw.githubusercontent.com/rkriad585/LineSolv/0.17.0/LICENSE
+	sha256sums = 3b5d31429ab6b8877f4ace4a544c81971fc106216912ac7e3f4415a98c4e6288
+	sha256sums = 0b9b591bf03b40065ed34823b9d57592a99d817f7b4c24db74b387c92cda5d40
+	sha256sums = 95ae09e9bce7ba6ab8e839a4c218a8fb7a92b6b188a1870f6a1fdc6d7e3e264a
+	source_x86_64 = linesolv-x86_64-0.17.0.deb::https://github.com/rkriad585/LineSolv/releases/download/0.17.0/linesolv-0.17.0-linux-amd64.deb
+	sha256sums_x86_64 = 55426d9d75a1cd3aecc63aec0434f35e797b5fc3a6654b203c9fbdf488990596
+
+pkgname = linesolv-bin
