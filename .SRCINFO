@@ -1,6 +1,6 @@
 pkgbase = affinity-bin
 	pkgdesc = Affinity Photo/Designer/Publisher running via Wine (AppImage, unofficial - Serif is not affiliated)
-	pkgver = 3.3.1
+	pkgver = 3.3.3_7
 	pkgrel = 1
 	url = https://github.com/ryzendew/Linux-Affinity-Installer
 	install = affinity-bin.install
@@ -13,7 +13,7 @@ pkgbase = affinity-bin
 	conflicts = affinity
 	options = !strip
 	options = !debug
-	source = affinity-bin-3.3.1.AppImage::https://github.com/ryzendew/Linux-Affinity-Installer/releases/download/3.3.1/Affinity-3.3.1.4940-x86_64-optimized.AppImage
-	sha256sums = bab79bdd10831864708decced0648da32234b7f54a1d99916c667dd0162144e3
+	source = affinity-bin-3.3.3_7.AppImage::https://github.com/ryzendew/Linux-Affinity-Installer/releases/download/3.3.3-7/Affinity-3.3.3-7-x86_64.AppImage
+	sha256sums = a1eee745da2c48aa82a15488e7a77c789e7ca49dac95387357282962f2574541
 
 pkgname = affinity-bin
