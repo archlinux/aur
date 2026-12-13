@@ -29,7 +29,10 @@ check() {
   test-env/bin/python -m installer dist/*.whl
   sed -i '/--cov/d' pytest.ini
 
-  test-env/bin/python -m pytest -v
+  test-env/bin/python -m pytest \
+    -v \
+    -o asyncio_default_fixture_loop_scope=function \
+    -W "ignore::aiohttp.web_exceptions.NotAppKeyWarning"
 }
 
 package() {
