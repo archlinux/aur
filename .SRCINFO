@@ -1,16 +1,17 @@
 pkgbase = lines
 	pkgdesc = A modern and minimalist IDE supporting over 150 programming languages
-	pkgver = 5.2
+	pkgver = 5.5
 	pkgrel = 1
 	url = https://www.creatixbih.com/lines
 	arch = x86_64
-	license = custom:freeware
+	license = LicenseRef-freeware
 	makedepends = gendesk
 	depends = gtk3
+	depends = hicolor-icon-theme
 	depends = libxss
 	depends = nss
 	provides = lines-code-editor
-	source = lines-5.2.zip::https://www.creatixbih.com/dl/files/lines_linux_x64.zip
-	sha256sums = e12963bbc1c7ee1d99c6d463ae55572978b7d81abdbcef056eeb8af98c2bef0e
+	source = lines-5.5.zip::https://www.creatixbih.com/dl/files/lines_linux_x64.zip
+	b2sums = 32b62e5744cf314507b8d33caec6888eb1cf0822f288754eafd52ee3ae3fc35325d1423412644c85113125902746edecc8393e3424ac41e0dc5186b15851dca0
 
 pkgname = lines
