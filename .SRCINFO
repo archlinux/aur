@@ -1,6 +1,6 @@
 pkgbase = froststrap-git
 	pkgdesc = A fork of Fishstrap/Bloxstrap, focused on performance and customization
-	pkgver = 2.0.9.rc.1.r3.g37307b45
+	pkgver = 2.0.9.r3.g76ee5782
 	pkgrel = 1
 	url = https://github.com/Froststrap/Froststrap
 	arch = x86_64

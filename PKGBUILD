@@ -1,7 +1,7 @@
 # Maintainer: blazebsc <blakeisfruity@proton.me>
 # Maintainer: ofatrii <pub@oftr.me>
 pkgname=froststrap-git
-pkgver=2.0.9.rc.1.r3.g37307b45
+pkgver=2.0.9.r3.g76ee5782
 pkgrel=1
 pkgdesc="A fork of Fishstrap/Bloxstrap, focused on performance and customization"
 arch=('x86_64')
