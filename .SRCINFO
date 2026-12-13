@@ -1,6 +1,6 @@
 pkgbase = localsend-cli-bin
 	pkgdesc = An open-source cross-platform alternative to AirDrop (CLI version)
-	pkgver = 1.19.0
+	pkgver = 1.19.1
 	pkgrel = 1
 	url = https://github.com/localsend/localsend
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = localsend-cli-bin
 	license = AGPL-3.0-only
 	depends = glibc
 	depends = libgcc
-	source_x86_64 = https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-CLI-1.19.0-linux-x86-64.tar.gz
-	sha256sums_x86_64 = 9076909a259288ae6458a04a4e032f4b6b0c9073cb446a106448aa393fe5f5a2
-	source_aarch64 = https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-CLI-1.19.0-linux-arm-64.tar.gz
-	sha256sums_aarch64 = e92f955a17c5c5233c9bbeb8701c50da4033c8f239ee3c3e77fe74d7d33265b0
+	source_x86_64 = https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-CLI-1.19.1-linux-x86-64.tar.gz
+	sha256sums_x86_64 = 25c1c91cfb2f13cbe316441f087887174dad9891975d4005306af12461d590b2
+	source_aarch64 = https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-CLI-1.19.1-linux-arm-64.tar.gz
+	sha256sums_aarch64 = 2f472d5da0fe2cf941503506e687d5e6dcd02bd315265506e925ac5a86a2ba65
 
 pkgname = localsend-cli-bin
