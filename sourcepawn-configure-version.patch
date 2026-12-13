@@ -1,0 +1,25 @@
+From f58b7655694f046a2b9395b22893a5217479168a Mon Sep 17 00:00:00 2001
+From: David Anderson <dvander@alliedmods.net>
+Date: Sun, 10 Aug 2025 20:45:57 -0700
+Subject: [PATCH] Fix Python warnings on Python 3.12.
+
+---
+diff --git a/configure.py b/configure.py
+index 266cafbd4..5b06c1b76 100644
+--- a/configure.py
++++ b/configure.py
+@@ -28,11 +28,12 @@
+ 		sys.stderr.write('AMBuild must be installed to build this project.\n')
+ 		sys.stderr.write('http://www.alliedmods.net/ambuild\n')
+ 	sys.exit(1)
+-from pkg_resources import parse_version
++
++from ambuild2.frontend.version import Version
+ 
+ # Hack to show a decent upgrade message, which wasn't done until 2.2.
+ ambuild_version = getattr(run, 'CURRENT_API', '2.1')
+-if parse_version(ambuild_version) < parse_version("2.2.3"):
++if Version.parse(ambuild_version) < Version.parse("2.2.3"):
+ 	sys.stderr.write("AMBuild 2.2.3 or higher is required; please update\n")
+ 	sys.exit(1)
+ 

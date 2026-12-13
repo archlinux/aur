@@ -1,0 +1,90 @@
+diff --git a/AMBuildScript b/AMBuildScript
+index 535fd6d..148a789 100644
+--- a/AMBuildScript
++++ b/AMBuildScript
+@@ -25,7 +25,8 @@ class ProjectConfig(object):
+     self.sm_root = RequiredPath('sm_path', 'SourceMod')
+     self.mms_root = RequiredPath('mms_path', 'Metamod:Source')
+     self.sp_build = RequiredPath('sp_build', 'SourcePawn build')
+-    self.libs_root = RequiredPath('libs_path', 'vcpkg libraries')
++    self.system_libraries = builder.options.system_libraries
++    self.libs_root = None if self.system_libraries else RequiredPath('libs_path', 'vcpkg libraries')
+     self.sp_root = os.path.join(self.sm_root, 'sourcepawn')
+     self.all_targets = []
+     for arch in builder.options.targets.split(','):
+diff --git a/configure.py b/configure.py
+index e9e2dfd..734d24f 100644
+--- a/configure.py
++++ b/configure.py
+@@ -22,6 +22,9 @@ parser.options.add_argument('--sp-build', type=str, dest='sp_build', default=Non
+                             help='Build folder of SourcePawn\'s own configure.py (for its static libraries)')
+ parser.options.add_argument('--libs-path', type=str, dest='libs_path', default=None,
+                             help='Folder of the vcpkg libraries, x86/ and x64/ (libcurl, Mbed TLS, nlohmann/json)')
++parser.options.add_argument('--system-libraries', action='store_true', dest='system_libraries', default=False,
++                            help='Link the system\'s libcurl and zlib, with its nlohmann/json, instead of '
++                                 'the vcpkg libraries of --libs-path and SourcePawn\'s zlib')
+ parser.options.add_argument('--enable-debug', action='store_const', const='1', dest='debug',
+                             help='Enable debugging symbols')
+ parser.options.add_argument('--enable-optimize', action='store_const', const='1', dest='opt',
+diff --git a/packages/runner/AMBuilder b/packages/runner/AMBuilder
+index ed6c3f4..ad9b486 100644
+--- a/packages/runner/AMBuilder
++++ b/packages/runner/AMBuilder
+@@ -20,11 +20,15 @@ for cxx in builder.targets:
+     os.path.join(builder.currentSourcePath, 'public'),
+     Project.sm_root,
+     os.path.join(Project.sm_root, 'core'),
+-    os.path.join(Project.sp_root, 'third_party', 'zlib'),
+   ] + Project.sm_includes()
++  if not Project.system_libraries:
++    compiler.cxxincludes += [os.path.join(Project.sp_root, 'third_party', 'zlib')]
+   compiler.cxxflags += ['-Wno-unused-parameter']
+   compiler.linkflags += ['-lpthread', '-ldl']
+-  compiler.postlink += [Project.sp_static_library(cxx.target.arch, 'third_party', 'zlib', 'z', 'libz.a')]
++  if Project.system_libraries:
++    compiler.postlink += ['-lz']
++  else:
++    compiler.postlink += [Project.sp_static_library(cxx.target.arch, 'third_party', 'zlib', 'z', 'libz.a')]
+   binary.sources += sorted(sources)
+   builder.Add(binary)
+ 
+diff --git a/packages/steamworks/AMBuilder b/packages/steamworks/AMBuilder
+index 3e2d432..2eb4ce7 100644
+--- a/packages/steamworks/AMBuilder
++++ b/packages/steamworks/AMBuilder
+@@ -15,15 +15,16 @@ source_root = os.path.join(builder.currentSourcePath, 'src')
+ for cxx in builder.targets:
+   binary = cxx.Library('SteamWorks.ext')
+   compiler = binary.compiler
+-  libs = Project.libs_dir(cxx.target.arch)
+   compiler.cxxincludes += [
+     builder.currentSourcePath,
+     source_root,
+     os.path.join(builder.sourcePath, 'packages', 'runner', 'public'),
+     os.path.join(builder.sourcePath, 'packages', 'runner', 'src'),
+-    os.path.join(libs, 'include'),
+   ] + Project.sm_includes()
+-  compiler.defines += ['CURL_STATICLIB']
++  if not Project.system_libraries:
++    libs = Project.libs_dir(cxx.target.arch)
++    compiler.cxxincludes += [os.path.join(libs, 'include')]
++    compiler.defines += ['CURL_STATICLIB']
+   # The passthrough worker is a thread of its own: function statics must be
+   # initialized thread-safely, unlike in the rest of the build.
+   compiler.cxxflags = [flag for flag in compiler.cxxflags if flag != '-fno-threadsafe-statics']
+@@ -34,9 +35,12 @@ for cxx in builder.targets:
+     '-Wl,--version-script=' + os.path.join(builder.currentSourcePath, 'exports.map'),
+     '-Wl,--no-undefined',
+   ]
+-  compiler.postlink += [os.path.join(libs, 'lib', name) for name in [
+-    'libcurl.a', 'libmbedtls.a', 'libmbedx509.a', 'libmbedcrypto.a', 'libeverest.a', 'libp256m.a', 'libz.a',
+-  ]]
++  if Project.system_libraries:
++    compiler.postlink += ['-lcurl']
++  else:
++    compiler.postlink += [os.path.join(libs, 'lib', name) for name in [
++      'libcurl.a', 'libmbedtls.a', 'libmbedx509.a', 'libmbedcrypto.a', 'libeverest.a', 'libp256m.a', 'libz.a',
++    ]]
+   binary.sources += sorted(os.path.join(source_root, name) for name in os.listdir(source_root) if name.endswith('.cpp'))
+   binary.sources += [
+     os.path.join(builder.sourcePath, 'packages', 'runner', 'src', 'testing', 'plugin_memory.cpp'),

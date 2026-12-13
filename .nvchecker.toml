@@ -1,0 +1,6 @@
+# Upstream's latest release; its tags also have a major one (v0) that moves with the releases
+[smrunner]
+source = "github"
+github = "davenonymous/sm-runner"
+use_latest_release = true
+prefix = "v"

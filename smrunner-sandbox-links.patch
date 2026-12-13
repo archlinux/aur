@@ -1,0 +1,62 @@
+diff --git a/packages/runner/src/sandbox.cpp b/packages/runner/src/sandbox.cpp
+index 8678e82..67a35fd 100644
+--- a/packages/runner/src/sandbox.cpp
++++ b/packages/runner/src/sandbox.cpp
+@@ -74,8 +74,15 @@ void CopyFile(const std::string& from, const std::string& to) {
+ 	}
+ }
+ 
+-void CopyTree(const std::string& from, const std::string& to) {
++void CopyTree(const std::string& from, const std::string& to, bool linkFileLinks) {
+ 	if (!IsDirectory(from)) {
++		struct stat info;
++		if (linkFileLinks && lstat(from.c_str(), &info) == 0 && S_ISLNK(info.st_mode)) {
++			if (symlink(from.c_str(), to.c_str()) != 0) {
++				Fatal("could not link %s to %s: %s", to.c_str(), from.c_str(), strerror(errno));
++			}
++			return;
++		}
+ 		CopyFile(from, to);
+ 		return;
+ 	}
+@@ -88,7 +95,7 @@ void CopyTree(const std::string& from, const std::string& to) {
+ 		if (strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0) {
+ 			continue;
+ 		}
+-		CopyTree(from + "/" + entry->d_name, to + "/" + entry->d_name);
++		CopyTree(from + "/" + entry->d_name, to + "/" + entry->d_name, linkFileLinks);
+ 	}
+ 	closedir(dir);
+ }
+@@ -172,14 +179,14 @@ Sandbox::Sandbox(const SandboxSpec& spec) {
+ 		Fatal("the runner's SourceMod files are missing from %s", share.c_str());
+ 	}
+ 	for (const char* folder : {"configs", "gamedata", "translations"}) {
+-		CopyTree(share + "/" + folder, sm + "/" + folder);
++		CopyTree(share + "/" + folder, sm + "/" + folder, true);
+ 	}
+ 	for (const char* folder : {"extensions/x64", "plugins", "data", "logs"}) {
+ 		MakeDirectories(sm + "/" + folder);
+ 	}
+ 	MakeDirectories(GameDir() + "/cfg/sourcemod");
+ 	if (IsDirectory(share + "/cfg")) {
+-		CopyTree(share + "/cfg", GameDir() + "/cfg/sourcemod");
++		CopyTree(share + "/cfg", GameDir() + "/cfg/sourcemod", true);
+ 	}
+ 	MakeDirectories(GameDir() + "/maps");
+ 	MakeDirectories(GameDir() + "/bin");
+diff --git a/packages/runner/src/sandbox.h b/packages/runner/src/sandbox.h
+index ca31f68..fa0f1ee 100644
+--- a/packages/runner/src/sandbox.h
++++ b/packages/runner/src/sandbox.h
+@@ -97,7 +97,9 @@ class Sandbox {
+ 
+ // File helpers, failing loud.
+ void MakeDirectories(const std::string& path);
+-void CopyTree(const std::string& from, const std::string& to);
++// With linkFileLinks, a file that is a symbolic link is linked rather than copied: SourceMod's
++// GeoIP database is often a link to the system's, large or missing.
++void CopyTree(const std::string& from, const std::string& to, bool linkFileLinks = false);
+ void CopyFile(const std::string& from, const std::string& to);
+ void RemoveTree(const std::string& path);
+ bool PathExists(const std::string& path);
