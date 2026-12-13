@@ -12,8 +12,8 @@ Wayback Machine's copy of the original release, since the Lukos Software site is
 ## How it runs
 
 Mage Guild is a .NET program, so it runs on Linux under Mono without being rewritten. The game's own
-code is untouched; its drawing library, `Phasma.dll`, gets three small fixes at build time
-(see `patch-phasma.py`):
+code is untouched; its drawing library, `Phasma.dll`, gets a few small fixes at build time
+(see `patch-phasma.py` and `glyph-cache.cs`):
 
 - **Start-up crash:** it draws into 16-bit off-screen images, which Mono's graphics library cannot draw
   onto ("Not enough memory to complete operation"). They become 32-bit.
@@ -24,6 +24,11 @@ code is untouched; its drawing library, `Phasma.dll`, gets three small fixes at 
 - **Leftover marks:** it shifts each character left to cancel the padding Windows puts before text.
   Mono puts none, so characters spilled into the cell to their left and left marks behind. They are now
   drawn where Windows draws them.
+- **Slow main menu:** the animated fire behind the menu redraws about 900 characters ten times a second.
+  Drawing text is slow under Mono, and the library also made new drawing objects for every character
+  without freeing them, so the menu alone kept most of a CPU core busy and memory kept growing. Each
+  character is now drawn once and then copied, drawing objects are reused, and cells that would come out
+  the same are not redrawn. The menu now uses about a fifth of a core, and memory stays flat.
 
 The launcher also handles one more thing:
 
