@@ -1,6 +1,6 @@
 # Maintainer: 0x2501 <0x2501@sol740.net>
 pkgname=tvmv-git
-pkgver=0.7.0.r2.gf5215b0
+pkgver=0.7.1.r0.g9b071ed
 pkgrel=1
 pkgdesc='Command-line tool to bulk-rename TV episode files with minimal fuss'
 arch=('x86_64')
