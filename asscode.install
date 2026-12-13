@@ -1,0 +1,18 @@
+note() {
+    cat <<'EOF'
+AssCode: before the first use, and after every update, each user runs once:
+    asscode qualify --tools-only     # checks AssCode's tools against this build (no model calls)
+    asscode qualify                  # also checks your claude / codex CLIs (one small request each on your plan)
+Optional web search for models (SearXNG, per user):
+    /usr/share/asscode/install-web-search.sh
+Sign in to the CLIs you use (claude, codex) with your plan; AssCode never uses API keys.
+EOF
+}
+
+post_install() {
+    note
+}
+
+post_upgrade() {
+    note
+}

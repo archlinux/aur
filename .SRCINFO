@@ -1,0 +1,27 @@
+pkgbase = asscode
+	pkgdesc = Coding-agent workspace: Claude, Codex and Ollama work through governed, sandboxed tools in your folders
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/LucipurrsDad/asscode
+	install = asscode.install
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	depends = gtk4
+	depends = glib2
+	depends = graphene
+	depends = wayland
+	depends = sqlite
+	depends = libgcc
+	depends = glibc
+	depends = bash
+	depends = bubblewrap
+	depends = git
+	depends = hicolor-icon-theme
+	optdepends = ollama: local models
+	optdepends = python: web search for models (SearXNG, installed per user)
+	options = !lto
+	source = asscode-1.0.0.tar.gz::https://github.com/LucipurrsDad/asscode/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = 7e07e623b77740e163325ef87d6fad76d5e7022fe2514b947653db38c364db32
+
+pkgname = asscode
