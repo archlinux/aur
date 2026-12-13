@@ -1,6 +1,6 @@
 pkgbase = dane-without-root
 	pkgdesc = Multiple DANE tools that do not use the DNSSEC root key for validation
-	pkgver = 0.1.68
+	pkgver = 0.1.69
 	pkgrel = 1
 	url = https://sr.ht/~yukikoo/dane_without_root/
 	install = proxy_certificate.install
@@ -22,8 +22,8 @@ pkgbase = dane-without-root
 	depends = glibc
 	optdepends = start-stop-daemon: sysv support
 	backup = etc/dane-proxy/dane-proxy.conf
-	source = git+https://git.sr.ht/~yukikoo/dane_without_root?signed#tag=dane-0.1.68
+	source = git+https://git.sr.ht/~yukikoo/dane_without_root?signed#tag=dane-0.1.69
 	validpgpkeys = FB798BFB115895C9C95900649C2B29DD4A62ED27
-	sha256sums = 7b90b9871c48668affdbdc60c2cc37cef5e8d7ddf4dfb4fe6da547da5126ae30
+	sha256sums = ef976f52c3ed3e4f66104a2e5dc693b60cfdd0edc479f3d72dc3093d15c6ba3b
 
 pkgname = dane-without-root
