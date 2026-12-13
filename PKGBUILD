@@ -5,7 +5,7 @@
 
 pkgname=claude-desktop-extra
 pkgver=19.9903.1
-pkgrel=3
+pkgrel=4
 pkgdesc="Claude Desktop (official Linux build) with extra features: Computer Use, custom themes, multi-profile, Quick Entry - for distros upstream does not ship"
 arch=('x86_64' 'aarch64')
 url="https://github.com/patrickjaja/claude-desktop-extra"
@@ -58,10 +58,10 @@ install="$pkgname.install"
 # claude-desktop/ (Electron runtime + resources/app.asar already patched + our CU
 # bridges under resources/), plus launcher/, icons/, and copyright. No separate
 # Electron zip source.
-source_x86_64=("claude-desktop-${pkgver}-${pkgrel}-linux.tar.gz::https://github.com/patrickjaja/claude-desktop-extra/releases/download/v19.9903.1-3/claude-desktop-19.9903.1-3-linux.tar.gz")
-sha256sums_x86_64=('4c47582acc99b438c2620a5447583f5ba9da8e836a0516a4743ceb1fb8118959')
-source_aarch64=("claude-desktop-${pkgver}-${pkgrel}-linux-aarch64.tar.gz::https://github.com/patrickjaja/claude-desktop-extra/releases/download/v19.9903.1-3/claude-desktop-19.9903.1-3-linux-aarch64.tar.gz")
-sha256sums_aarch64=('ed60dcaaa99c0d5b32038474c1d7f26e6aca86c2e7b2c6a39c8ba9f9dc2b5679')
+source_x86_64=("claude-desktop-${pkgver}-${pkgrel}-linux.tar.gz::https://github.com/patrickjaja/claude-desktop-extra/releases/download/v19.9903.1-4/claude-desktop-19.9903.1-4-linux.tar.gz")
+sha256sums_x86_64=('11bc47e77226c0b25a19ee5d3b7e14c26326faee568b38680ed61b8974b5bc42')
+source_aarch64=("claude-desktop-${pkgver}-${pkgrel}-linux-aarch64.tar.gz::https://github.com/patrickjaja/claude-desktop-extra/releases/download/v19.9903.1-4/claude-desktop-19.9903.1-4-linux-aarch64.tar.gz")
+sha256sums_aarch64=('7673ce39d6849c9a5abac9e2b2fecf3ea7887bf33772c94fa326cf4cd06c1960')
 options=('!strip' '!emptydirs')
 
 package() {
