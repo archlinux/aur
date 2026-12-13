@@ -1,8 +1,8 @@
 diff --git a/src/BedrockBoot.Standard/Entity/ConfigEntry.cs b/src/BedrockBoot.Standard/Entity/ConfigEntry.cs
-index 774ee89c..7fc12e1f 100644
+index 47422cf..88a0f21 100644
 --- a/src/BedrockBoot.Standard/Entity/ConfigEntry.cs
 +++ b/src/BedrockBoot.Standard/Entity/ConfigEntry.cs
-@@ -46,7 +46,7 @@ namespace BedrockBoot.Standard.Entity
+@@ -51,7 +51,7 @@ namespace BedrockBoot.Standard.Entity
          [JsonPropertyName("homeConfig")] public HomeConfig HomeConfig { get; set; } = new();
  
          [JsonPropertyName("isAutoCheckUpdate")]
@@ -12,27 +12,43 @@ index 774ee89c..7fc12e1f 100644
          [JsonPropertyName("isFirstRun")] public bool IsFirstRun { get; set; } = true;
          [JsonPropertyName("isAgreeTerms")] public bool IsAgreeTerms { get; set; } = false;
 diff --git a/src/BedrockBoot/Models/CheckUpdate.cs b/src/BedrockBoot/Models/CheckUpdate.cs
-index 29430b9f..c4c587e4 100644
+index b1271c0..acb3a3d 100644
 --- a/src/BedrockBoot/Models/CheckUpdate.cs
 +++ b/src/BedrockBoot/Models/CheckUpdate.cs
-@@ -30,8 +30,15 @@ namespace BedrockBoot.Models;
+@@ -71,6 +71,11 @@ public class CheckUpdate
+     private const string Owner = "Round-Studio";
+     private const string Repo = "BedrockBoot";
  
- public class CheckUpdate
- {
 +    /// <summary>
-+    ///     Arch Linux 包管理器处理更新，禁用内置更新检查
++    ///     Arch Linux 由 pacman 管理更新，禁用启动器内置的 GitHub 更新检查
 +    /// </summary>
-+    private const bool DisableUpdateCheck = true;
++    private static readonly bool DisableUpdateCheck = true;
 +
+     /// <summary>
+     ///     API 检查的时限。Octokit 默认超时过长，api.github.com 无声卡住时用户要干等；
+     ///     超时抛 TimeoutException，正式版/预览版会进 version 分支的回退流程。
+@@ -112,6 +117,9 @@ public class CheckUpdate
+ 
      public static async Task<Release?> Update()
      {
 +        if (DisableUpdateCheck)
 +            return null;
-         // 创建客户端
-         var github = new GitHubClient(new ProductHeaderValue("BedrockBoot"));
++
+         var preview = GlobalModel.Config.Data.UpdateType == UpdateType.Preview;
+         var latest = await WithTimeout((client, token) => FindLatestReleaseAsync(client, preview, token), @"Release 检查");
+         Console.WriteLine($@"预览版：{preview}");
+@@ -220,6 +228,9 @@ public class CheckUpdate
  
+     public static async Task<UpdateCheckResult?> CheckAsync()
+     {
++        if (DisableUpdateCheck)
++            return null;
++
+         if (GlobalModel.Config.Data.UpdateType == UpdateType.Commit)
+         {
+             // 公开仓库的 Actions 接口允许匿名读取，未登录也能拿到最新提交与更新日志；
 diff --git a/src/BedrockBoot/Views/Pages/SettingSubPage/SettingUniversalPages/UniversalSoftwareUpdate.axaml b/src/BedrockBoot/Views/Pages/SettingSubPage/SettingUniversalPages/UniversalSoftwareUpdate.axaml
-index 7ec451b6..4a35bd4c 100644
+index 8b583cf..f53cc03 100644
 --- a/src/BedrockBoot/Views/Pages/SettingSubPage/SettingUniversalPages/UniversalSoftwareUpdate.axaml
 +++ b/src/BedrockBoot/Views/Pages/SettingSubPage/SettingUniversalPages/UniversalSoftwareUpdate.axaml
 @@ -13,15 +13,17 @@
@@ -56,7 +72,7 @@ index 7ec451b6..4a35bd4c 100644
                      <ComboBox Width="280"
                                SelectedIndex="0"
                                Name="UpdateTypeBox"
-@@ -38,6 +40,7 @@
+@@ -39,6 +41,7 @@
                      <Button Padding="8"
                              Height="36" Width="100"
                              Name="CheckUpdateBtn"

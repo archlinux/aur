@@ -1,7 +1,7 @@
 # Maintainer: hiruocha <hiruocha[at]outlook[dot]com>
 
 pkgname=bedrockboot
-pkgver=2.1.11.101
+pkgver=2.1.11.102
 pkgrel=1
 pkgdesc="Industrial Grade Minecraft Bedrock Edition Launcher for Windows & Linux"
 arch=('x86_64')
@@ -27,7 +27,7 @@ source=(
     "CrashStackAnalyzer::git+https://github.com/Round-Studio/CrashStackAnalyzer.git"
     "disable-update-check.patch"
 )
-sha256sums=('6789c53d5614dc66c139b0548eda8d3456fdd5294ddf08348298c85bb090b3bb'
+sha256sums=('de4dada4f5693873dfdffaab9d723fe2d0d0bdde009bbcbd836703c3d916c1a5'
             'SKIP'
             'SKIP'
             'SKIP'
@@ -36,7 +36,7 @@ sha256sums=('6789c53d5614dc66c139b0548eda8d3456fdd5294ddf08348298c85bb090b3bb'
             'SKIP'
             'SKIP'
             'SKIP'
-            'b35cf1ba605b4e41dcb981ab5f81857ff42f9e85ba98e6b49bf66ee739073742')
+            'b6c85089b474050b8724c2f603d2875bc0c545f3ddf03f40cc72e6c4e95a67db')
 
 prepare() {
     cd "$pkgname"

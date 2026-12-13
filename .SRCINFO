@@ -1,6 +1,6 @@
 pkgbase = bedrockboot
 	pkgdesc = Industrial Grade Minecraft Bedrock Edition Launcher for Windows & Linux
-	pkgver = 2.1.11.101
+	pkgver = 2.1.11.102
 	pkgrel = 1
 	url = https://github.com/Round-Studio/BedrockBoot
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = bedrockboot
 	depends = bzip2
 	depends = libpng
 	depends = brotli
-	source = bedrockboot::git+https://github.com/Round-Studio/BedrockBoot.git#tag=v2.1.11.101
+	source = bedrockboot::git+https://github.com/Round-Studio/BedrockBoot.git#tag=v2.1.11.102
 	source = OnePointUI.Avalonia::git+https://github.com/Round-Studio/OnePointUI.Avalonia.git
 	source = Round.SDK::git+https://github.com/Round-Studio/Round.SDK.git
 	source = PeNet::git+https://github.com/Round-Studio/PeNet.git
@@ -24,7 +24,7 @@ pkgbase = bedrockboot
 	source = PreLoadCpp::git+https://github.com/Round-Studio/PreLoadCpp.git
 	source = CrashStackAnalyzer::git+https://github.com/Round-Studio/CrashStackAnalyzer.git
 	source = disable-update-check.patch
-	sha256sums = 6789c53d5614dc66c139b0548eda8d3456fdd5294ddf08348298c85bb090b3bb
+	sha256sums = de4dada4f5693873dfdffaab9d723fe2d0d0bdde009bbcbd836703c3d916c1a5
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
@@ -33,6 +33,6 @@ pkgbase = bedrockboot
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
-	sha256sums = b35cf1ba605b4e41dcb981ab5f81857ff42f9e85ba98e6b49bf66ee739073742
+	sha256sums = b6c85089b474050b8724c2f603d2875bc0c545f3ddf03f40cc72e6c4e95a67db
 
 pkgname = bedrockboot
