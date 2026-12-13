@@ -8,7 +8,7 @@
 
 _pkgname="libsigrok"
 pkgname="$_pkgname-nemanjan00-git"
-pkgver=0.6.2.r600.g6753ab7
+pkgver=0.6.2.r607.g495f1ec
 pkgrel=1
 pkgdesc="Client software that supports various hardware logic analyzers, core library (nemanjan00 fork: one fork with upstream plus pending hardware support: DSLogic U3Pro16/32, Sipeed SLogic, Saleae Logic Pro, Rigol MHO900 and more)"
 url="https://github.com/nemanjan00/libsigrok"
