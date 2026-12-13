@@ -1,7 +1,7 @@
 # Maintainer: eltonff <eltonfabricio10@gmail.com>
 
 pkgname=mediaharbor-bin
-pkgver=3.0.0
+pkgver=3.1.1
 pkgrel=1
 pkgdesc="MediaHarbor is all-in-one music streaming and downloading application built with Tauri and React."
 arch=('x86_64')
@@ -20,7 +20,7 @@ conflicts=('mediaharbor')
 _pkgname="MediaHarbor"
 source=("${_pkgname}-${pkgver}.deb::https://github.com/MediaHarbor/mediaharbor/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
 
-sha256sums=('e1f9bef933bec1147a181ec68157a90bf45efea31c3c900d3aff502286d94083')
+sha256sums=('efbfeb2aa2d2273c488931b6a52ad9786b8a777e728cd1dd616ea1d268c319e3')
 
 package() {
   cd "$srcdir"
