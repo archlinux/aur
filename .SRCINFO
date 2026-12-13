@@ -1,17 +1,19 @@
 pkgbase = xorg-xfs
 	pkgdesc = X Font Server
 	pkgver = 1.2.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://xorg.freedesktop.org/
 	arch = x86_64
 	arch = i686
 	groups = xorg-apps
 	groups = xorg
 	license = custom
+	makedepends = git
+	makedepends = xorg-font-util
 	makedepends = xorgproto
 	makedepends = xtrans
 	depends = libxfont2
-	source = https://xorg.freedesktop.org/archive/individual/app/xfs-1.2.2.tar.gz
-	sha256sums = 6ff32c2c56469c30e095549cdf53fc719c173d571e400c5c368012023be3aafe
+	source = git+https://gitlab.freedesktop.org/xorg/app/xfs.git#tag=xfs-1.2.2
+	sha256sums = 2cf103d1927e9ffd2a96a9a3107466737041f47d3194d7c1d5a65d66e27b517c
 
 pkgname = xorg-xfs
