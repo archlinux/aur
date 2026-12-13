@@ -1,0 +1,21 @@
+pkgbase = android-sdk-cmake-3
+	pkgdesc = Android CMake, version 3
+	pkgver = 3.31.6
+	pkgrel = 1
+	url = https://developer.android.com/studio/index.html
+	arch = x86_64
+	license = LicenseRef-custom
+	depends = glibc
+	depends = libgcc
+	depends = bash
+	provides = android-sdk-cmake=3.31.6
+	provides = android-sdk-cmake-3.31.6
+	conflicts = android-sdk-cmake-3.31.6
+	options = !strip
+	options = !debug
+	source = https://dl.google.com/android/repository/cmake-3.31.6-linux.zip
+	source = package.xml
+	sha256sums = ce136bb4b02580b36e53d9ccfe5275069655e6ef7d46d6fe2fcf88cfdf8fb761
+	sha256sums = 295b9dc780d17ac03e4bb5b39019af8fc53a80592244ffda71c23ad6cfa6bac0
+
+pkgname = android-sdk-cmake-3
