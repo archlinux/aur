@@ -1,5 +1,5 @@
 pkgname=hp-charge-limit-rs-bin
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc="Battery charge limiter for HP laptops via ACPI WMI"
 url="https://github.com/kralonur/hp-charge-limit-rs"
@@ -12,8 +12,8 @@ backup=('etc/hp-charge-limit-rs.conf')
 options=('!debug' '!strip')
 
 source_x86_64=("$url/releases/download/v$pkgver/hp-charge-limit-rs-v$pkgver-x86_64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('668233f8de32b947463efa7fb0abf34a9351fb7c9db78dee2d3740083746e694')
-sha256sums_aarch64=('8f102a6f7f5590566a59a4c044a69dda70bd6adfee05b42bfd198864fc2083b5')
+sha256sums_x86_64=('6fef76e4feb1d227b26087648a2116c16a2c9b9a428a7b3175891ed08f23b3aa')
+sha256sums_aarch64=('f79eb684eeffd0bbec75a2520df04f0243578cc9cd4b4c527966b41dd14ce199')
 source_aarch64=("$url/releases/download/v$pkgver/hp-charge-limit-rs-v$pkgver-aarch64-unknown-linux-musl.tar.gz")
 
 _install_completions() {
