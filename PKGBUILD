@@ -5,18 +5,20 @@ pkgname=zensical-bin
 _name=zensical
 pkgver=0.1.6
 pkgrel=1
-pkgdesc="A modern static site generator designed to simplify building and maintaining project documentation"
-url="https://github.com/zensical/zensical"
-license=('MIT')
-depends=('python' 'glibc' 'libgcc' 'python-jinja' 'python-deepmerge' 'python-pygments' 'python-pandas' 'python-tabulate'
-  'python-markdown' 'python-click' 'python-yaml' 'python-tomli' 'python-pymdown-extensions')
-optdepends=(
-  'mkdocstrings-python: mkdocstrings plugin compatability'
-)
-makedepends=('python-installer')
+pkgdesc='A modern static site generator designed to simplify building and maintaining project documentation (prebuilt)'
 arch=('x86_64' 'aarch64')
-provides=("${pkgname%-bin}")
-conflicts=("${pkgname%-bin}")
+url='https://github.com/zensical/zensical'
+license=('MIT')
+depends=('glibc' 'libgcc' 'python' 'python-click' 'python-jinja' 'python-markdown'
+         'python-markupsafe' 'python-pathspec' 'python-pygments' 'python-pymdown-extensions'
+         'python-tomli' 'python-yaml' 'python-zensical-ui')
+makedepends=('python-installer')
+optdepends=('mkdocstrings-python: mkdocstrings plugin'
+            'python-markdown-exec: markdown-exec blocks'
+            'python-pandas: table_reader extension'
+            'python-tabulate: table_reader extension')
+provides=("${_name}=${pkgver}")
+conflicts=("${_name}")
 options=('!debug')
 source_x86_64=("https://files.pythonhosted.org/packages/cp311/${_name::1}/${_name}/${_name}-${pkgver}-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl")
 source_aarch64=("https://files.pythonhosted.org/packages/cp311/${_name::1}/${_name}/${_name}-${pkgver}-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl")
