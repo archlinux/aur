@@ -1,0 +1,20 @@
+pkgbase = myfitnesspal-mcp
+	pkgdesc = MCP server for MyFitnessPal: log, search, and analyze your food diary from any MCP client
+	pkgver = 0.6.0
+	pkgrel = 1
+	url = https://github.com/Mason-Levyy/myfitnesspal-mcp
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	makedepends = python-build
+	makedepends = python-hatchling
+	makedepends = python-installer
+	depends = python-curl_cffi
+	depends = python-lxml
+	depends = python-mcp
+	depends = python-platformdirs
+	optdepends = python-playwright: auto-refresh expired session cookies via headless browser (run: playwright install chromium)
+	source = myfitnesspal-mcp-0.6.0.tar.gz::https://github.com/Mason-Levyy/myfitnesspal-mcp/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = 078e08fb2591baf68e7ca31dc9b52b8a8003db7f7a240075411529743c1c2168
+
+pkgname = myfitnesspal-mcp
