@@ -4,8 +4,8 @@
 # Contributor: Dario Pellegrini <pellegrini.dario at gmail dd0f5c4e.diffot com>
 _projectname='imapclient'
 pkgname="python-$_projectname"
-pkgver='3.1.0'
-pkgrel='1'
+pkgver=4.3.0
+pkgrel=1
 pkgdesc='Easy-to-use, Pythonic and complete IMAP client library'
 arch=('any')
 url="https://github.com/mjs/$_projectname"
@@ -14,7 +14,7 @@ depends=('python>=3.8.0')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 checkdepends=('python-pytest')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-b2sums=('a8c929affe8572f65bb6dafefc48ba064f1bb12230da7ada9d7af338ecc3834a6216509c59aeccad7faf47dd167dfc0b383b81988091b6578580a2fa8e3d5b15')
+b2sums=('d038a56e37680c1df949ba4ce6212e6155f678e690047a73874cd3cf69850f00019b52e86d88085f5d26f1fc2e36cc0dfb405c6b97553918cf908d122cb99638')
 
 _sourcedirectory="$_projectname-$pkgver"
 
@@ -25,7 +25,9 @@ build() {
 
 check() {
 	cd "$srcdir/$_sourcedirectory/"
-	pytest
+	# This test patches sys.version_info to (3, 8, 0), which also fools
+	# pytest's own unittest subTest handling into its Python <3.11 code path
+	pytest --deselect 'tests/test_imapclient.py::TestCreateIMAP4::test_python_38_rejects_connect_timeout'
 }
 
 package() {
