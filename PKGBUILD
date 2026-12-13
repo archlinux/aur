@@ -2,7 +2,7 @@
 
 pkgname=percho-bin
 _pkgname=percho
-pkgver=0.7.10
+pkgver=0.7.11
 pkgrel=1
 pkgdesc="Desktop GUI for the Pi coding agent (prebuilt Electron app)"
 arch=('x86_64')
@@ -26,7 +26,7 @@ source_x86_64=(
 )
 noextract=("$pkgname-$pkgver.AppImage")
 sha256sums=('27e29ff5583c46bfba33748632fb4024427f7fa3783aeb728fc628caa002d2bd')
-sha256sums_x86_64=('c91dc16137fe34ddc31cb71a4ab45f0d19d107d817fdf01af37a4772bf5f3aa3')
+sha256sums_x86_64=('fe8e924d46854292e726745a4164d6e834b29bc1853354e697b0db7c0d557172')
 
 prepare() {
   rm -rf squashfs-root
