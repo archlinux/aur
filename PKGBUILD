@@ -16,7 +16,7 @@
 # 本 PKGBUILD 由 bootstrap/zed-private-bin/ 模板渲染；packages/pkg-zed-private-bin.sh
 # 每次更新都从模板整份重写，不依赖 AUR 上的现有内容。
 pkgname=zed-private-bin
-pkgver=1.32.0+i18n.1
+pkgver=1.32.0+i18n.2
 pkgrel=1
 pkgdesc='自用维护：Zed 编辑器多语言版（LI-NA/zed-i18n 预编译 Debian 包重打包）'
 arch=('x86_64')
@@ -53,7 +53,7 @@ options=('!debug' '!strip')
 _tag="v${pkgver/+i18n./-i18n.}"
 # 不重命名 asset：makepkg 会用 URL 末段作为文件名，package() 里按该名解包。
 source=("https://github.com/LI-NA/zed-i18n/releases/download/${_tag}/zed-i18n-linux-x86_64.deb")
-sha256sums=('9d21725fa6b7cc03116d0c2af785913efefe49a0c152f67a3cbace95912adb8c')
+sha256sums=('887206aab17135c2830d0850f86a0a78ecc154d2bb3247c592e6cc9a7a7dc9f8')
 
 package() {
   cd "$srcdir"
