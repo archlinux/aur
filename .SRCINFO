@@ -1,6 +1,6 @@
 pkgbase = ogcode-bin
 	pkgdesc = Local-first AI teammate and agent environment
-	pkgver = 0.64.0
+	pkgver = 0.65.0
 	pkgrel = 1
 	url = https://github.com/prasenjeet-symon/ogcode
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = ogcode-bin
 	provides = ogcode
 	conflicts = ogcode
 	options = !debug
-	source_x86_64 = ogcode-bin-0.64.0-x86_64.tar.gz::https://github.com/prasenjeet-symon/ogcode/releases/download/v0.64.0/ogcode_0.64.0_linux_x86_64.tar.gz
-	sha256sums_x86_64 = c6751dce963de6bbd5faf008c820e2f03b9b029aa61e71d85c38f39423fbda2a
-	source_aarch64 = ogcode-bin-0.64.0-aarch64.tar.gz::https://github.com/prasenjeet-symon/ogcode/releases/download/v0.64.0/ogcode_0.64.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = b66fd85bd0fd114a9529206e26989d0473666573a041cac7b3f73dff11dcd587
+	source_x86_64 = ogcode-bin-0.65.0-x86_64.tar.gz::https://github.com/prasenjeet-symon/ogcode/releases/download/v0.65.0/ogcode_0.65.0_linux_x86_64.tar.gz
+	sha256sums_x86_64 = 9c67a2a69d7998c940589a276b8e0df88918b015b1371e08c46c249961272853
+	source_aarch64 = ogcode-bin-0.65.0-aarch64.tar.gz::https://github.com/prasenjeet-symon/ogcode/releases/download/v0.65.0/ogcode_0.65.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = f4e39416c23451a216e9b8bfc7f0247a524629a8ce6f5ee927d80128aa43e8b9
 
 pkgname = ogcode-bin
