@@ -1,0 +1,15 @@
+pkgbase = farc
+	pkgdesc = Blazingly fast pure-Rust FreeArc (.arc/.bin) unpacker
+	pkgver = 1.3.0
+	pkgrel = 1
+	url = https://github.com/Enn3Developer/farc
+	arch = x86_64
+	license = MIT OR Apache-2.0
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	options = !lto
+	source = farc-1.3.0.tar.gz::https://github.com/Enn3Developer/farc/archive/refs/tags/v1.3.0.tar.gz
+	sha256sums = 0ceb40c1899f0e136a96169c438c0666db2ed990a91997cd2d766f40695e90a3
+
+pkgname = farc
