@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=cBioPortalData
-_pkgver=2.20.0
+_pkgver=2.26.0
 pkgname=r-${_pkgname,,}
-pkgver=2.20.0
+pkgver=2.26.0
 pkgrel=1
 pkgdesc='Exposes and makes available data from the cBioPortal web resources'
 arch=('any')
@@ -12,10 +12,10 @@ license=('AGPL')
 depends=(
   r
   r-anvil
+  r-biocbaseutils
   r-biocfilecache
   r-digest
   r-dplyr
-  r-genomeinfodb
   r-genomicranges
   r-httr
   r-iranges
@@ -24,6 +24,7 @@ depends=(
   r-readr
   r-rtcgatoolbox
   r-s4vectors
+  r-seqinfo
   r-summarizedexperiment
   r-tcgautils
   r-tibble
@@ -31,6 +32,7 @@ depends=(
 )
 optdepends=(
   r-biocstyle
+  r-jsonlite
   r-knitr
   r-rmarkdown
   r-survival
@@ -38,7 +40,7 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('4c2a1b341ee82e5a12f04cbd9f6d72bd0daf115b448961c1a4eca74eff6cc4c5')
+sha256sums=('22e18e91385d9388e2957e58409164b875ff580ea26b81db40b097b2ffff27d1')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
