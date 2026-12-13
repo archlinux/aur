@@ -3,3 +3,4 @@
 !.SRCINFO
 !.gitignore
 !zed-sdk-bin.install
+!camera-header-warnings.patch

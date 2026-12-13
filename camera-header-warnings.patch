@@ -1,0 +1,29 @@
+--- a/include/sl/Camera.hpp
++++ b/include/sl/Camera.hpp
+@@ -2965,6 +2965,8 @@
+          */
+         Timestamp() { }
+ 
++        Timestamp(const Timestamp&) = default;
++
+         /**
+         \brief Initialized the sl::Timestamp instance to a number in nanoseconds.
+          */
+@@ -3281,7 +3283,7 @@
+ #ifndef ZEDcudaSafeCall
+     #define ZEDcudaSafeCall(err) __cudaSafeCall(err, __CUSTOM__PRETTY__FUNC__, __FILENAME__, __LINE__)
+ 
+-    static inline cudaError __cudaSafeCall(cudaError err, const char* func, const char* file, const int line) {
++    static inline cudaError __cudaSafeCall(cudaError err, const char* func, const char* /*file*/, const int /*line*/) {
+         if (err != cudaSuccess)
+             printf("in %s : Err [%d]: %s.\n", func, err, cudaGetErrorString(err));
+         return err;
+@@ -10359,7 +10361,7 @@
+ \param[out] minor : Minor variable to be filled.
+ \param[out] patch : Patch variable to be filled.
+  */
+-inline const void /*@cond SHOWHIDDEN*/ SL_SDK_EXPORT /*@endcond*/ getZEDSDKBuildVersion(int& major, int& minor, int& patch) {
++inline void /*@cond SHOWHIDDEN*/ SL_SDK_EXPORT /*@endcond*/ getZEDSDKBuildVersion(int& major, int& minor, int& patch) {
+     major = ZED_SDK_MAJOR_VERSION;
+     minor = ZED_SDK_MINOR_VERSION;
+     patch = ZED_SDK_PATCH_VERSION;

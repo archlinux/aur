@@ -1,6 +1,6 @@
 pkgbase = zed-sdk-bin
 	pkgdesc = Stereolabs advanced scalable and customizable AI Vision framework
-	pkgver = 5.4.0
+	pkgver = 5.6.1
 	pkgrel = 1
 	url = https://www.stereolabs.com/developers/release
 	install = zed-sdk-bin.install
@@ -22,12 +22,14 @@ pkgbase = zed-sdk-bin
 	optdepends = python-pip: Python API installation
 	optdepends = python-requests: required for Python API installation script
 	optdepends = opencv: OpenCV integration for samples
-	provides = zed-sdk=5.4.0
+	provides = zed-sdk=5.6.1
 	conflicts = zed-sdk
-	noextract = zed-sdk-bin-5.4.0.run
+	noextract = zed-sdk-bin-5.6.1.run
 	options = !strip
 	options = !debug
-	source = zed-sdk-bin-5.4.0.run::https://stereolabs.sfo2.cdn.digitaloceanspaces.com/zedsdk/5.4/ZED_SDK_Ubuntu26_cuda13.2_tensorrt10.13_v5.4.0.zstd.run
-	b2sums = 5221f8d3afad8f3dd1a1e8a33c2128aaaf15bec817f7fc9ef6f73b75352fd33847c1616c9256817131e80c84f9d42e652f020d7a3ea44a1b4fcb0dc3ba941d73
+	source = zed-sdk-bin-5.6.1.run::https://stereolabs.sfo2.cdn.digitaloceanspaces.com/zedsdk/5.6/ZED_SDK_Ubuntu26_cuda13.2_tensorrt11.0_v5.6.1.zstd.run
+	source = camera-header-warnings.patch
+	b2sums = 7afa5ce61b7e12f15b32813b1939847dc7c83915883ea9af9d6300e471988b5a6259ffc0489ca5afcad6e60b6bd2f5f935ac3b0d817cbb1ec0b1d11640d07a94
+	b2sums = 58a44aade481304a41b11c35be1b57e35e009490a0486359270cdf1b83e74ee8cd5d47e03a464cbab86554698bac3f6421eed5af9ce1d72fadd11afe6741be51
 
 pkgname = zed-sdk-bin

@@ -1,5 +1,5 @@
 pkgname=zed-sdk-bin
-pkgver=5.4.0
+pkgver=5.6.1
 pkgrel=1
 pkgdesc="Stereolabs advanced scalable and customizable AI Vision framework"
 arch=('x86_64')
@@ -40,14 +40,18 @@ optdepends=(
 # Then, at the very least confirm the b2sum matches what's in this PKGBUILD and/or place it in the PKGBUILD directory and build.
 
 source=(
-    "${pkgname}-${pkgver}.run::https://stereolabs.sfo2.cdn.digitaloceanspaces.com/zedsdk/${pkgver%.*}/ZED_SDK_Ubuntu26_cuda13.2_tensorrt10.13_v${pkgver}.zstd.run"
+    "${pkgname}-${pkgver}.run::https://stereolabs.sfo2.cdn.digitaloceanspaces.com/zedsdk/${pkgver%.*}/ZED_SDK_Ubuntu26_cuda13.2_tensorrt11.0_v${pkgver}.zstd.run"
+    camera-header-warnings.patch
 )
 noextract=("${pkgname}-${pkgver}.run")
-b2sums=('5221f8d3afad8f3dd1a1e8a33c2128aaaf15bec817f7fc9ef6f73b75352fd33847c1616c9256817131e80c84f9d42e652f020d7a3ea44a1b4fcb0dc3ba941d73')
+b2sums=('7afa5ce61b7e12f15b32813b1939847dc7c83915883ea9af9d6300e471988b5a6259ffc0489ca5afcad6e60b6bd2f5f935ac3b0d817cbb1ec0b1d11640d07a94'
+        '58a44aade481304a41b11c35be1b57e35e009490a0486359270cdf1b83e74ee8cd5d47e03a464cbab86554698bac3f6421eed5af9ce1d72fadd11afe6741be51')
 
 prepare() {
     chmod +x "${srcdir}/${pkgname}-${pkgver}.run"
     "${srcdir}/${pkgname}-${pkgver}.run" --noexec --target "${srcdir}/extracted"
+
+    patch -d "${srcdir}/extracted" -Np1 < "${srcdir}/camera-header-warnings.patch"
 
     # Fix CMake config paths (upstream defaults to /usr/local/zed)
     sed -i 's|/usr/local/zed|/opt/zed|g' "${srcdir}/extracted/zed-config.cmake"
@@ -63,12 +67,6 @@ package() {
             cp -a "${extracted}/${dir}" "${pkgdir}/opt/zed/"
         fi
     done
-
-    # Create symlinks for libnvinfer_builder_resource
-    ln -sf libnvinfer_builder_resource.so.10.13.2 \
-        "${pkgdir}/opt/zed/dependencies/ai_dependencies/lib/libnvinfer_builder_resource.so.10"
-    ln -sf libnvinfer_builder_resource.so.10.13.2 \
-        "${pkgdir}/opt/zed/dependencies/ai_dependencies/lib/libnvinfer_builder_resource.so"
 
     # Install root-level SDK files
     install -Dm644 "${extracted}/zed-config.cmake" \
