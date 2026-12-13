@@ -1,11 +1,5 @@
 # Maintainer: kappy <kappy777@proton.me>
-#
-# kappastream-bin: repackages the upstream prebuilt native binary (no
-# compilation — no rust/cargo/node toolchain). The companion to
-# kappastream-git (which builds from source). Use -bin for a fast install
-# from the release artifact; use -git to build locally.
-#
-# Submission notes: see packaging/aur/README.md
+# Prebuilt binary from the GitHub release; see kappastream-git to build from source.
 
 _pkgname=kappastream
 _repo="https://github.com/kappy7777/kappastream"
@@ -17,54 +11,53 @@ pkgdesc="A lightweight, anonymous Twitch viewer (live stream, chat, favorites) f
 arch=('x86_64')
 url="${_repo}"
 license=('GPL-3.0-only')
-# Same runtime deps as kappastream-git; the prebuilt binary links the same
-# webkit2gtk-4.1 / gtk3 / glib2 / libsoup3 libs. streamlink resolves HLS URLs.
-# WebKitGTK plays media via GStreamer; webkit2gtk-4.1 pulls only
-# gst-plugins-base-libs (the libs), not the plugin packages, so the runtime
-# media pipeline must be declared explicitly (else "autoaudiosink not found"
-# → no audio and streams never start).
 depends=(
-  'streamlink'
+  'streamlink'  # resolves the stream URLs
   'webkit2gtk-4.1'
   'gtk3'
-  'gst-libav'           # avdec_h264 / avdec_aac (Twitch H.264 + AAC)
-  'gst-plugins-base'    # autoaudiosink + audioconvert/resample + videoconvert
-  'gst-plugins-good'    # pulsesink → PulseAudio/PipeWire
-  # Embedded-libmpv engine (default upstream feature): the prebuilt binary
-  # links libmpv.so.2, shipped in Arch's `mpv` package.
-  'mpv'
-  # System-tray icon backend, dlopen'd by the tray at startup — invisible
-  # to makepkg's auto-detection (full rationale in the -git PKGBUILD).
+  # WebKitGTK needs these for H.264/AAC decoding and audio output
+  'gst-libav'
+  'gst-plugins-base'
+  'gst-plugins-good'
+  'mpv'  # the binary links libmpv
+  # dlopened at runtime by the tray icon, so makepkg cannot auto-detect it
   'libayatana-appindicator'
   'hicolor-icon-theme'
 )
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}" "${_pkgname}-git")
-# One self-contained release archive: prebuilt native binary + desktop +
-# metainfo + Wayland-workaround wrapper + icons (built by
-# packaging/aur/build-release-tarball.sh). No makedepends, no build() — this
-# is a pure -bin repackage.
+# The prebuilt binary has no debug info or sources, so skip the -debug package
+options=('!debug')
+# The release tarball holds the binary, launcher, desktop entry, metainfo, icons and license
 source=("${_repo}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-x86_64.tar.gz")
 sha256sums=('98a0f55aaf8632af1f1d57515d71a096a9d262b8d7e0ecfa57a3454ab3b63262')
 
 package() {
-	cd "${srcdir}/${_pkgname}-${pkgver}-x86_64"
-	# Real binary → /usr/lib/kappastream (out of $PATH); wrapper at /usr/bin
-	# is a thin launcher; NVIDIA Wayland compat is handled in the binary.
-	install -Dm755 "${_pkgname}"                          "${pkgdir}/usr/lib/${_pkgname}/${_pkgname}"
-	install -Dm755 "${_pkgname}.sh"                        "${pkgdir}/usr/bin/${_pkgname}"
+  cd "${srcdir}/${_pkgname}-${pkgver}-x86_64"
 
-	# Desktop entry + AppStream metainfo.
-	install -Dm644 "${_pkgname}.desktop"                   "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
-	install -Dm644 "io.github.kappy7777.kappastream.metainfo.xml"    "${pkgdir}/usr/share/metainfo/io.github.kappy7777.kappastream.metainfo.xml"
+  # Binary in /usr/lib, thin launcher in /usr/bin; the NVIDIA Wayland fix lives in the binary.
+  install -Dm755 "${_pkgname}" \
+    "${pkgdir}/usr/lib/${_pkgname}/${_pkgname}"
+  install -Dm755 "${_pkgname}.sh" \
+    "${pkgdir}/usr/bin/${_pkgname}"
 
-	# Icons (hicolor). Sizes mirror the -git package.
-	install -Dm644 "32x32.png"      "${pkgdir}/usr/share/icons/hicolor/32x32/apps/${_pkgname}.png"
-	install -Dm644 "64x64.png"      "${pkgdir}/usr/share/icons/hicolor/64x64/apps/${_pkgname}.png"
-	install -Dm644 "128x128.png"    "${pkgdir}/usr/share/icons/hicolor/128x128/apps/${_pkgname}.png"
-	install -Dm644 "128x128@2x.png" "${pkgdir}/usr/share/icons/hicolor/256x256/apps/${_pkgname}.png"
-	install -Dm644 "icon.png"       "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${_pkgname}.png"
+  # Desktop entry + AppStream metainfo.
+  install -Dm644 "${_pkgname}.desktop" \
+    "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
+  install -Dm644 "io.github.kappy7777.kappastream.metainfo.xml" \
+    "${pkgdir}/usr/share/metainfo/io.github.kappy7777.kappastream.metainfo.xml"
 
-	# License (Arch convention: /usr/share/licenses/<pkgname>/).
-	install -Dm644 "LICENSE"         "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  # Icons; the name matches the desktop file's Icon=.
+  install -Dm644 "32x32.png" \
+    "${pkgdir}/usr/share/icons/hicolor/32x32/apps/${_pkgname}.png"
+  install -Dm644 "64x64.png" \
+    "${pkgdir}/usr/share/icons/hicolor/64x64/apps/${_pkgname}.png"
+  install -Dm644 "128x128.png" \
+    "${pkgdir}/usr/share/icons/hicolor/128x128/apps/${_pkgname}.png"
+  install -Dm644 "128x128@2x.png" \
+    "${pkgdir}/usr/share/icons/hicolor/256x256/apps/${_pkgname}.png"
+  install -Dm644 "icon.png" \
+    "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${_pkgname}.png"
+
+  install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
