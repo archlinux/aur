@@ -1,0 +1,29 @@
+# Maintainer: xifan <xifan2333@gmail.com>
+pkgname=paddy-bin
+_pkgname=paddy
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="A River 0.4+ dynamic tiling Wayland window manager written in Zig with shell-scriptable layouts"
+arch=('x86_64')
+url="https://github.com/xifan2333/paddy"
+license=('GPL-3.0-only')
+depends=('river' 'wayland' 'libxkbcommon')
+provides=("${_pkgname}")
+conflicts=("${_pkgname}" "${_pkgname}-git")
+options=(!strip)
+source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/xifan2333/paddy/releases/download/v0.1.0/paddy-0.1.0-x86_64-unknown-linux-gnu.tar.gz")
+sha256sums_x86_64=('244312f459dee6f3238fa91d9362eca9b95244fd2d3702ce050a26f57f823f05')
+
+package() {
+	cd "${srcdir}/paddy-${pkgver}-x86_64-unknown-linux-gnu"
+
+	install -Dm755 "${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
+	if [[ -f examples/paddy.desktop ]]; then
+		install -Dm644 examples/paddy.desktop "${pkgdir}/usr/share/wayland-sessions/paddy.desktop"
+	fi
+	if [[ -f examples/init ]]; then
+		install -Dm644 examples/init "${pkgdir}/usr/share/doc/${_pkgname}/examples/init"
+	fi
+	install -Dm644 README.md "${pkgdir}/usr/share/doc/${_pkgname}/README.md"
+	install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE"
+}
