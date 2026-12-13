@@ -6,7 +6,7 @@
 
 _pkgname="godot-export-templates"
 pkgname="$_pkgname-linux"
-pkgver=4.7.2
+pkgver=4.8
 pkgrel=1
 pkgdesc='Godot export templates - Linux x86_64'
 url="https://github.com/godotengine/godot"
@@ -32,8 +32,8 @@ source=(
   "$_pkgsrc.$_pkgext"::"$url/releases/download/$_godot_version/$_pkgsrc.$_pkgext"
   "$_pkgsrc.$_pkgext.sha256"::"$url/releases/download/$_godot_version/$_pkgsrc.$_pkgext.sha256"
 )
-sha256sums=('a18ce0ccec3ecc40b0dd6c4f5132ca934e9fb7c2979717940ff32aee1eb35481'
-  'd256cb4868bbf6ec147e782cda861d8bab72cd80487bb3eeb76ac234bf55a650')
+sha256sums=('c2686fa37cee39830d25424722d9d17a2c942e062efab5792cc0faeae43303d4'
+  '4ed9b0241b7bdf90c68aaf86b2a80334296ba1c3853280e3570b12bfb91ee746')
 
 prepare() {
   sha256sum -c "$_pkgsrc.$_pkgext.sha256"
