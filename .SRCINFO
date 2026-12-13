@@ -1,0 +1,21 @@
+pkgbase = android-sdk-cmake-4
+	pkgdesc = Android CMake, version 4
+	pkgver = 4.1.2
+	pkgrel = 1
+	url = https://developer.android.com/studio/index.html
+	arch = x86_64
+	license = LicenseRef-custom
+	depends = glibc
+	depends = libgcc
+	depends = bash
+	provides = android-sdk-cmake=4.1.2
+	provides = android-sdk-cmake-4.1.2
+	conflicts = android-sdk-cmake-4.1.2
+	options = !strip
+	options = !debug
+	source = https://dl.google.com/android/repository/cmake-4.1.2-linux.zip
+	source = package.xml
+	sha256sums = 46bda18f0f3c28a55f88da4ba05fec21abe3d9bca0a78a8b18d444987b3dc817
+	sha256sums = fb672f32aeea6cbe6653119ffd8956779b19fbc8a663cbaec8bd87cf8329dbde
+
+pkgname = android-sdk-cmake-4
