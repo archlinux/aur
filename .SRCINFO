@@ -1,14 +1,14 @@
 pkgbase = nodejs-appium-xcuitest-driver
 	pkgdesc = Appium driver for iOS using XCUITest for backend
-	pkgver = 13.9.5
+	pkgver = 13.9.8
 	pkgrel = 1
 	url = https://www.npmjs.com/package/appium-xcuitest-driver
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = npm
 	depends = nodejs
-	noextract = nodejs-appium-xcuitest-driver-13.9.5.tgz
-	source = nodejs-appium-xcuitest-driver-13.9.5.tgz::https://registry.npmjs.org/appium-xcuitest-driver/-/appium-xcuitest-driver-13.9.5.tgz
-	sha256sums = 0087f80ee3a5ff5e05b8b7bea14b16d9f3e8388b5441197797098b963732334a
+	noextract = nodejs-appium-xcuitest-driver-13.9.8.tgz
+	source = nodejs-appium-xcuitest-driver-13.9.8.tgz::https://registry.npmjs.org/appium-xcuitest-driver/-/appium-xcuitest-driver-13.9.8.tgz
+	sha256sums = b15fe1f084328273bc9710642454da88485260b8f4a00dc8aac3eca6eb2639ae
 
 pkgname = nodejs-appium-xcuitest-driver
