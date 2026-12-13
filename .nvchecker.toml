@@ -1,0 +1,5 @@
+[reckon-bin]
+source = "github"
+github = "appliedsyntax/reckon"
+use_latest_release = true
+prefix = "v"
