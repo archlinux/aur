@@ -2,7 +2,7 @@
 # Maintainer: devnullvoid <devnullvoid.space@gmail.com>
 
 pkgname='pvetui-bin'
-pkgver=1.4.5
+pkgver=1.4.6
 pkgrel=1
 pkgdesc='A terminal user interface (TUI) for Proxmox VE'
 url='https://github.com/devnullvoid/pvetui'
@@ -14,16 +14,16 @@ depends=('glibc')
 optdepends=('kitty: Better terminal support' 'alacritty: Better terminal support')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/devnullvoid/pvetui/releases/download/v${pkgver}/pvetui_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('31f109fff61c5ee8cbc1e286fc07894b2bcdb6aee946cf6d995eeb21955b6fd7')
+sha256sums_aarch64=('b630d22440fc195d1b7350290d6b4833c8a332371877acb1d5100a20dd5dbc6b')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/devnullvoid/pvetui/releases/download/v${pkgver}/pvetui_${pkgver}_linux_armv7.tar.gz")
-sha256sums_armv7h=('cc79fbca3299b9e3024498136699aa5d2e494579e9e5624cfae2aaf6e98316e6')
+sha256sums_armv7h=('565b9504411f007d4c1f81760e0f6e93ef0e2dec6dd9e3106b165e6eef46afa1')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/devnullvoid/pvetui/releases/download/v${pkgver}/pvetui_${pkgver}_linux_386.tar.gz")
-sha256sums_i686=('f1ed12721184e20447c0a586dba4830884958f2ee8809da0d3fde22cf5dac752')
+sha256sums_i686=('b333ff805ebafdfcdcb79c90ddad6eb0a196482b167965c02a3669af798c9433')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/devnullvoid/pvetui/releases/download/v${pkgver}/pvetui_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('0e8142c4c06bedcf699cd75832d6e5d3bd5497c47381235c2a4a059d43d2f1f7')
+sha256sums_x86_64=('ce7f49a4d159541d74ffd6a62e826a63b88dc155cec2fa817b0f54e083208687')
 
 package() {
   # Install binary
