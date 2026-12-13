@@ -1,6 +1,6 @@
 # Maintainer: marlonn <marlonn.dev@proton.me>
 pkgname=carafe
-pkgver=0.2.3
+pkgver=0.2.4
 pkgrel=1
 pkgdesc='A KDE Plasma-native game launcher for Windows games via Proton/UMU'
 arch=('x86_64')
@@ -28,7 +28,7 @@ optdepends=(
 )
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/SlowNicoFish/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('7c00075ccfafe3a368622ce2addbda275d4f064aa3e0123bfd7517ef56ff20b8')
+sha256sums=('ff53d58eea1769ff6947567be2bf1d6a7b992ba651526ad63ee550a350402ff5')
 build() {
   cmake -S "$srcdir/${pkgname}-${pkgver}" -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
