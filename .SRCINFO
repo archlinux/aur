@@ -1,0 +1,32 @@
+pkgbase = linux-asahi-fairydust
+	pkgdesc = Experimental fairydust Apple Silicon kernel (private DTBs, no bootloader changes)
+	pkgver = 7.3.8.db9cdf3dbac3
+	pkgrel = 1
+	url = https://github.com/AsahiLinux/linux
+	arch = aarch64
+	license = GPL-2.0-only
+	makedepends = bc
+	makedepends = dtc
+	makedepends = libelf
+	makedepends = pahole
+	makedepends = cpio
+	makedepends = perl
+	makedepends = rustup
+	makedepends = rust-bindgen
+	makedepends = tar
+	makedepends = xz
+	makedepends = python
+	depends = coreutils
+	depends = kmod
+	depends = mkinitcpio
+	depends = m1n1>=1.9.9
+	optdepends = linux-firmware: device firmware
+	options = !strip
+	options = !debug
+	backup = etc/mkinitcpio.d/linux-asahi-fairydust.preset
+	source = linux-db9cdf3dbac359ab05efc0acb7e9745e076a0de5.tar.gz::https://github.com/AsahiLinux/linux/archive/db9cdf3dbac359ab05efc0acb7e9745e076a0de5.tar.gz
+	source = config
+	sha256sums = e483795e0c4a163988fb4a427a72cf7fba0cef13edbe1b5c2c1bfd7974f8d02c
+	sha256sums = d05ccf29fc66b2484a11ca0494b99495d1a16eaabeda9248f08b5d56c9373fad
+
+pkgname = linux-asahi-fairydust
