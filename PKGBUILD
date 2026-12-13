@@ -1,7 +1,7 @@
 # Maintainer: Vedran Hrabar <vedran.hrabar@outlook.com>
 
 pkgname=bt-dualboot-sync
-pkgver=0.1.5
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Sync Bluetooth pairing keys from Linux to Windows on a dualboot machine"
 arch=('any')
@@ -14,7 +14,7 @@ makedepends=('python-build' 'python-installer' 'python-wheel' 'python-hatchling'
 provides=('bt-dualboot')
 conflicts=('bt-dualboot' 'bt-dualboot-ng')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v${pkgver}.tar.gz")
-sha256sums=('587610f66c0178866a32c315df2f75558e1a6647affac94606ea9a753c685175')
+sha256sums=('8baf36d12fb417158db75c2a8e2aaff08b4e91f4436e9d6b75509015e981c656')
 
 _srcname="bt-dualboot-$pkgver"
 
