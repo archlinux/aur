@@ -3,7 +3,7 @@
 pkgname=nipaplay-reload-bin
 _pkgname=NipaPlay
 _desktop_name=io.github.MCDFsteve.NipaPlay-Reload
-pkgver=1.11.12
+pkgver=1.11.13
 pkgrel=1
 pkgdesc="一个现代化的跨平台视频播放器"
 arch=('x86_64')
@@ -19,7 +19,7 @@ source=(
   "${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-Linux-amd64.deb"
   "LICENSE.txt::${url}/raw/main/LICENSE"
 )
-sha256sums=('bedf5c840b128ad957a97fd7936ba80436c76c1769eb9f43225ba85a8a1193ef'
+sha256sums=('302a3ab7e6130d5fe58c3c0d3013f79d44c07ac32697885750258cf6238c5d13'
             'fd1d762b5ea1f4cd690235a1b8d6b8efe4ada061f5b26c1fefbd74c156f8184b')
 
 package() {
