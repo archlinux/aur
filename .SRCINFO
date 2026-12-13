@@ -1,0 +1,12 @@
+pkgbase = auto-flatpak-run
+	pkgdesc = A launcher for flatpak apps that auto updates them
+	pkgver = 0.0.1
+	pkgrel = 1
+	arch = any
+	license = GPL3
+	depends = bash
+	depends = flatpak
+	source = afr
+	sha256sums = SKIP
+
+pkgname = auto-flatpak-run

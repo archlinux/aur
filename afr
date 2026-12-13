@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+
+if [ $# -eq 0 ]; then
+    echo "Error: At least one argument is required."
+    exit 1
+fi
+
+
+APP="$1"
+shift
+
+flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+
+# --- INSTALL ---
+if ! flatpak info "$APP" >/dev/null 2>&1; then
+    echo "# Installing $APP..."
+    flatpak install -y flathub "$APP"
+fi
+
+# --- UPDATE ---
+if flatpak remote-ls --updates | grep -q "$APP"; then
+    echo "# Updating $APP..."
+    flatpak update -y "$APP"
+fi
+
+flatpak run "$APP" "$@"
