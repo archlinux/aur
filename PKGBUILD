@@ -3,11 +3,11 @@
 _pkgname=Stacks
 pkgname=stacks-game-git
 pkgver=1.0.0.r24.gaa561ab
-pkgrel=2
-pkgdesc="An UNO-style card game client built for the GNOME desktop"
+pkgrel=3
+pkgdesc="Color-and-number-matching card game for GNOME"
 arch=('any')
 url="https://github.com/workonfire/Stacks"
-license=('MIT')
+license=('GPL-3.0-or-later')
 depends=(
     'gtk4'
     'hicolor-icon-theme'
@@ -20,10 +20,7 @@ depends=(
 makedepends=(
     'gettext'
     'git'
-    'python-build'
-    'python-hatchling'
-    'python-installer'
-    'python-wheel'
+    'meson'
 )
 provides=('stacks-game')
 conflicts=('stacks-game')
@@ -40,27 +37,14 @@ pkgver() {
 }
 
 build() {
-    cd "$srcdir/$_pkgname"
-    for po in po/*/LC_MESSAGES/stacks.po; do
-        [[ -f "$po" ]] && msgfmt -o "${po%.po}.mo" "$po"
-    done
-    python -m build --wheel --no-isolation
+    arch-meson "$srcdir/$_pkgname" build
+    meson compile -C build
 }
 
 package() {
-    cd "$srcdir/$_pkgname"
-    python -m installer --destdir="$pkgdir" dist/*.whl
-    install -Dm644 packaging/eu.wzium.Stacks.desktop \
-        "$pkgdir/usr/share/applications/eu.wzium.Stacks.desktop"
-    install -Dm644 src/stacks/assets/icons/hicolor/scalable/apps/eu.wzium.Stacks.svg \
-        "$pkgdir/usr/share/icons/hicolor/scalable/apps/eu.wzium.Stacks.svg"
-    for mo in po/*/LC_MESSAGES/stacks.mo; do
-        [[ -f "$mo" ]] || continue
-        local lang="${mo#po/}"
-        lang="${lang%%/LC_MESSAGES/*}"
-        install -Dm644 "$mo" "$pkgdir/usr/share/locale/${lang}/LC_MESSAGES/stacks.mo"
-    done
-    if [[ -f LICENSE ]]; then
-        install -Dm644 LICENSE "$pkgdir/usr/share/licenses/${pkgname}/LICENSE"
+    meson install -C build --destdir "$pkgdir"
+    if [[ -f "$srcdir/$_pkgname/LICENSE" ]]; then
+        install -Dm644 "$srcdir/$_pkgname/LICENSE" \
+            "$pkgdir/usr/share/licenses/${pkgname}/LICENSE"
     fi
 }
