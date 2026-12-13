@@ -1,7 +1,7 @@
 # Maintainer: Fernando Araujo <xoykor>
 
 pkgname=aic8800-pcie-dkms
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Linux PCIe Wi-Fi 6 + internal USB Bluetooth DKMS driver for AICSemi AIC8800D80 / AIC8800M80P cards"
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('dkms')
 provides=('aic8800-pcie-dkms')
 conflicts=('aic8800d80-pcie-dkms' 'aic8800d80-dkms' 'aic8800-dkms')
 source=("${url}/releases/download/v${pkgver}/aic8800-pcie-${pkgver}.tar.gz")
-sha256sums=('340790bf1d1ec39bdfb6aae9a79f77730474023198265cc034183bd7ec0b7b78')
+sha256sums=('2289ba0f8bd79d3eed6d592603ab3a03183b07e5f49171f1902d10155c92fe49')
 
 package() {
     cd "${srcdir}/aic8800-pcie-${pkgver}"
@@ -25,17 +25,9 @@ package() {
     install -m 644 fw/aic8800D80/* "${pkgdir}/usr/lib/firmware/aic8800D80/"
     install -m 644 fw/aic8800D80X2/* "${pkgdir}/usr/lib/firmware/aic8800D80X2/"
 
-    # Isolated udev rules and helper for internal USB BT (a69c:8d85/8d95/8d81)
-    install -Dm 755 udev/aic8800-pcie-bt-bind.sh \
-        "${pkgdir}/usr/lib/aic8800-pcie/aic8800-pcie-bt-bind.sh"
-    install -Dm 644 udev/99-aic8800-pcie-bt.rules \
-        "${pkgdir}/usr/lib/udev/rules.d/99-aic8800-pcie-bt.rules"
-    sed -i 's|/usr/local/libexec/aic8800-pcie-bt-bind.sh|/usr/lib/aic8800-pcie/aic8800-pcie-bt-bind.sh|g' \
-        "${pkgdir}/usr/lib/udev/rules.d/99-aic8800-pcie-bt.rules"
-
-    # Auto-load modules at boot
+    # Auto-load module at boot (Bluetooth uses mainline btusb)
     install -d "${pkgdir}/usr/lib/modules-load.d"
-    printf "aic_btusb\naic8800D80_fdrv\n" > "${pkgdir}/usr/lib/modules-load.d/aic8800-pcie.conf"
+    printf "aic8800D80_fdrv\n" > "${pkgdir}/usr/lib/modules-load.d/aic8800-pcie.conf"
     chmod 644 "${pkgdir}/usr/lib/modules-load.d/aic8800-pcie.conf"
 
     # License
