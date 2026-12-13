@@ -1,8 +1,8 @@
 # Maintainer: tiziodcaio <d dot bass05 at pm dot me>
 
 pkgname=ortie
-pkgver=2.2.0
-pkgrel=2
+pkgver=3.1.0
+pkgrel=1
 pkgdesc='CLI to manage OAuth tokens with pimalaya'
 arch=(any)
 url='https://github.com/pimalaya/ortie'
@@ -14,7 +14,7 @@ makedepends=(cargo)
 
 _pkgsrc=$pkgname-$pkgver
 source=("$_pkgsrc.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('2932ea1ee8f6b87305d15324198852cfd06ca8ba7c5c16fc6d3972805f5c46e94e4e89e6cb5e254b10f0fb147774fa49ef06e62654f203158de88b30dec4f1b9')
+b2sums=('dfd558b6cdeae412d8dd0c2c8bf0c7a45a3ab9536de973876a65e99732cc31df72b4ead9c82e6a1297027ff583b46410995e1a1c977785cff5e1f194bb8a8d2c')
 
 prepare() {
   cd $_pkgsrc
