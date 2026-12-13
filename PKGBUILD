@@ -2,7 +2,7 @@
 
 pkgname=photofield-bin
 _pkgname=photofield
-pkgver=0.25.1
+pkgver=0.25.2
 pkgrel=1
 pkgdesc="Self-hosted photo gallery built for browsing large collections quickly"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source=("${_pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/smilyo
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.zip::${_dl}/photofield_v${pkgver}_linux_amd64.zip")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.zip::${_dl}/photofield_v${pkgver}_linux_arm64.zip")
 sha256sums=('56816d3e992ab0a4b70631fa2d47b1aa833898a63b49973cb14c1fafcdcb1839')
-sha256sums_x86_64=('024b3e8e6eddaf13501447a8d3b84605a7f219e7c17d9959b3e76d24e0a62886')
-sha256sums_aarch64=('724865d99e922e61ce85c76a2d7615cf1c35c32d7b0ba68472123e870eee2a8a')
+sha256sums_x86_64=('e04474dee1ace64e6c771141113de53de9d3a0f62b15908051d992de6b88c1ea')
+sha256sums_aarch64=('a062adacf5f585aba1025caa3cba213b92fcd38c5a3caa0e0c23371ff0902d9b')
 
 package() {
   local _arch
