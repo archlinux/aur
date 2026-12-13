@@ -1,6 +1,6 @@
 pkgbase = twilightmc-star-bin
 	pkgdesc = TwilightMC launcher (Star beta)
-	pkgver = 0.8.0~b7
+	pkgver = 0.8.0~b7.2
 	pkgrel = 1
 	url = https://github.com/BlackCatOfficialytb/TwilightMC-OSS
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = twilightmc-star-bin
 	provides = twilightmc-bin
 	conflicts = twilightmc
 	conflicts = twilightmc-bin
-	source = twilight-v0.8.0b7-linux-gcc-x86_64.tar.zst::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/releases/download/v0.8.0b7/twilight-v0.8.0b7-linux-gcc-x86_64.tar.zst
+	source = twilight-v0.8.0b7.2-linux-gcc-x86_64.tar.zst::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/releases/download/v0.8.0b7.2/twilight-v0.8.0b7.2-linux-gcc-x86_64.tar.zst
 	source = logo.png::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/blob/main/crates/twilight-ui/ui/public/logo.png?raw=true
-	sha256sums = 27dc2db64e855437c164b66b2d915adc7c6c4c44439cb51e741c86668320c6b2
+	sha256sums = 0fa763806254a9ba840980232a4b54edfdf59760ad8bbba192edd445ace632d0
 	sha256sums = SKIP
 
 pkgname = twilightmc-star-bin
