@@ -1,0 +1,30 @@
+pkgbase = unsloth-audio.cpp-rocm-git
+	pkgdesc = Unsloth's audio.cpp fork with ROCm/HIP backend (host-native GPU target) - audiocpp_server
+	pkgver = v0.9.4.r0.g39588d42
+	pkgrel = 1
+	url = https://github.com/unslothai/audio.cpp
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = gcc>=13
+	makedepends = hip-runtime-amd
+	makedepends = rocblas
+	makedepends = hipblas
+	makedepends = hipblaslt
+	makedepends = espeak-ng
+	makedepends = patchelf
+	depends = glibc
+	depends = gcc-libs
+	depends = hip-runtime-amd
+	depends = rocblas
+	depends = hipblas
+	depends = hipblaslt
+	depends = espeak-ng
+	provides = unsloth-audio.cpp
+	conflicts = unsloth-audio.cpp
+	source = audio.cpp::git+https://github.com/unslothai/audio.cpp.git#commit=39588d42c4762e47f4a9cd111c89110d7b069abc
+	sha512sums = SKIP
+
+pkgname = unsloth-audio.cpp-rocm-git
