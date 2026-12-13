@@ -3,7 +3,7 @@
 pkgname=ccgui-bin
 _pkgname=ccgui
 _appname=ccgui
-pkgver=1.2.8
+pkgver=1.2.9
 pkgrel=1
 pkgdesc='Multi-engine AI coding desktop client (prebuilt binary)'
 arch=('x86_64')
@@ -18,7 +18,7 @@ source=(
 )
 noextract=("${_appname}_${pkgver}_amd64.AppImage")
 sha256sums=(
-  'b8e527768fa69466b58ab4b52c6468bb71110bfe59154a201f2913b37d258aa6'
+  'f317f78d1fc9f58acf404af9aef8dd8d215088e53c9271ae387cc5a6ed488d92'
 )
 
 package() {
