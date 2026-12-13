@@ -1,0 +1,19 @@
+pkgbase = horizon-offline-launcher-bin
+	pkgdesc = Launcher for Horizon (Minecraft: Java Edition 26.3 rewritten in Rust) that plays offline without a Microsoft account
+	pkgver = 1.4.4
+	pkgrel = 1
+	url = https://github.com/gerdaroot/Horizon-Offline-Launcher
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = libxcb
+	depends = wayland
+	depends = libglvnd
+	depends = vulkan-icd-loader
+	source = https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/download/launcher@1.4.4/horizon-launcher-linux-x86_64.tar.gz
+	sha256sums = 95c39f7669f5b150ca9b4d6ac65a576d329076b284409e012dafc726ea78ff54
+
+pkgname = horizon-offline-launcher-bin
