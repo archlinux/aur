@@ -1,6 +1,6 @@
 pkgbase = octave-general
 	pkgdesc = General tools for Octave.
-	pkgver = 2.1.4
+	pkgver = 2.1.5
 	pkgrel = 1
 	url = https://gnu-octave.github.io/packages/general/
 	install = octave-general.install
@@ -8,8 +8,8 @@ pkgbase = octave-general
 	groups = octave-forge
 	license = GPL-3.0-or-later AND BSD-3-Clause AND public domain
 	depends = octave>=4.0.0
-	noextract = general-2.1.4.tar.gz
-	source = https://downloads.sourceforge.net/octave/general-2.1.4.tar.gz
-	sha256sums = b13777d4f5932e6891f2aac13da17f22b8c9b8b4ff8ed0179659ebd19124148f
+	noextract = general-2.1.5.tar.gz
+	source = https://github.com/gnu-octave/octave-general/releases/download/release-2.1.5/general-2.1.5.tar.gz
+	sha256sums = 454e9a1aecb3b761addffc9de793b96cb2c80bd2f7815c757fd55bb0ba050f17
 
 pkgname = octave-general
