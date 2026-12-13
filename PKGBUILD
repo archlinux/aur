@@ -14,7 +14,6 @@ _repourl="https://github.com/pamoller/${_distname}"
 license=('MIT')
 depends=('python')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
-checkdepends=('python-pytest')
 provides=("${_distname}=${pkgver}")
 conflicts=("${_distname}")
 source=("${_distname}-${pkgver}.tar.gz::${_repourl}/archive/refs/tags/v${pkgver}.tar.gz")

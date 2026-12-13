@@ -5,7 +5,6 @@ pkgbase = python-xmlformatter
 	url = https://pypi.org/project/xmlformatter
 	arch = any
 	license = MIT
-	checkdepends = python-pytest
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-setuptools
