@@ -1,23 +1,31 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=moai-adk-bin
-pkgver=3.1.2
+pkgver=4.2650.1
 pkgrel=1
 pkgdesc="Spec-driven agentic development harness for Claude Code"
-arch=('x86_64' 'aarch64')
+arch=('x86_64')
 url="https://github.com/modu-ai/moai-adk"
 license=('Apache-2.0')
+depends=('glibc' 'libgcc')
 provides=("${pkgname%-bin}")
 conflicts=("${pkgname%-bin}")
 options=('!debug')
-_dl="${url}/releases/download/v${pkgver}"
-source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/moai-adk_${pkgver}_linux_amd64.tar.gz")
-source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/moai-adk_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('78dbae0da51c2966eaef7d952c20ed4c025d71a0e3ccb023df4e0d16bd78d82d')
-sha256sums_aarch64=('8887d28cbcd11c4bd66938a319246f0cf4fa1877a08945c704a47ddfbefc429e')
+_tag="moai-adk-v${pkgver}"
+_dl="${url}/releases/download/${_tag}"
+source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/modu-ai/moai-adk/${_tag}/LICENSE"
+        "${pkgname}-${pkgver}-README.md::https://raw.githubusercontent.com/modu-ai/moai-adk/${_tag}/README.md")
+source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/moai-x86_64-unknown-linux-gnu.tar.xz")
+sha256sums=('955dae34deb3b002225a6e3fee61c7b7570b289a8a6957f78cf8cf4da2102707'
+            'a1f03a35248cc9a61a1a84f3bf880f8b64381c90acbe6dd493f0b6f2255fa1b8')
+sha256sums_x86_64=('3d226dee53048386e40476ddbd471b05c7bd316b6e07c22b81dddb476855e9a7')
 
 package() {
-  install -Dm755 "moai" "${pkgdir}/usr/bin/moai"
-  install -Dm644 "LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
-  install -Dm644 "README.md" -t "${pkgdir}/usr/share/doc/${pkgname}"
+  local _lib="${pkgdir}/usr/lib/${pkgname%-bin}"
+  install -Dm755 "moai-x86_64-unknown-linux-gnu/moai" -t "${_lib}/bin"
+  cp -r --no-preserve=ownership moai-x86_64-unknown-linux-gnu/{skills,agents} "${_lib}/"
+  install -dm755 "${pkgdir}/usr/bin"
+  ln -s "/usr/lib/${pkgname%-bin}/bin/moai" "${pkgdir}/usr/bin/moai"
+  install -Dm644 "${pkgname}-${pkgver}-LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 "${pkgname}-${pkgver}-README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 }
