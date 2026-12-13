@@ -2,24 +2,28 @@
 
 _pkgname=stackslib
 pkgname=python-stackslib
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc="UNO card game engine and multiplayer server"
 arch=('any')
 url="https://github.com/workonfire/stackslib"
 license=('GPL-3.0-or-later')
 depends=('python' 'python-websockets')
-makedepends=('python-build' 'python-installer' 'python-wheel' 'python-hatchling')
+makedepends=('meson')
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('ac2341401daf5758d8877d325757ece22a036dd9b0de25bc82df06b4d7db7bbe')
+sha256sums=('9df3635a375321e1debd112dac49048e5a3b17f2e91b00767db7b8de141dc937')
 
 build() {
-	cd "$srcdir/${_pkgname}-${pkgver}"
-	python -m build --wheel --no-isolation
+	arch-meson "${_pkgname}-${pkgver}" build
+	meson compile -C build
+}
+
+check() {
+	meson test -C build --print-errorlogs
 }
 
 package() {
-	cd "$srcdir/${_pkgname}-${pkgver}"
-	python -m installer --destdir="$pkgdir" dist/*.whl
-	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/${pkgname}/LICENSE"
+	meson install -C build --destdir "$pkgdir"
+	install -Dm644 "${_pkgname}-${pkgver}/LICENSE" "$pkgdir/usr/share/licenses/${pkgname}/LICENSE"
 }
+
