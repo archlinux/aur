@@ -1,0 +1,24 @@
+pkgbase = wayshowkey-git
+	pkgdesc = Displays keys and mouse event in wayland desktop
+	pkgver = 0.1.1.r2.gd94fda4
+	pkgrel = 1
+	url = https://github.com/DreamMaoMao/wayshowkey
+	arch = x86_64
+	arch = armv7h
+	arch = aarch64
+	license = GPL
+	makedepends = git
+	makedepends = meson
+	makedepends = wayland-protocols
+	depends = cairo
+	depends = pango
+	depends = libinput
+	depends = libxkbcommon
+	depends = wayland
+	depends = systemd-libs
+	provides = wayshowkey
+	conflicts = wayshowkey
+	source = wayshowkey::git+https://github.com/DreamMaoMao/wayshowkey
+	sha512sums = SKIP
+
+pkgname = wayshowkey-git
