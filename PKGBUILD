@@ -1,5 +1,5 @@
 pkgname=pica-bin
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc='Direct Magpie and local agent configuration CLI'
 arch=('x86_64')
@@ -9,7 +9,7 @@ depends=('glibc' 'gcc-libs')
 provides=('pica')
 conflicts=('pica')
 source=("pica-$pkgver.tar.gz::$url/releases/download/v$pkgver/pica-linux-x86_64.tar.gz")
-sha256sums=('827082df48b693f2ce65509030a4d177f1e1f06d4d4f379ce21c50d740a08533')
+sha256sums=('56dfb3c416c803089a6101288ad0dbf48cd898e67f749794789cb1c0c3b4542a')
 
 package() {
     install -Dm755 pica "$pkgdir/usr/bin/pica"
