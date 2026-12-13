@@ -1,0 +1,16 @@
+pkg/
+src/
+*.zip
+*.pkg.tar.zst
+
+veyon/
+
+http-parser/
+kldap/
+libfakekey/
+libvncserver/
+noVNC/
+qthttpserver/
+ultravnc/
+x11vnc/
+

@@ -1,20 +1,20 @@
-# Maintainer: sgar <swhaat in github>
+# Maintainer: Christian Macht <christian dot macht at gmail dot com>
+# Contributor: sgar <swhaat in github>
 
 pkgname=veyon
-pkgver=4.9.0
+pkgver=4.11.7
 pkgrel=1
 pkgdesc="Cross-platform computer monitoring and classroom management"
 arch=('x86_64')
-url="https://veyon.io/"
-license=('GPL2')
+url="https://github.com/veyon/veyon"
+license=('GPL-2.0-or-later')
 depends=('hicolor-icon-theme' 'libfakekey' 'libjpeg-turbo' 'libldap' 'libsasl'
          'libvncserver' 'libxcomposite' 'libxcursor' 'libxdamage' 'libxext'
          'libxfixes' 'libxinerama' 'libxrandr' 'libxtst' 'lzo' 'openssl' 'pam'
          'procps-ng' 'qca-qt6' 'qt6-base')
 makedepends=('clang' 'cmake' 'git' 'qt6-declarative' 'qt6-httpserver' 'qt6-tools')
 optdepends=('kldap: KDE support')
-_commit=cb2aadd88db9f68657a40af714a2fd72859248f7  # tags/v4.9.0
-source=("git+https://github.com/veyon/veyon.git#commit=${_commit}"
+source=("git+https://github.com/veyon/veyon.git#tag=v$pkgver"
         'git+https://github.com/veyon/ultravnc.git'
         'git+https://invent.kde.org/pim/kldap.git'
         'git+https://github.com/veyon/libvncserver.git'
@@ -24,7 +24,7 @@ source=("git+https://github.com/veyon/veyon.git#commit=${_commit}"
         'git+https://github.com/nodejs/http-parser.git'
         'git+https://github.com/novnc/noVNC.git'
         )
-sha256sums=('SKIP'
+sha256sums=('d8128a994ddacfcf441589131879357ddec77ae5409934b8c5786b917d39c6de'
             'SKIP'
             'SKIP'
             'SKIP'
@@ -33,11 +33,6 @@ sha256sums=('SKIP'
             'SKIP'
             'SKIP'
             'SKIP')
-
-pkgver() {
-  cd "$srcdir/$pkgname"
-  git describe --tags | sed 's/^v//;s/-/+/g'
-}
 
 prepare() {
   cd "$srcdir/$pkgname"
