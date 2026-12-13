@@ -1,7 +1,7 @@
 # Maintainer: ParticleG <particle_g@outlook.com>
 
 pkgname=ompweb
-pkgver=0.7.4
+pkgver=0.8.0
 pkgrel=1
 pkgdesc='Web UI for the oh-my-pi coding agent'
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('nodejs>=24.0.0' 'oh-my-pi')
 options=('!strip' '!debug')
 install=ompweb.install
 
-_bundle_sha256='2abda2d99ffd45f1ee18593103b40d5e46e9b5a4a79845a43cc210ef3fed42cf'
+_bundle_sha256='3ac61ac9388dddbc71bd43c4e2c04e06ed8a872aa0e5daee4520ed3f852f03f3'
 _bundle="$pkgname-$pkgver-x86_64.tar.gz"
 source=(
   "$_bundle::https://github.com/ParticleG/ompweb/releases/download/bundle-v$pkgver-$_bundle_sha256/$_bundle"

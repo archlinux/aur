@@ -1,6 +1,6 @@
 pkgbase = ompweb
 	pkgdesc = Web UI for the oh-my-pi coding agent
-	pkgver = 0.7.4
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/kahme247/ompweb
 	install = ompweb.install
@@ -10,9 +10,9 @@ pkgbase = ompweb
 	depends = oh-my-pi
 	options = !strip
 	options = !debug
-	source = ompweb-0.7.4-x86_64.tar.gz::https://github.com/ParticleG/ompweb/releases/download/bundle-v0.7.4-2abda2d99ffd45f1ee18593103b40d5e46e9b5a4a79845a43cc210ef3fed42cf/ompweb-0.7.4-x86_64.tar.gz
+	source = ompweb-0.8.0-x86_64.tar.gz::https://github.com/ParticleG/ompweb/releases/download/bundle-v0.8.0-3ac61ac9388dddbc71bd43c4e2c04e06ed8a872aa0e5daee4520ed3f852f03f3/ompweb-0.8.0-x86_64.tar.gz
 	source = ompweb@.service
-	sha256sums = 2abda2d99ffd45f1ee18593103b40d5e46e9b5a4a79845a43cc210ef3fed42cf
+	sha256sums = 3ac61ac9388dddbc71bd43c4e2c04e06ed8a872aa0e5daee4520ed3f852f03f3
 	sha256sums = f39d3111d2767289dfd19ff48511004ae9d45fec7193c61a7d2349bd1a9fa65d
 
 pkgname = ompweb
