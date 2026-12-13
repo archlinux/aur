@@ -1,6 +1,6 @@
 pkgbase = dawn-bin
 	pkgdesc = Google's open-source and native cross-platform implementation of WebGPU.
-	pkgver = 20261210.185708
+	pkgver = 20261211.183201
 	pkgrel = 1
 	url = https://dawn.googlesource.com/dawn
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = dawn-bin
 	provides = tint
 	conflicts = tint
 	options = staticlibs
-	source = Dawn-012d339b80be5c3eed5222a915f866ab0c15958f-ubuntu-latest-Release.tar.gz::https://github.com/google/dawn/releases/download/v20261210.185708/Dawn-012d339b80be5c3eed5222a915f866ab0c15958f-ubuntu-latest-Release.tar.gz
-	sha256sums = e3bd58908c1c4c6182a86b5c499cd6f8327afa95f80d73e0de84a3681dbd20e7
+	source = Dawn-bc30df8a89b76d564b9574ec643d438cff5c5da0-ubuntu-latest-Release.tar.gz::https://github.com/google/dawn/releases/download/v20261211.183201/Dawn-bc30df8a89b76d564b9574ec643d438cff5c5da0-ubuntu-latest-Release.tar.gz
+	sha256sums = 4ec9d4fb4dba0dd37e7a5d1293a04486abeac67024ba63a5fdbb6e219621a895
 
 pkgname = dawn-bin
