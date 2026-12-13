@@ -1,7 +1,7 @@
 # Maintainer: adasjusk <adasjusk@oranges.lt>
 pkgname=oranglauncher
-pkgver=10.0.0
-pkgrel=2
+pkgver=10.1.0
+pkgrel=1
 pkgdesc="Modular Minecraft launcher built from source (x86_64, i686, aarch64, riscv64)"
 arch=('x86_64' 'i686' 'aarch64' 'riscv64')
 url="https://oranges.lt"
@@ -31,7 +31,7 @@ source=("OrangLaunch-${pkgver}.tar.gz::https://github.com/Orang-Studio/OrangLaun
         "orange.png"
         "LICENSE"
         "oranglauncher-mime.xml")
-sha256sums=('179a70e286d0dd155a95f45eb6e9c4d74f257caaec341cff7f39b5fe074ea353'
+sha256sums=('03be1831902981d271590cb23fa18a779a680189a7dcbc49d1c5482e75a9eede'
             '62c0b873ffe591f0d461f3653ff413c20d5fdbc22d5f56efc0e583ede37f8b8d'
             '3599e5fe7459761e7ebf98e42549ab7e7ca1558c6cf9b2190b4c40c6a9dcfb56'
             'ddbe0ca155b67fcfc1fecdba1cbc6a3aac5a2011316bbb4a222e1f48f8987968'
