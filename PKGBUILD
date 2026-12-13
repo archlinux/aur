@@ -3,7 +3,7 @@
 # Copy this file as PKGBUILD to your AUR repo
 
 pkgname=k-launcher
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc='Wayland command palette launcher with fuzzy search, frecency, and plugin support'
 arch=('x86_64')
@@ -17,7 +17,7 @@ optdepends=(
     'xdg-utils: open files and URLs'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('4c1dc9f6d87ce8e8c5aa2ef9a221f551b662f7170cdaf63387d517accf6a631f')
+sha256sums=('34cee7d8cb1631afd93b58926637760594f0e0efaa4f77e4f108a8804cd9157a')
 
 prepare() {
     cd "$pkgname-$pkgver"
