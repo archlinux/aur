@@ -1,6 +1,6 @@
 # Maintainer: Praneeth Ashok Kumar <your-email at example dot com>
 pkgname=nexus-shell
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="NEXUS Shell: a standalone Wayland desktop built around NEXUS, using KWin as compositor"
 arch=('x86_64' 'aarch64')
