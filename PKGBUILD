@@ -26,21 +26,21 @@ sha256sums_x86_64=('ba3e101db2cad519802c82238aaa6293bf3c8122ac759cf64c9841effbf4
 
 
 case ${CARCH} in
-  ${arch[0]})
-    _CARCH=${_barch[0]}
-    ;;
+	${arch[0]})
+		_CARCH=${_barch[0]}
+	;;
 esac
 
 build() {
 	cd "${srcdir}/${_pkgname}-${pkgver}-${_CARCH}/" || exit
 
 	mkdir -p ./completions
-	./${_appname} generate shell bash > ./completions/${_appname}.bash
-	./${_appname} generate shell zsh > ./completions/${_appname}.zsh
-	./${_appname} generate shell fish > ./completions/${_appname}.fish
+	./${_appname} --generate bash > ./completions/${_appname}.bash
+	./${_appname} --generate zsh > ./completions/${_appname}.zsh
+	./${_appname} --generate fish > ./completions/${_appname}.fish
 
 	mkdir -p man
-	./${_appname} generate man -o ./man/ > /dev/null 2>&1
+	./${_appname} --generate man > ./man/${_appname}.1
 }
 
 package() {
