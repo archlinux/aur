@@ -3,8 +3,8 @@
 pkgname=paseo-cli-edge
 _pkgname=cli
 _npmscope=@getpaseo
-pkgver=0.21.1
-_tarball_sha='455daadd0da3ce0963e2e7863c72fc8f9686fc103ced0b790239f52320656d4f'
+pkgver=0.21.2
+_tarball_sha='b66930904bb393735ed8d591358919ef6294a5f6253d0f8284209912ff179154'
 _license_sha='79d5aedce6aa0adc547336dc1bd34c5cc9308ba110fac7079ed97515ee573ad3'
 pkgrel=1
 # Publish targets: aur + Arch release + Debian release (opt-in per format).
