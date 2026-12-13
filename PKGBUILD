@@ -1,6 +1,6 @@
 # Maintainer: LargeModGames <LargeModGames@gmail.com>
 pkgname=spotatui
-pkgver=0.49.0
+pkgver=0.50.0
 pkgrel=1
 pkgdesc="A Spotify client for the terminal written in Rust, powered by Ratatui"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('openssl' 'pipewire')
 makedepends=('cargo' 'clang')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('39b73bbd9c098aa9a0d050a2b8ebc157908861fceb9684b719963383179fc6ed')
+sha256sums=('c982c156998106a2df6f578bcc0c241e289855dc6524a1f13f880c43fb466b18')
 
 prepare() {
   cd "$pkgname-$pkgver"
