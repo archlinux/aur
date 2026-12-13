@@ -1,5 +1,5 @@
 pkgname=rea-agents
-pkgver=7.0.0
+pkgver=7.1.0
 pkgrel=1
 pkgdesc="Reverse engineer anything from your terminal or agent with one CLI and MCP server"
 arch=('any')
@@ -19,7 +19,7 @@ optdepends=(
   'chromium: browser and web capture analysis'
 )
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz")
-sha256sums=('a416261db3116c5c2b8c6696562d12477afd76dc0ff33fb75a5a46284355d5ea')
+sha256sums=('a5df17c007fd6a85072a368c9b944f57699185909cdeee690d0ba274cbebf439')
 noextract=("${pkgname}-${pkgver}.tgz")
 
 package() {
