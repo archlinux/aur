@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=bioCancer
-_pkgver=1.32.0
+_pkgver=1.42.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -46,8 +46,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('2b99f3a77d12327a1ff0656d2e029067')
-b2sums=('f5695b57e6537ca0003880f00a4be08a805667568c99fd053ca204fc27e787108a85aa8cd84be25887c531a6e701647ac67cf3c3bc4f2e0b7b2d2055a770e8f0')
+md5sums=('28a5dff15b20abffcfbe6030692fd346')
+b2sums=('6c18392a2978c0961a7d24861839942baa9eee8862332a37e6392a4527b3816f9a26909b5a789d09a146a692c328db2916071aa933bebb4d8bd31f29fd3268ae')
 
 build() {
   mkdir build
