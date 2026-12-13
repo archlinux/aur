@@ -1,7 +1,7 @@
 pkgbase = strike
 	pkgdesc = A simple minimal IDE for the Linux phones
 	pkgver = 2.0.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://mauikit.org/
 	arch = x86_64
 	groups = maui
@@ -20,8 +20,10 @@ pkgbase = strike
 	depends = qt6-declarative
 	source = https://download.kde.org/stable/maui/strike/2.0.0/maui-strike-2.0.0.tar.xz
 	source = https://download.kde.org/stable/maui/strike/2.0.0/maui-strike-2.0.0.tar.xz.sig
+	source = qml-skip-cachegen.patch
 	validpgpkeys = 023625C8D02C0D8C15C3BABB86C793550794FEB8
 	sha256sums = b8152e0b776221820dfe6551e30b7de8454614ea8caddf5cee45f7d1980c3d1c
 	sha256sums = SKIP
+	sha256sums = 38fea5b214ac26deceb85b9c87db4bb45cd0e2a5f4925d51f3e58e557d6061a6
 
 pkgname = strike
