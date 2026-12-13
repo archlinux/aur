@@ -26,24 +26,37 @@ Then start **The Ground Gives Way** from the applications menu, or run `tggw`.
 
 The game is a 32-bit Windows console program. The `tggw` launcher:
 
-- opens it in Wine's own console window (`wineconsole`). Run directly in a Linux terminal, the game
-  crashes unless the terminal is at least 91×37 characters, and it never scales to fill the screen;
+- runs it full screen in xterm. Wine passes the game's output straight to the terminal, so a move shows
+  up in about 45 ms, roughly twice as fast as in Wine's own console window, which waits 50 ms before
+  drawing anything new;
+- picks the largest font that fits the game's 92×38 characters on your screen, and starts the game only
+  once the terminal really has that size (the game crashes in anything smaller than about 91×37). The
+  size it finds is remembered for next time;
+- has xterm send the game's vi keys (`k` `j` `h` `l`) for the arrow keys. Wine passes terminal arrow
+  keys on in a form the game's curses library mistakes for number pad keys, which it ignores;
+- names the console before starting the game. Without a title, the game fills it with leftover memory,
+  which shows up as a row of junk on the screen;
 - gives each user a folder, `~/.local/share/tggw/game`, whose files link to the installed game. The game
   saves (`slot0`, `slot1`, ...) and keeps its settings (`TGGW.ini`) next to its program, so they end up
   there;
 - uses its own Wine prefix, `~/.local/share/tggw/wine`, and leaves `~/.wine` alone. The first start
   takes a little longer while Wine sets it up.
-- makes the window as large as your screen allows. The game always draws 92×38 characters, so the
-  launcher picks the tallest font that still fits them, the title bar and your panels on the screen.
-  To choose the size yourself, set the character height in pixels, for example
-  `TGGW_FONT_HEIGHT=20 tggw`.
+
+xterm runs on any X11 desktop and on Wayland desktops through XWayland, like Wine itself.
+
+### Settings
+
+Set these when starting the game, for example `TGGW_WINDOWED=1 tggw`:
+
+- `TGGW_FONT_SIZE=N`: font size in pixels, instead of the largest that fits.
+- `TGGW_WINDOWED=1`: a 92×38 window instead of full screen.
+- `TGGW_WINECONSOLE=1`: use Wine's console window instead of xterm (slower, but doesn't need the
+  arrow-key workaround).
 
 ### Known limits
 
-- **No real full screen.** Wine's console window can't go full screen: forcing it only adds scrollbars
-  and empty space around the game's fixed 92×38 layout. The window is sized to fit the screen instead.
-- **About 80 ms per move.** Wine's console window always waits 50 ms before showing new output, to
-  group updates together. This is built into Wine, so the package can't change it.
+- **The game doesn't stretch.** It always draws 92×38 characters, so on wide screens there is empty
+  space to its right.
 - **Quit with Save & quit.** If the window is closed or the game is killed mid-run, the game marks that
   save `<invalid>` (its own rule against save-scumming) and offers to recover it next time.
 

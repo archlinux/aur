@@ -8,4 +8,4 @@ Icon=tggw
 Terminal=false
 Categories=Game;RolePlaying;
 Keywords=tggw;dungeon;
-StartupWMClass=conhost.exe
+StartupWMClass=TGGW
