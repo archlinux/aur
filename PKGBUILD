@@ -15,11 +15,10 @@ depends=('gcc-libs' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11'
          'vulkan-icd-loader' 'hicolor-icon-theme' 'xdg-utils')
 # fontconfig/freetype2: the build scripts of yeslogic-fontconfig-sys and
 # freetype-sys need their .pc files even though the final binary does not
-# link them; libxcb/libxkbcommon*/: the -lxcb -lxkbcommon -lxkbcommon-x11
-# link flags need the unversioned .so files at link time.
+# link them. The -lxcb -lxkbcommon -lxkbcommon-x11 link flags need the
+# unversioned .so files, already covered by depends.
 makedepends=('base-devel' 'rust' 'cmake' 'clang' 'pkgconf' 'vulkan-headers'
-             'git' 'fontconfig' 'freetype2' 'libxcb' 'libxkbcommon'
-             'libxkbcommon-x11')
+             'git' 'fontconfig' 'freetype2')
 optdepends=('gnome-keyring: store passwords in the system keyring (Secret Service)'
             'keepassxc: alternative Secret Service provider for the keyring')
 source=("shell-rs-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
