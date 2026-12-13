@@ -1,17 +1,17 @@
 pkgbase = pixez-bin
 	pkgdesc = Pixiv third-party client written in Flutter
-	pkgver = 0.9.114
+	pkgver = 0.9.115
 	pkgrel = 1
 	url = https://github.com/Notsfsssf/pixez-flutter
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = gtk3
 	depends = webkit2gtk-4.1
-	provides = pixez=0.9.114
+	provides = pixez=0.9.115
 	conflicts = pixez
-	source_x86_64 = pixez-0.9.114-x86_64.tar.gz::https://github.com/Notsfsssf/pixez-flutter/releases/download/0.9.114/linux-x86_64-release.tar.gz
+	source_x86_64 = pixez-0.9.115-x86_64.tar.gz::https://github.com/Notsfsssf/pixez-flutter/releases/download/0.9.115/linux-x86_64-release.tar.gz
 	source_x86_64 = com.perol.pixez.desktop
-	sha256sums_x86_64 = e63fe9378d26fc9821be0d6bb1bf98cb21a81a7e39e1aaab98e06831b02f870a
+	sha256sums_x86_64 = 3fd34d7270cdf3b452bcf82e16d2b7deee72d0ecf43ba5641772c3dd6ebb63f8
 	sha256sums_x86_64 = 5fdaf6fc794b119cabf91836976b1f75c43128adce3d32ee0b6be0281b3b438e
 
 pkgname = pixez-bin
