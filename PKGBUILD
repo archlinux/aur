@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=traefik-kop-bin
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=1
 pkgdesc="Docker to Redis to Traefik service discovery agent"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/traefik-kop_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/traefik-kop_linux_arm64.tar.gz")
-sha256sums_x86_64=('af1d9fd9c6f0baefb144a4be0a9239b29a46ae232cdd11bde9eb5ca5c02a9309')
-sha256sums_aarch64=('c0ddf81349b1d04b39b958c1a9a319e0ebffaf12df00e8b3476c32feea4a3c96')
+sha256sums_x86_64=('e577a958b0d738b500e63629f2c93ced7a99390cbe766e389af1eb464f5734f0')
+sha256sums_aarch64=('1c1d65d1e67dbf1917a6b70274addad95f2f00b9b408c555cadb2017d72d39b2')
 
 package() {
   install -Dm755 "traefik-kop" "${pkgdir}/usr/bin/traefik-kop"
