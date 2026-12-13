@@ -1,6 +1,6 @@
 pkgbase = nginx-ignition-bin
 	pkgdesc = An user interface for the nginx web server, aimed at developers and enthusiasts that don't want to manage configuration files manually
-	pkgver = 2.52.0
+	pkgver = 2.53.0
 	pkgrel = 1
 	url = https://github.com/lucasdillmann/nginx-ignition
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = nginx-ignition-bin
 	provides = nginx-ignition
 	conflicts = nginx-ignition
 	options = !debug
-	source_x86_64 = nginx-ignition-bin-2.52.0-x86_64.zip::https://github.com/lucasdillmann/nginx-ignition/releases/download/2.52.0/nginx-ignition-2.52.0.linux-amd64.zip
-	sha256sums_x86_64 = 94570d3a4ffd4f02c892c96ea5ac67f8a1a0e4f0cd3dbb5085b07be38685a9ae
-	source_aarch64 = nginx-ignition-bin-2.52.0-aarch64.zip::https://github.com/lucasdillmann/nginx-ignition/releases/download/2.52.0/nginx-ignition-2.52.0.linux-arm64.zip
-	sha256sums_aarch64 = 8accef735dc306093922b03e9141a7aa441711109e85fd297b227ab2437a3c47
+	source_x86_64 = nginx-ignition-bin-2.53.0-x86_64.zip::https://github.com/lucasdillmann/nginx-ignition/releases/download/2.53.0/nginx-ignition-2.53.0.linux-amd64.zip
+	sha256sums_x86_64 = 2dc41b01017d1d266711dd4ad2e422fb9b3fe24bfe3b4049b2a2a9016e491b57
+	source_aarch64 = nginx-ignition-bin-2.53.0-aarch64.zip::https://github.com/lucasdillmann/nginx-ignition/releases/download/2.53.0/nginx-ignition-2.53.0.linux-arm64.zip
+	sha256sums_aarch64 = 70d2e69ddf59ecb5193faf5df36760ec8f8d265e085744f608aeceb8b53aafbb
 
 pkgname = nginx-ignition-bin
