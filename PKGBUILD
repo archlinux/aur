@@ -29,9 +29,9 @@
 # upstream's git tags are Studio releases (v0.1.9xx-beta) and do not track
 # the library version.
 
-_commit='d42b2e35c3fa45c2b1017ecbe5898c3c81d46c8c'
+_commit='885697aeee50be089249c9f9b616e90b6ba1e561'
 pkgname=unsloth-rocm-git
-pkgver=2026.12.8.r19030.gd42b2e3
+pkgver=2026.12.8.r19258.g885697a
 pkgrel=1
 pkgdesc='2x faster LLM fine-tuning (Unsloth library, ROCm python stack)'
 arch=('any')
