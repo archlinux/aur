@@ -9,7 +9,7 @@
 
 _pack=ncarray
 pkgname=octave-$_pack
-pkgver=1.0.6
+pkgver=1.0.7
 pkgrel=1
 pkgdesc="Access a single or a collection of NetCDF files as a multi-dimensional array"
 arch=(any)
@@ -23,9 +23,9 @@ backup=()
 options=()
 install=$pkgname.install
 _archive=$_pack-$pkgver.tar.gz
-source=("https://downloads.sourceforge.net/octave/$_archive")
+source=("https://github.com/gnu-octave/$pkgname/releases/download/$pkgver/$_archive")
 noextract=("$_archive")
-sha256sums=('5ba2f612c9bb01dce7b53edc8a62b295b78a61c6562a11e29bde8de5d33faa81')
+sha256sums=('2a214b41c2f6f0c177474ee18b3a195c90fb2f3e0104e207b183bce19dc3243f')
 
 _octave_run() {
 	octave --no-history --no-init-file --no-window-system -q -f --eval "$*"
