@@ -1,6 +1,6 @@
 # Maintainer: Nota maintainers <https://github.com/lqy306>
 pkgname=nota-md
-pkgver=0.20.10
+pkgver=0.20.11
 pkgrel=1
 pkgdesc='Local-first WYSIWYG Markdown editor with Lua extensions'
 arch=('x86_64' 'aarch64')
@@ -23,15 +23,15 @@ makedepends=(
 provides=('nota-md')
 conflicts=('nota' 'nota-md-bin' 'nota-md-git')
 
-_upstream_version='0.20.10'
-_tag='v0.20.10'
+_upstream_version='0.20.11'
+_tag='v0.20.11'
 
 source=(
   "nota-md-${pkgver}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz"
   "LICENSE-${pkgver}::${url}/raw/${_tag}/LICENSE"
 )
 sha256sums=(
-  '496c77b9e9be76f884cb14c1d9181a73f67a001a0898784a23fcb8206ced8e25'
+  '5c6b2078cbb38bf0d61e2813a84e25ac927a01433207e5d95e5ec64e061816cd'
   '8a01e6bf5a0bd106681bb238420eb73b410d3470525636619f0b3b7f1a86e04f'
 )
 
