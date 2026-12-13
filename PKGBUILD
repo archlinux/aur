@@ -1,6 +1,6 @@
-# Maintainer: VLDG2712 <ddutu10@gmail.com>
+# Maintainer: VLDG2712
 pkgname=nzxt-ctl-git
-pkgver=r25.39c6b20
+pkgver=r27.9605c32
 pkgrel=1
 pkgdesc="Pump/fan curve control daemon and GUI for the NZXT Kraken 2023 (CAM replacement)"
 arch=('x86_64')
