@@ -1,6 +1,6 @@
 pkgbase = gear-terminal-bin
 	pkgdesc = AI-native developer terminal built on Tauri and Rust
-	pkgver = 0.1.14
+	pkgver = 0.1.15
 	pkgrel = 1
 	url = https://github.com/cLLeB/gear
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = gear-terminal-bin
 	depends = gtk3
 	provides = gear-terminal
 	conflicts = gear-terminal
-	source_x86_64 = https://github.com/cLLeB/gear/releases/download/v0.1.14/Gear_0.1.14_amd64.deb
-	sha256sums_x86_64 = 988541896b17bed7611c05fc57725f961042bbaf0d051905719c9fca63b5a6af
+	source_x86_64 = https://github.com/cLLeB/gear/releases/download/v0.1.15/Gear_0.1.15_amd64.deb
+	sha256sums_x86_64 = c31440c495075b8a14e136a0f32b5962bd0dbb58e38be6787953354f28df1567
 
 pkgname = gear-terminal-bin
