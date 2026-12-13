@@ -3,7 +3,7 @@
 # AUR package built from source. scripts/aur.sh fills in pkgver and the
 # checksum of the release tarball and writes .SRCINFO; see docs/release.md.
 pkgname=lazybw
-pkgver=1.3.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="A keyboard-first terminal UI for the Bitwarden vault"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ makedepends=('cargo')
 # The release profile already strips the binary: a -debug package would be empty.
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('86f94e3d371dbb33023aefda6e39ccc9e318386a546eafc2d0b748cf89a1f910')
+sha256sums=('41ebad55b1e14856fa7e1ed9d54a086f57ac4f584d07a5961ae39ea8aa322561')
 
 prepare() {
   cd "$pkgname-$pkgver"
