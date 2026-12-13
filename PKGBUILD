@@ -3,7 +3,7 @@
 pkgname=wheelwizard
 _name=WheelWizard
 _app_id=io.github.TeamWheelWizard.WheelWizard
-pkgver=2.6.7
+pkgver=2.6.8
 _pkgver="v$pkgver"
 pkgrel=1
 pkgdesc="Mario Kart Mod Manager & Retro Rewind Auto Updater"
@@ -28,7 +28,7 @@ provides=(${pkgname})
 conflicts=(${pkgname})
 
 source=("${_name}-${pkgver}-${pkgrel}.tar.gz::${url}/archive/refs/tags/${_pkgver}.tar.gz")
-b2sums=('29d7e4b57f90eea1da1c4474a17a8e181d24f89cbf753439f997ce768da94cc66679edd42fbf6dcb1703a6cf08395273732b63cb25250166feac72fd026ca136')
+b2sums=('b08cce1010722ada26c693f668148e22bdafedcf40f504a86fadeee1dabf8c00b7ad921778773d6b361e86272c82a5728f89fb0207f583771a95fa00f5400d69')
 
 _runtime() {
     if [ "${CARCH}" = 'aarch64' ]; then
