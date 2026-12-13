@@ -1,6 +1,6 @@
 pkgbase = serie-bin
 	pkgdesc = A rich git commit graph in your terminal, like magic
-	pkgver = 0.11.1
+	pkgver = 0.11.2
 	pkgrel = 1
 	url = https://github.com/lusingander/serie
 	arch = x86_64
@@ -11,13 +11,13 @@ pkgbase = serie-bin
 	provides = serie
 	conflicts = serie
 	options = !strip
-	source = README-0.11.1.md::https://raw.githubusercontent.com/lusingander/serie/v0.11.1/README.md
-	source = LICENSE-0.11.1::https://raw.githubusercontent.com/lusingander/serie/v0.11.1/LICENSE
+	source = README-0.11.2.md::https://raw.githubusercontent.com/lusingander/serie/v0.11.2/README.md
+	source = LICENSE-0.11.2::https://raw.githubusercontent.com/lusingander/serie/v0.11.2/LICENSE
 	sha256sums = a82d1ee873b3efa3dc7f54648cd9a00890f27baff89fb650c391213fde8d30a8
 	sha256sums = cb706d2a8b5063d7fd2fe7f9a3bb8f4fd32ce1829c51dfeb77b5977586d981f2
-	source_x86_64 = serie-x86_64-0.11.1.tgz::https://github.com/lusingander/serie/releases/download/v0.11.1/serie-0.11.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 760e17778fee819dcdc6ad1bf968fd905ab5ae389620e4b81e7249002682a173
-	source_aarch64 = serie-aarch64-0.11.1.tgz::https://github.com/lusingander/serie/releases/download/v0.11.1/serie-0.11.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 381d07e2a0bed3be6f36cb6143605d0be5131b0ff68603500d93d75c8f97efd4
+	source_x86_64 = serie-x86_64-0.11.2.tgz::https://github.com/lusingander/serie/releases/download/v0.11.2/serie-0.11.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 1127a65c277d3d011a675c29137af652dfeb5ea67c432e89a01223208c44692c
+	source_aarch64 = serie-aarch64-0.11.2.tgz::https://github.com/lusingander/serie/releases/download/v0.11.2/serie-0.11.2-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 33a9954c58c7f55516f30501b7bac6a38ddd873dd0a5e0a26e45e6fd10627375
 
 pkgname = serie-bin
