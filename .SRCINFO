@@ -1,6 +1,6 @@
 pkgbase = uqportal
 	pkgdesc = uQ's file manager, file picker and Open with dialog (an xdg-desktop-portal backend) in the uQ theme
-	pkgver = 0.20.2
+	pkgver = 0.20.3
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqportal
 	install = uqportal.install
@@ -40,7 +40,7 @@ pkgbase = uqportal
 	optdepends = gutcheck: a Git submenu on folders (gutcheck-bin 0.32.0 or later)
 	optdepends = uq: Files page in uQ Settings
 	conflicts = uq<0.3.41
-	source = uqportal-0.20.2.tar.gz::https://github.com/asafelobotomy/uqportal/archive/refs/tags/v0.20.2.tar.gz
-	sha256sums = f46a4b63dfaf3711275f8e590b5b5a730c0ab1294d0187774c780df97822886a
+	source = uqportal-0.20.3.tar.gz::https://github.com/asafelobotomy/uqportal/archive/refs/tags/v0.20.3.tar.gz
+	sha256sums = a285af089dd5de34d319430e190fe5e7ba69665347da0023df83eaee99440adb
 
 pkgname = uqportal
