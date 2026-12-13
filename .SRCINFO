@@ -1,0 +1,35 @@
+pkgbase = thunderass-bin
+	pkgdesc = Thunderbird-based mail client with a native Linux tray and login autostart
+	pkgver = 161.0
+	pkgrel = 2
+	url = https://github.com/TheAssFoundation/ThunderAss
+	arch = x86_64
+	license = MPL-2.0
+	depends = glibc
+	depends = gcc-libs
+	depends = gtk3
+	depends = dbus
+	depends = alsa-lib
+	depends = libpulse
+	depends = libx11
+	depends = libxt
+	depends = fontconfig
+	depends = hicolor-icon-theme
+	provides = thunderass=161.0
+	conflicts = thunderass
+	options = !strip
+	options = !debug
+	source = https://github.com/TheAssFoundation/ThunderAss/releases/download/v161.0-2/thunderass-161.0-2-linux-x86_64.tar.xz
+	source = https://raw.githubusercontent.com/TheAssFoundation/ThunderAss/v161.0-2/packaging/thunderass
+	source = https://raw.githubusercontent.com/TheAssFoundation/ThunderAss/v161.0-2/packaging/thunderass.desktop
+	source = https://raw.githubusercontent.com/TheAssFoundation/ThunderAss/v161.0-2/packaging/policies.json
+	source = thunderass.svg::https://raw.githubusercontent.com/TheAssFoundation/ThunderAss/v161.0-2/mail/branding/nightly/content/about-logo.svg
+	source = thunderass-symbolic.svg::https://raw.githubusercontent.com/TheAssFoundation/ThunderAss/v161.0-2/mail/branding/nightly/TB-symbolic.svg
+	sha256sums = 0c5c3a02c5baa78a24ff5f418e333fcb721dfca4a5a193c085af1c73964b7e15
+	sha256sums = f96c59c7b5402caae51823e3d5021b162aec859889064cad42ed2c172d5d825a
+	sha256sums = 52d67c45d56e48f1685e13b69140853356866be5ab6aa3d3a8e18948bae81d31
+	sha256sums = e977c3d690224dd727d8761d2c0a66ba41bfd02ae0fd7850c4545d06b5a8e63c
+	sha256sums = b51cb9c12ab1e6a7aceab54115aeda534e5556231f7a9640a63505e7e3991b63
+	sha256sums = 3af2ab2a5fb2b79239109023cf1179b935d1cbd9568a82614b5f297504d6cf57
+
+pkgname = thunderass-bin
