@@ -1,6 +1,6 @@
 pkgbase = secrets-dispatcher
 	pkgdesc = Per-operation approval and audit logging for secret access and git commit signing on Linux
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/nikicat/secrets-dispatcher
 	install = secrets-dispatcher.install
@@ -8,11 +8,12 @@ pkgbase = secrets-dispatcher
 	arch = aarch64
 	license = MIT
 	makedepends = go
-	makedepends = deno
+	makedepends = nodejs
+	makedepends = pnpm
 	makedepends = git
 	makedepends = make
 	depends = glibc
-	source = secrets-dispatcher-0.7.0.tar.gz::https://github.com/nikicat/secrets-dispatcher/archive/refs/tags/v0.7.0.tar.gz
-	sha256sums = 9e4b016bac4c25dde509616371ce140f0362764ebe686f27f5ff819290232013
+	source = secrets-dispatcher-0.8.0.tar.gz::https://github.com/nikicat/secrets-dispatcher/archive/refs/tags/v0.8.0.tar.gz
+	sha256sums = 1bb7a3b35c7e35f425a5ee9a4ca377244b705fd06484b3b04a4fafd7e7081924
 
 pkgname = secrets-dispatcher
