@@ -5,11 +5,11 @@ pkgbase='python-tinydb'
 pkgname=('python-tinydb')
 _module='tinydb'
 pkgver='4.9.0'
-pkgrel=1
+pkgrel=2
 pkgdesc="TinyDB is a tiny, document oriented database optimized for your happiness :)"
 url="https://github.com/msiemens/tinydb"
-depends=('python')
-makedepends=(python-build python-installer python-wheel python-poetry-core)
+depends=('python>=3.11')
+makedepends=(python-build python-installer python-wheel python-hatchling)
 license=('MIT')
 arch=('any')
 source=("https://files.pythonhosted.org/packages/source/${_module::1}/$_module/$_module-$pkgver.tar.gz")
