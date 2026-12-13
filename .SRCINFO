@@ -80,6 +80,6 @@ pkgbase = librewolf-with-dane
 	sha256sums = SKIP
 	sha256sums = 3d6ac59ae9d5ba4c9fe15f95c1338fa68214dec6119f8432336403e3be50f8ae
 	sha256sums = 212a5e453afb4274235e7a4aea333c3893928de6f1af5db9d160e2312fe49279
-	sha256sums = 01c665a54b86beed44bbd8719d12256d0cd2dc44a6397afa5a6e832c52dc90e1
+	sha256sums = d3d43b2fc1e71be1fced6788c050e83289bdadfec00e4e54bc4e005445661f0d
 
 pkgname = librewolf-with-dane

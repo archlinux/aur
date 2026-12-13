@@ -103,7 +103,7 @@ source=(
   z_librewolf_ui_patch.patch
 )
 
-sha256sums=('a19a267b051e6f249454f95ef4d674e2a37d63656fe31a34f1cad66de8aa9834'             'SKIP'             '3d6ac59ae9d5ba4c9fe15f95c1338fa68214dec6119f8432336403e3be50f8ae'             '212a5e453afb4274235e7a4aea333c3893928de6f1af5db9d160e2312fe49279'             '01c665a54b86beed44bbd8719d12256d0cd2dc44a6397afa5a6e832c52dc90e1') 
+sha256sums=('a19a267b051e6f249454f95ef4d674e2a37d63656fe31a34f1cad66de8aa9834'             'SKIP'             '3d6ac59ae9d5ba4c9fe15f95c1338fa68214dec6119f8432336403e3be50f8ae'             '212a5e453afb4274235e7a4aea333c3893928de6f1af5db9d160e2312fe49279'             'd3d43b2fc1e71be1fced6788c050e83289bdadfec00e4e54bc4e005445661f0d') 
 
 validpgpkeys=('662E3CDD6FE329002D0CA5BB40339DD82B12EF16') # https://rpm.librewolf.net/pubkey.gpg
 
