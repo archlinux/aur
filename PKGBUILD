@@ -2,7 +2,7 @@
 
 pkgname=mouseforge-git
 _pkgname=mouseforge
-pkgver=1.2.0.r0.g2d9cb75
+pkgver=1.3.0.r6.g397b3a4
 pkgrel=1
 pkgdesc="Configure any mouse on Linux: DPI, polling rate, lighting, sensitivity, button remapping, macros and per-app profiles (git version)"
 arch=('any')
