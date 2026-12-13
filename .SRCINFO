@@ -1,0 +1,26 @@
+pkgbase = alacritty-helix-bin
+	pkgdesc = Alacritty terminal emulator with Helix modal navigation mode
+	pkgver = 0.18.0.helix.1
+	pkgrel = 1
+	url = https://codeberg.org/alejo-c/alacritty
+	arch = x86_64
+	license = Apache-2.0
+	license = MIT
+	depends = freetype2
+	depends = fontconfig
+	depends = glibc
+	depends = libgcc
+	depends = libxi
+	depends = libxcursor
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = libxrandr
+	optdepends = ncurses: for alacritty terminfo database
+	provides = alacritty=0.18.0
+	conflicts = alacritty
+	options = !strip
+	options = !debug
+	source_x86_64 = alacritty-helix-bin-0.18.0.helix.1-x86_64.tar.gz::https://codeberg.org/alejo-c/alacritty/releases/download/v0.18.0-helix.1/alacritty-helix-v0.18.0-helix.1-x86_64.tar.gz
+	sha256sums_x86_64 = 552780ec7895d0a4b1a3c62b5f4eacafc1cf0036f807893f572426d14bb89a5f
+
+pkgname = alacritty-helix-bin
