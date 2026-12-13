@@ -1,8 +1,8 @@
 pkgbase = fcitx5-vinput-lite-bin
 	pkgdesc = Voice input addon for Fcitx5, built without local ASR (binary release)
-	pkgver = 2.5.0
+	pkgver = 3.0.0
 	pkgrel = 1
-	url = https://github.com/fcitx5-vinput/fcitx5-vinput
+	url = https://github.com/vinput-universe/vinput
 	install = fcitx5-vinput-lite-bin.install
 	arch = x86_64
 	license = GPL-3.0-only
@@ -19,8 +19,14 @@ pkgbase = fcitx5-vinput-lite-bin
 	provides = fcitx5-vinput-bin
 	conflicts = fcitx5-vinput
 	conflicts = fcitx5-vinput-bin
+	conflicts = ibus-vinput
+	conflicts = ibus-vinput-bin
+	conflicts = ibus-vinput-lite
+	conflicts = ibus-vinput-lite-bin
+	conflicts = fcitx4-vinput
+	conflicts = fcitx4-vinput-lite
 	options = !strip
-	source_x86_64 = fcitx5-vinput-lite-2.5.0-1-x86_64.pkg.tar.zst::https://github.com/fcitx5-vinput/fcitx5-vinput/releases/download/v2.5.0/fcitx5-vinput-lite-2.5.0-1-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = 30ecf25fdd13bc63606732e2b6b22e4d0f70ac3d073bdb5b2fa5288851d33b7f
+	source_x86_64 = fcitx5-vinput-lite-3.0.0-1-x86_64.pkg.tar.zst::https://github.com/vinput-universe/vinput/releases/download/v3.0.0/fcitx5-vinput-lite-3.0.0-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 9535866fdc4782d665033fe37e2ed383345d9cb87e4dd79fdbb3e6c79a0c65a9
 
 pkgname = fcitx5-vinput-lite-bin
