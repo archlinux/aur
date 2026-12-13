@@ -12,8 +12,9 @@ depends=('libxfont2')
 makedepends=('git' 'xorg-font-util' 'xorgproto' 'xtrans')
 groups=('xorg-apps' 'xorg')
 #source=(https://xorg.freedesktop.org/archive/individual/app/xfs-${pkgver}.tar.gz)
-#source=(git+https://gitlab.freedesktop.org/xorg/app/xfs.git#tag=xfs-$pkgver)
+#source=(git+https://gitlab.freedesktop.org/xorg/app/xfs.git#tag=xfs-$pkgver?signed)
 source=(git+https://gitlab.freedesktop.org/xorg/app/xfs.git#commit=$_commit)
+validpgpkeys=('2F7DBCAD5B30E668BBD516C1CFDF148828C642A7') # alanc
 sha256sums=('962ca366c3b1aef9b69f017621d96f0c809520a8d737fddc583bc0a3811ed5fa')
 
 pkgver() {

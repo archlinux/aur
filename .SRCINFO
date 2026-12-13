@@ -14,6 +14,7 @@ pkgbase = xorg-xfs
 	makedepends = xtrans
 	depends = libxfont2
 	source = git+https://gitlab.freedesktop.org/xorg/app/xfs.git#commit=e431df1cefc2e5403ddaf839525987d7de157a1c
+	validpgpkeys = 2F7DBCAD5B30E668BBD516C1CFDF148828C642A7
 	sha256sums = 962ca366c3b1aef9b69f017621d96f0c809520a8d737fddc583bc0a3811ed5fa
 
 pkgname = xorg-xfs
