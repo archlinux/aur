@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=cytoMEM
-_pkgver=1.16.0
+_pkgver=1.18.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -19,8 +19,8 @@ optdepends=(
   r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('bdf7086b65890966bed7359aea6e302e')
-b2sums=('024a7e92e160474dd6abf1e1773df1ac154b482ba3b1e74eab2568ffc7799f896268b4941956ffb27ce913a9bd27c1afd90c8811c26157fac4619dce48cd0e88')
+md5sums=('2cf407243dde28ecb6233a10478d6615')
+b2sums=('eca602f4b0b0c2fe75f3a491e7a313b2827760f794337b348b1d2e4b0337566c1f8585c5163ccec0920c67a6575f888131702738cbdf8c89cc6ec40f64c5b020')
 
 build() {
   mkdir build
