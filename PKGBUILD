@@ -12,9 +12,9 @@
 # hence the conflicts list.
 
 pkgname=strata-terminal-bin
-_relver=0.2.29
-pkgver=0.1.78
-pkgrel=5
+_relver=0.2.30
+pkgver=0.1.79
+pkgrel=1
 pkgdesc='Strata Terminal: run Qwen3.8-Flash-Next and DeepSeek V4.1-Flash locally with an OpenAI/Anthropic-compatible API (prebuilt)'
 arch=('x86_64')
 url='https://github.com/Niko1221/Strata'
@@ -29,7 +29,7 @@ source=(
 )
 noextract=("strata-terminal-${pkgver}-linux-x86_64.tar.gz")
 sha256sums=('949b9b0aada7476006469e58ee4ffb0e0f68c2d9137e90a356757b61a09d37f0'
-            '5b240a63b304ef15f5d02eb7997ff4a3a58aaa01675b412de74243d9f169eaa8')
+            'f64712d2f998e2bbc224d7958eeff73ce8992126d00ec9a64d43a5da8b424997')
 
 package() {
   install -dm755 "${pkgdir}/opt/strata-terminal"
