@@ -1,0 +1,27 @@
+pkgbase = qtl-seq2
+	pkgdesc = Pipeline for bulk segregant analysis v2. https://doi.org/10.7717/peerj.13170
+	pkgver = 2.3.0
+	pkgrel = 1
+	url = https://github.com/YuSugihara/QTL-seq
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = python-setuptools
+	makedepends = cython
+	makedepends = python-setuptools-scm
+	depends = bwa
+	depends = samtools
+	depends = snpeff
+	depends = bcftools
+	depends = trimmomatic
+	depends = python-matplotlib
+	depends = python-numpy
+	depends = python-pandas
+	depends = python-seaborn
+	optdepends = mutmap2: identify causative mutations responsible for phenotype
+	provides = qtl-seq
+	conflicts = qtl-seq
+	options = !emptydirs
+	source = QTL-seq-2.3.0.tar.gz::https://github.com/YuSugihara/QTL-seq/archive/refs/tags/v2.3.0.tar.gz
+	sha256sums = faa4a7c09238701d5dfe4b57c237c904d49519570ffce12c93b9229c1b4ca229
+
+pkgname = qtl-seq2
