@@ -1,0 +1,58 @@
+pkgbase = libinput-crgestured-git
+	pkgdesc = Input device management and event handling library (with libinput-crgestured touchpad patches)
+	pkgver = 1.32.0.r2.139e4bf
+	pkgrel = 1
+	url = https://github.com/Remik1r3n/libinput-crgestured
+	arch = x86_64
+	license = MIT
+	makedepends = cairo
+	makedepends = git
+	makedepends = glib2
+	makedepends = gtk4
+	makedepends = libx11
+	makedepends = meson
+	makedepends = python
+	makedepends = python-libevdev
+	makedepends = python-pyudev
+	makedepends = python-yaml
+	makedepends = wayland
+	depends = glibc
+	depends = libevdev
+	depends = libgcc
+	depends = libwacom
+	depends = lua
+	depends = mtdev
+	depends = systemd-libs
+	provides = libinput=1.32.0.r2.139e4bf
+	provides = libinput.so=10-64
+	provides = libinput-tools=1.32.0.r2.139e4bf
+	conflicts = libinput
+	conflicts = libinput-tools
+	source = git+https://github.com/Remik1r3n/libinput-crgestured.git
+	source = git+https://gitlab.freedesktop.org/libinput/libinput.git#tag=1.32.0
+	b2sums = SKIP
+	b2sums = 0282e8b3c5b1cd1ac68c0b5d9dba67f60c69e747d28bef5eb911e60687238b0beb7ceb2dac6cad80ad511f8eb8ee461cc58964cbbd529c57b28872ed7666dd71
+
+pkgname = libinput-crgestured-git
+	provides = libinput=1.32.0.r2.139e4bf
+	provides = libinput.so=10-64
+	conflicts = libinput
+
+pkgname = libinput-crgestured-tools-git
+	pkgdesc = Input device management and event handling library (with libinput-crgestured touchpad patches) (debug utilities)
+	depends = cairo
+	depends = glib2
+	depends = glibc
+	depends = gtk4
+	depends = libevdev
+	depends = libgcc
+	depends = libinput-crgestured-git
+	depends = libx11
+	depends = python
+	depends = python-libevdev
+	depends = python-pyudev
+	depends = python-yaml
+	depends = systemd-libs
+	depends = wayland
+	provides = libinput-tools=1.32.0.r2.139e4bf
+	conflicts = libinput-tools
