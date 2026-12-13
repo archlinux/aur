@@ -6,10 +6,10 @@
 pkgname=trafficserver
 pkgver=10.2.1
 pkgrel=1
-pkgdesc="Apache Traffic Server"
+pkgdesc='Fast, scalable and extensible HTTP/1.1, HTTP/2 and HTTP/3 caching proxy server'
 arch=('x86_64' 'aarch64')
-url="http://trafficserver.apache.org/"
-license=('Apache')
+url='https://trafficserver.apache.org/'
+license=('Apache-2.0')
 depends=(
   'brotli'
   'glibc'

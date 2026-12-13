@@ -1,12 +1,12 @@
 pkgbase = trafficserver
-	pkgdesc = Apache Traffic Server
+	pkgdesc = Fast, scalable and extensible HTTP/1.1, HTTP/2 and HTTP/3 caching proxy server
 	pkgver = 10.2.1
 	pkgrel = 1
-	url = http://trafficserver.apache.org/
+	url = https://trafficserver.apache.org/
 	install = trafficserver.install
 	arch = x86_64
 	arch = aarch64
-	license = Apache
+	license = Apache-2.0
 	makedepends = cmake
 	makedepends = ninja
 	depends = brotli
