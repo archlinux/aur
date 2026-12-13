@@ -1,26 +1,29 @@
 # Maintainer: jacopotediosi <jacopotediosi at gmail dot com>
 # Contributor: envolution
 # Contributor: Johannes Schleifenbaum <johannes [at] js-webcoding [dot] de>
-# Fixed by: Timo Sarawinski <muhviehstarr>
+# Contributor: Timo Sarawinski <muhviehstarr>
 
-_TESTS=0 # Set to 1 to enable tests.  Warning - they are slow and won't work well past firewalls
+_TESTS=0 # Set to 1 to enable tests. Warning: they are slow and won't work well past firewalls.
 
 pkgname='testssl.sh-git'
 _pkgname='testssl.sh'
-pkgver=3.3dev.snapshot.2602.r8.g87ecc1c
+pkgver=3.3dev.snapshot.2611.r94.gd7853ed
 pkgrel=1
 
 pkgdesc="Testing TLS/SSL encryption (git version)"
 arch=('any')
 url="https://github.com/testssl/testssl.sh"
-license=("GPL-2.0-or-later")
+license=("GPL-2.0-only")
 
 depends=(
   bash
-  bind-tools
+  bind
   coreutils
+  gawk
+  grep
   openssl
   procps-ng
+  sed
   util-linux
 )
 makedepends=(
@@ -28,24 +31,24 @@ makedepends=(
 )
 checkdepends=(
   perl
-  perl-data-dump
   perl-json
-  perl-test-base
+  perl-text-diff
+)
+optdepends=(
+  'avahi: resolve .local (mDNS) hostnames'
+  'curl: download CRLs and query the HSTS preload list (--phone-out)'
+  'socat: STARTTLS injection check (CVE-2011-0411)'
+  'xxd: faster hex conversion'
 )
 
 conflicts=('testssl.sh')
 provides=('testssl.sh')
 
-install="${_pkgname}.install"
-
-sha512sums=('SKIP'
-            '4cf8fc7403384952a0d3de6cc677773a79b912c9ed0074449cd9433ff5f0d7b5fc4f509a35f8100904db73622064ced5534565c31e0ed820ef019d7c627db2ff')
-b2sums=('SKIP'
-        'd7ff8525b34164b579e662e021963486ba92d0380efa4504900b90a17f7977991911df630ef6feaf20bf6db30e48e329ed0475d2356fec96744dac42d29bf4b7')
+sha512sums=('SKIP')
+b2sums=('SKIP')
 
 source=(
   "${pkgname}::git+https://github.com/testssl/testssl.sh.git"
-  'set-install-dir.patch'
 )
 
 pkgver() {
@@ -55,7 +58,14 @@ pkgver() {
 
 prepare() {
   cd ${pkgname}
-  patch -p0 < "${srcdir}/set-install-dir.patch"
+
+  # Point TESTSSL_INSTALL_DIR to where package() installs etc/.
+  local _install_dir='TESTSSL_INSTALL_DIR="${TESTSSL_INSTALL_DIR:-"/usr/share/testssl.sh"}"'
+  sed -i "s|^TESTSSL_INSTALL_DIR=[^ ]*|${_install_dir}|" testssl.sh
+  grep -qF "${_install_dir}" testssl.sh || {
+    echo "Could not set TESTSSL_INSTALL_DIR in testssl.sh" >&2
+    return 1
+  }
 }
 
 check() {
@@ -67,7 +77,7 @@ check() {
   if [ $_TESTS == 1 ]; then
     TESTSSL_INSTALL_DIR="$(pwd)" prove -v
   else
-    msg2 "Skipping check() based on PKGBUILD default. Edit the PKGBUILD to enable"
+    echo "Skipping check() based on PKGBUILD default. Edit the PKGBUILD to enable."
   fi
 }
 
@@ -76,7 +86,7 @@ package() {
 
   install -Dm 755 testssl.sh          "${pkgdir}/usr/bin/testssl"
   install -Dm 644 etc/* -t            "${pkgdir}/usr/share/testssl.sh/etc"
-  install -Dm 644 Readme.md -t        "${pkgdir}/usr/share/doc/${pkgname}"
-  install -Dm 644 doc/testssl.1.md -t "${pkgdir}/usr/share/doc/${pkgname}"
+  install -Dm 644 Readme.md -t        "${pkgdir}/usr/share/doc/${_pkgname}"
+  install -Dm 644 doc/testssl.1.md -t "${pkgdir}/usr/share/doc/${_pkgname}"
   install -Dm 644 doc/testssl.1 -t    "${pkgdir}/usr/share/man/man1"
 }
