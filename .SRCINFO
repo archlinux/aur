@@ -1,6 +1,6 @@
 pkgbase = leaf-reader-bin
 	pkgdesc = Read PDFs, markdown files and web articles in the terminal
-	pkgver = 0.21.1
+	pkgver = 0.21.2
 	pkgrel = 1
 	url = https://github.com/DeepanshuMishraa/leaf
 	arch = x86_64
@@ -9,13 +9,13 @@ pkgbase = leaf-reader-bin
 	depends = glibc
 	depends = gcc-libs
 	depends = alsa-lib
-	source = leaf-0.21.1.zsh::https://raw.githubusercontent.com/DeepanshuMishraa/leaf/v0.21.1/completions/_leaf
-	source = leaf-0.21.1.fish::https://raw.githubusercontent.com/DeepanshuMishraa/leaf/v0.21.1/completions/leaf.fish
+	source = leaf-0.21.2.zsh::https://raw.githubusercontent.com/DeepanshuMishraa/leaf/v0.21.2/completions/_leaf
+	source = leaf-0.21.2.fish::https://raw.githubusercontent.com/DeepanshuMishraa/leaf/v0.21.2/completions/leaf.fish
 	sha256sums = 2cbfbe3c6f010391baa98e70d53976f4d39925b3f9f1ea7a91171d2a405cc388
 	sha256sums = f5d09af7ec34efe73a73fd01dad1eede398169a10055f516e352bea83f44e2d9
-	source_x86_64 = leaf-reader-bin-0.21.1-x86_64.tar.gz::https://github.com/DeepanshuMishraa/leaf/releases/download/v0.21.1/leaf-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 04f9342325497a0dca1f713df9d74e1211b11490a498fc909b710101ed051f56
-	source_aarch64 = leaf-reader-bin-0.21.1-aarch64.tar.gz::https://github.com/DeepanshuMishraa/leaf/releases/download/v0.21.1/leaf-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 5cb79a48cc3fa4655605f465d4f1c7544ebbfe40506a509118382f00b2976b36
+	source_x86_64 = leaf-reader-bin-0.21.2-x86_64.tar.gz::https://github.com/DeepanshuMishraa/leaf/releases/download/v0.21.2/leaf-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 9d1a133c61a4bb69b4837db5ed22e2c717c4cdac8ed687b4ee16f538cefb57a7
+	source_aarch64 = leaf-reader-bin-0.21.2-aarch64.tar.gz::https://github.com/DeepanshuMishraa/leaf/releases/download/v0.21.2/leaf-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = a21abb56c8f8228def52e081a3d2d541e3014d695f657d15c32aa5d62f5b5d73
 
 pkgname = leaf-reader-bin
