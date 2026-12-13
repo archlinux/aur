@@ -4,12 +4,13 @@
 #   1) pujx233/wecom-linux 发布的官方 deb
 #      （企业微信 5.0.13.8035-8~rc12，内置私有 Wine 11.20）
 #   2) 本项目 wecom-x11-hook（屏幕共享黑屏修复，直接用已编译好的 wecom-x11-hook.so）
-# 性质：deb -> pacman 包的重打包 + hook 注入，不编译任何源码，不改 Wine / prefix。
+#   3) 状态栏修复版 winex11.so（已编译好的私有 Wine winex11.drv，直接覆盖 deb 内的同名文件）
+# 性质：deb -> pacman 包的重打包 + hook 注入 + 修复 so 覆盖，不编译任何源码，不改 prefix。
 #
 
 pkgname=com.qq.wecom.spark
 pkgver=5.0.13.8035_8rc12
-pkgrel=3
+pkgrel=5
 pkgdesc='企业微信 5.0.13.8035，内置私有 Wine 11.20 的 Linux amd64 适配版'
 arch=('x86_64')
 url='https://github.com/pujx233/wecom-linux'
@@ -22,8 +23,14 @@ _urlver='5.0.13.8035-8-rc12'
 _debname="com.qq.wecom.spark_${_debver}_amd64.deb"
 _appdir="/opt/apps/${pkgname}/files"
 
-# 屏幕共享黑屏修复 hook（本项目 wecom-x11-hook 的预编译产物，直接装进包）
+# 两个预编译修复 so 合并成一个 tar.gz 上传；makepkg 自动解包到 $srcdir：
+#   wecom-x11-hook.so —— 屏幕共享黑屏修复 hook（本项目预编译产物）
+#   winex11.so        —— 状态栏单击还原/缩小修复（私有 Wine 11.20 winex11.drv）
+_sotar='wecom-fix-so.tar.gz'
 _hookso='wecom-x11-hook.so'
+_winex11so='winex11.so'
+
+# hook 的启动/回退脚本
 _hooklauncher='launch-wecom-x11hook.sh'
 _hookrollback='rollback.sh'
 
@@ -41,14 +48,14 @@ keywords=("wecom" "企业微信" "wxwork" "weixin.work" "wechat-work" "weixin")
 
 source_x86_64=(
   "https://github.com/pujx233/wecom-linux/releases/download/v${_urlver}/${_debname}"
-  "${_hookso}"
+  "${_sotar}"
   "${_hooklauncher}"
   "${_hookrollback}"
   "${_nativereg}"
 )
 sha256sums_x86_64=(
   'ddab69636a81872fe89a072f3b0ca1c812297b07965b4cd7ff8c2a1a1d864224'
-  '77bac8661af3bdb013274fc5639feafdec550f6a08371337e9a22ebf986c228b'
+  '108b93cd2d6768df9ae7aeccc92356d167997710239041340add0c261a572247'
   'ee822881b91a118194c159fc20a3997dafd9c3c3c6d3c70e130fa401bd168168'
   '6ef90c241d643646b3500ed377568aa74f407b527d9a1c2b5639ba82385bd846'
   '52f58186db615bf1a0c4ac4954d3dbfb3c61d35801c36910eb91c124f17b2d43'
@@ -111,6 +118,16 @@ package() {
   install -m755 "${srcdir}/${_hookso}" "${pkgdir}${_appdir}/x11hook/"
   install -m755 "${srcdir}/${_hooklauncher}" "${pkgdir}${_appdir}/x11hook/"
   install -m755 "${srcdir}/${_hookrollback}" "${pkgdir}${_appdir}/x11hook/"
+
+  # ---- 状态栏修复：覆盖私有 Wine 的 winex11.drv ----
+  # deb 内的 winex11.so 单击任务栏无法还原/缩小；用打过累计补丁的修复版直接覆盖。
+  # 目标与运行时一致：wine/lib/wine/x86_64-unix/winex11.so
+  msg2 '安装状态栏修复版 winex11.so…'
+  local winex11_dst="${pkgdir}${_appdir}/wine/lib/wine/x86_64-unix/winex11.so"
+  if [[ ! -f ${winex11_dst} ]]; then
+    error 'deb 内未找到 winex11.so，上游路径已变化，请检查'
+  fi
+  install -m755 "${srcdir}/${_winex11so}" "${winex11_dst}"
 
   msg2 '注入 hook 到 launch.sh…'
   # 唯一改动：末尾 exec 从官方 launch-wecom.sh 换成 x11hook 包装脚本
