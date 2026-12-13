@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=AnVILWorkflow
-_pkgver=1.4.0
+_pkgver=1.14.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -11,18 +11,26 @@ url="https://bioconductor.org/packages/$_pkgname"
 license=('Artistic-2.0')
 depends=(
   r-anvil
+  r-anvilbase
+  r-anvilgcp
   r-dplyr
+  r-gcptools
   r-httr
   r-jsonlite
+  r-plyr
+  r-rlang
+  r-stringr
   r-tibble
+  r-tidyr
 )
 optdepends=(
   r-biocstyle
   r-knitr
+  r-rmarkdown
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('7b0ea658e72cf47cc1b015652b16ecf4')
-b2sums=('d00549a5b96fbf92f9fb63a89478a7b03d184ed4c7aa56681eec683b56d6d5130e63d2d0e2ca00524246493b9e231a2d14bd4e9e5ab0e7fc7ce3d58e4819a2ef')
+md5sums=('17d4356e0ef207000b6a50689c377e41')
+b2sums=('1944610b607db0a0b819f3aa69bcf125f7e886fa86202bbc676f7a1d0634fb34097f7da6e8b5a5b56df680114b00e6a9458dcb00eccc4400d6b23f3a7d52f431')
 
 build() {
   mkdir build
