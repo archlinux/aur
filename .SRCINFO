@@ -1,6 +1,6 @@
 pkgbase = neboto-bin
 	pkgdesc = A fast, keyboard-driven terminal UI for browsing AWS
-	pkgver = 0.16.1
+	pkgver = 0.17.0
 	pkgrel = 1
 	url = https://github.com/neboto/neboto-tui
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = neboto-bin
 	provides = neboto
 	conflicts = neboto
 	options = !strip
-	source_x86_64 = neboto-x86_64-0.16.1.tgz::https://github.com/neboto/neboto-tui/releases/download/v0.16.1/neboto-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = f8be6fba9833ad336235666d94280cca307fb29e0031eb56f4d87dd04f22e4a4
-	source_aarch64 = neboto-aarch64-0.16.1.tgz::https://github.com/neboto/neboto-tui/releases/download/v0.16.1/neboto-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 0e6f38acbb0b0fdceaf86424459d7ced0ff8c3485512ea032763858914da54b8
+	source_x86_64 = neboto-x86_64-0.17.0.tgz::https://github.com/neboto/neboto-tui/releases/download/v0.17.0/neboto-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 7329d2695aea66af18f2bd621dee41dcb103dc6a8f6c9c3a6de7e85349e37a62
+	source_aarch64 = neboto-aarch64-0.17.0.tgz::https://github.com/neboto/neboto-tui/releases/download/v0.17.0/neboto-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 129106b77e4a6f69ab3c6e38493c07f291af514441d59e9148f07935c9849c60
 
 pkgname = neboto-bin
