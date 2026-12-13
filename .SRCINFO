@@ -27,6 +27,7 @@ pkgbase = python-mastodon
 	optdepends = python-halcy-blurhash: support for blurring medias using blurhash
 	optdepends = python-http-ece: webpush support
 	optdepends = python-magic: use libmagic for file type identification
+	optdepends = python-websocket-client: websocket streaming support
 	source = Mastodon.py-2.4.0.tar.gz::https://github.com/halcy/Mastodon.py/archive/v2.4.0.tar.gz
 	sha512sums = 5ecdc4325922ed13e108e959a3e18604be63c545a8d4be7fab73c49a950ec01325bdf50e4b13d137dbab33e842a387ed8610a10742814418ec1ad6f78cb262cc
 

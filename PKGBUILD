@@ -20,6 +20,7 @@ optdepends=(
   'python-halcy-blurhash: support for blurring medias using blurhash'
   'python-http-ece: webpush support'
   'python-magic: use libmagic for file type identification'
+  'python-websocket-client: websocket streaming support'
 )
 checkdepends=(
     python-pytest-cov
