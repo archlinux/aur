@@ -1,0 +1,27 @@
+pkgbase = cloudflare-mesh-bin
+	pkgdesc = Cloudflare WARP Client without the graphical interface
+	pkgver = 2026.9.3927
+	pkgrel = 1
+	url = https://developers.cloudflare.com/warp-client
+	install = cloudflare-mesh-bin.install
+	arch = x86_64
+	license = LicenseRef-Unknown
+	depends = glibc
+	depends = tpm2-tss
+	depends = libgcc
+	depends = nss
+	depends = dbus
+	depends = nftables
+	depends = libstdc++
+	provides = cloudflare-mesh-bin
+	provides = cloudflare-mesh
+	provides = cloudflare-warp-bin
+	provides = cloudflare-warp
+	conflicts = cloudflare-mesh-bin
+	conflicts = cloudflare-mesh
+	conflicts = cloudflare-warp-bin
+	conflicts = cloudflare-warp
+	source = https://pkg.cloudflareclient.com/pool/trixie/main/c/cloudflare-mesh/cloudflare-mesh_2026.9.3927.0_amd64.deb
+	sha256sums = 0f3a9699190d48df2e65825c24883ec533a503bbc1fe978c64dd33215b3069dd
+
+pkgname = cloudflare-mesh-bin
