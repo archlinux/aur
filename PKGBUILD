@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=gofer-bin
-pkgver=0.26.0
+pkgver=0.27.0
 pkgrel=1
 pkgdesc="Self-hosted multi-account email client with JMAP, IMAP, Gmail and Outlook support"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/gofer-v${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/gofer-v${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('575f3ba44a981ed0215b0b6cdab0309ed6fcd80e45029512f85c9d67fd4ecc3c')
-sha256sums_aarch64=('68d797998deed068c0fdae4aec25df8ee8c5513310c77fb182057a5b6d315c81')
+sha256sums_x86_64=('6a8fe1c019e56f35818204e4246ce37f302850c9e8c68f92892daabacc3104f1')
+sha256sums_aarch64=('929f9f6e62678b06d6a3d6b7368eeae22fdd61e9aa4b96bc51614e91285c4f5d')
 
 package() {
   local _dir
