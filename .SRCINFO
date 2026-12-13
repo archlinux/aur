@@ -1,6 +1,6 @@
 pkgbase = poshbuddy-bin
 	pkgdesc = TUI manager for Oh My Posh
-	pkgver = 0.8.1
+	pkgver = 0.8.2
 	pkgrel = 1
 	url = https://github.com/pitahayaDevSoft/poshbuddy
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = poshbuddy-bin
 	provides = poshbuddy
 	conflicts = poshbuddy
 	options = !strip
-	source = README-0.8.1.md::https://raw.githubusercontent.com/pitahayaDevSoft/poshbuddy/v0.8.1/README.md
-	source = LICENSE-0.8.1::https://raw.githubusercontent.com/pitahayaDevSoft/poshbuddy/v0.8.1/LICENSE
-	sha256sums = c6a97fd32d16bacedf1bf78e45ce8a2b8601b5cad0677dd6b2d1ae457f3f8155
+	source = README-0.8.2.md::https://raw.githubusercontent.com/pitahayaDevSoft/poshbuddy/v0.8.2/README.md
+	source = LICENSE-0.8.2::https://raw.githubusercontent.com/pitahayaDevSoft/poshbuddy/v0.8.2/LICENSE
+	sha256sums = bdf2d788cad227d47dd0d540c5286850f6770ebfc7d0057abb78b3132850895d
 	sha256sums = 0e0fd16681a32bca32792053882fdc99d0132a40c5c4a27492557b1b87694bba
-	source_x86_64 = poshbuddy-x86_64-0.8.1.tgz::https://github.com/pitahayaDevSoft/poshbuddy/releases/download/v0.8.1/poshbuddy-linux-x86_64.tar.gz
-	sha256sums_x86_64 = c3b3dc42de233139450c004e77e5b19c74196d826452a682bf9afe6d9d1eee6a
+	source_x86_64 = poshbuddy-x86_64-0.8.2.tgz::https://github.com/pitahayaDevSoft/poshbuddy/releases/download/v0.8.2/poshbuddy-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 7488098877b007e3525cabf208995bfcf3c9406a123f3303c022dd05346af930
 
 pkgname = poshbuddy-bin
