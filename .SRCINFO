@@ -1,0 +1,20 @@
+pkgbase = android-google-apis-ps16k-x86-64-system-image
+	pkgdesc = Android with Google APIs x86_64 System Image with 16 KB page size, latest API
+	pkgver = 37.2_r07
+	pkgrel = 1
+	url = https://developer.android.com/guide/practices/page-sizes
+	arch = any
+	license = LicenseRef-custom
+	provides = android-google-apis-ps16k-x86-64-system-image-37.2
+	conflicts = android-google-apis-ps16k-x86-64-system-image-37.2
+	options = !strip
+	options = !debug
+	source = https://dl.google.com/android/repository/sys-img/google_apis/x86_64-ps16k-37.2_r07.zip
+	source = package.xml
+	sha256sums = 02d2cdb501d11f70f318a2e542e8b997edb0d468855399d8c8efae22721b9b8c
+	sha256sums = 562fa7a34ea4a55b2d2684f67ea2f848abe40e272a00c651498b5c1dcf4b6a31
+
+pkgname = android-google-apis-ps16k-x86-64-system-image
+	depends = android-platform
+	optdepends = qemu
+	optdepends = libvirt
