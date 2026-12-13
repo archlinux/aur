@@ -1,6 +1,6 @@
 pkgbase = ccrider-bin
 	pkgdesc = Search, browse and resume Claude Code sessions
-	pkgver = 1.20.2
+	pkgver = 1.21.0
 	pkgrel = 1
 	url = https://github.com/neilberkman/ccrider
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = ccrider-bin
 	provides = ccrider
 	conflicts = ccrider
 	options = !debug
-	source = ccrider-bin-1.20.2-LICENSE::https://raw.githubusercontent.com/neilberkman/ccrider/v1.20.2/LICENSE
+	source = ccrider-bin-1.21.0-LICENSE::https://raw.githubusercontent.com/neilberkman/ccrider/v1.21.0/LICENSE
 	sha256sums = 8723ca4104cab48f19e73ca06f2b9a452921d75459215b66b15d1e765b0fcd00
-	source_x86_64 = ccrider-bin-1.20.2-x86_64.tar.gz::https://github.com/neilberkman/ccrider/releases/download/v1.20.2/ccrider_1.20.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = c33e5c39e92335cf3d7ff6bbfb43f1d33239d15110824b9a645abef2a8968e24
-	source_aarch64 = ccrider-bin-1.20.2-aarch64.tar.gz::https://github.com/neilberkman/ccrider/releases/download/v1.20.2/ccrider_1.20.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = d61a248881d9610d6efc7a1480280a9183c936dbcb6d58d27dad4ec08a4bf1a4
+	source_x86_64 = ccrider-bin-1.21.0-x86_64.tar.gz::https://github.com/neilberkman/ccrider/releases/download/v1.21.0/ccrider_1.21.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 0e184146b2cb458501317731b78359269fd239f658286f9ec927841a7dbed6a8
+	source_aarch64 = ccrider-bin-1.21.0-aarch64.tar.gz::https://github.com/neilberkman/ccrider/releases/download/v1.21.0/ccrider_1.21.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 19923a0cd9e9095ce5b495730d203f460b5f413a07b984075430175a3cfdc9eb
 
 pkgname = ccrider-bin
