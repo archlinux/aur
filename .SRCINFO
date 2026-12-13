@@ -1,22 +1,22 @@
 pkgbase = allo
 	pkgdesc = A friendly, free, and open source font family
-	pkgver = 1.2.4
+	pkgver = 1.2.5
 	pkgrel = 1
 	url = https://github.com/joshpuckett/allo
 	arch = any
 	license = OFL-1.1
-	source = https://github.com/joshpuckett/allo/releases/download/v1.2.4/Allo-1.2.4.zip
-	sha256sums = 8ad61ce18b8b95eafc9f4ed1d062d53f8705600d7cece0fe5fee52907eeb9ad3
+	source = https://github.com/joshpuckett/allo/releases/download/v1.2.5/Allo-1.2.5.zip
+	sha256sums = 301c3bb758b13d5c4f1031a8f41642d2cd3132ec10540f6df68cc80afa5eb5a5
 
 pkgname = otf-allo
-	provides = allo=1.2.4
+	provides = allo=1.2.5
 	provides = otf-allo-font
 	replaces = otf-allo-text
 
 pkgname = woff2-allo
-	provides = allo=1.2.4
+	provides = allo=1.2.5
 	provides = woff2-allo-text
 
 pkgname = ttf-allo
-	provides = allo=1.2.4
+	provides = allo=1.2.5
 	provides = ttf-allo-text
