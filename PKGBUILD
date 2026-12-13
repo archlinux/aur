@@ -1,7 +1,7 @@
 # Maintainer: TheAssFoundation <https://github.com/TheAssFoundation>
 pkgname=asscode
-pkgver=1.0.2
-pkgrel=2
+pkgver=1.0.3
+pkgrel=1
 pkgdesc="Coding-agent workspace: Claude, Codex and Ollama work through governed, sandboxed tools in your folders"
 arch=('x86_64')
 url="https://github.com/TheAssFoundation/asscode"
@@ -13,7 +13,7 @@ optdepends=('ollama: local models'
             'python: web search for models (SearXNG, installed per user)')
 install=asscode.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a6c922cd840ba1c97e60dc4357db52a68e241a31cf2daa1f087230e130a5eead')
+sha256sums=('85df45fe8d72ad14fd7a53403be379e67b7dada9122780cd540284340ba8b054')
 options=('!lto')
 
 prepare() {
