@@ -1,7 +1,7 @@
 pkgbase = rustdesk-bin
 	pkgdesc = Yet another remote desktop software, written in Rust. Works out of the box, no configuration required.
 	pkgver = 1.5.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/rustdesk/rustdesk
 	install = rustdesk-bin.install
 	arch = x86_64
@@ -24,9 +24,9 @@ pkgbase = rustdesk-bin
 	options = !strip
 	options = !lto
 	options = !debug
-	source_x86_64 = rustdesk-1.5.5-1-x86_64.pkg.tar.zst::https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-0-x86_64.pkg.tar.zst
+	source_x86_64 = rustdesk-1.5.5-2-x86_64.pkg.tar.zst::https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-0-x86_64.pkg.tar.zst
 	sha256sums_x86_64 = f77ae8e958b41cc395b74c5f64536761e961cb19c421642fae3fd443045a3501
-	source_aarch64 = rustdesk-1.5.5-1-aarch64.rpm::https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-0.aarch64.rpm
+	source_aarch64 = rustdesk-1.5.5-2-aarch64.rpm::https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-0.aarch64.rpm
 	sha256sums_aarch64 = f2795deb6851b77a5df725252b938e71d3fed99d381772a8ddc0c56151acebb1
 
 pkgname = rustdesk-bin
