@@ -1,0 +1,16 @@
+pkgbase = sfz-jrhodes3d
+	pkgdesc = Jeff Learman's 1977 Rhodes Mark I Stage 73 electric piano for SFZ samplers
+	pkgver = 20261122
+	pkgrel = 1
+	url = https://github.com/sfzinstruments/jlearman.jRhodes3d
+	arch = any
+	license = CC-BY-4.0
+	license = CC0-1.0
+	checkdepends = flac
+	optdepends = sfizz-vst3: play in REAPER and other VST3 hosts
+	optdepends = sfizz-lv2: play in LV2 hosts
+	optdepends = sfizz-standalone: play without a plugin host
+	source = sfz-jrhodes3d-20261122.tar.gz::https://codeload.github.com/sfzinstruments/jlearman.jRhodes3d/tar.gz/4508215a0ec6613a2af19d6f4dc7b329e0e7bba0
+	sha256sums = a830ef7d9e47cdc7e78dc5928828b7624a69767d6e0dcd9c3b7d3863cd9a3fb9
+
+pkgname = sfz-jrhodes3d
