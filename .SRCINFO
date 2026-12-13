@@ -1,6 +1,6 @@
 pkgbase = paddy-bin
 	pkgdesc = A River 0.4+ dynamic tiling Wayland window manager written in Zig with shell-scriptable layouts
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/xifan2333/paddy
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = paddy-bin
 	conflicts = paddy
 	conflicts = paddy-git
 	options = !strip
-	source_x86_64 = paddy-0.1.0-x86_64.tar.gz::https://github.com/xifan2333/paddy/releases/download/v0.1.0/paddy-0.1.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 244312f459dee6f3238fa91d9362eca9b95244fd2d3702ce050a26f57f823f05
+	source_x86_64 = paddy-0.1.1-x86_64.tar.gz::https://github.com/xifan2333/paddy/releases/download/v0.1.1/paddy-0.1.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 6b87a0c4d56454f518eed8c04f4778bea0771875ea95861dd72cde8a0eee891f
 
 pkgname = paddy-bin
