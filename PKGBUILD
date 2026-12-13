@@ -1,5 +1,5 @@
 pkgname=hyakume-bin
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Simulate message scheduling and replay queue decisions in the terminal'
 arch=('x86_64')
@@ -10,7 +10,7 @@ conflicts=('hyakume')
 options=('!strip' '!debug')
 _archive=hyakume-linux-x64
 source_x86_64=("hyakume-$pkgver-linux-x64.tar.gz::https://github.com/nuggocto/hyakume/releases/download/v$pkgver/$_archive.tar.gz")
-sha256sums_x86_64=('e72031503fbfae58715e89f0e64105f935bb59c7022ec822002f55db7d924747')
+sha256sums_x86_64=('67d1232c5582b2af1a9bf0da0ccc9a452ffb98ccecea9bdb0af199884eed27cd')
 
 check() {
     cd "$_archive"
