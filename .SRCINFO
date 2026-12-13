@@ -1,6 +1,6 @@
 pkgbase = tempest-git
 	pkgdesc = A thunderstorm simulation in your terminal!
-	pkgver = r69.fcfa56e
+	pkgver = r72.a0443f9
 	pkgrel = 1
 	url = https://github.com/Feeeeddmmmeee/tempest
 	arch = x86_64
@@ -12,6 +12,8 @@ pkgbase = tempest-git
 	depends = libstdc++
 	depends = notcurses
 	provides = tempest
+	conflicts = tempest
+	conflicts = python-tempest
 	source = git+https://github.com/Feeeeddmmmeee/tempest
 	sha256sums = SKIP
 

@@ -1,7 +1,7 @@
 # Maintainer: Feeeeddmmmeee <disfigured.catacombs@proton.me>
 pkgname='tempest-git'
 _pkgname='tempest'
-pkgver=r69.fcfa56e
+pkgver=r72.a0443f9
 pkgrel=1
 pkgdesc="A thunderstorm simulation in your terminal!"
 arch=('x86_64')
@@ -15,6 +15,7 @@ depends=(
 )
 makedepends=('git' 'cmake')
 provides=('tempest')
+conflicts=('tempest' 'python-tempest')
 source=("git+$url")
 sha256sums=('SKIP')
 
@@ -29,7 +30,8 @@ pkgver() {
 build() {
 	cmake -S "${_pkgname}" -B build \
 		-DCMAKE_BUILD_TYPE=Release \
-		-DCMAKE_INSTALL_PREFIX=/usr
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DTEMPEST_VERSION:STRING="${pkgver}"
 
 	cmake --build build
 }
