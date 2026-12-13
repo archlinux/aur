@@ -1,6 +1,6 @@
 pkgbase = flutter-git
 	pkgdesc = A new mobile app SDK to help developers and designers build modern mobile apps for iOS and Android.
-	pkgver = 3.52.0.0.1.pre.r93303.51e4fc207fe
+	pkgver = 3.52.0.0.1.pre.r93309.9a2ca715721
 	pkgrel = 1
 	url = https://flutter.io
 	install = flutter.install
