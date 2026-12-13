@@ -1,15 +1,24 @@
 # Maintainer: Ryan Ferreira <dev.ryanmferreira@outlook.com>
 pkgname=pig-appimage-manager
-pkgver=0.1.0
+pkgver=0.1.0.r0.g3a2cf84 # Valor inicial; será sobrescrito pelo pkgver()
 pkgrel=1
-pkgdesc="AppImage manager written in C++ and gtkmm-4.0"
+pkgdesc="AppImage manager written in C++ and gtkmm-4.0 (development version)"
 arch=('x86_64')
 url="https://github.com/ryanmferreira/pig-appimage-manager"
 license=('GPL-3.0-or-later')
 depends=('gtkmm-4.0')
 makedepends=('cmake' 'ninja' 'clang')
-source=("git+https://github.com/ryanmferreira/pig-appimage-manager.git#tag=v${pkgver}")
+
+source=("git+https://github.com/ryanmferreira/pig-appimage-manager.git")
 sha256sums=('SKIP')
+
+conflicts=('pig-appimage-manager')
+provides=('pig-appimage-manager')
+
+pkgver() {
+  cd "$pkgname"
+  git describe --long --abbrev=7 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g' || echo "0.r$(git rev-list --count HEAD).g$(git rev-parse --short HEAD)"
+}
 
 build() {
   export CC=clang
