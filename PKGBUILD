@@ -8,20 +8,20 @@
 
 pkgbase=godot-double
 pkgname=(godot-double godot-double-mono)
-pkgver=4.7.2
-pkgrel=2
+pkgver=4.8
+pkgrel=1
 pkgdesc='Advanced cross-platform 2D and 3D game engine (double-precision build)'
 url='https://godotengine.org/'
 license=(MIT)
 arch=(x86_64)
 options=(!lto)
 makedepends=(alsa-lib dotnet-sdk git pulse-native-provider scons setconf yasm)
-depends=(brotli ca-certificates embree freetype2 graphite libglvnd libspeechd libsquish libtheora libvorbis
-         libwebp libwslay libxcursor libxi libxinerama libxrandr miniupnpc openxr pcre2)
+depends=(brotli ca-certificates embree freetype2 glslang graphite harfbuzz harfbuzz-icu icu libglvnd libjpeg-turbo libspeechd libtheora
+	 libvorbis libwebp libwslay libxcursor libxi libxinerama libxrandr mbedtls3 miniupnpc pcre2 recastnavigation sdl3)
 optdepends=('pipewire-alsa: for audio support'
             'pulse-native-provider: for audio support')
 source=("godot::git+https://github.com/godotengine/godot#tag=$pkgver-stable")
-b2sums=('919de6e3b42dc774e1b706b6485ed19965164c650df0640df5c2665a7f9f538f5ead5bc0925331fe2d91cfca0efce3a250cf8db5a47cbb482422a2472f996ef1')
+b2sums=('1f27904009e2a9ff836d8e63c281c4ac45f5b9c27601cc0ecee9b638f18cce38617ec76dc0242840abad69a0169d525a4003a8f83baab9887b6aca9ba408d546')
 
 
 prepare() {
@@ -58,18 +58,17 @@ build() {
   cd godot
 
   export BUILD_NAME=arch_linux
+  export PKG_CONFIG_PATH=/usr/lib/mbedtls3/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}
 
   # Not unbundled (yet):
-  #  mbedtls
   #  enet (contains no upstreamed IPv6 support)
   #  AUR: libwebm, rvo2
-  #  recastnavigation, xatlas
+  #  xatlas
 
   _args=(
     -j"${GDOPS_SCONS_JOBS:-$(nproc --all)}"
-    cflags="$CFLAGS -fPIC -Wl,-z,relro,-z,now -march=${_CARCH/_/-} -w"
-    cxxflags="$CXXFLAGS -fPIC -Wl,-z,relro,-z,now -march=${_CARCH/_/-} -w"
-    linkflags="$LDFLAGS"
+    cflags="$CFLAGS -w"
+    cxxflags="$CXXFLAGS -w"
     arch=$_CARCH
     builtin_brotli=no
     builtin_certs=no
@@ -77,26 +76,27 @@ build() {
     builtin_embree=no
     builtin_enet=yes
     builtin_freetype=no
-    builtin_glslang=yes
+    builtin_glslang=no
     builtin_graphite=no
-    builtin_harfbuzz=yes
-    builtin_icu4c=yes
+    builtin_harfbuzz=no
+    builtin_icu4c=no
+    builtin_libjpeg_turbo=no
     builtin_libogg=no
     builtin_libpng=no
     builtin_libtheora=no
     builtin_libvorbis=no
     builtin_libwebp=no
-    builtin_mbedtls=yes
+    builtin_mbedtls=no
     builtin_miniupnpc=no
     builtin_msdfgen=yes
-    builtin_openxr=no
+    builtin_openxr=yes
     builtin_pcre2=no
     builtin_pcre2_with_jit=no
-    builtin_recastnavigation=yes
+    builtin_recastnavigation=no
     builtin_rvo2_2d=yes
     builtin_rvo2_3d=yes
-    builtin_squish=no
-    builtin_wslay=yes
+    builtin_sdl=no
+    builtin_wslay=no
     builtin_xatlas=yes
     builtin_zlib=no
     builtin_zstd=no
