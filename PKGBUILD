@@ -4,7 +4,7 @@
 # scheduler). Building scx-devbox needs a running kernel with sched_ext.
 pkgbase=scdr
 pkgname=('scdr' 'scx-devbox')
-pkgver=0.8.2
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Process scheduling and priority daemon for EEVDF and sched_ext kernels"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ makedepends=('cargo' 'clang' 'bpf' 'libbpf' 'libelf' 'zlib' 'dbus' 'systemd')
 # not GitHub's generated /archive/ tarball, whose bytes aren't guaranteed.
 # The release's `aur` artifact has this PKGBUILD with the real checksum.
 source=("$pkgbase-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgbase-$pkgver.tar.gz")
-sha256sums=('c61823126d25ece8519f3b96253a7d40160f873e57816725720407f338cfde78')
+sha256sums=('b4709a263efe9cd4f144adff2ff707f1a1d8579bf25f62b323d12915b3108c41')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -46,11 +46,9 @@ check() {
 
 package_scdr() {
   install=scdr.install
-  depends=('libgcc' 'glibc' 'dbus' 'systemd')
-  optdepends=('scx-scheds: sched_ext schedulers ([sched_ext])'
-              'scx-tools: scx_loader, which scdr drives ([sched_ext])'
-              'scx-devbox: sched_ext scheduler that follows scdr profiles'
-              'pipewire: audio-client role (pw-dump)'
+  # scx-devbox is scdr's own scheduler: scdr runs it on kernels with sched_ext.
+  depends=('libgcc' 'glibc' 'dbus' 'systemd' 'scx-devbox')
+  optdepends=('pipewire: audio-client role (pw-dump)'
               'gamemode: game role'
               'power-profiles-daemon: per-power-profile roles'
               'uq: the Scheduling page and bar widget in uQ'
@@ -67,7 +65,7 @@ package_scx-devbox() {
   license=('GPL-2.0-only')
   install=scx-devbox.install
   depends=('glibc' 'libbpf')
-  optdepends=('scdr: per-process hints (batch builds, latency slices, nice) and focus hints')
+  optdepends=('scdr: runs it, switches its mode, and sends per-process and focus hints')
 
   cd "$pkgbase-$pkgver"
   make -C scx_devbox BUILD="$srcdir/scx_devbox" DESTDIR="$pkgdir" \
