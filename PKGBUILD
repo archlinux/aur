@@ -27,6 +27,15 @@ noextract=("${_name}-${pkgver}-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x8
 sha256sums_x86_64=('dd08fdc77e537b7453af7f219f316d0f252adb566b911d3b344eb25348ce2a9c')
 sha256sums_aarch64=('e1a4f3f0e8a62c05ac88d821f6646d8011721bb49f07b0ecad5fbbbefec65dc0')
 
+check() {
+  rm -rf test test-site
+  python -m installer --destdir="${srcdir}/test" "${_name}-${pkgver}"-*.whl
+  local _site=("${srcdir}"/test/usr/lib/python3*/site-packages)
+  PYTHONPATH="${_site[0]}" python -m zensical new test-site
+  cd test-site
+  PYTHONPATH="${_site[0]}" python -m zensical build --strict
+}
+
 package() {
   python -m installer --destdir="${pkgdir}" "${_name}-${pkgver}"-*.whl
   local _site=("${pkgdir}"/usr/lib/python3*/site-packages)
