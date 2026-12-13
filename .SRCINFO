@@ -1,6 +1,6 @@
 pkgbase = mir
 	pkgdesc = Canonical's display server
-	pkgver = 2.31.0
+	pkgver = 2.32.0
 	pkgrel = 1
 	url = https://github.com/canonical/mir
 	arch = x86_64
@@ -54,7 +54,7 @@ pkgbase = mir
 	optdepends = ttf-ubuntu-font-family: required for miral demos
 	optdepends = xcursor-dmz: optional requirement for miral demos
 	options = !lto
-	source = git+https://github.com/canonical/mir.git#tag=v2.31.0
-	sha256sums = ea858a76dc9180c6a6b850afb0d4185f73d8dc9f8a0d0ffe57a798d922d71a8b
+	source = git+https://github.com/canonical/mir.git#tag=v2.32.0
+	sha256sums = 96e8b3e1bc7fa8a501f925e9f337ee29d9542512587b83d45e9b700a33f7c138
 
 pkgname = mir

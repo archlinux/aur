@@ -6,7 +6,7 @@
 # Contributor: kikadf <kikadf.01@gmail.com>
 
 pkgname=mir
-pkgver=2.31.0
+pkgver=2.32.0
 pkgrel=1
 pkgdesc="Canonical's display server"
 url="https://github.com/canonical/mir"
@@ -68,7 +68,7 @@ optdepends=(
     )
 options=(!lto)
 source=("git+https://github.com/canonical/mir.git#tag=v${pkgver}") # build issue with 2.26.0 archive
-sha256sums=('ea858a76dc9180c6a6b850afb0d4185f73d8dc9f8a0d0ffe57a798d922d71a8b')
+sha256sums=('96e8b3e1bc7fa8a501f925e9f337ee29d9542512587b83d45e9b700a33f7c138')
 
 build() {
   local _flags=(
