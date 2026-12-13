@@ -1,4 +1,4 @@
-# Maintainer: Praneeth Ashok Kumar <your-email at example dot com>
+# Maintainer: Praneeth Ashok Kumar <praneethashok14@gmail.com>
 pkgname=nexus-shell
 pkgver=0.2.0
 pkgrel=1
