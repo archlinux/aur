@@ -1,7 +1,7 @@
 # Maintainer: Forest Ames <fox dot ames at smallfox dot io>
 _name=RomP
 pkgname=romp
-pkgver=0.23.1
+pkgver=0.24.0
 pkgrel=1
 pkgdesc="Natively run your RomM library games"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('fontconfig' 'glibc' 'libgcc' 'libstdc++' 'libglvnd' 'libpulse' 'hicolo
 makedepends=('cargo')
 options=(!lto !buildflags)
 source=("$pkgname-$pkgver.tar.gz::https://github.com/RompEmu/RomP/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('885f951e382d55db2c2b91a1f4f200c58526cacb57dc0797493e68b96db09666')
+sha256sums=('7e93fafb87f04c39364e32577e5be7a7223ac80c7da8ee230bf9ec64e47378d3')
 
 prepare() {
 	cd "$_name-$pkgver"
