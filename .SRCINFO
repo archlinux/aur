@@ -1,6 +1,6 @@
 pkgbase = mcpsnoop-bin
 	pkgdesc = Wireshark for MCP. A transparent proxy that shows every real tool call between your AI client and your MCP servers, live in your terminal.
-	pkgver = 0.29.0
+	pkgver = 0.30.0
 	pkgrel = 1
 	url = https://github.com/kerlenton/mcpsnoop
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = mcpsnoop-bin
 	provides = mcpsnoop
 	conflicts = mcpsnoop
 	options = !strip
-	source_x86_64 = mcpsnoop-x86_64-0.29.0.tgz::https://github.com/kerlenton/mcpsnoop/releases/download/v0.29.0/mcpsnoop_0.29.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 482b68c61aee80794188bf98f98fc8fe2766310d4a042dbe7f7060d3e5a41a44
-	source_aarch64 = mcpsnoop-aarch64-0.29.0.tgz::https://github.com/kerlenton/mcpsnoop/releases/download/v0.29.0/mcpsnoop_0.29.0_linux_amd64.tar.gz
-	sha256sums_aarch64 = 482b68c61aee80794188bf98f98fc8fe2766310d4a042dbe7f7060d3e5a41a44
+	source_x86_64 = mcpsnoop-x86_64-0.30.0.tgz::https://github.com/kerlenton/mcpsnoop/releases/download/v0.30.0/mcpsnoop_0.30.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 667ad0272413acc13304a18d07e87521a4a9a2a2d1916cc9cc97fbbdebc2044b
+	source_aarch64 = mcpsnoop-aarch64-0.30.0.tgz::https://github.com/kerlenton/mcpsnoop/releases/download/v0.30.0/mcpsnoop_0.30.0_linux_amd64.tar.gz
+	sha256sums_aarch64 = 667ad0272413acc13304a18d07e87521a4a9a2a2d1916cc9cc97fbbdebc2044b
 
 pkgname = mcpsnoop-bin
