@@ -1,7 +1,7 @@
 pkgbase = higgsfield-cli-bin
 	pkgdesc = Command-line client for Higgsfield AI image, video, 3D and audio generation models (prebuilt binary)
 	pkgver = 1.2.3
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/higgsfield-ai/cli
 	arch = x86_64
 	arch = aarch64

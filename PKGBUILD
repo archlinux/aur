@@ -1,7 +1,7 @@
 # Maintainer: Samet G <YOUR_AUR_EMAIL_HERE>
 pkgname=higgsfield-cli-bin
 pkgver=1.2.3
-pkgrel=1
+pkgrel=3
 pkgdesc="Command-line client for Higgsfield AI image, video, 3D and audio generation models (prebuilt binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/higgsfield-ai/cli"
