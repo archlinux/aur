@@ -1,7 +1,7 @@
 # Maintainer: networkException <git@nwex.de>
 
 pkgname=ungoogled-chromium-bin
-pkgver=158.0.8127.88
+pkgver=159.0.8154.58
 pkgrel=1
 pkgdesc="A lightweight approach to removing Google web service dependency"
 arch=('x86_64')
@@ -53,7 +53,7 @@ optdepends=('pipewire: WebRTC desktop sharing under Wayland'
 provides=("chromium=$pkgver" "chromedriver=$pkgver")
 conflicts=('chromium' 'chromedriver')
 source=(https://github.com/ungoogled-software/ungoogled-chromium-archlinux/releases/download/$pkgver-$pkgrel/ungoogled-chromium-$pkgver-$pkgrel-x86_64.pkg.tar.zst)
-sha256sums=('6c2383b7d34a26a5b9e091a8d26973ddb0bda00c02b50ca9fb1ef0d89272db59')
+sha256sums=('2569bc9c417134d4d540ef798b77ddbc3ea751a98f865191bd080288e0f71451')
 
 declare -gA _system_libs=(
     [brotli]=brotli
@@ -75,9 +75,7 @@ declare -gA _system_libs=(
     #[libvpx]=libvpx
     [libwebp]=libwebp
     [libxml]=libxml2
-    # https://gitlab.archlinux.org/archlinux/packaging/packages/libxslt/-/merge_requests/1
-    # unbundle again once the above MR is merged
-    #[libxslt]=libxslt
+    [libxslt]=libxslt
     [openh264]=openh264
     [opus]=opus
     #[re2]=re2          # needs libstdc++
