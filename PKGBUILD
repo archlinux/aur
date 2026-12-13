@@ -2,18 +2,17 @@
 
 pkgname=iv-cli-bin
 pkgver=0.24.3
-pkgrel=1
+pkgrel=2
 pkgdesc='A command-line image viewer using terminal graphics (Sixel, iTerm, Kitty)'
 arch=('x86_64' 'aarch64')
-url="https://github.com/kenshaw/iv"
+url="https://github.com/xo/iv"
 license=(MIT)
-depends=('ffmpeg' 'fontconfig' 'gcc-libs' 'glib2' 'glibc' 'imagemagick' 'libheif' 'libjxl' 'libvips' 'poppler-glib')
-optdepends=('libreoffice-fresh: preview office documents'
-            'openslide: whole-slide image support')
+depends=('fontconfig' 'glibc' 'libgcc')
+optdepends=('ffmpeg: play a video, and draw the waveform of an audio file')
 provides=(iv-cli)
 conflicts=(iv-cli)
 
-source=("$pkgname-$pkgver-README.md::https://raw.githubusercontent.com/kenshaw/iv/refs/tags/v$pkgver/README.md")
+source=("$pkgname-$pkgver-README.md::https://raw.githubusercontent.com/xo/iv/refs/tags/v$pkgver/README.md")
 source_x86_64=("$url/releases/download/v$pkgver/iv-$pkgver-linux-amd64.tar.bz2")
 source_aarch64=("$url/releases/download/v$pkgver/iv-$pkgver-linux-arm64.tar.bz2")
 
