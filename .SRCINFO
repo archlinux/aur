@@ -1,6 +1,6 @@
 pkgbase = python-jsonrpclib-pelix
 	pkgdesc = JSON-RPC v2.0 client and server, usable with Pelix/iPOPO remote services
-	pkgver = 1.2.0
+	pkgver = 1.2.1
 	pkgrel = 1
 	url = https://github.com/tcalmant/jsonrpclib
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = python-jsonrpclib-pelix
 	makedepends = python-wheel
 	makedepends = python-setuptools
 	depends = python
-	source = https://files.pythonhosted.org/packages/source/j/jsonrpclib-pelix/jsonrpclib_pelix-1.2.0.tar.gz
-	sha256sums = 353b66707c0fc4263edc8fd6bbd471b7aede823a83e4dbf1614b0c83aee20f18
+	source = https://files.pythonhosted.org/packages/source/j/jsonrpclib-pelix/jsonrpclib_pelix-1.2.1.tar.gz
+	sha256sums = f673454144b154ff814e8698f32c88685b551f5c94ec8b77c4dab0728befa5ae
 
 pkgname = python-jsonrpclib-pelix
