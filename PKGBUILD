@@ -1,8 +1,8 @@
 # Maintainer: Josh Ellithorpe <quest@mac.com>
 
 pkgname=mytonwallet-appimage
-pkgver=26.11.8
-pkgrel=2
+pkgver=26.12.1
+pkgrel=1
 pkgdesc="Feature rich TON wallet"
 provides=('mytonwallet')
 conflicts=('mytonwallet')
@@ -12,22 +12,23 @@ url="https://mytonwallet.io/"
 options=(!strip)
 _desktop_name=mytonwallet.desktop
 _filename=MyWallet-x86_64.AppImage
+_srcname=MyWallet-${pkgver}-x86_64.AppImage
 source=(
-  https://github.com/mytonwallet-org/mytonwallet/releases/download/v${pkgver}/${_filename}
+  "${_srcname}::https://github.com/mytonwallet-org/mytonwallet/releases/download/v${pkgver}/${_filename}"
 )
-sha256sums=('60f5c35f5a1e69d070f19b80ca88f49156fb6058f51c94e55608a919c059ba3b')
+sha256sums=('11ea9add9f7fc98d3c0ff3453d0fa1929bd757176347bcf104ccc3e2d01c4713')
 
 prepare() {
   cd "${srcdir}"
   rm -rf squashfs-root
-  chmod +x ${_filename}
-  ./${_filename} --appimage-extract
+  chmod +x ${_srcname}
+  ./${_srcname} --appimage-extract
   sed -i -e "s|Exec=.\+|Exec=env APPIMAGELAUNCHER_DISABLE=1 DESKTOPINTEGRATION=0 /usr/bin/MyWallet-x86_64.AppImage %U|" -e "/^StartupWMClass=/d" squashfs-root/${_desktop_name}
 }
 
 package() {
   echo "Starting install"
-  install -Dm755 ${_filename} "${pkgdir}"/usr/bin/${_filename}
+  install -Dm755 ${_srcname} "${pkgdir}"/usr/bin/${_filename}
   echo "Installing desktop launcher"
   install -Dm755 squashfs-root/${_desktop_name} "${pkgdir}"/usr/share/applications/${_desktop_name}
   echo "Installing icon"
