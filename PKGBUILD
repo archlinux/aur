@@ -2,7 +2,7 @@
 # Maintainer: Daniel Lee Harple <git@dlh.dev>
 
 pkgname='vedi-bin'
-pkgver=2.16.2
+pkgver=2.16.3
 pkgrel=1
 pkgdesc='Fast pager for reading, selecting and copying text with the keyboard or mouse'
 url='https://github.com/dlh/vedi'
@@ -13,10 +13,10 @@ conflicts=('vedi')
 depends=('gcc-libs' 'glibc')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/dlh/vedi/releases/download/v${pkgver}/vedi_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('d2c776de2ac6494140814c227cebb944a431b1db1a5b90f35a4a4953b7434bb2')
+sha256sums_aarch64=('fd90b5ecfd8543a37e6c7503a28a42d6d9297b6582a2533357a9946f86a1d56e')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/dlh/vedi/releases/download/v${pkgver}/vedi_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('45f0d81e12931eeedfb8057825875d5d8cd6912c4f1dbbfee76217c10267a3ab')
+sha256sums_x86_64=('2b8b3ebd1a0a2647a6ceaed7fd5cf127bb6b28c6039497accd084fb8206e24f3')
 
 package() {
   install -Dm755 vedi "${pkgdir}/usr/bin/vedi"
