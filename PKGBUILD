@@ -1,7 +1,7 @@
 # Maintainer: Morgane Glidic <sardemff7@eventd.org>
 
 pkgname=eventd
-pkgver=0.29.0
+pkgver=0.30.0
 _pkgdir=${pkgname}-${pkgver}
 pkgrel=1
 pkgdesc="A small daemon to act on remote or local events"
@@ -51,7 +51,7 @@ source=(
     https://www.eventd.org/download/${pkgname}/${pkgname}-${pkgver}.tar.xz
 )
 sha256sums=(
-    25919f1934a2c809b0dbc035a74f28b726aec50386e0c441795ecd02abcbe23e
+    77f8feaf745817c86e6e712d5082b7ac73445330f1e8c6c80143584ab96ca91d
 )
 
 build() {

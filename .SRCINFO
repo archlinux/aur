@@ -1,6 +1,6 @@
 pkgbase = eventd
 	pkgdesc = A small daemon to act on remote or local events
-	pkgver = 0.29.0
+	pkgver = 0.30.0
 	pkgrel = 1
 	url = https://www.eventd.org
 	arch = aarch64
@@ -32,8 +32,8 @@ pkgbase = eventd
 	optdepends = librsvg: SVG images support
 	optdepends = libsoup3: WebSocket support
 	options = !strip
-	source = https://www.eventd.org/download/eventd/eventd-0.29.0.tar.xz
-	sha256sums = 25919f1934a2c809b0dbc035a74f28b726aec50386e0c441795ecd02abcbe23e
+	source = https://www.eventd.org/download/eventd/eventd-0.30.0.tar.xz
+	sha256sums = 77f8feaf745817c86e6e712d5082b7ac73445330f1e8c6c80143584ab96ca91d
 
 pkgname = eventd
 
