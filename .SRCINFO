@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-te
 	pkgdesc = Telugu language pack for Firefox Nightly
-	pkgver = 164.0a1.20261212.091610
+	pkgver = 164.0a1.20261212.214817
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-te
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-te-164.0a1.20261212.091610.xpi
-	source = firefox-nightly-i18n-te-164.0a1.20261212.091610.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.te.langpack.xpi
-	sha256sums = 8dca42674f4acae22a185dd75f637d9834cdf7e772cbbe3ed2f802510dac2636
+	noextract = firefox-nightly-i18n-te-164.0a1.20261212.214817.xpi
+	source = firefox-nightly-i18n-te-164.0a1.20261212.214817.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.te.langpack.xpi
+	sha256sums = 93d33dbcb2223389a3d7a582789063a2bddf6700a71bf8844a501a476e76d878
 
 pkgname = firefox-nightly-i18n-te
