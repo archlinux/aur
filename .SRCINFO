@@ -1,0 +1,13 @@
+pkgbase = pqscan
+	pkgdesc = Post-Quantum Cryptographic Vulnerability Scanner
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Hacker21-punk/pqscan
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = git
+	makedepends = go
+	source = pqscan::git+https://github.com/Hacker21-punk/pqscan#tag=v0.1.0
+	b2sums = 7c89754ae4736bde19434764a0439e8e6cef53d6af227096ca1bd4b81834d2178cc12426aae54e555c353286f663380a754deb78c4d308818c1fee7a4cbdc5d2
+
+pkgname = pqscan

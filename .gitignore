@@ -1,0 +1,5 @@
+/pqscan
+/pkg
+/src
+*.log
+*.zst
