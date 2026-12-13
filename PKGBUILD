@@ -13,7 +13,7 @@
 
 pkgname=tarobird
 pkgver=1.9.0
-pkgrel=1
+pkgrel=2
 pkgdesc='TaroBird — self-hosted agentic development environment with a chat-style web client (headless host)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/cloveric/tarobird'
@@ -27,14 +27,19 @@ options=('!strip')
 source=(
   "tarobird-${pkgver}.tgz::https://github.com/cloveric/tarobird/releases/download/v${pkgver}/tarobird-${pkgver}.tgz"
   'tarobot.sh'
+  'tarobird.desktop'
 )
 sha256sums=(
   '6cbc59fed6b0830010ef8b709d332edf98595e38429127156314e38e040288e5'
   620f935031473c76e624301157227c2c5c8bd9151ceb5cc61058e8854fe82fa4
+  f36a4f7e5e632595621b37e40ae2c60001521c84fe4cd3e9c987e24a71de9287
 )
 
 build() {
   cd "${srcdir}/package"
+
+  # npm preserves the caller's umask; pin it so no 0600 files are produced.
+  umask 022
 
   # npm 12 只允许 package.json 中显式放行的依赖执行安装脚本。
   node --input-type=commonjs - <<'NODE'
@@ -62,8 +67,32 @@ package() {
   install -dm755 "${pkgdir}/usr/lib/tarobird"
   cp -a . "${pkgdir}/usr/lib/tarobird/"
 
+  # npm keeps the build environment's umask, which can leave 0600/0700 files
+  # that a normal user cannot read (the host CLI then dies with EACCES).
+  chmod -R a+rX "${pkgdir}/usr/lib/tarobird"
+
   install -Dm644 LICENSE \
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm755 "${srcdir}/tarobot.sh" "${pkgdir}/usr/bin/tarobot"
   ln -s tarobot "${pkgdir}/usr/bin/tarobird"
+
+  # Upstream has no Linux desktop app: Linux support is this headless host plus
+  # the bundled web client. Still ship an app-grid entry that opens the host in
+  # a terminal, using the logo from the web client.
+  local _icons=("${srcdir}/package"/client/dist/assets/tarobot-*.png)
+  if (( ${#_icons[@]} != 1 )); then
+    echo "error: expected one tarobot logo, found ${#_icons[@]}" >&2
+    return 1
+  fi
+  install -Dm644 "${_icons[0]}" \
+    "${pkgdir}/usr/share/icons/hicolor/256x256/apps/tarobird.png"
+  install -Dm644 "${srcdir}/tarobird.desktop" \
+    "${pkgdir}/usr/share/applications/tarobird.desktop"
+
+  if ! grep -qx 'Icon=tarobird' \
+    "${pkgdir}/usr/share/applications/tarobird.desktop" ||
+    [[ ! -r "${pkgdir}/usr/share/icons/hicolor/256x256/apps/tarobird.png" ]]; then
+    echo "error: desktop entry or icon missing" >&2
+    return 1
+  fi
 }

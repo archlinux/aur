@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=TaroBird
+GenericName=Agentic Development Environment
+Comment=Start the TaroBird host; open the web client in your browser (http://127.0.0.1:8788)
+Exec=tarobot start
+Icon=tarobird
+Terminal=true
+Categories=Development;
+Keywords=agent;AI;chat;tarobot;
+StartupNotify=false
