@@ -1,6 +1,6 @@
 # Maintainer: LucipurrsDad <https://github.com/LucipurrsDad>
 pkgname=asscode
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Coding-agent workspace: Claude, Codex and Ollama work through governed, sandboxed tools in your folders"
 arch=('x86_64')
@@ -13,7 +13,7 @@ optdepends=('ollama: local models'
             'python: web search for models (SearXNG, installed per user)')
 install=asscode.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d5ae83645e8fc60a7007d85a32e2a1111bed9de9471a90f58372fb79435d0e8b')
+sha256sums=('a6c922cd840ba1c97e60dc4357db52a68e241a31cf2daa1f087230e130a5eead')
 options=('!lto')
 
 prepare() {
