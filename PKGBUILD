@@ -6,15 +6,24 @@ pkgrel=1
 _commit='07e3736f8be38f9f48cf015d992f56f06e455002'
 epoch=2
 pkgdesc="Outlined icons designed to have unified look and comprehensive coverage with the Candy icon pack (best suited to use with Sweet theme)"
-arch=('any')
+arch=(any)
 url="https://gitlab.com/garuda-linux/themes-and-settings/artwork/$pkgname"
-license=('GPL')
+license=(GPL)
 options=('!strip')
 source=("https://gitlab.com/garuda-linux/themes-and-settings/artwork/beautyline/-/archive/${_commit}/beautyline-${_commit}.tar.gz")
-sha256sums=('SKIP')
+sha256sums=(SKIP)
 
 package() {
-  _move=(actions apps devices index.theme mimetypes places preferences status)
+  _move=(
+    actions
+    apps
+    devices
+    index.theme
+    mimetypes
+    places
+    preferences
+    status
+  )
 
   install -d "${pkgdir}/usr/share/icons/BeautyLine"
 
