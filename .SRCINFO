@@ -1,6 +1,6 @@
 pkgbase = r-amplican
 	pkgdesc = Automated analysis of CRISPR experiments
-	pkgver = 1.36.1
+	pkgver = 1.36.2
 	pkgrel = 1
 	url = https://bioconductor.org/packages/amplican
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = r-amplican
 	optdepends = r-biocstyle
 	optdepends = r-genomicalignments
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/amplican_1.36.1.tar.gz
-	sha256sums = 28d9ff141daea392a28fd457b02af14e302a954cc1c38580172776e0fabb3ed5
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/amplican_1.36.2.tar.gz
+	sha256sums = 0bfc223c670bc4ebf68d11bf6e76c2d2c1ee8fe608d5d1b1d4bb87d2338c8435
 
 pkgname = r-amplican
