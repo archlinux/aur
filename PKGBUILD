@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=ppcseq
-_pkgver=1.20.0
+_pkgver=1.22.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -44,8 +44,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('3453b99bf102184026ead20fe3b2cea6')
-b2sums=('28d590c888e237e2aadb6a52ead784cda5e57430bcbd5a4c1a67da1e84cdda2175f0518edc6b5c9a94938fb9a122777baf289bc743f5f78269f1ae857fc5ad4e')
+md5sums=('76fbf206e0034a8d89b23958a465b2db')
+b2sums=('d785346b01c24e3b8d998bf2ae2008877693a0aa72252acfcc7944ba57fb19388fdeb63dcc5cf81471d1e262498d394dc0e8ab26bd7955a8f8db215ac0bd64ce')
 
 build() {
   mkdir build

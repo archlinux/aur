@@ -1,6 +1,6 @@
 pkgbase = r-ppcseq
 	pkgdesc = Probabilistic Outlier Identification for RNA Sequencing Generalized Linear Models
-	pkgver = 1.20.0
+	pkgver = 1.22.0
 	pkgrel = 1
 	url = https://bioconductor.org/packages/ppcseq
 	arch = x86_64
@@ -30,8 +30,8 @@ pkgbase = r-ppcseq
 	optdepends = r-knitr
 	optdepends = r-rmarkdown
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/ppcseq_1.20.0.tar.gz
-	md5sums = 3453b99bf102184026ead20fe3b2cea6
-	b2sums = 28d590c888e237e2aadb6a52ead784cda5e57430bcbd5a4c1a67da1e84cdda2175f0518edc6b5c9a94938fb9a122777baf289bc743f5f78269f1ae857fc5ad4e
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/ppcseq_1.22.0.tar.gz
+	md5sums = 76fbf206e0034a8d89b23958a465b2db
+	b2sums = d785346b01c24e3b8d998bf2ae2008877693a0aa72252acfcc7944ba57fb19388fdeb63dcc5cf81471d1e262498d394dc0e8ab26bd7955a8f8db215ac0bd64ce
 
 pkgname = r-ppcseq
