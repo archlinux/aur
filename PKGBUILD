@@ -2,7 +2,7 @@
 
 _pkgname=rdiskinfo
 pkgname=${_pkgname}-bin
-pkgver=0.1.0 # renovate: datasource=github-releases depName=yurinogueira/RDiskInfo
+pkgver=0.2.3 # renovate: datasource=github-releases depName=yurinogueira/RDiskInfo
 pkgrel=1
 pkgdesc="Cross-protocol Linux S.M.A.R.T. and disk diagnostics viewer"
 arch=('x86_64')
@@ -35,7 +35,7 @@ install="${pkgname}.install"
 source_x86_64=(
     "https://github.com/yurinogueira/RDiskInfo/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-x86_64-linux.tar.gz"
 )
-sha256sums_x86_64=('716b954e49df259a1c2be9bfa5091f3e5a44351b2b03007c58ed79938e085785')
+sha256sums_x86_64=('e24d48541d1bb5c96507ff10ceee17409c4202e0e520afb4e5a0187acb42205b')
 
 check() {
     local _bundle="${srcdir}/${_pkgname}-v${pkgver}-x86_64-linux"

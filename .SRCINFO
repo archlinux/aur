@@ -1,6 +1,6 @@
 pkgbase = rdiskinfo-bin
 	pkgdesc = Cross-protocol Linux S.M.A.R.T. and disk diagnostics viewer
-	pkgver = 0.1.0
+	pkgver = 0.2.3
 	pkgrel = 1
 	url = https://github.com/yurinogueira/RDiskInfo
 	install = rdiskinfo-bin.install
@@ -25,7 +25,7 @@ pkgbase = rdiskinfo-bin
 	provides = rdiskinfo
 	conflicts = rdiskinfo
 	options = !debug
-	source_x86_64 = https://github.com/yurinogueira/RDiskInfo/releases/download/v0.1.0/rdiskinfo-v0.1.0-x86_64-linux.tar.gz
-	sha256sums_x86_64 = 716b954e49df259a1c2be9bfa5091f3e5a44351b2b03007c58ed79938e085785
+	source_x86_64 = https://github.com/yurinogueira/RDiskInfo/releases/download/v0.2.3/rdiskinfo-v0.2.3-x86_64-linux.tar.gz
+	sha256sums_x86_64 = e24d48541d1bb5c96507ff10ceee17409c4202e0e520afb4e5a0187acb42205b
 
 pkgname = rdiskinfo-bin
