@@ -1,0 +1,20 @@
+pkgbase = melodeon
+	pkgdesc = Remote control for Lyrion Music Server
+	pkgver = 0.6.0
+	pkgrel = 1
+	url = https://github.com/CDrummond/melodeon
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	checkdepends = appstream
+	checkdepends = desktop-file-utils
+	makedepends = cmake
+	makedepends = ninja
+	depends = qt6-base
+	depends = qt6-svg
+	depends = qt6-webengine
+	optdepends = qt6-wayland: native Wayland support
+	source = https://github.com/CDrummond/melodeon/releases/download/0.6.0/melodeon-0.6.0.tar.bz2
+	sha256sums = 9f26d8956b15e0536dcf4e6c79bbbffce3e16af92e63058667e15dc5a634ba28
+
+pkgname = melodeon
