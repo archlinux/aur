@@ -1,0 +1,163 @@
+diff -ruN a/src/gallium/winsys/nouveau/drm/nouveau.h b/src/gallium/winsys/nouveau/drm/nouveau.h
+--- a/src/gallium/winsys/nouveau/drm/nouveau.h
++++ b/src/gallium/winsys/nouveau/drm/nouveau.h
+@@ -42,8 +42,11 @@
+    struct nouveau_object client;
+    int fd;
+    uint32_t version;
++   int comp_page_shift; /* -1 = not queried yet */
+ };
+ 
++int nouveau_drm_comp_page_shift(struct nouveau_drm *drm);
++
+ struct nouveau_device {
+    struct nouveau_object object;
+    uint32_t chipset;
+diff -ruN a/src/gallium/winsys/nouveau/drm/nouveau.c b/src/gallium/winsys/nouveau/drm/nouveau.c
+--- a/src/gallium/winsys/nouveau/drm/nouveau.c
++++ b/src/gallium/winsys/nouveau/drm/nouveau.c
+@@ -21,6 +21,9 @@
+ #include "util/u_atomic.h"
+ #include "util/u_memory.h"
+ 
++/* Local kernel extension, not in the upstream UAPI. */
++#define NOUVEAU_GETPARAM_COMP_PAGE_SHIFT 0x1001
++
+ static FILE *nouveau_out = NULL;
+ static uint32_t nouveau_debug = 0;
+ 
+@@ -66,6 +69,7 @@
+    if (!drm)
+       return -ENOMEM;
+    drm->fd = fd;
++   drm->comp_page_shift = -1;
+    *pdrm = drm;
+ 
+    drmVersionPtr ver = drmGetVersion(fd);
+@@ -88,6 +92,23 @@
+    return -EINVAL;
+ }
+ 
++int
++nouveau_drm_comp_page_shift(struct nouveau_drm *drm)
++{
++   if (drm->comp_page_shift < 0) {
++      struct drm_nouveau_getparam r = {
++         .param = NOUVEAU_GETPARAM_COMP_PAGE_SHIFT,
++      };
++
++      drm->comp_page_shift = 0;
++      if (drmCommandWriteRead(drm->fd, DRM_NOUVEAU_GETPARAM,
++                              &r, sizeof(r)) == 0)
++         drm->comp_page_shift = r.value;
++   }
++
++   return drm->comp_page_shift;
++}
++
+ void
+ nouveau_drm_del(struct nouveau_drm **pdrm)
+ {
+diff -ruN a/src/gallium/drivers/nouveau/nouveau_screen.h b/src/gallium/drivers/nouveau/nouveau_screen.h
+--- a/src/gallium/drivers/nouveau/nouveau_screen.h
++++ b/src/gallium/drivers/nouveau/nouveau_screen.h
+@@ -18,6 +18,9 @@
+ extern int nouveau_mesa_debug;
+ 
+ struct nouveau_bo;
++struct nouveau_drm;
++
++int nouveau_drm_comp_page_shift(struct nouveau_drm *drm);
+ 
+ #define NOUVEAU_SHADER_CACHE_FLAGS_IR_TGSI 0 << 0
+ #define NOUVEAU_SHADER_CACHE_FLAGS_IR_NIR  1 << 0
+diff -ruN a/src/gallium/drivers/nouveau/nvc0/nvc0_miptree.c b/src/gallium/drivers/nouveau/nvc0/nvc0_miptree.c
+--- a/src/gallium/drivers/nouveau/nvc0/nvc0_miptree.c
++++ b/src/gallium/drivers/nouveau/nvc0/nvc0_miptree.c
+@@ -158,11 +158,25 @@
+          }
+          break;
+       case 32:
+-         if (compressed && ms) {
++         if (compressed) {
+             switch (ms) {
+-               /* This one makes things blurry:
+-            case 0: tile_flags = 0xdb; break;
+-               */
++            /* NV_MMU_PTE_KIND_C32_2C.  The 2CRA variant (0xdb) is also
++             * valid but renders blurry; the 2CBR/2CBA variants (0xd9/0xda)
++             * are absent from the MMU kind table.  Kind 0xd8 is present in
++             * both the gf100/gk104 and gm200/gp100 kind tables, so this is
++             * valid for Fermi through Pascal.
++             */
++            case 0:
++               /* 0xd8 is the 32bpp color kind.  Depth/stencil formats
++                * that reach the default case (Z24S8) keep the
++                * uncompressed MS0 kind; Z32 formats are handled above.
++                */
++               if (!util_format_is_depth_or_stencil(format) &&
++                   nouveau_drm_comp_page_shift(nouveau_screen(pscreen)->drm) != 0)
++                  tile_flags = 0xd8;
++               else
++                  tile_flags = 0xfe;
++               break;
+             case 1: tile_flags = 0xdd; break;
+             case 2: tile_flags = 0xdf; break;
+             case 3: tile_flags = 0xe4; break;
+@@ -198,6 +212,16 @@
+    if (unlikely(mt->base.base.flags & NOUVEAU_RESOURCE_FLAG_LINEAR))
+       return 0;
+ 
++   /* The display engine does not advertise a compressed scanout modifier.
++    * MSAA attachments cannot be scanout, so only guard MS0: keep those
++    * surfaces tiled but uncompressed.  This preserves the existing MS2/4/8
++    * behaviour and avoids handing a compressed kind to DRM scanout.
++    */
++   if (ms == 0 && unlikely(mt->base.base.bind &
++                           (PIPE_BIND_SCANOUT | PIPE_BIND_SHARED |
++                            PIPE_BIND_DISPLAY_TARGET)))
++      compressed = false;
++
+    return nvc0_choose_tiled_storage_type(pscreen, mt->base.base.format, ms, compressed);
+ }
+ 
+@@ -452,7 +476,8 @@
+    struct nouveau_drm *drm = nouveau_screen(pscreen)->drm;
+    struct nv50_miptree *mt = CALLOC_STRUCT(nv50_miptree);
+    struct pipe_resource *pt = &mt->base.base;
+-   bool compressed = drm->version >= 0x01000101;
++   bool compressed = drm->version >= 0x01000101 &&
++                     !debug_get_bool_option("NVC0_NO_COMPRESSION", false);
+    int ret;
+    union nouveau_bo_config bo_config;
+    uint32_t bo_flags;
+@@ -532,6 +557,29 @@
+    }
+    bo_config.nvc0.tile_mode = mt->level[0].tile_mode;
+ 
++   /* The new 32bpp MS0 color kind (0xd8) needs a comp-capable page.  Pad the
++    * BO to one page and keep resources below the threshold uncompressed,
++    * mirroring the NVK policy.  Existing MS2/4/8 and Z32 kinds keep their
++    * upstream behaviour.  NVC0_COMPRESS_MIN_KB=0 compresses every 0xd8
++    * resource.
++    */
++   if (bo_config.nvc0.memtype == 0xd8 && count == 0) {
++      const uint32_t uncompressed_kind =
++         nvc0_choose_tiled_storage_type(pscreen, mt->base.base.format, 0, false);
++      const int64_t min_KB = debug_get_num_option("NVC0_COMPRESS_MIN_KB", 64);
++      const uint64_t min_B = min_KB > 0 ? (uint64_t)min_KB * 1024 : 0;
++      const int shift = nouveau_drm_comp_page_shift(drm);
++
++      if (!shift || mt->total_size < min_B) {
++         bo_config.nvc0.memtype = uncompressed_kind;
++      } else {
++         const uint64_t comp_page = 1ULL << shift;
++
++         mt->total_size = (mt->total_size + comp_page - 1) &
++                          ~(comp_page - 1);
++      }
++   }
++
+    if (!bo_config.nvc0.memtype && (pt->usage == PIPE_USAGE_STAGING || pt->bind & PIPE_BIND_SHARED))
+       mt->base.domain = NOUVEAU_BO_GART;
+    else

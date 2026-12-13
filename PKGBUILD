@@ -1,8 +1,8 @@
 # Maintainer: Twilight0 <twilight0@vivaldi.net>
 
 pkgname=mesa-aliveos
-pkgver=26.3.1
-pkgrel=10
+pkgver=26.3.2
+pkgrel=1
 pkgdesc="Open-source OpenGL and VA-API drivers (AliveOS patched Mesa)"
 url="https://github.com/Twilight0/mesa-aliveos"
 arch=('x86_64')
@@ -84,9 +84,10 @@ source=(
   "0014-nouveau-codegen-rematerialize-constants-on-spill.patch"
   "0015-mesa-mr46660-nouveau-progressive-video-and-vl-compositor.patch"
   "0016-mesa-mr45340-mr46660-nouveau-vp2-h264-mpeg2-fixes.patch"
+  "0017-nouveau-nvc0-compress-32bpp-color.patch"
 )
 sha256sums=(
-  '4e4e438eac7b840a9383988cbb7c08dad8041da544b9319fc26d319fa7348961'
+  'a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d'
   'c637763ede739aaedd7527e2cc224243d661156fde7983e6ed52a30a7db8961d'
   '91306d2f4d5373d6db98ea53dc4824ccf2ddd5d6c8be352081aabe75f4000a56'
   'e7fee31b145500b795f4e551ff6da37c0001216789b3cf38923cf497448b58fd'
@@ -103,6 +104,7 @@ sha256sums=(
   '464ff59c9f28b8eff3a821357a5906120e663341d0cae473c45b75a70c1307b1'
   'c7e901ebc5bbf4794d987d4c9c9f3e4a394ca04a2cef69231e6fb5f242a2e2ff'
   'e01881c35e094055ba6477fa490f8cd6cb2262e4301b810c70831c15f92c4e6c'
+  'b1b1ff2fcb189ce005828353a9483c3367b384d5a2c04ca8aee89e06bcf1be15'
 )
 
 prepare() {
