@@ -1,0 +1,20 @@
+pkgbase = stacks-game
+	pkgdesc = Color-and-number-matching card game for GNOME
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/workonfire/Stacks
+	arch = any
+	license = GPL-3.0-or-later
+	makedepends = gettext
+	makedepends = meson
+	depends = gtk4
+	depends = hicolor-icon-theme
+	depends = libadwaita
+	depends = python
+	depends = python-gobject
+	depends = python-stackslib
+	depends = python-websockets
+	source = Stacks-1.0.0.tar.gz::https://github.com/workonfire/Stacks/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = 32d959ce08342f26f6342d17abab1eaf5d64f2fe5a4f07ce63592a49866a293e
+
+pkgname = stacks-game
