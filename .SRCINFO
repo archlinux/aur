@@ -20,6 +20,6 @@ pkgbase = plumb
 	depends = qt6-declarative
 	depends = kirigami
 	source = plumb-1.0.0.tar.gz::https://github.com/LabyStudio/plumb/releases/download/v1.0.0/plumb-1.0.0.tar.gz
-	sha256sums = 88f3428fd55d5658e8c9d3255c13556bd2762a30d70dab537c8384deb528e826
+	sha256sums = 1f9799dd56534aa5be4ccb835cf0c368ad76e23071fa5ad513cd15c54d58f25f
 
 pkgname = plumb
