@@ -1,6 +1,6 @@
 pkgname=discord-phoenix
-pkgver=2.0.101081
-pkgrel=2
+pkgver=2.0.101497
+pkgrel=1
 pkgdesc="Discord Phoenix (development channel) desktop client with the account access gate patched"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Vendicated/DiscordPhoenixPatcher"
@@ -10,7 +10,7 @@ makedepends=('git' 'nodejs')
 source=("git+https://github.com/Vendicated/DiscordPhoenixPatcher.git" "discord-phoenix.desktop")
 sha256sums=('SKIP' '8be0fce0efb4bed7fe51d6b7f2508e9631347f7bf95d8a17103c0b07c5ad3e7e')
 source_x86_64=("https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/$pkgver/full.distro")
-sha256sums_x86_64=('2be3fbdba3d3b467ded806071306d561c8cf4fe18463ac056d255991deb04cb6')
+sha256sums_x86_64=('121dc68dd1ce3b1106cf640c0fa1a60000a1eda8c76a69e55b255a59454deec4')
 # arm64 lags x64 upstream, so its version is tracked separately
 _arm64ver=2.0.2
 source_aarch64=("https://development.dl2.discordapp.net/distro/phoenix/development/linux/arm64/$_arm64ver/full.distro")
