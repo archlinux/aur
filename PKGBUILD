@@ -14,13 +14,13 @@
 pkgname=python-hydra-core-bin
 _pkgname=hydra
 pkgver=1.3.8
-pkgrel=3
+pkgrel=4
 pkgdesc='A framework for elegantly configuring complex applications'
 arch=('any')
 url='https://hydra.cc'
 license=('MIT')
 depends=('python' 'python-omegaconf' 'python-antlr4' 'python-packaging')
-makedepends=('antlr4' 'java-runtime>=11' 'python-build' 'python-installer' 'python-wheel')
+makedepends=('antlr4' 'python-build' 'python-installer')
 provides=("python-hydra-core=$pkgver")
 conflicts=('python-hydra-core')
 source=("$_pkgname-$pkgver.tar.gz::https://github.com/hydra-ecosystem/hydra/archive/refs/tags/v${pkgver}.tar.gz"
