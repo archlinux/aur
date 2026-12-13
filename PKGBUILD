@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=gpt-image-2-skill-bin
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="CLI, web and desktop client for GPT Image 2"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/gpt-image-2-skill-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::${_dl}/gpt-image-2-skill-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('8e72ae202b1d22b78804be26172fb9b012858c511ed9278f16783a14ee482e8a')
-sha256sums_aarch64=('b9f140be93c526b081c8cbd5d7694c1da14247925979011df33920c6264f7221')
+sha256sums_x86_64=('d0b25be518fb934012e6b2e5ae123e8b180163891dbbc57ae1d0532215402221')
+sha256sums_aarch64=('11c9c04c80adbec9e3674154e01e806649f8b66a1cbf723b549be225f3308f38')
 
 package() {
   local _dir
