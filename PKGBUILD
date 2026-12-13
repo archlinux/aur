@@ -1,7 +1,7 @@
 # Maintainer: Allan Chain <allan-chainatoutlookdotcom>
 pkgname=sane-break
-pkgver=0.10.7
-pkgrel=2
+pkgver=0.10.8
+pkgrel=1
 pkgdesc="A gentle break reminder that helps you avoid mindlessly skipping breaks."
 arch=('x86_64')
 url="https://github.com/AllanChain/sane-break"
@@ -20,7 +20,7 @@ makedepends=(
   "cmake"
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8cfe642dd63eeedabaf93b13b4bdd94162b97a39cfc2f20ec52b3eddc7626f2a')
+sha256sums=('bc9b842b55bfcb56f103ee8556ad0132b5e9e775ba6d90bd2341d524089207f6')
 
 build() {
   cd "$pkgname-$pkgver"
