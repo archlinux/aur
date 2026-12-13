@@ -1,7 +1,7 @@
 pkgbase = libfprint-goodix-538d-git
 	pkgdesc = libfprint with Goodix 538d (goodixtls53xd) support — FpDevice + SIGFM matcher
 	pkgver = 1.94.100.r2100.g88c1dab
-	pkgrel = 1
+	pkgrel = 1.1
 	url = https://fprint.freedesktop.org/
 	arch = x86_64
 	groups = fprint

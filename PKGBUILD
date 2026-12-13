@@ -1,8 +1,8 @@
-# Maintainer: Michael Teuscher <michael.teuscher+aur@pm.me>
+# Maintainer: Guido Iodice <guido.iodice@gmail.com>
 pkgname=libfprint-goodix-538d-git
 _pkgdirname=libfprint
 pkgver=1.94.100.r2100.g88c1dab
-pkgrel=1
+pkgrel=1.1
 pkgdesc="libfprint with Goodix 538d (goodixtls53xd) support — FpDevice + SIGFM matcher"
 arch=(x86_64)
 url="https://fprint.freedesktop.org/"
