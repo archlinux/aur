@@ -1,6 +1,6 @@
 pkgbase = cyberapi-bin
 	pkgdesc = Small, fast API client built on GPUI
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/vicanso/cyberapi
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = cyberapi-bin
 	provides = cyberapi
 	conflicts = cyberapi
 	options = !debug
-	source_x86_64 = cyberapi-bin-0.7.0-x86_64.tar.gz::https://github.com/vicanso/cyberapi/releases/download/v0.7.0/cyberapi-0.7.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = ba6439b69bd8057cac6790dbc441880f8a587cb36dbe401be2b4d2c86cd0f1d9
-	source_aarch64 = cyberapi-bin-0.7.0-aarch64.tar.gz::https://github.com/vicanso/cyberapi/releases/download/v0.7.0/cyberapi-0.7.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = d97a03fd76f140e8a972c2b4d482af54ccbc0e5447b46cb46cb0bf88a329d9a9
+	source_x86_64 = cyberapi-bin-0.8.0-x86_64.tar.gz::https://github.com/vicanso/cyberapi/releases/download/v0.8.0/cyberapi-0.8.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 4147eaff80f905c8acf011dc000bcbe53dd1bdd0eabda19431fd01b23cba5c11
+	source_aarch64 = cyberapi-bin-0.8.0-aarch64.tar.gz::https://github.com/vicanso/cyberapi/releases/download/v0.8.0/cyberapi-0.8.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 6b0f304d3f1b1cf5f04356ca4db46f17f5b87dda0d7a054be03c5b0de7dd656d
 
 pkgname = cyberapi-bin
