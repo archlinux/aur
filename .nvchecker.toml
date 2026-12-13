@@ -1,0 +1,5 @@
+[numby-bin]
+source = "github"
+github = "vivy-company/numby"
+use_latest_release = true
+prefix = "v"
