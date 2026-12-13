@@ -2,17 +2,17 @@
 
 pkgname=wish-agent
 pkgver=0.2.13
-pkgrel=1
+pkgrel=2
 pkgdesc="Self-hosted AI agent server and web app: long-lived sessions, shell tools and many model providers"
 arch=('x86_64' 'aarch64')
-url="https://github.com/WindustH/wish-core"
+url="https://github.com/WindustH/wish-app"
 license=('MIT')
 depends=('glibc' 'libgcc')
 # The web app's build fetches its pinned packages and fonts, and subsets the fonts.
 makedepends=('git' 'cargo' 'nodejs' 'corepack' 'python' 'python-fonttools' 'python-brotli' 'python-numpy' '7zip')
 conflicts=("$pkgname-bin" "$pkgname-git" 'tk')
 options=('!lto' '!debug')
-source=("wish-core::git+https://github.com/WindustH/wish-core.git#tag=v$pkgver"
+source=("wish-core::git+https://github.com/WindustH/wish-app.git#tag=v$pkgver"
         "wish-web::git+https://github.com/WindustH/wish-web.git#tag=v$pkgver"
         "wish-agent.service")
 sha256sums=('SKIP'
