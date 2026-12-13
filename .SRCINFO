@@ -1,6 +1,6 @@
 pkgbase = jackett-bin
 	pkgdesc = Use many torrent trackers with software that supports torznab/potato feeds.
-	pkgver = 0.25.143
+	pkgver = 0.25.153
 	pkgrel = 1
 	url = https://github.com/Jackett/Jackett
 	arch = x86_64
@@ -23,11 +23,11 @@ pkgbase = jackett-bin
 	sha256sums = 4cb8d61d3a7a85595af0d347e14729056cecdcbd96640a10ba7c0c02da4a3741
 	sha256sums = f865c06ffd21a12d37bf05953d9b483819c0f4e43d243a56db33986113fc40e4
 	sha256sums = 64022e15565a609f449090f02d53ee90ef95cffec52ae14f99e4e2132b6cffe1
-	source_x86_64 = Jackett.Binaries.LinuxAMDx64-0.25.143.tar.gz::https://github.com/Jackett/Jackett/releases/download/v0.25.143/Jackett.Binaries.LinuxAMDx64.tar.gz
-	sha256sums_x86_64 = 51612f068c6ed19d502503d8aba7ba8d952820e96281feb469432a3bc47b6aed
-	source_aarch64 = Jackett.Binaries.LinuxARM64-0.25.143.tar.gz::https://github.com/Jackett/Jackett/releases/download/v0.25.143/Jackett.Binaries.LinuxARM64.tar.gz
-	sha256sums_aarch64 = 12b80bc5a7c5659963582955fd16fde2d37c6bc650cec0ac1746b49a9f145003
-	source_armv7h = Jackett.Binaries.LinuxARM32-0.25.143.tar.gz::https://github.com/Jackett/Jackett/releases/download/v0.25.143/Jackett.Binaries.LinuxARM32.tar.gz
-	sha256sums_armv7h = 3f15a76e2d253b85d40968ff25e4eb4525b00d7f916f10601c7f9f6ec2ee9a73
+	source_x86_64 = Jackett.Binaries.LinuxAMDx64-0.25.153.tar.gz::https://github.com/Jackett/Jackett/releases/download/v0.25.153/Jackett.Binaries.LinuxAMDx64.tar.gz
+	sha256sums_x86_64 = 5b5a20de2651ba2633147ca99a60a5819fc5cfb0eff70c48a16b344b89ffca70
+	source_aarch64 = Jackett.Binaries.LinuxARM64-0.25.153.tar.gz::https://github.com/Jackett/Jackett/releases/download/v0.25.153/Jackett.Binaries.LinuxARM64.tar.gz
+	sha256sums_aarch64 = 4ba0695faab1146812b1d728f19c190050abfca7465aea8264caf398faa5d955
+	source_armv7h = Jackett.Binaries.LinuxARM32-0.25.153.tar.gz::https://github.com/Jackett/Jackett/releases/download/v0.25.153/Jackett.Binaries.LinuxARM32.tar.gz
+	sha256sums_armv7h = 9946ce41bb225247c9984b336e1d6d12536227490e1d6ca1964a09e045cfbdfc
 
 pkgname = jackett-bin
