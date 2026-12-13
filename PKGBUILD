@@ -1,5 +1,5 @@
 pkgname=axonhub-bin
-_realver="1.0.0-rc.5"
+_realver="1.0.0-rc.6"
 pkgver="${_realver//[-+]/_}"
 pkgrel=1
 pkgdesc='Open-source AI Gateway — Use any SDK to call 100+ LLMs. Built-in failover, load balancing, cost control and end-to-end tracing.'
@@ -14,8 +14,8 @@ options=('!strip')
 source_x86_64=("axonhub-${_realver}.zip::https://github.com/looplj/axonhub/releases/download/v${_realver}/axonhub_${_realver}_linux_amd64.zip")
 source_aarch64=("axonhub-${_realver}.zip::https://github.com/looplj/axonhub/releases/download/v${_realver}/axonhub_${_realver}_linux_arm64.zip")
 
-sha256sums_x86_64=('537512fe17c01ad917d702c12de33386563df2d3f1ffd6f4cf96bb26fd3ed3d4')
-sha256sums_aarch64=('6ded5fd2cd129fb2eb1c935bd753c9423d251491f4344ce7aaab86cc633be08e')
+sha256sums_x86_64=('3e195345a3496f6a8e7ef3708f42d29d34a91530cb7dec3aebece27121947df0')
+sha256sums_aarch64=('05e8be7146770e7ee0bf8a9075d964aaaa6417ebaa7ad431af0f226004fe1269')
 
 package() {
   cd "${srcdir}"
