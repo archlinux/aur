@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Mage Guild
+Comment=Fantasy roguelike set in a wizards' guild
+Exec=mageguild
+Icon=mageguild
+Terminal=false
+Categories=Game;RolePlaying;

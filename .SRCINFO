@@ -1,0 +1,23 @@
+pkgbase = mageguild-linux
+	pkgdesc = Mage Guild, a freeware fantasy roguelike by Lukos Software, with its level editor, run under Mono
+	pkgver = 2.0.3
+	pkgrel = 1
+	url = https://www.roguebasin.com/index.php/Mage_Guild
+	arch = any
+	license = LicenseRef-freeware
+	makedepends = python
+	depends = mono
+	depends = ttf-liberation
+	noextract = MageGuildv2.0.3.zip
+	source = MageGuildv2.0.3.zip::https://web.archive.org/web/20160312005831id_/http://www.lukossoftware.com/Downloads/MageGuildv2.0.3.zip
+	source = mageguild.sh
+	source = mageguild.desktop
+	source = mageguild-editor.desktop
+	source = extract-icon.cs
+	sha256sums = ea908580c515e05959473336af8472b9e55ca2a239e4b8414a6ae12258dfce20
+	sha256sums = 85e097152c0c4728e03511d9acf0d11b7bed813c4bcb4c3895b5b506f2a947b6
+	sha256sums = 61245d1ca2e35c565e49000da6886d1376b97ae336877b036c817e1470ab6ad1
+	sha256sums = 1e71b890254ea08f9615a9fb56ad2b59a380d755858f134b9100d9849ffbc653
+	sha256sums = 5d542fdac27c7bdb06df94426b5a50d5fbcce0887699280299119d38a1cc816a
+
+pkgname = mageguild-linux

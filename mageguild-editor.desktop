@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Mage Guild Level Editor
+Comment=Create scenarios and mods for Mage Guild
+Exec=mageguild-editor
+Icon=mageguild
+Terminal=false
+Categories=Game;RolePlaying;
