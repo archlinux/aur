@@ -1,10 +1,10 @@
-# Maintainer: Daniele Basso
+# Maintainer: tiziodcaio
 # Contributor: John Luebs
 
 pkgname=('conan')
 _name='conan'
-pkgver=2.32.0
-pkgrel=3
+pkgver=2.35.0
+pkgrel=1
 pkgdesc="A distributed, open source, C/C++ package manager."
 arch=('any')
 url="https://conan.io"
@@ -22,7 +22,7 @@ depends=('python-requests>=2.25'
 conflicts=('conan1')
 
 source=("${pkgname}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/${_name//-/_}/${_name//-/_}-$pkgver.tar.gz")
-sha256sums=('59a033862bc46f99c4e4fd72c2741f44b8742377864ba33b28a698cd7361471e')
+sha256sums=('eb983548c58f384ee7c147dcc6b30bc8605c6e522cbc973f23d600568ff6e5be')
 
 prepare() {
   cd $pkgname-$pkgver
