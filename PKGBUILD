@@ -3,7 +3,7 @@
 
 pkgname=ab-download-manager-bin
 _pkgname=ABDownloadManager
-pkgver=1.11.4
+pkgver=1.12.0
 pkgrel=1
 pkgdesc="A Download Manager that speeds up your downloads"
 arch=(x86_64 aarch64)
@@ -15,8 +15,8 @@ conflicts=("abdownloadmanager" "ab-download-manager")
 options=(!debug)
 source_x86_64=("https://github.com/amir1376/${pkgname%-bin}/releases/download/v${pkgver}/ABDownloadManager_${pkgver}_linux_x64.tar.gz")
 source_aarch64=("https://github.com/amir1376/${pkgname%-bin}/releases/download/v${pkgver}/ABDownloadManager_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=("33c4b33472518c1f0b829c388ef114f8363805493b8c67e1e78688f580efa741")
-sha256sums_aarch64=("ce30c0e2d8a723b4651e980def0f19a838a939a7fcf55c4657e933bd7bca478b")
+sha256sums_x86_64=("62fdb6e8e4d64a000c693aad22ff68d94c6e5c077548f5ba8ad42d918d7ff4b8")
+sha256sums_aarch64=("4ef955d298c952a1d8ae56fb5beb5284e4840c1bd44c113b6d7815b569bced85")
 
 package() {
     install -d "${pkgdir}/usr/share/"{applications,pixmaps}
