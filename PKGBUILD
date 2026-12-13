@@ -3,7 +3,7 @@
 # Contributor: Schala
 
 pkgname=mingw-w64-wxmsw
-pkgver=3.2.11
+pkgver=3.2.12
 pkgrel=1
 pkgdesc="Win32 implementation of wxWidgets API for GUI (mingw-w64)"
 arch=(any)
@@ -20,7 +20,7 @@ options=(staticlibs !strip !buildflags)
 conflicts=(mingw-w64-wxmsw2.9 mingw-w64-wxmsw-static)
 provides=(mingw-w64-wxmsw2.9 mingw-w64-wxmsw-static)
 source=("https://github.com/wxWidgets/wxWidgets/releases/download/v${pkgver}/wxWidgets-${pkgver}.tar.bz2")
-b2sums=('1a9b3c4c9bbe740ed7adef19dc27630d3c757c27855d1467ac8af0758dd1abb66fa31246bd26ef39eb514118b4ab4732fd75b9c7666f4c0766a000f17bbbc744')
+b2sums=('4f2b6c22073d41dfea59b941d480467d5b967eef1b9bdfa48c815d8cd2b48c0ddc1ea2a4608514b9738d11ead99d1271cb994e5e32a69a03683fbfaf7885c22f')
 
 _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
 
