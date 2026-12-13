@@ -1,6 +1,6 @@
 # Maintainer: va2bbw <antelaurijssen@gmail.com>
 pkgname=mercury-modem
-pkgver=1.9.27
+pkgver=1.9.28
 pkgrel=1
 pkgdesc="Digital Radio OFDM HF modem protocol for ARQ data connections"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -49,4 +49,4 @@ package() {
     install -Dm644 audioio/ffaudio/UNLICENSE \
         "${pkgdir}/usr/share/licenses/${pkgname}/UNLICENSE-ffaudio"
 }
-sha256sums=('0b7984255afb736e14321b828a7196221b7a6fe9e2d3c35117aecbd62614332d')
+sha256sums=('f8632866368221e71f73f43433c0cbd08bc214ff3f402c39255a6d4d80276880')
