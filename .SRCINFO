@@ -1,6 +1,6 @@
 pkgbase = jubbio-bin
 	pkgdesc = Desktop client for the Jubbio community chat and voice platform
-	pkgver = 4.2.2
+	pkgver = 4.2.5
 	pkgrel = 1
 	url = https://jubbio.com
 	arch = x86_64
@@ -38,7 +38,7 @@ pkgbase = jubbio-bin
 	conflicts = jubbio
 	options = !strip
 	options = !debug
-	source_x86_64 = jubbio-bin-4.2.2.deb::https://github.com/jubbio/jubbio/releases/download/v4.2.2/Jubbio.deb
-	sha512sums_x86_64 = 8606abfb6d0da245872cd75a1e8804628f38746765c26798d49b20359425e1061db44e97f91600a06e38fa53fcc53a2cdc3f47f0ac0b58c8bb07f567c6c43c7f
+	source_x86_64 = jubbio-bin-4.2.5.deb::https://github.com/jubbio/jubbio/releases/download/v4.2.5/Jubbio.deb
+	sha512sums_x86_64 = 9f6fa51bc83b70cb46b7c20601ca3cafe27618dde6b4245b89a8ce385f3c1716bb30fa7a3e67ac94ad69e4a5177b44072fad2ad65569f0a12e8fccbb42ab8778
 
 pkgname = jubbio-bin
