@@ -1,6 +1,6 @@
 # Maintainer: iciclejj
 pkgname=scran
-pkgver='0.13.0'
+pkgver='0.14.0'
 pkgrel=1
 pkgdesc='Image and video capture for Wayland'
 arch=('x86_64')
@@ -17,7 +17,7 @@ depends=(
 )
 
 source=("$pkgname-$pkgver.tar.gz::https://github.com/iciclejj/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d5f4884332330387874b901d64d017de0a1159b50ff4d9b1002de1a028a9dedf')
+sha256sums=('e8c9eae1432ab80ac4e275ee7c6819429f3f5564dfacfe97c3ba4423396f2aa1')
 
 build() {
     arch-meson "$pkgname-$pkgver" build -D sd-bus-provider=libsystemd
