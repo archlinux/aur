@@ -1,6 +1,6 @@
 # Maintainer: Max Emil Yoon Blomstervall <max.blomstervall@gmail.com>
 pkgname=kanban
-pkgver=0.13.1
+pkgver=0.13.2
 pkgrel=1
 pkgdesc="Terminal-based kanban board with MCP server integration"
 arch=("x86_64" "aarch64")
@@ -8,7 +8,7 @@ url="https://github.com/kanban-rs/kanban"
 license=("Apache-2.0")
 makedepends=("rust" "cargo")
 source=("$pkgname-$pkgver.tar.gz::https://github.com/kanban-rs/kanban/archive/v$pkgver.tar.gz")
-sha256sums=("4ec24f908c48872784d2b5de0a26dd669df3020da98afa9c202d4a9110ce6330")
+sha256sums=("2f8590802ce94171275e9fd7a889462b347823a55d601e77353cc92353935915")
 
 prepare() {
     cd "$pkgname-$pkgver"
