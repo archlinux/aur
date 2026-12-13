@@ -1,0 +1,22 @@
+pkgbase = btvirt-git
+	pkgdesc = Bluetooth controller emulator (Git)
+	pkgver = 5.88.r191.ga083e526e
+	pkgrel = 2
+	url = https://www.bluez.org/
+	arch = x86_64
+	license = GPL-2.0-or-later
+	license = LGPL-2.1-or-later
+	license = BSD-2-Clause
+	makedepends = dbus
+	makedepends = git
+	makedepends = glib2
+	makedepends = python-docutils
+	depends = glibc
+	provides = btvirt=5.88.r191.ga083e526e
+	conflicts = btvirt
+	source = git+https://git.kernel.org/pub/scm/bluetooth/bluez.git
+	source = LICENSE.ecc
+	sha256sums = SKIP
+	sha256sums = 597ef3a5d00a297289ddec9b103175a08769abde754f4f0ca1d262734ed60751
+
+pkgname = btvirt-git
