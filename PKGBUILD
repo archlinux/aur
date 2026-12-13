@@ -1,6 +1,6 @@
 # Maintainer: username227 <gfrank227 [at] gmail [dot] com>
 pkgname=lhdc4linux
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Enhanced LHDC v5 Bluetooth audio and bitrate controller for PipeWire'
 arch=('x86_64')
@@ -22,7 +22,7 @@ options=('!lto')
 source=("LHDC4Linux::git+${url}.git#tag=v${pkgver}"
   "encoder::git+https://github.com/DBeidachazi/liblhdcv5.git#commit=${_encoder_commit}"
   "pipewire-stock::git+https://github.com/PipeWire/pipewire.git#tag=${_pwver}")
-sha256sums=('1cbcf996b332db70f2b977b863bc83e14350d5a2099ee6314f5358c9dec6227f'
+sha256sums=('bcf29453b50f77d0d1c48bb722fa4d32dd42488166a584bcfa6f92fcec9da030'
             '188e84651f80555f2da518e67a4bf98f91615fd1dfe8abec55d937968aa343bf'
             '80b4aa48433e2f40c0219b50f26284084e755f0d7eccc40285b4c5946993594f')
 install=lhdc4linux.install
