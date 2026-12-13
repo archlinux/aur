@@ -1,24 +1,26 @@
-# Maintainer: MiguVT <contacto@miguvt.com>
+# Maintainer: Felipe BF <fprgw32 at gmail dot com>
+# Contributor: MiguVT <contacto@miguvt.com>
 # Contributor: Cristophero <cristophero.alvarado@gmail.com>
 # Contributor: dakataca <🐬danieldakataca@gmail.com>
 
-pkgname='pseint'
+_name=pseint
+pkgname="${_name}"
 pkgver=20250314
-pkgrel=1
+pkgrel=2
 pkgdesc='A tool for learning programming basis with a simple spanish pseudocode.'
 arch=('x86_64')
 url='https://sourceforge.net/projects/pseint'
-license=('GPL2')
-conflicts=("$pkgname-bin")
+license=('GPL-2.0-only')
+conflicts=("${_name}-bin")
+depends=('wxwidgets-gtk3' 'rsync' 'glu')
 makedepends=('gendesk')
-depends=('wxwidgets-gtk3' 'rsync')
-noextract=(creator.psz)
-source=("https://netactuate.dl.sourceforge.net/project/$pkgname/$pkgver/$pkgname-src-$pkgver.tgz")
-sha256sums=('1132e4931ce6ce8b95c73ce3ca1406829f049bc0a3705dd88de51db2288eb527')  # 'makepkg -g' to generate it.
 
+source=("https://downloads.sourceforge.net/project/$pkgname/$pkgver/$pkgname-src-$pkgver.tgz")
+sha256sums=('1132e4931ce6ce8b95c73ce3ca1406829f049bc0a3705dd88de51db2288eb527')  # 'makepkg -g' to generate it.
+noextract=(creator.psz)
 
 # Función 'prepare': Prepara el entorno antes de compilar el paquete.
-prepare(){
+prepare() {
     cd $pkgname
 
     # Utilidad 'gendesk' para generar el archivo .desktop.
@@ -36,14 +38,14 @@ prepare(){
 
 
 # Función 'pkgver': Devuelve la versión del paquete.
-pkgver(){
+pkgver() {
     cd $pkgname
     cat "bin/version"
 }
 
 
 # Función 'build': Compila el paquete.
-build(){
+build() {
     cd $pkgname
 
     # Obtener la versión de wx-config.
@@ -61,7 +63,7 @@ build(){
 
 
 # Función 'package': Empaqueta los archivos compilados en el paquete final.
-package(){
+package() {
     cd "$pkgname"
 
     # Crear el directorio de destino y copiar en él, el contenido de pseint.
@@ -89,3 +91,4 @@ package(){
 # https://sourceforge.net/p/pseint/code/ci/master/tree/
 # https://askubuntu.com/questions/1060601/is-there-a-way-to-create-a-script-and-make-it-executable-in-less-code-than-this#comment1736560_1060642
 # https://www.gnu.org/software/bash/manual/html_node/Process-Substitution.html
+

@@ -1,16 +1,17 @@
 pkgbase = pseint
 	pkgdesc = A tool for learning programming basis with a simple spanish pseudocode.
 	pkgver = 20250314
-	pkgrel = 1
+	pkgrel = 2
 	url = https://sourceforge.net/projects/pseint
 	arch = x86_64
-	license = GPL2
+	license = GPL-2.0-only
 	makedepends = gendesk
 	depends = wxwidgets-gtk3
 	depends = rsync
+	depends = glu
 	conflicts = pseint-bin
 	noextract = creator.psz
-	source = https://netactuate.dl.sourceforge.net/project/pseint/20250314/pseint-src-20250314.tgz
+	source = https://downloads.sourceforge.net/project/pseint/20250314/pseint-src-20250314.tgz
 	sha256sums = 1132e4931ce6ce8b95c73ce3ca1406829f049bc0a3705dd88de51db2288eb527
 
 pkgname = pseint
