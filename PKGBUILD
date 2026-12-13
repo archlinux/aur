@@ -1,7 +1,7 @@
 # Maintainer: Praneeth Ashok Kumar <praneethashok14@gmail.com>
 pkgname=nexus-widgets
 _repo=nexus-widgets
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc="KDE Plasma 6 desktop and panel widgets for NEXUS: Nexus Search, Ask AI (with model choice), System Monitor and Clipboard"
 arch=('any')
