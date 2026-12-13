@@ -1,8 +1,8 @@
 pkgbase = opencode-rune-git
 	pkgdesc = OpenCode (Rune) desktop client (dev branch)
-	pkgver = 0.0.0.dev.r4943.g2f3114d
+	pkgver = 0.0.0.dev.r4958.g6396465
 	pkgrel = 1
-	url = https://github.com/anomalyco/opencode-rune
+	url = https://github.com/anomalyco/opencode
 	arch = x86_64
 	license = MIT
 	makedepends = git
@@ -23,7 +23,7 @@ pkgbase = opencode-rune-git
 	conflicts = opencode-rune-bin
 	options = !debug
 	options = !lto
-	source = opencode-rune-git::git+https://github.com/anomalyco/opencode-rune.git#branch=dev
+	source = opencode::git+https://github.com/anomalyco/opencode.git#branch=dev
 	source = opencode-rune.desktop
 	source = opencode-rune.apparmor
 	sha256sums = SKIP

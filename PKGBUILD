@@ -1,10 +1,10 @@
 # Maintainer: Sasha Marie te Rehorst <sasha.marieterehorst@gmail.com>
 pkgname=opencode-rune-git
-pkgver=0.0.0.dev.r4943.g2f3114d
+pkgver=0.0.0.dev.r4958.g6396465
 pkgrel=1
 pkgdesc='OpenCode (Rune) desktop client (dev branch)'
 arch=('x86_64')
-url='https://github.com/anomalyco/opencode-rune'
+url='https://github.com/anomalyco/opencode'
 license=('MIT')
 depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'libxkbcommon' 'opencode')
 optdepends=('wl-clipboard: clipboard support on Wayland'
@@ -13,7 +13,7 @@ makedepends=('git' 'rust' 'clang' 'cmake' 'nasm' 'pkgconf' 'wayland-protocols')
 provides=('opencode-rune')
 conflicts=('opencode-rune-bin')
 options=('!debug' '!lto') # LTO breaks ring's link
-source=("$pkgname::git+https://github.com/anomalyco/opencode-rune.git#branch=dev"
+source=("opencode::git+https://github.com/anomalyco/opencode.git#branch=dev"
         'opencode-rune.desktop'
         'opencode-rune.apparmor')
 sha256sums=('SKIP'
@@ -21,25 +21,26 @@ sha256sums=('SKIP'
             '9989092e81835215a7bb9ed1a000c7e634869a8498504f8e8e39b636101d8027')
 
 pkgver() {
-    cd "$pkgname"
+    cd opencode
     printf '0.0.0.dev.r%s.g%s' \
-        "$(git rev-list --count HEAD)" \
-        "$(git rev-parse --short=7 HEAD)"
+        "$(git rev-list --count HEAD -- packages/desktop)" \
+        "$(git rev-parse --short=7 "$(git log -1 --format=%H HEAD -- packages/desktop)")"
 }
 
 build() {
-    cd "$pkgname"
+    cd opencode
 
-    local _version="0.0.0-dev-$(git rev-list --count HEAD)"
+    local _version="0.0.0-dev-$(git rev-list --count HEAD -- packages/desktop)"
     export OPENCODE_RUNE_VERSION="$_version"
     export OPENCODE_RUNE_BUILD_CHANNEL='local'
 
+    cd packages/desktop
     apps/desktop/scripts/set-crate-version.sh "$PWD" "$_version"
     cargo build --locked -p opencode-desktop --profile release-quick
 }
 
 package() {
-    cd "$pkgname"
+    cd opencode/packages/desktop
 
     install -Dm755 target/release-quick/opencode-desktop "$pkgdir/usr/bin/opencode-rune"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
