@@ -2,7 +2,7 @@
 # Maintainer: Gabe Cook <gabe565@gmail.com>
 
 pkgname='castsponsorskip-bin'
-pkgver=0.8.3
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='Skip YouTube ads and sponsorships on all local Google Cast devices'
 url='https://github.com/gabe565/CastSponsorSkip'
@@ -12,13 +12,13 @@ provides=('castsponsorskip')
 conflicts=('castsponsorskip')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/gabe565/CastSponsorSkip/releases/download/v${pkgver}/castsponsorskip_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('524b2e06750c6db645ca3d73d5c2fdac436a30591f9b53b90781d6719f0c9710')
+sha256sums_aarch64=('17c42172c2d9ee18f58494af18a40f80f14af521573f96639da01592078c875c')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/gabe565/CastSponsorSkip/releases/download/v${pkgver}/castsponsorskip_${pkgver}_linux_armv7.tar.gz")
-sha256sums_armv7h=('2bd01cfc1d486ed817159022ca39e3a66894e9ddfc6781fd763bd63daa705c5e')
+sha256sums_armv7h=('56089140d166cdf90f78b83c468580ba88d05c851a2444bfe44ccd893a7028f3')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/gabe565/CastSponsorSkip/releases/download/v${pkgver}/castsponsorskip_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('e3b51d1f2a07fd08fa1285e938ef08ec019e55aa6d5ed93d74fa0841093308ab')
+sha256sums_x86_64=('c6d8458e62a5a448327f3315ff58ae8356281bbb7622323d705f038dbaeb150b')
 
 package() {
   # bin
