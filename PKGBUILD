@@ -102,7 +102,7 @@ build() {
     -DBUILD_SHARED_LIBS=OFF \
     -DLADYBIRD_CACHE_DIR="${srcdir}/build/Build/caches" \
     -DCMAKE_BUILD_TYPE=Release \
-    -DENABLE_LTO_FOR_RELEASE=OFF \
+    -DLADYBIRD_ENABLE_LTO=OFF \
     -DCMAKE_INSTALL_PREFIX='/opt/ladybird/usr' \
     -DENABLE_INSTALL_HEADERS=OFF \
     -DLLVM_LIBC_INCLUDE_DIR="${srcdir}/llvm-libc/include" \
@@ -129,18 +129,17 @@ package() {
 
   # Make the desktop file point to the file in /opt
   RELATIVE_DESKTOP_FILE_PATH='usr/share/applications/org.ladybird.Ladybird.desktop'
-  sed -i -e 's#Exec=Ladybird #Exec=/opt/ladybird/usr/bin/Ladybird #' "${pkgdir}/opt/ladybird/${RELATIVE_DESKTOP_FILE_PATH}"
+  sed -i -e 's#^Exec=ladybird\b#Exec=/opt/ladybird/usr/bin/ladybird#' "${pkgdir}/opt/ladybird/${RELATIVE_DESKTOP_FILE_PATH}"
 
 
   install -Dm644 ladybird/LICENSE -t "${pkgdir}/opt/ladybird/usr/share/licenses/${pkgname}/"
   install -Dm644 "${pkgdir}/opt/ladybird/${RELATIVE_DESKTOP_FILE_PATH}" "${pkgdir}/${RELATIVE_DESKTOP_FILE_PATH}"
 
   # Links
-  mkdir -p "${pkgdir}/usr/bin" "${pkgdir}/usr/share/licenses" "${pkgdir}/usr/share/metainfo" "${pkgdir}/usr/share/icons/hicolor/scalable/apps" "${pkgdir}/usr/share/icons/hicolor/128x128/apps" "${pkgdir}/usr/share/icons/hicolor/48x48/apps"
-  ln -s /opt/ladybird/usr/bin/Ladybird "${pkgdir}/usr/bin/Ladybird"
+  mkdir -p "${pkgdir}/usr/bin" "${pkgdir}/usr/share/licenses" "${pkgdir}/usr/share/metainfo" "${pkgdir}/usr/share/icons/hicolor/scalable/apps" "${pkgdir}/usr/share/icons/hicolor/48x48/apps"
+  ln -s /opt/ladybird/usr/bin/ladybird "${pkgdir}/usr/bin/ladybird"
   ln -s /opt/ladybird/usr/share/licenses/ladybird-git "${pkgdir}/usr/share/licenses/ladybird-git"
   ln -s /opt/ladybird/usr/share/metainfo/org.ladybird.Ladybird.metainfo.xml "${pkgdir}/usr/share/metainfo/org.ladybird.Ladybird.metainfo.xml"
   ln -s /opt/ladybird/usr/share/icons/hicolor/scalable/apps/org.ladybird.Ladybird.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/org.ladybird.Ladybird.svg"
-  ln -s /opt/ladybird/usr/share/Lagom/icons/128x128/app-browser.png "${pkgdir}/usr/share/icons/hicolor/128x128/apps/org.ladybird.Ladybird.png"
   ln -s /opt/ladybird/usr/share/Lagom/icons/48x48/app-browser.png "${pkgdir}/usr/share/icons/hicolor/48x48/apps/org.ladybird.Ladybird.png"
 }
