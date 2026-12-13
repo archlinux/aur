@@ -4,7 +4,7 @@ _pkgname=rust
 
 pkgname=mingw-w64-rust-bin
 _prefix=opt/rust
-pkgver=1.96.1
+pkgver=1.100.1
 pkgrel=1
 pkgdesc="Systems programming language focused on safety, speed and concurrency (mingw-w64)"
 arch=('x86_64')
@@ -25,15 +25,15 @@ source=("https://static.rust-lang.org/dist/cargo-${pkgver}-x86_64-unknown-linux-
         "https://static.rust-lang.org/dist/rust-std-${pkgver}-x86_64-unknown-linux-gnu.tar.xz"{,.asc}
         "https://static.rust-lang.org/dist/rust-std-${pkgver}-i686-pc-windows-gnu.tar.xz"{,.asc}
         "https://static.rust-lang.org/dist/rust-std-${pkgver}-x86_64-pc-windows-gnu.tar.xz"{,.asc})
-b2sums=('90b9ccc4dbdb26436533da80c22f409b8b91c5bc05eba05ec0e44dd0832bc1962fa7be710ba755d038978ec39358d34ca9335fa4d053ca8f44f99b6052c57a92'
+b2sums=('8accc9a36e2196e427902addbab42eeb1ae225c886aa7f11c3a8ffd4eb7bf13fd21a5c57d15f1ce3d78784a9d85730f2ec7b3bb21eb93d2cb5b1e85df4431495'
         'SKIP'
-        '8da4542b0d7c06127494520aa628daea1335bff49032458d1ee88e36f81a245066d01663c28baf4c89da30df0ed94f99c6bc88b7bccf2d9a0c2e6fda37f97331'
+        '1df13223f4632cced38f5bcf0fee022302766454d2b187f3ebf32a357b40e89a2de2706cd6204f718d8360ece8168ff1b8a51cdd323f27c4f0c8b5036c404938'
         'SKIP'
-        '30488368fb8ff99853966604ef21d7a0214e8ba0ca2fe986868b9eb1cb676469d471cac3abdd61bf54705e68f5a823310503405e1db41e7dfc67f2e701127cd8'
+        'edfce4f0744ec2c2a3e9984564f5faaeb21c2cdd81a4ffd9cdaf2463a433da2c981bebf1e436cef4f22181a187b64662e1c30d8c736da6f42e711ab79e33b152'
         'SKIP'
-        'b15283a27caf46e96ff39ac654e956c2bb626df76ca6363be77dc99d6d668c0b46c9a6f4bf4302bc184088a2e9371602c7159575fbacecf7939a0502013c0623'
+        'e3433480fb0d71c170ff5a606c6b55a90f8beca8ba98c8e57e37351c5615c962a8c063cbd9bcba1b6302967d220415b59f1472296a2d7b63362e933bd1a2f98e'
         'SKIP'
-        'cf8e32273415b1911282e386878b6346ca0ccdab505a081cb75ea45b228caaba078d9f6b69f50709c09e692239757df54283a21e19594cc14355a95673ac56dd'
+        'f4b7b6b69bb2aaa00fc276e9bd85b282f616214a269a06678861a4368eeeb887eaba0dcc4961cbe362242fc64974954f011a462eb8ac012586b37b646f476262'
         'SKIP')
 validpgpkeys=('108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE') # Rust Language (Tag and Release Signing Key) <rust-key@rust-lang.org>
 
