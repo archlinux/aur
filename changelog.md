@@ -1,3 +1,17 @@
+2026.12.13, v10.3.0
+
+fix:
+- d4b3be4 gritty: port: logical OR operator for port assignment (close #19)
+
+feature:
+- 34ef680 gritty: webpack -> rspack
+- faedaa0 gritty: @supertape/loader-css v1.0.0
+- f386fc5 gritty: supertape v13.6.2
+- 7a93617 gritty: serve-once v4.0.1
+- ac06d32 gritty: eslint-plugin-putout v32.0.0
+- 3411e87 gritty: @babel/preset-env v8.1.5
+- 048c7bd gritty: @babel/core v8.1.7
+
 2026.04.07, v10.2.1
 
 fix:

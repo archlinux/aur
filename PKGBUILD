@@ -3,7 +3,7 @@
 pkgauthor="cloudcmd"
 pkgname="gritty"
 pkgdesc="Web Terminal Emulator."
-pkgver=10.2.1
+pkgver=10.3.0
 pkgrel=1
 arch=("x86_64")
 url="https://github.com/${pkgauthor}/${pkgname}"
@@ -23,7 +23,7 @@ noextract=("${pkgname}-${pkgver}.tgz")
 changelog="changelog.md"
 
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/${_npmname}-${_npmver}.tgz")
-b2sums=('bed4e05dfc593ac08cbde6dadf2feae0bbb41f183e709f5f556c4f72e5bfc008bea711bd2cda2a0a61547b23594aad9dca1ac8277851b13931f489f841b345df')
+b2sums=('fa17ef72274b4704f9745cc5d088ea0e1c18ac5e41e09babe0dcfc1c9ad01314f66b69e551b8da6abb86a07733d5d60ee57347a29e2121c5537fb57ef4f2acee')
 
 # Document: https://wiki.archlinux.org/title/Node.js_package_guidelines
 package() {
