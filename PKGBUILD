@@ -1,8 +1,8 @@
 # Maintainer: hiruocha <hiruocha[at]outlook[dot]com>
 
 pkgname=bbdown
-pkgver=1.7.11
-pkgrel=2
+pkgver=1.7.12
+pkgrel=1
 pkgdesc='一款命令行式哔哩哔哩下载器'
 arch=('x86_64')
 url='https://github.com/aliveranme/BBDown'
@@ -14,7 +14,7 @@ optdepends=('aria2: 多线程分段下载')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         'bbdown-xdg.patch'
         'bbdown.sh')
-sha256sums=('1ee1b59a9579021d9ddf12ba79d91fd125c2f78be06814b31ac055eb8e592e07'
+sha256sums=('9cf5d168f32cf96712891d37f1ff664a2e1705891c594dbbfd2f56645c35ffc2'
             '7fd078e65a4ea7832036a960fe187ea7204cd4417364dbe081f168c7b0bd27e8'
             '2e1d35cc2ac610410d5f6773d24e117aaac42a67cdf08523315ab81edb3ff087')
 
