@@ -2,19 +2,23 @@
 
 # pkgver and sha256sums are filled in by .github/workflows/aur.yml for each release.
 pkgname=movo
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
-pkgdesc='GTK 4 and Libadwaita client for HDRezka'
+pkgdesc='Wayland client for HDRezka'
 arch=('x86_64' 'aarch64')
 url='https://github.com/sachesi/movo'
 license=('GPL-3.0-only')
-depends=('gtk4>=1:4.22' 'libadwaita>=1:1.9' 'glib2' 'pango' 'hicolor-icon-theme' 'libgcc' 'glibc')
-makedepends=('cargo' 'gettext')
-optdepends=('mpv: play streams')
+depends=('fontconfig' 'libpipewire' 'libxkbcommon' 'openh264' 'hicolor-icon-theme' 'gcc-libs' 'glibc')
+makedepends=('cargo' 'clang' 'cmake')
+optdepends=(
+  'mpv: optional external player'
+  'vulkan-icd-loader: client-side rendering on Wayland'
+  'meridian-picture-loader: decode poster images'
+)
 # ring compiles C code in; the Rust linker cannot read the objects makepkg's LTO makes of it.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('f676799b518ec84f5a202fad9eb77c631c48d49a98691f5f62e3471e7b10bf15')
+sha256sums=('677f5b6665b932e27cac74f9391cd4bba4c242a511d5154faa59dbd92a17fab6')
 
 _app_id=io.github.sachesi.Movo
 
@@ -49,9 +53,4 @@ package() {
   install -Dm644 $data/icons/hicolor/scalable/apps/$_app_id.svg -t "$pkgdir/usr/share/icons/hicolor/scalable/apps"
   install -Dm644 $data/icons/hicolor/symbolic/apps/$_app_id-symbolic.svg -t "$pkgdir/usr/share/icons/hicolor/symbolic/apps"
   install -Dm644 $data/icons/hicolor/512x512/apps/$_app_id.png -t "$pkgdir/usr/share/icons/hicolor/512x512/apps"
-  local po
-  for po in po/*.po; do
-    install -d "$pkgdir/usr/share/locale/$(basename "$po" .po)/LC_MESSAGES"
-    msgfmt -o "$pkgdir/usr/share/locale/$(basename "$po" .po)/LC_MESSAGES/movo.mo" "$po"
-  done
 }

@@ -1,23 +1,26 @@
 pkgbase = movo
-	pkgdesc = GTK 4 and Libadwaita client for HDRezka
-	pkgver = 0.6.0
+	pkgdesc = Wayland client for HDRezka
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/sachesi/movo
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-only
 	makedepends = cargo
-	makedepends = gettext
-	depends = gtk4>=1:4.22
-	depends = libadwaita>=1:1.9
-	depends = glib2
-	depends = pango
+	makedepends = clang
+	makedepends = cmake
+	depends = fontconfig
+	depends = libpipewire
+	depends = libxkbcommon
+	depends = openh264
 	depends = hicolor-icon-theme
-	depends = libgcc
+	depends = gcc-libs
 	depends = glibc
-	optdepends = mpv: play streams
+	optdepends = mpv: optional external player
+	optdepends = vulkan-icd-loader: client-side rendering on Wayland
+	optdepends = meridian-picture-loader: decode poster images
 	options = !lto
-	source = movo-0.6.0.tar.gz::https://github.com/sachesi/movo/archive/v0.6.0/movo-0.6.0.tar.gz
-	sha256sums = f676799b518ec84f5a202fad9eb77c631c48d49a98691f5f62e3471e7b10bf15
+	source = movo-0.7.0.tar.gz::https://github.com/sachesi/movo/archive/v0.7.0/movo-0.7.0.tar.gz
+	sha256sums = 677f5b6665b932e27cac74f9391cd4bba4c242a511d5154faa59dbd92a17fab6
 
 pkgname = movo
