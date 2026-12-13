@@ -1,3 +1,5 @@
 [rclip]
-source = "pypi"
-pypi = "rclip"
+source = "github"
+github = "yurijmikhalevich/rclip"
+use_latest_release = true
+prefix = "v"

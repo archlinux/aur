@@ -1,50 +1,55 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
-pkgauthor="yurijmikhalevich"
-pkgname="rclip"
-pkgver=4.1.3
+appauthor=yurijmikhalevich
+appname=rclip
+
+pkgname=${appname}
+pkgver=5.0.0
 pkgrel=1
 pkgdesc="AI-Powered Semantic Photo Search for the Command Line"
 
-_pypi_package=${pkgname}
-_pypi_version=${pkgver}
-
 license=('MIT')
-arch=('any')
+arch=('x86_64' 'aarch64')
 
-_url_pypi="https://pypi.org/project/${pkgname}/"
-_url_github="https://github.com/${pkgauthor}/${pkgname}"
+_url_github="https://github.com/${appauthor}/${appname}"
 url=${_url_github}
 
-provides=("${_pypi_package}")
-conflicts=("python-${pkgname}")
+provides=("${appname}")
 
-makedepends=('python-setuptools' 'python-wheel' 'python-build' 'python-installer' 'python-uv' 'python-uv-build')
-depends=('python' 'python-pillow' 'python-pillow-heif' 'python-regex' 'python-requests' 'python-tqdm' 'python-huggingface-hub' 'python-numpy' 'python-ftfy' 'python-rawpy')
-optdepends=('python-coremltools')
+makedepends=('cargo')
+depends=('glibc' 'libgcc')
 
-# source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
-source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('0535b3b9576ae00402b719c17bf2cf876a0a3c33c5160ddb1d14f716136224f6')
+options=('!lto' '!strip')
+
+source=("${pkgname}-${pkgver}.tgz::${_url_github}/archive/v${pkgver}.tar.gz")
+sha256sums=('e71445fd94a348882a4ecc61a1b811272232e91af2ba6f9d58621d3de5886e66')
 
 prepare() {
-    cd "${srcdir}/${_pypi_package//-/_}-${_pypi_version}/" || exit
+	cd "${pkgname}-${pkgver}" || exit
 
-    sed -e 's|\(requires = \["uv_build\)[^"]*\("\]\)|\1\2|g' -i "./pyproject.toml"
+	cargo fetch --locked --target "${CARCH}-unknown-linux-gnu"
 }
 
 build() {
-    cd "${srcdir}/${_pypi_package//-/_}-${_pypi_version}/" || exit
+	cd "${pkgname}-${pkgver}" || exit
 
-    python -m build --wheel --no-isolation
+	export CARGO_TARGET_DIR=target
+	cargo build --frozen --release
+}
+
+check() {
+	cd "${pkgname}-${pkgver}" || exit
+
+	export CARGO_TARGET_DIR=target
+	cargo test --frozen --release
 }
 
 package() {
-    cd "${srcdir}/${_pypi_package//-/_}-${_pypi_version}/" || exit
+	cd "${pkgname}-${pkgver}" || exit
 
-    python -m installer --destdir="${pkgdir}" dist/*.whl
+	install -Dm755 "target/release/${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
 
-    install -Dm644 "README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+	install -Dm644 "README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 
-    install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+	install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
