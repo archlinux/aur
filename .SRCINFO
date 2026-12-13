@@ -1,0 +1,18 @@
+pkgbase = tempest-git
+	pkgdesc = A thunderstorm simulation in your terminal!
+	pkgver = r69.fcfa56e
+	pkgrel = 1
+	url = https://github.com/Feeeeddmmmeee/tempest
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	makedepends = cmake
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = notcurses
+	provides = tempest
+	source = git+https://github.com/Feeeeddmmmeee/tempest
+	sha256sums = SKIP
+
+pkgname = tempest-git
