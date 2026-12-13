@@ -1,6 +1,6 @@
 pkgbase = cratty-git
 	pkgdesc = Native GPU-rendered SSH client with an encrypted host vault (git version)
-	pkgver = 0.3.5.r0.g506dd31
+	pkgver = 0.3.6.r0.g15e7319
 	pkgrel = 1
 	url = https://github.com/auf-gg/cratty
 	arch = x86_64
