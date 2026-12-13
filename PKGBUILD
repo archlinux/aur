@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A terminal workspace for reviewing Git changes, browsing source, and exploring history"
 
-pkgver=0.1.16
+pkgver=0.1.17
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,7 +27,7 @@ depends=('git')
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
-sha256sums_x86_64=('b3fdbca61f8b5a4d83323bdaf567e9998dbdd673818a7943cf13a261b2e2d20c')
+sha256sums_x86_64=('bcd80824e1f414444e03603e3af21def4f84054ac65887c37a74a520d1d15f9a')
 
 
 case ${CARCH} in
