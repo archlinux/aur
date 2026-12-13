@@ -2,7 +2,7 @@
 # Contributor: aksel <aksel@akseltorgard.com>
 
 pkgname=aws-sam-cli-bin
-pkgver=1.174.1
+pkgver=1.175.0
 pkgrel=1
 pkgdesc="CLI tool to build, test, debug, and deploy Serverless applications using AWS SAM"
 arch=("x86_64")
@@ -12,7 +12,7 @@ optdepends=("docker")
 provides=("aws-sam-cli")
 conflicts=("aws-sam-cli")
 source=("aws-sam-cli-linux-$pkgver-x86_64.zip::https://github.com/aws/aws-sam-cli/releases/download/v$pkgver/aws-sam-cli-linux-x86_64.zip")
-sha256sums=("34e0117b933482f4df54667af67e47fc82b087b64392304b1481442ca6da1005")
+sha256sums=("395d589b626b7e499679bf7f388a25bf827478f8de4c476771eb4acaa013b819")
 
 _remove_pkgdir_from_link() {
   local current_target="$(readlink "$1")"
