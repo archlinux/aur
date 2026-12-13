@@ -1,0 +1,24 @@
+pkgbase = tarpi-bin
+	pkgdesc = Roleplay from the command line (character-card terminal chat client, pre-built binary)
+	pkgver = 0.10.2
+	pkgrel = 1
+	url = https://github.com/qxb3/tarpi
+	arch = x86_64
+	arch = aarch64
+	arch = armv7h
+	license = MIT
+	depends = glibc
+	depends = gcc-libs
+	provides = tarpi
+	conflicts = tarpi
+	options = !strip
+	source = LICENSE::https://github.com/qxb3/tarpi/raw/v0.10.2/LICENSE
+	sha256sums = 258e9e642861c1b29cda3340766a90177481ace23f47bf0b4e2960c90bc5d247
+	source_x86_64 = tarpi-0.10.2-x86_64::https://github.com/qxb3/tarpi/releases/download/v0.10.2/tarpi-x86_64-unknown-linux-gnu
+	sha256sums_x86_64 = e87fb4e53f06cfc09b7e18cc1ff897a3799cf3f95cf63565352c0368a2ec5ab9
+	source_aarch64 = tarpi-0.10.2-aarch64::https://github.com/qxb3/tarpi/releases/download/v0.10.2/tarpi-aarch64-unknown-linux-gnu
+	sha256sums_aarch64 = a3c535d9aaa22e741967e35504bd3e12d5f01c8bfcb79d4d1e16be1b2a47230d
+	source_armv7h = tarpi-0.10.2-armv7h::https://github.com/qxb3/tarpi/releases/download/v0.10.2/tarpi-armv7-unknown-linux-gnueabihf
+	sha256sums_armv7h = 5f15b8ca0ecd7895c7db9588d3eccf02a1c9fcd4ee2bafe0f252fceb574ec047
+
+pkgname = tarpi-bin
