@@ -1,6 +1,6 @@
 # Maintainer: Torleif Skår <torleif.skaar AT gmail DOT com>
 pkgname=klayout-pex
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc="Parasitic Extraction (PEX) tool for KLayout"
 arch=("any")
@@ -42,7 +42,7 @@ optdepends=(
 )
 options=()
 source=("${pkgname}::git+${_git_url}#tag=v${pkgver}")
-b2sums=('76361d7e799711bd069e23c55001a19492e9e6566b02d4988663691e2748ed73fb2d34ef0d8b830bf692e2757987452ba1020b2a1aa0e09e5dbd4126ee9d96fa')
+b2sums=('fdbcb707ce9cc799c7d89bc156adefa785d6a490fc4c13ab78c85960edf3d0b641da86ddc5748d42bb8c6c696146e136f0fab31f3e705e9d70fcdb450ebf7f30')
 
 build() {
 	cd ${pkgname}
@@ -101,12 +101,14 @@ check() {
 		"fastercap/execution_lifecycle_test.py"
 		"fastercap/numerical_report_test.py"
 		"fastercap/exported_surface_regression_test.py"
+		"fastercap/result_collection_test.py"
 		# Netlist
 		"netlist/coupling_test.py"
 		"netlist/grounding_test.py"
 		# KLayout
 		"klayout/pex25d_electrostatic_builder_test.py"
 		"klayout/physical_geometry_test.py"
+		"klayout/rex_core_test.py"
 		# Magic
 		"magic/magic_runner_test.py"
 		# RCX25
