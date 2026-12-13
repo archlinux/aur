@@ -4,6 +4,6 @@ post_install() {
 }
 
 post_upgrade() {
-	echo "==> vinput-daemon updated. Restart the service if running:"
-	echo "    systemctl --user restart vinput-daemon.service"
+	echo "==> vinput-daemon updated. Reload and restart the service if running:"
+	echo "    systemctl --user daemon-reload && systemctl --user restart vinput-daemon.service"
 }
