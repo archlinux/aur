@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Terminal Unicode Explorer"
 
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,10 +30,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[1]}.tar.gz")
-sha256sums=('edc0dc3cc28882f082f7d0d393fd6ef7eecde82dd286edc015c2c925b89ed8cc'
+sha256sums=('83f8563bc1edf6ea23d086b1996175a1bbf5ea5dd33de70e4f56e9076cb424ba'
             '3b607b61bbba8e9b3bd2528080993dc454268b7b3c185ae98d02057ac5ddcc3f')
-sha256sums_x86_64=('2caca604c4f64e9b7d0292daa4b4554fa017688076a7521f07de90a5e98fccd4')
-sha256sums_aarch64=('20d5c7539c9546d0ba3c53066caa1becd61aef09e62fdf749dbaa997b95b3d64')
+sha256sums_x86_64=('b77f86f3c8287ae19c5b63a9798237d24a18a50e2dacb22f9734bd45d8ceb1f2')
+sha256sums_aarch64=('e83b044f97913b5487e1f083305b5dd34a363e7a2fe42c1d1b7a7ee7b9626d9e')
 
 
 package() {
