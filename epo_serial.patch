@@ -1,0 +1,441 @@
+diff '--color=auto' -ruN crane_gps_watch/src/main.cpp crane_gps_watch.new/src/main.cpp
+--- crane_gps_watch/src/main.cpp	2026-12-13 19:15:27.508216044 +0100
++++ crane_gps_watch.new/src/main.cpp	2026-12-13 19:50:15.086907330 +0100
+@@ -73,12 +73,14 @@
+         std::string device_fn;
+         std::string output_fn;
+         std::string epo_fn;
++        std::string epo_dump_fn;
+         opterr = 0;
+         while (1) {
+             static struct option long_options[] = {
+                   {"help", no_argument, 0, 'h'},
+                   {"output", required_argument, 0, 'f'},
+                   {"epo", required_argument, 0, 'e'},
++                  {"dump-epo", required_argument, 0, 'D'},
+                   {"clear", no_argument, 0, 'c'},
+                   {"device", required_argument, 0, 'd'},
+                   {"from_image", required_argument, 0, 'i'},
+@@ -129,6 +131,9 @@
+               case 'e':
+                 epo_fn = optarg;
+                 break;
++              case 'D':
++                epo_dump_fn = optarg;
++                break;
+               case 's':
+                 if (!output_fn.empty()) {
+                     throw std::runtime_error("cannot use --output and --split at the same time");
+@@ -213,6 +218,12 @@
+             std::cerr << "downloading EPO data: done" << std::endl;
+         }
+ 
++        if (! epo_dump_fn.empty() ) {
++            std::cerr << "dumping EPO flash" << std::endl;
++            watch.dumpEPO(epo_dump_fn);
++            std::cerr << "dumping EPO flash: done" << std::endl;
++        }
++
+         return 0;
+ 
+     }
+diff '--color=auto' -ruN crane_gps_watch/src/Watch.cpp crane_gps_watch.new/src/Watch.cpp
+--- crane_gps_watch/src/Watch.cpp	2026-12-13 19:15:27.507216042 +0100
++++ crane_gps_watch.new/src/Watch.cpp	2026-12-13 19:50:15.085311436 +0100
+@@ -80,119 +80,304 @@
+ }
+ 
+ void Watch::downloadEPO(const std::string& epo_fn) {
++    // MediaTek EPO-II support for current EPO.DAT files.
+     //
+-    // ftp://ftp.leadtek.com/gps/9023/G-monitor%203.26/User%20Manual/EPO%20Format%20and%20Protocol/LEADTEK%20EPO%20Format%20and%20Protocol%20Reference%20Manual%20V1.0.pdf
++    // EPO-II:
++    //   32 satellite records per 6-hour set
++    //   72 bytes per satellite record
++    //   2304 bytes per set
+     //
+-    // XXX not very trustworthy!
+-    // there are probably bugs in here.
+-    std::ifstream epo;
+-    epo.open(epo_fn, std::ios_base::in | std::ios_base::binary);
+-    if (! epo.good()) {
++    // Stored MTK packet:
++    //   04 24 e3 00 d2 02 <seq_lo> <seq_hi>
++    //   2 * 72 bytes EPO-II data
++    //   72 bytes zero padding
++    //   XOR checksum
++    //   0d 0a
++    //
++    // Watch EPO area: blocks 0xe6..0xf3 = 57344 bytes.
++    // 15 complete sets fit: 240 data frames + one terminator.
++
++    const size_t epo_set_size = 2304;
++    const size_t sat_size = 72;
++    const size_t sats_per_set = 32;
++    const size_t sats_per_frame = 2;
++    const size_t frames_per_set = sats_per_set / sats_per_frame;
++    const size_t frame_size = 227;
++    const size_t max_sets = 15;
++    const time_t gps_epoch_offset = 315964786;
++
++    std::ifstream epo(epo_fn.c_str(), std::ios_base::in | std::ios_base::binary);
++    if (!epo.good()) {
+         throw std::runtime_error("Failed to open EPO file");
+     }
+ 
+-    struct tm epo_eol;
+-    std::list<std::vector<char> > epo_entries;
+-    const size_t epo_entry_size = 0x3c;
+-    std::vector<char> epo_entry(epo_entry_size, 0x00);
++    epo.seekg(0, std::ios_base::end);
++    std::streamoff file_size_off = epo.tellg();
++    epo.seekg(0, std::ios_base::beg);
++
++    if (file_size_off <= 0 ||
++        (static_cast<size_t>(file_size_off) % epo_set_size) != 0) {
++        throw std::runtime_error(
++            "Failed to parse EPO-II file: size is not a multiple of 2304 bytes");
++    }
++
++    const size_t total_sets =
++        static_cast<size_t>(file_size_off) / epo_set_size;
++
++    if (total_sets < max_sets) {
++        throw std::runtime_error(
++            "Failed to parse EPO-II file: fewer than 15 complete sets");
++    }
++
++    // EPO-II records in one set repeat the same 3-byte GPS-hour value.
++    unsigned char probe[75];
++    epo.read(reinterpret_cast<char*>(probe), sizeof(probe));
++    if (!epo ||
++        probe[0] != probe[72] ||
++        probe[1] != probe[73] ||
++        probe[2] != probe[74]) {
++        throw std::runtime_error(
++            "Input does not look like a MediaTek EPO-II file");
++    }
++
++    time_t now = ::time(NULL);
++    size_t selected_set = 0;
++    bool found_current = false;
++
++    for (size_t s = 0; s < total_sets; ++s) {
++        unsigned char h[3];
++
++        epo.clear();
++        epo.seekg(static_cast<std::streamoff>(s * epo_set_size),
++                  std::ios_base::beg);
++        epo.read(reinterpret_cast<char*>(h), 3);
++        if (!epo) {
++            throw std::runtime_error(
++                "Failed while scanning EPO-II timestamps");
++        }
+ 
+-    // parse epo file
+-    while ( epo.read(&epo_entry[0], epo_entry_size)) {
+-        epo_entries.push_back(epo_entry);
++        const unsigned gps_hours =
++            static_cast<unsigned>(h[0]) |
++            (static_cast<unsigned>(h[1]) << 8) |
++            (static_cast<unsigned>(h[2]) << 16);
++
++        const time_t set_start =
++            gps_epoch_offset + static_cast<time_t>(gps_hours) * 3600;
++
++        if ((now >= set_start && now < set_start + 6 * 3600) ||
++            now < set_start) {
++            selected_set = s;
++            found_current = true;
++            break;
++        }
++    }
++
++    if (!found_current) {
++        selected_set = total_sets - max_sets;
+     }
+ 
+-    // only support MTK7d.EPO .. .7 days a 4 records a 32 entries
+-    if (epo_entries.size() != 896) {
+-        throw std::runtime_error("Failed to parse EPO file, wrong number of entries.");
++    if (selected_set + max_sets > total_sets) {
++        selected_set = total_sets - max_sets;
+     }
+ 
++    unsigned char start_h[3];
++    unsigned char end_h[3];
+ 
+-    // just a guess: the first three bytes of the entry 
+-    // contain the number of hours since the first GPS epoch, 
+-    // which started 06.jan.1980.
+-    int hours = (unsigned char)epo_entry[0] + ( ((unsigned char)epo_entry[1]) << 8) + ( ((unsigned char)epo_entry[2]) << 16);
++    epo.clear();
++    epo.seekg(static_cast<std::streamoff>(selected_set * epo_set_size),
++              std::ios_base::beg);
++    epo.read(reinterpret_cast<char*>(start_h), 3);
++
++    epo.seekg(static_cast<std::streamoff>(
++                  (selected_set + max_sets - 1) * epo_set_size),
++              std::ios_base::beg);
++    epo.read(reinterpret_cast<char*>(end_h), 3);
++
++    if (!epo) {
++        throw std::runtime_error(
++            "Failed to read selected EPO-II timestamps");
++    }
++
++    const unsigned start_hours =
++        static_cast<unsigned>(start_h[0]) |
++        (static_cast<unsigned>(start_h[1]) << 8) |
++        (static_cast<unsigned>(start_h[2]) << 16);
++
++    const unsigned last_hours =
++        static_cast<unsigned>(end_h[0]) |
++        (static_cast<unsigned>(end_h[1]) << 8) |
++        (static_cast<unsigned>(end_h[2]) << 16);
+ 
+-    epo_eol.tm_sec =  epo_eol.tm_min = 0;
+-    epo_eol.tm_hour = hours;
+-    epo_eol.tm_mday = 6;
+-    epo_eol.tm_mon = 0;
+-    epo_eol.tm_year = 80;
+-    epo_eol.tm_wday = epo_eol.tm_yday = epo_eol.tm_isdst = 0;
+-    ::mktime(&epo_eol);
++    const time_t epo_start =
++        gps_epoch_offset + static_cast<time_t>(start_hours) * 3600;
+ 
+-    std::cout << "EPO data valid until " << asctime(&epo_eol) << std::endl;
++    const time_t epo_end =
++        gps_epoch_offset + static_cast<time_t>(last_hours + 6) * 3600;
+ 
++    struct tm epo_eol;
++    struct tm* epo_eol_p = ::gmtime(&epo_end);
++    if (!epo_eol_p) {
++        throw std::runtime_error(
++            "Failed to calculate EPO-II expiry time");
++    }
++    epo_eol = *epo_eol_p;
+ 
+-    std::fill(epo_entry.begin(), epo_entry.end(), 0);
+-    epo_entries.push_back(epo_entry);
+-    epo_entries.push_back(epo_entry);
+-    epo_entries.push_back(epo_entry);
+-    epo_entries.push_back(epo_entry);
++    std::cout << "EPO-II file contains " << total_sets
++              << " sets; using sets "
++              << (selected_set + 1) << ".."
++              << (selected_set + max_sets) << std::endl;
++
++    struct tm* start_tm = ::gmtime(&epo_start);
++    if (start_tm) {
++        std::cout << "EPO-II valid from " << asctime(start_tm);
++    }
++    std::cout << "EPO-II valid until " << asctime(&epo_eol);
+ 
+     WatchMemoryBlock mb(0xe6, 1 + 0xf3 - 0xe6);
++    std::fill(mb.memory.begin(), mb.memory.end(), 0x00);
+ 
+     WatchMemoryBlock::mem_it_t it = mb.memory.begin();
++    WatchMemoryBlock::mem_it_t metadata_begin = mb.memory.end() - 44;
+ 
+-    int idx = 0;
+-    while (epo_entries.size()) {
+-
+-        WatchMemoryBlock::mem_it_t cs_begin;
++    epo.clear();
++    epo.seekg(static_cast<std::streamoff>(selected_set * epo_set_size),
++              std::ios_base::beg);
++
++    unsigned seq = 0;
++    std::vector<unsigned char> real_data(sat_size * sats_per_frame);
++
++    for (size_t set = 0; set < max_sets; ++set) {
++        for (size_t frame = 0; frame < frames_per_set; ++frame) {
++            if ((metadata_begin - it) <
++                static_cast<ptrdiff_t>(frame_size)) {
++                throw std::runtime_error(
++                    "EPO-II frames do not fit in watch memory");
++            }
+ 
+-        // leader:
+-        *it++ = 0x04; *it++ = 0x24; *it++ = 0xbf; *it++ = 0x00;
++            WatchMemoryBlock::mem_it_t frame_begin = it;
+ 
+-        cs_begin = it;
++            *it++ = 0x04;
++            *it++ = 0x24;
++            *it++ = 0xe3;
++            *it++ = 0x00;
++            *it++ = 0xd2;
++            *it++ = 0x02;
++            *it++ = seq & 0xff;
++            *it++ = (seq >> 8) & 0xff;
++
++            epo.read(reinterpret_cast<char*>(&real_data[0]),
++                     real_data.size());
++
++            if (!epo) {
++                throw std::runtime_error(
++                    "Unexpected end of EPO-II file");
++            }
+ 
+-        // data begin:
+-        *it++ = 0xd2; *it++ = 0x02;
++            for (size_t i = 0; i < real_data.size(); ++i) {
++                *it++ = real_data[i];
++            }
+ 
+-        // index: 0xffff if last entry, else index
+-        if (epo_entries.size() == 3) {
+-            *it++ = 0xff; *it++ = 0xff;
+-        }
+-        else {
+-            *it++ = idx; *it++ = idx >> 8;
+-        }
++            for (size_t i = 0; i < sat_size; ++i) {
++                *it++ = 0x00;
++            }
+ 
+-        // copy 3 epo entries to the output
+-        for (int i = 0; i < 3; i++) {
+-            for (auto v: epo_entries.front()) {
+-                *it++ = v;
++            unsigned char cs = 0;
++            WatchMemoryBlock::mem_it_t cs_it = frame_begin + 2;
++            while (cs_it < it) {
++                cs ^= *cs_it++;
+             }
+-            epo_entries.pop_front();
+-        }
+ 
+-        char cs = 0;
+-        while (cs_begin < it) {
+-            cs ^= *cs_begin++;
++            *it++ = cs;
++            *it++ = 0x0d;
++            *it++ = 0x0a;
++
++            ++seq;
+         }
++    }
+ 
+-        // trailer: checksum + \r\n
+-        *it++ = cs; *it++ = 0x0d; *it++ = 0x0a;
++    if ((metadata_begin - it) <
++        static_cast<ptrdiff_t>(frame_size)) {
++        throw std::runtime_error(
++            "EPO-II terminator does not fit in watch memory");
+     }
+ 
+-    // some unknown data... most of it seems constant
+-    *it++ = 0x2C; *it++ = 0x01; *it++ = 0x00; *it++ = 0x00;
+-    *it++ = 0x00; *it++ = 0x00; *it++ = 0x00; *it++ = 0x00;
+-    *it++ = 0x0D; *it++ = 0x00; *it++ = 0x00; *it++ = 0x00;
+-    *it++ = 0xF3; *it++ = 0x00; *it++ = 0x00; *it++ = 0x00;
+-    *it++ = 0x00; *it++ = 0x00; *it++ = 0x00; *it++ = 0x00;
+-    *it++ = 0xB0; *it++ = 0xEE; 
+-    *it++ = 0x2E; // observed: not constant
++    WatchMemoryBlock::mem_it_t term_begin = it;
++
++    *it++ = 0x04;
++    *it++ = 0x24;
++    *it++ = 0xe3;
++    *it++ = 0x00;
++    *it++ = 0xd2;
+     *it++ = 0x02;
+-    *it++ = 0xDC; // observed: not constant
+-    *it++ = 0xAE; *it++ = 0x57; *it++ = 0x00;
+-    *it++ = 0x00; *it++ = 0x00; *it++ = 0x00; *it++ = 0x00;
+-    *it++ = 0x01; *it++ = 0x00; *it++ = 0x00; *it++ = 0x00;
+-    *it++ = 0x00; *it++ = 0x00; *it++ = 0x00; *it++ = 0x00;
+-    *it++ = 0x00; *it++ = 0x00; *it++ = 0x00; *it++ = 0x00;
+-
+-    // download data
+-    writeBlock(mb);
+-
+-    // update "valid through" of agps data.
+-    // i think this value is only for display purposes (menu..gps..agps..expiry).
+-    device->setEpoEol(epo_eol.tm_year - 100, epo_eol.tm_mon + 1, epo_eol.tm_mday);
++    *it++ = 0xff;
++    *it++ = 0xff;
++
++    while ((it - term_begin) <
++           static_cast<ptrdiff_t>(frame_size - 3)) {
++        *it++ = 0x00;
++    }
++
++    unsigned char term_cs = 0;
++    WatchMemoryBlock::mem_it_t term_cs_it = term_begin + 2;
++    while (term_cs_it < it) {
++        term_cs ^= *term_cs_it++;
++    }
++
++    *it++ = term_cs;
++    *it++ = 0x0d;
++    *it++ = 0x0a;
++
++    static const unsigned char metadata[44] = {
++        0x2C,0x01,0x00,0x00, 0x00,0x00,0x00,0x00,
++        0x0D,0x00,0x00,0x00, 0xF3,0x00,0x00,0x00,
++        0x00,0x00,0x00,0x00, 0xB0,0xEE,0x2E,0x02,
++        0xDC,0xAE,0x57,0x00, 0x00,0x00,0x00,0x00,
++        0x01,0x00,0x00,0x00, 0x00,0x00,0x00,0x00,
++        0x00,0x00,0x00,0x00
++    };
++
++    std::copy(metadata, metadata + sizeof(metadata), metadata_begin);
++
++    std::cout << "Generated " << seq
++              << " EPO-II data frames + terminator; "
++              << (metadata_begin - it)
++              << " bytes unused before metadata"
++              << std::endl;
++
++writeBlock(mb);
++
++std::cout << "EPO-II flash write completed successfully." << std::endl;
++
++// Some firmware variants do not acknowledge this command.
++// It only appears to update the menu-displayed AGPS expiry date.
++// device->setEpoEol(epo_eol.tm_year - 100,
++//                   epo_eol.tm_mon + 1,
++//                   epo_eol.tm_mday);
++}
++
++
++
++
++void Watch::dumpEPO(const std::string& output_fn) {
++    WatchMemoryBlock mb(0xe6, 1 + 0xf3 - 0xe6);
++    readBlock(mb);
++
++    std::ofstream out(output_fn.c_str(),
++                      std::ios_base::out | std::ios_base::binary | std::ios_base::trunc);
++    if (!out.good()) {
++        throw std::runtime_error("Failed to open EPO dump output file");
++    }
++
++    out.write(reinterpret_cast<const char*>(&mb.memory[0]),
++              static_cast<std::streamsize>(mb.memory.size()));
++    if (!out.good()) {
++        throw std::runtime_error("Failed while writing EPO dump");
++    }
++
++    out.close();
++    std::cout << "Dumped EPO flash blocks 0xe6..0xf3 to "
++              << output_fn << " (" << mb.memory.size() << " bytes)"
++              << std::endl;
+ }
+ 
+ 
+diff '--color=auto' -ruN crane_gps_watch/src/Watch.hpp crane_gps_watch.new/src/Watch.hpp
+--- crane_gps_watch/src/Watch.hpp	2026-12-13 19:15:27.508216044 +0100
++++ crane_gps_watch.new/src/Watch.hpp	2026-12-13 19:50:15.084338784 +0100
+@@ -23,6 +23,7 @@
+     void parse();
+     void clearWorkouts();
+     void downloadEPO(const std::string& epo_fn);
++    void dumpEPO(const std::string& output_fn);
+   private:
+ 
+     void parseGpsEle(GpsEle& l, WatchMemoryBlock::mem_it_t it);
