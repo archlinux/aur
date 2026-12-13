@@ -1,6 +1,6 @@
 pkgbase = pig
 	pkgdesc = Pi coding agent ported to Go
-	pkgver = 0.9.0
+	pkgver = 0.9.5
 	pkgrel = 1
 	url = https://github.com/MichaelKinsy/PiG
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = pig
 	optdepends = xdg-utils: open browser links
 	options = !strip
 	options = !emptydirs
-	source = pig-0.9.0-source.tar.gz::https://github.com/MichaelKinsy/PiG/releases/download/v0.9.0/pig-0.9.0-source.tar.gz
-	sha256sums = bb430f5258841cd5445a6592ec98f869c11c15a1b329c6a91ed905f316f5fa3e
+	source = pig-0.9.5-source.tar.gz::https://github.com/MichaelKinsy/PiG/releases/download/v0.9.5/pig-0.9.5-source.tar.gz
+	sha256sums = 2c70fb7870cdd7591923e11e759fbb400ece783951b34ce9fabde98906afbcb3
 
 pkgname = pig
