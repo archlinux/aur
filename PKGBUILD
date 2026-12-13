@@ -1,8 +1,8 @@
 # Maintainer: kinker31 <dp223171@gmail.com>
 #Thanks for lettin' me borrow some of your code, Mike Cuche <mike@cuche.cc>
 pkgname=nyan-doom-git
-pkgver=r10575.2d3ef59b1
-pkgrel=2
+pkgver=r12044.039bdddd5
+pkgrel=1
 pkgdesc="A cuddly fork of DSDA, with an emphasis on innovative and QoL features. (Git Version)"
 arch=('x86_64')
 url="https://github.com/andrikpowell/nyan-doom"
@@ -24,7 +24,7 @@ build() {
 		-DCMAKE_INSTALL_PREFIX=/usr
 		-DCMAKE_BUILD_TYPE=Release
 	)
-	cd "${srcdir}/nyan-doom-${pkgver}/prboom2"  
+	cd "${srcdir}/nyan-doom/prboom2"  
 	if [[ -f /usr/include/discord_rpc.h ]]; then
 		_cmake_opts+=(-DWITH_DISCORD_RPC=ON)
 	else

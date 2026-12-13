@@ -1,7 +1,7 @@
 pkgbase = nyan-doom-git
 	pkgdesc = A cuddly fork of DSDA, with an emphasis on innovative and QoL features. (Git Version)
-	pkgver = r10575.2d3ef59b1
-	pkgrel = 2
+	pkgver = r12044.039bdddd5
+	pkgrel = 1
 	url = https://github.com/andrikpowell/nyan-doom
 	arch = x86_64
 	license = GPL2
