@@ -1,0 +1,18 @@
+pkgbase = cockpit-zfs-manager-fonts
+	pkgdesc = Restore the fonts cockpit-zfs-manager uses but cockpit itself dropped as of 277-1.
+	pkgver = 1
+	pkgrel = 1
+	url = https://github.com/45Drives/cockpit-zfs-manager/issue/15
+	arch = any
+	license = LGPL-3.0-or-later
+	depends = cockpit
+	source = https://scripts.45drives.com/cockpit_font_fix/fonts/fontawesome.woff
+	source = https://scripts.45drives.com/cockpit_font_fix/fonts/glyphicons.woff
+	source = https://scripts.45drives.com/cockpit_font_fix/fonts/patternfly.woff
+	source = https://scripts.45drives.com/cockpit_font_fix/fonts/OpenSans-Semibold-webfont.woff
+	sha256sums = ba0c59deb5450f5cb41b3f93609ee2d0d995415877ddfa223e8a8a7533474f07
+	sha256sums = a26394f7ede100ca118eff2eda08596275a9839b959c226e15439557a5a80742
+	sha256sums = f4999ea5946bdc04c761b4c0a69629ca36ce303b9ce757ab65e6588264baeca2
+	sha256sums = ab823b2f6201651b4f8d0fc7afa16f0808ff92a96bd5a73273239151bf0e10d0
+
+pkgname = cockpit-zfs-manager-fonts
