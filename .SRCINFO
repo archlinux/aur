@@ -1,6 +1,6 @@
 pkgbase = r-mirt
 	pkgdesc = Multidimensional Item Response Theory
-	pkgver = 1.48
+	pkgver = 1.49
 	pkgrel = 1
 	url = https://cran.r-project.org/package=mirt
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = r-mirt
 	optdepends = r-plink
 	optdepends = r-mirtCAT
 	optdepends = r-testthat
-	source = https://cran.r-project.org/src/contrib/mirt_1.48.tar.gz
-	sha256sums = 748dc043825630b302eabc483ec8a718de4552ccf53c21c1d6bad8cf0fcb0d28
+	source = https://cran.r-project.org/src/contrib/mirt_1.49.tar.gz
+	sha256sums = 1687d7b4fb5d239f6ebe126dcefb460766c10d212808ebd8b281798c25d6e78e
 
 pkgname = r-mirt
