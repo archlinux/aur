@@ -1,7 +1,7 @@
 # Maintainer: xifan <xifan2333@gmail.com>
 pkgname=fcitx5-vinput-lite-bin
 _pkgname=fcitx5-vinput-lite
-pkgver=3.0.0
+pkgver=3.0.1
 pkgrel=1
 pkgdesc="Voice input addon for Fcitx5, built without local ASR (binary release)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ conflicts=('fcitx5-vinput' 'fcitx5-vinput-bin' 'ibus-vinput' 'ibus-vinput-bin' '
 options=(!strip)
 install="${pkgname}.install"
 source_x86_64=("${_pkgname}-${pkgver}-1-x86_64.pkg.tar.zst::https://github.com/vinput-universe/vinput/releases/download/v${pkgver}/${_pkgname}-${pkgver}-1-x86_64.pkg.tar.zst")
-sha256sums_x86_64=('9535866fdc4782d665033fe37e2ed383345d9cb87e4dd79fdbb3e6c79a0c65a9')
+sha256sums_x86_64=('99d8d78d7b204c52250ae3d0e58557e68c5564e94f04754e9d42672b7d8672a0')
 
 package() {
 	cd "${srcdir}"
