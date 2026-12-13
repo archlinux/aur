@@ -1,6 +1,6 @@
 pkgbase = vulpi-bin
 	pkgdesc = Cross-platform desktop application framework CLI written in V (prebuilt binary)
-	pkgver = 0.16.0
+	pkgver = 0.16.1
 	pkgrel = 1
 	url = https://vulpi-apps.github.io/
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = vulpi-bin
 	optdepends = gtk3: GTK 3 windowing toolkit for Vulpi desktop apps
 	provides = vulpi
 	conflicts = vulpi
-	source_x86_64 = vulpi-cli-v0.16.0-linux-x86_64.tar.gz::https://github.com/vulpi-apps/vulpi/releases/download/v0.16.0/vulpi-cli-v0.16.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 8d1f4e6290a63524f780e823375375a7a167b7ec53ec467533d79a4de7d8b5cf
-	source_aarch64 = vulpi-cli-v0.16.0-linux-arm64.tar.gz::https://github.com/vulpi-apps/vulpi/releases/download/v0.16.0/vulpi-cli-v0.16.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = 407c78aebfd5bc0bbe9742b1a6bb2d34f985d63f91a1f297fed3d99f6fb369cb
+	source_x86_64 = vulpi-cli-v0.16.1-linux-x86_64.tar.gz::https://github.com/vulpi-apps/vulpi/releases/download/v0.16.1/vulpi-cli-v0.16.1-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 640b0772e704c3a67b8a22dad321b3e6e0e867b5c9aa0697da0557700f51b219
+	source_aarch64 = vulpi-cli-v0.16.1-linux-arm64.tar.gz::https://github.com/vulpi-apps/vulpi/releases/download/v0.16.1/vulpi-cli-v0.16.1-linux-arm64.tar.gz
+	sha256sums_aarch64 = c96ff92846715001ee9dc50c231a72550f126430f931c5c0f0c5d21fa6f52378
 
 pkgname = vulpi-bin
