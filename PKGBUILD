@@ -1,12 +1,13 @@
 # Maintainer: Praneeth Ashok Kumar <praneethashok14@gmail.com>
 pkgname=nexus-hub
 _pkgname=nexus
-pkgver=1.0.2
+pkgver=1.1.0
 pkgrel=1
-pkgdesc="Productivity hub for KDE Plasma: AI chat with tools, a top-of-screen notch with shelf, system monitor, clipboard history and automation"
+pkgdesc="Productivity hub for KDE Plasma: AI chat with tools, a top-of-screen notch with shelf, LocalSend and AirDrop file sharing, system monitor, clipboard history and automation"
 arch=('x86_64')
 url="https://github.com/praneethashok14/nexus-hub"
-license=('MIT')
+# NEXUS is MIT; the small AirDrop helper script is GPL-3.0-or-later (it imports OpenDrop).
+license=('MIT' 'GPL-3.0-or-later')
 depends=('webkit2gtk-4.1' 'gtk3' 'gtk-layer-shell' 'libayatana-appindicator' 'dbus' 'xdg-utils' 'hicolor-icon-theme' 'gcc-libs' 'glibc')
 makedepends=('git' 'cargo' 'npm')
 optdepends=('kwallet: store API keys in KDE Wallet (or any Secret Service provider)'
@@ -19,7 +20,9 @@ optdepends=('kwallet: store API keys in KDE Wallet (or any Secret Service provid
             'kinfocenter: system information quick action'
             'pacman-contrib: count waiting updates in the Arch tools extension'
             'pciutils: show GPU model names'
-            'nvidia-utils: live NVIDIA GPU stats')
+            'nvidia-utils: live NVIDIA GPU stats'
+            'python: AirDrop in NEXUS Drop (with OpenDrop 0.16+ and OWL, see the README)'
+            'iw: check whether the Wi-Fi card can do AirDrop (monitor mode)')
 
 options=('!lto')
 source=("$_pkgname::git+$url.git#tag=v$pkgver")
@@ -60,5 +63,8 @@ package() {
   for ext in extensions/*/; do
     install -Dm644 "$ext/manifest.json" "$pkgdir/usr/share/nexus/extensions/$(basename "$ext")/manifest.json"
   done
+  # NEXUS Drop: Dolphin's "Send with NEXUS Drop" and the AirDrop helper (GPL-3.0-or-later)
+  install -Dm644 data/io.github.praneethashok14.nexus-drop.desktop "$pkgdir/usr/share/kio/servicemenus/io.github.praneethashok14.nexus-drop.desktop"
+  install -Dm755 data/drop/nexus-airdrop-bridge.py "$pkgdir/usr/share/nexus/drop/nexus-airdrop-bridge.py"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

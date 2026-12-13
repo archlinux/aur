@@ -1,10 +1,11 @@
 pkgbase = nexus-hub
-	pkgdesc = Productivity hub for KDE Plasma: AI chat with tools, a top-of-screen notch with shelf, system monitor, clipboard history and automation
-	pkgver = 1.0.2
+	pkgdesc = Productivity hub for KDE Plasma: AI chat with tools, a top-of-screen notch with shelf, LocalSend and AirDrop file sharing, system monitor, clipboard history and automation
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/praneethashok14/nexus-hub
 	arch = x86_64
 	license = MIT
+	license = GPL-3.0-or-later
 	makedepends = git
 	makedepends = cargo
 	makedepends = npm
@@ -28,8 +29,10 @@ pkgbase = nexus-hub
 	optdepends = pacman-contrib: count waiting updates in the Arch tools extension
 	optdepends = pciutils: show GPU model names
 	optdepends = nvidia-utils: live NVIDIA GPU stats
+	optdepends = python: AirDrop in NEXUS Drop (with OpenDrop 0.16+ and OWL, see the README)
+	optdepends = iw: check whether the Wi-Fi card can do AirDrop (monitor mode)
 	options = !lto
-	source = nexus::git+https://github.com/praneethashok14/nexus-hub.git#tag=v1.0.2
+	source = nexus::git+https://github.com/praneethashok14/nexus-hub.git#tag=v1.1.0
 	sha256sums = SKIP
 
 pkgname = nexus-hub
