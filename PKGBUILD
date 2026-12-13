@@ -1,10 +1,10 @@
-# Maintainer: LucipurrsDad <https://github.com/LucipurrsDad>
+# Maintainer: TheAssFoundation <https://github.com/TheAssFoundation>
 pkgname=asscode
 pkgver=1.0.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Coding-agent workspace: Claude, Codex and Ollama work through governed, sandboxed tools in your folders"
 arch=('x86_64')
-url="https://github.com/LucipurrsDad/asscode"
+url="https://github.com/TheAssFoundation/asscode"
 license=('GPL-3.0-or-later')
 # bubblewrap (the sandbox) and git (.git protection checks, job reviews) are run, not linked: namcap cannot see them.
 depends=('gtk4' 'glib2' 'graphene' 'wayland' 'sqlite' 'libgcc' 'glibc' 'bash' 'bubblewrap' 'git' 'hicolor-icon-theme')
