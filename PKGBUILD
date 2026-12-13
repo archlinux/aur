@@ -1,8 +1,8 @@
-# Maintainer: dalmatheo <aur@dalmatheo.dev>
+# Maintainer: sprobie <sprobie1@gmail.com>
 
 pkgname=creamlinux-installer-bin
-pkgver=1.5.6
-pkgrel=3
+pkgver=1.8.0
+pkgrel=1
 pkgdesc="CreamLinux is a GUI application for Linux that simplifies the management of DLC IDs in Steam games. It provides a user-friendly interface to install and configure CreamAPI (for native Linux games) and SmokeAPI (for Windows games running through Proton)."
 arch=('x86_64')
 url="https://github.com/Novattz/creamlinux-installer"
@@ -28,7 +28,7 @@ conflicts=("creamlinux")
 # !debug is used because this is a pre-compiled binary; we cannot generate debug symbols.
 options=('!debug')
 
-sha256sums=('878b4dda10e3168b2457738352829c3238bb1151f0e87120ca0037cd187cefc8'
+sha256sums=('0cdbbcc997b5ad700123b07f5d967751f7900eb3f9f7f32e74b92e041480db10'
             '3acdaff189f797ae7b160a1e1d32081ba141599afc5a4210eba78ff182003977')
 
 source=(
