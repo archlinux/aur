@@ -12,7 +12,7 @@
 pkgname=python-prometheus-fastapi-instrumentator-bin
 _name=prometheus_fastapi_instrumentator
 pkgver=8.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc='A configurable and modular Prometheus Instrumentator for your FastAPI (prebuilt PyPI wheel)'
 arch=('any')
 url='https://github.com/trallnag/prometheus-fastapi-instrumentator'
@@ -28,7 +28,7 @@ provides=("python-prometheus-fastapi-instrumentator=$pkgver")
 conflicts=('python-prometheus-fastapi-instrumentator')
 replaces=('python-prometheus-fastapi-instrumentator')
 makedepends=('python-installer')
-source=("${_name}-${pkgver}-py3-none-any.whl::https://files.pythonhosted.org/packages/2d/8d/6a099b319a1a78757ff4dba153c68cc67a4059a81dc2b1adb37e3af418f0/prometheus_fastapi_instrumentator-8.1.1-py3-none-any.whl")
+source=("${_name}-8.1.1-py3-none-any.whl::https://files.pythonhosted.org/packages/2d/8d/6a099b319a1a78757ff4dba153c68cc67a4059a81dc2b1adb37e3af418f0/prometheus_fastapi_instrumentator-8.1.1-py3-none-any.whl")
 sha512sums=('10a93b52f80398ea1dac331c03c67ef094de55b31e84f33aaee04133cc3ccfe50c145b709016f46cd81d18607d7fec21dad896f2a99617ce5305373e5ad79a4d')
 
 package() {

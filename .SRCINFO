@@ -1,7 +1,7 @@
 pkgbase = python-prometheus-fastapi-instrumentator-bin
 	pkgdesc = A configurable and modular Prometheus Instrumentator for your FastAPI (prebuilt PyPI wheel)
 	pkgver = 8.1.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/trallnag/prometheus-fastapi-instrumentator
 	arch = any
 	license = ISC
