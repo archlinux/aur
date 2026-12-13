@@ -1,4 +1,5 @@
-# Maintainer: hiyuki2578 <tomoka319 at gmail dot com>
+# Maintainer: agony <27015 at riseup dot net>
+# Contributor: hiyuki2578 <tomoka319 at gmail dot com>
 # Contributor: Galen Sampson <galen.sampson at gmail dot com>
 # Contributor: David Roheim <david dot roheim at gmail dot com>
 
