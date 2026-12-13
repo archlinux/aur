@@ -2,8 +2,8 @@
 # Contributor : Mikhail Velichko  <efklid@gmail.com>
 
 pkgname=r7-office
-pkgver=2025.3.1
-pkgrel=12
+pkgver=2026.3.1
+pkgrel=13
 pkgdesc='An enterprise office suite that combines text, spreadsheet and presentation editors'
 arch=('x86_64')
 url='https://r7-office.ru/'
@@ -24,15 +24,15 @@ conflicts=('r7-office')
 
 options=('!strip' '!emptydirs')
 
-source=("r7-office_2025.3.1-923~stretch_amd64.deb"::"https://download.r7-office.ru/debian/r7-office_2025.3.1-923~stretch_amd64.deb")
+source=("r7-office_2026.3.1-3993~stretch_amd64.deb"::"https://download.r7-office.ru/debian/r7-office_2026.3.1-3993~stretch_amd64.deb")
 
-noextract=("https://download.r7-office.ru/debian/r7-office_2025.3.1-923~stretch_amd64.deb")
+noextract=("https://download.r7-office.ru/debian/r7-office_2026.3.1-3993~stretch_amd64.deb")
 
-sha256sums=('403b00fed685c8d59aa773cee9177993cdb9133b7ee62c3e1d4ed64a71f0d587')
+sha256sums=('953c61c78a13bc728247458b2395f0c14a8fe592fceb0c393033b89697a65877')
 
 prepare() {
     mkdir -p "r7-office-${pkgver}"
-    bsdtar -xf "${srcdir}/r7-office_2025.3.1-923~stretch_amd64.deb" -C "r7-office-${pkgver}"
+    bsdtar -xf "${srcdir}/r7-office_2026.3.1-3993~stretch_amd64.deb" -C "r7-office-${pkgver}"
 }
 
 package() {

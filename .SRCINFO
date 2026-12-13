@@ -1,7 +1,7 @@
 pkgbase = r7-office
 	pkgdesc = An enterprise office suite that combines text, spreadsheet and presentation editors
-	pkgver = 2025.3.1
-	pkgrel = 12
+	pkgver = 2026.3.1
+	pkgrel = 13
 	url = https://r7-office.ru/
 	arch = x86_64
 	license = custom:JSC R7
@@ -25,12 +25,12 @@ pkgbase = r7-office
 	optdepends = libreoffice: for OpenSymbol fonts
 	optdepends = otf-takao: for japanese Takao fonts
 	optdepends = ttf-ms-fonts: for Microsoft fonts
-	provides = r7-office_2025.3.1-923~stretch_amd64.deb
-	conflicts = r7-office_2025.3.1-923~stretch_amd64.deb
-	noextract = r7-office_2025.3.1-923~stretch_amd64.deb
+	provides = r7-office
+	conflicts = r7-office
+	noextract = https://download.r7-office.ru/debian/r7-office_2026.3.1-3993~stretch_amd64.deb
 	options = !strip
 	options = !emptydirs
-	source = https://download.r7-office.ru/debian/r7-office_2025.3.1-923~stretch_amd64.deb
-	sha256sums = 403b00fed685c8d59aa773cee9177993cdb9133b7ee62c3e1d4ed64a71f0d587
+	source = r7-office_2026.3.1-3993~stretch_amd64.deb::https://download.r7-office.ru/debian/r7-office_2026.3.1-3993~stretch_amd64.deb
+	sha256sums = 953c61c78a13bc728247458b2395f0c14a8fe592fceb0c393033b89697a65877
 
 pkgname = r7-office
