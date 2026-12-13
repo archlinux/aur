@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=cornercase-terminal-bin
-pkgver=0.14.28
+pkgver=0.14.31
 pkgrel=1
 pkgdesc="A terminal multiplexer for projects, git worktrees and coding agents, driven by the mouse"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/cornercase-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/cornercase-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('6bc7bf186a18687b963eee90aee240d49bbf7e82d17fcbc1898def99d6458d2b')
-sha256sums_aarch64=('b8e0a267ca6b53b027b172a383be0c026ce570f36d1e7bcc67d88095c37edd13')
+sha256sums_x86_64=('bc3aa0d6923ea66a5fc5720543c442033fcb1a62e25b86bd6659ede45a1061bb')
+sha256sums_aarch64=('4bf8d344a87f0efce18bad5b9720e23acb59b0b888dc75c324c4a2e7c0a46f8a')
 
 package() {
   local _dir
