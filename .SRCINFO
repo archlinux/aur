@@ -1,6 +1,6 @@
 pkgbase = dnsmasq-git
 	pkgdesc = Lightweight, easy to configure DNS forwarder and DHCP server
-	pkgver = 2.92.r28.ge4d0bb4
+	pkgver = 2.93.r62.g8c43e4d
 	pkgrel = 1
 	url = https://thekelleys.org.uk/dnsmasq/doc.html
 	arch = i686
@@ -8,14 +8,17 @@ pkgbase = dnsmasq-git
 	license = GPL-2.0-or-later
 	license = GPL-3.0-or-later
 	makedepends = git
+	makedepends = libdbus
+	makedepends = libidn2
+	makedepends = nettle
 	depends = glibc
 	depends = gmp
-	depends = libdbus
-	depends = libidn2
 	depends = libnetfilter_conntrack
-	depends = nettle
 	depends = nftables
-	provides = dnsmasq=2.92.r28.ge4d0bb4
+	depends = libdbus-1.so
+	depends = libidn2.so
+	depends = libnettle.so
+	provides = dnsmasq=2.93.r62.g8c43e4d
 	conflicts = dnsmasq
 	backup = etc/dnsmasq.conf
 	source = git+https://thekelleys.org.uk/git/dnsmasq.git

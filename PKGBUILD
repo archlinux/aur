@@ -1,14 +1,14 @@
 # Maintainer: Chocobo1 <chocobo1 AT archlinux DOT net>
 
 pkgname=dnsmasq-git
-pkgver=2.92.r28.ge4d0bb4
+pkgver=2.93.r62.g8c43e4d
 pkgrel=1
 pkgdesc="Lightweight, easy to configure DNS forwarder and DHCP server"
 arch=('i686' 'x86_64')
 url="https://thekelleys.org.uk/dnsmasq/doc.html"
 license=('GPL-2.0-or-later' 'GPL-3.0-or-later')
-depends=('glibc' 'gmp' 'libdbus' 'libidn2' 'libnetfilter_conntrack' 'nettle' 'nftables')
-makedepends=('git')
+depends=('glibc' 'gmp' 'libnetfilter_conntrack' 'nftables' lib{dbus-1,idn2,nettle}.so)
+makedepends=('git' 'libdbus' 'libidn2' 'nettle')
 provides=("dnsmasq=$pkgver")
 conflicts=('dnsmasq')
 backup=('etc/dnsmasq.conf')
@@ -57,6 +57,8 @@ package() {
   cd "dnsmasq"
 
   make \
+    CFLAGS="$CPPFLAGS $CFLAGS" \
+    LDFLAGS="$LDFLAGS" \
     COPTS="$_build_copts" \
     DESTDIR="$pkgdir" \
     PREFIX="/usr" \
