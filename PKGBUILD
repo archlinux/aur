@@ -6,7 +6,7 @@ _pkgname=xz
 _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
 
 pkgname=mingw-w64-xz
-pkgver=5.8.3
+pkgver=5.8.5
 pkgrel=1
 pkgdesc="Library and command line tools for XZ and LZMA compressed files (mingw-w64)"
 arch=('any')
@@ -17,7 +17,7 @@ makedepends=('mingw-w64-configure' 'git' 'po4a' 'doxygen')
 options=('!strip' 'staticlibs' '!buildflags')
 validpgpkeys=('3690C240CE51B4670D30AD1C38EE757D69184620') # Lasse Collin <lasse.collin@tukaani.org>
 source=("git+https://github.com/tukaani-project/xz#tag=v${pkgver}")
-b2sums=('a003d269db3174215d73c2112f343262034aa0d817aaad1bf8caf8f8d6561d49c2fcb03ad11dcc089beb6e9ba79f65e94b235f587977966a83238d5d640bb51e')
+b2sums=('911fad744d358acd0d77d37f69a2cb37ca9fc20f923836a84655959dfe86e2f8242c875931fdcb24e54916eab69ae8791a717992e0403b67ce9399f2847e80f8')
 
 prepare() {
   cd "${srcdir}/${_pkgname}"
