@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="TUI manager for Oh My Posh"
 
-pkgver=0.8.1
+pkgver=0.8.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -25,7 +25,7 @@ depends=('glibc' 'libgcc' 'fontconfig' 'oh-my-posh')
 options=(!strip)
 
 source=("${pkgname}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz")
-sha256sums=('dc95812b7aadc5b0c89bf7826e248740e965bf5d64e72de821f4b9614c1f3503')
+sha256sums=('a207bbd2e9cd71b45fe3c55362180808ec129fd15de74ae1beb8d9f5abca049f')
 
 
 prepare() {
