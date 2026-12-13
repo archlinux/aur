@@ -1,7 +1,7 @@
 pkgbase = vesta
 	pkgdesc = Visualization for Electronic and STructural Analysis
-	pkgver = 3.90.5a
-	pkgrel = 1
+	pkgver = 3.90.9a
+	pkgrel = 2
 	url = https://jp-minerals.org/vesta
 	install = vesta.install
 	arch = x86_64
@@ -11,13 +11,13 @@ pkgbase = vesta
 	depends = gtk3
 	depends = glu
 	depends = java-environment
-	depends = webkit2gtk
+	depends = webkit2gtk-4.1
 	options = !debug
 	options = !strip
-	source = https://jp-minerals.org/vesta/archives/testing/VESTA-gtk3-x86_64.tar.bz2
+	source = VESTA-3.90.9a-gtk3-x86_64.tar.xz::https://jp-minerals.org/vesta/archives/testing/VESTA-gtk3-x86_64.tar.xz
 	source = VESTA.desktop
 	source = vesta.install
-	sha256sums = 5af3be45cd19d4b601b9d3e190d39fd8cf66f013e012420839847bb4519a33a6
+	sha256sums = 119af902715dc1f4f6a65b00f98ba354f57a8aac4ff8fd1cdd03d661050ec397
 	sha256sums = 4eae00cd081d7b628858a03593a265c6f7698461bd265b873198d5c347c151e4
 	sha256sums = 35d44e99185caa17fbf69938bcccc252fde70fb7bc2d407ef376ba512db08b43
 
