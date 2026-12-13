@@ -1,6 +1,6 @@
 # Maintainer: Marcus Ordoñez <marcus@midgarcorp.cc>
 pkgname=tailscode
-pkgver=2.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="Coding agents over Tailscale — a GTK4 client for Claude Code and opencode"
 arch=('x86_64' 'aarch64')
