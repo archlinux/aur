@@ -1,6 +1,8 @@
-# dungeonfray (AUR package)
+# dungeonfray-linux (AUR package)
 
 Arch Linux packaging for **Dungeon Fray 0.8** (2013), a roguelike/puzzle game by Nitesh Gupta.
+
+Install it from the AUR with `paru -S dungeonfray-linux` (or `yay -S dungeonfray-linux`); the game itself is still started with `dungeonfray`.
 
 This repository holds only the build recipe. The game is not redistributed here (its license forbids that).
 

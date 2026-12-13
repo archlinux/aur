@@ -1,6 +1,6 @@
 # Maintainer: BurekOne <zaludjenik at hotmail dot com>
 
-pkgname=dungeonfray
+pkgname=dungeonfray-linux
 pkgver=0.8
 pkgrel=1
 pkgdesc="Fast-paced roguelike/puzzle game with random dungeons, turn-based combat and perma-death"
@@ -11,6 +11,8 @@ depends=('lib32-glibc' 'lib32-zlib' 'lib32-alsa-lib' 'lib32-libx11' 'lib32-libxe
 optdepends=('lib32-sdl12-compat: scaled fullscreen and better behaviour on modern desktops'
             'lib32-pipewire: sound on PipeWire systems'
             'lib32-alsa-plugins: sound on PulseAudio systems')
+conflicts=('dungeonfray')
+replaces=('dungeonfray')
 # The game is a PyInstaller one-file binary: stripping it destroys the embedded archive.
 options=('!strip' '!debug')
 
