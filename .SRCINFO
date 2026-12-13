@@ -1,0 +1,25 @@
+pkgbase = kanshi-gtk4
+	pkgdesc = Arrange displays on Wayland and save the layout as a kanshi profile
+	pkgver = 0.6.1
+	pkgrel = 1
+	url = https://github.com/grigio/kanshi-gtk4
+	arch = x86_64
+	license = GPL-3.0-only
+	checkdepends = desktop-file-utils
+	checkdepends = python
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = cairo
+	depends = glib2
+	depends = glibc
+	depends = gtk4
+	depends = hicolor-icon-theme
+	depends = libadwaita
+	depends = libgcc
+	optdepends = kanshi: persist layouts across reboot and hotplug
+	optdepends = cosmic-randr: real mirroring on COSMIC
+	optdepends = wlr-randr: debugging fallback backend (KANSHI_GTK4_BACKEND=wlr-randr)
+	source = kanshi-gtk4-0.6.1.tar.gz::https://github.com/grigio/kanshi-gtk4/archive/refs/tags/v0.6.1.tar.gz
+	sha256sums = 31cde46eb4de578ac8ac1dd3894595ba41d2d11456485e3174f8602203883ac2
+
+pkgname = kanshi-gtk4
