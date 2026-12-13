@@ -4,7 +4,7 @@
 # from beta tags (X.YbN). The release workflow picks this package when the
 # tag ends with bN and uploads it here instead of zapret-zen-bin.
 pkgname=zapret-zen-beta-bin
-pkgver=3.1b5
+pkgver=3.1b6
 pkgrel=1
 pkgdesc="Desktop manager for zapret2/nfqws2 DPI bypass strategies, Telegram WS proxy and runtime updates (prebuilt bundle, beta channel)"
 arch=('x86_64')
@@ -36,12 +36,12 @@ install="$pkgname.install"
 # Тег релиза может быть как `3.0`, так и `v3.0`: pkgver всегда без `v`,
 # а `_tag` хранит точное имя тега. Job publish-aur обновляет обе переменные
 # и подставляет sha256sums из SHA256SUMS.txt релиза.
-_tag=3.1b5
+_tag=3.1b6
 _bundle="zapret-zen-$pkgver-linux-$CARCH"
 _aursrc="$url/releases/download/$_tag/zapret-zen-v$pkgver-linux-$CARCH.tar.gz"
 
 source=("$pkgname-$pkgver.tar.gz::$_aursrc")
-sha256sums=('97e585feda587129aff07c31daed35751921b6cac7903ad19232717a46bb222b')
+sha256sums=('5e1f3f49097a2a89175079b9a4450f48930779d6a8e3d22dcb0e37b73c7020ae')
 
 package() {
   cd "$srcdir"
@@ -50,6 +50,7 @@ package() {
     "$_bundle/zapret-zen" \
     "$_bundle/libexec/zapret-zen-privileged" \
     "$_bundle/org.zapretzen.policy" \
+    "$_bundle/49-zapret-zen.rules" \
     "$_bundle/zapret-zen.desktop" \
     "$_bundle/ui_assets/icons/app.png"; do
     [[ -e "$required" ]] || { error "missing file in the release archive: $required"; return 1; }
@@ -78,6 +79,8 @@ EOF
     "$pkgdir/usr/libexec/zapret-zen/zapret-zen-privileged"
   install -Dm644 "$_bundle/org.zapretzen.policy" \
     "$pkgdir/usr/share/polkit-1/actions/org.zapretzen.policy"
+  install -Dm644 "$_bundle/49-zapret-zen.rules" \
+    "$pkgdir/usr/share/polkit-1/rules.d/49-zapret-zen.rules"
   install -Dm644 "$_bundle/zapret-zen.desktop" \
     "$pkgdir/usr/share/applications/zapret-zen.desktop"
   install -Dm644 "$_bundle/ui_assets/icons/app.png" \
