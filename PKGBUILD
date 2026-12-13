@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=wait4it-bin
-pkgver=17.1.2
+pkgver=17.1.3
 pkgrel=1
 pkgdesc="Wait until a port or service is ready"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/wait4it-v${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/wait4it-v${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('7e8b4fd7432271b9e0af9a44c2bd387e98f6e7617d8530723d950868e5a06ea9')
-sha256sums_aarch64=('748a2a4eac207acd5ba5ace2b7eec5baabc15ef568418e6be354020734c7c5da')
+sha256sums_x86_64=('d23799c03b1f8cf1ec8fcd3a90ba604a24772d8eee1277fdcbde747dbaa470f8')
+sha256sums_aarch64=('7c12f80d8867f6d90664b78e6f38cace5f2baf30d4f15277bb0538fd92a9b7af')
 
 package() {
   install -Dm755 "wait4it" "${pkgdir}/usr/bin/wait4it"
