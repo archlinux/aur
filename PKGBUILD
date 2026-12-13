@@ -1,7 +1,7 @@
 # Maintainer: Kppqju77 <ju.adde-gmail-com>
 
-_rev=31
 _sdkint=3
+_rev=31
 _build=6
 _fullrev="${_sdkint}.${_rev}.${_build}"
 pkgname="android-sdk-cmake-3"
