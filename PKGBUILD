@@ -1,7 +1,7 @@
 # Maintainer: Kimiblock Moe
 
 pkgname=bawn
-pkgver=0.0.2
+pkgver=0.0.4
 pkgrel=1
 pkgdesc='Bawn is a transient Portable sandbox generator'
 url='https://github.com/Kimiblock/bawn'
@@ -9,7 +9,7 @@ license=(GPL-3.0-or-later)
 makedepends=('cargo' 'git')
 arch=('i686' 'x86_64' 'armv6h' 'armv7h')
 source=(git+https://github.com/Kimiblock/bawn.git#tag=${pkgver})
-sha256sums=('c1498fcbec4c0f227466f4434b768e78d43860a75e7b57a69991b4870eab60e1')
+sha256sums=('88165611ff73e8fe34c6fc508efa7eaa049ca7fbdc0098a1c730caf54de77c84')
 depends=(glibc libgcc)
 
 prepare() {
