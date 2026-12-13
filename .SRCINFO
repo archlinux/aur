@@ -1,6 +1,6 @@
 pkgbase = rhythmbox-album-shuffle
 	pkgdesc = Continuous album shuffle plugin for Rhythmbox
-	pkgver = 1.7.0
+	pkgver = 2.0
 	pkgrel = 1
 	url = https://github.com/username227/Rhythmbox-Album-Shuffle
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = rhythmbox-album-shuffle
 	depends = rhythmbox
 	depends = libpeas
 	depends = python-gobject
-	source = rhythmbox-album-shuffle-1.7.0.tar.gz::https://github.com/username227/Rhythmbox-Album-Shuffle/archive/refs/tags/v1.7.0.tar.gz
-	sha256sums = ff4a827e6067a08c96066e2d41a88966879c5839639096e1b11e297f81b0f63a
+	source = rhythmbox-album-shuffle-2.0.tar.gz::https://github.com/username227/Rhythmbox-Album-Shuffle/archive/refs/tags/v2.0.tar.gz
+	sha256sums = 57651d101b8396ddf0681f0c651cc9d76e0a0d812808bca89b6cc817e8d7f270
 
 pkgname = rhythmbox-album-shuffle
