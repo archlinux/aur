@@ -1,12 +1,20 @@
 pkgbase = elf2vkp-git
-	pkgdesc = Tool for converting .elf to .vkp patches.
-	pkgver = 1.1.5
+	pkgdesc = ELF and Intel HEX to V-Klay patch converter
+	pkgver = 1.1.7.r1.gc143ac9
 	pkgrel = 1
 	url = https://github.com/siemens-mobile-hacks/elf2vkp
-	arch = any
+	arch = x86_64
 	license = MIT
 	makedepends = cmake
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	provides = elf2vkp=1.1.7.r1.gc143ac9
+	conflicts = elf2vkp
 	source = git+https://github.com/siemens-mobile-hacks/elf2vkp
+	source = git+https://github.com/p-ranav/argparse.git
+	sha256sums = SKIP
 	sha256sums = SKIP
 
 pkgname = elf2vkp-git
