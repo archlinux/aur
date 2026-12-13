@@ -1,6 +1,6 @@
 pkgbase = uqportal-bin
 	pkgdesc = uQ's file manager, file picker and Open with dialog (an xdg-desktop-portal backend) in the uQ theme (prebuilt)
-	pkgver = 0.20.2
+	pkgver = 0.20.3
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/uqportal
 	install = uqportal-bin.install
@@ -35,13 +35,13 @@ pkgbase = uqportal-bin
 	optdepends = uqexec: Windows programs and Wine prefixes on the right-click menu (0.1.7 or later)
 	optdepends = gutcheck: a Git submenu on folders (gutcheck-bin 0.32.0 or later)
 	optdepends = uq: Files page in uQ Settings
-	provides = uqportal=0.20.2
+	provides = uqportal=0.20.3
 	conflicts = uqportal
 	conflicts = uq<0.3.41
-	noextract = uqportal-0.20.2-1-x86_64.pkg.tar.zst
+	noextract = uqportal-0.20.3-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = uqportal-0.20.2-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.20.2/uqportal-0.20.2-1-x86_64.pkg.tar.zst
-	sha256sums = 9f2b49384fac4a1aee09d54941992ac3da2066206638c0a1a8dfe14d40fd7d8c
+	source = uqportal-0.20.3-1-x86_64.pkg.tar.zst::https://github.com/asafelobotomy/uqportal/releases/download/v0.20.3/uqportal-0.20.3-1-x86_64.pkg.tar.zst
+	sha256sums = 4e465fdd541c0f8459c7c358bd01c2d017373f1e45d61fe31b14e4e38a798527
 
 pkgname = uqportal-bin
