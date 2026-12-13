@@ -1,6 +1,6 @@
 pkgbase = yaabsa-bin
 	pkgdesc = Unofficial feature rich, responsive, modern client for Audiobookshelf
-	pkgver = 1.18.1
+	pkgver = 1.19.0
 	pkgrel = 1
 	url = https://github.com/Vito0912/yaabsa
 	install = yaabsa.install
@@ -13,15 +13,15 @@ pkgbase = yaabsa-bin
 	depends = libayatana-indicator
 	depends = libayatana-appindicator
 	depends = hicolor-icon-theme
-	provides = yaabsa=1.18.1
+	provides = yaabsa=1.19.0
 	conflicts = yaabsa
 	options = strip
 	options = !libtool
 	options = !staticlibs
 	options = !emptydirs
-	source_x86_64 = yaabsa-bin-1.18.1-x86_64.deb::https://github.com/Vito0912/yaabsa/releases/download/v1.18.1/linux-deb-x86_64-yaabsa_v1.18.1_amd64.deb
-	sha256sums_x86_64 = 349ff535748e3775f6c4bf8c5d3f4c86ea17f8edc09bf9d6623a3e39ee1aeaca
-	source_aarch64 = yaabsa-bin-1.18.1-aarch64.deb::https://github.com/Vito0912/yaabsa/releases/download/v1.18.1/linux-deb-aarch64-yaabsa_v1.18.1_arm64.deb
-	sha256sums_aarch64 = 82ff9fa572bc07be127e658355548cdbc0689e468e9268b7b5239321c05c3a6e
+	source_x86_64 = yaabsa-bin-1.19.0-x86_64.deb::https://github.com/Vito0912/yaabsa/releases/download/v1.19.0/linux-deb-x86_64-yaabsa_v1.19.0_amd64.deb
+	sha256sums_x86_64 = d2a3c2f3efee60c2d2540589a74e8f02bd637b2992b1884f2f4b37e88e944ac1
+	source_aarch64 = yaabsa-bin-1.19.0-aarch64.deb::https://github.com/Vito0912/yaabsa/releases/download/v1.19.0/linux-deb-aarch64-yaabsa_v1.19.0_arm64.deb
+	sha256sums_aarch64 = 67881da7a153fe55d4725440f793d05077b87e95715d0ea42a6526054cc73e19
 
 pkgname = yaabsa-bin
