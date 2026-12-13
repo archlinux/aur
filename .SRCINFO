@@ -1,6 +1,6 @@
 pkgbase = llmfit-bin
 	pkgdesc = CLI tool to tell which LLM models will run best on your hardware
-	pkgver = 1.1.23
+	pkgver = 1.1.24
 	pkgrel = 1
 	url = https://github.com/AlexsJones/llmfit
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = llmfit-bin
 	provides = llmfit
 	conflicts = llmfit
 	options = !strip
-	source_x86_64 = llmfit-x86_64-1.1.23.tgz::https://github.com/AlexsJones/llmfit/releases/download/v1.1.23/llmfit-v1.1.23-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 3951ef02345240ca921dfbddd370f6ce5719e8678bd8d573f5c18fd407fca37a
-	source_aarch64 = llmfit-aarch64-1.1.23.tgz::https://github.com/AlexsJones/llmfit/releases/download/v1.1.23/llmfit-v1.1.23-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 263814a570d8b6a74f399a620432738908c12122e301aff62a97bd2315945ff8
+	source_x86_64 = llmfit-x86_64-1.1.24.tgz::https://github.com/AlexsJones/llmfit/releases/download/v1.1.24/llmfit-v1.1.24-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 021bfac46f80ca7b61f4f47992cf46fc320ac0786c08b0a3d1f080f6ee36a5f0
+	source_aarch64 = llmfit-aarch64-1.1.24.tgz::https://github.com/AlexsJones/llmfit/releases/download/v1.1.24/llmfit-v1.1.24-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = e6e1e46a4420c147ca2617a5a5288bd8be9fa1517b9c4f280e7222763878a47e
 
 pkgname = llmfit-bin
