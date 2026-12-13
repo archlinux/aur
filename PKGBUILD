@@ -11,8 +11,9 @@ source=("git+https://github.com/Vendicated/DiscordPhoenixPatcher.git" "discord-p
 sha256sums=('SKIP' '8be0fce0efb4bed7fe51d6b7f2508e9631347f7bf95d8a17103c0b07c5ad3e7e')
 source_x86_64=("https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/$pkgver/full.distro")
 sha256sums_x86_64=('2be3fbdba3d3b467ded806071306d561c8cf4fe18463ac056d255991deb04cb6')
-# no 2.0.101081 arm64 build upstream yet, 2.0.2 is still the latest arm64 manifest
-source_aarch64=("https://development.dl2.discordapp.net/distro/phoenix/development/linux/arm64/2.0.2/full.distro")
+# arm64 lags x64 upstream, so its version is tracked separately
+_arm64ver=2.0.2
+source_aarch64=("https://development.dl2.discordapp.net/distro/phoenix/development/linux/arm64/$_arm64ver/full.distro")
 sha256sums_aarch64=('86d0af33f9defaaae2e30450b5edc7518e26c1c74f3fedf28d051ff59846c403')
 options=('!strip' '!debug' '!lto')
 COMPRESSZST=(zstd -c -T0 -6 -)
