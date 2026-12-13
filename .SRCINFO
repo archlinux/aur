@@ -1,0 +1,22 @@
+pkgbase = plasma-taskbar-sync-git
+	pkgdesc = Keep pinned apps and their order in sync across KDE Plasma taskbars
+	pkgver = r3.12bcb31
+	pkgrel = 1
+	url = https://github.com/SleepyStew/plasma-taskbar-sync
+	install = plasma-taskbar-sync-git.install
+	arch = any
+	license = MPL-2.0
+	makedepends = git
+	depends = python
+	depends = qt6-tools
+	depends = kservice
+	provides = plasma-taskbar-sync
+	conflicts = plasma-taskbar-sync
+	source = plasma-taskbar-sync-git::git+https://github.com/SleepyStew/plasma-taskbar-sync
+	source = 10-hardening.conf
+	source = launcher.py
+	sha256sums = SKIP
+	sha256sums = bc5795a82aedb4aea88bdbff994784d9443669393d1a36c5d9cf8036f51245a2
+	sha256sums = 4f7993fb72e01307b61eda136dbb1d65b6d0ac483c203029fa66bb1548a89491
+
+pkgname = plasma-taskbar-sync-git

@@ -1,0 +1,9 @@
+*
+
+!.gitignore
+!.nvchecker.toml
+!.SRCINFO
+!10-hardening.conf
+!launcher.py
+!PKGBUILD
+!plasma-taskbar-sync-git.install

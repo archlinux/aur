@@ -1,0 +1,3 @@
+[plasma-taskbar-sync-git]
+source = "git"
+git = "https://github.com/SleepyStew/plasma-taskbar-sync.git"
