@@ -1,6 +1,6 @@
 pkgbase = mediarium-bin
 	pkgdesc = Self-hosted media manager for movies, TV, music, ebooks and audiobooks: search, download and organise
-	pkgver = 4.1.5
+	pkgver = 4.2.0
 	pkgrel = 1
 	url = https://mediarium.app
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = mediarium-bin
 	source = mediarium.tmpfiles
 	sha256sums = b9ed5becafa699a8c3f058473ccc997a853c63ed5ad1167716d1d3fc0e30dccf
 	sha256sums = 4227a0b0f667a3821d2924a84089f76df8d3b6c5dcd861ae0c881f942f04ca9a
-	source_x86_64 = Mediarium-x86_64-4.1.5.tar.gz::https://github.com/rdborg/Mediarium/releases/download/v4.1.5/mediarium_4.1.5_linux_amd64.tar.gz
-	sha256sums_x86_64 = 17591352d8c56dc49da74f442df830dd38b61cac68fa644275f59a4d38be4d81
-	source_aarch64 = Mediarium-aarch64-4.1.5.tar.gz::https://github.com/rdborg/Mediarium/releases/download/v4.1.5/mediarium_4.1.5_linux_arm64.tar.gz
-	sha256sums_aarch64 = 6c248a27935c68e35ed083ec1b6a21e1eedf132ce8f56bc8f469121de8d7ff53
+	source_x86_64 = Mediarium-x86_64-4.2.0.tar.gz::https://github.com/rdborg/Mediarium/releases/download/v4.2.0/mediarium_4.2.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 1fb2d9c8cd755339e5bb135763dfb34e3a176c6cdfc86c1c87149aa31560a51a
+	source_aarch64 = Mediarium-aarch64-4.2.0.tar.gz::https://github.com/rdborg/Mediarium/releases/download/v4.2.0/mediarium_4.2.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = bda96128d0524c77144d9a67ed50f48cb91ad7a5280975fc3221cf2bd71f5495
 
 pkgname = mediarium-bin
