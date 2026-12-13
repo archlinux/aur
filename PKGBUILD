@@ -1,6 +1,6 @@
 # Maintainer: RiverOnVenus <aur@zhui.dev>
 pkgname=shisa
-pkgver=0.1.14
+pkgver=0.1.15
 pkgrel=1
 pkgdesc='App lock for KDE Plasma 6 on Wayland: hides private windows and gates launches via fanotify'
 arch=('x86_64')
@@ -14,7 +14,7 @@ optdepends=(
 )
 install=shisa.install
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('9206213f97ff537f9ecfc55b4f7f9d93724b0e727b8ab45f177ee00e71916d47')
+sha256sums=('0a88c37cabf82d0e2e418d0824a419fce5745374d8444ac95ba9bc2b5bcab32e')
 
 prepare() {
     cd "$pkgname-$pkgver"
@@ -69,6 +69,9 @@ package() {
     install -Dm644 data/shisa-remark.hook "$pkgdir/usr/share/libalpm/hooks/90-shisa-remark.hook"
     install -Dm644 data/io.github.RiverOnVenus.Shisa.desktop \
         "$pkgdir/usr/share/applications/io.github.RiverOnVenus.Shisa.desktop"
+    install -d "$pkgdir/usr/share/kglobalaccel"
+    ln -s /usr/share/applications/io.github.RiverOnVenus.Shisa.desktop \
+        "$pkgdir/usr/share/kglobalaccel/io.github.RiverOnVenus.Shisa.desktop"
 
     install -Dm644 data/icons/shisa.svg \
         "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.github.RiverOnVenus.Shisa.svg"
