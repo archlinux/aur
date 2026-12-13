@@ -1,6 +1,6 @@
 pkgbase = pixelflasher
 	pkgdesc = Pixel™ phone flashing GUI utility with features.
-	pkgver = 12.2.0.0
+	pkgver = 12.3.0.0
 	pkgrel = 1
 	url = https://github.com/badabing2005/PixelFlasher
 	arch = any
@@ -30,10 +30,10 @@ pkgbase = pixelflasher
 	optdepends = libnotify: Display system toast notifications
 	optdepends = scrcpy: Launch Screen Copy
 	options = !strip
-	source = PixelFlasher-12.2.0.0.tar.gz::https://github.com/badabing2005/PixelFlasher/archive/refs/tags/v12.2.0.0.tar.gz
+	source = PixelFlasher-12.3.0.0.tar.gz::https://github.com/badabing2005/PixelFlasher/archive/refs/tags/v12.3.0.0.tar.gz
 	source = git+https://android.googlesource.com/platform/system/update_engine.git
 	source = PixelFlasher.desktop
-	sha256sums = b74ee1a832df49cbc002a7138eb96fc7e3b10075e28d21051921825f1661aad4
+	sha256sums = dacbba11bb6a7016362df2a6fec0672fa4d80d6cf19b7f41ae269364c209b494
 	sha256sums = SKIP
 	sha256sums = cd96ad8759d7cb5b530aa7b542b422be5f08d92ad92f28fcdf8413d3015dc7cb
 

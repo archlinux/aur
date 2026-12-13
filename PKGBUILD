@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=pixelflasher
-pkgver=12.2.0.0
+pkgver=12.3.0.0
 pkgrel=1
 pkgdesc="Pixel™ phone flashing GUI utility with features."
 arch=('any')
@@ -38,7 +38,7 @@ options=('!strip')
 source=("PixelFlasher-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         'git+https://android.googlesource.com/platform/system/update_engine.git'
         'PixelFlasher.desktop')
-sha256sums=('b74ee1a832df49cbc002a7138eb96fc7e3b10075e28d21051921825f1661aad4'
+sha256sums=('dacbba11bb6a7016362df2a6fec0672fa4d80d6cf19b7f41ae269364c209b494'
             'SKIP'
             'cd96ad8759d7cb5b530aa7b542b422be5f08d92ad92f28fcdf8413d3015dc7cb')
 
@@ -67,7 +67,7 @@ package() {
   rm "$pkgdir/opt/$pkgname/bin"/*.{dll,exe}
   rm "$pkgdir/opt/$pkgname/bin"/*{darwin,macos}*
 
-  for f in *.py *.json *.pem *.crt; do
+  for f in *.py *.json *.crt; do
     install -m644 "${f}" -t "$pkgdir/opt/$pkgname/"
   done
 
