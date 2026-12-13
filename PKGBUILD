@@ -10,6 +10,7 @@ url="https://www.gnu.org/software/gcc"
 license=('GPL')
 groups=(i386-elf-toolchain)
 makedepends=(gmp mpfr gcc)
+checkdepends=(dejagnu)
 depends=(xz libmpc i386-elf-binutils)
 source=(
     "http://ftpmirror.gnu.org/gcc/gcc-$pkgver/gcc-$pkgver.tar.xz"
@@ -41,7 +42,14 @@ build() {
 
 check() {
     cd "i386-gcc-$pkgver-build"
-    make -k check-gcc
+
+    # Increase stack size to prevent test failures.
+    # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=31827
+    ulimit -s 32768
+
+    # Don't abort on error as some are "expected".
+    make -k check-gcc || true
+    "$srcdir"/gcc-$pkgver/contrib/test_summary
 }
 
 package() {

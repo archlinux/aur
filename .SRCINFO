@@ -6,6 +6,7 @@ pkgbase = i386-elf-gcc
 	arch = x86_64
 	groups = i386-elf-toolchain
 	license = GPL
+	checkdepends = dejagnu
 	makedepends = gmp
 	makedepends = mpfr
 	makedepends = gcc
