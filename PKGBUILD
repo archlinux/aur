@@ -2,7 +2,7 @@
 # Contributor: Kimiblock Moe
 
 pkgname=clash-rs
-pkgver=0.11.0
+pkgver=0.12.1
 pkgrel=1
 pkgdesc="custom protocol network proxy"
 arch=(x86_64 armv7h aarch64 i686)
@@ -10,13 +10,13 @@ url="https://github.com/ibigbug/clash-rs"
 license=(Apache-2.0)
 depends=(glibc libgcc zstd libzstd.so)
 makedepends=(cargo npm nodejs)
-options=(!lto)
+options=(!lto !debug)
 backup=(etc/clash-rs/config.yaml)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
         clash-rs.service
         clash-rs@.service
         config.yaml)
-sha256sums=('ee8c605930599610f2f26a2a050726a7286d609eeba176e811c779d4d7cd7928'
+sha256sums=('c0baade3a3b53ae6feb74986fb7f22622275fd8d2bd7da1c3d9707401d1e6323'
             '64c1b08fe40af101b5a113212e28aec7e91f63424bec85d50efc5b0fc9ce62ce'
             'c1629d3f5b48053616141076ad8d21031fbca84a352b123d9e3c5bad6406f4a7'
             'd6f1782c0a57591ef6b8c4c898fc7a883363ec45742ae41eee8b91eb68d90f05')
@@ -32,6 +32,7 @@ build() {
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
     export ZSTD_SYS_USE_PKG_CONFIG=1
+    export CARGO_PROFILE_RELEASE_LTO=thin
     cargo build --release --frozen --all-features
 }
 
