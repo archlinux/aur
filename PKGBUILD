@@ -64,6 +64,12 @@ package() {
   install -Dm644 config/default.toml "$pkgdir/etc/nzxt-ctl/config.toml"
 
   install -Dm644 packaging/nzxt-ctl-gui.desktop "$pkgdir/usr/share/applications/nzxt-ctl-gui.desktop"
+  # App icon (launcher, tray, notifications) under the .desktop file's name
+  install -Dm644 assets/logo/krypton.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/nzxt-ctl-gui.svg"
+  install -Dm644 assets/logo/krypton-256.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/nzxt-ctl-gui.png"
+  install -Dm644 assets/logo/krypton-small-48.png "$pkgdir/usr/share/icons/hicolor/48x48/apps/nzxt-ctl-gui.png"
+  install -Dm644 assets/logo/krypton-small-32.png "$pkgdir/usr/share/icons/hicolor/32x32/apps/nzxt-ctl-gui.png"
+  install -Dm644 assets/logo/krypton-small-24.png "$pkgdir/usr/share/icons/hicolor/24x24/apps/nzxt-ctl-gui.png"
 
   install -Dm644 README.md "$pkgdir/usr/share/doc/nzxt-ctl/README.md"
   install -Dm644 INSTALL.md "$pkgdir/usr/share/doc/nzxt-ctl/INSTALL.md"

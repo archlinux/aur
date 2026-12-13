@@ -1,6 +1,6 @@
 pkgbase = nzxt-ctl-git
 	pkgdesc = Pump/fan curve control daemon and GUI for the NZXT Kraken 2023 (CAM replacement)
-	pkgver = r26.9605c32
+	pkgver = r27.9605c32
 	pkgrel = 1
 	url = https://github.com/VLDG2712/nzxt-ctl
 	install = nzxt-ctl.install
