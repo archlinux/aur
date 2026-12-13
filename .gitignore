@@ -1,0 +1,4 @@
+src/
+pkg/
+*.pkg.tar.zst
+LinuxSoftware_E1000_v*.tar.gz

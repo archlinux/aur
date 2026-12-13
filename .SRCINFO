@@ -1,0 +1,19 @@
+pkgbase = kodak-alaris-e1000
+	pkgdesc = Driver and SANE backend for Kodak Alaris E1000 series scanners (E1025, E1030, E1035, E1040)
+	pkgver = 4.2.1
+	pkgrel = 1
+	url = https://www.kodakalaris.com/en/products/e1035-scanner
+	arch = x86_64
+	license = LicenseRef-Kodak-Alaris-EULA
+	makedepends = patchelf
+	makedepends = libarchive
+	makedepends = python
+	depends = sane
+	provides = libudev0
+	conflicts = libudev0-shim
+	options = !strip
+	backup = etc/sane.d/kds_e1000.conf
+	source = LinuxSoftware_E1000_v4.2.1.x86_64.deb.tar.gz::https://assets.kodakalaris.com/docimaging/drivers/E1000_Drivers/LinuxSoftware_E1000_v4.2.1.x86_64.deb.tar.gz
+	sha256sums = 4f642e88a4279424b7bc843cdcbb9bae794090d52d2c9622ff6b18a8406e88fb
+
+pkgname = kodak-alaris-e1000
