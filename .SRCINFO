@@ -2,7 +2,7 @@ pkgbase = axolotl-launcher
 	pkgdesc = A cross-platform Minecraft launcher
 	pkgver = 1.11.4
 	pkgrel = 1
-	url = https://github.com/Mystic-Stars/Axolotl
+	url = https://github.com/Axolotl-Launcher/Axolotl
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-only
@@ -21,7 +21,7 @@ pkgbase = axolotl-launcher
 	provides = axolotl-launcher-bin=1.11.4
 	conflicts = axolotl-launcher-bin
 	options = !strip
-	source = axolotl-launcher::git+https://github.com/Mystic-Stars/Axolotl.git#tag=v1.11.4
+	source = axolotl-launcher::git+https://github.com/Axolotl-Launcher/Axolotl.git#tag=v1.11.4
 	source = git+https://github.com/Cubitect/cubiomes.git
 	source = axolotl-launcher.desktop
 	source = red.ghs.axolotl.xml

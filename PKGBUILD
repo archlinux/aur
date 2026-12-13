@@ -5,7 +5,7 @@ pkgver=1.11.4
 pkgrel=1
 pkgdesc='A cross-platform Minecraft launcher'
 arch=('x86_64' 'aarch64')
-url='https://github.com/Mystic-Stars/Axolotl'
+url='https://github.com/Axolotl-Launcher/Axolotl'
 license=('GPL-3.0-only')
 depends=(
   'libayatana-appindicator'
