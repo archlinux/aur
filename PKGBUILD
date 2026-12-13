@@ -9,11 +9,12 @@ license=('GPL-3.0-or-later')
 depends=('gtkmm-4.0')
 makedepends=('cmake' 'ninja' 'clang')
 
-source=("git+https://github.com/ryanmferreira/pig-appimage-manager.git")
+source=("git+$url.git")
 sha256sums=('SKIP')
 
-conflicts=('pig-appimage-manager')
-provides=('pig-appimage-manager')
+# One day, I will create a stable release and a -git package, but for now, this is the only way to get the latest version of pig-appimage-manager.
+# conflicts=('pig-appimage-manager')
+# provides=('pig-appimage-manager')
 
 pkgver() {
   cd "$pkgname"
