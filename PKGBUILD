@@ -3,7 +3,7 @@
 # Contributor: Aetf <aetf at unlimitedcodeworks dot xyz>
 
 pkgname=python-globus-sdk
-pkgver=4.10.0
+pkgver=4.11.0
 pkgrel=1
 pkgdesc="Pythonic interface to Globus APIs"
 arch=(any)
@@ -12,9 +12,10 @@ license=(Apache-2.0)
 depends=(python python-cryptography python-six python-requests python-pyjwt python-typing_extensions)
 makedepends=(git python-setuptools python-installer python-build)
 source=("$pkgname::git+$url#tag=$pkgver?signed")
-sha256sums=('c0695185db501b33accee9be9c856bc93ccab8ca6b6fc67c6dab9879f527f9c1')
+sha256sums=('4c59af38fae5d5117c3752627fee1aa7a835531b4038e413ec050751af244c58')
 validpgpkeys=('FC694E40DC03A8B702D96372CF7E843C41E814C9'
-              '24D9B0C8991CFA608CBF7B82EC368B90919BB3C7')
+              '24D9B0C8991CFA608CBF7B82EC368B90919BB3C7'
+              '7C8755B3054C0EA80B82D8506E096A0A8B76345F')
 
 build() {
     cd "$pkgname"

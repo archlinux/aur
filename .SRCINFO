@@ -1,6 +1,6 @@
 pkgbase = python-globus-sdk
 	pkgdesc = Pythonic interface to Globus APIs
-	pkgver = 4.10.0
+	pkgver = 4.11.0
 	pkgrel = 1
 	url = https://github.com/globus/globus-sdk-python
 	arch = any
@@ -15,9 +15,10 @@ pkgbase = python-globus-sdk
 	depends = python-requests
 	depends = python-pyjwt
 	depends = python-typing_extensions
-	source = python-globus-sdk::git+https://github.com/globus/globus-sdk-python#tag=4.10.0?signed
+	source = python-globus-sdk::git+https://github.com/globus/globus-sdk-python#tag=4.11.0?signed
 	validpgpkeys = FC694E40DC03A8B702D96372CF7E843C41E814C9
 	validpgpkeys = 24D9B0C8991CFA608CBF7B82EC368B90919BB3C7
-	sha256sums = c0695185db501b33accee9be9c856bc93ccab8ca6b6fc67c6dab9879f527f9c1
+	validpgpkeys = 7C8755B3054C0EA80B82D8506E096A0A8B76345F
+	sha256sums = 4c59af38fae5d5117c3752627fee1aa7a835531b4038e413ec050751af244c58
 
 pkgname = python-globus-sdk
