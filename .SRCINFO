@@ -1,6 +1,6 @@
 pkgbase = paseo-cli-bun
 	pkgdesc = Command-line interface for controlling Paseo AI coding agents, using Bun runtime
-	pkgver = 0.21.2
+	pkgver = 0.21.3
 	pkgrel = 1
 	url = https://github.com/getpaseo/paseo/tree/main/packages/cli
 	arch = x86_64
@@ -15,12 +15,12 @@ pkgbase = paseo-cli-bun
 	conflicts = paseo
 	conflicts = paseo-bin
 	conflicts = paseo-cli
-	noextract = cli-0.21.2.tgz
+	noextract = cli-0.21.3.tgz
 	options = !strip
 	options = !debug
-	source = cli-0.21.2.tgz::https://registry.npmjs.org/@getpaseo/cli/-/cli-0.21.2.tgz
-	source = LICENSE-0.21.2::https://raw.githubusercontent.com/getpaseo/paseo/9cba276aeb07d8cdaa7e397fe7887554b641ed69/LICENSE
-	sha256sums = b66930904bb393735ed8d591358919ef6294a5f6253d0f8284209912ff179154
+	source = cli-0.21.3.tgz::https://registry.npmjs.org/@getpaseo/cli/-/cli-0.21.3.tgz
+	source = LICENSE-0.21.3::https://raw.githubusercontent.com/getpaseo/paseo/78ce8ef31e010c3aaa8045b946b644d2a57e6db1/LICENSE
+	sha256sums = ea977d026c471053ea8bd8439c15123e2987a29725fe0d28dc5f1f1651ecbc18
 	sha256sums = 79d5aedce6aa0adc547336dc1bd34c5cc9308ba110fac7079ed97515ee573ad3
 
 pkgname = paseo-cli-bun
