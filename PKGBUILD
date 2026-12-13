@@ -13,7 +13,9 @@ depends=('glibc' 'libgcc' 'python' 'python-click' 'python-jinja' 'python-markdow
          'python-markupsafe' 'python-pathspec' 'python-pygments' 'python-pymdown-extensions'
          'python-tomli' 'python-yaml' 'python-zensical-ui')
 makedepends=('python-installer')
-optdepends=('mkdocstrings-python: mkdocstrings plugin'
+optdepends=('mkdocs-autorefs: mkdocstrings plugin'
+            'mkdocstrings: mkdocstrings plugin'
+            'mkdocstrings-python: mkdocstrings plugin'
             'python-markdown-exec: markdown-exec blocks'
             'python-pandas: table_reader extension'
             'python-tabulate: table_reader extension')
