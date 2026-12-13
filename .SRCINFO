@@ -1,6 +1,6 @@
 pkgbase = ledgerforge-bin
 	pkgdesc = Ledger for AI-native money movement
-	pkgver = 1.0.0
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/devaccuracy/ledgerforge
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = ledgerforge-bin
 	provides = ledgerforge
 	conflicts = ledgerforge
 	options = !debug
-	source_x86_64 = ledgerforge-bin-1.0.0-x86_64.tar.gz::https://github.com/devaccuracy/ledgerforge/releases/download/v1.0.0/ledgerforge_v1.0.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = f5eac2fab3abe71dcc909dfdb9759cddf6dc610e5d69c55e4e00c94f3cff3cbc
-	source_aarch64 = ledgerforge-bin-1.0.0-aarch64.tar.gz::https://github.com/devaccuracy/ledgerforge/releases/download/v1.0.0/ledgerforge_v1.0.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = eaeac51d24b95ec9850affae50b181d5e99865fb94456d02cc14df9c8c8127cd
+	source_x86_64 = ledgerforge-bin-1.1.0-x86_64.tar.gz::https://github.com/devaccuracy/ledgerforge/releases/download/v1.1.0/ledgerforge_v1.1.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = ea53ed301df4d6997210e2361e184cddb9484b22d2c889d89af2cda134e5e219
+	source_aarch64 = ledgerforge-bin-1.1.0-aarch64.tar.gz::https://github.com/devaccuracy/ledgerforge/releases/download/v1.1.0/ledgerforge_v1.1.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 5ca2a7622dc33f587a2841f9f5e913d32b4c6287ea73a6dc9290fe378e07e426
 
 pkgname = ledgerforge-bin
