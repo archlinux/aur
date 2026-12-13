@@ -1,0 +1,20 @@
+pkgbase = higgsfield-cli-bin
+	pkgdesc = Command-line client for Higgsfield AI image, video, 3D and audio generation models (prebuilt binary)
+	pkgver = 1.2.3
+	pkgrel = 1
+	url = https://github.com/higgsfield-ai/cli
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = higgsfield-cli
+	conflicts = higgsfield-cli
+	source_x86_64 = https://github.com/higgsfield-ai/cli/releases/download/v1.2.3/hf_1.2.3_linux_amd64.tar.gz
+	source_x86_64 = https://raw.githubusercontent.com/higgsfield-ai/cli/v1.2.3/LICENSE
+	sha256sums_x86_64 = 0ed594ae42646d494b9eaeec4359211f6cfd653ce4f790aa4ca6a48c1a431529
+	sha256sums_x86_64 = 9da656d6226936542be59478dbf775057dfdeade2629d35e0832108c2b7aecc0
+	source_aarch64 = https://github.com/higgsfield-ai/cli/releases/download/v1.2.3/hf_1.2.3_linux_arm64.tar.gz
+	source_aarch64 = https://raw.githubusercontent.com/higgsfield-ai/cli/v1.2.3/LICENSE
+	sha256sums_aarch64 = efa302d6d189b81d98d09884830f6b0f89cab7a8c07117825b758d2cc6b49259
+	sha256sums_aarch64 = 9da656d6226936542be59478dbf775057dfdeade2629d35e0832108c2b7aecc0
+
+pkgname = higgsfield-cli-bin
