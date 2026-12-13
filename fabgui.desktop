@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=FabGUI
+GenericName=Fab Library Downloader
+Comment=Browse and download your Fab and Epic Games library
+Exec=fabgui
+Icon=fabgui
+Terminal=false
+Categories=Graphics;
+StartupNotify=true
+StartupWMClass=chromium-127.0.0.1__-Default

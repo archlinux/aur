@@ -1,0 +1,32 @@
+--- a/server.py
++++ b/server.py
+@@ -16,16 +16,17 @@
+ from urllib.parse import parse_qs, unquote, urlparse
+ 
+ APP_DIR = Path(__file__).resolve().parent
+-UI_STATE_PATH = APP_DIR / "ui-state.json"
++DATA_DIR = Path.home() / ".local/share/fabgui"
++UI_STATE_PATH = DATA_DIR / "ui-state.json"
+ # Browser-side view state mirrored on the server, so a new browser profile (FabGUI's own app window) starts with the
+ # same look. Only these localStorage keys, each a JSON string; nothing else is accepted.
+ UI_STATE_KEYS = ("fabgui.appearance.v4", "fabgui.libraryView.v1")
+ UI_STATE_MAX = 512 * 1024
+-SETTINGS_PATH = APP_DIR / "settings.json"
++SETTINGS_PATH = DATA_DIR / "settings.json"
+ STATIC_DIR = APP_DIR / "static"
+ BACKGROUNDS_DIR = STATIC_DIR / "backgrounds"
+-USER_VIDEO_PATH = APP_DIR / "user-video.mp4"
+-LEGACY_VIDEO_PATH = BACKGROUNDS_DIR / USER_VIDEO_PATH.name
++USER_VIDEO_PATH = DATA_DIR / "user-video.mp4"
++LEGACY_VIDEO_PATH = DATA_DIR / "static" / "backgrounds" / USER_VIDEO_PATH.name
+ MAX_VIDEO_UPLOAD = 512 * 1024 * 1024
+ DEFAULT_DOWNLOAD_DIR = str(Path.home() / "Downloads")
+ DEFAULT_FABCLI = os.environ.get("FABGUI_FABCLI", "fabcli")
+@@ -918,6 +919,7 @@
+ 
+ 
+ def main():
++    DATA_DIR.mkdir(mode=0o700, parents=True, exist_ok=True)
+     load_settings()
+     port = int(os.environ.get("FABGUI_PORT", "8000"))
+     server = ThreadingHTTPServer(("127.0.0.1", port), FabGuiHandler)

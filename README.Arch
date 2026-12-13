@@ -1,0 +1,17 @@
+FabGUI on Arch Linux
+===================
+
+Install FabCLI from https://github.com/zirklerite/FabCLI/releases/latest
+and place the fabcli executable on PATH (for example in ~/.local/bin).
+FabGUI does not redistribute FabCLI. A Chromium-family browser is needed
+for the desktop window.
+
+Open FabGUI from the application menu or run fabgui. To use a regular
+browser, start fabgui.service with systemctl --user start fabgui.service
+and visit http://127.0.0.1:8000. The service only listens on loopback.
+
+The package uses ~/.local/share/fabgui for user data. If you previously
+ran install.sh, stop its service and move the old ~/.config/systemd/user/
+fabgui.service and ~/.local/share/applications/fabgui.desktop aside before
+running systemctl --user daemon-reload. Those files can otherwise override
+the packaged service and desktop entry. Keep ~/.local/share/fabgui.

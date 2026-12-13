@@ -1,0 +1,13 @@
+[Unit]
+Description=FabGUI local server
+After=graphical-session-pre.target
+PartOf=graphical-session.target
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python /usr/lib/fabgui/server.py
+Environment="PATH=%h/.local/bin:/usr/local/bin:/usr/bin"
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

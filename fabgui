@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+systemctl --user start fabgui.service
+curl --fail --silent --show-error --retry 5 --retry-connrefused \
+    --retry-max-time 5 --max-time 2 "http://127.0.0.1:${FABGUI_PORT:-8000}/api/health" >/dev/null
+exec /usr/lib/fabgui/fabgui-app "$@"
