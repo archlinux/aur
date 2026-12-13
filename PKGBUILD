@@ -5,17 +5,17 @@
 
 pkgname=vibe-audio-visualizer-git
 _pkgname=vibe
-pkgver=2.3.0.r57.g5358a2d
+pkgver=3.1.0.r0.g265659d
 pkgrel=1
 pkgdesc="A desktop audio visualizer for wayland."
 arch=('x86_64')
 url="https://github.com/TornaxO7/vibe"
 license=('AGPL-3.0-or-later')
 depends=('libxkbcommon' 'alsa-lib' 'wayland' 'wayland-protocols' 'pipewire-alsa' 'vulkan-validation-layers' 'vulkan-headers' 'vulkan-driver' 'pipewire')
-makedepends=('rust' 'git')
+makedepends=('rust' 'git' 'clang')
 source=("$_pkgname::git+$url.git")
 sha256sums=('SKIP')
-conflicts=($_pkgname)
+options=('!lto')
 provides=("${_pkgname}" "vibe-audio-visualizer")
 conflicts=("${_pkgname}" "vibe-audio-visualizer")
 
