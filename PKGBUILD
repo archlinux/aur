@@ -1,6 +1,6 @@
 mrfragger github.com/mrfagger/substitcher
 pkgname=substitcher-bin
-pkgver=26.12.07
+pkgver=26.12.13
 pkgrel=1
 pkgdesc="Audiobook encoder and player with subtitle support"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('gtk3')
 provides=('substitcher')
 conflicts=('substitcher')
 source=("https://github.com/mrfragger/substitcher/releases/download/v${pkgver}/substitcher-x64.AppImage")
-sha256sums=('5f16222d86ec1bf96f3014feaa401c9f15d7b2f9b5f9598aca7fcbbe5757c0a3')
+sha256sums=('f5385ced1dee9b6bfb215dc9c7e458336b1a08a7024d31f7e7d71b9bf9b2dd59')
 
 package() {
     install -Dm755 "$srcdir/substitcher-x64.AppImage" "$pkgdir/opt/substitcher/substitcher.AppImage"
