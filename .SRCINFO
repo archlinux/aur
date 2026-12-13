@@ -1,18 +1,24 @@
 pkgbase = python-hydra-core-bin
-	pkgdesc = A framework for elegantly configuring complex applications (PyPI wheel)
+	pkgdesc = A framework for elegantly configuring complex applications
 	pkgver = 1.3.8
-	pkgrel = 1
+	pkgrel = 3
 	url = https://hydra.cc
 	arch = any
 	license = MIT
+	makedepends = antlr4
+	makedepends = java-runtime>=11
+	makedepends = python-build
 	makedepends = python-installer
+	makedepends = python-wheel
 	depends = python
 	depends = python-omegaconf
 	depends = python-antlr4
 	depends = python-packaging
 	provides = python-hydra-core=1.3.8
 	conflicts = python-hydra-core
-	source = hydra_core-1.3.8-py3-none-any.whl::https://files.pythonhosted.org/packages/13/69/8e5cf7ad847538fc180fbd06e8442b8bede53ee4852458a16e24231395e9/hydra_core-1.3.8-py3-none-any.whl
-	sha512sums = 9ab93f83edb656a2c7affdc98153260e0cc3d79997b7c0d8d3a2542134a836e4c985ff6b43f41e10c925cac7e1d798a56e90e97ad25ca103029c0863ee5273a7
+	source = hydra-1.3.8.tar.gz::https://github.com/hydra-ecosystem/hydra/archive/refs/tags/v1.3.8.tar.gz
+	source = antlr4-jar.patch
+	sha512sums = c4d91649fbcca854a012dc8712d75efb90608bde2e9f14d5adf7158b322d48edd056e35a6d87b53ec1c9fe0d25acb0a61746a5014a6ce4d2d4d4321acfda383b
+	sha512sums = 6767f6334e5da9a18d440e0143edae6e9c05b1ae1df1ff160bf671f7339264f093e1c5522395022aefec4ccea87602726b7a956108be024e51cfd30f6574d273
 
 pkgname = python-hydra-core-bin

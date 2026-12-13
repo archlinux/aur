@@ -1,0 +1,28 @@
+build_prefix: extra-x86_64
+
+maintainers:
+  - github: lucaszhou007
+    email: lucaszhou007@gmail.com
+
+# Public AUR package owned by lucas007. Builds hydra-core from source with
+# Arch's ANTLR 4.13 so the generated parser matches the antlr4 runtime and
+# python-omegaconf; the PyPI wheel ships an ANTLR 4.9 parser that fails on
+# current Arch (ATN version 3 vs 4). Tracks GitHub tags of hydra-ecosystem/hydra.
+# antlr4-jar.patch must be kept in sync with upstream build_helpers.py.
+managed: true
+
+update_on:
+  - source: github
+    repo: hydra-ecosystem/hydra
+    # tags are vX.Y.Z, strip the leading v for pkgver
+    prefix: v
+
+pre_build_script: |
+  if getattr(_G, 'newver', None):
+      update_pkgver_and_pkgrel(_G.newver)
+  else:
+      update_pkgrel()
+
+post_build_script: |
+  git_pkgbuild_commit()
+  update_aur_repo()
