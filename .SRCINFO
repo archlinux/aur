@@ -1,6 +1,6 @@
 pkgbase = videocut
 	pkgdesc = Fast mp4/matroska/Av1/webm/mp2/mpts lossless Video cutter
-	pkgver = 4.0.0
+	pkgver = 4.0.1
 	pkgrel = 1
 	url = https://github.com/kanehekili/VideoCut
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = videocut
 	depends = mpv
 	depends = ffmpeg>=2:6.0
 	depends = python-pillow
-	source = https://github.com/kanehekili/VideoCut/releases/download/4.0.0/videocut4.0.0.tar
-	sha256sums = 79039d792098ef0e1cf6c078b519fe5bb9bd85286f12982690c08a02bdd34453
+	source = https://github.com/kanehekili/VideoCut/releases/download/4.0.1/videocut4.0.1.tar
+	sha256sums = 5cce34bb13e2390b21a99ca7d5c2a8b775826e442663bb1b82adc619cf97f1a5
 
 pkgname = videocut
