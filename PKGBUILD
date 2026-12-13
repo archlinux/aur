@@ -3,10 +3,10 @@
 pkgname=wish-agent-bin
 _pkgname=wish-agent
 pkgver=0.2.13
-pkgrel=1
+pkgrel=2
 pkgdesc="Self-hosted AI agent server and web app: long-lived sessions, shell tools and many model providers"
 arch=('x86_64' 'aarch64')
-url="https://github.com/WindustH/wish-core"
+url="https://github.com/WindustH/wish-app"
 license=('MIT')
 depends=('glibc' 'libgcc')
 provides=("$_pkgname")
