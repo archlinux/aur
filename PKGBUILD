@@ -1,8 +1,9 @@
 # Maintainer: Michał Wojdyła < micwoj9292 at gmail dot com >
 
 pkgname=xorg-xfs
-pkgver=1.2.2
-pkgrel=2
+_commit=e431df1cefc2e5403ddaf839525987d7de157a1c
+pkgver=1.2.2.r7.ge431df1
+pkgrel=1
 pkgdesc="X Font Server"
 arch=('x86_64' 'i686')
 url="https://xorg.freedesktop.org/"
@@ -11,8 +12,14 @@ depends=('libxfont2')
 makedepends=('git' 'xorg-font-util' 'xorgproto' 'xtrans')
 groups=('xorg-apps' 'xorg')
 #source=(https://xorg.freedesktop.org/archive/individual/app/xfs-${pkgver}.tar.gz)
-source=(git+https://gitlab.freedesktop.org/xorg/app/xfs.git#tag=xfs-$pkgver)
-sha256sums=('2cf103d1927e9ffd2a96a9a3107466737041f47d3194d7c1d5a65d66e27b517c')
+#source=(git+https://gitlab.freedesktop.org/xorg/app/xfs.git#tag=xfs-$pkgver)
+source=(git+https://gitlab.freedesktop.org/xorg/app/xfs.git#commit=$_commit)
+sha256sums=('962ca366c3b1aef9b69f017621d96f0c809520a8d737fddc583bc0a3811ed5fa')
+
+pkgver() {
+  cd xfs
+  git describe | sed "s/^xfs-//; s/-/.r/; s/-/./"
+}
 
 prepare() {
   cd xfs
