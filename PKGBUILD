@@ -12,7 +12,7 @@
 # inside a namcap-valid directory.
 pkgname=kodak-alaris-e1000
 pkgver=4.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Driver and SANE backend for Kodak Alaris E1000 series scanners (E1025, E1030, E1035, E1040)'
 arch=('x86_64')
 url='https://www.kodakalaris.com/en/products/e1035-scanner'
@@ -170,6 +170,9 @@ package() {
   # root-created: root processes (udev's pnphelper, sudo scanimage) write fixed log names
   # here, and only sticky dirs get the kernel's symlink protection.
   install -Dm644 /dev/stdin "$pkgdir/usr/lib/tmpfiles.d/$pkgname.conf" <<'EOF'
+d /var/kodak/common 1777 root root -
+d /var/kodak/common/kascannerservice 1777 root root -
+d /var/kodak/common/kascannerservice/filters 1777 root root -
 d /var/kodak/kds_e1000 1777 root root -
 d /var/kodak/kds_e1000/common 1777 root root -
 d /var/kodak/kds_e1000/data 1777 root root -

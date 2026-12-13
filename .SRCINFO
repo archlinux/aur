@@ -1,7 +1,7 @@
 pkgbase = kodak-alaris-e1000
 	pkgdesc = Driver and SANE backend for Kodak Alaris E1000 series scanners (E1025, E1030, E1035, E1040)
 	pkgver = 4.2.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.kodakalaris.com/en/products/e1035-scanner
 	arch = x86_64
 	license = LicenseRef-Kodak-Alaris-EULA
