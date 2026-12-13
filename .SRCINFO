@@ -1,14 +1,15 @@
 pkgbase = kpscript
 	pkgdesc = KeePass scripting utility
-	pkgver = 2.58
+	pkgver = 2.62
 	pkgrel = 1
 	url = http://keepass.info/plugins.html#kpscript
+	install = kpscript.install
 	arch = any
 	license = GPL
 	depends = keepass
-	source = http://keepass.info/extensions/v2/kpscript/KPScript-2.58.zip
+	source = http://keepass.info/extensions/v2/kpscript/KPScript-2.62.zip
 	source = kpscript
-	sha256sums = 07bc724d5e47de3349b5b0151eff6372d39f6d3c9aa756008a57ded26e9ce846
-	sha256sums = 1d08f7064b05f8b746009f7f851f7221c4504131e0d6c1b2dc6fe8d5cc1e2e52
+	sha256sums = d87336c432ca02ef44f8c3acf2119abe675989999f564036676d452cb6dfc899
+	sha256sums = 964802ff1320abc1b1d20b181ef8e4a8cdaf01c5b11fae1bc76c4a0d4c0aea59
 
 pkgname = kpscript
