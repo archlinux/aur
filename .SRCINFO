@@ -78,7 +78,7 @@ pkgbase = trafficserver
 	validpgpkeys = 894CE665B46B08390F3E6DB1A733550146C06766
 	sha256sums = 352957dc55cab2dd9accfa6b02f1c827109a6b6bb34607381743dbfb8de3b87f
 	sha256sums = SKIP
-	sha256sums = SKIP
-	sha256sums = SKIP
+	sha256sums = af3895b30462ad7f230a733d07dc8a8b0d3996dc084d909a29fed251504d3319
+	sha256sums = 803233caa576d36e20071350580aa14da37c2079e06064ed60dd8f7d5cab39ce
 
 pkgname = trafficserver
