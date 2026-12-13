@@ -14,9 +14,13 @@ pkgrel=1
 epoch=2
 pkgdesc="FireDragon is a cross-platform, feature-rich and privacy-focused web browser"
 url="https://gitlab.com/garuda-linux/firedragon/firedragon13"
-arch=(x86_64 aarch64)
+arch=(
+  x86_64
+  aarch64
+)
 license=(MPL-2.0)
-depends=(alsa-lib
+depends=(
+  alsa-lib
   at-spi2-core
   bash
   cairo
@@ -45,8 +49,10 @@ depends=(alsa-lib
   nspr
   nss
   pango
-  ttf-font)
-makedepends=(cbindgen
+  ttf-font
+)
+makedepends=(
+  cbindgen
   clang
   diffutils
   imake
@@ -67,25 +73,34 @@ makedepends=(cbindgen
   wasi-libc++abi
   xorg-server-xvfb
   yasm
-  zip)
-optdepends=('hunspell-en_US: Spell checking, American English'
+  zip
+)
+optdepends=(
+  'hunspell-en_US: Spell checking, American English'
   'libnotify: Notification integration'
   'networkmanager: Location detection via available WiFi networks'
   'onnxruntime: Local machine learning features such as smart tab groups'
   'speech-dispatcher: Text-to-Speech'
-  'xdg-desktop-portal: Screensharing with Wayland')
+  'xdg-desktop-portal: Screensharing with Wayland'
+)
 provides=($_pkgname)
 conflicts=($_pkgname)
 replaces=($__pkgname-next)
-options=(!emptydirs
+options=(
+  !emptydirs
   !lto
-  !makeflags)
+  !makeflags
+)
 install=$_pkgname.install
 noextract=($_gentoo)
-source=($_pkgname-v$_pkgver.source.tar.xz::$url/-/releases/v$_pkgver/downloads/$_pkgname.source.tar.xz
-  https://dev.gentoo.org/~juippis/mozilla/patchsets/$_gentoo)
-sha256sums=('0463bfd1a82efcd587d1a0f9efab221e4926b69c8579ebed002d4288c17653d7'
-  'bb1f349a2846d2daa1c49e995e120c9a1e78f399e3d3008afccde73ae00e17b1')
+source=(
+  $_pkgname-v$_pkgver.source.tar.xz::$url/-/releases/v$_pkgver/downloads/$_pkgname.source.tar.xz
+  https://dev.gentoo.org/~juippis/mozilla/patchsets/$_gentoo
+)
+sha256sums=(
+  0463bfd1a82efcd587d1a0f9efab221e4926b69c8579ebed002d4288c17653d7
+  bb1f349a2846d2daa1c49e995e120c9a1e78f399e3d3008afccde73ae00e17b1
+)
 
 prepare() {
   mkdir -p mozbuild pnpm
