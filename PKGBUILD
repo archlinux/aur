@@ -1,7 +1,7 @@
 # Maintainer: 7pxvr <grigorijl015@gmail.com>
 
 pkgname=cuewire-bin
-pkgver=0.3.6
+pkgver=0.3.7
 pkgrel=1
 pkgdesc="A native Linux soundboard and PipeWire audio router (prebuilt binary)"
 arch=('x86_64')
@@ -28,7 +28,7 @@ provides=('cuewire' 'soundux' 'soundux-mod')
 conflicts=('cuewire' 'soundux' 'soundux-git' 'soundux-mod')
 options=('!strip' '!debug')
 source=("cuewire-${pkgver}-${pkgrel}-x86_64.pkg.tar.zst::https://github.com/7pxvr/Cuewire/releases/download/${pkgver}/cuewire-${pkgver}-${pkgrel}-x86_64.pkg.tar.zst")
-sha256sums=('eefd163252794eeca485a61aeb7524cccf7692ba3e8994263cce020122a912c6')
+sha256sums=('645535edeabfae24bab6a70cabb43ceecc6c698d0d31e3a3c4704359f53e2718')
 
 package() {
   cp -a "${srcdir}/opt" "${pkgdir}/"
