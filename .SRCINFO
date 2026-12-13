@@ -1,0 +1,17 @@
+pkgbase = hyakume-bin
+	pkgdesc = Simulate message scheduling and replay queue decisions in the terminal
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://hyakume.org
+	arch = x86_64
+	license = Apache-2.0
+	license = MIT
+	license = Unicode-3.0
+	provides = hyakume=0.1.1
+	conflicts = hyakume
+	options = !strip
+	options = !debug
+	source_x86_64 = hyakume-0.1.1-linux-x64.tar.gz::https://github.com/nuggocto/hyakume/releases/download/v0.1.1/hyakume-linux-x64.tar.gz
+	sha256sums_x86_64 = e72031503fbfae58715e89f0e64105f935bb59c7022ec822002f55db7d924747
+
+pkgname = hyakume-bin
