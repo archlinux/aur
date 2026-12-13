@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Todoist TUI and CLI for the terminal"
 
-pkgver=1.9.0
+pkgver=1.9.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('fd2b360d6d1f62c980a6ccd331764d7d28d2ecb754edd07b9e6dc833d2607d4e')
-sha256sums_aarch64=('be6cb1041c09aa4012b629b118e0ed01a1e1000bf10751ad9417b3e9f1bd894d')
+sha256sums_x86_64=('fe618df213b9c97e21e7cc69f45b41bf9542e9afe33010ca70bbf64958d3cda9')
+sha256sums_aarch64=('ab780caaf3bd129b06f88c983d13076cac78d4fea1a3d346e2f0e2a48dc0c4cf')
 
 
 case ${CARCH} in
