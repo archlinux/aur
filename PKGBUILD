@@ -13,8 +13,10 @@ depends=(python-mastodon
 	 python-humanize
 	 python-click
 	 python-colored
-	 python-emoji)
-makedepends=(python-distribute)
+	 python-emoji
+	 python-dateutil
+	 python-pytimeparse
+	 python-setuptools)
 source=("${pkgname}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${pkgname::1}/${pkgname}/${pkgname}-${pkgver}.tar.gz"
          "0001-Fix-for-later-versions-of-colored.patch")
 sha256sums=('ae30d2cec798d9b72eed378c5181c00cf3a5177ab09bb71fd6e4e20f9f860c93'
