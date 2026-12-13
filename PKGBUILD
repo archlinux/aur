@@ -26,7 +26,7 @@
 
 pkgname=jennifer-git
 _realname=jennifer
-pkgver=0.29.0.r1.g0254c7d
+pkgver=0.30.0.r0.g128de35
 pkgrel=1
 pkgdesc='Jennifer programming language interpreter (built from source)'
 arch=('x86_64' 'aarch64')
@@ -73,6 +73,8 @@ build() {
     # module path); /usr is where package() installs.
     make build GOBUILDFLAGS=-trimpath PREFIX=/usr
     make build-tinygo-dev PREFIX=/usr
+    # The symbol index of the built interpreter (M31.21), next to JENNIFER.md.
+    make symbols
 }
 
 check() {
@@ -144,4 +146,6 @@ package() {
 
     # Language reference for coding assistants (also a human quick-reference).
     install -Dm644 JENNIFER.md "$pkgdir/usr/share/doc/jennifer/JENNIFER.md"
+    # The symbol index (M31.21): every builtin and module symbol, for local tools.
+    install -Dm644 symbols.json "$pkgdir/usr/share/doc/jennifer/symbols.json"
 }
