@@ -3,38 +3,29 @@
 # Contributor: Adam Jedlička <adajedlicka@gmail.com>
 
 pkgname=filius
-pkgver=2.14.0
+pkgver=2.15.0
 pkgrel=1
 pkgdesc="Network simulation program for education"
 arch=('any')
-url="http://www.lernsoftware-filius.de"
-license=('GPL-2.0-only' 'GPL-3.0-only')
+url="https://www.lernsoftware-filius.de"
+license=('GPL-2.0-only OR GPL-3.0-only')
 depends=('java-runtime>=17')
 source=(
-  "http://www.lernsoftware-filius.de/downloads/Setup/${pkgname}-${pkgver}.zip"
+  "${url}/downloads/Setup/${pkgname}-${pkgver}.zip"
   'filius.png'  # 128x128 icon
 )
-sha256sums=('9b691f995821810428f6f430a2badf7dffea9e7281ef55b42641894749294b9e'
+sha256sums=('cc62c12193e242ff3fbe3277ad2d914702f86f80a18be5279af120c81f44f015'
             'faa27deb74b220033294338001b0ffbf5a999756773d0222d4582c4e9d1eea2e')
-
-prepare() {
-  rm -f Filius.exe Filius.command
-}
 
 package() {
   # Program
   install -Dm644 -t "$pkgdir/usr/share/filius" filius.jar
   install -Dm755 -t "$pkgdir/usr/share/filius" filius.sh
-  cp -r config hilfe img lib tmpl "$pkgdir/usr/share/filius/"
+  cp -r --no-preserve=mode config hilfe img lib tmpl "$pkgdir/usr/share/filius/"
 
-  # Normalise permissions from zip file
-  find "$pkgdir/usr/share/filius" -type d -exec chmod 755 {} +
-  find "$pkgdir/usr/share/filius" -type f ! -name 'filius.sh' -exec chmod 644 {} +
-
-  # Documentation and licences
+  # Documentation
   install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" \
     Changelog.md Einfuehrung_Filius.pdf Introduction_Filius.pdf
-  install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" GPLv2.txt GPLv3.txt
 
   # Launcher
   install -Dm755 /dev/stdin "$pkgdir/usr/bin/filius" <<'EOF'
@@ -66,7 +57,7 @@ EOF
 Name=Filius
 Comment=Learn how computer networks are built
 Comment[de]=Lernsoftware zu Rechnernetzen
-Exec=filius %U
+Exec=filius %f
 Icon=filius
 Terminal=false
 Type=Application
