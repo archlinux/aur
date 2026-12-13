@@ -1,6 +1,6 @@
 pkgbase = radiance-cdna2-git
 	pkgdesc = C++20/HIP inference server for AMD CDNA2 (gfx90a, MI200), OpenAI-compatible HTTP API
-	pkgver = 2.7.0.r1395.g4f4f3d8
+	pkgver = 2.7.0.r1411.g3cbce98
 	pkgrel = 1
 	url = https://github.com/tocque/radiance-cdna2
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = radiance-cdna2-git
 	conflicts = radiance-inference-git
 	options = !lto
 	options = !debug
-	source = radiance-cdna2-git::git+https://github.com/tocque/radiance-cdna2.git#commit=4f4f3d8bac2d234885659a4cc7967b369fb0fcb0
+	source = radiance-cdna2-git::git+https://github.com/tocque/radiance-cdna2.git#commit=3cbce98e55998baf49c4c5fef70de31ac84231ef
 	source = inkling2-format-security.patch
 	source = qwenimageeditplus-format-security.patch
 	sha512sums = SKIP

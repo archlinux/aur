@@ -7,8 +7,8 @@
 # the pinned commit. lilac advances _commit on each upstream push; that diff
 # line is what lets the -git package pass the AUR gate.
 pkgname=radiance-cdna2-git
-_commit=4f4f3d8bac2d234885659a4cc7967b369fb0fcb0
-pkgver=2.7.0.r1395.g4f4f3d8
+_commit=3cbce98e55998baf49c4c5fef70de31ac84231ef
+pkgver=2.7.0.r1411.g3cbce98
 pkgrel=1
 pkgdesc='C++20/HIP inference server for AMD CDNA2 (gfx90a, MI200), OpenAI-compatible HTTP API'
 arch=('x86_64')
