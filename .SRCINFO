@@ -1,6 +1,6 @@
 pkgbase = turnon
 	pkgdesc = Turn on devices in your network
-	pkgver = 2026.11
+	pkgver = 2026.12.13
 	pkgrel = 1
 	url = https://codeberg.org/swsnr/turnon
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = turnon
 	depends = qt6-base
 	depends = qt6-scxml
 	depends = qt6-declarative
-	source = git+https://codeberg.org/swsnr/turnon#tag=v2026.11
-	sha256sums = 225f1a0cef4fb1ec252a92a851a458ec89a3f44d17a1f377f5a876e8e2801422
+	source = git+https://codeberg.org/swsnr/turnon#tag=v2026.12.13
+	sha256sums = f5df6727c39f8e86daaafb310df4899714fe87729a23611e9fcfd3b0df77c537
 
 pkgname = turnon
