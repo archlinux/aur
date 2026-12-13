@@ -1,0 +1,33 @@
+pkgbase = yazi-helix-bin
+	pkgdesc = Yazi terminal file manager with Helix keybindings and motions
+	pkgver = 26.9.1.helix.1
+	pkgrel = 1
+	url = https://codeberg.org/alejo-c/yazi
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	optdepends = ttf-font-nerd: for icons
+	optdepends = ffmpeg: for video thumbnails
+	optdepends = 7zip: for archive extraction and preview
+	optdepends = jq: for JSON preview
+	optdepends = poppler: for PDF preview
+	optdepends = fd: for file searching
+	optdepends = ripgrep: for file content searching
+	optdepends = fzf: for quick file subtree navigation
+	optdepends = zoxide: for historical directories navigation
+	optdepends = resvg: for SVG preview
+	optdepends = imagemagick: for image and font preview
+	optdepends = xclip: for X11 clipboard support
+	optdepends = xsel: for X11 clipboard support
+	optdepends = wl-clipboard: for Wayland clipboard support
+	optdepends = chafa: for ASCII image preview as fallback
+	optdepends = git: for Yazi package management
+	provides = yazi=26.9.1
+	conflicts = yazi
+	options = !strip
+	options = !debug
+	source_x86_64 = yazi-helix-bin-26.9.1.helix.1-x86_64.tar.gz::https://codeberg.org/alejo-c/yazi/releases/download/v26.9.1-helix.1/yazi-helix-v26.9.1-helix.1-x86_64.tar.gz
+	sha256sums_x86_64 = e98b6e91c08d607319140113cd1cd3faaa78cd592cc4a7180fdd42f7a3c94d4a
+
+pkgname = yazi-helix-bin
