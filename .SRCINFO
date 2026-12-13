@@ -1,0 +1,37 @@
+pkgbase = sweets-git
+	pkgdesc = Dynamic Wayland compositor with Lua configuration (development branch)
+	pkgver = r1430.g7a5bdbd3
+	pkgrel = 1
+	url = https://github.com/sweetwm/Sweets
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = libdrm
+	makedepends = rust
+	depends = cairo
+	depends = glib2
+	depends = glibc
+	depends = libgcc
+	depends = libglvnd
+	depends = libinput>=1.23
+	depends = libxkbcommon
+	depends = mesa
+	depends = pango
+	depends = seatd
+	depends = systemd-libs
+	depends = wayland
+	optdepends = foot: default terminal shortcut
+	optdepends = xorg-xwayland: run X11 applications
+	optdepends = xdg-desktop-portal-gtk: file chooser and other desktop portals
+	optdepends = xdg-desktop-portal-wlr: screenshot and screen sharing portals
+	provides = sweets
+	conflicts = sweets
+	conflicts = sweets-bin
+	options = !strip
+	options = !debug
+	options = !lto
+	source = sweets::git+https://github.com/sweetwm/Sweets.git#branch=unstable
+	sha256sums = SKIP
+
+pkgname = sweets-git
