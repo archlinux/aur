@@ -3,7 +3,7 @@
 # Contributor: Joe Davison <joe@warhaggis.com>
 
 pkgname=lgogdownloader
-pkgver=3.20
+pkgver=3.21
 pkgrel=1
 pkgdesc="Open source downloader for GOG.com games, uses the GOG.com API"
 url="https://github.com/Sude-/lgogdownloader"
@@ -26,7 +26,7 @@ makedepends=(
     help2man
     )
 source=("https://github.com/Sude-/lgogdownloader/releases/download/v${pkgver}/lgogdownloader-${pkgver}.tar.gz")
-sha256sums=('14dbbaf7d6764143444dbb5be8a53d8fdea6d8647204e05ed81f8dd5e80a4fde')
+sha256sums=('1d02d5a0491915bc645a91706b73224a6bc65670b5bceda77956c295177da6df')
 
 build() {
   local _flags=(
