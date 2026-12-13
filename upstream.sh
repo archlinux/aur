@@ -4,8 +4,12 @@
 pkg_detect_latest() {
 	local api_url="https://api.github.com/repos/xifan2333/paddy/releases/latest"
 	local json_data version
+	local -a auth_header=()
+	if [[ -n "${GITHUB_TOKEN:-}" ]]; then
+		auth_header=(-H "Authorization: Bearer ${GITHUB_TOKEN}")
+	fi
 
-	json_data="$(curl -fsSL "${api_url}")"
+	json_data="$(curl -fsSL --retry 3 --retry-delay 2 "${auth_header[@]}" "${api_url}")"
 	if [[ -z "${json_data}" ]]; then
 		echo "Failed to fetch data from ${api_url}" >&2
 		return 1

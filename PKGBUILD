@@ -18,11 +18,17 @@ package() {
 	cd "${srcdir}/paddy-${pkgver}-x86_64-unknown-linux-gnu"
 
 	install -Dm755 "${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
+	if [[ -f paddy-thumbs ]]; then
+		install -Dm755 paddy-thumbs "${pkgdir}/usr/bin/paddy-thumbs"
+	fi
 	if [[ -f examples/paddy.desktop ]]; then
 		install -Dm644 examples/paddy.desktop "${pkgdir}/usr/share/wayland-sessions/paddy.desktop"
 	fi
 	if [[ -f examples/init ]]; then
 		install -Dm644 examples/init "${pkgdir}/usr/share/doc/${_pkgname}/examples/init"
+	fi
+	if [[ -f examples/paddy-overview ]]; then
+		install -Dm755 examples/paddy-overview "${pkgdir}/usr/share/doc/${_pkgname}/examples/paddy-overview"
 	fi
 	install -Dm644 README.md "${pkgdir}/usr/share/doc/${_pkgname}/README.md"
 	install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE"
