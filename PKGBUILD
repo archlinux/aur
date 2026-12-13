@@ -2,9 +2,9 @@
 # Contributor: Luis Martinez <luis dot martinez at disroot dot org>
 
 pkgname=oxiclean
-pkgver=1.9.0
+pkgver=1.10.0
 pkgrel=1
-pkgdesc="Fast Cross-Distribution Linux System Cleaner written in Rust"
+pkgdesc="Fast Cross-Distribution Linux System Cleaner"
 arch=('x86_64')
 url="https://github.com/croaky-fx/oxiclean"
 license=('MIT')
@@ -33,8 +33,7 @@ build() {
 check() {
   export RUSTUP_TOOLCHAIN=stable
   cd "$pkgname"
-  # One test in 1.9.0 can fail by timing (fixed in later releases), so it is skipped.
-  cargo test --frozen --all-features -- --skip test_look_for_finds_a_process_by_its_command_line_and_not_itself
+  cargo test --frozen --all-features
 }
 
 package() {
