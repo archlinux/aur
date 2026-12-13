@@ -1,7 +1,7 @@
 pkgbase = rgx-search-git
 	pkgdesc = Ripgrep-compatible search inside PDFs, Office documents, archives, 3D models, LLM checkpoints, databases and e-mail (git build)
 	pkgver = 0.1.10.r4.gc75150f0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/danalec/rgx
 	arch = x86_64
 	arch = aarch64
@@ -10,6 +10,7 @@ pkgbase = rgx-search-git
 	makedepends = rustup
 	depends = glibc
 	depends = gcc-libs
+	provides = rgx
 	provides = rgx-search
 	conflicts = rgx-search
 	conflicts = rgx-search-bin

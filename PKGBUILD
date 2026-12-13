@@ -10,14 +10,14 @@
 
 pkgname=rgx-search-git
 pkgver=0.1.10.r4.gc75150f0
-pkgrel=1
+pkgrel=2
 pkgdesc="Ripgrep-compatible search inside PDFs, Office documents, archives, 3D models, LLM checkpoints, databases and e-mail (git build)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/danalec/rgx"
 license=('Apache-2.0')
 depends=('glibc' 'gcc-libs')
 makedepends=('git' 'rustup')
-provides=('rgx-search')
+provides=('rgx' 'rgx-search')
 conflicts=('rgx-search' 'rgx-search-bin' 'rgx-search-avx2-bin' 'rgx-search-v2-bin' 'rgx-search-v4-bin' 'rgx-search-znver4-bin')
 source=("git+${url}.git")
 sha256sums=('SKIP')
