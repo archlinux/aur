@@ -1,6 +1,6 @@
 pkgbase = k-launcher
 	pkgdesc = Wayland command palette launcher with fuzzy search, frecency, and plugin support
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/GKaszewski/k-launcher
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = k-launcher
 	optdepends = wl-clipboard: clipboard support on Wayland
 	optdepends = xclip: clipboard support on X11
 	optdepends = xdg-utils: open files and URLs
-	source = k-launcher-0.2.1.tar.gz::https://github.com/GKaszewski/k-launcher/archive/v0.2.1.tar.gz
-	sha256sums = 1ed5396ce9232d61fe63322d1284e38cb72418b08add85be11ae07e2c7527ad7
+	source = k-launcher-0.2.2.tar.gz::https://github.com/GKaszewski/k-launcher/archive/v0.2.2.tar.gz
+	sha256sums = 4c1dc9f6d87ce8e8c5aa2ef9a221f551b662f7170cdaf63387d517accf6a631f
 
 pkgname = k-launcher
