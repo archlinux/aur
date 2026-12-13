@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=xalgorix-bin
-pkgver=4.6.229
+pkgver=4.6.230
 pkgrel=1
 pkgdesc="AI penetration testing agent that exploit-verifies every finding"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/xalgori
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/xalgorix-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/xalgorix-linux-arm64")
 sha256sums=('d93b22599cc72433177e2abee8d77d80bca664120af7c6a70a5d4ae2a12bbd44')
-sha256sums_x86_64=('344c54ca4eef022e31f2c6c98917c6b5d5dce7d9e46fe4f30a24b6d55de86ec1')
-sha256sums_aarch64=('769585e4d60881be16168db0157fb319ccdbaf4bb9a641bfbe3320008c5c1e72')
+sha256sums_x86_64=('250cafcdb747c104397cc762ae8ddacaccd1b0c5407c6b2d5f9661cb7f995bd5')
+sha256sums_aarch64=('f68b167fd19cd521a27c7d8e17a4c92422cf4d2141d5e4fdb45fe1f5a17eb29c')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/xalgorix"
