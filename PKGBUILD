@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=vibeguard-bin
-pkgver=0.2.6
+pkgver=0.2.7
 pkgrel=1
 pkgdesc="Lightweight privacy guard for AI coding agents"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/inkdust
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/vibeguard_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/vibeguard_linux_arm64.tar.gz")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('cb9fbdf9b6527da5bd69631eeca205935df6e10e73294e47d851aba21bd3e949')
-sha256sums_aarch64=('23e2410a728f80c51372ea18a713f7946d6a6971958d42c6158682d27742fccb')
+sha256sums_x86_64=('06ef23cdf84ef1601ebc712e07a1e838655a2019f58fe19f851ad2181ee8941d')
+sha256sums_aarch64=('12af0fa007f55c7068b9aa39c910298e673f7340e6cb40fc4acf2cfc2fd27618')
 
 package() {
   install -Dm755 "vibeguard" "${pkgdir}/usr/bin/vibeguard"
