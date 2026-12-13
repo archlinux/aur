@@ -1,17 +1,17 @@
 pkgbase = easytier-nightly-bin
 	pkgdesc = Mesh VPN with WireGuard support (nightly, prebuilt core/cli/web)
-	pkgver = 2.7.1.r20261211.454979c
-	pkgrel = 2
+	pkgver = 2.7.1.r20261212.7141ec4
+	pkgrel = 1
 	url = https://github.com/EasyTier/EasyTier
 	arch = x86_64
 	arch = aarch64
 	arch = riscv64
 	arch = loong64
 	license = LGPL-3.0-only
-	provides = easytier=2.7.1.r20261211.454979c
-	provides = easytier-core=2.7.1.r20261211.454979c
-	provides = easytier-cli=2.7.1.r20261211.454979c
-	provides = easytier-web=2.7.1.r20261211.454979c
+	provides = easytier=2.7.1.r20261212.7141ec4
+	provides = easytier-core=2.7.1.r20261212.7141ec4
+	provides = easytier-cli=2.7.1.r20261212.7141ec4
+	provides = easytier-web=2.7.1.r20261212.7141ec4
 	conflicts = easytier
 	conflicts = easytier-core
 	conflicts = easytier-cli
@@ -22,10 +22,10 @@ pkgbase = easytier-nightly-bin
 	conflicts = easytier-cli-git
 	conflicts = easytier-web-git
 	conflicts = easytier-pre-bin
-	noextract = easytier-nightly-bin-x86_64-2.7.1.r20261211.454979c-2.zip
-	noextract = easytier-nightly-bin-aarch64-2.7.1.r20261211.454979c-2.zip
-	noextract = easytier-nightly-bin-riscv64-2.7.1.r20261211.454979c-2.zip
-	noextract = easytier-nightly-bin-loong64-2.7.1.r20261211.454979c-2.zip
+	noextract = easytier-nightly-bin-x86_64-2.7.1.r20261212.7141ec4-1.zip
+	noextract = easytier-nightly-bin-aarch64-2.7.1.r20261212.7141ec4-1.zip
+	noextract = easytier-nightly-bin-riscv64-2.7.1.r20261212.7141ec4-1.zip
+	noextract = easytier-nightly-bin-loong64-2.7.1.r20261212.7141ec4-1.zip
 	options = !strip
 	options = !debug
 	source = LICENSE
@@ -38,13 +38,13 @@ pkgbase = easytier-nightly-bin
 	b2sums = 58eb310898f44b6f9a46a0b2bea09ea0bc910decda35a7429bb237187981b9a97174e02f788b15c34fab49e26beba84f25c30e93b93a1531bc194fae696e6fd4
 	b2sums = 5a8d815a9dfb7d4316349b34ed3e0074b9b5c93cae5bb1aa5f7e80e864c18bd1fe026909b514833714f0ecb0915d838c4858cc2f70fb25aa1484b72216ef13fd
 	b2sums = 7d3fce3349bf8a007973c9102b47f628cc693b4323a955d60aa8a5b1d639abd1dc2cf6f565e7f16a1552c1e5f9a0a3755c722418a2fe83d3d70f5c7670aad37e
-	source_x86_64 = easytier-nightly-bin-x86_64-2.7.1.r20261211.454979c-2.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-x86_64-v2.7.1.zip
+	source_x86_64 = easytier-nightly-bin-x86_64-2.7.1.r20261212.7141ec4-1.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-x86_64-v2.7.1.zip
 	b2sums_x86_64 = 37cde306165575a3c98ab7e76da84b505376f6a96ac3ef6f6d2c3ad661ddfd82816345ac5a2c36ad3b069fb70438c197ebf1f08136a420d33f3027d1bac20bd1
-	source_aarch64 = easytier-nightly-bin-aarch64-2.7.1.r20261211.454979c-2.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-aarch64-v2.7.1.zip
+	source_aarch64 = easytier-nightly-bin-aarch64-2.7.1.r20261212.7141ec4-1.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-aarch64-v2.7.1.zip
 	b2sums_aarch64 = 02ef6f5320335b64b0c93edc43d2b7d79a1ea46d542724ca7835a392dbc4b8497e6c6773de6bbbc4f5dd60df628bcd5b645f008a5bea279d098c7541e5358291
-	source_riscv64 = easytier-nightly-bin-riscv64-2.7.1.r20261211.454979c-2.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-riscv64-v2.7.1.zip
+	source_riscv64 = easytier-nightly-bin-riscv64-2.7.1.r20261212.7141ec4-1.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-riscv64-v2.7.1.zip
 	b2sums_riscv64 = a8da7001a6f807ac460e146d4b79a557ea24de14201271c1155dc1bec1b468ff1ffd1269f477c35447ac1ac51c9ffbaa53b63f4a013f525099c81774089652d1
-	source_loong64 = easytier-nightly-bin-loong64-2.7.1.r20261211.454979c-2.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-loongarch64-v2.7.1.zip
+	source_loong64 = easytier-nightly-bin-loong64-2.7.1.r20261212.7141ec4-1.zip::https://github.com/EasyTier/EasyTier/releases/download/nightly/easytier-linux-loongarch64-v2.7.1.zip
 	b2sums_loong64 = 9caa3eeb5fc0edc75ce5b461ecb80789d96dba393d255bdcce399fb2554c6ca4d8f300d15a98f7787b6804fa586c046f0e5d101f84275b59e196db7c6ab52081
 
 pkgname = easytier-nightly-bin
