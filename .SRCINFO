@@ -1,11 +1,12 @@
 pkgbase = sourcemod-smjansson
 	pkgdesc = SMJansson, a JSON extension of SourceMod (in the addons folder of sourcemod)
-	pkgver = 2.15.1.1
-	pkgrel = 4
+	pkgver = 2.15.1.2
+	pkgrel = 1
 	url = https://github.com/davenonymous/SMJansson
 	arch = x86_64
 	license = GPL-3.0-only
 	license = LicenseRef-SMJansson-exception
+	checkdepends = smrunner
 	checkdepends = sourcemod-scripting
 	makedepends = ambuild
 	makedepends = clang
@@ -18,8 +19,8 @@ pkgbase = sourcemod-smjansson
 	depends = lib32-jansson
 	depends = libgcc
 	depends = sourcemod
-	source = SMJansson-49886bbc0f8520b4c335a12e974c1aa044aa5b8f.tar.gz::https://github.com/davenonymous/SMJansson/archive/49886bbc0f8520b4c335a12e974c1aa044aa5b8f.tar.gz
-	sha512sums = edee38448f9b9e6cd5b81bb497e04b091f3d4099d6d4890ada02911b2f4fe6ed183b4bc62d8d2c971860d1ede9a0e3927564a0328abb5f12fb31f45e49ce6f9b
-	b2sums = 2cad9699ad5387bccabcd8844272b1ae366d2f527bf014f85d4bee0ab3729f69ffc6d3dddf49e0a4d1bbc8875a1d2949df7a7353aaa50114a9c2555ecdd5e659
+	source = SMJansson-v2.15.1-2.tar.gz::https://github.com/davenonymous/SMJansson/archive/refs/tags/v2.15.1-2.tar.gz
+	sha512sums = 73aef5f79c2045b2990f2f9ad4c93715f0936ccfcafe77ba0da9438180b5ce8fdfb6b07f9c14cc13c89903bf74e8fd92dfa461b047106b5d2f4ce60584665178
+	b2sums = d07dc92acdfb02527b76ae86c961baf4617711a13005806088851e5cbf3ada86c3bafc6b467f9853311ebf89be8c3f8565034e2ee33816d0606df69c942b69f0
 
 pkgname = sourcemod-smjansson
