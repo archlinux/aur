@@ -1,6 +1,6 @@
 pkgbase = engined
 	pkgdesc = Local model door: one OpenAI-shaped endpoint that owns every inference container on the box
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/Rethunk-Tech/engined
 	install = engined.install
@@ -14,7 +14,7 @@ pkgbase = engined
 	optdepends = libsecret: keyring for engine API keys
 	options = !strip
 	options = !debug
-	source = https://github.com/Rethunk-Tech/engined/releases/download/v0.6.0/engined-0.6.0.tar.gz
-	sha256sums = 04f90cf36cf7cfd699967f0c2e184487669a65fcccc37333cd7d9e56e78d9826
+	source = https://github.com/Rethunk-Tech/engined/releases/download/v0.7.0/engined-0.7.0.tar.gz
+	sha256sums = 6f6ad9e10bf27dac84252e4eeb1a961860a403f7aa7a0da065ddf1be68a2d7f8
 
 pkgname = engined
