@@ -1,0 +1,12 @@
+post_upgrade() {
+  cat <<'MSG'
+>> If /usr/lib/librewolf/librewolf.cfg.pacnew was created, review it: pacman
+>> does not overwrite a librewolf.cfg you have edited.
+>> Keep your own settings in ~/.librewolf/librewolf.overrides.cfg instead
+>> (see https://librewolf.net/docs/settings/) so librewolf.cfg can update cleanly.
+MSG
+}
+
+post_install() {
+  post_upgrade
+}
