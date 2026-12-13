@@ -1,0 +1,22 @@
+pkgbase = rclip-bin
+	pkgdesc = AI-Powered Semantic Photo Search for the Command Line
+	pkgver = 5.0.0
+	pkgrel = 1
+	url = https://github.com/yurijmikhalevich/rclip
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	provides = rclip
+	conflicts = rclip
+	options = !strip
+	source = README-5.0.0.md::https://raw.githubusercontent.com/yurijmikhalevich/rclip/v5.0.0/README.md
+	sha256sums = 50e384ecf66c47489155429e25e522685d821989f5ca127a4e1361ac84106cfa
+	source_x86_64 = rclip-x86_64-5.0.0.tgz::https://github.com/yurijmikhalevich/rclip/releases/download/v5.0.0/rclip-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = c877ed42c748ca2ec9bad3ca5ad2d05e539cfbf90cbb4afd7134203cf8f0c195
+	source_aarch64 = rclip-aarch64-5.0.0.tgz::https://github.com/yurijmikhalevich/rclip/releases/download/v5.0.0/rclip-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = d4322c9fd30d7a04c0168c7c5893da1255fd13e8f163719663bfac09bcec3080
+
+pkgname = rclip-bin
