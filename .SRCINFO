@@ -1,6 +1,6 @@
 pkgbase = pig-appimage-manager
-	pkgdesc = AppImage manager written in C++ and gtkmm-4.0
-	pkgver = 0.1.0
+	pkgdesc = AppImage manager written in C++ and gtkmm-4.0 (development version)
+	pkgver = 0.1.0.r0.g3a2cf84
 	pkgrel = 1
 	url = https://github.com/ryanmferreira/pig-appimage-manager
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = pig-appimage-manager
 	makedepends = ninja
 	makedepends = clang
 	depends = gtkmm-4.0
-	source = git+https://github.com/ryanmferreira/pig-appimage-manager.git#tag=v0.1.0
+	source = git+https://github.com/ryanmferreira/pig-appimage-manager.git
 	sha256sums = SKIP
 
 pkgname = pig-appimage-manager
