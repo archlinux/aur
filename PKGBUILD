@@ -1,6 +1,6 @@
 # Maintainer: tee < teeaur at duck dot com >
 pkgname=rill-bin
-pkgver=0.93.0
+pkgver=0.93.5
 pkgrel=1
 pkgdesc="Rill is an operational BI tool that provides fast dashboards that your team will actually use"
 #Rill rethinks BI dashboards with embedded database and instant UX
@@ -11,7 +11,7 @@ license=('Apache-2.0')
 provides=('rill')
 conflicts=('rill')
 source=("rill-$pkgver.zip::https://github.com/rilldata/rill/releases/download/v$pkgver/rill_linux_amd64.zip")
-sha256sums=('1517a54ac2a271954147f3558db51e060ec3578367de855fee21c593ecd0985a')
+sha256sums=('570bbaf8961697c22cb46a914933d93c692a86d26d44b6e6c10583d7396bff08')
 
 package() {
   install -Dm755 rill -t "$pkgdir/usr/bin/"
