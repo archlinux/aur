@@ -1,8 +1,8 @@
 # Maintainer: temidaradev <temidaradev@proton.me>
 pkgname=kopuz-nightly
 # pkgver cannot hold the tag's "-", so the release's own version rides in _version.
-_version=1.2.0-nightly.20261211
-pkgver=1.2.0_nightly.20261211
+_version=1.2.1-nightly.20261213
+pkgver=1.2.1_nightly.20261213
 pkgrel=1
 pkgdesc="A modern music player, built nightly from the latest development code"
 arch=('x86_64')
@@ -27,10 +27,9 @@ optdepends=(
     'ffmpeg: converting YouTube downloads to MP3, FLAC or WAV'
 )
 options=('!lto')
-# The release's own source tarball: GitHub's tag archive leaves out the frontend submodules.
 source=("kopuz-nightly-$_version.tar.gz::https://github.com/Kopuz-org/kopuz/releases/download/v$_version/kopuz-$_version-src.tar.gz")
 # Filled in at publish time from the tag's source tarball.
-sha256sums=('4c58a3ba35b5324f1867de53a7dcdd0df5a2fe89faf34ebf7e89b30325e0ce84')
+sha256sums=('ab707c314b9e454829e2a6df24c8d1e4b041a8cd6a01b9038fc46d42d7b05154')
 
 prepare() {
     cd "kopuz-$_version"
