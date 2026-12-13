@@ -1,6 +1,6 @@
 # Maintainer: temidaradev <temidaradev@proton.me>
 pkgname=kopuz-bin
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc="A modern music player, with the kopuzd daemon it runs on (pre-built binary)"
 arch=('x86_64')
@@ -26,7 +26,7 @@ optdepends=(
 )
 source=("kopuz-$pkgver-$pkgrel.deb::https://github.com/Kopuz-org/kopuz/releases/download/v$pkgver/kopuz_$pkgver-1_amd64.deb")
 # Filled in at publish time from the release's kopuz_<version>-1_amd64.deb.sha256.
-sha256sums=('66d13a2afb44a94f065ce2ee347d57e8f88b4b5cbbb289344c072cb25b115c41')
+sha256sums=('0f85b8c4624ec51eb38bfb3d65bdc7570250c04ad9b48a7c857f8940df58452c')
 
 package() {
     bsdtar -xf data.tar.gz -C "$pkgdir"
