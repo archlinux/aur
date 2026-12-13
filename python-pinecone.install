@@ -1,0 +1,7 @@
+post_upgrade() {
+    if [ $(vercmp "$2" "11.0.0") -lt 0 ]; then
+        echo ":: NOTICE - BREAKING CHANGES"
+        echo ":: Check https://sdk.pinecone.io/python/migration/v11-migration.html"
+        echo ":: for more information on how to migrate."
+    fi
+}
