@@ -10,7 +10,7 @@
 # set pkgver, run `updpkgsums` and `makepkg --printsrcinfo > .SRCINFO`.
 
 pkgname=stratagram
-pkgver=1.2.1
+pkgver=1.3.0
 pkgrel=1
 pkgdesc='Network diagram editor: standardized stencils and line types, quick add and auto layout'
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ optdepends=('xdg-desktop-portal: the desktop'"'"'s own open and save dialogs')
 # which the Rust linker cannot read.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/shinsterneck/stratagram/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c79fc227b855a8430b01b188587d59924cd6b585c35fea622d8eaf16d54a1dba')
+sha256sums=('1f7a004afa5d38d833a2690277f1581fbd7448c7e637bb18f357b283a91920bd')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -55,5 +55,5 @@ package() {
   install -Dm644 "packaging/$id.mime.xml" "$pkgdir/usr/share/mime/packages/$id.xml"
   install -Dm644 "packaging/$id.metainfo.xml" "$pkgdir/usr/share/metainfo/$id.metainfo.xml"
   install -Dm644 NOTICE "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
-  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README*.md
 }

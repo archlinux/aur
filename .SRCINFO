@@ -1,6 +1,6 @@
 pkgbase = stratagram
 	pkgdesc = Network diagram editor: standardized stencils and line types, quick add and auto layout
-	pkgver = 1.2.1
+	pkgver = 1.3.0
 	pkgrel = 1
 	url = https://stratagram.app/
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = stratagram
 	depends = hicolor-icon-theme
 	optdepends = xdg-desktop-portal: the desktop's own open and save dialogs
 	options = !lto
-	source = stratagram-1.2.1.tar.gz::https://github.com/shinsterneck/stratagram/archive/refs/tags/v1.2.1.tar.gz
-	sha256sums = c79fc227b855a8430b01b188587d59924cd6b585c35fea622d8eaf16d54a1dba
+	source = stratagram-1.3.0.tar.gz::https://github.com/shinsterneck/stratagram/archive/refs/tags/v1.3.0.tar.gz
+	sha256sums = 1f7a004afa5d38d833a2690277f1581fbd7448c7e637bb18f357b283a91920bd
 
 pkgname = stratagram
