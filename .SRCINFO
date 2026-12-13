@@ -1,6 +1,6 @@
 pkgbase = clai-desktop-bin
 	pkgdesc = Desktop app for building, running, and supervising teams of AI agents
-	pkgver = 26.12.7
+	pkgver = 26.12.13
 	pkgrel = 1
 	url = https://github.com/clairun/clai
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = clai-desktop-bin
 	conflicts = clai
 	options = !strip
 	options = !debug
-	source = https://github.com/clairun/clai/releases/download/v26.12.7/clai_26.12.7_amd64.deb
-	source = https://github.com/clairun/clai/raw/v26.12.7/LICENSE
-	sha256sums = 5de29552fe99537bf106dbfcfd5ce29844ce23d82da3cdce2fda2d1975cf14d2
+	source = https://github.com/clairun/clai/releases/download/v26.12.13/clai_26.12.13_amd64.deb
+	source = https://github.com/clairun/clai/raw/v26.12.13/LICENSE
+	sha256sums = a65714eeb7b8072e3f80d2acf2c3b4246590132aa46fa44d44701553bbd8be8c
 	sha256sums = SKIP
 
 pkgname = clai-desktop-bin
