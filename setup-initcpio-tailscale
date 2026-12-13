@@ -5,6 +5,7 @@ CMD0="${0##*/}"
 TS_HOSTNAME="${HOSTNAME}-initrd"
 TS_STATEDIR=/etc/initcpio/tailscale
 TS_SECURITY_URL=https://github.com/dangra/mkinitcpio-tailscale#security-considerations
+TS_SEAL_URL=https://github.com/dangra/mkinitcpio-tailscale#sealing-the-keys-to-the-tpm
 PID=""
 
 usage() {
@@ -33,6 +34,13 @@ Defaults:
                 its userspace network stack, and put the tun module back in
                 the image at the next rebuild. Off by default; plain '--tun'
                 names the interface tailscale0.
+
+Instead of registering, '${CMD0} --seal[=PCRS]' seals the node key and SSH
+host keys of an existing setup to this machine's TPM, so the image carries
+them encrypted rather than in plain text, and every later run of ${CMD0}
+seals again. PCRS is the systemd-creds --tpm2-pcrs list the keys are bound
+to, 7 (the Secure Boot state) unless given; '--seal=' binds to the TPM alone.
+See ${TS_SEAL_URL}
 
 Instead of registering, '${CMD0} --check' verifies an existing setup without
 changing anything: configuration files present, 'tailscale' placed correctly
@@ -117,6 +125,13 @@ TUN="${tun}"
 # changing.
 CLI=""
 
+# Set by '${CMD0} --seal': the image then carries the node key and
+# SSH host keys sealed to this machine's TPM instead of in plain text, and
+# SEAL_PCRS lists the PCRs they are bound to. Set SEAL back to "" for plain
+# copies again. Rebuild after changing.
+SEAL=""
+SEAL_PCRS="7"
+
 # Extra flags you might want to pass to tailscaled.
 FLAGS=""
 EOF
@@ -148,6 +163,128 @@ EOF
     # every image built from here on, for a server this node no longer runs.
     rm -rf "${TS_STATEDIR}/ssh"
   fi
+
+  # A setup that was sealed stays sealed: the copies sealed before this run
+  # hold the previous node key, and the install hook refuses to build from a
+  # sealed copy older than its plain file, so seal the new one right away.
+  local seal pcrs
+  # shellcheck source=/dev/null
+  seal=$(. "${TS_STATEDIR}/default.env" 2>/dev/null; printf '%s' "${SEAL:-}")
+  if [[ -n $seal ]]; then
+    pcrs=$(env_seal_pcrs)
+    seal_state "$pcrs" ||
+      die "the new node key is installed but could not be sealed; fix the TPM problem above and run '${CMD0} --seal'"
+  fi
+}
+
+# The PCR list a setup is sealed to: SEAL_PCRS from default.env, or 7 where
+# the file has no such line, as one written before sealing existed does not.
+# An empty value is a choice of its own, the TPM alone, and is kept. Unset
+# first: the argument scan keeps a variable of the same name, and the subshell
+# would otherwise hand back that one, empty, in place of the default.
+env_seal_pcrs() (
+  unset SEAL_PCRS
+  # shellcheck source=/dev/null
+  . "${TS_STATEDIR}/default.env" 2>/dev/null || true
+  printf '%s' "${SEAL_PCRS-7}"
+)
+
+# seal_state <pcrs>
+#
+# Seals the plain node key and SSH host keys under ${TS_STATEDIR} to this
+# machine's TPM, as systemd credentials next to them (<file>.enc). The name
+# embedded in each is the one the image loads it under, so a sealed file
+# renamed or swapped for another is refused at boot. Only the TPM holds the
+# key: --with-key=tpm2 rather than host+tpm2, since the host secret under
+# /var/lib/systemd lives on the root filesystem the initramfs has not
+# unlocked yet. The plain files stay: they are on the encrypted root, never
+# in an image, and they are what a reseal starts from after a firmware or
+# Secure Boot change moves the PCRs.
+seal_state() {
+  local pcrs=$1 f name
+  local -a plain=()
+  command -v systemd-creds >/dev/null || {
+    error "systemd-creds is not installed; it is part of systemd"
+    return 1
+  }
+  [[ -s ${TS_STATEDIR}/tailscaled.state ]] || {
+    error "no node key at ${TS_STATEDIR}/tailscaled.state to seal; run ${CMD0} to register one"
+    return 1
+  }
+  for f in "${TS_STATEDIR}/tailscaled.state" "${TS_STATEDIR}"/ssh/ssh_host_*_key; do
+    [[ -s $f ]] && plain+=("$f")
+  done
+  # All of them are sealed aside before any is moved into place: a TPM that
+  # refuses half way must leave the previous sealed copies exactly as they
+  # were, since those are what the next image build still has to work from.
+  for f in "${plain[@]}"; do
+    name=${f##*/}
+    [[ $name == tailscaled.state ]] || name=tailscaled.${name}
+    rm -f "${f}.enc.new"
+    if ! (umask 077 && systemd-creds encrypt --with-key=tpm2 --tpm2-pcrs="$pcrs" \
+      --name="$name" "$f" "${f}.enc.new"); then
+      for name in "${plain[@]}"; do
+        rm -f "${name}.enc.new"
+      done
+      error "systemd-creds could not seal ${f} to the TPM; the sealed copies from before are untouched"
+      return 1
+    fi
+  done
+  for f in "${plain[@]}"; do
+    mv -f "${f}.enc.new" "${f}.enc"
+  done
+  # Only now, with every key sealed: a sealed copy whose key is gone would
+  # otherwise be carried on into the image.
+  for f in "${TS_STATEDIR}"/ssh/*.enc; do
+    [[ -e $f ]] || continue
+    [[ -s ${f%.enc} ]] || rm -f "$f"
+  done
+}
+
+# set_env <name> <value>
+#
+# Sets one assignment in default.env, leaving everything else the user may
+# have edited alone; appended when the file has none yet.
+set_env() {
+  local env="${TS_STATEDIR}/default.env" var=$1 val=$2
+  if grep -q "^${var}=" "$env"; then
+    sed -i "s|^${var}=.*|${var}=\"${val}\"|" "$env"
+  else
+    [[ -s $env && -z $(tail -c1 "$env") ]] || printf '\n' >>"$env"
+    printf '%s="%s"\n' "$var" "$val" >>"$env"
+  fi
+}
+
+# --seal: seal an existing setup and switch the install hook to the sealed
+# copies. Root from the start, like --check: everything it reads is root-only.
+run_seal() {
+  if [[ "$(id -u)" != 0 ]]; then
+    local xsu self
+    xsu=$(xsu_pick)
+    self=$(readlink -f "$0" 2>/dev/null) || self=$0
+    # Unquoted $xsu on purpose: XSU may name a tool plus its arguments.
+    # shellcheck disable=SC2086
+    if [[ $SEAL_PCRS_GIVEN == yes ]]; then
+      exec $xsu "$self" --seal="$SEAL_PCRS"
+    fi
+    exec $xsu "$self" --seal
+  fi
+  [[ -s ${TS_STATEDIR}/default.env ]] ||
+    die "no ${TS_STATEDIR}/default.env; run ${CMD0} to set up the node first"
+  if [[ $SEAL_PCRS_GIVEN == no ]]; then
+    SEAL_PCRS=$(env_seal_pcrs)
+  fi
+  seal_state "$SEAL_PCRS" || die "nothing was changed in ${TS_STATEDIR}/default.env"
+  set_env SEAL yes
+  set_env SEAL_PCRS "$SEAL_PCRS"
+  info "sealed to the TPM$([[ -n $SEAL_PCRS ]] && printf ' and PCRs %s' "$SEAL_PCRS").
+
+Next steps:
+  * Run 'mkinitcpio -P' to rebuild the initramfs with the sealed copies
+  * Run '${CMD0} --check' to confirm no image carries the keys in plain text
+  * Before a firmware update or a change to Secure Boot keys, read ${TS_SEAL_URL}
+"
+  exit 0
 }
 
 # --- --check: read-only verification of an existing setup -------------------
@@ -239,6 +376,8 @@ run_check() {
   # The configuration the install hook will copy into the image.
   if [[ -s "${TS_STATEDIR}/tailscaled.state" ]]; then
     chk_ok "node key present at ${TS_STATEDIR}/tailscaled.state"
+  elif [[ -s "${TS_STATEDIR}/tailscaled.state.enc" ]]; then
+    chk_ok "node key present, as its sealed copy only, at ${TS_STATEDIR}/tailscaled.state.enc"
   else
     chk_fail "no node key at ${TS_STATEDIR}/tailscaled.state; run ${CMD0} to register one"
   fi
@@ -247,10 +386,52 @@ run_check() {
   else
     chk_fail "no ${TS_STATEDIR}/default.env; run ${CMD0} to write one"
   fi
-  if [[ -s "${TS_STATEDIR}/ssh/ssh_host_ed25519_key" ]]; then
+  if [[ -s "${TS_STATEDIR}/ssh/ssh_host_ed25519_key" || -s "${TS_STATEDIR}/ssh/ssh_host_ed25519_key.enc" ]]; then
     chk_ok "SSH host keys present: the image will answer Tailscale SSH"
   else
     chk_warn "no SSH host keys (registered with --no-ssh?): the image needs its own ssh server hook"
+  fi
+
+  # Sealed mode: every plain file needs a sealed copy at least as new, which
+  # is the same rule the install hook builds by, so a failure here is a
+  # build that would fail.
+  local seal plain
+  # shellcheck source=/dev/null
+  seal=$(. "${TS_STATEDIR}/default.env" 2>/dev/null; printf '%s' "${SEAL:-}")
+  if [[ -n $seal ]]; then
+    if [[ -s ${TS_STATEDIR}/tailscaled.state.enc ]]; then
+      chk_ok "SEAL=\"${seal}\": the node key is sealed to the TPM"
+    else
+      chk_fail "SEAL=\"${seal}\" but there is no sealed node key at ${TS_STATEDIR}/tailscaled.state.enc; run ${CMD0} --seal"
+    fi
+    for plain in "${TS_STATEDIR}/tailscaled.state" "${TS_STATEDIR}"/ssh/ssh_host_*_key; do
+      [[ -e $plain ]] || continue
+      if [[ ! -s ${plain}.enc || $plain -nt ${plain}.enc ]]; then
+        chk_fail "${plain} changed after it was sealed, or never was; run ${CMD0} --seal"
+      fi
+    done
+    # Present and current says nothing about whether they still open. The
+    # boot unseals with the TPM in whatever state it finds it, and a firmware
+    # or Secure Boot change since sealing only shows there, as a node that
+    # never comes up. Opening each copy here finds that out while the machine
+    # can still be reached. It speaks for the PCRs as they are now: an update
+    # that takes effect on the next boot is not visible yet.
+    local sealed cred shut=0 opened=0
+    for sealed in "${TS_STATEDIR}/tailscaled.state.enc" "${TS_STATEDIR}"/ssh/ssh_host_*_key.enc; do
+      [[ -s $sealed ]] || continue
+      cred=${sealed##*/}
+      cred=${cred%.enc}
+      [[ $cred == tailscaled.state ]] || cred=tailscaled.${cred}
+      if systemd-creds decrypt --name="$cred" "$sealed" - >/dev/null 2>&1; then
+        opened=$((opened + 1))
+      else
+        shut=$((shut + 1))
+        chk_fail "${sealed} does not unseal with this machine's TPM as it is now (PCRs changed since sealing, or the TPM was cleared): the next boot would come up without Tailscale; run ${CMD0} --seal, then 'mkinitcpio -P'"
+      fi
+    done
+    if ((opened > 0 && shut == 0)); then
+      chk_ok "the sealed copies unseal with the TPM in its current state"
+    fi
   fi
 
   # Placement in HOOKS=. Wrong order fails silently at boot, so it is the one
@@ -397,6 +578,17 @@ run_check() {
           chk_fail "$img lacks the tun module but default.env sets TUN=\"$tun\"; run 'mkinitcpio -P'"
         fi
       fi
+      # What sealing is for: no image may carry the keys in plain text. One
+      # built before --seal still does, and it sits on the ESP until rebuilt.
+      if [[ -n $seal ]] && grep -q 'tailscaled$' <<<"$list"; then
+        if grep -qE '^var/lib/tailscale/(tailscaled\.state|ssh/)' <<<"$list"; then
+          chk_fail "$img carries the node key or SSH host keys in plain text although SEAL=\"${seal}\"; run 'mkinitcpio -P'"
+        elif grep -qx 'etc/credstore.encrypted/tailscaled.state' <<<"$list"; then
+          chk_ok "$img carries the keys sealed, not in plain text"
+        else
+          chk_fail "$img carries no node key at all; run 'mkinitcpio -P'"
+        fi
+      fi
       if [[ -n $cli ]] && grep -q 'tailscaled$' <<<"$list"; then
         if grep -q 'bin/tailscale$' <<<"$list"; then
           chk_ok "$img carries the tailscale CLI for CLI=\"$cli\""
@@ -463,6 +655,9 @@ fi
 TS_SSH=yes
 TS_TUN=''
 DO_CHECK=no
+DO_SEAL=no
+SEAL_PCRS=''
+SEAL_PCRS_GIVEN=no
 DUMP_ARGS=no
 FOUND_HOSTNAME_IN_ARGS=no
 FOUND_SSH_IN_ARGS=no
@@ -519,6 +714,22 @@ for arg in "$@"; do
     FOUND_SSH_IN_ARGS=yes
     continue
     ;;
+  seal)
+    DO_SEAL=yes
+    continue
+    ;;
+  seal=*)
+    DO_SEAL=yes
+    SEAL_PCRS=${flag#*=}
+    SEAL_PCRS=${SEAL_PCRS//[\"\']/}
+    SEAL_PCRS_GIVEN=yes
+    # Lands in default.env, which root sources on every image build, so
+    # nothing beyond what a PCR list is made of: indexes or names, joined
+    # with '+'.
+    [[ $SEAL_PCRS =~ ^[A-Za-z0-9+_-]*$ ]] ||
+      die "--seal=${SEAL_PCRS} is not a PCR list such as 7 or 0+7"
+    continue
+    ;;
   internal-print-args)
     # A seam for tests/01-lint.sh: print what the scan decided and stop,
     # before anything registers or writes. Internal, like --internal-install.
@@ -557,6 +768,14 @@ for arg in "$@"; do
 done
 [[ $WANT_HOSTNAME == no ]] || die "--hostname needs a value"
 
+# --seal works on the setup that is there and registers nothing, so anything
+# given with it would be dropped without a word: a --hostname that renames no
+# node, a --check that never runs sealing. Refused instead.
+if [[ $DO_SEAL == yes ]]; then
+  [[ $DO_CHECK == no && $FOUND_SSH_IN_ARGS == no && -z $TS_TUN && ${#TS_ARGS[@]} -eq 0 ]] ||
+    die "--seal seals an existing setup and takes no other options; run it on its own"
+fi
+
 # Defaults are prepended, so an argument the user did pass always has the last
 # word with the flag parser on the other end.
 #
@@ -571,14 +790,19 @@ set -- "${TS_ARGS[@]}"
 [[ $FOUND_HOSTNAME_IN_ARGS == yes ]] || set -- --hostname="$TS_HOSTNAME" "$@"
 
 if [[ $DUMP_ARGS == yes ]]; then
-  printf 'hostname=%s\nssh=%s\ntun=%s\ncheck=%s\nargv=%s\n' \
-    "$TS_HOSTNAME" "$TS_SSH" "$TS_TUN" "$DO_CHECK" "$*"
+  # seal: 'no', 'default' for a bare --seal, or the PCR list it was given.
+  seal=$DO_SEAL
+  [[ $DO_SEAL == yes ]] && seal=default
+  [[ $SEAL_PCRS_GIVEN == yes ]] && seal="pcrs:${SEAL_PCRS}"
+  printf 'hostname=%s\nssh=%s\ntun=%s\ncheck=%s\nseal=%s\nargv=%s\n' \
+    "$TS_HOSTNAME" "$TS_SSH" "$TS_TUN" "$DO_CHECK" "$seal" "$*"
   exit 0
 fi
 
 # --check verifies and exits. It comes after the defaults so the dump above
 # can observe what --check would have used, and needs nothing from them.
 [[ $DO_CHECK == no ]] || run_check
+[[ $DO_SEAL == no ]] || run_seal
 
 SETUPDIR="$(mktemp -d)"
 socket="${SETUPDIR}/tailscaled.sock"

@@ -19,7 +19,8 @@ forwarding, no firewall holes, no SSH server for the rest of the world to knock
 on. Who may reach the machine is decided by your tailnet ACLs and can be
 narrowed to the initrd device alone; see [Security
 considerations](#security-considerations), which also covers the trade-off of
-keeping a node key in an unencrypted initramfs.
+keeping a node key in an unencrypted initramfs, and [Sealing the keys to the
+TPM](#sealing-the-keys-to-the-tpm) for machines that can avoid it.
 
 Tailscale's built-in SSH server is enabled by default, so no separate `dropbear`
 or `tinyssh` is needed; see [Tailscale SSH server](#tailscale-ssh-server). Both
@@ -322,13 +323,96 @@ your headscale users. This is not a theoretical
 combination: the test suite boots every scenario against a throwaway
 headscale, so the path you are on is the one CI exercises.
 
+## Sealing the keys to the TPM
+
+On a machine with a TPM 2.0 the node key and the Tailscale SSH host keys can
+travel in the image encrypted, as [systemd credentials][creds] that only this
+machine's TPM will open:
+
+```sh
+sudo setup-initcpio-tailscale --seal
+sudo mkinitcpio -P
+setup-initcpio-tailscale --check
+```
+
+`--seal` writes a sealed copy next to each key (`tailscaled.state.enc`,
+`ssh/ssh_host_*_key.enc`) and sets `SEAL="yes"` in `default.env`. From then
+on the hook puts only the sealed copies into the image, under
+`/etc/credstore.encrypted`, and refuses to build when one is missing or older
+than the key it stands for. At boot they are unsealed into the initramfs'
+own memory, where `tailscaled` uses them as before: through
+`LoadCredentialEncrypted=` on a systemd image, through `systemd-creds` from
+the runtime hook on a busybox one. `--check` fails for any image that still
+carries a key in plain text, such as one built before sealing, and for a
+sealed copy this machine's TPM no longer opens.
+
+The plain files stay in `/etc/initcpio/tailscale`, on your encrypted root and
+never in an image. They are what a reseal starts from, and registering again
+with `setup-initcpio-tailscale` reseals on its own.
+
+**A key that was already in an image.** Sealing protects the copies made from
+now on. It does not recall a key that has sat in plain text on the boot
+partition: an older image, an initramfs left behind by a removed kernel or a
+backup of that partition still holds it, and the key in it stays valid. So
+when you seal a node that has been in use, replace its identity as well:
+
+1. Remove the initrd node from your tailnet, which is what revokes the old
+   key.
+2. Run `sudo setup-initcpio-tailscale` to register a new one. It reseals on
+   its own.
+3. Run `sudo mkinitcpio -P`, then delete any image it does not rebuild.
+
+**PCRs.** The keys are bound to PCR 7 by default, the Secure Boot state, so
+the TPM opens them only while the firmware reports the same Secure Boot
+configuration as when they were sealed. Pick other PCRs with `--seal=0+7`
+(the list goes straight to `systemd-creds --tpm2-pcrs=`), or bind to the
+TPM alone with `--seal=`. Whatever you bind to, plan for it to change:
+
+- A firmware update changes PCR 0.
+- PCR 7 changes with the Secure Boot keys, with Secure Boot being turned on
+  or off, and with an update to the revocation list (dbx), which `fwupd` or
+  another operating system on the machine may install without asking. With
+  shim in the boot chain, a shim update that raises its SBAT level changes
+  it too.
+- Clearing the TPM discards the key everything was sealed with, whatever
+  the PCRs hold.
+- After any of these the initrd node cannot unseal its key and does not
+  come up, so remote unlocking is gone until you reseal. The rest of the
+  boot is unaffected.
+- So reseal right after the change, from the booted system, with
+  `sudo setup-initcpio-tailscale --seal && sudo mkinitcpio -P`.
+- Run `setup-initcpio-tailscale --check` before a reboot that has to be
+  remote: it tries to open the sealed copies and fails when the TPM
+  refuses. It sees the PCRs as they are now, so a firmware update that only
+  takes effect on the next boot shows up after that boot, and has to be
+  resealed then, at the console.
+
+**What sealing protects against.** Someone who can read the boot partition
+without booting the machine gets nothing usable: a disk pulled from it, a
+backup, an image left on a shared ESP. Someone who can write to that
+partition is a different matter, and there it depends on what verifies the
+initramfs. PCR 7 records which Secure Boot keys and policy were in force,
+not which image booted. A separate initramfs file is verified by nothing,
+so a modified one boots to the same PCR 7 and the TPM opens the keys for
+it. A signed unified kernel image closes that gap, since Secure Boot then
+verifies the initramfs inside it, though any other image signed by a key
+your firmware trusts still boots to the same PCR 7. Without Secure Boot,
+PCR 7 holds against very little.
+
+**Requirements.** `systemd-creds` (part of systemd) and `tpm2-tss` on the
+machine that seals and builds. To go back to plain copies, set `SEAL=""` in
+`default.env` and rebuild.
+
 ## Security considerations
 
 The initrd node's key sits unencrypted in the initramfs: it has to, since the
 image uses it before anything is unlocked. Anyone who can read your boot
 partition can copy it and join your tailnet as `homeserver-initrd`. So give
 that node as little as possible: it should accept your SSH session and never
-be able to open a connection of its own.
+be able to open a connection of its own. On a machine with a TPM, [sealing the
+keys](#sealing-the-keys-to-the-tpm) takes them out of the image's plain text
+altogether; the advice below still applies, since a sealed key is only as
+safe as the PCR state it is bound to.
 
 Tailscale's access rules make that possible, in two steps.
 
@@ -438,3 +522,4 @@ the boot scenarios, how releases are cut -- is in
 [3]: https://wiki.archlinux.org/title/dm-crypt/Encrypting_an_entire_system#Configuring_mkinitcpio_2
 [4]: https://wiki.archlinux.org/title/Dm-crypt/Specialties#Remote_unlocking_of_root_(or_other)_partition
 [5]: https://aur.archlinux.org/packages/mkinitcpio-utils
+[creds]: https://systemd.io/CREDENTIALS/

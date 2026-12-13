@@ -77,6 +77,123 @@ __EOF_UNLOCK__
 __EOF_PROFILE__
 }
 
+# Sealed mode (SEAL="yes" in default.env, set by 'setup-initcpio-tailscale
+# --seal'): the node key and the SSH host keys travel as systemd credentials
+# encrypted to this machine's TPM, never as plain files. Whoever reads the ESP
+# or /boot gets ciphertext that only this TPM, in the PCR state it was sealed
+# against, will open. They are unsealed at boot into the image's own tmpfs,
+# where tailscaled finds them at the paths it always uses.
+#
+# Each file goes to /etc/credstore.encrypted under a name that says whose it
+# is, and that same name was embedded at sealing time (systemd-creds --name),
+# so a credential renamed or swapped for another is refused at boot.
+#
+# _tailscale_check_sealed checks the sealed copies before anything goes into
+# the image; _tailscale_add_sealed adds them and fills _tailscale_creds with
+# the credential names, for the unit drop-in.
+_tailscale_check_sealed() {
+	local setupdir=$1 plain
+
+	# Whoever unseals -- systemd or systemd-creds -- talks to the TPM through
+	# tpm2-tss, which it loads at run time; without it on this machine, no
+	# image built here could open its own keys.
+	if ! compgen -G '/usr/lib/libtss2-esys.so*' >/dev/null; then
+		error "SEAL= is set but tpm2-tss is not installed; the image could not unseal the keys"
+		return 1
+	fi
+
+	# A plain file newer than its sealed copy means the node was registered
+	# again, or its keys replaced, after sealing; booting the old copy would
+	# bring up a node the control server no longer knows. setup-initcpio-tailscale
+	# reseals on its own, so this catches a hand-made change.
+	for plain in "${setupdir}/tailscaled.state" "${setupdir}"/ssh/ssh_host_*_key; do
+		[[ -e $plain ]] || continue
+		if [[ ! -s ${plain}.enc ]]; then
+			error "${plain} has no sealed copy at ${plain}.enc; run 'setup-initcpio-tailscale --seal'"
+			return 1
+		fi
+		if [[ $plain -nt ${plain}.enc ]]; then
+			error "${plain} changed after it was sealed; run 'setup-initcpio-tailscale --seal' again"
+			return 1
+		fi
+	done
+}
+
+_tailscale_add_sealed() {
+	local setupdir=$1 f name
+	_tailscale_creds=()
+
+	for f in "${setupdir}/tailscaled.state.enc" "${setupdir}"/ssh/ssh_host_*_key.enc; do
+		[[ -s $f ]] || continue
+		name=${f##*/}
+		name=${name%.enc}
+		[[ $name == tailscaled.state ]] || name=tailscaled.${name}
+		add_file "$f" "/etc/credstore.encrypted/${name}" 0600
+		_tailscale_creds+=("$name")
+	done
+
+	# The TPM driver, which no stock hook but sd-encrypt adds. Checked, so
+	# autodetect keeps it to the one this machine uses.
+	add_checked_modules '/drivers/char/tpm/'
+
+	# A systemd image unseals through LoadCredentialEncrypted=, and the
+	# 'systemd' hook already carries the TPM libraries for that. A busybox
+	# image has no service manager to do it, so its runtime hook calls
+	# systemd-creds itself, and the libraries it dlopen()s have to be added
+	# by name: they are not in its ELF dependencies, which is all add_binary
+	# follows. The same list the 'systemd' hook adds, minus what only other
+	# TPM transports need.
+	if [[ $(type -t add_systemd_unit) != function ]]; then
+		add_binary systemd-creds
+		local lib
+		for lib in /usr/lib/libtss2-{esys,rc,mu,tcti-device}.so*; do
+			[[ -e $lib ]] || continue
+			if [[ -L $lib ]]; then
+				add_symlink "$lib"
+			else
+				add_binary "$lib"
+			fi
+		done
+	fi
+}
+
+# The systemd side of sealed mode. systemd decrypts each credential with the
+# TPM when the service starts and hands it over, read-only, in
+# $CREDENTIALS_DIRECTORY. tailscaled cannot use it there: it rewrites its state
+# file as it runs, and generates fresh SSH host keys where it finds none. So
+# an ExecStartPre copies the credentials to the paths a plain image ships them
+# at, which in the initramfs are tmpfs. systemd-tmpfiles does the copying: its
+# 'f^' lines write a file from the credential of that name, and it needs no
+# shell, which a systemd image without 'base' does not have. 'f' leaves an
+# existing file alone, so a restarted tailscaled keeps the state it wrote.
+#
+# The TPM is a device that udev brings up some time after PID 1 starts, and
+# an unsealing attempt before then fails for good, so the service waits for
+# it explicitly: DefaultDependencies=no takes away every ordering that would
+# otherwise happen to cover it.
+_tailscale_add_unseal_unit() {
+	local name conf=/usr/lib/mkinitcpio-tailscale/unseal.conf
+	{
+		printf 'd /var/lib/tailscale 0700 root root -\n'
+		printf 'd /var/lib/tailscale/ssh 0700 root root -\n'
+		for name in "${_tailscale_creds[@]}"; do
+			if [[ $name == tailscaled.state ]]; then
+				printf 'f^ /var/lib/tailscale/tailscaled.state 0600 root root - %s\n' "$name"
+			else
+				printf 'f^ /var/lib/tailscale/ssh/%s 0600 root root - %s\n' "${name#tailscaled.}" "$name"
+			fi
+		done
+	} | add_file - "$conf" 0644
+
+	{
+		printf '[Unit]\nWants=dev-tpmrm0.device\nAfter=dev-tpmrm0.device\n[Service]\n'
+		for name in "${_tailscale_creds[@]}"; do
+			printf 'LoadCredentialEncrypted=%s:/etc/credstore.encrypted/%s\n' "$name" "$name"
+		done
+		printf 'ExecStartPre=/usr/bin/systemd-tmpfiles --create %s\n' "$conf"
+	} | add_systemd_drop_in tailscaled.service mkinitcpio-tailscale-seal
+}
+
 build() {
 	# mkinitcpio's run_build_hook discards build()'s return value, so returning
 	# 1 on its own reports the problem and still lets the image be generated.
@@ -86,9 +203,24 @@ build() {
 	# No guard for tailscaled itself: the package depends on tailscale, and
 	# add_binary below fails the build on its own when the binary is missing.
 	local setupdir="/etc/initcpio/tailscale"
-	for fn in tailscaled.state default.env; do
+	# Filled by _tailscale_add_sealed, read by _tailscale_add_unseal_unit.
+	local -a _tailscale_creds=()
+	# default.env first: SEAL= in it decides whether the node key comes from
+	# tailscaled.state or from its sealed counterpart, tailscaled.state.enc.
+	local seal fn
+	if [[ -r "${setupdir}/default.env" && -s "${setupdir}/default.env" ]]; then
+		# shellcheck source=/dev/null
+		seal=$(. "${setupdir}/default.env" 2>/dev/null; printf '%s' "${SEAL:-}")
+	fi
+	fn=tailscaled.state
+	[[ -n $seal ]] && fn=tailscaled.state.enc
+	for fn in "$fn" default.env; do
 		if ! [[ -r "${setupdir}/${fn}" && -s "${setupdir}/${fn}" ]]; then
-			error "Missing configuration file at ${setupdir}/${fn}. Have you run setup-initcpio-tailscale yet?"
+			if [[ $fn == *.enc ]]; then
+				error "Missing sealed node key at ${setupdir}/${fn}, which SEAL=\"${seal}\" in default.env asks for. Run 'setup-initcpio-tailscale --seal' to create it"
+			else
+				error "Missing configuration file at ${setupdir}/${fn}. Have you run setup-initcpio-tailscale yet?"
+			fi
 			# shellcheck disable=SC2034
 			builderrors=$((++_builderrors))
 			return 1
@@ -110,18 +242,29 @@ build() {
 		return 1
 	fi
 
-	add_file ${setupdir}/default.env /etc/default/tailscaled
-	# 0600 rather than add_file's default of the source's mode: the state file
-	# is the node key, and Tailscale SSH can grant unprivileged logins, whose
-	# session in the image could otherwise read it.
-	add_file ${setupdir}/tailscaled.state /var/lib/tailscale/tailscaled.state 0600
+	if [[ -n $seal ]] && ! _tailscale_check_sealed "$setupdir"; then
+		# shellcheck disable=SC2034
+		builderrors=$((++_builderrors))
+		return 1
+	fi
 
-	# Copy ssh host keys if they exist
-	if [[ -d ${setupdir}/ssh ]]; then
-		for f in "${setupdir}"/ssh/*; do
-			[[ -e $f ]] || continue
-			add_file "$f" /var/lib/tailscale/ssh/
-		done
+	add_file ${setupdir}/default.env /etc/default/tailscaled
+	if [[ -n $seal ]]; then
+		_tailscale_add_sealed "$setupdir"
+	else
+		# 0600 rather than add_file's default of the source's mode: the state
+		# file is the node key, and Tailscale SSH can grant unprivileged logins,
+		# whose session in the image could otherwise read it.
+		add_file ${setupdir}/tailscaled.state /var/lib/tailscale/tailscaled.state 0600
+
+		# Copy ssh host keys if they exist. Sealed copies left next to them by
+		# an earlier --seal stay behind: this image does not unseal anything.
+		if [[ -d ${setupdir}/ssh ]]; then
+			for f in "${setupdir}"/ssh/*; do
+				[[ -e $f && $f != *.enc ]] || continue
+				add_file "$f" /var/lib/tailscale/ssh/
+			done
+		fi
 	fi
 
 	# tailscale requirements. No netfilter userland or modules: the node is
@@ -173,6 +316,7 @@ build() {
 		EOU
 		add_symlink /etc/systemd/system/sysinit.target.wants/tailscaled.service \
 			/usr/lib/systemd/system/tailscaled.service
+		((${#_tailscale_creds[@]})) && _tailscale_add_unseal_unit
 	else
 		add_runscript
 
@@ -212,6 +356,12 @@ help() {
 
 		Run /usr/bin/setup-initcpio-tailscale first if you have not already: it
 		registers the initrd node and writes both files.
+
+		On a machine with a TPM, 'setup-initcpio-tailscale --seal' seals the node
+		key and SSH host keys to it. The image then carries only the sealed
+		copies, in /etc/credstore.encrypted, and unseals them at boot; nothing
+		of the plain files goes in. See the README on sealing before a firmware
+		update or a change to Secure Boot.
 
 		Works with systemd and busybox init alike. On a systemd-based initramfs,
 		list 'tailscale' AFTER 'systemd'. This hook decides which kind of image it

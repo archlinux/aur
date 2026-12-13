@@ -36,8 +36,11 @@ hook_enabled() {
 hook_enabled || exit 0
 
 # The same two files the install hook refuses to build without; checking
-# fewer would let a half-configured setup fail the rebuild after all.
-if ! [[ -s /etc/initcpio/tailscale/tailscaled.state && -s /etc/initcpio/tailscale/default.env ]]; then
+# fewer would let a half-configured setup fail the rebuild after all. The
+# node key may be there only as its sealed copy (setup-initcpio-tailscale
+# --seal), which is all a sealed build reads.
+setupdir=/etc/initcpio/tailscale
+if ! [[ (-s $setupdir/tailscaled.state || -s $setupdir/tailscaled.state.enc) && -s $setupdir/default.env ]]; then
 	echo "tailscale is in HOOKS= but /etc/initcpio/tailscale is not set up; not rebuilding the initramfs"
 	echo "run setup-initcpio-tailscale, then mkinitcpio -P"
 	exit 0

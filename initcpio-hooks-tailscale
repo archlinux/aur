@@ -30,8 +30,51 @@ _tailscale_launch() (
   echo "$!" >/run/tailscaled.pid
 )
 
+# Sealed mode: the install hook shipped the node key and SSH host keys only as
+# TPM-encrypted credentials, and there is no service manager here to decrypt
+# them, so systemd-creds does it directly, into the paths a plain image ships
+# them at. /var/lib/tailscale lives in the initramfs' own tmpfs and is gone
+# after switch_root. The TPM driver is loaded by udev when udev is in HOOKS=;
+# the modprobe covers an image without it, and the wait covers a driver that
+# probes slowly. Returns non-zero when anything could not be unsealed, since
+# tailscaled without its state is a node nobody registered.
+_tailscale_unseal() (
+  set -- /etc/credstore.encrypted/tailscaled.*
+  [ -e "$1" ] || return 0
+
+  if [ ! -e /dev/tpmrm0 ]; then
+    modprobe -qa tpm_crb tpm_tis 2>/dev/null
+    i=0
+    while [ ! -e /dev/tpmrm0 ] && [ "$i" -lt 50 ]; do
+      i=$((i + 1))
+      sleep 0.1
+    done
+  fi
+
+  umask 077
+  mkdir -p /var/lib/tailscale/ssh
+  for f; do
+    name=${f##*/}
+    case $name in
+    tailscaled.state) out=/var/lib/tailscale/tailscaled.state ;;
+    *) out=/var/lib/tailscale/ssh/${name#tailscaled.} ;;
+    esac
+    [ -s "$out" ] && continue
+    if ! systemd-creds decrypt --name="$name" "$f" "$out"; then
+      rm -f "$out"
+      echo "Tailscale: could not unseal $name with this machine's TPM" >&2
+      return 1
+    fi
+  done
+)
+
 run_hook() {
   echo "Starting Tailscale"
+
+  if ! _tailscale_unseal; then
+    echo "Tailscale: not starting; see the README on sealing for what changes the TPM's PCRs" >&2
+    return 0
+  fi
 
   mkdir /dev/pts
   mount -t devpts none /dev/pts
@@ -79,5 +122,6 @@ run_emergencyhook() {
     return 0
   fi
   echo "Restarting Tailscale for the emergency shell"
+  _tailscale_unseal || return 0
   _tailscale_launch
 }
