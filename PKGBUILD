@@ -2,7 +2,7 @@
 
 pkgname=kiro-crew-bin
 _name=${pkgname%-bin}
-pkgver=0.14.3
+pkgver=0.15.0
 pkgrel=1
 pkgdesc='A persistent workspace for development work that self-improves and continues beyond one session'
 arch=(aarch64 x86_64)
@@ -40,8 +40,8 @@ conflicts=($_name)
 options=(!strip !debug)
 source_aarch64=($pkgname-$pkgver-aarch64.AppImage::https://github.com/kirodotdev/KiroCrew/releases/download/v$pkgver/KiroCrew-$pkgver-arm64.AppImage)
 source_x86_64=($pkgname-$pkgver-x86_64.AppImage::https://github.com/kirodotdev/KiroCrew/releases/download/v$pkgver/KiroCrew-$pkgver-x86_64.AppImage)
-b2sums_aarch64=('8a8b10ec1b05f0fb828625695119878a0bbffbc6a6a126b6be5de70f475309d5e4ff84293e0aa3e62d148dd615efe41322bfeafb287fe7707d7dc44a82ed5da9')
-b2sums_x86_64=('954efef7c6d33576499b9141c481301e6e43825e335328556f9c7d9fba3ba9645a57af85b17a1c1fc01d74be70decedc353f24f2c9e341a34317aed4d2d7dca2')
+b2sums_aarch64=('4a45f593d5fc29b6f382a6fbb330af1447ac9c34b9f8690febb2389b4f2331740f754548e6245874619c4031507552a946bca9d8d7bf0341119bed019fd855ee')
+b2sums_x86_64=('b29c59bc01fa669c224cb0f86c513cce057087e63c7b563a0cbbbf2652b183d2605285c88c131c747348f33dbb2c9ef74538d66b3eb7f523b7b603bb186141e6')
 
 prepare() {
     local appname=kirocrew-desktop
