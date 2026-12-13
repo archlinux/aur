@@ -1,0 +1,18 @@
+pkgbase = kubectl-radar-bin
+	pkgdesc = Kubernetes web UI and kubectl plugin with topology, event timeline, Helm, GitOps and an MCP server
+	pkgver = 1.23.1
+	pkgrel = 1
+	url = https://github.com/skyhook-io/radar
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	optdepends = kubectl: run as the "kubectl radar" plugin
+	provides = kubectl-radar
+	conflicts = kubectl-radar
+	options = !debug
+	source_x86_64 = kubectl-radar-bin-1.23.1-x86_64.tar.gz::https://github.com/skyhook-io/radar/releases/download/v1.23.1/radar_v1.23.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 5b5b37d4c93ce50f33e767fe67dcd0217300c21ee2717fb91caf93eb15fa21d1
+	source_aarch64 = kubectl-radar-bin-1.23.1-aarch64.tar.gz::https://github.com/skyhook-io/radar/releases/download/v1.23.1/radar_v1.23.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = f923346fe9896bad17947641a0e3e699e377684246293fdcee4929d79c44ffc0
+
+pkgname = kubectl-radar-bin
