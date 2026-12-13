@@ -1,44 +1,22 @@
-# Maintainer: mzIngDev
-pkgbase=ttf-ioskeley-mono-nerd
-pkgname=('ttf-ioskeley-mono-nerd' 'ttf-ioskeley-mono-nerd-unhinted')
-pkgver=1.0.0
+pkgname='ttf-ioskeley-mono-nerd'
+pkgdesc="An open programming typeface built on Iosevka. Compact, geometric, and tuned for editors and terminals."
+pkgver=2.2.0
 pkgrel=1
 arch=('any')
-url="https://codeberg.org/mzIngDev/ioskeley-mono-nerd-font"
-license=('OFL')
+_giturl="ahatem/IoskeleyMono"
+url="https://github.com/${_giturl}"
+license=('OFL-1.1')
 depends=('fontconfig')
+source=("${pkgname}-${pkgver}-norm.zip::${url}/releases/download/v${pkgver}/IoskeleyMono-NerdFont.zip"
+	"${pkgname}-${pkgver}-term.zip::${url}/releases/download/v${pkgver}/IoskeleyMono-Term-NerdFont.zip"
+	"${pkgname}-${pkgver}-nl.zip::${url}/releases/download/v${pkgver}/IoskeleyMono-NL-NerdFont.zip"
+	"https://raw.githubusercontent.com/${_giturl}/refs/tags/v${pkgver}/LICENSE")
+sha256sums=('6d216e793d3eb3e80c10f85f330d7a4d46317cfd5b0e4c4cd7021d1c108c160e'
+	'25c601b1a561f73cbb0366931148861451a972463718d25e76bf869fd3d54754'
+	'2ef00c1b59a5841516b267cf810e529f140893df04c85dcd1d7df09455299501'
+	'1084285bd2bddf706d566e11a92fcbae2706da4a8eafac49ed34c871d01fb7fe')
 
-source=("hinted.zip::${url}/releases/download/v${pkgver}/ioskeley-mono-nerd-hinted.zip"
-        "unhinted.zip::${url}/releases/download/v${pkgver}/ioskeley-mono-nerd-unhinted.zip"
-        "LICENSE::${url}/raw/branch/main/LICENSE")
-
-sha256sums=('64a1f9bab7c0be908898d998e7f046699b45e08482cb00a538dcf7f40e09e438'
-            'd8081224caa044f1c1af4828eb0d190132c180961d7732d0bb837a030565b8bf'
-            'c93f36aa6b37e165f9a80fb493ea22044faa6e97cd500f07dc2e8c8715c59d11')
-
-prepare() {
-    mkdir -p "$srcdir/hinted_pkg" "$srcdir/unhinted_pkg"
-    
-    bsdtar -xf hinted.zip -C "$srcdir/hinted_pkg"
-    bsdtar -xf unhinted.zip -C "$srcdir/unhinted_pkg"
-}
-
-package_ttf-ioskeley-mono-nerd() {
-    pkgdesc="Ioskeley Mono Nerd Font (Hinted) - A patched version for standard screens"
-    conflicts=('ttf-ioskeley-mono-nerd-unhinted')
-    provides=('ttf-ioskeley-mono-nerd')
-
-    install -Dm644 "$srcdir/hinted_pkg"/*.ttf -t "$pkgdir/usr/share/fonts/TTF"
-    
-    install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-}
-
-package_ttf-ioskeley-mono-nerd-unhinted() {
-    pkgdesc="Ioskeley Mono Nerd Font (Unhinted) - A patched version for HiDPI/4K screens"
-    conflicts=('ttf-ioskeley-mono-nerd')
-    provides=('ttf-ioskeley-mono-nerd')
-
-    install -Dm644 "$srcdir/unhinted_pkg"/*.ttf -t "$pkgdir/usr/share/fonts/TTF"
-    
-    install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+package() {
+	install -Dm644 -t "${pkgdir}/usr/share/fonts/TTF" {SemiCondensed,Normal}/*.ttf 
+	install -Dm644 -t "${pkgdir}/usr/share/licences/$pkgname" ${srcdir}/LICENSE
 }
