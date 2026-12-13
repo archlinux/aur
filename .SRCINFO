@@ -1,6 +1,6 @@
 pkgbase = correlation-bin
 	pkgdesc = Analysis tool for liquid and amorphous solid structures (prebuilt binary)
-	pkgver = 4.15.1
+	pkgver = 4.15.2
 	pkgrel = 1
 	url = https://github.com/Isurwars/Correlation
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = correlation-bin
 	depends = freetype2
 	depends = libxcb
 	depends = vulkan-icd-loader
-	provides = correlation=4.15.1
+	provides = correlation=4.15.2
 	conflicts = correlation
-	noextract = Correlation-4.15.1-x86_64.AppImage
+	noextract = Correlation-4.15.2-x86_64.AppImage
 	options = !strip
-	source = Correlation-4.15.1-x86_64.AppImage::https://github.com/Isurwars/Correlation/releases/download/v4.15.1/Correlation_Analysis_Tool-x86_64.AppImage
-	source = correlation-4.15.1.tar.gz::https://github.com/Isurwars/Correlation/archive/refs/tags/v4.15.1.tar.gz
-	sha256sums = a47247101aa4b65956dcccf003b4d4889996f9d54b7559b05ce17b61d2353526
-	sha256sums = 4c866c2b425457fd09fba68ccfda72c49c58518c49c6c23dac35b821214702d1
+	source = Correlation-4.15.2-x86_64.AppImage::https://github.com/Isurwars/Correlation/releases/download/v4.15.2/Correlation_Analysis_Tool-x86_64.AppImage
+	source = correlation-4.15.2.tar.gz::https://github.com/Isurwars/Correlation/archive/refs/tags/v4.15.2.tar.gz
+	sha256sums = 197c2c919c7eda48e4136cf7f4375a33fd085ae51e5c5e3deeccec0ab3cbda6b
+	sha256sums = 2ab78eb2737f2918e7090b3c664c62ea70321465ce834992b4ad481202069790
 
 pkgname = correlation-bin
