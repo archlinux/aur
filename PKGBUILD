@@ -9,8 +9,8 @@
 _dotnetsdkver="10.0"
 pkgbase=dotnet-system-io-ports-native
 pkgname=("$pkgbase" "$pkgbase-$_dotnetsdkver" "$pkgbase-debug")
-pkgver=10.0.14
-pkgrel=4
+pkgver=10.0.16
+pkgrel=1
 pkgdesc="Native library of System.IO.Ports for .NET on Linux, runtime.linux-*.runtime.native.System.IO.Ports (NuGet package)"
 arch=(x86_64 aarch64)
 url='https://github.com/dotnet/runtime'
@@ -26,17 +26,16 @@ checkdepends=(python)
 # debug information, so its debug package would be empty. The runtime's build does both itself, and
 # dotnet-system-io-ports-native-debug ships the debug information (see package_*-debug()).
 options=(!debug)
-# The runtime commit of the .NET release, from src/source-manifest.json of the dotnet/dotnet commit the
-# 10.0.14 packages were published from (0427b9abbead3fa64c6655eb4290c537397131fa); the same commit as
-# 10.0.13, 10.0.14 brought no runtime changes. The library isn't part of the source-built .NET of Arch
-# Linux, so it's built for its version here.
-_commit="6aa72daa24f66c01c3d7b6a32519e9d21396deec"
+# The runtime commit of the .NET release, from src/source-manifest.json of the dotnet/dotnet commit its
+# packages were published from (their nuspec's repository commit). The library isn't part of the
+# source-built .NET of Arch Linux, so it's built for its version here.
+_commit="e90aefe1c96f1632dd6892fb72fc179ef60d64a6"
 # The tarball of the commit, only the native sources are used
 source=("runtime-$_commit.tar.gz::$url/archive/$_commit.tar.gz"
   "check-serial.py")
-sha512sums=('58c92aaa08d3f8ff4af9eb2c75b0d1559d62c23b6043d534e8bcb5cfb371446e5ceb0dd49dc9d11bfb3a8adfc4e66d78bd79c7af84661cffa2d51909fdda5e82'
+sha512sums=('27f9dfefce1b303b8b3fcd6dcabafaeb009d7fa839671a1a44bb642cd88538b4f83c140b9baf00691c9792517feec3a146128ef51a1b79ca422629ca50901135'
   '52fccbac017ec1eb19d7b970aa3f28606986182eef0fdb84436d139399a4e7cc2ce77d74e03f738db1ab2c7bc7334e0a15811a938a7dd4860889bad4bc9b94e9')
-b2sums=('993176a52c72dd0ba44d76c08ee72ff926e688c8bb9b9121c4fbbbbfe92286ae51516ec6d4ac37ebc4f09670fb7d027719012c6b513251c1166434c260cee914'
+b2sums=('6b37df14c7215b4ca3573db3179482a853a967cbdbc6c6a03d65a38e5611db08063a3b266aa36fa532af46f80e4de0e3df71c33cd654ae75337bb8143a298a8e'
   '91c610080cc18e001e4559b7bda582d7fd9b31186d932a183a4f3805490b88ffab0345967c18b6d181e235b9603da6769c0d0773dde77b2693a471d179c0522b')
 
 # The runtime's name of the architecture, and the portable RID the NuGet package is for
