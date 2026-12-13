@@ -1,6 +1,6 @@
 pkgbase = token-monitor-bin
 	pkgdesc = Real-time token, cost, and AI limits widget with multi-device sync for Claude Code, Codex, OpenCode and more
-	pkgver = 0.108.0
+	pkgver = 0.109.0
 	pkgrel = 1
 	url = https://github.com/Javis603/token-monitor
 	arch = x86_64
@@ -31,10 +31,10 @@ pkgbase = token-monitor-bin
 	depends = pango
 	provides = token-monitor
 	conflicts = token-monitor
-	noextract = Token-Monitor-0.108.0.AppImage
+	noextract = Token-Monitor-0.109.0.AppImage
 	options = !strip
 	options = !debug
-	source = https://github.com/Javis603/token-monitor/releases/download/v0.108.0/Token-Monitor-0.108.0.AppImage
-	sha256sums = 0c4e173ee4aef3c93de983911611c29ff6989b10c17549c12eec4df5a865584c
+	source = https://github.com/Javis603/token-monitor/releases/download/v0.109.0/Token-Monitor-0.109.0.AppImage
+	sha256sums = 5bf955bf29afe396b60df8ce4e64b6b7fbb96344744bbebec73cbda206c1401f
 
 pkgname = token-monitor-bin
