@@ -1,6 +1,6 @@
 pkgbase = liteparse-bin
 	pkgdesc = Fast local document parser for PDF, DOCX, XLSX, PPTX, and images with built-in OCR
-	pkgver = 2.23.3
+	pkgver = 2.23.4
 	pkgrel = 1
 	url = https://developers.llamaindex.ai/liteparse/
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = liteparse-bin
 	provides = liteparse
 	conflicts = liteparse
 	options = !debug
-	source_x86_64 = liteparse-bin-2.23.3-x86_64.tar.gz::https://github.com/run-llama/liteparse/releases/download/crates-v2.23.3/lit-linux-x64.tar.gz
-	sha256sums_x86_64 = bcd9f78eec09fb4901efa242ce7b0e15195ad11bdbf018819751575e314f28b2
-	source_aarch64 = liteparse-bin-2.23.3-aarch64.tar.gz::https://github.com/run-llama/liteparse/releases/download/crates-v2.23.3/lit-linux-arm64.tar.gz
-	sha256sums_aarch64 = cbfc120da8853f4c96fa0385452b622f7803abac4980b560b698d5f37eaeffcb
+	source_x86_64 = liteparse-bin-2.23.4-x86_64.tar.gz::https://github.com/run-llama/liteparse/releases/download/crates-v2.23.4/lit-linux-x64.tar.gz
+	sha256sums_x86_64 = ae45fb5f108b15ae9a616d4ae9645be85ae8687971e3dd3795f75c1c233dbc6e
+	source_aarch64 = liteparse-bin-2.23.4-aarch64.tar.gz::https://github.com/run-llama/liteparse/releases/download/crates-v2.23.4/lit-linux-arm64.tar.gz
+	sha256sums_aarch64 = da3878fb7dca5278d2db4bb2f1e19d165dc44829437f3eaf01ff5b120144289b
 
 pkgname = liteparse-bin
