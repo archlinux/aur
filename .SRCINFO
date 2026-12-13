@@ -1,6 +1,6 @@
 pkgbase = spawn-desktop
 	pkgdesc = Spawn desktop app with Discord Rich Presence
-	pkgver = 0.7.88
+	pkgver = 0.7.158
 	pkgrel = 1
 	url = https://www.spawn.co/
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = spawn-desktop
 	optdepends = libappindicator-gtk3: tray icon support
 	options = !strip
 	options = !debug
-	source = spawn-desktop-0.7.88.deb::https://spawnfile.io/desktop/releases/Spawn-0.7.88.deb
-	sha512sums = b125f15ca594b93ea337dd22edeb10850a00aeec58662023432e6cda6c4cea7600e498e5f9f340c4f8661b3ded84fe31ebe895d987ef8d37fd3cfe6a6a64e1c8
+	source = spawn-desktop-0.7.158.deb::https://spawnfile.io/desktop/releases/Spawn-0.7.158.deb
+	sha512sums = f832623cf7e2a4a7f266b42a7e170082a927292d79a8cd2541cd09c51bea0363f58dd663eba656dd2a062003cdcdcfca537986f56eef8cbd1175eb8cc4cf9917
 
 pkgname = spawn-desktop

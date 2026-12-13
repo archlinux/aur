@@ -1,6 +1,6 @@
 # Maintainer: quest
 pkgname=spawn-desktop
-pkgver=0.7.88
+pkgver=0.7.158
 pkgrel=1
 pkgdesc="Spawn desktop app with Discord Rich Presence"
 arch=('x86_64')
@@ -19,7 +19,7 @@ depends=('at-spi2-core'
 optdepends=('libappindicator-gtk3: tray icon support')
 options=('!strip' '!debug')
 source=("$pkgname-$pkgver.deb::https://spawnfile.io/desktop/releases/Spawn-$pkgver.deb")
-sha512sums=('b125f15ca594b93ea337dd22edeb10850a00aeec58662023432e6cda6c4cea7600e498e5f9f340c4f8661b3ded84fe31ebe895d987ef8d37fd3cfe6a6a64e1c8')
+sha512sums=('f832623cf7e2a4a7f266b42a7e170082a927292d79a8cd2541cd09c51bea0363f58dd663eba656dd2a062003cdcdcfca537986f56eef8cbd1175eb8cc4cf9917')
 
 package() {
     bsdtar -xOf "$pkgname-$pkgver.deb" data.tar.xz | bsdtar -xf - -C "$pkgdir"
