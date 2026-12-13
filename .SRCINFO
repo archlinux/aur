@@ -1,6 +1,6 @@
 pkgbase = octoscope-bin
 	pkgdesc = Terminal dashboard for GitHub
-	pkgver = 0.42.0
+	pkgver = 0.42.1
 	pkgrel = 1
 	url = https://github.com/gfazioli/octoscope
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = octoscope-bin
 	provides = octoscope
 	conflicts = octoscope
 	options = !strip
-	source_x86_64 = octoscope-x86_64-0.42.0.tgz::https://github.com/gfazioli/octoscope/releases/download/v0.42.0/octoscope_0.42.0_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 0a74abc7056d2c7d25bf21d440e4f03122075e6e21e1e9ed0528ecd5dc0e9fa0
-	source_aarch64 = octoscope-aarch64-0.42.0.tgz::https://github.com/gfazioli/octoscope/releases/download/v0.42.0/octoscope_0.42.0_Linux_arm64.tar.gz
-	sha256sums_aarch64 = d6c823d985e38bb7a13b642885636ce0781ee307c92e4d364da7d490e63e9a91
+	source_x86_64 = octoscope-x86_64-0.42.1.tgz::https://github.com/gfazioli/octoscope/releases/download/v0.42.1/octoscope_0.42.1_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = ef00fff7f7158f52f69be183e1ba373a7767fff089a494ab1deb142147f8934d
+	source_aarch64 = octoscope-aarch64-0.42.1.tgz::https://github.com/gfazioli/octoscope/releases/download/v0.42.1/octoscope_0.42.1_Linux_arm64.tar.gz
+	sha256sums_aarch64 = b20db5afe0639ed4e98ef68fb7d134c82ca6dd8196df732c682b0af038f75c1e
 
 pkgname = octoscope-bin
