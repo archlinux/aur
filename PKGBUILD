@@ -4,11 +4,11 @@
 
 pkgname=python-pysubs2
 _name=${pkgname#python-}
-pkgver=1.9.0
-pkgrel=2
+pkgver=1.9.1
+pkgrel=1
 pkgdesc="A Python library for editing subtitle files"
 arch=('any')
-url="https://github.com/tkarabela/pysubs2"
+url="https://pysubs2.readthedocs.io"
 license=('MIT')
 depends=('python>=3.12')
 makedepends=(
@@ -21,17 +21,18 @@ makedepends=(
     #'python-enum-tools'
 )
 checkdepends=('python-pytest' 'python-pytest-timeout')
-source=("${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('becacff9f074c156c75a28c43f2d0f63d006534eaaa2cb07d13c4064ed32e135')
-conflicts=('python-pysubs2-git')
+source=("https://github.com/tkarabela/pysubs2/archive/refs/tags/${pkgver}.tar.gz")
+sha256sums=('0f6c3229a67b9fff45434a05ec0970c06dedbcce7035a4e300d2038b80453b5b')
 
 build() {
     cd "${_name}-${pkgver}"
+
     python -m build --wheel --no-isolation
 }
 
 check() {
     cd "${_name}-${pkgver}"
+
     export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
     export PYTEST_PLUGINS="pytest_timeout"
     pytest
@@ -39,6 +40,7 @@ check() {
 
 package() {
     cd "${_name}-${pkgver}"
+
     python -m installer --destdir="$pkgdir" dist/*.whl
     install -Dm644 LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
