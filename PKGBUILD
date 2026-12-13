@@ -2,8 +2,8 @@
 # Contributor: Iswad
 
 pkgname=touchdesigner-linux
-pkgver=1.10.6
-pkgrel=2
+pkgver=1.10.7
+pkgrel=1
 pkgdesc="Run TouchDesigner on Linux"
 arch=('x86_64')
 url="https://github.com/ismail-bahloul/TouchDesigner-Linux"
@@ -48,14 +48,58 @@ source=(
 )
 sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
+# TouchDesigner's installer is a 7z archive wrapping an Inno Setup executable up
+# to 2025.33230, which innoextract can unpack. From 2025.33500 on it is a single
+# Inno Setup 7 executable: stock innoextract 1.9 fails with "Unexpected setup
+# loader revision: 2" and the crazy-max fork with "cannot change slices in
+# single-file setup". Detect the format and run those installers silently in
+# Wine instead (this is what `td-install` does too).
+_install_touchdesigner() {
+    local exe="${srcdir}/TouchDesigner.${_td_ver}.exe" inner tmp
+
+    # The outer file is the first "Path =" line of the listing; a second,
+    # plain-name .exe entry (setup.exe) means the old 7z-wrapped format.
+    inner=$(7z l -slt "$exe" \
+        | awk '/^Path = /{ print substr($0, 8) }' \
+        | tail -n +2 \
+        | grep -E '^[^/]+\.exe$' \
+        | head -n1 || true)
+
+    if [ -n "$inner" ]; then
+        msg2 "Unpacking the Inno Setup installer (7z + innoextract)..."
+        tmp=$(mktemp -d "${srcdir}/td-inno.XXXXXX")
+        if 7z x -y -o"${tmp}/7z" "$exe" >/dev/null 2>&1 \
+            && innoextract -d "${tmp}/inno" "${tmp}/7z/${inner}" >/dev/null 2>&1 \
+            && [ -d "${tmp}/inno/\$/app" ]; then
+            mkdir -p td
+            cp -r "${tmp}/inno/\$/app/." td/ >/dev/null 2>&1
+            if [ -d "${tmp}/inno/commonappdata" ]; then
+                mkdir -p td-commonappdata
+                cp -r "${tmp}/inno/commonappdata/." td-commonappdata/ >/dev/null 2>&1
+            fi
+            rm -rf "$tmp"
+            return 0
+        fi
+        rm -rf "$tmp"
+        msg2 "innoextract could not unpack this installer; running it in Wine..."
+    fi
+
+    # Inno Setup 7 silent install into the prepared prefix, then move the files
+    # out of it: the packaged default prefix must not ship a second copy of
+    # TouchDesigner.
+    WINEDLLOVERRIDES="mscoree=;winemenubuilder.exe=d" \
+        wine64 "$exe" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- \
+        "/DIR=C:\\Program Files\\TouchDesigner" >/dev/null 2>&1 || true
+    if [ ! -f "${WINEPREFIX}/drive_c/Program Files/TouchDesigner/bin/TouchDesigner.exe" ]; then
+        error "The TouchDesigner installer did not complete."
+        return 1
+    fi
+    mkdir -p td
+    cp -r "${WINEPREFIX}/drive_c/Program Files/TouchDesigner/." td/ >/dev/null 2>&1
+    rm -rf "${WINEPREFIX}/drive_c/Program Files/TouchDesigner"
+}
+
 build() {
-    msg2 "Extracting TouchDesigner..."
-    mkdir -p td-inno && innoextract -d td-inno "TouchDesigner.${_td_ver}.exe"
-    mkdir -p td && cp -r "td-inno/\$/app/" td/ >/dev/null 2>&1
-    [ -d "td-inno/commonappdata" ] && {
-        mkdir -p td-commonappdata
-        cp -r "td-inno/commonappdata/" td-commonappdata/ >/dev/null 2>&1
-    }
     msg2 "Extracting Soda Wine..."
     mkdir -p soda-wine && tar -xJf "soda-${_soda_version}.tar.xz" -C soda-wine --strip-components=1 >/dev/null 2>&1
     msg2 "Extracting DXVK..."
@@ -70,6 +114,9 @@ build() {
     "${srcdir}/dxvk/setup_dxvk.sh" install >/dev/null 2>&1 || true
     "${srcdir}/winetricks" -q corefonts >/dev/null 2>&1 || true
     msg2 "Wine prefix ready."
+
+    msg2 "Extracting TouchDesigner..."
+    _install_touchdesigner
 
     msg2 "Installing Lucida Console mono font..."
     LUCIDA_SRC="${srcdir}/TouchDesigner-Linux-${pkgver}/Assets/lucon.ttf"
