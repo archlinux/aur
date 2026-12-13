@@ -1,6 +1,6 @@
 pkgbase = ibus-vinput-bin
 	pkgdesc = Offline and cloud voice input for IBus with optional OpenAI-compatible postprocess (binary release)
-	pkgver = 3.0.0
+	pkgver = 3.0.1
 	pkgrel = 1
 	url = https://github.com/vinput-universe/vinput
 	install = ibus-vinput-bin.install
@@ -26,7 +26,7 @@ pkgbase = ibus-vinput-bin
 	conflicts = fcitx4-vinput
 	conflicts = fcitx4-vinput-lite
 	options = !strip
-	source_x86_64 = ibus-vinput-3.0.0-1-x86_64.pkg.tar.zst::https://github.com/vinput-universe/vinput/releases/download/v3.0.0/ibus-vinput-3.0.0-1-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = b31290ee823c4dc95d18988faaa5567a5dd723689aa898a77daf500aad666750
+	source_x86_64 = ibus-vinput-3.0.1-1-x86_64.pkg.tar.zst::https://github.com/vinput-universe/vinput/releases/download/v3.0.1/ibus-vinput-3.0.1-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 403e991a37f440159af34520a0f181defb6bc5b7741cf2f2535f2de4c6cd0140
 
 pkgname = ibus-vinput-bin

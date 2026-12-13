@@ -1,7 +1,7 @@
 # Maintainer: xifan <xifan2333@gmail.com>
 pkgname=ibus-vinput-bin
 _pkgname=ibus-vinput
-pkgver=3.0.0
+pkgver=3.0.1
 pkgrel=1
 pkgdesc="Offline and cloud voice input for IBus with optional OpenAI-compatible postprocess (binary release)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ conflicts=("${_pkgname}" 'ibus-vinput-lite' 'ibus-vinput-lite-bin' 'fcitx5-vinpu
 options=(!strip)
 install="${pkgname}.install"
 source_x86_64=("${_pkgname}-${pkgver}-1-x86_64.pkg.tar.zst::https://github.com/vinput-universe/vinput/releases/download/v${pkgver}/${_pkgname}-${pkgver}-1-x86_64.pkg.tar.zst")
-sha256sums_x86_64=('b31290ee823c4dc95d18988faaa5567a5dd723689aa898a77daf500aad666750')
+sha256sums_x86_64=('403e991a37f440159af34520a0f181defb6bc5b7741cf2f2535f2de4c6cd0140')
 
 package() {
 	cd "${srcdir}"
