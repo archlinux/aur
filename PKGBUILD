@@ -2,7 +2,7 @@
 
 _pkgname=projections
 pkgname=gh-projections-bin
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Map the systems inside a codebase and review how a change reshapes them"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ conflicts=('gh-projections' 'projections')
 options=('!strip')
 source_x86_64=("${_pkgname}-cli-x86_64-v${pkgver}.tar.xz::${url}/releases/download/v${pkgver}/${_pkgname}-cli-x86_64-unknown-linux-musl.tar.xz")
 source_aarch64=("${_pkgname}-cli-aarch64-v${pkgver}.tar.xz::${url}/releases/download/v${pkgver}/${_pkgname}-cli-aarch64-unknown-linux-musl.tar.xz")
-sha256sums_x86_64=('8956174cbc748556e7567ace484b48b1d524e62e7f826e7e5cd5090e27f20856')
-sha256sums_aarch64=('68ab1577d21d66de3b8595a3c05ff04344908966e93004615bf16a9f2d777a2a')
+sha256sums_x86_64=('05bfa3d9c7827dd68b06292c0b5a4874859c1ee8a2b56f0e091ce95e4aa05c00')
+sha256sums_aarch64=('4a6f773a79adab5747ba1c84e3a9ddeb1e54f779b465d07d720f9dc94f36b4ae')
 
 package() {
   cd "${_pkgname}-cli-${CARCH}-unknown-linux-musl"
