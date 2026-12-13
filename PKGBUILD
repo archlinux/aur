@@ -6,7 +6,7 @@
 # checkout instead.
 
 pkgname=hauler
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc='Fast, resumable download manager: segmented engine, systemd daemon and Kirigami app'
 arch=('x86_64')
@@ -17,11 +17,12 @@ depends=('libgcc' 'openssl' 'libstdc++' 'glibc' 'qt6-base' 'qt6-declarative'
 makedepends=('cargo')
 install=hauler.install
 optdepends=('uq: Downloads widget in the bar, "Download with hauler" in look=see>do_ and the Downloads page in Settings'
-            'libsecret: remember site logins in the keyring (secret-tool)')
+            'libsecret: remember site logins in the keyring (secret-tool)'
+            'polkit: add the browser extension when "From the browser" is switched on')
 # Rust links its own LTO; makepkg's C/C++ LTO flags break the cxx-qt objects.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('effe96ddf17356e80323cfd340e4f96e3773bdb55725c0b17d248a098f778443')
+sha256sums=('5d19b8a0a79911001d88dc3b43513657ac87a9f7bf1113505b1de82bc2078407')
 
 conflicts+=('oysterav<0.5.0' 'uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -55,7 +56,13 @@ package() {
   install -Dm644 -t "$pkgdir/usr/share/dbus-1/services" uq/dbus/org.hauler.Hauler1.service
   # Browser extension (hauler browser install) and its native messaging helper.
   install -Dm644 -t "$pkgdir/usr/share/hauler/browser/chromium" browser/chromium/*
+  install -Dm644 -t "$pkgdir/usr/share/hauler/browser/firefox" browser/firefox/*
   install -Dm755 dist/native-host "$pkgdir/usr/lib/hauler/native-host"
+  # haulerd adds or takes out the extension when "From the browser" is switched (pkexec + polkit).
+  install -Dm755 dist/browser-sync "$pkgdir/usr/lib/hauler/browser-sync"
+  install -Dm644 -t "$pkgdir/usr/share/polkit-1/actions" dist/polkit/io.github.asafelobotomy.hauler.policy
+  install -Dm644 -t "$pkgdir/usr/share/polkit-1/rules.d" dist/polkit/50-hauler-browser.rules
+  install -Dm644 -t "$pkgdir/usr/share/libalpm/hooks" dist/alpm/hauler-browser.hook
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" COPYING LICENSE-MIT LICENSE-APACHE
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
