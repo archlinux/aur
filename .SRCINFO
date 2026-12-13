@@ -13,6 +13,6 @@ pkgbase = crane-gps-watch-git
 	source = git+https://github.com/mru00/crane_gps_watch.git
 	source = epo_serial.patch
 	md5sums = SKIP
-	md5sums = cea459bfdf0a7eee0bb89dcce323d173
+	md5sums = 8808b5a80d99fea7c6e1d8793a88bb42
 
 pkgname = crane-gps-watch-git

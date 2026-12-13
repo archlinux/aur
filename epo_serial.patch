@@ -39,6 +39,48 @@ diff '--color=auto' -ruN crane_gps_watch/src/main.cpp crane_gps_watch.new/src/ma
          return 0;
  
      }
+diff '--color=auto' -ruN crane_gps_watch/src/SerialPortLinux.inc crane_gps_watch.new/src/SerialPortLinux.inc
+--- crane_gps_watch/src/SerialPortLinux.inc	2026-12-13 19:15:27.507216042 +0100
++++ crane_gps_watch.new/src/SerialPortLinux.inc	2026-12-13 20:34:46.786481523 +0100
+@@ -10,10 +10,35 @@
+ 
+ class SerialPort::SerialPortD {
+   public:
+-    ssize_t read(std::vector<unsigned char> & buf) {
+-        errno = 0;
+-        return ::read(fd, &buf[0], buf.size());
++ssize_t read(std::vector<unsigned char> & buf) {
++    errno = 0;
++
++    size_t total = 0;
++
++    while (total < buf.size()) {
++        ssize_t n = ::read(fd,
++                           &buf[0] + total,
++                           buf.size() - total);
++
++        if (n > 0) {
++            total += n;
++            continue;
++        }
++
++        if (n < 0 && errno == EINTR) {
++            continue;
++        }
++
++        if (n < 0) {
++            return n;
++        }
++
++        // n == 0: timeout
++        break;
+     }
++
++    return total;
++}
+     ssize_t write(const std::vector<unsigned char> & buf) {
+         return ::write(fd, &buf[0], buf.size());
+     }
 diff '--color=auto' -ruN crane_gps_watch/src/Watch.cpp crane_gps_watch.new/src/Watch.cpp
 --- crane_gps_watch/src/Watch.cpp	2026-12-13 19:15:27.507216042 +0100
 +++ crane_gps_watch.new/src/Watch.cpp	2026-12-13 19:50:15.085311436 +0100

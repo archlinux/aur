@@ -33,4 +33,4 @@ package(){
   make DESTDIR="$pkgdir/" install
 }
 md5sums=('SKIP'
-         'cea459bfdf0a7eee0bb89dcce323d173')
+         '8808b5a80d99fea7c6e1d8793a88bb42')
