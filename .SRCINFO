@@ -1,6 +1,6 @@
 pkgbase = f2
 	pkgdesc = Cross-platform command-line tool for batch renaming files and directories quickly and safely
-	pkgver = 2.3.0
+	pkgver = 2.3.1
 	pkgrel = 1
 	url = https://github.com/ayoisaiah/f2
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = f2
 	depends = glibc
 	provides = f2
 	conflicts = f2-bin
-	source = f2-2.3.0-LICENCE::https://raw.githubusercontent.com/ayoisaiah/f2/v2.3.0/LICENCE
-	source = f2-2.3.0.tar.gz::https://github.com/ayoisaiah/f2/archive/refs/tags/v2.3.0.tar.gz
+	source = f2-2.3.1-LICENCE::https://raw.githubusercontent.com/ayoisaiah/f2/v2.3.1/LICENCE
+	source = f2-2.3.1.tar.gz::https://github.com/ayoisaiah/f2/archive/refs/tags/v2.3.1.tar.gz
 	b2sums = 1375f8eb689085b7735551ce0f5f19167df905bdf8f105ac72479ae6214666f74a03ce24766bc08a9407c878ecd8078ca3e81013ecf4fd8c80a52dc308e29d78
-	b2sums = 0fb663a09419a24c8567e137ee8ad9ebfb5b3ec77db04dfb3189272c9c6ba4ba02767083a762ee55f64075a3ac2790d12f00a1eab9415a6ff3abd0db075cba76
+	b2sums = 331c06913816f3d00cfd7d7f5a006d7a2f6591636e739090dc6002ee91aab6f3272ab4658ebb2d2263afa32643fab43cb7e63352c7a1f41790e9aa613fe3c7ef
 
 pkgname = f2

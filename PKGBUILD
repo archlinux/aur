@@ -1,7 +1,7 @@
 # Maintainer: archlinuxauruser <archlinuxauruser at messagebox dot email>
 # Contributor: aulonsal <seraur at aulonsal dot com>
 pkgname=f2
-pkgver=2.3.0
+pkgver=2.3.1
 pkgrel=1
 pkgdesc='Cross-platform command-line tool for batch renaming files and directories quickly and safely'
 arch=('x86_64' 'i686' 'aarch64')
@@ -22,7 +22,7 @@ source=("${pkgname}-${pkgver}-LICENCE::${url/github/raw.githubusercontent}/v${pk
 	"${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 
 b2sums=('1375f8eb689085b7735551ce0f5f19167df905bdf8f105ac72479ae6214666f74a03ce24766bc08a9407c878ecd8078ca3e81013ecf4fd8c80a52dc308e29d78'
-        '0fb663a09419a24c8567e137ee8ad9ebfb5b3ec77db04dfb3189272c9c6ba4ba02767083a762ee55f64075a3ac2790d12f00a1eab9415a6ff3abd0db075cba76')
+        '331c06913816f3d00cfd7d7f5a006d7a2f6591636e739090dc6002ee91aab6f3272ab4658ebb2d2263afa32643fab43cb7e63352c7a1f41790e9aa613fe3c7ef')
 
 build() {
 	declare -x CGO_CPPFLAGS="${CPPFLAGS}"
