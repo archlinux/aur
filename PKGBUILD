@@ -4,7 +4,7 @@
 
 _pkgbase=nemo-extensions
 pkgname=nemo-seahorse
-pkgver=6.8.1
+pkgver=6.8.2
 pkgrel=1
 pkgdesc='PGP encryption and signing extension for Nemo'
 arch=(x86_64)
@@ -29,7 +29,7 @@ makedepends=(
 )
 optdepends=('cinnamon-translations: i18n')
 source=("git+https://github.com/linuxmint/nemo-extensions.git#tag=$pkgver")
-b2sums=('156be3654102b168b70b40e5e6d75425b1976131fd4339251aa955e6c7238d4f50678f2a195088293caab80ce1f2e02e009d1a7cc95d07c818fbc5fc7961bbc5')
+b2sums=('2a56323d108b080d4b46d5f8c5ca585663c1976296b44328553bd0890dd8c2e6a02f2158232ce191a7a0ce15d09121ab51775fee98fbd2286f488eeb2999fc96')
 
 build() {
   cd $_pkgbase/$pkgname
