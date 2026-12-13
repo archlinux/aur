@@ -1,0 +1,20 @@
+pkgbase = fleetdeck-bin
+	pkgdesc = Open-source BYOK desktop multi-cloud compute control plane powered by convex-fleet
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/sayedhfatimi/fleetdeck
+	arch = x86_64
+	license = Apache-2.0
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libayatana-appindicator
+	depends = libsecret
+	depends = hicolor-icon-theme
+	provides = fleetdeck
+	conflicts = fleetdeck
+	options = !strip
+	options = !emptydirs
+	source_x86_64 = fleetdeck-0.1.0.deb::https://github.com/sayedhfatimi/fleetdeck/releases/download/v0.1.0/fleetdeck_0.1.0_linux_x64_installer.deb
+	sha256sums_x86_64 = 5efcd1ece85bbffb63697f757c279f2ee4ebb9021deb793273aa317a9ccae88a
+
+pkgname = fleetdeck-bin
