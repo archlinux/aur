@@ -1,0 +1,21 @@
+pkgbase = samecmd-bin
+	pkgdesc = Gives every project the same short terminal commands (dev, build, test, etc.) regardless of the tooling underneath
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/behnamazimi/samecmd
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = samecmd
+	conflicts = samecmd
+	options = !strip
+	source = README-0.3.0.md::https://raw.githubusercontent.com/behnamazimi/samecmd/v0.3.0/README.md
+	source = LICENSE-0.3.0::https://raw.githubusercontent.com/behnamazimi/samecmd/v0.3.0/LICENSE
+	sha256sums = e6e6e18421d2ab469ace5b6c1d301d26dd710e4dfcd004563b0e89a849444e50
+	sha256sums = 276bb3fb5df710c40c2eb702b305f900df51fb16e9b8ca668a4c78b7e4ba696b
+	source_x86_64 = samecmd-x86_64-0.3.0::https://github.com/behnamazimi/samecmd/releases/download/v0.3.0/samecmd-linux-x64
+	sha256sums_x86_64 = 11f7788b49b71ac1aff630ef39f60cea1448e549855f3565218892052cc31118
+	source_aarch64 = samecmd-aarch64-0.3.0::https://github.com/behnamazimi/samecmd/releases/download/v0.3.0/samecmd-linux-arm64
+	sha256sums_aarch64 = 4937d974a6b7f76c3c38e27fb9a2be890efb9895db5baa5342ec36875a5fbf9e
+
+pkgname = samecmd-bin

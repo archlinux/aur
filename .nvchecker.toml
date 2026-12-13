@@ -1,0 +1,5 @@
+[samecmd-bin]
+source = "github"
+github = "behnamazimi/samecmd"
+use_latest_release = true
+prefix = "v"
