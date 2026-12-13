@@ -34,15 +34,24 @@
 pkgname=harletty-bridge
 # The first harletty release that ships the family plugins (bridge_api 0.6).
 pkgver=0.9.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Format-decoder bridge plugins for the orender engine, one per codec family, and the harletty offline decoder"
 arch=('x86_64')
 url="https://github.com/harletty/harletty-bridge"
-# The bridge's own sources are Apache-2.0, but the libraries packaged here link
-# bridge_api/spdif/sys from Omniphony, which are GPL-3.0-or-later. What ships
-# in this package is therefore a combined work under the GPL. The harletty
-# command line has no such dependency and is Apache-2.0.
-license=('GPL-3.0-or-later' 'Apache-2.0')
+# Everything shipped here is conveyed under GPL-3.0-or-later: the libraries
+# link bridge_api/spdif/sys from Omniphony (GPL-3.0-or-later), and from the
+# release after 0.9.0 the harletty-bridge sources themselves are
+# GPL-3.0-or-later. Parts keep their own licence inside that whole:
+# - Apache-2.0: the code from truehdd (Rainbaby) and from other contributors
+#   (files with an Apache-2.0 SPDX header, and all of damf); up to 0.9.0 the
+#   whole harletty-bridge tree;
+# - LGPL-2.1-or-later: the dca crate (from FFmpeg's DCA decoder), linked into
+#   the DTS bridge and harletty;
+# - BSD-3-Clause-Clear, with Google's Open Binaural Renderer patent licence:
+#   iamf-rs, linked into the IAMF bridge and harletty (built with `iamf`).
+# libopus is the system's (the opus package), so its licence ships with it.
+license=('GPL-3.0-or-later' 'Apache-2.0' 'LGPL-2.1-or-later' 'BSD-3-Clause-Clear'
+         'LicenseRef-OBR-Patent-License-1.0')
 # opus: the IAMF plugin and harletty's IAMF decoding link the system libopus.
 depends=('gcc-libs' 'opus')
 # git: reads the Omniphony commit out of its source archive (see build()).
@@ -114,16 +123,36 @@ package() {
     # The offline decoder.
     install -Dm755 target/release/harletty "$pkgdir/usr/bin/harletty"
 
-    # Both licences the shipped libraries are under: Apache-2.0 for the bridge's
-    # own sources, GPL-3.0-or-later for the combined work. Their texts are in
-    # the system `licenses` package, but a user holding only these .so should
-    # not have to go looking — the GPL requires the terms to travel with it.
-    if [ -f LICENSE ]; then
-        install -Dm644 LICENSE \
-            "$pkgdir/usr/share/licenses/$pkgname/LICENSE.Apache-2.0"
-    fi
-    if [ -f "$srcdir/Omniphony/LICENSE" ]; then
-        install -Dm644 "$srcdir/Omniphony/LICENSE" \
-            "$pkgdir/usr/share/licenses/$pkgname/LICENSE.GPL-3.0-or-later"
+    # The licence texts, under the names the release archives give them, so
+    # the references in LICENSES.*.txt resolve. A user holding only these
+    # binaries should not have to go looking: the GPL wants the terms to
+    # travel with them, and the BSD and LGPL notices must be reproduced.
+    local lic="$pkgdir/usr/share/licenses/$pkgname"
+    if [ -f LICENSES/Apache-2.0.txt ]; then
+        # Layout of the releases after 0.9.0: the root LICENSE is the GPL,
+        # and every text the binaries need is in the tree. No fallback: a
+        # missing file is an upstream change to look at, so install fails.
+        install -Dm644 LICENSE                   "$lic/LICENSE.GPL-3.0"
+        install -Dm644 LICENSES/Apache-2.0.txt   "$lic/LICENSE.Apache-2.0"
+        install -Dm644 dca/LICENSE               "$lic/LICENSE.LGPL-2.1"
+        install -Dm644 dca/NOTICE                "$lic/NOTICE.dca"
+        install -Dm644 LICENSES/iamf-rs.txt      "$lic/LICENSE.iamf-rs"
+        # What each binary is made of. Upstream's CLI note leaves out iamf-rs,
+        # which only its `iamf` feature (built here) links: see LICENSE.iamf-rs.
+        install -Dm644 LICENSES/binary-bridge.txt "$lic/LICENSES.bridges.txt"
+        install -Dm644 LICENSES/binary-cli.txt    "$lic/LICENSES.harletty.txt"
+    else
+        # 0.9.0 layout: the root LICENSE is Apache-2.0 (the tree's licence
+        # then) and the GPL text comes from Omniphony. dca/ carries no text
+        # yet; LGPL-2.1-or-later is in the system licenses package.
+        install -Dm644 LICENSE "$lic/LICENSE.Apache-2.0"
+        install -Dm644 "$srcdir/Omniphony/LICENSE" "$lic/LICENSE.GPL-3.0"
+        # iamf-rs's LICENSE and NOTICE, from the checkout cargo built from.
+        local iamf
+        iamf="$(find "${CARGO_HOME:-$HOME/.cargo}/git/checkouts" -maxdepth 2 \
+            -path '*/iamf-rs-*/7515932' -type d -print -quit)"
+        [ -n "$iamf" ] || { error "iamf-rs checkout not found"; return 1; }
+        cat "$iamf/LICENSE" "$iamf/NOTICE" > "$srcdir/iamf-rs.txt"
+        install -Dm644 "$srcdir/iamf-rs.txt" "$lic/LICENSE.iamf-rs"
     fi
 }
