@@ -2,7 +2,7 @@
 
 _pkgname_base=pixivfe
 pkgname=$_pkgname_base-git
-pkgver=v3.1.0.r368.g784463a
+pkgver=v3.1.0.r417.gce237e9
 pkgrel=1
 pkgdesc='An open source alternative frontend for Pixiv'
 arch=('any')
@@ -55,6 +55,6 @@ package() {
 	install -Dm644 pixivfe.service "$pkgdir/usr/lib/systemd/system/pixivfe.service"
 	install -Dm644 pixivfe.tmpfiles "$pkgdir/usr/lib/tmpfiles.d/pixivfe.conf"
 	install -Dm644 pixivfe.sysusers "$pkgdir/usr/lib/sysusers.d/pixivfe.conf"
-	install -Dm644 "$srcdir/$pkgname/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+	install -Dm644 "$srcdir/$pkgname/AGPL3" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
 backup=('etc/pixivfe/pixivfe.env')
