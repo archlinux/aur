@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=badness
-pkgver=0.32.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc='A language server, formatter, and linter for LaTeX'
 arch=(x86_64)
@@ -12,7 +12,7 @@ depends=(glibc # glibc.so
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('a2e2df8b575ca6be81cc9f23142eb48aa18dd97cf52c78f3b902fd1c6d63285a')
+sha256sums=('2dee0b908955521100e7d0822a95c6d531f9337948773e1035742f3965ef80a0')
 
 _srcenv() {
 	cd "$_archive"

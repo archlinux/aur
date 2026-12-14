@@ -1,6 +1,6 @@
 pkgbase = badness
 	pkgdesc = A language server, formatter, and linter for LaTeX
-	pkgver = 0.32.0
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/jolars/badness
 	arch = x86_64
@@ -8,8 +8,8 @@ pkgbase = badness
 	makedepends = cargo
 	depends = glibc
 	depends = libgcc
-	source = https://github.com/jolars/badness/archive/refs/tags/v0.32.0/badness-0.32.0.tar.gz
-	sha256sums = a2e2df8b575ca6be81cc9f23142eb48aa18dd97cf52c78f3b902fd1c6d63285a
+	source = https://github.com/jolars/badness/archive/refs/tags/v1.0.0/badness-1.0.0.tar.gz
+	sha256sums = 2dee0b908955521100e7d0822a95c6d531f9337948773e1035742f3965ef80a0
 
 pkgname = badness
 	depends = glibc
