@@ -48,13 +48,8 @@ build() {
   make CARGOFLAGS="--release --frozen"
 }
 
-check() {
-  cd "${pkgname}-${pkgver}"
-
-  export RUSTUP_TOOLCHAIN=stable
-  export CARGO_TARGET_DIR=target
-  cargo test --release --frozen --workspace
-}
+# No check(): the tests build the whole workspace a second time, about half
+# again the build time. Upstream's CI runs them on every push.
 
 package() {
   make -C "${pkgname}-${pkgver}" MODELS_SRC="$srcdir" DESTDIR="$pkgdir" install

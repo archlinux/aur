@@ -1,6 +1,16 @@
+# Switching between face-unlock and face-unlock-bin removes the other one,
+# and its pre_remove turns the daemon off. Turn it back on if face unlock is
+# still in the PAM files.
+_keep_daemon() {
+  if grep -qs pam_face_unlock /etc/pam.d/*; then
+    systemctl enable --now face-unlockd.socket >/dev/null 2>&1 || true
+  fi
+}
+
 post_install() {
   # Faces, settings and PAM lines of plasma-face-unlock, the old name.
   face-unlock --root migrate >/dev/null 2>&1 || true
+  _keep_daemon
   cat <<'MSG'
 
   face-unlock is installed. Open Face Unlock from the application menu, or
