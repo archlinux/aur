@@ -1,7 +1,7 @@
 # nimbra-bin
-# depends: DT_NEEDED union + by-name loads (libvulkan.so.1, libEGL.so.1, secret/portal/notification strings) from nimbra 0.1.61 amd64 deb, resolved against core+extra 2026-12-13
+# depends: DT_NEEDED union + by-name loads (libvulkan.so.1, libEGL.so.1, secret/portal/notification strings) from nimbra 0.1.62 amd64 deb, resolved against core+extra 2026-12-14
 pkgname=nimbra-bin
-pkgver=0.1.61
+pkgver=0.1.62
 pkgrel=1
 pkgdesc="A calm, fast email client"
 arch=('x86_64')
@@ -36,7 +36,7 @@ optdepends=('gnome-keyring: org.freedesktop.secrets credential storage'
 makedepends=('xz'
              'zstd')
 source=("nimbra_${pkgver}_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v${pkgver}/nimbra_${pkgver}_amd64.deb")
-sha256sums=('903edd6a227cbcc48635a4e8a01b09b70471693e7027e31e6028ae7fbb3d5cf6')
+sha256sums=('fa264a9d0362ec923f1096682abd7badf765dca43a2dd670c63598f9332dfb0b')
 prepare() {
     local deb="${srcdir}/nimbra_${pkgver}_amd64.deb"
     rm -rf "${srcdir}/extract"
