@@ -2,11 +2,11 @@
 # Maintainer: Christian Hoff <https://github.com/choff>
 # Contributor: Tobias Martin <tm-x at gmx dot net>
 
-_commit=4d68f90e11992601e8072bcbf6dcd6ca603364a9
+_commit=ecbdfe64c72a38cd775aa151aae3301bdb69e741
 
 pkgname=binder_linux-dkms
-pkgver=7.1
-pkgrel=4
+pkgver=7.2
+pkgrel=1
 arch=("any")
 url='https://github.com/choff/anbox-modules'
 pkgdesc='Android kernel driver fork by @choff in DKMS format, binder only.'
@@ -14,7 +14,7 @@ license=("GPL-2.0-only")
 provides=(BINDER-MODULE)
 conflicts=("anbox-modules-dkms")
 source=("anbox-modules-${_commit}.tar.gz::https://github.com/choff/anbox-modules/archive/${_commit}.tar.gz")
-sha256sums=('6db980fbd959563908eab55f033e3376d8b1820b365469442a249bf4029688c2')
+sha256sums=('722b40df2ad1c2d1597f20ad110edfb20321aeff934e2a21e12abd2afc949aef')
 prepare(){
     cd "${srcdir}/anbox-modules-${_commit}"
     find "${srcdir}" -mindepth 1 -maxdepth 1 -type l \( -name "*.patch" -o -name "*.diff" \) \
