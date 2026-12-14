@@ -1,6 +1,6 @@
 pkgbase = donutbrowser-bin
 	pkgdesc = A powerful browser orchestrator that puts you in control of your browsing experience.
-	pkgver = 0.37.3
+	pkgver = 0.38.0
 	pkgrel = 1
 	url = https://donutbrowser.com/
 	install = donutbrowser.install
@@ -13,11 +13,11 @@ pkgbase = donutbrowser-bin
 	depends = xdotool
 	depends = libayatana-appindicator
 	depends = openssl-3
-	provides = donutbrowser=0.37.3
+	provides = donutbrowser=0.38.0
 	conflicts = donutbrowser
-	source_aarch64 = donutbrowser-0.37.3-aarch64.deb::https://github.com/zhom/donutbrowser/releases/download/v0.37.3/Donut_0.37.3_arm64.deb
-	sha256sums_aarch64 = 818a8f82c95b8ad04ec1b3eafd1d560e777cd9e4661969dfdffd5196fbff602f
-	source_x86_64 = donutbrowser-0.37.3-x86_64.deb::https://github.com/zhom/donutbrowser/releases/download/v0.37.3/Donut_0.37.3_amd64.deb
-	sha256sums_x86_64 = 388d1465b5177745d026358d2e27c0ba12fac20a6220d635e014d59b2b857b16
+	source_aarch64 = donutbrowser-0.38.0-aarch64.deb::https://github.com/zhom/donutbrowser/releases/download/v0.38.0/Donut_0.38.0_arm64.deb
+	sha256sums_aarch64 = f643964772cf9113688e54925743f9d512621a5fce7abc19c5f3cda8620e2679
+	source_x86_64 = donutbrowser-0.38.0-x86_64.deb::https://github.com/zhom/donutbrowser/releases/download/v0.38.0/Donut_0.38.0_amd64.deb
+	sha256sums_x86_64 = 909daa907377ebf7c7d690e1c5558e19f9743b80fc1d2d2a83fb2c23297503a5
 
 pkgname = donutbrowser-bin

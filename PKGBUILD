@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=donutbrowser-bin
 _pkgname=Donut
-pkgver=0.37.3
+pkgver=0.38.0
 pkgrel=1
 pkgdesc="A powerful browser orchestrator that puts you in control of your browsing experience."
 arch=(
@@ -24,8 +24,8 @@ depends=(
 )
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
-sha256sums_aarch64=('818a8f82c95b8ad04ec1b3eafd1d560e777cd9e4661969dfdffd5196fbff602f')
-sha256sums_x86_64=('388d1465b5177745d026358d2e27c0ba12fac20a6220d635e014d59b2b857b16')
+sha256sums_aarch64=('f643964772cf9113688e54925743f9d512621a5fce7abc19c5f3cda8620e2679')
+sha256sums_x86_64=('909daa907377ebf7c7d690e1c5558e19f9743b80fc1d2d2a83fb2c23297503a5')
 _install_icons() {
 	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
 	while IFS= read -r -d '' _i; do
