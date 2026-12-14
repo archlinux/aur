@@ -1,11 +1,12 @@
 pkgbase = gnatcoll-bindings
 	pkgdesc = GNAT Components Collection - Language and library bindings.
 	pkgver = 27.0w
-	pkgrel = 5
+	pkgrel = 6
 	epoch = 1
 	url = https://github.com/AdaCore/gnatcoll-bindings
 	arch = x86_64
 	license = GPL-3.0-or-later WITH GCC-exception-3.1
+	checkdepends = python-e3-testsuite
 	makedepends = python
 	makedepends = gprbuild
 	depends = gcc-ada

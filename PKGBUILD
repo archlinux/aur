@@ -11,7 +11,7 @@ pkgname=(gnatcoll-gmp
          gnatcoll-zlib)
 pkgdesc='GNAT Components Collection - Language and library bindings.'
 pkgver=27.0w
-pkgrel=5
+pkgrel=6
 epoch=1
 
 url=https://github.com/AdaCore/gnatcoll-bindings
@@ -21,6 +21,7 @@ options=(!lto)
 
 depends=(gcc-ada gnatcoll-core)
 makedepends=(python gprbuild)
+checkdepends=(python-e3-testsuite)
 
 source=(https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/gnatcoll-bindings-src.tar.gz
         fix-python3-dont-cache-prefix-during-install.patch
@@ -83,6 +84,24 @@ build()
 }
 
 
+check()
+{
+    cd $srcdir/$_source_dir
+
+    # Run upstream's Python binding tests against a temporary install of the binding.
+    # The other bindings' test suite needs 'e3.testsuite.process', which e3-testsuite 27 removed, so it can't run.
+    #
+    local _prefix="$srcdir/check-prefix/usr"
+    rm -rf "$srcdir/check-prefix"
+
+    cd $srcdir/$_source_dir/python3
+    python setup.py install --prefix="$_prefix"
+
+    cd $srcdir/$_source_dir/python3/tests
+    GPR_PROJECT_PATH="$_prefix/share/gpr" ADA_PYTHON_HOME=/usr python testsuite.py --show-error-output
+}
+
+
 _install_license()
 {
     cd $srcdir/$_source_dir
@@ -109,6 +128,11 @@ package_gnatcoll-python()
 
     cd $srcdir/$_source_dir/python3
     python setup.py install --prefix=$pkgdir/usr
+
+    # Arch's Python is built with --enable-shared, so the installed project links the shared libpython. setup.py still
+    # copies Python's static libpython into the static library directory, where nothing uses it.
+    #
+    rm "$pkgdir"/usr/lib/gnatcoll_python.static/libpython3.*.a
 
     _install_license
 }
