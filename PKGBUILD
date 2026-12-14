@@ -4,13 +4,13 @@
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
 pkgname=hornero-config
-pkgver=0.15.0
+pkgver=0.16.0
 pkgrel=1
 pkgdesc="HorneroOS curated desktop defaults: Hornero Signal themes, compositor, terminal, GTK/Qt, fonts, XDG handlers"
 arch=('any')
 url="https://github.com/HorneroOS/config"
 license=('MIT' 'CC-BY-2.0')
-# Wallpaper licenses: the 2 procedural Hornero Signal SVG wallpapers in
+# Wallpaper licenses: the 5 procedural Hornero Signal SVG wallpapers in
 # assets/brand/wallpaper/ are MIT, and the 3 Argentine photographs in
 # assets/wallpapers/ (see wallpaper-provenance.json) are CC-BY-2.0.
 # python: lib/hornero/signal_theme.py + signal_render.py render every native
@@ -83,7 +83,7 @@ optdepends=(
 # AUR chroot builds identical to local packaging/ builds.
 install=hornero-config.install
 backup=('etc/wireplumber/wireplumber.conf.d/51-hornero-bluetooth.conf')
-source=("config::git+https://github.com/HorneroOS/config.git#commit=aa177af694a54db4f3c06a29ceb4103b97db739c")
+source=("config::git+https://github.com/HorneroOS/config.git#commit=aa594a0f211538449b83ccd7556543a77769c4b8")
 sha256sums=('SKIP')
 
 # Locate the checkout root both when building from a local clone
@@ -399,10 +399,13 @@ package() {
         "$pkgdir/usr/share/themes/"
   # Hornero Signal wallpaper rasters (rendered by materialize.sh from vector
   # sources): the apply chain resolves them under hornero/wallpapers/.
-  if [[ ! -f "$stage/.local/share/hornero/wallpapers/hornero-signal-night/hornero-signal-night-01.png" ]]; then
-    echo "error: staged flagship wallpapers missing (rsvg-convert at build time?)" >&2
-    return 1
-  fi
+  local signal_wp
+  for signal_wp in hornero-signal-night hornero-signal-day hornero-signal-contrast hornero-signal-dusk hornero-signal-alabaster; do
+    if [[ ! -f "$stage/.local/share/hornero/wallpapers/$signal_wp/$signal_wp-01.png" ]]; then
+      echo "error: staged flagship wallpaper missing: $signal_wp/$signal_wp-01.png (rsvg-convert at build time?)" >&2
+      return 1
+    fi
+  done
   mkdir -p "$pkgdir/usr/share/hornero/wallpapers"
   cp -a "$stage/.local/share/hornero/wallpapers/." \
     "$pkgdir/usr/share/hornero/wallpapers/"
