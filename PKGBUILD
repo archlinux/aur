@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=MSstatsShiny
-_pkgver=1.10.0
+_pkgver=1.16.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -10,6 +10,7 @@ arch=(any)
 url="https://bioconductor.org/packages/$_pkgname"
 license=('Artistic-2.0')
 depends=(
+  r-arrow
   r-data.table
   r-dplyr
   r-dt
@@ -18,18 +19,25 @@ depends=(
   r-gplots
   r-hmisc
   r-htmltools
+  r-httr
   r-marray
   r-mockery
   r-msstats
+  r-msstatsbig
+  r-msstatsbionet
   r-msstatsconvert
   r-msstatsptm
+  r-msstatsresponse
   r-msstatstmt
   r-plotly
   r-readxl
   r-shiny
   r-shinybs
   r-shinybusy
+  r-shinydashboard
+  r-shinyfiles
   r-shinyjs
+  r-stringr
   r-tidyr
   r-uuid
 )
@@ -42,8 +50,8 @@ optdepends=(
   r-tinytest
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('4070e69fdb418c8e5abddb08f96c25ab')
-b2sums=('5659f0e2273a1a971312ec81595601230262893b5eafd3b49d5918b580db5c11998d6de9962a9866525675c62a7ba1619846c13abea7939937f986bb73633ab4')
+md5sums=('b4fd87322647bdc83d68752587339a26')
+b2sums=('78dfcd907266d474ddcad1d4466e71679958e12693c9524ae8201269d5b76bdab9ded9f10a0b70ea4ce000903ec54ea925fcf86af10cc57b30f45f6d682c0c4c')
 
 build() {
   mkdir build
