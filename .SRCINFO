@@ -1,22 +1,23 @@
 pkgbase = marchen-bin
 	pkgdesc = The local video subtitle player uses the DanDanPlay API; simply drag in an anime to match subtitles.本地视频的弹幕播放器，使用弹弹play API，拖入动漫即可匹配弹幕
-	pkgver = 1.1.9
+	pkgver = 1.1.11
 	pkgrel = 1
 	url = https://marchen-play.suemor.com/
 	arch = aarch64
 	arch = x86_64
 	license = GPL-3.0-only
-	depends = electron44
 	depends = nodejs
-	provides = marchen=1.1.9
+	provides = marchen=1.1.11
 	conflicts = marchen
 	source = marchen.js
 	source = marchen.sh
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
-	source_aarch64 = marchen-1.1.9-aarch64.deb::https://github.com/marchen-dev/marchen-player/releases/download/v1.1.9/Marchen-1.1.9-linux-arm64.deb
-	sha256sums_aarch64 = b4dd18623476c0058a9bf9c5d538f93be66414904cd782343307b5716c2b24fe
-	source_x86_64 = marchen-1.1.9-x86_64.deb::https://github.com/marchen-dev/marchen-player/releases/download/v1.1.9/Marchen-1.1.9-linux-amd64.deb
-	sha256sums_x86_64 = 9ca5cdad2fc1d63c62f4ae0632f23b8d1be19fed1f4c13e701f4a686a4c034aa
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = marchen-1.1.11-aarch64.deb::https://github.com/marchen-dev/marchen-player/releases/download/v1.1.11/Marchen-1.1.11-linux-arm64.deb
+	sha256sums_aarch64 = ada52058f94b70adf7901bab1d6b46ea5e85338e9d1d4746e390c866ecb1db94
+	source_x86_64 = marchen-1.1.11-x86_64.deb::https://github.com/marchen-dev/marchen-player/releases/download/v1.1.11/Marchen-1.1.11-linux-amd64.deb
+	sha256sums_x86_64 = 0f95a63cad9961da82e2ffb6f34c9aabbf9d634e06a327b3c87e5cbaa30520a7
 
 pkgname = marchen-bin
+	depends = nodejs
+	depends = electron
