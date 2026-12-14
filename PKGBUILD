@@ -1,7 +1,7 @@
 # Maintainer: Daniel Perez
 
 pkgname=entire-cli-bin
-pkgver=0.13.7
+pkgver=0.14.0
 pkgrel=1
 pkgdesc='Git-native AI agent session tracking'
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ conflicts=('entire-cli')
 options=('!debug')
 source_x86_64=("entire-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/entire_linux_amd64.tar.gz")
 source_aarch64=("entire-${pkgver}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/entire_linux_arm64.tar.gz")
-sha256sums_x86_64=('9c67a1e5e781c2d0fe08e7d0179127d02c328f2c35bca466f14e9a15c51de958')
-sha256sums_aarch64=('b3c3a9e12ec637b513f70d6733b9fde2e4ef58e21b41be7061c9ada319adfa7f')
+sha256sums_x86_64=('8d17978673bc6e48dc35a8d826c97e3216ed68f44cc830d410e59c8067e95ec3')
+sha256sums_aarch64=('ada8d57d9b43bcafac50c7e2f6bbe43d3500fcd7ef925c7afd5effac6bcc3e15')
 
 package() {
   install -Dm755 entire "$pkgdir/usr/bin/entire"
