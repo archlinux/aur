@@ -1,6 +1,6 @@
 pkgbase = claude-code-rust-bin
 	pkgdesc = A native terminal interface for Claude Code that renders inline into the terminal's scrollback
-	pkgver = 0.16.4
+	pkgver = 0.17.0
 	pkgrel = 1
 	url = https://github.com/srothgan/claude-code-rust
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = claude-code-rust-bin
 	options = !strip
 	options = !debug
 	options = !emptydirs
-	source_x86_64 = claude-code-rust-bin-0.16.4-x86_64.tar.gz::https://github.com/srothgan/claude-code-rust/releases/download/v0.16.4/claude-code-rust-0.16.4-linux-x64-gnu.tar.gz
-	sha256sums_x86_64 = 7b1099b6d28a8db5b3addefc2ec989c9c56e59b98de88eebbaeacac1f386f530
-	source_aarch64 = claude-code-rust-bin-0.16.4-aarch64.tar.gz::https://github.com/srothgan/claude-code-rust/releases/download/v0.16.4/claude-code-rust-0.16.4-linux-arm64-gnu.tar.gz
-	sha256sums_aarch64 = 952c56fbda1d45ace55149ceade639dd2d259e7c031417ab74a8cf40c21c4213
+	source_x86_64 = claude-code-rust-bin-0.17.0-x86_64.tar.gz::https://github.com/srothgan/claude-code-rust/releases/download/v0.17.0/claude-code-rust-0.17.0-linux-x64-gnu.tar.gz
+	sha256sums_x86_64 = fea070ae8ad26712a9a73d28aba20b5989926d1c7005ce1502c53a6e0ef2202e
+	source_aarch64 = claude-code-rust-bin-0.17.0-aarch64.tar.gz::https://github.com/srothgan/claude-code-rust/releases/download/v0.17.0/claude-code-rust-0.17.0-linux-arm64-gnu.tar.gz
+	sha256sums_aarch64 = e5b8d23e0df3fad94f43750abc328d7e133596c1c20cca863e9101408f05b6f2
 
 pkgname = claude-code-rust-bin
