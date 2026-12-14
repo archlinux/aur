@@ -19,11 +19,11 @@ pkgbase = local-ai-bin
 	sha256sums = 6e4c0e2a2694867a5c27e21855e530a9327ae3658dbaa9b18fe028ab96df915a
 	sha256sums = 97ba21355c50ec658e220bc0558f506227b3dc77cc51f343b6f5657b0d77a19b
 	sha256sums = dd51cf954b60d75e0521a6e58188bcb06981e87d7ca8ac22d7dc4d46a362a671
-	sha256sums = 424e4b1cb141c2ed8c43e2b2a6b2e518883647ee0127d6d4be2146f7d7792c5e
+	sha256sums = c90fd90e513fd3095f17ce9b5ff13bbf9f91126cca8dc57ae069217582250c10
 	sha256sums = 56bef7ba54ae4e4477b9effe34b6e6cadc1b0bcfaacc5be503096a1ce0a9d391
 	source_aarch64 = local-ai-5.2.0-aarch64::https://github.com/mudler/LocalAI/releases/download/v5.2.0/local-ai-v5.2.0-linux-arm64
-	sha256sums_aarch64 = 971f52f95681a7676aa3db4a671d95cffd8655ff06e3df4d25e0a366ce1b1668
+	sha256sums_aarch64 = 77055d82df1a71fabd884b4bd12bf8df3773cc14981eb10d9e0e621496692454
 	source_x86_64 = local-ai-5.2.0-x86_64::https://github.com/mudler/LocalAI/releases/download/v5.2.0/local-ai-v5.2.0-linux-amd64
-	sha256sums_x86_64 = a469b524a8451ca363c4692bd842e0913003fc69fefb01f63ca8df14691e6298
+	sha256sums_x86_64 = 645de8b76d58095fe75f5965d29fd383738c0f0e79dcde008404fe7846e8068b
 
 pkgname = local-ai-bin
