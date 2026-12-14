@@ -1,7 +1,7 @@
 # Maintainer: aquova <mail at aquova dot net>
 
 pkgname="azaharplus-appimage"
-_pkgver=2126.2-A
+_pkgver=2127.1-A
 pkgver="${_pkgver//[.-]/_}"
 pkgrel=1
 pkgdesc="A fork of the Azahar 3DS emulator that restores some features"
@@ -17,7 +17,7 @@ source=(
     "azahar.svg"
 )
 sha256sums=(
-    '14b1541d1f2c3640987d8ddd6bf30c6ce04c3ecac93ff1ec729e81c66cc103dd'
+    'd651e7a1b5d788388535bb711764b5ee15f6f9b89016a495d3b7220e6c7dd719'
     'ce8ab3a29aac5244a002793b41f7f45ce940894f42be71c0e47ec50d0e264634'
     'b7941099d70483350c3f1af82bdf55cda68203f12f2e8a9b09b23749de3a5caf'
 )
