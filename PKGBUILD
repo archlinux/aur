@@ -44,6 +44,12 @@ build() {
   # is hardcoded into rustc itself (not just makepkg.conf RUSTFLAGS), so a
   # string substitution is a no-op.  Appending -C link-arg=-fuse-ld=bfd works
   # because the last -fuse-ld=* flag passed to cc wins.
+  #
+  # Arch's clean-chroot build config (devtools, extra-x86_64-build) adds
+  # -Wl,--icf=safe to RUSTFLAGS. That option exists only in lld, so ld.bfd
+  # rejects it; drop it before switching the linker.
+  RUSTFLAGS="${RUSTFLAGS//-C link-arg=-Wl,--icf=safe/}"
+  RUSTFLAGS="${RUSTFLAGS//-Clink-arg=-Wl,--icf=safe/}"
   export RUSTFLAGS="${RUSTFLAGS} -C link-arg=-fuse-ld=bfd"
 
   # CachyOS sets -flto=auto in CFLAGS.  ring compiles its C/asm objects via the
