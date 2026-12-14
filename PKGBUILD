@@ -1,10 +1,10 @@
 # Maintainer: asafelobotomy <213836723+asafelobotomy@users.noreply.github.com>
 
-# Split package: scdr (MPL-2.0) and scx-devbox (GPL-2.0, a sched_ext
-# scheduler). Building scx-devbox needs a running kernel with sched_ext.
+# Split package: scdr (MPL-2.0) and scx-uq (GPL-2.0, a sched_ext
+# scheduler). Building scx-uq needs a running kernel with sched_ext.
 pkgbase=scdr
-pkgname=('scdr' 'scx-devbox')
-pkgver=0.9.0
+pkgname=('scdr' 'scx-uq')
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="Process scheduling and priority daemon for EEVDF and sched_ext kernels"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ makedepends=('cargo' 'clang' 'bpf' 'libbpf' 'libelf' 'zlib' 'dbus' 'systemd')
 # not GitHub's generated /archive/ tarball, whose bytes aren't guaranteed.
 # The release's `aur` artifact has this PKGBUILD with the real checksum.
 source=("$pkgbase-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgbase-$pkgver.tar.gz")
-sha256sums=('b4709a263efe9cd4f144adff2ff707f1a1d8579bf25f62b323d12915b3108c41')
+sha256sums=('f49737928dcc9ddebafcd1b8026c0b383747c2f794498d177dc8225821903191')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
@@ -30,7 +30,7 @@ build() {
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   cargo build --frozen --release
-  make -C scx_devbox BUILD="$srcdir/scx_devbox" "$srcdir/scx_devbox/scx_devbox"
+  make -C scx_uq BUILD="$srcdir/scx_uq" "$srcdir/scx_uq/scx_uq"
 }
 
 check() {
@@ -46,8 +46,8 @@ check() {
 
 package_scdr() {
   install=scdr.install
-  # scx-devbox is scdr's own scheduler: scdr runs it on kernels with sched_ext.
-  depends=('libgcc' 'glibc' 'dbus' 'systemd' 'scx-devbox')
+  # scx-uq is scdr's own scheduler: scdr runs it on kernels with sched_ext.
+  depends=('libgcc' 'glibc' 'dbus' 'systemd' 'scx-uq')
   optdepends=('pipewire: audio-client role (pw-dump)'
               'gamemode: game role'
               'power-profiles-daemon: per-power-profile roles'
@@ -60,14 +60,19 @@ package_scdr() {
   ./packaging/install.sh "$pkgdir" target/release
 }
 
-package_scx-devbox() {
-  pkgdesc="sched_ext scheduler for low-end machines doing development with LLM agent apps"
+package_scx-uq() {
+  pkgdesc="scx_uQ, uQ's sched_ext scheduler: the focused app and short tasks first, builds wait"
   license=('GPL-2.0-only')
-  install=scx-devbox.install
+  install=scx-uq.install
   depends=('glibc' 'libbpf')
   optdepends=('scdr: runs it, switches its mode, and sends per-process and focus hints')
+  # scx_devbox was its name in scdr 0.9.
+  # No conflicts with scx-devbox (no shared files): both can sit side by side for one
+  # transaction, so an AUR helper never stops at a conflict question. Bindle removes
+  # the old package afterwards; scx-uq.install turns its boot unit off.
+  replaces=('scx-devbox')
 
   cd "$pkgbase-$pkgver"
-  make -C scx_devbox BUILD="$srcdir/scx_devbox" DESTDIR="$pkgdir" \
+  make -C scx_uq BUILD="$srcdir/scx_uq" DESTDIR="$pkgdir" \
     PREFIX=/usr UNITDIR=/usr/lib/systemd/system install
 }

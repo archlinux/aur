@@ -1,0 +1,26 @@
+# shellcheck shell=bash
+# Sourced by pacman (no shebang).
+post_install() {
+  # Renamed from scx-devbox (scdr 0.9): drop its boot link so only scx_uq
+  # starts at boot (the old package may stay until Bindle or you remove it). scx_uq.service conflicts with scx_devbox.service, so scdr
+  # starting scx_uq replaces one still running.
+  rm -f /etc/systemd/system/multi-user.target.wants/scx_devbox.service
+  cat <<'MSG'
+==> scdr runs scx_uQ itself on kernels with sched_ext and switches its mode
+    as you work (restart scdrd once: systemctl restart scdrd). Enabling
+    scx_uq.service at boot as well is fine: scdr stops it if you choose the
+    kernel's own scheduler ([sched_ext] default = "eevdf", or the
+    Scheduling page).
+MSG
+}
+
+post_upgrade() {
+  if systemctl is-active --quiet scx_uq; then
+    echo "==> Restart scx_uq to use the new version: systemctl restart scx_uq"
+  fi
+}
+
+pre_remove() {
+  # Unloading returns the system to EEVDF straight away.
+  systemctl stop scx_uq 2>/dev/null || true
+}
