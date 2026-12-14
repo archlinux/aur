@@ -1,5 +1,5 @@
 pkgname=gitcraft-bin
-pkgver=0.1.73
+pkgver=0.1.76
 pkgrel=1
 pkgdesc='A graphical Git client (prebuilt release)'
 arch=('x86_64' 'aarch64')
@@ -31,8 +31,8 @@ conflicts=('gitcraft')
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/git-craft-${pkgver}-1.x86_64.rpm")
 source_aarch64=("${url}/releases/download/v${pkgver}/git-craft-${pkgver}-1.aarch64.rpm")
-sha256sums_x86_64=('d1f7461abbcf0e904339e78a984c5f338daf78727b563cc98c6e739b41a51add')
-sha256sums_aarch64=('b22e4b65a8dabbd04bdd442a245414950bca0315b875bd4c76708a7e80af4594')
+sha256sums_x86_64=('cb882ff08a614d8c0c5394a964468a614c73ea08db75ccba7dac89a72b2c2475')
+sha256sums_aarch64=('81ee0d53d9c8d775308141bdee00a6ace3e0aa054ef29578fd857de20d1fb36e')
 
 package() {
   cp -a "${srcdir}/usr" "${pkgdir}/"
