@@ -3,13 +3,13 @@
 _name=codex-proxy
 pkgname=codex-proxy
 pkgver=2.1.27
-pkgrel=1
+pkgrel=2
 pkgdesc="Local headless proxy exposing ChatGPT Codex Responses API as OpenAI/Anthropic/Gemini-compatible endpoints"
 arch=('x86_64')
 url="https://github.com/icebear0828/codex-proxy"
 license=('LicenseRef-codex-proxy-non-commercial')
 depends=('nodejs')
-makedepends=('npm' 'rust')
+makedepends=('npm' 'rust' 'node-gyp')
 backup=()
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "codex-proxy.sh"
@@ -22,6 +22,12 @@ sha256sums=('49ccc6f49ad6398841f14d74ef1ff3058d4b33897bbb711b14dd189f8401ee06'
 build() {
     cd "$srcdir/$_name-$pkgver"
     npm ci --include=dev
+    # npm blocks dependency install scripts; build better-sqlite3's native
+    # binding from its bundled SQLite source, as its install script would.
+    (cd node_modules/better-sqlite3 && node-gyp rebuild --release && \
+     mv build/Release/better_sqlite3.node . && rm -r build && \
+     install -Dm755 better_sqlite3.node build/Release/better_sqlite3.node && \
+     rm better_sqlite3.node)
     (cd web && npm ci --include=dev)
     # Build native addon. makepkg's CFLAGS/LDFLAGS/RUSTFLAGS interfere
     # with how ring links its C/asm objects into the cdylib. Clear them
