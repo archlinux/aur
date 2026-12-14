@@ -4,7 +4,7 @@
 # pkgver and sha256sums are rewritten by .github/workflows/publish-aur.yml on every release;
 # this file is the only source of the AUR repository (the workflow regenerates .SRCINFO).
 pkgname=wodecc-bin
-pkgver=0.6.3
+pkgver=0.6.4
 pkgrel=1
 pkgdesc="WodeCC desktop client: cloud Claude Code / Codex workspace that reads and edits your local projects"
 arch=('x86_64')
@@ -16,7 +16,7 @@ conflicts=('wodecc')
 options=('!strip' '!debug')
 source=("WodeCC-${pkgver}-linux-x64.deb::https://api.wodecc.com/downloads/WodeCC-${pkgver}-linux-x64.deb")
 noextract=("WodeCC-${pkgver}-linux-x64.deb")
-sha256sums=('83e29332187b4b56311fc8782e682bcd9136ea0f0e52d82f56e650e9a3535fb8')
+sha256sums=('b80126fe762ea945f875f1adf98c85f90f73640a2660fdf6f3e614d0248daa54')
 
 package() {
   cd "$srcdir"
