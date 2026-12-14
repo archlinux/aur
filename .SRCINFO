@@ -1,6 +1,6 @@
 pkgbase = ymir-bin
 	pkgdesc = Sega Saturn emulator
-	pkgver = 0.4.1
+	pkgver = 0.4.2
 	pkgrel = 1
 	url = https://github.com/ymir-emu/Ymir
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = ymir-bin
 	provides = ymir
 	conflicts = ymir
 	options = !debug
-	source_x86_64 = ymir-bin-0.4.1-x86_64.tar.xz::https://github.com/ymir-emu/Ymir/releases/download/v0.4.1/ymir-linux-x86_64-AVX2-v0.4.1.tar.xz
-	sha256sums_x86_64 = 53f0b92fe10e1471c5413ae881ff9804049a2c6001594eab31dbf6d0aaa25f1c
-	source_aarch64 = ymir-bin-0.4.1-aarch64.tar.xz::https://github.com/ymir-emu/Ymir/releases/download/v0.4.1/ymir-linux-AArch64-NEON-v0.4.1.tar.xz
-	sha256sums_aarch64 = 30b7eab364b7d1569b84530eaadc26bfcdd790c1fa55366e8235935d0678f248
+	source_x86_64 = ymir-bin-0.4.2-x86_64.tar.xz::https://github.com/ymir-emu/Ymir/releases/download/v0.4.2/ymir-linux-x86_64-AVX2-v0.4.2.tar.xz
+	sha256sums_x86_64 = dbc784238b27a880e4838ab21f0a648a8f965a2fa7c543f4f4811376523c5589
+	source_aarch64 = ymir-bin-0.4.2-aarch64.tar.xz::https://github.com/ymir-emu/Ymir/releases/download/v0.4.2/ymir-linux-AArch64-NEON-v0.4.2.tar.xz
+	sha256sums_aarch64 = 3b096937af8b0369be77bd20a2254ee08d0d8faf80cbb0aab1c252ca40c09231
 
 pkgname = ymir-bin
