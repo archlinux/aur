@@ -3,9 +3,9 @@
 # sha256sums finalized from that tarball with updpkgsums and
 # test-built from it.
 pkgname=toroid
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
-pkgdesc="Radio programming bench for the Baofeng UV-5R, in Rust (CHIRP driver port)"
+pkgdesc="Radio programming bench for the Baofeng UV-5R and Xindalong/Quansheng UV-K5, in Rust (CHIRP driver port)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/auditor3d/toroid"
 license=('GPL-3.0-or-later')
@@ -16,7 +16,7 @@ optdepends=(
 makedepends=('cargo')
 install=toroid.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/auditor3d/toroid/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('1a38e618ff2b24f377095dc667ad794a7476e296f9feb00500ccd78086b5efc8')
+sha256sums=('e51d23633d7b04987ff23b053d02a03519d54ca3f75a7f539120e56bcea03f30')
 
 build() {
   cd "$pkgname-$pkgver"
