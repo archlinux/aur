@@ -1,13 +1,13 @@
 pkgbase = ttf-lxgw-marker-gothic
-	pkgver = 1.013
+	pkgver = 1.014
 	pkgrel = 1
 	url = https://github.com/lxgw/LxgwMarkerGothic
 	arch = any
 	groups = lxgw-font
 	license = OFL-1.0 AND LicenseRef-SIL
 	depends = fontconfig
-	source = LxgwMarkerGothic-v1.013.zip::https://github.com/lxgw/LxgwMarkerGothic/releases/download/v1.013/LxgwMarkerGothic-v1.013.zip
-	sha256sums = 331b98db22a174d06e9a7d554744322ec1879ef3dc1dba37242b3ad74c7d1d0f
+	source = LxgwMarkerGothic-v1.014.zip::https://github.com/lxgw/LxgwMarkerGothic/releases/download/v1.014/LxgwMarkerGothic-v1.014.zip
+	sha256sums = 4ddd177a7a12400571e798b025bf68c54eb74851969031e7106e0eeaa340ce4b
 
 pkgname = ttf-lxgw-marker-gothic
 	pkgdesc = LXGW Marker Gothic / 霞鹜漫黑 An open-source Chinese font derived from Tanugo 一款由 Tanugo 衍生的开源中文字体。
