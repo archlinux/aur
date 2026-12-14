@@ -1,0 +1,12 @@
+post_install() {
+  # Make /dev/uinput usable now, without a reboot.
+  modprobe uinput 2>/dev/null || true
+  udevadm control --reload 2>/dev/null || true
+  udevadm trigger --name-match=uinput 2>/dev/null || true
+  echo ">>> Run 'xboxvirt' (or open xboxvirt from the app menu) and scan the QR code."
+  echo ">>> If a firewall is on, allow TCP port 8888, e.g.:  sudo ufw allow 8888/tcp"
+}
+
+post_upgrade() {
+  post_install
+}
