@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=fallow-bin
-pkgver=3.57.0
+pkgver=3.58.0
 pkgrel=1
 pkgdesc='Codebase intelligence for TypeScript and JavaScript (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source_x86_64=("fallow-${pkgver}-x86_64.tar.gz::${_release}/fallow-x86_64-unknow
 source_aarch64=("fallow-${pkgver}-aarch64.tar.gz::${_release}/fallow-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('b291c8e1e0cac7a3646cd5539d7c728f2ce425678eedd1afeeea3c35838c29a9'
             'efd3a4139905e009f1f321ab6b38b73b7b6ec2ed655d12f68df69472e4dd1981')
-sha256sums_x86_64=('a287c0f5a7c262e968affcd9e2341f31fe24ed230210ed4c4669898c8f58ad02')
-sha256sums_aarch64=('6399589e282d3ff672e6c4e5a04eac229bf7d1a1c2d0442e800de9fbd4faedfc')
+sha256sums_x86_64=('1d0361d746cf5b5263ec639283595d68c54dccf8fbe47cefba3a3b3faa593f0f')
+sha256sums_aarch64=('075a26f2fbf96d294d6c5928e270f489774a01033a1675cf46426e326da9dc47')
 
 package() {
   install -Dm755 fallow fallow-lsp fallow-mcp fallow-similar-code -t "${pkgdir}/usr/bin"
