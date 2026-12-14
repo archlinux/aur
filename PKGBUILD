@@ -2,7 +2,7 @@
 # Maintainer: Karan Sharma <hello@mrkaran.dev>
 
 pkgname='nomctx-bin'
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc='Faster way to switch between clusters and namespaces in nomad'
 url='https://github.com/mr-karan/nomctx'
@@ -12,10 +12,10 @@ provides=('nomctx')
 conflicts=('nomctx')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/mr-karan/nomctx/releases/download/v${pkgver}/nomctx_Linux_arm64.tar.gz")
-sha256sums_aarch64=('73a58caa1507b9e908f2619520544901c4dbbcd57b1bacec466f7f06c95943b9')
+sha256sums_aarch64=('f89c352497158e4ea26594ee49ed856824004da472fe6fab59149580357d6df9')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/mr-karan/nomctx/releases/download/v${pkgver}/nomctx_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('23cee80534934eb572a2d9a519a0a73297ddcb2fa20f7bbc804fdd11e7b9f5a5')
+sha256sums_x86_64=('8955cfd83a44cbc932c5912de118f21634168dbbda2961b723cb4b2421e9eccd')
 
 package() {
   # bin
@@ -29,5 +29,8 @@ package() {
 
   # config sample
   install -Dm644 "./config.sample.hcl" "${pkgdir}/usr/share/doc/nomctx/config.sample.hcl"
+
+  # agent skill
+  install -Dm644 "./skills/nomctx/SKILL.md" "${pkgdir}/usr/share/nomctx/skills/nomctx/SKILL.md"
 
 }
