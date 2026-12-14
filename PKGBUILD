@@ -4,7 +4,7 @@
 # pkgver is the Cargo.toml version with '-rc.N' written 'rcN' (pacman forbids '-');
 # scripts/bump-version.sh keeps them in step.
 pkgname=kyko
-pkgver=1.9.1
+pkgver=1.10.0
 pkgrel=1
 _tag=${pkgver/rc/-rc.}
 pkgdesc="Drop-down terminal for uQ and other Wayland desktops"
@@ -26,7 +26,7 @@ options=(!lto)
 source=("$pkgname-$_tag.tar.gz::$url/releases/download/v$_tag/$pkgname-$_tag.tar.gz")
 # The release asset's sha256 for this tag; SKIP until the first release, then update it with
 # pkgver at each release.
-sha256sums=('6c613ca6aeba3a25853ea8a6baf7e75869d5a39784b0a3a39ae7b8524c4e6f41')
+sha256sums=('7eae06b0a43febf91f4fb48df3f2b252f8b27866d2e46f14f6db5b2330894321')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
