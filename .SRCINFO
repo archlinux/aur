@@ -1,16 +1,20 @@
 pkgbase = codex-proxy-bin
 	pkgdesc = Local proxy exposing ChatGPT Codex Responses API as OpenAI/Anthropic/Gemini-compatible endpoints
-	pkgver = 2.1.26
+	pkgver = 2.1.27
 	pkgrel = 1
 	url = https://github.com/icebear0828/codex-proxy
 	arch = x86_64
-	license = custom:non-commercial
+	license = LicenseRef-codex-proxy-non-commercial
 	depends = fuse2
+	depends = zlib
 	provides = codex-proxy
 	conflicts = codex-proxy
-	noextract = Codex-Proxy-2.1.26-linux-x86_64.AppImage
+	noextract = Codex-Proxy-2.1.27-linux-x86_64.AppImage
 	options = !strip
-	source = Codex-Proxy-2.1.26-linux-x86_64.AppImage::https://github.com/icebear0828/codex-proxy/releases/download/v2.1.26/Codex-Proxy-2.1.26-linux-x86_64.AppImage
-	sha256sums = b5f00941dd83b45a3a7d6336c43695e9cf1b6d3d08867e4baf1645088b520d0d
+	options = !debug
+	source = Codex-Proxy-2.1.27-linux-x86_64.AppImage::https://github.com/icebear0828/codex-proxy/releases/download/v2.1.27/Codex-Proxy-2.1.27-linux-x86_64.AppImage
+	source = LICENSE-2.1.27::https://raw.githubusercontent.com/icebear0828/codex-proxy/v2.1.27/LICENCE
+	sha256sums = 7090d2e215c8e67c194fbae7688619b3d2cd731367fc17fbc18dbc31fe534d26
+	sha256sums = 5dc80d0a1934cf54418c08c1c30d1139cd8c3cb830334d8f080c265d0ef0a1be
 
 pkgname = codex-proxy-bin
