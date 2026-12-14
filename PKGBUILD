@@ -65,7 +65,13 @@ build() {
   _appver=$(tr -d '[:space:]' < VERSION)
 
   mkdir -p build
+  local _build=$PWD/build
   go generate ./internal/locales
+  (
+    cd cmd/crychic
+    go tool nsgo licenses -o "$_build/THIRD_PARTY_NOTICES.txt" -overlay "$_build/notices"
+  )
+  export GOFLAGS="$GOFLAGS -overlay=$_build/notices/overlay.json"
   go build -tags 'goolm sqlite_fts5' \
     -ldflags "-s -w \
       -X github.com/nsgo-dev/nsgo/core.appName=Crychic \
@@ -107,4 +113,6 @@ package() {
     "$pkgdir/usr/share/icons/hicolor/symbolic/apps/crychic.moe-symbolic.svg"
   install -Dm644 LICENSE \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 build/THIRD_PARTY_NOTICES.txt \
+    "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY_NOTICES.txt"
 }
