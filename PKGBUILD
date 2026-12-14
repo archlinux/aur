@@ -3,7 +3,7 @@
 pkgname=layout-switcher
 pkgver=2.0.0
 pkgrel=1
-pkgdesc="Wayland hotkey to fix selected text typed in the wrong keyboard layout"
+pkgdesc="Fix text typed in the wrong keyboard layout on Wayland with a single hotkey"
 arch=('x86_64' 'aarch64')
 url="https://github.com/gimgiwer/layout-switcher"
 license=('GPL-3.0-or-later')
