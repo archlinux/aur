@@ -1,6 +1,6 @@
 pkgbase = hghub-bin
 	pkgdesc = Plug-in media player
-	pkgver = 0.0.10
+	pkgver = 0.0.11
 	pkgrel = 1
 	url = https://github.com/Minireel/HGhub
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = hghub-bin
 	options = !debug
 	options = !strip
 	options = !lto
-	source = https://github.com/Minireel/HGhub/releases/download/v0.0.10/HGhub_0.0.10_amd64.deb
-	sha256sums = 0604eae0fb633a9f7ec258d9f8c06a2bb3cdf585bac18fb0b3c03e3f9a288015
+	source = https://github.com/Minireel/HGhub/releases/download/v0.0.11/HGhub_0.0.11_amd64.deb
+	sha256sums = 85dbe12d141bc78ce4ff4b7d1e885946b6b87014f61b9e12866dd29da06879ae
 
 pkgname = hghub-bin

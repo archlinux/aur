@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=hghub-bin
-pkgver=0.0.10
+pkgver=0.0.11
 pkgrel=1
 pkgdesc="Plug-in media player"
 arch=(x86_64)
@@ -27,7 +27,7 @@ backup=()
 options=(!debug !strip !lto)
 #install=${pkgname}.install
 source=("${url}/releases/download/v${pkgver}/HGhub_${pkgver}_amd64.deb")
-sha256sums=('0604eae0fb633a9f7ec258d9f8c06a2bb3cdf585bac18fb0b3c03e3f9a288015')
+sha256sums=('85dbe12d141bc78ce4ff4b7d1e885946b6b87014f61b9e12866dd29da06879ae')
 
 package() {
     bsdtar -xf data* -C ${pkgdir}/
