@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=ignition
+Comment=Focus, without a way out
+Exec=ignition-desktop
+Icon=ca.heeney.ignition
+Terminal=false
+Categories=Utility;
+Keywords=focus;timer;productivity;blocker;
+StartupNotify=true
+StartupWMClass=ca.heeney.ignition

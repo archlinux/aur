@@ -1,0 +1,24 @@
+pkgbase = ignition-desktop
+	pkgdesc = Native GTK desktop client for the ignition focus timer
+	pkgver = r79.bfdd886
+	pkgrel = 1
+	url = https://github.com/ieatfood314/ignition
+	arch = any
+	license = LicenseRef-Unlicensed
+	depends = bash
+	depends = glib2
+	depends = hicolor-icon-theme
+	depends = python
+	depends = python-gobject
+	depends = gtk4
+	depends = webkitgtk-6.0
+	source = ignition-desktop-r79.bfdd886.tar.gz::https://github.com/ieatfood314/ignition/archive/bfdd886f31b7207e36d193f42a3fc5944cb5d7c1.tar.gz
+	source = ignition-desktop.sh
+	source = ca.heeney.ignition.desktop
+	source = UPSTREAM-LICENSE
+	sha256sums = ef2f2597849caa13c8c2dc53a3186126bad9256d40926e584219e62d25ed4616
+	sha256sums = 8098f53767cdd99559c89189370dd702a19bf91d753fea8a5abce9dbe57e2f9e
+	sha256sums = a7cabe37292082c6849961b3e43d0ad32e1886e52921335ef39a41718cb499d5
+	sha256sums = 1a51b59627d1cee0bef6ff51b429b87d894b380a0dfc039cc5b0b3eb604e136f
+
+pkgname = ignition-desktop
