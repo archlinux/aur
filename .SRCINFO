@@ -1,6 +1,6 @@
 pkgbase = oryxis-bin
 	pkgdesc = Modern SSH client built in Rust (encrypted vault, P2P sync, AI, Kubernetes)
-	pkgver = 0.24.0
+	pkgver = 0.24.1
 	pkgrel = 1
 	url = https://github.com/wilsonglasser/oryxis
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = oryxis-bin
 	conflicts = oryxis
 	options = !strip
 	options = !debug
-	source_x86_64 = oryxis-bin-0.24.0-x86_64.tar.gz::https://github.com/wilsonglasser/oryxis/releases/download/v0.24.0/oryxis-linux-x86_64.tar.gz
-	sha256sums_x86_64 = a1579dc4fa66f560b1c867935b8c4c4e0caf5966dc441d52f6c7db47f3c77d2f
-	source_aarch64 = oryxis-bin-0.24.0-aarch64.tar.gz::https://github.com/wilsonglasser/oryxis/releases/download/v0.24.0/oryxis-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 0b788ca4a4a98c3286630f901f569cb7ef0c27ad4b44d50c2b5f1b7dbc3cbfbe
+	source_x86_64 = oryxis-bin-0.24.1-x86_64.tar.gz::https://github.com/wilsonglasser/oryxis/releases/download/v0.24.1/oryxis-linux-x86_64.tar.gz
+	sha256sums_x86_64 = caff580c039c768529c13ed7cbcf82a64e0d3cd70f7eec0fd1fb3255b3df373f
+	source_aarch64 = oryxis-bin-0.24.1-aarch64.tar.gz::https://github.com/wilsonglasser/oryxis/releases/download/v0.24.1/oryxis-linux-aarch64.tar.gz
+	sha256sums_aarch64 = b389194cf5679512cde5c5205c961d2a1d592383a3518e37c7236cc96c557625
 
 pkgname = oryxis-bin
