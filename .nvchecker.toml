@@ -1,0 +1,5 @@
+[tarmux]
+source = "github"
+github = "minfrin/tarmux"
+use_latest_release = true
+prefix = "tarmux-"

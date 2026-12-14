@@ -1,0 +1,18 @@
+pkgbase = tarmux
+	pkgdesc = A tool to multiplex and demultiplex streams from pipes to tar and back again.
+	pkgver = 1.0.4
+	pkgrel = 1
+	url = https://github.com/minfrin/tarmux
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = glibc
+	depends = libarchive
+	provides = tarmux
+	provides = tardemux
+	options = !debug
+	options = !strip
+	source = tarmux-1.0.4.tgz::https://github.com/minfrin/tarmux/archive/tarmux-1.0.4/tarmux-1.0.4.tar.gz
+	sha256sums = 08a1b1eaed313de9b79401b9490f65bf61638bdb1e1811434f9f82e80628ed12
+
+pkgname = tarmux
