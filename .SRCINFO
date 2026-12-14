@@ -1,0 +1,29 @@
+pkgbase = baidunetgo-bin
+	pkgdesc = Native desktop client for Baidu Netdisk with parallel transfers and file previews
+	pkgver = 0.12.2
+	pkgrel = 1
+	url = https://github.com/pengstem/baidunetgo
+	arch = x86_64
+	arch = aarch64
+	license = LicenseRef-BaiduNetGo
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = gtk4
+	depends = vulkan-icd-loader
+	depends = libsecret
+	depends = alsa-lib
+	depends = libpulse
+	optdepends = mpv: video and additional audio format playback
+	optdepends = org.freedesktop.secrets: store session keys in the desktop keyring
+	provides = baidunetgo=0.12.2
+	conflicts = baidunetgo
+	options = !strip
+	options = !debug
+	source = baidunetgo-0.12.2-NOTICE::https://raw.githubusercontent.com/pengstem/baidunetgo/v0.12.2/NOTICE
+	sha256sums = a3afc9fe8787ab6bd5136578205da9bc925aac6641e5e9cf917579e528d905af
+	source_x86_64 = https://github.com/pengstem/baidunetgo/releases/download/v0.12.2/baidunetgo-0.12.2-linux-amd64.tar.gz
+	sha256sums_x86_64 = ec50920cea18e87e1836dee4236334e7f549310e544324cbeab8b46eb7acdbb6
+	source_aarch64 = https://github.com/pengstem/baidunetgo/releases/download/v0.12.2/baidunetgo-0.12.2-linux-arm64.tar.gz
+	sha256sums_aarch64 = b1ab9a990b4f8507d78cfbabc958ba3901aafaca5b8724cf74435f35194e7915
+
+pkgname = baidunetgo-bin
