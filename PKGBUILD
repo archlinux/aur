@@ -1,7 +1,7 @@
 # Maintainer: L.G. Sarmiento (Pico) <Luis.Sarmientop-ala-nuclear.lu.se>
 pkgname=geant4-radioactivedata
 pkgver=6.1.4
-pkgrel=1
+pkgrel=2
 _varname='G4RADIOACTIVEDATA'
 _dataname="G4RadioactiveDecay"
 _foldername="RadioactiveDecay"
@@ -13,7 +13,7 @@ optdepends=('geant4>=11.5')
 install="${pkgname}.install"
 source=("https://cern.ch/geant4-data/datasets/${_dataname}.${pkgver}.tar.gz"
         "${pkgname}.install")
-sha256sums=('a40d7e3ebc64d35555c4a49d0ff1e0945cd605d84354d053121293914caea13a'
+sha256sums=('deb1f8603134f0bd00ecfa267f439bc44dd68d39682b0edb1c860ccb55feb187'
             '1d3efc465b14ca90a5770ad2e35525ae244503a91a7f57d3dbecd0839dc25cf3')
 
 ## Remove this if you want to keep an even smaller package
