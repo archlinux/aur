@@ -3,7 +3,7 @@
 pkgname=tgs2png-git
 _pkgname=tgs2png
 pkgver=0.3.0.r16.20260923.181f60d
-pkgrel=2
+pkgrel=3
 pkgdesc="Convert Telegram's animated stickers in TGS format into series of PNG images."
 url="https://github.com/zevlg/tgs2png"
 depends=(libpng rlottie)
@@ -18,7 +18,7 @@ sha256sums=('SKIP')
 pkgver() {
     cd "$_pkgname" || exit
 
-    _ver="$(grep -E '[[:space:]]*version[[:space:]]*=[[:space:]]*.' tgs2png.c | awk -F= '{print $2}' | sed -E 's|//.*||' | tr -d [[:space:]]\"\'\;)"
+    _ver="$(grep -E '[[:space:]]*version[[:space:]]*=[[:space:]]*.' tgs2png.c | awk -F= '{print $2}' | sed -E 's|//.*||' | tr -d '[[:space:]]"'"'"';')"
     _rev="$(git rev-list --count HEAD)"
     _date="$(git log -1 --date=format:"%Y%m%d" --format="%ad")"
     _hash="$(git rev-parse --short HEAD)"
