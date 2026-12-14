@@ -1,7 +1,7 @@
 # Maintainer: Thulinma <jaron@vietors.com>
 pkgname=mistserver
 pkgdesc="The MistServer media server toolkit"
-pkgver=3.13
+pkgver=3.13.1
 pkgrel=1
 license=('Unlicense')
 arch=('i686' 'x86_64' 'arm' 'armv6h' 'armv7h' 'aarch64')
@@ -15,12 +15,12 @@ url="https://mistserver.org"
 depends=('libsrtp' 'librist')
 makedepends=('meson' 'git')
 source=("https://r.mistserver.org/dl/mistserver_sourceV${pkgver}.tar.gz")
-sha256sums=('e8eaa5255f4c9e718d02026e684514d1e8694b5f2cf3ea1fb5bc9a13d067cbae')
+sha256sums=('3f269b22dc8760b291b791dace15457b64a347cf4d5da10eed6e08b66fd1dd1b')
 build() {
   cd "${srcdir}"
   meson setup build --buildtype release --prefix "${pkgdir}/usr" --force-fallback-for mbedtls,usrsctp,srt -DRELEASE="Generic_${CARCH}"
   cd build
-  meson configure -Dmbedtls:default_library=static -Dusrsctp:default_library=static -Dsrt:default_library=static
+  meson configure -Dmbedtls:default_library=static -Dusrsctp:default_library=static -Dlibsrt:default_library=static
   ninja
 }
 
