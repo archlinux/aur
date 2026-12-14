@@ -3,7 +3,7 @@
 pkgname=templates_parser
 pkgdesc='Ada tools to create templated text streams, such as dynamic HTML documents.'
 pkgver=27.0w
-pkgrel=3
+pkgrel=4
 
 url='https://github.com/AdaCore/templates-parser'
 arch=(x86_64)
@@ -21,6 +21,7 @@ makedepends=(
   texlive-fontsrecommended
   texlive-latexextra
 )
+checkdepends=(python-e3-testsuite)
 
 
 _srcdir="templates_parser-${pkgver}-20260324-1652A-src"
@@ -49,12 +50,43 @@ build() {
 
   ADAFLAGS="$_ada_flags" make PROCESSORS=0
 
-  # The docs' output goes to log files, so show their ends if the build fails.
+  # The docs' output goes to log files, so show their ends if the build fails. The docs build their examples
+  # against the static library, without passing XML support or ADAFLAGS, so pass them through the environment.
+  # Otherwise gprbuild archives the static library again, without the XML unit.
   #
-  make build-doc \
+  ADAFLAGS="$_ada_flags" TP_XMLADA=Installed make build-doc \
     1>build-docs-warnings.log \
     2>build-docs-errors.log \
     || { tail -n 40 build-docs-warnings.log build-docs-errors.log; false; }
+}
+
+
+check() {
+  cd "${_srcdir}"
+
+  # Install into a temporary prefix. The tests that build their own program find templates_parser through
+  # GPR_PROJECT_PATH, so they use that install instead of compiling the library again in the build tree.
+  #
+  rm -rf "$srcdir/check-prefix"
+  make -j1 prefix="$srcdir/check-prefix/usr" install
+
+  # The tools were built for the relocatable library, and they find it through their RUNPATH.
+  #
+  local _tools="$PWD/.build/bin/$(gcc -dumpmachine)/release/relocatable"
+
+  # Skip the test that needs gnatmem, which GCC no longer provides.
+  #
+  printf '%s\n' '- [SKIP, "True", "Needs gnatmem, which GCC no longer provides."]' \
+    >> regtests/tests/0109_check_mem/test.yaml
+
+  # The suite's own programs are built against the static library from build(), with the same flags and XML support,
+  # so that it isn't recompiled.
+  #
+  local _ada_flags="${CFLAGS//-Wformat}"
+  _ada_flags="${_ada_flags//-Werror=format-security}"
+
+  ADAFLAGS="$_ada_flags" TP_XMLADA=Installed GPR_PROJECT_PATH="$srcdir/check-prefix/usr/share/gpr" LIBRARY_TYPE=static \
+  PATH="$_tools:$PATH" make -C regtests test DEFAULT_LIBRARY_TYPE=static
 }
 
 

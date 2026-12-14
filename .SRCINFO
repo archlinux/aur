@@ -1,11 +1,12 @@
 pkgbase = templates_parser
 	pkgdesc = Ada tools to create templated text streams, such as dynamic HTML documents.
 	pkgver = 27.0w
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/AdaCore/templates-parser
 	arch = x86_64
 	license = GPL-3.0-or-later
 	license = GPL-3.0-or-later WITH GCC-exception-3.1
+	checkdepends = python-e3-testsuite
 	makedepends = gprbuild
 	makedepends = python-sphinx
 	makedepends = python-sphinx_rtd_theme
