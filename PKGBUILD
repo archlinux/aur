@@ -37,6 +37,9 @@ build() {
     cd "Codewhale-${pkgver}"
 
     export CARGO_HOME="${srcdir}/.cargo"
+    # aws-lc-sys links a system AWS-LC (Arch: libcrypto-awslc) when pkg-config
+    # finds one, adding an undeclared dependency. Always build the bundled copy.
+    export AWS_LC_SYS_USE_SYSTEM=0
     export RUSTUP_TOOLCHAIN=stable
     export CODEWHALE_BUILD_SHA="${_commit}"
     # Do not retain the build workspace or Cargo cache in Rust panic paths or
