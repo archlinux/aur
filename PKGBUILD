@@ -4,7 +4,7 @@
 _basename="powershell"
 _pkgname="${_basename}-preview"
 pkgname="${_pkgname}-bin"
-pkgver=7.7.0
+pkgver=7.7.1
 _pkgver="${pkgver//preview/-preview.}"
 pkgrel=1
 pkgdesc="A cross-platform automation and configuration tool/framework"
@@ -51,9 +51,9 @@ noextract=(
   "${source_armv7h[@]##*/}"
   "${source_x86_64[@]##*/}"
 )
-sha256sums_aarch64=('e59c89776eaa59790d44b3edd14277435225ab08b6e7603763101b89de83d935')
-sha256sums_armv7h=('d05e2bbc7b165e4db1b7194f92ccb6951e09847d4013f9cc464ead1c8804a10a')
-sha256sums_x86_64=('c89d9c682d2c403dfe726f3df948e359675235a5bd6fab535776de69729ca0cb')
+sha256sums_aarch64=('e406d329edfec0a7c14b97acfce69c58365a4c709c8b682f1b4f71c0988d8ea1')
+sha256sums_armv7h=('8b529b2bd888905cc25b7cae009dd292c5acc4f2ec7ee8a8a835c95a0cc08e51')
+sha256sums_x86_64=('a65a8c81e51dbc4d4f492c737b0a0c635444107748bfb470b04819932dde79eb')
 
 package() {
   local source_array="source_${CARCH}[0]"
