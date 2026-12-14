@@ -1,0 +1,22 @@
+pkgbase = blitzit
+	pkgdesc = To-do list and task management app with a built-in timer
+	pkgver = 3.0.54
+	pkgrel = 1
+	url = https://blitzit.app
+	arch = x86_64
+	makedepends = binutils
+	makedepends = tar
+	depends = gtk3
+	depends = libnotify
+	depends = nss
+	depends = libxss
+	depends = libxtst
+	depends = xdg-utils
+	depends = at-spi2-core
+	depends = util-linux
+	depends = libsecret
+	noextract = Blitzit-3.0-3.0.54-amd64.deb
+	source = https://github.com/blitzit-hq/desktop-release-v3/releases/download/v3.0.54/Blitzit-3.0-3.0.54-amd64.deb
+	sha256sums = b756ee6e592aba47c40f32e31bfc9a5234f1a10862af7f40049cafd617236a02
+
+pkgname = blitzit
