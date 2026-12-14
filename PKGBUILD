@@ -1,7 +1,7 @@
 # Maintainer: logan_reed <liulingzhang.work@icloud.com>
 
 pkgname=antigravity-server-bin-beta
-pkgver=5.0.6_beta.8
+pkgver=5.0.6_beta.9
 pkgrel=1
 pkgdesc="Headless web console and API proxy for Antigravity, tracking the upstream beta channel"
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ source_aarch64=("antigravity-server-linux-aarch64-${pkgver}-${pkgrel}.tar.gz::ht
 b2sums=('c64b92c11bd46d06d0f2d4ec16e4046d459e462ad9b819990fabf905c6a1196cfe719b57d99a5740bee06fb391e7a10dd3b78454e3784baff8fb89b68b0edcfc'
         'cff5666b8695bfa43e89f772b18511a91571d6a07b1292329fa121ea2c86c7b4a73036d6a6e66f1ea7818863a414f9374b4b94d089113ea09724ca6bda45a4b0'
         '8351a96b02edbbc25713357f5a4a1e544ccc251eb54d20840ede5c977301bcf85a56f698522af94b97ce704fc6be71bb0011c02551099acb630f09a9a5d66025')
-b2sums_x86_64=('81c7fdbd216c235ea48437a635d90d63db8d970d7c41c5275604b5847cd6e27051301f4bc433ea8310470bf835d08e07d8b79ea35bcfde15bf63c344f5bcc16e')
-b2sums_aarch64=('e4eb73c67c11e0bfd00c66ada7598904883fe123929bb273d5b8db8df444252d804bec5d7492391c7e348180dba2a64b40ebbaa3b89663eddb08cfd4d9c4efc6')
+b2sums_x86_64=('bdea1fd777dd65d0148d2c84bf7470954cbe4954f94ff5a86eb8dc96189f4738e0d36aa2495943d2056bb046853d688ace35bd4c83fcb2cbc7323297e9cf2ead')
+b2sums_aarch64=('636a33752ff58f041bd37932e0aa4797667207cb167ef47432129f47299c671c6af1a73cb9cb856b783a160d4ec8b0f25c9e222fb0dfefb7afba88d4067d3a89')
 
 # NOTE: launcher.sh hardcodes /opt/${pkgname}/antigravity-server and its dist/
 # If the install layout changes, the launcher script must also be updated.
