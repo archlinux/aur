@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=rockshot-bin
-pkgver=0.6.8
+pkgver=0.6.9
 pkgrel=1
 pkgdesc="Screenshot, annotation, offline OCR, translation and clipboard manager for X11 and Wayland"
 arch=('x86_64' 'aarch64')
@@ -49,8 +49,8 @@ source_aarch64=("${pkgname}-${pkgver}-arm64.tar.gz::${_releases_url}/rockshot-${
 sha256sums=('39952dcb7b5e9c709b19013ec49315700469e5ef5e1d0af3758fc57661d65544'
             '54246edeab4c205c56dace424f94dc5a6f721e03b750391280703d6acd24b2aa'
             'cf79315b0cdb1e9a3cd65c6a9972a64962e6045eb5efc1f37191af7d6acaec16')
-sha256sums_x86_64=('1a891e263894764c09796173ff5b0b7e480f588daf3d9cf27cec5483befda8f9')
-sha256sums_aarch64=('51be3205a79dc346c1a1a68b083ec61a27de465e8a56ae64084c232a9530120a')
+sha256sums_x86_64=('76d2655dc8e4b582060c6184c8a6b244324421643b7f28689d4f2b6be5d7aec4')
+sha256sums_aarch64=('ef145945af88b44cc09f444e8a72959f1389f909c53bbd54ada736e113005139')
 
 package() {
     local _archive
