@@ -1,10 +1,10 @@
 # Maintainer: Shreyan Parajuli <shreyanparajuli@sysnefo.com>
-pkgname=vsrustium-bin
-pkgver=1.148.0.4
+pkgname=rscode-bin
+pkgver=1.150.0.1
 pkgrel=1
 pkgdesc="Native Rust-based VS Code alternative"
 arch=('x86_64')
-url="https://github.com/rokartur/vsrustium"
+url="https://github.com/rokartur/rscode"
 license=('MIT')
 
 depends=(
@@ -19,53 +19,52 @@ depends=(
     'sqlite'
 )
 
-provides=('vsrustium')
-conflicts=('vsrustium' 'vsrustium-git')
+provides=('rscode')
 
 options=('!strip')
 
 source=(
-    "vsrustium.tar.gz::https://github.com/rokartur/vsrustium/releases/download/v${pkgver}/VSRustium-${pkgver}-linux-x64.tar.gz"
+    "rscode.tar.gz::https://github.com/rokartur/rscode/releases/download/v${pkgver}/RSCode-${pkgver}-linux-x64.tar.gz"
 )
 
 sha256sums=(
-    '1feb1d7054ec7625d5b0de4ef2aef34a6e135136a199998c742379bd2fea0367'
+    '22b06ee8439a5302f0fd0e7e865535c5b340b463c90899e2a5ec73a74c372efc'
 )
 
 package() {
     local appdir
-    appdir=$(dirname "$(find "$srcdir" -type f -name vsrustium -print -quit)")
+    appdir=$(dirname "$(find "$srcdir" -type f -name rscode -print -quit)")
 
-    [[ -x "$appdir/vsrustium" ]] || {
-        error "VSRustium executable not found"
+    [[ -x "$appdir/rscode" ]] || {
+        error "rscode executable not found"
         return 1
     }
 
     # Install application
-    install -dm755 "$pkgdir/opt/vsrustium"
-    cp -a "$appdir/." "$pkgdir/opt/vsrustium/"
+    install -dm755 "$pkgdir/opt/rscode"
+    cp -a "$appdir/." "$pkgdir/opt/rscode/"
 
     # Launcher
     install -dm755 "$pkgdir/usr/bin"
 
-    cat > "$pkgdir/usr/bin/vsrustium" <<'EOF'
+    cat > "$pkgdir/usr/bin/rscode" <<'EOF'
 #!/bin/sh
-cd /opt/vsrustium
-exec ./vsrustium "$@"
+cd /opt/rscode
+exec ./rscode "$@"
 EOF
-    chmod 755 "$pkgdir/usr/bin/vsrustium"
+    chmod 755 "$pkgdir/usr/bin/rscode"
 
     # Desktop entry
     install -Dm644 \
-        "$appdir/com.rokartur.vsrustium.desktop" \
-        "$pkgdir/usr/share/applications/com.rokartur.vsrustium.desktop"
+        "$appdir/com.rokartur.rscode.desktop" \
+        "$pkgdir/usr/share/applications/com.rokartur.rscode.desktop"
 
     sed -i \
-        -e 's|^Exec=.*|Exec=vsrustium %U|' \
-        -e 's|^Icon=.*|Icon=vsrustium|' \
-        "$pkgdir/usr/share/applications/com.rokartur.vsrustium.desktop"
+        -e 's|^Exec=.*|Exec=rscode %U|' \
+        -e 's|^Icon=.*|Icon=rscode|' \
+        "$pkgdir/usr/share/applications/com.rokartur.rscode.desktop"
 
     # Application icon
-    install -Dm644 "$appdir/vsrustium.png" \
-        "$pkgdir/usr/share/pixmaps/vsrustium.png"
+    install -Dm644 "$appdir/rscode.png" \
+        "$pkgdir/usr/share/pixmaps/rscode.png"
 }

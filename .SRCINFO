@@ -1,8 +1,8 @@
-pkgbase = vsrustium-bin
+pkgbase = rscode-bin
 	pkgdesc = Native Rust-based VS Code alternative
-	pkgver = 1.148.0.4
+	pkgver = 1.150.0.1
 	pkgrel = 1
-	url = https://github.com/rokartur/vsrustium
+	url = https://github.com/rokartur/rscode
 	arch = x86_64
 	license = MIT
 	depends = glibc
@@ -14,11 +14,9 @@ pkgbase = vsrustium-bin
 	depends = libxcb
 	depends = libxkbcommon
 	depends = sqlite
-	provides = vsrustium
-	conflicts = vsrustium
-	conflicts = vsrustium-git
+	provides = rscode
 	options = !strip
-	source = vsrustium.tar.gz::https://github.com/rokartur/vsrustium/releases/download/v1.148.0.4/VSRustium-1.148.0.4-linux-x64.tar.gz
-	sha256sums = 1feb1d7054ec7625d5b0de4ef2aef34a6e135136a199998c742379bd2fea0367
+	source = rscode.tar.gz::https://github.com/rokartur/rscode/releases/download/v1.150.0.1/RSCode-1.150.0.1-linux-x64.tar.gz
+	sha256sums = 22b06ee8439a5302f0fd0e7e865535c5b340b463c90899e2a5ec73a74c372efc
 
-pkgname = vsrustium-bin
+pkgname = rscode-bin
