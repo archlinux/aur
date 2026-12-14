@@ -1,6 +1,6 @@
 # Maintainer: mryll <https://github.com/mryll>
 pkgname=printbar-bin
-pkgver=0.5.6
+pkgver=0.5.7
 pkgrel=1
 pkgdesc='Generic printer monitor for Waybar (IPP + SNMP + CUPS) — supplies, trays, jobs, panel text; instant push on print; Omarchy theming (prebuilt binary)'
 arch=('x86_64')
@@ -19,10 +19,10 @@ source=("printbar-${pkgver}::https://github.com/mryll/printbar/releases/download
         "printbar-watch.service-${pkgver}::https://raw.githubusercontent.com/mryll/printbar/v${pkgver}/printbar-watch.service"
         "config.example.toml-${pkgver}::https://raw.githubusercontent.com/mryll/printbar/v${pkgver}/config.example.toml"
         "LICENSE-${pkgver}::https://raw.githubusercontent.com/mryll/printbar/v${pkgver}/LICENSE")
-sha256sums=('30c3a26622a4be1aea05a4c9c4e949e9b2e61451141880c160f870029da8ebc3'
+sha256sums=('a000fc31d66edf1ecd5509a50803e64d9a1df36c14e8f5f7c37e3825f402df4d'
             'a4e976ad8eb483c5ae9933fe5b985d30e3618c355a86899e52c355593fac89c9'
             '584e3279c3b85cd466c87bcb8f7e133f66e763fa0e563f90853d7c282bcc7731'
-            '42134e86e6ab2f76204eaa113b1450c067a003990169dd23509e733c2aedfa92'
+            'f8bf6ee6567741b04a2f7e7764ea8ab57500ebf543cf7b065e84fb62f34eeda9'
             'aa9f3a694508cadff239e4694992eac66611723af6ce8643e80ca5c7db8c9e4e')
 
 package() {
