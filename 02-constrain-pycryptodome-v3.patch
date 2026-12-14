@@ -1,0 +1,15 @@
+Constrain pycryptodome below 4.x to avoid runtime 3.x/4.x conflicts
+
+---
+--- a/homeassistant/package_constraints.txt
++++ b/homeassistant/package_constraints.txt
+@@ -86,7 +86,8 @@ zeroconf==0.154.0
+ 
+ # Constrain pycryptodome to avoid vulnerability
+ # see https://github.com/home-assistant/core/pull/16238
+-pycryptodome>=3.6.6
++# Also cap below 4.x while integrations (e.g. roborock, kia_uvo) require <4
++pycryptodome>=3.6.6,<4
+ 
+ # Constrain httplib2 to protect against GHSA-93xj-8mrv-444m
+ # https://github.com/advisories/GHSA-93xj-8mrv-444m
