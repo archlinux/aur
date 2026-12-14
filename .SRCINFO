@@ -1,7 +1,8 @@
 pkgbase = unsloth-rocm-git
 	pkgdesc = 2x faster LLM fine-tuning + Studio web UI (Unsloth full stack, ROCm python stack)
-	pkgver = 2026.12.8.r19258.g885697a
-	pkgrel = 4
+	pkgver = 2026.12.8
+	pkgrel = 2
+	epoch = 1
 	url = https://github.com/unslothai/unsloth
 	arch = any
 	license = AGPL-3.0-only
@@ -86,7 +87,7 @@ pkgbase = unsloth-rocm-git
 	optdepends = python-boto3: S3 datasets in Studio
 	optdepends = python-openai: OpenAI-backed synthetic data generation
 	optdepends = python-wandb: experiment tracking
-	provides = python-unsloth=2026.12.8.r19258.g885697a
+	provides = python-unsloth=2026.12.8
 	conflicts = python-unsloth
 	options = !strip
 	options = !debug

@@ -17,12 +17,15 @@
 # user's own home) is shipped alongside; enable one instance or the other.
 
 pkgname=unsloth-rocm-git
-# Keep the version string monotonic with the AUR history (the previous
-# library-only release was 2026.12.8.r19258.g885697a-1); vercmp treats the
-# bare 2026.12.8 as LOWER, so a plain switch would be rejected as a downgrade.
-pkgver=2026.12.8.r19258.g885697a
+# pkgver is the upstream PyPI version verbatim; pre_build_script writes it from
+# the release nvchecker finds, so it can never drift from _wheelver. Earlier
+# releases carried a self-generated 2026.12.8.r19258.g885697a, which vercmp
+# sorts ABOVE the plain 2026.12.8; epoch=1 makes this switch a valid upgrade
+# and keeps every future PyPI bump monotonic on its own.
+epoch=1
+pkgver=2026.12.8
 _wheelver=2026.12.8
-pkgrel=4
+pkgrel=2
 pkgdesc='2x faster LLM fine-tuning + Studio web UI (Unsloth full stack, ROCm python stack)'
 arch=('any')
 url='https://github.com/unslothai/unsloth'
