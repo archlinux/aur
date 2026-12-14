@@ -1,22 +1,20 @@
 pkgbase = telegram-tdlib
 	pkgdesc = Cross-platform library for building Telegram clients
 	pkgver = 1.8.72
-	pkgrel = 1
+	pkgrel = 2
 	url = https://core.telegram.org/tdlib
 	arch = i686
 	arch = x86_64
 	arch = armv7h
 	arch = aarch64
-	license = Boost
-	makedepends = make
-	makedepends = gcc
+	license = BSL-1.0
 	makedepends = cmake
 	makedepends = gperf
 	makedepends = git
+	depends = gcc-libs
+	depends = glibc
 	depends = openssl
 	depends = zlib
-	provides = telegram-tdlib
-	conflicts = telegram-tdlib
 	options = !lto
 	options = !debug
 	source = telegram-tdlib-1.8.72::git+https://github.com/tdlib/td.git#commit=13dc0eb1222c037858df722cb0141ec436bb23b2
