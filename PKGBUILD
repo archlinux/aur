@@ -1,6 +1,6 @@
 # Maintainer: Samet Kum <kumsamet@gmail.com>
 pkgname=klustr-bin
-pkgver=0.94.1
+pkgver=0.94.2
 pkgrel=1
 pkgdesc="Native Kubernetes desktop client — multi-context cluster management with live updates, logs, exec, port-forward, RBAC, CRDs, Helm, Argo CD and Gateway API support"
 arch=('x86_64' 'aarch64')
@@ -22,11 +22,11 @@ source_aarch64=("klustr-v${pkgver}-linux-arm64.tar.gz::${url}/releases/download/
         "klustr-${pkgver}.desktop::${url}/raw/v${pkgver}/build/linux/klustr.desktop"
         "klustr-${pkgver}.png::${url}/raw/v${pkgver}/build/appicon.png"
         "klustr-${pkgver}.svg::${url}/raw/v${pkgver}/build/appicon.svg")
-sha256sums_x86_64=('8748f7bda7ef4e2c09ae85bd678b2d8277e1c6ea2c689d317d4ed8eac9c72301'
+sha256sums_x86_64=('016457bff3a8a2e77c8f9f23be7476716068ae8876a74e5c4e70891645f4632a'
             'b7bf5cd84bf1f5fcf987b660582882ad8bf28a7598241626193a3407b0000757'
             '1d89bab43b688bff3f9c27b26c9d84b6a049f02326deb514f77ae7410a11edd5'
             '7606e49d6ef759ae28de88a8f45132d2822393bc0620ffb5af06d259361e0472')
-sha256sums_aarch64=('140eb0d3224c65e09c703db73c246291f8a8c05366544d59e2ec5c132b43de92'
+sha256sums_aarch64=('d427d810e17ada4f6f332cbc7c05c335c62d3d2d7b075ae4fbd2f31f52c35703'
             'b7bf5cd84bf1f5fcf987b660582882ad8bf28a7598241626193a3407b0000757'
             '1d89bab43b688bff3f9c27b26c9d84b6a049f02326deb514f77ae7410a11edd5'
             '7606e49d6ef759ae28de88a8f45132d2822393bc0620ffb5af06d259361e0472')
