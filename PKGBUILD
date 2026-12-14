@@ -2,13 +2,13 @@
 
 pkgname=lem-nightly
 pkgver=nightly.latest.r0.g96b8faa57
-pkgrel=3
+pkgrel=4
 pkgdesc="Common Lisp editor/IDE with ncurses frontend (nightly build)"
 arch=('x86_64')
 url="https://github.com/lem-project/lem"
 license=('MIT')
 depends=('sbcl' 'ncurses' 'enchant' 'tree-sitter' 'libvterm')
-makedepends=('git' 'make' 'qlot' 'gcc')
+makedepends=('git' 'qlot')
 optdepends=('fd: for fuzzy file search')
 conflicts=('lem' 'lem-webview' 'lem-webview-nightly' 'lem-ncurses' 'lem-sdl2' 'lem-sdl3-nightly')
 options=('!strip')
