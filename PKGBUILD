@@ -2,9 +2,9 @@
 
 _name=tree-sitter-scala
 pkgname=python-tree-sitter-scala
-pkgver=0.26.14
+pkgver=0.26.15
 pkgrel=1
-_commit=c79c32802938e735c11877af1cff14a3ef88488e
+_commit=2fa089df25c34d701f8cf1a3182c1cb6e5db72b3
 pkgdesc="Scala grammar for tree-sitter"
 arch=('x86_64' 'aarch64')
 url="https://github.com/tree-sitter/tree-sitter-scala"
@@ -17,7 +17,7 @@ makedepends=(
     'python-setuptools'
 )
 source=("${pkgname}-${pkgver}-${_commit}.tar.gz::https://github.com/tree-sitter/tree-sitter-scala/archive/${_commit}.tar.gz")
-sha256sums=('7bfb110629a6d2768f0fbe1fbf95c76383e909c703e0b23c5c958e3124e5acc7')
+sha256sums=('636ea39ec71ed18eb5cccbf6631e800f31398f97ecf526794deb973be7a5c202')
 
 build() {
     cd "${_name}-${_commit}"

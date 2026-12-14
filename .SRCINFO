@@ -1,6 +1,6 @@
 pkgbase = python-tree-sitter-scala
 	pkgdesc = Scala grammar for tree-sitter
-	pkgver = 0.26.14
+	pkgver = 0.26.15
 	pkgrel = 1
 	url = https://github.com/tree-sitter/tree-sitter-scala
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = python-tree-sitter-scala
 	makedepends = python-setuptools
 	depends = python
 	depends = python-tree-sitter
-	source = python-tree-sitter-scala-0.26.14-c79c32802938e735c11877af1cff14a3ef88488e.tar.gz::https://github.com/tree-sitter/tree-sitter-scala/archive/c79c32802938e735c11877af1cff14a3ef88488e.tar.gz
-	sha256sums = 7bfb110629a6d2768f0fbe1fbf95c76383e909c703e0b23c5c958e3124e5acc7
+	source = python-tree-sitter-scala-0.26.15-2fa089df25c34d701f8cf1a3182c1cb6e5db72b3.tar.gz::https://github.com/tree-sitter/tree-sitter-scala/archive/2fa089df25c34d701f8cf1a3182c1cb6e5db72b3.tar.gz
+	sha256sums = 636ea39ec71ed18eb5cccbf6631e800f31398f97ecf526794deb973be7a5c202
 
 pkgname = python-tree-sitter-scala
