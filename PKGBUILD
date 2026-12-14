@@ -2,16 +2,19 @@
 pkgname=remya-settings-git
 pkgdesc="A Material Design 3 Expressive system settings application for Hyprland on Linux (git)"
 _app_id=remya_settings
-_upstream_ver=0.1.0-dev.20261204.0
-pkgver=0.1.0_dev.20261204.0.r170.g6971b84
+_upstream_ver=0.1.0-dev.20261214.0
+pkgver=0.1.0_dev.20261214.0.r179.ga965337
 pkgrel=1
 arch=('x86_64')
-url="https://github.com/remyhuang03/remya-settings"
+url="https://github.com/remya-apps/remya-settings"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
 depends=(
-  'remya-core>=0.4.0'
+  'remya-core>=0.5.0_dev.20261214.0'
   'gtk3'
-  'gstreamer'
+  'xdg-utils'
+  'libpipewire'
+  'gstreamer>=1.28'
+  'gst-plugin-pipewire'
   'gst-plugins-base-libs'
   'fontconfig'
   'glibc'
@@ -51,7 +54,7 @@ package() {
     "${pkgdir}/usr/share/licenses/${pkgname}/croppy-kiwi.txt"
 }
 
-_core_ver=0.4.0
+_core_ver=0.5.0-dev.20261214.0
 makedepends=(
   'clang'
   'cmake'
@@ -59,12 +62,12 @@ makedepends=(
   'git'
   'ninja'
   'python'
-  'rust'
+  'rustup'
 )
 provides=('remya-settings')
 conflicts=('remya-settings' 'remya-settings-bin')
 options+=('!lto')
-source=("git+${url}.git" "git+https://github.com/remyhuang03/remya-core.git#tag=v${_core_ver}")
+source=("git+${url}.git" "git+https://github.com/remya-apps/remya-core.git#tag=v${_core_ver}")
 sha256sums=('SKIP' 'SKIP')
 _srcdir="remya-settings"
 

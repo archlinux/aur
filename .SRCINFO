@@ -1,8 +1,8 @@
 pkgbase = remya-settings-git
 	pkgdesc = A Material Design 3 Expressive system settings application for Hyprland on Linux (git)
-	pkgver = 0.1.0_dev.20261204.0.r170.g6971b84
+	pkgver = 0.1.0_dev.20261214.0.r179.ga965337
 	pkgrel = 1
-	url = https://github.com/remyhuang03/remya-settings
+	url = https://github.com/remya-apps/remya-settings
 	arch = x86_64
 	license = LicenseRef-PolyForm-Noncommercial-1.0.0
 	makedepends = clang
@@ -11,10 +11,13 @@ pkgbase = remya-settings-git
 	makedepends = git
 	makedepends = ninja
 	makedepends = python
-	makedepends = rust
-	depends = remya-core>=0.4.0
+	makedepends = rustup
+	depends = remya-core>=0.5.0_dev.20261214.0
 	depends = gtk3
-	depends = gstreamer
+	depends = xdg-utils
+	depends = libpipewire
+	depends = gstreamer>=1.28
+	depends = gst-plugin-pipewire
 	depends = gst-plugins-base-libs
 	depends = fontconfig
 	depends = glibc
@@ -28,8 +31,8 @@ pkgbase = remya-settings-git
 	conflicts = remya-settings-bin
 	options = !strip
 	options = !lto
-	source = git+https://github.com/remyhuang03/remya-settings.git
-	source = git+https://github.com/remyhuang03/remya-core.git#tag=v0.4.0
+	source = git+https://github.com/remya-apps/remya-settings.git
+	source = git+https://github.com/remya-apps/remya-core.git#tag=v0.5.0-dev.20261214.0
 	sha256sums = SKIP
 	sha256sums = SKIP
 
