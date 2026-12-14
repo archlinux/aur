@@ -2,6 +2,10 @@
 #
 # Unsloth's audio.cpp fork, built from source with the ROCm/HIP backend.
 # GPU target is the build host's native architecture (no pinning).
+# The source is the pinned upstream tag tarball (GitHub archive), not a git
+# clone: same tree as the tag, but no history download and real checksums.
+# (The release "source" asset is not used: it is generated from a different
+# commit than the tag -- its vendored ggml is newer and needs hipcub.)
 # eSpeak-ng is linked dynamically from the system package to avoid
 # the GPL combination obligations of the vendored static build.
 # Installed under /usr/lib/unsloth/audio.cpp so Studio can find it via
@@ -10,7 +14,7 @@
 pkgname=unsloth-audio.cpp-rocm-git
 pkgver=v0.9.6.unsloth.1
 _commit='v0.9.6-unsloth.1'
-pkgrel=3
+pkgrel=5
 # ROCm install prefix. rocm-core exports ROCM_PATH (/etc/profile.d/rocm.sh);
 # honor it, fall back to Arch's standard prefix. All ROCm paths derive from
 # it so this builds on any ROCm layout -- nothing is machine-specific. GPU
@@ -29,14 +33,14 @@ depends=(
   'espeak-ng'
 )
 makedepends=(
-  'git' 'cmake' 'ninja' 'gcc>=13' 'hip-runtime-amd' 'rocblas' 'hipblas'
+  'cmake' 'ninja' 'gcc>=13' 'hip-runtime-amd' 'rocblas' 'hipblas'
   'hipblaslt' 'espeak-ng' 'patchelf'
 )
-source=("audio.cpp::git+https://github.com/unslothai/audio.cpp.git#commit=$_commit")
-sha512sums=('SKIP')
+source=("audio.cpp-$_commit.tar.gz::https://github.com/unslothai/audio.cpp/archive/refs/tags/$_commit.tar.gz")
+sha256sums=('14f7ec30b0dc5f554038b78b59c362124df198ef222ad3973ba5cc622889fe08')
 
 build() {
-  cd "$srcdir/audio.cpp"
+  cd "$srcdir/audio.cpp-${_commit#v}"
   export HIP_PATH="$ROCM_PATH"
   export HIP_PLATFORM=amd
   # ROCM_PATH is resolved at the top of this PKGBUILD from the ROCm-core
@@ -61,7 +65,7 @@ build() {
 }
 
 package() {
-  cd "$srcdir/audio.cpp"
+  cd "$srcdir/audio.cpp-${_commit#v}"
   local _dest="$pkgdir/usr/lib/unsloth/audio.cpp"
   install -dm755 "$_dest/bin"
   install -Dm755 build/bin/audiocpp_server "$_dest/bin/audiocpp_server"
