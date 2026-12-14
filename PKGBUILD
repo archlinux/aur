@@ -1,6 +1,6 @@
 # Maintainer: robertfoster
 pkgname=opencie-pkcs11
-pkgver=1.4.0 # renovate: datasource=github-tags depName=M0Rf30/opencie-pkcs11
+pkgver=1.4.1 # renovate: datasource=github-tags depName=M0Rf30/opencie-pkcs11
 pkgrel=1
 _podofover=1.1.3 # renovate: datasource=github-tags depName=podofo/podofo
 pkgdesc="Native PKCS#11 library for the Italian Electronic Identity Card (CIE)"
@@ -15,7 +15,7 @@ depends=('openssl' 'pcsclite' 'curl' 'libxml2' 'fontconfig'
 makedepends=('meson' 'ninja' 'cmake' 'git')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/M0Rf30/opencie-pkcs11/archive/refs/tags/$pkgver.tar.gz"
   "podofo-$_podofover.tar.gz::https://github.com/podofo/podofo/archive/refs/tags/$_podofover.tar.gz")
-sha256sums=('7a4554866a5342b37291e53ab4d034f4801f980d9d46bd97ff586964b7e75a58'
+sha256sums=('46217756557e9e561eb8fd4b9d177039f264adc6213e9fb59b96f4f46ad9aaf3'
             '9fe13b87148cd9691dc7f5b40dca9ce789576c131fe65e90a09e163a4fb25c31')
 
 prepare() {
