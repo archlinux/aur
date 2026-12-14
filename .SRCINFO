@@ -1,6 +1,6 @@
 pkgbase = picgo-electron
 	pkgdesc = The Ultimate Image Uploader for Efficient Creators. Supports Obsidian, Typora, VS Code etc. and 60+ image hosting services (S3, GitHub, Cloudflare R2, Imgur, Aliyun OSS...). Paste, upload, done.
-	pkgver = 3.0.5
+	pkgver = 3.1.0
 	pkgrel = 1
 	url = https://picgo.app
 	arch = any
@@ -14,10 +14,10 @@ pkgbase = picgo-electron
 	depends = electron38-bin
 	conflicts = picgo
 	conflicts = picgo-electron
-	source = picgo-electron-3.0.5.tar.gz::https://picgo.app/archive/refs/tags/v3.0.5.tar.gz
+	source = picgo-electron-3.1.0.tar.gz::https://github.com/Molunerfinn/PicGo/archive/refs/tags/v3.1.0.tar.gz
 	source = picgo-electron.js
 	source = picgo-electron.sh
-	sha256sums = f0cd313e4908e785f024e0c612782a7ad0dfc75f6cc96ca2b690669776f394c4
+	sha256sums = 7a854ff22c1f4455e87d5273a24c224f9732f309cb1d8d0d2be79a23402aad08
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
