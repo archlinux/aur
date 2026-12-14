@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=omada
-_pkgver=1.8.0
+_pkgver=1.16.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -31,8 +31,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('c0ddb89b287d5c6efd9788f289e5710b')
-b2sums=('35ae321c31c35b4afba2dedd2b465daba861cb5623f1a16fdc38aac71f2ae9cb2d213845b540db54d0439f6795fc3658ffaf3d010826fb89077513578edd4a82')
+md5sums=('e58c9b2f4b6be5374fc0605d4cf219fa')
+b2sums=('6aa75958073d58a8fa9bfc7f50025ef61b386c5743758cf7f70093702df5d942f7f6eedccb4a57d0228a59465a8359059ccd1fdca8e70314197e689ec2f40495')
 
 build() {
   mkdir build
