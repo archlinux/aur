@@ -1,7 +1,7 @@
 pkgbase = firezone-client-gui-bin
 	pkgdesc = Firezone GUI client for Linux - WireGuard-based VPN client
 	pkgver = 1.5.22
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/firezone/firezone
 	install = firezone-client-gui-bin.install
 	arch = x86_64
