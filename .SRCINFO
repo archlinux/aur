@@ -1,6 +1,6 @@
 pkgbase = asteriaray-bin
 	pkgdesc = VPN client (VLESS / AmneziaWG) — Flutter Linux bundle
-	pkgver = 1.0.27
+	pkgver = 1.0.28
 	pkgrel = 1
 	url = https://github.com/Reei-dp/AsteriaRay
 	install = asteriaray-bin.install
@@ -18,7 +18,7 @@ pkgbase = asteriaray-bin
 	provides = asteriaray
 	conflicts = asteriaray
 	options = !strip
-	source = asteriaray-1.0.27-linux-x64.tar.xz::https://github.com/Reei-dp/AsteriaRay/releases/download/v1.0.27/asteriaray-1.0.27-linux-x64.tar.xz
-	sha256sums = 43014e8c37c336b6ac327ee8b93c788d4dacf8c9b52a1850d22d355c9ff434cd
+	source = asteriaray-1.0.28-linux-x64.tar.xz::https://github.com/Reei-dp/AsteriaRay/releases/download/v1.0.28/asteriaray-1.0.28-linux-x64.tar.xz
+	sha256sums = a21e8b729ed0f2c9f1743c03c38a2f22d65db6a3f9ad3ec391326495114c9ee9
 
 pkgname = asteriaray-bin

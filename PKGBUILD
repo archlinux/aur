@@ -2,7 +2,7 @@
 # Binary URL uses v${pkgver} GitHub Release — CI publishes to AUR after each release if AUR_SSH_PRIVATE_KEY is set.
 
 pkgname=asteriaray-bin
-pkgver=1.0.27
+pkgver=1.0.28
 pkgrel=1
 pkgdesc='VPN client (VLESS / AmneziaWG) — Flutter Linux bundle'
 arch=('x86_64')
@@ -14,7 +14,7 @@ conflicts=('asteriaray')
 options=('!strip')
 install='asteriaray-bin.install'
 source=("asteriaray-${pkgver}-linux-x64.tar.xz::https://github.com/Reei-dp/AsteriaRay/releases/download/v${pkgver}/asteriaray-${pkgver}-linux-x64.tar.xz")
-sha256sums=('43014e8c37c336b6ac327ee8b93c788d4dacf8c9b52a1850d22d355c9ff434cd')
+sha256sums=('a21e8b729ed0f2c9f1743c03c38a2f22d65db6a3f9ad3ec391326495114c9ee9')
 
 package() {
   install -dm755 "$pkgdir/opt/asteriaray"
