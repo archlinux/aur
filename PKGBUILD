@@ -1,5 +1,5 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
-
+# Maintainer: tee < teeaur at duck dot com >
 
 _gitauthor=Michael-A-Kuykendall
 _gitname=shimmy
@@ -7,11 +7,11 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Drop-in OpenAI API Replacement for Local LLMs"
 
-pkgver=2.2.0
+pkgver=2.6.7
 pkgrel=1
 _gitversion=v${pkgver}
 
-arch=('x86_64' 'aarch64')
+arch=('x86_64') # 'aarch64')
 _barch=('linux-x86_64' 'linux-aarch64')
 
 _ghurl="https://github.com/${_gitauthor}/${_gitname}"
@@ -40,22 +40,22 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"RELEASE_GATES_CHECKLIST-${pkgver}.md::${_ghurlraw}/RELEASE_GATES_CHECKLIST.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_barch[0]}")
-source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_barch[1]}")
-sha256sums=('1034cfef3bdec513524461b96cf3fb72fe43ecf8750128d733386dbd238f39ef'
-            'afe8a0980a52c3286dc790f8ae15d306957b3495301f282db2c3444192126593'
-            '17314bc2502706734b456398c97d1f594ae913da5526fb889e0069b682961b35'
-            '54111f34ed1a1dae03eb7350b573711b47014e2a028d4bad77ec5f862a552a7e'
-            '0572f3e988a871eb7ab015ec42459e41048f56dec70067f3f83378e02b5f9ff2'
-            'b089c4f432f79da43cc093f45ef52dbcd03f5ca933e92151c689edfe4cd516aa'
-            'fadb391fb9b0cb56787a7adee21a76aed91058f2b9970ab8d5dd28fa00d48354'
-            'c4e715a7cfccf17782cc11fe5a495922807dcce0970e8c4c11471eccb4d683b0'
-            '1fe2cd32530b701dfb1f46db4c3e36fb0e24247074c3c86917440a80a9c26add'
+#source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_barch[1]}")
+sha256sums=('b5763e264156819a593ca9f2586f7a022bdfcaf691c647fcc61bcdcfcb65f7d7'
+            'd206f1adb23d2c74d4e765c983506d1d59c0c848a7368ba2e9595532d83dfd21'
+            '5f45f7afc8556322771be18b626645d3f382d0ca75083b0989f7dc83ec39d7fd'
+            'f69732721b3cad62fa607f532acf9ab4bdf7e2239b5c4046f196db1792cad6e7'
+            '8f39a0b972fa6c2d1308277d54b2faf5e4a7aaff5fe8a9920f71af4208abe311'
+            '73aa9be73473a812e75fc54051331076822098405ffd239254162db513c7af54'
+            '775b626349def4d58678648cf8ba8f25f0f352f7e9a42512c8aab51ab9b3d7c4'
+            '6a98e046adc06e8979bc67a3b4aaedbd43a81c0babc4a90c286acf172c78abcb'
+            'cf718c1286d546c6a131f029fd081adb305cae27e49a844efbc955dd1d98481b'
             'e17b82ab91ef9646b2aa2d0ea4b800a949a9e7cc94273c6e03ebe82bb3f8ffd1'
-            'f2de8fc1b1886db770e47306e2687fb21407499a0871b326f5ce7d033e5ce4a4'
-            'fe6958982b1b11cf455e3366576c740e44511164febceb3d947c1b67ed98eadc'
+            '6aaee8689ba6646ab160cbf983e5c55efd2dd895ff2fd7220d8dfede8b1798ec'
+            '78b421cc245814033c42cdd8e95f36ee26410885b91a5482d294950c1f70a0aa'
             '13407a4bf45d95fb4c3db4e62d85e0d400a0891113172942ae436ed9b3e9ae85')
-sha256sums_x86_64=('f376fabec7812f84edd43b303f4c4250438e1912b02be32bf2479ca4e1995dc4')
-sha256sums_aarch64=('107a5a394367a1661e6b6e7a059ff0ad9f4145e707a02cf0572fea5de803582d')
+sha256sums_x86_64=('e61fc645e2ef8bcc61b69249b254124bb728bf70f0673908191557a97d5337d9')
+#sha256sums_aarch64=('107a5a394367a1661e6b6e7a059ff0ad9f4145e707a02cf0572fea5de803582d')
 
 
 package() {
