@@ -1,9 +1,9 @@
 # Maintainer: Kévin Unger <kevin.unger@proton.me>
-# Template — 0.66.1 and debd1f55db72450ed6ef006da82b7c47fe0e10c59a7265112c91f45916c1de19 are substituted by .github/workflows/aur.yml
+# Template — 0.67.0 and 84c68115b488060c610a6deeb719d1445c73759606aaaf4004aec0650ed8a020 are substituted by .github/workflows/aur.yml
 # (or scripts/aur-publish.sh) before pushing to the AUR.
 pkgname=blunderdb-bin
 _appname=blunderdb
-pkgver=0.66.1
+pkgver=0.67.0
 pkgrel=1
 pkgdesc="Backgammon blunder analysis tool (precompiled, webkit2gtk-4.1)"
 # Two architectures since H.14 (#256): the arm64 build is native (the release
@@ -22,9 +22,9 @@ provides=('blunderdb')
 conflicts=('blunderdb')
 options=('!strip')
 source_x86_64=("blunderdb-${pkgver}-x86_64.tar.gz::https://github.com/kevung/blunderDB/releases/download/${pkgver}/blunderDB-linux-webkit2gtk-4.1-${pkgver}.tar.gz")
-sha256sums_x86_64=('debd1f55db72450ed6ef006da82b7c47fe0e10c59a7265112c91f45916c1de19')
+sha256sums_x86_64=('84c68115b488060c610a6deeb719d1445c73759606aaaf4004aec0650ed8a020')
 source_aarch64=("blunderdb-${pkgver}-aarch64.tar.gz::https://github.com/kevung/blunderDB/releases/download/${pkgver}/blunderDB-linux-arm64-webkit2gtk-4.1-${pkgver}.tar.gz")
-sha256sums_aarch64=('89437cde45cd60e7fb3c82c6916232775f92d393df5d4d9984219265dafe00ab')
+sha256sums_aarch64=('9855908b002ac33f3fd3df0fa187130ca3a34741df3a444ec1094d161812052f')
 
 # The two tarballs unpack into directories named after the asset, so the
 # directory to install from depends on the architecture being built.
