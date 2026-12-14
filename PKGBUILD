@@ -1,7 +1,7 @@
 # Maintainer: Braulio Oliveira <brauliobo@gmail.com>
 # Release package: builds the tag v$pkgver from GitHub.
 pkgname=pg_sift
-pkgver=6.0.0rc6
+pkgver=6.0.0rc7
 pkgrel=1
 pkgdesc='Columnar analytics, column tables, and BM25 full-text search for PostgreSQL'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ optdepends=('curl: tiering to S3 and R2 object storage')
 install=pg_sift.install
 makedepends=('git' 'make' 'gcc' 'python')
 source=("pg_sift::git+$url.git#tag=v$pkgver")
-sha256sums=('878eb1984ea462e07158f6e0ad2787164cefab6302147de6fb4d5469b9923e84')
+sha256sums=('f8dbd0e58469bea2e9bd88bfe88128bccb3afa3f7a1d490510a7cdf04d00d203')
 
 build() {
   cd pg_sift
