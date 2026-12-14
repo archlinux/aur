@@ -3,7 +3,7 @@
 pkg/
 src/
 OpenRV/
-openrv-oiio/
+OpenRV-annotation/
 openrv-pub/
 openrv-WFObj/
 .vscode/

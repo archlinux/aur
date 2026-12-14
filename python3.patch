@@ -1,0 +1,30 @@
+diff --git a/cmake/dependencies/python3.cmake b/cmake/dependencies/python3.cmake
+index 9cfc04b1..7c7bdc79 100644
+--- a/cmake/dependencies/python3.cmake
++++ b/cmake/dependencies/python3.cmake
+@@ -561,6 +561,8 @@ SET(${_python3_target}-requirements-flag
+ ADD_CUSTOM_COMMAND(
+   COMMENT "Installing requirements from ${_requirements_output_file} pyside and other dependencies"
+   OUTPUT ${${_python3_target}-requirements-flag}
++  COMMAND ${CMAKE_COMMAND} -E env ${_sdkroot_env} ${_pip_constraint_env} "${_python3_executable}" -s -E -I -m pip install --upgrade --no-cache-dir --force-reinstall --no-binary :all: --only-binary ${_wheel_safe_packages} --config-settings=setup-args=-Dcpu-dispatch=avx2 "numpy==${_numpy_version}"
++  COMMAND ${CMAKE_COMMAND} -E env ${_sdkroot_env} "${_python3_executable}" -s -E -I -m pip install --upgrade --no-cache-dir --force-reinstall --no-binary :all: --no-build-isolation --no-deps "PyOpenGL_accelerate==3.1.10"
+   COMMAND ${_requirements_install_command}
+   COMMAND cmake -E touch ${${_python3_target}-requirements-flag}
+   DEPENDS ${_python3_target} ${${_python3_target}-build-deps-flag} ${_requirements_output_file} ${_requirements_input_file} ${_pip_constraint_file}
+diff --git a/src/build/requirements.txt.in b/src/build/requirements.txt.in
+index f4646421..c93676d2 100644
+--- a/src/build/requirements.txt.in
++++ b/src/build/requirements.txt.in
+@@ -11,12 +11,10 @@
+ pip==26.2.2             # License: MIT License (MIT)
+ setuptools==69.5.1      # License: MIT License
+ wheel==0.43.0           # License: MIT License (MIT)
+-numpy==@_numpy_version@ # License: BSD License (BSD-3-Clause) - Required by PySide6
+ # Using a fork until the main branch of OTIO merge the PR to fix a crash on windows
+ # with a debug build of OpenRV.
+ opentimelineio @ git+https://github.com/cedrik-fuoco-adsk/OpenTimelineIO.git@fix-windows-debug-crash # License: Other/Proprietary License (Modified Apache 2.0 License)
+ PyOpenGL==3.1.7         # License: BSD License (BSD)
+-PyOpenGL_accelerate==3.1.10 # License: BSD License (BSD) - v3.1.10 includes Python 3 fix for Cython compatibility
+ psutil==7.2.2           # License: BSD License (BSD-3-Clause)
+ 
+ # Additional packages required by RV and for testing the Python distribution
