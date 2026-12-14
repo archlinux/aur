@@ -1,6 +1,6 @@
 pkgbase = reco
 	pkgdesc = An audio recording app designed for elementary OS
-	pkgver = 5.2.1
+	pkgver = 5.2.2
 	pkgrel = 1
 	url = https://github.com/ryonakano/reco
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = reco
 	depends = ryokucha
 	depends = live-chart
 	depends = libadwaita
-	source = reco-5.2.1.tar.gz::https://github.com/ryonakano/reco/archive/5.2.1.tar.gz
-	sha256sums = 1f56164c8d362772fbc8ff17448b261e9820b1957712ea9d2af924da3e92da2a
+	source = reco-5.2.2.tar.gz::https://github.com/ryonakano/reco/archive/5.2.2.tar.gz
+	sha256sums = 02eb6fcf6b1ddae7d67d1f331a4af99da871ed11e51d2820bd55b40a9acbaf8a
 
 pkgname = reco
