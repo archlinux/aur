@@ -3,10 +3,10 @@
 
 pkgname=cake-wallet
 pkgver=6.6.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Open-source, non-custodial, multi-currency wallet for Monero, Bitcoin, Ethereum and more, built from source"
 arch=('x86_64')
-url="https://cakewallet.com"
+url="https://github.com/cake-tech/cake_wallet"
 license=('MIT')
 provides=("${pkgname}")
 conflicts=('cake-wallet-bin')
