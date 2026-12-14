@@ -2,19 +2,19 @@
 
 _name=codex-proxy
 pkgname=codex-proxy
-pkgver=2.1.26
+pkgver=2.1.27
 pkgrel=1
 pkgdesc="Local headless proxy exposing ChatGPT Codex Responses API as OpenAI/Anthropic/Gemini-compatible endpoints"
 arch=('x86_64')
 url="https://github.com/icebear0828/codex-proxy"
-license=('custom:non-commercial')
+license=('LicenseRef-codex-proxy-non-commercial')
 depends=('nodejs')
 makedepends=('npm' 'rust')
 backup=()
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "codex-proxy.sh"
         "codex-proxy.service")
-sha256sums=('5dda0ee935224de08e4cbc5ca9e416ec47a85a43d674cbd95a1e3a58de58256a'
+sha256sums=('49ccc6f49ad6398841f14d74ef1ff3058d4b33897bbb711b14dd189f8401ee06'
             '9a97e0e98d889bc4820bff23c3c57d48037226c8ca577a187286a108a084b90e'
             '19a107c75d08274c0a08d0a82059f8044a5896e23984dcf33db36bfb3e4d0ac0')
 
@@ -51,5 +51,5 @@ package() {
     install -Dm755 "$srcdir/codex-proxy.sh" "$pkgdir/usr/bin/codex-proxy"
     install -Dm644 "$srcdir/codex-proxy.service" \
         "$pkgdir/usr/lib/systemd/user/codex-proxy.service"
-    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE" 2>/dev/null || true
+    install -Dm644 LICENCE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
