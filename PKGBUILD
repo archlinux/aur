@@ -1,7 +1,7 @@
 # Maintainer: Yigit Sever <yigit at yigitsever dot com>
 
 pkgname=tex-fmt
-pkgver=0.5.7
+pkgver=0.5.8
 pkgrel=1
 pkgdesc="An extremely fast LaTeX formatter written in Rust"
 arch=('x86_64')
@@ -9,7 +9,7 @@ url="https://github.com/WGUNDERWOOD/tex-fmt"
 license=('MIT')
 makedepends=(cargo)
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('fee9ccd8f13be00cf437ce73928892eb0b55349bd4c81e226bc3fd3cb9de644c')
+sha256sums=('6994dca8145cddac10d49ffdd4d3d6fb098c22b68643f5084eb7d69f5a3d3cbd')
 
 prepare() {
   cd "$srcdir/$pkgname-$pkgver"
