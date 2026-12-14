@@ -2,7 +2,7 @@
 # Contributor: devins.page <devin@devins.page>
 
 pkgname=restray
-pkgver=0.34.2
+pkgver=0.34.3
 pkgrel=1
 pkgdesc='powerful but friendly backup program that runs in your tray, powered by restic'
 arch=('x86_64')
@@ -14,7 +14,7 @@ optdepends=('zenity: dialogs and download progress'
             'rustic: alternative backend to restic'
             'rclone: rclone repositories')
 source=("$pkgname-v$pkgver.tar.gz::https://tangled.org/devins.page/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('c2044b9ade69b55ac82e66dbfe3680326a5d4a77341881a3e35444fefbbe81ba8de48b3e2f0965f640bc02bf9f491e78753e4f19be6a4fb2a765c0802ab133c3')
+b2sums=('86c990485cfde7a8e65068ffa06bb49c7ec001ba14cf29fdc2923b58a733b5c65fed3f8c17b09340a3a8ce0d7f3636d516f1b4152dc0a400791c7f9411bf818d')
 
 prepare() {
   cd "${pkgname}-v${pkgver}"
@@ -30,7 +30,7 @@ build() {
   export CGO_LDFLAGS="${LDFLAGS}"
   export GOPATH="${srcdir}"
   export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
-  go build -tags noupdate -o build/ ./cmd/...
+  go build -o build/ ./cmd/...
 }
 
 check() {
