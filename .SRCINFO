@@ -1,6 +1,6 @@
 pkgbase = mcp-cpp-sdk
 	pkgdesc = Model Context Protocol C++ SDK
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/yurirocha15/mcp-cpp-sdk
 	arch = x86_64
@@ -14,13 +14,13 @@ pkgbase = mcp-cpp-sdk
 	depends = openssl>=3.0
 	options = !debug
 	options = staticlibs
-	source = mcp-cpp-sdk-0.4.0.tar.gz::https://github.com/yurirocha15/mcp-cpp-sdk/releases/download/v0.4.0/mcp-cpp-sdk-0.4.0.tar.gz
-	source = mcp-cpp-sdk-0.4.0.tar.gz.asc::https://github.com/yurirocha15/mcp-cpp-sdk/releases/download/v0.4.0/mcp-cpp-sdk-0.4.0.tar.gz.asc
+	source = mcp-cpp-sdk-0.5.0.tar.gz::https://github.com/yurirocha15/mcp-cpp-sdk/releases/download/v0.5.0/mcp-cpp-sdk-0.5.0.tar.gz
+	source = mcp-cpp-sdk-0.5.0.tar.gz.asc::https://github.com/yurirocha15/mcp-cpp-sdk/releases/download/v0.5.0/mcp-cpp-sdk-0.5.0.tar.gz.asc
 	validpgpkeys = 32F4760A898CAA62344F81B078DDAF6A80105366
-	sha256sums = c5f231d7b96b393d6fef82316ecb4199487b6065ec648e4e3844ba0d71cdab77
+	sha256sums = 623438221dd09a35b0b99745d547426c34967fc78cb1b69c762c727ea45502f3
 	sha256sums = SKIP
 
 pkgname = mcp-cpp-sdk
 
 pkgname = mcp-cpp-sdk-static
-	depends = mcp-cpp-sdk=0.4.0-1
+	depends = mcp-cpp-sdk=0.5.0-1

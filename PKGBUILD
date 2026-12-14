@@ -1,7 +1,7 @@
 # Maintainer: mcp-cpp-sdk maintainers <releases@users.noreply.github.com>
 pkgbase=mcp-cpp-sdk
 pkgname=('mcp-cpp-sdk' 'mcp-cpp-sdk-static')
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Model Context Protocol C++ SDK'
 arch=('x86_64')
@@ -10,9 +10,9 @@ license=('Apache-2.0')
 options=('!debug' 'staticlibs')
 depends=('boost>=1.74' 'nlohmann-json>=3.10.5' 'openssl>=3.0')
 makedepends=('cmake>=3.20' 'gtest' 'ninja' 'python')
-source=("mcp-cpp-sdk-${pkgver}.tar.gz::https://github.com/yurirocha15/mcp-cpp-sdk/releases/download/v0.4.0/mcp-cpp-sdk-0.4.0.tar.gz"
-        "mcp-cpp-sdk-${pkgver}.tar.gz.asc::https://github.com/yurirocha15/mcp-cpp-sdk/releases/download/v0.4.0/mcp-cpp-sdk-0.4.0.tar.gz.asc")
-sha256sums=('c5f231d7b96b393d6fef82316ecb4199487b6065ec648e4e3844ba0d71cdab77' 'SKIP')
+source=("mcp-cpp-sdk-${pkgver}.tar.gz::https://github.com/yurirocha15/mcp-cpp-sdk/releases/download/v0.5.0/mcp-cpp-sdk-0.5.0.tar.gz"
+        "mcp-cpp-sdk-${pkgver}.tar.gz.asc::https://github.com/yurirocha15/mcp-cpp-sdk/releases/download/v0.5.0/mcp-cpp-sdk-0.5.0.tar.gz.asc")
+sha256sums=('623438221dd09a35b0b99745d547426c34967fc78cb1b69c762c727ea45502f3' 'SKIP')
 validpgpkeys=('32F4760A898CAA62344F81B078DDAF6A80105366')
 
 prepare() {
