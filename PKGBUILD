@@ -7,9 +7,16 @@
 # UNSLOTH_WHISPER_CPP_PATH.
 
 pkgname=unsloth-whisper.cpp-rocm-git
-pkgver=v1.9.5.r0.gaadc60b9
-_commit=aadc60b91fa111c1a16dd0c833ab36d13e818bbe
-pkgrel=1
+pkgver=v1.9.6.unsloth.17
+_commit='v1.9.6-unsloth.17'
+pkgrel=3
+# ROCm install prefix. rocm-core exports ROCM_PATH (/etc/profile.d/rocm.sh);
+# honor it, fall back to Arch's standard prefix. All ROCm paths derive from
+# it so this builds on any ROCm layout -- nothing is machine-specific. GPU
+# targets are NOT pinned: HIP's amdgpu-arch detects the native GPU at
+# makepkg time, so each user builds for their own card.
+: "${ROCM_PATH:=/opt/rocm}"
+export ROCM_PATH
 pkgdesc="Unsloth's whisper.cpp fork with ROCm/HIP backend (host-native GPU target, full bundled ggml)"
 arch=('x86_64')
 url='https://github.com/unslothai/whisper.cpp'
@@ -21,28 +28,22 @@ makedepends=('git' 'cmake' 'ninja' 'hip-runtime-amd' 'rocblas' 'hipblas' 'hipbla
 source=("whisper.cpp::git+https://github.com/unslothai/whisper.cpp.git#commit=$_commit")
 sha512sums=('SKIP')
 
-pkgver() {
-  cd "$srcdir/whisper.cpp"
-  if _d=$(git describe --tags --long 2>/dev/null); then
-    # v1.9.6-unsloth.17-N-gSHA -> v1.9.6.rN.gSHA
-    printf '%s' "$_d" | sed -E 's/^(v[0-9.]+)-unsloth\.[0-9]+-([0-9]+)-g([0-9a-f]+)/\1.r\2.g\3/'
-  else
-    printf 'r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
-  fi
-}
-
 build() {
   cd "$srcdir/whisper.cpp"
-  export HIP_PATH=/opt/rocm
-  export ROCM_PATH=/opt/rocm
+  export HIP_PATH="$ROCM_PATH"
   export HIP_PLATFORM=amd
-  export HIP_DEVICE_LIB_PATH=/opt/rocm/lib/llvm/amdgcn/bitcode
+  # Pass the prefix explicitly to the HIP/compiler checks: the clang++ symlink
+  # CMake canonicalizes may not have rocm.cfg beside it, and the device-lib
+  # subdir differs between rocm-device-libs ($ROCM_PATH/amdgcn/bitcode) and
+  # vendor stacks. --rocm-path resolves both without hardcoding either.
+  _rocm_flags="--rocm-path=$ROCM_PATH"
 
   cmake -S . -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang \
-    -DCMAKE_CXX_COMPILER=/opt/rocm/llvm/bin/clang++ \
-    -DCMAKE_CXX_FLAGS="-I/opt/rocm/include" \
+    -DCMAKE_C_COMPILER="$ROCM_PATH/llvm/bin/clang" \
+    -DCMAKE_CXX_COMPILER="$ROCM_PATH/llvm/bin/clang++" \
+    -DCMAKE_CXX_FLAGS="-I$ROCM_PATH/include $_rocm_flags" \
+    -DCMAKE_HIP_FLAGS="$_rocm_flags" \
     -DBUILD_SHARED_LIBS=ON \
     -DGGML_HIP=ON \
     -DGGML_NATIVE=OFF \
@@ -65,7 +66,7 @@ package() {
     [[ -e "$so" ]] && install -Dm755 "$so" "$_dest/build/bin/${so##*/}"
   done
   find "$_dest/build/bin" -maxdepth 1 -type f \( -name '*.so*' -o -perm -u+x \) \
-    -exec patchelf --force-rpath --set-rpath '$ORIGIN:/opt/rocm/lib' {} + 2>/dev/null || true
+    -exec patchelf --force-rpath --set-rpath "\$ORIGIN:$ROCM_PATH/lib" {} + 2>/dev/null || true
   ln -s build/bin/whisper-server "$_dest/whisper-server"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -dm755 "$pkgdir/usr/share/doc/$pkgname"
