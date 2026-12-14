@@ -1,6 +1,6 @@
 pkgbase = bioma-shell
 	pkgdesc = Desktop shell for niri, Hyprland, Umbriel and Stroma: living surfaces rather than a bar
-	pkgver = 1.0.0beta93
+	pkgver = 1.0.0beta94
 	pkgrel = 1
 	url = https://github.com/AkusenArcade/Bioma
 	install = bioma-shell.install
@@ -72,7 +72,7 @@ pkgbase = bioma-shell
 	optdepends = wl-screenrec: screen recording in the capture cell (AUR)
 	options = !lto
 	backup = etc/xdg/autostart/bioma.desktop
-	source = bioma-shell-1.0.0beta93.tar.gz::https://github.com/AkusenArcade/Bioma/archive/refs/tags/v1.0.0-beta.93.tar.gz
-	sha256sums = 21ad7c0282fcf5a4401ca55821629e9f19f6fca472fb854e9e659f443b4bccef
+	source = bioma-shell-1.0.0beta94.tar.gz::https://github.com/AkusenArcade/Bioma/archive/refs/tags/v1.0.0-beta.94.tar.gz
+	sha256sums = fb94db7439083cfdf5d1c18b1f5bc57364fbe19548f3625aa2af802aa56de916
 
 pkgname = bioma-shell
