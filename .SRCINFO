@@ -1,6 +1,6 @@
 pkgbase = zedsecure-bin
 	pkgdesc = ZedSecure VPN client
-	pkgver = 3.2.0
+	pkgver = 3.3.0
 	pkgrel = 1
 	url = https://github.com/CluvexStudio/ZedSecure
 	arch = x86_64
@@ -27,13 +27,13 @@ pkgbase = zedsecure-bin
 	depends = libmd
 	depends = zlib
 	depends = xdg-utils
-	noextract = zedsecure-bin-3.2.0-amd64.deb
-	noextract = zedsecure-bin-3.2.0-arm64.deb
+	noextract = zedsecure-bin-3.3.0-amd64.deb
+	noextract = zedsecure-bin-3.3.0-arm64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = zedsecure-bin-3.2.0-amd64.deb::https://github.com/CluvexStudio/ZedSecure/releases/download/v3.2.0/ZedSecure-3.2.0-amd64.deb
-	sha256sums_x86_64 = c3b7e97072866cb0d4d96075fd25c50c0cbb250ee0d92b504f6609e4497fdc20
-	source_aarch64 = zedsecure-bin-3.2.0-arm64.deb::https://github.com/CluvexStudio/ZedSecure/releases/download/v3.2.0/ZedSecure-3.2.0-arm64.deb
-	sha256sums_aarch64 = e2860fe5fdb38c7bec522ca8c12d7b86a67f2fe890fda04aebd1765c3431f608
+	source_x86_64 = zedsecure-bin-3.3.0-amd64.deb::https://github.com/CluvexStudio/ZedSecure/releases/download/v3.3.0/ZedSecure-3.3.0-amd64.deb
+	sha256sums_x86_64 = 1220c90b0405d4763b2e569258a35d2518c39123888d6351727f7be29e1f54cb
+	source_aarch64 = zedsecure-bin-3.3.0-arm64.deb::https://github.com/CluvexStudio/ZedSecure/releases/download/v3.3.0/ZedSecure-3.3.0-arm64.deb
+	sha256sums_aarch64 = 0adaa5ba2723fb6baaac7340f7fb537041eb1f603e4bf82576966257ddead256
 
 pkgname = zedsecure-bin
