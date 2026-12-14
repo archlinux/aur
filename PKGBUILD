@@ -3,7 +3,7 @@
 # Contributor: William Brown <glowinthedarkcia at horsefucker dot org>
 
 pkgname=ftb-app-bin
-pkgver=1.30.1
+pkgver=1.30.3
 pkgrel=1
 epoch=
 pkgdesc="A new Modpack launcher for FTB and Curse modpacks."
@@ -26,8 +26,8 @@ changelog=
 source_x86_64=("https://piston.feed-the-beast.com/app/ftb-app-linux-${pkgver}-amd64.deb")
 source_aarch64=("https://piston.feed-the-beast.com/app/ftb-app-linux-${pkgver}-arm64.deb")
 noextract=()
-sha256sums_x86_64=('c70cafe1ec70381344bba1e4847932d46903166e6e48939adb9df4a1bbed0f1e')
-sha256sums_aarch64=('c643761fb559d4403422b3dbf6401fd4d11151e45103d80dc6053b1b8a6a4298')
+sha256sums_x86_64=('166af2f169ea1ed324a173a255850e3f14e503e6d7d37ab8f1918b94055bba70')
+sha256sums_aarch64=('0e8bf713720ef0a7a809f8ce416d9a1cccf31979c103762467016fb9a0e7dbf1')
 validpgpkeys=()
 
 package() {
