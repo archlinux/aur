@@ -1,7 +1,7 @@
 pkgbase = zen-browser-twilight-bin
 	pkgdesc = Zen Browser (Twilight Build) - Performance oriented Firefox-based web browser
 	pkgver = 1.27t.20261213
-	pkgrel = 1
+	pkgrel = 2
 	url = https://zen-browser.app/
 	install = zen-browser-twilight-bin.install
 	arch = x86_64
@@ -33,9 +33,9 @@ pkgbase = zen-browser-twilight-bin
 	b2sums = bc733dba0aad89145425cf6e82a22379c1115b736f0938203e80d7e78f3e0f4c6a4c6abab0ceb36d5eecb009163b77d0b8f2145ffcf6b985a8f142f6fabaec6d
 	b2sums = f75e803fa9da53ab9c263cc357f388de87137393fac90e86dfb528029de1434d887c2c25050ea167fbe9959d2eec11f81c85f28010126bd0c46884b59bb6ae41
 	b2sums = f83302f32649f214d97f2cadf41d353d7d76fc3b50b6dabc6e25256dc52b7a98aed024a14a88966d0a4f18ee5546ad8f45b4de626aa6ed38c9f8e7a99ef151c3
-	source_x86_64 = zen.linux-x86_64-1.27t.20261213-1.tar.xz::https://github.com/zen-browser/desktop/releases/download/twilight-1/zen.linux-x86_64.tar.xz
-	b2sums_x86_64 = 59e519a2bb3804a1a4ca960813342640fe5f12538160b90fde0d4bba67deeddeef552dd2c2d71e896e3ad033ed86ce28c6d79248309bd7748da4705ee7efcfa1
-	source_aarch64 = zen.linux-aarch64-1.27t.20261213-1.tar.xz::https://github.com/zen-browser/desktop/releases/download/twilight-1/zen.linux-aarch64.tar.xz
-	b2sums_aarch64 = 99653656ff0d3e03c42ef5f0a97acd6faef124542aa4dbdaabe410de9c494bc63bc3ee5c9d9bd092ac4d0d574a225e4882e4cb9c4016ed1ba23e9ccbaed59759
+	source_x86_64 = zen.linux-x86_64-1.27t.20261213-2.tar.xz::https://github.com/zen-browser/desktop/releases/download/twilight-1/zen.linux-x86_64.tar.xz
+	b2sums_x86_64 = d6d5f21091d9ecc0a88bc49e5f6dcd4a2c3f92a25986f119e2e588bd14b6750cf0bf2bc6bb50f8a5f70d859edf39b91dedb834f23400de4752a48091c575044f
+	source_aarch64 = zen.linux-aarch64-1.27t.20261213-2.tar.xz::https://github.com/zen-browser/desktop/releases/download/twilight-1/zen.linux-aarch64.tar.xz
+	b2sums_aarch64 = a50f922a45c9b04519889b9c6bbd91071c10ef01662aab3131456a7b8cda687c6059c0307235405e99850e86dcdbf2461769d84f73b653cf26190bf40fb6b9e5
 
 pkgname = zen-browser-twilight-bin
