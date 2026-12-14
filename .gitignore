@@ -1,7 +1,6 @@
 /src/
 /pkg/
 
-/*.pkg.tar.*
-/*.src.tar.*
+/*.tar*
 
 /dsh-*.tgz
