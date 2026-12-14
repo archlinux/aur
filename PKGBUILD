@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=orca-ide-bin
 _pkgname=Orca
-pkgver=1.4.309
+pkgver=1.4.310
 pkgrel=1
 pkgdesc="ADE for working with a fleet of parallel agents. Run any coding agent with your own subscription."
 arch=(
@@ -40,15 +40,15 @@ source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/downloa
 sha256sums=('ff1b611f80580d49f4b97e93a97b24eb050b0671b26b8afe16341fab699112f3'
             'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('1108f68f1152b53a69652fadd1590b2e890de507c9c03ba3192f067ada5cc8f8')
-sha256sums_x86_64=('62007ff0f139d74422ca12ca1e4c4ba72d8c7cbe3f28aa8faa89cf21420fc12b')
+sha256sums_aarch64=('7833ffa3a5c055efd22521f4e7709edfca6ff360c0c1fe23a980ac0d94dab555')
+sha256sums_x86_64=('15bb08cd96d0833697d865d4ed02ca0d1165d0fd393bda7b31c3034d9994071f')
 _get_app_dir() {
-	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
-		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
+	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
+		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
 }
 _check_electron_version() {
 	local _v
-	_v=$(strings "$(find "$(_get_app_dir)" -maxdepth 1 -type f -executable -printf '%s %p\n' | sort -nr | head -1 | cut -d' ' -f2-)" | grep -oP 'Electron/\K[0-9]+' | head -1)
+	_v=$(strings "$(find "${_app_dir}" -maxdepth 1 -type f -executable -printf '%s %p\n' | sort -nr | head -1 | cut -d' ' -f2-)" | grep -oP 'Electron/\K[0-9]+' | head -1)
 	if [[ -n "$_v" ]]; then _electronversion=$_v; else echo "Electron version: ${_electronversion} (detection failed, using default)"; return; fi
 	echo -e "Electron version: \033[1;32m${_electronversion}\033[0m"
 }
@@ -64,11 +64,11 @@ _install_icons() {
 		-type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
 }
 _delete_other_arch_files() {
-	local a r='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32' x; a="$(_get_app_dir)"
-	[[ -d $a/resources ]] && a+=/resources
+	local a r='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32' x;
+	[[ -d ${_app_dir}/resources ]] && a+=/resources
 	[[ ${CARCH:-} == aarch64 ]] && r+='|x64|amd64|x86_64' || r+='|arm64|aarch64|armv[67]l?'
 	x=".*/([^/]*[^[:alnum:]])?($r)([^[:alnum:]].*)?$"
-	find "$a" -mindepth 1 -regextype posix-extended \
+	find "${_app_dir}" -mindepth 1 -regextype posix-extended \
 		\( -ipath '*/orcad-template/targets/*' -o -ipath '*/resources/ripgrep/*' \
 		-o -ipath '*/assets/*' -o -ipath '*/icons/*' -o -ipath '*/locales/*' -o -ipath '*.appiconset*' -o -ipath '*.iconset*' \) -prune -o \
 		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "$x" \
@@ -76,11 +76,12 @@ _delete_other_arch_files() {
 }
 prepare() {
 	bsdtar -xf "${srcdir}"/data.tar.* -C "${srcdir}"
-	[[ -d "$(_get_app_dir)/resources/bin" ]] || {
+	_app_dir="$(_get_app_dir)"
+	[[ -d "${_app_dir}/resources/bin" ]] || {
 		echo "Cannot locate upstream resources/bin in ${srcdir}" >&2
 		return 1
 	}
-	local _cli="$(_get_app_dir)/resources/bin/${pkgname%-bin}"
+	local _cli="${_app_dir}/resources/bin/${pkgname%-bin}"
 	cat >"${_cli}" <<'SH'
 #!/usr/bin/env bash
 set -euo pipefail
@@ -102,6 +103,7 @@ SH
 	_delete_other_arch_files
 }
 package() {
+	_app_dir="$(_get_app_dir)"
 	_check_electron_version
 	depends+=("electron${_electronversion}")
 	sed -i -e "
@@ -110,7 +112,7 @@ package() {
 	" "${srcdir}/${pkgname%-bin}.sh"
 	install -Dm755 "${srcdir}/${pkgname%-bin}.sh" "${pkgdir}/usr/bin/${pkgname%-bin}"
 	install -Dm644 "${srcdir}/${pkgname%-bin}.js" -t "${pkgdir}/usr/lib/${pkgname%-bin}"
-	cp -a "$(_get_app_dir)/resources/." "${pkgdir}/usr/lib/${pkgname%-bin}/"
+	cp -a "${_app_dir}/resources/." "${pkgdir}/usr/lib/${pkgname%-bin}/"
 	_install_icons
 	install -Dm644 "${srcdir}/usr/share/applications/${pkgname%-bin}.desktop" -t "${pkgdir}/usr/share/applications"
 	install -Dm644 "${srcdir}/LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
