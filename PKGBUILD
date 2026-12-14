@@ -1,6 +1,6 @@
 # Maintainer: Will Handley <wh260@cam.ac.uk> (aur.archlinux.org/account/wjhandley)
 pkgname=enzyme
-pkgver=0.0.312
+pkgver=0.0.315
 pkgrel=1
 pkgdesc="High-performance automatic differentiation of LLVM and MLIR."
 arch=(x86_64)
@@ -17,9 +17,11 @@ backup=()
 options=()
 install=
 changelog=
-source=("https://github.com/EnzymeAD/Enzyme/archive/v${pkgver}.tar.gz")
+source=("$pkgname-$pkgver.tar.gz::https://github.com/EnzymeAD/Enzyme/archive/v${pkgver}.tar.gz"
+        "LICENSE-$pkgver::https://raw.githubusercontent.com/EnzymeAD/Enzyme/v${pkgver}/LICENSE")
 noextract=()
-sha256sums=('a7453c8f5312b2d661983983dc33f158242f3083e2cecbb8703000583b1d62a9')
+sha256sums=('67cf6718939dab8aedffdd966f0d0c3db06e68403ea8f92fe34c58356a357892'
+            'f2db94d30c9657f2556732f3e80973d49fc4d093eede0a54ffda88152296f695')
 
 build() {
     cmake -B build -S "Enzyme-$pkgver/enzyme" \
@@ -33,4 +35,5 @@ build() {
 
 package() {
     DESTDIR="$pkgdir" cmake --install build
+    install -Dm644 "LICENSE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
