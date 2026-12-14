@@ -2,7 +2,7 @@
 
 _name=e2b
 pkgname=python-$_name
-pkgver=2.67.1
+pkgver=2.68.0
 pkgrel=1
 pkgdesc='E2B SDK that give agents cloud environments.'
 arch=('any')
@@ -31,7 +31,7 @@ checkdepends=('python-pytest'
               'python-pytest-timeout')
 source=("$_name::git+$_repo.git#tag=@$_name/python-sdk@$pkgver"
         'connectrpc-0.13.patch')
-sha256sums=('25f2844bb0a7d1b958b9b33b6403fa93f66d43a92021c71a6435672a26754ccc'
+sha256sums=('be050a7ab82baae1e9a0e4ab92c7b7eee18c6a7baf1558a353d1c376de59305c'
             'e13b76328dca0ec2367fa5d5a09b126064d45fb7b79839e3dad0afdbb120c7eb')
 
 prepare() {
