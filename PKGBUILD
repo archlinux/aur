@@ -2,8 +2,8 @@
 # Contributor: Brian Thompson <brianrobt@pm.me>
 
 pkgname=alist
-pkgver=3.67.0
-_web_pkgver="$pkgver"
+pkgver=3.68.0
+_web_pkgver="3.67.0"
 pkgrel=1
 pkgdesc="File list program that supports multiple storage"
 arch=(x86_64 i686 arm armv6h armv7h aarch64 riscv64 loong64)
@@ -14,12 +14,12 @@ makedepends=(go)
 backup=(etc/alist/config.json)
 install=alist.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
-    "dist-$pkgver.tar.gz::${url}-web/releases/download/${_web_pkgver}/dist.tar.gz"
+    "dist-${_web_pkgver}.tar.gz::${url}-web/releases/download/${_web_pkgver}/dist.tar.gz"
     alist.service
     alist.tmpfiles
     alist.sysusers
     config.json)
-sha256sums=('8e878a02a9bf926c69a0f10129c43b0263b26f78040ca63e794865f50089af8e'
+sha256sums=('76903e509e7cad8a2ebcfde9ea287b8e1dd580b047afbd97cc01841983fd5e83'
             '79b51617f8adf2cd6eaa348918922103db9cc283238158edf1ddc75f0acaeb56'
             '5712b21aebf669fe9fb5d47dd685809d4d9670b1bb1d5e6fef962b9d11ba9d72'
             'c6b62c4a750ab921c2e8f965e4baeee28855c9a969b00eddd346670f2fdf12de'
