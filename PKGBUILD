@@ -2,7 +2,7 @@
 # Contributor: Christopher Arndt <aur -at- chrisarndt -dot- de>
 pkgname=pipdeptree
 pkgver=4.2.22
-pkgrel=1
+pkgrel=2
 pkgdesc="Command line utility to show dependency tree of Python packages"
 arch=('x86_64' 'aarch64')
 url="https://github.com/tox-dev/pipdeptree"
@@ -26,7 +26,7 @@ makedepends=(
   'python-setuptools'
   'python-setuptools-scm'
   'python-scikit-build-core'
-  'python-sbom'
+  'python-python-sbom'
   'python-wheel'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")

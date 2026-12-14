@@ -1,7 +1,7 @@
 pkgbase = pipdeptree
 	pkgdesc = Command line utility to show dependency tree of Python packages
 	pkgver = 4.2.22
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/tox-dev/pipdeptree
 	arch = x86_64
 	arch = aarch64
@@ -16,7 +16,7 @@ pkgbase = pipdeptree
 	makedepends = python-setuptools
 	makedepends = python-setuptools-scm
 	makedepends = python-scikit-build-core
-	makedepends = python-sbom
+	makedepends = python-python-sbom
 	makedepends = python-wheel
 	depends = glibc
 	depends = libgcc
