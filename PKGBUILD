@@ -1,5 +1,5 @@
 pkgname=usque
-pkgver=4.2.1
+pkgver=5.0.0
 pkgrel=1
 pkgdesc="Open-source reimplementation of the Cloudflare WARP client's MASQUE protocol."
 arch=('x86_64' 'armv7h' 'aarch64')
@@ -8,7 +8,7 @@ license=('MIT')
 depends=('glibc')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('cd0e9c89353915cb74a0877ab6fc68ee158adf8724ef9aab878a4d90edcb1d72')
+sha256sums=('9296749c988b17e72bf35412dad095bf628cadebbdf804c99958c40a2be27cd8')
 
 build() {
   cd "$pkgname-$pkgver"
