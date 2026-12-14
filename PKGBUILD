@@ -1,7 +1,7 @@
 # Maintainer: doudou <951028382@qq.com>
 
 pkgname=easycliproxyapi-bin
-pkgver=0.3.145
+pkgver=0.3.147
 pkgrel=1
 pkgdesc='Cross-platform GUI desktop management client for CLIProxyAPI (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -45,8 +45,8 @@ sha256sums=('609a5432ce3ded66168c2017b3ece1442215de5925d9c3eea33940915d448cfe'
             '6b46832343f2db8f6c1513fead0ff47a7a3ec539efcecdbc478cdd218be1222e'
             '93ef8519c69bb9d8a9ddab07156a832a11fefd89680cc5db638cd34adce44c9d'
             '6bd5d3c4fb6a34c0b83e91acd53a52fb8fd1ae9e19ba55b23788ec1dc52dbac7')
-sha256sums_x86_64=('7a87cdc51b3e96972d158b4294e56589cf4e6bc500822db4363d6965e69f5c2b')
-sha256sums_aarch64=('cb18c0501ccaee319ff75dd2c1f87275f3c6ec8067bc8c26d3aeafd11f4f5eb2')
+sha256sums_x86_64=('51f83f0b24019008ef1fe6232cccd904e179e9219984954d685e5d1a8af43b0d')
+sha256sums_aarch64=('c1262c9175618c610ee50e337436b6ed10aa0ab36241448c484b5ea0452243ff')
 
 _release_arch() {
   case "$CARCH" in
