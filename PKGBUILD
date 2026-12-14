@@ -6,7 +6,7 @@
 pkgname=fcitx5-ngosen
 # Ngó Sen numbers its own releases from 0.5.0; the epoch keeps them above the 3.5.10 builds.
 epoch=1
-pkgver=1.16.0
+pkgver=1.17.0
 pkgrel=1
 _tag=ngosen-$pkgver-$pkgrel
 pkgdesc="Ngó Sen, a Vietnamese input method for fcitx5"
@@ -25,7 +25,7 @@ makedepends=('cmake' 'extra-cmake-modules' 'rust' 'librsvg')
 options=('!debug')
 install=fcitx5-ngosen.install
 source=("$_tag.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('aaef140dbd20bca9671559847e18054f200a7a5d00029b8ab09780212cf7e87a')
+sha256sums=('f32233c9f45ff5d92027ab5d1867edcc48c5f6002d43a4ce27607213646ad279')
 
 build() {
     cmake -S "ngosen-$_tag" -B build \
