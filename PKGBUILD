@@ -1,9 +1,9 @@
 # Maintainer: YesPlayMusic contributors
 
 pkgname=yesplaymusic-axuanran-bin
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
-_releasever=0.1.7
+_releasever=0.1.8
 pkgdesc="XuMP - a third-party Netease Cloud Music player"
 arch=('x86_64')
 url="https://github.com/axuanran/xump"
@@ -31,7 +31,7 @@ source=(
     "XuMP-${_releasever}.pacman::${url}/releases/download/v${_releasever}/XuMP-${_releasever}.pacman"
     "LICENSE-${_releasever}::https://raw.githubusercontent.com/axuanran/xump/v${_releasever}/LICENSE"
 )
-sha256sums=('e9b6ca2ff7724d6944d661ad64936cd26acea741137baf9b7b7c2d42d81c3e94'
+sha256sums=('ea6f3e5fb9411c0bb1c53e2807bd241096ac344d50fef811c53a5790628c62bd'
             'c33378c6fd12e6d040cedd06dc0d1bedfca74fd66bc46cc2cf10cc10e0906be6')
 
 package() {
