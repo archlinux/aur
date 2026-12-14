@@ -8,9 +8,9 @@ arch=('any')
 url='https://www.fontshare.com/fonts/panchang'
 license=('custom:ITF-FFL')
 source=('Panchang_Complete.zip::https://api.fontshare.com/v2/fonts/download/panchang')
-sha256sums=('5fc712034edef36c68720199f841b305af9ad286de893ef0469fbb70dbb8737a')
-sha512sums=('2e5193fdd8a508be3e960b862c6a88a1c156d6d92e99f51fe27aeda0ad2e2804ac75b040ca81b6dea933d495278d6e5882d6f6a8a862af7f3f8ee9b0863fdd1f')
-b2sums=('0ef2ca6b9e7331a4468ea4d11de5645b82a83abc70c680a43dae8e3087cef47ea4783abfe51e5f7e58dd5bb1f6036818bc4d44ed6905b6116ad556b2c7123c9c')
+sha256sums=('41f42d14bd64025dc8ac0906a19cf47d5cb0ae151477bebe855761a958d623e8')
+sha512sums=('bbcf832c30d90e344622ece4e2f39947e97886c4f6d3f14ec6f3ad618947d66bf5d6cf19ad7a68bbcd1fa73f1f3d8d224194a061aa30adcf435719f12dec7761')
+b2sums=('de3a4f327e727f28e3c5551f9b8f478fed6f696ead6592a080537c31f6ac4da0bce0a2e9755bccab1af1cde95004661f52e4ba84f60d9daab1c93c6fd01ee386')
 
 package() {
   install -Dm644 "${srcdir}/Panchang_Complete/Fonts/TTF/Panchang-Variable.ttf" \
