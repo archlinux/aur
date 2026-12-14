@@ -1,6 +1,6 @@
 # Maintainer: Dmitriy Geels <dmitriy dot geels at gmail dot com>
 pkgname=rust-anything
-pkgver=5.3.1
+pkgver=6.0.0
 pkgrel=1
 pkgdesc='Incrementally port applications to Rust and verify them against recorded behavior'
 arch=('x86_64' 'aarch64')
@@ -26,9 +26,10 @@ optdepends=(
   'rust-wasm: provide the wasm32-unknown-unknown target for the Arch Rust toolchain'
   'wasm-bindgen: build WebAssembly bindings with the exact version from Cargo.lock'
   'android-tools: provide adb for Android on-device recording and diffing'
+  'git: include repository commit hashes in audit log entries'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e1aa01b2c974900cb5febb47357f7e6a76c2af5b31630ae9926fd580c5865ade')
+sha256sums=('3713ca50c83950478e3cb3dbf0022f9e918894599448ae654192f6dce88cc811')
 
 prepare() {
   cd "$pkgname-$pkgver"
