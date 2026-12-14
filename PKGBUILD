@@ -15,7 +15,7 @@ pkgname=dotnet-build-deps-$_dotnetver-bin
 # source-built SDK: the runtime version and the SDK's feature band and patch, which the packages build
 # with (their _dotnet_sdk). The SDK is pinned to exactly that release, so the version provided is the
 # one installed.
-pkgver=11.0.0.sdk100
+pkgver=11.0.1.sdk101
 pkgrel=1
 pkgdesc="Build dependencies of the .NET $_dotnetver packages from Microsoft's build of .NET and nuget.org (meta package)"
 arch=(x86_64 aarch64)
