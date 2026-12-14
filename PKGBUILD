@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=singleCellTK
-_pkgver=2.16.1
+_pkgver=2.24.0
 pkgname=r-${_pkgname,,}
-pkgver=2.16.1
+pkgver=2.24.0
 pkgrel=1
 pkgdesc='Comprehensive and Interactive Analysis of Single Cell RNA-Seq Data'
 arch=('any')
@@ -25,6 +25,7 @@ depends=(
   r-complexheatmap
   r-cowplot
   r-data.table
+  r-decontx
   r-delayedarray
   r-delayedmatrixstats
   r-deseq2
@@ -45,6 +46,7 @@ depends=(
   r-gsva
   r-gsvadata
   r-igraph
+  r-lifecycle
   r-limma
   r-magrittr
   r-mast
@@ -77,10 +79,12 @@ depends=(
   r-singlecellexperiment
   r-singler
   r-soupx
+  r-stringr
   r-summarizedexperiment
   r-sva
   r-tenxpbmcdata
   r-tibble
+  r-tidyr
   r-trajectoryutils
   r-tscan
   r-tximport
@@ -98,20 +102,21 @@ optdepends=(
   r-kableextra
   r-knitr
   r-lintr
+  r-optparse
   r-org.mm.eg.db
   r-rcolorbrewer
   r-rsubread
+  r-seuratobject
   r-shinybs
   r-shinyfiles
   r-shinyjqui
   r-shinythemes
   r-shinywidgets
   r-spelling
-  r-stringr
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('cde1ac98a02e8e0bdaeaad9efec0b4d2a76221a7f7580316344db41079a97619')
+sha256sums=('c164e03d8df9a96efcfe3f4b3c0daf4eaeacac74df0b7517499ecf188f8de0f7')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
