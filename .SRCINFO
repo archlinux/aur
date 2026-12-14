@@ -1,6 +1,6 @@
 pkgbase = codex-x-bin
 	pkgdesc = OpenAI Codex 桌面端/CLI 的可视化管理工具，具有 Provider/API 切换、会话同步、提示词注入、Skills/MCP 管理、TOML 配置可视化
-	pkgver = 0.3.35
+	pkgver = 0.3.36
 	pkgrel = 1
 	url = https://github.com/yynxxxxx/Codex-X
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = codex-x-bin
 	depends = hicolor-icon-theme
 	provides = codex-x
 	conflicts = codex-x
-	source = codex-x-bin-0.3.35.deb::https://github.com/yynxxxxx/Codex-X/releases/download/v0.3.35/Codex-X-0.3.35-linux-x64.deb
-	source = LICENSE::https://github.com/yynxxxxx/Codex-X/raw/v0.3.35/LICENSE
-	sha256sums = 7046d565c44dcb75b1624d410cf7ecc7f290be2fc345158348617092318bd09c
+	source = codex-x-bin-0.3.36.deb::https://github.com/yynxxxxx/Codex-X/releases/download/v0.3.36/Codex-X-0.3.36-linux-x64.deb
+	source = LICENSE::https://github.com/yynxxxxx/Codex-X/raw/v0.3.36/LICENSE
+	sha256sums = bd71fad5fb4f8a0850bed19665d4aedfd8e0c9517715f3b37de7ea77fcf6a3db
 	sha256sums = 7003c0131cc654fc3aae1633fcd0c2ee53d75b945b25d9dbd7070f9abe6b3c0c
 
 pkgname = codex-x-bin
