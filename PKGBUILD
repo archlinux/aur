@@ -1,7 +1,7 @@
 # Maintainer: SysAdm <sysadm.archlinux@proton.me>
 # Contributor: Asuka Minato
 pkgname=caido-desktop
-pkgver=0.60.0
+pkgver=0.60.1
 pkgrel=1
 pkgdesc="A lightweight web security auditing toolkit."
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('private')
 depends=(glibc gcc-libs)
 provides=(caido)
 source=("https://caido.download/releases/v${pkgver}/caido-desktop-v${pkgver}-linux-x86_64.AppImage")
-sha256sums=('4a86424e1e583ddb00bc49230a49f3ec0081df82e9082086c475c813dc75aed3')
+sha256sums=('7422d5a8fe15908ec73e8c8427083864914177d18a7ee4a30d5fc0456b3d0ea3')
 
 prepare() {
 	chmod +x *.AppImage
