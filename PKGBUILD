@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=skykeep
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Native iCloud apps: Notes, Reminders, Calendar, Contacts, Drive and Photos, offline and in sync"
 arch=('x86_64')
@@ -17,12 +17,13 @@ depends=('cairo' 'dbus' 'gdk-pixbuf2' 'glib2' 'glibc' 'gst-libav'
 makedepends=('rust' 'nodejs' 'npm' 'pkgconf')
 # The keyring is spoken to over D-Bus, so it needs a Secret Service, not libsecret.
 optdepends=('org.freedesktop.secrets: stay signed in'
-            'fuse3: iCloud Drive and Photos as folders in the file manager')
+            'fuse3: iCloud Drive and Photos as folders in the file manager'
+            'nautilus-python: Send to iPhone in the GNOME Files menu')
 # !lto: makepkg's -flto=auto turns the C and assembly in ring and sqlite into
 # bitcode that links to nothing. !debug: the release profile strips symbols.
 options=('!lto' '!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('614ae1a0f69161906bbad0c102bc894d1860dc73de569cae249028d5d063a378')
+sha256sums=('baa72d0c74feae61dd2bf246a39e98b22f5ac66f95657d4af385b5f0791432e5')
 
 prepare() {
   cd "Skykeep-${pkgver}"
@@ -44,38 +45,8 @@ build() {
 
 package() {
   cd "Skykeep-${pkgver}"
-  local _id=io.github.yashwanthkamireddi.Skykeep size
 
-  # The same files as upstream's packaging/arch/PKGBUILD, with the launcher
-  # named after the app ID.
-  install -Dm755 target/release/quince-app "$pkgdir/usr/bin/skykeep"
-
-  sed -e 's/{{name}}/Skykeep/' \
-      -e 's/{{comment}}/Your iCloud, on this computer/' \
-      -e 's/{{exec}}/skykeep/g' \
-      -e "s/{{icon}}/$_id/" \
-      -e 's/{{categories}}/Office;Calendar;ContactManagement;/' \
-      "packaging/$_id.desktop.in" > "$srcdir/$_id.desktop"
-  install -Dm644 "$srcdir/$_id.desktop" -t "$pkgdir/usr/share/applications"
-  install -Dm644 packaging/apps/*.desktop -t "$pkgdir/usr/share/applications"
-
-  sed "s|>Skykeep.desktop<|>$_id.desktop<|" "packaging/$_id.metainfo.xml" \
-    > "$srcdir/$_id.metainfo.xml"
-  install -Dm644 "$srcdir/$_id.metainfo.xml" -t "$pkgdir/usr/share/metainfo"
-
-  for size in 16x16:16x16 24x24:24x24 32x32:32x32 48x48:48x48 64x64:64x64 \
-              128x128:128x128 256x256:128x128@2x 512x512:icon; do
-    install -Dm644 "src-tauri/icons/${size#*:}.png" \
-      "$pkgdir/usr/share/icons/hicolor/${size%%:*}/apps/$_id.png"
-  done
-
-  # search results in GNOME Shell and KRunner
-  sed "s|^DesktopId=Skykeep.desktop$|DesktopId=$_id.desktop|" \
-    "packaging/$_id.search-provider.ini" > "$srcdir/$_id.search-provider.ini"
-  install -Dm644 "$srcdir/$_id.search-provider.ini" \
-    -t "$pkgdir/usr/share/gnome-shell/search-providers"
-  install -Dm644 "packaging/$_id.SearchProvider.service" \
-    -t "$pkgdir/usr/share/dbus-1/services"
-  install -Dm644 "packaging/$_id.krunner.desktop" \
-    -t "$pkgdir/usr/share/krunner/dbusplugins"
+  # Upstream's install target: the program, launchers, icons, metainfo,
+  # search providers and file manager menus. Its default BIN is target/release.
+  make -C packaging/linux install DESTDIR="$pkgdir" PREFIX=/usr
 }

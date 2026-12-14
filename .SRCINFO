@@ -1,6 +1,6 @@
 pkgbase = skykeep
 	pkgdesc = Native iCloud apps: Notes, Reminders, Calendar, Contacts, Drive and Photos, offline and in sync
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/YashwanthKamireddi/Skykeep
 	arch = x86_64
@@ -29,7 +29,7 @@ pkgbase = skykeep
 	optdepends = fuse3: iCloud Drive and Photos as folders in the file manager
 	options = !lto
 	options = !debug
-	source = skykeep-0.2.0.tar.gz::https://github.com/YashwanthKamireddi/Skykeep/archive/refs/tags/v0.2.0.tar.gz
-	sha256sums = 614ae1a0f69161906bbad0c102bc894d1860dc73de569cae249028d5d063a378
+	source = skykeep-0.2.1.tar.gz::https://github.com/YashwanthKamireddi/Skykeep/archive/refs/tags/v0.2.1.tar.gz
+	sha256sums = baa72d0c74feae61dd2bf246a39e98b22f5ac66f95657d4af385b5f0791432e5
 
 pkgname = skykeep
