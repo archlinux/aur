@@ -2,20 +2,20 @@
 # Maintainer: bnema <b at bnema dot dev>
 
 pkgname='vev-bin'
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc='Terminal multiplexer with a per-user daemon, server-side rendering, and minimal socket/SSH diffs'
 url='https://git.bnema.dev/vev'
 arch=('aarch64' 'x86_64')
 license=('MIT')
 provides=('vev')
-conflicts=('vev')
+conflicts=('vev' 'vev-git')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://git.bnema.dev/vev/releases/download/v${pkgver}/vev_linux_arm64.tar.gz")
-sha256sums_aarch64=('8b14ded012c084938e488c7a295ea459a58b40c860aeedee352872b2b29148ad')
+sha256sums_aarch64=('45cb47c4d7c9e5a434f1970870d93e294493c59408aebce57c5c61a202cb4f84')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://git.bnema.dev/vev/releases/download/v${pkgver}/vev_linux_x86_64.tar.gz")
-sha256sums_x86_64=('d030277199f21c865d7f262cefe5d26c32fd19ca1b1947e1f70e712d1ec56250')
+sha256sums_x86_64=('76e9a6fac9e47c3e84a144505a78a9e6cac44e355d764ffb0a0395457f09cad4')
 
 package() {
   install -Dm755 "./vev" "${pkgdir}/usr/bin/vev"
