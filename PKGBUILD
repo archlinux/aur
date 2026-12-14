@@ -1,5 +1,5 @@
 pkgname=mrrss-appimage
-pkgver=1.4.3
+pkgver=1.4.4
 pkgrel=1
 pkgdesc='一个现代化、跨平台且免费的 AI RSS 阅读器.'
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('fuse2' 'hicolor-icon-theme' 'zlib' 'webkitgtk-6.0')
 source=(
   "https://github.com/WCY-dt/MrRSS/releases/download/v${pkgver}/MrRSS-${pkgver}-linux-amd64.AppImage"
 )
-sha512sums=('2cd61c656d4bd3217407bb757fdb96fc1aa761ecaae8281fa6d914f37808479ef62194ea0e84c0929ce952ff67a626822c8388bb66bc36b0658f9b3d92a8c6e2')
+sha512sums=('bacca0d01f1bbe4da8419b21edbe9e92337ff7447de48958ac20552d5367bd9aad7913eebb9cb621c4c2c5d8b17726deacd539fca4cafbc61609ffe3eefde117')
 
 _installdir=/opt/mrrss
 
