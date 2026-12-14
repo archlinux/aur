@@ -1,16 +1,17 @@
 pkgbase = go-music-dl-bin
 	pkgdesc = 一个基于 Go 语言的全网音乐搜索与下载工具。支持 CLI 命令行与 Web 服务双模式，内置网易云、QQ、酷狗、Bilibili、汽水音乐等 10+ 个主流平台，支持多源并发搜索与无损音质解析.
-	pkgver = 1.1.9
+	pkgver = 1.1.10
 	pkgrel = 1
 	url = https://music.zkkp.nyc.mn/
 	arch = x86_64
 	license = AGPL-3.0-only
+	makedepends = imagemagick
 	depends = gtk3
 	depends = webkit2gtk-4.1
 	depends = ffmpeg
-	provides = go-music-dl=1.1.9
+	provides = go-music-dl=1.1.10
 	conflicts = go-music-dl
-	source = go-music-dl-1.1.9.deb::https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.9/music-dl-desktop-go-linux-amd64.deb
-	sha256sums = 57d1e4023ac1e160f3bd2ebbb178415a8c7ad03335fd473da47828819756831a
+	source = go-music-dl-1.1.10.deb::https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.10/music-dl-desktop-go-linux-amd64.deb
+	sha256sums = ddac9f68ce58c356f0664c0407b762733530ee474340714d6d7e3d3824d46f36
 
 pkgname = go-music-dl-bin
