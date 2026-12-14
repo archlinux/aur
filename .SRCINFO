@@ -1,6 +1,6 @@
 pkgbase = arch-sense
 	pkgdesc = Terminal control center for Acer Predator & Nitro laptops on Linux: thermals, fans, battery and keyboard RGB
-	pkgver = 2.0.3
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/CPT-Dawn/Arch-Sense
 	install = arch-sense.install
@@ -12,15 +12,15 @@ pkgbase = arch-sense
 	depends = gcc-libs
 	depends = glibc
 	optdepends = nvidia-utils: GPU temperature via nvidia-smi when hwmon has no GPU sensor
-	source = arch-sense-2.0.3.tar.gz::https://github.com/CPT-Dawn/Arch-Sense/archive/v2.0.3.tar.gz
+	source = arch-sense-2.1.0.tar.gz::https://github.com/CPT-Dawn/Arch-Sense/archive/v2.1.0.tar.gz
 	source = arch-sense.service
 	source = arch-sense.sysusers
 	source = arch-sense.tmpfiles
 	source = 71-arch-sense.rules
-	sha256sums = 18c53d7632e8d7b1336a7b71bc39be23f36c0e90f0cca4f652f46d0dc5f03f8b
+	sha256sums = fad2a044d4d04953e402803637d3997b2dd5c67c3c05163fc4dedc5f7ee35e7a
 	sha256sums = c14e3915fb71c2909e30217439ca9a2a2b275c787ccc9fefbdc1e4471c4eb1d7
 	sha256sums = fda5d014e6980d2ae73a42366182fb46337022c0588a6e81c7635651673c6d67
 	sha256sums = 3bb028afeba660ee71b8510a05ef848d2700597b6083873578488fe9742cf3c1
-	sha256sums = 6552f52d9ffdd527f968e008fae47342d95309f868296f8190a43cb939ae7e74
+	sha256sums = c64aa91d5e7edecd6a7cf7f0152c49539a3d953b11b3a7b47566dbcf887b4d44
 
 pkgname = arch-sense

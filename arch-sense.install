@@ -17,6 +17,8 @@ _arch_sense_apply_rules() {
   udevadm trigger --action=change --subsystem-match=platform --sysname-match=acer-wmi >/dev/null 2>&1 || true
   udevadm trigger --action=change --subsystem-match=platform-profile >/dev/null 2>&1 || true
   udevadm trigger --action=change --subsystem-match=usb --attr-match=idVendor=04f2 --attr-match=idProduct=0117 >/dev/null 2>&1 || true
+  # hidraw nodes carry no USB IDs of their own; the rule matches them through their parents.
+  udevadm trigger --action=change --subsystem-match=hidraw >/dev/null 2>&1 || true
 }
 
 _arch_sense_v1_leftovers() {

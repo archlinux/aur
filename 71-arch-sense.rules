@@ -6,6 +6,8 @@
 #   - change Linuwu-Sense controls (fans, battery, USB charging, lighting, ...)
 #   - set the Thermal Profile
 #   - send lighting reports to the PH16-71-family USB keyboard (Chicony 04f2:0117)
+#   - send lighting feature reports to the PH16-72 keyboard (Jing-Mold 05af:666a),
+#     without being able to read from it
 #
 # Named 71-, not 70-, so a leftover v1 file at /etc/udev/rules.d/70-arch-sense.rules
 # cannot shadow it.
@@ -57,5 +59,12 @@ SUBSYSTEM=="platform-profile", ATTR{name}=="acer-wmi", TEST=="/sys/firmware/acpi
 # The usbfs node lighting reports are sent through. 0664 is udev's default for USB
 # devices plus group write.
 SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="04f2", ATTR{idProduct}=="0117", GROUP="arch-sense", MODE="0664"
+
+# --- Sunrex USB keyboard (experimental) ----------------------------------------
+# The hidraw nodes of the Jing-Mold 05af:666a. Lighting goes to the one on the
+# vendor Usage Page 0xFF02, but udev can't tell the nodes apart, and one of them
+# carries keystrokes. So the group gets write without read (0620): enough for
+# feature reports, not enough to read what is typed.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="05af", ATTRS{idProduct}=="666a", GROUP="arch-sense", MODE="0620"
 
 LABEL="arch_sense_end"
