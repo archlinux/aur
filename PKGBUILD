@@ -18,7 +18,7 @@
 pkgname=unsloth-llama.cpp-rocm-bin
 pkgver=b13171.mix.fb9792b
 _commit='b13171-mix-fb9792b'
-pkgrel=6
+pkgrel=8
 # namcap sources the PKGBUILD under `bash -r`, where exec'ing by path, PATH
 # lookups and redirections are unavailable; skip detection there so it can
 # still lint the metadata. Real makepkg (host and chroot) is unrestricted.
@@ -106,6 +106,34 @@ package() {
   install -m644 "$srcdir/convert_hf_to_gguf.py" "$_dest/convert_hf_to_gguf.py"
   install -m644 "$srcdir/convert_lora_to_gguf.py" "$_dest/convert_lora_to_gguf.py"
   ln -s convert_hf_to_gguf.py "$_dest/convert-hf-to-gguf.py"
+
+  # Unsloth Studio prefers the UNSLOTH_PREBUILT_INFO.json marker's release_tag
+  # for the version display (e.g. "b13171-mix-fb9792b"); without a marker it
+  # falls back to `llama-server --version`, which reports only "b13171" and
+  # drops the -mix-<sha> suffix that identifies the actual build. Write a
+  # minimal marker with the full release identity derived from $_commit so the
+  # Engine list shows the exact installed build. No ".unsloth-studio-owned"
+  # marker and update checks stay disabled (see unsloth-studio.env), so Studio
+  # never self-updates over AUR-managed files.
+  python - "$_dest" "$_commit" <<'PY'
+import json, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+full = sys.argv[2]                       # e.g. b13171-mix-fb9792b
+base = full.split("-mix-", 1)[0]         # e.g. b13171
+marker = {
+    "requested_tag": "latest",
+    "tag": base,
+    "release_tag": full,
+    "published_repo": "unslothai/llama.cpp",
+    "backend": "rocm",
+    "backend_request": "auto",
+    "source": "aur",
+}
+(root / "UNSLOTH_PREBUILT_INFO.json").write_text(
+    json.dumps(marker, indent=2), encoding="utf-8"
+)
+PY
+
   install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -dm755 "$pkgdir/usr/share/doc/$pkgname"
   cat > "$pkgdir/usr/share/doc/$pkgname/NOTE" <<'EOF'
