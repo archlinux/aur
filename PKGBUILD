@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=voicenux-bin
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc="VoiceMod for Linux. Real-time voice changer and soundboard for PipeWire (upstream binary)"
 arch=('x86_64')
@@ -19,7 +19,7 @@ options=('!strip' '!debug')
 # licence is not in it and comes from the tag.
 source=("${pkgname}-${pkgver}.tar.zst::https://github.com/voicenux/voicenux/releases/download/v${pkgver}/voicenux-${pkgver}-arch-x86_64.tar.zst"
         "LICENSE.emoji-${pkgver}::https://raw.githubusercontent.com/voicenux/voicenux/v${pkgver}/data/icons/LICENSE")
-sha256sums=('555e49512fe6ed2a41864115303d5738bdb2d48281f82e3c20c6d140453aeed5' 'a4cf5895899b9910cf9ffaaf35fb8592f2808acf5b4cebe42164eadc5aa26910')
+sha256sums=('6b5800f3c524a9f81d2170b9fbbf5503d9b8366bdf6cf126443a5f58cfbe5f3a' 'a4cf5895899b9910cf9ffaaf35fb8592f2808acf5b4cebe42164eadc5aa26910')
 
 package() {
   cp -a "voicenux-${pkgver}-arch-x86_64/usr" "$pkgdir/"
