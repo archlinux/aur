@@ -11,7 +11,7 @@
 #   https://downloads.cursor.com/production/<commit>/linux/x64/deb/amd64/deb/cursor_<version>_amd64.deb
 
 pkgname=grok-cursor-bin
-pkgver=3.34.14
+pkgver=3.34.23
 pkgrel=1
 pkgdesc='The AI Code Editor'
 arch=('x86_64')
@@ -41,13 +41,13 @@ optdepends=(
 provides=('cursor')
 conflicts=('cursor-bin' 'cursor-nightly-bin' 'cursor-early-access-bin' 'cursor-ide-bin')
 options=('!strip' '!debug')
-_commit=7150af14776f93fecc5aa6e07b0ad37930f6e921
+_commit=33714e40ca193af7d35bce37ea8f21bc8f26ec32
 source=(
     "cursor_${pkgver}_amd64.deb::https://downloads.cursor.com/production/${_commit}/linux/x64/deb/amd64/deb/cursor_${pkgver}_amd64.deb"
     cursor.sh
 )
 sha256sums=(
-    'bf71b413cd5ac66c137f209b07a4aecf2d5582af6f20c6e0c0fc2ffaa2249397'
+    '43583475e03863b79b04d7ca89c2c7858f0905fd5fcbfdb715a3ede728ba377f'
     '10c7832e987799a01a595290094a8a708b53fb0556bd71399ee4ccb72e1de850'
 )
 noextract=("cursor_${pkgver}_amd64.deb")

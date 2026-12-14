@@ -1,6 +1,6 @@
 pkgbase = grok-cursor-bin
 	pkgdesc = The AI Code Editor
-	pkgver = 3.34.14
+	pkgver = 3.34.23
 	pkgrel = 1
 	url = https://cursor.com
 	arch = x86_64
@@ -27,12 +27,12 @@ pkgbase = grok-cursor-bin
 	conflicts = cursor-nightly-bin
 	conflicts = cursor-early-access-bin
 	conflicts = cursor-ide-bin
-	noextract = cursor_3.34.14_amd64.deb
+	noextract = cursor_3.34.23_amd64.deb
 	options = !strip
 	options = !debug
-	source = cursor_3.34.14_amd64.deb::https://downloads.cursor.com/production/7150af14776f93fecc5aa6e07b0ad37930f6e921/linux/x64/deb/amd64/deb/cursor_3.34.14_amd64.deb
+	source = cursor_3.34.23_amd64.deb::https://downloads.cursor.com/production/33714e40ca193af7d35bce37ea8f21bc8f26ec32/linux/x64/deb/amd64/deb/cursor_3.34.23_amd64.deb
 	source = cursor.sh
-	sha256sums = bf71b413cd5ac66c137f209b07a4aecf2d5582af6f20c6e0c0fc2ffaa2249397
+	sha256sums = 43583475e03863b79b04d7ca89c2c7858f0905fd5fcbfdb715a3ede728ba377f
 	sha256sums = 10c7832e987799a01a595290094a8a708b53fb0556bd71399ee4ccb72e1de850
 
 pkgname = grok-cursor-bin
