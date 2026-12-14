@@ -1,6 +1,6 @@
 pkgbase = muxin-bin
 	pkgdesc = All your machines in one app, for you and your AI agents
-	pkgver = 0.20.3
+	pkgver = 0.20.4
 	pkgrel = 1
 	url = https://muxin.dev
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = muxin-bin
 	conflicts = muxin
 	options = !strip
 	options = !debug
-	source_x86_64 = Muxin-0.20.3-linux-x86_64.tar.gz::https://github.com/LumaryLabsLLC/muxin/releases/download/v0.20.3/Muxin-0.20.3-linux-x86_64.tar.gz
-	sha256sums_x86_64 = f899c9f28b1dc2ae38c21ada6af08eb16e2f0867b63a8f3f1db73ca417dd1ade
-	source_aarch64 = Muxin-0.20.3-linux-aarch64.tar.gz::https://github.com/LumaryLabsLLC/muxin/releases/download/v0.20.3/Muxin-0.20.3-linux-aarch64.tar.gz
-	sha256sums_aarch64 = e3b0b15aa8b0258ed6a1289be94302525523538dd0d78a227c1407c11a645bb2
+	source_x86_64 = Muxin-0.20.4-linux-x86_64.tar.gz::https://github.com/LumaryLabsLLC/muxin/releases/download/v0.20.4/Muxin-0.20.4-linux-x86_64.tar.gz
+	sha256sums_x86_64 = b7af61808eaf7ea26d59784fcfb08c76330020cd0c70787e38e46a2fdc64e94a
+	source_aarch64 = Muxin-0.20.4-linux-aarch64.tar.gz::https://github.com/LumaryLabsLLC/muxin/releases/download/v0.20.4/Muxin-0.20.4-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 5facaf01ede6ce45a8f825619d3c00b35d4e0959be814bd9177ca6016f737b76
 
 pkgname = muxin-bin
