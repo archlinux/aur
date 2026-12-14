@@ -5,12 +5,12 @@
 
 pkgname=ucommon
 pkgver=7.0.1
-pkgrel=3
+pkgrel=4
 pkgdesc='A class framework that was specifically designed for telephony applications'
 arch=('i686' 'x86_64' 'aarch64')
 url='https://www.gnu.org/software/commoncpp/'
 license=('LGPL-3.0-or-later')
-depends=('gcc-libs' 'openssl' 'bash')
+depends=('libgcc' 'openssl' 'bash')
 makedepends=('git' 'cmake')
 #source=("https://ftp.gnu.org/gnu/commoncpp/$pkgname-$pkgver.tar.gz"{,.sig})
 #source=("https://git.savannah.gnu.org/cgit/commoncpp.git/snapshot/commoncpp-$pkgver.tar.gz")
