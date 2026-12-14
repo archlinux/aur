@@ -1,5 +1,5 @@
 pkgname=snout-desktop-bin
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc="Native desktop workbench for Rime input method schemes, models, and themes"
 arch=('x86_64')
@@ -13,7 +13,7 @@ options=('!strip' '!debug')
 source=("snout-LICENSE-${pkgver}::https://raw.githubusercontent.com/ca-x/snout/v${pkgver}/LICENSE")
 source_x86_64=("${url}/releases/download/v${pkgver}/snout-desktop-v${pkgver}-linux-x86_64-gnu.tar.gz")
 sha256sums=('7a4b84bc50888e3562c2436ed6acbd6171d92b8e91861934a89b874eba76cfbb')
-sha256sums_x86_64=('27067f28b0f1abffd00d923ce8c0b89f4b6bb707e6c9fe1eb4128d7bf92a204d')
+sha256sums_x86_64=('818b2ced6c5f86cd304370c29ae1067da81422a0e1e97b52ccc539fb4b2f6612')
 
 package() {
   local release_dir="${srcdir}/snout-desktop-v${pkgver}-linux-${CARCH}-gnu"
