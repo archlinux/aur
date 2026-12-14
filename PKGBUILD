@@ -1,7 +1,7 @@
 # Maintainer: bromigOS <packages@bromigos.org>
 # The standalone CLI, Textual console, adapters, catalog and provisioning.
 pkgname=bromigos-lab
-pkgver=0.1.8
+pkgver=0.1.9
 pkgrel=1
 pkgdesc='Standalone homelab console, adapters, model catalog and reviewed provisioning'
 arch=('any')
@@ -32,9 +32,9 @@ checkdepends=('python-pytest' 'helm' 'kubectl' 'python-textual' 'python-cairo' '
               'python-yaml' 'python-jsonschema'   # bromigos business (tests/test_business.py)
               'rsync' 'restic')   # app data moves and restores use the real tools
 options=('!debug')
-_tag=v0.1.8
+_tag=v0.1.9
 source=("$pkgname-$_tag.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('ea932a8a0c1a2bb44aa01f0edfaf139eb14d83573a08f988caed132295d6f30a')
+sha256sums=('372cbade089a3c6f8b026345312a1ec858910a742e5cce1f08dae8e6d6846926')
 _source_root() { printf '%s' "$srcdir/bromigOS-${_tag#v}"; }
 check() {
   _root=$(_source_root)

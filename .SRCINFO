@@ -1,6 +1,6 @@
 pkgbase = bromigos-lab
 	pkgdesc = Standalone homelab console, adapters, model catalog and reviewed provisioning
-	pkgver = 0.1.8
+	pkgver = 0.1.9
 	pkgrel = 1
 	url = https://github.com/bromigos-org/bromigOS
 	arch = any
@@ -44,7 +44,7 @@ pkgbase = bromigos-lab
 	optdepends = python-boto3: s3 sources: bucket sizes (with a read-only key)
 	optdepends = poppler: the ocr job kind: PDF pages
 	options = !debug
-	source = bromigos-lab-v0.1.8.tar.gz::https://github.com/bromigos-org/bromigOS/archive/refs/tags/v0.1.8.tar.gz
-	sha256sums = ea932a8a0c1a2bb44aa01f0edfaf139eb14d83573a08f988caed132295d6f30a
+	source = bromigos-lab-v0.1.9.tar.gz::https://github.com/bromigos-org/bromigOS/archive/refs/tags/v0.1.9.tar.gz
+	sha256sums = 372cbade089a3c6f8b026345312a1ec858910a742e5cce1f08dae8e6d6846926
 
 pkgname = bromigos-lab
