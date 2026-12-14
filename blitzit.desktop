@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Blitzit
+Exec="/opt/Blitzit 3.0/blitzit-v3" %U
+Terminal=false
+Type=Application
+Icon=/usr/share/icons/hicolor/1024x1024/apps/blitzit-v3.png
+StartupWMClass=Blitzit 3.0
+Comment=To-do list and task management app with a built-in timer
+MimeType=x-scheme-handler/blitzitapp;
+Categories=Office;Utility;
+Keywords=todo;tasks;pomodoro;timer;productivity;
