@@ -2,13 +2,13 @@
 # SPDX-License-Identifier: Apache-2.0
 
 pkgname=anvil
-pkgver=0.0.2
+pkgver=0.1.0
 pkgrel=1
 pkgdesc='Build, sign, and manage Linux kernels for Firecracker and Kata Containers'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Work-Fort/Anvil'
 license=('Apache-2.0')
-depends=('glibc' 'libguestfs')
+depends=('e2fsprogs' 'tar' 'coreutils' 'fakeroot')
 makedepends=('go')
 optdepends=(
     'make: kernel compilation'
@@ -21,27 +21,22 @@ optdepends=(
     'libelf: kernel compilation'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/cli-v${pkgver}.tar.gz")
-sha256sums=('b243f60f4a93642eeaa61c6d3db76353a306482fee1b9c2afc8d7ce3af1b1dc6')
+sha256sums=('ddd3fb9b8da4ae8d98c14a72e4dbd0ab03438ec59987e0e83db0cf93c5469d0d')
 
 build() {
     cd "Anvil-cli-v${pkgver}"
 
-    export CGO_ENABLED=1
-    export CGO_LDFLAGS="${LDFLAGS}"
-    export CGO_CFLAGS="${CFLAGS}"
-    export CGO_CPPFLAGS="${CPPFLAGS}"
-    export CGO_CXXFLAGS="${CXXFLAGS}"
+    export CGO_ENABLED=0
     export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
 
     # Build static vsock server (embedded into anvil binary)
-    CGO_ENABLED=0 go build -ldflags "-w -s" -trimpath \
+    go build -ldflags "-w -s" -trimpath \
         -o build/vsock-server-standalone ./cmd/vsock-server-standalone
     cp build/vsock-server-standalone pkg/firecracker/embedded/vsock-server-standalone
 
     # Build anvil
     go build \
-        -ldflags "-linkmode external -extldflags \"${LDFLAGS}\" \
-                  -X github.com/Work-Fort/Anvil/cmd.Version=${pkgver} \
+        -ldflags "-X github.com/Work-Fort/Anvil/cmd.Version=${pkgver} \
                   -X github.com/Work-Fort/Anvil/cmd.DisableUpdate=true \
                   -w -s" \
         -o anvil
