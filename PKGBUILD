@@ -2,13 +2,13 @@
 
 pkgname=lem-webview-nightly
 pkgver=nightly.latest.r0.g96b8faa57
-pkgrel=5
+pkgrel=6
 pkgdesc="Common Lisp editor/IDE with Webview GUI frontend (nightly build)"
 arch=('x86_64')
 url="https://github.com/lem-project/lem"
 license=('MIT')
 depends=('sbcl' 'webkit2gtk-4.1' 'gtk3' 'enchant' 'tree-sitter' 'libvterm')
-makedepends=('git' 'make' 'qlot' 'gcc')
+makedepends=('git' 'qlot')
 optdepends=('fd: for fuzzy file search')
 provides=('lem-webview')
 conflicts=('lem' 'lem-nightly' 'lem-webview' 'lem-ncurses' 'lem-sdl2' 'lem-sdl3-nightly')

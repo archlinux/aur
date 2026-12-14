@@ -1,14 +1,12 @@
 pkgbase = lem-webview-nightly
 	pkgdesc = Common Lisp editor/IDE with Webview GUI frontend (nightly build)
 	pkgver = nightly.latest.r0.g96b8faa57
-	pkgrel = 5
+	pkgrel = 6
 	url = https://github.com/lem-project/lem
 	arch = x86_64
 	license = MIT
 	makedepends = git
-	makedepends = make
 	makedepends = qlot
-	makedepends = gcc
 	depends = sbcl
 	depends = webkit2gtk-4.1
 	depends = gtk3
