@@ -1,7 +1,7 @@
 # Maintainer: azzbcc (https://aur.archlinux.org/account/azzbcc)
 pkgname=fcitx5-sogou-caret-fix
-pkgver=0.2.0
-pkgrel=8
+pkgver=0.3.0
+pkgrel=1
 pkgdesc='Keep the Sogou candidate panel on screen and near the caret on KDE Wayland'
 arch=('x86_64')
 url='https://aur.archlinux.org/packages/fcitx5-sogou-caret-fix'
@@ -17,7 +17,7 @@ optdepends=('cmake: configure automatic caret plugin rebuilds'
 options=('!debug')
 source=('CMakeLists.txt' 'position.c' 'caretprobe.cpp' 'qmldir' 'monitor.qml'
         'kwin-anchor.py' 'build-manifest.py' 'cpis-candidate-position.service'
-        'cpis-caret-rebuild.py' 'cpis-caret-rebuild.service' 'cpis-caret-prebuild.service'
+        'cpis-caret-rebuild.py' 'cpis-caret-smoke.py' 'cpis-caret-rebuild.service' 'cpis-caret-prebuild.service'
         'cpis-caret-prebuild.conf' '95-cpis-caret-prebuild.hook' 'README.md' 'LICENSE')
 
 build() {
@@ -30,7 +30,7 @@ package() {
     DESTDIR="$pkgdir" cmake --install "$srcdir/build"
     local units="$pkgdir/usr/lib/systemd/user"
     local payload="$pkgdir/usr/lib/$pkgname"
-    install -m644 -t "$payload" "$srcdir/kwin-anchor.py" "$srcdir/monitor.qml" "$srcdir/cpis-caret-rebuild.py"
+    install -m644 -t "$payload" "$srcdir/"{kwin-anchor.py,monitor.qml,cpis-caret-rebuild.py,cpis-caret-smoke.py}
     install -m644 -t "$payload/probe" "$srcdir/qmldir"
     install -d "$payload/src"
     install -m644 -t "$payload/src" "$srcdir/"{CMakeLists.txt,position.c,caretprobe.cpp,build-manifest.py,kwin-anchor.py,monitor.qml,qmldir}
@@ -54,7 +54,8 @@ sha256sums=('f8dffa88206e393c903c26e422bf46d6541f7a5d3af10b2e69d4214036abdcc3'
             '288a5addde9bb0fdc36d2671a99d8d70a6cb1a1b045e03349415dc3c370037b2'
             'c3b5c15485b7255882c799884b61de72bc3639dca851bb8bae7ce4e6ad8e4a47'
             'b71a0f9a5c2e422f63ef94982e3d15c0fd00f8c2fc93c508075a2e305b363a20'
-            'e7b5d000791e4a0bfeb0721f4224f57d2228a4463d6018f035cbd988b833a826'
+            '9c537e47298630b64ede97aaf19a19cd3f302acfbc1e594694b34a67f74f2703'
+            '2d5ceacc084e6f2c2321a81b87807d069c051427fcfada13c74b924d32c7ca60'
             '272ab69182b819e454d1de43b757efe0835352dcffbcdd32ddf4e927110cb574'
             '77bccb6d7a7e16213bd2a0a6b569bde785ccad74d87df8d79f814197091380c5'
             '0a8feb5d1c3d0d9bc9e056d6276fb81d7fe3579f0abe8787e591efb7b4938b0e'
