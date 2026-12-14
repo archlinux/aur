@@ -1,7 +1,7 @@
 pkgbase = unsloth-audio.cpp-rocm-git
 	pkgdesc = Unsloth's audio.cpp fork with ROCm/HIP backend (host-native GPU target) - audiocpp_server
 	pkgver = v0.9.6.unsloth.1
-	pkgrel = 5
+	pkgrel = 6
 	url = https://github.com/unslothai/audio.cpp
 	arch = x86_64
 	license = Apache-2.0
