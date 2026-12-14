@@ -1,0 +1,3 @@
+# Copy to /etc/modprobe.d/usbpoll.conf and list your devices as
+# vid:pid[:interval_ms]. Find vid:pid with lsusb.
+#options usbpoll devices=047d:1022 interval=1
