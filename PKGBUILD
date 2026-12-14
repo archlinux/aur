@@ -25,7 +25,7 @@ pkgname=unsloth-rocm-git
 epoch=1
 pkgver=2026.12.8
 _wheelver=2026.12.8
-pkgrel=2
+pkgrel=3
 pkgdesc='2x faster LLM fine-tuning + Studio web UI (Unsloth full stack, ROCm python stack)'
 arch=('any')
 url='https://github.com/unslothai/unsloth'
@@ -46,11 +46,15 @@ depends=(
   'python-trl'
   'python-huggingface-hub'
   'python-numpy'
+  'python-openai'
   'python-packaging'
   'python-psutil'
   'python-tqdm'
+  'python-torchcodec'
   'python-protobuf'
   'python-sentencepiece'
+  'python-sqlite-vec'
+  'python-soundfile'
   'python-einops'
   'python-pillow'
   'python-requests'
@@ -73,13 +77,17 @@ depends=(
   'python-httpx'
   'python-starlette'
   'uvicorn'
+  'python-wandb'
   'python-websockets'
   'python-multipart'
   'python-pyjwt'
   'python-cryptography'
+  'python-ddgs'
   'python-aiofiles'
   'python-fastmcp'
+  'python-gguf'
   'python-av'
+  'python-boto3'
   'python-matplotlib'
   'python-pandas'
   'python-pymupdf'
@@ -88,23 +96,13 @@ depends=(
   'python-urllib3'
   'python-hf-xet'
   'diceware'
+  'git'
   'nodejs>=22.12'
   'unsloth-llama.cpp'
   'unsloth-whisper.cpp'
   'unsloth-audio.cpp'
 )
 makedepends=('python-installer' 'python-wheel')
-optdepends=(
-  'git: clone external repositories for GGUF conversion and Studio workflows'
-  'python-ddgs: web search in Studio'
-  'python-gguf: GGUF metadata and model export in Studio'
-  'python-sqlite-vec: accelerated local vector search in Studio'
-  'python-soundfile: audio processing in Studio'
-  'python-torchcodec: audio model loading'
-  'python-boto3: S3 datasets in Studio'
-  'python-openai: OpenAI-backed synthetic data generation'
-  'python-wandb: experiment tracking'
-)
 provides=("python-unsloth=$pkgver")
 conflicts=('python-unsloth')
 backup=('etc/unsloth-studio/env')
