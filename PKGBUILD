@@ -1,4 +1,4 @@
-# Maintainer: 请填写你的名字 <邮箱>
+# Maintainer: quantulr <35954003+quantulr@users.noreply.github.com>
 
 pkgname=gocut-bin
 pkgver=0.2.0
