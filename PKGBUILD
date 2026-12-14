@@ -2,13 +2,13 @@
 
 pkgname=lem-sdl3-nightly
 pkgver=nightly.latest.r0.g96b8faa57
-pkgrel=2
+pkgrel=3
 pkgdesc="Common Lisp editor/IDE with SDL3 frontend (nightly build)"
 arch=('x86_64')
 url="https://github.com/lem-project/lem"
 license=('MIT')
 depends=('sbcl' 'sdl3' 'sdl3_image' 'sdl3_ttf' 'enchant' 'tree-sitter' 'libvterm')
-makedepends=('git' 'make' 'qlot' 'gcc')
+makedepends=('git' 'qlot')
 optdepends=('fd: for fuzzy file search')
 conflicts=('lem' 'lem-nightly' 'lem-webview' 'lem-webview-nightly' 'lem-sdl2')
 options=('!strip')
