@@ -1,0 +1,12 @@
+--- a/deps/Boost/Boost.cmake
++++ b/deps/Boost/Boost.cmake
+@@ -26,6 +26,9 @@
+ orcaslicer_add_cmake_project(Boost
+     URL "https://github.com/boostorg/boost/releases/download/boost-1.84.0/boost-1.84.0.tar.gz"
+     URL_HASH SHA256=4d27e9efed0f6f152dc28db6430b9d3dfb40c0345da7342eaa5a987dde57bd95
++    # Boost 1.84 uses source_group(TREE ...) with files outside the tree.
++    # CMake >= 4.5 makes that a hard error; the calls only affect IDE grouping.
++    PATCH_COMMAND find libs -name CMakeLists.txt -exec sed -i "/source_group(TREE/d" {} +
+     LIST_SEPARATOR |
+     CMAKE_ARGS
+         -DBOOST_EXCLUDE_LIBRARIES:STRING=contract|fiber|numpy|stacktrace|wave|test

@@ -1,0 +1,14 @@
+--- a/deps/elegoolink/elegoolink.cmake
++++ b/deps/elegoolink/elegoolink.cmake
+@@ -37,7 +37,10 @@
+ orcaslicer_add_cmake_project(elegoolink
+ 
+     GIT_REPOSITORY      ${ELEGOOLINK_GIT_REPOSITORY}
+-    GIT_TAG             origin/main
++    # Pin the revision instead of following the moving origin/main branch.
++    GIT_TAG             ec2d2269b588608a1b9ccb4ff9627ddb758ea482
++    # event_system.h uses std::find_if without including <algorithm>.
++    PATCH_COMMAND       sed -i "/#include <functional>/a #include <algorithm>" include/events/event_system.h
+     
+     DEPENDS 
+         dep_ixwebsocket 

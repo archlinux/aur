@@ -1,0 +1,11 @@
+--- a/deps/CURL/CURL.cmake
++++ b/deps/CURL/CURL.cmake
+@@ -73,6 +73,8 @@
+   CMAKE_ARGS
+     -DBUILD_TESTING:BOOL=OFF
+     -DBUILD_CURL_EXE:BOOL=OFF
++    -DBUILD_LIBCURL_DOCS:BOOL=OFF
++    -DBUILD_MISC_DOCS:BOOL=OFF
+     -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+     -DCURL_STATICLIB=${_curl_static}
+     ${_curl_platform_flags}
