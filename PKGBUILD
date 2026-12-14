@@ -1,4 +1,4 @@
-# Maintainer: jenrant <jenrant@protonmail.com>
+# Maintainer: jenrant <jera_aur@protonmail.com>
 
 _pkgname=xemu-libretro
 pkgname=xemu-libretro-git
