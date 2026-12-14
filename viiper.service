@@ -1,9 +1,11 @@
 [Unit]
 Description=VIIPER - Virtual Input over IP Emulator
-After=network.target
+After=network-online.target
+Wants=network-online.target
 
 [Service]
-ExecStart=/usr/bin/viiper
+Type=simple
+ExecStart=/usr/bin/viiper server
 Restart=on-failure
 User=root
 
