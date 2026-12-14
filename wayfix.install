@@ -2,7 +2,7 @@ post_install() {
   echo 'Check your Wayland session with wayfix --doctor.'
   echo 'For a single correction, bind a shortcut to wayfix --once.'
   echo 'For repeated corrections, run systemctl --user enable --now wayfix.service'
-  echo 'and bind a shortcut to pkill -USR1 -x wayfix.'
+  echo 'and bind a shortcut to wayfix --selection.'
 }
 
 post_upgrade() {
