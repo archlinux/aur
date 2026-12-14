@@ -1,6 +1,6 @@
 pkgbase = alwide
 	pkgdesc = The Modern TUI IDE. The intuitive experience in your terminal.
-	pkgver = 1.0.9
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/arnauda-gh/Alwide
 	install = alwide.install
@@ -19,7 +19,7 @@ pkgbase = alwide
 	depends = ncurses
 	provides = alwide
 	options = !strip
-	source = git+https://github.com/arnauda-gh/Alwide.git#tag=v1.0.9
-	sha256sums = a726cefd5bc97ad734750471c2347246b584f78f6b1bc6d832c0d63a6bbde433
+	source = git+https://github.com/arnauda-gh/Alwide.git#tag=v1.1.0
+	sha256sums = c2826356d3064d3cbbc16bdd4a9e763de14ea808ea92423fe5a47a688272e651
 
 pkgname = alwide

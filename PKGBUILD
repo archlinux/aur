@@ -7,7 +7,7 @@ _execname=al
 pkgname=${_appname}
 pkgdesc="The Modern TUI IDE. The intuitive experience in your terminal."
 
-pkgver=1.0.9
+pkgver=1.1.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,7 +30,7 @@ install="${_appname}.install"
 options=(!strip)
 
 source=("git+${_ghurl}.git#tag=${_gitversion}")
-sha256sums=('a726cefd5bc97ad734750471c2347246b584f78f6b1bc6d832c0d63a6bbde433')
+sha256sums=('c2826356d3064d3cbbc16bdd4a9e763de14ea808ea92423fe5a47a688272e651')
 
 
 prepare() {
