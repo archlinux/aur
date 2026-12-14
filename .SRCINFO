@@ -1,6 +1,6 @@
 pkgbase = hale-cli-bin
 	pkgdesc = Command-line interface for hale studio (binary package)
-	pkgver = 7.0.0
+	pkgver = 7.0.1
 	pkgrel = 1
 	url = https://github.com/halestudio/hale-cli
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = hale-cli-bin
 	provides = hale-cli
 	conflicts = hale-cli
 	conflicts = hale
-	source = hale-cli_7.0.0_all.deb::https://github.com/halestudio/hale-cli/releases/download/v7.0.0/hale-cli_7.0.0_all.deb
-	sha256sums = ca4935353b067095f9d84edab70593c5f9b30d1356d01a7080ab007e456323af
+	source = hale-cli_7.0.1_all.deb::https://github.com/halestudio/hale-cli/releases/download/v7.0.1/hale-cli_7.0.1_all.deb
+	sha256sums = d7cd09c4fb1d101a9f110a09af17819ab5a01329410b8814e4b36f4d2a166e85
 
 pkgname = hale-cli-bin

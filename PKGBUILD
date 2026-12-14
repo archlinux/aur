@@ -1,6 +1,6 @@
 # Maintainer: Simon Templer <st at wetransform dot to>
 pkgname=hale-cli-bin
-pkgver=7.0.0 # renovate: datasource=github-tags depName=halestudio/hale-cli
+pkgver=7.0.1 # renovate: datasource=github-tags depName=halestudio/hale-cli
 pkgrel=1
 pkgdesc="Command-line interface for hale studio (binary package)"
 arch=('any')
@@ -10,7 +10,7 @@ depends=('java-runtime')
 provides=('hale-cli')
 conflicts=('hale-cli' 'hale')
 source=("hale-cli_${pkgver}_all.deb::https://github.com/halestudio/hale-cli/releases/download/v${pkgver}/hale-cli_${pkgver}_all.deb")
-sha256sums=('ca4935353b067095f9d84edab70593c5f9b30d1356d01a7080ab007e456323af')
+sha256sums=('d7cd09c4fb1d101a9f110a09af17819ab5a01329410b8814e4b36f4d2a166e85')
 
 package() {
 	bsdtar -xf "${srcdir}/hale-cli_${pkgver}_all.deb" -C "$srcdir"
