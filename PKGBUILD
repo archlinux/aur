@@ -3,12 +3,12 @@
 # Contributor: Spider.007 <archPackage@spider007.net>
 
 pkgname=scamper
-pkgver=20261019
+pkgver=20261214
 pkgrel=1
 pkgdesc="a tool that actively probes the Internet in order to analyze topology and performance"
 url="https://www.caida.org/catalog/software/scamper/"
 source=("https://www.caida.org/catalog/software/scamper/code/$pkgname-cvs-$pkgver.tar.gz")
-sha256sums=('83fedacbea65c03d8ef754e0240d4dbfc2efb0cf3f62a5980d0d213c807c7698')
+sha256sums=('f666e0fcb2fde092edcb9be6fa8bf4b8d960f1f6fabb6c55618d8af824868f4d')
 depends=('openssl' 'zlib' 'bzip2' 'xz')
 license=('GPL-2.0-or-later')
 arch=('i686' 'x86_64')

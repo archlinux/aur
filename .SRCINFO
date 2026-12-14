@@ -1,6 +1,6 @@
 pkgbase = scamper
 	pkgdesc = a tool that actively probes the Internet in order to analyze topology and performance
-	pkgver = 20261019
+	pkgver = 20261214
 	pkgrel = 1
 	url = https://www.caida.org/catalog/software/scamper/
 	arch = i686
@@ -10,7 +10,7 @@ pkgbase = scamper
 	depends = zlib
 	depends = bzip2
 	depends = xz
-	source = https://www.caida.org/catalog/software/scamper/code/scamper-cvs-20261019.tar.gz
-	sha256sums = 83fedacbea65c03d8ef754e0240d4dbfc2efb0cf3f62a5980d0d213c807c7698
+	source = https://www.caida.org/catalog/software/scamper/code/scamper-cvs-20261214.tar.gz
+	sha256sums = f666e0fcb2fde092edcb9be6fa8bf4b8d960f1f6fabb6c55618d8af824868f4d
 
 pkgname = scamper
