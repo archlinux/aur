@@ -2,7 +2,7 @@
 
 pkgname=lem-webview-nightly
 pkgver=nightly.latest.r0.g96b8faa57
-pkgrel=6
+pkgrel=7
 pkgdesc="Common Lisp editor/IDE with Webview GUI frontend (nightly build)"
 arch=('x86_64')
 url="https://github.com/lem-project/lem"
@@ -32,6 +32,7 @@ build() {
 
 package() {
   cd "${pkgname}"
+  install -Dm644 LICENCE -t "$pkgdir/usr/share/licenses/$pkgname/"
   install -Dm755 lem "${pkgdir}/usr/bin/lem"
   install -Dm755 extensions/terminal/lib/linux/x64/terminal.so \
     "${pkgdir}/usr/lib/lem/terminal.so"
