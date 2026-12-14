@@ -1,6 +1,6 @@
 # Maintainer: mryll <https://github.com/mryll>
 pkgname=printbar
-pkgver=0.5.6
+pkgver=0.5.7
 pkgrel=1
 pkgdesc='Generic printer monitor for Waybar (IPP + SNMP + CUPS) — supplies, trays, jobs, panel text; instant push on print; Omarchy theming'
 arch=('x86_64')
@@ -14,7 +14,7 @@ optdepends=('cups: CUPS source, queue action and the instant-push service'
 makedepends=('cargo')
 options=(!debug)
 source=("$pkgname-$pkgver.tar.gz::https://github.com/mryll/printbar/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2edc02d9cbd6856e67582bb2976ad0d07e7d62069f7aba6441ba8d712197ba39')
+sha256sums=('e0aada9cd9f191ba94a111aa3579260138e33df6040da759e52ea626ee977823')
 
 build() {
     cd "$pkgname-$pkgver"
