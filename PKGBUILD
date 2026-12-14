@@ -1,6 +1,6 @@
 # Maintainer: Chaos-Tic <58691435+Chaos-Tic@users.noreply.github.com>
 pkgname=chaostictool
-pkgver=2.2.4
+pkgver=2.2.5
 pkgrel=1
 pkgdesc='Terminal and desktop interfaces for authorized security testing'
 arch=('any')
@@ -15,7 +15,7 @@ makedepends=('cmake')
 # pre_remove(): notify about the external tools recorded in the manifest.
 install='chaostictool.install'
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('fde9fa472abd685c54ee4c1e2eb66c2a4e5034ce06619d1e051a73e794bc2456')
+sha256sums=('7d65ab3c927847e9aef563b15679c6abc4a2ae2cb1a2e1f30e8f773d8a9002dc')
 build() {
     cmake -S "Chaostic-Tool-$pkgver" -B build -DCMAKE_INSTALL_PREFIX=/usr
 }
