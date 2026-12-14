@@ -1,6 +1,6 @@
 pkgbase = v2ray-rules-dat
 	pkgdesc = Enhanced edition of V2Ray rules dat files.
-	pkgver = 202612122204
+	pkgver = 202612132204
 	pkgrel = 1
 	url = https://github.com/Loyalsoldier/v2ray-rules-dat
 	arch = any
@@ -13,9 +13,9 @@ pkgbase = v2ray-rules-dat
 	conflicts = v2ray-geoip
 	conflicts = xray-geoip
 	conflicts = xray-geosite
-	source = geoip-202612122204.dat::https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612122204/geoip.dat
-	source = geosite-202612122204.dat::https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612122204/geosite.dat
+	source = geoip-202612132204.dat::https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612132204/geoip.dat
+	source = geosite-202612132204.dat::https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/202612132204/geosite.dat
 	sha256sums = 51f2d65dc6427334235b09e1477963c087241d25f0c16bbf9da744d1f4b51013
-	sha256sums = eebe2743c40a65d3197f272c853bfd48cde5a4b86fb40f0d6c55ec3ad46b23cb
+	sha256sums = 61fbf109bab87f69b73d0afe40b40776945e51bbab8193e1fd794de344bb38e0
 
 pkgname = v2ray-rules-dat
