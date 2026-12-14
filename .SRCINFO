@@ -1,6 +1,6 @@
 pkgbase = age-plugin-openpgp-card
 	pkgdesc = Age plugin for using ed25519 on OpenPGP Card devices (YubiKeys, Nitrokeys)
-	pkgver = 0.1.2
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/wiktor-k/age-plugin-openpgp-card
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = age-plugin-openpgp-card
 	optdepends = ccid: generic USB smart card reader driver
 	optdepends = age: age encryption tool
 	optdepends = rage: Rust implementation of age
-	source = age-plugin-openpgp-card-0.1.2.tar.gz::https://github.com/wiktor-k/age-plugin-openpgp-card/archive/refs/tags/v0.1.2.tar.gz
-	sha256sums = ad96bf09753be937f81f58a17450bd3b50e115a511ce8d1e7eefb4557c9a54c8
+	source = age-plugin-openpgp-card-0.1.3.tar.gz::https://github.com/wiktor-k/age-plugin-openpgp-card/archive/refs/tags/v0.1.3.tar.gz
+	sha256sums = 5e8013d76b1d2abcc5d19937adc6d37d81ae20fbd0877d66469e6fd791f03b28
 
 pkgname = age-plugin-openpgp-card

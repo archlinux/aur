@@ -1,6 +1,6 @@
 # Maintainer: Elmar Athmer <elmar+aur at athmer dot org>
 pkgname=age-plugin-openpgp-card
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc='Age plugin for using ed25519 on OpenPGP Card devices (YubiKeys, Nitrokeys)'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ optdepends=('ccid: generic USB smart card reader driver'
             'age: age encryption tool'
             'rage: Rust implementation of age')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ad96bf09753be937f81f58a17450bd3b50e115a511ce8d1e7eefb4557c9a54c8')
+sha256sums=('5e8013d76b1d2abcc5d19937adc6d37d81ae20fbd0877d66469e6fd791f03b28')
 
 prepare() {
   cd "$pkgname-$pkgver"
