@@ -1,6 +1,6 @@
 pkgbase = tree-sitter-scala
 	pkgdesc = Scala grammar for tree-sitter
-	pkgver = 0.26.14
+	pkgver = 0.26.15
 	pkgrel = 1
 	url = https://github.com/tree-sitter/tree-sitter-scala
 	arch = i686
@@ -12,7 +12,7 @@ pkgbase = tree-sitter-scala
 	depends = glibc
 	provides = libtree-sitter-scala.so
 	options = staticlibs
-	source = tree-sitter-scala-0.26.14-src.tar.gz::https://github.com/tree-sitter/tree-sitter-scala/archive/refs/tags/v0.26.14.tar.gz
-	sha256sums = 81897c5379fee129b2920372b26b0b880088cbaabb7b8236c9b34fb5a1c81f37
+	source = tree-sitter-scala-0.26.15-src.tar.gz::https://github.com/tree-sitter/tree-sitter-scala/archive/refs/tags/v0.26.15.tar.gz
+	sha256sums = 40b2094d65a3e6244c68fbd2ceaac2b1692b76fa022f71d566aabb207b3295fe
 
 pkgname = tree-sitter-scala
