@@ -3,12 +3,12 @@
 # Contributor: chrisx8 <info+aur@chrisx.xyz>
 pkgname="backblaze-b2-bin"
 pkgver=5.0.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Backblaze B2 Command Line Client"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Backblaze/B2_Command_Line_Tool"
 license=('MIT')
-provides=("${pkgname%-bin}")
+provides=("${pkgname%-bin}=${pkgver}")
 conflicts=("${pkgname%-bin}")
 install="${pkgname}.install"
 options=('!strip' '!debug')
@@ -22,5 +22,6 @@ b2sums_aarch64=('513d46f8dcf5bb3734c32699d61907d7a5cf3d932f035861d61fa683feeb8e3
 
 package() {
   install -Dm755 "b2-linux-${CARCH}-${pkgver}" "$pkgdir/usr/bin/bbb2"
+  ln -s bbb2 "$pkgdir/usr/bin/backblaze-b2"
   install -Dm644 "${pkgname}-LICENSE-${pkgver}" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

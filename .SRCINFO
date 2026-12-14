@@ -1,13 +1,13 @@
 pkgbase = backblaze-b2-bin
 	pkgdesc = Backblaze B2 Command Line Client
 	pkgver = 5.0.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Backblaze/B2_Command_Line_Tool
 	install = backblaze-b2-bin.install
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	provides = backblaze-b2
+	provides = backblaze-b2=5.0.4
 	conflicts = backblaze-b2
 	options = !strip
 	options = !debug
