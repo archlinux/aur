@@ -10,7 +10,7 @@ pkgname=(
 )
 pkgbase=python-nab
 _name=${pkgbase#python-}
-pkgver=0.0.33
+pkgver=0.0.34
 pkgrel=1
 pkgdesc="PubGrub-based dependency resolver for Python packages."
 arch=('any')
@@ -23,7 +23,7 @@ makedepends=(
   'python-wheel'
 )
 source=("${_name}-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d12ac259e00cd1222541c31439c4d2455239367b0cb19b017ac0ca7d2ab012d9')
+sha256sums=('8deb00e38df71075c06c0fc799e89d1696a9f04dc582a47fe9a567fe17cd8c73')
 
 build() {
   cd "${_name}-$pkgver"

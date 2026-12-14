@@ -1,6 +1,6 @@
 pkgbase = python-nab
 	pkgdesc = PubGrub-based dependency resolver for Python packages.
-	pkgver = 0.0.33
+	pkgver = 0.0.34
 	pkgrel = 1
 	url = https://github.com/notatallshaw/nab
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = python-nab
 	makedepends = python-hatchling
 	makedepends = python-installer
 	makedepends = python-wheel
-	source = nab-0.0.33.tar.gz::https://github.com/notatallshaw/nab/archive/refs/tags/v0.0.33.tar.gz
-	sha256sums = d12ac259e00cd1222541c31439c4d2455239367b0cb19b017ac0ca7d2ab012d9
+	source = nab-0.0.34.tar.gz::https://github.com/notatallshaw/nab/archive/refs/tags/v0.0.34.tar.gz
+	sha256sums = 8deb00e38df71075c06c0fc799e89d1696a9f04dc582a47fe9a567fe17cd8c73
 
 pkgname = python-nab
 	depends = python-nab-candidates
