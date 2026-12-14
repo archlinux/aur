@@ -183,7 +183,7 @@ pkgbase="linux-$_pkgsuffix"
 _major=7.4
 _minor=0
 #_minorc=$((_minor+1))
-_rcver=rc5
+_rcver=rc7
 pkgver=${_major}.${_rcver}
 _tagrel=1
 pkgrel=1
@@ -222,10 +222,10 @@ makedepends=(
 )
 
 _patchsource="https://raw.githubusercontent.com/cachyos/kernel-patches/master/${_major}"
-_nv_ver=620.73.04
+_nv_ver=620.85.02
 _nv_pkg="NVIDIA-Linux-x86_64-${_nv_ver}"
 _nv_open_pkg="NVIDIA-kernel-module-source-${_nv_ver}"
-_nv_580xx_ver=580.196.07
+_nv_580xx_ver=580.196.11
 _nv_580xx_pkg="NVIDIA-Linux-x86_64-${_nv_580xx_ver}"
 source=(
     "https://github.com/CachyOS/linux/releases/download/${_srctag}/${_srctag}.tar.gz"{,.asc}
@@ -234,6 +234,7 @@ source=(
 validpgpkeys=(
   E18447AC260021D31F3FF6C4C8A2A4774B8B63C4  # Eric Naim <dnaim@cachyos.org>
   E8B9AA39F054E30E8290D492C3C4820857F654FE  # Peter Jung <admin@ptr1337.dev>
+  FA8F4EED8E0A3C02E087A18E886DC30D41BCA90F  # Peter Jung <ptr1337@cachyos.org>
 )
 
 # LLVM makedepends
@@ -258,15 +259,14 @@ fi
 # ZFS support
 if [ "$_build_zfs" = "yes" ]; then
     makedepends+=(git)
-    source+=("git+https://github.com/cachyos/zfs.git#commit=fb48c76e17d3e0092fbba430a9eec1960e1b9961")
+    source+=("git+https://github.com/cachyos/zfs.git#commit=ee9e4c47d2e1693b5c74ddceda8b528be3870b73")
 fi
 
 
 if [ "$_build_nvidia_open" = "yes" ]; then
     source+=("https://download.nvidia.com/XFree86/${_nv_open_pkg%"-$_nv_ver"}/${_nv_open_pkg}.tar.xz"
              "${_patchsource}/misc/nvidia/0001-fix-dsc-correct-RC-parameter-tables-to-match-VESA-DS.patch"
-             "${_patchsource}/misc/nvidia/0002-fix-dp-add-Bigscreen-Beyond-VR-headset-to-WAR-databa.patch"
-             "${_patchsource}/misc/nvidia/0004-Open-sysfs-config-from-the-userspace-root-on-7.3.patch")
+             "${_patchsource}/misc/nvidia/0002-fix-dp-add-Bigscreen-Beyond-VR-headset-to-WAR-databa.patch")
 
 fi
 
@@ -289,7 +289,8 @@ if [ "$_build_nvidia_580xx" = "yes" ]; then
     source+=("https://us.download.nvidia.com/XFree86/Linux-x86_64/${_nv_580xx_ver}/${_nv_580xx_pkg}.run"
              "${_patchsource}/misc/nvidia-580xx/0001-Enable-atomic-kernel-modesetting-by-default.patch"
              "${_patchsource}/misc/nvidia-580xx/0002-fix-hw-cursor-kde.patch"
-             "${_patchsource}/misc/nvidia-580xx/0003-Fix-build-on-Linux-7.4.patch")
+             "${_patchsource}/misc/nvidia-580xx/0003-Fix-build-on-Linux-7.4.patch"
+             "${_patchsource}/misc/nvidia-580xx/0005-uvm-Guard-bottom-half-queue-flush-on-suspend.patch")
 fi
 
 if [ "$_build_r8125" = "yes" ]; then
@@ -867,7 +868,7 @@ for _p in "${pkgname[@]}"; do
     }"
 done
 
-b2sums=('bb16fa15558322814ab025d552543e285e897c4578139288605f2bc09c5e2f3cc05999bd670123cda493d3ead61fcc7c8ec176eee0e0e3e209a182b903863704'
+b2sums=('4cee475369eca3d312c7bb7d09644d892e3fc030dff2dbad245a866d73f2cc8461774de084231861287fe8a8cbf52c2f1e8fe26c6cc88f8a7e91c7335a6c37df'
         'SKIP'
-        '4ed1b8c622af8a0b73f22a285c8cc2b530d4d1858ab2197aa782f6a4fd2a185fdf32c206ff8cf86169d8f6f6913414a0b51ec72f9c96a1d449de2bf70f64890a'
+        'e499b306c4242e3962ea69ea935ca676f5183201c897dc1bc3ad6729d8cdcaa9b05b6b4ddadafb2dbf556c63f74392a16c16c3e3dbe60b87f03cb7e86a03434f'
         'cb10d76ed978235db2f7db2de8a239331cf0b1bbf0482d32a5037e3602d6f9fb10a582a719ea49d53b7c15ff465e0f1a0594e61f3b235508336c67aa13f12bb4')
