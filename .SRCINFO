@@ -1,7 +1,7 @@
 pkgbase = unsloth-whisper.cpp-rocm-git
 	pkgdesc = Unsloth's whisper.cpp fork with ROCm/HIP backend (host-native GPU target, full bundled ggml)
 	pkgver = v1.9.6.unsloth.17
-	pkgrel = 5
+	pkgrel = 6
 	url = https://github.com/unslothai/whisper.cpp
 	arch = x86_64
 	license = MIT

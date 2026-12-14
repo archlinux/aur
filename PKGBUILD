@@ -14,7 +14,7 @@
 pkgname=unsloth-whisper.cpp-rocm-git
 pkgver=v1.9.6.unsloth.17
 _commit='v1.9.6-unsloth.17'
-pkgrel=5
+pkgrel=6
 # ROCm install prefix. rocm-core exports ROCM_PATH (/etc/profile.d/rocm.sh);
 # honor it, fall back to Arch's standard prefix. All ROCm paths derive from
 # it so this builds on any ROCm layout -- nothing is machine-specific. GPU
