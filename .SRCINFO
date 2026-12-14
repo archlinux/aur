@@ -1,0 +1,31 @@
+pkgbase = wayfix-git
+	pkgdesc = Fix text typed in the wrong keyboard layout on Wayland with a single hotkey
+	pkgver = 2.5.0.r2.g56a25a7
+	pkgrel = 1
+	url = https://github.com/gimgiwer/wayfix
+	install = wayfix.install
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = cargo
+	makedepends = libx11
+	depends = glibc
+	depends = libgcc
+	depends = libxkbcommon
+	depends = xkeyboard-config
+	optdepends = libnotify: desktop error notifications
+	optdepends = wl-clipboard: clipboard fallback and one-shot paste
+	optdepends = wtype: keyboard fallback and one-shot paste
+	optdepends = systemd: user service and Plasma layout queries via busctl
+	optdepends = glib2: read GNOME input sources with gsettings
+	provides = wayfix=2.5.0.r2.g56a25a7
+	provides = layout-switcher=2.5.0.r2.g56a25a7
+	conflicts = layout-switcher
+	conflicts = layout-switcher-git
+	conflicts = wayfix
+	conflicts = wayfix-bin
+	source = wayfix::git+https://github.com/gimgiwer/wayfix.git#branch=master
+	sha256sums = SKIP
+
+pkgname = wayfix-git
