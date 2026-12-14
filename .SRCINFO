@@ -1,6 +1,6 @@
 pkgbase = picgo-git
 	pkgdesc = The Ultimate Image Uploader for Efficient Creators. Supports Obsidian, Typora, VS Code etc. and 60+ image hosting services (S3, GitHub, Cloudflare R2, Imgur, Aliyun OSS...). Paste, upload, done.
-	pkgver = 3.0.5.r0.g54240eb
+	pkgver = 3.1.0.r0.gcf10443
 	pkgrel = 1
 	url = https://picgo.app
 	arch = any
@@ -11,6 +11,7 @@ pkgbase = picgo-git
 	makedepends = gendesk
 	makedepends = pnpm
 	makedepends = jq
+	makedepends = imagemagick
 	makedepends = imagemagick
 	depends = electron38-bin
 	source = picgo.git::git+https://github.com/Molunerfinn/PicGo.git
