@@ -3,8 +3,8 @@
 # shellcheck shell=bash
 
 pkgname=dotnet-roslyn
-pkgver=5.12.0
-pkgrel=2
+pkgver=5.13.0
+pkgrel=1
 pkgdesc="The .NET Compiler Platform for C#, Microsoft.CodeAnalysis.Common and .CSharp (NuGet packages)"
 arch=(any)
 url='https://github.com/dotnet/roslyn'
@@ -15,12 +15,12 @@ makedepends=(
 )
 # The commit the packages were published from, and the official build of them, whose date and build
 # number Arcade encodes in the file version of their assemblies
-_commit="1324e1d34a0490454837a22370e75bbaeecffb87"
-_officialbuildid="20261002.2"
+_commit="efce03834f5f09f0113627c85de5a2fab93c0950"
+_officialbuildid="20261130.3"
 # The git history is several gigabytes, the tarball of the commit is enough
 source=("roslyn-$_commit.tar.gz::$url/archive/$_commit.tar.gz")
-sha512sums=('58d53e2044cfe0f04dae4b787b4c5f1464f13b3b600bb706e23ba76bda49dd5acad846ebf665dd62d32446f740eeb0b55e9d215f612462190648dfade2c9ab2f')
-b2sums=('ae907f665c45881fe126fb0cbeec9a0de8e8fcb80c33bed6f5fdfb286e5b59c881f9d91127ae5ac6fd2cdd75ee0cd96b701b81941eade5da6a1d18bc68772818')
+sha512sums=('00b2e261a5ebec2e7a24a6ccc3754cc43d9c932ac7f2f537236db9ad9c0c4c264bcaf5b75051c073267bab098fc568f80e45fd743764f5bcd0e48865f031bdb6')
+b2sums=('051b1cc5375eedadc59b9e4800b4de77a97eb2922d541835239d6e3e44ec9936a2208b646ce67b00eced6f0346596c0aca6cdada21123d735c8c0602d6e38d42')
 
 # The .NET SDK to build with: the one the installed selector names (dotnet-build-deps-10.0, or its
 # -bin variant), whose version is its SDK's (10.0.14.sdk114 for 10.0.114), rather than the newest one
@@ -139,7 +139,7 @@ prepare() {
       eng/targets/Imports.targets
   fi
   # Arcade's XliffTasks, pinned to the release upstream builds with, which is newer than the source-built
-  # one (12.0.0-beta.26475.3 against 10.0.0-dev)
+  # one (Arcade 12's against 10.0.0-dev)
   if [[ -f "$srcdir/xlifftasks-version" ]]; then
     sed -i -E 's|(<MicrosoftDotNetXliffTasksPackageVersion>)[^<]*<|\1'"$(<"$srcdir/xlifftasks-version")"'<|' \
       eng/Version.Details.props
