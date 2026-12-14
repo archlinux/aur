@@ -1,8 +1,8 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=quba-bin
 _pkgname=Quba
-pkgver=2.0.0
-pkgrel=2
+pkgver=2.1.0
+pkgrel=1
 pkgdesc="A cross platform open source application to display structured (i.e., XML) and hybrid (Factur-X/ZUGFeRD PDF) electronic invoices."
 arch=('x86_64')
 url="https://github.com/ZUGFeRD/quba-viewer"
@@ -10,48 +10,69 @@ license=('Apache-2.0')
 provides=("${pkgname%-bin}=${pkgver}")
 conflicts=("${pkgname%-bin}")
 depends=(
-    'alsa-lib'
-    'nss'
-    'nspr'
+	'alsa-lib'
+	'at-spi2-core'
+	'nss'
+	'nspr'
+	'hicolor-icon-theme'
+	'libxxf86vm'
+	'fontconfig'
+	'cairo'
+	'libcups'
+	'libxkbcommon'
+	'pango'
+	'libglvnd'
+	'libxi'
+	'libxcomposite'
+	'libxtst'
+	'mesa'
+	'libxdamage'
+	'libxfixes'
+	'libxrandr'
+	'libxrender'
+	'libdrm'
+	'libxcursor'
 )
 options=(
-    '!emptydirs'
-    '!strip'
+	'!emptydirs'
+	'!strip'
 )
 source=(
-    "${pkgname%-bin}-${pkgver}-x86_64.deb::${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}-linux-x64.deb"
-    "${pkgname%-bin}.sh"
+	"${pkgname%-bin}-${pkgver}.deb::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x64.deb"
+	"${pkgname%-bin}.sh"
 )
-sha256sums=('37827826dad433ce02c46dddc852671b1dbd7cc1b6e4278ac6030cf7c5a08eaa'
+sha256sums=('e890e5765d4f2df979ca3e96b7fcd2501ecb7b7015582524ab25d32d3f971aa7'
             '32b37ffc525378a5ee197ee3b21e523ac5971f4dfe19c7a9c78484433033c16b')
-_install_icons() {
-	local _src="${1:-${srcdir}}" _name="${pkgname%-bin}" _icon _ext _size _dest
-	while IFS= read -r -d '' _icon; do
-		_ext="${_icon##*.}"
-		_size=$(echo "${_icon%/*}" | grep -oE '[0-9]+x[0-9]+|scalable' | head -1)
-		[[ -z "${_size}" ]] && _size=$([[ "${_ext}" == svg ]] && echo scalable || od -An -tu1 -j16 -N8 "${_icon}" 2>/dev/null | awk '{printf "%dx%d",$1*16777216+$2*65536+$3*256+$4,$5*16777216+$6*65536+$7*256+$8}')
-		[[ "${_size}" =~ ^[0-9]+x[0-9]+$ ]] || _size=scalable
-		_dest=$([[ "${_icon}" == */share/pixmaps/* ]] && echo pixmaps || echo "icons/hicolor/${_size}/apps")
-		install -Dm644 "${_icon}" "${pkgdir}/usr/share/${_dest}/${_name}.${_ext}"
-	done < <(find "${_src}" \( -path '*/share/icons/*' -o -path '*/share/pixmaps/*' -o -path '*entries/icons/*' \) -type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
+makedepends+=('imagemagick')
+_generate_icons() {
+	local _src="${srcdir}/opt/${_pkgname}/${pkgname%-bin}/lib/${_pkgname}.png" _max _size
+	local _dir="${pkgdir}/usr/share/icons/hicolor"
+	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
+	for _size in 16 24 32 48 64 96 128 256 512 1024; do
+		(( _size <= _max )) || continue
+		install -d "${_dir}/${_size}x${_size}/apps"
+		magick "$_src" -background none -filter Lanczos -resize "${_size}x${_size}^" \
+			-gravity center -extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 "${_dir}/${_size}x${_size}/apps/${pkgname%-bin}.png"
+	done
 }
 prepare() {
-    sed -i -e "
-        s/@appname@/${pkgname%-bin}/g
-        s/@runname@/bin\/${_pkgname}/g
-    " "${srcdir}/${pkgname%-bin}.sh"
-    bsdtar -xf "${srcdir}/data."*
-    sed -i -e "
-        s/Categories=OpenIndex-ZUGFeRD/Categories=Utility;/g
-        s/Exec=\/opt\/OpenIndex-${_pkgname}\/${pkgname%-bin}\/bin\/${_pkgname}/Exec=${pkgname%-bin}/g
-        s/Icon=\/opt\/OpenIndex-${_pkgname}\/${pkgname%-bin}\/lib\/${_pkgname}.png/Icon=${pkgname%-bin}/g
-    " "${srcdir}/opt/OpenIndex-${_pkgname}/${pkgname%-bin}/lib/${pkgname%-bin}-${_pkgname}.desktop"
+	sed -i -e "
+		s/@appname@/${pkgname%-bin}/g
+		s/@runname@/bin\/${_pkgname}/g
+	" "${srcdir}/${pkgname%-bin}.sh"
+	bsdtar -xf "${srcdir}/data."*
+	sed -i -e "
+		s/^Categories=.*/Categories=Utility;/g
+		s/^Exec=.*/Exec=${pkgname%-bin}/g
+		s/^Icon=.*/Icon=${pkgname%-bin}/g
+	" "${srcdir}/opt/${_pkgname}/${pkgname%-bin}/lib/${pkgname%-bin}-${_pkgname}.desktop"
 }
 package() {
-    install -Dm755 "${srcdir}/${pkgname%-bin}.sh" "${pkgdir}/usr/bin/${pkgname%-bin}"
-    install -Dm755 -d "${pkgdir}/usr/lib/${pkgname%-bin}"
-    cp -a "${srcdir}/opt/OpenIndex-${_pkgname}/${pkgname%-bin}/." "${pkgdir}/usr/lib/${pkgname%-bin}"
-    _install_icons
-    install -Dm644 "${srcdir}/opt/OpenIndex-${_pkgname}/${pkgname%-bin}/lib/${pkgname%-bin}-${_pkgname}.desktop" \
-        "${pkgdir}/usr/share/applications/${pkgname%-bin}.desktop"
+	install -Dm755 "${srcdir}/${pkgname%-bin}.sh" "${pkgdir}/usr/bin/${pkgname%-bin}"
+	install -Dm755 -d "${pkgdir}/usr/lib/${pkgname%-bin}"
+	cp -a "${srcdir}/opt/${_pkgname}/${pkgname%-bin}/." "${pkgdir}/usr/lib/${pkgname%-bin}"
+	_generate_icons
+	install -Dm644 "${srcdir}/opt/${_pkgname}/${pkgname%-bin}/lib/${pkgname%-bin}-${_pkgname}.desktop" \
+		"${pkgdir}/usr/share/applications/${pkgname%-bin}.desktop"
 }
