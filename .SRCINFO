@@ -1,25 +1,28 @@
 pkgbase = tuff-bin
 	pkgdesc = The command bar, reimagined for those who build. Tuff is an open-source core for your OS, built on a sandboxed architecture with a local-first AI and a powerful TypeScript SDK.
-	pkgver = 2.4.15
+	pkgver = 2.4.16
 	pkgrel = 1
 	url = https://tuff.tagzxia.com/
 	arch = x86_64
 	license = MPL-2.0
-	depends = electron43
 	depends = libxt
 	depends = nodejs
 	depends = python
-	provides = tuff=2.4.15
+	provides = tuff=2.4.16
 	conflicts = tuff
 	options = !emptydirs
 	options = !strip
 	options = !lto
 	options = !debug
-	source = tuff-2.4.15.deb::https://github.com/talex-touch/tuff/releases/download/v2.4.15/ubuntu-latest-release-tuff-2.4.15.deb
+	source = tuff-2.4.16.deb::https://github.com/talex-touch/tuff/releases/download/v2.4.16/ubuntu-latest-release-tuff-2.4.16.deb
 	source = tuff.js
 	source = tuff.sh
-	sha256sums = 8ce0c3d9f564b21da2b4bc63155787719716ae9faffeb3898344c7c527f8bde1
+	sha256sums = 87f0289cfe44a0da25912f81f691ad11c9507e6a06e2a921e590291be43c3ffb
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = tuff-bin
+	depends = libxt
+	depends = nodejs
+	depends = python
+	depends = electron
