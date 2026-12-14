@@ -1,7 +1,7 @@
 # Maintainer: justbispo <aur.fyxy0@slmail.me>
 
 pkgname=pistol-bin
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc='General purpose file previewer'
 arch=('x86_64' 'aarch64' 'armv7l')
@@ -19,9 +19,9 @@ source_aarch64=("$url/releases/download/v$pkgver/pistol-static-linux-aarch64")
 source_armv7l=("$url/releases/download/v$pkgver/pistol-static-linux-armv7l")
 sha256sums=('397e025e8ecc595d1dcf48307e17f885a747349826bf2c9c8bb5948dbe41713e'
             '83900c0e151dca866785ace057b7dff9e9431db83aa6aca252564775543211e4')
-sha256sums_x86_64=('74bc6216ae1024cf10db9e32e53f84114be15a6cc2c5bff1a991a660937a9819')
-sha256sums_aarch64=('5cacca489b40d0f34eb4f006a0ad0cd640414557fa8dc87d224ff56ef370686f')
-sha256sums_armv7l=('578e59d86082157f3a759bc0cc12b86518d131bb24d1270dbd4304e9fe256c71')
+sha256sums_x86_64=('a5cc121a27c0f2a91e9b8dca5cacff644708eead87f23eeee617cbed9c0c032f')
+sha256sums_aarch64=('8e8d98d6d4235d7e358f28d485c35a0d3f595169c35ae67cefade83bdf57d409')
+sha256sums_armv7l=('7cd20fdc9eb53a025854e9ac64f979fb06de980ff3aefeb3e1185fc2c7e56349')
 
 package() {
     install -Dm755 "pistol-static-linux-$CARCH" "$pkgdir/usr/bin/pistol"
