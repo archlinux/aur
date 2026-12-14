@@ -1,6 +1,8 @@
 # Maintainer: lucas007 <lucaszhou007@163.com>
 #
 # Unsloth's llama.cpp fork, built from source for the ROCm python stack.
+# The source is the pinned upstream tag tarball (GitHub archive), not a git
+# clone: same tree, but no history download and real checksums.
 # Installed under /usr/lib/unsloth/llama.cpp so Studio can find it via
 # UNSLOTH_LLAMA_CPP_PATH without ever overwriting the AUR-managed files.
 # GPU architecture is NOT pinned: HIP/clang selects the build host's native
@@ -10,7 +12,7 @@
 pkgname=unsloth-llama.cpp-rocm-git
 pkgver=b13171.mix.fb9792b
 _commit='b13171-mix-fb9792b'
-pkgrel=3
+pkgrel=5
 # ROCm install prefix. rocm-core exports ROCM_PATH in /etc/profile.d/rocm.sh;
 # honor it and fall back to Arch's standard prefix. Every ROCm path below is
 # derived from this so the package builds on any ROCm layout -- nothing is
@@ -34,14 +36,16 @@ depends=(
   'python'
 )
 makedepends=(
+  # git is needed at configure time: LLAMA_BUILD_BORINGSSL=ON pulls the
+  # BoringSSL sources via CMake FetchContent (a git clone).
   'git' 'cmake' 'ninja' 'hip-runtime-amd' 'rocblas' 'hipblas' 'hipblaslt'
   'python' 'patch' 'patchelf'
 )
-source=("llama.cpp::git+https://github.com/unslothai/llama.cpp.git#commit=$_commit")
-sha512sums=('SKIP')
+source=("llama.cpp-$_commit.tar.gz::https://github.com/unslothai/llama.cpp/archive/refs/tags/$_commit.tar.gz")
+sha256sums=('56a4603c60008d50fbcf68475291493f6ed4b01063c02a0e622c1cbf1e36ff15')
 
 build() {
-  cd "$srcdir/llama.cpp"
+  cd "$srcdir/llama.cpp-$_commit"
   export HIP_PATH="$ROCM_PATH"
   export HIP_PLATFORM=amd
   # Pass the prefix explicitly to the HIP/compiler checks: the clang++
@@ -50,6 +54,10 @@ build() {
   # ($ROCM_PATH/amdgcn/bitcode) and vendor stacks. --rocm-path resolves both.
   _rocm_flags="--rocm-path=$ROCM_PATH"
 
+  # The server links llama-ui unconditionally, but the prebuilt UI asset
+  # fetch from the HF bucket fails validation (the "latest" archive lacks
+  # the expected SPA files), so build with an empty embedded UI. Studio
+  # serves its own frontend and never uses the embedded one.
   cmake -S . -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_C_COMPILER="$ROCM_PATH/llvm/bin/clang" \
@@ -62,6 +70,8 @@ build() {
     -DLLAMA_BUILD_EXAMPLES=OFF \
     -DLLAMA_BUILD_SERVER=ON \
     -DLLAMA_BUILD_BORINGSSL=ON \
+    -DLLAMA_BUILD_UI=OFF \
+    -DLLAMA_USE_PREBUILT_UI=OFF \
     -DGGML_OPENMP=OFF \
     -DGGML_RPC=ON \
     -DGGML_HIP_ROCWMMA_FATTN=OFF \
@@ -74,7 +84,7 @@ build() {
 }
 
 package() {
-  cd "$srcdir/llama.cpp"
+  cd "$srcdir/llama.cpp-$_commit"
   local _dest="$pkgdir/usr/lib/unsloth/llama.cpp"
   install -dm755 "$_dest/build/bin"
   # Runtime binaries + shared libs (libggml*, backend modules).
