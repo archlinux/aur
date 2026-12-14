@@ -1,6 +1,6 @@
 # Maintainer: AkitaOnRails <fabio.akita@gmail.com>
 pkgname=frank-sherlock-bin
-pkgver=0.8.2
+pkgver=0.8.3
 pkgrel=1
 pkgdesc="Local-only, AI-powered image cataloging and search system"
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=('frank-sherlock')
 conflicts=('frank-sherlock')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.AppImage::${url}/releases/download/v${pkgver}/frank_sherlock_${pkgver}_amd64.AppImage")
-sha256sums=('8813485fa66d7f9852a387ee2e9de75ed8f6dd9e50626bf7d6bd23f874910bef')
+sha256sums=('d333e00f90f8f7185ff8e1805573273265a379187c7ddeaa59714e52814c9a3c')
 noextract=("${pkgname}-${pkgver}.AppImage")
 
 prepare() {
