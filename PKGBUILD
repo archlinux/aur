@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=KernelKnn
-_pkgver=1.1.6
+_pkgver=1.1.7
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -27,8 +27,8 @@ optdepends=(
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('706d5a5239d98fbd74c25a8bd85b7a9a')
-b2sums=('067c9982af7e3b76b6b32aac1f2a0136f204d4ed4dd26193c08b59e6bcdbf4f7187da18383aaad5d6b05bc53914ad893eb4932a64aec5bea9a0609d2e6d0d07c')
+md5sums=('f6b16acded03f522788d24a6f2eabd0c')
+b2sums=('4f151a7f20a8f19eab5c0a053f8c09f62f30c172dce097a4eb63297e1ad06148becf0000e1382bf8a3cabc154baa53811cd7d254b1b7f065f54fdaa353e23791')
 
 build() {
   mkdir build
