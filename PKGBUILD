@@ -1,6 +1,6 @@
 # Maintainer: Sofian Jafar <skjafar@gmail.com>
 pkgname=dshub-bin
-pkgver=0.3.7
+pkgver=0.3.8
 pkgrel=1
 pkgdesc="Native desktop application for monitoring and controlling industrial devices via TCP/UDP"
 arch=('x86_64')
@@ -26,8 +26,8 @@ source=(
     "dshub-${pkgver}-linux.tar.gz::${url}/releases/download/v${pkgver}/dshub-linux.tar.gz"
     "dshub-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('b8777bed8dded9c7ffbeb4860017c72032ed9b0633da516d9fdaba07acf3553d'
-            '89e1e9cdf4fee1ced72b0235400adfeedf3f9c42452e7d7bf3324bb3ef0a1420')
+sha256sums=('747b9c106691a94d2e7cb60a00de12451aaedc283e38613af3e7f252c7cd4724'
+            '6d0ad18130f6c9c3f60b70414a86c2a59c3c75773e97918ebf8635f9d2fb2626')
 
 package() {
     install -Dm755 "${srcdir}/dshub" "${pkgdir}/usr/bin/dshub"
