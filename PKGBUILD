@@ -1,4 +1,5 @@
 # Maintainer: Frestein <fresteinart@gmail.com>
+# Contributor: Arnaud Berthomier <oz@cyprio.net>
 
 _pkgname=telegram-tdlib
 pkgname=${_pkgname}
