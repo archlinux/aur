@@ -4,7 +4,7 @@
 # and published to the AUR with packaging/aur/publish.sh (see RELEASING.md). Don't edit it on the AUR directly.
 pkgname=xtouch-daemon-bin
 _pkgname=xtouch-daemon
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="Use a Behringer X-Touch Extender as a hardware mixer for PipeWire: motor faders, meters, scribble strips"
 arch=('x86_64')
@@ -22,7 +22,7 @@ conflicts=("${_pkgname}")
 # the bundled Python comes ready to run: stripping breaks its binaries
 options=('!strip' '!debug')
 source=("${_pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}-x86_64.tar.gz")
-sha256sums=('525912aa22793ef1aa48d2af222e2b5475b316f587bc6452c50bae124f8bcd8a')
+sha256sums=('fa478ee6fce298b12b01bd827096687f04a237351fc86176926cca0a4e39297e')
 
 check() {
 	cd "${srcdir}/${_pkgname}-${pkgver}-x86_64"
