@@ -6,12 +6,12 @@
 pkgname=libfprint-tod-git
 _pkgdirname=libfprint
 pkgver=1.95.1+tod1
-pkgrel=1
+pkgrel=2
 pkgdesc="Library for fingerprint readers - TOD version"
 arch=(x86_64)
 url="https://fprint.freedesktop.org/"
 license=(LGPL)
-depends=('libgusb>=0.3.0' nss pixman libgudev)
+depends=('libgusb>=0.3.0' openssl pixman libgudev)
 makedepends=(git glib2-devel gobject-introspection gtk-doc 'meson>=0.49.0')
 checkdepends=(python python-cairo python-gobject 'umockdev>=0.13.2')
 optdepends=()
