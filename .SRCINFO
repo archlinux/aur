@@ -1,6 +1,6 @@
 pkgbase = snout-bin
 	pkgdesc = Rime input method init and update tool with Wanxiang, Ice, Frost, and Mint support
-	pkgver = 0.6.1
+	pkgver = 0.6.2
 	pkgrel = 1
 	url = https://github.com/ca-x/snout
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = snout-bin
 	conflicts = snout
 	options = !strip
 	options = !debug
-	source_x86_64 = snout-0.6.1-linux-x86_64::https://github.com/ca-x/snout/releases/download/v0.6.1/snout-v0.6.1-linux-x86_64
-	sha256sums_x86_64 = 382f8749944de9a7afa099220f24cda4ec3abf525bcbfd9053a75253ec183c93
-	source_aarch64 = snout-0.6.1-linux-aarch64::https://github.com/ca-x/snout/releases/download/v0.6.1/snout-v0.6.1-linux-aarch64
-	sha256sums_aarch64 = c6652302806968e33d6cf12bf7b19487b82c84986b605ad34a02c8664e3097f8
+	source_x86_64 = snout-0.6.2-linux-x86_64::https://github.com/ca-x/snout/releases/download/v0.6.2/snout-v0.6.2-linux-x86_64
+	sha256sums_x86_64 = 350988ac7af80f3b1a3c93538e491c15a286356daae40efd5e98e4e5b7a4d66e
+	source_aarch64 = snout-0.6.2-linux-aarch64::https://github.com/ca-x/snout/releases/download/v0.6.2/snout-v0.6.2-linux-aarch64
+	sha256sums_aarch64 = 829d4e3ad07b4aaf5f8d0844f1a9f7dc67f04a64e468537f97eb3dece86b1d1a
 
 pkgname = snout-bin
