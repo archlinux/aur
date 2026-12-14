@@ -1,10 +1,10 @@
 # Maintainer: realazizk <https://github.com/realazizk>
-# The release package, built and attested by GitHub Actions; verify it with:
-#   gh attestation verify omastation-$pkgver-$_rel-x86_64.pkg.tar.zst -R realazizk/omastation
+# The release packages, built and attested by GitHub Actions; verify one with:
+#   gh attestation verify omastation-$pkgver-$_rel-<level>.pkg.tar.zst -R realazizk/omastation
 
 pkgname=omastation-bin
 _pkgname=omastation
-pkgver=0.1.1
+pkgver=0.1.2
 _rel=1
 pkgrel=1
 pkgdesc="RDP server for your Hyprland desktop"
@@ -20,11 +20,45 @@ conflicts=("$_pkgname")
 backup=(etc/ufw/applications.d/omastation)
 options=(!debug !strip)
 install=$pkgname.install
-source=("$_pkgname-$pkgver-$_rel-x86_64.pkg.tar.zst::$url/releases/download/v$pkgver/$_pkgname-$pkgver-$_rel-x86_64.pkg.tar.zst")
-noextract=("$_pkgname-$pkgver-$_rel-x86_64.pkg.tar.zst")
-sha256sums=('8b2d4b1e37a1e5709a9c5d4da6be70262b6b370981a5ab472b0289b5dbdcc314')
+source=(
+  "$_pkgname-$pkgver-$_rel-x86_64.pkg.tar.zst::$url/releases/download/v$pkgver/$_pkgname-$pkgver-$_rel-x86_64.pkg.tar.zst"
+  "$_pkgname-$pkgver-$_rel-x86_64_v2.pkg.tar.zst::$url/releases/download/v$pkgver/$_pkgname-$pkgver-$_rel-x86_64_v2.pkg.tar.zst"
+  "$_pkgname-$pkgver-$_rel-x86_64_v3.pkg.tar.zst::$url/releases/download/v$pkgver/$_pkgname-$pkgver-$_rel-x86_64_v3.pkg.tar.zst"
+  "$_pkgname-$pkgver-$_rel-x86_64_v4.pkg.tar.zst::$url/releases/download/v$pkgver/$_pkgname-$pkgver-$_rel-x86_64_v4.pkg.tar.zst"
+)
+noextract=(
+  "$_pkgname-$pkgver-$_rel-x86_64.pkg.tar.zst"
+  "$_pkgname-$pkgver-$_rel-x86_64_v2.pkg.tar.zst"
+  "$_pkgname-$pkgver-$_rel-x86_64_v3.pkg.tar.zst"
+  "$_pkgname-$pkgver-$_rel-x86_64_v4.pkg.tar.zst"
+)
+# Updated on each release by packaging/aur/publish.sh (updpkgsums).
+sha256sums=('ec326ac87fa48a9a27e5105bfa25113b8d3d12b095c28872ced1735b5f58e074'
+            '6a1ca5ddfe76bbaa2fcf7a4460c0358e33ca551d15d40daad0fce97f6ba535b7'
+            'cf66340c5545c8fcc7bc68bec32454bddfd733cc6fc0ea45479ba0d972a52982'
+            '5a46b9f5f0c25de882ecb9da6370972d891602abedf24c0be2e18ddb880ba3b0')
+
+# Pick the highest x86-64 microarchitecture level glibc's loader says this CPU supports.
+# Set OMASTATION_CPU (x86_64, x86_64_v2, x86_64_v3, or x86_64_v4) to override.
+_cpu_level() {
+  [ -n "${OMASTATION_CPU:-}" ] && { echo "$OMASTATION_CPU"; return; }
+  case $(LC_ALL=C /usr/lib/ld-linux-x86-64.so.2 --help 2>/dev/null) in
+    *"x86-64-v4 (supported"*) echo x86_64_v4 ;;
+    *"x86-64-v3 (supported"*) echo x86_64_v3 ;;
+    *"x86-64-v2 (supported"*) echo x86_64_v2 ;;
+    *) echo x86_64 ;;
+  esac
+}
 
 package() {
-  bsdtar -xf "$_pkgname-$pkgver-$_rel-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude '.*'
+  local cpu archive
+  cpu=$(_cpu_level)
+  archive="$_pkgname-$pkgver-$_rel-$cpu.pkg.tar.zst"
+  if [ ! -f "$srcdir/$archive" ]; then
+    error "Unknown OMASTATION_CPU=$cpu (expected x86_64, x86_64_v2, x86_64_v3, or x86_64_v4)"
+    return 1
+  fi
+  msg2 "Installing $cpu build"
+  bsdtar -xf "$srcdir/$archive" -C "$pkgdir" --exclude '.*'
   mv "$pkgdir/usr/share/licenses/$_pkgname" "$pkgdir/usr/share/licenses/$pkgname"
 }

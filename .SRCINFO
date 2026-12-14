@@ -1,6 +1,6 @@
 pkgbase = omastation-bin
 	pkgdesc = RDP server for your Hyprland desktop
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/realazizk/omastation
 	install = omastation-bin.install
@@ -25,13 +25,22 @@ pkgbase = omastation-bin
 	optdepends = openh264: H.264 in software without a VA-API GPU (NVIDIA, virtual machines)
 	optdepends = pipewire: audio to the client, the client microphone as a source (with wireplumber)
 	optdepends = ufw: firewall profile for port 3389 (TCP and UDP)
-	provides = omastation=0.1.1
+	provides = omastation=0.1.2
 	conflicts = omastation
-	noextract = omastation-0.1.1-1-x86_64.pkg.tar.zst
+	noextract = omastation-0.1.2-1-x86_64.pkg.tar.zst
+	noextract = omastation-0.1.2-1-x86_64_v2.pkg.tar.zst
+	noextract = omastation-0.1.2-1-x86_64_v3.pkg.tar.zst
+	noextract = omastation-0.1.2-1-x86_64_v4.pkg.tar.zst
 	options = !debug
 	options = !strip
 	backup = etc/ufw/applications.d/omastation
-	source = omastation-0.1.1-1-x86_64.pkg.tar.zst::https://github.com/realazizk/omastation/releases/download/v0.1.1/omastation-0.1.1-1-x86_64.pkg.tar.zst
-	sha256sums = 8b2d4b1e37a1e5709a9c5d4da6be70262b6b370981a5ab472b0289b5dbdcc314
+	source = omastation-0.1.2-1-x86_64.pkg.tar.zst::https://github.com/realazizk/omastation/releases/download/v0.1.2/omastation-0.1.2-1-x86_64.pkg.tar.zst
+	source = omastation-0.1.2-1-x86_64_v2.pkg.tar.zst::https://github.com/realazizk/omastation/releases/download/v0.1.2/omastation-0.1.2-1-x86_64_v2.pkg.tar.zst
+	source = omastation-0.1.2-1-x86_64_v3.pkg.tar.zst::https://github.com/realazizk/omastation/releases/download/v0.1.2/omastation-0.1.2-1-x86_64_v3.pkg.tar.zst
+	source = omastation-0.1.2-1-x86_64_v4.pkg.tar.zst::https://github.com/realazizk/omastation/releases/download/v0.1.2/omastation-0.1.2-1-x86_64_v4.pkg.tar.zst
+	sha256sums = ec326ac87fa48a9a27e5105bfa25113b8d3d12b095c28872ced1735b5f58e074
+	sha256sums = 6a1ca5ddfe76bbaa2fcf7a4460c0358e33ca551d15d40daad0fce97f6ba535b7
+	sha256sums = cf66340c5545c8fcc7bc68bec32454bddfd733cc6fc0ea45479ba0d972a52982
+	sha256sums = 5a46b9f5f0c25de882ecb9da6370972d891602abedf24c0be2e18ddb880ba3b0
 
 pkgname = omastation-bin
