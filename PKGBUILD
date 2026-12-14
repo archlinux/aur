@@ -4,7 +4,7 @@
 pkgbase=python-sabctools
 pkgname='python-sabctools'
 _name=sabctools
-pkgver=9.6.3
+pkgver=10.5.0
 pkgrel=1
 pkgdesc="implements three main sets of C implementations that are used within SABnzbd"
 arch=('any')
@@ -12,7 +12,7 @@ url="https://github.com/sabnzbd/sabctools/"
 license=(GPL-2.0-only)
 makedepends=('python-setuptools')
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name}/${_name}-${pkgver}.tar.gz")
-sha512sums=('93b0aa3c6a56665e481a648cbd70c1b3161f6341a1188e2f6084ee640ea05cbdd648de0b81b83b0088890109d592a531f778562893a410fe38844cb83cdef852')
+sha512sums=('3a09d85e4db69770cb94be7f862d7315b9487c410d2732a8eb789aa5424d3737a88bce3570f79b472a369dccb562930b167ee3fc507eddaec08c00634a5cf29c')
 
 package() {
   cd "${srcdir}/${_name}-${pkgver}"

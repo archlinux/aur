@@ -1,12 +1,12 @@
 pkgbase = python-sabctools
 	pkgdesc = implements three main sets of C implementations that are used within SABnzbd
-	pkgver = 9.6.3
+	pkgver = 10.5.0
 	pkgrel = 1
 	url = https://github.com/sabnzbd/sabctools/
 	arch = any
 	license = GPL-2.0-only
 	makedepends = python-setuptools
-	source = https://files.pythonhosted.org/packages/source/s/sabctools/sabctools-9.6.3.tar.gz
-	sha512sums = 93b0aa3c6a56665e481a648cbd70c1b3161f6341a1188e2f6084ee640ea05cbdd648de0b81b83b0088890109d592a531f778562893a410fe38844cb83cdef852
+	source = https://files.pythonhosted.org/packages/source/s/sabctools/sabctools-10.5.0.tar.gz
+	sha512sums = 3a09d85e4db69770cb94be7f862d7315b9487c410d2732a8eb789aa5424d3737a88bce3570f79b472a369dccb562930b167ee3fc507eddaec08c00634a5cf29c
 
 pkgname = python-sabctools
