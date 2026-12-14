@@ -1,7 +1,7 @@
 # Maintainer: Hekzory (https://github.com/Hekzory/hid-atk/issues)
 _pkgname=hid-atk
 pkgname=${_pkgname}-dkms
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Battery, voltage and wireless link reporting for ATK mice'
 arch=('any')
@@ -10,7 +10,7 @@ license=('GPL-2.0-only')
 depends=('dkms')
 optdepends=('upower: desktop battery status' 'lm_sensors: read voltage with sensors')
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a5edbe0f6982fed54501d4ef59c6f1c43a04e5223f1b0280b4f934fbba4861d4')
+sha256sums=('b66b82ee396e2c9196c4a53c1e58559b07a45925968f784cb1c2c22f4453be21')
 
 check() {
     make -C "${_pkgname}-${pkgver}" test
