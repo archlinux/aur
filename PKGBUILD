@@ -1,7 +1,7 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from GLM 5.3 Flash.
+# Created with assistance from Hy4 flash.
 pkgname=vykar-gui-bin
-pkgver=0.24.0
+pkgver=0.30.0
 pkgrel=1
 pkgdesc="Desktop GUI for Vykar backup — Slint-based, with system tray and scheduled backups"
 arch=('x86_64' 'aarch64')
@@ -13,9 +13,9 @@ depends=('fontconfig' 'libxkbcommon' 'libgl' 'xdotool')
 provides=('vykar-gui')
 conflicts=('vykar-gui')
 source_x86_64=("vykar-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/borgbase/vykar/releases/download/v${pkgver}/vykar-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('dd61cf26975f8c420e50ad59d1e1a4d388b3b0cf602663915eeb940277d3d10d')
+sha256sums_x86_64=('1660d8e31e104ed302c13f7c4de602ec2bb0c1fe65c2dd861b129c2f648b3a80')
 source_aarch64=("vykar-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/borgbase/vykar/releases/download/v${pkgver}/vykar-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_aarch64=('984c05fb5a251b5de792249ce72891ff76534849d1325d2d445c27b2c7f7b7f3')
+sha256sums_aarch64=('b32a20a74ab04c19f44ca9cc42f0d17bd9c73440b45dbb5a8fed5fea5c3d5bc4')
 
 package() {
     cd "$srcdir"
