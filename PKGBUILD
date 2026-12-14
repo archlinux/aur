@@ -2,7 +2,7 @@
 
 pkgname=whatsapp-linux-covenant
 _pkgname=whatsapp-desktop-linux
-pkgver=1.6.7
+pkgver=1.6.9
 pkgrel=1
 pkgdesc="WhatsApp desktop client with privacy blur, resizable chats and avatar mode"
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('gtk3' 'nss' 'alsa-lib')
 provides=('whatsapp-desktop-linux' 'whatsapp-linux-covenant-bin')
 conflicts=('whatsapp-desktop-linux')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/araujo791/Whatsapp-Linux-Covenant/releases/download/v${pkgver}/whatsapp-linux-covenant-${pkgver}-x86_64.tar.gz")
-sha256sums=('903fd92b3e650048ea19f0ae33a613f87fcd7e22265d1d13b4e1def407da613a')
+sha256sums=('39cb183d658b7de9c4ce603337850782b2a650ab51c556cfb0b094e914b76185')
 
 package() {
   local _srcdir="${srcdir}/${_pkgname}-${pkgver}"
