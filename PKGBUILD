@@ -1,7 +1,7 @@
 # Maintainer: karboncore
 
 pkgname=mealie
-pkgver=3.32.0
+pkgver=3.33.0
 pkgrel=1
 pkgdesc='A self hosted recipe manager'
 arch=(any)
@@ -16,7 +16,7 @@ source=(https://github.com/mealie-recipes/mealie/archive/refs/tags/v${pkgver}.ta
         mealie.sysusers
         mealie.tmpfiles
         mealie.conf)
-sha256sums=('c4683ae836ac44ae0025e8c4d7a52892629bbcc5a934c0d524a7c2b46dde6803'
+sha256sums=('b3cfb8bb510a2f031e980241e86fae9e47c71b37b322be190e691f4f157afbe6'
             '8e77846ef67dcc7306ce63232df859624ced3a788550f68794f260ded22c8d11'
             '53b9ceb69243a2d1b6954b1fd052e210622b9a60e6abbd4714c90ed34c3e64fa'
             '1a6b434a125f6940e53f8ba6613426f50c8ca8d5e7a447a80efd57016b917208'
