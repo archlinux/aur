@@ -1,7 +1,7 @@
 # Maintainer: Ross <git@ross.ch>
 
 pkgname=docker-secrets-engine-shim
-pkgver=0.5.2 # renovate: datasource=github-releases depName=chadsr/docker-secrets-engine-shim
+pkgver=0.5.3 # renovate: datasource=github-releases depName=chadsr/docker-secrets-engine-shim
 pkgrel=1
 pkgdesc="Unofficial Docker Secrets Engine implementation, via docker-credential-helpers"
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ provides=('docker-secrets-engine')
 conflicts=('docker-secrets-engine' 'docker-secrets-engine-bin')
 install=docker-secrets-engine-shim.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('17d95c8b09bde80fc8567924563f599e9e44943d2ad02daa32735c1af569dda99ef9cb15dc48a6e54c24794ad70f9a4ae965c41f7706201803d483b041818672')
+b2sums=('0d133a0ccbad886d1e4ae4e0c1fc3e37dff7c3bc632fcffb133349456b0623a17752d8054c0d913d2a27b8f12bdcf3633fb8da20fc06ec3ece454877843606b7')
 
 prepare() {
 	cd "$pkgname-$pkgver"
