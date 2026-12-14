@@ -1,19 +1,19 @@
 pkgbase = git-town-bin
 	pkgdesc = Git workflow automation to keep branches in sync and reduce merge conflicts.Written in Go.
-	pkgver = 24.2.0
+	pkgver = 24.3.0
 	pkgrel = 1
 	url = https://www.git-town.com/
 	arch = aarch64
 	arch = x86_64
 	license = MIT
 	depends = git
-	provides = git-town=24.2.0
+	provides = git-town=24.3.0
 	conflicts = git-town
-	source = LICENSE-24.2.0::https://raw.githubusercontent.com/git-town/git-town/v24.2.0/LICENSE
+	source = LICENSE-24.3.0::https://raw.githubusercontent.com/git-town/git-town/v24.3.0/LICENSE
 	sha256sums = eec8a092b92231375231488d27b959e2fa2be80559c97db60c1b0458d3298791
-	source_aarch64 = git-town-24.2.0-aarch64.pkg.tar.zst::https://github.com/git-town/git-town/releases/download/v24.2.0/git-town_linux_arm_64.pkg.tar.zst
-	sha256sums_aarch64 = f3d5d327474a75fcd91bf2786a172311afe9493424427339da4a78ea6aade868
-	source_x86_64 = git-town-24.2.0-x86_64.pkg.tar.zst::https://github.com/git-town/git-town/releases/download/v24.2.0/git-town_linux_intel_64.pkg.tar.zst
-	sha256sums_x86_64 = 235217eede5b27ba2b4961ad14e2d80c170aade5443542f6e8f3c816a2bbdaa4
+	source_aarch64 = git-town-24.3.0-aarch64.pkg.tar.zst::https://github.com/git-town/git-town/releases/download/v24.3.0/git-town_linux_arm_64.pkg.tar.zst
+	sha256sums_aarch64 = 95634f0ec4ab581053f8b04ec730152b306c4d1acd89fbca22d158ee64063222
+	source_x86_64 = git-town-24.3.0-x86_64.pkg.tar.zst::https://github.com/git-town/git-town/releases/download/v24.3.0/git-town_linux_intel_64.pkg.tar.zst
+	sha256sums_x86_64 = 1312921ae39295d7e3d80f140188119ec096d86ba0f65ba0f23c8fdb945ffe95
 
 pkgname = git-town-bin
