@@ -13,11 +13,11 @@
 # 三者必须保持兄弟关系：主进程按 execPath 相对定位 resources/ 和 native/。
 
 pkgname=weq-bin
-pkgver=2.8.4
+pkgver=2.8.5
 pkgrel=1
 pkgdesc="QQ NT 本地聊天记录解密、导出、查看与年度报告"
 arch=('x86_64' 'aarch64')
-url="https://github.com/weq-devs/WeQ"
+url="https://github.com/DevvveQ/WeQ"
 # 上游 LICENSE 是 CC BY-NC-SA 4.0（见仓库根目录 LICENSE）。
 license=('CC-BY-NC-SA-4.0')
 depends=(
@@ -47,17 +47,17 @@ install="${pkgname}.install"
 source_x86_64=(
   "weq.sh"
   "weq.desktop"
-  "https://github.com/weq-devs/WeQ/releases/download/v${pkgver}/weQ-${pkgver}-linux-x64.tar.gz"
+  "https://github.com/DevvveQ/WeQ/releases/download/v${pkgver}/weQ-${pkgver}-linux-x64.tar.gz"
 )
 source_aarch64=(
   "weq.sh"
   "weq.desktop"
-  "https://github.com/weq-devs/WeQ/releases/download/v${pkgver}/weQ-${pkgver}-linux-arm64.tar.gz"
+  "https://github.com/DevvveQ/WeQ/releases/download/v${pkgver}/weQ-${pkgver}-linux-arm64.tar.gz"
 )
 # sha256（GitHub Release API 的 digest），由 publish-aur.mjs 填入；
 # 本地两个辅助文件的哈希由脚本一并算好。
-sha256sums_x86_64=('a8ca7825519d594dad299cd6422a98a9060ac8f91872d8d9155e215e7e2d3c19' 'e9df74452c972f4ba963fb5b3108cfa37646d62405fe73f8ec25782cd79a87f5' 'fe781b4709c79f3d42affa20980536802df03f3f8d2c6044c7c1751f67356ff5')
-sha256sums_aarch64=('a8ca7825519d594dad299cd6422a98a9060ac8f91872d8d9155e215e7e2d3c19' 'e9df74452c972f4ba963fb5b3108cfa37646d62405fe73f8ec25782cd79a87f5' '33506543d919ad766418b6214e4d9f194b6701abb0ec9eed89e1688a97e165c8')
+sha256sums_x86_64=('a8ca7825519d594dad299cd6422a98a9060ac8f91872d8d9155e215e7e2d3c19' 'e9df74452c972f4ba963fb5b3108cfa37646d62405fe73f8ec25782cd79a87f5' '6fea57d279ca442dac439a2dba39572dd075336778fb6846a7b09cb0b795fa3c')
+sha256sums_aarch64=('a8ca7825519d594dad299cd6422a98a9060ac8f91872d8d9155e215e7e2d3c19' 'e9df74452c972f4ba963fb5b3108cfa37646d62405fe73f8ec25782cd79a87f5' '60906815ea019ba84353d844760c03fb4e80902729c07ef26343383bc027e883')
 
 package() {
   # 上游按 x86_64 / arm64 命名 tarball，这里把 Arch 的 CARCH 映射过去。
