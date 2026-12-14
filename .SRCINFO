@@ -1,6 +1,6 @@
 pkgbase = bibata-cursor-gruvbox-git
 	pkgdesc = Gruvbox Bibata Cursor Themes, including hyprcursor and Xcursor
-	pkgver = 1.0.0.r0.f4ccfe8
+	pkgver = 1.0.0.r0.7df20e5
 	pkgrel = 1
 	url = https://github.com/NiciTheNici/bibata_cursor_gruvbox
 	arch = any
