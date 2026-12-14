@@ -1,6 +1,6 @@
 pkgbase = proxyman-bin
 	pkgdesc = Proxyman is a native, high-performance app, which enables developers to capture, inspect, and manipulate HTTP/HTTPS requests/responses with ease.
-	pkgver = 26.3.0
+	pkgver = 26.4.0
 	pkgrel = 1
 	url = https://proxyman.io
 	arch = x86_64
@@ -34,12 +34,12 @@ pkgbase = proxyman-bin
 	depends = libdrm
 	depends = at-spi2-core
 	depends = dbus
-	provides = proxyman=26.3.0
+	provides = proxyman=26.4.0
 	conflicts = proxyman
 	options = !strip
-	source = proxyman-26.3.0.AppImage::https://github.com/ProxymanApp/proxyman-windows-linux/releases/download/26.3.0/Proxyman-26.3.0.AppImage?v=26-3-0
+	source = proxyman-26.4.0.AppImage::https://github.com/ProxymanApp/proxyman-windows-linux/releases/download/26.4.0/Proxyman-26.4.0.AppImage?v=26-4-0
 	source = LICENSE.md
-	sha256sums = 97c22fded36858192992d2d06c550f239752c109f6e51e3244ad46751b17cf81
+	sha256sums = 697e7dfdd6ac31ed3a81f00aedf0afc7bf265027c38e819c20d27defe418ca14
 	sha256sums = 4e971de9ede9734b775a1fa13fcb28d4fe3553e3dec5670d28ab2cb9ec035104
 
 pkgname = proxyman-bin
