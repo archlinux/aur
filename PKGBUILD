@@ -2,8 +2,8 @@
 pkgname=lotti-bin
 _pkgname=Lotti
 _debname="com.matthiasn.${pkgname%-bin}"
-_pkgver=1.1.134
-_subver=4524
+_pkgver=1.1.135
+_subver=4525
 pkgver="${_pkgver}+${_subver}"
 pkgrel=1
 pkgdesc="A private logbook with a staff of personal AI assistants. Agents read what you record and propose what to do next — you approve the changes. End-to-end encrypted sync between your own devices — servers only ever see ciphertext. Local AI optional."
@@ -33,8 +33,11 @@ source=(
 	"${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/download/${pkgver}/${_pkgname}-${_pkgver}-x86_64.AppImage"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('8c24ccbb07bbe75bbdf143fa1ca646977655c486bc4ea596852b19f1b91bba5a'
-			'd7002fa1a9ae60749490e982fa8a4f4622f7381b02559f5b014df033c0773a3c')
+sha256sums=('ec63786df273618078e1e1707b05214a7ad5d2390a13d77e5454b1a8f27df357'
+            'd7002fa1a9ae60749490e982fa8a4f4622f7381b02559f5b014df033c0773a3c')
+_get_app_dir() {
+	printf '%s\n' "${srcdir}/squashfs-root"
+}
 _install_icons() {
 	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
 	while IFS= read -r -d '' _i; do
@@ -48,21 +51,23 @@ _install_icons() {
 		-type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
 }
 prepare() {
+	_app_dir="$(_get_app_dir)"
 	sed -i -e "
 		s/@appname@/${pkgname%-bin}/g
 		s/@runname@/parecord/g
 	" "${srcdir}/${pkgname%-bin}.sh"
-	rm -rf "${srcdir}/squashfs-root"
+	rm -rf "${_app_dir}"
 	chmod +x "${srcdir}/${pkgname%-bin}-${pkgver}-${CARCH}.AppImage"
 	"${srcdir}/${pkgname%-bin}-${pkgver}-${CARCH}.AppImage" --appimage-extract > /dev/null
-	sed -i "s/^Icon=.*/Icon=${pkgname%-bin}/g" "${srcdir}/squashfs-root/usr/share/applications/${_debname}.desktop"
-	sed -i "s/${_debname}/${pkgname%-bin}/g" "${srcdir}/squashfs-root/usr/share/metainfo/${_debname}.metainfo.xml"
-	ln -sf "/usr/bin/ffmpeg" "${srcdir}/squashfs-root/usr/bin/${pkgname%-bin}"
+	sed -i "s/^Icon=.*/Icon=${pkgname%-bin}/g" "${_app_dir}/usr/share/applications/${_debname}.desktop"
+	sed -i "s/${_debname}/${pkgname%-bin}/g" "${_app_dir}/usr/share/metainfo/${_debname}.metainfo.xml"
+	ln -sf "/usr/bin/ffmpeg" "${_app_dir}/usr/bin/${pkgname%-bin}"
 }
 package() {
+	_app_dir="$(_get_app_dir)"
 	install -Dm755 "${srcdir}/${pkgname%-bin}.sh" "${pkgdir}/usr/bin/${pkgname%-bin}"
-	cp -a "${srcdir}/squashfs-root/usr/"{bin,lib} "${pkgdir}/usr"
-	install -Dm644 "${srcdir}/squashfs-root/usr/share/applications/${_debname}.desktop" "${pkgdir}/usr/share/applications/${pkgname%-bin}.desktop"
+	cp -a "${_app_dir}/usr/"{bin,lib} "${pkgdir}/usr"
+	install -Dm644 "${_app_dir}/usr/share/applications/${_debname}.desktop" "${pkgdir}/usr/share/applications/${pkgname%-bin}.desktop"
 	_install_icons
-	install -Dm644 "${srcdir}/squashfs-root/usr/share/metainfo/${_debname}.metainfo.xml" "${pkgdir}/usr/share/metainfo/${pkgname%-bin}.metainfo.xml"
+	install -Dm644 "${_app_dir}/usr/share/metainfo/${_debname}.metainfo.xml" "${pkgdir}/usr/share/metainfo/${pkgname%-bin}.metainfo.xml"
 }
