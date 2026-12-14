@@ -1,6 +1,6 @@
 # Maintainer: Psychotoxic <psychotoxic@gmx.de>
 pkgname=psysonic
-pkgver=1.56.0
+pkgver=1.57.0
 pkgrel=1
 pkgdesc="Desktop music player for Subsonic API-compatible servers (Navidrome, Gonic, etc.)"
 arch=('x86_64')
@@ -52,6 +52,10 @@ build() {
   # "undefined reference to ring_core_*" even though the symbols exist in the .a.
   # Strip CFLAGS/CXXFLAGS entirely so ring builds plain ELF objects.
   unset CFLAGS CXXFLAGS
+
+  # Name the MPRIS desktop entry after the installed psysonic.desktop (as the
+  # Nix package does); without it Linux media controls fall back to "Psysonic".
+  export PSYSONIC_DESKTOP_ENTRY=psysonic
 
   npm install
   npm run tauri:build -- --no-bundle
