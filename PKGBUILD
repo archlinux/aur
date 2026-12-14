@@ -2,8 +2,8 @@
 # Contributor: Alfonso Saavedra "Son Link" <sonlink.dourden@gmail.com>
 
 pkgname=zesarux-git
-pkgver=ZEsarUX.13.1.Beta1.r6.gf66428b
-_ver=13.1
+pkgver=ZEsarUX.13.1.Beta1.r191.g677604a
+_ver=14.0
 pkgrel=1
 epoch=3
 pkgdesc="A Zx80/Zx81/Z88, Zx Spectrum 16/48/128/+2/+2A and ZX-Uno emulator with ULAPlus support. Development version."
