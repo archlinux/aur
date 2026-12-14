@@ -1,14 +1,6 @@
-# makepkg 构建目录与产物
-/src/
-/pkg/
-/*.pkg.tar.*
-/*.pkg.tar.*.sig
-
-# makepkg 下载的源码包
-/*.deb
-/*.tar.gz
-/*.tar.xz
-/*.tar.zst
-
-# 构建日志
-/makepkg-*.log
+# 白名单：默认忽略全部，只保留打包必需的文件。
+# 新增 .install、补丁等辅助文件时，须在此显式放行。
+/*
+!/.gitignore
+!/PKGBUILD
+!/.SRCINFO
