@@ -1,6 +1,6 @@
 pkgbase = python-geo-picture-tag-reader
 	pkgdesc = Read and write standardized metadata from geolocated pictures EXIF metadata
-	pkgver = 1.8.2
+	pkgver = 1.11.1
 	pkgrel = 1
 	url = https://gitlab.com/panoramax/server/geo-picture-tag-reader
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = python-geo-picture-tag-reader
 	makedepends = python-installer
 	makedepends = python-setuptools
 	makedepends = python-wheel
-	makedepends = python-flit-core
-	depends = python>=3.9
+	makedepends = python-flit-core3
+	depends = python>=3.12
 	depends = python-pyexiv2
 	depends = python-pytz
 	depends = python-rtree
@@ -19,7 +19,7 @@ pkgbase = python-geo-picture-tag-reader
 	depends = python-types-python-dateutil
 	depends = python-types-pytz
 	depends = python-xmltodict
-	source = https://gitlab.com/panoramax/server/geo-picture-tag-reader/-/archive/1.8.2/geo-picture-tag-reader-1.8.2.tar.gz
-	b2sums = 54c176fb730120329733127583e6df4d33c775a4f0cf7db0f7e5a570aeb2397ef13b4a22792812e0f698ea9685250f19fc17a8412c28a5d57b5e79d833601b19
+	source = https://gitlab.com/panoramax/server/geo-picture-tag-reader/-/archive/1.11.1/geo-picture-tag-reader-1.11.1.tar.gz
+	b2sums = ff23aa91427f9e348daf3c9c9a59d65401f34675d33f2e320b5b62b6443830eed9df9f8a25fadf7e3a576dd0e7fd09d4ea0048a492b7e17d3581f5a799b1c45c
 
 pkgname = python-geo-picture-tag-reader
