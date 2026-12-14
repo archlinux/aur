@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=lyricistant-bin
-pkgver=3.5.0
+pkgver=3.5.1
 pkgrel=1
 pkgdesc="A helpful writing assistant for lyricists!"
 arch=(
@@ -19,9 +19,9 @@ source=(
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.AppImage::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}-linux_arm64.AppImage")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}-linux_x86_64.AppImage")
 sha256sums=('a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('1a3668fe5e871a9f02301d67ae75849c77c09c065d04427b4d2d7792bd571db9')
-sha256sums_x86_64=('0a8e0e84af92353a4b96b154aa9ac914077f6c778510d53f7ea16f1b71f0ced4')
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums_aarch64=('55531654b1285db89287c0a1a3d313c815859fc877a82d1c9a2b983ccea54cee')
+sha256sums_x86_64=('94e5fb41d59b7dd73a6757a6024a719dc7edcfb07d2fc417572a6ca5bf9f90a1')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null

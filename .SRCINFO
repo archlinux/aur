@@ -1,21 +1,21 @@
 pkgbase = lyricistant-bin
 	pkgdesc = A helpful writing assistant for lyricists!
-	pkgver = 3.5.0
+	pkgver = 3.5.1
 	pkgrel = 1
 	url = https://lyricistant.app/
 	arch = aarch64
 	arch = x86_64
 	license = GPL-3.0-only
-	provides = lyricistant=3.5.0
+	provides = lyricistant=3.5.1
 	conflicts = lyricistant
 	source = lyricistant.js
 	source = lyricistant.sh
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = lyricistant-3.5.0-aarch64.AppImage::https://github.com/wardellbagby/lyricistant/releases/download/v3.5.0/lyricistant-linux_arm64.AppImage
-	sha256sums_aarch64 = 1a3668fe5e871a9f02301d67ae75849c77c09c065d04427b4d2d7792bd571db9
-	source_x86_64 = lyricistant-3.5.0-x86_64.AppImage::https://github.com/wardellbagby/lyricistant/releases/download/v3.5.0/lyricistant-linux_x86_64.AppImage
-	sha256sums_x86_64 = 0a8e0e84af92353a4b96b154aa9ac914077f6c778510d53f7ea16f1b71f0ced4
+	source_aarch64 = lyricistant-3.5.1-aarch64.AppImage::https://github.com/wardellbagby/lyricistant/releases/download/v3.5.1/lyricistant-linux_arm64.AppImage
+	sha256sums_aarch64 = 55531654b1285db89287c0a1a3d313c815859fc877a82d1c9a2b983ccea54cee
+	source_x86_64 = lyricistant-3.5.1-x86_64.AppImage::https://github.com/wardellbagby/lyricistant/releases/download/v3.5.1/lyricistant-linux_x86_64.AppImage
+	sha256sums_x86_64 = 94e5fb41d59b7dd73a6757a6024a719dc7edcfb07d2fc417572a6ca5bf9f90a1
 
 pkgname = lyricistant-bin
 	depends = electron
