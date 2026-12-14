@@ -2,18 +2,19 @@
 
 pkgname=python-weasel
 _pkg="${pkgname#python-}"
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="A small and easy workflow system"
 url="https://github.com/explosion/weasel/"
 depends=(
+    "python-click"
     "python-confection"
     "python-wasabi"
     "python-srsly"
     "python-typer"
     "python-cloudpathlib"
     "python-smart_open"
-    "python-httpx"
+    "python-httpx2"
     "python-pydantic"
 )
 makedepends=(
@@ -25,11 +26,16 @@ makedepends=(
 license=("MIT")
 arch=(any)
 source=("${pkgname}-${pkgver}-${pkgrel}.tar.gz::${url}/releases/download/release-v${pkgver}/${_pkg}-${pkgver}.tar.gz")
-sha256sums=("ca5dbfd24002dd85bd8a73a7f02d2471744c1b1a64d25698e05bb587a099a43e")
+sha256sums=("9d7a05e976956a2506e9b0c7615187b0591f7922153070a98e8bb25272892639")
 
 build() {
     cd ${_pkg}-${pkgver}
     python -m build --wheel --no-isolation
+}
+
+check() {
+    cd ${_pkg}-${pkgver}
+    python -m pytest
 }
 
 package() {
