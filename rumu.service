@@ -4,9 +4,10 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
-# Through the user's login shell, so the agent's bash tool sees the
-# same PATH as a terminal rather than systemd's minimal one.
-ExecStart=/bin/sh -c 'exec "$${SHELL:-/bin/sh}" -lc "exec /usr/bin/rumu"'
+ExecStart=/usr/bin/rumu
+# Take the login shell's environment (PATH and all), not systemd's
+# minimal one, for the tools rumu runs.
+Environment=RUMU_LOGIN_SHELL_ENV=1
 Restart=on-failure
 RestartSec=5
 
