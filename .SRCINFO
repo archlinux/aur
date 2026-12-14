@@ -1,14 +1,14 @@
 pkgbase = confluence-cli
 	pkgdesc = Command-line interface for Atlassian Confluence
-	pkgver = 2.31.5
+	pkgver = 2.31.6
 	pkgrel = 1
 	url = https://github.com/pchuri/confluence-cli
 	arch = any
 	license = MIT
 	makedepends = npm
 	depends = nodejs
-	noextract = confluence-cli-2.31.5.tgz
-	source = confluence-cli-2.31.5.tgz::https://registry.npmjs.org/confluence-cli/-/confluence-cli-2.31.5.tgz
-	sha256sums = f1761146532b35e704cf03294398b1a31c3b7dbebd2c18320f2a132932c6cdb1
+	noextract = confluence-cli-2.31.6.tgz
+	source = confluence-cli-2.31.6.tgz::https://registry.npmjs.org/confluence-cli/-/confluence-cli-2.31.6.tgz
+	sha256sums = 25c8cf90ff95cd115cb7ae2011b74bec4a26e139192b971e90a6bfd56810eddf
 
 pkgname = confluence-cli
