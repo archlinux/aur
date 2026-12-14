@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=bili-shadowreplay-bin
 _pkgname='BiliBili ShadowReplay'
-pkgver=2.27.6
+pkgver=2.28.0
 pkgrel=1
 pkgdesc="A tool for caching bilibili live broadcasts and editing submissions in real time.一个缓存BiliBili直播并进行实时编辑投稿的工具"
 arch=('x86_64')
@@ -19,7 +19,7 @@ source=(
 	"${pkgname%-bin}-${pkgver}.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_amd64.deb"
 	"LICENSE-${pkgver}::https://raw.githubusercontent.com/Xinrea/bili-shadowreplay/v${pkgver}/LICENSE"
 )
-sha256sums=('99835e5af6d803fdbe6b6a712c28cab9ef758234e4098ee5d92c1fa555120327'
+sha256sums=('666e7251036dc7cccea077d51e9a89eb0065999f9fc8e0b95c80539b5fc09026'
             '4cbb91ff4be21fae9f321899a00b75e05f7b40aee1b2aa5d4896a7155822cb45')
 _install_icons() {
 	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
@@ -36,9 +36,9 @@ _install_icons() {
 prepare() {
 	bsdtar -xf "${srcdir}/data."*
 	sed -i -e "
-		s/Comment=${_pkgname}/Comment=${pkgdesc}/g
-		s/Categories=/Categories=AudioVideo;/g
-		s/Name=${pkgname%-bin}/Name=${_pkgname}/g
+		s/^Comment=.*/Comment=${pkgdesc}/g
+		s/^Categories=.*/Categories=AudioVideo;/g
+		s/^Name=.*/Name=${_pkgname}/g
 	" "${srcdir}/usr/share/applications/${pkgname%-bin}.desktop"
 }
 package() {
