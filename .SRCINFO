@@ -1,6 +1,6 @@
 pkgbase = panoramax_cli
 	pkgdesc = CLI tool for uploading your pictures to Panoramax
-	pkgver = 1.2.5
+	pkgver = 1.4.2
 	pkgrel = 1
 	url = https://gitlab.com/panoramax/clients/cli
 	arch = any
@@ -20,7 +20,7 @@ pkgbase = panoramax_cli
 	depends = python-tomli
 	depends = python-tomli-w
 	depends = python-typer
-	source = https://gitlab.com/panoramax/clients/cli/-/archive/1.2.5/cli-1.2.5.tar.gz
-	b2sums = 115986cbf6d2c4a6f9d143b5c903fdeabbb30a56929222fe51ebc1b956e00d0ab56361d7fef7ca5153f31b0409c45b8d17e338defae40a169a85655e056f93bf
+	source = https://gitlab.com/panoramax/clients/cli/-/archive/1.4.2/cli-1.4.2.tar.gz
+	b2sums = db23a54bc3874dab8790e91d7cb66a7ca5473ae634f31f38358147ccf4c4d6d6d76637605bd9f307cc5860c8a0bb04d6863b14c06cf1c205147dfc1b793c6f31
 
 pkgname = panoramax_cli
