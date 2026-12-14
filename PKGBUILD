@@ -1,6 +1,6 @@
 # Maintainer: Boris Barbulovski <bbarbulovski@gmail.com>
 pkgname=gitmaster
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
 pkgdesc="GUI git client written in Qt."
 arch=('x86_64' 'i686')
@@ -11,7 +11,7 @@ makedepends=('cmake' 'ninja')
 options=(!debug strip)
 
 source=($pkgname-$pkgver.tar.gz::"https://github.com/bokic/gitmaster/archive/${pkgver}.tar.gz")
-sha512sums=("cdda8445c143f589ceeb309f60415be61badeece9d443a0dadf1b6f9b865b48a61a06f19aa011e8075ec921192eef890be9fc1b3180dde8eac68b77a18145d00")
+sha512sums=("cc776918a051e6e047e18efa2eb5a3a463d9b28d065ea0620d3c4fd34d0fcdd4a38335dbb8a53ccd7fc5b7e2cb774b74894c35e2574b0169b2c28ffea62bddb2")
 
 build() {
   cmake -G Ninja -S "${srcdir}/${pkgname}-${pkgver}" -B "build" -DCMAKE_BUILD_TYPE=Release -DGITMASTER_VERSION_TAG="${pkgver}"
