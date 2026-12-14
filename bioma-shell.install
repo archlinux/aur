@@ -78,19 +78,22 @@ _greeter_remove() {
 post_install() {
     _uinput
     cat <<'MSG'
-==> Bioma is installed in /usr/share/bioma. It starts by itself at the next
-    niri login, and the first start walks you through the rest: the layout,
-    the look, its keys in niri's configuration, the login screen, and what is
-    still missing on this machine. Nothing outside Bioma's own files changes
-    until you say so there.
+==> Bioma is installed in /usr/share/bioma. It runs on niri, Hyprland,
+    Umbriel or Stroma: install one of them if none is here yet.
 
-    Already in niri, or starting niri from a TTY rather than a login manager?
-    Start it now from a terminal inside niri:
+    On niri it starts by itself at the next login, and the first start walks
+    you through the rest: the layout, the look, its keys, the login screen,
+    and what is still missing on this machine. Nothing outside Bioma's own
+    files changes until you say so there.
+
+    Elsewhere, or starting the compositor from a TTY rather than a login
+    manager, start it once from a terminal inside the compositor:
 
       bioma-shell start
+      bioma-install --compositor <niri|hyprland|umbriel|stroma> --autostart
 
-    For a terminal instead, `bioma-install --autostart` writes the keys and
-    the includes, and `bioma-install --check` says what is missing.
+    The second line writes Bioma's keys and its autostart into that
+    compositor's configuration; `bioma-install --check` says what is missing.
 MSG
 }
 
@@ -104,6 +107,16 @@ post_upgrade() {
 ==> Restart Bioma to run the new version:  bioma-shell restart
     (or log out and back in). From this version on it restarts by itself
     after an upgrade.
+MSG
+    fi
+    # 1.0.0-beta.91 dropped niri from the dependencies. Installed for Bioma,
+    # it is an orphan now, and a cleanup of orphans would take the
+    # compositor of whoever uses it.
+    if [ "$(vercmp "$2" 1.0.0beta91)" -lt 0 ] && pacman -Qqdt niri >/dev/null 2>&1; then
+        cat <<'MSG'
+==> niri is no longer a dependency of Bioma, which runs on niri, Hyprland,
+    Umbriel and Stroma alike. If niri is your compositor, keep it from
+    being removed as an orphan:   sudo pacman -D --asexplicit niri
 MSG
     fi
     # 1.0.0-beta.61 moved Bioma from Quickshell to Genoma.
