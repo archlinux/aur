@@ -8,7 +8,7 @@ provides=('python-cantools')
 conflicts=('python-cantools')
 pkgdesc="Python CAN bus tools in Python 3"
 url="https://github.com/eerimoq/cantools"
-pkgver=45.4.0
+pkgver=46.0.0
 pkgrel=1
 arch=('any')
 license=('MIT')
@@ -38,7 +38,7 @@ optdepends=(
 )
 
 source=("git+$url.git#tag=$pkgver")
-sha256sums=('ef3c4efe290f5a2378463cce96e2b3b898d7bbb235a238495b3eccc0fbc3e08c')
+sha256sums=('f2685e684717070a3843f23264f851dd4670de2451eb468f01ec23ea9ce663eb')
 
 build() {
 	cd "$srcdir/${_name}"
