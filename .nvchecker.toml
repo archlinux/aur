@@ -1,0 +1,5 @@
+[albumcraft-bin]
+source = "github"
+github = "kbarni/AlbumCraft"
+use_latest_release = true
+prefix = "v"
