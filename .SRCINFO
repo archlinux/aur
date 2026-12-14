@@ -1,0 +1,28 @@
+pkgbase = visualvm-git
+	pkgdesc = Visual tool integrating commandline JDK tools and lightweight profiling capabilities (master branch with JDK 27 support)
+	pkgver = 2.2.2.r104235.g369fbf41c
+	pkgrel = 1
+	url = https://visualvm.github.io/
+	arch = x86_64
+	license = GPL-2.0-only WITH Classpath-exception-2.0
+	makedepends = git
+	makedepends = apache-ant
+	makedepends = jdk8-openjdk
+	makedepends = unzip
+	depends = java-environment>=27
+	depends = which
+	depends = sh
+	provides = visualvm
+	conflicts = visualvm
+	noextract = nb220_platform_20250323.zip
+	backup = etc/visualvm/visualvm.conf
+	source = visualvm::git+https://github.com/oracle/visualvm.git
+	source = https://github.com/oracle/visualvm/releases/download/2.2/nb220_platform_20250323.zip
+	source = https://gitlab.archlinux.org/archlinux/packaging/packages/visualvm/-/raw/main/visualvm.desktop
+	source = https://gitlab.archlinux.org/archlinux/packaging/packages/visualvm/-/raw/main/icon.png
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = e820807e8d78446cf156a3947d97856e24865bb0d8c957e9ce2fed309c737441
+	sha256sums = 452fbd85c968ec7176c5894bc4106b7e25310314d44278d807510675b6a5c864
+
+pkgname = visualvm-git
