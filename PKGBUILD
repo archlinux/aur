@@ -2,8 +2,8 @@
 # Contributor: Andrew Rabert <ar@nullsum.net>
 
 pkgname=jellyfin-desktop
-pkgver=2.0.0
-pkgrel=5
+pkgver=2.1.0_pre2
+pkgrel=1
 pkgdesc='Jellyfin Desktop Client'
 arch=('i686' 'x86_64')
 license=('GPL-2.0-only')
@@ -11,8 +11,10 @@ url='https://github.com/jellyfin/jellyfin-desktop'
 depends=('mpv' 'mpvqt' 'libcec' 'sdl2' 'p8-platform' 'protobuf' 'qt6-webengine' 'qt6-declarative')
 makedepends=('cmake' 'git' 'ninja' 'python')
 #source=("https://github.com/jellyfin/jellyfin-desktop/archive/refs/tags/v${pkgver}.tar.gz")
-source=("git+https://github.com/jellyfin/jellyfin-desktop.git#tag=v${pkgver}")
-sha256sums=('43067703588e5ae375507f38bcc421aeeebe08ac86edca17cab4ea98bb5b31dc')
+# git rev-parse v${pkgver//_/-}
+_tag=70930139f7ef0c59b6ac98e8d0be436953c79083
+source=("git+https://github.com/jellyfin/jellyfin-desktop.git#tag=${_tag}")
+sha256sums=('c7877f516c872e41cc0a2abec80a53c536d30ca0675e7f9a17b8aa7b3be268ab')
 
 prepare() {
     cd "${srcdir}/jellyfin-desktop"

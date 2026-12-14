@@ -1,7 +1,7 @@
 pkgbase = jellyfin-desktop
 	pkgdesc = Jellyfin Desktop Client
-	pkgver = 2.0.0
-	pkgrel = 5
+	pkgver = 2.1.0_pre2
+	pkgrel = 1
 	url = https://github.com/jellyfin/jellyfin-desktop
 	arch = i686
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = jellyfin-desktop
 	depends = protobuf
 	depends = qt6-webengine
 	depends = qt6-declarative
-	source = git+https://github.com/jellyfin/jellyfin-desktop.git#tag=v2.0.0
-	sha256sums = 43067703588e5ae375507f38bcc421aeeebe08ac86edca17cab4ea98bb5b31dc
+	source = git+https://github.com/jellyfin/jellyfin-desktop.git#tag=70930139f7ef0c59b6ac98e8d0be436953c79083
+	sha256sums = c7877f516c872e41cc0a2abec80a53c536d30ca0675e7f9a17b8aa7b3be268ab
 
 pkgname = jellyfin-desktop
