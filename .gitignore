@@ -1,0 +1,5 @@
+/src/
+/pkg/
+
+/piik-*.zip
+/piik-*.pkg.tar.zst
