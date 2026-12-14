@@ -1,7 +1,7 @@
 # Maintainer: Alex S. <shantanna_at_hotmail_dot_com>
 
 pkgname=rakazo-desktop-bin
-pkgver=0.28.1
+pkgver=0.30.0
 pkgrel=1
 pkgdesc="Rakazo — open-source self-hosted AI agent app (desktop client)"
 arch=('x86_64')
@@ -16,7 +16,7 @@ _appimage="Rakazo-${pkgver}.AppImage"
 
 source=("${_appimage}::https://github.com/elie222/rakazo/releases/download/v${pkgver}/${_appimage}"
         "LICENSE::https://raw.githubusercontent.com/elie222/rakazo/v${pkgver}/LICENSE")
-sha256sums=('45d09abb64a9edd58d18e46b1dd3e5f325fcf465c963874ba93e733b8be6c156'
+sha256sums=('cd6d8703d0acdaf0a99f3e70905df2df7cda8efa4ba3eee7856a8e966649ddba'
             'b9738182c46747cb7cd36cad62d55c8922ca8d0029df280d3d73bb3c95d34935')
 
 prepare() {
