@@ -72,6 +72,7 @@ package() {
 	install -Dm0644 assets/dev.duxlabs.shell.desktop "$pkgdir/usr/share/applications/dev.duxlabs.shell.desktop"
 	install -Dm0644 assets/dev.duxlabs.shell.notepad.desktop "$pkgdir/usr/share/applications/dev.duxlabs.shell.notepad.desktop"
 	install -Dm0644 assets/dev.duxlabs.shell.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/dev.duxlabs.shell.svg"
+	install -Dm0644 assets/polkit/dev.duxlabs.shell.rules "$pkgdir/usr/share/polkit-1/rules.d/dev.duxlabs.shell.rules"
 
 	install -d "$pkgdir/usr/share/bash-completion/completions" \
 	           "$pkgdir/usr/share/zsh/site-functions" \
