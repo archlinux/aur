@@ -1,6 +1,6 @@
 pkgbase = eden-nightly-bin
 	pkgdesc = Nightly release of the Eden Nintendo Switch emulator (PGO optimized)
-	pkgver = 1796886898.a5ddb07dd1
+	pkgver = 1797065992.e6bedeeef9
 	pkgrel = 1
 	url = https://git.eden-emu.dev/eden-ci/nightly
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = eden-nightly-bin
 	provides = eden
 	conflicts = eden
 	options = !strip
-	source = Eden-Linux-a5ddb07dd1-amd64-clang-pgo.AppImage::https://nightly.eden-emu.dev/v1796886898.a5ddb07dd1/Eden-Linux-a5ddb07dd1-amd64-clang-pgo.AppImage
-	sha256sums = e2d286aae3d45cd97329d4abc0fb2dbc7d99057dce69c9d7d58c7500bc6f4f28
+	source = Eden-Linux-e6bedeeef9-amd64-clang-pgo.AppImage::https://nightly.eden-emu.dev/v1797065992.e6bedeeef9/Eden-Linux-e6bedeeef9-amd64-clang-pgo.AppImage
+	sha256sums = 0a2dbfd56edb97da1101e14efcc6e641ffc494ea5fc2b8fd15d4fb4b524397fa
 
 pkgname = eden-nightly-bin
