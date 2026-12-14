@@ -1,6 +1,6 @@
 pkgbase = logisim-evolution
 	pkgdesc = An educational tool for designing and simulating digital logic circuits
-	pkgver = 4.1.0
+	pkgver = 5.1.0
 	pkgrel = 1
 	url = https://github.com/logisim-evolution/logisim-evolution
 	install = logisim-evolution.install
@@ -11,9 +11,9 @@ pkgbase = logisim-evolution
 	depends = hicolor-icon-theme
 	conflicts = logisim-evolution-git
 	conflicts = logisim-evolution-bin
-	source = logisim-evolution-4.1.0.tar.gz::https://github.com/logisim-evolution/logisim-evolution/archive/v4.1.0.tar.gz
+	source = logisim-evolution-5.1.0.tar.gz::https://github.com/logisim-evolution/logisim-evolution/archive/v5.1.0.tar.gz
 	source = logisim-evolution.sh
-	sha256sums = 1e659781d19492b7d8c0710e5802f827ed1acf33cedf77a7cb605a42d4e5560c
+	sha256sums = 613de40d98b0992ea1b3ab2560302de1a299e62d432acb91f0221f6958664e25
 	sha256sums = d5975cc0025905ab8a8a451ce4362ba876bed88008d3a5b2c0a7f664a85da1ba
 
 pkgname = logisim-evolution
