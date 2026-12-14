@@ -9,4 +9,11 @@ EOF
 }
 post_upgrade() {
   systemctl --user daemon-reload 2>/dev/null || true
+  # Runs as root: it can't restart your copy. smooly 0.6.9+ restarts itself once it sees
+  # the new binary; older copies keep running the old one until restarted.
+  cat <<'EOF'
+Restart smooly to use the new version:
+  smooly --quit && smooly --background
+(or, if you run it as a service: systemctl --user restart smooly)
+EOF
 }
