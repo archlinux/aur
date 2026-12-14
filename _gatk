@@ -1,0 +1,7 @@
+#compdef gatk
+# GATK ships only a bash completion script. Load it through zsh's
+# bashcompinit; sourcing it registers the completion for later calls, so
+# only the first completion in a shell goes through this file.
+autoload -U +X bashcompinit && bashcompinit
+source /usr/share/bash-completion/completions/gatk
+_bash_complete -o default -F _gatk_masterCompletionFunction
