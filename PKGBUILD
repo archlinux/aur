@@ -3,19 +3,23 @@
 
 pkgname=recyclarr
 _pkgname=Recyclarr
-pkgver=8.8.1
+pkgver=9.1.0
 pkgrel=1
 pkgdesc='Automatically synchronize recommended settings from the TRaSH guides to your Sonarr/Radarr instances.'
 arch=(x86_64 aarch64 armv7h)
 url='https://recyclarr.dev'
 license=('MIT')
 depends=(
-  aspnet-runtime-10.0
+  aspnet-runtime-11.0
   gcc-libs
+  git
   glibc
   sqlite
 )
-makedepends=(dotnet-sdk-10.0 git)
+makedepends=(
+  bun
+  dotnet-sdk-11.0
+)
 optdepends=(
   'sonarr: Smart PVR for newsgroup and torrent users.'
   'radarr: Movie organizer/manager for usenet and torrent users.'
@@ -29,12 +33,12 @@ source=(
   recyclarr.tmpfiles
   recyclarr.yml
 )
-sha256sums=('408e6830682a345533ff31e57c276fb1a0dbecaf1fd2b1ace24c858ae83b202f'
-            '7e45ab478a9e51684aac716c50be7f3283ad478509532a0f60469e2f2c76970d'
-            '3d2a1b3690d956a8f195c2cd1b28c28beecda354023e8de78471ca35610fb57d'
+sha256sums=('0dce7f4ddb7c1ff5d2cdfe5c43e74d96fb26cbddf5b349f1efc006965af91a26'
+            '208eb341bb383fdf8418dd0ee8b334712d1fd5139b6d8e2ec38e4417a6f30e2c'
+            '7822b03a6394ab7ebaf964d6e72c582aae4084a5d0a57186f622777df4bfb933'
             'e8a2959e079a6a77c3eefaf77defd69e76944c2a1378257dcaf0286abde002a6'
-            '458b7c0550f3c2e41f63bac197ce55a5699432ee24080f7917b001c0eec2c7ec'
-            'ed7f78e603f778e8a80aeb73d4e4781ff900fed8704d72ea7e2d48205f1cc0eb')
+            '5b662aeeee6dc04e4604fc5e4c5c7dfc48d97487ce4eb4c2f02da618c1f95ace'
+            '8ce9c98d785980e930d39ab9bc24131736c42b6cc69eb2217810fd0652f2c0e6')
 
 case ${CARCH} in
   x86_64) _CARCH='x64' ;;
@@ -42,24 +46,41 @@ case ${CARCH} in
   armv7h) _CARCH='arm' ;;
 esac
 
-_framework='net10.0'
+_framework='net11.0'
 _runtime="linux-${_CARCH}"
-_artifacts="src/Recyclarr.Cli/bin/Release/${_framework}/publish"
+_artifacts="src/bin/Release/${_framework}/publish"
+
+prepare() {
+  cd "${pkgname}"
+
+  # Prepare frontend
+  cd web
+  bun install --frozen-lockfile
+}
 
 build() {
   cd "${pkgname}"
 
+  # Build frontend
+  pushd web
+  bun run build
+  popd
+
+  # Build backend
   export DOTNET_CLI_TELEMETRY_OPTOUT=1
   export DOTNET_NOLOGO=1
   export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
-  # dotnet publish ${_pkgname}.sln \
-  dotnet publish src/Recyclarr.Cli \
-    --framework ${_framework} \
-    --no-self-contained \
-    --configuration Release \
-    -p:AssemblyVersion=${pkgver} \
-    -p:AssemblyConfiguration=master \
-    && dotnet build-server shutdown # Build servers do not terminate automatically
+  for project in src/Recyclarr.Cli src/Recyclarr.Server; do
+    dotnet publish "${project}" \
+      --output ${_artifacts} \
+      --framework ${_framework} \
+      --no-self-contained \
+      --configuration Release \
+      --runtime ${_runtime} \
+      -p:AssemblyVersion=${pkgver} \
+      -p:AssemblyConfiguration=master \
+      && dotnet build-server shutdown # Build servers do not terminate automatically
+  done
 }
 
 package() {
