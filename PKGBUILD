@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=imza-bin
-pkgver=0.8.2
+pkgver=0.8.3
 pkgrel=1
 pkgdesc="Model-agnostic terminal coding agent"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source_x86_64=("${pkgname}-${pkgver}-x86_64.deb::${_dl}/imza-${pkgver}-linux-x64
 source_aarch64=("${pkgname}-${pkgver}-aarch64.deb::${_dl}/imza-${pkgver}-linux-arm64.deb")
 noextract=("${pkgname}-${pkgver}-x86_64.deb" "${pkgname}-${pkgver}-aarch64.deb")
 sha256sums=('35805e210349253055aa9d46b5d4534c5b00b0388a7061c75fc649c79156bcbc')
-sha256sums_x86_64=('eae2a356cdb5ca682bb23e1a4860b52a553bc2b6efc5a4f69744acf554e36416')
-sha256sums_aarch64=('97c9734e4667a1e8cd486a626af56c246293e583bbde0e3dcfd88865c70579c1')
+sha256sums_x86_64=('0de99b949382b8866de1e3af9cfcbcf375a138ae092025a6a5ed57030456ba7e')
+sha256sums_aarch64=('6e2c4fdeae52f0d81999d0c570087ed272f475177cb5d91643c1379c50874040')
 
 prepare() {
   mkdir -p deb
