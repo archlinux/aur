@@ -1,11 +1,12 @@
 pkgbase = limine-bootsmith
 	pkgdesc = Build initramfs images and keep the Limine boot menu in sync with installed kernels
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/Nekumiko/limine-bootsmith
 	arch = x86_64
 	license = MIT AND GPL-2.0-only
 	makedepends = cargo
+	makedepends = efibootmgr
 	makedepends = git
 	depends = glibc
 	depends = libgcc
@@ -13,23 +14,24 @@ pkgbase = limine-bootsmith
 	depends = util-linux
 	optdepends = booster: build initramfs images with Booster
 	optdepends = cryptsetup: resolve encrypted root devices
-	optdepends = efibootmgr: register Limine in UEFI firmware
+	optdepends = efibootmgr: register and prioritize Limine in UEFI firmware
 	optdepends = dracut: build initramfs images with dracut
 	optdepends = limine: deploy the EFI loader and enroll a configuration hash
-	optdepends = limine-bootsmith-hooks: automatically update boot entries after package changes
+	optdepends = limine-bootsmith-hooks: install Limine first in UEFI boot order and update entries automatically
 	optdepends = mkinitcpio: build initramfs images with mkinitcpio
 	optdepends = sbsigntools: sign and verify EFI images
 	optdepends = systemd-ukify: build unified kernel images with ukify
-	source = limine-bootsmith-0.2.0::git+https://github.com/Nekumiko/limine-bootsmith.git#tag=v0.2.0
-	sha256sums = a829da37a5335535bffbb857ff3398fa3bb910172d513c38fb7b6728447f8086
+	source = limine-bootsmith-0.2.1::git+https://github.com/Nekumiko/limine-bootsmith.git#tag=v0.2.1
+	sha256sums = 7a825517ffd27a831d81140ec1b0010e2b0be49108bf52da85ee77097eb8001d
 
 pkgname = limine-bootsmith
 
 pkgname = limine-bootsmith-hooks
 	pkgdesc = Pacman hooks to rebuild initramfs images and update the Limine boot menu
 	install = limine-bootsmith-hooks.install
-	depends = limine-bootsmith=0.2.0-1
+	depends = limine-bootsmith=0.2.1-1
 	depends = bash
+	depends = efibootmgr
 	depends = initramfs
 	depends = limine>=12
 	optdepends = cachyos-recovery: CachyOS Recovery environment for snapshot rollback

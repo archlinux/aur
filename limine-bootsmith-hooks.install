@@ -1,5 +1,6 @@
 pre_install() {
-    echo 'Bootsmith will build a fresh menu and replace a standard unowned Limine loader after backing it up. Legacy snapshot entries stay in the old menu.'
+    echo 'Bootsmith will put Limine first in UEFI boot order.'
+    echo 'On first setup, Bootsmith builds a fresh menu and backs up the standard unowned Limine loader before replacing it. Legacy snapshot entries stay in the old menu.'
 }
 post_install() {
     install -d -m755 /var/lib/limine-bootsmith

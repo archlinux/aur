@@ -4,7 +4,7 @@
 
 pkgbase=limine-bootsmith
 pkgname=('limine-bootsmith' 'limine-bootsmith-hooks')
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc='Build initramfs images and keep the Limine boot menu in sync with installed kernels'
 arch=('x86_64')
@@ -12,14 +12,14 @@ url='https://github.com/Nekumiko/limine-bootsmith'
 license=('MIT AND GPL-2.0-only')
 depends=('glibc' 'libgcc' 'pacman' 'util-linux')
 # The Cargo manifest requires Rust 1.100.1 or later.
-makedepends=('cargo' 'git')
+makedepends=('cargo' 'efibootmgr' 'git')
 optdepends=(
   'booster: build initramfs images with Booster'
   'cryptsetup: resolve encrypted root devices'
-  'efibootmgr: register Limine in UEFI firmware'
+  'efibootmgr: register and prioritize Limine in UEFI firmware'
   'dracut: build initramfs images with dracut'
   'limine: deploy the EFI loader and enroll a configuration hash'
-  'limine-bootsmith-hooks: automatically update boot entries after package changes'
+  'limine-bootsmith-hooks: install Limine first in UEFI boot order and update entries automatically'
   'mkinitcpio: build initramfs images with mkinitcpio'
   'sbsigntools: sign and verify EFI images'
   'systemd-ukify: build unified kernel images with ukify'
@@ -28,7 +28,7 @@ optdepends=(
 _source_dir="$pkgbase-$pkgver"
 _rust_target="$CARCH-unknown-linux-gnu"
 source=("$_source_dir::git+$url.git#tag=v$pkgver")
-sha256sums=('a829da37a5335535bffbb857ff3398fa3bb910172d513c38fb7b6728447f8086')
+sha256sums=('7a825517ffd27a831d81140ec1b0010e2b0be49108bf52da85ee77097eb8001d')
 
 prepare() {
   cd "$srcdir/$_source_dir"
@@ -65,7 +65,7 @@ package_limine-bootsmith() {
 
 package_limine-bootsmith-hooks() {
   pkgdesc='Pacman hooks to rebuild initramfs images and update the Limine boot menu'
-  depends=("limine-bootsmith=$pkgver-$pkgrel" 'bash' 'initramfs' 'limine>=12')
+  depends=("limine-bootsmith=$pkgver-$pkgrel" 'bash' 'efibootmgr' 'initramfs' 'limine>=12')
   optdepends=('cachyos-recovery: CachyOS Recovery environment for snapshot rollback')
   conflicts=('limine-entry-tool' 'limine-booster')
   install=limine-bootsmith-hooks.install
