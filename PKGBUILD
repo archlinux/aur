@@ -18,7 +18,7 @@
 pkgname=unsloth-llama.cpp-rocm-bin
 pkgver=b13171.mix.fb9792b
 _commit='b13171-mix-fb9792b'
-pkgrel=5
+pkgrel=6
 # namcap sources the PKGBUILD under `bash -r`, where exec'ing by path, PATH
 # lookups and redirections are unavailable; skip detection there so it can
 # still lint the metadata. Real makepkg (host and chroot) is unrestricted.
@@ -76,6 +76,10 @@ url='https://github.com/unslothai/llama.cpp'
 license=('MIT')
 provides=('unsloth-llama.cpp')
 conflicts=('unsloth-llama.cpp')
+# Both packages install the same tree under /usr/lib/unsloth/llama.cpp, so
+# they can never coexist. replaces makes the swap a single prompt: installing
+# this one while -git is present asks to replace it (and vice versa).
+replaces=('unsloth-llama.cpp-rocm-git')
 depends=('glibc' 'gcc-libs' 'python')
 makedepends=('hip-runtime-amd')
 options=('!strip' '!debug')

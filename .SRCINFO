@@ -1,7 +1,7 @@
 pkgbase = unsloth-llama.cpp-rocm-bin
 	pkgdesc = Unsloth's llama.cpp fork, upstream prebuilt ROCm bundle for the build host's GPU (self-contained runtime) - llama-server, quantize
 	pkgver = b13171.mix.fb9792b
-	pkgrel = 5
+	pkgrel = 6
 	url = https://github.com/unslothai/llama.cpp
 	arch = x86_64
 	license = MIT
@@ -11,6 +11,7 @@ pkgbase = unsloth-llama.cpp-rocm-bin
 	depends = python
 	provides = unsloth-llama.cpp
 	conflicts = unsloth-llama.cpp
+	replaces = unsloth-llama.cpp-rocm-git
 	options = !strip
 	options = !debug
 	source = app-b13171-mix-fb9792b-linux-x64-rocm-gfx90a.tar.gz::https://github.com/unslothai/llama.cpp/releases/download/b13171-mix-fb9792b/app-b13171-mix-fb9792b-linux-x64-rocm-gfx90a.tar.gz
