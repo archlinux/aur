@@ -1,6 +1,6 @@
 pkgbase = donsetch-bin
 	pkgdesc = Web fetch, search, crawl and screenshot for AI agents
-	pkgver = 5.7.13
+	pkgver = 5.7.14
 	pkgrel = 1
 	url = https://github.com/dondai44423/donsetch
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = donsetch-bin
 	conflicts = donsetch
 	options = !strip
 	options = !debug
-	source_x86_64 = donsetch-5.7.13-linux-x64.tar.gz::https://github.com/dondai44423/donsetch/releases/download/v5.7.13/donsetch-linux-x64.tar.gz
-	sha256sums_x86_64 = 14c529ea0fff357353e9e8a66e16398d8aa35e3a473d3b0261af2d4330eb9f0a
-	source_aarch64 = donsetch-5.7.13-linux-arm64.tar.gz::https://github.com/dondai44423/donsetch/releases/download/v5.7.13/donsetch-linux-arm64.tar.gz
-	sha256sums_aarch64 = 0fd92853d04d0d6e1722a0ddef1b887547962a3bb3234a519117664f2b0054e4
+	source_x86_64 = donsetch-5.7.14-linux-x64.tar.gz::https://github.com/dondai44423/donsetch/releases/download/v5.7.14/donsetch-linux-x64.tar.gz
+	sha256sums_x86_64 = 2c6f754b63834086251e76cf5a5fd4625c627131aaaa258cad8561417a30ef27
+	source_aarch64 = donsetch-5.7.14-linux-arm64.tar.gz::https://github.com/dondai44423/donsetch/releases/download/v5.7.14/donsetch-linux-arm64.tar.gz
+	sha256sums_aarch64 = 063af19819106491d3be930ebec11c59303e17ed12216abfde5abbfed1b3a6b7
 
 pkgname = donsetch-bin
