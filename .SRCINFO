@@ -1,6 +1,6 @@
 pkgbase = lerd-bin
 	pkgdesc = Local PHP development environment
-	pkgver = 2.0.0
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://github.com/lerd-env/lerd
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = lerd-bin
 	provides = lerd
 	conflicts = lerd
 	options = !debug
-	source_x86_64 = lerd-bin-2.0.0-x86_64.tar.gz::https://github.com/lerd-env/lerd/releases/download/v2.0.0/lerd_2.0.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 81cd34d28e9c16cf7596512918db0f8a9cc1725db7d6dda55ec829c4a8506ed4
-	source_aarch64 = lerd-bin-2.0.0-aarch64.tar.gz::https://github.com/lerd-env/lerd/releases/download/v2.0.0/lerd_2.0.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = a50597a43a7182e078d23d8285ecb5d3bb62395be51e7f7efd4d3eb60e6b7cce
+	source_x86_64 = lerd-bin-2.0.1-x86_64.tar.gz::https://github.com/lerd-env/lerd/releases/download/v2.0.1/lerd_2.0.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = b7ba58d0fff645c4e1e4f9701aedb2ba8b606626b5e6d65d83eeeedf263f36d5
+	source_aarch64 = lerd-bin-2.0.1-aarch64.tar.gz::https://github.com/lerd-env/lerd/releases/download/v2.0.1/lerd_2.0.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = 02262c925dfe930326d3a5579efb22637361794d0af861c1ee355855275d74c5
 
 pkgname = lerd-bin
