@@ -1,6 +1,6 @@
 pkgbase = supermariowar-git
 	pkgdesc = Super Mario War multiplayer game.
-	pkgver = r1777.1971b11c
+	pkgver = r1838.d6f8cc3e
 	pkgrel = 1
 	url = https://github.com/mmatyas/supermariowar
 	arch = i686

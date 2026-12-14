@@ -2,7 +2,7 @@
 
 pkgname=supermariowar-git
 _pkgname=supermariowar
-pkgver=r1777.1971b11c
+pkgver=r1838.d6f8cc3e
 pkgrel=1
 pkgdesc='Super Mario War multiplayer game.'
 url='https://github.com/mmatyas/supermariowar'
@@ -30,7 +30,7 @@ prepare() {
     # init submodules and disable the ones we don't need, we want our system libraries instead
 
     cd "$_pkgname"
-    git switch --track origin/sdl3                                      # switch to SDL3 branch because we want to compile using SDL3
+    #git switch --force-create sdl3 --track origin/sdl3                  # switch to SDL3 branch because we want to compile using SDL3
     git submodule init data                                             
     git config submodule.data.url "$srcdir/${_pkgname}-data"            # set the URL for "data" submodule just in case
     git -c protocol.file.allow=always submodule update                  # fetch "data" submodule
