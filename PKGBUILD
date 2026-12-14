@@ -1,12 +1,12 @@
-# Maintainer: Pantelis Christou <pantelis@kernrift.org>
+# Maintainer: Pantelis Christou <contact@heniokhos.com>
 pkgname=kernrift
-pkgver=2.11.0
+pkgver=2.12.1
 pkgrel=1
 pkgdesc="Self-hosted systems language compiler for kernel and bare-metal development"
 arch=('x86_64' 'aarch64')
 url="https://kernrift.org"
 license=('Apache-2.0')
-depends=()
+depends=('bash')   # usr/bin/kr is packaging/kr.sh, a bash script
 provides=('krc' 'kr')
 # Prebuilt binaries in KernRift's own fat-binary format: nothing to strip, and
 # no separate debug package makes sense.
@@ -18,12 +18,14 @@ _raw="https://raw.githubusercontent.com/Heniokhos-Systems/KernRift/v${pkgver}"
 
 # std modules are arch-independent (same git tag), so both source arrays list
 # them in the same order and share the same std hashes.
-_std=(alloc apexrift args color console cstr fb fixedpoint fmt font fw_cfg fw_cfg_mmio gc_init gmc gmc_constants gpu_activate gpu_cp_load gpu_imu_load gpu_mes_load gpu_mes_queue gpu_navi32 gpu_pm4 gpu_portable gpu_queue gpu_rlc_load gzip heap_bump idt io log map math math_float mem memfast mouse net pci pci_core pci_ecam pci_port ps2 ramfb serial sha256 string sys time uart_16550 uart_pl011 vec vga_text widget win32 x86)
+_std=(alloc android apexrift args color console cstr fb fixedpoint fmt font fw_cfg fw_cfg_mmio gc_init gmc gmc_constants gpu_activate gpu_cp_load gpu_imu_load gpu_mes_load gpu_mes_queue gpu_navi32 gpu_pm4 gpu_portable gpu_queue gpu_rlc_load gzip heap_bump idt io log map math math_float mem memfast mouse net pci pci_core pci_ecam pci_port ps2 ramfb serial sha256 string sys time uart_16550 uart_pl011 vec vga_text widget win32 x86)
 
 source_x86_64=(
     "krc::${_base}/krc-linux-x86_64"
-    "kr::${_base}/kr-linux-x86_64"
+    "kr-bin::${_base}/kr-linux-x86_64"
+    "kr.sh::${_raw}/packaging/kr.sh"
     "alloc.kr::${_raw}/std/alloc.kr"
+    "android.kr::${_raw}/std/android.kr"
     "apexrift.kr::${_raw}/std/apexrift.kr"
     "args.kr::${_raw}/std/args.kr"
     "color.kr::${_raw}/std/color.kr"
@@ -83,8 +85,10 @@ source_x86_64=(
 
 source_aarch64=(
     "krc::${_base}/krc-linux-arm64"
-    "kr::${_base}/kr-linux-arm64"
+    "kr-bin::${_base}/kr-linux-arm64"
+    "kr.sh::${_raw}/packaging/kr.sh"
     "alloc.kr::${_raw}/std/alloc.kr"
+    "android.kr::${_raw}/std/android.kr"
     "apexrift.kr::${_raw}/std/apexrift.kr"
     "args.kr::${_raw}/std/args.kr"
     "color.kr::${_raw}/std/color.kr"
@@ -143,18 +147,20 @@ source_aarch64=(
 )
 
 sha256sums_x86_64=(
-    'c745db1d65264f8b71345e209909a8187807d8121485f53e565668fe2156b676'  # krc
-    'c22cb18d95782b7c9f053438189879d20d697689d41b332af112d85a22f25bea'  # kr
+    '96f04d8bd5210ae0658cf126e3ad4479c882330e59fbd760c6f739f9c6e83ed6'  # krc
+    'd9895ab0dd2a1d59e4cbd2422fb9ed5737c3f36bd58a8325954cfaf0985f9e33'  # kr-bin
+    'c8108dfeddd04b9c4d9f36545c03614217c0a74cb13551ef85477be0afc5e314'  # kr.sh
     '4312b9434db1f461a27690b817a20d1a55c5afe38749269f9c86b67f2a1b7c62'  # alloc
+    '9f1c93ef22673931aa0a2b621cfe64c1e9efbd6b31132da1eef7c50e3ffd0f0e'  # android
     'ba2bf3011aa2fee53e4acd636fbabb21bd2f56e3c4b7b1a8730c23e17c6d4114'  # apexrift
     'c7289c463957d815ac6fdef97e4cc3f0b698b9bde052189fd403faf17da02c86'  # args
     '66cf6aba8db43d8e10ce149bdfb6e08b7b6c792679b00b2916ec236e8d02da32'  # color
-    '253cf63af71e18963ef21d646c042cedea65d3740fa40173ba399305ee9e417b'  # console
+    'd5ab3a25f01cb14a10110c719a14a021f1020d3f04f3e2421604c498434485c5'  # console
     'be90f6a1585bcffe9f1c14742e2aae5847e8d7b6e5e552ea3ab4afcccc1d25d2'  # cstr
     '87e39a5bed3d6aab865ad50232e43dd3079162f555d1f181dd20d7e12a544e6c'  # fb
     'db0c4ba19c589d35e3d58654606660f5b7198a4c7f5ca438e8f1a99014941cca'  # fixedpoint
     'ec35d7d2943122388b013dbe4a9d146962f6decee1e214ff3d550abee0b250c4'  # fmt
-    '0d454ec80d673e73f1fb125d9dddefc7a3561c9b3a1fb13b51b7dbfd2e12ed9e'  # font
+    '0b51b9807653b04a7b7d5679348efec9b3093a84606ea7f0b4d2a42dbc6a6d53'  # font
     '8b7bb5443799b753461bd8cf86b7e11ed19b907bb332da2f90c63a084dc0f89f'  # fw_cfg
     '35048f052bfc2fe4c20128e36908909155ffa45b2557e2a6cc2726d1c2291242'  # fw_cfg_mmio
     'd6ba054ff7a70801c71379ee2569d96dd5632bc37a02b9ad744e3a709f9a6b76'  # gc_init
@@ -186,12 +192,12 @@ sha256sums_x86_64=(
     '6e8b3e5db9613330ea8008d53008ead8638dc4db6b765d3800b8b470105efb3a'  # pci_core
     '401fed037f2655a2ed75e3f7fd98380dd170941fda3122695b8b0c8bebf5b0c7'  # pci_ecam
     '9a9468a395ab50fb173fe147fdad2bb082236bc1a85825e9e5f53be7a2f7303e'  # pci_port
-    'cdb5fd9fb430fe9efcbde24fc00b058a032ea69013468b1bd14d4ea4bf01834e'  # ps2
+    '93bca904ca8b90f55e389046448971fe0704c901537d74af6282cab3ef743e75'  # ps2
     'da8af87334bdd287a6e11e3f4baa45fa6ec5086db3c7aa8dd38c0fb14803dc3a'  # ramfb
     'a3d6de65629b306c61877d923607a9bd0330f2477b9951e0caa000913409010e'  # serial
-    '16aff9d58df1d26de5e7afe6ace3bb0eef2cfd6334c49e42b049d8a295dafece'  # sha256
+    'a30b25614fa41736747b0b6fd02d263ab34e828d6ee124d72913a7261ce16633'  # sha256
     '82894056976fb5cd7d87db9ca30eb78a6652d77a6b207ca9dfd5044899ea6df4'  # string
-    'a0d41fd818fc37ce1f90939910261191c87063900e2ce5f46c723e5502d1b610'  # sys
+    '81889b4d06dbdb21b6b673e40a44aea8aca4ba5179194985003b94dee2048a01'  # sys
     '5f33fc2cb067151842bb7b04170a1b1e9589dc015bbf1eefd8bb13ac5396acc7'  # time
     '89a1c073185eda697c35ab9cb1cd8343f69d1c31e07f9675ae58e1b85fb7a0a4'  # uart_16550
     '9846e49958bbbe5bc8e432e54ba6ab29b26fbed0cfe984e51a5bc140178bf9ca'  # uart_pl011
@@ -199,23 +205,25 @@ sha256sums_x86_64=(
     '73bd94cfbbfc12774205de67eac86bf528d69e3a89d1e1ad9f49bb7dbb62f85c'  # vga_text
     '43781ed32dc543f1f979bdd9085956ec14ec3544ec557ab293884e1ca1091545'  # widget
     '9d9d0af5232ace00fea66b02d36aa355ab8bc2059f902b005fbe690d23d07cc9'  # win32
-    'fc68581b85e2c50d5e33ff311629fca84f9100a64092bde78b7aa31fa5bbd1d9'  # x86
+    '72643295febda62b0aec01987c3e6800247f2853da9c088d4215cc18ddc5bd7b'  # x86
     'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'  # LICENSE
 )
 
 sha256sums_aarch64=(
-    '455f4f04fefd023368135038bf871684d4f74bf8c97430e26335f4bd34c87d6e'  # krc
-    'be44a6ff5c5f2cda44f0b8112936673e7a889e37838bea7041592f0558e24961'  # kr
+    '7be0a519d5c1c71361e6305f5a14906c8e7aa28252707876c7288fb880b6ffc6'  # krc
+    '40a8208be7a37cc48cba434855e1c0d3bcde8bcfc91b631a2690accc52c9ccd6'  # kr-bin
+    'c8108dfeddd04b9c4d9f36545c03614217c0a74cb13551ef85477be0afc5e314'  # kr.sh
     '4312b9434db1f461a27690b817a20d1a55c5afe38749269f9c86b67f2a1b7c62'  # alloc
+    '9f1c93ef22673931aa0a2b621cfe64c1e9efbd6b31132da1eef7c50e3ffd0f0e'  # android
     'ba2bf3011aa2fee53e4acd636fbabb21bd2f56e3c4b7b1a8730c23e17c6d4114'  # apexrift
     'c7289c463957d815ac6fdef97e4cc3f0b698b9bde052189fd403faf17da02c86'  # args
     '66cf6aba8db43d8e10ce149bdfb6e08b7b6c792679b00b2916ec236e8d02da32'  # color
-    '253cf63af71e18963ef21d646c042cedea65d3740fa40173ba399305ee9e417b'  # console
+    'd5ab3a25f01cb14a10110c719a14a021f1020d3f04f3e2421604c498434485c5'  # console
     'be90f6a1585bcffe9f1c14742e2aae5847e8d7b6e5e552ea3ab4afcccc1d25d2'  # cstr
     '87e39a5bed3d6aab865ad50232e43dd3079162f555d1f181dd20d7e12a544e6c'  # fb
     'db0c4ba19c589d35e3d58654606660f5b7198a4c7f5ca438e8f1a99014941cca'  # fixedpoint
     'ec35d7d2943122388b013dbe4a9d146962f6decee1e214ff3d550abee0b250c4'  # fmt
-    '0d454ec80d673e73f1fb125d9dddefc7a3561c9b3a1fb13b51b7dbfd2e12ed9e'  # font
+    '0b51b9807653b04a7b7d5679348efec9b3093a84606ea7f0b4d2a42dbc6a6d53'  # font
     '8b7bb5443799b753461bd8cf86b7e11ed19b907bb332da2f90c63a084dc0f89f'  # fw_cfg
     '35048f052bfc2fe4c20128e36908909155ffa45b2557e2a6cc2726d1c2291242'  # fw_cfg_mmio
     'd6ba054ff7a70801c71379ee2569d96dd5632bc37a02b9ad744e3a709f9a6b76'  # gc_init
@@ -247,12 +255,12 @@ sha256sums_aarch64=(
     '6e8b3e5db9613330ea8008d53008ead8638dc4db6b765d3800b8b470105efb3a'  # pci_core
     '401fed037f2655a2ed75e3f7fd98380dd170941fda3122695b8b0c8bebf5b0c7'  # pci_ecam
     '9a9468a395ab50fb173fe147fdad2bb082236bc1a85825e9e5f53be7a2f7303e'  # pci_port
-    'cdb5fd9fb430fe9efcbde24fc00b058a032ea69013468b1bd14d4ea4bf01834e'  # ps2
+    '93bca904ca8b90f55e389046448971fe0704c901537d74af6282cab3ef743e75'  # ps2
     'da8af87334bdd287a6e11e3f4baa45fa6ec5086db3c7aa8dd38c0fb14803dc3a'  # ramfb
     'a3d6de65629b306c61877d923607a9bd0330f2477b9951e0caa000913409010e'  # serial
-    '16aff9d58df1d26de5e7afe6ace3bb0eef2cfd6334c49e42b049d8a295dafece'  # sha256
+    'a30b25614fa41736747b0b6fd02d263ab34e828d6ee124d72913a7261ce16633'  # sha256
     '82894056976fb5cd7d87db9ca30eb78a6652d77a6b207ca9dfd5044899ea6df4'  # string
-    'a0d41fd818fc37ce1f90939910261191c87063900e2ce5f46c723e5502d1b610'  # sys
+    '81889b4d06dbdb21b6b673e40a44aea8aca4ba5179194985003b94dee2048a01'  # sys
     '5f33fc2cb067151842bb7b04170a1b1e9589dc015bbf1eefd8bb13ac5396acc7'  # time
     '89a1c073185eda697c35ab9cb1cd8343f69d1c31e07f9675ae58e1b85fb7a0a4'  # uart_16550
     '9846e49958bbbe5bc8e432e54ba6ab29b26fbed0cfe984e51a5bc140178bf9ca'  # uart_pl011
@@ -260,13 +268,16 @@ sha256sums_aarch64=(
     '73bd94cfbbfc12774205de67eac86bf528d69e3a89d1e1ad9f49bb7dbb62f85c'  # vga_text
     '43781ed32dc543f1f979bdd9085956ec14ec3544ec557ab293884e1ca1091545'  # widget
     '9d9d0af5232ace00fea66b02d36aa355ab8bc2059f902b005fbe690d23d07cc9'  # win32
-    'fc68581b85e2c50d5e33ff311629fca84f9100a64092bde78b7aa31fa5bbd1d9'  # x86
+    '72643295febda62b0aec01987c3e6800247f2853da9c088d4215cc18ddc5bd7b'  # x86
     'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'  # LICENSE
 )
 
 package() {
     install -Dm755 "$srcdir/krc" "$pkgdir/usr/bin/krc"
-    install -Dm755 "$srcdir/kr"  "$pkgdir/usr/bin/kr"
+    # The `make install` layout, as every POSIX channel: kr-bin is the runner, kr is packaging/kr.sh
+    # (the wrapper that runs kr-bin and handles the Termux exec fallback).
+    install -Dm755 "$srcdir/kr-bin" "$pkgdir/usr/bin/kr-bin"
+    install -Dm755 "$srcdir/kr.sh"  "$pkgdir/usr/bin/kr"
 
     # Standard library. krc searches /usr/share/kernrift/ (an OS prefix path
     # it already looks in), so no wrapper or KR_STDLIB is needed.
