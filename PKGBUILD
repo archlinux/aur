@@ -2,7 +2,7 @@
 _appname=proxy-pin
 pkgname="${_appname//-/}-bin"
 _pkgname=ProxyPin
-pkgver=1.4.1
+pkgver=1.4.2
 pkgrel=1
 pkgdesc="Open source free packet capture tool."
 arch=('x86_64')
@@ -17,41 +17,35 @@ depends=(
 	'libayatana-appindicator'
 	'libdbusmenu-glib'
 )
-makedepends=(
-	'imagemagick'
-)
 source=(
 	"${pkgname%-bin}-${pkgver}.deb::${url}/releases/download/v${pkgver}/${_pkgname}-Linux.deb"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('636034f67226e66f7e11ce5c260e90d8de6e2712330bf6ee43d234282a1e6b63'
+sha256sums=('dfc8964b4b9ef0d98888f1292f7e730f94d281ecfc32dfff4aac1ac5b6c55479'
             '4b46d4c46f133f057b7859149b9e45689638ad849c4f0a8efabf2aacd6bf9142')
+makedepends+=('imagemagick')
 _generate_icons() {
-	local _src="${srcdir}/opt/${pkgname%-bin}/data/flutter_assets/assets/icon.png" _s _max _last=0 _sizes=()
-	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
-	for ((_s = 16; _s <= _max; _s *= 2)); do
-		_sizes+=("$_s")
-		_last=$_s
-		((_s <= 64 && _s * 3 / 2 <= _max)) && {
-			_sizes+=("$((_s * 3 / 2))")
-			_last=$((_s * 3 / 2))
-		}
-	done
-	for _s in "${_sizes[@]}"; do
-		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"
-		magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-bin}.png"
+	local _src="${srcdir}/opt/${pkgname%-bin}/data/flutter_assets/assets/icon.png" _max _size
+	local _dir="${pkgdir}/usr/share/icons/hicolor"
+	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
+	for _size in 16 24 32 48 64 96 128 256 512 1024; do
+		(( _size <= _max )) || continue
+		install -d "${_dir}/${_size}x${_size}/apps"
+		magick "$_src" -background none -filter Lanczos -resize "${_size}x${_size}^" \
+			-gravity center -extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 "${_dir}/${_size}x${_size}/apps/${pkgname%-bin}.png"
 	done
 }
 prepare() {
 	sed -i -e "
-        s/@appname@/${pkgname%-bin}/g
-        s/@runname@/${_pkgname}/g
-    " "${srcdir}/${pkgname%-bin}.sh"
+		s/@appname@/${pkgname%-bin}/g
+		s/@runname@/${_pkgname}/g
+	" "${srcdir}/${pkgname%-bin}.sh"
 	bsdtar -xf "${srcdir}/data."*
 	sed -i -e "
-        s/\/opt\/${pkgname%-bin}\/${_pkgname}/${pkgname%-bin}/g
-        s/\/opt\/${pkgname%-bin}\/data\/flutter_assets\/assets\/icon.png/${pkgname%-bin}/g
-    " "${srcdir}/usr/share/applications/${_appname}.desktop"
+		s/^Exec=.*/Exec=${pkgname%-bin}/g
+		s/^Icon=.*/Icon=${pkgname%-bin}/g
+	" "${srcdir}/usr/share/applications/${_appname}.desktop"
 }
 package() {
 	install -Dm755 "${srcdir}/${pkgname%-bin}.sh" "${pkgdir}/usr/bin/${pkgname%-bin}"
