@@ -1,0 +1,19 @@
+# toroid ships a udev rule tagging USB serial ports (ttyUSB/ttyACM)
+# with "uaccess" so the active local desktop session can open
+# programming cables with no group membership and no re-login.
+# Reload rules and re-trigger the tty subsystem so even a cable
+# that is already plugged in gets its ACL at install time.
+# Guarded and non-fatal: udev may be absent (containers, chroots).
+
+post_install() {
+  udevadm control --reload-rules 2>/dev/null || true
+  udevadm trigger --subsystem-match=tty 2>/dev/null || true
+}
+
+post_upgrade() {
+  post_install
+}
+
+post_remove() {
+  post_install
+}

@@ -1,0 +1,15 @@
+pkgbase = toroid
+	pkgdesc = Radio programming bench for the Baofeng UV-5R, in Rust (CHIRP driver port)
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/auditor3d/toroid
+	install = toroid.install
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	optdepends = quickshell: graphical channel editor
+	source = toroid-0.1.1.tar.gz::https://github.com/auditor3d/toroid/archive/refs/tags/v0.1.1.tar.gz
+	sha256sums = 1a38e618ff2b24f377095dc667ad794a7476e296f9feb00500ccd78086b5efc8
+
+pkgname = toroid
