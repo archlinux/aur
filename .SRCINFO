@@ -1,0 +1,16 @@
+pkgbase = prettier-plugin-svelte
+	pkgdesc = Svelte plugin for Prettier
+	pkgver = 4.2.0
+	pkgrel = 1
+	url = https://github.com/sveltejs/prettier-plugin-svelte
+	arch = any
+	license = MIT
+	license = Apache-2.0
+	makedepends = pnpm
+	depends = nodejs>=20
+	depends = prettier>=3.0.0
+	depends = prettier<4.0.0
+	source = prettier-plugin-svelte-4.2.0.tar.gz::https://github.com/sveltejs/prettier-plugin-svelte/archive/refs/tags/prettier-plugin-svelte@4.2.0.tar.gz
+	sha256sums = 8b4e64c6c97bcbed42a42af02298e9ab4b44620cac79baaf14a90286a5b46fbb
+
+pkgname = prettier-plugin-svelte
