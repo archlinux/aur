@@ -1,0 +1,17 @@
+pkgbase = python-traykit
+	pkgdesc = System tray icons for asyncio programs on Linux, Windows and macOS
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/daddodev/traykit
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-uv-build
+	depends = python
+	depends = python-dbus-fast
+	depends = python-pillow
+	source = https://files.pythonhosted.org/packages/source/t/traykit/traykit-0.1.1.tar.gz
+	sha256sums = db9077b4de514fe2f85d0d1ab8c3a968b52a233b8b9b36719759844e31552762
+
+pkgname = python-traykit
