@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 
 pkgname=ibis-office-bin
-pkgver=0.8.11
+pkgver=0.8.12
 pkgrel=1
 pkgdesc='Rust and GPU-powered office suite for Word, Excel, and PowerPoint documents'
 arch=('x86_64')
@@ -28,7 +28,7 @@ options=('!strip' '!debug')
 _appimage="ibisOffice-$pkgver-Linux.AppImage"
 source=("$url/releases/download/v$pkgver/$_appimage")
 noextract=("$_appimage")
-sha256sums=('20dcdddb1e92704c6906dcfbc2fbcac6989b3aa883a4210cf17d1fd1063c91e0')
+sha256sums=('029200e7fba292489bf56bf33c58b0b25447fda3c2679e3f9cd41d44ba8f6f1c')
 
 prepare() {
   # The upstream AppImage runtime can extract the payload without FUSE.

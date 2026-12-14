@@ -1,6 +1,6 @@
 pkgbase = ibis-office-bin
 	pkgdesc = Rust and GPU-powered office suite for Word, Excel, and PowerPoint documents
-	pkgver = 0.8.11
+	pkgver = 0.8.12
 	pkgrel = 1
 	url = https://github.com/ibisjp/ibis-office
 	arch = x86_64
@@ -17,12 +17,12 @@ pkgbase = ibis-office-bin
 	depends = vulkan-driver
 	depends = vulkan-icd-loader
 	depends = wayland
-	provides = ibis-office=0.8.11
+	provides = ibis-office=0.8.12
 	conflicts = ibis-office
-	noextract = ibisOffice-0.8.11-Linux.AppImage
+	noextract = ibisOffice-0.8.12-Linux.AppImage
 	options = !strip
 	options = !debug
-	source = https://github.com/ibisjp/ibis-office/releases/download/v0.8.11/ibisOffice-0.8.11-Linux.AppImage
-	sha256sums = 20dcdddb1e92704c6906dcfbc2fbcac6989b3aa883a4210cf17d1fd1063c91e0
+	source = https://github.com/ibisjp/ibis-office/releases/download/v0.8.12/ibisOffice-0.8.12-Linux.AppImage
+	sha256sums = 029200e7fba292489bf56bf33c58b0b25447fda3c2679e3f9cd41d44ba8f6f1c
 
 pkgname = ibis-office-bin
