@@ -2,9 +2,3 @@
 !.gitignore
 !.SRCINFO
 !PKGBUILD
-!usbpoll.c
-!Makefile
-!dkms.conf
-!usbpoll-load.conf
-!usbpoll.conf.example
-!README.md
