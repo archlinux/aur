@@ -3,7 +3,7 @@
 # CI updates pkgver and the checksums when upstream releases (see .github/workflows/release-packages.yml).
 
 pkgname=clacks
-pkgver=0.2.2
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Encrypted, self-hosted sync for AI coding sessions'
 arch=(x86_64 aarch64)
@@ -16,7 +16,7 @@ source=(
   "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
   clacks.service
 )
-sha256sums=('06ba87a013272fc425adb46c85844ac82cc1dd656a2f252fac684e3990eb8492'
+sha256sums=('5dee744acf62841d73cc1edc583e803b0c1375e5e3957ef564d13e10a86af371'
             'f40acb644896600724a249e5d6b261ff38bcd3adffd70cc9034961f17681999f')
 
 prepare() {
