@@ -1,7 +1,7 @@
 # Maintainer: gradia <gradia@disroot.org>
 
 pkgname=plico
-pkgver=0.2.3
+pkgver=0.2.4
 pkgrel=1
 pkgdesc="Editor PDF nativo per Linux: pagine, cancellazione vera, moduli, OCR, firma (PySide6/Qt)"
 arch=('any')
@@ -101,11 +101,11 @@ exec /usr/bin/python3 /usr/share/plico/launcher.py "$@"
 SH
   chmod 755 "$pkgdir/usr/bin/plico"
 
-  install -Dm644 flatpak/io.github.gradia64.plico.desktop \
+  install -Dm644 data/io.github.gradia64.plico.desktop \
     "$pkgdir/usr/share/applications/io.github.gradia64.plico.desktop"
-  install -Dm644 flatpak/io.github.gradia64.plico.svg \
+  install -Dm644 data/io.github.gradia64.plico.svg \
     "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.github.gradia64.plico.svg"
-  install -Dm644 flatpak/io.github.gradia64.plico.metainfo.xml \
+  install -Dm644 data/io.github.gradia64.plico.metainfo.xml \
     "$pkgdir/usr/share/metainfo/io.github.gradia64.plico.metainfo.xml"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
