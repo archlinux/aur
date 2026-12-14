@@ -4,7 +4,7 @@
 # AppDir goes to /opt (it resolves its plugins and resources relative to the
 # executable), /usr/bin/opencadstudio is the launcher.
 pkgname=opencadstudio-appimage-bin
-pkgver=2026.49.0
+pkgver=2026.51.0
 pkgrel=2
 pkgdesc="A CAD application built with Rust — 2D/3D drawing, DWG/DXF support, and GPU-accelerated rendering (prebuilt AppImage)"
 arch=('x86_64' 'aarch64')
@@ -18,11 +18,11 @@ options=('!strip' '!debug')
 
 source_x86_64=("OpenCADStudio-v${pkgver%.*}-linux-x86_64.AppImage::${url}/releases/download/v${pkgver%.*}/OpenCADStudio-v${pkgver%.*}-linux-x86_64.AppImage"
               "LICENSE::${url}/raw/v${pkgver%.*}/LICENSE")
-sha256sums_x86_64=('be12a00274c172163143079a0cd91970ea34b9b2ee38d6642c594098341a016e'
+sha256sums_x86_64=('c726cb9587d388fc4f2cbaf5fe4072a17811d7ad29727130fc350126450f45c2'
                    '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 source_aarch64=("OpenCADStudio-v${pkgver%.*}-linux-aarch64.AppImage::${url}/releases/download/v${pkgver%.*}/OpenCADStudio-v${pkgver%.*}-linux-aarch64.AppImage"
                 "LICENSE::${url}/raw/v${pkgver%.*}/LICENSE")
-sha256sums_aarch64=('c14dfcd8d60b83dfc1ce72e6e0c0b11f01c6a52a9e3ad43667921e491465de49'
+sha256sums_aarch64=('8c4e6b2b36a22606b055e30a79ccf7f7564802bcaa01a2b5bcdee14542acfee9'
                     '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 prepare() {
