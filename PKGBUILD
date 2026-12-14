@@ -1,14 +1,15 @@
 # Maintainer: Ben Copeland <ben@copeland.me.uk>
 pkgname=tuxsuite
 pkgver=1.46.3
-pkgrel=1
+pkgrel=2
 pkgdesc="A command-line client for TuxSuite services"
 arch=('any')
 url="https://docs.tuxsuite.com/"
 license=('MIT')
-depends=('python' 'python-attrs' 'python-requests' 'python-yaml' 'python-voluptuous' 'b4' 'tuxmake' 'tuxrun')
+depends=('python' 'python-attrs' 'python-requests' 'python-yaml' 'python-voluptuous' 'b4')
+optdepends=('tuxmake: run build plans locally')
 makedepends=('python-build' 'python-installer' 'python-flit-core')
-checkdepends=('python-pytest' 'python-pytest-mock' 'python-mock' 'python-flask' 'mailcap')
+checkdepends=('python-pytest' 'python-pytest-mock' 'mailcap')
 source=("https://files.pythonhosted.org/packages/source/t/tuxsuite/tuxsuite-$pkgver.tar.gz")
 sha256sums=('d5f9c9368c945d0071e275bf06d8d15eca57799ffccbe4bc2077dc970222bdd3')
 

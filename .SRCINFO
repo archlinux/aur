@@ -1,14 +1,12 @@
 pkgbase = tuxsuite
 	pkgdesc = A command-line client for TuxSuite services
 	pkgver = 1.46.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://docs.tuxsuite.com/
 	arch = any
 	license = MIT
 	checkdepends = python-pytest
 	checkdepends = python-pytest-mock
-	checkdepends = python-mock
-	checkdepends = python-flask
 	checkdepends = mailcap
 	makedepends = python-build
 	makedepends = python-installer
@@ -19,8 +17,7 @@ pkgbase = tuxsuite
 	depends = python-yaml
 	depends = python-voluptuous
 	depends = b4
-	depends = tuxmake
-	depends = tuxrun
+	optdepends = tuxmake: run build plans locally
 	source = https://files.pythonhosted.org/packages/source/t/tuxsuite/tuxsuite-1.46.3.tar.gz
 	sha256sums = d5f9c9368c945d0071e275bf06d8d15eca57799ffccbe4bc2077dc970222bdd3
 
