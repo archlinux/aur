@@ -1,16 +1,16 @@
 # Maintainer: Aaron Kaiser <a_kaiser+arch at posteo dot de>
 
 pkgname=age-keylookup
-pkgver=0.10.0
-pkgrel=2
+pkgver=0.11.0
+pkgrel=1
 pkgdesc='A tool to look up age public keys from a keyserver'
-arch=('x86_64')
+arch=('x86_64' 'aarch64' 'armv7h')
 url="https://github.com/FiloSottile/torchwood"
 license=('BSD-3-Clause')
 depends=('glibc')
 makedepends=('go')
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-sha512sums=('28a747cf6d0fc095eac9748c7d9a9e3670b76061a69bb58b986881069390c31db5a615601a674cd041fcdfb0349c99a272dd6bc032468703ae4869942545418e')
+sha512sums=('488af5b7b78ab0f2771520e2089a76a35033e5ed9a9306abefd5ca477178ab1b9d0e61557ccb95d8213158d8bc158a8f8be575dd74b1a2441738e0c5408445e6')
 
 build() {
   cd "torchwood-$pkgver"
