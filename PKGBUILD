@@ -7,7 +7,7 @@
 
 pkgname=libmodsecurity2
 _name=modsecurity
-pkgver=2.9.15
+pkgver=2.9.16
 pkgrel=1
 pkgdesc='Cross platform web application firewall module for Apache httpd (v2)'
 arch=('x86_64')
@@ -35,7 +35,7 @@ conflicts=("libmodsecurity" "libmodsecurity<3")
 source=(
   "https://github.com/owasp-modsecurity/ModSecurity/releases/download/v${pkgver}/${_name}-v${pkgver}.tar.gz" 
 )
-sha256sums=('4fae2d684672a24541607cb0b563d88b88eb4543b88cd090345149bb47309477')
+sha256sums=('e0b798bbbeaf301dc1731e584cafb74305995eb5e161214a8837681c3a7ea698')
 
 prepare() {
   cd "${srcdir}/${_name}-v${pkgver}"
