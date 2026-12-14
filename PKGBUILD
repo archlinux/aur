@@ -4,13 +4,13 @@
 pkgname=tgs2png-git
 _pkgname=tgs2png
 pkgver=0.3.0.r16.20260923.181f60d
-pkgrel=3
+pkgrel=4
 pkgdesc="Convert Telegram's animated stickers in TGS format into series of PNG images."
 url="https://github.com/zevlg/tgs2png"
 depends=(libpng rlottie)
 makedepends=(git cmake)
 arch=(x86_64)
-license=(GPL3)
+license=('GPL-3.0-or-later')
 provides=('tgs2png')
 conflicts=(tgs2png)
 source=("git+https://github.com/zevlg/tgs2png")
