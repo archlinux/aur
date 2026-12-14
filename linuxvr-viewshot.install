@@ -11,4 +11,9 @@ post_upgrade() {
     # die App zieht den Layer in ~/.local beim nächsten Start selbst nach
     echo ">>> LinuxVR-ViewShot: open the app once to update the VR layer in ~/.local."
     echo ">>> LinuxVR-ViewShot: App einmal öffnen, dann wird der VR-Layer in ~/.local aktualisiert."
+    # ab 1.2.2: Rust-App statt Python – PyQt6 & Co. braucht das Paket nicht mehr
+    if [ "$(vercmp "$2" 1.2.2)" -lt 0 ]; then
+        echo ">>> LinuxVR-ViewShot: the app is now written in Rust – python-pyqt6 & co. are no longer needed by it."
+        echo ">>> LinuxVR-ViewShot: Die App ist jetzt in Rust – python-pyqt6 & Co. braucht sie nicht mehr."
+    fi
 }
