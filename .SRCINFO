@@ -1,0 +1,14 @@
+pkgbase = csvlint
+	pkgdesc = A command-line utility for linting CSV files.
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/Clever/csvlint
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = git
+	makedepends = go
+	source = git+https://github.com/Clever/csvlint.git#tag=v0.3.0
+	sha512sums = e29dd89d0c911ad766f9e12467a893534addbdfeae57d4e72a80e4ba8e46537b855f40ebad717a8223e95b947f44a67e2959dad8bed3781134adbec7ec470cce
+	b2sums = 047ef3d4e2b807a024607b7d97803976848cd234e7388a3c39fef9318b68bc2b55ceaa1c1276e4e34f8c0f28b65f1a516d54d55a2c71b7fe6a85a5b5b6b0262f
+
+pkgname = csvlint
