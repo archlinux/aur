@@ -1,12 +1,14 @@
 pkgbase = hebcal
-	pkgdesc = A Jewish calendar generator
-	pkgver = 5.9.0
+	pkgdesc = A perpetual Jewish calendar
+	pkgver = 5.19.0
 	pkgrel = 1
 	url = https://github.com/hebcal/hebcal
 	arch = any
-	license = GPL2
-	depends = go>=2:1.13
-	source = https://github.com/hebcal/hebcal/archive/refs/tags/v5.9.0.tar.gz
-	sha256sums = 236617ad37c7621e61eb4aa10e407cf95950563bf5e0c663e4720e5a9fb5e3dd
+	license = GPL-2.0-or-later
+	makedepends = go>=2:1.18
+	makedepends = make
+	options = !debug
+	source = https://github.com/hebcal/hebcal/archive/refs/tags/v5.19.0.tar.gz
+	sha256sums = 9e87a0a81c3a55a3153d83da7a72b9c9fadd11654aef7bab0f3b608cd07e096d
 
 pkgname = hebcal
