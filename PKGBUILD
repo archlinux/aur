@@ -1,6 +1,6 @@
 # Maintainer: Shaun Lastra <shaun@lastra.us>
 pkgname=tabctl
-pkgver=2.3.1
+pkgver=2.3.2
 pkgrel=1
 pkgdesc="Command-line browser tab controller"
 arch=('x86_64')
@@ -16,7 +16,7 @@ optdepends=(
 )
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/slastra/$pkgname/archive/v$pkgver.tar.gz")
-sha256sums=('e6675455dc0296088e9bd677382ca2f1d579c6a15910882187241237b1b77940')
+sha256sums=('e3a071021a2c991456dd5d68390b56359f56426178b34d82b01f12bcb0822967')
 install=tabctl.install
 
 build() {
