@@ -4,7 +4,7 @@
 # WorkFort desktop app (Tauri + WebKitGTK) at /usr/bin/workfort, plus the
 # headless service shell/proxy (scope-server) at /usr/bin/workfort-server.
 pkgname=workfort
-pkgver=0.21.0
+pkgver=0.21.1
 pkgrel=1
 pkgdesc='Desktop app for Sharkfin chat and fort services, plus the headless service shell'
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ options=('!lto')
 # 0.21.0 repurposed /usr/bin/workfort (headless server -> desktop app).
 install=workfort.install
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('44048e55d4a615f6126d08a2480d3a4549ad1777895dbaf51f76329bc747778c')
+sha256sums=('6d41cecea1b6c48fa0ccc8bc12fed373781bfc24bdf259ec17ac1af41f5f550f')
 
 prepare() {
     cd "Scope-${pkgver}"
@@ -57,11 +57,15 @@ package() {
     install -Dm755 target/release/scope-server "${pkgdir}/usr/bin/workfort-server"
     install -Dm644 src-tauri/linux/workfort.desktop \
         "${pkgdir}/usr/share/applications/workfort.desktop"
-    install -Dm644 src-tauri/icons/32x32.png \
-        "${pkgdir}/usr/share/icons/hicolor/32x32/apps/workfort.png"
-    install -Dm644 src-tauri/icons/128x128.png \
-        "${pkgdir}/usr/share/icons/hicolor/128x128/apps/workfort.png"
-    install -Dm644 src-tauri/icons/128x128@2x.png \
-        "${pkgdir}/usr/share/icons/hicolor/256x256/apps/workfort.png"
+    local size src
+    for size in 32 64 128 256 512; do
+        case "${size}" in
+            256) src=src-tauri/icons/128x128@2x.png ;;
+            512) src=src-tauri/icons/icon.png ;;
+            *)   src="src-tauri/icons/${size}x${size}.png" ;;
+        esac
+        install -Dm644 "${src}" \
+            "${pkgdir}/usr/share/icons/hicolor/${size}x${size}/apps/workfort.png"
+    done
     install -Dm644 LICENSE.md "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.md"
 }
