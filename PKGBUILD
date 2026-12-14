@@ -1,7 +1,7 @@
 # Maintainer: razingfire <j2r3nkf3j@mozmail.com>
 pkgname=ulaa-browser
 _pkgname=Ulaa-Browser
-pkgver=2.53.2
+pkgver=2.54.0
 pkgrel=1
 pkgdesc="The web browser from Zoho. Ulaa combines minimal design with sophisticated technology to make the web faster, safer, and easier."
 arch=(x86_64)
@@ -21,7 +21,7 @@ install=
 changelog=Changelog
 source_x86_64=(${_pkgname}-v${pkgver}-${pkgrel}.deb::https://downloads.zohocdn.com/ulaa-browser/release/linux/stable/${_pkgname}-v${pkgver}-amd64.deb)
 noextract=()
-sha256sums_x86_64=('9823c7638a86dddff9cd87f60db4bbd830d6d0522cdbe710e3dbffc6abd5aa05')
+sha256sums_x86_64=('35e69933b604a1f5e50e6666b83a8e8c470be9407214f02cac0526cc93c018ac')
 validpgpkeys=()
 
 prepare() {
