@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 
 pkgname=manggo
-pkgver=1.3.12
+pkgver=1.4.0
 pkgrel=1
 pkgdesc='Desktop translation and screenshot OCR assistant'
 arch=('x86_64' 'aarch64')
@@ -10,17 +10,16 @@ url='https://manggo.pylogmon.cn/'
 license=('LicenseRef-Manggo-Proprietary' 'CC-BY-SA-3.0' 'CC-BY-4.0')
 depends=(
   'glibc'
-  'gtk3'
+  'gtk4>=4.14'
   'hicolor-icon-theme'
 )
 optdepends=(
   'alsa-lib: ALSA audio capture and playback'
-  'gtk-layer-shell: Wayland overlay window support'
-  'libayatana-appindicator: system tray icon support'
-  'libpipewire: PipeWire audio and screen capture integration'
+  'espeak-ng: system text-to-speech'
+  'gtk4-layer-shell: Wayland overlay window support'
+  'libpipewire: Wayland screen capture'
   'libpulse: PulseAudio audio capture and playback'
   'libsecret: system keyring credential storage'
-  'webkit2gtk-4.1: embedded web view support'
   'xdg-desktop-portal: desktop integration on Wayland (install a backend for your desktop)'
   'xdg-utils: open external links and files'
 )
@@ -28,20 +27,12 @@ optdepends=(
 options=('!strip' '!debug')
 source_x86_64=("https://gitcode.com/Pylogmon/Manggo/releases/download/${pkgver}/manggo_${pkgver}_amd64.deb")
 source_aarch64=("https://gitcode.com/Pylogmon/Manggo/releases/download/${pkgver}/manggo_${pkgver}_arm64.deb")
-sha256sums_x86_64=('37a628bec47781038dba8542c4c5c4e751a9394e2ce93b7795ba3661017eff9c')
-sha256sums_aarch64=('4ffcb17d843f350e25791638a2148878369e72220a8874b642841f61a2ddebdf')
+sha256sums_x86_64=('ef59bedefe4f8f61a13c642cc6dec15404bc8996cb2dc5efe7b513194cac5e7a')
+sha256sums_aarch64=('a8b40cc42fada81c025aaee8a4f5851801065d70c58f11d99d6643d745248b68')
 
 package() {
   bsdtar -xf "${srcdir}/data.tar.gz" -C "${pkgdir}"
 
-  install -d "${pkgdir}/usr/lib"
-  mv "${pkgdir}/opt/manggo" "${pkgdir}/usr/lib/${pkgname}"
-  rmdir "${pkgdir}/opt"
-  ln -sf "/usr/lib/${pkgname}/manggo" "${pkgdir}/usr/bin/manggo"
-  grep -qx 'Exec=/opt/manggo/manggo' "${pkgdir}/usr/share/applications/manggo.desktop"
-  sed -i 's|^Exec=/opt/manggo/manggo$|Exec=/usr/bin/manggo|' \
-    "${pkgdir}/usr/share/applications/manggo.desktop"
-
-  install -Dm644 "${pkgdir}/usr/lib/${pkgname}/LICENSE" \
+  install -Dm644 "${pkgdir}/opt/${pkgname}/LICENSE" \
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
