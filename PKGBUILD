@@ -3,7 +3,7 @@
 # Contributor: Javier Tiá <javier dot tia at gmail dot com>
 pkgname=vnote-bin
 _pkgname=VNote
-pkgver=4.17.1
+pkgver=4.18.0
 pkgrel=1
 pkgdesc="A Qt-based, free and open source note-taking application, focusing on Markdown now."
 arch=(
@@ -37,8 +37,8 @@ source=("${pkgname%-bin}.sh")
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.AppImage::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-arm64.AppImage")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x64.AppImage")
 sha256sums=('b7809c741076bf1cefd65d9a2c3b9d32e12e7cff606d2b5552007c4291d8e65d')
-sha256sums_aarch64=('e6810d9afd87a25032abac3227c6499a4db81be8fb0aa42b858f513c8e33b729')
-sha256sums_x86_64=('0732ce2c5f86c06fc7d4ea34654c3b14a44231a8577c6bc5f10d8aa223f5d133')
+sha256sums_aarch64=('e337c4df984f1f1e8fd048af9f86e490e461c558f39ce457d2f36150b30ab560')
+sha256sums_x86_64=('c14957eab9077388f262a1020e0c4319f15050c8450d659ebbbb7173a7086067')
 _install_icons() {
 	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
 	while IFS= read -r -d '' _i; do
