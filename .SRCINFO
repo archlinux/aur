@@ -1,6 +1,6 @@
 pkgbase = tar1090-git
 	pkgdesc = Web interface for readsb / dump1090-fa with track history, heatmap, range outline and aircraft database
-	pkgver = 3.14.1823.r2393.ge784ee5
+	pkgver = 3.14.1827.r2406.g9e1b6a4
 	pkgrel = 1
 	url = https://github.com/wiedehopf/tar1090
 	install = tar1090.install
