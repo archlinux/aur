@@ -1,7 +1,7 @@
 # Maintainer: thismixer <thismixer@users.noreply.github.com>
 # SPDX-License-Identifier: MIT
 pkgname=micmute
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Microphone mute and push-to-talk for GNOME, Plasma, X11 and Wayland'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=('gnome-shell>=45: top bar indicator and global shortcuts'
             'xdg-desktop-portal-kde: Plasma Wayland shortcut backend'
             'pipewire-pulse: PulseAudio-compatible server for PipeWire')
 source=("$url/releases/download/v$pkgver/MicMute-$pkgver.tar.gz")
-sha256sums=('cca24018837e687fb949d4b70ccc78e185a99dbf96b9352ebbc28c5079f2900b')
+sha256sums=('9844cbd026134e0c8ccc81ef4c06d61dc84c1aada29eb3c925acecc5a71f9ef2')
 
 build() {
   cd "MicMute-$pkgver"

@@ -1,6 +1,6 @@
 pkgbase = micmute
 	pkgdesc = Microphone mute and push-to-talk for GNOME, Plasma, X11 and Wayland
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/thismixer/MicMute
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = micmute
 	optdepends = xdg-desktop-portal: Wayland keyboard shortcuts
 	optdepends = xdg-desktop-portal-kde: Plasma Wayland shortcut backend
 	optdepends = pipewire-pulse: PulseAudio-compatible server for PipeWire
-	source = https://github.com/thismixer/MicMute/releases/download/v0.3.0/MicMute-0.3.0.tar.gz
-	sha256sums = cca24018837e687fb949d4b70ccc78e185a99dbf96b9352ebbc28c5079f2900b
+	source = https://github.com/thismixer/MicMute/releases/download/v0.4.0/MicMute-0.4.0.tar.gz
+	sha256sums = 9844cbd026134e0c8ccc81ef4c06d61dc84c1aada29eb3c925acecc5a71f9ef2
 
 pkgname = micmute
