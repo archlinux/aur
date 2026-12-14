@@ -1,0 +1,32 @@
+pkgbase = gocut-bin
+	pkgdesc = Fast, local-first native video editor for creators
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://gocut.app
+	arch = x86_64
+	arch = aarch64
+	license = LicenseRef-custom
+	depends = gcc-libs
+	depends = glibc
+	depends = gst-libav
+	depends = gst-plugins-bad
+	depends = gst-plugins-base
+	depends = gst-plugins-base-libs
+	depends = gst-plugins-good
+	depends = gstreamer
+	depends = gtk4>=1:4.14
+	depends = vulkan-icd-loader
+	optdepends = gst-plugins-ugly: x264/x265 encoder support for MP4 export
+	optdepends = libsecret: store secrets in the system keyring
+	optdepends = libayatana-appindicator: tray icon support
+	optdepends = gtk4-layer-shell: layer-shell panels and overlays on Wayland
+	provides = gocut=0.2.0
+	conflicts = gocut
+	options = !strip
+	options = !debug
+	source_x86_64 = gocut-0.2.0-amd64.deb::https://github.com/egoist/gocut-support/releases/download/v0.2.0/gocut_0.2.0_amd64.deb
+	sha256sums_x86_64 = 4004ca4ca381ebdf16fbf209e7ac584c1c4e33bda239fdc984bc7c082b2fd360
+	source_aarch64 = gocut-0.2.0-arm64.deb::https://github.com/egoist/gocut-support/releases/download/v0.2.0/gocut_0.2.0_arm64.deb
+	sha256sums_aarch64 = ae2ff68e3c77814cabfde08383ad301c9c1c78197e123da1766a836e39ebc1e2
+
+pkgname = gocut-bin

@@ -1,0 +1,14 @@
+# makepkg 构建目录与产物
+/src/
+/pkg/
+/*.pkg.tar.*
+/*.pkg.tar.*.sig
+
+# makepkg 下载的源码包
+/*.deb
+/*.tar.gz
+/*.tar.xz
+/*.tar.zst
+
+# 构建日志
+/makepkg-*.log
