@@ -1,0 +1,20 @@
+pkgbase = bazel-diff
+	pkgdesc = Determine impacted Bazel targets between two revisions
+	pkgver = 84.0.0
+	pkgrel = 1
+	url = https://github.com/Tinder/bazel-diff
+	arch = x86_64
+	arch = aarch64
+	license = BSD-3-Clause
+	checkdepends = git
+	makedepends = cargo
+	makedepends = protobuf
+	depends = glibc
+	depends = libgcc
+	optdepends = bazel: generate target hashes of a workspace
+	optdepends = git: partial graph hashing and the serve command
+	options = !lto
+	source = bazel-diff-84.0.0.tar.gz::https://github.com/Tinder/bazel-diff/archive/refs/tags/v84.0.0.tar.gz
+	sha256sums = 26249aa6afd728f4025efaeb5bcf6b4233da630d325194ed9ca3be6fea049948
+
+pkgname = bazel-diff
