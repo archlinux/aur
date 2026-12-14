@@ -1,6 +1,6 @@
 pkgbase = grimoire-bin
 	pkgdesc = Mod manager and companion tool for Deadlock (GameBanana browser, hero locker, crosshair designer)
-	pkgver = 1.35.1
+	pkgver = 1.36.0
 	pkgrel = 1
 	url = https://github.com/Slush97/grimoire
 	arch = x86_64
@@ -10,12 +10,12 @@ pkgbase = grimoire-bin
 	depends = alsa-lib
 	depends = libxss
 	depends = libnotify
-	provides = grimoire=1.35.1
+	provides = grimoire=1.36.0
 	conflicts = grimoire
 	options = !strip
 	options = !debug
 	options = !emptydirs
-	source = grimoire-1.35.1.deb::https://github.com/Slush97/grimoire/releases/download/v1.35.1/grimoire_1.35.1_amd64.deb
-	sha256sums = e5e80ccef876281ba474ec346219a5ab4063b01be87e164154669f85bc12dbbf
+	source = grimoire-1.36.0.deb::https://github.com/Slush97/grimoire/releases/download/v1.36.0/grimoire_1.36.0_amd64.deb
+	sha256sums = d43e3e171bce10b4dfcfe1bd86589efdcb1f872f207f0c76a2621e40ccba9b25
 
 pkgname = grimoire-bin

@@ -3,7 +3,7 @@
 # (.github/workflows/release.yml, aur-publish job) overwrites them per release.
 pkgname=grimoire-bin
 _pkgname=grimoire
-pkgver=1.35.1
+pkgver=1.36.0
 pkgrel=1
 pkgdesc="Mod manager and companion tool for Deadlock (GameBanana browser, hero locker, crosshair designer)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 options=('!strip' '!debug' '!emptydirs')
 source=("${_pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/grimoire_${pkgver}_amd64.deb")
-sha256sums=('e5e80ccef876281ba474ec346219a5ab4063b01be87e164154669f85bc12dbbf')
+sha256sums=('d43e3e171bce10b4dfcfe1bd86589efdcb1f872f207f0c76a2621e40ccba9b25')
 
 package() {
     cd "${srcdir}"
