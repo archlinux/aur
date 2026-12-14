@@ -1,5 +1,5 @@
 pkgname=dwellir-cli-bin
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=1
 pkgdesc="Dwellir CLI - Blockchain RPC infrastructure from your terminal"
 arch=('x86_64' 'aarch64')
@@ -10,8 +10,8 @@ conflicts=('dwellir-cli')
 
 source_x86_64=("dwellir-linux-amd64-${pkgver}.tar.gz::https://github.com/dwellir-public/cli/releases/download/v${pkgver}/dwellir_linux_amd64.tar.gz")
 source_aarch64=("dwellir-linux-arm64-${pkgver}.tar.gz::https://github.com/dwellir-public/cli/releases/download/v${pkgver}/dwellir_linux_arm64.tar.gz")
-sha256sums_x86_64=('8e740a44e618bb2362560c2f66a322a4d02679251985e62a132e57449f2e76ea')
-sha256sums_aarch64=('80934b0203fed3fb88d711200ad3111c34bce7ce190dd5b70db982b6ccd9db93')
+sha256sums_x86_64=('1d9920345576ee9ec59b1d19625e85a1584b63048d2f06b1b178627aeb390bbd')
+sha256sums_aarch64=('d651cf39d1153484146dd563655f136d4a6433ce2dff8e6bc9e955e73e746101')
 
 package() {
   install -Dm755 "${srcdir}/dwellir" "${pkgdir}/usr/bin/dwellir"
