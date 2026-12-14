@@ -1,0 +1,29 @@
+# Maintainer: Ayush Bhat <tfeayush@gmail.com>
+pkgname=xibe-bin
+_pkgname=xibe
+# pkgver is rewritten from CMakeLists.txt (project VERSION) by scripts/release.sh.
+pkgver=0.9.79
+pkgrel=1
+pkgdesc="Blazing-fast Claude in your terminal — 8.8 MB static binary, sandboxed by default, one-command SSH airgap. C++26 alternative to claude-code."
+arch=('x86_64' 'aarch64')
+url="https://github.com/xibe-ai/xibe"
+license=('MIT')
+provides=("$_pkgname" 'agentty')
+conflicts=("$_pkgname" 'agentty' 'agentty-bin')
+replaces=('agentty-bin')
+optdepends=('bubblewrap: sandbox bash/diagnostics tool calls'
+            'openssh: for `xibe airgap`')
+
+source_x86_64=("${_pkgname}-${pkgver}-x86_64::${url}/releases/download/v${pkgver}/xibe-linux-x86_64")
+source_aarch64=("${_pkgname}-${pkgver}-aarch64::${url}/releases/download/v${pkgver}/xibe-linux-aarch64")
+
+# Placeholders — release.sh runs `updpkgsums` and rewrites these from the
+# published SHA256SUMS before tagging the AUR commit.
+sha256sums_x86_64=('588cb86792e753f53fdd312098874a14935c2361a6ce10c28723f93a39784291')
+sha256sums_aarch64=('9b17a58593156908ed0e05aa5e75750ed140c056542816ffe2ba5fcb6812ce4e')
+
+package() {
+    install -Dm755 "${srcdir}/${_pkgname}-${pkgver}-${CARCH}" \
+                   "${pkgdir}/usr/bin/${_pkgname}"
+    ln -s "${_pkgname}" "${pkgdir}/usr/bin/agentty"   # the name before the rename
+}
