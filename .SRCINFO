@@ -1,13 +1,13 @@
 pkgbase = iris-screenshot-bin
 	pkgdesc = Screenshots of live websites. Minimal interface, powerful engine.
-	pkgver = 0.4.1
-	pkgrel = 2
+	pkgver = 0.5.0
+	pkgrel = 1
 	url = https://github.com/brijr/iris
 	arch = x86_64
 	license = MIT
 	optdepends = chromium: headless browser used to capture screenshots
 	conflicts = iris-bin
-	source = iris-0.4.1.tar.gz::https://github.com/brijr/iris/releases/download/v0.4.1/iris-x86_64-unknown-linux-musl.tar.gz
-	sha256sums = aa6073ba255c0bcf09364a5503cbd4794791b832e5934a52b169a455d66101c7
+	source = iris-0.5.0.tar.gz::https://github.com/brijr/iris/releases/download/v0.5.0/iris-x86_64-unknown-linux-musl.tar.gz
+	sha256sums = 687e31e32c550a5d557828f71ab84e9dc1ff1d21d5af81ad767250aa3caac0f5
 
 pkgname = iris-screenshot-bin
