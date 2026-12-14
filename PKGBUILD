@@ -1,7 +1,7 @@
 # Maintainer: devome <evinedeng@hotmail.com>
 
 pkgname="metacubexd"
-pkgver=1.280.1
+pkgver=1.280.2
 pkgrel=1
 pkgdesc="Mihomo Dashboard, The Official One, XD"
 arch=("any")
@@ -13,7 +13,7 @@ makedepends=("nodejs" "pnpm")
 optdepends=('mihomo: Another Clash Kernel by MetaCubeX'
             'sing-box: The universal proxy platform')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('908f27507cd4c9dbf8b64a55c796341748e5183984916707860186ba1292d6c4')
+sha256sums=('56e040d63ea86c9ccfe45a8a1476198e193d513ee8e058318f33596b5ea878cb')
 
 build() {
     cd "${pkgname}-${pkgver}"
