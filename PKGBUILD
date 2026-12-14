@@ -77,6 +77,9 @@ build() {
     cd "${pkgname}-${pkgver}"
 
     export CARGO_HOME="${srcdir}/.cargo"
+    # aws-lc-sys links a system AWS-LC (Arch: libcrypto-awslc) when pkg-config
+    # finds one, adding an undeclared dependency. Always build the bundled copy.
+    export AWS_LC_SYS_USE_SYSTEM=0
     export RUSTUP_TOOLCHAIN=stable
     export npm_config_cache="${srcdir}/.npm-cache"
     export RUSTFLAGS="${RUSTFLAGS} --remap-path-prefix=${srcdir}/${pkgname}-${pkgver}=/build/${pkgname} --remap-path-prefix=${srcdir}/.cargo/registry=/cargo-registry --remap-path-prefix=${srcdir}/.cargo/git=/cargo-git --remap-path-prefix=$(rustc --print sysroot)=/rust-toolchain"
