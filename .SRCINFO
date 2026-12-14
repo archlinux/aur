@@ -1,6 +1,6 @@
 pkgbase = weft-bin
 	pkgdesc = A fast, friendly waveform viewer for VCD, FST and GHW files (prebuilt)
-	pkgver = 0.4.1
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://weft.fnord.tech/
 	arch = x86_64
@@ -13,11 +13,11 @@ pkgbase = weft-bin
 	depends = vulkan-icd-loader
 	depends = wayland
 	optdepends = vulkan-driver: GPU rendering through Vulkan, else Weft falls back to OpenGL
-	provides = weft=0.4.1
+	provides = weft=0.5.0
 	conflicts = weft
 	options = !strip
 	options = !debug
-	source = https://github.com/lukad/weft/releases/download/v0.4.1/weft-0.4.1-linux-x86_64.tar.gz
-	sha256sums = cee7abfb108a29f4b5fa180ede59f9f47c7f37b5dc5816f76600c13d544215bd
+	source = https://github.com/lukad/weft/releases/download/v0.5.0/weft-0.5.0-linux-x86_64.tar.gz
+	sha256sums = 596493ca7b5d5a8999b2369012c3b1e0111a81af7a97df43b96af69be884f41d
 
 pkgname = weft-bin
