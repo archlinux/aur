@@ -1,17 +1,17 @@
 # Maintainer: Jason Scurtu <code@xarbit.dev>
 # Contributor: HurricanePootis <hurricanepootis@protonmail.com>
 #
-# Development AUR package — builds the latest `main`. CI renders 2.0.0.r1149.g5a2be3d
+# Development AUR package — builds the latest `main`. CI renders 2.0.0.r1290.gbac6b01
 # with the current VCS version (base.r<count>.g<sha>) so the AUR page
 # shows a live version; pkgver() recomputes it at build time. CI keeps
 # this in sync — edit this template, not the AUR repo.
 pkgname=plasma6-applets-appgrid-git
-pkgver=2.0.0.r1149.g5a2be3d
+pkgver=2.0.0.r1290.gbac6b01
 pkgrel=1
 pkgdesc="A modern application launcher for KDE Plasma (development build)"
 arch=('x86_64')
 url="https://appgrid.xarbit.dev"
-license=('GPL-2.0-or-later')
+license=('GPL-2.0-or-later' 'CC0-1.0') # the icons are CC0 (REUSE.toml); both are Arch common licenses
 provides=('plasma6-applets-appgrid')
 conflicts=('plasma6-applets-appgrid')
 install='plasma6-applets-appgrid.install'
@@ -30,20 +30,14 @@ depends=(
     'ksvg'
     'kdeclarative'
     'kcoreaddons'
-    'kcolorscheme'
     'kconfig'
-    'kcompletion'
-    'kjobwidgets'
-    'kwidgetsaddons'
     'kwindowsystem'
     'kcmutils'
     'plasma-activities'
     'plasma-activities-stats'
     'appstream-qt'
-    'libx11'
-    'libglvnd'
+    'hicolor-icon-theme'
     'glibc'
-    'libgcc'
     'libstdc++'
 )
 makedepends=(
@@ -58,7 +52,7 @@ sha256sums=('SKIP')
 pkgver() {
     cd "plasma6-applet-appgrid"
     local base
-    base=$(grep -oP 'project\(AppGrid VERSION \K[0-9.]+' CMakeLists.txt)
+    base=$(sh scripts/version.sh .)
     printf '%s.r%s.g%s' "$base" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
