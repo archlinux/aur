@@ -1,6 +1,6 @@
 pkgbase = safe-c
 	pkgdesc = C and C++ with compile-time memory safety checks (safecc, safec++), built from source
-	pkgver = 0.5.12
+	pkgver = 0.5.13
 	pkgrel = 1
 	url = https://safe-c-project.github.io
 	arch = x86_64
@@ -17,12 +17,12 @@ pkgbase = safe-c
 	depends = zstd
 	depends = xz
 	depends = linux-api-headers
-	provides = safe-c=0.5.12
+	provides = safe-c=0.5.13
 	conflicts = safe-c-bin
 	options = !lto
 	options = !debug
 	options = staticlibs
-	source = safe-c-0.5.12.tar.gz::https://github.com/safe-c-project/safe-c/archive/refs/tags/safe-c-v0.5.12.tar.gz
-	sha256sums = d3c9cccf61ab1a9a405783ca95cdd94ddc2dbb91b1c19b2f79ec2caceff86d8a
+	source = safe-c-0.5.13.tar.gz::https://github.com/safe-c-project/safe-c/archive/refs/tags/safe-c-v0.5.13.tar.gz
+	sha256sums = 000ca356d1e9780870a6249df7c02ce0b582a8dc987120caf3980225eb2d6327
 
 pkgname = safe-c
