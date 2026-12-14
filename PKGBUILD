@@ -1,6 +1,6 @@
 # Maintainer: jinzhongjia <mail@nvimer.org>
 pkgname=dbx
-pkgver=0.6.80
+pkgver=0.6.81
 pkgrel=1
 pkgdesc="Open-source database management tool (Tauri-based)"
 arch=('x86_64')
@@ -38,7 +38,7 @@ conflicts=("$pkgname-bin")
 # empty and gdb-add-index errors out. Skip the debug subpackage entirely.
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a26a18a305f3b2b070f6b1cea40e0ee8ec02d096041ef2ba2f5e6aae2e78f63c')
+sha256sums=('6108814a88cb959aa924aea601b245c9ceaa0b414cf86e2ae2e1b68242a9505d')
 
 # rustup provides an unversioned "rust" package, so check the actual toolchain.
 _check_rust_version() {
@@ -96,6 +96,12 @@ build() {
     # with undefined symbols at final link. Disabling LTO restores normal
     # static-archive resolution.
     export CARGO_PROFILE_RELEASE_LTO=false
+
+    # aws-lc-sys links a system AWS-LC when pkg-config finds one (Arch:
+    # libcrypto-awslc). Its -L/usr/lib/aws-lc also holds a libcrypto.so that
+    # shadows OpenSSL's, so the final link fails with undefined OpenSSL symbols.
+    # Always build the bundled copy.
+    export AWS_LC_SYS_USE_SYSTEM=0
 
     # Strip $srcdir from panic-message file paths embedded by rustc; otherwise
     # makepkg warns "package contains reference to $srcdir". Also remap the
