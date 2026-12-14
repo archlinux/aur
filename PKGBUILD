@@ -1,6 +1,6 @@
 _pkgbase=rtl8852-eco4
 pkgname=rtl8852-eco4-dkms
-pkgver=7.3.7
+pkgver=7.3.8
 pkgrel=1
 pkgdesc="Bluetooth driver for RTL8852BE ECO Version 4 (DKMS)"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('dkms')
 makedepends=('git' 'innoextract')
 source=("${_pkgbase}::git+https://github.com/q234rty/rtl8852be-eco4-dkms.git#tag=$pkgver"
         https://download.lenovo.com/consumer/mobiles/50s5010fpm3t3cj0.exe)
-sha256sums=('e5c6fe3c9698b489fe742a27858a522f3ccba4f1d7eb492977a165e2a6200cf3'
+sha256sums=('6dc43812fc537ac381b1d16fb7415ef6d7e429f0fc78162b865b123bf0e548a7'
             '1cbafaf1e2b224271ad05aacd0229929a2aadfb996a5e3ee6e1649d8a24a4c1e')
 
 prepare() {
