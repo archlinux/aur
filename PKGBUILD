@@ -1,10 +1,10 @@
 # Maintainer: liblaf <30631553+liblaf@users.noreply.github.com>
 
 pkgname=faceform-wrap
-pkgver=2026.11.6
+pkgver=2026.12.23
 pkgrel=1
 # Opaque path component of the versioned download URL; updated with pkgver.
-_download_id=a38c6c17040082c9915bbd34d5139c66
+_download_id=50dd8da25c9b5d7b9f33c638acf35f7c
 pkgdesc='Topology transfer tool that fits a base mesh to 3D scans'
 arch=('x86_64')
 url='https://faceform.com/wrap/'
@@ -47,7 +47,7 @@ source=(
   "${pkgname}-${pkgver}-${pkgrel}.ico::https://docs.faceform.com/Wrap/_static/Wrap.ico"
   "${pkgname}.desktop"
 )
-sha256sums=('bc17d2c473a4c9078c096c6b090ac757c9ae9cb5f1a3dfa861b9f8e74aa400b6'
+sha256sums=('9ef383f74ecd6ad7ed745b1b147fecef9c008cfc3d5cfba7c7a35bce95f8d7b5'
             '15ff8592cec9b6169440a428ffe0603d26dc820ea88aaee0ba77a09fd397914e'
             '9dd85365f5b960563ed2834f9b4d5393dabe266b104c95f78f5753e1c1a2f212')
 

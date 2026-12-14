@@ -1,6 +1,6 @@
 pkgbase = faceform-wrap
 	pkgdesc = Topology transfer tool that fits a base mesh to 3D scans
-	pkgver = 2026.11.6
+	pkgver = 2026.12.23
 	pkgrel = 1
 	url = https://faceform.com/wrap/
 	arch = x86_64
@@ -37,10 +37,10 @@ pkgbase = faceform-wrap
 	optdepends = xdg-utils: open documentation links in a web browser
 	options = !strip
 	options = !debug
-	source = Faceform_Wrap_2026.11.6_a38c6c17040082c9915bbd34d5139c66_Linux.tar.xz::https://downloads.faceform.com/file/faceform/Wrap/2026.11.6/a38c6c17040082c9915bbd34d5139c66/Faceform_Wrap_2026.11.6_Linux.tar.xz
-	source = faceform-wrap-2026.11.6-1.ico::https://docs.faceform.com/Wrap/_static/Wrap.ico
+	source = Faceform_Wrap_2026.12.23_50dd8da25c9b5d7b9f33c638acf35f7c_Linux.tar.xz::https://downloads.faceform.com/file/faceform/Wrap/2026.12.23/50dd8da25c9b5d7b9f33c638acf35f7c/Faceform_Wrap_2026.12.23_Linux.tar.xz
+	source = faceform-wrap-2026.12.23-1.ico::https://docs.faceform.com/Wrap/_static/Wrap.ico
 	source = faceform-wrap.desktop
-	sha256sums = bc17d2c473a4c9078c096c6b090ac757c9ae9cb5f1a3dfa861b9f8e74aa400b6
+	sha256sums = 9ef383f74ecd6ad7ed745b1b147fecef9c008cfc3d5cfba7c7a35bce95f8d7b5
 	sha256sums = 15ff8592cec9b6169440a428ffe0603d26dc820ea88aaee0ba77a09fd397914e
 	sha256sums = 9dd85365f5b960563ed2834f9b4d5393dabe266b104c95f78f5753e1c1a2f212
 
