@@ -3,7 +3,7 @@
 # Update pkgver + sha256sums (run: updpkgsums) for each new release.
 
 pkgname=paintfe
-pkgver=1.5.10
+pkgver=1.5.11
 pkgrel=1
 pkgdesc="Fast, GPU-accelerated raster image editor"
 arch=('x86_64' 'aarch64')
@@ -37,7 +37,7 @@ makedepends=(
     'dotnet-sdk-8.0'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('6c271be8d721a6418b9d609cdad615008dbddfb0a380d4b5acbfdeed7530ee04')
+sha256sums=('cee3a0db8b8cf22e3f8208926b492de6aca34411a8965e5a5408809d799bed47')
 
 prepare() {
     cd "PaintFE-$pkgver"
