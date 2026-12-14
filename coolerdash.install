@@ -1,15 +1,3 @@
-_ensure_credentials() {
-    if [ ! -f /var/lib/coolercontrol/plugins/coolerdash/credentials.json ]; then
-        mkdir -p /var/lib/coolercontrol/plugins/coolerdash
-        printf '{\n  "access_token": ""\n}\n' > /var/lib/coolercontrol/plugins/coolerdash/credentials.json
-    fi
-}
-
-_set_permissions() {
-    chmod 600 /var/lib/coolercontrol/plugins/coolerdash/config.json 2>/dev/null || true
-    chmod 600 /var/lib/coolercontrol/plugins/coolerdash/credentials.json 2>/dev/null || true
-}
-
 _refresh_coolercontrol() {
     command -v systemctl >/dev/null 2>&1 || return 0
     if systemctl is-active --quiet coolercontrold.service; then
@@ -18,8 +6,6 @@ _refresh_coolercontrol() {
 }
 
 post_install() {
-    _ensure_credentials
-    _set_permissions
     _refresh_coolercontrol
 
     echo "================================================================"
@@ -30,8 +16,6 @@ post_install() {
 }
 
 post_upgrade() {
-    _ensure_credentials
-    _set_permissions
     _refresh_coolercontrol
 
     echo "================================================================"
