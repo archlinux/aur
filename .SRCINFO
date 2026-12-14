@@ -1,6 +1,6 @@
 pkgbase = mechvibes
 	pkgdesc = A modern mechanical keyboard sound simulator with customizable soundpacks
-	pkgver = 3.5.11
+	pkgver = 3.5.12
 	pkgrel = 1
 	url = https://mechvibes.com/
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = mechvibes
 	depends = xdotool
 	depends = xz
 	depends = zstd
-	source = mechvibes-3.5.11.tar.gz::https://github.com/hainguyents13/mechvibes/archive/v3.5.11.tar.gz
-	sha256sums = ffb01190e873f9772ba850fd17d5a94f49bd6a1f1926f1cc587f81b5c004f06c
+	source = mechvibes-3.5.12.tar.gz::https://github.com/hainguyents13/mechvibes/archive/v3.5.12.tar.gz
+	sha256sums = 6dab0d418c01619a498d526d903124eeebe5bf53f5f17aaef13978c1de932eb2
 
 pkgname = mechvibes

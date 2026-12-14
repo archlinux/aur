@@ -2,7 +2,7 @@
 # Contributor: justanoobcoder <syaorancode@gmail.com>
 
 pkgname=mechvibes
-pkgver=3.5.11
+pkgver=3.5.12
 pkgrel=1
 pkgdesc="A modern mechanical keyboard sound simulator with customizable soundpacks"
 arch=('x86_64')
@@ -26,7 +26,7 @@ depends=('alsa-lib'
          'zstd')
 makedepends=('cargo')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/hainguyents13/mechvibes/archive/v${pkgver}.tar.gz")
-sha256sums=('ffb01190e873f9772ba850fd17d5a94f49bd6a1f1926f1cc587f81b5c004f06c')
+sha256sums=('6dab0d418c01619a498d526d903124eeebe5bf53f5f17aaef13978c1de932eb2')
 
  prepare() {
     cd "${pkgname}-${pkgver}"
