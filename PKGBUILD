@@ -1,7 +1,7 @@
 # Maintainer: Nici
 _pkgname=bibata_cursor_gruvbox
 pkgname=bibata-cursor-gruvbox-git
-pkgver=1.0.0.r0.f4ccfe8
+pkgver=1.0.0.r0.7df20e5
 pkgrel=1
 pkgdesc='Gruvbox Bibata Cursor Themes, including hyprcursor and Xcursor'
 arch=('any')
