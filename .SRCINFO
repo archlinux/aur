@@ -1,6 +1,6 @@
 pkgbase = whoisthat
 	pkgdesc = Modern terminal-based VPN client with Xray-core backend
-	pkgver = 0.20.0
+	pkgver = 0.20.1
 	pkgrel = 1
 	url = https://github.com/kvunoff/whoisthat
 	install = whoisthat.install
@@ -18,7 +18,7 @@ pkgbase = whoisthat
 	optdepends = xray: system Xray-core binary (managed runtime used automatically if absent)
 	conflicts = whoisthat-bin
 	options = !lto
-	source = whoisthat-0.20.0.tar.gz::https://github.com/kvunoff/whoisthat/archive/refs/tags/v0.20.0.tar.gz
-	sha256sums = 254fa9be003592f945652085e3c4882ab872e5e9211bcb4a1234485badd5e8b2
+	source = whoisthat-0.20.1.tar.gz::https://github.com/kvunoff/whoisthat/archive/refs/tags/v0.20.1.tar.gz
+	sha256sums = 17d847945edc4b7600e0883cfc1c9139f6ccd70e667a93e51a2833a5c0072a8a
 
 pkgname = whoisthat
