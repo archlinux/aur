@@ -1,0 +1,37 @@
+pkgbase = feather-desktop-bin
+	pkgdesc = Keyboard-driven Nostr client for the desktop
+	pkgver = 0.166.0
+	pkgrel = 1
+	url = https://github.com/dergigi/feather-desktop
+	arch = x86_64
+	license = MIT
+	depends = openssl
+	depends = glib2
+	depends = icu
+	depends = wayland
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-websockets
+	depends = qt6-svg
+	depends = qt6-multimedia
+	depends = qt6-multimedia-ffmpeg
+	depends = qt6-imageformats
+	depends = ffmpeg
+	depends = libavif
+	depends = libheif
+	depends = imagemagick
+	depends = zxing-cpp
+	depends = md4c
+	depends = libsecp256k1
+	depends = nodejs>=24
+	depends = libsecret
+	optdepends = python: offline translation
+	optdepends = uv: install the offline translator
+	provides = feather-desktop=0.166.0
+	conflicts = feather-desktop
+	options = !strip
+	options = !debug
+	source = https://github.com/dergigi/feather-desktop/releases/download/v0.166.0/feather-desktop-0.166.0-1-x86_64.pkg.tar.zst
+	sha256sums = 4e3dab0496767f76c91f83edd0f11185b6497cfc8eb3d7b524735c625361e592
+
+pkgname = feather-desktop-bin
