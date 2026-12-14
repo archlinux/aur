@@ -1,12 +1,11 @@
 pkgbase = lem
 	pkgdesc = Common Lisp editor/IDE with ncurses frontend
 	pkgver = 2.3.0
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/lem-project/lem
 	arch = x86_64
 	license = MIT
 	makedepends = git
-	makedepends = make
 	makedepends = qlot
 	depends = sbcl
 	depends = ncurses
