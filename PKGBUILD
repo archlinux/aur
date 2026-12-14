@@ -4,7 +4,7 @@
 pkgname=photoqt-bin
 _pkgname=photoqt
 pkgver=5.5
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast and highly configurable image viewer with a simple and nice interface (binary release)"
 arch=('x86_64')
 url="http://photoqt.org/"
@@ -14,7 +14,7 @@ provides=('photoqt' 'photoqt-bin-debug')
 depends=('exiv2' 'imagemagick' 'qt6-imageformats' 'qt6-multimedia' 'qt6-svg' 'qt6-declarative' 'qt6-location' 'qt6-positioning' 'libraw' 'hicolor-icon-theme' 'libarchive' 'kimageformats' 'mpv' 'resvg>=0.43.0' 'python-pychromecast' 'qt6-webengine' 'zxing-cpp' 'lcms2' 'openmp' 'yaml-cpp' 'ffmpegthumbnailer' 'qt6-quick3d' 'openslide')
 optdepends=('photoqt-extensions-bin: Official extensions for PhotoQt')
 source=(https://photoqt.org/downloads/bin/$_pkgname-$pkgver-$pkgrel.tar.gz)
-sha256sums=('2fdb6bfc48f950dbf3ed81dbf412a1362d9170cd6e70bec388ec5dc517bc8230')
+sha256sums=('13b2ac0df48e7ce9f7375e66d49730a312754feb65a60d17b976c8e03099eebc')
 
   # PhotoQt configured with:
   #
