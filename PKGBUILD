@@ -37,7 +37,7 @@ options=('!lto' '!debug')
 source=(
   "$pkgname-$pkgver.tar.gz::https://github.com/hyprlab/hylki/archive/refs/tags/v$pkgver.tar.gz"
 )
-sha256sums=('540d01fb57c0008bb849ece695de229a8a5d081045af55c0e2abe06f688a2495')
+sha256sums=('ef0d3cfd50042e9bf6c1a20add00622e14c8db3ca40ec3dfb1f9b9fc5a18a923')
 
 prepare() {
   cd "$pkgname-$pkgver"
