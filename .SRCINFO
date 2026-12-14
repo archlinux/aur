@@ -1,0 +1,24 @@
+pkgbase = libretro-xenia-git
+	pkgdesc = Xbox 360 emulator core for RetroArch
+	pkgver = 20261208.0.r11954.g7835b9e52
+	pkgrel = 1
+	url = https://github.com/WizzardSK/xenia-libretro
+	arch = x86_64
+	arch = aarch64
+	groups = libretro
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = python
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = clang
+	makedepends = lld
+	depends = glibc>=2.35
+	depends = fontconfig
+	depends = lz4
+	provides = libretro-xenia
+	conflicts = libretro-xenia
+	source = git+https://github.com/WizzardSK/xenia-libretro.git#branch=libretro
+	sha256sums = SKIP
+
+pkgname = libretro-xenia-git
