@@ -31,7 +31,7 @@ makedepends=(
   'cmake'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Psysonic/psysonic/archive/refs/tags/app-v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('db050c6b17a25b25df0004ce9abcd2850de27a7a261edd1b56e3cead3bff0a94')
 
 build() {
   cd "psysonic-app-v$pkgver"
