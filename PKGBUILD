@@ -1,6 +1,6 @@
 # Maintainer: Xhelliom
 pkgname=aurveto
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="Security gate for AUR updates: delay, whitelist, static scan and AI review of the PKGBUILD diff"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('gtk4' 'libadwaita' 'gcc-libs' 'glibc')
 makedepends=('cargo' 'gettext')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Replaced by updpkgsums once the v$pkgver tag is published (CI does it automatically).
-sha256sums=('71ba5383e3119a9fe90dc19b0e5014354ed67de87f1fa395955a47ca67f2a248')
+sha256sums=('a93856154916d2cfbf3afcf8b6da1bd2acef2e66e63afd1c6f7ed3177ac6ea2e')
 
 prepare() {
   cd "$pkgname-$pkgver"
