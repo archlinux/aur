@@ -1,0 +1,46 @@
+pkgbase = remya-screen-capture-git
+	pkgdesc = Screen capture, recording and editing for Hyprland (git)
+	pkgver = 0.6.0_dev.20261214.0.r109.g7a43713
+	pkgrel = 1
+	url = https://github.com/remya-apps/remya-screen-capture
+	arch = x86_64
+	license = LicenseRef-PolyForm-Noncommercial-1.0.0
+	makedepends = clang
+	makedepends = cmake
+	makedepends = fvm
+	makedepends = git
+	makedepends = ninja
+	makedepends = rustup
+	makedepends = wayland-protocols
+	depends = remya-core>=0.5.0_dev.20261214.0
+	depends = gtk3
+	depends = gtk-layer-shell>=0.6
+	depends = wayland
+	depends = hyprland
+	depends = grim>=1.5
+	depends = wl-clipboard
+	depends = libpulse
+	depends = pipewire
+	depends = pipewire-audio
+	depends = fontconfig
+	depends = gpu-screen-recorder
+	depends = ffmpeg
+	depends = mpv
+	depends = libepoxy
+	depends = xdg-utils
+	depends = glibc
+	depends = gcc-libs
+	optdepends = inter-font: default display font
+	optdepends = ttf-jetbrains-mono: default monospace font
+	optdepends = noto-fonts-emoji: default emoji font
+	optdepends = noto-fonts-cjk: default CJK fonts
+	provides = remya-screen-capture
+	conflicts = remya-screen-capture
+	conflicts = remya-screen-capture-bin
+	options = !strip
+	source = git+https://github.com/remya-apps/remya-screen-capture.git
+	source = git+https://github.com/remya-apps/remya-core.git#tag=v0.5.0-dev.20261214.0
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = remya-screen-capture-git
