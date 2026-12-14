@@ -5,7 +5,7 @@
 _srcname=RiipL
 
 pkgname=riipl
-pkgver=1.0
+pkgver=1.1
 pkgrel=1
 pkgdesc="Lightning-fast, all-in-one desktop translator"
 arch=(x86_64 aarch64)
@@ -15,7 +15,7 @@ depends=(hicolor-icon-theme qt6-base qt6-svg)
 makedepends=(cmake qt6-tools)
 conflicts=(riipl-git)
 source=("$_srcname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('eaa5eeb399d2c671ed3992f044f51fe2bfd745ba95fa5aa0edc70aa73a281c7d')
+sha256sums=('6895a548fced60a8da6141d04371f8a41d8fd625c611a49c907e52d309ea1cd7')
 
 build() {
   cmake -S "$_srcname-$pkgver" -B build -DCMAKE_BUILD_TYPE=None

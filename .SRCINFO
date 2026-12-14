@@ -1,6 +1,6 @@
 pkgbase = riipl
 	pkgdesc = Lightning-fast, all-in-one desktop translator
-	pkgver = 1.0
+	pkgver = 1.1
 	pkgrel = 1
 	url = https://github.com/KFERMercer/RiipL
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = riipl
 	depends = qt6-base
 	depends = qt6-svg
 	conflicts = riipl-git
-	source = RiipL-1.0.tar.gz::https://github.com/KFERMercer/RiipL/archive/refs/tags/1.0.tar.gz
-	sha256sums = eaa5eeb399d2c671ed3992f044f51fe2bfd745ba95fa5aa0edc70aa73a281c7d
+	source = RiipL-1.1.tar.gz::https://github.com/KFERMercer/RiipL/archive/refs/tags/1.1.tar.gz
+	sha256sums = 6895a548fced60a8da6141d04371f8a41d8fd625c611a49c907e52d309ea1cd7
 
 pkgname = riipl
