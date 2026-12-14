@@ -1,6 +1,6 @@
 pkgbase = tray-link-bin
 	pkgdesc = System tray application to provide a shortcut for your projects on vscode and github-desktop.
-	pkgver = 3.1.2
+	pkgver = 3.2.0
 	pkgrel = 1
 	url = https://tray-link-docs.vercel.app
 	arch = aarch64
@@ -12,13 +12,13 @@ pkgbase = tray-link-bin
 	depends = webkit2gtk-4.1
 	depends = libayatana-indicator
 	depends = libappindicator
-	provides = tray-link=3.1.2
+	provides = tray-link=3.2.0
 	conflicts = tray-link
-	source = LICENSE-3.1.2.md::https://raw.githubusercontent.com/thejoaov/tray-link/v3.1.2/LICENSE.md
+	source = LICENSE-3.2.0.md::https://raw.githubusercontent.com/thejoaov/tray-link/v3.2.0/LICENSE.md
 	sha256sums = be00cde8cf7e88b67a13d34c071a6ac3aaf002c91ed7bb7959094350eb31be06
-	source_aarch64 = tray-link-3.1.2-aarch64.deb::https://github.com/thejoaov/tray-link/releases/download/v3.1.2/tray-link_3.1.2_arm64.deb
-	sha256sums_aarch64 = e7e4f328ac399f1e02e2036032c8b1cd2c3e714217791966ba4022ccb862d146
-	source_x86_64 = tray-link-3.1.2-x86_64.deb::https://github.com/thejoaov/tray-link/releases/download/v3.1.2/tray-link_3.1.2_amd64.deb
-	sha256sums_x86_64 = 4048c3c774f79b830ba9bb6db6e63eae10955308eaa2dc057537a020e167467a
+	source_aarch64 = tray-link-3.2.0-aarch64.deb::https://github.com/thejoaov/tray-link/releases/download/v3.2.0/tray-link_3.2.0_arm64.deb
+	sha256sums_aarch64 = 8b1f1bd2764f33108018a0f7a9abcc8d8a1fcc1d42d67f84effc7bc100a23ed8
+	source_x86_64 = tray-link-3.2.0-x86_64.deb::https://github.com/thejoaov/tray-link/releases/download/v3.2.0/tray-link_3.2.0_amd64.deb
+	sha256sums_x86_64 = 3e7d5e4cc43fdee0fde35d8bb71314c599facacae4fd5c4de8406d124f4b8e98
 
 pkgname = tray-link-bin

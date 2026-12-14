@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=tray-link-bin
 _pkgname='Tray Link'
-pkgver=3.1.2
+pkgver=3.2.0
 pkgrel=1
 pkgdesc="System tray application to provide a shortcut for your projects on vscode and github-desktop."
 arch=(
@@ -24,22 +24,19 @@ source=("LICENSE-${pkgver}.md::https://raw.githubusercontent.com/thejoaov/tray-l
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_amd64.deb")
 sha256sums=('be00cde8cf7e88b67a13d34c071a6ac3aaf002c91ed7bb7959094350eb31be06')
-sha256sums_aarch64=('e7e4f328ac399f1e02e2036032c8b1cd2c3e714217791966ba4022ccb862d146')
-sha256sums_x86_64=('4048c3c774f79b830ba9bb6db6e63eae10955308eaa2dc057537a020e167467a')
+sha256sums_aarch64=('8b1f1bd2764f33108018a0f7a9abcc8d8a1fcc1d42d67f84effc7bc100a23ed8')
+sha256sums_x86_64=('3e7d5e4cc43fdee0fde35d8bb71314c599facacae4fd5c4de8406d124f4b8e98')
 makedepends+=('imagemagick')
 _generate_icons() {
-	local _src _dir _max _size
-	_src="${srcdir}/usr/share/icons/hicolor/512x512/apps/${pkgname%-bin}.png"
-	_dir="${pkgdir}/usr/share/icons/hicolor"
+	local _src="${srcdir}/usr/share/icons/hicolor/512x512/apps/${pkgname%-bin}.png" _max _size
+	local _dir="${pkgdir}/usr/share/icons/hicolor"
 	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
 	for _size in 16 24 32 48 64 96 128 256 512 1024; do
 		(( _size <= _max )) || continue
 		install -d "${_dir}/${_size}x${_size}/apps"
-		magick "$_src" -background none -filter Lanczos \
-			-resize "${_size}x${_size}^" -gravity center \
-			-extent "${_size}x${_size}" -strip \
-			-define png:compression-level=9 \
-			"${_dir}/${_size}x${_size}/apps/${pkgname%-bin}.png"
+		magick "$_src" -background none -filter Lanczos -resize "${_size}x${_size}^" \
+			-gravity center -extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 "${_dir}/${_size}x${_size}/apps/${pkgname%-bin}.png"
 	done
 }
 prepare() {
