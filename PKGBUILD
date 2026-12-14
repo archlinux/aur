@@ -1,6 +1,6 @@
 # Maintainer: Alexis Rossfelder <rossfelderalexis@gmail.com>
 pkgname=pomme-rs-bin
-pkgver=0.2.14
+pkgver=0.2.15
 _mc=26.3
 pkgrel=1
 pkgdesc="PommeMC, a Minecraft client written in Rust and Vulkan from scratch (prebuilt binary)"
@@ -20,7 +20,7 @@ source=("$pkgname-$pkgver.zip::$_gh/releases/download/$_tag/pomme-client-linux-x
         "$pkgname-pomme-$pkgver.desktop::$_gh/raw/$_tag/packaging/linux/pomme.desktop"
         "$pkgname-icon-$pkgver.png::$_gh/raw/$_tag/pomme-client/assets/icon.png")
 noextract=("$pkgname-$pkgver.zip")
-sha256sums=('b028eab1893c0e21a8cbba74a5e28a8df20d78f76575ce8fc78ff9ae74ba77cf'
+sha256sums=('832f78fcdf5e3cc80fc8bb429f720dcecb10f077de11ca34cc6690caecb80092'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
             '2961293a1eae7ddf5c47a6511e83e424bffc94dd4121e079126793ec2b507fc6'
             '5bcfca9924d4c73f4e0e66ec55aee0c17e3968a9bc8765b34c3c4902df53dd4d'
