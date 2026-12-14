@@ -1,6 +1,6 @@
 pkgbase = copacetic-bin
 	pkgdesc = CLI tool for directly patching container images
-	pkgver = 0.15.0
+	pkgver = 0.15.1
 	pkgrel = 1
 	url = https://github.com/project-copacetic/copacetic
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = copacetic-bin
 	provides = copacetic
 	provides = copa
 	conflicts = copacetic
-	source_x86_64 = copacetic-bin-0.15.0-x86_64.tar.gz::https://github.com/project-copacetic/copacetic/releases/download/v0.15.0/copa_0.15.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = cff3fe9320f3bd24bafcfd0ce877ef57e23acad0836da0ac6c253919f71c9cad
-	source_aarch64 = copacetic-bin-0.15.0-aarch64.tar.gz::https://github.com/project-copacetic/copacetic/releases/download/v0.15.0/copa_0.15.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 2444b6109c6164beef980641ec5f2813bc42b1703add6dd73591ace23051ca8f
+	source_x86_64 = copacetic-bin-0.15.1-x86_64.tar.gz::https://github.com/project-copacetic/copacetic/releases/download/v0.15.1/copa_0.15.1_linux_amd64.tar.gz
+	sha256sums_x86_64 = 569efe826e1ad80fe1fb4c284cfc41cb2834f3d7dce2518263365428f30770dd
+	source_aarch64 = copacetic-bin-0.15.1-aarch64.tar.gz::https://github.com/project-copacetic/copacetic/releases/download/v0.15.1/copa_0.15.1_linux_arm64.tar.gz
+	sha256sums_aarch64 = a4c0211a59f0722409baaf1950699936ea4c4ce5dc4ef0926446085215760be9
 
 pkgname = copacetic-bin
