@@ -1,0 +1,7 @@
+# This directory is the AUR package source (see "Publishing to the AUR" in
+# docs/development.md): the AUR publishes only committed files, so ignore
+# build output but keep the files the package needs.
+*
+!PKGBUILD
+!.SRCINFO
+!LICENSE
