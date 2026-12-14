@@ -1,7 +1,7 @@
 pkgbase = python-pyromat
 	pkgdesc = Thermodynamic properties in Python
-	pkgver = 2.2.6
-	pkgrel = 2
+	pkgver = 3.0.1
+	pkgrel = 1
 	url = https://github.com/chmarti1/PYroMat
 	arch = any
 	license = GPL-3.0-only
@@ -10,7 +10,7 @@ pkgbase = python-pyromat
 	makedepends = python-wheel
 	makedepends = python-setuptools
 	depends = python-numpy
-	source = git+https://github.com/chmarti1/PYroMat#tag=v2.2.6
-	sha256sums = 7705459a33604dd1b567dae9df6caa5cfcb687c7aa3b735c6160486e4b62a79c
+	source = git+https://github.com/chmarti1/PYroMat#tag=v3.0.1
+	sha256sums = 3143d30e2b0226e39e2943f86a22a35ad39d3365dfef6929f8019ac265fb334e
 
 pkgname = python-pyromat
