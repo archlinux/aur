@@ -1,0 +1,13 @@
+pkgbase = nvrm-abi-data
+	pkgdesc = Measured NVIDIA open kernel module ABI mappings for nvrm clients
+	pkgver = 20261214
+	pkgrel = 1
+	url = https://github.com/cagedbird043/nvrm
+	arch = any
+	license = MIT
+	source = abi-221a53c5d959794b3113c08d7207c48641777bc3.map::https://raw.githubusercontent.com/cagedbird043/nvrm/221a53c5d959794b3113c08d7207c48641777bc3/tools/abi.map
+	source = LICENSE-221a53c5d959794b3113c08d7207c48641777bc3::https://raw.githubusercontent.com/cagedbird043/nvrm/221a53c5d959794b3113c08d7207c48641777bc3/LICENSE
+	sha256sums = a48ed0af618bc1c7e93aae00ed58375ea7576e7a66b1857ddc89ae82a815f828
+	sha256sums = f141364dc87c204722d4089d8088ebad4f77dfec2e0fec59ed1ba8ed23cfe999
+
+pkgname = nvrm-abi-data
