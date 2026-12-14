@@ -1,6 +1,6 @@
 pkgname=pipixiv-bin
 pkgver=2.9.0
-pkgrel=1
+pkgrel=2
 pkgdesc="一个使用Compose Multiplatform开发的第三方Pixiv客户端，支持国内直连"
 arch=('x86_64')
 url="https://github.com/darriousliu/PiPixiv"
@@ -10,7 +10,7 @@ depends=('glibc' 'gcc-libs' 'glib2' 'gtk3' 'libx11' 'libxcb' 'freetype2' 'fontco
 source=("PiPixiv-v$pkgver-linux-x86_64.AppImage::https://github.com/darriousliu/PiPixiv/releases/download/v$pkgver/PiPixiv-v$pkgver-linux-x86_64.AppImage")
 sha256sums=('0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5')
 
-noextract=("PiPixiv-v$pkgver-linux-x86_64.AppImage")
+noextract=("PiPixiv-v$pkgver-x86_64.AppImage")
 
 prepare() {
     cd "$srcdir"
