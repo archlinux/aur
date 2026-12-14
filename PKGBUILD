@@ -4,7 +4,7 @@
 
 _name=wakatime-cli
 pkgname=wakatime
-pkgver="2.28.4"
+pkgver="2.28.5"
 pkgrel="1"
 pkgdesc="Command line interface used by all WakaTime text editor plugins"
 arch=('x86_64')
@@ -15,8 +15,8 @@ makedepends=('go')
 # LTO renders GO BUILDID unreproducible: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=108534
 options=(!lto)
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha512sums=('d0b385bb755d1489df9c4b7c29d84a6e9e0e596d592a2de43b2ecb9ff12a472b9a72bbb5927bb3e984a8f828c31c1c030e0a040bcc6fbc7940f6841f7ab57278')
-b2sums=('ca803c010156221aec43321912b43f923dbce97d696965e1ec068290d921e3f6dd17ae422c5fb7d78a2564101eed294eeddf01b5357eb142b5bd4556dfa42593')
+sha512sums=('d887028a744f6887501a1b645ee50985c1b633cdf21b2b85479c779752ae8a4308190d5d82c57578f2b45d608017f74a5ef45a796383dc911a8d54569bb93a77')
+b2sums=('0238a9d8195d3c65e50ed49932f7fd371905fb8f2394e2139097c7f3294c04ab3285b032f1117db61e28720e799973281774d7a50b1beda68d6fa25ad3d00ce5')
 prepare() {
   rm -rf "$_name-$pkgver"/build
   cd "$_name-$pkgver"
