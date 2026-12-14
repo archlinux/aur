@@ -7,8 +7,8 @@
 # using the .deb instead of the .tar.gz as it already contains the icons as well as the .desktop file.
 
 pkgname=localsend-bin
-pkgver=1.19.0
-pkgrel=3
+pkgver=1.19.1
+pkgrel=1
 pkgdesc='An open source cross-platform alternative to AirDrop'
 url=https://github.com/localsend/localsend
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ provides=('localsend')
 options=(!debug)
 source_x86_64=("${url}/releases/download/v${pkgver}/LocalSend-${pkgver}-linux-x86-64.deb")
 source_aarch64=("${url}/releases/download/v${pkgver}/LocalSend-${pkgver}-linux-arm-64.deb")
-sha256sums_x86_64=('f2cc2d1f8a2542799576e4c1cc61ed1f35c6a7dba2f375870e8500eab6fbfe66')
-sha256sums_aarch64=('8a54f1dc0f70ef4d9fa3037a29e8713d5580c461675fae9a5ba59b39010513c3')
+sha256sums_x86_64=('18b5973b332144b75470f1a28d51321da33ba698e286211226fe5278a0181ef8')
+sha256sums_aarch64=('de0d03fa5d00d2769009cb9f5457e25bb5268b4ba721cb55327ba965184d6095')
 if [[ $CARCH == aarch64 ]]; then
 	_pkgdesktop="localsend_app.desktop"
 else
