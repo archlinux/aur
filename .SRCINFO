@@ -1,17 +1,19 @@
 pkgbase = cover-thumbnailer-git
 	pkgdesc = Generates folder thumbnails for various file browsers
-	pkgver = 0.10.0.r8.gefb375d
+	pkgver = 0.10.4.r0.gcbecb9a
 	pkgrel = 1
 	url = https://github.com/flozz/cover-thumbnailer
-	arch = x86_64
-	license = GPL3
+	arch = any
+	license = GPL-3.0-or-later
 	makedepends = git
-	depends = python-pillow
+	depends = glib2
+	depends = gtk3
+	depends = python
 	depends = python-gobject
+	depends = python-pillow
 	provides = cover-thumbnailer
 	conflicts = cover-thumbnailer
 	source = git+https://github.com/flozz/cover-thumbnailer.git
 	sha256sums = SKIP
 
 pkgname = cover-thumbnailer-git
-
