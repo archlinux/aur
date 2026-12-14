@@ -2,7 +2,7 @@
 
 pkgname=python-bikkuri
 _pkg="${pkgname#python-}"
-pkgver=0.3.0
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="Calculate the surprisal of words in texts."
 url="https://github.com/jnphilipp/bikkuri"
@@ -11,7 +11,7 @@ makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-setup
 license=('GPL-3.0-or-later')
 arch=(x86_64 aarch64)
 source=("$_pkg-$pkgver.tar.gz::${url}/archive/refs/tags/$pkgver.tar.gz")
-sha512sums=("9e1398ff3224438baa83267f721f8072a81061d627d71f16d2b60db8f1354dac6c2d689cb0545ec9dd0c16eeae68b1cf9894e6b693c49877cde0669fc8d706c4")
+sha512sums=("2291b12087df98dfb5fa3b4297dc4f6f83f725560af122484a461e801fab1c5360edd0c87f81b8714ba006fd254772585673c2bee233c837b412b2d139b8c010")
 
 build() {
 	cd $_pkg-$pkgver
