@@ -3,7 +3,7 @@
 pkgname=all-ada
 pkgdesc='A meta package which installs all Ada tools and components.'
 pkgver=3.0
-pkgrel=2
+pkgrel=3
 
 arch=(any)
 license=(GPL-3.0-or-later)
@@ -17,7 +17,7 @@ depends=(adacurses
          ada_spawn
          ada-web-server
          ahven
-#         alire     # Requires python-e3-testsuite, which conflicts with python-e3-core.
+         alire
          aunit
          florist
          gnatcoll-core
@@ -44,7 +44,7 @@ depends=(adacurses
          gpr
          gtkada
          ini_file_manager
-#         inotify-ada                   # Depends on alire.
+         inotify-ada
          kazakov_simple_components
          langkit
          libadalang
