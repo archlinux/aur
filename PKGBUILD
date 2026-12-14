@@ -4,7 +4,7 @@
 
 _pkgname=sshpilot
 pkgname=sshpilot-bin
-pkgver=6.5.8
+pkgver=6.5.9
 pkgrel=1
 _deb=1
 pkgdesc="SSH connection manager with integrated terminal, tunneling, tabbed interface and scp upload support."
@@ -16,8 +16,8 @@ conflicts=(sshpilot)
 options=(!strip)
 source_x86_64=("$pkgname-$pkgver-$_deb-x86_64.deb::$url/releases/download/v$pkgver/sshpilot_$pkgver-${_deb}_amd64.deb")
 source_aarch64=("$pkgname-$pkgver-$_deb-aarch64.deb::$url/releases/download/v$pkgver/sshpilot_$pkgver-${_deb}_arm64.deb")
-sha256sums_x86_64=('23a98275e2249d23efd93cb537cb73c6cfcb844836f4dd4b5ff389cdd508222f')
-sha256sums_aarch64=('1b6b65aba212d1a88522d4b8330203e7918463c4e450f6d4ee9f366ee3c1ca7b')
+sha256sums_x86_64=('f2cbc71f9df7fa9121eca7c572bd88943419b9cf2adb7ca401679583ec5575c2')
+sha256sums_aarch64=('3f82437e90b4f1d45d295f08ba317114d3956848e5799ab7fdf4dd1da3195758')
 
 package() {
     depends=(
