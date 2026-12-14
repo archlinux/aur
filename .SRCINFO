@@ -1,0 +1,31 @@
+pkgbase = wowsims-forever-bin
+	pkgdesc = World of Warcraft Forever DPS and gear simulator (prebuilt binaries)
+	pkgver = 1.0.53
+	pkgrel = 1
+	url = https://github.com/wowsims/forever
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	options = !strip
+	options = !debug
+	source = wowsims-forever-1.0.53-LICENSE::https://raw.githubusercontent.com/wowsims/forever/v1.0.53/LICENSE
+	sha256sums = 3f15baa7d26d5ad9bb2284fbd826617dacecb17ab9ce304b12620f92f69978a7
+	source_x86_64 = wowsimforever-1.0.53-linux-amd64.zip::https://github.com/wowsims/forever/releases/download/v1.0.53/wowsimforever_linux_amd64.zip
+	source_x86_64 = wowsimcli-1.0.53-linux-amd64.zip::https://github.com/wowsims/forever/releases/download/v1.0.53/wowsimcli_linux_amd64.zip
+	sha256sums_x86_64 = 715d5946b1837fd12dea38306602ac7c48b7131875c705a28ab37fe4d388ab2f
+	sha256sums_x86_64 = 02cde757f5bd3d01c41c9d548289daa4fa3d9b1b5103274556f0af7067282009
+	source_aarch64 = wowsimforever-1.0.53-linux-arm64.zip::https://github.com/wowsims/forever/releases/download/v1.0.53/wowsimforever_linux_arm64.zip
+	source_aarch64 = wowsimcli-1.0.53-linux-arm64.zip::https://github.com/wowsims/forever/releases/download/v1.0.53/wowsimcli_linux_arm64.zip
+	sha256sums_aarch64 = 9e4ca6be150bfa6d4ad9406cae81238f7975556e28e0a74f806a460dd971b370
+	sha256sums_aarch64 = 0b55ae03d1ccf59d04479da24a71b9748e4fec996f3752e2dca32004998d2c53
+
+pkgname = wowsims-forever-bin
+	pkgdesc = World of Warcraft Forever local web simulator (prebuilt binary)
+	optdepends = wowsims-forever-cli-bin: command line simulator tool
+	provides = wowsims-forever
+	conflicts = wowsims-forever
+
+pkgname = wowsims-forever-cli-bin
+	pkgdesc = World of Warcraft Forever command line simulator tool (prebuilt binary)
+	provides = wowsims-forever-cli
+	conflicts = wowsims-forever-cli
