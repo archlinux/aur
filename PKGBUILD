@@ -1,6 +1,6 @@
 # Maintainer: Matthias Braun <me@matthiasbraun.eu>
 pkgname=swaypwd-bin
-pkgver=0.2.11
+pkgver=0.2.12
 pkgrel=1
 pkgdesc="Print the working directory of the foreground process in the focused Sway window"
 arch=(x86_64)
@@ -17,8 +17,8 @@ source=(
     "swaypwd-${pkgver}-man.1::https://gitlab.com/api/v4/projects/80488692/packages/generic/swaypwd/${pkgver}/swaypwd.1"
     "LICENSE::https://gitlab.com/bullbytes/swaypwd/-/raw/v${pkgver}/LICENSE"
 )
-b2sums=('e39f1b2d4e58a27f18e8e6c6ed967d7499f82bdd401588478fd6d9d831eacdafa81d686206b57d42a515c14b950774e0b4beaf2555b8dc82d025aed157dc999d'
-        'f44584beb6a3810171b15a21e7c4ff1c3dcd7c9311e403bb4f20ac6e88ef0404a37cb870f9b5d5e8eb07055a71ebca3da068bc12c0419d46c541a0365d45356c'
+b2sums=('d633a29e1a250262905c0d7a2e9ce9e448ee99c4824f1df13f98ec6e7605971d68bb95f725952111c20cc6499fc7bfcc22e401687326418c87f87375bd6e9591'
+        '9e5bdc38f79db9475751dd0d34692aadf5fde5c82c47ce7d562f925b41549fd338ed6741ab248a5634f4566f75628bd5f4330a42471b09b558ddab29a6fda276'
         'b6829320f725e3e45c4807ef5deb4738a691fb3ab146d8531b81fdbccd8376a826c8ec76165985cdf37d534f68e395652c96841ba7636c4bd34c49b7c7b3a9ec')
 
 package() {
