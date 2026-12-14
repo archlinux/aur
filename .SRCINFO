@@ -1,16 +1,16 @@
 pkgbase = flipt-bin
 	pkgdesc = The Git-native, enterprise-ready feature management platform that developers love.
-	pkgver = 2.14.2
+	pkgver = 2.14.3
 	pkgrel = 1
 	url = https://flipt.io
 	arch = aarch64
 	arch = x86_64
 	license = GPL-3.0-only
-	provides = flipt=2.14.2
+	provides = flipt=2.14.3
 	conflicts = flipt
-	source_aarch64 = flipt-2.14.2-aarch64.tar.gz::https://github.com/flipt-io/flipt/releases/download/v2.14.2/flipt_Linux_arm64.tar.gz
-	sha256sums_aarch64 = fd429f424eb223012794ad8503183b3d328bd165a77991f8779073ccf85e38aa
-	source_x86_64 = flipt-2.14.2-x86_64.tar.gz::https://github.com/flipt-io/flipt/releases/download/v2.14.2/flipt_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 5fd81c3b3139cb1865bb901e7d3613bedb5c4cb2a3fdc7183d3e8e3f0a06e5da
+	source_aarch64 = flipt-2.14.3-aarch64.tar.gz::https://github.com/flipt-io/flipt/releases/download/v2.14.3/flipt_Linux_arm64.tar.gz
+	sha256sums_aarch64 = b196573c7a9674142298d7e947d6b31bba2a00974b38feb79c9870f8359da16b
+	source_x86_64 = flipt-2.14.3-x86_64.tar.gz::https://github.com/flipt-io/flipt/releases/download/v2.14.3/flipt_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = d138c8d626a757b9e7c6ffc72650bad6e6ebf32fe5bed172d8d08ccfa3044481
 
 pkgname = flipt-bin
