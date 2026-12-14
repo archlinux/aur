@@ -13,7 +13,7 @@ checkdepends=('nodejs')
 optdepends=('gnome-shell>=48: top bar indicator and global shortcuts'
             'pipewire-pulse: PulseAudio-compatible server for PipeWire')
 source=("$url/releases/download/v$pkgver/MicMute-$pkgver.tar.gz")
-sha256sums=('f8283e4887e7687dd377a2130877d7cbc33fe84b927e0fa2db51b8157e18a989')
+sha256sums=('4518062581bde2cccdff6530f7488ddaeeab290b9410133045032ebeaf231e1e')
 
 build() {
   cd "MicMute-$pkgver"

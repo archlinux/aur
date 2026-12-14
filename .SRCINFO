@@ -14,6 +14,6 @@ pkgbase = micmute
 	optdepends = gnome-shell>=48: top bar indicator and global shortcuts
 	optdepends = pipewire-pulse: PulseAudio-compatible server for PipeWire
 	source = https://github.com/thismixer/MicMute/releases/download/v0.1.0/MicMute-0.1.0.tar.gz
-	sha256sums = f8283e4887e7687dd377a2130877d7cbc33fe84b927e0fa2db51b8157e18a989
+	sha256sums = 4518062581bde2cccdff6530f7488ddaeeab290b9410133045032ebeaf231e1e
 
 pkgname = micmute
