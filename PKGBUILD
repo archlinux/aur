@@ -1,6 +1,6 @@
 # Maintainer: Cristo Cola <hello@argyrolabs.com>
 pkgname=textembly
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Blazing fast plain text editor with an x86-64 assembly file core"
 arch=(x86_64)
@@ -14,7 +14,7 @@ replaces=(textembly-window)
 conflicts=(textembly-window)
 install=textembly.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d3130a59f944d604894cc7bc66e711ea7203ae37439ab51c45f199e5e41a1885')
+sha256sums=('9a509fdb60b83f45da307d7f36a6a4cbe4e6afbcdd73f548d3c5521632831d3d')
 
 build() {
   cd "$pkgname-$pkgver"
