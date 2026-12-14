@@ -12,7 +12,7 @@ license=('NOASSERTION')
 depends=('gtk3' 'libayatana-appindicator' 'sqlite' 'xdg-user-dirs')
 provides=("reeden-bin=${pkgver}")
 options=('!strip')
-source=("${_appname}-${pkgver}-linux-x86_64.deb::https://download.reeden.app/${_appname}/${pkgver}/${_appname}-${pkgver}-linux-x86_64.deb")
+source=("${_appname}-${pkgver}-linux-x86_64.deb::https://download.reeden.app/${_appname}/latest/Reeden-linux-x86_64.deb")
 sha256sums=('955133ead3091a14d6645b371216fc25a89a98c5fbf9927db6baae356aff3f69')
 
 package() {
