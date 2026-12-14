@@ -1,6 +1,6 @@
 pkgbase = yubico-authenticator
 	pkgdesc = Yubico Authenticator for Desktop
-	pkgver = 7.5.0
+	pkgver = 7.5.2
 	pkgrel = 1
 	url = https://developers.yubico.com/yubioath-flutter
 	arch = x86_64
@@ -15,6 +15,7 @@ pkgbase = yubico-authenticator
 	makedepends = git
 	makedepends = imagemagick
 	makedepends = ninja
+	makedepends = patchelf
 	depends = ccid
 	depends = dbus
 	depends = gtk3
@@ -26,12 +27,12 @@ pkgbase = yubico-authenticator
 	depends = libxi
 	depends = pcsclite
 	depends = systemd-libs
-	source = git+https://github.com/Yubico/yubioath-flutter.git#tag=7.5.0?signed
+	source = git+https://github.com/Yubico/yubioath-flutter.git#tag=7.5.2?signed
 	source = git+https://github.com/Yubico/yubikey-manager.git
 	validpgpkeys = 20EE325B86A81BCBD3E56798F04367096FBA95E8
 	validpgpkeys = C28ED3753F01B4B097A1B306948B29C5F1E063ED
 	validpgpkeys = AF511D2CBC0F973E5D308054325C8E4AE2E6437D
-	sha256sums = b23683226deee6f800999b1f544f1618126224373e437b40bbcacc8b4f00b5ee
+	sha256sums = 859db05fcf772d0d3e16b2dfa13b4042a98351a674281befee2596713cc9d6a6
 	sha256sums = SKIP
 
 pkgname = yubico-authenticator

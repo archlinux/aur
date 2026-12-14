@@ -2,7 +2,7 @@
 pkgname=yubico-authenticator
 _app_id=com.yubico.yubioath
 pkgdesc="Yubico Authenticator for Desktop"
-pkgver=7.5.0
+pkgver=7.5.2
 pkgrel=1
 _flutter_ver=3.47.8  ## Check .github/workflows/env for version
 arch=('x86_64' 'aarch64')
@@ -31,11 +31,11 @@ makedepends=(
   'git'
   'imagemagick'
   'ninja'
-  # 'patchelf'
+  'patchelf'
 )
 source=("git+https://github.com/Yubico/yubioath-flutter.git#tag=$pkgver?signed"
         'git+https://github.com/Yubico/yubikey-manager.git')
-sha256sums=('b23683226deee6f800999b1f544f1618126224373e437b40bbcacc8b4f00b5ee'
+sha256sums=('859db05fcf772d0d3e16b2dfa13b4042a98351a674281befee2596713cc9d6a6'
             'SKIP')
 # https://developers.yubico.com/Software_Projects/Software_Signing.html
 validpgpkeys=('20EE325B86A81BCBD3E56798F04367096FBA95E8'  # Dain Nilsson <dain@yubico.com>
@@ -130,6 +130,7 @@ package() {
   install -Dm644 "resources/linux/linux_support/${_app_id}.desktop" -t \
     "$pkgdir/usr/share/applications/"
 
-  # Remove insecure RUNPATH pointing to build dir
-  # patchelf --remove-rpath "$pkgdir/opt/$pkgname"/lib/*.so
+  # Remove insecure RUNPATH pointing to build dir & set RPATH
+  patchelf --remove-rpath "$pkgdir/opt/$pkgname"/lib/*.so
+  patchelf --set-rpath '$ORIGIN' "$pkgdir/opt/$pkgname/lib/libflutter_linux_gtk.so"
 }
