@@ -1,0 +1,12 @@
+pkgbase = pi-ext-lean-rewind
+	pkgdesc = File rewind for the Pi coding agent: restores files to how they were at an earlier message in /tree
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/awesamarth/pi-lean-rewind
+	install = pi-ext-lean-rewind.install
+	arch = any
+	license = MIT
+	source = pi-lean-rewind-0.1.0.tgz::https://registry.npmjs.org/pi-lean-rewind/-/pi-lean-rewind-0.1.0.tgz
+	sha256sums = 4357a7c323d791cd154d1de29edee0cdac148efa8eb200199503984ab02e5a8a
+
+pkgname = pi-ext-lean-rewind
