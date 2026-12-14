@@ -1,6 +1,6 @@
 pkgbase = tablecli
 	pkgdesc = Fast, portable terminal UI for browsing databases
-	pkgver = 0.3.1
+	pkgver = 0.3.2
 	pkgrel = 1
 	url = https://github.com/tablecli/tablecli
 	arch = i686
@@ -15,7 +15,7 @@ pkgbase = tablecli
 	depends = libgcc
 	depends = unixodbc
 	options = !lto
-	source = tablecli-0.3.1.tar.gz::https://github.com/tablecli/tablecli/releases/download/v0.3.1/source.tar.gz
-	sha256sums = 5941eef32976fd8ec6c4c96d993d39a45ee8b1e48f0c8a540f4fccfc4dacf0aa
+	source = tablecli-0.3.2.tar.gz::https://github.com/tablecli/tablecli/releases/download/v0.3.2/source.tar.gz
+	sha256sums = 90aa59a6bb974ebf4bd83b8eb58358e6c306e22ec054d835ae499653d104be6b
 
 pkgname = tablecli
