@@ -3,7 +3,7 @@
 # Contributor: nine
 
 pkgname='nctl-bin'
-pkgver=1.24.0
+pkgver=1.24.1
 pkgrel=1
 pkgdesc='A CLI tool to interact with Nine API resources.'
 url='https://github.com/ninech/nctl'
@@ -13,10 +13,10 @@ provides=('nctl')
 conflicts=('nctl')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/ninech/nctl/releases/download/v${pkgver}/nctl_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('da2d09ec716e7a1cd9ec3f2f8792ec54185019b08495c858ab2b00328d6a09df')
+sha256sums_aarch64=('86b7b69fdbc17f842ea7edaa99cf1f5f6f28e1984b2668e5681e2ccbd29a6897')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/ninech/nctl/releases/download/v${pkgver}/nctl_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('305fc0c1590bb1a57fe354f43c9237a2cb996737190f9799e84372ee7ab1539f')
+sha256sums_x86_64=('f4c5f2499d9f8d357fecf2047faefd4e6d274e10f60788dc85b1fe2b8f1d1e98')
 
 package() {
   install -Dm 0755 "${srcdir}"/nctl "${pkgdir}"/usr/bin/nctl
