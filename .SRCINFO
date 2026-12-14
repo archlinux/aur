@@ -1,0 +1,26 @@
+pkgbase = xemu-libretro-git
+	pkgdesc = Original Xbox emulator core for RetroArch
+	pkgver = 0.8.136.r128241.8c66113be0
+	pkgrel = 1
+	url = https://github.com/WizzardSK/xemu-libretro
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0-only
+	makedepends = git
+	makedepends = ninja
+	makedepends = python
+	makedepends = pkgconf
+	makedepends = glib2-devel
+	makedepends = pixman
+	makedepends = zlib
+	makedepends = spirv-tools
+	depends = glib2
+	depends = libslirp
+	depends = libgl
+	depends = vulkan-icd-loader
+	provides = xemu-libretro
+	conflicts = xemu-libretro
+	source = git+https://github.com/WizzardSK/xemu-libretro.git#branch=libretro
+	sha256sums = SKIP
+
+pkgname = xemu-libretro-git
