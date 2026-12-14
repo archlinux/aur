@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=altus
 _pkgname=Altus
-pkgver=5.10.0
+pkgver=5.11.0
 _electronversion=45
 _nodeversion=24
 pkgrel=1
@@ -32,7 +32,7 @@ source=(
 	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('dabdf744458ff6357a8b8506b120fbfec9ecc0beb719c24d60ef53a00f4bd38e'
+sha256sums=('4661e5de7f7d66041cd19b88f39dacb5496652d216374ccd0424948e3a9cadc2'
             'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
