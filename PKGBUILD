@@ -2,7 +2,7 @@
 # Co-developer: Claude (Anthropic)
 
 pkgname=mindforge
-pkgver=0.1.14
+pkgver=0.1.15
 pkgrel=1
 pkgdesc="A working agreement between you and your AI assistant that does not decay: tiered context, explicit triggers, a closeout that can't be forgotten. Any Linux distribution, no desktop needed: a terminal tool (bash)"
 arch=('any')
@@ -17,7 +17,7 @@ optdepends=('github-cli: checks that a queued task'"'"'s issue is still open (ro
 checkdepends=('python')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz"
         "${pkgname}-${pkgver}.tar.gz.asc::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz.asc")
-sha256sums=('f520c925b5c57cd799c57221893c482d21be58ec4473a1f3ebf462d13df00f48'
+sha256sums=('6f45a8af862717b4a940ea14c6433ceda316bc130305180e23ac562bb82dbe10'
             'SKIP')
 # Javier (jetomev) release-signing key — import via:
 #   curl -s https://github.com/jetomev.gpg | gpg --import
@@ -25,7 +25,7 @@ validpgpkeys=('32E1D2AB9380BFD6BFE3BC1EAC2A3407CC070F9E')
 
 check() {
     cd "${srcdir}/${pkgname}-${pkgver}"
-    # 391 checks in a sandbox (its own HOME and state; gh stubbed, no network); the builder's files untouched
+    # 426 checks in a sandbox (its own HOME and state; gh stubbed, no network); the builder's files untouched
     bash testing/run-tests.sh
 }
 
