@@ -2,7 +2,7 @@
 # Built from a release's source. The release workflow (.github/workflows/release.yml) fills in
 # pkgver and the checksum for each tag; beam-tv-bin is the same package, prebuilt.
 pkgname=beam-tv
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Beam: control LG, Samsung, Android/Google, Chromecast and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux"
 arch=('x86_64' 'aarch64')
@@ -14,9 +14,9 @@ optdepends=(
   'sunshine: use the TV as a wireless Hyprland monitor (tv-screen)'
   'hyprland: wireless monitor (tv-screen)'
   'ufw: beam firewall'
-  'libcec: control the TV this computer is plugged into, over HDMI-CEC (cectv)'
-  "mpv: watch the LG TV's screen (lgtv peek)"
-  "openssh: read LG Developer Mode's token (lgtv devmode)"
+  'libcec: control the TV this computer is plugged into, over HDMI-CEC'
+  "mpv: watch the LG TV's screen (beam tv peek)"
+  "openssh: read LG Developer Mode's token (beam devmode fetch)"
   'qrencode: a QR code for the phone remote (beam web)'
   'soco-cli: beam sonos commands beyond volume, mute and playback'
 )
@@ -24,7 +24,7 @@ makedepends=('go')
 conflicts=('beam-tv-git' 'beam-tv-bin')
 install=beam-tv.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8f98e0a4baec8d64aef5231d04210fc9eaa82bffba182199dd594a58d23c4c47')
+sha256sums=('5acdebca5858750269b27d24ddf552f2e067fb7eb5646c676b78865c76f1fbba')
 
 build() {
   cd "$pkgname-$pkgver/core"

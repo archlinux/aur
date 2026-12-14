@@ -1,6 +1,6 @@
 pkgbase = beam-tv
 	pkgdesc = Beam: control LG, Samsung, Android/Google, Chromecast and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/eyadsibai/beam-tv
 	install = beam-tv.install
@@ -19,14 +19,14 @@ pkgbase = beam-tv
 	optdepends = sunshine: use the TV as a wireless Hyprland monitor (tv-screen)
 	optdepends = hyprland: wireless monitor (tv-screen)
 	optdepends = ufw: beam firewall
-	optdepends = libcec: control the TV this computer is plugged into, over HDMI-CEC (cectv)
-	optdepends = mpv: watch the LG TV's screen (lgtv peek)
-	optdepends = openssh: read LG Developer Mode's token (lgtv devmode)
+	optdepends = libcec: control the TV this computer is plugged into, over HDMI-CEC
+	optdepends = mpv: watch the LG TV's screen (beam tv peek)
+	optdepends = openssh: read LG Developer Mode's token (beam devmode fetch)
 	optdepends = qrencode: a QR code for the phone remote (beam web)
 	optdepends = soco-cli: beam sonos commands beyond volume, mute and playback
 	conflicts = beam-tv-git
 	conflicts = beam-tv-bin
-	source = beam-tv-0.7.0.tar.gz::https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.7.0.tar.gz
-	sha256sums = 8f98e0a4baec8d64aef5231d04210fc9eaa82bffba182199dd594a58d23c4c47
+	source = beam-tv-0.8.0.tar.gz::https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.8.0.tar.gz
+	sha256sums = 5acdebca5858750269b27d24ddf552f2e067fb7eb5646c676b78865c76f1fbba
 
 pkgname = beam-tv
