@@ -1,7 +1,7 @@
 pkgbase = daily-you-bin
 	pkgdesc = Community fork of Daily You by Demizo (mood tracking, journaling); not the official app
 	pkgver = 3.11.1
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/BigWebstas/Daily_You
 	arch = x86_64
 	license = GPL3

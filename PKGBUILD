@@ -7,7 +7,7 @@
 # that release exists) skips the network fetch.
 pkgname=daily-you-bin
 pkgver=3.11.1
-pkgrel=2
+pkgrel=3
 pkgdesc="Community fork of Daily You by Demizo (mood tracking, journaling); not the official app"
 arch=('x86_64')
 url="https://github.com/BigWebstas/Daily_You"
@@ -26,10 +26,15 @@ package() {
   install -d "$pkgdir/usr/lib/daily_you"
   cp -r "$srcdir/bundle/"* "$pkgdir/usr/lib/daily_you/"
 
-  # The bundle ships Ubuntu's librist.so.4, which gets loaded first and then
-  # shadows Arch's newer one for mpv's libavformat ("undefined symbol:
-  # rist_peer_config_defaults_set_versioned"). Use the system librist.
-  rm -f "$pkgdir/usr/lib/daily_you/lib/librist.so.4"
+  # The bundle ships Ubuntu's copies of many libs. Once loaded they shadow the
+  # newer same-soname system libs that mpv's libavformat uses, and the app dies
+  # at startup with e.g. "undefined symbol: rist_peer_config_defaults_set_versioned"
+  # (librist) or "undefined symbol: ifoOpenASVS" (libdvdread). Drop every bundled
+  # lib the system already provides; the rest (Flutter, plugins, the Ubuntu-only
+  # ffmpeg sonames) stay.
+  for lib in "$pkgdir/usr/lib/daily_you/lib/"lib*.so*; do
+    [[ -e "/usr/lib/${lib##*/}" ]] && rm -f "$lib"
+  done
 
   install -d "$pkgdir/usr/bin"
   ln -s /usr/lib/daily_you/daily_you "$pkgdir/usr/bin/daily_you"
