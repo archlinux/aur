@@ -1,8 +1,8 @@
 pkgbase = mqvpn
 	pkgdesc = Multipath VPN using MASQUE CONNECT-IP (RFC 9484) and Multipath QUIC
-	pkgver = 0.23.0
+	pkgver = 0.24.0
 	pkgrel = 1
-	url = https://github.com/mp0rta/mqvpn
+	url = https://github.com/mqvpn/mqvpn
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
@@ -10,9 +10,9 @@ pkgbase = mqvpn
 	makedepends = git
 	makedepends = go
 	depends = libevent
-	source = git+https://github.com/mp0rta/mqvpn.git#tag=v0.23.0
-	source = mqvpn-xquic::git+https://github.com/mp0rta/xquic.git
-	source = mqvpn-lwip::git+https://github.com/mp0rta/heiher-lwip.git
+	source = git+https://github.com/mqvpn/mqvpn.git#tag=v0.24.0
+	source = mqvpn-xquic::git+https://github.com/mqvpn/xquic.git
+	source = mqvpn-lwip::git+https://github.com/mqvpn/heiher-lwip.git
 	source = boringssl::git+https://github.com/google/boringssl.git
 	sha256sums = SKIP
 	sha256sums = SKIP

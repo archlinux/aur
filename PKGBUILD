@@ -1,18 +1,18 @@
 # Maintainer: mp0rta <contact@mp0rta.dev>
 pkgname=mqvpn
-pkgver=0.23.0
+pkgver=0.24.0
 pkgrel=1
 pkgdesc="Multipath VPN using MASQUE CONNECT-IP (RFC 9484) and Multipath QUIC"
 arch=(x86_64 aarch64)
-url="https://github.com/mp0rta/mqvpn"
+url="https://github.com/mqvpn/mqvpn"
 license=(Apache-2.0)
 depends=(libevent)
 makedepends=(cmake git go)
 # BoringSSL is a submodule of the vendored xquic fork; its exact commit comes
 # from that gitlink, so no separate pin is kept here.
-source=("git+https://github.com/mp0rta/mqvpn.git#tag=v${pkgver}"
-        "mqvpn-xquic::git+https://github.com/mp0rta/xquic.git"
-        "mqvpn-lwip::git+https://github.com/mp0rta/heiher-lwip.git"
+source=("git+https://github.com/mqvpn/mqvpn.git#tag=v${pkgver}"
+        "mqvpn-xquic::git+https://github.com/mqvpn/xquic.git"
+        "mqvpn-lwip::git+https://github.com/mqvpn/heiher-lwip.git"
         "boringssl::git+https://github.com/google/boringssl.git")
 sha256sums=('SKIP'
             'SKIP'
