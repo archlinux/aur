@@ -1,6 +1,6 @@
 pkgbase = proxxx-bin
 	pkgdesc = TUI and CLI for Proxmox VE and Proxmox Backup Server
-	pkgver = 0.20.0
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/fabriziosalmi/proxxx
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = proxxx-bin
 	provides = proxxx
 	conflicts = proxxx
 	options = !debug
-	source_x86_64 = proxxx-bin-0.20.0-x86_64.tar.gz::https://github.com/fabriziosalmi/proxxx/releases/download/v0.20.0/proxxx-0.20.0-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 056eeef4bb12394ed475ed0d36e6bdaa319742762447b51d13029ef5621eda95
-	source_aarch64 = proxxx-bin-0.20.0-aarch64.tar.gz::https://github.com/fabriziosalmi/proxxx/releases/download/v0.20.0/proxxx-0.20.0-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = 323ef265bb8aa486b08a3e987922ac4838fcc4736cb3ecfbb8e459d6ff22acf9
+	source_x86_64 = proxxx-bin-0.21.0-x86_64.tar.gz::https://github.com/fabriziosalmi/proxxx/releases/download/v0.21.0/proxxx-0.21.0-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 17660b63e2ddf524fa14d02a6b65db713b6eb36c6574b282b434dbed0327f9c9
+	source_aarch64 = proxxx-bin-0.21.0-aarch64.tar.gz::https://github.com/fabriziosalmi/proxxx/releases/download/v0.21.0/proxxx-0.21.0-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 0bc9163d965ae536d6949f8e18494236c1186bbbfcb51f5a85f31a4c404c7582
 
 pkgname = proxxx-bin
