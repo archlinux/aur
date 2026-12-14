@@ -3,7 +3,7 @@
 
 pkgname=bottles
 _pkgname=Bottles
-pkgver=67.11
+pkgver=67.12
 pkgrel=1
 epoch=2
 pkgdesc='Easily manage wine and proton prefix'
@@ -71,7 +71,7 @@ source=(
   "${_pkgname}-${pkgver}.tar.gz::https://github.com/bottlesdevs/Bottles/archive/refs/tags/${pkgver}.tar.gz"
 )
 sha256sums=(
-  "5d81262a1857d80f19b300380bb20096965df2ac223dc16d162559134da3f4fa"
+  "1bf12b4441655eafcf59b3ca43644aace621e089df5adcfedb50d983c36c4447"
 )
 
 prepare() {
