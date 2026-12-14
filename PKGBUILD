@@ -4,7 +4,7 @@ pkgname=chunker-bin
 _pkgname="${pkgname%-bin}"
 _pkgname_orig=Chunker
 _binname=chunker-electron
-pkgver=1.21.0
+pkgver=1.22.1
 pkgrel=1
 pkgdesc='The open-source Minecraft world converter'
 arch=(x86_64)
@@ -27,7 +27,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 options=(!debug)
 source=("https://github.com/HiveGamesOSS/Chunker/releases/download/${pkgver}/Chunker-${pkgver}-amd64-linux.deb")
-sha256sums=('0ed0e7f1a461afc0657320c94abdaf73bdd650ec1f193249802d07820b71bf4e')
+sha256sums=('c970a1379697afe44a1fb9b3c8fecfa73890de73d4f4727fc2865ff8e3b15be1')
 
 package() {
   bsdtar -xf data.tar.xz -C "${pkgdir}/"
