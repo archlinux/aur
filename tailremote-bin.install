@@ -1,0 +1,26 @@
+_allow_tailscale_ufw() {
+    if ! command -v ufw >/dev/null 2>&1; then
+        return 0
+    fi
+    local status_out
+    status_out="$(ufw status 2>/dev/null || true)"
+    if ! printf '%s\n' "$status_out" | grep -q '^Status: active'; then
+        return 0
+    fi
+    if printf '%s\n' "$status_out" | grep -Eq '^Anywhere[[:space:]]+on[[:space:]]+tailscale0[[:space:]]+ALLOW([[:space:]]+IN)?[[:space:]]+Anywhere([[:space:]]+#|[[:space:]]*$)'; then
+        return 0
+    fi
+    if ufw allow in on tailscale0 comment 'TailRemote' >/dev/null 2>&1; then
+        printf '==> Allowed incoming traffic on tailscale0 in ufw.\n'
+    fi
+}
+
+post_install() {
+    _allow_tailscale_ufw
+    printf '==> Enable the user service with: systemctl --user enable --now tailremote-host.service\n'
+}
+
+post_upgrade() {
+    _allow_tailscale_ufw
+    printf '==> Restart the user service with: systemctl --user restart tailremote-host.service\n'
+}
