@@ -3,7 +3,7 @@
 # Contributor: fdiblen <fdiblen at gmail dot com>
 
 pkgname=casacore
-pkgver=3.8.2
+pkgver=3.9.0
 pkgrel=1
 pkgdesc="Suite of C++ libraries for radio astronomy data processing"
 arch=(x86_64)
@@ -30,7 +30,7 @@ provides=(
   libcasa_scimath.so=6-64
   libcasa_tables.so=6-64)
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha512sums=('987b78a1556c434b23c0c3d4ddd7b48816cb5a0076879836d4c8f5552940dfe6169636463db78e0a6c72c2290c1f1b4cfd49626a0240f7e4f177ac3e8e0fadd7')
+sha512sums=('f075ef4f529fdb0108954d54ba878d77e764849f3bedd051c507109a55d97cf7d018c4152946ea0a5da8b6aad7b3d721db68fb2ede35ba8f6b0a1d91f5885347')
 
 build() {
   export CXXFLAGS="${CFLAGS}"
