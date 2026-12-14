@@ -15,8 +15,8 @@ source_i686=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/$
 source_aarch64=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_arm64.tar.gz")
 source=("${_pkgname}.sh")
 sha256sums_x86_64=('3c4cd942a4619657a35242ee9b0f3bfd5b6346559f16b9469ca5e66afff082d8')
-sha256sums_aarch64=('3c4cd942a4619657a35242ee9b0f3bfd5b6346559f16b9469ca5e66afff082d8')
-sha256sums_i686=('3c4cd942a4619657a35242ee9b0f3bfd5b6346559f16b9469ca5e66afff082d8')
+sha256sums_aarch64=('09a96c95c6cbd3ad60f81204a57d979d13f45e24e7cb2d70f1bfcd01a4f971c1')
+sha256sums_i686=('27e8fc4b60dd7a8d075f33400455de48f14b1fdd750ee5884934b72be232946a')
 sha256sums=('a489db7885d8d21cbe9940e8e3ee4a54176f508bd83a0a75eaa10a494a09695a')
 
 package() {
