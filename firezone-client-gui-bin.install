@@ -24,6 +24,7 @@ post_upgrade() {
         echo "==> Restarting firezone-client-tunnel.service..."
         systemctl daemon-reload
         systemctl restart firezone-client-tunnel.service
+        echo "==> If the Firezone GUI was open, it has closed. Reopen it from your application menu."
     fi
 }
 
