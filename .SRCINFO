@@ -1,6 +1,6 @@
 pkgbase = moekoemusic
 	pkgdesc = An open-source, concise, and aesthetically pleasing third-party client for KuGou.一款开源简洁高颜值的酷狗第三方客户端
-	pkgver = 1.7.2
+	pkgver = 1.7.3
 	pkgrel = 1
 	url = https://music.moekoe.cn/
 	arch = aarch64
@@ -12,12 +12,13 @@ pkgbase = moekoemusic
 	makedepends = git
 	makedepends = gendesk
 	makedepends = jq
+	makedepends = imagemagick
 	depends = electron42
-	source = moekoemusic-1.7.2.tar.gz::https://github.com/MoeKoeMusic/MoeKoeMusic/archive/v1.7.2.tar.gz
+	source = moekoemusic-1.7.3.tar.gz::https://github.com/MoeKoeMusic/MoeKoeMusic/archive/v1.7.3.tar.gz
 	source = moekoemusic.js
 	source = moekoemusic.sh
-	sha256sums = 8c267dddaf3cc4bb04e196ded3a4fe70b7c99a1155413d6b66637aa6a1ae35e5
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = ace275e253744ca62d2572776df26b947f3c89616239985003126db635fc300e
+	sha256sums = c17c89035450c19319145985f7e0757bd8e846c2f07db3d65e044c4e888377a8
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = moekoemusic
