@@ -1,17 +1,17 @@
 # Maintainer: Luis Hernandez <luishernandezgarrido@gmail.com>
 pkgname=open-os-cli-bin
-pkgver=0.7.2
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Terminal emulator with private, local AI powered by Ollama"
 arch=('x86_64')
 url="https://open-os.com"
 license=('MIT')
-depends=('gtk3' 'nss' 'libxss' 'libnotify')
+depends=('gtk3' 'nss' 'libxss' 'libnotify' 'xdg-utils' 'alsa-lib' 'libxkbcommon')
 options=('!strip' '!debug')
 provides=('open-os-cli')
 conflicts=('open-os-cli')
 source=("${pkgname}-${pkgver}.pacman::https://github.com/luishg/open-os-cli/releases/download/v${pkgver}/open-os-cli-${pkgver}.pacman")
-sha256sums=('85f4ee7fed81862984a39c4bdf03a7afa7bf380908ef54bca1519a965a7e1d20')
+sha256sums=('4b6ec8cbce2c40c42a4c2f1e7d05a9cb2f3c43008aff1b58dfbd71f8bd03231d')
 noextract=("${pkgname}-${pkgver}.pacman")
 
 package() {

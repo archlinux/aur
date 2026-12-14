@@ -1,6 +1,6 @@
 pkgbase = open-os-cli-bin
 	pkgdesc = Terminal emulator with private, local AI powered by Ollama
-	pkgver = 0.7.2
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://open-os.com
 	arch = x86_64
@@ -9,12 +9,15 @@ pkgbase = open-os-cli-bin
 	depends = nss
 	depends = libxss
 	depends = libnotify
+	depends = xdg-utils
+	depends = alsa-lib
+	depends = libxkbcommon
 	provides = open-os-cli
 	conflicts = open-os-cli
-	noextract = open-os-cli-bin-0.7.2.pacman
+	noextract = open-os-cli-bin-0.8.0.pacman
 	options = !strip
 	options = !debug
-	source = open-os-cli-bin-0.7.2.pacman::https://github.com/luishg/open-os-cli/releases/download/v0.7.2/open-os-cli-0.7.2.pacman
-	sha256sums = 85f4ee7fed81862984a39c4bdf03a7afa7bf380908ef54bca1519a965a7e1d20
+	source = open-os-cli-bin-0.8.0.pacman::https://github.com/luishg/open-os-cli/releases/download/v0.8.0/open-os-cli-0.8.0.pacman
+	sha256sums = 4b6ec8cbce2c40c42a4c2f1e7d05a9cb2f3c43008aff1b58dfbd71f8bd03231d
 
 pkgname = open-os-cli-bin
