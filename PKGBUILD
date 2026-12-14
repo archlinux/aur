@@ -2,7 +2,7 @@
 # Installs the prebuilt tether binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-tether-bin
 _app=tether
-pkgver=0.1.3
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="A fast GPU terminal: tabs, splits, Kitty keyboard and graphics, Kitty-style config (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-tether')
 conflicts=('soroi-tether')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('01959e86344c1f7b1f5d499589d198f79d4047587b2b1b21fac2d8b4b9c8e23c')
+sha256sums_x86_64=('48a41ed3e2f7dafce95a641bbf85a52c4b769df6870d13e89ac9066951f55fa7')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
