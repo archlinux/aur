@@ -1,7 +1,7 @@
 # moeka-bin
 
 Arch Linux packaging for [Moeka](https://moeka.app), a local-first Markdown
-editor. Uses the upstream [v0.1.13 release](https://github.com/MoekaProject/community/releases/tag/v0.1.13)
+editor. Uses the upstream [v0.1.42 release](https://github.com/MoekaProject/moeka/releases/tag/v0.1.42)
 for x86_64 and aarch64, with SHA-256 verification.
 
 Build and install with the standard Arch build tools (`base-devel`):
@@ -22,7 +22,8 @@ The X11 libraries are linked directly and are required even on Wayland.
 `wayland` is optional for native Wayland support. A graphics driver may also
 depend on it independently of Moeka. For file dialogs, install
 `xdg-desktop-portal` and a backend appropriate for your desktop. Clipboard tools,
-browser integration, and CJK fonts are optional dependencies.
+browser integration, and CJK fonts are optional dependencies. Install
+`webkit2gtk-4.1` for PDF and PNG export and `openssh` for SSH workspaces.
 
 To update the package, change `pkgver`, reset `pkgrel` to `1`, download and
 inspect both release archives, and update their checksums. The downloaded

@@ -1,7 +1,7 @@
 # Maintainer: WooParadog <guohaochuan@gmail.com>
 pkgname=moeka-bin
-pkgver=0.1.13
-pkgrel=2
+pkgver=0.1.42
+pkgrel=1
 pkgdesc='Local-first Markdown editor (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
 url='https://moeka.app'
@@ -11,6 +11,7 @@ depends=(
   'fontconfig'
   # These libraries are linked directly, including when using Wayland.
   'glibc'
+  'libgcc'
   'libxcb'
   'libxkbcommon'
   'libxkbcommon-x11'
@@ -20,7 +21,9 @@ depends=(
 )
 optdepends=(
   'noto-fonts-cjk: Chinese, Japanese and Korean text support'
+  'openssh: SSH workspaces'
   'wayland: native Wayland display support'
+  'webkit2gtk-4.1: PDF and PNG export'
   'wl-clipboard: clipboard integration on Wayland'
   'xclip: clipboard integration on X11'
   'xdg-desktop-portal: file dialogs (requires a backend for your desktop)'
@@ -30,13 +33,13 @@ provides=("moeka=${pkgver}")
 conflicts=('moeka')
 options=('!strip' '!debug')
 
-_release_url="https://github.com/MoekaProject/community/releases/download/v${pkgver}"
+_release_url="https://github.com/MoekaProject/moeka/releases/download/v${pkgver}"
 source=('moeka-x11')
 source_x86_64=("moeka-${pkgver}-linux-x86_64.zip::${_release_url}/Moeka-linux-x86_64.zip")
 source_aarch64=("moeka-${pkgver}-linux-arm64.zip::${_release_url}/Moeka-linux-arm64.zip")
 sha256sums=('3fec93661f8950fc745b5ad87ff00d119e7b82693af13e4ec9825072622dc513')
-sha256sums_x86_64=('2cfcffdb7a1ae7c5bd0a11e8556fc4c7bb95162e7f1de6d89c8fdfc78aa1acdd')
-sha256sums_aarch64=('129c471b828bb59262a45e0625da8aea024579eaa787690db385181c96221a5a')
+sha256sums_x86_64=('d4304e1bc62d95b52f287ec7351f3dd6801bab2f88a2b01248b8f0e1c5ff331e')
+sha256sums_aarch64=('0844a22816691106b41b8dc44cb41556fc0f805d429808dd20ca272c4c55a8bc')
 
 package() {
   local _upstream_arch="${CARCH}"
@@ -56,4 +59,5 @@ package() {
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 "${_dist}/THIRD_PARTY_NOTICES.md" \
     "${pkgdir}/usr/share/licenses/${pkgname}/THIRD_PARTY_NOTICES.md"
+  install -Dm644 -t "${pkgdir}/usr/share/licenses/${pkgname}/licenses" "${_dist}"/licenses/*.txt
 }
