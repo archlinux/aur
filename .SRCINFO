@@ -1,22 +1,22 @@
 pkgbase = moekoemusic-bin
 	pkgdesc = An open-source, concise, and aesthetically pleasing third-party client for KuGou.一款开源简洁高颜值的酷狗第三方客户端
-	pkgver = 1.7.2
+	pkgver = 1.7.3
 	pkgrel = 1
 	url = https://music.moekoe.cn/
 	arch = x86_64
 	license = MIT
-	depends = electron42
-	provides = moekoemusic=1.7.2
+	provides = moekoemusic=1.7.3
 	conflicts = moekoemusic
 	options = !strip
 	options = !emptydirs
-	source = LICENSE-1.7.2::https://raw.githubusercontent.com/MoeKoeMusic/MoeKoeMusic/v1.7.2/LICENSE
+	source = LICENSE-1.7.3::https://raw.githubusercontent.com/MoeKoeMusic/MoeKoeMusic/v1.7.3/LICENSE
 	source = moekoemusic.js
 	source = moekoemusic.sh
 	sha256sums = f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = ace275e253744ca62d2572776df26b947f3c89616239985003126db635fc300e
-	source_x86_64 = moekoemusic-1.7.2-x86_64.deb::https://github.com/MoeKoeMusic/MoeKoeMusic/releases/download/v1.7.2/MoeKoe_Music_v1.7.2-amd64.deb
-	sha256sums_x86_64 = c78d719d22b32151afb34f1f2cf20f1628a2ea0fb7bec9e986f47171c53fbbaf
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_x86_64 = moekoemusic-1.7.3-x86_64.deb::https://github.com/MoeKoeMusic/MoeKoeMusic/releases/download/v1.7.3/MoeKoe_Music_v1.7.3-amd64.deb
+	sha256sums_x86_64 = f6891f7dc8b83a23db682bb22ebbf30fd8c546dcb52470ccf0ada9b41009eaaf
 
 pkgname = moekoemusic-bin
+	depends = electron
