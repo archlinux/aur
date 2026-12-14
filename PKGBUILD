@@ -2,7 +2,7 @@
 
 pkgname=sqlkit-bin
 _pkgname=sqlkit
-pkgver=1.0.5
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="SQL client and database GUI for PostgreSQL, MySQL, SQLite, DuckDB and many more"
 arch=('x86_64')
@@ -18,7 +18,7 @@ source=("${_pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/geek-f
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/SqlKit_${pkgver}_amd64.deb")
 noextract=("${_pkgname}-${pkgver}-x86_64.deb")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('bbe9556576b7b33b4e4377e69c309cd3d9f5b833d56720e868a8bbff0f39ea08')
+sha256sums_x86_64=('d0ff6dc969ce227366f47971bef3f3b3f46eeb134a772db9be501626074e0927')
 
 package() {
   bsdtar -xOf "${_pkgname}-${pkgver}-${CARCH}.deb" 'data.tar.*' | bsdtar -xpf - -C "${pkgdir}"
