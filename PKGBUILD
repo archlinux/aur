@@ -3,9 +3,10 @@
 pkgname=mimo-desktop
 _pkgname=mimo-desktop
 _appdir='Xiaomi MiMo'
-pkgver=26.909.91205
+pkgver=26.1209.91715
 pkgrel=1
-pkgdesc='Xiaomi MiMo desktop client with the built-in AI coding assistant (official Linux release)'
+_debfile="XiaomiMiMo-${pkgver}-x64.10001.deb"
+pkgdesc='Xiaomi MiMo desktop client with multi-agent AI for office, coding and research (official Linux release)'
 arch=('x86_64')
 url='https://mimo.xiaomimimo.com/desktop/'
 license=('LicenseRef-Proprietary')
@@ -24,16 +25,16 @@ depends=(
 )
 makedepends=('libarchive')
 options=('!strip' '!lto')
-source_x86_64=("XiaomiMiMo-${pkgver}-x64.deb::https://mimocode-cdn.xiaomimimo.com/mimocode/mimodesktop/XiaomiMiMo-${pkgver}-x64.deb")
-noextract=("XiaomiMiMo-${pkgver}-x64.deb")
-sha256sums_x86_64=('00ad0c37f83dbe4118bf2b8f4c3fa9208b1b3af9519bf7b21bab053088058ff7')
+source_x86_64=("XiaomiMiMo-${pkgver}-x64.10001.deb::https://mimocode-cdn.xiaomimimo.com/mimocode/mimodesktop/XiaomiMiMo-26.1209.91715-x64.10001.deb")
+noextract=("${_debfile}")
+sha256sums_x86_64=('0c48e53a96281261a29b541fb4bdb6dd02b22e4b3be9c0bc61c42d9ba5f0044c')
 
 package() {
   local _extractdir
   _extractdir="$(mktemp -d)"
   trap 'rm -rf "${_extractdir}"' EXIT
 
-  bsdtar -C "${_extractdir}" -xf "${srcdir}/XiaomiMiMo-${pkgver}-x64.deb"
+  bsdtar -C "${_extractdir}" -xf "${srcdir}/${_debfile}"
   bsdtar -C "${_extractdir}" -xf "${_extractdir}/data.tar.xz"
 
   install -dm755 \
