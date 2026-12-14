@@ -1,5 +1,5 @@
 pkgbase = wuyou-toolkit
-	pkgdesc = Native shell for wuyou-toolkit (prebuilt binary)
+	pkgdesc = Cross-platform desktop toolbox (prebuilt binary)
 	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/duanluan/wuyou-toolkit-releases
