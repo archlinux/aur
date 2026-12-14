@@ -2,13 +2,13 @@
 
 pkgname=lem-sdl2
 pkgver=2.3.0
-pkgrel=2
+pkgrel=3
 pkgdesc='Common Lisp editor/IDE with SDL2 frontend'
 arch=('x86_64')
 url='https://github.com/lem-project/lem'
 license=('MIT')
 depends=('sbcl' 'sdl2-compat' 'sdl2_image' 'sdl2_ttf')
-makedepends=('git' 'make' 'qlot')
+makedepends=('git' 'qlot')
 optdepends=('fd: for fuzzy file search')
 conflicts=('lem' 'lem-nightly' 'lem-webview' 'lem-webview-nightly' 'lem-sdl3-nightly')
 options=('!strip')
