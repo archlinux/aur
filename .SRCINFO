@@ -1,14 +1,14 @@
 pkgbase = hunspell-lv
 	pkgdesc = Latvian hunspell dictionary
-	pkgver = 1.4.0
+	pkgver = 1.7.0
 	pkgrel = 1
 	url = http://dict.dv.lv/download.php?prj=lv
 	arch = any
-	license = LGPL2
+	license = LGPL-2.1-or-later
 	depends = hunspell
 	depends = hyphen
-	source = http://dict.dv.lv/download/lv_LV-1.4.0.zip
-	sha256sums = 9366f562671ea3d7c850793d3c39ac2593c20592b916500160240cccb0e3cb4e
+	source = http://dict.dv.lv/download/lv_LV-1.7.0.zip
+	sha256sums = e3c90869ea0bc20269bdf871618bd0291d9a57d3631a58bd36c76b3471c44223
+	sha512sums = 147d157c6844737861bb2cb3c62498ddeff2b5d1f68f5cea7a229ee6ab04ebd4c35ace0444495cb11b9c6bded2893de1871c235269aeff755d29054c399d261c
 
 pkgname = hunspell-lv
-

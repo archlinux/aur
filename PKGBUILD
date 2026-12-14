@@ -1,25 +1,26 @@
-# Maintainer: Andrejs Mivreņiks <gim at fastmail dot fm>
-#             Jengenijs Protopopovs <jprotopopov1122 at gmail dot com>
+# Maintainer: nl6720 <nl6720@archlinux.org>
+# Contributor: Andrejs Mivreņiks <gim at fastmail dot fm>
+# Contributor: Jengenijs Protopopovs <jprotopopov1122 at gmail dot com>
+
 pkgname=hunspell-lv
-pkgver=1.4.0
+pkgver=1.7.0
 pkgrel=1
 pkgdesc='Latvian hunspell dictionary'
 arch=('any')
 url='http://dict.dv.lv/download.php?prj=lv'
-license=('LGPL2')
+license=('LGPL-2.1-or-later')
 depends=('hunspell' 'hyphen')
 source=("http://dict.dv.lv/download/lv_LV-${pkgver}.zip")
-sha256sums=('9366f562671ea3d7c850793d3c39ac2593c20592b916500160240cccb0e3cb4e')
+sha256sums=('e3c90869ea0bc20269bdf871618bd0291d9a57d3631a58bd36c76b3471c44223')
+sha512sums=('147d157c6844737861bb2cb3c62498ddeff2b5d1f68f5cea7a229ee6ab04ebd4c35ace0444495cb11b9c6bded2893de1871c235269aeff755d29054c399d261c')
 
 package() {
-  install -Dm644 lv_LV.aff "$pkgdir/usr/share/hunspell/lv_LV.aff"
-  install -Dm644 lv_LV.dic "$pkgdir/usr/share/hunspell/lv_LV.dic"
+	install -Dm0644 -t "${pkgdir}/usr/share/hunspell/" 'lv_LV.aff' 'lv_LV.dic'
 
-  install -dm755 "$pkgdir/usr/share/myspell/dicts"
-  ln -s /usr/share/hunspell/lv_LV.aff "$pkgdir/usr/share/myspell/dicts"
-  ln -s /usr/share/hunspell/lv_LV.dic "$pkgdir/usr/share/myspell/dicts"
+	install -dm0755 "${pkgdir}/usr/share/myspell/dicts"
+	ln -s /usr/share/hunspell/lv_LV.aff "${pkgdir}/usr/share/myspell/dicts/"
+	ln -s /usr/share/hunspell/lv_LV.dic "${pkgdir}/usr/share/myspell/dicts/"
 
-  install -Dm644 hyph_lv_LV.dic "$pkgdir/usr/share/hyphen/hyph_lv_LV.dic"
-  install -Dm644 README_lv_LV.txt "$pkgdir/usr/share/doc/hunspell-lv/README.txt"
-  install -Dm644 README_hyph_lv_LV.txt "$pkgdir/usr/share/doc/hunspell-lv/README_hyph.txt"
+	install -Dm0644 -t "${pkgdir}/usr/share/hyphen/" 'hyph_lv_LV.dic'
+	install -Dm0644 -t "${pkgdir}/usr/share/doc/${pkgname}/" 'README_lv_LV.txt' 'README_hyph_lv_LV.txt' 'Changelog.txt' 'version.txt'
 }
