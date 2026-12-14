@@ -7,7 +7,6 @@ pkgdesc="UltraViewer-compatible remote desktop for Linux"
 arch=('x86_64' 'aarch64')
 url="https://github.com/DeanOpen/MacViewer"
 license=('MIT')
-options=('!lto')
 depends=(
   'glibc'
   'libgcc'
