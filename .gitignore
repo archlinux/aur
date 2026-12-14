@@ -11,4 +11,4 @@
 *.part
 *.tmp
 
-# Do NOT ignore .SRCINFO: it is required for AUR publication.
+remote.sh
