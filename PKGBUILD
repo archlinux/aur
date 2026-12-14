@@ -1,6 +1,6 @@
 # Maintainer: itlxrd
 pkgname=psysonic-bin
-pkgver=1.56.0
+pkgver=1.57.0
 pkgrel=1
 pkgdesc="Desktop music player for Subsonic API-compatible servers (pre-built binary)"
 arch=('x86_64')
@@ -20,7 +20,7 @@ depends=(
     'xorg-xwayland'
 )
 source=("https://github.com/Psychotoxical/psysonic/releases/download/app-v${pkgver}/Psysonic_${pkgver}_amd64.deb")
-sha256sums=('45461c19f9d469705e3edb77ed592c87dc00f7f684c90d41effce99747217ed9')
+sha256sums=('ce480dbfd1ec16cca9e95e9f863705c2ac8284c729e2213a8fb35c435d70cb3c')
 
 package() {
     mkdir -p "${srcdir}/data"
