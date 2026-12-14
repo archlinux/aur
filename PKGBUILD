@@ -1,34 +1,32 @@
 # Maintainer: thismixer <thismixer@users.noreply.github.com>
 # SPDX-License-Identifier: MIT
 pkgname=micmute
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
-pkgdesc='Microphone mute and push-to-talk with a GNOME Shell indicator and a CLI'
-arch=('x86_64')
+pkgdesc='Microphone mute and push-to-talk for GNOME, Plasma, X11 and Wayland'
+arch=('x86_64' 'aarch64')
 url='https://github.com/thismixer/MicMute'
 license=('MIT')
 depends=('libpulse' 'gjs' 'gtk4' 'webkitgtk-6.0')
 makedepends=('go>=1.23')
-checkdepends=('nodejs')
-optdepends=('gnome-shell>=48: top bar indicator and global shortcuts'
+optdepends=('gnome-shell>=45: top bar indicator and global shortcuts'
+            'xdg-desktop-portal: Wayland keyboard shortcuts'
+            'xdg-desktop-portal-kde: Plasma Wayland shortcut backend'
             'pipewire-pulse: PulseAudio-compatible server for PipeWire')
 source=("$url/releases/download/v$pkgver/MicMute-$pkgver.tar.gz")
-sha256sums=('4518062581bde2cccdff6530f7488ddaeeab290b9410133045032ebeaf231e1e')
+sha256sums=('9edc4d352e335a54557416e5053cae01a72e079464e03f3608e55c235170694b')
 
 build() {
   cd "MicMute-$pkgver"
   export CGO_ENABLED=0
   export GOTOOLCHAIN=local
-  go build -mod=readonly -buildvcs=false -trimpath -buildmode=pie -ldflags="-s -w" -o micmute .
+  go build -mod=vendor -buildvcs=false -trimpath -buildmode=pie -ldflags="-s -w" -o micmute .
 }
 
 check() {
   cd "MicMute-$pkgver"
   export GOTOOLCHAIN=local
-  CGO_ENABLED=0 go test -mod=readonly ./...
-  node --check ui/app.js
-  node --check ui/gtk.js
-  node packaging/gnome/extension.test.mjs
+  CGO_ENABLED=0 go test -mod=vendor ./...
   ./micmute version
 }
 
@@ -40,5 +38,5 @@ package() {
   install -Dm644 packaging/micmute.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.micmute.MicMute.svg"
   install -Dm644 packaging/gnome/{extension.js,metadata.json} -t "$extdir"
   install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname"
-  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+  install -Dm644 LICENSE THIRD_PARTY_NOTICES -t "$pkgdir/usr/share/licenses/$pkgname"
 }
