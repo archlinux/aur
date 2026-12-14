@@ -7,7 +7,7 @@
 
 _pkgname=cura
 pkgname=$_pkgname-bin
-pkgver=5.14.0
+pkgver=5.14.1
 pkgrel=1
 pkgdesc='State-of-the-art slicer app to prepare your 3D models for your 3D printer'
 url='https://ultimaker.com/software/ultimaker-cura'
@@ -27,7 +27,7 @@ source=(
 )
 
 sha512sums=(
-  '754bf0d0c36d5965841634e3072e999aa868aecd66f11d0babcfec4bec0c3d76a6cbf71f938dbe6d7d10b3d92679022af8ce684a7c0b1c29f3cab3eed86e8f86'
+  '2eeb20456de2b8b77bdf96594b11a93df85e7b184c0d0cfbc7ba66862e2bf364270008f723e9f14f94f2a38037548b962e1cfee46146e09dda2389ee9fdaa38a'
   'fd58d0df072b27bb541d8160ab4d0c21a7de2ee74835d72bc96dc46f1b78ca46df43aa027215974227912d064e4c9273dc7ae8f84ee0205241b80283ed095133'
 )
 
