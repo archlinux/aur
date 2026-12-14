@@ -9,7 +9,6 @@ pkgbase = aur-security-dashboard
 	depends = python
 	depends = python-gobject
 	depends = gtk4
-	options = strip
 	source = git+https://github.com/WgpArch/aur-security-dashboard.git#tag=v1.5.0
 	sha256sums = SKIP
 
