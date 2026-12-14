@@ -7,8 +7,8 @@ pkgbase = ttf-panchang
 	license = custom:ITF-FFL
 	provides = ttf-font
 	source = Panchang_Complete.zip::https://api.fontshare.com/v2/fonts/download/panchang
-	sha256sums = 41f42d14bd64025dc8ac0906a19cf47d5cb0ae151477bebe855761a958d623e8
-	sha512sums = bbcf832c30d90e344622ece4e2f39947e97886c4f6d3f14ec6f3ad618947d66bf5d6cf19ad7a68bbcd1fa73f1f3d8d224194a061aa30adcf435719f12dec7761
-	b2sums = de3a4f327e727f28e3c5551f9b8f478fed6f696ead6592a080537c31f6ac4da0bce0a2e9755bccab1af1cde95004661f52e4ba84f60d9daab1c93c6fd01ee386
+	sha256sums = 81eaa6597b2bd5d8f9b21b793acdfd31c27279fafbb3a21dbf502bfd33860399
+	sha512sums = 51db2f20421a571ca9abad35222818e6234000cd3502c6c9abbce2ddec91396a31f990eb5d99acf4ac9b09566775fb680e90417a58edf1c0d33d487d745674b8
+	b2sums = 3af7b361ef4ba389bcf295b9bf964ffe628dc47f3aba44e7c7441cffb0cb449254a6268c8f7148489cad57650af9ba9a5250c4c7735512707af4cf1262040ef5
 
 pkgname = ttf-panchang
