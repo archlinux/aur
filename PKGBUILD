@@ -2,7 +2,7 @@
 
 _pkgname=hunk
 pkgname=hunk-bin
-pkgver=0.25.0
+pkgver=0.26.0
 pkgrel=1
 pkgdesc="Review-first terminal diff viewer for agentic coders"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("LICENSE-${pkgver}::${url}/raw/v${pkgver}/LICENSE")
 source_x86_64=("hunkdiff-${pkgver}-linux-x64.tar.gz::${url}/releases/download/v${pkgver}/hunkdiff-linux-x64.tar.gz")
 source_aarch64=("hunkdiff-${pkgver}-linux-arm64.tar.gz::${url}/releases/download/v${pkgver}/hunkdiff-linux-arm64.tar.gz")
 sha256sums=('83fee01b5d874e1a0f57be868acdb90167b15963cebc2c9b9b75a27af063f3e6')
-sha256sums_x86_64=('fc3301151a9b35400b0223d73041cea85fb18972d6dc5c97a2bbdc427fad2afe')
-sha256sums_aarch64=('12cf4a38ae1df282dee29fffe539134dd6943d667253a11c23b1d9ec249f1d88')
+sha256sums_x86_64=('3ed9ab4b5ad7fa6f29a0d49256b6026968ed54fb756e224ed7dc392ce1ac52c0')
+sha256sums_aarch64=('6319b0120bb9f621ee8ee3d919d20f0f4af382e21ed675c10da59366c5f3b8e3')
 
 latestver() {
   curl -s "https://api.github.com/repos/modem-dev/hunk/releases/latest" | \

@@ -1,6 +1,6 @@
 pkgbase = hunk-bin
 	pkgdesc = Review-first terminal diff viewer for agentic coders
-	pkgver = 0.25.0
+	pkgver = 0.26.0
 	pkgrel = 1
 	url = https://github.com/modem-dev/hunk
 	arch = x86_64
@@ -13,11 +13,11 @@ pkgbase = hunk-bin
 	conflicts = hunk-git
 	conflicts = hunkdiff
 	options = !strip
-	source = LICENSE-0.25.0::https://github.com/modem-dev/hunk/raw/v0.25.0/LICENSE
+	source = LICENSE-0.26.0::https://github.com/modem-dev/hunk/raw/v0.26.0/LICENSE
 	sha256sums = 83fee01b5d874e1a0f57be868acdb90167b15963cebc2c9b9b75a27af063f3e6
-	source_x86_64 = hunkdiff-0.25.0-linux-x64.tar.gz::https://github.com/modem-dev/hunk/releases/download/v0.25.0/hunkdiff-linux-x64.tar.gz
-	sha256sums_x86_64 = fc3301151a9b35400b0223d73041cea85fb18972d6dc5c97a2bbdc427fad2afe
-	source_aarch64 = hunkdiff-0.25.0-linux-arm64.tar.gz::https://github.com/modem-dev/hunk/releases/download/v0.25.0/hunkdiff-linux-arm64.tar.gz
-	sha256sums_aarch64 = 12cf4a38ae1df282dee29fffe539134dd6943d667253a11c23b1d9ec249f1d88
+	source_x86_64 = hunkdiff-0.26.0-linux-x64.tar.gz::https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-linux-x64.tar.gz
+	sha256sums_x86_64 = 3ed9ab4b5ad7fa6f29a0d49256b6026968ed54fb756e224ed7dc392ce1ac52c0
+	source_aarch64 = hunkdiff-0.26.0-linux-arm64.tar.gz::https://github.com/modem-dev/hunk/releases/download/v0.26.0/hunkdiff-linux-arm64.tar.gz
+	sha256sums_aarch64 = 6319b0120bb9f621ee8ee3d919d20f0f4af382e21ed675c10da59366c5f3b8e3
 
 pkgname = hunk-bin
