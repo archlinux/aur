@@ -1,6 +1,6 @@
 pkgbase = age-plugin-fido2-hmac
 	pkgdesc = Age plugin to encrypt files with FIDO2 tokens using the hmac-secret extension
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/olastor/age-plugin-fido2-hmac
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = age-plugin-fido2-hmac
 	depends = libfido2
 	optdepends = age: age encryption tool
 	optdepends = rage: Rust implementation of age
-	source = age-plugin-fido2-hmac-0.5.0.tar.gz::https://github.com/olastor/age-plugin-fido2-hmac/archive/refs/tags/v0.5.0.tar.gz
-	sha256sums = dfdc7df03f444411bd531435f604b96c133350201e90b006e437829759d39883
+	source = age-plugin-fido2-hmac-0.6.0.tar.gz::https://github.com/olastor/age-plugin-fido2-hmac/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = 93fc59eea31aa372058bfedcb235561811ce366382ce7e824f22ed585b4a80c8
 
 pkgname = age-plugin-fido2-hmac
