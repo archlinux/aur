@@ -2,14 +2,14 @@
 
 pkgname=lem-nightly
 pkgver=nightly.latest.r0.g96b8faa57
-pkgrel=2
+pkgrel=3
 pkgdesc="Common Lisp editor/IDE with ncurses frontend (nightly build)"
 arch=('x86_64')
 url="https://github.com/lem-project/lem"
 license=('MIT')
-depends=('sbcl' 'ncurses' 'enchant' 'tree-sitter')
-makedepends=('git' 'make' 'qlot' 'sbcl' 'ncurses' 'enchant' 'tree-sitter')
-optdepends=('libvterm: for integrated terminal' 'fd: for fuzzy file search')
+depends=('sbcl' 'ncurses' 'enchant' 'tree-sitter' 'libvterm')
+makedepends=('git' 'make' 'qlot' 'gcc')
+optdepends=('fd: for fuzzy file search')
 conflicts=('lem' 'lem-webview' 'lem-webview-nightly' 'lem-ncurses' 'lem-sdl2' 'lem-sdl3-nightly')
 options=('!strip')
 source=("${pkgname}::git+https://github.com/lem-project/lem.git#tag=nightly-latest")
@@ -22,12 +22,21 @@ pkgver() {
 
 build() {
   cd "${pkgname}"
+  sed -i 's|^(sb-ext:save-lisp-and-die|(setf cffi:*foreign-library-directories* (list #p"/usr/lib/lem/"))\n\n(sb-ext:save-lisp-and-die|' scripts/build-*.lisp
+  grep -Fq '(setf cffi:*foreign-library-directories* (list #p"/usr/lib/lem/"))' scripts/build-*.lisp || return 1
   make ncurses
+  ts_wrapper=$(find -L .qlot -path '*/tree-sitter-cl-*/c-wrapper/ts-wrapper.c' -print -quit)
+  cc -shared -fPIC -o libts-wrapper.so "$ts_wrapper" -ltree-sitter
 }
 
 package() {
   cd "${pkgname}"
   install -Dm755 lem "${pkgdir}/usr/bin/lem"
+  install -Dm755 extensions/terminal/lib/linux/x64/terminal.so \
+    "${pkgdir}/usr/lib/lem/terminal.so"
+  async_lib=$(find -L .qlot -path '*/async-process-*/static/x86_64/Linux/libasyncprocess.so' -print -quit)
+  install -Dm755 "$async_lib" "${pkgdir}/usr/lib/lem/libasyncprocess.so"
+  install -Dm755 libts-wrapper.so "${pkgdir}/usr/lib/lem/libts-wrapper.so"
   install -Dm644 scripts/install/lem-ncurses.desktop \
     "${pkgdir}/usr/share/applications/lem-nightly.desktop"
   sed -i 's|/usr/local/bin/lem|/usr/bin/lem|' \
