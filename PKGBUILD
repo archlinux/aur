@@ -131,6 +131,7 @@ prepare() {
     # Arcade 11 and later register the tasks of the MSBuild version check themselves, the source-built
     # Arcade 10 doesn't: upstream's registration from before it moved to Arcade 12 (dotnet/roslyn#83095).
     # $(…) is MSBuild's property syntax, to be written as it is.
+    # upstream: none, upstream builds with Arcade 12, which registers them itself
     # shellcheck disable=SC2016
     sed -i '/<Target Name="_CheckRequiredMSBuildVersion"/i\
   <UsingTask TaskName="Microsoft.DotNet.Arcade.Sdk.CompareVersions" AssemblyFile="$(ArcadeSdkBuildTasksAssembly)" />\
