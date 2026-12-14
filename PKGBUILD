@@ -2,7 +2,7 @@
 
 pkgname=hylki
 pkgver=2.1.3
-pkgrel=1
+pkgrel=2
 pkgdesc="A clean, fast GNOME-native email client"
 arch=('x86_64' 'aarch64')
 url="https://hylki.hyprlab.co"
@@ -25,6 +25,7 @@ depends=(
 )
 makedepends=(
   'cargo'
+  'clang'
   'gettext'
   'glib2-devel'
   'pkgconf'

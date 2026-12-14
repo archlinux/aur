@@ -1,12 +1,13 @@
 pkgbase = hylki
 	pkgdesc = A clean, fast GNOME-native email client
 	pkgver = 2.1.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://hylki.hyprlab.co
 	arch = x86_64
 	arch = aarch64
 	license = AGPL-3.0-or-later
 	makedepends = cargo
+	makedepends = clang
 	makedepends = gettext
 	makedepends = glib2-devel
 	makedepends = pkgconf
