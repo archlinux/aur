@@ -2,12 +2,13 @@
 _appname=qingjian
 pkgname="fcitx5-${_appname}-bin"
 pkgver=0.4.1
-pkgrel=1
+pkgrel=2
 pkgdesc="青简输入法 Linux/Fcitx5 官方支持版（Rust Server + Fcitx5 插件 + 设置程序 + 离线数据模型）"
 arch=('x86_64')
 url="https://qingjian.app"
 _gturl="https://gitee.com/qingjian-team/qingjian"
 _glurl="https://gitlab.com/qingjian-team/qingjian"
+_ghurl="https://github.com/qingjian-team/qingjian"
 license=('GPL-3.0-or-later')
 conflicts=("${pkgname%-bin}")
 provides=("${pkgname%-bin}=${pkgver}")
@@ -22,7 +23,7 @@ depends=(
 )
 options=('!strip')
 source=(
-	"${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_glurl}/-/releases/v${pkgver}/downloads/${_appname}-${pkgver}-linux-${CARCH}.AppImage"
+	"${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/download/v${pkgver}/${_appname}-${pkgver}-linux-${CARCH}.AppImage"
 	"${_appname}-settings.desktop"
 	"${_appname}-server.service"
 )
