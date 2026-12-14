@@ -1,13 +1,13 @@
 # Maintainer: Vijay Papanaboina <https://github.com/Vijay-papanaboina>
 
 pkgname=wifi-manager-git
-pkgver=r69.9aea52c
+pkgver=r70.36b09e6
 pkgrel=1
 pkgdesc="A lightweight WiFi and Bluetooth manager for Wayland compositors"
 arch=('x86_64')
 url="https://github.com/Vijay-papanaboina/wifi-manager"
 license=('MIT')
-depends=('gtk4' 'gtk4-layer-shell' 'networkmanager' 'bluez' 'libpulse' 'wayland' 'libxkbcommon')
+depends=('gtk4' 'gtk4-layer-shell' 'networkmanager' 'bluez' 'blueman' 'libpulse' 'wayland' 'libxkbcommon')
 makedepends=('rust' 'cargo' 'git')
 provides=('wifi-manager')
 conflicts=('wifi-manager')

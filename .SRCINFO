@@ -1,6 +1,6 @@
 pkgbase = wifi-manager-git
 	pkgdesc = A lightweight WiFi and Bluetooth manager for Wayland compositors
-	pkgver = r69.9aea52c
+	pkgver = r70.36b09e6
 	pkgrel = 1
 	url = https://github.com/Vijay-papanaboina/wifi-manager
 	arch = x86_64
@@ -12,6 +12,7 @@ pkgbase = wifi-manager-git
 	depends = gtk4-layer-shell
 	depends = networkmanager
 	depends = bluez
+	depends = blueman
 	depends = libpulse
 	depends = wayland
 	depends = libxkbcommon
