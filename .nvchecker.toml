@@ -1,0 +1,4 @@
+[mangojuice]
+source = "github"
+github = "radiolamp/mangojuice"
+use_max_tag = true
