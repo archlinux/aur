@@ -1,22 +1,23 @@
 pkgbase = duolingo-desktop-bin
 	pkgdesc = An unofficial Linux desktop application for Duolingo that wraps the official web application in a dedicated Electron window and blocks common trackers.
-	pkgver = 4.3.2
+	pkgver = 4.4.0
 	pkgrel = 1
 	url = https://github.com/hmlendea/dl-desktop
 	arch = aarch64
 	arch = x86_64
 	license = GPL-3.0-only
-	depends = electron42
-	provides = duolingo-desktop=4.3.2
+	makedepends = imagemagick
+	provides = duolingo-desktop=4.4.0
 	conflicts = dl-desktop
 	conflicts = duolingo-desktop
 	source = duolingo-desktop.js
 	source = duolingo-desktop.sh
-	sha256sums = 03d27412abc18434c4b7935b8cb69bcbd70c96ec7c118cf2a521369c0e083a86
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = duolingo-desktop-4.3.2-aarch64.zip::https://github.com/hmlendea/dl-desktop/releases/download/v4.3.2/dl-desktop_4.3.2_linux_arm64.zip
-	sha256sums_aarch64 = 630ed6acef0d2b6b3a8cb7caff51edbf983cf918926895925a1394a4aa2afddd
-	source_x86_64 = duolingo-desktop-4.3.2-x86_64.zip::https://github.com/hmlendea/dl-desktop/releases/download/v4.3.2/dl-desktop_4.3.2_linux_x64.zip
-	sha256sums_x86_64 = 9a52a0459e4b135ac977893b91d7d4281445cd730b21ab944f9be10a8d6901f1
+	source_aarch64 = duolingo-desktop-4.4.0-aarch64.zip::https://github.com/hmlendea/dl-desktop/releases/download/v4.4.0/dl-desktop_4.4.0_linux_arm64.zip
+	sha256sums_aarch64 = 9c9148b6e20f490e7a6d7b1eb015059b0794b6ba430d3aa0be5811ea5d0ea9db
+	source_x86_64 = duolingo-desktop-4.4.0-x86_64.zip::https://github.com/hmlendea/dl-desktop/releases/download/v4.4.0/dl-desktop_4.4.0_linux_x64.zip
+	sha256sums_x86_64 = e596619198eebec11f6eb5ea754e3a432722b24cda81805ed43b903089785c10
 
 pkgname = duolingo-desktop-bin
+	depends = electron
