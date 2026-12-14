@@ -3,9 +3,8 @@
 pkgname=mtop-memory
 _upstream=mtop
 pkgver=0.1.2
-pkgrel=1
-pkgdesc="Interactive, lightweight Linux process memory monitor using PSS accounting"
-keywords=('process' 'memory' 'monitor' 'system' 'terminal' 'tui' 'top' 'linux' 'ps_mem')
+pkgrel=2
+pkgdesc="Interactive, lightweight Linux process memory monitor using PSS accounting. Inspired by ps_mem."
 arch=('x86_64')
 url="https://github.com/oschonrock/mtop"
 license=('MIT')
