@@ -1,6 +1,6 @@
 # Maintainer: Qingxu <me@linioi.com>
 pkgname=craft-agents-bin
-pkgver=0.16.3
+pkgver=0.16.4
 pkgrel=1
 pkgdesc='Claude Code-like agent for Craft documents'
 url='https://github.com/lukilabs/craft-agents-oss'
@@ -35,7 +35,7 @@ source=(
 noextract=(
     "$pkgname-$pkgver-linux-x64.AppImage"
 )
-sha256sums=('627e83e96ee30107df5eb14e360fd7b43ac658077fd5ece30550dd4e142e69a2'
+sha256sums=('f77dcd197d035512ca1639eb68b4f7d5da7867322e682ceceee05be933486361'
             'caa334b760b4c7835957c91ac24c3d52e7abc7ac770050445027766b4ce4ce7f')
 
 package() {
