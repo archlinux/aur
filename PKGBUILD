@@ -2,13 +2,13 @@
 
 pkgname=antifennel-lua54
 pkgver=0.3.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Turn Lua code into Fennel code"
 arch=('any')
 url="https://git.sr.ht/~technomancy/antifennel"
 license=('MIT')
 depends=('lua54')
-makedepends=('make' 'pandoc')
+makedepends=('pandoc')
 provides=('antifennel')
 conflicts=('antifennel' 'antifennel-lua55' 'antifennel-git')
 source=("${pkgname%-lua54}-${pkgver}.tar.gz::https://git.sr.ht/~technomancy/antifennel/archive/${pkgver}.tar.gz")
