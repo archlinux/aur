@@ -1,6 +1,6 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=azahar
-pkgver=2127.1
+pkgver=2127.1.1
 pkgrel=1
 epoch=1
 pkgdesc="An open-source 3DS emulator project based on Citra."
@@ -13,7 +13,7 @@ makedepends=('cmake' 'ninja' 'vulkan-headers' 'rapidjson' 'doxygen' 'graphviz' '
 	     'catch2' 'libinih' 'qt6-tools' 'boost')
 source=("$url/releases/download/${pkgver}/$pkgname-unified-source-$pkgver.tar.xz")
 install=${pkgname}.install
-sha256sums=('09e50e7a9e4ed843cb3425cc484b65209d61e5ffd22d68577ce07707580adca5')
+sha256sums=('ec69549178fe097c26f9a9146f57585ae0134e57f9f3d7ccb2309168d2d6659e')
 # Azahar 2127.0 now requires ffmpeg 7.1, and there is no submodule or CPM
 # For users who know they want ffmpeg 7.1 functionality, please set _ffmpeg to ON.
 _ffmpeg=OFF
