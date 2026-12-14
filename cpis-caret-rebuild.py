@@ -17,6 +17,12 @@ INPUTS = (
     "CMakeLists.txt", "position.c", "caretprobe.cpp", "build-manifest.py",
     "kwin-anchor.py", "monitor.qml", "qmldir",
 )
+BUILD_TOOLS = {
+    "cmake": ("/usr/bin/cmake",),
+    "gcc": ("/usr/bin/cc", "/usr/bin/c++"),
+    "make": ("/usr/bin/make",),
+    "pkgconf": ("/usr/bin/pkg-config",),
+}
 
 
 def run(*args, timeout=15, **kwargs):
@@ -137,15 +143,22 @@ def select_payload(source, cache, stage, prebuild=False):
         if manifest_file.is_file() and manifest_file.read_bytes() == abi:
             print(f"Reusing tested caret plugin {candidate}", flush=True)
             return candidate
-    if not prebuild and json.loads(abi) == json.loads((INSTALLED / "abi.json").read_bytes()):
+    if json.loads(abi) == json.loads((INSTALLED / "abi.json").read_bytes()):
         print("Installed build matches the current libraries", flush=True)
         return INSTALLED
+    missing = [name for name, paths in BUILD_TOOLS.items()
+               if not all(os.access(path, os.X_OK) for path in paths)]
+    if missing:
+        print(f"Keeping off-screen correction only: optional build tools unavailable ({', '.join(missing)})",
+              flush=True)
+        return None
     if cached.exists():
         raise RuntimeError(f"Unexpected contents in build cache {cached}")
 
     print("Qt or KWin libraries changed; rebuilding the caret plugin", flush=True)
     build = stage / "build"
-    run("/usr/bin/cmake", "-S", inputs, "-B", build, "-DCMAKE_BUILD_TYPE=Release", timeout=60)
+    run("/usr/bin/cmake", "-G", "Unix Makefiles", "-S", inputs, "-B", build,
+        "-DCMAKE_BUILD_TYPE=Release", timeout=60)
     run("/usr/bin/cmake", "--build", build, "--target", "cpiswaylandanchor", "--parallel", "2", timeout=120)
     payload = stage / "payload"
     (payload / "probe").mkdir(parents=True)
@@ -215,7 +228,7 @@ def main(cache, runtime=None):
     cache.mkdir(parents=True, mode=0o700, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".build-", dir=cache) as directory:
         payload = select_payload(INSTALLED / "src", cache, Path(directory), prebuild)
-        if not prebuild:
+        if not prebuild and payload is not None:
             activate(payload, runtime)
 
 

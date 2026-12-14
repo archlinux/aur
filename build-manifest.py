@@ -2,7 +2,6 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import subprocess
 import sys
 
 
@@ -11,7 +10,10 @@ def main(output):
     kwin_version = re.search(r'^#define KWIN_PLUGIN_VERSION_STRING "([^\"]+)"$', header, re.M)
     if not kwin_version:
         raise RuntimeError("Cannot find the KWin plugin API version in the installed headers")
-    qt_version = subprocess.check_output(["pkg-config", "--modversion", "Qt6Core"], text=True).strip()
+    qt_header = Path("/usr/include/qt6/QtCore/qconfig.h").read_text()
+    qt_version = re.search(r'^#define QT_VERSION_STR "([^"]+)"$', qt_header, re.M)
+    if not qt_version:
+        raise RuntimeError("Cannot find the Qt version in the installed headers")
     library_names = (
         "libkwin.so.6", "libQt6Core.so.6", "libQt6DBus.so.6", "libQt6Gui.so.6",
         "libQt6Network.so.6", "libQt6Qml.so.6", "libQt6Widgets.so.6",
@@ -20,8 +22,8 @@ def main(output):
     manifest = {
         "runtime": {
             "KWin version": kwin_version[1],
-            "Qt Version": qt_version,
-            "Qt compile version": qt_version,
+            "Qt Version": qt_version[1],
+            "Qt compile version": qt_version[1],
         },
         "libraries": {},
     }

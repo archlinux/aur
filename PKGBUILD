@@ -1,14 +1,19 @@
 # Maintainer: azzbcc (https://aur.archlinux.org/account/azzbcc)
 pkgname=fcitx5-sogou-caret-fix
 pkgver=0.2.0
-pkgrel=6
+pkgrel=7
 pkgdesc='Keep the Sogou candidate panel on screen and near the caret on KDE Wayland'
 arch=('x86_64')
 url='https://aur.archlinux.org/packages/fcitx5-sogou-caret-fix'
 license=('GPL-2.0-or-later')
 depends=('fcitx5-sogou' 'plasma-workspace' 'kwin' 'xorg-xwayland' 'systemd' 'python'
          'glibc' 'gcc-libs' 'libx11' 'libxrandr' 'qt6-base' 'qt6-declarative'
-         'kconfig' 'kwindowsystem' 'libglvnd' 'cmake' 'gcc' 'make' 'pkgconf' 'dbus' 'fcitx5')
+         'kconfig' 'kwindowsystem' 'libglvnd' 'dbus' 'fcitx5')
+makedepends=('cmake')
+optdepends=('cmake: configure automatic caret plugin rebuilds'
+            'gcc: compile the caret plugin automatically after library upgrades'
+            'make: run automatic caret plugin builds'
+            'pkgconf: resolve build dependencies during automatic rebuilds')
 options=('!debug')
 source=('CMakeLists.txt' 'position.c' 'caretprobe.cpp' 'qmldir' 'monitor.qml'
         'kwin-anchor.py' 'build-manifest.py' 'cpis-candidate-position.service'
@@ -47,12 +52,12 @@ sha256sums=('f8dffa88206e393c903c26e422bf46d6541f7a5d3af10b2e69d4214036abdcc3'
             '978d2846eff4019a38175315625fd136cfabc6fa154b47965da32e3186a04795'
             '91777b5d7d979952f4a6c9671c9a7d943f1603a64993c94dc5fb2b5db0d26799'
             'c306f499b834060ae8dec404979c48101bcac7717a002d41cf004baabfe8642d'
-            '5896797293c3633d62c9bdd14219282b32c417202d2b0b404f24d6a3e262c2d2'
+            'ad19acd84a6c40291205afb22794a1e8b17c6c54ca78cf73c1046df5cb783cb4'
             'b71a0f9a5c2e422f63ef94982e3d15c0fd00f8c2fc93c508075a2e305b363a20'
-            'e214f2a043607c5bc129ee953f2ee7c0a0bf4ad22781b061b1534d16befecfff'
+            'e7b5d000791e4a0bfeb0721f4224f57d2228a4463d6018f035cbd988b833a826'
             '272ab69182b819e454d1de43b757efe0835352dcffbcdd32ddf4e927110cb574'
             '77bccb6d7a7e16213bd2a0a6b569bde785ccad74d87df8d79f814197091380c5'
             '0a8feb5d1c3d0d9bc9e056d6276fb81d7fe3579f0abe8787e591efb7b4938b0e'
             'ca5e45752cb70a3e3345850992cc8cd01a0c7e340622e310c1459b402db2976b'
-            '85c91fd0de372a4ce9b5ff62a35ffba586396f8cd59c6808f3704f07d984c8cc'
+            '4680a0ac43be9ef3a91dedf8e95cebcbf732dd7f6f3fb28be436afc74dc768cb'
             'aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3')

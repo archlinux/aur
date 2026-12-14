@@ -32,9 +32,9 @@ systemctl --user show -p FragmentPath -p ActiveState cpis-candidate-position.ser
 
 ## 更新和卸载
 
-光标插件使用 KWin 私有接口。相关依赖的 pacman 升级事务完成后，包内的 hook 会启动后台预构建。服务以专用系统用户编译插件，在独立的 Wayland 会话验证光标移动，再将可用构建写入 `/var/cache/fcitx5-sogou-caret-fix`。
+光标插件使用 KWin 私有接口。相关依赖的 pacman 升级事务完成后，包内的 hook 会检查当前构建是否仍匹配。需要重建且已安装可选工具 `cmake`、`gcc`、`make` 和 `pkgconf` 时，服务以专用系统用户编译插件，在独立的 Wayland 会话验证光标移动，再将可用构建写入 `/var/cache/fcitx5-sogou-caret-fix`。
 
-下次登录时，服务优先使用匹配当前库的已验证构建。系统缓存缺失且随包构建不匹配时，会在用户缓存中按需重建。运行中的 KWin 仍使用升级前的库时，继续使用原会话，不会为加载插件而重启桌面。新插件无法构建或验证时，继续防止候选框完全越界。
+下次登录时，服务优先使用匹配当前库的已验证构建。系统缓存缺失且随包构建不匹配时，有构建工具就会在用户缓存中按需重建。运行中的 KWin 仍使用升级前的库时，继续使用原会话，不会为加载插件而重启桌面。缺少构建工具或新插件验证失败时，继续防止候选框完全越界。
 
 后台构建的状态可用 `journalctl -u cpis-caret-prebuild.service` 查看，当前用户的加载状态可用 `journalctl --user -u cpis-caret-rebuild.service` 查看。
 
