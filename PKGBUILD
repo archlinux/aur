@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 _appname=p2p.kiwi
 pkgname="${_appname//./-}-bin"
-pkgver=4.0.3
+pkgver=4.1.2
 pkgrel=1
 pkgdesc="A simple and easy-to-use screen sharing tool."
 arch=(
@@ -23,15 +23,15 @@ source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/downloa
 sha256sums=('24423e39863b72a85358f85dae872b061b540716a06ee120aab322cb657eec2f'
             'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('a75e3e6c1a00db68606da0e12fb206dd442ae5fd384185733898732cdb7a351d')
-sha256sums_x86_64=('7efed46305abbd083c16935ade6cb96f5a6577671e77c3639a8f5d4a54a21b4e')
+sha256sums_aarch64=('4c4a9dfaaa58fdb4d6c44e5a1caadc2cf1ad60be4f4a1ac8c7d94b8acb95ce35')
+sha256sums_x86_64=('c21fb0da6959e805c144740e07ecd48656ac89445854668a5e7781baf9102566')
 _get_app_dir() {
-	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
-		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
+	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
+		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
 }
 _check_electron_version() {
 	local _v
-	_v=$(strings "$(find "$(_get_app_dir)" -maxdepth 1 -type f -executable -printf '%s %p\n' | sort -nr | head -1 | cut -d' ' -f2-)" | grep -oP 'Electron/\K[0-9]+' | head -1)
+	_v=$(strings "$(find "${_app_dir}" -maxdepth 1 -type f -executable -printf '%s %p\n' | sort -nr | head -1 | cut -d' ' -f2-)" | grep -oP 'Electron/\K[0-9]+' | head -1)
 	if [[ -n "$_v" ]]; then _electronversion=$_v; else echo "Electron version: ${_electronversion} (detection failed, using default)"; return; fi
 	echo -e "Electron version: \033[1;32m${_electronversion}\033[0m"
 }
@@ -48,22 +48,23 @@ _install_icons() {
 		-type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
 }
 _delete_other_arch_files() {
-	local _archrem
-	_archrem=$([[ "${CARCH}" == "aarch64" ]] && echo x64 || echo arm)
-	find "$(_get_app_dir)" -mindepth 1 -type d \
-		\( -name '*darwin*' -o -name '*android*' -o -name "*bsd*" -o -name "*musl*" -o -name "*loong*" -o -name "*riscv*" -o -name 'win32*' -o -name "*ia32*" -o -name "*${_archrem}*" \) \
-		-prune -exec rm -rf {} +
-	find "$(_get_app_dir)" -mindepth 1 -type f \
-		\( -name '*darwin*.node' -o -name '*android*.node' -o -name 'win32*.node' -o -name "*ia32*.node" -o -name "*${_archrem}*.node" \) \
-		-prune -exec rm -rf {} +
-	rm -rf "$(_get_app_dir)/resources/default_app.asar"
+	local r='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32' x;
+	[[ -d ${_app_dir}/resources ]] && a+=/resources
+	[[ ${CARCH:-} == aarch64 ]] && r+='|x64|amd64|x86_64' || r+='|arm64|aarch64|armv[67]l?'
+	x=".*/([^/]*[^[:alnum:]])?($r)([^[:alnum:]].*)?$"
+	find "${_app_dir}" -mindepth 1 -regextype posix-extended \
+		\( -ipath '*/assets/*' -o -ipath '*/icons/*' -o -ipath '*/locales/*' -o -ipath '*.appiconset*' -o -ipath '*.iconset*' \) -prune -o \
+		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "$x" \
+		-o \( -type f -iregex '.*/resources/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' \) \) -prune -exec rm -rf -- {} +
 }
 prepare() {
 	bsdtar -xf "${srcdir}/data."*
-	sed -i "s/Exec=^.*/Exec=${pkgname%-bin} %U/g" "${srcdir}/usr/share/applications/${_appname}.desktop"
+	sed -i "s/^Exec=.*/Exec=${pkgname%-bin} %U/g" "${srcdir}/usr/share/applications/${_appname}.desktop"
+	_app_dir="$(_get_app_dir)"
 	_delete_other_arch_files
 }
 package() {
+	_app_dir="$(_get_app_dir)"
 	_check_electron_version
 	depends+=("electron${_electronversion}")
 	sed -i -e "
@@ -72,7 +73,7 @@ package() {
 	" "${srcdir}/${pkgname%-bin}.sh"
 	install -Dm755 "${srcdir}/${pkgname%-bin}.sh" "${pkgdir}/usr/bin/${pkgname%-bin}"
 	install -Dm644 "${srcdir}/${pkgname%-bin}.js" -t "${pkgdir}/usr/lib/${pkgname%-bin}"
-	cp -a "$(_get_app_dir)/resources/." "${pkgdir}/usr/lib/${pkgname%-bin}/"
+	cp -a "${_app_dir}/resources/." "${pkgdir}/usr/lib/${pkgname%-bin}/"
 	install -Dm644 "${srcdir}/usr/share/applications/${_appname}.desktop" "${pkgdir}/usr/share/applications/${pkgname%-bin}.desktop"
 	_install_icons
 	install -Dm644 "${srcdir}/LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"

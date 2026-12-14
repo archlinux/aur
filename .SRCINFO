@@ -1,23 +1,23 @@
 pkgbase = p2p-kiwi-bin
 	pkgdesc = A simple and easy-to-use screen sharing tool.
-	pkgver = 4.0.3
+	pkgver = 4.1.2
 	pkgrel = 1
 	url = https://p2p.kiwi/
 	arch = aarch64
 	arch = x86_64
 	license = MIT
-	provides = p2p-kiwi=4.0.3
+	provides = p2p-kiwi=4.1.2
 	conflicts = p2p-kiwi
-	source = LICENSE-4.0.3::https://raw.githubusercontent.com/dont-be-evil-company/p2p.kiwi/v4.0.3/LICENSE
+	source = LICENSE-4.1.2::https://raw.githubusercontent.com/dont-be-evil-company/p2p.kiwi/v4.1.2/LICENSE
 	source = p2p-kiwi.js
 	source = p2p-kiwi.sh
 	sha256sums = 24423e39863b72a85358f85dae872b061b540716a06ee120aab322cb657eec2f
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = p2p-kiwi-4.0.3-aarch64.deb::https://github.com/dont-be-evil-company/p2p.kiwi/releases/download/v4.0.3/p2p-kiwi_arm64.deb
-	sha256sums_aarch64 = a75e3e6c1a00db68606da0e12fb206dd442ae5fd384185733898732cdb7a351d
-	source_x86_64 = p2p-kiwi-4.0.3-x86_64.deb::https://github.com/dont-be-evil-company/p2p.kiwi/releases/download/v4.0.3/p2p-kiwi_amd64.deb
-	sha256sums_x86_64 = 7efed46305abbd083c16935ade6cb96f5a6577671e77c3639a8f5d4a54a21b4e
+	source_aarch64 = p2p-kiwi-4.1.2-aarch64.deb::https://github.com/dont-be-evil-company/p2p.kiwi/releases/download/v4.1.2/p2p-kiwi_arm64.deb
+	sha256sums_aarch64 = 4c4a9dfaaa58fdb4d6c44e5a1caadc2cf1ad60be4f4a1ac8c7d94b8acb95ce35
+	source_x86_64 = p2p-kiwi-4.1.2-x86_64.deb::https://github.com/dont-be-evil-company/p2p.kiwi/releases/download/v4.1.2/p2p-kiwi_amd64.deb
+	sha256sums_x86_64 = c21fb0da6959e805c144740e07ecd48656ac89445854668a5e7781baf9102566
 
 pkgname = p2p-kiwi-bin
 	depends = electron
