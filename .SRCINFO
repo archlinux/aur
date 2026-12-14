@@ -1,6 +1,6 @@
 pkgbase = sql-formatter
 	pkgdesc = A whitespace formatter for different query languages
-	pkgver = 15.10.0
+	pkgver = 15.10.1
 	pkgrel = 1
 	url = https://github.com/sql-formatter-org/sql-formatter
 	arch = any
@@ -9,9 +9,9 @@ pkgbase = sql-formatter
 	depends = nodejs
 	provides = sql-formatter
 	conflicts = sql-formatter
-	noextract = sql-formatter-15.10.0.tar.gz
+	noextract = sql-formatter-15.10.1.tar.gz
 	options = !emptydirs
-	source = sql-formatter-15.10.0.tar.gz::https://github.com/sql-formatter-org/sql-formatter/archive/refs/tags/v15.10.0.tar.gz
-	sha256sums = 09fc210ee3debd505ab869a40eed27495fb66976abc57dc946e15557ea4a8d96
+	source = sql-formatter-15.10.1.tar.gz::https://github.com/sql-formatter-org/sql-formatter/archive/refs/tags/v15.10.1.tar.gz
+	sha256sums = e6a7bb0dc9ee4b1ecfa0dcb4963e9aa4947d491b853efc6cf960d8c74ab126d2
 
 pkgname = sql-formatter

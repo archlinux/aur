@@ -1,7 +1,7 @@
 # Maintainer: fenuks
 
 pkgname=sql-formatter
-pkgver=15.10.0
+pkgver=15.10.1
 pkgrel=1
 pkgdesc="A whitespace formatter for different query languages"
 arch=('any')
@@ -11,7 +11,7 @@ url="https://github.com/sql-formatter-org/sql-formatter"
 license=('MIT')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 noextract=("${pkgname}-${pkgver}.tar.gz")
-sha256sums=('09fc210ee3debd505ab869a40eed27495fb66976abc57dc946e15557ea4a8d96')
+sha256sums=('e6a7bb0dc9ee4b1ecfa0dcb4963e9aa4947d491b853efc6cf960d8c74ab126d2')
 options=('!emptydirs')
 provides=("${pkgname}")
 conflicts=("${pkgname}")
