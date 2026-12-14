@@ -1,12 +1,12 @@
 # Maintainer: Praneeth Ashok Kumar <praneethashok14 at gmail dot com>
 pkgname=xboxvirt
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Use your phone as a virtual Xbox 360 controller over Wi-Fi (web page + uinput, rumble, tilt)"
 arch=('any')
 url="https://github.com/praneethashok14/xboxvirt"
 license=('MIT')
-depends=('python' 'python-aiohttp' 'python-evdev' 'python-qrcode' 'openssl' 'iproute2' 'hicolor-icon-theme')
+depends=('python' 'python-aiohttp' 'python-evdev' 'python-qrcode' 'python-cryptography' 'iproute2' 'hicolor-icon-theme')
 makedepends=('git' 'python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 install=xboxvirt.install
 source=("$pkgname::git+$url.git#tag=v$pkgver")
