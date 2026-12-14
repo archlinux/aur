@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=rakazo-bin
 _pkgname=Rakazo
-pkgver=0.28.1
+pkgver=0.30.0
 pkgrel=1
 pkgdesc="Open-source Grok Bot alternative. Choose your own model and sandbox."
 arch=('x86_64')
@@ -15,33 +15,33 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('45d09abb64a9edd58d18e46b1dd3e5f325fcf465c963874ba93e733b8be6c156'
+sha256sums=('cd6d8703d0acdaf0a99f3e70905df2df7cda8efa4ba3eee7856a8e966649ddba'
             'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
-	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
-		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
+	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
+		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
 }
 _check_electron_version() {
 	local _v
-	_v=$(strings "$(find "$(_get_app_dir)" -maxdepth 1 -type f -executable -printf '%s %p\n' | sort -nr | head -1 | cut -d' ' -f2-)" | grep -oP 'Electron/\K[0-9]+' | head -1)
+	_v=$(strings "$(find "${_app_dir}" -maxdepth 1 -type f -executable -printf '%s %p\n' | sort -nr | head -1 | cut -d' ' -f2-)" | grep -oP 'Electron/\K[0-9]+' | head -1)
 	if [[ -n "$_v" ]]; then _electronversion=$_v; else echo "Electron version: ${_electronversion} (detection failed, using default)"; return; fi
 	echo -e "Electron version: \033[1;32m${_electronversion}\033[0m"
 }
 _delete_other_arch_files() {
 	local _archrem
 	_archrem=$([[ "${CARCH}" == "aarch64" ]] && echo x64 || echo arm)
-	find "$(_get_app_dir)" -mindepth 1 -type d \
+	find "${_app_dir}/resources" -mindepth 1 -type d \
 		\( -name '*darwin*' -o -name '*android*' -o -name "*bsd*" -o -name "*musl*" -o -name "*loong*" -o -name "*riscv*" -o -name 'win32*' -o -name "*ia32*" -o -name "*${_archrem}*" \) \
 		-prune -exec rm -rf {} +
-	find "$(_get_app_dir)" -mindepth 1 -type f \
+	find "${_app_dir}/resources" -mindepth 1 -type f \
 		\( -name '*darwin*.node' -o -name '*android*.node' -o -name 'win32*.node' -o -name "*ia32*.node" -o -name "*${_archrem}*.node" \) \
 		-prune -exec rm -rf {} +
-	rm -rf "$(_get_app_dir)/resources/default_app.asar"
+	rm -rf "${_app_dir}/resources/default_app.asar"
 }
 makedepends+=('imagemagick')
 _generate_icons() {
-	local _src="$(_get_app_dir)/usr/share/icons/hicolor/1024x1024/apps/${pkgname%-bin}.png" _max _size
+	local _src="${_app_dir}/usr/share/icons/hicolor/1024x1024/apps/${pkgname%-bin}.png" _max _size
 	local _dir="${pkgdir}/usr/share/icons/hicolor"
 	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
 	for _size in 16 24 32 48 64 96 128 256 512 1024; do
@@ -56,11 +56,13 @@ prepare() {
 	chmod +x "${srcdir}/${pkgname%-bin}-${pkgver}-${CARCH}.AppImage"
 	rm -rf "${srcdir}/squashfs-root"
 	"${srcdir}/${pkgname%-bin}-${pkgver}-${CARCH}.AppImage" --appimage-extract > /dev/null
-	sed -i "s/AppRun --no-sandbox/${pkgname%-bin}/g" "$(_get_app_dir)/${pkgname%-bin}.desktop"
+	_app_dir="$(_get_app_dir)"
+	sed -i "s/^Exec=.*/Exec=${pkgname%-bin} %U/g" "${_app_dir}/${pkgname%-bin}.desktop"
 	_delete_other_arch_files
-	find "$(_get_app_dir)/resources" -type d -exec chmod 755 {} +
+	find "${_app_dir}/resources" -type d -exec chmod 755 {} +
 }
 package() {
+	_app_dir="$(_get_app_dir)"
 	_check_electron_version
 	depends+=("electron${_electronversion}")
 	sed -i -e "
@@ -69,7 +71,7 @@ package() {
 	" "${srcdir}/${pkgname%-bin}.sh"
 	install -Dm755 "${srcdir}/${pkgname%-bin}.sh" "${pkgdir}/usr/bin/${pkgname%-bin}"
 	install -Dm644 "${srcdir}/${pkgname%-bin}.js" -t "${pkgdir}/usr/lib/${pkgname%-bin}"
-	cp -a "$(_get_app_dir)/resources/." "${pkgdir}/usr/lib/${pkgname%-bin}/"
+	cp -a "${_app_dir}/resources/." "${pkgdir}/usr/lib/${pkgname%-bin}/"
 	_generate_icons
-	install -Dm644 "$(_get_app_dir)/${pkgname%-bin}.desktop" "${pkgdir}/usr/share/applications/${pkgname%-bin}.desktop"
+	install -Dm644 "${_app_dir}/${pkgname%-bin}.desktop" "${pkgdir}/usr/share/applications/${pkgname%-bin}.desktop"
 }
