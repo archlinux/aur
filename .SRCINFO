@@ -1,0 +1,20 @@
+pkgbase = cosmic-ext-applet-container-manager-git
+	pkgdesc = COSMIC™ panel applet for managing Docker and Podman containers
+	pkgver = 1.12.0.r11.gbc6b927
+	pkgrel = 1
+	url = https://github.com/cosmic-ext-orbit/cosmic-ext-applet-container-manager
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = cargo
+	makedepends = git
+	makedepends = just
+	depends = cosmic-applets
+	depends = libxkbcommon
+	optdepends = docker: manage Docker containers
+	optdepends = podman: manage Podman containers
+	provides = cosmic-ext-applet-container-manager
+	conflicts = cosmic-ext-applet-container-manager
+	source = git+https://github.com/cosmic-ext-orbit/cosmic-ext-applet-container-manager.git
+	sha256sums = SKIP
+
+pkgname = cosmic-ext-applet-container-manager-git
