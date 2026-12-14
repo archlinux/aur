@@ -1,7 +1,7 @@
 # Maintainer: Cristo Cola <hello@argyrolabs.com>
 pkgbase=textembly
 pkgname=(textembly textembly-window)
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Tiny, fast plain-text editor written in x86-64 assembly"
 arch=(x86_64)
@@ -10,7 +10,7 @@ license=(Apache-2.0)
 makedepends=(nasm fltk)
 checkdepends=(python)
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8d49b7b03e65534206192f889707ae3ecc3e979ca639b2934cd7a2d28fd329c4')
+sha256sums=('0b57cae3050928ff092d169c238bc07d569bafbaa82c8a94e009558cdba24665')
 
 build() {
   cd "$pkgbase-$pkgver"
