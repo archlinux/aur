@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=ry-bin
-pkgver=0.15.1 # renovate: datasource=github-releases depName=sims1253/ry
+pkgver=0.16.0 # renovate: datasource=github-releases depName=sims1253/ry
 pkgrel=1
 pkgdesc="A fast static checker for the R language, written in Rust"
 arch=('x86_64' 'aarch64')
@@ -24,5 +24,5 @@ package() {
 }
 
 sha256sums=('353fb9a55ca9189ff5f2b6a5a1484c38fa2e7dde5494a21de8361f6fe2cf9cbe')
-sha256sums_x86_64=('0acd4a2ce4ad1ff01879792b21e92eadbae27a93ee89a55a94c075d6dc70f076')
-sha256sums_aarch64=('4c8c175bf3ff55811fbecf18bb8a885b1e118a8eec3e0df4dd145bc38a19ebb0')
+sha256sums_x86_64=('2bb0f79bd7c1a2e6dc259305da90204008d5294af24aa0a6a9cb01c8004fe644')
+sha256sums_aarch64=('4972576feb1744c7169ab0bf7367eca931921ec1eb5c0372c89abd5650029a02')

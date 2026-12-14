@@ -1,6 +1,6 @@
 pkgbase = ry-bin
 	pkgdesc = A fast static checker for the R language, written in Rust
-	pkgver = 0.15.1
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://github.com/sims1253/ry
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = ry-bin
 	depends = libgcc
 	conflicts = ry
 	options = !debug
-	source = LICENSE-0.15.1::https://raw.githubusercontent.com/sims1253/ry/v0.15.1/LICENSE
+	source = LICENSE-0.16.0::https://raw.githubusercontent.com/sims1253/ry/v0.16.0/LICENSE
 	sha256sums = 353fb9a55ca9189ff5f2b6a5a1484c38fa2e7dde5494a21de8361f6fe2cf9cbe
-	source_x86_64 = ry-bin-0.15.1-x86_64.tar.gz::https://github.com/sims1253/ry/releases/download/v0.15.1/ry-cli-x86_64-unknown-linux-gnu.tar.gz
-	provides_x86_64 = ry=0.15.1
-	sha256sums_x86_64 = 0acd4a2ce4ad1ff01879792b21e92eadbae27a93ee89a55a94c075d6dc70f076
-	source_aarch64 = ry-bin-0.15.1-aarch64.tar.gz::https://github.com/sims1253/ry/releases/download/v0.15.1/ry-cli-aarch64-unknown-linux-gnu.tar.gz
-	provides_aarch64 = ry=0.15.1
-	sha256sums_aarch64 = 4c8c175bf3ff55811fbecf18bb8a885b1e118a8eec3e0df4dd145bc38a19ebb0
+	source_x86_64 = ry-bin-0.16.0-x86_64.tar.gz::https://github.com/sims1253/ry/releases/download/v0.16.0/ry-cli-x86_64-unknown-linux-gnu.tar.gz
+	provides_x86_64 = ry=0.16.0
+	sha256sums_x86_64 = 2bb0f79bd7c1a2e6dc259305da90204008d5294af24aa0a6a9cb01c8004fe644
+	source_aarch64 = ry-bin-0.16.0-aarch64.tar.gz::https://github.com/sims1253/ry/releases/download/v0.16.0/ry-cli-aarch64-unknown-linux-gnu.tar.gz
+	provides_aarch64 = ry=0.16.0
+	sha256sums_aarch64 = 4972576feb1744c7169ab0bf7367eca931921ec1eb5c0372c89abd5650029a02
 
 pkgname = ry-bin
