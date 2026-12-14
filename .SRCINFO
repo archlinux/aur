@@ -1,6 +1,6 @@
 pkgbase = python-nbstripout
 	pkgdesc = Strips outputs from Jupyter and IPython notebooks
-	pkgver = 0.8.1
+	pkgver = 0.9.2
 	pkgrel = 1
 	url = https://pypi.python.org/pypi/nbstripout/
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-nbstripout
 	makedepends = python-wheel
 	depends = python
 	depends = jupyter-nbformat
-	source = https://pypi.org/packages/source/n/nbstripout/nbstripout-0.8.1.tar.gz
-	sha256sums = eaac8b6b4e729e8dfe1e5df2c0f8ba44abc5a17a65448f0480141f80be230bb1
+	source = https://pypi.org/packages/source/n/nbstripout/nbstripout-0.9.2.tar.gz
+	sha256sums = 77ca8ddefd1f41d8d9560d79576b1e1a34b203cefd89a98574c6f0725edf160f
 
 pkgname = python-nbstripout
