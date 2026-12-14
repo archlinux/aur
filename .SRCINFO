@@ -1,0 +1,11 @@
+pkgbase = cache-cleanup-hook
+	pkgdesc = Clean up empty download directories in Pacman cache
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://bbs.archlinux.org/viewtopic.php?pid=2315219#p2315219
+	arch = any
+	license = unknown
+	source = 99-cache-cleanup.hook
+	sha256sums = bfa585aa9fa81f3c101c192a89073077e3125084eb78db4ef7672d3018d8b4e6
+
+pkgname = cache-cleanup-hook

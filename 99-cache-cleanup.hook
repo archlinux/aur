@@ -1,0 +1,10 @@
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Target = *
+
+[Action]
+Description = [workaround] Cleaning up empty download directories in cache...
+When = PostTransaction
+Exec = /usr/bin/find /var/cache/pacman/pkg/ -mindepth 1 -maxdepth 1 -type d -name 'download-*' -empty -print -delete
