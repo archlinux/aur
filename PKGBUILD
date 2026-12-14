@@ -1,7 +1,7 @@
 # Maintainer: CxOrg <https://github.com/ixnewton>
 # Maintainer: Ian Newton <i.newton@c-org.com>
 pkgname=docan-gtk-bin
-pkgver=3.3.4
+pkgver=3.3.5
 pkgrel=1
 pkgdesc="AI chat app with cloud and local LLM APIs: Gemini, ChatGPT, Claude, OpenRouter, Ollama, LM Studio; file attachment upload support"
 arch=('x86_64')
@@ -12,8 +12,8 @@ provides=('docan')
 conflicts=('docan' 'docan-bin')
 replaces=('docan-bin')
 options=('!strip')
-source=("docan-gtk-bin-${pkgver}.zip::https://github.com/ixnewton/docan/releases/download/v${pkgver}/docan-${pkgver}-2026-11-02-linux-x64.zip")
-sha256sums=('ed31875e536400041ac96e63be1096d96b6bf4462c8f799963129de6d24d31b6')
+source=("docan-gtk-bin-${pkgver}.zip::https://github.com/ixnewton/docan/releases/download/v${pkgver}/docan-${pkgver}-2026-12-14-linux-x64.zip")
+sha256sums=('66f8027de9ddb358b600866db743f36de4c4287a073ca5357f4a7c588f8bcda5')
 
 package() {
     cd "${srcdir}"
