@@ -1,24 +1,28 @@
 pkgbase = pi-harness-bin
 	pkgdesc = Operational Superset Harness and Desktop Control Plane for Pi Coding Agent.
-	pkgver = 2.4.32
+	pkgver = 2.4.35
 	pkgrel = 1
 	url = https://github.com/wangmiaozero/pi-harness
 	arch = x86_64
 	license = AGPL-3.0-only
-	depends = electron45
 	depends = nodejs
 	depends = npm
 	depends = python
 	depends = python-packaging
-	provides = pi-harness=2.4.32
+	provides = pi-harness=2.4.35
 	conflicts = pi-harness
 	options = !strip
 	options = !emptydirs
-	source = pi-harness-2.4.32-x86_64.AppImage::https://github.com/wangmiaozero/pi-harness/releases/download/v2.4.32/Pi-Harness-2.4.32.AppImage
+	source = pi-harness-2.4.35-x86_64.AppImage::https://github.com/wangmiaozero/pi-harness/releases/download/v2.4.35/Pi-Harness-2.4.35.AppImage
 	source = pi-harness.js
 	source = pi-harness.sh
-	sha256sums = aacc3332f1a021ec6bb19e6d14f1168fe92499f4113f4e136b99f707322510dc
+	sha256sums = 5383cc8b7d358d15d8c45a4e2689b523fcc7cd68271bea74cd448e1f66e8a123
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = pi-harness-bin
+	depends = nodejs
+	depends = npm
+	depends = python
+	depends = python-packaging
+	depends = electron
