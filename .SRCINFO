@@ -7,7 +7,6 @@ pkgbase = canvast-bin
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = imagemagick
-	depends = electron44
 	provides = canvast=1.3.0
 	conflicts = canvast
 	source = canvast.js
@@ -20,3 +19,4 @@ pkgbase = canvast-bin
 	sha256sums_x86_64 = 9db5250e15ca05ef151c330cf8837ebbea98abdcbcdc4310bd4db5b158c49b8b
 
 pkgname = canvast-bin
+	depends = electron
