@@ -1,6 +1,6 @@
 pkgbase = mineral-glass
 	pkgdesc = Mineral and glass KWin effect, settings and applets for KDE Plasma Wayland
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/TheAssFoundation/mineral-glass
 	arch = x86_64
@@ -35,7 +35,7 @@ pkgbase = mineral-glass
 	depends = libx11
 	depends = libxcb
 	optdepends = kdepim-addons: PIM settings for the calendar applet
-	source = mineral-glass-0.2.0.tar.gz::https://codeload.github.com/TheAssFoundation/mineral-glass/tar.gz/refs/tags/v0.2.0
-	sha256sums = c9f5313ba2ce096d69d517656673cb248c93903ed9597a8388389a046aab906e
+	source = mineral-glass-0.3.0.tar.gz::https://codeload.github.com/TheAssFoundation/mineral-glass/tar.gz/refs/tags/v0.3.0
+	sha256sums = 7c0a44cb648903a9176eea2f2a155eb58eaa98decddeccb3aedea15b2a5600c4
 
 pkgname = mineral-glass

@@ -1,6 +1,6 @@
 # Maintainer: TheAssFoundation <356856693+TheAssFoundation@users.noreply.github.com>
 pkgname=mineral-glass
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Mineral and glass KWin effect, settings and applets for KDE Plasma Wayland'
 arch=('x86_64')
@@ -15,7 +15,7 @@ makedepends=('cmake' 'extra-cmake-modules' 'ninja' 'python'
 checkdepends=('appstream')
 optdepends=('kdepim-addons: PIM settings for the calendar applet')
 source=("$pkgname-$pkgver.tar.gz::https://codeload.github.com/TheAssFoundation/mineral-glass/tar.gz/refs/tags/v$pkgver")
-sha256sums=('c9f5313ba2ce096d69d517656673cb248c93903ed9597a8388389a046aab906e')
+sha256sums=('7c0a44cb648903a9176eea2f2a155eb58eaa98decddeccb3aedea15b2a5600c4')
 
 build() {
     cmake -S "$pkgname-$pkgver" -B build -G Ninja \
