@@ -1,6 +1,6 @@
 pkgbase = lightmeetspiano-bin
 	pkgdesc = 基于Tauri的光遇自动弹琴脚本.
-	pkgver = 0.5.3
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/StillMisty/LightMeetsPiano
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = lightmeetspiano-bin
 	depends = librsvg
 	provides = LightMeetsPiano
 	conflicts = LightMeetsPiano
-	source_x86_64 = LightMeetsPiano_0.5.3_amd64.deb::https://github.com/StillMisty/LightMeetsPiano/releases/download/app-v0.5.3/LightMeetsPiano_0.5.3_amd64.deb
-	sha256sums_x86_64 = SKIP
+	source_x86_64 = LightMeetsPiano_0.6.0_amd64.deb::https://github.com/StillMisty/LightMeetsPiano/releases/download/app-v0.6.0/LightMeetsPiano_0.6.0_amd64.deb
+	sha256sums_x86_64 = 26a5f928065366c6c087f0292e6aca2275ed2ad6a7f1d8e05ce7a75dd96658a5
 
 pkgname = lightmeetspiano-bin
