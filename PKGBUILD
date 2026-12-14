@@ -1,7 +1,7 @@
 # Maintainer: Rodrigo <rbgameslinux@users.noreply.github.com>
 
 pkgname=distrotune
-pkgver=2.1.0
+pkgver=2.1.1
 pkgrel=1
 pkgdesc='Interface gráfica GTK4/Libadwaita para pós-instalação e ajustes no Arch Linux e derivados'
 arch=('any')
@@ -14,11 +14,12 @@ optdepends=(
   'cachyos-settings: scripts eac-setup/eac-status da página EAC-V2 CachyOS'
   'appstream: catálogo de aplicativos na página Adicionar/Remover'
   'archlinux-appstream-data: metadados do catálogo AppStream'
+  'librsvg: renderização de ícones SVG na loja'
   'paru: instalação de pacotes AUR (alternativa: yay)'
   'yay: instalação de pacotes AUR (alternativa: paru)'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/rbgameslinux/distrotune/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('34567f1f4a558068a8e25d5217d6f32bc316bf5196a5962a6a78f869abad8990')
+sha256sums=('12da96d0fd44752c075a3de063d96267f55c9b7a2bf7865254217c3dd52a21bd')
 
 check() {
   cd "$pkgname-$pkgver"
