@@ -1,6 +1,6 @@
 pkgbase = bilibili
 	pkgdesc = Linux version based on Beilai official client porting supports roaming.基于哔哩哔哩官方客户端移植的Linux版本,支持漫游
-	pkgver = 1.21.0_2
+	pkgver = 1.21.1_1
 	pkgrel = 1
 	url = https://www.jysafe.cn/
 	arch = aarch64
@@ -25,10 +25,10 @@ pkgbase = bilibili
 	conflicts = bilibili
 	options = !strip
 	options = !emptydirs
-	source = bilibili-1.21.0_2.tar.gz::https://github.com/msojocs/bilibili-linux/archive/refs/tags/v1.21.0-2.tar.gz
+	source = bilibili-1.21.1_1.tar.gz::https://github.com/msojocs/bilibili-linux/archive/refs/tags/v1.21.1-1.tar.gz
 	source = bilibili.js
 	source = bilibili.sh
-	sha256sums = 1c2df4ae49f70efb54c6d19b6ab2e4735de6c8c399a029ee7bb55935172a7132
+	sha256sums = d23efb0c302d669229631eb9e408f3735fd177647e321a3689860de2d164dbfb
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
