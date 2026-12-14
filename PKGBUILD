@@ -2,7 +2,7 @@
 # Installs the prebuilt tailor binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-tailor-bin
 _app=tailor
-pkgver=0.5.2
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Settings and appearance hub for Hyprland: themes, fonts, cursor, keyboard, touchpad, brightness, night light and default apps (prebuilt binary)"
 arch=('x86_64')
@@ -14,13 +14,12 @@ provides=('soroi-tailor')
 conflicts=('soroi-tailor' 'tailor')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('dabee0388f3cf664f6e2b9451b66672878b6e6ea72c94432b7d3ada342ce8a9b')
+sha256sums_x86_64=('707b96c625a6d1633f10c543236232915b8df77c94a4dc1defe46e059e5c5ef1')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
   install -Dm755 tailor "$pkgdir/usr/bin/tailor"
   install -Dm644 tailor.desktop "$pkgdir/usr/share/applications/tailor.desktop"
-  install -Dm644 tailor.shortcuts "$pkgdir/usr/share/beacon/shortcuts/tailor.shortcuts"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "icons/tailor-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/tailor.png"
   done
