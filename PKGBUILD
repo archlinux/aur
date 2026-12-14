@@ -14,8 +14,8 @@
 # 翻译环境（zotero-pdf2zh-next-venv 等）仍由上游代码在首次翻译时用 uv 创建。
 
 pkgname=zotero-pdf2zh
-pkgver=4.1.8
-pkgrel=3
+pkgver=4.3.0
+pkgrel=1
 pkgdesc='Local translation server for the Zotero PDF2zh plugin (pdf2zh / pdf2zh_next)'
 arch=('any')
 url='https://github.com/guaguastandup/zotero-pdf2zh'
@@ -31,7 +31,7 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/guaguastandup/zotero-pdf2zh
         'zotero-pdf2zh.tmpfiles'
         'runtime-sync'
         'server-venv-setup')
-sha256sums=('893fb159fb1144b8422fcbc4cbc6567c297b3492aced9bfd42522da623d8ef97'
+sha256sums=('6ac6ce98cb3134c30e35d054874e1a697ef7dbbb839a0441c46635e6bc54d658'
             '4566ee00cd4e51bc2609fa8e0173b2f3db6b34add7caa818fe391d80f0bc7843'
             'c1d64aee7a7504396087e51adddb80ebd4dcf72f37fa1d478078a898b173789f'
             '8e7c4f78c646faa853089c36af1d3b3c7c2e47b31c31b6f8ea211045f62bc69f'
