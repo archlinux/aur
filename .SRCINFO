@@ -1,6 +1,6 @@
 pkgbase = lumo-code-bin
 	pkgdesc = Official Lumo Code CLI — your private coding environment, Proton's privacy-first AI assistant
-	pkgver = 0.6.4
+	pkgver = 0.6.7
 	pkgrel = 1
 	url = https://github.com/ProtonLumo/lumo-code
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = lumo-code-bin
 	provides = lumo-code
 	conflicts = lumo-code
 	options = !debug
-	source_x86_64 = https://lumo.protondownload.com/code/0.6.4/lumo-x86_64-unknown-linux-musl.tar.gz
-	sha512sums_x86_64 = 29d5206ab4d79d743559b1b0f27f84c9e156c88623e1842dd5c08c91b22f58f1612f978705a02a959ff3055ff9c5493d7ad83d21ad0981afe5c7cc1e36d5b156
-	source_aarch64 = https://lumo.protondownload.com/code/0.6.4/lumo-aarch64-unknown-linux-musl.tar.gz
-	sha512sums_aarch64 = 33cb028cbdf855a37ae08bc9795fd49b517d05866ed09b94351167196b7f0e823ae78d8460f46a4983a73cabaef139878a563310ad99a41f01b0513c026312eb
+	source_x86_64 = https://lumo.protondownload.com/code/0.6.7/lumo-x86_64-unknown-linux-musl.tar.gz
+	sha512sums_x86_64 = 1ba4eed584f85d40bcb4017ccb83b8e7f197df341c8b5d8a0d5a78a27b2b8d40b6fb67953d56587971dd4044b71727646ced0ca9243ed13d5c841576c129016e
+	source_aarch64 = https://lumo.protondownload.com/code/0.6.7/lumo-aarch64-unknown-linux-musl.tar.gz
+	sha512sums_aarch64 = 1d48488238e57dbe30e0104f21b25affcf4f64d332cf2e84e433a70a31608b5d04394c1afeade9294e255ac5388731503863a4a210cc299588aa508232ffba82
 
 pkgname = lumo-code-bin
