@@ -15,7 +15,7 @@
 pkgname=openkodo-bin
 _pkgname=openkodo
 pkgver=0.1.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Agent IDE for the OpenKodo subscription (official prebuilt build)'
 arch=('x86_64')
 url='https://openkodo.dev/'
@@ -80,7 +80,7 @@ noextract=("openkodo-linux-${pkgver}.tar.gz")
 sha256sums=('5cad52cb82561979e13f4ee394b0abf615712c41ef6935ee64ded8a819ee5c1e'
             'ff1b611f80580d49f4b97e93a97b24eb050b0671b26b8afe16341fab699112f3'
             '2703c45d5db6ce7e265d11a4ca719b5ad298b597a1c76400823ea195ceba1c38'
-            '3194be656c8d9ae2f17bcfc48fa724520a81dba9e1e65ed06169dac31b858bd1')
+            '56653e34acbba87d2861c56b9308001ef6f7bfef4c737ba77043a70311844244')
 
 package() {
   local upstream_root="${pkgdir}/opt/OpenKodo"
