@@ -1,6 +1,6 @@
 pkgbase = r2modman-bin
 	pkgdesc = A simple and easy to use mod manager for several games using Thunderstore.
-	pkgver = 3.2.21
+	pkgver = 3.2.22
 	pkgrel = 1
 	url = https://github.com/ebkr/r2modmanPlus
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = r2modman-bin
 	depends = libappindicator-gtk3
 	provides = r2modman
 	conflicts = r2modman
-	source = https://github.com/ebkr/r2modmanPlus/releases/download/v3.2.21/r2modman-3.2.21.pacman
+	source = https://github.com/ebkr/r2modmanPlus/releases/download/v3.2.22/r2modman-3.2.22.pacman
 	source = LICENSE
-	sha256sums = c97712480b4d515aa377d9df2623f61e1a0fa449ca228c7ecf82db13268b3615
+	sha256sums = c2849eb1faa7a4a7ab363fbdf1e46ad6909bf07d9f90a1577b8a924977aa47c4
 	sha256sums = ab4643c18a58edee5b0beac8278517f6475b2956d5999b40e3176297b9a0ce18
 
 pkgname = r2modman-bin

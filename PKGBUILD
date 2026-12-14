@@ -1,7 +1,7 @@
 # Maintainer: Alejandro Oranday <alejandro at oran dot day>
 _name="r2modman"
 pkgname="r2modman-bin"
-pkgver=3.2.21
+pkgver=3.2.22
 pkgrel=1
 pkgdesc="A simple and easy to use mod manager for several games using Thunderstore."
 arch=('x86_64')
@@ -14,7 +14,7 @@ conflicts=("r2modman")
 source=("${url}/releases/download/v${pkgver}/${_name}-$pkgver.pacman"
 	"LICENSE")
 sha256sums=(
-	'c97712480b4d515aa377d9df2623f61e1a0fa449ca228c7ecf82db13268b3615'
+	'c2849eb1faa7a4a7ab363fbdf1e46ad6909bf07d9f90a1577b8a924977aa47c4'
 	'ab4643c18a58edee5b0beac8278517f6475b2956d5999b40e3176297b9a0ce18'
 )
 
