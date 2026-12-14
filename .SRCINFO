@@ -1,6 +1,6 @@
 pkgbase = arity-bin
 	pkgdesc = Language server, formatter, and linter for R
-	pkgver = 0.32.0
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/jolars/arity
 	arch = x86_64
@@ -8,10 +8,10 @@ pkgbase = arity-bin
 	depends = glibc
 	conflicts = arity
 	options = !debug
-	source_x86_64 = arity-bin-0.32.0.tar.gz::https://github.com/jolars/arity/releases/download/v0.32.0/arity-x86_64-unknown-linux-gnu.tar.gz
-	source_x86_64 = https://raw.githubusercontent.com/jolars/arity/refs/tags/v0.32.0/LICENSE
-	provides_x86_64 = arity=0.32.0
-	sha256sums_x86_64 = c747a35100564f64f94f9cd7eaf60bf08042c87d7498e17c475dabfe7e54eaab
+	source_x86_64 = arity-bin-1.0.0.tar.gz::https://github.com/jolars/arity/releases/download/v1.0.0/arity-x86_64-unknown-linux-gnu.tar.gz
+	source_x86_64 = LICENSE-1.0.0::https://raw.githubusercontent.com/jolars/arity/refs/tags/v1.0.0/LICENSE
+	provides_x86_64 = arity=1.0.0
+	sha256sums_x86_64 = 60a4ad3f3698acc5cfeb32aee458afb426c638852617de8742a219822c12ea80
 	sha256sums_x86_64 = c350265d5a2d04f8ba0f19ada3936c9d1003be9ef55192e2a85f2580e3e45b41
 
 pkgname = arity-bin
