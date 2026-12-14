@@ -1,6 +1,6 @@
 pkgbase = tidgi-desktop-git
 	pkgdesc = An privatcy-in-mind, automated, auto-git-backup, freely-deployed Tiddlywiki knowledge management Desktop note app, with local REST API.
-	pkgver = 0.14.4.r0.g762082f
+	pkgver = 0.14.6.r0.g2942743
 	pkgrel = 1
 	url = https://tidgi.fun/
 	arch = aarch64
@@ -11,9 +11,9 @@ pkgbase = tidgi-desktop-git
 	makedepends = npm
 	makedepends = pnpm
 	makedepends = nvm
-	makedepends = imagemagick
 	makedepends = jq
 	makedepends = zip
+	makedepends = imagemagick
 	depends = electron43
 	depends = nodejs
 	depends = perl
@@ -25,7 +25,7 @@ pkgbase = tidgi-desktop-git
 	source = tidgi-desktop.js
 	source = tidgi-desktop.sh
 	sha256sums = SKIP
-	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = tidgi-desktop-git
