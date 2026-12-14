@@ -1,12 +1,12 @@
 # Maintainer: Ayush Bhat <tfeayush@gmail.com>
 #
-# agentty-git — build agentty from the tip of master, FULLY DYNAMICALLY
+# xibe-git — build xibe from the tip of master, FULLY DYNAMICALLY
 # LINKED against the system libraries (openssl, libnghttp2, gcc-libs).
-# This is the counterpart to agentty-bin, which ships the prebuilt static
+# This is the counterpart to xibe-bin, which ships the prebuilt static
 # release binary. Users who want to ride HEAD (and get Arch's ABI/security
 # updates for OpenSSL et al. via normal `pacman -Syu`) want this package.
 #
-# Network policy: everything is fetched by makepkg in source=() — the four
+# Network policy: everything is fetched by makepkg in source=() — the five
 # git submodules are wired to the local clones in prepare(), and the three
 # CMake-FetchContent deps (nlohmann_json / simdjson / mimalloc, pinned by
 # the build system to exact tags) are provided as checksummed tarballs via
@@ -14,19 +14,19 @@
 # (FETCHCONTENT_FULLY_DISCONNECTED=ON enforces it).
 
 pkgname=agentty-git
-_pkgname=agentty
+_pkgname=xibe
 pkgver=0.8.0.r56.g3708ca82
 pkgrel=1
-pkgdesc="Blazing-fast Claude in your terminal (C++26 TUI agent) — git HEAD, dynamically linked"
+pkgdesc="(agentty is now xibe; this package tracks xibe-git) Blazing-fast Claude in your terminal (C++26 TUI agent) — git HEAD, dynamically linked"
 arch=('x86_64' 'aarch64')
-url="https://github.com/1ay1/agentty"
+url="https://github.com/agentty-org/agentty"
 license=('MIT')
 depends=('glibc' 'gcc-libs' 'openssl' 'libnghttp2')
 makedepends=('git' 'cmake' 'ninja')
 optdepends=('bubblewrap: sandbox bash/diagnostics tool calls'
-            'openssh: for `agentty airgap`')
-provides=("$_pkgname")
-conflicts=("$_pkgname")
+            'openssh: for `xibe airgap`')
+provides=('xibe' 'agentty')
+conflicts=('xibe' 'xibe-git' 'xibe-bin' 'agentty')
 # makepkg's default LTOFLAGS (-flto=auto) ICE GCC 16's LTO streamer on this
 # C++26 tree ("tree code 'decltype_type' is not supported in LTO streams").
 # The project's own release pipeline handles LTO where it's known-good; the
@@ -34,23 +34,31 @@ conflicts=("$_pkgname")
 options=('!lto')
 
 # Pinned FetchContent tags — keep in sync with:
-#   cmake/AgenttySubmodules.cmake (nlohmann_json GIT_TAG, simdjson GIT_TAG,
-#   AGENTTY_MIMALLOC_TAG). The build fails loudly if they drift, because the
+#   cmake/XibeSubmodules.cmake (nlohmann_json GIT_TAG, simdjson GIT_TAG,
+#   XIBE_MIMALLOC_TAG). The build fails loudly if they drift, because the
 #   FETCHCONTENT_SOURCE_DIR override simply supplies whatever is unpacked
 #   here — bump these lines when the pins move.
 _json_tag=v3.11.3
 _simdjson_tag=v3.10.1
 _mimalloc_tag=v3.4.5
 
-source=("$_pkgname::git+https://github.com/1ay1/agentty.git"
-        'git+https://github.com/1ay1/maya.git'
-        'git+https://github.com/1ay1/acp-cpp.git'
-        'git+https://github.com/1ay1/mcp-cpp.git'
-        'git+https://github.com/1ay1/rag-cpp.git'
+source=("$_pkgname::git+https://github.com/agentty-org/agentty.git"
+        'git+https://github.com/agentty-org/maya.git'
+        'git+https://github.com/agentty-org/jaal.git'
+        'git+https://github.com/agentty-org/acp-cpp.git'
+        'git+https://github.com/agentty-org/mcp-cpp.git'
+        'git+https://github.com/agentty-org/rag-cpp.git'
+        'git+https://github.com/agentty-org/claybin.git'
+        'git+https://github.com/agentty-org/jsonrpc-cpp.git'
+        'git+https://github.com/agentty-org/richpaste.git'
         "nlohmann_json-${_json_tag}.tar.gz::https://github.com/nlohmann/json/archive/${_json_tag}.tar.gz"
         "simdjson-${_simdjson_tag}.tar.gz::https://github.com/simdjson/simdjson/archive/${_simdjson_tag}.tar.gz"
         "mimalloc-${_mimalloc_tag}.tar.gz::https://github.com/microsoft/mimalloc/archive/${_mimalloc_tag}.tar.gz")
 sha256sums=('SKIP'
+            'SKIP'
+            'SKIP'
+            'SKIP'
+            'SKIP'
             'SKIP'
             'SKIP'
             'SKIP'
@@ -67,23 +75,40 @@ pkgver() {
 prepare() {
     cd "$_pkgname"
     # Point every submodule at the local mirror makepkg already cloned, so
-    # `submodule update` never touches the network.
+    # `submodule update` never touches the network. These keys are submodule
+    # NAMES, not paths — the checkouts live under third_party/ but the names in
+    # .gitmodules are still bare, so they don't carry the prefix.
     git submodule init
     git config submodule.maya.url    "$srcdir/maya"
     git config submodule.acp-cpp.url "$srcdir/acp-cpp"
     git config submodule.mcp-cpp.url "$srcdir/mcp-cpp"
     git config submodule.rag-cpp.url "$srcdir/rag-cpp"
+    # claybin is the in-process sandbox backend, and it is NOT optional:
+    # XibeSubmodules.cmake raises FATAL_ERROR when third_party/claybin is
+    # empty, so leaving it unwired failed at CONFIGURE rather than at link.
+    git config submodule.claybin.url "$srcdir/claybin"
+    git config submodule.jsonrpc-cpp.url "$srcdir/jsonrpc-cpp"
+    git config submodule.richpaste.url "$srcdir/richpaste"
     git -c protocol.file.allow=always submodule update
+
+    # maya carries jaal as its OWN submodule, and xibe links maya::app,
+    # which IS maya + jaal — so a non-recursive update builds nothing. Wire
+    # jaal to its local mirror too, from inside maya, then update there.
+    # Recursing from the top would re-fetch maya's nested remote over the
+    # network, which makepkg forbids.
+    git -C third_party/maya submodule init
+    git -C third_party/maya config submodule.third_party/jaal.url "$srcdir/jaal"
+    git -C third_party/maya -c protocol.file.allow=always submodule update
 }
 
 build() {
     cmake -S "$_pkgname" -B build -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF \
-        -DAGENTTY_STANDALONE=OFF \
-        -DAGENTTY_AUTO_PULL_SUBMODULES=OFF \
-        -DAGENTTY_COMPILER_CACHE=OFF \
-        -DAGENTTY_BUILD_TESTS=OFF \
+        -DXIBE_STANDALONE=OFF \
+        -DXIBE_AUTO_PULL_SUBMODULES=OFF \
+        -DXIBE_COMPILER_CACHE=OFF \
+        -DXIBE_BUILD_TESTS=OFF \
         -DFETCHCONTENT_FULLY_DISCONNECTED=ON \
         -DFETCHCONTENT_SOURCE_DIR_NLOHMANN_JSON="$srcdir/json-${_json_tag#v}" \
         -DFETCHCONTENT_SOURCE_DIR_SIMDJSON="$srcdir/simdjson-${_simdjson_tag#v}" \
@@ -92,6 +117,7 @@ build() {
 }
 
 package() {
-    install -Dm755 build/agentty          "$pkgdir/usr/bin/$_pkgname"
+    install -Dm755 build/xibe          "$pkgdir/usr/bin/$_pkgname"
+    ln -s "$_pkgname" "$pkgdir/usr/bin/agentty"   # the name before the rename
     install -Dm644 "$_pkgname/LICENSE"    "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
