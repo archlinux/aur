@@ -1,6 +1,6 @@
 pkgbase = lyapunov
 	pkgdesc = Save an activity as a card and resume it later
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/Chaos-Tic/Lyapunov
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = lyapunov
 	depends = glibc
 	optdepends = xdg-utils: open folders and documents with their usual application
 	optdepends = qt6-wayland: native Wayland window
-	source = lyapunov-0.2.1.tar.gz::https://github.com/Chaos-Tic/Lyapunov/archive/refs/tags/v0.2.1.tar.gz
-	sha256sums = 103e64d52f00756d799aab0c4447333b75efef9da1b21240fd74df85e9a66199
+	source = lyapunov-0.2.2.tar.gz::https://github.com/Chaos-Tic/Lyapunov/archive/refs/tags/v0.2.2.tar.gz
+	sha256sums = 77cb3c10cd5edc05d90ee3430fcab7e40b51d2f6cf9518a34ef62b49ca5c5de6
 
 pkgname = lyapunov
