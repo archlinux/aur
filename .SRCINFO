@@ -1,6 +1,6 @@
 pkgbase = notesnook
 	pkgdesc = A fully open source & end-to-end encrypted note taking alternative to Evernote.
-	pkgver = 3.4.14
+	pkgver = 3.4.15
 	pkgrel = 1
 	url = https://notesnook.com/
 	arch = aarch64
@@ -11,16 +11,17 @@ pkgbase = notesnook
 	makedepends = zip
 	makedepends = python-setuptools
 	makedepends = jq
+	makedepends = imagemagick
 	depends = electron37
-	provides = notesnook=3.4.14
+	provides = notesnook=3.4.15
 	conflicts = notesnook
-	source = notesnook-3.4.14.tar.gz::https://github.com/streetwriters/notesnook/archive/refs/tags/v3.4.14.tar.gz
+	source = notesnook-3.4.15.tar.gz::https://github.com/streetwriters/notesnook/archive/refs/tags/v3.4.15.tar.gz
 	source = notesnook.desktop
 	source = notesnook.js
 	source = notesnook.sh
-	sha256sums = ec4fd8a30a4b701226d961448d8b71a20217c716263d6a629307682187836e66
+	sha256sums = e3ea1cf8581f67e5677d0e2fb644b3dfcebd27a797b573553189ebbb9439a10f
 	sha256sums = 102a538ee9432310d854842a578cd3371df0431b4db617479de66aa45b5f2440
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = notesnook
