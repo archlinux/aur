@@ -1,7 +1,7 @@
 pkgbase = cargo-lbin
 	pkgdesc = Cargo-powered application manager for crates.io command-line binaries
 	pkgver = 0.20.0
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/sirlucjan/cargo-lbin
 	arch = x86_64
 	license = MIT

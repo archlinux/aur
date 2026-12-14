@@ -2,7 +2,7 @@
 
 pkgname=cargo-lbin
 pkgver=0.20.0
-pkgrel=1
+pkgrel=3
 pkgdesc='Cargo-powered application manager for crates.io command-line binaries'
 url='https://github.com/sirlucjan/cargo-lbin'
 arch=('x86_64')
@@ -26,6 +26,13 @@ build() {
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   cargo build --release --frozen
+}
+
+check() {
+  cd $pkgname
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo test --release --frozen
 }
 
 package() {
