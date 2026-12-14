@@ -1,7 +1,7 @@
 # Maintainer: Michal Skorupka <michal@skorupka.me>
 pkgname=simplex-player
 _name=simplex
-pkgver=0.5.3
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Small desktop music player for Plex Media Server and compatible servers: albums first, gapless, light"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=('qt6-wayland: run as a Wayland window'
             'xdg-desktop-portal: the desktop file chooser for importing a headphone correction')
 options=('!debug')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('675a0a5c8630e4cf30896133e313ca21758143dbc0d016d6851742ad4f415904')
+sha256sums=('1dcc204552ac999012cc3cc8141ee8b6203fa6a40d5f1fadadbec606a8d16d2b')
 
 build() {
   cmake -S "$_name-$pkgver" -B build -G Ninja \
