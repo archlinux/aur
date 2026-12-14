@@ -1,6 +1,6 @@
 pkgbase = hypercolor-bin
 	pkgdesc = Open-source RGB lighting orchestration engine for Linux
-	pkgver = 0.10.0
+	pkgver = 0.11.0
 	pkgrel = 1
 	url = https://github.com/hyperb1iss/hypercolor
 	install = hypercolor.install
@@ -19,9 +19,9 @@ pkgbase = hypercolor-bin
 	optdepends = i2c-tools: SMBus/I2C RGB memory module support
 	provides = hypercolor
 	conflicts = hypercolor
-	source_x86_64 = https://github.com/hyperb1iss/hypercolor/releases/download/v0.10.0/hypercolor-0.10.0-linux-amd64.tar.gz
-	sha256sums_x86_64 = 6106e33b76fc72b0b3ad7b48023e330f2dbe22dad18c10a5fa4748e9ff39dec3
-	source_aarch64 = https://github.com/hyperb1iss/hypercolor/releases/download/v0.10.0/hypercolor-0.10.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = ea73dfa4a20d4860612bd0b5c3cdf5f040c8cfa44dfe900527f13ffca452a11f
+	source_x86_64 = https://github.com/hyperb1iss/hypercolor/releases/download/v0.11.0/hypercolor-0.11.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 0e8494bfe1c2ab19dfe95d461936c9f9cee75de64958a288461503aaf57e9633
+	source_aarch64 = https://github.com/hyperb1iss/hypercolor/releases/download/v0.11.0/hypercolor-0.11.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 564401f8d56ab7637259b830f44e50f3b4515e278dd726bbd0b48536fb1fcefd
 
 pkgname = hypercolor-bin
