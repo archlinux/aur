@@ -12,7 +12,7 @@
 pkgname=unsloth-llama.cpp-rocm-git
 pkgver=b13171.mix.fb9792b
 _commit='b13171-mix-fb9792b'
-pkgrel=6
+pkgrel=7
 # ROCm install prefix. rocm-core exports ROCM_PATH in /etc/profile.d/rocm.sh;
 # honor it and fall back to Arch's standard prefix. Every ROCm path below is
 # derived from this so the package builds on any ROCm layout -- nothing is
@@ -26,6 +26,10 @@ url='https://github.com/unslothai/llama.cpp'
 license=('MIT')
 provides=('unsloth-llama.cpp')
 conflicts=('unsloth-llama.cpp')
+# Both packages install the same tree under /usr/lib/unsloth/llama.cpp, so
+# they can never coexist. replaces makes the swap a single prompt: installing
+# this one while -bin is present asks to replace it (and vice versa).
+replaces=('unsloth-llama.cpp-rocm-bin')
 depends=(
   'glibc'
   'gcc-libs'
