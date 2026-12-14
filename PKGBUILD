@@ -1,6 +1,6 @@
 # Maintainer: Nischal Dahal (broisnees) <nischaldahal01395 at gmail dot com>
 pkgname=smooly
-pkgver=0.6.9
+pkgver=0.6.10
 pkgrel=1
 pkgdesc="Smooth scrolling, button remapping and gestures for any mouse"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ makedepends=('cmake' 'ninja')
 optdepends=('qt6-wayland: native Wayland windows')
 install=smooly.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('534edb92d89572d8f716523e132716a356a4aa15b98de0e72db1e29a1abb47d4')
+sha256sums=('1a4666d4f075059e258e6fe0f227b87d982d32aae5a2d155a2f7afb55a79e765')
 
 build() {
   cmake -S "$pkgname-$pkgver" -B build -G Ninja \
