@@ -1,17 +1,17 @@
 # Maintainer: safalski <https://git.safallama.com.np/safalski>
 pkgname=jankk
-pkgver=0.1.4
+pkgver=0.1.5
 pkgrel=1
 _ryu_commit=200007fb1be91a9a3eb4cc642733865d3f74f447
 pkgdesc="A GBA game launcher and emulator frontend built with Qt and mGBA"
 arch=('x86_64')
-url="https://github.com/Happilli/_jankk"
+url="https://github.com/safalski/_jankk"
 license=('GPL-3.0-only')
 depends=('qt6-base' 'qt6-declarative' 'qt6-multimedia-ffmpeg' 'qt6-svg' 'qt6-shadertools' 'libmgba' 'lua')
 makedepends=('cmake' 'ninja' 'qt6-tools')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/Happilli/_jankk/archive/refs/tags/v$pkgver.tar.gz"
-        "ryu-$_ryu_commit.tar.gz::https://github.com/Happilli/ryu/archive/$_ryu_commit.tar.gz")
-sha256sums=('4e2282196f64da560972464b71d22003c5770e10c332b9ef97c6be165d71e2e4'
+source=("$pkgname-$pkgver.tar.gz::https://github.com/safalski/_jankk/archive/refs/tags/v$pkgver.tar.gz"
+        "ryu-$_ryu_commit.tar.gz::https://github.com/safalski/ryu/archive/$_ryu_commit.tar.gz")
+sha256sums=('d29f79060ab0f85f0ea84065d17650e07b3043302697698d305e82217e332334'
             'f2a61e2899c966488cf35409faeefd293271e6f694825ad710d61c402c7b29c2')
 
 prepare() {
