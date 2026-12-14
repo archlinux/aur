@@ -1,6 +1,6 @@
 pkgbase = app2unit
 	pkgdesc = Utility to launch commands as systemd user units
-	pkgver = 1.4.4
+	pkgver = 1.5.2
 	pkgrel = 1
 	url = https://github.com/Vladimir-csp/app2unit
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = app2unit
 	provides = app2unit-term
 	provides = app2unit-term-scope
 	provides = app2unit-term-service
-	source = app2unit-1.4.4.tgz::https://github.com/Vladimir-csp/app2unit/archive/v1.4.4.tar.gz
-	sha256sums = 03c1206097a1596c0e49dc48b82d0b602cc9f38cc498542fe27ef613a050d6fc
+	source = app2unit-1.5.2.tgz::https://github.com/Vladimir-csp/app2unit/archive/v1.5.2.tar.gz
+	sha256sums = e5135642a97647b1371799f0333bd3c8e284192529d69274ba16d59a53ac179d
 
 pkgname = app2unit

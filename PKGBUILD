@@ -3,7 +3,7 @@
 _pkgauthor=Vladimir-csp
 _pkgname=app2unit
 pkgname=${_pkgname}
-pkgver=1.4.4
+pkgver=1.5.2
 pkgrel=1
 pkgdesc="Utility to launch commands as systemd user units"
 
@@ -17,7 +17,7 @@ makedepends=('make' 'scdoc')
 depends=('sh' 'systemd' 'libnotify')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('03c1206097a1596c0e49dc48b82d0b602cc9f38cc498542fe27ef613a050d6fc')
+sha256sums=('e5135642a97647b1371799f0333bd3c8e284192529d69274ba16d59a53ac179d')
 
 package() {
 	cd "${srcdir}/${pkgname}-${pkgver}" || exit
