@@ -1,6 +1,6 @@
 # Maintainer: Gentrit Biba <gentritbiba@gmail.com>
 pkgname=cogpit-server
-pkgver=3.13.2
+pkgver=3.13.3
 pkgrel=1
 pkgdesc="Headless web server for Cogpit — Claude Code session dashboard"
 arch=('x86_64' 'aarch64')
@@ -53,6 +53,9 @@ package() {
   done
 
   install -Dm755 target/release/cogpit-core "${pkgdir}/opt/${pkgname}/bin/cogpit-core"
+  # The core's third-party notices travel with it.
+  install -Dm644 NOTICE "${pkgdir}/opt/${pkgname}/NOTICE"
+  install -Dm644 NOTICE "${pkgdir}/usr/share/licenses/${pkgname}/NOTICE"
 
   # Install systemd user unit
   install -Dm644 aur/cogpit-server.service \
