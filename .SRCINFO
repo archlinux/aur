@@ -1,0 +1,24 @@
+pkgbase = kci-dev
+	pkgdesc = Stand-alone tool for Linux kernel developers and maintainers to interact with KernelCI
+	pkgver = 0.1.13
+	pkgrel = 1
+	url = https://kci.dev
+	arch = any
+	license = LGPL-2.1-or-later
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-poetry-core
+	depends = python
+	depends = python-click
+	depends = python-gitpython
+	depends = python-requests
+	depends = python-tabulate
+	depends = python-yaml
+	optdepends = python-matplotlib: coverage graphs in maestro
+	optdepends = python-numpy: coverage graphs in maestro
+	optdepends = python-mplcursors: interactive coverage graphs in maestro
+	optdepends = python-mcp: kci-dev mcp server
+	source = https://files.pythonhosted.org/packages/source/k/kci-dev/kci_dev-0.1.13.tar.gz
+	sha256sums = 1932063da82cf0387c664f3afb71149d855b4007012d8943aa2c251f2395210f
+
+pkgname = kci-dev
