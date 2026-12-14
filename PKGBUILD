@@ -13,10 +13,10 @@ conflicts=('ipsw')
 backup=('etc/ipsw.conf')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/blacktop/ipsw/releases/download/v${pkgver}/ipsw_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('d105bc27245f6eee111886e85337ef5beb34ee8cdf977ade757d78431584f219')
+sha256sums_aarch64=('1f491f0a0393da9c76f0605b89752538e46682db7c77f025e370b97237fda351')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/blacktop/ipsw/releases/download/v${pkgver}/ipsw_${pkgver}_linux_x86_64.tar.gz")
-sha256sums_x86_64=('27aa51a807837225dadd5550a5f114a5adbd6112e686e96e5a9118c04299844a')
+sha256sums_x86_64=('b8015fbe29fac61b74a483c029ad3cd739017436f5dea30413d8d2575e8d0f84')
 
 package() {
   # bin
