@@ -14,6 +14,7 @@ license=('GPL-3.0-or-later WITH GCC-exception-3.1')
 options=(!lto)   # The static libraries would otherwise ship slim LTO objects, which makepkg strips.
 depends=(gcc-ada libadalang templates_parser vss-text)
 makedepends=(gprbuild gpr which)
+checkdepends=(python-e3-testsuite)
 
 _srcdir="libadalang-tools-27.0w-20260324-16542-src"
 
@@ -38,6 +39,27 @@ build() {
   LIBRARY_TYPE=relocatable make bin GPRBUILD="$_gprbuild"
 }
 
+
+check() {
+  cd "$srcdir/$_srcdir"
+
+  export BUILD_MODE=prod
+
+  # Build the test drivers with the same flags as build(), so that the library isn't recompiled.
+  #
+  local _ada_flags="${CFLAGS//-Wformat}"
+  _ada_flags="${_ada_flags//-Werror=format-security}"
+  _ada_flags="${_ada_flags//-O2}"
+  local _gprbuild="gprbuild -v -k -p -j\$(PROCESSORS) \$(RELOCATE_BUILD) -cargs $_ada_flags -largs $LDFLAGS -gargs"
+
+  LIBRARY_TYPE=relocatable make testsuite_drivers GPRBUILD="$_gprbuild"
+
+  # Run upstream's tests on the tools just built. 'testsuite.py' always exits with success, so check its report.
+  #
+  bin/utils-var_length_ints-test
+  PATH="$PWD/bin:$PATH" python testsuite/testsuite.py --show-error-output --output-dir="$srcdir/testsuite-out"
+  e3-testsuite-report --failure-exit-code=1 "$srcdir/testsuite-out/new"
+}
 
 package() {
   cd "$srcdir/$_srcdir"
