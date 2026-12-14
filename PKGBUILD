@@ -2,7 +2,7 @@
 # Maintainer: Samuel Bernard <samuel.bernard@gmail.com>
 
 pkgname=funes
-pkgver=1.14.0
+pkgver=1.15.0
 pkgrel=1
 pkgdesc='Durable, searchable memory of your past AI agent sessions'
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ optdepends=('git: associate sessions with their Git repositories')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         'system-package.patch')
-sha256sums=('6f4f57b27a1d44c72fb2458cf4c65c6bcf351bacb72c4838adb774768919ea74'
+sha256sums=('aba413e142950602dd32bbb745dcb9744def5bf1b972733925940fdbdf4d6354'
             'a0627dd9812e9cb8957aaa85fc0c8cdec46b02eb568974f2cab15e8d0dfe11c0')
 
 prepare() {
