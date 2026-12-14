@@ -1,0 +1,11 @@
+post_install() {
+  echo "Textembly is in the applications menu and in the Open With menu."
+  echo "To open text and Markdown files with it by default, run as your user:"
+  echo "  xdg-mime default textembly.desktop text/plain text/markdown"
+}
+
+post_upgrade() {
+  if [ "$(vercmp "$2" 0.3.0)" -lt 0 ]; then
+    post_install
+  fi
+}
