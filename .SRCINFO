@@ -1,21 +1,26 @@
 pkgbase = python-qiskit-mitigation
 	pkgdesc = A toolbox for handling noise in quantum computations
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/Qiskit/qiskit-mitigation
 	arch = any
 	license = Apache-2.0
 	checkdepends = python-ddt
+	checkdepends = python-qiskit-ibm-runtime
 	checkdepends = python-pytest
 	makedepends = git
 	makedepends = python-build
-	makedepends = python-hatchling
 	makedepends = python-installer
+	makedepends = python-maturin
 	depends = python-numpy
 	depends = python-qiskit
+	depends = python-matplotlib
+	depends = python-pauli-prop
+	depends = python-plotly
+	depends = python-rustworkx
 	depends = python-samplomatic
 	depends = python-scipy
-	source = qiskit-mitigation::git+https://github.com/Qiskit/qiskit-mitigation.git#tag=0.2.0
-	b2sums = 0c0e49951f9be2d4426017c905b66a179874d356cfc4f030a8b8cba2c0fb712dcf2708a67a5630809ae6cc5c73eec0baac07597b288c522eede348ba9b31ccea
+	source = qiskit-mitigation::git+https://github.com/Qiskit/qiskit-mitigation.git#tag=0.3.0
+	b2sums = c0bc1e729baf73bfbfa6d63b292d4664f2c5ee6829973a9f8605eab76de9f0d318ca9613e05bd12cbd878777dee34fb9a99870454af40b6f5e18723dc3dbbe41
 
 pkgname = python-qiskit-mitigation
