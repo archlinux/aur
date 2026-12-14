@@ -3,7 +3,7 @@
 # Prebuilt CLI release from GitHub.
 
 pkgname=elite-insights-cli-bin
-pkgver=3.33.1.0
+pkgver=3.34.0.0
 pkgrel=1
 pkgdesc='Guild Wars 2 Elite Insights CLI (prebuilt binary)'
 arch=('x86_64')
@@ -12,7 +12,7 @@ license=('MIT')
 options=('!strip')
 depends=('dotnet-runtime-10.0')
 source=("https://github.com/baaron4/GW2-Elite-Insights-Parser/releases/download/v${pkgver}/GW2EICLI.zip")
-sha256sums=('4495af63254d881cdac6c16a2107187a2d6364f8c0c3db321645e0b253bad3ef')
+sha256sums=('14a54d5630c5f8f6714c9097276afba88ab84cca6cbc461e5764f5204342110c')
 
 package() {
     install -dm755 "$pkgdir/usr/lib/elite-insights-cli"

@@ -1,13 +1,13 @@
 pkgbase = elite-insights-cli-bin
 	pkgdesc = Guild Wars 2 Elite Insights CLI (prebuilt binary)
-	pkgver = 3.33.1.0
+	pkgver = 3.34.0.0
 	pkgrel = 1
 	url = https://github.com/baaron4/GW2-Elite-Insights-Parser
 	arch = x86_64
 	license = MIT
 	depends = dotnet-runtime-10.0
 	options = !strip
-	source = https://github.com/baaron4/GW2-Elite-Insights-Parser/releases/download/v3.33.1.0/GW2EICLI.zip
-	sha256sums = 4495af63254d881cdac6c16a2107187a2d6364f8c0c3db321645e0b253bad3ef
+	source = https://github.com/baaron4/GW2-Elite-Insights-Parser/releases/download/v3.34.0.0/GW2EICLI.zip
+	sha256sums = 14a54d5630c5f8f6714c9097276afba88ab84cca6cbc461e5764f5204342110c
 
 pkgname = elite-insights-cli-bin
