@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=aizen-bin
-pkgver=0.7.13
+pkgver=0.7.14
 pkgrel=1
 pkgdesc="AI coding agent for your PC or VPS that you can control from your phone"
 arch=('x86_64')
@@ -15,7 +15,7 @@ _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/talmetis-labs/aizen/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/aizen-v${pkgver}-linux-x86_64")
 sha256sums=('e8d93eb072eb517dc7ecedc269fbfb84a10301ade2aad173ef5280f74ab1e8e5')
-sha256sums_x86_64=('53830d896f497e480e9502df53337adce13b0122967b53602d175e0c2519c12e')
+sha256sums_x86_64=('aea37e43a5290db07ccc2a158c7272e8ddbf98792028307aa201a733d554bed4')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/aizen"
