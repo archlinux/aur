@@ -1,6 +1,6 @@
 pkgbase = lotti-bin
 	pkgdesc = A private logbook with a staff of personal AI assistants. Agents read what you record and propose what to do next — you approve the changes. End-to-end encrypted sync between your own devices — servers only ever see ciphertext. Local AI optional.
-	pkgver = 1.1.133+4523
+	pkgver = 1.1.134+4524
 	pkgrel = 1
 	url = https://matthiasn.github.io/lotti/
 	arch = x86_64
@@ -19,11 +19,11 @@ pkgbase = lotti-bin
 	depends = gstreamer
 	depends = gst-plugins-base-libs
 	depends = ffmpeg
-	provides = lotti=1.1.133+4523
+	provides = lotti=1.1.134+4524
 	conflicts = lotti
-	source = lotti-1.1.133+4523-x86_64.AppImage::https://github.com/matthiasn/lotti/releases/download/1.1.133+4523/Lotti-1.1.133-x86_64.AppImage
+	source = lotti-1.1.134+4524-x86_64.AppImage::https://github.com/matthiasn/lotti/releases/download/1.1.134+4524/Lotti-1.1.134-x86_64.AppImage
 	source = lotti.sh
-	sha256sums = 49b4c520bd6c5c2ba57ca0de8a8fac1717e143396ec8a0931e58e2132b3c5d38
+	sha256sums = 8c24ccbb07bbe75bbdf143fa1ca646977655c486bc4ea596852b19f1b91bba5a
 	sha256sums = d7002fa1a9ae60749490e982fa8a4f4622f7381b02559f5b014df033c0773a3c
 
 pkgname = lotti-bin
