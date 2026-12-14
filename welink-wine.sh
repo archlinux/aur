@@ -21,9 +21,11 @@ PAYLOAD="${PKGDIR}/payload"
 DATA="${XDG_DATA_HOME:-${HOME}/.local/share}/welink-wine"
 export WINEPREFIX="${DATA}/prefix"
 export WINEARCH="win64"
-# winebth.sys=d：禁用 wine 蓝牙总线驱动。周围有大量 BLE 广播设备时 winebth 会无限往
-# system.reg 写入设备枚举项，几天内就能把 system.reg 撑到 2GB+，导致 wineserver 每次刷盘都 100% 占满单核并吃掉 900MB 内存。
-export WINEDLLOVERRIDES="mscoree=,mshtml=,winebth.sys=d"
+# 禁用 mscoree、mshtml 及 winebth.sys（Wine 蓝牙总线驱动）。注意 WINEDLLOVERRIDES
+# 必须用逗号在等号左侧合并，或用分号分隔不同规则；不能写 "a=,b=" 否则后续规则失效。
+# 周围有大量 BLE 广播设备时 winebth 会无限往 system.reg 写入设备枚举项，几天内就能撑到数 GB，
+# 导致 wineserver/winedevice 持续 100% 占满单核并吃掉数 GB 内存。
+export WINEDLLOVERRIDES="mscoree,mshtml,winebth.sys="
 export WINEDEBUG="${WINEDEBUG:-fixme-all}"
 
 APPDIR="${WINEPREFIX}/drive_c/Program Files/WeLink"
@@ -131,6 +133,7 @@ _sysreg="${WINEPREFIX}/system.reg"
 if [ -f "${_sysreg}" ] && [ "$(stat -c %s "${_sysreg}" 2>/dev/null || echo 0)" -gt 52428800 ]; then
     msg "检测到 system.reg 因蓝牙枚举异常膨胀，正在清理 ..."
     wineserver -k 2>/dev/null || true
+    wineserver -w 2>/dev/null || true
     python3 - "${_sysreg}" <<'EOF' || true
 import os, sys
 p = sys.argv[1]
@@ -139,7 +142,11 @@ with open(p, "rb") as fin, open(out, "wb") as fout:
     skip = False
     for line in fin:
         if line.startswith(b"["):
-            skip = b"\\WINEBTH\\" in line or line.startswith(b"[System\\ControlSet001\\Enum\\WINEBTH") or line.startswith(b"[System\\CurrentControlSet\\Enum\\WINEBTH")
+            skip = (
+                rb"\\WINEBTH\\" in line
+                or line.startswith(rb"[System\\ControlSet001\\Enum\\WINEBTH")
+                or line.startswith(rb"[System\\CurrentControlSet\\Enum\\WINEBTH")
+            )
         if not skip:
             fout.write(line)
 os.replace(out, p)
