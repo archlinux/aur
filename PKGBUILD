@@ -1,14 +1,14 @@
 # Maintainer: Chocobo1 <chocobo1 AT archlinux DOT net>
 
 pkgname=lame-svn
-pkgver=r6586
+pkgver=r7175
 pkgrel=1
 pkgdesc="A high quality MPEG Audio Layer III (MP3) encoder"
 arch=('i686' 'x86_64')
 url="https://lame.sourceforge.io/"
 license=('LGPL-2.0-or-later')
-depends=('glibc' 'mpg123' 'ncurses')
-makedepends=('subversion' 'nasm')
+depends=('glibc' lib{mpg123,ncursesw}.so)
+makedepends=('subversion' 'mpg123' 'ncurses')
 provides=("lame=$pkgver" 'libmp3lame.so')
 conflicts=('lame')
 options=('staticlibs')

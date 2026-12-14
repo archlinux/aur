@@ -1,17 +1,18 @@
 pkgbase = lame-svn
 	pkgdesc = A high quality MPEG Audio Layer III (MP3) encoder
-	pkgver = r6586
+	pkgver = r7175
 	pkgrel = 1
 	url = https://lame.sourceforge.io/
 	arch = i686
 	arch = x86_64
 	license = LGPL-2.0-or-later
 	makedepends = subversion
-	makedepends = nasm
+	makedepends = mpg123
+	makedepends = ncurses
 	depends = glibc
-	depends = mpg123
-	depends = ncurses
-	provides = lame=r6586
+	depends = libmpg123.so
+	depends = libncursesw.so
+	provides = lame=r7175
 	provides = libmp3lame.so
 	conflicts = lame
 	options = staticlibs
