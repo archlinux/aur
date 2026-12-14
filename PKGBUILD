@@ -1,7 +1,7 @@
 # Maintainer: Yigit Sever <yigit at yigitsever dot com>
 
 pkgname=vulnx
-pkgver=2.0.1
+pkgver=2.1.0
 pkgrel=1
 pkgdesc="Modern CLI for exploring vulnerability data with powerful search, filtering, and analysis capabilities"
 arch=('x86_64')
@@ -9,7 +9,7 @@ url="https://github.com/projectdiscovery/vulnx"
 license=('MIT')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('101dcbc93c412b1acfb4b8149660488f42d5c5e4d1b3ff1fd8be3f41c787a4dc')
+sha256sums=('10255d08ee85fec2eac021508734302648fbdf375152689356367947dc366ab1')
 
 prepare() {
 	cd "${pkgname}-${pkgver}"
