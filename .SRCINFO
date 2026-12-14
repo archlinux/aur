@@ -1,6 +1,6 @@
 pkgbase = nuclear-player
 	pkgdesc = Streaming music player that finds free music for you.
-	pkgver = 1.58.0
+	pkgver = 1.59.0
 	pkgrel = 1
 	url = https://nuclearplayer.com/
 	arch = any
@@ -10,6 +10,7 @@ pkgbase = nuclear-player
 	makedepends = rustup
 	makedepends = jq
 	makedepends = git
+	makedepends = imagemagick
 	makedepends = imagemagick
 	depends = webkit2gtk-4.1
 	depends = libsoup3
@@ -25,7 +26,7 @@ pkgbase = nuclear-player
 	options = !strip
 	options = !lto
 	options = !debug
-	source = nuclear-player-1.58.0.tar.gz::https://github.com/nukeop/nuclear/archive/refs/tags/player@1.58.0.tar.gz
-	sha256sums = c2ee8bcd7cd43c62e28974e25afc93e2dfd299b20563d05ef6f4379786d22f47
+	source = nuclear-player-1.59.0.tar.gz::https://github.com/nukeop/nuclear/archive/refs/tags/player@1.59.0.tar.gz
+	sha256sums = 37ad6c4fb877b32dd041d84ca5d224e4cc3294bc80f6dd063d772aab7ab91e97
 
 pkgname = nuclear-player

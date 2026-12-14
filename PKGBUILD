@@ -4,7 +4,7 @@ _appname=nuclear
 pkgname="${_appname}-player"
 _pkgname='Nuclear Player'
 _debname="com.${pkgname//-/}.Nuclear"
-pkgver=1.58.0
+pkgver=1.59.0
 _nodeversion=26
 pkgrel=1
 pkgdesc="Streaming music player that finds free music for you."
@@ -41,7 +41,7 @@ options=(
 	'!debug'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${_ghurl}/archive/refs/tags/player@${pkgver}.tar.gz")
-sha256sums=('c2ee8bcd7cd43c62e28974e25afc93e2dfd299b20563d05ef6f4379786d22f47')
+sha256sums=('37ad6c4fb877b32dd041d84ca5d224e4cc3294bc80f6dd063d772aab7ab91e97')
 _ensure_local_nvm() {
 	local NVM_DIR="${srcdir}/.nvm"
 	source /usr/share/nvm/init-nvm.sh || [[ $? != 1 ]]
@@ -49,10 +49,7 @@ _ensure_local_nvm() {
 	nvm use "${_nodeversion}"
 }
 _get_project_dir() {
-	local d
-	while IFS= read -r d; do
-		find "$d" -name "package.json" ! -path "*/node_modules/*" 2>/dev/null | grep -q . && { echo "$d"; return; }
-	done < <(find "${srcdir}" -maxdepth 1 -mindepth 1 -type d ! -name '.*')
+	printf '%s\n' "${srcdir}/${pkgname}-${pkgver}"
 }
 _get_app_dir() {
 	find "$(_get_project_dir)" -type d -path '*/src-tauri/target/release' \
@@ -96,14 +93,17 @@ _set_rust_build_env() {
 	export CARGO_PROFILE_RELEASE_STRIP=symbols
 	mkdir -p "${RUSTUP_HOME}" "${CARGO_HOME}"
 }
+makedepends+=('imagemagick')
 _generate_icons() {
-	local _src="$(_get_project_dir)/packages/player/src-tauri/icons/icon.png" _s _max _last=0 _sizes=()
-	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
-	for (( _s=16; _s<=_max; _s*=2 )); do
-		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }
-	done
-	for _s in "${_sizes[@]}"; do
-		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname}.png"
+	local _src="$(_get_project_dir)/packages/player/src-tauri/icons/icon.png" _max _size
+	local _dir="${pkgdir}/usr/share/icons/hicolor"
+	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
+	for _size in 16 24 32 48 64 96 128 256 512 1024; do
+		(( _size <= _max )) || continue
+		install -d "${_dir}/${_size}x${_size}/apps"
+		magick "$_src" -background none -filter Lanczos -resize "${_size}x${_size}^" \
+			-gravity center -extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 "${_dir}/${_size}x${_size}/apps/${pkgname}.png"
 	done
 }
 prepare() {
