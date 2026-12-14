@@ -9,9 +9,9 @@ pkgname=(
   'dotnet-targeting-pack-10.0-bin'
   'aspnet-targeting-pack-10.0-bin'
  )
-pkgver=10.0.15.sdk404
-_runtimever=10.0.15
-_sdkver=10.0.404
+pkgver=10.0.16.sdk405
+_runtimever=10.0.16
+_sdkver=10.0.405
 pkgrel=1
 arch=('x86_64' 'armv7h' 'aarch64')
 url='https://www.microsoft.com/net/core'
@@ -20,9 +20,9 @@ options=('staticlibs')
 source_armv7h=("https://builds.dotnet.microsoft.com/dotnet/Sdk/${_sdkver}/dotnet-sdk-${_sdkver}-linux-arm.tar.gz")
 source_aarch64=("https://builds.dotnet.microsoft.com/dotnet/Sdk/${_sdkver}/dotnet-sdk-${_sdkver}-linux-arm64.tar.gz")
 source_x86_64=("https://builds.dotnet.microsoft.com/dotnet/Sdk/${_sdkver}/dotnet-sdk-${_sdkver}-linux-x64.tar.gz")
-sha512sums_armv7h=('8842c932018ecd242a27128183a89f9729671c07fd3b5a0ea6a1149289abfd110572a5a488ebfa4da6b9b6212ba94dc085ac7c606dd4e7d504b8a4a6c54cf741')
-sha512sums_aarch64=('3533a3869da219cac45c567aadac3d8e96cdf1c6a04fe1c1d5fdeefea5d45af8424488f0144730d11b4a751f7ad546fb11e4c2b2725cd8401efee726711f8f11')
-sha512sums_x86_64=('577d0eb17fec33d029104c5c63a1ab0accc3e28776274abef2218dbac5af18d2109b5406d26b31d76f5c245215e3ba0926a94c20246c672c41847c9e1eb1dc50')
+sha512sums_armv7h=('9832bc375df4c395fdb5aa033eaa69fc24b365ffb9435aebf807e466ba60471e762bd3c34d0b3d7d2a67559926aa04c250e6db565fbee77c5920239006fa1a8d')
+sha512sums_aarch64=('edd11c67120c01ca567547f5eaf018fbff6dad7f3bf09b2528b81f4e52c99aec931be3a486552578b988937ef3fabf7a097e9d9fdc91473c79503ae3cee8d7bb')
+sha512sums_x86_64=('04194d97c08e371b9a91fa0617ad23dc6b228d3f7c776201c01af1433d569f95f3f30c88c6617c3bbc70f54eb8b4c4333a8b02bdb3ec80fb684dce54e2a37da5')
 
 package_dotnet-runtime-10.0-bin() {
   pkgdesc='The .NET Core runtime (binary)'
