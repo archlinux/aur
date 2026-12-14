@@ -1,6 +1,6 @@
 _pyname=pyexiv2
 pkgname=python-${_pyname}
-pkgver=2.15.5
+pkgver=2.16.1
 pkgrel=1
 pkgdesc="Read and write image metadata, including EXIF, IPTC, XMP, ICC Profile"
 arch=('x86_64')
@@ -11,7 +11,7 @@ makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel
 optdepends=()
 conflicts=('python-exiv2')
 source=("https://github.com/LeoHsiao1/pyexiv2/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('35b030ba0e7e65e788c4d37d11c93d3ef71911211bd9e6b0fa823b9a3935a6b3f823ea69e62f38a4a957127e1268e07d0c3925948900d07ed782213ac71a7b03')
+b2sums=('d5624a4c07c8d481e753639d030005d48238751a1a798e324337c1e2f72abe64f630ca626052e915c626a566ab4a6d080ed2fc3bfe0b3e6ca9b3616a54bb42e8')
 
 build() {
   cd "${_pyname}-${pkgver}/${_pyname}/lib"
