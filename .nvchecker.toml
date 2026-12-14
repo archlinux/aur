@@ -1,0 +1,4 @@
+['opengrep-git']
+source = "git"
+git = "https://github.com/opengrep/opengrep.git"
+use_commit = true
