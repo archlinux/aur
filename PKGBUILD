@@ -10,8 +10,8 @@
 # Contributor: Daniel Micay <danielmicay@gmail.com>
 
 pkgname=tengine
-pkgver=3.2.0
-_pkgver=3.2.0
+pkgver=3.2.1
+_pkgver=3.2.1
 pkgrel=1
 pkgdesc='A web server based on Nginx and has many advanced features, originated by Taobao.'
 arch=('x86_64')
@@ -60,7 +60,7 @@ source=(tengine-$pkgver.tar.gz::https://github.com/alibaba/tengine/archive/$_pkg
         service
         logrotate
        )
-sha256sums=('68598682ef062657501f9139105c80775b43262b84347a9389283a53c144bccf'
+sha256sums=('d1f28b54d1f8b75ea896594312143c79bb2adb95ff6eff5130ad9a9199920f8f'
             'c066d39d2e945b74756a2422415b086eb26a9ce34788820c86c7e3dc7c6245eb'
             'c9ff256ca07dc041922e24e47adec1996aeb590081dda70208f248a175304e93')
 
