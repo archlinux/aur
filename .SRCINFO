@@ -1,6 +1,6 @@
 pkgbase = devserial-bin
 	pkgdesc = Serial terminal with SQLite-buffered output and CLI, TUI, GUI, REST and MCP
-	pkgver = 0.2.20
+	pkgver = 0.2.21
 	pkgrel = 1
 	url = https://github.com/metaneutrons/devserial
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = devserial-bin
 	provides = devserial
 	conflicts = devserial
 	options = !strip
-	source_x86_64 = https://github.com/metaneutrons/devserial/releases/download/devserial-v0.2.20/devserial-0.2.20-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 30e2b3cb565a19e94627dcaea42490f37ddc813031f482d0150f5fe351102202
-	source_aarch64 = https://github.com/metaneutrons/devserial/releases/download/devserial-v0.2.20/devserial-0.2.20-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 69f58f09e5842ea62766be1b2a8c8dfc846914ba0127df5422865e78bbe8fff9
+	source_x86_64 = https://github.com/metaneutrons/devserial/releases/download/devserial-v0.2.21/devserial-0.2.21-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 1901f80c563c2cf5fb33c84cb8d5919cf35a039f2ce8eaf8d43306ac6fa1e67a
+	source_aarch64 = https://github.com/metaneutrons/devserial/releases/download/devserial-v0.2.21/devserial-0.2.21-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = b134ac4bae4388de7a448d476894ab80e1d7a7660ada81ff73bc07e9b5711569
 
 pkgname = devserial-bin
