@@ -1,6 +1,6 @@
 pkgbase = mediago-git
 	pkgdesc = Video online extraction tool streaming media download, video download,m3u8 download,Bilibili video download.视频在线提取工具,流媒体下载,视频下载,m3u8下载,B站视频下载.
-	pkgver = 3.5.0.r196.gc4a1cac
+	pkgver = 3.6.0_beta.2.r5.gd92bbc5
 	pkgrel = 1
 	url = https://downloader.caorushizi.cn/
 	arch = x86_64
@@ -19,13 +19,13 @@ pkgbase = mediago-git
 	depends = deno
 	depends = n-m3u8dl-re
 	depends = bbdown
-	provides = mediago=3.5.0
+	provides = mediago=3.6.0_beta.2
 	conflicts = mediago
 	source = mediago.git::git+https://github.com/caorushizi/mediago.git
 	source = mediago.js
 	source = mediago.sh
 	sha256sums = SKIP
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = mediago-git
