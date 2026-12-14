@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="LLM security testing framework for detecting prompt injection, jailbreaks, and adversarial attacks with 190+ probes and 28 providers"
 
-pkgver=0.15.0
+pkgver=0.16.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('d45f6887f0ec9b844e53c53f8252b6e7fdadb34f8b120dade9924f1ef6ef64a3')
-sha256sums_aarch64=('bc4c489654a3788b425716523662da7b2acf19756dd9a49a7065e5e3dd6ce6e2')
+sha256sums_x86_64=('735130cabd08f86977b915ece7e3dc2255bcf081dfca4490650dbf1ba18d5628')
+sha256sums_aarch64=('772c3119742188ae20bf9389d40e659d825d5d054e67e9341c2255118a106d84')
 
 
 package() {
