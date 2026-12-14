@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A turn-key terminal workspace built from tools you already trust"
 
-pkgver=0.14.2
+pkgver=0.14.4
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('d19d7f111a4ac7bd22cdde2ee55d34c4e53611faeab21f12bca61ada5cd4404c')
-sha256sums_aarch64=('68d6248c48c8ebf46824245699e775241764e9831195b4bed520e9b3c2de1bf1')
+sha256sums_x86_64=('6fff67ce82c4ab365bd84583cfda2547b202cac9b3524e630222d7f70435385a')
+sha256sums_aarch64=('80e6fae3f3cac4494f5d55daeb13d60abb92a1e427345ddd0b8c60e484f9cf37')
 
 
 package() {
