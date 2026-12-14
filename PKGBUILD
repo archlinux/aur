@@ -1,7 +1,7 @@
 # Maintainer: Fabien Michel <fabien.michel@hespul.org>
 _pkgname=wazo-desktop
 pkgname=${_pkgname}-appimage
-pkgver=1.20.0
+pkgver=1.22.0
 pkgrel=1
 pkgdesc="Wazo desktop client for wazo VOIP server"
 arch=('x86_64')
@@ -17,7 +17,7 @@ noextract=("${_appimage}")
 # Require !strip to avoid corrupt AppImage file
 # Require !debug to workaround bug making strip still occure.
 options=("!strip" "!debug")
-sha256sums=('71b3b8e2f356ad90b358296d32fc62bfbb128013c90e668c80192b051c8eefe8')
+sha256sums=('01099fc5d5ef12113c239d770cd4ec0a14b8b9c6fad71094418b873e737cd9bd')
 
 prepare() {
     # Make AppImage executable
