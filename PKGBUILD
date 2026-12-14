@@ -6,7 +6,7 @@
 #    curl "https://storage.yandexcloud.net/yandexcloud-yc/release/stable"
 
 pkgname=yandex-cloud-bin
-pkgver=0.187.0
+pkgver=1.52.0
 pkgrel=1
 pkgdesc='Yandex.Cloud CLI'
 arch=('x86_64')
@@ -14,7 +14,7 @@ url='https://cloud.yandex.ru/docs/cli/'
 license=('unknown')
 provides=('yandex-cloud')
 source=("yc-$pkgver::https://storage.yandexcloud.net/yandexcloud-yc/release/${pkgver}/linux/amd64/yc")
-sha256sums=('d1eb73238732fd54c1169a5b57c71ce1b4a2bae8a02bb7ca4e6c0ac4d0d17180')
+sha256sums=('3e177fb732d7978483014ccd456c0be7e3424c4075bc5cf9a6b327a796ae6f7e')
 
 prepare() {
     mkdir -p "${pkgname}-${pkgver}"
@@ -30,7 +30,6 @@ build() {
 
 package() {
     cd "${pkgname}-${pkgver}"
-    # install -Dm 644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     install -Dm755 "../yc-${pkgver}" "$pkgdir/usr/bin/yc"
     install -Dm644 yc "$pkgdir/usr/share/bash-completion/completions/yc"
     install -Dm644 yc.fish "$pkgdir/usr/share/fish/vendor_completions.d/yc.fish"
