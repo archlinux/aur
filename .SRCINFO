@@ -1,6 +1,6 @@
 pkgbase = finallyshell-git
 	pkgdesc = A source-available SSH client with a FinalShell-like layout, written in Go
-	pkgver = 0.5.0.r0.g9b57ee5
+	pkgver = 0.6.1.preview.7.r0.g30f3ebf
 	pkgrel = 1
 	url = https://github.com/TooonyChen/finallyshell
 	arch = x86_64
