@@ -1,7 +1,7 @@
 pkgbase = unsloth-rocm-git
 	pkgdesc = 2x faster LLM fine-tuning + Studio web UI (Unsloth full stack, ROCm python stack)
 	pkgver = 2026.12.8.r19258.g885697a
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/unslothai/unsloth
 	arch = any
 	license = AGPL-3.0-only

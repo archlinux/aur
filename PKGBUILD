@@ -20,7 +20,7 @@ pkgname=unsloth-rocm-git
 # bare 2026.12.8 as LOWER, so a plain switch would be rejected as a downgrade.
 pkgver=2026.12.8.r19258.g885697a
 _wheelver=2026.12.8
-pkgrel=2
+pkgrel=3
 pkgdesc='2x faster LLM fine-tuning + Studio web UI (Unsloth full stack, ROCm python stack)'
 arch=('any')
 url='https://github.com/unslothai/unsloth'
@@ -104,7 +104,7 @@ provides=("python-unsloth=$pkgver")
 conflicts=('python-unsloth')
 backup=('etc/unsloth-studio/env')
 source=(
-  "unsloth-$_wheelver-py3-none-any.whl::https://files.pythonhosted.org/packages/ce/9d/c713843711464f13af982df753fa76a35e16f3c310b3dbb0585f53702cd4/unsloth-$_wheelver-py3-none-any.whl"
+  "unsloth-$_wheelver-py3-none-any.whl::https://files.pythonhosted.org/packages/ce/9d/c713843711464f13af982df753fa76a35e16f3c310b3dbb0585f53702cd4/unsloth-2026.12.8-py3-none-any.whl"
   'unsloth-studio.service'
   'unsloth-studio.sysusers'
   'unsloth-studio.tmpfiles'
