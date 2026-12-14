@@ -7,7 +7,7 @@ _execname=al
 pkgname=${_appname}-bin
 pkgdesc="The Modern TUI IDE. The intuitive experience in your terminal."
 
-pkgver=1.0.9
+pkgver=1.1.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -35,11 +35,11 @@ source=("ASSETS-${pkgver}.zip::${_ghurl}/releases/download/${_gitversion}/${_app
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums=('c4cd2d728a3890b20eced436b9f9e9b44ee0c7f13c46abb89e3eb78211cc205f'
-            'e643033bfd6fdc487531bb988f4aa0d44709a2c1ffdf4bec8676f6107addc664'
+sha256sums=('8e2d2d200de52d8ba3b2b689c2a3df73014b4981ee8ab0271136fedee9bb8c1b'
+            '963f9ec87fa18574adf59bc4b97d72bcde96b2bd178ffc942eb2d456245eadf1'
             'c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('39903e1e6e4ff24a900df8a2618ce137930e4fd5535c7fb8d7c2e25b55be893e')
-sha256sums_aarch64=('388e8079638f6c98bcc428e7c4af7a33f473d357d1fcfc1ba9aaf5ad87a8154d')
+sha256sums_x86_64=('180fffd63946267f00988251c619f6e018f5944d7214c224b26324d3e9e84a83')
+sha256sums_aarch64=('3aa798a60e9c1b8ff33b85e7593cdc7c7d6e566986879af47a92bd90205c21aa')
 
 
 prepare() {
