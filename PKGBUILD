@@ -4,23 +4,17 @@
 
 _extname=event
 pkgname=php-${_extname}
-pkgver=3.2.0
+pkgver=4.0.2
 pkgrel=1
 pkgdesc='Provides interface to libevent library for PHP'
 arch=('x86_64')
 url="https://bitbucket.org/osmanov/pecl-${_extname}"
 license=('PHP-3.01')
-depends=('php>=5.4' 'libevent' 'openssl')
+depends=('php>=8.1' 'libevent' 'openssl')
 source=("${pkgname}-${pkgver}.tgz::https://pecl.php.net/get/${_extname}-${pkgver}.tgz")
-sha256sums=('fb3d4e3c9fdc79125274f2b46461492923edec6b489ed7077973f7e65f41dc1c')
+sha256sums=('7677258f5dc324752b310cd7c3c5f64baf36b49a89708247bfe0a3d3218b0069')
 
 prepare() {
-  if ! php -m | grep -q '^sockets$'; then
-    echo "Warning: The sockets extension is required by the ${_extname} extension."
-    echo "To enable it, edit /etc/php/php.ini using root privileges and ensure the following line is present and uncommented:"
-    echo "  extension=sockets"
-    exit 1
-  fi
   cd "${srcdir}/${_extname}-${pkgver}"
   phpize --clean
   phpize
@@ -31,18 +25,19 @@ prepare() {
     --with-event-pthreads \
     --enable-sockets \
     --enable-event-sockets
-  echo "extension=${_extname}.so" > ${_extname}.ini
+  printf 'extension=%s.so\n' "${_extname}" > "${_extname}.ini"
 }
 
 build() {
   cd "${srcdir}/${_extname}-${pkgver}"
-  make
+  # Pass Arch's linker hardening flags through the phpize-generated Makefile.
+  make LDFLAGS="${LDFLAGS}"
 }
 
 check() {
   cd "${srcdir}/${_extname}-${pkgver}"
-  echo "extension=/usr/lib/php/modules/sockets.so" > test.ini
-  TEST_PHP_ARGS="-q -n -c test.ini" make test
+  printf 'extension=%s/sockets.so\n' "$(php-config --extension-dir)" > test.ini
+  NO_INTERACTION=1 REPORT_EXIT_STATUS=1 TEST_PHP_ARGS='-q -n -c test.ini' make test
 }
 
 package() {
