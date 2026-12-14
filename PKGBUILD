@@ -1,9 +1,10 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 # Contributor: Raffaele Mancuso <raffaelemancuso532 at gmail dot com>
 pkgname=pdf4qt
-pkgver=1.7.1.0
+_pkgname=PDF4QT
+pkgver=1.7.2.0
 _clipper2ver=2.0.1
-pkgrel=2
+pkgrel=1
 pkgdesc="Open source PDF editor"
 arch=('x86_64')
 url="https://jakubmelka.github.io/"
@@ -41,25 +42,26 @@ source=(
 	"${pkgname}-${pkgver}.tar.gz::${_ghurl}/archive/refs/tags/v${pkgver}.tar.gz"
 	"clipper2-${_clipper2ver}.tar.gz::https://github.com/AngusJohnson/Clipper2/archive/refs/tags/Clipper2_${_clipper2ver}.tar.gz"
 )
-sha256sums=('382ce0bcae556775f4421ff83797a99fbfe15244360184f796739034bee9c5d0'
-			'2a3693aceab4aed3e39b743e038d87701acc53cf05ed7b2013aab3e0aec5287e')
+sha256sums=('db3d33c70a8e1e3eb8681014db4d3a32c1249fe300194d002dddbc156caf72f6'
+            '2a3693aceab4aed3e39b743e038d87701acc53cf05ed7b2013aab3e0aec5287e')
 _get_project_dir() {
-	local d
-	while IFS= read -r d; do
-		[ -f "$d/CMakeLists.txt" ] && { echo "$d"; return; }
-	done < <(find "${srcdir}" -maxdepth 2 -mindepth 1 -type d ! -name '.*' -not -path '*Clipper2*' 2>/dev/null)
+	printf '%s\n' "${srcdir}/${_pkgname}-${pkgver}"
 }
-_set_c_build_env() {
+_set_build_cache() {
 	export HOME="${srcdir}/.home"
-	export CCACHE_DIR="${HOME}/.ccache"
 	export XDG_CACHE_HOME="${HOME}/.cache"
 	export XDG_CONFIG_HOME="${HOME}/.config"
 	export XDG_DATA_HOME="${HOME}/.local/share"
 	export XDG_STATE_HOME="${HOME}/.local/state"
-	mkdir -p "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_DATA_HOME}" "${XDG_STATE_HOME}" "${CCACHE_DIR}"
+	mkdir -p "${HOME}" "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_DATA_HOME}" "${XDG_STATE_HOME}"
+}
+_set_c_build_env() {
+	_set_build_cache
+	export CCACHE_DIR="${HOME}/.ccache"
+	mkdir -p "${CCACHE_DIR}"
 }
 prepare() {
-	cd "$(_get_project_dir)"
+	cd "$(_get_project_dir)" || exit
 	_set_c_build_env
 	sed -i "s/OpenJPEG CONFIG REQUIRED/OpenJPEG REQUIRED/g" "$(_get_project_dir)/CMakeLists.txt"
 	sed -i "s/PDF4QT_PLUGINS_DIR \${PDF4QT_INSTALL_LIB_DIR}\/${pkgname}/PDF4QT_PLUGINS_DIR \/\${PDF4QT_INSTALL_LIB_DIR}\/${pkgname}/g" \
@@ -125,7 +127,7 @@ prepare() {
 		-DPDF4QT_LINUX=1
 }
 build() {
-	cd "$(_get_project_dir)"
+	cd "$(_get_project_dir)" || exit
 	_set_c_build_env
 	cmake --build "$(_get_project_dir)/build"
 }
