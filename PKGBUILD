@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=electerm-git
-pkgver=6.0.6.r0.gedf1ac9
+pkgver=6.5.8.r34.g40553c4
 _electronversion=44
 _nodeversion=24
 pkgrel=1
@@ -24,7 +24,6 @@ makedepends=(
 	'gendesk'
 	'python-setuptools'
 	'jq'
-	'imagemagick'
 )
 options=(
 	'!strip'
@@ -33,7 +32,7 @@ options=(
 	'!debug'
 )
 source=(
-	"${pkgname//-/.}::git+${_ghurl}.git"
+	"${pkgname%-git}.git::git+${_ghurl}.git"
 	"${pkgname%-git}.js"
 	"${pkgname%-git}.sh"
 )
@@ -41,10 +40,7 @@ sha256sums=('SKIP'
 			'4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b'
 			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
-	local d
-	while IFS= read -r d; do
-		find "$d" -name "package.json" ! -path "*/node_modules/*" 2>/dev/null | grep -q . && { echo "$d"; return; }
-	done < <(find "${srcdir}" -maxdepth 1 -mindepth 1 -type d ! -name '.*')
+	printf '%s\n' "${srcdir}/${pkgname%-git}.git"
 }
 pkgver() {
 	cd "$(_get_project_dir)" || return 1
@@ -63,20 +59,18 @@ _get_app_dir() {
 		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
 }
 _get_electron_version() {
-	local _v=$(find "$(_get_project_dir)" -name package.json ! -path '*/node_modules/*' -exec jq -r '.. | (.electron? // empty) | strings' {} + 2>/dev/null | sed 's/^[^0-9]*//' | grep -E '^[0-9]' | head -1 | sed 's/\..*//')
-	_v=${_v:-$(grep -hoE 'electron[@":][^0-9]*[0-9]+\.[0-9.]+' "$(_get_project_dir)"/*lock* 2>/dev/null | grep -oE '[0-9]+\.[0-9.]+' | head -1 | sed 's/\..*//')}
-	[[ "$_v" =~ ^[0-9] ]] || return 1
-	(( ${_v} == _electronversion )) && echo -e "\033[1;32mElectron version: ${_v}\033[0m" || echo -e "\033[1;31mElectron version: ${_v} (expected ${_electronversion})\033[0m"
+	_electronversion=$(jq -r '.. | (.electron? // empty) | strings' "$(_get_project_dir)/package.json" 2>/dev/null | sed 's/^[^0-9]*//' | grep -E '^[0-9]' | head -1 | sed 's/\..*//')
+	[[ "$_electronversion" =~ ^[0-9] ]] || return 1 ; echo -e "Electron version: \033[1;32m${_electronversion}\033[0m"
 }
 _delete_other_arch_files() {
-	local _archrem=$([[ "${CARCH}" == "aarch64" ]] && echo x64 || echo arm)
-	find "$(_get_app_dir)" -mindepth 1 -type d \
-		\( -name '*darwin*' -o -name '*android*' -o -name "*bsd*" -o -name "*musl*" -o -name "*loong*" -o -name "*riscv*" -o -name 'win32*' -o -name "*ia32*" -o -name "*${_archrem}*" \) \
-		-prune -exec rm -rf {} +
-	find "$(_get_app_dir)" -mindepth 1 -type f \
-		\( -name '*darwin*.node' -o -name '*android*.node' -o -name 'win32*.node' -o -name "*ia32*.node" -o -name "*${_archrem}*.node" \) \
-		-prune -exec rm -rf {} +
-	rm -rf "$(_get_app_dir)/resources/default_app.asar"
+	local r='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32' x;
+	[[ -d ${_app_dir}/resources ]] && a+=/resources
+	[[ ${CARCH:-} == aarch64 ]] && r+='|x64|amd64|x86_64' || r+='|arm64|aarch64|armv[67]l?'
+	x=".*/([^/]*[^[:alnum:]])?($r)([^[:alnum:]].*)?$"
+	find "${_app_dir}" -mindepth 1 -regextype posix-extended \
+		\( -ipath '*/assets/*' -o -ipath '*/icons/*' -o -ipath '*/locales/*' -o -ipath '*.appiconset*' -o -ipath '*.iconset*' \) -prune -o \
+		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "$x" \
+		-o \( -type f -iregex '.*/resources/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' \) \) -prune -exec rm -rf -- {} +
 }
 _set_electron_build_env() {
 	export ELECTRON_DIST="/usr/lib/electron${_electronversion}"
@@ -102,14 +96,17 @@ _set_npm_build_env() {
 	export npm_config_registry="${NPM_CONFIG_REGISTRY:-${npm_config_registry:-https://registry.npmjs.org}}"
 	mkdir -p "${npm_config_cache}" "${COREPACK_HOME}"
 }
+makedepends+=('imagemagick')
 _generate_icons() {
-	local _src="$(_get_project_dir)/node_modules/@${pkgname}/${pkgname}-resource/build-res/linux/1024x1024.png" _s _max _last=0 _sizes=()
-	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
-	for (( _s=16; _s<=_max; _s*=2 )); do
-		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }
-	done
-	for _s in "${_sizes[@]}"; do
-		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname%-git}.png"
+	local _src="$(_get_project_dir)/node_modules/@${pkgname}/${pkgname}-resource/build-res/linux/1024x1024.png" _s _max _size
+	local _dir="${pkgdir}/usr/share/icons/hicolor"
+	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
+	for _size in 16 24 32 48 64 96 128 256 512 1024; do
+		(( _size <= _max )) || continue
+		install -d "${_dir}/${_size}x${_size}/apps"
+		magick "$_src" -background none -filter Lanczos -resize "${_size}x${_size}^" \
+			-gravity center -extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 "${_dir}/${_size}x${_size}/apps/${pkgname%-git}.png"
 	done
 }
 prepare() {
@@ -145,12 +142,14 @@ build() {
 	npm run compile
 	npm run prepare-file
 	WORKFLOW_NAME=linux-pkgbuild npm exec -c "electron-builder --linux dir -c.electronDist=${ELECTRON_DIST} --config src/build/electron-builder.json"
+	_app_dir="$(_get_app_dir)"
 	_delete_other_arch_files
 }
 package() {
+	_app_dir="$(_get_app_dir)"
 	install -Dm755 "${srcdir}/${pkgname%-git}.sh" "${pkgdir}/usr/bin/${pkgname%-git}"
 	install -Dm644 "${srcdir}/${pkgname%-git}.js" -t "${pkgdir}/usr/lib/${pkgname%-git}"
-	cp -a "$(_get_app_dir)/resources/." "${pkgdir}/usr/lib/${pkgname%-git}/"
+	cp -a "${_app_dir}/resources/." "${pkgdir}/usr/lib/${pkgname%-git}/"
 	_generate_icons
 	install -Dm644 "$(_get_project_dir)/${pkgname%-git}.desktop" -t "${pkgdir}/usr/share/applications"
 	install -Dm644 "$(_get_project_dir)/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
