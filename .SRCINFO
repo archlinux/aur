@@ -1,6 +1,6 @@
 pkgbase = r2modman
 	pkgdesc = A simple and easy to use mod manager for several games using Thunderstore.
-	pkgver = 3.2.21
+	pkgver = 3.2.22
 	pkgrel = 1
 	url = https://github.com/ebkr/r2modmanPlus
 	arch = any
@@ -9,9 +9,9 @@ pkgbase = r2modman
 	makedepends = node-gyp
 	makedepends = python
 	depends = electron38
-	source = r2modmanPlus-3.2.21.tar.gz::https://github.com/ebkr/r2modmanPlus/archive/refs/tags/v3.2.21.tar.gz
+	source = r2modmanPlus-3.2.22.tar.gz::https://github.com/ebkr/r2modmanPlus/archive/refs/tags/v3.2.22.tar.gz
 	source = r2modman.desktop
-	sha256sums = 5c67363c2f0559f088b8407849f4f3b6d5844b5cc50458b379a135f85f58ed8a
+	sha256sums = 776953343b636b6dcd0d45c28ad9016e6e419eb59d2ef0716adc49a7053d863a
 	sha256sums = 6cd96385f1ad7bf6fec0f9a70b429305e6f20153528e415d3c943ff19a45fd0f
 
 pkgname = r2modman
