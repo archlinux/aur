@@ -1,11 +1,10 @@
 pkgbase = antifennel
 	pkgdesc = Turn Lua code into Fennel code
 	pkgver = 0.3.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://git.sr.ht/~technomancy/antifennel
 	arch = any
 	license = MIT
-	makedepends = make
 	makedepends = pandoc
 	depends = luajit
 	conflicts = antifennel-lua55
