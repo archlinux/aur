@@ -11,6 +11,7 @@ license=('Apache-2.0 WITH LLVM-exception')
 
 depends=(gcc-ada)
 makedepends=(gprbuild)
+checkdepends=(python-e3-testsuite)
 
 source=(https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/adasat-src.tar.gz)
 sha256sums=(f9576c214c980680dc4ef13375b464679679e0de5e3d9770b8e0c2f32d84576f)
@@ -43,6 +44,21 @@ build()
         gprbuild -P adasat.gpr -p -j0 --relocate-build-tree=. -XLIBRARY_TYPE=$_kind -XBUILD_MODE=prod \
                  -cargs $_ada_flags -largs $LDFLAGS -gargs
     done
+}
+
+
+check()
+{
+    cd $srcdir/adasat-27.0w-20260324-1629D-src
+
+    # Each test builds a program that 'with's adasat, without build()'s flags. Run them against a temporary install,
+    # so that they can't recompile the library in the build tree.
+    #
+    rm -rf "$srcdir/check-prefix"
+    BUILD_MODE=prod INSTALL_DIR="$srcdir/check-prefix/usr" make install
+
+    GPR_PROJECT_PATH="$srcdir/check-prefix/usr/share/gpr" LIBRARY_TYPE=static \
+    python testsuite/testsuite.py --show-error-output
 }
 
 
