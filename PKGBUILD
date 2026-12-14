@@ -2,7 +2,7 @@
 # Maintainer: Karan Sharma <hello@mrkaran.dev>
 
 pkgname='nomctx-bin'
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Faster way to switch between clusters and namespaces in nomad'
 url='https://github.com/mr-karan/nomctx'
@@ -12,10 +12,10 @@ provides=('nomctx')
 conflicts=('nomctx')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/mr-karan/nomctx/releases/download/v${pkgver}/nomctx_Linux_arm64.tar.gz")
-sha256sums_aarch64=('787697982517b526ec41b3ad9177c4a144e41f2335f4b152340b6295447a0b16')
+sha256sums_aarch64=('73a58caa1507b9e908f2619520544901c4dbbcd57b1bacec466f7f06c95943b9')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/mr-karan/nomctx/releases/download/v${pkgver}/nomctx_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('ff01c7f0d2c26f64f40dcde11de3ac761b9aa897cc21269c82e3144c7e4121fa')
+sha256sums_x86_64=('23cee80534934eb572a2d9a519a0a73297ddcb2fa20f7bbc804fdd11e7b9f5a5')
 
 package() {
   # bin
