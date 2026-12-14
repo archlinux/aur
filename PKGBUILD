@@ -1,33 +1,58 @@
 # Maintainer:  Vitalii Kuzhdin <vitaliikuzhdin@gmail.com>
 
 pkgname="cxcli"
-pkgver=1.239.0
+pkgver=1.240.1
 pkgrel=1
 pkgdesc="The missing CLI for your Dialogflow CX projects"
-arch=('aarch64' 'armv7h' 'i686' 'x86_64')
+arch=(
+  'aarch64'
+  'armv7h'
+  'i686'
+  'x86_64'
+)
 url="https://cxcli.xavidop.me"
 _url="https://github.com/xavidop/dialogflow-cx-cli"
-license=('Apache-2.0')
-depends=('glibc')
-makedepends=('go')
-provides=('dialogflow-cx-cli')
-conflicts=('dialogflow-cx-cli')
-_pkgsrc="dialogflow-cx-cli-${pkgver}"
-source=("${_pkgsrc}.tar.gz::${_url}/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('8ca64a8b0ab06700b6954d4e244d01c554216c4849195a5a9bed8a435138ea4abf5c6231e9104cdaddf30985732373a343d7df0b48a409b53a17d9e7071a1f89')
+license=(
+  'Apache-2.0'
+)
+depends=(
+  'glibc'
+)
+makedepends=(
+  'go'
+)
+provides=(
+  'dialogflow-cx-cli'
+)
+conflicts=(
+  'dialogflow-cx-cli'
+)
+_pkgsrc="${_url##*/}-${pkgver}"
+source=(
+  "${_url}/archive/refs/tags/v${pkgver}/${_pkgsrc}.tar.gz"
+)
+b2sums=('9167b54b6df867cea031325f56a2373482942b692ef8b8f80eb1af628a1ce47e9149c2deffd0c4d6966a3b564b280c1e995fc35a1582ccf1a100a5bc79e43aee')
 
 prepare() {
+  export GOMODCACHE="${srcdir}/go-mod-cache"
+
   cd "${srcdir}/${_pkgsrc}"
-  mkdir -p "build" "completions" "manpages"
+  go mod download -modcacherw -x
+  # go mod verify
+
+  mkdir -p "completions" "manpages"
 }
 
 build() {
-  cd "${srcdir}/${_pkgsrc}"
   export CGO_CPPFLAGS="${CPPFLAGS}"
   export CGO_CFLAGS="${CFLAGS}"
   export CGO_CXXFLAGS="${CXXFLAGS}"
   export CGO_LDFLAGS="${LDFLAGS}"
+  export GOCACHE="${srcdir}/go-cache"
+  export GOMODCACHE="${srcdir}/go-mod-cache"
   export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
+
+  cd "${srcdir}/${_pkgsrc}"
   go build -v -o "build/${pkgname}" .
 
   # ./"scripts/manpages.sh"
@@ -54,6 +79,6 @@ package() {
   cd "completions"
   install -vDm644 "${pkgname}.bash"       "${pkgdir}/usr/share/bash-completion/completions/${pkgname}"
   install -vDm644 "${pkgname}.fish"       "${pkgdir}/usr/share/fish/vendor_completions.d/${pkgname}.fish"
-  install -vDm644 "${pkgname}.zsh"        "${pkgdir}/usr/share/zsh/site-functions/_${pkgname}"
   install -vDm644 "${pkgname}.powershell" "${pkgdir}/usr/share/powershell/Completions/${pkgname}.ps1"
+  install -vDm644 "${pkgname}.zsh"        "${pkgdir}/usr/share/zsh/site-functions/_${pkgname}"
 }
