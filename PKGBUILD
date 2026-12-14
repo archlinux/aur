@@ -87,7 +87,7 @@ pkgver()
 {
   cd "${srcdir}/${_gitname}"
   git describe --tags --long | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
-  #printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)
+  #printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
 #
@@ -143,7 +143,8 @@ build()
   #WX_CONFIG="/usr/bin/wx-config"
   #WX_CONFIG="wx-config"
   #WX_CONFIG="wx-config-3.3.4"
-  WX_CONFIG=$(command -v wx-config-3.3.4 wx-config-3.3.3 wx-config-3.3.2 wx-config-3.3.1 wx-config-3.3.0 wx-config-3.3 wx-config-3.2 wx-config | head -1);
+  #WX_CONFIG="wx-config-3.4.0"
+  WX_CONFIG=$(command -v wx-config-3.4.0 wx-config-3.3.4 wx-config-3.3.3 wx-config-3.3.2 wx-config-3.3.1 wx-config-3.3.0 wx-config-3.3 wx-config-3.2 wx-config | head -1);
 
   echo;
   echo "WX_CONFIG: ${WX_CONFIG}";
