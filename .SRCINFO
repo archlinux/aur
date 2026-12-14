@@ -1,6 +1,6 @@
 pkgbase = terrio-bin
 	pkgdesc = Pure-Rust geospatial raster and vector data I/O: the terrio command (prebuilt)
-	pkgver = 0.13.1
+	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://terrio.dev
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = terrio-bin
 	license = MPL-2.0
 	provides = terrio
 	conflicts = terrio
-	source_x86_64 = https://github.com/opengeos/terrio/releases/download/v0.13.1/terrio-cli-v0.13.1-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 6fc497d5f8d66edb7a0fb3b350b66edc0816c732be63021d83e127d1651a031e
-	source_aarch64 = https://github.com/opengeos/terrio/releases/download/v0.13.1/terrio-cli-v0.13.1-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = 8abe38b569d1311c95d73f240197db8f281934c0da9ea05503f45b629c690088
+	source_x86_64 = https://github.com/opengeos/terrio/releases/download/v0.14.0/terrio-cli-v0.14.0-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 5b746372fd7b90c7bade763701be61628951416dc88efc2140fec54db6758307
+	source_aarch64 = https://github.com/opengeos/terrio/releases/download/v0.14.0/terrio-cli-v0.14.0-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 2922ac82f454eea78565c4e85eeee5a9a25bb93c8d042e7c8260821f526a7c3e
 
 pkgname = terrio-bin

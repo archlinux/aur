@@ -1,6 +1,6 @@
 # Maintainer: Qiusheng Wu <giswqs at gmail dot com>
 pkgname=terrio-bin
-pkgver=0.13.1
+pkgver=0.14.0
 pkgrel=1
 pkgdesc="Pure-Rust geospatial raster and vector data I/O: the terrio command (prebuilt)"
 arch=('x86_64' 'aarch64')
@@ -10,8 +10,8 @@ provides=('terrio')
 conflicts=('terrio')
 source_x86_64=("https://github.com/opengeos/terrio/releases/download/v${pkgver}/terrio-cli-v${pkgver}-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("https://github.com/opengeos/terrio/releases/download/v${pkgver}/terrio-cli-v${pkgver}-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('6fc497d5f8d66edb7a0fb3b350b66edc0816c732be63021d83e127d1651a031e')
-sha256sums_aarch64=('8abe38b569d1311c95d73f240197db8f281934c0da9ea05503f45b629c690088')
+sha256sums_x86_64=('5b746372fd7b90c7bade763701be61628951416dc88efc2140fec54db6758307')
+sha256sums_aarch64=('2922ac82f454eea78565c4e85eeee5a9a25bb93c8d042e7c8260821f526a7c3e')
 
 package() {
   cd "terrio-cli-v${pkgver}-${CARCH}-unknown-linux-musl"
