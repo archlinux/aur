@@ -1,15 +1,18 @@
 # Maintainer: goatty-dev <https://github.com/goatty-dev/goatty>
 #
-# The AUR package goatty-bin, built from the release archive. release.yml
-# fills in _ver, pkgver and sha256sums (scripts/aur-pkgbuild.sh), tests it, and
-# pushes it to ssh://aur@aur.archlinux.org/goatty-bin.git on every stable
-# release. Don't edit the copy on the AUR; change this file.
+# The AUR packages goatty-bin (stable releases) and goatty-prerelease-bin
+# (every release, pre-releases included), built from the release archive.
+# release.yml fills in pkgname, _ver, pkgver and sha256sums
+# (scripts/aur-pkgbuild.sh), tests them, and pushes them to
+# ssh://aur@aur.archlinux.org/<pkgname>.git. Don't edit the copies on the AUR;
+# change this file.
 pkgname=goatty-bin
 _pkgname=goatty
 # The release version. pkgver is the same, except that pacman doesn't allow
-# '-' in it, so a pre-release that release.yml tests (0.4.4-rc.1) becomes 0.4.4_rc.1.
-_ver=0.4.4
-pkgver=0.4.4
+# '-' in it, so a pre-release (0.4.4-rc.1) becomes 0.4.4rc.1, which pacman
+# sorts before 0.4.4.
+_ver=0.4.5
+pkgver=0.4.5
 pkgrel=1
 pkgdesc='GPU-rendered terminal with persistent sessions'
 arch=('x86_64')
@@ -33,7 +36,7 @@ conflicts=("$_pkgname")
 # Already stripped (the dist profile); the remote goattyds (static Linux, signed macOS) must stay as built.
 options=('!strip' '!debug')
 source=("https://github.com/goatty-dev/goatty/releases/download/v$_ver/$_pkgname-$_ver-x86_64-linux.tar.gz")
-sha256sums=('ca5d5413d49d1a60807cf956bf670bf1a16924a73b36cefc53458d877ae1bbe4')
+sha256sums=('d778b861fc423145a2c605b77cceb9e01f199b810b34bd7d26d11263b829283c')
 
 package() {
     cd "$_pkgname-$_ver-x86_64-linux"
