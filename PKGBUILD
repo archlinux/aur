@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=nmem-cli
-pkgver=0.10.136
+pkgver=0.10.137
 pkgrel=1
 pkgdesc="CLI and TUI for Nowledge Mem - AI memory management"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ _wheel_aarch64="nmem_cli-${pkgver}-py3-none-manylinux2014_aarch64.manylinux_2_17
 source_x86_64=("${_wheel_x86_64}::https://files.pythonhosted.org/packages/py3/n/nmem-cli/${_wheel_x86_64}")
 source_aarch64=("${_wheel_aarch64}::https://files.pythonhosted.org/packages/py3/n/nmem-cli/${_wheel_aarch64}")
 noextract=("${_wheel_x86_64}" "${_wheel_aarch64}")
-sha256sums_x86_64=('98308734439dbf00e040527e316faa70c430a01955e0bf8fc94f1253ae34a628')
-sha256sums_aarch64=('e112b0f447f53c5a6441254a740fafaf4ac9fbad104608ab549d090a078bb3c4')
+sha256sums_x86_64=('b3a3b5b68c5319efe0dbf6928636c43ba355dc22c60237d237db76dc68752591')
+sha256sums_aarch64=('6757a5611de5c3fad250b37ff817c325d91ba558ff94772f01f75c22a25c00a1')
 
 package() {
   local wheel_var="_wheel_${CARCH}"
