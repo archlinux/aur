@@ -3,7 +3,7 @@
 pkgname="deepskystacker-bin"
 pkgdesc="A tool for astrophotographers that simplifies all the pre-processing steps of deep sky pictures."
 pkgrel=1
-pkgver=6.2.2
+pkgver=6.3.0
 
 url="https://github.com/deepskystacker/DSS"
 arch=('x86_64')
