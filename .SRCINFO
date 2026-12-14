@@ -1,6 +1,6 @@
 pkgbase = async-profiler
 	pkgdesc = Sampling CPU and HEAP profiler for Java featuring AsyncGetCallTrace + perf_events
-	pkgver = 4.4
+	pkgver = 4.6
 	pkgrel = 1
 	url = https://github.com/async-profiler/async-profiler
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = async-profiler
 	license = Apache
 	depends = java-environment
 	provides = async-profiler
-	source = async-profiler-4.4.tar.gz::https://github.com/async-profiler/async-profiler/archive/refs/tags/v4.4.tar.gz
-	sha256sums = 888483f6fc482b32dfc76dc9ecb254dc954c1e5c893de325a895b41e2f9bbbf6
+	source = async-profiler-4.6.tar.gz::https://github.com/async-profiler/async-profiler/archive/refs/tags/v4.6.tar.gz
+	sha256sums = f1c8d0a1afac4330d1b4d1bc911874516bc06109d1f5c87d2ff699d9ef4b39cb
 
 pkgname = async-profiler
