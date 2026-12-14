@@ -1,7 +1,7 @@
 # Maintainer: Aki-nyan <aur@catgirl.link>
 
 pkgname=icestorm-nightly
-pkgver=20261213_v1.1_21_g0aaef0e
+pkgver=20261214_v1.2_2_g3e2956f
 pkgrel=1
 epoch=1
 pkgdesc="Lattice iCE40 FPGAs Bitstream Documentation"
@@ -17,7 +17,7 @@ provides=("icestorm")
 conflicts=("icestorm-git")
 replaces=()
 source=(
-	"icestorm::git+https://github.com/YosysHQ/icestorm.git#commit=0aaef0e"
+	"icestorm::git+https://github.com/YosysHQ/icestorm.git#commit=3e2956f"
 )
 sha256sums=(
 	"SKIP"
