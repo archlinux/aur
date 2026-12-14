@@ -1,6 +1,6 @@
 pkgbase = pcem-git
 	pkgdesc = Emulator for various IBM PC computers and clones - development version
-	pkgver = 17.r250.gfbf5ece3
+	pkgver = 18.rc1.r21.gaba65f98
 	pkgrel = 1
 	url = http://pcem-emulator.co.uk/
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = pcem-git
 	depends = alsa-lib
 	depends = libpcap
 	depends = libslirp
-	provides = pcem=17.r250.gfbf5ece3
+	provides = pcem=18.rc1.r21.gaba65f98
 	conflicts = pcem
 	source = git+https://github.com/sarah-walker-pcem/pcem.git
 	source = pcem.desktop
