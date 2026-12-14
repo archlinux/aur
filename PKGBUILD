@@ -1,16 +1,16 @@
 # Maintainer: Glax its@glax.dev
 pkgname=eyetrackvr-bin
-pkgver=b0.3.0_10
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Free and Affordable, Virtual Reality Eye Tracking Platform."
 arch=('x86_64')
 url="https://github.com/EyeTrackVR/EyeTrackVR"
 license=('LicenseRef-Babble Software Distribution License 1.0')
 depends=('eigen' 'python')
-_releaseStr="0.3.0-BETA-10"
+_releaseStr="0.3.0"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/EyeTrackApp-${_releaseStr}/EyeTrackVR-${_releaseStr}-linux-x86_64.tar.gz"
 "EyeTrackVR.desktop")
-sha256sums=("ad512aad84049b36c2dd9d4924788da2c76028b2147c750206ffa2cf987c151c"
+sha256sums=("ae2d0d9f00274a1712001977c45e3030e3923ef22b784c13b043546052018293"
 "0d7be87d7e53b71b04680c733dfe05b712a18c13a94d724b8eeeeaa1e86b8aa5")
 provides=("eyetrackvr" "etvr")
 conflicts=("eyetrackvr")
