@@ -5,18 +5,18 @@
 pkgname=libfprint-tod
 _pkgdirname=libfprint
 pkgver=1.95.2+tod1
-pkgrel=1
+pkgrel=2
 pkgdesc="Library for fingerprint readers - TOD version"
 url="https://fprint.freedesktop.org/"
 arch=(x86_64)
 license=(LGPL-2.1-or-later)
 depends=(
-  gcc-libs
+  libgcc
   glib2
   glibc
   libgudev
   libgusb
-  nss
+  openssl
   pixman
 )
 makedepends=(
