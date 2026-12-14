@@ -2,7 +2,7 @@
 # Builds viewfinder from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-viewfinder
 _app=viewfinder
-pkgver=0.5.2
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Screenshots and screen recordings for Hyprland: select an area, mark it up or trim the video"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 optdepends=('hyprland: window rules, window picking and the fullscreen overlay')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('06e7ead4b7ea82ffdd0a7ebbee9e02cdff2a8f4678f3d83079f7f070a4b7a213')
+sha256sums=('a876f30bd82e48697fd40904c37e7ad83b5603b5d54b6520f8b145b35c325e36')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
@@ -37,7 +37,6 @@ package() {
   cd "soroi-desktop-$_app-v$pkgver"
   install -Dm755 target/release/viewfinder "$pkgdir/usr/bin/viewfinder"
   install -Dm644 apps/viewfinder/assets/viewfinder.desktop "$pkgdir/usr/share/applications/viewfinder.desktop"
-  install -Dm644 apps/viewfinder/assets/viewfinder.shortcuts "$pkgdir/usr/share/beacon/shortcuts/viewfinder.shortcuts"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "apps/viewfinder/assets/icons/viewfinder-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/viewfinder.png"
   done
