@@ -6,6 +6,7 @@ pkgbase = gnatformat
 	url = https://github.com/AdaCore/gnatformat
 	arch = x86_64
 	license = Apache-2.0 WITH LLVM-exception
+	checkdepends = python-e3-testsuite
 	makedepends = gprbuild
 	depends = gcc-ada
 	depends = libadalang
