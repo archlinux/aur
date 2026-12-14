@@ -1,6 +1,6 @@
 pkgbase = bdiff-bin
 	pkgdesc = Drop-in diff that writes and applies unified patches, in safe Blood
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://blood-lang.org/bdiff
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = bdiff-bin
 	conflicts = bdiff
 	options = !debug
 	options = !strip
-	source_x86_64 = bdiff-0.2.1-linux-x64-baseline.tar.gz::https://anoma.ly/release/bdiff/files/ac917546d88a8a05d84e72547a35b58ca2c4e5f31ccd71341152534d19b77e48/bdiff-0.2.1-linux-x64-baseline.tar.gz
-	sha256sums_x86_64 = ac917546d88a8a05d84e72547a35b58ca2c4e5f31ccd71341152534d19b77e48
-	source_aarch64 = bdiff-0.2.1-linux-arm64.tar.gz::https://anoma.ly/release/bdiff/files/0f82d9c986bb320aaf5fa9804b960969626a0e26e63957a2b3e39dcb51abd0d2/bdiff-0.2.1-linux-arm64.tar.gz
-	sha256sums_aarch64 = 0f82d9c986bb320aaf5fa9804b960969626a0e26e63957a2b3e39dcb51abd0d2
+	source_x86_64 = bdiff-0.2.2-linux-x64-baseline.tar.gz::https://anoma.ly/release/bdiff/files/68c2ec8e8dd593e749b5639cdf010853b60a3c11fc1380a20a5df7c6bc879da4/bdiff-0.2.2-linux-x64-baseline.tar.gz
+	sha256sums_x86_64 = 68c2ec8e8dd593e749b5639cdf010853b60a3c11fc1380a20a5df7c6bc879da4
+	source_aarch64 = bdiff-0.2.2-linux-arm64.tar.gz::https://anoma.ly/release/bdiff/files/2b9e5dc46653bd660e4d96f2da485e1c5947f9b0bddb1790e6939a2c491b327d/bdiff-0.2.2-linux-arm64.tar.gz
+	sha256sums_aarch64 = 2b9e5dc46653bd660e4d96f2da485e1c5947f9b0bddb1790e6939a2c491b327d
 
 pkgname = bdiff-bin
