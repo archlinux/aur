@@ -5,8 +5,9 @@
 # reads the local GPU architecture and pulls the matching bundle, so the
 # package follows whatever card the machine has instead of hardcoding a
 # target. Detection order: GFX_ARCH env > amdgpu-arch > ./.gfx-arch (local
-# override file, not shipped: devtools' chroot hides the GPU from the build
-# user, so chroot builders drop their arch there) > KFD sysfs topology. The
+# override file, not shipped: only for builders whose chroot cannot see the
+# GPU, e.g. without the aur-x86_64-gfx90a-gpu wrapper's device binds) > KFD
+# sysfs topology. The
 # bundle is self-contained: it ships its own rocblas/hsa/hipblaslt libraries
 # next to the binaries and runs with RUNPATH=$ORIGIN, so it does not use the
 # system ROCm runtime.
@@ -17,7 +18,15 @@
 pkgname=unsloth-llama.cpp-rocm-bin
 pkgver=b13171.mix.fb9792b
 _commit='b13171-mix-fb9792b'
-pkgrel=2
+pkgrel=5
+# namcap sources the PKGBUILD under `bash -r`, where exec'ing by path, PATH
+# lookups and redirections are unavailable; skip detection there so it can
+# still lint the metadata. Real makepkg (host and chroot) is unrestricted.
+_restricted=''
+case "$-" in
+  *r*) _restricted=1 ;;
+esac
+if [ -z "$_restricted" ]; then
 : "${ROCM_PATH:=/opt/rocm}"
 _amdgpu_arch="$ROCM_PATH/llvm/bin/amdgpu-arch"
 [ -x "$_amdgpu_arch" ] || _amdgpu_arch=amdgpu-arch
@@ -58,6 +67,9 @@ case "$_gfx" in
     echo "       set GFX_ARCH to one of them to override detection" >&2
     exit 1 ;;
 esac
+else
+_gfx=''
+fi
 pkgdesc="Unsloth's llama.cpp fork, upstream prebuilt ROCm bundle for the build host's GPU (self-contained runtime) - llama-server, quantize"
 arch=('x86_64')
 url='https://github.com/unslothai/llama.cpp'

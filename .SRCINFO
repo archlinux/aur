@@ -1,7 +1,7 @@
 pkgbase = unsloth-llama.cpp-rocm-bin
 	pkgdesc = Unsloth's llama.cpp fork, upstream prebuilt ROCm bundle for the build host's GPU (self-contained runtime) - llama-server, quantize
 	pkgver = b13171.mix.fb9792b
-	pkgrel = 2
+	pkgrel = 5
 	url = https://github.com/unslothai/llama.cpp
 	arch = x86_64
 	license = MIT
