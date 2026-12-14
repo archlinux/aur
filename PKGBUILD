@@ -1,7 +1,7 @@
 # Maintainer: WillyJL <me@willyjl.dev>
 
 pkgname=sublay
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 # The Python binding of transcribe.cpp and its native library with the Vulkan backend, from PyPI:
 # Arch has neither, and the AUR only the C library, whose version the binding must match.
@@ -49,7 +49,7 @@ source=(
   "https://files.pythonhosted.org/packages/3a/05/92dc97bdb90e53bbd6c9fca180e75039190a159e0ad2b3224e86339d9cc6/${_tcwheels[1]}"
 )
 noextract=("${_tcwheels[@]}")
-sha256sums=('b60d4b891d85d70dc013cb9435f1366578c6e510bae8163dffde84ba5cefa5da'
+sha256sums=('02961d974c375c30b3b3bef49954cb4efcd1232dbe5ee0f8b88714ddb01bd42e'
             'd3402e52b15f21df19434b2114a3b7453371c88c00b7ae758da6a4574c58f9b0'
             'fbbf5c914ab5ac064ea0c2b2ea68b237b6631720e33b0ee8a864f01c93096c21')
 
