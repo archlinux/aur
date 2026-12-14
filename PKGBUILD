@@ -73,7 +73,7 @@ fi
 
 pkgbase=linux-xanmod-rt
 _major=6.18
-pkgver=${_major}.65
+pkgver=${_major}.68
 _branch=6.x
 _rt=
 xanmod=1
@@ -125,7 +125,7 @@ done
 
 sha256sums=('9106a4605da9e31ff17659d958782b815f9591ab308d03b0ee21aad6c7dced4b'
             'SKIP'
-            '2f53ec65f37f34f59cd35e16f06143f009eaf56ffab276d43b5d916380de55fd'
+            'd5b22d89fc75a7ad956c149186f9f67efa8916e3353fde0d016b3ae9e773c574'
             'f4acc1760990c54348a029315d1505ccb7c7270cd70a9aeb728bffcced51e767')
 
 export KBUILD_BUILD_HOST=${KBUILD_BUILD_HOST:-archlinux}
