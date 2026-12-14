@@ -1,6 +1,6 @@
 # Maintainer: Qiusheng Wu <giswqs at gmail dot com>
 pkgname=terrio
-pkgver=0.13.1
+pkgver=0.14.0
 pkgrel=1
 pkgdesc="Pure-Rust geospatial raster and vector data I/O: the terrio command"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ makedepends=('cargo')
 options=('!lto')
 conflicts=('terrio-bin')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/opengeos/terrio/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f8e72c05c9faad8f7fca1ab8bd5f38bec83fd661e2e9304ca6902aa30e82de8d')
+sha256sums=('1f1274893b6df8746398c960e1ab1e4fd5fc68dc0771261f500f72cd43527bbc')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
