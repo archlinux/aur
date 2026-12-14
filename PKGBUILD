@@ -7,7 +7,7 @@
 # Test if login works: https://iamapps.belgium.be/tma/
 
 pkgname=eid-mw
-pkgver=5.2.2
+pkgver=6.0.0
 #_pkgverlong=5.1.20.1.gb3056f4d
 pkgrel=1
 pkgdesc="The Belgian e-ID (electronic identity card) viewer and Firefox extension"
@@ -26,7 +26,7 @@ source=(
     "https://dist.eid.belgium.be/continuous/sources/$pkgname-$pkgver-v${pkgver}.tar.gz"
     "https://dist.eid.belgium.be/continuous/sources/$pkgname-$pkgver-v${pkgver}.tar.gz.asc"
 )
-sha256sums=('a3eceea669fddb2d7177fa9697d384e9562be2175165d5f2f26273f8d3d72723'
+sha256sums=('c143a1763de72383865e008c7c9bf38eec9140989718a37bbd0db0634336879a'
             'SKIP')
 #    Upstream only signs the "continuous releases" of the software, so that is the version
 #    we are using..
@@ -35,7 +35,7 @@ validpgpkeys=("662F9CC833356490AC47A147222294FD09089348")
 
 build() {
     cd "$pkgname-$pkgver-v$pkgver"
-    SSL_PREFIX=/usr ./configure \
+    CXX="g++ --std=gnu++17" SSL_PREFIX=/usr ./configure \
 	--prefix=/usr \
 	--libexecdir=/usr/bin \
 	--sysconfdir=/etc \
