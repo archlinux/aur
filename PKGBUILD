@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=fff-bun
 _npmname=@ff-labs/fff-bun
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="High-performance fuzzy file finder for Bun, powered by a Rust native library"
 arch=('x86_64' 'aarch64')
@@ -15,10 +15,10 @@ source_x86_64=("${pkgname}-linux-x64-gnu-${pkgver}.tgz::https://registry.npmjs.o
 source_aarch64=("${pkgname}-linux-arm64-gnu-${pkgver}.tgz::https://registry.npmjs.org/@ff-labs/fff-bin-linux-arm64-gnu/-/fff-bin-linux-arm64-gnu-${pkgver}.tgz")
 noextract=("${pkgname}-linux-x64-gnu-${pkgver}.tgz"
            "${pkgname}-linux-arm64-gnu-${pkgver}.tgz")
-sha256sums=('516e6e3ff779664b455b08207d03a80b97e25d9123a579b67f6f151fda358c73'
+sha256sums=('eb3aacfad62804f2db75ce063bd221083594ad8bf1a368ec577f313173b309a2'
             'f8264de82db188834a5711d7e348dc08c33db14f79bb587ccb42616fd694ee81')
-sha256sums_x86_64=('36c5f09b7e315e4e1870fc2311dfae392d0f6e6197f3c0b0697e15d8d8344ebf')
-sha256sums_aarch64=('702bd8fe5d861fb5016a4fa0e62545a0a3e802dcc6b7232a3d02e54f0f90187e')
+sha256sums_x86_64=('f027864ff10b439dca984bba7112754b9c76b52685fdf4413c49690aa8565e08')
+sha256sums_aarch64=('03beb09b3c6523a739f32257593ecec12bd6681d017ece40c213ce2f772a3f58')
 
 latestver() {
     curl -fsSL "https://registry.npmjs.org/${_npmname}/latest" |
