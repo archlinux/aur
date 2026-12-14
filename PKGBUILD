@@ -3,7 +3,7 @@
 # Contributor: Clayton Craft <clayton@craftyguy.net>
 
 pkgname=py-spy
-pkgver=0.4.2
+pkgver=0.4.4
 pkgrel=1
 pkgdesc="Sampling profiler for Python programs"
 arch=('x86_64')
@@ -11,7 +11,7 @@ license=('MIT')
 url="https://github.com/benfred/py-spy"
 makedepends=('rust' 'cargo' 'libunwind')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ecf8d945f63b172126abcd68e21f3e5f250498cb774d88247d80a6f2cacdb998')
+sha256sums=('7bfa9af280f9c154585d44746fffdb52eccbb4abe010bf0b767d370ab23d4c9c')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
