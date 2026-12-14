@@ -2,7 +2,7 @@
 # Maintainer: slouowzee <slouowzee@gmail.com>
 
 pkgname='kapi-bin'
-pkgver=1.5.0_beta.1
+pkgver=1.6.0_beta.1
 pkgrel=1
 pkgdesc='A Go-based interactive TUI CLI for project scaffolding'
 url='https://github.com/slouowzee/kapi'
@@ -11,11 +11,11 @@ license=('MIT')
 provides=('KAPI')
 conflicts=('KAPI')
 
-source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/slouowzee/KAPI/releases/download/v1.5.0-beta.1/KAPI_linux_arm64.tar.gz")
-sha256sums_aarch64=('3660e9766ee010d847afd29ab097fedaad34272b5684219da1e2881a4f26b82c')
+source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/slouowzee/KAPI/releases/download/v1.6.0-beta.1/KAPI_linux_arm64.tar.gz")
+sha256sums_aarch64=('f2a44a5cd24d32e5225dfc1ad6e6f920fc3726531cef0ea031c4ae2d95e166e8')
 
-source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/slouowzee/KAPI/releases/download/v1.5.0-beta.1/KAPI_linux_amd64.tar.gz")
-sha256sums_x86_64=('3a75fb9790b1fcbd07e83bdb0c4d3e7768fa7ef62d5dc11f84639b7bbab26458')
+source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/slouowzee/KAPI/releases/download/v1.6.0-beta.1/KAPI_linux_amd64.tar.gz")
+sha256sums_x86_64=('7ff5e237a0a99478e54ddfedc549d563918a9f802ba874d580f32b3c8a7f9318')
 
 package() {
   install -Dm755 "./kapi" "${pkgdir}/usr/bin/kapi"
