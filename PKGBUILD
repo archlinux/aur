@@ -1,7 +1,7 @@
 # Maintainer: Yufan You <ouuansteve at gmail>
 
 pkgname=verus-bin
-pkgver=0.2026.12.06.d8ac11a
+pkgver=0.2026.12.13.c2ee748
 pkgrel=1
 provides=('verus')
 conflicts=('verus')
@@ -11,7 +11,7 @@ url='https://github.com/verus-lang/verus'
 license=('MIT')
 source=("$url/releases/download/release/$pkgver/verus-$pkgver-x86-linux.zip"
         "$url/raw/refs/heads/main/LICENSE")
-sha256sums=('48b15010f46aa5a8f9bf3452dd8729643db2b99bd536dc74367310e15a156d0e'
+sha256sums=('89abcab3d7c28414c3f6b8a438e67a5d1f45d4432e67a6f565130be60d76e865'
             'ab78fc657425500bc64f617e36bb6819c6b0d039c573642f603dd594b12fe0d3')
 
 package() {
