@@ -16,7 +16,7 @@ conflicts=('wodecc')
 options=('!strip' '!debug')
 source=("WodeCC-${pkgver}-linux-x64.deb::https://api.wodecc.com/downloads/WodeCC-${pkgver}-linux-x64.deb")
 noextract=("WodeCC-${pkgver}-linux-x64.deb")
-sha256sums=('b80126fe762ea945f875f1adf98c85f90f73640a2660fdf6f3e614d0248daa54')
+sha256sums=('dd0e3c246ce88fb275b103182021974a4214b0717b9e6f910ada539795ac9295')
 
 package() {
   cd "$srcdir"
