@@ -1,7 +1,7 @@
 pkgbase = gvfs-googledrive
 	pkgdesc = Virtual filesystem implementation for GIO (with Google Drive backend) - all backends
-	pkgver = 1.61.3
-	pkgrel = 4
+	pkgver = 1.62.0
+	pkgrel = 1
 	url = https://gitlab.gnome.org/fluhus/gvfs
 	install = gvfs-nfs.install
 	arch = x86_64
@@ -49,17 +49,17 @@ pkgbase = gvfs-googledrive
 	depends = udisks2
 	depends = usbmuxd
 	depends = wsdd
-	provides = gvfs=1.61.3
-	provides = gvfs-afc=1.61.3
-	provides = gvfs-dnssd=1.61.3
-	provides = gvfs-goa=1.61.3
-	provides = gvfs-google=1.61.3
-	provides = gvfs-gphoto2=1.61.3
-	provides = gvfs-mtp=1.61.3
-	provides = gvfs-nfs=1.61.3
-	provides = gvfs-onedrive=1.61.3
-	provides = gvfs-smb=1.61.3
-	provides = gvfs-wsdd=1.61.3
+	provides = gvfs=1.62.0
+	provides = gvfs-afc=1.62.0
+	provides = gvfs-dnssd=1.62.0
+	provides = gvfs-goa=1.62.0
+	provides = gvfs-google=1.62.0
+	provides = gvfs-gphoto2=1.62.0
+	provides = gvfs-mtp=1.62.0
+	provides = gvfs-nfs=1.62.0
+	provides = gvfs-onedrive=1.62.0
+	provides = gvfs-smb=1.62.0
+	provides = gvfs-wsdd=1.62.0
 	conflicts = gvfs
 	conflicts = gvfs-afc
 	conflicts = gvfs-dnssd
