@@ -1,6 +1,6 @@
 # Maintainer: Victor Rodriguez <vicrodh@users.noreply.github.com>
 pkgname=chilpa-bin
-pkgver=0.1.4
+pkgver=0.1.5
 pkgrel=1
 pkgdesc='Native music player with local libraries and extensible sources'
 arch=('x86_64' 'aarch64')
@@ -28,8 +28,8 @@ conflicts=('chilpa')
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/vicrodh/chilpa/releases/download/v${pkgver}/chilpa-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("https://github.com/vicrodh/chilpa/releases/download/v${pkgver}/chilpa-${pkgver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('56c9ca26fb7cb5be239ce837e5c33439151bf7b5033f25d62acfe5059a6a6f91')
-sha256sums_aarch64=('19acbf8ee3c5646517332f40b38df6187707fa8c0fa4dd47064e75490e2b2e7d')
+sha256sums_x86_64=('4e481af7d48a5e9c9f6ca485c97c880444bd56f3938b35a77eb84455eb489dbc')
+sha256sums_aarch64=('ceada2ce65f162d218c4b8d8378b6b3b5ccf74eddcf8e0e73048185847f86e42')
 
 package() {
   cd "chilpa-${pkgver}"
