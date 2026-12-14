@@ -1,6 +1,6 @@
 # Maintainer: hyperpuncher
 pkgname=spoti-bin
-pkgver=0.14.3
+pkgver=0.15.0
 pkgrel=1
 pkgdesc='lightweight native Spotify client'
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ conflicts=('spoti')
 options=('!strip')
 source_x86_64=("$pkgname-$pkgver-linux-x64.tar.zst::$url/releases/download/v$pkgver/spoti-linux-x64.tar.zst")
 source_aarch64=("$pkgname-$pkgver-linux-arm64.tar.zst::$url/releases/download/v$pkgver/spoti-linux-arm64.tar.zst")
-sha256sums_x86_64=('43d4f429708730a00c234bb40ef1cf3808f2adfa51f9742cf6d85a24f7e0a872')
-sha256sums_aarch64=('7f337f0490e52ffcab36f4f95025f53bf36cc6dae4aaef545b76397224173d5d')
+sha256sums_x86_64=('0c0e712d0860164960d7d1d1154cfbf0e4359469f35b8ed08bfe751a8e4c3410')
+sha256sums_aarch64=('c4a892c8ee2421ad0b9dab6b26adf8de5673c8ca01e90f0650ce5a0477df5612')
 
 package() {
 	cd "$srcdir"
