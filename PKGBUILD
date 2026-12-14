@@ -5,7 +5,7 @@
 # Contributor: kearneyBack <191615342 at qq dot com>
 
 pkgname=baidunetdisk-bin
-pkgver=8.9.7
+pkgver=8.11.2
 pkgrel=1
 pkgdesc='Baidu Netdisk - a cloud storage client (Linux Version)'
 arch=('x86_64')
@@ -29,7 +29,7 @@ source_x86_64=(
 )
 
 sha256sums=('c371a9c6edb4c55e0d6d1918f82ba4a559e4076960bc956f1576b0c19de2109c')
-sha256sums_x86_64=('6c0a5df4fe90f7f1aa5e07e9a7044e3e4d1b6ccaa7beabdc1f7f9cc25fa3b31c')
+sha256sums_x86_64=('6c0f438f98e46beb09efdef18ff735858a9955ac12ef354a410c4f894d0bbc3a')
 
 _extract_deb() {
   local deb="$1" dest="$2" data
