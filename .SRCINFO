@@ -1,6 +1,6 @@
 pkgbase = thorium-reader-git
 	pkgdesc = Cross-platform desktop reading app based on the Readium Desktop toolkit.
-	pkgver = 3.5.1_beta.1.r310.gaa6351f
+	pkgver = 3.5.1.r353.g5a1698c
 	pkgrel = 1
 	url = https://www.edrlab.org/software/thorium-reader/
 	arch = any
@@ -11,14 +11,15 @@ pkgbase = thorium-reader-git
 	makedepends = npm
 	makedepends = python-setuptools
 	makedepends = jq
+	makedepends = imagemagick
 	depends = electron44
-	provides = thorium-reader=3.5.1_beta.1
+	provides = thorium-reader=3.5.1
 	conflicts = thorium-reader
 	source = thorium-reader.git::git+https://github.com/edrlab/thorium-reader.git
 	source = thorium-reader.js
 	source = thorium-reader.sh
 	sha256sums = SKIP
-	sha256sums = b2190e52307557102005cf35ba6fdc921487428224761ecbc554d4dd91764c2b
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = thorium-reader-git
