@@ -6,7 +6,7 @@
 # the upstream repo and let `.github/workflows/ci.yml` republish.
 pkgname=infr-bin
 _pkgname=infr
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Pure-Rust LLM inference engine with an OpenAI-compatible server (binary release)"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ conflicts=("$_pkgname")
 
 source_x86_64=("infr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/infr/releases/download/v${pkgver}/infr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("infr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/infr/releases/download/v${pkgver}/infr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('d7e63c1d7a8667a4695b676371a675470f334a83ac9e0e61fc1e81465380fac5')
-sha256sums_aarch64=('26d74e05098aedce037598bbda07220b5e7ac9b14243301098c5e0c4be4dbe5c')
+sha256sums_x86_64=('c02926b43ffcab1814166df457d91bded166d4d326d96abbe9e55917906011e3')
+sha256sums_aarch64=('78807f11887824bf5a253edb9e58e1c948e5c86414776b97bd44957590a89008')
 
 package() {
     install -Dm755 "$srcdir/infr" "$pkgdir/usr/bin/infr"
