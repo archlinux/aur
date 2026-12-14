@@ -1,7 +1,7 @@
 # Maintainer: Mark Austin <ganthore@gmail.com>
 
 pkgname=(gaia-amd gaia-amd-cli gaia-amd-webui)
-pkgver=0.27.0
+pkgver=0.28.0
 pkgrel=1
 pkgdesc="AI-powered inference engine for AMD hardware"
 arch=(x86_64)
@@ -18,8 +18,9 @@ license=(MIT)
 #                enables, and external tools GAIA only calls when asked.
 #
 # Required packages that come from the AUR: python-apscheduler,
-# python-discord, python-tavily-python, python-faiss (faiss-cpu or faiss-gpu).
-# lemonade-server is optional since 0.27 (see optdepends).
+# python-discord, python-tavily-python. faiss is gone since 0.28 (vector
+# search is plain numpy). lemonade-server is optional since 0.27 (see
+# optdepends).
 #
 # Runtime deps for gaia-amd; gaia-amd-cli and gaia-amd-webui override with
 # their own depends=().
@@ -51,18 +52,17 @@ depends=(
     python-discord
     python-tavily-python
     python-cryptography
-    # Agent UI server (from upstream's [ui] extra; faiss is imported at startup)
+    # Agent UI server (from upstream's [ui] extra)
     python-fastapi
     uvicorn
     python-python-multipart
-    python-faiss
 )
 optdepends=(
     # GAIA's default model server is its own private Lemonade, which it
     # downloads (SHA-256 pinned) into ~/.gaia/lemonade on first run. The system
     # package is only used when lemonade_mode is "external"; upstream refuses
-    # anything older than 2026.44.1.
-    'lemonade-server>=2026.44.1: share one system-wide Lemonade Server instead of GAIA'"'"'s private copy'
+    # anything older than 2026.44.1, and offers Qwen4 only from 2026.50.3.
+    'lemonade-server>=2026.44.1: share one system-wide Lemonade Server instead of GAIA'"'"'s private copy (2026.50.3+ for Qwen4)'
     # upstream [ui]/[rag] extras: document formats
     'python-pypdfium2: PDF indexing for document chat (AUR)'
     'python-pypdf: PDF reading for document chat'
@@ -98,11 +98,12 @@ makedepends=(
     python-installer
     nodejs
     npm
+    node-gyp
     electron44
     libappindicator
 )
 
-sha256sums=(28ddd4443fe24f8b50b62e8e515caca019f5583b8341826c7590d77c27b1181d
+sha256sums=(bc8e5a2c926cdcbdec4fe138d720ebea8b0b422ad15429794a272c5f2987434a
             f0338c5b7d811c8998d0049bded183f111eabcac34c781aa848f0c93f901c2dc
             73ef1a41043aeef2bc725da0f16973408c7000529c7c709b5a6632bc6328551d
             3d185692ac7bd9834643052cb570a6a214878bf74f9e6e14b8c5115493bc7c7e
@@ -177,6 +178,16 @@ prepare() {
 }
 
 build() {
+    # node-pty (the desktop app's terminal, 0.28+) is the one module with a
+    # native add-on. npm 12 runs no install scripts unless package.json allows
+    # them, so build it here against the system Node headers. It is a Node-API
+    # add-on, so this build loads in system Electron as it is. Its prebuilds
+    # are macOS and Windows binaries only.
+    cd "$srcdir/gaia-$pkgver/src/gaia/apps/webui/node_modules/node-pty"
+    rm -rf prebuilds
+    node-gyp rebuild --nodedir=/usr
+    node scripts/post-install.js
+
     cmake --build "$srcdir/build" -j$(nproc)
 
     # Terminal UI (gaia-cli)
@@ -203,9 +214,12 @@ build() {
     local _electronver
     _electronver=$(cat /usr/lib/electron44/version)
     cd "$srcdir/gaia-$pkgver/src/gaia/apps/webui"
+    # No npm rebuild: it would fetch Electron's headers for node-pty, which
+    # was built above (Node-API, so no per-Electron rebuild is needed).
     ELECTRON_BUILDER_OFFLINE=true \
     ./node_modules/.bin/electron-builder --linux dir --x64 \
         --publish never \
+        -c.npmRebuild=false \
         -c.electronDist=/usr/lib/electron44 \
         -c.electronVersion="$_electronver"
 }

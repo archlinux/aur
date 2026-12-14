@@ -84,6 +84,13 @@ post_upgrade() {
         echo "  The user service now uses your login keyring, so connectors and"
         echo "  cloud keys can be saved there (restart it to pick this up)."
         echo ""
+    fi    if [ "$(vercmp "$2" 0.28.0)" -lt 0 ]; then
+        echo "gaia-amd 0.28: Qwen4-35B-A3B is the large default model and needs"
+        echo "  Lemonade 2026.50.3 or newer; GAIA's private Lemonade updates itself,"
+        echo "  a system lemonade-server must be that new for Qwen4 to be offered."
+        echo "  python-faiss is no longer needed; if nothing else uses it, remove"
+        echo "  it with: sudo pacman -Rs python-faiss"
+        echo ""
     fi
 }
 
