@@ -1,0 +1,7 @@
+pre_install() {
+    echo 'Bootsmith will build a fresh menu and replace a standard unowned Limine loader after backing it up. Legacy snapshot entries stay in the old menu.'
+}
+post_install() {
+    install -d -m755 /var/lib/limine-bootsmith
+    echo defer > /var/lib/limine-bootsmith/first-install
+}

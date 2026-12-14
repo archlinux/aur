@@ -4,14 +4,14 @@
 
 pkgbase=limine-bootsmith
 pkgname=('limine-bootsmith' 'limine-bootsmith-hooks')
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
-pkgdesc='Read, edit, and deploy Limine boot configurations'
+pkgdesc='Build initramfs images and keep the Limine boot menu in sync with installed kernels'
 arch=('x86_64')
 url='https://github.com/Nekumiko/limine-bootsmith'
 license=('MIT AND GPL-2.0-only')
 depends=('glibc' 'libgcc' 'pacman' 'util-linux')
-# The v0.1.0 Cargo manifest requires Rust 1.100.1 or later.
+# The Cargo manifest requires Rust 1.100.1 or later.
 makedepends=('cargo' 'git')
 optdepends=(
   'booster: build initramfs images with Booster'
@@ -19,7 +19,7 @@ optdepends=(
   'efibootmgr: register Limine in UEFI firmware'
   'dracut: build initramfs images with dracut'
   'limine: deploy the EFI loader and enroll a configuration hash'
-  'limine-bootsmith-hooks: automate pacman updates and support CachyOS snapshot rollback'
+  'limine-bootsmith-hooks: automatically update boot entries after package changes'
   'mkinitcpio: build initramfs images with mkinitcpio'
   'sbsigntools: sign and verify EFI images'
   'systemd-ukify: build unified kernel images with ukify'
@@ -28,7 +28,7 @@ optdepends=(
 _source_dir="$pkgbase-$pkgver"
 _rust_target="$CARCH-unknown-linux-gnu"
 source=("$_source_dir::git+$url.git#tag=v$pkgver")
-sha256sums=('6da8b21099b37409ce2a1621904bd68b6054ee9bc78d74277dec6f16d903fb8b')
+sha256sums=('a829da37a5335535bffbb857ff3398fa3bb910172d513c38fb7b6728447f8086')
 
 prepare() {
   cd "$srcdir/$_source_dir"
@@ -56,17 +56,19 @@ package_limine-bootsmith() {
 
   local docdir="$pkgdir/usr/share/doc/$pkgname"
   install -Dm644 README.md -t "$docdir"
-  install -Dm644 packaging/arch/{README.md,settings.toml.example,*.hook} \
+  install -Dm644 docs/guide.md -t "$docdir/docs"
+  install -Dm644 packaging/arch/{README.md,settings.toml.example,*.hook,*.install} \
     -t "$docdir/packaging/arch"
   install -Dm755 packaging/arch/{limine-bootsmith-hook,limine-mkinitcpio-install,limine-update} \
     -t "$docdir/packaging/arch"
 }
 
 package_limine-bootsmith-hooks() {
-  pkgdesc='Pacman hooks and CachyOS Recovery callbacks for Limine Bootsmith'
+  pkgdesc='Pacman hooks to rebuild initramfs images and update the Limine boot menu'
   depends=("limine-bootsmith=$pkgver-$pkgrel" 'bash' 'initramfs' 'limine>=12')
   optdepends=('cachyos-recovery: CachyOS Recovery environment for snapshot rollback')
-  conflicts=('limine-entry-tool' 'limine-initramfs')
+  conflicts=('limine-entry-tool' 'limine-booster')
+  install=limine-bootsmith-hooks.install
   backup=('etc/pacman.d/hooks/90-mkinitcpio-install.hook')
 
   cd "$srcdir/$_source_dir"
