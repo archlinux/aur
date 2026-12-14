@@ -1,6 +1,6 @@
 pkgbase = mare-bin
 	pkgdesc = Hyperextensible AI coding agent harness (Rust core, Lua 5.5 plugins)
-	pkgver = 1.1.0
+	pkgver = 1.1.1
 	pkgrel = 1
 	url = https://github.com/signalridge/mare
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = mare-bin
 	optdepends = bubblewrap: Linux sandbox isolation
 	provides = mare
 	conflicts = mare
-	source_x86_64 = mare-1.1.0-x86_64.tar.gz::https://github.com/signalridge/mare/releases/download/v1.1.0/mare-v1.1.0-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 7d2b84c5d5aaa0349b957e1d3a3fec92b79ed8217500bf8af0c23c5876743ce8
-	source_aarch64 = mare-1.1.0-aarch64.tar.gz::https://github.com/signalridge/mare/releases/download/v1.1.0/mare-v1.1.0-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = 3809b6b05d62f4bb56d00c6a558f7b8894d3950226c632a5da5b9f412eb9ee96
+	source_x86_64 = mare-1.1.1-x86_64.tar.gz::https://github.com/signalridge/mare/releases/download/v1.1.1/mare-v1.1.1-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = a08d3d3e93ea411cd38c4fafbccc8be7d03eba3fac912cce8e7ec5216d050a23
+	source_aarch64 = mare-1.1.1-aarch64.tar.gz::https://github.com/signalridge/mare/releases/download/v1.1.1/mare-v1.1.1-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 224ae09cb629ab74e9e597ff4c90c8fb54f0d91a731f5b50578840c2b6dc57a9
 
 pkgname = mare-bin
