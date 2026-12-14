@@ -1,6 +1,6 @@
 pkgbase = saturn-canary-bin
 	pkgdesc = Cross-platform deezer, SoundCloud, YouTube Music & Neurokaraoke client made in Flutter - Canary Version
-	pkgver = 4.0.4
+	pkgver = 4.0.3
 	pkgrel = 1
 	url = https://github.com/Sheathed/Saturn
 	arch = x86_64
@@ -18,9 +18,9 @@ pkgbase = saturn-canary-bin
 	depends = glibc
 	depends = hicolor-icon-theme
 	provides = saturnmusic
-	provides = saturn-dev-bin
 	conflicts = saturn-canary-git
-	source = https://github.com/Sheathed/Saturn/releases/download/v4.0.4-dev.77/saturn-dev-4.0.4+77-linux-dev.77.deb
-	sha256sums = dd7254fe39743d9bd5a92686f9a7aa89542674e52fa481f4c85c8f420647b7fb
+	conflicts = saturn-dev-bin
+	source = https://github.com/Sheathed/Saturn/releases/download/v4.0.3-canary.62/saturn-canary-4.0.3+62-linux-canary.62.deb
+	sha256sums = d3cccbfbb948e5e55a50768a03390b9aa7b8eb81e5e6bb5b9407b9324fefd2db
 
 pkgname = saturn-canary-bin
