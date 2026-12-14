@@ -1,6 +1,6 @@
 pkgbase = maestro-dev
 	pkgdesc = End-to-end testing for Mobile and Web apps
-	pkgver = 2.13.0
+	pkgver = 2.14.0
 	pkgrel = 1
 	url = https://maestro.dev
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = maestro-dev
 	provides = maestro
 	conflicts = maestro-bin
 	conflicts = maestro
-	source = maestro-2.13.0.zip::https://github.com/mobile-dev-inc/maestro/releases/download/cli-2.13.0/maestro.zip
-	sha256sums = ccc536679ed35e3a84b7e9e5c364f2371204c291fb331fec8c00e3e496dda5ff
+	source = maestro-2.14.0.zip::https://github.com/mobile-dev-inc/maestro/releases/download/cli-2.14.0/maestro.zip
+	sha256sums = 8ec4d45b57d8fe1cabac5063fba93fe8badd1b0768a01918be2c192b28b96500
 
 pkgname = maestro-dev
