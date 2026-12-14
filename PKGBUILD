@@ -1,15 +1,15 @@
-# Maintainer: Happilli <https://github.com/happilli>
+# Maintainer: safalski <https://github.com/safalski>
 pkgname=ryu
-pkgver=0.0.54
+pkgver=0.0.55
 pkgrel=1
 pkgdesc="Collection of Qt6 QML plugins for ryu.."
 arch=('x86_64')
 license=('BSD-2-Clause')
 depends=('qt6-base' 'qt6-declarative' 'cliphist' 'wl-clipboard' 'pipewire')
 makedepends=('cmake' 'ninja' 'qt6-tools' 'qt6-shadertools')
-url="https://github.com/Happilli/ryu"
-source=("$pkgname-$pkgver.tar.gz::https://github.com/Happilli/ryu/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('752192dd815043fe755631032af999e0ddabde7c1269458af6dce907f3ec5451')
+url="https://github.com/safalski/ryu"
+source=("$pkgname-$pkgver.tar.gz::https://github.com/safalski/ryu/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('a4ea72699a7eae82bcb9e5b289024267aa7b97b4a2a87a39e1fdbf274738ecbe')
 
 build() {
   cmake -B build -S "$pkgname-$pkgver" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -G Ninja && ninja -C build
