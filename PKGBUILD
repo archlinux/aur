@@ -1,6 +1,6 @@
 # Maintainer: Johnathon Schultz <jomoschultz+aur [at] gmail [dot] com>
 pkgname=('nvidia-sync' 'nvidia-sync-terminal-fix')
-pkgver="0.117.3_12"
+pkgver="0.162.0_9"
 debver="${pkgver/_/-}"
 pkgrel=1
 arch=('x86_64')
@@ -12,7 +12,7 @@ source=(
 	"https://workbench.download.nvidia.com/stable/linux/debian/pool/proprietary/n/nvidia-sync/nvidia-sync_${debver}_amd64.deb"
 	"nvidia-sync-terminal-launcher.sh"
 )
-sha256sums=('a227570a55de92827b40e13782d4a074c6bd0a4a31d9b84c0fd7bf943f86a92f'
+sha256sums=('dc0ef970012d0dce334dc4f6164d4ccbca169540f3f19c925bb686e3bb26c4d5'
             '1cd21fa2618882fae08d26211638c53d60e54573ca8dee42803692fe71a2af4e')
 
 package_nvidia-sync() {

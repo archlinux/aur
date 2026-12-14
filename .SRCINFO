@@ -1,12 +1,12 @@
 pkgbase = nvidia-sync
-	pkgver = 0.117.3_12
+	pkgver = 0.162.0_9
 	pkgrel = 1
 	url = https://build.nvidia.com/spark/connect-to-your-spark/sync
 	arch = x86_64
 	license = custom:NVIDIA
-	source = https://workbench.download.nvidia.com/stable/linux/debian/pool/proprietary/n/nvidia-sync/nvidia-sync_0.117.3-12_amd64.deb
+	source = https://workbench.download.nvidia.com/stable/linux/debian/pool/proprietary/n/nvidia-sync/nvidia-sync_0.162.0-9_amd64.deb
 	source = nvidia-sync-terminal-launcher.sh
-	sha256sums = a227570a55de92827b40e13782d4a074c6bd0a4a31d9b84c0fd7bf943f86a92f
+	sha256sums = dc0ef970012d0dce334dc4f6164d4ccbca169540f3f19c925bb686e3bb26c4d5
 	sha256sums = 1cd21fa2618882fae08d26211638c53d60e54573ca8dee42803692fe71a2af4e
 
 pkgname = nvidia-sync
