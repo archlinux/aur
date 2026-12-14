@@ -1,0 +1,4 @@
+# Mojhon Storm 2 XInput Mode
+ACTION=="add", SUBSYSTEMS=="usb", ATTRS{idVendor}=="e2b7", ATTRS{idProduct}=="122c", \
+    RUN+="/usr/bin/modprobe xpad", \
+    RUN+="/bin/sh -c 'echo e2b7 122c > /sys/bus/usb/drivers/xpad/new_id || true'"
