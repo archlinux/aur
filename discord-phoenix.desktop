@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Discord Phoenix
+GenericName=Internet Messenger
+Comment=Native Rust Discord client (development) with Sunbird prerelease runtime
+Exec=discord-phoenix %u
+Icon=com.discord.libdiscord
+StartupWMClass=com.discord.libdiscord
+Categories=Network;InstantMessaging;
+MimeType=x-scheme-handler/discord;
+StartupNotify=true
+Terminal=false
+Actions=gate-only;
+
+[Desktop Action gate-only]
+Name=Launch without Sunbird plugins
+Exec=discord-phoenix --no-runtime
