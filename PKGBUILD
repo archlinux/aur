@@ -14,7 +14,7 @@
 pkgname=unsloth-whisper.cpp-rocm-git
 pkgver=v1.9.6.unsloth.17
 _commit='v1.9.6-unsloth.17'
-pkgrel=6
+pkgrel=8
 # ROCm install prefix. rocm-core exports ROCM_PATH (/etc/profile.d/rocm.sh);
 # honor it, fall back to Arch's standard prefix. All ROCm paths derive from
 # it so this builds on any ROCm layout -- nothing is machine-specific. GPU
@@ -73,6 +73,36 @@ package() {
   find "$_dest/build/bin" -maxdepth 1 -type f \( -name '*.so*' -o -perm -u+x \) \
     -exec patchelf --force-rpath --set-rpath "\$ORIGIN:$ROCM_PATH/lib" {} + 2>/dev/null || true
   ln -s build/bin/whisper-server "$_dest/whisper-server"
+
+  # Unsloth Studio decides whether whisper.cpp is installed from the
+  # UNSLOTH_WHISPER_PREBUILT_INFO.json marker (there is no --version fallback
+  # for whisper-server). Without it the engine list shows "Not installed" even
+  # though the binary is present and discoverable via UNSLOTH_WHISPER_CPP_PATH.
+  # Write a minimal marker so Studio reports the installed version. We
+  # deliberately omit ".unsloth-studio-owned" and keep update checks disabled
+  # (see unsloth-studio.env), so Studio never self-updates over AUR files.
+  python - "$_dest" "$pkgver" <<'PY'
+import hashlib, json, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+ver = sys.argv[2]
+tag = ver if ver.startswith("v") else "v" + ver
+server = root / "build/bin/whisper-server"
+marker = {
+    "schema_version": 1,
+    "component": "whisper.cpp",
+    "published_repo": "unslothai/whisper.cpp",
+    "release_tag": tag,
+    "backend": "rocm",
+    "install_kind": "full",
+    "server_relpath": "build/bin/whisper-server",
+    "server_sha256": hashlib.sha256(server.read_bytes()).hexdigest() if server.is_file() else None,
+    "source": "aur",
+}
+(root / "UNSLOTH_WHISPER_PREBUILT_INFO.json").write_text(
+    json.dumps(marker, indent=2), encoding="utf-8"
+)
+PY
+
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -dm755 "$pkgdir/usr/share/doc/$pkgname"
   cat > "$pkgdir/usr/share/doc/$pkgname/NOTE" <<'EOF'
