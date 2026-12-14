@@ -1,20 +1,20 @@
-# Maintainer : Kirill Shakirov
+# Maintainer: Kira <[@kira](https://dev.kira-linux.org/kira)>
 
 pkgname=kira-blk-settings
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Config to make VFS work more adequate, especially with USB Flash drives."
 arch=('any')
 license=('GPL3')
-url="https://github.com/Kira-Linux/arch_pkgbuilds"
+url="https://dev.kira-linux.org/kira-linux-packages/kira-blk-settings"
 
 source=(
     '66-kira-vfs.conf'
     '60-kira-ioschedulers.rules'
 )
 
-sha384sums=('cc9dc6b94e371eb4419d4c00e46f52cd1d08fc64baf58e1388eb86bb9988aec2f83d03f49ee8921499172a53febe1ea2'
-            'f98fb6e2577bccb525c991ca83a204e623f2b1798dcca6a983eed30b0ba02fccf61555e35a795cf2ff77b95a0b2df6c8')
+sha384sums=('23de8f13fcf1bdac9fb6e39cbfb5105e915ede738058f9ed113f33fde96b545a53204fe99a73bb28385ebd86f68dcb34'
+            '49eada174af9f4665cb52d51ce933a7e1848cd507c80435f893aaf6dfe4abc358d1d5182abb6e040edb5028b3cd06eea')
 
 package() {
     install -Dm0644 "$srcdir/66-kira-vfs.conf"   "$pkgdir/etc/sysctl.d/66-kira-vfs.conf"
