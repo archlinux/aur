@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=wirecat-tg-cli-bin
-pkgver=0.149.4
+pkgver=0.149.5
 pkgrel=1
 pkgdesc='Personal-account Telegram CLI and MCP server for agents'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug' '!strip')
 source=("$pkgname-$pkgver.tgz::https://registry.npmjs.org/@wirecat/tg-cli/-/tg-cli-$pkgver.tgz"
         'wirecat-tg')
-sha256sums=('ebbd826c6424028387b8a4aa00b319b5ba735dbe661bf7aa37d50913ab61f420'
+sha256sums=('bd69bdf1f90705ecb04e8a12e99496f95cac93dea82e714346e8afbcb80da50a'
             '2b43fca302985ce034b1be423cf1524297d272a29f2c401e9695577c7a0b94fb')
 
 latestver() {
