@@ -1,15 +1,13 @@
 # Maintainer: HarryLoong <xiangzelong@radxa.com>
 #
 # Builds the DeepSeek Harness *desktop* application from the upstream repository.
-# Upstream publishes desktop releases for macOS and Windows only, although the
-# sources already contain the packaging target and the shell's Linux behaviour
-# (wayland app id, native menus, DOM shortcut dispatch, non-portal folder dialogs);
-# only the target wiring, the release settings for an unsigned build, and the two
-# Linux-only runtime adjustments in linux-desktop.patch were missing. The installed
-# result is the same shape as the macOS and Windows releases: the Electron shell plus
-# a complete dsh runtime, with Node.js, pnpm, CPython and the Office libraries
-# bundled, so nothing is required from the system at runtime beyond the shared
-# libraries listed below.
+# Upstream ships a Linux packaging target since 0.3.0 (linux-x64, packaged as an
+# AppImage); this package keeps only what is still missing on Linux, in
+# linux-desktop.patch: a tray icon and window icon, and the LibreOfficeKit ASAR
+# probe fix that lets conversion fall back to the bundled WASM engine. The installed
+# result is the Electron shell plus a complete dsh runtime, with Node.js, pnpm, CPython
+# and the Office libraries bundled, so nothing is required from the system at runtime
+# beyond the shared libraries listed below.
 #
 # The build downloads the pinned Electron distribution, the Node.js and CPython
 # runtimes, and the Python wheels the bundled payload locks (scripts/primary-runtime/
@@ -24,8 +22,8 @@
 # them at runtime -- the application locates every file relative to its own directory.
 
 pkgname=deepseek-harness-desktop
-_tag=dsh-v0.2.3-alpha.4
-pkgver=0.2.3alpha.4
+_tag=dsh-v0.3.0-rc.2
+pkgver=0.3.0rc.2
 pkgrel=1
 pkgdesc='DeepSeek Harness desktop application (Electron shell and bundled dsh runtime)'
 arch=('x86_64')
@@ -46,12 +44,10 @@ options=('!strip' '!debug')
 source=(
   "$pkgname::git+https://github.com/deepseek-ai/deepseek-harness.git#tag=$_tag"
   'linux-desktop.patch'
-  'deepseek-harness-linux.env'
 )
 sha256sums=(
   'SKIP'
-  '3d4418c8c72a98259217f58d940c15f74865324bbe0110a723b60b73c83a1a66'
-  'c9783ffd57bf481f89ec59beb6047c7cf40098e4790c6098bf60370c408a4c7d'
+  '0270b69505cb2c520bf4d585931cbad1daf678168d57035e9497145687f2d1a0'
 )
 
 prepare() {
@@ -63,12 +59,8 @@ prepare() {
   git checkout -- .
   rm -f apps/desktop/scripts/linux-runtime-adjustments.ts
 
-  # Linux desktop target, unsigned release settings, and the Electron-safe sharp
-  # build plus the LibreOfficeKit engine probe fix the ASAR layout needs.
+  # Tray and window icons on Linux, and the LibreOfficeKit ASAR probe fix.
   patch -Np1 --no-backup-if-mismatch -i "$srcdir/linux-desktop.patch"
-
-  # The Linux target reads its release settings from a dotenv file beside the app.
-  install -Dm644 "$srcdir/deepseek-harness-linux.env" apps/desktop/.env.linux
 }
 
 build() {
@@ -91,13 +83,14 @@ build() {
   # production dependency closure, and the bundled Node.js/pnpm/CPython payload. The
   # target runs its own packed-runtime smoke checks -- native module loading, a real
   # image decode, a PTY, ripgrep, and a DOCX/XLSX/PPTX to PDF conversion through the
-  # bundled Python -- and fails the build when any of them fails.
-  pnpm --filter @deepseek-ai/dsh-desktop run package:dir
+  # bundled Python -- and fails the build when any of them fails. An unsigned local
+  # build needs no release preset and therefore no update feed or policy service.
+  pnpm --filter @deepseek-ai/dsh-desktop run package:linux:x64:local -- --dir
 }
 
 package() {
   cd "$pkgname"
-  local appdir=apps/desktop/.desktop-build/targets/linux-x64/artifacts/linux-unpacked
+  local appdir=apps/desktop/.desktop-build/targets/linux-x64/unsigned-artifacts/linux-unpacked
   local desktop=deepseek-ai-dsh-desktop
 
   # Arch layout: private application payload under /usr/lib, entry point in /usr/bin.
