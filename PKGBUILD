@@ -2,7 +2,7 @@
 # Builds dayglass from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-dayglass
 _app=dayglass
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="A calendar popover for your bar, with Google Calendar and any iCal feed, in Rosé Pine themes"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ license=('MIT')
 depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('42b3fcad291a32376a5f3233c47ff6f53315b2c888d627f32365e20311f986ae')
+sha256sums=('4d4efe7cd0efa37bc2b276ca3435121c5783216735784f0a424ba629fff55a8e')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
@@ -36,7 +36,6 @@ package() {
   cd "soroi-desktop-$_app-v$pkgver"
   install -Dm755 target/release/dayglass "$pkgdir/usr/bin/dayglass"
   install -Dm644 apps/dayglass/assets/dayglass.desktop "$pkgdir/usr/share/applications/dayglass.desktop"
-  install -Dm644 apps/dayglass/assets/dayglass.shortcuts "$pkgdir/usr/share/beacon/shortcuts/dayglass.shortcuts"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "apps/dayglass/assets/icons/dayglass-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/dayglass.png"
   done
