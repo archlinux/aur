@@ -4,7 +4,7 @@
 # kernel module and the userspace daemon share a kernel/userspace ABI, so both
 # PKGBUILDs must always be bumped to the same pkgver.
 pkgname=rtpengine-kernel-dkms
-pkgver=26.3.1.5
+pkgver=26.3.1.6
 pkgrel=1
 pkgdesc="Kernel module for Sipwise rtpengine media proxy (DKMS)"
 url="https://github.com/sipwise/rtpengine"
@@ -14,7 +14,7 @@ depends=('dkms')
 provides=("rtpengine-kernel-module=${pkgver}")
 conflicts=('rtpengine-kernel-module')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/mr${pkgver}.tar.gz")
-sha256sums=('5167b61c1b54c4d7514744948803edebf77313aa5726b9a4f8837b61427ce2ca')
+sha256sums=('8ce434a5408762dd17e1b7a344f6bdfaaf5811c0271a4d715cd1dbf577b7d625')
 
 prepare() {
   cd "rtpengine-mr${pkgver}"
