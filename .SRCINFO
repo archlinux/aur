@@ -1,0 +1,21 @@
+pkgbase = kaf-git
+	pkgdesc = Kafka CLI, terminal UI and MCP server, inspired by kubectl and docker (git version)
+	pkgver = 1.0.0.r0.g0000000
+	pkgrel = 1
+	url = https://github.com/birdayz/kaf
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = git
+	makedepends = cargo
+	depends = glibc
+	depends = gcc-libs
+	provides = kaf
+	conflicts = kaf
+	conflicts = kaf-bin
+	options = !lto
+	options = !debug
+	source = kaf::git+https://github.com/birdayz/kaf.git
+	sha256sums = SKIP
+
+pkgname = kaf-git
