@@ -1,14 +1,14 @@
 # Maintainer: William Tang <ttc0419@outlook.com>
 
 pkgname=unreal-engine-bin
-pkgver=5.8.2
+pkgver=5.9.0
 pkgrel=1
 pkgdesc="The world's most open and advanced real-time 3D creation tool"
 arch=('x86_64')
 url='https://www.unrealengine.com/'
 license=('custom')
 conflicts=('unreal-engine' 'unreal-engine-4' 'unreal-engine-git')
-provides=('unreal-engine=5.7')
+provides=('unreal-engine=5.9')
 depends=('alsa-lib' 'at-spi2-core' 'avahi' 'glu' 'libxcomposite' 'libxdamage' 'libxkbcommon' 'libxrandr' 'lttng-ust2.12' 'nss' 'pango')
 optdepends=('android-ndk: Android build support'
             'clion: CLion IDE support'
@@ -16,7 +16,7 @@ optdepends=('android-ndk: Android build support'
 
 DLAGENTS+=('manual::/usr/bin/echo \ \ Note: Please download the zip file manually from https://www.unrealengine.com/linux')
 source=("manual://Linux_Unreal_Engine_${pkgver}.zip" 'unreal-engine.desktop' 'unreal-engine.xml' {16,24,32,48,64,256}.png)
-sha256sums=('4bc938a3c34ae7305e9dff7b3be381a43ca4b942348e90102885f4bcab7e9575'
+sha256sums=('e15f53227f595b4d0d7fe10e4a167146001177840e08c3ce0fddeea06f7bb6d2'
             '8a71e10dee1d44ad6f85d993bdf25dd4835f6415e983125ac79a912ee0c3d905'
             '752dc3628639adb84ebda281040ec106227431eb7a5f92375511d96c6ceacf91'
             '16197bc88f2ec77ad2690fae280bf3584c54c7d7b018d8fa4086b7c00fd4effc'
