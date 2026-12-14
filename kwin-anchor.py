@@ -34,12 +34,10 @@ def check_abi():
     manifest = json.loads((PACKAGE / "abi.json").read_text())
     owner = call(BUS, "GetConnectionUnixProcessID", "s", "org.kde.KWin")
     support = call(KWIN, "supportInformation")
-    observed = {
-        key: re.search(rf"^{re.escape(key)}:\s*(.+)$", support, re.M)
-        for key in manifest["runtime"]
-    }
-    for key, expected in manifest["runtime"].items():
-        if not observed[key] or observed[key][1].strip() != expected:
+    # KWin's historical Qt compile version can differ from the Qt it runs with.
+    for key in ("KWin version", "Qt Version"):
+        observed = re.search(rf"^{re.escape(key)}:\s*(.+)$", support, re.M)
+        if not observed or observed[1].strip() != manifest["runtime"][key]:
             raise RuntimeError(f"running {key} differs from the tested build")
 
     # KWin can still be running the old library after a package replacement.

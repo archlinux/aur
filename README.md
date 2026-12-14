@@ -36,6 +36,8 @@ systemctl --user show -p FragmentPath -p ActiveState cpis-candidate-position.ser
 
 下次登录时，服务优先使用匹配当前库的已验证构建。系统缓存缺失且随包构建不匹配时，有构建工具就会在用户缓存中按需重建。运行中的 KWin 仍使用升级前的库时，继续使用原会话，不会为加载插件而重启桌面。缺少构建工具或新插件验证失败时，继续防止候选框完全越界。
 
+包依赖允许 KWin 和 Qt 正常升级。插件加载时核对当前运行的 KWin、Qt 以及构建时记录的共享库哈希，KWin 当初编译时使用的 Qt 版本可以和当前运行版本不同。
+
 后台构建的状态可用 `journalctl -u cpis-caret-prebuild.service` 查看，当前用户的加载状态可用 `journalctl --user -u cpis-caret-rebuild.service` 查看。
 
 卸载前先在各个正在使用该服务的会话中停用实例，以便服务停止时从 KWin 卸载脚本。卸载包会一并移除系统登录自启链接。

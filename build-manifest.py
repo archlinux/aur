@@ -23,7 +23,6 @@ def main(output):
         "runtime": {
             "KWin version": kwin_version[1],
             "Qt Version": qt_version[1],
-            "Qt compile version": qt_version[1],
         },
         "libraries": {},
     }
