@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=clawgod-bin
-pkgver=2.3.1
+pkgver=2.4.0
 pkgrel=1
 pkgdesc="ClawGod is a runtime patch applied to the official Claude Code"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/0Chencc
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/clawgod-import-linux-x64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/clawgod-import-linux-arm64")
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('dd2c994c86b7f2b50c6c439fdff69cbfbf711f7743749df27d240b6b1effe6d1')
-sha256sums_aarch64=('737bf42a3a0dbfeeff41e9536005ce89a0f3b24b24c031f358281d27a58302d8')
+sha256sums_x86_64=('8fb9af824df5be41527397187f952ac0ec043d4a6cae05732dd29b976a84aada')
+sha256sums_aarch64=('80db5a5f609f6c98bed421cceb9e82d1eed14da6dd2c5c068a0892829afba1d0')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/clawgod-import"
