@@ -2,7 +2,7 @@
 
 pkgname=elecwhat
 pkgver=1.16.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Simple desktop WhatsApp client for Linux'
 arch=('x86_64')
 url='https://github.com/piec/elecwhat'
@@ -54,6 +54,25 @@ build() {
     # Stage the compiled addon for package().
     install -Dm755 node_modules/sharp/src/build/Release/sharp-linux-x64.node \
         "$srcdir/sharp-linux-x64.node"
+
+    # Generate the full hicolor icon set like upstream's electron-builder
+    # pacman package. KDE requests small icon sizes for its launcher, panel
+    # and task manager, so installing only 512x512 can leave it without an
+    # icon.
+    ICONS_DIR="$srcdir/icons" node --input-type=module -e '
+        import { mkdirSync } from "node:fs";
+        import path from "node:path";
+        import sharp from "sharp";
+        const out = process.env.ICONS_DIR;
+        for (const size of [16, 24, 32, 48, 64, 128, 256]) {
+            mkdirSync(path.join(out, `${size}x${size}`), { recursive: true });
+            await sharp("static/app-512.png")
+                .resize(size, size)
+                .png()
+                .toFile(path.join(out, `${size}x${size}`, "elecwhat.png"));
+        }
+    '
+    install -Dm644 "$srcdir/app-512.png" "$srcdir/icons/512x512/elecwhat.png"
 }
 
 check() {
@@ -92,7 +111,10 @@ package() {
 
     install -Dm755 "$srcdir/$pkgname" "$pkgdir/usr/bin/$pkgname"
 
-    install -Dm644 static/app-512.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/$pkgname.png"
+    for size in 16 24 32 48 64 128 256 512; do
+        install -Dm644 "$srcdir/icons/${size}x${size}/elecwhat.png" \
+            "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/$pkgname.png"
+    done
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 
     # Keep the desktop entry in sync with upstream's electron-builder config

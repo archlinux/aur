@@ -1,7 +1,7 @@
 pkgbase = elecwhat
 	pkgdesc = Simple desktop WhatsApp client for Linux
 	pkgver = 1.16.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/piec/elecwhat
 	arch = x86_64
 	license = GPL-3.0-only
