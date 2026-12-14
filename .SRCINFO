@@ -1,0 +1,19 @@
+pkgbase = python-drf-extensions
+	pkgdesc = Extensions for Django REST Framework
+	pkgver = 0.8.0
+	pkgrel = 1
+	url = https://github.com/chibisov/drf-extensions
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-django
+	depends = python-django-rest-framework
+	depends = python-packaging
+	source = https://files.pythonhosted.org/packages/source/d/drf-extensions/drf_extensions-0.8.0.tar.gz
+	sha256sums = c3f27bca74a2def53e8454a5c7b327595195df51e121743120b2f51ef5a52aaa
+
+pkgname = python-drf-extensions
