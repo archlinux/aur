@@ -1,7 +1,7 @@
 # Maintainer: misaka19465 <19465@misakanet.team>
 
 pkgname=gal-transl-bin
-pkgver=8.4.2
+pkgver=8.6.2
 pkgrel=1
 pkgdesc='Automated translation solution for visual novels supporting GPT/Claude/Deepseek/Sakura (prebuilt desktop client)'
 arch=('x86_64')
@@ -36,7 +36,7 @@ source_x86_64=(
   "${url}/releases/download/${pkgver}/GalTransl_${pkgver}_linux_x86_64.tar.gz"
 )
 sha256sums_x86_64=(
-  '9a81ec1aae33a9d45a3368010cd10e825b49d73021b939c60ea7cee477f5cf72'
+  'e32c8b066ad7e8abe99ac4998aa39950ecfbf6df8ed1b217fb845f9868887bbd'
 )
 
 package() {
