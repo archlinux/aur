@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=ogcode-bin
-pkgver=0.65.0
+pkgver=0.66.0
 pkgrel=1
 pkgdesc="Local-first AI teammate and agent environment"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/ogcode_${pkgver}_linux_x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/ogcode_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('9c67a2a69d7998c940589a276b8e0df88918b015b1371e08c46c249961272853')
-sha256sums_aarch64=('f4e39416c23451a216e9b8bfc7f0247a524629a8ce6f5ee927d80128aa43e8b9')
+sha256sums_x86_64=('e1a5321b81ce69d164ae95efcbcedf48035f7fccaba61b09077361fdbbdf2e84')
+sha256sums_aarch64=('b059f81806f003badbf1382d4dbb2f3deb23ce3992de31e405879129ec68c41d')
 
 package() {
   install -Dm755 "ogcode" "${pkgdir}/usr/bin/ogcode"
