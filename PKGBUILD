@@ -1,8 +1,8 @@
 # Maintainer: Sheyiyuan <sheyiyuantan90@qq.com>
 pkgname=zero-beat-bin
-pkgver=0.8.0
+pkgver=1.0.0
 pkgrel=1
-pkgdesc="Terminal music player for NetEase Cloud Music and Bilibili (prebuilt binary)"
+pkgdesc="AI-native Linux music daemon, TUI, CLI, and MCP player for NetEase Cloud Music, Bilibili, and local library (prebuilt binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Sheyiyuan/zero-beat"
 license=('AGPL-3.0-only')
@@ -12,8 +12,8 @@ conflicts=('zero-beat' 'zero-beat-git')
 options=('!strip' '!debug')
 source_x86_64=("zero_${pkgver}_linux_amd64.tar.gz::${url}/releases/download/v${pkgver}/zero_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("zero_${pkgver}_linux_arm64.tar.gz::${url}/releases/download/v${pkgver}/zero_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('bfc987cfa7a574db13b33882edfb62071f0b36aa1eb7f0eca647e828eab21ab7')
-sha256sums_aarch64=('803e0c83b123c0db20f3e4fd46bf1967d9736c9f163abd95a582e873650997e9')
+sha256sums_x86_64=('f1cafea7b7cc6db8ff56c791f3eb1a0afe8c9d4e7dfc6b3aeec4562804a4ff76')
+sha256sums_aarch64=('2597aec58941f044f1c0b4dc90c0b530baa87665aed823379ddcb022609c0bb8')
 
 package() {
   install -Dm755 "${srcdir}/zero" "${pkgdir}/usr/bin/zero"
