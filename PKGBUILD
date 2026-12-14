@@ -5,7 +5,7 @@ _pkgname=kappastream
 _repo="https://github.com/kappy7777/kappastream"
 
 pkgname=${_pkgname}-bin
-pkgver=1.3.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc="A lightweight, anonymous Twitch viewer (live stream, chat, favorites) for Linux"
 arch=('x86_64')
@@ -30,7 +30,7 @@ conflicts=("${_pkgname}" "${_pkgname}-git")
 options=('!debug')
 # The release tarball holds the binary, launcher, desktop entry, metainfo, icons and license
 source=("${_repo}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-x86_64.tar.gz")
-sha256sums=('98a0f55aaf8632af1f1d57515d71a096a9d262b8d7e0ecfa57a3454ab3b63262')
+sha256sums=('149c6f9412be046d2eba66c4d7cc32c69ec285d80ff7e68c8883673b3c309503')
 
 package() {
   cd "${srcdir}/${_pkgname}-${pkgver}-x86_64"
