@@ -1,16 +1,21 @@
 pkgbase = youtube-desktop-bin
-	pkgdesc = A simple YouTube Desktop application, built using Electron.js.(Prebuilt version.Use system-wide electron)
-	pkgver = 1.0.5
-	pkgrel = 2
+	pkgdesc = A simple YouTube Desktop application, built using Electron.js.
+	pkgver = 1.0.9
+	pkgrel = 1
 	url = https://github.com/mikepruett3/youtube-desktop
 	arch = x86_64
 	license = MIT
-	depends = electron33
-	provides = youtube-desktop=1.0.5
+	makedepends = imagemagick
+	provides = youtube-desktop=1.0.9
 	conflicts = youtube-desktop
-	source = youtube-desktop-1.0.5.rpm::https://github.com/mikepruett3/youtube-desktop/releases/download/v1.0.5/youtube-desktop-1.0.5-1.x86_64.rpm
+	source = youtube-desktop-1.0.9.deb::https://github.com/mikepruett3/youtube-desktop/releases/download/v1.0.9/youtube-desktop_1.0.9_amd64.deb
+	source = LICENSE-1.0.9::https://raw.githubusercontent.com/mikepruett3/youtube-desktop/v1.0.9/LICENSE
+	source = youtube-desktop.js
 	source = youtube-desktop.sh
-	sha256sums = 23e896895d07f8622cd8cf7305a240a313d712646b0dfe6d85cfdab69e63b328
-	sha256sums = 291f50480f5a61bc9c68db7d44cd0412071128706baa868a9cb854f8779a1980
+	sha256sums = 8a9205f7b1849745ee987ba9dfd92feae041499fcd949e00f5e8b8e146462766
+	sha256sums = 82f04c17c97a90cb676f7eec2bdeca09cfff8a6779b310226d8e750a70abad79
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = youtube-desktop-bin
+	depends = electron
