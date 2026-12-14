@@ -1,14 +1,14 @@
 pkgbase = delta-app-bin
 	pkgdesc = Delta - AI-native code editor
 	pkgver = 0.32.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://delta.dev
 	arch = x86_64
 	arch = aarch64
 	license = custom
 	depends = glibc
-	provides = delta
-	conflicts = delta
+	provides = delta-code
+	conflicts = delta-code
 	options = !strip
 	options = !debug
 	source_x86_64 = delta-linux-x86_64.tar.gz::https://releases.delta.dev/releases/stable/0.32.3/delta-linux-x86_64.tar.gz

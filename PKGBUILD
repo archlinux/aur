@@ -1,14 +1,16 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=delta-app-bin
 pkgver=0.32.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Delta - AI-native code editor"
 arch=('x86_64' 'aarch64')
 url="https://delta.dev"
 license=('custom')
 depends=('glibc')
-provides=('delta')
-conflicts=('delta')
+# Delta's command collides with git-delta's /usr/bin/delta.
+# Expose it as delta-code and leave the generic name to git-delta.
+provides=('delta-code')
+conflicts=('delta-code')
 options=('!strip' '!debug')
 # Upstream serves a small JSON manifest that points at the versioned tarball.
 source_x86_64=("delta-linux-x86_64.tar.gz::https://releases.delta.dev/releases/stable/${pkgver}/delta-linux-x86_64.tar.gz")
@@ -27,12 +29,12 @@ package() {
     # Bundled libraries are resolved through RPATH=$ORIGIN/../lib
     install -dm755 "${pkgdir}/usr/bin"
     ln -s /opt/delta/bin/delta-app "${pkgdir}/usr/bin/delta-app"
-    ln -s /opt/delta/bin/delta "${pkgdir}/usr/bin/delta"
+    ln -s /opt/delta/bin/delta "${pkgdir}/usr/bin/delta-code"
 
     # Desktop entry: upstream rewrites "Exec=delta " to the absolute CLI path
     install -Dm644 "${pkgdir}/opt/delta/share/applications/dev.zed.Delta.desktop" \
         "${pkgdir}/usr/share/applications/dev.zed.Delta.desktop"
-    sed -i 's|^Exec=delta |Exec=/usr/bin/delta |' \
+    sed -i 's|^Exec=delta |Exec=/usr/bin/delta-code |' \
         "${pkgdir}/usr/share/applications/dev.zed.Delta.desktop"
 
     install -Dm644 "${pkgdir}/opt/delta/share/icons/hicolor/512x512/apps/dev.zed.Delta.png" \
