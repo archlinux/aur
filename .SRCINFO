@@ -1,17 +1,19 @@
 pkgbase = kaf-bin
-	pkgdesc = Kafka CLI inspired by kubectl & docker
-	pkgver = 0.2.14
+	pkgdesc = Kafka CLI, terminal UI and MCP server, inspired by kubectl and docker
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/birdayz/kaf
-	license = MIT
-	conflicts = kaf-bin
-	conflicts = kaf
-	provides = kaf-bin
-	arch = aarch64
-	source_aarch64 = https://github.com/birdayz/kaf/releases/download/v0.2.14/kaf_0.2.14_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 8bcb6738652088f1b3d59ff4d244f5e5ce5ae0ae29c6e7caa6b255abd828d97d
 	arch = x86_64
-	source_x86_64 = https://github.com/birdayz/kaf/releases/download/v0.2.14/kaf_0.2.14_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = c2cc6e412d31f979242e3c7ca38f8474402c3722ef0ced22f842fe2a74818889
-	
+	arch = aarch64
+	license = Apache-2.0
+	provides = kaf
+	conflicts = kaf
+	conflicts = kaf-git
+	options = !strip
+	options = !debug
+	source_x86_64 = kaf-1.0.0-linux-amd64.tar.gz::https://github.com/birdayz/kaf/releases/download/v1.0.0/kaf_v1.0.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 4a8dbd7a9273920f69bca3d48260f62c205ca5e1a7aae355fc7b2237e9cc0ef7
+	source_aarch64 = kaf-1.0.0-linux-arm64.tar.gz::https://github.com/birdayz/kaf/releases/download/v1.0.0/kaf_v1.0.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 1a718ab6bf760a37bf54fb5b7dd5f74ad6245d3234f4e04a5b1df951239f8dba
+
 pkgname = kaf-bin
