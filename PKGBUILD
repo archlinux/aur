@@ -1,54 +1,32 @@
-# Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
+# Maintainer: Phillip Schichtel <phillip@schich.tel>
+# Contributor: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
-# Override download agent to bypass strict user-agent blocking
-DLAGENTS=('http::/usr/bin/curl -qgb "" -fLC - --retry 3 --retry-delay 3 --user-agent "PKGBUILD" -o %o %u'
-          'https::/usr/bin/curl -qgb "" -fLC - --retry 3 --retry-delay 3 --user-agent "PKGBUILD" -o %o %u')
-
-_pkgauthor=superradcompany
-_pkgname=microsandbox
-_pkgexec=msb
-_cratename=${_pkgname}
-pkgname=${_cratename}
+pkgname=microsandbox
 pkgdesc="Easy, fast and local-first microVM runtime"
 
-pkgver=0.8.3
-pkgrel=2
-_pkgvername=${pkgver}
+pkgver=0.8.5
+pkgrel=1
 
 arch=('x86_64' 'aarch64')
-_barch=('x86_64' 'aarch64')
 
-url="https://github.com/${_pkgauthor}/${_pkgname}"
-_urlraw="https://raw.githubusercontent.com/${_pkgauthor}/${_pkgname}/v${_pkgvername}"
-
+url="https://microsandbox.dev"
 license=('Apache-2.0')
-
-provides=("${_pkgexec}")
+provides=(msb)
 
 makedepends=('clang' 'cargo')
-depends=('glibc' 'libgcc')
+depends=()
 
 options=('!strip' '!lto')
 
-source=("${_pkgname}-${_pkgvername}.crate::https://crates.io/api/v1/crates/${_cratename}/${_pkgvername}/download"
-		"LICENSE-${pkgver}::${_urlraw}/LICENSE")
-sha256sums=('a2c21dc89f4fae5f8bfe1d30eba356806c477d64b9ef3a61593c88c3173e0da7'
-            'a276ca3381fefb9cde42fccae847856085c76027557d62eee83f057eb6c53433')
+source=("git+https://github.com/superradcompany/microsandbox.git#commit=051eb600cca8c47147264ee5cb90a490ec14b395")
+sha256sums=('2e7ae9440473bfbf6075a3c286f1f05900c233f52501a81e01ade735820458cd')
 
-
-prepare() {
-	cd ${srcdir}/${_cratename}-${_pkgvername} || exit 1
-
-	cargo fetch --locked --target "${CARCH}-unknown-linux-gnu"
-}
 
 build() {
-	cd ${srcdir}/${_cratename}-${_pkgvername} || exit 1
+	cd "microsandbox"
 
-	export CC="clang"
-	export CXX="clang++"
-
-	RUSTFLAGS="--remap-path-prefix=$(pwd)=/build/" cargo build --release --locked
+	RUSTFLAGS="--remap-path-prefix=$(pwd)=/build/" \
+    cargo build --release --no-default-features --features embed-binaries,net,ssh,keyring -p microsandbox-cli
 
 	mkdir -p "./completions"
 
@@ -58,7 +36,7 @@ build() {
 }
 
 package() {
-	cd ${srcdir}/${_cratename}-${_pkgvername} || exit 1
+	cd "microsandbox"
 
 	install -dm755 "${pkgdir}"/usr/{bin,lib}
 
