@@ -1,0 +1,24 @@
+pkgbase = python-pylinearcapr
+	pkgdesc = Cython bindings and Python interface to LinearCapR, a fast method to compute structural-context probabilities for RNA nucleotides.
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/althonos/pylinearcapr
+	arch = i686
+	arch = pentium4
+	arch = x86_64
+	arch = arm
+	arch = armv6h
+	arch = armv7h
+	arch = aarch64
+	license = MIT
+	makedepends = cython
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = python-scikit-build-core
+	depends = python
+	source = https://files.pythonhosted.org/packages/source/p/pylinearcapr/pylinearcapr-0.1.0.tar.gz
+	sha256sums = 36f0c743475c079b294407436504d97c5e9fdbe53e2f64189ccc76cd033179e1
+
+pkgname = python-pylinearcapr
