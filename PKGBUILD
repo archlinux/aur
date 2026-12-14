@@ -1,6 +1,6 @@
 # Maintainer: Ismaïl Bahloul <i.bahloul01@gmail.com>
 pkgname=omenctl
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Fans and power for HP OMEN laptops (fan control verified on 88D2; power/monitoring portable)"
 arch=('any')
@@ -16,7 +16,7 @@ optdepends=(
 conflicts=('omenctl-git' 'omenctl-bin')
 install="$pkgname.install"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e7c877e78486dfb6116c3ed2793dc918e4fb3f2cf736424425c6f0d3f2987b97')
+sha256sums=('581ef3dfdadbc1dedbe103ed39771b39394373bbd28aedd807b0b0544de26ec7')
 
 check() {
   cd "$pkgname-$pkgver"
