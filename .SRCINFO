@@ -1,6 +1,6 @@
 pkgbase = elephicon
 	pkgdesc = Generates Apple ICNS and Microsoft ICO files from PNG, SVG and other images.
-	pkgver = 5.0.1
+	pkgver = 5.0.2
 	pkgrel = 1
 	url = https://github.com/sprout2000/elephicon
 	arch = any
@@ -10,13 +10,14 @@ pkgbase = elephicon
 	makedepends = rustup
 	makedepends = npm
 	makedepends = gendesk
+	makedepends = imagemagick
 	depends = gtk3
 	depends = gdk-pixbuf2
 	depends = webkit2gtk-4.1
 	depends = libayatana-indicator
 	depends = libappindicator
 	conflicts = elephicon
-	source = elephicon-5.0.1.tar.gz::https://github.com/sprout2000/elephicon/archive/refs/tags/v5.0.1.tar.gz
-	sha256sums = 81580f34184ddbc6fb4858d8f97490fbb9bb7964816b552b81ee64cc9be784e6
+	source = elephicon-5.0.2.tar.gz::https://github.com/sprout2000/elephicon/archive/refs/tags/v5.0.2.tar.gz
+	sha256sums = 14c8741ba7f53da74db575fab2141c850f0873cc52a24a338e6e09613f67ab84
 
 pkgname = elephicon

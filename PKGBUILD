@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=elephicon
-pkgver=5.0.1
+pkgver=5.0.2
 _nodeversion=24
 pkgrel=1
 pkgdesc="Generates Apple ICNS and Microsoft ICO files from PNG, SVG and other images."
@@ -23,17 +23,9 @@ makedepends=(
 	'gendesk'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('81580f34184ddbc6fb4858d8f97490fbb9bb7964816b552b81ee64cc9be784e6')
+sha256sums=('14c8741ba7f53da74db575fab2141c850f0873cc52a24a338e6e09613f67ab84')
 _get_project_dir() {
-	find "${srcdir}" -name "src-tauri" -type d ! -path "*/node_modules/*" 2>/dev/null | \
-		while read -r tauri_dir; do
-			[ -f "${tauri_dir}/Cargo.toml" ] || continue
-			local dir="${tauri_dir}"
-			until [ -f "${dir}/package.json" ] || [ "$dir" = "${srcdir}" ] || [ "$dir" = "/" ]; do
-				dir="$(dirname "$dir")"
-			done
-			[ -f "${dir}/package.json" ] && { echo "$dir"; return; }
-		done
+	printf '%s\n' "${srcdir}/${pkgname}-${pkgver}"
 }
 _ensure_local_nvm() {
 	local NVM_DIR="${srcdir}/.nvm"
@@ -46,8 +38,17 @@ _get_app_dir() {
 		-exec sh -c 'for f in "$1"/*; do [ -f "$f" ] && [ -x "$f" ] && exit 0; done; exit 1' _ {} \; \
 		-print -quit 2>/dev/null
 }
-_set_rust_build_env() {
+_set_build_cache() {
 	export HOME="${srcdir}/.home"
+	export XDG_CACHE_HOME="${HOME}/.cache"
+	export XDG_CONFIG_HOME="${HOME}/.config"
+	export XDG_DATA_HOME="${HOME}/.local/share"
+	export XDG_STATE_HOME="${HOME}/.local/state"
+	mkdir -p "${HOME}" "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_DATA_HOME}" "${XDG_STATE_HOME}"
+}
+_set_rust_build_env() {
+	_set_build_cache
+	export RUSTUP_HOME="${HOME}/.rustup"
 	export CARGO_HOME="${HOME}/.cargo"
 	export CARGO_NET_GIT_FETCH_WITH_CLI=true
 	export CARGO_NET_RETRY=5
@@ -55,17 +56,19 @@ _set_rust_build_env() {
 	export CARGO_INCREMENTAL=0
 	export CARGO_TERM_COLOR=never
 	export CARGO_PROFILE_RELEASE_STRIP=symbols
-	mkdir -p "${HOME}" "${CARGO_HOME}"
+	mkdir -p "${RUSTUP_HOME}" "${CARGO_HOME}"
 }
+makedepends+=('imagemagick')
 _generate_icons() {
-	local _src="$(_get_project_dir)/src-tauri/icons/icon.png" _s _max _last=0 _sizes=()
-	_max=$(magick identify -format '%[fx:min(w,h)]' "${_src}") || return 1
-	for (( _s=16; _s<=_max; _s*=2 )); do
-		_sizes+=("$_s"); _last=$_s; (( _s<=64 && _s*3/2<=_max )) && { _sizes+=("$((_s*3/2))"); _last=$((_s*3/2)); }
-	done
-	(( _max > _last )) && _sizes+=("$_max")
-	for _s in "${_sizes[@]}"; do
-		install -d "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps"; magick "${_src}" -background none -filter Lanczos -resize "${_s}x${_s}^" -gravity center -extent "${_s}x${_s}" -strip -define png:compression-level=9 "${pkgdir}/usr/share/icons/hicolor/${_s}x${_s}/apps/${pkgname}.png"
+	local _src="$(_get_project_dir)/src-tauri/icons/icon.png" _max _size
+	local _dir="${pkgdir}/usr/share/icons/hicolor"
+	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
+	for _size in 16 24 32 48 64 96 128 256 512 1024; do
+		(( _size <= _max )) || continue
+		install -d "${_dir}/${_size}x${_size}/apps"
+		magick "$_src" -background none -filter Lanczos -resize "${_size}x${_size}^" \
+			-gravity center -extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 "${_dir}/${_size}x${_size}/apps/${pkgname}.png"
 	done
 }
 prepare() {
