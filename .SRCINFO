@@ -1,7 +1,7 @@
 pkgbase = unsloth-llama.cpp-rocm-git
 	pkgdesc = Unsloth's llama.cpp fork with ROCm/HIP backend (host-native GPU target) - llama-server, quantize and ggml libraries
-	pkgver = b13146.r0.gb9f8a2b11
-	pkgrel = 1
+	pkgver = b13171.mix.fb9792b
+	pkgrel = 3
 	url = https://github.com/unslothai/llama.cpp
 	arch = x86_64
 	license = MIT
@@ -24,7 +24,7 @@ pkgbase = unsloth-llama.cpp-rocm-git
 	depends = python
 	provides = unsloth-llama.cpp
 	conflicts = unsloth-llama.cpp
-	source = llama.cpp::git+https://github.com/unslothai/llama.cpp.git#commit=b9f8a2b11b3ce7fbc8e13e257ccc14fdcb101499
+	source = llama.cpp::git+https://github.com/unslothai/llama.cpp.git#commit=b13171-mix-fb9792b
 	sha512sums = SKIP
 
 pkgname = unsloth-llama.cpp-rocm-git

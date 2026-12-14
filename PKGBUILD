@@ -8,9 +8,16 @@
 # installed (no gfx90a-specific hardcoding).
 
 pkgname=unsloth-llama.cpp-rocm-git
-pkgver=b13146.r0.gb9f8a2b11
-_commit=b9f8a2b11b3ce7fbc8e13e257ccc14fdcb101499
-pkgrel=1
+pkgver=b13171.mix.fb9792b
+_commit='b13171-mix-fb9792b'
+pkgrel=3
+# ROCm install prefix. rocm-core exports ROCM_PATH in /etc/profile.d/rocm.sh;
+# honor it and fall back to Arch's standard prefix. Every ROCm path below is
+# derived from this so the package builds on any ROCm layout -- nothing is
+# tied to the build machine. GPU targets are NOT pinned: HIP's amdgpu-arch
+# detects the native GPU at makepkg time, so each user builds for their card.
+: "${ROCM_PATH:=/opt/rocm}"
+export ROCM_PATH
 pkgdesc="Unsloth's llama.cpp fork with ROCm/HIP backend (host-native GPU target) - llama-server, quantize and ggml libraries"
 arch=('x86_64')
 url='https://github.com/unslothai/llama.cpp'
@@ -33,31 +40,22 @@ makedepends=(
 source=("llama.cpp::git+https://github.com/unslothai/llama.cpp.git#commit=$_commit")
 sha512sums=('SKIP')
 
-pkgver() {
-  cd "$srcdir/llama.cpp"
-  # The fork tags prebuilt nightlies as b<count>-mix-<sha>; use the tag when
-  # reachable, otherwise <count>.g<sha> so every commit bumps pkgver.
-  if _d=$(git describe --tags --long 2>/dev/null); then
-    printf '%s' "$_d" | sed -E 's/^b([0-9]+)-mix-([0-9a-f]+)-([0-9]+)-g([0-9a-f]+)/b\1.r\3.g\4/'
-  else
-    printf 'r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
-  fi
-}
-
 build() {
   cd "$srcdir/llama.cpp"
-  export HIP_PATH=/opt/rocm
-  export ROCM_PATH=/opt/rocm
+  export HIP_PATH="$ROCM_PATH"
   export HIP_PLATFORM=amd
-  export HIP_DEVICE_LIB_PATH=/opt/rocm/lib/llvm/amdgcn/bitcode
-  export CMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang
-  export CMAKE_CXX_COMPILER=/opt/rocm/llvm/bin/clang++
+  # Pass the prefix explicitly to the HIP/compiler checks: the clang++
+  # symlink that CMake canonicalizes may not have rocm.cfg beside it, and
+  # the device-lib subdir differs between the official rocm-device-libs
+  # ($ROCM_PATH/amdgcn/bitcode) and vendor stacks. --rocm-path resolves both.
+  _rocm_flags="--rocm-path=$ROCM_PATH"
 
   cmake -S . -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang \
-    -DCMAKE_CXX_COMPILER=/opt/rocm/llvm/bin/clang++ \
-    -DCMAKE_CXX_FLAGS="-I/opt/rocm/include" \
+    -DCMAKE_C_COMPILER="$ROCM_PATH/llvm/bin/clang" \
+    -DCMAKE_CXX_COMPILER="$ROCM_PATH/llvm/bin/clang++" \
+    -DCMAKE_CXX_FLAGS="-I$ROCM_PATH/include $_rocm_flags" \
+    -DCMAKE_HIP_FLAGS="$_rocm_flags" \
     -DGGML_HIP=ON \
     -DBUILD_SHARED_LIBS=ON \
     -DLLAMA_BUILD_TESTS=OFF \
@@ -90,7 +88,7 @@ package() {
   # HIP clang bakes its build-path and compiler lib dirs into RUNPATH; strip
   # the stale srcdir entries and keep only the relocatable + ROCm runtime dirs.
   find "$_dest/build/bin" -maxdepth 1 -type f \( -name '*.so*' -o -perm -u+x \) \
-    -exec patchelf --force-rpath --set-rpath '$ORIGIN:/opt/rocm/lib' {} + 2>/dev/null || true
+    -exec patchelf --force-rpath --set-rpath "\$ORIGIN:$ROCM_PATH/lib" {} + 2>/dev/null || true
   # Top-level symlinks expected by unsloth_zoo / Studio.
   ln -s build/bin/llama-server "$_dest/llama-server"
   ln -s build/bin/llama-quantize "$_dest/llama-quantize"
