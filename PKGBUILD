@@ -2,7 +2,7 @@
 
 _pkgname="dstask"
 pkgname="${_pkgname}-bin"
-pkgver=1.2.0
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="A terminal-based TODO manager with git-based sync + markdown notes per task"
 arch=(
@@ -36,12 +36,12 @@ source_x86_64=(
   "${_pkgname}-${pkgver}-x86_64::${_url}/releases/download/v${pkgver}/${_pkgname}-linux-amd64"
   "${_pkgname}-import-${pkgver}-x86_64::${_url}/releases/download/v${pkgver}/${_pkgname}-import-linux-amd64"
 )
-sha256sums=('b2300c934b32ab9c982652d8c39f87bcd9f13b6949327ef2d5b0cb19dff16ba4'
+sha256sums=('c60bbf6c943b9709e69315de0625bc0d55e1205b3337cf67e4b2104f47af0fc6'
             'f1630544f9da6d125967a9224cee919b686a7b2b3ea37d7ecbfa8216b2837534')
-sha256sums_armv7h=('a178f3cdea63a2840dc4b975fd7a80d990b76a1689f3e2e79d033535c4399621'
-                   '31c4811aa89585453d9a8fc1198bb97d05ef19a72b9a41cd65fe85a827a033af')
-sha256sums_x86_64=('3ea101cae753e8b9ebb58e770a402e87ddf9b3f4b8a7ec282db09a7cd92d92ce'
-                   'dcfabc8d77e0122ed311763d8fc39823d81f25ef59544e4c5686214813fdd000')
+sha256sums_armv7h=('c2279a9b28928ce8fd5562e5aad33a1f94db967d628048cb16337231defb5393'
+                   '4c67ca36fa5e6eae93446b643a9fb3a7a865b009af4c6c8941710c868f5a6bd2')
+sha256sums_x86_64=('95fb8f38089c40b017c8a281c6783a4ab2d341640be285b7244f947c85420850'
+                   '6bc491a827e1c918bd340c3a6003a46d094665733163c6890381084198d7371c')
 
 prepare() {
   cd "${srcdir}"
