@@ -2,7 +2,7 @@
 
 _pkgname=telegram-tdlib
 pkgname=${_pkgname}
-pkgver=1.8.71
+pkgver=1.8.72
 pkgrel=1
 pkgdesc='Cross-platform library for building Telegram clients'
 arch=('i686' 'x86_64' 'armv7h' 'aarch64')
@@ -13,8 +13,8 @@ makedepends=('make' 'gcc' 'cmake' 'gperf' 'git')
 provides=('telegram-tdlib')
 conflicts=('telegram-tdlib')
 options=('!lto' '!debug')
-source=("${_pkgname}-${pkgver}::git+https://github.com/tdlib/td.git#commit=f10611ee1f03f91ddae8185483a1ccfd3d664668")
-sha256sums=('375316033e8b9e7cb1f81e6a57f8714edb84adb01cb9bb1db6977723c112c7af')
+source=("${_pkgname}-${pkgver}::git+https://github.com/tdlib/td.git#commit=13dc0eb1222c037858df722cb0141ec436bb23b2")
+sha256sums=('9862b647996e1935fb9c9adeed98ff9f684d236d5e390d1b46d770282ec705b6')
 
 build() {
   cd "${srcdir}/${_pkgname}-${pkgver}" || exit
