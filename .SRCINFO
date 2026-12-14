@@ -1,6 +1,6 @@
 pkgbase = openrig-bin
 	pkgdesc = Open-source guitar multi-effects pedalboard: NAM, LV2 and impulse responses
-	pkgver = 0.31.0
+	pkgver = 0.32.0
 	pkgrel = 1
 	url = https://github.com/Siryu6/OpenRig
 	arch = x86_64
@@ -26,13 +26,13 @@ pkgbase = openrig-bin
 	optdepends = jack: JACK audio backend
 	provides = openrig
 	conflicts = openrig
-	source = openrig-0.31.0.svg::https://raw.githubusercontent.com/Siryu6/OpenRig/v0.31.0/os/board/common/splash/splash.svg
+	source = openrig-0.32.0.svg::https://raw.githubusercontent.com/Siryu6/OpenRig/v0.32.0/os/board/common/splash/splash.svg
 	source = openrig.desktop
 	sha256sums = 7b681e71a25f758d295065fac871f1383e260105ddf8d49cefc5dfbb4497da8a
 	sha256sums = cfc443010569356a4059993d93ffde9c6043d96afeddbab733338e3bcb5f5f75
-	source_x86_64 = https://github.com/Siryu6/OpenRig/releases/download/v0.31.0/openrig-0.31.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 8042160fefd52d5fd333bd394f6b0c96df00fec1255ee9a2195156d9e1030f36
-	source_aarch64 = https://github.com/Siryu6/OpenRig/releases/download/v0.31.0/openrig-0.31.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 8ee3e8e0f297baa3f5156ad710aace8ae5812faa61e1b862d7fcfe7e245164db
+	source_x86_64 = https://github.com/Siryu6/OpenRig/releases/download/v0.32.0/openrig-0.32.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 364b5f8cd1e47dead548e7cd16fb0999bcf010ffd76a736291545769f780e99e
+	source_aarch64 = https://github.com/Siryu6/OpenRig/releases/download/v0.32.0/openrig-0.32.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = a947663e16a01c585a57ca653ae74cd4fb6142d734619216301b4cf5ee3837e7
 
 pkgname = openrig-bin
