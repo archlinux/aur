@@ -1,6 +1,6 @@
 pkgbase = pdfio-git
 	pkgdesc = A simple C library for reading and writing PDF files
-	pkgver = 1.6.0.r124.g1a7fb15
+	pkgver = 1.6.0.r165.gee61b85
 	pkgrel = 1
 	url = https://www.msweet.org/pdfio/
 	arch = x86_64

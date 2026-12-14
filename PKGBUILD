@@ -2,7 +2,7 @@
 
 _pkgname=pdfio
 pkgname="${_pkgname}"-git
-pkgver=1.6.0.r124.g1a7fb15
+pkgver=1.6.0.r165.gee61b85
 pkgrel=1
 pkgdesc='A simple C library for reading and writing PDF files'
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd ${_pkgname}
-  git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+  git describe --long --tags | sed 's/^v//;s/-/.r/;s/-/./g'
 }
 
 build() {
