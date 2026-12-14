@@ -1,6 +1,6 @@
 # Maintainer: Anas Elgarhy <anas.elgarhy.dev@gmail.com>
 pkgname=gitpane
-pkgver=0.20.3
+pkgver=0.22.0
 pkgrel=1
 pkgdesc='Multi-repo Git workspace dashboard for the terminal'
 arch=(
@@ -32,8 +32,8 @@ source=(
     '0001-clean-disable-the-self-update-subcommand.patch'
 )
 sha256sums=(
-    '5a911a94ac44aabed9dceed09c7799958e9fd31981554af1372d71c1ceec5111'
-    '585746e0713807290faffbb4521668c1f15d1d96ecef6a7cc0b393dce272d2c3'
+    'a0dcf5b342c24bcddee71e4794a7b899ecf42c778397631959234c251ec0edfd'
+    '220b5b9efabfe89220b675d6ecc2690d1a6c3c177234959030121a92c100c406'
 )
 
 prepare() {
