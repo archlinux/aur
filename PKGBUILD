@@ -1,7 +1,7 @@
 # Maintainer: Ary Kleinerman <kleinerman at gmail dot com>
 #
 pkgname=yubico-authenticator-bin
-pkgver=7.5.0
+pkgver=7.5.2
 pkgdesc="Cross-platform application for managing your YubiKey's second factor credentials (version 7)"
 arch=('x86_64')
 url="https://github.com/Yubico/yubioath-flutter"
@@ -21,7 +21,7 @@ validpgpkeys=(
     '20EE325B86A81BCBD3E56798F04367096FBA95E8'
 )
 
-sha256sums=('4fa2be54df0dd605ad19cc11db43cc08f5621513dba2e41c97cd1142c32289cb'
+sha256sums=('94303a5745d181cde14adfd72d050a00561f4e779a824b8ad9c4b6ff77f82ac2'
             'SKIP')
 
 # If the installation fails with 'One or more PGP signatures could not be verified',

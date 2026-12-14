@@ -1,6 +1,6 @@
 pkgbase = yubico-authenticator-bin
 	pkgdesc = Cross-platform application for managing your YubiKey's second factor credentials (version 7)
-	pkgver = 7.5.0
+	pkgver = 7.5.2
 	pkgrel = 1
 	url = https://github.com/Yubico/yubioath-flutter
 	arch = x86_64
@@ -8,13 +8,13 @@ pkgbase = yubico-authenticator-bin
 	depends = ccid
 	optdepends = gnome-screenshot: QR scanning feature on GNOME
 	optdepends = spectacle: QR scanning feature on KDE
-	provides = yubico-authenticator=7.5.0
+	provides = yubico-authenticator=7.5.2
 	conflicts = yubico-authenticator
 	options = !strip
-	source = https://github.com/Yubico/yubioath-flutter/releases/download/7.5.0/yubico-authenticator-7.5.0-linux-x64.tar.gz
-	source = https://github.com/Yubico/yubioath-flutter/releases/download/7.5.0/yubico-authenticator-7.5.0-linux-x64.tar.gz.sig
+	source = https://github.com/Yubico/yubioath-flutter/releases/download/7.5.2/yubico-authenticator-7.5.2-linux-x64.tar.gz
+	source = https://github.com/Yubico/yubioath-flutter/releases/download/7.5.2/yubico-authenticator-7.5.2-linux-x64.tar.gz.sig
 	validpgpkeys = 20EE325B86A81BCBD3E56798F04367096FBA95E8
-	sha256sums = 4fa2be54df0dd605ad19cc11db43cc08f5621513dba2e41c97cd1142c32289cb
+	sha256sums = 94303a5745d181cde14adfd72d050a00561f4e779a824b8ad9c4b6ff77f82ac2
 	sha256sums = SKIP
 
 pkgname = yubico-authenticator-bin
