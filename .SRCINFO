@@ -3,7 +3,6 @@ pkgbase = supermariowar-git
 	pkgver = r1838.d6f8cc3e
 	pkgrel = 1
 	url = https://github.com/mmatyas/supermariowar
-	arch = i686
 	arch = x86_64
 	license = GPL
 	makedepends = git
