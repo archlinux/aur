@@ -1,5 +1,5 @@
 pkgname=essc-git
-pkgver=0.3.0.r0.ge4d509a
+pkgver=0.4.0.r0.g6603074
 pkgrel=1
 pkgdesc="Universal, ultra-lightweight hybrid systems programming language (E// compiler and bytecode VM)"
 arch=('x86_64' 'i686' 'aarch64' 'riscv64')
@@ -31,7 +31,7 @@ build() {
 
 check() {
   cd "$srcdir/$pkgname"
-  make test-apps
+  make test-apps test-tools
 }
 
 package() {
@@ -40,5 +40,5 @@ package() {
   install -Dm755 essvm "$pkgdir/usr/bin/essvm"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
-  cp -r docs "$pkgdir/usr/share/doc/$pkgname/"
+  cp -r docs releases tools "$pkgdir/usr/share/doc/$pkgname/"
 }
