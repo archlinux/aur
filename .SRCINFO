@@ -1,6 +1,6 @@
 pkgbase = bilibili-bin
 	pkgdesc = Bilibili official desktop client.哔哩哔哩官方客户端linux移植版。
-	pkgver = 1.21.0_2
+	pkgver = 1.21.1_1
 	pkgrel = 1
 	epoch = 5
 	url = https://github.com/msojocs/bilibili-linux
@@ -8,20 +8,23 @@ pkgbase = bilibili-bin
 	arch = x86_64
 	license = MIT
 	depends = ffmpeg
-	depends = electron45
 	depends = libappindicator
 	depends = libinput
-	provides = bilibili=1.21.0_2
+	provides = bilibili=1.21.1_1
 	conflicts = bilibili
-	source = LICENSE-1.21.0_2::https://raw.githubusercontent.com/msojocs/bilibili-linux/v1.21.0-2/license
+	source = LICENSE-1.21.1_1::https://raw.githubusercontent.com/msojocs/bilibili-linux/v1.21.1-1/license
 	source = bilibili.js
 	source = bilibili.sh
 	sha256sums = 21668b8229199de1a523b82805c80d6e110a67fef5766aa7cc3c7df4416d1468
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = bilibili-1.21.0_2-aarch64.AppImage::https://github.com/msojocs/bilibili-linux/releases/download/v1.21.0-2/bilibili-1.21.0-arm64.AppImage
-	sha256sums_aarch64 = 24702edde9ca8e1a4b0a8b8b54c583a25e0a6af46cc4b1bc3058c612814a1355
-	source_x86_64 = bilibili-1.21.0_2-x86_64.AppImage::https://github.com/msojocs/bilibili-linux/releases/download/v1.21.0-2/bilibili-1.21.0-x86_64.AppImage
-	sha256sums_x86_64 = d78ceafdaabf6d8ce4539daa9bcdba9e3d4e531fc02e881b4eb99a8f3a4df1f3
+	source_aarch64 = bilibili-1.21.1_1-aarch64.AppImage::https://github.com/msojocs/bilibili-linux/releases/download/v1.21.1-1/bilibili-1.21.1-arm64.AppImage
+	sha256sums_aarch64 = d06ba206d28ac13cc0ca80c6b5f7520e5ce5be589b2b1bda9e4509a6ad2e4040
+	source_x86_64 = bilibili-1.21.1_1-x86_64.AppImage::https://github.com/msojocs/bilibili-linux/releases/download/v1.21.1-1/bilibili-1.21.1-x86_64.AppImage
+	sha256sums_x86_64 = df3cd3250f3ef8d2d11c239c84e32a66fea31f446191352732cff4a8c39cecf6
 
 pkgname = bilibili-bin
+	depends = ffmpeg
+	depends = libappindicator
+	depends = libinput
+	depends = electron
