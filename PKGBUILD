@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=akca-bin
-pkgver=0.3.3
+pkgver=0.3.5
 pkgrel=1
 pkgdesc="Web security scanner"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/akha-se
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/akca-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/akca-linux-arm64")
 sha256sums=('f4d9b0aad8ff9e650f5890fa3eeb7c1311479cab901f8a9b416a2d9acaf54266')
-sha256sums_x86_64=('4962e78d4cea08c3a9ee069813f6b5d9b7f046acc97bb6ce34c593f684ba0b8a')
-sha256sums_aarch64=('d52e711b28ea6e24cf0ae6e10ff14c1ad18c6a8c35cfd8a68f23a85118eae326')
+sha256sums_x86_64=('e8f92c6ff11785c78bb57b33bb404e006851975fd9eb88e6cdc3c92c82b6984b')
+sha256sums_aarch64=('a4c01d656c5df2eae175c42f90cfdd9ef49933dcd8158f55fd1a769baed51abc')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/akca"
