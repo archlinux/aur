@@ -2,11 +2,11 @@
 
 pkgname=rassumfrassum
 pkgver=0.3.5
-pkgrel=1
+pkgrel=2
 pkgdesc="LSP/JSONRPC multiplexer for connecting one LSP client to multiple servers"
 arch=('any')
 url="https://github.com/joaotavora/rassumfrassum"
-license=('GPL3')
+license=('GPL-3.0-or-later')
 depends=('python>=3.10')
 makedepends=('python-setuptools' 'python-wheel' 'python-build' 'python-installer' 'git')
 source=("${pkgname}-${pkgver}::git+https://github.com/joaotavora/rassumfrassum.git#tag=v${pkgver}")
