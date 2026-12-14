@@ -1,6 +1,6 @@
 pkgbase = python-njulogin
 	pkgdesc = The Nanjing University login module, which can be used to login to the various campus web sites
-	pkgver = 5.1.2
+	pkgver = 5.1.3
 	pkgrel = 1
 	url = https://github.com/Do1e/NJUlogin
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = python-njulogin
 	depends = python-pycryptodome>=3.21.0
 	depends = python-cryptography>=43.0.0
 	depends = python-qrcode>=8.2
-	source = python-njulogin-5.1.2.tar.gz::https://files.pythonhosted.org/packages/4d/bc/fc3015ee3260b08a35b6364140e332043fda1c40003fd2ec1f27c437e061/njulogin-5.1.2.tar.gz
-	sha256sums = e35237e624bbf5dca0405dad0640bb99447f12e87f26b00a8853a60c8654b0b8
+	source = python-njulogin-5.1.3.tar.gz::https://files.pythonhosted.org/packages/be/45/f73293d21a18c3d236ecf607b453094f1d53302f65da22434213974feee2/njulogin-5.1.3.tar.gz
+	sha256sums = ac030b17f5d893caa9bfb544cfd69987448e7937590919e2ddc5254ad48f805c
 
 pkgname = python-njulogin

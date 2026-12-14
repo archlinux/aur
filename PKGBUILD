@@ -1,7 +1,7 @@
 # Maintainer: Do1e <https://aur.archlinux.org/account/Do1e>
 
 pkgname=python-njulogin
-pkgver=5.1.2
+pkgver=5.1.3
 pkgrel=1
 pkgdesc="The Nanjing University login module, which can be used to login to the various campus web sites"
 arch=('any')
@@ -22,8 +22,8 @@ makedepends=(
   'python-installer'
 )
 
-source=("$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/4d/bc/fc3015ee3260b08a35b6364140e332043fda1c40003fd2ec1f27c437e061/njulogin-5.1.2.tar.gz")
-sha256sums=('e35237e624bbf5dca0405dad0640bb99447f12e87f26b00a8853a60c8654b0b8')
+source=("$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/be/45/f73293d21a18c3d236ecf607b453094f1d53302f65da22434213974feee2/njulogin-5.1.3.tar.gz")
+sha256sums=('ac030b17f5d893caa9bfb544cfd69987448e7937590919e2ddc5254ad48f805c')
 
 build() {
   cd "njulogin-$pkgver"
