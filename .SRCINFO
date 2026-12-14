@@ -1,6 +1,6 @@
 pkgbase = claude-sessions-bin
 	pkgdesc = Fuzzy finder for every Claude Code session on this machine, continues the one you pick (prebuilt static binary)
-	pkgver = 0.1.2
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/koenhendriks/claude-sessions
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = claude-sessions-bin
 	provides = claude-sessions
 	conflicts = claude-sessions
 	options = !debug
-	source = https://github.com/koenhendriks/claude-sessions/releases/download/v0.1.2/claude-sessions-0.1.2-x86_64-linux.tar.gz
-	sha256sums = 85e39783bc4d195ceb5484038fff1d5cfee42860704305bdd2c2e80c8e2c8e7d
+	source = https://github.com/koenhendriks/claude-sessions/releases/download/v0.2.0/claude-sessions-0.2.0-x86_64-linux.tar.gz
+	sha256sums = f1e54bb4e14cd046630327add3b8157c144846ab1fc628a714ec02867c94d2ed
 
 pkgname = claude-sessions-bin

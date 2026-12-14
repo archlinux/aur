@@ -1,7 +1,7 @@
 # Maintainer: Koen Hendriks <info@koenhendriks.nl>
 
 pkgname=claude-sessions-bin
-pkgver=0.1.2
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Fuzzy finder for every Claude Code session on this machine, continues the one you pick (prebuilt static binary)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ options=('!debug')
 optdepends=('claude-code: the Claude Code CLI that sessions are opened with')
 _src="claude-sessions-$pkgver-x86_64-linux"
 source=("$url/releases/download/v$pkgver/$_src.tar.gz")
-sha256sums=('85e39783bc4d195ceb5484038fff1d5cfee42860704305bdd2c2e80c8e2c8e7d')
+sha256sums=('f1e54bb4e14cd046630327add3b8157c144846ab1fc628a714ec02867c94d2ed')
 
 package() {
 	cd "$_src"
