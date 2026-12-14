@@ -1,5 +1,5 @@
 pkgname=mingw-w64-agrum
-pkgver=3.5.0
+pkgver=3.5.1
 pkgrel=1
 pkgdesc="C++ Bayesian networks library (mingw-w64)"
 license=('LGPL')
@@ -9,7 +9,7 @@ depends=('mingw-w64-crt')
 makedepends=('mingw-w64-cmake')
 options=('!buildflags' 'staticlibs' '!strip')
 source=("https://gitlab.com/agrumery/aGrUM/-/archive/${pkgver}/aGrUM-${pkgver}.tar.bz2")
-sha256sums=('4f28e25cd2058d9d946ce1c9467f5f9119225a571c30c7c1550f3c9425ca2d7e')
+sha256sums=('fb2e0fca69cdbf65bfe155954543533d707cfbe78ae127361f6e2f7e880f1ebc')
 
 _architectures=${MINGW_W64_ARCHS:-x86_64-w64-mingw32}
 
