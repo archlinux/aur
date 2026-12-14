@@ -1,0 +1,17 @@
+pkgbase = tokedex-bin
+	pkgdesc = Self-hosted gateway for language model APIs: routing, token management and a dashboard (official prebuilt build)
+	pkgver = 0.1.4
+	pkgrel = 1
+	url = https://tokedex.artificialanalysis.ai/
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = curl
+	makedepends = libarchive
+	depends = nodejs>=22.23.4
+	provides = tokedex
+	conflicts = tokedex
+	options = !strip
+	options = !debug
+
+pkgname = tokedex-bin
