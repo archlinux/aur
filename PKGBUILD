@@ -2,7 +2,7 @@
 
 pkgname=antifennel-git
 pkgver=0.3.2.r2.g613a075
-pkgrel=2
+pkgrel=3
 pkgdesc="Turn Lua code into Fennel code"
 arch=('any')
 url="https://git.sr.ht/~technomancy/antifennel"
@@ -27,4 +27,5 @@ build() {
 package() {
   cd "${pkgname}"
   make install PREFIX="$pkgdir/usr"
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
