@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 
 pkgname=hypergryph-launcher-dwproton
-pkgver=1.6.0.1601
+pkgver=1.7.4.1701
 pkgrel=1
 pkgdesc='Unofficial DWProton integration for the official Hypergryph Launcher'
 arch=('x86_64')
@@ -16,7 +16,7 @@ source=(
   'LICENSE'
 )
 sha256sums=(
-  '50be91ad06fe736e71cf6f615f14f3dca423169c3fd3425987b9fa97af5fc5eb'
+  'e5a0fe90edac173c2bfce84974650186516ab8fe548bed17c44c7905b07907d4'
   '6ee4721a75a608651db512570c052fde5f072f45c961293eb0817bf82f59e47b'
   'e43689ed5dbd460be77c4f8ecc14a1285671194f11f711520a7be8d8d6d847f7'
 )

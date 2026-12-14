@@ -5,8 +5,8 @@
 set -euo pipefail
 
 readonly APP_ID='hypergryph-launcher-dwproton'
-readonly PACKAGE_VERSION='1.6.0.1601'
-readonly INSTALLER_SHA256='341c4b9c8b8c4923cec9c7ebd6cb466dcc03e94b7ba3f5dd1449bb218c3dd959'
+readonly PACKAGE_VERSION='1.7.4.1701'
+readonly INSTALLER_SHA256='4b2779b146cea254e6061b7a8b922edf135aa69c3fde37632c0a4f9af2995c42'
 readonly INSTALLER_URL='https://launcher.hypergryph.com/launcher/get_latest_launcher?appcode=abYeZZ16BPluCFyT&ta=arknights&channel=1'
 readonly data_home="${XDG_DATA_HOME:-$HOME/.local/share}"
 readonly cache_home="${XDG_CACHE_HOME:-$HOME/.cache}"
