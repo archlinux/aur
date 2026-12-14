@@ -14,7 +14,7 @@
 pkgname=strata-terminal-bin
 _relver=0.2.31
 pkgver=0.1.80
-pkgrel=1
+pkgrel=2
 pkgdesc='Strata Terminal: run big AI models locally with an OpenAI/Anthropic-compatible API (prebuilt)'
 arch=('x86_64')
 url='https://github.com/Niko1221/Strata'
