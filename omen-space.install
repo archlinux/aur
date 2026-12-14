@@ -1,0 +1,36 @@
+# pacman install script for omen-space(-git).
+# Packages may not enable services or change user groups themselves, so this
+# only tells the user what to run.
+
+post_install() {
+    cat <<'EOF'
+
+==> OMEN Space installed. To finish:
+    1. Start the daemon, now and at every boot:
+         sudo systemctl enable --now omen-space-daemon
+    2. Let your user talk to the daemon without being in wheel/adm:
+         sudo usermod -aG omen-hw "$USER"
+       then log out and back in.
+    3. Reboot, so the hp-wmi / hp-omen-extra drivers that DKMS just built
+       replace the kernel's own hp-wmi.
+
+    Updates come from your AUR helper (for -git: yay -Syu --devel),
+    not from the app's Update button.
+
+EOF
+}
+
+post_upgrade() {
+    if systemctl is-active --quiet omen-space-daemon 2>/dev/null; then
+        systemctl try-restart omen-space-daemon >/dev/null 2>&1 || true
+        echo "==> omen-space-daemon restarted."
+    fi
+    echo "==> If the hp-wmi / hp-omen-extra drivers changed, reboot to load them."
+}
+
+post_remove() {
+    cat <<'EOF'
+==> OMEN Space removed. Settings stay in /etc/omen-space and
+    /var/lib/omen-space-daemon; delete them by hand if you don't need them.
+EOF
+}
