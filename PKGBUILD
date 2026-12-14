@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=ipatool-rs-bin
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="TUI and CLI for searching and downloading iOS App Store IPA files, including older versions"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/ipatool-rs-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::${_dl}/ipatool-rs-aarch64-unknown-linux-gnu.tar.xz")
-sha256sums_x86_64=('31eedb32a863db597f345f81723f1802de9adaf91b25926ad73a267b79696534')
-sha256sums_aarch64=('b5014946b59799031bb8ec1e95dc37f682b1c957c97af1c93eeaecaeb959e138')
+sha256sums_x86_64=('a5e6f1858677b737c9e9f49ba6a357e625e2235ac28fa1c9cce0408decb94fd0')
+sha256sums_aarch64=('9a6adcec3429f3a682d2c8946de232f317ad63a64a9a490a4510d6036070b304')
 
 package() {
   local _dir
