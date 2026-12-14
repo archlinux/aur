@@ -1,7 +1,7 @@
 pkgbase = gitpane
 	pkgdesc = Multi-repo Git workspace dashboard for the terminal
 	pkgver = 0.22.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/affromero/gitpane
 	arch = x86_64
 	arch = aarch64

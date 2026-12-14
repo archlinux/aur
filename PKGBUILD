@@ -1,7 +1,7 @@
 # Maintainer: Anas Elgarhy <anas.elgarhy.dev@gmail.com>
 pkgname=gitpane
 pkgver=0.22.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Multi-repo Git workspace dashboard for the terminal'
 arch=(
     'x86_64'

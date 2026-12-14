@@ -1,66 +1,2754 @@
-From c717a9a78e024730b11127b2bb11eb093d327487 Mon Sep 17 00:00:00 2001
+From d3c567a04cbda34d2bb81f10920353e0fb38a32e Mon Sep 17 00:00:00 2001
 From: Anas Elgarhy <anas.elgarhy.dev@gmail.com>
 Date: Fri, 18 Sep 2026 03:04:25 +0300
 Subject: [PATCH] clean: disable the self update subcommand
 
 ---
- src/main.rs | 43 +------------------------------------------
- 1 file changed, 1 insertion(+), 42 deletions(-)
+ src/app/actions/extra.rs |   3 -
+ src/app/mod.rs           |  18 -
+ src/app/render.rs        |  53 ---
+ src/main.rs              |  20 +-
+ src/update/archive.rs    | 200 --------
+ src/update/fetch.rs      | 365 ---------------
+ src/update/install.rs    | 329 --------------
+ src/update/mod.rs        | 659 ---------------------------
+ src/update/tests.rs      | 953 ---------------------------------------
+ 9 files changed, 13 insertions(+), 2587 deletions(-)
+ delete mode 100644 src/update/archive.rs
+ delete mode 100644 src/update/fetch.rs
+ delete mode 100644 src/update/install.rs
+ delete mode 100644 src/update/mod.rs
+ delete mode 100644 src/update/tests.rs
 
+diff --git a/src/app/actions/extra.rs b/src/app/actions/extra.rs
+index 278fdac..9153d14 100644
+--- a/src/app/actions/extra.rs
++++ b/src/app/actions/extra.rs
+@@ -786,9 +786,6 @@ impl App {
+             Action::OpenCommitBox | Action::Commit { .. } | Action::CommitFinished { .. } => {
+                 self.handle_commit(action)?
+             }
+-            Action::UpdateAvailable(ref version) => {
+-                self.update_version = Some(version.clone());
+-            }
+             Action::FetchDiagnosticsLoaded(id, outcome) => {
+                 self.fetch_diagnostics_loaded(id, outcome)?
+             }
+diff --git a/src/app/mod.rs b/src/app/mod.rs
+index d360b0a..f167f5d 100644
+--- a/src/app/mod.rs
++++ b/src/app/mod.rs
+@@ -25,7 +25,6 @@ use crate::components::status_bar::StatusBar;
+ use crate::components::theme_picker::ThemePicker;
+ use crate::config::BranchFilter;
+ use crate::config::Config;
+-use crate::config::UpdatePosition;
+ use crate::event::Event;
+ use crate::git::graph::GraphOptions;
+ use crate::git::scanner;
+@@ -168,10 +167,6 @@ pub(crate) struct App {
+     border_frac: [f64; 3],
+     /// True when the layout is horizontal (side-by-side panels)
+     horizontal_layout: bool,
+-    /// Newer version available (set by background update check)
+-    update_version: Option<String>,
+-    /// Where to render the update notification
+-    update_position: UpdatePosition,
+     /// Show the keybindings help overlay
+     show_help: bool,
+     workflow: workflow::Overlay,
+@@ -328,7 +323,6 @@ impl App {
+             filters: crate::git::graph::GraphFilters::default(),
+         };
+ 
+-        let update_position = config.ui.update_position;
+         let sort_order = SortOrder::from(config.ui.sort);
+         let poll_semaphore = Arc::new(tokio::sync::Semaphore::new(
+             config.watch.max_concurrent_polls,
+@@ -379,8 +373,6 @@ impl App {
+             text_selection: selection::TextSelection::default(),
+             border_frac: [0.25, 0.50, 0.78],
+             horizontal_layout: false,
+-            update_version: None,
+-            update_position,
+             show_help: false,
+             workflow: workflow::Overlay::default(),
+             fetch_diagnostics: None,
+@@ -728,16 +720,6 @@ impl App {
+         self.tui_event_tx = Some(tui.event_tx.clone());
+         self.rebuild_watcher();
+ 
+-        // Check for updates in the background
+-        if self.config.ui.check_for_updates {
+-            let tx = self.action_tx.clone();
+-            tokio::task::spawn_blocking(move || {
+-                if let Some(version) = crate::update::check_latest() {
+-                    let _ = tx.send(Action::UpdateAvailable(version));
+-                }
+-            });
+-        }
+-
+         // Warn once if the `git` binary is missing on PATH without spawning a
+         // child process during TUI startup.
+         if !crate::git::git_on_path() {
+diff --git a/src/app/render.rs b/src/app/render.rs
+index 94e3f15..f56a0b5 100644
+--- a/src/app/render.rs
++++ b/src/app/render.rs
+@@ -266,11 +266,6 @@ impl App {
+         self.graph_filter_picker.draw(frame, area);
+         self.picker.draw(frame, area);
+ 
+-        // Update notification overlay
+-        if let Some(ref version) = self.update_version {
+-            self.draw_update_notification(frame, main_area, version);
+-        }
+-
+         // Snapshot and highlight the cells actually visible above the panes.
+         self.draw_text_selection(frame)?;
+ 
+@@ -285,54 +280,6 @@ impl App {
+ 
+         Ok(())
+     }
+-    pub(super) fn draw_update_notification(
+-        &self,
+-        frame: &mut ratatui::Frame,
+-        area: Rect,
+-        version: &str,
+-    ) {
+-        use ratatui::style::Style;
+-        use ratatui::text::{Line, Span};
+-        use ratatui::widgets::{Block, Borders, Paragraph};
+-
+-        let t = &self.theme.overlay;
+-        let text = format!(" \u{2191} v{version} \u{00b7} gitpane update ");
+-        let width = text.len() as u16 + 2;
+-        let height = 3;
+-
+-        if area.width < width || area.height < height {
+-            return;
+-        }
+-
+-        let x = match self.update_position {
+-            UpdatePosition::TopRight => area.x + area.width.saturating_sub(width + 1),
+-            UpdatePosition::TopLeft => area.x + 1,
+-        };
+-        let y = area.y;
+-
+-        let rect = Rect::new(x, y, width, height);
+-
+-        let line = Line::from(vec![
+-            Span::styled(" \u{2191} ", Style::default().fg(t.update_toast_arrow)),
+-            Span::styled(
+-                format!("v{version}"),
+-                Style::default().fg(t.update_toast_version),
+-            ),
+-            Span::styled(
+-                " \u{00b7} gitpane update ",
+-                Style::default().fg(t.update_toast_install),
+-            ),
+-        ]);
+-
+-        let block = Block::default()
+-            .borders(Borders::ALL)
+-            .border_style(Style::default().fg(t.update_toast_border));
+-
+-        let paragraph = Paragraph::new(line).block(block);
+-
+-        frame.render_widget(ratatui::widgets::Clear, rect);
+-        frame.render_widget(paragraph, rect);
+-    }
+     pub(super) fn draw_help(&self, frame: &mut ratatui::Frame, area: Rect) {
+         use ratatui::style::{Modifier, Style};
+         use ratatui::text::{Line, Span};
 diff --git a/src/main.rs b/src/main.rs
-index 99db49d..f29967f 100644
+index a682361..d1e24b3 100644
 --- a/src/main.rs
 +++ b/src/main.rs
-@@ -277,48 +277,7 @@ fn run_diagnostic(root: Option<PathBuf>, cwd: bool, theme_override: Option<&str>
+@@ -11,13 +11,21 @@ mod repo_id;
+ mod session;
+ mod theme;
+ mod tui;
+-mod update;
+ mod watcher;
+ 
+ use clap::{Parser, Subcommand};
+ use color_eyre::Result;
+ use std::path::PathBuf;
+ 
++pub(crate) const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
++
++/// Options controlling `gitpane update` CLI execution.
++#[derive(Debug, Clone, Copy, Default)]
++pub(crate) struct UpdateOptions {
++    pub(crate) check_only: bool,
++    pub(crate) from_source: bool,
++}
++
+ #[derive(Parser, Debug)]
+ #[command(name = "gitpane", about = "Multi-repo Git workspace dashboard", version = gitpane::VERSION)]
+ struct Cli {
+@@ -131,7 +139,7 @@ fn main() -> Result<()> {
+             return bridge::run(&config, mutation_once, liveness_worker);
+         }
+         Some(Command::Update { check, from_source }) => {
+-            return self_update(update::UpdateOptions {
++            return self_update(UpdateOptions {
+                 check_only: check,
+                 from_source,
+             });
+@@ -305,11 +313,9 @@ fn run_diagnostic(root: Option<PathBuf>, cwd: bool, theme_override: Option<&str>
+     Ok(())
  }
  
- fn self_update() -> Result<()> {
--    let base = env!("CARGO_PKG_VERSION");
--    println!("gitpane v{} — checking for updates...", gitpane::VERSION);
--    if gitpane::VERSION != base {
--        println!(
--            "note: this build sets a custom version; update checks use the base version {base}"
--        );
--        println!(
--            "note: `gitpane update` runs `cargo install gitpane` and may replace a package-managed binary"
--        );
+-fn self_update(options: update::UpdateOptions) -> Result<()> {
+-    if let Err(err) = update::run_cli(options) {
+-        eprintln!("error: {err}");
+-        std::process::exit(1);
 -    }
--
--    let Some(latest) = update_checker::check_latest() else {
--        println!("Already up to date.");
--        return Ok(());
--    };
--    println!("New version available: v{latest}");
--
--    // Pin the version the checker announced. The checker reads the GitHub
--    // release, which exists minutes before the crates.io publish lands; a
--    // bare `cargo install gitpane` in that window quietly no-ops on the
--    // already-installed version while we'd still claim success.
--    println!("Running: cargo install gitpane --version {latest}");
--    let status = std::process::Command::new("cargo")
--        .args(["install", "gitpane", "--version", &latest])
--        .status();
--
--    match status {
--        Ok(s) if s.success() => println!("Updated to v{latest}."),
--        Ok(s) => {
--            eprintln!("cargo install exited with {s}");
--            eprintln!(
--                "If v{latest} was tagged in the last few minutes it may still be propagating to crates.io; try again shortly."
--            );
--            std::process::exit(1);
--        }
--        Err(e) => {
--            eprintln!("Failed to run cargo: {e}");
--            eprintln!("Make sure cargo is installed (https://rustup.rs)");
--            std::process::exit(1);
--        }
--    }
--
++fn self_update(options: UpdateOptions) -> Result<()> {
++    let _ = options;
 +    println!("Updates is managed by the system package manager (paru, yay, ...)");
      Ok(())
  }
  
+diff --git a/src/update/archive.rs b/src/update/archive.rs
+deleted file mode 100644
+index a53c5ef..0000000
+--- a/src/update/archive.rs
++++ /dev/null
+@@ -1,200 +0,0 @@
+-use std::fs::File;
+-use std::io::{self, Read, Seek, SeekFrom};
+-use std::path::{Component, Path};
+-
+-use flate2::read::GzDecoder;
+-use tar::{Archive, EntryType};
+-use zip::ZipArchive;
+-
+-use super::{ArchiveKind, UpdateError};
+-
+-pub(crate) const MAX_BINARY_BYTES: u64 = 200 * 1024 * 1024;
+-const MAX_DECOMPRESSED_TAR_BYTES: u64 = MAX_BINARY_BYTES + 1024 * 1024;
+-const MAX_ARCHIVE_ENTRIES: usize = 64;
+-
+-/// Extract the exact top-level `binary_name` file from a `.tar.gz` or `.zip`
+-/// release archive into `dest`.
+-pub(crate) fn extract_binary<R: Read + Seek>(
+-    mut archive: R,
+-    kind: ArchiveKind,
+-    binary_name: &str,
+-    dest: &mut File,
+-) -> Result<u64, UpdateError> {
+-    archive
+-        .seek(SeekFrom::Start(0))
+-        .map_err(|err| UpdateError::Archive(format!("failed rewinding archive: {err}")))?;
+-
+-    match kind {
+-        ArchiveKind::TarGz => extract_tar_gz(archive, binary_name, dest),
+-        ArchiveKind::Zip => extract_zip(archive, binary_name, dest),
+-    }
+-}
+-
+-fn extract_tar_gz<R: Read>(
+-    archive: R,
+-    binary_name: &str,
+-    dest: &mut File,
+-) -> Result<u64, UpdateError> {
+-    let decoder = GzDecoder::new(archive);
+-    let bounded = decoder.take(MAX_DECOMPRESSED_TAR_BYTES + 1);
+-    let mut tar = Archive::new(bounded);
+-    let entries = tar
+-        .entries()
+-        .map_err(|err| UpdateError::Archive(format!("invalid tar.gz header: {err}")))?;
+-
+-    let mut extracted_size: Option<u64> = None;
+-    let mut entry_count = 0usize;
+-
+-    for entry_result in entries {
+-        entry_count += 1;
+-        if entry_count > MAX_ARCHIVE_ENTRIES {
+-            return Err(UpdateError::Archive(format!(
+-                "archive contains more than {MAX_ARCHIVE_ENTRIES} entries"
+-            )));
+-        }
+-
+-        let entry = entry_result
+-            .map_err(|err| UpdateError::Archive(format!("corrupt tar entry: {err}")))?;
+-        let entry_path = entry
+-            .path()
+-            .map_err(|err| UpdateError::Archive(format!("invalid entry path: {err}")))?;
+-
+-        let Some(single_name) = single_normal_entry_name(&entry_path) else {
+-            return Err(UpdateError::Archive(format!(
+-                "refusing unsafe archive entry path `{}`",
+-                entry_path.display()
+-            )));
+-        };
+-
+-        if single_name != binary_name {
+-            continue;
+-        }
+-
+-        if entry.header().entry_type() != EntryType::Regular {
+-            return Err(UpdateError::Archive(format!(
+-                "archive entry `{binary_name}` is not a regular file"
+-            )));
+-        }
+-
+-        if extracted_size.is_some() {
+-            return Err(UpdateError::Archive(format!(
+-                "archive contains duplicate `{binary_name}` entries"
+-            )));
+-        }
+-
+-        let written = copy_bounded(entry, dest, binary_name)?;
+-        extracted_size = Some(written);
+-    }
+-
+-    extracted_size
+-        .ok_or_else(|| UpdateError::Archive(format!("archive does not contain `{binary_name}`")))
+-}
+-
+-fn extract_zip<R: Read + Seek>(
+-    archive: R,
+-    binary_name: &str,
+-    dest: &mut File,
+-) -> Result<u64, UpdateError> {
+-    let mut zip = ZipArchive::new(archive)
+-        .map_err(|err| UpdateError::Archive(format!("invalid zip archive: {err}")))?;
+-    zip.validate_header_consistency().map_err(|err| {
+-        UpdateError::Archive(format!("zip archive failed header validation: {err}"))
+-    })?;
+-
+-    if zip.len() > MAX_ARCHIVE_ENTRIES {
+-        return Err(UpdateError::Archive(format!(
+-            "archive contains more than {MAX_ARCHIVE_ENTRIES} entries"
+-        )));
+-    }
+-
+-    let mut matched_index: Option<usize> = None;
+-
+-    for index in 0..zip.len() {
+-        let file = zip
+-            .by_index(index)
+-            .map_err(|err| UpdateError::Archive(format!("corrupt zip entry: {err}")))?;
+-        let entry_name = file
+-            .name()
+-            .map_err(|err| UpdateError::Archive(format!("invalid zip entry name: {err}")))?;
+-        let Some(enclosed) = file.enclosed_name() else {
+-            return Err(UpdateError::Archive(format!(
+-                "refusing unsafe zip entry path `{entry_name}`"
+-            )));
+-        };
+-        let Some(single_name) = single_normal_entry_name(&enclosed) else {
+-            return Err(UpdateError::Archive(format!(
+-                "refusing nested zip entry path `{entry_name}`"
+-            )));
+-        };
+-
+-        if single_name != binary_name {
+-            continue;
+-        }
+-
+-        if !file.is_file() || file.is_symlink() {
+-            return Err(UpdateError::Archive(format!(
+-                "zip entry `{binary_name}` is not a regular file"
+-            )));
+-        }
+-
+-        if matched_index.is_some() {
+-            return Err(UpdateError::Archive(format!(
+-                "archive contains duplicate `{binary_name}` entries"
+-            )));
+-        }
+-        matched_index = Some(index);
+-    }
+-
+-    let Some(index) = matched_index else {
+-        return Err(UpdateError::Archive(format!(
+-            "archive does not contain `{binary_name}`"
+-        )));
+-    };
+-
+-    let file = zip
+-        .by_index(index)
+-        .map_err(|err| UpdateError::Archive(format!("failed opening `{binary_name}`: {err}")))?;
+-    copy_bounded(file, dest, binary_name)
+-}
+-
+-fn copy_bounded<R: Read>(
+-    reader: R,
+-    dest: &mut File,
+-    binary_name: &str,
+-) -> Result<u64, UpdateError> {
+-    let mut limited = reader.take(MAX_BINARY_BYTES + 1);
+-    let written = io::copy(&mut limited, dest)
+-        .map_err(|err| UpdateError::Archive(format!("failed extracting `{binary_name}`: {err}")))?;
+-    if written > MAX_BINARY_BYTES {
+-        return Err(UpdateError::Archive(format!(
+-            "extracted `{binary_name}` exceeds maximum allowed size ({} MiB)",
+-            MAX_BINARY_BYTES / (1024 * 1024)
+-        )));
+-    }
+-    if written == 0 {
+-        return Err(UpdateError::Archive(format!(
+-            "extracted `{binary_name}` is empty"
+-        )));
+-    }
+-    Ok(written)
+-}
+-
+-/// Accept only a top-level filename (`gitpane` or `./gitpane`), rejecting
+-/// subdirectories, parent traversals (`..`), and absolute/prefixed paths.
+-fn single_normal_entry_name(path: &Path) -> Option<&str> {
+-    let mut name: Option<&str> = None;
+-    for component in path.components() {
+-        match component {
+-            Component::CurDir => {}
+-            Component::Normal(part) => {
+-                if name.is_some() {
+-                    return None;
+-                }
+-                name = part.to_str();
+-                name?;
+-            }
+-            Component::ParentDir | Component::RootDir | Component::Prefix(_) => return None,
+-        }
+-    }
+-    name
+-}
+diff --git a/src/update/fetch.rs b/src/update/fetch.rs
+deleted file mode 100644
+index df92780..0000000
+--- a/src/update/fetch.rs
++++ /dev/null
+@@ -1,365 +0,0 @@
+-use std::fs::File;
+-use std::io::{self, IsTerminal, Read, Seek, SeekFrom, Write};
+-use std::time::{Duration, Instant};
+-
+-use sha2::{Digest, Sha256};
+-
+-use crate::hash::hex;
+-
+-use super::{CURRENT_VERSION, Release, UpdateError};
+-
+-const GITHUB_API_URL: &str = "https://api.github.com/repos/affromero/gitpane/releases/latest";
+-const GITHUB_DOWNLOAD_BASE: &str = "https://github.com/affromero/gitpane/releases/download";
+-const USER_AGENT: &str = concat!("gitpane/", env!("CARGO_PKG_VERSION"));
+-
+-const MAX_RELEASE_JSON_BYTES: u64 = 1024 * 1024;
+-const MAX_SHA256SUMS_BYTES: u64 = 64 * 1024;
+-pub(crate) const MAX_ARCHIVE_BYTES: u64 = 100 * 1024 * 1024;
+-
+-#[derive(Debug, Clone)]
+-pub(crate) struct EndpointConfig {
+-    pub(crate) api_url: String,
+-    pub(crate) download_base: String,
+-    pub(crate) https_only: bool,
+-}
+-
+-impl EndpointConfig {
+-    pub(crate) fn production() -> Self {
+-        Self {
+-            api_url: GITHUB_API_URL.to_string(),
+-            download_base: GITHUB_DOWNLOAD_BASE.to_string(),
+-            https_only: true,
+-        }
+-    }
+-
+-    #[cfg(test)]
+-    pub(crate) fn for_test(base_url: &str) -> Self {
+-        let base = base_url.trim_end_matches('/');
+-        Self {
+-            api_url: format!("{base}/releases/latest"),
+-            download_base: format!("{base}/releases/download"),
+-            https_only: false,
+-        }
+-    }
+-
+-    pub(crate) fn expected_asset_url(&self, tag: &str, asset_name: &str) -> String {
+-        format!("{}/{tag}/{asset_name}", self.download_base)
+-    }
+-}
+-
+-/// Fail-silent fetch for the TUI startup check (bounded globally at 15s).
+-pub(crate) fn fetch_latest_release_silent() -> Option<Release> {
+-    let agent = ureq::Agent::new_with_config(
+-        ureq::config::Config::builder()
+-            .https_only(true)
+-            .timeout_connect(Some(Duration::from_secs(5)))
+-            .timeout_recv_body(Some(Duration::from_secs(10)))
+-            .timeout_global(Some(Duration::from_secs(15)))
+-            .build(),
+-    );
+-
+-    let body = agent
+-        .get(GITHUB_API_URL)
+-        .header("Accept", "application/vnd.github+json")
+-        .header("User-Agent", USER_AGENT)
+-        .call()
+-        .ok()?
+-        .body_mut()
+-        .with_config()
+-        .limit(MAX_RELEASE_JSON_BYTES)
+-        .read_to_string()
+-        .ok()?;
+-
+-    serde_json::from_str(&body).ok()
+-}
+-
+-pub(crate) fn fetch_latest_release(endpoints: &EndpointConfig) -> Result<Release, UpdateError> {
+-    let agent = metadata_agent(endpoints.https_only);
+-    let mut response = agent
+-        .get(&endpoints.api_url)
+-        .header("Accept", "application/vnd.github+json")
+-        .header("User-Agent", USER_AGENT)
+-        .call()
+-        .map_err(|err| classify_http_error("checking latest release", err))?;
+-
+-    let body = response
+-        .body_mut()
+-        .with_config()
+-        .limit(MAX_RELEASE_JSON_BYTES)
+-        .read_to_string()
+-        .map_err(|err| UpdateError::Network(format!("failed reading release response: {err}")))?;
+-
+-    serde_json::from_str(&body)
+-        .map_err(|err| UpdateError::InvalidRelease(format!("failed parsing release JSON: {err}")))
+-}
+-
+-pub(crate) fn fetch_sha256sums(
+-    endpoints: &EndpointConfig,
+-    url: &str,
+-) -> Result<String, UpdateError> {
+-    let agent = metadata_agent(endpoints.https_only);
+-    let mut response = agent
+-        .get(url)
+-        .header("User-Agent", USER_AGENT)
+-        .call()
+-        .map_err(|err| classify_http_error("downloading SHA256SUMS", err))?;
+-
+-    response
+-        .body_mut()
+-        .with_config()
+-        .limit(MAX_SHA256SUMS_BYTES)
+-        .read_to_string()
+-        .map_err(|err| UpdateError::Network(format!("failed reading SHA256SUMS: {err}")))
+-}
+-
+-pub(crate) fn download_and_verify(
+-    endpoints: &EndpointConfig,
+-    url: &str,
+-    asset_name: &str,
+-    expected_size: Option<u64>,
+-    expected_sha256: &str,
+-) -> Result<File, UpdateError> {
+-    let mut stderr = io::stderr();
+-    let is_tty = stderr.is_terminal();
+-    download_and_verify_with_progress(
+-        endpoints,
+-        url,
+-        asset_name,
+-        expected_size,
+-        expected_sha256,
+-        &mut stderr,
+-        is_tty,
+-    )
+-}
+-
+-pub(crate) fn download_and_verify_with_progress<W: Write>(
+-    endpoints: &EndpointConfig,
+-    url: &str,
+-    asset_name: &str,
+-    expected_size: Option<u64>,
+-    expected_sha256: &str,
+-    progress_out: &mut W,
+-    is_tty: bool,
+-) -> Result<File, UpdateError> {
+-    if let Some(size) = expected_size
+-        && size > MAX_ARCHIVE_BYTES
+-    {
+-        return Err(UpdateError::DownloadTooLarge {
+-            max_bytes: MAX_ARCHIVE_BYTES,
+-        });
+-    }
+-
+-    let agent = download_agent(endpoints.https_only);
+-    let mut response = agent
+-        .get(url)
+-        .header("User-Agent", USER_AGENT)
+-        .call()
+-        .map_err(|err| classify_http_error(&format!("downloading {asset_name}"), err))?;
+-
+-    let content_length = response
+-        .headers()
+-        .get("content-length")
+-        .and_then(|value| value.to_str().ok())
+-        .and_then(|value| value.parse::<u64>().ok())
+-        .filter(|&size| size > 0);
+-
+-    if let Some(size) = content_length
+-        && size > MAX_ARCHIVE_BYTES
+-    {
+-        return Err(UpdateError::DownloadTooLarge {
+-            max_bytes: MAX_ARCHIVE_BYTES,
+-        });
+-    }
+-
+-    let total_bytes = content_length.or(expected_size);
+-    let mut progress = ProgressReporter::new(progress_out, asset_name, total_bytes, is_tty);
+-    progress.start();
+-
+-    let mut archive_file = tempfile::tempfile().map_err(|err| {
+-        UpdateError::InstallIo(format!("failed creating temporary download file: {err}"))
+-    })?;
+-
+-    let mut reader = response.body_mut().as_reader();
+-    let mut hasher = Sha256::new();
+-    let mut buf = [0u8; 32 * 1024];
+-    let mut downloaded: u64 = 0;
+-
+-    loop {
+-        let count = reader.read(&mut buf).map_err(|err| {
+-            progress.abort();
+-            UpdateError::Network(format!("interrupted while downloading {asset_name}: {err}"))
+-        })?;
+-        if count == 0 {
+-            break;
+-        }
+-        downloaded = downloaded.saturating_add(count as u64);
+-        if downloaded > MAX_ARCHIVE_BYTES {
+-            progress.abort();
+-            return Err(UpdateError::DownloadTooLarge {
+-                max_bytes: MAX_ARCHIVE_BYTES,
+-            });
+-        }
+-        let chunk = &buf[..count];
+-        hasher.update(chunk);
+-        archive_file.write_all(chunk).map_err(|err| {
+-            progress.abort();
+-            UpdateError::InstallIo(format!("failed writing temporary archive: {err}"))
+-        })?;
+-        progress.update(downloaded);
+-    }
+-
+-    progress.finish(downloaded);
+-
+-    let actual_sha256 = hex(&hasher.finalize());
+-    if actual_sha256 != expected_sha256 {
+-        return Err(UpdateError::ChecksumMismatch {
+-            expected: expected_sha256.to_string(),
+-            actual: actual_sha256,
+-        });
+-    }
+-
+-    archive_file.seek(SeekFrom::Start(0)).map_err(|err| {
+-        UpdateError::InstallIo(format!("failed rewinding temporary archive: {err}"))
+-    })?;
+-
+-    Ok(archive_file)
+-}
+-
+-fn metadata_agent(https_only: bool) -> ureq::Agent {
+-    ureq::Agent::new_with_config(
+-        ureq::config::Config::builder()
+-            .https_only(https_only)
+-            .timeout_connect(Some(Duration::from_secs(10)))
+-            .timeout_recv_body(Some(Duration::from_secs(15)))
+-            .timeout_global(Some(Duration::from_secs(20)))
+-            .build(),
+-    )
+-}
+-
+-fn download_agent(https_only: bool) -> ureq::Agent {
+-    ureq::Agent::new_with_config(
+-        ureq::config::Config::builder()
+-            .https_only(https_only)
+-            // Never negotiate Content-Encoding decompression on release archives:
+-            // we must hash and pass the exact archive bytes to GzDecoder/ZipArchive.
+-            .accept_encoding(ureq::config::AutoHeaderValue::None)
+-            .timeout_connect(Some(Duration::from_secs(15)))
+-            .timeout_per_read(Some(Duration::from_secs(30)))
+-            .build(),
+-    )
+-}
+-
+-fn classify_http_error(context: &str, err: ureq::Error) -> UpdateError {
+-    match err {
+-        ureq::Error::StatusCode(403 | 429) => UpdateError::Network(format!(
+-            "GitHub rate limit reached while {context} (HTTP 403/429). Wait a few minutes and retry, or run `gitpane update --from-source`."
+-        )),
+-        ureq::Error::StatusCode(code) => UpdateError::Network(format!(
+-            "HTTP {code} while {context} (current version: v{CURRENT_VERSION})"
+-        )),
+-        other => UpdateError::Network(format!("network error while {context}: {other}")),
+-    }
+-}
+-
+-struct ProgressReporter<'a, W: Write> {
+-    out: &'a mut W,
+-    asset_name: &'a str,
+-    total_bytes: Option<u64>,
+-    is_tty: bool,
+-    last_draw: Option<Instant>,
+-    started_line: bool,
+-}
+-
+-impl<'a, W: Write> ProgressReporter<'a, W> {
+-    fn new(out: &'a mut W, asset_name: &'a str, total_bytes: Option<u64>, is_tty: bool) -> Self {
+-        Self {
+-            out,
+-            asset_name,
+-            total_bytes,
+-            is_tty,
+-            last_draw: None,
+-            started_line: false,
+-        }
+-    }
+-
+-    fn start(&mut self) {
+-        if self.is_tty {
+-            self.draw_tty(0, false);
+-        } else if let Some(total) = self.total_bytes {
+-            let _ = writeln!(
+-                self.out,
+-                "Downloading {} ({})...",
+-                self.asset_name,
+-                format_bytes(total)
+-            );
+-        } else {
+-            let _ = writeln!(self.out, "Downloading {}...", self.asset_name);
+-        }
+-    }
+-
+-    fn update(&mut self, downloaded: u64) {
+-        if !self.is_tty {
+-            return;
+-        }
+-        if let Some(last) = self.last_draw
+-            && last.elapsed() < Duration::from_millis(50)
+-        {
+-            return;
+-        }
+-        self.draw_tty(downloaded, false);
+-    }
+-
+-    fn finish(&mut self, downloaded: u64) {
+-        if self.is_tty {
+-            self.draw_tty(downloaded, true);
+-        }
+-    }
+-
+-    fn abort(&mut self) {
+-        if self.is_tty && self.started_line {
+-            let _ = writeln!(self.out);
+-            let _ = self.out.flush();
+-            self.started_line = false;
+-        }
+-    }
+-
+-    fn draw_tty(&mut self, downloaded: u64, done: bool) {
+-        self.last_draw = Some(Instant::now());
+-        self.started_line = !done;
+-        let line = match self.total_bytes {
+-            Some(total) if total > 0 => {
+-                let pct = (downloaded.saturating_mul(100) / total).min(100);
+-                format!(
+-                    "\rDownloading {} ({} / {}, {pct}%)\x1b[K",
+-                    self.asset_name,
+-                    format_bytes(downloaded),
+-                    format_bytes(total),
+-                )
+-            }
+-            _ => format!(
+-                "\rDownloading {} ({})\x1b[K",
+-                self.asset_name,
+-                format_bytes(downloaded),
+-            ),
+-        };
+-        if done {
+-            let _ = writeln!(self.out, "{line}");
+-        } else {
+-            let _ = write!(self.out, "{line}");
+-        }
+-        let _ = self.out.flush();
+-    }
+-}
+-
+-pub(crate) fn format_bytes(bytes: u64) -> String {
+-    const KIB: f64 = 1024.0;
+-    const MIB: f64 = 1024.0 * 1024.0;
+-    let value = bytes as f64;
+-    if value >= MIB {
+-        format!("{:.1} MiB", value / MIB)
+-    } else if value >= KIB {
+-        format!("{:.0} KiB", value / KIB)
+-    } else {
+-        format!("{bytes} B")
+-    }
+-}
+diff --git a/src/update/install.rs b/src/update/install.rs
+deleted file mode 100644
+index 2d32de3..0000000
+--- a/src/update/install.rs
++++ /dev/null
+@@ -1,329 +0,0 @@
+-use std::fs::File;
+-use std::io::{self, Read, Write};
+-use std::path::{Path, PathBuf};
+-use std::process::{Command, Stdio};
+-use std::thread;
+-use std::time::Duration;
+-
+-use tempfile::{Builder, TempPath};
+-use wait_timeout::ChildExt;
+-
+-use super::archive::extract_binary;
+-use super::{ArchiveKind, UpdateError};
+-
+-const MAX_SMOKE_OUTPUT_BYTES: u64 = 8 * 1024;
+-const ETXTBSY_MAX_ATTEMPTS: usize = 20;
+-
+-/// Retry `Command::spawn` on transient Linux `ETXTBSY` (`ExecutableFileBusy`),
+-/// which can occur in multi-threaded processes when a concurrent `fork()`
+-/// briefly duplicates an `O_CLOEXEC` write descriptor before `execve()`.
+-pub(crate) fn spawn_retrying_executable_busy<T, F>(spawn: F) -> io::Result<T>
+-where
+-    F: FnMut() -> io::Result<T>,
+-{
+-    spawn_retrying_executable_busy_with_sleep(spawn, thread::sleep)
+-}
+-
+-pub(crate) fn spawn_retrying_executable_busy_with_sleep<T, F, S>(
+-    mut spawn: F,
+-    mut sleep: S,
+-) -> io::Result<T>
+-where
+-    F: FnMut() -> io::Result<T>,
+-    S: FnMut(Duration),
+-{
+-    let mut attempt = 0usize;
+-    loop {
+-        match spawn() {
+-            Ok(value) => return Ok(value),
+-            Err(err)
+-                if err.kind() == io::ErrorKind::ExecutableFileBusy
+-                    && attempt + 1 < ETXTBSY_MAX_ATTEMPTS =>
+-            {
+-                let delay_ms = (1u64 << attempt.min(5)).min(25);
+-                sleep(Duration::from_millis(delay_ms));
+-                attempt += 1;
+-            }
+-            Err(err) => return Err(err),
+-        }
+-    }
+-}
+-
+-pub(crate) fn resolve_executable_paths() -> Result<(PathBuf, PathBuf), UpdateError> {
+-    let raw = std::env::current_exe().map_err(|err| {
+-        UpdateError::InstallIo(format!(
+-            "failed to locate current gitpane executable: {err}"
+-        ))
+-    })?;
+-    let canonical = std::fs::canonicalize(&raw).unwrap_or_else(|_| raw.clone());
+-    Ok((raw, canonical))
+-}
+-
+-/// Probe write permission in the executable's directory before downloading so
+-/// unwritable paths (such as root-owned `/usr/local/bin`) fail immediately.
+-pub(crate) fn preflight_writable(target_exe: &Path) -> Result<(), UpdateError> {
+-    let parent = target_parent_dir(target_exe)?;
+-    match Builder::new()
+-        .prefix(".gitpane-update-probe-")
+-        .tempfile_in(parent)
+-    {
+-        Ok(_probe) => Ok(()),
+-        Err(err) if err.kind() == io::ErrorKind::PermissionDenied => {
+-            Err(permission_denied_error(parent))
+-        }
+-        Err(err) => Err(UpdateError::InstallIo(format!(
+-            "cannot stage update in {}: {err}",
+-            parent.display()
+-        ))),
+-    }
+-}
+-
+-pub(crate) fn stage_binary_file(
+-    archive: File,
+-    kind: ArchiveKind,
+-    binary_name: &str,
+-    target_exe: &Path,
+-) -> Result<TempPath, UpdateError> {
+-    let parent = target_parent_dir(target_exe)?;
+-    let suffix = if binary_name.ends_with(".exe") {
+-        ".exe"
+-    } else {
+-        ""
+-    };
+-    let mut staged = Builder::new()
+-        .prefix(".gitpane-update-")
+-        .suffix(suffix)
+-        .tempfile_in(parent)
+-        .map_err(|err| {
+-            if err.kind() == io::ErrorKind::PermissionDenied {
+-                permission_denied_error(parent)
+-            } else {
+-                UpdateError::InstallIo(format!(
+-                    "failed creating staging file in {}: {err}",
+-                    parent.display()
+-                ))
+-            }
+-        })?;
+-
+-    extract_binary(archive, kind, binary_name, staged.as_file_mut())?;
+-    staged
+-        .as_file_mut()
+-        .flush()
+-        .map_err(|err| UpdateError::InstallIo(format!("failed flushing staged binary: {err}")))?;
+-    staged.as_file().sync_all().map_err(|err| {
+-        UpdateError::InstallIo(format!("failed syncing staged binary to disk: {err}"))
+-    })?;
+-
+-    #[cfg(unix)]
+-    set_unix_executable_mode(staged.path(), target_exe)?;
+-
+-    // Close the write handle before executing (`ETXTBSY` on Linux, sharing
+-    // violation on Windows) or replacing the target binary.
+-    Ok(staged.into_temp_path())
+-}
+-
+-/// Execute `<staged> --version` with a timeout before replacing the live
+-/// binary so incompatible architectures, missing shared libraries, or wrong
+-/// versions never overwrite a working installation.
+-pub(crate) fn verify_staged_binary(
+-    staged: &Path,
+-    expected_version: &str,
+-    timeout: Duration,
+-) -> Result<(), UpdateError> {
+-    let mut child = spawn_retrying_executable_busy(|| {
+-        Command::new(staged)
+-            .arg("--version")
+-            .stdin(Stdio::null())
+-            .stdout(Stdio::piped())
+-            .stderr(Stdio::piped())
+-            .spawn()
+-    })
+-    .map_err(|err| {
+-        UpdateError::VerificationFailed(format!(
+-            "downloaded binary failed to execute ({err}).\n\
+-             Your system may not be compatible with this prebuilt binary; run `gitpane update --from-source` to build locally."
+-        ))
+-    })?;
+-
+-    let stdout_handle = child.stdout.take().map(spawn_bounded_reader);
+-    let stderr_handle = child.stderr.take().map(spawn_bounded_reader);
+-
+-    let status = match child.wait_timeout(timeout) {
+-        Ok(Some(status)) => status,
+-        Ok(None) => {
+-            let _ = child.kill();
+-            let _ = child.wait();
+-            drop(stdout_handle);
+-            drop(stderr_handle);
+-            return Err(UpdateError::VerificationFailed(format!(
+-                "downloaded binary timed out after {}s during `--version` verification.\n\
+-                 Leaving existing gitpane untouched.",
+-                timeout.as_secs()
+-            )));
+-        }
+-        Err(err) => {
+-            let _ = child.kill();
+-            let _ = child.wait();
+-            drop(stdout_handle);
+-            drop(stderr_handle);
+-            return Err(UpdateError::VerificationFailed(format!(
+-                "failed waiting for staged binary verification: {err}"
+-            )));
+-        }
+-    };
+-
+-    let stdout = join_reader(stdout_handle);
+-    let stderr = join_reader(stderr_handle);
+-
+-    if !status.success() {
+-        let stderr_detail = if stderr.trim().is_empty() {
+-            String::new()
+-        } else {
+-            format!("\n  stderr: {}", stderr.trim())
+-        };
+-        return Err(UpdateError::VerificationFailed(format!(
+-            "downloaded binary exited with {status} during `--version` verification.{stderr_detail}\n\
+-             Leaving existing gitpane untouched. Run `gitpane update --from-source` to build for this system."
+-        )));
+-    }
+-
+-    let expected = format!("gitpane {expected_version}");
+-    let actual = stdout.trim();
+-    if actual != expected {
+-        return Err(UpdateError::VerificationFailed(format!(
+-            "downloaded binary reported unexpected version `{actual}` (expected `{expected}`).\n\
+-             Leaving existing gitpane untouched."
+-        )));
+-    }
+-
+-    Ok(())
+-}
+-
+-/// Atomically replace the running executable.
+-///
+-/// On Unix, renames the freshly created staged file over `target_exe` (a new
+-/// inode on the same filesystem, preserving Apple Silicon code signing and
+-/// keeping any symlink pointing to `target_exe` intact).
+-/// On Windows, delegates to `self_replace::self_replace` to handle the locked
+-/// running `.exe`, and drops `staged` to clean up the temporary file.
+-#[cfg(unix)]
+-pub(crate) fn replace_executable(staged: TempPath, target_exe: &Path) -> Result<(), UpdateError> {
+-    replace_executable_unix(staged, target_exe)
+-}
+-
+-#[cfg(windows)]
+-pub(crate) fn replace_executable(staged: TempPath, _target_exe: &Path) -> Result<(), UpdateError> {
+-    self_replace::self_replace(&staged).map_err(|err| {
+-        UpdateError::InstallIo(format!(
+-            "failed replacing running gitpane executable: {err}"
+-        ))
+-    })?;
+-    drop(staged);
+-    Ok(())
+-}
+-
+-#[cfg(unix)]
+-pub(crate) fn replace_executable_unix(
+-    staged: TempPath,
+-    target_exe: &Path,
+-) -> Result<(), UpdateError> {
+-    let parent = target_parent_dir(target_exe)?;
+-    staged.persist(target_exe).map_err(|err| {
+-        if err.error.kind() == io::ErrorKind::PermissionDenied {
+-            permission_denied_error(parent)
+-        } else {
+-            UpdateError::InstallIo(format!(
+-                "failed replacing {}: {}",
+-                target_exe.display(),
+-                err.error
+-            ))
+-        }
+-    })?;
+-    Ok(())
+-}
+-
+-pub(crate) fn install_from_source(latest: &str, canonical_exe: &Path) -> Result<(), UpdateError> {
+-    if let Some(cargo_bin) = cargo_bin_dir()
+-        && canonical_exe.parent() != Some(cargo_bin.as_path())
+-    {
+-        println!(
+-            "note: `cargo install` writes to {}, which differs from the running binary at {}",
+-            cargo_bin.display(),
+-            canonical_exe.display()
+-        );
+-    }
+-
+-    println!("Running: cargo install gitpane --version {latest} --locked");
+-    let status = Command::new("cargo")
+-        .args(["install", "gitpane", "--version", latest, "--locked"])
+-        .status();
+-
+-    match status {
+-        Ok(s) if s.success() => {
+-            println!("Updated to v{latest}.");
+-            Ok(())
+-        }
+-        Ok(s) => Err(UpdateError::SourceInstallFailed(format!(
+-            "cargo install exited with {s}.\n\
+-             If v{latest} was tagged in the last few minutes it may still be propagating to crates.io; try again shortly."
+-        ))),
+-        Err(err) => Err(UpdateError::SourceInstallFailed(format!(
+-            "failed to run cargo: {err}\nMake sure cargo is installed (https://rustup.rs)."
+-        ))),
+-    }
+-}
+-
+-fn target_parent_dir(target_exe: &Path) -> Result<&Path, UpdateError> {
+-    target_exe.parent().ok_or_else(|| {
+-        UpdateError::InstallIo(format!(
+-            "executable path {} has no parent directory",
+-            target_exe.display()
+-        ))
+-    })
+-}
+-
+-fn permission_denied_error(dir: &Path) -> UpdateError {
+-    #[cfg(unix)]
+-    let hint = "Re-run with elevated permissions: `sudo gitpane update`.".to_string();
+-    #[cfg(not(unix))]
+-    let hint = "Re-run from an elevated terminal, or update the binary manually.".to_string();
+-
+-    UpdateError::PermissionDenied {
+-        dir: dir.to_path_buf(),
+-        hint,
+-    }
+-}
+-
+-#[cfg(unix)]
+-fn set_unix_executable_mode(staged_path: &Path, target_exe: &Path) -> Result<(), UpdateError> {
+-    use std::os::unix::fs::PermissionsExt;
+-
+-    let mode = std::fs::metadata(target_exe)
+-        .map(|meta| (meta.permissions().mode() & 0o777) | 0o700)
+-        .unwrap_or(0o755);
+-    std::fs::set_permissions(staged_path, std::fs::Permissions::from_mode(mode)).map_err(|err| {
+-        UpdateError::InstallIo(format!("failed setting executable permissions: {err}"))
+-    })
+-}
+-
+-fn cargo_bin_dir() -> Option<PathBuf> {
+-    if let Some(cargo_home) = std::env::var_os("CARGO_HOME").filter(|v| !v.is_empty()) {
+-        return Some(PathBuf::from(cargo_home).join("bin"));
+-    }
+-    let home = std::env::var_os("HOME")
+-        .or_else(|| std::env::var_os("USERPROFILE"))
+-        .filter(|v| !v.is_empty())?;
+-    Some(PathBuf::from(home).join(".cargo").join("bin"))
+-}
+-
+-fn spawn_bounded_reader<R: Read + Send + 'static>(reader: R) -> thread::JoinHandle<String> {
+-    thread::spawn(move || {
+-        let mut buf = Vec::new();
+-        let _ = reader.take(MAX_SMOKE_OUTPUT_BYTES).read_to_end(&mut buf);
+-        String::from_utf8_lossy(&buf).into_owned()
+-    })
+-}
+-
+-fn join_reader(handle: Option<thread::JoinHandle<String>>) -> String {
+-    handle.and_then(|h| h.join().ok()).unwrap_or_default()
+-}
+diff --git a/src/update/mod.rs b/src/update/mod.rs
+deleted file mode 100644
+index 313d1bd..0000000
+--- a/src/update/mod.rs
++++ /dev/null
+@@ -1,659 +0,0 @@
+-mod archive;
+-mod fetch;
+-mod install;
+-#[cfg(test)]
+-mod tests;
+-
+-use std::fmt;
+-use std::path::{Path, PathBuf};
+-use std::time::{Duration, Instant};
+-
+-use serde::Deserialize;
+-
+-use crate::hash::is_sha256_hex;
+-
+-pub(crate) const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
+-const SMOKE_CHECK_TIMEOUT: Duration = Duration::from_secs(5);
+-
+-/// Options controlling `gitpane update` CLI execution.
+-#[derive(Debug, Clone, Copy, Default)]
+-pub(crate) struct UpdateOptions {
+-    pub(crate) check_only: bool,
+-    pub(crate) from_source: bool,
+-}
+-
+-#[derive(Debug, Clone, PartialEq, Eq)]
+-pub(crate) enum UpdateError {
+-    Network(String),
+-    InvalidRelease(String),
+-    ManagedInstall {
+-        manager: &'static str,
+-        path: PathBuf,
+-        hint: String,
+-    },
+-    UnsupportedTarget {
+-        os: String,
+-        arch: String,
+-        env: String,
+-        latest: String,
+-    },
+-    MissingAsset {
+-        asset: String,
+-        latest: String,
+-    },
+-    UntrustedUrl(String),
+-    MissingChecksum(String),
+-    ChecksumMismatch {
+-        expected: String,
+-        actual: String,
+-    },
+-    DownloadTooLarge {
+-        max_bytes: u64,
+-    },
+-    Archive(String),
+-    PermissionDenied {
+-        dir: PathBuf,
+-        hint: String,
+-    },
+-    VerificationFailed(String),
+-    InstallIo(String),
+-    SourceInstallFailed(String),
+-}
+-
+-impl fmt::Display for UpdateError {
+-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+-        match self {
+-            Self::Network(msg) => write!(f, "{msg}"),
+-            Self::InvalidRelease(msg) => write!(f, "invalid GitHub release metadata: {msg}"),
+-            Self::ManagedInstall {
+-                manager,
+-                path,
+-                hint,
+-            } => write!(
+-                f,
+-                "gitpane at {} appears to be managed by {manager}.\n{hint}",
+-                path.display()
+-            ),
+-            Self::UnsupportedTarget {
+-                os,
+-                arch,
+-                env,
+-                latest,
+-            } => {
+-                let target_desc = if env.is_empty() {
+-                    format!("{os}/{arch}")
+-                } else {
+-                    format!("{os}/{arch} ({env})")
+-                };
+-                write!(
+-                    f,
+-                    "no prebuilt binary is available for {target_desc} (latest: v{latest}).\n\
+-                     Run `gitpane update --from-source` to build with cargo, or update through your package manager."
+-                )
+-            }
+-            Self::MissingAsset { asset, latest } => write!(
+-                f,
+-                "release v{latest} does not include expected asset `{asset}`.\n\
+-                 If v{latest} was just published, wait a minute and retry, or run `gitpane update --from-source`."
+-            ),
+-            Self::UntrustedUrl(url) => {
+-                write!(f, "refusing unexpected download URL: {url}")
+-            }
+-            Self::MissingChecksum(asset) => write!(
+-                f,
+-                "release asset `{asset}` has no SHA-256 digest; refusing unverified download"
+-            ),
+-            Self::ChecksumMismatch { expected, actual } => write!(
+-                f,
+-                "SHA-256 checksum mismatch for downloaded archive\n  expected: {expected}\n  actual:   {actual}"
+-            ),
+-            Self::DownloadTooLarge { max_bytes } => write!(
+-                f,
+-                "release archive exceeds maximum allowed size ({} MiB)",
+-                max_bytes / (1024 * 1024)
+-            ),
+-            Self::Archive(msg) => write!(f, "failed to extract release archive: {msg}"),
+-            Self::PermissionDenied { dir, hint } => {
+-                write!(
+-                    f,
+-                    "cannot write to {}: permission denied.\n{hint}",
+-                    dir.display()
+-                )
+-            }
+-            Self::VerificationFailed(msg) => write!(f, "{msg}"),
+-            Self::InstallIo(msg) => write!(f, "{msg}"),
+-            Self::SourceInstallFailed(msg) => write!(f, "{msg}"),
+-        }
+-    }
+-}
+-
+-impl std::error::Error for UpdateError {}
+-
+-#[derive(Debug, Clone, Deserialize)]
+-pub(crate) struct Release {
+-    pub(crate) tag_name: String,
+-    #[serde(default)]
+-    pub(crate) assets: Vec<ReleaseAsset>,
+-}
+-
+-#[derive(Debug, Clone, Deserialize)]
+-pub(crate) struct ReleaseAsset {
+-    pub(crate) name: String,
+-    pub(crate) browser_download_url: String,
+-    #[serde(default)]
+-    pub(crate) size: u64,
+-    #[serde(default)]
+-    pub(crate) digest: Option<String>,
+-}
+-
+-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+-pub(crate) enum ArchiveKind {
+-    TarGz,
+-    Zip,
+-}
+-
+-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+-pub(crate) struct ReleaseTarget {
+-    pub(crate) triple: &'static str,
+-    pub(crate) archive: ArchiveKind,
+-    pub(crate) binary_name: &'static str,
+-}
+-
+-impl ReleaseTarget {
+-    pub(crate) fn asset_name(self) -> String {
+-        let ext = match self.archive {
+-            ArchiveKind::TarGz => "tar.gz",
+-            ArchiveKind::Zip => "zip",
+-        };
+-        format!("gitpane-{}.{ext}", self.triple)
+-    }
+-}
+-
+-#[derive(Debug, Clone, PartialEq, Eq)]
+-pub(crate) struct PackageManager {
+-    pub(crate) name: &'static str,
+-    pub(crate) hint: String,
+-}
+-
+-#[derive(Debug, Clone, PartialEq, Eq)]
+-pub(crate) enum ChecksumSource {
+-    InlineDigest(String),
+-    Sha256SumsUrl(String),
+-}
+-
+-#[derive(Debug, Clone, PartialEq, Eq)]
+-pub(crate) struct PrebuiltPlan {
+-    pub(crate) version: String,
+-    pub(crate) target: ReleaseTarget,
+-    pub(crate) asset_name: String,
+-    pub(crate) asset_url: String,
+-    pub(crate) expected_size: Option<u64>,
+-    pub(crate) checksum: ChecksumSource,
+-}
+-
+-/// Check GitHub for a newer release for the TUI startup notification.
+-///
+-/// Returns `Some(version)` when a newer release exists, or `None` when already
+-/// up to date or on any network/parse error (fail silently).
+-pub(crate) fn check_latest() -> Option<String> {
+-    let release = fetch::fetch_latest_release_silent()?;
+-    release_update_version(&release.tag_name, CURRENT_VERSION)
+-}
+-
+-/// Execute `gitpane update`.
+-pub(crate) fn run_cli(options: UpdateOptions) -> Result<(), UpdateError> {
+-    let endpoints = fetch::EndpointConfig::production();
+-    let base = CURRENT_VERSION;
+-    println!("gitpane v{}: checking for updates...", gitpane::VERSION);
+-    if gitpane::VERSION != base {
+-        println!(
+-            "note: this build sets a custom version; update checks compare against base version {base}"
+-        );
+-    }
+-
+-    let release = fetch::fetch_latest_release(&endpoints)?;
+-    let Some(latest) = newer_release_version(&release.tag_name, base)? else {
+-        println!("gitpane v{base} is already up to date.");
+-        return Ok(());
+-    };
+-
+-    if options.check_only {
+-        println!("Update available: v{base} -> v{latest}");
+-        println!("Run `gitpane update` to install.");
+-        return Ok(());
+-    }
+-
+-    let (raw_exe, canonical_exe) = install::resolve_executable_paths()?;
+-    if let Some(managed) = detect_package_manager(&raw_exe, &canonical_exe) {
+-        return Err(UpdateError::ManagedInstall {
+-            manager: managed.name,
+-            path: canonical_exe,
+-            hint: managed.hint,
+-        });
+-    }
+-
+-    if options.from_source {
+-        return install::install_from_source(&latest, &canonical_exe);
+-    }
+-
+-    let plan = plan_prebuilt_update(
+-        &release,
+-        &latest,
+-        std::env::consts::OS,
+-        std::env::consts::ARCH,
+-        current_target_env(),
+-        &endpoints,
+-    )?;
+-
+-    install::preflight_writable(&canonical_exe)?;
+-
+-    let started = Instant::now();
+-    println!(
+-        "Updating gitpane v{base} -> v{} ({})",
+-        plan.version, plan.target.triple
+-    );
+-
+-    apply_prebuilt_update(&endpoints, &plan, &canonical_exe, SMOKE_CHECK_TIMEOUT)?;
+-
+-    println!(
+-        "Updated gitpane v{base} -> v{} ({}) in {:.1}s.",
+-        plan.version,
+-        canonical_exe.display(),
+-        started.elapsed().as_secs_f64()
+-    );
+-    Ok(())
+-}
+-
+-fn apply_prebuilt_update(
+-    endpoints: &fetch::EndpointConfig,
+-    plan: &PrebuiltPlan,
+-    canonical_exe: &Path,
+-    smoke_timeout: Duration,
+-) -> Result<(), UpdateError> {
+-    let expected_sha256 = resolve_checksum(endpoints, plan)?;
+-    let archive_file = fetch::download_and_verify(
+-        endpoints,
+-        &plan.asset_url,
+-        &plan.asset_name,
+-        plan.expected_size,
+-        &expected_sha256,
+-    )?;
+-
+-    let staged = install::stage_binary_file(
+-        archive_file,
+-        plan.target.archive,
+-        plan.target.binary_name,
+-        canonical_exe,
+-    )?;
+-    install::verify_staged_binary(staged.as_ref(), &plan.version, smoke_timeout)?;
+-    install::replace_executable(staged, canonical_exe)
+-}
+-
+-fn resolve_checksum(
+-    endpoints: &fetch::EndpointConfig,
+-    plan: &PrebuiltPlan,
+-) -> Result<String, UpdateError> {
+-    match &plan.checksum {
+-        ChecksumSource::InlineDigest(digest) => Ok(digest.clone()),
+-        ChecksumSource::Sha256SumsUrl(url) => {
+-            let body = fetch::fetch_sha256sums(endpoints, url)?;
+-            parse_sha256sums(&body, &plan.asset_name)
+-                .ok_or_else(|| UpdateError::MissingChecksum(plan.asset_name.clone()))
+-        }
+-    }
+-}
+-
+-pub(crate) fn current_target_env() -> &'static str {
+-    #[cfg(target_env = "musl")]
+-    {
+-        "musl"
+-    }
+-    #[cfg(target_env = "gnu")]
+-    {
+-        "gnu"
+-    }
+-    #[cfg(target_env = "msvc")]
+-    {
+-        "msvc"
+-    }
+-    #[cfg(not(any(target_env = "musl", target_env = "gnu", target_env = "msvc")))]
+-    {
+-        ""
+-    }
+-}
+-
+-/// Map `(os, arch, env)` to the prebuilt GitHub Release target published by
+-/// `.github/workflows/release.yml`.
+-pub(crate) fn release_target_for(os: &str, arch: &str, env: &str) -> Option<ReleaseTarget> {
+-    match (os, arch, env) {
+-        ("macos", "aarch64", _) => Some(ReleaseTarget {
+-            triple: "aarch64-apple-darwin",
+-            archive: ArchiveKind::TarGz,
+-            binary_name: "gitpane",
+-        }),
+-        ("macos", "x86_64", _) => Some(ReleaseTarget {
+-            triple: "x86_64-apple-darwin",
+-            archive: ArchiveKind::TarGz,
+-            binary_name: "gitpane",
+-        }),
+-        // Prefer the static musl binary on Linux x86_64 so glibc version
+-        // differences across distributions cannot break the update.
+-        ("linux", "x86_64", _) => Some(ReleaseTarget {
+-            triple: "x86_64-unknown-linux-musl",
+-            archive: ArchiveKind::TarGz,
+-            binary_name: "gitpane",
+-        }),
+-        // Release CI publishes aarch64-unknown-linux-gnu only (no ARM64 musl).
+-        ("linux", "aarch64", "musl") => None,
+-        ("linux", "aarch64", _) => Some(ReleaseTarget {
+-            triple: "aarch64-unknown-linux-gnu",
+-            archive: ArchiveKind::TarGz,
+-            binary_name: "gitpane",
+-        }),
+-        ("windows", "x86_64", _) => Some(ReleaseTarget {
+-            triple: "x86_64-pc-windows-msvc",
+-            archive: ArchiveKind::Zip,
+-            binary_name: "gitpane.exe",
+-        }),
+-        _ => None,
+-    }
+-}
+-
+-pub(crate) fn plan_prebuilt_update(
+-    release: &Release,
+-    latest: &str,
+-    os: &str,
+-    arch: &str,
+-    env: &str,
+-    endpoints: &fetch::EndpointConfig,
+-) -> Result<PrebuiltPlan, UpdateError> {
+-    let target =
+-        release_target_for(os, arch, env).ok_or_else(|| UpdateError::UnsupportedTarget {
+-            os: os.to_string(),
+-            arch: arch.to_string(),
+-            env: env.to_string(),
+-            latest: latest.to_string(),
+-        })?;
+-
+-    let asset_name = target.asset_name();
+-    let asset = release
+-        .assets
+-        .iter()
+-        .find(|item| item.name == asset_name)
+-        .ok_or_else(|| UpdateError::MissingAsset {
+-            asset: asset_name.clone(),
+-            latest: latest.to_string(),
+-        })?;
+-
+-    let expected_url = endpoints.expected_asset_url(&release.tag_name, &asset_name);
+-    if asset.browser_download_url != expected_url {
+-        return Err(UpdateError::UntrustedUrl(
+-            asset.browser_download_url.clone(),
+-        ));
+-    }
+-
+-    let checksum = if let Some(digest) = asset.digest.as_deref() {
+-        let parsed = parse_sha256_digest(digest).ok_or_else(|| {
+-            UpdateError::InvalidRelease(format!("malformed digest for `{asset_name}`: `{digest}`"))
+-        })?;
+-        ChecksumSource::InlineDigest(parsed)
+-    } else if let Some(sums_asset) = release.assets.iter().find(|item| item.name == "SHA256SUMS") {
+-        let expected_sums_url = endpoints.expected_asset_url(&release.tag_name, "SHA256SUMS");
+-        if sums_asset.browser_download_url != expected_sums_url {
+-            return Err(UpdateError::UntrustedUrl(
+-                sums_asset.browser_download_url.clone(),
+-            ));
+-        }
+-        ChecksumSource::Sha256SumsUrl(sums_asset.browser_download_url.clone())
+-    } else {
+-        return Err(UpdateError::MissingChecksum(asset_name));
+-    };
+-
+-    Ok(PrebuiltPlan {
+-        version: latest.to_string(),
+-        target,
+-        asset_name,
+-        asset_url: asset.browser_download_url.clone(),
+-        expected_size: (asset.size > 0).then_some(asset.size),
+-        checksum,
+-    })
+-}
+-
+-/// Detect whether the running binary lives inside an external package manager
+-/// or the bundled VS Code extension directory.
+-pub(crate) fn detect_package_manager(
+-    raw_exe: &Path,
+-    canonical_exe: &Path,
+-) -> Option<PackageManager> {
+-    if is_vscode_bundled_dir(canonical_exe) || is_vscode_bundled_dir(raw_exe) {
+-        return Some(PackageManager {
+-            name: "the Gitpane VS Code extension",
+-            hint: "Update Gitpane through your editor's Extensions view.".to_string(),
+-        });
+-    }
+-
+-    for path in [canonical_exe, raw_exe] {
+-        if let Some(manager) = classify_package_manager_path(path) {
+-            return Some(manager);
+-        }
+-    }
+-
+-    None
+-}
+-
+-fn is_vscode_bundled_dir(exe: &Path) -> bool {
+-    let Some(bin_dir) = exe.parent() else {
+-        return false;
+-    };
+-    let Some(ext_root) = bin_dir.parent() else {
+-        return false;
+-    };
+-    let manifest = ext_root.join("package.json");
+-    let Ok(text) = std::fs::read_to_string(manifest) else {
+-        return false;
+-    };
+-    let Ok(value) = serde_json::from_str::<serde_json::Value>(&text) else {
+-        return false;
+-    };
+-    matches!(
+-        value.get("name").and_then(serde_json::Value::as_str),
+-        Some("gitpane-vscode" | "gitpane-explorer")
+-    )
+-}
+-
+-pub(crate) fn classify_package_manager_path(path: &Path) -> Option<PackageManager> {
+-    let raw = path.to_string_lossy();
+-    let stripped = raw.strip_prefix(r"\\?\").unwrap_or(&raw);
+-    let is_unix_root = stripped.starts_with('/');
+-    let lower: Vec<String> = stripped
+-        .split(['/', '\\'])
+-        .filter(|part| !part.is_empty() && *part != ".")
+-        .map(str::to_ascii_lowercase)
+-        .collect();
+-
+-    if lower.iter().any(|part| {
+-        part.starts_with("affromero.gitpane-vscode") || part.starts_with("gitpane.gitpane-explorer")
+-    }) {
+-        return Some(PackageManager {
+-            name: "the Gitpane VS Code extension",
+-            hint: "Update Gitpane through your editor's Extensions view.".to_string(),
+-        });
+-    }
+-
+-    if has_adjacent_pair(&lower, "cellar", "gitpane")
+-        || has_adjacent_triple(&lower, "homebrew", "opt", "gitpane")
+-    {
+-        return Some(PackageManager {
+-            name: "Homebrew",
+-            hint: "Run `brew upgrade gitpane` to update.".to_string(),
+-        });
+-    }
+-
+-    if is_unix_root && lower.starts_with(&["nix".to_string(), "store".to_string()]) {
+-        return Some(PackageManager {
+-            name: "Nix",
+-            hint: "Update gitpane through your Nix profile or configuration.".to_string(),
+-        });
+-    }
+-
+-    if is_unix_root
+-        && (lower.starts_with(&["usr".to_string(), "pkg".to_string()])
+-            || lower.starts_with(&["opt".to_string(), "pkg".to_string()]))
+-    {
+-        return Some(PackageManager {
+-            name: "pkgsrc",
+-            hint: "Run `pkgin upgrade gitpane` (or update `devel/gitpane` in pkgsrc) to update."
+-                .to_string(),
+-        });
+-    }
+-
+-    if is_unix_root
+-        && lower.starts_with(&["opt".to_string(), "local".to_string(), "bin".to_string()])
+-    {
+-        return Some(PackageManager {
+-            name: "MacPorts",
+-            hint: "Run `sudo port upgrade gitpane` to update.".to_string(),
+-        });
+-    }
+-
+-    if is_unix_root && lower.first().map(String::as_str) == Some("snap") {
+-        return Some(PackageManager {
+-            name: "Snap",
+-            hint: "Run `sudo snap refresh gitpane` to update.".to_string(),
+-        });
+-    }
+-
+-    if is_unix_root && lower.starts_with(&["app".to_string(), "bin".to_string()]) {
+-        return Some(PackageManager {
+-            name: "Flatpak",
+-            hint: "Update gitpane through Flatpak.".to_string(),
+-        });
+-    }
+-
+-    if has_adjacent_triple(&lower, "scoop", "apps", "gitpane")
+-        || has_adjacent_pair(&lower, "scoop", "shims")
+-    {
+-        return Some(PackageManager {
+-            name: "Scoop",
+-            hint: "Run `scoop update gitpane` to update.".to_string(),
+-        });
+-    }
+-
+-    if has_adjacent_pair(&lower, "chocolatey", "bin")
+-        || has_adjacent_pair(&lower, "chocolatey", "lib")
+-    {
+-        return Some(PackageManager {
+-            name: "Chocolatey",
+-            hint: "Run `choco upgrade gitpane` to update.".to_string(),
+-        });
+-    }
+-
+-    if has_adjacent_triple(&lower, "microsoft", "winget", "packages")
+-        || has_adjacent_pair(&lower, "winget", "links")
+-    {
+-        return Some(PackageManager {
+-            name: "WinGet",
+-            hint: "Run `winget upgrade gitpane` to update.".to_string(),
+-        });
+-    }
+-
+-    if is_unix_root
+-        && ((lower.len() == 3 && lower[0] == "usr" && lower[1] == "bin")
+-            || (lower.len() == 2 && lower[0] == "bin"))
+-    {
+-        return Some(PackageManager {
+-            name: "your system package manager",
+-            hint: "Update gitpane through your system package manager.".to_string(),
+-        });
+-    }
+-
+-    None
+-}
+-
+-fn has_adjacent_pair(parts: &[String], first: &str, second: &str) -> bool {
+-    parts
+-        .windows(2)
+-        .any(|window| window[0] == first && window[1] == second)
+-}
+-
+-fn has_adjacent_triple(parts: &[String], first: &str, second: &str, third: &str) -> bool {
+-    parts
+-        .windows(3)
+-        .any(|window| window[0] == first && window[1] == second && window[2] == third)
+-}
+-
+-/// Parse a GitHub release asset digest of the form `"sha256:<64 hex>"`.
+-pub(crate) fn parse_sha256_digest(digest: &str) -> Option<String> {
+-    let hex = digest.trim().strip_prefix("sha256:")?;
+-    let normalized = hex.to_ascii_lowercase();
+-    is_sha256_hex(&normalized).then_some(normalized)
+-}
+-
+-/// Parse a `SHA256SUMS` manifest (supporting both `"  "` and `" *"` separators)
+-/// and return the normalized lowercase SHA-256 hex digest for `asset_name`.
+-pub(crate) fn parse_sha256sums(body: &str, asset_name: &str) -> Option<String> {
+-    for line in body.lines() {
+-        let trimmed = line.trim();
+-        if trimmed.is_empty() || trimmed.starts_with('#') {
+-            continue;
+-        }
+-        let (digest, rest) = trimmed
+-            .split_once("  ")
+-            .or_else(|| trimmed.split_once(" *"))?;
+-        let filename = rest.trim().strip_prefix("./").unwrap_or(rest.trim());
+-        if filename == asset_name {
+-            let normalized = digest.to_ascii_lowercase();
+-            if is_sha256_hex(&normalized) {
+-                return Some(normalized);
+-            }
+-        }
+-    }
+-    None
+-}
+-
+-pub(crate) fn release_update_version(tag: &str, current_version: &str) -> Option<String> {
+-    let remote = parse_semver(tag)?;
+-    let local = parse_semver(current_version)?;
+-    if remote > local {
+-        Some(tag.strip_prefix('v').unwrap_or(tag).to_string())
+-    } else {
+-        None
+-    }
+-}
+-
+-pub(crate) fn newer_release_version(
+-    tag: &str,
+-    current_version: &str,
+-) -> Result<Option<String>, UpdateError> {
+-    let remote = parse_semver(tag)
+-        .ok_or_else(|| UpdateError::InvalidRelease(format!("unrecognized tag `{tag}`")))?;
+-    let local = parse_semver(current_version).ok_or_else(|| {
+-        UpdateError::InvalidRelease(format!("unrecognized local version `{current_version}`"))
+-    })?;
+-    if remote > local {
+-        Ok(Some(tag.strip_prefix('v').unwrap_or(tag).to_string()))
+-    } else {
+-        Ok(None)
+-    }
+-}
+-
+-/// Parse a strict version string like `"v0.21.0"` or `"0.21.0"` into
+-/// `(major, minor, patch)`.
+-pub(crate) fn parse_semver(s: &str) -> Option<(u32, u32, u32)> {
+-    let s = s.strip_prefix('v').unwrap_or(s);
+-    let mut parts = s.split('.');
+-    let major = parse_numeric_component(parts.next()?)?;
+-    let minor = parse_numeric_component(parts.next()?)?;
+-    let patch = parse_numeric_component(parts.next()?)?;
+-    if parts.next().is_some() {
+-        return None;
+-    }
+-    Some((major, minor, patch))
+-}
+-
+-fn parse_numeric_component(part: &str) -> Option<u32> {
+-    if part.is_empty() || !part.bytes().all(|b| b.is_ascii_digit()) {
+-        return None;
+-    }
+-    part.parse().ok()
+-}
+diff --git a/src/update/tests.rs b/src/update/tests.rs
+deleted file mode 100644
+index 213ed77..0000000
+--- a/src/update/tests.rs
++++ /dev/null
+@@ -1,953 +0,0 @@
+-use std::collections::HashMap;
+-use std::io::{Cursor, Read, Write};
+-use std::net::TcpListener;
+-use std::path::Path;
+-use std::sync::Arc;
+-use std::thread;
+-use std::time::Duration;
+-
+-use flate2::Compression;
+-use flate2::write::GzEncoder;
+-use sha2::{Digest, Sha256};
+-use zip::write::SimpleFileOptions;
+-
+-use crate::hash::hex;
+-
+-use super::archive::extract_binary;
+-use super::fetch::{
+-    EndpointConfig, download_and_verify_with_progress, fetch_latest_release, format_bytes,
+-};
+-use super::install::{preflight_writable, stage_binary_file, verify_staged_binary};
+-use super::{
+-    ArchiveKind, ChecksumSource, Release, ReleaseAsset, UpdateError, classify_package_manager_path,
+-    detect_package_manager, newer_release_version, parse_semver, parse_sha256_digest,
+-    parse_sha256sums, plan_prebuilt_update, release_target_for, release_update_version,
+-};
+-
+-fn sha256_hex(bytes: &[u8]) -> String {
+-    hex(&Sha256::digest(bytes))
+-}
+-
+-fn build_tar_gz(entries: &[(&str, tar::EntryType, &[u8])]) -> Vec<u8> {
+-    let mut encoder = GzEncoder::new(Vec::new(), Compression::default());
+-    {
+-        let mut builder = tar::Builder::new(&mut encoder);
+-        for (name, entry_type, content) in entries {
+-            let mut header = tar::Header::new_gnu();
+-            header.set_entry_type(*entry_type);
+-            header.set_mode(0o755);
+-            if *entry_type == tar::EntryType::Symlink {
+-                header.set_size(0);
+-                builder
+-                    .append_link(&mut header, *name, std::str::from_utf8(content).unwrap())
+-                    .unwrap();
+-            } else {
+-                header.set_size(content.len() as u64);
+-                builder.append_data(&mut header, *name, *content).unwrap();
+-            }
+-        }
+-        builder.finish().unwrap();
+-    }
+-    encoder.finish().unwrap()
+-}
+-
+-fn build_zip(entries: &[(&str, zip::CompressionMethod, &[u8])]) -> Vec<u8> {
+-    let mut cursor = Cursor::new(Vec::new());
+-    {
+-        let mut writer = zip::ZipWriter::new(&mut cursor);
+-        for (name, method, content) in entries {
+-            let options = SimpleFileOptions::default().compression_method(*method);
+-            writer.start_file(*name, options).unwrap();
+-            writer.write_all(content).unwrap();
+-        }
+-        writer.finish().unwrap();
+-    }
+-    cursor.into_inner()
+-}
+-
+-struct MockResponse {
+-    status: u16,
+-    content_type: &'static str,
+-    body: Vec<u8>,
+-}
+-
+-fn spawn_mock_http_server(
+-    routes: HashMap<String, MockResponse>,
+-) -> (String, thread::JoinHandle<()>) {
+-    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+-    let addr = listener.local_addr().unwrap();
+-    let routes = Arc::new(routes);
+-    let expected_requests = routes.len().max(1);
+-
+-    let handle = thread::spawn(move || {
+-        let _ = listener.set_nonblocking(false);
+-        for _ in 0..expected_requests {
+-            let Ok((mut stream, _)) = listener.accept() else {
+-                break;
+-            };
+-            let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
+-            let mut req_buf = [0u8; 4096];
+-            let Ok(read) = stream.read(&mut req_buf) else {
+-                break;
+-            };
+-            let req = String::from_utf8_lossy(&req_buf[..read]);
+-            let path = req
+-                .lines()
+-                .next()
+-                .and_then(|line| line.split_whitespace().nth(1))
+-                .unwrap_or("/");
+-
+-            let (status, content_type, body) = match routes.get(path) {
+-                Some(resp) => (resp.status, resp.content_type, resp.body.as_slice()),
+-                None => (404, "text/plain", b"not found".as_slice()),
+-            };
+-            let reason = match status {
+-                200 => "OK",
+-                403 => "Forbidden",
+-                404 => "Not Found",
+-                429 => "Too Many Requests",
+-                _ => "Internal Server Error",
+-            };
+-            let header = format!(
+-                "HTTP/1.1 {status} {reason}\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+-                body.len()
+-            );
+-            let _ = stream.write_all(header.as_bytes());
+-            let _ = stream.write_all(body);
+-            let _ = stream.flush();
+-        }
+-    });
+-
+-    (format!("http://{addr}"), handle)
+-}
+-
+-#[test]
+-fn semver_parsing_and_release_comparison() {
+-    for (tag, current, expected) in [
+-        ("v1.0.0", "0.2.0", Some("1.0.0")),
+-        ("1.3.0", "1.2.9", Some("1.3.0")),
+-        ("1.2.10", "1.2.9", Some("1.2.10")),
+-        ("0.2.0", "0.2.0", None),
+-        ("0.1.0", "0.2.0", None),
+-        ("1.9.9", "2.0.0", None),
+-        ("1.2.99", "1.3.0", None),
+-        ("invalid", "0.2.0", None),
+-        ("v1.2.3-rc1", "1.2.0", None),
+-        ("v1.2.3.4", "1.2.0", None),
+-        ("1.2.0", "invalid", None),
+-    ] {
+-        assert_eq!(
+-            release_update_version(tag, current).as_deref(),
+-            expected,
+-            "{tag} vs {current}"
+-        );
+-    }
+-
+-    assert_eq!(parse_semver("v1.2.3"), Some((1, 2, 3)));
+-    assert_eq!(parse_semver("1.2.3"), Some((1, 2, 3)));
+-    assert_eq!(parse_semver("1.2"), None);
+-    assert_eq!(parse_semver(""), None);
+-    assert_eq!(parse_semver("v1.2.3/evil"), None);
+-    assert!(matches!(
+-        newer_release_version("not-a-version", "0.21.0"),
+-        Err(UpdateError::InvalidRelease(_))
+-    ));
+-}
+-
+-#[test]
+-fn release_target_mapping_covers_supported_and_unsupported_platforms() {
+-    let mac_arm = release_target_for("macos", "aarch64", "").unwrap();
+-    assert_eq!(mac_arm.triple, "aarch64-apple-darwin");
+-    assert_eq!(mac_arm.asset_name(), "gitpane-aarch64-apple-darwin.tar.gz");
+-    assert_eq!(mac_arm.binary_name, "gitpane");
+-
+-    let mac_x64 = release_target_for("macos", "x86_64", "").unwrap();
+-    assert_eq!(mac_x64.triple, "x86_64-apple-darwin");
+-
+-    // Both glibc and musl Linux x86_64 use the static musl release asset.
+-    let linux_gnu = release_target_for("linux", "x86_64", "gnu").unwrap();
+-    let linux_musl = release_target_for("linux", "x86_64", "musl").unwrap();
+-    assert_eq!(linux_gnu.triple, "x86_64-unknown-linux-musl");
+-    assert_eq!(linux_musl.triple, "x86_64-unknown-linux-musl");
+-
+-    let linux_arm_gnu = release_target_for("linux", "aarch64", "gnu").unwrap();
+-    assert_eq!(linux_arm_gnu.triple, "aarch64-unknown-linux-gnu");
+-    assert_eq!(release_target_for("linux", "aarch64", "musl"), None);
+-
+-    let win_x64 = release_target_for("windows", "x86_64", "msvc").unwrap();
+-    assert_eq!(win_x64.triple, "x86_64-pc-windows-msvc");
+-    assert_eq!(win_x64.archive, ArchiveKind::Zip);
+-    assert_eq!(win_x64.asset_name(), "gitpane-x86_64-pc-windows-msvc.zip");
+-    assert_eq!(win_x64.binary_name, "gitpane.exe");
+-
+-    for (os, arch, env) in [
+-        ("netbsd", "x86_64", ""),
+-        ("freebsd", "x86_64", ""),
+-        ("windows", "aarch64", "msvc"),
+-        ("linux", "riscv64", "gnu"),
+-    ] {
+-        assert_eq!(release_target_for(os, arch, env), None, "{os}/{arch}/{env}");
+-    }
+-}
+-
+-#[test]
+-fn package_manager_detection_blocks_managed_paths_and_allows_user_installs() {
+-    for (path, expected_manager) in [
+-        (
+-            "/opt/homebrew/Cellar/gitpane/0.21.0/bin/gitpane",
+-            "Homebrew",
+-        ),
+-        ("/usr/local/Cellar/gitpane/0.21.0/bin/gitpane", "Homebrew"),
+-        (
+-            "/home/linuxbrew/.linuxbrew/Cellar/gitpane/0.21.0/bin/gitpane",
+-            "Homebrew",
+-        ),
+-        ("/opt/homebrew/opt/gitpane/bin/gitpane", "Homebrew"),
+-        ("/nix/store/0123456789-gitpane-0.21.0/bin/gitpane", "Nix"),
+-        ("/usr/pkg/bin/gitpane", "pkgsrc"),
+-        ("/opt/pkg/bin/gitpane", "pkgsrc"),
+-        ("/opt/local/bin/gitpane", "MacPorts"),
+-        ("/snap/gitpane/42/bin/gitpane", "Snap"),
+-        ("/app/bin/gitpane", "Flatpak"),
+-        ("/usr/bin/gitpane", "your system package manager"),
+-        ("/bin/gitpane", "your system package manager"),
+-        (
+-            r"\\?\C:\Users\alice\scoop\apps\gitpane\0.21.0\gitpane.exe",
+-            "Scoop",
+-        ),
+-        (r"C:\ProgramData\chocolatey\bin\gitpane.exe", "Chocolatey"),
+-        (
+-            r"C:\Users\alice\AppData\Local\Microsoft\WinGet\Packages\gitpane\gitpane.exe",
+-            "WinGet",
+-        ),
+-        (
+-            "/Users/alice/.vscode/extensions/affromero.gitpane-vscode-0.21.0/bin/gitpane",
+-            "the Gitpane VS Code extension",
+-        ),
+-    ] {
+-        let detected = classify_package_manager_path(Path::new(path))
+-            .unwrap_or_else(|| panic!("expected manager `{expected_manager}` for `{path}`"));
+-        assert_eq!(detected.name, expected_manager, "path: {path}");
+-    }
+-
+-    for allowed in [
+-        "/Users/alice/.cargo/bin/gitpane",
+-        "/usr/local/bin/gitpane",
+-        "/home/alice/.local/bin/gitpane",
+-        r"C:\Users\alice\.cargo\bin\gitpane.exe",
+-        "bin/gitpane",
+-        "/Users/alice/projects/chocolatey/target/release/gitpane",
+-    ] {
+-        assert_eq!(
+-            classify_package_manager_path(Path::new(allowed)),
+-            None,
+-            "path should be self-updatable: {allowed}"
+-        );
+-    }
+-}
+-
+-#[test]
+-fn package_manager_detection_identifies_vscode_extension_by_manifest() {
+-    let tmp = tempfile::tempdir().unwrap();
+-    let bin_dir = tmp.path().join("bin");
+-    std::fs::create_dir_all(&bin_dir).unwrap();
+-    let exe = bin_dir.join("gitpane");
+-    std::fs::write(&exe, b"binary").unwrap();
+-    std::fs::write(
+-        tmp.path().join("package.json"),
+-        r#"{"name":"gitpane-vscode","version":"0.21.0"}"#,
+-    )
+-    .unwrap();
+-
+-    let detected = detect_package_manager(&exe, &exe).unwrap();
+-    assert_eq!(detected.name, "the Gitpane VS Code extension");
+-}
+-
+-#[test]
+-fn digest_and_sha256sums_parsing() {
+-    let lower_hex = "a".repeat(64);
+-    let upper_hex = "A".repeat(64);
+-    assert_eq!(
+-        parse_sha256_digest(&format!("sha256:{lower_hex}")),
+-        Some(lower_hex.clone())
+-    );
+-    assert_eq!(
+-        parse_sha256_digest(&format!("sha256:{upper_hex}")),
+-        Some(lower_hex.clone())
+-    );
+-    assert_eq!(parse_sha256_digest("md5:1234"), None);
+-    assert_eq!(parse_sha256_digest("sha256:tooshort"), None);
+-    assert_eq!(
+-        parse_sha256_digest(&format!("sha256:{}z", "a".repeat(63))),
+-        None
+-    );
+-
+-    let b_hex = "b".repeat(64);
+-    let manifest = format!(
+-        "# comment\n{lower_hex}  gitpane-aarch64-apple-darwin.tar.gz\n{upper_hex} *./gitpane-x86_64-pc-windows-msvc.zip\n{b_hex}  other.tar.gz\n"
+-    );
+-    assert_eq!(
+-        parse_sha256sums(&manifest, "gitpane-aarch64-apple-darwin.tar.gz"),
+-        Some(lower_hex.clone())
+-    );
+-    assert_eq!(
+-        parse_sha256sums(&manifest, "gitpane-x86_64-pc-windows-msvc.zip"),
+-        Some(lower_hex)
+-    );
+-    assert_eq!(parse_sha256sums(&manifest, "missing.tar.gz"), None);
+-}
+-
+-#[test]
+-fn plan_prebuilt_update_validates_urls_and_checksum_sources() {
+-    let endpoints = EndpointConfig::production();
+-    let good_digest = "c".repeat(64);
+-    let good_url = "https://github.com/affromero/gitpane/releases/download/v0.22.0/gitpane-aarch64-apple-darwin.tar.gz";
+-
+-    let release = Release {
+-        tag_name: "v0.22.0".into(),
+-        assets: vec![ReleaseAsset {
+-            name: "gitpane-aarch64-apple-darwin.tar.gz".into(),
+-            browser_download_url: good_url.into(),
+-            size: 1234,
+-            digest: Some(format!("sha256:{good_digest}")),
+-        }],
+-    };
+-    let plan =
+-        plan_prebuilt_update(&release, "0.22.0", "macos", "aarch64", "", &endpoints).unwrap();
+-    assert_eq!(plan.checksum, ChecksumSource::InlineDigest(good_digest));
+-    assert_eq!(plan.expected_size, Some(1234));
+-
+-    // Reject untrusted download URL.
+-    let bad_url_release = Release {
+-        tag_name: "v0.22.0".into(),
+-        assets: vec![ReleaseAsset {
+-            name: "gitpane-aarch64-apple-darwin.tar.gz".into(),
+-            browser_download_url: "https://evil.example/gitpane.tar.gz".into(),
+-            size: 1234,
+-            digest: Some(format!("sha256:{}", "d".repeat(64))),
+-        }],
+-    };
+-    assert!(matches!(
+-        plan_prebuilt_update(
+-            &bad_url_release,
+-            "0.22.0",
+-            "macos",
+-            "aarch64",
+-            "",
+-            &endpoints
+-        ),
+-        Err(UpdateError::UntrustedUrl(_))
+-    ));
+-
+-    // Fall back to SHA256SUMS when inline digest is absent.
+-    let sums_url = "https://github.com/affromero/gitpane/releases/download/v0.22.0/SHA256SUMS";
+-    let sums_release = Release {
+-        tag_name: "v0.22.0".into(),
+-        assets: vec![
+-            ReleaseAsset {
+-                name: "gitpane-aarch64-apple-darwin.tar.gz".into(),
+-                browser_download_url: good_url.into(),
+-                size: 1234,
+-                digest: None,
+-            },
+-            ReleaseAsset {
+-                name: "SHA256SUMS".into(),
+-                browser_download_url: sums_url.into(),
+-                size: 200,
+-                digest: None,
+-            },
+-        ],
+-    };
+-    let plan =
+-        plan_prebuilt_update(&sums_release, "0.22.0", "macos", "aarch64", "", &endpoints).unwrap();
+-    assert_eq!(
+-        plan.checksum,
+-        ChecksumSource::Sha256SumsUrl(sums_url.to_string())
+-    );
+-
+-    // Refuse when neither inline digest nor SHA256SUMS exists.
+-    let unverified = Release {
+-        tag_name: "v0.22.0".into(),
+-        assets: vec![ReleaseAsset {
+-            name: "gitpane-aarch64-apple-darwin.tar.gz".into(),
+-            browser_download_url: good_url.into(),
+-            size: 1234,
+-            digest: None,
+-        }],
+-    };
+-    assert!(matches!(
+-        plan_prebuilt_update(&unverified, "0.22.0", "macos", "aarch64", "", &endpoints),
+-        Err(UpdateError::MissingChecksum(_))
+-    ));
+-}
+-
+-#[test]
+-fn archive_extraction_handles_valid_and_rejects_malicious_tar_gz() {
+-    let payload = b"fake-binary-contents";
+-
+-    for name in ["gitpane", "./gitpane"] {
+-        let archive = build_tar_gz(&[(name, tar::EntryType::Regular, payload)]);
+-        let mut out = tempfile::tempfile().unwrap();
+-        let written = extract_binary(
+-            Cursor::new(archive),
+-            ArchiveKind::TarGz,
+-            "gitpane",
+-            &mut out,
+-        )
+-        .unwrap();
+-        assert_eq!(written, payload.len() as u64);
+-    }
+-
+-    // Missing target binary.
+-    let wrong_name = build_tar_gz(&[("other", tar::EntryType::Regular, payload)]);
+-    let mut out = tempfile::tempfile().unwrap();
+-    assert!(matches!(
+-        extract_binary(
+-            Cursor::new(wrong_name),
+-            ArchiveKind::TarGz,
+-            "gitpane",
+-            &mut out
+-        ),
+-        Err(UpdateError::Archive(_))
+-    ));
+-
+-    // Nested path rejected.
+-    let nested = build_tar_gz(&[("sub/gitpane", tar::EntryType::Regular, payload)]);
+-    let mut out = tempfile::tempfile().unwrap();
+-    assert!(matches!(
+-        extract_binary(Cursor::new(nested), ArchiveKind::TarGz, "gitpane", &mut out),
+-        Err(UpdateError::Archive(_))
+-    ));
+-
+-    // Symlink entry rejected.
+-    let symlink = build_tar_gz(&[("gitpane", tar::EntryType::Symlink, b"/etc/passwd")]);
+-    let mut out = tempfile::tempfile().unwrap();
+-    assert!(matches!(
+-        extract_binary(
+-            Cursor::new(symlink),
+-            ArchiveKind::TarGz,
+-            "gitpane",
+-            &mut out
+-        ),
+-        Err(UpdateError::Archive(_))
+-    ));
+-
+-    // Duplicate entry rejected.
+-    let dup = build_tar_gz(&[
+-        ("gitpane", tar::EntryType::Regular, payload),
+-        ("gitpane", tar::EntryType::Regular, payload),
+-    ]);
+-    let mut out = tempfile::tempfile().unwrap();
+-    assert!(matches!(
+-        extract_binary(Cursor::new(dup), ArchiveKind::TarGz, "gitpane", &mut out),
+-        Err(UpdateError::Archive(_))
+-    ));
+-
+-    // Empty binary rejected.
+-    let empty = build_tar_gz(&[("gitpane", tar::EntryType::Regular, b"")]);
+-    let mut out = tempfile::tempfile().unwrap();
+-    assert!(matches!(
+-        extract_binary(Cursor::new(empty), ArchiveKind::TarGz, "gitpane", &mut out),
+-        Err(UpdateError::Archive(_))
+-    ));
+-}
+-
+-#[test]
+-fn archive_extraction_handles_valid_and_rejects_malicious_zip() {
+-    let payload = b"fake-windows-exe-payload-repeated-repeated-repeated";
+-
+-    for method in [
+-        zip::CompressionMethod::Stored,
+-        zip::CompressionMethod::Deflated,
+-    ] {
+-        let archive = build_zip(&[("gitpane.exe", method, payload)]);
+-        let mut out = tempfile::tempfile().unwrap();
+-        let written = extract_binary(
+-            Cursor::new(archive),
+-            ArchiveKind::Zip,
+-            "gitpane.exe",
+-            &mut out,
+-        )
+-        .unwrap();
+-        assert_eq!(written, payload.len() as u64);
+-    }
+-
+-    // Traversal path rejected.
+-    let traversal = build_zip(&[("../gitpane.exe", zip::CompressionMethod::Stored, payload)]);
+-    let mut out = tempfile::tempfile().unwrap();
+-    assert!(matches!(
+-        extract_binary(
+-            Cursor::new(traversal),
+-            ArchiveKind::Zip,
+-            "gitpane.exe",
+-            &mut out
+-        ),
+-        Err(UpdateError::Archive(_))
+-    ));
+-
+-    // Nested path rejected.
+-    let nested = build_zip(&[("dir/gitpane.exe", zip::CompressionMethod::Stored, payload)]);
+-    let mut out = tempfile::tempfile().unwrap();
+-    assert!(matches!(
+-        extract_binary(
+-            Cursor::new(nested),
+-            ArchiveKind::Zip,
+-            "gitpane.exe",
+-            &mut out
+-        ),
+-        Err(UpdateError::Archive(_))
+-    ));
+-
+-    // Empty binary rejected.
+-    let empty = build_zip(&[("gitpane.exe", zip::CompressionMethod::Stored, b"")]);
+-    let mut out = tempfile::tempfile().unwrap();
+-    assert!(matches!(
+-        extract_binary(
+-            Cursor::new(empty),
+-            ArchiveKind::Zip,
+-            "gitpane.exe",
+-            &mut out
+-        ),
+-        Err(UpdateError::Archive(_))
+-    ));
+-}
+-
+-#[test]
+-fn fetch_surfaces_rate_limit_and_http_errors() {
+-    let mut routes = HashMap::new();
+-    routes.insert(
+-        "/releases/latest".into(),
+-        MockResponse {
+-            status: 403,
+-            content_type: "application/json",
+-            body: br#"{"message":"API rate limit exceeded"}"#.to_vec(),
+-        },
+-    );
+-    let (base, server) = spawn_mock_http_server(routes);
+-    let endpoints = EndpointConfig::for_test(&base);
+-
+-    let err = fetch_latest_release(&endpoints).unwrap_err();
+-    server.join().unwrap();
+-    match err {
+-        UpdateError::Network(msg) => assert!(msg.contains("rate limit"), "unexpected: {msg}"),
+-        other => panic!("expected Network rate-limit error, got {other:?}"),
+-    }
+-}
+-
+-#[test]
+-fn download_rejects_checksum_mismatch_and_writes_non_tty_progress() {
+-    let body = b"archive-bytes".to_vec();
+-    let mut routes = HashMap::new();
+-    routes.insert(
+-        "/releases/download/v9.9.9/gitpane-test.tar.gz".into(),
+-        MockResponse {
+-            status: 200,
+-            content_type: "application/octet-stream",
+-            body: body.clone(),
+-        },
+-    );
+-    let (base, server) = spawn_mock_http_server(routes);
+-    let endpoints = EndpointConfig::for_test(&base);
+-    let url = endpoints.expected_asset_url("v9.9.9", "gitpane-test.tar.gz");
+-
+-    let mut progress = Vec::new();
+-    let err = download_and_verify_with_progress(
+-        &endpoints,
+-        &url,
+-        "gitpane-test.tar.gz",
+-        Some(body.len() as u64),
+-        &"0".repeat(64),
+-        &mut progress,
+-        false,
+-    )
+-    .unwrap_err();
+-    server.join().unwrap();
+-
+-    assert!(matches!(err, UpdateError::ChecksumMismatch { .. }));
+-    let progress_text = String::from_utf8(progress).unwrap();
+-    assert!(progress_text.contains("Downloading gitpane-test.tar.gz"));
+-    assert!(!progress_text.contains('\r'));
+-    assert_eq!(format_bytes(512), "512 B");
+-    assert_eq!(format_bytes(2048), "2 KiB");
+-    assert_eq!(format_bytes(5 * 1024 * 1024), "5.0 MiB");
+-}
+-
+-#[cfg(unix)]
+-#[test]
+-fn end_to_end_prebuilt_update_verifies_and_replaces_symlinked_target() {
+-    use std::os::unix::fs::PermissionsExt;
+-
+-    let tmp = tempfile::tempdir().unwrap();
+-    let real_bin = tmp.path().join("gitpane-real");
+-    let link_bin = tmp.path().join("gitpane");
+-    std::fs::write(&real_bin, b"#!/bin/sh\necho 'gitpane 0.21.0'\n").unwrap();
+-    std::fs::set_permissions(&real_bin, std::fs::Permissions::from_mode(0o755)).unwrap();
+-    std::os::unix::fs::symlink(&real_bin, &link_bin).unwrap();
+-
+-    // Use `/bin/sh` directly (never `env`, which is absent under check_test_environment.py).
+-    let new_script = b"#!/bin/sh\necho 'gitpane 9.9.9'\n";
+-    let archive_bytes = build_tar_gz(&[("gitpane", tar::EntryType::Regular, new_script)]);
+-    let digest = sha256_hex(&archive_bytes);
+-
+-    let asset_name = "gitpane-aarch64-apple-darwin.tar.gz";
+-    let asset_path = format!("/releases/download/v9.9.9/{asset_name}");
+-
+-    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+-    let addr = listener.local_addr().unwrap();
+-    let base_url = format!("http://{addr}");
+-    let endpoints = EndpointConfig::for_test(&base_url);
+-
+-    let release_json = serde_json::json!({
+-        "tag_name": "v9.9.9",
+-        "assets": [{
+-            "name": asset_name,
+-            "browser_download_url": endpoints.expected_asset_url("v9.9.9", asset_name),
+-            "size": archive_bytes.len(),
+-            "digest": format!("sha256:{digest}")
+-        }]
+-    })
+-    .to_string()
+-    .into_bytes();
+-
+-    let mut routes = HashMap::new();
+-    routes.insert(
+-        "/releases/latest".to_string(),
+-        MockResponse {
+-            status: 200,
+-            content_type: "application/json",
+-            body: release_json,
+-        },
+-    );
+-    routes.insert(
+-        asset_path,
+-        MockResponse {
+-            status: 200,
+-            content_type: "application/gzip",
+-            body: archive_bytes,
+-        },
+-    );
+-
+-    let server = thread::spawn(move || {
+-        for _ in 0..2 {
+-            let Ok((mut stream, _)) = listener.accept() else {
+-                break;
+-            };
+-            let mut req_buf = [0u8; 4096];
+-            let Ok(read) = stream.read(&mut req_buf) else {
+-                break;
+-            };
+-            let req = String::from_utf8_lossy(&req_buf[..read]);
+-            let path = req
+-                .lines()
+-                .next()
+-                .and_then(|line| line.split_whitespace().nth(1))
+-                .unwrap_or("/");
+-            let resp = routes.get(path).unwrap();
+-            let header = format!(
+-                "HTTP/1.1 {} OK\r\nContent-Type: {}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+-                resp.status,
+-                resp.content_type,
+-                resp.body.len()
+-            );
+-            let _ = stream.write_all(header.as_bytes());
+-            let _ = stream.write_all(&resp.body);
+-            let _ = stream.flush();
+-        }
+-    });
+-
+-    let release = fetch_latest_release(&endpoints).unwrap();
+-    let latest = newer_release_version(&release.tag_name, "0.21.0")
+-        .unwrap()
+-        .unwrap();
+-    let plan = plan_prebuilt_update(&release, &latest, "macos", "aarch64", "", &endpoints).unwrap();
+-
+-    let canonical = std::fs::canonicalize(&link_bin).unwrap();
+-    preflight_writable(&canonical).unwrap();
+-    super::apply_prebuilt_update(&endpoints, &plan, &canonical, Duration::from_secs(5)).unwrap();
+-    server.join().unwrap();
+-
+-    // Symlink must still be a symlink and now execute the updated binary.
+-    assert!(
+-        std::fs::symlink_metadata(&link_bin)
+-            .unwrap()
+-            .file_type()
+-            .is_symlink()
+-    );
+-    let output = super::install::spawn_retrying_executable_busy(|| {
+-        std::process::Command::new(&link_bin)
+-            .arg("--version")
+-            .output()
+-    })
+-    .unwrap();
+-    assert!(output.status.success());
+-    assert_eq!(
+-        String::from_utf8_lossy(&output.stdout).trim(),
+-        "gitpane 9.9.9"
+-    );
+-}
+-
+-#[cfg(unix)]
+-#[test]
+-fn end_to_end_update_falls_back_to_sha256sums_asset_when_inline_digest_is_absent() {
+-    use std::os::unix::fs::PermissionsExt;
+-
+-    let tmp = tempfile::tempdir().unwrap();
+-    let target = tmp.path().join("gitpane");
+-    std::fs::write(&target, b"#!/bin/sh\necho 'gitpane 0.21.0'\n").unwrap();
+-    std::fs::set_permissions(&target, std::fs::Permissions::from_mode(0o755)).unwrap();
+-
+-    let new_script = b"#!/bin/sh\necho 'gitpane 9.9.10'\n";
+-    let archive_bytes = build_tar_gz(&[("gitpane", tar::EntryType::Regular, new_script)]);
+-    let digest = sha256_hex(&archive_bytes);
+-    let asset_name = "gitpane-aarch64-apple-darwin.tar.gz";
+-    let sums_body = format!("{digest}  {asset_name}\n").into_bytes();
+-
+-    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+-    let addr = listener.local_addr().unwrap();
+-    let base_url = format!("http://{addr}");
+-    let endpoints = EndpointConfig::for_test(&base_url);
+-
+-    let release_json = serde_json::json!({
+-        "tag_name": "v9.9.10",
+-        "assets": [
+-            {
+-                "name": asset_name,
+-                "browser_download_url": endpoints.expected_asset_url("v9.9.10", asset_name),
+-                "size": archive_bytes.len()
+-            },
+-            {
+-                "name": "SHA256SUMS",
+-                "browser_download_url": endpoints.expected_asset_url("v9.9.10", "SHA256SUMS"),
+-                "size": sums_body.len()
+-            }
+-        ]
+-    })
+-    .to_string()
+-    .into_bytes();
+-
+-    let mut routes = HashMap::new();
+-    routes.insert(
+-        "/releases/latest".to_string(),
+-        MockResponse {
+-            status: 200,
+-            content_type: "application/json",
+-            body: release_json,
+-        },
+-    );
+-    routes.insert(
+-        "/releases/download/v9.9.10/SHA256SUMS".to_string(),
+-        MockResponse {
+-            status: 200,
+-            content_type: "text/plain",
+-            body: sums_body,
+-        },
+-    );
+-    routes.insert(
+-        format!("/releases/download/v9.9.10/{asset_name}"),
+-        MockResponse {
+-            status: 200,
+-            content_type: "application/gzip",
+-            body: archive_bytes,
+-        },
+-    );
+-
+-    let server = thread::spawn(move || {
+-        for _ in 0..3 {
+-            let Ok((mut stream, _)) = listener.accept() else {
+-                break;
+-            };
+-            let mut req_buf = [0u8; 4096];
+-            let Ok(read) = stream.read(&mut req_buf) else {
+-                break;
+-            };
+-            let req = String::from_utf8_lossy(&req_buf[..read]);
+-            let path = req
+-                .lines()
+-                .next()
+-                .and_then(|line| line.split_whitespace().nth(1))
+-                .unwrap_or("/");
+-            let resp = routes.get(path).unwrap();
+-            let header = format!(
+-                "HTTP/1.1 {} OK\r\nContent-Type: {}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+-                resp.status,
+-                resp.content_type,
+-                resp.body.len()
+-            );
+-            let _ = stream.write_all(header.as_bytes());
+-            let _ = stream.write_all(&resp.body);
+-            let _ = stream.flush();
+-        }
+-    });
+-
+-    let release = fetch_latest_release(&endpoints).unwrap();
+-    let latest = newer_release_version(&release.tag_name, "0.21.0")
+-        .unwrap()
+-        .unwrap();
+-    let plan = plan_prebuilt_update(&release, &latest, "macos", "aarch64", "", &endpoints).unwrap();
+-    super::apply_prebuilt_update(&endpoints, &plan, &target, Duration::from_secs(5)).unwrap();
+-    server.join().unwrap();
+-
+-    let output = super::install::spawn_retrying_executable_busy(|| {
+-        std::process::Command::new(&target)
+-            .arg("--version")
+-            .output()
+-    })
+-    .unwrap();
+-    assert!(output.status.success());
+-    assert_eq!(
+-        String::from_utf8_lossy(&output.stdout).trim(),
+-        "gitpane 9.9.10"
+-    );
+-}
+-
+-#[cfg(unix)]
+-#[test]
+-fn staged_verification_rejects_wrong_version_nonzero_and_timeout_without_swapping() {
+-    use std::os::unix::fs::PermissionsExt;
+-
+-    let tmp = tempfile::tempdir().unwrap();
+-    let target = tmp.path().join("gitpane");
+-    let original = b"#!/bin/sh\necho 'gitpane 0.21.0'\n";
+-    std::fs::write(&target, original).unwrap();
+-    std::fs::set_permissions(&target, std::fs::Permissions::from_mode(0o755)).unwrap();
+-
+-    for (script, timeout, expected_substr) in [
+-        (
+-            b"#!/bin/sh\necho 'gitpane 0.1.0'\n".as_slice(),
+-            Duration::from_secs(5),
+-            "unexpected version",
+-        ),
+-        (
+-            b"#!/bin/sh\necho 'missing lib' >&2\nexit 127\n".as_slice(),
+-            Duration::from_secs(5),
+-            "missing lib",
+-        ),
+-        (
+-            b"#!/bin/sh\nexec sleep 5\n".as_slice(),
+-            Duration::from_millis(200),
+-            "timed out",
+-        ),
+-    ] {
+-        let archive = build_tar_gz(&[("gitpane", tar::EntryType::Regular, script)]);
+-        let mut archive_file = tempfile::tempfile().unwrap();
+-        archive_file.write_all(&archive).unwrap();
+-
+-        let staged =
+-            stage_binary_file(archive_file, ArchiveKind::TarGz, "gitpane", &target).unwrap();
+-        let err = verify_staged_binary(staged.as_ref(), "9.9.9", timeout).unwrap_err();
+-        match err {
+-            UpdateError::VerificationFailed(msg) => {
+-                assert!(msg.contains(expected_substr), "unexpected message: {msg}");
+-            }
+-            other => panic!("expected VerificationFailed, got {other:?}"),
+-        }
+-        drop(staged);
+-        assert_eq!(std::fs::read(&target).unwrap(), original);
+-    }
+-}
+-
+-#[cfg(unix)]
+-#[test]
+-fn preflight_writable_reports_permission_denied_with_sudo_hint() {
+-    use std::os::unix::fs::PermissionsExt;
+-
+-    // Root bypasses directory write permission bits on Unix.
+-    if unsafe { libc::geteuid() } == 0 {
+-        return;
+-    }
+-
+-    let tmp = tempfile::tempdir().unwrap();
+-    let ro_dir = tmp.path().join("ro");
+-    std::fs::create_dir(&ro_dir).unwrap();
+-    let exe = ro_dir.join("gitpane");
+-    std::fs::write(&exe, b"bin").unwrap();
+-    std::fs::set_permissions(&ro_dir, std::fs::Permissions::from_mode(0o555)).unwrap();
+-
+-    let result = preflight_writable(&exe);
+-    // Restore permissions before asserting so TempDir cleanup always succeeds.
+-    let _ = std::fs::set_permissions(&ro_dir, std::fs::Permissions::from_mode(0o755));
+-
+-    match result {
+-        Err(UpdateError::PermissionDenied { hint, .. }) => {
+-            assert!(hint.contains("sudo gitpane update"), "hint: {hint}");
+-        }
+-        other => panic!("expected PermissionDenied, got {other:?}"),
+-    }
+-}
+-
+-#[test]
+-fn spawn_retry_handles_transient_executable_file_busy_and_preserves_other_errors() {
+-    let mut attempts = 0usize;
+-    let mut delays = Vec::new();
+-    let value = super::install::spawn_retrying_executable_busy_with_sleep(
+-        || {
+-            attempts += 1;
+-            if attempts < 4 {
+-                Err(std::io::Error::from(std::io::ErrorKind::ExecutableFileBusy))
+-            } else {
+-                Ok("started")
+-            }
+-        },
+-        |delay| delays.push(delay),
+-    )
+-    .unwrap();
+-    assert_eq!(value, "started");
+-    assert_eq!(attempts, 4);
+-    assert_eq!(
+-        delays,
+-        vec![
+-            Duration::from_millis(1),
+-            Duration::from_millis(2),
+-            Duration::from_millis(4),
+-        ]
+-    );
+-
+-    let mut non_busy_attempts = 0usize;
+-    let mut non_busy_sleeps = 0usize;
+-    let err = super::install::spawn_retrying_executable_busy_with_sleep(
+-        || -> std::io::Result<()> {
+-            non_busy_attempts += 1;
+-            Err(std::io::Error::from(std::io::ErrorKind::PermissionDenied))
+-        },
+-        |_| non_busy_sleeps += 1,
+-    )
+-    .unwrap_err();
+-    assert_eq!(err.kind(), std::io::ErrorKind::PermissionDenied);
+-    assert_eq!(non_busy_attempts, 1);
+-    assert_eq!(non_busy_sleeps, 0);
+-
+-    let mut exhausted_attempts = 0usize;
+-    let err = super::install::spawn_retrying_executable_busy_with_sleep(
+-        || -> std::io::Result<()> {
+-            exhausted_attempts += 1;
+-            Err(std::io::Error::from(std::io::ErrorKind::ExecutableFileBusy))
+-        },
+-        |_| {},
+-    )
+-    .unwrap_err();
+-    assert_eq!(err.kind(), std::io::ErrorKind::ExecutableFileBusy);
+-    assert_eq!(exhausted_attempts, 20);
+-}
+-
+-#[cfg(target_os = "linux")]
+-#[test]
+-fn verify_staged_binary_retries_real_linux_etxtbsy_until_writer_closes() {
+-    use std::fs::OpenOptions;
+-    use std::os::unix::fs::PermissionsExt;
+-
+-    let tmp = tempfile::tempdir().unwrap();
+-    let staged = tmp.path().join("staged-gitpane");
+-    std::fs::write(&staged, b"#!/bin/sh\necho 'gitpane 9.9.11'\n").unwrap();
+-    std::fs::set_permissions(&staged, std::fs::Permissions::from_mode(0o755)).unwrap();
+-
+-    // Hold a writable descriptor open across the initial execve so the Linux
+-    // kernel returns ETXTBSY until the writer drops it.
+-    let writer = OpenOptions::new().write(true).open(&staged).unwrap();
+-    let releaser = thread::spawn(move || {
+-        thread::sleep(Duration::from_millis(25));
+-        drop(writer);
+-    });
+-
+-    verify_staged_binary(&staged, "9.9.11", Duration::from_secs(5)).unwrap();
+-    releaser.join().unwrap();
+-}
 -- 
-2.55.0
+2.56.1
 
