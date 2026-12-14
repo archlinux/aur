@@ -7,14 +7,15 @@ pkgbase = libretro-xenia-git
 	arch = aarch64
 	groups = libretro
 	license = BSD-3-Clause
-	makedepends = git
-	makedepends = python
-	makedepends = cmake
-	makedepends = ninja
 	makedepends = clang
+	makedepends = cmake
+	makedepends = git
 	makedepends = lld
-	depends = glibc>=2.35
+	makedepends = ninja
+	makedepends = python
 	depends = fontconfig
+	depends = glibc>=2.35
+	depends = libretro-core-info
 	depends = lz4
 	provides = libretro-xenia
 	conflicts = libretro-xenia
