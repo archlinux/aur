@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=pi-ext-opencode-zen
-pkgver=0.5.2
+pkgver=0.5.3
 pkgrel=1
 pkgdesc='OpenCode Zen provider for the Pi coding agent: fetches the live model catalog and serves OpenCode free models'
 arch=('any')
@@ -16,7 +16,7 @@ _npmname=@ravshansbox/pi-opencode-zen
 _tarball=pi-opencode-zen
 
 source=("${_tarball}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/${_tarball}-${pkgver}.tgz")
-sha256sums=('356912c64ac3fa46293e5b42204557b9ad99a2c7e65b26ec4b4ad32bf2f198ed')
+sha256sums=('03f6ab18ab31f586e3b9f7f1b8c79915a52c479143d104ad3338771e9f4e089f')
 
 latestver() {
   curl -fsSL "https://registry.npmjs.org/${_npmname}/latest" | jq -r '.version'
