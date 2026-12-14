@@ -1,10 +1,10 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=diceR
-_pkgver=2.2.0
+_pkgver=3.2.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
-pkgrel=3
+pkgrel=1
 pkgdesc="Diverse Cluster Ensemble in R"
 arch=(x86_64)
 url="https://cran.r-project.org/package=$_pkgname"
@@ -13,8 +13,7 @@ depends=(
   r-abind
   r-assertthat
   r-clue
-  r-clustersim
-  r-clv
+  r-clustercrit
   r-clvalid
   r-dplyr
   r-ggplot2
@@ -22,7 +21,7 @@ depends=(
   r-klar
   r-magrittr
   r-mclust
-  r-nmf
+  r-pheatmap
   r-purrr
   r-rankaggreg
   r-rcpp
@@ -32,11 +31,11 @@ depends=(
 )
 checkdepends=(
   r-apcluster
-  r-blockcluster
   r-dbscan
   r-e1071
   r-kernlab
   r-kohonen
+  r-nmf
   r-polca
   r-rtsne
   r-sigclust
@@ -44,13 +43,14 @@ checkdepends=(
 )
 optdepends=(
   r-apcluster
-  r-blockcluster
   r-covr
   r-dbscan
   r-e1071
   r-kernlab
   r-knitr
   r-kohonen
+  r-mixedclust
+  r-nmf
   r-pander
   r-polca
   r-progress
@@ -62,8 +62,8 @@ optdepends=(
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('129a82879f63326d58087b0cbd5edd27')
-b2sums=('4c7ffaa4f226e7b0b1d0ebcceef2d8b68a56baa72e8d46b28335e5a951c73fd574e35d49017f18364c6e9105cd0b10ecf63d0e95586062842791244eaad5622f')
+md5sums=('ae0b55d1c5d98779cd22d85b187ff465')
+b2sums=('5be4a6366178b105802ba1b76aad65bf236b0293cb635a6cb7cb1a588da7b06054a417c655ac2b7bcd4cb6304fc00574a9eea606e021f9995a3ef62ef117f7ea')
 
 build() {
   mkdir build
