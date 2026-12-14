@@ -1,0 +1,5 @@
+[elecwhat]
+source = "github"
+github = "piec/elecwhat"
+use_latest_release = true
+prefix = "v"
