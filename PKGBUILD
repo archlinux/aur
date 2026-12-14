@@ -2,12 +2,12 @@
 # Co-Maintainer: Jai Brown (aur JaINTP) <dev [at] jaintp [dot] com>
 
 _pkgname=capacities
-_version=1.74.9
+_version=1.75.1
 _image_url_x86_64="https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-${_version}.AppImage"
 _image_url_aarch64="https://2vks4.upcloudobjects.com/capacities-desktop-app/Capacities-${_version}-arm64.AppImage"
 
 pkgname="${_pkgname}"-appimage
-pkgver=1.74.9
+pkgver=1.75.1
 pkgrel=1
 pkgdesc="Personal Knowledge Management app - A studio for your mind"
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ provides=('capacities')
 
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.AppImage::${_image_url_x86_64}")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.AppImage::${_image_url_aarch64}")
-sha256sums_x86_64=('9f0df09aabbcd2a97931c9062303e166121a92c973e44e66eaf28fffa21bc934')
-sha256sums_aarch64=('eb2a9b2abd350d5c9af0ea1256642d6ad47d464ae90066800cbf631fe51ec629')
+sha256sums_x86_64=('5b7823ea4685f0c721331da7f75bec6f73bf7f5e5f87e3d6df01435cfe6bf368')
+sha256sums_aarch64=('68e76ce875dd3d93dddf020871af60f5cd9b114f3772e7fcbff176c6bf4bd145')
 
 _appimage="${_pkgname}-${pkgver}-${CARCH}.AppImage"
 noextract=(
