@@ -1,6 +1,6 @@
 # Maintainer: ml <ml-aur@ransomware.download>
 pkgname=vacuum
-pkgver=0.43.0
+pkgver=0.43.1
 pkgrel=1
 pkgdesc='fast, lightweight OpenAPI linter and quality checking tool'
 arch=('aarch64' 'i686' 'x86_64')
@@ -11,7 +11,7 @@ makedepends=('git' 'go' 'npm')
 source=(
     "git+https://github.com/daveshanley/vacuum.git#tag=v${pkgver}"
 )
-sha256sums=('301f408921430e0ab54e0754c684eebf0ee9964e96f6bcebcaa29e3d519d73b3')
+sha256sums=('762f71fb7e7d4dc52337ae6feb6fb825b216bea93e534cae10db2d1f6e12d1b5')
 
 build() {
     cd "$pkgname"
