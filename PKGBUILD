@@ -2,7 +2,7 @@
 # Contributor: George Rawlinson <grawlinson@archlinux.org>
 
 pkgname=xq
-pkgver=1.4.0
+pkgver=1.5.1
 pkgrel=1
 pkgdesc='Command-line XML and HTML beautifier and content extractor'
 arch=('x86_64')
@@ -11,7 +11,7 @@ license=('MIT')
 makedepends=('go')
 conflicts=('yq')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('6cc922d2241e10968d8985b2a8a8abe1328d8bd0ebcf5f7741d8387022436f00')
+sha256sums=('d57579a6c2009f3bd0f6b6f66f12744eb895575b767e7a02a099003c6bdcda3d')
 
 prepare() {
   cd "${pkgname}-${pkgver}"

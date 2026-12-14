@@ -1,13 +1,13 @@
 pkgbase = xq
 	pkgdesc = Command-line XML and HTML beautifier and content extractor
-	pkgver = 1.4.0
+	pkgver = 1.5.1
 	pkgrel = 1
 	url = https://github.com/sibprogrammer/xq
 	arch = x86_64
 	license = MIT
 	makedepends = go
 	conflicts = yq
-	source = xq-1.4.0.tar.gz::https://github.com/sibprogrammer/xq/archive/refs/tags/v1.4.0.tar.gz
-	sha256sums = 6cc922d2241e10968d8985b2a8a8abe1328d8bd0ebcf5f7741d8387022436f00
+	source = xq-1.5.1.tar.gz::https://github.com/sibprogrammer/xq/archive/refs/tags/v1.5.1.tar.gz
+	sha256sums = d57579a6c2009f3bd0f6b6f66f12744eb895575b767e7a02a099003c6bdcda3d
 
 pkgname = xq
