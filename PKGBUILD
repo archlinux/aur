@@ -1,7 +1,7 @@
 # Maintainer: theorangeguo
 # Packaging Repo: https://github.com/theorangeguo/aur-packages/tree/main/packages/codearts-agent-bin
 pkgname=codearts-agent-bin
-pkgver=26.11.400
+pkgver=26.12.100
 pkgrel=1
 pkgdesc=AI-powered\ coding\ assistant\ and\ IDE\ by\ Huawei\ Cloud
 arch=(x86_64 aarch64 )
@@ -18,10 +18,10 @@ validpgpkeys=()
 
 source=(LICENSE )
 sha256sums=('e106bf05e0a1abbbcaa65d1d8f9d67ab1c020ee623dfcab780ff05a8e91ba117')
-sha256sums_x86_64=('fa1d14b4b5949e4de3a9bb6d87787ed204629e17dc9fb435411c32b0575f288b')
-sha256sums_aarch64=('96c9e0f15e1560c3f544fc2e6e8706474ebf04f78b3d0e2f327dd19a00642a47')
-source_x86_64=(codearts-agent-bin-26.11.400-x86_64.deb::https://codearts-agent-obs-cdn.huaweicloud.com/codearts/ai/latest/codearts-agent-linux-x64-26.11.400-6a3edb4.deb )
-source_aarch64=(codearts-agent-bin-26.11.400-aarch64.deb::https://codearts-agent-obs-cdn.huaweicloud.com/codearts/ai/latest/codearts-agent-linux-arm64-26.11.400-6a3edb4.deb )
+sha256sums_x86_64=('45f0e8d1d84ea818a4dcb48220174222bdf9d01e2b032cde123aa32026fa66bb')
+sha256sums_aarch64=('1ef1c9b37bb92f514f7c455808226530a7c8a2de7d897360be27566f89c2ff0f')
+source_x86_64=(codearts-agent-bin-26.12.100-x86_64.deb::https://codearts-agent-obs-cdn.huaweicloud.com/codearts/ai/latest/codearts-agent-linux-x64-26.12.100-07c3528.deb )
+source_aarch64=(codearts-agent-bin-26.12.100-aarch64.deb::https://codearts-agent-obs-cdn.huaweicloud.com/codearts/ai/latest/codearts-agent-linux-arm64-26.12.100-07c3528.deb )
 
 _deb_relocate_usr_local=false
 _install_bin_path=/usr/bin/codearts-agent
@@ -35,8 +35,8 @@ _license_files=(LICENSE )
 prepare() {
     local _deb_source_file
     case "$CARCH" in
-        x86_64) _deb_source_file=codearts-agent-bin-26.11.400-x86_64.deb ;;
-        aarch64) _deb_source_file=codearts-agent-bin-26.11.400-aarch64.deb ;;
+        x86_64) _deb_source_file=codearts-agent-bin-26.12.100-x86_64.deb ;;
+        aarch64) _deb_source_file=codearts-agent-bin-26.12.100-aarch64.deb ;;
         *)
             echo "Unsupported architecture: $CARCH" >&2
             return 1
