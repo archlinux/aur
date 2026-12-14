@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=mxr-bin
-pkgver=0.6.305
+pkgver=0.6.308
 pkgrel=1
 pkgdesc="Local-first email client with Vim-style navigation, multi-account sync, and full-text search"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/mxr-v${pkgver}-linux-x86_64.tar.gz")
-sha256sums_x86_64=('3e07a9437c3cbbb020cd045c6892921869930a730b354e0cdec856a6ab0f436b')
+sha256sums_x86_64=('0c44428291be48d90cddc81c04878466b580478d938a1bb11964ca7f45c02fd4')
 
 package() {
   install -Dm755 "mxr-mailmerge" "${pkgdir}/usr/bin/mxr-mailmerge"
