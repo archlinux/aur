@@ -1,7 +1,7 @@
 pkgbase = tclint
 	pkgdesc = A collection of Tcl CLI tools: linter, formatter, language server
 	pkgver = 0.9.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/nmoroze/tclint
 	arch = any
 	license = MIT
