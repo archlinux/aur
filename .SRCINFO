@@ -1,6 +1,6 @@
 pkgbase = sharkfin-keyboard
 	pkgdesc = Configurator for Attack Shark and other ROYUAN keyboards
-	pkgver = 0.13.5
+	pkgver = 0.13.6
 	pkgrel = 1
 	url = https://github.com/dniminenn/sharkfin
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = sharkfin-keyboard
 	conflicts = sharkfin
 	options = !lto
 	options = !debug
-	source = sharkfin-0.13.5.tar.gz::https://github.com/dniminenn/sharkfin/archive/refs/tags/v0.13.5.tar.gz
-	b2sums = 027edf34be733a231cc174bf371c91e6ad8c6002713578f1c6ba7511f67f0b47f27f5f7aa46681e39b5c63ab4edb42d9a0dbe37322843dfedc5ddbf5fa2c1c81
+	source = sharkfin-0.13.6.tar.gz::https://github.com/dniminenn/sharkfin/archive/refs/tags/v0.13.6.tar.gz
+	b2sums = 216cf6c47a884ac10ad0576624630b9b0aea66837b8be11797fa5888835aca0953ea741c8fa3639b03e22ead222d279ad115215a32278b19455bbbe4be0eeb88
 
 pkgname = sharkfin-keyboard
