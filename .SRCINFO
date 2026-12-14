@@ -1,6 +1,6 @@
 pkgbase = gograph-bin
 	pkgdesc = Go static analysis and call-graph CLI with an MCP server
-	pkgver = 1.7.36
+	pkgver = 1.7.37
 	pkgrel = 1
 	url = https://github.com/ozgurcd/gograph
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = gograph-bin
 	provides = gograph
 	conflicts = gograph
 	options = !debug
-	source_x86_64 = gograph-bin-1.7.36-x86_64.tar.gz::https://github.com/ozgurcd/gograph/releases/download/v1.7.36/gograph_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = d9b21d7c7d3ec4d2d61676b28db3636c6555b65effd4dfcef330a1eb63461c24
-	source_aarch64 = gograph-bin-1.7.36-aarch64.tar.gz::https://github.com/ozgurcd/gograph/releases/download/v1.7.36/gograph_Linux_arm64.tar.gz
-	sha256sums_aarch64 = fbe1da73b3f06df57fe44342d064a073fd177dd9e65a5b805ca7a9a131c87569
+	source_x86_64 = gograph-bin-1.7.37-x86_64.tar.gz::https://github.com/ozgurcd/gograph/releases/download/v1.7.37/gograph_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = a776602ce818af1101c4b9cb4d5dbb065ddfacf262250572ccb201e4716344aa
+	source_aarch64 = gograph-bin-1.7.37-aarch64.tar.gz::https://github.com/ozgurcd/gograph/releases/download/v1.7.37/gograph_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 07808ca953348566bebff65aa406f4d2b2eb2ca04be3fb25b0c59481480814c8
 
 pkgname = gograph-bin
