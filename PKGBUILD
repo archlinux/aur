@@ -1,7 +1,7 @@
 # Maintainer: Necromortis <necromortis(a)protonmail.com>
 pkgname=vultisig
-pkgver=1.0.80
-pkgrel=2
+pkgver=1.0.81
+pkgrel=1
 pkgdesc="Seedless multi-chain crypto wallet based on threshold signatures (MPC/TSS)"
 arch=('x86_64')
 url="https://github.com/vultisig/vultisig-windows"
@@ -11,7 +11,7 @@ depends=('webkit2gtk-4.1' 'gtk3' 'gdk-pixbuf2' 'glib2' 'hicolor-icon-theme')
 _appimage="$pkgname-v$pkgver.AppImage"
 source=("$_appimage::$url/releases/download/v$pkgver/$_appimage")
 noextract=("$_appimage")
-sha256sums=('4890b39223352cdbe361c6313aa9e9f8ba0ef2eca811444500aa2dc0c1dc92cf')
+sha256sums=('13efe8ca874763546d3eed9457b02889b8d5693ce640e12c2f458552fa192ed1')
 
 prepare() {
     chmod +x "$_appimage"
