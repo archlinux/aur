@@ -3,7 +3,7 @@
 pkgname=zcode-ce-bin
 _pkgname=ZCode-CE
 # 只跟随已有 pacman 资产的稳定版；pkgver 不允许连字符。
-_upstream_ver=4.2.0-ce.1
+_upstream_ver=4.2.0-ce.1.fix.1
 _upstream_tag="v${_upstream_ver}"
 pkgver=${_upstream_ver//-/.}
 pkgrel=1
@@ -31,7 +31,7 @@ options=('!strip')
 source=(
     "${pkgname}-${pkgver}.pkg.tar.zst::https://github.com/Zcode-CE/Zcode-CE/releases/download/${_upstream_tag}/${_pkgname}-${_upstream_ver}-linux-x64.pkg.tar.zst"
 )
-sha256sums=('3be161982faf5e27707bcb5d039fcb5981347be40d047ccc046cc3b277a22d40')
+sha256sums=('922a28139b6e0c2e82fd4b8e72561a365472f8075e4f10cdaf672fa5eeb52597')
 
 package() {
     # 源就是我们自己的 pacman 包：直接解到 ${pkgdir} 即可，不需要再打包一次。
