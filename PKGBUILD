@@ -3,7 +3,7 @@
 # Contributor: Kure Fukumakoto <kure.fukumakoto@gmail.com>
 # Contributor: Xiezuo Team <xiezuo@wps.cn>
 pkgname=xiezuo-bin
-pkgver=5.57.0
+pkgver=5.57.2
 pkgrel=1
 pkgdesc="WPS一站式企业沟通与协作平台. 整合即时沟通、文档协作、精选应用功能于一体，让办公更高效、更愉悦"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ options=('!strip' '!emptydirs')
 install=${pkgname}.install
 source_x86_64=("xiezuo-linux-x64-stable-${pkgver}.deb::https://woa.wps.cn/download/deb-X64")
 source_aarch64=("xiezuo-linux-arm64-stable-${pkgver}.deb::https://woa.wps.cn/download/deb-Arm64")
-sha256sums_x86_64=('1e52c0c3f577ccf8e0bb999d49f125bc00a99019e4739506104a8f0bfe761439')
-sha256sums_aarch64=('d87f81d96145b6580163dfd1321faa63e8189e634fd8a6bb0dcf4502df6950b4')
+sha256sums_x86_64=('025733fa076526fcd9cab8079e4906a67984e2c9ad95a5f2a4bed3624a7d2060')
+sha256sums_aarch64=('377a11c24968ddd51a79d84a4dc7f537037f2d7f5b03fcb7a31cc8b596d6d5eb')
 
 
 package(){
