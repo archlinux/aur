@@ -1,7 +1,7 @@
 pkgbase = kiri
 	pkgdesc = A small, fast container runtime for macOS, Windows and Linux with free Ngrok alternative
-	pkgver = 0.3.2
-	pkgrel = 2
+	pkgver = 0.3.3
+	pkgrel = 1
 	url = https://runkiri.com/
 	arch = x86_64
 	arch = aarch64
@@ -17,7 +17,7 @@ pkgbase = kiri
 	optdepends = docker-compose: use docker compose with kiri
 	optdepends = docker-buildx: use docker buildx with kiri
 	options = !lto
-	source = kiri-0.3.2.tar.gz::https://github.com/libracoder/kiri/archive/refs/tags/v0.3.2.tar.gz
-	sha512sums = 60f01657a8804e61f3d9a617e6f18db97ad3426eab0caba47d6fb0fe3d09e6cf2466fb05376edafa0c2c7901bb3b4872c48d7f33740c8fc9d3892836181cd107
+	source = kiri-0.3.3.tar.gz::https://github.com/libracoder/kiri/archive/refs/tags/v0.3.3.tar.gz
+	sha512sums = 990e2aa593ae04f448fa86dbc2cf10169a90bcbad5386c6c31fe515b362d41d3e8b1bd250dd8184ae8785c28d31656f8ef8c11965f684a223bf5193df756b459
 
 pkgname = kiri
