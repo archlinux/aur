@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = ccid
+
+[Action]
+Description = Updating ccid Info.plist with JaCarta token IDs...
+When = PostTransaction
+Exec = /bin/sh -c '/usr/share/jacartauc/plist/update_all_plists.sh >/dev/null 2>&1; systemctl try-restart pcscd.service'
+

@@ -1,0 +1,24 @@
+post_install() {
+    if [ -x /usr/share/jacartauc/plist/update_all_plists.sh ]; then
+        bash /usr/share/jacartauc/plist/update_all_plists.sh >/dev/null 2>&1 || true
+    fi
+
+    if systemctl is-active --quiet pcscd.service; then
+        systemctl restart pcscd.service
+    else
+        echo ":: Для работы токенов JaCarta включите службу pcscd:"
+        echo "   sudo systemctl enable --now pcscd.service"
+    fi
+}
+
+post_upgrade() {
+    post_install
+}
+
+post_remove() {
+    rm -rf /var/log/jacartauc
+    if systemctl is-active --quiet pcscd.service; then
+        systemctl restart pcscd.service
+    fi
+}
+
