@@ -1,7 +1,7 @@
 # Maintainer: Christoph Brandau <c.brandau91@googlemail.com>
 
 pkgname=gitty-desktop
-pkgver=2026.12.1
+pkgver=2026.12.2
 pkgrel=1
 pkgdesc="A lightweight, modern Git client built with Tauri"
 arch=('x86_64')
@@ -11,9 +11,9 @@ depends=('webkit2gtk-4.1' 'gtk3' 'git' 'git-lfs' 'hicolor-icon-theme' 'libappind
 makedepends=('rust' 'nodejs' 'npm')
 options=('!lto' '!debug')
 
-_tag=2026.12.1
+_tag=2026.12.2
 source=("gitty-desktop-${pkgver}.tar.gz::${url}/archive/${_tag}.tar.gz")
-sha256sums=('0d6a3c88e4a3cd428ff40f2ca129bdbfbae526eedcba7be43db24ab6f9581fd5')
+sha256sums=('e1d861123eebeaa86af7c267185fadba3e0d39e024141fb7f961d95c768bd47c')
 
 prepare() {
   cd "$srcdir/gitty"
