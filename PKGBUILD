@@ -1,20 +1,20 @@
 # Maintainer: William Varmus <0 at willvar dot tw>
 
 pkgname=app-store-connect-cli
-pkgver=7.8.0
+pkgver=7.18.2
 pkgrel=1
 pkgdesc='Unofficial command-line client for App Store Connect (built from source)'
 arch=('x86_64')
 url='https://github.com/rorkai/App-Store-Connect-CLI'
 license=('MIT')
 depends=('ca-certificates')
-makedepends=('go>=1.27.4')
+makedepends=('go>=1.27.5')
 conflicts=('asc' 'asc-bin' 'asc-git' 'app-store-connect-cli-bin')
 options=('!strip' '!debug')
-_commit='d8a7da9163c9fa36384a91fa863f93dd6f68ac23'
-_commit_date='2026-11-28T15:38:19Z'
+_commit='27526ecea0e1882c31227ae83215619a6bfdf914'
+_commit_date='2026-12-13T22:02:13Z'
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${_commit}.tar.gz")
-sha256sums=('d092ea6bd1270c0bd3b3fec9853d2c415643ff656d950d66f72e03eface1e8ef')
+sha256sums=('d5ccd2dc8ca43f03c70c5988dd381647de6dcadaaa9e316499dd57b20af3fa77')
 
 prepare() {
   cd "${srcdir}/App-Store-Connect-CLI-${_commit}"
