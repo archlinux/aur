@@ -1,0 +1,17 @@
+[Unit]
+Description=Prebuild and verify the Sogou KWin caret plugin
+
+[Service]
+Type=oneshot
+User=cpis-caret-build
+CacheDirectory=fcitx5-sogou-caret-fix
+CacheDirectoryMode=0755
+UMask=0022
+Environment=CCACHE_DISABLE=1
+ExecStart=/usr/bin/python -u /usr/lib/fcitx5-sogou-caret-fix/cpis-caret-rebuild.py --prebuild
+TimeoutStartSec=4min
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes

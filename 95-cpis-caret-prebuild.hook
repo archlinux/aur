@@ -1,0 +1,15 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = fcitx5-sogou-caret-fix
+Target = kwin
+Target = qt6-base
+Target = qt6-declarative
+Target = kconfig
+Target = kwindowsystem
+
+[Action]
+Description = Queueing the Sogou KWin caret plugin prebuild...
+When = PostTransaction
+Exec = /usr/bin/systemctl --no-block restart cpis-caret-prebuild.service

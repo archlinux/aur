@@ -1,0 +1,13 @@
+[Unit]
+Description=Load the Sogou KWin caret plugin for this session
+After=cpis-candidate-position.service
+Requisite=cpis-candidate-position.service
+PartOf=cpis-candidate-position.service
+
+[Service]
+Type=exec
+RemainAfterExit=yes
+UMask=0077
+Environment=CCACHE_DISABLE=1
+ExecStart=/usr/bin/python -u /usr/lib/fcitx5-sogou-caret-fix/cpis-caret-rebuild.py %t/cpis-candidate-position %C/fcitx5-sogou-caret-fix
+TimeoutStopSec=8s
