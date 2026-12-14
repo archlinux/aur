@@ -1,6 +1,6 @@
 # Maintainer: Nischal Dahal (broisnees) <nischaldahal01395 at gmail dot com>
 pkgname=smooly-bin
-pkgver=0.6.9
+pkgver=0.6.10
 pkgrel=1
 pkgdesc="Smooth scrolling, button remapping and gestures for any mouse (release build)"
 arch=('x86_64')
@@ -14,8 +14,8 @@ install=smooly.install
 source=("smooly-$pkgver.AppImage::$url/releases/download/v$pkgver/smooly-$pkgver-x86_64.AppImage"
         "smooly-$pkgver-setup-files.tar.gz::$url/releases/download/v$pkgver/smooly-$pkgver-linux-setup-files.tar.gz")
 noextract=("smooly-$pkgver.AppImage")
-sha256sums=('2a21cb2380334c8398694ef8b6dc8a6aa9d388ff158c1d9a169b6aa6365447f7'
-            '83df2dba9d9fd637788b9798c24e14b188a4c4352588ed0d1307caa783683533')
+sha256sums=('351372375b6c5f49d3a58556c321b1d18d2df7ffa9ea5170c4275be3ed9fb7e3'
+            'dc8631af1f660a8b449b631c5054144d3d9c72f0754a9e7ac93a36c086404dcc')
 
 prepare() {
   chmod +x "smooly-$pkgver.AppImage"
