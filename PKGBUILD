@@ -5,7 +5,7 @@
 # the bump (aur.yml) has run.
 pkgname=xtermium-nightly-bin
 _pkgname=xtermium
-pkgver=20261214.015558
+pkgver=20261214.223105
 pkgrel=1
 pkgdesc='Terminal and session manager for humans and agents (nightly build)'
 arch=('x86_64')
@@ -14,11 +14,12 @@ license=('Apache-2.0')
 # libayatana-appindicator is loaded at run time for the tray icon (Settings > Keep running).
 depends=('cairo' 'dbus' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3' 'libgcc' 'hicolor-icon-theme'
          'libayatana-appindicator' 'libsoup3' 'systemd-libs' 'webkit2gtk-4.1')
+optdepends=('openh264: H.264 video in remote desktops')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source=("$_pkgname-$pkgver.deb::https://github.com/xtermium/xtermium/releases/download/nightly/${_pkgname}_nightly_amd64.deb")
-sha256sums=('9ec5fb033dd94d5237945dde422b5b4de2bb7dba3c13f47390475070884e2deb')
+sha256sums=('0e2854bef6fbc821fa10a90f94514f8bb1c0291bca3456b03ffcad65ad8f6b99')
 
 package() {
   bsdtar -xf data.tar.gz -C "$pkgdir"

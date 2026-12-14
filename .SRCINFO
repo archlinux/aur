@@ -1,6 +1,6 @@
 pkgbase = xtermium-nightly-bin
 	pkgdesc = Terminal and session manager for humans and agents (nightly build)
-	pkgver = 20261214.015558
+	pkgver = 20261214.223105
 	pkgrel = 1
 	url = https://xtermium.com
 	arch = x86_64
@@ -17,11 +17,12 @@ pkgbase = xtermium-nightly-bin
 	depends = libsoup3
 	depends = systemd-libs
 	depends = webkit2gtk-4.1
+	optdepends = openh264: H.264 video in remote desktops
 	provides = xtermium
 	conflicts = xtermium
 	options = !strip
 	options = !debug
-	source = xtermium-20261214.015558.deb::https://github.com/xtermium/xtermium/releases/download/nightly/xtermium_nightly_amd64.deb
-	sha256sums = 9ec5fb033dd94d5237945dde422b5b4de2bb7dba3c13f47390475070884e2deb
+	source = xtermium-20261214.223105.deb::https://github.com/xtermium/xtermium/releases/download/nightly/xtermium_nightly_amd64.deb
+	sha256sums = 0e2854bef6fbc821fa10a90f94514f8bb1c0291bca3456b03ffcad65ad8f6b99
 
 pkgname = xtermium-nightly-bin
