@@ -1,6 +1,6 @@
 # Maintainer: Sokpiseth Thin <sokpiseth.thin@gmail.com>
 pkgname=rustzone
-pkgver=0.8.7
+pkgver=0.8.8
 pkgrel=1
 pkgdesc="Native student client for DMU LearningZone"
 arch=('x86_64')
@@ -9,6 +9,10 @@ license=('MIT')
 # Native TLS objects do not link reliably with makepkg's C/C++ LTO flags.
 options=('!lto')
 depends=(
+  'gstreamer'
+  'gst-plugins-base'
+  'gst-plugins-good'
+  'gst-libav'
   'fontconfig'
   'gcc-libs'
   'glibc'
@@ -20,12 +24,14 @@ depends=(
 )
 makedepends=('cargo' 'clang' 'git' 'pkgconf')
 optdepends=(
+  'python-gobject: default application icons (with gtk3)'
+  'gtk3: default application icons (with python-gobject)'
   'chromium: 1-click DMU SSO sign-in popup'
   'libsecret: store DMU credentials in the system keyring'
   'libnotify: desktop notifications for new grades, slides, and announcements'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('aa57b304f312f3b8dd317ee5edecc3cddd941d3c16123915b6879f4e2576f8a8')
+sha256sums=('2982a422a97151fe57d825b7bd8ce829021462a86b97f1f379a49229e29e9e2f')
 
 prepare() {
   cd "$pkgname-$pkgver"
