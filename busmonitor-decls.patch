@@ -1,0 +1,13 @@
+--- a/3rdparty/libmodbus/modbus.c
++++ b/3rdparty/libmodbus/modbus.c
+@@ -23,6 +23,10 @@
+ #include "modbus.h"
+ #include "modbus-private.h"
+ 
++/* QModMaster bus monitor hooks, defined in src/modbusadapter.cpp */
++void busMonitorRawRequestData(uint8_t *data, int dataLen);
++void busMonitorRawResponseData(uint8_t *data, int dataLen);
++
+ /* Internal use */
+ #define MSG_LENGTH_UNDEFINED -1
+ 
