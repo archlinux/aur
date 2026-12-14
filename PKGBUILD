@@ -8,9 +8,9 @@ arch=('any')
 url='https://www.fontshare.com/fonts/chillax'
 license=('custom:ITF-FFL')
 source=('Chillax_Complete.zip::https://api.fontshare.com/v2/fonts/download/chillax')
-sha256sums=('fa767deb8b2d588cf8c1c4542373d74a17b83bcd80e37f040de7d15971733325')
-sha512sums=('616c7bb36b90307e440494d3536c12da036f31903d91cbfb51c4c79eba2ac1b17f84bce780b8760359b3e55dd32a80732840e477480a4c11d3cadb70687fb940')
-b2sums=('8b44327ec25379538de21eb6cb7cd518f29ec34468cf11f74787822f40f52e3c6f2982353c26acadfa2e9fb15baf3e70f7506e6e9a808bc3ac3936d0318fefd3')
+sha256sums=('3ac102e329ef56a17f825c8ec3d0832a3ca3cb9f7fa9c680b8b856dfde135599')
+sha512sums=('af522c84c347016ec76108ed80b6acc039bbbcf03a8c423e7566dc366a592d7b7ae1ecf51f5cf61769ce4b62ed90e130b38196dcabc68a91121c16266ceee380')
+b2sums=('838f343b48fa6e692455c44b396e66d412de74dbff1447c0ea572fa8d10d3600c360f3c09bbd3138bda3f2420bef5c1fa627f31a942b22bde4c47b6029dc26de')
 
 package() {
   install -Dm644 "${srcdir}/Chillax_Complete/Fonts/TTF/Chillax-Variable.ttf" \
