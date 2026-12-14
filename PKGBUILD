@@ -2,12 +2,12 @@
 pkgname=connected-desktop-bin
 _pkgname=connected-desktop
 pkgver=3.6.0
-pkgrel=1
+pkgrel=2
 pkgdesc="High-speed, offline, cross-platform ecosystem bridging devices (Binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/paterkleomenis/connected"
 license=('MIT' 'Apache-2.0')
-depends=('libxkbcommon' 'wayland' 'libx11' 'libxcb' 'fontconfig' 'freetype2' 'libglvnd' 'vulkan-icd-loader' 'openssl' 'dbus')
+depends=('libxkbcommon' 'libxkbcommon-x11' 'wayland' 'libxcb' 'fontconfig' 'freetype2' 'libglvnd' 'vulkan-icd-loader' 'dbus')
 provides=("$_pkgname")
 conflicts=("$_pkgname" "$_pkgname-git")
 
