@@ -1,6 +1,6 @@
 pkgbase = matterleast
 	pkgdesc = Native Qt desktop client for Mattermost
-	pkgver = 3.1.1
+	pkgver = 3.2
 	pkgrel = 1
 	url = https://github.com/Ri0n/matterleast
 	arch = x86_64
@@ -24,9 +24,9 @@ pkgbase = matterleast
 	depends = libxss
 	optdepends = hunspell-en_us: English spelling dictionary
 	conflicts = mattermost-qt
-	source = matterleast-3.1.1.tar.gz::https://github.com/Ri0n/matterleast/archive/3b6f29cbaaed4e9a479ebee5555e4734f1fac8c2.tar.gz
-	source = qite-86a64536279f9463961e43129a57c4f7fa5c76ea.tar.gz::https://github.com/Ri0n/qite/archive/86a64536279f9463961e43129a57c4f7fa5c76ea.tar.gz
-	sha256sums = 4d3796cb86e3f93b6fa8fedca483932065dc2cd5ae9fbc4aaa51babf99725f2c
-	sha256sums = 53ff013e995a26e286f5e2316c0d4d8a55caf186b3a5fa909444677eaf04cff5
+	source = matterleast-3.2.tar.gz::https://github.com/Ri0n/matterleast/archive/d95cec87f2f6cf84b88176d5759922b6686563a0.tar.gz
+	source = qite-c79521f55c73e4bc93b3ad5e55a73fd94307776e.tar.gz::https://github.com/Ri0n/qite/archive/c79521f55c73e4bc93b3ad5e55a73fd94307776e.tar.gz
+	sha256sums = ff193b7d93c82068eae58d95f2e5ed40005cd928ac28661edf40032e47408668
+	sha256sums = d5192ecfb01f455fce8026d84f37c5e28fe2e3a275589338dd7381e95eeadb88
 
 pkgname = matterleast

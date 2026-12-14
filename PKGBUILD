@@ -1,7 +1,7 @@
 # Maintainer: Artyom Ivanov <zuodleq at gmail dot com>
 
 pkgname=matterleast
-pkgver=3.1.1
+pkgver=3.2
 pkgrel=1
 pkgdesc='Native Qt desktop client for Mattermost'
 arch=('x86_64')
@@ -27,16 +27,16 @@ makedepends=('cmake' 'ninja' 'qt6-tools')
 optdepends=('hunspell-en_us: English spelling dictionary')
 conflicts=('mattermost-qt')
 
-# Upstream release v3.1.1 and the Qite revision pinned in its CMakeLists.txt.
-_commit=3b6f29cbaaed4e9a479ebee5555e4734f1fac8c2
-_qite_commit=86a64536279f9463961e43129a57c4f7fa5c76ea
+# Upstream release v3.2 and the Qite revision pinned in its CMakeLists.txt.
+_commit=d95cec87f2f6cf84b88176d5759922b6686563a0
+_qite_commit=c79521f55c73e4bc93b3ad5e55a73fd94307776e
 source=(
     "$pkgname-$pkgver.tar.gz::$url/archive/$_commit.tar.gz"
     "qite-$_qite_commit.tar.gz::https://github.com/Ri0n/qite/archive/$_qite_commit.tar.gz"
 )
 sha256sums=(
-    '4d3796cb86e3f93b6fa8fedca483932065dc2cd5ae9fbc4aaa51babf99725f2c'
-    '53ff013e995a26e286f5e2316c0d4d8a55caf186b3a5fa909444677eaf04cff5'
+    'ff193b7d93c82068eae58d95f2e5ed40005cd928ac28661edf40032e47408668'
+    'd5192ecfb01f455fce8026d84f37c5e28fe2e3a275589338dd7381e95eeadb88'
 )
 
 build() {
