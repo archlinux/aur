@@ -15,7 +15,7 @@ pkgbase=imagemagick-full
 pkgname=(
     'imagemagick-full'
     'imagemagick-full-doc')
-pkgver=7.1.2.37
+pkgver=7.1.2.38
 pkgrel=1
 arch=('x86_64')
 _qdepth='32'
@@ -77,10 +77,13 @@ makedepends=(
     'zlib'
     'zstd')
 source=("git+https://github.com/ImageMagick/ImageMagick.git#tag=${pkgver%.*}-${pkgver##*.}")
-sha256sums=('418fd1c100d93ca642728b243f52268d22304b81d31bfcd2023298336e8fea0a')
+sha256sums=('6ed761fa5bbd1b29a3c8ac111665eb11ca1f3c61b342b0a93eda710edf746db4')
 validpgpkeys=('D8272EF51DA223E4D05B466989AB63D48277377A')  # Lexie Parsimoniae
 
 build() {
+    # fix the guildedFilter Magick++ test when building with any flag that enables -mfma or -mavx
+    export CXXFLAGS+=' -ffp-contract=off'
+    
     cd ImageMagick
     export CFLAGS+=' -I/usr/include/FLIF'
     local _perldir
