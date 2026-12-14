@@ -1,6 +1,6 @@
 pkgbase = danube-bin
 	pkgdesc = Distributed messaging broker platform
-	pkgver = 0.20.0
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/danube-messaging/danube
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = danube-bin
 	provides = danube
 	conflicts = danube
 	options = !debug
-	source = danube-bin-0.20.0-LICENSE::https://raw.githubusercontent.com/danube-messaging/danube/v0.20.0/LICENSE
+	source = danube-bin-0.21.0-LICENSE::https://raw.githubusercontent.com/danube-messaging/danube/v0.21.0/LICENSE
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
-	source_x86_64 = danube-bin-0.20.0-x86_64.tar.gz::https://github.com/danube-messaging/danube/releases/download/v0.20.0/danube-v0.20.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = eef01d97272af87ed80517b95bbc2369ed75c7d389ee4e5c291ffc777286f394
+	source_x86_64 = danube-bin-0.21.0-x86_64.tar.gz::https://github.com/danube-messaging/danube/releases/download/v0.21.0/danube-v0.21.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 5000733ca78466735c4592b5d3bebef8a0d92a2aab8cbb2baf62d99c2c6b39be
 
 pkgname = danube-bin
