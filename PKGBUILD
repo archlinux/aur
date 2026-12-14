@@ -1,5 +1,5 @@
 pkgname=waft-bin
-pkgver=0.1.9
+pkgver=0.1.10
 pkgrel=1
 pkgdesc="Waft central daemon and plugin ecosystem (prebuilt release binaries)"
 arch=('x86_64')
@@ -27,7 +27,7 @@ optdepends=(
 provides=('waft')
 conflicts=('waft' 'waft-git' 'waft-overview-git' 'waft-settings-git' 'waft-launcher-git')
 source_x86_64=("waft-${pkgver}-x86_64.tar.gz::https://github.com/ReadyPlayerNaN/waft/releases/download/v${pkgver}/waft-${pkgver}-x86_64.tar.gz")
-sha256sums_x86_64=('6888b1c3986226341bb598a0843c44a1c5853418b0e8aaf56e35464b65d3fd70')
+sha256sums_x86_64=('551f97603a90a3f7717fe68dbc67e3f361ab3f83a26e993e41d6b83761ce786d')
 
 package() {
   local root="$srcdir/waft-${pkgver}-x86_64"
@@ -37,6 +37,7 @@ package() {
   install -Dm755 "$root/bin/waft-overview" "$pkgdir/usr/bin/waft-overview"
   install -Dm755 "$root/bin/waft-settings" "$pkgdir/usr/bin/waft-settings"
   install -Dm755 "$root/bin/waft-launcher" "$pkgdir/usr/bin/waft-launcher"
+  install -Dm755 "$root/bin/waft-activity-viewer" "$pkgdir/usr/bin/waft-activity-viewer"
 
   for binary in "$root"/bin/waft-*-daemon; do
     install -Dm755 "$binary" "$pkgdir/usr/bin/$(basename "$binary")"
@@ -48,5 +49,7 @@ package() {
     "$pkgdir/usr/lib/systemd/user/waft.service"
   install -Dm644 "$root/share/applications/waft-settings.desktop" \
     "$pkgdir/usr/share/applications/waft-settings.desktop"
+  install -Dm644 "$root/share/applications/waft-activity-viewer.desktop" \
+    "$pkgdir/usr/share/applications/waft-activity-viewer.desktop"
   install -Dm644 "$root/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
