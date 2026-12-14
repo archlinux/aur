@@ -2,7 +2,7 @@
 # Installs the prebuilt lineup binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-lineup-bin
 _app=lineup
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="A clean display manager for Linux and macOS: arrange screens, set modes and see what is plugged in (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-lineup')
 conflicts=('soroi-lineup')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('67560e1382b7cd58b24cd7244ac9cb1acf0a9439f113f02c8381af366175d6cf')
+sha256sums_x86_64=('3d1bb0840fb952616879a2cb916245953d19585f44703632049500fc9b4925d8')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
