@@ -1,6 +1,6 @@
 pkgbase = drift-diff-bin
 	pkgdesc = A standalone git diff pager for the terminal.
-	pkgver = 0.0.15
+	pkgver = 0.0.16
 	pkgrel = 1
 	url = https://github.com/aymanbagabas/drift
 	license = MIT
@@ -8,10 +8,10 @@ pkgbase = drift-diff-bin
 	conflicts = drift
 	provides = drift
 	arch = aarch64
-	source_aarch64 = drift-diff-bin_0.0.15_aarch64.tar.gz::https://github.com/aymanbagabas/drift/releases/download/v0.0.15/drift_0.0.15_linux_arm64.tar.gz
-	sha256sums_aarch64 = b6c6bace4c7d398e917096f239308dcc7564a73a5a5053be0e4b68c5a8a2e51c
+	source_aarch64 = drift-diff-bin_0.0.16_aarch64.tar.gz::https://github.com/aymanbagabas/drift/releases/download/v0.0.16/drift_0.0.16_linux_arm64.tar.gz
+	sha256sums_aarch64 = f67dcf7599d00f63b6432f4a876c5be160c1423fc26b56eaba4b9b5e99a878c0
 	arch = x86_64
-	source_x86_64 = drift-diff-bin_0.0.15_x86_64.tar.gz::https://github.com/aymanbagabas/drift/releases/download/v0.0.15/drift_0.0.15_linux_amd64.tar.gz
-	sha256sums_x86_64 = 6044ff46fe5fcd418184dc29590e3416b72da742b0c7c755dd75df7389a2b39e
+	source_x86_64 = drift-diff-bin_0.0.16_x86_64.tar.gz::https://github.com/aymanbagabas/drift/releases/download/v0.0.16/drift_0.0.16_linux_amd64.tar.gz
+	sha256sums_x86_64 = 4c4f359054cecd3db7ce80b21b2defaebba30a7e3de4d19aef581b4a1312174c
 	
 pkgname = drift-diff-bin

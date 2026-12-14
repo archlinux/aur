@@ -2,7 +2,7 @@
 # Maintainer: Ayman Bagabas <ayman.bagabas@gmail.com>
 
 pkgname='drift-diff-bin'
-pkgver=0.0.15
+pkgver=0.0.16
 pkgrel=1
 pkgdesc='A standalone git diff pager for the terminal.'
 url='https://github.com/aymanbagabas/drift'
@@ -13,10 +13,10 @@ conflicts=('drift')
 depends=('git')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/aymanbagabas/drift/releases/download/v${pkgver}/drift_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('b6c6bace4c7d398e917096f239308dcc7564a73a5a5053be0e4b68c5a8a2e51c')
+sha256sums_aarch64=('f67dcf7599d00f63b6432f4a876c5be160c1423fc26b56eaba4b9b5e99a878c0')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/aymanbagabas/drift/releases/download/v${pkgver}/drift_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('6044ff46fe5fcd418184dc29590e3416b72da742b0c7c755dd75df7389a2b39e')
+sha256sums_x86_64=('4c4f359054cecd3db7ce80b21b2defaebba30a7e3de4d19aef581b4a1312174c')
 
 package() {
   install -Dm755 "./drift" "${pkgdir}/usr/bin/drift"
