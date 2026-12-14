@@ -1,6 +1,6 @@
 pkgbase = mages-bin
 	pkgdesc = Mages desktop (early testing)
-	pkgver = 5.5.5
+	pkgver = 5.5.6
 	pkgrel = 1
 	url = https://github.com/mlm-games/mages
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = mages-bin
 	provides = mages
 	conflicts = mages
 	options = !strip
-	source_x86_64 = mages-5.5.5-x86_64.AppImage::https://github.com/mlm-games/mages/releases/download/5.5.5/mages-5.5.5-x86_64.AppImage
-	sha256sums_x86_64 = f0037e70585c56830b35eec30b18a226c34e51fa42eae741731ec5eade029f64
-	source_aarch64 = mages-5.5.5-aarch64.AppImage::https://github.com/mlm-games/mages/releases/download/5.5.5/mages-5.5.5-aarch64.AppImage
-	sha256sums_aarch64 = 53b90bf424e961bf10770aef8bfd0acfd26c7aede50c4da9f2c31b0cd23458b8
+	source_x86_64 = mages-5.5.6-x86_64.AppImage::https://github.com/mlm-games/mages/releases/download/5.5.6/mages-5.5.6-x86_64.AppImage
+	sha256sums_x86_64 = f9b3d4b4dc4fea7496b4f2a32751f0888d0460f7e37c084adb4e9b1096f64040
+	source_aarch64 = mages-5.5.6-aarch64.AppImage::https://github.com/mlm-games/mages/releases/download/5.5.6/mages-5.5.6-aarch64.AppImage
+	sha256sums_aarch64 = 6d2da4f54be0199028188d2090953eeb203840c4ca63dd110ea72075e2fb316c
 
 pkgname = mages-bin
