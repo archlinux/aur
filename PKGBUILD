@@ -1,12 +1,12 @@
 # Maintainer: Axel H. <noirbizarre@gmail.com>
 #
-# Source package. `0.15.4` and `aad6fda1785798dc48e9c065f33aee493f37781f899afe8ccac5b21d17e172b2` are substituted by
+# Source package. `0.15.5` and `881ef68eee9384af41dfc95cb60aea7e7ed8ea8e1dc5ce258a9c2f5bbed287cf` are substituted by
 # .github/workflows/aur.yaml from the published release, and the result is
 # pushed to the AUR. Edit this template, never the PKGBUILD in the AUR
 # repository: that one is regenerated at every release.
 
 pkgname=over
-pkgver=0.15.4
+pkgver=0.15.5
 pkgrel=1
 pkgdesc="A git-based file overlay manager (dotfiles as overlays)"
 arch=('x86_64' 'aarch64')
@@ -40,7 +40,7 @@ conflicts=('over-bin')
 options=('!lto' '!debug')
 
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha256sums=('aad6fda1785798dc48e9c065f33aee493f37781f899afe8ccac5b21d17e172b2')
+sha256sums=('881ef68eee9384af41dfc95cb60aea7e7ed8ea8e1dc5ce258a9c2f5bbed287cf')
 
 prepare() {
 	cd "$pkgname-$pkgver"
