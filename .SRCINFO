@@ -1,28 +1,12 @@
 pkgbase = codex-plus-plus
-	pkgdesc = Codex++ manual injection bridge for the ChatGPT desktop app
-	pkgver = 1.2.47
-	pkgrel = 2
+	pkgdesc = Transitional package for codex-plus-plus-bin
+	pkgver = 2.9.12
+	pkgrel = 1
 	epoch = 1
 	url = https://github.com/BigPizzaV3/CodexPlusPlus
 	install = codex-plus-plus.install
-	arch = x86_64
-	license = MIT
-	makedepends = cargo
-	depends = bash
-	depends = chatgpt-desktop
-	depends = procps-ng
-	options = !lto
-	source = codex-plus-plus-1.2.47.tar.gz::https://github.com/BigPizzaV3/CodexPlusPlus/archive/refs/tags/v1.2.47.tar.gz
-	source = codex-desktop-app-wrapper.sh
-	source = codex-plus-plus.sh
-	source = codex-plus-plus-linux-port-fallback.patch
-	source = 90-codex-plus-plus-reapply.hook
-	source = codex-plus-plus.desktop
-	sha256sums = 9dcb66623d0a58950767708e192960699677ccda038faee58464357944068e3d
-	sha256sums = 816150af2d433113a6119d79c0564790e953d9d97af55aa6a545a915ab27b2b8
-	sha256sums = 7692afec19d0b242ede3b80acddd1787bbecdfcbc216058eabc2b1fb92ee7740
-	sha256sums = e4698bfc87f5ae5b8349389d78b1a627dc9c6b69f39613723f2cd48e0b74875c
-	sha256sums = 390d5c27e972cef07da79b577924311d60afd021c4e195fc0d96aba22c1330fa
-	sha256sums = 4dcb0fe8fddb69957bf493f3b5de0787407b5faad275116790099b12dab09cf1
+	arch = any
+	license = AGPL-3.0-only
+	depends = codex-plus-plus-bin>=2.9.12
 
 pkgname = codex-plus-plus

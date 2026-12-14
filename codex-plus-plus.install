@@ -1,14 +1,44 @@
+pre_upgrade() {
+  # 旧版 1.2.x 如果跑过 `sudo codex-plus-plus enable`，会把 /usr/bin/chatgpt 改成指向
+  # /usr/lib/codex-plus-plus/bin/chatgpt-injected 的软链，原启动器备份在 /usr/lib/codex-plus-plus/upstream/chatgpt。
+  # 升级到过渡包时会删掉旧目录，这里先恢复原启动器，避免留下悬空软链。
+  local upstream_bin='/usr/bin/chatgpt'
+  local backup_bin='/usr/lib/codex-plus-plus/upstream/chatgpt'
+  local legacy_bin='/usr/bin/codex-desktop'
+
+  if [[ -L "${upstream_bin}" ]]; then
+    local target
+    target="$(readlink "${upstream_bin}" 2>/dev/null || true)"
+    if [[ "${target}" == /usr/lib/codex-plus-plus/* ]]; then
+      if [[ -f "${backup_bin}" ]]; then
+        rm -f "${upstream_bin}"
+        install -Dm755 "${backup_bin}" "${upstream_bin}"
+      else
+        printf '%s\n' \
+          'Warning: /usr/bin/chatgpt pointed to the legacy codex-plus-plus launcher, and no backup was found.' \
+          'Reinstall chatgpt-desktop to restore /usr/bin/chatgpt.' >&2
+      fi
+    fi
+  fi
+
+  if [[ -L "${legacy_bin}" ]]; then
+    local legacy_target
+    legacy_target="$(readlink "${legacy_bin}" 2>/dev/null || true)"
+    if [[ "${legacy_target}" == /usr/lib/codex-plus-plus/* ]] && [[ -e "${upstream_bin}" ]]; then
+      ln -sfnT chatgpt "${legacy_bin}"
+    fi
+  fi
+
+  rm -f "${backup_bin}" '/var/lib/codex-plus-plus/state'
+  rmdir --ignore-fail-on-non-empty '/usr/lib/codex-plus-plus/upstream' '/var/lib/codex-plus-plus' 2>/dev/null || true
+}
+
 post_install() {
-  echo "Codex++ installed without changing the ChatGPT launcher."
-  echo "Run 'sudo codex-plus-plus enable' only when you want Codex++ to take over the launcher."
+  printf '%s\n' \
+    'codex-plus-plus has moved to codex-plus-plus-bin.' \
+    'Codex++ 2.x is now a standalone desktop manager packaged from upstream prebuilt releases; future updates are provided by codex-plus-plus-bin.'
 }
 
 post_upgrade() {
-  echo "Restoring the ChatGPT launcher after Codex++ upgrade..."
-  /usr/bin/codex-plus-plus disable >/dev/null 2>&1 || true
-  echo "Run 'sudo codex-plus-plus enable' only when you want Codex++ to take over the launcher."
-}
-
-pre_remove() {
-  /usr/bin/codex-plus-plus disable >/dev/null 2>&1 || true
+  post_install
 }
