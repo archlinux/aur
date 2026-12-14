@@ -13,7 +13,8 @@ url="https://github.com/duxlabs-dev/$_pkgname"
 _urlraw="https://raw.githubusercontent.com/duxlabs-dev/$_pkgname/v$pkgver"
 _urlrel="$url/releases/download/v$pkgver"
 license=(LGPL-3.0-only)
-depends=(gcc-libs
+depends=(cpptrace
+         gcc-libs
          glib2
          libdrm
          libglvnd
