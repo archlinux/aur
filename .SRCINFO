@@ -1,8 +1,8 @@
 pkgbase = remya-launcher-git
 	pkgdesc = Application launcher and clipboard history for Hyprland (git)
-	pkgver = 0.1.0_dev.20261118.0.r54.g84ee2d3
+	pkgver = 0.3.0_dev.20261214.0.r126.g2c91c6b
 	pkgrel = 1
-	url = https://github.com/remyhuang03/remya-launcher
+	url = https://github.com/remya-apps/remya-launcher
 	arch = x86_64
 	license = LicenseRef-PolyForm-Noncommercial-1.0.0
 	makedepends = clang
@@ -11,25 +11,34 @@ pkgbase = remya-launcher-git
 	makedepends = git
 	makedepends = ninja
 	makedepends = python
-	makedepends = rust
-	depends = remya-core>=0.2.0
+	makedepends = rustup
+	depends = remya-core>=0.5.0_dev.20261214.0
 	depends = gtk3
 	depends = gtk-layer-shell>=0.6
-	depends = inter-font
 	depends = fontconfig
 	depends = ripgrep
+	depends = xdg-utils
 	depends = wl-clipboard
 	depends = wayland
 	depends = libxkbcommon
 	depends = glibc
 	depends = gcc-libs
-	optdepends = noto-fonts-cjk: CJK font coverage
+	optdepends = flatpak: install Flatpak applications
+	optdepends = sudo: install official repository packages with pacman
+	optdepends = paru: search and install AUR packages with paru
+	optdepends = yay: search and install AUR packages with yay
+	optdepends = hyprland: paste into the active window and open results on the current workspace
+	optdepends = git: filter file searches by Git changes
+	optdepends = inter-font: default display font
+	optdepends = ttf-jetbrains-mono: default monospace font
+	optdepends = noto-fonts-emoji: default emoji font
+	optdepends = noto-fonts-cjk: default CJK fonts
 	provides = remya-launcher
 	conflicts = remya-launcher
 	conflicts = remya-launcher-bin
 	options = !strip
-	source = git+https://github.com/remyhuang03/remya-launcher.git
-	source = git+https://github.com/remyhuang03/remya-core.git#tag=v0.2.0
+	source = git+https://github.com/remya-apps/remya-launcher.git
+	source = git+https://github.com/remya-apps/remya-core.git#tag=v0.5.0-dev.20261214.0
 	sha256sums = SKIP
 	sha256sums = SKIP
 

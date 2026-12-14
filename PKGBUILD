@@ -1,62 +1,42 @@
 # Maintainer: Remy Huang <me@remya.top>
 pkgname=remya-launcher-git
-_app_id=remya_launcher
-_upstream_ver=0.1.0-dev.20261118.0
-_core_ver=0.2.0
-pkgver=0.1.0_dev.20261118.0.r54.g84ee2d3
-pkgrel=1
 pkgdesc="Application launcher and clipboard history for Hyprland (git)"
+_app_id=remya_launcher
+_upstream_ver=0.3.0-dev.20261214.0
+pkgver=0.3.0_dev.20261214.0.r126.g2c91c6b
+pkgrel=1
 arch=('x86_64')
-url="https://github.com/remyhuang03/remya-launcher"
+url="https://github.com/remya-apps/remya-launcher"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
 depends=(
-  'remya-core>=0.2.0'
+  'remya-core>=0.5.0_dev.20261214.0'
   'gtk3'
   'gtk-layer-shell>=0.6'
-  'inter-font'
   'fontconfig'
   'ripgrep'
+  'xdg-utils'
   'wl-clipboard'
   'wayland'
   'libxkbcommon'
   'glibc'
   'gcc-libs'
 )
-makedepends=(
-  'clang'
-  'cmake'
-  'fvm'
-  'git'
-  'ninja'
-  'python'
-  'rust'
+optdepends=(
+  'flatpak: install Flatpak applications'
+  'sudo: install official repository packages with pacman'
+  'paru: search and install AUR packages with paru'
+  'yay: search and install AUR packages with yay'
+  'hyprland: paste into the active window and open results on the current workspace'
+  'git: filter file searches by Git changes'
+  'inter-font: default display font'
+  'ttf-jetbrains-mono: default monospace font'
+  'noto-fonts-emoji: default emoji font'
+  'noto-fonts-cjk: default CJK fonts'
 )
-provides=('remya-launcher')
-conflicts=('remya-launcher' 'remya-launcher-bin')
-optdepends=('noto-fonts-cjk: CJK font coverage')
 options=('!strip')
-source=(
-  "git+${url}.git"
-  "git+https://github.com/remyhuang03/remya-core.git#tag=v${_core_ver}"
-)
-sha256sums=('SKIP' 'SKIP')
-
-pkgver() {
-  cd "${srcdir}/remya-launcher"
-  local ver
-  ver=$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml | head -n1 | tr '-' '_')
-  printf "%s.r%s.g%s" "${ver}" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
-}
-
-build() {
-  cd "${srcdir}/remya-launcher"
-  fvm install
-  fvm flutter pub get --enforce-lockfile
-  fvm flutter build linux --release
-}
 
 package() {
-  cd "${srcdir}/remya-launcher"
+  cd "${srcdir}/${_srcdir}"
 
   install -d "${pkgdir}/usr/lib/${_app_id}"
   cp -a build/linux/x64/release/bundle/remya-launcher-{clipboard,calculator,apps,web,files} "${pkgdir}/usr/lib/${_app_id}/"
@@ -115,4 +95,37 @@ EOF
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 "build/linux/x64/release/bundle/data/licenses/rust-notices.txt" \
     "${pkgdir}/usr/share/licenses/${pkgname}/rust-dependencies.txt"
+}
+
+_core_ver=0.5.0-dev.20261214.0
+makedepends=(
+  'clang'
+  'cmake'
+  'fvm'
+  'git'
+  'ninja'
+  'python'
+  'rustup'
+)
+provides=('remya-launcher')
+conflicts=('remya-launcher' 'remya-launcher-bin')
+source=(
+  "git+${url}.git"
+  "git+https://github.com/remya-apps/remya-core.git#tag=v${_core_ver}"
+)
+sha256sums=('SKIP' 'SKIP')
+_srcdir="remya-launcher"
+
+pkgver() {
+  cd "${srcdir}/remya-launcher"
+  local ver
+  ver=$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml | head -n1 | tr '-' '_')
+  printf "%s.r%s.g%s" "${ver}" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+  cd "${srcdir}/remya-launcher"
+  fvm install
+  fvm flutter pub get --enforce-lockfile
+  fvm flutter build linux --release
 }
