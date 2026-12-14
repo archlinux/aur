@@ -1,6 +1,6 @@
 # Maintainer: 37signals <support@37signals.com>
 pkgname=hey-cli
-pkgver=1.14.0
+pkgver=1.15.0
 pkgrel=1
 pkgdesc="CLI for HEY email"
 arch=('x86_64' 'aarch64')
@@ -13,10 +13,10 @@ optdepends=(
   'zsh: for zsh shell completions'
   'fish: for fish shell completions'
 )
-source_x86_64=("https://github.com/basecamp/hey-cli/releases/download/v1.14.0/hey_${pkgver}_linux_amd64.tar.gz")
-source_aarch64=("https://github.com/basecamp/hey-cli/releases/download/v1.14.0/hey_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('c41bcdf5854d69ae173937fcff0c6115ec81bbe5c2bfb5d7f3c27e69e1dd1b4b')
-sha256sums_aarch64=('78a213438c6d6ba2a1a8652c559eb2d314fbb3328fd565d697993379f54246b1')
+source_x86_64=("https://github.com/basecamp/hey-cli/releases/download/v1.15.0/hey_${pkgver}_linux_amd64.tar.gz")
+source_aarch64=("https://github.com/basecamp/hey-cli/releases/download/v1.15.0/hey_${pkgver}_linux_arm64.tar.gz")
+sha256sums_x86_64=('ae248738ff12987601fea52d04bb590ac0a6e6a12f5c5f102633ee961ad29d70')
+sha256sums_aarch64=('de177e25d069cbd01857966c770033f617bb8843ea7a5f1377a16876eecd5c23')
 
 package() {
   install -Dm755 "hey" "${pkgdir}/usr/bin/hey"
