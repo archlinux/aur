@@ -1,4 +1,5 @@
 # Maintainer: Frestein <fresteinart@gmail.com>
+# Contributor: BlindingDark <blindingdark@outlook.com>
 
 pkgname=tgs2png-git
 _pkgname=tgs2png
