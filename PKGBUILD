@@ -1,7 +1,7 @@
 # Maintainer: Snowy Fluffy <snowy.lnnk@gmail.com>
 pkgname=openmouse-desktop-bin
 _pkgname=openmouse-desktop
-pkgver=1.8.0
+pkgver=1.9.1
 pkgrel=1
 pkgdesc='Native desktop app for configuring gaming mice and keyboards (GPUI/Rust, prebuilt)'
 arch=('x86_64')
@@ -29,9 +29,9 @@ source=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgn
         "LICENSE-$pkgver::https://raw.githubusercontent.com/OpenMouse-Project/Desktop/v$pkgver/LICENSE"
         "install-linux-$pkgver.sh::https://raw.githubusercontent.com/OpenMouse-Project/Desktop/v$pkgver/install-linux.sh")
 noextract=("$_pkgname-$pkgver-x86_64.tar.gz")
-sha256sums=('f4882ca279bc9dbb763f03805b6e1aab18a75725c934adb6e6a9b75c51db7930'
+sha256sums=('55ccfe4a411b7a7f6c8bf792d8b1d4b2190a588f828551c6ec7933d8f6f0b4cd'
             '429cc8696668f427bbce064e7527bc1ed0f74ad0e99f44419af22836993d73b3'
-            '00bc4bc092429809bd693e5cd4d09066b19dd7dffb25682ba5e78fc9900a7223')
+            '85362323006182e57bd0697e5f001bf9118a8ae22bd3b3a88a49230e1edef139')
 
 prepare() {
 	# The hidraw udev rule and its helper only exist inside the upstream installer
