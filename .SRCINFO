@@ -1,23 +1,31 @@
 pkgbase = winghexexplorer-bin
-	pkgdesc = 基于 QT 编写的十六进制编辑器，采用 C++ 进行开发，目的是让 Deepin 上具有强大而免费的十六进制编辑器。
-	pkgver = 1.5.5
-	pkgrel = 7
-	url = https://github.com/Wing-summer/WingHexExplorer
+	pkgdesc = A free, powerful, cross-platform hex editor.一个自由强大跨平台的十六进制编辑器
+	pkgver = 3.0.0
+	pkgrel = 1
+	url = https://wing-summer.github.io/WingHexExplorer2Wiki
+	arch = aarch64
 	arch = x86_64
 	license = AGPL-3.0-only
-	depends = qt5-base
-	depends = qt5-x11extras
 	depends = libglvnd
 	depends = hicolor-icon-theme
-	depends = dtkgui
-	depends = dtkcore
-	depends = dtkwidget
-	provides = winghexexplorer=1.5.5
+	depends = xcb-util-cursor
+	depends = libcups
+	depends = freetype2
+	depends = libxkbcommon
+	depends = xcb-util-keysyms
+	depends = xcb-util-wm
+	depends = libxkbcommon-x11
+	depends = dbus
+	depends = fontconfig
+	provides = winghexexplorer=3.0.0
 	conflicts = winghexexplorer
 	options = !strip
-	source = winghexexplorer-1.5.5.deb::https://github.com/Wing-summer/WingHexExplorer/releases/download/1.5.5/com.wingsummer.winghexexplorer_1.5.5_amd64.deb
+	options = !emptydirs
 	source = winghexexplorer.sh
-	sha256sums = 6d4d3ec3f90e91d3590758597c01eddc1eb1e1dba5e310bbd485f588ffbe9625
-	sha256sums = bce7a3708a81615c6f5f43d0b74166db00ad4e95b847f0d411ff4140fe1319bc
+	sha256sums = 67f2eae12b0a660635af4e47cf9c6752c5f1411f2811f1db9a2584b2644e8450
+	source_aarch64 = winghexexplorer-3.0.0-aarch64.deb::https://github.com/Wing-summer/WingHexExplorer2/releases/download/v3.0.0/WingHexExplorer2-3.0.0-linux-arm64.deb
+	sha256sums_aarch64 = 5f79a6d4732d4a9cc86402d04c63942f6d165c6be74e829a34f8f0c197338a5f
+	source_x86_64 = winghexexplorer-3.0.0-x86_64.deb::https://github.com/Wing-summer/WingHexExplorer2/releases/download/v3.0.0/WingHexExplorer2-3.0.0-linux-x86_64.deb
+	sha256sums_x86_64 = 6a2ec0a5f1ff2f3d21698883a897fca4d7de06bcb1ec0f3cffd1c08f378cf52a
 
 pkgname = winghexexplorer-bin
