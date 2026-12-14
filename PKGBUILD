@@ -1,34 +1,33 @@
 # Maintainer: Display-HDMI <wjr2009945@163.com>
 pkgname=ceru-music-bin
 pkgver=2.8.0
-pkgrel=1
+pkgrel=2
 pkgdesc='澜音 - 一款简洁优雅的跨平台音乐播放器，支持获取公开音乐信息和基于插件的播放功能。'
 arch=('x86_64')
 url='https://ceru.docs.shiqianjiang.cn/'
 license=('AGPL-3.0-only')
-# 使用系统 electron，不自带运行时。deb bundle 的是 Electron 44.4.3，
-# Arch electron44 为 44.5.1，同 major（NODE_MODULE_VERSION 均为 149），
-# 原生模块 ABI 一致。electron/electron44 已负责 gtk3、nss、alsa、avahi、
-# cups、cairo、pango、wayland、x11、mesa、systemd-libs 等基础依赖。
+# 使用系统 electron，不自带运行时。deb bundle 的是 Electron 45.3.2（ABI 150），
+# Arch electron44 为 44.11.2（ABI 149）。差异不影响本包：这里的原生模块都走
+# 稳定 ABI（better-sqlite3 / onnxruntime / external-media-integration 均为
+# N-API，实测在 electron44 下可加载），electron44 已提供 gtk3、nss、alsa、
+# avahi、cups、cairo、pango、wayland、x11、mesa、systemd-libs 等基础依赖。
 #
-# MPRIS：上游原生模块 external-media-integration 有 bug ——
-# sys_media/linux.rs 的 run_mpris_worker() 从不 await player.run()，
-# mpris-server 0.10 的 object server 无人驱动，客户端第一条查询即 panic
-# （local_server.rs:123, SendError unwrap），接口永远超时；上游修复前用不了。
-#   另外上游无条件 appendSwitch("disable-features",
-#   "HardwareMediaKeyHandling,MediaSessionService")，把 Chromium 自带的
-#   mediaSession/MPRIS 集成也禁用了（"降级为浏览器方案"沦为死代码，
-#   且实测禁用 HardwareMediaKeyHandling 会连坐 MediaSessionService，
-#   二者必须同时释放）。
-#   再有：主进程 close 事件 handler 不 preventDefault，窗口管理器发出的
-#   关闭请求（任务栏关闭/高规 Alt+F4 之外的所有 WM 路径）直接销毁窗口并
-#   触发 window-all-closed → 完全退出，closeToTray 设置对 WM 关闭无效。
-# 补丁见 prepare()（等长字节替换，不破坏 asar 偏移；每处替换均做唯一性
-# 与等长断言，上游结构变化时会清晰报错）。
-# 上游修好后（issue 见 upstream-issue-draft.md，均已验证）：
-#   1) run() 修复前不需要重编 .node，mediaSession 路线即完整可用（含封面）；
-#   2) closeToTray/close bug 上游修复后移除 patch-asar.cjs 的对应补丁。
-# 本仓库 native/ 保存上游开源原生模块源码 + run() 修复版，仅作 issue 佐证。
+# MPRIS（v2.8.0 实测状态）：
+#   - 原生模块 external-media-integration 的 Linux MPRIS 仍然永远超时：
+#     sys_media/linux.rs 的 run_mpris_worker() 只消费指令，从不 await
+#     player.run()，D-Bus 名字能注册但任何查询都超时（playerctl 实测）。
+#     故 prepare() 继续删除 native/，让 emi loader 走「未找到原生模块」分支。
+#     注意：用系统 electron 时 loader 找的是 process.resourcesPath（实测为
+#     /usr/lib/electron44/resources），不是本包的 resources/，所以 native/
+#     就算装进去也永远加载不到；删掉只是省 3.9MB 和一个假的「已启用」预期。
+#   - 上游 v2.8.0 已修好降级逻辑：只有原生模块存在时才 appendSwitch(
+#     "disable-features","HardwareMediaKeyHandling,MediaSessionService")；
+#     模块缺失时保留 Chromium mediaSession 作为 MPRIS 回退。删除 native/ 后
+#     回退自动生效，不再需要替换 asar 字节。实测回退可用，但 D-Bus 名是
+#     org.mpris.MediaPlayer2.chromium.instance<pid>（每次启动 pid 不同），
+#     所以别用 playerctl -p 写死名字，直接不带 -p 或用 playerctl -l 取。
+#   - 上游 v2.8.0 已修复 WM 关闭无视 closeToTray 的 bug（close handler 现在
+#     preventDefault + hide，并用 before-quit 标志区分真实退出），不再需要补丁。
 depends=(
     'electron44'           # 提供 /usr/bin/electron 与 electron44 运行时
     'at-spi2-core'       # 无障碍支持
@@ -45,13 +44,11 @@ conflicts=('ceru-music-appimage')
 _appdir='/usr/lib/ceru-music'
 _debname="ceru-music-${pkgver}-linux-amd64.deb"
 _debdir='澜音'         # 上游 deb 内部目录名（中文）
-_debdir='澜音'
 
 # 上游 bug（MPRIS 永远超时）：native/external-media-integration/src/sys_media/
 # linux.rs 的 run_mpris_worker() 从不 await player.run()，mpris-server 0.10 的
 # object server 无人驱动，客户端任何方法调用即触发 local_server.rs 内部
-# unwrap(SendError) panic。本仓库 native/ 里保存了上游开源源码 + 已验证的
-# 修复版（select! 驱动 run()），仅作参考与上游 issue 佐证，不参与本包构建。
+# unwrap(SendError) panic。修复思路：select! 驱动 run()，让 object server 有人驱动。
 
 source=("LICENSE::https://raw.githubusercontent.com/timeshiftsauce/CeruMusic/main/LICENSE")
 source_x86_64=("${_debname}::https://github.com/timeshiftsauce/CeruMusic/releases/download/v${pkgver}/${_debname}")
@@ -60,60 +57,21 @@ sha256sums_x86_64=('9c8f407588b338f9107d0cf16f381c78011626aa4d16d83d6ec9736078bc
 
 prepare() {
     # 只解出 app.asar 与 app.asar.unpacked，跳过 218MB 的 electron 二进制、
-    # .pak、locales、v8/icu 快照等运行时文件（全部由 electron44 提供）
+    # .pak、locales、v8/icu 快照等运行时文件（全部由 electron44 提供）。
+    # 图标单独放在 usr/share/icons（v2.8.0 起不再放在 unpacked/resources/），
+    # 一并解出，否则 hicolor 里没有 ceru-music.png，launcher 只能显示占位图标。
     mkdir -p "${srcdir}/debroot"
     bsdtar -xOf "${srcdir}/${_debname}" data.tar.xz \
         | bsdtar -x -C "${srcdir}/debroot" \
             "./opt/${_debdir}/resources/app.asar" \
-            "./opt/${_debdir}/resources/app.asar.unpacked"
+            "./opt/${_debdir}/resources/app.asar.unpacked" \
+            "./usr/share/icons/hicolor"
 
-    # 上游原生模块 external-media-integration 的 Linux MPRIS 有 bug（缺
-    # player.run() 驱动，D-Bus 接口永远超时，见顶部注释），直接删掉，
-    # 让 emi loader 走「未找到原生模块」分支，由 Chromium mediaSession 兜底。
+    # 上游原生模块 external-media-integration 的 Linux MPRIS 仍然有 bug（缺
+    # player.run() 驱动，D-Bus 接口永远超时，见顶部注释），直接删掉。上游
+    # v2.8.0 起「找不到原生模块才保留 Chromium mediaSession」的降级分支生效，
+    # 删除后 MPRIS 由 Chromium mediaSession 完整提供（含封面）。
     rm -rf "${srcdir}/debroot/opt/${_debdir}/resources/app.asar.unpacked/native"
-
-    # 等长补丁 1 —— 释放 Chromium mediaSession / MPRIS：application 主进程
-    # 无条件 appendSwitch("disable-features","HardwareMediaKeyHandling,
-    # MediaSessionService")，把浏览器侧 mediaSession 集成（Linux 上即 MPRIS）
-    # 整个禁掉（且实测仅禁用 HardwareMediaKeyHandling 也会连坐禁掉 MPRIS
-    # 注册——Chromium 里二者耦合）。替换为同样长度的无效 feature 名，
-    # feature 本身默认开启，无需再传开关。
-    # 等长补丁 2 —— 修复「WM 关闭消息直接退出」：
-    # 原 close handler 是 t.on("close",()=>{...;Q.get("closeToTray",!0)||e.app.quit()})，
-    # 永不 preventDefault → WM/任务栏的关闭请求直接销毁窗口 →
-    # window-all-closed → app.quit()，closeToTray 设置对 WM 关闭完全无效；
-    # 修复后：before-quit 先置全局 qf=1（真实退出：托盘退出/更新安装/关机流
-    # 程），close 事件在 qf 未置位时 preventDefault + hide（缩到托盘），已置位
-    # 时放行正常销毁退出；window-close IPC（关闭按钮选了"直接退出"的路径）
-    # 改走 e.app.quit()，同样经 qf 放行。全部等长替换，不移动 asar 内偏移。
-    # 上游修复（其 TODO 里本来就挂着「closeToTray 同步」）后可移除本补丁。
-    cat > "${srcdir}/patch-asar.cjs" <<'EOF'
-const fs = require('fs');
-process.noAsar = true; // 绕过 Electron 的 asar-fs 拦截（否则读不到 .asar 本体）
-const file = process.argv[2];
-let d = fs.readFileSync(file);
-const patches = [
-  ['HardwareMediaKeyHandling,MediaSessionService',
-   'UnusedFeatureHWKeysAAAAA,UnusedFeatureFALLBb'],
-  ['e.ipcMain.on("window-close",()=>{t.close(),Hs.getWin()?.close()}),t.on("close",()=>{Hs.getWin()?.close();Q.get("closeToTray",!0)||e.app.quit()})',
-   'e.ipcMain.on("window-close",()=>{e.app.quit()}),t.on("close",r=>{Q.get("closeToTray",1)?global.qf?0:(r.preventDefault(),t.hide()):e.app.quit()})'],
-  ['e.app.on("before-quit",()=>{Ar.disposeAll().catch(()=>{}),Cs.flushCacheIndex().catch(()=>{})})',
-   'e.app.on("before-quit",()=>{global.qf=1,Ar.disposeAll(),Cs.flushCacheIndex()' + ' '.repeat(16) + '})'],
-];
-for (const [o, n] of patches) {
-  const ob = Buffer.from(o), nb = Buffer.from(n);
-  if (ob.length !== nb.length) { console.error('不等长: ' + o.slice(0, 40)); process.exit(1); }
-  const i = d.indexOf(ob);
-  if (i < 0) { console.error('未找到目标（上游结构变了？）: ' + o.slice(0, 60)); process.exit(1); }
-  try { new Function(n) } catch (e) { console.error('替换片段语法错误: ' + e.message); process.exit(1) }
-  d = Buffer.concat([d.slice(0, i), nb, d.slice(i + ob.length)]);
-}
-fs.writeFileSync(file, d);
-console.log('app.asar 补丁完成');
-EOF
-    ELECTRON_RUN_AS_NODE=1 /usr/bin/electron44 "${srcdir}/patch-asar.cjs" \
-        "${srcdir}/debroot/opt/${_debdir}/resources/app.asar" \
-        || { echo 'app.asar 补丁失败'; return 1; }
 
     # better-sqlite3 按 platform+arch 从 prebuilds/ 解析 .node，Arch(glibc,
     # x86_64) 只会用到 linux-x64.node，其余 7 个（win32/darwin/arm64/musl）
@@ -138,7 +96,7 @@ package() {
         "${pkgdir}${_appdir}/resources/"
 
     # 1.5 原生模块 external-media-integration（Linux MPRIS bug，见顶部注释）
-    #     已在 prepare() 删除；app.asar 补丁使 Chromium mediaSession 兜底生效。
+    #     已在 prepare() 删除；Chromium mediaSession 自动作为 MPRIS 回退。
 
     # 2. 启动脚本：用系统 electron 加载 app.asar
     #    启动前读取用户自定义参数文件（约定同 code-flags.conf / electron-flags.conf）：
@@ -163,12 +121,9 @@ fi
 exec /usr/bin/electron44 "\${_flags[@]}" ${_appdir}/resources/app.asar "\$@"
 EOF
 
-    # 3. 图标：deb 自带 16~1024 全套 hicolor 图标
-    for size in 16 24 32 48 64 128 256 512 1024; do
-        local icon="${srcdir}/debroot/opt/${_debdir}/resources/app.asar.unpacked/resources/icons/${size}x${size}.png"
-        [ -f "$icon" ] && install -Dm644 "$icon" \
-            "${pkgdir}/usr/share/icons/hicolor/${size}x${size}/apps/ceru-music.png"
-    done
+    # 3. 图标：deb 在 usr/share/icons/hicolor 下自带 16~1024 全套
+    install -d "${pkgdir}/usr/share/icons"
+    cp -a "${srcdir}/debroot/usr/share/icons/hicolor" "${pkgdir}/usr/share/icons/"
 
     # 4. 桌面入口
     # 注意 StartupWMClass 用 ceru-music 而非上游 deb 写的「澜音」：
