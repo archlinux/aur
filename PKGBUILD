@@ -1,6 +1,6 @@
 # Maintainer: swim <swim853279614@163.com>
 pkgname=plasma-lyrics-git
-pkgver=0.4.1.r3.gc6ff660
+pkgver=0.4.5.r124.gfedf97d
 pkgrel=1
 pkgdesc='Native synchronized desktop lyrics widget for Plasma 6'
 arch=('x86_64')
@@ -15,9 +15,10 @@ license=('GPL-2.0-only')
 # other entry only satisfies them by accident, which is what namcap reports.
 # zlib is linked directly by the QQ provider (QRC payloads are a zlib stream
 # under the cipher), so it is a real linkage rather than one satisfied by
-# accident through Qt.
+# accident through Qt. fontconfig likewise: the QML module lists every font
+# family's names in other languages through FcFontList itself.
 depends=('plasma-workspace' 'libplasma' 'kirigami' 'ksvg' 'ki18n' 'kdeclarative'
-         'qt6-base' 'qt6-declarative' 'zlib' 'glibc' 'libgcc' 'libstdc++')
+         'qt6-base' 'qt6-declarative' 'zlib' 'fontconfig' 'glibc' 'libgcc' 'libstdc++')
 # gettext supplies msgfmt, which builds the translation catalogues.
 makedepends=('git' 'cmake' 'ninja' 'extra-cmake-modules' 'gettext')
 provides=("${pkgname%-git}")
@@ -30,13 +31,18 @@ pkgver() {
   # The describe and the sed have to stay apart: a pipeline reports the exit
   # status of its last command, so piping a failed describe into sed yields an
   # empty version and a successful status, and the fallback never runs. The
-  # fallback only fires on a clone that carries no tags at all; its base is the
-  # last release, so such a build never sorts below the released package.
-  local described
+  # fallback only fires on a clone that carries no tags at all; its base is
+  # project(VERSION) in CMakeLists.txt, which the release commit sets to the
+  # tag's version, so such a build never sorts below the released package.
+  # makepkg accepts a version with an empty base, so a CMakeLists.txt the sed
+  # no longer matches has to fail here instead.
+  local described base
   if described=$(git describe --long --tags --abbrev=7 2>/dev/null); then
     printf '%s' "$described" | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
   else
-    printf '0.3.2.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+    base=$(sed -n 's/^project(plasma-lyrics VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+    [[ -n $base ]] || return 1
+    printf '%s.r%s.g%s' "$base" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
   fi
 }
 

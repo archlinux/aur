@@ -1,6 +1,6 @@
 pkgbase = plasma-lyrics-git
 	pkgdesc = Native synchronized desktop lyrics widget for Plasma 6
-	pkgver = 0.4.1.r3.gc6ff660
+	pkgver = 0.4.5.r124.gfedf97d
 	pkgrel = 1
 	url = https://github.com/swim233/plasma-lyrics
 	arch = x86_64
@@ -19,6 +19,7 @@ pkgbase = plasma-lyrics-git
 	depends = qt6-base
 	depends = qt6-declarative
 	depends = zlib
+	depends = fontconfig
 	depends = glibc
 	depends = libgcc
 	depends = libstdc++
