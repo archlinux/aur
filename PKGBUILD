@@ -2,7 +2,7 @@
 
 pkgname=project-reclaimer-bin
 _pkgname=project-reclaimer
-pkgver=0.10.12
+pkgver=0.10.13
 _commit=c0b3fe02fd6c1bf64c7cdfd16eb7013c7352c3b5
 pkgrel=1
 pkgdesc="A rewrite of Bungie's Halo Games. Uses Master Chief Collection on Steam for game data."
@@ -39,7 +39,7 @@ conflicts=("$_pkgname")
 source=(
     "${url}/releases/download/v${pkgver}/project-reclaimer-client-v${pkgver}-linux-x86_64.tar.gz"
 )
-sha256sums=('d500091db7af3047e9b8d83b72b3c5bfb2d6df8a9a265a3b15a9e431d65803b7')
+sha256sums=('1f62cf0f72f280339e317ddbeb0376ca1339319da658cd16b61c227f3287853c')
 
 package() {
     local appdir
