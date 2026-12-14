@@ -15,7 +15,7 @@
 pkgname=frenly-bin
 _pkgname=frenly
 _former=frenfoil
-pkgver=0.63.26
+pkgver=0.64.0
 pkgrel=1
 pkgdesc='e2e-only messenger on its own protocol, post-quantum'
 arch=('x86_64')
@@ -37,7 +37,7 @@ source=("${_pkgname}-${pkgver}-linux-x64.zip::${_relbase}/${_pkgname}-${pkgver}-
         "${_pkgname}.desktop")
 # Placeholders, not SKIP: an unverified download is worse than a build that refuses to start.
 # CI substitutes the real hashes; building this dir by hand fails until `updpkgsums` is run.
-sha256sums=('b3095e1f3b49e0ce7a4255955c15cf5754bbd8b2e21c42633e7bf9ce9382ae09' '2ef78774ddd2bea74ee773690a8510996d2f9217fa34252494fcc0f32449e388')
+sha256sums=('d9a2294d7d0931166bdcbe2627d27814f052f2e78fb6e14b6227b021e214873e' '2ef78774ddd2bea74ee773690a8510996d2f9217fa34252494fcc0f32449e388')
 
 package() {
 	install -dm755 "$pkgdir/opt/$_pkgname"
