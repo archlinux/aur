@@ -1,21 +1,23 @@
 pkgbase = ytdownloader-gui-bin
 	pkgdesc = A modern GUI App for downloading Videos and Audios from hundreds of sites.(Prebuilt version.Use system-wide electron)
-	pkgver = 4.2.0
+	pkgver = 4.3.0
 	pkgrel = 1
 	url = https://ytdn.netlify.app/
 	arch = x86_64
 	license = GPL-3.0-only
-	depends = electron44
 	depends = nodejs
 	depends = ffmpeg
-	provides = ytdownloader-gui=4.2.0
+	provides = ytdownloader-gui=4.3.0
 	conflicts = ytdownloader-gui
 	options = !strip
-	source = ytdownloader-gui-4.2.0.deb::https://github.com/aandrew-me/ytDownloader/releases/download/v4.2.0/YTDownloader_Linux.deb
+	source = ytdownloader-gui-4.3.0.deb::https://github.com/aandrew-me/ytDownloader/releases/download/v4.3.0/YTDownloader_Linux.deb
 	source = ytdownloader-gui.js
 	source = ytdownloader-gui.sh
-	sha256sums = 4aebf3108ffd2eaf6c824af66b7a39c013f454922286e361dc452a83eec1697c
-	sha256sums = 03d27412abc18434c4b7935b8cb69bcbd70c96ec7c118cf2a521369c0e083a86
+	sha256sums = fbd094607bb48aae9c09b48e80efbe5a06f33bac7f97218d5939119644df071c
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = ytdownloader-gui-bin
+	depends = nodejs
+	depends = ffmpeg
+	depends = electron
