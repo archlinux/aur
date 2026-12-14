@@ -27,6 +27,7 @@ pkgbase = skykeep
 	depends = webkit2gtk-4.1
 	optdepends = org.freedesktop.secrets: stay signed in
 	optdepends = fuse3: iCloud Drive and Photos as folders in the file manager
+	optdepends = nautilus-python: Send to iPhone in the GNOME Files menu
 	options = !lto
 	options = !debug
 	source = skykeep-0.2.1.tar.gz::https://github.com/YashwanthKamireddi/Skykeep/archive/refs/tags/v0.2.1.tar.gz
