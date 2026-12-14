@@ -23,6 +23,7 @@ pkgbase = skykeep-bin
 	depends = webkit2gtk-4.1
 	optdepends = org.freedesktop.secrets: stay signed in
 	optdepends = fuse3: iCloud Drive and Photos as folders in the file manager
+	optdepends = nautilus-python: Send to iPhone in the GNOME Files menu
 	provides = skykeep
 	conflicts = skykeep
 	noextract = skykeep-bin-0.2.1.deb
