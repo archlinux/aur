@@ -1,0 +1,22 @@
+pkgbase = easydiffusion-bin
+	pkgdesc = Easy Diffusion AI image generator (upstream Linux release installer)
+	pkgver = 3.0.16
+	pkgrel = 1
+	url = https://github.com/easydiffusion/easydiffusion
+	arch = x86_64
+	arch = aarch64
+	license = custom
+	depends = bash
+	depends = bzip2
+	depends = coreutils
+	depends = curl
+	depends = git
+	depends = grep
+	depends = tar
+	depends = which
+	provides = easydiffusion
+	conflicts = easydiffusion
+	source = Easy-Diffusion-Linux-3.0.16.zip::https://github.com/easydiffusion/easydiffusion/releases/download/v3.0.16/Easy-Diffusion-Linux.zip
+	sha256sums = cb72814b94432716c2c2a720dc2b9b520a7377e702ed989bce2433d78a4ea067
+
+pkgname = easydiffusion-bin

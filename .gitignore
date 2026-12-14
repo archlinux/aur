@@ -1,0 +1,23 @@
+# makepkg working directories
+/src/
+/pkg/
+
+# Downloaded sources, temporary downloads and signatures
+/*.zip
+/*.tar.gz
+/*.tar.xz
+/*.tar.zst
+/*.part
+/*.sig
+
+# Built Arch packages and logs
+/*.pkg.tar.*
+/*.log
+
+# Editor/OS files
+*~
+*.swp
+*.swo
+.DS_Store
+
+# Keep .SRCINFO tracked: it is required for AUR submissions.
