@@ -1,0 +1,24 @@
+pkgbase = essc-git
+	pkgdesc = Universal, ultra-lightweight hybrid systems programming language (E// compiler and bytecode VM)
+	pkgver = 0.3.0.r0.ge4d509a
+	pkgrel = 1
+	url = https://github.com/AndresDev859674/e-lang
+	arch = x86_64
+	arch = i686
+	arch = aarch64
+	arch = riscv64
+	license = GPL-3.0-only
+	makedepends = git
+	makedepends = gcc
+	makedepends = make
+	depends = nasm
+	depends = binutils
+	provides = essc
+	provides = essvm
+	conflicts = essc
+	conflicts = essvm
+	options = !debug
+	source = essc-git::git+https://github.com/AndresDev859674/e-lang.git
+	sha256sums = SKIP
+
+pkgname = essc-git
