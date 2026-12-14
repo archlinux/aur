@@ -1,6 +1,6 @@
 pkgbase = nenya-git
 	pkgdesc = Nenya lightweight, highly secure AI API Gateway/Proxy written in Go
-	pkgver = 0.22.0
+	pkgver = 0.22.1
 	pkgrel = 1
 	url = https://github.com/gumieri/nenya
 	arch = x86_64

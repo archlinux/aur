@@ -7,7 +7,7 @@
 # Verification harness: packaging/aur/check.sh.
 
 pkgname=nenya-git
-pkgver=0.22.0
+pkgver=0.22.1
 pkgrel=1
 pkgdesc='Nenya lightweight, highly secure AI API Gateway/Proxy written in Go'
 arch=('x86_64' 'aarch64')
