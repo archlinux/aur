@@ -6,9 +6,9 @@
 
 pkgname=amp-desktop-bin
 _pkgname=amp-desktop
-pkgver=0.1.29951041
+pkgver=0.1.29954521
 pkgrel=1
-pkgdesc='Amp, the frontier coding agent, as a desktop app'
+pkgdesc='Amp, the agent for companies of the future, as a desktop app'
 arch=('x86_64' 'aarch64')
 url='https://ampcode.com'
 # The phone passkey helper in resources/ is LGPL-2.1-or-later (amp-passkey-helper.NOTICE).
@@ -25,8 +25,8 @@ source_x86_64=("${_pkgname}-${pkgver}-x86_64.deb::${_url}-amd64.deb")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.deb::${_url}-arm64.deb")
 noextract=("${_pkgname}-${pkgver}-x86_64.deb" "${_pkgname}-${pkgver}-aarch64.deb")
 # Publishing (.buildkite/scripts/linux-desktop-build.sh) sets these to the debs' checksums.
-sha256sums_x86_64=('f6b32714c065dba07737ad362f998e88463b735ce9ef21684331329f73aec6a9')
-sha256sums_aarch64=('da6a83c553f471623aae4c042dc4fda4de4752232b29603216cd3232d1120798')
+sha256sums_x86_64=('7a31dca44e14fd1bf968538900d5edafb771882c2aae426b3299d169b9ccebbe')
+sha256sums_aarch64=('eceb41ecb9359020685a6a6d72e6809e259dfdbd338f304da2ecf309ed047e6c')
 
 package() {
 	bsdtar -xOf "${_pkgname}-${pkgver}-${CARCH}.deb" 'data.tar.*' | bsdtar -xf - -C "${pkgdir}"
