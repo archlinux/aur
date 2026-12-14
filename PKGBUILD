@@ -2,7 +2,7 @@
 # Maintainer: Rubin Simons <me@rubin55.org>
 
 pkgname=mistral-vibe
-pkgver=3.2.2
+pkgver=3.2.3
 pkgrel=1
 pkgdesc='Minimal CLI coding agent by Mistral'
 arch=('x86_64')
@@ -13,12 +13,14 @@ depends=(
     "python-agent-client-protocol"
     "python-anyio"
     "python-authlib"
+    "python-brotli"
     "python-cachetools"
     "python-certifi"
     "python-charset-normalizer"
     "python-croniter"
     "python-dateutil"
     "python-dotenv"
+    "python-filelock"
     "python-gitpython"
     "python-giturlparse"
     "python-google-auth"
@@ -28,6 +30,7 @@ depends=(
     "python-jsonpointer"
     "python-joserfc"
     "python-keyring"
+    "python-markdownify"
     "python-mcp"
     "python-mcp-types"
     "python-miniaudio"
@@ -76,7 +79,7 @@ checkdepends=(
     "uv"
 )
 source=("git+${url}.git#tag=v${pkgver}")
-sha256sums=('f6d1204ca5b3a726448171518bbacc521702602953acf4864fd65780e2b4e813')
+sha256sums=('5a50c5df2dffad4b3cd469a3ae459fdc980b7c0926a35cd5caef54cc4fcfb787')
 
 build() {
     cd "$pkgname"
@@ -152,8 +155,17 @@ check() {
     # The build environment has no D-Bus session bus, so keyring's
     # SecretService backend blocks indefinitely on every lookup (e.g. during
     # ACP initialize and CLI onboarding), which times out the e2e and ACP
-    # tests. Force a non-blocking in-memory backend.
-    export PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring
+    # tests. Force a backend that never contacts D-Bus. Since 3.2.3 that must
+    # be the "fail" backend, not the "null" one used before:
+    # vibe/utils/keyring.py (_delete_password) now refuses to delete through
+    # the null backend (it treats it as "no usable backend" and raises
+    # NoKeyringError), which broke the new cross-process logout tests in
+    # tests/setup/auth/ whose child processes inherit this variable.
+    # has_keyring_backend() (vibe/utils/token_store.py) treats fail and null
+    # identically (no backend -> file-store fallback), and the fail backend
+    # raises NoKeyringError instead of returning None, which every vibe caller
+    # already handles as a missing backend.
+    export PYTHON_KEYRING_BACKEND=keyring.backends.fail.Keyring
 
     # The suite asserts on the English stderr text of failing coreutils
     # subprocesses (e.g. tests/app_server/test_unified_tool_projection.py
