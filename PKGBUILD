@@ -7,7 +7,7 @@
 pkgname=plasmazones
 # pkgver/pkgrel are placeholders; CI rewrites them against the release tag
 # before publishing. See update-aur.sh in this directory.
-pkgver=3.6.2
+pkgver=3.6.3
 pkgrel=1
 pkgdesc='Window snapping, tiling and scrolling for KDE Plasma'
 arch=('x86_64')
@@ -73,7 +73,7 @@ conflicts=('plasmazones-bin' 'plasmazones-git')
 source=(
     "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
     "phosphor-libs-718e1545c54de14661129b49ec63cd2a83dcbd8a.tar.gz::https://github.com/phosphorworks/phosphor-libs/archive/718e1545c54de14661129b49ec63cd2a83dcbd8a.tar.gz"
-    "phosphor-engine-libs-c3df911f5ebdbb2b2b494ef095e14a2555d3d40e.tar.gz::https://github.com/phosphorworks/phosphor-engine-libs/archive/c3df911f5ebdbb2b2b494ef095e14a2555d3d40e.tar.gz"
+    "phosphor-engine-libs-5e59b52c6c00a9c8264a6fb97475f4d2b1f30acb.tar.gz::https://github.com/phosphorworks/phosphor-engine-libs/archive/5e59b52c6c00a9c8264a6fb97475f4d2b1f30acb.tar.gz"
     "phosphor-components-775ce0cf5eced9800b580d4963f6e9fbb28673de.tar.gz::https://github.com/phosphorworks/phosphor-components/archive/775ce0cf5eced9800b580d4963f6e9fbb28673de.tar.gz"
     "phosphor-branding-0.3.1.tar.gz::https://github.com/phosphorworks/branding/releases/download/v0.3.1/phosphor-branding-0.3.1.tar.gz"
     "phosphor-shader-packs-c740fbad13fe8d166a5ebca0de18285ef045772c.tar.gz::https://github.com/phosphorworks/phosphor-shader-packs/archive/c740fbad13fe8d166a5ebca0de18285ef045772c.tar.gz"
@@ -84,7 +84,7 @@ source=(
 )
 noextract=(
     'phosphor-libs-718e1545c54de14661129b49ec63cd2a83dcbd8a.tar.gz'
-    'phosphor-engine-libs-c3df911f5ebdbb2b2b494ef095e14a2555d3d40e.tar.gz'
+    'phosphor-engine-libs-5e59b52c6c00a9c8264a6fb97475f4d2b1f30acb.tar.gz'
     'phosphor-components-775ce0cf5eced9800b580d4963f6e9fbb28673de.tar.gz'
     'phosphor-branding-0.3.1.tar.gz'
     'phosphor-shader-packs-c740fbad13fe8d166a5ebca0de18285ef045772c.tar.gz'
@@ -97,9 +97,9 @@ noextract=(
 # awk rewrite in the publish-aur job, and update-aur.sh). Keep one entry per
 # line with the release tarball's first: that rewrite relies on both.
 sha256sums=(
-    '2b6f50dd9bb6c153c2b99f9501e73dca75a0bb56d06f8fc2d7a29ee8026c7e99'
+    'e798addc07069e6ac149f7095dbde57f5e0838257d567858aca2fb644d0453d0'
     'c83d45fa5892442dd52ded4916ca6be415c5123707c182ffd01aff89237de32d' # phosphor-libs-718e1545c54de14661129b49ec63cd2a83dcbd8a.tar.gz
-    '7d0b33a950e75864b8f8fcf44bb472c2c8dedd94a0d464d01d02751a2b15447e' # phosphor-engine-libs-c3df911f5ebdbb2b2b494ef095e14a2555d3d40e.tar.gz
+    'ba0e2bd2abefa1b530867151e6aff3bc5f2c2c78118ad17221758e3daac09186' # phosphor-engine-libs-5e59b52c6c00a9c8264a6fb97475f4d2b1f30acb.tar.gz
     'd639436e039e1b4c9e02ede6ff1bd74114e8117af311a25aa9c43215ea7e9932' # phosphor-components-775ce0cf5eced9800b580d4963f6e9fbb28673de.tar.gz
     'd6ec9261d4391148f5c21dfb02be410214d42ea675f1558a826042d63f495094' # phosphor-branding-0.3.1.tar.gz
     '12307d154468138887a90534777be9102654ac53b593bbfd18e0fce11881c57a' # phosphor-shader-packs-c740fbad13fe8d166a5ebca0de18285ef045772c.tar.gz
