@@ -1,6 +1,6 @@
 pkgbase = jitsi-meet-desktop-git
 	pkgdesc = Jitsi Meet desktop application.(Use system-wide electron)
-	pkgver = 2026.10.0.r0.g6eea09a
+	pkgver = 2026.12.1.r0.g90e81fb
 	pkgrel = 1
 	url = https://github.com/jitsi/jitsi-meet-electron
 	arch = any
@@ -10,12 +10,16 @@ pkgbase = jitsi-meet-desktop-git
 	makedepends = nvm
 	makedepends = git
 	makedepends = jq
-	depends = electron43
-	provides = jitsi-meet-desktop=2026.10.0
+	makedepends = imagemagick
+	makedepends = imagemagick
+	depends = electron45
+	provides = jitsi-meet-desktop=2026.12.1
 	conflicts = jitsi-meet-desktop
 	source = jitsi-meet-desktop.git::git+https://github.com/jitsi/jitsi-meet-electron
+	source = jitsi-meet-desktop.js
 	source = jitsi-meet-desktop.sh
 	sha256sums = SKIP
-	sha256sums = a175afba52c8032d84ffe4277eec56f2e4868ae55692a741266b806b98b89953
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = jitsi-meet-desktop-git
