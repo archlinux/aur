@@ -11,8 +11,8 @@ _dotnetver=11.0
 pkgname=dotnet-build-deps-$_dotnetver-bin
 # The version of Microsoft's .NET SDK (dotnet-sdk-bin): the runtime version and the SDK's feature band
 # and patch. The SDK is pinned to exactly that release, so the version provided is the one installed.
-pkgver=11.0.0.sdk100
-pkgrel=2
+pkgver=11.0.1.sdk101
+pkgrel=1
 pkgdesc="Build dependencies of the .NET packages from Microsoft's build of .NET $_dotnetver and nuget.org (meta package)"
 arch=(x86_64 aarch64)
 url='https://dotnet.microsoft.com/'
