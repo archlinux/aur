@@ -10,8 +10,8 @@
 # as in hermes-agent-bin, whose CI builds this PKGBUILD under that name
 # (https://github.com/jabla/hermes-agent-bin).
 pkgname=hermes-agent
-_pkgver_tag=v1.0.3
-_commit=0d1146454c1f98757ec420f14ab480c29dc8367e
+_pkgver_tag=v1.0.4
+_commit=3158e0779add50282a6fa69e16e4eb2a26a9a623
 _tagver=${_pkgver_tag#v}           # tag without the leading v: GitHub strips it from the archive dir
 _optname=hermes-agent              # fixed install dir (pkgname-independent, matches source pkg)
 _pyver=3.14                        # Arch's python minor. Keep depends=() in step.
@@ -19,7 +19,7 @@ _uvmin=0.13.5                      # pm's uv pin (pm/lock.json). check() stops w
 _pnpmver=12.15.0                   # pm's pnpm pin (pm/lock.json). prepare() stops when it moves.
 # The venv's extras (see build()). system-tools.py records them for pm.
 _extras=all,messaging,anthropic,edge-tts,ddgs,doc-extract,keychain,feishu,matrix,matrix-e2ee,teams,google-chat
-pkgver=1.0.3
+pkgver=1.0.4
 pkgrel=1
 pkgdesc="Locally-run AI agent with tool use, web browsing, and automation"
 arch=('x86_64')
@@ -52,7 +52,7 @@ source=(
   'hermes-agent-gateway.hook'
   'hermes-agent-gateway-restart'
 )
-sha256sums=('96c6c3eabdbde66f184b2af241ad77816d19cb2d634b9c90f99af95a0162986b'
+sha256sums=('58ea134a2a8805555c71f23abbcd95693c4d84e007138a14f2894c5c24d64b5a'
             'af26cfa7fddc297385485b8a804c7f0766a80ea7502461ce99814f9b48770fa4'
             '0d7ba134037ee7565f40091262eee82b18d089a63238a6bdca7c88d7f5eb324d'
             '196ba6f200257073a5f02bab284a11594e67bfe1e10470a83ab0fc9437ef777b'
