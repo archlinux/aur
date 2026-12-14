@@ -1,0 +1,19 @@
+[Unit]
+Description=Generate SSH host keys
+ConditionPathExists=|!/etc/ssh/ssh_host_ecdsa_key
+ConditionPathExists=|!/etc/ssh/ssh_host_ecdsa_key.pub
+ConditionPathExists=|!/etc/ssh/ssh_host_ed25519_key
+ConditionPathExists=|!/etc/ssh/ssh_host_ed25519_key.pub
+ConditionPathExists=|!/etc/ssh/ssh_host_mldsa44_ed25519_key
+ConditionPathExists=|!/etc/ssh/ssh_host_mldsa44_ed25519_key.pub
+ConditionPathExists=|!/etc/ssh/ssh_host_mldsa87_p384_key
+ConditionPathExists=|!/etc/ssh/ssh_host_mldsa87_p384_key.pub
+ConditionPathExists=|!/etc/ssh/ssh_host_rsa_key
+ConditionPathExists=|!/etc/ssh/ssh_host_rsa_key.pub
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/ssh-keygen -A
+
+[Install]
+WantedBy=multi-user.target

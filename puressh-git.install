@@ -1,0 +1,19 @@
+post_install() {
+  cat <<'EOF'
+==> puressh-git has replaced OpenSSH as the system SSH implementation.
+
+  Start the server with:
+    systemctl enable --now sshd.service
+
+  Host keys are generated on first start by sshdgenkeys.service. Existing
+  /etc/ssh host keys are reused if present. If OpenSSH's configuration was
+  modified, pacman kept it next to the new one as /etc/ssh/*.pacsave.
+
+  To switch back to OpenSSH:
+    pacman -S openssh
+EOF
+}
+
+post_upgrade() {
+  post_install
+}
