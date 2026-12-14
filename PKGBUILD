@@ -122,7 +122,7 @@ EOF
 }
 
 package() {
-  install -Dm644 "$srcdir/mod/"*.ttc -t "$pkgdir/usr/share/fonts/TTF/"
+  install -Dm644 "$srcdir/mod/"*.ttc -t "$pkgdir/usr/share/fonts/$pkgname/"
   install -Dm644 "$srcdir/LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
 
