@@ -1,6 +1,6 @@
 pkgbase = rawline-bin
 	pkgdesc = Cross-platform GUI proxy utility (binary release)
-	pkgver = 1.2.2
+	pkgver = 1.2.4
 	pkgrel = 1
 	url = https://github.com/ttrroyy/Rawline
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = rawline-bin
 	replaces = qthrone-bin
 	options = !strip
 	options = !debug
-	source = https://github.com/ttrroyy/Rawline/releases/download/rawline-1.2.2/Rawline-1.2.2-arch-x86_64.pkg.tar.zst
-	sha256sums = 44f1281e143815d567bd1c645a883e0b634fd00889b2a06c00612d581f2f6444
+	source = https://github.com/ttrroyy/Rawline/releases/download/rawline-1.2.4/Rawline-1.2.4-arch-x86_64.pkg.tar.zst
+	sha256sums = 90fd7e5414e66e36fdf56781a349439175f64c6cac72f334cfce8ca308cb3706
 
 pkgname = rawline-bin
