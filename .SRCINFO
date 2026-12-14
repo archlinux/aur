@@ -1,13 +1,13 @@
 pkgbase = deck
 	pkgdesc = decK: Configuration management and drift detection for Kong and Kong Enterprise
-	pkgver = 1.70.2
+	pkgver = 1.70.3
 	pkgrel = 1
 	url = https://github.com/Kong/deck
 	install = install.sh
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = go
-	source = deck-1.70.2.tar.gz::https://github.com/Kong/deck/archive/v1.70.2.tar.gz
-	sha256sums = 0436d2009932239039f56420d37daa348c0223b8805b0d9177de4d6bfa0a6044
+	source = deck-1.70.3.tar.gz::https://github.com/Kong/deck/archive/v1.70.3.tar.gz
+	sha256sums = 81f9d8db42ef494d932378ddc4646ed3fdd9da49b3a2eaae0f615ed8bff5a5bd
 
 pkgname = deck
