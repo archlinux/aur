@@ -1,6 +1,6 @@
 pkgbase = arity
 	pkgdesc = Language server, formatter, and linter for R
-	pkgver = 0.32.0
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/jolars/arity
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = arity
 	conflicts = arity-bin
 	options = !lto
 	options = !debug
-	source = arity-0.32.0.tar.gz::https://github.com/jolars/arity/archive/v0.32.0.tar.gz
-	sha512sums = 74f227ae499c6d144b880b8323610af42372f2a04ea275784f40a9449739309c6f559ae11c68d7021f909cd115119c32bf1053dfe5d90feeceda11e65f38aade
+	source = arity-1.0.0.tar.gz::https://github.com/jolars/arity/archive/v1.0.0.tar.gz
+	sha512sums = 630ff2e501311baf5aa21c36efdbe39297acfc554666bd508d41ba129f44ddf391ec17ae8cc0c2ddeadfb529df5cd89aeaa0f93f17a8ab03d27a7eea41e28f3b
 
 pkgname = arity
