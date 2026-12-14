@@ -1,7 +1,7 @@
 # Maintainer: safalski <https://github.com/safalski>
 pkgname=ryu-bin
 _pkgname=ryu
-pkgver=0.0.55
+pkgver=0.0.56
 pkgrel=1
 pkgdesc="Collection of Qt6 QML plugins for ryu.. (prebuilt)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ options=('!strip' '!debug')
 conflicts=("$_pkgname")
 source=("$_pkgname-$pkgver-x86_64.tar.gz::https://github.com/safalski/ryu/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64.tar.gz"
         "LICENSE::https://raw.githubusercontent.com/safalski/ryu/v$pkgver/LICENSE")
-sha256sums=('1f257b5a6166a34893399b5a26c3a6cb3c8d2071b881d87a66bad674d1ec8193'
+sha256sums=('58a8c287669a1c5e5cdba661cd4bf24056a37d91b3710c1e7abed2169ad28e7c'
             '47eb383c5eadf7ad1499b981bd842679d7a73275801c83a24035b7e09e7c5b83')
 
 package() {
