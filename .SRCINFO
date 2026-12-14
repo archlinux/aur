@@ -1,12 +1,13 @@
 pkgbase = android-knot-bin
 	pkgdesc = An intelligent multi-scenario recording tool inspired by the minimalist concept of ancient 'knot-tying' memorization.
-	pkgver = 26.12.05
+	pkgver = 26.12.15
 	pkgrel = 1
 	url = https://github.com/ic005k/Knot
 	arch = x86_64
 	license = MIT
+	makedepends = imagemagick
 	depends = sqlite
-	depends = openssl
+	depends = openssl-3
 	depends = libgpg-error
 	depends = nss
 	depends = nspr
@@ -15,14 +16,14 @@ pkgbase = android-knot-bin
 	optdepends = fcitx5-qt: Fcitx5 input method support
 	optdepends = ibus: IBus input method support
 	optdepends = cups: Print support
-	provides = android-knot=26.12.05
+	provides = android-knot=26.12.15
 	conflicts = android-knot
 	options = !strip
 	options = !emptydirs
-	source = android-knot-26.12.05.deb::https://github.com/ic005k/Knot/releases/download/26.12.05/Knot-26.12.05-amd64.deb
-	source = LICENSE-26.12.05::https://raw.githubusercontent.com/ic005k/Knot/26.12.05/LICENSE
+	source = android-knot-26.12.15.deb::https://github.com/ic005k/Knot/releases/download/26.12.15/Knot-26.12.15-amd64.deb
+	source = LICENSE-26.12.15::https://raw.githubusercontent.com/ic005k/Knot/26.12.15/LICENSE
 	source = android-knot.sh
-	sha256sums = 9ce88c565282ae948959e23b63c4dcf4a2812bbf789b18c94990e9b9fbb7b9fa
+	sha256sums = e115e9caa2dfc6faeccd8f7c0e095373b72594c838069801ff252a0e8cc9a5ed
 	sha256sums = 5076e0113e6e491d04559dd9ec0a80a35392bec88928393d47b8dd620aa96d66
 	sha256sums = 216b754c5be3b7d33ebc915743a3bc4d6663a63b0a07468c88cc26bf20908cb4
 
