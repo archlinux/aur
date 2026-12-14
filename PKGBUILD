@@ -1,7 +1,7 @@
 # Maintainer: Marcel W. Wysocki <maci.stgn@gmail.com>
 
 pkgname=xdg-desktop-portal-generic
-pkgver=3.0.0
+pkgver=3.1.1
 pkgrel=1
 pkgdesc='Generic XDG desktop portal backend for Wayland compositors (experimental, see .install notes)'
 arch=('x86_64')
@@ -15,7 +15,7 @@ options=('!lto')
 install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         '0001-fix-input-capture-for-deskflow-on-wayland.patch')
-sha256sums=('ca5a437cee68512fc72b898ad2af056009d71855eb936e48b3efbc7b72a30c89'
+sha256sums=('b81473cfacc1aed48168e944a83aab1bfca2dd19f2223ce9cb9fbd46a550bbe1'
             '8c6391f10aeaa444dd089062a61ae8132d0166156aced5eec947ac442f29db86')
 
 prepare() {
