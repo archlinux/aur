@@ -10,7 +10,7 @@
 # - it would be possible to process the .exe to extract a version string but I don't see the point.
 
 pkgname=ltspice
-pkgver=26.1.1.2
+pkgver=26.2.1.3
 pkgrel=1
 pkgdesc="SPICE simulator, schematic capture and waveform viewer."
 arch=('x86_64')
@@ -29,10 +29,10 @@ source=("${pkgname}.sh"
         "${pkgname}-help.sh"
 	"conv.sh"
 	"ltspice.desktop"
-	"LTspice64-${pkgver}.msi::https://LTspice.analog.com/download/26.1.1/LTspice64.msi"
+	"LTspice64-${pkgver}.msi::https://LTspice.analog.com/download/26.2.1/LTspice64.msi"
 	)
 
-installer_sha256='F22163F15420E43A2D5C66440E038EF031A9F019A181F396B95EDCEF5EEBC357'
+installer_sha256='33B68384DA4B8133C31867097374A1DAB3E7B86040544A0D2F2E5CA7385E2E20'
 
 sha256sums=('78f50fd44506093849421ec3c05516eba1d850160192175c4e7db4811df40f1c'
             '3a0fed134c263a7a0573f36c1f4e49d27bea2cca0c098e069e79e1411d3c302e'
@@ -84,9 +84,9 @@ package()
     bin_destdir="${pkgdir}/usr/share/${pkgname}"
     install -m755 -d "${bin_destdir}"
     install -m755 *.exe "${bin_destdir}"
-    install -m644 *.zip "${bin_destdir}"
+    install -m644 *.db "${bin_destdir}"
     install -m644 LTspice.json "${bin_destdir}"
-    install -m644 ChangeLog.txt "${bin_destdir}"
+    install -m644 LTspiceChangeLog.txt "${bin_destdir}"
 
     # symlink help files
     ln -sv "/usr/share/doc/${pkgname}" "${bin_destdir}/LTspiceHelp"
