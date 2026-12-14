@@ -1,7 +1,7 @@
 # Maintainer: Kotsasmin
 
 pkgname=kotsasmin-toolkit-git
-pkgver=r28.bebdea5
+pkgver=r29.a424bb0
 pkgrel=1
 pkgdesc="A collection of system optimization (incl. Raspberry Pi), security, and media scripts by Kotsasmin"
 arch=('any')
