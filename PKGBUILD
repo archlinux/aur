@@ -7,16 +7,16 @@
 #
 
 pkgname=instagram-cli
-pkgver=1.4.2
-pkgrel=2
+pkgver=2.2.0
+pkgrel=1
 pkgdesc="Instagram's terminal UI app - The ultimate weapon against brainrot"
 arch=('any')
 url="https://github.com/supreme-gg-gg/instagram-cli"
 license=('MIT')
-depends=('nodejs>=20')
-makedepends=('nodejs>=20')
+depends=('nodejs>=22')
+makedepends=('nodejs>=22')
 source=("https://registry.npmjs.org/@i7m/instagram-cli/-/instagram-cli-$pkgver.tgz")
-sha256sums=('e3d7eaf0e11cd6567e761ab88b6cb50e31e820e93e92b8a485cf8c68ed561eb2')
+sha256sums=('124dff53e4014d5757b45dfaa3a5dd74fa509c0a259352608507bb2c7d54a554')
 
 prepare() {
     cd "$srcdir/package"
