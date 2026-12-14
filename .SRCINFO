@@ -1,0 +1,46 @@
+pkgbase = remya-bar-git
+	pkgdesc = A Material Design 3 Expressive desktop bar for Hyprland on Linux (git)
+	pkgver = 0.5.0_dev.20261214.0.r250.gafcd835
+	pkgrel = 1
+	url = https://github.com/remya-apps/remya-bar
+	arch = x86_64
+	license = LicenseRef-PolyForm-Noncommercial-1.0.0
+	makedepends = clang
+	makedepends = cmake
+	makedepends = fvm
+	makedepends = git
+	makedepends = ninja
+	makedepends = python
+	makedepends = rustup
+	depends = remya-core>=0.5.0_dev.20261214.0
+	depends = gtk3
+	depends = gtk-layer-shell>=0.6
+	depends = libcanberra
+	depends = grim>=1.5
+	depends = xdg-utils
+	depends = sqlite
+	depends = wayland
+	depends = libxkbcommon
+	depends = fontconfig
+	depends = glibc
+	depends = gcc-libs
+	optdepends = hyprland: workspace and window management
+	optdepends = wl-clipboard: copy and paste files in the Shelf
+	optdepends = codexbar-cli: AI quota rings
+	optdepends = nvidia-utils: NVIDIA GPU metrics
+	optdepends = inter-font: default display font
+	optdepends = ttf-jetbrains-mono: default monospace font
+	optdepends = noto-fonts-emoji: default emoji font
+	optdepends = noto-fonts-cjk: default CJK fonts
+	optdepends = remya-screen-capture: screenshot, recording, color, QR code and text tiles
+	optdepends = remya-launcher: clipboard and characters
+	provides = remya-bar
+	conflicts = remya-bar
+	conflicts = remya-bar-bin
+	options = !strip
+	source = git+https://github.com/remya-apps/remya-bar.git
+	source = git+https://github.com/remya-apps/remya-core.git#tag=v0.5.0-dev.20261214.0
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = remya-bar-git
