@@ -6,7 +6,7 @@
 # Maintainer: Your Name <youremail@domain.com>
 pkgname=gcode-thumb
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 epoch=
 pkgdesc="A thumbnail generator for gcode files"
 arch=("x86_64" "aarch64")
@@ -18,13 +18,13 @@ makedepends=("rust" "cargo")
 checkdepends=()
 optdepends=()
 provides=()
-conflicts=()
+conflicts=("gnome-thumbnailers")
 replaces=()
 backup=()
 options=()
 install=
 changelog=
-source=("https://github.com/gyscos/gcode-thumb/archive/refs/tags/v$pkgver.tar.gz")
+source=("$pkgname-$pkgver.tar.gz::https://github.com/gyscos/gcode-thumb/archive/refs/tags/v$pkgver.tar.gz")
 noextract=()
 sha256sums=('625664c3811a80e66e4d2f4282e3ec10526cf8a7a01a3fb0317b1f791340e813')
 validpgpkeys=()
