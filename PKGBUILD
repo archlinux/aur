@@ -1,7 +1,7 @@
 # Maintainer: Lucas Oskorep <lucas.oskorep@gmail.com>
 pkgname=frameport-bin
 _pkgname=frameport
-pkgver=1.4.1
+pkgver=1.4.2
 pkgrel=1
 pkgdesc="Port games and apps to work with the Valve Steam Frame"
 arch=('x86_64' 'aarch64')
@@ -29,8 +29,8 @@ source=(
 
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
             '0bc2825b04e291877a5f58c3c9b7d565ad070a85c3c57314974e0dd7fdac384c')
-sha256sums_x86_64=('70324bba1a6557c3cae39a486aee7184c17eb683d169b60fe2e850d0742f9453')
-sha256sums_aarch64=('3d6e5a974499a2698b5ad009ba861837922c6cadcc2a68af053d26909d76425e')
+sha256sums_x86_64=('0d5529a2699b81788eb1cbe467cea5b71771c7b190532299d021bd841110c225')
+sha256sums_aarch64=('e9814302b7d3ef58bb18fcdc8b4d9a2dac66f521ffb6c6b2322477dea226b56b')
 
 package() {
   local _installdir="${pkgdir}/opt/${_pkgname}"
