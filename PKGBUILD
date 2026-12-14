@@ -1,22 +1,36 @@
-# Maintainer: Roshless <pkg@roshless.com>
+# Maintainer: Ben Copeland <ben@copeland.me.uk>
+# Contributor: Roshless <pkg@roshless.com>
+# Contributor: Jeremy Audet
 
 pkgname=python-django-tables2
-pkgver=2.3.4
-pkgrel=3
-pkgdesc='A module for rendering Django data sets as HTML tables.'
-arch=(any)
-url='https://github.com/jieter/django-tables2'
-license=(MIT)
-options=(!emptydirs)
-depends=('python-django>=1.11')
-makedepends=(python-setuptools)
-optdepends=('python-tablib: to export table data as CSV, XLS, etc.')
-source=("https://github.com/jieter/django-tables2/archive/v${pkgver}.tar.gz")
+_name=django_tables2
+pkgver=3.0.1
+pkgrel=1
+pkgdesc="Table/data-grid framework for Django"
+arch=('any')
+url="https://github.com/jieter/django-tables2"
+license=('BSD-2-Clause')
+depends=('python' 'python-django')
+makedepends=('python-build' 'python-installer' 'python-hatchling')
+checkdepends=('python-lxml' 'python-pytz' 'python-openpyxl' 'python-psycopg2' 'python-django-filter' 'python-yaml')
+optdepends=('python-tablib: export table data as CSV, XLS and other formats')
+source=("https://files.pythonhosted.org/packages/source/d/django-tables2/$_name-$pkgver.tar.gz")
+sha256sums=('5a8b51b6c18ce5ec4edd4d0f23c55a8b15590854168b2e5c734118ee369dcbfd')
 
-package() {
-  cd "${srcdir}/django-tables2-${pkgver}"
-  python setup.py install --root="${pkgdir}/" --optimize=1
-  install -Dm 644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+build() {
+  cd "$_name-$pkgver"
+  python -m build --wheel --no-isolation
 }
 
-sha256sums=('16e9e65a0ceea49e262c41ec89b1fa804f9600ead7e180ea86124bc3c89f2556')
+check() {
+  cd "$_name-$pkgver"
+  local labels
+  labels=$(find tests -name 'test_*.py' ! -name 'test_export.py' ! -name 'test_templatetags.py' | sed 's#\.py$##; s#/#.#g' | sort)
+  PYTHONPATH="$PWD" python manage.py test $labels
+}
+
+package() {
+  cd "$_name-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
