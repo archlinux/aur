@@ -1,0 +1,12 @@
+# Ignore everything by default
+*
+
+# Keep Git configuration
+!.gitignore
+
+# Keep AUR packaging files
+!PKGBUILD
+!.SRCINFO
+!*.install
+!*.patch
+!*.diff

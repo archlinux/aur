@@ -1,0 +1,21 @@
+pkgbase = mtop-memory
+	pkgdesc = Interactive, lightweight Linux process memory monitor
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/oschonrock/mtop
+	arch = x86_64
+	license = MIT
+	makedepends = cmake
+	makedepends = gcc
+	source = mtop-0.1.1.tar.gz::https://github.com/oschonrock/mtop/archive/refs/tags/v0.1.1.tar.gz
+	source = cli11-2.6.2.tar.gz::https://github.com/CLIUtils/CLI11/archive/refs/tags/v2.6.2.tar.gz
+	source = fmt-12.1.0.tar.gz::https://github.com/fmtlib/fmt/archive/refs/tags/12.1.0.tar.gz
+	source = unordered_dense-4.8.1.tar.gz::https://github.com/martinus/unordered_dense/archive/refs/tags/v4.8.1.tar.gz
+	source = termbox2-2.5.0.tar.gz::https://github.com/termbox/termbox2/archive/refs/tags/v2.5.0.tar.gz
+	sha256sums = c93acbc16f7f874f8a9000bdca29ccee8ca6b584cf76be40bf593a3702f1b3a9
+	sha256sums = c6ea6b2e5608b3ea8617999bd5f47420c71b2ebdb8dc4767c1034d1da5785711
+	sha256sums = ea7de4299689e12b6dddd392f9896f08fb0777ac7168897a244a6d6085043fea
+	sha256sums = 9f7202ec6d8353932ef865d33f5872e4b7a1356e9032da7cd09c3a0c5bb2b7de
+	sha256sums = 1d7a9811060e3673be417019007acbf4e2575734b6f95baaf6e8aed27f06c65a
+
+pkgname = mtop-memory
