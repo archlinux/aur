@@ -5,7 +5,7 @@
 
 pkgname=python-spacy
 _pkg="${pkgname#python-}"
-pkgver=3.8.20
+pkgver=3.8.21
 pkgrel=1
 pkgdesc='Free open-source library for Natural Language Processing in Python'
 arch=('x86_64' 'aarch64')
@@ -37,7 +37,7 @@ makedepends=(
     'python-setuptools'
     'python-wheel')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/release-v${pkgver}.tar.gz")
-sha256sums=("19b01a97301aec06a93d4cc6e216fd9187b8b8e7c44e382f1c96584e5af6d66f")
+sha256sums=("b0a6c5e2aad84afe09b1bcaedead6edd2b684fe3a85433996c9b6a8f3977700c")
 
 prepare() {
     _dirname=$(bsdtar -tf "${source[0]%%::*}" | awk -F / '{print $1; exit}')
