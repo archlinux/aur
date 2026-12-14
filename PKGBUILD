@@ -2,8 +2,8 @@
 
 pkgname=moneymanagerex
 # HINT: ! ALSO UPDATE COMMIT HASHES IN source and execute "updpkgsums"!
-pkgver=1.9.4
-pkgrel=3
+pkgver=1.9.5
+pkgrel=1
 pkgdesc='MoneyManagerEx is an easy-to-use personal finance suite. This package will always point to the newest tagged version.'
 arch=('x86_64')
 url='http://www.moneymanagerex.org/'
@@ -25,10 +25,9 @@ source=("git+https://github.com/moneymanagerex/moneymanagerex.git#tag=v${pkgver}
               'git+https://github.com/utelle/wxsqlite3.git#commit=7bbd8a15f9fc0fdb81e3421a0fab90a63a6f0461'
               'git+https://github.com/moneymanagerex/database.git#commit=5a77461d932541cbcd10f2c776dd33398b335964'
               'git+https://github.com/moneymanagerex/general-reports.git#commit=cba0713650db6ae18dbe328eb67eef061b57d4c3'
-              'git+https://github.com/moneymanagerex/themes.git#commit=beef440deef32fa4b4c57bb10ec715a679697eaf'
-              '8363.patch'
-              '8534.patch::https://github.com/moneymanagerex/moneymanagerex/pull/8534.patch')
-sha512sums=('d729d01025f39835a3bb7cdc3205537080467a669161f10dc1970d2086ac1c6495e2ba3fc7632cf1a65360b32970e29ccdf1ede5b3af8a3ead65f8df9cc6e627'
+              'git+https://github.com/moneymanagerex/themes.git#commit=5311f8dd3b7a78a7df141522cbb2a77e0a268328'
+              '8363.patch')
+sha512sums=('ea588b218a4e866508138985a1bd97b135137895e8cf8e49ba650d4bca90eb03a8efa090216bc7f57c7ac25cded212ee20c88dab6744d7be861700e6d3fbc903'
             '12730f63c9f54d3c3c1e2d39c46d47077f33818b58d94a4984f1a20ed5819032ac84d07d5ddfb185fa33b01a401c4a87596d689d55ed5b2d5b3e2f9e3c1bb280'
             '346d3ee681c4cd2325586682e31ebf6467a002b006cd8f3116460e3c3857e44287b35a26e3e190c95d23e3d4e26df83b540f72e76ee9dec8e375c1644575e59d'
             '39c1bff410020ed34c36adf14f93003a64a8774d4cf4e45378c466b791c69d9273e5bd6b7dae5def0aa6eaf464c07a9938d7fd3fd1932620d2550a90c172f62c'
@@ -39,18 +38,14 @@ sha512sums=('d729d01025f39835a3bb7cdc3205537080467a669161f10dc1970d2086ac1c6495e
             '98d912f0b7d577968d1ba7bec7e896635de5ae4ab9f1c59bac013cebcb93cd4e2e12a4175593c5e176478fabda470b2ceeadbd548eab736697baaa346095b3ed'
             'f064f86ef80d5e0bf42c6d5a172081458867711078f3f45b35643cf5f2f749a8957904de64a843a14a04d4bb7e8379fc34428d3e4dcd67da6f20cb4df8e1ba44'
             '328ee235961a4dc7a057829bfaad65422a6c27b3ceeff04fec207df46a505af0bd8e4556b1ee4ad8f19365dbca5d7a10347448b52fa6644aed3c96909565b836'
-            '043b2c7d96f0c0b5394652b60ab70beea2f9b01c8959b5168740410eef8662b84362e195b47b435cb464c1f097c4376855d4670213b57ef35bfd5f5c284e2f29'
-            '3860255020f9c39f3c80b9c9d5c9f6ee3cf5e1844a37a27031a135d07fe5b392dcf0a4ba38077d5ae20bf1d3c7c01fd10c77f86a79484a0620558fb5b6e412bf'
-            '778ff06fdc473d5e71da27cea9895953cc4187a00fe1ce2ae0b59a444fdf893f10d3440d83ed420123217b55dd03552d6c5b32b088b9f4de828b0a3def5ebecb')
+            'ffa3fea28d35f2e33ab1805fea2e1cca8ac77832809d97b52b475584d09df2f328036ae8d97b1f548eae51efa4ca1a3a7fe617a7fd09c618ae086abc182eeac8'
+            '3860255020f9c39f3c80b9c9d5c9f6ee3cf5e1844a37a27031a135d07fe5b392dcf0a4ba38077d5ae20bf1d3c7c01fd10c77f86a79484a0620558fb5b6e412bf')
 
 prepare() {
   cd "${srcdir}/moneymanagerex"
 
   # TODO Workaround needed for wxWidgets 3.2. See https://github.com/moneymanagerex/moneymanagerex/issues/8363
   git apply "${srcdir}/8363.patch"
-
-  # TODO Workaround needed for AppStream 1.2.0. See https://github.com/moneymanagerex/moneymanagerex/pull/8534
-  patch -p1 -i "${srcdir}/8534.patch"
 
   git submodule init
   git config submodule.3rd/ChartNew.js.url "$srcdir/ChartNew.js"
