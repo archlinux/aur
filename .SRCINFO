@@ -1,6 +1,6 @@
 pkgbase = t3code-nightly-bin
 	pkgdesc = Nightly desktop control surface for local coding agents
-	pkgver = 0.1.17_nightly.20261214.6183
+	pkgver = 0.1.17_nightly.20261214.6195
 	pkgrel = 1
 	url = https://github.com/pingdotgg/t3code
 	arch = x86_64
@@ -36,16 +36,16 @@ pkgbase = t3code-nightly-bin
 	depends = xdg-utils
 	depends = zlib
 	optdepends = openai-codex: use the system-installed Codex CLI
-	provides = t3code-nightly=0.1.17_nightly.20261214.6183
+	provides = t3code-nightly=0.1.17_nightly.20261214.6195
 	conflicts = t3code-nightly
 	conflicts = t3code
 	options = !debug
 	options = !strip
-	source = t3code-nightly-bin-0.1.17_nightly.20261214.6183-LICENSE::https://raw.githubusercontent.com/pingdotgg/t3code/v0.1.17-nightly.20261214.6183/LICENSE
+	source = t3code-nightly-bin-0.1.17_nightly.20261214.6195-LICENSE::https://raw.githubusercontent.com/pingdotgg/t3code/v0.1.17-nightly.20261214.6195/LICENSE
 	sha256sums = 935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43
-	source_x86_64 = T3-Code-0.1.17-nightly.20261214.6183-x86_64.AppImage::https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261214.6183/T3-Code-Nightly-x86_64.AppImage
-	sha256sums_x86_64 = 69b1222f2ceede2e6c2332a295d8c1b64cf102e4efe217b2f0084d9a70e86640
-	source_aarch64 = T3-Code-0.1.17-nightly.20261214.6183-arm64.AppImage::https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261214.6183/T3-Code-Nightly-arm64.AppImage
-	sha256sums_aarch64 = 17eda2f958a6047c02588de0152d10be31683d3eca0ef39c10c1e4d49e48f554
+	source_x86_64 = T3-Code-0.1.17-nightly.20261214.6195-x86_64.AppImage::https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261214.6195/T3-Code-Nightly-x86_64.AppImage
+	sha256sums_x86_64 = 32422f0a456af790e19a77a1c8c7ba272891e3479e82891bc75dacc0e778caec
+	source_aarch64 = T3-Code-0.1.17-nightly.20261214.6195-arm64.AppImage::https://github.com/pingdotgg/t3code/releases/download/v0.1.17-nightly.20261214.6195/T3-Code-Nightly-arm64.AppImage
+	sha256sums_aarch64 = e5d21b9b9426f8cb1478c954fa1c66d477f30ecb2dfcde69396907072437e598
 
 pkgname = t3code-nightly-bin
