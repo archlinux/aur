@@ -280,6 +280,7 @@ def update_shas(pkgbuild_path: Path) -> None:
     print("=" * 70)
 
     all_match = True
+    failed = []
     mismatches = []
     updated_sha_arrays: Dict[str, List[str]] = {}
 
@@ -320,15 +321,18 @@ def update_shas(pkgbuild_path: Path) -> None:
                         actual_sha = fetch_git_archive_sha(url, archive_path, repo_path)
                 except Exception as e:
                     print(f"  VCS fetch failed: {e}")
+                    failed.append(filename)
                     all_match = False
                     continue
             else:
                 if not source_path.exists() and url:
                     if not download_file(url, source_path):
+                        failed.append(filename)
                         all_match = False
                         continue
                 elif not source_path.exists():
                     print(f"  File not found (no URL to download)")
+                    failed.append(filename)
                     all_match = False
                     continue
                 actual_sha = sha256_of_file(source_path)
@@ -349,6 +353,9 @@ def update_shas(pkgbuild_path: Path) -> None:
         updated_sha_arrays[sha_array] = new_shas
 
     print("\n" + "=" * 70)
+
+    if failed:
+        print("Warning: not checked, their checksums stay as they are: " + ", ".join(failed))
 
     if all_match:
         print("All checksums match.")
