@@ -1,7 +1,7 @@
 # Maintainer: Sora
 pkgname=ttf-sarasa-gothic-weights-mod
 pkgver=1.0.44
-pkgrel=1
+pkgrel=2
 pkgdesc="Sarasa Gothic Unhinted TTC with weights shifted up (SemiBold as Regular)"
 arch=('any')
 url="https://github.com/be5invis/Sarasa-Gothic"
