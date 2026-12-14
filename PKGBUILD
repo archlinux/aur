@@ -1,8 +1,8 @@
 # Maintainer: lucas007 <lucaszhou007@163.com>
 _pkg_groupname="mozhi"
-_commit_hash='db55666c87f4b923ed6f9658dc27980ee16a4385'
+_commit_hash='579767090137663b733bf9cff868d30443d5aac2'
 pkgname="mozhi-git"
-pkgver=r265.db55666
+pkgver=r268.5797670
 pkgrel=1
 provides=('mozhi')
 conflicts=('mozhi' 'mozhi-bin')
