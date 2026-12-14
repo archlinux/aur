@@ -1,0 +1,16 @@
+pkgbase = ttf-git
+	pkgdesc = A simple C library for using TrueType and OpenType font files
+	pkgver = 1.1.0.r23.ga89584c
+	pkgrel = 1
+	url = https://github.com/michaelrsweet/ttf
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0 WITH LLVM-exception
+	makedepends = git
+	depends = glibc
+	provides = ttf
+	conflicts = ttf
+	source = git+https://github.com/michaelrsweet/ttf.git
+	sha256sums = SKIP
+
+pkgname = ttf-git
