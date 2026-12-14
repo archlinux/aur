@@ -1,6 +1,6 @@
 pkgbase = ipswd-bin
 	pkgdesc = ipsw - Daemon
-	pkgver = 3.1.761
+	pkgver = 3.1.762
 	pkgrel = 1
 	url = https://github.com/blacktop/ipsw
 	license = MIT
@@ -8,10 +8,10 @@ pkgbase = ipswd-bin
 	provides = ipsw
 	backup = etc/ipsw.conf
 	arch = aarch64
-	source_aarch64 = ipswd-bin_3.1.761_aarch64.tar.gz::https://github.com/blacktop/ipsw/releases/download/v3.1.761/ipswd_3.1.761_linux_arm64.tar.gz
-	sha256sums_aarch64 = 907a57d30ca732f329fd2d8a42ad08d72dcf07cc3a7b7de84a622968d202efe9
+	source_aarch64 = ipswd-bin_3.1.762_aarch64.tar.gz::https://github.com/blacktop/ipsw/releases/download/v3.1.762/ipswd_3.1.762_linux_arm64.tar.gz
+	sha256sums_aarch64 = 4a4dc1a379740bb2898259960f80d4cb525c1addaf640ccabf893a4e1c8c70e6
 	arch = x86_64
-	source_x86_64 = ipswd-bin_3.1.761_x86_64.tar.gz::https://github.com/blacktop/ipsw/releases/download/v3.1.761/ipswd_3.1.761_linux_x86_64.tar.gz
-	sha256sums_x86_64 = 4a33dd86b7fd24dabcf59d7e4e25939fcc9a31b78106a43da4d1a91be69d89e9
+	source_x86_64 = ipswd-bin_3.1.762_x86_64.tar.gz::https://github.com/blacktop/ipsw/releases/download/v3.1.762/ipswd_3.1.762_linux_x86_64.tar.gz
+	sha256sums_x86_64 = 04811fe50f57f459da2570612ac6c46739288b424e45158497d1ad15032c213d
 	
 pkgname = ipswd-bin
