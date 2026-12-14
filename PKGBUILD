@@ -12,7 +12,7 @@
 pkgname=unsloth-llama.cpp-rocm-git
 pkgver=b13171.mix.fb9792b
 _commit='b13171-mix-fb9792b'
-pkgrel=7
+pkgrel=9
 # ROCm install prefix. rocm-core exports ROCM_PATH in /etc/profile.d/rocm.sh;
 # honor it and fall back to Arch's standard prefix. Every ROCm path below is
 # derived from this so the package builds on any ROCm layout -- nothing is
@@ -113,6 +113,34 @@ package() {
   if [[ -d gguf-py ]]; then
     cp -a gguf-py "$_dest/gguf-py"
   fi
+
+  # Unsloth Studio prefers the UNSLOTH_PREBUILT_INFO.json marker's release_tag
+  # for the version display (e.g. "b13171-mix-fb9792b"); without a marker it
+  # falls back to `llama-server --version`, which reports only "b13171" and
+  # drops the -mix-<sha> suffix that identifies the actual build. Write a
+  # minimal marker with the full release identity derived from $_commit so the
+  # Engine list shows the exact installed build. No ".unsloth-studio-owned"
+  # marker and update checks stay disabled (see unsloth-studio.env), so Studio
+  # never self-updates over AUR-managed files.
+  python - "$_dest" "$_commit" <<'PY'
+import json, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+full = sys.argv[2]                       # e.g. b13171-mix-fb9792b
+base = full.split("-mix-", 1)[0]         # e.g. b13171
+marker = {
+    "requested_tag": "latest",
+    "tag": base,
+    "release_tag": full,
+    "published_repo": "unslothai/llama.cpp",
+    "backend": "rocm",
+    "backend_request": "auto",
+    "source": "aur",
+}
+(root / "UNSLOTH_PREBUILT_INFO.json").write_text(
+    json.dumps(marker, indent=2), encoding="utf-8"
+)
+PY
+
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -dm755 "$pkgdir/usr/share/doc/$pkgname"
   cat > "$pkgdir/usr/share/doc/$pkgname/NOTE" <<'EOF'
