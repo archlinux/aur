@@ -8,7 +8,7 @@
 # tarball of the local checkout, since an unreleased version has none).
 
 pkgname=arch-sense
-pkgver=2.1.0
+pkgver=2.1.1
 pkgrel=1
 pkgdesc="Terminal control center for Acer Predator & Nitro laptops on Linux: thermals, fans, battery and keyboard RGB"
 arch=('x86_64')
@@ -25,7 +25,7 @@ source=(
   'arch-sense.tmpfiles'
   '71-arch-sense.rules'
 )
-sha256sums=('fad2a044d4d04953e402803637d3997b2dd5c67c3c05163fc4dedc5f7ee35e7a'
+sha256sums=('8dc40c5b5e20f4ea7593acf04447c4539f6def8ef0585d1841957b4cd48fb308'
             'c14e3915fb71c2909e30217439ca9a2a2b275c787ccc9fefbdc1e4471c4eb1d7'
             'fda5d014e6980d2ae73a42366182fb46337022c0588a6e81c7635651673c6d67'
             '3bb028afeba660ee71b8510a05ef848d2700597b6083873578488fe9742cf3c1'
