@@ -1,8 +1,8 @@
 # Maintainer: AkusenArcade <akudesyn@gmail.com>
 
 pkgname=bioma-shell
-_tag=v1.0.0-beta.92
-pkgver=1.0.0beta92
+_tag=v1.0.0-beta.93
+pkgver=1.0.0beta93
 pkgrel=1
 pkgdesc="Desktop shell for niri, Hyprland, Umbriel and Stroma: living surfaces rather than a bar"
 arch=('x86_64' 'aarch64')
@@ -102,6 +102,8 @@ optdepends=(
     'hyprland: a compositor Bioma runs on (0.57 or later)'
     'umbriel: a compositor Bioma runs on'
     'stroma: the suite'"'"'s own compositor (AUR; the greeter in it from 0.1.0-beta.2)'
+    'rizoma: the suite'"'"'s file manager, and every program'"'"'s Open and Save dialog from the first login (AUR, 1.2.0 or later)'
+    'floema: the suite'"'"'s terminal (AUR)'
     'whisper-cpp: dictation, the engine'
     'ggml-vulkan: dictation on the GPU; without it, the CPU'
     'whisper.cpp-model-large-v3-turbo-q5_0: dictation, the model (AUR)'
@@ -120,7 +122,7 @@ install=bioma-shell.install
 # but one switched off here must not come back with the next update.
 backup=('etc/xdg/autostart/bioma.desktop')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('2863919245c73129dafe609000bf53e4a46aa3c50e2ef07a09d8fc08d8bb831c')
+sha256sums=('21ad7c0282fcf5a4401ca55821629e9f19f6fca472fb854e9e659f443b4bccef')
 
 _srcdir() {
     printf '%s/Bioma-%s' "$srcdir" "${_tag#v}"
