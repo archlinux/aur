@@ -1,6 +1,6 @@
 pkgbase = opencode-git
 	pkgdesc = The open source coding agent
-	pkgver = 2.5.1.r5534.g2e3ad81
+	pkgver = 2.5.1.r5539.g4bcb68c
 	pkgrel = 1
 	url = https://github.com/anomalyco/opencode
 	arch = aarch64
