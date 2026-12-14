@@ -5,7 +5,10 @@ pkgbase = python-sabctools
 	url = https://github.com/sabnzbd/sabctools/
 	arch = any
 	license = GPL-2.0-only
-	makedepends = python-setuptools
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-scikit-build-core
 	source = https://files.pythonhosted.org/packages/source/s/sabctools/sabctools-10.5.0.tar.gz
 	sha512sums = 3a09d85e4db69770cb94be7f862d7315b9487c410d2732a8eb789aa5424d3737a88bce3570f79b472a369dccb562930b167ee3fc507eddaec08c00634a5cf29c
 
