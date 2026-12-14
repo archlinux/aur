@@ -1,0 +1,26 @@
+pkgbase = restman-git
+	pkgdesc = Fast, git-friendly API client (built from the latest master)
+	pkgver = 0.1.0.r0.g0000000
+	pkgrel = 1
+	url = https://jonasled.dev/jonasled/restman
+	arch = x86_64
+	license = MIT
+	makedepends = git
+	makedepends = rust
+	makedepends = nodejs
+	makedepends = pnpm
+	makedepends = pkgconf
+	makedepends = cmake
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = dbus
+	depends = git
+	optdepends = org.freedesktop.secrets: keep the vault key in the system keychain
+	provides = restman
+	conflicts = restman
+	options = !strip
+	options = !lto
+	source = restman-git::git+https://jonasled.dev/jonasled/restman.git#branch=master
+	sha256sums = SKIP
+
+pkgname = restman-git
