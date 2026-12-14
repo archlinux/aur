@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=watgbridge-bin
-pkgver=1.13.18
+pkgver=1.13.19
 pkgrel=1
 pkgdesc="Bridge WhatsApp chats to Telegram"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/akshett
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/watgbridge_linux_amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/watgbridge_linux_aarch64")
 sha256sums=('ac40dfa2090a2a579faaaba3112fb51226c2170af2dd66db211f0358d3815591')
-sha256sums_x86_64=('51de1d3a456d15c3c4952ab1583c57d74f4deb6ac2e69cb84d39d43045b0848d')
-sha256sums_aarch64=('ac8e68b69ccd9b60549a372584cecb9a83d9572966f1ebd9ec77a1854911580d')
+sha256sums_x86_64=('114b4db7e18d896384fe82aa07fe14ada70978f1c3a9467431afb0b891451bb2')
+sha256sums_aarch64=('b9af9e81193a75916b48849d1a32caebc68eccce05340386445eed7f4e96a8e5')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/watgbridge"
