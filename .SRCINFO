@@ -1,0 +1,27 @@
+pkgbase = poorigator-bin
+	pkgdesc = A poor man's Navigator for the ZSA Voyager, powered by a Logitech M575
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/m1llen1um/poorigator-app
+	install = poorigator.install
+	arch = x86_64
+	license = MIT
+	depends = cairo
+	depends = dbus
+	depends = gcc-libs
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = glibc
+	depends = gtk3
+	depends = libsoup3
+	depends = systemd-libs
+	depends = webkit2gtk-4.1
+	optdepends = hyprland: turn the M575 (rotation profiles)
+	optdepends = zsa-udev: lets your user talk to the Voyager
+	provides = poorigator
+	conflicts = poorigator
+	options = !debug
+	source = poorigator-v0.2.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/m1llen1um/poorigator-app/releases/download/v0.2.0/poorigator-v0.2.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = dfd6c516a00b8dc2b5a3d1b927516370194a79178dc51ff141049894883cfd78
+
+pkgname = poorigator-bin

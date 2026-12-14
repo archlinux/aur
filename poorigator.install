@@ -1,0 +1,12 @@
+post_install() {
+  cat <<'MSG'
+==> poorigator: start the background part for your user, now and at every login:
+      systemctl --user enable --now poorigator
+    Switch the M575 off and on once, so the new udev rule applies to it.
+    The Voyager needs ZSA's udev rule (package zsa-udev).
+MSG
+}
+
+post_upgrade() {
+  echo "==> poorigator: run the new version with: systemctl --user restart poorigator"
+}
