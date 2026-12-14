@@ -10,8 +10,8 @@ arch=('x86_64')
 url='https://playhorizon.dev'
 license=('MIT' 'OFL-1.1')
 depends=('bash' 'glibc' 'libgcc' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11'
-         'wayland' 'vulkan-icd-loader' 'hicolor-icon-theme' 'xdg-utils')
-# Wayland and Vulkan are loaded dynamically; xdg-utils opens browser links.
+         'systemd-libs' 'wayland' 'vulkan-icd-loader' 'hicolor-icon-theme' 'xdg-utils')
+# Wayland and Vulkan are loaded dynamically; systemd-libs provides libudev; xdg-utils opens browser links.
 optdepends=('jdk25-openjdk: Java 25 JDK for preparing game resources'
             'python: preparation of older Horizon releases'
             'vulkan-driver: Vulkan graphics driver for the launcher and game'

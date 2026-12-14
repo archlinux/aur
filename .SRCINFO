@@ -13,6 +13,7 @@ pkgbase = horizon-launcher-bin
 	depends = libxcb
 	depends = libxkbcommon
 	depends = libxkbcommon-x11
+	depends = systemd-libs
 	depends = wayland
 	depends = vulkan-icd-loader
 	depends = hicolor-icon-theme
