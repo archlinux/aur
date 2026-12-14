@@ -1,8 +1,8 @@
 # Maintainer: Sheyiyuan <sheyiyuantan90@qq.com>
 pkgname=zero-beat-git
-pkgver=0.8.0.r16.g80a7c8f
+pkgver=1.0.0.r21.g3b2c4a7
 pkgrel=1
-pkgdesc="Terminal music player for NetEase Cloud Music and Bilibili (TUI)"
+pkgdesc="AI-native Linux music daemon, TUI, CLI, and MCP player for NetEase Cloud Music, Bilibili, and local library"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Sheyiyuan/zero-beat"
 license=('AGPL-3.0-only')
@@ -22,8 +22,9 @@ pkgver() {
   if [ -z "$_ver" ]; then
     _ver="v$(sed -n 's/^VERSION ?= //p' Makefile)"
   fi
+  _ver="${_ver#v}"
   printf '%s.r%s.g%s' \
-    "${_ver#v}" \
+    "${_ver//-}" \
     "$(git rev-list --count HEAD)" \
     "$(git rev-parse --short HEAD)"
 }
