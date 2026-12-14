@@ -1,6 +1,6 @@
 # Maintainer: Ilyas Turki <ilyasturki at gmail dot com>
 pkgname=ordo
-pkgver=0.17.1
+pkgver=0.18.0
 pkgrel=1
 pkgdesc="Terminal-first, single-user project planning tool"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ makedepends=('go')
 provides=('ordo')
 conflicts=('ordo-bin')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('9beac881bbadabf28d55ff352b52a91a688636b8e332dfa249ee5c108375108b')
+sha256sums=('1b9d9fa29e14be2bbd23678529ff549e101c5b0f8e1b3e59d6a48006ed7da422')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
