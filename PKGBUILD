@@ -33,7 +33,7 @@ _prefix=/opt/$_ovname
 _venv=$_prefix/venv
 
 pkgname=openviking-bin
-pkgver=0.5.8
+pkgver=0.5.9
 pkgrel=1
 pkgdesc="Self-evolving context database for AI agents (upstream wheel with a private virtualenv)"
 arch=('x86_64' 'aarch64')
@@ -53,11 +53,11 @@ _wheel=$_ovname-$pkgver-cp310-abi3-manylinux_2_31_$CARCH.whl
 source=()
 sha256sums=()
 
-source_x86_64=("openviking-0.5.8-cp310-abi3-manylinux_2_31_x86_64.whl::https://files.pythonhosted.org/packages/6b/55/7957c6f9c1e3a1f275478325f01658bdee9651dcd860c3801a8978badddd/openviking-0.5.8-cp310-abi3-manylinux_2_31_x86_64.whl")
-sha256sums_x86_64=('c0d1c84678416b20e8ee69555371c0bb987ff193fc74c8bf3ea9e7d454833830')
+source_x86_64=("openviking-0.5.9-cp310-abi3-manylinux_2_31_x86_64.whl::https://files.pythonhosted.org/packages/a8/c3/83ad729d8d98a61d85753831382f64571809985f337c05daa50c61cbe98e/openviking-0.5.9-cp310-abi3-manylinux_2_31_x86_64.whl")
+sha256sums_x86_64=('b4d03d2bd7c59e3495a9630910c44bf2c1ecbed3c5c263f7e6c99f407ed33bdd')
 
-source_aarch64=("openviking-0.5.8-cp310-abi3-manylinux_2_31_aarch64.whl::https://files.pythonhosted.org/packages/3a/33/79722d6fd1c33bc444a3de52ed8de4e8614d44032df8d2c460d286a11fd2/openviking-0.5.8-cp310-abi3-manylinux_2_31_aarch64.whl")
-sha256sums_aarch64=('575934e7feb76dfc38bfeaf89d9dc547c46ee7f0401a17b2409e8a31961b4dd3')
+source_aarch64=("openviking-0.5.9-cp310-abi3-manylinux_2_31_aarch64.whl::https://files.pythonhosted.org/packages/a3/3f/aa798f8a2dfe8fedd44a8e9d8961b080fb915532fe15f62c8323f240445f/openviking-0.5.9-cp310-abi3-manylinux_2_31_aarch64.whl")
+sha256sums_aarch64=('6b13baafca2bf9316e24964c2f61d1f5ed1757b591891bcc9a900d5c20923b41')
 
 build() {
     python -m venv --clear "$srcdir/venv"
