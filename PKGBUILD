@@ -3,7 +3,7 @@
 
 _pkgname="eqonomize"
 pkgname="$_pkgname"
-pkgver=1.5.13
+pkgver=1.5.14
 pkgrel=1
 pkgdesc="Efficient and easy accounting for the small household economy"
 url="https://github.com/Eqonomize/Eqonomize"
@@ -19,7 +19,7 @@ depends=(
 _pkgsrc="$pkgname-$pkgver"
 _pkgext="tar.gz"
 source=("$_pkgsrc.$_pkgext"::"$url/releases/download/v$pkgver/$_pkgsrc.$_pkgext")
-sha256sums=('a09c94db58bd938caaffc06a1e83dadcaa98777840461ee843605eaa6ce971fb')
+sha256sums=('3472ae366828481397ba09d3ee6294742c34196f91514b61b6ebd7bba3ac7139')
 
 build() {
   cd "$_pkgsrc"
