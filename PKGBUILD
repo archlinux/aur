@@ -1,7 +1,7 @@
 # Maintainer: AkitaOnRails <boss@akitaonrails.com>
 
 pkgname=ai-usagebar
-pkgver=1.58.0
+pkgver=1.59.0
 pkgrel=1
 pkgdesc="Omarchy/Waybar widgets + TUI for tracking multi-provider AI plan usage"
 arch=('x86_64' 'aarch64')
@@ -28,7 +28,7 @@ options=('!lto' '!debug')
 # Pacman should auto-remove the binary variant when switching to source.
 conflicts=('ai-usagebar-bin')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('102e6c4afdcc349b640813cc9d6211fafa9f24599b3c81abf36df5a501832391')
+sha256sums=('bc09060058ce3b39c5684fdc40cd712da9879e14fec2176999eae173fd6dca18')
 
 prepare() {
     cd "$pkgname-$pkgver"
