@@ -1,3 +1,10 @@
+# System-wide instance running as the dedicated "unsloth" system user. It has
+# no access to any /home directory unless granted (ACLs or a shared group).
+# To run Studio as yourself, with full access to your own home, enable the
+# per-user unit instead:
+#   systemctl --user enable --now unsloth-studio
+# Enable only one of the two instances; both default to 127.0.0.1:8888.
+
 [Unit]
 Description=Unsloth Studio (AUR source build, ROCm python stack)
 Documentation=https://github.com/unslothai/unsloth/tree/main/studio
@@ -17,9 +24,11 @@ TimeoutStopSec=120
 SyslogIdentifier=unsloth-studio
 NoNewPrivileges=true
 PrivateTmp=true
-# Studio must read model files under users' home directories; do not use
-# ProtectHome. Only the AUR packages own the runtime; update checks are
-# disabled in EnvironmentFile so nothing can self-update or overwrite files.
+# ProtectSystem=full leaves /home untouched; what the service account can
+# actually read is still governed by Unix permissions. Do not add
+# ProtectHome= (it would hide /home from the service entirely). Only the AUR
+# packages own the runtime; update checks are disabled in EnvironmentFile so
+# nothing can self-update or overwrite files.
 ProtectSystem=full
 
 [Install]

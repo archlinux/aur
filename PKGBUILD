@@ -13,6 +13,8 @@
 #
 # This package owns a dedicated system user (unsloth, /var/lib/unsloth) and a
 # system-level unit; it never reads or modifies a legacy ~/.unsloth install.
+# An alternative per-user unit (~/.local/share/unsloth, full access to the
+# user's own home) is shipped alongside; enable one instance or the other.
 
 pkgname=unsloth-rocm-git
 # Keep the version string monotonic with the AUR history (the previous
@@ -20,7 +22,7 @@ pkgname=unsloth-rocm-git
 # bare 2026.12.8 as LOWER, so a plain switch would be rejected as a downgrade.
 pkgver=2026.12.8.r19258.g885697a
 _wheelver=2026.12.8
-pkgrel=3
+pkgrel=4
 pkgdesc='2x faster LLM fine-tuning + Studio web UI (Unsloth full stack, ROCm python stack)'
 arch=('any')
 url='https://github.com/unslothai/unsloth'
@@ -106,12 +108,14 @@ backup=('etc/unsloth-studio/env')
 source=(
   "unsloth-$_wheelver-py3-none-any.whl::https://files.pythonhosted.org/packages/ce/9d/c713843711464f13af982df753fa76a35e16f3c310b3dbb0585f53702cd4/unsloth-2026.12.8-py3-none-any.whl"
   'unsloth-studio.service'
+  'unsloth-studio.user.service'
   'unsloth-studio.sysusers'
   'unsloth-studio.tmpfiles'
   'unsloth-studio.env'
 )
 sha256sums=('a9e7a80ecd17e90074736fe523ec558260be43bcb8c99e2ee1b9d7626d6b964c'
-            '1425ddbf8ce4b2b2174f6d4a475654467e31934bea45b8adc2087538ad6471e9'
+            '9ff5f9e0dedacc90ebacfa2aec1125416ef57c7832c233358d417e46f58d0155'
+            '6f21621a80cb537c992d4660ddc641684015caccfd73180165c0dbf06f66db75'
             'd7461d6db19c6cb0535b1288c7264957fe30a56b94819d25298cdefc0bc80c29'
             '3de8daca202c82a984ebe7195ee811de20b5c346015b8badc4afbfd0fd6e9fbe'
             'ae19ec36df06497e1ce2ad4f4d7008e76278889e0f2db7984a8d5754617cecc5')
@@ -141,6 +145,10 @@ PY
     "$pkgdir/usr/lib/tmpfiles.d/unsloth-studio.conf"
   install -Dm644 "$srcdir/unsloth-studio.service" \
     "$pkgdir/usr/lib/systemd/system/unsloth-studio.service"
+  # Same unit name in the user scope so users choose isolation vs. their own
+  # home by enabling the system or the user instance.
+  install -Dm644 "$srcdir/unsloth-studio.user.service" \
+    "$pkgdir/usr/lib/systemd/user/unsloth-studio.service"
   install -Dm644 "$srcdir/unsloth-studio.env" \
     "$pkgdir/etc/unsloth-studio/env"
 }

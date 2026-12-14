@@ -1,0 +1,56 @@
+# Per-user instance of Unsloth Studio.
+#
+# Unlike the system-wide unsloth-studio.service (dedicated "unsloth" account,
+# isolated from every home directory), this unit runs as the invoking user and
+# therefore has exactly the user's own file access -- models under $HOME work
+# without any ACLs. Pick one of the two instances; both default to
+# 127.0.0.1:8888.
+#
+# Enable with:
+#   systemctl --user enable --now unsloth-studio
+# Start at boot without a login session:
+#   loginctl enable-linger "$USER"
+# Override the port (or anything else) in ~/.config/unsloth-studio/env, e.g.
+#   UNSLOTH_STUDIO_PORT=8889
+
+[Unit]
+Description=Unsloth Studio (per-user instance, AUR source build, ROCm python stack)
+Documentation=https://github.com/unslothai/unsloth/tree/main/studio
+
+[Service]
+Type=simple
+# Prefix '-' so the very first start works before ExecStartPre creates the
+# directory; from then on ExecStart runs inside it.
+WorkingDirectory=-%h/.local/share/unsloth/studio
+
+# Component paths point at the AUR packages under /usr/lib/unsloth; setting
+# these makes Studio treat the runtimes as unmanaged and never overwrite them.
+Environment=UNSLOTH_LLAMA_CPP_PATH=/usr/lib/unsloth/llama.cpp
+Environment=UNSLOTH_WHISPER_CPP_PATH=/usr/lib/unsloth/whisper.cpp
+Environment=UNSLOTH_AUDIO_CPP_PATH=/usr/lib/unsloth/audio.cpp
+Environment=UNSLOTH_HOME=%h/.local/share/unsloth
+Environment=UNSLOTH_STUDIO_HOME=%h/.local/share/unsloth/studio
+Environment=UNSLOTH_DISABLE_UPDATE_CHECK=1
+Environment=UNSLOTH_SKIP_AUDIO_CPP_INSTALL=1
+Environment=UNSLOTH_SKIP_WHISPER_INSTALL=1
+Environment=UNSLOTH_SKIP_NODE_INSTALL=1
+Environment=UNSLOTH_STUDIO_PORT=8888
+# Optional per-user overrides; only readable by the user. Keep any Studio
+# token stored here at mode 0600.
+EnvironmentFile=-%h/.config/unsloth-studio/env
+
+# Same trick as the system tmpfiles rule: make the system-wheel CLI treat the
+# pacman-installed wheel as the active Studio runtime (no pip venv).
+ExecStartPre=/usr/bin/mkdir -p %h/.local/share/unsloth/studio
+ExecStartPre=/usr/bin/ln -sfn /usr %h/.local/share/unsloth/studio/unsloth_studio
+
+ExecStart=/usr/bin/unsloth studio --port ${UNSLOTH_STUDIO_PORT} --host 127.0.0.1
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=120
+SyslogIdentifier=unsloth-studio
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target
