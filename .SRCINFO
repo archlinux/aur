@@ -1,6 +1,6 @@
 pkgbase = mod_auth_openidc
 	pkgdesc = OpenID Connect Relying Party implementation for Apache 2.x
-	pkgver = 2.4.20.5
+	pkgver = 2.4.20.6
 	pkgrel = 1
 	url = https://www.mod-auth-openidc.org
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = mod_auth_openidc
 	depends = curl
 	depends = openssl
 	depends = pcre2
-	source = https://github.com/OpenIDC/mod_auth_openidc//releases/download/v2.4.20.5/mod_auth_openidc-2.4.20.5.tar.gz
-	sha256sums = 7b102a9c71aab9738c8156f3af0fb22c52f3e4c5aff6508276dc15d38b00f1ba
+	source = https://github.com/OpenIDC/mod_auth_openidc//releases/download/v2.4.20.6/mod_auth_openidc-2.4.20.6.tar.gz
+	sha256sums = e5d61bec05d6a2a598991160788fac0ebad4c643c1183cbc2ff379621b3a1b90
 
 pkgname = mod_auth_openidc

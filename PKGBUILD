@@ -2,7 +2,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=mod_auth_openidc
-pkgver=2.4.20.5
+pkgver=2.4.20.6
 pkgrel=1
 pkgdesc='OpenID Connect Relying Party implementation for Apache 2.x'
 arch=(x86_64)
@@ -18,7 +18,7 @@ makedepends=(apache
              jansson)
 _archive="$pkgname-$pkgver"
 source=("$_url/releases/download/v$pkgver/$_archive.tar.gz")
-sha256sums=('7b102a9c71aab9738c8156f3af0fb22c52f3e4c5aff6508276dc15d38b00f1ba')
+sha256sums=('e5d61bec05d6a2a598991160788fac0ebad4c643c1183cbc2ff379621b3a1b90')
 
 build() {
 	cd "$_archive"
