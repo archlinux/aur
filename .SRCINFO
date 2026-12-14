@@ -1,6 +1,6 @@
 pkgbase = bcsv-bin
 	pkgdesc = CSV and TSV tool to count, select, filter and rewrite tables, in safe Blood
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://blood-lang.org/bcsv
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = bcsv-bin
 	conflicts = bcsv
 	options = !debug
 	options = !strip
-	source_x86_64 = bcsv-0.1.1-linux-x64-baseline.tar.gz::https://anoma.ly/release/bcsv/files/e84abfaa72b5d73bc4173fea1522be4a33637922115ea1810eb2e815ad8761ea/bcsv-0.1.1-linux-x64-baseline.tar.gz
-	sha256sums_x86_64 = e84abfaa72b5d73bc4173fea1522be4a33637922115ea1810eb2e815ad8761ea
-	source_aarch64 = bcsv-0.1.1-linux-arm64.tar.gz::https://anoma.ly/release/bcsv/files/a2bb1ecb4a910eba3aee3a8e1d8c0a21762e73cb9f7dad6c9c6587a67c4e9a24/bcsv-0.1.1-linux-arm64.tar.gz
-	sha256sums_aarch64 = a2bb1ecb4a910eba3aee3a8e1d8c0a21762e73cb9f7dad6c9c6587a67c4e9a24
+	source_x86_64 = bcsv-0.1.2-linux-x64-baseline.tar.gz::https://anoma.ly/release/bcsv/files/132eae8e94d100da25589763b5206d032232aa5812e6f6eebb977f1bf505bc2f/bcsv-0.1.2-linux-x64-baseline.tar.gz
+	sha256sums_x86_64 = 132eae8e94d100da25589763b5206d032232aa5812e6f6eebb977f1bf505bc2f
+	source_aarch64 = bcsv-0.1.2-linux-arm64.tar.gz::https://anoma.ly/release/bcsv/files/e2492001ffbc171673a618ec1a80ba1472044fe8fb11792022c673c29cda09aa/bcsv-0.1.2-linux-arm64.tar.gz
+	sha256sums_aarch64 = e2492001ffbc171673a618ec1a80ba1472044fe8fb11792022c673c29cda09aa
 
 pkgname = bcsv-bin
