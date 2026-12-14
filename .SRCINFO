@@ -1,7 +1,7 @@
 pkgbase = firmware-manager
 	pkgdesc = Generic framework and GTK UI for firmware updates from system76-firmware and fwupd
 	pkgver = 0.1.5+15+ga45bdc7
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/pop-os/firmware-manager
 	install = firmware-manager.install
 	arch = x86_64
