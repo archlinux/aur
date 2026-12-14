@@ -1,0 +1,126 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index 31e5bc7..3efd711 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -17,7 +17,7 @@ dependencies = [
+     "tomli~=2.0.1; python_version < '3.11'",
+     "pathspec==0.11.2",
+     "importlib-metadata==6.8.0",
+-    "pygls==1.3.1",
++    "pygls>=1.3.1,<3",
+     "voluptuous==0.15.2",
+ ]
+ 
+diff --git a/src/tclint/cli/tclsp.py b/src/tclint/cli/tclsp.py
+index 3bac696..8bd3e68 100644
+--- a/src/tclint/cli/tclsp.py
++++ b/src/tclint/cli/tclsp.py
+@@ -3,10 +3,17 @@ import dataclasses
+ import logging
+ import uuid
+ from pathlib import Path
+-from typing import Optional
++from typing import TYPE_CHECKING, Optional
+ 
+ from lsprotocol import types as lsp
+-from pygls.server import LanguageServer
++
++if TYPE_CHECKING:
++    from pygls.lsp.server import LanguageServer  # type: ignore
++else:
++    try:
++        from pygls.lsp.server import LanguageServer
++    except ImportError:
++        from pygls.server import LanguageServer
+ from pygls.uris import to_fs_path
+ from pygls.workspace import TextDocument
+ 
+@@ -108,6 +115,34 @@ class TclspServer(LanguageServer):
+ 
+         self.plugin_manager = PluginManager()
+ 
++    def _show_message(
++        self, message: str, kind: lsp.MessageType = lsp.MessageType.Info
++    ) -> None:
++        """Show a message using whichever pygls API is available."""
++        show_message = getattr(super(), "show_message", None)
++        if show_message is not None:
++            show_message(message, kind)
++        else:
++            getattr(self, "window_show_message")(
++                lsp.ShowMessageParams(type=kind, message=message)
++            )
++
++    def _refresh_diagnostics(self) -> None:
++        """Ask the client to refresh diagnostics across pygls versions."""
++        refresh = getattr(self, "workspace_diagnostic_refresh", None)
++        if refresh is not None:
++            refresh(None)
++        else:
++            getattr(self, "lsp").send_request(lsp.WORKSPACE_DIAGNOSTIC_REFRESH, None)
++
++    def _register_capability(self, params: lsp.RegistrationParams) -> None:
++        """Register a client capability across pygls versions."""
++        register = getattr(self, "client_register_capability", None)
++        if register is not None:
++            register(params)
++        else:
++            getattr(self, "register_capability")(params)
++
+     def get_roots(self) -> list[Path]:
+         """Returns root folders currently open in the workspace."""
+         roots = []
+@@ -150,7 +185,9 @@ class TclspServer(LanguageServer):
+ 
+     def show_config_error(self, msg: str, path: Path):
+         if path not in self.invalid_configs:
+-            self.show_message(f"Error loading config file: {msg}")
++            self._show_message(
++                f"Error loading config file: {msg}", lsp.MessageType.Error
++            )
+         self.invalid_configs.add(path)
+ 
+     def load_config(self, path: Path, root: Path) -> Optional[Config]:
+@@ -365,7 +402,7 @@ def change_watched_files(ls: TclspServer, params: lsp.DidChangeWatchedFilesParam
+     ls.invalid_configs = set()
+ 
+     if ls.client_supports_refresh:
+-        ls.lsp.send_request(lsp.WORKSPACE_DIAGNOSTIC_REFRESH, None)
++        ls._refresh_diagnostics()
+ 
+ 
+ @server.feature(lsp.TEXT_DOCUMENT_FORMATTING)
+@@ -429,8 +466,9 @@ def initialize(ls: TclspServer, params: lsp.InitializeParams) -> None:
+     if globalSettings.get("configPath"):
+         path = Path(globalSettings["configPath"]).expanduser()
+         if not path.is_absolute():
+-            ls.show_message(
+-                f"Warning: expected global config path to be absolute, got {path}"
++            ls._show_message(
++                f"Warning: expected global config path to be absolute, got {path}",
++                lsp.MessageType.Warning,
+             )
+         else:
+             ls.global_settings.config_file = path
+@@ -482,7 +520,7 @@ def init(ls: TclspServer, params: lsp.InitializeParams):
+                     lsp.FileSystemWatcher(glob_pattern=str(settings.config_file))
+                 )
+ 
+-        ls.register_capability(
++        ls._register_capability(
+             lsp.RegistrationParams(
+                 registrations=[
+                     lsp.Registration(
+diff --git a/tests/test_tclsp.py b/tests/test_tclsp.py
+index e8a3b6f..39d5960 100644
+--- a/tests/test_tclsp.py
++++ b/tests/test_tclsp.py
+@@ -255,7 +255,7 @@ async def test_config(client: pytest_lsp.LanguageClient, tmp_path_factory):
+             text_document=lsp.TextDocumentIdentifier(uri=doc_foo.as_uri())
+         )
+     )
+-    assert results.items == []
++    assert list(results.items) == []
+ 
+ 
+ @pytest.mark.asyncio
