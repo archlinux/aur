@@ -55,7 +55,7 @@ build() {
       -DLLAMA_BUILD_UI=ON \
       -DLLAMA_USE_SYSTEM_GGML=OFF \
       -DGGML_VULKAN=ON
-  cmake --build build --config release
+  cmake --build build -j --config release
 }
 
 package() {
