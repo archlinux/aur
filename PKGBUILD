@@ -1,6 +1,6 @@
 # Maintainer: kay-ws <a3.works@gmail.com>
 pkgname=bcon
-pkgver=1.7.1
+pkgver=1.8.0
 pkgrel=1
 pkgdesc="GPU-accelerated terminal emulator for Linux console (DRM/KMS)"
 arch=('x86_64')
@@ -45,12 +45,15 @@ optdepends=(
 
 source=("bcon-${pkgver}.tar.gz::https://github.com/sanohiro/bcon/archive/refs/tags/v${pkgver}.tar.gz"
         "bcon-default.toml")
-sha256sums=('171db75a81cd509845c2dca5a83e3c06a33c3febedaaae43cc9b7e20f79326c1'
-            'af5168650c5ce8736308a6f5320519ddff676213aaa3c14f323eb14ceb14f538')
+sha256sums=('17eb3d3874e55dfc33dc62684f9725d2b2080a5c20c2892457619833c2770eed'
+            'e05594c561608f55f8bb2df1cdbdbd28b30a3e016f7f811f9881f9f3888a80e0')
 
 prepare() {
     cd "$srcdir/bcon-$pkgver"
-    sed -i 's|/usr/local/bin/|/usr/bin/|g' bcon.desktop bcon@.service
+    # bcon-session also named /usr/local/bin/bcon up to 1.7.1 (upstream
+    # switched to a sibling path in 1.8.0); keep it in the list so a
+    # regression cannot ship a broken desktop session again.
+    sed -i 's|/usr/local/bin/|/usr/bin/|g' bcon-session bcon.desktop bcon@.service
 }
 
 build() {
