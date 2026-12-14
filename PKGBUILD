@@ -45,6 +45,10 @@ prepare() {
 
 build() {
   cd "$pkgname"
+  # With libcrypto-awslc installed, aws-lc-sys links the system library, whose
+  # symbols lack the aws_lc_ prefix rustls calls, and the link fails. Build
+  # the bundled copy.
+  export AWS_LC_SYS_USE_SYSTEM=0
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   cargo build --frozen --release \
