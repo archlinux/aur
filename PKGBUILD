@@ -2,7 +2,7 @@
 
 pkgname=hermes-one-bin
 _pkgname=hermes-desktop
-pkgver=0.7.9
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Hermes One — native desktop app for installing, configuring, and chatting with Hermes Agent"
 arch=('x86_64')
@@ -27,7 +27,7 @@ source=(
   "$_pkgname-$pkgver.deb::https://github.com/fathah/hermes-desktop/releases/download/v$pkgver/hermes-desktop_${pkgver}_amd64.deb"
   "LICENSE::https://raw.githubusercontent.com/fathah/hermes-desktop/main/LICENSE"
 )
-sha256sums=('1a702516082ac3751d3ed61ead7d9fc3c8cf3f65a0753434bc0acea3c291ae21'
+sha256sums=('dd7c6b59c73c6c503a69df22a39fdc967905d79cf0d5a250fa64ca3359fa280e'
             '85d12b0f8894e7095f904a9a89fcfaea1b0d037cbfb4a12aba81daa87bcdbcd4')
 noextract=("$_pkgname-$pkgver.deb")
 
