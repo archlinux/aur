@@ -2,7 +2,7 @@
 
 pkgname=safe-c-bin
 _pkgname=safe-c
-pkgver=0.5.13
+pkgver=0.5.14
 pkgrel=1
 pkgdesc='C and C++ with compile-time memory safety checks (safecc, safec++), prebuilt binary'
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source=("LICENSE-$pkgver.TXT::https://raw.githubusercontent.com/safe-c-project/s
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$_url/safe-c-linux-x86_64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$_url/safe-c-linux-arm64.tar.gz")
 sha256sums=('8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee')
-sha256sums_x86_64=('efe5faba205fc9523499d77c681c3da8b360d9a719b0183fe1d91cb705af5100')
-sha256sums_aarch64=('bf8efc50c40fc33979f4df706d3f2f4d7daf98e2f3f9ab96ab24b1e56d569109')
+sha256sums_x86_64=('4316563378b886b3d79b9c1221a2b65a5d696c4036fae5ef8c66e410e600fd28')
+sha256sums_aarch64=('e8fdb6da415630f279d2a291490c078756cafcc70fe78bff4e3bcd7af5dcfe42')
 
 package() {
   # The release is relocatable: the wrappers and clang locate their headers
