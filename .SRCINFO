@@ -1,5 +1,5 @@
 pkgbase = evox
-	pkgdesc = EvoMap EvoX self-evolving swarm coding agent (beta channel)
+	pkgdesc = EvoMap EvoX self-evolving swarm AI agent (beta channel)
 	pkgver = 1.1.0.beta.21
 	pkgrel = 3
 	url = https://evomap.ai/zh/evox/beta
