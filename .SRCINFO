@@ -1,6 +1,6 @@
 pkgbase = dfdu-bin
 	pkgdesc = Disk usage browser for the terminal
-	pkgver = 0.6.1
+	pkgver = 0.6.2
 	pkgrel = 1
 	url = https://github.com/jordond/dfdu
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = dfdu-bin
 	conflicts = dfdu
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/jordond/dfdu/releases/download/v0.6.1/dfdu-x86_64-unknown-linux-musl.tar.xz
-	sha256sums_x86_64 = 7ceb1fc1bca8d47adbd2c70d59a40722b5542d861dda3017e733caa25016f0b3
-	source_aarch64 = https://github.com/jordond/dfdu/releases/download/v0.6.1/dfdu-aarch64-unknown-linux-musl.tar.xz
-	sha256sums_aarch64 = aacb0f998fffc53e12770aa3c4527b6e58ac767ae34f384ae44edebbe6fc1369
+	source_x86_64 = dfdu-bin-0.6.2-x86_64.tar.xz::https://github.com/jordond/dfdu/releases/download/v0.6.2/dfdu-x86_64-unknown-linux-musl.tar.xz
+	sha256sums_x86_64 = 2386663c02e5efd60d53f354a9d4bc3b3823cb8af345f3ed73e008e9d10f5953
+	source_aarch64 = dfdu-bin-0.6.2-aarch64.tar.xz::https://github.com/jordond/dfdu/releases/download/v0.6.2/dfdu-aarch64-unknown-linux-musl.tar.xz
+	sha256sums_aarch64 = 30d15b871ff5d9d6f4ced08c016f950e18f6e518b82051e97a704c63b24eb3b2
 
 pkgname = dfdu-bin
