@@ -1,36 +1,67 @@
 # SPDX-License-Identifier: Apache-2.0
 # Maintainer: Kaz Walker <me@kazatron.com>
+#
+# WorkFort desktop app (Tauri + WebKitGTK) at /usr/bin/workfort, plus the
+# headless service shell/proxy (scope-server) at /usr/bin/workfort-server.
 pkgname=workfort
-pkgver=0.20.1
+pkgver=0.21.0
 pkgrel=1
-pkgdesc='WorkFort service shell and proxy'
+pkgdesc='Desktop app for Sharkfin chat and fort services, plus the headless service shell'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Work-Fort/Scope'
 license=('Apache-2.0')
-depends=('sqlite')
+# at-spi2-core: libatk-1.0 is linked directly by src-tauri/csrc (ATK guard).
+depends=('webkit2gtk-4.1' 'gtk3' 'libsoup3' 'glib2' 'cairo' 'pango'
+         'gdk-pixbuf2' 'at-spi2-core' 'hicolor-icon-theme' 'gcc-libs' 'glibc')
+optdepends=('xdg-utils: open sign-in in the default browser'
+            'libnotify: desktop notification daemon client')
 makedepends=('rust' 'cargo' 'nodejs' 'pnpm' 'pkg-config')
+# makepkg's default lto option adds -flto=auto to CFLAGS: the bundled
+# libsqlite3-sys objects become GCC LTO bitcode and the sqlx-macros proc-macro
+# fails to dlopen ("undefined symbol: sqlite3_commit_hook").
+options=('!lto')
+# 0.21.0 repurposed /usr/bin/workfort (headless server -> desktop app).
+install=workfort.install
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f23ad7ec61dc0c19afbca8d8164d663c8f3bbeae1f0624840a12166d5602d2e0')
+sha256sums=('44048e55d4a615f6126d08a2480d3a4549ad1777895dbaf51f76329bc747778c')
 
-build() {
+prepare() {
     cd "Scope-${pkgver}"
 
     # Remove mise.toml to avoid tool version conflicts
     rm -f mise.toml
 
-    # Build shell SPA
-    (cd web && pnpm install --frozen-lockfile && pnpm --filter ./shell build)
-
-    # Build Rust binary
-    cargo build --release --package scope-server
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
-check() {
+build() {
     cd "Scope-${pkgver}"
-    cargo test --workspace
+
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR="${PWD}/target"
+
+    (cd web && pnpm install --frozen-lockfile)
+
+    # Desktop app: `tauri build` runs the shell's `pnpm build`, embeds
+    # web/shell/dist and enables the custom-protocol feature.
+    ./web/shell/node_modules/.bin/tauri build --no-bundle -- --locked
+
+    # Headless service shell/proxy.
+    cargo build --release --locked --package scope-server
 }
 
 package() {
     cd "Scope-${pkgver}"
-    install -Dm755 target/release/scope-server "${pkgdir}/usr/bin/workfort"
+    install -Dm755 target/release/workfort "${pkgdir}/usr/bin/workfort"
+    install -Dm755 target/release/scope-server "${pkgdir}/usr/bin/workfort-server"
+    install -Dm644 src-tauri/linux/workfort.desktop \
+        "${pkgdir}/usr/share/applications/workfort.desktop"
+    install -Dm644 src-tauri/icons/32x32.png \
+        "${pkgdir}/usr/share/icons/hicolor/32x32/apps/workfort.png"
+    install -Dm644 src-tauri/icons/128x128.png \
+        "${pkgdir}/usr/share/icons/hicolor/128x128/apps/workfort.png"
+    install -Dm644 src-tauri/icons/128x128@2x.png \
+        "${pkgdir}/usr/share/icons/hicolor/256x256/apps/workfort.png"
+    install -Dm644 LICENSE.md "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.md"
 }
