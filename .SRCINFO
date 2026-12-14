@@ -1,7 +1,7 @@
 pkgbase = ttf-sarasa-gothic-weights-mod
 	pkgdesc = Sarasa Gothic Unhinted TTC with weights shifted up (SemiBold as Regular)
 	pkgver = 1.0.44
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/be5invis/Sarasa-Gothic
 	arch = any
 	license = OFL-1.1
