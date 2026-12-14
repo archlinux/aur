@@ -4,8 +4,8 @@
 # https://github.com/juadde/money_converter, and published by its Promote
 # workflow at each production release: change the template there.
 pkgname=money-converter-bin
-pkgver=2.1.0
-pkgrel=127
+pkgver=2.2.1
+pkgrel=151
 pkgdesc='Currency converter with the ECB reference rates, even offline'
 arch=('x86_64')
 url='https://juadde.github.io/money_converter/'
@@ -14,22 +14,22 @@ depends=('gtk3')
 provides=('money-converter')
 conflicts=('money-converter')
 options=('!strip' '!debug')
-_raw='https://raw.githubusercontent.com/juadde/money_converter/2d53d11279edef61a5cd3b792bdabf8f59e31fc3'
-source=("money-converter-linux-x64-127.tar.gz::https://github.com/juadde/money_converter/releases/download/v2.1.0-127/money-converter-linux-x64.tar.gz"
-        "money-converter-2d53d11279edef61a5cd3b792bdabf8f59e31fc3.desktop::${_raw}/linux/packaging/money-converter.desktop"
-        "money-converter-2d53d11279edef61a5cd3b792bdabf8f59e31fc3.png::${_raw}/snap/gui/icon.png"
-        "LICENSE-2d53d11279edef61a5cd3b792bdabf8f59e31fc3::${_raw}/LICENSE")
-noextract=("money-converter-linux-x64-127.tar.gz")
-sha256sums=('477861212763530fd920f6c9b79d97671bc8c984d13856d54a19d9af87b63764'
+_raw='https://raw.githubusercontent.com/juadde/money_converter/1248c94cd1aad732d9b74e2c39c669ddb17d1c3c'
+source=("money-converter-linux-x64-151.tar.gz::https://github.com/juadde/money_converter/releases/download/v2.2.1-151/money-converter-linux-x64.tar.gz"
+        "money-converter-1248c94cd1aad732d9b74e2c39c669ddb17d1c3c.desktop::${_raw}/linux/packaging/money-converter.desktop"
+        "money-converter-1248c94cd1aad732d9b74e2c39c669ddb17d1c3c.png::${_raw}/snap/gui/icon.png"
+        "LICENSE-1248c94cd1aad732d9b74e2c39c669ddb17d1c3c::${_raw}/LICENSE")
+noextract=("money-converter-linux-x64-151.tar.gz")
+sha256sums=('c1ccc9477fbf9a7adb53ebebdd411554324ac1c2125e13b4026d37e0eac27d70'
             'bc3562ceb81552c936afc6bc9db1043058459be10dafa985292a3988d2f3e76b'
             '643dce2dddfda74ffb06caea90fd9f13ef32eb6aa09bf4e8f68ad661e7e0eefc'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 package() {
   install -d "$pkgdir/usr/lib/money-converter" "$pkgdir/usr/bin"
-  tar -xzf "money-converter-linux-x64-127.tar.gz" -C "$pkgdir/usr/lib/money-converter"
+  tar -xzf "money-converter-linux-x64-151.tar.gz" -C "$pkgdir/usr/lib/money-converter"
   ln -s /usr/lib/money-converter/moneyconverter "$pkgdir/usr/bin/money-converter"
-  install -Dm644 "money-converter-2d53d11279edef61a5cd3b792bdabf8f59e31fc3.desktop" "$pkgdir/usr/share/applications/money-converter.desktop"
-  install -Dm644 "money-converter-2d53d11279edef61a5cd3b792bdabf8f59e31fc3.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/money-converter.png"
-  install -Dm644 "LICENSE-2d53d11279edef61a5cd3b792bdabf8f59e31fc3" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "money-converter-1248c94cd1aad732d9b74e2c39c669ddb17d1c3c.desktop" "$pkgdir/usr/share/applications/money-converter.desktop"
+  install -Dm644 "money-converter-1248c94cd1aad732d9b74e2c39c669ddb17d1c3c.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/money-converter.png"
+  install -Dm644 "LICENSE-1248c94cd1aad732d9b74e2c39c669ddb17d1c3c" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
