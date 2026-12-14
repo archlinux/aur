@@ -6,7 +6,7 @@
 # pkgver and sha256sums below are rewritten for each release.
 
 pkgname=resinview-bin
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc="Prepare and check resin (MSLA) prints: orient, support, hollow and slice STL to .pm7, analyse sliced files"
 arch=('x86_64')
@@ -19,7 +19,7 @@ provides=('resinview')
 conflicts=('resinview')
 options=('!strip' '!debug')
 source=("https://resinview.spectronet.org/downloads/v${pkgver}/resinview-v${pkgver}-linux-amd64.tar.gz")
-sha256sums=('b3201f9b785732fdb6bd43cac6eae680aa07ab8db04e23f63c87a7db14470c02')
+sha256sums=('ef27c607c2ab67aa7559b95c9c85b99238b1bea75c887904117385e04cc07b68')
 
 package() {
   cd "resinview-v${pkgver}-linux-amd64"
