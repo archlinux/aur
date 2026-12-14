@@ -34,10 +34,12 @@ pkgver() {
   fi
 }
 
-# Zig builds for the exact CPU by default; build for this machine's x86-64 level instead, at
-# most v3, so the package still runs after a move to another machine of that level.
+# Zig builds for the exact CPU by default; build for the highest x86-64 level glibc's loader
+# says this machine supports instead (override with OMASTATION_CPU).
 _cpu_level() {
-  case $(/usr/lib/ld-linux-x86-64.so.2 --help 2>/dev/null) in
+  [ -n "${OMASTATION_CPU:-}" ] && { echo "$OMASTATION_CPU"; return; }
+  case $(LC_ALL=C /usr/lib/ld-linux-x86-64.so.2 --help 2>/dev/null) in
+    *"x86-64-v4 (supported"*) echo x86_64_v4 ;;
     *"x86-64-v3 (supported"*) echo x86_64_v3 ;;
     *"x86-64-v2 (supported"*) echo x86_64_v2 ;;
     *) echo x86_64 ;;
