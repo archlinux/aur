@@ -1,6 +1,6 @@
 pkgbase = evtx
 	pkgdesc = Cross-platform parser for Windows XML EventLog Format
-	pkgver = 0.15.1
+	pkgver = 0.17.0
 	pkgrel = 1
 	url = https://github.com/omerbenamram/evtx
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = evtx
 	depends = glibc
 	depends = libgcc
 	options = !debug
-	source = evtx-0.15.1.tar.gz::https://github.com/omerbenamram/evtx/archive/v0.15.1.tar.gz
-	sha256sums = 0b62f517a580f6afe30e9c6ad543e0e9d2763e47fc5d724a508526aa49e8c840
+	source = evtx-0.17.0.tar.gz::https://github.com/omerbenamram/evtx/archive/v0.17.0.tar.gz
+	sha256sums = 5773f6a1a06e4ac196c1ff08fa2d812d4e0c998519dc01fd557885b283949bec
 
 pkgname = evtx
