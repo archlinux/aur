@@ -1,8 +1,8 @@
 pkgbase = tomboy-ng-bin
 	pkgdesc = A complete rewriting of the Tomboy note taking app. QT6 version
-	pkgver = 0.42
+	pkgver = 0.43
 	pkgrel = 1
-	url = https://wiki.gnome.org/Apps/Tomboy
+	url = https://wiki.gnome.org/Apps(2f)Tomboy(2f)tomboy(2d)ng.html
 	arch = x86_64
 	license = MIT
 	depends = qt6pas
@@ -12,7 +12,7 @@ pkgbase = tomboy-ng-bin
 	provides = tomboy-ng
 	conflicts = tomboy-ng
 	replaces = tomboy-ng
-	source = https://github.com/tomboy-notes/tomboy-ng/releases/download/v0.42/tomboy-ng-0.42-1-Qt6-x86_64.pkg.tar.zst
-	sha256sums = 967b72b31687cab7af758f25379756c60d3e0a8cdb32c1d7edbe4a1d1beda16f
+	source = https://github.com/tomboy-notes/tomboy-ng/releases/download/v0.43/tomboy-ng-0.43-1-Qt6-x86_64.pkg.tar.zst
+	sha256sums = c49d8d3347b17828165cdbfcd37d64ed4ea29434dc98fef462bbca93986a8775
 
 pkgname = tomboy-ng-bin
