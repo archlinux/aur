@@ -3,7 +3,7 @@
 # https://github.com/AlvaroParker/ardia-bin, not to the Ardia project.
 
 pkgname=unofficial-ardia-bin
-pkgver=0.2.50
+pkgver=0.2.51
 pkgrel=1
 pkgdesc="Chromium-based browser with a tab sidebar (unofficial package of the official binaries)"
 arch=('x86_64')
@@ -13,9 +13,13 @@ depends=(
   'alsa-lib'
   'at-spi2-core'
   'bash'
+  'bubblewrap'
   'cairo'
+  'curl'
   'dbus'
   'expat'
+  'fontconfig'
+  'freetype2'
   'glib2'
   'glibc'
   'gtk3'
@@ -29,14 +33,19 @@ depends=(
   'libxext'
   'libxfixes'
   'libxkbcommon'
+  'libxkbcommon-x11'
   'libxrandr'
   'mesa'
   'nspr'
   'nss'
+  'openssl'
+  'openssl-3'
   'pango'
   'polkit'
   'systemd-libs'
   'ttf-liberation'
+  'vulkan-icd-loader'
+  'wayland'
   'xdg-utils'
 )
 optdepends=(
@@ -56,10 +65,11 @@ provides=("ardia=$pkgver")
 conflicts=('ardia' 'ardia-bin')
 options=('!strip' '!debug')
 source=("https://github.com/ardia-browser/ardia/releases/download/v$pkgver/Ardia-$pkgver-linux-x64.tar.xz")
-sha256sums=('e44244d15dbcb0beba9e4b56c7612964c7abb131c8bfc85cdbe624250ba2f283')
+sha256sums=('fa6aefa51ff6bab3ed9955c96435d95367622e8c0c9746675f9e15fbf7658a48')
 
 package() {
   ardia/install.sh --prefix /usr --destdir "$pkgdir"
+  printf '%s\n' pacman > "$pkgdir/usr/lib/ardia/package-manager"
 
   # Chromium's fallback sandbox, for kernels without unprivileged user namespaces.
   chmod 4755 "$pkgdir/usr/lib/ardia/chrome-sandbox"
