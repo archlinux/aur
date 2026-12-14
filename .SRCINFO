@@ -1,6 +1,6 @@
 pkgbase = uniclipboard-git
 	pkgdesc = Cross-device clipboard synchronization
-	pkgver = 2.5.0.r2031.gc3d14decf
+	pkgver = 2.5.1.r2113.gfaa8efcac
 	pkgrel = 1
 	url = https://uniclipboard.app
 	arch = x86_64
