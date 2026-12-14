@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=sculta
-pkgver=0.4.6
+pkgver=0.4.7
 pkgrel=1
 pkgdesc="Pure-Rust headless 3D polyhedral modeling engine, CLI and MCP server for AI agents"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 conflicts=('sculta-bin')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('66a0a325c7e7391ad8e2dfd92cc96bfec973f6e72e68e56cc74ff317089afb79')
+sha256sums=('8b3203c224b78244b2f187aadd5a64976e1b52c4aa4d6d46992a47549f78a6d3')
 
 # The project was named Forma until after the v0.4.6 tag, so this release builds
 # `forma` and `forma-mcp` while the project and its commands are Sculta. Both names
