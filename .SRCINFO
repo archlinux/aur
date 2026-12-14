@@ -5,6 +5,7 @@ pkgbase = xemu-libretro-git
 	url = https://github.com/WizzardSK/xemu-libretro
 	arch = x86_64
 	arch = aarch64
+	groups = libretro
 	license = GPL-2.0-only
 	makedepends = git
 	makedepends = ninja

@@ -8,6 +8,7 @@ pkgdesc='Original Xbox emulator core for RetroArch'
 arch=('x86_64' 'aarch64')
 url='https://github.com/WizzardSK/xemu-libretro'
 license=('GPL-2.0-only')
+groups=('libretro')
 depends=('glib2' 'libslirp' 'libgl' 'vulkan-icd-loader')
 makedepends=('git' 'ninja' 'python' 'pkgconf' 'glib2-devel' 'pixman' 'zlib' 'spirv-tools')
 provides=('xemu-libretro')
