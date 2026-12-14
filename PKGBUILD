@@ -12,7 +12,7 @@
 pkgname=unsloth-llama.cpp-rocm-git
 pkgver=b13171.mix.fb9792b
 _commit='b13171-mix-fb9792b'
-pkgrel=5
+pkgrel=6
 # ROCm install prefix. rocm-core exports ROCM_PATH in /etc/profile.d/rocm.sh;
 # honor it and fall back to Arch's standard prefix. Every ROCm path below is
 # derived from this so the package builds on any ROCm layout -- nothing is
