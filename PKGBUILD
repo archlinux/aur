@@ -1,5 +1,5 @@
 pkgname=eta-touchdrv-git
-pkgver=0.5.2.g3a85f93
+pkgver=0.5.3.r0.g78c0fe6
 pkgrel=1
 pkgdesc='Non-HID touchscreen drivers for Fatih IWBs but source code of server daemons are
 unavailable. They are provided by Vestel.'
