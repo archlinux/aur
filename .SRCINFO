@@ -1,6 +1,6 @@
 pkgbase = efm-langserver
 	pkgdesc = General purpose Language Server
-	pkgver = 0.0.57
+	pkgver = 0.0.58
 	pkgrel = 1
 	url = https://github.com/mattn/efm-langserver
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = efm-langserver
 	makedepends = go
 	depends = glibc
 	optdepends = ctags: for "go to definition" requests
-	source = https://github.com/mattn/efm-langserver/archive/v0.0.57/efm-langserver-v0.0.57.tar.gz
-	sha256sums = 5a00742ab59c146514f652cc1d8cd34df1b0b1c692706261e4a97131f9cbe935
+	source = https://github.com/mattn/efm-langserver/archive/v0.0.58/efm-langserver-v0.0.58.tar.gz
+	sha256sums = 0e3c111ce6b2382703482c027439cc0a7df12f94acd0de2d087d323e9acd8049
 
 pkgname = efm-langserver
