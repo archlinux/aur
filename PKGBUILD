@@ -2,7 +2,7 @@
 
 pkgname=lem-sdl2
 pkgver=2.3.0
-pkgrel=3
+pkgrel=4
 pkgdesc='Common Lisp editor/IDE with SDL2 frontend'
 arch=('x86_64')
 url='https://github.com/lem-project/lem'
@@ -24,6 +24,7 @@ build() {
 
 package() {
   cd "${pkgname}-${pkgver}"
+  install -Dm644 LICENCE -t "$pkgdir/usr/share/licenses/$pkgname/"
   install -Dm755 lem "${pkgdir}/usr/bin/lem"
   install -Dm755 extensions/terminal/lib/linux/x64/terminal.so \
     "${pkgdir}/usr/lib/lem/terminal.so"

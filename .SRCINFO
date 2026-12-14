@@ -1,7 +1,7 @@
 pkgbase = lem-sdl2
 	pkgdesc = Common Lisp editor/IDE with SDL2 frontend
 	pkgver = 2.3.0
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/lem-project/lem
 	arch = x86_64
 	license = MIT
