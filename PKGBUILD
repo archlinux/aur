@@ -1,11 +1,11 @@
-# Maintainer: Jamison Lahman <jamison+aur@lahman.dev>
+# Maintainer:  Rod Kay <rodakay5 at gmail dot com>
+# Contributor: Jamison Lahman <jamison+aur@lahman.dev>
 # Contributor: Pierre-Marie de Rodat  <pmderodat@kawie.fr>
-# Source: https://github.com/jmelahman/pkgbuilds
 
 pkgname='python-e3-core'
 _pkgname=${pkgname#python-}
 pkgver=22.10.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Framework to ease the development of portable automated build systems"
 
 arch=('x86_64' 'aarch64')
@@ -18,9 +18,12 @@ depends=('glibc'
          'python-distro'
          'python-dateutil'
          'python-netifaces'
+         'python-packaging'
          'python-psutil'
          'python-requests'
+         'python-requests-cache'
          'python-requests-toolbelt'
+         'python-resolvelib'
          'python-stevedore>1.20.0'
          'python-tqdm'
          'python-yaml')
