@@ -2,9 +2,10 @@
 
 pkgname=mtop-memory
 _upstream=mtop
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
-pkgdesc="Interactive, lightweight Linux process memory monitor"
+pkgdesc="Interactive, lightweight Linux process memory monitor using PSS accounting"
+keywords=('process' 'memory' 'monitor' 'system' 'terminal' 'tui' 'top' 'linux' 'ps_mem')
 arch=('x86_64')
 url="https://github.com/oschonrock/mtop"
 license=('MIT')
@@ -21,7 +22,7 @@ source=(
   "termbox2-2.5.0.tar.gz::https://github.com/termbox/termbox2/archive/refs/tags/v2.5.0.tar.gz"
 )
 
-sha256sums=('c93acbc16f7f874f8a9000bdca29ccee8ca6b584cf76be40bf593a3702f1b3a9'
+sha256sums=('98c293dddbeb4e898e17138d4343d71c6438038779bed49d4289a60d3e7e3e48'
             'c6ea6b2e5608b3ea8617999bd5f47420c71b2ebdb8dc4767c1034d1da5785711'
             'ea7de4299689e12b6dddd392f9896f08fb0777ac7168897a244a6d6085043fea'
             '9f7202ec6d8353932ef865d33f5872e4b7a1356e9032da7cd09c3a0c5bb2b7de'
