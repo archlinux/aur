@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=BatchQC
-_pkgver=2.8.3
+_pkgver=2.10.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -54,8 +54,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('2342f1f2580591cef0a5d628062ad5f7')
-b2sums=('351530e5198b14fee06be5898740fe11225bda217404d9afe021c723a26f3ce024b45b340ddaad379a4691e74bba47ada7e45b2d6cfca4050c4f9697289441cd')
+md5sums=('33a537b472b6e28a1f26900f5f7b80cf')
+b2sums=('af8191c0ecfa1bfb9d3e25878b34b08050c56079b50fc7f463c0cfc86522659d12ff541b5fde4f6401cd56f1ce2b60096c02b102633b22a2021ae95af8e56c24')
 
 build() {
   mkdir build
