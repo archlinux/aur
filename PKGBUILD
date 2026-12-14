@@ -1,10 +1,10 @@
 # Maintainer: Aleksey Smirnov <debugger94 at gmail dot com>
 
 pkgname=zapret2
-pkgver=1.0.8
+pkgver=1.0.9
 pkgrel=1
 pkgdesc='Anti-DPI software'
-arch=(x86_64)
+arch=(i686 x86_64 armv7h aarch64)
 url="https://github.com/bol-van/$pkgname"
 license=(MIT)
 depends=(
@@ -28,7 +28,7 @@ backup=(
 )
 install=$pkgname.install
 source=($pkgname::git+$url.git#tag=v$pkgver)
-sha256sums=('5145c889eeaf2118805b1679de53c28a66084b494e139af618fe334f52c08d16')
+sha256sums=('4a3ef620040fd9fea02c8acab64b826f65425b2eb8b5c33bc3423f8ff4939811')
 
 prepare() {
   cd $pkgname/ipset

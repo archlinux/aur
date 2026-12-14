@@ -1,10 +1,13 @@
 pkgbase = zapret2
 	pkgdesc = Anti-DPI software
-	pkgver = 1.0.8
+	pkgver = 1.0.9
 	pkgrel = 1
 	url = https://github.com/bol-van/zapret2
 	install = zapret2.install
+	arch = i686
 	arch = x86_64
+	arch = armv7h
+	arch = aarch64
 	license = MIT
 	makedepends = git
 	depends = bind
@@ -19,7 +22,7 @@ pkgbase = zapret2
 	conflicts = zapret2-bin
 	backup = opt/zapret2/config
 	backup = opt/zapret2/ipset/zapret-hosts-user-exclude.txt
-	source = zapret2::git+https://github.com/bol-van/zapret2.git#tag=v1.0.8
-	sha256sums = 5145c889eeaf2118805b1679de53c28a66084b494e139af618fe334f52c08d16
+	source = zapret2::git+https://github.com/bol-van/zapret2.git#tag=v1.0.9
+	sha256sums = 4a3ef620040fd9fea02c8acab64b826f65425b2eb8b5c33bc3423f8ff4939811
 
 pkgname = zapret2
