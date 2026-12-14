@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=open-idea-server-bin
-pkgver=0.1.59
+pkgver=0.1.60
 pkgrel=1
 pkgdesc="OpenIDEA server - headless ACP agent backend for the OpenIDEA IDE"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!strip' '!debug')
 # Upstream ships the server as a gzip-compressed single ELF binary, not a tarball.
 source_x86_64=("openidea-server-linux-x86_64.gz::https://github.com/l0ng-ai/openidea/releases/download/v${pkgver}/openidea-server-linux-x86_64.gz")
 source_aarch64=("openidea-server-linux-aarch64.gz::https://github.com/l0ng-ai/openidea/releases/download/v${pkgver}/openidea-server-linux-aarch64.gz")
-sha256sums_x86_64=('4502625acf0e46b622116538c648d1a0313026f0b8f3e9d2a87a366c2880c8b2')
-sha256sums_aarch64=('d0d3d8f80b0341684fae40256dc78772fa972f4806de163859052914c988bc9e')
+sha256sums_x86_64=('453e825d01c52903b1848c786ec2e0eed430bb3c0250dcd67d2c2aca3c30af06')
+sha256sums_aarch64=('e4accbf01ed4c85d1c4d8525fdccffe63b34fe6c41f8f0ee73fd01179ef415ba')
 
 package() {
     local _gz_x86_64="openidea-server-linux-x86_64.gz"
