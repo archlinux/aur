@@ -1,0 +1,15 @@
+pkgbase = whatpulse-pcap-service
+	pkgdesc = External PCap service for WhatPulse network monitoring
+	pkgver = 1.5.2
+	pkgrel = 1
+	url = https://github.com/whatpulse/linux-external-pcap-service
+	arch = x86_64
+	license = LicenseRef-WhatPulse-CC-BY-NC-4.0
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = libpcap
+	source = whatpulse-pcap-service-1.5.2-source.tar.gz::https://github.com/whatpulse/linux-external-pcap-service/releases/download/v1.5.2/whatpulse-pcap-service-1.5.2-source.tar.gz
+	sha256sums = e47ad6abf054c4d1a803be1230e56f164a300e9f4015f08803bea9725ce9f950
+
+pkgname = whatpulse-pcap-service
