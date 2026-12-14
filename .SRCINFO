@@ -1,6 +1,6 @@
 pkgbase = konvert-bin
 	pkgdesc = Fast, lightweight, native right-click file converter and optimizer for Linux (prebuilt binary)
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/enesehs/konvert
 	arch = x86_64
@@ -24,9 +24,9 @@ pkgbase = konvert-bin
 	optdepends = python-nautilus: Dynamic cascading context menus in GNOME Files
 	provides = konvert
 	conflicts = konvert
-	source_x86_64 = konvert-bin-0.6.0-x86_64.tar.gz::https://github.com/enesehs/konvert/releases/download/v0.6.0/konvert-v0.6.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 2ebbf08bf090068c686720a4253a163b5ba74288742d801eb27900fe326660e3
-	source_aarch64 = konvert-bin-0.6.0-aarch64.tar.gz::https://github.com/enesehs/konvert/releases/download/v0.6.0/konvert-v0.6.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 46aa5b68399581fbff4f9324b53374fe272ac207aa2fe5c27d473c0c43d93d83
+	source_x86_64 = konvert-bin-0.6.1-x86_64.tar.gz::https://github.com/enesehs/konvert/releases/download/v0.6.1/konvert-v0.6.1-linux-x86_64.tar.gz
+	sha256sums_x86_64 = c73ff02f394472f1577fd5bc1c89c02ee88cb071131e69ccecaa085f78722f6a
+	source_aarch64 = konvert-bin-0.6.1-aarch64.tar.gz::https://github.com/enesehs/konvert/releases/download/v0.6.1/konvert-v0.6.1-linux-aarch64.tar.gz
+	sha256sums_aarch64 = bd8bdaf6ee3253450c5b105e880e99505c6cb388124f5a7fe5a87e535fbca6b6
 
 pkgname = konvert-bin
