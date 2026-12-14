@@ -2,7 +2,7 @@
 
 _name=pylinearcapr
 pkgname=python-${_name}
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Cython bindings and Python interface to LinearCapR, a fast method to compute structural-context probabilities for RNA nucleotides."
 url="https://github.com/althonos/pylinearcapr"
@@ -11,7 +11,7 @@ license=("MIT")
 depends=('python')
 makedepends=('cython' 'python-build' 'python-installer' 'cmake' 'ninja' 'python-scikit-build-core')
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
-sha256sums=(36f0c743475c079b294407436504d97c5e9fdbe53e2f64189ccc76cd033179e1)
+sha256sums=(23a28fa85c57a91825fc5213f1eb13f3c51aa43dc5b8157659f870a0eaf1e900)
 
 build() {
     cd "${srcdir}/${_name}-${pkgver}"
