@@ -1,0 +1,9 @@
+post_install() {
+  cat <<'MSG'
+==> reG2 does not include GTA2's game data.
+    On first start, reg2 asks for it: the 2004 Rockstar Classics freeware
+    installer (GTA2.exe), a CD or disc image, or an existing GTA2 folder.
+    The data is copied to ~/.local/share/reG2/.
+    See /usr/share/doc/reg2/README-port.md, "Game data and first start".
+MSG
+}

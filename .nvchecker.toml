@@ -1,0 +1,5 @@
+[reg2]
+source = "github"
+github = "reG2-project/reG2"
+use_max_tag = true
+prefix = "v"
