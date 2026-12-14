@@ -2,7 +2,7 @@
 # Installs the prebuilt soroi-dispatch binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-dispatch-bin
 _app=soroi-dispatch
-pkgver=0.19.1
+pkgver=0.19.2
 pkgrel=1
 pkgdesc="Dispatch: a keyboard-only kanban board for Claude Code tasks that shows what each one needs from you (prebuilt binary)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=('soroi-dispatch')
 conflicts=('soroi-dispatch')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('4060602bfa8c20427b7ea0e59a44299c95dcdfd30f13f1880a18672577333c7a')
+sha256sums_x86_64=('dfd1464c010c72e30597abfbcbe52ce8cb632bcc36a3762a2e8dfa9b291389dd')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
