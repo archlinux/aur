@@ -1,12 +1,12 @@
 pkgbase = tlsx
 	pkgdesc = Fast and configurable TLS grabber focused on TLS based data collection
-	pkgver = 1.3.0
+	pkgver = 1.5.0
 	pkgrel = 1
 	url = https://github.com/projectdiscovery/tlsx
 	arch = x86_64
 	license = MIT
 	makedepends = go
-	source = tlsx-1.3.0.tar.gz::https://github.com/projectdiscovery/tlsx/archive/refs/tags/v1.3.0.tar.gz
-	sha256sums = c0aeb253d83f1c8ed261a135b19403caf46cee3066882056875a13d5b1a2a75a
+	source = tlsx-1.5.0.tar.gz::https://github.com/projectdiscovery/tlsx/archive/refs/tags/v1.5.0.tar.gz
+	sha256sums = 09d4a82829fe4de008d7fe66fdc48ec9a1e1f9650e360c51c0579198e091c252
 
 pkgname = tlsx
