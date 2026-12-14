@@ -5,7 +5,7 @@
 
 pkgname=artcraft-lightcraft-bin
 _pkgname=lightcraft
-pkgver=0.22.0
+pkgver=0.23.0
 pkgrel=1
 pkgdesc='Photo library and non-destructive raw development (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
@@ -33,8 +33,8 @@ sha256sums=('a73e743f1bcd2cba4f6b416e7cc782d3061d94bcf4aa517143006cfdaa0d8f14'
             'd516dfeae4a19d636c0d16f389d0a8593efd9dd259b8832bb06722a3dc09e0ce'
             '6426c23f529938deddfbaed543e7135e08b514fa6a75b330734331d877c78faf'
             '262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a')
-sha256sums_x86_64=('103b3178047be768d29f88616308604a3474c305575bd42f922103939f15246c')
-sha256sums_aarch64=('41a871f04f274eb06c215f91af01efc93b6246b03cf78df6bd5617d735250368')
+sha256sums_x86_64=('228e148d98f8efc39ff762b5266d44aea65a302778018f871b617c5ce017f16b')
+sha256sums_aarch64=('16a5f003f32078f1d626a979689ddf0346c09ea2f4ee377228dac57d1f6f65d5')
 
 package() {
   cd "$srcdir/$_pkgname-$pkgver-linux-$CARCH"
