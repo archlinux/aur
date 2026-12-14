@@ -2,7 +2,7 @@
 # Installs the prebuilt burrow binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-burrow-bin
 _app=burrow
-pkgver=0.11.0
+pkgver=0.11.1
 pkgrel=1
 pkgdesc="A fast, keyboard-friendly file browser for Linux, with previews and a trash (prebuilt binary)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ provides=('soroi-burrow')
 conflicts=('soroi-burrow' 'burrow')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('c158c51b9e30e74564616866338d2eb67a462f9658080b20c8eae62aa437473f')
+sha256sums_x86_64=('7bbf754d1482a2d10e508613091c4d84958d4295a8744ba6ddfb6a917d6b1267')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
