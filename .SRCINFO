@@ -1,6 +1,6 @@
 pkgbase = gp-tray
 	pkgdesc = GlobalProtect VPN system-tray indicator for gpclient with multi-portal switching, desktop alerts and a systemd user service
-	pkgver = 2.0.2
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/Its-Alex/gp-tray
 	install = gp-tray.install
@@ -11,12 +11,13 @@ pkgbase = gp-tray
 	makedepends = cargo
 	depends = polkit
 	depends = globalprotect-openconnect
+	depends = openconnect
 	depends = hicolor-icon-theme
 	depends = iproute2
 	depends = systemd
 	depends = xdg-utils
 	optdepends = gnome-shell-extension-appindicator: tray icon on vanilla GNOME Shell
-	source = gp-tray-2.0.2.tar.gz::https://github.com/Its-Alex/gp-tray/archive/refs/tags/v2.0.2.tar.gz
-	sha256sums = d914f3f94cc22b0ea60334c957af632fdd6f7ccb0fc12906120fc5ddb5982275
+	source = gp-tray-2.1.0.tar.gz::https://github.com/Its-Alex/gp-tray/archive/refs/tags/v2.1.0.tar.gz
+	sha256sums = 148064288bea743d2e04b378256534ae39059e5027f6d67882aa053deb96e2c9
 
 pkgname = gp-tray
