@@ -1,8 +1,8 @@
 pkgbase = ryu-bin
 	pkgdesc = Collection of Qt6 QML plugins for ryu.. (prebuilt)
-	pkgver = 0.0.54
+	pkgver = 0.0.55
 	pkgrel = 1
-	url = https://github.com/Happilli/ryu
+	url = https://github.com/safalski/ryu
 	arch = x86_64
 	license = BSD-2-Clause
 	depends = qt6-base
@@ -10,13 +10,13 @@ pkgbase = ryu-bin
 	depends = cliphist
 	depends = wl-clipboard
 	depends = pipewire
-	provides = ryu=0.0.54
+	provides = ryu=0.0.55
 	conflicts = ryu
 	options = !strip
 	options = !debug
-	source = ryu-0.0.54-x86_64.tar.gz::https://github.com/Happilli/ryu/releases/download/v0.0.54/ryu-0.0.54-x86_64.tar.gz
-	source = LICENSE::https://raw.githubusercontent.com/Happilli/ryu/v0.0.54/LICENSE
-	sha256sums = 852a8bed1412ad5316a612e6340e988f194fd22ae0b0b3409eb134f01c3f6623
+	source = ryu-0.0.55-x86_64.tar.gz::https://github.com/safalski/ryu/releases/download/v0.0.55/ryu-0.0.55-x86_64.tar.gz
+	source = LICENSE::https://raw.githubusercontent.com/safalski/ryu/v0.0.55/LICENSE
+	sha256sums = 1f257b5a6166a34893399b5a26c3a6cb3c8d2071b881d87a66bad674d1ec8193
 	sha256sums = 47eb383c5eadf7ad1499b981bd842679d7a73275801c83a24035b7e09e7c5b83
 
 pkgname = ryu-bin
