@@ -1,6 +1,6 @@
 pkgbase = jet1090-bin
 	pkgdesc = Decode and demodulate Mode S and ADS-B in Rust/Python
-	pkgver = 0.8.1
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/xoolive/jet1090
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = jet1090-bin
 	license = MIT
 	provides = jet1090
 	conflicts = jet1090
-	source_x86_64 = jet1090-0.8.1-x86_64-unknown-linux-gnu.tar.xz::https://github.com/xoolive/jet1090/releases/download/v0.8.1/jet1090-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 639819205fc50c9824ca792e120c5ace469e689dd88bfce52526a54ec89c10d2
-	source_aarch64 = jet1090-0.8.1-aarch64-unknown-linux-gnu.tar.xz::https://github.com/xoolive/jet1090/releases/download/v0.8.1/jet1090-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = 5eed2bd69dfdb53a868bd420f0330ef44192478c29d53f27c72b62f45ece08b2
+	source_x86_64 = jet1090-0.9.0-x86_64-unknown-linux-gnu.tar.xz::https://github.com/xoolive/jet1090/releases/download/v0.9.0/jet1090-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = b8cb382f5d1999a044a461350e9badca5b964aa0904000787815d7599aa2fd72
+	source_aarch64 = jet1090-0.9.0-aarch64-unknown-linux-gnu.tar.xz::https://github.com/xoolive/jet1090/releases/download/v0.9.0/jet1090-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = df362f2978ba7a3577967a41cdd5e5f910a1bc17dfd71b94b0f71d42683b26dd
 
 pkgname = jet1090-bin
