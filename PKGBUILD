@@ -2,7 +2,7 @@
 
 _pkgname="oxker"
 pkgname="${_pkgname}-bin"
-pkgver=0.13.4
+pkgver=0.14.0
 pkgrel=1
 pkgdesc="A simple TUI to view & control Docker containers"
 arch=(
@@ -37,11 +37,11 @@ source_armv7h=(
 source_x86_64=(
   "${_pkgname}_${pkgver}_linux_x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_linux_x86_64.tar.gz"
 )
-sha256sums=('ae50e9fa5a2d6b44ad4f4e2d077d1b11d90b869171078bd5bca8a816fe7ea0aa'
+sha256sums=('231df400cd9a9d84b4e6cf37c8fae1273e044d8e9ffa7f3c69f950a54fdad85d'
             'b73cb1c664857dc71c358b7127f3601be7d625fa97fa2d7e3b1e09381e4d98f0')
-sha256sums_aarch64=('850bd6c772df85abb67ab08c2add1e46f663268b8788a4a7184d2ed28fce083b')
-sha256sums_armv7h=('ee84e95224a1a6c8b37d861b97e248599d42fbc0fe45c8e2a2d30dc8c125ee1e')
-sha256sums_x86_64=('e077cbf2e978a7a6c9802d453491944ba3635482097e2549e58c7e81df389643')
+sha256sums_aarch64=('6b2b8cff887a91d7c0d35f650a3e426c1456dad5027bf5166c37dc00c1371768')
+sha256sums_armv7h=('d2b2291401cc31e7e822855ae67b727fa5a115dff8dc8b4b7bf899bc4024f63f')
+sha256sums_x86_64=('9537d9e0a77ac341308cc1400fbac6455fd2f76ec78f58f85d171241a72ba395')
 
 package() {
   cd "${srcdir}"
