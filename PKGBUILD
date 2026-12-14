@@ -2,7 +2,7 @@
 # Thanks to the original maintainer zlicdt <xkicdt1@gmail.com>.
 
 pkgname=open-orpheus-bin
-pkgver=0.22.1
+pkgver=0.22.2
 pkgrel=1
 _upstream_pkgname=open-orpheus
 pkgdesc="An open-source implementation of Netease Cloud Music's Orpheus browser host."
@@ -34,13 +34,13 @@ source_x86_64=(
     "${_upstream_pkgname}_${pkgver}-1_amd64.deb::https://github.com/YUCLing/open-orpheus/releases/download/v${pkgver}/${_upstream_pkgname}_${pkgver}-1_amd64.deb"
 )
 sha256sums_x86_64=(
-    '5b6a7b52a78138d3623786ac0322fe7da5ac376ab268dd82532a58a502922564'
+    '88c2bf53cacd603482bb81c9fc9252d34d5aef0b7deb1cf9a6431ba16487ed64'
 )
 source_aarch64=(
     "${_upstream_pkgname}_${pkgver}-1_arm64.deb::https://github.com/YUCLing/open-orpheus/releases/download/v${pkgver}/${_upstream_pkgname}_${pkgver}-1_arm64.deb"
 )
 sha256sums_aarch64=(
-    'f94e5c3c7492ece54ab471a6bf38ff66762d84d203f5c52b12e107ce922af5f6'
+    '6bf60eed3430601b0a1fc91aef809131a87afc4ad32aec2b8e39db10904ace19'
 )
 
 case "${CARCH}" in
