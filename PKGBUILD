@@ -2,7 +2,7 @@
 
 pkgname=red-two-bin
 _pkgname=red-two
-pkgver=1.2
+pkgver=1.5.4
 pkgrel=1
 _tag="v${pkgver}"
 _appimage="RedTwo-v${pkgver}-x86_64.AppImage"
@@ -31,7 +31,7 @@ source=(
   "${_pkgname}.desktop"
 )
 noextract=("${_appimage}")
-sha256sums=('0066ecaea397510d3652b8eef2e5c8c447ee3e07b68614e88b51a7f809609661'
+sha256sums=('c510e6b1e5e6ae9ec7519b75cf39a473b2006bc796bdf0e0f512e31bf768c528'
             '2b4d4c1ca64a0110170e9f1804ef1a60af12e932a95f09eefc406416c4dd589d'
             '3efb511ae445bf342b7c37980c392f45e5d0e953a85fcd426b8c0ac67a0d2fe1'
             '813f91652a7d84f53d21bd251e4efb1609e86270ae5a9491bf34c2b4df362d7b')
