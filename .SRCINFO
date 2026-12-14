@@ -1,0 +1,24 @@
+pkgbase = r-msstatsbig
+	pkgdesc = MSstats Preprocessing for Larger than Memory Data
+	pkgver = 1.12.0
+	pkgrel = 2
+	url = https://bioconductor.org/packages/MSstatsBig
+	arch = any
+	license = Artistic-2.0
+	depends = r-arrow
+	depends = r-data.table
+	depends = r-dbi
+	depends = r-dplyr
+	depends = r-msstats
+	depends = r-msstatsconvert
+	depends = r-readr
+	depends = r-sparklyr
+	optdepends = r-knitr
+	optdepends = r-mockery
+	optdepends = r-rmarkdown
+	optdepends = r-testthat
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/MSstatsBig_1.12.0.tar.gz
+	md5sums = ef1829f08a487c9a1892e7a2fa98421d
+	b2sums = c3d58406e0508f0df0c5481c7a6de1b20874dc5247da56ddc9a7b90118e0a3e50ab34abcf21d849a536d91989e7a41abce20434433572e6570ba566387c7476c
+
+pkgname = r-msstatsbig
