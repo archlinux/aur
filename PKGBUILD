@@ -2,7 +2,7 @@
 
 pkgname=pam-fde-boot-pw-git
 pkgver=0.r2.g49bf498
-pkgrel=2
+pkgrel=3
 pkgdesc="PAM module to pass FDE password from kernel keyring to user-space keyrings"
 arch=('x86_64')
 url="https://git.sr.ht/~kennylevinsen/pam_fde_boot_pw"
@@ -28,6 +28,7 @@ build() {
 package() {
   cd "${pkgname}"
   DESTDIR="$pkgdir" meson install -C build
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
 
 # vim:set ts=2 sw=2 et:
