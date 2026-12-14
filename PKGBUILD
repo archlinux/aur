@@ -2,7 +2,7 @@
 
 pkgname=tclint-git
 pkgver=0.8.0.r6.g04b377d
-pkgrel=3
+pkgrel=4
 pkgdesc="A collection of Tcl CLI tools: linter, formatter, language server"
 arch=('any')
 url="https://github.com/nmoroze/tclint"
@@ -34,6 +34,7 @@ build() {
 package() {
   cd "${pkgname}"
   python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
 
 # vim:set ts=2 sw=2 et:
