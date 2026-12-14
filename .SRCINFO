@@ -1,7 +1,7 @@
 pkgbase = smooly-bin
 	pkgdesc = Smooth scrolling, button remapping and gestures for any mouse (release build)
 	pkgver = 0.6.7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/panelab/smooly
 	install = smooly.install
 	arch = x86_64

@@ -1,7 +1,7 @@
 # Maintainer: Nischal Dahal (broisnees) <nischaldahal01395 at gmail dot com>
 pkgname=smooly-bin
 pkgver=0.6.7
-pkgrel=1
+pkgrel=2
 pkgdesc="Smooth scrolling, button remapping and gestures for any mouse (release build)"
 arch=('x86_64')
 url="https://github.com/panelab/smooly"
@@ -27,7 +27,10 @@ package() {
   install -dm755 "$pkgdir/opt/smooly" "$pkgdir/usr/bin"
   cp -a squashfs-root/. "$pkgdir/opt/smooly/"
   chmod -R u+rwX,go+rX,go-w "$pkgdir/opt/smooly"
-  ln -s /opt/smooly/AppRun "$pkgdir/usr/bin/smooly"
+  # A wrapper, not a symlink: AppRun finds its hooks next to $0, so through /usr/bin it
+  # looked in /usr/bin/apprun-hooks/ and exited before the app started.
+  printf '#!/bin/sh\nexec /opt/smooly/AppRun "$@"\n' > "$pkgdir/usr/bin/smooly"
+  chmod 755 "$pkgdir/usr/bin/smooly"
   install -Dm644 squashfs-root/usr/share/applications/com.smooly.Smooly.desktop "$pkgdir/usr/share/applications/com.smooly.Smooly.desktop"
   install -Dm644 squashfs-root/usr/share/icons/hicolor/scalable/apps/com.smooly.Smooly.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/com.smooly.Smooly.svg"
   install -Dm644 99-smooly-uinput.rules "$pkgdir/usr/lib/udev/rules.d/99-smooly-uinput.rules"
