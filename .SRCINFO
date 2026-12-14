@@ -1,6 +1,6 @@
 pkgbase = xepher-git
 	pkgdesc = Xepher — WeeChat plugin for XMPP/Jabber protocol (git master)
-	pkgver = 1.1.0.r0.g31d1738
+	pkgver = 1.2.0.r0.g1a643f5
 	pkgrel = 1
 	url = https://github.com/ekollof/xepher
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = xepher-git
 	depends = fmt
 	depends = curl
 	depends = openssl
-	provides = xepher=1.1.0.r0.g31d1738
+	provides = xepher=1.2.0.r0.g1a643f5
 	conflicts = xepher
 	source = git+https://github.com/ekollof/xepher.git
 	sha256sums = SKIP

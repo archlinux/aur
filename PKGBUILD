@@ -1,6 +1,6 @@
 # Maintainer: Emiel Kollof <emiel@kollof.nl>
 pkgname=xepher-git
-pkgver=1.1.0.r0.g31d1738
+pkgver=1.2.0.r0.g1a643f5
 pkgrel=1
 pkgdesc="Xepher — WeeChat plugin for XMPP/Jabber protocol (git master)"
 arch=('x86_64' 'aarch64')
