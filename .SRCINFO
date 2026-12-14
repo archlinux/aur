@@ -1,6 +1,6 @@
 pkgbase = dvdoc
 	pkgdesc = A simple cli documentation program that utilizes the documentation you already have
-	pkgver = 0.1.2
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/mward25/dvdocs
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = dvdoc
 	depends = libcrypto-awslc
 	depends = sqlite
 	depends = zstd
-	source = dvdocs-0.1.2.tar.gz::https://github.com/mward25/dvdocs/archive/refs/tags/v0.1.2.tar.gz
-	sha256sums = 1f0891418859d752161cbc2e815f1abfa787faa4c6c564d33a80780a57a9df22
+	source = dvdocs-0.2.0.tar.gz::https://github.com/mward25/dvdocs/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = 2958daa00bae03c266419b965a452f7122942206a98a149c566719502a5ca2fa
 
 pkgname = dvdoc
