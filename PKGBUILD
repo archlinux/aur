@@ -13,8 +13,8 @@
 #   ENABLE_AVX=1 makepkg -si
 
 pkgname=lightpanda
-pkgver=1.0.8
-pkgrel=2
+pkgver=1.0.9
+pkgrel=1
 pkgdesc="Headless browser designed for AI and automation - 11x faster than Chrome, 9x less memory"
 arch=('x86_64' 'aarch64')
 url="https://lightpanda.io"
@@ -29,7 +29,7 @@ _v8=15.5.35.13
 _v8_from_source=${LIGHTPANDA_V8_FROM_SOURCE:-0}
 
 source=("lightpanda_${pkgver}.tar.gz::https://github.com/lightpanda-io/browser/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('875a06ba7e7f0eb4ed9d4a10579870a6542140dc5974a38d81534c5bd7e3055f')
+sha256sums=('3207b7d571fa0bebbe04429e6c1554fa41db884440faf7e9841b3d7639b9e5e8')
 sha256sums_x86_64=('b1986287822c64e6d0d3d4cebaca0504fb4b72c1b7aae6af04fa6ee5b9885b08')
 sha256sums_aarch64=('eda362ac82459eeb73ca1d5d0fc925d4979effc290f38641fcc188c9e9440612')
 
