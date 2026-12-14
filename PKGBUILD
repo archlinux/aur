@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=psicode
-pkgver=0.4.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc='Portable terminal coding agent written in C89 and Lua'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('lua' 'cjson' 'curl' 'zlib' 'libedit' 'argtable3')
 makedepends=('pkgconf')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/siraben/psi/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('c61175e8b66594d408cf30fd73b9da420a6c3ab06eff0bf5fedf74ce23e02572')
+sha256sums=('8cd7ea7cb2436efaafe72e3b7fec27b3ff7ed77a3bb552347f4d4b9be29ab447')
 
 latestver() {
   gh api repos/siraben/psi/releases/latest --jq '.tag_name' | sed 's/^v//'
