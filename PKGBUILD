@@ -1,14 +1,14 @@
 # Maintainer: aquova <mail at aquova dot net>
 
 pkgname=ymir-emu
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="Sega Saturn Emulator"
 arch=("x86_64")
 url="https://github.com/StrikerX3/Ymir"
 license=("GPL3")
 depends=("sdl3")
-makedepends=("autoconf" "autoconf-archive" "automake" "cmake" "clang" "git" "libtool" "ninja" "python-jinja" "unzip" "zip")
+makedepends=("autoconf" "autoconf-archive" "automake" "cmake" "clang" "directx-shader-compiler" "git" "libtool" "libxrandr" "libxss" "libxtst" "ninja" "python-jinja" "shaderc" "unzip" "zip")
 provides=($pkgname)
 conflicts=($pkgname)
 source=(
