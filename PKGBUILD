@@ -2,7 +2,7 @@
 # Maintainer: Ivan Wheeler <ivanwheeler90 at gmail dot com>
 
 pkgname=kokon-bin
-pkgver=0.13.1
+pkgver=0.13.2
 pkgrel=1
 pkgdesc='Kokon creates and edits images from a sentence, privately on your own GPU, with Qwen-Image 2.1 via stable-diffusion.cpp. Everything runs on this PC.'
 arch=('x86_64')
@@ -16,7 +16,7 @@ optdepends=('cuda: Runtime for NVIDIA GPUs')
 
 noextract=("Kokon_${pkgver}_amd64.deb")
 source=("https://github.com/GabrieleLozupone/kokon/releases/download/v${pkgver}/${noextract[0]}")
-b2sums=('d2c1476f76781dcea8f92bc873f3d304dfe93cf38c185f4b8f7c8ca64fad92cb8aaba118027955905fc9c7689e82674fc9a0f862e4834e6ac2987d4ea6f3fde8')
+b2sums=('18b7b441d79284f6509080c15327b4c5a1cde8f8998c80908aaf145374d4d15438cbf62a9029b5070c044ee8c77c27097e0eac675a9df10711f0d81ebf459bf0')
 
 package() {
   # Really nothing else to do here
