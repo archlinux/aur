@@ -1,6 +1,6 @@
 pkgbase = pdf4qt-bin
 	pkgdesc = Open source PDF editor(Prebuilt version)
-	pkgver = 1.7.1.0
+	pkgver = 1.7.2.0
 	pkgrel = 1
 	url = https://jakubmelka.github.io/
 	arch = x86_64
@@ -17,8 +17,8 @@ pkgbase = pdf4qt-bin
 	optdepends = flite: Text-To-Speech using flite synthesizer,
 	optdepends = libspeechd: Text-To-Speech using speechd synthesizer
 	provides = pdf4qt
-	conflicts = pdf4qt=1.7.1.0
-	source = pdf4qt-1.7.1.0-x86_64.AppImage::https://github.com/JakubMelka/PDF4QT/releases/download/v1.7.1.0/PDF4QT-1.7.1.0-x86_64.AppImage
-	sha256sums = 290c7453e349e16a99e48397ac111fcec22ca4d60a6660389f127e8d9592c5a4
+	conflicts = pdf4qt=1.7.2.0
+	source = pdf4qt-1.7.2.0-x86_64.AppImage::https://github.com/JakubMelka/PDF4QT/releases/download/v1.7.2.0/PDF4QT-1.7.2.0-x86_64.AppImage
+	sha256sums = 76018bde5c07b9ca3cbf5e99caf5cf7adf8b4f1b79cc3f86979da2edac209c83
 
 pkgname = pdf4qt-bin
