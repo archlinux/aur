@@ -1,0 +1,32 @@
+pkgbase = matterleast
+	pkgdesc = Native Qt desktop client for Mattermost
+	pkgver = 3.1.1
+	pkgrel = 1
+	url = https://github.com/Ri0n/matterleast
+	arch = x86_64
+	license = LGPL-3.0-or-later AND GPL-2.0-or-later AND MIT AND Apache-2.0
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = qt6-tools
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libstdc++
+	depends = qt6-base
+	depends = qt6-svg
+	depends = qt6-websockets
+	depends = qt6-multimedia
+	depends = qtkeychain-qt6>=0.13.0
+	depends = qca-qt6>=2.3.4
+	depends = openssl
+	depends = hunspell
+	depends = libx11
+	depends = libxss
+	optdepends = hunspell-en_us: English spelling dictionary
+	conflicts = mattermost-qt
+	source = matterleast-3.1.1.tar.gz::https://github.com/Ri0n/matterleast/archive/3b6f29cbaaed4e9a479ebee5555e4734f1fac8c2.tar.gz
+	source = qite-86a64536279f9463961e43129a57c4f7fa5c76ea.tar.gz::https://github.com/Ri0n/qite/archive/86a64536279f9463961e43129a57c4f7fa5c76ea.tar.gz
+	sha256sums = 4d3796cb86e3f93b6fa8fedca483932065dc2cd5ae9fbc4aaa51babf99725f2c
+	sha256sums = 53ff013e995a26e286f5e2316c0d4d8a55caf186b3a5fa909444677eaf04cff5
+
+pkgname = matterleast
