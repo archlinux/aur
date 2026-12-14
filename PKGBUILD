@@ -1,6 +1,6 @@
 # Maintainer: LargeModGames
 pkgname=rs-pug-bin
-pkgver=1.5.0
+pkgver=2.0.0
 pkgrel=1
 pkgdesc="Blazing fast tui music player"
 arch=('x86_64')
@@ -12,7 +12,7 @@ optdepends=('libpulse: visualizer capture through parec'
 provides=('rs-pug')
 conflicts=('rs-pug')
 source_x86_64=("$url/releases/download/v$pkgver/rs-pug-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('9869f3b88968884feb01d7052469313c289337a9539af1269b8991590346f4bd')
+sha256sums_x86_64=('568e0c9f3639f2d02dd2cc0b299d70f04452fd187ba8bde66ed12fee8217fc1d')
 
 package() {
   cd "rs-pug-v$pkgver-x86_64-unknown-linux-gnu"
