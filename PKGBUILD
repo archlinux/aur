@@ -1,6 +1,6 @@
 # Maintainer: Ben Copeland <ben@copeland.me.uk>
 pkgname=tuxmake
-pkgver=1.45.0
+pkgver=1.46.0
 pkgrel=1
 pkgdesc="A tool for building Linux kernels across architectures, toolchains, and configurations"
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ optdepends=(
     'podman: for containerized builds with podman'
 )
 source=("https://files.pythonhosted.org/packages/source/t/tuxmake/tuxmake-${pkgver}.tar.gz")
-sha256sums=('9fa45ef1269d280c8f2e9e06c2c2ee798cb049c696b92100edca4200e425fa8d')
+sha256sums=('a430d1cc5bdac4bb3c5f3aa20d9c8e9468f1b5e94c38897e4f3bac38e1312adb')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"
