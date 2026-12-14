@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=econumo-bin
-pkgver=1.8.1
+pkgver=1.9.0
 pkgrel=1
 pkgdesc="Personal and family budgeting app with multi-currency support"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/econumo
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/econumo-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/econumo-linux-arm64")
 sha256sums=('4b2b4190ca6c35ffeab5904b22dce04805237196e9d381a365bc3c510c01d402')
-sha256sums_x86_64=('42dea8793b6588225a02ebd52a7342571e4c38e9a7cb14a1ebef501616069f02')
-sha256sums_aarch64=('a42e156e8094bc26e8db22a930d6d348508a08c4366738467714d42a431a8eb5')
+sha256sums_x86_64=('dd2d74367179b6c7f967ce8cf732541db7f29dda9e1c0d3db28fe77332c3ff95')
+sha256sums_aarch64=('2953709a23047a635f9cac165379e5b704b27dbdf8d7dfe38e62919d8202f78b')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/econumo"
