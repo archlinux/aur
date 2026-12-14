@@ -1,0 +1,18 @@
+Keep the operator priority unchanged when the selection covers a whole operation.
+In Is_Selection_Valid_Math, 'Priority := Tmp' ran even when Tmp hadn't been set, so whether a selection
+such as '3 * 4 + 1' in '2 + 3 * 4 + 1' can be extracted depended on an uninitialized variable.
+
+--- a/src/lal_refactor-extract_variable.adb
++++ b/src/lal_refactor-extract_variable.adb
+@@ -145,9 +145,9 @@
+                   if Priority < Tmp then
+                      return False;
+                   end if;
+-               end if;
+ 
+-               Priority   := Tmp;
++                  Priority := Tmp;
++               end if;
+             end if;
+ 
+             Subtree := Parent;

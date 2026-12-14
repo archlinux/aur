@@ -1,11 +1,12 @@
 pkgbase = lal-refactor
 	pkgdesc = A collection of source code refactoring tools for Ada.
 	pkgver = 27.0w
-	pkgrel = 4
+	pkgrel = 5
 	epoch = 1
 	url = https://github.com/AdaCore/lal-refactor
 	arch = x86_64
 	license = Apache-2.0 WITH LLVM-exception
+	checkdepends = python-e3-testsuite
 	makedepends = gprbuild
 	depends = gcc-ada
 	depends = adasat
@@ -13,6 +14,8 @@ pkgbase = lal-refactor
 	depends = vss-extra
 	options = !lto
 	source = https://github.com/charlie5/archlinux-gnatstudio-support/raw/refs/heads/main/gnatstudio-sources-2026/lal-refactor-src.tar.gz
+	source = fix-extract-variable-uninitialized-priority.patch
 	sha256sums = d996b39a0a5898c88e1b4ac8d40d5778341aeda609eb21929a603f36bec112fd
+	sha256sums = b5799a00c29fb877825ce5f2db632a86c98092d117a996faebe543355983ee86
 
 pkgname = lal-refactor
