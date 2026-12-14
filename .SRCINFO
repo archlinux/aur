@@ -1,6 +1,6 @@
 pkgbase = crossbow-bin
 	pkgdesc = Proxy client for mihomo with a Tauri desktop interface
-	pkgver = 0.15.8
+	pkgver = 0.15.9
 	pkgrel = 1
 	url = https://github.com/Richard-Zhang1019/Crossbow
 	arch = x86_64
@@ -21,10 +21,10 @@ pkgbase = crossbow-bin
 	conflicts = crossbow
 	options = !strip
 	options = !debug
-	source_x86_64 = crossbow-0.15.8-x86_64.tar.gz::https://github.com/Richard-Zhang1019/Crossbow/releases/download/v0.15.8/Crossbow_0.15.8_linux_x86_64.tar.gz
-	source_x86_64 = crossbow-128x128.png::https://raw.githubusercontent.com/Richard-Zhang1019/Crossbow/v0.15.8/apps/desktop/src-tauri/icons/128x128.png
-	source_x86_64 = crossbow-512x512.png::https://raw.githubusercontent.com/Richard-Zhang1019/Crossbow/v0.15.8/apps/desktop/src-tauri/icons/icon-source.png
-	sha256sums_x86_64 = 435fabf8e9481103df05a3a65d03d413c4e21de3d74cf13b2bc1cef6b0fda444
+	source_x86_64 = crossbow-0.15.9-x86_64.tar.gz::https://github.com/Richard-Zhang1019/Crossbow/releases/download/v0.15.9/Crossbow_0.15.9_linux_x86_64.tar.gz
+	source_x86_64 = crossbow-128x128.png::https://raw.githubusercontent.com/Richard-Zhang1019/Crossbow/v0.15.9/apps/desktop/src-tauri/icons/128x128.png
+	source_x86_64 = crossbow-512x512.png::https://raw.githubusercontent.com/Richard-Zhang1019/Crossbow/v0.15.9/apps/desktop/src-tauri/icons/icon-source.png
+	sha256sums_x86_64 = 32e8841860c2be1a2aa024ef6aa5656e39f18bcf4cf7e2e296b50558d601f2e3
 	sha256sums_x86_64 = f2618a6eea241e5180c4ca110f36c4602cb690680bbfbf9dfe2497a695002830
 	sha256sums_x86_64 = c340471988c04135dfa74696d623f7f30f9f64c3e11b47022fe67ddcfec24679
 
