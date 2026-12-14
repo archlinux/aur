@@ -1,6 +1,6 @@
 pkgbase = kyber-launcher-unofficial-appimage
 	pkgdesc = Native binary build of the Kyber V2 mod launcher for Star Wars Battlefront II (2017). Not endorsed by the Kyber team.
-	pkgver = 7.0.9_beta10.3
+	pkgver = 7.0.10_beta10.3
 	pkgrel = 1
 	url = https://github.com/simonlinuxcraft/kyber-linuxport-unofficial
 	install = kyber-launcher-unofficial-appimage.install
@@ -25,7 +25,7 @@ pkgbase = kyber-launcher-unofficial-appimage
 	conflicts = kyber-launcher-inofficial-appimage
 	replaces = kyber-launcher-inofficial-appimage
 	options = !debug
-	source = kyber-launcher-unofficial-appimage-7.0.9_beta10.3.tar.xz::https://github.com/simonlinuxcraft/kyber-linuxport-unofficial/releases/download/v7.0.9-beta10.3/7.0.9_beta10.3.tar.xz
-	sha256sums = a1ee2111170fab75d4ebf394b8e9c03bc6ba15ab6464663e8be6ddc83099775a
+	source = kyber-launcher-unofficial-appimage-7.0.10_beta10.3.tar.xz::https://github.com/simonlinuxcraft/kyber-linuxport-unofficial/releases/download/v7.0.10-beta10.3/7.0.10_beta10.3.tar.xz
+	sha256sums = 30913bf20152dad24fe443dd5c949270ca8195e8e6e9147eb8cc607dd96d634d
 
 pkgname = kyber-launcher-unofficial-appimage
