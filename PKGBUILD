@@ -7,7 +7,7 @@
 # machine, so installing it compiles nothing.
 
 pkgname=cyfron
-pkgver=0.7.6
+pkgver=0.7.7
 pkgrel=1
 pkgdesc="Cyfron desktop app and background service (prebuilt)"
 arch=('x86_64')
@@ -32,8 +32,8 @@ backup=('etc/cyfron/cyfron-defaults.json')
 install=cyfron.install
 # The binaries are stripped on the release machine; no -debug package.
 options=('!strip' '!debug')
-source=("$pkgname-$pkgver-x86_64.tar.zst::https://releases.cyfron.app/cyfron-desktop/linux/cyfron-0.7.6-x86_64.tar.zst")
-sha256sums=('59af50e8c9431b3268fb8db44d3cc90a6a4ae13e75f64febd8ec9210e7cae391')
+source=("$pkgname-$pkgver-x86_64.tar.zst::https://releases.cyfron.app/cyfron-desktop/linux/cyfron-0.7.7-x86_64.tar.zst")
+sha256sums=('5850d38d277497d9046c0680a7e73d66e7e0732681b10eef7d6aafa0d7665eb8')
 
 package() {
   cp -a --no-preserve=ownership "$srcdir/$pkgname-$pkgver/." "$pkgdir/"
