@@ -1,7 +1,7 @@
 # Maintainer: Milen Stefanov <4518429+m1llen1um@users.noreply.github.com>
 pkgname=poorigator-bin
 _pkgname=poorigator
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="A poor man's Navigator for the ZSA Voyager, powered by a Logitech M575"
 arch=('x86_64')
@@ -18,7 +18,7 @@ install=$_pkgname.install
 options=('!debug')
 _dir=$_pkgname-v$pkgver-x86_64-unknown-linux-gnu
 source=("$_dir.tar.gz::$url/releases/download/v$pkgver/$_dir.tar.gz")
-sha256sums=('dfd6c516a00b8dc2b5a3d1b927516370194a79178dc51ff141049894883cfd78')
+sha256sums=('4a78226e0b3ca6f54f5885bccb17786fbecf33d21d38c30ee86cfd2ff271fe63')
 
 package() {
   cd "$_dir"
