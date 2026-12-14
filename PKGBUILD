@@ -2,7 +2,7 @@
 #Contributor: Maël Leclair <mael.leclair@gmail.com>
 pkgname=grisbi-git
 _pkgname=grisbi
-pkgver=3.90.0.r182.g504b74605
+pkgver=3.92.1.r33.gfd594172a
 pkgrel=1
 epoch=1
 pkgdesc="Personal financial management program - Development version"
