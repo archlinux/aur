@@ -14,7 +14,7 @@
 pkgname=unsloth-audio.cpp-rocm-git
 pkgver=v0.9.6.unsloth.1
 _commit='v0.9.6-unsloth.1'
-pkgrel=6
+pkgrel=8
 # ROCm install prefix. rocm-core exports ROCM_PATH (/etc/profile.d/rocm.sh);
 # honor it, fall back to Arch's standard prefix. All ROCm paths derive from
 # it so this builds on any ROCm layout -- nothing is machine-specific. GPU
@@ -77,6 +77,37 @@ package() {
   find "$_dest/bin" -maxdepth 1 -type f \( -name '*.so*' -o -perm -u+x \) \
     -exec patchelf --force-rpath --set-rpath "\$ORIGIN:$ROCM_PATH/lib" {} + 2>/dev/null || true
   ln -s bin/audiocpp_server "$_dest/audiocpp_server"
+
+  # Unsloth Studio decides whether audio.cpp is installed from the
+  # UNSLOTH_AUDIO_CPP_PREBUILT_INFO.json install record (there is no --version
+  # fallback for audiocpp_server in the version display). Without it the engine
+  # list shows "Not installed" even though the binary is present and
+  # discoverable via UNSLOTH_AUDIO_CPP_PATH. Write a minimal record so Studio
+  # reports the installed version and the correct ROCm/HIP launch backend.
+  # No ".unsloth-studio-owned" marker and update checks stay disabled (see
+  # unsloth-studio.env), so Studio never self-updates over AUR-managed files.
+  python - "$_dest" "$pkgver" <<'PY'
+import hashlib, json, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+ver = sys.argv[2]
+tag = ver if ver.startswith("v") else "v" + ver
+server = root / "bin/audiocpp_server"
+record = {
+    "schema_version": 1,
+    "component": "audio.cpp",
+    "published_repo": "unslothai/audio.cpp",
+    "release_tag": tag,
+    "backend": "hip",
+    "accelerator": "rocm",
+    "server_relpath": "bin/audiocpp_server",
+    "server_sha256": hashlib.sha256(server.read_bytes()).hexdigest() if server.is_file() else None,
+    "source": "aur",
+}
+(root / "UNSLOTH_AUDIO_CPP_PREBUILT_INFO.json").write_text(
+    json.dumps(record, indent=2), encoding="utf-8"
+)
+PY
+
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -dm755 "$pkgdir/usr/share/doc/$pkgname"
   cat > "$pkgdir/usr/share/doc/$pkgname/NOTE" <<'EOF'
