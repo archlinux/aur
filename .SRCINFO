@@ -1,6 +1,6 @@
 pkgbase = caido-cli
 	pkgdesc = A lightweight web security auditing toolkit.
-	pkgver = 0.60.0
+	pkgver = 0.60.1
 	pkgrel = 1
 	url = https://caido.io/
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = caido-cli
 	depends = gcc-libs
 	depends = glibc
 	provides = caido-cli
-	source_x86_64 = caido-cli-0.60.0-x86_64.tar.gz::https://caido.download/releases/v0.60.0/caido-cli-v0.60.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = e4f2d435167e0364089afb58b1f9a33168be1cabfa35811100714f9e9c30bf72
-	source_aarch64 = caido-cli-0.60.0-aarch64.tar.gz::https://caido.download/releases/v0.60.0/caido-cli-v0.60.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = e5f44176405831bb5bfafb1d2f9e9c503e6757b0d7e23f8e51dda128523734bc
+	source_x86_64 = caido-cli-0.60.1-x86_64.tar.gz::https://caido.download/releases/v0.60.1/caido-cli-v0.60.1-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 4aef8b6bf40098dbcae1440825f431a54ae10c2f29f4814503de989b773bad11
+	source_aarch64 = caido-cli-0.60.1-aarch64.tar.gz::https://caido.download/releases/v0.60.1/caido-cli-v0.60.1-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 29ad8d9839389797025539339ef5990b2f05f5bc126a9bdd968bfe022a8b4fcf
 
 pkgname = caido-cli
