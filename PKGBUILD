@@ -4,7 +4,7 @@
 # pkgver is the Cargo.toml version with '-rc.N' written 'rcN' (pacman forbids '-');
 # scripts/bump-version.sh keeps them in step.
 pkgname=uq
-pkgver=0.3.99
+pkgver=0.3.103
 pkgrel=1
 _tag=${pkgver/rc/-rc.}
 # The uq-hyprland-pin this release's config/hypr/base.lua is tested with: equal to
@@ -70,7 +70,7 @@ backup=(etc/pam.d/uq-greetd etc/pam.d/uq-greeter etc/pam.d/uq-lock etc/pam.d/uq-
 # (so its checksum) can change. The release workflow uploads exactly this file and prints its sum.
 source=("$pkgname-$_tag.tar.gz::$url/releases/download/v$_tag/$pkgname-$_tag.tar.gz")
 # The release asset's sha256 for this tag; update it with pkgver at each release (docs/releasing.md).
-sha256sums=('266e1fb244971a69d63e060b7b4a7a3d8c7ab09d2aa4d3ce01245582399e2b0f')
+sha256sums=('789a250c76e2f68d9c56038a12185f5cb1d2487336c01109d993efdb7d06ac03')
 
 conflicts+=('bindle<0.1.47' 'kyko<1.3.3' 'oysterav<0.5.0' 'uqbit<0.6.1' 'uqview<0.1.6')  # uq-compat: from uQ's compat/family.toml
 
@@ -126,6 +126,9 @@ package() {
   install -Dm644 packaging/kio/uq-set-wallpaper.desktop "$pkgdir/usr/share/kio/servicemenus/uq-set-wallpaper.desktop"
   install -Dm644 packaging/uq.desktop "$pkgdir/usr/share/wayland-sessions/uq.desktop"
   install -Dm644 config/hypr/base.lua "$pkgdir/usr/share/uq/hypr/base.lua"
+  # Hyprland for start-hyprland: uQ's recovery in place of Hyprland's safe mode after a crash.
+  install -Dm755 packaging/uq-hyprland "$pkgdir/usr/lib/uq/uq-hyprland"
+  install -Dm644 config/hypr/recovery.lua "$pkgdir/usr/share/uq/hypr/recovery.lua"
   install -dm755 "$pkgdir/usr/share/uq"
   cp -r --no-preserve=ownership themes templates "$pkgdir/usr/share/uq/"
   # templates/ also holds the integration templates (widget, settings page, provider) as
@@ -170,6 +173,15 @@ package() {
   install -Dm755 packaging/banner/uq-banner "$pkgdir/usr/lib/uq/uq-banner"
   install -Dm644 packaging/banner/uq-banner-boot.service "$pkgdir/usr/lib/systemd/system/uq-banner-boot.service"
   install -Dm644 packaging/banner/uq-banner-shutdown.service "$pkgdir/usr/lib/systemd/system/uq-banner-shutdown.service"
+  # The boot splash ("Framed"): uQ's Plymouth theme, drawn by root from your theme and uQ
+  # wallpaper (uq-boot-splash.path watches /etc/uq/boot-splash.conf). Plymouth itself, the
+  # initramfs hook and the quiet kernel line come from Bindle's boot-splash module.
+  install -Dm644 splash/Render.qml "$pkgdir/usr/share/uq/splash/Render.qml"
+  install -Dm644 splash/uq.script "$pkgdir/usr/share/uq/splash/uq.script"
+  install -Dm644 splash/uq.plymouth "$pkgdir/usr/share/plymouth/themes/uq/uq.plymouth"
+  install -Dm755 packaging/splash/uq-boot-splash "$pkgdir/usr/lib/uq/uq-boot-splash"
+  install -Dm644 packaging/splash/uq-boot-splash.path "$pkgdir/usr/lib/systemd/system/uq-boot-splash.path"
+  install -Dm644 packaging/splash/uq-boot-splash.service "$pkgdir/usr/lib/systemd/system/uq-boot-splash.service"
   # ROM and retro-platform file types: names, extensions and icons for file managers and xdg-open.
   # pacman's shared-mime-info and icon-cache hooks refresh the databases after the install.
   install -Dm644 packaging/mime/uq-roms.xml "$pkgdir/usr/share/mime/packages/uq-roms.xml"

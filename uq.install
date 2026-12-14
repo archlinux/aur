@@ -9,12 +9,20 @@ _enable_banner() {
     systemctl enable --quiet uq-banner-boot.service uq-banner-shutdown.service >/dev/null 2>&1 || true
 }
 
+# Redraws the boot splash when uqd writes /etc/uq/boot-splash.conf (only with Plymouth).
+_enable_splash() {
+    command -v systemctl >/dev/null 2>&1 || return 0
+    systemctl enable --quiet uq-boot-splash.path >/dev/null 2>&1 || true
+}
+
 post_install() {
     _enable_banner
+    _enable_splash
 }
 
 post_upgrade() {
     _enable_banner
+    _enable_splash
     # uqd and the shell keep running the old version until the session restarts; asking the old
     # uqd to re-render (`uqctl reload`) would mix its code with the new templates.
     echo ":: uQ was updated. Log out and back in to start the new version."
@@ -25,5 +33,5 @@ post_upgrade() {
 # one and installs the other in the same transaction, so the banner is enabled again right after.)
 pre_remove() {
     command -v systemctl >/dev/null 2>&1 || return 0
-    systemctl disable --quiet uq-banner-boot.service uq-banner-shutdown.service >/dev/null 2>&1 || true
+    systemctl disable --quiet uq-banner-boot.service uq-banner-shutdown.service uq-boot-splash.path >/dev/null 2>&1 || true
 }
