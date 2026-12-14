@@ -20,7 +20,7 @@ pkgbase = saturn-canary-bin
 	provides = saturnmusic
 	provides = saturn-dev-bin
 	conflicts = saturn-canary-git
-	source = https://github.com/Sheathed/Saturn/releases/download/v4.0.4-dev.71/saturn-dev-4.0.4+71-linux-dev.71.deb
-	sha256sums = c0dc13fbce8d04bb046e689ade45ea47cc8954c033c6cde55f67657efc2e4d95
+	source = https://github.com/Sheathed/Saturn/releases/download/v4.0.4-dev.77/saturn-dev-4.0.4+77-linux-dev.77.deb
+	sha256sums = dd7254fe39743d9bd5a92686f9a7aa89542674e52fa481f4c85c8f420647b7fb
 
 pkgname = saturn-canary-bin
