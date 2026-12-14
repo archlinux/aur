@@ -1,6 +1,6 @@
 # Maintainer: Elmar Athmer <elmar+aur at athmer dot org>
 pkgname=silverbullet-cli
-pkgver=2.12.1
+pkgver=3.0.1
 pkgrel=1
 pkgdesc='Official command-line client for SilverBullet'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 optdepends=('xdg-utils: open URLs from the CLI')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('d263988e8ad048bf1d1338d038e3a1bfd80c80844297186d726cafbe3f8a35e5')
+sha256sums=('ed571f44d042fe860dba5ef1f1774d6b1ad481aebc55ca4b25e536901915586e')
 
 prepare() {
   cd "silverbullet-$pkgver"
