@@ -9,8 +9,18 @@ _check_sudoers() {
   fi
 }
 
+# Switching between cachy-auto-update and cachy-auto-update-bin removes the
+# other one, and its pre_remove turns the timer off. Turn it back on if the
+# settings (kept by pacman) still say so.
+_keep_timer() {
+  if grep -qsE '^[[:space:]]*Enabled[[:space:]]*=[[:space:]]*yes[[:space:]]*$' /etc/cachy-auto-update/cachy-auto-update.conf; then
+    systemctl enable --now cachy-auto-update.timer > /dev/null 2>&1 || true
+  fi
+}
+
 post_install() {
   _check_sudoers
+  _keep_timer
 
   cat <<'EOF'
 
