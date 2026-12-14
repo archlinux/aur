@@ -2,8 +2,8 @@
 # Contributor: sem.z <sem.z at protonmail dot com>
 
 pkgname="orca-slicer-latest-bin"
-pkgver=2.5.3
-_pkgver=2.5.3
+pkgver=2.5.4
+_pkgver=2.5.4
 pkgrel=1
 pkgdesc="G-code generator for 3D printers (all published versions - alpha/beta/release candidates and stable)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=("orca-slicer")
 conflicts=("orca-slicer" "orca-slicer-unstable-bin")
 replaces=("orca-slicer-unstable-bin")
 source=("https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v${_pkgver}/OrcaSlicer_Linux_AppImage_Ubuntu2404_V${_pkgver}.AppImage")
-sha512sums=('cac89c07085353d1c9e1212391365dc67ee97292afbdaf7bb276d91fe6f3babf4443172db89a6242448a69ec843b65f7dce212d168692a941076c5f61a1d5e7c')
+sha512sums=('95f3b50cc21c50cb5ba67cf1bf2869bdbcd52d0a6a0654a1d1c8832b5a8495e731e3fc801b8f9b8a29246b6b74035fd555392900ab2637d07e39eb32055caf8f')
 options=('!strip' '!debug')
 
 prepare() {
