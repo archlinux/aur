@@ -2,7 +2,7 @@
 pkgname=novadeck-bin
 _pkgname=Novadeck
 _debname="dev.mzpk.${pkgname%-bin}"
-pkgver=1.23.17
+pkgver=1.25.1
 _electronversion=45
 pkgrel=1
 pkgdesc="Desktop terminal for running Claude Code, Codex and Antigravity side by side, with one Inbox for when they need you."
@@ -20,9 +20,9 @@ source=(
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('ff0910eeff9601f28fb9fbfac297c3b6f1e1884862ee309a4eddc5a8be0b0773'
-            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums=('746c664834ed494377f989d133530b4fdfbbf34420b02c68c1934aa982ab1b6f'
+			'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
@@ -46,15 +46,14 @@ _install_icons() {
 		-type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
 }
 _delete_other_arch_files() {
-	local _archrem
-	_archrem=$([[ "${CARCH}" == "aarch64" ]] && echo x64 || echo arm)
-	find "${_app_dir}/resources" -mindepth 1 -type d \
-		\( -name '*darwin*' -o -name '*android*' -o -name "*bsd*" -o -name "*musl*" -o -name "*loong*" -o -name "*riscv*" -o -name 'win32*' -o -name "*ia32*" -o -name "*${_archrem}*" \) \
-		-prune -exec rm -rf {} +
-	find "${_app_dir}/resources" -mindepth 1 -type f \
-		\( -name '*darwin*.node' -o -name '*android*.node' -o -name 'win32*.node' -o -name "*ia32*.node" -o -name "*${_archrem}*.node" \) \
-		-prune -exec rm -rf {} +
-	rm -rf "${_app_dir}/resources/default_app.asar"
+	local r='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32' x;
+	[[ -d ${_app_dir}/resources ]] && a+=/resources
+	[[ ${CARCH:-} == aarch64 ]] && r+='|x64|amd64|x86_64' || r+='|arm64|aarch64|armv[67]l?'
+	x=".*/([^/]*[^[:alnum:]])?($r)([^[:alnum:]].*)?$"
+	find "${_app_dir}" -mindepth 1 -regextype posix-extended \
+		\( -ipath '*/assets/*' -o -ipath '*/icons/*' -o -ipath '*/locales/*' -o -ipath '*.appiconset*' -o -ipath '*.iconset*' \) -prune -o \
+		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "$x" \
+		-o \( -type f -iregex '.*/resources/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' \) \) -prune -exec rm -rf -- {} +
 }
 prepare() {
 	chmod +x "${srcdir}/${pkgname%-bin}-${pkgver}-${CARCH}.AppImage"
