@@ -1,14 +1,14 @@
 # Maintainer: Nythera Dev <https://github.com/Nythera-Dev>
-# nythera-revision: aab09d480784c38a99ac982249a7f0921c2f27a0
+# nythera-revision: bc96c22a71d4741f207be87924ede7742ecc32c9
 _pkgname=nythera-files
 pkgname=${_pkgname}-git
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc='Nythera Files native Wayland file manager'
 arch=(x86_64)
 url='https://github.com/Nythera-Dev/Nythera-Files'
 license=(MIT)
-depends=(libblake3 xxhash 'nythera-lib-git>=0.7.0-1' libnythera_lib.so
+depends=(libblake3 xxhash 'nythera-lib-git>=0.7.0-2' libnythera_lib.so
          desktop-file-utils gdk-pixbuf2 glib2 glibc jemalloc 'libarchive>=3.4.0' libgcc libstdc++
          libxkbcommon polkit shared-mime-info tomlplusplus wayland xz zlib
          gvfs gvfs-afc gvfs-dnssd gvfs-gphoto2 gvfs-smb gvfs-mtp gvfs-nfs
