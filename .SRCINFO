@@ -1,0 +1,18 @@
+pkgbase = afio-git
+	pkgdesc = Archiver & backup program with fault tolerant compression (bleeding-edge version)
+	pkgver = 2.5.2.r3.g21f0408
+	pkgrel = 1
+	url = https://github.com/kholtman/afio
+	arch = i686
+	arch = x86_64
+	license = LicenseRef-Custom
+	makedepends = git
+	depends = glibc
+	provides = afio
+	conflicts = afio
+	source = afio::git+https://github.com/kholtman/afio.git#branch=master
+	source = LICENSE
+	sha256sums = SKIP
+	sha256sums = d34be83fc92406bd5b3a8d3ac17b47e77d2795a1d833ce9ee0b33a17de21abfa
+
+pkgname = afio-git
