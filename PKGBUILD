@@ -1,6 +1,6 @@
 # Maintainer: Emiel Kollof <emiel@kollof.nl>
 pkgname=xepher
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="Xepher — WeeChat plugin for XMPP/Jabber protocol"
 arch=('x86_64' 'aarch64')
