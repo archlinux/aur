@@ -3,15 +3,18 @@
 # Unsloth's whisper.cpp fork, built from source with its own bundled ggml
 # (full build, no runtime dependency on the llama.cpp package) and ROCm/HIP
 # backend. GPU target is the build host's native architecture (no pinning).
-# The source is the pinned upstream tag tarball (release asset), not a git
-# clone: same tree, but no history download and real checksums.
+# The source is the pinned upstream tag tarball (GitHub archive), not a git
+# clone: same tree as the tag, but no history download and real checksums.
+# (The release "source" asset is not used: it can be generated from a
+# different commit than the tag, e.g. audio.cpp's asset vendored a newer ggml
+# requiring hipcub while the tag tree did not.)
 # Installed under /usr/lib/unsloth/whisper.cpp so Studio can find it via
 # UNSLOTH_WHISPER_CPP_PATH.
 
 pkgname=unsloth-whisper.cpp-rocm-git
 pkgver=v1.9.6.unsloth.17
 _commit='v1.9.6-unsloth.17'
-pkgrel=4
+pkgrel=5
 # ROCm install prefix. rocm-core exports ROCM_PATH (/etc/profile.d/rocm.sh);
 # honor it, fall back to Arch's standard prefix. All ROCm paths derive from
 # it so this builds on any ROCm layout -- nothing is machine-specific. GPU
@@ -27,11 +30,11 @@ provides=('unsloth-whisper.cpp')
 conflicts=('unsloth-whisper.cpp')
 depends=('glibc' 'gcc-libs' 'hip-runtime-amd' 'rocblas' 'hipblas' 'hipblaslt')
 makedepends=('cmake' 'ninja' 'hip-runtime-amd' 'rocblas' 'hipblas' 'hipblaslt' 'patchelf')
-source=("whisper.cpp-source-$_commit.tar.gz::https://github.com/unslothai/whisper.cpp/releases/download/$_commit/whisper.cpp-source-$_commit.tar.gz")
-sha256sums=('51cd73aaec9021d38f499ce7cb44af5938248f32cff6e323efc8be6f3dbe0bee')
+source=("whisper.cpp-$_commit.tar.gz::https://github.com/unslothai/whisper.cpp/archive/refs/tags/$_commit.tar.gz")
+sha256sums=('ec6cae66d356994335828dc0e235391fc01d17df87533f3e4d9610471d3980df')
 
 build() {
-  cd "$srcdir/whisper.cpp-$_commit"
+  cd "$srcdir/whisper.cpp-${_commit#v}"
   export HIP_PATH="$ROCM_PATH"
   export HIP_PLATFORM=amd
   # Pass the prefix explicitly to the HIP/compiler checks: the clang++ symlink
@@ -58,7 +61,7 @@ build() {
 }
 
 package() {
-  cd "$srcdir/whisper.cpp-$_commit"
+  cd "$srcdir/whisper.cpp-${_commit#v}"
   local _dest="$pkgdir/usr/lib/unsloth/whisper.cpp"
   install -dm755 "$_dest/build/bin"
   install -Dm755 build/bin/whisper-server "$_dest/build/bin/whisper-server"
