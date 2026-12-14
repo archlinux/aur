@@ -1,13 +1,17 @@
 # Maintainer: Sokpiseth Thin <sokpiseth.thin@gmail.com>
 pkgname=rustzone-bin
 _pkgname=rustzone
-pkgver=0.8.7
+pkgver=0.8.8
 pkgrel=1
 pkgdesc="Native student client for DMU LearningZone (prebuilt binary)"
 arch=('x86_64')
 url="https://github.com/qwlsp/rustzone"
 license=('MIT')
 depends=(
+  'gstreamer'
+  'gst-plugins-base'
+  'gst-plugins-good'
+  'gst-libav'
   'fontconfig'
   'gcc-libs'
   'glibc'
@@ -18,6 +22,8 @@ depends=(
   'xdg-utils'
 )
 optdepends=(
+  'python-gobject: default application icons (with gtk3)'
+  'gtk3: default application icons (with python-gobject)'
   'chromium: 1-click DMU SSO sign-in popup'
   'libsecret: store DMU credentials in the system keyring'
   'libnotify: desktop notifications for new grades, slides, and announcements'
@@ -26,7 +32,7 @@ provides=('rustzone')
 conflicts=('rustzone')
 options=('!strip')
 source=("${_pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-x86_64.tar.gz")
-sha256sums=('12ca107c0a09d91a00038a1c23b656ea4ba6583735dd9fc9e2a31f5d3b898abc')
+sha256sums=('b6f798b5f5773ada0ac8973d364b3804aaa1b8b310457614643663917ba08219')
 
 package() {
   cd "${_pkgname}-${pkgver}"
