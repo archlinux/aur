@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=JabRef 6 (beta)
+GenericName=BibTeX Editor
+Comment=Graphical Java application for managing BibTeX and biblatex (.bib) databases (pre-release)
+Type=Application
+Terminal=false
+Icon=jabref-beta
+Exec=jabref-beta %U
+Keywords=bibtex;biblatex;latex;bibliography
+Categories=Office;
+MimeType=text/x-bibtex;

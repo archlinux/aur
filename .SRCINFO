@@ -1,0 +1,27 @@
+pkgbase = jabref-beta-bin
+	pkgdesc = Graphical Java application for managing BibTeX and biblatex (.bib) databases (6.0 pre-release, bundled JRE)
+	pkgver = 6.0beta2
+	pkgrel = 1
+	url = https://www.jabref.org
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	license = GPL-2.0-only WITH Classpath-exception-2.0
+	depends = gtk3
+	depends = libxtst
+	depends = alsa-lib
+	depends = fontconfig
+	depends = hicolor-icon-theme
+	optdepends = python: native messaging host for the JabRef browser extension
+	options = !strip
+	options = !debug
+	source = jabref-beta.desktop
+	source = LICENSE-v6.0-beta.2::https://raw.githubusercontent.com/JabRef/jabref/v6.0-beta.2/LICENSE
+	sha256sums = 6bb226b6125a02fde707a21931cb2b3c7f895bfabc9b61cddca19d137c0091bd
+	sha256sums = a5ab0964b6b181662a2728091a97a8c6e9f7eb0165e4d48738741c13f95c889d
+	source_x86_64 = JabRef-portable_linux-v6.0-beta.2.tar.gz::https://github.com/JabRef/jabref/releases/download/v6.0-beta.2/JabRef-portable_linux.tar.gz
+	sha256sums_x86_64 = f4bfedeb11564febc278e0796d8e5f6fba80791c26378f68f3b9b0fa6937d852
+	source_aarch64 = JabRef-portable_linux_arm64-v6.0-beta.2.tar.gz::https://github.com/JabRef/jabref/releases/download/v6.0-beta.2/JabRef-portable_linux_arm64.tar.gz
+	sha256sums_aarch64 = 5c5541ba2184572d2368f4c0497cbf8fefe91bf221f3081741a3a1e6e9b9d3df
+
+pkgname = jabref-beta-bin
