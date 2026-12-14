@@ -1,0 +1,93 @@
+From ff02f3faa28f933a4ddb632480d5aebda34b4b4f Mon Sep 17 00:00:00 2001
+From: Joao Azevedo <azevedo@adacore.com>
+Date: Fri, 16 Oct 2026 11:18:11 +0000
+Subject: [PATCH] Fix label and separator texts read from JSON
+
+---
+ src/prettier_ada-documents-json.adb           | 25 +++++++++++++------
+ .../json/alignment_table_separator/input.json | 22 ++++++++++++++++
+ .../json/alignment_table_separator/test.yaml  |  3 +++
+ 3 files changed, 43 insertions(+), 7 deletions(-)
+ create mode 100644 testsuite/tests/json/alignment_table_separator/input.json
+ create mode 100644 testsuite/tests/json/alignment_table_separator/test.yaml
+
+diff --git a/src/prettier_ada-documents-json.adb b/src/prettier_ada-documents-json.adb
+index 5bfa65c..75ad152 100644
+--- a/src/prettier_ada-documents-json.adb
++++ b/src/prettier_ada-documents-json.adb
+@@ -560,8 +560,16 @@ package body Prettier_Ada.Documents.Json is
+                  Wrap_Command (new Command_Type'(To_Command_Line (Json)), Id);
+ 
+             elsif Command_Text = "label" then
+-               return
+-                 Wrap_Command (new Command_Type'(To_Command_Label (Json)), Id);
++               --  Allocate from a constant and not from the function call:
++               --  GNAT moves a function result to the heap without calling
++               --  Adjust, and a short VSS string then still refers to its
++               --  old place on the secondary stack.
++
++               declare
++                  Command : constant Command_Type := To_Command_Label (Json);
++               begin
++                  return Wrap_Command (new Command_Type'(Command), Id);
++               end;
+ 
+             elsif Command_Text = "lineSuffix" then
+                return
+@@ -584,11 +592,14 @@ package body Prettier_Ada.Documents.Json is
+                    (new Command_Type'(To_Command_Alignment_Table (Json)), Id);
+ 
+             elsif Command_Text = "alignmentTableSeparator" then
+-               return
+-                 Wrap_Command
+-                   (new Command_Type'
+-                          (To_Command_Alignment_Table_Separator (Json)),
+-                    Id);
++               --  Allocate from a constant, as for "label" above
++
++               declare
++                  Command : constant Command_Type :=
++                    To_Command_Alignment_Table_Separator (Json);
++               begin
++                  return Wrap_Command (new Command_Type'(Command), Id);
++               end;
+ 
+             else
+                --  TODO: Raise a better exception
+diff --git a/testsuite/tests/json/alignment_table_separator/input.json b/testsuite/tests/json/alignment_table_separator/input.json
+new file mode 100644
+index 0000000..49f1b06
+--- /dev/null
++++ b/testsuite/tests/json/alignment_table_separator/input.json
+@@ -0,0 +1,22 @@
++{
++    "kind": "list",
++    "id": 1,
++    "list": [
++        {
++            "kind": "command",
++            "id": 2,
++            "command": {
++                "command": "alignmentTableSeparator",
++                "text": "=>"
++            }
++        },
++        {
++            "kind": "command",
++            "id": 3,
++            "command": {
++                "command": "alignmentTableSeparator",
++                "text": ":"
++            }
++        }
++    ]
++}
+diff --git a/testsuite/tests/json/alignment_table_separator/test.yaml b/testsuite/tests/json/alignment_table_separator/test.yaml
+new file mode 100644
+index 0000000..312f543
+--- /dev/null
++++ b/testsuite/tests/json/alignment_table_separator/test.yaml
+@@ -0,0 +1,3 @@
++description: |
++    JSON (de)serialization test: alignmentTableSeparator command
++driver: serialization
