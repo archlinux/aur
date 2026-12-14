@@ -2,7 +2,7 @@
 # Builds mailroom from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-mailroom
 _app=mailroom
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Catches the mail your local apps send over SMTP, like Mailpit, so you can read it instead of sending it, with Rosé Pine themes"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 optdepends=('xdg-utils: open mail and attachments in the browser')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('76e8afe61fa0ff2ca76e68b45cb5c2ea29174494a9cf12717bced9723e82643c')
+sha256sums=('75cfdce2472588b10d4e1b69ab5979bc604eb6a02b7bf925126d0e8723a40661')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
@@ -37,7 +37,6 @@ package() {
   cd "soroi-desktop-$_app-v$pkgver"
   install -Dm755 target/release/mailroom "$pkgdir/usr/bin/mailroom"
   install -Dm644 apps/mailroom/assets/mailroom.desktop "$pkgdir/usr/share/applications/mailroom.desktop"
-  install -Dm644 apps/mailroom/assets/mailroom.shortcuts "$pkgdir/usr/share/beacon/shortcuts/mailroom.shortcuts"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "apps/mailroom/assets/icons/mailroom-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/mailroom.png"
   done
