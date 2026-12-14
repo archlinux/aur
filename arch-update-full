@@ -1,21 +1,8 @@
 #!/bin/bash
 
 #=================================
-
 SHELL=${SHELL:-/bin/bash}
 
-# ==========================================
-# PALETA GRADIENTE: NEON BLUE -> ROXO SUAVE, LAVANDA //  GRADIENT PALETTE: NEON BLUE -> SOFT PURPLE, LAVENDER
-# ==========================================
-GRAD_1="\e[38;2;0;220;255m"   # Neon Blue
-GRAD_2="\e[38;2;80;185;255m"  # Azul Claro
-GRAD_3="\e[38;2;130;160;250m" # Azul Lavanda
-GRAD_4="\e[38;2;170;135;245m" # Roxo Suave
-GRAD_5="\e[38;2;190;120;235m" # Roxo Pastel
-GRAD_6="\e[38;2;160;100;210m" # Roxo Atenuado
-NC="\e[0m"                    # Reset de Cor
-
-#=================================
 #Paletas cores do tux 
 # Cores clássicas e limpas
 BLUE="\e[1;34m"
@@ -26,17 +13,14 @@ NC="\e[0m"
 #===================================
 # --- PALETA DE CORES NEON ---
 ASSINATURA_COR='\033[1;37m' 
-NEON_BLUE='\033[1;36m' 
-PINK_NEON='\033[1;35m'
-GREEN_NEON='\033[1;32m'
-YELLOW_NEON='\033[1;33m'
-#GRAY_NEON='\033[0;90m'  
-NC='\033[0m' 
-WHITE='\033[1;37m'
-CYAN_NEON='\033[1;36m'
-MAGENTA_NEON='\033[1;35m'
-RED_NEON='\033[1;31m'
-WHITE_NEON='\033[1;37m'
+NC="\033[0m"
+CYAN_NEON="\033[1;36m"
+GREEN_NEON="\033[1;32m"
+YELLOW_NEON="\033[1;33m"
+NEON_BLUE="\033[1;34m"
+WHITE_NEON='\033[1;97m'
+PINK_NEON="\e[38;2;255;105;180m"
+RED_NEON="\e[38;2;255;50;50m"
 COLUMNS=$(tput cols)
 LARGURA_BOX=64
 
@@ -141,73 +125,105 @@ echo -e "${PINK_NEON}--- INICIANDO REGISTRO DE SESSÃO: $DATA_LOG ---${NC}"
 
 # --- VERIFICAÇÃO DE IDIOMA DO SISTEMA // SYSTEM LANGUAGE CHECK -----------------------------------------------------------------------------------<<<
 VERIFICAR_IDIOMA() {
-    
-    local sys_locale="${LC_ALL:-${LANG:-$LC_MESSAGES}}"
-    
-   
-    local sys_lang="${sys_locale%%.*}"
+    local raw_locale=""
+    local lang_first="${LANGUAGE%%:*}"
 
-    
-    IDIOMA_SISTEMA=""
+    if [[ -n "${LC_ALL:-}" ]]; then
+        raw_locale="$LC_ALL"
+    elif [[ -n "$lang_first" ]]; then
+        raw_locale="$lang_first"
+    elif [[ -n "${LC_MESSAGES:-}" ]]; then
+        raw_locale="$LC_MESSAGES"
+    elif [[ -n "${LANG:-}" ]]; then
+        raw_locale="$LANG"
+    fi
 
-    echo -e "${CYAN_NEON}[LANG CHECK] Detectando idioma do sistema operacional...${NC}"
+    # Remove espaços nas pontas, encoding (.UTF-8) e modificadores (@euro)
+    local sys_lang=""
+    read -r sys_lang <<< "$raw_locale" || true
+    sys_lang="${sys_lang%%.*}"
+    sys_lang="${sys_lang%%@*}"
 
-    case "$sys_lang" in
-        pt*|PT*)
+    # Normaliza maiúsculas/minúsculas, espaços e hífens ("PT BR", "Pt br", "pt-BR" -> "pt_br")
+    local sys_norm="${sys_lang,,}"
+    sys_norm="${sys_norm// /_}"
+    sys_norm="${sys_norm//-/_}"
+    while [[ "$sys_norm" == *__* ]]; do
+        sys_norm="${sys_norm//__/_}"
+    done
+    sys_norm="${sys_norm#_}"
+    sys_norm="${sys_norm%_}"
+
+    IDIOMA_SISTEMA="EN_US"
+
+    echo -e "${CYAN_NEON}[LANG CHECK] Detecting system language...${NC}"
+
+    case "$sys_norm" in
+        pt|pt_*|ptbr)
             IDIOMA_SISTEMA="PT_BR"
-            if [[ "$sys_lang" == "pt_BR" ]]; then
+            if [[ "$sys_norm" == "pt_br" || "$sys_norm" == "ptbr" ]]; then
                 echo -e "${GREEN_NEON}[LANG] Idioma detectado: '$sys_lang' ===> Padrão definido: PT-BR (Português Brasil)${NC}"
             else
                 echo -e "${YELLOW_NEON}[LANG] Idioma detectado: '$sys_lang' ===> Mapeado para: PT-BR (Português Brasil)${NC}"
             fi
             ;;
 
-        es*|ES*)
-            IDIOMA_SISTEMA="ES_ES"
-            if [[ "$sys_lang" == "es_ES" ]]; then
-                echo -e "${GREEN_NEON}[LANG] Idioma detectado: '$sys_lang' ===> Padrão definido: ES-ES (Español España)${NC}"
+        en|en_*|enus)
+            IDIOMA_SISTEMA="EN_US"
+            if [[ "$sys_norm" == "en_us" || "$sys_norm" == "enus" ]]; then
+                echo -e "${GREEN_NEON}[LANG] Language detected: '$sys_lang' ===> Standard set: EN-US (English United States)${NC}"
             else
-                echo -e "${YELLOW_NEON}[LANG] Idioma detectado: '$sys_lang' ===> Mapeado para: ES-ES (Español España)${NC}"
+                echo -e "${YELLOW_NEON}[LANG] Language detected: '$sys_lang' ===> Mapped to: EN-US (English United States)${NC}"
             fi
             ;;
 
-        en*|EN*)
-            IDIOMA_SISTEMA="EN_US"
-            if [[ "$sys_lang" == "en_US" ]]; then
-                echo -e "${GREEN_NEON}[LANG] Idioma detectado: '$sys_lang' ===> Padrão definido: EN-US (English United States)${NC}"
+        es|es_*|eses)
+            IDIOMA_SISTEMA="ES_ES"
+            if [[ "$sys_norm" == "es_es" || "$sys_norm" == "eses" ]]; then
+                echo -e "${GREEN_NEON}[LANG] Idioma detectado: '$sys_lang' ===> Estándar definido: ES-ES (Español España)${NC}"
             else
-                # Mapeia qualquer variação de inglês (en_CA, en_GB, en_AU, etc.) para EN-US
-                echo -e "${YELLOW_NEON}[LANG] Idioma detectado: '$sys_lang' ===> Mapeado para: EN-US (English United States)${NC}"
+                echo -e "${YELLOW_NEON}[LANG] Idioma detectado: '$sys_lang' ===> Mapeado a: ES-ES (Español España)${NC}"
             fi
             ;;
 
         *)
             IDIOMA_SISTEMA="EN_US"
             if [[ -n "$sys_lang" ]]; then
-                # Idioma não suportado diretamente (ex: ja_JP, fr_FR) caindo no Fallback EN-US
-                echo -e "${YELLOW_NEON}[LANG] Idioma não suportado: '$sys_lang' ===> Aplicando Fallback: EN-US (English United States)${NC}"
+                echo -e "${YELLOW_NEON}[LANG] Unsupported language: '$sys_lang' ===> Fallback applied: EN-US (English United States)${NC}"
             else
-                echo -e "${NEON_BLUE}[LANG] Nenhum locale definido no ambiente ===> Aplicando Padrão Global: EN-US${NC}"
+                echo -e "${NEON_BLUE}[LANG] No locale defined in environment ===> Global default applied: EN-US${NC}"
             fi
             ;;
     esac
+
+    export IDIOMA_SISTEMA
     echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
     echo ""
-
 }
 
 #=========================================================================================================
 
 msg() {
-    local pt_msg="$1"  # 1º argumento: Português (PT-BR)
-    local en_msg="$2"  # 2º argumento: Inglês (EN-US)
-    local es_msg="$3"  # 3º argumento: Espanhol (ES-ES)
+    local pt_msg="${1:-}"            # 1º argumento: Português (PT-BR)
+    local en_msg="${2:-$pt_msg}"     # 2º argumento: Inglês (EN-US)
+    local es_msg="${3:-$en_msg}"     # 3º argumento: Espanhol (ES-ES)
 
-    case "$IDIOMA_SISTEMA" in
-        "PT_BR") echo -e "$pt_msg" ;;
-        "EN_US") echo -e "$en_msg" ;;
-        "ES_ES") echo -e "$es_msg" ;;
-        *)       echo -e "$en_msg" ;; # Fallback padrão para Inglês
+    # Também normaliza IDIOMA_SISTEMA caso seja sobrescrito manualmente fora da VERIFICAR_IDIOMA
+    local lang="${IDIOMA_SISTEMA:-EN_US}"
+    lang="${lang,,}"
+    lang="${lang// /_}"
+    lang="${lang//-/_}"
+    while [[ "$lang" == *__* ]]; do
+        lang="${lang//__/_}"
+    done
+    lang="${lang#_}"
+    lang="${lang%_}"
+
+    case "$lang" in
+        pt|pt_*|ptbr) echo -e "$pt_msg" ;;
+        en|en_*|enus) echo -e "$en_msg" ;;
+        es|es_*|eses) echo -e "$es_msg" ;;
+        *)            echo -e "$en_msg" ;; # Fallback padrão para Inglês
     esac
 }
 export -f msg
@@ -218,37 +234,53 @@ export -f msg
 CABECALHO_MENU() {
     clear
     echo ""
-   msg "${GREEN_NEON}🐧 Bem-vindo ao...${NC}" \
-       "${GREEN_NEON}🐧 Welcome to...${NC}" \
-       "${GREEN_NEON}🐧 Bienvenido a...${NC}"
+   msg "${CYAN_NEON}🐧 Bem-vindo ao...${NC}" \
+       "${CYAN_NEON}🐧 Welcome to...${NC}" \
+       "${CYAN_NEON}🐧 Bienvenido a...${NC}"
     echo ""
-        echo -e "${GRAD_1} † ▄█████▄  ██████▄  ▄██████▄ ██╗  ██╗    ██╗  ██╗ ██████╗  ██████╗  ▄█████▄  ████████╗ ███████╗ †${NC}"
-        echo -e "${GRAD_2}   ██▓▀▀██╗ ██▓▀▀██╗ ██▓▀▀▀▀╝ ██║  ██║    ██║  ██║ ██▓▀▀██╗ ██▓▀▀██╗ ██▓▀▀██╗ ╚══██▓══╝ ██▓▀▀▀▀╝  ${NC}"
-        echo -e "${GRAD_3}   ██▒████║ ██▒███╔╝ ██▒      ███████║    ██║  ██║ ██▒███╔╝ ██▒  ██║ ██▒████║    ██▒    █████╗    ${NC}"
-        echo -e "${GRAD_4}   ██░▀▀██║ ██░▀▀██╗ ██░      ██╔══██║    ██║  ██║ ██░▀▀▀   ██░  ██║ ██░▀▀██║    ██░    ██╔══╝    ${NC}"
-        echo -e "${GRAD_5}   ██║  ██║ ██║  ██║ ▀██████╗ ██║  ██║    ▀█████╔╝ ██║      ██████╔╝ ██║  ██║    ██║    ███████╗  ${NC}"
-        echo -e "${GRAD_6} † ╚═╝  ╚═╝ ╚═╝  ╚═╝  ╚═════╝ ╚═╝  ╚═╝     ╚════╝  ╚═╝      ╚═════╝  ╚═╝  ╚═╝    ╚═╝    ╚══════╝ †${NC}"
-        echo -e "                                  ${GRAD_4} ███████╗ ██╗  ██╗ ██╗      ██╗      ${NC}"
-        echo -e "                                  ${GRAD_4} ██▓▀▀▀▀╝ ██║  ██║ ██║      ██║      ${NC}"
-        echo -e "                                  ${GRAD_5} ██▒███╗  ██║  ██║ ██║      ██║      ${NC}"
-        echo -e "                                  ${GRAD_5} ██░▀▀▀╝  ██║  ██║ ██║      ██║      ${NC}"
-        echo -e "                                  ${GRAD_6} ██║      ▀█████╔╝ ███████╗ ███████╗ ${NC}"
-        echo -e "                                  ${GRAD_6} ╚═╝       ╚════╝  ╚══════╝ ╚══════╝ ${NC}"
+    sleep 0.8
+    echo -e "                                                        \e[38;5;32m▗\e[38;5;81m▄▄\e[38;5;25m▄\e[0m"
+    echo -e "                                                    \e[38;5;38m▄\e[38;5;81m▄\e[48;5;38m \e[48;5;45m▀ \e[38;5;38;48;5;25m▐▀\e[38;5;45;48;5;32m▐\e[48;5;81m▄▄\e[38;5;32;49m▙\e[38;5;81m▄\e[0m"
+    echo -e "                                                 \e[38;5;38m▄\e[38;5;81m▟\e[48;5;45m▀ \e[38;5;25m▄\e[38;5;18;48;5;32m▄\e[38;5;19;48;5;25m▄\e[48;5;18m▄▄█\e[48;5;25m▙▄\e[38;5;38;48;5;18m▘\e[38;5;25;48;5;45m▄\e[38;5;38m▖\e[38;5;81m▝\e[38;5;32m▀\e[38;5;81;49m▄\e[0m"
+    echo -e "                                              \e[38;5;25m▗\e[38;5;81m▄\e[48;5;39m▀\e[38;5;45m▘\e[38;5;18;48;5;32m▗\e[38;5;45m▘\e[38;5;39;48;5;25m▄▄\e[48;5;19m▄\e[38;5;26m▄\e[38;5;25m▄▄▄▄▄▄▄\e[48;5;18m▄\e[48;5;38m▙\e[48;5;45m▟\e[38;5;38m▌\e[38;5;39;48;5;81m▄\e[38;5;81;49m▙▖\e[0m"
+    echo -e "  \e[38;5;87;48;5;117m▄▄▄▄▄\e[38;5;25;49m▙  \e[38;5;81m▟\e[38;5;87;48;5;117m▄▄▄▄\e[48;5;32m▄\e[38;5;123;49m▄   \e[38;5;117m▄▟\e[48;5;87m▀▀\e[49m▙▄  \e[38;5;81m▟\e[38;5;87;48;5;117m▄▄\e[38;5;25;49m▙ \e[38;5;87;48;5;117m▄▄▄\e[38;5;17;49m▖        \e[38;5;81m▟\e[48;5;32m▀\e[38;5;39m▀\e[48;5;25m▀\e[38;5;195m▄\e[38;5;231;48;5;117m▄\e[48;5;153m▄▄\e[48;5;81m▄\e[38;5;153;48;5;39m▄\e[38;5;81m▖\e[38;5;26m▀█\e[49m███████\e[48;5;231m▟\e[48;5;25m▄\e[38;5;32m▀\e[38;5;39m▜▀\e[38;5;81;49m▙\e[38;5;117m▖\e[0m"
+    echo -e " \e[38;5;25m▗\e[38;5;51m██\e[48;5;32m▛\e[49m██\e[48;5;18m▌\e[49m  \e[48;5;38m▐\e[49m██\e[48;5;19m▛\e[48;5;25m▜\e[49m██\e[48;5;25m▌\e[38;5;17;49m▖\e[38;5;81m▐\e[48;5;51m \e[38;5;51;49m█\e[38;5;18;48;5;45m▗\e[38;5;19;48;5;51m▖\e[38;5;51;49m██\e[38;5;17;48;5;81m▝\e[49m▖\e[38;5;51;48;5;25m▐\e[49m██\e[38;5;17;48;5;38m▐\e[49m \e[38;5;51m███\e[38;5;17m▌      \e[38;5;81m▄\e[48;5;39m▀ \e[38;5;25m▄\e[48;5;117m▀\e[38;5;153;48;5;231m▘\e[38;5;159m▗▄ \e[38;5;195m▐▌ \e[38;5;117m▜\e[38;5;81;48;5;39m▖\e[38;5;26m▝\e[49m█\e[48;5;231m▟▙█▟▛█▌██\e[48;5;18m▙\e[38;5;39;48;5;25m▝\e[48;5;32m▜\e[48;5;81m▙\e[38;5;81;49m▙\e[0m"
+    echo -e " \e[38;5;38m▐\e[48;5;45m  \e[38;5;25m▐  ▐\e[38;5;17;49m▌ \e[38;5;45;48;5;32m▐██\e[38;5;17;48;5;38m▐\e[38;5;25;49m▜\e[48;5;45m  \e[38;5;32m▐\e[38;5;17;49m▌\e[38;5;45;48;5;38m▐██\e[38;5;17;48;5;25m▐\e[38;5;25;49m▜\e[48;5;45m  \e[38;5;32m▐\e[38;5;17;49m▌\e[38;5;45;48;5;25m▐██\e[38;5;17;48;5;38m▐\e[49m \e[48;5;45m   \e[49m▌     \e[38;5;81m▟\e[38;5;32;48;5;33m▘\e[38;5;25;48;5;39m▄\e[38;5;18;48;5;32m▞\e[38;5;81m▐\e[38;5;231;48;5;117m▐\e[48;5;195m▀▘▝▀▀\e[48;5;159m▀\e[48;5;195m▀\e[48;5;159m▛\e[48;5;81m \e[48;5;39m \e[38;5;32;48;5;26m▄▄▄▖\e[38;5;26;49m████\e[48;5;231m▜\e[49m███\e[48;5;25m▄\e[38;5;39m▀\e[48;5;32m▚\e[48;5;81m▄\e[38;5;117;49m▖\e[0m"
+    echo -e " \e[38;5;45m▐\e[48;5;39m▀▀\e[38;5;17;48;5;32m▐\e[38;5;39;48;5;45m▖▄\e[38;5;38m▐\e[38;5;17;49m▌ \e[38;5;45;48;5;32m▐\e[48;5;39m▀▀\e[38;5;17;48;5;81m▝\e[38;5;81;49m▟\e[38;5;39;48;5;45m▄▄\e[48;5;25m▌\e[38;5;17;49m▌\e[38;5;45;48;5;32m▐\e[48;5;39m▀▀\e[38;5;17;48;5;25m▐\e[38;5;25;49m▝\e[38;5;18;48;5;45m▄▄\e[48;5;38m▄\e[38;5;17;49m▌\e[38;5;45;48;5;25m▐\e[48;5;39m▀▀\e[48;5;18m▙\e[38;5;38;49m▟\e[38;5;39;48;5;45m▄▄▄\e[38;5;17;49m▌   \e[38;5;32m▗\e[48;5;81m▚\e[48;5;33m \e[38;5;18m▗\e[38;5;26;48;5;25m▄\e[48;5;33m▙\e[48;5;39m \e[38;5;117;48;5;81m▝\e[48;5;195m▖\e[38;5;195;49m█\e[48;5;159m▄█▙\e[38;5;81m▗\e[38;5;38;48;5;117m▗\e[38;5;25m▄\e[38;5;16m▄\e[48;5;81m▄▄▄▄\e[38;5;17;48;5;123m▄\e[38;5;25;48;5;81m▄\e[38;5;32m▀\e[38;5;26m▀\e[48;5;32m▜█████\e[48;5;18m▙\e[38;5;33;48;5;25m▝█\e[48;5;117m▙\e[38;5;117;49m▖\e[0m"
+    echo -e " \e[38;5;32m▟\e[48;5;39m  \e[38;5;17;48;5;25m▐\e[38;5;39;48;5;32m▐██\e[38;5;18;49m▌ \e[38;5;39;48;5;25m▐██\e[48;5;32m▛\e[48;5;33m▜█\e[48;5;26m▙\e[38;5;18;49m▛ \e[38;5;39;48;5;32m▐██\e[38;5;17;48;5;25m▐\e[49m     \e[38;5;39;48;5;25m▐██\e[48;5;32m▛▀███\e[38;5;17;49m▌  \e[38;5;25m▗\e[38;5;33;48;5;81m▗\e[48;5;26m▞\e[38;5;18;48;5;32m▄\e[48;5;27m▘  \e[38;5;33m▝\e[48;5;39m▖\e[38;5;81m▀\e[38;5;117m▀\e[38;5;81;48;5;195m▄▄▄\e[48;5;17m▌\e[38;5;16;49m██████\e[48;5;17m▛\e[48;5;81m▀▀\e[48;5;17m▚\e[48;5;81m▄\e[38;5;17m▖\e[38;5;33m▀\e[48;5;27m▄▄\e[38;5;231m▐\e[38;5;33m▌ \e[38;5;26m▝\e[48;5;18m▞\e[48;5;33m▄\e[38;5;117m▝\e[49m▖\e[0m"
+    echo -e " \e[38;5;33;48;5;25m▐██\e[38;5;17;48;5;18m▐\e[38;5;33;48;5;25m▐██\e[38;5;17m▐\e[49m \e[38;5;33;48;5;25m▐██\e[38;5;17;48;5;26m▐\e[38;5;26;49m▜\e[48;5;33m  \e[38;5;18m▐\e[49m \e[38;5;33;48;5;26m▐██\e[38;5;17;48;5;25m▐\e[38;5;25;49m▗\e[38;5;81m▄▄\e[38;5;32m▄\e[38;5;17m▖\e[38;5;33;48;5;25m▐██\e[38;5;17;48;5;26m▐\e[38;5;18;49m▜\e[48;5;33m   \e[38;5;17;49m▌  \e[38;5;81m▟\e[48;5;33m \e[38;5;18m▗▘\e[38;5;33;49m██████\e[48;5;39m▄▄▄▄\e[38;5;17;48;5;81m▝\e[48;5;16m \e[38;5;16;49m█████\e[48;5;17m▙\e[38;5;87m▀▀\e[38;5;16m▟\e[49m██\e[48;5;38m▙\e[48;5;117m▄\e[38;5;25;48;5;81m▄\e[38;5;39m▀\e[38;5;33m▀\e[48;5;39m▜\e[49m█\e[48;5;25m▙▝\e[49m█\e[48;5;117m▌\e[38;5;25;49m▖\e[0m"
+    echo -e " \e[48;5;27m \e[38;5;27;49m██\e[38;5;33;48;5;25m▄\e[38;5;27m▟\e[49m██\e[38;5;17;48;5;26m▐\e[49m \e[38;5;27;48;5;25m▐\e[49m██\e[38;5;17;48;5;26m▐\e[38;5;27;49m▐██\e[48;5;18m▌\e[38;5;17;49m▌\e[38;5;27;48;5;26m▐\e[49m██\e[38;5;17;48;5;19m▐\e[38;5;25;49m▐\e[38;5;27m██\e[48;5;26m▌\e[38;5;17;49m▌\e[38;5;27;48;5;25m▐\e[49m██\e[38;5;17;48;5;26m▐\e[49m \e[38;5;27m███\e[38;5;17m▌ \e[38;5;117m▐\e[38;5;81;48;5;26m▘\e[38;5;25;48;5;33m▄▛\e[38;5;33;49m██████████\e[38;5;81;48;5;39m▗\e[48;5;25m▀\e[38;5;16m▟\e[49m███████████████\e[48;5;25m▄\e[38;5;17;48;5;81m▄\e[38;5;39m▀\e[38;5;33m▜\e[48;5;18m▙\e[38;5;26m▜\e[48;5;33m▄\e[38;5;81;49m▙\e[0m"
+    echo -e "\e[38;5;25m▗\e[38;5;27m██\e[48;5;20m▛\e[48;5;18m▀▜\e[49m██\e[48;5;18m▌\e[49m \e[48;5;25m▐\e[49m██\e[38;5;17;48;5;26m▐\e[38;5;27;49m▐██\e[48;5;18m▌\e[38;5;17;49m▌\e[38;5;27;48;5;19m▐\e[49m██\e[38;5;32;48;5;18m▄\e[49m▟\e[38;5;27m██\e[48;5;19m▌\e[38;5;17;49m▌\e[38;5;27;48;5;25m▐\e[49m██\e[38;5;17;48;5;26m▐\e[49m \e[38;5;27m███\e[38;5;17m▌ \e[38;5;159;48;5;32m▖\e[38;5;27;49m█\e[48;5;18m▌\e[38;5;26;48;5;39m▘\e[38;5;33m▀▀▀▀▀▀▀▀▀▀ \e[38;5;16;48;5;81m▐\e[49m██\e[48;5;17m▙▄█▄\e[49m█████\e[48;5;38m▛▀▀\e[48;5;39m▀▀▀▀\e[38;5;17m▀\e[38;5;81m▀▘\e[38;5;26;48;5;18m▞\e[38;5;27;49m█\e[48;5;81m▌\e[38;5;32;49m▖\e[0m"
+    echo -e "\e[38;5;25m▐\e[48;5;21m  \e[38;5;18m▐\e[38;5;17;49m▌\e[38;5;18m▜\e[48;5;21m  \e[38;5;19m▐\e[38;5;17;49m▌\e[38;5;21;48;5;19m▐██\e[38;5;17;48;5;20m▐\e[38;5;21;49m▐██\e[48;5;18m▌\e[38;5;17;49m▌\e[38;5;19m▝\e[38;5;18;48;5;20m▖\e[48;5;21m    \e[38;5;19m▄\e[38;5;20;48;5;17m▘\e[38;5;17;49m▘\e[38;5;21;48;5;19m▐██\e[38;5;17;48;5;20m▐\e[49m \e[48;5;21m   \e[49m▌\e[38;5;38m▗\e[38;5;27;48;5;81m▐\e[48;5;26m▀\e[38;5;18m▌\e[38;5;39;49m████████\e[48;5;81m▀▀▀▀▘\e[38;5;17;48;5;16m▗▄▄▄▖  \e[38;5;16;49m███\e[48;5;81m▛\e[38;5;25m▘\e[38;5;39m▝\e[48;5;45m▜\e[49m███████\e[48;5;18m▌\e[38;5;25;48;5;27m▖\e[38;5;26m▄\e[38;5;117;49m▌\e[0m"
+    echo -e "\e[38;5;17m▝\e[38;5;18m▀▀▀\e[38;5;17m▘ \e[38;5;18m▀▀▀\e[38;5;17m▘\e[38;5;18m▝▀▀\e[38;5;17m▀▝\e[38;5;18m▀▀▀\e[38;5;17m▘  \e[38;5;18m▀▀▀▀\e[38;5;17m▀▘ \e[38;5;18m▝▀▀\e[38;5;17m▀ \e[38;5;18m▀▀▀\e[38;5;17m▘\e[38;5;117m▐\e[38;5;27;48;5;33m▐\e[48;5;26m▖\e[38;5;39;48;5;17m▐█████\e[48;5;81m▀\e[38;5;25m▗\e[38;5;16m▄\e[38;5;87;48;5;25m▗\e[38;5;38;48;5;16m▖\e[38;5;16;49m█\e[38;5;81;48;5;17m▐\e[38;5;16;48;5;25m▐\e[49m█████\e[48;5;17m▙▄▄▄\e[38;5;81m▗\e[38;5;38m▞\e[38;5;81m▘\e[38;5;51;48;5;25m▄\e[38;5;16m▗\e[38;5;17;48;5;81m▄\e[38;5;39m▀\e[48;5;45m▜████\e[48;5;32m▌\e[38;5;27;48;5;18m▐█\e[38;5;81;49m▙\e[0m"
+    echo -e "                                     \e[38;5;159m▐\e[48;5;27m \e[38;5;26m▐\e[38;5;81;48;5;18m▐███\e[48;5;25m▀\e[48;5;16m▀\e[38;5;25m▘\e[38;5;16;49m██\e[48;5;17m▙█\e[48;5;81m▛▗\e[48;5;25m▟\e[48;5;17m▄█▄▖▀▀▀▀\e[48;5;81m▛\e[38;5;32;48;5;17m▞\e[38;5;81;48;5;16m▘   \e[38;5;16;49m█\e[48;5;17m▙\e[48;5;25m▄\e[48;5;81m▄\e[38;5;38m▖  ▐\e[38;5;27;48;5;18m▐\e[49m█\e[38;5;32;48;5;81m▐\e[0m"
+    echo -e "                                     \e[38;5;159m▐\e[38;5;26;48;5;27m▄▟\e[38;5;81;48;5;25m▐\e[49m████\e[48;5;38m▄\e[48;5;32m▄\e[48;5;17m▙\e[38;5;16m▜\e[49m██\e[48;5;25m▛\e[48;5;81m▐\e[48;5;17m▛▀█▀▀\e[49m███\e[48;5;25m▛\e[48;5;32m▘\e[48;5;25m▐██\e[49m██\e[48;5;32m▘\e[38;5;81m▄\e[48;5;38m▄███\e[49m██\e[38;5;26;48;5;18m▐\e[48;5;27m▄\e[38;5;38;48;5;33m▐\e[0m"
+    echo -e "                                     \e[38;5;159m▐\e[38;5;21;48;5;27m▄\e[48;5;26m▄\e[38;5;81;48;5;25m▐\e[38;5;38;48;5;123m▄▄▄▄▄▄▄\e[48;5;25m▌\e[38;5;17m▀▀\e[48;5;38m▌\e[38;5;16;48;5;25m▝▀▀▀▀▀▀▀▀\e[38;5;81;48;5;17m▐\e[38;5;25;48;5;16m▄▄▄▄\e[48;5;17m▄▐\e[38;5;38;48;5;117m▄\e[48;5;123m▄▄▄▄▄▄\e[38;5;32;48;5;117m▄\e[38;5;27;48;5;18m▐\e[48;5;21m▀\e[38;5;38;48;5;33m▐\e[0m"
+    echo -e "                                     \e[38;5;25m▝\e[38;5;19m▀\e[38;5;153;48;5;18m▄\e[38;5;17;49m▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\e[38;5;19m▀\e[38;5;25m▘\e[0m"
+    echo -e "   \e[38;5;25m▀▀▀\e[38;5;32m▀▀\e[38;5;38m▀\e[38;5;39m▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\e[38;5;159m▀\e[38;5;153;48;5;195m▄\e[38;5;195;49m▀\e[38;5;39m▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀\e[38;5;38m▀\e[38;5;32m▀▀\e[38;5;25m▀▀▀\e[0m"
+    echo -e "\e[38;5;159m▗▄▄\e[38;5;25m▖\e[38;5;159m▗▄▄\e[38;5;25m▖\e[38;5;117m▗\e[38;5;159m▄▄▄▄\e[38;5;117m▄  \e[38;5;159m▗▄▄▄▄\e[38;5;117m▄\e[38;5;25m▖  \e[38;5;117m▗\e[38;5;159m▄▄▄▄\e[38;5;117m▖ \e[38;5;159m▗▄▄▄▄▄\e[38;5;117m▖\e[38;5;159m▗▄▄▄▄▄     \e[38;5;117m▗\e[38;5;159m▄▄▄▄▄ \e[38;5;117m▄\e[38;5;159m▄\e[38;5;117m▄ ▄\e[38;5;159m▄\e[38;5;117m▄ ▄\e[38;5;159m▄▄    ▄▄\e[38;5;117m▄\e[0m"
+    echo -e "\e[38;5;51m▐██\e[38;5;17;48;5;25m▐\e[38;5;51;49m▐██\e[38;5;17;48;5;25m▐\e[38;5;45;49m▐\e[48;5;51m  \e[38;5;17;48;5;32m▗\e[38;5;18;48;5;45m▖\e[48;5;51m \e[38;5;117m▝\e[38;5;25;49m▖\e[38;5;51m▐██\e[38;5;17;48;5;32m▗\e[38;5;18;48;5;45m▖\e[48;5;51m \e[38;5;117m▝\e[38;5;25;49m▖ \e[38;5;51m▐█\e[48;5;32m▛\e[48;5;38m▜█\e[48;5;18m▌\e[49m \e[38;5;32m▝\e[48;5;17m▀\e[38;5;45;48;5;51m▄ \e[48;5;32m▛\e[38;5;17m▄\e[48;5;25m▟\e[38;5;51;49m▐██\e[38;5;17;48;5;38m▗\e[48;5;32m▄▄\e[49m▌    \e[38;5;45m▐\e[48;5;51m  \e[38;5;17;48;5;38m▗\e[48;5;32m▄▄\e[49m▌\e[38;5;51;48;5;38m▐█▌\e[38;5;17;49m▌\e[38;5;51;48;5;38m▐█\e[48;5;32m▌\e[38;5;17;49m▌\e[38;5;51;48;5;32m▐█\e[48;5;45m▘\e[38;5;17;49m▌   \e[48;5;51m  \e[38;5;25m▐\e[38;5;17;49m▌\e[0m"
+    echo -e "\e[38;5;45m▐██\e[38;5;17;48;5;25m▐\e[38;5;45;49m▐██\e[38;5;17;48;5;25m▐\e[38;5;38;49m▐\e[48;5;45m  \e[38;5;17;48;5;32m▐\e[38;5;38;49m▟\e[48;5;45m \e[38;5;39m▄\e[38;5;25;48;5;17m▘\e[38;5;45;49m▐██\e[38;5;17;48;5;25m▐\e[38;5;45;49m▐██\e[38;5;17;48;5;25m▐\e[49m \e[38;5;45;48;5;25m▐█▌▐█\e[48;5;32m▌\e[38;5;17;49m▌  \e[38;5;39;48;5;45m▄ \e[38;5;25m▐\e[38;5;17;49m▌ \e[38;5;45m▐██\e[38;5;17;48;5;32m▝\e[38;5;117;49m▄\e[38;5;25m▄     \e[38;5;38m▐\e[48;5;45m  \e[38;5;17;48;5;81m▝\e[38;5;117;49m▄▄ \e[38;5;45;48;5;32m▐█▌\e[38;5;17;49m▌\e[38;5;45;48;5;32m▐█▌\e[38;5;17;49m▌\e[38;5;45;48;5;25m▐█\e[48;5;39m▘\e[38;5;17;49m▌   \e[48;5;45m  \e[38;5;25m▐\e[38;5;17;49m▌\e[0m"
+    echo -e "\e[38;5;33m▐\e[48;5;39m▄▄\e[38;5;17;48;5;25m▐\e[38;5;33;49m▐\e[48;5;39m▄▄\e[38;5;17;48;5;18m▐\e[38;5;32;49m▐\e[38;5;33;48;5;39m▄▄\e[38;5;26;48;5;81m▄\e[38;5;19;48;5;39m▄▄\e[38;5;32;48;5;18m▘\e[38;5;17;49m▛\e[38;5;33m▐\e[48;5;39m▄▄\e[38;5;17;48;5;25m▐\e[38;5;33;49m▐\e[48;5;39m▄▄\e[38;5;17;48;5;25m▐\e[49m \e[38;5;33;48;5;39m▄▄\e[48;5;17m▌▐\e[48;5;39m▄▄\e[38;5;17;49m▌  \e[38;5;33;48;5;39m▄▄\e[48;5;25m▌\e[38;5;17;49m▌ \e[38;5;33m▐\e[48;5;39m▄▄\e[48;5;18m▛\e[38;5;39m▀\e[38;5;32m▀\e[38;5;17;49m▌    \e[38;5;32m▐\e[38;5;33;48;5;39m▄▄\e[38;5;17;48;5;26m▗▄▄\e[49m▌\e[38;5;33;48;5;26m▐\e[48;5;39m▄\e[48;5;26m▌\e[38;5;17;49m▌\e[38;5;33;48;5;26m▐\e[48;5;39m▄\e[48;5;25m▌\e[38;5;17;49m▌\e[38;5;33;48;5;25m▐\e[48;5;39m▄▄\e[38;5;17;49m▌   \e[38;5;33;48;5;39m▄▄\e[48;5;25m▌\e[38;5;17;49m▌\e[0m"
+    echo -e "\e[38;5;27m▐██\e[38;5;17;48;5;18m▐\e[38;5;27;49m▐██\e[38;5;17;48;5;18m▐\e[38;5;26;49m▐\e[48;5;27m  \e[38;5;17;48;5;25m▐\e[49m▀▀  \e[38;5;27m▐██\e[38;5;17;48;5;19m▐\e[38;5;27;49m▐██\e[38;5;17;48;5;18m▐\e[38;5;25;49m▐\e[48;5;27m  ▝▘  \e[38;5;18;49m▙  \e[48;5;27m  \e[38;5;25m▐\e[38;5;17;49m▌ \e[38;5;27m▐██\e[38;5;17;48;5;25m▐\e[49m       \e[38;5;26m▐\e[48;5;27m  \e[48;5;17m▌\e[49m   \e[38;5;27;48;5;25m▐█\e[48;5;26m▌\e[38;5;17;49m▌\e[38;5;27;48;5;26m▐█\e[48;5;25m▌\e[38;5;17;49m▌\e[38;5;27;48;5;25m▐██\e[38;5;17;49m▌   \e[48;5;27m  \e[38;5;19m▐\e[38;5;17;49m▌\e[0m"
+    echo -e "\e[38;5;19m▝\e[48;5;27m▄\e[38;5;20m▄\e[38;5;21;48;5;81m▄\e[48;5;117m▟\e[38;5;20;48;5;27m▄\e[38;5;18;48;5;26m▄\e[38;5;17;49m▛\e[38;5;20m▐\e[48;5;27m▄▄\e[38;5;17;48;5;19m▐\e[49m    \e[38;5;27m▐\e[48;5;20m▀▀\e[38;5;32m▀\e[38;5;117;48;5;21m▘\e[38;5;20;48;5;27m▄\e[38;5;18;48;5;26m▄\e[38;5;17;49m▛\e[38;5;26m▐\e[38;5;20;48;5;27m▄▄\e[38;5;19;48;5;18m▘\e[38;5;18;49m▜\e[38;5;20;48;5;27m▄▄\e[38;5;17;48;5;26m▐\e[49m  \e[38;5;20;48;5;27m▄▄▟\e[38;5;17;49m▌ \e[38;5;27m▐\e[48;5;20m▀▀\e[38;5;81m▀\e[38;5;117m▀▀\e[38;5;17;49m▄    \e[38;5;20m▐\e[48;5;27m▄▄\e[38;5;17;48;5;19m▐\e[49m   \e[38;5;18m▜\e[38;5;20;48;5;27m▄\e[38;5;21m▄\e[48;5;117m▄\e[38;5;20;48;5;27m▄▄\e[38;5;26;48;5;18m▘\e[38;5;17;49m▘\e[38;5;27;48;5;19m▝\e[48;5;20m▀▀\e[38;5;117m▀▀\e[38;5;25;49m▙\e[38;5;17m▖\e[38;5;20;48;5;27m▄▄\e[48;5;26m▄\e[48;5;117m▄▄\e[38;5;25;49m▙\e[0m"
+    echo -e "  \e[38;5;17m▀\e[38;5;18m▀▀\e[38;5;17m▀▀  \e[38;5;18m▀▀\e[38;5;17m▀     \e[38;5;18m▀▀▀▀\e[38;5;17m▀▀  \e[38;5;18m▀▀\e[38;5;17m▘ \e[38;5;18m▝▀\e[38;5;17m▀  \e[38;5;18m▝▀▀\e[38;5;17m▘  \e[38;5;18m▀▀▀▀▀\e[38;5;17m▀     \e[38;5;18m▀▀\e[38;5;17m▀    ▝\e[38;5;18m▀▀▀\e[38;5;17m▀▘ ▝\e[38;5;18m▀▀▀▀▀\e[38;5;17m▘\e[38;5;18m▝▀▀▀▀\e[38;5;17m▀\e[0m"
+    sleep 0.7
     echo ""
-    echo -e "  ${PINK_NEON}──────────────────────────────── ${RED_NEON}-->VERSION 4.1 <--${PINK_NEON} ─────────────────────────────────${NC}"
+    echo -e "  ${PINK_NEON}──────────────────────────────── ${RED_NEON}-->VERSION 4.3 <--${PINK_NEON} ─────────────────────────────────${NC}"
     echo -e "  ${PINK_NEON}───────────────────────>> UPDATING • AUTOMATING • SECURING <<───────────────────────${NC}"
     echo ""
-    echo -e "  ${NEON_BLUE}─────────────>>[ MODULES: ROLLING_SYNC | AUR_INJECTION | INTEGRITY_AUDIT ]<<─────────────${NC}"
+    echo -e "  ${CYAN_NEON}─────────────>>[ MODULES: ROLLING_SYNC | AUR_INJECTION | INTEGRITY_AUDIT ]<<─────────────${NC}"
     echo -e "  ${NEON_BLUE}-----------------------------------------------------------------------------------------${NC}"
-    echo -e "${RED_NEON}By: 𝕿𝖍𝖊 S𝖊𝖛𝖊𝖓𝖙𝖍 🐧${NC}"
-    echo -e "${RED_NEON}-----------------${NC}"
+    echo -e "${RED_NEON}By: 𝕿𝖍𝖊 𝑺𝖊𝖛𝖊𝖓𝖙𝖍 🐧${NC}"
+    echo -e "${RED_NEON}-------------------${NC}"
 }
 
 
 # MÓDULO DE VERIFICAÇÃO DE CONECTIVIDADE // CONNECTIVITY VERIFICATION MODULE
 VERIFICAR_CONECTIVIDADE() {
-    
     local TEXTO_NET=" ESTABLISHING UPLINK: CHECKING SECTOR NETWORK"
+    : "${LARGURA_BOX:=60}" # Fallback de segurança caso a largura não esteja definida
     local TAM_TEXTO=${#TEXTO_NET}
     local ESPACOS=$((LARGURA_BOX - TAM_TEXTO - 2))
     local MIRROR_ALVO
@@ -256,22 +288,27 @@ VERIFICAR_CONECTIVIDADE() {
     local TARGET_2="archlinux.org"
     local PING_RES
     local LATENCY
-
-    echo -e "${NEON_BLUE}(LANG: PT-BR) Verificando conectividade de rede...${NC}"
-    echo -e "${NEON_BLUE}(LANG: EN-US) Checking network connectivity...${NC}"
-    echo ""
-   
+ 
     echo -e "${NEON_BLUE}╔$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╗${NC}"
     printf "${NEON_BLUE}║${NC}${YELLOW_NEON}%s%*s${NC}${NEON_BLUE}║${NC}\n" "$TEXTO_NET" "$ESPACOS" ""
     echo -e "${NEON_BLUE}╚$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╝${NC}"
-    
+
     echo ""
-    echo "(LANG: PT-BR): Isso pode levar alguns segundos dependendo da sua conexão. Por favor, aguarde..."
-    echo "(LANG: EN-US): This may take a few seconds depending on your connection. Please wait..."
+    echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++${NC}"
+    msg "${CYAN_NEON}Verificando conectividade de rede...${NC}" \
+        "${CYAN_NEON}Checking network connectivity...${NC}" \
+        "${CYAN_NEON}Verificando la conectividad de red...${NC}"
+    echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++${NC}"
+    echo ""
+
+    echo ""
+    msg "Isso pode levar alguns segundos dependendo da sua conexão. Por favor, aguarde..." \
+        "This may take a few seconds depending on your connection. Please wait..." \
+        "Esto puede tardar unos segundos dependiendo de su conexión. Por favor, espere..."
     echo ""
 
     # Extrai o primeiro mirror ativo da lista do usuário // Extracts the first active mirror from the user's list
-    MIRROR_ALVO=$(sed -n '/^[[:space:]]*Server[[:space:]]*=/ { s|.*https?://\([^/:]*\).*|\1|p; q }' /etc/pacman.d/mirrorlist)
+    MIRROR_ALVO=$(sed -nE '/^[[:space:]]*Server[[:space:]]*=/ { s|.*https?://([^/:]*).*|\1|p; q }' /etc/pacman.d/mirrorlist)
     TARGET_1=${MIRROR_ALVO:-"archlinux.org"} # Se a lista estiver vazia por algum bug, assume o oficial // If the list is empty due to some bug, defaults to the official site
 
     # TENTATIVA 1: Testa a rota do Mirror local // ATTEMPT 1: Tests the route of the local Mirror
@@ -279,8 +316,9 @@ VERIFICAR_CONECTIVIDADE() {
         LATENCY=$(echo "$PING_RES" | awk -F'/' '/^rtt/ {print $5}')
         LATENCY=${LATENCY:-0.00}
         
-        echo -e "${GREEN_NEON}(LANG: PT-BR): [SUCESSO] CONEXÃO OK (Mirror) | LATÊNCIA: ${LATENCY}ms${NC}"
-        echo -e "${GREEN_NEON}(LANG: EN-US): [SUCCESS] CONNECTION OK (Mirror) | LATENCY: ${LATENCY}ms${NC}"
+        msg "${GREEN_NEON}[SUCESSO] CONEXÃO OK (Mirror) | LATÊNCIA: ${LATENCY}ms${NC}" \
+            "${GREEN_NEON}[SUCCESS] CONNECTION OK (Mirror) | LATENCY: ${LATENCY}ms${NC}" \
+            "${GREEN_NEON}[ÉXITO] CONEXIÓN OK (Mirror) | LATENCIA: ${LATENCY}ms${NC}"
         echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
 
     # TENTATIVA 2: Se o Mirror falhar, tenta o site oficial do Arch // ATTEMPT 2: If the Mirror fails, tries the official Arch site
@@ -288,40 +326,63 @@ VERIFICAR_CONECTIVIDADE() {
         LATENCY=$(echo "$PING_RES" | awk -F'/' '/^rtt/ {print $5}')
         LATENCY=${LATENCY:-0.00}
         
-        echo -e "${GREEN_NEON}(LANG: PT-BR): [SUCESSO] CONEXÃO OK (Arch.org) | LATÊNCIA: ${LATENCY}ms${NC}"
-        echo -e "${GREEN_NEON}(LANG: EN-US): [SUCCESS] CONNECTION OK (Arch.org) | LATENCY: ${LATENCY}ms${NC}"
+        msg "${GREEN_NEON}[SUCESSO] CONEXÃO OK (Arch.org) | LATÊNCIA: ${LATENCY}ms${NC}" \
+            "${GREEN_NEON}[SUCCESS] CONNECTION OK (Arch.org) | LATENCY: ${LATENCY}ms${NC}" \
+            "${GREEN_NEON}[ÉXITO] CONEXIÓN OK (Arch.org) | LATENCIA: ${LATENCY}ms${NC}"
         echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
 
     # FALHA TOTAL: Sem internet ou rotas caídas // TOTAL FAILURE: No internet or down routes
     else
-        echo -e "${RED_NEON}(LANG: PT-BR): [ERRO] SEM CONEXÃO COM A INTERNET${NC}"
-        echo -e "${RED_NEON}(LANG: EN-US): [ERROR] NO INTERNET CONNECTION${NC}"
+        msg "${RED_NEON}[ERRO] SEM CONEXÃO COM A INTERNET${NC}" \
+            "${RED_NEON}[ERROR] NO INTERNET CONNECTION${NC}" \
+            "${RED_NEON}[ERROR] SIN CONEXIÓN A INTERNET${NC}"
         echo ""
-        echo -e "${YELLOW_NEON}(LANG: PT-BR): [!] Nenhuma conexão com a internet disponível, protocolo abortado.${NC}"
-        echo -e "${YELLOW_NEON}(LANG: EN-US): [!] Sentinel Protocol aborted. Please check your network connection.${NC}"
+        msg "${YELLOW_NEON}[!] Nenhuma conexão com a internet disponível, protocolo abortado.${NC}" \
+            "${YELLOW_NEON}[!] Sentinel Protocol aborted. Please check your network connection.${NC}" \
+            "${YELLOW_NEON}[!] Protocolo Sentinel abortado. Por favor, compruebe su conexión de red.${NC}"
         echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
         exit 1
     fi
 }
 
-
 # fazer checa de espaço em disco antes de iniciar a atualização // check disk space before starting the update
-BOX_ERROR() {
-    local LARGURA=${LARGURA_BOX:-86} 
-    local INTERNO=$((LARGURA - 4))
-    
-    echo -e "\n${RED_NEON}╔$(printf '═%.0s' $(seq 1 $((LARGURA-2))))╗${NC}"
-    
-    for LINHA in "$@"; do
-        # O printf desenha o espaço interno fixo e a cor amarela é aplicada na linha inteira de forma segura
-        printf "${RED_NEON}║${NC} ${YELLOW_NEON}%-*s${NC} ${RED_NEON}║${NC}\n" "$INTERNO" "$LINHA"
+QUEBRAR_TEXTO() {
+    # Quebra $2 em linhas de no máximo $1 caracteres, sem cortar palavras (uma linha por saída)
+    local largura="$1" texto="$2" linha="" palavra
+    local -a palavras
+    read -ra palavras <<< "$texto"
+    for palavra in "${palavras[@]}"; do
+        if [ -z "$linha" ]; then
+            linha="$palavra"
+        elif [ $(( ${#linha} + 1 + ${#palavra} )) -le "$largura" ]; then
+            linha+=" $palavra"
+        else
+            printf '%s\n' "$linha"
+            linha="$palavra"
+        fi
     done
-    
+    printf '%s\n' "$linha"
+}
+
+BOX_ERROR() {
+    local LARGURA=${LARGURA_BOX:-86}
+    local INTERNO=$((LARGURA - 4))
+    local LINHA SUB_LINHA PAD
+
+    echo -e "\n${RED_NEON}╔$(printf '═%.0s' $(seq 1 $((LARGURA-2))))╗${NC}"
+
+    for LINHA in "$@"; do
+        while IFS= read -r SUB_LINHA; do
+            PAD=$(( INTERNO - ${#SUB_LINHA} ))
+            [ "$PAD" -lt 0 ] && PAD=0
+            printf "${RED_NEON}║${NC} ${YELLOW_NEON}%s%*s${NC} ${RED_NEON}║${NC}\n" "$SUB_LINHA" "$PAD" ""
+        done < <(QUEBRAR_TEXTO "$INTERNO" "$LINHA")
+    done
+
     echo -e "${RED_NEON}╚$(printf '═%.0s' $(seq 1 $((LARGURA-2))))╝${NC}"
 }
 
 CHECK_DISK_SPACE() {
-
     local LARGURA=${LARGURA_BOX:-86}
     local TEXTO_DISK=" ANALYZING STORAGE: CHECKING DISK INTEGRITY RESERVE"
     local TAM_TEXTO=${#TEXTO_DISK}
@@ -330,168 +391,254 @@ CHECK_DISK_SPACE() {
     local FREE_SPACE
     FREE_SPACE=$(df --output=avail -BG / | tail -n 1 | tr -d 'G ')
 
-    echo -e "${NEON_BLUE}(LANG: PT-BR) Verificando espaço em disco disponível...${NC}"
-    echo -e "${NEON_BLUE}(LANG: EN-US) Checking available disk space...${NC}"
-    echo ""
-
-   echo -e "${NEON_BLUE}╔$(printf '═%.0s' $(seq 1 $((LARGURA-2))))╗${NC}"
+    echo -e "${NEON_BLUE}╔$(printf '═%.0s' $(seq 1 $((LARGURA-2))))╗${NC}"
     printf "${NEON_BLUE}║${NC}${PINK_NEON}%s%*s${NC}${NEON_BLUE}║${NC}\n" "$TEXTO_DISK" "$ESPACOS" ""
     echo -e "${NEON_BLUE}╚$(printf '═%.0s' $(seq 1 $((LARGURA-2))))╝${NC}"
     
     echo ""
-    echo "(LANG: PT-BR): Analisando partições e espaço de segurança..."
-    echo "(LANG: EN-US): Analyzing partitions and safety space..."
+    echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
+    msg "${CYAN_NEON}Verificando espaço em disco disponível...${NC}" \
+        "${CYAN_NEON}Checking available disk space...${NC}" \
+        "${CYAN_NEON}Verificando el espacio en disco disponible...${NC}"
+    echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
+    echo ""
+
+    echo ""
+    msg "Analisando partições e espaço de segurança..." \
+        "Analyzing partitions and safety space..." \
+        "Analizando particiones y espacio de seguridad..."
     echo ""
     sleep 0.7
 
     # Captura espaço livre na raiz (/) em GB // Captures free space on root (/) in GB
     if [ "${FREE_SPACE:-0}" -lt 5 ]; then
         
-        BOX_ERROR "⚠️ Espaço insuficiente para continuar a atualização." "⚠️ Insufficient space to continue the update."
+        local msg_title msg_desc1 msg_desc2 msg_desc3 msg_desc4 msg_abort
+        case "$IDIOMA_SISTEMA" in
+            "PT_BR")
+                msg_title="⚠️ Espaço insuficiente para continuar a atualização."
+                msg_desc1="O seu sistema tem apenas ${FREE_SPACE}GB de espaço livre."
+                msg_desc2="O programa de atualização exige no mínimo 5 GB livres para funcionar com segurança."
+                msg_desc3="Não foi possível concluir a atualização por falta de espaço."
+                msg_desc4="Por favor, libere espaço para continuar com a atualização (5 GB é a margem de segurança)."
+                msg_abort="ABORTANDO O PROTOCOLO DE ATUALIZAÇÃO."
+                ;;
+            "ES_ES")
+                msg_title="⚠️ Espacio insuficiente para continuar la actualización."
+                msg_desc1="Su sistema tiene sólo ${FREE_SPACE}GB de espacio libre."
+                msg_desc2="El programa de actualización requiere un mínimo de 5 GB libres para funcionar de forma segura."
+                msg_desc3="No se pudo completar la actualización por falta de espacio."
+                msg_desc4="Por favor, libere espacio para continuar con la actualización (5 GB es el margen de seguridad)."
+                msg_abort="ABORTANDO EL PROTOCOLO DE ACTUALIZACIÓN."
+                ;;
+            *)
+                msg_title="⚠️ Insufficient space to continue the update."
+                msg_desc1="Your system has only ${FREE_SPACE}GB of free space."
+                msg_desc2="The update program requires a minimum of 5 GB free to work safely."
+                msg_desc3="Could not complete the update due to lack of space."
+                msg_desc4="Please free up space to continue with the update (5 GB is the safety margin)."
+                msg_abort="ABORTING THE UPDATE PROTOCOL."
+                ;;
+        esac
+
+        BOX_ERROR "$msg_title" "$msg_desc1" "$msg_desc2"
         
         echo ""
-        echo -e "${YELLOW_NEON}[LANG: PT-BR] O seu sistema tem apenas ${FREE_SPACE}GB de espaço livre.\nO programa de atualização exige no mínimo 5 GB livres para funcionar com segurança.${NC}"
+        msg "${YELLOW_NEON}${msg_desc3}\n${msg_desc4}${NC}" \
+            "${YELLOW_NEON}${msg_desc3}\n${msg_desc4}${NC}" \
+            "${YELLOW_NEON}${msg_desc3}\n${msg_desc4}${NC}"
         echo ""
-        echo -e "${YELLOW_NEON}[LANG: EN-US] Your system has only ${FREE_SPACE}GB of free space.\nThe update program requires a minimum of 5 GB free to work safely.${NC}"
-        echo ""
-        echo -e "${YELLOW_NEON}[LANG: PT-BR] Não foi possível concluir a atualização por falta de espaço.\nPor favor, libere espaço para continuar com a atualização (5 GB de armazenamento é a margem de segurança).${NC}"
-        echo ""
-        echo -e "${YELLOW_NEON}[LANG: EN-US] Could not complete the update due to lack of space.\nPlease free up space to continue with the update (5 GB of storage is the safety margin).${NC}"
-        echo ""
-        echo -e "${RED_NEON}[LANG: PT-BR] ABORTANDO O PROTOCOLO DE ATUALIZAÇÃO.${NC}"
-        echo -e "${RED_NEON}[LANG: EN-US] ABORTING THE UPDATE PROTOCOL.${NC}"
+        msg "${RED_NEON}${msg_abort}${NC}" \
+            "${RED_NEON}${msg_abort}${NC}" \
+            "${RED_NEON}${msg_abort}${NC}"
         echo ""
 
-        if [[ -n "$LOG_ATUAL" ]]; then
-            echo "[LOG] Aborting due to insufficient space (${FREE_SPACE}GB) on $(date)" >> "$LOG_ATUAL"   
+        if [[ -n "${LOG_ATUAL:-}" ]]; then
+            echo "[LOG] Aborting due to insufficient space (${FREE_SPACE}GB) on $(date)" >> "$LOG_ATUAL"    
         fi
         
         echo -e "${YELLOW_NEON}--------------------------------------------------------------------------------------${NC}"
         exit 1
     else
-        echo -e "${GREEN_NEON}(LANG: PT-BR): [OK] Reserva de disco confirmada: ${FREE_SPACE}GB disponíveis na raiz.${NC}"
-        echo -e "${GREEN_NEON}(LANG: EN-US): [OK] Disk reserve confirmed: ${FREE_SPACE}GB available on root.${NC}"
+        msg "${GREEN_NEON}[OK] Reserva de disco confirmada: ${FREE_SPACE}GB disponíveis na raiz.${NC}" \
+            "${GREEN_NEON}[OK] Disk reserve confirmed: ${FREE_SPACE}GB available on root.${NC}" \
+            "${GREEN_NEON}[OK] Reserva de disco confirmada: ${FREE_SPACE}GB disponibles en la raíz.${NC}"
         echo ""
-        echo -e "${CYAN_NEON}[LANG: PT-BR] Detalhamento das partições e espaço total do sistema:${NC}"
-        echo -e "${CYAN_NEON}[LANG: EN-US] System partitions and total storage details:${NC}"
+        msg "${CYAN_NEON}Detalhamento das partições e espaço total do sistema:${NC}" \
+            "${CYAN_NEON}System partitions and total storage details:${NC}" \
+            "${CYAN_NEON}Detalles de las particiones y espacio total del sistema:${NC}"
         echo ""
         
-        # Exibe o espaço total do disco e das partições montadas de forma limpa // Displays total disk space and mounted partitions cleanly
+        # Exibe o espaço total do disco e das partições montadas de forma limpa
+        echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
         df -h --output=target,size,avail,pcent | grep -E '^/|Mounted' | while read -r linha; do
             echo -e "${YELLOW_NEON}  -> $linha${NC}"
         done
-
         echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
     fi
 }
 
-
 # MÓDULO DE NOTÍCIAS OFICIAIS DO ARCH LINUX // ARCH LINUX NEWS MODULE
 EXIBIR_NOTICIAS_ARCH() {
+    local borda
+    printf -v borda '%*s' "$((LARGURA_BOX - 2))" ''
+    borda="${borda// /═}"
 
-    echo -e "${NEON_BLUE}(LANG: PT-BR) Gostaria de verificar a última notícia oficial do Arch (Arch News)?${NC}"
-    echo -e "${NEON_BLUE}(LANG: EN-US) Would you like to check the latest official Arch news (Arch News)?${NC}"
-    echo ""
+    local TEXTO_NEWS=" CHECKING ARCH LINUX OFFICIAL NEWS"
+    local ESPACOS=$((LARGURA_BOX - ${#TEXTO_NEWS} - 2))
+    (( ESPACOS < 0 )) && ESPACOS=0
 
-    TEXTO_NEWS=" CHECKING ARCH LINUX OFFICIAL NEWS"
-    TAM_TEXTO=${#TEXTO_NEWS}
-    ESPACOS=$((LARGURA_BOX - TAM_TEXTO - 2))
-
-    echo -e "${NEON_BLUE}╔$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╗${NC}"
+    echo -e "${NEON_BLUE}╔${borda}╗${NC}"
     printf "${NEON_BLUE}║${NC}${PINK_NEON}%s%*s${NC}${NEON_BLUE}║${NC}\n" "$TEXTO_NEWS" "$ESPACOS" ""
-    echo -e "${NEON_BLUE}╚$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╝${NC}"
-    
+    echo -e "${NEON_BLUE}╚${borda}╝${NC}"
+
     echo ""
-    echo "(LANG: PT-BR): Recomendado para verificar intervenções manuais em atualizações."
-    echo "(LANG: EN-US): Recommended to check for manual interventions during updates."
+    echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
+    msg "${CYAN_NEON}Gostaria de verificar a última notícia oficial do Arch (Arch News)?${NC}" \
+        "${CYAN_NEON}Would you like to check the latest official Arch news (Arch News)?${NC}" \
+        "${CYAN_NEON}¿Te gustaría consultar la última noticia oficial de Arch (Arch News)?${NC}"
+    echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
     echo ""
 
-    echo "(LANG: PT-BR) Exibir notícia? (S/N):"
-    read -rp "(LANG: EN-US) Show news? (Y/N): " OPCAO_NOTICIA
+    msg "${CYAN_NEON}Recomendado para verificar intervenções manuais em atualizações.${NC}" \
+        "${CYAN_NEON}Recommended to check for manual interventions during updates.${NC}" \
+        "${CYAN_NEON}Recomendado para verificar intervenciones manuales en las actualizaciones.${NC}"
+    echo ""
+
+    local OPCAO_NOTICIA
+    msg "${CYAN_NEON}Exibir notícia? (S/N):${NC}" \
+        "${CYAN_NEON}Show news? (Y/N):${NC}" \
+        "${CYAN_NEON}¿Mostrar noticia? (S/N):${NC}"
+    echo ""
+    read -rp "${PROMPT_SETA:-===>> }" OPCAO_NOTICIA
+
     echo ""
     echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
     echo ""
 
-    if [[ "$OPCAO_NOTICIA" =~ ^[SsYy]$ ]]; then
-        echo -e "${YELLOW_NEON}(LANG: PT-BR): Buscando feed oficial de archlinux.org...${NC}"
-        echo -e "${YELLOW_NEON}(LANG: EN-US): Fetching official feed from archlinux.org...${NC}"
-        echo ""
-        echo "(LANG: PT-BR): Isso pode levar alguns segundos dependendo da sua conexão. Por favor, aguarde..."
-        echo "(LANG: EN-US): This may take a few seconds depending on your connection. Please wait..."
-        echo ""
-
-        FEED_RAW=$(curl -s --max-time 7 https://archlinux.org/feeds/news/)
-
-        if [ -z "$FEED_RAW" ]; then
-            echo -e "${RED_NEON}(LANG: PT-BR): [ERRO] Não foi possível conectar ao servidor.${NC}"
-            echo -e "${RED_NEON}(LANG: EN-US): [ERROR] Could not connect to the server.${NC}"
+    case "${OPCAO_NOTICIA,,}" in
+        s|sim|si|sí|y|yes)
+            msg "${YELLOW_NEON}Buscando feed oficial de archlinux.org...${NC}" \
+                "${YELLOW_NEON}Fetching official feed from archlinux.org...${NC}" \
+                "${YELLOW_NEON}Obteniendo el feed oficial de archlinux.org...${NC}"
             echo ""
-            echo -e "${YELLOW_NEON}(LANG: PT-BR): [WARN] Continuando para a verificação do sistema...${NC}"
-            echo -e "${YELLOW_NEON}(LANG: EN-US): [WARN] Continuing to system check...${NC}"
-            echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+            msg "${CYAN_NEON}Isso pode levar alguns segundos dependendo da sua conexão. Por favor, aguarde...${NC}" \
+                "${CYAN_NEON}This may take a few seconds depending on your connection. Please wait...${NC}" \
+                "${CYAN_NEON}Esto puede tardar unos segundos dependiendo de tu conexión. Por favor, espera...${NC}"
             echo ""
-            return 0
-        fi
 
-    
-        FORMATTED_FEED="${FEED_RAW//>/\>}"
-        
-        NEWS_TITLE=$(echo "$FORMATTED_FEED" | awk '/<item>/{f=1} f && /<title>/{print; exit}' | sed -e 's/<[^>]*>//g' -e 's/^[ \t]*//' -e 's/&lt;/</g' -e 's/&gt;/>/g' -e 's/&amp;/\&/g')
-        NEWS_DATE=$(echo "$FORMATTED_FEED" | awk '/<item>/{f=1} f && /<pubDate>/{print; exit}' | sed -e 's/<[^>]*>//g' -e 's/^[ \t]*//' | cut -d' ' -f1-4)
-        NEWS_LINK=$(echo "$FORMATTED_FEED" | awk '/<item>/{f=1} f && /<link>/{print; exit}' | sed -e 's/<[^>]*>//g' -e 's/^[ \t]*//')
+            local FEED_RAW
+            if ! FEED_RAW=$(curl -fsSL --connect-timeout 5 --max-time 7 "https://archlinux.org/feeds/news/") || [[ "$FEED_RAW" != *"<item>"* ]]; then
+                msg "${RED_NEON}[ERRO] Não foi possível conectar ao servidor.${NC}" \
+                    "${RED_NEON}[ERROR] Could not connect to the server.${NC}" \
+                    "${RED_NEON}[ERROR] No se pudo conectar al servidor.${NC}"
+                echo ""
+                msg "${YELLOW_NEON}[WARN] Continuando para a verificação do sistema...${NC}" \
+                    "${YELLOW_NEON}[WARN] Continuing to system check...${NC}" \
+                    "${YELLOW_NEON}[WARN] Continuando con la verificación del sistema...${NC}"
+                echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+                echo ""
+                return 0
+            fi
 
-        echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
-        echo -e "${PINK_NEON}[ARCH LINUX NEWS] - Data: ${WHITE_NEON}$NEWS_DATE${NC}"
-        echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
-        
-        echo -e "${WHITE_NEON}$NEWS_TITLE${NC}"
-        
-        echo ""
-        echo -e "${YELLOW_NEON}Link:$NEWS_LINK"
-        echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
-        echo ""
+            # Extração em Bash puro do primeiro <item> (compatível com Bash 5.2+)
+            local item="${FEED_RAW#*<item>}"
+            item="${item%%</item>*}"
 
-        echo -e "${YELLOW_NEON}(LANG: PT-BR) Gostaria de prosseguir com a atualização do sistema?${NC}"
-        
-        TEXTO_PROCEED=" PROCEED WITH SYSTEM UPDATE?"
-        TAM_PROCEED=${#TEXTO_PROCEED}
-        ESPACOS_PROCEED=$((LARGURA_BOX - TAM_PROCEED - 2))
+            local NEWS_TITLE="${item#*<title}"
+            NEWS_TITLE="${NEWS_TITLE#*>}"
+            NEWS_TITLE="${NEWS_TITLE%%</title>*}"
+            NEWS_TITLE=${NEWS_TITLE//$'\n'/ }
+            read -r NEWS_TITLE <<< "$NEWS_TITLE"
+            NEWS_TITLE=${NEWS_TITLE#'<![CDATA['}
+            NEWS_TITLE=${NEWS_TITLE%']]>'}
+            NEWS_TITLE=${NEWS_TITLE//&lt;/<}
+            NEWS_TITLE=${NEWS_TITLE//&gt;/>}
+            NEWS_TITLE=${NEWS_TITLE//&quot;/'"'}
+            NEWS_TITLE=${NEWS_TITLE//&#39;/"'"}
+            NEWS_TITLE=${NEWS_TITLE//&apos;/"'"}
+            NEWS_TITLE=${NEWS_TITLE//&amp;/"&"}
+            read -r NEWS_TITLE <<< "$NEWS_TITLE"
 
-        echo -e "${YELLOW_NEON}╔$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╗${NC}"
-        printf "${YELLOW_NEON}║${NC}${RED_NEON}%s%*s${NC}${YELLOW_NEON}║${NC}\n" "$TEXTO_PROCEED" "$ESPACOS_PROCEED" ""
-        echo -e "${YELLOW_NEON}╚$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╝${NC}"
-        
-        echo "(LANG: PT-BR) Atualizar agora? (S/N):"
-        read -rp "(LANG: EN-US) Update now? (Y/N): " RESPOSTA_UPDATE
-        echo ""
+            local NEWS_DATE="${item#*<pubDate}"
+            NEWS_DATE="${NEWS_DATE#*>}"
+            NEWS_DATE="${NEWS_DATE%%</pubDate>*}"
+            local d1 d2 d3 d4 _
+            read -r d1 d2 d3 d4 _ <<< "$NEWS_DATE"
+            NEWS_DATE="${d1} ${d2} ${d3} ${d4}"
 
-        if [[ "$RESPOSTA_UPDATE" =~ ^[Nn]$ ]]; then
-            echo -e "${RED_NEON}(LANG: PT-BR): [CANCELADO] Atualização interrompida pelo operador.${NC}"
-            echo -e "${RED_NEON}(LANG: EN-US): [CANCELLED] Update aborted by operator.${NC}"
+            local NEWS_LINK="${item#*<link}"
+            NEWS_LINK="${NEWS_LINK#*>}"
+            NEWS_LINK="${NEWS_LINK%%</link>*}"
+            read -r NEWS_LINK <<< "$NEWS_LINK"
+
+            echo -e "${NEON_BLUE}==============================================================================================${NC}"
+            msg "${PINK_NEON}[ARCH LINUX NEWS] - Data: ${WHITE_NEON}${NEWS_DATE}${NC}" \
+                "${PINK_NEON}[ARCH LINUX NEWS] - Date: ${WHITE_NEON}${NEWS_DATE}${NC}" \
+                "${PINK_NEON}[ARCH LINUX NEWS] - Fecha: ${WHITE_NEON}${NEWS_DATE}${NC}"
+            echo -e "${NEON_BLUE}==============================================================================================${NC}"
+
+            echo -e "${WHITE_NEON}${NEWS_TITLE}${NC}"
+            echo ""
+            echo -e "${YELLOW_NEON}Link: ${NEWS_LINK}${NC}"
+            echo -e "${NEON_BLUE}==============================================================================================${NC}"
+            echo ""
+
+            local TEXTO_PROCEED=" PROCEED WITH SYSTEM UPDATE?"
+            local ESPACOS_PROCEED=$((LARGURA_BOX - ${#TEXTO_PROCEED} - 2))
+            (( ESPACOS_PROCEED < 0 )) && ESPACOS_PROCEED=0
+
+            echo -e "${YELLOW_NEON}╔${borda}╗${NC}"
+            printf "${YELLOW_NEON}║${NC}${RED_NEON}%s%*s${NC}${YELLOW_NEON}║${NC}\n" "$TEXTO_PROCEED" "$ESPACOS_PROCEED" ""
+            echo -e "${YELLOW_NEON}╚${borda}╝${NC}"
+
+            echo ""
+            echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
+            msg "${YELLOW_NEON}Gostaria de prosseguir com a atualização do sistema?${NC}" \
+                "${YELLOW_NEON}Would you like to proceed with the system update?${NC}" \
+                "${YELLOW_NEON}¿Te gustaría continuar con la actualización del sistema?${NC}"
+            echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
+            echo ""
+
+            local RESPOSTA_UPDATE
+            msg "${CYAN_NEON}Atualizar agora? (S/N):${NC}" \
+                "${CYAN_NEON}Update now? (Y/N):${NC}" \
+                "${CYAN_NEON}¿Actualizar ahora? (S/N):${NC}"
+            echo ""
+            read -rp "${PROMPT_SETA:-===>> }" RESPOSTA_UPDATE
+            echo ""
+
+            case "${RESPOSTA_UPDATE,,}" in
+                s|sim|si|sí|y|yes)
+                    msg "${YELLOW_NEON}[OK] Confirmado. Iniciando sincronização de pacotes...${NC}" \
+                        "${YELLOW_NEON}[OK] Confirmed. Starting package synchronization...${NC}" \
+                        "${YELLOW_NEON}[OK] Confirmado. Iniciando sincronización de paquetes...${NC}"
+                    echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+                    ;;
+                *)
+                    msg "${RED_NEON}[CANCELADO] Atualização interrompida pelo operador.${NC}" \
+                        "${RED_NEON}[CANCELLED] Update aborted by operator.${NC}" \
+                        "${RED_NEON}[CANCELADO] Actualización interrumpida por el operador.${NC}"
+                    echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+                    exit 0
+                    ;;
+            esac
+            ;;
+
+        *)
+            echo ""
+            msg "${YELLOW_NEON}[SKIPPED] Leitura de notícias ignorada pelo usuário.${NC}" \
+                "${YELLOW_NEON}[SKIPPED] News reading skipped by user.${NC}" \
+                "${YELLOW_NEON}[SKIPPED] Lectura de noticias omitida por el usuario.${NC}"
             echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
-            exit 0
-            
-        fi
-        
-        echo -e "${YELLOW_NEON}(LANG: PT-BR): [OK] Confirmado. Iniciando sincronização de pacotes...${NC}"
-        echo -e "${YELLOW_NEON}(LANG: EN-US): [OK] Confirmed. Starting package synchronization...${NC}"
-        echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
-        
-    else
-        echo -e "${YELLOW_NEON}(LANG: PT-BR): [SKIPPED] Leitura de notícias ignorada pelo usuário.${NC}"
-        echo -e "${YELLOW_NEON}(LANG: EN-US): [SKIPPED] News reading skipped by user.${NC}"
-        echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
-       
-    fi
+            ;;
+    esac
 }
 
 #OTIMIZAÇÃO DE ESPELHOS (MIRRORS) // MIRRORS OPTIMIZATION ------------------------------------------------------------------------------<<<
 OTIMIZAR_ESPELHOS() {
     # Verifica primeiro se o reflector está instalado // First, check if reflector is installed
     if command -v reflector &> /dev/null; then
-        echo -e "${NEON_BLUE}[LANG: PT-BR] Gostaria de otimizar os espelhos de rede (Reflector)?${NC}"
-        echo -e "${NEON_BLUE}[LANG: EN-US] Would you like to optimize the network mirrors (Reflector)?${NC}" 
-        echo ""
 
         local TEXTO_REFLECTOR=" OPTIMIZING NETWORK MIRRORS"
         local TAM_TEXTO=${#TEXTO_REFLECTOR}
@@ -500,100 +647,202 @@ OTIMIZAR_ESPELHOS() {
         echo -e "${NEON_BLUE}╔$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╗${NC}"
         printf "${NEON_BLUE}║${NC}${PINK_NEON}%s%*s${NC}${NEON_BLUE}║${NC}\n" "$TEXTO_REFLECTOR" "$ESPACOS" ""
         echo -e "${NEON_BLUE}╚$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╝${NC}"
-        
+
         echo ""
-        echo -e "${NEON_BLUE}[LANG: PT-BR] Busca os 7 espelhos mais rápidos. Pode demorar alguns segundos/minutos.${NC}"
-        echo -e "${NEON_BLUE}[LANG: EN-US] Searches for the 7 fastest mirrors. May take a few seconds/minutes.${NC}"
+        echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
+        msg "${CYAN_NEON}Gostaria de otimizar os espelhos de rede (Reflector)?${NC}" \
+            "${CYAN_NEON}Would you like to optimize the network mirrors (Reflector)?${NC}" \
+            "${CYAN_NEON}¿Te gustaría optimizar los espejos de red (Reflector)?${NC}"
+        echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
         echo ""
-        
+
+        msg "${CYAN_NEON}Busca os 7 espelhos mais rápidos. Pode demorar alguns segundos/minutos.${NC}" \
+            "${CYAN_NEON}Searches for the 7 fastest mirrors. May take a few seconds/minutes.${NC}" \
+            "${CYAN_NEON}Busca los 7 espejos más rápidos. Puede tardar unos segundos/minutos.${NC}"
+        echo ""
+
         local OPCAO_REFLECTOR
-        echo -e "${YELLOW_NEON}[LANG: PT-BR] Iniciar otimização de rede? (S/N):${NC}"
-        read -rp "[LANG: EN-US] Start network optimization? (Y/N): " OPCAO_REFLECTOR
+        msg "${YELLOW_NEON}Iniciar otimização de rede? (S/N): ${NC}" \
+            "${YELLOW_NEON}Start network optimization? (Y/N): ${NC}" \
+            "${YELLOW_NEON}¿Iniciar optimización de red? (S/N): ${NC}"
+        echo ""    
+        read -rp "===>> " OPCAO_REFLECTOR
         echo ""
 
         case "$OPCAO_REFLECTOR" in
             [SsYy]* )
-                echo -e "${YELLOW_NEON}[LANG: PT-BR] [BUSCANDO] Selecionando e salvando os 7 espelhos HTTPS mais rápidos...${NC}"
-                echo -e "${YELLOW_NEON}[LANG: EN-US] [SEARCHING] Selecting and saving the 7 fastest HTTPS mirrors...${NC}"
+                msg "${YELLOW_NEON}[BUSCANDO] Selecionando e salvando os 7 espelhos HTTPS mais rápidos...${NC}" \
+                    "${YELLOW_NEON}[SEARCHING] Selecting and saving the 7 fastest HTTPS mirrors...${NC}" \
+                    "${YELLOW_NEON}[BUSCANDO] Seleccionando y guardando los 7 espejos HTTPS más rápidos...${NC}"
                 echo ""
-                echo -e "${NEON_BLUE}[LANG: PT-BR] Isso pode levar alguns segundos/minutos dependendo da sua conexão. Por favor, aguarde...${NC}"
-                echo -e "${NEON_BLUE}[LANG: EN-US] This may take a few seconds/minutes depending on your connection. Please wait...${NC}"
+                msg "${CYAN_NEON}Isso pode levar alguns segundos/minutos dependendo da sua conexão. Por favor, aguarde...${NC}" \
+                    "${CYAN_NEON}This may take a few seconds/minutes depending on your connection. Please wait...${NC}" \
+                    "${CYAN_NEON}Esto puede tardar unos segundos/minutos dependiendo de tu conexión. Por favor, espera...${NC}"
                 echo ""
+
+                local ARQ_ESPELHOS="/etc/pacman.d/mirrorlist"
+                local BACKUP_ESPELHOS="/etc/pacman.d/mirrorlist.bak"
+                local linha url domain ping_host ping_time
+                local total=0 testados=0 ref_rc=0
+
+                # Barra de progresso: $1 = espelhos já testados | $2 = total (0 = ainda desconhecido) // Progress bar: $1 = mirrors tested | $2 = total (0 = not known yet)
+                _oe_barra() {
+                    local feitos=$1 tot=$2 largura=20 eq=0 pct=0 cheio="" vazio="" cont="…"
+                    if (( tot > 0 )); then
+                        (( feitos > tot )) && feitos=$tot
+                        eq=$(( feitos * largura / tot ))
+                        pct=$(( feitos * 100 / tot ))
+                        cont="${feitos}/${tot}"
+                    elif (( feitos < 0 )); then
+                        eq=$largura
+                        pct=100
+                        cont="OK"
+                    fi
+                    printf -v cheio '%*s' "$eq" ''
+                    printf -v vazio '%*s' "$(( largura - eq ))" ''
+                    printf -v pct '%3d' "$pct"
+                    cheio="${GREEN_NEON}${cheio// /=}${NC}"
+                    pct="${YELLOW_NEON}${pct}%${NC}"
+                    msg "\r\e[K   Testando espelhos… [${cheio}${vazio}] ${pct} (${cont})\c" \
+                        "\r\e[K   Testing mirrors… [${cheio}${vazio}] ${pct} (${cont})\c" \
+                        "\r\e[K   Probando espejos… [${cheio}${vazio}] ${pct} (${cont})\c"
+                }
+
+                # Latência em $ping_time: ping (ICMP); fallback para TCP connect via curl com LC_ALL=C // Latency in $ping_time: ping (ICMP); fallback to TCP connect via curl with LC_ALL=C
+                _oe_latencia() {
+                    local host_ping=$1 host_url=$2 saida ms
+                    saida=$(LC_ALL=C ping -c 1 -W 1 "$host_ping" 2>/dev/null)
+                    if [[ $saida =~ =[[:space:]][0-9.]+/([0-9.]+)/ ]]; then
+                        ping_time="${BASH_REMATCH[1]} ms"
+                        return 0
+                    fi
+                    if command -v curl &> /dev/null; then
+                        saida=$(LC_ALL=C curl -so /dev/null --connect-timeout 2 -w '%{time_connect}' "https://${host_url}/" 2>/dev/null)
+                        if [[ $? -eq 0 && $saida =~ ^[0-9]+\.[0-9]+$ ]]; then
+                            ms=$(LC_ALL=C awk -v t="$saida" 'BEGIN { printf "%.1f", t * 1000 }')
+                            ping_time="${ms} ms"
+                            return 0
+                        fi
+                    fi
+                    ping_time="N/A"
+                    return 1
+                }
 
                 echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
-                # Comando otimizado: Pega os 20 mais atualizados, testa e salva os 7 mais rápidos // Optimized command: Gets the 20 most updated, tests and saves the 7 fastest
-                if sudo reflector --protocol https --latest 20 --fastest 7 --sort rate --save /etc/pacman.d/mirrorlist; then
-                    echo -e "${GREEN_NEON}[LANG: PT-BR] [OK] Otimização concluída com sucesso!${NC}"
-                    echo -e "${GREEN_NEON}[LANG: EN-US] [OK] Optimization completed successfully!${NC}"
+
+                # Valida o sudo antes de abrir o pipe para não esconder o prompt de senha // Validates sudo before opening the pipe so the password prompt isn't hidden
+                if ! sudo -v; then
+                    msg "${RED_NEON}[ERRO] Autenticação sudo cancelada ou falhou. Otimização abortada.${NC}" \
+                        "${RED_NEON}[ERROR] Sudo authentication cancelled or failed. Optimization aborted.${NC}" \
+                        "${RED_NEON}[ERROR] Autenticación sudo cancelada o fallida. Optimización abortada.${NC}"
+                    echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+                    echo ""
+                    unset -f _oe_barra _oe_latencia
+                    return 0
+                fi
+
+                # Backup de segurança do mirrorlist atual // Safety backup of current mirrorlist
+                sudo cp -f "$ARQ_ESPELHOS" "$BACKUP_ESPELHOS" 2>/dev/null
+
+                _oe_barra 0 0
+                while IFS= read -r linha; do
+                    if [[ $linha =~ rating[[:space:]]+([0-9]+)[[:space:]]+mirror ]]; then
+                        total=${BASH_REMATCH[1]}
+                        _oe_barra "$testados" "$total"
+                    elif [[ $linha =~ https?://[^[:space:]]+[[:space:]]+[0-9.]+[[:space:]]+[KMG]?i?B/s ]]; then
+                        testados=$((testados + 1))
+                        _oe_barra "$testados" "$total"
+                    fi
+                done < <(sudo env PYTHONUNBUFFERED=1 reflector --protocol https --latest 20 --fastest 7 --sort rate --verbose --save "$ARQ_ESPELHOS" 2>&1)
+                wait $! || ref_rc=$?
+
+                if (( ref_rc == 0 )) && grep -q '^Server' "$ARQ_ESPELHOS"; then
+                    if (( total > 0 )); then _oe_barra "$total" "$total"; else _oe_barra -1 0; fi
+                    echo ""
+                    echo ""
+                    msg "${CYAN_NEON}[OK] Otimização concluída com sucesso!${NC}" \
+                        "${CYAN_NEON}[OK] Optimization completed successfully!${NC}" \
+                        "${CYAN_NEON}[OK] ¡Optimización completada con éxito!${NC}"
                     echo ""
 
-                    # --- NOVO BLOCO VISUAL COM PING (MS) ---
-                    echo -e "${CYAN_NEON}Lista de espelhos mais rápidos // List of fastest mirrors:${NC}"
+                    # --- BLOCO VISUAL COM PING (MS) ---
+                    msg "${CYAN_NEON}Lista de espelhos mais rápidos:${NC}" \
+                        "${CYAN_NEON}List of fastest mirrors:${NC}" \
+                        "${CYAN_NEON}Lista de espejos más rápidos:${NC}"
                     echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
 
                     local rank=1
-                    local line
-                    local url
-                    local domain
-                    local ping_time
                     local total_espelhos=0
                     local espelhos_ok=0
 
-                    # Lê apenas as 7 primeiras linhas de Server no arquivo // Reads only the first 7 Server lines in the file
-                    while IFS= read -r line; do
-                        # Extrai apenas a URL (ex: https://mirror.ufpr.br/...) // Extracts only the URL
-                        url=$(echo "$line" | awk '{print $3}')
+                    while read -r _ _ url _; do
+                        domain=${url#*://}
+                        domain=${domain%%/*}
+                        if [[ $domain == \[*\]* ]]; then
+                            ping_host=${domain#\[}
+                            ping_host=${ping_host%%\]*}
+                        else
+                            ping_host=${domain%%:*}
+                        fi
 
-                        # Extrai apenas o domínio para poder pingar (ex: mirror.ufpr.br) // Extracts only the domain to ping
-                        domain=$(echo "$url" | awk -F/ '{print $3}')
-
-                        # Dispara 1 único pacote de ping e pega a latência média (ms). Se falhar, retorna "N/A" // 1 ping packet, average latency; "N/A" on failure
-                        ping_time=$(ping -c 1 -W 1 "$domain" 2>/dev/null | awk -F'/' 'END{ print (/^rtt/ ? $5" ms" : "N/A") }')
+                        _oe_latencia "$ping_host" "$domain"
 
                         total_espelhos=$((total_espelhos + 1))
                         if [[ "$ping_time" == "N/A" ]]; then
-                            printf "  ${YELLOW_NEON}[#%d]${NC} ${NEON_BLUE}%s${NC} ${RED_NEON}(sem resposta / no response)${NC}\n" "$rank" "$url"
+                            msg "  ${YELLOW_NEON}[#${rank}]${NC} ${NEON_BLUE}${url}${NC} ${RED_NEON}(sem resposta)${NC}" \
+                                "  ${YELLOW_NEON}[#${rank}]${NC} ${NEON_BLUE}${url}${NC} ${RED_NEON}(no response)${NC}" \
+                                "  ${YELLOW_NEON}[#${rank}]${NC} ${NEON_BLUE}${url}${NC} ${RED_NEON}(sin respuesta)${NC}"
                         else
                             printf "  ${YELLOW_NEON}[#%d]${NC} ${NEON_BLUE}%s${NC} ${PINK_NEON}(%s)${NC}\n" "$rank" "$url" "$ping_time"
                             espelhos_ok=$((espelhos_ok + 1))
                         fi
 
-                        ((rank++))
-                    done < <(grep '^Server' /etc/pacman.d/mirrorlist | head -n 7)
+                        rank=$((rank + 1))
+                    done < <(grep -m 7 '^Server' "$ARQ_ESPELHOS")
 
                     echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
                     echo ""
                     # --- FIM DO BLOCO VISUAL ---
 
                     if (( espelhos_ok < total_espelhos )); then
-                        echo -e "${YELLOW_NEON}[LANG: PT-BR] [AVISO] ${espelhos_ok} de ${total_espelhos} espelhos selecionados estão respondendo agora.${NC}"
-                        echo -e "${YELLOW_NEON}[LANG: PT-BR] Isso indica instabilidade em alguns espelhos no momento — não é um erro do script.${NC}"
-                        echo -e "${YELLOW_NEON}[LANG: EN-US] [NOTICE] ${espelhos_ok} of ${total_espelhos} selected mirrors are responding right now.${NC}"
-                        echo -e "${YELLOW_NEON}[LANG: EN-US] This indicates temporary instability in some mirrors — not a script error.${NC}"
+                        msg "${YELLOW_NEON}[AVISO] ${espelhos_ok} de ${total_espelhos} espelhos selecionados estão respondendo agora.${NC}" \
+                            "${YELLOW_NEON}[NOTICE] ${espelhos_ok} of ${total_espelhos} selected mirrors are responding right now.${NC}" \
+                            "${YELLOW_NEON}[AVISO] ${espelhos_ok} de ${total_espelhos} espejos seleccionados están respondiendo ahora.${NC}"
+                        echo ""
+                        msg "${YELLOW_NEON}Isso indica instabilidade em alguns espelhos no momento — não é um erro do script.${NC}" \
+                            "${YELLOW_NEON}This indicates temporary instability in some mirrors — not a script error.${NC}" \
+                            "${YELLOW_NEON}Esto indica inestabilidad temporal en algunos espejos en este momento — no es un error del script.${NC}"
                         echo ""
                     fi
                 else
-                    echo -e "${RED_NEON}[LANG: PT-BR] [ERRO] Não foi possível otimizar os espelhos.${NC}"
-                    echo -e "${RED_NEON}[LANG: PT-BR] Isso geralmente indica falha de conexão ou espelhos indisponíveis no momento — não é um erro do script.${NC}"
+                    # Restaura o backup caso o mirrorlist tenha ficado vazio/corrompido // Restores backup if mirrorlist ended up empty/corrupted
+                    if [[ -f "$BACKUP_ESPELHOS" ]] && ! grep -q '^Server' "$ARQ_ESPELHOS"; then
+                        sudo cp -f "$BACKUP_ESPELHOS" "$ARQ_ESPELHOS" 2>/dev/null
+                    fi
                     echo ""
-                    echo -e "${RED_NEON}[LANG: EN-US] [ERROR] Could not optimize the mirrors.${NC}"
-                    echo -e "${RED_NEON}[LANG: EN-US] This usually indicates a connection issue or mirrors being unavailable right now — not a script error.${NC}"
+                    echo ""
+                    msg "${RED_NEON}[ERRO] Não foi possível otimizar os espelhos.${NC}" \
+                        "${RED_NEON}[ERROR] Could not optimize the mirrors.${NC}" \
+                        "${RED_NEON}[ERROR] No se pudieron optimizar los espejos.${NC}"
+                    msg "${RED_NEON}Isso geralmente indica falha de conexão ou espelhos indisponíveis no momento — não é um erro do script.${NC}" \
+                        "${RED_NEON}This usually indicates a connection issue or mirrors being unavailable right now — not a script error.${NC}" \
+                        "${RED_NEON}Esto suele indicar un fallo de conexión o que los espejos no están disponibles en este momento — no es un error del script.${NC}"
                     echo ""
                 fi
-                    ;; 
-            
+                unset -f _oe_barra _oe_latencia
+                ;;
+
             [Nn]* | * )
-                echo -e "${YELLOW_NEON}[LANG: PT-BR] [SKIPPED] Otimização de rede pulada pelo usuário.${NC}"
-                echo -e "${YELLOW_NEON}[LANG: EN-US] [SKIPPED] Network optimization skipped by user.${NC}"
+                msg "${YELLOW_NEON}[SKIPPED] Otimização de rede pulada pelo usuário.${NC}" \
+                    "${YELLOW_NEON}[SKIPPED] Network optimization skipped by user.${NC}" \
+                    "${YELLOW_NEON}[SKIPPED] Optimización de red omitida por el usuario.${NC}"
                 echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
                 echo ""
                 ;;
         esac
 
     else
-        #Retorno visual caso a pessoa não tenha o reflector instalado // Visual return if the person does not have reflector installed
-        echo -e "${NEON_BLUE}[LANG: PT-BR] Otimização de espelhos de rede indisponível.${NC}"
-        
+        # Retorno visual caso a pessoa não tenha o reflector instalado // Visual return if the person does not have reflector installed
         local TEXTO_REFLECTOR=" NETWORK MIRROR OPTIMIZATION"
         local TAM_TEXTO=${#TEXTO_REFLECTOR}
         local ESPACOS=$((LARGURA_BOX - TAM_TEXTO - 2))
@@ -603,280 +852,623 @@ OTIMIZAR_ESPELHOS() {
         echo -e "${NEON_BLUE}╚$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╝${NC}"
 
         echo ""
-        echo -e "${YELLOW_NEON}[LANG: PT-BR] [WARNING] Reflector não detectado. Pulando setor de otimização.${NC}"
-        echo -e "${YELLOW_NEON}[LANG: EN-US] [WARNING] Reflector not detected. Skipping network optimization sector.${NC}"
+        msg "${YELLOW_NEON}Otimização de espelhos de rede indisponível.${NC}" \
+            "${YELLOW_NEON}Network mirror optimization unavailable.${NC}" \
+            "${YELLOW_NEON}Optimización de espejos de red no disponible.${NC}"
+        echo ""
+        msg "${YELLOW_NEON}[WARNING] Reflector não detectado. Pulando setor de otimização.${NC}" \
+            "${YELLOW_NEON}[WARNING] Reflector not detected. Skipping network optimization sector.${NC}" \
+            "${YELLOW_NEON}[WARNING] Reflector no detectado. Omitiendo el sector de optimización de red.${NC}"
         echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
         echo ""
     fi
 }
+
 #REPOSITÓRIOS OFICIAIS (PACMAN) // OFFICIAL REPOSITORIES (PACMAN) -----------------------------------------------------------------------------<<<
 
 SINCRONIZAR_PACMAN() {
+    local borda
+    printf -v borda '%*s' "$((LARGURA_BOX - 2))" ''
+    borda="${borda// /═}"
 
     local TEXTO_PACMAN=" CORE SYSTEM SYNCHRONIZATION (PACMAN-UPDATES)"
-    local TAM_TEXTO=${#TEXTO_PACMAN}
-    local ESPACOS=$((LARGURA_BOX - TAM_TEXTO - 2))
+    local ESPACOS=$((LARGURA_BOX - ${#TEXTO_PACMAN} - 2))
+    (( ESPACOS < 0 )) && ESPACOS=0
 
-   
-    echo -e "${NEON_BLUE}(LANG: PT-BR) Sincronizando repositórios oficiais (Pacman)...${NC}"
-    echo -e "${NEON_BLUE}(LANG: EN-US) Synchronizing official repositories (Pacman)...${NC}"
-    echo ""
-
-    echo -e "${NEON_BLUE}╔$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╗${NC}"
+    echo -e "${NEON_BLUE}╔${borda}╗${NC}"
     printf "${NEON_BLUE}║${NC}${YELLOW_NEON}%s%*s${NC}${NEON_BLUE}║${NC}\n" "$TEXTO_PACMAN" "$ESPACOS" ""
-    echo -e "${NEON_BLUE}╚$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╝${NC}"
+    echo -e "${NEON_BLUE}╚${borda}╝${NC}"
 
     echo ""
-    echo -e "${RED_NEON}(LANG: PT-BR): [INTERAÇÃO NECESSÁRIA] Confirme as atualizações e resolva dependências quando solicitado.${NC}"
-    echo -e "${RED_NEON}(LANG: EN-US): [USER INTERACTION REQUIRED] Confirm updates and resolve dependencies when prompted.${NC}"
+    echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
+    msg "${CYAN_NEON}Sincronizando repositórios oficiais (Pacman)...${NC}" \
+        "${CYAN_NEON}Synchronizing official repositories (Pacman)...${NC}" \
+        "${CYAN_NEON}Sincronizando repositorios oficiales (Pacman)...${NC}"
+    echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
     echo ""
-    sleep 1.5
 
-    # TENTATIVA 1: Atualização padrão (-Syu) // ATTEMPT 1: Standard update (-Syu)
-    if sudo pacman -Syu; then
+    # Barra de progresso no mesmo padrão visual do OTIMIZAR_ESPELHOS // Progress bar matching OTIMIZAR_ESPELHOS visual style
+    _sp_barra() {
+        local feitos=$1 tot=$2 pt=$3 en=$4 es=$5
+        local largura=20 eq=0 pct=0 cheio="" vazio=""
+        if (( tot > 0 )); then
+            (( feitos > tot )) && feitos=$tot
+            eq=$(( feitos * largura / tot ))
+            pct=$(( feitos * 100 / tot ))
+        fi
+        printf -v cheio '%*s' "$eq" ''
+        printf -v vazio '%*s' "$(( largura - eq ))" ''
+        printf -v pct '%3d' "$pct"
+        cheio="${GREEN_NEON}${cheio// /=}${NC}"
+        pct="${YELLOW_NEON}${pct}%${NC}"
+        msg "\r\e[K   [${cheio}${vazio}] ${pct} (${feitos}/${tot}) ${CYAN_NEON}${pt}${NC}\c" \
+            "\r\e[K   [${cheio}${vazio}] ${pct} (${feitos}/${tot}) ${CYAN_NEON}${en}${NC}\c" \
+            "\r\e[K   [${cheio}${vazio}] ${pct} (${feitos}/${tot}) ${CYAN_NEON}${es}${NC}\c"
+    }
+
+    local sudo_keepalive_pid=""
+    _sp_limpar() {
+        if [[ -n "$sudo_keepalive_pid" ]]; then
+            kill "$sudo_keepalive_pid" 2>/dev/null
+            wait "$sudo_keepalive_pid" 2>/dev/null
+            sudo_keepalive_pid=""
+        fi
+        unset -f _sp_barra _sp_limpar
+    }
+    trap '_sp_limpar; trap - RETURN' RETURN
+
+    # --- ETAPA 1/4: Validação de sudo (keepalive) + checagem de lock ---
+    if ! sudo -v; then
+        msg "${RED_NEON}[ERRO] Autenticação sudo cancelada ou falhou.${NC}" \
+            "${RED_NEON}[ERROR] Sudo authentication cancelled or failed.${NC}" \
+            "${RED_NEON}[ERROR] Autenticación sudo cancelada o fallida.${NC}"
+        echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+        return 1
+    fi
+
+    # Mantém o sudo vivo durante downloads de vários GB e hooks longos (mkinitcpio/dkms) // Keeps sudo alive during multi-GB downloads and long hooks
+    (
+        while kill -0 "$$" 2>/dev/null; do
+            sudo -n true || exit 0
+            sleep 50
+        done
+    ) </dev/null &>/dev/null &
+    sudo_keepalive_pid=$!
+
+    _sp_barra 1 4 \
+        "Verificando integridade e trava do Pacman..." \
+        "Checking Pacman integrity and lock..." \
+        "Verificando integridad y bloqueo de Pacman..."
+
+    if [[ -f /var/lib/pacman/db.lck ]]; then
         echo ""
-        echo -e "${GREEN_NEON}(LANG: PT-BR): [OK] Sincronização concluída com sucesso.${NC}"
-        echo -e "${GREEN_NEON}(LANG: EN-US): [OK] Synchronization completed successfully.${NC}"
-    else
-        # TENTATIVA forçando a base de dados (-Syyu) em caso de espelho dessincronizado // ATTEMPT forcing the database (-Syyu) in case of unsynchronized mirror
         echo ""
-        echo -e "${YELLOW_NEON}(LANG: PT-BR): [!] Falha na sincronização padrão. Tentando forçar atualização (Syyu)...${NC}"
-        echo -e "${YELLOW_NEON}(LANG: EN-US): [!] Standard sync failed. Attempting forced refresh (Syyu)...${NC}"
-        sleep 1
-        
-        if sudo pacman -Syyu; then
-            echo ""
-            echo -e "${GREEN_NEON}(LANG: PT-BR): [OK] Sincronização concluída via atualização forçada.${NC}"
-            echo -e "${GREEN_NEON}(LANG: EN-US): [OK] Synchronization completed via forced refresh.${NC}"
+        if pgrep -x pacman &>/dev/null; then
+            msg "${RED_NEON}[BLOQUEADO] Outra instância do Pacman já está rodando. Aguarde concluir.${NC}" \
+                "${RED_NEON}[LOCKED] Another Pacman instance is already running. Please wait for it to finish.${NC}" \
+                "${RED_NEON}[BLOQUEADO] Otra instancia de Pacman ya está en ejecución. Espera a que termine.${NC}"
+            echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+            return 1
         else
-            # FALHA TOTAL // TOTAL FAILURE
+            msg "${YELLOW_NEON}[AVISO] Trava órfã detectada (/var/lib/pacman/db.lck) sem processo ativo.${NC}" \
+                "${YELLOW_NEON}[WARN] Stale lock detected (/var/lib/pacman/db.lck) with no active process.${NC}" \
+                "${YELLOW_NEON}[AVISO] Bloqueo huérfano detectado (/var/lib/pacman/db.lck) sin proceso activo.${NC}"
+            local resp_lock
+            msg "${CYAN_NEON}Remover a trava para destravar o Pacman? (S/N):${NC}" \
+                "${CYAN_NEON}Remove the lock to unblock Pacman? (Y/N):${NC}" \
+                "${CYAN_NEON}¿Eliminar el bloqueo para desbloquear Pacman? (S/N):${NC}"
+            read -rp "${PROMPT_SETA:-===>> }" resp_lock
+            case "${resp_lock,,}" in
+                s|sim|si|sí|y|yes)
+                    sudo rm -f /var/lib/pacman/db.lck
+                    ;;
+                *)
+                    msg "${RED_NEON}[CANCELADO] Trava mantida pelo operador.${NC}" \
+                        "${RED_NEON}[CANCELLED] Lock kept by operator.${NC}" \
+                        "${RED_NEON}[CANCELADO] Bloqueo mantenido por el operador.${NC}"
+                    echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+                    return 1
+                    ;;
+            esac
             echo ""
-            echo -e "${RED_NEON}(LANG: PT-BR): [ERRO FATAL] Falha na sincronização do sistema mesmo com forçamento.${NC}"
-            echo -e "${RED_NEON}(LANG: EN-US): [FATAL ERROR] System synchronization failed even with forced refresh.${NC}"
-            
-            # Proteção para garantir que o script não quebre caso a variável não exista // Protection to ensure the script doesn't break if the variable doesn't exist
-            if [[ -n "$LOG_ATUAL" ]]; then
-                echo "[LOG] Critical sync failure on $(date)" >> "$LOG_ATUAL"
-            fi
-            
-            echo -e "${CYAN_NEON}--------------------------------------------------------------------------------------${NC}"
-            exit 1
         fi
     fi
-    
-    echo -e "${CYAN_NEON}--------------------------------------------------------------------------------------${NC}"
+
+    # --- ETAPA 2/4: Pré-checagem de pacotes e atualização preventiva do archlinux-keyring ---
+    local lista_updates="" chk_rc=0 qtd_updates=0 precisa_keyring=0 db_sincronizado=0
+
+    if command -v checkupdates &>/dev/null; then
+        _sp_barra 2 4 \
+            "Consultando pacotes e chaves pendentes..." \
+            "Checking pending packages and keys..." \
+            "Consultando paquetes y claves pendientes..."
+
+        lista_updates=$(checkupdates 2>/dev/null) || chk_rc=$?
+        if (( chk_rc == 0 )) && [[ -n "$lista_updates" ]]; then
+            local -a linhas_upd
+            mapfile -t linhas_upd <<< "$lista_updates"
+            qtd_updates=${#linhas_upd[@]}
+            [[ $'\n'"$lista_updates" == *$'\narchlinux-keyring '* ]] && precisa_keyring=1
+        fi
+    fi
+
+    if (( precisa_keyring == 1 )); then
+        
+        echo ""
+        msg "${YELLOW_NEON}[CHAVES] Atualização do archlinux-keyring detectada! Atualizando chaves antes dos ${qtd_updates} pacotes...${NC}" \
+            "${YELLOW_NEON}[KEYS] archlinux-keyring update detected! Updating keys before the ${qtd_updates} packages...${NC}" \
+            "${YELLOW_NEON}[CLAVES] ¡Actualización de archlinux-keyring detectada! Actualizando claves antes de los ${qtd_updates} paquetes...${NC}"
+        echo ""    
+        msg "${CYAN_NEON}[DICA] O pacman-key pode pausar alguns segundos sem barra — não feche o terminal.${NC}" \
+            "${CYAN_NEON}[TIP] pacman-key may pause for a few seconds without a bar — do not close the terminal.${NC}" \
+            "${CYAN_NEON}[CONSEJO] pacman-key puede pausarse unos segundos sin barra — no cierres la terminal.${NC}"
+        echo ""
+
+        # Reseta dirmngr caso esteja travado e atualiza somente o keyring antes do -Su imediato // Resets hung dirmngr and updates keyring right before -Su
+        sudo gpgconf --homedir /etc/pacman.d/gnupg --kill dirmngr 2>/dev/null
+        if sudo pacman -Sy --needed archlinux-keyring; then
+            db_sincronizado=1
+        fi
+        echo ""
+    elif (( qtd_updates > 0 )); then
+
+        echo ""
+        msg "${CYAN_NEON}[INFO] ${qtd_updates} pacote(s) prontos para atualização.${NC}" \
+            "${CYAN_NEON}[INFO] ${qtd_updates} package(s) ready for update.${NC}" \
+            "${CYAN_NEON}[INFO] ${qtd_updates} paquete(s) listos para actualizar.${NC}"
+        echo ""    
+        if (( qtd_updates >= 50 )); then
+            msg "${YELLOW_NEON}[AVISO] Atualização grande detectada: etapas finais (mkinitcpio/dkms/sync) podem pausar sem barra — aguarde concluir.${NC}" \
+                "${YELLOW_NEON}[NOTICE] Large update detected: final stages (mkinitcpio/dkms/sync) may pause without a bar — wait for completion.${NC}" \
+                "${YELLOW_NEON}[AVISO] Actualización grande detectada: las etapas finales (mkinitcpio/dkms/sync) pueden pausarse sin barra — espera a que termine.${NC}"
+        fi
+        echo ""
+    else
+        echo ""
+        echo ""
+    fi
+
+    # --- ETAPA 3/4: Sincronização principal (TTY livre para interação) ---
+    _sp_barra 3 4 \
+        "Sincronizando sistema (Pacman)..." \
+        "Synchronizing system (Pacman)..." \
+        "Sincronizando sistema (Pacman)..."
+    echo ""
+    echo ""
+
+    msg "${RED_NEON}[INTERAÇÃO NECESSÁRIA] Confirme as atualizações e resolva dependências quando solicitado.${NC}" \
+        "${RED_NEON}[USER INTERACTION REQUIRED] Confirm updates and resolve dependencies when prompted.${NC}" \
+        "${RED_NEON}[INTERACCIÓN NECESARIA] Confirma las actualizaciones y resuelve dependencias cuando se solicite.${NC}"
+    echo ""
+
+    local pac_rc=0
+    local -a cmd_pacman=(-Syu)
+    (( db_sincronizado == 1 )) && cmd_pacman=(-Su)
+
+    sudo pacman "${cmd_pacman[@]}" || pac_rc=$?
+
+    # --- ETAPA 4/4: Resultado ou Recuperação Assistida ---
+    if (( pac_rc == 0 )); then
+        echo ""
+        _sp_barra 4 4 \
+            "Sincronização concluída!" \
+            "Synchronization completed!" \
+            "¡Sincronización completada!"
+        echo ""
+        echo ""
+        msg "${GREEN_NEON}[OK] Sincronização concluída com sucesso.${NC}" \
+            "${GREEN_NEON}[OK] Synchronization completed successfully.${NC}" \
+            "${GREEN_NEON}[OK] Sincronización completada con éxito.${NC}"
+
+    elif (( pac_rc == 130 )); then
+        echo ""
+        msg "${RED_NEON}[CANCELADO] Sincronização interrompida via Ctrl+C.${NC}" \
+            "${RED_NEON}[CANCELLED] Synchronization aborted via Ctrl+C.${NC}" \
+            "${RED_NEON}[CANCELADO] Sincronización interrumpida mediante Ctrl+C.${NC}"
+        echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+        return 1
+
+    else
+        echo ""
+        msg "${YELLOW_NEON}[!] A sincronização não foi concluída (código ${pac_rc}).${NC}" \
+            "${YELLOW_NEON}[!] Synchronization did not complete (code ${pac_rc}).${NC}" \
+            "${YELLOW_NEON}[!] La sincronización no se completó (código ${pac_rc}).${NC}"
+        echo ""
+        msg "${CYAN_NEON}Se você cancelou manualmente, responda N. Para tentar recuperação (chaves + -Syyu), responda S:${NC}" \
+            "${CYAN_NEON}If you cancelled manually, answer N. To attempt recovery (keys + -Syyu), answer Y:${NC}" \
+            "${CYAN_NEON}Si cancelaste manualmente, responde N. Para intentar recuperación (claves + -Syyu), responde S:${NC}"
+
+        local resp_rec
+        read -rp "${PROMPT_SETA:-===>> }" resp_rec
+        echo ""
+
+        case "${resp_rec,,}" in
+            s|sim|si|sí|y|yes)
+                msg "${YELLOW_NEON}[RECUPERAÇÃO] Reiniciando dirmngr, atualizando chaves e forçando base (-Syy + -Su)...${NC}" \
+                    "${YELLOW_NEON}[RECOVERY] Restarting dirmngr, updating keys and forcing DB refresh (-Syy + -Su)...${NC}" \
+                    "${YELLOW_NEON}[RECUPERACIÓN] Reiniciando dirmngr, actualizando claves y forzando base (-Syy + -Su)...${NC}"
+                echo ""
+
+                sudo gpgconf --homedir /etc/pacman.d/gnupg --kill dirmngr 2>/dev/null
+
+                if sudo pacman -Syy --needed archlinux-keyring && sudo pacman -Su; then
+                    echo ""
+                    _sp_barra 4 4 \
+                        "Recuperação concluída!" \
+                        "Recovery completed!" \
+                        "¡Recuperación completada!"
+                    echo ""
+                    echo ""
+                    msg "${CYAN_NEON}[OK] Sincronização concluída via modo de recuperação.${NC}" \
+                        "${CYAN_NEON}[OK] Synchronization completed via recovery mode.${NC}" \
+                        "${CYAN_NEON}[OK] Sincronización completada mediante modo de recuperación.${NC}"
+                else
+                    echo ""
+                    msg "${RED_NEON}[ERRO FATAL] Falha na sincronização do sistema mesmo no modo de recuperação.${NC}" \
+                        "${RED_NEON}[FATAL ERROR] System synchronization failed even in recovery mode.${NC}" \
+                        "${RED_NEON}[ERROR FATAL] Fallo en la sincronización del sistema incluso en modo de recuperación.${NC}"
+
+                    if [[ -n "${LOG_ATUAL:-}" ]]; then
+                        printf '[LOG] Critical sync failure on %(%Y-%m-%d %H:%M:%S)T\n' -1 >> "$LOG_ATUAL"
+                    fi
+
+                    echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+                    _sp_limpar
+                    trap - RETURN
+                    exit 1
+                fi
+                ;;
+            *)
+                msg "${YELLOW_NEON}[SKIPPED] Recuperação ignorada pelo operador.${NC}" \
+                    "${YELLOW_NEON}[SKIPPED] Recovery skipped by operator.${NC}" \
+                    "${YELLOW_NEON}[SKIPPED] Recuperación omitida por el operador.${NC}"
+                ;;
+        esac
+    fi
+
+    echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
 }
 
 #ATUALIZAÇÃO DO AUR (DETECÇÃO INTELIGENTE)// AUR (Smart Detection) Update --------------------------------------------------------------------<<<
 ATUALIZAR_AUR() {
+    local borda
+    printf -v borda '%*s' "$((LARGURA_BOX - 2))" ''
+    borda="${borda// /═}"
 
-    local YAY_INSTALLED PARU_INSTALLED PIKAUR_INSTALLED
-    YAY_INSTALLED=$(command -v yay)
-    PARU_INSTALLED=$(command -v paru)
-    PIKAUR_INSTALLED=$(command -v pikaur)
-    
-    local INSTALLED_HELPERS=()
+    local TEXTO_AUR=" AUR_SUBSYSTEM_DETECTION: SCANNING FOR HELPERS"
+    local ESPACOS=$((LARGURA_BOX - ${#TEXTO_AUR} - 2))
+    (( ESPACOS < 0 )) && ESPACOS=0
+
+    echo -e "${NEON_BLUE}╔${borda}╗${NC}"
+    printf "${NEON_BLUE}║${NC}${PINK_NEON}%s%*s${NC}${NEON_BLUE}║${NC}\n" "$TEXTO_AUR" "$ESPACOS" ""
+    echo -e "${NEON_BLUE}╚${borda}╝${NC}"
+
+    echo ""
+    echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
+    msg "${CYAN_NEON}Detectando e configurando helpers do AUR...${NC}" \
+        "${CYAN_NEON}Detecting and configuring AUR helpers...${NC}" \
+        "${CYAN_NEON}Detectando y configurando helpers del AUR...${NC}"
+    echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
+    echo ""
+
+
+    # Helpers AUR não devem rodar como root // AUR helpers must not run as root
+    if (( EUID == 0 )); then
+        echo ""
+        msg "${YELLOW_NEON}[!] Execução como root detectada. Helpers AUR exigem usuário comum — pulando setor AUR.${NC}" \
+            "${YELLOW_NEON}[!] Running as root detected. AUR helpers require a regular user — skipping AUR sector.${NC}" \
+            "${YELLOW_NEON}[!] Ejecución como root detectada. Los helpers del AUR requieren un usuario normal — omitiendo sector AUR.${NC}"
+        echo -e "${CYAN_NEON}--------------------------------------------------------------------------------------${NC}"
+        return 0
+    fi
+
+    # Mapeia helpers instalados sem abrir subshells // Maps installed helpers with zero subshells
+    local -a INSTALLED_HELPERS=()
+    local helper
+    for helper in yay paru pikaur; do
+        command -v "$helper" &>/dev/null && INSTALLED_HELPERS+=("$helper")
+    done
+
+    local TOTAL_HELPERS=${#INSTALLED_HELPERS[@]}
     local AUR_HELPER=""
     local AUR_CHOICE=""
     local AUR_MODE=""
 
-    
-    echo -e "${NEON_BLUE}(LANG: PT-BR) Detectando e configurando helpers do AUR...${NC}"
-    echo -e "${NEON_BLUE}(LANG: EN-US) Detecting and configuring AUR helpers...${NC}"
-    echo ""
-
-    
-    local TEXTO_AUR=" AUR_SUBSYSTEM_DETECTION: SCANNING FOR HELPERS"
-    local TAM_TEXTO=${#TEXTO_AUR}
-    local ESPACOS=$((LARGURA_BOX - TAM_TEXTO - 2))
-
-    echo -e "${NEON_BLUE}╔$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╗${NC}"
-    printf "${NEON_BLUE}║${NC}${PINK_NEON}%s%*s${NC}${NEON_BLUE}║${NC}\n" "$TEXTO_AUR" "$ESPACOS" ""
-    echo -e "${NEON_BLUE}╚$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╝${NC}"
-
-    # Mapeia helpers instalados // Maps installed helpers
-    [[ -n "$YAY_INSTALLED" ]] && INSTALLED_HELPERS+=("yay")
-    [[ -n "$PARU_INSTALLED" ]] && INSTALLED_HELPERS+=("paru")
-    [[ -n "$PIKAUR_INSTALLED" ]] && INSTALLED_HELPERS+=("pikaur")
-
-    local TOTAL_HELPERS=${#INSTALLED_HELPERS[@]}
-
-    # Decisão baseada na quantidade de helpers encontrados // Decision based on the number of helpers found
-    if [ "$TOTAL_HELPERS" -eq 0 ]; then
+    # Decisão baseada na quantidade de helpers encontrados // Decision based on installed helpers count
+    if (( TOTAL_HELPERS == 0 )); then
         echo ""
-        echo -e "${YELLOW_NEON}(LANG: PT-BR): [!] Nenhum helper AUR (yay, paru, pikaur) detectado. Pulando setor de atualização do AUR.${NC}"
-        echo -e "${YELLOW_NEON}(LANG: EN-US): [!] No AUR helper (yay, paru, pikaur) detected. Skipping AUR update sector.${NC}"
+        msg "${YELLOW_NEON}[!] Nenhum helper AUR (yay, paru, pikaur) detectado. Pulando setor de atualização do AUR.${NC}" \
+            "${YELLOW_NEON}[!] No AUR helper (yay, paru, pikaur) detected. Skipping AUR update sector.${NC}" \
+            "${YELLOW_NEON}[!] Ningún helper del AUR (yay, paru, pikaur) detectado. Omitiendo sector de actualización del AUR.${NC}"
         echo -e "${CYAN_NEON}--------------------------------------------------------------------------------------${NC}"
         return 0
-    elif [ "$TOTAL_HELPERS" -eq 1 ]; then
+    elif (( TOTAL_HELPERS == 1 )); then
         AUR_HELPER="${INSTALLED_HELPERS[0]}"
         echo ""
-        echo -e "${GREEN_NEON}(LANG: PT-BR): [OK] Helper AUR detectado: ${AUR_HELPER^^}${NC}"
-        echo -e "${GREEN_NEON}(LANG: EN-US): [OK] AUR helper detected: ${AUR_HELPER^^}${NC}"
+        msg "${GREEN_NEON}[OK] Helper AUR detectado: ${AUR_HELPER^^}${NC}" \
+            "${GREEN_NEON}[OK] AUR helper detected: ${AUR_HELPER^^}${NC}" \
+            "${GREEN_NEON}[OK] Helper del AUR detectado: ${AUR_HELPER^^}${NC}"
     else
-        # Múltiplos helpers detectados - Menu Dinâmico // Multiple helpers detected - Dynamic Menu
         echo ""
-        echo -e "${YELLOW_NEON}(LANG: PT-BR): Detectamos múltiplos helpers do AUR (${TOTAL_HELPERS} encontrados).${NC}"
-        echo -e "${YELLOW_NEON}(LANG: EN-US): Multiple AUR helpers detected (${TOTAL_HELPERS} found).${NC}"
+        msg "${YELLOW_NEON}Detectamos múltiplos helpers do AUR (${TOTAL_HELPERS} encontrados).${NC}" \
+            "${YELLOW_NEON}Multiple AUR helpers detected (${TOTAL_HELPERS} found).${NC}" \
+            "${YELLOW_NEON}Detectamos múltiples helpers del AUR (${TOTAL_HELPERS} encontrados).${NC}"
         echo ""
-        echo -e "${NEON_BLUE}(LANG: PT-BR): Qual você deseja utilizar para esta sessão?${NC}"
-        echo -e "${NEON_BLUE}(LANG: EN-US): Which one do you want to use for this session?${NC}"
+        msg "${CYAN_NEON}Qual você deseja utilizar para esta sessão?${NC}" \
+            "${CYAN_NEON}Which one do you want to use for this session?${NC}" \
+            "${CYAN_NEON}¿Cuál deseas utilizar para esta sesión?${NC}"
         echo ""
 
+        local i
         for i in "${!INSTALLED_HELPERS[@]}"; do
-            echo -e "  ${PINK_NEON}($((i+1)))${NC} ${INSTALLED_HELPERS[$i]^^}"
+            printf "  ${PINK_NEON}(%d)${NC} %s\n" "$((i + 1))" "${INSTALLED_HELPERS[$i]^^}"
         done
         echo ""
 
-        read -rn 1 -p "  [ESCOLHA / CHOICE 1-$TOTAL_HELPERS]: " AUR_CHOICE
+        msg "${CYAN_NEON}Escolha (1-${TOTAL_HELPERS}):${NC}" \
+            "${CYAN_NEON}Choice (1-${TOTAL_HELPERS}):${NC}" \
+            "${CYAN_NEON}Elige (1-${TOTAL_HELPERS}):${NC}"
+        echo ""
+        read -rn 1 -p "${PROMPT_SETA:-===>> }" AUR_CHOICE
         echo ""
 
-        if [[ "$AUR_CHOICE" =~ ^[1-9]$ ]] && [ "$AUR_CHOICE" -le "$TOTAL_HELPERS" ]; then
-            AUR_HELPER="${INSTALLED_HELPERS[$((AUR_CHOICE-1))]}"
+        if [[ "$AUR_CHOICE" =~ ^[1-9]$ ]] && (( AUR_CHOICE <= TOTAL_HELPERS )); then
+            AUR_HELPER="${INSTALLED_HELPERS[$((AUR_CHOICE - 1))]}"
         else
             AUR_HELPER="${INSTALLED_HELPERS[0]}"
-            echo -e "${YELLOW_NEON}(LANG: PT-BR): [!] Opção inválida. Usando ${AUR_HELPER^^} por padrão.${NC}"
-            echo -e "${YELLOW_NEON}(LANG: EN-US): [!] Invalid selection. Defaulting to ${AUR_HELPER^^}.${NC}"
+            msg "${YELLOW_NEON}[!] Opção inválida. Usando ${AUR_HELPER^^} por padrão.${NC}" \
+                "${YELLOW_NEON}[!] Invalid selection. Defaulting to ${AUR_HELPER^^}.${NC}" \
+                "${YELLOW_NEON}[!] Opción no válida. Usando ${AUR_HELPER^^} por defecto.${NC}"
         fi
     fi
 
     echo ""
     local TEXTO_EXEC=" INJECTING AUR DATA STREAMS: UPDATING VIA ${AUR_HELPER^^}"
-    local TAM_EXEC=${#TEXTO_EXEC}
-    local ESPACOS_EXEC=$((LARGURA_BOX - TAM_EXEC - 2))
+    local ESPACOS_EXEC=$((LARGURA_BOX - ${#TEXTO_EXEC} - 2))
+    (( ESPACOS_EXEC < 0 )) && ESPACOS_EXEC=0
 
-    echo -e "${NEON_BLUE}╔$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╗${NC}"
+    echo -e "${NEON_BLUE}╔${borda}╗${NC}"
     printf "${NEON_BLUE}║${NC}${PINK_NEON}%s%*s${NC}${NEON_BLUE}║${NC}\n" "$TEXTO_EXEC" "$ESPACOS_EXEC" ""
-    echo -e "${NEON_BLUE}╚$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╝${NC}"
+    echo -e "${NEON_BLUE}╚${borda}╝${NC}"
 
-    # Menu de seleção de modo
+    # Menu de seleção de modo // Mode selection menu
     echo -e "${CYAN_NEON}--------------------------------------------------------------------------------------${NC}"
-    echo -e "${YELLOW_NEON}(LANG: PT-BR): SELECIONE O MODO DE ATUALIZAÇÃO DO AUR:${NC}"
-    echo -e "${YELLOW_NEON}(LANG: EN-US): SELECT AUR UPDATE MODE:${NC}"
     echo ""
-    echo -e "  ${PINK_NEON}(1)${NC} Automático / Automatic (--noconfirm, pula leitura de PKGBUILDs // skips reading PKGBUILDs)"
-    echo -e "  ${PINK_NEON}(2)${NC} Manual / Interactive (Interativo, permite ler PKGBUILDs e revisar // Allows reading PKGBUILDs and reviewing)"
+    msg "${CYAN_NEON}SELECIONE O MODO DE ATUALIZAÇÃO DO AUR:${NC}" \
+        "${CYAN_NEON}SELECT AUR UPDATE MODE:${NC}" \
+        "${CYAN_NEON}SELECCIONA EL MODO DE ACTUALIZACIÓN DEL AUR:${NC}"
     echo ""
-    read -rn 1 -p "  [ESCOLHA / CHOICE]: " AUR_MODE
-    echo -e "\n"
+    msg "  ${PINK_NEON}(1)${NC} ${CYAN_NEON}Automático${NC} (--noconfirm, pula revisão de PKGBUILDs)" \
+        "  ${PINK_NEON}(1)${NC} ${CYAN_NEON}Automatic${NC} (--noconfirm, skips PKGBUILD review)" \
+        "  ${PINK_NEON}(1)${NC} ${CYAN_NEON}Automático${NC} (--noconfirm, omite la revisión de PKGBUILDs)"
+    echo ""    
+    msg "  ${PINK_NEON}(2)${NC} ${CYAN_NEON}Manual${NC} (Interativo, permite revisar PKGBUILDs)" \
+        "  ${PINK_NEON}(2)${NC} ${CYAN_NEON}Manual${NC} (Interactive, allows reviewing PKGBUILDs)" \
+        "  ${PINK_NEON}(2)${NC} ${CYAN_NEON}Manual${NC} (Interactivo, permite revisar PKGBUILDs)"
+    echo ""
+    msg "  ${PINK_NEON}(3)${NC} ${CYAN_NEON}Pular${NC} (Ignorar atualização do AUR nesta sessão)" \
+        "  ${PINK_NEON}(3)${NC} ${CYAN_NEON}Skip${NC} (Skip AUR update for this session)" \
+        "  ${PINK_NEON}(3)${NC} ${CYAN_NEON}Omitir${NC} (Omitir actualización del AUR en esta sesión)"
+    echo ""
+    
+    read -rn 1 -p "${PROMPT_SETA:-===>> }" AUR_MODE
+    echo ""
 
-        case "$AUR_MODE" in
+    # -Sua atualiza apenas pacotes do AUR, já que o Pacman oficial acabou de rodar // -Sua updates AUR packages only, since official Pacman just ran
+    local -a aur_args=(-Sua)
+
+    case "$AUR_MODE" in
         1)
-            echo -e "${BLUE_NEON}(LANG: PT-BR): Executando em modo automático...${NC}"
-            echo -e "${BLUE_NEON}(LANG: EN-US): Executing in automatic mode...${NC}"
+            msg "${CYAN_NEON}Executando em modo automático (somente AUR)...${NC}" \
+                "${CYAN_NEON}Executing in automatic mode (AUR only)...${NC}" \
+                "${CYAN_NEON}Ejecutando en modo automático (solo AUR)...${NC}"
             echo ""
-            $AUR_HELPER -Syu --noconfirm
+            aur_args+=(--noconfirm)
+            case "$AUR_HELPER" in
+                paru)   aur_args+=(--skipreview) ;;
+                pikaur) aur_args+=(--noedit) ;;
+            esac
+            ;;
+        3)
+            msg "${YELLOW_NEON}[SKIPPED] Atualização do AUR pulada pelo operador.${NC}" \
+                "${YELLOW_NEON}[SKIPPED] AUR update skipped by operator.${NC}" \
+                "${YELLOW_NEON}[SKIPPED] Actualización del AUR omitida por el operador.${NC}"
+            echo -e "${CYAN_NEON}--------------------------------------------------------------------------------------${NC}"
+            return 0
             ;;
         2|*)
             if [[ "$AUR_MODE" != "2" ]]; then
-                echo -e "${YELLOW_NEON}(LANG: PT-BR): [!] Opção não reconhecida. Executando modo manual por segurança.${NC}"
-                echo -e "${YELLOW_NEON}(LANG: EN-US): [!] Unrecognized option. Executing manual mode for safety.${NC}"
+                msg "${YELLOW_NEON}[!] Opção não reconhecida. Executando modo manual por segurança.${NC}" \
+                    "${YELLOW_NEON}[!] Unrecognized option. Executing manual mode for safety.${NC}" \
+                    "${YELLOW_NEON}[!] Opción no reconocida. Ejecutando modo manual por seguridad.${NC}"
                 echo ""
-                sleep 1.5
+                sleep 1
             fi
-            echo -e "${GREEN_NEON}(LANG: PT-BR): Executando em modo manual... INTERAÇÃO NECESSÁRIA.${NC}"
-            echo -e "${GREEN_NEON}(LANG: EN-US): Executing in manual mode... USER INTERACTION REQUIRED.${NC}"
+            msg "${GREEN_NEON}Executando em modo manual (somente AUR)... INTERAÇÃO NECESSÁRIA.${NC}" \
+                "${GREEN_NEON}Executing in manual mode (AUR only)... USER INTERACTION REQUIRED.${NC}" \
+                "${GREEN_NEON}Ejecutando en modo manual (solo AUR)... INTERACCIÓN NECESARIA.${NC}"
             echo ""
-            $AUR_HELPER -Syu
             ;;
     esac
 
+    local aur_rc=0
+    "$AUR_HELPER" "${aur_args[@]}" || aur_rc=$?
+
     echo ""
-    echo -e "${GREEN_NEON}(LANG: PT-BR): [OK] Processo do AUR finalizado.${NC}"
-    echo -e "${GREEN_NEON}(LANG: EN-US): [OK] AUR process finished.${NC}"
+    if (( aur_rc == 0 )); then
+        msg "${GREEN_NEON}[OK] Processo do AUR finalizado com sucesso.${NC}" \
+            "${GREEN_NEON}[OK] AUR process finished successfully.${NC}" \
+            "${GREEN_NEON}[OK] Proceso del AUR finalizado con éxito.${NC}"
+    elif (( aur_rc == 130 )); then
+        msg "${RED_NEON}[CANCELADO] Atualização do AUR interrompida via Ctrl+C.${NC}" \
+            "${RED_NEON}[CANCELLED] AUR update aborted via Ctrl+C.${NC}" \
+            "${RED_NEON}[CANCELADO] Actualización del AUR interrumpida mediante Ctrl+C.${NC}"
+    else
+        msg "${YELLOW_NEON}[AVISO] O ${AUR_HELPER^^} encerrou com erro (código ${aur_rc}). Verifique os pacotes acima.${NC}" \
+            "${YELLOW_NEON}[WARN] ${AUR_HELPER^^} exited with an error (code ${aur_rc}). Check the packages above.${NC}" \
+            "${YELLOW_NEON}[AVISO] ${AUR_HELPER^^} terminó con error (código ${aur_rc}). Revisa los paquetes arriba.${NC}"
+        if [[ -n "${LOG_ATUAL:-}" ]]; then
+            printf '[LOG] AUR update (%s) exited with code %d on %(%Y-%m-%d %H:%M:%S)T\n' "$AUR_HELPER" "$aur_rc" -1 >> "$LOG_ATUAL"
+        fi
+    fi
     echo -e "${CYAN_NEON}--------------------------------------------------------------------------------------${NC}"
 }
 
 #ATUALIZAÇÃO DE FLATPAKS (DETECÇÃO AUTOMÁTICA) // FLATPAK UPDATE ---------------------------<<<---------------------------------------------------------------------------<<<
 UPDATE_FLATPAKS() {
-
-    if command -v flatpak &> /dev/null; then
-        echo -e "${NEON_BLUE}[LANG: PT-BR] ATUALIZAÇÃO DE FLATPAKS...${NC}"
-        echo -e "${NEON_BLUE}[LANG: EN-US] UPDATING FLATPAKS...${NC}"
-        echo ""
+    if command -v flatpak &>/dev/null; then
+        local borda
+        printf -v borda '%*s' "$((LARGURA_BOX - 2))" ''
+        borda="${borda// /═}"
 
         local TEXTO_FP=" SCANNING SANDBOX: UPDATING FLATPAK REPOSITORIES"
-        local TAM_TEXTO=${#TEXTO_FP}
-        local ESPACOS=$((LARGURA_BOX - TAM_TEXTO - 2))
+        local ESPACOS=$((LARGURA_BOX - ${#TEXTO_FP} - 2))
+        (( ESPACOS < 0 )) && ESPACOS=0
 
-        echo -e "${PINK_NEON}╔$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╗${NC}"
+        echo -e "${PINK_NEON}╔${borda}╗${NC}"
         printf "${PINK_NEON}║${NC}${NEON_BLUE}%s%*s${NC}${PINK_NEON}║${NC}\n" "$TEXTO_FP" "$ESPACOS" ""
-        echo -e "${PINK_NEON}╚$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╝${NC}"
+        echo -e "${PINK_NEON}╚${borda}╝${NC}"
         
         echo ""
-        flatpak update -y
-        echo -e "\n${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
-    else
+        echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
+        msg "${CYAN_NEON}Verificando e atualizando pacotes Flatpak...${NC}" \
+            "${CYAN_NEON}Checking and updating Flatpak packages...${NC}" \
+            "${CYAN_NEON}Verificando y actualizando paquetes Flatpak...${NC}"
+        echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"    
         echo ""
-        echo -e "${YELLOW_NEON}[LANG: PT-BR] Flatpak não detectado. Pulando setor.${NC}"
-        echo -e "${YELLOW_NEON}[LANG: EN-US] Flatpak environment not detected. Skipping sector.${NC}"
-        echo -e "\n${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+
+        if flatpak update -y; then
+            echo ""
+            msg "${CYAN_NEON}[OK] Atualização de Flatpaks concluída.${NC}" \
+                "${CYAN_NEON}[OK] Flatpak update completed.${NC}" \
+                "${CYAN_NEON}[OK] Actualización de Flatpaks completada.${NC}"
+        else
+            echo ""
+            msg "${RED_NEON}[WARN] Falha ao atualizar alguns pacotes Flatpak. Prosseguindo...${NC}" \
+                "${RED_NEON}[WARN] Failed to update some Flatpak packages. Continuing...${NC}" \
+                "${RED_NEON}[WARN] Error al actualizar algunos paquetes Flatpak. Continuando...${NC}"
+        fi
+
+        echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+        echo ""
+    else
+        msg "${YELLOW_NEON}[SKIPPED] Ambiente Flatpak não detectado. Pulando setor.${NC}" \
+            "${YELLOW_NEON}[SKIPPED] Flatpak environment not detected. Skipping sector.${NC}" \
+            "${YELLOW_NEON}[SKIPPED] Entorno Flatpak no detectado. Omitiendo sector.${NC}"
+        echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+        echo ""
     fi
 
-    sleep 0.7
+    sleep 0.5
 }
 
 #ATUALIZAÇÃO DE SNAPS (DETECÇÃO AUTOMÁTICA)// SNAPS UPDATE -----------------------------------------------------------------------------<<<
 
 UPDATE_SNAPS() {
+    if command -v snap &>/dev/null; then
+        local borda
+        printf -v borda '%*s' "$((LARGURA_BOX - 2))" ''
+        borda="${borda// /═}"
 
-    if command -v snap &> /dev/null; then
-        echo -e "${NEON_BLUE}[LANG: PT-BR] ATUALIZAÇÃO DE SNAPS...${NC}"
-        echo -e "${NEON_BLUE}[LANG: EN-US] UPDATING SNAPS...${NC}"
-        echo ""
-        
         local TEXTO_SNAP=" STABILIZING SNAP PACKAGES: REFRESHING ALL SNAPS"
-        local TAM_TEXTO=${#TEXTO_SNAP}
-        local ESPACOS=$((LARGURA_BOX - TAM_TEXTO - 2))
+        local ESPACOS=$((LARGURA_BOX - ${#TEXTO_SNAP} - 2))
+        (( ESPACOS < 0 )) && ESPACOS=0
 
-        echo -e "${YELLOW_NEON}╔$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╗${NC}"
+        echo -e "${YELLOW_NEON}╔${borda}╗${NC}"
         printf "${YELLOW_NEON}║${NC}${NEON_BLUE}%s%*s${NC}${YELLOW_NEON}║${NC}\n" "$TEXTO_SNAP" "$ESPACOS" ""
-        echo -e "${YELLOW_NEON}╚$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╝${NC}"
+        echo -e "${YELLOW_NEON}╚${borda}╝${NC}"
+        echo ""
 
+        if ! systemctl is-active --quiet snapd.socket && ! systemctl is-active --quiet snapd.service; then
+            msg "${YELLOW_NEON}[SKIPPED] Serviço snapd inativo no sistema. Pulando setor.${NC}" \
+                "${YELLOW_NEON}[SKIPPED] snapd service is inactive. Skipping sector.${NC}" \
+                "${YELLOW_NEON}[SKIPPED] Servicio snapd inactivo en el sistema. Omitiendo sector.${NC}"
+            echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+            echo ""
+            sleep 0.5
+            return 0
+        fi
+        echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
+        msg "${CYAN_NEON}Verificando e atualizando pacotes Snap...${NC}" \
+            "${CYAN_NEON}Checking and updating Snap packages...${NC}" \
+            "${CYAN_NEON}Verificando y actualizando paquetes Snap...${NC}"
+        echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
         echo ""
-        sudo snap refresh
-        echo ""
+
+        if sudo snap refresh; then
+            echo ""
+            msg "${YELLOW_NEON}[OK] Atualização de Snaps concluída.${NC}" \
+                "${YELLOW_NEON}[OK] Snap update completed.${NC}" \
+                "${YELLOW_NEON}[OK] Actualización de Snaps completada.${NC}"
+        else
+            echo ""
+            msg "${RED_NEON}[WARN] Falha ao atualizar alguns pacotes Snap. Prosseguindo...${NC}" \
+                "${RED_NEON}[WARN] Failed to update some Snap packages. Continuing...${NC}" \
+                "${RED_NEON}[WARN] Error al actualizar algunos paquetes Snap. Continuando...${NC}"
+        fi
+
         echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+        echo ""
     else
-        echo ""
-        echo -e "${YELLOW_NEON}[LANG: PT-BR] Snaps não detectados. Pulando setor.${NC}"
-        echo -e "${YELLOW_NEON}[LANG: EN-US] Snap environment not detected. Skipping sector.${NC}"
-        echo ""
+        msg "${YELLOW_NEON}[SKIPPED] Ambiente Snap não detectado. Pulando setor.${NC}" \
+            "${YELLOW_NEON}[SKIPPED] Snap environment not detected. Skipping sector.${NC}" \
+            "${YELLOW_NEON}[SKIPPED] Entorno Snap no detectado. Omitiendo sector.${NC}"
         echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+        echo ""
     fi
+
+    sleep 0.5
 }
 
 #VERIFICAÇÃO DE NECESSIDADE DE REINICIALIZAÇÃO // REBOOT CHECK -----------------------------------------------------------------------------<<<
 
 CHECK_REBOOT_NEEDED() {
-   local CRITICAL_PACKAGES="linux|linux-lts|linux-zen|linux-firmware|amd-ucode|intel-ucode|nvidia|nvidia-open|nvidia-dkms|nvidia-open-dkms|nvidia-utils|mesa|vulkan-radeon|vulkan-intel|vulkan-nouveau|amdvlk|intel-media-driver|libva-mesa-driver|grub|limine|refind|syslinux|efibootmgr"
-    
-    local BOOT_TIME
-    BOOT_TIME=$(uptime -s)
+    local CRITICAL_PACKAGES="linux|linux-lts|linux-zen|linux-hardened|linux-firmware(-[a-z0-9-]+)?|amd-ucode|intel-ucode|nvidia|nvidia-open|nvidia-dkms|nvidia-open-dkms|nvidia-utils|mesa|vulkan-radeon|vulkan-intel|vulkan-nouveau|amdvlk|intel-media-driver|libva-mesa-driver|grub|limine|refind|syslinux|efibootmgr"
+
     local BOOT_TIMESTAMP
-    BOOT_TIMESTAMP=$(date -d "$BOOT_TIME" +%s)
+    BOOT_TIMESTAMP=$(awk '/^btime / {print $2}' /proc/stat)
 
     REBOOT_REQUIRED=false
     REBOOT_REASON=""
 
-    while read -r line; do
-        local UPDATE_TIME
-        UPDATE_TIME=$(echo "$line" | awk '{print $1}' | tr -d '[]')
-        local UPDATE_TIMESTAMP
-        UPDATE_TIMESTAMP=$(date -d "$UPDATE_TIME" +%s 2>/dev/null) || continue
-        
-        if [[ -n "$UPDATE_TIMESTAMP" && "$UPDATE_TIMESTAMP" -gt "$BOOT_TIMESTAMP" ]]; then
-            local PKG_NAME
-            PKG_NAME=$(echo "$line" | awk '{print $4}')
-            REBOOT_REASON+="$PKG_NAME "
-            REBOOT_REQUIRED=true
-        fi
-    done < <(grep "$(date "+%Y-%m-%d")" /var/log/pacman.log | grep -E "upgraded.*($CRITICAL_PACKAGES)([[:space:]]|$)")
+    if [[ -r /var/log/pacman.log ]]; then
+        local raw_time pkg update_timestamp
+        while read -r raw_time _ _ pkg _; do
+            raw_time="${raw_time#[}"
+            raw_time="${raw_time%]}"
+            update_timestamp=$(date -d "$raw_time" +%s 2>/dev/null) || continue
 
-    if [ "$REBOOT_REQUIRED" = true ]; then
-        echo -e "${RED_NEON}╔══════════════════════════════════════════════════════════════╗${NC}"
-        echo -e "${RED_NEON}║ [⚠️  INTEGRITY ALERT // [LANG: PT-BR] ALERTA DE INTEGRIDADE]  ║${NC}"
-        echo -e "${RED_NEON}╚══════════════════════════════════════════════════════════════╝${NC}"
+            if (( update_timestamp > BOOT_TIMESTAMP )); then
+                if [[ " $REBOOT_REASON " != *" $pkg "* ]]; then
+                    REBOOT_REASON+="$pkg "
+                fi
+                REBOOT_REQUIRED=true
+            fi
+        done < <(grep -E "\[ALPM\] (upgraded|installed) (${CRITICAL_PACKAGES})[[:space:]]" /var/log/pacman.log | tail -n 150)
+    fi
+
+    # Rede de segurança: se os módulos do kernel em execução sumiram do disco, o reboot é garantido
+    local RUNNING_KERNEL
+    RUNNING_KERNEL=$(uname -r)
+    if [[ ! -d "/usr/lib/modules/${RUNNING_KERNEL}" ]]; then
+        REBOOT_REQUIRED=true
+        [[ -z "$REBOOT_REASON" ]] && REBOOT_REASON="kernel (${RUNNING_KERNEL}) "
+    fi
+
+    REBOOT_REASON="${REBOOT_REASON% }"
+
+    if [[ "$REBOOT_REQUIRED" == true ]]; then
+        local borda
+        printf -v borda '%*s' "$((LARGURA_BOX - 2))" ''
+        borda="${borda// /═}"
+
+        local TEXTO_ALERT=" [!] INTEGRITY ALERT // CRITICAL SYSTEM UPDATE"
+        local ESPACOS=$((LARGURA_BOX - ${#TEXTO_ALERT} - 2))
+        (( ESPACOS < 0 )) && ESPACOS=0
+
+        echo -e "${RED_NEON}╔${borda}╗${NC}"
+        printf "${RED_NEON}║${NC}${RED_NEON}%s%*s${NC}${RED_NEON}║${NC}\n" "$TEXTO_ALERT" "$ESPACOS" ""
+        echo -e "${RED_NEON}╚${borda}╝${NC}"
         echo ""
         echo -e "          ${BLUE}.--.${NC}"
         echo -e "         ${BLUE}|${WHITE}o_o ${BLUE}|${NC}"
@@ -886,334 +1478,1039 @@ CHECK_REBOOT_NEEDED() {
         echo -e "      ${BLUE}/'\\\\_${YELLOW}   ${BLUE}_/\\\`\\\\${NC}"
         echo -e "      ${BLUE}\\\\___)${YELLOW}=${BLUE}(___/${NC}"
         echo ""
-        echo -e "${YELLOW_NEON}[LANG: PT-BR] Componentes críticos foram alterados; o reboot do sistema é necessário e recomendado:${NC}"
-        echo -e "${YELLOW_NEON}[LANG: EN-US] Critical components have been altered; a system reboot is necessary and recommended.${NC}"
+
+        msg "${YELLOW_NEON} ====>> ! Componentes críticos foram alterados; reiniciar o sistema é recomendado!: <<===${NC}" \
+            "${YELLOW_NEON} ====>> ! Critical components have been altered; a system reboot is recommended!: <<===${NC}" \
+            "${YELLOW_NEON} ====>> ! Componentes críticos han sido modificados; se recomienda reiniciar el sistema!: <<===${NC}"
         echo ""
 
-       echo -e "${WHITE}📦 Pacotes atualizados: ${CYAN}$REBOOT_REASON${NC}"
+        msg "${WHITE}Pacotes atualizados: ==> ${CYAN_NEON}${REBOOT_REASON}${NC}" \
+            "${WHITE}Updated packages: ==>  ${CYAN_NEON}${REBOOT_REASON}${NC}" \
+            "${WHITE}Paquetes actualizados: ==>  ${CYAN_NEON}${REBOOT_REASON}${NC}"
         echo ""
 
-        echo -e "${PINK_NEON}>>[LANG: PT-BR] RECOMENDAÇÃO: Reinicie o sistema para aplicar as mudanças.<<${NC}"
-        echo -e "${PINK_NEON}>>[LANG: EN-US] RECOMMENDATION: Please reboot the system to apply changes.<<${NC}"
+        msg "${PINK_NEON}===>> RECOMENDAÇÃO: Reinicie o sistema para aplicar as mudanças. <<===${NC}" \
+            "${PINK_NEON}===>> RECOMMENDATION: Reboot the system to apply the changes. <<===${NC}" \
+            "${PINK_NEON}===>> RECOMENDACIÓN: Reinicie el sistema para aplicar los cambios. <<===${NC}"
+        echo ""
+        echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+        echo ""
     fi
 }
 
 #LIMPEZA DE PACOTES ÓRFÃOS // CLEANING UP ORPHANED PACKAGES ------------------------------<<<
 LIMPAR_ORFAOS() {
+    local LARGURA=${LARGURA_BOX:-86}
+    local rc=0
+    local borda
+    printf -v borda '%*s' "$((LARGURA - 2))" ''
+    borda="${borda// /═}"
 
-    echo -e "${NEON_BLUE}[LANG: PT-BR] Verificando por pacotes órfãos...${NC}"
-    echo -e "${NEON_BLUE}[LANG: EN-US] Checking for orphaned packages...${NC}"
+    local texto_orfao=" PURGING RESIDUAL FRAGMENTS (ORPHANS)"
+    local ESPACOS=$((LARGURA - ${#texto_orfao} - 2))
+    (( ESPACOS < 0 )) && ESPACOS=0
+
+    local SEP="--------------------------------------------------------------------------------------"
+
+    echo -e "${NEON_BLUE}╔${borda}╗${NC}"
+    printf "${NEON_BLUE}║${NC}${YELLOW_NEON}%s%*s${NC}${NEON_BLUE}║${NC}\n" "$texto_orfao" "$ESPACOS" ""
+    echo -e "${NEON_BLUE}╚${borda}╝${NC}"
+    echo ""
+    echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
+    msg "${CYAN_NEON}Verificando por pacotes órfãos...${NC}" \
+        "${CYAN_NEON}Checking for orphaned packages...${NC}" \
+        "${CYAN_NEON}Verificando paquetes huérfanos...${NC}"
+    echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"    
     echo ""
 
-    local texto_orfao
-    texto_orfao="PURGING RESIDUAL FRAGMENTS (ORPHANS)"
-    local TAM_TEXTO
-    TAM_TEXTO=${#texto_orfao}
-    local ESPACOS
-    ESPACOS=$((LARGURA_BOX - TAM_TEXTO - 2))
+    local -a ORPHANS_LIST=() EXTRAS_LIST=()
+    local -A VERSAO=() E_ORFAO=()
+    local pkg ver
 
-    echo -e "${NEON_BLUE}╔$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╗${NC}"
-    printf "${NEON_BLUE}║${NC}${YELLOW_NEON} %s%*s${NC}${NEON_BLUE}║${NC}\n" "$texto_orfao" "$((ESPACOS-1))" ""
-    echo -e "${NEON_BLUE}╚$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╝${NC}"
+    while IFS= read -r pkg; do
+        [[ -n "$pkg" ]] && ORPHANS_LIST+=("$pkg")
+    done < <(pacman -Qdtq 2>/dev/null)
 
-    local -a ORPHANS_LIST
-    mapfile -t ORPHANS_LIST < <(pacman -Qdtq 2>/dev/null)
+    _orf_lista() {
+        local p i=0 lw=0 n=$#
+        for p in "$@"; do (( ${#p} > lw )) && lw=${#p}; done
+        for p in "$@"; do
+            i=$((i + 1))
+            printf "  ${YELLOW_NEON}[%*d]${NC} ${WHITE_NEON}%-*s${NC}  ${PINK_NEON}%s${NC}\n" "${#n}" "$i" "$lw" "$p" "${VERSAO[$p]:-?}"
+        done
+    }
 
-    local -a ORPHANS_CLEAN=()
-    for pkg in "${ORPHANS_LIST[@]}"; do
-        [[ -n "$pkg" ]] && ORPHANS_CLEAN+=("$pkg")
-    done
-    ORPHANS_LIST=("${ORPHANS_CLEAN[@]}")
-    unset ORPHANS_CLEAN
+    if (( ${#ORPHANS_LIST[@]} > 0 )); then
+    
+        while read -r pkg ver; do
+            [[ -n "$pkg" ]] && VERSAO[$pkg]=$ver
+        done < <(pacman -Rs --print --print-format '%n %v' -- "${ORPHANS_LIST[@]}" 2>/dev/null)
 
-    if [ ${#ORPHANS_LIST[@]} -gt 0 ]; then
-        echo "" 
-        echo -e "${YELLOW_NEON}[LANG: PT-BR] Pacotes órfãos detectados. Eliminando resíduos...${NC}"
-        echo -e "${YELLOW_NEON}[LANG: EN-US] Orphan packages detected. Wiping them out...${NC}"
+        if (( ${#VERSAO[@]} == 0 )); then
+            while read -r pkg ver; do
+                [[ -n "$pkg" ]] && VERSAO[$pkg]=$ver
+            done < <(pacman -Q -- "${ORPHANS_LIST[@]}" 2>/dev/null)
+        fi
 
-        sudo pacman -Rns "${ORPHANS_LIST[@]}" --noconfirm
+        for pkg in "${ORPHANS_LIST[@]}"; do
+            [[ -n "$pkg" ]] && E_ORFAO[$pkg]=1
+        done
+        for pkg in "${!VERSAO[@]}"; do
+            [[ -z ${E_ORFAO[$pkg]:-} ]] && EXTRAS_LIST+=("$pkg")
+        done
+        if (( ${#EXTRAS_LIST[@]} > 1 )); then
+            mapfile -t EXTRAS_LIST < <(printf '%s\n' "${EXTRAS_LIST[@]}" | LC_ALL=C sort)
+        fi
 
-        echo -e "${GREEN_NEON}[LANG: PT-BR] Fragmentos residuais eliminados com sucesso.${NC}"
-        echo -e "${GREEN_NEON}[LANG: EN-US] Residual data erased.${NC}"
+        local total=${#ORPHANS_LIST[@]} extras=${#EXTRAS_LIST[@]}
+        local geral=$((total + extras))
+
+        echo -e "${NEON_BLUE}${SEP}${NC}"
+        msg "${YELLOW_NEON}Pacotes órfãos detectados (${total}) — serão removidos:${NC}" \
+            "${YELLOW_NEON}Orphan packages detected (${total}) — will be removed:${NC}" \
+            "${YELLOW_NEON}Paquetes huérfanos detectados (${total}) — serán eliminados:${NC}"
+        echo -e "${NEON_BLUE}${SEP}${NC}"
+        _orf_lista "${ORPHANS_LIST[@]}"
+        echo -e "${NEON_BLUE}${SEP}${NC}"
         echo ""
+
+        if (( extras > 0 )); then
+            echo -e "${NEON_BLUE}${SEP}${NC}"
+            msg "${YELLOW_NEON}Dependências que ficam sem uso e saem junto (${extras}):${NC}" \
+                "${YELLOW_NEON}Dependencies left unused that go along (${extras}):${NC}" \
+                "${YELLOW_NEON}Dependencias que quedan sin uso y se eliminan junto (${extras}):${NC}"
+            echo -e "${NEON_BLUE}${SEP}${NC}"
+            _orf_lista "${EXTRAS_LIST[@]}"
+            echo -e "${NEON_BLUE}${SEP}${NC}"
+            echo ""
+        fi
+
+        msg "${CYAN_NEON}TOTAL A REMOVER: ${geral} pacote(s)${NC}" \
+            "${CYAN_NEON}TOTAL TO REMOVE: ${geral} package(s)${NC}" \
+            "${CYAN_NEON}TOTAL A ELIMINAR: ${geral} paquete(s)${NC}"
+        echo ""
+        msg "${CYAN_NEON}Removendo agora (pacman -Rns)...${NC}" \
+            "${CYAN_NEON}Removing now (pacman -Rns)...${NC}" \
+            "${CYAN_NEON}Eliminando ahora (pacman -Rns)...${NC}"
+        echo -e "${NEON_BLUE}${SEP}${NC}"
+
+        if sudo pacman -Rns --noconfirm -- "${ORPHANS_LIST[@]}"; then
+            echo -e "${NEON_BLUE}${SEP}${NC}"
+            msg "${CYAN_NEON}[OK] Fragmentos residuais eliminados com sucesso.${NC}" \
+                "${CYAN_NEON}[OK] Residual fragments erased successfully.${NC}" \
+                "${CYAN_NEON}[OK] Fragmentos residuales eliminados con éxito.${NC}"
+        else
+            echo -e "${NEON_BLUE}${SEP}${NC}"
+            msg "${RED_NEON}[ERRO] Falha ao remover os pacotes órfãos.${NC}" \
+                "${RED_NEON}[ERROR] Failed to remove orphan packages.${NC}" \
+                "${RED_NEON}[ERROR] Error al eliminar los paquetes huérfanos.${NC}"
+            rc=1
+        fi
     else
-        echo ""
-        echo -e "${YELLOW_NEON}[LANG: PT-BR] Nenhum fragmento encontrado nos setores.${NC}"
-        echo -e "${YELLOW_NEON}[LANG: EN-US] No fragments found in sectors.${NC}"
-        echo "" 
+        msg "${YELLOW_NEON}[OK] Nenhum fragmento residual encontrado nos setores.${NC}" \
+            "${YELLOW_NEON}[OK] No residual fragments found in sectors.${NC}" \
+            "${YELLOW_NEON}[OK] Ningún fragmento residual encontrado en los sectores.${NC}"
     fi
 
-    echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+    echo ""
+    echo -e "${NEON_BLUE}${SEP}${NC}"
+    echo ""
+
+    unset -f _orf_lista
+    sleep 0.5
+    return "$rc"
 }
 
 #LIMPEZA DO CACHE // CLEARING THE CACHE ---------------------------------------------------------------------------------------------<<<<
 LIMPAR_CACHE() {
-   
-    echo -e "${NEON_BLUE}[LANG: PT-BR] Procurando e limpando o cache de pacotes...${NC}"
-    echo -e "${NEON_BLUE}[LANG: EN-US] Searching and cleaning package cache...${NC}"
+    local LARGURA=${LARGURA_BOX:-86}
+    local rc=0
+    local SEP SEP_LISTA borda
+
+    printf -v SEP '%*s' "$LARGURA" ''
+    SEP="${SEP// /-}"
+
+    printf -v SEP_LISTA '%*s' "$LARGURA" ''
+    SEP_LISTA="${SEP_LISTA// /=}"
+
+    printf -v borda '%*s' "$((LARGURA - 2))" ''
+    borda="${borda// /═}"
+
+    local texto_cache=" STABILIZING_CACHE_RESERVES (PACCACHE)"
+    local ESPACOS=$((LARGURA - ${#texto_cache} - 2))
+    (( ESPACOS < 0 )) && ESPACOS=0
+
+    echo -e "${NEON_BLUE}╔${borda}╗${NC}"
+    printf '%b║%b%b%s%*s%b%b║%b\n' "$NEON_BLUE" "$NC" "$YELLOW_NEON" "$texto_cache" "$ESPACOS" "" "$NC" "$NEON_BLUE" "$NC"
+    echo -e "${NEON_BLUE}╚${borda}╝${NC}"
     echo ""
+    echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
+    msg "${CYAN_NEON}Procurando e limpando o cache de pacotes...${NC}" \
+        "${CYAN_NEON}Searching and cleaning package cache...${NC}" \
+        "${CYAN_NEON}Buscando y limpiando la caché de paquetes...${NC}"
+    echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
+    echo ""    
 
-    local texto_cache
-    texto_cache="STABILIZING_CACHE_RESERVES (PACCACHE)"
-    local TAM_TEXTO
-    TAM_TEXTO=${#texto_cache}
-    local ESPACOS
-    ESPACOS=$((LARGURA_BOX - TAM_TEXTO - 2))
+    local cache_dir=""
+    read -r cache_dir < <(pacman-conf CacheDir 2>/dev/null) || true
+    cache_dir="${cache_dir%/}"
+    cache_dir="${cache_dir:-/var/cache/pacman/pkg}"
 
-    echo -e "${NEON_BLUE}╔$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╗${NC}"
-    printf "${NEON_BLUE}║${NC}${YELLOW_NEON} %s%*s${NC}${NEON_BLUE}║${NC}\n" "$texto_cache" "$((ESPACOS-1))" ""
-    echo -e "${NEON_BLUE}╚$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╝${NC}"
+    local tam_antes="" tam_depois=""
+    if [[ -d "$cache_dir" ]]; then
+        read -r tam_antes _ < <(du -sh "$cache_dir" 2>/dev/null) || true
+    fi
 
-    if command -v paccache &> /dev/null; then
-        echo ""
-        echo -e "${GREEN_NEON}[LANG: PT-BR]${NC} Paccache detectado. Procurando caches e mantendo as 3 últimas versões..."
-        echo -e "${GREEN_NEON}[LANG: EN-US]${NC} Paccache detected. Searching for caches and retaining the last 3 versions..."
-        echo ""
-        echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
-        echo ""
-        sudo paccache -rk3
-        echo "" 
-    else
-        echo ""
-        echo -e "${YELLOW_NEON}[LANG: PT-BR] Comando paccache não encontrado!${NC}"
-        echo -e "${YELLOW_NEON}[LANG: EN-US] paccache command not found!${NC}"
-        echo "" 
-        echo -e "${RED_NEON}[LANG: PT-BR] [⚠️ ALERTA] pacman -Sc mantém APENAS a versão atual instalada (1 versão).${NC}"
-        echo -e "${RED_NEON}[LANG: EN-US] [⚠️ ALERT] pacman -Sc keeps ONLY the currently installed version (1 version).${NC}"
-        echo -e ""
-        echo -e "${YELLOW_NEON}[LANG: PT-BR] Deseja prosseguir com pacman -Sc?${NC}"
-        echo -e "${YELLOW_NEON}[LANG: EN-US] Do you want to proceed with pacman -Sc?${NC}"
-        echo -e ""
-        echo -e "${PINK_NEON}(1)${NC} [LANG: PT-BR] Sim, limpar mesmo assim!"
-        echo -e "${PINK_NEON}(1)${NC} [LANG: EN-US] Yes, clean it anyway!"
-        echo -e ""
-        echo -e "${PINK_NEON}(2)${NC} [LANG: PT-BR] Não, pular limpeza de cache"
-        echo -e "${PINK_NEON}(2)${NC} [LANG: EN-US] No, skip cache cleaning!"
-        echo -e ""
-        echo -ne "${CYAN_NEON}[LANG: PT-BR] Escolha uma opção [1-2]: ${NC}"
-        echo -ne "${CYAN_NEON}[LANG: EN-US] Choose an option [1-2]: ${NC}"
-        echo ""
-        
-        local CACHE_CHOICE
-        read -r CACHE_CHOICE
-
-        case "$CACHE_CHOICE" in
-            1)
-                echo -e "${RED_NEON}[LANG: PT-BR] Limpando cache antigo...${NC}"
-                echo -e "${RED_NEON}[LANG: EN-US] Wiping old cache streams...${NC}"
-                sudo pacman -Sc --noconfirm
-                ;;
-
-            2 | *)
-                echo -e "${GREEN_NEON}[LANG: PT-BR] Limpeza de cache pulada por segurança.${NC}"
-                echo -e "${GREEN_NEON}[LANG: EN-US] Cache cleaning skipped for safety.${NC}"
-                ;;
-        esac
+    if [[ -n "$tam_antes" ]]; then
+        msg "${YELLOW_NEON}Tamanho atual do cache (${cache_dir}): ${CYAN_NEON}${tam_antes}${NC}" \
+            "${YELLOW_NEON}Current cache size (${cache_dir}): ${CYAN_NEON}${tam_antes}${NC}" \
+            "${YELLOW_NEON}Tamaño actual de la caché (${cache_dir}): ${CYAN_NEON}${tam_antes}${NC}"
     fi
     echo ""
-    echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+
+    local -a CACHE_FILES=() CACHE_PKGS=() CACHE_VERS=()
+
+    _cache_parse_pkg() {
+        local base="${1##*/}"
+        local stem="${base%%.pkg.tar*}"
+        local no_arch="${stem%-*}"
+        local pkgrel="${no_arch##*-}"
+        local rest="${no_arch%-*}"
+        local pkgver="${rest##*-}"
+        local pkgname="${rest%-*}"
+
+        if [[ -n "$pkgname" && "$pkgname" != "$rest" && "$no_arch" != "$stem" ]]; then
+            CACHE_PKGS+=("$pkgname")
+            CACHE_VERS+=("${pkgver}-${pkgrel}")
+        else
+            CACHE_PKGS+=("$base")
+            CACHE_VERS+=("-")
+        fi
+    }
+
+    _cache_exibir_lista() {
+        local i lw=0 n=${#CACHE_PKGS[@]}
+        for ((i = 0; i < n; i++)); do
+            (( ${#CACHE_PKGS[i]} > lw )) && lw=${#CACHE_PKGS[i]}
+        done
+
+        echo ""
+        echo -e "${NEON_BLUE}${SEP_LISTA}${NC}"
+        msg "${YELLOW_NEON}Pacotes antigos no cache que serão excluídos (${n}):${NC}" \
+            "${YELLOW_NEON}Old cached packages to be removed (${n}):${NC}" \
+            "${YELLOW_NEON}Paquetes antiguos en caché que serán eliminados (${n}):${NC}"
+        echo -e "${NEON_BLUE}${SEP_LISTA}${NC}"
+        for ((i = 0; i < n; i++)); do
+            printf '  %b[%*d]%b %b%-*s%b  %b%s%b\n' \
+                "$YELLOW_NEON" "${#n}" "$((i + 1))" "$NC" \
+                "$WHITE_NEON" "$lw" "${CACHE_PKGS[i]}" "$NC" \
+                "$PINK_NEON" "${CACHE_VERS[i]}" "$NC"
+        done
+        echo -e "${NEON_BLUE}${SEP_LISTA}${NC}"
+        echo ""
+    }
+
+    if command -v paccache &>/dev/null; then
+        msg "${GREEN_NEON}Paccache detectado. Analisando cache (mantendo as 3 últimas versões)...${NC}" \
+            "${GREEN_NEON}Paccache detected. Analyzing cache (keeping the last 3 versions)...${NC}" \
+            "${GREEN_NEON}Paccache detectado. Analizando caché (conservando las últimas 3 versiones)...${NC}"
+
+        local -a dry_cmd=(paccache -dvk3 --nocolor)
+        local -a paccache_cmd=(sudo paccache -rk3)
+        if [[ "$cache_dir" != "/var/cache/pacman/pkg" && -d "$cache_dir" ]]; then
+            dry_cmd+=(-c "$cache_dir")
+            paccache_cmd+=(-c "$cache_dir")
+        fi
+
+        local dry_out="" preview_rc=0 line
+        dry_out=$("${dry_cmd[@]}" 2>/dev/null) || preview_rc=$?
+
+        if (( preview_rc == 0 )) && [[ -n "$dry_out" ]]; then
+            while IFS= read -r line; do
+                [[ -f "$line" && "$line" != *.sig ]] && CACHE_FILES+=("$line")
+            done <<< "$dry_out"
+        fi
+
+        if (( ${#CACHE_FILES[@]} > 1 )); then
+            mapfile -t CACHE_FILES < <(printf '%s\n' "${CACHE_FILES[@]}" | LC_ALL=C sort)
+        fi
+        for line in "${CACHE_FILES[@]}"; do
+            _cache_parse_pkg "$line"
+        done
+
+        if (( preview_rc == 0 && ${#CACHE_PKGS[@]} == 0 )); then
+            echo ""
+            msg "${GREEN_NEON}[OK] Nenhum pacote antigo no cache para remover.${NC}" \
+                "${GREEN_NEON}[OK] No old packages in cache to remove.${NC}" \
+                "${GREEN_NEON}[OK] No hay paquetes antiguos en caché para eliminar.${NC}"
+        else
+            (( ${#CACHE_PKGS[@]} > 0 )) && _cache_exibir_lista
+
+            msg "${CYAN_NEON}Removendo cache antigo (paccache -rk3)...${NC}" \
+                "${CYAN_NEON}Removing old cache (paccache -rk3)...${NC}" \
+                "${CYAN_NEON}Eliminando caché antigua (paccache -rk3)...${NC}"
+            echo -e "${NEON_BLUE}${SEP}${NC}"
+
+            if "${paccache_cmd[@]}"; then
+                echo -e "${NEON_BLUE}${SEP}${NC}"
+                if [[ -d "$cache_dir" ]]; then
+                    read -r tam_depois _ < <(du -sh "$cache_dir" 2>/dev/null) || true
+                fi
+
+                if [[ -n "$tam_antes" && -n "$tam_depois" && "$tam_antes" != "$tam_depois" ]]; then
+                    msg "${GREEN_NEON}[OK] Limpeza de cache concluída (${tam_antes} -> ${tam_depois}).${NC}" \
+                        "${GREEN_NEON}[OK] Cache cleanup completed (${tam_antes} -> ${tam_depois}).${NC}" \
+                        "${GREEN_NEON}[OK] Limpieza de caché completada (${tam_antes} -> ${tam_depois}).${NC}"
+                else
+                    msg "${GREEN_NEON}[OK] Limpeza de cache concluída.${NC}" \
+                        "${GREEN_NEON}[OK] Cache cleanup completed.${NC}" \
+                        "${GREEN_NEON}[OK] Limpieza de caché completada.${NC}"
+                fi
+            else
+                echo -e "${NEON_BLUE}${SEP}${NC}"
+                msg "${RED_NEON}[ERRO] Falha ao limpar o cache com paccache.${NC}" \
+                    "${RED_NEON}[ERROR] Failed to clean cache with paccache.${NC}" \
+                    "${RED_NEON}[ERROR] Error al limpiar la caché con paccache.${NC}"
+                rc=1
+            fi
+        fi
+    else
+        msg "${YELLOW_NEON}[WARN] Comando paccache não encontrado (instale 'pacman-contrib' para manter 3 versões).${NC}" \
+            "${YELLOW_NEON}[WARN] paccache command not found (install 'pacman-contrib' to keep 3 versions).${NC}" \
+            "${YELLOW_NEON}[WARN] Comando paccache no encontrado (instale 'pacman-contrib' para conservar 3 versiones).${NC}"
+
+        local -A INSTALLED=()
+        local ip iv f base stem no_arch
+        while read -r ip iv; do
+            [[ -n "$ip" ]] && INSTALLED["${ip}-${iv}"]=1
+        done < <(pacman -Q 2>/dev/null)
+
+        if (( ${#INSTALLED[@]} > 0 )) && [[ -d "$cache_dir" ]]; then
+            for f in "$cache_dir"/*.pkg.tar.*; do
+                [[ -f "$f" && "$f" != *.sig ]] || continue
+                base="${f##*/}"
+                stem="${base%%.pkg.tar*}"
+                no_arch="${stem%-*}"
+                [[ -z "${INSTALLED[$no_arch]:-}" ]] && CACHE_FILES+=("$f")
+            done
+        fi
+
+        if (( ${#CACHE_FILES[@]} > 1 )); then
+            mapfile -t CACHE_FILES < <(printf '%s\n' "${CACHE_FILES[@]}" | LC_ALL=C sort)
+        fi
+        for f in "${CACHE_FILES[@]}"; do
+            _cache_parse_pkg "$f"
+        done
+
+        if (( ${#INSTALLED[@]} > 0 && ${#CACHE_PKGS[@]} == 0 )); then
+            echo ""
+            msg "${GREEN_NEON}[OK] Nenhum pacote antigo no cache para remover.${NC}" \
+                "${GREEN_NEON}[OK] No old packages in cache to remove.${NC}" \
+                "${GREEN_NEON}[OK] No hay paquetes antiguos en caché para eliminar.${NC}"
+        else
+            (( ${#CACHE_PKGS[@]} > 0 )) && _cache_exibir_lista
+
+            msg "${RED_NEON}[!] ALERTA: pacman -Sc mantém APENAS a versão atualmente instalada (1 versão).${NC}" \
+                "${RED_NEON}[!] ALERT: pacman -Sc keeps ONLY the currently installed version (1 version).${NC}" \
+                "${RED_NEON}[!] ALERTA: pacman -Sc conserva SOLO la versión instalada actualmente (1 versión).${NC}"
+            echo ""
+            msg "${YELLOW_NEON}Deseja prosseguir com pacman -Sc?${NC}" \
+                "${YELLOW_NEON}Do you want to proceed with pacman -Sc?${NC}" \
+                "${YELLOW_NEON}¿Desea continuar con pacman -Sc?${NC}"
+            echo ""
+            msg "${PINK_NEON}(1)${NC} Sim, limpar mesmo assim" \
+                "${PINK_NEON}(1)${NC} Yes, clean it anyway" \
+                "${PINK_NEON}(1)${NC} Sí, limpiar de todos modos"
+            msg "${PINK_NEON}(2)${NC} Não, pular limpeza de cache" \
+                "${PINK_NEON}(2)${NC} No, skip cache cleaning" \
+                "${PINK_NEON}(2)${NC} No, omitir limpieza de caché"
+            echo ""
+
+            printf '%s' "$(msg "${CYAN_NEON}Escolha uma opção [1-2] (Enter = 2): ${NC}" \
+                "${CYAN_NEON}Choose an option [1-2] (Enter = 2): ${NC}" \
+                "${CYAN_NEON}Elija una opción [1-2] (Enter = 2): ${NC}")"
+
+            local CACHE_CHOICE=""
+            read -r CACHE_CHOICE || CACHE_CHOICE="2"
+            CACHE_CHOICE="${CACHE_CHOICE//[[:space:]]/}"
+            echo ""
+
+            case "$CACHE_CHOICE" in
+                1)
+                    msg "${RED_NEON}Limpando cache antigo (pacman -Sc)...${NC}" \
+                        "${RED_NEON}Wiping old cache streams (pacman -Sc)...${NC}" \
+                        "${RED_NEON}Limpiando caché antigua (pacman -Sc)...${NC}"
+                    echo -e "${NEON_BLUE}${SEP}${NC}"
+
+                    if sudo pacman -Sc --noconfirm; then
+                        echo -e "${NEON_BLUE}${SEP}${NC}"
+                        if [[ -d "$cache_dir" ]]; then
+                            read -r tam_depois _ < <(du -sh "$cache_dir" 2>/dev/null) || true
+                        fi
+
+                        if [[ -n "$tam_antes" && -n "$tam_depois" && "$tam_antes" != "$tam_depois" ]]; then
+                            msg "${GREEN_NEON}[OK] Cache limpo com sucesso (${tam_antes} -> ${tam_depois}).${NC}" \
+                                "${GREEN_NEON}[OK] Cache cleaned successfully (${tam_antes} -> ${tam_depois}).${NC}" \
+                                "${GREEN_NEON}[OK] Caché limpiada con éxito (${tam_antes} -> ${tam_depois}).${NC}"
+                        else
+                            msg "${GREEN_NEON}[OK] Cache limpo com sucesso.${NC}" \
+                                "${GREEN_NEON}[OK] Cache cleaned successfully.${NC}" \
+                                "${GREEN_NEON}[OK] Caché limpiada con éxito.${NC}"
+                        fi
+                    else
+                        echo -e "${NEON_BLUE}${SEP}${NC}"
+                        msg "${RED_NEON}[ERRO] Falha ao limpar o cache com pacman -Sc.${NC}" \
+                            "${RED_NEON}[ERROR] Failed to clean cache with pacman -Sc.${NC}" \
+                            "${RED_NEON}[ERROR] Error al limpiar la caché con pacman -Sc.${NC}"
+                        rc=1
+                    fi
+                    ;;
+                2 | "")
+                    msg "${GREEN_NEON}[SKIPPED] Limpeza de cache pulada por segurança.${NC}" \
+                        "${GREEN_NEON}[SKIPPED] Cache cleaning skipped for safety.${NC}" \
+                        "${GREEN_NEON}[SKIPPED] Limpieza de caché omitida por seguridad.${NC}"
+                    ;;
+                *)
+                    msg "${YELLOW_NEON}[SKIPPED] Opção inválida. Limpeza de cache pulada por segurança.${NC}" \
+                        "${YELLOW_NEON}[SKIPPED] Invalid option. Cache cleaning skipped for safety.${NC}" \
+                        "${YELLOW_NEON}[SKIPPED] Opción inválida. Limpieza de caché omitida por seguridad.${NC}"
+                    ;;
+            esac
+        fi
+    fi
+
+    echo ""
+    echo -e "${NEON_BLUE}${SEP}${NC}"
+    echo ""
+
+    unset -f _cache_parse_pkg _cache_exibir_lista
+    sleep 0.5
+    return "$rc"
 }
 
 #AUDITORIA DE INTEGRIDADE (OPCIONAL) // INTEGRITY AUDIT (OPTIONAL) -----------------------------------------------------------------------------<<<
 AUDITAR_INTEGRIDADE() {
+    local LARGURA=${LARGURA_BOX:-86}
+    local rc=0
+    local SEP SEP_LISTA borda
 
-    echo -e "${NEON_BLUE}[LANG: PT-BR] Deseja auditar a integridade dos arquivos do sistema?(Isso pode Levar alguns minutos) ${NC}"
-    echo -e "${NEON_BLUE}[LANG: EN-US] Do you want to audit system files integrity?(This may take a few minutes) ${NC}"
+    printf -v SEP '%*s' "$LARGURA" ''
+    SEP="${SEP// /-}"
+
+    printf -v SEP_LISTA '%*s' "$LARGURA" ''
+    SEP_LISTA="${SEP_LISTA// /=}"
+
+    printf -v borda '%*s' "$((LARGURA - 2))" ''
+    borda="${borda// /═}"
+
+    local TEXTO_AUDIT=" INTEGRITY SCAN: DO YOU WANT TO AUDIT SYSTEM FILES?"
+    local ESPACOS=$((LARGURA - ${#TEXTO_AUDIT} - 2))
+    (( ESPACOS < 0 )) && ESPACOS=0
+
+    echo -e "${YELLOW_NEON}╔${borda}╗${NC}"
+    printf '%b║%b%b%s%*s%b%b║%b\n' "$YELLOW_NEON" "$NC" "$NEON_BLUE" "$TEXTO_AUDIT" "$ESPACOS" "" "$NC" "$YELLOW_NEON" "$NC"
+    echo -e "${YELLOW_NEON}╚${borda}╝${NC}"
+    echo ""
+    echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
+    msg "${NEON_BLUE}Deseja auditar a integridade dos arquivos do sistema? (Isso pode levar alguns minutos)${NC}" \
+        "${NEON_BLUE}Do you want to audit system files integrity? (This may take a few minutes)${NC}" \
+        "${NEON_BLUE}¿Desea auditar la integridad de los archivos del sistema? (Esto puede tardar unos minutos)${NC}"
+    echo -e "${NEON_BLUE}+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++${NC}"
     echo ""
 
-    local TEXTO_AUDIT
-    TEXTO_AUDIT=" INTEGRITY SCAN: DO YOU WANT TO AUDIT SYSTEM FILES?"
-    local TAM_TEXTO
-    TAM_TEXTO=${#TEXTO_AUDIT}
-    local ESPACOS
-    ESPACOS=$((LARGURA_BOX - TAM_TEXTO - 2))
-
-    echo -e "${YELLOW_NEON}╔$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╗${NC}"
-    printf "${YELLOW_NEON}║${NC}${NEON_BLUE}%s%*s${NC}${YELLOW_NEON}║${NC}\n" "$TEXTO_AUDIT" "$ESPACOS" ""
-    echo -e "${YELLOW_NEON}╚$(printf '═%.0s' $(seq 1 $((LARGURA_BOX-2))))╝${NC}"
-
-    echo "" 
-
-    local escolha_auditoria
+    local escolha_auditoria=""
     while true; do
-        echo -e "${CYAN_NEON}[LANG: PT-BR] Escolha: deseja auditar os arquivos do sistema? [Ss/Nn]: ${NC}"
-        echo -ne "${CYAN_NEON}[LANG: EN-US] Choose: do you want to audit system files? [Yy/Nn]: ${NC}"
-        read -r escolha_auditoria
+        printf '%s' "$(msg "${CYAN_NEON}Deseja auditar os arquivos do sistema? [s/N]: ${NC}" \
+            "${CYAN_NEON}Do you want to audit system files? [y/N]: ${NC}" \
+            "${CYAN_NEON}¿Desea auditar los archivos del sistema? [s/N]: ${NC}")"
 
+        if ! read -r escolha_auditoria; then
+            escolha_auditoria="n"
+            echo ""
+        fi
+        escolha_auditoria="${escolha_auditoria//[[:space:]]/}"
         echo ""
+
         case "$escolha_auditoria" in
             [SsYy])
-                echo -e "${NEON_BLUE}[LANG: PT-BR] [+] Iniciando auditoria de integridade do sistema...${NC}"
-                echo -e "${NEON_BLUE}[LANG: EN-US] [+] Starting system integrity audit...${NC}"
-                echo ""
-                sleep 0.5
-                echo -e "${YELLOW_NEON}[LANG: PT-BR] The Seventh está verificando as digitais do Arch...${NC}"
-                echo -e "${YELLOW_NEON}[LANG: EN-US] The Seventh is verifying Arch's fingerprints...${NC}"
+                if ! sudo -v; then
+                    msg "${RED_NEON}[ERRO] Autenticação sudo necessária para auditar os arquivos do sistema.${NC}" \
+                        "${RED_NEON}[ERROR] Sudo authentication required to audit system files.${NC}" \
+                        "${RED_NEON}[ERROR] Se requiere autenticación sudo para auditar los archivos del sistema.${NC}"
+                    rc=1
+                    break
+                fi
+
+                msg "${NEON_BLUE}[+] Iniciando auditoria de integridade do sistema...${NC}" \
+                    "${NEON_BLUE}[+] Starting system integrity audit...${NC}" \
+                    "${NEON_BLUE}[+] Iniciando auditoría de integridad del sistema...${NC}"
+                sleep 0.4
+                msg "${YELLOW_NEON}The Seventh está verificando as digitais do Arch...${NC}" \
+                    "${YELLOW_NEON}The Seventh is verifying Arch's fingerprints...${NC}" \
+                    "${YELLOW_NEON}The Seventh está verificando las huellas digitales de Arch...${NC}"
                 echo ""
 
-                local lista_real
-                lista_real=$(LANG=C sudo pacman -Qkk 2>&1 | grep -E "mismatch|[1-9][0-9]* altered")
-                
-                if [ -n "$lista_real" ]; then
-                    echo -e "${PINK_NEON}[LANG: PT-BR] [ALERTA] Foi detectado que arquivos foram alterados:${NC}"
-                    echo -e "${PINK_NEON}[LANG: EN-US] [WARNING] The Seventh has detected that files have been modified:${NC}"
-                    echo ""
-                    echo -e "${CYAN_NEON}--------------------------------------------------------${NC}"
-                    echo -e "${YELLOW_NEON}$lista_real${NC}"
-                    echo -e "${CYAN_NEON}--------------------------------------------------------${NC}"
-                    echo ""
-                    echo -e "${NEON_BLUE}[LANG: PT-BR] [DICA] Verifique se são configurações ou binários do sistema.${NC}"
-                    echo -e "${NEON_BLUE}[LANG: EN-US] [TIP] The Seventh recommends checking if these are system configurations or binaries.${NC}"
-                else
-                    echo -e "${CYAN_NEON}[LANG: PT-BR] [LIMPO] Integridade 100%. Nenhuma alteração suspeita.${NC}"
-                    echo -e "${CYAN_NEON}[LANG: EN-US] [CLEAN] Integrity 100%. No suspicious alterations found.${NC}"
+                local total_pkgs=0 _p
+                while IFS= read -r _p; do
+                    [[ -n "$_p" ]] && (( total_pkgs++ ))
+                done < <(pacman -Qq 2>/dev/null)
+
+                local use_tty=false
+                [[ -t 0 && -w /dev/tty ]] && use_tty=true
+
+                _audit_montar_barra() {
+                    local cur=$1 tot=$2 pkg_nome=${3:-}
+                    local bar_w=30 pct=0 filled=0 empty=0 fill="" emp=""
+                    if (( tot > 0 )); then
+                        pct=$(( cur * 100 / tot ))
+                    else
+                        pct=100
+                    fi
+                    (( pct > 100 )) && pct=100
+                    filled=$(( pct * bar_w / 100 ))
+                    empty=$(( bar_w - filled ))
+
+                    if (( filled > 0 )); then
+                        printf -v fill '%*s' "$filled" ''
+                        fill="${fill// /█}"
+                    fi
+                    if (( empty > 0 )); then
+                        printf -v emp '%*s' "$empty" ''
+                        emp="${emp// /░}"
+                    fi
+
+                    if (( ${#pkg_nome} > 22 )); then
+                        pkg_nome="${pkg_nome:0:19}..."
+                    fi
+
+                    printf -v AUDIT_BAR_LINE '  %b[%b%s%b%s%b]%b %b%3d%%%b %b(%d/%d)%b %b%-22s%b' \
+                        "$NEON_BLUE" "$CYAN_NEON" "$fill" "$NEON_BLUE" "$emp" "$NEON_BLUE" "$NC" \
+                        "$YELLOW_NEON" "$pct" "$NC" \
+                        "$WHITE_NEON" "$cur" "$tot" "$NC" \
+                        "$PINK_NEON" "$pkg_nome" "$NC"
+                }
+
+                _audit_desenhar_barra() {
+                    _audit_montar_barra "$1" "$2" "$3"
+                    if [[ "$use_tty" == true ]]; then
+                        printf '\r\033[K%s' "$AUDIT_BAR_LINE" >/dev/tty
+                    elif [[ -t 1 ]]; then
+                        printf '\r\033[K%s' "$AUDIT_BAR_LINE"
+                    fi
+                }
+
+                local AUDIT_BAR_LINE=""
+                local -a WARN_PKGS=() BACKUP_PKGS=()
+                local -A WARN_SEEN=() WARN_FILES=() WARN_REASONS=() WARN_COUNT=()
+                local -A BKP_SEEN=() BKP_FILES=() BKP_REASONS=()
+                local -A WARN_KEY_SEEN=() BKP_KEY_SEEN=()
+
+                local -a qkk_cmd=(sudo env LC_ALL=C)
+                command -v stdbuf &>/dev/null && qkk_cmd+=(stdbuf -oL -eL)
+                qkk_cmd+=(pacman -Qkk)
+
+                local atual=0 line rest pkg detail fpath reason key alt
+                _audit_desenhar_barra 0 "$total_pkgs" "..."
+
+                while IFS= read -r line; do
+                    if [[ "$line" == "warning: "* ]]; then
+                        rest="${line#warning: }"
+                        pkg="${rest%%: *}"
+                        detail="${rest#*: }"
+                        [[ -z "$pkg" ]] && continue
+
+                        if [[ "$detail" =~ ^(.*)[[:space:]]\(([^()]+)\)$ ]]; then
+                            fpath="${BASH_REMATCH[1]}"
+                            reason="${BASH_REMATCH[2]}"
+                        else
+                            fpath="$detail"
+                            reason=""
+                        fi
+                        [[ -z "$fpath" ]] && continue
+
+                        key="${pkg}|${fpath}"
+                        if [[ -z "${WARN_SEEN[$pkg]:-}" ]]; then
+                            WARN_SEEN[$pkg]=1
+                            WARN_PKGS+=("$pkg")
+                        fi
+                        if [[ -z "${WARN_KEY_SEEN[$key]:-}" ]]; then
+                            WARN_KEY_SEEN[$key]=1
+                            WARN_FILES[$pkg]+="${fpath}"$'\n'
+                            WARN_REASONS[$key]="$reason"
+                        elif [[ -n "$reason" ]]; then
+                            WARN_REASONS[$key]+=", ${reason}"
+                        fi
+
+                    elif [[ "$line" == "backup file: "* ]]; then
+                        rest="${line#backup file: }"
+                        pkg="${rest%%: *}"
+                        detail="${rest#*: }"
+                        [[ -z "$pkg" ]] && continue
+
+                        if [[ "$detail" =~ ^(.*)[[:space:]]\(([^()]+)\)$ ]]; then
+                            fpath="${BASH_REMATCH[1]}"
+                            reason="${BASH_REMATCH[2]}"
+                        else
+                            fpath="$detail"
+                            reason=""
+                        fi
+                        [[ -z "$fpath" ]] && continue
+
+                        key="${pkg}|${fpath}"
+                        if [[ -z "${BKP_SEEN[$pkg]:-}" ]]; then
+                            BKP_SEEN[$pkg]=1
+                            BACKUP_PKGS+=("$pkg")
+                        fi
+                        if [[ -z "${BKP_KEY_SEEN[$key]:-}" ]]; then
+                            BKP_KEY_SEEN[$key]=1
+                            BKP_FILES[$pkg]+="${fpath}"$'\n'
+                            BKP_REASONS[$key]="$reason"
+                        elif [[ -n "$reason" ]]; then
+                            BKP_REASONS[$key]+=", ${reason}"
+                        fi
+
+                    elif [[ "$line" =~ ^([^[:space:]:]+):[[:space:]]([0-9]+)[[:space:]]total[[:space:]]files?,[[:space:]]([0-9]+)[[:space:]]altered[[:space:]]files?$ ]]; then
+                        pkg="${BASH_REMATCH[1]}"
+                        alt="${BASH_REMATCH[3]}"
+                        (( atual++ ))
+                        (( atual > total_pkgs )) && total_pkgs=$atual
+
+                        if [[ -n "$pkg" ]] && (( alt > 0 )); then
+                            WARN_COUNT[$pkg]=$alt
+                            if [[ -z "${WARN_SEEN[$pkg]:-}" ]]; then
+                                WARN_SEEN[$pkg]=1
+                                WARN_PKGS+=("$pkg")
+                            fi
+                        fi
+                        _audit_desenhar_barra "$atual" "$total_pkgs" "$pkg"
+
+                    elif [[ "$line" =~ ^([^[:space:]:]+):[[:space:]]no[[:space:]]mtree[[:space:]]file$ ]]; then
+                        pkg="${BASH_REMATCH[1]}"
+                        (( atual++ ))
+                        (( atual > total_pkgs )) && total_pkgs=$atual
+                        _audit_desenhar_barra "$atual" "$total_pkgs" "$pkg"
+                    fi
+                done < <("${qkk_cmd[@]}" 2>&1)
+
+                if [[ "$use_tty" == true ]]; then
+                    printf '\r\033[K' >/dev/tty
+                elif [[ -t 1 ]]; then
+                    printf '\r\033[K'
                 fi
+
+                if (( atual == 0 && total_pkgs > 0 )); then
+                    msg "${RED_NEON}[ERRO] Não foi possível executar a verificação com pacman -Qkk.${NC}" \
+                        "${RED_NEON}[ERROR] Could not run verification with pacman -Qkk.${NC}" \
+                        "${RED_NEON}[ERROR] No se pudo ejecutar la verificación con pacman -Qkk.${NC}"
+                    rc=1
+                    unset -f _audit_montar_barra _audit_desenhar_barra
+                    break
+                fi
+
+                local done_label
+                done_label=$(msg "Concluído" "Completed" "Completado")
+                _audit_montar_barra "$atual" "$total_pkgs" "$done_label"
+                printf '%s\n' "$AUDIT_BAR_LINE"
+
+                local n_warn=${#WARN_PKGS[@]}
+                local n_bkp=${#BACKUP_PKGS[@]}
+
+                if (( n_warn > 0 )); then
+                    local i=0 p fp rs cnt alt_label
+                    alt_label=$(msg "alterado(s)" "altered" "alterado(s)")
+
+                    echo ""
+                    echo -e "${NEON_BLUE}${SEP_LISTA}${NC}"
+                    msg "${PINK_NEON}[ALERTA] Pacotes com arquivos alterados (${n_warn}):${NC}" \
+                        "${PINK_NEON}[WARNING] Packages with altered files (${n_warn}):${NC}" \
+                        "${PINK_NEON}[ALERTA] Paquetes con archivos alterados (${n_warn}):${NC}"
+                    echo -e "${NEON_BLUE}${SEP_LISTA}${NC}"
+
+                    for p in "${WARN_PKGS[@]}"; do
+                        i=$((i + 1))
+                        cnt="${WARN_COUNT[$p]:-}"
+                        if [[ -n "$cnt" && "$cnt" -gt 0 ]]; then
+                            printf '  %b[%*d]%b %b%s%b  %b(%s %s)%b\n' \
+                                "$YELLOW_NEON" "${#n_warn}" "$i" "$NC" \
+                                "$WHITE_NEON" "$p" "$NC" \
+                                "$PINK_NEON" "$cnt" "$alt_label" "$NC"
+                        else
+                            printf '  %b[%*d]%b %b%s%b\n' \
+                                "$YELLOW_NEON" "${#n_warn}" "$i" "$NC" \
+                                "$WHITE_NEON" "$p" "$NC"
+                        fi
+
+                        if [[ -n "${WARN_FILES[$p]:-}" ]]; then
+                            while IFS= read -r fp; do
+                                [[ -z "$fp" ]] && continue
+                                key="${p}|${fp}"
+                                rs="${WARN_REASONS[$key]:-}"
+                                if [[ -n "$rs" ]]; then
+                                    printf '      %b↳%b %b%s%b  %b(%s)%b\n' \
+                                        "$CYAN_NEON" "$NC" "$YELLOW_NEON" "$fp" "$NC" "$PINK_NEON" "$rs" "$NC"
+                                else
+                                    printf '      %b↳%b %b%s%b\n' \
+                                        "$CYAN_NEON" "$NC" "$YELLOW_NEON" "$fp" "$NC"
+                                fi
+                            done <<< "${WARN_FILES[$p]}"
+                        fi
+                    done
+
+                    echo -e "${NEON_BLUE}${SEP_LISTA}${NC}"
+                    echo ""
+                fi
+
+                if (( n_bkp > 0 )); then
+                    local i=0 p fp rs
+
+                    echo ""
+                    echo -e "${NEON_BLUE}${SEP_LISTA}${NC}"
+                    msg "${CYAN_NEON}[INFO] Arquivos de configuração modificados (backup) (${n_bkp}):${NC}" \
+                        "${CYAN_NEON}[INFO] Modified configuration files (backup) (${n_bkp}):${NC}" \
+                        "${CYAN_NEON}[INFO] Archivos de configuración modificados (backup) (${n_bkp}):${NC}"
+                    echo -e "${NEON_BLUE}${SEP_LISTA}${NC}"
+
+                    for p in "${BACKUP_PKGS[@]}"; do
+                        i=$((i + 1))
+                        printf '  %b[%*d]%b %b%s%b\n' \
+                            "$YELLOW_NEON" "${#n_bkp}" "$i" "$NC" \
+                            "$WHITE_NEON" "$p" "$NC"
+
+                        if [[ -n "${BKP_FILES[$p]:-}" ]]; then
+                            while IFS= read -r fp; do
+                                [[ -z "$fp" ]] && continue
+                                key="${p}|${fp}"
+                                rs="${BKP_REASONS[$key]:-}"
+                                if [[ -n "$rs" ]]; then
+                                    printf '      %b↳%b %b%s%b  %b(%s)%b\n' \
+                                        "$CYAN_NEON" "$NC" "$YELLOW_NEON" "$fp" "$NC" "$PINK_NEON" "$rs" "$NC"
+                                else
+                                    printf '      %b↳%b %b%s%b\n' \
+                                        "$CYAN_NEON" "$NC" "$YELLOW_NEON" "$fp" "$NC"
+                                fi
+                            done <<< "${BKP_FILES[$p]}"
+                        fi
+                    done
+
+                    echo -e "${NEON_BLUE}${SEP_LISTA}${NC}"
+                    echo ""
+                fi
+
+                if (( n_warn > 0 )); then
+                    msg "${YELLOW_NEON}[DICA] Verifique se as alterações acima são configurações/caches normais ou binários do sistema.${NC}" \
+                        "${YELLOW_NEON}[TIP] Check whether the changes above are normal configs/caches or system binaries.${NC}" \
+                        "${YELLOW_NEON}[CONSEJO] Verifique si los cambios anteriores son configuraciones/cachés normales o binarios del sistema.${NC}"
+                elif (( n_bkp > 0 )); then
+                    msg "${GREEN_NEON}[OK] Integridade dos binários 100%. Apenas arquivos de configuração editados acima.${NC}" \
+                        "${GREEN_NEON}[OK] Binary integrity 100%. Only edited configuration files listed above.${NC}" \
+                        "${GREEN_NEON}[OK] Integridad de binarios al 100%. Solo los archivos de configuración editados arriba.${NC}"
+                else
+                    echo ""
+                    msg "${CYAN_NEON}[LIMPO] Integridade 100%. Nenhuma alteração suspeita encontrada.${NC}" \
+                        "${CYAN_NEON}[CLEAN] Integrity 100%. No suspicious alterations found.${NC}" \
+                        "${CYAN_NEON}[LIMPIO] Integridad al 100%. No se encontraron alteraciones sospechosas.${NC}"
+                fi
+
+                unset -f _audit_montar_barra _audit_desenhar_barra
                 break
                 ;;
-            [Nn])
-                echo -e "${RED_NEON}[LANG: PT-BR] [PULADO] Auditoria de integridade ignorada pelo operador.${NC}"
-                echo -e "${RED_NEON}[LANG: EN-US] [SKIPPED] Integrity audit skipped by the operator.${NC}"
-                echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+            [Nn] | "")
+                msg "${YELLOW_NEON}[SKIPPED] Auditoria de integridade ignorada pelo operador.${NC}" \
+                    "${YELLOW_NEON}[SKIPPED] Integrity audit skipped by the operator.${NC}" \
+                    "${YELLOW_NEON}[SKIPPED] Auditoría de integridad omitida por el operador.${NC}"
                 break
                 ;;
             *)
-                echo -e "${RED_NEON}[LANG: PT-BR] [ERRO] Comando não reconhecido. Tente novamente.${NC}"
-                echo -e "${RED_NEON}[LANG: EN-US] [ERROR] Command not recognized. Try again.${NC}"
+                msg "${RED_NEON}[ERRO] Comando não reconhecido. Tente novamente.${NC}" \
+                    "${RED_NEON}[ERROR] Unrecognized command. Please try again.${NC}" \
+                    "${RED_NEON}[ERROR] Comando no reconocido. Inténtelo de nuevo.${NC}"
                 echo ""
                 ;;
         esac
     done
+
+    echo ""
+    echo -e "${NEON_BLUE}${SEP}${NC}"
+    echo ""
+
+    sleep 0.5
+    return "$rc"
 }
 
 # --- FINALIZAÇÃO // FINALIZATION -----------------------------------------------------------------------------------<<<
 FINALIZAR_SESSAO() {
+    local LARGURA=${LARGURA_BOX:-86}
+    local SEP
+    printf -v SEP '%*s' "$LARGURA" ''
+    SEP="${SEP// /-}"
 
-    echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
-    echo -e "${GREEN_NEON}   [!] ARCH UPDATE PROTOCOL COMPLETE: YOUR SYSTEM IS NOW REINFORCED [!]${NC}"
+    echo -e "${NEON_BLUE}${SEP}${NC}"
+    msg "${CYAN_NEON}   [!] PROTOCOLO ARCH UPDATE CONCLUÍDO: SISTEMA REFORÇADO [!]${NC}" \
+        "${CYAN_NEON}   [!] ARCH UPDATE PROTOCOL COMPLETE: YOUR SYSTEM IS NOW REINFORCED [!]${NC}" \
+        "${CYAN_NEON}   [!] PROTOCOLO ARCH UPDATE COMPLETADO: SISTEMA REFORZADO [!]${NC}"
     echo -e "${PINK_NEON}   >> STATUS: SECURE | ENCRYPTED | OPTIMIZED <<${NC}"
-    echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+    echo -e "${NEON_BLUE}${SEP}${NC}"
 
-    echo -e "${NEON_BLUE}[LANG: PT-BR] [LOG] Registro desta sessão salvo em:${NC}"
-    echo -e "${NEON_BLUE}[LANG: EN-US] [LOG] Log of this session saved in:${NC}"
-    echo -e "${YELLOW_NEON}📂 $LOG_ATUAL${NC}"
-    echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
+    if [[ -n "${LOG_ATUAL:-}" ]]; then
+        msg "${NEON_BLUE}[LOG] Registro desta sessão salvo em:${NC}" \
+            "${NEON_BLUE}[LOG] Session log saved to:${NC}" \
+            "${NEON_BLUE}[LOG] Registro de esta sesión guardado en:${NC}"
+        echo -e "${YELLOW_NEON}📂 ${LOG_ATUAL}${NC}"
+        echo -e "${NEON_BLUE}${SEP}${NC}"
+    fi
 
-    echo -e "      ${ASSINATURA_COR}© [2026] 𝑨𝑹𝑪𝑯 𝑼𝑷𝑫𝑨𝑻𝑬𝑹 𝑭𝑼𝑳𝑳 𝑷𝑹𝑶𝑻𝑶𝑪𝑶𝑳| 𝒃𝒚 𝑮𝒖𝒔𝒕𝒂𝒗𝒐 𝑮𝒊𝒂𝒏𝒆𝒍𝒊 (𝕿𝖍𝖊 S𝖊𝖛𝖊𝖓𝖙𝖍)${NC}"
+    echo -e "  ${ASSINATURA_COR}© 𝑨𝑹𝑪𝑯 𝑼𝑷𝑫𝑨𝑻𝑬 𝑭𝑼𝑳𝑳 𝑷𝑹𝑶𝑻𝑶𝑪𝑶𝑳 | 𝒃𝒚 𝑮𝒖𝒔𝒕𝒂𝒗𝒐 𝑮𝒊𝒂𝒏𝒆𝒍𝒊 (𝕿𝖍𝖊 𝑺𝖊𝖛𝖊𝖓𝖙𝖍)${NC}"
 
-    echo -e "${CYAN_NEON}--------------------------------------------------------------------------------------${NC}"
-    echo -e "${MAGENTA_NEON}   >> STATUS: SEGURO  | O QUE DESEJA FAZER AGORA ? <<${NC}"
-    echo -e "${MAGENTA_NEON}   >> STATUS: SECURE  | WHAT DO YOU WANT TO DO NOW ? <<${NC}"
-    echo -e "${CYAN_NEON}--------------------------------------------------------------------------------------${NC}"
-    echo "" 
+    echo -e "${NEON_BLUE}${SEP}${NC}"
+    if [[ "${REBOOT_REQUIRED:-false}" == true ]]; then
+        msg "${RED_NEON}   >> STATUS: REINÍCIO RECOMENDADO | O QUE DESEJA FAZER AGORA? <<${NC}" \
+            "${RED_NEON}   >> STATUS: REBOOT RECOMMENDED | WHAT DO YOU WANT TO DO NOW? <<${NC}" \
+            "${RED_NEON}   >> STATUS: REINICIO RECOMENDADO | ¿QUÉ DESEA HACER AHORA? <<${NC}"
+    else
+        msg "${PINK_NEON}   >> STATUS: SEGURO  | O QUE DESEJA FAZER AGORA? <<${NC}" \
+            "${PINK_NEON}   >> STATUS: SECURE  | WHAT DO YOU WANT TO DO NOW? <<${NC}" \
+            "${PINK_NEON}   >> STATUS: SEGURO  | ¿QUÉ DESEA HACER AHORA? <<${NC}"
+    fi
+    echo -e "${NEON_BLUE}${SEP}${NC}"
+    echo ""
 }
 
 # --- NOTIFICAÇÃO UNIVERSAL (SINALIZAÇÃO VISUAL) // NOTIFICAÇÃO UNIVERSAL (SINALIZAÇÃO VISUAL) -------------------------------<<<
 NOTIFY_FINISH() {
-    if command -v notify-send >/dev/null 2>&1; then
-        notify-send -u critical -a "Arch Update Full" \
-        "🔄 [!] ARCH UPDATE SUCCESSFUL" \
-        "$(echo -e "🛡️ THE SYSTEM IS NOW FULLY UPDATED [!].\n📂 Log successfully saved to: $LOG_ATUAL")"
-    else
-        echo -e "${YELLOW_NEON}[LANG: PT-BR] [AVISO] Utilitário de notificação não encontrado. Pulando alerta visual.${NC}"
-        echo -e "${YELLOW_NEON}[LANG: EN-US] [WARNING] Notification utility not found. Skipping visual alert.${NC}"
+    if ! command -v notify-send &>/dev/null; then
+        msg "${YELLOW_NEON}[AVISO] Utilitário notify-send não encontrado. Pulando alerta visual.${NC}" \
+            "${YELLOW_NEON}[WARNING] notify-send utility not found. Skipping visual alert.${NC}" \
+            "${YELLOW_NEON}[AVISO] Utilidad notify-send no encontrada. Omitiendo alerta visual.${NC}"
+        return 0
     fi
+
+    # Evita erro de D-Bus quando o script roda em TTY puro ou via SSH
+    if [[ -z "${DISPLAY:-}" && -z "${WAYLAND_DISPLAY:-}" ]]; then
+        return 0
+    fi
+
+    local urgencia="normal"
+    local icone="system-software-update"
+    local titulo="" corpo=""
+
+    if [[ -f "/usr/share/arch-update-full/icons/arch-update-full.png" ]]; then
+        icone="/usr/share/arch-update-full/icons/arch-update-full.png"
+    fi
+
+    if [[ "${REBOOT_REQUIRED:-false}" == true ]]; then
+        urgencia="critical"
+        [[ "$icone" == "system-software-update" ]] && icone="system-reboot"
+
+        titulo=$(msg "🔄 Arch Update Full — Reinício Recomendado" \
+                     "🔄 Arch Update Full — Reboot Recommended" \
+                     "🔄 Arch Update Full — Reinicio Recomendado")
+        corpo=$(msg "🛡️ Sistema atualizado, mas pacotes críticos exigem reinicialização." \
+                    "🛡️ System updated, but critical packages require a reboot." \
+                    "🛡️ Sistema actualizado, pero paquetes críticos requieren reinicio.")
+    else
+        titulo=$(msg "🔄 Arch Update Full — Concluído" \
+                     "🔄 Arch Update Full — Completed" \
+                     "🔄 Arch Update Full — Completado")
+        corpo=$(msg "🛡️ O sistema está totalmente atualizado e seguro." \
+                    "🛡️ The system is now fully updated and secure." \
+                    "🛡️ El sistema está totalmente actualizado y seguro.")
+    fi
+
+    if ! notify-send -u "$urgencia" -a "Arch Update Full" -i "$icone" -- "$titulo" "$corpo" 2>/dev/null; then
+        msg "${YELLOW_NEON}[AVISO] Não foi possível exibir a notificação no ambiente gráfico.${NC}" \
+            "${YELLOW_NEON}[WARNING] Could not display desktop notification.${NC}" \
+            "${YELLOW_NEON}[AVISO] No se pudo mostrar la notificación en el entorno gráfico.${NC}"
+    fi
+
+    return 0
 }
 
 # --- [SISTEMA] NOTIFICAÇÃO E AUDITORIA FINAL // [SYSTEM] FINAL NOTIFICATION AND AUDIT -----------------------------------------------------<<<
 MENU_ENCERRAMENTO() {
-    CHECK_REBOOT_NEEDED
-    sleep 0.7
-     
-    echo -e "${CYAN_NEON}------------------------------------------------------------${NC}"
-    echo -e "${NEON_BLUE}[LANG: PT-BR]          MENU DE ENCERRAMENTO ${NC}"
-    echo -e "${NEON_BLUE}[LANG: EN-US]          CLOSING MENU         ${NC}" 
-    echo -e "${CYAN_NEON}------------------------------------------------------------${NC}"
+    # Só executa a checagem se ainda não tiver sido feita antes (ex.: antes da FINALIZAR_SESSAO/NOTIFY_FINISH)
+    if [[ -z "${REBOOT_REQUIRED+x}" ]]; then
+        CHECK_REBOOT_NEEDED
+        sleep 0.5
+    fi
 
-    echo -e "${MAGENTA_NEON}(A)${NC} ${WHITE}[LANG: PT-BR] Encerrar sessão e fechar terminal${NC}\n${WHITE}[LANG: EN-US] Close terminal ${NC} ${CYAN_NEON}(Kill Switch)${NC}"
-    echo -e ""
-    echo -e "${MAGENTA_NEON}(B)${NC} ${WHITE}[LANG: PT-BR] Encerrar sessão (Modo Leitura)${NC}\n${WHITE}[LANG: EN-US] Close session (Read-only Mode) ${NC} ${CYAN_NEON}(Security Buffer)${NC}"
-    echo -e ""
-    echo -e "${MAGENTA_NEON}(C)${NC} ${WHITE}[LANG: PT-BR] Continuar na sessão${NC}\n${WHITE}[LANG: EN-US] Continue in session ${NC} ${CYAN_NEON}(Return to Prompt)${NC}"
-    echo -e ""
+    local LARGURA=${LARGURA_BOX:-86}
+    local SEP borda
+    printf -v SEP '%*s' "$LARGURA" ''
+    SEP="${SEP// /-}"
+    printf -v borda '%*s' "$((LARGURA - 2))" ''
+    borda="${borda// /═}"
 
-    if [ "$REBOOT_REQUIRED" = true ]; then
-        echo -e "${RED_NEON}(D) [LANG: PT-BR] [RECOMENDADO] Reiniciar o sistema ${NC}\n${RED_NEON}(D) [LANG: EN-US] [RECOMMENDED] Reboot system (Reboot Protocol)${NC}"
+    local titulo_menu
+    titulo_menu=" $(msg "MENU DE ENCERRAMENTO" "CLOSING MENU" "MENÚ DE CIERRE")"
+    local ESPACOS=$((LARGURA - ${#titulo_menu} - 2))
+    (( ESPACOS < 0 )) && ESPACOS=0
+
+    echo -e "${NEON_BLUE}╔${borda}╗${NC}"
+    printf '%b║%b%b%s%*s%b%b║%b\n' "$NEON_BLUE" "$NC" "$CYAN_NEON" "$titulo_menu" "$ESPACOS" "" "$NC" "$NEON_BLUE" "$NC"
+    echo -e "${NEON_BLUE}╚${borda}╝${NC}"
+    echo ""
+
+    msg "${PINK_NEON}(A)${NC} ${WHITE_NEON}Encerrar sessão e fechar terminal${NC} ${CYAN_NEON}(Kill Switch)${NC}" \
+        "${PINK_NEON}(A)${NC} ${WHITE_NEON}Close session and exit terminal${NC} ${CYAN_NEON}(Kill Switch)${NC}" \
+        "${PINK_NEON}(A)${NC} ${WHITE_NEON}Cerrar sesión y salir de la terminal${NC} ${CYAN_NEON}(Kill Switch)${NC}"
+    echo ""
+
+    msg "${PINK_NEON}(B)${NC} ${WHITE_NEON}Encerrar sessão (Modo Leitura)${NC} ${CYAN_NEON}(Security Buffer)${NC}" \
+        "${PINK_NEON}(B)${NC} ${WHITE_NEON}Close session (Read-only Mode)${NC} ${CYAN_NEON}(Security Buffer)${NC}" \
+        "${PINK_NEON}(B)${NC} ${WHITE_NEON}Cerrar sesión (Modo Lectura)${NC} ${CYAN_NEON}(Security Buffer)${NC}"
+    echo ""
+
+    msg "${PINK_NEON}(C)${NC} ${WHITE_NEON}Continuar na sessão${NC} ${CYAN_NEON}(Return to Prompt)${NC}" \
+        "${PINK_NEON}(C)${NC} ${WHITE_NEON}Continue in session${NC} ${CYAN_NEON}(Return to Prompt)${NC}" \
+        "${PINK_NEON}(C)${NC} ${WHITE_NEON}Continuar en la sesión${NC} ${CYAN_NEON}(Return to Prompt)${NC}"
+    echo ""
+
+    if [[ "${REBOOT_REQUIRED:-false}" == true ]]; then
+        msg "${RED_NEON}(D) [RECOMENDADO] ==>> Reiniciar o sistema (Reboot Protocol)${NC}" \
+            "${RED_NEON}(D) [RECOMMENDED] ==>> Reboot system (Reboot Protocol)${NC}" \
+            "${RED_NEON}(D) [RECOMENDADO] ==>> Reiniciar el sistema (Reboot Protocol)${NC}"
     else
-        echo -e "${MAGENTA_NEON}(D)${NC} ${WHITE}[LANG: PT-BR] Reiniciar o sistema ${NC}\n${WHITE}[LANG: EN-US] Reboot system ${NC} ${CYAN_NEON}(Reboot Protocol)${NC}"
+        msg "${PINK_NEON}(D)${NC} ${WHITE_NEON}Reiniciar o sistema${NC} ${CYAN_NEON}(Reboot Protocol)${NC}" \
+            "${PINK_NEON}(D)${NC} ${WHITE_NEON}Reboot system${NC} ${CYAN_NEON}(Reboot Protocol)${NC}" \
+            "${PINK_NEON}(D)${NC} ${WHITE_NEON}Reiniciar el sistema${NC} ${CYAN_NEON}(Reboot Protocol)${NC}"
     fi
 
     echo ""
-    echo -ne "${CYAN_NEON}[ESCOLHA]:${NC} "
-    
-    local OPCAO
-    read -rn 1 OPCAO
-    echo ""
 
-    case $OPCAO in
-        [Aa])
-            echo -e "${RED_NEON}[!][LANG: PT-BR] Encerrando conexão e fechando hardware...${NC}"
-            echo -e "${RED_NEON}[!][LANG: EN-US] Closing connection and shutting down hardware...${NC}"
-            echo -e ""
-            for i in {3..1}; do
-                printf "\r${RED_NEON}[CLOSING IN] ${CYAN_NEON}%d seconds...${NC}" "$i"
-                sleep 1
-            done
-            echo -e "${CYAN_NEON}------------------------------------------------------------${NC}"
-            kill -9 "$(ps -o ppid= -p $$)"
-            ;;
+    local OPCAO="" i input
+    local target_shell="${SHELL:-/bin/bash}"
 
-        [Bb])
-            echo -e "${YELLOW_NEON}[!][LANG: PT-BR] Sessão em modo leitura. Analise os logs.${NC}"
-            echo -e "${YELLOW_NEON}[!][LANG: EN-US] Session in read-only mode. Analyze the logs.${NC}"
-            echo -e ""
-            echo -e "${WHITE}[LANG: PT-BR] Pressione ${MAGENTA_NEON}[ENTER]${NC} para encerrar o terminal...${NC}"
-            echo -ne "${WHITE}[LANG: EN-US] Press ${MAGENTA_NEON}[ENTER]${NC} to close the terminal...${NC}"
-            echo -e ""
+        while true; do
+        msg "${CYAN_NEON}Escolha uma das opções (A - B - C - D):${NC}" \
+            "${CYAN_NEON}Choose one of the options (A - B - C - D):${NC}" \
+            "${CYAN_NEON}Elige una de las opciones (A - B - C - D):${NC}"
+        echo ""
 
-            while true; do
-                local input
-                read -rs input
-                
-                if [ -z "$input" ]; then
-                    break
-                else
-                    echo -e "${RED_NEON}[!][LANG: PT-BR] Entrada inválida. Pressione APENAS o [ENTER] vazio!${NC}"
-                    echo -e "${RED_NEON}[!][LANG: EN-US] Invalid input. Press ONLY empty [ENTER]!${NC}"
-                    echo -e ""
+        while true; do
+            printf '%b' "${CYAN_NEON}${PROMPT_SETA:-===>> }${NC}"
+
+            if ! read -rn 1 OPCAO; then
+                echo ""
+                msg "${YELLOW_NEON}[!] Entrada encerrada. Retornando ao prompt por segurança.${NC}" \
+                    "${YELLOW_NEON}[!] Input closed. Returning to prompt for safety.${NC}" \
+                    "${YELLOW_NEON}[!] Entrada cerrada. Volviendo al prompt por seguridad.${NC}"
+                [[ -e /proc/$$/fd/3 && -e /proc/$$/fd/4 ]] && exec 1>&3 2>&4 3>&- 4>&-
+                exec "$target_shell"
+            fi
+
+            # Descarta teclas de seta / sequências ESC para não disparar A/B/C/D por acidente
+            if [[ "$OPCAO" == $'\e' ]]; then
+                read -rsn 5 -t 0.05 _ 2>/dev/null || true
+                printf '\r\033[K'
+                continue
+            fi
+            break
+        done
+
+        [[ -n "$OPCAO" ]] && echo ""
+        echo ""
+
+        case "$OPCAO" in
+            [Aa])
+                msg "${RED_NEON}[!] Encerrando sessão e fechando o terminal...${NC}" \
+                    "${RED_NEON}[!] Closing session and exiting terminal...${NC}" \
+                    "${RED_NEON}[!] Cerrando sesión y saliendo de la terminal...${NC}"
+                echo ""
+
+                local lbl_close
+                lbl_close=$(msg "FECHANDO EM" "CLOSING IN" "CERRANDO EN")
+                for i in 3 2 1; do
+                    printf '\r\033[K%b[%s]%b %b%ds...%b' "$RED_NEON" "$lbl_close" "$NC" "$CYAN_NEON" "$i" "$NC"
+                    sleep 1
+                done
+                printf '\n'
+                echo -e "${CYAN_NEON}${SEP}${NC}"
+
+                # Fecha o shell pai de forma limpa (preserva histórico e evita matar outras abas)
+                local parent_comm=""
+                if [[ -n "${PPID:-}" && "$PPID" -gt 1 ]]; then
+                    parent_comm=$(ps -o comm= -p "$PPID" 2>/dev/null)
+                    parent_comm="${parent_comm//[[:space:]]/}"
                 fi
-            done
 
-            echo -e "${CYAN_NEON}------------------------------------------------------------${NC}"
-            sleep 0.5
-            exec "$SHELL"
-            ;;
+                [[ -e /proc/$$/fd/3 && -e /proc/$$/fd/4 ]] && exec 1>&3 2>&4 3>&- 4>&-
+                case "$parent_comm" in
+                    bash|zsh|fish|sh|dash|ksh|tcsh|csh|nu|xonsh)
+                        kill -HUP "$PPID" 2>/dev/null || true
+                        ;;
+                esac
+                exit 0
+                ;;
 
-        [Cc])
-            echo -e "${GREEN_NEON}[!][LANG: PT-BR] Protocolo encerrado. Invocando Shell persistente...${NC}"
-            echo -e "${GREEN_NEON}[!][LANG: EN-US] Protocol closed. Invoking persistent Shell...${NC}"
-            echo -e "${CYAN_NEON}------------------------------------------------------------${NC}"
-            exec "$SHELL"
-            ;;
+            [Bb])
+                msg "${YELLOW_NEON}[!] Sessão em modo leitura. Analise os logs acima.${NC}" \
+                    "${YELLOW_NEON}[!] Session in read-only mode. Review the logs above.${NC}" \
+                    "${YELLOW_NEON}[!] Sesión en modo lectura. Revise los registros anteriores.${NC}"
+                echo ""
+                msg "${WHITE_NEON}Pressione ${MAGENTA_NEON:-$PINK_NEON}[ENTER]${WHITE_NEON} vazio para encerrar a sessão...${NC}" \
+                    "${WHITE_NEON}Press empty ${MAGENTA_NEON:-$PINK_NEON}[ENTER]${WHITE_NEON} to close the session...${NC}" \
+                    "${WHITE_NEON}Presione ${MAGENTA_NEON:-$PINK_NEON}[ENTER]${WHITE_NEON} vacío para cerrar la sesión...${NC}"
+                echo ""
 
-        [Dd])
-            echo -e "${RED_NEON}[!][LANG: PT-BR] INICIANDO PROTOCOLO DE REBOOT...${NC}"
-            echo -e "${RED_NEON}[!][LANG: EN-US] INITIATING REBOOT PROTOCOL...${NC}"
-            echo -e ""
-            for i in {5..1}; do
-                printf "\r${RED_NEON}[REBOOTING IN] ${CYAN_NEON}%d seconds...${NC}" "$i"
-                sleep 1
-            done
-            echo -e "${CYAN_NEON}------------------------------------------------------------${NC}"
-            sudo reboot
-            ;;
+                while true; do
+                    if ! read -rs input; then
+                        break
+                    fi
+                    if [[ -z "$input" ]]; then
+                        break
+                    else
+                        msg "${RED_NEON}[!] Entrada inválida. Pressione APENAS [ENTER] vazio!${NC}" \
+                            "${RED_NEON}[!] Invalid input. Press ONLY empty [ENTER]!${NC}" \
+                            "${RED_NEON}[!] Entrada no válida. ¡Presione SOLO [ENTER] vacío!${NC}"
+                        echo ""
+                    fi
+                done
 
-        *)
-            echo -e "${RED_NEON}[!][LANG: PT-BR] Opção inválida. Retornando ao prompt por segurança.${NC}"
-            echo -e "${RED_NEON}[!][LANG: EN-US] Invalid option. Returning to prompt for safety.${NC}"
-            sleep 1.5
-            exec "$SHELL"
-            ;;
-    esac
+                echo -e "${CYAN_NEON}${SEP}${NC}"
+                sleep 0.5
+                [[ -e /proc/$$/fd/3 && -e /proc/$$/fd/4 ]] && exec 1>&3 2>&4 3>&- 4>&-
+                exit 0
+                ;;
+
+            [Cc])
+                msg "${GREEN_NEON}[!] Protocolo encerrado. Invocando shell persistente...${NC}" \
+                    "${GREEN_NEON}[!] Protocol closed. Invoking persistent shell...${NC}" \
+                    "${GREEN_NEON}[!] Protocolo finalizado. Invocando shell persistente...${NC}"
+                echo -e "${CYAN_NEON}${SEP}${NC}"
+                [[ -e /proc/$$/fd/3 && -e /proc/$$/fd/4 ]] && exec 1>&3 2>&4 3>&- 4>&-
+                exec "$target_shell"
+                ;;
+
+            [Dd])
+                msg "${RED_NEON}[!] INICIANDO PROTOCOLO DE REBOOT... (Ctrl+C para cancelar)${NC}" \
+                    "${RED_NEON}[!] INITIATING REBOOT PROTOCOL... (Ctrl+C to cancel)${NC}" \
+                    "${RED_NEON}[!] INICIANDO PROTOCOLO DE REINICIO... (Ctrl+C para cancelar)${NC}"
+                echo ""
+
+                local lbl_reboot
+                lbl_reboot=$(msg "REINICIANDO EM" "REBOOTING IN" "REINICIANDO EN")
+                for i in 5 4 3 2 1; do
+                    printf '\r\033[K%b[%s]%b %b%ds...%b' "$RED_NEON" "$lbl_reboot" "$NC" "$CYAN_NEON" "$i" "$NC"
+                    sleep 1
+                done
+                printf '\n'
+                echo -e "${CYAN_NEON}${SEP}${NC}"
+
+                [[ -e /proc/$$/fd/3 && -e /proc/$$/fd/4 ]] && exec 1>&3 2>&4 3>&- 4>&-
+                if ! systemctl reboot 2>/dev/null; then
+                    sudo systemctl reboot
+                fi
+                exit 0
+                ;;
+
+            *)
+                msg "${RED_NEON}[!] Opção inválida. Digite A, B, C ou D.${NC}" \
+                    "${RED_NEON}[!] Invalid option. Press A, B, C, or D.${NC}" \
+                    "${RED_NEON}[!] Opción no válida. Presione A, B, C o D.${NC}"
+                echo ""
+                ;;
+        esac
+    done
 }
 
 # --- FUNÇÃO PRINCIPAL // MAIN EXECUTION BLOCK --------------------------------------------------------------------------<<<
@@ -1228,50 +2525,50 @@ main() {
     echo ""
      
     VERIFICAR_CONECTIVIDADE
-    sleep 0.7
+    sleep 1
     echo "" 
      
     CHECK_DISK_SPACE
-    sleep 0.7
+    sleep 1
     echo ""
      
     EXIBIR_NOTICIAS_ARCH
-    sleep 0.3
+    sleep 0.7
     echo ""
      
     OTIMIZAR_ESPELHOS
     echo "" 
      
     SINCRONIZAR_PACMAN
-    sleep 0.7
+    sleep 1
     echo ""
      
     ATUALIZAR_AUR
-    sleep 0.7
+    sleep 1
     echo ""
      
     UPDATE_FLATPAKS
-    sleep 0.7
+    sleep 1
     echo ""
      
     UPDATE_SNAPS
-    sleep 0.7
+    sleep 1
     echo ""
      
     LIMPAR_ORFAOS
-    sleep 0.7
+    sleep 1
     echo ""
      
     LIMPAR_CACHE
-    sleep 0.7
+    sleep 1
     echo ""
      
     AUDITAR_INTEGRIDADE
-    sleep 0.7
+    sleep 1
     echo ""
      
     FINALIZAR_SESSAO
-    sleep 0.3
+    sleep 1
      
     NOTIFY_FINISH
     sleep 0.3

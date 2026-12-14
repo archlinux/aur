@@ -2,13 +2,6 @@
 
 SHELL=${SHELL:-/bin/bash}
 
-#=========================================================================================
-PINK_NEON='\033[1;35m'
-YELLOW_NEON='\033[1;33m'
-NC='\033[0m' 
-RED_NEON='\033[1;31m'
-#=========================================================================================
-
 
 # os comentarios estão separados por//the comments are separated by ----------------------<<< para facilitar leitura dos blocos//to make the blocks easier to read
 
@@ -27,78 +20,100 @@ LOG_COUNT=$(find "$LOG_SENTINEL_DIR" -maxdepth 1 -name "check_*.log" | wc -l)
 }
 #=========================================================================================
 
+_normalizar_idioma() {
+    local v=""
+    read -r v <<< "${1:-}" || true
+    v="${v%%.*}"
+    v="${v%%@*}"
+    v="${v,,}"
+    v="${v// /_}"
+    v="${v//-/_}"
+    while [[ "$v" == *__* ]]; do
+        v="${v//__/_}"
+    done
+    v="${v#_}"
+    v="${v%_}"
+    printf '%s' "$v"
+}
+
+_ler_locale_conf() {
+    local arq="$1" k v c_all="" c_language="" c_messages="" c_lang=""
+    [[ -r "$arq" ]] || return 1
+
+    while IFS='=' read -r k v; do
+        k="${k//[[:space:]]/}"
+        [[ -z "$k" || "$k" == \#* ]] && continue
+        read -r v <<< "${v%%#*}" || true
+        v="${v#\"}" ; v="${v%\"}"
+        v="${v#\'}" ; v="${v%\'}"
+        case "$k" in
+            LC_ALL)      c_all="$v" ;;
+            LANGUAGE)    c_language="${v%%:*}" ;;
+            LC_MESSAGES) c_messages="$v" ;;
+            LANG)        c_lang="$v" ;;
+        esac
+    done < "$arq"
+
+    if [[ -n "$c_all" ]]; then printf '%s' "$c_all"
+    elif [[ -n "$c_language" ]]; then printf '%s' "$c_language"
+    elif [[ -n "$c_messages" ]]; then printf '%s' "$c_messages"
+    elif [[ -n "$c_lang" ]]; then printf '%s' "$c_lang"
+    else return 1
+    fi
+}
+
 VERIFICAR_IDIOMA() {
-    
-    local sys_locale="${LC_ALL:-${LANG:-$LC_MESSAGES}}"
-    
-   
-    local sys_lang="${sys_locale%%.*}"
+    local raw_locale=""
+    local lang_first="${LANGUAGE%%:*}"
 
-    
-    IDIOMA_SISTEMA=""
+    if [[ -n "${LC_ALL:-}" ]]; then
+        raw_locale="$LC_ALL"
+    elif [[ -n "$lang_first" ]]; then
+        raw_locale="$lang_first"
+    elif [[ -n "${LC_MESSAGES:-}" ]]; then
+        raw_locale="$LC_MESSAGES"
+    elif [[ -n "${LANG:-}" ]]; then
+        raw_locale="$LANG"
+    else
+        # Fallback para quando o systemd --user não herda o locale da sessão gráfica
+        raw_locale=$(_ler_locale_conf "${XDG_CONFIG_HOME:-$HOME/.config}/locale.conf") \
+            || raw_locale=$(_ler_locale_conf "/etc/locale.conf") \
+            || raw_locale=""
+    fi
 
-    echo -e "${CYAN_NEON}[LANG CHECK] Detectando idioma do sistema operacional...${NC}"
+    local sys_norm
+    sys_norm=$(_normalizar_idioma "$raw_locale")
 
-    case "$sys_lang" in
-        pt*|PT*)
-            IDIOMA_SISTEMA="PT_BR"
-            if [[ "$sys_lang" == "pt_BR" ]]; then
-                echo -e "${GREEN_NEON}[LANG] Idioma detectado: '$sys_lang' ===> Padrão definido: PT-BR (Português Brasil)${NC}"
-            else
-                echo -e "${YELLOW_NEON}[LANG] Idioma detectado: '$sys_lang' ===> Mapeado para: PT-BR (Português Brasil)${NC}"
-            fi
-            ;;
-
-        es*|ES*)
-            IDIOMA_SISTEMA="ES_ES"
-            if [[ "$sys_lang" == "es_ES" ]]; then
-                echo -e "${GREEN_NEON}[LANG] Idioma detectado: '$sys_lang' ===> Padrão definido: ES-ES (Español España)${NC}"
-            else
-                echo -e "${YELLOW_NEON}[LANG] Idioma detectado: '$sys_lang' ===> Mapeado para: ES-ES (Español España)${NC}"
-            fi
-            ;;
-
-        en*|EN*)
-            IDIOMA_SISTEMA="EN_US"
-            if [[ "$sys_lang" == "en_US" ]]; then
-                echo -e "${GREEN_NEON}[LANG] Idioma detectado: '$sys_lang' ===> Padrão definido: EN-US (English United States)${NC}"
-            else
-                # Mapeia qualquer variação de inglês (en_CA, en_GB, en_AU, etc.) para EN-US
-                echo -e "${YELLOW_NEON}[LANG] Idioma detectado: '$sys_lang' ===> Mapeado para: EN-US (English United States)${NC}"
-            fi
-            ;;
-
-        *)
-            IDIOMA_SISTEMA="EN_US"
-            if [[ -n "$sys_lang" ]]; then
-                # Idioma não suportado diretamente (ex: ja_JP, fr_FR) caindo no Fallback EN-US
-                echo -e "${YELLOW_NEON}[LANG] Idioma não suportado: '$sys_lang' ===> Aplicando Fallback: EN-US (English United States)${NC}"
-            else
-                echo -e "${NEON_BLUE}[LANG] Nenhum locale definido no ambiente ===> Aplicando Padrão Global: EN-US${NC}"
-            fi
-            ;;
+    case "$sys_norm" in
+        pt|pt_*|ptbr) IDIOMA_SISTEMA="PT_BR" ;;
+        es|es_*|eses) IDIOMA_SISTEMA="ES_ES" ;;
+        en|en_*|enus) IDIOMA_SISTEMA="EN_US" ;;
+        *)            IDIOMA_SISTEMA="EN_US" ;;
     esac
-    echo -e "${NEON_BLUE}--------------------------------------------------------------------------------------${NC}"
-    echo ""
 
+    export IDIOMA_SISTEMA
+    unset -f _ler_locale_conf
+}
+
+msg() {
+    local pt_msg="${1:-}"            # 1º argumento: Português (PT-BR)
+    local en_msg="${2:-$pt_msg}"     # 2º argumento: Inglês (EN-US)
+    local es_msg="${3:-$en_msg}"     # 3º argumento: Espanhol (ES-ES)
+
+    local lang
+    lang=$(_normalizar_idioma "${IDIOMA_SISTEMA:-EN_US}")
+
+    case "$lang" in
+        pt|pt_*|ptbr) printf '%b\n' "$pt_msg" ;;
+        en|en_*|enus) printf '%b\n' "$en_msg" ;;
+        es|es_*|eses) printf '%b\n' "$es_msg" ;;
+        *)            printf '%b\n' "$en_msg" ;;
+    esac
 }
 
 VERIFICAR_IDIOMA
+export -f _normalizar_idioma msg
 
-msg() {
-    local pt_msg="$1"  # 1º argumento: Português (PT-BR)
-    local en_msg="$2"  # 2º argumento: Inglês (EN-US)
-    local es_msg="$3"  # 3º argumento: Espanhol (ES-ES)
-
-    case "$IDIOMA_SISTEMA" in
-        "PT_BR") echo -e "$pt_msg" ;;
-        "EN_US") echo -e "$en_msg" ;;
-        "ES_ES") echo -e "$es_msg" ;;
-        *)       echo -e "$en_msg" ;; # Fallback padrão para Inglês
-    esac
-}
-
-export -f msg
 
 msg "Status: Modo Sentinela Ativo. Apenas checagem de atualizações." \
     "Status: Sentinel Mode Active. Check only for updates." \
@@ -121,46 +136,75 @@ NOTIFICAR_SENTINELA(){
     # 1. Rastreia pacotes críticos (kernel/driver de vídeo)
     if command -v checkupdates &>/dev/null; then
 
-    if checkupdates 2>/dev/null | grep -E -i \
-        '^(linux|linux-lts|linux-zen|linux-firmware|amd-ucode|intel-ucode|nvidia|nvidia-open|nvidia-dkms|nvidia-open-dkms|nvidia-utils|mesa|vulkan-radeon|vulkan-intel|vulkan-nouveau|amdvlk|intel-media-driver|libva-mesa-driver|grub|limine|refind|syslinux|efibootmgr)[[:space:]]' \
-        &>/dev/null; then
+    local CRITICAL_REGEX='^(linux|linux-lts|linux-zen|linux-hardened|linux-firmware(-[a-z0-9-]+)?|amd-ucode|intel-ucode|nvidia|nvidia-open|nvidia-dkms|nvidia-open-dkms|nvidia-utils|mesa|vulkan-radeon|vulkan-intel|vulkan-nouveau|amdvlk|intel-media-driver|libva-mesa-driver|grub|limine|refind|syslinux|efibootmgr)[[:space:]]'
+    CRITICO_DETECTADO=${CRITICO_DETECTADO:-0}
+    TOTAL_UPDATES=${TOTAL_UPDATES:-0}
 
+    # (Se já tiver a saída do checkupdates salva numa variável acima, troque por: grep -Eq "$CRITICAL_REGEX" <<< "$SUA_VARIAVEL")
+    if checkupdates 2>/dev/null | grep -Eq "$CRITICAL_REGEX"; then
         CRITICO_DETECTADO=1
-
     fi
+fi  # <- mantém o fechamento do bloco condicional anterior
 
-fi
-
-    # 2. Define ícone/urgência SOMENTE pelo volume de pacotes
-    if [[ "$TOTAL_UPDATES" -ge 34 ]]; then
+    # 2. Define ícone, urgência e textos nos 3 idiomas pelo volume de pacotes
+    if (( TOTAL_UPDATES >= 34 )); then
         ICON_ESCOLHIDO="$ICON_VERMELHO"
         URGENCIA="critical"
-        TITULO="🛡️ Sentinel: Maintenance Required!"
-        MENSAGEM="<b>$TOTAL_UPDATES</b> pending updates.\n[!] High volume of packages detected."
+        TITULO=$(msg "🛡️ Sentinela: Manutenção Necessária!" \
+                     "🛡️ Sentinel: Maintenance Required!" \
+                     "🛡️ Centinela: ¡Mantenimiento Necesario!")
+        MENSAGEM=$(msg "<b>${TOTAL_UPDATES}</b> atualizações pendentes.\n[!] Alto volume de pacotes detectado." \
+                       "<b>${TOTAL_UPDATES}</b> pending updates.\n[!] High volume of packages detected." \
+                       "<b>${TOTAL_UPDATES}</b> actualizaciones pendientes.\n[!] Alto volumen de paquetes detectado.")
 
-    elif [[ "$TOTAL_UPDATES" -ge 18 ]] && [[ "$TOTAL_UPDATES" -le 33 ]]; then
+    elif (( TOTAL_UPDATES >= 18 )); then
         ICON_ESCOLHIDO="$ICON_AMARELO"
         URGENCIA="normal"
-        TITULO="🛡️ Sentinel: Updates Accumulating"
-        MENSAGEM="<b>$TOTAL_UPDATES</b> updates awaiting installation.\nRecommended to run the update soon."
+        TITULO=$(msg "🛡️ Sentinela: Atualizações Acumulando" \
+                     "🛡️ Sentinel: Updates Accumulating" \
+                     "🛡️ Centinela: Actualizaciones Acumulándose")
+        MENSAGEM=$(msg "<b>${TOTAL_UPDATES}</b> atualizações aguardando instalação.\nRecomendado atualizar." \
+                       "<b>${TOTAL_UPDATES}</b> updates awaiting installation.\nRecommended to run the update." \
+                       "<b>${TOTAL_UPDATES}</b> actualizaciones esperando instalación.\nSe recomienda actualizar.")
 
     else
         ICON_ESCOLHIDO="$ICON_AZUL"
         URGENCIA="low"
-        TITULO="🛡️ Sentinel: Updates Available"
-        MENSAGEM="<b>$TOTAL_UPDATES</b> new packages in the repository.\nSystem stable, update when desired."
+        TITULO=$(msg "🛡️ Sentinela: Atualizações Disponíveis" \
+                     "🛡️ Sentinel: Updates Available" \
+                     "🛡️ Centinela: Actualizaciones Disponibles")
+        if (( TOTAL_UPDATES == 1 )); then
+            MENSAGEM=$(msg "<b>1</b> novo pacote no repositório.\nSistema estável, atualize quando desejar." \
+                           "<b>1</b> new package in the repository.\nSystem stable, update when desired." \
+                           "<b>1</b> nuevo paquete en el repositorio.\nSistema estable, actualice cuando desee.")
+        else
+            MENSAGEM=$(msg "<b>${TOTAL_UPDATES}</b> novos pacotes no repositório.\nSistema estável, atualize quando desejar." \
+                           "<b>${TOTAL_UPDATES}</b> new packages in the repository.\nSystem stable, update when desired." \
+                           "<b>${TOTAL_UPDATES}</b> nuevos paquetes en el repositorio.\nSistema estable, actualice cuando desee.")
+        fi
     fi
 
-    # 3. Override: pacote crítico (kernel/driver) sempre usa o ícone Tux, independente do tier de volume
-    if [[ "$CRITICO_DETECTADO" -eq 1 ]]; then
+    # 3. Override: pacote crítico (kernel/driver/boot) sempre usa o ícone Tux e urgência crítica
+    if (( CRITICO_DETECTADO == 1 )); then
         ICON_ESCOLHIDO="$ICON_KERNEL"
         URGENCIA="critical"
-        TITULO="🐧 Sentinel: Kernel/Driver Update Detected!"
-        MENSAGEM="⚠️ Kernel or GPU driver update available.\n<b>$TOTAL_UPDATES</b> packages pending in total."
+        TITULO=$(msg "🐧 Sentinela: Atualização de Kernel/Driver!" \
+                     "🐧 Sentinel: Kernel/Driver Update Detected!" \
+                     "🐧 Centinela: ¡Actualización de Kernel/Driver!")
+        if (( TOTAL_UPDATES == 1 )); then
+            MENSAGEM=$(msg "⚠️ Atualização crítica de kernel ou driver disponível.\n<b>1</b> pacote pendente no total." \
+                           "⚠️ Critical kernel or GPU driver update available.\n<b>1</b> package pending in total." \
+                           "⚠️ Actualización crítica de kernel o controlador disponible.\n<b>1</b> paquete pendiente en total.")
+        else
+            MENSAGEM=$(msg "⚠️ Atualização crítica de kernel ou driver disponível.\n<b>${TOTAL_UPDATES}</b> pacotes pendentes no total." \
+                           "⚠️ Critical kernel or GPU driver update available.\n<b>${TOTAL_UPDATES}</b> packages pending in total." \
+                           "⚠️ Actualización crítica de kernel o controlador disponible.\n<b>${TOTAL_UPDATES}</b> paquetes pendientes en total.")
+        fi
     fi
 
-    echo "Status: Triggering notification ($URGENCIA) — waiting up to 37 min for operator..."
-
+    msg "Status: Disparando notificação (${URGENCIA}) — aguardando até 37 min pelo operador..." \
+        "Status: Triggering notification (${URGENCIA}) — waiting up to 37 min for operator..." \
+        "Status: Enviando notificación (${URGENCIA}) — esperando hasta 37 min al operador..."
     # 37 minutos = 2220 segundos
     ACAO_ESCOLHIDA=$(timeout 2220 notify-send -w \
         -u "$URGENCIA" \
