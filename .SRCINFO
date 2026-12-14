@@ -1,6 +1,6 @@
 pkgbase = soroi-upkeep
 	pkgdesc = See what a pacman and AUR upgrade changes, and what needs your attention, before you run it
-	pkgver = 0.10.0
+	pkgver = 0.10.1
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = soroi-upkeep
 	optdepends = yay: upgrade AUR packages too
 	optdepends = paru: upgrade AUR packages too
 	conflicts = upkeep
-	source = soroi-upkeep-0.10.0.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/upkeep-v0.10.0.tar.gz
-	sha256sums = 76d2b2aab6014e62b763e02a8a5ac3d408eb3a5cc75bc8f00a1c53831dc9a820
+	source = soroi-upkeep-0.10.1.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/upkeep-v0.10.1.tar.gz
+	sha256sums = 838c0769b5df3ca82254b10e6bc01a0b09c41f970e181eb69a55c43b5fe6bb2c
 
 pkgname = soroi-upkeep
