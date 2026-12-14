@@ -16,6 +16,7 @@ makedepends=(gprbuild
              texlive-binextra
              texlive-fontsrecommended
              texlive-latexextra)
+checkdepends=(python-e3-testsuite)
 
 options=(!strip !lto)   # !lto: the installed object files are linked by ada_language_server.
 
@@ -45,6 +46,29 @@ build()
         1> make_docs-1.log     \
         2> make_docs-2.log     \
       || { tail -n 40 make_docs-1.log make_docs-2.log; false; }
+}
+
+
+check()
+{
+    cd "$srcdir/$_srcdir"
+
+    # Build the test drivers against the relocatable libraries, with the same flags as build(), so that the library
+    # isn't recompiled. Upstream's 'build-tests' would link them statically against every dependency.
+    #
+    export LIBRARY_TYPE=relocatable
+
+    local _ada_flags="${CFLAGS//-Wformat}"
+    _ada_flags="${_ada_flags//-Werror=format-security}"
+
+    gprbuild -j0 -p -P gnat/tests/test_drivers.gpr -cargs $_ada_flags -largs $LDFLAGS -gargs
+
+    # Run upstream's test suite. Its 'executable' tests run the gnatdoc just built, which finds its resources in
+    # 'share/gnatdoc' next to 'bin'. The gpr_messages test expects GPR_PROJECT_PATH to list a directory, so give it
+    # one that is already on the default search path.
+    #
+    cd testsuite
+    GPR_PROJECT_PATH=/usr/share/gpr PATH="$srcdir/$_srcdir/bin:$PATH" python testsuite.py --show-error-output
 }
 
 
