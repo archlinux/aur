@@ -1,6 +1,6 @@
 pkgbase = bindle
 	pkgdesc = Fresh-install setup wizard and system updater (bindleUP) for Arch Linux
-	pkgver = 0.1.107
+	pkgver = 0.1.108
 	pkgrel = 1
 	url = https://github.com/asafelobotomy/bindle
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = bindle
 	optdepends = uq: Bindle's page in uQ Settings (setup, updates, history)
 	conflicts = uq<0.3.41
 	options = !lto
-	source = bindle-0.1.107.tar.gz::https://github.com/asafelobotomy/bindle/archive/refs/tags/v0.1.107.tar.gz
-	sha256sums = 3af63baf8aa68ed18dbe10db3b6bf3675d2ea094c311537019b59a89964072f5
+	source = bindle-0.1.108.tar.gz::https://github.com/asafelobotomy/bindle/archive/refs/tags/v0.1.108.tar.gz
+	sha256sums = dff22a4b9e6e9a34b2ec15382a27ce9b91d43ebb6df5787443c0508da396ecf1
 
 pkgname = bindle

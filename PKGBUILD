@@ -11,7 +11,7 @@
 # into its `aur` artifact.
 
 pkgname=bindle
-pkgver=0.1.107
+pkgver=0.1.108
 pkgrel=1
 pkgdesc='Fresh-install setup wizard and system updater (bindleUP) for Arch Linux'
 arch=('x86_64')
@@ -26,7 +26,7 @@ optdepends=('snapper: a snapshot before each apply or update, and undo'
 # Rust does its own LTO; makepkg's C/C++ LTO flags break the cxx-qt objects.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3af63baf8aa68ed18dbe10db3b6bf3675d2ea094c311537019b59a89964072f5')
+sha256sums=('dff22a4b9e6e9a34b2ec15382a27ce9b91d43ebb6df5787443c0508da396ecf1')
 
 conflicts+=('uq<0.3.41')  # uq-compat: from uQ's compat/family.toml
 
