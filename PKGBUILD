@@ -2,7 +2,7 @@
 
 _pkgname=xemu-libretro
 pkgname=xemu-libretro-git
-pkgver=0.8.136.r128241.8c66113be0
+pkgver=0.8.136.r128241.g8c66113be0
 pkgrel=1
 pkgdesc='Original Xbox emulator core for RetroArch'
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,7 @@ sha256sums=('SKIP')
 
 pkgver() {
   cd "$srcdir/$_pkgname"
-  printf '%s.r%s.%s' \
+  printf '%s.r%s.g%s' \
     "$(tr -d '\n' < upstream.version | sed 's/-.*//')" \
     "$(git rev-list --count HEAD)" \
     "$(git rev-parse --short HEAD)"
