@@ -1,7 +1,7 @@
 pkgbase = bixsync-bin
 	pkgdesc = A lightweight, peer-to-peer LAN folder synchronization tool written in Rust
 	pkgver = 2.32.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/BIGBEASTISHANK/BixSync
 	install = bixsync-bin.install
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = bixsync-bin
 	depends = glibc
 	depends = gcc-libs
 	options = !debug
-	source = bixsync-linux-x86_64::https://github.com/BIGBEASTISHANK/BixSync/releases/download/v2.32.0/bixsync-linux-x86_64
+	source = bixsync-linux-x86_64-v2.32.0::https://github.com/BIGBEASTISHANK/BixSync/releases/download/v2.32.0/bixsync-linux-x86_64
 	source = bixsync.png::https://bixsync.vercel.app/BixSync.png
 	source = bixsync.service::https://github.com/BIGBEASTISHANK/BixSync/releases/download/v2.32.0/bixsync.service
 	source = COPYING::https://raw.githubusercontent.com/BIGBEASTISHANK/BixSync/master/COPYING
