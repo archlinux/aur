@@ -1,14 +1,14 @@
 pkgbase = nodejs-appium-safari-driver
 	pkgdesc = Appium driver for Safari browser
-	pkgver = 6.1.1
+	pkgver = 6.1.2
 	pkgrel = 1
 	url = https://www.npmjs.com/package/appium-safari-driver
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = npm
 	depends = nodejs
-	noextract = nodejs-appium-safari-driver-6.1.1.tgz
-	source = nodejs-appium-safari-driver-6.1.1.tgz::https://registry.npmjs.org/appium-safari-driver/-/appium-safari-driver-6.1.1.tgz
-	sha256sums = 4778bd7d5aa89df5d88614366285ae5f008eb6d04b024f3a58389a68952b9515
+	noextract = nodejs-appium-safari-driver-6.1.2.tgz
+	source = nodejs-appium-safari-driver-6.1.2.tgz::https://registry.npmjs.org/appium-safari-driver/-/appium-safari-driver-6.1.2.tgz
+	sha256sums = f4c41a405d025672e7fae00d66bdcf3b5b6d2b7caf3564cdb6db215d144cd435
 
 pkgname = nodejs-appium-safari-driver
