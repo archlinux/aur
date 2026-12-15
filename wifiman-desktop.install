@@ -1,3 +1,16 @@
+post_install() {
+  echo ""
+  echo "Enable and start the service:"
+  echo "systemctl enable --now wifiman-desktop.service"
+  echo ""
+}
+
+pre_remove() {
+  if which systemctl &> /dev/null && systemctl list-units --full -all | grep -Fq wifiman-desktop &> /dev/null; then
+    /usr/bin/systemctl disable --now wifiman-desktop.service
+  fi
+}
+
 post_remove() {
   # Remove leftover service.json & wifiman-desktop.log
   rm -rf /usr/lib/wifiman-desktop/
