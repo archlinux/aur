@@ -11,7 +11,9 @@ This Arch Linux package builds FFmpeg from a signed release tag. It provides the
 
 ## Build and runtime requirements
 
-The build targets the host CPU and uses makepkg's `MAKEFLAGS` for parallelism. CUDA filters use a single PTX target, the lowest general compute capability reported by the CUDA toolkit. The build needs `cuda` and the `glslc` compiler from `shaderc`. Running NVIDIA acceleration requires a supported GPU and driver.
+The build targets the host CPU and uses makepkg's `MAKEFLAGS` for parallelism. The build needs `cuda` and the `glslc` compiler from `shaderc`. Running NVIDIA acceleration requires a supported GPU and driver.
+
+The build queries `nvidia-smi` and selects the highest portable PTX target supported by `nvcc` that works on every detected GPU. For example, an RTX 3090 Ti uses `compute_86` when available. If GPU detection is unavailable or incomplete, as in some chroots, the build uses the lowest portable toolkit target. If a detected GPU predates every available target, the build stops with an error.
 
 The package requires `tesseract-data-eng` for FFmpeg’s default OCR language, so pacman selects English automatically. Additional language packs are optional. The frei0r and AviSynth integrations need `frei0r-plugins` and `avisynthplus` respectively at runtime.
 

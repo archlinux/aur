@@ -2,7 +2,7 @@
 
 pkgname=ffmpeg-cuda-full
 pkgver=9.1
-pkgrel=3
+pkgrel=4
 epoch=2
 pkgdesc='FFmpeg with CUDA/NVENC, DVD demuxing, OCR and nonfree libfdk-aac'
 arch=('x86_64')
@@ -161,7 +161,7 @@ prepare() {
 build() {
     cd ffmpeg || return 1
 
-    local _targets _arch _target _feature
+    local _targets _arch _target _feature _gpus _cap _gpu _lowest
 
     # Replace whole architecture tokens so x86-64-v3 cannot become native-v3.
     CFLAGS=$(sed -E 's/-march=[^[:space:]]+/-march=native/; s/-mtune=[^[:space:]]+/-mtune=native/' <<<"$CFLAGS")
@@ -173,21 +173,41 @@ build() {
     # makepkg can leak threads=<N> from MAKEFLAGS which breaks dependency checks.
     unset threads THREADS
 
-    # FFmpeg emits one PTX target. Use the lowest portable architecture
-    # the toolkit supports, including when the build host has no GPU.
     PATH="/opt/cuda/bin:/usr/bin/core_perl:$PATH"
     export PATH
+
+    # FFmpeg emits one PTX target, so it must run on the oldest visible GPU.
+    if _gpus=$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader,nounits 2>/dev/null); then
+        while read -r _cap; do
+            if [[ ! $_cap =~ ^([1-9][0-9]*)\.([0-9])$ ]]; then
+                _lowest=
+                break
+            fi
+            _gpu=${BASH_REMATCH[1]}${BASH_REMATCH[2]}
+            if [[ -z ${_lowest:-} ]] || (( _gpu < _lowest )); then
+                _lowest=$_gpu
+            fi
+        done <<< "$_gpus"
+    fi
+
+    # A newer GPU can use older PTX. Without a reliable GPU list, keep
+    # the toolkit's lowest portable target for builds in clean chroots.
     _targets=$(nvcc --list-gpu-arch) || return 1
     while read -r _arch; do
         [[ $_arch =~ ^compute_([1-9][0-9]*)$ ]] || continue
-        if [[ -z ${_target:-} ]] || (( BASH_REMATCH[1] < _target )); then
-            _target=${BASH_REMATCH[1]}
+        _arch=${BASH_REMATCH[1]}
+        if [[ -n ${_lowest:-} ]]; then
+            (( _arch <= _lowest && _arch > ${_target:-0} )) || continue
+        elif [[ -n ${_target:-} ]] && (( _arch >= _target )); then
+            continue
         fi
+        _target=$_arch
     done <<< "$_targets"
     if [[ -z ${_target:-} ]]; then
-        echo 'nvcc --list-gpu-arch returned no portable CUDA target.' >&2
+        echo "nvcc has no compatible PTX target${_lowest:+ for compute_$_lowest}. Check nvcc --list-gpu-arch." >&2
         return 1
     fi
+    printf 'CUDA PTX target: compute_%s (lowest detected GPU: %s)\n' "$_target" "${_lowest:-unavailable}"
 
     ./configure \
         --prefix=/usr \

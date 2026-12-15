@@ -1,7 +1,7 @@
 pkgbase = ffmpeg-cuda-full
 	pkgdesc = FFmpeg with CUDA/NVENC, DVD demuxing, OCR and nonfree libfdk-aac
 	pkgver = 9.1
-	pkgrel = 3
+	pkgrel = 4
 	epoch = 2
 	url = https://ffmpeg.org/
 	install = ffmpeg-cuda-full.install
