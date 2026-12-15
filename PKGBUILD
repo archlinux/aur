@@ -1,7 +1,7 @@
 # Maintainer: c2h5oh
 
 pkgname="orca-slicer"
-pkgver=2.5.3
+pkgver=2.5.4
 pkgrel=1
 epoch=1
 pkgdesc="G-code generator for 3D printers (Bambu, Prusa, Voron, VzBot, RatRig, Creality, etc.)"
@@ -21,7 +21,7 @@ conflicts=("orca-slicer")
 source=("OrcaSlicer-v${pkgver}.tar.gz::https://codeload.github.com/OrcaSlicer/OrcaSlicer/tar.gz/refs/tags/v${pkgver}"
         "orca-slicer.sh"
         "ffmpeg.patch::https://patch-diff.githubusercontent.com/raw/OrcaSlicer/OrcaSlicer/pull/17523.patch")
-sha256sums=('91aaaa63dbe29759f8c089c457411614cc372034d66a583ad834600e66e128e3'
+sha256sums=('ad7cd914c98f879152ed85c90e36209cd922ee88c19f8bee56d98171e817290d'
             '9c492877cc058adee9a53e1626fb147327a683f9654a68747aacf0f62a73f271'
             '6b7c48550c12db4c20ad564c47a232eec0e069b9dc6c18b4e184139faf3a23ea')
 
