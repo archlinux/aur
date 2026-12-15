@@ -1,6 +1,6 @@
 pkgbase = bond-bin
 	pkgdesc = Encrypted, quantum-safe and repairable backups for storage you have no reason to trust
-	pkgver = 2.2.0
+	pkgver = 2.4.0
 	pkgrel = 1
 	url = https://github.com/patrickbergner/bond
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = bond-bin
 	license = BSD-3-Clause
 	license = BSD-2-Clause
 	license = LicenseRef-unRAR
-	provides = bond=2.2.0
+	provides = bond=2.4.0
 	conflicts = bond
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/patrickbergner/bond/releases/download/v2.2.0/bond-2.2.0-linux-amd64.tar.gz
-	sha256sums_x86_64 = 1be75a2f9471f5fa46243739f0595143c6ad2333b57b8f034beeb7b75ef9ce4e
-	source_aarch64 = https://github.com/patrickbergner/bond/releases/download/v2.2.0/bond-2.2.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = 9af836c9cb547378116f658e73cbebd036011103c7bcda86c62dc4f645f73dbb
+	source_x86_64 = https://github.com/patrickbergner/bond/releases/download/v2.4.0/bond-2.4.0-linux-amd64.zip
+	sha256sums_x86_64 = 081cd5dddedbcd6e34f72d409040a3308e7ce30132368b01ca1b3ff62d53ae2b
+	source_aarch64 = https://github.com/patrickbergner/bond/releases/download/v2.4.0/bond-2.4.0-linux-arm64.zip
+	sha256sums_aarch64 = b2be0c4f66cc106780c0ca1198e5c53514302fb71f75026fb7263c94b411a787
 
 pkgname = bond-bin
