@@ -1,6 +1,6 @@
 pkgbase = nexus-hub
-	pkgdesc = Productivity hub for KDE Plasma: AI chat with tools, a top-of-screen notch with shelf, LocalSend and AirDrop file sharing, system monitor, clipboard history and automation
-	pkgver = 1.1.0
+	pkgdesc = Productivity hub for KDE Plasma: AI chat with tools, a top-of-screen notch with shelf, LocalSend and AirDrop file sharing, Virtual Desktop (devices as mirrors and extra displays), system monitor, clipboard history and automation
+	pkgver = 1.4.0
 	pkgrel = 1
 	url = https://github.com/praneethashok14/nexus-hub
 	arch = x86_64
@@ -18,6 +18,10 @@ pkgbase = nexus-hub
 	depends = hicolor-icon-theme
 	depends = gcc-libs
 	depends = glibc
+	depends = gstreamer
+	depends = gst-plugins-base-libs
+	depends = gst-plugins-base
+	depends = gst-plugin-pipewire
 	optdepends = kwallet: store API keys in KDE Wallet (or any Secret Service provider)
 	optdepends = ollama: run AI models locally
 	optdepends = plasma-workspace: Klipper clipboard history in the background, notifications
@@ -31,8 +35,12 @@ pkgbase = nexus-hub
 	optdepends = nvidia-utils: live NVIDIA GPU stats
 	optdepends = python: AirDrop in NEXUS Drop (with OpenDrop 0.16+ and OWL, see the README)
 	optdepends = iw: check whether the Wi-Fi card can do AirDrop (monitor mode)
+	optdepends = libkscreen: show and arrange displays in Virtual Desktop (kscreen-doctor)
+	optdepends = xdg-desktop-portal-kde: share the screen and make extra displays for Virtual Desktop devices
+	optdepends = gst-plugins-ugly: x264 CPU video encoder for Virtual Desktop
+	optdepends = gst-plugins-bad: VA-API (Intel/AMD) and NVENC (NVIDIA) video encoders for Virtual Desktop
 	options = !lto
-	source = nexus::git+https://github.com/praneethashok14/nexus-hub.git#tag=v1.1.0
+	source = nexus::git+https://github.com/praneethashok14/nexus-hub.git#tag=v1.4.0
 	sha256sums = SKIP
 
 pkgname = nexus-hub
