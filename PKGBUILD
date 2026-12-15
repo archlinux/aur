@@ -1,6 +1,6 @@
 # Maintainer: washan
 pkgname=kandev-bin
-pkgver=0.108.0
+pkgver=0.109.0
 pkgrel=1
 pkgdesc='Orchestrate AI coding agents in a Kanban workspace (prebuilt CLI)'
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ conflicts=('kandev')
 options=('!strip' '!debug')
 source_x86_64=("kandev-${pkgver}-linux-x64-full.tar.gz::${url}/releases/download/v${pkgver}/kandev-linux-x64-full.tar.gz")
 source_aarch64=("kandev-${pkgver}-linux-arm64-full.tar.gz::${url}/releases/download/v${pkgver}/kandev-linux-arm64-full.tar.gz")
-sha256sums_x86_64=('2d10b3fa1e62c39edf2c4234ebd99d48b51abd3161e7ee08f5ec77e9fc89785f')
-sha256sums_aarch64=('4be86d1b8ad9cb85ceee79c64c9415bd7970ed00cbd8726da71e4dc96f4e849f')
+sha256sums_x86_64=('007c9d9752e71dd2d31a6cb1b3e5b958a8d506cceaf3de5f0b0ecb590103e420')
+sha256sums_aarch64=('44205b5231016568e3b107fbbb0f6ac6ad02ec5ce70b530f970187c4117e7cd8')
 
 package() {
   cd "${srcdir}/kandev"
