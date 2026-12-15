@@ -1,6 +1,6 @@
 pkgbase = aulos-bin
 	pkgdesc = A modern music player: local library, Subsonic, MPD, podcasts, radio and a MilkDrop visualizer (binary release)
-	pkgver = 0.26.0
+	pkgver = 0.27.0
 	pkgrel = 1
 	url = https://github.com/M0Rf30/aulos
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = aulos-bin
 	conflicts = aulos
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/M0Rf30/aulos/releases/download/0.26.0/aulos-0.26.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = d89b95460c491b9e6ad69352b61af2c6aa728fb01ae71cfe62bd0fb7824e7e12
-	source_aarch64 = https://github.com/M0Rf30/aulos/releases/download/0.26.0/aulos-0.26.0-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 0f0ef40fa4d299ef2a3fa8dc0e57a5293b2f3eddc5a4962095d618515febc92b
+	source_x86_64 = https://github.com/M0Rf30/aulos/releases/download/0.27.0/aulos-0.27.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 7611a661382180ff67f052f008985790a8d9371b08299675051523513e8c1744
+	source_aarch64 = https://github.com/M0Rf30/aulos/releases/download/0.27.0/aulos-0.27.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = ce850a72a3f55ce6f71c2bb23d7786db6b2e9f6055c14994dba43c6eb112adaf
 
 pkgname = aulos-bin
