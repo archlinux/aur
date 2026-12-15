@@ -2,13 +2,13 @@
 
 pkgname=hp2xx
 pkgver=3.4.4
-pkgrel=4
+pkgrel=5
 pkgdesc="Convert vector-oriented graphics data from HP-GL plotter language into a variety of popular graphics formats."
 arch=('i686' 'x86_64')
-depends=('libpng' 'libtiff' 'libjpeg' 'libx11')
+depends=('libpng' 'libtiff' 'libjpeg-turbo' 'libx11')
 url="http://www.gnu.org/software/$pkgname/"
 license=('GPL')
-source=("http://ftpmirror.gnu.org/$pkgname/$pkgname-$pkgver.tar.gz" libpng.patch)
+source=("https://ftp.gnu.org/gnu/$pkgname/$pkgname-$pkgver.tar.gz" libpng.patch)
 md5sums=('18808580d24b7caf2c4c7045c093329f'
          '22d577c7f10ada9370e06cf095af9ae9')
 
