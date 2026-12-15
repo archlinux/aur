@@ -1,7 +1,7 @@
 pkgbase = meitou-launcher
 	pkgdesc = Launcher for open-source reimplementation of the Kenshi engine in C# / .NET 11 using a custom Vulkan renderer. Needs your own copy of Kenshi.
 	pkgver = 1.26.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/VlcekM/MeitouClient
 	arch = x86_64
 	license = GPL-3.0-or-later

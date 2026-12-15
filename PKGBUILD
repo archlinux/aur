@@ -2,7 +2,7 @@
 
 pkgname="meitou-launcher"
 pkgver=1.26.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Launcher for open-source reimplementation of the Kenshi engine in C# / .NET 11 using a custom Vulkan renderer. Needs your own copy of Kenshi."
 url="https://github.com/VlcekM/MeitouClient"
 license=("GPL-3.0-or-later")
@@ -24,8 +24,10 @@ sha256sums=(
 prepare() {
     cd "$srcdir/$pkgname"
 
-    # Prepare icon
-    magick "$srcdir/$pkgname/assets/branding/meitou-icon-2048.png" -resize 1024x1024 "$srcdir/meitou-icon-1024.png"
+    # Prepare icons
+    for iconSize in "1024x1024" "512x512" "256x256"; do
+        magick "$srcdir/$pkgname/assets/branding/meitou-icon-2048.png" -resize $iconSize "$srcdir/meitou-icon-$iconSize.png"
+    done
 }
 
 build() {
@@ -36,16 +38,17 @@ build() {
 }
 
 package() {
-    install -d "$pkgdir/usr/bin/"
-    install -d "$pkgdir/usr/share/icons/hicolor/1024x1024/apps/"
-    install -d "$pkgdir/usr/share/applications/"
-
     # Game binary
+    install -d "$pkgdir/usr/bin/"
     install -m 755 "$srcdir/$pkgname/pub/$pkgname" "$pkgdir/usr/bin/$pkgname"
 
-    # Icon
-    install -m 644 "$srcdir/meitou-icon-1024.png" "$pkgdir/usr/share/icons/hicolor/1024x1024/apps/$pkgname.png"
+    # Icons
+    for iconSize in "1024x1024" "512x512" "256x256"; do
+        install -d "$pkgdir/usr/share/icons/hicolor/$iconSize/apps/"
+        install -m 644 "$srcdir/meitou-icon-$iconSize.png" "$pkgdir/usr/share/icons/hicolor/$iconSize/apps/$pkgname.png"
+    done
 
     # Desktop file
+    install -d "$pkgdir/usr/share/applications/"
     install -m 644 "$srcdir/MeitouLauncher.desktop" "$pkgdir/usr/share/applications/MeitouLauncher.desktop"
 }
