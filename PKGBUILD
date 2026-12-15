@@ -1,7 +1,7 @@
 # Maintainer: tocic <tocic at protonmail dot ch>
 
 pkgname=nanobench
-pkgver=4.6.0
+pkgver=4.7.0
 pkgrel=1
 pkgdesc="Simple, fast, accurate single-header microbenchmarking functionality for C++11/14/17/20"
 arch=("x86_64")
@@ -9,7 +9,7 @@ url="https://nanobench.ankerl.com"
 license=("MIT")
 makedepends=("cmake")
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/martinus/nanobench/archive/v${pkgver}.tar.gz")
-b2sums=("30da283166219d92149b4a971247e3edfb7f320a3486951608af722012a866bb651085572568414862df125b6917b4ff9de1e8cd4c9caf8ad3afe2ac081045b6")
+b2sums=("2ce4beda461c9dd933fc9ff5438944d33630c382b7766b7ce00d9bed6c8f8f70f1ea5a230e15512d65aaa33d49a001863534d242ce39b07f6d1e2d4bef48391a")
 
 build() {
   cmake -B "build/" -S "${pkgname}-${pkgver}" \
