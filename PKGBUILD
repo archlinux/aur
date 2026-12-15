@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=pi-ext-lean-btw
-pkgver=0.1.0
+pkgver=0.1.3
 pkgrel=1
 pkgdesc='/btw for the Pi coding agent: ask a side question about the session without adding it to the conversation or stopping the agent'
 arch=('any')
@@ -14,7 +14,7 @@ _piname=pi-lean-btw
 _npmname=pi-lean-btw
 
 source=("${_npmname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/${_npmname}-${pkgver}.tgz")
-sha256sums=('f81bdd334a1cbdee1dedf5f30e54c39bc4cb5458aa1e68c926a892a311b6600d')
+sha256sums=('ae260b71033dd8c61add2adf392b7a456079549808652e6153d431b31bb8ce8b')
 
 latestver() {
   curl -fsSL "https://registry.npmjs.org/${_npmname}/latest" | jq -r '.version'
