@@ -1,6 +1,6 @@
 # Maintainer: Rinne <aur@rinne.in>
 pkgname=your-szu-life-git
-pkgver=0.18.5.rc65ac41
+pkgver=0.18.7.r87456f0
 pkgrel=1
 pkgdesc="泥深 - 你的SZU助手"
 arch=('x86_64')
