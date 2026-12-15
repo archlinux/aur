@@ -6,7 +6,7 @@
 # Contributor: speps
 
 pkgname=pythonqt
-pkgver=4.2.0
+pkgver=4.3.0
 pkgrel=1
 pkgdesc='A dynamic Python binding for Qt applications'
 arch=(x86_64)
@@ -26,7 +26,7 @@ depends=(
     qt6-webengine
     )
 source=("pythonqt-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('f84d325e163cb2f2cf2dd0a0db7e341eb26acdd30820fab1c1b5c3c6a7c91860e42101b85bac71d63802b6b41ed0ef348d01281f7ae38da873e6b078c9a362d4')
+sha512sums=('7894675b04e85cc1c508bcea18d8e3d5e7a05e221516d9100fa58dc4e080c90b21fa4cca7baba8efe998e464f9ae5b4b47cd961e1541109785f7769c89d901b1')
 
 build() {
   # Disable warning Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
