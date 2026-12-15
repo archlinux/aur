@@ -1,0 +1,5 @@
+[bicraft-bin]
+source = "github"
+github = "digorpeptra/BIcraft"
+use_latest_release = true
+prefix = "v"

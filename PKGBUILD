@@ -1,0 +1,118 @@
+# Maintainer: executter <executter at hotmail dot com>
+
+pkgname=bicraft-bin
+_pkgname=bicraft
+pkgver=0.8.0
+pkgrel=1
+pkgdesc='Open-source native business intelligence app, Power BI alternative (binary release)'
+arch=('x86_64')
+url='https://github.com/digorpeptra/BIcraft'
+# The upstream binaries are Rust programs: every crate is linked
+# statically. Inventory: the crates whose source paths the binaries
+# embed, checked against upstream's THIRD_PARTY_CRATES.md (from cargo
+# metadata, for x86_64 Linux) and completed from Cargo.lock for the
+# crates that leave no path, the fonts, icons and data compiled into
+# both binaries (THIRD_PARTY_NOTICES.md, ATTRIBUTION.md), and egui's
+# fonts in bicraft. A crate that offers MIT or Apache-2.0 (with or
+# without the LLVM exception) adds nothing; only the other terms are
+# listed. Left out: clipboard-win and error-code (BSL-1.0, Windows
+# only), zlib-rs (locked, but flate2 runs miniz_oxide), and the build
+# time crates (ar_archive_writer, the derive macros). The Natural Earth
+# map data is in the public domain.
+license=(
+  # BIcraft, and the DeckCraft and DashCraft code it ports
+  'MIT OR Apache-2.0'
+  # Crates with no choice: MIT only (rfd, zbus, harfrust, ruzstd, the
+  # Wayland crates), or Apache-2.0 only (swc, the TypeScript compiler of
+  # custom visuals; winit, accesskit_winit, rpassword); Microsoft's
+  # XPress9 codec (ported), PBIR and report theme schemas and best
+  # practice rules; Lucide's icons drawn from Feather
+  'MIT'
+  'Apache-2.0'
+  # tiny-skia, subtle; d3's chart layout algorithms (ported)
+  'BSD-3-Clause'
+  # arrayref (tiny-skia)
+  'BSD-2-Clause'
+  # ring, rustls-webpki, untrusted, libloading; the Lucide icons
+  'ISC'
+  # foldhash (hashbrown, read-fonts)
+  'Zlib'
+  # ICU crates (idna), unicode-properties (epaint); Unicode CLDR 48
+  # locale data
+  'Unicode-3.0'
+  # Mozilla's root certificates, through webpki-roots
+  'CDLA-Permissive-2.0'
+  # Selawik, Carlito (renamed BIcraft Metric Sans), Noto Sans, Symbols,
+  # Math and Emoji subsets; egui's Noto Emoji
+  'OFL-1.1'
+  # Ubuntu Light (egui)
+  'Ubuntu-font-1.0'
+  # Hack (egui): MIT, with the glyphs of Bitstream Vera Sans Mono
+  'Bitstream-Vera'
+)
+# The binaries link only glibc and libgcc_s (ELF NEEDED). bicraft
+# dlopens its windowing, GPU and D-Bus libraries, which namcap cannot
+# see: this list follows the library names found in it. bicraft-cli
+# loads none. HTTPS trusts the bundled Mozilla roots, not the system
+# store.
+depends=(
+  'dbus'
+  'glibc'
+  'hicolor-icon-theme'
+  'libgcc'
+  'libglvnd'  # libEGL: OpenGL fallback of wgpu
+  'libx11'
+  'libxcb'
+  'libxcursor'
+  'libxi'
+  'libxkbcommon'
+  'libxkbcommon-x11'  # the window cannot open on X11 without it
+  'vulkan-icd-loader'
+  'wayland'
+)
+# The window draws pages with its bundled fonts only. Page renders and
+# PDF exports (report.render, report.export_pdf) also look up system
+# fonts by family name, without fontconfig (FALLBACK_FAMILIES in
+# crates/render/src/fonts.rs): CJK is not bundled and draws as boxes
+# without Noto Sans CJK, Droid Sans Fallback or WenQuanYi Micro Hei.
+# Links open through webbrowser: xdg-settings first, then gio open or
+# kde-open by desktop. bicraft-cli view and Open in Power BI Desktop
+# run xdg-open alone. The file dialogs use the desktop portal, else
+# zenity. Python.Execute needs pandas and numpy, R.Execute base R only.
+optdepends=(
+  'git: compare revisions of a report (bicraft-cli diff --git)'
+  'noto-fonts: Arabic, Hebrew, Thai and Devanagari text in renders and PDFs'
+  'noto-fonts-cjk: Chinese, Japanese and Korean text in renders and PDFs'
+  'python-pandas: Python scripts in Power Query (Python.Execute)'
+  'r: R scripts in Power Query (R.Execute)'
+  'vulkan-driver: Vulkan rendering (falls back to OpenGL/EGL without one)'
+  'xdg-desktop-portal: native open and save dialogs'
+  'xdg-utils: open links, the live viewer and Open in Power BI Desktop'
+  'zenity: open and save dialogs without a desktop portal'
+)
+provides=("$_pkgname=$pkgver")
+conflicts=("$_pkgname")
+# Keep the upstream binaries as released (already stripped, no debug info)
+options=('!strip' '!debug')
+# The sums match upstream's SHA256SUMS, which is not signed
+source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x64.tar.gz")
+sha256sums_x86_64=('0c53ed9271648b7ec824e68f3bd4f6a674c375c19722f67ff72def479998a677')
+
+package() {
+  cd "$_pkgname-$pkgver-linux-x64"
+
+  # The tarball is already an FHS tree (bin/, share/); cp -r keeps its
+  # modes (755 binaries, 644 data). install.sh, upstream's installer
+  # for ~/.local, is left out.
+  install -d "$pkgdir/usr"
+  cp -r bin share "$pkgdir/usr/"
+
+  # Licenses that are not plain common texts: copyright notices, the
+  # texts of the material compiled into the binaries (licenses/), and
+  # those of every crate (THIRD_PARTY_CRATES.md, egui's fonts and the
+  # CDLA included). The Apache-2.0 text comes with the licenses package.
+  local _lic="$pkgdir/usr/share/licenses/$pkgname"
+  local _doc="share/doc/$_pkgname"
+  install -d "$_lic"
+  cp -r "$_doc/"{LICENSE-MIT,NOTICE,THIRD_PARTY_CRATES.md,licenses} "$_lic/"
+}
