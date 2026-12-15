@@ -1,18 +1,48 @@
-note() {
+# Runs as root. The meter service and the qualification belong to the user who installed AssCode: paru, yay and
+# `sudo pacman` name that user in SUDO_USER.
+as_user() {
+    local user="$1" uid home
+    shift
+    uid="$(id -u "$user")" || return 1
+    home="$(getent passwd "$user" | cut -d: -f6)"
+    runuser -u "$user" -- env HOME="$home" USER="$user" XDG_RUNTIME_DIR="/run/user/$uid" \
+        DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" \
+        PATH="$home/.local/bin:/usr/local/bin:/usr/bin:/bin" "$@"
+}
+
+setup() {
+    systemctl --global enable asscode-usage-meter.service >/dev/null 2>&1 || true
+    local user="${SUDO_USER:-}"
+    if [ -z "$user" ] || [ "$user" = root ] || [ ! -d "/run/user/$(id -u "$user" 2>/dev/null)" ]; then
+        cat <<'EOF'
+AssCode: each user runs this once, now and after every update (it checks AssCode's tools and your
+claude / codex CLIs; one small request on each plan):
+    asscode qualify
+EOF
+        return 0
+    fi
+    as_user "$user" systemctl --user daemon-reload >/dev/null 2>&1 || true
+    as_user "$user" systemctl --user restart asscode-usage-meter.service >/dev/null 2>&1 || true
+    echo ":: Checking AssCode for $user (asscode qualify; one small request on each plan you are signed in to)"
+    if ! as_user "$user" /usr/bin/asscode qualify --rows; then
+        echo "AssCode: some checks failed or a CLI is not signed in yet; what failed stays off."
+        echo "Sign in to claude / codex, then run: asscode qualify"
+    fi
     cat <<'EOF'
-AssCode: before the first use, and after every update, each user runs once:
-    asscode qualify --tools-only     # checks AssCode's tools against this build (no model calls)
-    asscode qualify                  # also checks your claude / codex CLIs (one small request each on your plan)
-Optional web search for models (SearXNG, per user):
-    /usr/share/asscode/install-web-search.sh
-Sign in to the CLIs you use (claude, codex) with your plan; AssCode never uses API keys.
+Optional web search for models (SearXNG, per user): /usr/share/asscode/install-web-search.sh
+A copy of the Usage Meter widget in ~/.local/share/plasma/plasmoids/local.usagemeter overrides the packaged one;
+remove it to use the packaged widget.
 EOF
 }
 
 post_install() {
-    note
+    setup
 }
 
 post_upgrade() {
-    note
+    setup
+}
+
+pre_remove() {
+    systemctl --global disable asscode-usage-meter.service >/dev/null 2>&1 || true
 }

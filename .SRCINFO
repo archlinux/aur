@@ -1,6 +1,6 @@
 pkgbase = asscode
 	pkgdesc = Coding-agent workspace: Claude, Codex and Ollama work through governed, sandboxed tools in your folders
-	pkgver = 1.0.3
+	pkgver = 1.0.5
 	pkgrel = 1
 	url = https://github.com/TheAssFoundation/asscode
 	install = asscode.install
@@ -18,10 +18,11 @@ pkgbase = asscode
 	depends = bubblewrap
 	depends = git
 	depends = hicolor-icon-theme
+	depends = python
 	optdepends = ollama: local models
-	optdepends = python: web search for models (SearXNG, installed per user)
+	optdepends = plasma-workspace: the Usage Meter widget (local.usagemeter) for the panel or desktop
 	options = !lto
-	source = asscode-1.0.3.tar.gz::https://github.com/TheAssFoundation/asscode/archive/refs/tags/v1.0.3.tar.gz
-	sha256sums = 85df45fe8d72ad14fd7a53403be379e67b7dada9122780cd540284340ba8b054
+	source = asscode-7b44004035a518ed01abac0cf09e31f877e3a37e.tar.gz::https://codeload.github.com/TheAssFoundation/asscode/tar.gz/7b44004035a518ed01abac0cf09e31f877e3a37e
+	sha256sums = 3a1204e5e79ba0dd52a5bdd0763d50bfe1a21bba6a5a3f6f345b6cebad665da8
 
 pkgname = asscode
