@@ -2,7 +2,7 @@
 # Created with assistance from Hy4 flash.
 
 pkgname=b4-bin
-pkgver=1.95.2
+pkgver=1.95.3
 pkgrel=2
 pkgdesc="Network packet processor with a friendly UI for circumventing Deep Packet Inspection (DPI) systems"
 arch=('x86_64' 'i686' 'aarch64' 'riscv64' 'loong64' 'ppc64' 'ppc64le' 's390x')
@@ -28,14 +28,14 @@ source_ppc64=("${pkgname}-${pkgver}-ppc64.tar.gz::${_baseurl}/b4-linux-ppc64.tar
 source_ppc64le=("${pkgname}-${pkgver}-ppc64le.tar.gz::${_baseurl}/b4-linux-ppc64le.tar.gz")
 source_s390x=("${pkgname}-${pkgver}-s390x.tar.gz::${_baseurl}/b4-linux-s390x.tar.gz")
 
-sha256sums_x86_64=('799578fd5aa2724b6d960d4736f36f16f7aa73ac3ec8a69404a93977363aa620')
-sha256sums_i686=('7af2d6b68b591b472932e88909e0ab3862d0fc6761e24eb704f97f8e68d3952c')
-sha256sums_aarch64=('4207af92efc0e756ec20c895b95340dfe9d1c15212764f5de23537fb050f3622')
-sha256sums_riscv64=('d09ccb93681a2538b3bb2fd56f50a2213327b349cc6d2ce3250c5b31cb6a9b16')
-sha256sums_loong64=('3a6a8576fca95077d8a263a51a8387b5694d012d9afa21baba7e9ae58944ab01')
-sha256sums_ppc64=('a0d4b55c6f40bf07f3a8da2884caf919c370fa7d3d908b907df785477090906f')
-sha256sums_ppc64le=('fc8543dc75789168424b2b15f989887f82275df1d0760d569efb450fe51860d5')
-sha256sums_s390x=('47b1eaead38ea040b0a6b44c0b5cdc730f72f827c326041e9b13377d26decd99')
+sha256sums_x86_64=('24cb478358a7db4a9db2688b389c3f1680c3bb752d7f6f8199c8d6d0a694d946')
+sha256sums_i686=('7d61f83d0c953d4c8eb5225bee6e6cbaac932973154c43a5ccdbc4b675b5949c')
+sha256sums_aarch64=('1cdb60cc5b69a6f907d8b71519b6f0a7224f8d198539c4dffa4f39fb384d2a33')
+sha256sums_riscv64=('c6c3817ea7afec9f0e6158e2d28aec97ccb02b85810f2fdd3dcfe0a6ead23834')
+sha256sums_loong64=('ce9b1c42c4d1f3615a05c0338fce189c781ca92c8c765a30e494b5b278b9556e')
+sha256sums_ppc64=('19ce122f9b77337bc9d4ab81eb1ad19dbaf9b81b97dc70f8dae12e96e82d2eb5')
+sha256sums_ppc64le=('2324a2fd8a4a5b788051f9203f21b1b7a4d384a1af029af3aee9c9ba8781cbcb')
+sha256sums_s390x=('54b799eb2cd5eb19ee4a818f24f4ebe4aa48d0b3e55155c8e3d1c3f9f042675c')
 
 package() {
     case "$CARCH" in
