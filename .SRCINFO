@@ -1,12 +1,16 @@
 pkgbase = twad-git
-	pkgdesc = Manage DOOM engines and mods with the terminal wad launcher
-	pkgver = v0.41.0
+	pkgdesc = Manage DOOM engines and mods with the terminal wad launcher (development version)
+	pkgver = 0.41.0.r0.g50022f7
 	pkgrel = 1
 	url = https://github.com/zmnpl/twad
-	arch = any
+	arch = x86_64
+	arch = aarch64
 	license = MIT
 	makedepends = go
 	makedepends = git
+	provides = twad
+	conflicts = twad
+	conflicts = twad-bin
 	source = git+https://github.com/zmnpl/twad.git
 	sha256sums = SKIP
 

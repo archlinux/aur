@@ -2,37 +2,32 @@
 
 pkgname=twad-git
 _pkgname=twad
-pkgver=v0.41.0
+pkgver=0.41.0.r0.g50022f7
 pkgrel=1
-pkgdesc='Manage DOOM engines and mods with the terminal wad launcher'
-arch=('any')
+pkgdesc='Manage DOOM engines and mods with the terminal wad launcher (development version)'
+arch=('x86_64' 'aarch64')
 url="https://github.com/zmnpl/twad"
 license=('MIT')
 makedepends=('go' 'git')
+provides=('twad')
+conflicts=('twad' 'twad-bin')
 source=("git+https://github.com/zmnpl/twad.git")
 sha256sums=('SKIP')
 
-pgkver() {
-	cd "${srcdir}"/${_pkgname}
-	git describe --long --tags | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
-  #echo "v0.26.0"
+pkgver() {
+  cd "$_pkgname"
+  git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {
-  cd "${srcdir}"/${_pkgname}
-  #git checkout rc
-  #export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
-  export CGO_CPPFLAGS="${CPPFLAGS}"
-  export CGO_CFLAGS="${CFLAGS}"
-  export CGO_CXXFLAGS="${CXXFLAGS}"
-  export CGO_LDFLAGS="${LDFLAGS}"
+  cd "$_pkgname"
+  export CGO_ENABLED=0
   export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
-
-  CGO_ENABLED=0 go build -o $pkgname .
+  go build -o $_pkgname .
 }
 
 package() {
-  cd "${srcdir}"/${_pkgname}
-  install -Dm755 $pkgname "$pkgdir"/usr/bin/$_pkgname
-  install -Dm644 "${srcdir}/${_pkgname}"/LICENSE     "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE"
+  cd "$_pkgname"
+  install -Dm755 $_pkgname "$pkgdir/usr/bin/$_pkgname"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$_pkgname/LICENSE"
 }
