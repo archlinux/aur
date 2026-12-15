@@ -1,16 +1,16 @@
 # Maintainer: Marley <warburtonmarley@proton.me>
 pkgname=cpupower-gtk
-pkgver=1.0.6
-pkgrel=2
+pkgver=1.0.7
+pkgrel=1
 
 pkgdesc="A modern, polished GTK4/Libadwaita graphical interface for cpupower CPU power management."
 arch=('any')
 url="https://github.com/marleylinux/cpupower-gtk"
 license=('GPL-3.0-only')
 install=cpupower-gtk.install
-depends=('python>=3.11' 'python-gobject' 'gtk4' 'libadwaita' 'cpupower')
+depends=('python>=3.11' 'python-gobject' 'gtk4>=4.16' 'libadwaita>=1.6' 'cpupower')
 source=("$pkgname-$pkgver-$pkgrel.tar.gz::https://github.com/marleylinux/cpupower-gtk/archive/refs/tags/v${pkgver}-${pkgrel}.tar.gz")
-sha256sums=('c4d0b5537fa9c8f786384f7158bd8c821329172223810d0432e112c917ed64ba')
+sha256sums=('ba63e0e5f5cb1942271f3c08d2db9968a45aee11b0707b629efa184e2567731e')
 
 
 package() {
@@ -29,9 +29,9 @@ package() {
   find "$pkgdir/usr/share/cpupower-gtk/assets" -type f -exec chmod 644 {} +
 
   # system icons
-  for size in 256 512; do
+  for size in 16 24 32 48 64 128 256 512; do
     install -d "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps"
-    install -m644 "src/assets/com.marley.cpupower-gtk.png" "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/com.marley.cpupower-gtk.png"
+    install -m644 "src/assets/icons/${size}x${size}/com.marley.cpupower-gtk.png" "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/com.marley.cpupower-gtk.png"
   done
 
   # desktop launcher
@@ -51,7 +51,7 @@ package() {
   install -d "$pkgdir/usr/bin"
   cat <<WRAPPER > "$pkgdir/usr/bin/cpupower-gtk"
 #!/bin/sh
-export PYTHONPATH="/usr/share/cpupower-gtk:\$PYTHONPATH"
+export PYTHONPATH="/usr/share/cpupower-gtk\${PYTHONPATH:+:\$PYTHONPATH}"
 exec python3 /usr/share/cpupower-gtk/app.py "\$@"
 WRAPPER
   chmod +x "$pkgdir/usr/bin/cpupower-gtk"

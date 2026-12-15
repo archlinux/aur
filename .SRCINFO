@@ -1,17 +1,17 @@
 pkgbase = cpupower-gtk
 	pkgdesc = A modern, polished GTK4/Libadwaita graphical interface for cpupower CPU power management.
-	pkgver = 1.0.6
-	pkgrel = 2
+	pkgver = 1.0.7
+	pkgrel = 1
 	url = https://github.com/marleylinux/cpupower-gtk
 	install = cpupower-gtk.install
 	arch = any
 	license = GPL-3.0-only
 	depends = python>=3.11
 	depends = python-gobject
-	depends = gtk4
-	depends = libadwaita
+	depends = gtk4>=4.16
+	depends = libadwaita>=1.6
 	depends = cpupower
-	source = cpupower-gtk-1.0.6-2.tar.gz::https://github.com/marleylinux/cpupower-gtk/archive/refs/tags/v1.0.6-2.tar.gz
-	sha256sums = c4d0b5537fa9c8f786384f7158bd8c821329172223810d0432e112c917ed64ba
+	source = cpupower-gtk-1.0.7-1.tar.gz::https://github.com/marleylinux/cpupower-gtk/archive/refs/tags/v1.0.7-1.tar.gz
+	sha256sums = ba63e0e5f5cb1942271f3c08d2db9968a45aee11b0707b629efa184e2567731e
 
 pkgname = cpupower-gtk
