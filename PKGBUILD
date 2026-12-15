@@ -2,7 +2,7 @@
 # Updated per release with tools/aur/update-pkgbuild.sh (see docs/release.md).
 
 pkgname=dispofold-bin
-pkgver=0.56.0
+pkgver=0.57.0
 pkgrel=1
 pkgdesc='Dienstplanung für Leitstellen: Dienstplan, Wünsche, Abwesenheiten und automatische Planung (Desktop-Programm)'
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ conflicts=('dispofold')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/Dispofold-$pkgver-linux-amd64.deb")
 source_aarch64=("$url/releases/download/v$pkgver/Dispofold-$pkgver-linux-arm64.deb")
-sha256sums_x86_64=('10576cf823c1a9d413be28e236872ee8b1d534dc3aa1bb9954ce6a1869f44319')
-sha256sums_aarch64=('5d6631303adcab4e6eb73836c65541a185dff08ea04776e9863e75cc4120915f')
+sha256sums_x86_64=('3549514fe916074b2b72c7c45630f468dcc1d263198e4372bbe0fedfa41cdea8')
+sha256sums_aarch64=('c47be971b59b5a2bd4b81b98ad18a36c6d07572fceb12e6a494e8458f1c84af7')
 
 package() {
   bsdtar -xf data.tar.gz -C "$pkgdir"
