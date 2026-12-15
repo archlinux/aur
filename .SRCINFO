@@ -1,6 +1,6 @@
 pkgbase = awtwall
 	pkgdesc = Fast TUI wallpaper picker for Wayland with libsixel previews
-	pkgver = 3.0.1
+	pkgver = 3.1.0
 	pkgrel = 1
 	url = https://github.com/dillacorn/awtwall
 	arch = any
@@ -15,13 +15,13 @@ pkgbase = awtwall
 	optdepends = mpvpaper: optional video wallpaper backend
 	optdepends = chafa: recommended SIXEL preview encoder
 	optdepends = libsixel: img2sixel SIXEL preview encoder
-	optdepends = jq: better monitor detection
+	optdepends = jq: monitor detection and noninteractive wallpaper API
 	optdepends = ffmpeg: better .mp4 thumbnail extraction
 	optdepends = xdg-utils: open wallpaper folder from the UI
 	optdepends = kitty: optional kitty image previews (slower than sixel)
 	optdepends = curl: optional release/version check
 	optdepends = wget: optional release/version check
-	source = awtwall-3.0.1.tar.gz::https://github.com/dillacorn/awtwall/archive/refs/tags/3.0.1.tar.gz
-	sha256sums = 38eb6f12c067cd815c05daa203605bac3a32e623fd7f3c8a47fb2eaacf59064e
+	source = awtwall-3.1.0.tar.gz::https://github.com/dillacorn/awtwall/archive/refs/tags/3.1.0.tar.gz
+	sha256sums = 07433bdc1bc013470eee66ad7987f6279e69757aa864555b1e418d55d28433ef
 
 pkgname = awtwall
