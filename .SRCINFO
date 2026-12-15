@@ -1,0 +1,25 @@
+pkgbase = navicraft
+	pkgdesc = Lightweight native Navicat alternative for MySQL, MariaDB and PostgreSQL: SSH tunnels, dual panel, data transfer, SQL autocomplete
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://github.com/braytac/navicraft
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	makedepends = cargo
+	makedepends = pkgconf
+	depends = gtk3
+	depends = openssl
+	depends = glib2
+	depends = gcc-libs
+	depends = glibc
+	depends = libxkbcommon
+	depends = libglvnd
+	depends = hicolor-icon-theme
+	optdepends = openssh: SSH tunnels
+	optdepends = wayland: native Wayland windows
+	options = !lto
+	source = navicraft-0.4.0.tar.gz::https://github.com/braytac/navicraft/archive/refs/tags/v0.4.0.tar.gz
+	sha256sums = 0ddbb0a95cbfde6c519f4eeb6cbcad04359c8fb83440b0da960f4756bb97647c
+
+pkgname = navicraft
