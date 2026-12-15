@@ -1,18 +1,22 @@
 pkgbase = eta-touchdrv-git
-	pkgdesc = Non-HID touchscreen drivers for Fatih IWBs but source code of server daemons are unavailable. They are provided by Vestel.
-	pkgver = 0.5.3.r0.g78c0fe6
+	pkgdesc = Non-HID touchscreen dkms driver and daemons for Fatih IWBs. They are provided by Vestel.
+	pkgver = 0.5.1.r60.gbcaa798
 	pkgrel = 1
-	url = https://github.com/vrdons/eta-touchdrv
+	epoch = 1
+	url = https://gitlab.com/vrdons/eta-touchdrv
 	arch = x86_64
 	arch = aarch64
-	license = GPL3
+	license = GPL-3.0-or-later
 	makedepends = git
 	depends = dkms
 	depends = usbutils
 	depends = systemd
-	optdepends = touchegg: Touchscreen configuraton
-	optdepends = touche: Touchscreen configuraton tool
-	source = eta-touchdrv-git::git+https://github.com/vrdons/eta-touchdrv.git
+	optdepends = touchegg: Helper for touchscreen gestures (X11)
+	optdepends = touche: Touchscreen configuraton tool (X11)
+	optdepends = libinput-gestures: Helper for touchscreen gestures (Wayland)
+	options = !strip
+	options = !debug
+	source = eta-touchdrv-git::git+https://gitlab.com/vrdons/eta-touchdrv.git#branch=master
 	sha256sums = SKIP
 
 pkgname = eta-touchdrv-git
