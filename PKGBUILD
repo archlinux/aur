@@ -9,6 +9,8 @@
 # or download a setup file from a local CEWE site, put it in the same folder as this file, and run:
 # _SETUP_FILE=<filename> makepkg
 _productVariant=Pixum
+# variant that sha256sums[0] belongs to; do not change
+_checksumVariant=Pixum
 # leave this unset to get a package name based on the application name
 pkgname=
 pkgrel=1
@@ -16,38 +18,40 @@ pkgrel=1
 ## Begin shared code ##
 pkgdesc='an offline client for creating photobooks and other photo products and ordering them from Pixum'
 # 7.3.1 segfaults without this:
-options=(!strip)
+options=(!strip !debug)
 
 declare -g -A _scriptTailMd5sums
+# space-separated list: upstream sometimes respins install.pl without changing the version
 _scriptTailMd5sums[7.1]=1b231f3988603dbec4e857e247784295
 _scriptTailMd5sums[7.2]=d9edd2bb89870dc61692e73f81fe0efa
 _scriptTailMd5sums[7.3]=8cf896344365958462902bfb340201cd
 _scriptTailMd5sums[7.4]=b9878ccca286ec7faa4d230633294853
 _scriptTailMd5sums[7.4a]=6f987a683f17b3595cc5993c1b1375ed
-_scriptTailMd5sums[8.0]=e53bd9e7beabb2eb1c6857bea61ccdde
-_scriptTailMd5sums[8.1]=d11ac711b0859d242fe9064c2c63deee
+_scriptTailMd5sums[8.0]="e53bd9e7beabb2eb1c6857bea61ccdde 6efd0d054bdaf2ab91f1cd606cd98233"
+_scriptTailMd5sums[8.1]="d11ac711b0859d242fe9064c2c63deee 6efd0d054bdaf2ab91f1cd606cd98233"
+_scriptTailMd5sums[8.2]=87660c7dbdbf9cd4039d663ec065b213
 
 # locale, key account, original name, version, (optional) replacement name
-_prams_PixumAT=(de_AT 6279 'Pixum Fotowelt' 7.3.3 'Pixum Fotowelt')
-_prams_Austria=(de_AT 29762 'CEWE Fotowelt' 7.1.4)
-_prams_Belgie=(nl_BE 28049 'CEWE Photoservice' 7.1.4)
-_prams_Belgique=(fr_BE 28049 'CEWE Photoservice' 7.1.4)
-_prams_Czechia=(cs_CZ 4860 'CEWE fotosvet' 7.3.3 "CEWE fotosvět")
-_prams_France=(fr_FR 7884 'Logiciel de création CEWE' 7.1.5)
-_prams_Fnac=(fr_FR 18455 'Atelier Photo Fnac' 7.1.3)
-_prams_Fotobuch=(de_DE 16523 'Mein CEWE FOTOBUCH' 8.0.2 'CEWE Fotobuch')
-_prams_Fotowelt=(de_DE 6822 'CEWE Fotowelt' 7.4.0)
-_prams_Germany=(de_DE 24441 'CEWE Fotowelt' 8.0.2)
-_prams_Pixum=(de_DE 1291 'Pixum Fotowelt' 8.1.3)
-_prams_Italy=(it_IT 19991 'CEWE.IT Foto World' 7.1.5)
-_prams_Luxemburg=(de_LU 32905 'CEWE Photoservice' 7.1.5)
-_prams_Luxembourg=(fr_LU 32905 'CEWE Photoservice' 7.1.4)
-_prams_Netherlands=(nl_NL 28035 'CEWE Fotoservice' 7.1.4)
-_prams_Poland=(pl_PL 29241 'CEWE Fotoswiat' 7.1.4 'CEWE Fotoświat')
-_prams_Slovakia=(sk_SK 31916 'CEWE fotosvet' 7.1.3)
-_prams_Slovenia=(sl_SI 17409 'CEWE Fotosvet' 7.1.5)
-_prams_Spain=(es_ES 29227 'Taller CEWE' 7.1.3)
-_prams_UK=(en_GB 12611 'CEWE Creator' 7.1.3)
+_prams_PixumAT=(de_AT 6279 'Pixum Fotowelt' 8.1.3 'Pixum Fotowelt')
+_prams_Austria=(de_AT 29762 'CEWE Fotowelt' 8.2.1)
+_prams_Belgie=(nl_BE 28049 'CEWE Photoservice' 8.1.3)
+_prams_Belgique=(fr_BE 28049 'CEWE Photoservice' 8.1.3)
+_prams_Czechia=(cs_CZ 4860 'CEWE fotosvet' 8.1.3 "CEWE fotosvět")
+_prams_France=(fr_FR 7884 'Logiciel de création CEWE' 8.1.3)
+_prams_Fnac=(fr_FR 18455 'Atelier Photo Fnac' 7.2.4)
+_prams_Fotobuch=(de_DE 16523 'Mein CEWE FOTOBUCH' 8.0.3 'CEWE Fotobuch')
+_prams_Fotowelt=(de_DE 6822 'CEWE Fotowelt' 8.2.1)
+_prams_Germany=(de_DE 24441 'CEWE Fotowelt' 8.2.1)
+_prams_Pixum=(de_DE 1291 'Pixum Fotowelt' 8.2.1)
+_prams_Italy=(it_IT 19991 'CEWE.IT Foto World' 8.1.3)
+_prams_Luxemburg=(de_LU 32905 'CEWE Photoservice' 8.1.3)
+_prams_Luxembourg=(fr_LU 32905 'CEWE Photoservice' 8.1.3)
+_prams_Netherlands=(nl_NL 28035 'CEWE Fotoservice' 8.1.3)
+_prams_Poland=(pl_PL 29241 'CEWE Fotoswiat' 8.1.3 'CEWE Fotoświat')
+_prams_Slovakia=(sk_SK 31916 'CEWE fotosvet' 8.1.3)
+_prams_Slovenia=(sl_SI 17409 'CEWE Fotosvet' 8.1.3)
+_prams_Spain=(es_ES 29227 'Taller CEWE' 7.1.4)
+_prams_UK=(en_GB 12611 'CEWE Creator' 8.1.3)
 
 pkgver() {
 	[ -z "$1" ] && set -- '$HPS_VER'
@@ -58,7 +62,9 @@ if [ -z "$_SETUP_FILE" ]
 then
 	declare -n _prams=_prams_$_productVariant
 	# remove any accents and replace spaces and dots for setup file name
-	source="https://dls.photoprintit.com/download/Data/${_prams[1]}-${_prams[0]}/hps/setup_$(echo ${_prams[2]} | iconv -t ascii//TRANSLIT | sed 's/[ .]/_/g').tgz"
+	_setupName=setup_$(echo ${_prams[2]} | iconv -t ascii//TRANSLIT | sed 's/[ .]/_/g')
+	# versioned local name, so a cached setup file of an older version is not reused
+	source="${_setupName}-${_prams[3]}.tgz::https://dls.photoprintit.com/download/Data/${_prams[1]}-${_prams[0]}/hps/${_setupName}.tgz"
 else
 	mkdir -p src
 	bsdtar -xf "$_SETUP_FILE" -C src install.pl
@@ -92,13 +98,25 @@ conflicts=(${conflicts[@]/$pkgname/})
 pkgver=${_prams[3]}
 
 url="https://www.pixum.de/"
-license=("custom:eula")
-depends=('libx11' 'libjpeg-turbo' 'curl' 'wget' 'snappy' 'libxcrypt-compat')
-makedepends=('unzip' 'xdg-utils')
+license=('LicenseRef-EULA')
+# system libraries only; Qt, ffmpeg, libheif, exiv2, openssl etc. are bundled
+depends=('aom' 'dbus' 'expat' 'fontconfig' 'freetype2' 'glib2' 'hicolor-icon-theme' 'libdrm' 'libglvnd'
+         'libice' 'libsm' 'libx11' 'libxcomposite' 'libxdamage' 'libxext' 'libxfixes' 'libxkbcommon'
+         'libxkbcommon-x11' 'libxkbfile' 'libxrandr' 'libxtst' 'mesa' 'nspr' 'nss' 'perl' 'wayland'
+         'xcb-util-cursor' 'xcb-util-image' 'xcb-util-keysyms' 'xcb-util-renderutil' 'xcb-util-wm'
+         'wget' 'libxcrypt-compat')
+optdepends=('libcups: printing'
+            'gstreamer: video playback'
+            'gst-plugins-base-libs: video playback'
+            'gst-plugins-bad-libs: video playback')
+# install.pl extracts with 7z during package()
+makedepends=('7zip' 'xdg-utils')
 arch=('i686' 'x86_64')
 source=($source 'updater.pl')
-md5sums=('e07584af42a9ab4d6f3ea2ff6a536830'
-         '6dbb622ce7c602a6a42e808a05f1561a')
+sha256sums=('fbfaa8b2c7e310cc79fe700351bec8cae0495c86534ae64c2e090610bbe717fb'
+            'ca9e79b71977947020cd36b16eddc7a33a146a4372520865b44f15374d425686')
+# other variants and setup files are verified by check() only
+[ "$_productVariant" = "$_checksumVariant" -a -z "$_SETUP_FILE" ] || sha256sums[0]=SKIP
 install="$pkgname.install"
 
 _installDir=/usr/share/$pkgname
@@ -114,7 +132,10 @@ check() {
 	# md5sum of script body should match package version unless a setup file was provided:
 	local index=${pkgver%.*}
 	[ $index = 7.4 -a ${pkgver#$index.} -gt 2 ] && index=7.4a
-	[ "$mentionDownloadServer" == "$setRightDownloadServer" ] && [ "${_scriptTailMd5sums[$index]}" == $md5sum -o -n "$_SETUP_FILE" ]
+	[ "$mentionDownloadServer" == "$setRightDownloadServer" ] || return 1
+	[[ " ${_scriptTailMd5sums[$index]} " == *" $md5sum "* ]] && return 0
+	[ -n "$_SETUP_FILE" ] && echo "WARNING: install.pl body ($md5sum) is not known for $index; trusting setup file $_SETUP_FILE" >&2
+	[ -n "$_SETUP_FILE" ]
 }
 
 package() {
@@ -136,7 +157,7 @@ package() {
 
 	./install.pl $update $keepPackages --installDir="$_installDir" -v
 
-	install -m644 -b updater.pl $_installDir/updater.pl
+	install -m644 updater.pl $_installDir/updater.pl
 	sed -i "s/APPLICATION NAME/$_productRename/" $_installDir/updater.pl
 	rm $_installDir/uninstall.pl
 
