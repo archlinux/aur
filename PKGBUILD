@@ -10,14 +10,14 @@ depends=('hicolor-icon-theme' 'zenity')
 makedepends=('git' 'java-environment=25')
 conflicts=('cogfly-bin' 'cogfly-git')
 options=(!strip)
-source=("git+https://github.com/Nix-main/Cogfly.git#tag=${pkgver}"
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz"
         "fix-cogfly.desktop.diff")
-sha256sums=('78662871a75d250696bbaf4f1b595faf1cc163ae99150e326ae7317b9ecc8a93'
+sha256sums=('90992dcab0447fba064f61da02c11b6680ae0ed1f886ba2de2c6c6539c96c79a'
             'd0ac4308c59899dbfed91503bb138c832ccc10cdf1b2dd1745eb1676731125db')
 
 prepare() {
   cd "${srcdir}/Cogfly"
-  git apply ../fix-cogfly.desktop.diff
+  patch -Np1 -i ../fix-cogfly.desktop.diff
 }
 
 build() {
