@@ -1,6 +1,6 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 pkgname=proton-stream
-pkgver=2.8.1
+pkgver=2.9.0
 pkgrel=1
 pkgdesc="Unofficial media library for Proton Drive: browse and stream public links and your own Drive folders"
 arch=('x86_64')
@@ -18,7 +18,7 @@ provides=('pstr')
 conflicts=('proton-stream-bin' 'proton-stream-git')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$_repo/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3d49145061703c14efe90876a5de48ec90f6904a6d61570ed2096d5660f610c8')
+sha256sums=('7108fb9d5788a15c01c9c7b369b870f4dd3fa873bd236710fb440a38a08a9524')
 _srcname="proton-stream-$pkgver"
 
 prepare() {
@@ -29,6 +29,10 @@ prepare() {
 
 build() {
   cd "$_srcname"
+  # With libcrypto-awslc installed, aws-lc-sys links the system library, whose
+  # symbols lack the aws_lc_ prefix rustls calls, and the link fails. Build
+  # the bundled copy.
+  export AWS_LC_SYS_USE_SYSTEM=0
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   cargo build --frozen --release --bin proton-stream --bin pstr
