@@ -1,6 +1,6 @@
 # Maintainer: KafCoppelia <k740677208@gmail.com>
 pkgname=easycli-git
-pkgver=0.3.134
+pkgver=0.3.148
 pkgrel=1
 pkgdesc="A desktop GUI from CLIProxyAPI"
 arch=('x86_64')
@@ -10,13 +10,13 @@ depends=('bash' 'coreutils' 'glibc' 'libgcc' 'gtk3' 'glib2' 'gdk-pixbuf2' 'cairo
 conflicts=('easycli')
 provides=('easycli')
 options=('!debug')
-_commit=a3fc38f2bd0ef1a5132f698d18699a3135b5dd67
+_commit=d59bf1bc554dcc0201855f20c6bf1274b8ea99de
 source=("${url}/releases/download/v${pkgver}/EasyCLIProxyAPI-v${pkgver}-Linux-amd64.tar.gz"
         "EasyCLIProxyAPI-${pkgver}-LICENSE::https://raw.githubusercontent.com/router-for-me/EasyCLIProxyAPI/${_commit}/LICENSE"
         "EasyCLIProxyAPI-${pkgver}-icon.png::https://raw.githubusercontent.com/router-for-me/EasyCLIProxyAPI/${_commit}/src-tauri/icons/128x128.png"
         'easycli.sh'
         'EasyCLI.desktop')
-sha256sums=('168b7c08fbb6e01dc6b363d16def4c79520a4f7b638f578ffbba1a60cb6317d3'
+sha256sums=('08f509a322fb300400eb2612f1faee931978d8375130b5fd26dce5cc39c61295'
             '6bd5d3c4fb6a34c0b83e91acd53a52fb8fd1ae9e19ba55b23788ec1dc52dbac7'
             '978f2987b1098a662a0fb969a1710ae3577093f381833e85a96c853172565e9b'
             'eeae736e07d9e680f2f1bc5eebcc03dfd638d8a7836f17ab6e772cbc649c9571'
