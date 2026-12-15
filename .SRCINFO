@@ -1,6 +1,6 @@
 pkgbase = bawkterm-bin
 	pkgdesc = SSH, SFTP, Docker and Remote Desktop client with an encrypted vault
-	pkgver = 0.9.12
+	pkgver = 0.9.13
 	pkgrel = 1
 	url = https://github.com/juddisjudd/bawkterm
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = bawkterm-bin
 	conflicts = bawkterm
 	options = !strip
 	options = !debug
-	source = bawkterm-0.9.12.tar.gz::https://github.com/juddisjudd/bawkterm/releases/download/v0.9.12/bawkterm-0.9.12.tar.gz
-	sha256sums = 663b45c6ea6b6dd0d21224bad9516deb376117d28de46e3738a2d8130f758910
+	source = bawkterm-0.9.13.tar.gz::https://github.com/juddisjudd/bawkterm/releases/download/v0.9.13/bawkterm-0.9.13.tar.gz
+	sha256sums = 97ccbeaa2ff6e0355aafca3e96593795aa2ba8768baf09ebcde3dc8379516ac9
 
 pkgname = bawkterm-bin
