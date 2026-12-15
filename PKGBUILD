@@ -2,7 +2,7 @@
 # Maintainer: Bipin Kumar <kbipinkumar@pm.me>
 
 pkgname=amrfinderplus
-pkgver=4.2.7
+pkgver=4.2.22
 pkgrel=1
 _tag=amrfinder_v${pkgver}
 pkgdesc="Identify Antimicrobial resistance genes in assembled bacterial nucleotide and protein sequence. https://doi.org/10.1038/s41598-021-91456-0"
@@ -20,7 +20,7 @@ depends=(
         )
 makedepends=('git')
 source=(amrfinderplus::git+https://github.com/ncbi/amr.git#tag=${_tag})
-sha256sums=('dca52a9fa8bd5289e8b9111e1c8525fbdd2c001441f88702d17ed42a0386c279')
+sha256sums=('31d2d289c8e7b51be265b0ac89f0da3a78343a06148b4f0c30becb6df6f5c1c4')
 
 prepare() {
   cd ${pkgname}
