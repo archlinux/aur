@@ -1,6 +1,6 @@
 # Maintainer: Paul Klein <paulddq@gmail.com>
 pkgname=plasmashot
-pkgver=0.8.1
+pkgver=0.8.2
 pkgrel=1
 pkgdesc='Capture and record windows, regions and displays on Plasma Wayland with HDR screenshot export'
 arch=('x86_64')
@@ -28,7 +28,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "libheif-$_heif.tar.gz::https://codeload.github.com/strukturag/libheif/tar.gz/$_heif"
         "opencv-$_opencv.tar.gz::https://codeload.github.com/opencv/opencv/tar.gz/refs/tags/$_opencv")
 noextract=("libheif-$_heif.tar.gz")
-sha256sums=('c5551f288138c02aee2b3529afdc5e9fc2752f201915a99c4d70139414b215e6'
+sha256sums=('5c5bc5b645fe91d1345b7c6fd12c8281f5308f84d96c4f1614821a1754f68f91'
             '5a7b6347a4a32c6936b81392cd6394250649380202f86c8214042aa645cc385c'
             'b497316d557b8a5683066b446dc0df500a6d19da36ecf03753f40f22ac4c05d3'
             '638c1dae7e37e45afea21aa217dc667ad7cf57acc66cdf652c074f1e0e5ad6d2')
