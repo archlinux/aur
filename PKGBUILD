@@ -1,3 +1,6 @@
+# Maintainer: atvknox <atvknox at gmail dot com>
+# Contributor: BIGBEASTISHANK <ishank at bigbeastishank dot com>
+
 pkgname=bixsync-bin
 pkgver=2.32.0
 pkgrel=2
