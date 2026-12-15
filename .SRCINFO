@@ -1,6 +1,6 @@
 pkgbase = kubectl-ate
 	pkgdesc = kubectl plugin for Agent Substrate, the Kubernetes platform for running AI agents
-	pkgver = 1.0.1
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/agent-substrate/substrate
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = kubectl-ate
 	makedepends = go
 	depends = glibc
 	optdepends = kubectl: run it as `kubectl ate`
-	source = substrate-1.0.1.tar.gz::https://github.com/agent-substrate/substrate/archive/refs/tags/v1.0.1.tar.gz
-	sha256sums = a5ac0caa5e2bde5a0f8acd478db1b07a1b8f4942f594d570186dc0a5cd84cddb
+	source = substrate-1.1.0.tar.gz::https://github.com/agent-substrate/substrate/archive/refs/tags/v1.1.0.tar.gz
+	sha256sums = 3d07bf1f0aa4fb290ab1fcaa74b302f72c11cfb68d42f43892b3986f3f2384ff
 
 pkgname = kubectl-ate

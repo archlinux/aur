@@ -2,7 +2,7 @@
 # Keywords: substrate agent-substrate kubernetes ai-agents
 
 pkgname=kubectl-ate
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='kubectl plugin for Agent Substrate, the Kubernetes platform for running AI agents'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('glibc')
 makedepends=('git' 'go')
 optdepends=('kubectl: run it as `kubectl ate`')
 source=("substrate-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a5ac0caa5e2bde5a0f8acd478db1b07a1b8f4942f594d570186dc0a5cd84cddb')
+sha256sums=('3d07bf1f0aa4fb290ab1fcaa74b302f72c11cfb68d42f43892b3986f3f2384ff')
 
 build() {
     # internal/version drops a stamped Version unless Commit is stamped too. The tag's
