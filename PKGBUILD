@@ -1,5 +1,5 @@
 pkgname=spicetify-bin
-pkgver=2.46.4
+pkgver=2.46.7
 pkgrel=1
 pkgdesc='Command-line tool to customize the official Spotify client'
 arch=('x86_64')
@@ -12,7 +12,7 @@ source=(
   "https://github.com/spicetify/cli/releases/download/v${pkgver}/spicetify-${pkgver}-linux-amd64.tar.gz"
 )
 noextract=("spicetify-${pkgver}-linux-amd64.tar.gz")
-sha256sums=('61216076ef40eb46e57716b2f68ae9e5281e1c440e67ae34013facdb25300cfd')
+sha256sums=('be73b8c82c445f0d5425ef6044d5d46330fb7a3413d81031225c71bba55bb3e2')
 
 package() {
   install -dm755 "${pkgdir}/opt/spicetify"
