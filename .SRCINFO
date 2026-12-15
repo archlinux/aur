@@ -1,6 +1,6 @@
 pkgbase = cranky
 	pkgdesc = A minimalist, performant, and modular bar for Hyprland
-	pkgver = 0.15.0
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://github.com/jaoppb/cranky
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = cranky
 	depends = dbus
 	optdepends = uwsm: for systemd session management
 	options = !lto
-	source = cranky-0.15.0.tar.gz::https://github.com/jaoppb/cranky/archive/v0.15.0.tar.gz
-	sha256sums = 7d60b3891350a77dfa5aeef8181d259a00dcf9a72d03f5a9a5b173609c06be57
+	source = cranky-0.16.0.tar.gz::https://github.com/jaoppb/cranky/archive/v0.16.0.tar.gz
+	sha256sums = 1ac3a5ad8b1b20ceda45a685eb7ec0dd9324377a7a7b1434cac2b5e932eaf03e
 
 pkgname = cranky

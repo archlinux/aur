@@ -1,6 +1,6 @@
 # Maintainer: jaoppb <joaopedroperes06@gmail.com>
 pkgname=cranky
-pkgver=0.15.0
+pkgver=0.16.0
 pkgrel=1
 pkgdesc="A minimalist, performant, and modular bar for Hyprland"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ checkdepends=('ttf-dejavu')
 # the Rust linker cannot read: the link fails on every lua_* symbol.
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('7d60b3891350a77dfa5aeef8181d259a00dcf9a72d03f5a9a5b173609c06be57')
+sha256sums=('1ac3a5ad8b1b20ceda45a685eb7ec0dd9324377a7a7b1434cac2b5e932eaf03e')
 
 prepare() {
 	cd "${srcdir}/${pkgname}-${pkgver}"
@@ -29,7 +29,7 @@ build() {
 	export CARGO_HOME="${srcdir}/cargo-home"
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
-	# A package build may use a newer Rust than rust-toolchain.toml pins; the
+	# A package build may use a newer Rust than the one flake.lock pins; the
 	# lints Cargo.toml denies must not fail it.
 	export RUSTFLAGS="${RUSTFLAGS:-} --cap-lints warn"
 	# makepkg strips, and splits cranky-debug when makepkg.conf asks for it;
@@ -45,7 +45,7 @@ check() {
 	export CARGO_TARGET_DIR=target
 	export RUSTFLAGS="${RUSTFLAGS:-} --cap-lints warn"
 	# Unit tests only: the integration tests need dbus-daemon, a headless sway
-	# and grim, and tests/architecture.rs is a gate for the repository.
+	# and grim, and crates/app/tests/architecture.rs is a gate for the repository.
 	cargo test --frozen --workspace --lib --bins
 }
 
