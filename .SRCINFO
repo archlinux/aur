@@ -1,22 +1,25 @@
 pkgbase = hc-tui-bin
 	pkgdesc = Terminal UI for herdr-core (hc): sidebar with live agent status, tabs, splits, local or over SSH (unofficial)
-	pkgver = 0.1.32
+	pkgver = 0.1.35
 	pkgrel = 1
 	url = https://github.com/followcat/hc-tui
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
-	optdepends = herdr-core: local herdr-core (hc) backend, auto-started by hc-tui (not needed for --remote SSH mode)
-	provides = hc-tui=0.1.32
+	optdepends = herdr-core: local/remote terminal runtime backend (hc)
+	optdepends = openssh: attach to remote herdr-core sessions over SSH
+	provides = hc-tui
 	conflicts = hc-tui
+	conflicts = hc-tui-git
+	options = !strip
 	options = !debug
-	source = LICENSE-0.1.32::https://raw.githubusercontent.com/followcat/hc-tui/v0.1.32/LICENSE
-	source = NOTICE-0.1.32::https://raw.githubusercontent.com/followcat/hc-tui/v0.1.32/NOTICE
+	source = LICENSE-0.1.35::https://raw.githubusercontent.com/followcat/hc-tui/v0.1.35/LICENSE
+	source = NOTICE-0.1.35::https://raw.githubusercontent.com/followcat/hc-tui/v0.1.35/NOTICE
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 	sha256sums = 4badbab5f95176783601d5f44a05b9a2c36e9cefd6d3b252c9591d38b0b230cb
-	source_x86_64 = hc-tui-0.1.32-x86_64.tar.gz::https://github.com/followcat/hc-tui/releases/download/v0.1.32/hc-tui-0.1.32-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 205d708b3a0805f22cd1c9298f2e1274ba7d2be4b4f55eaff5c02641cb9f8bf5
-	source_aarch64 = hc-tui-0.1.32-aarch64.tar.gz::https://github.com/followcat/hc-tui/releases/download/v0.1.32/hc-tui-0.1.32-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = d829018fb0ecb37a66ac8b168a7df1ba882e2108b037ccb0637a9a9c148e0cd9
+	source_x86_64 = hc-tui-0.1.35-x86_64.tar.gz::https://github.com/followcat/hc-tui/releases/download/v0.1.35/hc-tui-0.1.35-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 882a40045a6965b2235fd7b95ffa3f0854ed845b007dc073f75df93396838030
+	source_aarch64 = hc-tui-0.1.35-aarch64.tar.gz::https://github.com/followcat/hc-tui/releases/download/v0.1.35/hc-tui-0.1.35-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = dcab75bf3e867a86cd1f4614b9d1ab7ebb963898538173b2015976ecb58a5901
 
 pkgname = hc-tui-bin
