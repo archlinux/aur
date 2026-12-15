@@ -2,7 +2,7 @@
 
 _pkgname=wallcycle
 pkgname="${_pkgname}-git"
-pkgver=0.9.0.r75.g2362c4d
+pkgver=1.0.0.r78.g745bdf9
 pkgrel=1
 pkgdesc="Wallpaper slideshow with real-time clock overlay, GLSL shaders, and screensaver"
 arch=('x86_64' 'aarch64')
@@ -52,8 +52,9 @@ build() {
   lazbuild --pcp="$lazcfg" --lazarusdir=/usr/lib/lazarus --widgetset=qt6 \
     "$srcdir/luipack/uniqueinstance/uniqueinstance_package.lpk"
 
-  # 2. Build WallCycle with Qt6 widgetset in Release mode
+  # 2. Inject git pkgver into version.inc and build WallCycle (Qt6 Release)
   cd "$srcdir/$_pkgname"
+  printf "APP_VERSION = '%s';\nAPP_BUILD_CHANNEL = 'aur-git';\n" "$pkgver" > version.inc
   lazbuild --pcp="$lazcfg" --lazarusdir=/usr/lib/lazarus --widgetset=qt6 \
     --build-mode=Release -B WallCycle.lpi
 }
@@ -67,6 +68,9 @@ package() {
   install -Dm644 "linux-screensaver/wallcycle.xml" "$pkgdir/usr/share/xscreensaver/config/wallcycle.xml"
   install -Dm644 "wallcycle.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/wallcycle.png"
   install -Dm644 "README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -dm755 "$pkgdir/usr/share/wallcycle"
+  printf '%s\naur-git\n' "$pkgver" > "$pkgdir/usr/share/wallcycle/VERSION"
+  chmod 644 "$pkgdir/usr/share/wallcycle/VERSION"
   if [[ -f "LICENSE" ]]; then
     install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   fi
