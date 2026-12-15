@@ -1,7 +1,7 @@
 # Maintainer: Christian Kühn (damachin3 at proton dot me)
 _pkgbase=coolerdash
 pkgname=${_pkgbase}-git
-pkgver=4.0.0.r0.g9357eab
+pkgver=4.0.1.r0.g68a2252
 pkgrel=1
 provides=('coolerdash')
 replaces=('coolerdash')
@@ -14,7 +14,7 @@ depends=('cairo' 'coolercontrold' 'curl' 'fontconfig' 'gdk-pixbuf2' 'glibc' 'hid
 makedepends=('git')
 backup=('var/lib/coolercontrol/plugins/coolerdash/config.json')
 install=coolerdash.install
-_commit=9357eabc0d7cbe936f260ad471b2d07de63a52ca
+_commit=68a2252bf7f3cac18af936c765a6beab74d66d47
 source=("${_pkgbase}::git+https://github.com/damachine/${_pkgbase}.git#commit=${_commit}")
 sha256sums=('SKIP') # SKIP for git repo source builds
 

@@ -1,6 +1,6 @@
 pkgbase = coolerdash-git
 	pkgdesc = Plug-in for CoolerControl that extends the LCD functionality with additional features
-	pkgver = 4.0.0.r0.g9357eab
+	pkgver = 4.0.1.r0.g68a2252
 	pkgrel = 1
 	url = https://github.com/damachine/coolerdash
 	install = coolerdash.install
@@ -21,7 +21,7 @@ pkgbase = coolerdash-git
 	conflicts = coolerdash
 	replaces = coolerdash
 	backup = var/lib/coolercontrol/plugins/coolerdash/config.json
-	source = coolerdash::git+https://github.com/damachine/coolerdash.git#commit=9357eabc0d7cbe936f260ad471b2d07de63a52ca
+	source = coolerdash::git+https://github.com/damachine/coolerdash.git#commit=68a2252bf7f3cac18af936c765a6beab74d66d47
 	sha256sums = SKIP
 
 pkgname = coolerdash-git
