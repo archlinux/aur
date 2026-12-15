@@ -2,7 +2,7 @@
 
 pkgname=elecwhat-bin
 _pkgname=elecwhat
-pkgver=1.16.2
+pkgver=1.16.4
 pkgrel=1
 pkgdesc="Simple desktop Whatsapp client"
 arch=('x86_64')
@@ -16,7 +16,7 @@ source=(
   "https://github.com/piec/elecwhat/releases/download/v${pkgver}/elecwhat-${pkgver}.pacman"
 )
 sha256sums=('ebe1f501f57cc6567de2f41a52c92545cc9b2695efda3dbcb7502959adba58e5'
-            '771e110e09564b06d1a62d9c5238371a2a4bc1115fcbbb0d5db6f15d73fc9232')
+            'bd7cddbd0142c3c63b97ba6d85469b794d545da63faa6e190a9e1fae76dceb01')
 
 package() {
   cd "$srcdir"
