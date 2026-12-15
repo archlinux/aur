@@ -1,0 +1,21 @@
+pkgbase = mirava-cli-bin
+	pkgdesc = Check status, package availability and speed of Iranian package mirrors, and set them for pacman, apt, npm, PyPI and more
+	pkgver = 0.3.3
+	pkgrel = 1
+	url = https://github.com/MiravaOrg/mirava-cli
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = mirava-cli
+	provides = mirava
+	conflicts = mirava-cli
+	conflicts = mirava
+	options = !debug
+	source = mirava-cli-bin-0.3.3-LICENSE::https://raw.githubusercontent.com/MiravaOrg/mirava-cli/v0.3.3/LICENSE
+	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+	source_x86_64 = mirava-cli-bin-0.3.3-x86_64.tar.gz::https://github.com/MiravaOrg/mirava-cli/releases/download/v0.3.3/mirava-linux-amd64.tar.gz
+	sha256sums_x86_64 = ce16a2861bec2cb8a19a2adf20fe13a740efe37bff11d9ff1d69146de772144d
+	source_aarch64 = mirava-cli-bin-0.3.3-aarch64.tar.gz::https://github.com/MiravaOrg/mirava-cli/releases/download/v0.3.3/mirava-linux-arm64.tar.gz
+	sha256sums_aarch64 = 63535591aff096e3144bbb984eb940de0a3fa3dc62d5a364546d5339867b2089
+
+pkgname = mirava-cli-bin
