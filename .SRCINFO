@@ -1,0 +1,23 @@
+pkgbase = ming-cli-bin
+	pkgdesc = Command-line client and daemon for MingHub
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/ca-x/minghub
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	depends = gcc-libs
+	depends = glibc
+	provides = ming-cli
+	conflicts = ming-cli
+	conflicts = ming-cli-git
+	options = !strip
+	options = !debug
+	source = LICENSE-0.1.0::https://raw.githubusercontent.com/ca-x/minghub/ming-v0.1.0/LICENSE
+	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+	source_x86_64 = ming-cli-bin-0.1.0-x86_64.tar.gz::https://github.com/ca-x/minghub/releases/download/ming-v0.1.0/ming-cli-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 5b5265979a3f9187d94907feecd0567fc6b99b5d1b14febdffafed67e3141a0a
+	source_aarch64 = ming-cli-bin-0.1.0-aarch64.tar.gz::https://github.com/ca-x/minghub/releases/download/ming-v0.1.0/ming-cli-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 05f7a5c24462ecf4322fa757ab7d521a6b5eda0107883224e7e0f41e8e8b2994
+
+pkgname = ming-cli-bin
