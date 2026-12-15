@@ -5,7 +5,7 @@
 
 pkgname=yogurt-appimage
 _pkgname=yogurt
-pkgver=0.3.119
+pkgver=0.3.120
 pkgrel=1
 pkgdesc='Private AI meeting notes that stay on your computer (AppImage)'
 arch=(x86_64)
@@ -30,7 +30,7 @@ source=(
   "LICENSE-$pkgver::https://raw.githubusercontent.com/FrigadeHQ/yogurt/v$pkgver/LICENSE"
 )
 noextract=("$_appimage")
-sha256sums=('cf2a33a5415ea134dd93f96e6a70ada081625c29f77a3383a7232d3e6f08d54f'
+sha256sums=('1be43b0125c4ee8a563ac0d180bf8d828d8707a1334675da81e48ca9751e0c59'
             '5c7f0de8bbe8ee8a29540939bfdd83adf000e8c2817587d618c9637347dd34ec')
 
 prepare() {
