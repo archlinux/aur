@@ -1,7 +1,7 @@
 pkgbase = strata-terminal-bin
 	pkgdesc = Strata Terminal: run big AI models locally with an OpenAI/Anthropic-compatible API (prebuilt)
-	pkgver = 0.1.80
-	pkgrel = 2
+	pkgver = 0.1.82
+	pkgrel = 1
 	url = https://github.com/Niko1221/Strata
 	arch = x86_64
 	license = MIT
@@ -13,12 +13,12 @@ pkgbase = strata-terminal-bin
 	conflicts = strata-engine
 	conflicts = strata-bin
 	conflicts = strata-rocm
-	noextract = strata-terminal-0.1.80-linux-x86_64.tar.gz
+	noextract = strata-terminal-0.1.82-linux-x86_64.tar.gz
 	options = !strip
 	options = !debug
 	source = LICENSE
-	source = strata-terminal-0.1.80-linux-x86_64.tar.gz::https://github.com/Niko1221/Strata/releases/download/v0.2.31/strata-control-0.1.80-linux-x86_64.tar.gz
+	source = strata-terminal-0.1.82-linux-x86_64.tar.gz::https://github.com/Niko1221/Strata/releases/download/v0.2.32/strata-control-0.1.82-linux-x86_64.tar.gz
 	sha256sums = 949b9b0aada7476006469e58ee4ffb0e0f68c2d9137e90a356757b61a09d37f0
-	sha256sums = e160ee6ae39d7129d6b1133fb38b2d298b609969a62ba7cd41ef3f4b9dfe4cf9
+	sha256sums = 3a10b3950841a2cee7ac68306800225d0998bb2e80418929f0db58f047f2b3fa
 
 pkgname = strata-terminal-bin
