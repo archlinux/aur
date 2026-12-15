@@ -1,0 +1,23 @@
+pkgbase = donacord-installer
+	pkgdesc = Installer script for donacord - The most feature rich Discord/Fluxer/Spacebar TUI client.
+	pkgver = 1.6.1
+	pkgrel = 1
+	url = https://github.com/sparklost/donacord
+	arch = any
+	license = LicenseRef-SparkLost
+	depends = curl
+	depends = bash
+	optdepends = xclip: clipboard support on X11
+	optdepends = wl-clipboard: clipboard support on Wayland
+	optdepends = aspell: spellchecking
+	optdepends = yt-dlp: youtube support
+	optdepends = mpv: youtube in native player
+	optdepends = imagemagick: make notification images round
+	optdepends = gtk3: for donacord-gui
+	optdepends = libgirepository: required if building donacord-gui
+	provides = donacord-installer
+	conflicts = donacord-installer
+	source = install.sh::https://raw.githubusercontent.com/sparklost/donacord/main/tools/install.sh
+	sha256sums = SKIP
+
+pkgname = donacord-installer
