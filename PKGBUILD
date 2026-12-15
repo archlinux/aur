@@ -2,8 +2,8 @@
 
 _pkgname="dolphin-memory-engine"
 pkgname="${_pkgname}-bin"
-pkgver=2026.12.10
-pkgrel=2
+pkgver=2026.12.15
+pkgrel=1
 pkgdesc="A RAM search made specifically to search, monitor, and edit the Dolphin emulator's emulated memory"
 arch=(
   'aarch64'
@@ -41,8 +41,8 @@ source_x86_64=(
 sha256sums=('24cef39d9bd752569dd3853c0726c71a098ef1299be63a21394cac74f27d66b8'
             'fee57fde0ab80752e896f3ed8d0b9cba2bc7008038c8c2437df5412cfdbffd7f'
             '903f6631bc8d18a5184ba465b7f6fa2a79cf2317bdb5992050d8bb2002636e14')
-sha256sums_aarch64=('484a5dd55ad223ae9ce4a62a7160f581b75b24961c58783b4b53aa022da50078')
-sha256sums_x86_64=('a0b08c16221e4dec206a72e3ace1aea2ead7267052002a411273a5671b44ca1e')
+sha256sums_aarch64=('69bd29178cfd83a4890d048c65a534635693e2d6290c727428d584ace5b22d02')
+sha256sums_x86_64=('85c3cd80ef7f457fac5a52dc455b0c5d901feb25d9bfce739c3eb3a25d627596')
 
 prepare() {
   cd "${srcdir}"
