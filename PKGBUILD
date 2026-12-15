@@ -2,8 +2,8 @@
 # Maintainer: Tyr Heimdal <tyr.heimdal@warning.no>
 
 pkgname=jeveassets
-pkgver=8.2.3
-pkgrel=3
+pkgver=8.2.4
+pkgrel=1
 pkgdesc="Out-of-game asset manager for Eve-Online, written in Java"
 arch=('any')
 url="http://eve.nikr.net/jeveasset"
@@ -22,14 +22,14 @@ source=(
   "${pkgname}.sh"
 )
 
-sha256sums=('b4b57715032e9560b926cdec86c9457d803d9db4975ccc1935a5309b28b0a935'
-  '1552505860d16df529bcf4bd48b44065e59ecea2b679a577c43dfda196f98a2c'
-  '0203673802ba5102e8acae19c463ab1cd79663653cce38431362367d220f951e'
-  '99dd564f33ea7e7a71980b829125207a53a18c2c31f5907d1e8842b64217d69b'
-  '23ff2740653dddaafc0a40dcdadfa667a55d28389088dda8bc6eca1c66298150'
-  '392c10b8b5c9f467eaf915542d5c0737d25ee44d0f14e14ca1099839fdc09daa'
-  'c488589609bff3e2d60f191fb3bc149b19f31c6b3c25400a87639faf35126878'
-  'eb94c90e9da414f351e027f4ddaae12ab563f5babbf0dfdbf9c13c7aa583c354')
+sha256sums=('7e6af0afb92eb4c0a24d81a7e5ac33ea73428ee60969f23e1287ff4bbc2139a8'
+            'df6a296da817b0868109ca2eb64dd3d4dfd144af3402c41c51eaba5af62c6090'
+            '0203673802ba5102e8acae19c463ab1cd79663653cce38431362367d220f951e'
+            '99dd564f33ea7e7a71980b829125207a53a18c2c31f5907d1e8842b64217d69b'
+            '23ff2740653dddaafc0a40dcdadfa667a55d28389088dda8bc6eca1c66298150'
+            '392c10b8b5c9f467eaf915542d5c0737d25ee44d0f14e14ca1099839fdc09daa'
+            'c488589609bff3e2d60f191fb3bc149b19f31c6b3c25400a87639faf35126878'
+            'eb94c90e9da414f351e027f4ddaae12ab563f5babbf0dfdbf9c13c7aa583c354')
 
 package() {
 
