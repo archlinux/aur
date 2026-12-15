@@ -7,7 +7,7 @@
 # Lever never intercept execution.
 
 pkgname=synara
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="Minimal desktop GUI for coding agents (Codex, Claude, Cursor, and more)"
 arch=('x86_64')
@@ -22,7 +22,7 @@ source=(
   "LICENSE::https://raw.githubusercontent.com/Emanuele-web04/synara/v${pkgver}/LICENSE"
 )
 sha256sums=(
-  'd8aafca2a45f26a88573af3df5bc2640534a27db1df8da957b5fb2c92873d263'
+  '8ef542c012bae88c2926b7f1ad2381f4c67d86dff936450400884056d599cd94'
   'd89fa8f91daac926ee4d51a1ff5bb9d96d19059ca1a0e01147c786ea157f5b5b'
   '305724dd050ca7ded99c662de813d755bc4ec3887c4543a37159c6662ca36d1b'
 )
