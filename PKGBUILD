@@ -1,7 +1,7 @@
 # Maintainer: Damon Blais <damon.blais@gmail.com>
 
 pkgname=heft
-pkgver=0.14.0
+pkgver=0.14.1
 pkgrel=1
 pkgdesc="Read-only Linux TUI for application-weight process accounting"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ options=('!strip' '!debug')
 depends=('gcc-libs' 'glibc')
 makedepends=('cargo' 'git')
 source=("$pkgname::git+$url.git#tag=v$pkgver")
-sha256sums=('bdc5e882d7db68e09d417034f4ebe32b85747bf2f44d19a6bad45923c5f960bb')
+sha256sums=('a933bc94245305cf7aaa30de597cbcb143fbd1cac3a3aa82f1046bcff5a6660e')
 
 prepare() {
   cd "$pkgname"
