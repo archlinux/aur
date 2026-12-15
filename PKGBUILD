@@ -1,7 +1,7 @@
 # Maintainer: Benjamin Abendroth <braph93@gmx.de>
 
 pkgname=nbfc-qt
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Graphical User Interface (GUI) for NBFC-Linux (Qt-based)"
 arch=('any')
@@ -10,7 +10,7 @@ makedepends=('python3')
 depends=('nbfc-linux>=0.4.0' 'python-pyqt6' 'polkit')
 license=('GPL-3.0-only')
 source=("https://github.com/nbfc-linux/${pkgname}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('7f9f9fd9575abfa8cb520633acb838864f778eb5e25bffe4a375dcaa3d70ec5b')
+sha256sums=('eda189d531bc6eda3d80412344e29882044262dc6678ffc8bc5a248df916d7c1')
 
 build() {
 	cd "${srcdir}/${pkgname}-${pkgver}"
