@@ -4,7 +4,7 @@ _appauthor="tox-dev"
 _appname="python-sbom"
 
 pkgname=${_appname}
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="SBOMs for Python distributions: write PEP 770 CycloneDX SBOMs into wheels"
 
@@ -19,11 +19,11 @@ _url_github="https://github.com/${_appauthor}/${_appname}"
 url="${_url_github}"
 
 makedepends=('python-setuptools' 'python-wheel' 'python-build' 'python-installer' 'python-uv-build' 'python-hatchling' 'python-hatch-fancy-pypi-readme' 'python-hatch-vcs' 'python-zipremove')
-depends=('python' 'python-packaging' 'python-packageurl' 'python-setuptools' 'python-installer' 'python-pdm' 'python-pdm-backend' 'python-hatchling' 'python-zipremove' 'python-license-expression')
+depends=('python' 'python-packaging' 'python-packageurl-python' 'python-setuptools' 'python-installer' 'python-pdm' 'python-pdm-backend' 'python-hatchling' 'python-zipremove' 'python-license-expression')
 
 source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 # source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/refs/tags/v${_pypi_version}.tar.gz")
-sha256sums=('fc7b2c46fa40f52e587ac59cada775e83dcac231fafa90b7a71c3554527ddfb6')
+sha256sums=('421c17401046b3eeafb5b46cdac1ff3b5d56664ea63fb2b0155977fe11c54898')
 
 
 build() {

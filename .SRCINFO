@@ -1,6 +1,6 @@
 pkgbase = python-sbom
 	pkgdesc = SBOMs for Python distributions: write PEP 770 CycloneDX SBOMs into wheels
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/tox-dev/python-sbom
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = python-sbom
 	makedepends = python-zipremove
 	depends = python
 	depends = python-packaging
-	depends = python-packageurl
+	depends = python-packageurl-python
 	depends = python-setuptools
 	depends = python-installer
 	depends = python-pdm
@@ -24,7 +24,7 @@ pkgbase = python-sbom
 	depends = python-hatchling
 	depends = python-zipremove
 	depends = python-license-expression
-	source = https://files.pythonhosted.org/packages/source/p/python_sbom/python_sbom-0.5.0.tar.gz
-	sha256sums = fc7b2c46fa40f52e587ac59cada775e83dcac231fafa90b7a71c3554527ddfb6
+	source = https://files.pythonhosted.org/packages/source/p/python_sbom/python_sbom-0.6.0.tar.gz
+	sha256sums = 421c17401046b3eeafb5b46cdac1ff3b5d56664ea63fb2b0155977fe11c54898
 
 pkgname = python-sbom
