@@ -58,6 +58,7 @@ check() {
     python - "${checkroot}/usr/bin/gflow" "${pkgver}" <<'PY' || exit 1
 import asyncio
 import importlib
+import json
 import os
 import pkgutil
 import subprocess
@@ -95,11 +96,18 @@ if version.returncode != 0:
 if PKGVER not in version.stdout:
     raise SystemExit(f"error: reported version is not pkgver: {version.stdout.strip()}")
 
-models = subprocess.run([GFLOW, "models"], capture_output=True, text=True, timeout=120)
+# JSON, not the table: the table wraps model names at narrow terminal widths.
+models = subprocess.run([GFLOW, "models", "--json"], capture_output=True, text=True, timeout=120)
 if models.returncode != 0:
     raise SystemExit(f"error: gflow models failed: {models.stderr[-400:]}")
+labels = [
+    model.get("label", "")
+    for group in json.loads(models.stdout).values()
+    if isinstance(group, dict)
+    for model in group.get("models", [])
+]
 for expected in ("Nano Banana 2.1", "Nano Banana Pro", "Nano Banana 2 Lite"):
-    if expected not in models.stdout:
+    if not any(label.startswith(expected) for label in labels):
         raise SystemExit(f"error: image model missing from catalog: {expected}")
 
 from mcp import ClientSession, StdioServerParameters
