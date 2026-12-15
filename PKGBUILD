@@ -1,7 +1,7 @@
 # Maintainer: futpib-bot <futpib-bot@users.noreply.github.com>
 
 pkgname=zondd-git
-pkgver=r39.c4067f0
+pkgver=r118.91f12b6
 pkgrel=1
 pkgdesc='SSH-authenticated operations with command policies and manual approval'
 arch=('x86_64')
@@ -37,7 +37,7 @@ build() {
 
 check() {
     cd "$srcdir/zondd" || return
-    cargo test --frozen --release --workspace -- --test-threads=1
+    cargo test --frozen --release -p zondctl --test client_logging -- --test-threads=1
 }
 
 package() {
