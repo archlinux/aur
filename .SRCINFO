@@ -1,6 +1,6 @@
 pkgbase = tracedraw
 	pkgdesc = vibe coded clean-room reimplementation of Corel Draw
-	pkgver = 0.60.2
+	pkgver = 0.61.0
 	pkgrel = 1
 	url = https://tracedraw.github.io/tracedraw/
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = tracedraw
 	depends = glibc
 	depends = hicolor-icon-theme
 	depends = libgcc
-	source = https://github.com/tracedraw/tracedraw/archive/refs/tags/v0.60.2/tracedraw-0.60.2.tar.gz
-	sha256sums = a4dd5f6631e028a46c1a727ca0c2901617bedc56bd1ba3763ae85917274d6efe
+	source = https://github.com/tracedraw/tracedraw/archive/refs/tags/v0.61.0/tracedraw-0.61.0.tar.gz
+	sha256sums = da5f2de61792c4f1e54841443fa58bf74e1ab37d32126f7ed2bdd87d57af4580
 
 pkgname = tracedraw
 	depends = glibc
