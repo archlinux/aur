@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=vfox-bin
 pkgver=1.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc="A cross-platform and extendable version manager with support for Java, Node.js, Golang, Python, Flutter, .NET & more."
 arch=(
 	'aarch64'
@@ -31,5 +31,5 @@ sha256sums_x86_64=('66f4472e03728fc279c454b640383fd08d20eec751c51cdeabcf9535eab4
 package() {
 	install -Dm755 "${srcdir}/usr/bin/${pkgname%-bin}" -t "${pkgdir}/usr/bin"
 	install -Dm644 "${srcdir}/usr/share/bash-completion/completions/${pkgname%-bin}" -t "${pkgdir}/usr/share/bash-completion/completions"
-	[ -f "/usr/bin/zsh" ] && install -Dm644 "${srcdir}/usr/share/zsh/site-functions/_${pkgname%-bin}" -t "${pkgdir}/usr/share/zsh/site-functions"
+	[ -f "/usr/bin/zsh" ] && install -Dm644 "${srcdir}/usr/share/zsh/site-functions/_${pkgname%-bin}" -t "${pkgdir}/usr/share/zsh/site-functions" || true
 }
