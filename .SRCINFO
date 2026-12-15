@@ -1,0 +1,15 @@
+pkgbase = jb-vmoptions-helper
+	pkgdesc = TUI and CLI for managing JetBrains IDE .vmoptions files
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/milkyicedtea/jb-vmoptions-helper
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	makedepends = rust
+	depends = glibc
+	source = jb-vmoptions-helper-0.1.0.tar.gz::https://github.com/milkyicedtea/jb-vmoptions-helper/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 2f6f808afb55583abaf56ab4205a1e3eed8dfe14d9a030d0e151ed0b0a2a7748
+
+pkgname = jb-vmoptions-helper
