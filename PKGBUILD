@@ -3,8 +3,8 @@
 # Contributor: Christoph Drexler <chrdr at gmx dot at>
 # Contributor: me at oguzkaganeren dot com dot tr
 pkgname=grisbi
-pkgver=3.92.1
-_pkgver=upstream_version_3_92_1
+pkgver=3.92.2
+_pkgver=upstream_version_3_92_2
 pkgrel=1
 pkgdesc="Shared files for the finance management program Grisbi."
 arch=('x86_64')
@@ -15,7 +15,7 @@ makedepends=('imagemagick' 'libgsf' 'meson')
 conflicts=('grisbi-git')
 options=(!libtool !debug)
 source=(https://github.com/grisbi/grisbi/archive/refs/tags/$_pkgver.tar.gz)
-sha256sums=('1e921d09e827ecac99e1ac92dbb4e98a6b28a428a8ec64b6f8808bd8f72d7a16')
+sha256sums=('d81e53534da00733e63e7d75880d9478807dc2a792750bff27b2544ccd15d72b')
 
 prepare() {
 	cd "${srcdir}/grisbi-${_pkgver}"
