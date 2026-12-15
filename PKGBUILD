@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=cedilla
-pkgver=0.1.15
+pkgver=0.1.16
 pkgrel=1
 pkgdesc="A markdown text editor for the COSMIC™ desktop"
 arch=('x86_64' 'aarch64')
@@ -20,7 +20,7 @@ checkdepends=(
   'desktop-file-utils'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('605878b2e8c2c8dabe0ef82b03ec197a0d339aa4fc7bf5e315d173f2b4c7d183')
+sha256sums=('cf09376f9f5b3c077d11f1981ea8e9a59f7025196c6f9484b3a0ddcbeb486c93')
 
 prepare() {
   cd "$pkgname-$pkgver"
