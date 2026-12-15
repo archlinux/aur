@@ -5,7 +5,7 @@ _pkgname=kata
 pkgname=${_pkgname}-bin
 pkgdesc="Local-first issue tracking for AI-assisted software work, with an agent-friendly CLI and human-facing TUI."
 
-pkgver=0.26.0
+pkgver=0.27.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -26,10 +26,10 @@ source=("README-${pkgver}.md::${_urlraw}/README.md"
 		"LICENSE-${pkgver}::${_urlraw}/LICENSE")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums=('184b0288dcdaa616aa72805da5ccdbe00442618800af9077527f3b4402d6cfce'
+sha256sums=('e84098700dcfc17445bb9add413f59716152e19c25b08476b13ccbc6a5764812'
             '77b16a7a87405e03d51a356a8f15f4e6aeaa36a63ffa67a8f96df3c5a2f63a27')
-sha256sums_x86_64=('a2b37d2851a7ec719dd911b3acf2f7a6898b22d0d6f9c67854617a82c5152ed9')
-sha256sums_aarch64=('730bf1b15173ceda7c47fbf81881f108b1d62637ea1ba9c0a58f30465c396221')
+sha256sums_x86_64=('9e8034994d55ece7b1cf2c9ea16c4a94ebb912b0c07adeca3dd24803b1838eda')
+sha256sums_aarch64=('5f4846557b7a123d4b9c280004145b7fdc509bd8f9bdd6f24518fda2afd28d5e')
 
 
 package() {
