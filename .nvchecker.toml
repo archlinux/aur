@@ -1,0 +1,5 @@
+[brash-bin]
+source = "github"
+github = "qtx-es/brash"
+use_latest_release = true
+prefix = "v"

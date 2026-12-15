@@ -1,0 +1,20 @@
+pkgbase = brash-bin
+	pkgdesc = A shell wrapper with an inline command bar, themes and configurable prompts. Wraps bash, zsh or fish.
+	pkgver = 0.1.44
+	pkgrel = 1
+	url = https://github.com/qtx-es/brash
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	license = MIT
+	provides = brash
+	conflicts = brash
+	options = !strip
+	source = README-0.1.44.md::https://raw.githubusercontent.com/qtx-es/brash/v0.1.44/README.md
+	sha256sums = 1f6c7b26fedfc46d2edc830f5af47d310e3072b20c0d624e33bafda9304b41ea
+	source_x86_64 = brash-x86_64-0.1.44.tzst::https://github.com/qtx-es/brash/releases/download/v0.1.44/brash-0.1.44-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 3307900e6e1d9a16c245efcfefc5bd062e5faf50d918523400f9740cd9ba4ad0
+	source_aarch64 = brash-aarch64-0.1.44.tzst::https://github.com/qtx-es/brash/releases/download/v0.1.44/brash-0.1.44-1-aarch64.pkg.tar.zst
+	sha256sums_aarch64 = a0ad01a5ca38d91cf621177d5edd03b4ed7373f3d4d73e1cb7e401cfd6cf9e86
+
+pkgname = brash-bin
