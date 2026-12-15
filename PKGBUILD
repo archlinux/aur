@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=bald
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Linker for ELF, Mach-O, PE/COFF, and WebAssembly'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ makedepends=('rust' 'clang' 'llvm')
 # GCC LTO objects from the bundled allocator cannot be linked by Rust's LLVM linker.
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('54522657483a15ef100ad287c67136ca72e3f3b4019e3395ca8477d8f98a0ba4')
+sha256sums=('7b43ca88ac9192300c8fd2a52521715b54fe8c3b756604c71d341038dfdc76bd')
 
 prepare() {
   cd "$pkgname-$pkgver"
