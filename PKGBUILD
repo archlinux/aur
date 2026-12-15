@@ -1,6 +1,6 @@
 pkgname=laurel-audit
-pkgver=0.8.2
-pkgrel=2
+pkgver=0.8.3
+pkgrel=1
 pkgdesc='Transform Linux Audit logs for SIEM usage'
 arch=('x86_64' 'aarch64')
 url='https://github.com/threathunters-io/laurel'
@@ -9,7 +9,7 @@ depends=('acl' 'audit')
 makedepends=('cargo' 'clang')
 conflicts=('laurel-audit-bin' 'laurel-audit-git')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('9cacc0d7097a0e8e7c7eccfe6fcc7fd7958e3b403ed8270a8691ad68299dec23')
+sha256sums=('c86679bf7968c77e478622aa2ee2ad8a3b1c376a10a1eef73c7cca2b595488f3')
 
 prepare() {
   cd "laurel-${pkgver}"

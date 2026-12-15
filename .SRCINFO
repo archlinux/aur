@@ -1,7 +1,7 @@
 pkgbase = laurel-audit
 	pkgdesc = Transform Linux Audit logs for SIEM usage
-	pkgver = 0.8.2
-	pkgrel = 2
+	pkgver = 0.8.3
+	pkgrel = 1
 	url = https://github.com/threathunters-io/laurel
 	arch = x86_64
 	arch = aarch64
@@ -12,7 +12,7 @@ pkgbase = laurel-audit
 	depends = audit
 	conflicts = laurel-audit-bin
 	conflicts = laurel-audit-git
-	source = laurel-audit-0.8.2.tar.gz::https://github.com/threathunters-io/laurel/archive/refs/tags/v0.8.2.tar.gz
-	sha256sums = 9cacc0d7097a0e8e7c7eccfe6fcc7fd7958e3b403ed8270a8691ad68299dec23
+	source = laurel-audit-0.8.3.tar.gz::https://github.com/threathunters-io/laurel/archive/refs/tags/v0.8.3.tar.gz
+	sha256sums = c86679bf7968c77e478622aa2ee2ad8a3b1c376a10a1eef73c7cca2b595488f3
 
 pkgname = laurel-audit
