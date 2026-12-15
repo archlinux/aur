@@ -2,8 +2,8 @@
 
 pkgname=pam-fde-boot-pw-git
 pkgver=0.r2.g49bf498
-pkgrel=3
-pkgdesc="PAM module to pass FDE password from kernel keyring to user-space keyrings"
+pkgrel=4
+pkgdesc="PAM module to pass FDE password from kernel keyring to user keyring"
 arch=('x86_64')
 url="https://git.sr.ht/~kennylevinsen/pam_fde_boot_pw"
 license=('MIT')
