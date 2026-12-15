@@ -3,11 +3,11 @@ pkgname=vesta-bin
 _pkgname=vesta
 _srcname=vesta
 _appid=com.vesta.desktop
-pkgver=1.4.0
+pkgver=1.5.0
 pkgrel=1
 pkgdesc="Video Extraction, Sync & Translation for Anki"
 arch=('x86_64')
-url="https://github.com/pierspad/vesta"
+url="https://github.com/vesta-learning/vesta"
 license=('GPL-3.0-only')
 
 depends=(
@@ -29,6 +29,7 @@ depends=(
     'gst-libav'
     'vulkan-icd-loader'
 )
+optdepends=('ffmpeg: media extraction, flashcards, sync, and transcription')
 
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
@@ -37,22 +38,23 @@ options=('!debug')
 source=("${_pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/${_srcname}_${pkgver}_amd64.deb"
         "LICENSE-${pkgver}::${url}/raw/v${pkgver}/LICENSE")
 
-sha256sums=('87cdb36de798e0c5381ff364efe6a62677dcf39f294b3c442b9183a177520bfa'
+sha256sums=('cfd62a0b1e54d4348f54dc7eb37d99617419ab46736e0e58b8f1ceb3484bf581'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 package() {
     bsdtar -O -xf "${srcdir}/${_pkgname}-${pkgver}.deb" data.tar* | bsdtar -C "${pkgdir}" -xvf -
 
-    # Se Tauri installa in /usr/local, sposta in /usr
+    # If Tauri installs into /usr/local, move files to /usr
     if [ -d "${pkgdir}/usr/local" ]; then
         cp -r "${pkgdir}/usr/local/"* "${pkgdir}/usr/"
         rm -rf "${pkgdir}/usr/local"
     fi
 
-    # Installa .desktop
+    # Install .desktop entry (and drop duplicate vesta.desktop from the .deb)
+    rm -f "${pkgdir}/usr/share/applications/vesta.desktop"
     cat <<EOF > "${srcdir}/${_appid}.desktop"
 [Desktop Entry]
-Version=${pkgver}
+Version=1.0
 Type=Application
 Name=vesta
 Comment=${pkgdesc}
@@ -66,6 +68,6 @@ StartupWMClass=${_pkgname}
 EOF
     install -Dm644 "${srcdir}/${_appid}.desktop" "${pkgdir}/usr/share/applications/${_appid}.desktop"
 
-    # Licenza
+    # License
     install -Dm644 "${srcdir}/LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
