@@ -1,3 +1,4 @@
 #!/bin/sh
+set -eu
 
-curl -sSL "https://raw.githubusercontent.com/tridactyl/tridactyl/$1/native/current_native_version"
+curl -fsSL --max-time 30 "https://raw.githubusercontent.com/tridactyl/tridactyl/$1/native/current_native_version"
