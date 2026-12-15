@@ -16,7 +16,8 @@ options=('!emptydirs')
 
 pkgver() {
   cd "$srcdir/$_pkgname"
-  git log -1 --pretty=format:%cd --date=short | sed 's/-//g'
+#  git log -1 --pretty=format:%cd --date=short | sed 's/-//g'
+ echo $pkgver
 }
 
 prepare() {
