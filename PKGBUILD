@@ -7,7 +7,7 @@
 
 pkgname=servo-nightly-bin
 _pkgname=servo
-pkgver=20261213
+pkgver=20261214
 pkgrel=1
 pkgdesc='Parallel Browser Project: web browser written in Rust'
 arch=(x86_64)
@@ -41,8 +41,8 @@ source=(
   "${_pkgname}-${pkgver}.tar.gz.sha256::${_url}/${_pkgname}-x86_64-linux-gnu.tar.gz.sha256"
   'LICENSE-servo::https://raw.githubusercontent.com/servo/servo/main/LICENSE'
 )
-sha256sums=('87387659ebe45b0feac3eda76cf9956cf0efdbeea1ee3934572ccef4d67462f3'
-            'e7a3c4a8c52e4c8fa7d3b0bab6b644b0fa110a184d4f1f579f14184d7ad6d930'
+sha256sums=('a4bdfaa63988d201c36c43c62db06e7d3d4d734f805b49383969e3559fc6743b'
+            '3b4bfd2d4c320897db09bd4417460689ad2c1e21ef2e8b76b274612d62cf839a'
             '1af2d2b02d9c86030d29ed77117ca7a1b0e4b6ff35bcf8eeb124867d0f5cb59e')
 
 prepare() {
