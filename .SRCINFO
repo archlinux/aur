@@ -1,0 +1,26 @@
+pkgbase = arch-gtk
+	pkgdesc = A clean GTK4/Libadwaita system settings and telemetry app for Arch Linux.
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/marleylinux/arch-gtk
+	arch = any
+	license = GPL-3.0-only
+	depends = python>=3.11
+	depends = python-gobject
+	depends = gtk4>=4.16
+	depends = libadwaita>=1.6
+	depends = libpulse
+	optdepends = networkmanager: Internet tab (Ethernet, Wi-Fi, DNS, VPN)
+	optdepends = bluez: Bluetooth tab
+	optdepends = wlr-randr: Displays tab on wlroots WMs like River/labwc/Wayfire (not needed on Hyprland/Sway/Niri)
+	optdepends = xorg-xrandr: Displays tab on X11 sessions (only needed on X11)
+	optdepends = swaybg: Wallpaper tab on Wayland WMs (only one needed: swaybg, hyprpaper, awww, swww, or feh; Sway works natively)
+	optdepends = power-profiles-daemon: Power profiles on the Power tab (only one needed: power-profiles-daemon or tuned)
+	optdepends = udisks2: Safe USB drive mount and eject on the Storage tab
+	optdepends = ufw: Firewall tab (only one needed: ufw or firewalld)
+	optdepends = pacman-contrib: Safe update checks (checkupdates) and cache cleaning (paccache) on the Arch Updates tab
+	optdepends = reflector: Optional mirrorlist refresh button on the Arch Updates tab
+	source = arch-gtk-1.0.0.tar.gz::https://github.com/marleylinux/arch-gtk/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = f54ab1c61c378806fdfb721722dcca8e2351d72e41c3af27306d05885db148b7
+
+pkgname = arch-gtk
