@@ -1,0 +1,22 @@
+## 2026-12-15  SARBS
+
+post_install() {
+  printf ':: sarbs-slock-git: /etc/X11/xorg.conf.d/90-slock.conf wurde installiert.\n'
+  printf ':: Sie deaktiviert systemweit den VT-Wechsel (Ctrl+Alt+F1-F12) und\n'
+  printf ':: den X-Neustart per Ctrl+Alt+Backspace, damit die Bildschirmsperre\n'
+  printf ':: auf diesem Weg nicht umgangen werden kann.\n'
+  printf ':: Wirksam ab der nächsten X-Sitzung (neu anmelden). Deaktivieren:\n'
+  printf ':: Datei entfernen oder umbenennen und neu anmelden.\n'
+}
+
+post_upgrade() {
+  printf ':: sarbs-slock-git: /etc/X11/xorg.conf.d/90-slock.conf wurde aktualisiert.\n'
+  printf ':: Eigene Änderungen an der Datei bleiben erhalten (pacman backup,\n'
+  printf ':: ggf. als .pacnew). Wirksam ab der nächsten X-Sitzung.\n'
+}
+
+post_remove() {
+  printf ':: sarbs-slock-git: Die Xorg-Konfiguration wurde mitentfernt.\n'
+  printf ':: Falls /etc/X11/xorg.conf.d/90-slock.conf noch vorhanden ist\n'
+  printf ':: (z. B. als .pacsave), wirkt sie weiter, solange sie dort liegt.\n'
+}

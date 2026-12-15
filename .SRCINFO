@@ -3,6 +3,7 @@ pkgbase = sarbs-slock-git
 	pkgver = 2026.08.07.r2.ga8b7b43
 	pkgrel = 1
 	url = https://codeberg.org/Sergius/slock
+	install = sarbs-slock-git.install
 	arch = x86_64
 	license = MIT
 	makedepends = git
@@ -14,6 +15,7 @@ pkgbase = sarbs-slock-git
 	provides = slock
 	conflicts = slock
 	options = !debug
+	backup = etc/X11/xorg.conf.d/90-slock.conf
 	source = git+https://codeberg.org/Sergius/slock
 	sha256sums = SKIP
 
