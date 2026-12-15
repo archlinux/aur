@@ -12,29 +12,29 @@ makedepends=('python-setuptools' 'python-wheel' 'python-build' 'python-installer
 provides=('tclint')
 conflicts=('tclint')
 source=("${pkgname}::git+https://github.com/nmoroze/tclint.git"
-        "pygls-2.patch")
+	"pygls-2.patch")
 sha256sums=('SKIP'
-            'a6719ad1589b3ab3923f4d071834574b2322d5ae66a51bbc6cb3e0a04cb4f681')
+	'a6719ad1589b3ab3923f4d071834574b2322d5ae66a51bbc6cb3e0a04cb4f681')
 
 prepare() {
-  cd "${pkgname}"
-  patch -p1 -i "$srcdir/pygls-2.patch"
+	cd "${pkgname}"
+	patch -p1 -i "$srcdir/pygls-2.patch"
 }
 
 pkgver() {
-  cd "${pkgname}"
-  git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+	cd "${pkgname}"
+	git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {
-  cd "${pkgname}"
-  python -m build --wheel --no-isolation
+	cd "${pkgname}"
+	python -m build --wheel --no-isolation
 }
 
 package() {
-  cd "${pkgname}"
-  python -m installer --destdir="$pkgdir" dist/*.whl
-  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
+	cd "${pkgname}"
+	python -m installer --destdir="$pkgdir" dist/*.whl
+	install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
 
 # vim:set ts=2 sw=2 et:
