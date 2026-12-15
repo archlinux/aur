@@ -8,7 +8,7 @@
 # nitid-cli).
 
 pkgname=nitid-bin
-pkgver=0.14.0
+pkgver=0.14.1
 pkgrel=1
 pkgdesc='Video player that sharpens and smooths video on NVIDIA RTX: AI upscaling, frame generation, DLSS (prebuilt: nitid, nitid-qt, nitid-cli)'
 arch=(x86_64)
@@ -27,7 +27,7 @@ provides=("nitid=$pkgver" "nitid-qt=$pkgver" "nitid-cli=$pkgver")
 conflicts=(libnitid nitid nitid-qt nitid-cli)
 options=(!strip !debug)  # the libraries stay exactly as released and tested
 source=("https://github.com/GearHead87/Nitid/releases/download/v$pkgver/nitid-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('abd04c88ebc25900f882386379c6bd6b1506b35ccadf027912ced3e5c31e4b4d')
+sha256sums=('1afa93f24cf332f1f0484cc46b6b7371e3871343c17a8a639f47e3ccacc7a3c4')
 
 package() {
   local top="nitid-$pkgver-linux-x86_64"

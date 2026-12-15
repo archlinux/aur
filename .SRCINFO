@@ -1,6 +1,6 @@
 pkgbase = nitid-bin
 	pkgdesc = Video player that sharpens and smooths video on NVIDIA RTX: AI upscaling, frame generation, DLSS (prebuilt: nitid, nitid-qt, nitid-cli)
-	pkgver = 0.14.0
+	pkgver = 0.14.1
 	pkgrel = 1
 	url = https://github.com/GearHead87/Nitid
 	arch = x86_64
@@ -35,16 +35,16 @@ pkgbase = nitid-bin
 	optdepends = polkit: password prompt to set up the virtual camera
 	optdepends = xdg-desktop-portal: enhancing a screen or window (screen capture)
 	optdepends = steam: DLSS 5 (runs under Proton)
-	provides = nitid=0.14.0
-	provides = nitid-qt=0.14.0
-	provides = nitid-cli=0.14.0
+	provides = nitid=0.14.1
+	provides = nitid-qt=0.14.1
+	provides = nitid-cli=0.14.1
 	conflicts = libnitid
 	conflicts = nitid
 	conflicts = nitid-qt
 	conflicts = nitid-cli
 	options = !strip
 	options = !debug
-	source = https://github.com/GearHead87/Nitid/releases/download/v0.14.0/nitid-0.14.0-linux-x86_64.tar.gz
-	sha256sums = abd04c88ebc25900f882386379c6bd6b1506b35ccadf027912ced3e5c31e4b4d
+	source = https://github.com/GearHead87/Nitid/releases/download/v0.14.1/nitid-0.14.1-linux-x86_64.tar.gz
+	sha256sums = 1afa93f24cf332f1f0484cc46b6b7371e3871343c17a8a639f47e3ccacc7a3c4
 
 pkgname = nitid-bin
