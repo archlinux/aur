@@ -1,7 +1,7 @@
 pkgbase = gflow-cli
 	pkgdesc = Command-line tool and MCP server that drives Google Flow for Nano Banana images and Veo video
-	pkgver = 0.117.0
-	pkgrel = 2
+	pkgver = 0.119.0
+	pkgrel = 1
 	url = https://github.com/ffroliva/gflow-cli
 	arch = any
 	license = MIT
@@ -31,7 +31,7 @@ pkgbase = gflow-cli
 	optdepends = python-av: video assembly, extension and caption commands (chain extra)
 	optdepends = python-pillow: seed frames for video chains (chain extra)
 	optdepends = python-edge-tts: local narration through Edge TTS (tts extra)
-	source = https://files.pythonhosted.org/packages/source/g/gflow-cli/gflow_cli-0.117.0.tar.gz
-	sha256sums = 1549c6f78b6b8a2339b259a24edd38a1f39e5925c75ea5e9cb53d94864444e00
+	source = https://files.pythonhosted.org/packages/source/g/gflow-cli/gflow_cli-0.119.0.tar.gz
+	sha256sums = 7065671d73b17307a797954ea4cae52f95bef0225724a414a5db402dee80f6f8
 
 pkgname = gflow-cli
