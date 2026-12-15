@@ -1,7 +1,7 @@
 # Maintainer: Chien Wong <m@xv97.com>
 
 pkgname=plasma6-applets-ai-usagebar
-pkgver=1.56.0
+pkgver=1.59.0
 pkgrel=1
 pkgdesc="KDE Plasma 6 widget for AI Usage Bar"
 arch=('any')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=("ai-usagebar>=$pkgver" 'kcmutils' 'kirigami' 'libplasma'
          'plasma-workspace' 'plasma5support' 'qt6-declarative')
 source=("ai-usagebar-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('df17d5345a9cad27d6acdbe5f96c3c43216dec6fb8eb4c221c6b344fcec8d315')
+sha256sums=('bc09060058ce3b39c5684fdc40cd712da9879e14fec2176999eae173fd6dca18')
 
 package() {
     cd "ai-usagebar-$pkgver"
