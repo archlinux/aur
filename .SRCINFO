@@ -1,6 +1,6 @@
 pkgbase = oxfmt-bin
 	pkgdesc = Oxfmt is a high-performance formatter for the JavaScript ecosystem
-	pkgver = 0.82.0
+	pkgver = 0.83.0
 	pkgrel = 1
 	url = https://oxc.rs
 	arch = x86_64
@@ -11,13 +11,13 @@ pkgbase = oxfmt-bin
 	optdepends = oxlint
 	provides = oxfmt
 	conflicts = oxfmt
-	source = README-0.82.0.md::https://raw.githubusercontent.com/oxc-project/oxc/oxfmt_v0.82.0/README.md
-	source = LICENSE-0.82.0::https://raw.githubusercontent.com/oxc-project/oxc/oxfmt_v0.82.0/LICENSE
+	source = README-0.83.0.md::https://raw.githubusercontent.com/oxc-project/oxc/oxfmt_v0.83.0/README.md
+	source = LICENSE-0.83.0::https://raw.githubusercontent.com/oxc-project/oxc/oxfmt_v0.83.0/LICENSE
 	sha256sums = 51a70dc4077a418dc58ab1036dbd504d21f4a93aa53ab997e4c458d058b1806e
 	sha256sums = 95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3
-	source_x86_64 = oxfmt-x86_64-unknown-linux-gnu-0.82.0.tar.gz::https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.82.0/oxfmt-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 5986c149588d6d2023a735767d8acf0d518112b7c5e5de3e14dba32453b2e609
-	source_aarch64 = oxfmt-aarch64-unknown-linux-gnu-0.82.0.tar.gz::https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.82.0/oxfmt-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 3ada548274de095b8edb54741166f0aebc91561e7a1f5ed84299b872d64fe229
+	source_x86_64 = oxfmt-x86_64-unknown-linux-gnu-0.83.0.tar.gz::https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.83.0/oxfmt-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = a5c76f580e4f57e4a853af57b6d4d8a217b1be25ad1736f5887fd64b62cd7df9
+	source_aarch64 = oxfmt-aarch64-unknown-linux-gnu-0.83.0.tar.gz::https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.83.0/oxfmt-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = d5b0030d10f176c8cef7ebdab6a8c872f56e2290814cf19b05fa73a2b353ffb3
 
 pkgname = oxfmt-bin
