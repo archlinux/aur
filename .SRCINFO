@@ -1,0 +1,14 @@
+pkgbase = opentrack-launcher-git
+	pkgdesc = A script to launch the Windows version of opentrack along with a steam game/app in the same prefix and with the same proton version.
+	pkgver = r24.1204501
+	pkgrel = 1
+	url = https://github.com/markx86/opentrack-launcher
+	arch = x86_64
+	license = GPL3
+	depends = p7zip
+	depends = python
+	provides = opentrack-launcher
+	source = git+https://github.com/markx86/opentrack-launcher.git
+	sha256sums = SKIP
+
+pkgname = opentrack-launcher-git
