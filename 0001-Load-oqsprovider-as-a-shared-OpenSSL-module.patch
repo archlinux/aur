@@ -1,0 +1,82 @@
+From 26a77ee2c50a9ed51a81d5a1e40e6c5f6cb1ab26 Mon Sep 17 00:00:00 2001
+From: metamacro <metamacro@tuta.com>
+Date: Sat, 3 Oct 2026 10:38:55 +0200
+Subject: [PATCH 1/1] Load oqsprovider as a shared OpenSSL module
+
+Upstream links oqsprovider and liboqs statically into the binaries.
+Load oqsprovider from OpenSSL's module path instead.
+Optional, only the PQC and hybrid algorithms are unavailable without it.
+
+Upstream-Status: Inappropriate [distribution packaging]
+---
+ src/CMakeLists.txt              |  2 --
+ src/lib/common/CMakeLists.txt   |  2 --
+ src/lib/common/openssl_helper.c | 17 +++--------------
+ 3 files changed, 3 insertions(+), 18 deletions(-)
+
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 236cc47..b4709e6 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -122,8 +122,6 @@ if(CST_WITH_PKCS11)
+ endif()
+ 
+ if(CST_WITH_PQC)
+-    find_cst_dependency_library("liboqs.a" liboqs_DIR LIBOQS_LIB LIBOQS_INC)
+-    find_cst_dependency_library("liboqsprovider.a" oqsprovider_DIR OQSPROVIDER_LIB OQSPROVIDER_INC)
+     add_compile_definitions(CST_WITH_PQC)
+ endif()
+ 
+diff --git a/src/lib/common/CMakeLists.txt b/src/lib/common/CMakeLists.txt
+index 8db60c1..977c9a8 100644
+--- a/src/lib/common/CMakeLists.txt
++++ b/src/lib/common/CMakeLists.txt
+@@ -13,7 +13,5 @@ endif()
+ target_link_libraries(
+     common
+     PUBLIC
+-        $<$<BOOL:${CST_WITH_PQC}>:${OQSPROVIDER_LIB}>
+-        $<$<BOOL:${CST_WITH_PQC}>:${LIBOQS_LIB}>
+         OpenSSL::Crypto
+ )
+diff --git a/src/lib/common/openssl_helper.c b/src/lib/common/openssl_helper.c
+index 7a6980e..2488ba7 100644
+--- a/src/lib/common/openssl_helper.c
++++ b/src/lib/common/openssl_helper.c
+@@ -59,8 +59,6 @@
+ 
+ static OSSL_LIB_CTX *g_libctx = NULL;
+ 
+-extern OSSL_provider_init_fn oqs_provider_init;
+-
+ /*===========================================================================
+                                OPENSSL 1.0.2 SUPPORT
+ =============================================================================*/
+@@ -192,21 +190,12 @@ void openssl_initialize(void)
+         error("Error loading default provider");
+     }
+ #if CST_WITH_PQC
+-    /* Load OQS provider */
+-    if (OSSL_PROVIDER_add_builtin(g_libctx, "oqsprovider", oqs_provider_init) !=
+-        1)
+-    {
+-        OSSL_PROVIDER_unload(default_provider);
+-        OSSL_LIB_CTX_free(g_libctx);
+-        error("Failed to add the builtin provider `oqsprovider`");
+-    }
+-
++    /* https://aur.archlinux.org/packages/oqsprovider */
+     oqs_provider = OSSL_PROVIDER_load(g_libctx, "oqsprovider");
+     if (oqs_provider == NULL)
+     {
+-        OSSL_PROVIDER_unload(default_provider);
+-        OSSL_LIB_CTX_free(g_libctx);
+-        error("Failed to load `oqsprovider`");
++        ERR_clear_error();
++        warn("Failed to load `oqsprovider`, PQC and hybrid algorithms are unavailable");
+     }
+ #endif
+ }
+-- 
+2.56.0
+

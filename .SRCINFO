@@ -1,17 +1,27 @@
 pkgbase = imx-code-signing-tool
-	pkgdesc = code signing tool for i.MX platforms
-	pkgver = 3.3.1
+	pkgdesc = NXP Code Signing Tool (CST) for i.MX HABv4 and AHAB secure boot
+	pkgver = 4.0.1
 	pkgrel = 1
-	url = https://www.nxp.com/webapp/Download?colCode=IMX_CST_TOOL_NEW
+	url = https://www.nxp.com/webapp/sps/download/license.jsp?colCode=IMX_CST_TOOL_NEW
 	arch = x86_64
-	license = BSD
-	makedepends = byacc
-	depends = python
-	depends = python-cryptography
-	source = local://cst-3.3.1.tgz
-	source = position_independent.patch
-	sha256sums = 8b7e44e3e126f814f5caf8a634646fe64021405302ca59ff02f5c8f3b9a5abb9
-	sha256sums = 1e86d87a0960269b58e5bd8b6d9b4e1249ecb95152fe36eda43f298f42822e84
+	license = BSD-3-Clause
+	makedepends = cmake
+	makedepends = perl
+	depends = glibc
+	depends = openssl
+	depends = json-c
+	depends = hidapi
+	depends = bash
+	optdepends = pkcs11-provider: PKCS#11 provider for signing with keys in an HSM/token
+	optdepends = opensc: pkcs11-tool for the hsm_*.sh PKI scripts
+	optdepends = python: AHAB signature block parser
+	optdepends = mfgtools: udev rules for USB access to boards in serial download mode
+	optdepends = oqsprovider: ML-DSA and hybrid PQC signing (i.MX 95)
+	source = https://deb.debian.org/debian/pool/main/i/imx-code-signing-tool/imx-code-signing-tool_4.0.1+dfsg.orig.tar.xz
+	source = https://deb.debian.org/debian/pool/main/i/imx-code-signing-tool/imx-code-signing-tool_4.0.1+dfsg-3.debian.tar.xz
+	source = 0001-Load-oqsprovider-as-a-shared-OpenSSL-module.patch
+	b2sums = 0ab50d00a3a79d5716c9e7d34a3b80d079c2d5527eea485981c3de269a3852e714e37f6ea793fe813d15cbc812f2e9babbbab87638dcc935d1bf2cdebe88a247
+	b2sums = f4b9c8fa395f52991e0a8708180bb43e504879fb1287b18f2d4660bd6a9d89e97e70a2433467df68c981959cbd4c9922373a64120c311c2ce1c75d8f354a984e
+	b2sums = ce45d5b5dabf8cbfc703c80334c455ef2ee24d42519dc3ce0cbede190aa6d74d7461686b2b1976c87d7260cebb8f2187bea2e00c116948fdd44f715db871ffb6
 
 pkgname = imx-code-signing-tool
-
