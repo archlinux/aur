@@ -1,6 +1,6 @@
 pkgbase = open-quickshare
 	pkgdesc = Complete Quick Share implementation for Linux with Bluetooth LE and Wi-Fi Direct
-	pkgver = 0.20.0
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/ignotusbucius/open-quickshare
 	arch = x86_64
@@ -10,6 +10,7 @@ pkgbase = open-quickshare
 	makedepends = nodejs
 	makedepends = pnpm
 	makedepends = protobuf
+	depends = bash
 	depends = gtk3
 	depends = cairo
 	depends = glib2
@@ -27,7 +28,7 @@ pkgbase = open-quickshare
 	provides = r-quick-share
 	conflicts = r-quick-share
 	options = !lto
-	source = open-quickshare-0.20.0.tar.gz::https://github.com/ignotusbucius/open-quickshare/archive/refs/tags/v0.20.0.tar.gz
-	sha256sums = 599fe90b01a5c97998b1f78aac723f9cb9e06caea25b71ead6abbc6ec016dfc0
+	source = open-quickshare-0.21.0.tar.gz::https://github.com/ignotusbucius/open-quickshare/archive/refs/tags/v0.21.0.tar.gz
+	sha256sums = ca0a5629cc886afb7e19c9e8205845f49ab279dabf4960349887b7e478f26bd3
 
 pkgname = open-quickshare
