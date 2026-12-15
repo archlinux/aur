@@ -1,6 +1,6 @@
 # xTool Studio on Linux
 
-Analysis of, and a working Linux build for, **xTool Studio 1.9.11** (the
+Analysis of, and a working Linux build for, **xTool Studio 1.11.9** (the
 successor of xTool Creative Space / XCS) for xTool M1-class machines.
 
 Upstream ships Windows and macOS only. Nothing in this repository redistributes
@@ -83,6 +83,14 @@ installer is untouched.
    startup and device discovery dies with `worker has exit`. `build.sh`
    rewrites the helper to `lsof -t -i … | grep -v -x -e "$$" -e "$PPID" |
    xargs -r kill -9`, which still evicts a stale holder but never ourselves.
+7. **Stale view bounds after maximize** — the window is a `BaseWindow` hosting
+   the UI in `WebContentsView`s whose bounds the main process recomputes in
+   `onResize`. On this platform (GTK3/XWayland) maximizing emits `move` +
+   `maximize` but **no** `resize`, and the bounds readable at that instant are
+   still the transitional ones, so after maximizing the editor stayed at its
+   old size in the corner of the window until a new tab recreated its view.
+   `build.sh` adds `updateViewBounds()` to `onMaximize`/`onUnmaximize`/`onShow`
+   and re-applies it 250/700 ms later, once the WM has settled.
 
 ---
 
@@ -93,7 +101,7 @@ built tree (`dist/xtool-studio`).
 
 | Check | Result |
 | --- | --- |
-| Main process boots | `isPackaged: true`, `app_version 1.9.11`, `electron 36.2.0`, `platform linux` |
+| Main process boots | `isPackaged: true`, `app_version 1.11.9`, `electron 36.2.0`, `platform linux` |
 | UI | window `xTool Studio` mapped; country select → privacy policy → launch window → tabs; micro-apps `home`, `system-settings` mount |
 | Extensions | `extHandler` loads 25 extensions; `/getlaserpowertype`, `/system?action=version_v2` parsers registered for M1 |
 | Native modules | `usb` + `serialport` load; `USB Detect Service` starts and stays up; `[SerialPortManager]` initialises; serial scan completes |
@@ -103,6 +111,10 @@ built tree (`dist/xtool-studio`).
 
 ### Known limitations
 
+* **RingCheck** (1.11.9: System settings -> Diagnostics) ships as a Windows
+  executable (`resources/ringcheck/RingCheck-0.6.3-win-x64.exe`). The file is
+  installed, but the app is not wired to start it under Wine, so that button
+  fails on Linux.
 * **Workstation network setup for USB.** The machine's USB gadget is an RNDIS
   NIC whose `usb0` address is `201.234.3.1/24` and which runs a DHCP server.
   NetworkManager auto-creates that link as *link-local only*, so it must be
@@ -126,9 +138,9 @@ built tree (`dist/xtool-studio`).
 ## 4. Build
 
 ```sh
-./build.sh                 # uses ./xTool-Studio-x64-1.9.11.exe
+./build.sh                 # uses ./xTool-Studio-x64-1.11.9.exe
 # or
-INSTALLER=/path/to/xTool-Studio-x64-1.9.11.exe ./build.sh
+INSTALLER=/path/to/xTool-Studio-x64-1.11.9.exe ./build.sh
 ```
 
 Requirements: `p7zip asar nodejs npm curl unzip python wine mingw-w64-gcc`

@@ -20,8 +20,8 @@
 # See README.md in the packaging repository for the full analysis.
 
 pkgname=xtool-studio
-pkgver=1.9.11
-pkgrel=2
+pkgver=1.11.9
+pkgrel=1
 pkgdesc='Design and control software for xTool laser machines (Linux port of the official Windows build)'
 keywords=('xtool' 'xsc' 'laser' 'engraver' 'cutter')
 arch=('x86_64')
@@ -46,14 +46,14 @@ install="$pkgname.install"
 options=('!strip' '!debug')
 
 _electron="electron-v36.2.0-linux-x64.zip"
-_usb="usb-2.18.0.tgz"
+_usb="usb-2.19.1.tgz"
 _serialport="serialport-bindings-cpp-13.0.0.tgz"
 # scoped packages: the registry tarball is named after the package, not the scope
 _serialport_url="https://registry.npmjs.org/@serialport/bindings-cpp/-/bindings-cpp-13.0.0.tgz"
 _installer="xTool-Studio-x64-${pkgver}.exe"
 
 source=(
-	"$_installer::https://storage.atomm.com/efficacy/atomm-package/packages/109/afffecbb-38d7-40ed-8bba-7e7acee5c18c/$_installer"
+	"$_installer::https://storage.atomm.com/efficacy/atomm-package/packages/109/584a8bb9-accb-49a1-8299-34e9dacf53bf/$_installer"
 	"$_electron::https://github.com/electron/electron/releases/download/v36.2.0/$_electron"
 	"$_usb::https://registry.npmjs.org/usb/-/$_usb"
 	"$_serialport::$_serialport_url"
@@ -68,11 +68,11 @@ source=(
 )
 
 sha256sums=(
-	'3a2436980a9a6cfea6b7c75ffb34b2f4f8b8ed1966880e8cfb0002573954ac41'
+	'2619c6b4c4a935ce51522112aecfac8390a719e1391e46e6d59100536534cdb5'
 	'013dface80733221d4153aaf538e8969b93f50d68798d7de2425d5e758e6956b'
-	'3c3cf0f22f33bbbb7f1a5239224c0920fadb43a05ded293c89e12c60aae437aa'
+	'862c148e7ea5640e95a829ef63e8e83fe8674757eae6a81106ddf65b88f6e7a4'
 	'68bc2ce6a4b3be82d76d708d1467c6adf2be878fefe09c499017b6273c3f024d'
-	'980d519e4076f9e15d4d794dd61c6bab74eec54a30d44a622a4c6c778c90b882'
+	'd50cb2b1d601115157f7f6ccbeb8eedfbaad80aeaec43ead1a4896bd280f6d3d'
 	'4f1c5c9e287137d87604c69f623613f062f478030a4c24ea675cc9444904b423'
 	'4f276f4873aaf83c619d1d2652d5f90c8b01e0b328c3d2e3508805a56b3b0e8a'
 	'ef4cd570d5bf5b3014cf064c14bd7b2230199700c322ec7836ec34fb6d677d47'

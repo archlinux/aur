@@ -143,9 +143,13 @@ Then:
 3. `makepkg --printsrcinfo > .SRCINFO`;
 4. commit with `upgpkg: xtool-studio <ver>-1`.
 
-If the build aborts with *"kill-port pattern not found"*, upstream changed the
-vendored helper: inspect `resources/app/.vite/build/app-*.js` for the new
-`lsof … xargs kill -9` form and adjust the regex in `build.sh`.
+If the build aborts with *"kill-port pattern not found"* or *"window-resize
+anchors not found"*, upstream changed those call sites: inspect
+`resources/app/.vite/build/app-*.js` for the new form and adjust the anchor
+strings in `build.sh`. Both patches are pure runtime fixes for Linux-only
+behaviour (a self-`SIGKILL` of the discovery worker and stale `WebContentsView`
+bounds after maximizing); they are re-applied on every build and never touch
+Windows/macOS code paths, which are dead weight in this package anyway.
 
 ---
 
@@ -174,7 +178,7 @@ Run on Arch, 2026-10-22:
 
 | Check | Result |
 | --- | --- |
-| `makepkg` | builds `xtool-studio-1.9.11-1-x86_64.pkg.tar.zst`; installed size ≈ 1.32 GiB |
+| `makepkg` | builds `xtool-studio-1.11.9-1-x86_64.pkg.tar.zst`; installed size ≈ 1.32 GiB |
 | `namcap PKGBUILD` | silent |
 | `namcap <package>` | **0 errors**; warnings only: unstripped ELF / lacks PIE / FULL RELRO (upstream prebuilt binaries), setuid `chrome-sandbox`, glibc's merged `libpthread`/`libdl`/`libm`, three empty leftover directories, and `wine` "may not be needed" (it is `exec`'d, not linked) |
 | `pacman -U` | installs; `post_install` message prints; desktop MIME cache updates |
