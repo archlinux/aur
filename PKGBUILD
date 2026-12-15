@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A terminal UI for managing GitHub Gists"
 
-pkgver=0.25.2
+pkgver=0.25.3
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('7fc54ecdaeaf0cb442219dc56080ad2e0a4af2e59ba80f7dd5a2d89cdbf1a833')
-sha256sums_aarch64=('ba2d921d490d8d2cc0f2d1495ec5d968562afd8dee690e25b9fbbb8bfb1bc33f')
+sha256sums_x86_64=('01b52cfe062e445dbf18cccb45556b83de282e41d956390f3b11fbca6c15b1de')
+sha256sums_aarch64=('a9b14432b9fe5ed70fe4d4dd1956acc2889c8c5e03b3d971701055a37c9a17ac')
 
 
 case ${CARCH} in
