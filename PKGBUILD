@@ -4,7 +4,7 @@
 pkgname=openvpn-mbedtls
 _pkgname=openvpn
 crypto_library=mbedtls
-pkgver=2.7.7
+pkgver=2.7.10
 pkgrel=1
 pkgdesc="An easy-to-use, robust and highly configurable VPN (Virtual Private Network), linked against the ${crypto_library} library for crypto support."
 arch=('x86_64' 'armv7h' 'aarch64')
@@ -27,7 +27,7 @@ license=('custom')
 source=("git+https://github.com/OpenVPN/openvpn.git#tag=v${pkgver}?signed"
         'openvpn.sysusers'
         'openvpn.tmpfiles')
-sha256sums=('2b5e1e8c68877f74dbea9c556c5fece7fb0d2aeff79aca9fd772a7f3d954b954'
+sha256sums=('889580e2b840d62a6738384e6ea75d6e62b8070d7528ea78e71ebfa40cdca092'
             '15669f82ac8b412eb3840ba9b39de20ca9b04bf082516c229577a5cb4e1a9610'
             'b1436f953a4f1be7083711d11928a9924993f940ff56ff92d288d6100df673fc')
 
