@@ -2,7 +2,7 @@
 
 _pkgname=wechat-devtools
 pkgname="${_pkgname}"-appimage
-pkgver=2.02.2609250
+pkgver=2.02.2612010
 pkgrel=1
 pkgdesc="The development tools for wechat projects"
 arch=(x86_64)
@@ -19,10 +19,8 @@ source_x86_64=(
     'wechat-devtools.desktop'
 )
 noextract=("${_appimage}")
-sha256sums_x86_64=(
-    'ce78d9e81cfbbfec1b2fd6b859f921d2602ef0cc3afac57136bd56ed3d457e11'
-    '1b8e7f7315a7c845d1a3bd7d998bc32b7dd33e2a8921d67d9052db7f982e2ebe'
-)
+sha256sums_x86_64=('743c2b073c667a72fe2d5205e403bca2767c586c45694324b1ae111db0973653'
+                   '1b8e7f7315a7c845d1a3bd7d998bc32b7dd33e2a8921d67d9052db7f982e2ebe')
 
 prepare() {
     chmod +x "${_appimage}"
