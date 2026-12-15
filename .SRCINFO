@@ -12,6 +12,6 @@ pkgbase = go-music-dl-bin
 	provides = go-music-dl=1.1.10
 	conflicts = go-music-dl
 	source = go-music-dl-1.1.10.deb::https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.10/music-dl-desktop-go-linux-amd64.deb
-	sha256sums = ddac9f68ce58c356f0664c0407b762733530ee474340714d6d7e3d3824d46f36
+	sha256sums = 78b842b1f6e19401d66aa3152e1dea2cd9b5c6c50e1276e15fc34e99480f12cd
 
 pkgname = go-music-dl-bin

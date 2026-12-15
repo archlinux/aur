@@ -17,11 +17,11 @@ depends=(
 	'ffmpeg'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${_ghurl}/releases/download/v${pkgver}/${_rpmname}-linux-amd64.deb")
-sha256sums=('ddac9f68ce58c356f0664c0407b762733530ee474340714d6d7e3d3824d46f36')
+sha256sums=('78b842b1f6e19401d66aa3152e1dea2cd9b5c6c50e1276e15fc34e99480f12cd')
 makedepends+=('imagemagick')
 _generate_icons() {
-	local _src="${srcdir}/usr/share/icons/hicolor/256x256/apps/${_rpmname}.png" _max _size
-	local _dir="${pkgdir}/usr/share/icons/hicolor"
+	_src="${srcdir}/usr/share/icons/hicolor/256x256/apps/${_rpmname}.png"
+	_dir="${pkgdir}/usr/share/icons/hicolor"
 	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
 	for _size in 16 24 32 48 64 96 128 256 512 1024; do
 		(( _size <= _max )) || continue
@@ -41,6 +41,7 @@ prepare() {
 }
 package() {
 	install -Dm755 "${srcdir}/usr/bin/${_rpmname}" "${pkgdir}/usr/bin/${pkgname%-bin}"
+	[ -d "${srcdir}/usr/lib" ] && cp -a "${srcdir}/usr/lib" "${pkgdir}/usr/"
 	_generate_icons
 	install -Dm644 "${srcdir}/usr/share/applications/${_rpmname}.desktop" "${pkgdir}/usr/share/applications/${pkgname%-bin}.desktop"
 }
