@@ -1,7 +1,7 @@
 pkgbase = ygt
 	pkgdesc = A graphical hint editor for TrueType fonts
-	pkgver = 0.2.7
-	pkgrel = 2
+	pkgver = 0.3.0
+	pkgrel = 1
 	url = https://github.com/psb1558/ygt
 	arch = any
 	license = Apache-2.0
@@ -21,7 +21,7 @@ pkgbase = ygt
 	depends = python-ufo2ft
 	depends = python-uharfbuzz
 	depends = python-xgridfit
-	source = https://github.com/psb1558/ygt/archive/v0.2.7/ygt-0.2.7.tar.gz
-	sha256sums = e2f813089c9380ce466f40816e6583dea2c5a0952ec600178f3d514cd193f258
+	source = https://github.com/psb1558/ygt/archive/v0.3.0/ygt-0.3.0.tar.gz
+	sha256sums = 278caf88f76bdd48e5bcd4289b530389ea0171417966887571095d6b580de1a5
 
 pkgname = ygt
