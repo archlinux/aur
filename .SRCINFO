@@ -1,6 +1,6 @@
 pkgbase = cogfly
 	pkgdesc = A cross-platform mod manager for Hollow Knight: Silksong.
-	pkgver = 1.2.5
+	pkgver = 1.3.0
 	pkgrel = 1
 	url = https://github.com/Nix-main/Cogfly
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = cogfly
 	conflicts = cogfly-bin
 	conflicts = cogfly-git
 	options = !strip
-	source = cogfly-1.2.5.tar.gz::https://github.com/Nix-main/Cogfly/archive/refs/tags/1.2.5.tar.gz
+	source = cogfly-1.3.0.tar.gz::https://github.com/Nix-main/Cogfly/archive/refs/tags/1.3.0.tar.gz
 	source = fix-cogfly.desktop.diff
 	sha256sums = 90992dcab0447fba064f61da02c11b6680ae0ed1f886ba2de2c6c6539c96c79a
 	sha256sums = d0ac4308c59899dbfed91503bb138c832ccc10cdf1b2dd1745eb1676731125db

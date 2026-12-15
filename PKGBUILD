@@ -1,6 +1,6 @@
 # AUR package maintainer: L1oly, Cogfly creator: Nix-main on Github
 pkgname=cogfly
-pkgver=1.2.5
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="A cross-platform mod manager for Hollow Knight: Silksong."
 arch=(x86_64)
