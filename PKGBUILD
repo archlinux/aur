@@ -8,12 +8,12 @@
 # them, it stands in for the versioned package while the current .NET has its version, and moves on with
 # the next .NET. A PKGBUILD of its own, as makepkg installs the depends of all packages of a split
 # PKGBUILD, and the unversioned and versioned ones conflict.
-_dotnetver=10.0
+_dotnetver=11.0
 pkgname=dotnet-build-deps
 # The version of the current source-built .NET of Arch Linux (dotnet-sdk): the runtime version and the
 # SDK's feature band and patch. The packages built from the VMR are pinned to exactly that release, so
 # the build never mixes packages of two VMR releases.
-pkgver=10.0.14.sdk114
+pkgver=11.0.1.sdk101
 pkgrel=1
 _runtimever=${pkgver%.sdk*}
 _sdkver=$_dotnetver.${pkgver##*.sdk}
