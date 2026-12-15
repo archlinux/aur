@@ -1,6 +1,6 @@
 pkgbase = synology-drive
 	pkgdesc = Desktop utility of the DSM add-on package, Synology Drive Server
-	pkgver = 4.2.0_20058
+	pkgver = 4.0.4_17894
 	pkgrel = 1
 	url = https://www.synology.com/en-global/releaseNote/SynologyDriveClient
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = synology-drive
 	conflicts = cloudstation-beta
 	conflicts = cloudstation-3.0
 	conflicts = cloudstation-drive
-	source_x86_64 = https://global.synologydownload.com/download/Utility/SynologyDriveClient/4.2.0-20058/Ubuntu/Installer/synology-drive-client-20058.x86_64.deb
-	sha256sums_x86_64 = 430031fdf5a12e655ce5cfc6b964d9b5cbdddebccdbf3fa6b5660546cb91f99d
+	source_x86_64 = https://global.synologydownload.com/download/Utility/SynologyDriveClient/4.0.4-17894/Ubuntu/Installer/synology-drive-client-17894.x86_64.deb
+	sha256sums_x86_64 = cb47f9f50dc03af5c66e04b2dd07b1d443da373d6d401b04c016aa8709f711b1
 
 pkgname = synology-drive
