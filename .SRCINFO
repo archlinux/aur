@@ -1,6 +1,6 @@
 pkgbase = python-pytango
 	pkgdesc = A python binding for the Tango control system
-	pkgver = 10.3.2
+	pkgver = 10.3.3
 	pkgrel = 1
 	url = https://gitlab.com/tango-controls/pytango
 	arch = x86_64
@@ -33,7 +33,7 @@ pkgbase = python-pytango
 	optdepends = python-opentelemetry-api: to add telemetry
 	optdepends = python-opentelemetry-exporter-otlp-proto-grpc: to add telemetry
 	optdepends = python-opentelemetry-exporter-otlp-proto-http: to add telemetry
-	source = https://gitlab.com/tango-controls/pytango/-/releases/v10.3.2/downloads/pytango-with-submodules-v10.3.2.tar.gz
-	sha256sums = 14985a2200aae469dc420acf30c694951a1c8b00931f44d2e6a3c644dce02f33
+	source = https://gitlab.com/tango-controls/pytango/-/releases/v10.3.3/downloads/pytango-with-submodules-v10.3.3.tar.gz
+	sha256sums = 5cb80fbb0e91759156eec611f8d09a7e0694c0168d615b3ffcbaee6be005d797
 
 pkgname = python-pytango

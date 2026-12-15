@@ -5,7 +5,7 @@
 
 _name=pytango
 pkgname=python-${_name}
-pkgver=10.3.2
+pkgver=10.3.3
 pkgrel=1
 pkgdesc="A python binding for the Tango control system"
 arch=("x86_64" "armv7h" "aarch64")
@@ -31,7 +31,7 @@ optdepends=(
 source=(
   "https://gitlab.com/tango-controls/${_name}/-/releases/v${pkgver}/downloads/${_name}-with-submodules-v${pkgver}.tar.gz"
 )
-sha256sums=('14985a2200aae469dc420acf30c694951a1c8b00931f44d2e6a3c644dce02f33')
+sha256sums=('5cb80fbb0e91759156eec611f8d09a7e0694c0168d615b3ffcbaee6be005d797')
 
 build() {
   cd "${_name}-with-submodules-v${pkgver}"
