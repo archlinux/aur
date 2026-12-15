@@ -1,8 +1,8 @@
 # Maintainer: fuero <fuerob@gmail.com>
 pkgname=gonzo
 # renovate: datasource=github-releases depName=control-theory/gonzo
-pkgver=0.4.3
-pkgrel=2
+pkgver=0.5.1
+pkgrel=1
 pkgdesc='TUI log analysis tool'
 arch=('x86_64' 'aarch64')
 url=https://github.com/control-theory/gonzo
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('glibc')
 makedepends=('git' 'go')
 source=("${url}/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-b2sums=('159f8900328bae85de7bd54a62037758835a0e69d80744d0c355ced1fe66a82669a40806c16a31a4b3c72e445e0784ca81199155b0eb3b93d44171ec402f16ad')
+b2sums=('40f1757712b006a5a166ae12ab08040c6f1c4b91c57e3ca75a52142fd17368592f6b8462b2995ba8c5a6c76594d2aab7a5524416e208610a34b05dd0f5d16f45')
 
 build() {
   local _x _commit

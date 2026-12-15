@@ -1,7 +1,7 @@
 pkgbase = gonzo
 	pkgdesc = TUI log analysis tool
-	pkgver = 0.4.3
-	pkgrel = 2
+	pkgver = 0.5.1
+	pkgrel = 1
 	url = https://github.com/control-theory/gonzo
 	arch = x86_64
 	arch = aarch64
@@ -9,7 +9,7 @@ pkgbase = gonzo
 	makedepends = git
 	makedepends = go
 	depends = glibc
-	source = https://github.com/control-theory/gonzo/archive/v0.4.3/gonzo-0.4.3.tar.gz
-	b2sums = 159f8900328bae85de7bd54a62037758835a0e69d80744d0c355ced1fe66a82669a40806c16a31a4b3c72e445e0784ca81199155b0eb3b93d44171ec402f16ad
+	source = https://github.com/control-theory/gonzo/archive/v0.5.1/gonzo-0.5.1.tar.gz
+	b2sums = 40f1757712b006a5a166ae12ab08040c6f1c4b91c57e3ca75a52142fd17368592f6b8462b2995ba8c5a6c76594d2aab7a5524416e208610a34b05dd0f5d16f45
 
 pkgname = gonzo
