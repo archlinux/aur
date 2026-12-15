@@ -2,10 +2,10 @@
 
 _pkgname="discord-phoenix"
 pkgname="${_pkgname}-sunbird-prerelease-bin"
-pkgver=2.0.101497
+pkgver=2.0.101686
 pkgrel=1
-_sunbird_ver="2026.12.13.2208-6e2a14fcb-pre.1797199733"
-_sunbird_rev="6e2a14fcb6288cf0721e0b9f6937738ecf33322a"
+_sunbird_ver="2026.12.14.1351-3317fb429-pre.1797256318"
+_sunbird_rev="3317fb429cc7577b4db40038a862e60a0e5d6776"
 pkgdesc="Discord Phoenix (development channel) with the Sunbird pre-release runtime"
 arch=("x86_64")
 url="https://github.com/sunbird-tools/sunbird"
@@ -86,8 +86,8 @@ noextract=(
   "${_pkgname}-${pkgver}.distro"
   "sunbird-prerelease-${_sunbird_ver}.tar.gz"
 )
-b2sums=('bfdf89daa9432fb74179608786acdca6ad4193ec093de1e42ae8c69f028d289057ee9e62f67cdae1ac38919595582ec05de7db2b45882cc0255830972c9db752'
-        '3387cac4357881620b9b70126c20729756d2621ad2a1c4cf024a3d5a94b4998ade5ae67d03a85b4378c09753a75b0e8bd4567663cdb991d89ed9fce0d49b4c7d'
+b2sums=('c9e4683f1b770ea55f8c28b887fd25513f7087c712eab890359fccd630d61b8483eb39441f144b52057256058bd812a736ab0a789a1fc524b2d398510115bd5b'
+        'a2505d9e18cd936c17d8c6070f3edd082a53b3003acad61b4ba2a6d56c6b4b4ac69d68124ad169927811a6b1e8135e94250ddde993efb053cd357957e5b9b476'
         '9dad35d859486784d89919d58f8046fcd4ed194355b4c4da911b1f566e9844a28ff9f6344862e654ae7f6e95c5619c9e5d4b3fc00f818c73a97e3f7c946c43e9'
         '80d5a1f7869a7888840700a6ca1fcaf04a67f9b4d1be2584bc7f41f72957b27d709bfc579aafc2cac952ba795bece29b0b5f084fae44fe05572afce88f1a11f2'
         '95555fe650769f6584dcd46ff26ac33c33cc0178ee126a1eaa82ef5ca99b127ec74b95b050a6058c2dc48c099aaa787c7377c63575114ad2603a708c5f0d64d7'
