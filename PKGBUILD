@@ -4,7 +4,7 @@
 
 pkgname=telegram-desktop-export-bin
 pkgver=7.5.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Telegram Desktop with export patches: media reused between exports, size limits per media type, no hangs on lost media'
 arch=('x86_64')
 url='https://github.com/Remenod/telegram-desktop-export'
@@ -23,6 +23,7 @@ depends=(
   'kcoreaddons'
   'libavif'
   'libdispatch'
+  'libdrm'
   'libfido2'
   'libgcc'
   'libheif'
@@ -73,7 +74,7 @@ conflicts=('telegram-desktop' 'telegram-desktop-export')
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/Remenod/telegram-desktop-export/releases/download/pkg-$pkgver-$pkgrel/telegram-desktop-export-$pkgver-$pkgrel-$CARCH.pkg.tar.zst")
 noextract=("telegram-desktop-export-$pkgver-$pkgrel-$CARCH.pkg.tar.zst")
-sha512sums_x86_64=('06b67d9ace962f6bc0c45c0b45d25ceaa7fbde8d717d6219f9392e6fa8d9f4c4c6e3e4f12f3f208c9c8136d4a4e5d700c0a862781feb9b8ec5c967a3f6ff6012')
+sha512sums_x86_64=('87252de305459aadc3e20ea4565c9a9f0b9b38f42b8c528aac566d186d9ce53e044d430a462f070b338382733c507e21165039c472fe4a7efd9951217158ec79')
 
 package() {
   bsdtar -xf "$srcdir/telegram-desktop-export-$pkgver-$pkgrel-$CARCH.pkg.tar.zst" -C "$pkgdir" \
