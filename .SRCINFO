@@ -1,6 +1,6 @@
 pkgbase = kanso-tui-bin
 	pkgdesc = Terminal cockpit for Jira, GitLab merge requests and Claude Code
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/koenhendriks/kanso
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = kanso-tui-bin
 	conflicts = kanso-tui
 	options = !strip
 	options = !debug
-	source = https://github.com/koenhendriks/kanso/releases/download/v0.5.0/kanso-0.5.0-x86_64-linux.tar.gz
-	sha256sums = 984f1d7e8a622d17422795201671691d6c36d6be063ba9f8822f3df41c274d6d
+	source = https://github.com/koenhendriks/kanso/releases/download/v0.5.1/kanso-0.5.1-x86_64-linux.tar.gz
+	sha256sums = 75e2a95776066190da8c74b3165c02251613dfe33d4e9678ec7af10531d13577
 
 pkgname = kanso-tui-bin
