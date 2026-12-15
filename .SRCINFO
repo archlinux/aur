@@ -1,6 +1,6 @@
 pkgbase = arma3-unix-launcher-bin
 	pkgdesc = Launcher for ArmA 3 on Linux and Mac OS X (with Steamworks SDK)
-	pkgver = 461.6d9dd42
+	pkgver = 465.a43ad2f
 	pkgrel = 1
 	url = https://github.com/muttleyxd/arma3-unix-launcher
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = arma3-unix-launcher-bin
 	depends = spdlog
 	provides = arma3-unix-launcher
 	conflicts = arma3-unix-launcher
-	source = https://github.com/muttleyxd/arma3-unix-launcher/releases/download/commit-461/arma3-unix-launcher-461.6d9dd42-1-x86_64.pkg.tar.zst
-	sha256sums = 2035f2473194b9d82080ec04952bfe0165db5d42ac948fd5a185ac94a299c9bf
+	source = https://github.com/muttleyxd/arma3-unix-launcher/releases/download/commit-465/arma3-unix-launcher-465.a43ad2f-1-x86_64.pkg.tar.zst
+	sha256sums = c085dce25006730af9c5148dc3a765bab10ad433c114a16e9c239ebfe2f4fe81
 
 pkgname = arma3-unix-launcher-bin
