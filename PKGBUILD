@@ -1,6 +1,6 @@
 # Maintainer: Patrick Bergner <aur-contact@rldn.de>
 pkgname=jrp
-pkgver=1.2.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc='JSON formatter that lays out a document by the shape of the data'
 arch=('x86_64' 'aarch64')
@@ -8,7 +8,7 @@ url='https://github.com/patrickbergner/json-really-pretty-cli'
 license=('MIT')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ba451297e956745a88194df7d351aae346455e1fbd2bbfb768606b592d7c8415')
+sha256sums=('8cebf59d008b33229e0beb99b6785f10c788e09e2ddeaa8b0f917f0fea5e87c1')
 
 # The module cache stays inside $srcdir, so the build leaves nothing in ~/go
 _goenv() {
