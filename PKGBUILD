@@ -3,7 +3,7 @@
 # This file is maintained in https://github.com/markusressel/fan2go-tui/tree/main/packaging/aur/fan2go-tui-git
 # and published to the AUR with packaging/aur/publish.sh (see RELEASING.md). Don't edit it on the AUR directly.
 pkgname=fan2go-tui-git
-pkgver=0.5.0.r0.gf915e5b
+pkgver=0.6.0.r0.g645606f
 pkgrel=1
 pkgdesc="Terminal UI for fan2go."
 arch=('x86_64')
