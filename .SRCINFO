@@ -1,6 +1,6 @@
 pkgbase = static-web-server-git
 	pkgdesc = A cross-platform, high-performance and asynchronous web server for static files-serving
-	pkgver = 2.40.1.r14.g08900b36
+	pkgver = 2.44.4.r119.g1e003b3b
 	pkgrel = 1
 	url = https://static-web-server.net/
 	arch = i686
@@ -11,8 +11,7 @@ pkgbase = static-web-server-git
 	makedepends = cargo
 	depends = glibc
 	depends = libgcc
-	depends = zlib
-	provides = static-web-server=2.40.1.r14.g08900b36
+	provides = static-web-server=2.44.4.r119.g1e003b3b
 	conflicts = static-web-server
 	options = !lto
 	backup = etc/default/static-web-server

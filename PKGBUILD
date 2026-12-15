@@ -1,13 +1,13 @@
 # Maintainer: Chocobo1 <chocobo1 AT archlinux DOT net>
 
 pkgname=static-web-server-git
-pkgver=2.40.1.r14.g08900b36
+pkgver=2.44.4.r119.g1e003b3b
 pkgrel=1
 pkgdesc="A cross-platform, high-performance and asynchronous web server for static files-serving"
 arch=('i686' 'x86_64')
 url="https://static-web-server.net/"
 license=('Apache-2.0' 'MIT')
-depends=('glibc' 'libgcc' 'zlib')
+depends=('glibc' 'libgcc')
 makedepends=('git' 'cargo')
 provides=("static-web-server=$pkgver")
 conflicts=('static-web-server')
