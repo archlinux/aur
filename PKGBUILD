@@ -1,15 +1,19 @@
 # Maintainer: Sato Ki <satoki at em dot advant dot click>
 pkgname=qfinderpro-bin
-pkgver=7.14.1.0727
+pkgver=7.14.2.1106
 pkgrel=1
 pkgdesc="Quickly find and easily access all of the QNAP NAS on the same LAN."
 url="https://www.qnap.com/en/utilities/essentials"
 arch=('x86_64')
-license=('custom')
+license=('LicenseRef-QNAP')
 makedepends=('patchelf')
+# Not listed on purpose: mtdev, libinput, tslib and systemd-libs. Only the
+# bundled linuxfb and eglfs Qt plugins need them, and those target framebuffer
+# and embedded systems. The app is X11 only (the bundled Qt ships the xcb
+# platform plugin but no Wayland one), so on Wayland it runs through XWayland.
+# Qt5 and OpenSSL 3 are bundled as well, so they are not listed either.
 depends=(
   'dbus'
-  'desktop-file-utils'
   'fontconfig'
   'freetype2'
   'gcc-libs'
@@ -35,19 +39,15 @@ source=(
   "QfinderPro.sh.patch"
   "QfinderUpload.sh.patch"
 )
-noextract=()
 sha256sums=(
-  '88ec61efcb643c710fa8c91dd0e1d1001244fb568b4cee5fd5a8ed0f1ea84844'
+  '85b46a68fab24d63c1cf94d603aa2c0ae9404356b0b6d4dd88d685d55b10a486'
   '3994451507c01136c178feabd411ea7dbb44616370a174af34931a6114dc19ee'
-  'd100cbe26eadfef6a7047569f276547825f72c7a14e1845d2366819205cf7abe'
-  'aa1ff8338052ae63e8380d80ac35f0cd702c2bab1157187a78043f73bb3f848a'
+  'f60bbfb316b0332505219e0d0f464c7afcd98013e2d5056b5c46b2a322bc774a'
+  'b2ff9607cc148a237a5942b033b540e08e94b1bce3957f633e08a43d8bf3c26a'
 )
 
 package() {
-  cd $srcdir
-
-  ar x "${pkgname}-${pkgver}.deb"
-
+  # makepkg already unpacked the deb, which leaves data.tar.zst in ${srcdir}.
   # The upstream deb ships binaries in /usr/local/bin/QNAP and the bundled Qt5
   # in /usr/local/lib/QNAP; merge both into /opt/QNAP/QfinderPro.
   tar --no-same-owner --transform='s#usr/local/bin/QNAP#opt/QNAP#' \
@@ -61,7 +61,19 @@ package() {
   patch "${pkgdir}/opt/QNAP/QfinderPro/QfinderPro.sh" < "${srcdir}/QfinderPro.sh.patch"
   patch "${pkgdir}/opt/QNAP/QfinderPro/QfinderUpload.sh" < "${srcdir}/QfinderUpload.sh.patch"
 
-  # QfinderPro's RUNPATH still points at the old /usr/local location.
-  patchelf --set-rpath '$ORIGIN' "${pkgdir}/opt/QNAP/QfinderPro/QfinderPro" \
-                                 "${pkgdir}/opt/QNAP/QfinderPro/QfinderUpload"
+  # The RUNPATHs still point at the upstream build tree (/usr/local, /opt/Qt,
+  # ../../lib). Point them at the install directory instead. This replaces the
+  # LD_LIBRARY_PATH export of the launchers (removed by their patches), which
+  # leaked the bundled Qt and OpenSSL into the browser and other helpers.
+  local _dir="${pkgdir}/opt/QNAP/QfinderPro"
+  find "${_dir}" -maxdepth 1 -type f \( -name '*.so*' -o -name QfinderPro -o -name QfinderUpload \) \
+      -exec patchelf --set-rpath '$ORIGIN' {} +
+  find "${_dir}" -mindepth 2 -type f -name '*.so' \
+      -exec patchelf --set-rpath '$ORIGIN/..' {} +
+
+  # Dev files: static libraries and unversioned .so symlinks, no headers ship.
+  find "${_dir}" -maxdepth 1 \( -name '*.a' -o -type l -name '*.so' \) -delete
+
+  install -Dm644 "${_dir}/License/QfinderThirdPartySoftwareNotices.htm" \
+      "${pkgdir}/usr/share/licenses/${pkgname}/QfinderThirdPartySoftwareNotices.htm"
 }

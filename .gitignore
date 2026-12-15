@@ -1,0 +1,6 @@
+# Ignore everything, then allow only the files that belong in the AUR repo
+*
+!.gitignore
+!PKGBUILD
+!.SRCINFO
+!*.patch
