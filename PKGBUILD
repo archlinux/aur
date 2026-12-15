@@ -1,6 +1,6 @@
 # Maintainer: Kemel Zaidan <kemelzaidan at gmail dot com>
 pkgname=updo
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc="Uptime monitoring CLI tool with alerting and advanced settings"
 arch=('i686' 'x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('glibc')
 makedepends=('go' 'zip')
 options=("strip" "buildflags")
 source=("$url/archive/refs/tags/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('0f3f649ba5d88106ebd765a410d0de5f42537793b82c5f1611d2d91a75e8dbc9')
+sha256sums=('02672dd148135d78edb18ee88e9fd6b6b208c42a2a6922970d4eb38e482cc26b')
 
 prepare(){
     cd "$pkgname-$pkgver"
