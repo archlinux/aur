@@ -1,18 +1,18 @@
 pkgbase = metamorph-bin
 	pkgdesc = Gym workout tracker (desktop app)
-	pkgver = 0.1.31
+	pkgver = 0.1.32
 	pkgrel = 1
 	url = https://github.com/swarnimcodes/metamorph
 	arch = x86_64
 	license = MIT
 	depends = webkit2gtk-4.1
 	depends = gtk3
-	provides = metamorph=0.1.31
+	provides = metamorph=0.1.32
 	conflicts = metamorph
 	options = !debug
-	source = metamorph-0.1.31.deb::https://github.com/swarnimcodes/metamorph/releases/download/v0.1.31/Metamorph-0.1.31-linux-amd64.deb
-	source = metamorph-0.1.31-LICENSE::https://raw.githubusercontent.com/swarnimcodes/metamorph/v0.1.31/LICENSE
-	sha256sums = cacff52a3cf26101dea231cc9388b68ba1fdaea77a5ed3dee4a42c315d442d6b
+	source = metamorph-0.1.32.deb::https://github.com/swarnimcodes/metamorph/releases/download/v0.1.32/Metamorph-0.1.32-linux-amd64.deb
+	source = metamorph-0.1.32-LICENSE::https://raw.githubusercontent.com/swarnimcodes/metamorph/v0.1.32/LICENSE
+	sha256sums = 2db160860c5f64721f0ded0b6092aaeb9d837a610aabc4e636f344c164197e38
 	sha256sums = fca9b3ecac64f6a5f5c9f38de72e5d0974f1ef1a50782120d09f96e1ad0db2be
 
 pkgname = metamorph-bin
