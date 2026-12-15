@@ -1,7 +1,7 @@
 # Maintainer: Santiago Burgos <santiago.burgos1089@gmail.com>
 
 pkgname=lightdm-settings
-pkgver=2.1.4
+pkgver=2.1.5
 pkgrel=1
 pkgdesc="A configuration tool for the LightDM display manager "
 arch=('any')
@@ -19,7 +19,7 @@ optdepends=(
     'lightdm-guest: Enable guest session options'
 )
 source=("${pkgname}-${pkgver}.tar.gz::$url/archive/${pkgver}.tar.gz")
-sha256sums=('a108568a89c7e9161a61161d872690b72518c5807eae00e1d1d157e9a5fc8136')
+sha256sums=('f0f16279c5a44e3c7333b859e29ef5170029b2d74e7e7b161e994a83cc0fcb25')
 
 build() {
     cd "$pkgname-$pkgver"
