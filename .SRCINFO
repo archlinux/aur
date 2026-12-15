@@ -1,6 +1,6 @@
 pkgbase = soroi-manifest
 	pkgdesc = A clean device manager: every piece of hardware, its driver and live state, with Rosé Pine themes
-	pkgver = 0.4.1
+	pkgver = 0.4.2
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = soroi-manifest
 	depends = libxrandr
 	depends = hwdata
 	depends = udisks2
-	source = soroi-manifest-0.4.1.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/manifest-v0.4.1.tar.gz
-	sha256sums = 93c449c78158466e44b65802f90abd2a8bb61bfef3535f628f4ed18f8e79e8ee
+	source = soroi-manifest-0.4.2.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/manifest-v0.4.2.tar.gz
+	sha256sums = 3a86f305205ce297897f0c64d24f48fb215795a6ec1825c2ba3e1927b308e29d
 
 pkgname = soroi-manifest

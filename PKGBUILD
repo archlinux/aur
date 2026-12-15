@@ -2,7 +2,7 @@
 # Builds manifest from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-manifest
 _app=manifest
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="A clean device manager: every piece of hardware, its driver and live state, with Rosé Pine themes"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ license=('MIT')
 depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'hwdata' 'udisks2')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('93c449c78158466e44b65802f90abd2a8bb61bfef3535f628f4ed18f8e79e8ee')
+sha256sums=('3a86f305205ce297897f0c64d24f48fb215795a6ec1825c2ba3e1927b308e29d')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
@@ -36,7 +36,6 @@ package() {
   cd "soroi-desktop-$_app-v$pkgver"
   install -Dm755 target/release/manifest "$pkgdir/usr/bin/manifest"
   install -Dm644 apps/manifest/assets/manifest.desktop "$pkgdir/usr/share/applications/manifest.desktop"
-  install -Dm644 apps/manifest/assets/manifest.shortcuts "$pkgdir/usr/share/beacon/shortcuts/manifest.shortcuts"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "apps/manifest/assets/icons/manifest-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/manifest.png"
   done
