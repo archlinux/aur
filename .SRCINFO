@@ -1,6 +1,6 @@
 pkgbase = cogfly-git
 	pkgdesc = A cross-platform mod manager for Hollow Knight: Silksong. (Git)
-	pkgver = r8a67ff2
+	pkgver = 5117deb
 	pkgrel = 1
 	url = https://github.com/Nix-main/Cogfly
 	arch = x86_64

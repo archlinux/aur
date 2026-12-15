@@ -1,6 +1,6 @@
 #AUR package maintainer: L1oly, Cogfly creator: Nix-main on Github
 pkgname=cogfly-git
-pkgver=r8a67ff2
+pkgver=5117deb
 pkgrel=1
 pkgdesc="A cross-platform mod manager for Hollow Knight: Silksong. (Git)"
 arch=(x86_64)
@@ -20,7 +20,7 @@ sha256sums=('SKIP'
 pkgver() {
   cd "${srcdir}/Cogfly"
   git describe --long --tags 2>/dev/null | sed 's/\([^-]*-\)*g/r/;s/-/./g' ||
-  printf "1.2.5.r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  printf "1.3.0.r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
 prepare() {
@@ -30,11 +30,12 @@ prepare() {
 }
 
 build() {
+  export JAVA_HOME=/usr/lib/jvm/default
   cd "${srcdir}/Cogfly"
   chmod +x ./gradlew
   ./gradlew clean shadowJar
   mkdir -p out
-  /usr/lib/jvm/java-25-openjdk/bin/jpackage \
+  "$JAVA_HOME/bin/jpackage" \
             --input build/libs \
             --main-jar Cogfly-git.jar \
             --name cogfly \
