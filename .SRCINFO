@@ -1,6 +1,6 @@
 pkgbase = soroi-matinee
 	pkgdesc = A video and audio player: every format mpv plays, resume, subtitles and keyboard control
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = soroi-matinee
 	depends = yt-dlp
 	optdepends = ffmpeg: previews on the seek bar
 	optdepends = zenity: the open file dialog
-	source = soroi-matinee-0.1.1.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/matinee-v0.1.1.tar.gz
-	sha256sums = 5de070f285a3f9321c71098fa35419585628ae819dc6bf4cf9ecf31b3eb01e96
+	source = soroi-matinee-0.1.2.tar.gz::https://github.com/soroistack/soroi-desktop/archive/refs/tags/matinee-v0.1.2.tar.gz
+	sha256sums = c14ce6038c96c680cca20453398b52a8261518a05c4694c8f36b253a761e325a
 
 pkgname = soroi-matinee
