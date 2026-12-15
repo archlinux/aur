@@ -1,4 +1,10 @@
 pre_remove() {
+    # turn off the background persistence timer if it is enabled
+    if systemctl is-enabled ryzenadj-gtk-persist.timer >/dev/null 2>&1; then
+        echo "  -> Disabling ryzenadj-gtk-persist.timer..."
+        systemctl disable --now ryzenadj-gtk-persist.timer >/dev/null 2>&1 || true
+    fi
+
     # turn off the boot service if it is enabled
     if systemctl is-enabled ryzenadj-gtk-apply.service >/dev/null 2>&1; then
         echo "  -> Disabling ryzenadj-gtk-apply.service..."
@@ -7,7 +13,12 @@ pre_remove() {
 }
 
 post_remove() {
-    # reload systemd so it knows the service is gone
+    # clean up any timer interval drop-in
+    if [ -d /etc/systemd/system/ryzenadj-gtk-persist.timer.d ]; then
+        rm -rf /etc/systemd/system/ryzenadj-gtk-persist.timer.d
+    fi
+
+    # reload systemd so it knows the units are gone
     echo "  -> Reloading systemd daemon..."
     systemctl daemon-reload >/dev/null 2>&1 || true
 
