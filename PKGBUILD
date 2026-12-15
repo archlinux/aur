@@ -7,7 +7,7 @@
 _pkgorg=codeberg.org/mipi
 _pkgname=gnome-backup
 pkgname=${_pkgname}-git
-pkgver=0.2.1.r0.g3964caf
+pkgver=0.3.0.r0.g8be1b63
 pkgrel=1
 pkgdesc="Backup and restore GNOME settings and shell extensions"
 arch=(
