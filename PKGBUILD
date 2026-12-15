@@ -47,7 +47,7 @@ build() {
   cmake -S $_name -B build -G Ninja \
       -DCMAKE_BUILD_TYPE=Release \
       -DCMAKE_INSTALL_PREFIX=/usr \
-      -DLLAMA_BUILD_APP=OFF \
+      -DLLAMA_BUILD_APP=ON \
       -DLLAMA_BUILD_EXAMPLES=OFF \
       -DLLAMA_BUILD_SERVER=ON \
       -DLLAMA_BUILD_TESTS=OFF \
