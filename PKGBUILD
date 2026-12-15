@@ -1,6 +1,6 @@
 # Maintainer: DarKouto (Daniel Couto) <https://github.com/DarKouto>
 pkgname=lyra-music-bin
-pkgver=1.0.42
+pkgver=1.0.43
 pkgrel=0
 pkgdesc="Lyra Music Desktop - Official AppImage version"
 arch=('x86_64')
@@ -11,7 +11,7 @@ options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.AppImage::${url}/releases/download/v${pkgver}/Lyra-Music-${pkgver}-x86_64.AppImage")
 
 # Checksums
-sha256sums=('9a04d8b2240f74a175c34282dd8183393c096fd7ff0cc7dd8eef2bcf5b41f28c')
+sha256sums=('ce9a8a1f77b11f821e5beed30ea4bf5b2a207cf85c591e1e1b9711bb83e9dc7f')
 
 # Extract AppImage contents to the squashfs-root folder
 prepare() {
