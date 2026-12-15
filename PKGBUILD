@@ -2,7 +2,7 @@
 
 pkgname=python-cheby-git
 _name=${pkgname#python-%-git}
-pkgver=1.7.2
+pkgver=1.8.0
 pkgrel=1
 pkgdesc="The Cheby project aims at defining a file format to describe the HW/SW interface (the memory map), and a set of tools to generate HDL, drivers, documentation... from these files."
 arch=('any')
@@ -12,7 +12,7 @@ depends=(
 	'python'
 	'python-pyaml'
 )
-makedepends=(python-build python-installer python-wheel)
+makedepends=(python-build python-installer python-wheel python-setuptools-scm)
 source=("${_name}-${pkgver}::git+https://gitlab.cern.ch/be-cem-edl/common/cheby#tag=v${pkgver}")
 sha256sums=('SKIP')
 
