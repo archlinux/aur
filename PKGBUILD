@@ -1,16 +1,30 @@
 # Maintainer: Nythera Dev <https://github.com/Nythera-Dev>
-# nythera-revision: bc96c22a71d4741f207be87924ede7742ecc32c9
+# nythera-revision: 33aa52732205006b27f12773109daec417eaaa4b
 _pkgname=nythera-files
 pkgname=${_pkgname}-git
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc='Nythera Files native Wayland file manager'
 arch=(x86_64)
 url='https://github.com/Nythera-Dev/Nythera-Files'
 license=(MIT)
-depends=(libblake3 xxhash 'nythera-lib-git>=0.7.0-2' libnythera_lib.so
+depends=(cairo libglvnd libblake3 xxhash
+         'nythera-lib-core-git>=0.8.0-1' libnythera_core.so
+         'nythera-lib-config-git>=0.8.0-1' libnythera_config.so
+         'nythera-lib-filesystem-git>=0.8.0-1' libnythera_filesystem.so
+         'nythera-lib-network-git>=0.8.0-1' libnythera_network.so
+         'nythera-lib-discovery-git>=0.8.0-1' libnythera_discovery.so
+         'nythera-lib-imaging-git>=0.8.0-1' libnythera_imaging.so
+         'nythera-lib-metadata-core-git>=0.8.0-1' libnythera_metadata_core.so
+         'nythera-lib-metadata-documents-git>=0.8.0-1' libnythera_metadata_documents.so
+         'nythera-lib-metadata-media-git>=0.8.0-1' libnythera_metadata_media.so
+         'nythera-lib-metadata-images-git>=0.8.0-1' libnythera_metadata_images.so
+         'nythera-lib-theme-git>=0.8.0-1' libnythera_theme.so
+         'nythera-lib-gui-git>=0.8.0-1' libnythera_gui.so
+         'nythera-lib-widgets-git>=0.8.0-1' libnythera_widgets.so
+         'nythera-lib-filedialogs-git>=0.8.0-1' libnythera_filedialogs.so
          desktop-file-utils gdk-pixbuf2 glib2 glibc jemalloc 'libarchive>=3.4.0' libgcc libstdc++
-         libxkbcommon polkit shared-mime-info tomlplusplus wayland xz zlib
+         libxkbcommon polkit shared-mime-info sqlite tomlplusplus wayland xz zlib
          gvfs gvfs-afc gvfs-dnssd gvfs-gphoto2 gvfs-smb gvfs-mtp gvfs-nfs
          udisks2 ffmpeg poppler)
 optdepends=(
