@@ -1,47 +1,68 @@
-# Maintainer: Spark Xia <legion_REMOVE_THIS_20220808&#64;gmail&#46;com>
+# Maintainer: hoywu <wu_git [at-symbol] outlook [dot] com>
+# Contributor: Spark Xia <legion20220808 [at] gmail [dot] com>
+
 pkgname=longbridge-pro
-pkgver=0.7.0        # upstream "v0.6.0"
+pkgver=1.3.1
+# The stable release manifest includes the build commit in the archive name.
+_commit=144cc32
 pkgrel=1
-pkgdesc="Longbridge Pro – professional trading platform"
+pkgdesc="Professional desktop trading platform for global markets"
 arch=('x86_64')
-options=('!emptydirs' '!debug')
-license=('LicenseRef-Longbridge-Proprietary')
 url="https://longbridge.com/desktop"
+license=('LicenseRef-Longbridge-Proprietary')
 depends=(
-  'webkit2gtk-4.1' 'alsa-lib' 
+  'alsa-lib'
+  'glib2'
+  'glibc'
+  'gtk3'
+  'hicolor-icon-theme'
+  'libegl'
+  'libgcc'
+  'libsoup3'
+  'libstdc++'
+  'libx11'
+  'libxcb'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'wayland'
+  'webkit2gtk-4.1'
+  'xdg-utils'
 )
+optdepends=(
+  'vulkan-driver: Vulkan rendering'
+  'xdg-desktop-portal-impl: Native file picker integration'
+  'org.freedesktop.secrets: Credential storage'
+)
+conflicts=('longbridge-bin' 'longbridge-pro-appimage')
+options=('strip' '!debug')
+
+# The terms URL is unversioned. Update the cache filename and checksum together.
+_license=longbridge-pro-terms-sg-20260309.md
 source=(
-  "https://assets.lbctrl.com/github/release/longbridge-desktop/stable/longbridge-v${pkgver}-linux-x86_64.deb"
-  "https://pub.lbkrs.com/static/offline/202508/FN9DnQt1WuLR5Wmz/LBPL_Platform_TnCs_3_December_2024.pdf"
+  "https://assets.lbkrs.com/github/release/longbridge-desktop/stable/longbridge-v${pkgver}-g${_commit}-linux-x86_64.tar.gz"
+  "${_license}::https://longbridge.com/sg/en/support/topics/Other/user-agreement.md"
 )
-sha256sums=(
-  '9d746e9ce96100255d2e570c8c7e3006614501d1c732c610ec6b8234501f80f4' # .deb
-  'c7ed0deafa4570da6fd7d173f8be759645673ee55d3a41ef9473e0d6658ad231' # EULA
-)
+sha256sums=('aa6e4b3405d68e59b5b5e80190c6c20884de76c57eb61c3cb594642fed6ead24'
+            'fa37c79013e0bff36d55cadb0ce275fa87b9580c32613e8ae0dedb75cd461a72')
 
 prepare() {
-  bsdtar -xf "longbridge-v${pkgver}-linux-x86_64.deb"
-  bsdtar -xf data.tar.zst
+  # The Longbridge CLI owns /usr/bin/longbridge.
+  sed -i -E \
+    -e 's/^Name=Longbridge$/Name=Longbridge Pro/' \
+    -e 's/^(TryExec|Exec)=longbridge$/\1=longbridge-desktop/' \
+    longbridge.app/share/applications/longbridge-desktop.desktop
 }
 
 package() {
+  install -Dm755 longbridge.app/bin/longbridge "${pkgdir}/usr/bin/longbridge-desktop"
+  install -Dm644 longbridge.app/share/applications/longbridge-desktop.desktop \
+    -t "${pkgdir}/usr/share/applications/"
 
-  install -Dm755 usr/local/bin/longbridge \
-    "${pkgdir}/usr/bin/longbridge"
+  local icons=longbridge.app/share/icons/hicolor
+  install -Dm644 "${icons}/512x512/apps/longbridge.png" \
+    -t "${pkgdir}/usr/share/icons/hicolor/512x512/apps/"
+  install -Dm644 "${icons}/1024x1024/apps/longbridge.png" \
+    -t "${pkgdir}/usr/share/icons/hicolor/512x512@2/apps/"
 
-  # # Symlink launcher
-  # install -d "${pkgdir}/usr/bin"
-  # ln -s "/opt/${pkgname}/bin/longbridge" "${pkgdir}/usr/bin/longbridge-pro"
-
-  # Desktop entry & icons
-  install -Dm644 usr/share/applications/longbridge.desktop \
-    "${pkgdir}/usr/share/applications/longbridge.desktop"
-  install -Dm644 usr/share/icons/hicolor/512x512/apps/longbridge.png \
-    "${pkgdir}/usr/share/icons/hicolor/512x512/apps/longbridge.png"
-  install -Dm644 usr/share/icons/hicolor/1024x1024/apps/longbridge.png \
-    "${pkgdir}/usr/share/icons/hicolor/1024x1024/apps/longbridge.png"
-
-  install -Dm644 ./LBPL_Platform_TnCs_3_December_2024.pdf \
-    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 "${_license}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.md"
 }
-
