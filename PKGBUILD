@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Terminal-based Docker image layer inspector"
 
-pkgver=1.6.4
+pkgver=1.7.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -26,8 +26,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('7fd46e8bc52cb7e44afd08a3e29a035fd100745ff11c06f36902e95e116d01dc')
-sha256sums_aarch64=('f562e2b1a9b0cde5cf406fa1f5fdcab3849bf73a50bb33537fb521f96331115c')
+sha256sums_x86_64=('8ef4329c699d0339688b931dd5a50236dcffd92e023731f4c0d4fd8c2f7958ea')
+sha256sums_aarch64=('aabb6f8e15b09b365e0b2756a870fe0e97db9de05a2a9cefcbe1415baf0e4587')
 
 
 build() {
