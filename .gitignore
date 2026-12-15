@@ -4,3 +4,4 @@ rune-ide-bin-*.deb
 rune-ide-bin-*.tar.gz
 pkg/
 src/
+*.log

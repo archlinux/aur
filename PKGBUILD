@@ -32,7 +32,7 @@ source_x86_64=(
 source_aarch64=(
     "$pkgname-$pkgver-linux-arm64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linux-arm64.tar.gz"
 )
-# upstream's LICENSE at the release tag, refreshed by `make update-sources`
+# upstream's LICENSE at the release tag, refreshed by `make sources`
 source=(
     "LICENSE"
 )
