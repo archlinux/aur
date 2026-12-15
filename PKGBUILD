@@ -1,7 +1,7 @@
 # Maintainer: Santiago Burgos <santiago.burgos1089@gmail.com>
 
 pkgname=cinnamon-doc
-pkgver=6.8.4
+pkgver=6.8.7
 _pkgver=mint27
 pkgrel=1
 pkgdesc='Code documentation for various Cinnamon components.'
@@ -13,7 +13,7 @@ depends=(
     'devhelp'
 )
 source=("${pkgname}_${pkgver}.deb::${url}/${pkgname}_${pkgver}+${_pkgver}_all.deb")
-sha256sums=('5a1490fbc7451012878e35a1c5bc5020e0466ebe64dab1a9bcff0a61b2eca335')
+sha256sums=('72e9e29b7f49d34b31e97b4503f24b8bf8f32e42a38a7c9c2cb09065eefdfe22')
 
 package() {
     tar xf "${srcdir}/data.tar.xz"

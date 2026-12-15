@@ -1,13 +1,13 @@
 pkgbase = cinnamon-doc
 	pkgdesc = Code documentation for various Cinnamon components.
-	pkgver = 6.8.4
+	pkgver = 6.8.7
 	pkgrel = 1
 	url = http://packages.linuxmint.com/pool/backport/c/cinnamon
 	arch = any
 	license = GPL-3.0-or-later
 	depends = cinnamon
 	depends = devhelp
-	source = cinnamon-doc_6.8.4.deb::http://packages.linuxmint.com/pool/backport/c/cinnamon/cinnamon-doc_6.8.4+mint27_all.deb
-	sha256sums = 5a1490fbc7451012878e35a1c5bc5020e0466ebe64dab1a9bcff0a61b2eca335
+	source = cinnamon-doc_6.8.7.deb::http://packages.linuxmint.com/pool/backport/c/cinnamon/cinnamon-doc_6.8.7+mint27_all.deb
+	sha256sums = 72e9e29b7f49d34b31e97b4503f24b8bf8f32e42a38a7c9c2cb09065eefdfe22
 
 pkgname = cinnamon-doc
