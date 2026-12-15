@@ -1,27 +1,21 @@
 pkgbase = python-telegram
 	pkgdesc = Python API for the tdlib library
-	pkgver = 0.19.0
-	pkgrel = 2
+	pkgver = 2.0.0
+	pkgrel = 1
 	url = https://github.com/alexander-akhmetov/python-telegram
-	arch = x86_64
+	arch = any
 	license = MIT
 	makedepends = git
-	makedepends = openssl-1.1
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-setuptools
 	makedepends = python-setuptools-scm>=6.2
 	makedepends = python-wheel
-	depends = gcc-libs
-	depends = glibc
-	depends = libcrypto.so=1.1
-	depends = libssl.so=1.1
-	depends = python
-	depends = zlib
+	depends = python>=3
 	depends = libtd
 	depends = python-telegram-text
 	conflicts = python-telegram-bot
-	source = python-telegram-0.19.0.tar.gz::https://github.com/alexander-akhmetov/python-telegram/archive/0.19.0.tar.gz
-	sha256sums = dbd7a1bf313465f5fdcfd774737b197fbc3836821a4e5c57bf3fc1528d9247e0
+	source = python-telegram-2.0.0.tar.gz::https://github.com/alexander-akhmetov/python-telegram/archive/2.0.0.tar.gz
+	sha256sums = 3681c673253e61528e100938a1afcf9f3c7a318897b57121365f3dc9d859a653
 
 pkgname = python-telegram
