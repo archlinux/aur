@@ -1,7 +1,7 @@
 # Maintainer: Thulinma <jaron@vietors.com>
 pkgname=mistserver-git
 pkgdesc="The MistServer media server toolkit, unstable development branch"
-pkgver=3.11.2
+pkgver=3.13.1
 pkgver() {
   cd "${srcdir}/${pkgname}"
   git describe
@@ -24,7 +24,7 @@ build() {
   cd "${srcdir}/${pkgname}"
   meson setup build --buildtype release --prefix "${pkgdir}/usr" --force-fallback-for mbedtls,usrsctp,srt -DRELEASE="Generic_${CARCH}"
   cd build
-  meson configure -Dmbedtls:default_library=static -Dusrsctp:default_library=static -Dsrt:default_library=static
+  meson configure -Dmbedtls:default_library=static -Dusrsctp:default_library=static -Dlibsrt:default_library=static
   ninja
 }
 

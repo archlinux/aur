@@ -1,6 +1,6 @@
 pkgbase = mistserver-git
 	pkgdesc = The MistServer media server toolkit, unstable development branch
-	pkgver = 3.11.2
+	pkgver = 3.13.1
 	pkgrel = 1
 	url = https://mistserver.org
 	arch = i686
