@@ -15,17 +15,17 @@ source=("${pkgname}::git+https://git.sr.ht/~technomancy/antifennel")
 sha256sums=('SKIP')
 
 pkgver() {
-  cd "${pkgname}"
-  git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+	cd "${pkgname}"
+	git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {
-  cd "${pkgname}"
-  make
+	cd "${pkgname}"
+	make
 }
 
 package() {
-  cd "${pkgname}"
-  make install PREFIX="$pkgdir/usr"
-  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
+	cd "${pkgname}"
+	make install PREFIX="$pkgdir/usr"
+	install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
