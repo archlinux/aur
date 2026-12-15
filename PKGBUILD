@@ -1,7 +1,7 @@
 # Maintainer: kilo
 
 pkgname='kilo-bin'
-pkgver=7.8.40
+pkgver=7.9.0
 _subver=
 options=('!debug' '!strip')
 pkgrel=1
@@ -14,9 +14,9 @@ conflicts=('kilo')
 depends=('ripgrep')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/Kilo-Org/kilocode/releases/download/v${pkgver}${_subver}/kilo-linux-arm64.tar.gz")
-sha256sums_aarch64=('3e7b140cd446c09b1f48589085d7b4b975889e37255eb4d71ebf80b506f54661')
+sha256sums_aarch64=('6a3d20acaf71092131201ecc3e7644f7f93394e2c2c280e39172816a241b5d0e')
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/Kilo-Org/kilocode/releases/download/v${pkgver}${_subver}/kilo-linux-x64.tar.gz")
-sha256sums_x86_64=('5ccdd8972f1b57306c28e613a1810b87a95224d966b381897a12bdae4d9bf0d1')
+sha256sums_x86_64=('eccc34f8d4cfbbc84390cd365f500b85e6de35c9d8b7064d97dec44af1279ff8')
 
 package() {
   install -Dm755 ./kilo "${pkgdir}/usr/lib/kilo/kilo"
