@@ -1,7 +1,7 @@
 # Maintainer: txtsd <aur.archlinux@ihavea.quest>
 
 pkgname=spoofdpi
-pkgver=1.8.1
+pkgver=1.8.2
 pkgrel=1
 pkgdesc='A simple and fast anti-censorship tool written in Go'
 arch=(x86_64 armv7h aarch64)
@@ -15,7 +15,7 @@ source=(
   "${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz"
   "${pkgname}.service"
 )
-sha256sums=('99986c7284c53867cd19912eb4b8c0cf657fcd80070e183337b0b9d60b27319f'
+sha256sums=('a548fcd6c803f1ad42fd6573502e68c8d66519612aa7a860f7d162ccb85f605f'
             '5143220d0ef59006190af4a838cb029a31512f3056a100d8b22233dd46376041')
 
 prepare() {
