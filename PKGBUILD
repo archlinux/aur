@@ -1,7 +1,7 @@
 # shellcheck disable=SC2154
 # Maintainer: Bas <hi@bas.sh>
 pkgname=goat-cli
-pkgver=0.2.10 # renovate: datasource=github-tags depName=bluesky-social/goat
+pkgver=0.2.11 # renovate: datasource=github-tags depName=bluesky-social/goat
 pkgrel=1
 pkgdesc="Go AT protocol CLI tool"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('glibc')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/bluesky-social/goat/archive/v$pkgver.tar.gz")
-sha256sums=('259ade7fab8301c65a88d3a4add23b1a286bc3ff0b7bc233c5e45cb03679c498')
+sha256sums=('b0eff04c3e9073596d34c8ba2be88e9a4397aeb831ec15aec6610ffec31a6cf0')
 
 build() {
 	cd "goat-$pkgver" || exit 1
