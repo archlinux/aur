@@ -20,7 +20,7 @@ makedepends=(cargo clang cmake)
 _want cpu && pkgname+=(whisrs)
 _want cuda && pkgname+=(whisrs-cuda) && makedepends+=(cuda)
 _want vulkan && pkgname+=(whisrs-vulkan) && makedepends+=(vulkan-headers vulkan-icd-loader shaderc)
-pkgver=0.2.3
+pkgver=0.2.4
 pkgrel=1
 pkgdesc='Linux-first voice-to-text dictation tool, written in Rust'
 arch=(x86_64)
@@ -30,7 +30,7 @@ depends=(gcc-libs alsa-lib libxkbcommon)
 options=('!lto')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
 )
-sha256sums=('10e54971b9514033234ea19d1c418c481287bcf0045c1d254736f8ef3b0f74b3')
+sha256sums=('6dcc02911933d23d102adbfff9d65dd3f3753e1a2a1f01d6a4a8851f81d08a75')
 
 prepare() {
   cd $pkgbase-$pkgver

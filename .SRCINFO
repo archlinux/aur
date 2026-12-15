@@ -1,6 +1,6 @@
 pkgbase = whisrs
 	pkgdesc = Linux-first voice-to-text dictation tool, written in Rust
-	pkgver = 0.2.3
+	pkgver = 0.2.4
 	pkgrel = 1
 	url = https://github.com/y0sif/whisrs
 	arch = x86_64
@@ -16,8 +16,8 @@ pkgbase = whisrs
 	depends = alsa-lib
 	depends = libxkbcommon
 	options = !lto
-	source = whisrs-0.2.3.tar.gz::https://github.com/y0sif/whisrs/archive/refs/tags/v0.2.3.tar.gz
-	sha256sums = 10e54971b9514033234ea19d1c418c481287bcf0045c1d254736f8ef3b0f74b3
+	source = whisrs-0.2.4.tar.gz::https://github.com/y0sif/whisrs/archive/refs/tags/v0.2.4.tar.gz
+	sha256sums = 6dcc02911933d23d102adbfff9d65dd3f3753e1a2a1f01d6a4a8851f81d08a75
 
 pkgname = whisrs
 	pkgdesc = Linux-first voice-to-text dictation tool, written in Rust (CPU)
