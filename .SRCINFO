@@ -1,6 +1,6 @@
 pkgbase = system-bridge-git
 	pkgdesc = A bridge for your systems (git version)
-	pkgver = 5.33.1.r7975.gb2b6820
+	pkgver = 5.33.1.r7977.g12b8f59
 	pkgrel = 1
 	url = https://github.com/timmo001/system-bridge
 	install = system-bridge.install
