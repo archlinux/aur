@@ -1,6 +1,6 @@
 # Maintainer: Marley <warburtonmarley@proton.me>
 pkgname=arch-gtk
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="A clean GTK4/Libadwaita system settings and telemetry app for Arch Linux."
 arch=('any')
@@ -12,7 +12,7 @@ optdepends=(
   'bluez: Bluetooth tab'
   'wlr-randr: Displays tab on wlroots WMs like River/labwc/Wayfire (not needed on Hyprland/Sway/Niri)'
   'xorg-xrandr: Displays tab on X11 sessions (only needed on X11)'
-  'swaybg: Wallpaper tab on Wayland WMs (only one needed: swaybg, hyprpaper, awww, swww, or feh; Sway works natively)'
+  'swaybg: Wallpaper tab on Wayland WMs (only one needed: swaybg, hyprpaper, awww, swww, or feh; Sway output bg also uses swaybg)'
   'power-profiles-daemon: Power profiles on the Power tab (only one needed: power-profiles-daemon or tuned)'
   'udisks2: Safe USB drive mount and eject on the Storage tab'
   'ufw: Firewall tab (only one needed: ufw or firewalld)'
@@ -20,7 +20,7 @@ optdepends=(
   'reflector: Optional mirrorlist refresh button on the Arch Updates tab'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/marleylinux/arch-gtk/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f54ab1c61c378806fdfb721722dcca8e2351d72e41c3af27306d05885db148b7')
+sha256sums=('6262652a87c4a3b5cf56dd36f9024900e11d1dfa748c2b2a9335ea6b84ea8f8c')
 
 package() {
   cd "$srcdir/$pkgname-$pkgver"
@@ -49,7 +49,7 @@ package() {
   install -d "$pkgdir/usr/bin"
   cat <<WRAPPER > "$pkgdir/usr/bin/arch-gtk"
 #!/bin/sh
-export PYTHONPATH="/usr/share/arch-gtk:\$PYTHONPATH"
+export PYTHONPATH="/usr/share/arch-gtk\${PYTHONPATH:+:\$PYTHONPATH}"
 exec python3 /usr/share/arch-gtk/app.py "\$@"
 WRAPPER
   chmod +x "$pkgdir/usr/bin/arch-gtk"
