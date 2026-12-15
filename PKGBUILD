@@ -6,8 +6,8 @@
 # Contributor: sowieso <sowieso@dukun.de>
 
 pkgname=bungeecord
-pkgver=2117
-pkgrel=2
+pkgver=2118
+pkgrel=1
 pkgdesc='Proxy and API for teleporting players between multiple Minecraft servers'
 arch=('any')
 url='https://www.spigotmc.org/wiki/bungeecord/'
@@ -47,7 +47,7 @@ source=("$pkgname.$pkgver.jar::https://github.com/SpigotMC/BungeeCord/releases/d
         "$pkgname.tmpfiles"
         "$_subserver.conf")
 noextract=("$pkgname.$pkgver.jar")
-sha256sums=('819201e9257fb4c911e539868fb26181a2ebd8997c9e0ecf7eddd9f7ebf5b905'
+sha256sums=('e345262275e266c2750a1df9ff141b133da7321ac0e9d5a4769237fcafbfa779'
             'c3134e1f3e978c8bd093cec890bf48bc18910407cc70f1ea0e3ef464dc9c1d74'
             '2b98cc9285a83d17c86189b8fe44eed3b7101b90bd07df556b95a3e488a5afa9'
             '10316c2c479abdfdd60026714976ed692facf2630beac83e282a705e1a239514'
