@@ -10,8 +10,22 @@ arch=(x86_64 aarch64)
 url="https://iceshrimp.dev/iceshrimp/iceshrimp.net"
 license=(EUPL)
 
-makedepends=('dotnet-sdk>=10.0' 'aspnet-targeting-pack>=10.0' 'aspnet-targeting-pack<11.0')
-depends=('aspnet-runtime>=10.0' 'aspnet-runtime<11.0')
+_target_sdk="10.0"
+_target_sdk_major="$(echo "${_target_sdk}" | grep -oP '.*(?=\.)')"
+_target_sdk_minor="$(echo "${_target_sdk}" | grep -oP '(?<=\.).*')"
+_target_sdk_bound_lower="${_target_sdk}"
+_target_sdk_bound_upper="${_target_sdk_major}.$(( _target_sdk_minor + 1 ))"
+
+makedepends=(
+  "dotnet-sdk>=${_target_sdk_bound_lower}" "dotnet-sdk<${_target_sdk_bound_upper}"
+  "dotnet-targeting-pack>=${_target_sdk_bound_lower}" "dotnet-targeting-pack<${_target_sdk_bound_upper}"
+  "aspnet-targeting-pack>=${_target_sdk_bound_lower}" "aspnet-targeting-pack<${_target_sdk_bound_upper}"
+)
+depends=(
+  "dotnet-host>=${_target_sdk_bound_lower}" # dotnet-host can be anything newer
+  "dotnet-runtime>=${_target_sdk_bound_lower}" "dotnet-runtime<${_target_sdk_bound_upper}"
+  "aspnet-runtime>=${_target_sdk_bound_lower}" "aspnet-runtime<${_target_sdk_bound_upper}"
+)
 optdepends=(
   "ffmpeg: for video transcoding"
 )
