@@ -1,0 +1,5 @@
+[quark-quick-access-bin]
+source = "github"
+github = "umtdg/quark"
+use_latest_release = true
+prefix = "v"
