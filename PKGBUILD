@@ -5,9 +5,9 @@
 #   https://api2.cursor.sh/updates/api/update/linux-x64/sand/0.0.0/00000000-0000-0000-0000-000000000000/stable
 
 pkgname=grok-bot
-pkgver=1.11.2
+pkgver=1.11.3
 pkgrel=1
-_commit=fbd6f860e21a4bbff413c1768682f7b80d35cee2
+_commit=54b433c79d03a12404eb11ca3cb74992591d2e8a
 pkgdesc='Grok Bot desktop agent'
 arch=('x86_64')
 url='https://cursor.com'
@@ -45,7 +45,7 @@ source=(
     'grok-bot.sh'
 )
 noextract=("${pkgname}_${pkgver}_amd64.deb")
-sha256sums=('2430aee53ebcf1460f7c346d87221b5ca880952f4896cea97cca6758d82b59f2'
+sha256sums=('3273d8139d69ec5c19155323a4e46f214cd34dfa1f6a1ac1f0428b29752aefda'
             'b7de857d8eba06cb9c71ac38ec0032beefac0956b405f2c7be88cecf0cf5c1fa')
 
 package() {
