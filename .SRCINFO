@@ -1,6 +1,6 @@
 pkgbase = omni-shell
 	pkgdesc = Quickshell status bar, notification center and control center for Hyprland, with weather, clipboard history and an integrated omni-launcher.
-	pkgver = 0.1.15
+	pkgver = 0.1.16
 	pkgrel = 1
 	url = https://git.macocian.com/radumaco/omni-shell
 	arch = any
@@ -27,7 +27,7 @@ pkgbase = omni-shell
 	optdepends = pacman-contrib: checkupdates, for the pending updates module
 	optdepends = wf-recorder: screen recording indicator
 	optdepends = nvidia-utils: GPU usage and temperature on NVIDIA cards
-	source = omni-shell-0.1.15.tar.gz::https://git.macocian.com/radumaco/omni-shell/archive/v0.1.15.tar.gz
-	sha256sums = 6174e0306ac36ea5793f2672550ddc448f92832ff3f246a0ce1d11f509524c2a
+	source = omni-shell-0.1.16.tar.gz::https://git.macocian.com/radumaco/omni-shell/archive/v0.1.16.tar.gz
+	sha256sums = 98c4a21bf13bc0c72f4dcf0e8fe5916de5f353316e158723e140baeef0904402
 
 pkgname = omni-shell

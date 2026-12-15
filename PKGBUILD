@@ -1,6 +1,6 @@
 # Maintainer: Radu Macocian <radu@macocian.com>
 pkgname=omni-shell
-pkgver=0.1.15
+pkgver=0.1.16
 pkgrel=1
 pkgdesc="Quickshell status bar, notification center and control center for Hyprland, with weather, clipboard history and an integrated omni-launcher."
 arch=('any')
@@ -18,7 +18,7 @@ optdepends=('hyprland: workspaces module and layer rules'
   'wf-recorder: screen recording indicator'
   'nvidia-utils: GPU usage and temperature on NVIDIA cards')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('6174e0306ac36ea5793f2672550ddc448f92832ff3f246a0ce1d11f509524c2a')
+sha256sums=('98c4a21bf13bc0c72f4dcf0e8fe5916de5f353316e158723e140baeef0904402')
 
 package() {
   cd "$srcdir/$pkgname"
