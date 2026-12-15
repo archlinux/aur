@@ -1,6 +1,6 @@
 pkgbase = feroxbuster-bin
 	pkgdesc = A fast, simple, recursive content discovery tool written in Rust
-	pkgver = 2.13.1
+	pkgver = 2.14.0
 	pkgrel = 1
 	url = https://github.com/epi052/feroxbuster
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = feroxbuster-bin
 	provides = feroxbuster
 	conflicts = feroxbuster
 	conflicts = feroxbuster-git
-	source = feroxbuster-bin-2.13.1.tar.gz::https://github.com/epi052/feroxbuster/releases/download/v2.13.1/x86_64-linux-feroxbuster.tar.gz
-	b2sums = dfb92d4128838c977b86886dd5dfa4240d14bb25c233f2d1e05e8ab2c9ec8adff0d4614a0601cb725a6e3f715f4d8d378b7d3a39254de9fba14c56955971284d
+	source = feroxbuster-bin-2.14.0.tar.gz::https://github.com/epi052/feroxbuster/releases/download/v2.14.0/x86_64-linux-feroxbuster.tar.gz
+	b2sums = 32422a91b4820ddfb21ffc6f6e7d47504724cc6866b47841526617954897b40eb0b7c4b5de7e2e6699edb99be120298608c1316298f7dc396a79902bad02a08b
 
 pkgname = feroxbuster-bin
