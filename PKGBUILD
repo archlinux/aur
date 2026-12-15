@@ -1,6 +1,6 @@
 # Maintainer: Random New World project <starch@sirstarch.com>
 pkgname=eu5-random-new-world-bin
-pkgver=1.4.0
+pkgver=1.4.1
 pkgrel=1
 pkgdesc='Procedural continent generator for Europa Universalis V'
 arch=('x86_64')
@@ -12,7 +12,7 @@ conflicts=('eu5-random-new-world')
 options=('!strip' '!debug')
 _appimage="RandomNewWorld-${pkgver}-x86_64.AppImage"
 source_x86_64=("${url}/releases/download/v${pkgver}/${_appimage}")
-sha256sums_x86_64=('38a800f5683b5e06286c0718ff93d5e57a76c00a8783bd56135a42d9ac3e09be')
+sha256sums_x86_64=('6bcf6e6487b77582edcded04fea3ac3b81c1d31dc2fb450c89a48ffeb2f17c6b')
 
 prepare() (
     cd "$srcdir"
