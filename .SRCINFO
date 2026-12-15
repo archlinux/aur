@@ -1,6 +1,6 @@
 pkgbase = elph-nova-bin
 	pkgdesc = A corporate communications hub designed for effective collaboration with colleagues
-	pkgver = 3.9.0
+	pkgver = 3.9.1
 	pkgrel = 1
 	arch = x86_64
 	license = custom
@@ -15,7 +15,7 @@ pkgbase = elph-nova-bin
 	depends = libappindicator
 	provides = elph-nova
 	conflicts = elph-nova
-	source = https://archive.eltex-co.ru/repository/elph-services-raw/elph-nova/3.9.0/linux/elph-nova-3.9.0-linux-x64.deb
-	sha256sums = 5df9ae8a0453c412ec382292b22a16f2b3d08ea691c12bc3e6ada852b7c1cb27
+	source = https://archive.eltex-co.ru/repository/elph-services-raw/elph-nova/3.9.1/linux/elph-nova-3.9.1-linux-x64.deb
+	sha256sums = 480f634bcf2294e3ea73b0706eb1d1f724102d46251f0d52d8fb2acd82c4b8ab
 
 pkgname = elph-nova-bin
