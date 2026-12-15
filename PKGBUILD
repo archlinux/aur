@@ -5,7 +5,7 @@
 # GTK 4 and libadwaita, runs on Arch's own (the AppImage's bundled libraries are not used). The
 # AppImage is unpacked with unsquashfs, never run. Updated with `update-version.sh <X.Y.Z>`.
 pkgname=myle-desktop-bin
-pkgver=0.1.13
+pkgver=0.1.14
 pkgrel=1
 pkgdesc="Myle Desktop : dossiers liés au Drive, discussions et MyleAI de Myle, même hors ligne"
 arch=('x86_64')
@@ -13,7 +13,14 @@ url="https://myleapp.fr"
 license=('LicenseRef-Myle-Desktop')
 # From `ldd` of the binary in archlinux:base-devel (its NEEDED libraries' packages); D-Bus
 # (keychain, tray) is zbus in Rust, TLS is rustls, SQLite is bundled.
-depends=('gtk4' 'libadwaita' 'glib2' 'cairo' 'graphene' 'libgcc' 'glibc' 'hicolor-icon-theme')
+#
+# The voice notes (`gtk::MediaFile`, AAC in an MP4) load at run time what `ldd` does not show:
+# Arch's `gtk4` depends on gstreamer, gst-plugins-base-libs and gst-plugins-bad-libs (it is built
+# with its GStreamer media module), but no plugin: playbin and the audio conversion are
+# `gst-plugins-base`, the MP4 demuxer, `autoaudiosink` and the PulseAudio sink (PipeWire's pulse
+# server answers it) `gst-plugins-good`, the AAC decoder `gst-libav`.
+depends=('gtk4' 'libadwaita' 'glib2' 'cairo' 'graphene' 'libgcc' 'glibc' 'hicolor-icon-theme'
+         'gst-plugins-base' 'gst-plugins-good' 'gst-libav')
 makedepends=('squashfs-tools' 'binutils')
 optdepends=('gnome-keyring: trousseau pour garder la session (ou KWallet sous KDE)'
             'xdg-desktop-portal: sélecteur de dossier et ouverture des liens du bureau (sinon ceux de GTK)')
@@ -25,7 +32,7 @@ source=('LICENSE')
 sha256sums=('bf08b524925911a1e5e5ab335048e4159382fbd8e8d5ebd2c44a00b876f2999e')
 source_x86_64=("https://myle-desktop.cellar-c2.services.clever-cloud.com/linux/stable/Myle_Desktop-${pkgver}-x86_64.AppImage")
 noextract=("Myle_Desktop-${pkgver}-x86_64.AppImage")
-sha256sums_x86_64=('711a6d93f870bfb423bcbc2c106cfc88da3b4aab69355b352fce941cdeb95295')
+sha256sums_x86_64=('5315cc7adb2a5efae880efbefd6c5c6898276bc70b8859bf70a28d699e23f2dc')
 
 prepare() {
   # An AppImage is an ELF runtime followed by a squashfs: the squashfs starts where the ELF's
