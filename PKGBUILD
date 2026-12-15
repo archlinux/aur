@@ -2,7 +2,7 @@
 
 _pkgname=cinnabar
 pkgname=$_pkgname-bin
-pkgver=0.3.2
+pkgver=0.3.5
 pkgrel=1
 pkgdesc='Unofficial client compatible with Minecraft: Bedrock Edition, written in Rust'
 arch=('x86_64')
@@ -38,7 +38,7 @@ options=('!debug' '!strip')
 _appimage=$_pkgname-$pkgver-x86_64.AppImage
 source=("$_appimage::$url/releases/download/v$pkgver/Cinnabar-x86_64.AppImage"
         "$_pkgname.sh")
-sha256sums=('ed07f0d66911ae4e2c6a40976a75474201a6f1c5c6de03d3c9367155ee044061'
+sha256sums=('35400136aa9c819c49aa42c9977f8ef0b400994796fb9427afd535a83943bd6d'
             '7c5357b45eb23687940ebfdafce0c27b163a4c6a986a03bb757a272c3bd796a3')
 
 prepare() {
