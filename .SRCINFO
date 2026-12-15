@@ -1,6 +1,6 @@
 pkgbase = texiva
 	pkgdesc = A Text workflow assistant
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://pypi.org/project/texiva/
 	arch = any
@@ -11,7 +11,8 @@ pkgbase = texiva
 	makedepends = python-wheel
 	depends = python
 	depends = tk
-	source = https://files.pythonhosted.org/packages/source/t/texiva/texiva-0.3.0.tar.gz
-	sha256sums = 897231c010efaeec0b03d2bada8b10ab9b012ac162154dbf8ac11b75771fe731
+	optdepends = zenity: native file and folder dialogs
+	source = https://files.pythonhosted.org/packages/source/t/texiva/texiva-0.4.0.tar.gz
+	sha256sums = 5636338ea5671931973fb4cd2c7d3fc2f4c0594d01ebf25b156c90bb1adff712
 
 pkgname = texiva
