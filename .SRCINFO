@@ -1,6 +1,6 @@
 pkgbase = quosparr-git
 	pkgdesc = Native desktop tray monitor for AI quotas, session usage and costs
-	pkgver = 1.13.5.r0.g5efa8d6
+	pkgver = 1.13.6.r0.g1631aed
 	pkgrel = 1
 	url = https://github.com/Licoy/Quosparr
 	arch = x86_64
