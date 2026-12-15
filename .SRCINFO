@@ -1,14 +1,20 @@
 pkgbase = ossfs2-bin
 	pkgdesc = High-performance FUSE client to mount Alibaba Cloud OSS buckets
-	pkgver = 2.0.10
+	pkgver = 2.0.11
 	pkgrel = 1
 	url = https://www.alibabacloud.com/help/en/oss/developer-reference/ossfs-2-0/
 	arch = x86_64
-	license = unknown
-	makedepends = patchelf
+	license = LicenseRef-Alibaba-OSSFS2-Commercial
+	license = LGPL-2.1-only
 	depends = fuse3
+	depends = ca-certificates
 	provides = ossfs2
-	source = ossfs2_2.0.10_linux_x86_64.rpm::https://gosspublic.alicdn.com/ossfs/ossfs2_2.0.10_linux_x86_64.rpm
-	sha256sums = efaa427b7fe19d6cb7018d81ece5b8aec39ca0d321c78ca02a69d04cdf1cf0f9
+	noextract = ossfs2-bin-2.0.11-linux-x86_64.rpm
+	options = !strip
+	options = !debug
+	source = ossfs2-bin-2.0.11-linux-x86_64.rpm::https://gosspublic.alicdn.com/ossfs/ossfs2_2.0.11_linux_x86_64.rpm
+	source = ossfs2-bin-libfuse-LICENSE::https://raw.githubusercontent.com/aliyun/ossfs/978145badd48607bf93914218231c02f9f66e4f8/dependencies/pre-built/libfuse/LICENSE
+	sha256sums = f22de2955a1e7c092d2a6f2315b57e6b6dd073b200d24b09475919efbc359246
+	sha256sums = dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
 
 pkgname = ossfs2-bin
