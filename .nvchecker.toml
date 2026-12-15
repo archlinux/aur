@@ -1,0 +1,6 @@
+[astatine]
+source = "github"
+github = "MrDaveun/Astatine"
+use_max_tag = true
+from_pattern = 'v([0-9\.]*)-beta\.([0-9]*)'
+to_pattern = '\1.\2'
