@@ -5,7 +5,7 @@
 # the release. No updater key is linked in, so Divvy never checks for updates; pacman updates it.
 
 pkgname=divvy
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Path of Exile 2 price-check overlay'
 arch=('x86_64' 'aarch64')
@@ -16,13 +16,15 @@ depends=('cairo' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk-layer-shell' 'gtk3' 'libsoup
 makedepends=('go' 'nodejs' 'pnpm')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
   'divvy.desktop')
-sha256sums=('9734d839064c0461be63da40bbf2560b0d126011f78cd516a6931d8ba53fb61c'
+sha256sums=('f3eea81ae827ce30ff189ebbacfcfe66970094b45d71a0c68c3ec8a47101b3de'
   'e977685a3f2ddf9e73558cbf09873f4f1478afbbd4276ce8dcc9b37663e080c3')
 
 build() {
   cd "$pkgname-$pkgver"
   pnpm --dir web install --frozen-lockfile --store-dir "$srcdir/pnpm-store"
   pnpm --dir web build
+  # Divvy's Vulkan layer, which the binary embeds and installs: Wayland-native hotkeys need it.
+  bash layer/build.sh
 
   export CGO_CPPFLAGS="$CPPFLAGS"
   export CGO_CFLAGS="$CFLAGS"
