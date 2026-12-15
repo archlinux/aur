@@ -1,6 +1,6 @@
 pkgbase = wgtunnel-bin
-	pkgdesc = An advanced, open-source client for WireGuard and AmneziaWG.
-	pkgver = 2.8.0
+	pkgdesc = An advanced, open-source VPN client for your WireGuard & AmneziaWG servers.
+	pkgver = 2.8.2
 	pkgrel = 1
 	url = https://wgtunnel.com
 	install = wgtunnel-bin.install
@@ -13,14 +13,19 @@ pkgbase = wgtunnel-bin
 	depends = fontconfig
 	depends = xdg-desktop-portal-gtk
 	optdepends = systemd: enables automatic daemon startup and management
-	provides = wgtunnel=2.8.0
+	provides = wgtunnel=2.8.2
 	conflicts = wgtunnel
 	conflicts = wgtunnel-git
 	options = !strip
 	options = !emptydirs
-	source_x86_64 = wgtunnel-2.8.0-linux-x64.pacman::https://github.com/wgtunnel/desktop/releases/download/v2.8.0/wgtunnel-2.8.0-linux-x64.pacman
-	sha256sums_x86_64 = 47161e405b987f8e9c076c474533a33b109090fef527354b54fb54aa4da04e95
-	source_aarch64 = wgtunnel-2.8.0-linux-aarch64.pacman::https://github.com/wgtunnel/desktop/releases/download/v2.8.0/wgtunnel-2.8.0-linux-aarch64.pacman
-	sha256sums_aarch64 = 253abc3e85065bf915bf6bc89c43256b28340a7234b57e9f89ea9707921233b2
+	validpgpkeys = 21A75575BFAF91C304A72DA582217F0566F9B4A5
+	source_x86_64 = wgtunnel-2.8.2-linux-x64.pacman::https://github.com/wgtunnel/desktop/releases/download/v2.8.2/wgtunnel-2.8.2-linux-x64.pacman
+	source_x86_64 = wgtunnel-2.8.2-linux-x64.pacman.sig::https://github.com/wgtunnel/desktop/releases/download/v2.8.2/wgtunnel-2.8.2-linux-x64.pacman.sig
+	sha256sums_x86_64 = b9b97b2b9b49d20f3f6ecfa2c3e68326834dd90bb7d771120e771a2ba1a43a17
+	sha256sums_x86_64 = SKIP
+	source_aarch64 = wgtunnel-2.8.2-linux-aarch64.pacman::https://github.com/wgtunnel/desktop/releases/download/v2.8.2/wgtunnel-2.8.2-linux-aarch64.pacman
+	source_aarch64 = wgtunnel-2.8.2-linux-aarch64.pacman.sig::https://github.com/wgtunnel/desktop/releases/download/v2.8.2/wgtunnel-2.8.2-linux-aarch64.pacman.sig
+	sha256sums_aarch64 = 8e59e735b969c135959734cceee6e56a50c1691e372bf72f2e85936bad5c98b0
+	sha256sums_aarch64 = SKIP
 
 pkgname = wgtunnel-bin

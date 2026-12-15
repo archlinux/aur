@@ -2,10 +2,10 @@
 # pkgver is a placeholder: publish-aur.yml rewrites it (and regenerates checksums via
 # updpkgsums) from the release tag before every AUR push.
 pkgname=wgtunnel-bin
-pkgver=2.8.0
+pkgver=2.8.2
 pkgrel=1
 install=wgtunnel-bin.install
-pkgdesc="An advanced, open-source client for WireGuard and AmneziaWG."
+pkgdesc="An advanced, open-source VPN client for your WireGuard & AmneziaWG servers."
 arch=('x86_64' 'aarch64')
 url="https://wgtunnel.com"
 license=('MIT')
@@ -18,11 +18,16 @@ options=(!strip !emptydirs)
 # Nucleus artifact: ${name}-${version}-${os}-${arch}.pacman
 _src_x86_64="wgtunnel-${pkgver}-linux-x64.pacman"
 _src_aarch64="wgtunnel-${pkgver}-linux-aarch64.pacman"
-_tag="v2.8.0"
-source_x86_64=("${_src_x86_64}::https://github.com/wgtunnel/desktop/releases/download/${_tag}/${_src_x86_64}")
-source_aarch64=("${_src_aarch64}::https://github.com/wgtunnel/desktop/releases/download/${_tag}/${_src_aarch64}")
-sha256sums_x86_64=('47161e405b987f8e9c076c474533a33b109090fef527354b54fb54aa4da04e95')
-sha256sums_aarch64=('253abc3e85065bf915bf6bc89c43256b28340a7234b57e9f89ea9707921233b2')
+_tag="v2.8.2"
+_url="https://github.com/wgtunnel/desktop/releases/download/${_tag}"
+source_x86_64=("${_src_x86_64}::${_url}/${_src_x86_64}"
+               "${_src_x86_64}.sig::${_url}/${_src_x86_64}.sig")
+source_aarch64=("${_src_aarch64}::${_url}/${_src_aarch64}"
+                "${_src_aarch64}.sig::${_url}/${_src_aarch64}.sig")
+sha256sums_x86_64=('b9b97b2b9b49d20f3f6ecfa2c3e68326834dd90bb7d771120e771a2ba1a43a17' 'SKIP')
+sha256sums_aarch64=('8e59e735b969c135959734cceee6e56a50c1691e372bf72f2e85936bad5c98b0' 'SKIP')
+# The WG Tunnel release signing key, also used for apt.wgtunnel.com
+validpgpkeys=('21A75575BFAF91C304A72DA582217F0566F9B4A5')
 
 package() {
   local _src="_src_${CARCH}"
