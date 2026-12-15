@@ -1,0 +1,36 @@
+pkgbase = ghidra-mcp-git
+	pkgdesc = MCP server for Ghidra: a Ghidra extension with an HTTP API for reverse engineering, and the MCP bridge to it (development version)
+	pkgver = 7.0.0.rc.3.r132.g19c36f1
+	pkgrel = 1
+	url = https://github.com/bethington/ghidra-mcp
+	arch = any
+	license = Apache-2.0
+	checkdepends = python-pytest
+	checkdepends = python-pytest-asyncio
+	checkdepends = python-pytest-mock
+	checkdepends = python-pytest-timeout
+	checkdepends = python-requests
+	checkdepends = python-requests-mock
+	checkdepends = python-responses
+	checkdepends = python-yaml
+	checkdepends = uv
+	makedepends = git
+	makedepends = gradle
+	makedepends = java-environment>=25
+	makedepends = java-environment<27
+	makedepends = python-build
+	makedepends = python-hatchling
+	makedepends = python-installer
+	depends = ghidra
+	depends = python
+	depends = python-mcp
+	depends = python-mcp-types
+	depends = python-pydantic
+	optdepends = python-rich: coloured log output of the bridge
+	provides = ghidra-mcp
+	conflicts = ghidra-mcp
+	source = git+https://github.com/bethington/ghidra-mcp.git
+	sha512sums = SKIP
+	b2sums = SKIP
+
+pkgname = ghidra-mcp-git
