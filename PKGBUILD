@@ -2,7 +2,7 @@
 # Maintainer: Adrian Groh <adrian[dot]groh[at]t[dash]online[dot]de>
 
 pkgname=feroxbuster
-pkgver=2.13.1
+pkgver=2.14.0
 pkgrel=1
 pkgdesc="A fast, simple, recursive content discovery tool written in Rust"
 arch=('any')
@@ -10,7 +10,7 @@ url="https://github.com/epi052/feroxbuster"
 license=("MIT")
 makedepends=("git" "cargo")
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/epi052/feroxbuster/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('6f1f3466319ea5485b9d6f05000718c6ccbe1210c1cea7b2af83a5343d068a23')
+sha256sums=('1d6cc31d5ce3bd21e8b58ef32ac5745f6684682278be4b905b229cf49990887d')
 
 build() {
     cd "$pkgname-$pkgver"
