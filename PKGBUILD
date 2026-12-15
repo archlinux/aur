@@ -1,6 +1,6 @@
 # Maintainer: trail-b1az3r
 pkgname=hyprland-plus-bin
-pkgver=0.57.2.p7
+pkgver=0.57.2.p8
 pkgrel=1
 pkgdesc="Precompiled Hyprland Plus binary package"
 arch=('x86_64')
