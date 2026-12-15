@@ -1,6 +1,6 @@
 pkgbase = cnmplayer-git
 	pkgdesc = A terminal-based Netease cloud music player with spectrum visualizer, lyrics support. (Development version)
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
 	url = https://github.com/professor-lee/CNMPlayer
 	arch = x86_64
