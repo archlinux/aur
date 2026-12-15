@@ -19,8 +19,8 @@ optdepends=(
   'gnome-keyring: Secret Service backend for credential storage'
   'kwallet: KWallet Secret Service backend for credential storage (Plasma 6)'
 )
-provides=('lilt')
-conflicts=('lilt' 'lilt-bin' 'lilt-commit-bin' 'lilt-nightly-bin')
+provides=('lilt-qqmusic')
+conflicts=('lilt-qqmusic' 'lilt-qqmusic-git' 'lilt-qqmusic-commit-bin' 'lilt-qqmusic-nightly-bin')
 options=('!strip' '!debug')
 
 source_x86_64=(
