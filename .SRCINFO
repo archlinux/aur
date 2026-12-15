@@ -1,6 +1,6 @@
 pkgbase = python-cheby-git
 	pkgdesc = The Cheby project aims at defining a file format to describe the HW/SW interface (the memory map), and a set of tools to generate HDL, drivers, documentation... from these files.
-	pkgver = 1.7.2
+	pkgver = 1.8.0
 	pkgrel = 1
 	url = https://gitlab.cern.ch/be-cem-edl/common/cheby
 	arch = any
@@ -8,9 +8,10 @@ pkgbase = python-cheby-git
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-wheel
+	makedepends = python-setuptools-scm
 	depends = python
 	depends = python-pyaml
-	source = python-cheby-git-1.7.2::git+https://gitlab.cern.ch/be-cem-edl/common/cheby#tag=v1.7.2
+	source = python-cheby-git-1.8.0::git+https://gitlab.cern.ch/be-cem-edl/common/cheby#tag=v1.8.0
 	sha256sums = SKIP
 
 pkgname = python-cheby-git
