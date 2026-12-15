@@ -1,7 +1,7 @@
 # Maintainer: Bill Auclair <screenshaver@proton.me>
 
 pkgname=screenshaver
-pkgver=0.5.6
+pkgver=0.5.27
 pkgrel=1
 pkgdesc="Next-generation Linux screensaver and wallpaper manager that renders ISF, ShaderToy and GLSL shaders"
 arch=('x86_64')
@@ -12,12 +12,13 @@ options=('!lto')
 depends=(
   'glibc' 'sdl2' 'sdl2_ttf' 'libx11' 'libxss' 'libglvnd'
   'wayland' 'libdecor' 'hicolor-icon-theme'
+  'dbus' 'libpulse' 'libxkbcommon' 'pam'
   'qt6-base' 'qt6-declarative' 'libkscreen'
 )
-makedepends=('cargo' 'pkgconf' 'cmake' 'ninja')
+makedepends=('cargo' 'pkgconf' 'cmake' 'ninja' 'clang')
 
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('ee52cefd3015060cdf102a17dcd03439cf28b3607bac7b156ab1d8593b1a3c50')
+sha256sums=('041d4532930f9ffdd61460ca0013dbe2647beed3bf544d72a0375c99f0c7fb19')
 
 # Use the linker configuration verified with the standalone Arch Cargo build.
 _set_rust_linker() {
