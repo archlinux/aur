@@ -1,6 +1,6 @@
 pkgbase = simgear
 	pkgdesc = Set of open-source libraries designed to be used as building blocks for quickly assembling 3d simulations, games, and visualization applications
-	pkgver = 2024.1.7
+	pkgver = 2024.1.8
 	pkgrel = 1
 	url = https://gitlab.com/flightgear/simgear
 	arch = x86_64
@@ -8,6 +8,7 @@ pkgbase = simgear
 	makedepends = boost
 	makedepends = boost-libs
 	makedepends = cmake
+	makedepends = ninja
 	depends = c-ares
 	depends = curl
 	depends = expat
@@ -20,7 +21,7 @@ pkgbase = simgear
 	depends = openscenegraph
 	depends = xz
 	depends = zlib
-	source = https://gitlab.com/flightgear/simgear/-/archive/2024.1.7/simgear-2024.1.7.tar.gz
-	sha256sums = a776ac03e7a03f1c5f43a2db85a7e5b1041ae766a9bfd9212f7e3461c9271c8f
+	source = https://gitlab.com/flightgear/simgear/-/archive/2024.1.8/simgear-2024.1.8.tar.gz
+	sha256sums = c863f3d93ba116aeb7e7c05b0b62a1101de3fbb1ee23615a8c36740168510ba0
 
 pkgname = simgear
