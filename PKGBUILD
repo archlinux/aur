@@ -1,10 +1,10 @@
 # Maintainer: Rubin Simons <me@rubin55.org>
 
-_sdk=10.0
+_sdk=11.0
 pkgname='dev-proxy'
 pkgver=4.1.0
 _pkgver="${pkgver//_/-}"
-pkgrel=1
+pkgrel=2
 pkgdesc="Simulate API failures, throttling, and chaos, all from your command line"
 arch=('x86_64')
 url="https://github.com/dotnet/dev-proxy"
@@ -12,10 +12,8 @@ license=('MIT')
 depends=("dotnet-runtime-${_sdk}" "aspnet-runtime-${_sdk}" 'gcc-libs' 'glibc')
 makedepends=("dotnet-sdk-${_sdk}")
 conflicts=('dev-proxy-bin')
-source=("${pkgname}-${_pkgver}.tar.gz::${url}/archive/refs/tags/v${_pkgver}.tar.gz"
-        'net10-compat.cs')
-sha256sums=('3ce7408d71f9de2cb0c25541477c8cfd9829b207cd37c64beb14ff8ae20a3fac'
-            '6595ac792f8a0d7332d9c3e92f7142ec8dc3c4012ae98d0f9f4674cedcba8d81')
+source=("${pkgname}-${_pkgver}.tar.gz::${url}/archive/refs/tags/v${_pkgver}.tar.gz")
+sha256sums=('3ce7408d71f9de2cb0c25541477c8cfd9829b207cd37c64beb14ff8ae20a3fac')
 
 _dotnet_env() {
     export DOTNET_CLI_TELEMETRY_OPTOUT=1
@@ -23,19 +21,6 @@ _dotnet_env() {
     export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
     export DOTNET_CLI_HOME="${srcdir}/.dotnet-home"
     export NUGET_PACKAGES="${srcdir}/.nuget"
-}
-
-prepare() {
-    cd "${pkgname}-${_pkgver}"
-
-    # Build on .NET 10 until Arch ships .NET 11; remove after.
-    sed -i 's/net11\.0/net10.0/; s/Version="11\.0\.0"/Version="10.0.15"/' \
-        DevProxy{,.Plugins,.Proxy.Kestrel}/*.csproj
-    sed -i 's/<TargetFrameworks>net10\.0;net11\.0</<TargetFramework>net10.0</; s/<\/TargetFrameworks>/<\/TargetFramework>/' \
-        DevProxy.Abstractions/DevProxy.Abstractions.csproj
-    for _dir in DevProxy DevProxy.Plugins DevProxy.Proxy.Kestrel; do
-        cp ../net10-compat.cs "${_dir}/"
-    done
 }
 
 build() {
@@ -49,6 +34,7 @@ build() {
         -p:PublishSingleFile=false \
         -p:InformationalVersion="${_pkgver}" \
         -p:ContinuousIntegrationBuild=true \
+        -p:WarningsNotAsErrors=NU1903 \
         --output "${srcdir}/publish"
 
     dotnet build ./DevProxy.Plugins/DevProxy.Plugins.csproj \
@@ -56,9 +42,10 @@ build() {
         --runtime linux-x64 \
         --no-self-contained \
         -p:InformationalVersion="${_pkgver}" \
-        -p:ContinuousIntegrationBuild=true
+        -p:ContinuousIntegrationBuild=true \
+        -p:WarningsNotAsErrors=NU1903
 
-    cp -r ./DevProxy/bin/Release/net10.0/linux-x64/plugins "${srcdir}/publish/"
+    cp -r ./DevProxy/bin/Release/net${_sdk}/linux-x64/plugins "${srcdir}/publish/"
 
     # Same cleanup the upstream release pipeline does.
     find "${srcdir}/publish" \
