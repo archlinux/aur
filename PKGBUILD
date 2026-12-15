@@ -1,7 +1,7 @@
 # Maintainer: Jesse R Codling <codling at umich dot edu>
 
 pkgname=aocl-libflame
-pkgver=5.3
+pkgver=6.0.0
 pkgrel=1
 pkgdesc="High-performance object-based library for DLA computations, AOCL branding"
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=('lapack' 'lapacke')
 conflicts=('lapack' 'lapacke')
 _lapackver=3
 source=("$pkgname-$pkgver.tar.gz::https://github.com/amd/libflame/archive/$pkgver.tar.gz")
-sha256sums=('ecb74c879b4d6bb33e159300304a9b48206d2c2b546dceb7d097b339eb127b9c')
+sha256sums=('06af568011d8fe6bc84728cd0ba4f35ed8a2ac506adaec0820fd6dfbab931f50')
 
 # specified generic -march causes build issues
 export CFLAGS="${CFLAGS/-march=x86-64/}"
@@ -53,7 +53,7 @@ build() {
 #
 #     ctest --test-dir newbuild
 # }
-
+#
 package() {
     cd "$srcdir/libflame-$pkgver/newbuild"
     DESTDIR="$pkgdir" ninja install
