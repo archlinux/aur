@@ -1,5 +1,5 @@
 pkgname=openwhispr-bin
-pkgver=1.12.6
+pkgver=1.12.7
 pkgrel=1
 pkgdesc="Voice-to-text dictation app with local Whisper/Parakeet and cloud models"
 arch=('x86_64')
@@ -32,7 +32,7 @@ options=('!strip' '!debug')
 source=(
   "https://github.com/OpenWhispr/openwhispr/releases/download/v${pkgver}/OpenWhispr-${pkgver}-linux-x64.tar.gz"
 )
-sha256sums=('212e465981a84d97885a460457b504bf1ca50adc13e2396c1b8f7f53f6ac6f08')
+sha256sums=('516b43439a2c920e0fc7e3ace33a8b6c1019b60a02885cc27b5c2921ed156c48')
 # ^ Placeholder: the CI workflow replaces this with the real SHA-256
 #   via `updpkgsums` every time the version is bumped.
 
