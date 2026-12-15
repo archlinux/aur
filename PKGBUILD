@@ -1,7 +1,7 @@
 # Maintainer: axel10 <https://github.com/axel10/vynody>
 pkgname=vynody-bin
 _pkgname=vynody
-pkgver=3.10.0
+pkgver=3.11.0
 pkgrel=1
 pkgdesc="Cross-platform local music/audio player with synced lyrics and audio tag editor"
 arch=('x86_64')
@@ -28,7 +28,7 @@ options=('!strip')
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 source_x86_64=("${pkgname}-${pkgver}.deb::${url}/releases/download/${pkgver}/${_pkgname}-linux-${pkgver}-1-amd64.deb")
-sha256sums_x86_64=('9fc6b5e2baf41838ae76bd75aae410934e3a95ce55afc0b5a2222693f24ddf0f')
+sha256sums_x86_64=('82e37a7f306d68ee6d9bfd3b14bac54f7a6a3570f4daef7caf54881d28fdf8fe')
 
 package() {
   local data_archive
