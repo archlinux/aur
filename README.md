@@ -26,8 +26,7 @@ DeepSeek Harness 桌面客户端，从上游源码构建，按 Arch 原生布局
 
 - `yay` / `paru` 默认在构建后清理 `src/`、`pkg/`，安装后约保留 0.7 GB（`.zst` 包 + VCS 源码缓存）。
 - 手动 `makepkg -si` 约 3.5–4 GB；用 `makepkg -c -si` 或事后 `rm -rf src pkg` 回收。
-- 国内网络自动加速：npm/Electron 走 npmmirror，GitHub 源码克隆走第三方 gh-proxy.org；
-  设置 `DSH_NO_MIRROR=1` 可关闭自动镜像切换（git 改回官方 GitHub），
+- 国内网络自动加速：npm/Electron 走 npmmirror；设置 `DSH_NO_MIRROR=1` 可关闭自动镜像切换，
   `DSH_FORCE_CN=1` 可跳过 IP 检测直接按 CN 处理。
 
 ## 安装
