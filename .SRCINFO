@@ -1,6 +1,6 @@
 pkgbase = vyank
 	pkgdesc = Tkinter YouTube downloader for videos, audio, playlists, and channels.
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://pypi.org/project/vyank/
 	arch = any
@@ -14,7 +14,8 @@ pkgbase = vyank
 	depends = python-pytubefix
 	depends = yt-dlp
 	depends = ffmpeg
-	source = https://files.pythonhosted.org/packages/source/v/vyank/vyank-0.3.0.tar.gz
-	sha256sums = 0dfbf017c9f89b7ebed48d29265534b5c4918ba2371db249c26ec2d80213c41c
+	optdepends = zenity: native file and folder dialogs
+	source = https://files.pythonhosted.org/packages/source/v/vyank/vyank-0.4.0.tar.gz
+	sha256sums = 9a33778730241acab7f4b31c74fa5819ca9a3f178780d338f1386280410d71ab
 
 pkgname = vyank
