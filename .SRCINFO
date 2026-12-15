@@ -1,0 +1,44 @@
+pkgbase = hylki-git
+	pkgdesc = GNOME email and calendar client (Git version)
+	pkgver = 2.1.3.r53.gd80093a
+	pkgrel = 1
+	url = https://hylki.hyprlab.co
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-or-later
+	makedepends = cargo
+	makedepends = clang
+	makedepends = gettext
+	makedepends = git
+	makedepends = pkgconf
+	depends = cairo
+	depends = dbus
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = glibc
+	depends = graphene
+	depends = gtk4>=4.14
+	depends = libadwaita>=1.7
+	depends = libgcc
+	depends = libsoup3
+	depends = openssl
+	depends = pango
+	depends = poppler-glib
+	depends = sqlcipher
+	depends = wayland
+	depends = webkitgtk-6.0>=2.44
+	optdepends = gnome-control-center: manage GNOME Online Accounts
+	optdepends = gnupg: OpenPGP and S/MIME support
+	optdepends = nautilus-python: attach files from GNOME Files
+	optdepends = org.freedesktop.secrets: store credentials and the mail cache key
+	optdepends = xdg-utils: open sign-in links when the desktop portal is unavailable
+	provides = hylki=2.1.3.r53.gd80093a
+	conflicts = hylki
+	conflicts = hylki-bin
+	options = !debug
+	options = !lto
+	options = !strip
+	source = git+https://github.com/hyprlab/hylki.git
+	sha256sums = SKIP
+
+pkgname = hylki-git
