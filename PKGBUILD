@@ -5,9 +5,10 @@
 # Upstream pins a large, partly native Python dependency set. uv's relocatable
 # venv keeps it usable after makepkg moves it under /opt. The local files
 # (keep-venv-interpreter.patch, release-date-from-stamp.patch,
-# system-browser-fallback.patch, system-tools.py, hermes_agent_env.py,
-# hermes-agent-gateway.hook, hermes-agent-gateway-restart) are the same files
-# as in hermes-agent-bin, whose CI builds this PKGBUILD under that name
+# system-browser-fallback.patch, packaged-desktop-launch.patch,
+# system-tools.py, hermes_agent_env.py, hermes-agent-gateway.hook,
+# hermes-agent-gateway-restart) are the same files as in hermes-agent-bin,
+# whose CI builds this PKGBUILD under that name
 # (https://github.com/jabla/hermes-agent-bin).
 pkgname=hermes-agent
 _pkgver_tag=v1.0.4
@@ -20,7 +21,7 @@ _pnpmver=12.15.0                   # pm's pnpm pin (pm/lock.json). prepare() sto
 # The venv's extras (see build()). system-tools.py records them for pm.
 _extras=all,messaging,anthropic,edge-tts,ddgs,doc-extract,keychain,feishu,matrix,matrix-e2ee,teams,google-chat
 pkgver=1.0.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Locally-run AI agent with tool use, web browsing, and automation"
 arch=('x86_64')
 url='https://github.com/NousResearch/hermes-agent'
@@ -38,6 +39,7 @@ optdepends=(
   'chromium: system browser for browser_exec (browser.executable_path)'
   'google-chrome: system browser for browser_exec (browser.executable_path, AUR)'
   'brave-bin: system browser for browser_exec (browser.executable_path, AUR)'
+  'hermes-agent-desktop-bin: Hermes Desktop for `hermes desktop` (AUR)'
 )
 makedepends=('rsync' 'cmake')   # cmake: python-olm (matrix-e2ee extra)
 conflicts=('hermes-agent-bin')
@@ -47,6 +49,7 @@ source=(
   'keep-venv-interpreter.patch'
   'release-date-from-stamp.patch'
   'system-browser-fallback.patch'
+  'packaged-desktop-launch.patch'
   'system-tools.py'
   'hermes_agent_env.py'
   'hermes-agent-gateway.hook'
@@ -56,6 +59,7 @@ sha256sums=('58ea134a2a8805555c71f23abbcd95693c4d84e007138a14f2894c5c24d64b5a'
             'af26cfa7fddc297385485b8a804c7f0766a80ea7502461ce99814f9b48770fa4'
             '0d7ba134037ee7565f40091262eee82b18d089a63238a6bdca7c88d7f5eb324d'
             '196ba6f200257073a5f02bab284a11594e67bfe1e10470a83ab0fc9437ef777b'
+            'ed4f7711730a63328ab7bdf27fa1aa62d0576b8231189076e4a82737fa4d9652'
             '5d7430a688676e05989cb5c8f6ac5a6321309777a7c023b2ddeb2f4da2ccc726'
             'fc51d76f7d4845e28ef9f84edf6571a9abfbac66413a226cdc1c07e586403b96'
             '0e8b4aecdd406c3943215d93b3fb0c84b20bab36f767f8fd8ae20fac24c8e324'
@@ -127,6 +131,7 @@ prepare() {
   # Drop once upstream #135223 ships.
   patch --batch --fuzz=0 -Np1 -i "${srcdir}/release-date-from-stamp.patch"
   patch --batch --fuzz=0 -Np1 -i "${srcdir}/system-browser-fallback.patch"
+  patch --batch --fuzz=0 -Np1 -i "${srcdir}/packaged-desktop-launch.patch"
 
   # The executable and the launcher's dist/ in one directory, as pm unpacks
   # them.
@@ -222,7 +227,8 @@ package() {
     --exclude='web/README.md' \
     --exclude='ui-tui/src' --exclude='/ui-tui/dist' \
     --exclude='scripts/tests' --exclude='scripts/install.*' \
-    --exclude='build' --exclude='/tests' --exclude='/.build' \
+    --exclude='/scripts/ci/catalog_core_imports' \
+    --exclude='/build' --exclude='/tests' --exclude='/.build' \
     . "$_optdir/"
 
   # The web build's receipt records an input by its absolute build path.

@@ -9,6 +9,7 @@ path = [
     "keep-venv-interpreter.patch",
     "release-date-from-stamp.patch",
     "system-browser-fallback.patch",
+    "packaged-desktop-launch.patch",
     "system-tools.py",
     "hermes_agent_env.py",
     "hermes-agent-gateway.hook",

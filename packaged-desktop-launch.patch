@@ -1,0 +1,62 @@
+Arch packages of Hermes: `hermes desktop` starts the desktop app of the
+package hermes-agent-desktop or hermes-agent-desktop-bin, the way upstream
+starts a bundled one. Upstream would build the app inside the root-owned tree.
+
+--- a/hermes_cli/main_desktop.py
++++ b/hermes_cli/main_desktop.py
+@@ -1694,6 +1694,37 @@
+         sys.exit(0 if exe is not None and install_profile(exe) else 1)
+ 
+ 
++# Arch packages of Hermes: the desktop app is a package of its own
++# (hermes-agent-desktop or hermes-agent-desktop-bin) with this launcher.
++_PACKAGED_DESKTOP = Path("/usr/bin/hermes-desktop")
++
++
++def _launch_packaged_desktop(args: argparse.Namespace, env: dict, electron_flags: list[str]) -> None:
++    """Start the desktop app of the Arch packages like a bundled one, then exit.
++
++    The root-owned tree cannot build one. Never returns.
++    """
++    from hermes_cli.bundled_app import launch_detached
++
++    refused = [
++        flag
++        for flag, name in (("--source", "source"), ("--build-only", "build_only"), ("--force-build", "force_build"))
++        if getattr(args, name, False)
++    ]
++    if refused:
++        print(f"{', '.join(refused)} cannot apply to the packaged Hermes. Hermes Desktop comes prebuilt.")
++        sys.exit(2)
++    if not os.access(_PACKAGED_DESKTOP, os.X_OK):
++        print(f"Hermes Desktop is not installed ({_PACKAGED_DESKTOP}).")
++        print("  Install hermes-agent-desktop-bin or hermes-agent-desktop.")
++        print("  `hermes webapp` opens it in the browser.")
++        sys.exit(1)
++    launch_command = [str(_PACKAGED_DESKTOP), *electron_flags, *_explicit_profile_args()]
++    pid = launch_detached(launch_command, env=env, cwd=_PACKAGED_DESKTOP.parent)
++    print(f"Launched Hermes Desktop: {' '.join(launch_command)} (pid {pid})")
++    sys.exit(0)
++
++
+ def cmd_gui(args: argparse.Namespace):
+     """Build and launch the native Electron desktop GUI."""
+     from hermes_cli.main import PROJECT_ROOT
+@@ -1703,7 +1734,7 @@
+     # launcher is a sibling of this payload rather than something we
+     # produce. Every rung below assembles a checkout build, so the sealed
+     # shape leaves here with the env it just built.
+-    from hermes_cli.steward import is_bundled_payload
++    from hermes_cli.steward import is_bundled_payload, sealed_steward
+ 
+     bundled = is_bundled_payload(PROJECT_ROOT)
+     if not bundled and not (desktop_dir / "package.json").exists():
+@@ -1738,6 +1769,8 @@
+ 
+     if bundled:
+         _launch_bundled_desktop(args, env, config_electron_flags)
++    if sealed_steward(PROJECT_ROOT) == "pacman":
++        _launch_packaged_desktop(args, env, config_electron_flags)
+ 
+     packaged_executable = _desktop_packaged_executable(desktop_dir)
+ 
