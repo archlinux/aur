@@ -1,7 +1,7 @@
 # Maintainer: bodhi.zazen <bodhi.zazen@proton.me>
 pkgname=display-dhammapada
 pkgver=2.0
-pkgrel=1
+pkgrel=2
 pkgdesc="display-dhammapada"
 arch=('any')
 license=('GPLv3')
@@ -27,5 +27,5 @@ sha256sums=('55aed3bd5a0a80ecff5a6e5a65b5e9d579bbf600706856e83895b02fba539a7f'
             '2a67fe3c801483f5885342f34ed843fd7dd11100285a8eb38015187eab4e5245'
             'cd6dd5f178eab774f7caf55f72747ca6cf9d0be98c74f725acc883f687a31a8f'
             '0aec40c21d9be7c384f8250e371b39b025a00dde62d8a7b3b5fce5f35156112c'
-            '5b78b33dedaf1f3fc98c4407c91bd97ba5b2f415ce9d081aa9523f21e509e3dc'
+            '1ca1e89a20f5ee3576337be5963e2259d7936f857dc5e9da877fd85f8e719a9e'
             '0595214576769921791106f7f803d93647595f85b5b9fce7a404c464ecf04279')

@@ -1,5 +1,7 @@
 #!/bin/bash
 
+export PATH="$PATH:/usr/local/games:/usr/games"
+
 USAGE="
 
 display-dhammapada
@@ -33,7 +35,8 @@ Translations are optional, if not given set by locale (Richards for English)
 # test number of arguments	
 if [[ "$#" -gt 2 ]]; then printf "%s\n" "$USAGE" ;  exit 1 ; fi
 
- GAWK=$(command -v gawk)
+ GAWK=$(command -v gawk) || { printf "\nError: gawk is required.\n\n" >&2; exit 1; }
+FORTUNE=$(command -v fortune) || { printf "\nError: fortune-mod is required.\n\n" >&2; exit 1; }
 
  trans (){
         case "$lang"  in
@@ -60,7 +63,7 @@ if [[ "$#" -gt 2 ]]; then printf "%s\n" "$USAGE" ;  exit 1 ; fi
 verse (){
 # Set path to files
 # Path to files
-local F_PATH="$(fortune -f 2>&1 | head -n 1 | awk '{print $2}')"
+local F_PATH="$("$FORTUNE" -f 2>&1 | head -n 1 | awk '{print $NF}')"
 local A_PATH="/usr/share/display-dhammapada"
 
 # Set TRANS as a local variable
