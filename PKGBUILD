@@ -2,7 +2,7 @@
 # Maintainer: Ruffle LLC <ruffle@ruffle.rs>
 # Contributor: relrel <relrelbachar@gmail.com>
 pkgname=ruffle-nightly-bin
-pkgver=2026.12.14
+pkgver=2026.12.15
 pkgrel=1
 pkgdesc="A Flash Player emulator written in Rust"
 arch=('x86_64' 'aarch64')
@@ -11,10 +11,10 @@ license=('Apache' 'MIT')
 depends=(zlib libxcb alsa-lib)
 provides=(ruffle)
 conflicts=(ruffle)
-source_x86_64=("https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-14/ruffle-nightly-2026_12_14-linux-x86_64.tar.gz")
-source_aarch64=("https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-14/ruffle-nightly-2026_12_14-linux-aarch64.tar.gz")
-sha512sums_x86_64=(b1b91bd353df5eee12a3d88e6fe253a7a093842af0bdd0b1e30800409d54754d884ea07dee6f5451ee1eaa371b6f67bb091843da0ddd0e83ad42b7a726d2d3fb)
-sha512sums_aarch64=(4fc40930b7e767b855c24f2ba4df20095091d99b0b268259b98e96fabf1e6f7137d341ce933ea72d0864eb8c3f9ed3f7098e4a645d62c5c6ddd00f45312a9498)
+source_x86_64=("https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-15/ruffle-nightly-2026_12_15-linux-x86_64.tar.gz")
+source_aarch64=("https://github.com/ruffle-rs/ruffle/releases/download/nightly-2026-12-15/ruffle-nightly-2026_12_15-linux-aarch64.tar.gz")
+sha512sums_x86_64=(a7237023df1019d710bca5fdb989d567dde4ed6c8c4ecdea49bc31ca0aa13666af8ff61c4bce2d9c94eba5778006e2915749430c0bda469371a3c8a29934269d)
+sha512sums_aarch64=(99e6f9f2fcff33eabd05f68929aad7d4704f5916050e61f8e713a8bed84da3bc2a3245b9dc5053d8b4fd05399772e25168504786a97f39ad1f967381c9b8c15a)
 
 package() {
 	cd "$srcdir/"
