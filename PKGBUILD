@@ -1,8 +1,8 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 # Contributor: Christopher Arndt <aur -at- chrisarndt -dot- de>
 pkgname=pipdeptree
-pkgver=4.2.22
-pkgrel=2
+pkgver=4.2.23
+pkgrel=1
 pkgdesc="Command line utility to show dependency tree of Python packages"
 arch=('x86_64' 'aarch64')
 url="https://github.com/tox-dev/pipdeptree"
@@ -27,10 +27,18 @@ makedepends=(
   'python-setuptools-scm'
   'python-scikit-build-core'
   'python-python-sbom'
+  'python-python-sbom-backend'
   'python-wheel'
 )
+checkdepends=(
+  'git'
+  'python-graphviz'
+  'python-pytest'
+  'python-pytest-cov'
+  'python-pytest-mock'
+)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('25d94de2a65b338330a25b1c1080cf50d46db407ac83c4d2d76540efd7387db2')
+sha256sums=('ad14336662f9b067721973a58c1e84c44f5f7734b84d5289fb5b11c28c380461')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -41,7 +49,15 @@ prepare() {
 build() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
+  export PIPDEPTREE_VERSION="$pkgver"
   python -m build --wheel --no-isolation
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  python -m venv --clear --without-pip --system-site-packages test-env
+  test-env/bin/python -m installer dist/*.whl
+  test-env/bin/python -I -m pytest -k "not test_cli"
 }
 
 package() {
