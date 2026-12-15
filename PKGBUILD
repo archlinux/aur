@@ -8,7 +8,7 @@
 # Contributor: Hans Janssen <hans@janserv.xs4all.nl>
 
 pkgname=flightgear-data
-pkgver=2024.1.7
+pkgver=2024.1.8
 pkgrel=1
 pkgdesc="The FlightGear base package contains the necessary data files to run FlightGear"
 arch=('any')
@@ -16,7 +16,7 @@ url="https://gitlab.com/flightgear/fgdata"
 license=('GPL-2.0-or-later')
 depends=('bash' 'perl' 'python')
 source=("${url}/-/archive/${pkgver}/fgdata-${pkgver}.tar.gz")
-sha256sums=('9637b3c3c3de86835dd7aa08a2e8d727e35993d99271e9bab74099d4cf6d3e66')
+sha256sums=('a4ac9dfa930516dc2b75d6467883d8d716e424859842c691b2211f1f29d2a70a')
 
 package() {
     cd "fgdata-${pkgver}"

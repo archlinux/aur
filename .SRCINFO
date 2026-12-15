@@ -1,6 +1,6 @@
 pkgbase = flightgear-data
 	pkgdesc = The FlightGear base package contains the necessary data files to run FlightGear
-	pkgver = 2024.1.7
+	pkgver = 2024.1.8
 	pkgrel = 1
 	url = https://gitlab.com/flightgear/fgdata
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = flightgear-data
 	depends = bash
 	depends = perl
 	depends = python
-	source = https://gitlab.com/flightgear/fgdata/-/archive/2024.1.7/fgdata-2024.1.7.tar.gz
-	sha256sums = 9637b3c3c3de86835dd7aa08a2e8d727e35993d99271e9bab74099d4cf6d3e66
+	source = https://gitlab.com/flightgear/fgdata/-/archive/2024.1.8/fgdata-2024.1.8.tar.gz
+	sha256sums = a4ac9dfa930516dc2b75d6467883d8d716e424859842c691b2211f1f29d2a70a
 
 pkgname = flightgear-data
