@@ -3,7 +3,7 @@
 # Contributor: Gerald Morrison <gerald.gm.morrison@gmail.com>
 
 pkgname=ocm-cli
-pkgver=0.56.0
+pkgver=0.57.0
 pkgrel=1
 pkgdesc='Open Component Model (OCM) Command Line Client'
 arch=('x86_64')
@@ -11,7 +11,7 @@ url='https://github.com/open-component-model/ocm'
 license=('Apache-2.0')
 source=("https://github.com/open-component-model/ocm/releases/download/v${pkgver}/ocm-${pkgver}-linux-amd64.tar.gz")
 noextract=()
-b2sums=('612e3ab1bdc8e8e6bab1397b98e91f42383e375c5a262c1fe36664a90c634b61e30e89f70d04a13fa6b1cf36ce6efcf2e37a7403f90516d0ad05e246536669ba')
+b2sums=('2031c139214cc4a42703feaada6b22032d0f8a3d2b0119799893723c6a4f7cccdbcbf8805528e251768a89d9bd9167aa22b6d5675eb6ac97f3b1b7be2cd95f3b')
 
 build() {
   "$srcdir/ocm" completion bash > ocm-bash-completion

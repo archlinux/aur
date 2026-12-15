@@ -1,11 +1,11 @@
 pkgbase = ocm-cli
 	pkgdesc = Open Component Model (OCM) Command Line Client
-	pkgver = 0.56.0
+	pkgver = 0.57.0
 	pkgrel = 1
 	url = https://github.com/open-component-model/ocm
 	arch = x86_64
 	license = Apache-2.0
-	source = https://github.com/open-component-model/ocm/releases/download/v0.56.0/ocm-0.56.0-linux-amd64.tar.gz
-	b2sums = 612e3ab1bdc8e8e6bab1397b98e91f42383e375c5a262c1fe36664a90c634b61e30e89f70d04a13fa6b1cf36ce6efcf2e37a7403f90516d0ad05e246536669ba
+	source = https://github.com/open-component-model/ocm/releases/download/v0.57.0/ocm-0.57.0-linux-amd64.tar.gz
+	b2sums = 2031c139214cc4a42703feaada6b22032d0f8a3d2b0119799893723c6a4f7cccdbcbf8805528e251768a89d9bd9167aa22b6d5675eb6ac97f3b1b7be2cd95f3b
 
 pkgname = ocm-cli
