@@ -1,5 +1,5 @@
 pkgname=chaptarrng-bin
-pkgver=0.9.1044
+pkgver=0.9.1054
 pkgrel=1
 pkgdesc='Standalone audiobook and ebook library manager'
 arch=('x86_64')
@@ -17,7 +17,7 @@ source=("https://github.com/snapetech/chaptarrng/releases/download/v${pkgver}/Ch
         'chaptarrng.tmpfiles'
         'chaptarrng.package_info'
         'chaptarrng.install')
-sha256sums=('45000830260708a3be6cff36bf5826858305a82e31a9537eb81673fe2b2b9e46' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+sha256sums=('0033868cdf7a69e86da8376bf73356c175484328198784589b4e7af62855e9d9' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
 package() {
   install -d "${pkgdir}/usr/lib/chaptarrng/bin" "${pkgdir}/usr/bin"
