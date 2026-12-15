@@ -9,7 +9,6 @@ arch=('any')
 license=('GPL')
 depends=(
   'curl'
-  'par2cmdline'
   'python'
   'sqlite'
   'unrar'
@@ -50,7 +49,6 @@ depends=(
 optdepends=(
   'p7zip: for .7z support'
   'dbus-python: for system power management'
-  'par2cmdline-turbo: a faster par2cmdline fork'
 )
 
 backup=('var/lib/sabnzbd/sabnzbd.ini')
