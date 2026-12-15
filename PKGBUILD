@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=mister-download-manager-bin
-pkgver=0.5.2
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Open-source download manager with multi-connection downloads, browser integration, video and torrent support"
 arch=('x86_64')
@@ -24,7 +24,7 @@ options=('!strip' '!debug')
 _deb="MisterDownloadManager-${pkgver}-linux-x86_64.deb"
 source_x86_64=("${_deb}::https://github.com/anefzaoui/misterdownloadmanager/releases/download/v${pkgver}/${_deb}")
 noextract=("${_deb}")
-sha256sums_x86_64=('9d330d9684a0819cea987cae7601b1c5078fc7752095ea6e6b2f2fef035a92e1')
+sha256sums_x86_64=('bfa01dda8495ef769894ad514f2bc539749732f2032312d37aff86d098853f65')
 
 package() {
     local _data_member
