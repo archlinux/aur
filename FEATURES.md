@@ -151,9 +151,11 @@ Italic grek μόνο `kern`). Δεν υπάρχουν `pnum`, `tnum`, `onum`, `s
 `balanced|sharp|natural|light`) είναι διαθέσιμο. Το bytecode τρέχει μόνο σε
 `hintmedium/hintfull`· στο `hintslight` (GNOME) το FreeType χρησιμοποιεί τον
 autohinter. Μέτρηση `fonttune xheight` στο default 12 pt / 16 ppem:
-x-height +3.9%, lowercase/capitals −0.5%, κανένα clean μέγεθος 9–14 pt. Γι'
-αυτό υπάρχει το `FONTTUNE_NOHINT=true` / `conf.avail/81-...-nohint.conf` που
-δίνει `hintstyle=hintnone` μόνο για αυτές τις οικογένειες.
+x-height +5.7% στο Regular (lowercase/capitals +1.2%), +3.9% στο Bold και στο
+default του variable (−0.5%). Clean μεγέθη 9–14 pt: 12.5 pt (και τα δύο) και
+9 pt (μόνο Regular). Για να μείνουν τα σχέδια όπως σχεδιάστηκαν
+υπάρχει το `FONTTUNE_NOHINT=true` / `conf.avail/81-...-nohint.conf` που δίνει
+`hintstyle=hintnone` μόνο για αυτές τις οικογένειες.
 
 ## Σύσταση για fonts.conf
 

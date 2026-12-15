@@ -76,7 +76,9 @@ default features (`kern liga ccmp locl calt mark mkmk`) και σχολιασμ�
 ## 4. Nohint
 
 Στο 12 pt / 16 ppem με `hintslight` ο autohinter του FreeType αλλάζει το
-x-height +3.9% (x/H −0.5%)· στη μέτρηση 9–14 pt δεν υπάρχει «clean» μέγεθος.
+x-height +5.7% στο Regular (x/H +1.2%) και +3.9% στο Bold/default του variable
+(x/H −0.5%). «Clean» μεγέθη στο 9–14 pt (`fonttune xheight`): 12.5 pt και για τα
+δύο, 9 pt μόνο στο Regular.
 Για να μείνουν τα σχέδια όπως σχεδιάστηκαν, χτίσε με `FONTTUNE_NOHINT=true`
 και ενεργοποίησε το `81-...-nohint.conf`.
 

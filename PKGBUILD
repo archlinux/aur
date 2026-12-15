@@ -30,8 +30,8 @@ sha256sums=('3c0cfd9022bc445d9234a6dd697134476a86dfdd00e6ad58078c17b65587f984'
             '1343b9162a2d24f685767766ea23a75a80b88ba13ba421244e65b72210578b78'
             '42bcb32145499a35732274c7fc48deb434ad0d2e0e118f98527c1479c6fa251a'
             'SKIP'
-            'a2b29cf84fd7d2f295c611cd01795939995c19f93eecb50be4018ac4ba717edf'
-            '856d546d62df139ba8a4f09a36dc83d6cca48be6e588679d57760e2847fb9795')
+            'd813346ee80ae83ef1339ed8bfbcc70c1d2b85e13d01c73b775802e499d539c3'
+            '4e3f34a3952b9cdf65bdcc1a68a426f7b44d15ccef5b02741d46789ca9885311')
 
 # Ysabeau Infant (Christian Thalmann / Catharsis Fonts, OFL) is the Google Fonts
 # "Infant" cut of Ysabeau: two variable fonts (upright and italic), one wght axis
