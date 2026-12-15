@@ -1,6 +1,6 @@
 pkgbase = mangofetch
 	pkgdesc = Tool for fetch everythin' in internet
-	pkgver = 0.8.1
+	pkgver = 0.8.2
 	pkgrel = 1
 	url = https://github.com/julesklord/mangofetch
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = mangofetch
 	depends = xz
 	provides = mangofetch
 	options = !strip
-	source = mangofetch-0.8.1.tgz::https://github.com/julesklord/mangofetch/archive/v0.8.1.tar.gz
-	sha256sums = 4a75581888948b6530a07e08d678bfde10541388d9d762b0c7f0acfa507c0c99
+	source = mangofetch-0.8.2.tgz::https://github.com/julesklord/mangofetch/archive/v0.8.2.tar.gz
+	sha256sums = 81839622718c0759637bed0906bf2ed20bb0731c574989292d9e2299a3852e78
 
 pkgname = mangofetch
