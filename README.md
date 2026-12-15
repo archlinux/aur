@@ -1,8 +1,11 @@
-# AUR package for gendex
+# Arch Linux package for gendex
 This repository contains the `PKGBUILD` file required for building the latest stable
 release of [gendex](https://git.staropensource.de/StarOpenSource/gendex) for Arch Linux.
 
-You can find this package on the AUR [here](https://aur.archlinux.org/packages/gendex)
+You can find this package on the AUR [here](https://aur.archlinux.org/packages/gendex).
+
+If you need to use the latest commit of gendex, you can find a package for
+that [here](https://git.staropensource.de/Packaging/gendex-unstable-arch).
 
 # Index
 - [How to build and install](#how-to-build-and-install)
@@ -18,7 +21,7 @@ Please only submit issues if they aren't bug reports about the package or help r
 Please keep them on the AUR only. This prevents unnecessary signups.
 
 # Branches
-This repository (at least if you view it on [sos!git](https://git.staropensource.de/Packaging/gendex-Arch))
+This repository (at least if you view it on [sos!git](https://git.staropensource.de/Packaging/gendex-arch))
 has two branches: `master` and `develop`. The `master` branch is the stable branch, where stable changes
 are introduced. The `develop` branch is (as you might have already guessed) the development branch.
 
