@@ -1,6 +1,6 @@
 pkgbase = fan2go-tui
 	pkgdesc = Terminal UI for fan2go.
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/markusressel/fan2go-tui
 	install = fan2go-tui.install
@@ -11,7 +11,7 @@ pkgbase = fan2go-tui
 	depends = glibc
 	provides = fan2go-tui
 	conflicts = fan2go-tui-git
-	source = fan2go-tui-0.5.0.tar.gz::https://github.com/markusressel/fan2go-tui/archive/refs/tags/0.5.0.tar.gz
-	sha256sums = 90d0610bbf192814709d5aeaafcdfd99838116bd38aa744ea25409a0c688df3d
+	source = fan2go-tui-0.6.0.tar.gz::https://github.com/markusressel/fan2go-tui/archive/refs/tags/0.6.0.tar.gz
+	sha256sums = 579be6c25f48521ac167c474a8fb5197e07fd841d10e209fac128f9f1ac90d7f
 
 pkgname = fan2go-tui

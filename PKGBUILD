@@ -3,7 +3,7 @@
 # This file is maintained in https://github.com/markusressel/fan2go-tui/tree/main/packaging/aur/fan2go-tui
 # and published to the AUR with packaging/aur/publish.sh (see RELEASING.md). Don't edit it on the AUR directly.
 pkgname=fan2go-tui
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Terminal UI for fan2go."
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=("fan2go-tui")
 conflicts=("fan2go-tui-git")
 install=fan2go-tui.install
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/markusressel/fan2go-tui/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('90d0610bbf192814709d5aeaafcdfd99838116bd38aa744ea25409a0c688df3d')
+sha256sums=('579be6c25f48521ac167c474a8fb5197e07fd841d10e209fac128f9f1ac90d7f')
 
 prepare() {
 	cd "${srcdir}/${pkgname}-${pkgver}"
