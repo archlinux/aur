@@ -1,6 +1,6 @@
 pkgbase = agent-browser-bin
 	pkgdesc = Fast browser automation CLI for AI agents (native binary)
-	pkgver = 0.45.0
+	pkgver = 0.45.1
 	pkgrel = 1
 	url = https://github.com/vercel-labs/agent-browser
 	arch = x86_64
@@ -14,15 +14,15 @@ pkgbase = agent-browser-bin
 	optdepends = lightpanda: Alternative browser engine optimized for AI
 	optdepends = appium: For iOS Simulator support (--provider ios)
 	optdepends = nss: Private proxy CA trust support (--ca-cert)
-	provides = agent-browser=0.45.0
+	provides = agent-browser=0.45.1
 	conflicts = agent-browser
 	options = !strip
 	options = !debug
-	source = agent-browser-0.45.0-f0a98351ec920bd826b22c98dacf8414f04b9832.tar.gz::https://github.com/vercel-labs/agent-browser/archive/f0a98351ec920bd826b22c98dacf8414f04b9832.tar.gz
-	sha256sums = 79e611b28cecdaa934323cbd405ed4264345ce59fb4cd0f8335d73b34152b356
-	source_x86_64 = agent-browser-bin-0.45.0-x86_64::https://github.com/vercel-labs/agent-browser/releases/download/v0.45.0/agent-browser-linux-x64
-	sha256sums_x86_64 = 5eff2baaabb337ec728e4571ccfb228ad1fb6babce529fcaf7a6062fcdec6087
-	source_aarch64 = agent-browser-bin-0.45.0-aarch64::https://github.com/vercel-labs/agent-browser/releases/download/v0.45.0/agent-browser-linux-arm64
-	sha256sums_aarch64 = dcdab91ae7ce8ee3bd6a189e3e5ce41b8f713e4b07c25cb18506b984960cd224
+	source = agent-browser-0.45.1-d0f06133e8e30f699c6ac7d435e4dd04c899beea.tar.gz::https://github.com/vercel-labs/agent-browser/archive/d0f06133e8e30f699c6ac7d435e4dd04c899beea.tar.gz
+	sha256sums = 1cfdb9a44c3a7767690df3760f43ea6244ef30a0f5abb861a0c98b31224a0cc4
+	source_x86_64 = agent-browser-bin-0.45.1-x86_64::https://github.com/vercel-labs/agent-browser/releases/download/v0.45.1/agent-browser-linux-x64
+	sha256sums_x86_64 = 02a8212b11c45807eea77cee4dd3cd394f5b7574106d3b7f9d289fc23b934603
+	source_aarch64 = agent-browser-bin-0.45.1-aarch64::https://github.com/vercel-labs/agent-browser/releases/download/v0.45.1/agent-browser-linux-arm64
+	sha256sums_aarch64 = dfb777dc8730ed24ddbb9f832265307d3027c302660a04bd6c83f60fc7dc78c3
 
 pkgname = agent-browser-bin

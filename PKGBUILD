@@ -1,9 +1,9 @@
 # Maintainer: Byeonghoon Yoo <bhyoo@bhyoo.com>
 
 pkgname=agent-browser-bin
-pkgver=0.45.0
+pkgver=0.45.1
 pkgrel=1
-_commit=f0a98351ec920bd826b22c98dacf8414f04b9832
+_commit=d0f06133e8e30f699c6ac7d435e4dd04c899beea
 pkgdesc="Fast browser automation CLI for AI agents (native binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/vercel-labs/agent-browser"
@@ -24,9 +24,9 @@ source=("agent-browser-${pkgver}-${_commit}.tar.gz::https://github.com/vercel-la
 source_x86_64=("${pkgname}-${pkgver}-x86_64::https://github.com/vercel-labs/agent-browser/releases/download/v${pkgver}/agent-browser-linux-x64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::https://github.com/vercel-labs/agent-browser/releases/download/v${pkgver}/agent-browser-linux-arm64")
 
-sha256sums=('79e611b28cecdaa934323cbd405ed4264345ce59fb4cd0f8335d73b34152b356')
-sha256sums_x86_64=('5eff2baaabb337ec728e4571ccfb228ad1fb6babce529fcaf7a6062fcdec6087')
-sha256sums_aarch64=('dcdab91ae7ce8ee3bd6a189e3e5ce41b8f713e4b07c25cb18506b984960cd224')
+sha256sums=('1cfdb9a44c3a7767690df3760f43ea6244ef30a0f5abb861a0c98b31224a0cc4')
+sha256sums_x86_64=('02a8212b11c45807eea77cee4dd3cd394f5b7574106d3b7f9d289fc23b934603')
+sha256sums_aarch64=('dfb777dc8730ed24ddbb9f832265307d3027c302660a04bd6c83f60fc7dc78c3')
 
 package() {
     cd "agent-browser-${_commit}"
