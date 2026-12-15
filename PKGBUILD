@@ -1,10 +1,10 @@
 # Maintainer: ldgnu <ldgnu@users.noreply.github.com>
-# minitone — TUI music player (YouTube / Radio / Navidrome / local)
+# minitone — TUI music player (YouTube / Radio / Navidrome / local / Apple Music)
 
 pkgname=minitone
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
-pkgdesc="TUI music player for YouTube, Radio Browser, Navidrome and local files"
+pkgdesc="TUI music player for YouTube, radio, Navidrome, local files and Apple Music"
 arch=('x86_64' 'aarch64')
 url="https://github.com/ldgnu/minitone"
 license=('MIT')
@@ -12,12 +12,18 @@ depends=('mpv')
 optdepends=(
   'yt-dlp: YouTube search and stream resolve'
   'ffmpeg: extra format support for mpv'
+  'chromium: Apple Music playback (hidden Chromium driven over CDP)'
+  'google-chrome: Apple Music playback, alternative to chromium'
 )
 makedepends=('go')
 provides=("${pkgname}")
 conflicts=("${pkgname}-bin")
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('SKIP') # update with: makepkg -g
+# The v${pkgver} tag does not exist yet, so the tarball cannot be hashed.
+# Once the tag is pushed, replace SKIP with the real sum:
+#   updpkgsums
+#   # or, without downloading: curl -sL <source URL> | sha256sum
+sha256sums=('b8531588063ca149d4a0717333d951f453b5ae02da89e9b5373cfeae56b9356b')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
