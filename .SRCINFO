@@ -1,6 +1,6 @@
 pkgbase = hyprlayer-desktop-rc-bin
 	pkgdesc = Hyprlayer desktop app, release candidates and stable releases
-	pkgver = 0.10.0rc3.3
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://www.hyprlayer.dev
 	arch = x86_64
@@ -21,11 +21,11 @@ pkgbase = hyprlayer-desktop-rc-bin
 	provides = hyprlayer-desktop-bin
 	conflicts = hyprlayer-desktop
 	conflicts = hyprlayer-desktop-bin
-	noextract = hyprlayer-desktop_0.10.0-rc.3.3_amd64.deb
+	noextract = hyprlayer-desktop_0.10.0_amd64.deb
 	options = !strip
 	options = !debug
 	options = !emptydirs
-	source = hyprlayer-desktop_0.10.0-rc.3.3_amd64.deb::https://github.com/BrightBlock/hyprlayer-app/releases/download/v0.10.0-rc.3.3/hyprlayer-desktop_0.10.0-rc.3.3_amd64.deb
-	sha256sums = 7d9989214ddffa4d61c0b34462ce71673996578565ace007c5345bf036650359
+	source = hyprlayer-desktop_0.10.0_amd64.deb::https://github.com/BrightBlock/hyprlayer-app/releases/download/v0.10.0/hyprlayer-desktop_0.10.0_amd64.deb
+	sha256sums = b095f80b995c2bbf3368236d8f7dd4c8ac572f1ab202476a5ef62fe9b61e78ab
 
 pkgname = hyprlayer-desktop-rc-bin
