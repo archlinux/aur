@@ -5,7 +5,7 @@
 #
 
 pkgname=nvidia-open-p2p-dkms
-pkgver=615.78.08
+pkgver=620.85.02
 pkgrel=1
 pkgdesc='NVIDIA open kernel modules patched for consumer GPU P2P (PCIe BAR1 / NVLink)'
 arch=('x86_64' 'aarch64')
@@ -18,12 +18,12 @@ options=('!strip' '!debug')
 
 # The fork publishes per-driver branches (<pkgver>-p2p), so a moving branch or
 # tag would break the checksum. Pin the exact commit instead.
-_commit=efed6748b6e7bfc81273f61c148554aa5944e107
+_commit=1650e67d6798b88b5184099716002356ea450c9c
 
 source=("$pkgname-$pkgver.tar.gz::https://github.com/aikitoria/open-gpu-kernel-modules/archive/$_commit.tar.gz"
 	'dkms.conf')
-sha256sums=('2562e8237a99913ee44340f2e517f27b914b31b40e90f9d8b1b4c784330a4fb7'
-	'ae4b05b85bd3514189978c21a26371cd444cdd38ff6db4eb49f9524a9d43f787')
+sha256sums=('4b35ed04b671ae9e197f0a8e73f5a9eead140b35833b670d36690f016c2bb90f'
+	'24c00ff3c974be75a95234d616fac87356351da488939fbd534f210f840ca465')
 
 package() {
 	local _src="open-gpu-kernel-modules-$_commit"
