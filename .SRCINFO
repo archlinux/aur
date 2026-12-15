@@ -1,6 +1,6 @@
 pkgbase = chan
 	pkgdesc = Supercharged terminal emulator, headless server and CLI
-	pkgver = 0.138.0
+	pkgver = 0.139.0
 	pkgrel = 1
 	url = https://chan.app
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = chan
 	depends = systemd
 	conflicts = chan-desktop
 	options = !lto
-	source = chan-0.138.0.tar.gz::https://github.com/fiorix/chan/archive/v0.138.0.tar.gz
-	sha256sums = 0a6d7309daa7fb318206726a1cf38609d2bb8a675b200bf25e7bc3ef99a4fe81
+	source = chan-0.139.0.tar.gz::https://github.com/hexcroft/chan/archive/v0.139.0.tar.gz
+	sha256sums = af24c43953d52fa3fae480f11f429d45828a1c2d095de8ee058e8dd87c2e36da
 
 pkgname = chan
