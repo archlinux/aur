@@ -1,6 +1,6 @@
 pkgbase = pyinstaller-hooks-contrib
 	pkgdesc = Community maintained hooks for PyInstaller
-	pkgver = 2026.10
+	pkgver = 2026.11
 	pkgrel = 1
 	url = https://github.com/pyinstaller/pyinstaller-hooks-contrib
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = pyinstaller-hooks-contrib
 	depends = python-traitlets
 	depends = python-sentry_sdk
 	depends = python-jupyter-core
-	source = pyinstaller-hooks-contrib-2026.10.tar.gz::https://github.com/pyinstaller/pyinstaller-hooks-contrib/archive/refs/tags/v2026.10.tar.gz
-	sha256sums = 1e18d7707a4d0f95fb8ae7ec4bcef83e21a088b2b1dc05992a89414797a47cb1
+	source = pyinstaller-hooks-contrib-2026.11.tar.gz::https://github.com/pyinstaller/pyinstaller-hooks-contrib/archive/refs/tags/v2026.11.tar.gz
+	sha256sums = 5a8c7114020d20121b9227a8ac3c220f2effa263ec50dbd869fb704418dd90f0
 
 pkgname = pyinstaller-hooks-contrib
