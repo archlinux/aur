@@ -1,6 +1,6 @@
 pkgbase = waves-bin
 	pkgdesc = Terminal music player with library browsing and queue management
-	pkgver = 0.1.51
+	pkgver = 0.1.52
 	pkgrel = 1
 	url = https://github.com/llehouerou/waves
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = waves-bin
 	depends = alsa-lib
 	provides = waves
 	conflicts = waves
-	source = https://github.com/llehouerou/waves/releases/download/v0.1.51/waves_0.1.51_linux_amd64.tar.gz
-	sha256sums = fae245a0eae09753cdc2da85c11cf7886f576ca723781d1ba841bab4da1b8953
+	source = https://github.com/llehouerou/waves/releases/download/v0.1.52/waves_0.1.52_linux_amd64.tar.gz
+	sha256sums = 2cad318abb0a5572f83761523790630bd70ed977104c1ad75b0478bff88843b2
 
 pkgname = waves-bin

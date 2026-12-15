@@ -1,6 +1,6 @@
 # Maintainer: Laurent Le Houerou <laurent@lehouerou.net>
 pkgname=waves-bin
-pkgver=0.1.51
+pkgver=0.1.52
 pkgrel=1
 pkgdesc="Terminal music player with library browsing and queue management"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('alsa-lib')
 provides=('waves')
 conflicts=('waves')
 source=("https://github.com/llehouerou/waves/releases/download/v$pkgver/waves_${pkgver}_linux_amd64.tar.gz")
-sha256sums=('fae245a0eae09753cdc2da85c11cf7886f576ca723781d1ba841bab4da1b8953')
+sha256sums=('2cad318abb0a5572f83761523790630bd70ed977104c1ad75b0478bff88843b2')
 
 package() {
     install -Dm755 waves "$pkgdir/usr/bin/waves"
