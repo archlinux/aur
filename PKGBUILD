@@ -1,7 +1,7 @@
 # Maintainer: 3ri4nG0ld <brianldg92@gmail.com>
 pkgname=epixnet-git
 _pkgname=epixnet
-pkgver=0.7.0.r0.g55c4f3f
+pkgver=0.7.1.r2.gbfa3fa2
 pkgrel=1
 _ffver="153.8.0esr"
 pkgdesc="Decentralized peer-to-peer web platform (node, browser launcher, and EVX worker)"
