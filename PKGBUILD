@@ -2,7 +2,7 @@
 
 pkgname="wetty"
 pkgdesc="Terminal in browser over http/https"
-pkgver=4.2.1
+pkgver=5.1.0
 pkgrel=1
 
 arch=("x86_64")
@@ -21,7 +21,7 @@ options=(!strip emptydirs staticlibs zipman)
 noextract=("${pkgname}-${pkgver}.tgz")
 
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/${_npmname}-${_npmver}.tgz")
-b2sums=('7bb2bb5e65ee3f7e4e145cf054d97f95ced0ffcf1b72830704f7de4abbd43109193467c78ba28febde918b4e7d77cb7ac8b857b6435d878eec25bd39f3b89a96')
+b2sums=('d78335757a40686f24e6cae8be03b9a238bcf28fb763311db99cf1258da8cf3de89594c1371425c76090f4ce27fc7075a274ad6f9dd803ef33af38d2f47365ad')
 
 # Document: https://wiki.archlinux.org/title/Node.js_package_guidelines
 package() {
