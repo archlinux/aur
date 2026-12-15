@@ -2,9 +2,9 @@
 
 pkgname=ffmpeg-cuda-full
 pkgver=9.1
-pkgrel=1
+pkgrel=3
 epoch=2
-pkgdesc='FFmpeg with CUDA/NVENC and all codecs including nonfree libfdk-aac'
+pkgdesc='FFmpeg with CUDA/NVENC, DVD demuxing, OCR and nonfree libfdk-aac'
 arch=('x86_64')
 url='https://ffmpeg.org/'
 license=('GPL-3.0-only' 'LicenseRef-FFmpeg-nonfree')
@@ -32,11 +32,14 @@ depends=(
     'libavc1394'
     'libbluray'
     'libbs2b'
+    'libcaca'
     'libcdio-paranoia'
     'libdrm'
+    'libdvdnav'
+    'libdvdread'
     'libfdk-aac'
     'libgcc'
-    'libgl'
+    'libgme'
     'libiec61883'
     'libjxl'
     'libmodplug'
@@ -65,17 +68,22 @@ depends=(
     'ocl-icd'
     'onevpl'
     'opencore-amr'
+    'openh264'
     'openjpeg2'
     'opus'
     'rav1e'
     'rubberband'
     'sdl2'
+    'shine'
     'smbclient'
     'snappy'
     'sndio'
     'speex'
     'srt'
     'svt-av1'
+    'tesseract'
+    'tesseract-data-eng'
+    'twolame'
     'v4l-utils'
     'vapoursynth'
     'vid.stab'
@@ -88,6 +96,7 @@ depends=(
     'zeromq'
     'zimg'
     'zlib'
+    'zvbi'
 )
 makedepends=(
     'amf-headers'
@@ -95,6 +104,7 @@ makedepends=(
     'clang'
     'cuda'
     'ffnvcodec-headers'
+    'frei0r-plugins'
     'git'
     'ladspa'
     'mesa'
@@ -102,10 +112,12 @@ makedepends=(
     'opencl-headers'
     'perl'
     'python'
+    'shaderc'
     'spirv-headers'
     'vulkan-headers'
 )
 optdepends=(
+    'avisynthplus: AviSynth script input'
     'frei0r-plugins: Frei0r video effects support'
     'intel-media-driver: VAAPI driver for Intel Broadwell and newer GPUs'
     'intel-media-sdk: Intel QuickSync support (legacy)'
@@ -130,29 +142,28 @@ options=('!lto')
 source=(
     "git+https://git.ffmpeg.org/ffmpeg.git?signed#tag=n${pkgver}"
     "0001-Add-av_stream_get_first_dts-for-Chromium.patch"
+    "0002-vulkan-portability.patch"
 )
 b2sums=('e1aaa1362a3c5bdc4db84bae74d5df76c30f78cfe2be44bd210f0891deb5816a25be1fe9b2a945dfa46b7776d943a544930b3831fd2bc3505d8f69673ecd5349'
-        'e5f7b79f7731be9ee5a7280a9221fb531ac5a2d9820fc5870b68b0eabea667dfbe8f39f41c1e1763a4c84982896afaa54c81ff57847d203b70afafd726689e5d')
+        'e5f7b79f7731be9ee5a7280a9221fb531ac5a2d9820fc5870b68b0eabea667dfbe8f39f41c1e1763a4c84982896afaa54c81ff57847d203b70afafd726689e5d'
+        '94067e6af0d1cdfa76c8a75ddd906e536a10df8a7b4f98c7d926952d27b94668875ee1d25abbf5d868eb0bd26d154a743560014604cf65b4f3b019366102fc40')
 validpgpkeys=('DD1EC9E8DE085C629B3E1846B18E8928B3948D64') # Michael Niedermayer <michael@niedermayer.cc>
 
 prepare() {
-    cd ffmpeg
+    cd ffmpeg || return 1
 
     # Restore av_stream_get_first_dts for Chromium-derived consumers
     # (qt6-webengine, electron, chromium). https://crbug.com/1251779
     git apply -3 ../0001-Add-av_stream_get_first_dts-for-Chromium.patch
+    git apply ../0002-vulkan-portability.patch
 }
 
 build() {
-    cd ffmpeg
+    cd ffmpeg || return 1
 
-    # Optimize for the build machine's CPU and use -O3 for better performance.
-    # Replace the *entire* -march=/-mtune= token rather than a substring: a
-    # bare "${CFLAGS/-march=x86-64/...}" turns a microarchitecture level such as
-    # -march=x86-64-v3 into the invalid -march=native-v3 ("cc1: error: bad value
-    # 'native-v3'"). Matching -march=<non-space>+ forces native regardless of the
-    # configured arch. -O2 is bumped to -O3, but an explicit lower level
-    # (e.g. -O0 for debugging) is deliberately left alone.
+    local _targets _arch _target _feature
+
+    # Replace whole architecture tokens so x86-64-v3 cannot become native-v3.
     CFLAGS=$(sed -E 's/-march=[^[:space:]]+/-march=native/; s/-mtune=[^[:space:]]+/-mtune=native/' <<<"$CFLAGS")
     CFLAGS="${CFLAGS/-O2/-O3}"
     CXXFLAGS=$(sed -E 's/-march=[^[:space:]]+/-march=native/; s/-mtune=[^[:space:]]+/-mtune=native/' <<<"$CXXFLAGS")
@@ -162,34 +173,41 @@ build() {
     # makepkg can leak threads=<N> from MAKEFLAGS which breaks dependency checks.
     unset threads THREADS
 
-    # Ensure nvcc is on PATH for --enable-cuda-nvcc
-    export PATH="/opt/cuda/bin:$PATH"
-
-    # FFmpeg's configure defaults --nvccflags to "-gencode arch=compute_30,
-    # code=sm_30 -O2" and falls back through sm_60/sm_75 only when the
-    # toolchain prints the English word "unsupported". That probe is fragile
-    # (locale, wrapper scripts, future CUDA wording can all break it) and
-    # leaves configure with an unbuildable arch -> "ERROR: failed checking
-    # for nvcc". Ask nvcc itself for the lowest arch it supports and pass
-    # --nvccflags explicitly so we don't rely on the probe.
-    local _nvcc_arch
-    _nvcc_arch=$(nvcc --list-gpu-arch 2>/dev/null | head -n1)
-    : "${_nvcc_arch:=compute_75}"
-    local _nvcc_sm=${_nvcc_arch/compute_/sm_}
+    # FFmpeg emits one PTX target. Use the lowest portable architecture
+    # the toolkit supports, including when the build host has no GPU.
+    PATH="/opt/cuda/bin:/usr/bin/core_perl:$PATH"
+    export PATH
+    _targets=$(nvcc --list-gpu-arch) || return 1
+    while read -r _arch; do
+        [[ $_arch =~ ^compute_([1-9][0-9]*)$ ]] || continue
+        if [[ -z ${_target:-} ]] || (( BASH_REMATCH[1] < _target )); then
+            _target=${BASH_REMATCH[1]}
+        fi
+    done <<< "$_targets"
+    if [[ -z ${_target:-} ]]; then
+        echo 'nvcc --list-gpu-arch returned no portable CUDA target.' >&2
+        return 1
+    fi
 
     ./configure \
         --prefix=/usr \
+        --cpu=host \
         --disable-debug \
         --disable-static \
         --disable-stripping \
-        --enable-pic \
+        --enable-alsa \
         --enable-amf \
         --enable-avisynth \
         --enable-bzlib \
-        --enable-cuda-nvcc \
+        --enable-cuda \
         --enable-cuda-llvm \
+        --enable-cuda-nvcc \
         --enable-cuvid \
+        --enable-ffmpeg \
         --enable-ffnvcodec \
+        --enable-ffplay \
+        --enable-ffprobe \
+        --enable-frei0r \
         --enable-gmp \
         --enable-gnutls \
         --enable-gpl \
@@ -201,13 +219,17 @@ build() {
         --enable-libass \
         --enable-libbluray \
         --enable-libbs2b \
+        --enable-libcaca \
         --enable-libcdio \
         --enable-libdav1d \
         --enable-libdrm \
+        --enable-libdvdnav \
+        --enable-libdvdread \
         --enable-libfdk-aac \
         --enable-libfontconfig \
         --enable-libfreetype \
         --enable-libfribidi \
+        --enable-libgme \
         --enable-libgsm \
         --enable-libharfbuzz \
         --enable-libiec61883 \
@@ -219,8 +241,9 @@ build() {
         --enable-libmysofa \
         --enable-libopencore-amrnb \
         --enable-libopencore-amrwb \
-        --enable-libopenmpt \
+        --enable-libopenh264 \
         --enable-libopenjpeg \
+        --enable-libopenmpt \
         --enable-libopus \
         --enable-libplacebo \
         --enable-libpulse \
@@ -228,6 +251,7 @@ build() {
         --enable-librist \
         --enable-librsvg \
         --enable-librubberband \
+        --enable-libshine \
         --enable-libsmbclient \
         --enable-libsnappy \
         --enable-libsoxr \
@@ -235,68 +259,106 @@ build() {
         --enable-libsrt \
         --enable-libssh \
         --enable-libsvtav1 \
+        --enable-libtesseract \
         --enable-libtheora \
+        --enable-libtwolame \
         --enable-libv4l2 \
         --enable-libvidstab \
         --enable-libvmaf \
-        --enable-libvpl \
         --enable-libvorbis \
+        --enable-libvpl \
         --enable-libvpx \
         --enable-libwebp \
         --enable-libx264 \
         --enable-libx265 \
         --enable-libxcb \
+        --enable-libxcb-shape \
+        --enable-libxcb-shm \
+        --enable-libxcb-xfixes \
         --enable-libxml2 \
         --enable-libxvid \
         --enable-libzimg \
         --enable-libzmq \
+        --enable-libzvbi \
         --enable-lv2 \
         --enable-lzma \
         --enable-nonfree \
         --enable-nvdec \
         --enable-nvenc \
         --enable-opencl \
+        --enable-pic \
         --enable-pthreads \
         --enable-sdl2 \
         --enable-shared \
+        --enable-sndio \
         --enable-vaapi \
         --enable-vapoursynth \
+        --enable-vdpau \
         --enable-version3 \
         --enable-vulkan \
+        --enable-xlib \
         --enable-zlib \
-        --nvccflags="-gencode arch=${_nvcc_arch},code=${_nvcc_sm} -O2" \
+        --glslc=/usr/bin/glslc \
+        --nvccflags="-gencode arch=compute_${_target},code=compute_${_target} -O2" \
         --extra-cflags="-I/opt/cuda/include" \
         --extra-ldflags="-L/opt/cuda/lib64"
 
+    # A successful configure can still omit filters when a tool probe fails.
+    for _feature in SCALE_VULKAN_FILTER SCALE_CUDA_FILTER DVDVIDEO_DEMUXER LIBGME_DEMUXER CACA_OUTDEV OCR_FILTER FREI0R_FILTER; do
+        if ! grep -Fxq "CONFIG_${_feature}=yes" ffbuild/config.mak; then
+            echo "Missing $_feature. Check $PWD/ffbuild/config.log for failed probes." >&2
+            return 1
+        fi
+    done
+
     make
     make tools/qt-faststart
-
-    # pod2man lives in /usr/bin/core_perl which may not be on PATH
-    PATH="/usr/bin/core_perl:$PATH" make doc/ff{mpeg,play,probe}.1
+    make doc/ff{mpeg,play,probe}.1
 }
 
 check() {
-    cd ffmpeg
+    cd ffmpeg || return 1
 
-    local _component
+    local _component _program _version _encoders _filters LD_LIBRARY_PATH
     for _component in avcodec avdevice avfilter avformat avutil swresample swscale; do
-        readelf -d "lib${_component}/lib${_component}.so" | grep -q '(SONAME)'
+        readelf -d "lib${_component}/lib${_component}.so" | grep -F '(SONAME)' >/dev/null
+    done
+    nm -D libavformat/libavformat.so | grep -E '[[:space:]]av_stream_get_first_dts(@@[^[:space:]]+)?$' >/dev/null
+
+    LD_LIBRARY_PATH=$(printf '%s:' "$PWD"/lib{avcodec,avdevice,avfilter,avformat,avutil,swresample,swscale})
+    LD_LIBRARY_PATH=${LD_LIBRARY_PATH%:}
+    export LD_LIBRARY_PATH
+    for _program in ffmpeg ffprobe ffplay; do
+        _version=$("./$_program" -hide_banner -version)
+        if [[ $_version != "$_program version n$pkgver "* ]]; then
+            echo "Unexpected $_program version: ${_version%%$'\n'*}" >&2
+            return 1
+        fi
     done
 
-    local _library_path
-    _library_path=$(printf '%s:' "$PWD"/lib{avcodec,avdevice,avfilter,avformat,avutil,swresample,swscale})
-
-    nm -D libavformat/libavformat.so | grep -Eq '[[:space:]]av_stream_get_first_dts(@@[^[:space:]]+)?$'
-    LD_LIBRARY_PATH="${_library_path%:}" ./ffmpeg -hide_banner -hwaccels | grep -Fxq cuda
-    LD_LIBRARY_PATH="${_library_path%:}" ./ffmpeg -hide_banner -encoders | grep -Eq '^[[:space:]]*V[^[:space:]]*[[:space:]]+av1_nvenc[[:space:]]'
-    LD_LIBRARY_PATH="${_library_path%:}" ./ffmpeg -hide_banner -encoders | grep -Eq '^[[:space:]]*V[^[:space:]]*[[:space:]]+h264_nvenc[[:space:]]'
-    LD_LIBRARY_PATH="${_library_path%:}" ./ffmpeg -hide_banner -encoders | grep -Eq '^[[:space:]]*V[^[:space:]]*[[:space:]]+hevc_nvenc[[:space:]]'
-    LD_LIBRARY_PATH="${_library_path%:}" ./ffmpeg -hide_banner -filters | grep -Eq '^[[:space:]]+[.A-Z|]+[[:space:]]+lv2[[:space:]]'
-    LD_LIBRARY_PATH="${_library_path%:}" ./ffmpeg -hide_banner -buildconf | grep -Fq -- '--enable-libfdk-aac'
+    ./ffmpeg -hide_banner -hwaccels | grep -Fx cuda >/dev/null
+    _encoders=$(./ffmpeg -hide_banner -encoders)
+    for _component in av1_nvenc h264_nvenc hevc_nvenc libfdk_aac libopenh264 libshine libtwolame; do
+        grep -Eq "^[[:space:]]*[VA][^[:space:]]*[[:space:]]+${_component}[[:space:]]" <<< "$_encoders" || {
+            echo "Missing encoder $_component" >&2
+            return 1
+        }
+    done
+    ./ffmpeg -hide_banner -decoders | grep -E '[[:space:]]libzvbi_teletextdec[[:space:]]' >/dev/null || {
+        echo "Missing teletext decoder libzvbi_teletextdec" >&2
+        return 1
+    }
+    _filters=$(./ffmpeg -hide_banner -filters)
+    for _component in lv2 scale_cuda scale_vulkan frei0r ocr; do
+        grep -Eq "^[[:space:]]+[.A-Z|]+[[:space:]]+${_component}[[:space:]]" <<< "$_filters" || {
+            echo "Missing filter $_component" >&2
+            return 1
+        }
+    done
 }
 
 package() {
-    cd ffmpeg
+    cd ffmpeg || return 1
     make DESTDIR="${pkgdir}" install
     install -Dm755 tools/qt-faststart "${pkgdir}/usr/bin/qt-faststart"
     install -Dm644 LICENSE.md "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.md"
