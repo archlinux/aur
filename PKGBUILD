@@ -1,7 +1,7 @@
 # Maintainer: colegeming <colegeming@outlook.com>
 
 pkgname=dbx-desktop-bin
-pkgver=0.6.80
+pkgver=0.6.81
 pkgrel=1
 pkgdesc='Lightweight cross-platform database client for 100+ databases, with built-in AI and MCP server (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -20,10 +20,10 @@ options=('!strip' '!debug')
 # The upstream .deb name embeds the version; the local alias is versioned too
 # so a stale download from a previous release can never be reused from the
 # makepkg/yay cache.
-source_x86_64=("DBX_${pkgver}_amd64.deb::https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_amd64.deb")
-sha256sums_x86_64=('9e4cf17143d062dd59749837de03a6bb4dd321b7b12324bace5dd77e1f04f3d9')
-source_aarch64=("DBX_${pkgver}_arm64.deb::https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_arm64.deb")
-sha256sums_aarch64=('df6106ab3580803a674b87fd714ae0067b319bb555f1300eece97b97a508a08f')
+source_x86_64=("DBX_${pkgver}_amd64.deb::https://github.com/t8y2/dbx/releases/download/v0.6.81/DBX_0.6.81_amd64.deb")
+sha256sums_x86_64=('597b28d3b4fbc8f923cead1251d8e5d295ce2633046b9bb38eac0ea3740f479b')
+source_aarch64=("DBX_${pkgver}_arm64.deb::https://github.com/t8y2/dbx/releases/download/v0.6.81/DBX_0.6.81_arm64.deb")
+sha256sums_aarch64=('bae69d6cd6aaf4c23851f869c9e1fd0d03202030cad09b57d1d8433b5cf671f5')
 
 package() {
     # The .deb payload is exactly: usr/bin/dbx, usr/share/applications/DBX.desktop
