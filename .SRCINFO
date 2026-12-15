@@ -1,6 +1,6 @@
 pkgbase = tessoa
 	pkgdesc = GPU-accelerated file manager with split panes, saved layouts, colored tags and multiple views
-	pkgver = 0.33.1
+	pkgver = 0.33.2
 	pkgrel = 1
 	url = https://tessoa.cn/
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = tessoa
 	depends = wayland
 	depends = hicolor-icon-theme
 	options = !strip
-	source = tessoa-0.33.1.tar.gz::https://download.tessoa.com/tessoa/latest/tessoa.tar.gz
-	sha256sums = 621698dcc8ff0c02cce0f267d6720bcde4a5c279a5273fc8db92328c4d827f87
+	source = tessoa-0.33.2.tar.gz::https://download.tessoa.com/tessoa/latest/tessoa.tar.gz
+	sha256sums = ff53057695dd4b3735d25550c6b000fdf8a67d1d8d3cd550b8a126949364c448
 
 pkgname = tessoa
