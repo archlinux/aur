@@ -1,0 +1,30 @@
+pkgbase = pawbar
+	pkgdesc = Status bar made of kitty windows
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/nekorg/pawbar
+	arch = x86_64
+	arch = aarch64
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = go
+	makedepends = rust
+	depends = kitty>=0.42.2
+	depends = glibc
+	depends = libgcc
+	optdepends = shader-slang: shader effects
+	optdepends = ddcutil: brightness of external monitors over DDC/CI
+	optdepends = upower: battery module
+	optdepends = power-profiles-daemon: powerprofiles module
+	optdepends = networkmanager: wifi module
+	optdepends = bluez: bluetooth module
+	optdepends = pipewire-pulse: volume module (or pulseaudio)
+	optdepends = xdg-desktop-portal: idleinhibitor module
+	optdepends = libnotify: startup warnings as notifications
+	source = git+https://github.com/nekorg/pawbar.git#tag=v0.1.1?signed
+	source = git+https://github.com/nekorg/pawxis.git
+	validpgpkeys = E67627614BDDA9C01076F211F558B2A2512E1295
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = pawbar
