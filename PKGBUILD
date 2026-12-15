@@ -1,5 +1,5 @@
 pkgname=thunderbolt
-pkgver=0.1.175
+pkgver=0.1.179
 pkgrel=1
 pkgdesc='Privacy-respecting AI chat client. AI You Control: Choose your models. Own your data. Eliminate vendor lock-in.'
 arch=('x86_64' 'aarch64')
@@ -38,7 +38,7 @@ source=(
   "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
 )
 sha256sums=(
-  'cca864f430b27ffc2214f35b52823c17cdec6573014bdf94d3f394fc23b2ad07'
+  '07120bd10faebad0d0823b0452ad94808c3a4c1239d1426069ff84bbbbb8b7b6'
 )
 
 build() {
