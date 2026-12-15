@@ -1,0 +1,19 @@
+version = 1
+
+[[annotations]]
+path = [
+    "PKGBUILD",
+    ".gitignore",
+    "lilac.yaml",
+    "REUSE.toml",
+    "LICENSE",
+]
+SPDX-FileCopyrightText = "Arch Linux contributors"
+SPDX-License-Identifier = "0BSD"
+
+[[annotations]]
+path = [
+    "maya-rocm-wrapper.sh",
+]
+SPDX-FileCopyrightText = "project-maya-rocm-git contributors"
+SPDX-License-Identifier = "0BSD"
