@@ -1,6 +1,6 @@
 pkgbase = rezo
 	pkgdesc = Your Resolve workflow assistant
-	pkgver = 1.1.0
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://pypi.org/project/rezo/
 	arch = any
@@ -13,7 +13,8 @@ pkgbase = rezo
 	depends = tk
 	depends = python-pandas
 	depends = ffmpeg
-	source = https://files.pythonhosted.org/packages/source/r/rezo/rezo-1.1.0.tar.gz
-	sha256sums = 482948aeca92be1fa1902b77362aa5558b51441147cf7da6c8b000610ace98fe
+	optdepends = zenity: native file and folder dialogs
+	source = https://files.pythonhosted.org/packages/source/r/rezo/rezo-1.2.0.tar.gz
+	sha256sums = b3685a3494ea533211a30c7e725009d353e43606f23eb883d8445a523e3c320a
 
 pkgname = rezo
