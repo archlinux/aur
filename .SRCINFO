@@ -1,7 +1,7 @@
 pkgbase = mosh-rs
 	pkgdesc = A rust based reimplementation of mosh with scrollback support
 	pkgver = 0.1.5
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/Arunjay4213/mosh-rs
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -12,7 +12,7 @@ pkgbase = mosh-rs
 	optdepends = openssh: Use SSH to bootstrap a connection
 	provides = mosh
 	conflicts = mosh
-	source = mosh-rs-0.1.5.tar.gz::https://github.com/Arunjay4213/mosh-rs/releases/download/v0.1.5/mosh-rs-0.1.5-source.tar.gz
+	source = mosh-rs-0.1.5-3.tar.gz::https://github.com/Arunjay4213/mosh-rs/releases/download/v0.1.5/mosh-rs-0.1.5-source.tar.gz
 	source = mosh-rs-0.1.5.tar.gz.signature::https://github.com/Arunjay4213/mosh-rs/releases/download/v0.1.5/mosh-rs-0.1.5-source.tar.gz.v6.sig
 	source = mosh-rs-v6.KEY
 	b2sums = 5f80b93c4b13423dd45e0058ff0969711bcc4ca2db154097749f708e36bc73e7e2679c7efd452050a4f2dc2bc1cf8e12511b36db7716aa91f68283d0664b009b

@@ -1,11 +1,11 @@
 # Maintainer: Velocifyer <velocifyer at] velocifyer.com> (obfuscated)
 pkgname=mosh-rs
 pkgver=0.1.5
-pkgrel=2
+pkgrel=3
 provides=('mosh')
 pkgdesc='A rust based reimplementation of mosh with scrollback support'
 url="https://github.com/Arunjay4213/mosh-rs"
-source=("mosh-rs-${pkgver}.tar.gz::https://github.com/Arunjay4213/mosh-rs/releases/download/v${pkgver}/mosh-rs-${pkgver}-source.tar.gz"
+source=("mosh-rs-${pkgver}-3.tar.gz::https://github.com/Arunjay4213/mosh-rs/releases/download/v${pkgver}/mosh-rs-${pkgver}-source.tar.gz"
 		"mosh-rs-${pkgver}.tar.gz.signature::https://github.com/Arunjay4213/mosh-rs/releases/download/v${pkgver}/mosh-rs-${pkgver}-source.tar.gz.v6.sig"
 		"mosh-rs-v6.KEY")
 arch=('x86_64') # Other architectures probably work
@@ -22,7 +22,7 @@ verify () {
 	rsop verify \
 		"${SRCDEST:-.}/mosh-rs-${pkgver}.tar.gz.signature" \
 		mosh-rs-v6.KEY \
-		< "${SRCDEST:-.}/mosh-rs-${pkgver}.tar.gz"
+		< "${SRCDEST:-.}/mosh-rs-${pkgver}-3.tar.gz"
 }
 
 prepare () {
