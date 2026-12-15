@@ -1,8 +1,8 @@
 # Maintainer: Denys Sedchenko <aur@x1unix.dev>
 pkgname=redis-cli
 _realname=redis-cli
-pkgver=8.6.2
-pkgrel=2
+pkgver=8.12.2
+pkgrel=1
 pkgdesc="Redis command-line interface client built from Redis sources"
 arch=('x86_64' 'aarch64')
 url="https://github.com/redis/redis"
@@ -11,7 +11,7 @@ provides=("${_realname}")
 depends=('glibc' 'openssl')
 makedepends=('git' 'openssl')
 source=("git+https://github.com/redis/redis.git#tag=${pkgver}")
-sha256sums=('SKIP')
+sha256sums=('ed8046c4480c07a05c7cc671ca39c018bf073510c924e3288c8d9924d9a6536e')
 options=('!debug')
 
 build() {

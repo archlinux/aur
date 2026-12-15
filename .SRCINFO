@@ -1,7 +1,7 @@
 pkgbase = redis-cli
 	pkgdesc = Redis command-line interface client built from Redis sources
-	pkgver = 8.6.2
-	pkgrel = 2
+	pkgver = 8.12.2
+	pkgrel = 1
 	url = https://github.com/redis/redis
 	arch = x86_64
 	arch = aarch64
@@ -12,7 +12,7 @@ pkgbase = redis-cli
 	depends = openssl
 	provides = redis-cli
 	options = !debug
-	source = git+https://github.com/redis/redis.git#tag=8.6.2
-	sha256sums = SKIP
+	source = git+https://github.com/redis/redis.git#tag=8.12.2
+	sha256sums = ed8046c4480c07a05c7cc671ca39c018bf073510c924e3288c8d9924d9a6536e
 
 pkgname = redis-cli
