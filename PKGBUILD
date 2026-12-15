@@ -4,7 +4,7 @@
 _mayaver=2027
 
 pkgname=maya-arnold
-pkgver=5.6.4.2
+pkgver=5.6.4.3
 pkgrel=1
 pkgdesc='Autodesk Maya Arnold Renderer Plugin'
 arch=('x86_64')
@@ -16,7 +16,7 @@ optdepends=('maya-usd: Universal scene description support'
 
 DLAGENTS+=('manual::/usr/bin/echo \ \ Note: Please download the package manually from Autodesk.com')
 source=("manual://MtoA-${pkgver}-linux-${_mayaver}.run")
-b2sums=('746beb79f775274b1844f38b60b02e90366063b63b0d70ca66eeb8b42aece4286b3fdf0a652915523911be6b98e6bac90ac3e04a915c01218aa75638dfb15aa6')
+b2sums=('6d7abbb481b37e30adc33f9d221ad03f3a7c9b3044e7ac4bd3955db640fd1ac3da76e6d2090830797c6caf874dc9e8c6e602cd2aafe97daf5fab0b296098b2f1')
 
 options=(!strip)
 
