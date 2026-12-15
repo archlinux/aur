@@ -1,8 +1,8 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from Hy4 flash Free.
+# Created with assistance from Hy4 flash.
 
 pkgname=zxc
-pkgver=1.0.3
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Asymmetric lossless compression CLI — ultra-fast decode, 40%+ faster than LZ4 on ARM64 (source build)"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('glibc' 'bash')
 makedepends=('cmake' 'gcc')
 options=('!debug')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/hellobertrand/zxc/releases/download/v${pkgver}/zxc-${pkgver}.tar.gz")
-sha256sums=('3a73fee64e3da8f59c0551d5d75884414d1a56ce8826ab3650d91f2e75d1529c')
+sha256sums=('61ff7cbdae16f192a4b2e505a37e36ea24983c1350ed549884905a6495082e75')
 
 # makepkg's `lto` option appends -flto=auto to CFLAGS and its safe_strip_lto pass
 # then runs `strip -R .gnu.lto_*` over installed .a files. Upstream only emits fat
