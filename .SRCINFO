@@ -1,20 +1,23 @@
 pkgbase = pdmaas-pro-bin
-	pkgdesc = Enterprise level data model design platform, supporting multi brand databases.(Prebuilt version.Use system-wide electron)
-	pkgver = 2.3.3
+	pkgdesc = Enterprise level data model design platform, supporting multi brand databases.
+	pkgver = 2.3.5
 	pkgrel = 1
 	url = https://www.yonsum.com/
 	arch = aarch64
 	arch = x86_64
 	license = AGPL-3.0-only
-	depends = electron29
 	depends = java-runtime
-	provides = pdmaas-pro=2.3.3
+	provides = pdmaas-pro=2.3.5
 	conflicts = pdmaas-pro
+	source = pdmaas-pro.js
 	source = pdmaas-pro.sh
-	sha256sums = a774c2f54fbbeeaac3cefc0f7250796d30c86d27f0fd40b7eaf9c0fdb021623d
-	source_aarch64 = pdmaas-pro-2.3.3-aarch64.deb::https://github.com/zxp19821005/My_AUR_Files/releases/download/pdmaas-pro/PDMaas-Pro-linux_arm64_v2.3.3.deb
-	sha256sums_aarch64 = 888f76a2c4aa253e920039d59a53079b00d20f95cbd57d51e42051b4bf26e5e3
-	source_x86_64 = pdmaas-pro-2.3.3-x86_64.deb::https://github.com/zxp19821005/My_AUR_Files/releases/download/pdmaas-pro/PDMaas-Pro-linux_amd64_v2.3.3.deb
-	sha256sums_x86_64 = 999a871fc06efb2c69620ab3cc17ea51c29e6f79f40a32b95d03e09c7e929e01
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = pdmaas-pro-2.3.5-aarch64.deb::https://github.com/zxp19821005/My_AUR_Files/releases/download/pdmaas-pro/PDMaas-Pro-linux_arm64_v2.3.5.deb
+	sha256sums_aarch64 = c1774fe4241431e85f4b03a98f053ad368b7bde86a3c782b1258a53aa6103092
+	source_x86_64 = pdmaas-pro-2.3.5-x86_64.deb::https://github.com/zxp19821005/My_AUR_Files/releases/download/pdmaas-pro/PDMaas-Pro-linux_amd64_v2.3.5.deb
+	sha256sums_x86_64 = 9be3cbf98b38b3528265c1b438be8518214f8ffd3bc51c24089995b2acfb6bf8
 
 pkgname = pdmaas-pro-bin
+	depends = java-runtime
+	depends = electron
