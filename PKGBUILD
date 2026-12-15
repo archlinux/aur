@@ -1,7 +1,7 @@
 # Maintainer: Alexander Beck <dev@daallexx.eu>
 
 pkgname=monocle
-pkgver=1.6.2
+pkgver=1.6.3
 pkgrel=1
 pkgdesc='See through all BGP data with a monocle'
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('gcc-libs' 'openssl')
 makedepends=('cargo' 'cmake' 'git')
 source=("git+https://github.com/bgpkit/monocle#tag=v${pkgver}")
-sha512sums=('191d4af54145bed186e134ff57486d3b6b5e47988bf32e8f1a61882f50be592f01b0c29017129493094dd58963e7d3b972ee301ebda8ed78e18ba07bc0793a75')
+sha512sums=('594ac90b0eba6ab40ad5f0f52e88186bb36a344cf72b824c90bc1eec60e0216508249485bbf92abcebb7e60735dfd0f597ea3e70bbfb7bb0473b38e067fb96a5')
 
 options=(!debug !lto)
 
