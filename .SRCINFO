@@ -1,6 +1,6 @@
 pkgbase = theophany-bin
-	pkgdesc = A modern, high-performance game library manager and launcher built with Rust and QML. ROMs, Steam, Epic Games (Legendary), and eXoDOS imports
-	pkgver = 0.2.1
+	pkgdesc = A modern, high-performance game library manager and launcher built with Rust and QML. ROMs, Steam, Epic Games (Legendary), GOG (gogdl), Amazon Games (nile), and eXoDOS imports
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/oldlamps/Theophany
 	arch = x86_64
@@ -15,10 +15,10 @@ pkgbase = theophany-bin
 	optdepends = yt-dlp: for downloading game trailers and media
 	provides = theophany
 	conflicts = theophany
-	source = theophany-0.2.1::https://github.com/oldlamps/Theophany/releases/download/v0.2.1/theophany_linux_x64
+	source = theophany-0.4.0::https://github.com/oldlamps/Theophany/releases/download/v0.4.0/theophany_linux_x64
 	source = theophany.png::https://github.com/oldlamps/Theophany/raw/refs/heads/main/assets/tray_icon.png
 	source = theophany.desktop
-	sha256sums = 426f30132eec9ba62104dd2200ce4245e9a2ece23fb5ffd9aaad384f3ba7df09
+	sha256sums = 3068ed7830531480d529a85a3530001e8a14b1202609812026a7b62f6520e276
 	sha256sums = fd14eb407f45dace71b084e3f7ab523822075058326b1840f366e4da2ca2915e
 	sha256sums = 0f3bc2a3701cee537d2aaaccfaf603da91a9b0fa600854a7dc906e506daec7b2
 
