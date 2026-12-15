@@ -25,7 +25,7 @@ _GRUB_EXTRAS_COMMIT="8a245d5c1800627af4cefa99162a89c7a46d8842"
 pkgname="grub-silent"
 pkgdesc="GNU GRand Unified Bootloader (2) [without welcome and kernel messages]"
 pkgver=2.16
-pkgrel=3
+pkgrel=4
 url="https://gnu-grub.freedesktop.org/"
 arch=('x86_64' 'i686')
 license=('GPL3')
@@ -54,7 +54,7 @@ if [[ "${_GRUB_EMU_BUILD}" == "1" ]]; then
 fi
 
 source=("https://gitlab.freedesktop.org/api/v4/projects/26558/packages/generic/source-assets/grub-${pkgver}/grub-${pkgver}.tar.xz"
-        "git+https://git.savannah.gnu.org/git/grub-extras.git#commit=8a245d5c1800627af4cefa99162a89c7a46d8842"
+        "git+https://github.com/GitMirroring/grub-extras.git#commit=8a245d5c1800627af4cefa99162a89c7a46d8842"
         '01-intel-ucode.patch'
         '02-linux-detect-archlinux-initramfs.patch'
         '03-add-GRUB_COLOR_variables.patch'

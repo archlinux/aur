@@ -1,7 +1,7 @@
 pkgbase = grub-silent
 	pkgdesc = GNU GRand Unified Bootloader (2) [without welcome and kernel messages]
 	pkgver = 2.16
-	pkgrel = 3
+	pkgrel = 4
 	url = https://gnu-grub.freedesktop.org/
 	install = grub.install
 	arch = x86_64
@@ -41,7 +41,7 @@ pkgbase = grub-silent
 	options = !makeflags
 	backup = etc/default/grub
 	source = https://gitlab.freedesktop.org/api/v4/projects/26558/packages/generic/source-assets/grub-2.16/grub-2.16.tar.xz
-	source = git+https://git.savannah.gnu.org/git/grub-extras.git#commit=8a245d5c1800627af4cefa99162a89c7a46d8842
+	source = git+https://github.com/GitMirroring/grub-extras.git#commit=8a245d5c1800627af4cefa99162a89c7a46d8842
 	source = 01-intel-ucode.patch
 	source = 02-linux-detect-archlinux-initramfs.patch
 	source = 03-add-GRUB_COLOR_variables.patch
@@ -55,7 +55,7 @@ pkgbase = grub-silent
 	sha256sums = 8740c18bc0e8873c6c855014ac7282915431185c21f26022375eae615044457e
 	sha256sums = 6a865fc9db3a6b36a3e8740e92083bee5b068327517ff78832fb1c06d870e2fc
 	sha256sums = d550448165a60ee2ae3aa4d1167f897727da59a6613a98d6b3c1aa0e45b77d72
-	sha256sums = 6e89951538e39a4fc635313d61d985c08e500afbe37ecc3871be8c28b5585397
+	sha256sums = 5333e6f3c95e31d9f2d372f664c54f7015ddddacdf8e59fe6e647d53357eaaae
 	sha256sums = 7b42be438a8ddb45c1e39eeb7182cc94408e17a38df12ed422b58a33147dda31
 	sha256sums = f22bf89dbf18e8f4f042df90374a2275b7acba5e55cf89501fa9aab32eb02fcf
 	sha256sums = 4653333f2f41ecffe2c7eef42527984b9a5c5d5d4f2e9eb4f9b5beba69348fb9
