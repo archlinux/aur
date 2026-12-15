@@ -1,7 +1,7 @@
-_dnr_rulesets_ver=6.1.1
+_dnr_rulesets_ver=7.0.0
 
 pkgname=firefox-extension-adguard
-pkgver=5.6.2
+pkgver=5.6.3
 #_tag=v${pkgver%.*}+${pkgver##*.}.build.20251216080045
 _tag=v$pkgver
 pkgrel=1
@@ -13,8 +13,8 @@ groups=("firefox-addons")
 makedepends=("corepack" "git" "jq" "nodejs-lts-jod")
 source=("AdguardBrowserExtension-$pkgver.tar.gz::https://github.com/AdguardTeam/AdguardBrowserExtension/archive/refs/tags/$_tag.tar.gz"
         "dnr-rulesets-$_dnr_rulesets_ver.tar.gz::https://github.com/AdguardTeam/tsurlfilter/releases/download/dnr-rulesets-v$_dnr_rulesets_ver/dnr-rulesets.tgz")
-sha256sums=('d83217dbadbe73f7c4f94420df8e1c84f63fd768c0abbbad5db6a51b894887a7'
-            'aeb196a424398b7d947d912e3c1118c2d7e284192dd4d8c2e58e6cc49e0a0148')
+sha256sums=('cbbfdb7a54d0228cfed83aff58bfc994fffaa630e3acd74ee4729f6d3474c89f'
+            '476f3a0af1077b870256160ca85d8d6702d62e79316ae12272a309bbc3004903')
 noextract=("dnr-rulesets-$_dnr_rulesets_ver.tar.gz")
 _version=${_tag//+/-}
 _version=${_version#v}
