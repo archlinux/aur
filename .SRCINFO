@@ -1,6 +1,6 @@
 pkgbase = clash-verge-rev-bin
 	pkgdesc = Continuation of Clash Verge | A Clash Meta GUI based on Tauri
-	pkgver = 2.5.10
+	pkgver = 2.6.0
 	pkgrel = 1
 	url = https://github.com/clash-verge-rev/clash-verge-rev
 	install = .install
@@ -19,11 +19,11 @@ pkgbase = clash-verge-rev-bin
 	conflicts = clash-verge
 	conflicts = clash-verge-bin
 	options = !strip
-	source_x86_64 = clash-verge-rev-2.5.10-x86_64.deb::https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_amd64.deb
-	sha512sums_x86_64 = e4430e70b95c039a129414cdc4d52f752968994330ec457d3ff77d75257a26544fb4693b95bb0d5776a6d43b8ffbf74293edc837ef895c76c347ba221c48e7d1
-	source_aarch64 = clash-verge-rev-2.5.10-aarch64.deb::https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_arm64.deb
-	sha512sums_aarch64 = e3a5211b53685348fc94222739674a12a86fc5e406c033001c852ef6d302b663a6cde9d512aec34a817cdb8fc8a704de61edb5b173c251c0fabaa607ad654d8c
-	source_armv7h = clash-verge-rev-2.5.10-armv7h.deb::https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_armhf.deb
-	sha512sums_armv7h = 9dd088b24840d5b04dd2d8f54a5e8e8803f8ac73af4aaaa2108530ee04683bd14cacb03a0ce931f1a87335d409a700f720107e515f59da6017960ae874f85ef1
+	source_x86_64 = clash-verge-rev-2.6.0-x86_64.deb::https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_amd64.deb
+	sha512sums_x86_64 = 2845c96f4a4f50d656a372509c743a861251e34c112b53c231cc87617e15ce2376e9bd4908cce4280d5fe1a2df306792f3ae4422fada11961ce7ef634adf880a
+	source_aarch64 = clash-verge-rev-2.6.0-aarch64.deb::https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_arm64.deb
+	sha512sums_aarch64 = e3ad617a6db99fb7f6c428bb9e5eb4dece484576a1e56f78786506748f5f30612d087069141e6053b5a8fa8b75911414dfd68fcf77e031ecc2c64a54f6a283f9
+	source_armv7h = clash-verge-rev-2.6.0-armv7h.deb::https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_armhf.deb
+	sha512sums_armv7h = 689cbcaa9af76e44131fe4ba0d6d020709355797215726a4da5d75eb0ed9cef74a5ff1af6345bbffdacf916a1d83db2740cd04ba2faf86c75198313dad999cdb
 
 pkgname = clash-verge-rev-bin
