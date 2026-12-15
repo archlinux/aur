@@ -2,7 +2,7 @@
 
 pkgname=python-fh-tool-cli
 _name=${pkgname#python-}
-pkgver=0.2.7
+pkgver=0.2.9
 pkgrel=1
 pkgdesc="A Python CLI for locally managing FiberHome fh_tool interfaces"
 provides=(${pkgname})
@@ -39,7 +39,7 @@ optdepends=(
 )
 license=('AGPL-3.0-or-later')
 source=("${_name}::git+${url}.git#tag=v$pkgver")
-sha256sums=('066550c1b02b66df169082fd6dcd45118b71f212e7001c3997c708e8477154b0')
+sha256sums=('1f07c9d47e09f09eb340d6688bd93ead63f651435a53780a64482fa8059b5bf1')
 
 prepare() {
     git -C "${srcdir}/${_name}" clean -dfx

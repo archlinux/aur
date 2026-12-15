@@ -1,6 +1,6 @@
 pkgbase = python-fh-tool-cli
 	pkgdesc = A Python CLI for locally managing FiberHome fh_tool interfaces
-	pkgver = 0.2.7
+	pkgver = 0.2.9
 	pkgrel = 1
 	url = https://github.com/gxxk-dev/fh_tool-cli
 	arch = any
@@ -24,7 +24,7 @@ pkgbase = python-fh-tool-cli
 	optdepends = inetutils: A collection of common network programs
 	provides = python-fh-tool-cli
 	conflicts = python-fh-tool-cli
-	source = fh-tool-cli::git+https://github.com/gxxk-dev/fh_tool-cli.git#tag=v0.2.7
-	sha256sums = 066550c1b02b66df169082fd6dcd45118b71f212e7001c3997c708e8477154b0
+	source = fh-tool-cli::git+https://github.com/gxxk-dev/fh_tool-cli.git#tag=v0.2.9
+	sha256sums = 1f07c9d47e09f09eb340d6688bd93ead63f651435a53780a64482fa8059b5bf1
 
 pkgname = python-fh-tool-cli
