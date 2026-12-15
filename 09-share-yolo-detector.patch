@@ -1,0 +1,167 @@
+--- a/viseron/components/yolo/__init__.py
++++ b/viseron/components/yolo/__init__.py
+@@ -83,6 +83,12 @@ CONFIG_SCHEMA = vol.Schema(
+ )
+ 
+ 
++def setup(vis: Viseron, _config: dict[str, Any]) -> bool:
++    """Set up YOLO component."""
++    vis.data[COMPONENT] = {}
++    return True
++
++
+ def setup_domains(vis: Viseron, config: dict[str, Any]) -> None:
+     """Set up YOLO domains."""
+     config = config[COMPONENT]
+@@ -102,3 +108,8 @@ def setup_domains(vis: Viseron, config:
+                     )
+                 ],
+             )
++
++
++def unload(vis: Viseron) -> None:
++    """Unload YOLO component."""
++    vis.data.pop(COMPONENT, None)
+--- a/viseron/components/yolo/object_detector.py
++++ b/viseron/components/yolo/object_detector.py
+@@ -1,14 +1,17 @@
+ """YOLO object detector."""
+ 
++from __future__ import annotations
++
++import gc
+ import logging
++import threading
++from dataclasses import dataclass, field
+ from pathlib import Path
+-from typing import Any, cast
++from typing import TYPE_CHECKING, Any, cast
+ 
+ import numpy as np
+ from ultralytics import YOLO
+-from ultralytics.engine.results import Results
+ 
+-from viseron import Viseron
+ from viseron.domains.object_detector import AbstractObjectDetector
+ from viseron.domains.object_detector.detected_object import DetectedObject
+ from viseron.exceptions import DomainNotReady
+@@ -24,13 +27,51 @@ from .const import (
+     CONFIG_OBJECT_DETECTOR,
+ )
+ 
++if TYPE_CHECKING:
++    from ultralytics.engine.results import Results
++
++    from viseron import Viseron
++
+ LOGGER = logging.getLogger(__name__)
+ 
++SETUP_LOCK = threading.Lock()
++
+ # Opt out of ultralytics' built-in analytics/crash reporting at import time,
+ # before any model is loaded.
+ set_ultralytics_settings()
+ 
+ 
++@dataclass
++class SharedYOLO:
++    """Shared Ultralytics YOLO model and inference lock across cameras."""
++
++    model: YOLO
++    model_path: Path
++    lock: threading.Lock = field(default_factory=threading.Lock)
++
++
++def _get_or_create_detector(vis: Viseron, model_path: Path) -> SharedYOLO:
++    """Load or reuse the shared YOLO model instance."""
++    with SETUP_LOCK:
++        component_data: dict[str, Any] = vis.data.setdefault(COMPONENT, {})
++        shared: SharedYOLO | None = component_data.get(CONFIG_OBJECT_DETECTOR)
++        if shared is not None and shared.model_path == model_path:
++            LOGGER.debug(f"YOLO model already loaded: {model_path}")
++            return shared
++
++        try:
++            detector = YOLO(model_path)
++        except Exception as error:
++            LOGGER.error("YOLO model file not loaded: %s", error)
++            raise DomainNotReady from error
++
++        LOGGER.info(f"Loaded YOLO model: {model_path}")
++        LOGGER.info(f"Labels: {detector.names}")
++        shared = SharedYOLO(model=detector, model_path=model_path)
++        component_data[CONFIG_OBJECT_DETECTOR] = shared
++        return shared
++
++
+ def setup(vis: Viseron, config: dict[str, Any], identifier: str) -> bool:
+     """Set up the YOLO object_detector domain."""
+     ObjectDetector(vis, config, identifier)
+@@ -38,6 +79,14 @@ def setup(vis: Viseron, config: dict[str
+     return True
+ 
+ 
++def unload(vis: Viseron) -> None:
++    """Unload the YOLO object_detector domain."""
++    with SETUP_LOCK:
++        if component_data := vis.data.get(COMPONENT):
++            component_data.pop(CONFIG_OBJECT_DETECTOR, None)
++    gc.collect()
++
++
+ class ObjectDetector(AbstractObjectDetector):
+     """YOLO object detection."""
+ 
+@@ -48,15 +97,10 @@ class ObjectDetector(AbstractObjectDetec
+             vis, COMPONENT, config[CONFIG_OBJECT_DETECTOR], camera_identifier
+         )
+ 
+-        try:
+-            model = Path(self._config[CONFIG_MODEL_PATH])
+-            self._detector = YOLO(model)
+-        except Exception as error:
+-            LOGGER.error("YOLO model file not loaded: %s", error)
+-            raise DomainNotReady from error
+-
+-        LOGGER.info(f"Loaded YOLO model: {model}")
+-        LOGGER.info(f"Labels: {self._detector.names}")
++        model = Path(self._config[CONFIG_MODEL_PATH])
++        shared = _get_or_create_detector(vis, model)
++        self._detector = shared.model
++        self._predict_lock = shared.lock
+ 
+     def preprocess(self, frame: np.ndarray) -> np.ndarray:
+         """Preprocess frame before detection."""
+@@ -95,14 +139,15 @@ class ObjectDetector(AbstractObjectDetec
+     def return_objects(self, frame: np.ndarray) -> list[DetectedObject]:
+         """Perform object detection."""
+         try:
+-            results = self._detector.predict(
+-                frame,
+-                conf=self._config[CONFIG_MIN_CONFIDENCE],
+-                iou=self._config[CONFIG_IOU],
+-                quantize=(16 if self._config[CONFIG_HALF_PRECISION] else 32),
+-                device=self._config[CONFIG_DEVICE],
+-                verbose=False,
+-            )
++            with self._predict_lock:
++                results = self._detector.predict(
++                    frame,
++                    conf=self._config[CONFIG_MIN_CONFIDENCE],
++                    iou=self._config[CONFIG_IOU],
++                    quantize=(16 if self._config[CONFIG_HALF_PRECISION] else 32),
++                    device=self._config[CONFIG_DEVICE],
++                    verbose=False,
++                )
+         except ValueError as error:
+             LOGGER.error(f"Error calling yolo prediction check yolo config: {error}")
+             return []
+@@ -110,8 +155,3 @@ class ObjectDetector(AbstractObjectDetec
+         # predict() is typed as returning an iterator/list of Results or Tensor, but
+         # with stream=False (default) and a non-embedding model it is a list[Results].
+         return self.postprocess(cast("list[Results]", results))
+-
+-    def unload(self) -> None:
+-        """Unload the object detector."""
+-        super().unload()
+-        del self._detector
