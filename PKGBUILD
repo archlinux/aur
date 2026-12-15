@@ -3,7 +3,7 @@
 
 _pkgname=igt-gpu-tools
 pkgname="$_pkgname-git"
-pkgver=2.6+250.r17419.20261120.15f178533
+pkgver=2.6+353.r17522.20261214.a75c1ee7f
 pkgrel=1
 pkgdesc="Collection of tools for development and testing of the DRM drivers."
 url="https://gitlab.freedesktop.org/drm/igt-gpu-tools"
@@ -25,19 +25,23 @@ makedepends=(
   'python-sphinx'
   'rst2pdf'
   valgrind
+  xorgproto
 )
 depends=(
   alsa-lib
   bash
   cairo
+  curl
   glib2
   glibc
   gsl
   gtk-doc
+  jansson
   json-c
   kmod
   libdrm
   libelf
+  libnl
   liboping
   libpciaccess
   libunwind
@@ -47,13 +51,16 @@ depends=(
   libxrandr
   libxv
   openblas
+  pciutils
   perl
   pixman
   procps-ng
+  python-dissect.cstruct
   python-docutils
   systemd-libs
   # valgrind
   zlib
+  zstd
 )
 checkdepends=(
   'rst2pdf'

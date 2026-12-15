@@ -1,6 +1,6 @@
 pkgbase = igt-gpu-tools-git
 	pkgdesc = Collection of tools for development and testing of the DRM drivers.
-	pkgver = 2.6+250.r17419.20261120.15f178533
+	pkgver = 2.6+353.r17522.20261214.a75c1ee7f
 	pkgrel = 1
 	url = https://gitlab.freedesktop.org/drm/igt-gpu-tools
 	arch = x86_64
@@ -20,17 +20,21 @@ pkgbase = igt-gpu-tools-git
 	makedepends = python-sphinx
 	makedepends = rst2pdf
 	makedepends = valgrind
+	makedepends = xorgproto
 	depends = alsa-lib
 	depends = bash
 	depends = cairo
+	depends = curl
 	depends = glib2
 	depends = glibc
 	depends = gsl
 	depends = gtk-doc
+	depends = jansson
 	depends = json-c
 	depends = kmod
 	depends = libdrm
 	depends = libelf
+	depends = libnl
 	depends = liboping
 	depends = libpciaccess
 	depends = libunwind
@@ -40,18 +44,21 @@ pkgbase = igt-gpu-tools-git
 	depends = libxrandr
 	depends = libxv
 	depends = openblas
+	depends = pciutils
 	depends = perl
 	depends = pixman
 	depends = procps-ng
+	depends = python-dissect.cstruct
 	depends = python-docutils
 	depends = systemd-libs
 	depends = zlib
+	depends = zstd
 	optdepends = python>=3: To use /usr/bin/code_cov_gather_on_test and /usr/bin/intel-gfx-fw-info
 	optdepends = python-dissect.cstruct: To use /usr/bin/intel-gfx-fw-info
-	provides = igt-gpu-tools=2.6+250.r17419.20261120.15f178533
-	provides = gputop=2.6+250.r17419.20261120.15f178533
-	provides = lsgpu=2.6+250.r17419.20261120.15f178533
-	provides = dpcd_reg=2.6+250.r17419.20261120.15f178533
+	provides = igt-gpu-tools=2.6+353.r17522.20261214.a75c1ee7f
+	provides = gputop=2.6+353.r17522.20261214.a75c1ee7f
+	provides = lsgpu=2.6+353.r17522.20261214.a75c1ee7f
+	provides = dpcd_reg=2.6+353.r17522.20261214.a75c1ee7f
 	conflicts = igt-gpu-tools
 	conflicts = gputop
 	conflicts = lsgpu
