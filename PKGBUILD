@@ -2,26 +2,42 @@
 pkgname=remya-core
 pkgdesc="Shared Remya daemon, updater and CLI"
 _app_id=remya_core
-_upstream_ver=0.4.0
-pkgver=0.4.0
+_upstream_ver=0.5.0
+pkgver=0.5.0
 pkgrel=1
 arch=('x86_64')
-url="https://github.com/remyhuang03/remya-core"
+url="https://github.com/remya-apps/remya-core"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
 depends=(
-  'networkmanager'
-  'bluez'
+  'glib2'
+  'libpipewire'
+  'libxkbcommon'
+  'systemd-libs'
+  'xdg-utils'
   'libpulse'
-  'ddcutil'
   'pipewire'
-  'gstreamer'
-  'gst-plugins-base-libs'
   'polkit'
   'pacman-contrib'
   'sqlite'
   'fontconfig'
   'glibc'
   'gcc-libs'
+)
+optdepends=(
+  'networkmanager: network settings'
+  'bluez: Bluetooth settings'
+  'ddcutil: external monitor brightness'
+  'cups: printer and queue management'
+  'libfido2: security key management'
+  'libsecret: Google and AI credential storage through secret-tool'
+  'desktop-file-utils: refresh AppImage desktop entries'
+  'fish: validate persistent appearance settings'
+  'lua: validate Hyprland Lua settings'
+  'hyprland: compositor settings and window control'
+  'hypridle: idle timeouts'
+  'hyprsunset: night light'
+  'hyprpaper: image wallpapers'
+  'mpvpaper: video wallpapers'
 )
 options=('!strip')
 install=remya-core.install
@@ -63,11 +79,11 @@ makedepends=(
   'fvm'
   'ninja'
   'python'
-  'rust'
+  'rustup'
 )
 conflicts=('remya-core-bin' 'remya-core-git')
 source=("remya-core-${_upstream_ver}.tar.gz::${url}/archive/refs/tags/v${_upstream_ver}.tar.gz")
-sha256sums=('a7420a00484fb2ebf520b9e09d6c4cd009866b2946213116ce3a182ca132f827')
+sha256sums=('861222435c20b9e54209be003bc8a9dc9702c15d9c76b241e56c0264273c2cd4')
 _srcdir="remya-core-${_upstream_ver}"
 
 build() {
