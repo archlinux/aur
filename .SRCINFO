@@ -1,6 +1,6 @@
 pkgbase = sonora
 	pkgdesc = A native, familiar music streaming client
-	pkgver = 0.53.0
+	pkgver = 0.54.0
 	pkgrel = 1
 	url = https://github.com/sonorahq/sonora
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = sonora
 	optdepends = pulseaudio-alsa: audio output through PulseAudio
 	optdepends = webkit2gtk-4.1: sign in to YouTube Music through a browser window
 	options = !lto
-	source = https://github.com/sonorahq/sonora/archive/refs/tags/v0.53.0/sonora-0.53.0.tar.gz
-	sha256sums = adf316b53835c7d92ede7d1849e7162277f8f56829e76396ace947ca26394616
+	source = https://github.com/sonorahq/sonora/archive/refs/tags/v0.54.0/sonora-0.54.0.tar.gz
+	sha256sums = a9d3de575ccca6e73689fbb0e99d15d2386c5c5404395d32b4e1020736b8a9fe
 
 pkgname = sonora
