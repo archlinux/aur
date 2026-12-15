@@ -1,4 +1,4 @@
-# Maintainer: Sebastien Kovacs <sebastien.kovacs@martingmbh.de>
+# Maintainer: aligator <me@aligator.dev>
 
 pkgname=axe-edit-iii-bin
 _pkgname=axe-edit-iii
