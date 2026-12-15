@@ -1,6 +1,6 @@
 pkgbase = yamp-git
 	pkgdesc = Yet Another Music Player - a QML based music player.
-	pkgver = r178.879905a
+	pkgver = r179.d0298bf
 	pkgrel = 1
 	url = https://github.com/Wu28ri/yamp
 	arch = x86_64
