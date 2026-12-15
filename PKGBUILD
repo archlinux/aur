@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="CLI tool to tell which LLM models will run best on your hardware"
 
-pkgver=1.1.24
+pkgver=1.1.26
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_gitversion}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('021bfac46f80ca7b61f4f47992cf46fc320ac0786c08b0a3d1f080f6ee36a5f0')
-sha256sums_aarch64=('e6e1e46a4420c147ca2617a5a5288bd8be9fa1517b9c4f280e7222763878a47e')
+sha256sums_x86_64=('ff6960668b5394ecc7cb01df34855fa480122276badaaebb6c23eb1a936e5760')
+sha256sums_aarch64=('017349a94614226b37a315e1557ec720b898a80d983bcd276a5af93503f93945')
 
 
 case ${CARCH} in
