@@ -1,13 +1,13 @@
 pkgbase = commoncpp2
 	pkgdesc = A class framework specifically designed for telephony applications
 	pkgver = 1.8.1
-	pkgrel = 9
+	pkgrel = 10
 	url = http://www.gnu.org/software/commoncpp/
 	arch = x86_64
 	arch = aarch64
 	license = GPL-2.0-only
 	license = custom
-	depends = gcc-libs
+	depends = libgcc
 	depends = zlib
 	depends = sh
 	source = https://ftp.gnu.org/pub/gnu/commoncpp/commoncpp2-1.8.1.tar.gz
