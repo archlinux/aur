@@ -1,0 +1,5 @@
+[juv-bin]
+source = "github"
+github = "fjjjuv/juv"
+use_latest_release = true
+prefix = "v"
