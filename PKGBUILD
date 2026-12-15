@@ -1,11 +1,10 @@
-# Maintainer: Jon Tsiros <jon@brightblock.ai>
 
 pkgname=hyprlayer-server-bin
-pkgver=0.9.6
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="Hyprlayer runtime as a headless server, reached over a local socket or SSH"
 arch=('x86_64')
-url="https://brightblock.ai/hyprlayer"
+url="https://www.hyprlayer.dev"
 license=('LicenseRef-proprietary')
 # Deliberately no webkit2gtk/gtk3: a headless host runs this without a desktop.
 depends=('git')
@@ -18,8 +17,8 @@ options=('!strip' '!debug')
 _bin="hyprlayer-server-x86_64-unknown-linux-gnu"
 source=("${_bin}-${pkgver}::https://github.com/BrightBlock/hyprlayer-app/releases/download/server-v${pkgver}/${_bin}"
         "hyprlayer-server.service")
-sha256sums=('db5f12f06aec0d83762e074616bf5059ead046ee2e79289870aff70a6d02b880'
-            'e578119d5152948b1ba56576c36825d63bce9ad1266e1c8ac661365cd597adae')
+sha256sums=('e3f876d2ed7d555b6782ee8e679ab048a5ef3ca5822685bdd02ae83b40d2359a'
+            '53b1bf30ab0618ea9f807693a416cdca601c3f8b08749cd23f6e462d91872021')
 
 package() {
   install -Dm755 "${srcdir}/${_bin}-${pkgver}" "${pkgdir}/usr/bin/hyprlayer-server"

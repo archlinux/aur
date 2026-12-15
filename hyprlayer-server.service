@@ -2,11 +2,15 @@
 Description=Hyprlayer server (one runtime, one profile)
 Documentation=https://github.com/BrightBlock/hyprlayer-app
 
+# For a headless host that installed hyprlayer-server-bin. The desktop app installs its own
+# per-user unit (<identifier>.server.service), which follows its server updates; don't enable
+# both for one profile.
 [Service]
 Type=simple
 ExecStart=/usr/bin/hyprlayer-server serve
-# A clean exit is `hyprlayer-server stop` and must stay stopped; only a crash restarts.
-Restart=on-failure
+# Only a crash restarts. `hyprlayer-server stop` and an update's stop exit 0 and stay stopped,
+# and a start that finds the profile's server already running exits 1, which must not loop.
+Restart=on-abnormal
 RestartSec=5
 # No Environment=SSH_AUTH_SOCK here on purpose: it would freeze whatever value
 # existed at unit start. The client sends it per attach instead (ADR-0009).
