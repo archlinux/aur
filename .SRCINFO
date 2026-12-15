@@ -1,6 +1,6 @@
 pkgbase = filen-menubar-bin
 	pkgdesc = Lightweight system tray app for Filen cloud sync
-	pkgver = 0.1.38
+	pkgver = 0.1.39
 	pkgrel = 1
 	url = https://github.com/philippgerard/filen-menubar
 	arch = x86_64
@@ -9,15 +9,15 @@ pkgbase = filen-menubar-bin
 	depends = gtk3
 	depends = webkit2gtk-4.1
 	depends = libayatana-appindicator
-	provides = filen-menubar=0.1.38
+	provides = filen-menubar=0.1.39
 	conflicts = filen-menubar
-	noextract = filen-menubar-bin-0.1.38.deb
+	noextract = filen-menubar-bin-0.1.39.deb
 	options = !strip
 	options = !debug
 	options = !lto
-	source = filen-menubar-bin-0.1.38.deb::https://github.com/philippgerard/filen-menubar/releases/download/v0.1.38/Filen.Menubar_0.1.38_amd64.deb
-	source = LICENSE-0.1.38::https://github.com/philippgerard/filen-menubar/raw/v0.1.38/LICENSE
-	sha256sums = 6cc47a672eb16834be2748c906164838625d94c6754d628380bc8dfd2cf2b31a
+	source = filen-menubar-bin-0.1.39.deb::https://github.com/philippgerard/filen-menubar/releases/download/v0.1.39/Filen.Menubar_0.1.39_amd64.deb
+	source = LICENSE-0.1.39::https://github.com/philippgerard/filen-menubar/raw/v0.1.39/LICENSE
+	sha256sums = bfecaea03670b4886fec085aaf7e9df655fe8ec9fa3b8c31b23c210a8e2442e5
 	sha256sums = 63d3d5dbe2ed4b855613bc1d0cdaa541583985329fd66b4179f937eb55ded130
 
 pkgname = filen-menubar-bin
