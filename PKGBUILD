@@ -1,6 +1,6 @@
 # Maintainer: NebulaTechs <NebulaTechs@users.noreply.github.com>
 pkgname=xmclauncher-bin
-pkgver=0.77.1
+pkgver=0.77.2
 pkgrel=1
 pkgdesc="X Minecraft Launcher - A modern, open-source Minecraft Launcher (repackaged from the official .pacman artifact)"
 arch=('x86_64')
@@ -22,10 +22,10 @@ makedepends=('libarchive')
 options=('!strip' '!debug')
 
 # Official pre-built pacman package (a zstd-compressed pacman archive).
-source_x86_64=("xmcl-0.77.1-x64.pacman::https://github.com/Voxelum/x-minecraft-launcher/releases/download/v0.77.1/xmcl-0.77.1-x64.pacman")
+source_x86_64=("xmcl-0.77.2-x64.pacman::https://github.com/Voxelum/x-minecraft-launcher/releases/download/v0.77.2/xmcl-0.77.2-x64.pacman")
 
 # Updated automatically by CI. The placeholder is replaced by scripts/update.sh.
-sha256sums_x86_64=('42c7b060c208e61e8a397d8d53091370b3db165ec1dc460e369cd7181a1e2567')
+sha256sums_x86_64=('94e299c85de8f7ab6d8dfa0188f53df287f9058a20a91f8058f1b564e6d97010')
 
 package() {
   # A .pacman file is a pacman package archive. Extract it, then install only the
