@@ -1,7 +1,7 @@
 # Maintainer: Charles Langlois <contact at charleslanglois dot dev>
 
 pkgname='exfetch'
-pkgver=1.9
+pkgver=1.9.1
 pkgrel=1
 pkgdesc='shell extensible fetching program written in Crystal'
 arch=("x86_64")
@@ -10,7 +10,7 @@ license=('ISC')
 depends=('zlib' 'glibc' 'gcc-libs' 'pcre2' 'gc' 'pciutils')
 makedepends=('git' 'crystal' 'shards' )
 source=("exfetch::git+${url}.git#tag=${pkgver}" "git+https://github.com/schovi/baked_file_system.git" "git+https://github.com/kaneroot/pledge.cr.git")
-sha256sums=('a47ee161dc526b8a3a3050ecf43888ba777c791cddd500e5db44eb3b9f4fc9de'
+sha256sums=('7db6ffc34a83a937d1cb9e1f58d697ab854891b8eae7eefee52354b616eeb082'
             'SKIP'
             'SKIP')
 provides=('exfetch')
