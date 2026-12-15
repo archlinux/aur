@@ -1,6 +1,6 @@
 pkgbase = kde-thumbnailer-hpgl-git
 	pkgdesc = KDE / Dolphin thumbnails for HPGL (HP graphics language) files (git)
-	pkgver = 1.0.1.r0.gfc38f4d
+	pkgver = 2.0.0.r0.g3f7b596
 	pkgrel = 1
 	url = https://github.com/CodingMarco/kde-thumbnailer-hpgl
 	arch = i686
@@ -10,8 +10,12 @@ pkgbase = kde-thumbnailer-hpgl-git
 	makedepends = cmake
 	makedepends = extra-cmake-modules
 	depends = hp2xx
-	depends = kio5
-	provides = kde-thumbnailer-hpgl=1.0.1.r0.gfc38f4d
+	depends = kcoreaddons
+	depends = kio
+	depends = kio-extras
+	depends = qt6-base
+	depends = shared-mime-info
+	provides = kde-thumbnailer-hpgl=2.0.0.r0.g3f7b596
 	conflicts = kde-thumbnailer-hpgl
 	source = git+https://github.com/CodingMarco/kde-thumbnailer-hpgl.git
 	md5sums = SKIP
