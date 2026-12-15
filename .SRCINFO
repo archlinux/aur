@@ -1,6 +1,6 @@
 pkgbase = zxc-full
 	pkgdesc = Asymmetric lossless compression library for ultra-fast decode (development: CLI + C library + headers + CMake — source build)
-	pkgver = 1.0.3
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/hellobertrand/zxc
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = zxc-full
 	provides = zxc
 	conflicts = zxc
 	options = !debug
-	source = zxc-full-1.0.3.tar.gz::https://github.com/hellobertrand/zxc/releases/download/v1.0.3/zxc-1.0.3.tar.gz
-	sha256sums = 3a73fee64e3da8f59c0551d5d75884414d1a56ce8826ab3650d91f2e75d1529c
+	source = zxc-full-1.1.0.tar.gz::https://github.com/hellobertrand/zxc/releases/download/v1.1.0/zxc-1.1.0.tar.gz
+	sha256sums = 61ff7cbdae16f192a4b2e505a37e36ea24983c1350ed549884905a6495082e75
 
 pkgname = zxc-full
