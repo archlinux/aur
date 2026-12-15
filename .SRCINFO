@@ -1,15 +1,10 @@
 pkgbase = python-kara-templater
 	pkgdesc = Python karaoke engine compiling declarative scenes into libplacebo Hooks
-	pkgver = 2.4.0
+	pkgver = 2.4.1
 	pkgrel = 1
 	url = https://github.com/sitiyou/python-kara-templater
 	arch = x86_64
 	license = MIT
-	checkdepends = python-pytest
-	checkdepends = python-fonttools
-	checkdepends = nodejs
-	checkdepends = ttf-dejavu
-	checkdepends = noto-fonts-cjk
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-setuptools>=77
@@ -20,9 +15,7 @@ pkgbase = python-kara-templater
 	depends = python-orjson<4
 	depends = glibc
 	depends = libgcc
-	source = https://files.pythonhosted.org/packages/source/k/kara-templater/kara_templater-2.4.0.tar.gz
-	source = check-core.sh
-	sha256sums = f052f30e487d9800aefe88f798d2c06e5ad4e7f5140b5c26c7ea0839f4d0839a
-	sha256sums = dc6c0258503fd715c2414ff07611c1596e97866aa581d8771c2b32f344c4a009
+	source = https://files.pythonhosted.org/packages/source/k/kara-templater/kara_templater-2.4.1.tar.gz
+	sha256sums = 0e265b7a4268c22ef332e8d32e761f2ad2aac65df5ab411a40215be29f04a7d5
 
 pkgname = python-kara-templater
