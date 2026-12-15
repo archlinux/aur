@@ -3,7 +3,7 @@
 _pkgauthor=eugenioenko
 _pkgname=autentico
 pkgname=${_pkgname}-bin
-pkgver=3.6.0
+pkgver=3.7.0
 _pkgvername=v${pkgver}
 pkgrel=1
 pkgdesc="A self-hosted OpenID Connect Identity Provider"
@@ -36,9 +36,9 @@ sha256sums=('d72a03a5318ad54abf104d5217695d8a876476a7ceb7946de93c4ca038a3a227'
             '2fe44e290ffa0c42b980b57b390ad064bb44d9c9aad9638484202dea422398dd'
             '9cf05488e32ad6eb47ef9b41f771335865f2949a540984340888d0deecd94e9a'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
-            '9e6412b78c08a9aa4f93d9a8f2a908d1c51daa520f0a0810c97fc491c54cb217')
-sha256sums_x86_64=('da3ade5da6d2fb4fa8ee35edc94606a33f401314d96269a94c29fcee3a314f9d')
-sha256sums_aarch64=('fe6dc8719cafec368ad5497d5093dc8b5bc877d8e60d7f641d743c577f5988c3')
+            '22877a862be9dadd184f7cb95cd71bc3b75dd819d600c3bbcdda5aef5ec4b7c9')
+sha256sums_x86_64=('f1e14cc048f2c833d97f6e71d351399920f8d04e08ef60e4b04ca4c4b3c09c3d')
+sha256sums_aarch64=('9f76d0594721165879ffdad07b5b23a4a0664cd149e0568f6961ad48b8435653')
 
 
 package() {
