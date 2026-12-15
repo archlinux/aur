@@ -4,7 +4,7 @@
 # 13.0+ driver) and cu128 (CUDA 12.8+ driver fallback). This package tracks
 # cu134, the L2-hints build; `nvidia-smi` reports the driver's CUDA version.
 pkgname=seppia-bin
-pkgver=0.6.4
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Bare-metal C++20/CUDA LLM inference engine for Qwen4-35B-A3B and Inkling-2-Mini"
 arch=('x86_64')
@@ -19,7 +19,7 @@ optdepends=('nvidia-utils: CUDA driver runtime')
 _cuda=cu134
 _asset="seppia-linux-x86_64-$_cuda.tar.gz"
 source=("$pkgver-$_asset::https://github.com/sfumato-ai/seppia/releases/download/v$pkgver/$_asset")
-sha256sums=('f2d020f7b014dfe4aa290d131e0a9577c7f78486b6f1e937eb008bd12e88bc3c')
+sha256sums=('bcc246e9561e43267b983eecef1c223d0805ac70c013a68a7b418cfccfe789d5')
 
 package() {
   # The binary's RUNPATH is $ORIGIN/../lib, so bin/ and lib/ keep their
