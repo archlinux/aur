@@ -3,7 +3,7 @@
 # Releases (aarch64): https://persistent.oaistatic.com/codex-app-prod/linux/deb/dists/stable/main/binary-arm64/Packages
 
 pkgname=chatgpt-desktop
-pkgver=26.1212.21740
+pkgver=26.1212.32238
 pkgrel=1
 pkgdesc="ChatGPT desktop application for Linux (repackaged from the official binary)"
 arch=('x86_64' 'aarch64')
@@ -82,8 +82,8 @@ noextract=(
   "chatgpt_${pkgver}_amd64.deb"
   "chatgpt_${pkgver}_arm64.deb"
 )
-sha256sums_x86_64=('78fa7901beb7679679f8554b90c23571d3a149928a76bdd47cf3969330c71997')
-sha256sums_aarch64=('e627df8664fe91fad2fc6f2cac81f5f9043c8905b4d1e8316ed81c857a5d5564')
+sha256sums_x86_64=('890df54dcb3858906bd39d70e15df2af31b75ec0f0d913cedc350cb4f4f8d3eb')
+sha256sums_aarch64=('9c2ed2547cebfc408b5e4e1ecf57e6334117111a26ad8db62564148b0c8c86f2')
 sha256sums=(
   'aab6b1105d7273443234e77412fbaa35ff9e04098ac63c2f73ae8e87afb43bd2'
   'ddd13d7256e03b29bb3f879f07266ba4d6572c161ccddf7a8a2f82e47b24b2b4'
