@@ -1,6 +1,6 @@
 pkgbase = iceshrimp.net-git
 	pkgdesc = Decentralized and federated social networking service, implementing the ActivityPub standard
-	pkgver = 2025.1.beta5.patch2.r618.g15d70de7
+	pkgver = 2026.1.beta.r492.gb9e607be
 	pkgrel = 1
 	url = https://iceshrimp.dev/iceshrimp/iceshrimp.net
 	install = iceshrimp.net.install
@@ -8,10 +8,16 @@ pkgbase = iceshrimp.net-git
 	arch = aarch64
 	license = EUPL
 	makedepends = dotnet-sdk>=10.0
+	makedepends = dotnet-sdk<10.1
+	makedepends = dotnet-targeting-pack>=10.0
+	makedepends = dotnet-targeting-pack<10.1
 	makedepends = aspnet-targeting-pack>=10.0
-	makedepends = aspnet-targeting-pack<11.0
+	makedepends = aspnet-targeting-pack<10.1
+	depends = dotnet-host>=10.0
+	depends = dotnet-runtime>=10.0
+	depends = dotnet-runtime<10.1
 	depends = aspnet-runtime>=10.0
-	depends = aspnet-runtime<11.0
+	depends = aspnet-runtime<10.1
 	optdepends = ffmpeg: for video transcoding
 	provides = iceshrimp.net
 	conflicts = iceshrimp.net
@@ -30,8 +36,11 @@ pkgbase = iceshrimp.net-git
 	sha512sums = 085d94b31e8eb3109b18251381766799d45c351ec6c7ec45d6edad1915ed89fa9b32765f6deaec191a501274b791000e75ecd052af46bf5341af619b1c7a9bf7
 
 pkgname = iceshrimp.net-git
+	depends = dotnet-host>=10.0
+	depends = dotnet-runtime>=10.0
+	depends = dotnet-runtime<10.1
 	depends = aspnet-runtime>=10.0
-	depends = aspnet-runtime<11.0
+	depends = aspnet-runtime<10.1
 	depends = postgresql
 	depends = libvips
 	depends = openjpeg2
