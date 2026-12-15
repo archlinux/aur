@@ -1,0 +1,11 @@
+version = 1
+
+[[annotations]]
+path = ["PKGBUILD", ".SRCINFO"]
+SPDX-FileCopyrightText = "gentle-shell-gpui-aur contributors"
+SPDX-License-Identifier = "0BSD"
+
+[[annotations]]
+path = "LICENSE.gpui"
+SPDX-FileCopyrightText = "Gentle Shell GPUI contributors"
+SPDX-License-Identifier = "MIT"
