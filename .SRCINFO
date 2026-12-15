@@ -1,21 +1,21 @@
 pkgbase = fastflowlm-gtk
-	pkgdesc = A minimalist, modern desktop interface for FastFlowLM, built with GTK 4 and Libadwaita.
-	pkgver = 2.5.7
+	pkgdesc = A clean GTK4 and Libadwaita desktop chat app for FastFlowLM.
+	pkgver = 2.5.8
 	pkgrel = 1
 	url = https://github.com/marleylinux/FastFlowLM-gtk
 	install = fastflowlm-gtk.install
 	arch = any
 	license = MIT
-	depends = python
+	depends = python>=3.11
 	depends = python-gobject
-	depends = gtk4
-	depends = libadwaita
+	depends = gtk4>=4.16
+	depends = libadwaita>=1.6
 	depends = libsoup3
 	depends = gtksourceview5
 	depends = python-psutil
 	depends = fastflowlm
 	depends = xrt-plugin-amdxdna
-	source = fastflowlm-gtk-2.5.7-1.tar.gz::https://github.com/marleylinux/FastFlowLM-gtk/archive/refs/tags/v2.5.7.tar.gz
-	sha256sums = bc5d24b3579eba8159098b4acf6e062b11cfcf4f1b04b8e6d80c1d2188661cee
+	source = fastflowlm-gtk-2.5.8-1.tar.gz::https://github.com/marleylinux/FastFlowLM-gtk/archive/refs/tags/v2.5.8.tar.gz
+	sha256sums = a42c34633344b922d2fb4a36e492ae18b9fe370745fee5f10d1f77d89d3d71d3
 
 pkgname = fastflowlm-gtk

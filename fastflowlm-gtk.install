@@ -11,10 +11,6 @@ post_upgrade() {
 }
 
 post_remove() {
-    echo "Reverting memlock system fixes (99-fastflowlm-gtk.conf)..."
+    echo "Removing memlock config (/etc/security/limits.d/99-fastflowlm-gtk.conf)..."
     rm -f /etc/security/limits.d/99-fastflowlm-gtk.conf
-    
-    # legacy cleanup
-    [ -f /etc/security/limits.conf ] && sed -i '/fastflowlm-gtk/d' /etc/security/limits.conf 2>/dev/null || true
-    [ -f /etc/systemd/system.conf ] && sed -i 's/^DefaultLimitMEMLOCK=infinity/#DefaultLimitMEMLOCK=infinity/' /etc/systemd/system.conf 2>/dev/null || true
 }
