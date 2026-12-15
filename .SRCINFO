@@ -1,13 +1,13 @@
 pkgbase = vencord-installer-bin
 	pkgdesc = A CLI tool for installing Vencord
-	pkgver = 1.5.2
+	pkgver = 1.5.3
 	pkgrel = 1
 	url = https://github.com/Vencord/Installer
 	arch = x86_64
 	license = GPL-3.0-only
 	provides = vencord-installer
 	conflicts = vencord-installer
-	source = VencordInstaller-1.5.2::https://github.com/Vencord/Installer/releases/download/v1.5.2/VencordInstallerCli-linux
-	sha256sums = 09682ef8d24df32f51353244e66700eede8f26b7e02ba1041392c841af44e3da
+	source = VencordInstaller-1.5.3::https://github.com/Vencord/Installer/releases/download/v1.5.3/VencordInstallerCli-linux
+	sha256sums = 4068b155008dcecbbffd22c9871ef1576b7770a7301a330dd88caef0ad989a4b
 
 pkgname = vencord-installer-bin
