@@ -1,15 +1,16 @@
 # Maintainer:  Rubin Simons <me@rubin55.org>
 
+_sdk=11.0
 pkgname=pupdate
 pkgver=5.12.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Pupdate, a thing for updating your Analogue Pocket"
 arch=('x86_64')
 url="https://mattpannella.github.io/pupdate"
 _url="https://github.com/mattpannella/pupdate"
 license=('MIT')
-depends=('dotnet-runtime-10.0' 'gcc-libs' 'glibc')
-makedepends=('dotnet-sdk-10.0')
+depends=("dotnet-runtime-${_sdk}" 'gcc-libs' 'glibc')
+makedepends=("dotnet-sdk-${_sdk}")
 conflicts=('pupdate-bin')
 source=("${pkgname}-${pkgver}.tar.gz::${_url}/archive/refs/tags/${pkgver}.tar.gz")
 sha256sums=('cfce7be881f0875d8410767e6e7f4c1045f3b0e74e9260c341f8d42f7fb05d38')
@@ -20,6 +21,12 @@ _dotnet_env() {
     export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
     export DOTNET_CLI_HOME="${srcdir}/.dotnet-home"
     export NUGET_PACKAGES="${srcdir}/.nuget"
+}
+
+prepare() {
+    cd "${pkgname}-${pkgver}"
+    # Retarget from .NET 10 to the packaged SDK version.
+    sed -i "s/>net10\.0</>net${_sdk}</" pupdate.csproj tests/pupdate.Tests/pupdate.Tests.csproj
 }
 
 build() {
