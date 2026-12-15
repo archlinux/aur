@@ -2,12 +2,12 @@
 
 pkgname=ossfs-bin
 pkgver=1.91.12
-pkgrel=1
+pkgrel=2
 pkgdesc='FUSE-based file system backed by Alibaba Cloud OSS'
 arch=('x86_64')
 url="https://github.com/aliyun/ossfs"
 license=('GPL-2.0-only')
-depends=('fuse2' 'curl' 'libxml2-legacy' 'openssl')
+depends=('fuse2' 'curl' 'libxml2-legacy' 'openssl-3')
 provides=('ossfs')
 conflicts=('ossfs' 'ossfs-git')
 source=("ossfs_${pkgver}_rockylinux9_x86_64.rpm::https://gosspublic.alicdn.com/ossfs/ossfs_${pkgver}_rockylinux9_x86_64.rpm")

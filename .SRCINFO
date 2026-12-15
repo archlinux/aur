@@ -1,14 +1,14 @@
 pkgbase = ossfs-bin
 	pkgdesc = FUSE-based file system backed by Alibaba Cloud OSS
 	pkgver = 1.91.12
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/aliyun/ossfs
 	arch = x86_64
 	license = GPL-2.0-only
 	depends = fuse2
 	depends = curl
 	depends = libxml2-legacy
-	depends = openssl
+	depends = openssl-3
 	provides = ossfs
 	conflicts = ossfs
 	conflicts = ossfs-git
