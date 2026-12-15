@@ -1,0 +1,49 @@
+--- a/reg.c
++++ b/reg.c
+@@ -628,6 +628,19 @@
+ 	}
+ }
+ 
++/* Channels 12-13 workaround, based on the patch by grigorianworks:
++ * https://bbs.archlinux.org/viewtopic.php?pid=2311612
++ *
++ * Some WCN6855 firmwares are stuck in the US regdomain and reject any other
++ * country (-22), leaving 2.4 GHz channels 12-13 disabled. The firmware still
++ * scans and associates on them when the host hands them over, so extend the
++ * 2.4 GHz rule up to 2482 MHz on the host side.
++ * Only use where channels 12-13 are legal (most countries except US/Canada).
++ */
++static bool ath11k_unlock_2ghz_ch13 = true;
++module_param_named(unlock_2ghz_ch13, ath11k_unlock_2ghz_ch13, bool, 0444);
++MODULE_PARM_DESC(unlock_2ghz_ch13, "Extend 2.4 GHz rules up to 2482 MHz (channels 12-13)");
++
+ struct ieee80211_regdomain *
+ ath11k_reg_build_regd(struct ath11k_base *ab,
+ 		      struct cur_regulatory_info *reg_info, bool intersect,
+@@ -639,7 +652,7 @@
+ 	u8 i = 0, j = 0, k = 0;
+ 	u8 num_rules;
+ 	u16 max_bw;
+-	u32 flags, reg_6ghz_number, max_bw_6ghz;
++	u32 flags, reg_6ghz_number, max_bw_6ghz, end_freq;
+ 	char alpha2[3];
+ 
+ 	num_rules = reg_info->num_5ghz_reg_rules + reg_info->num_2ghz_reg_rules;
+@@ -735,9 +748,16 @@
+ 		flags |= ath11k_map_fw_reg_flags(reg_rule->flags);
+ 		flags |= ath11k_map_fw_phy_flags(reg_info->phybitmap);
+ 
++		end_freq = reg_rule->end_freq;
++		if (ath11k_unlock_2ghz_ch13 && reg_rule->start_freq < 2500 &&
++		    end_freq >= 2457 && end_freq < 2482) {
++			end_freq = 2482;
++			flags &= ~NL80211_RRF_NO_IR;
++		}
++
+ 		ath11k_reg_update_rule(tmp_regd->reg_rules + i,
+ 				       reg_rule->start_freq,
+-				       reg_rule->end_freq, max_bw,
++				       end_freq, max_bw,
+ 				       reg_rule->ant_gain, reg_rule->reg_power,
+ 				       reg_rule->psd_eirp, flags);
+ 

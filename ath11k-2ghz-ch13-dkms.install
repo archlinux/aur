@@ -1,0 +1,17 @@
+_reload_msg() {
+  cat <<'EOF'
+==> Reload the driver (or reboot) to use the patched ath11k:
+      sudo modprobe -r ath11k_pci ath11k && sudo modprobe ath11k_pci
+==> Check that channels 12-13 are no longer disabled:
+      iw phy | grep -E '\[1[23]\]'
+==> Disable without uninstalling: ath11k.unlock_2ghz_ch13=0
+EOF
+}
+
+post_install() {
+  _reload_msg
+}
+
+post_upgrade() {
+  _reload_msg
+}

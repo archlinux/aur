@@ -1,0 +1,21 @@
+pkgbase = ath11k-2ghz-ch13-dkms
+	pkgdesc = ath11k (WCN6855) patched via DKMS to unlock 2.4 GHz channels 12-13 on cards stuck in the US regdomain
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://bbs.archlinux.org/viewtopic.php?pid=2311612
+	install = ath11k-2ghz-ch13-dkms.install
+	arch = any
+	license = GPL-2.0-only
+	depends = dkms
+	depends = curl
+	depends = patch
+	source = ath11k-2ghz-ch13.patch
+	source = dkms.conf
+	source = fetch.sh
+	source = Makefile
+	sha256sums = 1adf3da268eb70b4eaa79da7baa59d252f319b947e6fcdb284b496185c990aee
+	sha256sums = 0ade76aa45cf624275991ae7412c2af7687e1c7e7f90b5da00d33122bd04bdf6
+	sha256sums = 2954f63340e74027f2b9cfda5d05f3a67dea1a4cd12a683b3a8285a8beaa265b
+	sha256sums = eb4d0be80d82b010c296a9dc18be8ce1035578eeec93d4e35ae463a0d6bc1782
+
+pkgname = ath11k-2ghz-ch13-dkms

@@ -1,0 +1,10 @@
+*
+!.gitignore
+!PKGBUILD
+!.SRCINFO
+!README.md
+!*.patch
+!*.install
+!dkms.conf
+!fetch.sh
+!Makefile
