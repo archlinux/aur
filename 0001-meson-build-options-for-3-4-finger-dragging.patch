@@ -1,4 +1,4 @@
-From 19ebec653f8464277a9d768ebe036673c3fbf2f3 Mon Sep 17 00:00:00 2001
+From 60bd20f83b125bf788f6fbcb3d1bc434bc133b42 Mon Sep 17 00:00:00 2001
 From: Jasper van Bourgognie <jasper@knoop.je>
 Date: Mon, 15 Sep 2025 07:42:51 +0200
 Subject: [PATCH] meson: build options for 3/4 finger dragging
@@ -14,7 +14,7 @@ mode, but always go to drag
  3 files changed, 27 insertions(+), 1 deletion(-)
 
 diff --git a/meson.build b/meson.build
-index f948c902..20b21281 100644
+index a5f59549..00db9a91 100644
 --- a/meson.build
 +++ b/meson.build
 @@ -411,6 +411,19 @@ if get_option('internal-event-debugging')
@@ -86,5 +86,5 @@ index ae42b513..53734d0f 100644
  
  static enum libinput_config_3fg_drag_state
 -- 
-2.55.0
+2.56.1
 

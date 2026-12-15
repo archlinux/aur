@@ -1,6 +1,6 @@
 pkgbase = libinput-three-finger-drag
 	pkgdesc = Input device management and event handling library
-	pkgver = 1.32.0
+	pkgver = 1.33.0
 	pkgrel = 1
 	url = https://wayland.freedesktop.org/libinput/doc/latest/
 	arch = x86_64
@@ -26,15 +26,16 @@ pkgbase = libinput-three-finger-drag
 	depends = lua54
 	depends = mtdev
 	depends = systemd-libs
-	provides = libinput=1.32.0
-	provides = libinput-tools=1.32.0
+	provides = libinput=1.33.0
+	provides = libinput-tools=1.33.0
 	provides = libinput.so
 	conflicts = libinput
 	conflicts = libinput-tools
-	source = git+https://gitlab.freedesktop.org/libinput/libinput.git?signed#tag=1.32.0
+	source = git+https://gitlab.freedesktop.org/libinput/libinput.git?signed#tag=1.33.0
 	source = 0001-meson-build-options-for-3-4-finger-dragging.patch
 	validpgpkeys = 3C2C43D9447D5938EF4551EBE23B7E70B467F0BF
+	validpgpkeys = 0365461DD812EA3A40C43C62D7D87F1F4D766DC1
 	b2sums = SKIP
-	b2sums = bd549ab61a16b6a3136caaae4350bb7a4c127f5d68be9f48208a20af9d225062379f01cae28de8f90ac245e1838f82071afeacec8eef4d198c469bd2b0323b35
+	b2sums = 2ed7776d4e34bcb3e5a3d6e0c59fb9e33d05352fe5e9859ef9808a325e6e18c36a772d75307576b4f6c4f410cfcd0a5c8641bfa2de38790c5868a8806bfd1fb0
 
 pkgname = libinput-three-finger-drag

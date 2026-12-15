@@ -3,7 +3,7 @@
 
 _pkgname=libinput
 pkgname=$_pkgname-three-finger-drag
-pkgver=1.32.0
+pkgver=1.33.0
 pkgrel=1
 pkgdesc="Input device management and event handling library"
 url="https://wayland.freedesktop.org/libinput/doc/latest/"
@@ -49,10 +49,11 @@ source=(
 )
 b2sums=(
   'SKIP'
-  'bd549ab61a16b6a3136caaae4350bb7a4c127f5d68be9f48208a20af9d225062379f01cae28de8f90ac245e1838f82071afeacec8eef4d198c469bd2b0323b35'
+  '2ed7776d4e34bcb3e5a3d6e0c59fb9e33d05352fe5e9859ef9808a325e6e18c36a772d75307576b4f6c4f410cfcd0a5c8641bfa2de38790c5868a8806bfd1fb0'
 )
 validpgpkeys=(
   3C2C43D9447D5938EF4551EBE23B7E70B467F0BF # Peter Hutterer (Who-T) <office@who-t.net>
+  0365461DD812EA3A40C43C62D7D87F1F4D766DC1 # Peter Hutterer <peter.hutterer@who-t.net>
 )
 
 prepare() {
