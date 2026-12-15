@@ -1,0 +1,21 @@
+pkgbase = midscroll
+	pkgdesc = Windows-style middle-button drag autoscroll (evdev-based, works on Wayland and X11)
+	pkgver = 1.15
+	pkgrel = 1
+	url = https://github.com/gnhen/midscroll
+	arch = any
+	license = Unlicense
+	depends = gtk4
+	depends = gtk4-layer-shell
+	depends = librsvg
+	depends = polkit
+	depends = python
+	depends = python-cairo
+	depends = python-evdev
+	depends = python-gobject
+	optdepends = kdotool: autoscroll cursor and Wayland focus detection
+	optdepends = xorg-xprop: focus detection on X11 (app blacklist)
+	source = midscroll-1.15.tar.gz::https://github.com/gnhen/midscroll/archive/refs/tags/v1.15.tar.gz
+	sha256sums = 8f0133be724b231ed7443fa1184491b92b5a071e5ac0a8b3a7d97300ed96c4fa
+
+pkgname = midscroll
