@@ -1,13 +1,13 @@
 # Maintainer: LIghtJUNction <lightjunction.me@gmail.com>
 # SPDX-License-Identifier: 0BSD
 pkgname=nvdriver-git
-pkgver=0.1.3.ad107.r1106.gd004e45954
+pkgver=0.1.3.ad107.r1984.g40bef8d0c2
 pkgrel=1
 pkgdesc='Experimental Rust NVIDIA kernel modules for the Arch Linux kernel (development snapshot)'
 arch=('x86_64')
 url='https://github.com/LIghtJUNction/nvdriver'
 license=('LicenseRef-Unspecified' 'LicenseRef-NVIDIA-Driver-License-Agreement' 'MIT')
-depends=('linux' 'nvidia-580xx-utils=580.196.07')
+depends=('linux' 'nvidia-580xx-utils')
 makedepends=('git' 'linux-headers' 'python' 'rustup' 'kmod' 'zstd')
 provides=('nvdriver')
 conflicts=('nvdriver' 'NVIDIA-MODULE' 'nvidia' 'nvidia-dkms' 'nvidia-lts' 'nvidia-340xx')
@@ -20,14 +20,12 @@ source=("nvdriver::git+$url.git#branch=master"
         "https://github.com/nvdriver/nvdriver-firmware/releases/download/linux-v$_gsp_version/$_firmware_archive"
         'pack-gsp-runtime.py'
         'nvdriver.modprobe.conf'
-        'nvdriver.service'
-        '61-nvdriver.rules')
+        'nvdriver.service')
 sha256sums=('SKIP'
             '90fb51959d7363dc9f6c9d2944a9a5f1e648b674ccd7b88a1b1649ff3bcc1919'
             'cc984ec1ef92033e0f4807075807ecd382d2606913e4b55a091f902b8de1e74e'
-            '30e6120483d3ae8edad13c8f0a578a88f4e203a383831b7d192f92911e3f26ed'
-            '3dd604ebd212d4d51286bd7525bc6ca5082a84c3aa859ed26e43ed6da8b3ce73'
-            '3fb67c7565a250ad5cae23140eb21c76f2a715c0daf932d8b3a67dde5677dbab')
+            '8cb309a2c9314aa803f23b396c8fbc7028b61c4e5ae60e7c851bf3b9ca746303'
+            '3dd604ebd212d4d51286bd7525bc6ca5082a84c3aa859ed26e43ed6da8b3ce73')
 
 prepare() {
     PYTHONDONTWRITEBYTECODE=1 python3 "$srcdir/pack-gsp-runtime.py" "$srcdir/nvdriver" \
@@ -45,7 +43,8 @@ build() {
     local output="$srcdir/nvdriver-arch"
     local tag="v$pkgver"
     packaging/arch/build-release.sh "$tag" "$output"
-    tar --zstd -xf "$output/nvdriver-$tag-arch-linux-x86_64.tar.zst" -C "$output"
+    tar --zstd -xf "$output/nvdriver-$tag-arch-linux-$CARCH.tar.zst" -C "$output" \
+        kernel-release.txt NOTICE.txt supported-gpus.txt
 }
 
 package() {
@@ -54,15 +53,13 @@ package() {
     linux_version=$(sed -n 's/^linux_package_version=//p' kernel-release.txt)
     [[ -n $linux_version ]] || return 1
     depends[0]="linux=$linux_version"
-    install -d "$pkgdir/usr"
-    cp -R usr/lib "$pkgdir/usr/"
-    install -Dm644 etc/mkinitcpio.conf.d/50-nvdriver.conf "$pkgdir/etc/mkinitcpio.conf.d/50-nvdriver.conf"
+    # Extract only this build so a reused srcdir cannot ship stale modules.
+    tar --zstd --no-same-owner -xf "nvdriver-v$pkgver-arch-linux-$CARCH.tar.zst" -C "$pkgdir" \
+        usr/lib etc/mkinitcpio.conf.d/50-nvdriver.conf
     install -Dm644 "$srcdir/nvdriver.modprobe.conf" "$pkgdir/usr/lib/modprobe.d/nvdriver.conf"
     install -Dm644 "$srcdir/nvdriver.service" "$pkgdir/usr/lib/systemd/system/nvdriver.service"
     install -d "$pkgdir/usr/lib/systemd/system/multi-user.target.wants"
     ln -s ../nvdriver.service "$pkgdir/usr/lib/systemd/system/multi-user.target.wants/nvdriver.service"
-
-    install -Dm644 "$srcdir/61-nvdriver.rules" "$pkgdir/usr/lib/udev/rules.d/61-nvdriver.rules"
 
     local firmware_dir="$pkgdir/usr/lib/firmware/updates/nvidia"
     install -d "$firmware_dir"
