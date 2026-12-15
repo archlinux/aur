@@ -1,6 +1,6 @@
 pkgbase = acheron-nightly
 	pkgdesc = Alternative Discord client made in C++ with Qt 6
-	pkgver = 2026.12.12_9c18171
+	pkgver = 2026.12.15_20731be
 	pkgrel = 1
 	url = https://github.com/ouwou/acheron
 	arch = x86_64
@@ -10,10 +10,10 @@ pkgbase = acheron-nightly
 	conflicts = acheron
 	conflicts = acheron-git
 	options = !strip
-	source = acheron-nightly-2026.12.12_9c18171.zip::https://nightly.link/ouwou/acheron/workflows/build/master/acheron-appimage.zip
+	source = acheron-nightly-2026.12.15_20731be.zip::https://nightly.link/ouwou/acheron/workflows/build/master/acheron-appimage.zip
 	source = acheron.desktop::https://raw.githubusercontent.com/Cleboost/missing-aur/main/packages/acheron/acheron.desktop
 	source = acheron.png::https://raw.githubusercontent.com/Cleboost/missing-aur/main/packages/acheron/acheron.png
-	sha256sums = ac473829e2cd1e825b26a5147635c6cc422f604845088c63a7c1eda3f880958c
+	sha256sums = 3ad0cc0aeb75d191086103fde9d9c7f36df081e0e33a3a7c2c2189f41ea28347
 	sha256sums = 22348420fd0e6cce6c9cf24c1ba9f4498d27b1ed169a0e38d88a0ef6a379f8e6
 	sha256sums = 3109929ab2009c8ceab6d2678492e0a0cccfd058726439e7f109a79ff9f85e84
 
