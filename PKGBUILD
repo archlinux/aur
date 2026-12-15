@@ -2,7 +2,7 @@
 # Builds tidings from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-tidings
 _app=tidings
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="Notifications for Wayland: popups, lasting history, do not disturb and per-app rules, with Rosé Pine themes"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 provides=('notification-daemon')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('0868140a9edcb698b0329dfd2d2f1a72c618a5c7be3e2d9b922fa509658bdf96')
+sha256sums=('e30b303d52447d79d98d74f55bbd672ea8605a3c0105bcb99fc8e6d7eb92a456')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
@@ -37,7 +37,6 @@ package() {
   cd "soroi-desktop-$_app-v$pkgver"
   install -Dm755 target/release/tidings "$pkgdir/usr/bin/tidings"
   install -Dm644 apps/tidings/assets/tidings.desktop "$pkgdir/usr/share/applications/tidings.desktop"
-  install -Dm644 apps/tidings/assets/tidings.shortcuts "$pkgdir/usr/share/beacon/shortcuts/tidings.shortcuts"
   install -Dm644 apps/tidings/assets/dev.soroi.Tidings.service "$pkgdir/usr/share/dbus-1/services/dev.soroi.Tidings.service"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "apps/tidings/assets/icons/tidings-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/tidings.png"
