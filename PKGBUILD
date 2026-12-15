@@ -2,7 +2,7 @@
 # Contributor: Shandianshuo
 
 pkgname=shandianshuo
-pkgver=0.7.8beta.1
+pkgver=0.8.3
 pkgrel=1
 pkgdesc="AI voice dictation and communication assistant (闪电说)"
 url="https://shandianshuo.cn"
@@ -34,15 +34,15 @@ depends=(
   "xdotool"
 )
 options+=("!strip" "!debug")
-source=("$pkgname-$pkgver.deb::https://github.com/shandianshuo/shandianshuo-releases/releases/download/v0.7.8-beta.1/shandianshuo_0.7.8-beta.1_amd64.deb")
-sha256sums=('65df81535db2799fe57ecb28561efd5aebd97e296e41fefdd1e3c43a31b8b620')
+source=("$pkgname-$pkgver.deb::https://github.com/shandianshuo/shandianshuo-releases/releases/download/v${pkgver}/shandianshuo_${pkgver}_amd64.deb")
+sha256sums=('24be206a1710f71eedc5fd132a33f6c21626059a81d8714244f700f73481e6ee')
 install="$pkgname.install"
 
 package() {
   # Extract the .deb
   local deb_extract="$srcdir/deb-extract"
   mkdir -p "$deb_extract"
-  ar x "$srcdir/$pkgname-$pkgver.deb" -C "$deb_extract"
+  (cd "$deb_extract" && ar x "$srcdir/$pkgname-$pkgver.deb")
 
   # Extract data.tar.gz
   tar -xzf "$deb_extract/data.tar.gz" -C "$pkgdir"

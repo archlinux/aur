@@ -1,6 +1,6 @@
 pkgbase = shandianshuo
 	pkgdesc = AI voice dictation and communication assistant (闪电说)
-	pkgver = 0.7.8beta.1
+	pkgver = 0.8.3
 	pkgrel = 1
 	url = https://shandianshuo.cn
 	install = shandianshuo.install
@@ -31,7 +31,7 @@ pkgbase = shandianshuo
 	depends = xdotool
 	options = !strip
 	options = !debug
-	source = shandianshuo-0.7.8beta.1.deb::https://github.com/shandianshuo/shandianshuo-releases/releases/download/v0.7.8-beta.1/shandianshuo_0.7.8-beta.1_amd64.deb
-	sha256sums = 65df81535db2799fe57ecb28561efd5aebd97e296e41fefdd1e3c43a31b8b620
+	source = shandianshuo-0.8.3.deb::https://github.com/shandianshuo/shandianshuo-releases/releases/download/v0.8.3/shandianshuo_0.8.3_amd64.deb
+	sha256sums = 24be206a1710f71eedc5fd132a33f6c21626059a81d8714244f700f73481e6ee
 
 pkgname = shandianshuo
