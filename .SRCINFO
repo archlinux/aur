@@ -1,0 +1,20 @@
+pkgbase = perl-mojo-sqlite
+	pkgdesc = A tiny Mojolicious wrapper for SQLite
+	pkgver = 4.0.0
+	pkgrel = 1
+	url = https://metacpan.org/release/Mojo-SQLite
+	arch = any
+	license = Artistic-1.0
+	depends = perl-dbd-sqlite>=1.68
+	depends = perl-dbi>=1.627
+	depends = perl-mojolicious>=8.03
+	depends = perl-sql-abstract-pg>=1.0
+	depends = perl-uri>=1.69
+	depends = perl-uri-db>=0.15
+	depends = perl>=5.10.1
+	options = !emptydirs
+	source = http://search.cpan.org/CPAN/authors/id/D/DB/DBOOK/Mojo-SQLite-v4.0.0.tar.gz
+	md5sums = cad88a6aec68bcbaaedfd2e09e949807
+	sha512sums = 645e545b54d2ba2de03dbc0447371eec7baf2f219a1218ce331ed79aa66dcb7d67536a3c4594931b32cd4f1971cae33fc43ddbacb64256f62dfd076d9e158880
+
+pkgname = perl-mojo-sqlite
