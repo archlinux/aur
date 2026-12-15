@@ -3,3 +3,9 @@
 !PKGBUILD
 !.SRCINFO
 !_update.sh
+!github.sh
+!update-desktop-database.sh
+!LICENSE
+!LICENSES/
+!LICENSES/0BSD.txt
+!REUSE.toml

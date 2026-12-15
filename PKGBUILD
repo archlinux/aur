@@ -1,56 +1,92 @@
 # Maintainer: hoywu <wu_git [at-symbol] outlook [dot] com>
-# Based on: https://daveparrish.net/posts/2019-11-16-Better-AppImage-PKGBUILD-template.html
 
-_pkgname=github-copilot
-_binary=github
-
-pkgname="${_pkgname}-app-appimage"
-pkgver=1.1.35
+pkgname=github-copilot-app-appimage
+pkgver=1.8.0
 pkgrel=1
-pkgdesc="Agent-native desktop experience for finding, running, steering, and landing software work across your GitHub repositories"
+pkgdesc="Desktop client for running coding agents across GitHub repositories"
 arch=('x86_64')
 url="https://github.com/github/app"
-license=('custom')
-depends=('glibc' 'zlib' 'hicolor-icon-theme')
-options=(!strip)
+license=('LicenseRef-GitHub-Copilot-Proprietary')
+# The AppImage bundles GTK and WebKit, but still links to these host libraries.
+depends=(
+  'alsa-lib'
+  'bash'
+  'desktop-file-utils'
+  'e2fsprogs'
+  'expat'
+  'fontconfig'
+  'freetype2'
+  'fribidi'
+  'fuse3'
+  'git'
+  'glibc'
+  'gmp'
+  'harfbuzz'
+  'hicolor-icon-theme'
+  'libdrm'
+  'libgcc'
+  'libglvnd'
+  'libgpg-error'
+  'libstdc++'
+  'libx11'
+  'libxcb'
+  'mesa'
+  'wayland'
+  'xdg-utils'
+  'zlib'
+)
+makedepends=('7zip')
+optdepends=(
+  'jack: JACK audio support'
+  'libpulse: PulseAudio support'
+  'org.freedesktop.secrets: Credential storage'
+)
+provides=("github-copilot-app=${pkgver}")
+conflicts=('github-copilot-app')
+# Stripping the AppImage runtime would discard its appended SquashFS image.
+options=('!strip' '!debug')
+
 _appimage="${pkgname}-${pkgver}.AppImage"
-_desktop="GitHub Copilot.desktop"
-source_x86_64=("${_appimage}::https://github.com/github/app/releases/download/v${pkgver}/GitHub-Copilot-linux-x64.AppImage")
+_license="github-copilot-app-${pkgver}-License.md"
+source=(
+  "${_appimage}::${url}/releases/download/v${pkgver}/GitHub-Copilot-linux-x64.AppImage"
+  "${_license}::https://raw.githubusercontent.com/github/app/v${pkgver}/License.md"
+  'github.sh'
+  'update-desktop-database.sh'
+)
 noextract=("${_appimage}")
-sha256sums_x86_64=('89ffae20f2387c0a218c1e9e01b5eb4a63c37e69aa644b482901553668f4ccc5')
+sha256sums=('7099fc0e2048cabd6420c84ed31ed8e5c76ca85b5a0f09ceebc0b8a0ee64ea20'
+            'eabc2f07ec11338d4c6bd732b5975798ca98b3dd50abf6c520f2dc54215bc7d7'
+            'c7f19b175e93daeffac72423287046ad40c9f40ca5be04d541749d6b5281da06'
+            '3fade6597f8979a1f162226a5945311762b03664977ffa7d70eade900af3c798')
 
 prepare() {
-  chmod +x "${_appimage}"
-  ./"${_appimage}" --appimage-extract
-}
-
-build() {
-  # Adjust .desktop so it will work outside of AppImage container
-  sed -i -E \
-      -e "s|^Name=.*|Name=GitHub Copilot|" \
-      -e "s|^Exec=.*|Exec=env DESKTOPINTEGRATION=false /usr/bin/${_binary} %u|" \
-      "squashfs-root/usr/share/applications/${_desktop}"
-  # Fix permissions; .AppImage permissions are 700 for all directories
-  chmod -R a-x+rX squashfs-root/usr
+  # Read only the desktop assets without executing or modifying the AppImage.
+  7z x -y -bso0 -bsp0 "${_appimage}" \
+    'usr/share/applications/GitHub Copilot.desktop' \
+    'usr/share/icons/hicolor/*/apps/github.png'
+  sed -i \
+    -e 's/^Categories=.*/Categories=Development;/' \
+    -e "s/^Comment=.*/Comment=${pkgdesc}/" \
+    -e 's/^Exec=.*/Exec=github %u/' \
+    -e 's/^Icon=.*/Icon=github-copilot/' \
+    'usr/share/applications/GitHub Copilot.desktop'
 }
 
 package() {
-  # AppImage
-  install -Dm755 "${srcdir}/${_appimage}" "${pkgdir}/opt/${pkgname}/${pkgname}.AppImage"
+  install -Dm755 "${_appimage}" "${pkgdir}/opt/${pkgname}/${pkgname}.AppImage"
+  install -Dm755 github.sh "${pkgdir}/usr/bin/github"
+  install -Dm755 update-desktop-database.sh \
+    "${pkgdir}/opt/${pkgname}/bin/update-desktop-database"
 
-  # Desktop file
-  install -Dm644 "${srcdir}/squashfs-root/usr/share/applications/${_desktop}" \
-          "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
+  install -Dm644 'usr/share/applications/GitHub Copilot.desktop' \
+    "${pkgdir}/usr/share/applications/github-copilot.desktop"
 
-  # Icon images
-  install -dm755 "${pkgdir}/usr/share/"
-  cp -a "${srcdir}/squashfs-root/usr/share/icons" "${pkgdir}/usr/share/"
-
-  # Symlink executable
-  install -dm755 "${pkgdir}/usr/bin/"
-  ln -s "/opt/${pkgname}/${pkgname}.AppImage" "${pkgdir}/usr/bin/${_binary}"
-
-  # Install license
-  install -dm755 "${pkgdir}/usr/share/licenses/${pkgname}/"
-  echo "See: https://github.com/github/app" > "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  # Upstream's 256x256@2 file is a 256-pixel image.
+  local size icons=usr/share/icons/hicolor
+  for size in 32x32 128x128 256x256@2; do
+    install -Dm644 "${icons}/${size}/apps/github.png" \
+      "${pkgdir}/${icons}/${size%@2}/apps/github-copilot.png"
+  done
+  install -Dm644 "${_license}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.md"
 }

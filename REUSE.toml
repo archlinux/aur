@@ -1,0 +1,6 @@
+version = 1
+
+[[annotations]]
+path = [".gitignore", "PKGBUILD", ".SRCINFO", "_update.sh", "github.sh", "update-desktop-database.sh"]
+SPDX-FileCopyrightText = "Arch Linux contributors"
+SPDX-License-Identifier = "0BSD"
