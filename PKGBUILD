@@ -8,7 +8,7 @@ pkgname=kei
 pkgdesc="Fast, parallel photo sync from the cloud to local storage"
 url="https://github.com/rhoopr/kei"
 
-pkgver=0.30.1
+pkgver=0.30.2
 pkgrel=1
 
 arch=("x86_64" "i686")
@@ -35,7 +35,7 @@ source=(
     "systemd-user-kei.service"
 )
 b2sums=(
-    "c3a0c22919dd1bbb9fba2fbce72208693e2e9b432b55cf95a83e6295663b075a630a80dfc1c34861497df518477d7f128b532ab3a3fed0e79752be7e1cbe6e64"
+    "58447aff127fba795e28aff685af851d84012272d24343919b1901bfb25ba385dd19df164fbe1e6624595e6e75a2a3bc79d0eae2761be919a32b171a34b0b522"
     "f6dc0928cf8b2e32a43f51600dfb1bd3ab5d8794b2c259a9171ace0d2d6aad28012a6561193c80a7b58a2f81384c67773d7ded7d60c19a8f14f7f7672f87e373"
     "607bf851891046e167b80a44795d2dfa97653609efe5321a74e85a337091ffe8c04de9779c0ab8dccf17393989389828f3376ac6cfbb2f8a6d6a4c3b6debee4b"
 )
