@@ -1,4 +1,4 @@
-# Maintainer: Alexandre Fiori <fiorix@gmail.com>
+# Maintainer: Hexcroft <chan@hexcroft.com>
 #
 # Versionless template. packaging/distros/arch/make-aur-package.sh renders the
 # release version, pkgrel, and the asset's checksum into the AUR metadata, and
@@ -12,7 +12,7 @@
 # system this package runs on, including derivatives whose mirrors trail Arch.
 
 pkgname=chan-desktop-bin
-pkgver=0.138.0
+pkgver=0.139.0
 pkgrel=1
 pkgdesc='Supercharged terminal emulator, desktop app (prebuilt)'
 arch=('x86_64')
@@ -39,8 +39,8 @@ conflicts=('chan' 'chan-desktop')
 options=(!strip !debug)
 # arch=() admits only x86_64, so makepkg refuses any other $CARCH before the
 # URL is used.
-source=("https://github.com/fiorix/chan/releases/download/v$pkgver/chan-desktop-bin-$pkgver-$pkgrel-$CARCH.tar.zst")
-sha256sums=('edae51c0a1d67fca02cd9917fdc236515e82c7aa1b76b587ffddb995625ecb05')
+source=("https://github.com/hexcroft/chan/releases/download/v$pkgver/chan-desktop-bin-$pkgver-$pkgrel-$CARCH.tar.zst")
+sha256sums=('b8d1811f8025541640d0544b1a7d7a1efc7ae6527fb9dc5b14fc54f67b7b2007')
 
 package() {
     cp -a usr "$pkgdir/"
