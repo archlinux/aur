@@ -1,0 +1,4 @@
+[python-indra-ocr]
+source = "git"
+git = "https://github.com/datalab-to/indra.git"
+prefix = "v"

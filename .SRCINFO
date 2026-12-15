@@ -1,6 +1,6 @@
 pkgbase = python-indra-ocr
 	pkgdesc = Fast CPU OCR for PDFs and images using ONNX Runtime
-	pkgver = 1.2.0
+	pkgver = 1.3.1
 	pkgrel = 1
 	url = https://github.com/datalab-to/indra
 	arch = any
@@ -8,9 +8,10 @@ pkgbase = python-indra-ocr
 	checkdepends = python-pytest
 	checkdepends = python-pillow
 	checkdepends = python-pikepdf
+	makedepends = git
 	makedepends = python-build
 	makedepends = python-installer
-	makedepends = python-setuptools>=77
+	makedepends = python-setuptools
 	depends = python
 	depends = python-huggingface-hub
 	depends = python-numpy
@@ -19,7 +20,7 @@ pkgbase = python-indra-ocr
 	depends = python-pypdfium2
 	optdepends = python-pytesseract: compare OCR output with Tesseract in the web viewer
 	optdepends = tesseract: Tesseract executable for the optional viewer comparison
-	source = indra_ocr-1.2.0.tar.gz::https://files.pythonhosted.org/packages/source/i/indra_ocr/indra_ocr-1.2.0.tar.gz
-	sha256sums = c423893fe54a5327ba2b9e037f5291697b83c3f1606ac0b4babe1e307b5558da
+	source = indra-ocr::git+https://github.com/datalab-to/indra.git#tag=v1.3.1
+	sha256sums = 9ba8da8055f9a52bdb476225f29384476520980ab08f0bc110843c9a6bb4ff54
 
 pkgname = python-indra-ocr
