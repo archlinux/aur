@@ -1,6 +1,6 @@
 pkgbase = csvi-bin
 	pkgdesc = Terminal CSV Editor
-	pkgver = 1.26.0
+	pkgver = 1.27.0
 	pkgrel = 1
 	url = https://github.com/hymkor/csvi
 	arch = x86_64
@@ -8,13 +8,13 @@ pkgbase = csvi-bin
 	license = MIT
 	provides = csvi
 	conflicts = csvi
-	source = LICENSE-1.26.0::https://raw.githubusercontent.com/hymkor/csvi/v1.26.0/LICENSE
-	source = README-1.26.0.md::https://raw.githubusercontent.com/hymkor/csvi/v1.26.0/README.md
+	source = LICENSE-1.27.0::https://raw.githubusercontent.com/hymkor/csvi/v1.27.0/LICENSE
+	source = README-1.27.0.md::https://raw.githubusercontent.com/hymkor/csvi/v1.27.0/README.md
 	sha256sums = 3aae49b6287bf4a3177320ca7a67b00ffa13562db7e8d6ba9f2ac4984819eab0
 	sha256sums = c82cdad82a5506a2d3cc62c3f1383893a9b88995a0edaa98c5930699b0e85f20
-	source_x86_64 = csvi-x86_64-1.26.0.zip::https://github.com/hymkor/csvi/releases/download/v1.26.0/csvi-v1.26.0-linux-amd64.zip
-	sha256sums_x86_64 = 4ec82062de9f8b6ad9384730ce66a4b5ccfff1fa87378e8cfe800fbb9ba53291
-	source_i686 = csvi-i686-1.26.0.zip::https://github.com/hymkor/csvi/releases/download/v1.26.0/csvi-v1.26.0-linux-386.zip
-	sha256sums_i686 = 1b67c0bebb061062b6635ddc7d6b984b3e48def49ff7a582054543b4f39a8646
+	source_x86_64 = csvi-x86_64-1.27.0.zip::https://github.com/hymkor/csvi/releases/download/v1.27.0/csvi-v1.27.0-linux-amd64.zip
+	sha256sums_x86_64 = 91ff63f9e3d0c3b6ae53b877e251ef7c882da87dfbdc0908287911a8179a2cfe
+	source_i686 = csvi-i686-1.27.0.zip::https://github.com/hymkor/csvi/releases/download/v1.27.0/csvi-v1.27.0-linux-386.zip
+	sha256sums_i686 = 5f8782859a46894625b4e270e6975f98aea010e437ea144c957f3a25f0bb9933
 
 pkgname = csvi-bin
