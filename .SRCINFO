@@ -1,6 +1,6 @@
 pkgbase = aocl-blis
 	pkgdesc = BLAS-like Library Instantiation Software Framework, AOCL branding
-	pkgver = 5.3
+	pkgver = 6.0.0
 	pkgrel = 1
 	url = https://github.com/amd/blis
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = aocl-blis
 	provides = cblas
 	conflicts = blas
 	conflicts = cblas
-	source = aocl-blis-5.3.tar.gz::https://github.com/amd/blis/archive/5.3.tar.gz
-	sha256sums = 0d456548174a5a71df1225b5648d802d53d0351187ae2f829ecf5122f3aeab9e
+	source = aocl-blis-6.0.0.tar.gz::https://github.com/amd/blis/archive/6.0.0.tar.gz
+	sha256sums = d557b648dcd0623e18e8266e9ae1b06b7af542aad5d5238a36d841295a144b3a
 
 pkgname = aocl-blis

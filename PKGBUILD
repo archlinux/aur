@@ -1,5 +1,5 @@
 pkgname=aocl-blis
-pkgver=5.3
+pkgver=6.0.0
 pkgrel=1
 pkgdesc="BLAS-like Library Instantiation Software Framework, AOCL branding"
 arch=('x86_64')
@@ -12,7 +12,7 @@ _blasver=3
 makedepends=('python' 'cmake' 'ninja' 'gcc-fortran')
 _tag_str="$pkgver"
 source=("$pkgname-$pkgver.tar.gz::${url}/archive/$_tag_str.tar.gz")
-sha256sums=('0d456548174a5a71df1225b5648d802d53d0351187ae2f829ecf5122f3aeab9e')
+sha256sums=('d557b648dcd0623e18e8266e9ae1b06b7af542aad5d5238a36d841295a144b3a')
 
 # Overriding -march with generic causes build issues
 export CFLAGS="${CFLAGS/-march=x86-64/}"
@@ -23,9 +23,6 @@ prepare() {
 
 	# remove _FORTIFY_SOURCE flag which conflicts with Arch's
 	sed -i 's/"-D_FORTIFY_SOURCE=.\+" //' -s CMakeLists.txt
-
-	# patch: GCC corrections for GCC 15.x still needed
-	grep --recursive --files-with-matches '__GNUC__ == 15' | xargs sed -i 's/__GNUC__ == 15/__GNUC__ >= 15/g' -s
 
 	cmake . -G Ninja \
 		-DCMAKE_INSTALL_PREFIX=/usr \
