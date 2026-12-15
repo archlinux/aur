@@ -4,7 +4,7 @@
 _reponame=godot
 pkgname=${_reponame}32
 pkgver=4.8
-pkgrel=1
+pkgrel=2
 pkgdesc='Advanced cross-platform 2D and 3D game engine (32-bit)'
 url='https://godotengine.org/'
 license=('MIT')
@@ -20,18 +20,24 @@ depends=(
     'ca-certificates'
     'lib32-brotli'
     'lib32-freetype2'
+    'lib32-glslang' # AUR
     'lib32-graphite' # AUR
+    'lib32-harfbuzz'
+    'lib32-harfbuzz-icu'
+    'lib32-icu'
+    'lib32-libjpeg-turbo'
     'lib32-libglvnd'
-    'lib32-miniupnpc' # AUR
-    'lib32-libsquish' # AUR
     'lib32-libtheora' # AUR
     'lib32-libvorbis'
     'lib32-libwebp' # AUR
+    'lib32-libwslay' # AUR
     'lib32-libxcursor'
     'lib32-libxi'
     'lib32-libxinerama'
     'lib32-libxrandr'
+    'lib32-miniupnpc' # AUR
     'lib32-pcre2'
+    'lib32-sdl3'
 )
 optdepends=('pipewire-alsa: for audio support'
             'pulse-native-provider: for audio support')
@@ -74,29 +80,30 @@ build() {
         builtin_brotli=no
         builtin_certs=no
         builtin_clipper2=yes
-        builtin_embree=yes # lib32-embree isn't available.
+        builtin_embree=yes # lib32-embree unavailable
         builtin_enet=yes
         builtin_freetype=no
-        builtin_glslang=yes
+        builtin_glslang=no
         builtin_graphite=no
-        builtin_harfbuzz=yes
-        builtin_icu4c=yes
+        builtin_harfbuzz=no
+        builtin_icu4c=no
+        builtin_libjpeg_turbo=no
         builtin_libogg=no
         builtin_libpng=no
         builtin_libtheora=no
         builtin_libvorbis=no
         builtin_libwebp=no
-        builtin_mbedtls=yes
+        builtin_mbedtls=yes # lib32-mbedtls3 unavailable
         builtin_miniupnpc=no
         builtin_msdfgen=yes
         builtin_openxr=yes
         builtin_pcre2=no
         builtin_pcre2_with_jit=no
-        builtin_recastnavigation=yes
+        builtin_recastnavigation=yes # lib32-recastnavigation unavailable
         builtin_rvo2_2d=yes
         builtin_rvo2_3d=yes
-        builtin_squish=no
-        builtin_wslay=yes
+        builtin_sdl=no
+        builtin_wslay=no
         builtin_xatlas=yes
         builtin_zlib=no
         builtin_zstd=no
