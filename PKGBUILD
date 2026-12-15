@@ -2,18 +2,19 @@
 pkgname=remya-launcher-bin
 pkgdesc="Application launcher and clipboard history for Hyprland"
 _app_id=remya_launcher
-_upstream_ver=0.2.0
-pkgver=0.2.0
+_upstream_ver=0.3.0
+pkgver=0.3.0
 pkgrel=1
 arch=('x86_64')
-url="https://github.com/remyhuang03/remya-launcher"
+url="https://github.com/remya-apps/remya-launcher"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
 depends=(
-  'remya-core>=0.4.0'
+  'remya-core>=0.5.0'
   'gtk3'
   'gtk-layer-shell>=0.6'
   'fontconfig'
   'ripgrep'
+  'xdg-utils'
   'wl-clipboard'
   'wayland'
   'libxkbcommon'
@@ -21,6 +22,12 @@ depends=(
   'gcc-libs'
 )
 optdepends=(
+  'flatpak: install Flatpak applications'
+  'sudo: install official repository packages with pacman'
+  'paru: search and install AUR packages with paru'
+  'yay: search and install AUR packages with yay'
+  'hyprland: paste into the active window and open results on the current workspace'
+  'git: filter file searches by Git changes'
   'inter-font: default display font'
   'ttf-jetbrains-mono: default monospace font'
   'noto-fonts-emoji: default emoji font'
@@ -91,7 +98,8 @@ EOF
 }
 
 provides=("remya-launcher=${pkgver}")
+depends+=('java-runtime-headless')
 conflicts=('remya-launcher' 'remya-launcher-git')
 source=("${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst::${url}/releases/download/v${_upstream_ver}/${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst")
-sha256sums=('20779b909a3bfe19c5c1e96ec8f34fab973f59d078820cc422b82b106d352272')
+sha256sums=('4d1c3764ff9280c63a2ad29d40dc1412db40e5011cd1bf998a3b579557edd953')
 _srcdir="${_app_id}-${_upstream_ver}-linux-x86_64"

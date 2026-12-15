@@ -1,29 +1,37 @@
 pkgbase = remya-launcher-bin
 	pkgdesc = Application launcher and clipboard history for Hyprland
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
-	url = https://github.com/remyhuang03/remya-launcher
+	url = https://github.com/remya-apps/remya-launcher
 	arch = x86_64
 	license = LicenseRef-PolyForm-Noncommercial-1.0.0
-	depends = remya-core>=0.4.0
+	depends = remya-core>=0.5.0
 	depends = gtk3
 	depends = gtk-layer-shell>=0.6
 	depends = fontconfig
 	depends = ripgrep
+	depends = xdg-utils
 	depends = wl-clipboard
 	depends = wayland
 	depends = libxkbcommon
 	depends = glibc
 	depends = gcc-libs
+	depends = java-runtime-headless
+	optdepends = flatpak: install Flatpak applications
+	optdepends = sudo: install official repository packages with pacman
+	optdepends = paru: search and install AUR packages with paru
+	optdepends = yay: search and install AUR packages with yay
+	optdepends = hyprland: paste into the active window and open results on the current workspace
+	optdepends = git: filter file searches by Git changes
 	optdepends = inter-font: default display font
 	optdepends = ttf-jetbrains-mono: default monospace font
 	optdepends = noto-fonts-emoji: default emoji font
 	optdepends = noto-fonts-cjk: default CJK fonts
-	provides = remya-launcher=0.2.0
+	provides = remya-launcher=0.3.0
 	conflicts = remya-launcher
 	conflicts = remya-launcher-git
 	options = !strip
-	source = remya_launcher-0.2.0-linux-x86_64.tar.zst::https://github.com/remyhuang03/remya-launcher/releases/download/v0.2.0/remya_launcher-0.2.0-linux-x86_64.tar.zst
-	sha256sums = 20779b909a3bfe19c5c1e96ec8f34fab973f59d078820cc422b82b106d352272
+	source = remya_launcher-0.3.0-linux-x86_64.tar.zst::https://github.com/remya-apps/remya-launcher/releases/download/v0.3.0/remya_launcher-0.3.0-linux-x86_64.tar.zst
+	sha256sums = 4d1c3764ff9280c63a2ad29d40dc1412db40e5011cd1bf998a3b579557edd953
 
 pkgname = remya-launcher-bin
