@@ -1,6 +1,6 @@
 pkgbase = kanso-tui-git
 	pkgdesc = Terminal cockpit for Jira, GitLab merge requests and Claude Code
-	pkgver = 0.4.0.r0.gfed4aa8
+	pkgver = 0.5.0.r0.gc292c8d
 	pkgrel = 1
 	url = https://github.com/koenhendriks/kanso
 	arch = x86_64
