@@ -1,6 +1,6 @@
 # Maintainer: Andy <this.is.apb@gmail.com>
 pkgname=idrive-desktop-bin
-pkgver=1.11.0
+pkgver=1.16.0
 pkgrel=1
 pkgdesc="IDrive for Linux - official Electron desktop GUI for cloud backup, restore and sync"
 arch=('x86_64')
