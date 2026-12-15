@@ -1,6 +1,6 @@
 # Maintainer: kvunoff <kvunoff@proton.me>
 pkgname=whoisthat
-pkgver=0.20.1
+pkgver=0.20.2
 pkgrel=1
 pkgdesc="Modern terminal-based VPN client with Xray-core backend"
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ install=whoisthat.install
 # Disable makepkg LTO for this package (Cargo itself is not LTO-enabled).
 options=(!lto)
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/kvunoff/whoisthat/archive/refs/tags/v${pkgver}.tar.gz")
-# The "Publish to AUR" workflow pins the real released-tag digest.
-sha256sums=('17d847945edc4b7600e0883cfc1c9139f6ccd70e667a93e51a2833a5c0072a8a')
+# The release workflow pins the real released-tag digest.
+sha256sums=('1905074e77a4d5b08ecc3a60b8d778949eafe57bbbdd41c5256622368167920d')
 
 build() {
     cd "${srcdir}/${pkgname}-${pkgver}"
@@ -47,6 +47,7 @@ package() {
     install -Dm755 scripts/install-init "${pkgdir}/usr/lib/whoisthat/install-init"
     install -Dm755 scripts/authorize-core "${pkgdir}/usr/lib/whoisthat/authorize-core"
     install -Dm755 scripts/init-hook    "${pkgdir}/usr/lib/whoisthat/init-hook"
+    install -Dm755 scripts/uninstall-cleanup "${pkgdir}/usr/lib/whoisthat/uninstall-cleanup"
     install -d "${pkgdir}/usr/lib/whoisthat/init"
     cp -R pkg/init/. "${pkgdir}/usr/lib/whoisthat/init/"
     install -Dm644 pkg/whoisthat.desktop     "${pkgdir}/usr/share/applications/whoisthat.desktop"
