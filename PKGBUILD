@@ -3,11 +3,20 @@
 _pkgname=wechat-devtools
 pkgname="${_pkgname}"-appimage
 pkgver=2.02.2612010
-pkgrel=1
+pkgrel=2
 pkgdesc="The development tools for wechat projects"
 arch=(x86_64)
 url="https://github.com/msojocs/wechat-web-devtools-linux"
 license=("MIT")
+depends=(
+    "alsa-lib"
+    "at-spi2-core"
+    "gtk3"
+    "libcups"
+    "libxkbcommon"
+    "mesa"
+    "nss"
+)
 provides=(
     "wechat-devtools-bin"
     "wechat-devtools"
@@ -20,18 +29,31 @@ source_x86_64=(
 )
 noextract=("${_appimage}")
 sha256sums_x86_64=('743c2b073c667a72fe2d5205e403bca2767c586c45694324b1ae111db0973653'
-                   '1b8e7f7315a7c845d1a3bd7d998bc32b7dd33e2a8921d67d9052db7f982e2ebe')
+                   'feffae88fad64b04011d7a8e245d0bed0af10a78d748c199fb9e7d272a0d7c69')
 
 prepare() {
     chmod +x "${_appimage}"
-    ./"${_appimage}" --appimage-extract wechat-devtools.png
+    ./"${_appimage}" --appimage-extract >/dev/null
 }
 
 package() {
+    # Install the extracted AppImage contents
+    install -dm755 "${pkgdir}/opt/${pkgname}"
+    cp -a "${srcdir}/squashfs-root/bin" \
+          "${srcdir}/squashfs-root/electron" \
+          "${srcdir}/squashfs-root/resources" \
+          "${pkgdir}/opt/${pkgname}/"
+    chmod -R a+rX "${pkgdir}/opt/${pkgname}"
+
+    # Command-line entry points (GUI and CLI)
+    install -dm755 "${pkgdir}/usr/bin"
+    ln -s "/opt/${pkgname}/bin/wechat-devtools" \
+        "${pkgdir}/usr/bin/wechat-devtools"
+    ln -s "/opt/${pkgname}/bin/wechat-devtools-cli" \
+        "${pkgdir}/usr/bin/wechat-devtools-cli"
+
     install -Dm644 "${srcdir}/wechat-devtools.desktop" \
-        "${pkgdir}/opt/${pkgname}/wechat-devtools.desktop"
+        "${pkgdir}/usr/share/applications/wechat-devtools.desktop"
     install -Dm644 "${srcdir}/squashfs-root/wechat-devtools.png" \
         "${pkgdir}/usr/share/icons/hicolor/512x512/apps/wechat-devtools.png"
-    install -Dm755 "${srcdir}/${_appimage}" \
-        "${pkgdir}/opt/${pkgname}/wechat-devtools.AppImage"
 }
