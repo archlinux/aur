@@ -1,0 +1,5 @@
+[swarm-bee-bin]
+source = "git"
+git = "https://github.com/ethersphere/bee.git"
+prefix = "v"
+include_regex = 'v(?:\d)(?:\.\d){2}'
