@@ -3,7 +3,7 @@
 #
 # dsh-desktop-git — DeepSeek Harness 的桌面客户端（从源码构建，Arch 原生打包）
 # ===========================================================================
-# 上游 Linux 状态：v0.14.0 的 README 仍写明 Linux“当前不支持”，Release 只发
+# 上游 Linux 状态：v0.15.1 的 README 仍写明 Linux“当前不支持”，Release 只发
 # macOS/Windows，CI 也没有 Linux 作业；仓库里的 Linux 目标（package:linux:x64、
 # electron-builder.linux.cjs、office linux-x64 载荷、sherpa 重编译）属于未发布、
 # 未验证的路径。因此本包继续走 AUR 精简构建：不打包 Office 运行时。
@@ -34,7 +34,7 @@
 # prepare() 检出该 tag，保证打出的包与版本号严格对应同一份源码。
 #
 pkgname=dsh-desktop-git
-pkgver=0.15.0
+pkgver=0.15.1
 pkgrel=1
 pkgdesc='Cross-platform desktop shell for DeepSeek Harness: local Agent runtime, model providers, mobile phone pairing, editable PPTX generation (Linux build without the bundled Office runtime)'
 arch=('x86_64')
