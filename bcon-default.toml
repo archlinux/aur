@@ -1,17 +1,20 @@
 # bcon configuration file
 # Keybind preset: default
 #
-# Font settings are commented out by default.
-# bcon will automatically find system fonts via fontconfig.
+# Detected fonts are listed below. Edit their values in the font section.
 # You can specify fonts by family name (e.g. "FiraCode") or file path.
 
 [keybinds]
+# Hold display shortcuts for two seconds. Set a binding to [] to disable it.
 copy = ["ctrl+shift+c"]
 paste = ["ctrl+shift+v"]
 screenshot = [
     "ctrl+shift+s",
     "printscreen",
 ]
+display_next = ["ctrl+alt+shift+p"]
+display_restore = ["ctrl+alt+shift+r"]
+display_safe = ["ctrl+alt+shift+s"]
 search = ["ctrl+shift+f"]
 copy_mode = ["ctrl+shift+space"]
 font_increase = [
@@ -64,7 +67,7 @@ prev_tab = ["ctrl+pageup"]
 # Font Configuration (Optional)
 # =============================================================================
 # By default, bcon automatically finds fonts via fontconfig.
-# Uncomment and customize if you want to use specific fonts.
+# Edit the font names above or uncomment missing entries there.
 #
 # You can specify fonts by family name OR file path:
 #   main = "FiraCode"                    # by name (resolved via fontconfig)
@@ -76,12 +79,7 @@ prev_tab = ["ctrl+pageup"]
 #   3. Hack - clean and readable
 #   4. DejaVu Sans Mono - widely available
 #
-# [font]
 # size = 16.0
-# main = "FiraCode"
-# cjk = "Noto Sans CJK JP"
-# emoji = "Noto Color Emoji"
-# symbols = "Hack Nerd Font Mono"
 #
 # Install on Ubuntu/Debian:
 #   sudo apt install fonts-firacode fonts-noto-color-emoji fonts-noto-cjk
@@ -92,7 +90,6 @@ prev_tab = ["ctrl+pageup"]
 # Default settings are optimized for iTerm2-like sharp rendering.
 # These are the built-in defaults - only uncomment if you need to change them.
 #
-# [font]
 # render_mode = "lcd"           # "lcd" (high quality) or "grayscale"
 # lcd_filter = "default"        # Sharp (less blurry than light)
 # lcd_subpixel = "rgb"          # Adjust to match your panel
@@ -108,6 +105,7 @@ prev_tab = ["ctrl+pageup"]
 #   Blurry text          -> lcd_gamma = 1.2
 #   Text too thick       -> lcd_gamma = 1.15
 #   Vertical monitor     -> lcd_subpixel = "vrgb" or "vbgr"
+
 
 # =============================================================================
 # Appearance (Optional)
@@ -203,6 +201,9 @@ prev_tab = ["ctrl+pageup"]
 # [display]
 # prefer_external = true    # Prefer external monitors (HDMI/DP) over internal (eDP)
 # auto_switch = true        # Auto-switch to external monitor on hotplug connect
+# resolution = "auto"       # Keep the current mode unless the preferred mode has more pixels.
+#                           # Or "current", "preferred", "1920x1080", "1920x1080@60".
+#                           # Use physical dimensions before rotation. Restart to apply.
 # rotation = 0              # Display rotation in clockwise degrees: 0, 90, 180, 270
 #                           # For tablets / portrait monitors whose panel ships
 #                           # in a different physical orientation than expected.
@@ -214,9 +215,14 @@ prev_tab = ["ctrl+pageup"]
 #                           # font.lcd_subpixel = "vrgb"/"vbgr" to match.
 #                           # Changing this at runtime requires a restart.
 #
+# primary = "HDMI-A-1"  # Optional. Or use a monitor ID from bcon --list-modes.
+# Set primary inside [display]. Put these optional tables after its settings.
+# [display.outputs."HDMI-A-1"]
+# resolution = "1920x1080@60"
+# rotation = 90
 # Connector priority (when prefer_external = true):
 #   HDMI > DisplayPort > DVI > VGA > eDP (internal)
 #
 # Use case: Laptop with external monitor
-#   - Connect external: auto-switch to external display
-#   - Disconnect: auto-fallback to internal display
+#   - Connect external: F12 keeps the new output, Esc or 15s reverts.
+#   - Disconnect: recover on another display even with auto_switch = false.
