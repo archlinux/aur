@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Moltskin
+GenericName=Anti-Detect Fingerprint Browser
+Comment=Open-source isolated multi-account fingerprint browser & AI Agent workspace
+Exec=moltskin %U
+Icon=moltskin
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true
+StartupWMClass=moltskin
