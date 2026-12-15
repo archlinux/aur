@@ -1,11 +1,12 @@
 # Maintainer: Jonathan Lahav <j.lahav@gmail.com>
+# owbox is now called owlbox: install owlbox instead.
 
 pkgname=owbox
 pkgver=0.9.0
-pkgrel=1
-pkgdesc="Stacking Wayland compositor based on Openbox, compatible with its config and themes (not Openbox itself)"
+pkgrel=2
+pkgdesc="Stacking Wayland compositor based on Openbox, compatible with its config and themes (not Openbox itself; renamed: use owlbox)"
 arch=('x86_64' 'aarch64')
-url="https://github.com/SoleSoul/owbox"
+url="https://github.com/SoleSoul/owlbox"
 license=('GPL-2.0-or-later')
 depends=('wlroots0.20' 'libinput' 'libxkbcommon' 'pixman' 'glib2' 'libxml2'
          'pango' 'cairo' 'librsvg' 'libsfdo' 'xcb-util-wm' 'wayland')
@@ -36,15 +37,18 @@ optdepends=('xorg-xwayland: X applications'
 backup=('etc/xdg/owbox/rc.xml' 'etc/xdg/owbox/menu.xml'
         'etc/xdg/owbox/autostart' 'etc/xdg/owbox/environment')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('07d6e3778913af5243fe6418cb6b5924e548ea876baaa87700a8778d3fa6b4f4')
+sha256sums=('b9f281693ae30548bc9bf7ded3efa35698af14e35a291e37ed5c44e0cd082692')
+
+# GitHub names the directory after the repository's new name
+_dir=owlbox-$pkgver
 
 build() {
-  arch-meson "$pkgname-$pkgver" "$pkgname-$pkgver/build"
-  meson compile -C "$pkgname-$pkgver/build"
+  arch-meson "$_dir" "$_dir/build"
+  meson compile -C "$_dir/build"
 }
 
 check() {
-  cd "$pkgname-$pkgver"
+  cd "$_dir"
   # the smoke test runs owbox on the headless backend
   export XDG_RUNTIME_DIR="$(mktemp -d)"
   chmod 700 "$XDG_RUNTIME_DIR"
@@ -52,7 +56,7 @@ check() {
 }
 
 package() {
-  cd "$pkgname-$pkgver"
+  cd "$_dir"
   meson install -C build --destdir "$pkgdir"
   install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md CHANGELOG.md docs/*.md
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
