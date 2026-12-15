@@ -1,22 +1,20 @@
 pkgbase = rclone-ui-bin
 	pkgdesc = The cross-platform desktop GUI for rclone & S3.
-	pkgver = 3.7.7
+	pkgver = 4.0.0
 	pkgrel = 1
 	url = https://rcloneui.com/
 	arch = aarch64
 	arch = x86_64
 	license = Apache-2.0
-	depends = gtk3
-	depends = gdk-pixbuf2
-	depends = webkit2gtk-4.1
+	depends = gtk4
+	depends = webkitgtk-6.0
 	depends = rclone
 	depends = libayatana-appindicator
-	depends = openssl-3
-	provides = rclone-ui=3.7.7
+	provides = rclone-ui=4.0.0
 	conflicts = rclone-ui
-	source_aarch64 = rclone-ui-3.7.7-aarch64.deb::https://github.com/rclone-ui/rclone-ui/releases/download/v3.7.7/Rclone.UI_arm64.deb
-	sha256sums_aarch64 = 303ab127a2f16cdac8fa5999b2c9aa246d5ef762d801f56c69fb257f598cd699
-	source_x86_64 = rclone-ui-3.7.7-x86_64.deb::https://github.com/rclone-ui/rclone-ui/releases/download/v3.7.7/Rclone.UI_amd64.deb
-	sha256sums_x86_64 = 81ba913b168b301343ff8d2b3338b7534481b07c24ff8e09a783d85833997fb0
+	source_aarch64 = rclone-ui-4.0.0-aarch64.deb::https://github.com/rclone-ui/rclone-ui/releases/download/v4.0.0/Rclone-UI-linux-arm64.deb
+	sha256sums_aarch64 = 96358c30cc22c15df9b31060872ecabf22ce339653c36a67a5dc8625b8b75f81
+	source_x86_64 = rclone-ui-4.0.0-x86_64.deb::https://github.com/rclone-ui/rclone-ui/releases/download/v4.0.0/Rclone-UI-linux-amd64.deb
+	sha256sums_x86_64 = 74c0537e7d2c9e02f42cfeeae77935f63f058e8110ee860def1193318453a7f1
 
 pkgname = rclone-ui-bin
