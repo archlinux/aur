@@ -1,7 +1,7 @@
 # Maintainer: Lucas Hubner <lucashubner@archlinux.org>
 
 pkgname=infisical
-pkgver=0.45.21
+pkgver=0.45.22
 pkgrel=1
 pkgdesc="Fetch and inject secrets into any framework in local development"
 url="https://github.com/Infisical/cli"
@@ -10,7 +10,7 @@ license=(LicenseRef-Custom)
 depends=(glibc)
 makedepends=(go)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('bd69f35a2a4ff0f830a5c3afab49f8c0fa73c029af4023e18802835095db0fed')
+sha256sums=('6a9696724685da860ce2dc66c13b51911136636f4c7cc23abeb97dae05eebcc7')
 
 _archive="cli-$pkgver"
 
