@@ -3,7 +3,7 @@
 # shellcheck disable=SC2034,SC2154
 
 pkgname=tastytrade
-pkgver=2.20261211
+pkgver=2.20261215
 pkgrel=1
 pkgdesc="One of the fastest, most reliable, and most secure trading platforms in the world."
 arch=('x86_64')
@@ -17,7 +17,7 @@ optdepends=('libappindicator-gtk3: tray icon'
 conflicts=('tastytrade-bin')
 options=('!strip')
 source=("${pkgname}-${pkgver}.tar.xz::https://download.tastytrade.com/desktop-2.0/tastytrade-linux-x64-latest.pacman")
-sha512sums=('4f09f5526c88604915d78b9f2529ed49f08e23d00c62f864e750a064c0a388085e9c03b753c56b4f7804ad6f765cff7d6490094685797ce42db5a2ec215d83f2')
+sha512sums=('7c0aa777f7cd565775a6322834b343357e5d3a8b1363e8bd722e52a66f7095f8cff0f224753331164b20124f753badf9ee15c79a5c3362ca7543b3c845e665e9')
 
 prepare() {
 	DF="usr/share/applications/tastytrade.desktop"
