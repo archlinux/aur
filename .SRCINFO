@@ -1,11 +1,12 @@
 pkgbase = rufin-bin
 	pkgdesc = Native music player for Jellyfin, Navidrome/OpenSubsonic, Plex, and Emby servers; local folders, WebDAV including a direct Nextcloud browser login path, Samba and NAS shares.
-	pkgver = 0.21.0
+	pkgver = 0.22.0
 	pkgrel = 1
-	url = https://github.com/rufin-app/rufin
+	url = https://rufin.app
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = libgcc_s.so
+	depends = alsa-lib
 	depends = glib2
 	depends = glibc
 	depends = gst-libav
@@ -18,11 +19,11 @@ pkgbase = rufin-bin
 	depends = gtk4
 	depends = hicolor-icon-theme
 	depends = libadwaita
-	provides = rufin=0.21.0
+	provides = rufin=0.22.0
 	conflicts = rufin
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/rufin-app/rufin/releases/download/v0.21.0/rufin-0.21.0-archlinux-x86_64.tar.zst
-	sha256sums_x86_64 = 078b8ece4b593fa457f653fd876ad1a6f6de32359cecc7408d5bce1895d6d97b
+	source_x86_64 = https://github.com/rufin-app/rufin/releases/download/v0.22.0/rufin-0.22.0-archlinux-x86_64.tar.zst
+	sha256sums_x86_64 = 824dc5a94e6bc9761490f37119cd9bc23fa2f2b488c95974239592bdd1c52737
 
 pkgname = rufin-bin
