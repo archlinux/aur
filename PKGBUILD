@@ -2,34 +2,29 @@
 # Maintainer: Jose Riha < jose 1711 gmail com >
 
 pkgname=scrabble3d
-pkgver=3.1.4_1
-pkgrel=2
-pkgdesc="Highly customizable Scrabble game (classic, SuperScrabble, 3D games)"
-depends=(gtk2)
-arch=('i686' 'x86_64')
-url="http://scrabble.sourceforge.net/wiki/"
-license=('GPL')
+pkgver=4.0.13
+_commit=cf922e1d6aa18b1421bf017871678a06cfc44e5c
+pkgrel=1
+pkgdesc="Highly customizable Scrabble game (classic, SuperScrabble, 3D games), Qt6 rewrite"
+arch=('x86_64' 'aarch64')
+url="https://github.com/Scrabble3D/4.0"
+license=('GPL-3.0-only')
+depends=('qt6-base' 'qt6-declarative' 'qt6-quick3d' 'qt6-shadertools')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/$_commit.tar.gz"
+        "scrabble3d.desktop")
+sha256sums=('00f2c52420406fc08f08f9423e5ed5e10a4bb1fdb6352e731e7ac761342b92b1'
+            '2de28e6c8117036c41ae306b9cd4581e991f9f77e4331be71ff2854bb5a581f5')
 
-source_i686=(http://downloads.sourceforge.net/project/scrabble/Main_Program/Linux/Scrabble3D-i386.deb https://downloads.sourceforge.net/project/scrabble/Main_Program/Test/Test-Scrabble3D-i386.tar.gz)
-source_x86_64=(http://downloads.sourceforge.net/project/scrabble/Main_Program/Linux/Scrabble3D-x86_64.deb https://downloads.sourceforge.net/project/scrabble/Main_Program/Test/Patch-Scrabble3D-x86_64.gz)
-
-
-md5sums_i686=('3d5e1ae45fbdac02f9ba7ca6740cb5b8'
-              '5106b203f7521295f1e0bcd9ff7d4c4c')
-md5sums_x86_64=('406e6cb558c4f440f3db4aeae48b2149'
-                'f76170fe0f2c0adba5f1fbd8bc2142fd')
+build() {
+  cd "4.0-$_commit"
+  qmake6 QScrabble.pro
+  make
+}
 
 package() {
-  cd "${srcdir}"
-
-  ar x Scrabble3D-*.deb
-  tar xJf data.tar.xz -C ${pkgdir}
-  chmod -R 755 ${pkgdir}/usr
-  cd "${pkgdir}/usr/bin"
-  if [ "${CARCH}" = "i686" ]
-  then
-    tar xf "${srcdir}/Test-Scrabble3D-i386.tar.gz"
-  else
-    gunzip -c "${srcdir}/Patch-Scrabble3D-x86_64.gz" >"${pkgdir}/usr/bin/Scrabble3D"
-  fi
+  cd "4.0-$_commit"
+  install -Dm755 Scrabble3D "$pkgdir/usr/bin/Scrabble3D"
+  install -Dm644 resources/about.png "$pkgdir/usr/share/pixmaps/scrabble3d.png"
+  install -Dm644 "$srcdir/scrabble3d.desktop" "$pkgdir/usr/share/applications/scrabble3d.desktop"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
