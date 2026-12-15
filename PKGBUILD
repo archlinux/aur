@@ -2,7 +2,7 @@
 
 pkgbase=oxc
 pkgname=(oxlint oxfmt)
-pkgver=1.97.0
+pkgver=1.98.0
 pkgrel=1
 pkgdesc="A collection of JavaScript tools written in Rust"
 arch=(x86_64 aarch64)
@@ -15,7 +15,7 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/oxc-project/oxc/archive/ref
   oxlint.install
 )
 sha256sums=(
-  'f2e9f6481b096b977d4d0135af18a1ab8bcff3ae2b179ca6009a2a6b091ffc21'
+  'c8925eff31147e502661f3dd0f2408bd9d0e835d237d48d1c447d52ba0dbeccb'
   '287cbed847b3fdf8bc5fcc7d35f7437121bbec2a7b6ac998137385bfabc03861'
 )
 
