@@ -1,7 +1,7 @@
 # Maintainer: xpufx <github@xpufx.com>
 pkgname=tone3000-plugin-bin
-pkgver=0.0.12
-_tar_sha='c45ea5d64e6eef991b14f1883a4249ed1a883253db1a9d9f0605e0540aba5fc7'
+pkgver=0.0.14
+_tar_sha='a498c699f5ad49574c9edd3654f91543d3735cdee40ffb05b201b00abb0adfae'
 _license_sha='88d4908d7343898f682e47e70f4288728006ed650dbf79e8940c709d55b76326'
 pkgrel=3
 # Publish targets: aur + Arch release + Debian release (opt-in per format).
