@@ -1,6 +1,6 @@
 pkgbase = gnun
 	pkgdesc = A build system for www.gnu.org translations.
-	pkgver = 1.6
+	pkgver = 1.7
 	pkgrel = 1
 	url = https://www.gnu.org/software/gnun/
 	arch = any
@@ -15,10 +15,10 @@ pkgbase = gnun
 	depends = wdiff
 	depends = gawk
 	backup = etc/gnun/gnun.conf
-	source = https://ftpmirror.gnu.org/gnu/gnun/gnun-1.6.tar.gz
-	source = https://ftpmirror.gnu.org/gnu/gnun/gnun-1.6.tar.gz.sig
+	source = https://ftpmirror.gnu.org/gnu/gnun/gnun-1.7.tar.gz
+	source = https://ftpmirror.gnu.org/gnu/gnun/gnun-1.7.tar.gz.sig
 	validpgpkeys = BD9D4DEE7B2FF1CBEF2EE0C4E0ACD3E0CBE7874A
-	sha256sums = 7d74b854fffbd72a59ad28d19c78f2359e6eff921363e24c782a89b4fc5ce4d6
+	sha256sums = b9c8842debe6bd067977c2a4fd9c9d87e5fe97b116d95acabfcd3c88513bb31e
 	sha256sums = SKIP
 
 pkgname = gnun
