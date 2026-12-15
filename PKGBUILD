@@ -1,8 +1,8 @@
 # Maintainer: hzxiaxz <hzxiaxz at gmail dot com>
 pkgname='koushi-matrix-bin'
-_pkgver='0.42.0'
-pkgver='0.42.0'
-pkgrel='2'
+_pkgver='0.42.1'
+pkgver='0.42.1'
+pkgrel='1'
 pkgdesc='Koushi — a Matrix desktop client.'
 arch=('x86_64')
 url='https://github.com/matrix-org/matrix-rust-sdk'
@@ -14,8 +14,8 @@ conflicts=('koushi-desktop' 'koushi-matrix')
 replaces=()
 # the binaries are already built, makepkg must not strip them or split their debug symbols
 options=('!strip' '!debug')
-source_x86_64=("Koushi_0.42.0_x86_64.tar.gz::https://github.com/shinaoka/koushi-matrix/releases/download/v${_pkgver}/Koushi-linux-x64-pacman.tar.gz")
-sha512sums_x86_64=('5283353e30de5ae8baa828b8ee4953205c5ffd85034519c1c51d00f800bc56d4e3d8f7c1ab12e8e62f6f081307ff13817f951377db3498de0351499b24b10ef3')
+source_x86_64=("Koushi_0.42.1_x86_64.tar.gz::https://github.com/shinaoka/koushi-matrix/releases/download/v${_pkgver}/Koushi-linux-x64-pacman.tar.gz")
+sha512sums_x86_64=('680a94f05bb73e8bb233b269ec9cd730d34ca67f8f0eacc9fb9d4d0efa74ad3cca62a150e7f095b8573f5ae64e917bba1b4712402ca86ac1fb36565e7801008c')
 
 package() {
   cp -a "$srcdir/data/." "$pkgdir/"
