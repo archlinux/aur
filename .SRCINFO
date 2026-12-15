@@ -1,0 +1,13 @@
+pkgbase = chuwi-hibox-firmware
+	pkgdesc = Broadcom BCM43340 NVRAM calibration firmware for Chuwi HiBox-hero (Cherry Trail)
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/Twilight0/aliveos-repo
+	install = chuwi-hibox-firmware.install
+	arch = any
+	license = GPL-2.0-or-later
+	depends = linux-firmware-broadcom
+	source = brcmfmac43340-sdio.txt
+	sha256sums = 8ae5a78127e583f647789eda9cb869c5480fdd09124786ff818c1acf3a9a52cc
+
+pkgname = chuwi-hibox-firmware
