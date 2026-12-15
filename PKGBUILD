@@ -294,7 +294,6 @@ build() {
   fi
 
   cmake -B build -S Nagram-Qt -G Ninja \
-    -DCMAKE_VERBOSE_MAKEFILE=ON \
     -DCMAKE_INSTALL_PREFIX="/usr" \
     -DCMAKE_INSTALL_LIBEXECDIR=lib \
     -Dtde2e_DIR="$PWD/td/install/lib/cmake/tde2e" \
