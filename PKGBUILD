@@ -2,7 +2,7 @@
 # Co-developer: Claude (Anthropic)
 
 pkgname=nog
-pkgver=2.1.4
+pkgver=2.1.5
 pkgrel=1
 pkgdesc="A tier-aware package manager for Arch Linux — pacman with a safety net, in Rust; one tool for the repos, the AUR, Flatpak and Snap: install, search, update, lock, clean. Arch and Arch-based distros; no desktop needed; works on a text console (tty)"
 arch=('x86_64')
@@ -31,7 +31,7 @@ options=('!debug')
 # validpgpkeys instead, so its checksum is SKIP.
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz"
         "${pkgname}-${pkgver}.tar.gz.asc::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz.asc")
-sha256sums=('d557b5ed36e05d57db7f3f615674b338b30ab79abd3beaf410460e67e2555ae1'
+sha256sums=('2d25f777e5b03a5740a73f9b15e45e8ab5a318262d59647b00d93fb783b5fa7a'
             'SKIP')
 # Javier (jetomev) release-signing key — import via:
 #   curl -s https://github.com/jetomev.gpg | gpg --import
