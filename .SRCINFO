@@ -1,7 +1,7 @@
 pkgbase = iv-cli-bin
 	pkgdesc = A command-line image viewer using terminal graphics (Sixel, iTerm, Kitty)
-	pkgver = 0.24.3
-	pkgrel = 2
+	pkgver = 0.24.4
+	pkgrel = 1
 	url = https://github.com/xo/iv
 	arch = x86_64
 	arch = aarch64
@@ -12,11 +12,11 @@ pkgbase = iv-cli-bin
 	optdepends = ffmpeg: play a video, and draw the waveform of an audio file
 	provides = iv-cli
 	conflicts = iv-cli
-	source = iv-cli-bin-0.24.3-README.md::https://raw.githubusercontent.com/xo/iv/refs/tags/v0.24.3/README.md
-	sha256sums = 78edbb62aeeb8ffeeda9edf32f408269a7a5fd82b0c6051ae1ceb56ca58f1468
-	source_x86_64 = https://github.com/xo/iv/releases/download/v0.24.3/iv-0.24.3-linux-amd64.tar.bz2
-	sha256sums_x86_64 = 18934fe152ad7a8b8ec18d9b74f3295772d760725a1d4b85579af873e40e5cce
-	source_aarch64 = https://github.com/xo/iv/releases/download/v0.24.3/iv-0.24.3-linux-arm64.tar.bz2
-	sha256sums_aarch64 = fe8a056275dbc29367c5be75a56e81a99ddb64734bd7a1ca5159a475d794c4d8
+	source = iv-cli-bin-0.24.4-README.md::https://raw.githubusercontent.com/xo/iv/refs/tags/v0.24.4/README.md
+	sha256sums = 248db97f8259d10de5cf0d8e1ea451dd502939ba9fa0ceaaa6e137d92321347c
+	source_x86_64 = https://github.com/xo/iv/releases/download/v0.24.4/iv-0.24.4-linux-amd64.tar.bz2
+	sha256sums_x86_64 = 1720863d29e82f7837387f2cca412dab3801ede2fbbcfe9bea01ef68f9fc694d
+	source_aarch64 = https://github.com/xo/iv/releases/download/v0.24.4/iv-0.24.4-linux-arm64.tar.bz2
+	sha256sums_aarch64 = 78788a1747310d69036ab33d6b0b4bb612106caf53557aba72c761842ed3f436
 
 pkgname = iv-cli-bin
