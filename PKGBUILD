@@ -1,7 +1,7 @@
 #!/bin/sh
 # Maintainer: Aidan Timson (Timmo) <aidan@timmo.dev>
 pkgname=repo-notes-git
-pkgver=1.1.0.r314.g4e2bff1
+pkgver=1.1.0.r318.ga25a497
 epoch=2
 pkgrel=1
 pkgdesc="Standalone CLI and MCP server for repo-scoped Markdown notes (git version)"
@@ -13,7 +13,6 @@ depends=('glibc' 'git')
 provides=('repo-notes')
 conflicts=('repo-notes' 'repo-notes-bin')
 options=('!strip')
-install=repo-notes.install
 source=("$pkgname::git+https://github.com/timmo001/notes.git")
 md5sums=('SKIP')
 
