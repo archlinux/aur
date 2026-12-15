@@ -3,8 +3,8 @@
 
 pkgname=computer-use-linux-bin
 _pkgname=computer-use-linux
-pkgver=0.7.68
-pkgrel=2
+pkgver=0.7.72
+pkgrel=1
 pkgdesc='Linux desktop control over MCP — AT-SPI accessibility tree, multi-compositor window targeting (GNOME, KWin, Hyprland, i3, COSMIC), screencast portal screenshots, and ydotool input synthesis. Wayland-first, X11 best-effort.'
 arch=('x86_64' 'aarch64')
 url='https://github.com/agent-sh/computer-use-linux'
@@ -42,14 +42,10 @@ _uuid=computer-use-linux@avifenesh.dev
 
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         "ydotoold.service")
-sha256sums=('806c2f764cf2d9be0b2eb11bfed268d28c6828f99653694974c649bfa1037018'
+sha256sums=('91eb9e40fdb1cb3499cb5094af2bc8e38e63944932bdba26a956f1b11c1872da'
             '4cdc91505f77b2d8897015b8dbbdb3d5704ae4b9727e891d2a2c3fac180bc51b')
-sha256sums_x86_64=('133535be00516a8ed22dcbc552acc0958167a298d0ac6bed598dfee0e513895d'
-                   '01e67ad2d3342ffd582238ebdad0d3fc740ea72d9f61dad0d9282a1bad12c326'
-                   'cb617542c53c576fd0d060006c6075da616b5a423f3dc8163b76a7239dd19936')
-sha256sums_aarch64=('aca5689cb585ce5945eda433656c862ce484fc89318e5da845b23aecead9a9a5'
-                    '14b783463b10e3167b669259792c54d3531610fd913cae090cde30ac90c51651'
-                    '7a5fae1b3207cce0f9909106b3255a14788c8bbda2211baee662953ecabfaac3')
+sha256sums_x86_64=('282074f6f81ca77d4bc19516503a33d31baf269699e1703faa5f667163591b94' '24fd7874a4274066a065ea61a3bf3851cbefc68f7128ec48362748b073e2be04' '2336dbcd4c1e0d33988e83104b6578285fe5e409bd4252b5aa8aef09fdd260c8')
+sha256sums_aarch64=('f12341cd7811597e80a63235a236552b2c9d641b937d38bd2ee3a1e0fb33d32a' '7b0b7d38287555c8874d59ec33a5748e79c70a2c3c3ab0a3aa2c82f956933635' 'ac22d72d39f4ec14a6bd8f39543fce2bd2493c20be74e86189c582b01718da8a')
 
 source_x86_64=(
   "${_pkgname}::${_gh}/${_pkgname}-x86_64-unknown-linux-gnu"
