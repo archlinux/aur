@@ -2,7 +2,7 @@
 # Maintainer: nickheyer
 
 pkgname='nebu-bin'
-pkgver=1.4.1
+pkgver=1.4.2
 pkgrel=1
 pkgdesc='Model storage, inference runtime management, and API gateway'
 url='https://github.com/nickheyer/nebu'
@@ -15,10 +15,10 @@ optdepends=('git: git model sources' 'cmake: building llama.cpp and stable-diffu
 backup=('etc/nebu/config.yaml')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/nickheyer/nebu/releases/download/v${pkgver}/nebu_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('c6047214fa3d2df2f686911b48fe2fd53fa84880cef9b1fff2d520847430b436')
+sha256sums_aarch64=('cae3361e075f50c04db8de6d2b401a6ec938113fe170d6774b239e4d3088f775')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/nickheyer/nebu/releases/download/v${pkgver}/nebu_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('539ee1a57c6079a629f102b5095c7640725ba27850d7262ca9049de753e87841')
+sha256sums_x86_64=('01c45193c8c4b6f1ccd4005a8c62d55e2de427b7136ded06d03db45d941f9f5c')
 
 package() {
   install -Dm755 nebu "${pkgdir}/usr/bin/nebu"
