@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=cachy-auto-update-bin
-pkgver=2.1.0
+pkgver=2.1.1
 pkgrel=1
 pkgdesc="Unattended background updates for CachyOS, aware of battery, gaming and manual package management (upstream binary)"
 arch=('x86_64')
@@ -35,7 +35,7 @@ options=('!debug')
 _tarball="cachy-auto-update-${pkgver}-arch-${CARCH}.tar.zst"
 source=("${_tarball}::${url}/releases/download/v${pkgver}/${_tarball}")
 noextract=("${_tarball}")
-sha256sums=('699f7f54982ba5b7bd4897429030f52155c0fc7848fa0887b770e0af0bb0a4c8')
+sha256sums=('145615659d6373e63fcdd9f4626be37e30fc6140c28bb1dcb4fe6dbf823f4b8d')
 
 package() {
   # extracted here and not by makepkg, so the files keep the root owner and

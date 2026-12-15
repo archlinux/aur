@@ -1,6 +1,6 @@
 pkgbase = cachy-auto-update-bin
 	pkgdesc = Unattended background updates for CachyOS, aware of battery, gaming and manual package management (upstream binary)
-	pkgver = 2.1.0
+	pkgver = 2.1.1
 	pkgrel = 1
 	url = https://github.com/LoonixTools/cachy-auto-update
 	install = cachy-auto-update-bin.install
@@ -34,11 +34,11 @@ pkgbase = cachy-auto-update-bin
 	optdepends = gearlever: AppImage updates
 	provides = cachy-auto-update
 	conflicts = cachy-auto-update
-	noextract = cachy-auto-update-2.1.0-arch-x86_64.tar.zst
+	noextract = cachy-auto-update-2.1.1-arch-x86_64.tar.zst
 	options = !debug
 	backup = etc/cachy-auto-update/cachy-auto-update.conf
 	backup = etc/logrotate.d/cachy-auto-update
-	source = cachy-auto-update-2.1.0-arch-x86_64.tar.zst::https://github.com/LoonixTools/cachy-auto-update/releases/download/v2.1.0/cachy-auto-update-2.1.0-arch-x86_64.tar.zst
-	sha256sums = 699f7f54982ba5b7bd4897429030f52155c0fc7848fa0887b770e0af0bb0a4c8
+	source = cachy-auto-update-2.1.1-arch-x86_64.tar.zst::https://github.com/LoonixTools/cachy-auto-update/releases/download/v2.1.1/cachy-auto-update-2.1.1-arch-x86_64.tar.zst
+	sha256sums = 145615659d6373e63fcdd9f4626be37e30fc6140c28bb1dcb4fe6dbf823f4b8d
 
 pkgname = cachy-auto-update-bin
