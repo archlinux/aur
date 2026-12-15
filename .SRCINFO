@@ -1,7 +1,7 @@
 pkgbase = pipixiv-bin
-	pkgdesc = 一个使用Compose Multiplatform开发的第三方Pixiv客户端，支持国内直连
-	pkgver = 2.9.0
-	pkgrel = 4
+	pkgdesc = Cross-platform Pixiv client (Compose Multiplatform) | 全平台第三方 Pixiv 客户端，支持免代理直连、AI 翻译小说与动图导出
+	pkgver = 2.9.1
+	pkgrel = 1
 	url = https://github.com/darriousliu/PiPixiv
 	arch = x86_64
 	license = MIT
@@ -14,9 +14,9 @@ pkgbase = pipixiv-bin
 	depends = freetype2
 	depends = fontconfig
 	depends = mesa-utils
-	noextract = PiPixiv-v2.9.0-x86_64.AppImage
+	noextract = PiPixiv-v2.9.1-x86_64.AppImage
 	options = !debug
-	source = PiPixiv-v2.9.0-x86_64.AppImage::https://github.com/darriousliu/PiPixiv/releases/download/v2.9.0/PiPixiv-v2.9.0-x86_64.AppImage
-	sha256sums = 51eaee7e15824cbfe4445aea460c480431bfff26d16288f733eb93f2b74f7c5b
+	source = PiPixiv-v2.9.1-x86_64.AppImage::https://github.com/darriousliu/PiPixiv/releases/download/v2.9.1/PiPixiv-v2.9.1-x86_64.AppImage
+	sha256sums = ea38b77a3b17cedfbe491cdea0681ee17ca9022946e0f1a9a3e9ecfe75b0d9ad
 
 pkgname = pipixiv-bin
