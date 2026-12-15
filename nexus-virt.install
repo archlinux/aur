@@ -1,12 +1,38 @@
+# Privileged helpers carry file capabilities, so only root and members of the
+# "nexus" group may execute them (root:nexus, mode 0750). chgrp must run before
+# setcap: changing ownership clears file capabilities.
+_nexus_helpers() {
+    local bin caps
+    systemd-sysusers usr/lib/sysusers.d/nexus-virt.conf
+    while read -r bin caps; do
+        chown root:nexus "usr/bin/${bin}"
+        chmod 0750 "usr/bin/${bin}"
+        setcap "${caps}" "usr/bin/${bin}"
+    done <<'HELPERS'
+nexus-netns cap_sys_admin+ep
+nexus-cni-exec cap_net_admin,cap_net_raw,cap_sys_admin+ep
+nexus-quota cap_sys_admin+ep
+nexus-btrfs cap_sys_admin,cap_fowner+ep
+nexus-dns cap_net_bind_service+ep
+nexus-nft cap_net_admin+ep
+HELPERS
+}
+
 post_install() {
-    setcap cap_sys_admin+ep usr/bin/nexus-netns
-    setcap cap_net_admin,cap_net_raw,cap_sys_admin+ep usr/bin/nexus-cni-exec
-    setcap cap_sys_admin+ep usr/bin/nexus-quota
-    setcap cap_sys_admin,cap_fowner+ep usr/bin/nexus-btrfs
-    setcap cap_net_bind_service+ep usr/bin/nexus-dns
-    setcap cap_net_admin+ep usr/bin/nexus-nft
+    _nexus_helpers
+    echo ">>> The Nexus privileged helpers in /usr/bin are executable only by root"
+    echo ">>> and the 'nexus' group. Add the user that runs the nexus daemon:"
+    echo ">>>     usermod -aG nexus <user>"
+    echo ">>> then log that user out and back in (or restart its user manager)"
+    echo ">>> before starting nexus.service."
 }
 
 post_upgrade() {
-    post_install
+    _nexus_helpers
+    if [ -z "$(getent group nexus | cut -d: -f4)" ]; then
+        echo ">>> The Nexus privileged helpers are restricted to the 'nexus' group"
+        echo ">>> (root:nexus, mode 0750) and the group has no members. Add the"
+        echo ">>> user that runs the nexus daemon with 'usermod -aG nexus <user>',"
+        echo ">>> log it out and back in, then restart nexus.service."
+    fi
 }

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Maintainer: Kaz Walker <me@kazatron.com>
 pkgname=nexus-virt
-pkgver=0.33.0
+pkgver=0.33.1
 pkgrel=1
 pkgdesc='VM lifecycle daemon for containerd and Kata Containers, and a cluster job scheduler'
 arch=('x86_64' 'aarch64')
@@ -28,7 +28,7 @@ source_aarch64=("https://github.com/prometheus/node_exporter/releases/download/v
               "https://github.com/Work-Fort/Anvil/releases/download/v${_anvil_kernel_ver}/Image-${_anvil_kernel_ver}-aarch64.xz")
 noextract=("vmlinux-${_anvil_kernel_ver}-x86_64.xz"
            "Image-${_anvil_kernel_ver}-aarch64.xz")
-sha256sums=('a8799273444a804ad8f2788bea9959c523266217a5e5bb49dde3aa0cd33a5ecd')
+sha256sums=('27c2d2967cd26440fcbdfbb072a16552996e820ce4337fc54ab870f71cb8664b')
 sha256sums_x86_64=('c46e5b6f53948477ff3a19d97c58307394a29fe64a01905646f026ddc32cb65b'
                    '6f12bb335921fdc1334c288e52ad7cbf60c10ceabc6a0d0c8ad10f55d66eadef')
 sha256sums_aarch64=('de69ec8341c8068b7c8e4cfe3eb85065d24d984a3b33007f575d307d13eb89a6'
@@ -61,15 +61,17 @@ build() {
 package() {
     cd "Nexus-${pkgver}"
     install -Dm755 nexus "${pkgdir}/usr/bin/nexus"
-    install -Dm755 nexus-netns "${pkgdir}/usr/bin/nexus-netns"
-    install -Dm755 nexus-cni-exec "${pkgdir}/usr/bin/nexus-cni-exec"
-    install -Dm755 nexus-quota "${pkgdir}/usr/bin/nexus-quota"
-    install -Dm755 nexus-btrfs "${pkgdir}/usr/bin/nexus-btrfs"
-    install -Dm755 nexus-dns "${pkgdir}/usr/bin/nexus-dns"
-    install -Dm755 nexus-nft "${pkgdir}/usr/bin/nexus-nft"
+    install -Dm750 nexus-netns "${pkgdir}/usr/bin/nexus-netns"
+    install -Dm750 nexus-cni-exec "${pkgdir}/usr/bin/nexus-cni-exec"
+    install -Dm750 nexus-quota "${pkgdir}/usr/bin/nexus-quota"
+    install -Dm750 nexus-btrfs "${pkgdir}/usr/bin/nexus-btrfs"
+    install -Dm750 nexus-dns "${pkgdir}/usr/bin/nexus-dns"
+    install -Dm750 nexus-nft "${pkgdir}/usr/bin/nexus-nft"
     install -Dm644 dist/nexus.service "${pkgdir}/usr/lib/systemd/user/nexus.service"
     sed -i 's|^ExecStart=%h/.local/bin/nexus |ExecStart=/usr/bin/nexus |' "${pkgdir}/usr/lib/systemd/user/nexus.service"
     grep -q '^ExecStart=/usr/bin/nexus daemon$' "${pkgdir}/usr/lib/systemd/user/nexus.service"
+    # group "nexus" may run the setcap helpers (see nexus-virt.install)
+    install -Dm644 dist/nexus.sysusers "${pkgdir}/usr/lib/sysusers.d/nexus-virt.conf"
     install -dm750 "${pkgdir}/etc/polkit-1/rules.d"
     install -m644 dist/49-nexus-resolved.rules "${pkgdir}/etc/polkit-1/rules.d/49-nexus-resolved.rules"
 
