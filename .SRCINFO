@@ -1,16 +1,16 @@
 pkgbase = chagg-bin
 	pkgdesc = A modern release-note workflow tool
-	pkgver = 0.16.0
+	pkgver = 0.16.1
 	pkgrel = 1
 	url = https://chagg.dev
 	license = MIT
 	conflicts = chagg
 	provides = chagg
 	arch = aarch64
-	source_aarch64 = chagg-bin_0.16.0_aarch64.binary::https://github.com/codested/chagg/releases/download/0.16.0/chagg-linux-arm64
-	sha256sums_aarch64 = 8a332a1b0d20e6f6e54485533d4d067aeeb950268ca9df2b64d54ecbb4676a83
+	source_aarch64 = chagg-bin_0.16.1_aarch64.binary::https://github.com/codested/chagg/releases/download/0.16.1/chagg-linux-arm64
+	sha256sums_aarch64 = e2eff34ea82af476eb497ced687189cf175039f3d532c0be243e1e4f22fe0edf
 	arch = x86_64
-	source_x86_64 = chagg-bin_0.16.0_x86_64.binary::https://github.com/codested/chagg/releases/download/0.16.0/chagg-linux-amd64
-	sha256sums_x86_64 = 34d36ad1013b33fd73a2b242c77ae589544d74f2eb49682546873a9ecd4b41ce
+	source_x86_64 = chagg-bin_0.16.1_x86_64.binary::https://github.com/codested/chagg/releases/download/0.16.1/chagg-linux-amd64
+	sha256sums_x86_64 = a60842152b97a56adc67ef20ba0dd7f4109ac861c596a16faa1a89205f0678d2
 	
 pkgname = chagg-bin
