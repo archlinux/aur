@@ -1,12 +1,14 @@
 # Maintainer: bodhi.zazen <bodhi.zazen@proton.me>
 pkgname=fortune-mod-dhammapada-1.0
 pkgver=1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="fortune cookies dhammapada"
 arch=('any')
 license=('GPLv3')
 url="https://gitlab.com/bodhi.zazen/display-dhammapada/-/archive/main/display-dhammapada-main.tar.gz"
 depends=('fortune-mod')
+provides=('fortune-mod-dhammapada')
+conflicts=('fortune-mod-dhammapada')
 source=("dhammapada" "dhammapada.m" "dhammapada.de" "dhammapada.pl" "fortune-mod-dhammapada.1.gz")
 
 package() {

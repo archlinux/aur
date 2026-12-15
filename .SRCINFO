@@ -1,11 +1,13 @@
 pkgbase = fortune-mod-dhammapada-1.0
 	pkgdesc = fortune cookies dhammapada
 	pkgver = 1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/bodhi.zazen/display-dhammapada/-/archive/main/display-dhammapada-main.tar.gz
 	arch = any
 	license = GPLv3
 	depends = fortune-mod
+	provides = fortune-mod-dhammapada
+	conflicts = fortune-mod-dhammapada
 	source = dhammapada
 	source = dhammapada.m
 	source = dhammapada.de
