@@ -1,7 +1,7 @@
 # Maintainer: Denis Gordenin <support@yutovo.ru>
 pkgname=yutovo
-pkgver=1.8.1
-pkgrel=2
+pkgver=2.0.1
+pkgrel=1
 pkgdesc="Arbitrary precision graphical WYSIWYG calculator inside a text editor"
 arch=(x86_64)
 url="https://yutovo.com"
@@ -16,16 +16,16 @@ source=(
     "yutovo-logger::git+https://github.com/denprog/yutovo-logger.git#tag=v1.0.8"
     "boost_1_92_0::https://archives.boost.io/release/1.92.0/source/boost_1_92_0.zip"
     "giac_stable.tgz::https://www-fourier.univ-grenoble-alpes.fr/~parisse/giac/giac_stable.tgz"
-    "yutovo-calculator::git+https://github.com/denprog/yutovo-calculator.git#tag=v1.7.1"
+    "yutovo-calculator::git+https://github.com/denprog/yutovo-calculator.git#tag=v2.0.1"
     "rapidjson::git+https://github.com/Tencent/rapidjson.git#tag=v1.1.0"
-    "yutovo-solver::git+https://github.com/denprog/yutovo-solver.git#tag=v1.4.1"
+    "yutovo-solver::git+https://github.com/denprog/yutovo-solver.git#commit=21b72e222a3f795e07793285866227024279ef18"
     "mathgl-8.0.3.tar.gz::https://downloads.sourceforge.net/mathgl/mathgl-8.0.3.tar.gz"
     "libharu::git+https://github.com/libharu/libharu.git#tag=v2.4.4"
     "stb_image.h::https://raw.githubusercontent.com/nothings/stb/master/stb_image.h"
     "stb_image_write.h::https://raw.githubusercontent.com/nothings/stb/master/stb_image_write.h"
-    "yutovo-editor::git+https://github.com/denprog/yutovo-editor.git#tag=v1.8.1"
-    "yutovo-library::git+https://github.com/denprog/yutovo-library.git#tag=v1.2.1"
-    "yutovo-desktop::git+https://github.com/denprog/yutovo-desktop.git#tag=v1.8.1"
+    "yutovo-editor::git+https://github.com/denprog/yutovo-editor.git#tag=v2.0.1"
+    "yutovo-library::git+https://github.com/denprog/yutovo-library.git#tag=v1.3.1"
+    "yutovo-desktop::git+https://github.com/denprog/yutovo-desktop.git#tag=v2.0.1"
 )
 
 sha256sums=(
@@ -55,14 +55,14 @@ build() {
     cd spdlog
     mkdir -p build && cd build
     cmake -DCMAKE_BUILD_TYPE=Release -DSPDLOG_BUILD_TESTS=OFF -DCMAKE_INSTALL_PREFIX=$YUTOVO_DEPLOY ..
-    make -sj4 && make install
+    make -sj2 && make install
     cd ../..
 
     echo "Building yutovo-logger"
     cd yutovo-logger
     mkdir -p build && cd build
     cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$YUTOVO_DEPLOY ..
-    make -sj4 && make install
+    make -sj2 && make install
     cd ../..
 
     echo "Building boost"
@@ -70,16 +70,21 @@ build() {
     unset CFLAGS CXXFLAGS LDFLAGS
     ./bootstrap.sh --prefix=$YUTOVO_DEPLOY
     ./b2 headers
-    # boost::process v2 (used by yutovo-solver) is a compiled library since 1.86
-    ./b2 -q -j4 --with-process link=static threading=multi cxxstd=17
-    ./b2 -j4 --with-process link=static threading=multi cxxstd=17 install
+    # boost::process v2 (used by yutovo-solver) is a compiled library since 1.86.
+    # "b2 install" is unusable here: python 3.13 breaks b2 alternative resolution
+    # for the histogram install target ("No best alternative for
+    # install-libraries-shared"), and --with cannot be combined with --without.
+    # The build itself also generates the cmake configs in stage/lib/cmake,
+    # so copy the staged libs and configs directly.
+    ./b2 -q -j2 --with-process link=static threading=multi cxxstd=17
+    cp -a stage/lib/. $YUTOVO_DEPLOY/lib/
     cp -r boost $YUTOVO_DEPLOY/include/
     cd ..
 
     echo "Building giac"
     cd giac-2.0.0
     patch -Np1 --forward -i "$srcdir/yutovo-desktop/setup/Snap/snap/giac_config_h.diff"
-    GIAC_BUILD_JOBS=4 bash "$srcdir/yutovo-desktop/setup/Snap/snap/build_giac.sh" "$srcdir/giac-2.0.0" "$YUTOVO_DEPLOY"
+    GIAC_BUILD_JOBS=2 bash "$srcdir/yutovo-desktop/setup/Snap/snap/build_giac.sh" "$srcdir/giac-2.0.0" "$YUTOVO_DEPLOY"
     cd ..
     export LIBRARY_PATH=$YUTOVO_DEPLOY/lib
 
@@ -87,7 +92,7 @@ build() {
     cd yutovo-calculator
     mkdir -p build && cd build
     cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DCMAKE_INSTALL_PREFIX=$YUTOVO_DEPLOY ..
-    make -sj4 && make install
+    make -sj2 && make install
     cd ../..
 
     echo "Building rapidjson"
@@ -100,21 +105,21 @@ build() {
     cd yutovo-solver
     mkdir -p build && cd build
     cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DCMAKE_POLICY_DEFAULT_CMP0167=NEW -DCMAKE_PREFIX_PATH=$YUTOVO_DEPLOY/lib/cmake -DCMAKE_INSTALL_PREFIX=$YUTOVO_DEPLOY ..
-    make -sj4 && make install
+    make -sj2 && make install
     cd ../..
 
     echo "Building mathgl"
     cd mathgl-8.0.3
     mkdir -p build && cd build
     cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_LIBDIR=$YUTOVO_DEPLOY -Denable-openmp=False -Denable-png=False -Denable-opengl=False -DCMAKE_INSTALL_PREFIX=$YUTOVO_DEPLOY ..
-    make -sj4 && make install
+    make -sj2 && make install
     cd ../..
 
     echo "Building libharu"
     cd libharu
     mkdir -p build && cd build
     cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX=$YUTOVO_DEPLOY ..
-    make -sj4 && make install
+    make -sj2 && make install
     cd ../..
 
     mkdir -p $YUTOVO_DEPLOY/../third-party/stb_image
@@ -125,7 +130,7 @@ build() {
     cd yutovo-editor
     mkdir -p build && cd build
     cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DCMAKE_INSTALL_PREFIX=$YUTOVO_DEPLOY ..
-    make -sj4 && make install
+    make -sj2 && make install
     cd ../..
 
     echo "Building yutovo-library"
@@ -138,7 +143,7 @@ build() {
     cd yutovo-desktop
     mkdir -p build && cd build
     cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DCMAKE_INSTALL_PREFIX=$YUTOVO_DEPLOY ..
-    make -sj4 && make install
+    make -sj2 && make install
     cd ../..
 }
 
