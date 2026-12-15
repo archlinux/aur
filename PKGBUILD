@@ -2,7 +2,7 @@
 # Contributor: Zhanibek Adilbekov <zhanibek.adilbekov@pm.me>
 # shellcheck disable=SC2034,SC2154,SC2164
 pkgname=firefox-tridactyl-native
-pkgver=1.25.1
+pkgver=1.25.2
 _nativever=0.5.0
 pkgrel=1
 pkgdesc="Tridactyl native messaging host application for Firefox (native: $_nativever)"
