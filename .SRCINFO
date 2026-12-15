@@ -1,6 +1,6 @@
 pkgbase = animalinux
 	pkgdesc = Mascotas animadas para tu escritorio (Hyprland, KDE, GNOME…): reaccionan a tu PC, juegan y hasta te juegan un partido; con editor de píxeles y de animación
-	pkgver = 0.8.7.1
+	pkgver = 0.8.7.2
 	pkgrel = 1
 	url = https://github.com/Sergi122/AnimalinuxApp
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = animalinux
 	depends = ffmpeg
 	depends = mpv
 	depends = libwnck3
-	source = animalinux-0.8.7.1.tar.gz::https://github.com/Sergi122/AnimalinuxApp/archive/v0.8.7.1.tar.gz
-	sha256sums = 1bb1e8436ec7d378745deb88c42d20826b8f914fe7baa10e475f853b724eaa81
+	source = animalinux-0.8.7.2.tar.gz::https://github.com/Sergi122/AnimalinuxApp/archive/v0.8.7.2.tar.gz
+	sha256sums = 292bea6bb107e0b9e2396a5cf40c7167b850c5a872a51c281ce0e171ce766f01
 
 pkgname = animalinux
