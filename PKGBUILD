@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Maintainer: Kaz Walker <me@kazatron.com>
 pkgname=nexus-virt
-pkgver=0.34.1
+pkgver=0.34.2
 pkgrel=1
 pkgdesc='VM lifecycle daemon for containerd and Kata Containers, and a cluster job scheduler'
 arch=('x86_64' 'aarch64')
@@ -28,7 +28,7 @@ source_aarch64=("https://github.com/prometheus/node_exporter/releases/download/v
               "https://github.com/Work-Fort/Anvil/releases/download/v${_anvil_kernel_ver}/Image-${_anvil_kernel_ver}-aarch64.xz")
 noextract=("vmlinux-${_anvil_kernel_ver}-x86_64.xz"
            "Image-${_anvil_kernel_ver}-aarch64.xz")
-sha256sums=('98ed823471dde0bd2509015de100aa201b1701224d17ba0e2495a388a2ec8b17')
+sha256sums=('403f8007c1e073f09c72f34e7e4412bc4de1bf9b95c405cb7f8f29a1f8bcf096')
 sha256sums_x86_64=('c46e5b6f53948477ff3a19d97c58307394a29fe64a01905646f026ddc32cb65b'
                    '6f12bb335921fdc1334c288e52ad7cbf60c10ceabc6a0d0c8ad10f55d66eadef')
 sha256sums_aarch64=('de69ec8341c8068b7c8e4cfe3eb85065d24d984a3b33007f575d307d13eb89a6'
@@ -56,6 +56,7 @@ build() {
     go build -trimpath -ldflags "-s -w" -o nexus-btrfs ./cmd/nexus-btrfs/
     go build -trimpath -ldflags "-s -w" -o nexus-dns ./cmd/nexus-dns/
     go build -trimpath -ldflags "-s -w" -o nexus-nft ./cmd/nexus-nft/
+    go build -trimpath -ldflags "-s -w" -o nexus-vm-logger ./cmd/nexus-vm-logger/
 }
 
 package() {
@@ -67,6 +68,8 @@ package() {
     install -Dm750 nexus-btrfs "${pkgdir}/usr/bin/nexus-btrfs"
     install -Dm750 nexus-dns "${pkgdir}/usr/bin/nexus-dns"
     install -Dm750 nexus-nft "${pkgdir}/usr/bin/nexus-nft"
+    # run by the Kata shim, so it needs neither capabilities nor the nexus group
+    install -Dm755 nexus-vm-logger "${pkgdir}/usr/bin/nexus-vm-logger"
     install -Dm644 dist/nexus.service "${pkgdir}/usr/lib/systemd/user/nexus.service"
     sed -i 's|^ExecStart=%h/.local/bin/nexus |ExecStart=/usr/bin/nexus |' "${pkgdir}/usr/lib/systemd/user/nexus.service"
     grep -q '^ExecStart=/usr/bin/nexus daemon$' "${pkgdir}/usr/lib/systemd/user/nexus.service"
