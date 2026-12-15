@@ -2,7 +2,7 @@
 pkgname=quadrahq-bin 
 _pkgname=Quadra
 pkgver=0.54.0
-pkgrel=1
+pkgrel=2
 epoch=
 pkgdesc="Play macOS Roblox on Linux via Rosemary."
 arch=("x86_64")
@@ -37,10 +37,8 @@ package() {
 	cd "icons/hicolor" 
 
 	for size in 16x16 24x24 32x32 48x48 64x64 128x128 256x256 512x512; do
-        if [[ -f "icons/${size}/apps/org.quadrahq.$_pkgname.png" ]]; then
             install -Dm644 "icons/${size}/apps/org.quadrahq.$_pkgname.png" \
                 "$pkgdir/usr/share/icons/hicolor/${size}/apps/org.quadrahq.$_pkgname.png"
-        fi
-    done
+    	done
 
 }
