@@ -2,7 +2,7 @@
 
 _upname=FoundryTools-CLI
 pkgname=ftcli
-pkgver=3.4.2
+pkgver=3.4.3
 pkgrel=1
 pkgdesc='Foundry Tools command line font editor'
 arch=(any)
@@ -20,7 +20,7 @@ makedepends=(python-{build,installer,wheel}
              python-uv-build)
 _archive="$_upname-$pkgver"
 source=("$url/archive/v$pkgver/$_archive.tar.gz")
-sha256sums=('de27bb02eb8f36faa4ae1f249f33722aa65e4e42a31795785a6b791334a9605d')
+sha256sums=('3007ef6dd909c75cf237462e6e69e09cbb2221ee1d3dfa92b38e09b696b78394')
 
 build() {
 	cd "$_archive"
