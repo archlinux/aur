@@ -1,22 +1,22 @@
 # Maintainer: Peter Mattern <pmattern at arcor dot de>
 
 pkgname=thunderbird-extension-cardbook
-pkgver=121.4
-_commit=3cb09269e4759e5c7971cb1f49ac770b5866d5e5
+pkgver=121.6
+_commit=f41f8c7be838aa1b6c43a8eaf4432d2de79df333
 pkgrel=1
 pkgdesc='A new Thunderbird address book based on the CardDAV and vCard standards'
 arch=('any')
 url='https://gitlab.com/cardbook/cardbook'
 license=('MPL-2.0')
 depends=('thunderbird')
-conflicts=('thunderbird<128' 'thunderbird>=163')
+conflicts=('thunderbird<128' 'thunderbird>=165')
 source=("${url}/-/archive/${_commit}/${pkgname#thunderbird-extension-}-${pkgver}.tar.gz")
-sha256sums=('36a0a881b587e82ccb2ac25ec4000831c73b16a28cf0b5a7680843cb640df644')
+sha256sums=('92fbd30c8ab2ef897a60443ce86dfa56148a549a5b5e692fc78dc93a78dcda7d')
 
 build() {
     cd CardBook-${_commit}
     export _archivefilename=$(grep '"id"' manifest.json | awk -F \" '{print $4}')
-    bsdtar -caf "${srcdir}"/${_archivefilename}.zip chrome experiments _locales background.html background.js LICENSE manifest.json policy.md README.md VENDOR.md
+    bsdtar -caf "${srcdir}"/${_archivefilename}.zip chrome experiments _locales background.html background.js LICENSE manifest.json policy.md README.md
 }
 
 package() {
