@@ -1,0 +1,25 @@
+pkgbase = tabmail-voice-bin
+	pkgdesc = The agentic dictation for your desktop
+	pkgver = 0.6.6
+	pkgrel = 1
+	url = https://tabmail.ai/voice
+	arch = aarch64
+	arch = x86_64
+	license = MPL-2.0
+	depends = libpulse
+	provides = tabmail-voice=0.6.6
+	conflicts = tabmail-voice
+	source = LICENSE-0.6.6::https://raw.githubusercontent.com/TabMail/tabmail-voice/v0.6.6/LICENSE
+	source = tabmail-voice.js
+	source = tabmail-voice.sh
+	sha256sums = 3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = tabmail-voice-0.6.6-aarch64.deb::https://github.com/TabMail/tabmail-voice/releases/download/v0.6.6/TabMail-Voice-0.6.6-linux-arm64.deb
+	sha256sums_aarch64 = fd8e2e020de9623afc4822d67f310146060b16f3a1f2f866dd21b8e9255a572f
+	source_x86_64 = tabmail-voice-0.6.6-x86_64.deb::https://github.com/TabMail/tabmail-voice/releases/download/v0.6.6/TabMail-Voice-0.6.6-linux-x64.deb
+	sha256sums_x86_64 = 4d6906c3a5c88b70cbaa54f8e23b2ada1e1f16971e4525f4de70bc3daa26f89b
+
+pkgname = tabmail-voice-bin
+	depends = libpulse
+	depends = electron
