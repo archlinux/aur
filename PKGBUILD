@@ -4,8 +4,8 @@
 pkgname=firefox-tridactyl-native-bin
 pkgver=1.25.2
 _nativever=0.5.0
-pkgrel=1
-pkgdesc="Tridactyl native messaging host application for Firefox (native: $_nativever)"
+pkgrel=2
+pkgdesc="Native messaging host for the Tridactyl Firefox extension (native: $_nativever)"
 arch=('x86_64')
 url=https://github.com/tridactyl/tridactyl
 license=('BSD-2-Clause')
