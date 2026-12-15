@@ -1,6 +1,6 @@
 pkgbase = mint-translations
 	pkgdesc = Translation files for Linux Mint applications
-	pkgver = 2026.11.25
+	pkgver = 2026.12.14
 	pkgrel = 1
 	url = https://github.com/linuxmint/mint-translations
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = mint-translations
 	makedepends = git
 	makedepends = python
 	makedepends = python-rich
-	source = git+https://github.com/linuxmint/mint-translations.git#commit=1d2c9be12920b3787a06e9152316f8286f26c0fc
-	sha256sums = 5746f0f2bbfe196dd8b49c7a105464816af3d987c9360888e348d379c57fa718
+	source = git+https://github.com/linuxmint/mint-translations.git#commit=b0e7de92883e876e5fd322162a05839f627a9460
+	sha256sums = 6051907a598d58ab918e0a5bead33d4986619fd7e967b9162eb6318509fbc17b
 
 pkgname = mint-translations

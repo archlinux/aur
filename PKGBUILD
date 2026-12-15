@@ -1,8 +1,8 @@
 # Maintainer: Santiago Burgos <santiago.burgos1089@gmail.com>
 
 pkgname=mint-translations
-pkgver=2026.11.25
-_commit=1d2c9be12920b3787a06e9152316f8286f26c0fc
+pkgver=2026.12.14
+_commit=b0e7de92883e876e5fd322162a05839f627a9460
 pkgrel=1
 pkgdesc="Translation files for Linux Mint applications"
 arch=('x86_64')
@@ -14,7 +14,7 @@ makedepends=(
     'python-rich'
 )
 source=("git+${url}.git#commit=${_commit}")
-sha256sums=('5746f0f2bbfe196dd8b49c7a105464816af3d987c9360888e348d379c57fa718')
+sha256sums=('6051907a598d58ab918e0a5bead33d4986619fd7e967b9162eb6318509fbc17b')
 
 build() {
   cd "$srcdir/${pkgname}"
