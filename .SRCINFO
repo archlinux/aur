@@ -1,6 +1,6 @@
 pkgbase = doltlite-bin
 	pkgdesc = SQLite fork with Git-style version control (prebuilt)
-	pkgver = 0.51.19
+	pkgver = 0.51.20
 	pkgrel = 1
 	url = https://github.com/dolthub/doltlite
 	arch = x86_64
@@ -9,17 +9,17 @@ pkgbase = doltlite-bin
 	makedepends = patchelf
 	depends = glibc
 	depends = zlib
-	provides = doltlite=0.51.19
+	provides = doltlite=0.51.20
 	conflicts = doltlite
-	source = doltlite-0.51.19-LICENSE.md::https://raw.githubusercontent.com/dolthub/doltlite/v0.51.19/LICENSE.md
+	source = doltlite-0.51.20-LICENSE.md::https://raw.githubusercontent.com/dolthub/doltlite/v0.51.20/LICENSE.md
 	sha256sums = 29665b418abe9d65f3bdd723ca27336a998477566e9426d436530ede0e65efcf
-	source_x86_64 = https://github.com/dolthub/doltlite/releases/download/v0.51.19/doltlite-tools-linux-x64-0.51.19.zip
-	source_x86_64 = https://github.com/dolthub/doltlite/releases/download/v0.51.19/doltlite-lib-linux-x64-0.51.19.zip
-	sha256sums_x86_64 = 7d85e5e799f10939cfb1687e6b9d0989bdba0b8fef67e097aea8178d2ab5cb18
-	sha256sums_x86_64 = 155ef3b3bc55f49e4e208ff89fc308be2788b3355742113db64d7c176bb85a5e
-	source_aarch64 = https://github.com/dolthub/doltlite/releases/download/v0.51.19/doltlite-tools-linux-arm64-0.51.19.zip
-	source_aarch64 = https://github.com/dolthub/doltlite/releases/download/v0.51.19/doltlite-lib-linux-arm64-0.51.19.zip
-	sha256sums_aarch64 = 6b77009686ae925df94382ac9f3b8aad0523a324b0706f970e904694c3cd2163
-	sha256sums_aarch64 = 12dcf02f59497a5cde87850560abaf67a0eab59217e2296199a8f47e47bf8973
+	source_x86_64 = https://github.com/dolthub/doltlite/releases/download/v0.51.20/doltlite-tools-linux-x64-0.51.20.zip
+	source_x86_64 = https://github.com/dolthub/doltlite/releases/download/v0.51.20/doltlite-lib-linux-x64-0.51.20.zip
+	sha256sums_x86_64 = 163606e0969b284ae49d855dcf88257e6c197bf42eea0002db2c8dc4410b4397
+	sha256sums_x86_64 = 2304826ed93276f5e2e149f5f92a262a21c53e943f0c565e3bfa147edf89a44a
+	source_aarch64 = https://github.com/dolthub/doltlite/releases/download/v0.51.20/doltlite-tools-linux-arm64-0.51.20.zip
+	source_aarch64 = https://github.com/dolthub/doltlite/releases/download/v0.51.20/doltlite-lib-linux-arm64-0.51.20.zip
+	sha256sums_aarch64 = 12ffe8df23fe6e09b9faf3fe993c0a8edcfb554a91b68f02e88b7edeec96cab4
+	sha256sums_aarch64 = 02f08713a333dde128e90deb7f96f0037f2af3c68abe374e9614a8e6f6388b25
 
 pkgname = doltlite-bin
