@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=mieru-bin
-pkgver=3.40.0
+pkgver=3.41.0
 pkgrel=1
 pkgdesc="Secure proxy client (SOCKS5, HTTP, HTTPS) of the Mieru proxy system"
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ source_x86_64=("${_deb_x86_64}::https://github.com/enfein/mieru/releases/downloa
 source_aarch64=("${_deb_aarch64}::https://github.com/enfein/mieru/releases/download/v${pkgver}/${_deb_aarch64}")
 noextract=("${_deb_x86_64}" "${_deb_aarch64}")
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('c45bfaa30178bd98130ff5480e48065b6bc35cc6da4d3ce4d3db488501062af1')
-sha256sums_aarch64=('f6316c6fb513d500907a96dc0cf26ed4261df2a7468c9d53f050dcdd1faf7d1e')
+sha256sums_x86_64=('1f6cbdd79422afbf525215c69a93c368a9452622bbcf1abf92b52496677658f5')
+sha256sums_aarch64=('01bfd8464cdddc45240f05a14f4d621b7788019b405e486de884e740cc10e5cd')
 
 package() {
   local deb_var="_deb_${CARCH}"
