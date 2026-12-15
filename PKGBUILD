@@ -4,8 +4,8 @@
 # URL: https://github.com/wergosam/Pachul
 
 pkgname=pachul
-pkgver=2.3.3
-pkgrel=4
+pkgver=2.3.6
+pkgrel=2
 pkgdesc="A modern, graphical Pacman/AUR front end for Arch Linux built with GTK4 and libadwaita"
 arch=('any')
 url="https://github.com/wergosam/Pachul"
@@ -29,7 +29,7 @@ source=(
     "io.github.wergosam.pachul-tray.desktop"
     "pachuli.py"
 )
-sha256sums=('8a98420356126a16d5dfe712f66643ab9cf442d5d0e0554e6e5df7f653b0816b'
+sha256sums=('ce71cf87fbfc2916017182d9a5bb3be0d37e7335ae5358e81cfef57c4a3216b5'
             '355adac78b4a3e16647e50ef819858b36de0831c47d6f874e4a08a7f1bb83da2'
             'eb148625bfb4ad11b897e2c2e80722ebac0d4f34d94e8bda0f95a1169e88b194'
             '1bd4afa8c20d8005e6d01a008c4c67104ee183520204aa055519c091c7222433')
