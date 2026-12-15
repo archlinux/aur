@@ -1,11 +1,11 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 pkgname=axion-stream-bin
-pkgver=2.8.1
+pkgver=2.9.0
 pkgrel=1
 pkgdesc="Axion Stream, the Proton Stream build that also signs in to self-hosted Axion servers; not affiliated with Proton AG (binaries)"
 arch=('x86_64')
-url="https://github.com/narrrl/proton-stream"
-_repo="https://github.com/narrrl/proton-stream"
+url="https://github.com/narrrl/axion-stream"
+_repo="https://github.com/narrrl/axion-stream"
 license=('MIT')
 depends=('mpv' 'libsecret' 'webkit2gtk-4.1' 'gtk3' 'libsoup3' 'cairo' 'gdk-pixbuf2'
          'glib2' 'dbus' 'libglvnd' 'libxkbcommon' 'libx11' 'wayland'
@@ -21,7 +21,7 @@ _archive="axion-stream-$pkgver-x86_64-unknown-linux-gnu"
 # The release tarball holds the binaries, the Axion icon and the license. It
 # has no desktop entry, so package() writes one.
 source=("$_archive.tar.gz::$_repo/releases/download/v$pkgver/$_archive.tar.gz")
-sha256sums=('3a8a104b27cd7f2eac92400f98437a08dc82a1d1913b370fbacf71bed3bbd26d')
+sha256sums=('5d808abff25ce854fbc31d56fddf1fce4bfb1d2173611f926cedab9fc9118c6d')
 
 package() {
   cd "$srcdir/$_archive"
