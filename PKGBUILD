@@ -2,7 +2,7 @@
 
 _pkgname=helixnotes
 pkgname=${_pkgname}-bin
-pkgver=1.3.8
+pkgver=1.3.9
 pkgrel=1
 pkgdesc='A local, open-source Markdown note-taking app. No cloud, no account, no telemetry. (deb version)'
 arch=('x86_64')
@@ -25,7 +25,7 @@ conflicts=("${_pkgname}" "helixnotes-appimage-bin")
 options=(!debug)
 
 source=("${_pkgname}-${pkgver}-x86_64.deb::https://download.helixnotes.com/releases/v${pkgver}/HelixNotes_${pkgver}_amd64.deb")
-sha256sums=('834a55240b6aac52ffd9f36737ceff289678d74b67f91bd999dce57b786915a2')
+sha256sums=('bdbf6b562300f8aff092d2d0a42ce97000ccf9e2dc11935175c50ef17c6e8691')
 
 package() {
 
