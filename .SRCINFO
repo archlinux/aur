@@ -1,6 +1,6 @@
 pkgbase = pawbar
 	pkgdesc = Status bar made of kitty windows
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/nekorg/pawbar
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = pawbar
 	optdepends = pipewire-pulse: volume module (or pulseaudio)
 	optdepends = xdg-desktop-portal: idleinhibitor module
 	optdepends = libnotify: startup warnings as notifications
-	source = git+https://github.com/nekorg/pawbar.git#tag=v0.1.1?signed
+	source = git+https://github.com/nekorg/pawbar.git#tag=v0.1.2?signed
 	source = git+https://github.com/nekorg/pawxis.git
 	validpgpkeys = E67627614BDDA9C01076F211F558B2A2512E1295
 	sha256sums = SKIP
