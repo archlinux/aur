@@ -1,0 +1,12 @@
+# Package
+/gendex
+/src
+/pkg
+*.sign
+*.xz
+*.gz
+*.zst
+
+# IDEs
+/.idea
+/.vscode
