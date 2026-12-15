@@ -16,34 +16,34 @@ source=("${pkgname}::git+https://github.com/lem-project/lem.git#tag=nightly-late
 sha256sums=('SKIP')
 
 pkgver() {
-  cd "${pkgname}"
-  git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+	cd "${pkgname}"
+	git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {
-  cd "${pkgname}"
-  sed -i 's|^(sb-ext:save-lisp-and-die|(setf cffi:*foreign-library-directories* (list #p"/usr/lib/lem/"))\n\n(sb-ext:save-lisp-and-die|' scripts/build-*.lisp
-  grep -Fq '(setf cffi:*foreign-library-directories* (list #p"/usr/lib/lem/"))' scripts/build-*.lisp || return 1
-  make sdl3
-  ts_wrapper=$(find -L .qlot -path '*/tree-sitter-cl-*/c-wrapper/ts-wrapper.c' -print -quit)
-  cc -shared -fPIC -o libts-wrapper.so "$ts_wrapper" -ltree-sitter
+	cd "${pkgname}"
+	sed -i 's|^(sb-ext:save-lisp-and-die|(setf cffi:*foreign-library-directories* (list #p"/usr/lib/lem/"))\n\n(sb-ext:save-lisp-and-die|' scripts/build-*.lisp
+	grep -Fq '(setf cffi:*foreign-library-directories* (list #p"/usr/lib/lem/"))' scripts/build-*.lisp || return 1
+	make sdl3
+	ts_wrapper=$(find -L .qlot -path '*/tree-sitter-cl-*/c-wrapper/ts-wrapper.c' -print -quit)
+	cc -shared -fPIC -o libts-wrapper.so "$ts_wrapper" -ltree-sitter
 }
 
 package() {
-  cd "${pkgname}"
-  install -Dm644 LICENCE -t "$pkgdir/usr/share/licenses/$pkgname/"
-  install -Dm755 lem "${pkgdir}/usr/bin/lem"
-  install -Dm755 extensions/terminal/lib/linux/x64/terminal.so \
-    "${pkgdir}/usr/lib/lem/terminal.so"
-  async_lib=$(find -L .qlot -path '*/async-process-*/static/x86_64/Linux/libasyncprocess.so' -print -quit)
-  install -Dm755 "$async_lib" "${pkgdir}/usr/lib/lem/libasyncprocess.so"
-  install -Dm755 libts-wrapper.so "${pkgdir}/usr/lib/lem/libts-wrapper.so"
-  install -Dm644 scripts/install/lem-sdl3.desktop \
-    "${pkgdir}/usr/share/applications/lem-sdl3-nightly.desktop"
-  sed -i 's|/usr/local/bin/lem|/usr/bin/lem|' \
-    "${pkgdir}/usr/share/applications/lem-sdl3-nightly.desktop"
-  install -Dm644 scripts/install/lem.svg \
-    "${pkgdir}/usr/share/icons/hicolor/scalable/apps/lem.svg"
+	cd "${pkgname}"
+	install -Dm644 LICENCE -t "$pkgdir/usr/share/licenses/$pkgname/"
+	install -Dm755 lem "${pkgdir}/usr/bin/lem"
+	install -Dm755 extensions/terminal/lib/linux/x64/terminal.so \
+		"${pkgdir}/usr/lib/lem/terminal.so"
+	async_lib=$(find -L .qlot -path '*/async-process-*/static/x86_64/Linux/libasyncprocess.so' -print -quit)
+	install -Dm755 "$async_lib" "${pkgdir}/usr/lib/lem/libasyncprocess.so"
+	install -Dm755 libts-wrapper.so "${pkgdir}/usr/lib/lem/libts-wrapper.so"
+	install -Dm644 scripts/install/lem-sdl3.desktop \
+		"${pkgdir}/usr/share/applications/lem-sdl3-nightly.desktop"
+	sed -i 's|/usr/local/bin/lem|/usr/bin/lem|' \
+		"${pkgdir}/usr/share/applications/lem-sdl3-nightly.desktop"
+	install -Dm644 scripts/install/lem.svg \
+		"${pkgdir}/usr/share/icons/hicolor/scalable/apps/lem.svg"
 }
 
 # vim:set ts=2 sw=2 et:
