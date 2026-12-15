@@ -1,7 +1,7 @@
 # Maintainer: Damon Blais <damon.blais@gmail.com>
 
 pkgname=engined
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="Local model door: one OpenAI-shaped endpoint that owns every inference container on the box"
 arch=('any')
@@ -21,7 +21,7 @@ optdepends=(
 install=engined.install
 # The release workflow builds this tarball once; nothing is built here.
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('6f6ad9e10bf27dac84252e4eeb1a961860a403f7aa7a0da065ddf1be68a2d7f8')
+sha256sums=('9155c21a34cd819f34898ba2225b935a9ba648abb86c46ac2b9545d34b927c44')
 
 package() {
   cd "$pkgname-$pkgver"
