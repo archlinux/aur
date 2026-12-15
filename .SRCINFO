@@ -1,6 +1,6 @@
 pkgbase = runebender-git
 	pkgdesc = A font editor written in Rust
-	pkgver = 0.0.0.r307.g07d182a
+	pkgver = 0.0.0.r313.gddbfe66
 	pkgrel = 1
 	url = https://github.com/linebender/runebender
 	arch = x86_64

@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=runebender-git
-pkgver=0.0.0.r307.g07d182a
+pkgver=0.0.0.r313.gddbfe66
 pkgrel=1
 pkgdesc='A font editor written in Rust'
 arch=(x86_64)
