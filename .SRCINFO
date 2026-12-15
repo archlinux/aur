@@ -1,7 +1,7 @@
 pkgbase = xterminal-bin
-	pkgdesc = Not only powerful SSH tools, but also local consoles, and more coming soon.(Prebuilt version.Use system-wide electron)不仅是强大的SSH工具,更提供本地控制台,以及更多即将推出的开发相关功能.
+	pkgdesc = Not only powerful SSH tools, but also local consoles, and more coming soon.不仅是强大的SSH工具,更提供本地控制台,以及更多即将推出的开发相关功能.
 	pkgver = 5.12.18
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.xterminal.cn/
 	arch = aarch64
 	arch = x86_64
