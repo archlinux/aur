@@ -1,7 +1,7 @@
 pkgbase = iv-cli
 	pkgdesc = A command-line image viewer using terminal graphics (Sixel, iTerm, Kitty)
-	pkgver = 0.24.3
-	pkgrel = 2
+	pkgver = 0.24.4
+	pkgrel = 1
 	url = https://github.com/xo/iv
 	arch = x86_64
 	arch = aarch64
@@ -11,7 +11,7 @@ pkgbase = iv-cli
 	depends = glibc
 	depends = libgcc
 	optdepends = ffmpeg: play a video, and draw the waveform of an audio file
-	source = iv-cli-0.24.3.tar.gz::https://github.com/xo/iv/archive/v0.24.3.tar.gz
-	sha256sums = b1c7220cb35476ae7648fc50ea28ca6413f2f9ab386f12ad84524646e3be9568
+	source = iv-cli-0.24.4.tar.gz::https://github.com/xo/iv/archive/v0.24.4.tar.gz
+	sha256sums = 8b3bcac65740af5578e7a64b26800559189bc52c0550b5f740f2f4a496fb21e1
 
 pkgname = iv-cli
