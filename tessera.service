@@ -1,0 +1,45 @@
+[Unit]
+Description=Tessera tiling controller for Xfce (Xfwm4)
+Documentation=man:tessera(1)
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=DISPLAY
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+# The ExecStart line below is rewritten by `tessera service install` to the
+# absolute path of the running executable; keep its exact shape.
+Type=notify
+NotifyAccess=main
+ExecStart=/usr/bin/tessera --autostart
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=3
+TimeoutStartSec=30
+TimeoutStopSec=10
+WatchdogSec=30
+
+# Sandbox, limited to directives that work in a systemd *user* manager. Anything that
+# needs a mount namespace (ProtectSystem, ProtectHome, ProtectKernel*, ProtectClock,
+# ProtectControlGroups, ProtectHostname, ReadWritePaths, ...) implies PrivateUsers=yes
+# there, so root-owned /usr/lib/tessera appears owned by uid 65534 and the plugin trust
+# check rightly refuses it. CapabilityBoundingSet fails the unit with 218/CAPABILITIES
+# for lack of CAP_SETPCAP; a user service holds no capabilities anyway. PrivateTmp would
+# also hide /tmp/.X11-unix and break the X11 connection.
+NoNewPrivileges=yes
+# The MCP socket lives in $XDG_RUNTIME_DIR/tessera/mcp.sock; systemd creates the directory.
+RuntimeDirectory=tessera
+RuntimeDirectoryMode=0700
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+# A syscall outside the set answers EPERM instead of killing the daemon with SIGSYS.
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=graphical-session.target
