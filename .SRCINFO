@@ -1,0 +1,26 @@
+pkgbase = libretro-rpcs3-git
+	pkgdesc = PlayStation 3 emulator core for RetroArch
+	pkgver = 0.0.44.r21812.gb18b357e5
+	pkgrel = 1
+	url = https://github.com/WizzardSK/rpcs3-libretro
+	arch = x86_64
+	arch = aarch64
+	groups = libretro
+	license = GPL-2.0-only
+	makedepends = clang
+	makedepends = cmake
+	makedepends = git
+	makedepends = glew
+	makedepends = libglvnd
+	makedepends = llvm
+	makedepends = ninja
+	depends = curl
+	depends = glibc
+	depends = libretro-core-info
+	depends = llvm-libs
+	provides = libretro-rpcs3
+	conflicts = libretro-rpcs3
+	source = git+https://github.com/WizzardSK/rpcs3-libretro.git#branch=libretro
+	sha256sums = SKIP
+
+pkgname = libretro-rpcs3-git
