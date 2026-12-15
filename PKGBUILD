@@ -1,16 +1,17 @@
 # Maintainer: Benevant Mathew <benevantmathewv@gmail.com>
 
 pkgname=dircomply
-pkgver=1.3.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="Compare the files between two project folders."
 arch=('any')
 url="https://pypi.org/project/dircomply/"
 license=('MIT')
 depends=('python' 'tk')
+optdepends=('zenity: native file and folder dialogs')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("https://files.pythonhosted.org/packages/source/${pkgname:0:1}/${pkgname}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('86acf9b7943feadd6b80e5c3da4479573338ad9bc7c6c1d7ccbd807ec258b206')
+sha256sums=('20c9e60b4a507b860f7fd4165071ce7721b0ff31b306509f7aecbda3d2fa55d3')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"
