@@ -1,0 +1,30 @@
+pkgbase = python-pywidevine
+	pkgdesc = Python implementation of Google's Widevine DRM CDM (Content Decryption Module)
+	pkgver = 1.8.0
+	pkgrel = 1
+	url = https://github.com/devine-dl/pywidevine
+	arch = any
+	license = GPL-3.0-only
+	makedepends = git
+	makedepends = python-poetry
+	makedepends = python-hatchling
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-aiohttp
+	depends = python-construct
+	depends = python-protobuf
+	depends = python-pymp4
+	depends = python-pycryptodome
+	depends = python-click
+	depends = python-requests
+	depends = python-unidecode
+	depends = python-yaml
+	provides = python-pywidevine
+	conflicts = python-pywidevine
+	source = pywidevine::git+https://github.com/devine-dl/pywidevine.git#tag=v1.8.0
+	sha256sums = fabd682ec240ddf9cec99ac9f6ad413df5dc525dd0a95983a20ca2103be09b1e
+
+pkgname = python-pywidevine
