@@ -1,0 +1,31 @@
+_envfile=/etc/gagnastjori/env
+
+post_install() {
+  if [ ! -e "$_envfile" ]; then
+    (
+      umask 077
+      printf 'GAGNASTJORI_MASTER_KEY=%s\n# GAGNASTJORI_SECRETS=new,old\n# GAGNASTJORI_ANTHROPIC_API_KEY=\n' \
+        "$(head -c 48 /dev/urandom | base64 -w0)" > "$_envfile"
+    )
+    echo ">>> Generated a master key in $_envfile."
+    echo ">>> BACK IT UP: without it the stored server passwords cannot be decrypted."
+  fi
+
+  cat <<'EOF'
+>>> Create the first (administrator) account:
+>>>   sudo gagnastjori user add admin
+>>> Start the service (hypnotoad on http://127.0.0.1:8080):
+>>>   sudo systemctl enable --now gagnastjori
+>>> Settings: /etc/gagnastjori/gagnastjori.yml (secure_cookies: 1 behind a TLS
+>>> proxy; nginx example in /usr/share/doc/gagnastjori/README.md).
+EOF
+}
+
+post_upgrade() {
+  echo ">>> Reload the service for a zero-downtime switch to the new version:"
+  echo ">>>   sudo systemctl reload gagnastjori"
+}
+
+post_remove() {
+  echo ">>> $_envfile (master key) and /var/lib/gagnastjori were kept."
+}

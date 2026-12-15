@@ -1,0 +1,38 @@
+pkgbase = gagnastjori
+	pkgdesc = Web-based PostgreSQL administration, built with Perl and Mojolicious
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/vvovgonik/Gagnastjori
+	install = gagnastjori.install
+	arch = any
+	license = AGPL-3.0-or-later
+	depends = perl>=5.40
+	depends = perl-mojolicious>=9.34
+	depends = perl-mojo-pg>=4.27
+	depends = perl-dbd-pg>=3.16
+	depends = perl-mojo-sqlite>=3.009
+	depends = perl-cryptx>=0.080
+	depends = perl-yaml-libyaml>=0.88
+	depends = perl-crypt-argon2>=0.019
+	depends = perl-term-readkey>=2.38
+	depends = perl-locale-po>=0.27
+	depends = perl-io-tty>=1.12
+	depends = perl-list-moreutils
+	depends = util-linux
+	depends = sqlite
+	optdepends = postgresql-libs: psql for the browser terminal
+	optdepends = bubblewrap: sandbox of the browser terminal (required unless sandbox: none)
+	optdepends = nginx: TLS-terminating reverse proxy
+	backup = etc/gagnastjori/gagnastjori.yml
+	source = gagnastjori-1.0.0.tar.gz::https://github.com/vvovgonik/Gagnastjori/archive/refs/tags/v1.0.0.tar.gz
+	source = gagnastjori.service
+	source = gagnastjori.sysusers
+	source = gagnastjori.tmpfiles
+	source = gagnastjori.sh
+	sha256sums = 4b525aba4c2ab4d61afe099cace400878c7154a7eb14c545ca46ff85386d0fb9
+	sha256sums = c3da1c554a5622523b914020b28ea7601df5da72976760c4d4c7536bb6a65ec2
+	sha256sums = 00a760113f4188c7f684463525d448d23a580b95538f5bc3e4547407ed0f7bf3
+	sha256sums = 3308492ee26035d1c77ae25f22b070932901f78ba3e8aeffc9e99917b4290321
+	sha256sums = 7f3b4938ad2f691cafe7da85fd4c461c10a1106c53f06a1a32a0bac31d6b01fb
+
+pkgname = gagnastjori

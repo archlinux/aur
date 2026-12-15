@@ -1,0 +1,49 @@
+[Unit]
+Description=Gagnastjori PostgreSQL administration
+Documentation=https://github.com/vvovgonik/Gagnastjori
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# hypnotoad daemonizes; listen address, workers and pid_file come from the
+# hypnotoad section of /etc/gagnastjori/gagnastjori.yml
+Type=forking
+User=gagnastjori
+Group=gagnastjori
+WorkingDirectory=/var/lib/gagnastjori
+# GAGNASTJORI_MASTER_KEY (generated on installation), optional
+# GAGNASTJORI_SECRETS and GAGNASTJORI_ANTHROPIC_API_KEY
+EnvironmentFile=/etc/gagnastjori/env
+Environment=MOJO_CONFIG=/etc/gagnastjori/gagnastjori.yml
+RuntimeDirectory=gagnastjori
+StateDirectory=gagnastjori
+StateDirectoryMode=0750
+# Keep in sync with hypnotoad.pid_file
+PIDFile=/run/gagnastjori/hypnotoad.pid
+ExecStart=/usr/bin/vendor_perl/hypnotoad /usr/share/gagnastjori/bin/gagnastjori
+# Zero-downtime replacement of the workers, e.g. after a package update
+ExecReload=/usr/bin/vendor_perl/hypnotoad /usr/share/gagnastjori/bin/gagnastjori
+# hypnotoad's manager stops its workers itself on SIGTERM
+KillMode=process
+Restart=on-failure
+RestartSec=5s
+
+# Hardening: only the state directory is writable. Options that mask parts
+# of /proc (ProtectKernelTunables, ProtectKernelLogs, ProtectProc, ...) are
+# left out on purpose: the bubblewrap sandbox of the psql terminal mounts a
+# fresh /proc, which the kernel refuses below a masked one. PrivateTmp
+# removes passfiles a killed worker leaves behind.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/gagnastjori
+ProtectKernelModules=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
