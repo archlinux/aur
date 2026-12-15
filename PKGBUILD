@@ -2,8 +2,8 @@
 
 pkgname=rassumfrassum
 pkgver=0.3.5
-pkgrel=2
-pkgdesc="LSP/JSONRPC multiplexer for connecting one LSP client to multiple servers"
+pkgrel=3
+pkgdesc="LSP/JSON-RPC multiplexer for connecting one LSP client to multiple servers"
 arch=('any')
 url="https://github.com/joaotavora/rassumfrassum"
 license=('GPL-3.0-or-later')
