@@ -37,7 +37,7 @@ package() {
 	cd "icons/hicolor" 
 
 	for size in 16x16 24x24 32x32 48x48 64x64 128x128 256x256 512x512; do
-            install -Dm644 "icons/${size}/apps/org.quadrahq.$_pkgname.png" \
+            install -Dm644 "${size}/apps/org.quadrahq.$_pkgname.png" \
                 "$pkgdir/usr/share/icons/hicolor/${size}/apps/org.quadrahq.$_pkgname.png"
     	done
 
