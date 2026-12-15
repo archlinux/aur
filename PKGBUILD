@@ -13,13 +13,13 @@ source=("${pkgname}-${pkgver}::git+https://github.com/joaotavora/rassumfrassum.g
 sha256sums=('245be3632b6175eda1dec95beae215f837e2b560d024db30be4d78b11a593cdf')
 
 build() {
-  cd "${pkgname}-${pkgver}"
-  python -m build --wheel --no-isolation
+	cd "${pkgname}-${pkgver}"
+	python -m build --wheel --no-isolation
 }
 
 package() {
-  cd "${pkgname}-${pkgver}"
-  python -m installer --destdir="$pkgdir" dist/*.whl
+	cd "${pkgname}-${pkgver}"
+	python -m installer --destdir="$pkgdir" dist/*.whl
 }
 
 # vim:set ts=2 sw=2 et:
