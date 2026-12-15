@@ -1,7 +1,7 @@
 # Maintainer: w
 
 pkgname=spokenly
-pkgver=1.5.7
+pkgver=1.5.18
 pkgrel=1
 pkgdesc='Fast voice dictation for your desktop'
 arch=('x86_64')
@@ -31,7 +31,7 @@ source=(
   "Spokenly_${pkgver}_amd64.deb::https://cdn.spokenly.app/releases/linux/Spokenly_${pkgver}_amd64.deb"
   'LICENSE'
 )
-sha256sums=('add0e1e064282e249253fce94789ecbe0a8935b7e2593ce2f3945f4ee3daffe5'
+sha256sums=('e11f7e43242481baacfb135d40c50a7a78673e795f672f01cf5d409012b27ee4'
             '36281e6dc02d369943554f1681ee1aae9d86429fc7a6e5b44b53f6c620b5dffe')
 
 package() {
