@@ -1,19 +1,16 @@
 pkgbase = dotnet-source-build-reference-packages
 	pkgdesc = Reference, targeting and text-only NuGet packages of .NET's source build (SBRP), e.g. NETStandard.Library
-	pkgver = 10.0.116
+	pkgver = 11.0.101
 	pkgrel = 1
 	url = https://github.com/dotnet/source-build-assets
 	arch = any
 	license = MIT
-	makedepends = dotnet-sdk-10.0
-	makedepends = dotnet-source-built-artifacts-10.0
-	source = source-build-assets-30f8e271a7360861ef3eea93b50fe566da729aaf.tar.gz::https://github.com/dotnet/source-build-assets/archive/30f8e271a7360861ef3eea93b50fe566da729aaf.tar.gz
-	sha512sums = d04b0f3f411553a2ea7d7daa70efcfccd15f65849470005047e22e566d96055db803c7c386536b99a7b28a4fddb5c9fe0a4b834fdb574599c1f8709c27e34fb6
-	b2sums = 52fae6849a3715ac403c8d845ed8da8999ac884230458349b5bbd335be82a53bbecd984d6688c73041e44c66ea72f02754c9c2108e64818f4133db388b8bb048
+	makedepends = dotnet-sdk-11.0
+	makedepends = dotnet-source-built-artifacts-11.0
+	provides = dotnet-source-build-reference-packages-11.0=11.0.101
+	conflicts = dotnet-source-build-reference-packages-11.0
+	source = source-build-assets-6831889551d4819e10bf3698d7d5e398a610575e.tar.gz::https://github.com/dotnet/source-build-assets/archive/6831889551d4819e10bf3698d7d5e398a610575e.tar.gz
+	sha512sums = 9a7c3743e2803f4874f5f5cf575ef58324f4830899db81908e6631467a7cd2244e6d644234a6223c07cde303fd2c17f8d386c90952c8db21d81b686d97d0eded
+	b2sums = 0faed5cbdac6f91a3b749e90688a061cc58c4aa9a86356665e9b6f4f29f4a7b2d3f161b023d692f7af1dc5fdb7bdadd592f2e9127a90a765041e942b4a218e96
 
 pkgname = dotnet-source-build-reference-packages
-	provides = dotnet-source-build-reference-packages-10.0=10.0.116
-	conflicts = dotnet-source-build-reference-packages-10.0
-
-pkgname = dotnet-source-build-reference-packages-10.0
-	pkgdesc = Reference, targeting and text-only NuGet packages of .NET's source build (SBRP), e.g. NETStandard.Library (.NET 10.0)

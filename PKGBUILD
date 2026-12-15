@@ -2,31 +2,33 @@
 # shellcheck disable=SC2034,SC2154
 # shellcheck shell=bash
 
-# For the current .NET of Arch Linux (dotnet-sdk) and, with the same contents, for its version
-# (dotnet-sdk-10.0), like Arch Linux's dotnet-core: dotnet-build-deps and dotnet-build-deps-10.0 depend
-# on one each. The unversioned package moves on with the next .NET, the versioned one then gets a
-# PKGBUILD of its own.
-_dotnetsdkver="10.0"
-pkgbase=dotnet-source-build-reference-packages
-pkgname=("$pkgbase" "$pkgbase-$_dotnetsdkver")
+# For the current .NET of Arch Linux (dotnet-sdk), like Arch Linux's dotnet-core: the package of
+# dotnet-build-deps, which stands in for the versioned one of its version (provides). It moves on with
+# the next .NET; the versioned package of an earlier one has a PKGBUILD of its own
+# (dotnet-source-build-reference-packages-10.0), like dotnet-core-10.0.
+_dotnetsdkver="11.0"
+pkgname=dotnet-source-build-reference-packages
 # The version of the source-built .NET SDK whose sources (the VMR) the commit is taken from
-pkgver=10.0.116
+pkgver=11.0.101
 pkgrel=1
 pkgdesc="Reference, targeting and text-only NuGet packages of .NET's source build (SBRP), e.g. NETStandard.Library"
 arch=(any)
 url='https://github.com/dotnet/source-build-assets'
 license=(MIT)
-# Arcade, the MSBuild SDKs and ILAsm come from the source-built .NET
+# Arcade, the MSBuild SDKs and ILAsm come from the source-built .NET $_dotnetsdkver, which Arch Linux's
+# current one provides
 makedepends=(
   "dotnet-sdk-$_dotnetsdkver"
   "dotnet-source-built-artifacts-$_dotnetsdkver"
 )
+provides=("$pkgname-$_dotnetsdkver=$pkgver")
+conflicts=("$pkgname-$_dotnetsdkver")
 # The commit of src/source-build-assets in the VMR (dotnet/dotnet, src/source-manifest.json) of the
 # tag v$pkgver. The repository was renamed from source-build-reference-packages.
-_commit="30f8e271a7360861ef3eea93b50fe566da729aaf"
+_commit="6831889551d4819e10bf3698d7d5e398a610575e"
 source=("source-build-assets-$_commit.tar.gz::$url/archive/$_commit.tar.gz")
-sha512sums=('d04b0f3f411553a2ea7d7daa70efcfccd15f65849470005047e22e566d96055db803c7c386536b99a7b28a4fddb5c9fe0a4b834fdb574599c1f8709c27e34fb6')
-b2sums=('52fae6849a3715ac403c8d845ed8da8999ac884230458349b5bbd335be82a53bbecd984d6688c73041e44c66ea72f02754c9c2108e64818f4133db388b8bb048')
+sha512sums=('9a7c3743e2803f4874f5f5cf575ef58324f4830899db81908e6631467a7cd2244e6d644234a6223c07cde303fd2c17f8d386c90952c8db21d81b686d97d0eded')
+b2sums=('0faed5cbdac6f91a3b749e90688a061cc58c4aa9a86356665e9b6f4f29f4a7b2d3f161b023d692f7af1dc5fdb7bdadd592f2e9127a90a765041e942b4a218e96')
 
 # The .NET SDK to build with: the one the installed selector names (dotnet-build-deps-10.0, or its
 # -bin variant), whose version is its SDK's (10.0.14.sdk114 for 10.0.114), rather than the newest one
@@ -92,7 +94,7 @@ prepare() {
   # Besides Arcade and the tools, some reference packages restore their dependencies from there, like
   # in the VMR (e.g. Newtonsoft.Json for NuGet.Packaging)
   mkdir -p nuget-local
-  bsdtar -xf /usr/share/dotnet/source-built-artifacts/Private.SourceBuilt.Artifacts.*.tar.gz -C nuget-local '*.nupkg'
+  bsdtar -xf /usr/share/dotnet/source-built-artifacts/Private.SourceBuilt.Artifacts."$_dotnetsdkver".*.tar.gz -C nuget-local '*.nupkg'
 
   cd "source-build-assets-$_commit" || exit
   # The installed SDK and the Arcade of the source-built .NET, instead of the versions upstream pins
@@ -116,11 +118,16 @@ build() {
   # Only from the source-built artifacts, nothing is downloaded. ILAsm builds the targeting packs, in
   # the version and for the RID of the source-built .NET, ILDAsm in the same version (upstream pins the
   # .NET it was released with, which may be older than the one in the repositories).
+  # - Without package validation, which compares each package with Microsoft's original from its feeds
+  #   (the baseline, the same ID and version); the VMR's build leaves it out as well (DotNetBuildFromVMR)
+  # - The repository information, which Arcade takes from git otherwise and requires for packages
+  # upstream: workaround dotnet/source-build-assets#1871
   _nuget_config
   local _ilasmver
   _ilasmver=$(find "$srcdir/nuget-local" -name "runtime.$_rid.Microsoft.NETCore.ILAsm.*.nupkg" -printf '%f\n' |
     sed -E "s/^runtime\.$_rid\.Microsoft\.NETCore\.ILAsm\.(.*)\.nupkg$/\1/")
-  ./build.sh --ci --configuration Release \
+  ./build.sh --ci --configuration Release -p:EnablePackageValidation=false \
+    -p:RepositoryType=git -p:RepositoryUrl="$url" -p:RepositoryCommit="$_commit" \
     -p:MicrosoftNetCoreIlasmPackageRuntimeId="$_rid" \
     -p:MicrosoftNETCoreILAsmVersion="$_ilasmver" \
     -p:MicrosoftNETCoreILDAsmVersion="$_ilasmver"
@@ -176,27 +183,14 @@ _check_prebuilt() {
   return "$_found"
 }
 
-# Installs the files of the package $1
-_package() {
+package() {
   local _src="$srcdir/source-build-assets-$_commit"
   # In a feed of their own: some reference packages have their reference assemblies in lib/ (e.g.
   # System.Collections.Immutable), which must not end up in applications, so consumers map only the
   # packages they compile against to this feed
   install -Dm644 "$_src"/artifacts/packages/Release/{ReferenceOnly,Shipping}/*.nupkg \
     -t "$pkgdir/usr/share/nuget/dotnet-$_dotnetsdkver/reference-packages/"
-  install -Dm644 "$_src/LICENSE.txt" -t "$pkgdir/usr/share/licenses/$1/"
+  install -Dm644 "$_src/LICENSE.txt" -t "$pkgdir/usr/share/licenses/$pkgname/"
 
   _check_prebuilt "$srcdir/nuget"
-}
-
-# The current .NET's, which stands in for the versioned package while it has the same version
-package_dotnet-source-build-reference-packages() {
-  provides=("$pkgbase-$_dotnetsdkver=$pkgver")
-  conflicts=("$pkgbase-$_dotnetsdkver")
-  _package "${FUNCNAME[0]#package_}"
-}
-
-package_dotnet-source-build-reference-packages-10.0() {
-  pkgdesc+=" (.NET $_dotnetsdkver)"
-  _package "${FUNCNAME[0]#package_}"
 }
