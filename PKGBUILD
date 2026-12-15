@@ -2,13 +2,13 @@
 
 pkgname=freedv-gui
 pkgver=2.4.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Digital Voice for Radio Amateurs"
 arch=('x86_64' 'aarch64')
 license=('LGPL-2.1-or-later')
 url="https://freedv.org/"
 depends=('libpulse' 'hamlib' 'wxwidgets-gtk3' 'speex' 'libao' 'libsamplerate' 'gsm' 'libsndfile' 'libebur128')
-makedepends=('cmake' 'patchelf' 'wget')
+makedepends=('cmake' 'patchelf' 'wget' 'git')
 source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/drowe67/$pkgname/archive/refs/tags/v$pkgver.tar.gz"
 )

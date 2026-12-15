@@ -1,7 +1,7 @@
 pkgbase = freedv-gui
 	pkgdesc = Digital Voice for Radio Amateurs
 	pkgver = 2.4.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://freedv.org/
 	arch = x86_64
 	arch = aarch64
@@ -9,6 +9,7 @@ pkgbase = freedv-gui
 	makedepends = cmake
 	makedepends = patchelf
 	makedepends = wget
+	makedepends = git
 	depends = libpulse
 	depends = hamlib
 	depends = wxwidgets-gtk3
