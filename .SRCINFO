@@ -1,0 +1,18 @@
+pkgbase = day-git
+	pkgdesc = Zsh & Bash compatible zero-dependency smart daily/weekly schedule manager
+	pkgver = 0.1.0.r1.g0000000
+	pkgrel = 1
+	url = https://github.com/gkhanC/day
+	arch = any
+	license = MIT
+	makedepends = git
+	depends = awk
+	optdepends = zsh: Zsh completion and RPROMPT integration
+	optdepends = bash: Bash completion
+	optdepends = git: Automatic schedule sync
+	provides = day
+	conflicts = day
+	source = day::git+https://github.com/gkhanC/day.git
+	sha256sums = SKIP
+
+pkgname = day-git
