@@ -1,6 +1,6 @@
 pkgbase = ivar
 	pkgdesc = Multi-repo worktrees for coding agents: one feature across repos, on one branch, one PR per repo
-	pkgver = 0.24.0
+	pkgver = 0.25.0
 	pkgrel = 1
 	url = https://github.com/mnzsss/ivar
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = ivar
 	conflicts = ivar-bin
 	options = !lto
 	options = !debug
-	source = ivar-0.24.0.tar.gz::https://github.com/mnzsss/ivar/archive/refs/tags/v0.24.0.tar.gz
-	sha256sums = bf80d0740c398f56a000200943dec3602dab596b08cb718f3c5751b75d739245
+	source = ivar-0.25.0.tar.gz::https://github.com/mnzsss/ivar/archive/refs/tags/v0.25.0.tar.gz
+	sha256sums = 3a1e42200bc07e8d1b7e60259c1cb8587e2be33369f93c1d2cf334be7b69ef4c
 
 pkgname = ivar
