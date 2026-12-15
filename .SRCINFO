@@ -1,6 +1,6 @@
 pkgbase = quackshell-bin
 	pkgdesc = A status bar inspired by ashell
-	pkgver = 0.1.0
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/SimoneFelici/quackshell
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = quackshell-bin
 	optdepends = pipewire-pulse: audio module
 	provides = quackshell
 	conflicts = quackshell-git
-	source = https://github.com/SimoneFelici/quackshell/releases/download/v0.1.0/quackshell-0.1.0-x86_64.tar.xz
-	source = LICENSE::https://raw.githubusercontent.com/SimoneFelici/quackshell/v0.1.0/LICENSE
-	sha256sums = 4863a5abb400aa877fcb04641bb437444b70955d0897778633a8365a6885081c
+	source = https://github.com/SimoneFelici/quackshell/releases/download/v0.1.3/quackshell-0.1.3-x86_64.tar.xz
+	source = LICENSE::https://raw.githubusercontent.com/SimoneFelici/quackshell/v0.1.3/LICENSE
+	sha256sums = c5588b126a68dfc926ffe905a50243e5295f31e1c4c2453ff0d565860e9b4884
 	sha256sums = 9885da9160b87bf2913771e6cd36c53c50170b778202109e7abe0beb5965a0fc
 
 pkgname = quackshell-bin
