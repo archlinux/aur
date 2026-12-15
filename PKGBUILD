@@ -2,8 +2,8 @@
 
 pkgname=tclint
 pkgver=0.9.0
-pkgrel=3
-pkgdesc="A collection of Tcl CLI tools: linter, formatter, language server"
+pkgrel=4
+pkgdesc="Tcl linter, formatter and language server"
 arch=('any')
 url="https://github.com/nmoroze/tclint"
 license=('MIT')
