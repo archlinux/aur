@@ -3,10 +3,9 @@
 # shellcheck shell=bash
 
 # The .NET packages build against the packages of one .NET build, never a mix: they makedepend on
-# dotnet-build-deps-11.0, which this package (Microsoft's build) provides. Arch Linux has no .NET 11
-# yet, so there's no source-built variant of it (dotnet-build-deps-11.0) either: the packages of .NET
-# itself come from nuget.org, Microsoft's build that matches the SDK. It's for packages that build
-# with .NET 11 before Arch Linux has it, like powershell-preview. It ships nothing.
+# dotnet-build-deps-11.0, which this package (Microsoft's build) provides, and dotnet-build-deps, the
+# source-built one of Arch Linux's current .NET, while that is 11.0. With this one, the packages of
+# .NET itself come from nuget.org, Microsoft's build that matches the SDK. It ships nothing.
 _dotnetver=11.0
 pkgname=dotnet-build-deps-$_dotnetver-bin
 # The version of Microsoft's .NET SDK (dotnet-sdk-bin): the runtime version and the SDK's feature band
@@ -25,7 +24,8 @@ provides=(
   "dotnet-build-deps-$_dotnetver=$pkgver"
   "dotnet-build-deps-bin=$pkgver"
 )
-# The source-built packages of .NET $_dotnetver, once Arch Linux has it (see dotnet-build-deps-10.0-bin)
+# The source-built packages of .NET $_dotnetver; by their versioned names, which the unversioned ones of
+# the current .NET provide while it is $_dotnetver (dotnet-build-deps too)
 conflicts=(
   "dotnet-build-deps-$_dotnetver"
   "dotnet-source-build-reference-packages-$_dotnetver"
