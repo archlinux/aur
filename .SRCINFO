@@ -1,6 +1,6 @@
 pkgbase = safe-c-bin
 	pkgdesc = C and C++ with compile-time memory safety checks (safecc, safec++), prebuilt binary
-	pkgver = 0.5.14
+	pkgver = 0.5.20
 	pkgrel = 1
 	url = https://safe-c-project.github.io
 	arch = x86_64
@@ -11,17 +11,17 @@ pkgbase = safe-c-bin
 	depends = zlib
 	depends = zstd
 	depends = linux-api-headers
-	provides = safe-c=0.5.14
+	provides = safe-c=0.5.20
 	conflicts = safe-c
 	options = !strip
 	options = !debug
 	options = !lto
 	options = staticlibs
-	source = LICENSE-0.5.14.TXT::https://raw.githubusercontent.com/safe-c-project/safe-c/safe-c-v0.5.14/LICENSE.TXT
+	source = LICENSE-0.5.20.TXT::https://raw.githubusercontent.com/safe-c-project/safe-c/safe-c-v0.5.20/LICENSE.TXT
 	sha256sums = 8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee
-	source_x86_64 = safe-c-bin-0.5.14-x86_64.tar.gz::https://github.com/safe-c-project/safe-c/releases/download/safe-c-v0.5.14/safe-c-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 4316563378b886b3d79b9c1221a2b65a5d696c4036fae5ef8c66e410e600fd28
-	source_aarch64 = safe-c-bin-0.5.14-aarch64.tar.gz::https://github.com/safe-c-project/safe-c/releases/download/safe-c-v0.5.14/safe-c-linux-arm64.tar.gz
-	sha256sums_aarch64 = e8fdb6da415630f279d2a291490c078756cafcc70fe78bff4e3bcd7af5dcfe42
+	source_x86_64 = safe-c-bin-0.5.20-x86_64.tar.gz::https://github.com/safe-c-project/safe-c/releases/download/safe-c-v0.5.20/safe-c-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 4d81db0efe5eb53e96461cf90753115d43a83d10e2b4f232ec66844ce73cc1eb
+	source_aarch64 = safe-c-bin-0.5.20-aarch64.tar.gz::https://github.com/safe-c-project/safe-c/releases/download/safe-c-v0.5.20/safe-c-linux-arm64.tar.gz
+	sha256sums_aarch64 = 19e242982f026758f296ab0d4294b27949e9d63212f5b761191e0a03dcc42922
 
 pkgname = safe-c-bin
