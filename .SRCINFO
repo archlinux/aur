@@ -1,6 +1,6 @@
 pkgbase = exilecompass-bin
 	pkgdesc = Path of Exile 2 game overlay (campaign guide, stash regex, build tracker)
-	pkgver = 1.7.10
+	pkgver = 1.7.11
 	pkgrel = 1
 	url = https://github.com/juddisjudd/exilecompass
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = exilecompass-bin
 	conflicts = exilecompass
 	options = !strip
 	options = !debug
-	source = ExileCompass_1.7.10_amd64.deb::https://github.com/juddisjudd/exilecompass/releases/download/v1.7.10/ExileCompass_1.7.10_amd64.deb
-	sha256sums = 56f8ebef1a7e140a7d2aea2f2f46ea39b23d983c91b1a6d0d9b1d7ea450ee05d
+	source = ExileCompass_1.7.11_amd64.deb::https://github.com/juddisjudd/exilecompass/releases/download/v1.7.11/ExileCompass_1.7.11_amd64.deb
+	sha256sums = e0aa40611afedb7b4f3f8da792a1c6a1f1884f9d6690d28a00c6d7d27046f457
 
 pkgname = exilecompass-bin
