@@ -1,7 +1,7 @@
 pkgbase = ttf-ioskeley-mono-nerd
 	pkgdesc = An open programming typeface built on Iosevka. Compact, geometric, and tuned for editors and terminals.
 	pkgver = 2.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/ahatem/IoskeleyMono
 	arch = any
 	license = OFL-1.1
