@@ -9,7 +9,7 @@ license=('MIT' 'LicenseRef-Public-Domain')
 depends=('bash' 'fortune-mod' 'gawk' 'grep' 'sed')
 makedepends=('fortune-mod')
 source=("https://gitlab.com/bodhi.zazen/zen-koan/-/raw/main/${pkgname}-${pkgver}.tar.xz")
-sha256sums=('e9e907194fd4c57402df92526888a2eaaea95285f91173d6d915daaa31d20bde')
+sha256sums=('f703807e3e5f6629e6debd97fb4855e4379c12c3ecd62cbcb440769404f94e19')
 
 build() {
     cd "${srcdir}/${pkgname}-${pkgver}"
