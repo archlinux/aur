@@ -1,0 +1,54 @@
+Description: do not strip binary, enable hardening
+Author: Christian T. Steigies <cts@debian.org>
+Last-Update: 2026-04-12
+
+Origin: Debian, hp2xx 3.4.4-14
+Adapted for Arch: Use makepkg compiler and linker flags in place of dpkg-buildflags.
+
+diff --git a/sources/Makefile b/sources/Makefile
+index eff5ad2..0f93ecc 100644
+--- a/sources/Makefile
++++ b/sources/Makefile
+@@ -31,7 +31,6 @@ CHMOD    = chmod
+ CP       = cp
+ MKINFO   = makeinfo
+ RMCMD    = rm -f
+-STRIP    = strip
+ 
+ # Installation sites (GNU conventions):
+ #
+@@ -46,14 +45,15 @@ infodir  = $(prefix)/info
+ # For non-gcc compilers, simply set CFLAGS = -O (to start with)
+ #
+ CC       = gcc
+-CFLAGS	=  -O2 -g -I/usr/X11R6/include $(DEFINES) $(EX_DEFS) -Wall -pedantic -Wuninitialized -Wunused -Wreturn-type -Wmissing-prototypes -Wstrict-prototypes  
++CFLAGS   ?= -O2 -g
++CFLAGS   += -trigraphs -Wall -pedantic -Wuninitialized -Wunused -Wreturn-type -Wmissing-prototypes -Wstrict-prototypes
+ LINT	= splint
+ LINTFLAGS = -weak -initallelements +posixlib -I/usr/X11R6/include $(DEFINES) $(EX_DEFS)
+ 
+ #CFLAGS   = +O1 -Aa -D_HPUX_SOURCE -DSYSV -I/usr/include/X11R5 -I/usr/include/X11R4 $(DEFINES) $(EX_DEFS)
+ 
+ LFLAGS   = -L/usr/X11R6/lib            # only sometimes needed; see below for examples
+-CPPFLAGS = -I.            # only sometimes needed; see below for examples
++CPPFLAGS += -I. -I/usr/X11R6/include $(DEFINES) $(EX_DEFS)
+ BINDCMD  =                # only needed for EMX and DJGPP DOS extenders
+ 
+ 
+@@ -243,7 +243,7 @@ OBJS	= clip.o fillpoly.o\
+ PROGRAM	= hp2xx
+ 
+ $(PROGRAM): $(OBJS)
+-	$(CC) $(LFLAGS) $(OBJS) $(ALL_LIBS) $(EX_LIBS) -o $(PROGRAM)
++	$(CC) $(CFLAGS) $(LDFLAGS) $(LFLAGS) $(OBJS) $(ALL_LIBS) $(EX_LIBS) -o $(PROGRAM)
+ 	$(BINDCMD)
+ 
+ default:
+@@ -330,7 +330,6 @@ TAGS:
+ install:	install-bin install-info install-man
+ 
+ install-bin:	$(PROGRAM)
+-		-$(STRIP) $(PROGRAM)
+ 		-$(CP) $(PROGRAM) $(bindir)
+ 		-$(CHMOD) 755 $(bindir)/$(PROGRAM)
+ 

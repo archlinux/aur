@@ -1,0 +1,58 @@
+Description: fix for bugs foud with AFL
+Author: Christian T. Steigies <cts@debian.org>
+Last-Update: 2018-12-04
+
+Origin: Debian, hp2xx 3.4.4-14
+Adapted for Arch: Reserve space for the numeric terminator and validate inputs before narrowing or allocating.
+
+diff --git a/sources/hpgl.c b/sources/hpgl.c
+index c0815d2..135571f 100644
+--- a/sources/hpgl.c
++++ b/sources/hpgl.c
+@@ -1317,8 +1317,9 @@ int read_float(float *pnum, FILE * hd)
+ 	/* Number found: Get it */
+ 	ptr = numbuf;
+ 	for (*ptr++ = c, c = getc(hd);
+-	     ((c >= '0') && (c <= '9')) || (c == '.'); c = getc(hd))
+-		*ptr++ = c;	/* Read number          */
++	     ((c >= '0') && (c <= '9')) || c == '.' || c == '\n'; c = getc(hd))
++		if (c != '\n' && ptr < numbuf + sizeof(numbuf) - 1)
++			*ptr++ = c;
+ 	*ptr = '\0';
+ 	if (c != EOF)
+ 		ungetc(c, hd);
+diff --git a/sources/lindef.c b/sources/lindef.c
+index e6ce484..fcb9be4 100644
+--- a/sources/lindef.c
++++ b/sources/lindef.c
+@@ -90,9 +90,13 @@ void set_line_style_by_UL(FILE * hd)
+ 	if (read_float(&tmp, hd)) {
+ 		set_line_style_defaults();	/* reset to defaults */
+ 		return;
+-	} else {
+-		index = (int) tmp;
+ 	}
++	if (!(tmp > LT_MIN - 1 && tmp < LT_MAX + 1)) {
++		if (!silent_mode)
++			fprintf(stderr, "UL command for invalid linetype %g ignored\n", tmp);
++		return;
++	}
++	index = (int) tmp;
+ 
+ 	pos_index = index - LT_MIN;
+ 	neg_index = (index * -1) - LT_MIN;
+diff --git a/sources/picbuf.c b/sources/picbuf.c
+index 2c9eb7b..17a421a 100644
+--- a/sources/picbuf.c
++++ b/sources/picbuf.c
+@@ -335,6 +335,10 @@ PicBuf *allocate_PicBuf(const GEN_PAR * pg, int n_rows, int n_cols)
+ 	int nr, not_allocated;
+ #define	GIVE_BACK 8
+ 
++	if (n_rows <= 0 || n_cols <= 0) {
++		Eprintf("Invalid image dimensions: %d x %d\n", n_rows, n_cols);
++		return NULL;
++	}
+ 	if ((pb = (PicBuf *) malloc(sizeof(*pb))) == NULL) {
+ 		Eprintf("Cannot malloc() PicBuf structure\n");
+ 		return NULL;

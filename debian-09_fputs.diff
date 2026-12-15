@@ -1,0 +1,52 @@
+Description: fix "format not a string literal and no format arguments" error
+Author: Christian T. Steigies <cts@debian.org>
+Last-Update: 2026-04-12
+Index: hp2xx/sources/to_vec.c
+===================================================================
+--- hp2xx.orig/sources/to_vec.c
++++ hp2xx/sources/to_vec.c
+@@ -402,7 +402,7 @@ int to_mftex(const GEN_PAR * pg, const O
+ 			pensize = pt.width[pen_no];
+ 			if (pensize != 0.) {
+ 				if (chars_out) {	/* Finish up old polygon */
+-					fprintf(md, poly_end);
++					fprintf(md, "%s", poly_end);
+ 					chars_out = 0;
+ 				}
+ 				switch (mode) {
+@@ -462,7 +462,7 @@ int to_mftex(const GEN_PAR * pg, const O
+ 			    || mode == 7)
+ 				break;
+ 			if (chars_out)	/* Finish up old polygon */
+-				fprintf(md, poly_end);
++				fprintf(md, "%s", poly_end);
+ 			if (mode == 8)
+ 				pt1.y = po->ymax - pt1.y;
+ 
+@@ -630,7 +630,7 @@ int to_mftex(const GEN_PAR * pg, const O
+ 		case PLOT_AT:
+ 			HPGL_Pt_from_tmpfile(&pt1);
+ 			if (chars_out) {	/* Finish up old polygon */
+-				fprintf(md, poly_end);
++				fprintf(md, "%s", poly_end);
+ 				chars_out = 0;
+ 			}
+ 			if (pensize == 0)
+@@ -680,7 +680,7 @@ int to_mftex(const GEN_PAR * pg, const O
+ 
+ 
+ 	if (chars_out) {	/* Finish up old polygon */
+-		fprintf(md, poly_end);
++		fprintf(md, "%s", poly_end);
+ 		chars_out = 0;
+ 	}
+ #ifdef ATARI
+@@ -688,7 +688,7 @@ int to_mftex(const GEN_PAR * pg, const O
+ 		fprintf(csfile, exit_cmd);
+ 	else
+ #endif
+-		fprintf(md, exit_cmd);	/* Add file trailer     */
++		fprintf(md, "%s", exit_cmd);	/* Add file trailer     */
+ 
+ 
+       MF_exit:

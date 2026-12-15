@@ -1,0 +1,53 @@
+Description: fix segfault
+Author: Christian T. Steigies <cts@debian.org>
+Last-Update: 2018-12-04
+
+Origin: Debian, hp2xx 3.4.4-14
+Adapted for Arch: Allocate writable storage for the default stdin output name before copying it.
+
+diff --git a/sources/hp2xx.c b/sources/hp2xx.c
+index 7af261c..e2ca7d7 100644
+--- a/sources/hp2xx.c
++++ b/sources/hp2xx.c
+@@ -540,19 +540,20 @@ void autoset_outfile_name(const char *mode, const char *in_name,
+ {
+ 	int len, i;
+ 
+-	if (**outfile == '-')	/* If output explicitly to stdout:          */
+-		return;		/*    then nothing's to do here                 */
+-
+-	if (isascii(**outfile) && strlen(*outfile) > 0) {	/* If this looks like an output file name:     */
+-		return;		/*    Just accept it! Add validity check later? */
+-	}
++	if (**outfile != '\0')
++		return;
+ 	if (*in_name == '-')	/* If input from stdin                              */
+ 		len = 0;
+ 	else
+ 		len = (int) strlen(in_name);
+ 
+-	if (len == 0) {		/* If input from stdin:                           *//*    then supply a default file name           */
+-		*outfile = "hp2xx.out";
++	if ((*outfile = realloc(*outfile, len ? len + 2 + strlen(mode) : 128)) == NULL) {
++		Eprintf("Error: No mem for output file name!\n");
++		PError("autoset_outfile_name");
++		exit(ERROR);
++	}
++	if (len == 0) {		/* Default output name for stdin, with room for page suffixes. */
++		strcpy(*outfile, "hp2xx.out");
+ 		return;
+ 	}
+ 
+@@ -566,12 +567,6 @@ void autoset_outfile_name(const char *mode, const char *in_name,
+  ** If not, the following fopen() in main() will fail
+  ** and no harm will be done by an incorrect output file name.
+  **/
+-/*  if ((*outfile = malloc(len+2+strlen(mode))) == NULL)*/
+-	if ((*outfile = realloc(*outfile, len + 2 + strlen(mode))) == NULL) {
+-		Eprintf("Error: No mem for output file name!\n");
+-		PError("autoset_outfile_name");
+-		exit(ERROR);
+-	}
+ 	strcpy(*outfile, in_name);
+ 
+ 	if (strcmp(mode, "pre") == 0)

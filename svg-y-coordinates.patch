@@ -31,7 +31,7 @@ their existing Y origin and scale.
 @@ -463,8 +465,6 @@
  				break;
  			if (chars_out)	/* Finish up old polygon */
- 				fprintf(md, poly_end);
+ 				fprintf(md, "%s", poly_end);
 -			if (mode == 8)
 -				pt1.y = po->ymax - pt1.y;
  

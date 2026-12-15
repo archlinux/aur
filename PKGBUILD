@@ -2,21 +2,39 @@
 
 pkgname=hp2xx
 pkgver=3.4.4
-pkgrel=6
+pkgrel=7
 pkgdesc="Convert vector-oriented graphics data from HP-GL plotter language into a variety of popular graphics formats."
 arch=('i686' 'x86_64')
 depends=('libpng' 'libtiff' 'libjpeg-turbo' 'libx11')
 url="http://www.gnu.org/software/$pkgname/"
 license=('GPL')
-source=("https://ftp.gnu.org/gnu/$pkgname/$pkgname-$pkgver.tar.gz" libpng.patch svg-y-coordinates.patch)
+_patches=(debian-01_manpage.diff
+          debian-02_makefile.diff
+          debian-03_segfault.diff
+          debian-05_hpgl.c.diff
+          debian-06_afl.diff
+          debian-07_libpng.diff
+          debian-08_typo.diff
+          debian-09_fputs.diff
+          svg-y-coordinates.patch)
+source=("https://ftp.gnu.org/gnu/$pkgname/$pkgname-$pkgver.tar.gz" "${_patches[@]}")
 md5sums=('18808580d24b7caf2c4c7045c093329f'
-         '22d577c7f10ada9370e06cf095af9ae9'
-         '93bbcf8c7a15cb691c387c3a38e90d0d')
+         'bea45e6be7efc2c82f15403f5fa93aef'
+         'b0be6722ac778fb7c02ec8e2be3bdc70'
+         '40bd9e15b08db3257eeedd85d9563359'
+         '95f8d39125522afd430cc68963fd3dd8'
+         'f24fb1865734ea006a861be22647e377'
+         '557bd9fac44d865c8ddd839aa58a9b00'
+         '38fac0089e6cea01a1c169d2ad2a06ad'
+         '1d2e443891f34ac6ecbdfdae270ef991'
+         '4a5c03e125fbf115cb34fc38c73e3294')
 
 prepare() {
-  cd $pkgname-$pkgver
-  patch -p1 < $srcdir/libpng.patch
-  patch -p1 < "$srcdir/svg-y-coordinates.patch"
+  cd "$pkgname-$pkgver"
+  local patchfile
+  for patchfile in "${_patches[@]}"; do
+    patch --batch --forward --fuzz=0 -p1 < "$srcdir/$patchfile"
+  done
   sed -i '95s+\@+ at +' doc/hp2xxinf.tex
 }
 

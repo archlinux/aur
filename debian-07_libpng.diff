@@ -1,6 +1,11 @@
-diff -Naur hp2xx-3.4.4.orig/sources/png.c hp2xx-3.4.4.new/sources/png.c
---- hp2xx-3.4.4.orig/sources/png.c	2014-06-26 17:30:18.661919903 +0200
-+++ hp2xx-3.4.4.new/sources/png.c	2014-06-26 17:32:10.554634712 +0200
+Description: Fix for libpng 1.6 new API
+Author: Tobias Frost <tobi@debian.org>
+Bug-Debian: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=809837
+Last-Update: 2016-01-18
+---
+This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+--- a/sources/png.c
++++ b/sources/png.c
 @@ -5,6 +5,7 @@
  #include <stdio.h>
  #include <stdlib.h>
