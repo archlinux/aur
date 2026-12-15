@@ -1,6 +1,6 @@
 # Maintainer: Akusen <akudesyn@gmail.com>
 pkgname=floema
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
 pkgdesc="Terminal emulator for Linux where every command is a living capsule, a Genoma app in Bioma's style"
 arch=('any')
@@ -12,7 +12,7 @@ depends=('genoma>=0.1.35' 'hicolor-icon-theme' 'fontconfig' 'ttf-jetbrains-mono'
 optdepends=('xdg-terminal-exec: Floema as the desktop'"'"'s terminal, switched in its settings'
             'libnotify: commands that end unseen, told')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ed1f92f7bd4a57d0d58a51a52d88c7d8989a087c23f804b3331389c648b99dca')
+sha256sums=('3e1e494b60d7e427793fb21586bea297a52d6a7294a04289d7d7fcd820ca1c36')
 
 package() {
   cd "Floema-$pkgver"
