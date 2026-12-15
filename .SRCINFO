@@ -1,0 +1,26 @@
+pkgbase = miclip-bin
+	pkgdesc = Xiaomi HyperConnect clipboard, history, and KDE Dolphin share menu integration
+	pkgver = 0.1.4
+	pkgrel = 1
+	url = https://github.com/xtccc/miclip
+	arch = x86_64
+	license = MIT
+	depends = gcc-libs
+	depends = glibc
+	depends = gtk4
+	depends = hicolor-icon-theme
+	depends = kcoreaddons
+	depends = libglvnd
+	depends = purpose
+	depends = qt6-base
+	optdepends = libsecret: store secrets in the system keyring
+	optdepends = dolphin: KDE Dolphin Share menu integration
+	optdepends = wl-clipboard: Wayland file clipboard support
+	provides = miclip
+	conflicts = miclip
+	options = !strip
+	options = !debug
+	source = https://github.com/xtccc/miclip/releases/download/v0.1.4/miclip-0.1.4-linux-amd64.tar.gz
+	sha256sums = 97af4ae4d97a4a23ba664db9ecbb32f45efa45516e68e1bf7424eb5435a04f8b
+
+pkgname = miclip-bin
