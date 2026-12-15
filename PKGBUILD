@@ -1,7 +1,7 @@
 pkgname='ttf-ioskeley-mono-nerd'
 pkgdesc="An open programming typeface built on Iosevka. Compact, geometric, and tuned for editors and terminals."
 pkgver=2.2.0
-pkgrel=1
+pkgrel=2
 arch=('any')
 _giturl="ahatem/IoskeleyMono"
 url="https://github.com/${_giturl}"
@@ -18,5 +18,5 @@ sha256sums=('6d216e793d3eb3e80c10f85f330d7a4d46317cfd5b0e4c4cd7021d1c108c160e'
 
 package() {
 	install -Dm644 -t "${pkgdir}/usr/share/fonts/TTF" {SemiCondensed,Normal}/*.ttf 
-	install -Dm644 -t "${pkgdir}/usr/share/licences/$pkgname" ${srcdir}/LICENSE
+	install -Dm644 -t "${pkgdir}/usr/share/licenses/$pkgname" ${srcdir}/LICENSE
 }
