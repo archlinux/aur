@@ -1,11 +1,11 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 pkgname=axion-gallery-bin
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="Axion Gallery, the Proton Gallery build that also signs in to self-hosted Axion servers; not affiliated with Proton AG (binaries)"
 arch=('x86_64')
-url="https://github.com/narrrl/proton-gallery"
-_repo="https://github.com/narrrl/proton-gallery"
+url="https://github.com/narrrl/axion-gallery"
+_repo="https://github.com/narrrl/axion-gallery"
 license=('MIT')
 depends=('dbus' 'polkit' 'fontconfig' 'libxkbcommon' 'libxkbcommon-x11'
          'libx11' 'libxcursor' 'libxi' 'libxrandr' 'wayland' 'libglvnd'
@@ -25,7 +25,7 @@ _archive="axion-gallery-$pkgver-x86_64-linux"
 # The release tarball holds the binary, the license and a short README. It has
 # no icon, so no desktop entry is installed: start it as `axion-gallery`.
 source=("$_archive.tar.gz::$_repo/releases/download/v$pkgver/$_archive.tar.gz")
-sha256sums=('dfd29ad27ed9b2fadd3805dc609bf7d733ac021b10c6726801f3c63aada6ae59')
+sha256sums=('95d70c29ffb63453e99954d5679ab279cd2e0f041f0998616e508dd16418a773')
 
 package() {
   cd "$srcdir/axion-gallery-$pkgver"
