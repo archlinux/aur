@@ -1,6 +1,6 @@
 # Maintainer: Andy <this.is.apb@gmail.com>
 pkgname=idrive-bin
-pkgver=3.15.0
+pkgver=3.17.3
 pkgrel=1
 pkgdesc="IDrive cloud backup for Linux - official interactive menu (idrive) and idevsutil engines"
 arch=('x86_64')
