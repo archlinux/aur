@@ -1,0 +1,21 @@
+pkgbase = opensky-bin
+	pkgdesc = Control your desktop by voice or text.
+	pkgver = 0.6.0
+	pkgrel = 1
+	url = https://saadkamal.github.io/opensky
+	arch = x86_64
+	license = MIT
+	makedepends = gendesk
+	makedepends = imagemagick
+	depends = electron45
+	provides = opensky=0.6.0
+	conflicts = opensky
+	options = !emptydirs
+	source = opensky-0.6.0.tar.gz::https://github.com/saadkamal/opensky/releases/download/v0.6.0/Opensky-0.6.0-linux-x64.tar.gz
+	source = opensky.js
+	source = opensky.sh
+	sha256sums = ecdf2d06660a7a69bc1ad801c9d63bf908eb166598f10677ff2b7e67785817d4
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+
+pkgname = opensky-bin
