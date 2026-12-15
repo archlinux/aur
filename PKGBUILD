@@ -14,9 +14,9 @@ _gitversion=v${pkgver}
 arch=('x86_64' 'aarch64')
 _barch=('linux-x86_64' 'linux-aarch64')
 
+url="https://microsandbox.dev"
 _ghurl="https://github.com/${_gitauthor}/${_gitname}"
 _ghurlraw="https://raw.githubusercontent.com/${_gitauthor}/${_gitname}/${_gitversion}"
-url=${_ghurl}
 
 license=('Apache-2.0')
 
