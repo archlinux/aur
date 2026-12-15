@@ -5,7 +5,7 @@ pkgbase = orchestra-bin
 	url = https://github.com/lcsmas/orchestra
 	arch = aarch64
 	arch = x86_64
-	license = GPL-3.0-or-later
+	license = Apache-2.0
 	makedepends = imagemagick
 	depends = python
 	provides = orchestra=0.5.433

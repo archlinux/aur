@@ -9,7 +9,7 @@ arch=(
 	'x86_64'
 )
 url="https://github.com/lcsmas/orchestra"
-license=('GPL-3.0-or-later')
+license=('Apache-2.0')
 provides=("${pkgname%-bin}=${pkgver}")
 conflicts=("${pkgname%-bin}")
 depends=(
