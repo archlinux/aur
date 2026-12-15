@@ -1,0 +1,110 @@
+diff -ruN a/src/nouveau/vulkan/nvk_image.c b/src/nouveau/vulkan/nvk_image.c
+diff --git a/src/nouveau/vulkan/nvk_image.c b/src/nouveau/vulkan/nvk_image.c
+index ae7e04f..a2d3385 100644
+--- a/src/nouveau/vulkan/nvk_image.c
++++ b/src/nouveau/vulkan/nvk_image.c
+@@ -1190,13 +1190,22 @@ nvk_image_init(struct nvk_device *dev,
+    }
+ 
+    if (image->zcull.nil.size_B > 0) {
++      uint64_t zcull_align_B = image->zcull.nil.align_B;
++
+       assert(image->vk.drm_format_mod == DRM_FORMAT_MOD_INVALID);
+-      plane_offset_B = align64(plane_offset_B, image->zcull.nil.align_B);
++
++      /* A compressed image maps its image data with a compressed PTE kind.
++       * The ZCULL storage must not inherit that kind, so start it on a
++       * compressed page boundary and give it a second generic mapping. */
++      if (image->can_compress && pdev->nvkmd->comp_page_shift)
++         zcull_align_B = MAX2(zcull_align_B,
++                              1ULL << pdev->nvkmd->comp_page_shift);
++
++      plane_offset_B = align64(plane_offset_B, zcull_align_B);
+       image->zcull.plane_offset_B = plane_offset_B;
+       plane_offset_B += image->zcull.nil.size_B;
+       image->image_size_B = plane_offset_B;
+-      image->image_align_B = MAX2(image->zcull.nil.align_B,
+-                                  image->image_align_B);
++      image->image_align_B = MAX2(zcull_align_B, image->image_align_B);
+    }
+ 
+    if (image->stencil_copy_temp.nil.size_B > 0) {
+@@ -1293,6 +1302,9 @@ nvk_image_finish(struct nvk_device *dev, struct nvk_image *image,
+                              image->vk.create_flags, pAllocator);
+    }
+ 
++   if (image->zcull.va != NULL)
++      nvkmd_va_free(image->zcull.va);
++
+    for (uint8_t plane = 0; plane < image->plane_count; plane++) {
+       assert(image->linear_tiled_shadows[plane].va == NULL);
+       if (image->linear_tiled_shadow_mem[plane] != NULL)
+@@ -1705,13 +1717,42 @@ nvk_image_plane_bind(struct nvk_device *dev,
+ }
+ 
+ static VkResult
+-nvk_image_zcull_bind(struct nvk_zcull_plane *zcull,
++nvk_image_zcull_bind(struct nvk_device *dev, struct nvk_image *image,
++                     struct nvk_zcull_plane *zcull,
+                      struct nvk_device_memory *mem,
+                      uint64_t offset_B)
+ {
+    offset_B += zcull->plane_offset_B;
+    assert(offset_B % zcull->nil.align_B == 0);
+-   zcull->addr = mem->mem->va->addr + offset_B;
++
++   const struct nvk_physical_device *pdev = nvk_device_physical(dev);
++   const uint32_t shift = pdev->nvkmd->comp_page_shift;
++
++   if (image->can_compress && shift) {
++      const uint64_t comp_page = 1ULL << shift;
++      const uint64_t va_size_B = align64(zcull->nil.size_B, comp_page);
++      VkResult result;
++
++      assert(offset_B % comp_page == 0);
++
++      result = nvkmd_dev_alloc_va(dev->nvkmd, &image->vk.base, 0, 0,
++                                  va_size_B, comp_page, 0, &zcull->va);
++      if (result != VK_SUCCESS)
++         return result;
++
++      result = nvkmd_va_bind_mem(zcull->va, &image->vk.base, 0, mem->mem,
++                                 offset_B, zcull->nil.size_B);
++      if (result != VK_SUCCESS) {
++         nvkmd_va_free(zcull->va);
++         zcull->va = NULL;
++         return result;
++      }
++
++      zcull->addr = zcull->va->addr;
++   } else {
++      zcull->addr = mem->mem->va->addr + offset_B;
++   }
++
+    return VK_SUCCESS;
+ }
+ 
+@@ -1766,7 +1807,7 @@ nvk_bind_image_memory(struct nvk_device *dev,
+    }
+ 
+    if (image->zcull.nil.size_B > 0) {
+-      result = nvk_image_zcull_bind(&image->zcull, mem, offset_B);
++      result = nvk_image_zcull_bind(dev, image, &image->zcull, mem, offset_B);
+       if (result != VK_SUCCESS)
+          return result;
+    }
+diff --git a/src/nouveau/vulkan/nvk_image.h b/src/nouveau/vulkan/nvk_image.h
+index b3330ac..d88966c 100644
+--- a/src/nouveau/vulkan/nvk_image.h
++++ b/src/nouveau/vulkan/nvk_image.h
+@@ -91,6 +91,10 @@ struct nvk_zcull_plane {
+    struct nil_zcull nil;
+    uint64_t addr;
+    uint64_t plane_offset_B;
++
++   /* Compressed images map the ZCULL storage through a second, generic
++    * (uncompressed) VA at the comp-page-aligned offset. */
++   struct nvkmd_va *va;
+ };
+ 
+ struct nvk_image {

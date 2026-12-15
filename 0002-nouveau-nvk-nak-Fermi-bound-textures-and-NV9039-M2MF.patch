@@ -33,7 +33,7 @@ Assisted-by: LLM
  12 files changed, 447 insertions(+), 44 deletions(-)
 
 diff --git a/src/nouveau/compiler/nak_nir_lower_tex.c b/src/nouveau/compiler/nak_nir_lower_tex.c
-index 524f88b8..992dac9d 100644
+index 524f88b..992dac9 100644
 --- a/src/nouveau/compiler/nak_nir_lower_tex.c
 +++ b/src/nouveau/compiler/nak_nir_lower_tex.c
 @@ -225,7 +225,9 @@ lower_tex(nir_builder *b, nir_tex_instr *tex, const struct nak_compiler *nak)
@@ -48,7 +48,7 @@ index 524f88b8..992dac9d 100644
        tex_h = NULL;
     }
 diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.c b/src/nouveau/vulkan/nvk_cmd_buffer.c
-index d40984b0..0a7afa79 100644
+index c095c8e..8338222 100644
 --- a/src/nouveau/vulkan/nvk_cmd_buffer.c
 +++ b/src/nouveau/vulkan/nvk_cmd_buffer.c
 @@ -153,9 +153,13 @@ nvk_cmd_buffer_queue_flags(struct nvk_cmd_buffer *cmd)
@@ -65,7 +65,7 @@ index d40984b0..0a7afa79 100644
     return nvk_queue_subchannels_from_engines(engines);
  }
  
-@@ -1585,3 +1589,68 @@ nvk_CmdPushDescriptorSetWithTemplate2KHR(
+@@ -1446,3 +1450,68 @@ nvk_CmdPushDescriptorSetWithTemplate2KHR(
                                              VK_SHADER_STAGE_COMPUTE_BIT,
                                         set, set + 1);
  }
@@ -135,10 +135,10 @@ index d40984b0..0a7afa79 100644
 +   }
 +}
 diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.h b/src/nouveau/vulkan/nvk_cmd_buffer.h
-index aa0c3a52..dd31224c 100644
+index 2261c84..333f8b0 100644
 --- a/src/nouveau/vulkan/nvk_cmd_buffer.h
 +++ b/src/nouveau/vulkan/nvk_cmd_buffer.h
-@@ -499,6 +499,12 @@ VkResult nvk_cmd_flush_cs_qmd(struct nvk_cmd_buffer *cmd,
+@@ -449,6 +449,12 @@ VkResult nvk_cmd_flush_cs_qmd(struct nvk_cmd_buffer *cmd,
  void nvk_cmd_flush_gfx_dynamic_state(struct nvk_cmd_buffer *cmd);
  void nvk_cmd_flush_gfx_shaders(struct nvk_cmd_buffer *cmd);
  void nvk_cmd_flush_gfx_cbufs(struct nvk_cmd_buffer *cmd);
@@ -149,10 +149,10 @@ index aa0c3a52..dd31224c 100644
 +                                   uint32_t bind_tsc_mthd,
 +                                   uint32_t bind_tic_mthd);
  
- void nvk_cmd_flush_image_heap(struct nvk_cmd_buffer *cmd,
-                               VkPipelineBindPoint bind_point);
+ void nvk_cmd_dispatch_shader(struct nvk_cmd_buffer *cmd,
+                              struct nvk_shader *shader,
 diff --git a/src/nouveau/vulkan/nvk_cmd_copy.c b/src/nouveau/vulkan/nvk_cmd_copy.c
-index 8c57b2a7..7eaa031d 100644
+index 8c57b2a..7eaa031 100644
 --- a/src/nouveau/vulkan/nvk_cmd_copy.c
 +++ b/src/nouveau/vulkan/nvk_cmd_copy.c
 @@ -16,7 +16,9 @@
@@ -302,7 +302,7 @@ index 8c57b2a7..7eaa031d 100644
     if (copy->remap.comp_size > 0) {
        struct nv_push *p = nvk_cmd_buffer_push(cmd, 2);
 diff --git a/src/nouveau/vulkan/nvk_cmd_dispatch.c b/src/nouveau/vulkan/nvk_cmd_dispatch.c
-index c9b20ceb..fc4fd84f 100644
+index beaa59c..a63abbb 100644
 --- a/src/nouveau/vulkan/nvk_cmd_dispatch.c
 +++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c
 @@ -43,7 +43,8 @@ nvk_push_dispatch_state_init(struct nvk_queue *queue, struct nv_push *p)
@@ -345,7 +345,7 @@ index c9b20ceb..fc4fd84f 100644
     }
  }
  
-@@ -153,6 +156,13 @@ nvk_flush_compute_state(struct nvk_cmd_buffer *cmd,
+@@ -151,6 +154,13 @@ nvk_flush_compute_state(struct nvk_cmd_buffer *cmd,
     nvk_descriptor_state_set_root_array(cmd, desc, cs.group_count,
                                         0, 3, global_size);
  
@@ -360,10 +360,10 @@ index c9b20ceb..fc4fd84f 100644
        nvk_cmd_buffer_flush_printf_buffer(cmd, desc);
  }
 diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw.c
-index d15412ae..125771a9 100644
+index 6046d36..9b8bf48 100644
 --- a/src/nouveau/vulkan/nvk_cmd_draw.c
 +++ b/src/nouveau/vulkan/nvk_cmd_draw.c
-@@ -4447,6 +4447,27 @@ nvk_cmd_flush_gfx_cbufs(struct nvk_cmd_buffer *cmd)
+@@ -4403,6 +4403,27 @@ nvk_cmd_flush_gfx_cbufs(struct nvk_cmd_buffer *cmd)
     }
  }
  
@@ -391,7 +391,7 @@ index d15412ae..125771a9 100644
  static void
  nvk_cmd_flush_gfx_state(struct nvk_cmd_buffer *cmd)
  {
-@@ -4456,6 +4477,7 @@ nvk_cmd_flush_gfx_state(struct nvk_cmd_buffer *cmd)
+@@ -4410,6 +4431,7 @@ nvk_cmd_flush_gfx_state(struct nvk_cmd_buffer *cmd)
     nvk_cmd_flush_gfx_dynamic_state(cmd);
     nvk_cmd_flush_gfx_shaders(cmd);
     nvk_cmd_flush_gfx_cbufs(cmd);
@@ -400,7 +400,7 @@ index d15412ae..125771a9 100644
     if (NAK_CAN_PRINTF)
        nvk_cmd_buffer_flush_printf_buffer(cmd, &cmd->state.gfx.descriptors);
 diff --git a/src/nouveau/vulkan/nvk_cmd_meta.c b/src/nouveau/vulkan/nvk_cmd_meta.c
-index 42d444cf..f533e75f 100644
+index 42d444c..f533e75 100644
 --- a/src/nouveau/vulkan/nvk_cmd_meta.c
 +++ b/src/nouveau/vulkan/nvk_cmd_meta.c
 @@ -14,6 +14,7 @@
@@ -424,7 +424,7 @@ index 42d444cf..f533e75f 100644
        return false;
     if (vk_format_is_compressed(img->vk.format))
 diff --git a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
-index 00b1f30f..a4acee8c 100644
+index 00b1f30..a4acee8 100644
 --- a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
 +++ b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
 @@ -12,6 +12,7 @@
@@ -548,7 +548,7 @@ index 00b1f30f..a4acee8c 100644
        .use_bindless_cbuf_2 = nvk_use_bindless_cbuf_2(&pdev->info),
        .use_edb_buffer_views = nvk_use_edb_buffer_views(pdev),
 diff --git a/src/nouveau/vulkan/nvk_queue.c b/src/nouveau/vulkan/nvk_queue.c
-index 8f4192fe..b8db5f57 100644
+index 20c9108..00b7bf5 100644
 --- a/src/nouveau/vulkan/nvk_queue.c
 +++ b/src/nouveau/vulkan/nvk_queue.c
 @@ -16,6 +16,7 @@
@@ -559,7 +559,7 @@ index 8f4192fe..b8db5f57 100644
  #include "nv_push_cla0c0.h"
  #include "cla1c0.h"
  #include "nv_push_clc3c0.h"
-@@ -254,7 +255,15 @@ nvk_queue_slm_state_update(struct nvk_queue *queue,
+@@ -222,7 +223,15 @@ nvk_queue_slm_state_update(struct nvk_queue *queue,
        const uint64_t slm_per_tpc = qss->bytes_per_tpc;
        assert(!(slm_per_tpc & 0x7fff));
  
@@ -576,7 +576,7 @@ index 8f4192fe..b8db5f57 100644
           P_MTHD(p, NVA0C0, SET_SHADER_LOCAL_MEMORY_A);
           P_NVA0C0_SET_SHADER_LOCAL_MEMORY_A(p, slm_addr >> 32);
           P_NVA0C0_SET_SHADER_LOCAL_MEMORY_B(p, slm_addr);
-@@ -508,7 +517,7 @@ nvk_queue_init_context_state(struct nvk_queue *queue)
+@@ -437,7 +446,7 @@ nvk_queue_init_context_state(struct nvk_queue *queue)
     if (pdev->info.cls_eng3d < KEPLER_A) {
        if (queue->engines & NVKMD_ENGINE_COPY) {
           __push_mthd(p, SUBC_NV90B5, 0x0000);
@@ -585,7 +585,7 @@ index 8f4192fe..b8db5f57 100644
        }
        if (queue->engines & NVKMD_ENGINE_2D) {
           __push_mthd(p, SUBC_NV902D, 0x0000);
-@@ -607,6 +616,9 @@ nvk_queue_create(struct nvk_device *dev,
+@@ -536,6 +545,9 @@ nvk_queue_create(struct nvk_device *dev,
     queue->engines =
        nvk_queue_engines_from_queue_flags(queue_family->queue_flags);
  
@@ -596,7 +596,7 @@ index 8f4192fe..b8db5f57 100644
        queue->engines |= NVKMD_ENGINE_VDEC;
  
 diff --git a/src/nouveau/vulkan/nvk_shader.c b/src/nouveau/vulkan/nvk_shader.c
-index 35356906..332f1cff 100644
+index 9319ad5..8fa4c21 100644
 --- a/src/nouveau/vulkan/nvk_shader.c
 +++ b/src/nouveau/vulkan/nvk_shader.c
 @@ -379,7 +379,8 @@ nvk_lower_nir(struct nvk_device *dev, nir_shader *nir,
@@ -618,7 +618,7 @@ index 35356906..332f1cff 100644
  
     if (nvk_use_bindless_cbuf(&pdev->info)) {
        /* On Turing+ where we have bindless cbufs, we use ACCESS_NON_UNIFORM to
-@@ -1131,7 +1132,8 @@ nvk_compile_shader(struct nvk_device *dev,
+@@ -1129,7 +1130,8 @@ nvk_compile_shader(struct nvk_device *dev,
                     const struct vk_graphics_pipeline_state *state,
                     const VkAllocationCallbacks* pAllocator,
                     struct vk_shader **shader_out,
@@ -628,7 +628,7 @@ index 35356906..332f1cff 100644
  {
     struct nvk_shader *shader;
     VkResult result;
-@@ -1149,11 +1151,12 @@ nvk_compile_shader(struct nvk_device *dev,
+@@ -1147,11 +1149,12 @@ nvk_compile_shader(struct nvk_device *dev,
     if (!nir->info.io_lowered) {
        nvk_lower_nir(dev, nir, info->flags, info->robustness,
                    info->set_layout_count, info->set_layouts,
@@ -642,7 +642,7 @@ index 35356906..332f1cff 100644
  
     struct nak_fs_key fs_key_tmp, *fs_key = NULL;
     if (nir->info.stage == MESA_SHADER_FRAGMENT) {
-@@ -1224,7 +1227,9 @@ nvk_compile_nir_shader(struct nvk_device *dev, nir_shader *nir,
+@@ -1222,7 +1225,9 @@ nvk_compile_nir_shader(struct nvk_device *dev, nir_shader *nir,
  
     struct vk_shader *shader = NULL;
     struct nvk_cbuf_map cbuf_map = {0};
@@ -653,7 +653,7 @@ index 35356906..332f1cff 100644
     if (result != VK_SUCCESS)
        return result;
  
-@@ -1280,6 +1285,8 @@ nvk_compile_shaders(struct vk_device *vk_dev,
+@@ -1278,6 +1283,8 @@ nvk_compile_shaders(struct vk_device *vk_dev,
     nir_shader *shaders[shader_count];
     struct nvk_cbuf_map cbuf_maps[shader_count];
     memset(cbuf_maps, 0, sizeof(cbuf_maps));
@@ -662,7 +662,7 @@ index 35356906..332f1cff 100644
  
     /* Lower shaders, notably lowering I/O. This is a prerequisite for
      * intershader optimization.
-@@ -1308,7 +1315,7 @@ nvk_compile_shaders(struct vk_device *vk_dev,
+@@ -1306,7 +1313,7 @@ nvk_compile_shaders(struct vk_device *vk_dev,
  
        nvk_lower_nir(dev, nir, info->flags, info->robustness,
                      info->set_layout_count, info->set_layouts,
@@ -671,7 +671,7 @@ index 35356906..332f1cff 100644
  
        if (nir->xfb_info) {
           /* Fold constant offset srcs for IO. */
-@@ -1325,7 +1332,8 @@ nvk_compile_shaders(struct vk_device *vk_dev,
+@@ -1323,7 +1330,8 @@ nvk_compile_shaders(struct vk_device *vk_dev,
  
     for (uint32_t i = 0; i < shader_count; i++) {
        VkResult result = nvk_compile_shader(dev, &infos[i], state,
@@ -681,7 +681,7 @@ index 35356906..332f1cff 100644
        if (result != VK_SUCCESS) {
           /* Clean up all the shaders before this point */
           for (uint32_t j = 0; j < i; j++)
-@@ -1376,6 +1384,9 @@ nvk_deserialize_shader(struct vk_device *vk_dev,
+@@ -1374,6 +1382,9 @@ nvk_deserialize_shader(struct vk_device *vk_dev,
     struct nvk_cbuf_map cbuf_map;
     blob_copy_bytes(blob, &cbuf_map, sizeof(cbuf_map));
  
@@ -691,7 +691,7 @@ index 35356906..332f1cff 100644
     bool sample_shading_enable;
     blob_copy_bytes(blob, &sample_shading_enable, sizeof(sample_shading_enable));
  
-@@ -1401,6 +1412,7 @@ nvk_deserialize_shader(struct vk_device *vk_dev,
+@@ -1399,6 +1410,7 @@ nvk_deserialize_shader(struct vk_device *vk_dev,
  
     shader->info = info;
     shader->cbuf_map = cbuf_map;
@@ -699,7 +699,7 @@ index 35356906..332f1cff 100644
     shader->sample_shading_enable = sample_shading_enable;
     shader->min_sample_shading = min_sample_shading;
     shader->code_size = code_size;
-@@ -1462,6 +1474,7 @@ nvk_shader_serialize(struct vk_device *vk_dev,
+@@ -1460,6 +1472,7 @@ nvk_shader_serialize(struct vk_device *vk_dev,
  
     blob_write_bytes(blob, &shader->info, sizeof(shader->info));
     blob_write_bytes(blob, &shader->cbuf_map, sizeof(shader->cbuf_map));
@@ -708,7 +708,7 @@ index 35356906..332f1cff 100644
                      sizeof(shader->sample_shading_enable));
     blob_write_bytes(blob, &shader->min_sample_shading,
 diff --git a/src/nouveau/vulkan/nvk_shader.h b/src/nouveau/vulkan/nvk_shader.h
-index 782a7885..217ff624 100644
+index 782a788..217ff62 100644
 --- a/src/nouveau/vulkan/nvk_shader.h
 +++ b/src/nouveau/vulkan/nvk_shader.h
 @@ -88,6 +88,26 @@ struct nvk_cbuf_map {
@@ -757,7 +757,7 @@ index 782a7885..217ff624 100644
  bool nvk_nir_lower_mesh_shader(nir_shader *nir, VkShaderCreateFlagsEXT shader_flags);
  bool nvk_nir_lower_task_shader(nir_shader *nir);
 diff --git a/src/nouveau/vulkan/nvk_upload_queue.c b/src/nouveau/vulkan/nvk_upload_queue.c
-index 2835e4ca..726a3b3f 100644
+index 2835e4c..726a3b3 100644
 --- a/src/nouveau/vulkan/nvk_upload_queue.c
 +++ b/src/nouveau/vulkan/nvk_upload_queue.c
 @@ -12,6 +12,7 @@
@@ -880,6 +880,3 @@ index 2835e4ca..726a3b3f 100644
  
        dst_addr += data_size;
        src += data_size;
--- 
-2.56.1
-

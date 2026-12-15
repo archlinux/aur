@@ -1,6 +1,8 @@
---- a/src/nouveau/compiler/nak/from_nir.rs	2026-11-18 17:56:09.000000000 +0200
-+++ b/src/nouveau/compiler/nak/from_nir.rs	2026-11-25 01:38:31.358712964 +0200
-@@ -2859,10 +2859,51 @@
+diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/from_nir.rs
+index e2da8a2..44ce312 100644
+--- a/src/nouveau/compiler/nak/from_nir.rs
++++ b/src/nouveau/compiler/nak/from_nir.rs
+@@ -2859,10 +2859,51 @@ impl<'a> ShaderFromNir<'a> {
                  });
                  self.set_dst(&intrin.def, dst);
              }
@@ -55,7 +57,7 @@
                  // let sample = self.get_src(&srcs[2]);
  
                  let mem_order = if (intrin.access() & ACCESS_CAN_REORDER) != 0 {
-@@ -2874,8 +2915,11 @@
+@@ -2874,8 +2915,11 @@ impl<'a> ShaderFromNir<'a> {
                  let comps = intrin.num_components;
                  assert!(intrin.def.bit_size() == 32);
                  assert!(comps == 1 || comps == 2 || comps == 4);
@@ -69,7 +71,7 @@
  
                  let dst = b.alloc_ssa_vec(RegFile::GPR, comps);
  
-@@ -2887,13 +2931,23 @@
+@@ -2887,13 +2931,23 @@ impl<'a> ShaderFromNir<'a> {
                      mem_order,
                      mem_eviction_priority: self
                          .get_eviction_priority(intrin.access()),
@@ -94,7 +96,7 @@
                  let dim = self.get_image_dim(intrin);
                  let coord = self.get_image_coord(intrin, dim);
                  // let sample = self.get_src(&srcs[2]);
-@@ -2921,6 +2975,7 @@
+@@ -2921,6 +2975,7 @@ impl<'a> ShaderFromNir<'a> {
                      mem_order,
                      mem_eviction_priority: self
                          .get_eviction_priority(intrin.access()),
@@ -102,7 +104,7 @@
                      handle: handle,
                      coord: coord,
                  });
-@@ -2968,8 +3023,17 @@
+@@ -2972,8 +3027,17 @@ impl<'a> ShaderFromNir<'a> {
                      cache_op,
                  });
              }
@@ -122,7 +124,7 @@
                  let dim = self.get_image_dim(intrin);
                  let coord = self.get_image_coord(intrin, dim);
                  // let sample = self.get_src(&srcs[2]);
-@@ -2987,6 +3051,7 @@
+@@ -2991,6 +3055,7 @@ impl<'a> ShaderFromNir<'a> {
                      mem_order: MemOrder::Strong(MemScope::GPU),
                      mem_eviction_priority: self
                          .get_eviction_priority(intrin.access()),
@@ -130,9 +132,11 @@
                      handle: handle,
                      coord: coord,
                      data: data,
---- a/src/nouveau/compiler/nak/ir.rs	2026-11-18 17:56:09.000000000 +0200
-+++ b/src/nouveau/compiler/nak/ir.rs	2026-11-25 01:09:45.256474457 +0200
-@@ -5670,6 +5670,7 @@
+diff --git a/src/nouveau/compiler/nak/ir.rs b/src/nouveau/compiler/nak/ir.rs
+index a3de98a..dca508a 100644
+--- a/src/nouveau/compiler/nak/ir.rs
++++ b/src/nouveau/compiler/nak/ir.rs
+@@ -5670,6 +5670,7 @@ pub struct OpSuLd {
      pub image_dim: ImageDim,
      pub mem_order: MemOrder,
      pub mem_eviction_priority: MemEvictionPriority,
@@ -140,7 +144,7 @@
  
      #[src_type(SSA)]
      pub handle: Src,
-@@ -5701,6 +5702,7 @@
+@@ -5701,6 +5702,7 @@ pub struct OpSuSt {
      pub image_dim: ImageDim,
      pub mem_order: MemOrder,
      pub mem_eviction_priority: MemEvictionPriority,
@@ -148,9 +152,11 @@
  
      #[src_type(SSA)]
      pub handle: Src,
---- a/src/nouveau/compiler/nak/sm20.rs	2026-11-18 17:56:09.000000000 +0200
-+++ b/src/nouveau/compiler/nak/sm20.rs	2026-11-25 01:08:09.779464880 +0200
-@@ -2282,6 +2282,81 @@
+diff --git a/src/nouveau/compiler/nak/sm20.rs b/src/nouveau/compiler/nak/sm20.rs
+index abab28f..e9f4198 100644
+--- a/src/nouveau/compiler/nak/sm20.rs
++++ b/src/nouveau/compiler/nak/sm20.rs
+@@ -2282,6 +2282,81 @@ impl SM20Op for OpSuLdGa {
      }
  }
  
@@ -232,7 +238,7 @@
  impl SM20Op for OpSuStGa {
      fn legalize(&mut self, b: &mut LegalizeBuilder) {
          legalize_ext_instr(self, b);
-@@ -3042,6 +3117,8 @@
+@@ -3042,6 +3117,8 @@ macro_rules! sm20_op_match {
              Op::SuBfm($x) => $y,
              Op::SuEau($x) => $y,
              Op::IMadSp($x) => $y,
@@ -241,9 +247,11 @@
              Op::SuLdGa($x) => $y,
              Op::SuStGa($x) => $y,
              Op::Ld($x) => $y,
---- a/src/nouveau/compiler/nak_nir_lower_tex.c	2026-11-25 16:08:54.767521571 +0200
-+++ b/src/nouveau/compiler/nak_nir_lower_tex.c	2026-11-25 00:40:10.404895262 +0200
-@@ -44,11 +44,15 @@
+diff --git a/src/nouveau/compiler/nak_nir_lower_tex.c b/src/nouveau/compiler/nak_nir_lower_tex.c
+index 992dac9..8064150 100644
+--- a/src/nouveau/compiler/nak_nir_lower_tex.c
++++ b/src/nouveau/compiler/nak_nir_lower_tex.c
+@@ -44,11 +44,15 @@ tex_handle_as_cbuf(nir_def *tex_h, uint32_t *cbuf_out)
  
  static nir_def *
  build_txq(nir_builder *b, nir_texop op, nir_def *img_h, nir_def *lod_idx,
@@ -261,7 +269,7 @@
        ref_type = NAK_NIR_TEX_REF_TYPE_CBUF;
        img_h = NULL;
     }
-@@ -72,6 +76,8 @@
+@@ -72,6 +76,8 @@ build_txq(nir_builder *b, nir_texop op, nir_def *img_h, nir_def *lod_idx,
        src[src_comps++] = img_h;
     if (lod_idx != NULL)
        src[src_comps++] = lod_idx;
@@ -270,7 +278,7 @@
  
     if (src_comps == 0)
        src[src_comps++] = nir_imm_int(b, 0);
-@@ -95,23 +101,24 @@
+@@ -95,23 +101,24 @@ build_txq(nir_builder *b, nir_texop op, nir_def *img_h, nir_def *lod_idx,
  }
  
  static nir_def *
@@ -301,7 +309,7 @@
  }
  
  static enum glsl_sampler_dim
-@@ -486,7 +493,8 @@
+@@ -486,7 +493,8 @@ lower_tex(nir_builder *b, nir_tex_instr *tex, const struct nak_compiler *nak)
  
        if (!has_null_descriptors(nak)) {
           nir_def *img_is_null =
@@ -311,7 +319,7 @@
           res = nir_bcsel(b, img_is_null, nir_imm_int(b, 0), res);
        }
  
-@@ -497,22 +505,24 @@
+@@ -497,22 +505,24 @@ lower_tex(nir_builder *b, nir_tex_instr *tex, const struct nak_compiler *nak)
  }
  
  static nir_def *
@@ -343,7 +351,7 @@
                        nir_imm_int(b, 0), res);
     }
  
-@@ -521,18 +531,19 @@
+@@ -521,18 +531,19 @@ build_txq_samples(nir_builder *b, nir_def *img_h, bool can_speculate,
  
  static nir_def *
  build_txq_size(nir_builder *b, unsigned num_components,
@@ -367,7 +375,7 @@
                        nir_imm_int(b, 0), res);
     }
  
-@@ -561,13 +572,15 @@
+@@ -561,13 +572,15 @@ lower_txq(nir_builder *b, nir_tex_instr *tex, const struct nak_compiler *nak)
     switch (tex->op) {
     case nir_texop_txs:
        res = build_txq_size(b, tex->def.num_components, tex_h, lod,
@@ -386,7 +394,7 @@
        break;
     default:
        UNREACHABLE("Invalid texture query op");
-@@ -780,7 +793,7 @@
+@@ -780,7 +793,7 @@ lower_msaa_image_access(nir_builder *b, nir_intrinsic_instr *intrin,
     nir_def *w = nir_channel(b, intrin->src[1].ssa, 3);
     nir_def *s = intrin->src[2].ssa;
  
@@ -395,7 +403,7 @@
  
     nir_def *px_size_sa_log2 = build_px_size_sa_log2(b, samples);
     nir_def *px_w_log2 = nir_channel(b, px_size_sa_log2, 0);
-@@ -792,7 +805,7 @@
+@@ -792,7 +805,7 @@ lower_msaa_image_access(nir_builder *b, nir_intrinsic_instr *intrin,
      * point with x in the bottom 16 bits and y in the top 16 bits.
      */
     nir_def *spos_sf = build_txq(b, nir_texop_sample_pos_nv, img_h, s,
@@ -404,7 +412,7 @@
     spos_sf = nir_trim_vector(b, spos_sf, 2);
  
     /* Fortunately, the samples are laid out in the supersampled image the same
-@@ -839,7 +852,7 @@
+@@ -839,7 +852,7 @@ lower_image_txq(nir_builder *b, nir_intrinsic_instr *intrin,
     switch (intrin->intrinsic) {
     case nir_intrinsic_bindless_image_size:
        res = build_txq_size(b, intrin->def.num_components, img_h,
@@ -413,7 +421,7 @@
  
        if (nir_intrinsic_image_dim(intrin) == GLSL_SAMPLER_DIM_MS) {
           /* When NIL sets up the MSAA image descriptor, it uses a width and
-@@ -848,7 +861,7 @@
+@@ -848,7 +861,7 @@ lower_image_txq(nir_builder *b, nir_intrinsic_instr *intrin,
            * they're given.  This means we need to divide back out the pixel
            * size in order to get the size in pixels.
            */
@@ -422,7 +430,7 @@
           nir_def *px_size_sa_log2 = build_px_size_sa_log2(b, samples);
           /* The first two coordinates are X/Y. If we have more than that,
            * it’s the array index and that isn’t scaled.
-@@ -859,7 +872,7 @@
+@@ -859,7 +872,7 @@ lower_image_txq(nir_builder *b, nir_intrinsic_instr *intrin,
        }
        break;
     case nir_intrinsic_bindless_image_samples:
@@ -431,8 +439,10 @@
        break;
     default:
        UNREACHABLE("Invalid image query op");
---- a/src/nouveau/vulkan/nvk_buffer_view.c	2026-11-18 17:56:09.000000000 +0200
-+++ b/src/nouveau/vulkan/nvk_buffer_view.c	2026-11-25 16:06:19.974111018 +0200
+diff --git a/src/nouveau/vulkan/nvk_buffer_view.c b/src/nouveau/vulkan/nvk_buffer_view.c
+index a056acb..e0f8a4a 100644
+--- a/src/nouveau/vulkan/nvk_buffer_view.c
++++ b/src/nouveau/vulkan/nvk_buffer_view.c
 @@ -13,6 +13,7 @@
  
  #include "vk_format.h"
@@ -441,7 +451,7 @@
  #include "clb097.h"
  
  VkFormatFeatureFlags2
-@@ -89,11 +90,22 @@
+@@ -89,11 +90,22 @@ nvk_CreateBufferView(VkDevice _device,
        }
        if (pdev->info.cls_eng3d < MAXWELL_A &&
            (buffer->vk.usage & VK_BUFFER_USAGE_2_STORAGE_TEXEL_BUFFER_BIT_KHR)) {
@@ -469,9 +479,11 @@
        }
     }
  
---- a/src/nouveau/vulkan/nvk_buffer_view.h	2026-11-18 17:56:09.000000000 +0200
-+++ b/src/nouveau/vulkan/nvk_buffer_view.h	2026-11-25 16:05:09.637476393 +0200
-@@ -25,8 +25,11 @@
+diff --git a/src/nouveau/vulkan/nvk_buffer_view.h b/src/nouveau/vulkan/nvk_buffer_view.h
+index 1903eb0..9dbb9c6 100644
+--- a/src/nouveau/vulkan/nvk_buffer_view.h
++++ b/src/nouveau/vulkan/nvk_buffer_view.h
+@@ -25,8 +25,11 @@ struct nvk_buffer_view {
     /* Used for uniform texel buffers on Kepler and everything on Maxwell+ */
     struct nvk_edb_buffer_view_descriptor edb_desc;
  
@@ -485,9 +497,11 @@
  };
  
  VK_DEFINE_NONDISP_HANDLE_CASTS(nvk_buffer_view, vk.base, VkBufferView,
---- a/src/nouveau/vulkan/nvk_cmd_buffer.c	2026-11-25 16:08:54.768739315 +0200
-+++ b/src/nouveau/vulkan/nvk_cmd_buffer.c	2026-11-25 00:57:43.687918168 +0200
-@@ -1515,3 +1515,57 @@
+diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.c b/src/nouveau/vulkan/nvk_cmd_buffer.c
+index 8338222..030559e 100644
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.c
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.c
+@@ -1515,3 +1515,57 @@ nvk_cmd_buffer_emit_bound_tex(struct nvk_cmd_buffer *cmd,
        P_INLINE_DATA(p, (tic_idx << 9) | (slot << 1) | 1);
     }
  }
@@ -545,9 +559,11 @@
 +      P_INLINE_DATA(p, su.tile_mode);
 +   }
 +}
---- a/src/nouveau/vulkan/nvk_cmd_buffer.h	2026-11-25 16:08:54.768985797 +0200
-+++ b/src/nouveau/vulkan/nvk_cmd_buffer.h	2026-11-25 00:57:41.755905787 +0200
-@@ -456,6 +456,11 @@
+diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.h b/src/nouveau/vulkan/nvk_cmd_buffer.h
+index 333f8b0..e4b9de6 100644
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.h
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.h
+@@ -456,6 +456,11 @@ void nvk_cmd_buffer_emit_bound_tex(struct nvk_cmd_buffer *cmd,
                                     uint32_t bind_tsc_mthd,
                                     uint32_t bind_tic_mthd);
  
@@ -559,9 +575,11 @@
  void nvk_cmd_dispatch_shader(struct nvk_cmd_buffer *cmd,
                               struct nvk_shader *shader,
                               const void *push_data, size_t push_size,
---- a/src/nouveau/vulkan/nvk_cmd_dispatch.c	2026-11-25 16:08:54.769468381 +0200
-+++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c	2026-11-25 01:34:50.720083395 +0200
-@@ -43,14 +43,13 @@
+diff --git a/src/nouveau/vulkan/nvk_cmd_dispatch.c b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+index a63abbb..904c666 100644
+--- a/src/nouveau/vulkan/nvk_cmd_dispatch.c
++++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+@@ -43,14 +43,13 @@ nvk_push_dispatch_state_init(struct nvk_queue *queue, struct nv_push *p)
     if (pdev->info.cls_compute == MAXWELL_COMPUTE_A)
        P_IMMD(p, NVB0C0, SET_SELECT_MAXWELL_TEXTURE_HEADERS, V_TRUE);
  
@@ -580,7 +598,7 @@
     }
  
     if (pdev->info.cls_compute >= VOLTA_COMPUTE_A) {
-@@ -84,6 +83,37 @@
+@@ -84,6 +83,37 @@ nvk_push_dispatch_state_init(struct nvk_queue *queue, struct nv_push *p)
  
        P_MTHD(p, NVA0C0, SET_SHADER_SHARED_MEMORY_WINDOW);
        P_NVA0C0_SET_SHADER_SHARED_MEMORY_WINDOW(p, 0xfeu << 24);
@@ -618,7 +636,7 @@
     }
  
     return VK_SUCCESS;
-@@ -159,6 +189,9 @@
+@@ -159,6 +189,9 @@ nvk_flush_compute_state(struct nvk_cmd_buffer *cmd,
        nvk_cmd_buffer_emit_bound_tex(cmd, desc,
                                      &cmd->state.cs.shader->bound_tex_map,
                                      SUBC_NV90C0, 0x0228, 0x022c);
@@ -628,7 +646,7 @@
     }
  
     if (NAK_CAN_PRINTF)
-@@ -307,6 +340,150 @@
+@@ -307,6 +340,150 @@ nvk_mme_add_cs_invocations(struct mme_builder *b)
     mme_free_reg64(b, accum);
  }
  
@@ -779,7 +797,7 @@
  VKAPI_ATTR void VKAPI_CALL
  nvk_CmdDispatchBase(VkCommandBuffer commandBuffer,
                      uint32_t baseGroupX,
-@@ -322,6 +499,16 @@
+@@ -322,6 +499,16 @@ nvk_CmdDispatchBase(VkCommandBuffer commandBuffer,
     uint32_t global_size[3] = { groupCountX, groupCountY, groupCountZ };
     nvk_flush_compute_state(cmd, base_workgroup, global_size);
  
@@ -796,7 +814,7 @@
     uint64_t qmd_addr = 0;
     VkResult result = nvk_cmd_flush_cs_qmd(cmd, &cmd->state, global_size,
                                            &qmd_addr, NULL);
-@@ -375,6 +562,14 @@
+@@ -375,6 +562,14 @@ nvk_cmd_dispatch_with_root(struct nvk_cmd_buffer *cmd,
  
     uint32_t group_count[3] = { groupCountX, groupCountY, groupCountZ };
  
@@ -811,9 +829,11 @@
     uint64_t qmd_addr;
     VkResult result = nvk_cmd_upload_qmd(cmd, shader, NULL,
                                          root, root_size,
---- a/src/nouveau/vulkan/nvk_cmd_draw.c	2026-11-25 16:08:54.770000021 +0200
-+++ b/src/nouveau/vulkan/nvk_cmd_draw.c	2026-11-25 00:57:48.815950969 +0200
-@@ -4413,14 +4413,20 @@
+diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw.c
+index 9b8bf48..b6e52d2 100644
+--- a/src/nouveau/vulkan/nvk_cmd_draw.c
++++ b/src/nouveau/vulkan/nvk_cmd_draw.c
+@@ -4413,14 +4413,20 @@ nvk_cmd_flush_gfx_bound_tex(struct nvk_cmd_buffer *cmd)
  
     for (mesa_shader_stage stage = 0; stage < MESA_SHADER_MESH_STAGES; stage++) {
        const struct nvk_shader *shader = cmd->state.gfx.shaders[stage];
@@ -840,8 +860,10 @@
     }
  }
  
---- a/src/nouveau/vulkan/nvk_descriptor_set.c	2026-11-18 17:56:09.000000000 +0200
-+++ b/src/nouveau/vulkan/nvk_descriptor_set.c	2026-11-25 16:05:14.477519919 +0200
+diff --git a/src/nouveau/vulkan/nvk_descriptor_set.c b/src/nouveau/vulkan/nvk_descriptor_set.c
+index 49a1cc5..588e710 100644
+--- a/src/nouveau/vulkan/nvk_descriptor_set.c
++++ b/src/nouveau/vulkan/nvk_descriptor_set.c
 @@ -18,6 +18,7 @@
  
  #include "util/format/u_format.h"
@@ -850,7 +872,7 @@
  #include "clb097.h"
  
  static inline uint32_t
-@@ -234,8 +235,10 @@
+@@ -234,8 +235,10 @@ get_kepler_storage_image_view_desc(const struct nvk_physical_device *pdev,
        const uint8_t plane = 0;
  
        desc.su_info = view->planes[plane].storage.desc.su_info;
@@ -862,7 +884,7 @@
     }
  
     return desc;
-@@ -347,14 +350,21 @@
+@@ -347,14 +350,21 @@ write_buffer_view_desc(struct nvk_descriptor_writer *w,
        if (view != NULL)
           desc = view->desc;
        write_desc(w, binding, elem, &desc, sizeof(desc));
@@ -889,8 +911,10 @@
  
        write_desc(w, binding, elem, &desc, sizeof(desc));
     }
---- a/src/nouveau/vulkan/nvk_descriptor_types.h	2026-11-18 17:56:09.000000000 +0200
-+++ b/src/nouveau/vulkan/nvk_descriptor_types.h	2026-11-25 16:05:07.177454280 +0200
+diff --git a/src/nouveau/vulkan/nvk_descriptor_types.h b/src/nouveau/vulkan/nvk_descriptor_types.h
+index 8b6af57..d0656da 100644
+--- a/src/nouveau/vulkan/nvk_descriptor_types.h
++++ b/src/nouveau/vulkan/nvk_descriptor_types.h
 @@ -26,9 +26,20 @@
   * only exception is that, on Kepler, we can put the su_info directly in the
   * descriptor set because it's all software anyway.
@@ -912,7 +936,7 @@
  };
  static_assert(sizeof(struct nil_descriptor) == NVK_TEXTURE_HEADER_SIZE,
                "All image heap descriptors are 32 bytes");
-@@ -58,11 +69,17 @@
+@@ -58,11 +69,17 @@ static_assert(sizeof(struct nvk_storage_image_descriptor) == 4,
                "nvk_storage_image_descriptor has no holes");
  
  struct nvk_kepler_storage_image_descriptor {
@@ -932,8 +956,10 @@
  };
  
  PRAGMA_DIAGNOSTIC_PUSH
---- a/src/nouveau/vulkan/nvk_image_view.c	2026-11-18 17:56:09.000000000 +0200
-+++ b/src/nouveau/vulkan/nvk_image_view.c	2026-11-25 01:11:44.054002890 +0200
+diff --git a/src/nouveau/vulkan/nvk_image_view.c b/src/nouveau/vulkan/nvk_image_view.c
+index 60ca49a..f0afc09 100644
+--- a/src/nouveau/vulkan/nvk_image_view.c
++++ b/src/nouveau/vulkan/nvk_image_view.c
 @@ -13,6 +13,7 @@
  
  #include "vk_format.h"
@@ -942,7 +968,7 @@
  #include "clb097.h"
  
  static enum nil_view_type
-@@ -221,10 +222,27 @@
+@@ -221,10 +222,27 @@ nvk_image_view_init_no_alloc(struct nvk_device *dev,
              view->planes[view_plane].storage.desc.desc =
                 nil_image_view_descriptor(&pdev->info, &nil_image,
                                           &nil_view, base_addr);
@@ -971,9 +997,11 @@
           }
        }
     }
---- a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c	2026-11-25 16:08:54.770737057 +0200
-+++ b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c	2026-11-25 01:01:59.101459044 +0200
-@@ -68,6 +68,7 @@
+diff --git a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
+index a4acee8..30456d1 100644
+--- a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
++++ b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
+@@ -68,6 +68,7 @@ struct lower_descriptors_ctx {
     struct hash_table *cbufs;
     struct nvk_cbuf_map *cbuf_map;
     struct nvk_bound_tex_map *bound_tex_map;
@@ -981,10 +1009,11 @@
  };
  
  static bool
-@@ -1046,6 +1047,26 @@
+@@ -1045,6 +1046,26 @@ lower_edb_buffer_image_intrin(nir_builder *b, nir_intrinsic_instr *intrin,
+    }
  }
  
- static bool
++static bool
 +try_add_bound_su(struct nvk_bound_su_map *map,
 +                 const struct nvk_bound_su *entry,
 +                 uint32_t *slot_out)
@@ -1004,11 +1033,10 @@
 +   return true;
 +}
 +
-+static bool
+ static bool
  lower_image_intrin(nir_builder *b, nir_intrinsic_instr *intrin,
                     const struct lower_descriptors_ctx *ctx)
- {
-@@ -1057,6 +1078,35 @@
+@@ -1057,6 +1078,35 @@ lower_image_intrin(nir_builder *b, nir_intrinsic_instr *intrin,
     }
  
     b->cursor = nir_before_instr(&intrin->instr);
@@ -1044,7 +1072,7 @@
     nir_def *desc = load_resource_deref_desc(b, 1, 32, deref, 0, ctx);
     nir_rewrite_image_intrinsic(intrin, desc, nir_image_intrinsic_type_bindless);
  
-@@ -1278,6 +1328,41 @@
+@@ -1278,6 +1328,41 @@ try_add_bound_tex(struct nvk_bound_tex_map *map,
     return true;
  }
  
@@ -1086,7 +1114,7 @@
  static bool
  lower_tex(nir_builder *b, nir_tex_instr *tex,
            const struct lower_descriptors_ctx *ctx)
-@@ -1310,10 +1395,24 @@
+@@ -1310,10 +1395,24 @@ lower_tex(nir_builder *b, nir_tex_instr *tex,
        uint32_t tex_set, tex_binding;
        nir_def *tex_index;
        get_resource_deref_binding(b, texture, &tex_set, &tex_binding, &tex_index);
@@ -1114,7 +1142,7 @@
           uint32_t tex_idx = nir_src_as_uint(nir_src_for_ssa(tex_index));
           if (ctx->clamp_desc_array_bounds)
              tex_idx = MIN2(tex_idx, tex_layout->array_size - 1);
-@@ -1324,38 +1423,77 @@
+@@ -1324,38 +1423,77 @@ lower_tex(nir_builder *b, nir_tex_instr *tex,
                                 tex_idx * tex_layout->stride + plane_offset_B,
           };
  
@@ -1137,10 +1165,7 @@
 -               uint32_t samp_idx = nir_src_as_uint(nir_src_for_ssa(samp_index));
 -               if (ctx->clamp_desc_array_bounds)
 -                  samp_idx = MIN2(samp_idx, samp_layout->array_size - 1);
-+            uint32_t samp_idx = nir_src_as_uint(nir_src_for_ssa(samp_index));
-+            if (ctx->clamp_desc_array_bounds)
-+               samp_idx = MIN2(samp_idx, samp_layout->array_size - 1);
- 
+-
 -               entry.has_sampler = 1;
 -               entry.samp_set = samp_set;
 -               entry.samp_desc_offset = samp_layout->offset +
@@ -1148,6 +1173,10 @@
 -            } else {
 -               ok = false;
 -            }
++            uint32_t samp_idx = nir_src_as_uint(nir_src_for_ssa(samp_index));
++            if (ctx->clamp_desc_array_bounds)
++               samp_idx = MIN2(samp_idx, samp_layout->array_size - 1);
++
 +            entry.has_sampler = 1;
 +            entry.samp_set = samp_set;
 +            entry.samp_desc_offset = samp_layout->offset +
@@ -1212,7 +1241,7 @@
        }
     }
  
-@@ -1626,14 +1764,18 @@
+@@ -1626,14 +1764,18 @@ nvk_nir_lower_descriptors(nir_shader *nir,
                            uint32_t set_layout_count,
                            struct vk_descriptor_set_layout * const *set_layouts,
                            struct nvk_cbuf_map *cbuf_map_out,
@@ -1232,9 +1261,11 @@
        .use_bindless_cbuf = nvk_use_bindless_cbuf(&pdev->info),
        .use_bindless_cbuf_2 = nvk_use_bindless_cbuf_2(&pdev->info),
        .use_edb_buffer_views = nvk_use_edb_buffer_views(pdev),
---- a/src/nouveau/vulkan/nvk_queue.c	2026-11-25 16:08:54.770971951 +0200
-+++ b/src/nouveau/vulkan/nvk_queue.c	2026-11-25 01:17:09.925402081 +0200
-@@ -231,6 +231,7 @@
+diff --git a/src/nouveau/vulkan/nvk_queue.c b/src/nouveau/vulkan/nvk_queue.c
+index 00b7bf5..b029984 100644
+--- a/src/nouveau/vulkan/nvk_queue.c
++++ b/src/nouveau/vulkan/nvk_queue.c
+@@ -231,6 +231,7 @@ nvk_queue_slm_state_update(struct nvk_queue *queue,
           P_NV90C0_SET_SHADER_LOCAL_MEMORY_B(p, slm_addr);
           P_NV90C0_SET_SHADER_LOCAL_MEMORY_C(p, slm_size >> 32);
           P_NV90C0_SET_SHADER_LOCAL_MEMORY_D(p, slm_size);
@@ -1242,9 +1273,11 @@
        } else if (queue->engines & NVKMD_ENGINE_COMPUTE) {
           P_MTHD(p, NVA0C0, SET_SHADER_LOCAL_MEMORY_A);
           P_NVA0C0_SET_SHADER_LOCAL_MEMORY_A(p, slm_addr >> 32);
---- a/src/nouveau/vulkan/nvk_shader.c	2026-11-25 16:08:54.771176859 +0200
-+++ b/src/nouveau/vulkan/nvk_shader.c	2026-11-25 01:04:01.870146531 +0200
-@@ -380,7 +380,8 @@
+diff --git a/src/nouveau/vulkan/nvk_shader.c b/src/nouveau/vulkan/nvk_shader.c
+index 8fa4c21..7accef6 100644
+--- a/src/nouveau/vulkan/nvk_shader.c
++++ b/src/nouveau/vulkan/nvk_shader.c
+@@ -380,7 +380,8 @@ nvk_lower_nir(struct nvk_device *dev, nir_shader *nir,
                uint32_t set_layout_count,
                struct vk_descriptor_set_layout * const *set_layouts,
                struct nvk_cbuf_map *cbuf_map_out,
@@ -1254,7 +1287,7 @@
  {
     struct nvk_physical_device *pdev = nvk_device_physical_mut(dev);
  
-@@ -432,11 +433,12 @@
+@@ -432,11 +433,12 @@ nvk_lower_nir(struct nvk_device *dev, nir_shader *nir,
     NIR_PASS(_, nir, nir_opt_access, &opt_access_options);
  
     /* On Kepler, we have to lower images to addresses */
@@ -1269,7 +1302,7 @@
  
     if (nvk_use_bindless_cbuf(&pdev->info)) {
        /* On Turing+ where we have bindless cbufs, we use ACCESS_NON_UNIFORM to
-@@ -1131,7 +1133,8 @@
+@@ -1131,7 +1133,8 @@ nvk_compile_shader(struct nvk_device *dev,
                     const VkAllocationCallbacks* pAllocator,
                     struct vk_shader **shader_out,
                     struct nvk_cbuf_map *cbuf_map,
@@ -1279,7 +1312,7 @@
  {
     struct nvk_shader *shader;
     VkResult result;
-@@ -1149,12 +1152,13 @@
+@@ -1149,12 +1152,13 @@ nvk_compile_shader(struct nvk_device *dev,
     if (!nir->info.io_lowered) {
        nvk_lower_nir(dev, nir, info->flags, info->robustness,
                    info->set_layout_count, info->set_layouts,
@@ -1294,7 +1327,7 @@
  
     struct nak_fs_key fs_key_tmp, *fs_key = NULL;
     if (nir->info.stage == MESA_SHADER_FRAGMENT) {
-@@ -1226,8 +1230,10 @@
+@@ -1226,8 +1230,10 @@ nvk_compile_nir_shader(struct nvk_device *dev, nir_shader *nir,
     struct vk_shader *shader = NULL;
     struct nvk_cbuf_map cbuf_map = {0};
     struct nvk_bound_tex_map bound_tex_map = {0};
@@ -1306,7 +1339,7 @@
     if (result != VK_SUCCESS)
        return result;
  
-@@ -1285,6 +1291,8 @@
+@@ -1285,6 +1291,8 @@ nvk_compile_shaders(struct vk_device *vk_dev,
     memset(cbuf_maps, 0, sizeof(cbuf_maps));
     struct nvk_bound_tex_map bound_tex_maps[shader_count];
     memset(bound_tex_maps, 0, sizeof(bound_tex_maps));
@@ -1315,7 +1348,7 @@
  
     /* Lower shaders, notably lowering I/O. This is a prerequisite for
      * intershader optimization.
-@@ -1313,7 +1321,7 @@
+@@ -1313,7 +1321,7 @@ nvk_compile_shaders(struct vk_device *vk_dev,
  
        nvk_lower_nir(dev, nir, info->flags, info->robustness,
                      info->set_layout_count, info->set_layouts,
@@ -1324,7 +1357,7 @@
  
        if (nir->xfb_info) {
           /* Fold constant offset srcs for IO. */
-@@ -1331,7 +1339,8 @@
+@@ -1331,7 +1339,8 @@ nvk_compile_shaders(struct vk_device *vk_dev,
     for (uint32_t i = 0; i < shader_count; i++) {
        VkResult result = nvk_compile_shader(dev, &infos[i], state,
                                             pAllocator, &shaders_out[i],
@@ -1334,7 +1367,7 @@
        if (result != VK_SUCCESS) {
           /* Clean up all the shaders before this point */
           for (uint32_t j = 0; j < i; j++)
-@@ -1384,6 +1393,8 @@
+@@ -1384,6 +1393,8 @@ nvk_deserialize_shader(struct vk_device *vk_dev,
  
     struct nvk_bound_tex_map bound_tex_map;
     blob_copy_bytes(blob, &bound_tex_map, sizeof(bound_tex_map));
@@ -1343,7 +1376,7 @@
  
     bool sample_shading_enable;
     blob_copy_bytes(blob, &sample_shading_enable, sizeof(sample_shading_enable));
-@@ -1411,6 +1422,7 @@
+@@ -1411,6 +1422,7 @@ nvk_deserialize_shader(struct vk_device *vk_dev,
     shader->info = info;
     shader->cbuf_map = cbuf_map;
     shader->bound_tex_map = bound_tex_map;
@@ -1351,7 +1384,7 @@
     shader->sample_shading_enable = sample_shading_enable;
     shader->min_sample_shading = min_sample_shading;
     shader->code_size = code_size;
-@@ -1473,6 +1485,7 @@
+@@ -1473,6 +1485,7 @@ nvk_shader_serialize(struct vk_device *vk_dev,
     blob_write_bytes(blob, &shader->info, sizeof(shader->info));
     blob_write_bytes(blob, &shader->cbuf_map, sizeof(shader->cbuf_map));
     blob_write_bytes(blob, &shader->bound_tex_map, sizeof(shader->bound_tex_map));
@@ -1359,9 +1392,11 @@
     blob_write_bytes(blob, &shader->sample_shading_enable,
                      sizeof(shader->sample_shading_enable));
     blob_write_bytes(blob, &shader->min_sample_shading,
---- a/src/nouveau/vulkan/nvk_shader.h	2026-11-25 16:08:54.771436151 +0200
-+++ b/src/nouveau/vulkan/nvk_shader.h	2026-11-25 00:55:03.802845453 +0200
-@@ -108,6 +108,23 @@
+diff --git a/src/nouveau/vulkan/nvk_shader.h b/src/nouveau/vulkan/nvk_shader.h
+index 217ff62..166a7af 100644
+--- a/src/nouveau/vulkan/nvk_shader.h
++++ b/src/nouveau/vulkan/nvk_shader.h
+@@ -108,6 +108,23 @@ struct nvk_bound_tex_map {
     struct nvk_bound_tex texs[NVK_MAX_BOUND_TEX];
  };
  
@@ -1385,7 +1420,7 @@
  uint16_t
  nvk_max_shader_push_dw(const struct nvk_physical_device *pdev,
                         mesa_shader_stage stage, bool last_vtgm);
-@@ -118,6 +135,7 @@
+@@ -118,6 +135,7 @@ struct nvk_shader {
     struct nak_shader_info info;
     struct nvk_cbuf_map cbuf_map;
     struct nvk_bound_tex_map bound_tex_map;
@@ -1393,7 +1428,7 @@
  
     /* Only relevant for fragment shaders */
     bool sample_shading_enable;
-@@ -179,7 +197,8 @@
+@@ -179,7 +197,8 @@ nvk_nir_lower_descriptors(nir_shader *nir,
                            uint32_t set_layout_count,
                            struct vk_descriptor_set_layout * const *set_layouts,
                            struct nvk_cbuf_map *cbuf_map_out,

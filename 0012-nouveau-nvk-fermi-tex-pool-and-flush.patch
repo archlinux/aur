@@ -1,19 +1,8 @@
---- a/src/nouveau/vulkan/nvk_cmd_buffer.h
-+++ b/src/nouveau/vulkan/nvk_cmd_buffer.h
-@@ -472,7 +472,9 @@
-                                    struct nvk_fermi_tex_cache_slot *tex_cache,
-                                    uint8_t subc,
-                                    uint32_t bind_tsc_mthd,
--                                   uint32_t bind_tic_mthd);
-+                                   uint32_t bind_tic_mthd,
-+                                   uint32_t tsc_flush_mthd,
-+                                   uint32_t tic_flush_mthd);
- 
- void nvk_cmd_buffer_emit_bound_su(struct nvk_cmd_buffer *cmd,
-                                   const struct nvk_descriptor_state *desc,
+diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.c b/src/nouveau/vulkan/nvk_cmd_buffer.c
+index 51abe78..8e6d19b 100644
 --- a/src/nouveau/vulkan/nvk_cmd_buffer.c
 +++ b/src/nouveau/vulkan/nvk_cmd_buffer.c
-@@ -1512,11 +1512,15 @@
+@@ -1512,11 +1512,15 @@ nvk_cmd_buffer_emit_bound_tex(struct nvk_cmd_buffer *cmd,
                                struct nvk_fermi_tex_cache_slot *tex_cache,
                                uint8_t subc,
                                uint32_t bind_tsc_mthd,
@@ -30,7 +19,7 @@
     struct nv_push *p = NULL;
     for (uint32_t slot = 0; slot < map->tex_count; slot++) {
        const struct nvk_bound_tex *bt = &map->texs[slot];
-@@ -1559,10 +1563,33 @@
+@@ -1559,10 +1563,33 @@ nvk_cmd_buffer_emit_bound_tex(struct nvk_cmd_buffer *cmd,
        if (emit_tsc) {
           __push_mthd(p, subc, bind_tsc_mthd);
           P_INLINE_DATA(p, tsc_val);
@@ -64,22 +53,26 @@
        }
     }
  }
---- a/src/nouveau/vulkan/nvk_cmd_draw.c
-+++ b/src/nouveau/vulkan/nvk_cmd_draw.c
-@@ -4467,7 +4467,9 @@
-                                        cmd->state.gfx.fermi_tex[stage],
-                                        SUBC_NV9097,
-                                        0x2400 + 0x20 * group,
--                                       0x2404 + 0x20 * group);
-+                                       0x2404 + 0x20 * group,
-+                                       0x1330 /* TSC_FLUSH */,
-+                                       0x1334 /* TIC_FLUSH */);
-       }
+diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.h b/src/nouveau/vulkan/nvk_cmd_buffer.h
+index a6502f6..e179628 100644
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.h
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.h
+@@ -472,7 +472,9 @@ void nvk_cmd_buffer_emit_bound_tex(struct nvk_cmd_buffer *cmd,
+                                    struct nvk_fermi_tex_cache_slot *tex_cache,
+                                    uint8_t subc,
+                                    uint32_t bind_tsc_mthd,
+-                                   uint32_t bind_tic_mthd);
++                                   uint32_t bind_tic_mthd,
++                                   uint32_t tsc_flush_mthd,
++                                   uint32_t tic_flush_mthd);
  
-       if (shader->bound_su_map.su_count > 0)
+ void nvk_cmd_buffer_emit_bound_su(struct nvk_cmd_buffer *cmd,
+                                   const struct nvk_descriptor_state *desc,
+diff --git a/src/nouveau/vulkan/nvk_cmd_dispatch.c b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+index 5361f4e..474a036 100644
 --- a/src/nouveau/vulkan/nvk_cmd_dispatch.c
 +++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c
-@@ -181,6 +181,14 @@
+@@ -181,6 +181,14 @@ nvk_cmd_buffer_begin_compute(struct nvk_cmd_buffer *cmd,
           P_IMMD(p, NVA0C0, INVALIDATE_TEXTURE_HEADER_CACHE_NO_WFI, {
              .lines = LINES_ALL,
           });
@@ -94,7 +87,7 @@
        }
     }
  }
-@@ -227,7 +235,9 @@
+@@ -227,7 +235,9 @@ nvk_flush_compute_state(struct nvk_cmd_buffer *cmd,
        nvk_cmd_buffer_emit_bound_tex(cmd, desc,
                                      &cmd->state.cs.shader->bound_tex_map,
                                      cmd->state.cs.fermi_tex,
@@ -105,6 +98,23 @@
        nvk_cmd_buffer_emit_bound_su(cmd, desc,
                                     &cmd->state.cs.shader->bound_su_map,
                                     cmd->state.cs.fermi_su,
+diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw.c
+index 817dcd7..41e6b60 100644
+--- a/src/nouveau/vulkan/nvk_cmd_draw.c
++++ b/src/nouveau/vulkan/nvk_cmd_draw.c
+@@ -4467,7 +4467,9 @@ nvk_cmd_flush_gfx_bound_tex(struct nvk_cmd_buffer *cmd)
+                                        cmd->state.gfx.fermi_tex[stage],
+                                        SUBC_NV9097,
+                                        0x2400 + 0x20 * group,
+-                                       0x2404 + 0x20 * group);
++                                       0x2404 + 0x20 * group,
++                                       0x1330 /* TSC_FLUSH */,
++                                       0x1334 /* TIC_FLUSH */);
+       }
+ 
+       if (shader->bound_su_map.su_count > 0)
+diff --git a/src/nouveau/vulkan/nvk_queue.c b/src/nouveau/vulkan/nvk_queue.c
+index b029984..dc56927 100644
 --- a/src/nouveau/vulkan/nvk_queue.c
 +++ b/src/nouveau/vulkan/nvk_queue.c
 @@ -25,6 +25,19 @@
@@ -127,7 +137,7 @@
  static void
  nvk_queue_heap_state_init(struct nvk_queue_heap_state *qhs)
  {
-@@ -63,6 +76,15 @@
+@@ -63,6 +76,15 @@ nvk_queue_heap_state_bind_image_heap(struct nvk_queue *queue,
     struct nv_push *p = &push;
  
     if (queue->engines & NVKMD_ENGINE_COMPUTE) {
@@ -143,7 +153,7 @@
        P_MTHD(p, NVA0C0, SET_TEX_HEADER_POOL_A);
        P_NVA0C0_SET_TEX_HEADER_POOL_A(p, image_heap_addr >> 32);
        P_NVA0C0_SET_TEX_HEADER_POOL_B(p, image_heap_addr);
-@@ -70,6 +92,7 @@
+@@ -70,6 +92,7 @@ nvk_queue_heap_state_bind_image_heap(struct nvk_queue *queue,
        P_IMMD(p, NVA0C0, INVALIDATE_TEXTURE_HEADER_CACHE_NO_WFI, {
           .lines = LINES_ALL
        });
@@ -151,7 +161,7 @@
     }
  
     if (queue->engines & NVKMD_ENGINE_3D) {
-@@ -112,6 +135,15 @@
+@@ -112,6 +135,15 @@ nvk_queue_heap_state_bind_sampler_heap(struct nvk_queue *queue,
     struct nv_push *p = &push;
  
     if (queue->engines & NVKMD_ENGINE_COMPUTE) {
@@ -167,7 +177,7 @@
        P_MTHD(p, NVA0C0, SET_TEX_SAMPLER_POOL_A);
        P_NVA0C0_SET_TEX_SAMPLER_POOL_A(p, sampler_heap_addr >> 32);
        P_NVA0C0_SET_TEX_SAMPLER_POOL_B(p, sampler_heap_addr);
-@@ -119,6 +151,7 @@
+@@ -119,6 +151,7 @@ nvk_queue_heap_state_bind_sampler_heap(struct nvk_queue *queue,
        P_IMMD(p, NVA0C0, INVALIDATE_SAMPLER_CACHE_NO_WFI, {
           .lines = LINES_ALL
        });

@@ -1,0 +1,91 @@
+diff -ruN a/src/nouveau/vulkan/nvk_image.c b/src/nouveau/vulkan/nvk_image.c
+diff --git a/src/nouveau/vulkan/nvk_device_memory.c b/src/nouveau/vulkan/nvk_device_memory.c
+index c035c47..7a7e732 100644
+--- a/src/nouveau/vulkan/nvk_device_memory.c
++++ b/src/nouveau/vulkan/nvk_device_memory.c
+@@ -195,11 +195,19 @@ nvk_AllocateMemory(VkDevice device,
+          pinned_to_vram = true;
+          pte_kind = image->planes[0].nil.compressed_pte_kind;
+          tile_mode = image->planes[0].nil.tile_mode;
+-         /* Align to 2MiB if size is >= 2MiB, otherwise align to 64KiB. */
+-         if (pAllocateInfo->allocationSize >= (1ULL << 21))
++         /* Align to 2MiB if size is >= 2MiB.  Below that, align to the
++          * kernel's compressed page so the 128K page on GM10x can be
++          * selected instead of falling back to an uncompressed 4K page.
++          */
++         if (pAllocateInfo->allocationSize >= (1ULL << 21)) {
+             alignment = (1ULL << 21);
+-         else
++         } else {
++            const uint32_t comp_page_shift = pdev->nvkmd->comp_page_shift;
++
+             alignment = (1ULL << 16);
++            if (comp_page_shift && comp_page_shift < 32)
++               alignment = MAX2(alignment, 1U << comp_page_shift);
++         }
+       }
+    }
+ 
+diff --git a/src/nouveau/vulkan/nvk_image.c b/src/nouveau/vulkan/nvk_image.c
+index 84962ba..ae7e04f 100644
+--- a/src/nouveau/vulkan/nvk_image.c
++++ b/src/nouveau/vulkan/nvk_image.c
+@@ -13,6 +13,7 @@
+ #include "nvkmd/nvkmd.h"
+ 
+ #include "util/detect_os.h"
++#include "util/u_debug.h"
+ #include "vk_android.h"
+ #include "vk_enum_to_str.h"
+ #include "vk_format.h"
+@@ -1209,6 +1210,27 @@ nvk_image_init(struct nvk_device *dev,
+                                   image->image_align_B);
+    }
+ 
++   /* A compressed kind needs the VA range and offset aligned to the
++    * compressed page.  nvk_device_memory.c aligns the allocation to that
++    * page, so pad the reported size to one page and keep sub-page images
++    * compressed as well.  NVK_COMPRESS_MIN_KB bounds the padding waste
++    * (default 64K: at most 2x for a 128K page); set it to 0 to compress
++    * every image that can be compressed.
++    */
++   if (image->can_compress) {
++      const uint32_t comp_page_shift = pdev->nvkmd->comp_page_shift;
++      const uint64_t comp_page_B = comp_page_shift ?
++                                   1ULL << comp_page_shift : (1ULL << 17);
++      const int64_t min_KB = debug_get_num_option("NVK_COMPRESS_MIN_KB", 64);
++      const uint64_t min_B = min_KB > 0 ? (uint64_t)min_KB * 1024 : 0;
++
++      if (image->image_size_B < min_B) {
++         image->can_compress = false;
++      } else {
++         image->image_size_B = align64(image->image_size_B, comp_page_B);
++      }
++   }
++
+    return VK_SUCCESS;
+ }
+ 
+@@ -1408,15 +1430,15 @@ nvk_get_image_memory_requirements(struct nvk_device *dev,
+             dedicated->prefersDedicatedAllocation = true;
+             dedicated->requiresDedicatedAllocation = true;
+          } else if (image->can_compress) {
+-            /* We need dedicated allocations as compressed images have to be
+-             * pinned to VRAM due to nouveau, and we can't have a separate
+-             * memory type that's pinned and non evictable due to the Vulkan API
+-             * disallowing equivalent image properties returning different
+-             * memory types. We aren't allowed to require dedicated allocations
+-             * but we can signal that we prefer them.
++            /* Compressed images are pinned to VRAM and must be a dedicated
++             * allocation so the BO can carry the compressed page and tags.
++             * Requiring it keeps apps from silently falling back to a
++             * non-dedicated allocation, which would lose compression.  If an
++             * app ignores the requirement, nvk_image_plane_bind() still falls
++             * back to the uncompressed PTE kind.
+              */
+             dedicated->prefersDedicatedAllocation = true;
+-            dedicated->requiresDedicatedAllocation = false;
++            dedicated->requiresDedicatedAllocation = true;
+          } else {
+             dedicated->prefersDedicatedAllocation = false;
+             dedicated->requiresDedicatedAllocation = false;

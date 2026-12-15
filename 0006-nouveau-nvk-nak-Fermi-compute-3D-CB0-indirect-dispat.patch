@@ -1,3 +1,92 @@
+diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/from_nir.rs
+index 8b8ce0b..1ad4abb 100644
+--- a/src/nouveau/compiler/nak/from_nir.rs
++++ b/src/nouveau/compiler/nak/from_nir.rs
+@@ -4012,17 +4012,29 @@ impl<'a> ShaderFromNir<'a> {
+                 let mem_type = MemType::from_size(size_B, false);
+ 
+                 let addr = self.get_src(&srcs[1]);
+-                let locked = b.alloc_ssa(RegFile::Pred);
++                if self.sm.sm() < 30 {
++                    b.push_op(OpStSCheckUnlock {
++                        locked: Dst::None,
++                        addr,
++                        data,
++                        offset: intrin.base(),
++                        mem_type,
++                    });
++                    let locked_gpr = b.copy(1.into());
++                    self.set_dst(intrin.def.as_def(), locked_gpr.into());
++                } else {
++                    let locked = b.alloc_ssa(RegFile::Pred);
+ 
+-                b.push_op(OpStSCheckUnlock {
+-                    locked: locked.into(),
+-                    addr,
+-                    data,
+-                    offset: intrin.base(),
+-                    mem_type,
+-                });
+-                let locked_gpr = b.sel(locked.into(), 1.into(), 0.into());
+-                self.set_dst(intrin.def.as_def(), locked_gpr.into());
++                    b.push_op(OpStSCheckUnlock {
++                        locked: locked.into(),
++                        addr,
++                        data,
++                        offset: intrin.base(),
++                        mem_type,
++                    });
++                    let locked_gpr = b.sel(locked.into(), 1.into(), 0.into());
++                    self.set_dst(intrin.def.as_def(), locked_gpr.into());
++                }
+             }
+             nir_intrinsic_emit_vertex_nv | nir_intrinsic_end_primitive_nv => {
+                 assert!(intrin.def.bit_size() == 32);
+diff --git a/src/nouveau/compiler/nak/sm20.rs b/src/nouveau/compiler/nak/sm20.rs
+index e9f4198..62546a8 100644
+--- a/src/nouveau/compiler/nak/sm20.rs
++++ b/src/nouveau/compiler/nak/sm20.rs
+@@ -2475,12 +2475,17 @@ impl SM20Op for OpLdSharedLock {
+     }
+ 
+     fn encode(&self, e: &mut SM20Encoder<'_>) {
+-        e.set_opcode(SM20Unit::Mem, 0x2a);
++        if e.sm.sm() < 30 {
++            e.set_opcode(SM20Unit::Mem, 0x31);
++            e.set_pred_dst(50..53, &self.locked);
++        } else {
++            e.set_opcode(SM20Unit::Mem, 0x2a);
++            e.set_pred_dst2(8..10, 58..59, &self.locked);
++        }
+         e.set_mem_type(5..8, self.mem_type);
+         e.set_dst(14..20, &self.dst);
+         e.set_reg_src(20..26, &self.addr);
+         e.set_field(26..50, self.offset);
+-        e.set_pred_dst2(8..10, 58..59, &self.locked);
+     }
+ }
+ 
+@@ -2521,12 +2526,16 @@ impl SM20Op for OpStSCheckUnlock {
+     }
+ 
+     fn encode(&self, e: &mut SM20Encoder<'_>) {
+-        e.set_opcode(SM20Unit::Mem, 0x2e);
++        if e.sm.sm() < 30 {
++            e.set_opcode(SM20Unit::Mem, 0x33);
++        } else {
++            e.set_opcode(SM20Unit::Mem, 0x2e);
++            e.set_pred_dst2(8..10, 58..59, &self.locked);
++        }
+         e.set_mem_type(5..8, self.mem_type);
+         e.set_reg_src(14..20, &self.data);
+         e.set_reg_src(20..26, &self.addr);
+         e.set_field(26..50, self.offset);
+-        e.set_pred_dst2(8..10, 58..59, &self.locked);
+     }
+ }
+ 
+diff --git a/src/nouveau/vulkan/nvk_cmd_dispatch.c b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+index 7631ef6..433d9b4 100644
 --- a/src/nouveau/vulkan/nvk_cmd_dispatch.c
 +++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c
 @@ -17,6 +17,8 @@
@@ -52,7 +141,7 @@
  VkResult
  nvk_push_dispatch_state_init(struct nvk_queue *queue, struct nv_push *p)
  {
-@@ -340,37 +378,19 @@
+@@ -340,37 +378,19 @@ nvk_mme_add_cs_invocations(struct mme_builder *b)
     mme_free_reg64(b, accum);
  }
  
@@ -97,7 +186,7 @@
  
     for (uint32_t c = 0; c < shader->cbuf_map.cbuf_count; c++) {
        const struct nvk_cbuf *cbuf = &shader->cbuf_map.cbufs[c];
-@@ -449,7 +469,40 @@
+@@ -449,7 +469,40 @@ nvk_cmd_dispatch_fermi(struct nvk_cmd_buffer *cmd,
        .d1 = local_size[1],
     });
     P_NV90C0_SET_CTA_THREAD_DIMENSION_B(p, local_size[2]);
@@ -138,7 +227,7 @@
     P_MTHD(p, NV90C0, SET_CTA_RASTER_SIZE_A);
     P_NV90C0_SET_CTA_RASTER_SIZE_A(p, {
        .width = group_count[0],
-@@ -465,20 +518,28 @@
+@@ -465,20 +518,28 @@ nvk_cmd_dispatch_fermi(struct nvk_cmd_buffer *cmd,
     P_MTHD(p, NV90C0, WAIT_REF_COUNT);
     P_INLINE_DATA(p, 1);
  
@@ -176,7 +265,7 @@
        });
     }
  
-@@ -673,6 +734,79 @@
+@@ -673,6 +734,79 @@ nvk_CmdDispatchIndirect2KHR(VkCommandBuffer commandBuffer,
     uint32_t global_size[3] = { 0, 0, 0 };
     nvk_flush_compute_state(cmd, base_workgroup, global_size);
  
@@ -256,9 +345,11 @@
     uint64_t qmd_addr = 0, root_desc_addr = 0;
     VkResult result = nvk_cmd_flush_cs_qmd(cmd, &cmd->state, global_size,
                                            &qmd_addr, &root_desc_addr);
+diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw.c
+index b6e52d2..899a06d 100644
 --- a/src/nouveau/vulkan/nvk_cmd_draw.c
 +++ b/src/nouveau/vulkan/nvk_cmd_draw.c
-@@ -668,6 +668,7 @@
+@@ -668,6 +668,7 @@ nvk_push_draw_state_init(struct nvk_queue *queue, struct nv_push *p)
  
     /* Store the address to CB0 in a pair of state registers */
     uint64_t cb0_addr = queue->draw_cb0->va->addr;
@@ -266,9 +357,11 @@
     P_MTHD(p, NV9097, SET_MME_SHADOW_SCRATCH(NVK_MME_SCRATCH_CB0_ADDR_HI));
     P_NV9097_SET_MME_SHADOW_SCRATCH(p, NVK_MME_SCRATCH_CB0_ADDR_HI, cb0_addr >> 32);
     P_NV9097_SET_MME_SHADOW_SCRATCH(p, NVK_MME_SCRATCH_CB0_ADDR_LO, cb0_addr);
+diff --git a/src/nouveau/vulkan/nvk_device.h b/src/nouveau/vulkan/nvk_device.h
+index 5359e66..ea15ac9 100644
 --- a/src/nouveau/vulkan/nvk_device.h
 +++ b/src/nouveau/vulkan/nvk_device.h
-@@ -59,6 +59,7 @@
+@@ -59,6 +59,7 @@ struct nvk_device {
     struct nvk_heap event_heap;
     struct nvk_heap qmd_heap;
     struct nvk_slm_area slm;
@@ -276,27 +369,11 @@
     struct nvkmd_mem *vab_memory;
  
     struct u_printf_ctx printf;
---- a/src/nouveau/vulkan/nvk_mme.h
-+++ b/src/nouveau/vulkan/nvk_mme.h
-@@ -44,6 +44,7 @@
-    NVK_MME_DRAW_MESH,
-    NVK_MME_DRAW_MESH_INDIRECT,
-    NVK_MME_DRAW_MESH_INDIRECT_COUNT,
-+   NVK_MME_LAUNCH_GRID_INDIRECT,
- 
-    NVK_MME_COUNT,
- };
-@@ -259,6 +260,7 @@
- void nvk_mme_draw_mesh(struct mme_builder *b);
- void nvk_mme_draw_mesh_indirect(struct mme_builder *b);
- void nvk_mme_draw_mesh_indirect_count(struct mme_builder *b);
-+void nvk_mme_launch_grid_indirect(struct mme_builder *b);
- 
- uint32_t nvk_mme_tess_params(mesa_shader_stage stage,
-                              enum nak_ts_domain domain,
+diff --git a/src/nouveau/vulkan/nvk_mme.c b/src/nouveau/vulkan/nvk_mme.c
+index 5070bec..e93729d 100644
 --- a/src/nouveau/vulkan/nvk_mme.c
 +++ b/src/nouveau/vulkan/nvk_mme.c
-@@ -40,6 +40,7 @@
+@@ -40,6 +40,7 @@ static const nvk_mme_builder_func mme_builders[NVK_MME_COUNT] = {
     [NVK_MME_DRAW_MESH]                     = nvk_mme_draw_mesh,
     [NVK_MME_DRAW_MESH_INDIRECT]            = nvk_mme_draw_mesh_indirect,
     [NVK_MME_DRAW_MESH_INDIRECT_COUNT]      = nvk_mme_draw_mesh_indirect_count,
@@ -304,9 +381,31 @@
  };
  
  static const struct nvk_mme_test_case *mme_tests[NVK_MME_COUNT] = {
+diff --git a/src/nouveau/vulkan/nvk_mme.h b/src/nouveau/vulkan/nvk_mme.h
+index c419fe2..99fb9c0 100644
+--- a/src/nouveau/vulkan/nvk_mme.h
++++ b/src/nouveau/vulkan/nvk_mme.h
+@@ -44,6 +44,7 @@ enum nvk_mme {
+    NVK_MME_DRAW_MESH,
+    NVK_MME_DRAW_MESH_INDIRECT,
+    NVK_MME_DRAW_MESH_INDIRECT_COUNT,
++   NVK_MME_LAUNCH_GRID_INDIRECT,
+ 
+    NVK_MME_COUNT,
+ };
+@@ -259,6 +260,7 @@ void nvk_mme_set_statistics_counters(struct mme_builder *b);
+ void nvk_mme_draw_mesh(struct mme_builder *b);
+ void nvk_mme_draw_mesh_indirect(struct mme_builder *b);
+ void nvk_mme_draw_mesh_indirect_count(struct mme_builder *b);
++void nvk_mme_launch_grid_indirect(struct mme_builder *b);
+ 
+ uint32_t nvk_mme_tess_params(mesa_shader_stage stage,
+                              enum nak_ts_domain domain,
+diff --git a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
+index 30456d1..dfb7163 100644
 --- a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
 +++ b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
-@@ -1066,6 +1066,50 @@
+@@ -1066,6 +1066,50 @@ try_add_bound_su(struct nvk_bound_su_map *map,
     return true;
  }
  
@@ -357,7 +456,7 @@
  static bool
  lower_image_intrin(nir_builder *b, nir_intrinsic_instr *intrin,
                     const struct lower_descriptors_ctx *ctx)
-@@ -1104,6 +1148,24 @@
+@@ -1104,6 +1148,24 @@ lower_image_intrin(nir_builder *b, nir_intrinsic_instr *intrin,
                                          nir_image_intrinsic_type_default);
              return true;
           }
@@ -382,86 +481,3 @@
        }
     }
  
---- a/src/nouveau/compiler/nak/sm20.rs
-+++ b/src/nouveau/compiler/nak/sm20.rs
-@@ -2475,12 +2475,17 @@
-     }
- 
-     fn encode(&self, e: &mut SM20Encoder<'_>) {
--        e.set_opcode(SM20Unit::Mem, 0x2a);
-+        if e.sm.sm() < 30 {
-+            e.set_opcode(SM20Unit::Mem, 0x31);
-+            e.set_pred_dst(50..53, &self.locked);
-+        } else {
-+            e.set_opcode(SM20Unit::Mem, 0x2a);
-+            e.set_pred_dst2(8..10, 58..59, &self.locked);
-+        }
-         e.set_mem_type(5..8, self.mem_type);
-         e.set_dst(14..20, &self.dst);
-         e.set_reg_src(20..26, &self.addr);
-         e.set_field(26..50, self.offset);
--        e.set_pred_dst2(8..10, 58..59, &self.locked);
-     }
- }
- 
-@@ -2521,12 +2526,16 @@
-     }
- 
-     fn encode(&self, e: &mut SM20Encoder<'_>) {
--        e.set_opcode(SM20Unit::Mem, 0x2e);
-+        if e.sm.sm() < 30 {
-+            e.set_opcode(SM20Unit::Mem, 0x33);
-+        } else {
-+            e.set_opcode(SM20Unit::Mem, 0x2e);
-+            e.set_pred_dst2(8..10, 58..59, &self.locked);
-+        }
-         e.set_mem_type(5..8, self.mem_type);
-         e.set_reg_src(14..20, &self.data);
-         e.set_reg_src(20..26, &self.addr);
-         e.set_field(26..50, self.offset);
--        e.set_pred_dst2(8..10, 58..59, &self.locked);
-     }
- }
- 
---- a/src/nouveau/compiler/nak/from_nir.rs
-+++ b/src/nouveau/compiler/nak/from_nir.rs
-@@ -4008,17 +4008,29 @@
-                 let mem_type = MemType::from_size(size_B, false);
- 
-                 let addr = self.get_src(&srcs[1]);
--                let locked = b.alloc_ssa(RegFile::Pred);
-+                if self.sm.sm() < 30 {
-+                    b.push_op(OpStSCheckUnlock {
-+                        locked: Dst::None,
-+                        addr,
-+                        data,
-+                        offset: intrin.base(),
-+                        mem_type,
-+                    });
-+                    let locked_gpr = b.copy(1.into());
-+                    self.set_dst(intrin.def.as_def(), locked_gpr.into());
-+                } else {
-+                    let locked = b.alloc_ssa(RegFile::Pred);
- 
--                b.push_op(OpStSCheckUnlock {
--                    locked: locked.into(),
--                    addr,
--                    data,
--                    offset: intrin.base(),
--                    mem_type,
--                });
--                let locked_gpr = b.sel(locked.into(), 1.into(), 0.into());
--                self.set_dst(intrin.def.as_def(), locked_gpr.into());
-+                    b.push_op(OpStSCheckUnlock {
-+                        locked: locked.into(),
-+                        addr,
-+                        data,
-+                        offset: intrin.base(),
-+                        mem_type,
-+                    });
-+                    let locked_gpr = b.sel(locked.into(), 1.into(), 0.into());
-+                    self.set_dst(intrin.def.as_def(), locked_gpr.into());
-+                }
-             }
-             nir_intrinsic_emit_vertex_nv | nir_intrinsic_end_primitive_nv => {
-                 assert!(intrin.def.bit_size() == 32);

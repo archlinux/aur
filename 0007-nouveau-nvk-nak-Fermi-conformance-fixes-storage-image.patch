@@ -1,7 +1,8 @@
 diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/from_nir.rs
---- a/src/nouveau/compiler/nak/from_nir.rs	2026-11-30 11:34:18.118626020 +0200
-+++ b/src/nouveau/compiler/nak/from_nir.rs	2026-11-30 11:34:18.120734844 +0200
-@@ -2237,9 +2237,13 @@
+index 1ad4abb..4ea5220 100644
+--- a/src/nouveau/compiler/nak/from_nir.rs
++++ b/src/nouveau/compiler/nak/from_nir.rs
+@@ -2237,9 +2237,13 @@ impl<'a> ShaderFromNir<'a> {
          intrin: &nir_intrinsic_instr,
          dim: ImageDim,
      ) -> Src {
@@ -16,7 +17,7 @@ diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/fro
          SSARef::try_from(&vec[0..comps]).unwrap().into()
      }
  
-@@ -2347,17 +2351,21 @@
+@@ -2347,17 +2351,21 @@ impl<'a> ShaderFromNir<'a> {
                  }
              }
              nir_intrinsic_as_uniform => {
@@ -48,7 +49,7 @@ diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/fro
              }
              nir_intrinsic_convert_alu_types => {
                  let src_base_type = intrin.src_type().base_type();
-@@ -2575,7 +2583,7 @@
+@@ -2575,7 +2583,7 @@ impl<'a> ShaderFromNir<'a> {
  
                  self.set_dst(&intrin.def, dst.into());
              }
@@ -57,7 +58,7 @@ diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/fro
                  assert!(srcs[0].bit_size() == 1);
                  let src = self.get_src(&srcs[0]);
  
-@@ -2640,9 +2648,10 @@
+@@ -2640,9 +2648,10 @@ impl<'a> ShaderFromNir<'a> {
                      });
                  }
              }
@@ -70,7 +71,7 @@ diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/fro
                  let dim = self.get_image_dim(intrin);
                  let coord = self.get_image_coord(intrin, dim);
                  // let sample = self.get_src(&srcs[2]);
-@@ -2653,9 +2662,10 @@
+@@ -2653,9 +2662,10 @@ impl<'a> ShaderFromNir<'a> {
                  assert!(bits % 32 == 0);
                  let dst = b.alloc_ssa_vec(RegFile::GPR, (bits / 32) as u8);
  
@@ -83,7 +84,7 @@ diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/fro
                      if intrin.def.bit_size() == 64 {
                          SSARef::from([
                              self.get_ssa(srcs[3].as_def())[0],
-@@ -2678,24 +2688,81 @@
+@@ -2678,24 +2688,81 @@ impl<'a> ShaderFromNir<'a> {
                  let is_reduction =
                      atom_op.is_reduction() && intrin.def.components_read() == 0;
  
@@ -183,12 +184,15 @@ diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/fro
              nir_intrinsic_suclamp_nv => {
                  let coords = self.get_src(&srcs[0]);
 diff --git a/src/nouveau/compiler/nak/ir.rs b/src/nouveau/compiler/nak/ir.rs
---- a/src/nouveau/compiler/nak/ir.rs	2026-11-30 11:34:18.124740316 +0200
-+++ b/src/nouveau/compiler/nak/ir.rs	2026-11-30 11:34:18.126021247 +0200
-@@ -5697,6 +5697,31 @@
+index dca508a..8922f08 100644
+--- a/src/nouveau/compiler/nak/ir.rs
++++ b/src/nouveau/compiler/nak/ir.rs
+@@ -5695,6 +5695,31 @@ impl DisplayOp for OpSuLd {
+ }
+ impl_display_for_op!(OpSuLd);
  
- #[repr(C)]
- #[derive(SrcsAsSlice, DstsAsSlice)]
++#[repr(C)]
++#[derive(SrcsAsSlice, DstsAsSlice)]
 +pub struct OpSuLea {
 +    pub dst: Dst,
 +    pub oob: Dst,
@@ -212,12 +216,10 @@ diff --git a/src/nouveau/compiler/nak/ir.rs b/src/nouveau/compiler/nak/ir.rs
 +}
 +impl_display_for_op!(OpSuLea);
 +
-+#[repr(C)]
-+#[derive(SrcsAsSlice, DstsAsSlice)]
+ #[repr(C)]
+ #[derive(SrcsAsSlice, DstsAsSlice)]
  pub struct OpSuSt {
-     pub image_access: ImageAccess,
-     pub image_dim: ImageDim,
-@@ -8153,6 +8178,7 @@
+@@ -8153,6 +8178,7 @@ pub enum Op {
      Txd(Box<OpTxd>),
      Txq(Box<OpTxq>),
      SuLd(Box<OpSuLd>),
@@ -225,7 +227,7 @@ diff --git a/src/nouveau/compiler/nak/ir.rs b/src/nouveau/compiler/nak/ir.rs
      SuSt(Box<OpSuSt>),
      SuAtom(Box<OpSuAtom>),
      SuClamp(Box<OpSuClamp>),
-@@ -8332,6 +8358,7 @@
+@@ -8332,6 +8358,7 @@ impl Op {
  
              // Surface ops
              Op::SuLd(_)
@@ -233,7 +235,7 @@ diff --git a/src/nouveau/compiler/nak/ir.rs b/src/nouveau/compiler/nak/ir.rs
              | Op::SuSt(_)
              | Op::SuAtom(_)
              | Op::SuLdGa(_)
-@@ -8520,6 +8547,7 @@
+@@ -8520,6 +8547,7 @@ impl Op {
  
              // Surface ops
              Op::SuLd(_)
@@ -241,7 +243,7 @@ diff --git a/src/nouveau/compiler/nak/ir.rs b/src/nouveau/compiler/nak/ir.rs
              | Op::SuSt(_)
              | Op::SuAtom(_)
              | Op::SuLdGa(_)
-@@ -8919,6 +8947,7 @@
+@@ -8919,6 +8947,7 @@ impl Instr {
              Op::St(op) => op.access.space != MemSpace::Local,
              Op::SuAtom(_)
              | Op::SuLd(_)
@@ -249,7 +251,7 @@ diff --git a/src/nouveau/compiler/nak/ir.rs b/src/nouveau/compiler/nak/ir.rs
              | Op::SuSt(_)
              | Op::SuLdGa(_)
              | Op::SuStGa(_) => true,
-@@ -9065,6 +9094,7 @@
+@@ -9065,6 +9094,7 @@ impl Instr {
              | Op::Txd(_)
              | Op::Txq(_)
              | Op::SuLd(_)
@@ -258,9 +260,10 @@ diff --git a/src/nouveau/compiler/nak/ir.rs b/src/nouveau/compiler/nak/ir.rs
              | Op::SuAtom(_)
              | Op::SuClamp(_)
 diff --git a/src/nouveau/compiler/nak/opt_instr_sched_common.rs b/src/nouveau/compiler/nak/opt_instr_sched_common.rs
---- a/src/nouveau/compiler/nak/opt_instr_sched_common.rs	2026-11-30 11:34:18.130248156 +0200
-+++ b/src/nouveau/compiler/nak/opt_instr_sched_common.rs	2026-11-30 11:34:18.131288124 +0200
-@@ -164,6 +164,7 @@
+index d1e5553..c5f34d4 100644
+--- a/src/nouveau/compiler/nak/opt_instr_sched_common.rs
++++ b/src/nouveau/compiler/nak/opt_instr_sched_common.rs
+@@ -164,6 +164,7 @@ pub fn side_effect_type(op: &Op) -> SideEffect {
  
          // Surface ops
          Op::SuLd(_)
@@ -268,7 +271,7 @@ diff --git a/src/nouveau/compiler/nak/opt_instr_sched_common.rs b/src/nouveau/co
          | Op::SuSt(_)
          | Op::SuAtom(_)
          | Op::SuLdGa(_)
-@@ -294,6 +295,7 @@
+@@ -294,6 +295,7 @@ pub fn estimate_variable_latency(sm: &ShaderModelInfo, op: &Op) -> u32 {
  
          // Surface ops
          Op::SuLd(_)
@@ -277,9 +280,10 @@ diff --git a/src/nouveau/compiler/nak/opt_instr_sched_common.rs b/src/nouveau/co
          | Op::SuAtom(_)
          | Op::SuLdGa(_)
 diff --git a/src/nouveau/compiler/nak/sm20.rs b/src/nouveau/compiler/nak/sm20.rs
---- a/src/nouveau/compiler/nak/sm20.rs	2026-11-30 11:34:18.134921933 +0200
-+++ b/src/nouveau/compiler/nak/sm20.rs	2026-11-30 11:34:18.136052977 +0200
-@@ -1620,39 +1620,8 @@
+index 62546a8..fc641d0 100644
+--- a/src/nouveau/compiler/nak/sm20.rs
++++ b/src/nouveau/compiler/nak/sm20.rs
+@@ -1620,39 +1620,8 @@ impl SM20Op for OpShfl {
          self.reduce_lane_c_imm();
      }
  
@@ -321,7 +325,7 @@ diff --git a/src/nouveau/compiler/nak/sm20.rs b/src/nouveau/compiler/nak/sm20.rs
      }
  }
  
-@@ -2311,8 +2280,7 @@
+@@ -2311,8 +2280,7 @@ impl SM20Op for OpSuLd {
          let dim_bits: u8 = match self.image_dim {
              ImageDim::_1D | ImageDim::_1DBuffer => 0,
              ImageDim::_2D => 1,
@@ -331,7 +335,7 @@ diff --git a/src/nouveau/compiler/nak/sm20.rs b/src/nouveau/compiler/nak/sm20.rs
          };
          e.set_field(44..46, dim_bits);
          e.set_bit(46, true);
-@@ -2320,6 +2288,33 @@
+@@ -2320,6 +2288,33 @@ impl SM20Op for OpSuLd {
      }
  }
  
@@ -365,7 +369,7 @@ diff --git a/src/nouveau/compiler/nak/sm20.rs b/src/nouveau/compiler/nak/sm20.rs
  impl SM20Op for OpSuSt {
      fn legalize(&mut self, b: &mut LegalizeBuilder) {
          use RegFile::GPR;
-@@ -2348,8 +2343,7 @@
+@@ -2348,8 +2343,7 @@ impl SM20Op for OpSuSt {
          let dim_bits: u8 = match self.image_dim {
              ImageDim::_1D | ImageDim::_1DBuffer => 0,
              ImageDim::_2D => 1,
@@ -375,7 +379,7 @@ diff --git a/src/nouveau/compiler/nak/sm20.rs b/src/nouveau/compiler/nak/sm20.rs
          };
          e.set_field(44..46, dim_bits);
          e.set_bit(46, true);
-@@ -3127,6 +3121,7 @@
+@@ -3127,6 +3121,7 @@ macro_rules! sm20_op_match {
              Op::SuEau($x) => $y,
              Op::IMadSp($x) => $y,
              Op::SuLd($x) => $y,
@@ -384,9 +388,10 @@ diff --git a/src/nouveau/compiler/nak/sm20.rs b/src/nouveau/compiler/nak/sm20.rs
              Op::SuLdGa($x) => $y,
              Op::SuStGa($x) => $y,
 diff --git a/src/nouveau/compiler/nak_nir.c b/src/nouveau/compiler/nak_nir.c
---- a/src/nouveau/compiler/nak_nir.c	2026-11-30 11:34:18.139823196 +0200
-+++ b/src/nouveau/compiler/nak_nir.c	2026-11-30 11:34:18.140799620 +0200
-@@ -1576,6 +1576,65 @@
+index 33ed6da..ac75c5d 100644
+--- a/src/nouveau/compiler/nak_nir.c
++++ b/src/nouveau/compiler/nak_nir.c
+@@ -1576,6 +1576,65 @@ nak_nir_gather_mesh_outputs(nir_shader *nir, struct lower_mesh_intrinsics_ctx *c
     return progress;
  }
  
@@ -452,7 +457,7 @@ diff --git a/src/nouveau/compiler/nak_nir.c b/src/nouveau/compiler/nak_nir.c
  void
  nak_lower_nir_before_linking(nir_shader *nir, const struct nak_compiler *nak)
  {
-@@ -1658,7 +1717,11 @@
+@@ -1658,7 +1717,11 @@ nak_postprocess_nir(nir_shader *nir,
        .lower_elect = true,
        .lower_quad_vote = true,
        .lower_inverse_ballot = true,
@@ -465,7 +470,7 @@ diff --git a/src/nouveau/compiler/nak_nir.c b/src/nouveau/compiler/nak_nir.c
     };
     OPT(nir, nir_opt_uniform_subgroup, &subgroups_options);
     OPT(nir, nir_lower_subgroups, &subgroups_options);
-@@ -1715,6 +1778,10 @@
+@@ -1715,6 +1778,10 @@ nak_postprocess_nir(nir_shader *nir,
     }
  
     OPT(nir, nak_nir_lower_scan_reduce, nak);
@@ -477,9 +482,10 @@ diff --git a/src/nouveau/compiler/nak_nir.c b/src/nouveau/compiler/nak_nir.c
     nak_optimize_nir(nir, nak);
  
 diff --git a/src/nouveau/compiler/nak_nir_lower_tex.c b/src/nouveau/compiler/nak_nir_lower_tex.c
---- a/src/nouveau/compiler/nak_nir_lower_tex.c	2026-11-30 11:34:18.144516491 +0200
-+++ b/src/nouveau/compiler/nak_nir_lower_tex.c	2026-11-30 11:34:18.146041219 +0200
-@@ -396,7 +396,7 @@
+index 8064150..3b279ff 100644
+--- a/src/nouveau/compiler/nak_nir_lower_tex.c
++++ b/src/nouveau/compiler/nak_nir_lower_tex.c
+@@ -396,7 +396,7 @@ lower_tex(nir_builder *b, nir_tex_instr *tex, const struct nak_compiler *nak)
           nir_tex_instr_add_src(tex, nir_tex_src_backend2,
                                 nir_vec(b, src1, src1_comps));
        }
@@ -488,7 +494,7 @@ diff --git a/src/nouveau/compiler/nak_nir_lower_tex.c b/src/nouveau/compiler/nak
        nir_def *src[8] = { NULL, };
        unsigned src_comps = 0;
  
-@@ -451,6 +451,57 @@
+@@ -451,6 +451,57 @@ lower_tex(nir_builder *b, nir_tex_instr *tex, const struct nak_compiler *nak)
           nir_tex_instr_add_src(tex, nir_tex_src_backend2,
                                 nir_vec(b, src + 4, 4));
        }
@@ -546,7 +552,7 @@ diff --git a/src/nouveau/compiler/nak_nir_lower_tex.c b/src/nouveau/compiler/nak
     } else {
        UNREACHABLE("Unsupported shader model");
     }
-@@ -883,6 +934,60 @@
+@@ -883,6 +934,60 @@ lower_image_txq(nir_builder *b, nir_intrinsic_instr *intrin,
     return true;
  }
  
@@ -607,7 +613,7 @@ diff --git a/src/nouveau/compiler/nak_nir_lower_tex.c b/src/nouveau/compiler/nak
  static bool
  lower_tex_instr(nir_builder *b, nir_instr *instr, void *_data)
  {
-@@ -912,12 +1017,20 @@
+@@ -912,12 +1017,20 @@ lower_tex_instr(nir_builder *b, nir_instr *instr, void *_data)
     case nir_instr_type_intrinsic: {
        nir_intrinsic_instr *intrin = nir_instr_as_intrinsic(instr);
        switch (intrin->intrinsic) {
@@ -630,9 +636,10 @@ diff --git a/src/nouveau/compiler/nak_nir_lower_tex.c b/src/nouveau/compiler/nak
        }
  
 diff --git a/src/nouveau/vulkan/nvk_buffer_view.c b/src/nouveau/vulkan/nvk_buffer_view.c
---- a/src/nouveau/vulkan/nvk_buffer_view.c	2026-11-30 11:34:18.149642487 +0200
-+++ b/src/nouveau/vulkan/nvk_buffer_view.c	2026-11-30 11:34:18.150835570 +0200
-@@ -97,10 +97,11 @@
+index e0f8a4a..efadf24 100644
+--- a/src/nouveau/vulkan/nvk_buffer_view.c
++++ b/src/nouveau/vulkan/nvk_buffer_view.c
+@@ -97,10 +97,11 @@ nvk_CreateBufferView(VkDevice _device,
                                                        view->vk.elements);
           } else {
              uint8_t rt_fmt = nil_format_to_color_target(format);
@@ -646,8 +653,9 @@ diff --git a/src/nouveau/vulkan/nvk_buffer_view.c b/src/nouveau/vulkan/nvk_buffe
                 .format = ((uint32_t)rt_fmt << 4) | (0x14u << 12),
                 .tile_mode = 0,
 diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.c b/src/nouveau/vulkan/nvk_cmd_buffer.c
---- a/src/nouveau/vulkan/nvk_cmd_buffer.c	2026-11-30 11:34:18.154419479 +0200
-+++ b/src/nouveau/vulkan/nvk_cmd_buffer.c	2026-11-30 11:34:18.155395546 +0200
+index 29274c8..0416c47 100644
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.c
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.c
 @@ -29,6 +29,7 @@
  #include "nv_push_cla16f.h"
  #include "nv_push_cl9097.h"
@@ -656,7 +664,7 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.c b/src/nouveau/vulkan/nvk_cmd_bu
  #include "nv_push_cla097.h"
  #include "nv_push_cla0c0.h"
  #include "nv_push_clb06f.h"
-@@ -475,6 +476,7 @@
+@@ -475,6 +476,7 @@ enum nvk_barrier {
     NVK_BARRIER_INVALIDATE_RASTER_CACHE    = 1 << 7,
     NVK_BARRIER_HOST_WFI_INVALIDATE_SYSMEM = 1 << 8,
     NVK_BARRIER_HOST_WFI_FLUSH_SYSMEM      = 1 << 9,
@@ -664,7 +672,7 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.c b/src/nouveau/vulkan/nvk_cmd_bu
  };
  
  static enum nvk_barrier
-@@ -550,6 +552,10 @@
+@@ -550,6 +552,10 @@ nvk_barrier_invalidates(VkPipelineStageFlags2 stages,
     if (access & VK_ACCESS_2_FRAGMENT_SHADING_RATE_ATTACHMENT_READ_BIT_KHR)
        barriers |= NVK_BARRIER_INVALIDATE_RASTER_CACHE;
  
@@ -675,7 +683,7 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.c b/src/nouveau/vulkan/nvk_cmd_bu
     if (access & (VK_ACCESS_2_HOST_READ_BIT | VK_ACCESS_2_HOST_WRITE_BIT))
        barriers |= NVK_BARRIER_HOST_WFI_FLUSH_SYSMEM;
  
-@@ -671,6 +677,9 @@
+@@ -671,6 +677,9 @@ nvk_cmd_flush_wait_dep(struct nvk_cmd_buffer *cmd,
           if (nvk_cmd_buffer_queue_flags(cmd) & VK_QUEUE_VIDEO_DECODE_BIT_KHR) {
              struct nv_push *p = nvk_cmd_buffer_push(cmd, 2);
              __push_immd(p, SUBC_NV90B5, NVA16F_WFI, 0);
@@ -685,7 +693,7 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.c b/src/nouveau/vulkan/nvk_cmd_bu
           } else {
              struct nv_push *p = nvk_cmd_buffer_push(cmd, 5);
              P_MTHD(p, NV90B5, LINE_LENGTH_IN);
-@@ -778,7 +787,8 @@
+@@ -778,7 +787,8 @@ nvk_cmd_invalidate_deps(struct nvk_cmd_buffer *cmd,
                      NVK_BARRIER_INVALIDATE_RASTER_CACHE |
                      NVK_BARRIER_INVALIDATE_SHADER_DATA |
                      NVK_BARRIER_INVALIDATE_CONSTANT |
@@ -695,7 +703,7 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.c b/src/nouveau/vulkan/nvk_cmd_bu
  
     if (!(engines & NVKMD_ENGINE_COMPUTE))
        barriers &= ~NVK_BARRIER_INVALIDATE_QMD_DATA;
-@@ -840,6 +850,11 @@
+@@ -840,6 +850,11 @@ nvk_cmd_invalidate_deps(struct nvk_cmd_buffer *cmd,
              .global_data = (barriers & NVK_BARRIER_INVALIDATE_SHADER_DATA) != 0,
              .constant = (barriers & NVK_BARRIER_INVALIDATE_CONSTANT) != 0,
           });
@@ -707,7 +715,7 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.c b/src/nouveau/vulkan/nvk_cmd_bu
        }
     }
  
-@@ -875,6 +890,10 @@
+@@ -875,6 +890,10 @@ nvk_cmd_invalidate_deps(struct nvk_cmd_buffer *cmd,
        }
     }
  
@@ -719,9 +727,10 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.c b/src/nouveau/vulkan/nvk_cmd_bu
         pdev->info.cls_compute >= MAXWELL_COMPUTE_B)
        P_IMMD(p, NVB1C0, INVALIDATE_SKED_CACHES, 0);
 diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.h b/src/nouveau/vulkan/nvk_cmd_buffer.h
---- a/src/nouveau/vulkan/nvk_cmd_buffer.h	2026-11-30 11:34:18.159090204 +0200
-+++ b/src/nouveau/vulkan/nvk_cmd_buffer.h	2026-11-30 11:34:18.160141511 +0200
-@@ -213,6 +213,9 @@
+index e4b9de6..e297abd 100644
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.h
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.h
+@@ -213,6 +213,9 @@ struct nvk_graphics_state {
     /* Used for meta save/restore */
     VkDeviceAddressRangeKHR vb0;
  
@@ -732,12 +741,14 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.h b/src/nouveau/vulkan/nvk_cmd_bu
     struct vk_vertex_input_state _dynamic_vi;
     struct vk_sample_locations_state _dynamic_sl;
 diff --git a/src/nouveau/vulkan/nvk_cmd_copy.c b/src/nouveau/vulkan/nvk_cmd_copy.c
---- a/src/nouveau/vulkan/nvk_cmd_copy.c	2026-11-30 11:34:18.163934973 +0200
-+++ b/src/nouveau/vulkan/nvk_cmd_copy.c	2026-11-30 11:34:18.164937914 +0200
-@@ -307,14 +307,133 @@
+index c755f08..ae45e95 100644
+--- a/src/nouveau/vulkan/nvk_cmd_copy.c
++++ b/src/nouveau/vulkan/nvk_cmd_copy.c
+@@ -306,15 +306,134 @@ nouveau_copy_remap_is_identity(const struct nouveau_copy *copy)
+    return true;
  }
  
- static void
++static void
 +nouveau_copy_rect_fermi_ce(struct nvk_cmd_buffer *cmd,
 +                           struct nouveau_copy *copy)
 +{
@@ -849,7 +860,7 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_copy.c b/src/nouveau/vulkan/nvk_cmd_copy
 +   }
 +}
 +
-+static void
+ static void
  nouveau_copy_rect(struct nvk_cmd_buffer *cmd,
                    struct nouveau_copy *copy,
                    uint8_t data_transfer_type)
@@ -872,7 +883,7 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_copy.c b/src/nouveau/vulkan/nvk_cmd_copy
     }
     uint32_t src_bw, dst_bw;
     if (copy->remap.comp_size > 0) {
-@@ -1030,7 +1149,7 @@
+@@ -1030,7 +1149,7 @@ nvk_cmd_m2mf_linear_copy(struct nvk_cmd_buffer *cmd,
     P_IMMD(p, NV9039, LAUNCH_DMA, {
        .src_memory_layout = SRC_MEMORY_LAYOUT_PITCH,
        .dst_memory_layout = DST_MEMORY_LAYOUT_PITCH,
@@ -882,9 +893,10 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_copy.c b/src/nouveau/vulkan/nvk_cmd_copy
        .semaphore_struct_size = SEMAPHORE_STRUCT_SIZE_ONE_WORD,
     });
 diff --git a/src/nouveau/vulkan/nvk_cmd_dispatch.c b/src/nouveau/vulkan/nvk_cmd_dispatch.c
---- a/src/nouveau/vulkan/nvk_cmd_dispatch.c	2026-11-30 11:34:18.168668651 +0200
-+++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c	2026-11-30 11:34:18.169619653 +0200
-@@ -392,6 +392,9 @@
+index 433d9b4..f2bf315 100644
+--- a/src/nouveau/vulkan/nvk_cmd_dispatch.c
++++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+@@ -392,6 +392,9 @@ nvk_cmd_dispatch_fermi_setup(struct nvk_cmd_buffer *cmd,
     struct nv_push *p =
        nvk_cmd_buffer_push(cmd, 8 * shader->cbuf_map.cbuf_count + 64);
  
@@ -894,7 +906,7 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_dispatch.c b/src/nouveau/vulkan/nvk_cmd_
     for (uint32_t c = 0; c < shader->cbuf_map.cbuf_count; c++) {
        const struct nvk_cbuf *cbuf = &shader->cbuf_map.cbufs[c];
        struct nvk_buffer_address ba = { .size = 0 };
-@@ -456,11 +459,14 @@
+@@ -456,11 +459,14 @@ nvk_cmd_dispatch_fermi_setup(struct nvk_cmd_buffer *cmd,
     P_IMMD(p, NV90C0, SET_GRID_PARAM, 1);
     P_IMMD(p, NV90C0, SET_LAUNCH_ID, 0);
  
@@ -911,7 +923,7 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_dispatch.c b/src/nouveau/vulkan/nvk_cmd_
     });
  
     P_MTHD(p, NV90C0, SET_CTA_THREAD_DIMENSION_A);
-@@ -518,30 +524,8 @@
+@@ -518,30 +524,8 @@ nvk_cmd_dispatch_fermi(struct nvk_cmd_buffer *cmd,
     P_MTHD(p, NV90C0, WAIT_REF_COUNT);
     P_INLINE_DATA(p, 1);
  
@@ -944,7 +956,7 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_dispatch.c b/src/nouveau/vulkan/nvk_cmd_
  
     return VK_SUCCESS;
  }
-@@ -781,29 +765,6 @@
+@@ -781,29 +765,6 @@ nvk_CmdDispatchIndirect2KHR(VkCommandBuffer commandBuffer,
        nvk_cmd_buffer_push_indirect(cmd, dispatch_addr,
                                     sizeof(VkDispatchIndirectCommand));
  
@@ -975,8 +987,9 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_dispatch.c b/src/nouveau/vulkan/nvk_cmd_
     }
  
 diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw.c
---- a/src/nouveau/vulkan/nvk_cmd_draw.c	2026-11-30 11:34:18.173062260 +0200
-+++ b/src/nouveau/vulkan/nvk_cmd_draw.c	2026-11-30 11:34:18.174171914 +0200
+index 899a06d..547f85e 100644
+--- a/src/nouveau/vulkan/nvk_cmd_draw.c
++++ b/src/nouveau/vulkan/nvk_cmd_draw.c
 @@ -20,6 +20,7 @@
  #include "vk_standard_sample_locations.h"
  
@@ -985,10 +998,11 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw
  #include "nv_push_cl9097.h"
  #include "nv_push_cl9297.h"
  #include "nv_push_cl90b5.h"
-@@ -740,6 +741,40 @@
+@@ -739,6 +740,40 @@ nvk_cmd_buffer_dirty_render_pass(struct nvk_cmd_buffer *cmd)
+    BITSET_SET(dyn->dirty, MESA_VK_DYNAMIC_RS_DEPTH_CLIP_ENABLE);
  }
  
- static void
++static void
 +nvk_cmd_restore_fermi_cb0(struct nvk_cmd_buffer *cmd)
 +{
 +   const struct nvk_device *dev = nvk_cmd_buffer_device(cmd);
@@ -1022,11 +1036,10 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw
 +   cmd->state.gfx.fermi_cb0_dirty = false;
 +}
 +
-+static void
+ static void
  nvk_cmd_flush_gfx_root_desc(struct nvk_cmd_buffer *cmd,
                              struct nvk_descriptor_state *desc,
-                             size_t offset, size_t size)
-@@ -775,6 +810,9 @@
+@@ -775,6 +810,9 @@ nvk_cmd_flush_gfx_root_desc(struct nvk_cmd_buffer *cmd,
           P_INLINE_ARRAY(p, &root_dw[start_dw_table + table * TABLE_SIZE_DW], len_dw_table);
        }
     } else {
@@ -1036,7 +1049,7 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw
        const uint32_t len_dw = end_dw - start_dw;
  
        struct nv_push *p = nvk_cmd_buffer_push(cmd, 2 + len_dw);
-@@ -802,8 +840,11 @@
+@@ -802,8 +840,11 @@ nvk_cmd_buffer_begin_graphics(struct nvk_cmd_buffer *cmd,
  
        if (nvk_device_physical(dev)->info.cls_eng3d < KEPLER_A) {
           P_IMMD(p, NV9097, INVALIDATE_SHADER_CACHES, {
@@ -1048,7 +1061,7 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw
        } else {
           P_IMMD(p, NVA097, INVALIDATE_SHADER_CACHES_NO_WFI, {
              .constant = CONSTANT_TRUE,
-@@ -886,8 +927,10 @@
+@@ -886,8 +927,10 @@ nvk_cmd_invalidate_graphics_state(struct nvk_cmd_buffer *cmd)
      * We need to reset everything EXCEPT the render pass state.
      */
     struct nvk_rendering_state render_save = cmd->state.gfx.render;
@@ -1059,7 +1072,7 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw
  
     /* We need to keep the flush_root callback */
     cmd->state.gfx.descriptors.flush_root = nvk_cmd_flush_gfx_root_desc;
-@@ -1502,7 +1545,8 @@
+@@ -1502,7 +1545,8 @@ nvk_CmdBeginRendering(VkCommandBuffer commandBuffer,
  
     /* TODO: zcull for depth-stencil */
     struct nvk_zcull_plane *zcull_plane = nvk_get_zcull_plane(render);
@@ -1069,7 +1082,7 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw
        pRenderingInfo->pDepthAttachment != NULL &&
        pRenderingInfo->pDepthAttachment->imageView != VK_NULL_HANDLE &&
        pRenderingInfo->pDepthAttachment->loadOp != VK_ATTACHMENT_LOAD_OP_NONE &&
-@@ -4397,7 +4441,7 @@
+@@ -4397,7 +4441,7 @@ nvk_cmd_flush_gfx_cbufs(struct nvk_cmd_buffer *cmd)
      * parameters and similar MME root table updates always hit the root
      * descriptor table and not some random UBO.
      */
@@ -1078,7 +1091,7 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw
        struct nv_push *p = nvk_cmd_buffer_push(cmd, 2);
        P_1INC(p, NV9097, CALL_MME_MACRO(NVK_MME_SELECT_CB0));
        P_INLINE_DATA(p, 0);
-@@ -4434,6 +4478,9 @@
+@@ -4434,6 +4478,9 @@ nvk_cmd_flush_gfx_bound_tex(struct nvk_cmd_buffer *cmd)
  static void
  nvk_cmd_flush_gfx_state(struct nvk_cmd_buffer *cmd)
  {
@@ -1088,7 +1101,7 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw
     nvk_cmd_buffer_flush_push_descriptors(cmd, &cmd->state.gfx.descriptors);
     nvk_cmd_flush_gfx_dynamic_state(cmd);
     nvk_cmd_flush_gfx_shaders(cmd);
-@@ -6028,27 +6075,41 @@
+@@ -6028,27 +6075,41 @@ nvk_cmd_begin_cond_render_copy_engine(struct nvk_cmd_buffer *cmd,
     /* Frustratingly, the u64s are not packed together */
     const uint64_t operand_a_addr = tmp_addr + 0;
  
@@ -1150,9 +1163,10 @@ diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw
     /* Compare the operands */
     if (nvk_cmd_buffer_last_subchannel(cmd) == SUBC_NV9097) {
 diff --git a/src/nouveau/vulkan/nvk_descriptor_types.h b/src/nouveau/vulkan/nvk_descriptor_types.h
---- a/src/nouveau/vulkan/nvk_descriptor_types.h	2026-11-30 11:34:18.178235152 +0200
-+++ b/src/nouveau/vulkan/nvk_descriptor_types.h	2026-11-30 11:34:18.179354869 +0200
-@@ -33,7 +33,8 @@
+index d0656da..52daa83 100644
+--- a/src/nouveau/vulkan/nvk_descriptor_types.h
++++ b/src/nouveau/vulkan/nvk_descriptor_types.h
+@@ -33,7 +33,8 @@ struct nvk_fermi_su_descriptor {
     uint32_t height;
     uint32_t format;
     uint32_t tile_mode;
@@ -1163,8 +1177,9 @@ diff --git a/src/nouveau/vulkan/nvk_descriptor_types.h b/src/nouveau/vulkan/nvk_
  
  union nvk_image_descriptor {
 diff --git a/src/nouveau/vulkan/nvk_event.c b/src/nouveau/vulkan/nvk_event.c
---- a/src/nouveau/vulkan/nvk_event.c	2026-11-30 11:34:18.183273984 +0200
-+++ b/src/nouveau/vulkan/nvk_event.c	2026-11-30 11:34:18.184318047 +0200
+index c1cfee5..c491b03 100644
+--- a/src/nouveau/vulkan/nvk_event.c
++++ b/src/nouveau/vulkan/nvk_event.c
 @@ -9,6 +9,7 @@
  #include "nvk_device.h"
  #include "nvk_entrypoints.h"
@@ -1173,7 +1188,7 @@ diff --git a/src/nouveau/vulkan/nvk_event.c b/src/nouveau/vulkan/nvk_event.c
  
  #include "vk_synchronization.h"
  
-@@ -217,6 +218,22 @@
+@@ -217,6 +218,22 @@ nvk_event_report_semaphore(struct nvk_cmd_buffer *cmd,
        });
     } else {
        assert(subc == SUBC_NV90B5);
@@ -1197,8 +1212,9 @@ diff --git a/src/nouveau/vulkan/nvk_event.c b/src/nouveau/vulkan/nvk_event.c
  
        P_MTHD(p, NV90B5, SET_SEMAPHORE_A);
 diff --git a/src/nouveau/vulkan/nvk_image.c b/src/nouveau/vulkan/nvk_image.c
---- a/src/nouveau/vulkan/nvk_image.c	2026-11-30 11:34:18.187945391 +0200
-+++ b/src/nouveau/vulkan/nvk_image.c	2026-11-30 11:34:18.188991248 +0200
+index 0ba9c29..84962ba 100644
+--- a/src/nouveau/vulkan/nvk_image.c
++++ b/src/nouveau/vulkan/nvk_image.c
 @@ -19,6 +19,7 @@
  #include "nil.h"
  #include "vk_enum_defines.h"
@@ -1207,7 +1223,7 @@ diff --git a/src/nouveau/vulkan/nvk_image.c b/src/nouveau/vulkan/nvk_image.c
  #include "clb097.h"
  #include "clb197.h"
  #include "clc197.h"
-@@ -92,15 +93,17 @@
+@@ -92,15 +93,17 @@ nvk_get_image_plane_format_features(const struct nvk_physical_device *pdev,
        features |= VK_FORMAT_FEATURE_2_BLIT_DST_BIT;
     }
  
@@ -1234,9 +1250,10 @@ diff --git a/src/nouveau/vulkan/nvk_image.c b/src/nouveau/vulkan/nvk_image.c
     if (p_format == PIPE_FORMAT_R8_UINT && tiling == VK_IMAGE_TILING_OPTIMAL)
        features |= VK_FORMAT_FEATURE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR;
 diff --git a/src/nouveau/vulkan/nvk_image_view.c b/src/nouveau/vulkan/nvk_image_view.c
---- a/src/nouveau/vulkan/nvk_image_view.c	2026-11-30 11:34:18.192856651 +0200
-+++ b/src/nouveau/vulkan/nvk_image_view.c	2026-11-30 11:34:18.194513438 +0200
-@@ -242,6 +242,7 @@
+index f0afc09..c8f17f4 100644
+--- a/src/nouveau/vulkan/nvk_image_view.c
++++ b/src/nouveau/vulkan/nvk_image_view.c
+@@ -242,6 +242,7 @@ nvk_image_view_init_no_alloc(struct nvk_device *dev,
                 .height = h | (is_tiled ? 0 : (1u << 20)),
                 .format = ((uint32_t)rt_fmt << 4) | (0x14u << 12),
                 .tile_mode = is_tiled ? ((uint32_t)lvl->tiling.y_log2 << 4) : 0,
@@ -1244,125 +1261,11 @@ diff --git a/src/nouveau/vulkan/nvk_image_view.c b/src/nouveau/vulkan/nvk_image_
              };
           }
        }
-diff --git a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_dev.c b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_dev.c
---- a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_dev.c	2026-11-30 11:34:18.198170199 +0200
-+++ b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_dev.c	2026-11-30 11:34:18.199146623 +0200
-@@ -57,6 +57,13 @@
-       NVKMD_NOUVEAU_REPLAY_HEAP_START,
-       NVKMD_NOUVEAU_REPLAY_HEAP_END - NVKMD_NOUVEAU_REPLAY_HEAP_START);
- 
-+   if (pdev->base.dev_info.chipset < 0xe0) {
-+      /* gf100.fuc3 linear CE transfers truncate VAs >= 4 GiB; allocate < 4 GiB first */
-+      dev->heap.alloc_high = false;
-+      dev->va_quarantine = calloc(NVKMD_NOUVEAU_FERMI_VA_QUARANTINE_LEN,
-+                                  sizeof(*dev->va_quarantine));
-+   }
-+
-    *dev_out = &dev->base;
- 
-    return VK_SUCCESS;
-@@ -67,6 +74,7 @@
- {
-    struct nvkmd_nouveau_dev *dev = nvkmd_nouveau_dev(_dev);
- 
-+   free(dev->va_quarantine);
-    util_vma_heap_finish(&dev->heap);
-    util_vma_heap_finish(&dev->replay_heap);
- 
-diff --git a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau.h b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau.h
---- a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau.h	2026-11-30 11:34:18.202670329 +0200
-+++ b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau.h	2026-11-30 11:34:18.203673690 +0200
-@@ -43,6 +43,13 @@
- #define NVKMD_NOUVEAU_REPLAY_HEAP_END \
-    ((uint64_t)NOUVEAU_WS_DEVICE_KERNEL_RESERVATION_START)
- 
-+#define NVKMD_NOUVEAU_FERMI_VA_QUARANTINE_LEN 512
-+
-+struct nvkmd_nouveau_va_quarantine_entry {
-+   uint64_t addr;
-+   uint64_t size_B;
-+};
-+
- struct nvkmd_nouveau_dev {
-    struct nvkmd_dev base;
- 
-@@ -51,6 +58,10 @@
-    simple_mtx_t heap_mutex;
-    struct util_vma_heap heap;
-    struct util_vma_heap replay_heap;
-+
-+   struct nvkmd_nouveau_va_quarantine_entry *va_quarantine;
-+   uint32_t va_quarantine_head;
-+   uint32_t va_quarantine_count;
- };
- 
- NVKMD_DECL_SUBCLASS(dev, nouveau);
-diff --git a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_va.c b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_va.c
---- a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_va.c	2026-11-30 11:34:18.207166060 +0200
-+++ b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_va.c	2026-11-30 11:34:18.208111064 +0200
-@@ -48,7 +48,11 @@
-          return vk_errorf(log_obj, VK_ERROR_OUT_OF_DEVICE_MEMORY,
-                           "Failed to allocate virtual address range");
-    } else {
-+      const bool prev_alloc_high = dev->heap.alloc_high;
-+      if (flags & NVKMD_VA_ALLOC_HIGH)
-+         dev->heap.alloc_high = true;
-       *addr_out = util_vma_heap_alloc(&dev->heap, size_B, align_B);
-+      dev->heap.alloc_high = prev_alloc_high;
-       if (*addr_out == 0)
-          return vk_errorf(log_obj, VK_ERROR_OUT_OF_DEVICE_MEMORY,
-                           "Failed to allocate virtual address range");
-@@ -89,7 +93,32 @@
-       assert(addr <= NVKMD_NOUVEAU_HEAP_END);
-       assert(addr + size_B <= NVKMD_NOUVEAU_HEAP_END);
- 
--      util_vma_heap_free(&dev->heap, addr, size_B);
-+      if (dev->va_quarantine != NULL) {
-+         if (dev->va_quarantine_count == NVKMD_NOUVEAU_FERMI_VA_QUARANTINE_LEN) {
-+            struct nvkmd_nouveau_va_quarantine_entry old =
-+               dev->va_quarantine[dev->va_quarantine_head];
-+            util_vma_heap_free(&dev->heap, old.addr, old.size_B);
-+            dev->va_quarantine[dev->va_quarantine_head] =
-+               (struct nvkmd_nouveau_va_quarantine_entry){
-+                  .addr = addr,
-+                  .size_B = size_B,
-+               };
-+            dev->va_quarantine_head =
-+               (dev->va_quarantine_head + 1) % NVKMD_NOUVEAU_FERMI_VA_QUARANTINE_LEN;
-+         } else {
-+            uint32_t idx =
-+               (dev->va_quarantine_head + dev->va_quarantine_count) %
-+               NVKMD_NOUVEAU_FERMI_VA_QUARANTINE_LEN;
-+            dev->va_quarantine[idx] =
-+               (struct nvkmd_nouveau_va_quarantine_entry){
-+                  .addr = addr,
-+                  .size_B = size_B,
-+               };
-+            dev->va_quarantine_count++;
-+         }
-+      } else {
-+         util_vma_heap_free(&dev->heap, addr, size_B);
-+      }
-    }
-    simple_mtx_unlock(&dev->heap_mutex);
- }
-diff --git a/src/nouveau/vulkan/nvkmd/nvkmd.h b/src/nouveau/vulkan/nvkmd/nvkmd.h
---- a/src/nouveau/vulkan/nvkmd/nvkmd.h	2026-11-30 11:34:18.211715687 +0200
-+++ b/src/nouveau/vulkan/nvkmd/nvkmd.h	2026-11-30 11:34:18.212603134 +0200
-@@ -93,6 +93,9 @@
-     * Alignment requirements for GART-only are lower.
-     */
-    NVKMD_VA_GART = 1 << 3,
-+
-+   /** Prefer high virtual addresses for large contiguous VA reservations */
-+   NVKMD_VA_ALLOC_HIGH = 1 << 4,
- };
- 
- enum nvkmd_engines {
 diff --git a/src/nouveau/vulkan/nvk_mem_arena.c b/src/nouveau/vulkan/nvk_mem_arena.c
---- a/src/nouveau/vulkan/nvk_mem_arena.c	2026-11-30 11:34:18.216016365 +0200
-+++ b/src/nouveau/vulkan/nvk_mem_arena.c	2026-11-30 11:34:18.216933173 +0200
-@@ -32,7 +32,7 @@
+index 58706dc..5f4a2e5 100644
+--- a/src/nouveau/vulkan/nvk_mem_arena.c
++++ b/src/nouveau/vulkan/nvk_mem_arena.c
+@@ -32,7 +32,7 @@ nvk_mem_arena_init(struct nvk_device *dev, struct nvk_mem_arena *arena,
  
     if (contiguous) {
        result = nvkmd_dev_alloc_va(dev->nvkmd, &dev->vk.base,
@@ -1372,9 +1275,10 @@ diff --git a/src/nouveau/vulkan/nvk_mem_arena.c b/src/nouveau/vulkan/nvk_mem_are
                                    0 /* fixed_addr */,
                                    &arena->contig_va);
 diff --git a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
---- a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c	2026-11-30 11:34:18.220472534 +0200
-+++ b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c	2026-11-30 11:34:18.222033776 +0200
-@@ -1125,7 +1125,30 @@
+index dfb7163..3a20b2f 100644
+--- a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
++++ b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
+@@ -1125,7 +1125,30 @@ lower_image_intrin(nir_builder *b, nir_intrinsic_instr *intrin,
  
     if (ctx->dev_info->cls_eng3d < KEPLER_A && ctx->bound_su_map != NULL &&
         (intrin->intrinsic == nir_intrinsic_image_deref_load ||
@@ -1407,9 +1311,10 @@ diff --git a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c b/src/nouveau/vulkan
        nir_def *index;
        get_resource_deref_binding(b, deref, &set, &binding, &index);
 diff --git a/src/nouveau/vulkan/nvk_physical_device.c b/src/nouveau/vulkan/nvk_physical_device.c
---- a/src/nouveau/vulkan/nvk_physical_device.c	2026-11-30 11:34:18.225559505 +0200
-+++ b/src/nouveau/vulkan/nvk_physical_device.c	2026-11-30 11:34:18.227243991 +0200
-@@ -130,7 +130,7 @@
+index 93ff7f8..6be84ad 100644
+--- a/src/nouveau/vulkan/nvk_physical_device.c
++++ b/src/nouveau/vulkan/nvk_physical_device.c
+@@ -130,7 +130,7 @@ nvk_get_device_extensions(const struct nvk_instance *instance,
        .KHR_compute_shader_derivatives = info->cls_eng3d >= TURING_A,
        .KHR_cooperative_matrix = info->cls_eng3d >= TURING_A,
        .KHR_copy_commands2 = true,
@@ -1418,7 +1323,7 @@ diff --git a/src/nouveau/vulkan/nvk_physical_device.c b/src/nouveau/vulkan/nvk_p
        .KHR_create_renderpass2 = true,
        .KHR_dedicated_allocation = true,
        .KHR_depth_clamp_zero_one = true,
-@@ -267,7 +267,7 @@
+@@ -267,7 +267,7 @@ nvk_get_device_extensions(const struct nvk_instance *instance,
        .EXT_image_2d_view_of_3d = true,
        .EXT_image_robustness = true,
        .EXT_image_sliced_view_of_3d = true,
@@ -1427,7 +1332,7 @@ diff --git a/src/nouveau/vulkan/nvk_physical_device.c b/src/nouveau/vulkan/nvk_p
        .EXT_index_type_uint8 = true,
        .EXT_inline_uniform_block = true,
        .EXT_legacy_vertex_attributes = true,
-@@ -508,7 +508,7 @@
+@@ -508,7 +508,7 @@ nvk_get_device_features(const struct nv_device_info *info,
        .pushDescriptor = true,
  
        /* VK_KHR_copy_memory_indirect */
@@ -1436,7 +1341,7 @@ diff --git a/src/nouveau/vulkan/nvk_physical_device.c b/src/nouveau/vulkan/nvk_p
  
        /* VK_KHR_cooperative_matrix */
        /* TU11X can run coop matrix but the performances are abysal */
-@@ -721,7 +721,7 @@
+@@ -721,7 +721,7 @@ nvk_get_device_features(const struct nv_device_info *info,
  #endif
  
        /* VK_EXT_image_view_min_lod */
@@ -1445,24 +1350,14 @@ diff --git a/src/nouveau/vulkan/nvk_physical_device.c b/src/nouveau/vulkan/nvk_p
  
        /* VK_EXT_legacy_vertex_attributes */
        .legacyVertexAttributes = true,
-@@ -777,16 +777,16 @@
-       /* VK_EXT_shader_atomic_float */
-       .shaderBufferFloat32Atomics = true,
-       .shaderBufferFloat32AtomicAdd = true,
--      .shaderBufferFloat64Atomics = true,
--      .shaderBufferFloat64AtomicAdd = true,
-+      .shaderBufferFloat64Atomics = info->cls_eng3d >= KEPLER_A,
-+      .shaderBufferFloat64AtomicAdd = info->cls_eng3d >= KEPLER_A,
-       .shaderSharedFloat32Atomics = true,
+@@ -783,10 +783,10 @@ nvk_get_device_features(const struct nv_device_info *info,
        .shaderSharedFloat32AtomicAdd = true,
--      .shaderSharedFloat64Atomics = true,
--      .shaderSharedFloat64AtomicAdd = true,
+       .shaderSharedFloat64Atomics = info->cls_eng3d >= TURING_A,
+       .shaderSharedFloat64AtomicAdd = info->cls_eng3d >= TURING_A,
 -      .shaderImageFloat32Atomics = true,
 -      .shaderImageFloat32AtomicAdd = true,
 -      .sparseImageFloat32Atomics = true,
 -      .sparseImageFloat32AtomicAdd = true,
-+      .shaderSharedFloat64Atomics = info->cls_eng3d >= KEPLER_A,
-+      .shaderSharedFloat64AtomicAdd = info->cls_eng3d >= KEPLER_A,
 +      .shaderImageFloat32Atomics = info->cls_eng3d >= KEPLER_A,
 +      .shaderImageFloat32AtomicAdd = info->cls_eng3d >= KEPLER_A,
 +      .sparseImageFloat32Atomics = info->cls_eng3d >= KEPLER_A,
@@ -1470,7 +1365,7 @@ diff --git a/src/nouveau/vulkan/nvk_physical_device.c b/src/nouveau/vulkan/nvk_p
  
        /* VK_EXT_shader_image_atomic_int64 */
        .shaderImageInt64Atomics = info->cls_eng3d >= KEPLER_B,
-@@ -900,21 +900,29 @@
+@@ -900,21 +900,29 @@ nvk_get_device_properties(const struct nvk_instance *instance,
        .bufferImageGranularity = info->cls_eng3d >= MAXWELL_B ? 0x400 : 0x10000,
        .sparseAddressSpaceSize = NVK_SPARSE_ADDR_SPACE_SIZE,
        .maxBoundDescriptorSets = NVK_MAX_SETS,
@@ -1508,7 +1403,7 @@ diff --git a/src/nouveau/vulkan/nvk_physical_device.c b/src/nouveau/vulkan/nvk_p
        .maxVertexInputAttributes = 32,
        .maxVertexInputBindings = 32,
        .maxVertexInputAttributeOffset = 2047,
-@@ -959,7 +967,8 @@
+@@ -959,7 +967,8 @@ nvk_get_device_properties(const struct nvk_instance *instance,
        .viewportBoundsRange = { -65536, 65536 },
        .viewportSubPixelBits = 8,
        .minMemoryMapAlignment = os_page_size,
@@ -1518,7 +1413,7 @@ diff --git a/src/nouveau/vulkan/nvk_physical_device.c b/src/nouveau/vulkan/nvk_p
        .minUniformBufferOffsetAlignment = nvk_min_cbuf_alignment(info),
        .minStorageBufferOffsetAlignment = nvk_min_ssbo_alignment(instance),
        .minTexelOffset = -8,
-@@ -1067,21 +1076,29 @@
+@@ -1067,21 +1076,29 @@ nvk_get_device_properties(const struct nvk_instance *instance,
        .shaderInputAttachmentArrayNonUniformIndexingNative = false,
        .robustBufferAccessUpdateAfterBind = true,
        .quadDivergentImplicitLod = info->cls_eng3d >= TURING_A,
@@ -1556,7 +1451,7 @@ diff --git a/src/nouveau/vulkan/nvk_physical_device.c b/src/nouveau/vulkan/nvk_p
        .filterMinmaxSingleComponentFormats = info->cls_eng3d >= MAXWELL_B,
        .filterMinmaxImageComponentMapping = info->cls_eng3d >= MAXWELL_B,
        .maxTimelineSemaphoreValueDifference = UINT64_MAX,
-@@ -1104,10 +1121,14 @@
+@@ -1104,10 +1121,14 @@ nvk_get_device_properties(const struct nvk_instance *instance,
           = info->cls_eng3d >= VOLTA_A,
        .integerDotProduct4x8BitPackedMixedSignednessAccelerated
           = info->cls_eng3d >= VOLTA_A,
@@ -1576,9 +1471,10 @@ diff --git a/src/nouveau/vulkan/nvk_physical_device.c b/src/nouveau/vulkan/nvk_p
  
        /* Vulkan 1.4 properties */
 diff --git a/src/nouveau/vulkan/nvk_query_pool.c b/src/nouveau/vulkan/nvk_query_pool.c
---- a/src/nouveau/vulkan/nvk_query_pool.c	2026-11-30 11:34:18.231573388 +0200
-+++ b/src/nouveau/vulkan/nvk_query_pool.c	2026-11-30 11:34:18.232718514 +0200
-@@ -453,32 +453,46 @@
+index a8399b6..94e220a 100644
+--- a/src/nouveau/vulkan/nvk_query_pool.c
++++ b/src/nouveau/vulkan/nvk_query_pool.c
+@@ -453,32 +453,46 @@ nvk_CmdWriteTimestamp2(VkCommandBuffer commandBuffer,
        });
     } else {
        assert(subc == SUBC_NV90B5);
@@ -1601,29 +1497,31 @@ diff --git a/src/nouveau/vulkan/nvk_query_pool.c b/src/nouveau/vulkan/nvk_query_
 +          * need to wait on DMA.
 +          */
 +         bool wfi = vk_expand_src_stage_flags2(stage) & VK_PIPELINE_STAGE_2_COPY_BIT;
- 
--      /* It is unclear if DATA_TRANSFER_TYPE_NONE will wait for previous
--       * operation here. Let's emit a DMA WFI and release the semaphore if we
--       * need to wait on DMA.
--       */
--      bool wfi = vk_expand_src_stage_flags2(stage) & VK_PIPELINE_STAGE_2_COPY_BIT;
++
 +         struct nv_push *p = nvk_cmd_buffer_push(cmd, 6 + 3 * wfi);
 +         P_MTHD(p, NV90B5, SET_SEMAPHORE_A);
 +         P_NV90B5_SET_SEMAPHORE_A(p, report_addr >> 32);
 +         P_NV90B5_SET_SEMAPHORE_B(p, report_addr);
 +         P_NV90B5_SET_SEMAPHORE_PAYLOAD(p, 1);
- 
--      struct nv_push *p = nvk_cmd_buffer_push(cmd, 6 + 3 * wfi);
--      P_MTHD(p, NV90B5, SET_SEMAPHORE_A);
--      P_NV90B5_SET_SEMAPHORE_A(p, report_addr >> 32);
--      P_NV90B5_SET_SEMAPHORE_B(p, report_addr);
--      P_NV90B5_SET_SEMAPHORE_PAYLOAD(p, 1);
++
 +         if (wfi) {
 +            P_MTHD(p, NV90B5, LINE_LENGTH_IN);
 +            P_NV90B5_LINE_LENGTH_IN(p, 0);
 +            P_NV90B5_LINE_COUNT(p, 0);
 +         }
  
+-      /* It is unclear if DATA_TRANSFER_TYPE_NONE will wait for previous
+-       * operation here. Let's emit a DMA WFI and release the semaphore if we
+-       * need to wait on DMA.
+-       */
+-      bool wfi = vk_expand_src_stage_flags2(stage) & VK_PIPELINE_STAGE_2_COPY_BIT;
+-
+-      struct nv_push *p = nvk_cmd_buffer_push(cmd, 6 + 3 * wfi);
+-      P_MTHD(p, NV90B5, SET_SEMAPHORE_A);
+-      P_NV90B5_SET_SEMAPHORE_A(p, report_addr >> 32);
+-      P_NV90B5_SET_SEMAPHORE_B(p, report_addr);
+-      P_NV90B5_SET_SEMAPHORE_PAYLOAD(p, 1);
+-
 -      if (wfi) {
 -         P_MTHD(p, NV90B5, LINE_LENGTH_IN);
 -         P_NV90B5_LINE_LENGTH_IN(p, 0);
@@ -1648,9 +1546,10 @@ diff --git a/src/nouveau/vulkan/nvk_query_pool.c b/src/nouveau/vulkan/nvk_query_
  
     /* From the Vulkan spec:
 diff --git a/src/nouveau/vulkan/nvk_upload_queue.c b/src/nouveau/vulkan/nvk_upload_queue.c
---- a/src/nouveau/vulkan/nvk_upload_queue.c	2026-11-30 11:34:18.236678308 +0200
-+++ b/src/nouveau/vulkan/nvk_upload_queue.c	2026-11-30 11:34:18.237679042 +0200
-@@ -257,6 +257,22 @@
+index 726a3b3..ac22fdf 100644
+--- a/src/nouveau/vulkan/nvk_upload_queue.c
++++ b/src/nouveau/vulkan/nvk_upload_queue.c
+@@ -257,6 +257,22 @@ nvk_upload_queue_fill_locked(struct nvk_device *dev,
     assert(dst_addr % 4 == 0);
     assert(size % 4 == 0);
  
@@ -1673,3 +1572,122 @@ diff --git a/src/nouveau/vulkan/nvk_upload_queue.c b/src/nouveau/vulkan/nvk_uplo
     while (size > 0) {
        const uint32_t cmd_size_dw = 14;
        if (queue->push.end + cmd_size_dw > queue->push.limit) {
+diff --git a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau.h b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau.h
+index 582580a..bc349f2 100644
+--- a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau.h
++++ b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau.h
+@@ -43,6 +43,13 @@ VkResult nvkmd_nouveau_try_create_pdev(struct _drmDevice *drm_device,
+ #define NVKMD_NOUVEAU_REPLAY_HEAP_END \
+    ((uint64_t)NOUVEAU_WS_DEVICE_KERNEL_RESERVATION_START)
+ 
++#define NVKMD_NOUVEAU_FERMI_VA_QUARANTINE_LEN 512
++
++struct nvkmd_nouveau_va_quarantine_entry {
++   uint64_t addr;
++   uint64_t size_B;
++};
++
+ struct nvkmd_nouveau_dev {
+    struct nvkmd_dev base;
+ 
+@@ -51,6 +58,10 @@ struct nvkmd_nouveau_dev {
+    simple_mtx_t heap_mutex;
+    struct util_vma_heap heap;
+    struct util_vma_heap replay_heap;
++
++   struct nvkmd_nouveau_va_quarantine_entry *va_quarantine;
++   uint32_t va_quarantine_head;
++   uint32_t va_quarantine_count;
+ };
+ 
+ NVKMD_DECL_SUBCLASS(dev, nouveau);
+diff --git a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_dev.c b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_dev.c
+index ad15c03..10568e2 100644
+--- a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_dev.c
++++ b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_dev.c
+@@ -57,6 +57,13 @@ nvkmd_nouveau_create_dev(struct nvkmd_pdev *_pdev,
+       NVKMD_NOUVEAU_REPLAY_HEAP_START,
+       NVKMD_NOUVEAU_REPLAY_HEAP_END - NVKMD_NOUVEAU_REPLAY_HEAP_START);
+ 
++   if (pdev->base.dev_info.chipset < 0xe0) {
++      /* gf100.fuc3 linear CE transfers truncate VAs >= 4 GiB; allocate < 4 GiB first */
++      dev->heap.alloc_high = false;
++      dev->va_quarantine = calloc(NVKMD_NOUVEAU_FERMI_VA_QUARANTINE_LEN,
++                                  sizeof(*dev->va_quarantine));
++   }
++
+    *dev_out = &dev->base;
+ 
+    return VK_SUCCESS;
+@@ -67,6 +74,7 @@ nvkmd_nouveau_dev_destroy(struct nvkmd_dev *_dev)
+ {
+    struct nvkmd_nouveau_dev *dev = nvkmd_nouveau_dev(_dev);
+ 
++   free(dev->va_quarantine);
+    util_vma_heap_finish(&dev->heap);
+    util_vma_heap_finish(&dev->replay_heap);
+ 
+diff --git a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_va.c b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_va.c
+index c7ed94b..6cc37e2 100644
+--- a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_va.c
++++ b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_va.c
+@@ -48,7 +48,11 @@ alloc_heap_addr_locked(struct nvkmd_nouveau_dev *dev,
+          return vk_errorf(log_obj, VK_ERROR_OUT_OF_DEVICE_MEMORY,
+                           "Failed to allocate virtual address range");
+    } else {
++      const bool prev_alloc_high = dev->heap.alloc_high;
++      if (flags & NVKMD_VA_ALLOC_HIGH)
++         dev->heap.alloc_high = true;
+       *addr_out = util_vma_heap_alloc(&dev->heap, size_B, align_B);
++      dev->heap.alloc_high = prev_alloc_high;
+       if (*addr_out == 0)
+          return vk_errorf(log_obj, VK_ERROR_OUT_OF_DEVICE_MEMORY,
+                           "Failed to allocate virtual address range");
+@@ -89,7 +93,32 @@ free_heap_addr(struct nvkmd_nouveau_dev *dev,
+       assert(addr <= NVKMD_NOUVEAU_HEAP_END);
+       assert(addr + size_B <= NVKMD_NOUVEAU_HEAP_END);
+ 
+-      util_vma_heap_free(&dev->heap, addr, size_B);
++      if (dev->va_quarantine != NULL) {
++         if (dev->va_quarantine_count == NVKMD_NOUVEAU_FERMI_VA_QUARANTINE_LEN) {
++            struct nvkmd_nouveau_va_quarantine_entry old =
++               dev->va_quarantine[dev->va_quarantine_head];
++            util_vma_heap_free(&dev->heap, old.addr, old.size_B);
++            dev->va_quarantine[dev->va_quarantine_head] =
++               (struct nvkmd_nouveau_va_quarantine_entry){
++                  .addr = addr,
++                  .size_B = size_B,
++               };
++            dev->va_quarantine_head =
++               (dev->va_quarantine_head + 1) % NVKMD_NOUVEAU_FERMI_VA_QUARANTINE_LEN;
++         } else {
++            uint32_t idx =
++               (dev->va_quarantine_head + dev->va_quarantine_count) %
++               NVKMD_NOUVEAU_FERMI_VA_QUARANTINE_LEN;
++            dev->va_quarantine[idx] =
++               (struct nvkmd_nouveau_va_quarantine_entry){
++                  .addr = addr,
++                  .size_B = size_B,
++               };
++            dev->va_quarantine_count++;
++         }
++      } else {
++         util_vma_heap_free(&dev->heap, addr, size_B);
++      }
+    }
+    simple_mtx_unlock(&dev->heap_mutex);
+ }
+diff --git a/src/nouveau/vulkan/nvkmd/nvkmd.h b/src/nouveau/vulkan/nvkmd/nvkmd.h
+index 06f602f..0070118 100644
+--- a/src/nouveau/vulkan/nvkmd/nvkmd.h
++++ b/src/nouveau/vulkan/nvkmd/nvkmd.h
+@@ -93,6 +93,9 @@ enum nvkmd_va_flags {
+     * Alignment requirements for GART-only are lower.
+     */
+    NVKMD_VA_GART = 1 << 3,
++
++   /** Prefer high virtual addresses for large contiguous VA reservations */
++   NVKMD_VA_ALLOC_HIGH = 1 << 4,
+ };
+ 
+ enum nvkmd_engines {

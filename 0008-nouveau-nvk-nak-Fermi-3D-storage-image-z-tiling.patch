@@ -1,7 +1,8 @@
 diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/from_nir.rs
---- a/src/nouveau/compiler/nak/from_nir.rs	2026-12-01 20:05:12.465973947 +0200
-+++ b/src/nouveau/compiler/nak/from_nir.rs	2026-12-01 20:05:12.467093149 +0200
-@@ -2652,7 +2652,12 @@
+index 4ea5220..c4f05ba 100644
+--- a/src/nouveau/compiler/nak/from_nir.rs
++++ b/src/nouveau/compiler/nak/from_nir.rs
+@@ -2652,7 +2652,12 @@ impl<'a> ShaderFromNir<'a> {
              | nir_intrinsic_image_atomic_swap
              | nir_intrinsic_bindless_image_atomic
              | nir_intrinsic_bindless_image_atomic_swap => {
@@ -15,7 +16,7 @@ diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/fro
                  let coord = self.get_image_coord(intrin, dim);
                  // let sample = self.get_src(&srcs[2]);
                  let atom_type = self.get_atomic_type(intrin);
-@@ -2937,7 +2942,12 @@
+@@ -2937,7 +2942,12 @@ impl<'a> ShaderFromNir<'a> {
                  } else {
                      self.get_src(&srcs[0])
                  };
@@ -29,7 +30,7 @@ diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/fro
                  let mut coord = self.get_image_coord(intrin, dim);
                  let (sm20_mt, sm20_shift) = match intrin.format() {
                      PIPE_FORMAT_R8_UINT
-@@ -3101,7 +3111,12 @@
+@@ -3105,7 +3115,12 @@ impl<'a> ShaderFromNir<'a> {
                  } else {
                      self.get_src(&srcs[0])
                  };
@@ -44,9 +45,10 @@ diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/fro
                  // let sample = self.get_src(&srcs[2]);
                  let data = self.get_src(&srcs[3]);
 diff --git a/src/nouveau/vulkan/nvk_descriptor_types.h b/src/nouveau/vulkan/nvk_descriptor_types.h
---- a/src/nouveau/vulkan/nvk_descriptor_types.h	2026-12-01 20:05:12.452014244 +0200
-+++ b/src/nouveau/vulkan/nvk_descriptor_types.h	2026-12-01 20:05:12.453046670 +0200
-@@ -34,7 +34,7 @@
+index 52daa83..822501d 100644
+--- a/src/nouveau/vulkan/nvk_descriptor_types.h
++++ b/src/nouveau/vulkan/nvk_descriptor_types.h
+@@ -34,7 +34,7 @@ struct nvk_fermi_su_descriptor {
     uint32_t format;
     uint32_t tile_mode;
     uint32_t array_stride_256B;
@@ -56,9 +58,10 @@ diff --git a/src/nouveau/vulkan/nvk_descriptor_types.h b/src/nouveau/vulkan/nvk_
  
  union nvk_image_descriptor {
 diff --git a/src/nouveau/vulkan/nvk_image_view.c b/src/nouveau/vulkan/nvk_image_view.c
---- a/src/nouveau/vulkan/nvk_image_view.c	2026-12-01 20:05:12.456740475 +0200
-+++ b/src/nouveau/vulkan/nvk_image_view.c	2026-12-01 20:05:12.457721825 +0200
-@@ -235,14 +235,33 @@
+index c8f17f4..b24160b 100644
+--- a/src/nouveau/vulkan/nvk_image_view.c
++++ b/src/nouveau/vulkan/nvk_image_view.c
+@@ -235,14 +235,33 @@ nvk_image_view_init_no_alloc(struct nvk_device *dev,
              uint32_t w = u_minify(nil_image.extent_px.width, nil_view.base_level);
              uint32_t h = u_minify(nil_image.extent_px.height, nil_view.base_level);
              uint8_t rt_fmt = nil_format_to_color_target(nil_view.format.p_format);
@@ -96,9 +99,10 @@ diff --git a/src/nouveau/vulkan/nvk_image_view.c b/src/nouveau/vulkan/nvk_image_
           }
        }
 diff --git a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
---- a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c	2026-12-01 20:05:12.461315336 +0200
-+++ b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c	2026-12-01 20:05:12.462293213 +0200
-@@ -1147,6 +1147,60 @@
+index 3a20b2f..c361ae3 100644
+--- a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
++++ b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
+@@ -1147,6 +1147,60 @@ lower_image_intrin(nir_builder *b, nir_intrinsic_instr *intrin,
           nir_def *w = coord->num_components > 3
              ? nir_channel(b, coord, 3) : nir_imm_int(b, 0);
           nir_src_rewrite(&intrin->src[1], nir_vec4(b, x, y, z, w));

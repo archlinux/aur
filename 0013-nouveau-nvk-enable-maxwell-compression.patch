@@ -1,0 +1,114 @@
+diff -ruN a/src/nouveau/winsys/nouveau_device.c b/src/nouveau/winsys/nouveau_device.c
+diff --git a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_pdev.c b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_pdev.c
+index d25455a..cb04366 100644
+--- a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_pdev.c
++++ b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_pdev.c
+@@ -18,6 +18,7 @@
+ 
+ #include "clc597.h"
+ #include "clc697.h"
++#include "clb097.h"
+ 
+ static bool
+ drm_device_is_nouveau(const char *path)
+@@ -102,7 +103,9 @@ nvkmd_nouveau_try_create_pdev(struct _drmDevice *drm_device,
+       .has_alloc_tiled = nouveau_ws_device_has_tiled_bo(ws_dev),
+       .has_map_fixed = true,
+       .has_overmap = true,
+-      .has_compression = (ws_dev->nouveau_version >= 0x01000403 &&
++      .has_compression = (ws_dev->has_nvk_compression &&
++                          ws_dev->info.cls_eng3d >= MAXWELL_A) ||
++                         (ws_dev->nouveau_version >= 0x01000403 &&
+                           ws_dev->info.cls_eng3d >= TURING_A) ||
+                          (ws_dev->nouveau_version >= 0x01000402 &&
+                           ws_dev->info.cls_eng3d >= AMPERE_A),
+@@ -118,6 +121,7 @@ nvkmd_nouveau_try_create_pdev(struct _drmDevice *drm_device,
+    os_get_page_size(&os_page_size);
+    assert(os_page_size <= UINT32_MAX);
+    pdev->base.bind_align_B = os_page_size;
++   pdev->base.comp_page_shift = ws_dev->nvk_comp_page_shift;
+ 
+    pdev->base.drm.render_dev = render_dev;
+ 
+diff --git a/src/nouveau/vulkan/nvkmd/nvkmd.h b/src/nouveau/vulkan/nvkmd/nvkmd.h
+index 0070118..cbe8b04 100644
+--- a/src/nouveau/vulkan/nvkmd/nvkmd.h
++++ b/src/nouveau/vulkan/nvkmd/nvkmd.h
+@@ -153,6 +153,9 @@ struct nvkmd_pdev {
+     */
+    uint32_t bind_align_B;
+ 
++   /** Compressed page shift advertised by the kernel (0 = unknown). */
++   uint8_t comp_page_shift;
++
+    struct {
+       dev_t render_dev;
+       dev_t primary_dev;
+diff --git a/src/nouveau/winsys/nouveau_device.c b/src/nouveau/winsys/nouveau_device.c
+index 6e430b7..b07f8d9 100644
+--- a/src/nouveau/winsys/nouveau_device.c
++++ b/src/nouveau/winsys/nouveau_device.c
+@@ -19,6 +19,13 @@
+ 
+ #include "clc597.h"
+ 
++/* Local kernel extension: not in the upstream UAPI.  The kernel returns 1
++ * when UVMM can map compressible PTE kinds and nouveau_bo_alloc() selects a
++ * comp-capable page for them.
++ */
++#define NOUVEAU_GETPARAM_COMPRESSION 0x1000
++#define NOUVEAU_GETPARAM_COMP_PAGE_SHIFT 0x1001
++
+ static const char *
+ name_for_chip(uint32_t dev_id,
+               uint16_t subsystem_id,
+@@ -506,13 +513,31 @@ nouveau_ws_device_new(drmDevicePtr drm_device)
+ 
+    device->nouveau_version = version;
+ 
++   {
++      uint64_t has_compression = 0;
++
++      if (nouveau_ws_param(fd, NOUVEAU_GETPARAM_COMPRESSION,
++                           &has_compression) == 0)
++         device->has_nvk_compression = !!has_compression;
++   }
++
+    const uint64_t KERN = NOUVEAU_WS_DEVICE_KERNEL_RESERVATION_START;
+    const uint64_t TOP = 1ull << 40;
+    struct drm_nouveau_vm_init vminit = { KERN, TOP-KERN };
+    int ret = drmCommandWrite(fd, DRM_NOUVEAU_VM_INIT, &vminit, sizeof(vminit));
+-   if (ret == 0)
++   if (ret == 0) {
+       device->has_vm_bind = true;
+ 
++      /* The page shift is only known once the UVMM exists. */
++      if (device->has_nvk_compression) {
++         uint64_t comp_page_shift = 0;
++
++         if (nouveau_ws_param(fd, NOUVEAU_GETPARAM_COMP_PAGE_SHIFT,
++                              &comp_page_shift) == 0)
++            device->nvk_comp_page_shift = comp_page_shift;
++      }
++   }
++
+    if (nouveau_ws_device_alloc(fd, device))
+       goto out_err;
+ 
+diff --git a/src/nouveau/winsys/nouveau_device.h b/src/nouveau/winsys/nouveau_device.h
+index 53cb00c..cbd922f 100644
+--- a/src/nouveau/winsys/nouveau_device.h
++++ b/src/nouveau/winsys/nouveau_device.h
+@@ -29,6 +29,12 @@ struct nouveau_ws_device {
+ 
+    bool has_vm_bind;
+ 
++   /* Kernel advertises UVMM compression support (local getparam). */
++   bool has_nvk_compression;
++
++   /* Compressed page shift advertised by the kernel (0 = unknown). */
++   uint8_t nvk_comp_page_shift;
++
+    uint32_t nouveau_version;
+ };
+ 

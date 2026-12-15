@@ -1,6 +1,8 @@
---- a/src/nouveau/compiler/nak/from_nir.rs	2026-11-25 19:44:37.936376476 +0200
-+++ b/src/nouveau/compiler/nak/from_nir.rs	2026-11-25 19:34:45.663585795 +0200
-@@ -3088,11 +3088,13 @@
+diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/from_nir.rs
+index 44ce312..8b8ce0b 100644
+--- a/src/nouveau/compiler/nak/from_nir.rs
++++ b/src/nouveau/compiler/nak/from_nir.rs
+@@ -3092,11 +3092,13 @@ impl<'a> ShaderFromNir<'a> {
                      }
                  }
  

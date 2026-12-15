@@ -1,6 +1,8 @@
+diff --git a/src/nouveau/compiler/nak/from_nir.rs b/src/nouveau/compiler/nak/from_nir.rs
+index c4f05ba..004ff83 100644
 --- a/src/nouveau/compiler/nak/from_nir.rs
 +++ b/src/nouveau/compiler/nak/from_nir.rs
-@@ -2264,14 +2264,19 @@
+@@ -2264,14 +2264,19 @@ impl<'a> ShaderFromNir<'a> {
  
                  assert!(!flags.patch());
  

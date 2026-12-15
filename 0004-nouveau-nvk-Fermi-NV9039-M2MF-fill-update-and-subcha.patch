@@ -1,5 +1,7 @@
---- a/src/nouveau/vulkan/nvk_cmd_buffer.c	2026-11-25 18:56:05.341959288 +0200
-+++ b/src/nouveau/vulkan/nvk_cmd_buffer.c	2026-11-25 18:30:28.330010742 +0200
+diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.c b/src/nouveau/vulkan/nvk_cmd_buffer.c
+index 030559e..29274c8 100644
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.c
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.c
 @@ -21,6 +21,7 @@
  #include "vk_synchronization.h"
  #include "util/compiler.h"
@@ -8,7 +10,7 @@
  #include "clb097.h"
  #include "clb197.h"
  #include "clcb97.h"
-@@ -658,6 +659,11 @@
+@@ -658,6 +659,11 @@ nvk_cmd_flush_wait_dep(struct nvk_cmd_buffer *cmd,
           P_IMMD(p, NVA0C0, WAIT_FOR_IDLE, 0);
           break;
        }
@@ -20,9 +22,11 @@
        default:
           assert(!"Unknown subc");
           FALLTHROUGH;
---- a/src/nouveau/vulkan/nvk_cmd_copy.c	2026-11-25 18:56:05.335186255 +0200
-+++ b/src/nouveau/vulkan/nvk_cmd_copy.c	2026-11-25 17:50:51.030475416 +0200
-@@ -1012,11 +1012,54 @@
+diff --git a/src/nouveau/vulkan/nvk_cmd_copy.c b/src/nouveau/vulkan/nvk_cmd_copy.c
+index 7eaa031..c755f08 100644
+--- a/src/nouveau/vulkan/nvk_cmd_copy.c
++++ b/src/nouveau/vulkan/nvk_cmd_copy.c
+@@ -1012,11 +1012,54 @@ nvk_cmd_copy_image_ce(struct nvk_cmd_buffer *cmd,
     }
  }
  
@@ -77,7 +81,7 @@
     uint32_t max_dim = 1 << 15;
  
     struct nv_push *p = nvk_cmd_buffer_push(cmd, 7);
-@@ -1085,6 +1128,15 @@
+@@ -1085,6 +1128,15 @@ nvk_CmdUpdateMemoryKHR(VkCommandBuffer commandBuffer,
     VK_FROM_HANDLE(nvk_cmd_buffer, cmd, commandBuffer);
  
     uint64_t dst_addr = pDstRange->address;
@@ -93,9 +97,11 @@
     uint8_t subc = nvk_cmd_buffer_last_subchannel(cmd);
  
     /* From the Vulkan 1.4.354 spec:
---- a/src/nouveau/vulkan/nvk_cmd_dispatch.c	2026-11-25 18:56:05.342243840 +0200
-+++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c	2026-11-25 18:01:29.655829135 +0200
-@@ -467,6 +467,7 @@
+diff --git a/src/nouveau/vulkan/nvk_cmd_dispatch.c b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+index 904c666..7631ef6 100644
+--- a/src/nouveau/vulkan/nvk_cmd_dispatch.c
++++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+@@ -467,6 +467,7 @@ nvk_cmd_dispatch_fermi(struct nvk_cmd_buffer *cmd,
  
     /* Restore CONSTANT_BUFFER_SELECTOR and 3D CB0 bindings */
     if (nvk_cmd_buffer_queue_flags(cmd) & VK_QUEUE_GRAPHICS_BIT) {
@@ -103,8 +109,10 @@
        P_1INC(p, NV9097, CALL_MME_MACRO(NVK_MME_SELECT_CB0));
        P_INLINE_DATA(p, 0);
        for (uint32_t g = 0; g < 5; g++) {
---- a/src/nouveau/vulkan/nvk_event.c	2026-11-18 17:56:09.000000000 +0200
-+++ b/src/nouveau/vulkan/nvk_event.c	2026-11-25 18:30:33.529990404 +0200
+diff --git a/src/nouveau/vulkan/nvk_event.c b/src/nouveau/vulkan/nvk_event.c
+index 44ce2b0..c1cfee5 100644
+--- a/src/nouveau/vulkan/nvk_event.c
++++ b/src/nouveau/vulkan/nvk_event.c
 @@ -12,6 +12,7 @@
  
  #include "vk_synchronization.h"
@@ -113,7 +121,7 @@
  #include "nv_push_cl906f.h"
  #include "nv_push_cl9097.h"
  #include "nv_push_cl90b5.h"
-@@ -167,6 +168,11 @@
+@@ -167,6 +168,11 @@ nvk_event_report_semaphore(struct nvk_cmd_buffer *cmd,
                             uint64_t addr, uint32_t value)
  {
     uint8_t subc = nvk_cmd_buffer_last_subchannel(cmd);
@@ -125,8 +133,10 @@
     if (subc == SUBC_NV9097) {
        struct nv_push *p = nvk_cmd_buffer_push(cmd, 7);
        P_IMMD(p, NV9097, FLUSH_PENDING_WRITES, 0);
---- a/src/nouveau/vulkan/nvk_query_pool.c	2026-11-18 17:56:09.000000000 +0200
-+++ b/src/nouveau/vulkan/nvk_query_pool.c	2026-11-25 18:30:48.245936746 +0200
+diff --git a/src/nouveau/vulkan/nvk_query_pool.c b/src/nouveau/vulkan/nvk_query_pool.c
+index 3169dea..a8399b6 100644
+--- a/src/nouveau/vulkan/nvk_query_pool.c
++++ b/src/nouveau/vulkan/nvk_query_pool.c
 @@ -22,6 +22,7 @@
  #include "compiler/nir/nir.h"
  #include "compiler/nir/nir_builder.h"
@@ -135,7 +145,7 @@
  
  #include "util/os_time.h"
  
-@@ -409,6 +410,11 @@
+@@ -409,6 +410,11 @@ nvk_CmdWriteTimestamp2(VkCommandBuffer commandBuffer,
  
     uint64_t report_addr = nvk_query_report_addr(pool, query);
     uint8_t subc = nvk_cmd_buffer_last_subchannel(cmd);

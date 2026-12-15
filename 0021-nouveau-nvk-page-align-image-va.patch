@@ -1,0 +1,25 @@
+# Page-align image VAs and the ZCULL bind range.  nouveau_uvmm validates
+# that every VA range is page-aligned; the stencil/ZCULL plane sizes end in
+# 0x620 (e.g. 1600x900), so binding only nil.size_B failed with EINVAL.
+# Align the VA to the device bind alignment and bind the aligned range.
+--- a/src/nouveau/vulkan/nvk_image.c
++++ b/src/nouveau/vulkan/nvk_image.c
+@@ -1243,7 +1243,8 @@
+       if (sparse_resident)
+          va_flags |= NVKMD_VA_SPARSE;
+ 
+-      const uint64_t va_align_B = plane->plane_align_B;
++      const uint64_t va_align_B = MAX2(plane->plane_align_B,
++                                        dev->nvkmd->pdev->bind_align_B);
+       const uint64_t va_size_B = align64(plane->nil.size_B, va_align_B);
+ 
+       result = nvkmd_dev_alloc_va(dev->nvkmd, &dev->vk.base,
+@@ -1722,7 +1723,7 @@
+          return result;
+ 
+       result = nvkmd_va_bind_mem(zcull->va, &image->vk.base, 0, mem->mem,
+-                                 offset_B, zcull->nil.size_B);
++                                 offset_B, va_size_B);
+       if (result != VK_SUCCESS) {
+          nvkmd_va_free(zcull->va);
+          zcull->va = NULL;

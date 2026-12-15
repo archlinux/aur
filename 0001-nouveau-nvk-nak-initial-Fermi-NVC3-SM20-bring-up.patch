@@ -27,7 +27,7 @@ Generated-by: LLM
  9 files changed, 72 insertions(+), 29 deletions(-)
 
 diff --git a/src/nouveau/compiler/nak_nir_lower_tex.c b/src/nouveau/compiler/nak_nir_lower_tex.c
-index 3b674698..524f88b8 100644
+index 3b67469..524f88b 100644
 --- a/src/nouveau/compiler/nak_nir_lower_tex.c
 +++ b/src/nouveau/compiler/nak_nir_lower_tex.c
 @@ -387,7 +387,7 @@ lower_tex(nir_builder *b, nir_tex_instr *tex, const struct nak_compiler *nak)
@@ -40,10 +40,10 @@ index 3b674698..524f88b8 100644
        unsigned src_comps = 0;
  
 diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.c b/src/nouveau/vulkan/nvk_cmd_buffer.c
-index d656491a..d40984b0 100644
+index 168e00a..c095c8e 100644
 --- a/src/nouveau/vulkan/nvk_cmd_buffer.c
 +++ b/src/nouveau/vulkan/nvk_cmd_buffer.c
-@@ -816,11 +816,18 @@ nvk_cmd_invalidate_deps(struct nvk_cmd_buffer *cmd,
+@@ -814,11 +814,18 @@ nvk_cmd_invalidate_deps(struct nvk_cmd_buffer *cmd,
     if (barriers & (NVK_BARRIER_INVALIDATE_SHADER_DATA |
                     NVK_BARRIER_INVALIDATE_CONSTANT)) {
        if (nvk_cmd_buffer_last_subchannel(cmd) == SUBC_NVA097) {
@@ -68,7 +68,7 @@ index d656491a..d40984b0 100644
              .global_data = (barriers & NVK_BARRIER_INVALIDATE_SHADER_DATA) != 0,
              .constant = (barriers & NVK_BARRIER_INVALIDATE_CONSTANT) != 0,
 diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw.c
-index 7c97b4d3..d15412ae 100644
+index 3fbd54f..6046d36 100644
 --- a/src/nouveau/vulkan/nvk_cmd_draw.c
 +++ b/src/nouveau/vulkan/nvk_cmd_draw.c
 @@ -799,9 +799,15 @@ nvk_cmd_buffer_begin_graphics(struct nvk_cmd_buffer *cmd,
@@ -91,10 +91,10 @@ index 7c97b4d3..d15412ae 100644
           P_IMMD(p, NV9097,
                  SET_MME_SHADOW_SCRATCH(NVK_MME_SCRATCH_WINDOW_CLIP_ENABLED),
 diff --git a/src/nouveau/vulkan/nvk_physical_device.c b/src/nouveau/vulkan/nvk_physical_device.c
-index 5beba4ec..69b173fb 100644
+index 17a0dd2..93ff7f8 100644
 --- a/src/nouveau/vulkan/nvk_physical_device.c
 +++ b/src/nouveau/vulkan/nvk_physical_device.c
-@@ -33,6 +33,7 @@
+@@ -34,6 +34,7 @@
  #include <sys/sysmacros.h>
  
  #include "nv_push.h"
@@ -102,7 +102,7 @@ index 5beba4ec..69b173fb 100644
  #include "cl90c0.h"
  #include "cl91c0.h"
  #include "cla097.h"
-@@ -1557,8 +1558,8 @@ nvk_create_drm_physical_device(struct vk_instance *_instance,
+@@ -1542,8 +1543,8 @@ nvk_create_drm_physical_device(struct vk_instance *_instance,
     if (result != VK_SUCCESS)
        return result;
  
@@ -114,7 +114,7 @@ index 5beba4ec..69b173fb 100644
        goto fail_nvkmd;
     }
 diff --git a/src/nouveau/vulkan/nvk_queue.c b/src/nouveau/vulkan/nvk_queue.c
-index 743558bb..8f4192fe 100644
+index 0b543a6..20c9108 100644
 --- a/src/nouveau/vulkan/nvk_queue.c
 +++ b/src/nouveau/vulkan/nvk_queue.c
 @@ -14,6 +14,7 @@
@@ -125,7 +125,7 @@ index 743558bb..8f4192fe 100644
  #include "nv_push_cl90b5.h"
  #include "nv_push_cla0c0.h"
  #include "cla1c0.h"
-@@ -503,8 +504,21 @@ nvk_queue_init_context_state(struct nvk_queue *queue)
+@@ -432,8 +433,21 @@ nvk_queue_init_context_state(struct nvk_queue *queue)
                  nvk_queue_subchannels_from_engines(queue->engines));
     struct nv_push *p = &push;
  
@@ -149,7 +149,7 @@ index 743558bb..8f4192fe 100644
         * around with it, this is a must
         */
 diff --git a/src/nouveau/vulkan/nvk_sampler.c b/src/nouveau/vulkan/nvk_sampler.c
-index 32f7f9bc..3b0cd985 100644
+index 32f7f9b..3b0cd98 100644
 --- a/src/nouveau/vulkan/nvk_sampler.c
 +++ b/src/nouveau/vulkan/nvk_sampler.c
 @@ -208,11 +208,12 @@ nvk_sampler_get_header(const struct nvk_physical_device *pdev,
@@ -193,7 +193,7 @@ index 32f7f9bc..3b0cd985 100644
     SAMP_SET_U(samp, NV9097, 1, TRILIN_OPT,
                vk_to_9097_trilin_opt(state->max_anisotropy));
 diff --git a/src/nouveau/vulkan/nvk_shader.c b/src/nouveau/vulkan/nvk_shader.c
-index da3af057..35356906 100644
+index f0680fb..9319ad5 100644
 --- a/src/nouveau/vulkan/nvk_shader.c
 +++ b/src/nouveau/vulkan/nvk_shader.c
 @@ -662,7 +662,8 @@ nvk_shader_get_shader_size(struct nvk_device *dev, struct nvk_shader *shader,
@@ -207,7 +207,7 @@ index da3af057..35356906 100644
  
     total_size += shader->code_size;
 diff --git a/src/nouveau/vulkan/nvk_upload_queue.c b/src/nouveau/vulkan/nvk_upload_queue.c
-index 6602cd9b..2835e4ca 100644
+index 6602cd9..2835e4c 100644
 --- a/src/nouveau/vulkan/nvk_upload_queue.c
 +++ b/src/nouveau/vulkan/nvk_upload_queue.c
 @@ -11,6 +11,7 @@
@@ -232,7 +232,7 @@ index 6602cd9b..2835e4ca 100644
  
  fail_ctx:
 diff --git a/src/nouveau/winsys/nouveau_context.c b/src/nouveau/winsys/nouveau_context.c
-index 00551d9f..b77872fb 100644
+index 9bdd554..4ee4ff5 100644
 --- a/src/nouveau/winsys/nouveau_context.c
 +++ b/src/nouveau/winsys/nouveau_context.c
 @@ -134,11 +134,16 @@ nouveau_ws_3d_context_init(struct nouveau_ws_device *dev,
@@ -256,6 +256,3 @@ index 00551d9f..b77872fb 100644
     }
  
     int ret = drmCommandWriteRead(dev->fd, DRM_NOUVEAU_CHANNEL_ALLOC, &req, sizeof(req));
--- 
-2.56.1
-

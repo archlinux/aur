@@ -1,0 +1,13 @@
+diff --git a/src/vulkan/wsi/wsi_common_wayland.c b/src/vulkan/wsi/wsi_common_wayland.c
+index 8a1e86f..492997c 100644
+--- a/src/vulkan/wsi/wsi_common_wayland.c
++++ b/src/vulkan/wsi/wsi_common_wayland.c
+@@ -1679,6 +1679,8 @@ wsi_wl_display_init(struct wsi_wayland *wsi_wl,
+          dmabuf_feedback_init(&display->dmabuf_feedback);
+          display->wl_dmabuf_feedback =
+             zwp_linux_dmabuf_v1_get_default_feedback(display->wl_dmabuf);
++         wl_proxy_set_queue((struct wl_proxy *)display->wl_dmabuf_feedback,
++                            display->queue);
+          zwp_linux_dmabuf_feedback_v1_add_listener(display->wl_dmabuf_feedback,
+                                                    &dmabuf_feedback_listener, display);
+ 

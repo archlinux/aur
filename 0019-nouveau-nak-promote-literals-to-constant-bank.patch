@@ -1,0 +1,553 @@
+# Promote literal 32-bit constants that cannot be encoded in the 20-bit
+# inline immediate field into the driver constant bank.  NAK's legalizer
+# currently materializes those constants into a GPR with MOV32I; keeping
+# them in c[1] removes that instruction from every consumer.  The shader
+# data cbuf is reserved when the shader has driver constant data or any
+# literal that NAK can promote, so descriptor cbuf slots are not lost on
+# shaders that do not need it.  The pool is deduplicated by value, bounded
+# by the smallest cbuf offset range, and falls back to the old
+# materialization path when an operand encoding has no constant-bank form.
+# This is generic to all NAK SM50+ targets; SM20/SM32 keep the old path.
+--- a/src/nouveau/compiler/nak/ir.rs
++++ b/src/nouveau/compiler/nak/ir.rs
+@@ -8,6 +8,7 @@
+     BitMutView, BitMutViewable, BitView, BitViewable, SetField,
+ };
+ use nak_bindings::*;
++use rustc_hash::FxHashMap;
+ 
+ pub use crate::builder::{Builder, InstrBuilder, SSABuilder, SSAInstrBuilder};
+ use crate::legalize::LegalizeBuilder;
+@@ -557,6 +558,56 @@
+     }
+ }
+ 
++/// Pool of literal 32-bit constants promoted into the driver constant bank.
++///
++/// Values are appended after `base` bytes of driver constant data and
++/// deduplicated. Offsets are bounded by the smallest hardware constant-buffer
++/// offset range (64 KiB) supported by NAK. When the pool is full, callers
++/// fall back to keeping the constant as an immediate.
++pub struct ConstantPool {
++    base: u32,
++    map: FxHashMap<u32, u32>,
++    data: Vec<u32>,
++}
++
++impl ConstantPool {
++    pub fn new(base: u32) -> Self {
++        Self {
++            base,
++            map: Default::default(),
++            data: Vec::new(),
++        }
++    }
++
++    pub fn add(&mut self, value: u32) -> Option<u16> {
++        if self.base >= 0x10000 {
++            return None;
++        }
++        if let Some(local) = self.map.get(&value) {
++            return u16::try_from(self.base + local).ok();
++        }
++        let local = (self.data.len() as u32).checked_mul(4)?;
++        let offset = self.base.checked_add(local)?;
++        if offset.checked_add(4)? > 0x10000 {
++            return None;
++        }
++        self.data.push(value);
++        self.map.insert(value, local);
++        Some(offset as u16)
++    }
++
++    pub fn data(&self) -> &[u32] {
++        &self.data
++    }
++}
++
++impl Default for ConstantPool {
++    fn default() -> Self {
++        // A base outside the constant-buffer offset range disables promotion.
++        Self::new(u32::MAX)
++    }
++}
++
+ #[derive(Clone, Eq, Hash, PartialEq)]
+ pub enum SrcRef {
+     Zero,
+@@ -9901,6 +9952,7 @@
+     pub sm: &'a ShaderModelInfo,
+     pub info: ShaderInfo,
+     pub functions: Vec<Function>,
++    pub constants: ConstantPool,
+ }
+ 
+ #[derive(Debug, Copy, Clone, PartialEq, Eq)]
+--- a/src/nouveau/compiler/nak/legalize.rs
++++ b/src/nouveau/compiler/nak/legalize.rs
+@@ -255,6 +255,22 @@
+         }
+     }
+ 
++    /// Like copy_alu_src_if_imm() but keeps the immediate in the constant
++    /// bank if possible. This may only be used by instructions whose encoding
++    /// supports a constant-bank source in this operand position.
++    fn copy_alu_src_if_imm_or_cbuf(
++        &mut self,
++        src: &mut Src,
++        reg_file: RegFile,
++        src_type: SrcType,
++    ) {
++        if src_is_imm(src) {
++            if !self.promote_imm_to_cbuf(src, src_type) {
++                self.copy_alu_src(src, reg_file, src_type);
++            }
++        }
++    }
++
+     fn copy_alu_src_if_ineg_imm(
+         &mut self,
+         src: &mut Src,
+@@ -356,6 +372,40 @@
+         }
+     }
+ 
++    fn promote_imm_to_cbuf(&mut self, src: &mut Src, src_type: SrcType) -> bool {
++        // The encoding only supports 32-bit constant-bank sources here.
++        // 64-bit sources are represented as Imm32 with the value in the high
++        // half and must be expanded to two GPR components instead.
++        let src_type_ok = matches!(
++            src_type,
++            SrcType::GPR
++                | SrcType::ALU
++                | SrcType::F32
++                | SrcType::I32
++                | SrcType::B32
++        );
++        // SM20/SM32 encodings have no constant-bank ALU source form.
++        if !src_type_ok || self.sm() < 50 || !src.is_unmodified() {
++            return false;
++        }
++        let SrcRef::Imm32(value) = src.src_ref else {
++            return false;
++        };
++        // NVK binds the shader data buffer in constant bank 1 (bank 0 is the
++        // root descriptor table).
++        let Some(offset) = self.const_pool_mut().add(value) else {
++            return false;
++        };
++        src.src_ref = SrcRef::CBuf(CBufRef {
++            buf: CBuf::Binding(1),
++            offset,
++        })
++        .into();
++        true
++    }
++
++    fn const_pool_mut(&mut self) -> &mut ConstantPool;
++
+     fn copy_alu_src_if_i20_overflow(
+         &mut self,
+         src: &mut Src,
+@@ -363,7 +413,9 @@
+         src_type: SrcType,
+     ) {
+         if src.as_imm_not_i20().is_some() {
+-            self.copy_alu_src(src, reg_file, src_type);
++            if !self.promote_imm_to_cbuf(src, src_type) {
++                self.copy_alu_src(src, reg_file, src_type);
++            }
+         }
+     }
+ 
+@@ -374,7 +426,9 @@
+         src_type: SrcType,
+     ) {
+         if src.as_imm_not_f20().is_some() {
+-            self.copy_alu_src(src, reg_file, src_type);
++            if !self.promote_imm_to_cbuf(src, src_type) {
++                self.copy_alu_src(src, reg_file, src_type);
++            }
+         }
+     }
+ 
+@@ -400,6 +454,7 @@
+ pub struct LegalizeBuilder<'a> {
+     b: SSAInstrBuilder<'a>,
+     const_tracker: &'a mut ConstTracker,
++    const_pool: &'a mut ConstantPool,
+ }
+ 
+ impl<'a> LegalizeBuilder<'a> {
+@@ -407,10 +462,12 @@
+         sm: &'a ShaderModelInfo,
+         alloc: &'a mut SSAValueAllocator,
+         const_tracker: &'a mut ConstTracker,
++        const_pool: &'a mut ConstantPool,
+     ) -> Self {
+         LegalizeBuilder {
+             b: SSAInstrBuilder::new(sm, alloc),
+             const_tracker,
++            const_pool,
+         }
+     }
+ 
+@@ -455,7 +512,11 @@
+     }
+ }
+ 
+-impl LegalizeBuildHelpers for LegalizeBuilder<'_> {}
++impl LegalizeBuildHelpers for LegalizeBuilder<'_> {
++    fn const_pool_mut(&mut self) -> &mut ConstantPool {
++        self.const_pool
++    }
++}
+ 
+ fn legalize_instr(
+     sm: &ShaderModelInfo,
+@@ -594,7 +655,9 @@
+ impl Shader<'_> {
+     pub fn legalize(&mut self) {
+         let sm = self.sm;
+-        for f in &mut self.functions {
++        let constants = &mut self.constants;
++        let functions = &mut self.functions;
++        for f in functions {
+             let live = SimpleLiveness::for_function(f);
+             let mut pinned: FxHashSet<_> = Default::default();
+             let mut const_tracker = ConstTracker::new();
+@@ -621,6 +684,7 @@
+                         sm,
+                         &mut f.ssa_alloc,
+                         &mut const_tracker,
++                        constants,
+                     );
+                     legalize_instr(sm, &mut b, bl, bu, &pinned, ip, &mut instr);
+                     b.push_instr(instr);
+--- a/src/nouveau/compiler/nak/from_nir.rs
++++ b/src/nouveau/compiler/nak/from_nir.rs
+@@ -384,6 +384,7 @@
+     ssa_map: FxHashMap<u32, Vec<SSAValue>>,
+     saturated: FxHashSet<*const nir_def>,
+     nir_instr_printer: NirInstrPrinter,
++    constant_data_base: u32,
+ }
+ 
+ impl<'a> ShaderFromNir<'a> {
+@@ -392,6 +393,7 @@
+         nir: &'a nir_shader,
+         sm: &'a ShaderModelInfo,
+         has_task_shader: bool,
++        constant_data_base: u32,
+     ) -> Self {
+         Self {
+             nir: nir,
+@@ -409,6 +411,7 @@
+             ssa_map: Default::default(),
+             saturated: Default::default(),
+             nir_instr_printer: NirInstrPrinter::new().unwrap(),
++            constant_data_base,
+         }
+     }
+ 
+@@ -4668,6 +4671,7 @@
+             sm: self.sm,
+             info: self.info,
+             functions: functions,
++            constants: ConstantPool::new(self.constant_data_base),
+         }
+     }
+ }
+@@ -4677,6 +4681,8 @@
+     ns: &'a nir_shader,
+     sm: &'a ShaderModelInfo,
+     has_task_shader: bool,
++    constant_data_base: u32,
+ ) -> Shader<'a> {
+-    ShaderFromNir::new(nak, ns, sm, has_task_shader).parse_shader()
++    ShaderFromNir::new(nak, ns, sm, has_task_shader, constant_data_base)
++        .parse_shader()
+ }
+--- a/src/nouveau/compiler/nak/api.rs
++++ b/src/nouveau/compiler/nak/api.rs
+@@ -247,6 +247,7 @@
+     pub bin: nak_shader_bin,
+     code: Vec<u32>,
+     asm: CString,
++    data: Vec<u32>,
+ }
+ 
+ impl ShaderBin {
+@@ -256,6 +257,7 @@
+         fs_key: Option<&nak_fs_key>,
+         code: Vec<u32>,
+         asm: &str,
++        data: Vec<u32>,
+     ) -> ShaderBin {
+         let asm = CString::new(asm)
+             .expect("NAK assembly has unexpected null characters");
+@@ -446,6 +448,12 @@
+             info: c_info,
+             code_size: (code.len() * 4).try_into().unwrap(),
+             code: code.as_ptr() as *const c_void,
++            data_size: (data.len() * 4).try_into().unwrap(),
++            data: if data.is_empty() {
++                std::ptr::null()
++            } else {
++                data.as_ptr() as *const c_void
++            },
+             asm_str: if asm.is_empty() {
+                 std::ptr::null()
+             } else {
+@@ -456,6 +464,7 @@
+             bin: bin,
+             code: code,
+             asm: asm,
++            data: data,
+         }
+     }
+ }
+@@ -503,6 +512,7 @@
+     robust2_modes: nir_variable_mode,
+     fs_key: *const nak_fs_key,
+     has_task_shader: bool,
++    constant_data_base: u32,
+ ) -> *mut nak_shader_bin {
+     unsafe {
+         nak_postprocess_nir(nir, nak, robust2_modes, fs_key, has_task_shader)
+@@ -516,7 +526,13 @@
+     };
+ 
+     let sm = ShaderModelInfo::new(nak.sm, nak.warps_per_sm);
+-    let mut s = nak_shader_from_nir(nak, nir, &sm, has_task_shader);
++    let mut s = nak_shader_from_nir(
++        nak,
++        nir,
++        &sm,
++        has_task_shader,
++        constant_data_base,
++    );
+ 
+     if DEBUG.print() {
+         eprintln!("NAK IR:\n{}", &s);
+@@ -555,7 +571,8 @@
+     }
+ 
+     let code = sm.encode_shader(&s);
+-    let bin = Box::new(ShaderBin::new(&sm, &s.info, fs_key, code, &asm));
++    let data = s.constants.data().to_vec();
++    let bin = Box::new(ShaderBin::new(&sm, &s.info, fs_key, code, &asm, data));
+     Box::into_raw(bin) as *mut nak_shader_bin
+ }
+ 
+@@ -567,6 +584,7 @@
+     robust2_modes: nir_variable_mode,
+     fs_key: *const nak_fs_key,
+     has_task_shader: bool,
++    constant_data_base: u32,
+ ) -> *mut nak_shader_bin {
+     let compile = || {
+         nak_compile_shader_internal(
+@@ -576,6 +594,7 @@
+             robust2_modes,
+             fs_key,
+             has_task_shader,
++            constant_data_base,
+         )
+     };
+     if DEBUG.panic() {
+--- a/src/nouveau/compiler/nak.h
++++ b/src/nouveau/compiler/nak.h
+@@ -273,6 +273,12 @@
+    uint32_t code_size;
+    const void *code;
+ 
++   /* Literal constants promoted to the driver constant bank. These must be
++    * placed at the `constant_data_base` offset passed to nak_compile_shader().
++    */
++   uint32_t data_size;
++   const void *data;
++
+    const char *asm_str;
+ };
+ 
+@@ -283,7 +289,8 @@
+                    const struct nak_compiler *nak,
+                    nir_variable_mode robust2_modes,
+                    const struct nak_fs_key *fs_key,
+-                   bool has_task_shader);
++                   bool has_task_shader,
++                   uint32_t constant_data_base);
+ 
+ struct nak_qmd_cbuf {
+    uint32_t index;
+--- a/src/nouveau/compiler/nak/sm50.rs
++++ b/src/nouveau/compiler/nak/sm50.rs
+@@ -540,7 +540,7 @@
+         b.copy_alu_src_if_not_reg(src0, GPR, SrcType::F32);
+         b.copy_alu_src_if_f20_overflow(src1, GPR, SrcType::F32);
+         if src_is_reg(src1, GPR) {
+-            b.copy_alu_src_if_imm(src2, GPR, SrcType::F32);
++            b.copy_alu_src_if_imm_or_cbuf(src2, GPR, SrcType::F32);
+         } else {
+             b.copy_alu_src_if_not_reg(src2, GPR, SrcType::F32);
+         }
+@@ -1352,7 +1352,7 @@
+         b.copy_alu_src_if_not_reg(src0, GPR, SrcType::ALU);
+         b.copy_alu_src_if_i20_overflow(src1, GPR, SrcType::ALU);
+         if src_is_reg(src1, GPR) {
+-            b.copy_alu_src_if_imm(src2, GPR, SrcType::ALU);
++            b.copy_alu_src_if_imm_or_cbuf(src2, GPR, SrcType::ALU);
+         } else {
+             b.copy_alu_src_if_not_reg(src2, GPR, SrcType::ALU);
+         }
+--- a/src/nouveau/compiler/nak/hw_tests.rs
++++ b/src/nouveau/compiler/nak/hw_tests.rs
+@@ -236,6 +236,7 @@
+             sm: self.sm,
+             info: info,
+             functions: vec![f],
++            constants: ConstantPool::default(),
+         };
+ 
+         // We do run a few passes
+--- a/src/nouveau/compiler/nak/nvdisasm_tests.rs
++++ b/src/nouveau/compiler/nak/nvdisasm_tests.rs
+@@ -93,6 +93,7 @@
+         sm: &sm,
+         info: info,
+         functions: vec![f],
++        constants: ConstantPool::default(),
+     };
+     let out = run_nvdisasm(&s);
+     let mut out: Vec<String> = out
+--- a/src/nouveau/vulkan/nvk_shader.c
++++ b/src/nouveau/vulkan/nvk_shader.c
+@@ -564,6 +564,7 @@
+                 VkShaderCreateFlagsEXT shader_flags,
+                 const struct vk_pipeline_robustness_state *rs,
+                 const struct nak_fs_key *fs_key,
++                const struct nvk_cbuf_map *cbuf_map,
+                 struct nvk_shader *shader)
+ {
+    const struct nvk_physical_device *pdev = nvk_device_physical(dev);
+@@ -580,8 +581,22 @@
+    if (rs->storage_buffers == VK_PIPELINE_ROBUSTNESS_BUFFER_BEHAVIOR_ROBUST_BUFFER_ACCESS_2_EXT)
+       robust2_modes |= nir_var_mem_ssbo;
+ 
++   const uint32_t data_align = nvk_min_cbuf_alignment(&pdev->info);
++   const uint32_t data_offset = align(nir->constant_data_size, data_align);
++
++   bool has_shader_data = false;
++   for (uint32_t c = 0; c < cbuf_map->cbuf_count; c++) {
++      if (cbuf_map->cbufs[c].type == NVK_CBUF_TYPE_SHADER_DATA) {
++         has_shader_data = true;
++         break;
++      }
++   }
++   const uint32_t nak_data_base =
++      has_shader_data ? data_offset : UINT32_MAX;
++
+    shader->nak = nak_compile_shader(nir, dump_asm, pdev->nak,
+-                                    robust2_modes, fs_key, has_task_shader);
++                                    robust2_modes, fs_key, has_task_shader,
++                                    nak_data_base);
+    if (!shader->nak)
+       return vk_errorf(pdev, VK_ERROR_UNKNOWN, "Internal compiler error in NAK");
+ 
+@@ -590,19 +605,21 @@
+    shader->code_ptr = shader->nak->code;
+    shader->code_size = shader->nak->code_size;
+ 
+-   if (nir->constant_data_size > 0) {
+-      uint32_t data_align = nvk_min_cbuf_alignment(&pdev->info);
+-      uint32_t data_size = align(nir->constant_data_size, data_align);
++   const uint32_t nak_data_size = shader->nak->data_size;
++   if (nir->constant_data_size > 0 || nak_data_size > 0) {
++      const uint32_t data_size = align(data_offset + nak_data_size, data_align);
+ 
+-      void *data = malloc(data_size);
++      void *data = calloc(1, data_size);
+       if (data == NULL)
+          return vk_error(dev, VK_ERROR_OUT_OF_HOST_MEMORY);
+ 
+-      memcpy(data, nir->constant_data, nir->constant_data_size);
+-
+-      assert(nir->constant_data_size <= data_size);
+-      memset(data + nir->constant_data_size, 0,
+-             data_size - nir->constant_data_size);
++      assert(nir->constant_data_size <= data_offset);
++      if (nir->constant_data_size > 0)
++         memcpy(data, nir->constant_data, nir->constant_data_size);
++
++      assert(data_offset + nak_data_size <= data_size);
++      if (nak_data_size > 0)
++         memcpy(data + data_offset, shader->nak->data, nak_data_size);
+ 
+       shader->data_ptr = data;
+       shader->data_size = data_size;
+@@ -1159,7 +1176,7 @@
+    }
+ 
+    result = nvk_compile_nir(dev, nir, info->flags, info->robustness,
+-                            fs_key, shader);
++                            fs_key, cbuf_map, shader);
+    ralloc_free(nir);
+    if (result != VK_SUCCESS) {
+       nvk_shader_destroy(&dev->vk, &shader->vk, pAllocator);
+--- a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
++++ b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
+@@ -398,6 +398,38 @@
+    }
+ }
+ 
++static bool
++nir_has_promotable_literals(nir_shader *nir)
++{
++   nir_foreach_function_impl(impl, nir) {
++      nir_foreach_block(block, impl) {
++         nir_foreach_instr(instr, block) {
++            if (instr->type != nir_instr_type_load_const)
++               continue;
++
++            nir_load_const_instr *lc = nir_instr_as_load_const(instr);
++            if (lc->def.bit_size != 32)
++               continue;
++
++            for (unsigned i = 0; i < lc->def.num_components; i++) {
++               uint32_t v = lc->value[i].u32;
++
++               /* Doesn't fit the 19-bit signed integer form? */
++               uint32_t i20_top = v & 0xfff80000;
++               if (i20_top != 0 && i20_top != 0xfff80000)
++                  return true;
++
++               /* Doesn't fit the 19-bit float immediate form? */
++               if ((v & 0xfff) != 0)
++                  return true;
++            }
++         }
++      }
++   }
++
++   return false;
++}
++
+ static void
+ build_cbuf_map(nir_shader *nir, struct lower_descriptors_ctx *ctx)
+ {
+@@ -408,8 +440,12 @@
+       .type = NVK_CBUF_TYPE_ROOT_DESC,
+    };
+ 
+-   /* If we have constant data, put it at cbuf 1 */
+-   if (nir->constant_data_size > 0) {
++   /* NAK can append literal constants to the shader data even when the NIR
++    * shader has no driver constant data.  Reserve cbuf 1 for it only when
++    * there is data to put there so we don't take a cbuf slot away from
++    * descriptor cbufs on shaders that don't need it.
++    */
++   if (nir->constant_data_size > 0 || nir_has_promotable_literals(nir)) {
+       ctx->cbuf_map->cbufs[ctx->cbuf_map->cbuf_count++] = (struct nvk_cbuf) {
+          .type = NVK_CBUF_TYPE_SHADER_DATA,
+       };

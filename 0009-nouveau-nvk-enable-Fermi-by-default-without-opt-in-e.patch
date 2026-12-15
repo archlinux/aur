@@ -1,7 +1,8 @@
 diff --git a/src/nouveau/vulkan/nvk_physical_device.c b/src/nouveau/vulkan/nvk_physical_device.c
---- a/src/nouveau/vulkan/nvk_physical_device.c	2026-12-01 20:37:03.141416594 +0200
-+++ b/src/nouveau/vulkan/nvk_physical_device.c	2026-12-01 20:37:03.142634754 +0200
-@@ -1570,7 +1570,12 @@
+index 6be84ad..f49de8e 100644
+--- a/src/nouveau/vulkan/nvk_physical_device.c
++++ b/src/nouveau/vulkan/nvk_physical_device.c
+@@ -1570,7 +1570,12 @@ nvk_create_drm_physical_device(struct vk_instance *_instance,
        goto fail_nvkmd;
     }
  

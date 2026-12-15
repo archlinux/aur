@@ -1,0 +1,43 @@
+diff --git a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_ctx.c b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_ctx.c
+index d830ca6..f89d035 100644
+--- a/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_ctx.c
++++ b/src/nouveau/vulkan/nvkmd/nouveau/nvkmd_nouveau_ctx.c
+@@ -13,6 +13,8 @@
+ 
+ #include <xf86drm.h>
+ 
++#include "util/u_debug.h"
++
+ static ALWAYS_INLINE VkResult
+ nvkmd_nouveau_ctx_add_sync(struct nvkmd_ctx *ctx,
+                            struct vk_object_base *log_obj,
+@@ -268,15 +270,20 @@ nvkmd_nouveau_exec_ctx_sync(struct nvkmd_ctx *_ctx,
+                        "DRM_SYNCOBJ_WAIT failed: %m");
+    }
+ 
+-   /* Push an empty again, just to check for errors */
+-   struct drm_nouveau_exec empty = {
+-      .channel = ctx->req.channel,
+-   };
+-   err = drmCommandWriteRead(ctx->ws_dev->fd, DRM_NOUVEAU_EXEC,
+-                             &empty, sizeof(empty));
+-   if (err) {
+-      return vk_errorf(log_obj, VK_ERROR_DEVICE_LOST,
+-                       "DRM_NOUVEAU_EXEC failed: %m");
++   /* Push an empty again, just to check for errors.  This adds a second
++    * DRM_NOUVEAU_EXEC ioctl to every sync; keep it opt-in for debugging so
++    * the normal fence-wait path costs one ioctl instead of two.
++    */
++   if (debug_get_bool_option("NVK_SYNC_ERROR_CHECK", false)) {
++      struct drm_nouveau_exec empty = {
++         .channel = ctx->req.channel,
++      };
++      err = drmCommandWriteRead(ctx->ws_dev->fd, DRM_NOUVEAU_EXEC,
++                                &empty, sizeof(empty));
++      if (err) {
++         return vk_errorf(log_obj, VK_ERROR_DEVICE_LOST,
++                          "DRM_NOUVEAU_EXEC failed: %m");
++      }
+    }
+ 
+    return VK_SUCCESS;

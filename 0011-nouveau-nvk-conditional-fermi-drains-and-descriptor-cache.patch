@@ -1,52 +1,8 @@
---- a/src/nouveau/vulkan/nvk_cmd_buffer.h	2026-12-07 15:54:06.397919284 +0200
-+++ b/src/nouveau/vulkan/nvk_cmd_buffer.h	2026-12-07 15:51:51.493069489 +0200
-@@ -216,6 +216,17 @@
-    /* Fermi NV9097/NV90C0 share HW constant buffer selector state */
-    bool fermi_cb0_dirty;
- 
-+   struct nvk_fermi_tex_cache_slot {
-+      uint32_t tsc;
-+      uint32_t tic;
-+      bool valid;
-+   } fermi_tex[MESA_SHADER_MESH + 1][128];
-+
-+   struct nvk_fermi_su_cache_slot {
-+      struct nvk_fermi_su_descriptor desc;
-+      bool valid;
-+   } fermi_su[8];
-+
-    /* Needed by vk_command_buffer::dynamic_graphics_state */
-    struct vk_vertex_input_state _dynamic_vi;
-    struct vk_sample_locations_state _dynamic_sl;
-@@ -224,6 +235,9 @@
- struct nvk_compute_state {
-    struct nvk_descriptor_state descriptors;
-    struct nvk_shader *shader;
-+   struct nvk_shader *fermi_last_shader;
-+   struct nvk_fermi_tex_cache_slot fermi_tex[128];
-+   struct nvk_fermi_su_cache_slot fermi_su[8];
-    bool active_compute_invocations_query;
- };
- 
-@@ -455,6 +469,7 @@
- void nvk_cmd_buffer_emit_bound_tex(struct nvk_cmd_buffer *cmd,
-                                    const struct nvk_descriptor_state *desc,
-                                    const struct nvk_bound_tex_map *map,
-+                                   struct nvk_fermi_tex_cache_slot *tex_cache,
-                                    uint8_t subc,
-                                    uint32_t bind_tsc_mthd,
-                                    uint32_t bind_tic_mthd);
-@@ -462,6 +477,7 @@
- void nvk_cmd_buffer_emit_bound_su(struct nvk_cmd_buffer *cmd,
-                                   const struct nvk_descriptor_state *desc,
-                                   const struct nvk_bound_su_map *map,
-+                                  struct nvk_fermi_su_cache_slot *su_cache,
-                                   uint8_t subc);
- 
- void nvk_cmd_dispatch_shader(struct nvk_cmd_buffer *cmd,
---- a/src/nouveau/vulkan/nvk_cmd_buffer.c	2026-12-07 15:54:06.397747732 +0200
-+++ b/src/nouveau/vulkan/nvk_cmd_buffer.c	2026-12-07 15:51:51.496181634 +0200
-@@ -1509,6 +1509,7 @@
+diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.c b/src/nouveau/vulkan/nvk_cmd_buffer.c
+index 0416c47..51abe78 100644
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.c
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.c
+@@ -1509,6 +1509,7 @@ void
  nvk_cmd_buffer_emit_bound_tex(struct nvk_cmd_buffer *cmd,
                                const struct nvk_descriptor_state *desc,
                                const struct nvk_bound_tex_map *map,
@@ -54,7 +10,7 @@
                                uint8_t subc,
                                uint32_t bind_tsc_mthd,
                                uint32_t bind_tic_mthd)
-@@ -1516,7 +1517,7 @@
+@@ -1516,7 +1517,7 @@ nvk_cmd_buffer_emit_bound_tex(struct nvk_cmd_buffer *cmd,
     if (map->tex_count == 0)
        return;
  
@@ -63,7 +19,7 @@
     for (uint32_t slot = 0; slot < map->tex_count; slot++) {
        const struct nvk_bound_tex *bt = &map->texs[slot];
        struct nvk_sampled_image_descriptor tex_desc =
-@@ -1534,10 +1535,35 @@
+@@ -1534,10 +1535,35 @@ nvk_cmd_buffer_emit_bound_tex(struct nvk_cmd_buffer *cmd,
           tsc_idx = samp_desc.sampler_index;
        }
  
@@ -103,7 +59,7 @@
     }
  }
  
-@@ -1574,17 +1600,29 @@
+@@ -1574,17 +1600,29 @@ void
  nvk_cmd_buffer_emit_bound_su(struct nvk_cmd_buffer *cmd,
                               const struct nvk_descriptor_state *desc,
                               const struct nvk_bound_su_map *map,
@@ -134,27 +90,59 @@
        __push_mthd(p, subc, 0x2700 + 0x20 * slot);
        P_INLINE_DATA(p, su.addr_hi);
        P_INLINE_DATA(p, su.addr_lo);
---- a/src/nouveau/vulkan/nvk_cmd_draw.c	2026-12-07 15:54:06.398559401 +0200
-+++ b/src/nouveau/vulkan/nvk_cmd_draw.c	2026-12-07 15:51:51.497069517 +0200
-@@ -4464,6 +4464,7 @@
-       if (shader->bound_tex_map.tex_count > 0) {
-          uint32_t group = nvk_cbuf_binding_for_stage(stage, false);
-          nvk_cmd_buffer_emit_bound_tex(cmd, desc, &shader->bound_tex_map,
-+                                       cmd->state.gfx.fermi_tex[stage],
-                                        SUBC_NV9097,
-                                        0x2400 + 0x20 * group,
-                                        0x2404 + 0x20 * group);
-@@ -4471,6 +4472,7 @@
+diff --git a/src/nouveau/vulkan/nvk_cmd_buffer.h b/src/nouveau/vulkan/nvk_cmd_buffer.h
+index e297abd..a6502f6 100644
+--- a/src/nouveau/vulkan/nvk_cmd_buffer.h
++++ b/src/nouveau/vulkan/nvk_cmd_buffer.h
+@@ -216,6 +216,17 @@ struct nvk_graphics_state {
+    /* Fermi NV9097/NV90C0 share HW constant buffer selector state */
+    bool fermi_cb0_dirty;
  
-       if (shader->bound_su_map.su_count > 0)
-          nvk_cmd_buffer_emit_bound_su(cmd, desc, &shader->bound_su_map,
-+                                      cmd->state.gfx.fermi_su,
-                                       SUBC_NV9097);
-    }
- }
---- a/src/nouveau/vulkan/nvk_cmd_dispatch.c	2026-12-07 15:54:06.398138350 +0200
-+++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c	2026-12-07 15:51:51.500273906 +0200
-@@ -226,9 +226,11 @@
++   struct nvk_fermi_tex_cache_slot {
++      uint32_t tsc;
++      uint32_t tic;
++      bool valid;
++   } fermi_tex[MESA_SHADER_MESH + 1][128];
++
++   struct nvk_fermi_su_cache_slot {
++      struct nvk_fermi_su_descriptor desc;
++      bool valid;
++   } fermi_su[8];
++
+    /* Needed by vk_command_buffer::dynamic_graphics_state */
+    struct vk_vertex_input_state _dynamic_vi;
+    struct vk_sample_locations_state _dynamic_sl;
+@@ -224,6 +235,9 @@ struct nvk_graphics_state {
+ struct nvk_compute_state {
+    struct nvk_descriptor_state descriptors;
+    struct nvk_shader *shader;
++   struct nvk_shader *fermi_last_shader;
++   struct nvk_fermi_tex_cache_slot fermi_tex[128];
++   struct nvk_fermi_su_cache_slot fermi_su[8];
+    bool active_compute_invocations_query;
+ };
+ 
+@@ -455,6 +469,7 @@ void nvk_cmd_flush_gfx_cbufs(struct nvk_cmd_buffer *cmd);
+ void nvk_cmd_buffer_emit_bound_tex(struct nvk_cmd_buffer *cmd,
+                                    const struct nvk_descriptor_state *desc,
+                                    const struct nvk_bound_tex_map *map,
++                                   struct nvk_fermi_tex_cache_slot *tex_cache,
+                                    uint8_t subc,
+                                    uint32_t bind_tsc_mthd,
+                                    uint32_t bind_tic_mthd);
+@@ -462,6 +477,7 @@ void nvk_cmd_buffer_emit_bound_tex(struct nvk_cmd_buffer *cmd,
+ void nvk_cmd_buffer_emit_bound_su(struct nvk_cmd_buffer *cmd,
+                                   const struct nvk_descriptor_state *desc,
+                                   const struct nvk_bound_su_map *map,
++                                  struct nvk_fermi_su_cache_slot *su_cache,
+                                   uint8_t subc);
+ 
+ void nvk_cmd_dispatch_shader(struct nvk_cmd_buffer *cmd,
+diff --git a/src/nouveau/vulkan/nvk_cmd_dispatch.c b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+index f2bf315..5361f4e 100644
+--- a/src/nouveau/vulkan/nvk_cmd_dispatch.c
++++ b/src/nouveau/vulkan/nvk_cmd_dispatch.c
+@@ -226,9 +226,11 @@ nvk_flush_compute_state(struct nvk_cmd_buffer *cmd,
         cmd->state.cs.shader != NULL) {
        nvk_cmd_buffer_emit_bound_tex(cmd, desc,
                                      &cmd->state.cs.shader->bound_tex_map,
@@ -166,7 +154,7 @@
                                     SUBC_NV90C0);
     }
  
-@@ -389,10 +391,13 @@
+@@ -389,10 +391,13 @@ nvk_cmd_dispatch_fermi_setup(struct nvk_cmd_buffer *cmd,
     const struct nvk_physical_device *pdev = nvk_device_physical(dev);
     const uint32_t min_cbuf_alignment = nvk_min_cbuf_alignment(&pdev->info);
  
@@ -181,7 +169,7 @@
        P_IMMD(p, NV9097, WAIT_FOR_IDLE, 0);
  
     for (uint32_t c = 0; c < shader->cbuf_map.cbuf_count; c++) {
-@@ -433,48 +438,48 @@
+@@ -433,48 +438,48 @@ nvk_cmd_dispatch_fermi_setup(struct nvk_cmd_buffer *cmd,
        });
     }
  
@@ -190,60 +178,47 @@
 +   if (shader_changed) {
 +      P_MTHD(p, NV90C0, SET_CTA_PROGRAM_START);
 +      P_NV90C0_SET_CTA_PROGRAM_START(p, shader->hdr_addr);
-+
-+      P_MTHD(p, NV90C0, SET_SHADER_LOCAL_MEMORY_LOW_SIZE);
-+      P_NV90C0_SET_SHADER_LOCAL_MEMORY_LOW_SIZE(p, align(shader->info.slm_size, 0x10));
-+      P_NV90C0_SET_SHADER_LOCAL_MEMORY_HIGH_SIZE(p, 0);
-+      P_NV90C0_SET_SHADER_LOCAL_MEMORY_CRS_SIZE(p,
-+         shader->info.crs_size ? align(shader->info.crs_size, 0x800) : 0);
-+
-+      P_MTHD(p, NV90C0, SET_SHADER_SHARED_MEMORY_SIZE);
-+      P_NV90C0_SET_SHADER_SHARED_MEMORY_SIZE(p,
-+         align(shader->info.cs.smem_size, 0x100));
-+
-+      const uint16_t *local_size = shader->info.cs.local_size;
-+      P_MTHD(p, NV90C0, SET_CTA_THREAD_COUNT);
-+      P_NV90C0_SET_CTA_THREAD_COUNT(p, local_size[0] * local_size[1] * local_size[2]);
-+
-+      P_MTHD(p, NV90C0, SET_CTA_BARRIER_COUNT);
-+      P_NV90C0_SET_CTA_BARRIER_COUNT(p, shader->info.num_control_barriers);
-+
-+      P_MTHD(p, NV90C0, SET_CTA_REGISTER_COUNT);
-+      P_NV90C0_SET_CTA_REGISTER_COUNT(p, shader->info.num_gprs);
-+
-+      P_IMMD(p, NV90C0, SET_GRID_PARAM, 1);
-+      P_IMMD(p, NV90C0, SET_LAUNCH_ID, 0);
-+
-+      P_MTHD(p, NV90C0, SET_CTA_THREAD_DIMENSION_A);
-+      P_NV90C0_SET_CTA_THREAD_DIMENSION_A(p, {
-+         .d0 = local_size[0],
-+         .d1 = local_size[1],
-+      });
-+      P_NV90C0_SET_CTA_THREAD_DIMENSION_B(p, local_size[2]);
  
 -   P_MTHD(p, NV90C0, SET_SHADER_LOCAL_MEMORY_LOW_SIZE);
 -   P_NV90C0_SET_SHADER_LOCAL_MEMORY_LOW_SIZE(p, align(shader->info.slm_size, 0x10));
 -   P_NV90C0_SET_SHADER_LOCAL_MEMORY_HIGH_SIZE(p, 0);
 -   P_NV90C0_SET_SHADER_LOCAL_MEMORY_CRS_SIZE(p,
 -      shader->info.crs_size ? align(shader->info.crs_size, 0x800) : 0);
--
++      P_MTHD(p, NV90C0, SET_SHADER_LOCAL_MEMORY_LOW_SIZE);
++      P_NV90C0_SET_SHADER_LOCAL_MEMORY_LOW_SIZE(p, align(shader->info.slm_size, 0x10));
++      P_NV90C0_SET_SHADER_LOCAL_MEMORY_HIGH_SIZE(p, 0);
++      P_NV90C0_SET_SHADER_LOCAL_MEMORY_CRS_SIZE(p,
++         shader->info.crs_size ? align(shader->info.crs_size, 0x800) : 0);
+ 
 -   P_MTHD(p, NV90C0, SET_SHADER_SHARED_MEMORY_SIZE);
 -   P_NV90C0_SET_SHADER_SHARED_MEMORY_SIZE(p,
 -      align(shader->info.cs.smem_size, 0x100));
--
++      P_MTHD(p, NV90C0, SET_SHADER_SHARED_MEMORY_SIZE);
++      P_NV90C0_SET_SHADER_SHARED_MEMORY_SIZE(p,
++         align(shader->info.cs.smem_size, 0x100));
+ 
 -   const uint16_t *local_size = shader->info.cs.local_size;
 -   P_MTHD(p, NV90C0, SET_CTA_THREAD_COUNT);
 -   P_NV90C0_SET_CTA_THREAD_COUNT(p, local_size[0] * local_size[1] * local_size[2]);
--
++      const uint16_t *local_size = shader->info.cs.local_size;
++      P_MTHD(p, NV90C0, SET_CTA_THREAD_COUNT);
++      P_NV90C0_SET_CTA_THREAD_COUNT(p, local_size[0] * local_size[1] * local_size[2]);
+ 
 -   P_MTHD(p, NV90C0, SET_CTA_BARRIER_COUNT);
 -   P_NV90C0_SET_CTA_BARRIER_COUNT(p, shader->info.num_control_barriers);
--
++      P_MTHD(p, NV90C0, SET_CTA_BARRIER_COUNT);
++      P_NV90C0_SET_CTA_BARRIER_COUNT(p, shader->info.num_control_barriers);
+ 
 -   P_MTHD(p, NV90C0, SET_CTA_REGISTER_COUNT);
 -   P_NV90C0_SET_CTA_REGISTER_COUNT(p, shader->info.num_gprs);
--
++      P_MTHD(p, NV90C0, SET_CTA_REGISTER_COUNT);
++      P_NV90C0_SET_CTA_REGISTER_COUNT(p, shader->info.num_gprs);
+ 
 -   P_IMMD(p, NV90C0, SET_GRID_PARAM, 1);
 -   P_IMMD(p, NV90C0, SET_LAUNCH_ID, 0);
--
++      P_IMMD(p, NV90C0, SET_GRID_PARAM, 1);
++      P_IMMD(p, NV90C0, SET_LAUNCH_ID, 0);
+ 
 -   P_IMMD(p, NV90C0, WAIT_FOR_IDLE, 0);
 -   P_IMMD(p, NV90C0, INVALIDATE_CONSTANT_BUFFER_CACHE, THRU_L2_TRUE);
 -   P_IMMD(p, NV90C0, INVALIDATE_SHADER_CACHES, {
@@ -253,6 +228,13 @@
 -      .constant = CONSTANT_TRUE,
 -      .flush_data = FLUSH_DATA_TRUE,
 -   });
++      P_MTHD(p, NV90C0, SET_CTA_THREAD_DIMENSION_A);
++      P_NV90C0_SET_CTA_THREAD_DIMENSION_A(p, {
++         .d0 = local_size[0],
++         .d1 = local_size[1],
++      });
++      P_NV90C0_SET_CTA_THREAD_DIMENSION_B(p, local_size[2]);
++
 +      cmd->state.cs.fermi_last_shader = shader;
 +   }
  
@@ -269,3 +251,23 @@
  }
  
  static VkResult
+diff --git a/src/nouveau/vulkan/nvk_cmd_draw.c b/src/nouveau/vulkan/nvk_cmd_draw.c
+index 547f85e..817dcd7 100644
+--- a/src/nouveau/vulkan/nvk_cmd_draw.c
++++ b/src/nouveau/vulkan/nvk_cmd_draw.c
+@@ -4464,6 +4464,7 @@ nvk_cmd_flush_gfx_bound_tex(struct nvk_cmd_buffer *cmd)
+       if (shader->bound_tex_map.tex_count > 0) {
+          uint32_t group = nvk_cbuf_binding_for_stage(stage, false);
+          nvk_cmd_buffer_emit_bound_tex(cmd, desc, &shader->bound_tex_map,
++                                       cmd->state.gfx.fermi_tex[stage],
+                                        SUBC_NV9097,
+                                        0x2400 + 0x20 * group,
+                                        0x2404 + 0x20 * group);
+@@ -4471,6 +4472,7 @@ nvk_cmd_flush_gfx_bound_tex(struct nvk_cmd_buffer *cmd)
+ 
+       if (shader->bound_su_map.su_count > 0)
+          nvk_cmd_buffer_emit_bound_su(cmd, desc, &shader->bound_su_map,
++                                      cmd->state.gfx.fermi_su,
+                                       SUBC_NV9097);
+    }
+ }

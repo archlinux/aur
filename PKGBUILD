@@ -2,8 +2,8 @@
 
 pkgname=vulkan-nouveau-aliveos
 epoch=1
-pkgver=26.3.1
-pkgrel=10
+pkgver=26.3.2
+pkgrel=1
 pkgdesc="Open-source Vulkan driver for NVIDIA GPUs (AliveOS NVK / Fermi research fork)"
 url="https://github.com/Twilight0/vulkan-nouveau-aliveos"
 arch=('x86_64')
@@ -72,9 +72,19 @@ source=(
   "0010-nouveau-nak-SM20-lower-al2p-to-iadd-on-Fermi.patch"
   "0011-nouveau-nvk-conditional-fermi-drains-and-descriptor-cache.patch"
   "0012-nouveau-nvk-fermi-tex-pool-and-flush.patch"
+  "0013-nouveau-nvk-enable-maxwell-compression.patch"
+  "0014-nouveau-nvk-skip-redundant-sync-exec.patch"
+  "0015-nouveau-nvk-page-align-compression.patch"
+  "0016-nouveau-nvk-wayland-feedback-queue.patch"
+  "0017-nouveau-nvk-wayland-cross-gpu-explicit-sync.patch"
+  "0018-nouveau-nvk-zcull-comp-page.patch"
+  "0019-nouveau-nak-promote-literals-to-constant-bank.patch"
+  "0020-nouveau-nvk-nak-vectorize-bounded-ubo-loads.patch"
+  "0021-nouveau-nvk-page-align-image-va.patch"
+  "0022-nouveau-nvk-cbuf-promote-vertex-ubo.patch"
 )
 
-# Rust crates required by Mesa NVK / NAK subprojects (Mesa 26.3.1)
+# Rust crates required by Mesa NVK / NAK subprojects (Mesa 26.3.2)
 declare -A _crates=(
   bitflags         2.9.1
   cfg-if           1.0.0
@@ -116,19 +126,29 @@ for _crate in "${!_crates[@]}"; do
   )
 done
 
-sha256sums=('4e4e438eac7b840a9383988cbb7c08dad8041da544b9319fc26d319fa7348961'
-            'b9e5b0bdc73935e3fc61b544e3ede92eff7c9f522fb85764caad643300cc0a23'
-            '0eaebc44a5603fdc186f6452c763f774a59fdeeb1869b1af95bff1f284d27808'
-            '71ff270d149adf8f3bae0274dab1b724ac66e3518f5e04d72dc815e02a8ee379'
-            '32428468db2154d892a473931d359265cf2d2dd08a9d1f4e715092440b13dafd'
-            '1edaf0629ad13e695dc947119c15b353783b99df469ad2a9c3b7a036d68c604a'
-            'ba0f394cdd826589d446646c3829331802447c2178e8bce5e07bf517def1714e'
-            '5b95054dc44ba72bd0e2de6818236e7a2148dfd97fa6179d58d20bc2cda4d144'
-            '343a81dd78689962fc8db550ed5e2c9436b3b174607365bd555a0d76aad18778'
-            '8bc41d656dfd514cdd58d19605a6416a9be07c57b285670a82db02a96ca4cf1c'
-            '2ae33091fc1ae5c51aa3516fff21640351c1d898ecb1aeeb0fe2a050398f050b'
-            '683d79d3c593bcab26a05df056ed3d2da1a32023f9c34870dbb14e337b8a8132'
-            'b09a2fddbaf12823f3eeb8bc0d104711fa7929b73ec726d7d4f91a096e422230'
+sha256sums=('a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d'
+            '0f0f3d9b6c10842a4a2470a6dbee5ffe836d821066f760f4b39b7a400f8a7007'
+            'f88413bdfd41c2cb53ffca4da5bbac307144e1f2adfe40b4322719c9fa64ab1b'
+            'c7784c532b5484cc134ed0ade6d92bc21fdd650379eac7eaad16beb779c995ae'
+            '08533d2694e703c0585cc6d24ea34b6900db1de0239055ccc9cec8178fbc0193'
+            'cf39621039dc0552bb8e547869dc7b5209de9df4d0c219485433a24d68eac1e6'
+            '5585bb8ff859b9173f989c7ac92b0ff2e0e0c89bbca7296b1394de792cbb17e6'
+            '278852c8054f02fe6ebda9d551848615d91ed70dd4b7e2660f6ad750225994d5'
+            'aefe104bd06b0bdf7301440c1d2159befb52ba26bf936aca3ba1c070fa09aac7'
+            '68cf89d04a47597cdc95e450f506748cc662b4337693f3759fc48501d966933c'
+            '4b3a23871376ccf51834eebe86af9e8b787f00b2305bf1483c64d65fa76a193d'
+            '65f68bcd8acf8ace53491ccb57c85d92a5462f41435028419442bc8dd15ef087'
+            '09b4cdd1a899efadc34a5598ae29d09e321c54dd82282589ec653810153665c5'
+            'f98f82dc6e84ac283e44fd90a177ffed925f25f85eb4b286ff39ca4bac9034b1'
+            '92d9c5da1f8f43c6758e2619f2c69f3d8a5950e0927111d2b640d7a1bfc0518e'
+            '25ba3de2ee40227a59b40ce0e462a3c31e0574fb74b6234bcd09d4183153722c'
+            '8d74f0d7d5a404e0d648c4ca43a1aae974c8d8f51a3be06c25eced28d8c97583'
+            'a23e2fd464beeb8f0173d2116a50f45648ef8639c5548a45271110c9000e3e66'
+            '10a5a6a74480f612be1aa1e07363f2d756a0b2ee65944cfa40f55bc082b6618e'
+            '01cfe9b0a557ff6e22e8a15fc498923c7c7ed4f7364f1ba0c1ec1da111a75a9e'
+            '4505583cd1965c53c07a0f10ba4155f009dc1ace3db5f52edc896525ef905139'
+            '375c05e4e1532f43ffef41fb94f2fa989de40793e37909fca92291b4ba4ac118'
+            'f80f2f3bb9eced267694b1a4bb5ba7d7ca3913aa8fac1fe99a7aa8c4e458e597'
             'b8aa498d22c9bbaf482329839bc5620c46be275a19a812e9a22a2b07529a642a'
             '67914ab451f3bfd2e69e5e9d2ef3858484e7074d63f204fd166ec391b54de21d'
             'ed646292ffc8188ef8ea4d1e0e0150fb15a5c2e12ad9b8fc191ae7a8a7f3c4b9'

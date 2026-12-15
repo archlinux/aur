@@ -1,0 +1,23 @@
+# Promote vertex UBO descriptors to the hardware constant bank on
+# pre-Turing GPUs when the shader performs enough UBO loads to amortize the
+# per-draw descriptor push.  The constant-cache path removes global-load
+# latency from vertex shaders such as D3D9 constant-heavy game shaders.
+--- a/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
++++ b/src/nouveau/vulkan/nvk_nir_lower_descriptors.c
+@@ -496,11 +496,12 @@
+          continue;
+ 
+       /* Prior to Turing, indirect cbufs require splitting the pushbuf and
+-       * pushing bits of the descriptor set.  Doing this every draw call is
+-       * probably more overhead than it's worth.
+-       */
++       * pushing bits of the descriptor set.  Do this only for vertex UBOs
++       * where the constant-cache path is a win. */
+       if (ctx->dev_info->cls_eng3d < TURING_A &&
+-          cbufs[i].key.type == NVK_CBUF_TYPE_UBO_DESC)
++          cbufs[i].key.type == NVK_CBUF_TYPE_UBO_DESC &&
++          (nir->info.stage != MESA_SHADER_VERTEX ||
++           cbufs[i].use_count < 16))
+          continue;
+ 
+       ctx->cbuf_map->cbufs[ctx->cbuf_map->cbuf_count++] = cbufs[i].key;

@@ -1,0 +1,127 @@
+# Vectorize bounded constant loads before lowering them to per-load
+# branches.  Core robustBufferAccess permits 16B granularity for UBOs, so
+# adjacent scalar loads can share one bounds check and one vector load.
+# This removes the 12x instruction expansion seen in robust CoD2-style
+# vertex shaders.  SM73+ keeps the native predicated-load path; older chips
+# lower the vector with one if/phi after vectorization.
+--- a/src/nouveau/vulkan/nvk_shader.c
++++ b/src/nouveau/vulkan/nvk_shader.c
+@@ -259,8 +259,6 @@
+ lower_load_intrinsic(nir_builder *b, nir_intrinsic_instr *load,
+                      UNUSED void *data)
+ {
+-   struct nvk_physical_device *pdev = data;
+-
+    switch (load->intrinsic) {
+    case nir_intrinsic_load_ubo: {
+       b->cursor = nir_before_instr(&load->instr);
+@@ -291,10 +289,9 @@
+    }
+ 
+    case nir_intrinsic_load_global_constant_bounded:
+-      /* Handled inside nak_nir_lower_load_store */
+-      if (pdev->info.sm >= 73)
+-         return false;
+-      FALLTHROUGH;
++      /* Leave bounded loads for NAK so nir_opt_load_store_vectorize() can
++       * combine adjacent loads before they are lowered to a predicate. */
++      return false;
+    case nir_intrinsic_load_global_constant_offset: {
+       b->cursor = nir_before_instr(&load->instr);
+ 
+--- a/src/nouveau/compiler/nak_nir.c
++++ b/src/nouveau/compiler/nak_nir.c
+@@ -1216,6 +1216,7 @@
+ 
+    nir_foreach_function_impl(impl, nir) {
+       bool this_progress = false;
++      bool changed_cfg = false;
+       nir_builder b = nir_builder_create(impl);
+       nir_foreach_block(block, impl) {
+          nir_foreach_instr_safe(instr, block) {
+@@ -1252,8 +1253,6 @@
+             }
+             case nir_intrinsic_load_global_bounded:
+             case nir_intrinsic_load_global_constant_bounded: {
+-               assert(nak->sm >= 73);
+-
+                nir_src *base = &intr->src[0];
+                nir_src *offset = &intr->src[1];
+                nir_src *size = &intr->src[2];
+@@ -1286,7 +1285,23 @@
+                /* see addr_is_in_bounds in nir_lower_explicit_io.c */
+                nir_def *addr = nir_iadd(&b, base->ssa, nir_u2u64(&b, offset->ssa));
+                nir_def *cond = nir_ult(&b, offset_bound, size_bound);
+-               res = nir_load_global_nv(&b, intr->def.num_components, intr->def.bit_size, addr, uaddr, cond);
++
++               if (nak->sm >= 73) {
++                  res = nir_load_global_nv(&b, intr->def.num_components,
++                                           intr->def.bit_size, addr, uaddr,
++                                           cond);
++               } else {
++                  nir_def *zero = nir_imm_zero(&b, intr->def.num_components,
++                                               intr->def.bit_size);
++                  nir_push_if(&b, cond);
++                  nir_def *in_bounds = nir_load_global_nv(
++                     &b, intr->def.num_components, intr->def.bit_size, addr,
++                     uaddr, nir_imm_bool(&b, true));
++                  new = nir_def_as_intrinsic(in_bounds);
++                  nir_pop_if(&b, NULL);
++                  res = nir_if_phi(&b, in_bounds, zero);
++                  changed_cfg = true;
++               }
+                break;
+             }
+             case nir_intrinsic_load_scratch:
+@@ -1350,8 +1365,7 @@
+       }
+ 
+       progress |= nir_progress(this_progress, impl,
+-         nir_metadata_control_flow
+-      );
++         changed_cfg ? 0 : nir_metadata_control_flow);
+    }
+ 
+    return progress;
+--- a/src/compiler/nir/nir_opt_load_store_vectorize.c
++++ b/src/compiler/nir/nir_opt_load_store_vectorize.c
+@@ -99,6 +99,7 @@
+       INFO(nir_var_mem_global, load_global_transpose_amd, true, -1, 0, -1, -1, 1)
+       STORE(nir_var_mem_global, global, -1, 1, -1, 0, 1)
+       LOAD(nir_var_mem_global, global_constant, -1, 0, -1, 1)
++      LOAD(nir_var_mem_global, global_constant_bounded, 0, 1, -1, 1)
+       LOAD(nir_var_mem_global, global_offset, 0, 1, -1, 1)
+       STORE(nir_var_mem_global, global_offset, 1, 2, -1, 0, 1)
+       LOAD(nir_var_mem_task_payload, task_payload, -1, 0, -1, 1)
+@@ -1473,11 +1474,31 @@
+ }
+ 
+ static bool
++same_bounded_range(struct entry *first, struct entry *second)
++{
++   const bool first_bounded =
++      first->intrin->intrinsic == nir_intrinsic_load_global_bounded ||
++      first->intrin->intrinsic == nir_intrinsic_load_global_constant_bounded;
++   const bool second_bounded =
++      second->intrin->intrinsic == nir_intrinsic_load_global_bounded ||
++      second->intrin->intrinsic == nir_intrinsic_load_global_constant_bounded;
++
++   if (first_bounded != second_bounded)
++      return false;
++
++   return !first_bounded ||
++           nir_srcs_equal(first->intrin->src[2], second->intrin->src[2]);
++}
++
++static bool
+ can_vectorize(struct vectorize_ctx *ctx, struct entry *first, struct entry *second)
+ {
+    if ((first->access | second->access) & ACCESS_KEEP_SCALAR)
+       return false;
+ 
++   if (!same_bounded_range(first, second))
++      return false;
++
+    if (!(get_variable_mode(first) & ctx->options->modes) ||
+        !(get_variable_mode(second) & ctx->options->modes))
+       return false;
