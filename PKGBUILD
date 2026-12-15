@@ -6,9 +6,9 @@
 # L'app riconosce di essere stata installata da qui (`/usr/bin`) e lascia gli aggiornamenti a pacman.
 
 pkgname=reasonance-bin
-pkgver=2.1.0
+pkgver=2.1.1
 pkgrel=1
-# Il vecchio Reasonance (TNASRLSB/reasonance) su AUR era arrivato alla 3.2.x: senza `epoch` pacman
+# La prima versione di Reasonance su AUR era arrivato alla 3.2.x: senza `epoch` pacman
 # vedrebbe la 1.0.0 come più vecchia e non la proporrebbe mai a chi ha il pacchetto.
 epoch=1
 pkgdesc='Accessible IDE over agentic CLIs: chat, preview and voice instead of a terminal (prebuilt binary)'
@@ -43,7 +43,7 @@ options=('!strip' '!debug')
 source=("reasonance-${pkgver}-linux-x86_64.tar.gz::https://github.com/RSNNC/reasonance-build/releases/download/v${pkgver}/reasonance-${pkgver}-linux-x86_64.tar.gz"
 	"LICENSE::https://raw.githubusercontent.com/RSNNC/reasonance-build/main/LICENSE"
 	"NOTICE::https://raw.githubusercontent.com/RSNNC/reasonance-build/main/NOTICE")
-sha256sums=('8ad6f7a94b882bdf354f4d0c306d14f8bd42b71e37da294e13f5c2dc87061b36'
+sha256sums=('b3f716938c0a4a2d1800f7a69566b0b53478baea6f952c2a865b8b56ba289d96'
 	'3c56156a4a00a0c7ef2420518e9eda293377861bbd839f826275fb7fd0b9ad7b'
 	'bf4ac4fa5a21110e1c085509629d52e3eb350a32ee8e6805c8e95797e4d3ad9e')
 
