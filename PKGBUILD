@@ -2,7 +2,7 @@
 
 _pkgname=dwm
 pkgname=sarbs-dwm-git
-pkgver=2026.09.06.r2013.gb620988
+pkgver=2026.12.02.r2015.g633285a
 pkgrel=1
 pkgdesc="Sergi's build of dwm (Teil von SARBS)"
 arch=('x86_64')
@@ -14,6 +14,7 @@ provides=("dwm")
 conflicts=("dwm")
 source=("git+https://codeberg.org/Sergius/dwm")
 sha256sums=('SKIP')
+options=(!debug)
 
 pkgver() {
   cd "$_pkgname"
