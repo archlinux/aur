@@ -1,6 +1,6 @@
 # Maintainer: Twilight0 <https://github.com/Twilight0>
 pkgname=nouveau-dkms
-pkgver=3.0.0
+pkgver=3.1.0
 pkgrel=1
 pkgdesc="Unified Nouveau out-of-tree module with Fermi core, shader, and DDR3 memory reclocking (DKMS)"
 arch=('x86_64')
@@ -19,9 +19,9 @@ source=(
   "nouveau-load.conf"
 )
 sha256sums=('1426cea7f5c4959cfcaec78b4974cde3071f51eb9fdf9beedf38efae0bc6b9ad'
-            '6a1942e8de9afa68c60e1edfdfbb29a3d4a40258a86bf8b237dbab7aab1882cc'
+            'bb9c5d2b21514845db039e0608ae26bd3f95fe3e051bca183205cdfeb67e6871'
             '7f0d3d86a1551d4f1775d6dea33568f04d59dbf38faa7e9d50c0b327cfc327a6'
-            'c4a58737eb8800e1cac651da790e0424eb2ddb7641fd2b50b4c10df7818d3f02'
+            '8bb1cd01098e7c8f6afa287c8cc3d130632a3ceba44a810f0aa0fa68f554d825'
             '661930169e6914c8c1a174f1f45cfb885e38c6aff9ec5cfc7ea1d7a740a84e17')
 
 prepare() {
