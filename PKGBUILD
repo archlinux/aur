@@ -1,6 +1,6 @@
 # Maintainer: Andreas Baumann <mail at andreasbaumann dot cc>
 pkgname=cssh
-pkgver=0.0.1.r34.g8726bd4
+pkgver=0.0.1.r36.gf66584f
 pkgrel=1
 pkgdesc="Cluster Secure Shell/Copy based on libssh, for managing clusters in parallel"
 arch=('i486' 'i686' 'pentium4' 'x86_64' 'armv6h' 'armv7h' 'aarch64')
