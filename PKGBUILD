@@ -1,6 +1,6 @@
 # Maintainer: Ulises Jeremias <ulisescf.24@gmail.com>
 pkgname=create-awesome-node-app
-pkgver=0.17.4
+pkgver=0.17.5
 pkgrel=1
 pkgdesc="Composable scaffolding CLI — one command, any Node.js stack"
 arch=('any')
@@ -8,7 +8,7 @@ url="https://create-awesome-node-app.vercel.app"
 license=('MIT')
 depends=('nodejs>=24' 'npm')
 source=("https://registry.npmjs.org/$pkgname/-/$pkgname-$pkgver.tgz")
-sha256sums=('d7851d9063e356fca1df01321bda68ae2bb446c5654e9e0837e763cb2ac344c1')
+sha256sums=('037c2f44b0e21d28a072a59fa1e53f5243f0226ba8cdbefcff14b82624668dfd')
 
 package() {
   npm install -g --prefix "$pkgdir/usr" "$srcdir/$pkgname-$pkgver.tgz"
