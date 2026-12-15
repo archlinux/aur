@@ -2,24 +2,27 @@
 # shellcheck disable=SC2034,SC2154
 # shellcheck shell=bash
 
-# For the current .NET of Arch Linux (dotnet-sdk) and, with the same contents, for its version
-# (dotnet-sdk-10.0), like Arch Linux's dotnet-core: dotnet-build-deps and dotnet-build-deps-10.0 depend
-# on one each. The unversioned package moves on with the next .NET, the versioned one then gets a
-# PKGBUILD of its own. Both have the same library, so one debug package serves them.
-_dotnetsdkver="10.0"
+# For the current .NET of Arch Linux (dotnet-sdk), like Arch Linux's dotnet-core: the package of
+# dotnet-build-deps, which stands in for the versioned one of its version (provides). It moves on with
+# the next .NET; the versioned package of an earlier one has a PKGBUILD of its own
+# (dotnet-system-io-ports-native-10.0), like dotnet-core-10.0.
+_dotnetsdkver="11.0"
 pkgbase=dotnet-system-io-ports-native
-pkgname=("$pkgbase" "$pkgbase-$_dotnetsdkver" "$pkgbase-debug")
-pkgver=10.0.16
+pkgname=("$pkgbase" "$pkgbase-debug")
+pkgver=11.0.1
 pkgrel=1
 pkgdesc="Native library of System.IO.Ports for .NET on Linux, runtime.linux-*.runtime.native.System.IO.Ports (NuGet package)"
 arch=(x86_64 aarch64)
 url='https://github.com/dotnet/runtime'
 license=(MIT)
+# The SDK of .NET $_dotnetsdkver, which Arch Linux's current one provides
 makedepends=(
   "dotnet-sdk-$_dotnetsdkver"
   clang
   cmake
   lld
+  # The runtime's native build generates for Ninja since .NET 11
+  ninja
 )
 checkdepends=(python)
 # The library only ends up in $pkgdir inside the NuGet package, where makepkg can't strip it or split off its
@@ -29,13 +32,13 @@ options=(!debug)
 # The runtime commit of the .NET release, from src/source-manifest.json of the dotnet/dotnet commit its
 # packages were published from (their nuspec's repository commit). The library isn't part of the
 # source-built .NET of Arch Linux, so it's built for its version here.
-_commit="e90aefe1c96f1632dd6892fb72fc179ef60d64a6"
+_commit="ee358105ac01d75539f3b08a5afd8230664af4ff"
 # The tarball of the commit, only the native sources are used
 source=("runtime-$_commit.tar.gz::$url/archive/$_commit.tar.gz"
   "check-serial.py")
-sha512sums=('27f9dfefce1b303b8b3fcd6dcabafaeb009d7fa839671a1a44bb642cd88538b4f83c140b9baf00691c9792517feec3a146128ef51a1b79ca422629ca50901135'
+sha512sums=('a23991751dd7d446b119c446a809c8f7075ba7f0824302c1ada46ab74b819e69633a7c38d39dee4114f9c3455be8e93b308959869a39cde81e53f7e538673515'
   '52fccbac017ec1eb19d7b970aa3f28606986182eef0fdb84436d139399a4e7cc2ce77d74e03f738db1ab2c7bc7334e0a15811a938a7dd4860889bad4bc9b94e9')
-b2sums=('6b37df14c7215b4ca3573db3179482a853a967cbdbc6c6a03d65a38e5611db08063a3b266aa36fa532af46f80e4de0e3df71c33cd654ae75337bb8143a298a8e'
+b2sums=('f2615fc10cb3c0001d509d798947c0b908131f371dcc78a9b64edd710ff156bae6b7654e54fec53d6db53a4ffe489740866ec44a68614792264b73df707040c5'
   '91c610080cc18e001e4559b7bda582d7fd9b31186d932a183a4f3805490b88ffab0345967c18b6d181e235b9603da6769c0d0773dde77b2693a471d179c0522b')
 
 # The runtime's name of the architecture, and the portable RID the NuGet package is for
@@ -163,22 +166,16 @@ _package() {
   install -Dm644 "runtime-$_commit/LICENSE.TXT" -t "$pkgdir/usr/share/licenses/$1/"
 }
 
-# The current .NET's, which stands in for the versioned package while it has the same version
 package_dotnet-system-io-ports-native() {
   provides=("$pkgbase-$_dotnetsdkver=$pkgver")
   conflicts=("$pkgbase-$_dotnetsdkver")
   _package "${FUNCNAME[0]#package_}"
 }
 
-package_dotnet-system-io-ports-native-10.0() {
-  pkgdesc+=" (.NET $_dotnetsdkver)"
-  _package "${FUNCNAME[0]#package_}"
-}
-
 # The debug information of the library, under its build ID, where debuggers find it for every copy of the
 # library: the one in the NuGet package, and the ones applications ship, e.g. in $PSHOME of powershell
 package_dotnet-system-io-ports-native-debug() {
-  pkgdesc="Detached debugging symbols for dotnet-system-io-ports-native and dotnet-system-io-ports-native-$_dotnetsdkver"
+  pkgdesc="Detached debugging symbols for $pkgbase"
   # makepkg would strip the debug information itself
   options=(!strip)
   local _dbg _buildid _file
