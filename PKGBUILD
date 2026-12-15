@@ -2,7 +2,7 @@
 # Automation: https://github.com/its-me/aur.ttcli
 
 pkgname=ttcli
-pkgver=0.7.3
+pkgver=0.7.4
 pkgrel=1
 pkgdesc="TickTick CLI - tasks, lists, and pomodoro/focus records from the terminal"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=('1password-cli: ttcli login and automatic session refresh'
             'libnotify: desktop notifications')
 conflicts=('ttcli-bin')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/j4y-w4lk3r/ttcli/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('18c02ab5c42f1a70188a71207e3ed7e2f2a2f612e229a9645a8c719e9b77b926')
+sha256sums=('39259a4f35380e33fc16332a62fa05b9fdd0c54e98a09eb7d11f776aeee99b09')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
