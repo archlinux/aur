@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=pi-ext-lens
-pkgver=4.6.1
+pkgver=4.6.2
 pkgrel=1
 pkgdesc='Real-time code feedback for the Pi coding agent: language servers, linters, formatters'
 arch=('x86_64')
@@ -21,7 +21,7 @@ _piname=pi-lens
 _npmname=pi-lens
 
 source=("${_npmname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/${_npmname}-${pkgver}.tgz")
-sha256sums=('94c91effa34d5f02bcd58047df3ecb9f62871a91912350fdcbda3ea079976fa6')
+sha256sums=('6561de36868fb9c4f1bcb4b8e9f093bf9ed82fafc8ad1a051be422be79f77d99')
 
 latestver() {
   curl -fsSL "https://registry.npmjs.org/${_npmname}/latest" | jq -r '.version'
