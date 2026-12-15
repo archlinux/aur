@@ -5,7 +5,7 @@
 # Contributor: Sebastian Krämer <basti.kr@gmail.com>
 
 pkgname=python-qutip
-pkgver=5.3.1
+pkgver=5.4.0
 pkgrel=1
 pkgdesc="Open-source software for simulating the dynamics of open quantum systems"
 arch=(x86_64 aarch64)
@@ -14,13 +14,14 @@ license=(BSD-3-Clause)
 depends=(
     glibc
     libgcc libgcc_s.so
+    python
     python-numpy
-    python-packaging
+    # python-packaging
     python-scipy
 )
 makedepends=(
     cython
-    gcc-fortran
+    meson-python
     python-build
     python-installer
     python-setuptools
@@ -30,6 +31,7 @@ checkdepends=(
     ipython
     python-ipyparallel
     python-pytest
+    python-matplotlib
 )
 optdepends=(
     'cython: Runtime complilation support'
@@ -42,14 +44,7 @@ optdepends=(
     'texlive-bin: Optional, Needed if using LaTeX in figures.'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-b2sums=('47c0ccea4f39a05151e001b859c26ec6f2d5836b3b91d377dd3a0d0ba39310e714dbbea15b7cfa966733818ea867feee28cf9250eb1eff3bb72e4bdcd069e906')
-
-_site_packages=$(python -c "import site; print(site.getsitepackages()[0])")
-
-prepare() {
-    cd "qutip-$pkgver"
-    sed -i '/packages/c\packages = { find = { include = ["qutip*"], exclude = ["qutip.tests*"] } }' pyproject.toml
-}
+b2sums=('6aec99e7f040d60c0dd36a0ba95930934be6145d1b06ba1ec1e34a4cf555a65290fd83cb05a36c751dcc485e1d78137c42f5514b5be2405bd8ccfdb4cd54d641')
 
 build() {
     cd "qutip-$pkgver"
@@ -60,13 +55,12 @@ check() {
     cd "qutip-$pkgver"
     python -m venv --system-site-packages test-env
     test-env/bin/python -m installer dist/*.whl
-    test-env/bin/python -P -c 'import qutip.testing; qutip.testing.run()'
+    test-env/bin/python -P -m pytest tests -k "not slow"
 }
 
 package() {
     cd "qutip-$pkgver"
     python -m installer --destdir="$pkgdir" dist/*.whl
-    install -d "$pkgdir/usr/share/licenses/$pkgname/"
-    ln -s "$_site_packages/qutip-$pkgver.dist-info/licenses/LICENSE.txt" \
-        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname/"
+    install -Dm644 LICENSE.txt -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
