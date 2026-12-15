@@ -2,7 +2,7 @@
 
 pkgname=lobo-bin
 _pkgname=lobo
-pkgver=0.1.5
+pkgver=0.1.6
 pkgrel=1
 pkgdesc='A web server written in wolf: nginx-compatible configuration, prefork workers (release archive)'
 # x86_64 ONLY, and that is a named refusal rather than an omission.
@@ -18,9 +18,8 @@ url='https://github.com/wolffe-lang/lobo'
 license=('GPL-3.0-or-later')
 # One static-ish binary: the wolf runtime is linked in, so unlike `wolf`
 # itself (which hunts libwolf_rt.a beside current_exe) nothing has to sit
-# next to it. Its ELF NEEDED list is exactly libgcc_s.so.1, libc.so.6 and
-# the loader -- no TLS library, no zlib -- so these two are the whole of it.
-depends=('gcc-libs' 'glibc')
+# next to it. The Linux archive needs glibc 2.39 or newer.
+depends=('gcc-libs' 'glibc>=2.39')
 optdepends=(
     'curl: to fetch a page from the server you just started'
     'nginx: lobo is differentially tested against it; the configs are interchangeable'
@@ -45,7 +44,7 @@ options=('!strip' '!debug')
 # The archive is built FROM THE PIN by lobo's own release workflow, not
 # from whatever wolf the runner had, so `lobo -v` inside it is honest.
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/lobo-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('b61466c05f757712fa7c0e7d0f7c81aa9f1323d18203e67b7fdf3b71b1e9d1a5')
+sha256sums_x86_64=('ce6eabecf8bac7926ebf58207edf076399716fd468141717daa055ae8437c043')
 
 package() {
     cd "lobo-$pkgver-x86_64-unknown-linux-gnu"
@@ -55,7 +54,7 @@ package() {
     # conf/ and html/ are a TEMPLATE, not a live prefix. lobo takes `-p`
     # the way nginx does and the stock config's paths (logs/, html/) are
     # relative to it, so a copy under /etc with an empty /var tree would
-    # be inventing a service layout 0.1.5 does not have -- and the config
+    # be inventing a service layout the release does not have -- and the config
     # would resolve `root html;` against the wrong prefix. The template
     # ships read-only under /usr/share/lobo and lobo-bin.install shows how
     # to make a working copy from it.
