@@ -4,7 +4,7 @@
 # Contributor: Jan Alexander Steffens (heftig) <jan.steffens@gmail.com>
 
 pkgname=cinnamon-session-git
-pkgver=6.8.0.r0.g7bedb01
+pkgver=6.8.1.r0.g1833d84
 pkgrel=1
 pkgdesc="The Cinnamon Session Handler"
 arch=('i686' 'x86_64')
