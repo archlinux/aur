@@ -1,7 +1,7 @@
 # Maintainer: Scott Jones <scottajones@gmail.com>
 
 pkgname=omarchy-webapp-theme
-pkgver=0.3.10
+pkgver=0.3.11
 pkgrel=1
 pkgdesc="Make Slack, Discord, GitHub, Linear, Outlook, WhatsApp, Notion and HEY follow your Omarchy theme"
 arch=('any')
@@ -24,9 +24,9 @@ conflicts=('omarchy-slack-theme')
 provides=('omarchy-slack-theme')
 install="$pkgname.install"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-# Pinned to the published v0.3.10 tag tarball. Regenerate with `updpkgsums` on
+# Pinned to the published v0.3.11 tag tarball. Regenerate with `updpkgsums` on
 # every version bump — a stale sum fails the build for everyone.
-sha256sums=('79f95b5185d866f7bd5bdbd0aaa47ed37bcce1cb6f9926915b1d0b3ca4546e1d')
+sha256sums=('574281e9eb6fcbad5aeed314e94521cfd8531a1531f77739ae6d55d88629d644')
 
 package() {
   cd "$srcdir/$pkgname-$pkgver"
