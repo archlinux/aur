@@ -1,6 +1,6 @@
 pkgbase = soroi-lineup-bin
 	pkgdesc = A clean display manager for Linux and macOS: arrange screens, set modes and see what is plugged in (prebuilt binary)
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = soroi-lineup-bin
 	provides = soroi-lineup
 	conflicts = soroi-lineup
 	options = !debug
-	source_x86_64 = lineup-0.5.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/lineup-v0.5.0/lineup-v0.5.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = fa0399f4c064514aafca8433e660f5319d53aecc81212be04a7549e02145ed60
+	source_x86_64 = lineup-0.5.1-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/lineup-v0.5.1/lineup-v0.5.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = e89e71a126c3b459f1b36f887bb26c8e7bf963dcf0b232eedce3c4a71bb256ae
 
 pkgname = soroi-lineup-bin
