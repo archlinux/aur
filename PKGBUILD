@@ -1,7 +1,7 @@
 # Maintainer: lyj404 <lyj404 at proton dot me>
 pkgname=keestone-bin
 pkgver=1.0.5
-pkgrel=1
+pkgrel=2
 _release_tag=v1.0.5
 pkgdesc='A KeePass-compatible password manager built with Flutter'
 arch=('x86_64' 'aarch64')
@@ -11,15 +11,19 @@ depends=('gtk3' 'libsecret' 'dbus' 'libx11' 'libxi')
 makedepends=()
 provides=('keestone')
 conflicts=('keestone')
-source_x86_64=("$url/releases/download/$_release_tag/KeeStone-$_release_tag-linux-x64.tar.gz")
-source_aarch64=("$url/releases/download/$_release_tag/KeeStone-$_release_tag-linux-arm64.tar.gz")
-sha256sums_x86_64=('f14e34b537271a059abc26e735b1ee52c425ba068222d513c69ffe278f5b36b0')
-sha256sums_aarch64=('fdc13783f32e2aba31eb591c5729be03273b4d3329dfd7c2bc74f938564cbd66')
+source_x86_64=("KeeStone-$_release_tag-$pkgrel-linux-x64.tar.gz::$url/releases/download/$_release_tag/KeeStone-$_release_tag-linux-x64.tar.gz")
+source_aarch64=("KeeStone-$_release_tag-$pkgrel-linux-arm64.tar.gz::$url/releases/download/$_release_tag/KeeStone-$_release_tag-linux-arm64.tar.gz")
+sha256sums_x86_64=('9bfabcc5875fa7316c82bbacff27821de783f209457149acdc0564c8082a70fe')
+sha256sums_aarch64=('61b4810371d5248d1fee4fbdf7131a4b47aef217f2f6b560041f0fc8d661e8ee')
 
 package() {
   cd "$srcdir"
   install -d "$pkgdir/opt/keestone"
   cp -r * "$pkgdir/opt/keestone/"
+  for browser_dir in etc/opt/chrome etc/chromium; do
+    install -Dm644 com.keestone.browser.json \
+      "$pkgdir/$browser_dir/native-messaging-hosts/com.keestone.browser.json"
+  done
 
   install -d "$pkgdir/usr/bin"
   ln -s /opt/keestone/keestone "$pkgdir/usr/bin/keestone"
