@@ -2,7 +2,7 @@
 # Created with assistance from Hy4 flash.
 
 pkgname=tun2proxy
-pkgver=0.8.8
+pkgver=0.8.9
 pkgrel=1
 pkgdesc="Tunnel (TUN) interface for SOCKS and HTTP proxies"
 url='https://github.com/tun2proxy/tun2proxy'
@@ -12,7 +12,7 @@ depends=('glibc' 'gcc-libs')
 makedepends=(cargo)
 options=('!debug')
 source=("https://github.com/tun2proxy/${pkgname}/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('1e65ba775f9136ccae0836f956a973f50179014865c8e9517b902d9a78f863f3')
+sha256sums=('a1795d702b41b0be24de1db0090c5ee15e26799071db637ab475ae850fdea9bd')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
