@@ -3,7 +3,7 @@
 pkgname="meitou-launcher-bin"
 pkgver=1.26.2
 _appimage="MeitouLauncher-linux-x64-$pkgver.AppImage"
-pkgrel=4
+pkgrel=5
 pkgdesc="Launcher for open-source reimplementation of the Kenshi engine in C# / .NET 11 using a custom Vulkan renderer. Needs your own copy of Kenshi."
 url="https://github.com/VlcekM/MeitouClient"
 license=("GPL-3.0-or-later")
@@ -12,7 +12,7 @@ options=("strip" "!debug")
 depends=("glibc" "hicolor-icon-theme")
 makepedends=("imagemagick")
 provides=("meitou-launcher")
-conflicts=('meitou-launcher')
+conflicts=("meitou-launcher")
 source=(
     "$_appimage::$url/releases/download/launcher-v$pkgver/MeitouLauncher-linux-x64.AppImage"
     "https://raw.githubusercontent.com/VlcekM/MeitouClient/refs/tags/launcher-v$pkgver/assets/branding/meitou-icon-2048.png"
@@ -30,21 +30,24 @@ prepare() {
     chmod +x "$_appimage"
     "./$_appimage" --appimage-extract
 
-    # Prepare icon
-    magick "$srcdir/meitou-icon-2048.png" -resize 1024x1024 "$srcdir/meitou-icon-1024.png"
+    # Prepare icons
+    for iconSize in "1024x1024" "512x512" "256x256"; do
+        magick "$srcdir/meitou-icon-2048.png" -resize $iconSize "$srcdir/meitou-icon-$iconSize.png"
+    done
 }
 
 package() {
-    install -d "$pkgdir/usr/bin/"
-    install -d "$pkgdir/usr/share/icons/hicolor/1024x1024/apps/"
-    install -d "$pkgdir/usr/share/applications/"
-
     # Game binary
+    install -d "$pkgdir/usr/bin/"
     install -m 755 "$srcdir/squashfs-root/usr/bin/meitou-launcher" "$pkgdir/usr/bin/meitou-launcher"
 
-    # Icon
-    install -m 644 "$srcdir/meitou-icon-1024.png" "$pkgdir/usr/share/icons/hicolor/1024x1024/apps/meitou-launcher.png"
+    # Icons
+    for iconSize in "1024x1024" "512x512" "256x256"; do
+        install -d "$pkgdir/usr/share/icons/hicolor/$iconSize/apps/"
+        install -m 644 "$srcdir/meitou-icon-$iconSize.png" "$pkgdir/usr/share/icons/hicolor/$iconSize/apps/meitou-launcher.png"
+    done
 
     # Desktop file
+    install -d "$pkgdir/usr/share/applications/"
     install -m 644 "$srcdir/MeitouLauncher.desktop" "$pkgdir/usr/share/applications/MeitouLauncher.desktop"
 }
