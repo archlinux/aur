@@ -1,6 +1,6 @@
 pkgbase = postmansub
 	pkgdesc = A small package to sent post requests.
-	pkgver = 0.4
+	pkgver = 0.5
 	pkgrel = 1
 	url = https://pypi.org/project/postmansub/
 	arch = any
@@ -12,7 +12,8 @@ pkgbase = postmansub
 	depends = python
 	depends = tk
 	depends = python-requests
-	source = https://files.pythonhosted.org/packages/source/p/postmansub/postmansub-0.4.tar.gz
-	sha256sums = 7e3f04050a362d5431b8d7263704dba700a0206299743722ff11d0bec3ac816f
+	optdepends = zenity: native file and folder dialogs
+	source = https://files.pythonhosted.org/packages/source/p/postmansub/postmansub-0.5.tar.gz
+	sha256sums = 02b624180167412ee6dddf528ab2990231be83337b36934f074bf2dffe7f4442
 
 pkgname = postmansub
