@@ -1,10 +1,10 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=rvest
-_pkgver=1.0.5
+_pkgver=1.1.0
 pkgname=r-${_pkgname,,}
-pkgver=1.0.5
-pkgrel=2
+pkgver=1.1.0
+pkgrel=1
 pkgdesc='Easily Harvest (Scrape) Web Pages'
 arch=('any')
 url="https://cran.r-project.org/package=${_pkgname}"
@@ -34,7 +34,7 @@ optdepends=(
   r-webfakes
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('1e7c34a0b4467887195b1cd66388919989e82ca096d08df283c675d87e53bc00')
+sha256sums=('a87cdf41ef2ce925a81415c9e66be9ffec675d6a6d259048e9b848165f84a244')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
