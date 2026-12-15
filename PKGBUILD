@@ -43,7 +43,7 @@ pkgname=cross-cleaner-bin
 # name. Only the archive is renamed, because GitHub calls it
 # v${pkgver}.tar.gz and ../PKGBUILD already established the longer name.
 # ---AUR-VERSION-BEGIN---
-pkgver=2.0.4.7.1
+pkgver=2.0.4.8
 pkgrel=1
 source_x86_64=(
     "cross-cleaner-v${pkgver}.tar.gz::https://github.com/Cross-Cleaner/Cross-Cleaner/archive/refs/tags/v${pkgver}.tar.gz"
@@ -52,10 +52,10 @@ source_x86_64=(
     "https://github.com/Cross-Cleaner/Cross-Cleaner/releases/download/v${pkgver}/Linux-Cross_Cleaner_CLI-no-updater"
 )
 sha256sums_x86_64=(
-    'd9548462685e02ffc1240d7b9c179f1a52f09ab54ce1603913c9871b68d64263'
-    'bd879b0aa3f2e771726b724f10a468995b9c95e5a446bdf6319f45d77966b9a1'
-    'f249b3ba6360fb215728035a0afc022cc094843371f689ec16aacd8c651020af'
-    '9b7ebf3c5bb0912737c3b0fab8ac0fa9cd9f4f36e9c88fd74493437128984252'
+    'bf7ec9e51d1ee128c5c48fe52728a917a680944154f64060f6f7c339e7d40143'
+    '0499a8df88d372095d9eaf302edc832be367a322a591a8d899c242fb0dc17bc5'
+    '3b5ffef3018d513b9e8ea27f104926e876a4a97a9e1419145a563c42679a0784'
+    'c6a58bf2c45977f7e667f5b7b5d7476472878034f322a8c6af400f6bbd7652a5'
 )
 source_aarch64=(
     "cross-cleaner-v${pkgver}.tar.gz::https://github.com/Cross-Cleaner/Cross-Cleaner/archive/refs/tags/v${pkgver}.tar.gz"
@@ -64,10 +64,10 @@ source_aarch64=(
     "https://github.com/Cross-Cleaner/Cross-Cleaner/releases/download/v${pkgver}/Linux-Arm64-Cross_Cleaner_CLI-no-updater"
 )
 sha256sums_aarch64=(
-    'd9548462685e02ffc1240d7b9c179f1a52f09ab54ce1603913c9871b68d64263'
-    '00786710c84d0c753e936ee5e223596c51e7b375f3e7c61e8315cd029e442e31'
-    '568d198fafc4ff7961c143bc48610a1bc54f5fa44d3af011876ee780982dfc2a'
-    '76e5c0c3d1342198a9f8f193cc755dae068cb1c4bcecebfc2371233ab86d95ca'
+    'bf7ec9e51d1ee128c5c48fe52728a917a680944154f64060f6f7c339e7d40143'
+    '3fe5903903e1b95d867f7e191976ed131665e5d345cb20a722c595a368837014'
+    '7b5fd5ac116a8db4503973e4d3df9e2b33c77061c6678384204eadb8156ecbc3'
+    'c4292f8fd44e177d9abaf719935359200c1e2938c0e6e60552dee5dfff9aef19'
 )
 # ---AUR-VERSION-END---
 pkgdesc='Addon-style system cleanup tool that removes temporary files, cache and other system junk (prebuilt binaries)'
