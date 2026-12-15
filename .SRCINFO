@@ -1,6 +1,6 @@
 pkgbase = mdcat-bin
 	pkgdesc = Fancy 'cat' for Markdown
-	pkgver = 2.20.2
+	pkgver = 2.21.0
 	pkgrel = 1
 	url = https://github.com/BIRSAx2/mdcat
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = mdcat-bin
 	provides = mdpick
 	conflicts = mdcat
 	options = !strip
-	source_x86_64 = mdcat-x86_64-2.20.2.tgz::https://github.com/BIRSAx2/mdcat/releases/download/mdcat-2.20.2/mdcat-2.20.2-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = ffbecf6fd68645b9324c6a6c1471b67fc895631f9481744b5a2acbd5faa47cef
+	source_x86_64 = mdcat-x86_64-2.21.0.tgz::https://github.com/BIRSAx2/mdcat/releases/download/mdcat-2.21.0/mdcat-2.21.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 3f103cad7a9e022cca4a5f5e3426f5ac3ceccf8347d13fe674cce3379ffa2a07
 
 pkgname = mdcat-bin

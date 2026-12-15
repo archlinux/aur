@@ -7,7 +7,7 @@ _appalias=(mdless mdpick)
 pkgname=${_gitname}-bin
 pkgdesc="Fancy 'cat' for Markdown"
 
-pkgver=2.20.2
+pkgver=2.21.0
 pkgrel=1
 _gitversion=mdcat-${pkgver}
 
@@ -27,7 +27,7 @@ conflicts=("${pkgname%-bin}")
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
-sha256sums_x86_64=('ffbecf6fd68645b9324c6a6c1471b67fc895631f9481744b5a2acbd5faa47cef')
+sha256sums_x86_64=('3f103cad7a9e022cca4a5f5e3426f5ac3ceccf8347d13fe674cce3379ffa2a07')
 
 
 case ${CARCH} in
