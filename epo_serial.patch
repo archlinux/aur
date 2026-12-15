@@ -123,7 +123,7 @@ diff '--color=auto' -ruN crane_gps_watch/src/SerialPortLinux.inc crane_gps_watch
      }
 diff '--color=auto' -ruN crane_gps_watch/src/Watch.cpp crane_gps_watch.new/src/Watch.cpp
 --- crane_gps_watch/src/Watch.cpp	2026-12-15 00:06:36.651246887 +0100
-+++ crane_gps_watch.new/src/Watch.cpp	2026-12-15 00:44:06.613308011 +0100
++++ crane_gps_watch.new/src/Watch.cpp	2026-12-15 01:04:25.914149589 +0100
 @@ -26,6 +26,10 @@
  
  #include "Watch.hpp"
@@ -267,7 +267,11 @@ diff '--color=auto' -ruN crane_gps_watch/src/Watch.cpp crane_gps_watch.new/src/W
 +    epo.seekg(static_cast<std::streamoff>(selected_set * epo_set_size),
 +              std::ios_base::beg);
 +    epo.read(reinterpret_cast<char*>(start_h), 3);
-+
+ 
+-    // just a guess: the first three bytes of the entry 
+-    // contain the number of hours since the first GPS epoch, 
+-    // which started 06.jan.1980.
+-    int hours = (unsigned char)epo_entry[0] + ( ((unsigned char)epo_entry[1]) << 8) + ( ((unsigned char)epo_entry[2]) << 16);
 +    epo.seekg(static_cast<std::streamoff>(
 +                  (selected_set + max_sets - 1) * epo_set_size),
 +              std::ios_base::beg);
@@ -278,15 +282,6 @@ diff '--color=auto' -ruN crane_gps_watch/src/Watch.cpp crane_gps_watch.new/src/W
 +            "Failed to read selected EPO-II timestamps");
 +    }
  
--    // just a guess: the first three bytes of the entry 
--    // contain the number of hours since the first GPS epoch, 
--    // which started 06.jan.1980.
--    int hours = (unsigned char)epo_entry[0] + ( ((unsigned char)epo_entry[1]) << 8) + ( ((unsigned char)epo_entry[2]) << 16);
-+    const unsigned start_hours =
-+        static_cast<unsigned>(start_h[0]) |
-+        (static_cast<unsigned>(start_h[1]) << 8) |
-+        (static_cast<unsigned>(start_h[2]) << 16);
- 
 -    epo_eol.tm_sec =  epo_eol.tm_min = 0;
 -    epo_eol.tm_hour = hours;
 -    epo_eol.tm_mday = 6;
@@ -294,23 +289,28 @@ diff '--color=auto' -ruN crane_gps_watch/src/Watch.cpp crane_gps_watch.new/src/W
 -    epo_eol.tm_year = 80;
 -    epo_eol.tm_wday = epo_eol.tm_yday = epo_eol.tm_isdst = 0;
 -    ::mktime(&epo_eol);
++    const unsigned start_hours =
++        static_cast<unsigned>(start_h[0]) |
++        (static_cast<unsigned>(start_h[1]) << 8) |
++        (static_cast<unsigned>(start_h[2]) << 16);
+ 
+-    std::cout << "EPO data valid until " << asctime(&epo_eol) << std::endl;
 +    const unsigned last_hours =
 +        static_cast<unsigned>(end_h[0]) |
 +        (static_cast<unsigned>(end_h[1]) << 8) |
 +        (static_cast<unsigned>(end_h[2]) << 16);
  
--    std::cout << "EPO data valid until " << asctime(&epo_eol) << std::endl;
 +    const time_t epo_start =
 +        gps_epoch_offset + static_cast<time_t>(start_hours) * 3600;
- 
-+    const time_t epo_end =
-+        gps_epoch_offset + static_cast<time_t>(last_hours + 6) * 3600;
  
 -    std::fill(epo_entry.begin(), epo_entry.end(), 0);
 -    epo_entries.push_back(epo_entry);
 -    epo_entries.push_back(epo_entry);
 -    epo_entries.push_back(epo_entry);
 -    epo_entries.push_back(epo_entry);
++    const time_t epo_end =
++        gps_epoch_offset + static_cast<time_t>(last_hours + 6) * 3600;
++
 +    struct tm epo_eol;
 +    struct tm* epo_eol_p = ::gmtime(&epo_end);
 +    if (!epo_eol_p) {
@@ -387,6 +387,10 @@ diff '--color=auto' -ruN crane_gps_watch/src/Watch.cpp crane_gps_watch.new/src/W
 +            if (!epo) {
 +                throw std::runtime_error(
 +                    "Unexpected end of EPO-II file");
++            }
++
++            for (size_t i = 0; i < real_data.size(); ++i) {
++                *it++ = real_data[i];
              }
 -            epo_entries.pop_front();
 -        }
@@ -394,10 +398,6 @@ diff '--color=auto' -ruN crane_gps_watch/src/Watch.cpp crane_gps_watch.new/src/W
 -        char cs = 0;
 -        while (cs_begin < it) {
 -            cs ^= *cs_begin++;
-+            for (size_t i = 0; i < real_data.size(); ++i) {
-+                *it++ = real_data[i];
-+            }
-+
 +            // Current MT3339 EPO-II framing carries two 72-byte records
 +            // and pads the third 72-byte slot with zeroes.
 +            for (size_t i = 0; i < sat_size; ++i) {
@@ -542,11 +542,11 @@ diff '--color=auto' -ruN crane_gps_watch/src/Watch.cpp crane_gps_watch.new/src/W
              mem_it += readSize;
          }
 +
-+#ifndef __MINGW32__
-+        // Some KRIP firmware needs a short settling interval after
-+        // programming a complete 4 KiB flash block before the next erase.
-+        usleep(250000); // 100 ms
-+#endif
++//#ifndef __MINGW32__
++//        // Some KRIP firmware needs a short settling interval after
++//        // programming a complete 4 KiB flash block before the next erase.
++//        usleep(250000); // 100 ms
++//#endif
      }
  }
  
