@@ -3,9 +3,9 @@
 pkgname=sable-nightly-bin
 # pkgver mirrors the release version with '-' replaced by '.', so each nightly
 # sorts above the last. _relver keeps the original form for the asset URL.
-pkgver=26.12.4.nightly.12.2014.g451209
+pkgver=26.12.4.nightly.14.2304.g4590d4
 pkgrel=1
-_relver=26.12.4-nightly.12.2014.g451209
+_relver=26.12.4-nightly.14.2304.g4590d4
 pkgdesc="A Matrix client (nightly builds)"
 arch=('x86_64')
 url="https://git.sable.moe/SableClient/sable-next"
@@ -29,7 +29,7 @@ conflicts=('sable-nightly')
 options=('!strip' '!debug')
 noextract=("${pkgname}-${pkgver}-amd64.deb")
 source_x86_64=("${pkgname}-${pkgver}-amd64.deb::${url}/releases/download/nightly-${_relver}/sable-${_relver}-amd64.deb")
-sha256sums_x86_64=('f80bff9faaceabe5c9ff31b8217facfef1e5c9e65d08be691ebf82b7cdc747dd')
+sha256sums_x86_64=('720f4a70f9374e976e690da2ab645aef06bd080574d5a24f74d82636302e4082')
 
 package() {
   # bsdtar reads whichever compression the deb uses for data.tar.*
