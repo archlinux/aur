@@ -1,7 +1,7 @@
 # Maintainer: sphekes <sphekes@qq.com>
 
 pkgname=artcraft-launcher-appimage
-pkgver=0.20.9
+pkgver=0.21.0
 pkgrel=1
 pkgdesc='Install, update and launch the Craft App Suite (AppImage)'
 arch=('x86_64' 'aarch64')
@@ -53,9 +53,9 @@ source=(
   "${_archive}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 )
 sha256sums=('fb90a2e1b07057d5817e363a339fe691c99414230782f57a0c6edc94db1f6cac'
-            'ccf935a80a7a30064ad976d2f2c16b4d18445fe49dee040ff3b525f001d36b01')
-sha256sums_x86_64=('0e9bf194af1dc111e50720d25cabcb6a9b303cfb4160e1e26aa1e3262fd9465c')
-sha256sums_aarch64=('4953be10689657413273375ce73fec83a9117dec2fa009c51b34a215d8767e6b')
+            'd849b5f345b7fb60d38d8bb026d62223663e6e7fbb509fc7e10a002081462dbc')
+sha256sums_x86_64=('b85d4f58ecfb7c9d9315e474951d47373c4d53f580bd5495d52f9a95c164c0ee')
+sha256sums_aarch64=('882c2dec7060b48e2c9083f4a4df7a9f5572417de4a19c79078fe8a84d395fdf')
 source_x86_64=(
   "${url}/releases/download/v${pkgver}/${_name}-${pkgver}-linux-x86_64.AppImage"
 )

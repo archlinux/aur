@@ -1,6 +1,6 @@
 pkgbase = artcraft-launcher-appimage
 	pkgdesc = Install, update and launch the Craft App Suite (AppImage)
-	pkgver = 0.20.9
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/storytold/craft-launcher
 	arch = x86_64
@@ -27,22 +27,22 @@ pkgbase = artcraft-launcher-appimage
 	optdepends = vulkan-driver: GPU rendering through Vulkan
 	optdepends = xdg-desktop-portal: desktop integration and file dialogs
 	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean text
-	provides = artcraft-launcher=0.20.9
+	provides = artcraft-launcher=0.21.0
 	conflicts = artcraft-launcher
 	conflicts = artcraft-launcher-bin
 	conflicts = artcraft-launcher-git
 	conflicts = ai.storyteller.artcraft-launcher
-	noextract = artcraft-launcher-0.20.9-linux-x86_64.AppImage
-	noextract = artcraft-launcher-0.20.9-linux-aarch64.AppImage
+	noextract = artcraft-launcher-0.21.0-linux-x86_64.AppImage
+	noextract = artcraft-launcher-0.21.0-linux-aarch64.AppImage
 	options = !strip
 	options = !debug
 	source = artcraft-launcher
-	source = craft-launcher-0.20.9.tar.gz::https://github.com/storytold/craft-launcher/archive/refs/tags/v0.20.9.tar.gz
+	source = craft-launcher-0.21.0.tar.gz::https://github.com/storytold/craft-launcher/archive/refs/tags/v0.21.0.tar.gz
 	sha256sums = fb90a2e1b07057d5817e363a339fe691c99414230782f57a0c6edc94db1f6cac
-	sha256sums = ccf935a80a7a30064ad976d2f2c16b4d18445fe49dee040ff3b525f001d36b01
-	source_x86_64 = https://github.com/storytold/craft-launcher/releases/download/v0.20.9/artcraft-launcher-0.20.9-linux-x86_64.AppImage
-	sha256sums_x86_64 = 0e9bf194af1dc111e50720d25cabcb6a9b303cfb4160e1e26aa1e3262fd9465c
-	source_aarch64 = https://github.com/storytold/craft-launcher/releases/download/v0.20.9/artcraft-launcher-0.20.9-linux-aarch64.AppImage
-	sha256sums_aarch64 = 4953be10689657413273375ce73fec83a9117dec2fa009c51b34a215d8767e6b
+	sha256sums = d849b5f345b7fb60d38d8bb026d62223663e6e7fbb509fc7e10a002081462dbc
+	source_x86_64 = https://github.com/storytold/craft-launcher/releases/download/v0.21.0/artcraft-launcher-0.21.0-linux-x86_64.AppImage
+	sha256sums_x86_64 = b85d4f58ecfb7c9d9315e474951d47373c4d53f580bd5495d52f9a95c164c0ee
+	source_aarch64 = https://github.com/storytold/craft-launcher/releases/download/v0.21.0/artcraft-launcher-0.21.0-linux-aarch64.AppImage
+	sha256sums_aarch64 = 882c2dec7060b48e2c9083f4a4df7a9f5572417de4a19c79078fe8a84d395fdf
 
 pkgname = artcraft-launcher-appimage
