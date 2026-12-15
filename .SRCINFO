@@ -1,7 +1,7 @@
 pkgbase = grok-bot-bin
 	pkgdesc = Grok Bot desktop agent
 	pkgver = 1.11.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://cursor.com
 	arch = x86_64
 	license = LicenseRef-Proprietary

@@ -4,7 +4,7 @@
 
 pkgname=grok-bot-bin
 pkgver=1.11.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Grok Bot desktop agent'
 arch=('x86_64')
 url='https://cursor.com'
@@ -51,13 +51,12 @@ package() {
     bsdtar -O -xf "grok-bot_${pkgver}_amd64.deb" data.tar.xz \
         | bsdtar -C "${pkgdir}" -xJf -
 
-    # Keep app.asar packed. Unpacking makes the renderer load Vite chunks
-    # over file://, which Chromium rejects as failed dynamic imports.
-    # Inject a StatusNotifierItem wrapper (Omarchy/Hyprland tray) into the asar.
     local _res="${pkgdir}/opt/Grok Bot/resources"
-    python "${srcdir}/extract-asar.py" inject-tray \
-        "${_res}/app.asar" "${_res}/app.asar.unpacked" \
-        "${srcdir}/linux-tray.cjs"
+    # eskimod reported that the injected tray causes duplicate icons, so this is
+    # commented out for now. code and deps stay until verified by pkg users.
+    #python "${srcdir}/extract-asar.py" inject-tray \
+    #    "${_res}/app.asar" "${_res}/app.asar.unpacked" \
+    #    "${srcdir}/linux-tray.cjs"
 
     # electron-builder now ships an unconfined userns profile. Debian
     # postinst copies it to /etc/apparmor.d; pacman never runs that.
