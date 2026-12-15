@@ -1,14 +1,14 @@
 # Maintainer: Faugus <felix.ribeiro@live.com>
 
 pkgname=faugus-launcher-git
-pkgver=r1773.5c714bb
+pkgver=r3508.312b2bda
 pkgrel=1
-pkgdesc="A simple and lightweight app for running Windows games using UMU-Launcher"
+pkgdesc="A lightweight and minimalist game launcher"
 arch=('any')
 url="https://github.com/Faugus/faugus-launcher"
 license=('MIT')
-depends=('python-gobject' 'python-requests' 'python-pillow' 'python-vdf' 'python-psutil' 'python-dbus' 'icoextract' 'gtk4' 'libadwaita' 'libmanette')
-makedepends=('git' 'meson')
+depends=('python-gobject' 'python-requests' 'python-pillow' 'python-vdf' 'python-psutil' 'icoextract' 'gtk4' 'libadwaita' 'libmanette' 'webkitgtk-6.0')
+makedepends=('meson' 'gettext')
 provides=('faugus-launcher')
 conflicts=('faugus-launcher')
 source=("git+https://github.com/Faugus/faugus-launcher.git")
