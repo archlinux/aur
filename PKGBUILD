@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=devbox
-pkgver=0.23.0
+pkgver=0.23.1
 pkgrel=1
 pkgdesc='A cli tool to easily create isolated shells and containers'
 arch=(x86_64)
@@ -12,7 +12,7 @@ makedepends=(go)
 optdepends=('docker: for container support')
 _archive="$pkgname-$pkgver"
 source=("$url/archive/$pkgver/$_archive.tar.gz")
-sha256sums=('0a6dc659c4a5c9216995f0cfcb7d69200d202502674b94836833369d399c31f5')
+sha256sums=('0bf29d10a732d146150909a31ad9530dedac5181b16889fbdc0ede3fad202510')
 
 prepare(){
 	cd "$_archive"
