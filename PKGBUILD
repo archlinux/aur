@@ -1,6 +1,6 @@
 # AUR package maintainer: L1oly, Cogfly creator: Nix-main on Github
 pkgname=cogfly-bin
-pkgver=1.2.5
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="A cross-platform mod manager for Hollow Knight: Silksong. (AppImage)"
 arch=(x86_64)
@@ -13,7 +13,7 @@ options=(!strip)
 
 _appimage=("Cogfly-${pkgver}.AppImage")
 source=("${_appimage}::https://github.com/Nix-main/Cogfly/releases/download/${pkgver}/${_appimage}")
-sha256sums=('a2c85b8007a69a2ba51b6ab78567f9d05b8e66cc881f82e3d7aea69f1464e312')
+sha256sums=('106b4706b451ce360988fd0ba441dc8c4d178581a37829a3b2a22f08acb49c6f')
 
 prepare() {
   cd "${srcdir}"
