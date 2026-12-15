@@ -1,6 +1,6 @@
 # Maintainer: Christopher Patrick Fair <christopherpatrickfair@gmail.com>
 pkgname=latinwords
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Go Whitaker's WORDS with plain-English grammar, full declensions/conjugations, paragraph translator, CLI, and Wails GUI"
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ license=('MIT' 'LicenseRef-PublicDomain')
 depends=('gtk3' 'webkit2gtk-4.1')
 makedepends=('go' 'nodejs' 'npm' 'pkgconf')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/chrisfair/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('592aa35d879b3ff3d6b9b3bca52ff7a4834cf3dfc12a4e373dc7c0dd1fd80469')
+sha256sums=('c4b9389573eada10da20c4ac96c30832591d0fb3dbbf1569b0d44588894ffbe2')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
