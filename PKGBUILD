@@ -1,5 +1,5 @@
 pkgname=mingw-w64-fast_float
-pkgver=8.4.0
+pkgver=9.0.0
 pkgrel=1
 arch=(any)
 url="https://github.com/fastfloat/fast_float/"
@@ -9,7 +9,7 @@ depends=('mingw-w64-crt')
 makedepends=('mingw-w64-cmake')
 options=('!buildflags' '!strip' 'staticlibs')
 source=("https://github.com/fastfloat/fast_float/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0bf4277827259720028bbef6c11d400f07482608bea5952b289baaef6af141a4')
+sha256sums=('cfba46a91942ccf9261a442f3e07b7b3e08f59cf50cbcaeff2c442732f2441d7')
 
 _architectures=${MINGW_W64_ARCHS:-x86_64-w64-mingw32}
 
