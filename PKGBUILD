@@ -10,7 +10,7 @@
 # Keep the two in sync on each release (see packaging/aur/README.md).
 
 pkgname=exilecompass-bin
-pkgver=1.7.8
+pkgver=1.7.9
 pkgrel=1
 pkgdesc="Path of Exile 2 game overlay (campaign guide, stash regex, build tracker)"
 arch=('x86_64')
@@ -41,7 +41,7 @@ _debfile="ExileCompass_${pkgver}_amd64.deb"
 source=("${_debfile}::${url}/releases/download/v${pkgver}/${_debfile}")
 # 'SKIP' keeps the recipe release-agnostic. Prefer real sums per release with:
 #   updpkgsums   (from the pacman-contrib package)
-sha256sums=('2ba796541ccd0363a0645d7b75f11dc0da5983ae8f49e499da657517fc62f5fc')
+sha256sums=('8906a73e57b5ea96a0658e49404c5850b955b18db2e8af833f6fb4b659f6f5d2')
 
 package() {
   # makepkg auto-extracts the .deb (an ar archive) into $srcdir, leaving the
