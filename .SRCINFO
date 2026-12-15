@@ -1,6 +1,6 @@
 pkgbase = teahouse-bin
 	pkgdesc = LAN-only instant messaging and file transfer tool (茶话间)
-	pkgver = 0.72.6
+	pkgver = 0.83.1
 	pkgrel = 1
 	url = https://github.com/skyjt/teahouse
 	arch = x86_64
@@ -35,15 +35,15 @@ pkgbase = teahouse-bin
 	depends = util-linux-libs
 	depends = xdg-utils
 	optdepends = libappindicator-gtk3: system tray integration
-	provides = teahouse=0.72.6
+	provides = teahouse=0.83.1
 	conflicts = teahouse
-	noextract = Teahouse-0.72.6-linux-amd64.deb
-	noextract = Teahouse-0.72.6-linux-arm64.deb
+	noextract = Teahouse-0.83.1-linux-amd64.deb
+	noextract = Teahouse-0.83.1-linux-arm64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/skyjt/teahouse/releases/download/v0.72.6/Teahouse-0.72.6-linux-amd64.deb
-	sha256sums_x86_64 = 5006ba52ace573cda3b4132af4f3830d3e171d25f08e118fb55c1f6e16b0892d
-	source_aarch64 = https://github.com/skyjt/teahouse/releases/download/v0.72.6/Teahouse-0.72.6-linux-arm64.deb
-	sha256sums_aarch64 = d07bd72bf4d70273fd0055a0a45f0cec94b6d4bd239c90081002607e6a34c164
+	source_x86_64 = https://github.com/skyjt/teahouse/releases/download/v0.83.1/Teahouse-0.83.1-linux-amd64.deb
+	sha256sums_x86_64 = 471418ede209450cc259fdfd8d0e5089d717e46ce5e20881a03b411ee74d2fe7
+	source_aarch64 = https://github.com/skyjt/teahouse/releases/download/v0.83.1/Teahouse-0.83.1-linux-arm64.deb
+	sha256sums_aarch64 = 1545909ed4d303817309c9675ec34d79059c96cf4d5feecf85945171c6ce8471
 
 pkgname = teahouse-bin
