@@ -2,7 +2,7 @@
 
 pkgname=gtw-bin
 _pkgname=gtw
-pkgver=0.2.4
+pkgver=0.2.6
 pkgrel=1
 pkgdesc='Wikipedia in your terminal: cached reading, rich rendering, inline media, and offline lists (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ conflicts=("$_pkgname")
 options=('!strip')
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/gtw-arch-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/gtw-arch-aarch64.tar.gz")
-sha256sums_x86_64=('83ae028704870aafb972e5e62a149869262cb9e3cff0d246bc38e67f354da317')
-sha256sums_aarch64=('f57447a92cb3d71b0e020ba7963954ca2b455b229a63f5fbf6852850582f6c46')
+sha256sums_x86_64=('8a073207afb0f24c0621fd9ed6d45516e42b8ca18a2d5b6d70acabc442d3f5d8')
+sha256sums_aarch64=('ee1791308d934be846d41de22d0a00f176981023cf61545a7c19aa390c59e5c9')
 
 package() {
   cd "$srcdir/gtw-arch-$CARCH"
