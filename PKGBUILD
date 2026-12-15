@@ -2,7 +2,7 @@
 # Contributor: Terin Stock <terinjokes@gmail.com>
 
 pkgname=gojq
-pkgver=0.12.20
+pkgver=0.12.21
 pkgrel=1
 pkgdesc='Pure go implementation of jq'
 url="https://github.com/itchyny/$pkgname"
@@ -13,7 +13,7 @@ makedepends=(go
 depends=(glibc)
 _archive="$pkgname-$pkgver"
 source=("$url/archive/v$pkgver/$_archive.tar.gz")
-sha256sums=('7a52db203c779c88eea3ad70d6e7f10daac804e0def4198a5766a41bf6f00141')
+sha256sums=('a867aec5957afdad75ced4df88fdd0579e820fd1220d55cfc1b247238d18e338')
 
 prepare(){
 	cd "$_archive"
