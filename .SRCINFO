@@ -1,0 +1,25 @@
+pkgbase = orchestra-bin
+	pkgdesc = Run parallel Claude Code and Codex agents in isolated git worktrees.
+	pkgver = 0.5.433
+	pkgrel = 1
+	url = https://github.com/lcsmas/orchestra
+	arch = aarch64
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = imagemagick
+	depends = python
+	provides = orchestra=0.5.433
+	conflicts = orchestra
+	options = !emptydirs
+	source = orchestra.js
+	source = orchestra.sh
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = orchestra-0.5.433-aarch64.AppImage::https://github.com/lcsmas/orchestra/releases/download/v0.5.433/Orchestra-arm64.AppImage
+	sha256sums_aarch64 = c61ba0a07f03fefa776da966adb5830aa72a147a16eccaf9bfd3bd7f678ad8e6
+	source_x86_64 = orchestra-0.5.433-x86_64.AppImage::https://github.com/lcsmas/orchestra/releases/download/v0.5.433/Orchestra-x64.AppImage
+	sha256sums_x86_64 = 98a10d48f4352e83224fa6fb9a755fcb277eb822bd5006c776852c446d695eb1
+
+pkgname = orchestra-bin
+	depends = python
+	depends = electron
