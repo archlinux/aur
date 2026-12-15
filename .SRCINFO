@@ -1,15 +1,15 @@
 pkgbase = nak-bin
 	pkgdesc = a command line tool for doing all things Nostr
-	pkgver = 0.22.3
+	pkgver = 0.23.0
 	pkgrel = 1
 	url = https://github.com/fiatjaf/nak
 	arch = x86_64
 	license = Unlicense
 	provides = nak
 	conflicts = nak
-	source = nak-bin-0.22.3::https://github.com/fiatjaf/nak/releases/download/v0.22.3/nak-v0.22.3-linux-amd64
-	source = nak.1::https://github.com/fiatjaf/nak/releases/download/v0.22.3/nak.1
-	sha256sums = 2eb9a16f86c865275983459b2c705d22d5dfbcf527026a279449cbf204d164fe
+	source = nak-bin-0.23.0::https://github.com/fiatjaf/nak/releases/download/v0.23.0/nak-v0.23.0-linux-amd64
+	source = nak.1::https://github.com/fiatjaf/nak/releases/download/v0.23.0/nak.1
+	sha256sums = 4ed5491b00c7f10cf590c599f5b2295e72cdbfefa167a6be7ca4a0b88b359ffe
 	sha256sums = 59c7c04cc84a343c72bfc83d17f6ea4a4a2216bd71c9ef11c6997baeb70b9ca3
 
 pkgname = nak-bin

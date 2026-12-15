@@ -12,7 +12,7 @@ package() {
 }
 
 pkgname="nak-bin"
-pkgver="0.22.3"
+pkgver="0.23.0"
 pkgrel="1"
 pkgdesc="a command line tool for doing all things Nostr"
 arch=("x86_64")
@@ -22,5 +22,5 @@ depends=()
 provides=("nak")
 conflicts=("nak")
 source=("$pkgname-$pkgver::https://github.com/fiatjaf/nak/releases/download/v$pkgver/nak-v$pkgver-linux-amd64" "nak.1::https://github.com/fiatjaf/nak/releases/download/v$pkgver/nak.1")
-sha256sums=('2eb9a16f86c865275983459b2c705d22d5dfbcf527026a279449cbf204d164fe'
+sha256sums=('4ed5491b00c7f10cf590c599f5b2295e72cdbfefa167a6be7ca4a0b88b359ffe'
             '59c7c04cc84a343c72bfc83d17f6ea4a4a2216bd71c9ef11c6997baeb70b9ca3')
