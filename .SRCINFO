@@ -1,6 +1,6 @@
 pkgbase = gw
 	pkgdesc = Genome browser and variant annotation
-	pkgver = 2.0.0
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://github.com/kcleal/gw
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = gw
 	depends = fontconfig
 	depends = glfw
 	depends = htslib
-	source = https://github.com/kcleal/gw/archive/refs/tags/v2.0.0.tar.gz
-	sha256sums = 4f7d2e298d5da168a05f3d9a1c14437f0ac886df87fde7f7a26ea9cfee1d306a
+	source = https://github.com/kcleal/gw/archive/refs/tags/v2.0.1.tar.gz
+	sha256sums = 0ff4f38a27f57b47615e8ed1aa044d7d62b982e01e5dfa17cf774bb3e9f7ab86
 
 pkgname = gw
