@@ -1,0 +1,35 @@
+pkgbase = hyprlab-mote-git
+	pkgdesc = GNOME remote desktop client for RDP and VNC (Git version)
+	pkgver = 1.7.0.r2.g0707c09
+	pkgrel = 1
+	url = https://mote.hyprlab.co/
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-or-later
+	makedepends = cargo
+	makedepends = gettext
+	makedepends = git
+	makedepends = pkgconf
+	makedepends = rust>=1.94
+	depends = cairo
+	depends = glib2
+	depends = glibc
+	depends = graphene
+	depends = gtk4>=4.18
+	depends = libadwaita>=1.7
+	depends = libgcc
+	depends = zlib
+	optdepends = libpulse: sound and microphone support
+	optdepends = openh264: H.264 video decoding
+	optdepends = openssl-3: anonymous TLS for VNC
+	optdepends = opus: Opus audio decoding
+	optdepends = org.freedesktop.secrets: password storage
+	provides = hyprlab-mote=1.7.0.r2.g0707c09
+	conflicts = hyprlab-mote
+	conflicts = hyprlab-mote-bin
+	options = !debug
+	options = !lto
+	source = git+https://github.com/hyprlab/mote.git
+	sha256sums = SKIP
+
+pkgname = hyprlab-mote-git
