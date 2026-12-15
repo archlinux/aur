@@ -1,0 +1,2 @@
+d /var/lib/bee 0750 bee bee -
+# z /var/lib/bee-clef/clef.ipc 0660 - - -

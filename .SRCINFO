@@ -1,22 +1,24 @@
 pkgbase = swarm-bee
-	pkgdesc = Swarm client implemented in Go, basic building block for Swarm Network
-	pkgver = 1.7.0
+	pkgdesc = Swarm network client implemented in Go
+	pkgver = 2.8.4
 	pkgrel = 1
-	url = https://swarm.ethereum.org/
+	url = https://github.com/ethersphere/bee
 	install = swarm-bee.install
 	arch = x86_64
-	license = BS2D-3-Clause
+	arch = i686
+	arch = armv7h
+	arch = aarch64
+	license = BSD-3-Clause
 	makedepends = go
 	makedepends = git
 	depends = bash
 	optdepends = swarm-bee-clef: external signer for bee
-	options = !strip
-	options = !buildflags
-	options = !makeflags
 	backup = etc/bee/bee.yaml
-	source = git+https://github.com/ethersphere/bee.git#tag=v1.7.0
-	source = https://go.dev/dl/go1.17.11.linux-amd64.tar.gz
-	sha512sums = SKIP
-	sha512sums = f25e730abc94364ae36c5d5834125cec1cea77c0c8a65ec23acf6f2c3f0a8e908547530202f818d13b74f21a037206fed546826838ffdebc5d1a10cb3a182e44
+	source = swarm-bee::git+https://github.com/ethersphere/bee#tag=v2.8.4
+	source = swarm-bee.sysusers
+	source = swarm-bee.tmpfiles
+	sha256sums = 0532d8a7f6a098b25139739c12fc065e2c175cb1f18eca1f70f822b8a3205c16
+	sha256sums = e38f838c087d7e1986775a64cf1c4293ce3234bb50f0e2366b9b8ce89faf8b2a
+	sha256sums = 4aab758b7e4702771f3fb2d4db11ac094cc9163f4a4cf9ecfd321530f9cfab2e
 
 pkgname = swarm-bee
