@@ -3,7 +3,7 @@
 
 pkgname=hunk
 pkgdesc='Terminal diffs for humans and agents'
-pkgver=0.25.0
+pkgver=0.26.0
 pkgrel=1
 url='https://www.hunk.dev/'
 arch=(aarch64 x86_64)
@@ -15,7 +15,7 @@ provides=('hunkdiff')
 options=(!strip !debug)
 source=("${pkgname}-v${pkgver}.tar.gz::https://github.com/modem-dev/hunk/archive/refs/tags/v${pkgver/_/-}.tar.gz"
         'hunk-embed-envs.patch')
-b2sums=('ca67bb908179579e403022d4ee227766544975c4dc5ddb9392c07c8b446ad1cd43d42c97fb8c3f59f96a200275e8cc4601ef983a6a00d4ed4b8173d506be48b2'
+b2sums=('7de4a590797660df7933c9adb9780a75cf3e3f6270c2f20250f9650503f361784a2c0d603e08aef018553c8f9c9e6d90eaa9f0b3e9a0aea3bf8bfa6555d70150'
         '019c586f88e91dc67d37962142e425f6f5021826e70a02030ac8f212dc2a12006f001ccae658aa9eb937cbccc064ea804e29279d8645e96f15565ca17b2b4ce0')
 
 _install_dir=/usr/lib/hunkdiff
