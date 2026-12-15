@@ -2,7 +2,7 @@
 
 pkgname=python-pywidevine
 _name=${pkgname#python-}
-pkgver=1.8.0
+pkgver=1.9.0
 pkgrel=1
 pkgdesc="Python implementation of Google's Widevine DRM CDM (Content Decryption Module)"
 provides=(${pkgname})
@@ -36,7 +36,7 @@ makedepends=(
 optdepends=()
 license=('GPL-3.0-only')
 source=("${_name}::git+${url}.git#tag=v$pkgver")
-sha256sums=('fabd682ec240ddf9cec99ac9f6ad413df5dc525dd0a95983a20ca2103be09b1e')
+sha256sums=('054d42fd9dc3aa4bfc078fca900e013e1f33924c7ff279e781c8b2512b73ae5d')
 
 prepare() {
     git -C "${srcdir}/${_name}" clean -dfx
