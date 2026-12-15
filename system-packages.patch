@@ -1,0 +1,36 @@
+--- a/lib/node_modules/hyperframes/bin/hyperframes.mjs
++++ b/lib/node_modules/hyperframes/bin/hyperframes.mjs
+@@ -1,5 +1,9 @@
+ #!/usr/bin/env node
+ 
++process.env.HYPERFRAMES_BROWSER_PATH ??= "/usr/bin/chromium";
++process.env.HYPERFRAMES_SKIP_SKILLS = "1";
++process.env.HYPERFRAMES_NO_UPDATE_CHECK = "1";
++
+ import { runtimeVersionError, runtimeVersionJson } from "../dist/runtimeVersion.js";
+ 
+ // The plugin launcher starts npx outside the project so npm cannot pick the CLI from it,
+--- a/share/hyperframes/skills/hyperframes/scripts/plugin-cli.mjs
++++ b/share/hyperframes/skills/hyperframes/scripts/plugin-cli.mjs
+@@ -200,20 +200,7 @@
+     if (!version && release) env.HYPERFRAMES_STANDALONE_CLI_VERSION = release;
+     return { command: node, args: args.slice(1), env, cwd };
+   }
+-  const cliArgs = ["--yes", release ? `hyperframes@${release}` : STANDALONE_CLI, ...args];
+-  const cliEnv = { ...childEnv, HYPERFRAMES_PLUGIN_CWD: cwd };
+-  const npxCwd = npmCwd ?? npmFolder();
+-  if (platform !== "win32") return { command: "npx", args: cliArgs, env: cliEnv, cwd: npxCwd };
+-  const candidates = [
+-    env.npm_execpath && win32.join(win32.dirname(env.npm_execpath), "npx-cli.js"),
+-    win32.join(win32.dirname(node), "node_modules", "npm", "bin", "npx-cli.js"),
+-  ].filter(Boolean);
+-  const npx = candidates.find(pathExists);
+-  if (!npx)
+-    throw new Error(
+-      "Cannot find npx-cli.js. Install Node.js with npm or run from an npm environment.",
+-    );
+-  return { command: node, args: [npx, ...cliArgs], env: cliEnv, cwd: npxCwd };
++  return { command: "/usr/bin/hyperframes", args, env: childEnv, cwd };
+ }
+ 
+ if (isMainModule(import.meta.url)) {
