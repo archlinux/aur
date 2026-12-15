@@ -25,7 +25,7 @@
 #   Airhand's built-in updater installs Linux updates with pkexec apt-get, so it cannot update this package; update airhand-bin through the AUR instead.
 #   Copying files through the clipboard mounts a FUSE filesystem, which needs fusermount3 (fuse3).
 pkgname='airhand-bin'
-pkgver='0.4.6'
+pkgver='0.4.7'
 pkgrel=1
 pkgdesc='High-performance, low-latency remote desktop over QUIC'
 arch=('x86_64')
@@ -39,9 +39,9 @@ conflicts=('airhand' 'airhand-bin')
 replaces=()
 options=('!strip' '!debug')
 backup=()
-source=('Airhand_0.4.6_linux-x64.deb::https://github.com/sqlpxc/airhand/releases/download/v0.4.6/Airhand_0.4.6_linux-x64.deb')
-sha256sums=('25894532346b8f24529551dd09c092452fb7ee4c5f9036060412fbbb009d8af9')
-noextract=('Airhand_0.4.6_linux-x64.deb')
+source=('Airhand_0.4.7_linux-x64.deb::https://github.com/sqlpxc/airhand/releases/download/v0.4.7/Airhand_0.4.7_linux-x64.deb')
+sha256sums=('d803beabba20431c423e2b21b28731d248ca0145324bfd271da1ff752d5f066b')
+noextract=('Airhand_0.4.7_linux-x64.deb')
 
 prepare() {
 cd "$srcdir"
