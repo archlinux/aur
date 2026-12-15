@@ -2,17 +2,19 @@
 pkgname=remya-bar-bin
 pkgdesc="A Material Design 3 Expressive desktop bar for Hyprland on Linux"
 _app_id=remya_bar
-_upstream_ver=0.4.1
-pkgver=0.4.1
+_upstream_ver=0.5.0
+pkgver=0.5.0
 pkgrel=1
 arch=('x86_64')
-url="https://github.com/remyhuang03/remya-bar"
+url="https://github.com/remya-apps/remya-bar"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
 depends=(
-  'remya-core>=0.4.0'
+  'remya-core>=0.5.0'
   'gtk3'
   'gtk-layer-shell>=0.6'
   'libcanberra'
+  'grim>=1.5'
+  'xdg-utils'
   'sqlite'
   'wayland'
   'libxkbcommon'
@@ -21,11 +23,16 @@ depends=(
   'gcc-libs'
 )
 optdepends=(
+  'hyprland: workspace and window management'
+  'wl-clipboard: copy and paste files in the Shelf'
+  'codexbar-cli: AI quota rings'
   'nvidia-utils: NVIDIA GPU metrics'
   'inter-font: default display font'
   'ttf-jetbrains-mono: default monospace font'
   'noto-fonts-emoji: default emoji font'
   'noto-fonts-cjk: default CJK fonts'
+  'remya-screen-capture: screenshot, recording, color, QR code and text tiles'
+  'remya-launcher: clipboard and characters'
 )
 options=('!strip')
 
@@ -75,5 +82,5 @@ EOF
 provides=("remya-bar=${pkgver}")
 conflicts=('remya-bar' 'remya-bar-git')
 source=("${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst::${url}/releases/download/v${_upstream_ver}/${_app_id}-${_upstream_ver}-linux-x86_64.tar.zst")
-sha256sums=('223766981591448bf311cf75abc2a68e7f212fbc33ac1f02be57f0fe82927f6f')
+sha256sums=('e3e9a4d8dbea28491b5cbacb103c5e254e858652e17097fd1883e79b14facd93')
 _srcdir="${_app_id}-${_upstream_ver}-linux-x86_64"
