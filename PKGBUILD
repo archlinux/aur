@@ -4,7 +4,7 @@
 # Based on the brscan4 PKGBUILD by Harey
 
 pkgname=brscan5
-pkgver=1.7.0_0
+pkgver=1.8.1_0
 pkgrel=1
 pkgdesc='SANE drivers from Brother for compatible models'
 arch=('i686' 'x86_64')
@@ -13,8 +13,8 @@ url="http://support.brother.com"
 depends=('sane' 'libusb-compat')
 optdepends=('gtk2: for running brscan_gnetconfig')
 source=()
-sha256sums_i686=('e74ef3a5529ebf3b26d6139ce15d75374a4538ba2efd48c28b209b0d705e5ec7')
-sha256sums_x86_64=('197f63a52e89b8744f5a3c2d843abb3b76d003d5d4830bdfe675c44841a6c72b')
+sha256sums_i686=('c710788e5a8a0359f0b0ae513c779f4e2a3a58d20acfffc7af7c480e878795f5')
+sha256sums_x86_64=('a085e529e2193f050f489639c70e19f52afdec7252b2ac5240eaaddec4febdf7')
 source_i686=("https://download.brother.com/welcome/dlf104035/${pkgname}-${pkgver/_/-}.i386.rpm")
 source_x86_64=("https://download.brother.com/welcome/dlf104036/${pkgname}-${pkgver/_/-}.x86_64.rpm")
 install="brscan5.install"
