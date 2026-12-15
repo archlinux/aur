@@ -1,6 +1,6 @@
 pkgbase = certora-prover-bin
 	pkgdesc = Certora Prover verification engine, run locally by certora-cli instead of Certora's cloud
-	pkgver = 8.21.0
+	pkgver = 8.22.0
 	pkgrel = 1
 	url = https://www.certora.com
 	arch = any
@@ -13,9 +13,9 @@ pkgbase = certora-prover-bin
 	optdepends = graphviz: TAC reports
 	provides = certora-prover
 	conflicts = certora-prover
-	noextract = certora-prover-8.21.0.jar
+	noextract = certora-prover-8.22.0.jar
 	options = !debug
-	source = certora-prover-8.21.0.jar::https://github.com/Certora/CertoraProver/releases/download/8.21.0/certora-prover-8.21.0.jar
-	sha256sums = 6691bb3294e86d38b2a5ab7f993b7d4f78deb92c05ebc0c6b047446028a38cf9
+	source = certora-prover-8.22.0.jar::https://github.com/Certora/CertoraProver/releases/download/8.22.0/certora-prover-8.22.0.jar
+	sha256sums = 8eaaaf21017e9a58697d55d7a4c3a470736771a85325a21988d568ff67e9091c
 
 pkgname = certora-prover-bin

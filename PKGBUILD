@@ -2,7 +2,7 @@
 
 pkgname=certora-prover-bin
 _prover_dir=/usr/share/certora-prover
-pkgver=8.21.0
+pkgver=8.22.0
 pkgrel=1
 pkgdesc="Certora Prover verification engine, run locally by certora-cli instead of Certora's cloud"
 arch=('any')
@@ -15,7 +15,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 noextract=("certora-prover-${pkgver}.jar")
 source=("certora-prover-${pkgver}.jar::https://github.com/Certora/CertoraProver/releases/download/${pkgver}/certora-prover-${pkgver}.jar")
-sha256sums=('6691bb3294e86d38b2a5ab7f993b7d4f78deb92c05ebc0c6b047446028a38cf9')
+sha256sums=('8eaaaf21017e9a58697d55d7a4c3a470736771a85325a21988d568ff67e9091c')
 
 latestver() {
     gh api --paginate repos/Certora/CertoraProver/releases --jq \
