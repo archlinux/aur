@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=jadart
-pkgver=1.4.0
+pkgver=1.5.0
 pkgrel=1
 pkgdesc="Decompiler for Flutter and Dart AOT snapshots. Recovers the class tree, method bodies, strings and const tables from a stripped libapp.so"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('python' 'python-capstone')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/IR0NBYTE/Jadart/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('26b7cb899e186da061da85b8e799c6c01ae09fa29725609ebe01026a5aa55c57')
+sha256sums=('d853975b17d2a7838fd552d94229956daafbc80584e3548e80a88256237406a0')
 
 latestver() {
     curl -fsSL "https://api.github.com/repos/IR0NBYTE/Jadart/releases/latest" |
