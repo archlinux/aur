@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Tool for fetch everythin' in internet"
 
-pkgver=0.8.1
+pkgver=0.8.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,10 +29,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
-sha256sums=('87faa51716f5e4b5ecb37662ca5a219f61a4634605e542b3e31e13309601bfb9'
+sha256sums=('35532148e2f7d5a752aaf7ec9e47d2be2baec8e32545799594536575f02a11ae'
             '230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809')
-sha256sums_x86_64=('34eb0a2edcdd82a4f1f62831ef2c6a62ed268c3886acfcd185b59171f70c13bc')
-sha256sums_aarch64=('2260d3702370011f91ddf876901a2e7ca74b3652255b8b81f183f6f8969e9111')
+sha256sums_x86_64=('de5796cf6ec663681c0ae792bbc40537958091f3c7ddc1944a50e621ff363703')
+sha256sums_aarch64=('91ef0149d969e3ead629745a7bbacc42a55850622477f0efbbe8a962d3f81c97')
 
 
 package() {
