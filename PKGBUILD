@@ -1,6 +1,6 @@
 # Maintainer: Dejan Noveski <deko@duck.com>
 pkgname=vermouth
-pkgver=2.10.0
+pkgver=2.11.0
 pkgrel=1
 pkgdesc="A game and app launcher for Linux - native, Windows, and retro"
 arch=('x86_64')
@@ -29,7 +29,7 @@ optdepends=(
     'sdl2: gamepad support'
 )
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/dekomote/vermouth/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('4486febb6fe16acf42616dbef3fd74bb734b2fbda4d6d9923c56d8213e228ce2')
+sha256sums=('ec557fc161b3b8ec4e4534e3a7bb9ce50d38c31b9388b402161533f14c3d20cb')
 
 build() {
     cd "${pkgname}-${pkgver}"
