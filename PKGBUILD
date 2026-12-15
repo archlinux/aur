@@ -2,7 +2,7 @@
 # Maintainer: Martin Wimpress <code@wimpress.io>
 
 pkgname='nyala-bin'
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc='A browser for the terminal.'
 url='https://nyala.wimpys.world/'
@@ -13,10 +13,10 @@ conflicts=('nyala')
 optdepends=('chromium: local headless browser rendering')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/wimpysworld/nyala/releases/download/v${pkgver}/nyala_${pkgver}_arm64.tar.gz")
-sha256sums_aarch64=('318cd1adac35518ebb548f86fd218060db409bab389eabfba9cd4177b71ac9c5')
+sha256sums_aarch64=('1cc920f1e5b11714117f4581bd4d7348c7b853498f4e78abe00d73cdef5ec8e1')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/wimpysworld/nyala/releases/download/v${pkgver}/nyala_${pkgver}_amd64.tar.gz")
-sha256sums_x86_64=('1dd4a0c89d4e276d4f55c05daf890fda5eac9249fcb238e0fdf24a96f55e06b8')
+sha256sums_x86_64=('8e59b71fb1bab5e0ce1d3b0999041ce44c35f3cfbd6ad6c6dd1502fe8a825594')
 
 package() {
   install -Dm755 nyala "${pkgdir}/usr/bin/nyala"
