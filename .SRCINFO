@@ -1,6 +1,6 @@
 pkgbase = aocl-libflame
 	pkgdesc = High-performance object-based library for DLA computations, AOCL branding
-	pkgver = 5.3
+	pkgver = 6.0.0
 	pkgrel = 1
 	url = https://github.com/amd/libflame
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = aocl-libflame
 	makedepends = python
 	makedepends = cmake
 	makedepends = ninja
-	makedepends = aocl-blis=5.3
+	makedepends = aocl-blis=6.0.0
 	depends = gcc-libs
 	depends = aocl-utils
 	depends = aocl-blis
@@ -17,7 +17,7 @@ pkgbase = aocl-libflame
 	provides = lapacke
 	conflicts = lapack
 	conflicts = lapacke
-	source = aocl-libflame-5.3.tar.gz::https://github.com/amd/libflame/archive/5.3.tar.gz
-	sha256sums = ecb74c879b4d6bb33e159300304a9b48206d2c2b546dceb7d097b339eb127b9c
+	source = aocl-libflame-6.0.0.tar.gz::https://github.com/amd/libflame/archive/6.0.0.tar.gz
+	sha256sums = 06af568011d8fe6bc84728cd0ba4f35ed8a2ac506adaec0820fd6dfbab931f50
 
 pkgname = aocl-libflame
