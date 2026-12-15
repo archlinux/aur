@@ -3,7 +3,7 @@
 
 pkgname=open-quickshare-bin
 _pkgname="${pkgname%-bin}"
-pkgver=0.20.0
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="Complete Quick Share implementation for Linux with Bluetooth LE and Wi-Fi Direct"
 arch=('x86_64')
@@ -11,6 +11,7 @@ url="https://github.com/ignotusbucius/${_pkgname}"
 license=('GPL-3.0-only')
 
 depends=(
+  'bash'
   'gtk3'
   'libgcc'
   'dbus'
@@ -44,7 +45,7 @@ options=('!debug')
 
 source=("$url/releases/download/v$pkgver/${_pkgname}_${pkgver}_x86_64.deb")
 
-sha256sums=('5baee18ce331ee21e242fb06aad755473403ee3d4a138b9482900316a659fa54')
+sha256sums=('94dc3401278fce74d595c48862f5364289f6cb2da46252b301e3badebdc8d806')
 
 package() {
   bsdtar -xf data.tar.* -C "$pkgdir/"
