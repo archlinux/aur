@@ -1,0 +1,28 @@
+pkgbase = kicad-mcp
+	pkgdesc = AI-assisted PCB design with KiCad via the Model Context Protocol
+	pkgver = 2.10.0
+	pkgrel = 1
+	url = https://github.com/mixelpixx/KiCAD-MCP-Server
+	arch = any
+	license = MIT
+	makedepends = npm
+	depends = nodejs
+	depends = python
+	depends = kicad
+	depends = python-kicad
+	depends = python-kicad-skip
+	depends = python-sexpdata
+	depends = python-pillow
+	depends = python-pymupdf
+	depends = python-cairosvg
+	depends = python-requests
+	depends = python-dotenv
+	optdepends = java-runtime>=21: Freerouting autorouter (expects ~/.kicad-mcp/freerouting.jar)
+	optdepends = python-gobject: GUI driver via AT-SPI
+	optdepends = at-spi2-core: GUI driver via AT-SPI
+	options = !strip
+	options = !debug
+	source = kicad-mcp-2.10.0.tar.gz::https://github.com/mixelpixx/KiCAD-MCP-Server/archive/refs/tags/v2.10.0.tar.gz
+	sha256sums = 0259f711743f6ae30e1e776d8dfd7287fa4684f80e204e8ef1230a20ae29912b
+
+pkgname = kicad-mcp
