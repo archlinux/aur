@@ -1,9 +1,9 @@
-# Maintainer: Mark Collins <tera_1225 hat hotmail ðot com>
+# Maintainer: marcool04
 
 pkgname=magnolia-qda
 _name=Magnolia
 _name_lc=magnolia
-pkgver=2.4.0
+pkgver=2.4.2
 pkgrel=1
 pkgdesc="Free and open-source qualitative data analysis software."
 arch=('x86_64')
@@ -29,7 +29,7 @@ source=(
   "${pkgname}-${pkgver}.zip::${url}/archive/refs/tags/v${pkgver}.zip"
   "${pkgname}.desktop"
 )
-sha256sums=('0bae550dc76a1d06afe292dd06eba2575b13051bbddcecf419aa439d50b8f958'
+sha256sums=('e906189d02fd2a3a098d4e24d2b8b2879dfe484710877f64f881c51e5ca16a9d'
             'ae872917b09c435709d674cf1b66deff859cad2b8401240acdc1af2218917137')
 options=('!lto')
 
