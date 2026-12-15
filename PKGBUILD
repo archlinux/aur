@@ -1,6 +1,6 @@
 # Maintainer: Nitro Cao <nitro@oixcloud.com>
 pkgname=flclash-oixcloud
-pkgver=0.9.4+2026112701
+pkgver=0.9.5+2026121401
 pkgrel=1
 pkgdesc="A multi-platform proxy client based on ClashMeta, simple and easy to use, open-source and ad-free (oixcloud custom build)"
 arch=('x86_64')
@@ -17,7 +17,7 @@ source=(
 )
 sha256sums=(
     'f6577f73105a095767c9fc645ce4ab9e1436138685b981feb4e17f9c87eca9a1'
-    '3b94ee1f14342078e060d8c96531a737e4de35eaebf7e5fa9b3574092a8fb1c9'
+    '5e74f66b0767ae501307ae4faf6d03c989bbae176ac5ac3ba90ad989be438974'
 )
 
 prepare() {

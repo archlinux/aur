@@ -1,6 +1,6 @@
 pkgbase = flclash-oixcloud
 	pkgdesc = A multi-platform proxy client based on ClashMeta, simple and easy to use, open-source and ad-free (oixcloud custom build)
-	pkgver = 0.9.4+2026112701
+	pkgver = 0.9.5+2026121401
 	pkgrel = 1
 	url = https://oixcloud.com
 	arch = x86_64
@@ -9,8 +9,8 @@ pkgbase = flclash-oixcloud
 	depends = libsecret
 	options = !strip
 	source = flclash-oixcloud.sh
-	source = flclash-oixcloud-0.9.4+2026112701.deb::https://dl.dler.io/flclash-linux-amd64.deb
+	source = flclash-oixcloud-0.9.5+2026121401.deb::https://dl.dler.io/flclash-linux-amd64.deb
 	sha256sums = f6577f73105a095767c9fc645ce4ab9e1436138685b981feb4e17f9c87eca9a1
-	sha256sums = 3b94ee1f14342078e060d8c96531a737e4de35eaebf7e5fa9b3574092a8fb1c9
+	sha256sums = 5e74f66b0767ae501307ae4faf6d03c989bbae176ac5ac3ba90ad989be438974
 
 pkgname = flclash-oixcloud
