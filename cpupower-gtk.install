@@ -20,6 +20,12 @@ post_remove() {
         rm -f /etc/sudoers.d/cpupower-gtk
     fi
 
+    # remove saved owner state if present
+    if [ -f /etc/cpupower-gtk/owner ]; then
+        rm -f /etc/cpupower-gtk/owner
+        rmdir /etc/cpupower-gtk 2>/dev/null || true
+    fi
+
     echo "  -> Reloading systemd daemon..."
     systemctl daemon-reload >/dev/null 2>&1 || true
 }
