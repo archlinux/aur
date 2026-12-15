@@ -3,8 +3,8 @@
 pkgname="meitou-launcher-bin"
 pkgver=1.26.2
 _appimage="MeitouLauncher-linux-x64-$pkgver.AppImage"
-pkgrel=3
-pkgdesc="Launcher for open-source reimplementation of the Kenshi engine in C# / .NET 10 using a custom Vulkan renderer. Needs your own copy of Kenshi."
+pkgrel=4
+pkgdesc="Launcher for open-source reimplementation of the Kenshi engine in C# / .NET 11 using a custom Vulkan renderer. Needs your own copy of Kenshi."
 url="https://github.com/VlcekM/MeitouClient"
 license=("GPL-3.0-or-later")
 arch=('x86_64')
@@ -21,7 +21,7 @@ source=(
 sha256sums=(
     "9cc03d8403d4f1262e9ec3073fae11f65bbc9fe64b8a9927836fe22ad3d25120"
     "1835ba8738375ade3f958e5a793fdcb9dc860febefc14e82fd8b6e6aae8e0691"
-    "99e0b84fd188cdc13f620dbc2e7f1aef5100d3d1d54b03f3a43271d073c60135"
+    "8b2414ef56db5879c89c37a9ff20d7e9b2a2c4f7ae937d52db34a26f48205b64"
 )
 
 prepare() {
