@@ -1,6 +1,6 @@
 pkgbase = linear-cli-schpet-bin
 	pkgdesc = Linear without leaving the command line: list, start, and create PRs for linear issues. Agent friendly.
-	pkgver = 4.1.0
+	pkgver = 4.2.2
 	pkgrel = 1
 	url = https://github.com/schpet/linear-cli
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = linear-cli-schpet-bin
 	conflicts = linear-cli
 	conflicts = linear-cli-schpet
 	options = !strip
-	source_x86_64 = linear-cli-schpet-bin-4.1.0-x86_64.tar.xz::https://github.com/schpet/linear-cli/releases/download/v4.1.0/linear-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = adef06a1bd7735f964561ac74a3a53f2478d82af7302c45e47f871821a347d9a
-	source_aarch64 = linear-cli-schpet-bin-4.1.0-aarch64.tar.xz::https://github.com/schpet/linear-cli/releases/download/v4.1.0/linear-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = 6f85f3bc4a277ad62330b5ce82a13263d6e1af994333971f1968a4dbcac23267
+	source_x86_64 = linear-cli-schpet-bin-4.2.2-x86_64.tar.xz::https://github.com/schpet/linear-cli/releases/download/v4.2.2/linear-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = b44da01b7a20d8d154b04cd50c425ba7ccdd82590074b81a78ea512fa81fe4f4
+	source_aarch64 = linear-cli-schpet-bin-4.2.2-aarch64.tar.xz::https://github.com/schpet/linear-cli/releases/download/v4.2.2/linear-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = ff1d1e681d52572cbe40f82ac4abc5c66aacf4752db68747005e6c83efaecff8
 
 pkgname = linear-cli-schpet-bin

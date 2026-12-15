@@ -1,6 +1,6 @@
 # Maintainer: Byeonghoon Yoo <bhyoo@bhyoo.com>
 pkgname=linear-cli-schpet-bin
-pkgver=4.1.0
+pkgver=4.2.2
 pkgrel=1
 pkgdesc="Linear without leaving the command line: list, start, and create PRs for linear issues. Agent friendly."
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ conflicts=('linear-cli' 'linear-cli-schpet')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::https://github.com/schpet/linear-cli/releases/download/v${pkgver}/linear-x86_64-unknown-linux-gnu.tar.xz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::https://github.com/schpet/linear-cli/releases/download/v${pkgver}/linear-aarch64-unknown-linux-gnu.tar.xz")
 
-sha256sums_x86_64=('adef06a1bd7735f964561ac74a3a53f2478d82af7302c45e47f871821a347d9a')
-sha256sums_aarch64=('6f85f3bc4a277ad62330b5ce82a13263d6e1af994333971f1968a4dbcac23267')
+sha256sums_x86_64=('b44da01b7a20d8d154b04cd50c425ba7ccdd82590074b81a78ea512fa81fe4f4')
+sha256sums_aarch64=('ff1d1e681d52572cbe40f82ac4abc5c66aacf4752db68747005e6c83efaecff8')
 
 package() {
     cd "${srcdir}/linear-${CARCH}-unknown-linux-gnu"
