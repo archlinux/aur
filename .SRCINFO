@@ -1,6 +1,6 @@
 pkgbase = godot32
 	pkgdesc = Advanced cross-platform 2D and 3D game engine (32-bit)
-	pkgver = 4.7.2
+	pkgver = 4.8
 	pkgrel = 1
 	url = https://godotengine.org/
 	arch = x86_64
@@ -24,11 +24,10 @@ pkgbase = godot32
 	depends = lib32-libxi
 	depends = lib32-libxinerama
 	depends = lib32-libxrandr
-	depends = lib32-openxr
 	depends = lib32-pcre2
 	optdepends = pipewire-alsa: for audio support
 	optdepends = pulse-native-provider: for audio support
-	source = godot-4.7.2.tar.xz::https://github.com/godotengine/godot/releases/download/4.7.2-stable/godot-4.7.2-stable.tar.xz
-	b2sums = d65c8e5b70d590be431a9f0a3630be600d91bb335b4460a9c3f12c3052e7cabb1e02f0f62ba8e85d4e25ed4ad266e84280903277036df5fa08794b62571db127
+	source = godot-4.8.tar.xz::https://github.com/godotengine/godot/releases/download/4.8-stable/godot-4.8-stable.tar.xz
+	b2sums = 7410ebb06e3b2ec133c617426445f5e639abcb410297de26e05e4e3da1e498a746e81faf86913ac780294784c2ff3a30000c38cc238f5ee9085268f79e76f2c5
 
 pkgname = godot32

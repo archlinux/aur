@@ -3,7 +3,7 @@
 
 _reponame=godot
 pkgname=${_reponame}32
-pkgver=4.7.2
+pkgver=4.8
 pkgrel=1
 pkgdesc='Advanced cross-platform 2D and 3D game engine (32-bit)'
 url='https://godotengine.org/'
@@ -24,20 +24,19 @@ depends=(
     'lib32-libglvnd'
     'lib32-miniupnpc' # AUR
     'lib32-libsquish' # AUR
-    'lib32-libtheora'
+    'lib32-libtheora' # AUR
     'lib32-libvorbis'
-    'lib32-libwebp'
+    'lib32-libwebp' # AUR
     'lib32-libxcursor'
     'lib32-libxi'
     'lib32-libxinerama'
     'lib32-libxrandr'
-    'lib32-openxr' # AUR
     'lib32-pcre2'
 )
 optdepends=('pipewire-alsa: for audio support'
             'pulse-native-provider: for audio support')
 source=("${_reponame}-${pkgver}.tar.xz::https://github.com/godotengine/${_reponame}/releases/download/${pkgver}-stable/${_reponame}-${pkgver}-stable.tar.xz")
-b2sums=('d65c8e5b70d590be431a9f0a3630be600d91bb335b4460a9c3f12c3052e7cabb1e02f0f62ba8e85d4e25ed4ad266e84280903277036df5fa08794b62571db127')
+b2sums=('7410ebb06e3b2ec133c617426445f5e639abcb410297de26e05e4e3da1e498a746e81faf86913ac780294784c2ff3a30000c38cc238f5ee9085268f79e76f2c5')
 
 prepare() {
     cd "$_reponame-$pkgver-stable"
@@ -56,6 +55,7 @@ build() {
     cd "$_reponame-$pkgver-stable"
 
     export BUILD_NAME=arch_linux
+    export PKG_CONFIG_PATH=/usr/lib/mbedtls3/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}
 
     export _godot_arch=x86_32 # Explicitly set 32-bit build.
 
@@ -67,9 +67,8 @@ build() {
 
     _args=(
         -j$(nproc --all)
-        cflags="$CFLAGS -fPIC -Wl,-z,relro,-z,now -w"
-        cxxflags="$CXXFLAGS -fPIC -Wl,-z,relro,-z,now -w"
-        linkflags="$LDFLAGS"
+        cflags="$CFLAGS -w"
+        cxxflags="$CXXFLAGS -w"
         arch=$_godot_arch
         bits=32 # Ensure 32-bit binary.
         builtin_brotli=no
@@ -90,7 +89,7 @@ build() {
         builtin_mbedtls=yes
         builtin_miniupnpc=no
         builtin_msdfgen=yes
-        builtin_openxr=no
+        builtin_openxr=yes
         builtin_pcre2=no
         builtin_pcre2_with_jit=no
         builtin_recastnavigation=yes
