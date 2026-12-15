@@ -26,7 +26,7 @@
 #   The optional user unit runs `mihome-pc serve --no-browser --port 0`; enable it with `systemctl --user enable --now mihome-pc`.
 #   The desktop entry runs `mihome-pc serve`, which opens a Chromium app window when available or the default browser otherwise.
 pkgname='mihome-pc-bin'
-pkgver='0.7.42'
+pkgver='0.8.0rc.1'
 pkgrel=1
 pkgdesc='Unofficial desktop client for Mi Home devices with a local web UI'
 arch=('any')
@@ -40,14 +40,14 @@ conflicts=()
 replaces=()
 options=('!strip')
 backup=()
-source=('pc-controller_0.7.42_all.deb::https://github.com/shallow-seek-nothing/mihome-pc-unofficial/releases/download/v0.7.42/pc-controller_0.7.42_all.deb')
-sha256sums=('95dff3afd09d9e3947b2861bd641996d4c2ab36811f516d92cea327726b77091')
-noextract=('pc-controller_0.7.42_all.deb')
+source=('pc-controller_0.8.0-rc.1_all.deb::https://github.com/shallow-seek-nothing/mihome-pc-unofficial/releases/download/v0.8.0-rc.1/pc-controller_0.8.0-rc.1_all.deb')
+sha256sums=('46ac4ac342ef6f9a12faa27835c352f35186180318dc85394ec1621a6543a21c')
+noextract=('pc-controller_0.8.0-rc.1_all.deb')
 
 prepare() {
 cd "$srcdir"
 mkdir -p deb-root/root
-bsdtar -xf "pc-controller_${pkgver}_all.deb" -C deb-root
+bsdtar -xf pc-controller_*_all.deb -C deb-root
 bsdtar -xf deb-root/data.tar.* -C deb-root/root
 }
 
