@@ -45,8 +45,7 @@ arch=(x86_64 aarch64)
 url='https://microsoft.com/PowerShell'
 license=(MIT)
 options=(!debug)
-# PowerShell 7.7 runs on .NET 11, which Arch Linux doesn't have yet, so it builds with Microsoft's
-# build of it (dotnet-build-deps-11.0-bin)
+# The previews of PowerShell 7.7 run on .NET 11, Arch Linux's current .NET
 _dotnetsdkver="11.0"
 # PowerShell-Native has no tag for the version PowerShell uses (700.0.2), it was published from this commit
 _psnativecommit="f24d5494b373de20ec3e3d2fdc7c3fc98af1f9f1"
@@ -102,9 +101,10 @@ optdepends=('openssh: PowerShell Remoting over ssh'
   'powershell-mmi: Microsoft.Management.Infrastructure for modules built against PowerShell with it, e.g. PSScriptAnalyzer from the PowerShell Gallery'
   'powershell-powershellget-v3: PowerShellGet v3, which runs Install-Module and friends on PSResourceGet instead of the bundled v2')
 makedepends=(
-  # The packages of .NET itself come from the .NET dotnet-build-deps-11.0 chooses: for now only
-  # Microsoft's build (dotnet-build-deps-11.0-bin), until Arch Linux has a source-built .NET 11. The
-  # libraries come from powershell-build-deps, built from source, or nuget.org
+  # The packages of .NET itself come from the .NET dotnet-build-deps-11.0 chooses: the source-built
+  # .NET of Arch Linux (dotnet-build-deps, its current .NET), or Microsoft's build
+  # (dotnet-build-deps-11.0-bin, e.g. for the prereleases of the next .NET, before Arch Linux has it).
+  # The libraries come from powershell-build-deps, built from source, or nuget.org
   # (powershell-build-deps-bin). See _nuget_feeds() and _nuget_modules_config().
   "dotnet-build-deps-$_dotnetsdkver"
   powershell-build-deps
