@@ -1,6 +1,6 @@
 pkgbase = tauview-bin
 	pkgdesc = Minimalist image viewer based on Leaflet.js and Tauri.
-	pkgver = 0.1.7
+	pkgver = 0.1.8
 	pkgrel = 1
 	url = https://github.com/sprout2000/tauview
 	arch = x86_64
@@ -8,11 +8,11 @@ pkgbase = tauview-bin
 	depends = gtk3
 	depends = gdk-pixbuf2
 	depends = webkit2gtk-4.1
-	provides = tauview=0.1.7
+	provides = tauview=0.1.8
 	conflicts = tauview
-	source = tauview-0.1.7.deb::https://github.com/sprout2000/tauview/releases/download/v0.1.7/Tauview_0.1.7_amd64.deb
-	source = LICENSE-0.1.7.md::https://raw.githubusercontent.com/sprout2000/tauview/v0.1.7/LICENSE.md
-	sha256sums = bfae560e04b2df8810d63a53fe2358f8cbc141fde6ec164279ce34e50fadc2a5
+	source = tauview-0.1.8.deb::https://github.com/sprout2000/tauview/releases/download/v0.1.8/Tauview_0.1.8_amd64.deb
+	source = LICENSE-0.1.8.md::https://raw.githubusercontent.com/sprout2000/tauview/v0.1.8/LICENSE.md
+	sha256sums = 8207f8dda3266ae1dbcbe86a02d84560afa69825ff29f81161e2f89776633ef8
 	sha256sums = b68cbd15f8aa5af28a19a93bf42d55e909d5ef19570af1855a6c6d4d41645db9
 
 pkgname = tauview-bin
