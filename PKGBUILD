@@ -1,6 +1,6 @@
 # Maintainer: Patrick Bergner <aur-contact@rldn.de>
 pkgname=bond
-pkgver=2.2.0
+pkgver=2.4.0
 pkgrel=1
 pkgdesc='Encrypted, quantum-safe and repairable backups for storage you have no reason to trust'
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 source_x86_64=('https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-x64.tar.xz')
 source_aarch64=('https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-arm64.tar.xz')
 noextract=('7z2606-linux-x64.tar.xz' '7z2606-linux-arm64.tar.xz')
-sha256sums=('e53571a33db18e3e7359549569a4474c886edf6d3023f0943518bd2a6efc2e56')
+sha256sums=('5caed1581b7ea0dbcea41541c68221fb2910f0a1c79061dfaad10616fe2d5f8c')
 sha256sums_x86_64=('2b539cf067b2ad48e1baa5093dbaa8818b73542d1222a0ffde9dc5f2922ea62e')
 sha256sums_aarch64=('edcc408aacce77da5223728f2eceb5e9f6dc713b8a9df934ad21e2a7f7560627')
 
@@ -71,6 +71,5 @@ package() {
     cd "$pkgname-$pkgver"
     install -Dm755 bond -t "$pkgdir/usr/bin"
     install -Dm644 README.md NERDME.md config.sample.json -t "$pkgdir/usr/share/doc/$pkgname"
-    install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
-    install -Dm644 "tools/licenses/7zz-linux-$(_goarch).txt" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-7-Zip.txt"
+    install -Dm644 LICENSE LICENSES-third-party.txt -t "$pkgdir/usr/share/licenses/$pkgname"
 }
