@@ -1,0 +1,39 @@
+pkgbase = project-maya-rocm-git
+	pkgdesc = Project Maya LLM inference server and dashboard (ROCm/HIP, host-native GPU target)
+	pkgver = 1.2.16.r0.g58ad940
+	pkgrel = 1
+	url = https://github.com/mw00/project-maya
+	arch = x86_64
+	license = MIT
+	license = LicenseRef-Maya-Attribution-1.0
+	license = OFL-1.1
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = patchelf
+	makedepends = rocm-hip-sdk
+	makedepends = clang
+	depends = rocm-hip-runtime
+	depends = hipblas
+	depends = hipblaslt
+	depends = glibc
+	depends = gcc-libs
+	depends = python>=3.10
+	depends = python-jinja
+	depends = python-regex
+	depends = python-numpy
+	depends = python-yaml
+	depends = python-tqdm
+	depends = python-requests
+	depends = python-pillow
+	depends = python-psutil
+	depends = python-jsonschema
+	options = strip
+	options = !lto
+	options = !debug
+	source = project-maya::git+https://github.com/mw00/project-maya.git#commit=58ad9406b09306780e809c23f8ec70463f398b73
+	source = maya-rocm-wrapper.sh
+	sha512sums = SKIP
+	sha512sums = SKIP
+
+pkgname = project-maya-rocm-git
