@@ -1,5 +1,5 @@
 pkgname=yamp-git
-pkgver=r177.a26ddc6
+pkgver=r178.879905a
 pkgrel=1
 pkgdesc="Yet Another Music Player - a QML based music player."
 arch=('x86_64')
