@@ -1,7 +1,7 @@
 pkgbase = libreget-bin
 	pkgdesc = Open-source download manager for courses (Udemy/Hotmart), YouTube, music & 1,800+ sites.
-	pkgver = 1.0.0
-	pkgrel = 2
+	pkgver = 1.0.1
+	pkgrel = 1
 	url = https://t.me/OpenSelena
 	arch = aarch64
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = libreget-bin
 	depends = libayatana-indicator
 	depends = libappindicator
 	depends = openssl-3
-	provides = libreget=1.0.0
+	provides = libreget=1.0.1
 	conflicts = libreget
-	source_aarch64 = libreget-1.0.0-aarch64.deb::https://github.com/OpenSelena/libreget/releases/download/v1.0.0/LibreGet_1.0.0_arm64.deb
-	sha256sums_aarch64 = 5926673b65c14a5544050938b9654f23ee2702fb831b11c316fe12f9019b14f6
-	source_x86_64 = libreget-1.0.0-x86_64.deb::https://github.com/OpenSelena/libreget/releases/download/v1.0.0/LibreGet_1.0.0_amd64.deb
-	sha256sums_x86_64 = 44076eb2280a8745285f67b2c9c53bb1f2af3240d787df81cad5eb8cd6964242
+	source_aarch64 = libreget-1.0.1-aarch64.deb::https://github.com/OpenSelena/libreget/releases/download/v1.0.1/LibreGet_1.0.1_arm64.deb
+	sha256sums_aarch64 = 9d024db145d9f926d2fb946bba211b59f04bb81103302b8984bef959458af8dd
+	source_x86_64 = libreget-1.0.1-x86_64.deb::https://github.com/OpenSelena/libreget/releases/download/v1.0.1/LibreGet_1.0.1_amd64.deb
+	sha256sums_x86_64 = db8091d16a1862c6356c9533c2a99a12f1bb1ca1a4380063bb2cc342c9b4c2c5
 
 pkgname = libreget-bin
