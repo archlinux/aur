@@ -1,7 +1,7 @@
 # Maintainer: Chocobo1 <chocobo1 AT archlinux DOT net>
 
 pkgname=libz-rs-sys
-pkgver=0.6.9
+pkgver=0.6.10
 pkgrel=1
 pkgdesc="A zlib implementation in Rust available as a C dynamic library"
 arch=('i686' 'x86_64')
@@ -12,7 +12,7 @@ makedepends=('cargo' 'cargo-c')
 provides=('libz_rs.so')
 options=('staticlibs')
 source=("$pkgname-$pkgver-src.tar.gz::https://github.com/trifectatechfoundation/zlib-rs/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3e0ede4c8cb9d8a050d1ab9d22a1cac11c8576beb894b7d0c546585959480c6e')
+sha256sums=('a8a304c285d037b1cf224cdacb9aff1838a03a8cf8c3915d6c592043c0793a37')
 
 
 prepare() {
