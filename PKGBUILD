@@ -21,11 +21,12 @@ prepare() {
 }
 
 build() {
+  export JAVA_HOME=/usr/lib/jvm/default
   cd "${srcdir}/Cogfly"
   chmod +x ./gradlew
   ./gradlew clean shadowJar
   mkdir -p out
-  /usr/lib/jvm/java-25-openjdk/bin/jpackage \
+  "$JAVA_HOME/bin/jpackage" \
             --input build/libs \
             --main-jar Cogfly-${pkgver}.jar \
             --name cogfly \
