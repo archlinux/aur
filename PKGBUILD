@@ -5,7 +5,7 @@
 # updpkgsums 即可。
 pkgname=cam4u-bin
 _pkgname=cam4u
-pkgver=0.2.4
+pkgver=0.2.5
 pkgrel=1
 pkgdesc="Multi-camera USB preview app built with Rust and GPUI"
 arch=('x86_64')
@@ -17,7 +17,7 @@ provides=("cam4u=$pkgver")
 conflicts=('cam4u')
 optdepends=('ffmpeg: 录制视频')
 source=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/cam4u-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('b13dc5a5623b91965a87f856aefa03a0d1f611b6095a253a0fbce0d32c3a6485')
+sha256sums=('9c55d6896149d055df2d16b7159e7e1ff86bb222e3818696fcaa71f34a1b888f')
 
 package() {
     install -Dm755 "$srcdir/cam4u" "$pkgdir/usr/bin/cam4u"
