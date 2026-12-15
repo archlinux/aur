@@ -2,14 +2,14 @@
 pkgname=remya-screen-capture
 pkgdesc="Screen capture, recording and editing for Hyprland"
 _app_id=remya_screen_capture
-_upstream_ver=0.5.0
-pkgver=0.5.0
+_upstream_ver=0.6.0
+pkgver=0.6.0
 pkgrel=1
 arch=('x86_64')
-url="https://github.com/remyhuang03/remya-screen-capture"
+url="https://github.com/remya-apps/remya-screen-capture"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
-depends=('remya-core>=0.4.0' 'gtk3' 'gtk-layer-shell' 'wayland' 'hyprland' 'grim>=1.5'
-         'wl-clipboard' 'fontconfig' 'gpu-screen-recorder'
+depends=('remya-core>=0.5.0' 'gtk3' 'gtk-layer-shell>=0.6' 'wayland' 'hyprland' 'grim>=1.5'
+         'wl-clipboard' 'libpulse' 'pipewire' 'pipewire-audio' 'fontconfig' 'gpu-screen-recorder'
          'ffmpeg' 'mpv' 'libepoxy' 'xdg-utils' 'glibc' 'gcc-libs')
 optdepends=(
   'inter-font: default display font'
@@ -36,13 +36,13 @@ package() {
     "${pkgdir}/usr/share/licenses/${pkgname}/rust-dependencies.txt"
 }
 
-_core_ver=0.4.0
+_core_ver=0.5.0
 makedepends=('clang' 'cmake' 'fvm' 'ninja' 'rustup' 'wayland-protocols')
 conflicts=('remya-screen-capture-bin' 'remya-screen-capture-git')
 source=("remya-screen-capture-${_upstream_ver}.tar.gz::${url}/archive/refs/tags/v${_upstream_ver}.tar.gz"
-        "remya-core-${_core_ver}.tar.gz::https://github.com/remyhuang03/remya-core/archive/refs/tags/v${_core_ver}.tar.gz")
-sha256sums=('21602fdec4a690540a9911e56b15d49cfe096158f3dc0e196eee7c41ba0cf928'
-            'a7420a00484fb2ebf520b9e09d6c4cd009866b2946213116ce3a182ca132f827')
+        "remya-core-${_core_ver}.tar.gz::https://github.com/remya-apps/remya-core/archive/refs/tags/v${_core_ver}.tar.gz")
+sha256sums=('33d80d174105eb643f9c0909bed9f5679c6c58058e4c7745ba8f9504a376bd23'
+            '861222435c20b9e54209be003bc8a9dc9702c15d9c76b241e56c0264273c2cd4')
 _srcdir="remya-screen-capture-${_upstream_ver}"
 
 prepare() {

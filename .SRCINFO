@@ -1,8 +1,8 @@
 pkgbase = remya-screen-capture
 	pkgdesc = Screen capture, recording and editing for Hyprland
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
-	url = https://github.com/remyhuang03/remya-screen-capture
+	url = https://github.com/remya-apps/remya-screen-capture
 	arch = x86_64
 	license = LicenseRef-PolyForm-Noncommercial-1.0.0
 	makedepends = clang
@@ -11,13 +11,16 @@ pkgbase = remya-screen-capture
 	makedepends = ninja
 	makedepends = rustup
 	makedepends = wayland-protocols
-	depends = remya-core>=0.4.0
+	depends = remya-core>=0.5.0
 	depends = gtk3
-	depends = gtk-layer-shell
+	depends = gtk-layer-shell>=0.6
 	depends = wayland
 	depends = hyprland
 	depends = grim>=1.5
 	depends = wl-clipboard
+	depends = libpulse
+	depends = pipewire
+	depends = pipewire-audio
 	depends = fontconfig
 	depends = gpu-screen-recorder
 	depends = ffmpeg
@@ -33,9 +36,9 @@ pkgbase = remya-screen-capture
 	conflicts = remya-screen-capture-bin
 	conflicts = remya-screen-capture-git
 	options = !strip
-	source = remya-screen-capture-0.5.0.tar.gz::https://github.com/remyhuang03/remya-screen-capture/archive/refs/tags/v0.5.0.tar.gz
-	source = remya-core-0.4.0.tar.gz::https://github.com/remyhuang03/remya-core/archive/refs/tags/v0.4.0.tar.gz
-	sha256sums = 21602fdec4a690540a9911e56b15d49cfe096158f3dc0e196eee7c41ba0cf928
-	sha256sums = a7420a00484fb2ebf520b9e09d6c4cd009866b2946213116ce3a182ca132f827
+	source = remya-screen-capture-0.6.0.tar.gz::https://github.com/remya-apps/remya-screen-capture/archive/refs/tags/v0.6.0.tar.gz
+	source = remya-core-0.5.0.tar.gz::https://github.com/remya-apps/remya-core/archive/refs/tags/v0.5.0.tar.gz
+	sha256sums = 33d80d174105eb643f9c0909bed9f5679c6c58058e4c7745ba8f9504a376bd23
+	sha256sums = 861222435c20b9e54209be003bc8a9dc9702c15d9c76b241e56c0264273c2cd4
 
 pkgname = remya-screen-capture
