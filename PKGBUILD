@@ -2,7 +2,7 @@
 
 pkgbase=at32-work-bench-bin
 pkgname=at32-work-bench
-pkgver=1.2.06
+pkgver=1.2.08
 pkgrel=1
 # epoch=1
 pkgdesc="AT32 MCU 图形化配置软件，生成初始化 C 代码"
@@ -37,7 +37,7 @@ options=('!strip' '!debug' '!lto')
 install=
 _pkg_file_name=AT32_Work_Bench_Linux-${arch}_V${pkgver}
 source=("${_pkg_file_name}.zip::https://www.arterytek.com/download/AT32%20Workbench/${_pkg_file_name}.zip")
-sha256sums=('91e5995dc387f36bff9429824d891c464d7414c19837fa0a8dd14f529bac41b6')
+sha256sums=('65fd3bf2d888cbbdccf549398a654f712eda0d0fa3bb58d61107d34272720bde')
 noextract=()
 
 package() {
