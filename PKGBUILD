@@ -1,7 +1,7 @@
 pkgname=crane-gps-watch-git
 _pkgname=crane_gps_watch
 pkgver=20261215
-pkgrel=1
+pkgrel=2
 pkgdesc="Linux client for Crane gps watch (from Aldi or Hofer). It reads from the watch and writes to '.tcx', Garmin Training Center file."
 arch=('any')
 url="https://github.com/mru00/crane_gps_watch"
@@ -33,4 +33,4 @@ package(){
   make DESTDIR="$pkgdir/" install
 }
 md5sums=('SKIP'
-         '1426cec7fcb5a3326ac04dbef305a3b0')
+         '604831b870a70faaeaf514c908b8ba5f')
