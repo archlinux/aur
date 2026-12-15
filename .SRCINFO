@@ -1,0 +1,17 @@
+pkgbase = contact-immich-picker-bin
+	pkgdesc = Set CardDAV contact photos from Immich face crops
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/marco98/contact-immich-picker
+	license = MIT
+	depends = libxkbcommon
+	depends = wayland
+	depends = libx11
+	depends = vulkan-icd-loader
+	conflicts = contact-immich-picker
+	provides = contact-immich-picker
+	arch = x86_64
+	source_x86_64 = contact-immich-picker-bin_0.1.0_x86_64.tar.gz::https://github.com/marco98/contact-immich-picker/releases/download/v0.1.0/contact-immich-picker_0.1.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 0e5c1ab276055150f99729bc2dfce0895d058cc0a2c80de00c4e04e862dad040
+	
+pkgname = contact-immich-picker-bin
