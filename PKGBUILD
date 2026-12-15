@@ -2,8 +2,8 @@
 # Maintainer: Jonas Lähnemann <jonas at pdi-berlin dot de>
 pkgname=python-kikuchipy
 pkgshort=kikuchipy
-pkgver=0.14.2
-pkgrel=2
+pkgver=0.15.0
+pkgrel=1
 pkgdesc="Processing and analysis of electron backscatter diffraction (EBSD) patterns."
 arch=('any')
 url="https://kikuchipy.org/"
@@ -13,7 +13,7 @@ depends=('python'
 	 'python-dask>=2024.12.0'
 	 'python-diffpy.structure>=3'
          'python-diffsims>=0.5.2'
-         'python-hyperspy>=2.5'
+         'python-hyperspy>=2.6'
 	 'python-h5py>=2.10'
 	 'python-imageio'
          'python-lazy-loader'
@@ -60,4 +60,4 @@ package() {
   python -m installer --destdir="$pkgdir" dist/*.whl
 }
 
-sha256sums=('2a2039d19271fd6b5a5c13d196a0392e8e5de3d75dd968bfa8ed8a660b99d685')
+sha256sums=('aa34c900561e054697a872c1bff71e276bd41a5ed902a0b27f30e69032f12b24')

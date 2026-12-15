@@ -1,7 +1,7 @@
 pkgbase = python-kikuchipy
 	pkgdesc = Processing and analysis of electron backscatter diffraction (EBSD) patterns.
-	pkgver = 0.14.2
-	pkgrel = 2
+	pkgver = 0.15.0
+	pkgrel = 1
 	url = https://kikuchipy.org/
 	arch = any
 	license = GPL-3.0-or-later
@@ -15,7 +15,7 @@ pkgbase = python-kikuchipy
 	depends = python-dask>=2024.12.0
 	depends = python-diffpy.structure>=3
 	depends = python-diffsims>=0.5.2
-	depends = python-hyperspy>=2.5
+	depends = python-hyperspy>=2.6
 	depends = python-h5py>=2.10
 	depends = python-imageio
 	depends = python-lazy-loader
@@ -36,7 +36,7 @@ pkgbase = python-kikuchipy
 	optdepends = python-ipywidgets: gui widgets,
 	optdepends = ipython: gui widgets,
 	provides = kikuchipy
-	source = https://github.com/pyxem/kikuchipy/archive/v0.14.2.tar.gz
-	sha256sums = 2a2039d19271fd6b5a5c13d196a0392e8e5de3d75dd968bfa8ed8a660b99d685
+	source = https://github.com/pyxem/kikuchipy/archive/v0.15.0.tar.gz
+	sha256sums = aa34c900561e054697a872c1bff71e276bd41a5ed902a0b27f30e69032f12b24
 
 pkgname = python-kikuchipy
