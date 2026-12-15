@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=rutorrent-theme-dracula
-pkgver=0.4.2
+pkgver=0.4.3
 pkgrel=1
 pkgdesc='Dracula dark theme for ruTorrent'
 arch=('any')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('rutorrent')
 checkdepends=('nodejs')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('12479c8cf986a752dfad61d139331b96b79678600d78f9c2e7342204af402eb3')
+sha256sums=('8bcb05332f1ecc05033dd6a54950d2d1790901173da5d77fdd2605299453b1eb')
 
 check() {
   cd "rutorrent-${pkgver}"
