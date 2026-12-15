@@ -1,7 +1,7 @@
 # Maintainer: D. Can Celasun <can[at]dcc[dot]im>
 
 pkgname=open-code-review
-pkgver=1.14.12
+pkgver=1.14.13
 pkgrel=1
 pkgdesc="AI-powered code review CLI (Alibaba)"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('Apache-2.0')
 depends=('glibc')
 makedepends=('go>=1.25' 'git')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/alibaba/open-code-review/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('a9e071b610d6e3bd5889eb13c9528481f0c10a2c8b01e2f265446eac96468c1a')
+sha256sums=('b21c7580e79449ad74d7f328464802eaf469abc5f839751c647436b2de9d0cf1')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
