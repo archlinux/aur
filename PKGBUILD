@@ -8,14 +8,14 @@
 # via `keeperfx-install` after installation.
 
 pkgname=keeperfx-git
-pkgver=1.4.0.r5601.gf4bad330f
+pkgver=1.4.0.r5648.ga6ea418c0
 pkgrel=1
 pkgdesc='Dungeon Keeper remake (KeeperFX), native Linux build. Requires you own the original Dungeon Keeper.'
 arch=('x86_64')
 url='https://github.com/dkfans/keeperfx'
 license=('GPL-2.0-or-later')
-depends=('sdl3' 'sdl3_mixer' 'sdl3_image' 'ffmpeg' 'openal' 'luajit' 'libglvnd'
-         'libspng' 'minizip' 'miniupnpc' 'libnatpmp' 'zlib' 'openssl' 'zstd'
+depends=('sdl3' 'sdl3_image' 'ffmpeg' 'openal' 'luajit' 'libglvnd' 'curl'
+         'libspng' 'minizip' 'miniupnpc' 'libnatpmp' 'zlib'
          'zenity')   # graphical first-run folder picker (kdialog auto-used if present instead)
 makedepends=('git' 'cmake' 'ninja' 'pkgconf' '7zip')
 optdepends=('dungeon-keeper-gog: a source for the original DK files needed by keeperfx-install')
@@ -49,9 +49,23 @@ pkgver() {
   printf '%s.r%s.g%s' "$_datever" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
+prepare() {
+  # Upstream's prebuilt libcurl-lin64.a is linked against OpenSSL 3 and calls its ENGINE
+  # API, which Arch's OpenSSL 4 no longer has (undefined ENGINE_* at link time). Use the
+  # system libcurl via pkg-config instead, as upstream already does on macOS. No-op once
+  # upstream stops fetching the prebuilt archive.
+  cd "$_srcname"
+  sed -i \
+    -e '/kfx_fetch(libcurl *"\${KFX_DEPS_BASE}\/[0-9]*\/libcurl-lin64\.tar\.gz")/d' \
+    -e 's|^        kfx_imported(curl_static *"\${D}/libcurl/lib/libcurl\.a".*|        pkg_check_modules(CURL REQUIRED IMPORTED_TARGET libcurl)|' \
+    -e '/target_link_libraries(curl_static INTERFACE ssl crypto zstd)/d' \
+    -e 's|set(KFX_CURL_LIB curl_static)|set(KFX_CURL_LIB PkgConfig::CURL)|' \
+    build/cmake/modules/Dependencies.cmake
+}
+
 build() {
-  # The CMake build downloads its own prebuilt static deps (astronomy/centijson/enet6/
-  # libcurl) and links everything else, SDL3 included, against the system libraries.
+  # The CMake build downloads its own prebuilt static deps (astronomy/centijson/enet6)
+  # and links everything else, SDL3 included, against the system libraries.
   # -ffile-prefix-map strips the build path from debug info / __FILE__ log strings, so the
   # package does not embed a reference to $srcdir (reproducible, avoids the namcap warning),
   # while keeping symbols for crash backtraces (the build is intentionally not stripped).
