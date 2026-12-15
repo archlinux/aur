@@ -1,6 +1,6 @@
 pkgbase = context-git
 	pkgdesc = Standalone CLI and MCP server for deterministic repository context (git version)
-	pkgver = 1.2.1.r629.gbdd4233
+	pkgver = 1.2.1.r639.gd880c18
 	pkgrel = 2
 	url = https://github.com/timmo001/context
 	arch = x86_64
