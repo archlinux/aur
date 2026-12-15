@@ -15,18 +15,18 @@ source=("${pkgname}::git+https://github.com/joaotavora/rassumfrassum.git")
 sha256sums=('SKIP')
 
 pkgver() {
-  cd "${pkgname}"
-  git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+	cd "${pkgname}"
+	git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 build() {
-  cd "${pkgname}"
-  python -m build --wheel --no-isolation
+	cd "${pkgname}"
+	python -m build --wheel --no-isolation
 }
 
 package() {
-  cd "${pkgname}"
-  python -m installer --destdir="$pkgdir" dist/*.whl
+	cd "${pkgname}"
+	python -m installer --destdir="$pkgdir" dist/*.whl
 }
 
 # vim:set ts=2 sw=2 et:
