@@ -1,7 +1,7 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgbase=gotatun
 pkgname=(gotatun libgotatun)
-pkgver=0.10.3
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="Userspace WireGuard® Implementation in Rust"
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 source=("$url/archive/refs/tags/v${pkgver}.tar.gz")
 noextract=()
-sha256sums=('17c2df7d9dcfc0836f34364614b3696f4fd9e803d74ac93e94938890b993383d')
+sha256sums=('d541269891a454c31ac26d6decb86ddc91a116068622a876ec3799de50cbcec7')
 validpgpkeys=()
 
 prepare() {
