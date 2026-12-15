@@ -1,6 +1,6 @@
 pkgbase = linear-cli-schpet
 	pkgdesc = Linear without leaving the command line: list, start, and create PRs for linear issues. Agent friendly. (Built from source)
-	pkgver = 4.1.0
+	pkgver = 4.2.2
 	pkgrel = 1
 	url = https://github.com/schpet/linear-cli
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = linear-cli-schpet
 	makedepends = cargo
 	depends = glibc
 	depends = gcc-libs
-	provides = linear-cli=4.1.0
+	provides = linear-cli=4.2.2
 	conflicts = linear-cli
 	conflicts = linear-cli-schpet-bin
 	options = !lto
-	source = linear-cli-schpet-4.1.0-da42f569a842b7cba29198d544dfc5349f6e48df.tar.gz::https://github.com/schpet/linear-cli/archive/da42f569a842b7cba29198d544dfc5349f6e48df.tar.gz
-	sha256sums = 81a51ea11842e7f4bce958c2adbf28724cf7d5cfb13f1c3f958ba52919145d11
+	source = linear-cli-schpet-4.2.2-753b96ed57e1d3b2c7781441752382a54f3a7052.tar.gz::https://github.com/schpet/linear-cli/archive/753b96ed57e1d3b2c7781441752382a54f3a7052.tar.gz
+	sha256sums = b5223e0cc5f554486aec76d495d9d1593edb4748e957936e071d74ccb0d5f5fb
 
 pkgname = linear-cli-schpet
