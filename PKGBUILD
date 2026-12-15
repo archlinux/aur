@@ -2,7 +2,7 @@
 
 _pkgname=speedata-publisher
 pkgname=$_pkgname-bin
-pkgver=5.9.46
+pkgver=5.9.47
 pkgrel=1
 pkgdesc='a publishing tool that automates creation of high-quality layouted PDFs from databases'
 arch=(x86_64)
@@ -13,7 +13,7 @@ provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname")
 options=(!debug)
 source=("https://download.speedata.de/dl/$_pkgname-linux-amd64-$pkgver.zip")
-sha256sums=('5ff0e65268bb243a136098fa0187c6a8f064bf0ddce7606731e56d9f9f1d48c3')
+sha256sums=('58b93e6289a906f96b3db44e772e5f84f5a833207c7b7dea790c62288271f0df')
 
 prepare() {
 	cd "$_pkgname"
