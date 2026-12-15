@@ -2,7 +2,7 @@
 # Installs the prebuilt swarm binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-swarm-bin
 _app=swarm
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="A torrent client: magnet links, search, and streaming into the video player while it downloads, with Rosé Pine themes (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-swarm')
 conflicts=('soroi-swarm')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('058301f43bf20b6304a5680bff0be242fa38750474a9c053f6c22ebd3e59fdad')
+sha256sums_x86_64=('95d1c73ed3441cef46d15ebdf88a4ff993788b2882a7068535a2545ed9af4529')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
