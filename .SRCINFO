@@ -1,7 +1,7 @@
 pkgbase = raspi-sump
 	pkgdesc = Sump pit water level monitoring system for the Raspberry Pi
 	pkgver = 2.0.4
-	pkgrel = 8
+	pkgrel = 9
 	url = https://github.com/graysky2/raspi-sump
 	install = raspi-sump.install
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = raspi-sump
 	depends = python-flask
 	depends = python-waitress
 	depends = python-argon2-cffi
-	depends = python-mastodon-py
+	depends = python-mastodon
 	depends = python-pinsource
 	depends = openssl
 	optdepends = caddy: serve up https for raspi-pump

@@ -2,7 +2,7 @@
 
 pkgname=raspi-sump
 pkgver=2.0.4
-pkgrel=8
+pkgrel=9
 _commit=8ce341f940e56e07308aafcfb9455a5dc30a94b7
 _srcname=$pkgname-$_commit
 pkgdesc="Sump pit water level monitoring system for the Raspberry Pi"
@@ -14,7 +14,7 @@ depends=(
   python-flask
   python-waitress
   python-argon2-cffi
-  python-mastodon-py
+  python-mastodon
   python-pinsource
   openssl
 )
