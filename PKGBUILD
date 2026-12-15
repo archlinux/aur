@@ -1,12 +1,14 @@
 # Maintainer: Jonathan Lahav <j.lahav@gmail.com>
+# owbox is now called owlbox: install owlbox-git instead. This stays at the
+# last commit named owbox, as the later ones install owlbox.
 
 pkgname=owbox-git
 _name=owbox
-pkgver=0.3.0.r0.fc013a7
+pkgver=0.9.0.r42.999d453
 pkgrel=1
-pkgdesc="Stacking Wayland compositor based on Openbox, compatible with its config and themes (not Openbox itself; latest commit)"
+pkgdesc="Stacking Wayland compositor based on Openbox, compatible with its config and themes (not Openbox itself; renamed: use owlbox-git)"
 arch=('x86_64' 'aarch64')
-url="https://github.com/SoleSoul/owbox"
+url="https://github.com/SoleSoul/owlbox"
 license=('GPL-2.0-or-later')
 depends=('wlroots0.20' 'libinput' 'libxkbcommon' 'pixman' 'glib2' 'libxml2'
          'pango' 'cairo' 'librsvg' 'libsfdo' 'xcb-util-wm' 'wayland')
@@ -35,7 +37,8 @@ backup=('etc/xdg/owbox/rc.xml' 'etc/xdg/owbox/menu.xml'
         'etc/xdg/owbox/autostart' 'etc/xdg/owbox/environment')
 provides=('owbox')
 conflicts=('owbox')
-source=("git+$url.git")
+_commit=999d45378616a790e68f11e283a4aa181dec8feb
+source=("$_name::git+$url.git#commit=$_commit")
 sha256sums=('SKIP')
 
 pkgver() {
