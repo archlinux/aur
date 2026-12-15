@@ -1,6 +1,6 @@
 # Maintainer: jaoppb <joaopedroperes06@gmail.com>
 pkgname=cranky
-pkgver=0.16.0
+pkgver=0.16.1
 pkgrel=1
 pkgdesc="A minimalist, performant, and modular bar for Hyprland"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ checkdepends=('ttf-dejavu')
 # the Rust linker cannot read: the link fails on every lua_* symbol.
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('1ac3a5ad8b1b20ceda45a685eb7ec0dd9324377a7a7b1434cac2b5e932eaf03e')
+sha256sums=('a9d13cfcd92beadab82820034dd9b2df3f6765f4776e246fe6f6a3dea1fa55da')
 
 prepare() {
 	cd "${srcdir}/${pkgname}-${pkgver}"
