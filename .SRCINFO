@@ -1,7 +1,7 @@
 pkgbase = river-uiuatile-git
 	pkgdesc = Write your own river layout generator using uiua
-	pkgver = r4.1e26809
-	pkgrel = 2
+	pkgver = r11.0f9df98
+	pkgrel = 1
 	url = https://codeberg.org/ireozar/river-uiuatile
 	arch = x86_64
 	license = MIT

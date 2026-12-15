@@ -1,8 +1,8 @@
-# Maintainer: Ireozar <ireo at ireo dot xyz>
+# Maintainer: Ireozar <ireo at ireo dot dev>
 pkgname="river-uiuatile-git"
 _cmdname="uiuatile"
-pkgver=r4.1e26809
-pkgrel=2
+pkgver=r11.0f9df98
+pkgrel=1
 pkgdesc="Write your own river layout generator using uiua"
 arch=('x86_64')
 url="https://codeberg.org/ireozar/river-uiuatile"
