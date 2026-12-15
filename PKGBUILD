@@ -3,7 +3,7 @@
 
 pkgname=artcraft-launcher-bin
 _pkgname=${pkgname%-bin}
-pkgver=0.20.9
+pkgver=0.21.0
 pkgrel=1
 pkgdesc='Install, update and launch the Craft App Suite (prebuilt binary)'
 arch=(x86_64 aarch64)
@@ -34,8 +34,8 @@ options=(!strip !debug)
 _archive="$_pkgname-$pkgver-linux"
 source_x86_64=("$url/releases/download/v$pkgver/$_archive-x86_64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_archive-aarch64.tar.gz")
-sha256sums_x86_64=('fe688a2b1803bd85bf10574c4985243ddfca9da53e800900e21f3b860e6b232d')
-sha256sums_aarch64=('105d2108c0f3b1e1049e536c0c147bdb0e3f5284c36553989e8873930d49ec3f')
+sha256sums_x86_64=('d9cef6c93b77bafb02ff326ab22d25fb515bf308983ebf2bb3b3c03a4189e774')
+sha256sums_aarch64=('2b4777c87bb41f6c7878fa0783f712c38fa6559bd7ab0bd62278c0c5c8680c6c')
 
 package() {
 	cd "$_archive-$CARCH"
