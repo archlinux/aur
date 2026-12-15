@@ -1,7 +1,7 @@
 # Maintainer: AlphaLynx <alphalynx at alphalynx dot dev>
 
 pkgname=antigravity
-pkgver=2.40.0
+pkgver=2.41.1
 pkgrel=1
 pkgdesc='Google Antigravity 2.0 multi-agent orchestration platform'
 arch=(aarch64 x86_64)
@@ -33,13 +33,13 @@ depends=(alsa-lib
 options=(!strip !debug)
 source=(antigravity.desktop
         antigravity.png)
-_build=5902526466359296
+_build=6030960702128128
 source_x86_64=(Antigravity-$pkgver-x86_64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-hub/$pkgver-$_build/linux-x64/Antigravity.tar.gz)
 source_aarch64=(Antigravity-$pkgver-aarch64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-hub/$pkgver-$_build/linux-arm/Antigravity.tar.gz)
 b2sums=('ec2c74f0e6f2458f2ef1c67b1321c058a3f7c422e364d8871a0a933220ec52ee5736e449cb797b6f135cff1f4adfe6f81e0fdbc76d3ec67c245aea002b8577d8'
         '772849ebf4574dccc7d2fc30751baed10b4a5d4091c524f3d69938192387693501c0c54ea5b43fa2ed382f70ecdff369a4c65ce3d0f778c68712fa0c2b5e84b8')
-b2sums_aarch64=('4cd0d2cd62f0906d2e3a97ed76e63fb795a45d7c9951ffef934089ce2b86c6e52755d6023e738a417e00b55b296e7a29f14550e650de1d9f8e7bf017e0bdaf7f')
-b2sums_x86_64=('c35cedbc6ee4f9586a520578cbccf537b14ec23cd5949822876202569568c9dd580a0b05692aa402bb2d037ca4cbc44cdd10e80d112cb137b13b8fb655811b0b')
+b2sums_aarch64=('d134df1258b484c2460b760b9b2d4e00f8468daad643b5f652511e117ae8a3fb11f23226bb3b26ba7b5563d3ff8911ac6a37fbaa0fa83c084e00053c467e0321')
+b2sums_x86_64=('e1f8f192cb754e89940f474857f6f9f0c101e1f56af1033331bfc853adef7ea3107586c516d2438f30a27c58a0dfc077354c08a436a9abb15861d6b60c51126f')
 
 package() {
     install -d "$pkgdir/opt"
