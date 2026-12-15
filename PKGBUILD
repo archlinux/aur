@@ -23,7 +23,7 @@
 # dependencies — statically linked single-file executable.
 
 pkgname=lumina-code-cef-bin
-pkgver=0.10.2
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="A Tauri + React desktop GUI for OpenCode — CEF (Chromium) rendering variant, bundling its own pinned server binary"
 arch=('x86_64' 'aarch64')
@@ -59,13 +59,13 @@ optdepends=(
 #   x86_64  -> Lumina.Code.CEF_<ver>_amd64.deb
 #   aarch64 -> Lumina.Code.CEF_<ver>_arm64.deb
 #
-# The URL's tag segment is the v0.10.2 placeholder (the release TAG verbatim,
+# The URL's tag segment is the v0.11.0 placeholder (the release TAG verbatim,
 # e.g. "v0.1.2-2"), NOT "v${pkgver}": republished releases carry a suffix in
 # the tag while the assets stay named after the plain app version.
-source_x86_64=("${pkgname}-${pkgver}-amd64.deb::${url}/releases/download/v0.10.2/Lumina.Code.CEF_${pkgver}_amd64.deb")
-source_aarch64=("${pkgname}-${pkgver}-arm64.deb::${url}/releases/download/v0.10.2/Lumina.Code.CEF_${pkgver}_arm64.deb")
-sha256sums_x86_64=('a0a7e39642a5c97e0efe9a407a104611400d1afba12c9501a76486299bac4249')
-sha256sums_aarch64=('c1f9e56b6e65d33e1a0ca3d974925638a26ae36980cfacb086a379f3b3995df1')
+source_x86_64=("${pkgname}-${pkgver}-amd64.deb::${url}/releases/download/v0.11.0/Lumina.Code.CEF_${pkgver}_amd64.deb")
+source_aarch64=("${pkgname}-${pkgver}-arm64.deb::${url}/releases/download/v0.11.0/Lumina.Code.CEF_${pkgver}_arm64.deb")
+sha256sums_x86_64=('112f5640b23b6cdc3b43c038f89ac3790ae95a4fe5d78577a449c913b9176bbb')
+sha256sums_aarch64=('114cb32eb187af7ffc6e033ef7a72607e34ecc9a1238686c30297d3c8d68f3e0')
 
 # No arch-independent sources — empty arrays keep makepkg's parser happy.
 source=()
