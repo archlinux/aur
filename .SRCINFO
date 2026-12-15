@@ -1,7 +1,7 @@
 pkgbase = hp2xx
 	pkgdesc = Convert vector-oriented graphics data from HP-GL plotter language into a variety of popular graphics formats.
 	pkgver = 3.4.4
-	pkgrel = 5
+	pkgrel = 6
 	url = http://www.gnu.org/software/hp2xx/
 	arch = i686
 	arch = x86_64
@@ -12,7 +12,9 @@ pkgbase = hp2xx
 	depends = libx11
 	source = https://ftp.gnu.org/gnu/hp2xx/hp2xx-3.4.4.tar.gz
 	source = libpng.patch
+	source = svg-y-coordinates.patch
 	md5sums = 18808580d24b7caf2c4c7045c093329f
 	md5sums = 22d577c7f10ada9370e06cf095af9ae9
+	md5sums = 93bbcf8c7a15cb691c387c3a38e90d0d
 
 pkgname = hp2xx

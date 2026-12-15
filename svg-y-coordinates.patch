@@ -1,0 +1,95 @@
+Fix vertical placement in SVG exports.
+
+HP-GL Y increases upward, while SVG Y increases downward. The old code
+flipped line coordinates around ymax and then subtracted ymin, shifting
+the drawing whenever ymin was nonzero. Dots were not flipped at all.
+
+Use (ymax - y) times the Y scale for both lines and dots. This maps ymax
+to the top of the SVG viewBox and ymin to the bottom. Other formats keep
+their existing Y origin and scale.
+
+--- a/sources/to_vec.c
++++ b/sources/to_vec.c
+@@ -76,6 +76,7 @@
+ 	PlotCmd cmd;
+ 	HPGL_Pt pt1;
+ 	float xcoord2mm, ycoord2mm;
++	float y_origin = po->ymin;
+ 	FILE *md = NULL;
+ 	PEN_W pensize;
+ 	int pencolor, pen_no, chars_out = 0, max_chars_out = 210;
+@@ -385,7 +386,8 @@
+ 
+ 	if (mode == 8) {
+ 		xcoord2mm *= 2.834646;
+-		ycoord2mm *= 2.834646;
++		ycoord2mm *= -2.834646;
++		y_origin = po->ymax;
+ 	}
+ 
+ 	while ((cmd = PlotCmd_from_tmpfile()) != CMD_EOF)
+@@ -463,8 +465,6 @@
+ 				break;
+ 			if (chars_out)	/* Finish up old polygon */
+ 				fprintf(md, poly_end);
+-			if (mode == 8)
+-				pt1.y = po->ymax - pt1.y;
+ 
+ 			if (mode == 9) {	/* Special handling for tool depth */
+ 				chars_out = fprintf(md, poly_start,
+@@ -480,8 +480,7 @@
+ 
+ 			chars_out = fprintf(md, poly_start,
+ 					    (pt1.x - po->xmin) * xcoord2mm,
+-					    (pt1.y -
+-					     po->ymin) * ycoord2mm);
++					    (pt1.y - y_origin) * ycoord2mm);
+ 
+ 			break;
+ 
+@@ -598,8 +597,6 @@
+ #endif
+ 
+ 			HPGL_Pt_from_tmpfile(&pt1);
+-			if (mode == 8)
+-				pt1.y = po->ymax - pt1.y;
+ 
+ 			if (pensize == 0.)
+ 				break;
+@@ -610,20 +607,18 @@
+ 			{
+ 				fprintf(md, poly_last,
+ 					(pt1.x - po->xmin) * xcoord2mm,
+-					(pt1.y - po->ymin) * ycoord2mm);
++					(pt1.y - y_origin) * ycoord2mm);
+ 				chars_out = fprintf(md, poly_start,
+ 						    (pt1.x -
+ 						     po->xmin) * xcoord2mm,
+-						    (pt1.y -
+-						     po->ymin) *
++						    (pt1.y - y_origin) *
+ 						    ycoord2mm);
+ 			} else
+ 				chars_out += fprintf(md, poly_next,
+ 						     (pt1.x -
+ 						      po->xmin) *
+ 						     xcoord2mm,
+-						     (pt1.y -
+-						      po->ymin) *
++						     (pt1.y - y_origin) *
+ 						     ycoord2mm);
+ 			break;
+ 
+@@ -647,10 +642,10 @@
+ 			if (mode == 5 || mode == 8)
+ 				fprintf(md, draw_dot,
+ 					(pt1.x - po->xmin) * xcoord2mm,
+-					(pt1.y - po->ymin) * ycoord2mm,
++					(pt1.y - y_origin) * ycoord2mm,
+ 					(pt1.x + 1.0 -
+ 					 po->xmin) * xcoord2mm,
+-					(pt1.y - po->ymin) * ycoord2mm);
++					(pt1.y - y_origin) * ycoord2mm);
+ 			else
+ 				fprintf(md, draw_dot,
+ 					(pt1.x - po->xmin) * xcoord2mm,
