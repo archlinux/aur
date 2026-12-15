@@ -1,6 +1,6 @@
 pkgbase = kortix-desktop
 	pkgdesc = Kortix desktop application (official binary)
-	pkgver = 0.18.8
+	pkgver = 0.18.15
 	pkgrel = 1
 	url = https://kortix.com
 	arch = x86_64
@@ -29,13 +29,13 @@ pkgbase = kortix-desktop
 	depends = nss
 	depends = pango
 	optdepends = xdg-utils: desktop integration
-	noextract = Kortix-0.18.8-x86_64.AppImage
+	noextract = Kortix-0.18.15-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source = https://github.com/kortix-ai/suna/releases/download/v0.18.8/Kortix-0.18.8-x86_64.AppImage
+	source = https://github.com/kortix-ai/suna/releases/download/v0.18.15/Kortix-0.18.15-x86_64.AppImage
 	source = kortix-desktop
-	source = LICENSE::https://raw.githubusercontent.com/kortix-ai/suna/v0.18.8/LICENSE
-	sha256sums = 4fa249c47d5b8a96516de002c56e81cdaa3430438af26c47f368dea3690ba4bb
+	source = LICENSE::https://raw.githubusercontent.com/kortix-ai/suna/v0.18.15/LICENSE
+	sha256sums = 88c803851756a7a5d1e03b9fa403f1f993b2a02f37f2104a1a4bc73f163d4785
 	sha256sums = 405657a88ad27df88d5710e3024e68fe663081e063b8f79dc2f0072fcabe78d0
 	sha256sums = 48255018b41fc0e965b1115af7e6779bc218bb8a6747d561da800d5022622aa2
 
