@@ -18,7 +18,7 @@ arch=('any')
 url="https://github.com/logisim-evolution/logisim-evolution"
 license=('GPL3')
 depends=('java-runtime>=16' 'hicolor-icon-theme')
-makedepends=('java-environment>=10')
+makedepends=('java-environment>=10' 'unzip')
 source=("${_name}-${pkgver}.jar::${url}/releases/download/v${pkgver}/logisim-evolution-${pkgver}-all.jar"
     'logisim-evolution.desktop'
     'logisim-evolution.sh'

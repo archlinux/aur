@@ -6,6 +6,7 @@ pkgbase = logisim-evolution-bin
 	arch = any
 	license = GPL3
 	makedepends = java-environment>=10
+	makedepends = unzip
 	depends = java-runtime>=16
 	depends = hicolor-icon-theme
 	provides = logisim-evolution
