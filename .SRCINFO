@@ -1,6 +1,6 @@
 pkgbase = python-conda
 	pkgdesc = OS-agnostic, system-level binary package manager and ecosystem https://conda.io
-	pkgver = 26.10.0
+	pkgver = 26.11.0
 	pkgrel = 1
 	url = https://github.com/conda/conda
 	arch = any
@@ -32,7 +32,7 @@ pkgbase = python-conda
 	conflicts = python-conda-git
 	options = !emptydirs
 	backup = etc/conda/condarc
-	source = https://github.com/conda/conda/releases/download/26.10.0/conda-26.10.0.tar.gz
-	sha256sums = cdadec8b466b3441d16a13ef219cbe9b50a3dec9f7d02f8e63b3d1dacd290800
+	source = https://github.com/conda/conda/releases/download/26.11.0/conda-26.11.0.tar.gz
+	sha256sums = fcca0a764151694d3c79a51fda674b87decb654152b6e0a1b42bde447a245cb6
 
 pkgname = python-conda
