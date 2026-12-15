@@ -1,7 +1,7 @@
 # Maintainer: sssemil <sssemil at github dot com>
 # Contributor: Ergus <spacibba at aol dot com>
 pkgname=kraken-desktop-auto-bin
-pkgver=1.39.0
+pkgver=1.40.0
 pkgrel=1
 pkgdesc="Kraken crypto exchange desktop application"
 arch=('aarch64' 'armv7' 'x86_64')
@@ -16,9 +16,9 @@ source_x86_64=("${pkgname}-${pkgver}-x86_64.zip::https://desktop-downloads.krake
 source_armv7=("${pkgname}-${pkgver}-armv7.zip::https://desktop-downloads.kraken.com/latest/kraken-armv7-unknown-linux-gnueabihf.zip")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.zip::https://desktop-downloads.kraken.com/latest/kraken-aarch64-unknown-linux-gnu.zip")
 sha256sums=('6fc49c5128736ffa958ded6d12f3a1fa819bce5b563e768d479ca01a67517148')
-sha256sums_aarch64=('cf0027dbda106f630f59fa29e2ed182adc3a2fa98e3a99ad8a582103b2fbefbe')
-sha256sums_armv7=('5fae784332fb10ca27ae708dade9e342ee4859e4d74a402b790f4cb4b5e22c5e')
-sha256sums_x86_64=('6985e4f5aae17c421ac0d92bf21c893ed361e9392f1cabc38b41ac622354bc4e')
+sha256sums_aarch64=('acbccdc75cf0b9effb3e4d114399b4be718ac96c3cb80a490b87788ac820328b')
+sha256sums_armv7=('fdf7816fe5444cf1486a1cc73436ea2e3b7c6a08ede438a2166c857be66aa1a2')
+sha256sums_x86_64=('3587f2751d727960483c50a70636653564067df7602af33d1acd5fd76fdd0c75')
 
 
 options=('!debug' '!lto' '!strip')
