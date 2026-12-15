@@ -2,7 +2,7 @@
 # Contributor: Konstantin Shalygin <k0ste@k0ste.ru>
 
 pkgname='libyang'
-pkgver='6.4.13'
+pkgver='6.5.2'
 pkgrel='1'
 pkgdesc='A YANG data modelling language parser and toolkit written (and providing API) in C'
 _uri="github.com/CESNET/${pkgname}"
@@ -15,7 +15,7 @@ checkdepends=('cmocka' 'expect' 'valgrind')
 conflicts=('libyang-git' 'libyang-devel-git')
 source=("${url}/archive/v${pkgver}.tar.gz")
 source=("${pkgname}-${pkgver}.tar.gz::https://codeload.${_uri}/tar.gz/refs/tags/v${pkgver}")
-sha256sums=('bf78a437225027ce9e20d2c449b7853204d7fd450bb00fb01e83339145561a86')
+sha256sums=('b86c52a0ec5cd33769e0519cf90c21effc304ea9eb70263dba8e75c4b7ccd7ec')
 
 prepare() {
   cmake -B "build" -S "${pkgname}-${pkgver}" \
