@@ -1,6 +1,6 @@
 pkgbase = pebrel-bin
 	pkgdesc = GPU-accelerated terminal emulator with SSH and AI CLI integration (Linux Preview)
-	pkgver = 2.6.6
+	pkgver = 2.6.81
 	pkgrel = 1
 	url = https://github.com/Kuddev/pebrel
 	arch = x86_64
@@ -18,13 +18,16 @@ pkgbase = pebrel-bin
 	depends = dbus
 	depends = hicolor-icon-theme
 	depends = xdg-utils
+	depends = gst-plugins-base
+	depends = gst-plugins-good
+	depends = gst-libav
 	optdepends = libsecret: save SSH credentials via secret-tool and a Secret Service provider
 	optdepends = xdg-desktop-portal: Wayland global shortcuts and desktop dialogs
-	provides = pebrel=2.6.6
+	provides = pebrel=2.6.81
 	conflicts = pebrel
-	noextract = Pebrel-v2.6.6-linux-x64-preview.deb
+	noextract = Pebrel-v2.6.81-linux-x64-preview.deb
 	options = !strip
-	source = https://github.com/Kuddev/pebrel/releases/download/v2.6.6/Pebrel-v2.6.6-linux-x64-preview.deb
-	sha256sums = c23e351cb0123efad6f6446ae52d82ca2569c4e028387b07ec5729249e887d01
+	source = https://github.com/Kuddev/pebrel/releases/download/v2.6.81/Pebrel-v2.6.81-linux-x64-preview.deb
+	sha256sums = 8f45c94a52c0fc657c2a0d622b9a260e28248698fee9f20d79726d0a5777dee2
 
 pkgname = pebrel-bin
