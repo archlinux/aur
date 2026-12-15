@@ -31,8 +31,6 @@ optdepends=('7zip: zip/7z/rar/iso and encrypted archives'
 
 options=('!strip')
 
-# source=("README-${pkgver}.md::${_ghurlraw}/README.md"
-# 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tzst::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${pkgrel}-${arch[0]}.pkg.tar.zst")
 sha256sums_x86_64=('5351c2f6353009c8eec0a593c12fe9451906e63144a0ae4a25663cfd7b110cf7')
 
