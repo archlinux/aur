@@ -1,0 +1,5 @@
+[rusys]
+source = "github"
+github = "MrDaveun/Rusys"
+use_latest_release = true
+prefix = "v"

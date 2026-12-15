@@ -1,0 +1,17 @@
+pkgbase = rusys
+	pkgdesc = A Rust TUI tool for monitoring system, hardware, and network information using ratatui and sysinfo
+	pkgver = 0.4.2
+	pkgrel = 1
+	url = https://github.com/MrDaveun/Rusys
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	provides = rusys
+	options = !lto
+	options = !strip
+	source = rusys-0.4.2.tgz::https://github.com/MrDaveun/Rusys/archive/v0.4.2.tar.gz
+	sha256sums = 2b1a8aa1222da60743ae825539260cf47e50e503961ae18b2806972d89ec684a
+
+pkgname = rusys
