@@ -2,7 +2,7 @@
 # Co-Maintainer: NyaKang <CoderKang@hotmail.com>
 
 pkgname=nyaterm-bin
-pkgver=2.1.2
+pkgver=2.1.3
 pkgrel=1
 pkgdesc="Native GPUI terminal workspace with SSH, SFTP, RDP and VNC"
 arch=('x86_64' 'aarch64')
@@ -14,9 +14,9 @@ optdepends=('vulkan-icd-loader: Vulkan loader required by GPUI' 'vulkan-driver: 
 source=("nyaterm-$pkgver-LICENSE::https://raw.githubusercontent.com/nyakang/nyaterm/v$pkgver/LICENSE")
 source_x86_64=("$pkgname-$pkgver-x86_64.deb::$url/releases/download/v$pkgver/NyaTerm_${pkgver}_linux_x64.deb")
 source_aarch64=("$pkgname-$pkgver-aarch64.deb::$url/releases/download/v$pkgver/NyaTerm_${pkgver}_linux_arm64.deb")
-sha256sums=('6f0a4f99d8a9749cc446d5fdd4dcfcb776359ff71a9d6bba4ad18d7baaf7b8df')
-sha256sums_x86_64=('d3230790c7040d3c868c2a3c0819a8b2ca25a498132d51a873f4b8a2f1a5f26c')
-sha256sums_aarch64=('a33ba917718b4ede585245ee25ca2876a69b3be1866ce3f6113a28561dce03d6')
+sha256sums=('2b2c292eb1999d49a2b57dfd026a557525e3447c003618ab890711f9d21304f2')
+sha256sums_x86_64=('664f4be769b660422f7b2892af3a060db7cd65ee67faf9d1d50bafb3563070ab')
+sha256sums_aarch64=('2454b1d9d798ad38e093dff444c407767bd8a07b7a36642cbb5181377d6497ba')
 
 package() {
   local deb="$srcdir/$pkgname-$pkgver-$CARCH.deb"
