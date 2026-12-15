@@ -1,8 +1,8 @@
 # Maintainer: AkusenArcade <akudesyn@gmail.com>
 
 pkgname=genoma
-_tag=v0.1.35
-pkgver=0.1.35
+_tag=v0.1.36
+pkgver=0.1.36
 pkgrel=1
 pkgdesc="A Wayland shell toolkit: a Rust core drawing through Vulkan, interfaces written in Luau and reloaded live"
 arch=('x86_64' 'aarch64')
@@ -29,6 +29,8 @@ optdepends=(
     'ddcutil: external monitors in @genoma/brightness'
     'accountsservice: users and their pictures (@genoma/accounts)'
     'xdg-desktop-portal: appearance settings, file chooser (@genoma/portal)'
+    'gvfs: folders on other machines over SFTP (@genoma/shares)'
+    'gvfs-smb: Windows and NAS shares (@genoma/shares)'
     'wl-screenrec: screen recording (@genoma/kit/record)'
     'wf-recorder: screen recording without wl-screenrec'
 )
@@ -37,7 +39,7 @@ makedepends=('cargo' 'clang')
 # Rust's linker cannot resolve (undefined spa_format_parse_libspa_rs).
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('8b7f3d77813ecaff580a4b4be055c397505b5b5996c60c7e1a1241748f28e80e')
+sha256sums=('1ea982e51fd453c738d86357776f18494d4c22e08ad9fc3ee56a23b465ef4d43')
 
 _srcdir() {
     printf '%s/Genoma-%s' "$srcdir" "${_tag#v}"
