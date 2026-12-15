@@ -1,6 +1,6 @@
 pkgbase = zxc-full-bin
 	pkgdesc = Asymmetric lossless compression library for ultra-fast decode (development: CLI + C library + headers + CMake — prebuilt)
-	pkgver = 1.0.3
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/hellobertrand/zxc
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = zxc-full-bin
 	conflicts = zxc-full
 	options = !debug
 	options = !strip
-	source_x86_64 = zxc-full-bin-1.0.3-x86_64.tar.gz::https://github.com/hellobertrand/zxc/releases/download/v1.0.3/zxc-1.0.3-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 728d16fe7b028ef46afc845f1ab564889dff79495cf71ec20a225c712e1b98f8
-	source_aarch64 = zxc-full-bin-1.0.3-aarch64.tar.gz::https://github.com/hellobertrand/zxc/releases/download/v1.0.3/zxc-1.0.3-linux-arm64.tar.gz
-	sha256sums_aarch64 = 53a4e5441155083186f8a4bd92f4232fcf13993cb13a4519b89dc69916d63f02
+	source_x86_64 = zxc-full-bin-1.1.0-x86_64.tar.gz::https://github.com/hellobertrand/zxc/releases/download/v1.1.0/zxc-1.1.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 02c212995f431e510f62a9d0cf0e2f9f8ec9dc239ef40394e1d61aa335ef77dc
+	source_aarch64 = zxc-full-bin-1.1.0-aarch64.tar.gz::https://github.com/hellobertrand/zxc/releases/download/v1.1.0/zxc-1.1.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = ece04981fae7e0237b3d850f5aa9a972fad35653e839bf2b28ee53b30d73e8cd
 
 pkgname = zxc-full-bin
