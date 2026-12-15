@@ -2,7 +2,7 @@
 
 pkgname=jubbio-bin
 _pkgname=jubbio
-pkgver=4.2.5
+pkgver=4.2.6
 pkgrel=1
 pkgdesc="Desktop client for the Jubbio community chat and voice platform"
 arch=('x86_64')
@@ -51,7 +51,7 @@ options=('!strip' '!debug')
 # local file name does. A deb install cannot replace itself (only the AppImage
 # can), so pacman stays in charge of updates.
 source_x86_64=("${pkgname}-${pkgver}.deb::${_repo}/releases/download/v${pkgver}/Jubbio.deb")
-sha512sums_x86_64=('9f6fa51bc83b70cb46b7c20601ca3cafe27618dde6b4245b89a8ce385f3c1716bb30fa7a3e67ac94ad69e4a5177b44072fad2ad65569f0a12e8fccbb42ab8778')
+sha512sums_x86_64=('3d166954d7a01932e56a5335880094a8fc81562e9216a3a1db9b0e65ec4edd8340374c0e3409a08bc6491729cac03167023a91c3270de1ce2c8ee224930c6774')
 
 package() {
     # makepkg unpacks the outer .deb; the payload compression may change between releases
