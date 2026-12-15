@@ -1,12 +1,13 @@
 pkgbase = python-taurus-pyqtgraph
 	pkgdesc = Taurus extension providing pyqtgraph-based widgets
-	pkgver = 0.9.9
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://gitlab.com/taurus-org/taurus_pyqtgraph
 	arch = any
-	license = CC-BY-3.0
+	license = LGPL-3.0-or-later
 	makedepends = python-build
 	makedepends = python-installer
+	makedepends = python-setuptools
 	depends = python
 	depends = python-pyqtgraph
 	depends = python-taurus
@@ -15,7 +16,8 @@ pkgbase = python-taurus-pyqtgraph
 	depends = python-lxml
 	depends = python-ply
 	optdepends = python-pyhdbpp: Plotting data from the HDB++ archiver
-	source = taurus_pyqtgraph-0.9.9.tar.gz::https://gitlab.com/taurus-org/taurus_pyqtgraph/-/archive/0.9.9/taurus_pyqtgraph-0.9.9.tar.gz
-	sha256sums = 2fd48787e80e11f725ef9a2f8669445741b2a6f4a6c8da68ca7dcb8b730749bd
+	optdepends = python-h5py: HDF5 export of trends
+	source = taurus_pyqtgraph-0.10.0.tar.gz::https://gitlab.com/taurus-org/taurus_pyqtgraph/-/archive/0.10.0/taurus_pyqtgraph-0.10.0.tar.gz
+	sha256sums = 42cdfb1aa304935af813904e340086cbe07af0e0492b978f5acd032e912ceba4
 
 pkgname = python-taurus-pyqtgraph
