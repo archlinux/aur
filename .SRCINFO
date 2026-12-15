@@ -1,0 +1,22 @@
+pkgbase = claude-ctl-bin
+	pkgdesc = Desktop GUI for editing native Claude Code configuration files (prebuilt)
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/crowforkotlin/claude-ctl
+	arch = x86_64
+	license = custom
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	depends = libsoup3
+	depends = dbus
+	depends = glibc
+	depends = gcc-libs
+	provides = claude-ctl
+	conflicts = claude-ctl
+	noextract = claude-ctl_0.1.1_amd64.deb
+	options = !strip
+	options = !debug
+	source = https://github.com/crowforkotlin/claude-ctl/releases/download/v0.1.1/claude-ctl_0.1.1_amd64.deb
+	sha256sums = 3680c3212ca290640311054f465fe81798a37cccb91619ae2f7255df33b50b5d
+
+pkgname = claude-ctl-bin
