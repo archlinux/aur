@@ -2,7 +2,7 @@
 # Contributor: Alexandre Bouvier <contact@amb.tf>
 
 pkgname=xemu
-pkgver=0.8.139
+pkgver=0.8.140
 pkgrel=1
 pkgdesc="Original Xbox emulator (fork of XQEMU)"
 arch=(x86_64)
@@ -46,7 +46,7 @@ install=$pkgname.install
 source=(
 	"$pkgname::git+https://github.com/xemu-project/xemu.git#tag=v$pkgver"
 )
-b2sums=('b2f8fd1b06f82826628c877c857716b2d63b09a3cf13662f7d628edbe0753fb6913f1e0e15d57aa49961c498cfc4b0532f0bbab7738e763e9da84b4eaf3432f7')
+b2sums=('b0a3f35a732be5539c02274795c118f03577a5711bda88923099cad45003555e88bfdd869f4c18c99118c1a4796390fbce294c00156ee44ca1890bf6d6e9b961')
 
 prepare() {
 	cd $pkgname
