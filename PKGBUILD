@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Modern CLI scripts made easy."
 
-pkgver=0.12.1
+pkgver=0.13.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,8 +30,8 @@ _gitfolder="git"
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('044b9fa55cb773bd5d6a3a4634efdd9f2f4aef8d66bef72dac2913ad3b551684')
-sha256sums_aarch64=('55d271aba82bf536e39ca5cbf1d5b8b507b51db418f796e6bdb4e6e6550b0d72')
+sha256sums_x86_64=('2166d7d2a38c68abbab86802f09bc12c09e9f096b9e05600e3597cac39866633')
+sha256sums_aarch64=('00e99227a2a6be6483eddcdeaefc4f113efac179f4b295dcbd80437967879313')
 
 
 prepare() {
