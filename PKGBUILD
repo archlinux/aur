@@ -26,7 +26,7 @@
 # executable, and the app resolves it through its private resource dir.
 
 pkgname=lumina-code-bin
-pkgver=0.10.2
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="A Tauri + React desktop GUI for OpenCode, bundling its own pinned server binary"
 arch=('x86_64' 'aarch64')
@@ -61,14 +61,14 @@ optdepends=(
 #   x86_64  -> Lumina.Code_<ver>_amd64.deb
 #   aarch64 -> Lumina.Code_<ver>_arm64.deb
 #
-# The URL's tag segment is the v0.10.2 placeholder (the release TAG verbatim,
+# The URL's tag segment is the v0.11.0 placeholder (the release TAG verbatim,
 # e.g. "v0.1.2-2"), NOT "v${pkgver}": republished releases carry a suffix in
 # the tag while the assets stay named after the plain app version — building
 # the URL from pkgver 404s (the v0.1.2-2 AUR incident).
-source_x86_64=("${pkgname}-${pkgver}-amd64.deb::${url}/releases/download/v0.10.2/Lumina.Code_${pkgver}_amd64.deb")
-source_aarch64=("${pkgname}-${pkgver}-arm64.deb::${url}/releases/download/v0.10.2/Lumina.Code_${pkgver}_arm64.deb")
-sha256sums_x86_64=('f666cb2b2cf09d396d48dadc37a28656afcda6fa768ed9a678a4aa7b64833822')
-sha256sums_aarch64=('d9385cdaab786e84a7ef2a35a7e0855400c23b486fb860ac1222e087c0ccdff8')
+source_x86_64=("${pkgname}-${pkgver}-amd64.deb::${url}/releases/download/v0.11.0/Lumina.Code_${pkgver}_amd64.deb")
+source_aarch64=("${pkgname}-${pkgver}-arm64.deb::${url}/releases/download/v0.11.0/Lumina.Code_${pkgver}_arm64.deb")
+sha256sums_x86_64=('bf672422e78b80ab31d7b1c62c77a7091b2ded24af95e37fb3d750f8a8ffc3f3')
+sha256sums_aarch64=('c0a5be7e5b2551a84bbe9dbc7a15d2c255566a42d4cfe44774e8a139507416f7')
 
 # No arch-independent sources — empty arrays keep makepkg's parser happy.
 source=()
