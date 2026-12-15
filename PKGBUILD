@@ -2,8 +2,8 @@
 
 pkgname=lem-webview-nightly
 pkgver=nightly.latest.r0.g96b8faa57
-pkgrel=7
-pkgdesc="Common Lisp editor/IDE with Webview GUI frontend (nightly build)"
+pkgrel=8
+pkgdesc="Common Lisp editor/IDE with WebKit GUI frontend (nightly build)"
 arch=('x86_64')
 url="https://github.com/lem-project/lem"
 license=('MIT')
