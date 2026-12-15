@@ -4,7 +4,7 @@
 pkgname=gendex
 pkgver=1.0.1
 pkgrel=1
-pkgdesc="gendex generates directory index for you. It spits out static HTML files, is a single executable, is *fast* (as in sub-second fast), has tons of options, is FLOSS and and queer forever."
+pkgdesc="Generates directory indexes as static HTML files. Is fast (as in sub second), has tons of options, is FLOSS and and queer forever."
 arch=("any")
 url="https://git.staropensource.de/StarOpenSource/gendex.git"
 license=("AGPL-3.0-or-later")
