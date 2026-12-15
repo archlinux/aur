@@ -3,7 +3,7 @@
 _pkgname=wechat-devtools
 pkgname="${_pkgname}"-appimage
 pkgver=2.02.2612010
-pkgrel=3
+pkgrel=4
 pkgdesc="The development tools for wechat projects"
 arch=(x86_64)
 url="https://github.com/msojocs/wechat-web-devtools-linux"
@@ -17,10 +17,11 @@ depends=(
     "mesa"
     "nss"
 )
-provides=(
-    "wechat-devtools-bin"
+conflicts=(
     "wechat-devtools"
+    "wechat-devtools-bin"
 )
+makedepends=("imagemagick")
 options=(!strip)
 _appimage="${pkgname}-${pkgver}.AppImage"
 source_x86_64=(
@@ -54,6 +55,18 @@ package() {
 
     install -Dm644 "${srcdir}/wechat-devtools.desktop" \
         "${pkgdir}/usr/share/applications/wechat-devtools.desktop"
+
+    # Icons in multiple sizes plus pixmaps fallback, so every desktop
+    # environment's menu can resolve the themed icon name
     install -Dm644 "${srcdir}/squashfs-root/wechat-devtools.png" \
         "${pkgdir}/usr/share/icons/hicolor/512x512/apps/wechat-devtools.png"
+    install -Dm644 "${srcdir}/squashfs-root/wechat-devtools.png" \
+        "${pkgdir}/usr/share/pixmaps/wechat-devtools.png"
+    for _size in 256 128 64 48; do
+        magick "${srcdir}/squashfs-root/wechat-devtools.png" \
+            -resize "${_size}x${_size}" \
+            "${srcdir}/wechat-devtools-${_size}.png"
+        install -Dm644 "${srcdir}/wechat-devtools-${_size}.png" \
+            "${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps/wechat-devtools.png"
+    done
 }
