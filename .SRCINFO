@@ -1,8 +1,8 @@
 pkgbase = remya-bar
 	pkgdesc = A Material Design 3 Expressive desktop bar for Hyprland on Linux
-	pkgver = 0.4.1
+	pkgver = 0.5.0
 	pkgrel = 1
-	url = https://github.com/remyhuang03/remya-bar
+	url = https://github.com/remya-apps/remya-bar
 	arch = x86_64
 	license = LicenseRef-PolyForm-Noncommercial-1.0.0
 	makedepends = clang
@@ -10,28 +10,35 @@ pkgbase = remya-bar
 	makedepends = fvm
 	makedepends = ninja
 	makedepends = python
-	makedepends = rust
-	depends = remya-core>=0.4.0
+	makedepends = rustup
+	depends = remya-core>=0.5.0
 	depends = gtk3
 	depends = gtk-layer-shell>=0.6
 	depends = libcanberra
+	depends = grim>=1.5
+	depends = xdg-utils
 	depends = sqlite
 	depends = wayland
 	depends = libxkbcommon
 	depends = fontconfig
 	depends = glibc
 	depends = gcc-libs
+	optdepends = hyprland: workspace and window management
+	optdepends = wl-clipboard: copy and paste files in the Shelf
+	optdepends = codexbar-cli: AI quota rings
 	optdepends = nvidia-utils: NVIDIA GPU metrics
 	optdepends = inter-font: default display font
 	optdepends = ttf-jetbrains-mono: default monospace font
 	optdepends = noto-fonts-emoji: default emoji font
 	optdepends = noto-fonts-cjk: default CJK fonts
+	optdepends = remya-screen-capture: screenshot, recording, color, QR code and text tiles
+	optdepends = remya-launcher: clipboard and characters
 	conflicts = remya-bar-bin
 	conflicts = remya-bar-git
 	options = !strip
-	source = remya-bar-0.4.1.tar.gz::https://github.com/remyhuang03/remya-bar/archive/refs/tags/v0.4.1.tar.gz
-	source = remya-core-0.4.0.tar.gz::https://github.com/remyhuang03/remya-core/archive/refs/tags/v0.4.0.tar.gz
-	sha256sums = 93fcce5ecf3cfc73250c8d625df1081bd6c6624d40f9c9b1889bd5986a1ef065
-	sha256sums = a7420a00484fb2ebf520b9e09d6c4cd009866b2946213116ce3a182ca132f827
+	source = remya-bar-0.5.0.tar.gz::https://github.com/remya-apps/remya-bar/archive/refs/tags/v0.5.0.tar.gz
+	source = remya-core-0.5.0.tar.gz::https://github.com/remya-apps/remya-core/archive/refs/tags/v0.5.0.tar.gz
+	sha256sums = e5a1f3b464bc5c67901b90a11b7e1939166acec5b208e4f8f8f074e0c824daf6
+	sha256sums = 861222435c20b9e54209be003bc8a9dc9702c15d9c76b241e56c0264273c2cd4
 
 pkgname = remya-bar

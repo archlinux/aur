@@ -2,17 +2,19 @@
 pkgname=remya-bar
 pkgdesc="A Material Design 3 Expressive desktop bar for Hyprland on Linux"
 _app_id=remya_bar
-_upstream_ver=0.4.1
-pkgver=0.4.1
+_upstream_ver=0.5.0
+pkgver=0.5.0
 pkgrel=1
 arch=('x86_64')
-url="https://github.com/remyhuang03/remya-bar"
+url="https://github.com/remya-apps/remya-bar"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
 depends=(
-  'remya-core>=0.4.0'
+  'remya-core>=0.5.0'
   'gtk3'
   'gtk-layer-shell>=0.6'
   'libcanberra'
+  'grim>=1.5'
+  'xdg-utils'
   'sqlite'
   'wayland'
   'libxkbcommon'
@@ -21,11 +23,16 @@ depends=(
   'gcc-libs'
 )
 optdepends=(
+  'hyprland: workspace and window management'
+  'wl-clipboard: copy and paste files in the Shelf'
+  'codexbar-cli: AI quota rings'
   'nvidia-utils: NVIDIA GPU metrics'
   'inter-font: default display font'
   'ttf-jetbrains-mono: default monospace font'
   'noto-fonts-emoji: default emoji font'
   'noto-fonts-cjk: default CJK fonts'
+  'remya-screen-capture: screenshot, recording, color, QR code and text tiles'
+  'remya-launcher: clipboard and characters'
 )
 options=('!strip')
 
@@ -72,22 +79,22 @@ EOF
     "${pkgdir}/usr/share/licenses/${pkgname}/virtual-keyboard-unstable-v1.xml"
 }
 
-_core_ver=0.4.0
+_core_ver=0.5.0
 makedepends=(
   'clang'
   'cmake'
   'fvm'
   'ninja'
   'python'
-  'rust'
+  'rustup'
 )
 conflicts=('remya-bar-bin' 'remya-bar-git')
 source=(
   "remya-bar-${_upstream_ver}.tar.gz::${url}/archive/refs/tags/v${_upstream_ver}.tar.gz"
-  "remya-core-${_core_ver}.tar.gz::https://github.com/remyhuang03/remya-core/archive/refs/tags/v${_core_ver}.tar.gz"
+  "remya-core-${_core_ver}.tar.gz::https://github.com/remya-apps/remya-core/archive/refs/tags/v${_core_ver}.tar.gz"
 )
-sha256sums=('93fcce5ecf3cfc73250c8d625df1081bd6c6624d40f9c9b1889bd5986a1ef065'
-            'a7420a00484fb2ebf520b9e09d6c4cd009866b2946213116ce3a182ca132f827')
+sha256sums=('e5a1f3b464bc5c67901b90a11b7e1939166acec5b208e4f8f8f074e0c824daf6'
+            '861222435c20b9e54209be003bc8a9dc9702c15d9c76b241e56c0264273c2cd4')
 _srcdir="remya-bar"
 
 prepare() {
