@@ -1,0 +1,50 @@
+diff --git a/kernel-open/compat_probes.mk b/kernel-open/compat_probes.mk
+index 7bfcd63..0cef0cd 100644
+--- a/kernel-open/compat_probes.mk
++++ b/kernel-open/compat_probes.mk
+@@ -91,6 +91,17 @@ endif
+ ifeq ($(shell test -f $(srctree)/include/drm/drm_fbdev_generic.h && echo y),y)
+ ccflags-y += -DNV_RS_HAVE_DRM_FBDEV_GENERIC_H
+ endif
++ifeq ($(shell test -f $(srctree)/include/drm/clients/drm_fbdev_helper.h && echo y),y)
++ccflags-y += -DNV_RS_HAVE_DRM_CLIENTS_DRM_FBDEV_HELPER_H
++endif
++NV_RS_DRM_PLANE_H := $(srctree)/include/drm/drm_plane.h
++ifeq ($(shell grep -A4 '\*atomic_create_state' $(NV_RS_DRM_PLANE_H) 2>/dev/null | grep -q 'drm_plane_state' && echo y),y)
++ccflags-y += -DNV_RS_HAVE_DRM_PLANE_ATOMIC_CREATE_STATE
++endif
++NV_RS_DRM_CRTC_H := $(srctree)/include/drm/drm_crtc.h
++ifeq ($(shell grep -A4 '\*atomic_create_state' $(NV_RS_DRM_CRTC_H) 2>/dev/null | grep -q 'drm_crtc_state' && echo y),y)
++ccflags-y += -DNV_RS_HAVE_DRM_CRTC_ATOMIC_CREATE_STATE
++endif
+ NV_RS_DRM_MODE_CFG_H := $(srctree)/include/drm/drm_mode_config.h
+ ifeq ($(shell grep -A4 '\*fb_create' $(NV_RS_DRM_MODE_CFG_H) 2>/dev/null | grep -q 'drm_format_info' && echo y),y)
+ ccflags-y += -DNV_RS_HAVE_DRM_FB_CREATE_FORMAT_INFO
+diff --git a/kernel-open/nvidia-drm/nvidia_rs_drm.c b/kernel-open/nvidia-drm/nvidia_rs_drm.c
+index dd3a816..67b687b 100644
+--- a/kernel-open/nvidia-drm/nvidia_rs_drm.c
++++ b/kernel-open/nvidia-drm/nvidia_rs_drm.c
+@@ -2823,7 +2823,11 @@ static const struct drm_plane_funcs nv_rs_plane_funcs = {
+ 	.update_plane           = drm_atomic_helper_update_plane,
+ 	.disable_plane          = drm_atomic_helper_disable_plane,
+ 	.destroy                = drm_plane_cleanup,
++#if defined(NV_RS_HAVE_DRM_PLANE_ATOMIC_CREATE_STATE)
++	.atomic_create_state    = drm_atomic_helper_plane_create_state,
++#else
+ 	.reset                  = drm_atomic_helper_plane_reset,
++#endif
+ 	.atomic_duplicate_state = drm_atomic_helper_plane_duplicate_state,
+ 	.atomic_destroy_state   = drm_atomic_helper_plane_destroy_state,
+ 	.format_mod_supported   = nv_rs_plane_format_mod_supported,
+@@ -3093,7 +3097,11 @@ static const struct drm_crtc_funcs nv_rs_crtc_funcs = {
+ 	.set_config             = drm_atomic_helper_set_config,
+ 	.page_flip              = drm_atomic_helper_page_flip,
+ 	.destroy                = drm_crtc_cleanup,
++#if defined(NV_RS_HAVE_DRM_CRTC_ATOMIC_CREATE_STATE)
++	.atomic_create_state    = drm_atomic_helper_crtc_create_state,
++#else
+ 	.reset                  = drm_atomic_helper_crtc_reset,
++#endif
+ 	.atomic_duplicate_state = drm_atomic_helper_crtc_duplicate_state,
+ 	.atomic_destroy_state   = drm_atomic_helper_crtc_destroy_state,
+ 	.enable_vblank          = nv_rs_crtc_enable_vblank,

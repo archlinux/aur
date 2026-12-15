@@ -1,0 +1,5 @@
+[nvdriver]
+source = "github"
+github = "nvdriver/nvdriver"
+prefix = "v"
+use_latest_release = true

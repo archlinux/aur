@@ -1,0 +1,36 @@
+pkgbase = nvdriver
+	pkgdesc = A clean-room, open-source #![no_std] Rust Linux kernel driver for NVIDIA GPUs.
+	pkgver = 0.3.2
+	pkgrel = 1
+	url = https://github.com/nvdriver/nvdriver
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = rustup
+	makedepends = git
+	depends = python
+	options = !strip
+	source = git+https://github.com/nvdriver/nvdriver.git#commit=2294243bd3286f6bfb159664b7e7d287d7d67202
+	source = https://download.nvidia.com/XFree86/Linux-x86_64/580.178.04/NVIDIA-Linux-x86_64-580.178.04.run
+	source = 0001-add-uvm-and-modeset-bridge.diff
+	source = 0002-no-check-or-build-rust.diff
+	source = 0003-fix-build-on-7.4.diff
+	sha256sums = 2c965a0e3bf35a48b017ea4c2723887da2a2308fa947082befcae14f362b4a3d
+	sha256sums = 5975a86ee45bffcb626f51ae33d1169b108186a2ea47ad651e72f13fa4b6d6f9
+	sha256sums = 635bb641b16f28f0d6808a25db6215c81ff76548e92c2ff8c686276451156970
+	sha256sums = 0c3326ebbd44e34a38f2adf411a4cd6d20bad46252335ce79ec246b8894cc8db
+	sha256sums = d3db3addc29913a99133be07bfc75ef438288cc12613c14a48bbac3fc85d4e8f
+
+pkgname = nvdriver-dkms
+	pkgdesc = A clean-room, open-source #![no_std] Rust Linux kernel driver for NVIDIA GPUs. - DKMS source
+	depends = python
+	depends = dkms
+	optdepends = nvdriver-utils: Firmware and compatibility layer.
+
+pkgname = nvdriver-utils
+	pkgdesc = A clean-room, open-source #![no_std] Rust Linux kernel driver for NVIDIA GPUs. - Utilities
+	arch = any
+	depends = python
+	depends = sh
+	optdepends = volta-forever: CUDA 13 compatibility for Volta / V100
+	optdepends = python-yaml: Integration with nvidia-container-toolkit
