@@ -1,0 +1,35 @@
+pkgbase = pawbar-bin
+	pkgdesc = Status bar made of kitty windows (prebuilt)
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/nekorg/pawbar
+	arch = x86_64
+	arch = aarch64
+	license = BSD-3-Clause
+	depends = kitty>=0.42.2
+	depends = glibc
+	depends = libgcc
+	optdepends = shader-slang: shader effects
+	optdepends = ddcutil: brightness of external monitors over DDC/CI
+	optdepends = upower: battery module
+	optdepends = power-profiles-daemon: powerprofiles module
+	optdepends = networkmanager: wifi module
+	optdepends = bluez: bluetooth module
+	optdepends = pipewire-pulse: volume module (or pulseaudio)
+	optdepends = xdg-desktop-portal: idleinhibitor module
+	optdepends = libnotify: startup warnings as notifications
+	provides = pawbar=0.1.1
+	conflicts = pawbar
+	options = !strip
+	options = !debug
+	validpgpkeys = E67627614BDDA9C01076F211F558B2A2512E1295
+	source_x86_64 = https://github.com/nekorg/pawbar/releases/download/v0.1.1/pawbar-v0.1.1-linux-x86_64.tar.gz
+	source_x86_64 = https://github.com/nekorg/pawbar/releases/download/v0.1.1/pawbar-v0.1.1-linux-x86_64.tar.gz.asc
+	sha256sums_x86_64 = 01b939a67caefa94ed8f5be05c377704b11bbe6f6e0c85fe7f8bcfeca3a7c8d4
+	sha256sums_x86_64 = SKIP
+	source_aarch64 = https://github.com/nekorg/pawbar/releases/download/v0.1.1/pawbar-v0.1.1-linux-aarch64.tar.gz
+	source_aarch64 = https://github.com/nekorg/pawbar/releases/download/v0.1.1/pawbar-v0.1.1-linux-aarch64.tar.gz.asc
+	sha256sums_aarch64 = 28ba343d5dcd66b1c101a63691f3fbccf373c7fc84dbf60494a45e0b75b5ea30
+	sha256sums_aarch64 = SKIP
+
+pkgname = pawbar-bin
