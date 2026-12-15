@@ -1,6 +1,6 @@
 pkgbase = lunacy-bin
 	pkgdesc = Free design software that keeps your flow with AI tools and built-in graphics
-	pkgver = 14.1
+	pkgver = 16.0
 	pkgrel = 1
 	url = https://icons8.com/lunacy
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = lunacy-bin
 	options = !debug
 	source = lunacy-mimetype.xml
 	sha256sums = 0c6ff2c10a75e19f3051c22b6002a78033a7508ad4bb5d234e85cdad22b0f4d0
-	source_x86_64 = lunacy_x86_64_14.1.deb::https://lcdn.icons8.com/setup/Lunacy_14.1.deb
-	sha256sums_x86_64 = ae23a5bdddd9c5d0b0e697b9bf44748ea54ca4e14e8957eac66821f18aa73ddd
+	source_x86_64 = lunacy_x86_64_16.0.deb::https://lcdn.icons8.com/setup/Lunacy_16.0.deb
+	sha256sums_x86_64 = b742f6af86f48b383d15128bd49bee9c23ca4d77f31443378bcf844940a9e7e3
 
 pkgname = lunacy-bin
