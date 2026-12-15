@@ -1,8 +1,8 @@
 # Maintainer: Denis Gordenin <support@yutovo.ru>
 pkgname=yutovo
 pkgver=2.0.1
-pkgrel=1
-pkgdesc="Arbitrary precision graphical WYSIWYG calculator inside a text editor"
+pkgrel=2
+pkgdesc="Arbitrary precision visual math notebook"
 arch=(x86_64)
 url="https://yutovo.com"
 license=(GPL-3.0-only)
