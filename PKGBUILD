@@ -2,7 +2,7 @@
 
 pkgname=dolphin-memory-engine
 _appid="io.github.aldelaro5.${pkgname}"
-pkgver=2026.12.10
+pkgver=2026.12.15
 pkgrel=1
 pkgdesc="Dolphin emulator memory searcher"
 arch=(x86_64)
@@ -14,7 +14,7 @@ optdepends=()
 install="${pkgname}.install"
 source=("git+https://github.com/aldelaro5/dolphin-memory-engine.git#tag=${pkgver}"
         "0001-desktop-exec.patch")
-sha256sums=('ffbaf11da27e6bf64e1da94d3221da6d161f584a8d623753abbb4eab72818a95'
+sha256sums=('dd981a79c83d697ea4220d1181e10299f92ab8f39a2219dd390b2e788ffffd0e'
             'd68b448974a3404a3c82758092feb5de5c05ec2d5b1bbff14440cd0d228834eb')
 
 prepare() {
