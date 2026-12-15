@@ -1,7 +1,7 @@
 # Maintainer: Snoopey <thomas at wrightconsulting dot uk>
 pkgname=omnigent-cli
-pkgver=0.25.0
-pkgrel=2
+pkgver=0.26.0
+pkgrel=1
 pkgdesc='Omnigent CLI, server, and agent host with isolated Python dependencies'
 arch=('x86_64')
 url='https://github.com/omnigent-ai/omnigent'
@@ -14,9 +14,9 @@ optdepends=('openai-codex: native Codex agent'
             'systemd: manage the host service')
 options=('!strip' '!debug')
 # BEGIN GENERATED SOURCES
-source=(omnigent-0.25.0.tar.gz::https://files.pythonhosted.org/packages/e9/f6/553942077393e40208037992e67dcf9a68908eab6d88e0317984edc08226/omnigent-0.25.0.tar.gz
-        omnigent_client-0.25.0.tar.gz::https://files.pythonhosted.org/packages/db/a5/b9b70f4c546c811966358011981c0532d8d0fb1203a5d26a82fca55f5dc8/omnigent_client-0.25.0.tar.gz
-        omnigent_ui_sdk-0.25.0.tar.gz::https://files.pythonhosted.org/packages/c8/1c/0f76d65868852fe60e42ceb1e1b083d221fe1dbb001e32c2758fa3762a99/omnigent_ui_sdk-0.25.0.tar.gz
+source=(omnigent-0.26.0.tar.gz::https://files.pythonhosted.org/packages/e1/d3/900a64ee21309ad5e614133b11d63d8319c3eea8ae55e031e6738857b52a/omnigent-0.26.0.tar.gz
+        omnigent_client-0.26.0.tar.gz::https://files.pythonhosted.org/packages/45/e0/e4d80402e1fcbab034b9c195a3cd371c7bb942ef01515f5de9504c781722/omnigent_client-0.26.0.tar.gz
+        omnigent_ui_sdk-0.26.0.tar.gz::https://files.pythonhosted.org/packages/2f/dc/def75f7006e9c42c78d84f28630d2fd93cc5ca0e6733e864ebe5f9a2c183/omnigent_ui_sdk-0.26.0.tar.gz
         alembic-1.20.1-py3-none-any.whl::https://files.pythonhosted.org/packages/11/3c/8740f5b4e1bd57333e4f84265b9b6363da4f7cf70f5622dd1e2fde7a0bd5/alembic-1.20.1-py3-none-any.whl
         annotated_doc-0.0.7-py3-none-any.whl::https://files.pythonhosted.org/packages/5e/b1/9530d6bee606979d54501adcc767d958a38929827f11a524b0d93429d2ad/annotated_doc-0.0.7-py3-none-any.whl
         annotated_types-0.8.0-py3-none-any.whl::https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl
@@ -37,7 +37,7 @@ source=(omnigent-0.25.0.tar.gz::https://files.pythonhosted.org/packages/e9/f6/55
         filelock-4.3.3-py3-none-any.whl::https://files.pythonhosted.org/packages/89/27/26e0ff3ad56081f0b33527ca308ff7ca75bbb6783013f63ba4f1f6cfa894/filelock-4.3.3-py3-none-any.whl
         frizbee-0.13.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl::https://files.pythonhosted.org/packages/45/e1/5d2345348ecdb8b8eddfa0ddac79370e349b6c5ecb658e58938dc01e9113/frizbee-0.13.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
         ftfy-6.3.1-py3-none-any.whl::https://files.pythonhosted.org/packages/ab/6e/81d47999aebc1b155f81eca4477a616a70f238a2549848c38983f3c22a82/ftfy-6.3.1-py3-none-any.whl
-        google_re2-1.1.20251105-1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl::https://files.pythonhosted.org/packages/03/be/a8def96aa4a80b233e105767d22e3de961dcde5a04f0a05cb4f3ddb4df78/google_re2-1.1.20251105-1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+        google_re2-1.1.20261208-1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl::https://files.pythonhosted.org/packages/ec/73/1b76d28914b911f55a576f0c73d4662f1278a31e63d1884e361a7d9f03b9/google_re2-1.1.20261208-1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
         griffelib-2.4.1-py3-none-any.whl::https://files.pythonhosted.org/packages/de/02/1156d5f5307f573b901b14373848b84e69ca6cab09169b8cc97d16a181f9/griffelib-2.4.1-py3-none-any.whl
         h11-0.16.0-py3-none-any.whl::https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl
         httpcore-1.0.9-py3-none-any.whl::https://files.pythonhosted.org/packages/7e/f5/f66802a942d491edb555dd61e3a9961140fd64c90bce1eafd741609d334d/httpcore-1.0.9-py3-none-any.whl
@@ -114,9 +114,9 @@ source=(omnigent-0.25.0.tar.gz::https://files.pythonhosted.org/packages/e9/f6/55
         omnigent
         smoke-test.py
         LicenseRef-bundled-dependencies)
-sha256sums=(adb5e0bf8d1e862f35898ee252bd22fae9dcfabf082e4bbd94c55fe7dbc14d2c
-            8ddfde7cc9f5d1a4d5ba60402ac8ceb84014e945460b34af8017da4383ac3d92
-            784f2f573000576c954948bf594789f41bbd569fbe6858623b0be744835e4309
+sha256sums=(422c1c81c91c009af215a4b76822a94615d286599b9be86a314d1b4e1e543ae4
+            393f67e61d3ad9334cf28a24d1baadc686593529cff1b67939dd18883b06fd6e
+            2fb2f69bd01b70f4be00dc104755eb68b09ae7f72bc5448bb7ec4daa6caa5ee4
             9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598
             6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6
             f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0
@@ -137,7 +137,7 @@ sha256sums=(adb5e0bf8d1e862f35898ee252bd22fae9dcfabf082e4bbd94c55fe7dbc14d2c
             a03c1dac54ffe24bd0e8478b37aa19d8f89186a9ccc90e2acac88ad809deb3b3
             133e329efa57912434c4de0f935158ea69b6c02a2157d5d772b3f8bb45cead76
             7c70eb532015cd2f9adb53f101fb6c7945988d023a085d127d1573dc49dd0083
-            a7bfaa2cf55daf0c5c650e68526bb20b61e37d7f3ae53f6893013acc1c91c116
+            5d39f5ff0361d36d4143cb3a6d4068f34197719090f664d236fe4c414ceadab4
             76bc562f936ad1ce198d2cf6d0731bd5c92a7d934b69ef828ef22ee0ffdb62ce
             63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86
             2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55
@@ -210,7 +210,7 @@ sha256sums=(adb5e0bf8d1e862f35898ee252bd22fae9dcfabf082e4bbd94c55fe7dbc14d2c
             7a6ceec4ea84469f15cf15807a747e9efe57e369c384fa86e022b3bea679b79b
             a09cc4fdc5551e8bd28a560f74f294ec484b42c2d26de9dd14c9ae5782ab207c
             aac80bec8b6fe35e8480f1c335be8910fa210a0e6f735a139be205dadcacb544
-            869d3ef5b5edbbdd1c8f3888d7528cc1e9afc1a49c9b0952894d4fcf759ce546
+            7f555954a7331b7b1ef8da4b49754fecf1f37bb14f9992b2c5aea0e471547378
             a0bd60054eae7ce2f8fedb9c295d8137f269fedbf08220a54dde1a0d09f0e9a4
             edd22b3947e18e681e397590651edf2551024be4d53bea5fa55efc428a2acb07
             e9e49acfc1599bb114332a40479d99275e3668b34bd66a6ae2143ba93ec76315)
@@ -234,7 +234,7 @@ noextract=(alembic-1.20.1-py3-none-any.whl
            filelock-4.3.3-py3-none-any.whl
            frizbee-0.13.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
            ftfy-6.3.1-py3-none-any.whl
-           google_re2-1.1.20251105-1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+           google_re2-1.1.20261208-1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
            griffelib-2.4.1-py3-none-any.whl
            h11-0.16.0-py3-none-any.whl
            httpcore-1.0.9-py3-none-any.whl
