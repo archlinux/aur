@@ -1,6 +1,6 @@
 pkgbase = divvy-git
 	pkgdesc = Path of Exile 2 price-check overlay (development version)
-	pkgver = 0.2.0.r0.g5122931
+	pkgver = 0.3.0.r0.gda47997
 	pkgrel = 1
 	url = https://github.com/BorrowedMirror/divvy
 	arch = x86_64

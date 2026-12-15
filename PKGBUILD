@@ -5,7 +5,7 @@
 
 pkgname=divvy-git
 _pkgname=divvy
-pkgver=0.2.0.r0.g5122931
+pkgver=0.3.0.r0.gda47997
 pkgrel=1
 pkgdesc='Path of Exile 2 price-check overlay (development version)'
 arch=('x86_64' 'aarch64')
@@ -30,6 +30,8 @@ build() {
   cd "$_pkgname"
   pnpm --dir web install --frozen-lockfile --store-dir "$srcdir/pnpm-store"
   pnpm --dir web build
+  # Divvy's Vulkan layer, which the binary embeds and installs: Wayland-native hotkeys need it.
+  bash layer/build.sh
 
   export CGO_CPPFLAGS="$CPPFLAGS"
   export CGO_CFLAGS="$CFLAGS"
