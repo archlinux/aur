@@ -1,10 +1,10 @@
 # Maintainer:  Rubin Simons <me@rubin55.org>
 
-_sdk=10.0
+_sdk=11.0
 _name="FsAutoComplete"
 pkgname="${_name,,}"
 pkgver=0.88.1
-pkgrel=1
+pkgrel=2
 pkgdesc="F# language server using Language Server Protocol (LSP)"
 arch=('any')
 url="https://ionide.io/Tools/fsac.html"
@@ -30,6 +30,13 @@ _dotnet_env() {
     export PATH="${DOTNET_CLI_HOME}/.dotnet/tools:${PATH}"
 }
 
+prepare() {
+    cd "${_name}-${pkgver}"
+    # Build with the packaged SDK. Paket pins dependencies to net10.0,
+    # so keep that target and roll forward to the packaged runtime.
+    sed -i "s/10\.0\.100/${_sdk}.100/" global.json
+}
+
 build() {
     cd "${_name}-${pkgver}"
     _dotnet_env
@@ -37,7 +44,8 @@ build() {
     dotnet tool restore
     dotnet publish src/${_name}/${_name}.fsproj \
         --configuration Release \
-        --framework "net${_sdk}" \
+        --framework net10.0 \
+        -p:RollForward=Major \
         --output "${srcdir}/publish"
 }
 
@@ -47,7 +55,8 @@ check() {
 
     dotnet test test/${_name}.Tests.Lsp/${_name}.Tests.Lsp.fsproj \
         --configuration Release \
-        --framework "net${_sdk}" \
+        --framework net10.0 \
+        --filter 'FullyQualifiedName!~test host uses target runtime' \
         --logger "console;verbosity=normal"
 }
 
