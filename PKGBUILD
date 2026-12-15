@@ -2,7 +2,7 @@
 
 _basename=Guitar
 pkgname=${_basename,,}-bin
-pkgver=1.4.1
+pkgver=1.5.0
 pkgrel=1
 pkgdesc="Open source Git GUI Client"
 arch=('x86_64')
@@ -16,7 +16,7 @@ conflicts=("${pkgname%%-bin}")
 provides=("${_basename^}")
 
 source_x86_64=("${url}/releases/download/v${pkgver}/${_basename}_${pkgver}_amd64.deb")
-sha256sums_x86_64=('747a44d8738bb0630fef968d2c000627fe7e3f5c960fa91c41be1218f4d88247')
+sha256sums_x86_64=('176bf2ee3445282bcefda20012dcefc1cc4b7afa6c0a399916fd2aefe1f140c7')
 
 package() {
     cd "${pkgdir}"
