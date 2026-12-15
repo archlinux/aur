@@ -3,7 +3,7 @@
 
 _pkgname=pipewalker
 pkgname=${_pkgname}-git
-pkgver=1.1
+pkgver=1.2
 pkgrel=1
 pkgdesc='Puzzle game'
 arch=('x86_64')
