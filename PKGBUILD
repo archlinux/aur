@@ -1,5 +1,5 @@
 pkgname=openbangla-keyboard-fcitx-git
-pkgver=2.0.0.develop
+pkgver=2.0.0.r143.g8589e03
 pkgrel=1
 pkgdesc="OpenBangla Keyboard with Fcitx5 support (Develop Branch)"
 arch=('x86_64')
@@ -13,6 +13,15 @@ conflicts=('openbangla-keyboard')
 # Force clone into 'openbangla' folder
 source=('openbangla::git+https://github.com/OpenBangla/OpenBangla-keyboard.git#branch=develop')
 sha256sums=('SKIP')
+
+pkgver() {
+    cd "$srcdir/openbangla"
+    (
+        set -o pipefail
+        git describe --long --tags --abbrev=7 2>/dev/null | sed 's/\([^-]*-g\)/r\1/;s/-/./g' ||
+            printf "r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+    )
+}
 
 prepare() {
     cd openbangla

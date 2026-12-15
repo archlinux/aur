@@ -1,6 +1,6 @@
 pkgbase = openbangla-keyboard-fcitx-git
 	pkgdesc = OpenBangla Keyboard with Fcitx5 support (Develop Branch)
-	pkgver = 2.0.0.develop
+	pkgver = 2.0.0.r143.g8589e03
 	pkgrel = 1
 	url = https://github.com/OpenBangla/OpenBangla-keyboard
 	arch = x86_64
@@ -9,8 +9,10 @@ pkgbase = openbangla-keyboard-fcitx-git
 	makedepends = rust
 	makedepends = git
 	makedepends = cargo
+	makedepends = qt5-svg
 	depends = fcitx5
 	depends = qt5-base
+	depends = qt5-svg
 	provides = openbangla-keyboard
 	conflicts = openbangla-keyboard
 	source = openbangla::git+https://github.com/OpenBangla/OpenBangla-keyboard.git#branch=develop
