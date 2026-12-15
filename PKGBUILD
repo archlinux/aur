@@ -1,7 +1,7 @@
 # Maintainer: Chien Wong <m@xv97.com>
 
 pkgname=kurocat
-pkgver=1.7.3
+pkgver=1.8.2
 pkgrel=1
 pkgdesc='Free open-source native desktop cat pet & OBS overlay'
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ conflicts=('kurocat-bin')
 provides=('kurocat')
 source=("KuroCat-cpp-${pkgver}.tar.gz::https://github.com/chanke17/KuroCat/archive/refs/tags/v${pkgver}.tar.gz"
         'disable-updates.patch')
-sha256sums=('901c7901b707dddbbec0426308e372ff5f0cdee013ef45f775b0437d17a54453'
+sha256sums=('340c77a6b1b9a0640f6353d0f4a72a1e5b5bb15684a2251803e52296210b8c04'
             '96662c952a98d3e3ca1dc47c69c199196c0bac9798fd1509d565032250cd2521')
 
 prepare() {
