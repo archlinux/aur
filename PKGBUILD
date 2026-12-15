@@ -2,18 +2,19 @@
 pkgname=remya-launcher
 pkgdesc="Application launcher and clipboard history for Hyprland"
 _app_id=remya_launcher
-_upstream_ver=0.2.0
-pkgver=0.2.0
+_upstream_ver=0.3.0
+pkgver=0.3.0
 pkgrel=1
 arch=('x86_64')
-url="https://github.com/remyhuang03/remya-launcher"
+url="https://github.com/remya-apps/remya-launcher"
 license=('LicenseRef-PolyForm-Noncommercial-1.0.0')
 depends=(
-  'remya-core>=0.4.0'
+  'remya-core>=0.5.0'
   'gtk3'
   'gtk-layer-shell>=0.6'
   'fontconfig'
   'ripgrep'
+  'xdg-utils'
   'wl-clipboard'
   'wayland'
   'libxkbcommon'
@@ -21,6 +22,12 @@ depends=(
   'gcc-libs'
 )
 optdepends=(
+  'flatpak: install Flatpak applications'
+  'sudo: install official repository packages with pacman'
+  'paru: search and install AUR packages with paru'
+  'yay: search and install AUR packages with yay'
+  'hyprland: paste into the active window and open results on the current workspace'
+  'git: filter file searches by Git changes'
   'inter-font: default display font'
   'ttf-jetbrains-mono: default monospace font'
   'noto-fonts-emoji: default emoji font'
@@ -90,22 +97,22 @@ EOF
     "${pkgdir}/usr/share/licenses/${pkgname}/rust-dependencies.txt"
 }
 
-_core_ver=0.4.0
+_core_ver=0.5.0
 makedepends=(
   'clang'
   'cmake'
   'fvm'
   'ninja'
   'python'
-  'rust'
+  'rustup'
 )
 conflicts=('remya-launcher-bin' 'remya-launcher-git')
 source=(
   "remya-launcher-${_upstream_ver}.tar.gz::${url}/archive/refs/tags/v${_upstream_ver}.tar.gz"
-  "remya-core-${_core_ver}.tar.gz::https://github.com/remyhuang03/remya-core/archive/refs/tags/v${_core_ver}.tar.gz"
+  "remya-core-${_core_ver}.tar.gz::https://github.com/remya-apps/remya-core/archive/refs/tags/v${_core_ver}.tar.gz"
 )
-sha256sums=('e3f42278d49c39f6bf596bc593dddf690d7d65b80648e6b1626d1da972931057'
-            'a7420a00484fb2ebf520b9e09d6c4cd009866b2946213116ce3a182ca132f827')
+sha256sums=('ed8b21757c0aca8f5b8f6fb3ffda208d9e7915200c145731f270e976aecc9147'
+            '861222435c20b9e54209be003bc8a9dc9702c15d9c76b241e56c0264273c2cd4')
 _srcdir="remya-launcher"
 
 prepare() {
