@@ -1,0 +1,14 @@
+post_install() {
+    echo ":: ArchShield PRO instalado."
+    echo "   1) Ative o daemon root: sudo systemctl enable --now archshield.service"
+    echo "   2) Abra a interface gráfica: archshield-panel (ou pelo menu: ArchShield PRO)"
+}
+
+post_upgrade() {
+    if systemctl is-enabled --quiet archshield.service 2>/dev/null; then
+        echo ":: Reiniciando archshield.service para carregar os novos binários..."
+        systemctl try-restart archshield.service 2>/dev/null || true
+    else
+        post_install
+    fi
+}

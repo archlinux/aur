@@ -1,8 +1,9 @@
 pkgbase = archshield-pro
 	pkgdesc = Sovereign Linux Cyber Deception, Ring 0 Kernel Sentry & Intrusion Prevention System
 	pkgver = 2.1.0
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/ViniciusPHDU20/ArchShield
+	install = archshield-pro.install
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = cargo
@@ -13,6 +14,7 @@ pkgbase = archshield-pro
 	depends = python
 	depends = python-pyqt6
 	depends = python-pyqt6-webengine
+	depends = qt6-wayland
 	source = git+https://github.com/ViniciusPHDU20/ArchShield.git#branch=main
 	sha256sums = SKIP
 
