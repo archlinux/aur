@@ -3,7 +3,7 @@
 _pkgname='archlinux'
 _variant='basic'
 pkgname="libvirt-image-${_pkgname}-basic-bin"
-pkgver=20261201.633489
+pkgver=20261215.640028
 pkgrel=1
 pkgdesc='Official Arch Linux basic QCOW2 template for libvirt without cloud-init'
 arch=('x86_64')
@@ -24,7 +24,7 @@ source=(
 )
 noextract=("${_upstream_image}")
 sha256sums=(
-	'2313138f1fc50afbdce29f9ed800a3671e11397b48733b96212ffb197b620b05'
+	'88c9f42aeb42f14f851371cd64e49764fa470970c2397eb3ad89372a33308ae4'
 	'SKIP'
 	'1227563c5cc845d4a1fd0dbd0aced043040edb36168ad3278e6341e638647e29'
 )
