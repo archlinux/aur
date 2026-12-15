@@ -1,6 +1,6 @@
 pkgbase = manggo
 	pkgdesc = Desktop translation and screenshot OCR assistant
-	pkgver = 1.4.0
+	pkgver = 1.4.1
 	pkgrel = 1
 	url = https://manggo.pylogmon.cn/
 	arch = x86_64
@@ -9,10 +9,15 @@ pkgbase = manggo
 	license = CC-BY-SA-3.0
 	license = CC-BY-4.0
 	depends = glibc
+	depends = gst-plugins-base
+	depends = gst-plugins-good
 	depends = gtk4>=4.14
 	depends = hicolor-icon-theme
 	optdepends = alsa-lib: ALSA audio capture and playback
 	optdepends = espeak-ng: system text-to-speech
+	optdepends = gst-libav: FFmpeg codecs for media playback
+	optdepends = gst-plugins-bad: additional GStreamer codecs and formats
+	optdepends = gst-plugins-ugly: additional GStreamer playback plugins
 	optdepends = gtk4-layer-shell: Wayland overlay window support
 	optdepends = libpipewire: Wayland screen capture
 	optdepends = libpulse: PulseAudio audio capture and playback
@@ -21,9 +26,9 @@ pkgbase = manggo
 	optdepends = xdg-utils: open external links and files
 	options = !strip
 	options = !debug
-	source_x86_64 = https://gitcode.com/Pylogmon/Manggo/releases/download/1.4.0/manggo_1.4.0_amd64.deb
-	sha256sums_x86_64 = ef59bedefe4f8f61a13c642cc6dec15404bc8996cb2dc5efe7b513194cac5e7a
-	source_aarch64 = https://gitcode.com/Pylogmon/Manggo/releases/download/1.4.0/manggo_1.4.0_arm64.deb
-	sha256sums_aarch64 = a8b40cc42fada81c025aaee8a4f5851801065d70c58f11d99d6643d745248b68
+	source_x86_64 = https://gitcode.com/Pylogmon/Manggo/releases/download/1.4.1/manggo_1.4.1_amd64.deb
+	sha256sums_x86_64 = b2bba88978bea080f78c537b67f29415375c28dba1540cc2bd6117ba0cac4534
+	source_aarch64 = https://gitcode.com/Pylogmon/Manggo/releases/download/1.4.1/manggo_1.4.1_arm64.deb
+	sha256sums_aarch64 = 4ee7a4cfd667141089a101e8ab590816de9d5407549f874fba7cc4f1710035f0
 
 pkgname = manggo
