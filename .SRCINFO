@@ -1,6 +1,6 @@
 pkgbase = preflight
 	pkgdesc = A modern slicer built for precision and performance.
-	pkgver = 1.4.1
+	pkgver = 1.5.0
 	pkgrel = 1
 	url = https://github.com/oozebot/preFlight
 	arch = x86_64
@@ -46,8 +46,8 @@ pkgbase = preflight
 	depends = hicolor-icon-theme
 	depends = python
 	options = !makeflags
-	source = preflight-1.4.1.tar.gz::https://github.com/oozebot/preFlight/archive/refs/tags/v1.4.1.tar.gz
-	sha256sums = 7de2b4ed1769255363a11e354df1867c27fefb821ecff1286d167eeb8942f95d
+	source = preflight-1.5.0.tar.gz::https://github.com/oozebot/preFlight/archive/refs/tags/v1.5.0.tar.gz
+	sha256sums = f23a2d317543461a3739eb673dc0bc5b1d24787e9b4161c18cb8e415f16f706b
 
 pkgname = preflight
 	optdepends = slicer-udev: 3D printer connection rules

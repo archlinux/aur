@@ -1,7 +1,7 @@
 # Maintainer: Daniel Liland <celsiuss@await.sh>
 
 pkgname=preflight
-pkgver=1.4.1
+pkgver=1.5.0
 pkgrel=1
 pkgdesc="A modern slicer built for precision and performance. "
 arch=('x86_64')
@@ -15,7 +15,7 @@ makedepends=('cmake' 'glu' 'ninja' 'git' 'boost' 'catch2'
   'cereal' 'cgal' 'eigen' 'nlohmann-json' 'glad' 'pybind11')
 options=('!makeflags')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/oozebot/preFlight/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('7de2b4ed1769255363a11e354df1867c27fefb821ecff1286d167eeb8942f95d')
+sha256sums=('f23a2d317543461a3739eb673dc0bc5b1d24787e9b4161c18cb8e415f16f706b')
 
 _dir="preFlight-$pkgver"
 
