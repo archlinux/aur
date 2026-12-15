@@ -1,6 +1,6 @@
 pkgbase = nmem-cli
 	pkgdesc = CLI and TUI for Nowledge Mem - AI memory management
-	pkgver = 0.10.137
+	pkgver = 0.10.138
 	pkgrel = 1
 	url = https://mem.nowledge.co/docs/cli
 	arch = x86_64
@@ -8,13 +8,13 @@ pkgbase = nmem-cli
 	license = MIT
 	depends = gcc-libs
 	depends = glibc
-	noextract = nmem_cli-0.10.137-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
-	noextract = nmem_cli-0.10.137-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl
+	noextract = nmem_cli-0.10.138-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+	noextract = nmem_cli-0.10.138-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl
 	options = !debug
 	options = !strip
-	source_x86_64 = nmem_cli-0.10.137-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl::https://files.pythonhosted.org/packages/py3/n/nmem-cli/nmem_cli-0.10.137-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
-	sha256sums_x86_64 = b3a3b5b68c5319efe0dbf6928636c43ba355dc22c60237d237db76dc68752591
-	source_aarch64 = nmem_cli-0.10.137-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl::https://files.pythonhosted.org/packages/py3/n/nmem-cli/nmem_cli-0.10.137-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl
-	sha256sums_aarch64 = 6757a5611de5c3fad250b37ff817c325d91ba558ff94772f01f75c22a25c00a1
+	source_x86_64 = nmem_cli-0.10.138-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl::https://files.pythonhosted.org/packages/py3/n/nmem-cli/nmem_cli-0.10.138-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+	sha256sums_x86_64 = c7c24775c2d338e3bae2e9473952d41ecd9a818ce425aaec3b235853cbb652e2
+	source_aarch64 = nmem_cli-0.10.138-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl::https://files.pythonhosted.org/packages/py3/n/nmem-cli/nmem_cli-0.10.138-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl
+	sha256sums_aarch64 = 39cba0521fe642d57d528cd69d6705249f243aaca1b2d181db5abc4e8ec6c658
 
 pkgname = nmem-cli
