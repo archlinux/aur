@@ -16,14 +16,14 @@ source=("${_pkgname}-${pkgver}::git+https://github.com/tdlib/td.git#commit=13dc0
 sha256sums=('9862b647996e1935fb9c9adeed98ff9f684d236d5e390d1b46d770282ec705b6')
 
 build() {
-  cd "${srcdir}/${_pkgname}-${pkgver}" || exit
-  mkdir -p build
-  cd build || exit
-  cmake -DCMAKE_INSTALL_PREFIX="/usr" -DCMAKE_BUILD_TYPE=Release ..
-  cmake --build .
+	cd "${srcdir}/${_pkgname}-${pkgver}" || exit
+	mkdir -p build
+	cd build || exit
+	cmake -DCMAKE_INSTALL_PREFIX="/usr" -DCMAKE_BUILD_TYPE=Release ..
+	cmake --build .
 }
 
 package() {
-  cd "${srcdir}/${_pkgname}-${pkgver}/build" || exit
-  DESTDIR="$pkgdir" cmake --build . --target install
+	cd "${srcdir}/${_pkgname}-${pkgver}/build" || exit
+	DESTDIR="$pkgdir" cmake --build . --target install
 }
