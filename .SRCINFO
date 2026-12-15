@@ -1,6 +1,6 @@
 pkgbase = cogpit
 	pkgdesc = Control center for Claude Code, OpenAI Codex, and GitHub Copilot CLI sessions
-	pkgver = 3.13.3
+	pkgver = 3.13.4
 	pkgrel = 1
 	url = https://github.com/gentritbiba/cogpit
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = cogpit
 	depends = alsa-lib
 	options = !strip
 	options = !debug
-	source = cogpit-3.13.3.pacman::https://github.com/gentritbiba/cogpit/releases/download/v3.13.3/cogpit-3.13.3.pacman
-	sha256sums = d88289e0c849ebc74b28c6378f57b4812b38f80fea06cfcace16c80003743bcd
+	source = cogpit-3.13.4.pacman::https://github.com/gentritbiba/cogpit/releases/download/v3.13.4/cogpit-3.13.4.pacman
+	sha256sums = daf06356ff416f342e8930c61b9979c6b2e5f1baae5abf5eb232fc94a88b99ac
 
 pkgname = cogpit
