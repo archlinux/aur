@@ -1,6 +1,6 @@
 pkgbase = z-code
 	pkgdesc = AI coding agent desktop app by Z.ai
-	pkgver = 4.2.0_11320
+	pkgver = 4.2.1_11467
 	pkgrel = 1
 	url = https://zcode.z.ai/
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = z-code
 	depends = xdg-utils
 	depends = util-linux-libs
 	optdepends = libappindicator-gtk3: System tray support
-	provides = zcode=4.2.0_11320
+	provides = zcode=4.2.1_11467
 	conflicts = zcode
 	conflicts = zcode-bin
 	conflicts = z-code-bin
@@ -27,9 +27,9 @@ pkgbase = z-code
 	source = z-code.desktop
 	b2sums = eac2332eb52f8a6b079120c6d7b30124409f96eafc12d192074e9c8b26ddcb0b3e09876236ccf48894c1bf057c9c6376e090eae8bbdfa9ac361ddc42e3f17aee
 	b2sums = 0b3a5b925482fc438cdca38ec75e5dcdbbfdf034383a867cfbb0583c2cb5e2d6f535906c5d51fa71c7c2f0440f4fc781b89ae8bc8acfa747faa131cd98cceb7b
-	source_x86_64 = https://cdn-zcode.z.ai/zcode/electron/releases/4.2.0/linux-x64/ZCode-4.2.0-linux-x64.deb
-	b2sums_x86_64 = 779142bf71df77ae26afdab37821579f2f69f17d63059f22730b30122681d6eace00691db653e10184c27deac5aa2a01a95302e5e576e55c90e187c0126ad92f
-	source_aarch64 = https://cdn-zcode.z.ai/zcode/electron/releases/4.2.0/linux-arm64/ZCode-4.2.0-linux-arm64.deb
-	b2sums_aarch64 = d1844d18df661f07138bd75969f098992ae878380739db45c8fd406faa715af29bb3ad50edb99d863fafdc17b1c395ed66cd4e8ab1201e016a0434c3b9006007
+	source_x86_64 = https://cdn-zcode.z.ai/zcode/electron/releases/4.2.1/linux-x64/ZCode-4.2.1-linux-x64.deb
+	b2sums_x86_64 = b4a5b66b68744df99db879605b0674d0bad5f010cb26c4e64c5c9abb68529eeb23853e14104e10b564bf8684aab9e1c5068624c0422c4ac3c74514cde274d650
+	source_aarch64 = https://cdn-zcode.z.ai/zcode/electron/releases/4.2.1/linux-arm64/ZCode-4.2.1-linux-arm64.deb
+	b2sums_aarch64 = 9f76895d41b3ff4c11f9002868fead745cb1c5bd89706af3aa179dd53b9a8346044001259feb2bfff399627b40b97464bff88ff7ad3558e95b596bfb3904c65e
 
 pkgname = z-code
