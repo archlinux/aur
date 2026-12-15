@@ -35,7 +35,7 @@
 #
 pkgname=dsh-desktop-git
 pkgver=0.15.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Cross-platform desktop shell for DeepSeek Harness: local Agent runtime, model providers, mobile phone pairing, editable PPTX generation (Linux build without the bundled Office runtime)'
 arch=('x86_64')
 url='https://github.com/dataelement/dsh-desktop'
@@ -89,12 +89,10 @@ conflicts=('dsh-desktop')
 options=('!strip')
 
 # 中国大陆加速：_geo_is_cn 用 https://api.ip.sb/geoip 的 country_code 判断地区，
-# 命中 CN 时自动把 npm registry 与 Electron 预编译包切到 npmmirror（结果缓存
-# 24 小时，接口失败按非 CN 处理）。开关：
-#   DSH_NO_MIRROR=1         强制官方源
+# 命中 CN 时自动把 npm registry 与 Electron 预编译包切到 npmmirror，并让 git 源码
+# 克隆走第三方 gh-proxy.org；结果缓存 24 小时，接口失败按非 CN 处理。开关：
+#   DSH_NO_MIRROR=1         关闭自动镜像切换
 #   DSH_FORCE_CN=1          跳过检测，按 CN 处理
-#   DSH_GIT_PROXY=<url>     git 拉源码走代理（如 http://127.0.0.1:10808）
-#   DSH_GITHUB_MIRROR=<url> git 层 GitHub 镜像前缀（默认不启用）
 #
 # ── 区域自适应镜像（见文件头说明）─────────────────────────────────────────────
 _geo_cache="${XDG_CACHE_HOME:-$HOME/.cache}/dsh-desktop-git-geo.v2"
@@ -119,6 +117,13 @@ _geo_is_cn() {
 if _geo_is_cn; then
   export ELECTRON_MIRROR="${ELECTRON_MIRROR:-https://npmmirror.com/mirrors/electron/}"
   export npm_config_registry="${npm_config_registry:-https://registry.npmmirror.com}"
+
+  # GitHub 源码克隆走第三方 gh-proxy.org；不改 source=/SRCINFO，由 git 环境配置重写 URL
+  _geo_mirror='https://gh-proxy.org/https://github.com/'
+  _geo_git_n=${GIT_CONFIG_COUNT:-0}
+  export "GIT_CONFIG_KEY_${_geo_git_n}=url.${_geo_mirror}.insteadOf"
+  export "GIT_CONFIG_VALUE_${_geo_git_n}=https://github.com/"
+  export GIT_CONFIG_COUNT=$((_geo_git_n + 1))
 fi
 
 source=("$pkgname::git+https://github.com/dataelement/dsh-desktop.git"
