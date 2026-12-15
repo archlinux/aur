@@ -1,6 +1,8 @@
 post_install() {
   echo ">> minitone installed."
   echo ">> Optional: install yt-dlp for YouTube support."
+  echo ">> Optional: install chromium (or google-chrome) for Apple Music."
+  echo ">> Apple Music first run: minitone --apple-login"
   echo ">> Config: ~/.config/minitone/config.json"
   echo ">> Run: minitone"
 }
