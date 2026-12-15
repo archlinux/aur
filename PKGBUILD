@@ -2,7 +2,7 @@
 
 _rockname=resilient.sile
 pkgname=("sile-${_rockname%.sile}")
-pkgver=4.2.0
+pkgver=4.3.0
 _rockrel=1
 pkgrel=1
 pkgdesc='Advanced book classes and packages for the SILE typesetting system'
@@ -27,7 +27,7 @@ makedepends=(lua51
              luarocks)
 _archive="$_rockname-$pkgver"
 source=("$url/archive/v$pkgver/$_archive.tar.gz")
-sha256sums=('aa121946e8d83b5db41c7c652b886cba1fa5522026e090c160123e99453e69f2')
+sha256sums=('d9f729802f6504077d25ffa04efb744856520895fcd57320454f2f0bdee2c443')
 
 package() {
 	cd "$_archive"

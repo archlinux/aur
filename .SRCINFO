@@ -1,6 +1,6 @@
 pkgbase = sile-resilient
 	pkgdesc = Advanced book classes and packages for the SILE typesetting system
-	pkgver = 4.2.0
+	pkgver = 4.3.0
 	pkgrel = 1
 	url = https://github.com/Omikhleia/resilient.sile
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = sile-resilient
 	replaces = sile-fancytoc
 	replaces = sile-printoptions
 	replaces = sile-markdown
-	source = https://github.com/Omikhleia/resilient.sile/archive/v4.2.0/resilient.sile-4.2.0.tar.gz
-	sha256sums = aa121946e8d83b5db41c7c652b886cba1fa5522026e090c160123e99453e69f2
+	source = https://github.com/Omikhleia/resilient.sile/archive/v4.3.0/resilient.sile-4.3.0.tar.gz
+	sha256sums = d9f729802f6504077d25ffa04efb744856520895fcd57320454f2f0bdee2c443
 
 pkgname = sile-resilient
