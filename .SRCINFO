@@ -1,6 +1,6 @@
 pkgbase = deepin-screen-recorder-rust
 	pkgdesc = Rust and GTK 4 reimplementation of Deepin Screen Recorder with screenshot annotation and audio mixing
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/hocking-lee/screen-recorder-rust
 	arch = x86_64
@@ -33,7 +33,7 @@ pkgbase = deepin-screen-recorder-rust
 	conflicts = deepin-screenshot
 	options = !debug
 	options = !lto
-	source = deepin-screen-recorder-rust-0.1.0::git+https://github.com/hocking-lee/screen-recorder-rust.git#commit=df19ed352f403242b3a82ba81d5c31dd3c149259
-	sha256sums = a53bb3594ef1c9c9445adbb79dfe0d0bcd34b84da183c3c53deb3bec33a13c06
+	source = deepin-screen-recorder-rust-0.1.1::git+https://github.com/hocking-lee/screen-recorder-rust.git#commit=92816eeab126cd43e875d1c7f1705a630601a8df
+	sha256sums = c04ef5ef7e12da0337990a90fabfdb5bb6eb18c21f025c872f6dc211e311d700
 
 pkgname = deepin-screen-recorder-rust

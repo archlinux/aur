@@ -1,7 +1,7 @@
 # Maintainer: Hocking Lee <hockinglee@gmail.com>
 
 pkgname=deepin-screen-recorder-rust
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Rust and GTK 4 reimplementation of Deepin Screen Recorder with screenshot annotation and audio mixing'
 arch=('x86_64')
@@ -26,9 +26,9 @@ optdepends=(
 provides=('deepin-screen-recorder' 'deepin-screenshot')
 conflicts=('deepin-screen-recorder' 'deepin-screenshot')
 options=('!debug' '!lto')
-_commit=df19ed352f403242b3a82ba81d5c31dd3c149259
+_commit=92816eeab126cd43e875d1c7f1705a630601a8df
 source=("$pkgname-$pkgver::git+$url.git#commit=$_commit")
-sha256sums=('a53bb3594ef1c9c9445adbb79dfe0d0bcd34b84da183c3c53deb3bec33a13c06')
+sha256sums=('c04ef5ef7e12da0337990a90fabfdb5bb6eb18c21f025c872f6dc211e311d700')
 
 prepare() {
   cd "$pkgname-$pkgver"
