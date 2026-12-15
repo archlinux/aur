@@ -18,7 +18,7 @@ pkgver=0.1.3
 pkgrel=2
 pkgdesc='Agent IDE for the OpenKodo subscription (official prebuilt build)'
 arch=('x86_64')
-url='https://openkodo.dev/'
+url='https://openkodo.ai/'
 license=('MIT')
 # 打包的 Electron 运行时自带全套依赖库，这里列的是主程序实际加载的系统库
 depends=(
