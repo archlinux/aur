@@ -1,18 +1,18 @@
 # Maintainer: Chocobo1 <chocobo1 AT archlinux DOT net>
 
 pkgname=static-web-server
-pkgver=2.44.3
+pkgver=2.44.4
 pkgrel=1
 pkgdesc="A cross-platform, high-performance and asynchronous web server for static files-serving"
 arch=('i686' 'x86_64')
 url="https://static-web-server.net/"
 license=('Apache-2.0' 'MIT')
-depends=('glibc' 'libgcc' 'zlib')
+depends=('glibc' 'libgcc')
 makedepends=('cargo')
 backup=('etc/default/static-web-server')
 options=('!lto')
 source=("$pkgname-$pkgver-src.tar.gz::https://github.com/static-web-server/static-web-server/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('15b5dafb56e8d5ae01c6bd679d47e037637dad3cd70f0470c0d42282f782c79d')
+sha256sums=('69b3532a808a6c06b0c0c83a17f0b810cc6a74c1da8d1ab3c3012399ccc424c6')
 
 
 prepare() {
