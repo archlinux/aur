@@ -1,9 +1,6 @@
-# Maintainer: atvknox <atvknox at gmail dot com>
-# Contributor: BIGBEASTISHANK <ishank at bigbeastishank dot com>
-
 pkgname=bixsync-bin
 pkgver=2.32.0
-pkgrel=1
+pkgrel=2
 pkgdesc='A lightweight, peer-to-peer LAN folder synchronization tool written in Rust'
 arch=('x86_64')
 options=('!debug')
@@ -12,7 +9,7 @@ license=('GPL-3.0-only')
 depends=('glibc' 'gcc-libs')
 install=bixsync-bin.install
 source=(
-  "bixsync-linux-x86_64::https://github.com/BIGBEASTISHANK/BixSync/releases/download/v${pkgver}/bixsync-linux-x86_64"
+  "bixsync-linux-x86_64-v${pkgver}::https://github.com/BIGBEASTISHANK/BixSync/releases/download/v${pkgver}/bixsync-linux-x86_64"
   "bixsync.png::https://bixsync.vercel.app/BixSync.png"
   "bixsync.service::https://github.com/BIGBEASTISHANK/BixSync/releases/download/v${pkgver}/bixsync.service"
   "COPYING::https://raw.githubusercontent.com/BIGBEASTISHANK/BixSync/master/COPYING"
@@ -24,7 +21,7 @@ sha256sums=('37b4388eb916cc33f6827e7a2c915946c5b8ed6c8e0878369e72556088f63611'
             '8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b')
 
 package() {
-  install -Dm755 "${srcdir}/bixsync-linux-x86_64" \
+  install -Dm755 "${srcdir}/bixsync-linux-x86_64-v${pkgver}" \
     "${pkgdir}/opt/bixsync/bixsync-linux-x86_64"
 
   install -d "${pkgdir}/usr/bin"
