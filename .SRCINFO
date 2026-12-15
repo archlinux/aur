@@ -1,0 +1,12 @@
+pkgbase = vsmc2
+	pkgdesc = Vintage Story Model Creator 2 (VSMC2) for Linux
+	pkgver = 0.6
+	pkgrel = 1
+	url = https://github.com/anegostudios/vsmc2/releases/download/
+	arch = x86_64
+	license = custom
+	options = !debug
+	source = https://github.com/anegostudios/vsmc2/releases/download/v0.6.0-alpha/VSMC2.Linux.0.6.1.tar.xz
+	sha256sums = cb4f2ef1e626a4402108ae54a7f1b3993c806c5e6c4e12688ebd087332aa0894
+
+pkgname = vsmc2
