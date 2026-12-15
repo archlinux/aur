@@ -4,7 +4,7 @@
 pkgname=piliplus-git
 _srcname=PiliPlus
 _pkgname=piliplus
-pkgver=2.2.1.r0.g217fb54
+pkgver=2.2.1.r26.g7929ad2
 pkgrel=1
 pkgdesc="A third-party Bilibili client developed in Flutter"
 url="https://github.com/bggRGjQaUbCoE/${_srcname}"
@@ -38,7 +38,7 @@ prepare() {
 	                null_safety_for_selectable_region selectable_region
 	                editable_text text_field scroll_position scrollable
 	                scrollable_gesture draggable_scrollable_sheet scaffold
-	                text text_painter sliver refresh_indicator double_tap_gesture
+	                text text_painter sliver hero double_tap_gesture
 					media_query)
 
 	printf "正在应用 Flutter 引擎补丁...\n"

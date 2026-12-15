@@ -1,6 +1,6 @@
 pkgbase = piliplus-git
 	pkgdesc = A third-party Bilibili client developed in Flutter
-	pkgver = 2.2.1.r0.g217fb54
+	pkgver = 2.2.1.r26.g7929ad2
 	pkgrel = 1
 	url = https://github.com/bggRGjQaUbCoE/PiliPlus
 	arch = x86_64
