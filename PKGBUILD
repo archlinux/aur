@@ -2,7 +2,7 @@
 _pkgname=drift
 pkgname=drift-diff
 # renovate: datasource=github-releases depName=aymanbagabas/drift
-pkgver=0.0.15
+pkgver=0.0.16
 pkgrel=1
 pkgdesc='A git diff pager that actually wants to be looked at'
 url='https://github.com/aymanbagabas/drift'
@@ -15,7 +15,7 @@ source=(
   #"${pkgname}-${pkgver}.tar.gz::https://static.crates.io/crates/${_pkgname}/${_pkgname}-${pkgver}.crate"
   "${url}/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('03a9399767b7c973c350e503b684a76481c3e7a6015f45db140312d7b00077fa')
+sha256sums=('316c2e453e39549195660c7e89d4108e74e291298a08dd2cf5be7dca9c56138c')
 
 prepare() {
     export RUSTUP_TOOLCHAIN=stable

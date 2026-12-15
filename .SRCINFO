@@ -1,6 +1,6 @@
 pkgbase = drift-diff
 	pkgdesc = A git diff pager that actually wants to be looked at
-	pkgver = 0.0.15
+	pkgver = 0.0.16
 	pkgrel = 1
 	url = https://github.com/aymanbagabas/drift
 	arch = i686
@@ -10,7 +10,7 @@ pkgbase = drift-diff
 	license = MIT
 	makedepends = cargo
 	options = !lto
-	source = https://github.com/aymanbagabas/drift/archive/refs/tags/v0.0.15.tar.gz
-	sha256sums = 03a9399767b7c973c350e503b684a76481c3e7a6015f45db140312d7b00077fa
+	source = https://github.com/aymanbagabas/drift/archive/refs/tags/v0.0.16.tar.gz
+	sha256sums = 316c2e453e39549195660c7e89d4108e74e291298a08dd2cf5be7dca9c56138c
 
 pkgname = drift-diff
