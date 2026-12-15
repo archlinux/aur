@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=aria2-next
-pkgver=3.1.4
+pkgver=3.1.5
 pkgrel=1
 pkgdesc="Maintained aria2 fork with extensive bug fixes and modernized architecture"
 arch=($CARCH)
@@ -42,7 +42,7 @@ backup=()
 options=()
 #install=${pkgname}.install
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('6769ec5ac27a44ff1ce946c6998a7fdef048302860c6072cf14793231a5ecb4c')
+sha256sums=('ae92facfa9f152c954e72f115f3395687887aa52ea6c4edb437b509b2fd6749e')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx
