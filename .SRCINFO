@@ -1,6 +1,6 @@
 pkgbase = systemd-kerneld-git
 	pkgdesc = Kernel state and lifecycle daemon with a varlink interface and kernelctl client
-	pkgver = 0.1.0.r1.g638a160
+	pkgver = 0.1.0.r2.g6255d63
 	pkgrel = 1
 	url = https://github.com/system-alphabet/systemd-kerneld
 	arch = x86_64

@@ -1,7 +1,7 @@
 # Maintainer: chenpi11
 
 pkgname=systemd-kerneld-git
-pkgver=0.1.0.r1.g638a160
+pkgver=0.1.0.r2.g6255d63
 pkgrel=1
 pkgdesc='Kernel state and lifecycle daemon with a varlink interface and kernelctl client'
 arch=('x86_64' 'aarch64')
