@@ -3,7 +3,7 @@
 
 pkgname=franklyn-bin
 _pkgname=franklyn-sentinel
-pkgver=0.10.1
+pkgver=0.10.2
 pkgrel=1
 pkgdesc='Franklyn Sentinel - streams student screen activity to the teacher during exams'
 arch=('x86_64' 'aarch64')
@@ -36,8 +36,8 @@ source_aarch64=("$_release/$_pkgname-$pkgver-aarch64-linux-dist.tar.zst")
 noextract=("$_dist")
 
 sha256sums=('8e92bd7fda5283e189f6163c88fae59f922a72df5de47c39c233c7e9ee6acae4')
-sha256sums_x86_64=('8500a74ded06530baf1e6de423ca1396b8013dc92440ced4ab5c4258fd1114f9')
-sha256sums_aarch64=('06af5f53cce9781ba1cb1611a480e9b5c6216bd6168730a3aa626f612fe5294b')
+sha256sums_x86_64=('aa8f8d58118c357ad1da4538c975ec084667f6ddf50ba0613331852c93b86495')
+sha256sums_aarch64=('886c0704c3e1d851f83f850d5b820f782da11676e12787e33186721df64c106b')
 
 prepare() {
   if [[ -d dist ]]; then
