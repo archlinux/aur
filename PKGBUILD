@@ -1,6 +1,6 @@
 # Maintainer: Marley <warburtonmarley@proton.me>
 pkgname=fastflowlm-gtk
-pkgver=2.5.6
+pkgver=2.5.7
 pkgrel=1
 pkgdesc="A minimalist, modern desktop interface for FastFlowLM, built with GTK 4 and Libadwaita."
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 install="fastflowlm-gtk.install"
 depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'libsoup3' 'gtksourceview5' 'python-psutil' 'fastflowlm' 'xrt-plugin-amdxdna')
 source=("$pkgname-$pkgver-$pkgrel.tar.gz::https://github.com/marleylinux/FastFlowLM-gtk/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ff1a55951bd68c7e6d649976f9e2a4e4e14514178b36be574f36c40834d47e32')
+sha256sums=('bc5d24b3579eba8159098b4acf6e062b11cfcf4f1b04b8e6d80c1d2188661cee')
 
 package() {
   cd "$srcdir/FastFlowLM-gtk-$pkgver"
