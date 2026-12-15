@@ -1,28 +1,45 @@
-# maintainer: krishnassh <krishna.pytech@gmail.com>
+# Maintainer: krishnassh <krishna.pytech@gmail.com>
+#
+# pkgver and sha256sums are rewritten by the release workflow; .SRCINFO is
+# generated at publish time, so it is not kept in this repository.
 pkgname=gophertube
-pkgver=2.8.2
+pkgver=3.0.0
 pkgrel=1
-pkgdesc="minimal terminal youtube client"
-arch=('x86_64' 'aarch64')
+pkgdesc="Minimal terminal YouTube client"
+arch=('x86_64' 'aarch64' 'i686' 'armv7h')
 url="https://github.com/KrishnaSSH/GopherTube"
-license=('GPL3')
-depends=('mpv' 'yt-dlp')
-makedepends=('go' 'git')
-source=("gophertube-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4e33b5509bb70483aafbc684255c8dfe6225d1719623f40f0cfff94f1ba48ba1')
+license=('GPL-3.0-only')
+depends=('fzf' 'chafa' 'mpv' 'yt-dlp')
+optdepends=('ffmpeg: merge video and audio when downloading')
+makedepends=('go')
+options=('!lto' '!debug')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('9add3b3530756f8b0636c869fe0dffdd27aff82e6babcf3155a37e16b1f79c69')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  # Fetch modules here, where network access is expected, not in build().
+  GOFLAGS='-modcacherw' go mod download
+}
 
 build() {
-  cd "$srcdir/gophertube-$pkgver"
+  cd "$pkgname-$pkgver"
   export CGO_ENABLED=0
-  export GO111MODULE=on
-  go mod download
+  export GOFLAGS='-trimpath -mod=readonly -modcacherw'
   go build \
-    -trimpath \
-    -ldflags "-s -w -X gophertube/internal/app.version=$pkgver" \
-    -o gophertube .
+    -ldflags "-s -w -X github.com/krishnassh/gophertube/internal/cli.VERSION=$pkgver" \
+    -o "$pkgname" .
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  go test ./...
 }
 
 package() {
-  cd "$srcdir/gophertube-$pkgver"
-  install -Dm755 gophertube "$pkgdir/usr/bin/gophertube"
+  cd "$pkgname-$pkgver"
+  install -Dm755 "$pkgname" "$pkgdir/usr/bin/$pkgname"
+  install -Dm644 man/gophertube.1 "$pkgdir/usr/share/man/man1/gophertube.1"
+  install -Dm644 config/gophertube.toml "$pkgdir/usr/share/doc/$pkgname/gophertube.toml.example"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
