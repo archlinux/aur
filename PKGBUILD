@@ -2,7 +2,7 @@
 # Builds soroi-time from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-time
 _app=soroi-time
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="Time: a timer for your hours in the tray or menu bar, saved on this computer, with optional Soroi Time sync"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc' 'libglvnd' 'libxkbcommon' 'wayland' 'libx11' 'libxcu
 optdepends=('xdg-utils: open the Soroi sign-in in the browser')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('e3dc9550df9d6b87a048e3495941aacc6f1b6be930fb1f8ace359a32e83c9bb0')
+sha256sums=('c9bf168a28c670ea571fc1f4baf055694a43df9618ab4244facf6bb62864b832')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
@@ -37,7 +37,6 @@ package() {
   cd "soroi-desktop-$_app-v$pkgver"
   install -Dm755 target/release/soroi-time "$pkgdir/usr/bin/soroi-time"
   install -Dm644 apps/soroi-time/assets/soroi-time.desktop "$pkgdir/usr/share/applications/soroi-time.desktop"
-  install -Dm644 apps/soroi-time/assets/soroi-time.shortcuts "$pkgdir/usr/share/beacon/shortcuts/soroi-time.shortcuts"
   for s in 32 48 64 128 256 512; do
     install -Dm644 "apps/soroi-time/assets/icons/soroi-time-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/soroi-time.png"
   done
