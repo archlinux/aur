@@ -4,7 +4,7 @@ pkgname=python-musicdl-git
 _name=${pkgname%-git}
 _name=${_name#python-}
 pkgver=r1204.e204b2e
-pkgrel=1
+pkgrel=2
 pkgdesc="A lightweight music downloader written in pure python"
 provides=(${pkgname%-git})
 conflicts=(${pkgname%-git})
@@ -12,7 +12,7 @@ arch=('any')
 url="https://github.com/CharlesPikachu/musicdl"
 _pydeps=(
     click
-    # json-repair
+    json-repair
     prettytable
     pycryptodomex
     pycryptodome
