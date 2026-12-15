@@ -10,7 +10,7 @@
 
 _pkgname="mailspring"
 pkgname="$_pkgname"
-pkgver=1.26.2
+pkgver=2.0.2
 pkgrel=1
 pkgdesc="A beautiful and fast mail client"
 url="https://github.com/Foundry376/Mailspring"
@@ -30,7 +30,7 @@ makedepends=(
 
 _pkgsrc="$_pkgname"
 source=("$_pkgname"::"git+$url.git#tag=$pkgver")
-sha256sums=('f1e560d32e026eaa392ad0f6be49a8c3380c82844bcc6677ce7a60452a47e7e0')
+sha256sums=('e994d886d2ae357afdcc1cd26ea7bd0d287f8569869a5faf7c5e769bddfd17d6')
 
 _nvm_env() {
   [ -n "$NVM_DIR" ] && return
