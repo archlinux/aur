@@ -1,13 +1,14 @@
 # Maintainer: Kohei Wada <https://github.com/Kohei-Wada>
 #
-# Reference PKGBUILD, kept in-tree as the source of truth; the AUR
-# copy lives in aur.archlinux.org/ttymap.git.
+# Kept in-tree as the source of truth; the AUR copy lives in
+# aur.archlinux.org/ttymap.git.
 #
-# On each release: bump pkgver, refresh sha256sums (`updpkgsums`),
-# then push to the AUR repo.
+# Don't bump pkgver or sha256sums by hand: on each release
+# .github/workflows/aur.yml sets them from the tag, pushes this file
+# and a fresh .SRCINFO to the AUR, and commits it back to main.
 
 pkgname=ttymap
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='Scriptable globe for the terminal — Mapbox Vector Tiles rendered as Unicode Braille'
 arch=('x86_64' 'aarch64')
@@ -21,7 +22,7 @@ makedepends=('cargo')
 # lua_* symbol comes back undefined at link time.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('52c5b5b4186d2bb836bd5dea7daa02b214d67ee5f86e5bffe93f7dee5341e9df')
+sha256sums=('8e7deed2a90a22790bc3045ae09f2d3332f87baf2cc76812a22b13ec84259dda')
 
 prepare() {
   cd "$pkgname-$pkgver"
