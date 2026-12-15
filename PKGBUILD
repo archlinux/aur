@@ -10,6 +10,12 @@ arch=(x86_64 aarch64)
 url="https://iceshrimp.dev/iceshrimp/iceshrimp.net"
 license=(EUPL)
 
+_target_sdk="10.0"
+_target_sdk_major="$(echo "${_target_sdk}" | grep -oP '.*(?=\.)')"
+_target_sdk_minor="$(echo "${_target_sdk}" | grep -oP '(?<=\.).*')"
+_target_sdk_bound_lower="${_target_sdk}"
+_target_sdk_bound_upper="${_target_sdk_major}.$(( _target_sdk_minor + 1 ))"
+
 makedepends=()
 depends=()
 optdepends=(
@@ -59,7 +65,11 @@ package() {
   depends+=(postgresql libvips openjpeg2)
 
   # Since we're using the release tarballs, we only need the runtime after installation
-  depends+=('aspnet-runtime>=10.0' 'aspnet-runtime<11.0')
+  depends+=(
+    "dotnet-host>=${_target_sdk_bound_lower}" # dotnet-host can be anything newer
+    "dotnet-runtime>=${_target_sdk_bound_lower}" "dotnet-runtime<${_target_sdk_bound_upper}"
+    "aspnet-runtime>=${_target_sdk_bound_lower}" "aspnet-runtime<${_target_sdk_bound_upper}"
+  )
 
   install -dm 755 "${pkgdir}/usr/share/iceshrimp.net"
   install -dm 755 "${pkgdir}/etc/iceshrimp.net"
