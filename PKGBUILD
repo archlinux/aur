@@ -1,6 +1,6 @@
 # Maintainer: Qingxu <me@linioi.com>
 pkgname=dreamcoder
-pkgver=1.0.18
+pkgver=1.0.23
 pkgrel=1
 pkgdesc='AI-powered coding assistant with semantic code search'
 url='https://www.dreamcoder.ai'
@@ -26,7 +26,7 @@ source=(
 noextract=(
     "$pkgname-$pkgver-amd64.deb"
 )
-sha256sums=('cb389dadfcc13584d56ab97665b1a2c51c0d583e8add563a9753feca48852e7a')
+sha256sums=('421f14ff1474a111644d7a9482dde2138bfd83a1641196d3df681410c299ac9f')
 
 package() {
     local _deb="$srcdir/$pkgname-$pkgver-amd64.deb"
