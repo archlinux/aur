@@ -5,7 +5,7 @@
 # package. This PKGBUILD only re-wraps it. Nothing is compiled here.
 pkgname=hermes-agent-bin
 pkgver=1.0.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Locally-run AI agent with tool use, web browsing, and automation (prebuilt binary, CI-built)"
 arch=('x86_64')
 url='https://github.com/NousResearch/hermes-agent'
@@ -22,6 +22,7 @@ optdepends=(
   'chromium: system browser for browser_exec (browser.executable_path)'
   'google-chrome: system browser for browser_exec (browser.executable_path, AUR)'
   'brave-bin: system browser for browser_exec (browser.executable_path, AUR)'
+  'hermes-agent-desktop-bin: Hermes Desktop for `hermes desktop` (AUR)'
 )
 conflicts=('hermes-agent')
 provides=("hermes-agent=${pkgver}")
@@ -34,7 +35,7 @@ options=('!debug' '!strip')
 _artifact="${pkgname}-${pkgver}-${pkgrel}-prebuilt.tar.zst"
 source=("${_artifact}::https://github.com/jabla/hermes-agent-bin/releases/download/v${pkgver}-${pkgrel}/${pkgname}-${pkgver}-${pkgrel}-x86_64.pkg.tar.zst")
 noextract=("${_artifact}")
-sha256sums=('ed0d54fad46860f49cbb25ed8a10d57f0be5848162d822629564dc634613d4d8')
+sha256sums=('a6c127fd81f07495eaf54a5eba2af162de841647d649e55d9a15a05fe42eb3a9')
 
 # The downloaded source is itself a complete Arch package. Extract its whole
 # payload: the application in opt/hermes-agent/ and the launcher, the pacman
