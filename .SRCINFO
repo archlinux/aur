@@ -1,13 +1,13 @@
 pkgbase = python-circuitbreaker
 	pkgdesc = Python implementation of the Circuit Breaker pattern
-	pkgver = 2.2.0
+	pkgver = 2.3.0
 	pkgrel = 1
 	url = https://github.com/fabfuel/circuitbreaker
 	arch = x86_64
 	license = BSD-3-Clause
 	makedepends = python-setuptools
 	depends = python
-	source = python-circuitbreaker-2.2.0.tar.gz::https://github.com/fabfuel/circuitbreaker/archive/refs/tags/2.2.0.tar.gz
-	sha256sums = 92e9221affe8b447e84616b358299c397dc311ad769ac43828dd14e17c4678e6
+	source = python-circuitbreaker-2.3.0.tar.gz::https://github.com/fabfuel/circuitbreaker/archive/refs/tags/2.3.0.tar.gz
+	sha256sums = c619d4cc94a923260ab987c80dcd84d659f355c855f376c54d2a00afb6c2732f
 
 pkgname = python-circuitbreaker
