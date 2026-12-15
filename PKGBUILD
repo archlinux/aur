@@ -1,7 +1,7 @@
 # Maintainer: Naxels <naxels at gmail dot com>
 
 pkgname=plexamp-beta-appimage-beta
-pkgver=4.75.0_beta.31
+pkgver=4.75.0_beta.33
 pkgrel=1
 pkgdesc="Modern music client for Plex with new backend on the Beta channel"
 provides=('plexamp')
@@ -18,25 +18,24 @@ source_x86_64=(
 source_aarch64=(
   https://plexamp.plex.tv/desktop/${_filename}
 )
-sha256sums_x86_64=('26f7e2eae288e6d6a67c02e4a21ed04521eb50f95521f9822e0ee57199dbcee4')
-sha256sums_aarch64=('f5573084354a8a45471940f06e49134a05f6ae0eb106f76b2fb124bbee26c452')
-
+sha256sums_x86_64=('5889ce574884d263645a340ea4ae5b47d1d6a3faf583bcb63548ae3ea6d3a24d')
+sha256sums_aarch64=('27533a73584cc8f361a5bc518294390df38c617c78791cec3c640255636901e9')
 
 prepare() {
-	cd "$srcdir"
-	rm -rf squashfs-root
-	chmod +x $_filename
-	./$_filename --appimage-extract
-	sed -i -e "s|Exec=.\+|Exec=env LD_PRELOAD=/usr/lib/libwayland-client.so /usr/bin/Plexamp.AppImage %u|" squashfs-root/${_desktop_name}
+  cd "$srcdir"
+  rm -rf squashfs-root
+  chmod +x $_filename
+  ./$_filename --appimage-extract
+  sed -i -e "s|Exec=.\+|Exec=env LD_PRELOAD=/usr/lib/libwayland-client.so /usr/bin/Plexamp.AppImage %u|" squashfs-root/${_desktop_name}
 }
 
 package() {
-	echo "Starting install"
-	install -Dm755 $_filename "$pkgdir"/usr/bin/Plexamp.AppImage
-	echo "Installing desktop launch file to $pkgdir/usr/bin/Plexamp.AppImage"
-	install -Dm755 squashfs-root/${_desktop_name} "$pkgdir"/usr/share/applications/${_desktop_name}
-	echo "Installing icons"
-	for res in "32x32" "128x128" "256x256@2"; do
-		install -Dm644 squashfs-root/usr/share/icons/hicolor/$res/apps/Plexamp.png $pkgdir/usr/share/icons/hicolor/$res/apps/Plexamp.png
-	done
+  echo "Starting install"
+  install -Dm755 $_filename "$pkgdir"/usr/bin/Plexamp.AppImage
+  echo "Installing desktop launch file to $pkgdir/usr/bin/Plexamp.AppImage"
+  install -Dm755 squashfs-root/${_desktop_name} "$pkgdir"/usr/share/applications/${_desktop_name}
+  echo "Installing icons"
+  for res in "32x32" "128x128" "256x256@2"; do
+    install -Dm644 squashfs-root/usr/share/icons/hicolor/$res/apps/Plexamp.png $pkgdir/usr/share/icons/hicolor/$res/apps/Plexamp.png
+  done
 }
