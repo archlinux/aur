@@ -1,5 +1,5 @@
 pkgname=alex4-bin
-pkgver=1.4
+pkgver=1.4.1
 pkgrel=1
 pkgdesc='Definitive edition of Alex 4, a Retro platform game originally created by Johan Peitz'
 arch=('x86_64' 'i686' 'aarch64' 'armv7l')
@@ -7,10 +7,10 @@ url="https://gitlab.com/alex4-revive/alex4"
 license=('GPL2')
 depends=('sdl2' 'zenity')
 makedepends=('unzip')
-sha256sums_x86_64=('6c8a03f94e7bc97439316fc39966deaae311443489cd5ab1ad37c6093aa87c9b')
-sha256sums_i686=('b8f9e0eca16d56292164a81d61dc5a28b2eb6e8c08e9fa066c9cc2a59cafa4b3')
-sha256sums_aarch64=('091e93ccace3ae8c25b28c431db361b20208596bf1a7ac3a3664902be6a48248')
-sha256sums_armv7l=('eb4270dd04d2e3106c6a3a41732308c5928d8fdbcfb74af6ba96e3ae20e313bf')
+sha256sums_x86_64=('843676914cbd2cc8c97decd5436fca5b2144717bc438c31a747b53d7f85b7aa6')
+sha256sums_i686=('1c81b600d12bfb2b2eb7dc3f55feef6a0e9f2042f519085d239694540d7617ae')
+sha256sums_aarch64=('cfc6d40abe19fb3cf090ba685b4ddbf11a376e8752252bbebb96b129c8723bbf')
+sha256sums_armv7l=('5bdf5183a50979e24ade78aa7087e91cfefcfd79a43d8ab8cb97f8a913f0f625')
                    
 source_x86_64=("https://gitlab.com/alex4-revive/binaries/$pkgver/-/blob/main/alex4-linux-x86_64.tar.xz")
 source_i686=("https://gitlab.com/alex4-revive/binaries/$pkgver/-/blob/main/alex4-linux-i686.tar.xz")
