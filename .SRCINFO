@@ -1,0 +1,20 @@
+pkgbase = exilix-bin
+	pkgdesc = Exile UI for Path of Exile 2 on Linux: campaign guide, zone layouts, item info and poe.ninja prices
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://exceptionptr.github.io/exilix/
+	arch = x86_64
+	license = Apache-2.0
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	depends = gtk-layer-shell
+	depends = libayatana-appindicator
+	provides = exilix
+	conflicts = exilix
+	noextract = exilix-release-0.1.0.pkg.tar.zst
+	options = !strip
+	options = !debug
+	source = exilix-release-0.1.0.pkg.tar.zst::https://github.com/exceptionptr/exilix/releases/download/v0.1.0/exilix-bin-0.1.0-1-x86_64.pkg.tar.zst
+	sha256sums = 259a93025bf81cd848077f039d00088cf6ce74b60cb8c439b04b2f44fb000808
+
+pkgname = exilix-bin
