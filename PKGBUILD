@@ -1,7 +1,7 @@
 # Maintainer: Alex Henrie <alexhenrie24@gmail.com>
 pkgname=sbom-tool
 pkgver=4.1.5
-pkgrel=1
+pkgrel=2
 pkgdesc='Tool to create SPDX 2.2 compatible SBOMs'
 arch=('x86_64')
 url='https://github.com/microsoft/sbom-tool'
@@ -24,6 +24,7 @@ build() {
 		-p:PublishSingleFile=true \
 		-p:IncludeAllContentForSelfExtract=true \
 		--framework net8.0 \
+		-p:TreatWarningsAsErrors=false \
 		src/Microsoft.Sbom.Tool
 }
 
