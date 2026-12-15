@@ -1,7 +1,7 @@
 pkgbase = screenix-bin
 	pkgdesc = Professional screen recorder with smooth zoom effects
-	pkgver = 2.1.10
-	pkgrel = 2
+	pkgver = 2.1.11
+	pkgrel = 1
 	url = https://screenix.studio
 	arch = x86_64
 	license = LicenseRef-proprietary
@@ -36,7 +36,7 @@ pkgbase = screenix-bin
 	conflicts = screenix
 	options = !strip
 	options = !debug
-	source = https://github.com/mathisdev7/screenix-releases/releases/download/v2.1.10/Screenix_2.1.10_amd64.deb
-	sha256sums = a0214a1bba19bf461f4fbc50509c4885cb916d7318962fa737824e42fe8a6e60
+	source = https://github.com/mathisdev7/screenix-releases/releases/download/v2.1.11/Screenix_2.1.11_amd64.deb
+	sha256sums = 9b1267d6588b6a517baf2ed305a9c1e0ec1187744f5b5703addcbc0a24dc18f7
 
 pkgname = screenix-bin

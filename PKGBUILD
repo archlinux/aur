@@ -1,7 +1,7 @@
 # Maintainer: Mathis <999frostz@gmail.com>
 pkgname=screenix-bin
-pkgver=2.1.10
-pkgrel=2
+pkgver=2.1.11
+pkgrel=1
 pkgdesc="Professional screen recorder with smooth zoom effects"
 arch=('x86_64')
 url="https://screenix.studio"
@@ -41,7 +41,7 @@ provides=('screenix')
 conflicts=('screenix')
 options=('!strip' '!debug')
 source=("https://github.com/mathisdev7/screenix-releases/releases/download/v${pkgver}/Screenix_${pkgver}_amd64.deb")
-sha256sums=('a0214a1bba19bf461f4fbc50509c4885cb916d7318962fa737824e42fe8a6e60')
+sha256sums=('9b1267d6588b6a517baf2ed305a9c1e0ec1187744f5b5703addcbc0a24dc18f7')
 
 package() {
   bsdtar -xf "${srcdir}/data.tar.gz" -C "${pkgdir}/"
