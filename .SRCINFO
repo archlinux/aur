@@ -1,7 +1,7 @@
 pkgbase = flutter-bin
 	pkgdesc = Cross platform widget toolkit for Dart (monolithic)
-	pkgver = 3.50.1
-	pkgrel = 2
+	pkgver = 3.50.3
+	pkgrel = 1
 	url = https://github.com/flutter/flutter
 	install = flutter.install
 	arch = x86_64
@@ -39,13 +39,13 @@ pkgbase = flutter-bin
 	conflicts = flutter-material-fonts
 	conflicts = flutter-sky-engine
 	conflicts = flutter-tool-developer
-	noextract = flutter-3.50.1.tar.xz
+	noextract = flutter-3.50.3.tar.xz
 	options = !emptydirs
 	options = !strip
 	options = !debug
-	source = flutter-3.50.1.tar.xz::https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.1-stable.tar.xz
+	source = flutter-3.50.3.tar.xz::https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.3-stable.tar.xz
 	source = flutter_init.sh
-	md5sums = fbbd15d55c7b160f375f35fefd69d615
+	md5sums = f2bd33dbaededbafd28f3477cce69b18
 	md5sums = 75c0438c0f4e07993ab1f0e3e5e54c72
 
 pkgname = flutter-bin
