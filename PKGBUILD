@@ -12,7 +12,7 @@
 # (for the latest commit of the main branch, see warmux-git)
 
 pkgname=warmux
-pkgver=12.0.3
+pkgver=12.0.4
 pkgrel=1
 pkgdesc="Turn-based artillery game with free-software mascots (maintained fork, includes index/game servers)"
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ depends=('sdl2' 'sdl2_image' 'sdl2_gfx' 'sdl2_ttf' 'sdl2_mixer' 'sdl2_net'
 makedepends=('autoconf' 'automake')
 conflicts=('warmux-git' 'warmux-data')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/KennyStier/warmux/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('960cc24ca2543b9e37e1a9667617e90b073a8865a92889866db66f65b3a27154')
+sha256sums=('1dabcc69ab1f29bb731533b658518de0bbb7b49eac1f95fde5db62abda4285fa')
 
 prepare() {
   cd "$pkgname-$pkgver"

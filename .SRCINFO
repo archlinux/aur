@@ -1,6 +1,6 @@
 pkgbase = warmux
 	pkgdesc = Turn-based artillery game with free-software mascots (maintained fork, includes index/game servers)
-	pkgver = 12.0.3
+	pkgver = 12.0.4
 	pkgrel = 1
 	url = https://github.com/KennyStier/warmux
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = warmux
 	depends = hicolor-icon-theme
 	conflicts = warmux-git
 	conflicts = warmux-data
-	source = warmux-12.0.3.tar.gz::https://github.com/KennyStier/warmux/archive/refs/tags/v12.0.3.tar.gz
-	sha256sums = 960cc24ca2543b9e37e1a9667617e90b073a8865a92889866db66f65b3a27154
+	source = warmux-12.0.4.tar.gz::https://github.com/KennyStier/warmux/archive/refs/tags/v12.0.4.tar.gz
+	sha256sums = 1dabcc69ab1f29bb731533b658518de0bbb7b49eac1f95fde5db62abda4285fa
 
 pkgname = warmux
