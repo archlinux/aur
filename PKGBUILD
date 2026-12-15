@@ -1,6 +1,6 @@
 pkgname=brother-dcpt830dw
-pkgver=3.6.1
-pkgrel=2
+pkgver=3.6.3
+pkgrel=0
 pkgdesc="LPR and CUPS driver for Brother DCP-T830DW"
 arch=('x86_64')
 url="https://support.brother.com/g/b/producttop.aspx?c=ae&lang=en&prod=dcpt830dw_all"
@@ -11,7 +11,7 @@ optdepends=('brscan5: SANE scanner driver support'
             'sane-airscan: driverless eSCL/WSD scanner support')
 options=('!strip' '!debug')
 source=("https://download.brother.com/welcome/dlf106494/dcpt830dwpdrv-${pkgver}-${pkgrel}.x86_64.rpm")
-sha256sums=('233f9b1dfc1c6ae0304407d4fb43314a99c34637ba5170930d4d1045e9006398')
+sha256sums=('6da16f5dd7b8b2f82b9776e7079dc8e228354cef454c3ed939824a25dd39a799')
 
 package() {
   local _basedir="/opt/brother/Printers/dcpt830dw"
