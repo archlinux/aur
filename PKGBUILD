@@ -2,7 +2,7 @@
 # Installs the prebuilt moorings binary from the GitHub release. Updated by .github/workflows/release.yml.
 pkgname=soroi-moorings-bin
 _app=moorings
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="Every dev server that runs on this computer: project, port, page title and state, with Rosé Pine themes (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=('soroi-moorings')
 conflicts=('soroi-moorings')
 options=('!debug')
 source_x86_64=("$_app-$pkgver-x86_64.tar.gz::$url/releases/download/$_app-v$pkgver/$_app-v$pkgver-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('2595fdea013357f284b4148f7fad5a06d85eb12fc1a02dc89ed7f2307fe8449f')
+sha256sums_x86_64=('2f7c78e4a1df25c816dc0269aa93e8f8da69a7487919472f1569415003dc1e35')
 
 package() {
   cd "$_app-v$pkgver-x86_64-unknown-linux-gnu"
