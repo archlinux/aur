@@ -1,6 +1,6 @@
 pkgbase = lalalai
 	pkgdesc = Vocal remover and instrumental AI splitter
-	pkgver = 2.21.0
+	pkgver = 2.22.0
 	pkgrel = 1
 	url = https://www.lalal.ai/
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = lalalai
 	provides = lalalai
 	conflicts = lalalai
 	options = !strip
-	source = LALAL.AI_2.21.0.807-1_amd64.deb::https://d.lalal.ai/app/LALAL.AI_2.21.0.807-1_amd64.deb?source=aur
+	source = LALAL.AI_2.22.0.855-1_amd64.deb::https://d.lalal.ai/app/LALAL.AI_2.22.0.855-1_amd64.deb?source=aur
 	source = lalalai.desktop
-	sha1sums = 35dba2935276c606f6f40549adfd5dcec9891e3d
+	sha1sums = ec1232a5aa10c37f0efaf67ce7c94f2706bcf9ae
 	sha1sums = 8a9bb46e43e65ed1dd427de04fdb432904256b84
 
 pkgname = lalalai

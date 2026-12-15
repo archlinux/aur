@@ -3,7 +3,7 @@
 _pkgname=lalalai
 pkgname=${_pkgname}
 pkgdesc="Vocal remover and instrumental AI splitter"
-pkgver=2.21.0
+pkgver=2.22.0
 pkgrel=1
 arch=("x86_64")
 provides=("${_pkgname}")
@@ -11,11 +11,11 @@ conflicts=("${_pkgname}")
 url="https://www.lalal.ai/"
 license=("freeware-proprietary")
 depends=('libmediainfo' 'libcurl-gnutls')
-_sparkle=2.21.0.807
+_sparkle=2.22.0.855
 _pkg="LALAL.AI_${_sparkle}-1_amd64.deb"
 source=($_pkg::"https://d.lalal.ai/app/${_pkg}?source=aur"
         "${_pkgname}.desktop")
-sha1sums=('35dba2935276c606f6f40549adfd5dcec9891e3d'
+sha1sums=('ec1232a5aa10c37f0efaf67ce7c94f2706bcf9ae'
           '8a9bb46e43e65ed1dd427de04fdb432904256b84')
 options=(!strip)
 
