@@ -1,6 +1,6 @@
 pkgbase = waka
 	pkgdesc = A front-end for libalpm, inspired by nala
-	pkgver = 0.1.8
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/Shisones/Waka
 	arch = x86_64
@@ -10,7 +10,8 @@ pkgbase = waka
 	depends = gcc-libs
 	depends = pacman
 	options = !debug
-	source = waka-0.1.8.tar.gz::https://github.com/Shisones/Waka/archive/v0.1.8.tar.gz
-	sha256sums = 64e451b5fc0c45ed0cb6b86347a7db6018f7ac7d83057aeaaf4999484de4f93a
+	options = !lto
+	source = waka-0.2.0.tar.gz::https://github.com/Shisones/Waka/archive/v0.2.0.tar.gz
+	sha256sums = 1ffa4f359271211a7d130964a439e8c25ef2440447cde136edc541287c587514
 
 pkgname = waka
