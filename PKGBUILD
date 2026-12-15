@@ -1,7 +1,7 @@
 # Maintainer:  Rubin Simons <me@rubin55.org>
 
 pkgname=pupdate
-pkgver=5.12.0
+pkgver=5.12.1
 pkgrel=1
 pkgdesc="Pupdate, a thing for updating your Analogue Pocket"
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('dotnet-runtime-10.0' 'gcc-libs' 'glibc')
 makedepends=('dotnet-sdk-10.0')
 conflicts=('pupdate-bin')
 source=("${pkgname}-${pkgver}.tar.gz::${_url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('b4fd507142090155beb9aad2282ec12cec73c6e0fd2734d22c5e95296a5310eb')
+sha256sums=('cfce7be881f0875d8410767e6e7f4c1045f3b0e74e9260c341f8d42f7fb05d38')
 
 _dotnet_env() {
     export DOTNET_CLI_TELEMETRY_OPTOUT=1
