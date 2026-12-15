@@ -6,7 +6,7 @@
 
 _pkgorg=codeberg.org/mipi
 pkgname=gnome-backup
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Backup and restore GNOME settings and shell extensions"
 arch=(
@@ -15,7 +15,7 @@ arch=(
 url="https://${_pkgorg}/${pkgname}/"
 license=(GPL-3.0-or-later)
 source=("https://${_pkgorg}/${pkgname}/archive/${pkgver}.tar.gz")
-sha256sums=('a66839def3bb165e15bce624bccc573ece2afde36778d6707993bfed5451a4c0')
+sha256sums=('40fcaad924d1b3ed7df2bf3a689379e113c1c04502b0876a88de1f30c08bfae3')
 depends=(
   dconf
 )
