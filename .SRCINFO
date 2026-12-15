@@ -1,0 +1,39 @@
+pkgbase = deepin-screen-recorder-rust
+	pkgdesc = Rust and GTK 4 reimplementation of Deepin Screen Recorder with screenshot annotation and audio mixing
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/hocking-lee/screen-recorder-rust
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	makedepends = git
+	depends = cairo
+	depends = ffmpeg
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = glibc
+	depends = gstreamer
+	depends = gtk4>=4.12
+	depends = libgcc
+	depends = libnotify
+	depends = libpulse
+	depends = pango
+	optdepends = gst-plugins-good: X11 capture, audio and WebM with GStreamer
+	optdepends = gst-plugins-bad: H.264 parsing with GStreamer
+	optdepends = gst-plugins-ugly: H.264 encoding with GStreamer
+	optdepends = gst-libav: AAC encoding with GStreamer
+	optdepends = gst-plugin-pipewire: Wayland recording
+	optdepends = xdg-desktop-portal: Wayland screenshot and screencast portals
+	optdepends = tesseract: local optical character recognition
+	optdepends = tesseract-data-eng: English recognition
+	optdepends = tesseract-data-chi_sim: simplified Chinese recognition
+	provides = deepin-screen-recorder
+	provides = deepin-screenshot
+	conflicts = deepin-screen-recorder
+	conflicts = deepin-screenshot
+	options = !debug
+	options = !lto
+	source = deepin-screen-recorder-rust-0.1.0::git+https://github.com/hocking-lee/screen-recorder-rust.git#commit=df19ed352f403242b3a82ba81d5c31dd3c149259
+	sha256sums = a53bb3594ef1c9c9445adbb79dfe0d0bcd34b84da183c3c53deb3bec33a13c06
+
+pkgname = deepin-screen-recorder-rust
