@@ -7,7 +7,7 @@
 
 _pkgname=dwproton
 pkgname=${_pkgname}-bin-github-mirror
-_srcver=11.0-18
+_srcver=11.0-19
 pkgver=${_srcver//-/_}
 pkgrel=1
 epoch=1
@@ -20,7 +20,7 @@ provides=('proton' 'dwproton' 'dwproton-bin')
 conflicts=('dwproton-bin')
 _srcdir="${_pkgname}-${_srcver}-${CARCH}"
 source=("https://github.com/dawn-winery/dwproton-mirror/releases/download/${_pkgname}-${_srcver}/${_srcdir}.tar.xz")
-sha512sums=('0da303b774dcd1193419c548c02e3d6f45c2bb92a123768931465fe845fe89c61a373d775bd03f87b0b217800e747af31d314ad3bac74ced9017079bc9b72e9d')
+sha512sums=('cb64c3e89805782df920bad86d56ed84589da22694c886c6f74276f8a2647e4a4392f1e28514ba5297ec9a752a6c505585027957ce28ad042d7cd17cedca2fba')
 depends=(
   bash
   coreutils
