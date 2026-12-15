@@ -1,0 +1,77 @@
+--- a/app/main/package.json
++++ b/app/main/package.json
+@@ -20,6 +20,7 @@
+         "hpagent": "^1.2.0",
+         "koa": "2.16.4",
+         "lodash": "4.18.1",
++        "mmdb-lib": "3.0.5",
+         "moment": "2.31.0",
+         "mousetrap": "^1.6.5",
+         "node-diff3": "^3.1.0",
+--- a/app/main/package-lock.json
++++ b/app/main/package-lock.json
+@@ -23,6 +23,7 @@
+                 "hpagent": "^1.2.0",
+                 "koa": "2.16.4",
+                 "lodash": "4.18.1",
++                "mmdb-lib": "3.0.5",
+                 "moment": "2.31.0",
+                 "mousetrap": "^1.6.5",
+                 "node-diff3": "^3.1.0",
+@@ -1218,6 +1219,16 @@
+                 "node": ">=4"
+             }
+         },
++        "node_modules/mmdb-lib": {
++            "version": "3.0.5",
++            "resolved": "https://registry.npmmirror.com/mmdb-lib/-/mmdb-lib-3.0.5.tgz",
++            "integrity": "sha512-fBhq5SQHKXwL4dPwF4/Xesw6Ai5nsPlft7RWQwBOm5fhfrQs0r1dR7FbLCaaKH9pkub2s4BKrHAeZUjq+KrX7g==",
++            "license": "MIT",
++            "engines": {
++                "node": ">=10",
++                "npm": ">=6"
++            }
++        },
+         "node_modules/moment": {
+             "version": "2.31.0",
+             "resolved": "https://registry.npmjs.org/moment/-/moment-2.31.0.tgz",
+--- /dev/null
++++ b/app/main/dist/electron/core/geodata/mmdb-metadata.js
+@@ -0,0 +1,15 @@
++"use strict";
++
++const { Reader } = require("mmdb-lib");
++
++function readMmdbBuildTime(fs, filename) {
++    try {
++        const reader = new Reader(fs.readFileSync(filename));
++        const milliseconds = reader.metadata.buildEpoch.getTime();
++        return Number.isFinite(milliseconds) ? milliseconds : null;
++    } catch (_error) {
++        return null;
++    }
++}
++
++module.exports = { readMmdbBuildTime };
+--- a/app/main/dist/electron/features/clash-core/general-page-workflow.js
++++ b/app/main/dist/electron/features/clash-core/general-page-workflow.js
+@@ -2,6 +2,7 @@
+ 
+ const { parsePort, buildDashboardUrl } = require("./general-settings");
+ const { normalizeCoreVersion } = require("./core-api-compat");
++const { readMmdbBuildTime } = require("../../core/geodata/mmdb-metadata");
+ 
+ const DEFAULT_MIXIN = `mixin: # object
+   dns:
+@@ -521,7 +522,10 @@
+                     this.bindAddress = data["bind-address"];
+                     this.logLevel = data["log-level"];
+                     this.isIPV6 = data.ipv6;
+-                    this.geoipUpdateTime = moment(fs.statSync(path.join(this.clashPath, "Country.mmdb")).mtimeMs).format("YYYY-MM-DD HH:mm");
++                    const buildTime = readMmdbBuildTime(fs, path.join(this.clashPath, "Country.mmdb"));
++                    this.geoipUpdateTime = buildTime === null
++                        ? getLanguage().unknown()
++                        : moment(buildTime).format("YYYY-MM-DD HH:mm");
+                 }
+             } catch (error) { console.error(error.stack); }
+         },

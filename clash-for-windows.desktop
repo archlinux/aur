@@ -1,10 +1,9 @@
 [Desktop Entry]
 Type=Application
-Version=pkgver
-Name=Clash For Windows
-Comment=Clash GUI
-Exec=/opt/clash-for-windows/cfw
-Icon=clash.png
+Name=Clash for Windows
+Comment=Clash for Windows with Clash and Mihomo cores
+Exec=/usr/bin/cfw
+Icon=clash
 Terminal=false
-Keywords=clash
+Keywords=clash;
 Categories=Network;Utility;
