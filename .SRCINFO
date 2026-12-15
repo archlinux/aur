@@ -1,15 +1,15 @@
 pkgbase = lemminx
 	pkgdesc = Eclipse XML language server
-	pkgver = 0.40.0
-	pkgrel = 4
+	pkgver = 0.40.1
+	pkgrel = 1
 	url = https://github.com/eclipse/lemminx
 	changelog = CHANGELOG.md
 	arch = any
 	license = EPL-2.0
 	depends = java-runtime
-	source = lemminx-0.40.0.jar::https://ftp.snt.utwente.nl/pub/software/eclipse/lemminx/releases/0.40.0/org.eclipse.lemminx-uber.jar
+	source = lemminx-0.40.1.jar::https://ftp.snt.utwente.nl/pub/software/eclipse/lemminx/releases/0.40.1/org.eclipse.lemminx-uber.jar
 	source = launcher.sh
-	sha512sums = 86db51a8bd2ceaaa72f06e218913085de8c2ea08982db87498522e931891976602aeb7e1c8600ed8ec8178173470a043f393b29637b8d8bd41d78a22f1de2353
+	sha512sums = b932dbd35c141e707b3b30201e1ba8a4ae992fc3f50562ad4d74da4325f19e973355bcc47554a905c826ce5b421939c9eaae80e6dba94106f403a30fe01e2234
 	sha512sums = 5c7d71cec147b89eafd0cd11d1665f802d501ed77940a42508cfdb9a319cfe2572d6f614837f422727150f223a1c2d7c0b22a5e77d462510bc8435dc426cfdf6
 
 pkgname = lemminx
