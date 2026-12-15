@@ -92,7 +92,8 @@ prepare() {
   if [[ "$_rid" == "$_host_rid" ]]; then
     _packs+=("Microsoft.NETCore.App.Runtime.$_rid.*.nupkg")
   fi
-  for _artifacts in /usr/share/dotnet/source-built-artifacts/Private.SourceBuilt.Artifacts.*.tar.gz; do
+  # Only its .NET's: those of other .NET versions share the folder
+  for _artifacts in /usr/share/dotnet/source-built-artifacts/Private.SourceBuilt.Artifacts."$_dotnetsdkver".*.tar.gz; do
     [[ -f "$_artifacts" ]] || continue
     bsdtar -xf "$_artifacts" -C nuget-local "${_packs[@]}"
   done
