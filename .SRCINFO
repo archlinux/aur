@@ -1,6 +1,6 @@
 pkgbase = puppeteer
 	pkgdesc = JavaScript API for Chrome and Firefox
-	pkgver = 26.1.0
+	pkgver = 26.2.0
 	pkgrel = 1
 	url = https://pptr.dev
 	arch = any
@@ -8,14 +8,14 @@ pkgbase = puppeteer
 	makedepends = npm
 	depends = nodejs
 	noextract = .tgz
-	source = https://registry.npmjs.org/puppeteer/-/puppeteer-26.1.0.tgz
-	source = https://registry.npmjs.org/puppeteer-core/-/puppeteer-core-26.1.0.tgz
-	sha256sums = c01b359613d87e818cee11b7a53d678dee8519aa89bcef6a6b9b3aeae88e8f75
-	sha256sums = 71872299b017314184c66d0369a2a234de1b2dd5ddb65f0c9adbdc8c4f1c49f3
+	source = https://registry.npmjs.org/puppeteer/-/puppeteer-26.2.0.tgz
+	source = https://registry.npmjs.org/puppeteer-core/-/puppeteer-core-26.2.0.tgz
+	sha256sums = 752d8f864938737e0de2d439b31e0f74dc7c3340a3c989c4a75694e9083838f4
+	sha256sums = 8b3927cac2b8f450fb2a63560e980c89935814b232a7992ebb56089192805429
 
 pkgname = puppeteer
 	depends = nodejs
-	depends = puppeteer-core=26.1.0
+	depends = puppeteer-core=26.2.0
 
 pkgname = puppeteer-core
 	optdepends = chromium: for use with Chrome
