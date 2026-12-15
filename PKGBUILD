@@ -1,7 +1,7 @@
 # Maintainer: Rémy Marquis <https://github.com/rmarquis>
 _pkgname=nebula-drm
 pkgname=$_pkgname-git
-pkgver=r1.0000000
+pkgver=r34.897ecae
 pkgrel=1
 pkgdesc="DRM-based color temperature tool with solar position for COSMIC DE"
 arch=('x86_64')
@@ -33,9 +33,6 @@ package() {
 
     install -Dm644 "systemd/nebula-drm.service" \
         "$pkgdir/usr/lib/systemd/system/nebula-drm.service"
-
-    install -Dm644 "systemd/greetd.service.d/after-nebula-drm.conf" \
-        "$pkgdir/usr/lib/systemd/system/greetd.service.d/after-nebula-drm.conf"
 
     install -Dm644 "nebula-drm.conf" \
         "$pkgdir/etc/nebula-drm.conf"
