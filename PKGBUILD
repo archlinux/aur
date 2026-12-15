@@ -2,7 +2,7 @@
 
 pkgname=cache-clean-git
 pkgver=r2.73f386e
-pkgrel=1
+pkgrel=2
 pkgdesc='Bounded-memory cleanup of reproducible caches and build artifacts, including full disks'
 arch=('x86_64')
 url='https://github.com/futpib/cache-clean'
@@ -42,7 +42,7 @@ build() {
 
 check() {
     cd "$srcdir/cache-clean" || return
-    cargo test --frozen --release --all-targets
+    python tests/e2e.py target/release/cache-clean
 }
 
 package() {

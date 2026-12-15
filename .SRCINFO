@@ -1,7 +1,7 @@
 pkgbase = cache-clean-git
 	pkgdesc = Bounded-memory cleanup of reproducible caches and build artifacts, including full disks
 	pkgver = r2.73f386e
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/futpib/cache-clean
 	arch = x86_64
 	license = GPL-3.0-only
