@@ -1,7 +1,7 @@
 # Maintainer: Shisones <shisones745@proton.me>
 
 pkgname=waka-bin
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="A front-end for libalpm, inspired by nala (prebuilt binary)"
 url="https://github.com/Shisones/Waka"
@@ -12,7 +12,7 @@ provides=('waka')
 conflicts=('waka')
 depends=('glibc' 'gcc-libs' 'pacman')
 source=("waka-$pkgver-x86_64.tar.gz::https://github.com/Shisones/Waka/releases/download/v$pkgver/waka-$pkgver-x86_64.tar.gz")
-sha256sums=('4a6f12d067cc83b43834a33cae4f0b854ec7b6e4a4fbc7cccf614c8d8b1dab4b')
+sha256sums=('ee6565bc429f89b17d87b9d5a5c436446b88d4698b779cdde41949309309744c')
 
 package() {
     install -Dm755 "$srcdir/waka" "$pkgdir/usr/bin/waka"

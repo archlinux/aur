@@ -1,6 +1,6 @@
 pkgbase = waka-bin
 	pkgdesc = A front-end for libalpm, inspired by nala (prebuilt binary)
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/Shisones/Waka
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = waka-bin
 	provides = waka
 	conflicts = waka
 	options = !debug
-	source = waka-0.2.0-x86_64.tar.gz::https://github.com/Shisones/Waka/releases/download/v0.2.0/waka-0.2.0-x86_64.tar.gz
-	sha256sums = 4a6f12d067cc83b43834a33cae4f0b854ec7b6e4a4fbc7cccf614c8d8b1dab4b
+	source = waka-0.2.1-x86_64.tar.gz::https://github.com/Shisones/Waka/releases/download/v0.2.1/waka-0.2.1-x86_64.tar.gz
+	sha256sums = ee6565bc429f89b17d87b9d5a5c436446b88d4698b779cdde41949309309744c
 
 pkgname = waka-bin
