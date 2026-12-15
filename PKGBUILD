@@ -1,6 +1,6 @@
 # Maintainer: Akusen <akudesyn@gmail.com>
 pkgname=sinestesia
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Audio visualizer for Linux, a Genoma app in Bioma's style"
 arch=('any')
@@ -9,7 +9,7 @@ license=('MIT')
 # genoma cattura l'audio (genoma spectrum, PipeWire) e disegna tutto.
 depends=('genoma>=0.1.21' 'hicolor-icon-theme')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0cc947a079f534dd545a8813182513880df7545c465490c7276efd7245e508dc')
+sha256sums=('65c05ded5c2956a7ba39a34f48cb4b80107b4fa129dc037e70ce8875d172b719')
 
 package() {
   cd "Sinestesia-$pkgver"

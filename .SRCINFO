@@ -1,13 +1,13 @@
 pkgbase = sinestesia
 	pkgdesc = Audio visualizer for Linux, a Genoma app in Bioma's style
-	pkgver = 1.0.0
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/AkusenArcade/Sinestesia
 	arch = any
 	license = MIT
 	depends = genoma>=0.1.21
 	depends = hicolor-icon-theme
-	source = sinestesia-1.0.0.tar.gz::https://github.com/AkusenArcade/Sinestesia/archive/refs/tags/v1.0.0.tar.gz
-	sha256sums = 0cc947a079f534dd545a8813182513880df7545c465490c7276efd7245e508dc
+	source = sinestesia-1.1.0.tar.gz::https://github.com/AkusenArcade/Sinestesia/archive/refs/tags/v1.1.0.tar.gz
+	sha256sums = 65c05ded5c2956a7ba39a34f48cb4b80107b4fa129dc037e70ce8875d172b719
 
 pkgname = sinestesia
