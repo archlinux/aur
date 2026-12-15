@@ -45,9 +45,12 @@ post_upgrade() {
 }
 
 pre_remove() {
-    if [ -x /usr/lib/whoisthat/authorize-core ]; then
-        /usr/lib/whoisthat/authorize-core --remove-all >/dev/null 2>&1 || true
+    if [ -x /usr/lib/whoisthat/uninstall-cleanup ]; then
+        /usr/lib/whoisthat/uninstall-cleanup >/dev/null 2>&1 || true
     fi
     [ -x /usr/lib/whoisthat/install-init ] &&
         /usr/lib/whoisthat/install-init remove >/dev/null 2>&1 || true
+    if [ -x /usr/lib/whoisthat/authorize-core ]; then
+        /usr/lib/whoisthat/authorize-core --remove-all >/dev/null 2>&1 || true
+    fi
 }
