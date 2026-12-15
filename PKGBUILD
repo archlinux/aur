@@ -1,7 +1,8 @@
 # Maintainer: Sasha Marie te Rehorst <sasha.marieterehorst@gmail.com>
 pkgname=opencode-desktop-git
-pkgver=2.5.1.dev.r5164.g6a9c190
+pkgver=2.5.1.dev.r5165.g7e4df8c
 pkgrel=1
+upstream_base='2.5.1'
 pkgdesc='OpenCode desktop client (dev branch)'
 arch=('x86_64')
 url='https://github.com/anomalyco/opencode'
@@ -22,9 +23,7 @@ sha256sums=('SKIP'
 
 pkgver() {
     cd opencode
-    local _base
-    _base=$(git describe --tags --abbrev=0 --match 'v[0-9]*.[0-9]*.[0-9]*' 2>/dev/null | sed 's/^v//' || true)
-    if [ -z "$_base" ]; then _base='2.5.1'; fi
+    local _base="$upstream_base"
     printf '%s.dev.r%s.g%s' "$_base" \
         "$(git rev-list --count HEAD -- packages/desktop)" \
         "$(git rev-parse --short=7 "$(git log -1 --format=%H HEAD -- packages/desktop)")"
@@ -33,9 +32,7 @@ pkgver() {
 build() {
     cd opencode
 
-    local _base
-    _base=$(git describe --tags --abbrev=0 --match 'v[0-9]*.[0-9]*.[0-9]*' 2>/dev/null | sed 's/^v//' || true)
-    if [ -z "$_base" ]; then _base='2.5.1'; fi
+    local _base="$upstream_base"
     local _version="${_base}-dev-$(git rev-list --count HEAD -- packages/desktop)"
     export OPENCODE_RUNE_VERSION="$_version"
     export OPENCODE_RUNE_BUILD_CHANNEL='local'
