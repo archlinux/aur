@@ -1,7 +1,7 @@
 pkgbase = python-lgpio
 	pkgdesc = Python bindings for liblgpio (GPIO access on Raspberry Pi and other SBCs)
 	pkgver = 0.2.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = http://abyz.me.uk/lg/py_lgpio.html
 	arch = x86_64
 	arch = aarch64
