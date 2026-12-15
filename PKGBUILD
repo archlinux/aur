@@ -1,6 +1,6 @@
 pkgname=arch-update-manager-git
 _pkgname=arch-update-manager
-pkgver=3.6.1.r8.g80296b4
+pkgver=3.6.1.r9.gc9f724e
 pkgrel=1
 pkgdesc="A Linux Mint inspired GTK4-based update manager for Arch Linux (latest git)"
 arch=('x86_64')
@@ -19,7 +19,7 @@ optdepends=('paru: AUR helper support'
             'snapper: pre-update Btrfs snapshots'
             'aur-scanner: scan AUR packages for security issues'
             'rate-mirrors: refresh and rank the pacman mirror list')
-source=("$pkgname::git+https://github.com/destbg/arch-update-manager.git#commit=80296b465bf9ddedb4b1597357e7916c7e0815d5")
+source=("$pkgname::git+https://github.com/destbg/arch-update-manager.git#commit=c9f724eec0806433ac2ce9826fb0ebe97185f5ef")
 sha256sums=('SKIP')
 
 pkgver() {
