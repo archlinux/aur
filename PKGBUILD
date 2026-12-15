@@ -2,7 +2,7 @@
 
 _name=guidata
 pkgname="python-${_name}"
-pkgver=3.17.3
+pkgver=3.17.4
 pkgrel=1
 pkgdesc="guidata: Automatic GUI generation for easy dataset editing and display with Python"
 arch=("any")
@@ -16,7 +16,7 @@ optdepends=(
   "python-pytest: for running tests"
 )
 source=("$_name-$pkgver.tar.gz::https://github.com/PlotPyStack/${_name}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('fcdd1867c8f7047be99c319a3c274b21eab4691eab16bdf2dba9de9b4b81583e')
+sha256sums=('bfd945ad8c828588e8edc496975c3876caacc3d0eed709d9d6d24b94551d134e')
 
 build() {
   cd "${_name}-${pkgver}"
