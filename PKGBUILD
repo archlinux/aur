@@ -1,6 +1,6 @@
 # Maintainer: Sighthesia <sighthesia@qq.com>
 pkgname=mididash-bin
-pkgver=0.4.3
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="MIDI router with Lua scripting and a node based interface"
 arch=('x86_64')
@@ -19,11 +19,11 @@ depends=(
   'webkit2gtk-4.1'
 )
 source=(
-  "Mididash_${pkgver}_amd64.deb::https://github.com/tiagolr/mididash/releases/download/v0.4.3/Mididash_0.4.3_amd64.deb"
+  "Mididash_${pkgver}_amd64.deb::https://github.com/tiagolr/mididash/releases/download/v${pkgver}/Mididash_${pkgver}_amd64.deb"
   "LICENSE::https://raw.githubusercontent.com/tiagolr/mididash/master/LICENSE"
 )
 sha256sums=(
-  'a4fed93a4dd45e248a1cfec518aa0f1c083f4a270912ed17e24b3e78260a0ba3'
+  '298a6532fd505cc3488dd5182ed51a3b8bfbe1a11ec71d1d71a7d72fddda0686'
   '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
 )
 
