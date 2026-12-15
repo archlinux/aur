@@ -1,5 +1,5 @@
 pkgname=ttop
-pkgver=1.8.0
+pkgver=1.8.1
 pkgrel=1
 pkgdesc="System monitoring tool with historical data service, triggers and top-like TUI"
 url="https://github.com/inv2004/ttop"
