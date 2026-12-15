@@ -1,6 +1,6 @@
 pkgbase = lightdm-slick-greeter-mint-theme
 	pkgdesc = A slick-looking LightDM greeter. With additional options enabled
-	pkgver = 2.2.13
+	pkgver = 2.2.14
 	pkgrel = 1
 	url = https://github.com/linuxmint/slick-greeter
 	install = slick-greeter.install
@@ -25,9 +25,9 @@ pkgbase = lightdm-slick-greeter-mint-theme
 	provides = lightdm-slick-greeter
 	conflicts = lightdm-slick-greeter
 	backup = etc/lightdm/slick-greeter.conf
-	source = slick-greeter-2.2.13.tar.gz::https://github.com/linuxmint/slick-greeter/archive/2.2.13.tar.gz
+	source = slick-greeter-2.2.14.tar.gz::https://github.com/linuxmint/slick-greeter/archive/2.2.14.tar.gz
 	source = slick-greeter.conf
-	sha256sums = 31bf223c7b5a3e61e9b6a700f1052f69101fe02ee16e165c03f308606bbea379
+	sha256sums = b1420c2a54f88315ac948a3c899b304637ea2b9ae18c20e3d3e55439b427c5c7
 	sha256sums = 6ce9dda9e5f343e142926e7ed7aa127137214b823362653745cfe1f9d56c4492
 
 pkgname = lightdm-slick-greeter-mint-theme

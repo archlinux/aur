@@ -2,7 +2,7 @@
 
 pkgname=lightdm-slick-greeter-mint-theme
 _pkgname=slick-greeter
-pkgver=2.2.13
+pkgver=2.2.14
 pkgrel=1
 pkgdesc="A slick-looking LightDM greeter. With additional options enabled"
 arch=('x86_64')
@@ -44,7 +44,7 @@ source=(
     "${_pkgname}.conf"
 )
 sha256sums=(
-    '31bf223c7b5a3e61e9b6a700f1052f69101fe02ee16e165c03f308606bbea379'
+    'b1420c2a54f88315ac948a3c899b304637ea2b9ae18c20e3d3e55439b427c5c7'
     '6ce9dda9e5f343e142926e7ed7aa127137214b823362653745cfe1f9d56c4492'
 )
 
