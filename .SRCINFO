@@ -1,0 +1,27 @@
+pkgbase = oasis-player
+	pkgdesc = Desktop music player for Navidrome servers, with gapless playback, smart playlists and a zoomable artist cloud.
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://git.macocian.com/radumaco/oasis
+	arch = x86_64
+	license = GPL-3.0-or-later
+	license = OFL-1.1
+	makedepends = go
+	makedepends = vulkan-headers
+	depends = glibc
+	depends = mpv
+	depends = libglvnd
+	depends = libx11
+	depends = libxcb
+	depends = libxcursor
+	depends = libxfixes
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = wayland
+	optdepends = org.freedesktop.secrets: save the password between sessions
+	optdepends = vulkan-driver: render with Vulkan when OpenGL ES is unavailable
+	conflicts = oasis
+	source = oasis-player-0.1.0.tar.gz::https://git.macocian.com/radumaco/oasis/archive/v0.1.0.tar.gz
+	sha256sums = fbc40392c9ab9512e98ebb146b0d6df1a0d087bfa520d8144de9db1165abbea9
+
+pkgname = oasis-player
