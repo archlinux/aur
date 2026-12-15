@@ -1,6 +1,6 @@
 pkgbase = pg_sift
 	pkgdesc = Columnar analytics, column tables, and BM25 full-text search for PostgreSQL
-	pkgver = 6.0.0rc8
+	pkgver = 6.0.0rc9
 	pkgrel = 1
 	url = https://github.com/brauliobo/pg_sift
 	install = pg_sift.install
@@ -16,7 +16,7 @@ pkgbase = pg_sift
 	depends = lz4
 	depends = zstd
 	optdepends = curl: tiering to S3 and R2 object storage
-	source = pg_sift::git+https://github.com/brauliobo/pg_sift.git#tag=v6.0.0rc8
-	sha256sums = 426324faabc7492bc261b5b79b278c7207dfca8945599f42784ea93ff2d18fbc
+	source = pg_sift::git+https://github.com/brauliobo/pg_sift.git#tag=v6.0.0rc9
+	sha256sums = 0a448e817c1ddb9211e58f31edd439348d4d08a961779fdc71e74280a09abf4a
 
 pkgname = pg_sift
