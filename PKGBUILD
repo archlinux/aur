@@ -1,18 +1,18 @@
 # Maintainer: Emanuele Sparvoli <sparvoli@gmail.com>
 pkgname=openxlr
 pkgver=0.9.10
-pkgrel=1
+pkgrel=2
 pkgdesc="A Wave Link replacement for Linux: a PipeWire mixer with effects and an OpenDeck plugin for any microphone, plus full control of Elgato XLR interfaces and Wave microphones"
 arch=('x86_64')
 url="https://github.com/emaspa/openxlr"
 license=('GPL-3.0-only' 'BSD-3-Clause' 'MIT' 'Apache-2.0' 'CC0-1.0' 'OFL-1.1')
-depends=('aspnet-runtime>=10' 'pipewire' 'pipewire-pulse' 'wireplumber' 'libpulse' 'libusb' 'lilv'
+depends=('aspnet-runtime-10.0' 'pipewire' 'pipewire-pulse' 'wireplumber' 'libpulse' 'libusb' 'lilv'
          'fontconfig' 'libx11' 'libice' 'libsm' 'glib2' 'libsndfile' 'alsa-lib'
          'dbus')
 # mingw-w64-gcc builds the Windows plugin host, openxlr-winhost.exe, and
 # the helper links libdbus (from dbus, above) to ask RTKit for its thread. Wine
 # runs it and is not needed to build it.
-makedepends=('dotnet-sdk>=10' 'dotnet-targeting-pack>=10' 'lv2' 'pkgconf' 'python' 'cargo'
+makedepends=('dotnet-sdk-10.0' 'dotnet-targeting-pack-10.0' 'lv2' 'pkgconf' 'python' 'cargo'
              'mingw-w64-gcc')
 optdepends=('swh-plugins: software ClipGuard for the XLR Dock'
             'lsp-plugins-lv2: a starter set of LV2 plugins for the inserts'
