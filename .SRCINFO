@@ -1,6 +1,6 @@
 pkgbase = mintstick
 	pkgdesc = A graphical tool that allows you to format USB sticks and create bootable USB sticks.
-	pkgver = 1.7.1
+	pkgver = 1.7.2
 	pkgrel = 1
 	url = https://github.com/linuxmint/mintstick
 	arch = any
@@ -28,7 +28,7 @@ pkgbase = mintstick
 	depends = util-linux
 	depends = xapp
 	conflicts = mintstick-git
-	source = mintstick-1.7.1.tar.xz::http://packages.linuxmint.com/pool/main/m/mintstick/mintstick_1.7.1.tar.xz
-	sha256sums = 22bfcb36f7c88f9d435497846c171fab3bcae15716ae0137b09ff03cfaf364a2
+	source = mintstick-1.7.2.tar.xz::http://packages.linuxmint.com/pool/main/m/mintstick/mintstick_1.7.2.tar.xz
+	sha256sums = 54b2ec349e38f2a25ca098d19d9fdde69a11c76002828d0fb0191338a6d7f54e
 
 pkgname = mintstick
