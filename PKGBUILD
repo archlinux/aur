@@ -1,6 +1,6 @@
 # Maintainer: Jordon de Hoog <jordon.dehoog@gmail.com>
 pkgname=dfdu-bin
-pkgver=0.6.2
+pkgver=0.6.3
 pkgrel=1
 pkgdesc="Disk usage browser for the terminal"
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ conflicts=('dfdu')
 options=('!debug' '!strip')
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.xz::$url/releases/download/v$pkgver/dfdu-x86_64-unknown-linux-musl.tar.xz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.xz::$url/releases/download/v$pkgver/dfdu-aarch64-unknown-linux-musl.tar.xz")
-sha256sums_x86_64=('2386663c02e5efd60d53f354a9d4bc3b3823cb8af345f3ed73e008e9d10f5953')
-sha256sums_aarch64=('30d15b871ff5d9d6f4ced08c016f950e18f6e518b82051e97a704c63b24eb3b2')
+sha256sums_x86_64=('5b9b083d3bb110e6ad522e32c275803f8ce077f948eb828a7c67481893e2756d')
+sha256sums_aarch64=('c717898709b22750a3296abc43f383360e22cda4eff61d6762874414bfea3091')
 
 package() {
     cd "dfdu-$CARCH-unknown-linux-musl"
