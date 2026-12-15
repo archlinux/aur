@@ -6,7 +6,7 @@ pkgdesc="display-dhammapada"
 arch=('any')
 license=('GPLv3')
 url="https://gitlab.com/bodhi.zazen/display-dhammapada"
-depends=('fortune-mod-dhammapada-1.0' "bash")
+depends=('fortune-mod-dhammapada' 'bash' 'gawk')
 source=("dhammapada.about" "dhammapada.m.about" "dhammapada.de.about" "dhammapada.pl.about" "display-dhammapada" "display-dhammapada.1.gz")
 
 package() {
@@ -27,5 +27,5 @@ sha256sums=('55aed3bd5a0a80ecff5a6e5a65b5e9d579bbf600706856e83895b02fba539a7f'
             '2a67fe3c801483f5885342f34ed843fd7dd11100285a8eb38015187eab4e5245'
             'cd6dd5f178eab774f7caf55f72747ca6cf9d0be98c74f725acc883f687a31a8f'
             '0aec40c21d9be7c384f8250e371b39b025a00dde62d8a7b3b5fce5f35156112c'
-            '849ad64a9ad040eff24395fe9dc49bf770262bfadd52253b9ef1512311aec547'
-            'cfc7393d1c2319104e8b0740f88384c8927276300b7828d3a2f2b35d7fc9887f')
+            '5b78b33dedaf1f3fc98c4407c91bd97ba5b2f415ce9d081aa9523f21e509e3dc'
+            '0595214576769921791106f7f803d93647595f85b5b9fce7a404c464ecf04279')

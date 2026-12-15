@@ -33,7 +33,7 @@ Translations are optional, if not given set by locale (Richards for English)
 # test number of arguments	
 if [[ "$#" -gt 2 ]]; then printf "%s\n" "$USAGE" ;  exit 1 ; fi
 
- GAWK=$(which gawk)
+ GAWK=$(command -v gawk)
 
  trans (){
         case "$lang"  in
@@ -121,8 +121,4 @@ local A_PATH="/usr/share/display-dhammapada"
 "$GAWK" -v RS=% -v num="$verse" '$0 ~ "\\<" num "\\>"' "$F_PATH"/"$TRANS"
 }
 
-if [[ -z "$2@" ]] ; then
-	6erse "$1"
-else
-	verse "$1" "$2"
-fi
+verse "$1" "$2"
