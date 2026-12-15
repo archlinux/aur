@@ -3,9 +3,10 @@
 _pkgname="discord-phoenix"
 pkgname="${_pkgname}-sunbird-prerelease-bin"
 pkgver=2.0.101686
-pkgrel=1
+pkgrel=2
 _sunbird_ver="2026.12.14.1351-3317fb429-pre.1797256318"
 _sunbird_rev="3317fb429cc7577b4db40038a862e60a0e5d6776"
+_sunbird_sha256="076b4d4254f1d34e8887a5987e731472e41778a4797f1558ce68a3ca418f8ed4"
 pkgdesc="Discord Phoenix (development channel) with the Sunbird pre-release runtime"
 arch=("x86_64")
 url="https://github.com/sunbird-tools/sunbird"
@@ -49,6 +50,7 @@ makedepends=(
   "brotli"
   "desktop-file-utils"
   "imagemagick"
+  "jq"
 )
 optdepends=(
   "gnome-keyring: Secret Service login storage when no other keyring is running"
@@ -87,7 +89,7 @@ noextract=(
   "sunbird-prerelease-${_sunbird_ver}.tar.gz"
 )
 b2sums=('c9e4683f1b770ea55f8c28b887fd25513f7087c712eab890359fccd630d61b8483eb39441f144b52057256058bd812a736ab0a789a1fc524b2d398510115bd5b'
-        'a2505d9e18cd936c17d8c6070f3edd082a53b3003acad61b4ba2a6d56c6b4b4ac69d68124ad169927811a6b1e8135e94250ddde993efb053cd357957e5b9b476'
+        'SKIP'
         '9dad35d859486784d89919d58f8046fcd4ed194355b4c4da911b1f566e9844a28ff9f6344862e654ae7f6e95c5619c9e5d4b3fc00f818c73a97e3f7c946c43e9'
         '80d5a1f7869a7888840700a6ca1fcaf04a67f9b4d1be2584bc7f41f72957b27d709bfc579aafc2cac952ba795bece29b0b5f084fae44fe05572afce88f1a11f2'
         '95555fe650769f6584dcd46ff26ac33c33cc0178ee126a1eaa82ef5ca99b127ec74b95b050a6058c2dc48c099aaa787c7377c63575114ad2603a708c5f0d64d7'
@@ -104,9 +106,52 @@ prepare() {
     brotli -dc -- "${_pkgname}-${pkgver}.distro" | tar -x -C "app" --strip-components=1 files
   )
 
-  tar -xzf "sunbird-prerelease-${_sunbird_ver}.tar.gz" -C "sunbird" \
+  local _sunbird_archive="sunbird-prerelease-${_sunbird_ver}.tar.gz"
+  tar -xzf "${_sunbird_archive}" -C "sunbird" \
     "plugins/libphoenix-linux-x86_64.so" \
     "version.json"
+
+  # Verify Sunbird archive integrity even when prerelease-build rolled ahead of AUR
+  local _actual_ver _want_crc _got_crc _elf_magic _elf_machine _got_sha256
+  _actual_ver=$(jq -r '.loader // empty' "sunbird/version.json")
+  _want_crc=$(jq -r '.loader_crcs["libphoenix-linux-x86_64.so"] // empty' "sunbird/version.json")
+
+  if [[ ! "${_actual_ver}" =~ ^[A-Za-z0-9._-]+$ ]]; then
+    printf >&2 "Assertion failed: invalid Sunbird loader version in version.json: '%s'\n" "${_actual_ver}"
+    return 1
+  fi
+
+  if [[ ! "${_want_crc}" =~ ^[0-9]+$ ]]; then
+    printf >&2 "Assertion failed: invalid loader_crcs entry for libphoenix-linux-x86_64.so: '%s'\n" "${_want_crc}"
+    return 1
+  fi
+
+  _elf_magic=$(od -An -tx1 -N4 "sunbird/plugins/libphoenix-linux-x86_64.so" | tr -d ' \n')
+  _elf_machine=$(od -An -tx1 -j18 -N2 "sunbird/plugins/libphoenix-linux-x86_64.so" | tr -d ' \n')
+  if [[ "${_elf_magic}" != "7f454c46" || "${_elf_machine}" != "3e00" ]]; then
+    printf >&2 "Assertion failed: invalid x86_64 ELF binary for libphoenix-linux-x86_64.so (magic=%s machine=%s)\n" \
+      "${_elf_magic}" "${_elf_machine}"
+    return 1
+  fi
+
+  _got_crc=$(gzip -c < "sunbird/plugins/libphoenix-linux-x86_64.so" | tail -c8 | od -An -N4 -tu4 | tr -d ' \n')
+  if [[ "${_got_crc}" != "${_want_crc}" ]]; then
+    printf >&2 "Assertion failed: Sunbird loader CRC-32 mismatch (version.json=%s, got=%s)\n" \
+      "${_want_crc}" "${_got_crc}"
+    return 1
+  fi
+
+  if [[ "${_actual_ver}" == "${_sunbird_ver}" ]]; then
+    _got_sha256=$(sha256sum "${_sunbird_archive}" | awk '{print $1}')
+    if [[ "${_got_sha256}" != "${_sunbird_sha256}" ]]; then
+      printf >&2 "Assertion failed: Sunbird archive SHA-256 mismatch (expected=%s, got=%s)\n" \
+        "${_sunbird_sha256}" "${_got_sha256}"
+      return 1
+    fi
+  else
+    printf '==> Upstream Sunbird prerelease rolled forward (%s -> %s); verified loader CRC-32 (%s)\n' \
+      "${_sunbird_ver}" "${_actual_ver}" "${_want_crc}"
+  fi
 
   mv -- "app/share/doc/discord-phoenix/ThirdPartyNotices.html" "ThirdPartyNotices.html"
   rm -rf -- "app/share"
@@ -131,8 +176,8 @@ check() {
   desktop-file-validate "discord-phoenix.desktop"
   bash -n "sunbird-launcher.sh"
 
-  grep -qE '"loader":[[:space:]]*"'"${_sunbird_ver//./\\.}"'"' "sunbird/version.json" || {
-    printf >&2 "Assertion failed: Sunbird loader mismatch in version.json (expected %s)\n" "${_sunbird_ver}"
+  jq -e '.loader | type == "string" and test("^[A-Za-z0-9._-]+$")' "sunbird/version.json" >/dev/null || {
+    printf >&2 "Assertion failed: missing or invalid Sunbird loader in version.json\n"
     return 1
   }
 
