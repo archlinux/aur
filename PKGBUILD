@@ -1,7 +1,7 @@
 # Maintainer: Vadim Yanitskiy <fixeria@osmocom.org>
 
 pkgname=libuhd-umtrx
-pkgver=1.0.19.r13.gfbc40e0
+pkgver=1.0.19.r14.gcdae904
 pkgrel=1
 pkgdesc="Fairwaves UmTRX module for libuhd"
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('GPL-3.0-or-later')
 depends=('libuhd' 'boost-libs')
 makedepends=('git' 'cmake' 'boost')
 _gitname=UHD-Fairwaves
-_gitcommit=fbc40e06d6ec120524150ae33c6598b0c122651f
+_gitcommit=cdae904f6b5682a56d37b330f3d5669c7af73bcf
 source=("git+https://github.com/fixeria/${_gitname}#commit=${_gitcommit}")
 sha1sums=('SKIP')
 

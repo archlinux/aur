@@ -1,6 +1,6 @@
 pkgbase = libuhd-umtrx
 	pkgdesc = Fairwaves UmTRX module for libuhd
-	pkgver = 1.0.19.r13.gfbc40e0
+	pkgver = 1.0.19.r14.gcdae904
 	pkgrel = 1
 	url = https://github.com/fairwaves/UHD-Fairwaves
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = libuhd-umtrx
 	makedepends = boost
 	depends = libuhd
 	depends = boost-libs
-	source = git+https://github.com/fixeria/UHD-Fairwaves#commit=fbc40e06d6ec120524150ae33c6598b0c122651f
+	source = git+https://github.com/fixeria/UHD-Fairwaves#commit=cdae904f6b5682a56d37b330f3d5669c7af73bcf
 	sha1sums = SKIP
 
 pkgname = libuhd-umtrx
