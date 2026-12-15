@@ -2,16 +2,16 @@
 # Maintainer: Levon Haykazyan <haykazyan@zoho.com>
 
 pkgname=peachq
-pkgver=0.92.20261125
+pkgver=0.94.20261210
 pkgrel=1
 pkgdesc="Open-source implementation of the q programming language"
 arch=('x86_64' 'aarch64')
 url="https://github.com/peachq-org/peachq"
-license=('MIT' 'Apache-2.0')
+license=('BSL-1.1')
 depends=('glibc')
 makedepends=('gcc' 'make')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('7978643c273224cd5bde5937949fcd8df462d8b6093da2a9b23780a742c5cf64')
+sha256sums=('e7325cdd5488c300082e11b1262d71601ea50e684336c9c655d4dae6bd676b08')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"
