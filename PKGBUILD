@@ -2,7 +2,7 @@
 
 pkgbase=treelite
 pkgname=(treelite python-treelite)
-pkgver=4.8.1
+pkgver=5.0.0
 pkgrel=1
 pkgdesc="Universal model exchange and serialization format for decision tree forests"
 arch=($CARCH)
@@ -33,7 +33,7 @@ makedepends=(
 checkdepends=()
 optdepends=()
 source=("${pkgbase}::git+${url}.git#tag=${pkgver}")
-sha256sums=('663cbb2a3dd6346d2cbc4b49f5e2ac66d520f0cb47fed62cfdf50930b87ee826')
+sha256sums=('b25e9bfc522f3ac0b7d3d513e65dcba51929d771bdc53ed5357520feaefe4529')
 options=()
 
 prepare() {

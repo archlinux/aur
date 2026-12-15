@@ -1,6 +1,6 @@
 pkgbase = treelite
 	pkgdesc = Universal model exchange and serialization format for decision tree forests
-	pkgver = 4.8.1
+	pkgver = 5.0.0
 	pkgrel = 1
 	url = https://github.com/dmlc/treelite
 	arch = x86_64
@@ -22,8 +22,8 @@ pkgbase = treelite
 	makedepends = python-wheel
 	makedepends = python-setuptools
 	makedepends = mdspan
-	source = treelite::git+https://github.com/dmlc/treelite.git#tag=4.8.1
-	sha256sums = 663cbb2a3dd6346d2cbc4b49f5e2ac66d520f0cb47fed62cfdf50930b87ee826
+	source = treelite::git+https://github.com/dmlc/treelite.git#tag=5.0.0
+	sha256sums = b25e9bfc522f3ac0b7d3d513e65dcba51929d771bdc53ed5357520feaefe4529
 
 pkgname = treelite
 	arch = x86_64
