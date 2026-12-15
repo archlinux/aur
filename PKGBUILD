@@ -1,8 +1,8 @@
 # Maintainer: Chocobo1 <chocobo1 AT archlinux DOT net>
 
 pkgname=libbz2-rs-sys
-pkgver=0.2.7
-pkgrel=2
+pkgver=0.2.8
+pkgrel=1
 pkgdesc="An implementation of bzip2 in pure Rust available as a C dynamic library"
 arch=('i686' 'x86_64')
 url="https://github.com/trifectatechfoundation/libbzip2-rs"
@@ -11,7 +11,7 @@ makedepends=('cargo' 'cargo-c')
 provides=('libbz2_rs.so')
 options=('staticlibs')
 source=("$pkgname-$pkgver-src.tar.gz::https://github.com/trifectatechfoundation/libbzip2-rs/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f05ad4010051d513abc3d13656686b60a88f1338db089d33d00f023e0952377b')
+sha256sums=('d1bcc3df5d09fe986a5a8539075b3ca3f672e067b098429a2704753086bcded8')
 
 
 prepare() {
