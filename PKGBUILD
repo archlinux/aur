@@ -1,6 +1,6 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=vencord-installer
-pkgver=1.5.2
+pkgver=1.5.3
 pkgrel=1
 pkgdesc="A cross platform gui/cli app for installing Vencord"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('GPL-3.0-only')
 depends=('hicolor-icon-theme' 'glibc' 'libgcc' 'libstdc++' 'libglvnd')
 makedepends=('go' 'git' 'libxrandr' 'libxcursor' 'libxinerama' 'libxi')
 source=("${pkgname}::git+$url.git#tag=v${pkgver}")
-sha256sums=('7723fdce2a9b0816c8cdb102777075dc7ac049a2c14f2d69a9f1fc038f8bb81e')
+sha256sums=('87bb63b7cd3278d535085b2ef70c8e8dbfba1c0ac796138b9ee375986d4287f7')
 
 prepare() {
 	cd "$srcdir/$pkgname"
