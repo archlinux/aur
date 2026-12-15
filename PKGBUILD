@@ -1,7 +1,7 @@
 # Maintainer: Damon Blais <damon.blais@gmail.com>
 
 pkgname=heft-bin
-pkgver=0.14.0
+pkgver=0.14.1
 pkgrel=1
 pkgdesc="Read-only Linux TUI for application-weight process accounting"
 arch=('x86_64' 'aarch64')
@@ -19,9 +19,9 @@ _url_rel="$url/releases/download/v$pkgver"
 source=("heft-completions-man-$pkgver.tar.gz::$_url_rel/heft-completions-man.tar.gz")
 source_x86_64=("heft-$pkgver-x86_64::$_url_rel/heft-x86_64-unknown-linux-musl")
 source_aarch64=("heft-$pkgver-aarch64::$_url_rel/heft-aarch64-unknown-linux-musl")
-sha256sums=('0efbff0dff39e15d68ccc1c5f025aa95b53f9c0918e19aa788039da97a38cff0')
-sha256sums_x86_64=('197789fc86c1c76b52ff6727be67e0ca631ae6284e81286ba9812b24d0acc34a')
-sha256sums_aarch64=('e94e07885fef44a80d07dc0c5a67b474f3ca53dc91915187986a2d4b1d60f4f1')
+sha256sums=('48824496b3613a568aad4a12454b4372f7a3153f776015301643f25ae3ad91bb')
+sha256sums_x86_64=('9a53faef466bb8ad9610762102ba510cb4e10becf6dced37d7bd3a74edf03385')
+sha256sums_aarch64=('ed847ed9c2a6a4d0157231446119c317fec585b136ee2b02542d7b247c3d2880')
 
 package() {
   # Apache-2.0 is an SPDX common licence shipped in /usr/share/licenses/spdx
