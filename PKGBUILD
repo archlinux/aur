@@ -1,7 +1,7 @@
 # Maintainer: Chocobo1 <chocobo1 AT archlinux DOT net>
 
 pkgname=igb
-pkgver=5.20.93
+pkgver=5.20.99
 pkgrel=1
 pkgdesc="Driver for Intel ethernet network connection"
 arch=('i686' 'x86_64')
@@ -10,7 +10,7 @@ license=('GPL-2.0-or-later')
 depends=('linux')
 makedepends=('linux-headers' 'zstd')
 source=("$pkgname-$pkgver-src.tar.gz::https://github.com/intel/ethernet-linux-igb/releases/download/v$pkgver/igb-$pkgver.tar.gz")
-sha256sums=('90761fe2f7a53d45b23a4cc69c875fab0f8889535d0fcbcc92bd4c0e4e763c1f')
+sha256sums=('8a0229522638d3dfa076b62fea95a3309e755a06fb61dc99bce2763e4637d5f2')
 
 
 build() {
