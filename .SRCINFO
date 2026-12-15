@@ -1,7 +1,7 @@
 pkgbase = tortoisehg
 	pkgdesc = Graphical tools for Mercurial
-	pkgver = 7.2.2
-	pkgrel = 2
+	pkgver = 7.2.6
+	pkgrel = 1
 	url = https://foss.heptapod.net/mercurial/tortoisehg/thg
 	arch = any
 	license = GPL
@@ -17,9 +17,7 @@ pkgbase = tortoisehg
 	depends = python-pyqt6
 	optdepends = python-pygments: syntax highlighting
 	optdepends = python-nautilus: Python binding for Nautilus components
-	source = https://www.mercurial-scm.org/release/tortoisehg/targz/tortoisehg-7.2.2.tar.gz
-	source = https://foss.heptapod.net/mercurial/tortoisehg/thg/-/commit/ff01aa72ea781c0dc689a9fa82931b15afccedb8.diff
-	sha256sums = 2812d76e2436a7e9af30cd3f536d844304a3d8d20eda2daf234661985f207383
-	sha256sums = afb421b452fc7b6aad6ffea4da4f51d29f1ffe5a86c3fa1e18e25f2830e3ae95
+	source = https://www.mercurial-scm.org/release/tortoisehg/targz/tortoisehg-7.2.6.tar.gz
+	sha256sums = a9fb42e38b0f5f6162773fd5bcfcd414770ebbc304c4cd24da4725cc68dcba4f
 
 pkgname = tortoisehg
