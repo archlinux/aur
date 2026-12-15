@@ -1,6 +1,6 @@
 pkgbase = soroi-docs-bin
 	pkgdesc = Docs: documents on real pages on this computer, .docx and PDF, with optional Soroi sync (prebuilt binary)
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/soroistack/soroi-desktop
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = soroi-docs-bin
 	provides = soroi-docs
 	conflicts = soroi-docs
 	options = !debug
-	source_x86_64 = soroi-docs-0.4.0-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-docs-v0.4.0/soroi-docs-v0.4.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = a92b9204f909b61271f724187c3fcb49d3f059a6be0d64ed726ee7b07685e825
+	source_x86_64 = soroi-docs-0.4.1-x86_64.tar.gz::https://github.com/soroistack/soroi-desktop/releases/download/soroi-docs-v0.4.1/soroi-docs-v0.4.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 4937f31c85bdb300f8c6b6f8298690a7cf93668565d41caebe97d81603535c39
 
 pkgname = soroi-docs-bin
