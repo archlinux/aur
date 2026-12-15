@@ -130,7 +130,8 @@ prepare() {
   # with dotnet-build-deps-10.0-bin.
   mkdir -p nuget-local
   local _artifacts _nupkg _version
-  for _artifacts in /usr/share/dotnet/source-built-artifacts/Private.SourceBuilt.Artifacts.*.tar.gz; do
+  # Only its .NET's: those of other .NET versions share the folder
+  for _artifacts in /usr/share/dotnet/source-built-artifacts/Private.SourceBuilt.Artifacts."$_dotnetsdkver".*.tar.gz; do
     [[ -f "$_artifacts" ]] || continue
     bsdtar -xf "$_artifacts" -C nuget-local "${_arcadepackages[@]/%/.*.nupkg}"
   done
