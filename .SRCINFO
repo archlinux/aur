@@ -1,17 +1,15 @@
 pkgbase = marksman-git
 	pkgdesc = Write Markdown with code assist and intelligence in the comfort of your favourite editor.
-	pkgver = r516.4340227
+	pkgver = r533.5cee45b
 	pkgrel = 2
 	url = https://github.com/artempyanykh/marksman
 	arch = x86_64
 	arch = aarch64
 	license = GPL
-	makedepends = dotnet-sdk-10.0
+	makedepends = dotnet-sdk-11.0
 	makedepends = git
-	depends = dotnet-runtime-10.0
+	depends = dotnet-runtime-11.0
 	source = marksman-git::git+https://github.com/artempyanykh/marksman.git#branch=main
-	source = use-net10.patch
-	sha256sums = SKIP
 	sha256sums = SKIP
 
 pkgname = marksman-git
