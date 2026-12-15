@@ -1,6 +1,6 @@
 pkgbase = rocm-nightly-gfx1151-bin
 	pkgdesc = AMD ROCm Nightly Release (gfx1151) - Monolithic Install
-	pkgver = 10.4.0a20261214
+	pkgver = 10.4.0a20261215
 	pkgrel = 1
 	url = https://nightly.repo.amd.com
 	arch = x86_64
@@ -66,7 +66,7 @@ pkgbase = rocm-nightly-gfx1151-bin
 	provides = rocm-opencl-sdk
 	provides = rocm-opencl-runtime
 	provides = rocm-ml-sdk
-	provides = rocm=10.4.0a20261214
+	provides = rocm=10.4.0a20261215
 	provides = opencl-driver
 	conflicts = amdsmi
 	conflicts = rocm-core
@@ -127,7 +127,7 @@ pkgbase = rocm-nightly-gfx1151-bin
 	conflicts = rocm
 	options = !strip
 	options = !debug
-	source = https://nightly.repo.amd.com/rocm/core/tarball/therock-dist-linux-gfx1151-10.4.0a20261214.tar.gz
-	sha256sums = 9dc26ad1467eefa2c31c049b44bfcd7bad8abfa3f8ad9e71804c6bd3d328fc21
+	source = https://nightly.repo.amd.com/rocm/core/tarball/therock-dist-linux-gfx1151-10.4.0a20261215.tar.gz
+	sha256sums = 7e7762a8fb76fe0d516ec68376fed6c5f8b9831dd7480a932fa18ba776777114
 
 pkgname = rocm-nightly-gfx1151-bin
