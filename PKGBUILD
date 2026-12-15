@@ -1,6 +1,6 @@
 # Maintainer: Forest Ames <fox dot ames at smallfox dot io>
 pkgname=multiworld-gg-bin
-pkgver=0.7.283
+pkgver=0.7.284
 pkgrel=1
 pkgdesc="MultiworldGG Multi-Game Randomizer and Server - Fork of Archipelago"
 arch=('x86_64')
@@ -13,7 +13,7 @@ optdepends=('xdg-terminal-exec: Better terminal support')
 makedepends=()
 checkdepends=()
 source=("https://github.com/MultiworldGG/MultiworldGG/releases/download/${pkgver}/MultiworldGG_${pkgver}_linux-x86_64.tar.gz")
-sha256sums=('a835177c9498987457ef605e93307edb6fde33cc88ddd52b4d14888097fe33ec')
+sha256sums=('5ea6767288d0d4ab8e297d8eca56dadc1849efb56d1d07192abb0a8eab7c4e21')
 
 package() {
   install -d "$pkgdir/opt"
