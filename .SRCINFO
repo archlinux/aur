@@ -1,6 +1,6 @@
 pkgbase = kanban
 	pkgdesc = Terminal-based kanban board with MCP server integration
-	pkgver = 0.13.2
+	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://github.com/kanban-rs/kanban
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = kanban
 	license = Apache-2.0
 	makedepends = rust
 	makedepends = cargo
-	source = kanban-0.13.2.tar.gz::https://github.com/kanban-rs/kanban/archive/v0.13.2.tar.gz
-	sha256sums = 2f8590802ce94171275e9fd7a889462b347823a55d601e77353cc92353935915
+	source = kanban-0.14.0.tar.gz::https://github.com/kanban-rs/kanban/archive/v0.14.0.tar.gz
+	sha256sums = 560a98f121f314e9d5c0374b74c734deb215e7e752930fe630a6851cac27ae64
 
 pkgname = kanban
