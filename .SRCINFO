@@ -1,6 +1,6 @@
 pkgbase = nbfc-linux
 	pkgdesc = Lightweight C port of NoteBook FanControl (no Mono required)
-	pkgver = 0.5.6
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/nbfc-linux/nbfc-linux
 	arch = i686
@@ -19,7 +19,7 @@ pkgbase = nbfc-linux
 	depends = stress-ng
 	provides = nbfc
 	conflicts = nbfc
-	source = nbfc-linux-0.5.6.tar.gz::https://github.com/nbfc-linux/nbfc-linux/archive/refs/tags/0.5.6.tar.gz
-	sha256sums = bb4ebb1f160ad743c09cc355254e8d221fd9c906730d9eb69f027e7f133c4a0d
+	source = nbfc-linux-1.0.0.tar.gz::https://github.com/nbfc-linux/nbfc-linux/archive/refs/tags/1.0.0.tar.gz
+	sha256sums = acf8a300efc4d4390415b801363118534f0b129f4dc1de2034cfa652c65c58c6
 
 pkgname = nbfc-linux
