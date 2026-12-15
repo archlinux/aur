@@ -1,6 +1,6 @@
 # Maintainer: Marley <warburtonmarley@proton.me>
 pkgname=ryzenadj-gtk
-pkgver=1.9.0
+pkgver=1.9.1
 pkgrel=1
 
 pkgdesc="A modern, polished GTK4/Libadwaita graphical wrapper for ryzenadj (AMD power management adjustment tool)."
@@ -11,7 +11,7 @@ install=ryzenadj-gtk.install
 depends=('python>=3.11' 'python-gobject' 'gtk4>=4.16' 'libadwaita>=1.6' 'ryzenadj')
 optdepends=('ryzen_smu-dkms-git: enhanced hardware monitoring and control')
 source=("$pkgname-$pkgver-$pkgrel.tar.gz::https://github.com/marleylinux/Ryzenadj-gtk/archive/refs/tags/v${pkgver}-${pkgrel}.tar.gz")
-sha256sums=('072e51ef3d161cbdf2a754b8f0f6b68c8fb004c412609cea1990ebe571af56b0')
+sha256sums=('d7683b583640b328895fbfd2e7413b3abc7ae380cc467b014860df8ef5d0621d')
 
 
 package() {
@@ -22,6 +22,7 @@ package() {
   install -m644 src/*.py "$pkgdir/usr/share/ryzenadj-gtk/"
   chmod 755 "$pkgdir/usr/share/ryzenadj-gtk/app.py"
   install -m755 src/ryzenadj-gtk-timer.sh "$pkgdir/usr/share/ryzenadj-gtk/ryzenadj-gtk-timer.sh"
+  install -m755 src/ryzenadj-gtk-sysfs.sh "$pkgdir/usr/share/ryzenadj-gtk/ryzenadj-gtk-sysfs.sh"
 
   # put our graphics and logos in the asset folder
   install -d "$pkgdir/usr/share/ryzenadj-gtk/assets"
@@ -61,8 +62,7 @@ package() {
 %wheel ALL=(ALL) NOPASSWD: /usr/bin/systemctl disable --now ryzenadj-gtk-persist.timer
 %wheel ALL=(ALL) NOPASSWD: /usr/bin/systemctl is-enabled ryzenadj-gtk-persist.timer
 %wheel ALL=(ALL) NOPASSWD: /usr/share/ryzenadj-gtk/ryzenadj-gtk-timer.sh
-%wheel ALL=(ALL) NOPASSWD: /usr/bin/tee /sys/class/drm/card*/device/pp_od_clk_voltage
-%wheel ALL=(ALL) NOPASSWD: /usr/bin/tee /sys/class/drm/card*/device/power_dpm_force_performance_level
+%wheel ALL=(ALL) NOPASSWD: /usr/share/ryzenadj-gtk/ryzenadj-gtk-sysfs.sh
 WRAPPER
   chmod 440 "$pkgdir/etc/sudoers.d/ryzenadj-gtk"
 
