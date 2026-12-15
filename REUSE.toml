@@ -4,7 +4,6 @@ version = 1
 path = [
   "PKGBUILD",
   "README.md",
-  "bridge-mcp-ghidra.sh",
   "keys/**",
   ".SRCINFO",
   ".gitignore",
