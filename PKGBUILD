@@ -7,7 +7,7 @@ _appexec=${_appname}-editor
 pkgname=${_appname}
 pkgdesc="A lightweight TUI IDE for making quick in-the-moment edits"
 
-pkgver=0.15.2
+pkgver=0.16.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,7 +27,7 @@ depends=('glibc' 'libgcc' 'libstdc++')
 options=(!strip)
 
 source=("${pkgname}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz")
-sha256sums=('9f2123cca3082f410e7b69ef9866d457ce97d74fab03247dd9a1f74159d2eeb5')
+sha256sums=('5773d7de234eb2a94ffc15016d4eaea83e7b274140327cfb6c0a596926077b78')
 
 
 build() {
