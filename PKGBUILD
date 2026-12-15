@@ -37,7 +37,7 @@ build() {
 
 check() {
     cd "$srcdir/zondd" || return
-    cargo test --frozen --release -p zondctl --test client_logging -- --test-threads=1
+    cargo test --frozen --release --workspace --test client_logging -- --test-threads=1
 }
 
 package() {
