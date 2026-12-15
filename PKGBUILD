@@ -1,6 +1,6 @@
 # Maintainer: Artem Vlasenko <artemvlas at proton dot me>
 pkgname=qmicroz
-pkgver=0.6
+pkgver=0.7
 pkgrel=1
 pkgdesc="Minimalist Zip/Unzip library. C++/Qt wrapper over miniz."
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('qt6-base')
 makedepends=('cmake')
 
 source=(https://github.com/artemvlas/qmicroz/archive/refs/tags/v$pkgver.tar.gz)
-sha256sums=(e5257057b055340500ac5a2cee5c6198f54796f3235ad19256bfd6fd61c58b3b)
+sha256sums=(0df1baf4303f3fa9d44c505ec55d5facf2aebb85161154807884b011a0662274)
 
 build() {
 	cd "$pkgname-$pkgver"

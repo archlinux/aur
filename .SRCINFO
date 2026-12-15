@@ -1,13 +1,13 @@
 pkgbase = qmicroz
 	pkgdesc = Minimalist Zip/Unzip library. C++/Qt wrapper over miniz.
-	pkgver = 0.6
+	pkgver = 0.7
 	pkgrel = 1
 	url = https://github.com/artemvlas/qmicroz
 	arch = x86_64
 	license = MIT
 	makedepends = cmake
 	depends = qt6-base
-	source = https://github.com/artemvlas/qmicroz/archive/refs/tags/v0.6.tar.gz
-	sha256sums = e5257057b055340500ac5a2cee5c6198f54796f3235ad19256bfd6fd61c58b3b
+	source = https://github.com/artemvlas/qmicroz/archive/refs/tags/v0.7.tar.gz
+	sha256sums = 0df1baf4303f3fa9d44c505ec55d5facf2aebb85161154807884b011a0662274
 
 pkgname = qmicroz
