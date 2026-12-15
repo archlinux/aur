@@ -15,20 +15,20 @@ source=("${pkgname}::git+https://git.sr.ht/~kennylevinsen/pam_fde_boot_pw")
 sha256sums=('SKIP')
 
 pkgver() {
-  cd "${pkgname}"
-  printf "0.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+	cd "${pkgname}"
+	printf "0.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
 build() {
-  cd "${pkgname}"
-  arch-meson build
-  meson compile -C build
+	cd "${pkgname}"
+	arch-meson build
+	meson compile -C build
 }
 
 package() {
-  cd "${pkgname}"
-  DESTDIR="$pkgdir" meson install -C build
-  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
+	cd "${pkgname}"
+	DESTDIR="$pkgdir" meson install -C build
+	install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
 
 # vim:set ts=2 sw=2 et:
