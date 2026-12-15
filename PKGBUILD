@@ -1,6 +1,6 @@
 # Maintainer: John Oberhauser <j.aur@obez.io>
 pkgname=okshell
-pkgver=0.18.0
+pkgver=0.19.0
 pkgrel=1
 pkgdesc="A customizable shell for Hyprland"
 license=('GPL-3.0-only')
@@ -29,7 +29,7 @@ makedepends=(
 )
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('f319b3f309d094e23543e60e96624bf77cf2dedb08473d645871fa8f3559d02d')
+sha256sums=('639ff71cb61a3c93b76f038f6c0d9ac17a277bac6391fa6404df249546ee19e8')
 
 build() {
     cd "OkShell-$pkgver"
