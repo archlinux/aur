@@ -1,4 +1,4 @@
-# Offline smoke test of PSResourceGet, which is built differently from upstream (psresourceget-net10.patch):
+# Offline smoke test of PSResourceGet, which is built differently from upstream (psresourceget-net11.patch):
 # publish a module to a local folder repository, then find, install, import, save and uninstall it
 param(
     # Folder to put the repository and the test module into

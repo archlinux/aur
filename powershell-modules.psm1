@@ -250,7 +250,7 @@ function Build-PSResourceGetModule {
     $moduleName = 'Microsoft.PowerShell.PSResourceGet'
     $project = Join-Path $SourcePath "src/code/$moduleName.csproj"
     # Upstream publishes for its only target framework, .NET Framework, also for PowerShell 7. This is
-    # built for .NET instead (psresourceget-net10.patch).
+    # built for .NET instead (psresourceget-net11.patch).
     $framework = (Get-ProjectXml $project).SelectSingleNode('//TargetFrameworks').InnerText
     $publish = Publish-ModuleProject -Path $project -NuGetConfig $NuGetConfig -Framework $framework `
         -OutputPath (Join-Path $SourcePath 'publish')

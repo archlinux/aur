@@ -29,21 +29,24 @@
 #######################################################################
 
 pkgname=powershell
-pkgver=7.6.11
+pkgver=7.7.1
 pkgrel=1
 pkgdesc="A cross-platform automation and configuration tool/framework"
 arch=(x86_64 aarch64)
 url='https://microsoft.com/PowerShell'
 license=(MIT)
 options=(!debug)
-_dotnetsdkver="10.0"
+# PowerShell 7.7 runs on .NET 11, Arch Linux's current .NET; 7.6, the long-term support release,
+# on .NET 10 (powershell-lts)
+_dotnetsdkver="11.0"
 # PowerShell-Native has no tag for the version PowerShell uses (700.0.2), it was published from this commit
 _psnativecommit="f24d5494b373de20ec3e3d2fdc7c3fc98af1f9f1"
 # The modules PowerShell bundles (src/Modules/PSGalleryModules.csproj) are built from source as well.
 # Most of their releases aren't tagged, so these are commits:
-_psresourcegetver="1.2.1"
+_psresourcegetver="1.3.1"
 _psreadlinever="2.4.5"
-# - PowerShellGet 2.2.5: last commit (2.2.5.1) of the archived PowerShellGetv2 repository
+# - PowerShellGet 2.2.6: last commit (2.2.5.1) of the archived PowerShellGetv2 repository, with the
+#   manifest of 2.2.6 (powershellget-2.2.6.patch), its only change
 _psgetcommit="3b38eec8742d6b6f26cf0f010e0dd95691ed5ade"
 # - PackageManagement 1.4.8.1: release commit, later ones drop .NET Core support
 _onegetcommit="923260b2f2cbc5b66d90ef2e31f240b9d8579a74"
@@ -86,10 +89,11 @@ optdepends=('openssh: PowerShell Remoting over ssh'
   'powershell-mmi: Microsoft.Management.Infrastructure for modules built against PowerShell with it, e.g. PSScriptAnalyzer from the PowerShell Gallery'
   'powershell-powershellget-v3: PowerShellGet v3, which runs Install-Module and friends on PSResourceGet instead of the bundled v2')
 makedepends=(
-  # The packages of .NET itself come from the .NET dotnet-build-deps-10.0 chooses: the source-built
-  # .NET of Arch Linux, or Microsoft's build (dotnet-build-deps-10.0-bin, e.g. on Arch Linux ARM,
-  # which has no .NET packages). The libraries come from powershell-build-deps, built from source,
-  # or nuget.org (powershell-build-deps-bin). See _nuget_feeds() and _nuget_modules_config().
+  # The packages of .NET itself come from the .NET dotnet-build-deps-11.0 chooses: the source-built
+  # .NET of Arch Linux (dotnet-build-deps, its current .NET), or Microsoft's build
+  # (dotnet-build-deps-11.0-bin, e.g. on Arch Linux ARM, which has no .NET packages). The libraries
+  # come from powershell-build-deps, built from source, or nuget.org (powershell-build-deps-bin). See
+  # _nuget_feeds() and _nuget_modules_config().
   "dotnet-build-deps-$_dotnetsdkver"
   powershell-build-deps
   cmake
@@ -131,7 +135,6 @@ source=("git+https://github.com/PowerShell/PowerShell.git#tag=v$pkgver"
   "git+https://github.com/rjmholt/SelfSignedCertificate.git#commit=$_selfsignedcertificatecommit"
   "Pester-$_pesterver.tar.gz::https://github.com/pester/Pester/archive/$_pesterver.tar.gz"
   "git+https://github.com/PowerShell/PowerShellStandard.git#commit=$_psstdcommit"
-  "psmodulepath-combined-paths.patch"
   "mmi-optional.patch"
   "telemetry-optional.patch"
   "help-cache-reset.patch"
@@ -139,7 +142,8 @@ source=("git+https://github.com/PowerShell/PowerShell.git#tag=v$pkgver"
   "system-drawing-windows-only.patch"
   "oneget-user-temp-folder.patch"
   "oneget-net10.patch"
-  "psresourceget-net10.patch"
+  "psresourceget-net11.patch"
+  "powershellget-2.2.6.patch"
   "powershell-modules.psm1"
   "build-modules.ps1"
   "crossgen2-pack.targets"
@@ -149,12 +153,12 @@ source=("git+https://github.com/PowerShell/PowerShell.git#tag=v$pkgver"
   "update-pwsh-deps.ps1"
   "update-pwsh-deps"
   "powershell-deps.hook")
-sha512sums=('eaa8ba83a24395748c7d68f003dc475e8367a60588af816985db16800cf0b3fcb0d0126759ffb243dbf7f3c6378fa30aa91f0ef8466993245a849f4de6c6e388'
+sha512sums=('c707f4ac97db8fa63603b1cbdbf75020cb8c220ebe4ca563da11ec1dff5c6463611b9eb523c6ebb0f7a67a7fbc53b1407287236192a87ed4fb01ad41cd2f5113'
   '673e931ea136511fa2c638035334a7ea1800aafb1d4100d94cf0adf1086888f765a3d92f9f294060c5f088eab4d4c12c2d70cc5dc5a4ec4f56b80f26d16cc644'
   '326b55c2eff49b21b427812c394afd000ef3e5b4da86dca087fb897e39e423be3b5c105e087f79da5dc39b0b268a9c0876f198ab67b845f31ee765caa4694aac'
   'c9efa8a5c497dad6dfb773c17f01e004f65e842bac4612c5842563efe0d07fff5d64a1729c8436e4bcdb5f4cac24202168855fded3c31e1cff764303718883c3'
   'SKIP'
-  '6770298e0f8950731a38e238ce8523a70a041bc4242bbc31844ac291896a7f9dcb909ca987c1edfc6170abb1aa4a8d5c7d7227830fac394bebbe2857692c56ef'
+  'c26d3feb131f8901cc8a3ecb0ca023b83d430b2126398cba41d20d4548eca958284a1c34d9ef2c866cb67c5bcf01a8ae88d0eed89a1d64b08db3a48af90a2229'
   'f3b3119d572b94de1f2914e2bccda5b413759278243d1e2142021be7df5c9d5cf30e2328738a4a5ac8aa4d7d180cfd5148e6b4218991c609224c7705620cad8c'
   '4b4ac87e70c04e4d85ac4b772024c3cf5aec574259654bc9f58f9d06cccacfd84d68415de87e5804f7beb33ae8679b47d58221a014c7b55e960eba93e70cfaae'
   '177593575d59629bb9f8020a52205c9617170b3212033ab21787d8739ac3af3d283b706ee607f29d6473415cee9ed5a8d23a4d53e90d52360a72f796f9b1bda8'
@@ -163,30 +167,30 @@ sha512sums=('eaa8ba83a24395748c7d68f003dc475e8367a60588af816985db16800cf0b3fcb0d
   'c0d1d0ec47a8b0ed4d6e2a09a7040ba6244ceb615c76be21a42950cb8ac28a410811541ccdcf8eefff0c993a70d16ab5cb539d15168703c0f75598f02caa4e4c'
   '1ca27ad9507547b04a9a6cb51bced6533312acff8a117ea10ac8843f2c25becda30b91c0c5e75693aa7870619238dfae3c86820e4ac04243cc42f7da8b0c37ca'
   'e06ea3440792c4c7ad1cffa48cfff9f11434edc88344b200b1f4aa828d2fd0a81e5ff57f9b20f22838e74cec8997f23a88c559adc07ca355443b37e5fe3b447d'
-  '79e554984a743d8ced1789a7103ed684e3af37a3b415820fb7da5e51f5f513d5131eb813b0e9b5dbeace9cb06558a548212fa503600d16c301fcc53cb483e423'
   'c510ec133160d0f8aafc3ac37e3db7a2854f7e0bb67d22a287fa5ffbf9f3e205ed2a73a04413cf7f412290062b814cdbefb8445991447454db1dc27e71d78ba9'
   '01cc421451dda2428b3a62fa6476c87bb00b79277098dd3f02ee0095da7fe706565a5c4e449dd4b43e5b5651bb929a685e74a139c0f30fa122fbfa36d79e734c'
   '50912ff845d107ca0b3b3401b8253289bb8ee00f06191e657a37b2e49dd48fa56b1cf1f1d7d63cf54b123e1d88e2fc9b7f13341fd5d9c0609ccc579a86057fef'
   '3f82a01dd2077f29e067cfa449f88172a7a78b4318d1fd0ffbe7f23043134b654dc574500353e57b2c508b9c044b63660bb1fa3156704c072b098855126cf556'
-  '669ca24ba025dbbba1c427bb017bfd5aca65c2c653855a73083df24f439896ae87cce5163cbcee23fdde1cec19ee565e70634e89830349300d7215b845ca7771'
+  '84c7e3554bc89f522254268a63b9bbaddb2ce5118be8c44335f3435beefb7243bc9d772686a0e8a6deee0631483003cf9a49de859486b511945e8aea0f77a633'
   '9a08f25fceaf92c01dc178d4e54f41342de24be4710c0c57decc4cb80cf8a73cf73301d4eb23a7815d953a7e6ac16b92f1da3604833f373d6ef6904ab7b0e1ac'
   'd778770716591c573c8526a647eaafb4788338e2cc076b2c05d1e450cc8068f3cd101d4f415fd631b127344998038e7656ad454de14c6f442c19513250ff92f3'
-  '7f0df1c1eadfc39f7075cf6de7b1d2b99959042b2a3ee1cc0158ead26128ae8086463c563178b22c325c965352d5d756d2b02abf1137ad91b116fd753aeed8b6'
-  '330a83bbd7bf6f6f7c048fabc506724fbce3a4abb2579b7ae1ef528eea194d9424ce7d6419fab28f7c7a3b46a1f2fc65fd7ecaefe3413fee31961b4a6f068ede'
+  'd3cffd8a5b86ef152a1e4ed1f3d376dbdd96b21c784142cd8774dbdf46a95c24d07d87cc203a2108809d0549b0c2811db72d74da357e534dbb3eca0d993cde57'
+  'ee84c3fca854ed1a687cc5893c7911c15cd34c51930959f58cf3c5722ff75304fc1c25e4ffcedbd8fbecbbfc90ff60157ecf3276010079b99924977a0b9845c5'
+  '01b322872d69df27e9af4e1684ae3b07e7cba06d2d7f35400a3d75d32b079a881b46e9bcd8382862dfea6e99e9405fff143f3663d5f40149c066978eea0d8e2c'
   'f48a6fb7a90ce1af85f0e7587b0d38ec614e81ce58fe32534ec8c7eb3aef1b34d31d9fceb8935cc8f526e3ec12a5ea3c9d768497a52d3be4e9a12f51b717708a'
   '0e1d6cc06c5ba0fcb465d3560d15dc63372e612be3c398cac09f225a40c6a8032781733e1aeda503ea64da97c9b9470fc5554bca2f6254ae45b9d0b3cf8d37a9'
   '3b640578945d6532a71330362d4b11885f4bd92957e027761af232d2b4aa6e6ba0aeaad59206bc3b66bfd0c27f84f369478a7fe1ae72fc258692b50d8a054eea'
-  '647b8486bbb67395fd195d9d09cd248ad5eb811b594efc0dd3e12559c378ee879cdec0a8dde39a154dd818b3ce668e68d129b7a6bff2650e73a3a3390c76820b'
+  '115a535ab8176ecfaadc15beb312a52e58c206a8493c023ab1a9035670d2848060a39b8afde2f66aaf44903c8f9577356f8029b24bd881c6ff2445a619a614cf'
   '1f4c1a2aeb19b0ed83142fb55e6ca938ecac3ec8f5a7095f85e000eef79729f48719ea83c04e8c2aafdbcbafa7faddd1b67555107e850094506346470b1c15c7'
   '501e304575a23c12d2e8466de14b51d1b4d25d72a64c633ea9170a6d64ef65df38fb542e1f42c6ffdaa5a55dbbfbca2327ff5c81b77cc6019fda717dbef68351'
   '1a6acc32f7cecbf0e32f540870cc1d19c5f6fa59a24334eab51c41245b6b039ae0b2f17ab644d9229291626a9887611e442815f916fd8fdd2193ab558762307b'
   '1afffe7e4797188f0ac2378f6032db5d0ffdeca12d5804250b62e0a946a65e7dab7a7d6c9674dedeebfb3e0501360b549e4d333841d0da6662c266b4589bdba0')
-b2sums=('1e662dd54df6f2937d8e4d704c1e1e9ef761374917d7868cef38d07e0bb77a46e057a69b643ea89b236b8bc7c3306d6971ca5f2f09382546b676012dc8c48d62'
+b2sums=('341caa4a416afd6e32d560a693c44068d56f02e8baa8bd17d2b0efdc3c6d8326c89c84d58f652576108440e8903e39dfe13703685e4f80c0cc292356cd1fbd33'
   '225d5b6a94fed8a1bb9c6b57412e719bfe2c5cc2ce8730fcd3ecd3193df4a3d54e0d12052b08ace97e5099ca75c59d39510005baf70d2b99b9b08abd243c2731'
   'ce0b02fbdcb1b179f2b04cc230ac2c720563f33f09cb6787e706056638ea7c105cd4c35b4d8dc240cb08191107fe5d0053b9060705b9e4fb1da44e50763e0032'
   '79b0ef16583d5c36f30319c377f4f6f1bca8f05eadb2aac1df5544ca6db82c7bc978ad2c45e6aebf99813c059dd0e523b8093dbd47285cf0b4a85c0b6cf35f59'
   'SKIP'
-  'ae73349446fcc7146c8146f25225198256be0d83ea9a12fce92c3adfa3b1e24c2fd07668804f6879aa9ee2a35496da7b3019413bfe4b57a3ef65e7b32d619a3b'
+  'db25cdf53a2f17b9149457f9d2c637823d48d1a77938928e077e143d49c00de3ad97ac345f07926645946efef75d5c3236a2ce59c6a115ff4b6b7dcee77201cc'
   'd6e8ced9b36aeea25e17319bd3b26f652c017225403057fec6b9c81c2fac9e461ab12d81400b15bc0b5ad601dcf22c43c91bcfc129556951eafb966ae93e1779'
   'fd6b6f6044b8b9f2581a21f5cfb6c4e030ea895cbc8c0498925632f0d863cb272b9fc061134c14aece172d82a6f0a0f4f663ee4aa4169f6912b0c6e746af2eb4'
   '83ae40c17c7c8f2f201049f81def4081262077f90e703cc2e7dcbb52f777b4476053a87861d572f9b24da0977496f15e148b1130c14951854f5b9fb60d2c9962'
@@ -195,20 +199,20 @@ b2sums=('1e662dd54df6f2937d8e4d704c1e1e9ef761374917d7868cef38d07e0bb77a46e057a69
   '98633062c100df742f1a932f227d874a95f87ea061eece500bf0a925bbabd4aeafab74a60c21ec715522d9dfc959ffc28ca1a82d747355ed8a1e512bd05e4b50'
   '7533a4ed44964bcb3878e8a968c86cce9eb6e77a663bf08dee0acbc4ad66d144e76153a5865e008747bb24cfd43f82b6ec5b49748773f6e4109f2a81bcc4dfb8'
   '88d59ba95cf513d89e59dab0a1e7869c2dd7f28e8073160335689c5f685325be210039875504f992778a00fef531b6fc00d8b2744e6ff8b3ab5c4289e15433c1'
-  'a689ff17cc325445e8bd974b83047594056f9c7b57dbae3cefd66738b9a8742307243e204e5860b799710887011ac32f3627b8700ec629b726813d95b5345d6a'
   'b742e9e0de7a0e4ce3e077f01481328ee8245aecc144aade29f284560668ac551415d7228b88bdc31e9c8d4fd970bb0b1b1467772bd17802a21dfc21d078c5e9'
   '8f3bf0c3fb85e458d24a4ae11b24cc8c881c4c579d4fead5248557ca1a65a91e40d291d2d457cf8a2187540ccbaf1e8495e616256da1d829245067cfb62ef6c5'
   'b44a43b3cb575264177a75e720b5ace94c1a79c2b1b9793885ff06e0b27dfae11f1d5397712eb58a14fe9cadb69c593eca0cd9fddbd9ad1432842347211bea67'
   '48a060b49e1f1e4266896c5fbfe12b57348bb2efafc82ca7fe8b77f397cd6b5806d03029d41da0bba626f56499a58c8125dc4d121e4cfbe24126ff406a1dd404'
-  '945bcf0d7f019d76161b1830f2040a5a2c37f310fa53e9d0da4f260e3561a526ea00b811c1a94be9e57b392dcaf6c032c74819df5b89734ae84daaf0e3bfb594'
+  'bc94cf7e71d3fd25d2a1504a47786f486c66864d6ccafb79ab865f4d42354a94277f5915f7a6b12e3cb3c792ed11c41df57549fe58aa0653b6b2f4175b82ff46'
   '07d61a4c195a13807f11655f479d71f8f3b668ed6cfd81f130caf879fa48f13dca4c98955826e6257fcc94acb2771250e622aa9523247a8012d8274a2a1de87b'
   'b1d5446a953a87aeaa6e58102c461b2c1bcd0b21da0333f44e08d1908f5f2568161043b3a14e25121fedf2a7da589f55ae9dbc3f24512488563ffa069947884f'
-  '93382f5100b58b1cf763054c4a839546f4c7cc8a141cf11d34ddf3b01a7c7e6663630e5ad32df32f69ff84c1d50073ce6c43ef3e4a7a934bbe6b344156e5c54e'
-  '82d9f12d92c5c08e634bfea36f8d3cafc5db4a3c13acd6b99242453855ffaa1df192dafea7facbbc972a32c8d2a1db876457a626359403e3d51c4ab8c3bccc81'
+  '4f562a7e50cd58a1a22eb868da967476a1dfadd17a5d10c5203510c2bb01217337795536c1f1e9feaf01be5046fce0e92213ea18e495a8a9a6aeb334a5d49c75'
+  '2b90292d565225f65871f5822e70bb06d37838d075df16bd7e6b24a88303ae7fcc4f294e86ef4a2b825a7398b46440c6162556c4d56e9ae2573d31e454c555ee'
+  'b8c6ae0b3a2c082dbe386efeb63f416de674f1c7861850a56db770ca50083326e1aa6102aafbbcc50f8a07a21de42110c1add8d242608b118e2573ce628eb116'
   '6e2f143d782bbe68b049586ba2639d3c466ebda80443ad7df05ccef4a569229a1d14b115c5209d5e0b859c49b816a21b6a24a2a83ed5530b9b0b82c86b20ba2c'
   '1c6d0dd9a35c57922f1ee7d746785106cb16666106b806a787c80e2a9e18c3523a241e68b6c0d964ff8378ef1c41a4875bb3ecb3366a21ff0e54b833c4e7d8a4'
   'f869bebecbba98b4f193bb936fd4f5088d65e5fc99fdc397884ea9d0bcafb7c110fd9cf4daa11cfa510f2fb85d056ff8bc948f6ea54724a7af63e39ae5ce950b'
-  'e69a43062d745f832b734821ca7679b1c4b67e455906d7d093227205e8607b5c6b637eb9f28a00eb0778b0f69cdd1aa471d416e8ae7bf0990a97a07824353956'
+  '87ef745e949770b2cac479c89ebef246c09e27e31b1548e6d6cd56cef9fc5f7635aeee3c725bfc59cb75fcc029da14de0b01c86e92d03bcc495fab5afffc8f11'
   '956db6619cedbdf41d36a8d28e35035c0414cd81a08bd077c0b9097c122e8d8870cbc7d30d43654e2575853a338169fd1042633ff45c92d0cf0ce100147125ea'
   'f46fcb1d242979be39dbd14c6e5dc8c04ede57ed2de52a74e56bf18ce3c6b5985351d70ec0e291ed3ccec1655ebee4da931c88680c7ef60dec4797d78f015833'
   'a235ac1c91dbe0ea0f0fc89189028250753c0a4104b2779f26b66fa8f239e5bd580b83ed5c8a5e0b0d9ee2afef42ce9c8f6d10ea2d206c0c3694b63e44e76838'
@@ -466,6 +470,11 @@ prepare() {
     -C "$srcdir"/Microsoft.PowerShell.Archive/Microsoft.PowerShell.Archive \
     Microsoft.PowerShell.Archive.psm1 Microsoft.PowerShell.Archive.psd1 en-US/ArchiveResources.psd1
 
+  # PowerShellGet 2.2.6 is 2.2.5.1 with a new manifest: its version and the address of its help
+  cd "$srcdir"/PowerShellGetv2 || exit
+  # upstream: none, 2.2.6's manifest on the sources of 2.2.5.1
+  patch -Np1 -i "$srcdir/powershellget-2.2.6.patch"
+
   # libpsl-native is built from source instead of using the prebuilt Microsoft.PowerShell.Native package
   cd "$srcdir"/PowerShell-Native/src/libpsl-native || exit
   # Arch already sets _FORTIFY_SOURCE=3 and we don't want new compiler warnings to break the build
@@ -488,21 +497,12 @@ prepare() {
   # Upstream discussion: https://github.com/PowerShell/PowerShell/issues/15330
   # upstream: none, OneGet hasn't changed since 2024 and PowerShell/PowerShell#15330 was closed without a fix
   patch -Np1 -i "$srcdir/oneget-user-temp-folder.patch"
-  # Builds for .NET 10 instead of .NET Standard 2.0, see Build-PackageManagementModule in
+  # Builds for .NET instead of .NET Standard 2.0, see Build-PackageManagementModule in
   # powershell-modules.psm1
   # upstream: none, built for .NET from source rather than from nuget.org
   patch -Np1 -i "$srcdir/oneget-net10.patch"
 
   cd "$srcdir"/PowerShell || exit
-
-  # Fix startup crash when PSModulePath is already set and powershell.config.json
-  # contains multiple paths, e.g. when starting pwsh from pwsh
-  # Upstream issue: https://github.com/PowerShell/PowerShell/issues/20706
-  # Fixed upstream in 7.7 by https://github.com/PowerShell/PowerShell/pull/26565, which isn't
-  # backported to 7.6, so drop this patch with 7.7
-  # Fix for 7.6 requested: https://github.com/PowerShell/PowerShell/issues/28306
-  # upstream: backport PowerShell/PowerShell#26565
-  patch -Np1 -i "$srcdir/psmodulepath-combined-paths.patch"
 
   # CIM (Microsoft.Management.Infrastructure, MMI) is only usable on Windows, and only free on Linux:
   # - On Windows, MMI 3.0 (Microsoft.Management.Infrastructure.Runtime.Win) isn't open source. The
@@ -560,6 +560,7 @@ prepare() {
   # We first determine the exact SDK and runtime versions for later usage
   local _sdkver _runtimever _runtimepath
   _sdkver=$(_dotnet_sdk)
+  # The runtime version of a prerelease has its label, e.g. 11.0.0-rc.3.26522.148
   _runtimever=$(_dotnet_runtime)
   # The installed runtime, whose libraries are part of .NET rather than packages
   _runtimepath=$(find /usr/share/dotnet/shared/Microsoft.NETCore.App -mindepth 1 -maxdepth 1 -name "$_dotnetsdkver.*" | sort -V | tail -n 1)
@@ -628,8 +629,9 @@ prepare() {
   # Align all references to .NET runtime packages (versioned like the runtime itself) with the
   # version of the .NET we're building with.
   # Other .NET packages like System.ServiceModel.* use build numbers as patch version (e.g. 10.0.652802).
+  # The versions of a prerelease have its label (e.g. 11.0.0-rc.3.26522.148).
   find . -type f -name "*.csproj" -exec sed -i -E \
-    's|(<PackageReference Include="[^"]+" Version=")'"${_dotnetsdkver//./\\.}"'\.[0-9]{1,3}"|\1'"$_runtimever"'"|' {} +
+    's|(<PackageReference Include="[^"]+" Version=")'"${_dotnetsdkver//./\\.}"'\.[0-9]{1,3}(-[a-z]+\.[0-9.]+)?"|\1'"$_runtimever"'"|' {} +
 
   # The code generators build() runs, on the build host
   dotnet restore "src/TypeCatalogGen" --runtime "$_host_rid"
@@ -640,7 +642,7 @@ prepare() {
   # the other packages of the source-built .NET where they're available.
   cd "$srcdir"/PSResourceGet || exit
   # upstream: none, built for .NET from source rather than from nuget.org
-  patch -Np1 -i "$srcdir/psresourceget-net10.patch"
+  patch -Np1 -i "$srcdir/psresourceget-net11.patch"
   _nuget_feeds "$_runtimever" \
     NuGet.Commands NuGet.Common NuGet.Configuration NuGet.Credentials NuGet.DependencyResolver.Core \
     NuGet.Frameworks NuGet.LibraryModel NuGet.Packaging NuGet.ProjectModel NuGet.Protocol NuGet.Versioning \
@@ -844,12 +846,6 @@ check() {
     -e '/Push-Location $rootDir/iNew-Item -ItemType "Directory" -Path $TestDrive -Name TestDir -Force' \
     Modules/Microsoft.PowerShell.Management/FileSystemProviderExtended.Tests.ps1
 
-  # The test looks up the first time zone by its name, which fails when an alias of it comes first
-  # Upstream issue: https://github.com/PowerShell/PowerShell/issues/27502
-  # Upstream fix: https://github.com/PowerShell/PowerShell/pull/27525, in 7.7
-  sed -i 's/It "Call Get-TimeZone using Name param and singe item"/& -Skip/' \
-    Modules/Microsoft.PowerShell.Management/TimeZone.Tests.ps1
-
   # The tests write to /tmp rather than the temp folder, with fixed names that fail when another user's
   # build left them there: ParameterBinding its assembly, Get-Process a script
   sed -i "s@\$tempDir = '/tmp'@\$tempDir = [System.IO.Path]::GetTempPath()@" \
@@ -1038,15 +1034,16 @@ package() {
   _dotnet_env
   cd PowerShell || exit
 
-  local _pkgnum=${pkgver:0:1}
+  # By the major version, the path other packages use
+  local _pshome=/usr/lib/$pkgname-${pkgver:0:1}
 
   # Without debug symbols and the maps of ReadyToRun
-  install -dm755 "$pkgdir/usr/lib/$pkgname-$_pkgnum"
-  cp -a "$_publish_path/." "$pkgdir/usr/lib/$pkgname-$_pkgnum/"
-  find "$pkgdir/usr/lib/$pkgname-$_pkgnum" \( -name '*.pdb' -o -name '*.r2rmap' \) -delete
+  install -dm755 "$pkgdir$_pshome"
+  cp -a "$_publish_path/." "$pkgdir$_pshome/"
+  find "$pkgdir$_pshome" \( -name '*.pdb' -o -name '*.r2rmap' \) -delete
 
   install -dm755 "$pkgdir/usr/bin"
-  ln -s "/usr/lib/$pkgname-$_pkgnum/pwsh" "$pkgdir/usr/bin/pwsh"
+  ln -s "$_pshome/pwsh" "$pkgdir/usr/bin/pwsh"
 
   # Install the man page
   install -Dm644 -t "$pkgdir/usr/share/man/man1" "$srcdir/PowerShell/assets/manpage/pwsh.1"
@@ -1058,10 +1055,10 @@ package() {
   install -dm755 "$pkgdir/etc"
   cat >"$pkgdir/etc/powershell.config.json" <<EOF
 {
-  "PSModulePath": "/usr/local/share/powershell/Modules:/usr/share/powershell/Modules:/usr/lib/$pkgname-$_pkgnum/Modules"
+  "PSModulePath": "/usr/local/share/powershell/Modules:/usr/share/powershell/Modules:$_pshome/Modules"
 }
 EOF
-  ln -s "/etc/powershell.config.json" "$pkgdir/usr/lib/$pkgname-$_pkgnum/powershell.config.json"
+  ln -s "/etc/powershell.config.json" "$pkgdir$_pshome/powershell.config.json"
 
   install -dm755 "$pkgdir/usr/share/powershell/Modules"
 
@@ -1070,14 +1067,14 @@ EOF
   # Microsoft.Management.Infrastructure, which PowerShell is built without (see prepare()).
   # It's generated state, so it's written to /var/lib/powershell, and $PSHOME/pwsh.deps.json links to
   # it. The host still looks for the listed assemblies in $PSHOME.
-  mv "$pkgdir/usr/lib/$pkgname-$_pkgnum/pwsh.deps.json" "$pkgdir/usr/lib/$pkgname-$_pkgnum/pwsh.base.deps.json"
+  mv "$pkgdir$_pshome/pwsh.deps.json" "$pkgdir$_pshome/pwsh.base.deps.json"
   install -dm755 "$pkgdir/var/lib/powershell"
-  ln -s /var/lib/powershell/pwsh.deps.json "$pkgdir/usr/lib/$pkgname-$_pkgnum/pwsh.deps.json"
+  ln -s /var/lib/powershell/pwsh.deps.json "$pkgdir$_pshome/pwsh.deps.json"
   install -dm755 "$pkgdir/usr/share/powershell/deps.d"
   install -Dm644 -t "$pkgdir/usr/share/powershell" "$srcdir/update-pwsh-deps.ps1"
   install -Dm644 -t "$pkgdir/usr/share/libalpm/hooks" "$srcdir/powershell-deps.hook"
   install -Dm755 -t "$pkgdir/usr/share/libalpm/scripts" "$srcdir/update-pwsh-deps"
-  sed -i "s|@PSHOME@|/usr/lib/$pkgname-$_pkgnum|g" "$pkgdir/usr/share/libalpm/scripts/update-pwsh-deps"
+  sed -i "s|@PSHOME@|$_pshome|g" "$pkgdir/usr/share/libalpm/scripts/update-pwsh-deps"
 
   install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE.txt
 

@@ -35,7 +35,6 @@ SPDX-License-Identifier = "0BSD"
 
 [[annotations]]
 path = [
-  "psmodulepath-combined-paths.patch",
   "mmi-optional.patch",
   "telemetry-optional.patch",
   "help-cache-reset.patch",
@@ -55,7 +54,8 @@ SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
 path = [
-  "psresourceget-net10.patch",
+  "psresourceget-net11.patch",
+  "powershellget-2.2.6.patch",
 ]
 SPDX-FileCopyrightText = "Microsoft Corporation"
 SPDX-License-Identifier = "MIT"
