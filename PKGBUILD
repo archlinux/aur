@@ -1,6 +1,6 @@
 # Maintainer: Christopher Patrick Fair <christopherpatrickfair@gmail.com>
 pkgname=newscid
-pkgver=2.2.0
+pkgver=2.2.1
 pkgrel=1
 pkgdesc="Chess Information Database (Scid v4 compatible)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ optdepends=(
     'scid: legacy database tools (tcscid)'
 )
 source=("${pkgname}-${pkgver}-${pkgrel}.tar.gz::https://github.com/chrisfair/newscid/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('27f69aca9082a874b714f9afe061918ee1ec810ffe2127b56780166f2a881599')
+sha256sums=('7e7847ae7392c8ecff0c63a7d30e613da90a99bd5421b3c7fd594efa5f486026')
 
 prepare() {
     cd "${srcdir}/${pkgname}-${pkgver}/frontend"

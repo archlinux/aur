@@ -1,6 +1,6 @@
 pkgbase = newscid
 	pkgdesc = Chess Information Database (Scid v4 compatible)
-	pkgver = 2.2.0
+	pkgver = 2.2.1
 	pkgrel = 1
 	url = https://github.com/chrisfair/newscid
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = newscid
 	optdepends = stockfish: strong default UCI chess engine
 	optdepends = fruit: legacy UCI chess engine
 	optdepends = scid: legacy database tools (tcscid)
-	source = newscid-2.2.0-1.tar.gz::https://github.com/chrisfair/newscid/archive/refs/tags/v2.2.0.tar.gz
-	sha256sums = 27f69aca9082a874b714f9afe061918ee1ec810ffe2127b56780166f2a881599
+	source = newscid-2.2.1-1.tar.gz::https://github.com/chrisfair/newscid/archive/refs/tags/v2.2.1.tar.gz
+	sha256sums = 7e7847ae7392c8ecff0c63a7d30e613da90a99bd5421b3c7fd594efa5f486026
 
 pkgname = newscid
