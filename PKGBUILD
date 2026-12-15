@@ -1,7 +1,7 @@
 # Maintainer: Felix Kauselmann <licorn@gmail.com>
 
 pkgname=libpdfium-nojs
-pkgver=8127.r3.65a1784fbc
+pkgver=8154.r1.0e1e2a6f7b
 pkgrel=1
 pkgdesc="Open-source PDF rendering engine."
 arch=('x86_64')
@@ -139,6 +139,7 @@ build() {
       'pdf_use_partition_alloc = false'
       'use_system_harfbuzz = true'
       'pdf_use_libyuv=false'
+      'pdf_enable_brotli=false'
   )
   
   gn gen out/Release --args="${_flags[*]}" --script-executable=python3
