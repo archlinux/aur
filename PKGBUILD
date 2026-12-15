@@ -1,5 +1,5 @@
 pkgname=powerpipe-bin
-pkgver=1.9.2
+pkgver=1.9.3
 pkgrel=1
 pkgdesc='Powerpipe'
 url='https://github.com/turbot/powerpipe'
@@ -8,7 +8,7 @@ arch=('x86_64')
 provides=('powerpipe')
 depends=('gcc-libs' 'glibc')
 source=("powerpipe-$pkgver-$pkgrel.tgz::https://github.com/turbot/powerpipe/releases/download/v$pkgver/powerpipe.linux.amd64.tar.gz")
-sha256sums=('2817b01e06e88b9cf055177846cf841b8ee21633376ef10aae054498499b08ad')
+sha256sums=('79a4f62f7beb18941a4e3a27901ef1a30d49ae719735734a0c22539b95fae010')
 
 package() {
     tar xzf $srcdir/powerpipe-$pkgver-$pkgrel.tgz
