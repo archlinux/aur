@@ -1,14 +1,16 @@
 # Maintainer: Adrià Arrufat <swiftscythe at gmail dot com>
 
 pkgname=trapezist-git
-pkgver=0.3.0.r2.gd2cc81b
+pkgver=0.4.0.r126.g647dfca
 pkgrel=1
 pkgdesc='Read and edit PDFs and ebooks'
 arch=('x86_64' 'aarch64')
 url='https://github.com/arrufat/trapezist'
 license=('AGPL-3.0-or-later')
-depends=('cairo' 'glib2' 'glibc' 'graphene' 'gtk4' 'hicolor-icon-theme' 'libadwaita' 'libmupdf' 'pango')
+depends=('cairo' 'glib2' 'glibc' 'graphene' 'gtk4' 'hicolor-icon-theme' 'libadwaita' 'libmupdf' 'openssl' 'pango')
 makedepends=('gettext' 'git' 'pkgconf' 'zig')
+optdepends=('opensc: Sign with smart cards and ID cards, such as the DNIe (enable pcscd.socket)'
+            'ccid: Use USB smart card readers')
 provides=('trapezist')
 conflicts=('trapezist')
 source=("trapezist::git+$url.git")
@@ -18,6 +20,7 @@ _zig_build() {
   ZIG_GLOBAL_CACHE_DIR="$srcdir/zig-global-cache" zig build \
     --system "$srcdir/trapezist/zig-pkg" \
     -Dcpu=baseline \
+    -Dpie=true \
     -Doptimize=fast \
     "$@"
 }
