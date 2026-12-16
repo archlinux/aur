@@ -2,7 +2,7 @@
 pkgname=kubectl-kubesec
 # renovate: datasource=github-releases depName=controlplaneio/kubectl-kubesec
 pkgver=1.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='kubectl plugin for scanning Kubernetes pods, deployments, daemonsets and statefulsets with kubesec.io'
 arch=('x86_64' 'aarch64')
 url='https://github.com/controlplaneio/kubectl-kubesec'
@@ -33,6 +33,7 @@ build() {
   mkdir bin
   go mod tidy
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=${url/https:\/\/}/pkg/version.} -linkmode external" \
     -o bin/ \
     ./...
