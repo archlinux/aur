@@ -1,6 +1,6 @@
 pkgbase = libxfce4util-devel
 	pkgdesc = Basic utility non-GUI functions for Xfce (development release)
-	pkgver = 4.21.1
+	pkgver = 4.21.2
 	pkgrel = 1
 	url = https://docs.xfce.org/xfce/libxfce4util/start
 	arch = i686
@@ -11,11 +11,13 @@ pkgbase = libxfce4util-devel
 	license = GPL-2.0-or-later
 	makedepends = gtk-doc
 	makedepends = gobject-introspection
+	makedepends = meson
 	makedepends = vala
+	makedepends = xfce4-dev-tools
 	depends = glib2
-	provides = libxfce4util=4.21.1
+	provides = libxfce4util=4.21.2
 	conflicts = libxfce4util
-	source = https://archive.xfce.org/src/xfce/libxfce4util/4.21/libxfce4util-4.21.1.tar.xz
-	sha256sums = 509e0ead3bc98c4f04b79069be7521b7cc35b63702262e148c5364b5a08e2e9a
+	source = https://archive.xfce.org/src/xfce/libxfce4util/4.21/libxfce4util-4.21.2.tar.xz
+	sha256sums = e90eac6ae3def53947917bd31a404fbeb3287375259a824a4927c175d7858895
 
 pkgname = libxfce4util-devel
