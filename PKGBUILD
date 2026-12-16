@@ -11,7 +11,7 @@ _rustc=1.99.0
 pkgname=mingw-w64-rust
 _prefix=opt/rust
 pkgver=1.100.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Systems programming language focused on safety, speed and concurrency (mingw-w64)"
 arch=('x86_64')
 url="https://www.rust-lang.org"
@@ -48,8 +48,6 @@ b2sums=('3e0e6e84d1f7b0ff36b505811c598e34c42d25029ed6b488a41060cb4eea0cceb29271c
         'SKIP'
         'bca8f8260a2aa79e96e14cc0fe7f8e7bca256ae91b0e43cc267fead62fb5dff9d564ae1ae88667fb7d784da3d57184d2711e3d673bc0580437dce99abed68fb3')
 validpgpkeys=('108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE') # Rust Language (Tag and Release Signing Key) <rust-key@rust-lang.org>
-
-backup=("opt/rust/cargo/config")
 
 prepare() {
   cd "rustc-${pkgver}-src"
@@ -104,7 +102,7 @@ package() {
   x86_64-w64-mingw32-strip --strip-unneeded "${pkgdir}/${_prefix}/lib/rustlib/x86_64-pc-windows-gnu/lib/"*.dll
 
   # config
-  install -dm777 "${pkgdir}/${_prefix}/cargo"
+  install -dm755 "${pkgdir}/${_prefix}/cargo"
   cat << EOF >> "${pkgdir}/${_prefix}/cargo/config"
 [net]
 git-fetch-with-cli = true
@@ -137,6 +135,7 @@ rustflags = [
             ]
 
 EOF
+  chmod 644 "${pkgdir}/${_prefix}/cargo/config"
 }
 
 # vim:set ts=2 sw=2 et:
