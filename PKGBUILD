@@ -1,7 +1,7 @@
 # Maintainer: Rodolfo Panerai <rodolfo.panerai at gmail dot com>
 pkgname=megasync-bin
-pkgver=7.0.0
-pkgrel=2
+pkgver=7.0.1
+pkgrel=1
 pkgdesc="Easy automated syncing between your computers and your MEGA cloud drive"
 arch=('x86_64')
 url="https://mega.io/desktop"
@@ -18,7 +18,7 @@ optdepends=('qt6-wayland: Adwaita-style window decorations on GNOME Wayland'
             'xdg-desktop-portal: follow the desktop color scheme (using dbus)'
             'glib2: follow the desktop color scheme (using gsettings)')
 source=("https://mega.nz/linux/repo/Arch_Extra/x86_64/megasync-${pkgver}-${pkgrel}-x86_64.pkg.tar.zst")
-sha256sums=('de8cdb5e60befe27af4f3842d0563c560a605e78ca5d5c5b296d126c9022c829')
+sha256sums=('00c232d3e9857af592d00765115dfcb8dbff4ca8718023a18302ced3ab5b8e04')
 
 package() {
     cp -R "${srcdir}/usr" "${pkgdir}/"
