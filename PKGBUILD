@@ -3,7 +3,7 @@
 # Contributor: Martin Reboredo <yakoyoku at gmail dot com>
 
 pkgname=mongosh
-pkgver=2.14.3
+pkgver=2.14.4
 pkgrel=1
 pkgdesc='Rich Node.js REPL for interacting with MongoDB instances.'
 arch=('x86_64')
@@ -18,7 +18,7 @@ source=(
   https://github.com/mongodb-js/mongosh/archive/refs/tags/v"$pkgver".tar.gz
 )
 
-sha256sums=('219d59fd4f032b80c356d57d97939ba49e7ad6ac91b24757e6adbf1142dbc71a')
+sha256sums=('781037b764deeff7393872b6b30df8c4c18f10e9949449155af2b9ed90ae83c3')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
