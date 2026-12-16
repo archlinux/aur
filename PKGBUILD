@@ -36,6 +36,11 @@ pkgver() {
 	)
 }
 
+prepare() {
+	# Stale build dirs break after meson upgrades
+	rm -rf build
+}
+
 build() {
 	cd "$srcdir"
 	arch-meson "$_pkgbase/howdy" build
