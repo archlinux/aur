@@ -2,7 +2,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=yoctopuce
-pkgver=2.1.16695
+pkgver=2.1.17561
 pkgrel=1
 pkgdesc="C++ library for interfacing with Yoctopuce devices"
 arch=($CARCH)
@@ -25,7 +25,7 @@ source=(
 	"${pkgname}::git+$url.git#tag=v$pkgver"
 	LICENSE.txt
 )
-sha256sums=('4184e305c96413776461f1b4a144c06012904140143c6fd5e33383d3bd3d1a8d'
+sha256sums=('cc21973e6886aff654e07527b8e3fb2693856b81f15f86fbb0d1352e9b4eaf00'
             '2b22a5342677bd71e40e9fadab57146a8662ded89e97ac98b8726fb9a0e22e30')
 
 prepare() {
