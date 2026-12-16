@@ -4,7 +4,7 @@
 
 pkgname=python-google-resumable-media
 _pkg="google_resumable_media"
-pkgver=2.11.0
+pkgver=2.11.1
 pkgrel=1
 pkgdesc="Utilities for Google Media Downloads and Resumable Uploads"
 arch=('any')
@@ -18,7 +18,7 @@ optdepends=(
 	'python-google-auth: for extra functionality')
 changelog=CHANGELOG.md
 source=("$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/${_pkg::1}/$_pkg/$_pkg-$pkgver.tar.gz")
-sha256sums=('febd83686752799661b4de575f0b993c5c25c349a5362556fc4d7be164056a37')
+sha256sums=('e00ecb2af9297fcd49a5b5fd444130f62b3b239f93ced529d61c0046d022e0af')
 
 build() {
 	cd "$_pkg-$pkgver"
