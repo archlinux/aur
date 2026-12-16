@@ -6,8 +6,8 @@
 
 _pkgname=ClassiCube
 pkgname=classicube
-pkgver=1.3.8
-pkgrel=2
+pkgver=1.4.0
+pkgrel=1
 pkgdesc="A custom Minecraft Classic compatible client written in C from scratch"
 arch=('x86_64')
 url="https://www.classicube.net/"
@@ -18,19 +18,20 @@ license+=('MIT') # bundled BearSSL license
 depends=('bash' 'libglvnd' 'openal' 'sdl3')
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/${_pkgname}/${_pkgname}/archive/${pkgver}.tar.gz"
         ClassiCubeLauncher)
-sha256sums=('35293acf1e63baeca832dec2512283f2975c79ddf80cc855a12c10464723a6c4'
+sha256sums=('8f249f435fcce4dac083664c43077073c32c5382a485de3bcd81badf1816143f'
             'dcbfb6a3b76326eba818ff26e745d9f19951f31f1cb9eaa4b83e10d86f3b2d2e')
 
 prepare() {
   cd "${_pkgname}-${pkgver}"
 
-  ## TODO: Upstream most of these changes by 1.3.9
+  ## TODO: Upstream most of these changes by 1.4.1
 
-  # Don't override external compile flags
-  sed -i -e '0,/CFLAGS  =/{s//CFLAGS ?=/}' -e '0,/LDFLAGS =/{s//LDFLAGS ?=/}' Makefile
+  # Don't override external/makepkg compile flags
+  sed -i -e 's/CFLAGS  :=/CFLAGS ?=/' -e 's/LDFLAGS :=/LDFLAGS ?=/' misc/makefiles/linux.mk
+  sed -i -e 's/CFLAGS += -pipe/#CFLAGS += -pipe/' -e 's/CFLAGS  += -g/#CFLAGS  += -g/' misc/makefiles/common_config.mk
 
-  # Use SDL3 instead of the X11 Linux default (avoids requiring X11 stuff)
-  sed -i '0,/-lX11 -lXi/{s//-lSDL3/}' Makefile
+  # Remove X11 defaults on Linux (instead using the sdl3 Make target)
+  sed -i 's/-lX11 -lXi//' misc/makefiles/linux.mk
   sed -i -e '0,/DEFAULT_WIN_BACKEND CC_WIN_BACKEND_X11/{//d}' -e '0,/CC_BUILD_XINPUT2/{//d}' src/Core.h
 
   # Remove spammy log calls
@@ -46,8 +47,7 @@ prepare() {
 }
 
 build() {
-  export CFLAGS+=" -DDEFAULT_WIN_BACKEND=CC_WIN_BACKEND_SDL3"
-  make -C "${_pkgname}-${pkgver}"
+  make -C "${_pkgname}-${pkgver}" sdl3
 }
 
 package() {
@@ -58,6 +58,6 @@ package() {
   install -Dm644 misc/CCicon.png "${pkgdir}/usr/share/pixmaps/${_pkgname}.png"
   install -Dm644 misc/flatpak/net.classicube.flatpak.client.desktop "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
 
-  # TODO: Make the upstream launch script more robust by 1.3.9 (and use it instead)
+  # TODO: Add XDG awareness to ClassiCube by 1.4.1 (which would remove the need for the wrapper)
   install -Dm755 ../ClassiCubeLauncher "$pkgdir/usr/bin/ClassiCubeLauncher"
 }
