@@ -1,6 +1,6 @@
 # Maintainer: Siyia <eutychios23@gmail.com>
 pkgname=iso-commander
-pkgver=8.0.73
+pkgver=8.0.74
 pkgrel=1
 pkgdesc='The Fastest ISO Manager on the Planet, written in C++'
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=(
     'parted: GPT partition layout for Windows live USB creation'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-md5sums=('bf498531c29a7389f254d5a13f23c850')
+md5sums=('c05e4c13fedc6ab26b6637bfdeb0c2d4')
 build() {
     cd "${srcdir}/${pkgname}-${pkgver}"
     make CXX=g++
