@@ -1,6 +1,6 @@
 pkgbase = sidra-bin
 	pkgdesc = An elegant Apple Music desktop client for Linux. No frippery, just quality.
-	pkgver = 1.3.3
+	pkgver = 1.3.4
 	pkgrel = 1
 	url = https://github.com/wimpysworld/sidra
 	arch = x86_64
@@ -41,9 +41,9 @@ pkgbase = sidra-bin
 	provides = sidra
 	conflicts = sidra
 	options = !strip
-	source = sidra-bin-1.3.3-LICENSE::https://raw.githubusercontent.com/wimpysworld/sidra/1.3.3/LICENSE
+	source = sidra-bin-1.3.4-LICENSE::https://raw.githubusercontent.com/wimpysworld/sidra/1.3.4/LICENSE
 	sha256sums = 8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004
-	source_x86_64 = sidra-bin-1.3.3.AppImage::https://github.com/wimpysworld/sidra/releases/download/1.3.3/Sidra-linux-x86_64.AppImage
-	sha256sums_x86_64 = 961448d061ed8196ac6f91bf1c07c1c3ffcb4b23047047f7d084188b0c278366
+	source_x86_64 = sidra-bin-1.3.4.AppImage::https://github.com/wimpysworld/sidra/releases/download/1.3.4/Sidra-linux-x86_64.AppImage
+	sha256sums_x86_64 = b02d69f869ae06da4bc3ea8d16285f54080c373a6be2834c0bb392ef81c28a09
 
 pkgname = sidra-bin
