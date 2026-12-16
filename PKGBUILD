@@ -2,8 +2,8 @@
 
 _name=kernels
 pkgname=python-$_name
-pkgver=0.19.1
-pkgrel=2
+pkgver=0.19.3
+pkgrel=1
 pkgdesc="Download compute kernels from the Hugging Face Hub."
 arch=('x86_64' 'aarch64')
 _repo='https://github.com/huggingface/kernels'
@@ -45,7 +45,7 @@ optdepends=('python-matplotlib: benchmark'
 
             'cuda: CUDA detection without PyTorch')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b0bf6abe5f1a5e7a6265d001117b403592b9f3b0c1352a2031296ed22553e991')
+sha256sums=('e5571de52714b0257040f3708d1a26a9889166e28fd93a2fba19e327727c3fb3')
 
 prepare() {
   cd "$_name-$pkgver/$_name"
