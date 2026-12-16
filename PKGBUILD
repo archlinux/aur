@@ -4,7 +4,7 @@
 pkgname=python-sievelib
 _pkg="${pkgname#python-}"
 pkgdesc="Client-side Sieve and Managesieve library written in Python"
-pkgver=1.6.0
+pkgver=1.7.0
 pkgrel=1
 arch=('any')
 url="https://github.com/tonioo/sievelib"
@@ -13,7 +13,7 @@ depends=('python>=3.10')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-setuptools-scm' 'python-wheel' 'python-typing_extensions')
 checkdepends=('python-pytest')
 source=("$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/s/$_pkg/$_pkg-$pkgver.tar.gz")
-sha256sums=('55c11ad3f404aac5ff0f4ec9e0ae354e1d803aed72c44524598d25deac86b0b8')
+sha256sums=('b7e55e9c61e15a3f1c43e2e40cf80daae280f3eb52099759d9f7822456d3b8cd')
 
 prepare() {
 	cd "$_pkg-$pkgver"
