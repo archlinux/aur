@@ -1,39 +1,46 @@
-# Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
+# Maintainer: Felipe BF <fprgw32 at gmail dot com>
+# Contributor: Javier Tia <floss@jetm.me>
 
-_pkgauthor=MilkmanAbi
-_pkgname=ytcui
-pkgname=${_pkgname}-bin
-pkgdesc="A lightweight terminal-based YouTube client written in C++"
-
-pkgver=1.0.0
+_name=ytcui
+pkgname="${_name}-bin"
+pkgver=5.0.5
 pkgrel=1
-_pkgvername=v${pkgver}
-
+pkgdesc='A lightweight terminal-based YouTube client written in C++ (binary version)'
 arch=('x86_64')
-
-url="https://github.com/${_pkgauthor}/${_pkgname}"
-_urlraw="https://raw.githubusercontent.com/${_pkgauthor}/${_pkgname}/${_pkgvername}"
-
+url="https://github.com/MilkmanAbi/${_name}"
 license=('MIT')
+provides=("${_name}")
+conflicts=("${_name}" "${_name}-git")
+depends=('yt-dlp' 'ncurses' 'mpv' 'curl' 'libsixel')
+optdepends=('chafa: thumbnail rendering on non-sixel terminals')
 
-provides=("${_pkgname}")
-conflicts=("${_pkgname}")
-depends=('glibc' 'libgcc' 'libstdc++' 'ncurses')
+source=(
+  "https://raw.githubusercontent.com/MilkmanAbi/${_name}/v${pkgver}/LICENSE"
+)
+source_x86_64=(
+  "${_name}.tar.gz::$url/releases/download/v${pkgver}/ytcui-v${pkgver}-linux-x86_64.tar.gz"
+)
 
-source=("README-${pkgver}.md::${_urlraw}/README.md"
-		"LICENSE-${pkgver}::${_urlraw}/LICENSE")
-source_x86_64=("${_pkgname}-${pkgver}::${url}/releases/download/${_pkgvername}/${_pkgname}")
-sha256sums=('03ee96a63b6af5880718460c16203ee2859d22a2387060509284eaae3015431b'
-            '96e92d577146e125571a07a690ae7ba0cc2756b7a07d3af50833a26a1302daf9')
-sha256sums_x86_64=('40ca67922dbe820646baef24e684eb68b27b5182b1d1b07632d5972552c27198')
-
+b2sums=('6c3346838a75ea0cec398cb1f6c7490dace08ea08430adefa19a65a13bd05ffd30bbc970921181bb5d48433bf41a98530c09f045c36b8590d4d7ec8084d358f5')
+b2sums_x86_64=('b779e950aed78a93592f3144630019572ee8f085b80ea43b2c6b38e6392b8f40ef841b45cf3297f97eb24201dc72ff930f02d1003a6d9190fa91fbfd8fbd362c')
 
 package() {
-	cd "${srcdir}/" || exit
+  cd "${srcdir}"
 
-	install -Dm755 "${_pkgname}-${pkgver}" "${pkgdir}/usr/bin/${_pkgname}"
+  install -Dm755 -t "${pkgdir}/usr/lib/${_name}" "${_name}"
+  install -Dm755 -t "${pkgdir}/usr/lib/${_name}" "${_name}-we"
 
-	install -Dm644 "README-${pkgver}.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+  install -dm755 "${pkgdir}/usr/bin"
 
-	install -Dm644 "LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  ln -s "/usr/lib/${_name}/${_name}" "${pkgdir}/usr/bin/${_name}" 
+  ln -s "/usr/lib/${_name}/${_name}-we" "${pkgdir}/usr/bin"
+
+  install -dm755 "${pkgdir}/usr/lib/${_name}/vendor"
+
+  cp -r vendor/* "${pkgdir}/usr/lib/${_name}/vendor"
+  find "${pkgdir}/usr/lib/${_name}/vendor" -type f -exec chmod 644 {} \;
+  
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
+
+# vim:set ts=2 sw=2 et:
