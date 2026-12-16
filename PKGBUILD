@@ -2,7 +2,7 @@
 pkgname=ls-lint
 # renovate: datasource=github-releases depName=loeffel-io/ls-lint
 pkgver=2.3.2
-pkgrel=1
+pkgrel=2
 pkgdesc='directory and filename linter'
 arch=('x86_64')
 url="https://github.com/loeffel-io/ls-lint"
@@ -32,6 +32,7 @@ build() {
 
   cd "${pkgname}-${pkgver}"
   go build \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=main.} -compressdwarf=false -linkmode external" \
     -o bin/ \
     "./cmd/${pkgname//-/_}"
