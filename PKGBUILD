@@ -2,7 +2,7 @@
 
 _pkgname=xfce4-appfinder
 pkgname=${_pkgname}-devel
-pkgver=4.21.2
+pkgver=4.21.3
 pkgrel=1
 pkgdesc="Application finder for Xfce (development release)"
 arch=('i686' 'x86_64' 'armv7h' 'aarch64')
@@ -15,7 +15,7 @@ provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 replaces=('xfce-utils')
 source=("https://archive.xfce.org/src/xfce/$_pkgname/${pkgver%.*}/$_pkgname-$pkgver.tar.xz")
-sha256sums=('e86564bd501fcc455ce472746c9b380743e33e88ca94b69b7fa31e87387d5920')
+sha256sums=('7813f28805f48c5d7606fe7cf27b756be42155dc3762f629781597ce80cce325')
 
 build() {
   local meson_options=(
