@@ -1,6 +1,6 @@
 pkgbase = whisrs-git
 	pkgdesc = Linux-first voice-to-text dictation tool, written in Rust
-	pkgver = 0.1.28.r32.g031a2ff
+	pkgver = 0.3.0.r0.g4f81dc3
 	pkgrel = 1
 	url = https://github.com/y0sif/whisrs
 	arch = x86_64

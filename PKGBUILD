@@ -2,7 +2,7 @@
 # Contributor: graysky <graysky AT proton DOT me>
 _pkgname=whisrs
 pkgname=whisrs-git
-pkgver=0.1.28.r32.g031a2ff
+pkgver=0.3.0.r0.g4f81dc3
 pkgrel=1
 pkgdesc='Linux-first voice-to-text dictation tool, written in Rust'
 arch=(x86_64)
@@ -46,11 +46,12 @@ package() {
 
   install -Dm755 target/release/whisrs "$pkgdir/usr/bin/whisrs"
   install -Dm755 target/release/whisrsd "$pkgdir/usr/bin/whisrsd"
+  install -Dm755 target/release/whisrs-engine "$pkgdir/usr/bin/whisrs-engine"
 
   install -Dm644 contrib/whisrs.1 "$pkgdir/usr/share/man/man1/whisrs.1"
   install -Dm644 contrib/whisrsd.1 "$pkgdir/usr/share/man/man1/whisrsd.1"
 
-  install -Dm644 contrib/99-whisrs.rules "$pkgdir/usr/lib/udev/rules.d/99-whisrs.rules"
+  install -Dm644 contrib/70-whisrs.rules "$pkgdir/usr/lib/udev/rules.d/70-whisrs.rules"
   install -Dm644 contrib/whisrs.service "$pkgdir/usr/lib/systemd/user/whisrs.service"
 
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
