@@ -1,7 +1,7 @@
 pkgbase = minecraft-launcher
 	pkgdesc = Official Minecraft Launcher
 	pkgver = 2.1.3
-	pkgrel = 3
+	pkgrel = 4
 	epoch = 1
 	url = https://mojang.com/
 	arch = x86_64
@@ -15,6 +15,7 @@ pkgbase = minecraft-launcher
 	optdepends = orca: screen reader support
 	provides = minecraft-launcher-beta
 	conflicts = minecraft-launcher-beta
+	options = !debug
 	source = https://launcher.mojang.com/download/Minecraft.tar.gz
 	source = https://launcher.mojang.com/download/minecraft-launcher.svg
 	source = minecraft-launcher.sh
