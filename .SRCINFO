@@ -1,6 +1,6 @@
 pkgbase = astro-editor-bin
 	pkgdesc = A schema-aware markdown editor for Astro content collections
-	pkgver = 1.2.1
+	pkgver = 1.2.2
 	pkgrel = 1
 	url = https://github.com/dannysmith/astro-editor
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = astro-editor-bin
 	depends = pango
 	provides = astro-editor
 	conflicts = astro-editor
-	source = astro-editor-bin-1.2.1.deb::https://github.com/dannysmith/astro-editor/releases/download/v1.2.1/Astro.Editor_1.2.1_amd64.deb
-	sha256sums = 5e30c5295fc21a75b7c51fcec79a948313918ede7cd8df8cf26a3ad83c470f9a
+	source = astro-editor-bin-1.2.2.deb::https://github.com/dannysmith/astro-editor/releases/download/v1.2.2/Astro.Editor_1.2.2_amd64.deb
+	sha256sums = 09a9b92b385b55251c271696ccf0b8b0c4aff76cf72e43789e0cb43f6b3ea2af
 
 pkgname = astro-editor-bin
