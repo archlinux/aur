@@ -1,11 +1,11 @@
 pkgbase = appvol
-	pkgver = 0.8.1
+	pkgver = 0.8.2
 	pkgrel = 1
 	url = https://github.com/YaBulochka/appvol
 	arch = any
 	license = MIT
-	source = https://github.com/YaBulochka/appvol/releases/download/v0.8.1/appvol-0.8.1.tar.gz
-	sha256sums = 76422db1471629c772523c9168e7ead629c4491e9cd9a8b33241a0ccc5ff8793
+	source = https://github.com/YaBulochka/appvol/releases/download/v0.8.2/appvol-0.8.2.tar.gz
+	sha256sums = 1ece7b8e3319a630879616394917904bfa77d15c09fab0012d3f6a620fce43ec
 
 pkgname = appvol
 	pkgdesc = Volume control for the audio streams of the focused window (KDE Plasma 6 on Wayland)
