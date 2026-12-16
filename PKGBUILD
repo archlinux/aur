@@ -5,9 +5,9 @@
 
 pkgname=python-biopython
 _pkgname=biopython
-pkgver=1.88
+pkgver=1.89
 _pkgver="${pkgver//./}"
-pkgrel=3
+pkgrel=1
 pkgdesc="Freely available Python tools for computational molecular biology"
 arch=('x86_64')
 url="http://www.biopython.org"
@@ -24,7 +24,7 @@ optdepends=('python-mysql-connector: for BioSQL module'
            )
 source=("https://github.com/biopython/biopython/archive/refs/tags/biopython-${_pkgver}.tar.gz"
        )
-sha512sums=('325e0663be4ffaa4b1dfb74cd6372780b7c4e625dec0e69207c08564863fbeb3c7f8fa69df5f1985909c2256e8324088bb20a095740fbec286e5fe292863dbe2')
+sha512sums=('cd45eb167996a60e3a29ed7e3ef59062e5f89cdab518a3484072e97762b88e91a31e400e13d150015457877b21fac1d7b8a5a15c0f19bdad734533b3719362f6')
 options=(!debug)
 
 build() {
