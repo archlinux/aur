@@ -1,7 +1,7 @@
 # Maintainer: Davide Carnemolla <herbrant@protonmail.com>
 
 pkgname=easycrypt-bin
-pkgver=2026.09
+pkgver=2026.10
 pkgrel=1
 pkgdesc="Interactive framework for cryptographic proofs (EasyCrypt)"
 arch=('x86_64')
@@ -34,7 +34,7 @@ source=(
   "easycrypt.sh"
 )
 
-sha256sums=('a5a19fccaaecd6225ee972eed23bce2b81efe6007300f3a8c644f013ad0c0982'
+sha256sums=('25bb5781c87d65e1889c5574e1b889f19b1082c64d6004021b16d6aeb65049d1'
             'f389fa8ea5c44e872069cfac7b2320b1108442b3efbfc93dda8a9c8d9bca8ed3')
 
 package() {
