@@ -2,16 +2,16 @@
 
 pkgname=fcp-rs
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast, multi-threaded cp replacement for Linux"
 arch=(x86_64)
-url="https://github.com/Sqrilizz/fmv"
+url="https://github.com/Sqrilizz/fcp"
 license=(MIT)
 depends=(glibc gcc-libs)
 makedepends=(rust git)
 provides=(fcp)
 conflicts=(fcp fcp-rs-bin)
-source=("$pkgname::git+$url.git#tag=fcp-v$pkgver")
+source=("$pkgname::git+$url.git#tag=v$pkgver")
 sha256sums=(SKIP)
 options=(!lto)
 
@@ -24,12 +24,12 @@ build() {
   cd "$pkgname"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
-  cargo build --frozen --release -p fcp-rs
+  cargo build --frozen --release
 }
 
 check() {
   cd "$pkgname"
-  cargo test --frozen -p fcp-rs
+  cargo test --frozen
 }
 
 package() {
