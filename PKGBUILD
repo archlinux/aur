@@ -2,7 +2,7 @@
 
 _pkgname=aria2-next
 pkgname=${_pkgname}-bin
-pkgver=3.1.4
+pkgver=3.1.5
 pkgrel=1
 pkgdesc="aria2 fork with extensive bug fixes and modernized architecture (binary version)"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ conflicts=("${_pkgname}")
 source_x86_64=( "${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x86_64" )
 source_aarch64=( "${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-aarch64" )
 
-sha256sums_x86_64=('c2d3ea44fb383e027e954aea7687a3c07be883dae21211d746a32063364d270a')
-sha256sums_aarch64=('5080c17f942c1c2cc044a537e57f22fb127335182cf7d78210e557483f06a02d')
+sha256sums_x86_64=('628dc97a0b467e108050e8a454b88ec9e94014605bbc1145a458a9a2de64f119')
+sha256sums_aarch64=('726910b2a0d40579e47bbdfb3223d29d2d64c15c0f41fa6cd1eca28eaa779416')
 
 package() {
 

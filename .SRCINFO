@@ -1,6 +1,6 @@
 pkgbase = aria2-next-bin
 	pkgdesc = aria2 fork with extensive bug fixes and modernized architecture (binary version)
-	pkgver = 3.1.4
+	pkgver = 3.1.5
 	pkgrel = 1
 	url = https://github.com/AnInsomniacy/aria2-next
 	arch = x86_64
@@ -13,11 +13,11 @@ pkgbase = aria2-next-bin
 	depends = ca-certificates
 	depends = libssh2
 	provides = aria2-next
-	provides = aria2-next=3.1.4
+	provides = aria2-next=3.1.5
 	conflicts = aria2-next
-	source_x86_64 = https://github.com/AnInsomniacy/aria2-next/releases/download/v3.1.4/aria2-next-3.1.4-linux-x86_64
-	sha256sums_x86_64 = c2d3ea44fb383e027e954aea7687a3c07be883dae21211d746a32063364d270a
-	source_aarch64 = https://github.com/AnInsomniacy/aria2-next/releases/download/v3.1.4/aria2-next-3.1.4-linux-aarch64
-	sha256sums_aarch64 = 5080c17f942c1c2cc044a537e57f22fb127335182cf7d78210e557483f06a02d
+	source_x86_64 = https://github.com/AnInsomniacy/aria2-next/releases/download/v3.1.5/aria2-next-3.1.5-linux-x86_64
+	sha256sums_x86_64 = 628dc97a0b467e108050e8a454b88ec9e94014605bbc1145a458a9a2de64f119
+	source_aarch64 = https://github.com/AnInsomniacy/aria2-next/releases/download/v3.1.5/aria2-next-3.1.5-linux-aarch64
+	sha256sums_aarch64 = 726910b2a0d40579e47bbdfb3223d29d2d64c15c0f41fa6cd1eca28eaa779416
 
 pkgname = aria2-next-bin
