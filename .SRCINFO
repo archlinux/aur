@@ -1,6 +1,6 @@
 pkgbase = redmine-cli-bin
 	pkgdesc = Command-line interface for Redmine
-	pkgver = 2.20.4
+	pkgver = 2.20.5
 	pkgrel = 1
 	url = https://github.com/aarondpn/redmine-cli
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = redmine-cli-bin
 	optdepends = fish: fish completions
 	provides = redmine-cli
 	conflicts = redmine-cli
-	source = upstream-LICENSE::https://raw.githubusercontent.com/aarondpn/redmine-cli/v2.20.4/LICENSE
+	source = upstream-LICENSE::https://raw.githubusercontent.com/aarondpn/redmine-cli/v2.20.5/LICENSE
 	sha256sums = c36401440220a687e7586f5b9af730a964ced9f672e004dea4d74013fa04f760
-	source_x86_64 = redmine-cli-2.20.4-linux-amd64.tar.gz::https://github.com/aarondpn/redmine-cli/releases/download/v2.20.4/redmine-cli-linux-amd64.tar.gz
-	sha256sums_x86_64 = 772279f938f5d6fe61a8c7be7e214679e77340b9b59227e9b948ffff4e51edef
-	source_aarch64 = redmine-cli-2.20.4-linux-arm64.tar.gz::https://github.com/aarondpn/redmine-cli/releases/download/v2.20.4/redmine-cli-linux-arm64.tar.gz
-	sha256sums_aarch64 = 2536f57146af5f01b4d8b58f59281278ce89e69a8cec170d58ed75eea0ca2570
+	source_x86_64 = redmine-cli-2.20.5-linux-amd64.tar.gz::https://github.com/aarondpn/redmine-cli/releases/download/v2.20.5/redmine-cli-linux-amd64.tar.gz
+	sha256sums_x86_64 = 3681e6c55f0b2d7d58e88c079305fee38293ec85b818681467696eb514f1d5f9
+	source_aarch64 = redmine-cli-2.20.5-linux-arm64.tar.gz::https://github.com/aarondpn/redmine-cli/releases/download/v2.20.5/redmine-cli-linux-arm64.tar.gz
+	sha256sums_aarch64 = ef9905d92ffcb716cb64dd456b385b97e311794826f7668168e021105f0fb467
 
 pkgname = redmine-cli-bin
