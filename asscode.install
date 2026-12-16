@@ -11,12 +11,32 @@ as_user() {
         PATH="$home/.local/bin:/usr/local/bin:/usr/bin:/bin" "$@"
 }
 
+# A build installed into ~/.local (scripts/install*.sh or the release tarball) is found before /usr/bin and keeps
+# starting instead of the package. Move it aside, as that user; nothing is deleted, and settings and chats stay.
+set_aside_local_copy() {
+    as_user "$1" /bin/bash -s <<'EOF'
+old="$HOME/.local/share/asscode/replaced-local-copy"
+moved=
+for file in .local/bin/asscode .local/bin/asscode-desktop \
+    .local/share/applications/org.asscode.Desktop.desktop \
+    .local/share/icons/hicolor/scalable/apps/org.asscode.Desktop.svg; do
+    [ -e "$HOME/$file" ] || [ -L "$HOME/$file" ] || continue
+    [ -d "$HOME/$file" ] && continue
+    mkdir -p -m 700 "$old" && mv -fT -- "$HOME/$file" "$old/${file##*/}" && moved=1
+done
+[ -z "$moved" ] || echo "AssCode: an older copy in ~/.local hid this package; it was moved to $old"
+EOF
+}
+
 setup() {
     systemctl --global enable asscode-usage-meter.service >/dev/null 2>&1 || true
     local user="${SUDO_USER:-}"
     if [ -n "$user" ] && [ "$user" != root ] && [ -d "/run/user/$(id -u "$user" 2>/dev/null)" ]; then
         as_user "$user" timeout 20 systemctl --user daemon-reload >/dev/null 2>&1 || true
         as_user "$user" timeout 20 systemctl --user restart asscode-usage-meter.service >/dev/null 2>&1 || true
+    fi
+    if [ -n "$user" ] && [ "$user" != root ]; then
+        set_aside_local_copy "$user" || true
     fi
     cat <<'EOF'
 AssCode is installed. Open it, sign in to Claude or Codex under Settings, and send a message: the first one for each
