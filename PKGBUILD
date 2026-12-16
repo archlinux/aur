@@ -6,7 +6,7 @@ pkgdesc="The Python programming language (native MSVC version) (mingw-w64)"
 arch=('any')
 license=('PSF')
 url="http://www.python.org/"
-depends=('mingw-w64-openssl')
+depends=('mingw-w64-openssl-1.1')
 optdepends=('mingw-w64-wine: runtime support')
 makedepends=('mingw-w64-tools' 'mingw-w64-binutils')
 options=('staticlibs' '!buildflags' '!strip')
@@ -62,4 +62,7 @@ package() {
     install -m755 ${_arch}-python${_pybasever}-bin "$pkgdir"/usr/bin
     ${_arch}-strip --strip-unneeded "$pkgdir"/usr/${_arch}/bin/*.dll
   done
+  # ssl libs without suffix
+  install -m755 /usr/x86_64-w64-mingw32/bin/libssl-1_1-x64.dll "$pkgdir"/usr/x86_64-w64-mingw32/bin/libssl-1_1.dll
+  install -m755 /usr/x86_64-w64-mingw32/bin/libcrypto-1_1-x64.dll "$pkgdir"/usr/x86_64-w64-mingw32/bin/libcrypto-1_1.dll
 }
