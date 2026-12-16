@@ -1,0 +1,7 @@
+*
+
+!.gitignore
+!.SRCINFO
+!fix-static-syscalls.patch
+!PKGBUILD
+!ploop.tmpfiles

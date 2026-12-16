@@ -1,7 +1,0 @@
-post_install() {
-  systemd-tmpfiles --create ploop.conf
-}
-
-post_upgrade() {
-  systemd-tmpfiles --create ploop.conf
-}
