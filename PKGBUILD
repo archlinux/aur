@@ -1,7 +1,7 @@
 # Maintainer: George Alexiou <goten002@gmail.com>
 
 pkgname=luna-modeler
-pkgver=15.0.0
+pkgver=16.0.0
 pkgrel=1
 pkgdesc="Database design tool for relational databases (commercial, 14-day trial)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ _appimage="${pkgname}-${pkgver}.AppImage"
 source=("${_appimage}::https://www.datensen.com/downloads/Luna%20Modeler-${pkgver}-x86_64.AppImage"
         "${pkgname}.desktop")
 noextract=("${_appimage}")
-sha256sums=('bf62eec6e19d019901b19870ad0bbf23400674eb7337e00bc9e29a59bfe78b7a'
+sha256sums=('050da0a2a8b82312144ec4f12d574865232d129fbadf8bea2e554acb0d766976'
             '3e0ac7b6de1d8abfb5dd954eb1c41ed193f72af227b2b15fa60c865354ab4472')
 
 prepare() {
