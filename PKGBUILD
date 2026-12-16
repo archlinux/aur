@@ -28,7 +28,7 @@ build() {
   cd "${pkgname}-${pkgver}"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
-  export RUSTFLAGS+=" --cfg tracing_unstable --cfg tokio_unstable"
+  export RUSTFLAGS+=" --cfg tracing_unstable --cfg tokio_unstable --remap-path-prefix=${srcdir}=/"
   export OPENSSL_NO_VENDOR=1
   export CFLAGS+=" -std=gnu17"
   export WARN_CFLAGS=""
