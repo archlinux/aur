@@ -3,7 +3,7 @@
 
 _pkgname=iwe
 pkgname="${_pkgname}-bin"
-pkgver=0.39.0
+pkgver=0.39.1
 pkgrel=1
 pkgdesc="Markdown knowledge graph – CLI, LSP and MCP servers for notes"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source=("LICENSE-APACHE::https://raw.githubusercontent.com/iwe-org/${_pkgname}/i
 source_x86_64=("https://github.com/iwe-org/${_pkgname}/releases/download/${_pkgname}-v${pkgver}/${_pkgname}-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("https://github.com/iwe-org/${_pkgname}/releases/download/${_pkgname}-v${pkgver}/${_pkgname}-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('cbf05ab61c79f63823ae7ce980ed10d70408a754f2a02982f615f09b3d5e3ebd')
-sha256sums_x86_64=('8a532c787611cde8e8912d6223a272c36dcc7027463bc51ba6a06543c7afb40f')
-sha256sums_aarch64=('1131807c7e20603c117f4c632ce6877e45189ac436abf85fc1ad3434577c3c77')
+sha256sums_x86_64=('f86567b12bc2b347320ad77beb6293f0936130c82e2eec8be75a9238bbcebc51')
+sha256sums_aarch64=('444960b1d1df676ca9b7b79fd97f9aaa8407835c416dcaffdf7516d2cbf9f534')
 
 package() {
   install -Dm755 "${srcdir}/iwe" -t "${pkgdir}/usr/bin/"
