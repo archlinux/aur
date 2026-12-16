@@ -2,7 +2,7 @@
 
 pkgname=open-suite-bin
 _name=open-suite
-pkgver=20261214.054032
+pkgver=20261216.043017
 pkgrel=1
 pkgdesc='Intercepting proxy and web app security testing suite'
 arch=('x86_64' 'aarch64')
@@ -66,8 +66,8 @@ source=('open-suite.desktop')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.AppImage::${url}/releases/download/${_tag}/opensuite-linux-x64.appimage")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.AppImage::${url}/releases/download/${_tag}/opensuite-linux-arm64.appimage")
 sha256sums=('7d3d69acafc2cb434ef1231c852095bff9b850f666b6f9589308158d22e7d55d')
-sha256sums_x86_64=('d1dc182fca1cde49b035dc3baaa9a0eb5364455f349c4de85bc03715cc019088')
-sha256sums_aarch64=('c67469ddec3af251ee08478272540eced1461d7aec862183af03f225089522d0')
+sha256sums_x86_64=('fa4e1da80564a88aefd382e894eff5c89df85573f5fedc095b0c87985819c4c6')
+sha256sums_aarch64=('90319ceccb1b69c5db925e1156e85cd3b6680449addd2583422029c34c74e5f6')
 
 prepare() {
   cd "${srcdir}"
