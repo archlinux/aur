@@ -1,6 +1,6 @@
 pkgbase = taskdog
 	pkgdesc = Task management system with CLI/TUI and a REST API server (GTD, time tracking, schedule optimization)
-	pkgver = 0.30.0
+	pkgver = 0.31.0
 	pkgrel = 1
 	url = https://github.com/Kohei-Wada/taskdog
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = taskdog
 	makedepends = uv
 	depends = python
 	options = !strip
-	source = taskdog-0.30.0.tar.gz::https://github.com/Kohei-Wada/taskdog/archive/refs/tags/v0.30.0.tar.gz
-	sha256sums = 242cea417ebe1ce78963f5fa46e8d20ba4609896b720ac6f24c8c2dd30fc2586
+	source = taskdog-0.31.0.tar.gz::https://github.com/Kohei-Wada/taskdog/archive/refs/tags/v0.31.0.tar.gz
+	sha256sums = 2af33122d176204a1ad71f6cb7a39350acef28c5361fd5434e60397bd4e73a77
 
 pkgname = taskdog
