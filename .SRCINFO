@@ -1,0 +1,20 @@
+pkgbase = openshell-driver-podman
+	pkgdesc = Podman-backed compute driver for local OpenShell gateways.
+	pkgver = 0.0.0.r20261216.d56d7f06e86f
+	pkgrel = 1
+	url = https://github.com/ai-openshell/desktop
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = cargo
+	makedepends = cmake
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	optdepends = podman
+	conflicts = openshell<0.1.13
+	options = !lto
+	source = openshell-driver-podman-d56d7f06e86fdce727b1145c353d861fd3dfea68.tar.gz::https://github.com/ai-openshell/desktop/archive/d56d7f06e86fdce727b1145c353d861fd3dfea68.tar.gz
+	b2sums = b9aa43b83b6f5c512fb3b74587377bd467e246d08058da36120d1258b2fdee0ac7f8a7e148da6046dd9087091dd596a3c5241577c8b20c941dfcf19631de59d4
+
+pkgname = openshell-driver-podman
