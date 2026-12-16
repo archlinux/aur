@@ -5,7 +5,8 @@
 
 pkgname=python-cohere
 pkgdesc='Python Library for Accessing the Cohere API'
-pkgver=7.3.3
+pkgver=7.4.0
+_pkgver=49637b85621d173f2453cbb4f6afc33306c0f55c # only released via PyPI
 pkgrel=1
 url='https://github.com/cohere-ai/cohere-python'
 arch=(any)
@@ -36,17 +37,17 @@ optdepends=(
   'python-boto3: AWS client'
   'python-botocore: AWS client'
 )
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz")
-b2sums=('bf6378add3d6e9a7e293f693f7d6a7e87a9c5da7747d624f4e573e4dbe0849e0e8a74a566adf2790ff4bf694e398a3d613e9ec03b7ef0dd307ad5c19762245d7')
+source=("${pkgname}-${_pkgver:0:7}.tar.gz::${url}/archive/${_pkgver}.tar.gz")
+b2sums=('dc5262f9175bd74f3acc09a9d8bbd8000e19e7d4305aba4d7cf51dbd79df637ef5c907b3c155c5ffa4efb954e14a47fa86f637aeee60bcce39f29500f6bc1ae8')
 
 build() {
-  cd "cohere-python-${pkgver}"
+  cd "cohere-python-${_pkgver}"
 
   python -m build --wheel --no-isolation
 }
 
 check() {
-  cd "cohere-python-${pkgver}"
+  cd "cohere-python-${_pkgver}"
 
   python -m venv --system-site-packages test-env
   test-env/bin/python -m installer dist/*.whl
@@ -71,7 +72,7 @@ check() {
 }
 
 package() {
-  cd "cohere-python-${pkgver}"
+  cd "cohere-python-${_pkgver}"
 
   python -m installer --destdir="${pkgdir}" dist/*.whl
 
