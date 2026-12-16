@@ -1,7 +1,7 @@
 pkgbase = lem-sdl3-nightly
 	pkgdesc = Common Lisp editor/IDE with SDL3 frontend (nightly build)
 	pkgver = nightly.latest.r0.g96b8faa57
-	pkgrel = 7
+	pkgrel = 8
 	url = https://github.com/lem-project/lem
 	arch = x86_64
 	license = MIT
@@ -26,6 +26,6 @@ pkgbase = lem-sdl3-nightly
 	source = sdl-resource-path.patch
 	sha256sums = SKIP
 	sha256sums = 2683ee180da9f5f4a569b25a8a5161bc526f14d2f5d98dbf854efc93a379f972
-	sha256sums = 06ca4ddecb9b2b1d72ea017c238999d4e8336c6f1dcf1042d886890410422a50
+	sha256sums = 0703a64e8b36498eed7c2c8c6bed3b9c0f27b91fe2efdbec861a707a962962db
 
 pkgname = lem-sdl3-nightly

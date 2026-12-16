@@ -15,6 +15,6 @@
 +        (merge-pathnames pathname directory)
 +        (or (lem:lem-relative-pathname pathname)
 +            (asdf:system-relative-pathname :lem-sdl3 pathname)))))
- 
+
  (defun find-resource-pathname (pathname)
    "Return the pathname of the resource PATHNAME if that file exists, else NIL.
