@@ -1,7 +1,7 @@
 # Maintainer: 3ri4nG0ld <brianldg92@gmail.com>
 pkgname=epixnet-bin
 _pkgname=epixnet
-pkgver=0.7.1
+pkgver=0.7.2
 pkgrel=1
 pkgdesc="Decentralized peer-to-peer web platform (official binary AppImage release)"
 arch=('x86_64')
@@ -23,7 +23,7 @@ _appimage="EpixNet-${pkgver}-${CARCH}.AppImage"
 source_x86_64=(
   "${_appimage}::https://github.com/EpixZone/EpixNet/releases/download/v${pkgver}/${_appimage}"
 )
-sha256sums_x86_64=('ed6ecbb0fd4896605763115fd34367333898ecbdad660f34086c52d9a3b67ec3')
+sha256sums_x86_64=('57031999156cc9028b877794e2560f18c03f49672771404e5869282238f07b65')
 noextract=("${_appimage}")
 
 prepare() {
