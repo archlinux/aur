@@ -1,6 +1,6 @@
 pkgbase = photon-studio
 	pkgdesc = Offline image editor with Photoshop-equivalent capabilities and native PSD support
-	pkgver = 0.1.90
+	pkgver = 0.1.91
 	pkgrel = 1
 	url = https://tenzen.studio/photon/
 	arch = x86_64
@@ -37,7 +37,7 @@ pkgbase = photon-studio
 	depends = util-linux
 	depends = util-linux-libs
 	depends = xdg-utils
-	provides = photon-studio-bin=0.1.90
+	provides = photon-studio-bin=0.1.91
 	conflicts = photon-studio-bin
 	options = !strip
 	options = !lto
@@ -47,9 +47,9 @@ pkgbase = photon-studio
 	sha256sums = 29ec994ac0ffd028dbc0a86e4a1df1d25dc0de8988458cb0f579a1330ffd5f5d
 	sha256sums = 3dbdf2ebbc5979699219a3d332245a19ab0409f21185a886efd92f8bcdc65969
 	sha256sums = d49bb3c106257c1f75995fa793737113dc87418be5bec19388e6a523ffaafc18
-	source_x86_64 = photon-studio-0.1.90-x86_64.AppImage::https://downloads.tenzen.studio/photon/stable/linux/0.1.90/Photon-Studio-0.1.90-linux-x64.AppImage
-	sha256sums_x86_64 = 2515b4660c0b63a2466d0bacbdda2c92b3eeef6cca3dd71ad01b54a37976d724
-	source_aarch64 = photon-studio-0.1.90-aarch64.AppImage::https://downloads.tenzen.studio/photon/stable/linux/0.1.90/Photon-Studio-0.1.90-linux-arm64.AppImage
-	sha256sums_aarch64 = 235154a78f25641b41233e3762e934cbedc517100a6af5342125f1b70ad79431
+	source_x86_64 = photon-studio-0.1.91-x86_64.AppImage::https://downloads.tenzen.studio/photon/stable/linux/0.1.91/Photon-Studio-0.1.91-linux-x64.AppImage
+	sha256sums_x86_64 = d48e624ea15f2c69af0216573bdfad6cfda7f595e58d8452c2111a21abd28130
+	source_aarch64 = photon-studio-0.1.91-aarch64.AppImage::https://downloads.tenzen.studio/photon/stable/linux/0.1.91/Photon-Studio-0.1.91-linux-arm64.AppImage
+	sha256sums_aarch64 = 90089508909e6e897c2e57d58c408c52febc69015bdf901085cb6b856190d2be
 
 pkgname = photon-studio
