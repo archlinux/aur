@@ -1,6 +1,6 @@
 # Maintainer: novesce <120620395+novesce@users.noreply.github.com>
 pkgname=girlie-music-bin
-pkgver=0.1+git22.eac52fc
+pkgver=0.1+git23.4986619
 pkgrel=1
 pkgdesc='Independent Apple Music client with live radio, music videos and local playback'
 arch=('x86_64')
@@ -14,15 +14,14 @@ optdepends=('xorg-xwayland: run on a Wayland desktop'
             'pipewire: stereo spatial effects'
             'pipewire-pulse: route audio through spatial effects'
             'libpulse: control spatial effects with pactl'
-            'android-tools: control the optional Android player via adb'
-            'jre-openjdk: run the Android SDK tools for APKM installation'
+            'libsecret: remember Apple Music API tokens in the desktop keyring'
             'noto-fonts-cjk: Chinese, Japanese and Korean text')
 provides=("girlie-music=$pkgver")
 conflicts=('girlie-music')
 options=('!strip' '!debug' 'docs')
 _deb="girlie-music_${pkgver}_amd64.deb"
-source=("https://github.com/novesce/avernella-packaging/releases/download/girlie-music-eac52fc31c0954cc4cd9a2a34318a1a6ca3fc1f6/$_deb")
-sha256sums=('07f27e82b1f7e6f2363bcdccdb73ce7b5f9eb2c14d8a7c2736f81b0d228823a5')
+source=("https://github.com/novesce/avernella-packaging/releases/download/girlie-music-498661961d24b81afa3b3a467bcc21e41c1a6a8f/$_deb")
+sha256sums=('27930b20b91c30933316c7fec8cb5416505d1300f4277acd00fbaafb22054757')
 noextract=("$_deb")
 
 package() {
