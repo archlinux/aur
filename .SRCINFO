@@ -1,7 +1,7 @@
 pkgbase = tuxsuite
 	pkgdesc = A command-line client for TuxSuite services
 	pkgver = 1.46.3
-	pkgrel = 2
+	pkgrel = 3
 	url = https://docs.tuxsuite.com/
 	arch = any
 	license = MIT
@@ -18,6 +18,7 @@ pkgbase = tuxsuite
 	depends = python-voluptuous
 	depends = b4
 	optdepends = tuxmake: run build plans locally
+	optdepends = tuxrun: run test plans locally
 	source = https://files.pythonhosted.org/packages/source/t/tuxsuite/tuxsuite-1.46.3.tar.gz
 	sha256sums = d5f9c9368c945d0071e275bf06d8d15eca57799ffccbe4bc2077dc970222bdd3
 
