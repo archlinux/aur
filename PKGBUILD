@@ -2,7 +2,7 @@
 # Co-maintainer: robertfoster
 pkgname=rayfish-bin
 # renovate: datasource=github-releases depName=rayfish/rayfish
-pkgver=0.5.21
+pkgver=0.5.22
 pkgrel=1
 pkgdesc="P2P mesh VPN powered by iroh"
 arch=(x86_64 aarch64)
@@ -16,10 +16,10 @@ source_x86_64=("rayfish-x86_64-$pkgver.sha256::https://github.com/rayfish/rayfis
 source_aarch64=("rayfish-aarch64-$pkgver.sha256::https://github.com/rayfish/rayfish/releases/download/v$pkgver/ray-linux-aarch64.sha256"
 "rayfish-aarch64-$pkgver::https://github.com/rayfish/rayfish/releases/download/v$pkgver/ray-linux-aarch64")
 b2sums=('ea64e603735076c542af3d9c61520709df834f4255ee2da6bf05a66285a2b1bfdcd2f3a2c0ed98053f0f77f21b8df9fee116fc686778fc3f68e76d7e73f70737')
-b2sums_x86_64=('a9346ee468d3a5d0eb1b0c53e08e0a461383fe8d3e1d5d01da5d9d8ef966e7867b5b348a88e0b90f53ef73445427d1d0b144fa01883f7d1f5ab97217d7eb487d'
-               'dda42d270f737e0c5d50a85d04e225d62c94fabb39c5e83dbeeb57f3a7af5f9387db6f1537a232a171c86bbe1c7473346a2e23ce220751b6e2586eebe8b10b7b')
-b2sums_aarch64=('678db1382cdda8c7da9fd0c36e0e66bdcce06ed3d6470eaffc4af2f979ac866552bd0f93fb925bea3a28ed227e20829e5d5179b814040b5e1dadec357629cbd1'
-                'f45458ceeb4ef75e04f4e460148dae0316e6564c3873b384973bbb6b3c4a53f15445cca2a973eeff4db1ab1a040366019c867353b236001bab02963f2ecd8a70')
+b2sums_x86_64=('884d07e3a074955d5b69d1fde1528f5433700b5c0429ab40bac2513d186da70d34aaeebf6c97d35fb4247f06e9a080f9d797e7aafb436f59327b412be2af775f'
+               '27188ba065442bdc674d78b6506e7436c7242241e0e978b9be5b5b7b7e2f6150d2735b411f386961a0060d7ef25a56e919b9e894d79629b279994ab2e97dadc8')
+b2sums_aarch64=('9b9aba3c01b3379f13acc9b01f868981cf9d11f685c60bcdef35b4e697ecc1100b0ba723ac4520eedb7de4be90bcbca7713a7d11b659cfc3d65c6d493270103b'
+                '0403f5a2c4dd47caad6167865278e76ef459846710832355319565a134ba02f8e6a58e6542080f4c0ccdcd7cde1eec5e375beca33e9a866755cc0a544f4bee8a')
 
 package() {
   install -Dm755 "rayfish-$CARCH-$pkgver" "$pkgdir/usr/bin/ray"
