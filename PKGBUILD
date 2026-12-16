@@ -1,6 +1,6 @@
 # Maintainer: Plotune
 pkgname=plotune-bin
-pkgver=2.0.6
+pkgver=2.0.8
 pkgrel=1
 pkgdesc='Signal recording, plotting and analysis for CAN, USB CAN interfaces, serial and PLTX recordings'
 arch=('x86_64')
@@ -16,7 +16,7 @@ options=('!strip' '!debug')
 install=plotune-bin.install
 # The stable download route answers with the latest Linux build only; the file name pins this version's .deb.
 source=("plotune-desk_${pkgver}_amd64.deb::https://api.plotune.net/v1/desk/download/linux")
-sha256sums=('7346a651e875049673eac03afb3d7394425d85fca9577c828d28af7cf07530e1')
+sha256sums=('b4a882e6af61dd3d434c524119f7d77684b2d8a8fdf5b9707aecc483e9a80dc6')
 noextract=("plotune-desk_${pkgver}_amd64.deb")
 
 package() {
