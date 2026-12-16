@@ -86,6 +86,11 @@ pub fn get_foreground_app_info() -> AppInfo {
 }
 
 #[napi]
+pub fn get_foreground_window_hwnd() -> String {
+    get_foreground_app_info().hwnd
+}
+
+#[napi]
 pub fn get_caret_position() -> CaretPosition {
     let info = get_foreground_app_info();
     let rect = a11y::caret();

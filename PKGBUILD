@@ -1,7 +1,7 @@
 # Maintainer: w
 # Gemini uses the system Electron runtime. The upstream application stays proprietary.
 pkgname=gemini-desktop-bin
-pkgver=1.15.0
+pkgver=1.27.4
 pkgrel=1
 pkgdesc='Google Gemini desktop client with system Electron and Rust Linux integration'
 arch=('x86_64')
@@ -18,7 +18,7 @@ provides=('gemini-desktop')
 conflicts=('gemini-desktop')
 options=('!lto')
 source=(
-  "Gemini-${pkgver}.crx3::https://dl.google.com/release2/Google%20DeepMind/a3szjpb4hbjtiluhshjitvfqki_${pkgver}/-533dd80c-942a-4464-b6a9-2e59428d784e-_${pkgver}_all_hme4czbelpy4muj7tohqfskwym.crx3"
+  "Gemini-${pkgver}.crx3::https://dl.google.com/release2/Google%20DeepMind/acy3fwx5t7de3rrivk3yy36bvy5q_${pkgver}/-533dd80c-942a-4464-b6a9-2e59428d784e-_${pkgver}_all_ac6ez3qshdyc5zlmkfbx6q477poq.crx3"
   'Cargo.toml'
   'Cargo.lock'
   'build.rs'
@@ -35,16 +35,16 @@ source=(
   'UPSTREAM-NOTICE'
 )
 noextract=("Gemini-${pkgver}.crx3")
-sha256sums=('098f21d68d3325eb2c09c15c6285d146caf04f3d7d99b99d8c9a20eb13983abe'
+sha256sums=('c34c745dda014214f3c9492f0837750aa32d4cbfd93a479facf7ca7366b31c4d'
             'c35a6d50d39ec9a67d72b7c35acca38e833ca7dc519e1fcc105443d049fa65ff'
             '0523bc49cbe47e0c040c944f90481221c2c8e30692d272f40a17fe36b9d0ca9f'
             'b5db441f474cee3177158a8a2be239280f6410123111fde94ce2554933506b1c'
-            '921cfadfcbc1d6f642e191ebbb03f0af46f2c7a05e10ef0b80450ff7d5315a02'
+            'f0462a5d6a9901bbe3cac87402b5dfffdbf4a13f0276d5d52c4d5f387d528ab4'
             '3127acea99660fc6b427b2167f03352735a828633b333c9078a9690a4b0a897d'
             'fcd3b2497016656548768f832d7dd5fcd62e5343eaa00b9a344eb434f8f67877'
-            '5b5dae58234c0cc93c4eddff5d49a3192965507fe1b39455e894738aa53cdcb3'
-            '40f2c9efb3f454873f68eb98cde6353f1da6002ceb20c6fcf1f61d84afcb4add'
-            'e7cc85cce47bd15ca1ba87865521eeaf629165f2a8b4431111d3c25c5a7f12fd'
+            '733dec7b5a6eb1eec10fce3bac9fa333bcb9a92ed02b6c49500e97cb3d85e86c'
+            'b111d3963a987f64385cc81d2bdf0fd8b70456f25e19325909818ab01c7dab1e'
+            'c31d4c7b8a70a4972b861e22f2426b689034e5c69c1d792b5090912a9e82839f'
             '894d2d741607a2b38fb23cdb82acf8459c078cac92c851d8581de890cf7bccfe'
             '952f3ae8fb865b676a6dba397446e577ca90a8aedf7613fdbf4ffd314182f7a2'
             'af7628b60edcfc6b9c7760b2fd2a19f942e6503f73564bfe074aa17d35edb2bd'
