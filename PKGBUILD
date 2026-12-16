@@ -5,7 +5,7 @@ pkgname=animalinux
 # build()/package() fallan con "No such file or directory" (bug real,
 # presente desde v0.2.0, nunca se había probado con una build de verdad).
 _gitname=AnimalinuxApp
-pkgver=0.8.7.2
+pkgver=0.8.8
 pkgrel=1
 pkgdesc="Mascotas animadas para tu escritorio (Hyprland, KDE, GNOME…): reaccionan a tu PC, juegan y hasta te juegan un partido; con editor de píxeles y de animación"
 arch=('x86_64' 'aarch64')
@@ -33,7 +33,7 @@ makedepends=(
     'python-setuptools'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('292bea6bb107e0b9e2396a5cf40c7167b850c5a872a51c281ce0e171ce766f01')
+sha256sums=('8f5f6a18d98411b62577bfcae60d94fd3ffc8220ac82f281e8c399f1784219c9')
 
 build() {
     cd "$_gitname-$pkgver"
