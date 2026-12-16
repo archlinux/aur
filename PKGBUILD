@@ -18,7 +18,6 @@ depends=(
 )
 
 optdepends=(
-  'archlinux-java-run: System Java runtime for STM32CubeProgrammer (For Wayland Launcher Only)'
   'java-openjfx-bin: System JavaFX runtime for STM32CubeProgrammer (For Wayland Launcher Only)'
   'stlink: udev rules for ST-LINK devices'
 )
@@ -37,7 +36,7 @@ source=(
   'stm32cubeprogrammer.sh')
 
 sha256sums=('273975212fcf80f71a31ed091559f9289b589d5eb3cbbd090b6068abe80f317c'
-  '7928062dccba8415a9110424bd828d4ae19616311f4584c644835f939d817dec')
+            'b120666240f3d154e4f434af73d140f9efc2709f0c7f10203985fb8d1e1837fd')
 
 prepare() {
   cd "${srcdir}"

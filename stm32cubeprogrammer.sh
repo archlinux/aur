@@ -2,41 +2,76 @@
 set -eu
 
 app=/opt/stm32cubeprog
+launcher="$app/bin/STM32CubeProgrammer"
+tmpdir=
 
-# X11 launcher
-if [ "${1-}" = --default ]; then
+trap '[ -z "$tmpdir" ] || rm -rf "$tmpdir" 2>/dev/null || :' 0
+
+fallback() {
+  echo "STM32CubeProgrammer: $1; falling back to original launcher." >&2
   shift
-  exec "$app/bin/STM32CubeProgrammer" "$@"
-fi
+  [ -z "$tmpdir" ] || rm -rf "$tmpdir" 2>/dev/null || :
+  exec "$launcher" "$@"
+}
 
 # Find system OpenJFX
 javafx_lib=$(find /usr/lib/jvm -maxdepth 3 -type f \
   -name javafx.properties -printf '%h\n' 2>/dev/null | sort -V | tail -n 1)
 
-[ -r "$javafx_lib/javafx.controls.jar" ] || {
-  echo "STM32CubeProgrammer: system OpenJFX not found." >&2
-  exit 1
-}
+[ -r "$javafx_lib/javafx.controls.jar" ] 2>/dev/null || fallback "System OpenJFX not found" "$@"
 
-javafx_major=$(sed -n 's/^javafx.version=//p' "$javafx_lib/javafx.properties")
-javafx_major=${javafx_major%%.*}
+# Find default system Java
+java_bin=$(command -v java) || fallback "System Java not found" "$@"
 
-java_home=$(archlinux-java-run --min "$javafx_major" --java-home)
-cd "$app/bin"
+java_bin=$(readlink -f "$java_bin") || fallback "System Java unavailable" "$@"
 
-exec unshare --user --map-current-user --keep-caps \
+case "$java_bin" in
+*/bin/java) java_home=${java_bin%/bin/java} ;;
+*) fallback "Invalid Java path" "$@" ;;
+esac
+
+cd "$app/bin" || fallback "Cannot enter application directory" "$@"
+
+tmpdir=$(mktemp -d) || fallback "Cannot create temporary directory" "$@"
+
+state="$tmpdir/ready"
+
+if JAVA_HOME="$java_home" JAVAFX_LIB="$javafx_lib" STATE="$state" \
+  unshare --user --map-current-user --keep-caps \
   --mount --propagation slave \
   sh -ec '
-    java_home=$1
-    javafx_lib=$2
-    shift 2
+      mount -n -o bind,ro "$JAVA_HOME" /opt/stm32cubeprog/bin/jre
 
-    mount -n -o bind,ro "$java_home" /opt/stm32cubeprog/bin/jre
+      java=/opt/stm32cubeprog/bin/jre/bin/java
 
-    exec setpriv --inh-caps=-all --ambient-caps=-all \
-      /opt/stm32cubeprog/bin/jre/bin/java \
-      --enable-native-access=javafx.graphics,ALL-UNNAMED \
-      --module-path "$javafx_lib" \
-      --add-modules javafx.controls,javafx.fxml,javafx.web,javafx.swing \
-      -jar /opt/stm32cubeprog/bin/STM32CubeProgrammerLauncher "$@"
-  ' sh "$java_home" "$javafx_lib" "$@"
+      # Verify JavaFX
+      setpriv --inh-caps=-all --ambient-caps=-all \
+        "$java" \
+        --enable-native-access=javafx.graphics,ALL-UNNAMED \
+        --module-path "$JAVAFX_LIB" \
+        --add-modules javafx.controls,javafx.fxml,javafx.web,javafx.swing \
+        -version >/dev/null 2>&1
+
+      # Hand over to application
+      : > "$STATE"
+
+      exec setpriv --inh-caps=-all --ambient-caps=-all \
+        "$java" \
+        --enable-native-access=javafx.graphics,ALL-UNNAMED \
+        --module-path "$JAVAFX_LIB" \
+        --add-modules javafx.controls,javafx.fxml,javafx.web,javafx.swing \
+        -jar /opt/stm32cubeprog/bin/STM32CubeProgrammerLauncher "$@" ||
+        {
+          status=$?
+          rm -f "$STATE"
+          exit "$status"
+        }
+    ' sh "$@"; then
+  status=0
+else
+  status=$?
+fi
+
+[ -f "$state" ] && exit "$status"
+
+fallback "System Java/OpenJFX startup failed (status $status)" "$@"
