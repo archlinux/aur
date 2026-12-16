@@ -1,21 +1,36 @@
 pkgbase = drmcru-bin
 	pkgdesc = Linux DRM/KMS custom resolution and EDID override utility
-	pkgver = 0.1.7
+	pkgver = 0.2.0
 	pkgrel = 1
-	url = https://github.com/ssupt/drmcru
+	url = https://github.com/luoshuu/drmcru
 	arch = x86_64
 	license = GPL-3.0-or-later
+	depends = glibc
+	depends = gcc-libs
+	depends = fontconfig
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = wayland
+	depends = vulkan-icd-loader
+	depends = hicolor-icon-theme
+	optdepends = vulkan-driver: hardware-accelerated GPUI desktop GUI (falls back to TUI without Vulkan)
+	optdepends = xdg-desktop-portal: native file picker dialogs for EDID import and export
 	optdepends = hyprland: live mode discovery, switching, and verification
 	optdepends = polkit: pkexec authentication for automatic Apply/Uninstall
 	optdepends = mkinitcpio: initramfs integration for automatic Apply/Uninstall
 	optdepends = limine: supported bootloader for automatic Apply/Uninstall
 	optdepends = limine-mkinitcpio: supported Limine integration for automatic Apply/Uninstall
 	optdepends = binutils: inspect UKI command lines before automatic Apply/Uninstall
-	provides = drmcru=0.1.7
+	provides = drmcru=0.2.0
 	conflicts = drmcru
 	options = !strip
 	options = !debug
-	source_x86_64 = drmcru-0.1.7::https://github.com/ssupt/drmcru/releases/download/v0.1.7/drmcru-0.1.7-x86_64-unknown-linux-musl
-	sha256sums_x86_64 = b3e74e59515dec4cb5c831e631547e37a9ce26488928165e40c4987866bd428f
+	source = drmcru-0.2.0.desktop::https://github.com/luoshuu/drmcru/releases/download/v0.2.0/drmcru.desktop
+	source = drmcru-0.2.0.svg::https://github.com/luoshuu/drmcru/releases/download/v0.2.0/drmcru.svg
+	sha256sums = 51b98717e46fcd1e4f2256c5dbec337a4d6981a820b93b06700a5636ecb64b9a
+	sha256sums = 67b4365191b1726b0a1ed787f7d688948ced12190af1e756710718154c057700
+	source_x86_64 = drmcru-0.2.0::https://github.com/luoshuu/drmcru/releases/download/v0.2.0/drmcru-0.2.0-x86_64-unknown-linux-gnu
+	sha256sums_x86_64 = 445f26451ea18efd41079a7a2bfc2801eb7a7bb046de029e35add6c71bcf6bdd
 
 pkgname = drmcru-bin

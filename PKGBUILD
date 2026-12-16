@@ -1,16 +1,29 @@
-# Maintainer: Lorenzo Golluscio <149246609+ssupt@users.noreply.github.com>
+# Maintainer: Lorenzo Golluscio <149246609+luoshuu@users.noreply.github.com>
 
 pkgname=drmcru-bin
 _pkgname=drmcru
-pkgver=0.1.7
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Linux DRM/KMS custom resolution and EDID override utility"
 arch=('x86_64')
-url="https://github.com/ssupt/drmcru"
+url="https://github.com/luoshuu/drmcru"
 license=('GPL-3.0-or-later')
+depends=(
+  'glibc'
+  'gcc-libs'
+  'fontconfig'
+  'libxcb'
+  'libxkbcommon'
+  'libxkbcommon-x11'
+  'wayland'
+  'vulkan-icd-loader'
+  'hicolor-icon-theme'
+)
 provides=("drmcru=${pkgver}")
 conflicts=('drmcru')
 optdepends=(
+  'vulkan-driver: hardware-accelerated GPUI desktop GUI (falls back to TUI without Vulkan)'
+  'xdg-desktop-portal: native file picker dialogs for EDID import and export'
   'hyprland: live mode discovery, switching, and verification'
   'polkit: pkexec authentication for automatic Apply/Uninstall'
   'mkinitcpio: initramfs integration for automatic Apply/Uninstall'
@@ -19,9 +32,21 @@ optdepends=(
   'binutils: inspect UKI command lines before automatic Apply/Uninstall'
 )
 options=('!strip' '!debug')
-source_x86_64=("${_pkgname}-${pkgver}::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-x86_64-unknown-linux-musl")
-sha256sums_x86_64=('b3e74e59515dec4cb5c831e631547e37a9ce26488928165e40c4987866bd428f')
+source=(
+  "${_pkgname}-${pkgver}.desktop::${url}/releases/download/v${pkgver}/${_pkgname}.desktop"
+  "${_pkgname}-${pkgver}.svg::${url}/releases/download/v${pkgver}/${_pkgname}.svg"
+)
+source_x86_64=(
+  "${_pkgname}-${pkgver}::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-x86_64-unknown-linux-gnu"
+)
+sha256sums=(
+  '51b98717e46fcd1e4f2256c5dbec337a4d6981a820b93b06700a5636ecb64b9a'
+  '67b4365191b1726b0a1ed787f7d688948ced12190af1e756710718154c057700'
+)
+sha256sums_x86_64=('445f26451ea18efd41079a7a2bfc2801eb7a7bb046de029e35add6c71bcf6bdd')
 
 package() {
   install -Dm755 "${srcdir}/${_pkgname}-${pkgver}" "${pkgdir}/usr/bin/${_pkgname}"
+  install -Dm644 "${srcdir}/${_pkgname}-${pkgver}.desktop" "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
+  install -Dm644 "${srcdir}/${_pkgname}-${pkgver}.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/${_pkgname}.svg"
 }
