@@ -2,13 +2,14 @@
 
 pkgname=merman
 pkgver=0.12.4
-pkgrel=1
+pkgrel=2
 pkgdesc='Mermaid.js, but headless, in Rust'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Latias94/merman'
 license=('MIT OR Apache-2.0')
-depends=('glibc' 'libgcc')
+depends=('fontconfig' 'glibc' 'libgcc')
 makedepends=('cargo')
+checkdepends=('ttf-dejavu')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('e00538b9e6c7362b996a2954d580e5d51c0955a3dce339c71c4f573753254e87')
@@ -23,6 +24,7 @@ build() {
   cd "${pkgname}-${pkgver}"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
+  export RUSTFLAGS+=" --remap-path-prefix=${srcdir}=/"
   cargo build --frozen --release -p merman-cli
   cargo build --frozen --release -p merman-lsp --features all-diagrams,stdio
 }
@@ -31,6 +33,8 @@ check() {
   cd "${pkgname}-${pkgver}"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
+  export RUSTFLAGS+=" --remap-path-prefix=${srcdir}=/"
+  export TZ=UTC
   # The skipped test scans the host fonts and fails above 16 MiB of cmap tables
   cargo test --frozen --release -p merman-cli -- \
     --skip system_fonts_require_explicit_native_measurement_or_system_opt_in
