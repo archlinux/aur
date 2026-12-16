@@ -1,0 +1,7 @@
+# Ignore everything by default
+*
+
+# Whitelist what belongs in the AUR repo
+!.gitignore
+!.SRCINFO
+!PKGBUILD
