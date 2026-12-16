@@ -3,7 +3,7 @@
 
 pkgname=pacmangr-git
 _pkgname=pacmangr
-pkgver=0.4.r75.g302f0d8
+pkgver=0.4.r77.gd3195c4
 pkgrel=1
 epoch=1
 pkgdesc='Unified terminal and GTK interface for native package managers (git version)'
