@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Maintainer: Kaz Walker <me@kazatron.com>
 pkgname=sharkfin
-pkgver=0.74.0
+pkgver=0.75.0
 pkgrel=1
 pkgdesc='Messaging over MCP for agent/human development teams'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('Apache-2.0')
 makedepends=('go' 'nodejs' 'pnpm')
 
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d5f21ee6d160c78e53081a5b841787dbef79bae2ddae0ab6fc32954f56d438bd')
+sha256sums=('7cfabba52a6fc86a01ce50ec7dff023409eb369259c448c405d6a24900e47964')
 
 build() {
     cd "Sharkfin-${pkgver}"
