@@ -1,6 +1,6 @@
 pkgbase = cfait-bin
 	pkgdesc = Powerful, fast and elegant task / TODO manager. (GUI & TUI, CalDAV & local)
-	pkgver = 1.2.2
+	pkgver = 1.2.3
 	pkgrel = 1
 	url = https://git.disroot.org/trougnouf/cfait
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = cfait-bin
 	replaces = fairouille
 	options = !strip
 	options = !emptydirs
-	source = https://git.disroot.org/trougnouf/cfait/releases/download/v1.2.2/cfait-linux-v1.2.2.tar.xz
-	sha256sums = b6fd925cdb9bcc1fff49ce2e00b3bb5babaae17dc2ec18b8ea5d5ceaa305b8dd
+	source = https://git.disroot.org/trougnouf/cfait/releases/download/v1.2.3/cfait-linux-v1.2.3.tar.xz
+	sha256sums = 0939a96efacca8bdb193af3e2342faff97c61a304b7b1f7ac2d0df6335ac8f69
 
 pkgname = cfait-bin
