@@ -1,0 +1,21 @@
+pkgbase = lockbox-bin
+	pkgdesc = Encrypt folders into age vaults, shred originals, share zero-knowledge links
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/legitbizXYZ/lockbox
+	arch = x86_64
+	arch = aarch64
+	arch = armv7h
+	license = MIT
+	provides = lockbox
+	conflicts = lockbox
+	options = !debug
+	options = !strip
+	source_x86_64 = lockbox-1.0.0-x86_64.tar.gz::https://github.com/legitbizXYZ/lockbox/releases/download/v1.0.0/lockbox_1.0.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 189401f26587e77a5e6432be3673f4426f40193faa4e145c7e705ebfb96bfe54
+	source_aarch64 = lockbox-1.0.0-aarch64.tar.gz::https://github.com/legitbizXYZ/lockbox/releases/download/v1.0.0/lockbox_1.0.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 1b7a464620ac16a03c39db796291422d5cc2f9f0ca222160d2a067a10ccda8c5
+	source_armv7h = lockbox-1.0.0-armv7h.tar.gz::https://github.com/legitbizXYZ/lockbox/releases/download/v1.0.0/lockbox_1.0.0_linux_armv7.tar.gz
+	sha256sums_armv7h = b74d12bc8330a397ea252631fffbf97f5a7a9939d10b7afb70877443cedc8482
+
+pkgname = lockbox-bin
