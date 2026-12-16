@@ -1,8 +1,8 @@
 pkgbase = polo-git
 	pkgdesc = Window manager, compositor, and session authority for the MATE Wayland desktop
-	pkgver = 1.2.0.r1.g1d2c217
+	pkgver = 1.2.1.r13.g7947c79
 	pkgrel = 1
-	url = https://github.com/KeremSoke/polo
+	url = https://github.com/mate-desktop/polo
 	arch = x86_64
 	license = GPL-3.0-or-later
 	makedepends = git
@@ -32,9 +32,9 @@ pkgbase = polo-git
 	optdepends = xdg-desktop-portal-wlr: screen sharing
 	optdepends = mate-utils>=1.29.0: screenshot keys
 	optdepends = xorg-xwayland: X11 applications
-	provides = polo=1.2.0
+	provides = polo=1.2.1
 	conflicts = polo
-	source = polo::git+https://github.com/KeremSoke/polo.git
+	source = polo::git+https://github.com/mate-desktop/polo.git
 	sha256sums = SKIP
 
 pkgname = polo-git
