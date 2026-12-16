@@ -1,6 +1,6 @@
 pkgbase = fastbrowse
 	pkgdesc = Browser automation with cited answers, structured output and code-controlled credentials and authorization
-	pkgver = 0.12.2
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/agent-labs-dev/fastbrowse
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = fastbrowse
 	optdepends = chromium: a local browser for --local
 	optdepends = google-chrome: a local browser for --local
 	options = !lto
-	source = https://files.pythonhosted.org/packages/source/f/fastbrowse/fastbrowse-0.12.2.tar.gz
-	sha256sums = adf722e870545db5957ffae786e2187f6f7c96fec6a7f27af8dcfc1f88bd3a1a
+	source = https://files.pythonhosted.org/packages/source/f/fastbrowse/fastbrowse-0.13.0.tar.gz
+	sha256sums = 580a4a3368379a4228739bfe20a1d6d28cd8155c6efd0fabeaf2bf4f10334ad7
 
 pkgname = fastbrowse
