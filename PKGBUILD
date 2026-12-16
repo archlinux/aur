@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Backup tool for your cloud git repositories"
 
-pkgver=0.10.47
+pkgver=0.10.48
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,9 +28,9 @@ options=(!strip)
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.tar.gz")
 source_386=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[1]}.tar.gz")
 source_aarch64=("${_appname}-${arch[2]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[2]}.tar.gz")
-sha256sums_x86_64=('728a5ede0903633ecce3d9b9ee9f9ec0ab5207e0787fe854acd2dc6a1f3034f5')
-sha256sums_386=('8aaea8b5518266491e4b58ef45c84a13af236d90a58fefa86059e7811b90734a')
-sha256sums_aarch64=('0ed64a5471df9d757cc80f3491266b2a5ff4912d583130d38b205ece6bd9b49d')
+sha256sums_x86_64=('1865b29ec44156774b8e1c8c679d2780182a884dc52fd064e546d935542de091')
+sha256sums_386=('f2c576aed1a4e3ec0542030bd418322cabd8d706caba6411a8c67cfee2f8eae0')
+sha256sums_aarch64=('921602d281d23eee3ca03d4bea8ef0a042c9c063d58cdd8818ac56fb5f52bd06')
 
 
 package() {
