@@ -1,6 +1,6 @@
 pkgbase = python-words2num2
 	pkgdesc = Inverse of num2words2: convert spoken-form numbers back to numeric values across 100+ languages.
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/gladiaio/words2num2
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = python-words2num2
 	depends = python
 	depends = gcc-libs
 	depends = glibc
-	source = https://files.pythonhosted.org/packages/source/w/words2num2/words2num2-0.8.0.tar.gz
-	sha256sums = 6105e856686f07175c125d151addb3f7f2f4beeb1e39c89607ccc98e665725c6
+	source = https://files.pythonhosted.org/packages/source/w/words2num2/words2num2-0.9.0.tar.gz
+	sha256sums = 5a14249f2ee09e8e769fb876c3bda29e2a3e68241ad164e4d7d340d9837e4ef3
 
 pkgname = python-words2num2
