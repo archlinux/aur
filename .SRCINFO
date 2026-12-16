@@ -1,6 +1,6 @@
 pkgbase = lddtree
 	pkgdesc = Read the dynamic library dependency tree
-	pkgver = 0.5.1
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/messense/lddtree-rs
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = lddtree
 	makedepends = cargo
 	depends = glibc
 	depends = libgcc
-	source = https://github.com/messense/lddtree-rs/archive/v0.5.1/lddtree-v0.5.1.tar.gz
-	sha256sums = e056a7a04e21c00c8eb1fdb5dd0b7f55e3e7dd5820551696cbbd08381c954bc8
+	source = https://github.com/messense/lddtree-rs/archive/v0.6.0/lddtree-rs-0.6.0.tar.gz
+	sha256sums = 9b74eac30f7c2a8ab82ab63ea00b51fbfb71627cef4c0ef9143e7980cd1be1ef
 
 pkgname = lddtree

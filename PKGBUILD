@@ -1,5 +1,5 @@
 pkgname=lddtree
-pkgver=0.5.1
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Read the dynamic library dependency tree'
 arch=('x86_64' 'i686' 'aarch64')
@@ -11,7 +11,7 @@ makedepends=('cargo')
 
 _snapshot="${_repo}-${pkgver}"
 source=("${url}/archive/v${pkgver}/${_snapshot}.tar.gz")
-sha256sums=('e056a7a04e21c00c8eb1fdb5dd0b7f55e3e7dd5820551696cbbd08381c954bc8')
+sha256sums=('9b74eac30f7c2a8ab82ab63ea00b51fbfb71627cef4c0ef9143e7980cd1be1ef')
 
 prepare() {
     cd "${_snapshot}"
