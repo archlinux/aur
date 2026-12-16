@@ -1,6 +1,6 @@
 pkgbase = occam-bin
 	pkgdesc = Dependency-aware minimizer for multi-statement SQL
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/lei-jia-xing/occam
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = occam-bin
 	conflicts = occam
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/lei-jia-xing/occam/releases/download/v0.2.0/occam-v0.2.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = ee75889f6cb7524a97755d66ef57b78ff862a9eb3271a189fe77794d359eafcc
+	source_x86_64 = https://github.com/lei-jia-xing/occam/releases/download/v0.3.0/occam-v0.3.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 0efb821ae2876e8c7b3cc575c2c17d6411da2554753f4ea4673f02846fea6e55
 
 pkgname = occam-bin

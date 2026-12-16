@@ -1,7 +1,7 @@
 # Maintainer: Hunter <leij49456@gmail.com>
 
 pkgname=occam-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Dependency-aware minimizer for multi-statement SQL'
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=('occam')
 conflicts=('occam')
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/occam-v${pkgver}-linux-x86_64.tar.gz")
-sha256sums_x86_64=('ee75889f6cb7524a97755d66ef57b78ff862a9eb3271a189fe77794d359eafcc')
+sha256sums_x86_64=('0efb821ae2876e8c7b3cc575c2c17d6411da2554753f4ea4673f02846fea6e55')
 
 package() {
   install -Dm755 "${srcdir}/occam" "${pkgdir}/usr/bin/occam"
