@@ -1,6 +1,6 @@
 # Maintainer: yakuda <yakuda@outlook.de>
 pkgname=linuxvr-viewshot
-pkgver=1.2.2
+pkgver=1.2.4
 pkgrel=1
 pkgdesc="Take photos in VR with a hand-frame gesture on Linux (WiVRn / Monado) - OpenXR API layer + desktop app"
 # Der OpenXR-Layer ist eine native .so (Rust) -> nicht 'any'
@@ -16,7 +16,7 @@ license=('GPL-3.0-or-later')
 #          'xcb-util-renderutil' 'libxkbcommon-x11')
 # Seit der Rust-App (Slint, app/) kein Python mehr: Fenster über winit (Wayland/X11,
 # per dlopen), Schrift über fontconfig.
-depends=('glibc' 'gcc-libs' 'vulkan-icd-loader' 'fontconfig'
+depends=('glibc' 'gcc-libs' 'vulkan-icd-loader' 'fontconfig' 'onnxruntime'
          'wayland' 'libxkbcommon' 'libxkbcommon-x11'
          'libx11' 'libxcursor' 'libxi')
 # makedepends=('cargo')
@@ -35,8 +35,7 @@ options=('!lto')
 #             'ffmpeg: Converter – turn videos into GIFs, desktop GIF (stream camera)'
 #             'gst-plugin-pipewire: desktop GIF (stream camera)')
 # QR-Codes macht Rust selbst (rqrr), die OCR-Modelle liegen im Paket (source unten).
-optdepends=('onnxruntime-cpu: text recognition for the translation'
-            'ffmpeg: Converter and Editor – GIFs/videos (ffmpeg + ffprobe)'
+optdepends=('ffmpeg: Converter and Editor – GIFs/videos (ffmpeg + ffprobe)'
             'spectacle: desktop screenshot (KDE Plasma)'
             'xdg-desktop-portal: file dialogs (open/save)'
             'libglvnd: GPU rendering (Options → General → Rendering)'
@@ -44,6 +43,7 @@ optdepends=('onnxruntime-cpu: text recognition for the translation'
             'wl-clipboard: copy pictures and text (Wayland)'
             'xclip: copy pictures and text (X11)'
             'gst-plugin-pipewire: desktop GIF (stream camera)'
+            'gst-plugins-good: desktop GIF (stream camera)'
             'python: own translation API as a .py snippet (Options → Translation)')
 # Git-Tag darf einen Bindestrich haben (v0.5.0-alpha), pkgver nicht
 _tag="v${pkgver/_/-}"
@@ -57,7 +57,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz"
 # Hinweis nach Installation/Update: einmal "Installieren" in der App drücken
 install="${pkgname}.install"
 # sha256sums=('SKIP')   # vor dem Upload mit  updpkgsums  ersetzen!
-sha256sums=('1804c238e4057322ca8bf4cb7a3115d68af324bff98d514c45c18167f9b0ed51'
+sha256sums=('690c20f5a657b9c178d21f4ad46c4da4dcb9a20eba29e2034f6950bdc43b0903'
             '090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f'
             'e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c'
             '6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884')
