@@ -1,6 +1,6 @@
 pkgbase = treeweld
 	pkgdesc = A merge Tool
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://pypi.org/project/treeweld/
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = treeweld
 	depends = tk
 	depends = git
 	optdepends = zenity: native file and folder dialogs
-	source = https://files.pythonhosted.org/packages/source/t/treeweld/treeweld-0.1.0.tar.gz
-	sha256sums = 3c2d7407055912fca2ae035cb6d96cc2e512bbd6433e257af07352dfb6bbf8fd
+	source = https://files.pythonhosted.org/packages/source/t/treeweld/treeweld-0.2.0.tar.gz
+	sha256sums = 5c845429ec8a338a0b3e0302207823dd49ad4011ac48bf61c6f5da5dd49ac814
 
 pkgname = treeweld
