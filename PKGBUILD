@@ -2,7 +2,7 @@
 # Contributor: Vyacheslav Konovalov <🦀vk@protonmail.com>
 
 pkgname=swarm-bee-bin
-pkgver=2.8.4
+pkgver=2.8.5
 pkgrel=1
 pkgdesc='Swarm client implemented in Go, basic building block for Swarm Network'
 arch=(x86_64 i686 armv7h aarch64)
@@ -22,10 +22,10 @@ source_aarch64=("$pkgname-$pkgver-aarch64.deb::$url/releases/download/v$pkgver/b
 sha256sums=('be2cfae74a424aa5e5c82480bc91483ddecac4b8b319fd16fa556940ffefce6e'
             '36a50889de810ee1dba3fbcb5cc04942e298b8825e4e4fc4f2eabbd844b2cf39'
             '27465c707fe2600700438cb8c2c5a3b87926ab086ce2e43f72b628650c8de034')
-sha256sums_x86_64=('cee31e5861f5de71914f78335bb1b8401861fed4e5a78ad7416af922b7e8fdfa')
-sha256sums_i686=('5deda9d837eb7c16a41e330a0c8d5a85a2c15de23c338a70ea2d60d07e26816d')
-sha256sums_armv7h=('6d6ed1d4eb3aa3a2892fa93eb273d7069a5384a864101339d2c92bbe0cf9c96e')
-sha256sums_aarch64=('35de5696636ed6bae415e99195d406b06608d439b325786a17bdc837d89b5126')
+sha256sums_x86_64=('49842392583d1cdfde051f9a7b8b7e026099b6e5a4248f15029dc3cf7e7ba445')
+sha256sums_i686=('8eae763bf04ba0c9a371f2bd75c67106e1e8eac61396efb11ed21e21f9858b48')
+sha256sums_armv7h=('66c5e838d3bd34e014974a681f3f846303697dffedb03cc97b251065aadb428e')
+sha256sums_aarch64=('ad7b9e56182cc47bd9ea0566e74715a846c2affb88427062d3969954b6728870')
 
 prepare() {
     bsdtar -xf data.tar.gz
