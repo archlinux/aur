@@ -1,6 +1,6 @@
 pkgbase = girlie-music-bin
 	pkgdesc = Independent Apple Music client with live radio, music videos and local playback
-	pkgver = 0.1+git30.a463f70
+	pkgver = 0.1+git31.a14421d
 	pkgrel = 1
 	url = https://github.com/novesce/girlie-music
 	arch = x86_64
@@ -47,13 +47,13 @@ pkgbase = girlie-music-bin
 	optdepends = qrencode: display a phone remote invitation
 	optdepends = libsecret: remember Apple Music and Last.fm connections
 	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean text
-	provides = girlie-music=0.1+git30.a463f70
+	provides = girlie-music=0.1+git31.a14421d
 	conflicts = girlie-music
-	noextract = girlie-music_0.1+git30.a463f70_amd64.deb
+	noextract = girlie-music_0.1+git31.a14421d_amd64.deb
 	options = !strip
 	options = !debug
 	options = docs
-	source = https://github.com/novesce/avernella-packaging/releases/download/girlie-music-a463f70d19ffd2f0c57a56c41efa09d719c921a3/girlie-music_0.1+git30.a463f70_amd64.deb
-	sha256sums = 36f22a2ff5be8f7067ee9267f9a85ed48d3b1c1644cc14845e9ea95388cd867a
+	source = https://github.com/novesce/avernella-packaging/releases/download/girlie-music-a14421d7af26f402d0c8bcd1f17dec6a9c00df0f/girlie-music_0.1+git31.a14421d_amd64.deb
+	sha256sums = ad4e1836e4d8b50f2a103367ba083d64d692e45d3f0d1bbb1a8dedadb4a95b73
 
 pkgname = girlie-music-bin
