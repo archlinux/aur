@@ -1,6 +1,6 @@
 pkgbase = llmserve-bin
 	pkgdesc = A simple TUI for serving local LLM models. Pick a model, pick a backend, serve it
-	pkgver = 0.0.10
+	pkgver = 0.0.11
 	pkgrel = 1
 	url = https://github.com/AlexsJones/llmserve
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = llmserve-bin
 	provides = llmserve
 	conflicts = llmserve
 	options = !strip
-	source_x86_64 = llmserve-x86_64-0.0.10.tgz::https://github.com/AlexsJones/llmserve/releases/download/v0.0.10/llmserve-v0.0.10-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = c51f6150af98c3b21e8750ddc2dc86ca900e286f38e3685cf7c667d5ca31b07b
-	source_aarch64 = llmserve-aarch64-0.0.10.tgz::https://github.com/AlexsJones/llmserve/releases/download/v0.0.10/llmserve-v0.0.10-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = d575eb7a29306e145607eca74c448da2b051424cffe9dfa7ecb9786e3661011c
+	source_x86_64 = llmserve-x86_64-0.0.11.tgz::https://github.com/AlexsJones/llmserve/releases/download/v0.0.11/llmserve-v0.0.11-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = de88822a3d216c6c156b36bbcb56c13028987dd4d03290bde511085b9b0f1785
+	source_aarch64 = llmserve-aarch64-0.0.11.tgz::https://github.com/AlexsJones/llmserve/releases/download/v0.0.11/llmserve-v0.0.11-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 6e04734c3baf0ee8e16c74f1279456112ba9576659816907d1c7a3cf051311aa
 
 pkgname = llmserve-bin

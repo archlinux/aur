@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A simple TUI for serving local LLM models. Pick a model, pick a backend, serve it"
 
-pkgver=0.0.10
+pkgver=0.0.11
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_gitversion}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('c51f6150af98c3b21e8750ddc2dc86ca900e286f38e3685cf7c667d5ca31b07b')
-sha256sums_aarch64=('d575eb7a29306e145607eca74c448da2b051424cffe9dfa7ecb9786e3661011c')
+sha256sums_x86_64=('de88822a3d216c6c156b36bbcb56c13028987dd4d03290bde511085b9b0f1785')
+sha256sums_aarch64=('6e04734c3baf0ee8e16c74f1279456112ba9576659816907d1c7a3cf051311aa')
 
 
 case ${CARCH} in
