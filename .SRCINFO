@@ -1,6 +1,6 @@
 pkgbase = python-llama-cpp-cuda-git
 	pkgdesc = Python bindings for llama.cpp (git version with CUDA support)
-	pkgver = 0.3.16.r2165.67014fdf
+	pkgver = 0.3.38.r2192.c4efd1b3
 	pkgrel = 1
 	url = https://github.com/abetlen/llama-cpp-python
 	arch = x86_64

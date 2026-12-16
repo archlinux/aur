@@ -2,10 +2,10 @@
 # Contributor: envolution
 # Contributor: txtsd <aur.archlinux@ihavea.quest>
 _pkgname=llama-cpp-python
-_verprefix=0.3.16
+_verprefix=0.3.38
 pkgname=python-llama-cpp-cuda-git
 pkgrel=1
-pkgver=0.3.16.r2165.67014fdf
+pkgver=0.3.38.r2192.c4efd1b3
 pkgdesc="Python bindings for llama.cpp (git version with CUDA support)"
 arch=(x86_64)
 provides=(python-llama-cpp python-llama-cpp-cuda)
@@ -67,8 +67,15 @@ build() {
   cd "$_pkgname"
   PREFIX=/usr
 
-  
-  CMAKE_ARGS="-DGGML_CUDA=on -DCUDAToolkit_ROOT=/opt/cuda -DCMAKE_CUDA_ARCHITECTURES=native" \
+  # makepkg exports SOURCE_DATE_EPOCH, which makes ggml default GGML_NATIVE=OFF
+  # (leaving only makepkg's generic -march=x86-64 -mtune=generic flags and thus
+  # no AVX/AVX2/AVX512 in libggml-cpu.so). Force native CPU + tune, matching
+  # -DCMAKE_CUDA_ARCHITECTURES=native.
+  CFLAGS="${CFLAGS//-mtune=generic/-mtune=native}"
+  CXXFLAGS="${CXXFLAGS//-mtune=generic/-mtune=native}"
+  export CFLAGS CXXFLAGS
+
+  CMAKE_ARGS="-DGGML_CUDA=on -DGGML_NATIVE=on -DCUDAToolkit_ROOT=/opt/cuda -DCMAKE_CUDA_ARCHITECTURES=native" \
     NVCC_CCBIN='gcc-15' \
     python -m build --wheel --no-isolation
 }
