@@ -2,13 +2,13 @@
 
 pkgname=apfmt-git
 _pkgname=${pkgname%-git}
-pkgver=0.0.0.r154.gecc9dbe
+pkgver=0.0.0.r161.g760ed75
 pkgrel=1
 pkgdesc='experimental Rust code formatter based on the "pretty expressive printer" design'
 arch=(x86_64)
 url="https://github.com/spirali/$_pkgname"
 license=(Apache-2.0 MIT)
-depends=(glibc
+depends=(glibc # libc.so ld-linux-x86-64.so
          libgcc)
 makedepends=(cargo
              git)

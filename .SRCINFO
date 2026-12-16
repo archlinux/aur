@@ -1,6 +1,6 @@
 pkgbase = apfmt-git
 	pkgdesc = experimental Rust code formatter based on the "pretty expressive printer" design
-	pkgver = 0.0.0.r154.gecc9dbe
+	pkgver = 0.0.0.r161.g760ed75
 	pkgrel = 1
 	url = https://github.com/spirali/apfmt
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = apfmt-git
 	makedepends = git
 	depends = glibc
 	depends = libgcc
-	provides = apfmt=0.0.0.r154.gecc9dbe
+	provides = apfmt=0.0.0.r161.g760ed75
 	conflicts = apfmt-git
 	source = git+https://github.com/spirali/apfmt.git
 	sha256sums = SKIP
