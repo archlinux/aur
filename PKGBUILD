@@ -1,12 +1,12 @@
 # Maintainer: Vinay Kumar <vinayydv343@gmail.com>
 pkgname=shiorii-git
 _pkgname=Shiori
-pkgver=1.0.41
+pkgver=1.0.43
 pkgrel=1
 pkgdesc="Modern offline-first eBook library manager built with Tauri, React, and Rust"
 arch=('x86_64')
 url="https://github.com/vinayydv3695/Shiori"
-license=('MIT')
+license=('GPL-3.0-only')
 depends=(
     'webkit2gtk-4.1'
     'gtk3'
@@ -57,10 +57,14 @@ sha256sums=('SKIP')
 
 pkgver() {
     cd "${srcdir}/${_pkgname}"
-    local tag rev
-    tag="$(git describe --tags --abbrev=0 | sed 's/^v//')"
-    rev="$(git rev-list --count "$(git describe --tags --abbrev=0)"..HEAD)"
-    printf '%s.r%s.g%s' "${tag}" "${rev}" "$(git rev-parse --short HEAD)"
+    local base_ver
+    if command -v node >/dev/null 2>&1; then
+        base_ver="$(node -p "require('./package.json').version")"
+    else
+        base_ver="$(sed -n 's/^[[:space:]]*"version":[[:space:]]*"\([^"]*\)".*/\1/p' package.json | head -n1)"
+    fi
+    base_ver="${base_ver//-/_}"
+    printf '%s.r%s.g%s' "${base_ver}" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
 prepare() {

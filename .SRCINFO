@@ -1,10 +1,10 @@
 pkgbase = shiorii-git
 	pkgdesc = Modern offline-first eBook library manager built with Tauri, React, and Rust
-	pkgver = 1.0.41
+	pkgver = 1.0.43
 	pkgrel = 1
 	url = https://github.com/vinayydv3695/Shiori
 	arch = x86_64
-	license = MIT
+	license = GPL-3.0-only
 	makedepends = git
 	makedepends = rust
 	makedepends = cargo
