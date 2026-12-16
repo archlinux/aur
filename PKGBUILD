@@ -2,7 +2,7 @@
 # Contributor: Antony Ho <ntonyworkshop@gmail.com>
 
 pkgname=session-desktop
-pkgver=1.18.5
+pkgver=1.19.0
 pkgrel=1
 pkgdesc="A decentralized, onion routed, private messenger"
 arch=('x86_64')
@@ -16,7 +16,7 @@ source=("git+https://github.com/session-foundation/session-desktop.git#tag=v${pk
         "git+https://github.com/session-foundation/session-desktop-dynamic-assets.git"
         "${pkgname}.desktop"
         "${pkgname}.sh")
-sha256sums=('ff290bd70d34d75ce07a3139cafc1bf79b5320cdf82322253a0a21ac79cf4b77'
+sha256sums=('7e4186615afa909a13fd6620166ce1c2757679edac8cc64fe2667392c93182bc'
             'SKIP'
             'SKIP'
             '267d772a94ba49b19e799e7ecee25c0077ded4dd9c853c073ec386a8ab6a7e5c'
