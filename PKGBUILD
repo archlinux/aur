@@ -3,8 +3,8 @@
 # Contributor: ventusliberum <dafeinayius@gmail.com>
 
 pkgname=wonderpen-bin
-pkgver=3.4.2
-_pkgver=8515
+pkgver=3.5.0
+_pkgver=8520
 pkgrel=1
 pkgdesc='Professional writing app with focused mode and Markdown support'
 arch=('x86_64')
@@ -13,7 +13,7 @@ license=('custom')
 depends=('libappindicator-gtk3' 'libnotify' 'libxss' 'nss' 'xdg-utils')
 provides=('wonderpen')
 source=("https://www.tominlab.com/to/get-file/cdn?file=WonderPen/desktop/${pkgver%.*}/WonderPen-v${pkgver}.${_pkgver}-linux-amd64.deb")
-sha256sums=('0f56dd5d11593a5101d3a0c2ca63148259d05ee0f437133e1e1d276ac17a15ac')
+sha256sums=('ee5cc9718981b4b5a83a7004a5005677dda90b0b4d99d190826dc731a7841869')
 
 package() {
 	# Install

@@ -1,6 +1,6 @@
 pkgbase = wonderpen-bin
 	pkgdesc = Professional writing app with focused mode and Markdown support
-	pkgver = 3.4.2
+	pkgver = 3.5.0
 	pkgrel = 1
 	url = https://www.tominlab.com/en/wonderpen
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = wonderpen-bin
 	depends = nss
 	depends = xdg-utils
 	provides = wonderpen
-	source = https://www.tominlab.com/to/get-file/cdn?file=WonderPen/desktop/3.4/WonderPen-v3.4.2.8515-linux-amd64.deb
-	sha256sums = 0f56dd5d11593a5101d3a0c2ca63148259d05ee0f437133e1e1d276ac17a15ac
+	source = https://www.tominlab.com/to/get-file/cdn?file=WonderPen/desktop/3.5/WonderPen-v3.5.0.8520-linux-amd64.deb
+	sha256sums = ee5cc9718981b4b5a83a7004a5005677dda90b0b4d99d190826dc731a7841869
 
 pkgname = wonderpen-bin
