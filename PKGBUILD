@@ -1,8 +1,7 @@
 # Maintainer: Avenge Media <avengemediallc at gmail dot com>
 _pkgauthor=duxlabs-dev
 _repo=dux-edit
-_binname=dux-edit
-_alias=dedit
+_binname=dedit
 _appid=dev.duxlabs.edit
 
 pkgname=dux-edit-bin
@@ -19,8 +18,8 @@ depends=('libdux-qt-runtime.so' 'qt6-declarative')
 optdepends=('hunspell: spellcheck'
             'hunspell-en_us: English spellcheck dictionary'
             'polkit: save root-owned files')
-provides=("${_repo}=${pkgver}" "${_alias}")
-conflicts=("${_repo}" "${_alias}" 'dux-edit-git')
+provides=("${_repo}=${pkgver}" "${_binname}")
+conflicts=("${_repo}" "${_binname}" 'dux-edit-git')
 
 source=(
   "LICENSE-${pkgver}::${_urlraw}/LICENSE"
@@ -58,7 +57,6 @@ package() {
   cd "${srcdir}" || exit 1
 
   install -Dm755 "${_binname}-${CARCH}-${pkgver}" "${pkgdir}/usr/bin/${_binname}"
-  ln -s "${_binname}" "${pkgdir}/usr/bin/${_alias}"
 
   install -Dm644 "${_binname}"      "${pkgdir}/usr/share/bash-completion/completions/${_binname}"
   install -Dm644 "_${_binname}"     "${pkgdir}/usr/share/zsh/site-functions/_${_binname}"
