@@ -1,7 +1,7 @@
 # Maintainer: AlphaLynx <alphalynx at alphalynx dot dev>
 
 pkgname=kiro-ide
-pkgver=1.7.25
+pkgver=1.7.43
 pkgrel=1
 epoch=2
 pkgdesc='An agentic AI IDE with spec-driven development from prototype to production'
@@ -52,8 +52,8 @@ source=($pkgname-$pkgver.deb::$_baseurl/$pkgname-$pkgver-stable-linux-x64.deb
         $pkgname-$pkgver-deb-signature.bin::$_baseurl/signature.bin
         $pkgname-$pkgver-certificate.pem::$_baseurl/certificate.pem
         Kiro-LICENSE.txt)
-b2sums=('45a5d4a91ea603e1a6eaa534c82f47f856236a62940a83a11bf7e4331b6204bdf80f8949f40ad51da1e19c09458ad4749f9993d4ac1c76aee89d3934190e5e87'
-        '2e7b17635ab2897110a5bbf834ebd741f55d301aaf4a0465e4f37c3bc73f689d0fa1f6a1a9aade2aa733541316a31907000430d8b073a53966e551eeccadaf45'
+b2sums=('6d4fe6642cd399228b736045d6936ea3c0c375a851179400ac6b397e256724bf5a924abfaaf737b27eba3d79643522ccffc488cb60ea22a21fc2b09fb69f2927'
+        '653d01483ac2131e3876005d9e70c5b36e0e0d964c1a4aa5f5c68ae7476ebf3e24a0a70242bdd65642b454b6848a9cda88e0fe06a69c7009771f86327eec4b0e'
         '4cba4d51523a883653b28e04abc4a0e444d7672636153be9c99058b4469137ab2c591466d9452c5471e1577c6ce9a54edca28f14c01e6d66b36b72eb53f92bc8'
         '4fee11387ffa92e8fba85ca53dcd51906efb5aa0d581002510a66e63916e439c836539de374db5e5b5a4470a1790b6dc0348e7ceb555a8de4dd5210b6c0f7a01')
 
