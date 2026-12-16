@@ -3,7 +3,7 @@
 # 依赖 AUR 的 zcode 包提供 ZCode 桌面版本体。
 
 pkgname=zcode-pro
-pkgver=1.14.0
+pkgver=1.15.0
 pkgrel=1
 pkgdesc="ZCode 桌面版增强包：壁纸引擎、皮肤主题等三十余项增强，不修改客户端文件"
 arch=(any)
@@ -13,7 +13,7 @@ optdepends=('nodejs>=22: 使用系统 Node 运行启动器（缺省复用 ZCode 
 makedepends=()
 url="https://github.com/duanluan/zcode-pro"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('0d82bfa0144ccb7aa3d7e76a62ae4909a58ba0fa2930e36ecc27ec69bc912bd2')
+sha256sums=('19f7e05645b1868d9057e9fd0162e6f74bc6697e99dffe152155bd04fcc5fb3d')
 install=zcode-pro.install  # 装后检测并提示清理 ~/.local 下的手动安装残留
 options=('!strip')
 
@@ -22,6 +22,8 @@ package() {
   install -Dm755 bin/zcode-pro        "${pkgdir}/usr/lib/${pkgname}/bin/zcode-pro"
   install -Dm644 cli.mjs              "${pkgdir}/usr/lib/${pkgname}/cli.mjs"
   install -Dm644 dist/inject.js       "${pkgdir}/usr/lib/${pkgname}/dist/inject.js"
+  # helper.mjs 用 ../../hooks/stop-hook.mjs 找它（Stop hook：回合停下时判定要不要自动继续）
+  install -Dm644 hooks/stop-hook.mjs  "${pkgdir}/usr/lib/${pkgname}/hooks/stop-hook.mjs"
   install -Dm644 src/host/*.mjs       -t "${pkgdir}/usr/lib/${pkgname}/src/host/"
   # helper.mjs 静态 import 这个子目录，缺了启动即报 ERR_MODULE_NOT_FOUND
   install -Dm644 src/host/session-import/*.mjs -t "${pkgdir}/usr/lib/${pkgname}/src/host/session-import/"

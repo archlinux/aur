@@ -1,4 +1,5 @@
-# ZCode Pro pacman 安装脚本：检测并提示清理旧版手动安装残留。
+# ZCode Pro pacman 安装脚本：检测并提示清理旧版手动安装残留；
+# 卸包前提醒处理回合停止钩子的登记。
 # 手动安装（install.sh）写入 ~/.local 的同名快捷方式优先级高于系统级、
 # 且 ~/.local/bin 在 PATH 中更靠前，会一直遮蔽本包，必须由用户手动清理。
 
@@ -26,4 +27,16 @@ post_install() {
 
 post_upgrade() {
   warn_stale_manual_install
+}
+
+# 回合停止钩子的登记在每个用户自己的 ~/.zcode/cli/config.json 里，pacman 卸包不会动它。
+# 这里是 root 跑的，不能替用户去改他家目录下的文件，只在卸包前提醒一句
+pre_remove() {
+  cat >&2 <<'EOF'
+>>> zcode-pro 在 ~/.zcode/cli/config.json 的 hooks.events.Stop 里登记了一条命令
+    （回合正常结束但回复是空的时让它接着写）。卸掉本包后这个脚本文件就没了，
+    ZCode 每次回合结束都会去执行它、报钩子失败。
+    想一并摘掉登记：请在卸包之前，以普通用户身份运行  zcode-pro setup --uninstall
+    （已经卸了的话，手动删掉 hooks.events.Stop 里命令含 stop-hook.mjs 的那一条，别的钩子不用动）
+EOF
 }
