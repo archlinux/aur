@@ -1,10 +1,11 @@
-# Maintainer: redponike <proton (dot) me>
+# Maintainer: Smoolak <smoolak@gmail.com>
+# Contributor: redponike <proton (dot) me>
 # Contributor: a821
 # Contributor: Alexandr Parkhomenko <it@52tour.ru>
 
 pkgname=python-orange-widget-base
 _pkgname=orange-widget-base
-pkgver=4.29.0
+pkgver=4.30.0
 pkgrel=1
 pkgdesc="Base widget and workflow definitions for Orange."
 arch=('any')
@@ -18,10 +19,10 @@ depends=('python'
          'python-colorama'
          'python-anyqt'
          'python-typing_extensions'
-         'python-orange-canvas-core>=0.2'
+         'python-orange-canvas-core>=0.2.11'
          'python-orange-canvas-core<0.3')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/biolab/orange-widget-base/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('f328065ae7468f0ffebba877516b9c956364840fbb67c89ee57a980a26f86f5e')
+sha256sums=('750f24a91e747692e3ed0acbc42964e03063ff5e27f24b5163d65a64bd216c56')
 
 build() {
   cd "${srcdir}/$_pkgname-$pkgver"

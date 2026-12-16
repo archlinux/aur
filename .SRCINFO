@@ -1,6 +1,6 @@
 pkgbase = python-orange-widget-base
 	pkgdesc = Base widget and workflow definitions for Orange.
-	pkgver = 4.29.0
+	pkgver = 4.30.0
 	pkgrel = 1
 	url = http://orange.biolab.si/
 	arch = any
@@ -16,9 +16,9 @@ pkgbase = python-orange-widget-base
 	depends = python-colorama
 	depends = python-anyqt
 	depends = python-typing_extensions
-	depends = python-orange-canvas-core>=0.2
+	depends = python-orange-canvas-core>=0.2.11
 	depends = python-orange-canvas-core<0.3
-	source = python-orange-widget-base-4.29.0.tar.gz::https://github.com/biolab/orange-widget-base/archive/refs/tags/4.29.0.tar.gz
-	sha256sums = f328065ae7468f0ffebba877516b9c956364840fbb67c89ee57a980a26f86f5e
+	source = python-orange-widget-base-4.30.0.tar.gz::https://github.com/biolab/orange-widget-base/archive/refs/tags/4.30.0.tar.gz
+	sha256sums = 750f24a91e747692e3ed0acbc42964e03063ff5e27f24b5163d65a64bd216c56
 
 pkgname = python-orange-widget-base
