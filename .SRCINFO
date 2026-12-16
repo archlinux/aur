@@ -1,6 +1,6 @@
 pkgbase = gojq-bin
 	pkgdesc = Pure Go implementation of jq
-	pkgver = 0.12.20
+	pkgver = 0.12.21
 	pkgrel = 1
 	url = https://github.com/itchyny/gojq
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = gojq-bin
 	depends = libgcc
 	provides = gojq
 	conflicts = gojq
-	source_x86_64 = gojq-x86_64-0.12.20.tgz::https://github.com/itchyny/gojq/releases/download/v0.12.20/gojq_v0.12.20_linux_amd64.tar.gz
-	sha256sums_x86_64 = 92ce2328ce3099532d2b23abfa25a348ecdc48caa584d821feab563f7df4a856
-	source_aarch64 = gojq-aarch64-0.12.20.tgz::https://github.com/itchyny/gojq/releases/download/v0.12.20/gojq_v0.12.20_linux_arm64.tar.gz
-	sha256sums_aarch64 = 14384db99511f57f0dcb35c7b825f8afd5407f9c203631aad4dd163af1856c35
+	source_x86_64 = gojq-x86_64-0.12.21.tgz::https://github.com/itchyny/gojq/releases/download/v0.12.21/gojq_v0.12.21_linux_amd64.tar.gz
+	sha256sums_x86_64 = 065ba52401a5fdc1f3e475ba392c55783c5752a4779c0a1e8359fc94a7b53e5f
+	source_aarch64 = gojq-aarch64-0.12.21.tgz::https://github.com/itchyny/gojq/releases/download/v0.12.21/gojq_v0.12.21_linux_arm64.tar.gz
+	sha256sums_aarch64 = 5744531e1a09dfad12547c6a828d4e132753a45a97485b9ea61e1caa88743ba0
 
 pkgname = gojq-bin
