@@ -1,0 +1,17 @@
+pkgbase = rscode-marketplace
+	pkgdesc = Enable Visual Studio Marketplace extension store in RSCode
+	pkgver = 1.151.0.1
+	pkgrel = 1
+	url = https://marketplace.visualstudio.com/vscode
+	install = rscode-marketplace.install
+	arch = any
+	license = unknown
+	depends = python
+	depends = rscode
+	provides = rscode-marketplace
+	source = rscode-marketplace.hook
+	source = patch.py
+	sha512sums = 346007d85f92affc348f2178b110b094d297303781aede5ce554a9a756aea84ec1e1cdce64f6653cfc5c1d4cd0091aa1e1a24fb58cc826f7d9f785db62eb68d6
+	sha512sums = 3f4ebfc2aa86cf3ce0505ae21a4b5278332889122cc56c1af6faec359e7f0a452a124105f24f77569b4bab2b90b8043d3a3b73477134b201746aeb2962d1842d
+
+pkgname = rscode-marketplace
