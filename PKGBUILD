@@ -5,7 +5,7 @@ pkgver=1.2.1
 pkgrel=1
 pkgdesc="Window manager, compositor, and session authority for the MATE Wayland desktop"
 arch=('x86_64')
-url="https://github.com/KeremSoke/polo/"
+url="https://github.com/mate-desktop/polo/"
 license=('GPL-3.0-or-later')
 depends=('gtk3' 'gtk-layer-shell' 'wayland' 'libxkbcommon' 'libinput' 'libevdev'
          'seatd' 'systemd' 'libdisplay-info' 'lcms2' 'libcanberra' 'libsm' 'libice'
