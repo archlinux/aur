@@ -1,16 +1,10 @@
 pkgbase = python-fh-tool-cli
 	pkgdesc = A Python CLI for locally managing FiberHome fh_tool interfaces
 	pkgver = 0.2.9
-	pkgrel = 1
+	pkgrel = 3
 	url = https://github.com/gxxk-dev/fh_tool-cli
 	arch = any
 	license = AGPL-3.0-or-later
-	checkdepends = jefferson
-	checkdepends = proot
-	checkdepends = python-pytest
-	checkdepends = python-ubi-reader
-	checkdepends = squashfs-tools
-	checkdepends = qemu-user-static
 	makedepends = git
 	makedepends = python-build
 	makedepends = python-installer

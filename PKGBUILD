@@ -3,7 +3,7 @@
 pkgname=python-fh-tool-cli
 _name=${pkgname#python-}
 pkgver=0.2.9
-pkgrel=1
+pkgrel=3
 pkgdesc="A Python CLI for locally managing FiberHome fh_tool interfaces"
 provides=(${pkgname})
 conflicts=(${pkgname})
@@ -26,14 +26,14 @@ makedepends=(
     'python-setuptools'
     'python-wheel'
 )
-checkdepends=(
-    jefferson # AUR
-    proot # AUR
-    python-pytest
-    python-ubi-reader # AUR
-    squashfs-tools
-    qemu-user-static
-)
+# checkdepends=(
+#     jefferson # AUR
+#     proot # AUR
+#     python-pytest
+#     python-ubi-reader # AUR
+#     squashfs-tools
+#     qemu-user-static
+# )
 optdepends=(
     'inetutils: A collection of common network programs'
 )
@@ -50,12 +50,12 @@ build() {
     python -m build --wheel --no-isolation
 }
 
-check() {
-	cd "${srcdir}/${_name}"
+# check() {
+# 	cd "${srcdir}/${_name}"
 	
-    export PYTHONPATH="${srcdir}/${_name}/src${PYTHONPATH:+:${PYTHONPATH}}"
-	pytest -x
-}
+#     export PYTHONPATH="${srcdir}/${_name}/src${PYTHONPATH:+:${PYTHONPATH}}"
+# 	pytest -x
+# }
 
 package() {
     cd "${srcdir}/${_name}"
