@@ -2,10 +2,12 @@
 
 pkgname=reticulum-meshchatx-bin
 pkgver=4.13.0
-pkgrel=2
+pkgrel=3
 pkgdesc='All-in-one Reticulum client, fork of Reticulum MeshChat'
 arch=('x86_64')
 options=('!strip' '!debug') # to preserve appimage
+provides=("reticulum-meshchatx=${pkgver}")
+conflicts=("reticulum-meshchatx")
 url="https://github.com/Quad4-Software/MeshChatX"
 license=('0BSD')
 source=("${url}/releases/download/v${pkgver}/ReticulumMeshChatX-v${pkgver}-linux-x64.AppImage")

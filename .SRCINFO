@@ -1,10 +1,12 @@
 pkgbase = reticulum-meshchatx-bin
 	pkgdesc = All-in-one Reticulum client, fork of Reticulum MeshChat
 	pkgver = 4.13.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/Quad4-Software/MeshChatX
 	arch = x86_64
 	license = 0BSD
+	provides = reticulum-meshchatx=4.13.0
+	conflicts = reticulum-meshchatx
 	options = !strip
 	options = !debug
 	source = https://github.com/Quad4-Software/MeshChatX/releases/download/v4.13.0/ReticulumMeshChatX-v4.13.0-linux-x64.AppImage
