@@ -5,13 +5,13 @@ _pkgname=dux-calendar
 _binname=dcal
 _iconname=dev.duxlabs.calendar
 _desktopid=dev.duxlabs.calendar
-pkgver=2.1.0.r1.g1a731d7
-pkgrel=3
+pkgver=2.1.0.r78.g5964a12
+pkgrel=1
 pkgdesc='Local, Google, Microsoft, and CalDAV calendars for the Dux desktop (git)'
 arch=('x86_64' 'aarch64')
 url="https://github.com/duxlabs-dev/$_pkgname"
 license=('MIT')
-depends=('libdux-qt-base.so' 'qt6-declarative')
+depends=('libdux-qt-runtime.so' 'qt6-declarative')
 makedepends=('git' 'go')
 provides=("$_binname=$pkgver" "$_pkgname=$pkgver" "dankcalendar=$pkgver")
 conflicts=("$_binname" "$_pkgname" 'dankcalendar' 'dankcalendar-bin' 'dankcalendar-git' 'dux-calendar-bin')
