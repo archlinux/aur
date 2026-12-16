@@ -1,7 +1,7 @@
 # Maintainer: hikyae <h1ky43@gmail.com>
 
 pkgname=schedrem
-pkgver=1.8.0
+pkgver=1.8.1
 pkgrel=1
 pkgdesc='A cross-platform task scheduler and reminder configured in YAML.'
 arch=(any)
@@ -24,7 +24,7 @@ checkdepends=(
 	python-pytest
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/hikyae/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('15ea3e461bf094c3902c46ce463e111e59a6225f601562087e666882bd1974c0')
+sha256sums=('9ee9d5189756c9ae77147a2586709d37f888687ebb182648483934e1799352b8')
 
 build() {
 	cd "$srcdir/$pkgname-$pkgver"

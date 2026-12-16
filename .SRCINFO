@@ -1,6 +1,6 @@
 pkgbase = schedrem
 	pkgdesc = A cross-platform task scheduler and reminder configured in YAML.
-	pkgver = 1.8.0
+	pkgver = 1.8.1
 	pkgrel = 1
 	url = https://github.com/hikyae/schedrem
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = schedrem
 	depends = python-pyaudio
 	depends = python-pydantic
 	depends = python-yaml
-	source = schedrem-1.8.0.tar.gz::https://github.com/hikyae/schedrem/archive/refs/tags/v1.8.0.tar.gz
-	sha256sums = 15ea3e461bf094c3902c46ce463e111e59a6225f601562087e666882bd1974c0
+	source = schedrem-1.8.1.tar.gz::https://github.com/hikyae/schedrem/archive/refs/tags/v1.8.1.tar.gz
+	sha256sums = 9ee9d5189756c9ae77147a2586709d37f888687ebb182648483934e1799352b8
 
 pkgname = schedrem
