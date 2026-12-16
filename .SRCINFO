@@ -1,6 +1,6 @@
 pkgbase = unsloth-git
 	pkgdesc = Local UI to run and train LLMs and diffusion models
-	pkgver = 0.1.800.beta.r56.g0ac2e79
+	pkgver = 0.1.935.beta.r127.gcb7539b
 	pkgrel = 1
 	url = https://github.com/unslothai/unsloth
 	install = setup.install
