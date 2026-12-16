@@ -1,0 +1,24 @@
+pkgbase = multmux-git
+	pkgdesc = tmux wrapper providing a main pane of switchable inner sessions plus persistent overflow panes
+	pkgver = 1.0.1.r83.g4548946
+	pkgrel = 1
+	url = https://github.com/DenisDupeyron/multmux
+	arch = any
+	license = GPL-3.0-or-later
+	checkdepends = bats
+	checkdepends = zsh
+	makedepends = git
+	depends = bash>=4.4
+	depends = coreutils
+	depends = tmux>=3.5
+	optdepends = bash-completion: tab completion in bash
+	optdepends = wl-clipboard: copy tmux selection to clipboard under Wayland
+	optdepends = xclip: copy tmux selection to clipboard under X11
+	provides = multmux=1.0.1
+	conflicts = multmux
+	source = multmux-git::git+https://github.com/DenisDupeyron/multmux.git
+	source = remove-update-uninstall.patch
+	sha256sums = SKIP
+	sha256sums = 14d2eafedebc0835f8c18345bba052f3601f690f572f502bc4aa799ed098550a
+
+pkgname = multmux-git

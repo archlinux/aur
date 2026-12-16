@@ -1,0 +1,172 @@
+diff --git a/completions/multmux.bash b/completions/multmux.bash
+index 3483552..9359e77 100644
+--- a/completions/multmux.bash
++++ b/completions/multmux.bash
+@@ -17,9 +17,6 @@ _multmux() {
+     start)
+         [[ "${prev}" == "start" ]] && mapfile -t COMPREPLY < <(compgen -W "--no-attach" -- "${cur}")
+         ;;
+-    update)
+-        [[ "${prev}" == "update" ]] && mapfile -t COMPREPLY < <(compgen -W "--dry-run" -- "${cur}")
+-        ;;
+     add)
+         [[ "${prev}" == "add" ]] && mapfile -t COMPREPLY < <(compgen -d -- "${cur}")
+         ;;
+diff --git a/completions/multmux.zsh b/completions/multmux.zsh
+index cb54afe..789f467 100644
+--- a/completions/multmux.zsh
++++ b/completions/multmux.zsh
+@@ -17,9 +17,6 @@ _multmux() {
+     start)
+         compadd -- --no-attach
+         ;;
+-    update)
+-        compadd -- --dry-run
+-        ;;
+     add)
+         _files -/
+         ;;
+diff --git a/multmux b/multmux
+index 2157298..df2f1e3 100755
+--- a/multmux
++++ b/multmux
+@@ -943,7 +943,7 @@ check_for_update() {
+ # 'multmux _commands' to get this list, so they can't drift out of sync
+ # with the dispatch case below.
+ cmd_commands() {
+-    printf '%s\n' start stop attach detach add remove rename status reset-layout update uninstall help version
++    printf '%s\n' start stop attach detach add remove rename status reset-layout help version
+ }
+ 
+ # Fetch the latest version, report whether it's newer, and cache the
+@@ -967,24 +967,7 @@ report_latest_version() {
+ }
+ 
+ cmd_update() {
+-    local dry_run=false
+-    while [[ $# -gt 0 ]]; do
+-        case "$1" in
+-        --dry-run)
+-            dry_run=true
+-            shift
+-            ;;
+-        *) die "Unknown option: $1" ;;
+-        esac
+-    done
+-
+-    # A dry run only reports. It never installs.
+-    if [[ "${dry_run}" == true ]]; then
+-        report_latest_version
+-        return 0
+-    fi
+-
+-    perform_update
++    die "Update multmux with your package manager."
+ }
+ 
+ # Succeed when the nearest existing directory at or above $1 is ETC_DIR or
+@@ -1031,24 +1014,7 @@ check_uninstall_entries() {
+ }
+ 
+ cmd_uninstall() {
+-    [[ $# -eq 0 ]] || die "Unknown option: $1"
+-
+-    local confirm
+-    read -r -p "Remove multmux and ~/.config/multmux.conf? Files in ~/.config/multmux.conf.d/ are kept. [y/N] " confirm || confirm=""
+-    if [[ "${confirm}" != [yY] ]]; then
+-        info "Aborted."
+-        return 0
+-    fi
+-
+-    local bash_completion="${HOME}/.local/share/bash-completion/completions/multmux"
+-    local zsh_completion="${HOME}/.local/share/zsh/site-functions/_multmux"
+-    check_uninstall_entries "${INSTALL_DIR}/multmux" "${bash_completion}" "${zsh_completion}" "${CACHE_DIR}" "${CONF_FILE}"
+-    rm -f "${INSTALL_DIR}/multmux" "${bash_completion}" "${zsh_completion}"
+-    rm -rf "${CACHE_DIR}"
+-    rm -f "${CONF_FILE}"
+-
+-    info "Uninstalled. Reinstall with:"
+-    echo "${REINSTALL_COMMAND}"
++    die "Remove multmux with your package manager."
+ }
+ 
+ cmd_help() {
+@@ -1067,8 +1033,6 @@ Commands:
+   rename <name>         Rename the current inner session
+   status                Show outer/inner running state and inner sessions
+   reset-layout          Reset outer pane geometry to configured sizes
+-  update [--dry-run]    Update multmux to the latest version
+-  uninstall             Remove multmux and ~/.config/multmux.conf (asks for confirmation)
+   help                  Show this help
+ 
+ Configuration (later overrides earlier, per variable):
+diff --git a/tests/unit/completions.bats b/tests/unit/completions.bats
+index 85abef8..fb9ba30 100755
+--- a/tests/unit/completions.bats
++++ b/tests/unit/completions.bats
+@@ -14,11 +14,28 @@ setup() {
+ @test "cmd_commands: lists every public subcommand" {
+     run cmd_commands
+     [ "${status}" -eq 0 ]
+-    for cmd in start stop attach detach add remove rename status reset-layout update uninstall help version; do
++    for cmd in start stop attach detach add remove rename status reset-layout help version; do
+         [[ "${output}" == *"${cmd}"* ]]
+     done
+ }
+ 
++@test "cmd_commands: omits update and uninstall (package manager install)" {
++    run cmd_commands
++    [ "${status}" -eq 0 ]
++    [[ "${output}" != *"update"* ]]
++    [[ "${output}" != *"uninstall"* ]]
++}
++
++@test "update and uninstall refuse and point at the package manager" {
++    local cmd
++    for cmd in "update" "update --dry-run" "uninstall"; do
++        # shellcheck disable=SC2086
++        run "${MULTMUX_SCRIPT}" ${cmd}
++        [ "${status}" -ne 0 ]
++        [[ "${output}" == *"package manager"* ]]
++    done
++}
++
+ @test "cmd_commands: excludes internal-only commands" {
+     run cmd_commands
+     [[ "${output}" != *"_auto-rename"* ]]
+@@ -32,16 +49,11 @@ setup() {
+     [[ "${output}" == *"start"* ]]
+ }
+ 
+-@test "cmd_help: aligns uninstall description with other commands" {
++@test "cmd_help: does not list update or uninstall (package manager install)" {
+     run cmd_help
+     [ "${status}" -eq 0 ]
+-    columns="$(awk '/^  (update|uninstall|help) / {
+-        if (match(substr($0, 3), /  +[^[:space:]]/)) print RSTART + RLENGTH + 1
+-    }' <<< "${output}")"
+-    mapfile -t starts <<< "${columns}"
+-    [ "${#starts[@]}" -eq 3 ]
+-    [ "${starts[0]}" -eq "${starts[1]}" ]
+-    [ "${starts[0]}" -eq "${starts[2]}" ]
++    [[ "${output}" != *"  update "* ]]
++    [[ "${output}" != *"  uninstall "* ]]
+ }
+ 
+ # --- Static script validity ---
+@@ -130,11 +142,11 @@ zsh_complete() {
+     [ "${output}" = "--no-attach" ]
+ }
+ 
+-@test "completions/multmux.zsh: completes --dry-run after 'update'" {
++@test "completions/multmux.zsh: offers nothing after 'update'" {
+     command -v zsh &>/dev/null || skip "zsh not installed"
+-    run zsh_complete update
+-    [ "${status}" -eq 0 ]
+-    [ "${output}" = "--dry-run" ]
++    completion_output="${BATS_TEST_TMPDIR}/completion.out"
++    zsh_complete update > "${completion_output}"
++    [ "$(wc -c < "${completion_output}")" -eq 0 ]
+ }
+ 
+ @test "completions/multmux.zsh: offers nothing after 'uninstall'" {
