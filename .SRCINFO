@@ -1,6 +1,6 @@
 pkgbase = okshell
 	pkgdesc = A customizable shell for Hyprland
-	pkgver = 0.19.0
+	pkgver = 0.20.0
 	pkgrel = 1
 	url = https://github.com/JohnOberhauser/OkShell
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = okshell
 	depends = upower
 	depends = wf-recorder
 	options = !lto
-	source = okshell-0.19.0.tar.gz::https://github.com/JohnOberhauser/OkShell/archive/v0.19.0.tar.gz
-	sha256sums = 639ff71cb61a3c93b76f038f6c0d9ac17a277bac6391fa6404df249546ee19e8
+	source = okshell-0.20.0.tar.gz::https://github.com/JohnOberhauser/OkShell/archive/v0.20.0.tar.gz
+	sha256sums = a1166e618468b1bd1aaf1a0901dfe951bdf4086b4b5240221c0e95834c5e2f71
 
 pkgname = okshell
