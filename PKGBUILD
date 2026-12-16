@@ -1,6 +1,6 @@
 # Maintainer: Phorcys <aur@phorcys.net>
 pkgname=coder-bin
-pkgver=2.40.1
+pkgver=2.40.2
 pkgrel=1
 pkgdesc="Remote development environments on your infrastructure provisioned with Terraform"
 arch=("x86_64" "aarch64" "armv7h")
@@ -18,6 +18,6 @@ package() {
 
 	install -Dm755 coder "${pkgdir}/usr/bin/coder"
 }
-sha256sums_x86_64=('904ed4ffd982218ba733e06f2a62af96d1d6675fbb8f5758cc24d15db1c53b5e')
-sha256sums_aarch64=('b82e1c54fbd62c48c369c2acd23c5b6e9de4080c581284eca58e847f425d6aa8')
-sha256sums_armv7h=('9d668d22ba06b601b59aae45d802b9a0e6b894735f4ee2a095e7c60001752cfa')
+sha256sums_x86_64=('45cced9f3ee93111ebc88b3d38cf0a0d85b0e3bb83a66c1bea9fa8af55ceda6b')
+sha256sums_aarch64=('7d1c7c4e875de241e92e0b0b430e2120bc040e1d49e5ac7d9044d56897680df4')
+sha256sums_armv7h=('7b220c04924fe2445f18a0cb4d61c99a76a05f402e182891c907cebee34724ba')
