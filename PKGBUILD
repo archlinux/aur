@@ -1,6 +1,6 @@
 # Maintainer: Ismaïl Bahloul <i.bahloul01@gmail.com>
 pkgname=omenctl-git
-pkgver=r42.d224eb1
+pkgver=r47.33b1e9e
 pkgrel=1
 pkgdesc="Fans and power for HP OMEN laptops (fan control verified on 88D2; power/monitoring portable)"
 arch=('any')
@@ -27,6 +27,7 @@ pkgver() {
 check() {
   cd "$pkgname"
   python3 test-failpaths.py
+  python3 test-boards.py
   python3 test-render.py
   python3 test-profile.py
   python3 test-windows.py
