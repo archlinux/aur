@@ -1,0 +1,18 @@
+--- a/src/app_paths.rs
++++ b/src/app_paths.rs
+@@ -438,6 +438,7 @@
+ }
+ 
+ pub(crate) fn application_root() -> io::Result<PathBuf> {
++    return std::env::current_exe();
+     if !APPIMAGE {
+         return Ok(PathBuf::from(env!("CARGO_MANIFEST_DIR")));
+     }
+@@ -462,6 +463,7 @@
+ 
+ /// Persistent user-selected image, not an executable under a temporary mount.
+ pub(crate) fn shortcut_entry() -> io::Result<PathBuf> {
++    return std::env::current_exe();
+     if !APPIMAGE {
+         return std::env::current_exe();
+     }

@@ -2,6 +2,6 @@
 !.gitignore
 !PKGBUILD
 !.SRCINFO
-!nexus-launcher
-!nexus-launcher.desktop
+!system-install.patch
+!org.xodusgaming.nexus.desktop
 !nexus-launcher.install
