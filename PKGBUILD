@@ -17,6 +17,7 @@ depends=(
   gcc-libs
   glibc
   libgl
+  libpipewire
   libpulse
   qt6-base
   qt6-positioning

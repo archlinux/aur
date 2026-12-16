@@ -23,6 +23,7 @@ pkgbase = ladybird-nightly-git
 	depends = gcc-libs
 	depends = glibc
 	depends = libgl
+	depends = libpipewire
 	depends = libpulse
 	depends = qt6-base
 	depends = qt6-positioning
