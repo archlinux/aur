@@ -3,7 +3,7 @@
 
 pkgname=python-mjolnir-synapse_antispam
 _pkgname=mjolnir
-pkgver=1.12.1
+pkgver=2.0.2
 pkgrel=1
 pkgdesc="Mjolnir antispam module for matrix-synapse."
 arch=('any')
@@ -20,7 +20,7 @@ makedepends=('python-setuptools')
 source=("https://github.com/matrix-org/${_pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
 
 sha256sums=(
-	"e03910e6358866fb4962195421eeb47f8333b20bedd1a18be3a621a99f639fc9"
+	"5c466126d466ce7d33a049fd648b79d790125aa67201f085a2f6d0a5b024ba14"
 )
 
 build() {
