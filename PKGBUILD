@@ -2,7 +2,7 @@
 pkgname=papr-bin
 _pkgname=papr
 _crate_name=papr-tui
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
 pkgdesc="A keyboard-first terminal workspace for academic papers"
 arch=("x86_64")
@@ -11,7 +11,7 @@ license=("MIT")
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 source_x86_64=("${_crate_name}-${pkgver}-x86_64-unknown-linux-gnu.tar.gz::${url}/releases/download/v${pkgver}/${_crate_name}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=("62a684644035eeff8d75f35d0e3af9f1b3a42d74f06037d2badac0cac1218dfa")
+sha256sums_x86_64=("e80344ee4b60c367078da23650332a6c7b9c3c3ead9436686c3327b409c44733")
 
 package() {
   find "${srcdir}" -type f -name "${_pkgname}" -exec install -Dm755 {} "${pkgdir}/usr/bin/${_pkgname}" \;
