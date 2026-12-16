@@ -21,6 +21,8 @@ server:
   # Needs ReadWritePaths=/srv/models/rad in radiance.service (ProtectSystem=strict
   # makes /srv read-only) and the dir shipped by the package. docs/GUIDE.md 3.1.
   download-dir: /srv/models/rad
+  # Uncomment if using opencast, list the .so files in `ls /usr/share/radiance/kernels`
+  # kernels: libr4d,spechub,libavx,libgeneric,libref,opencast
   # Uncomment to require Authorization: Bearer <key>, with the key coming from
   # RADIANCE_API_KEY in /etc/radiance/radiance.env (0600 root:root). An unset or
   # empty RADIANCE_API_KEY refuses startup, same as an empty server.api-key.
@@ -42,7 +44,7 @@ memory:
 #     profile: quality          # auto | quality | fast | agentic-safe
 #     ttc-port: 8081            # 0 = disabled; >0 = start embedded Multi-Stream TTC gateway
 #     ttc-host: 127.0.0.1
-#     backend: 127.0.0.1:8080
+#     backend: 127.0.0.1:8000
 
 
 # models:
