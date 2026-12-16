@@ -8,7 +8,7 @@
 #      copies, which core/CMakeLists.txt's CONFIGURE_DEPENDS globs then archive twice.
 # (credit to aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=open-webui-desktop-bin for the directions):
 pkgname=radiance-inference
-pkgver=2.9.0
+pkgver=2.10.0
 pkgrel=1
 pkgdesc="C++20 LLM inference server for AMD GPUs (built for the newest detected GPU) with OpenAI-compatible HTTP API (release)"
 arch=('x86_64')
@@ -32,14 +32,12 @@ source=("https://codeberg.org/StillDeadcode/radiance/archive/v${pkgver}.tar.gz"
         radiance.yaml
         radiance.env
         inkling2-format-security.patch
-        r4d-selftest-chrono-order.patch
         qwenimageeditplus-format-security.patch)
-sha256sums=('9eb98e4f83704a68e352a77e8b73b5355b9595ffcc446882071c4e33f76f1243'
+sha256sums=('5999cf9290e4cc850f475057ce5ac0eb0333a081a632445c74f502f62d2926fc'
             'c903669f221faea09545b70525f780001d73648c66cfc472ac9b23df23956400'
-            'f03e9c85f9540527b2d1a756238fb3dd25c1e4718c78b48eb0e0ef8b3313c9e5'
+            '74e758e0a042de5753d73aabe5c0be84423d29b94008755781a43ab7925c8021'
             'b688df0cef638cb046daa901c0d1861441fa9f23a0932a51a816977c0d5e5fd5'
             'fa0eca1c4cb8be25bac75aeef973abf44e333df08c58054f36eaa8de2109e951'
-            'cc16e44a4ac9b152833159b24e4a3ac261ad65b486182d31987242d70291d4aa'
             '36a1b884e4460b8297b09eac3367d17c47171f93b9856f2eb4fff47f82183022')
 # Upstream builds with -Wall -Wextra only; Arch's makepkg.conf CFLAGS add
 # -Werror=format-security, which is fatal on inkling2.cpp's nm.f(names[s]).
@@ -109,7 +107,6 @@ _detect_gpu_targets() {
 # against the extracted tree.
 prepare() {
   patch -p1 -N -i "${srcdir}/inkling2-format-security.patch"
-  patch -p1 -N -i "${srcdir}/r4d-selftest-chrono-order.patch"
   patch -p1 -N -i "${srcdir}/qwenimageeditplus-format-security.patch"
 }
 
