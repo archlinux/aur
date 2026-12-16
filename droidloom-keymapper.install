@@ -1,0 +1,9 @@
+post_install() {
+    echo ":: droidloom-keymapper requires read access to /dev/input/event*."
+    echo ":: Add your user to the 'input' group and re-login:"
+    echo "   sudo usermod -aG input \"\$USER\""
+}
+
+post_upgrade() {
+    post_install
+}
