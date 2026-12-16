@@ -1,7 +1,7 @@
 pkgbase = sshpiper
 	pkgdesc = reverse proxy for ssh scp
 	pkgver = 1.6.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/tg123/sshpiper
 	arch = x86_64
 	arch = aarch64

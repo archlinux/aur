@@ -3,7 +3,7 @@ pkgname=sshpiper
 _sshpiper_commit=c785453d857dbf33dd9431a50ced4c11694c6e92
 # renovate: datasource=github-releases depName=tg123/sshpiper
 pkgver=1.6.4
-pkgrel=1
+pkgrel=2
 pkgdesc='reverse proxy for ssh scp'
 arch=('x86_64' 'aarch64')
 url='https://github.com/tg123/sshpiper'
@@ -67,6 +67,7 @@ build() {
   npm --prefix cmd/sshpiperd-webadmin/internal/httpapi/web ci
   npm --prefix cmd/sshpiperd-webadmin/internal/httpapi/web run build
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=${url/https:\/\/}/pkg/version.} -linkmode external" \
     -tags full \
     -o bin/ \
