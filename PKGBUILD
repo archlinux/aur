@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=rentrez
-_pkgver=1.2.4
+_pkgver=1.3.0
 pkgname=r-${_pkgname,,}
-pkgver=1.2.4
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="'Entrez' in R"
 arch=('any')
@@ -21,7 +21,7 @@ optdepends=(
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('22dda569f264128b5e86aa0ed6e9a5a11e489bbc01ac55300a272c8cd233e180')
+sha256sums=('63bc6c2b78c579ed46e1fdaff243c818e40acee37786b78da2199310f657c53e')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
