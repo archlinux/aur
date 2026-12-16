@@ -1,7 +1,7 @@
 pkgbase = mozhi-git
 	pkgdesc = Alternative frontend for multiple translation engines, a maintained fork‑rewrite of SimplyTranslate‑Web with API, webapp and CLI support
 	pkgver = r270.568fc37
-	pkgrel = 1
+	pkgrel = 2
 	url = https://codeberg.org/aryak/mozhi
 	arch = any
 	license = GNU
