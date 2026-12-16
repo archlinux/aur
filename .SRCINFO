@@ -1,7 +1,7 @@
 pkgbase = limesurvey
 	pkgdesc = The most popular FOSS online survey tool on the web.
-	pkgver = 7.14.0+261208
-	pkgrel = 2
+	pkgver = 7.15.0+261215
+	pkgrel = 1
 	url = https://www.limesurvey.org
 	arch = any
 	license = GPL2
@@ -16,7 +16,7 @@ pkgbase = limesurvey
 	optdepends = php-sodium: for data encryption
 	options = !strip
 	backup = etc/webapps/limesurvey/config.php
-	source = https://download.limesurvey.org/latest-master/limesurvey7.14.0+261208.zip
-	sha256sums = 78cacee0820f722f4b86f55d87fca0d5a2eaf518aa75710bc219f339c6850324
+	source = https://download.limesurvey.org/latest-master/limesurvey7.15.0+261215.zip
+	sha256sums = 01fc137f80384a938ad882cb75e91d1d7f9e9670346fc14cad78e25570526712
 
 pkgname = limesurvey

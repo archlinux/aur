@@ -2,11 +2,11 @@
 # Contributor: mawcomw  <mawcomw@gmail.com>
 
 pkgname=limesurvey
-_pkgver="7.14.0"
-_pkgdate="261208"
+_pkgver="7.15.0"
+_pkgdate="261215"
 _foldername=${pkgname}
 pkgver=$_pkgver+$_pkgdate
-pkgrel=2
+pkgrel=1
 pkgdesc="The most popular FOSS online survey tool on the web."
 options=(!strip)
 depends=('php')
@@ -16,7 +16,7 @@ url="https://www.limesurvey.org"
 source=(
 https://download.limesurvey.org/latest-master/limesurvey${pkgver}.zip
 )
-sha256sums=('78cacee0820f722f4b86f55d87fca0d5a2eaf518aa75710bc219f339c6850324')
+sha256sums=('01fc137f80384a938ad882cb75e91d1d7f9e9670346fc14cad78e25570526712')
 
 optdepends=('apache: a supported application server'
 	    'nginx: a supported application server'
