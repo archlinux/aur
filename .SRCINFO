@@ -1,17 +1,18 @@
 pkgbase = nanokvm-usb
 	pkgdesc = allows you to perform maintenance tasks without the need for a keyboard, mouse, or monitor
-	pkgver = 1.1.4
+	pkgver = 1.3.0
 	pkgrel = 1
 	url = https://github.com/sipeed/NanoKVM-USB/
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = git
+	makedepends = pnpm
 	makedepends = npm
 	makedepends = typescript
 	makedepends = yarn
 	depends = nodejs-http-server
 	optdepends = chromium: or other browser that supports web-camera and serial port
-	source = git+https://github.com/sipeed/NanoKVM-USB.git#tag=v1.1.4
+	source = git+https://github.com/sipeed/NanoKVM-USB.git#tag=v1.3.0
 	sha256sums = SKIP
 
 pkgname = nanokvm-usb
