@@ -1,0 +1,21 @@
+pkgbase = lucyhr
+	pkgdesc = Heart rate streaming for VRChat and Discord with Bluetooth, Pulsoid and OSC support
+	pkgver = 1.0
+	pkgrel = 1
+	url = https://github.com/PetLucy/LucyHR
+	arch = any
+	license = GPL-3.0-or-later
+	depends = python
+	depends = pyside6
+	depends = python-pyqtgraph
+	depends = python-bleak
+	depends = python-osc
+	depends = python-websockets
+	depends = python-pypresence
+	depends = qt6-wayland
+	optdepends = bluez: Bluetooth support for Polar H10
+	optdepends = bluez-utils: Bluetooth management tools
+	source = lucyhr-1.0.tar.gz::https://github.com/PetLucy/LucyHR/archive/refs/tags/v1.0.tar.gz
+	sha256sums = 499a1164e85ba90aafd92e7b5b8b93e1c3ccbc9629b3929d3c5c4706b424f3ad
+
+pkgname = lucyhr
