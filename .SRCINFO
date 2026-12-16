@@ -1,0 +1,19 @@
+pkgbase = fcp-rs
+	pkgdesc = Fast, multi-threaded cp replacement for Linux
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Sqrilizz/fmv
+	arch = x86_64
+	license = MIT
+	makedepends = rust
+	makedepends = git
+	depends = glibc
+	depends = gcc-libs
+	provides = fcp
+	conflicts = fcp
+	conflicts = fcp-rs-bin
+	options = !lto
+	source = fcp-rs::git+https://github.com/Sqrilizz/fmv.git#tag=fcp-v0.1.0
+	sha256sums = SKIP
+
+pkgname = fcp-rs
