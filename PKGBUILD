@@ -2,10 +2,10 @@
 
 pkgname=fcp-rs
 pkgver=0.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Fast, multi-threaded cp replacement for Linux"
 arch=(x86_64)
-url="https://github.com/Sqrilizz/fcp"
+url="https://github.com/f-toolbox/fcp"
 license=(MIT)
 depends=(glibc gcc-libs)
 makedepends=(rust git)
