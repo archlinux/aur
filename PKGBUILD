@@ -3,8 +3,8 @@
 _pkgname=codebase-memory-mcp
 pkgbase=$_pkgname-bin
 pkgname=($_pkgname-bin $_pkgname-ui-bin)
-pkgver=0.12.1 # renovate: datasource=github-releases depName=DeusData/codebase-memory-mcp
-pkgrel=2
+pkgver=0.13.0 # renovate: datasource=github-releases depName=DeusData/codebase-memory-mcp
+pkgrel=1
 pkgdesc="High-performance code intelligence MCP server with persistent knowledge graph"
 url="https://github.com/DeusData/$_pkgname"
 license=('MIT')
@@ -17,10 +17,10 @@ source_aarch64=(
     "$_pkgname-$pkgver-portable-aarch64.tar.gz::$url/releases/download/v${pkgver}/$_pkgname-linux-arm64-portable.tar.gz"
     "$_pkgname-$pkgver-ui-portable-aarch64.tar.gz::$url/releases/download/v${pkgver}/$_pkgname-ui-linux-arm64-portable.tar.gz"
 )
-sha512sums_x86_64=('46ddc128d4c5726cce90141d4690bb3701e9298c6ae8402af1929f74a9dd5adfa7ec3d190a4df76cabc701679539e2f7f1a020aab1502c520bf06da8a2fc6826'
-                   '46ddc128d4c5726cce90141d4690bb3701e9298c6ae8402af1929f74a9dd5adfa7ec3d190a4df76cabc701679539e2f7f1a020aab1502c520bf06da8a2fc6826')
-sha512sums_aarch64=('c54522a31bf27e02676e2cb6a0e2723f257d29f82916c223cd219846d71d6c6273ae094db6fc01c591847beebf1949edf0dccb8769ae4785263c4e5553daab99'
-                    'c54522a31bf27e02676e2cb6a0e2723f257d29f82916c223cd219846d71d6c6273ae094db6fc01c591847beebf1949edf0dccb8769ae4785263c4e5553daab99')
+sha512sums_x86_64=('fdd6b4a4fae7f211ce9b153aa436ced95f178343bc99b3d734a181c63951fb6d4c53b2cc92bd61327c6406d8158e962e35c07fa81d4cf5952e13727abf762d42'
+                   'fdd6b4a4fae7f211ce9b153aa436ced95f178343bc99b3d734a181c63951fb6d4c53b2cc92bd61327c6406d8158e962e35c07fa81d4cf5952e13727abf762d42')
+sha512sums_aarch64=('4af20653d547912e5f32e2ad6b4a9f1a057c66c84297fac3c01b055fdb539dcaf7c7726fd450d7f9c9c8445a2580d82033e8aa7da070a19adfb6fe9534c781a5'
+                    '4af20653d547912e5f32e2ad6b4a9f1a057c66c84297fac3c01b055fdb539dcaf7c7726fd450d7f9c9c8445a2580d82033e8aa7da070a19adfb6fe9534c781a5')
 noextract=(
     "$_pkgname-$pkgver-ui-portable-x86_64.tar.gz"
     "$_pkgname-$pkgver-ui-portable-aarch64.tar.gz"
