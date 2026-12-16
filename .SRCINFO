@@ -1,6 +1,6 @@
 pkgbase = libxfce4ui-devel
 	pkgdesc = Commonly used Xfce widgets among Xfce applications (Development version)
-	pkgver = 4.21.10
+	pkgver = 4.21.11
 	pkgrel = 1
 	url = https://docs.xfce.org/xfce/libxfce4ui/start
 	arch = i686
@@ -23,9 +23,9 @@ pkgbase = libxfce4ui-devel
 	depends = libgtop
 	depends = libepoxy
 	depends = hicolor-icon-theme
-	provides = libxfce4ui=4.21.10
+	provides = libxfce4ui=4.21.11
 	conflicts = libxfce4ui
-	source = https://archive.xfce.org/src/xfce/libxfce4ui/4.21/libxfce4ui-4.21.10.tar.xz
-	sha256sums = 335b962a53058e2f560fc84f1bf1e4c4f2f5f88eeccb98900f329c48c469af39
+	source = https://archive.xfce.org/src/xfce/libxfce4ui/4.21/libxfce4ui-4.21.11.tar.xz
+	sha256sums = 5840905d6d6ac08ea0b9f9150278ac909cef9491893636e4c3add4f16f83af7b
 
 pkgname = libxfce4ui-devel
