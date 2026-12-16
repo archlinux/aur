@@ -11,7 +11,7 @@ _appname=${_cratename}
 pkgname=${_cratename}
 pkgdesc="Docker for headless Android emulator environments"
 
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 _pkgvername=${pkgver}
 
@@ -29,7 +29,7 @@ provides=("${_appname}")
 conflicts=("${_pkgname}")
 
 source=("${_pkgname}-${_pkgvername}.crate::https://crates.io/api/v1/crates/${_cratename}/${_pkgvername}/download")
-sha256sums=('04aa49a19f383b52ec2419a22652ddb40f6a1a80fa615ddd21eaf41d6f7e4b7e')
+sha256sums=('1cca5c158833d758f3b89a6cf6dfdf2bea737babcfacb60c9e8fd5ee35bcd6e8')
 
 
 build() {
