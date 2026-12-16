@@ -8,7 +8,7 @@ _appname=OpenXplorer
 pkgname=${_gitname}
 pkgdesc="Windows File Explorer-inspired file manager for Linux"
 
-pkgver=2.1.3
+pkgver=2.1.4
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -39,7 +39,7 @@ optdepends=('polkit: deleting a whole folder as administrator under admin://'
 options=('!debug' '!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz")
-sha256sums=('8b7bb197a54d189a3c65a97b7f0efc4d5d49e0278a8093b50e4e75187fdb9d54')
+sha256sums=('f1ccb5416c96f5f1619f3f88593bf03726e368807b46651e5d464c91fa3de929')
 
 
 prepare() {
