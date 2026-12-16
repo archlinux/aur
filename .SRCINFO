@@ -1,6 +1,6 @@
 pkgbase = shimelinux
 	pkgdesc = An unofficial Linux port of Shimeji-ee Desktop Pet
-	pkgver = 1.5.1
+	pkgver = 1.5.2
 	pkgrel = 1
 	url = https://github.com/BujjuIsABee/shimelinux
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = shimelinux
 	makedepends = pkgconf
 	depends = libappindicator
 	depends = java-runtime>=21
-	source = shimelinux-1.5.1.tar.gz::https://github.com/BujjuIsABee/shimelinux/archive/refs/tags/v1.5.1.tar.gz
-	sha256sums = db1079f9ca80be00b48578b1a6e19c28c861ed4210a1205d958c4b7bdce44135
+	source = shimelinux-1.5.2.tar.gz::https://github.com/BujjuIsABee/shimelinux/archive/refs/tags/v1.5.2.tar.gz
+	sha256sums = f406daf84fd3057895ac97fcf35d27dc42ecc3ce0fd28ecf8891e83289a2154f
 
 pkgname = shimelinux
