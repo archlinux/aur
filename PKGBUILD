@@ -1,8 +1,8 @@
 # freebuff-desktop-bin
-# depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) from Freebuff 0.0.211 amd64 deb, resolved against core+extra 2026-12-11
+# depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) from Freebuff 0.0.211 amd64 deb, resolved against core+extra 2026-12-16
 pkgname=freebuff-desktop-bin
 pkgver=0.0.211
-pkgrel=3
+pkgrel=4
 pkgdesc="Desktop app for the Freebuff coding agent"
 arch=('x86_64')
 url="https://freebuff.com"
@@ -42,8 +42,12 @@ optdepends=('dunst: notification daemon for sessions without one'
             'gnome-keyring: org.freedesktop.secrets credential storage'
             'gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray host on GNOME'
             'kwallet: org.freedesktop.secrets KDE Secret Service provider'
+            'pipewire: media server for audio playback and microphone capture (libpipewire and libpulse clients)'
+            'pipewire-alsa: ALSA client bridge to the PipeWire audio server for voice and audio devices'
+            'pipewire-pulse: PulseAudio-compatible server for the libpulse audio client'
             'plasma-desktop: org.kde.StatusNotifierItem tray host on KDE Plasma'
             'waybar: org.kde.StatusNotifierItem tray host on wlroots compositors'
+            'wireplumber: PipeWire session and policy manager for voice and audio devices'
             'xdg-desktop-portal: org.freedesktop.portal.FileChooser file dialogs, screen cast and settings'
             'xdg-desktop-portal-gtk: FileChooser portal backend on GTK desktops'
             'xdg-desktop-portal-kde: FileChooser and ScreenCast portal backend on KDE Plasma'
