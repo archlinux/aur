@@ -1,7 +1,7 @@
 pkgname=python-wyoming-piper
 _pkgname=wyoming-piper
 pkgdesc="Wyoming Server for Piper"
-pkgver=2.5.4
+pkgver=2.5.7
 pkgrel=1
 arch=(any)
 url="https://github.com/rhasspy/wyoming-piper"
@@ -15,7 +15,7 @@ source=("git+https://github.com/rhasspy/wyoming-piper.git#tag=v${pkgver}"
         wyoming-piper.service
         wyoming-piper.sysusers
         wyoming-piper.tmpfiles)
-b2sums=('172a211c646e95f3cc8a2c2e39150017a5047c14925b7d40a7072d72d3a1ec927a1bfb43fed782a835edcd3f50bff30477266cffd32dd58b3aadae8ac32ca637'
+b2sums=('4e8499084cc0f17f01d6083d02a7e53d39239fe016ed4aadc3c8adbcd3e2c89bb75e8a9e671f3e4e5abc3a5a3fd73bd30aa3acecc9611615e498fa8ece5ad45f'
         'd81867797c195e91d22cf0d8a93d63c07ecfa2f7bffe2fc67ccb00c988e6184deba12317b2cf5f049478fbb884e2f73a42072528629cf903f1bfef8cfcd02ac9'
         '79ef3201b170b502244eb48d5df7a7e22f1ef16aad24fba5f09f5b35c38e2b30d1e5e189626efa04fcfc6387e909d770b7e8534e416a0d34e75ee278c0b80012'
         '5f67679c77b4f184134c3b4443a259758442c30600b90ef78acaa2a13c36b304900fcdc4e98d4c31d599f83328ef240f460a3d58b0cb556c38c249fe44ecd031'
