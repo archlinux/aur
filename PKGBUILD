@@ -3,7 +3,7 @@
 # Maintainer: Max <max@swk-web.com>
 
 pkgname='shopware-cli-bin'
-pkgver=0.22.1
+pkgver=0.23.0
 pkgrel=1
 pkgdesc='A cli which contains handy helpful commands for daily Shopware tasks'
 url='https://developer.shopware.com/'
@@ -14,10 +14,10 @@ conflicts=('shopware-cli')
 depends=('git')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/shopware/shopware-cli/releases/download/${pkgver}/shopware-cli_Linux_arm64.tar.gz")
-sha256sums_aarch64=('63c9653cef5bada773b398885e092e834ffc1ec61c40ee4c128d20d81803915f')
+sha256sums_aarch64=('0172fa809f0d5b3bdaaed4a4332f7dd962ad540f21a16fd8c2743392a0f428e9')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/shopware/shopware-cli/releases/download/${pkgver}/shopware-cli_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('089a1f2d204d2fe062cc936b0ff74f52c003b89b1ccb018ea271151f4f643cd4')
+sha256sums_x86_64=('c25d6a6b76dc17efb7a5735457a712b0cf02f63243bddbd9a136c2e71d2608e4')
 
 package() {
   install -Dm755 "./shopware-cli" "${pkgdir}/usr/bin/shopware-cli"

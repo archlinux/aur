@@ -1,6 +1,6 @@
 pkgbase = shopware-cli-bin
 	pkgdesc = A cli which contains handy helpful commands for daily Shopware tasks
-	pkgver = 0.22.1
+	pkgver = 0.23.0
 	pkgrel = 1
 	url = https://developer.shopware.com/
 	license = MIT
@@ -8,10 +8,10 @@ pkgbase = shopware-cli-bin
 	conflicts = shopware-cli
 	provides = shopware-cli
 	arch = aarch64
-	source_aarch64 = shopware-cli-bin_0.22.1_aarch64.tar.gz::https://github.com/shopware/shopware-cli/releases/download/0.22.1/shopware-cli_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 63c9653cef5bada773b398885e092e834ffc1ec61c40ee4c128d20d81803915f
+	source_aarch64 = shopware-cli-bin_0.23.0_aarch64.tar.gz::https://github.com/shopware/shopware-cli/releases/download/0.23.0/shopware-cli_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 0172fa809f0d5b3bdaaed4a4332f7dd962ad540f21a16fd8c2743392a0f428e9
 	arch = x86_64
-	source_x86_64 = shopware-cli-bin_0.22.1_x86_64.tar.gz::https://github.com/shopware/shopware-cli/releases/download/0.22.1/shopware-cli_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 089a1f2d204d2fe062cc936b0ff74f52c003b89b1ccb018ea271151f4f643cd4
+	source_x86_64 = shopware-cli-bin_0.23.0_x86_64.tar.gz::https://github.com/shopware/shopware-cli/releases/download/0.23.0/shopware-cli_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = c25d6a6b76dc17efb7a5735457a712b0cf02f63243bddbd9a136c2e71d2608e4
 	
 pkgname = shopware-cli-bin
