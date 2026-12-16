@@ -1,6 +1,6 @@
 # Maintainer: KADHIRAVANEG <kadhiravanegk@gmail.com>
 pkgname=nodewipe
-pkgver=1.0.1
+pkgver=1.0.3
 pkgrel=1
 pkgdesc="Find and reclaim disk space from stray dev artifacts (node_modules, Python venvs, Rust/Java/JS build caches, and more)"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('MIT')
 provides=('nodewipe')
 conflicts=('nodewipe-bin')
 source=("nodewipe-${pkgver}::https://github.com/KADHIRAVANEG/nodewipe/releases/download/v${pkgver}/nodewipe-linux-x86_64")
-sha256sums=('94f15d5a55d3daf57a05caa2faedb4622199cd0cbbf1c2a1b5681db8a8fda6a9')
+sha256sums=('da5d85522340388ff6c26070a4201b2da6646a693144d56a46181d9b1ef3f7fd')
 
 package() {
     local bin="${pkgdir}/usr/bin/nodewipe"
