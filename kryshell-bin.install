@@ -1,0 +1,14 @@
+# Register krsh in /etc/shells so it can be used with chsh.
+
+post_install() {
+	grep -qxF '/usr/bin/krsh' etc/shells || echo '/usr/bin/krsh' >> etc/shells
+	grep -qxF '/bin/krsh' etc/shells || echo '/bin/krsh' >> etc/shells
+}
+
+post_upgrade() {
+	post_install
+}
+
+pre_remove() {
+	sed -i -e '\|^/usr/bin/krsh$|d' -e '\|^/bin/krsh$|d' etc/shells
+}
