@@ -2,7 +2,7 @@
 _base=clawpack
 pkgname=python-${_base}
 pkgdesc="Finite volume methods for hyperbolic conservation laws"
-pkgver=5.14.0
+pkgver=5.15.0
 pkgrel=1
 arch=(x86_64)
 url="https://www.${_base}.org"
@@ -12,21 +12,21 @@ makedepends=(python-build python-installer meson-python python-wheel gcc-fortran
 optdepends=('petsc: for petclaw support'
   'python-scipy: for euler support')
 source=(${_base}-${pkgver}::git+https://github.com/${_base}/${_base}.git#tag=v${pkgver}
-  github.com-clawpack-amrclaw::git+https://github.com/${_base}/amrclaw.git#commit=98ba14a90986943846a1c019f0cbad82765a60f1
-  github.com-clawpack-classic::git+https://github.com/${_base}/classic.git#commit=b89c96df32bbf3e00738baea54a7dd78a6c00318
-  github.com-clawpack-clawutil::git+https://github.com/${_base}/clawutil.git#commit=807d01379a1d4fb47f3e4f355dd74b85afd6a4bd
-  github.com-clawpack-geoclaw::git+https://github.com/${_base}/geoclaw.git#commit=11479f675dd8bb19066a2430c28206999cebf299
-  github.com-clawpack-pyclaw::git+https://github.com/${_base}/pyclaw.git#commit=885407160cd85737289ef0685e6175c86de03bd1
-  github.com-clawpack-riemann::git+https://github.com/${_base}/riemann.git#commit=789c2b0d2d91694f715dcffed8ce0990871c465b
-  github.com-clawpack-visclaw::git+https://github.com/${_base}/visclaw.git#commit=89aaa1ac760ae15759ca6d14b01136ee8bbaadf5)
-sha512sums=('3bd0bb0fd77cc0e1ca00ad708903dc456dd04ab75dfb05188f34f66966be62a1f0e1e00c0a3ba76a158d491f03446a36c6eb15315642c4b97c4d8717555f6284'
-            '5eb2325771e52cd2b8d1926e7c079dce61adfbd171a19387111031ea8e53c47bf1165c3141dbd2ae803cb8fca1da843440af2eca1d7623558f7da195172aec7b'
-            '3924882cb020d598f795eedf527ee9fcca392900c8401794e9d7eb1c8b23912a25664f0c891da4b4d43521072cac9fceb2f0569245b24efe5d30255ab02d6af4'
-            'bfd629a7139101bad86c37057307e2cbefbab8121a9e2b37fc9b99a9c6f07dc1dd9f6341c16a2ea97fb5097800815981682070cc160878739727cf646474b00a'
-            '9dfde9905591ac6dad56c205866290214fa2df37a7a96a51d7fbd337bca55b9f32bd92bc6905b23f2c2d3cd1c657aac875550d37368c9de876cfd6199bb3b1ee'
-            '1b27d7cf616fb1f300ac6c82a5879975fee7a4dd8bee80748d34819b17087b0d214276395486457c94fef690b664c52dcefb78ec1b7e4edecc2cc105c883395d'
-            '2d9106553508260399a64fd57c0e538030e79db1597af7728062e5af23fe43c3e07c7bafd875b86217cbfb2c0462f97c687d8cf6ebf54c2d3b9af1f4140fd3b8'
-            '73b711740834a20084c70676669d759725b1efc60a7bd4c5a858523372e990e771eaa499c252b64c4cfc701c12bc3d27107bac7658bddbd81619a006053233c7')
+  github.com-clawpack-amrclaw::git+https://github.com/${_base}/amrclaw.git#commit=bef0eab4117076601ac9fdd8cdadb78f2526828d
+  github.com-clawpack-classic::git+https://github.com/${_base}/classic.git#commit=deaf640eb89408aee8db1d8b266a5cfbc99936ed
+  github.com-clawpack-clawutil::git+https://github.com/${_base}/clawutil.git#commit=b08a01dd8f2aa0c7cbad5aa903cf6636421308cf
+  github.com-clawpack-geoclaw::git+https://github.com/${_base}/geoclaw.git#commit=8d69d2fa7691e91a4d7202509e5b341178c3561b
+  github.com-clawpack-pyclaw::git+https://github.com/${_base}/pyclaw.git#commit=29da59553a0c8ecec6192365437c03822bb63072
+  github.com-clawpack-riemann::git+https://github.com/${_base}/riemann.git#commit=cfe3e061b363dbdd82e24b6a6cd975edb215311b
+  github.com-clawpack-visclaw::git+https://github.com/${_base}/visclaw.git#commit=76b77d6c21de293d7ce590c5f41befdadd554042)
+sha512sums=('09c3bb9be31ca30110a7540e12ba8fc707ace5f7f6d5e80e3266d74588017651b5a0fcfa11e2e405e6141a92cb1e62913afdad9a6257942e4025876801be72f1'
+            'ba49300c5c55c770eb15348632e9128930f230c10054e3045a9059314f50af745fca38f190432878dc901cd25f2d9841333a6f73139c151e87ea319db5c1e5c6'
+            'c0c0b9b79d8852a5644ce4e737572b8e45a747ebcb55a59a152f3d791479821dcb23c5d01ff2f50d0af2a238282fc91e9e21c4241737f33738cff42340de5257'
+            'da0544591812f889f2a084c86daea7ec22ef2f03933014059d3e6bc63419f86011c0fa29cfac7075081a1fde19312e28b58ca4334dfc9a4a37d5f9e9cad0d578'
+            'd05ed5cbe730ced5c9c61d80ec1b0a27b80b963878cc14d3b0df3a6efded5eaac0b5546a64fa7f172334e2b7a2f0df6c538bed84f42d4760ee3c0376b0bc6214'
+            '8fc49a700f343b495589b8130e474bdaf6b13a192443bb242dac136a8553a2c4c0eeacf3821e63124759589408155d9192b6c84861db7162fd4b22bd5b48a48b'
+            '6887768400df626348352f732d0e5e91e8548b38ae0093cb88996a63b2626ea38d4c8dda7bf4e97d46cbec8c02510c8033abc9f78e81a7a32b6506aae3732cc8'
+            '7a8d0bc86a57912fbccf43d7f9da5e558394de96ab65ae0a912d022278a45830951ab7e02682b7c23282280b7f975574167a71b7480272308e1105e4a0d73c92')
 
 prepare() {
   cd ${_base}-${pkgver}
