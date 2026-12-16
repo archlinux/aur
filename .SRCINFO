@@ -1,6 +1,6 @@
 pkgbase = kelou-bin
 	pkgdesc = Local Pomodoro timer for the terminal with a Waybar module
-	pkgver = 1.0.2
+	pkgver = 1.0.3
 	pkgrel = 1
 	url = https://github.com/nuggocto/kelou
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = kelou-bin
 	conflicts = kelou
 	options = !debug
 	options = !strip
-	source = kelou-1.0.2-x86_64-linux.tar.gz::https://github.com/nuggocto/kelou/releases/download/v1.0.2/kelou-1.0.2-x86_64-linux.tar.gz
-	sha256sums = ac3daad49fbc85d6d38f7b099b2183789f5de835cf9ea5200bf5ef84599fae41
+	source = kelou-1.0.3-x86_64-linux.tar.gz::https://github.com/nuggocto/kelou/releases/download/v1.0.3/kelou-1.0.3-x86_64-linux.tar.gz
+	sha256sums = d3ceacdf6f202a3969bdd2ed2b465c7a32edc5bd797fb1419ef6c137914c965b
 
 pkgname = kelou-bin
