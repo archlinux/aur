@@ -1,6 +1,6 @@
 # Maintainer: Odin Vex <https://aur.archlinux.org/account/OdinVex/>
 pkgname=mint-artwork
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 epoch=2
 pkgdesc="Linux Mint Artwork and Resources."
@@ -17,8 +17,8 @@ options=("!strip" "libtool" "staticlibs" "!zipman" "!ccache")
 install=mint-artwork.install
 changelog=CHANGELOG
 source=("${pkgname}_${pkgver}.tar.xz::${url}/${pkgname}_${pkgver}.tar.xz")
-md5sums=('117b88f8b90c247d95f5ccc323db37bd')
-sha256sums=('38ba749644482a73b8cc5c5eba03c2dfe71c8cc883b52e23daab31ec25903acc')
+md5sums=('4c95db2c7379e6edecefff3401212633')
+sha256sums=('001b4ecfdf8ff6680ca9fbcb8a3c6dd85f9ebda46f3120648303231d7df05c04')
 
 package() {
 
