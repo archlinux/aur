@@ -3,7 +3,7 @@
 pkgname=firmware-manager
 _app_id=com.system76.FirmwareManager
 pkgver=0.1.5+15+ga45bdc7
-pkgrel=5
+pkgrel=6
 pkgdesc="Generic framework and GTK UI for firmware updates from system76-firmware and fwupd"
 arch=('x86_64' 'aarch64')
 url="https://github.com/pop-os/firmware-manager"
@@ -29,7 +29,7 @@ conflicts=('libfirmware-manager')
 install="$pkgname.install"
 _commit=a45bdc7ba6fe5a9ae640ebe72d81641eec4a8003  # branch/master
 source=("git+https://github.com/pop-os/firmware-manager.git#commit=${_commit}"
-        'https://github.com/pop-os/firmware-manager/pull/166.patch'
+        'update-system76-firmware.patch'
         "${_app_id}.policy"
         "$pkgname.sh")
 sha256sums=('d7527cc3d8e527ebcd9b7f179ed0748c89a62dc2f99b7779cd66dcc202c96a8b'
@@ -47,7 +47,8 @@ prepare() {
   export RUSTUP_TOOLCHAIN=stable
 
   # Update system76-firmware to fix builds
-  patch -Np1 -i ../166.patch
+  # https://github.com/pop-os/firmware-manager/pull/166
+  patch -Np1 -i ../update-system76-firmware.patch
 
   cargo fetch --locked --target host-tuple
 }
