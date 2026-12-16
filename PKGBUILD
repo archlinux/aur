@@ -1,6 +1,6 @@
 # Maintainer: Thomas Jost <schnouki@schnouki.net>
 pkgname=jabridge
-pkgver=1.10.2
+pkgver=1.10.5
 pkgrel=1
 pkgdesc="Control Jabra headsets and dongles on Linux. Change settings, manage sound and update supported firmware."
 arch=('x86_64' 'armv7h')
@@ -9,8 +9,8 @@ license=('Apache-2.0')
 depends=()
 makedepends=('go')
 source=("https://github.com/Watchdog0x/jabridge/releases/download/v${pkgver}/jabridge_${pkgver}_source.tar.gz")
-sha256sums=('6a76d37d93d1f8b776f23b8cf86c9e8e790913525a1b6ed8ce9dcdf136501fca')
-b2sums=('eb9bf059fa28a75c4584e1967938def2356758f577ccc522fe68c5acc3984f68fc19f87ed31f3a4df34b795f560c29d0056a74b8691050c7f68ab40ff724651c')
+sha256sums=('5cd7d0fa67f4db897a8b6a576d0cf0148b4b5446e1ebf304d2844637c91d2bfd')
+b2sums=('bd81545eb3a2866dba05c92ddb8486235c945855a06b34fe529e8e2742b46e7b9092ce718d56d7921d669df1415fd2a14709c3ed1f065394ce1f4a927f7cd699')
 
 prepare() {
   cd "$srcdir/${pkgname}_${pkgver}_source"
