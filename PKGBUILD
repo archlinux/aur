@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 pkgname=mesh-client-bin
 _pkgname="${pkgname%-bin}"
-pkgver=6.17.1 # renovate: datasource=github-releases depName=Colorado-Mesh/mesh-client
+pkgver=6.17.2 # renovate: datasource=github-releases depName=Colorado-Mesh/mesh-client
 pkgrel=1
 pkgdesc="Electron desktop client for Meshtastic, MeshCore and Reticulum with BLE, USB serial, TCP and MQTT transports"
 arch=('x86_64' 'aarch64')
@@ -46,5 +46,5 @@ package() {
   done
 }
 
-sha256sums_x86_64=('68697d3bf3e4c021ce58432626e2777b9cc76722396712fa5f71975bf0bb8d8e')
-sha256sums_aarch64=('c670c8f9e301e3193a0ebd4b9022d8f70584806fb65eefee3c6be4f42e3b24a0')
+sha256sums_x86_64=('82238a2cafa59a877dfd5d7de47857f0fc17ace36ef69d9a87f0f9ebbf96248f')
+sha256sums_aarch64=('83a31186179143c7bfc84e8f3b0163f15279d5c13eb0909e2f651b6765f17a1a')
