@@ -1,6 +1,6 @@
 pkgbase = whatthedock-bin
 	pkgdesc = Keyboard-driven terminal UI for Docker, Podman and Compose: logs, problems, safe image updates with rollback, multi-host over SSH
-	pkgver = 0.1.41
+	pkgver = 0.1.44
 	pkgrel = 1
 	url = https://github.com/allisonhere/whatthedock
 	arch = x86_64
@@ -11,21 +11,21 @@ pkgbase = whatthedock-bin
 	optdepends = docker-compose: Compose features (the docker compose v2 plugin)
 	optdepends = openssh: remote systems over SSH
 	optdepends = libnotify: desktop notifications from whatthedock watch
-	provides = whatthedock=0.1.41
+	provides = whatthedock=0.1.44
 	conflicts = whatthedock
 	options = !strip
 	options = !debug
-	source = LICENSE-0.1.41::https://github.com/allisonhere/whatthedock/raw/v0.1.41/LICENSE
-	source = whatthedock-256-0.1.41.png::https://github.com/allisonhere/whatthedock/raw/v0.1.41/assets/icon-256.png
-	source = whatthedock-512-0.1.41.png::https://github.com/allisonhere/whatthedock/raw/v0.1.41/assets/icon-512.png
-	source = whatthedock-0.1.41.desktop::https://github.com/allisonhere/whatthedock/raw/v0.1.41/packaging/linux/whatthedock.desktop
+	source = LICENSE-0.1.44::https://github.com/allisonhere/whatthedock/raw/v0.1.44/LICENSE
+	source = whatthedock-256-0.1.44.png::https://github.com/allisonhere/whatthedock/raw/v0.1.44/assets/icon-256.png
+	source = whatthedock-512-0.1.44.png::https://github.com/allisonhere/whatthedock/raw/v0.1.44/assets/icon-512.png
+	source = whatthedock-0.1.44.desktop::https://github.com/allisonhere/whatthedock/raw/v0.1.44/packaging/linux/whatthedock.desktop
 	sha256sums = 7ded3abde5f4be92306e0ee24c6db97b1825e4eaa1b8fd473669c521f5a409dd
 	sha256sums = bb9822f09eabd8ac8053d4a9f1d11f0187d2f429fa3ddcc950c59b26ba996976
 	sha256sums = 3d0e2f9c30749a77e06d3013667c7165b14c8fb4e2d52de0bb9ca97164ab0bb8
 	sha256sums = a66c28d253071d53e9227d7ac6266b61430aa65427037eab61bf6d9d19baddaf
-	source_x86_64 = whatthedock-bin-0.1.41-x86_64::https://github.com/allisonhere/whatthedock/releases/download/v0.1.41/whatthedock-v0.1.41-linux-amd64
-	sha256sums_x86_64 = 45fcf300b4163f78c0b60fd4cf1fe76d251f5af5e07b2ef4130a5a14fe186968
-	source_aarch64 = whatthedock-bin-0.1.41-aarch64::https://github.com/allisonhere/whatthedock/releases/download/v0.1.41/whatthedock-v0.1.41-linux-arm64
-	sha256sums_aarch64 = 14dd8bb495bd44f9702c82fd3f57061bf87a6e4f6dd74c929205d4eddef9deb6
+	source_x86_64 = whatthedock-bin-0.1.44-x86_64::https://github.com/allisonhere/whatthedock/releases/download/v0.1.44/whatthedock-v0.1.44-linux-amd64
+	sha256sums_x86_64 = 88c29bf6b74be5ad082d097d8b49276a75353328ad81e0e89c35ddba1f3d50a9
+	source_aarch64 = whatthedock-bin-0.1.44-aarch64::https://github.com/allisonhere/whatthedock/releases/download/v0.1.44/whatthedock-v0.1.44-linux-arm64
+	sha256sums_aarch64 = 9fd0860e18d1a4f09149dd344ea6bf17a21762e2a03cdd866c1f8d9f912422c5
 
 pkgname = whatthedock-bin
