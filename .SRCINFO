@@ -1,7 +1,7 @@
 pkgbase = picoforge-bin
 	pkgdesc = Desktop tool for configuring and managing Pico FIDO security keys (prebuilt binary)
-	pkgver = 0.9.0
-	pkgrel = 4
+	pkgver = 0.10.2
+	pkgrel = 1
 	url = https://github.com/librekeys/picoforge
 	install = picoforge-bin.install
 	arch = x86_64
@@ -20,18 +20,18 @@ pkgbase = picoforge-bin
 	depends = vulkan-icd-loader
 	depends = hicolor-icon-theme
 	optdepends = vulkan-driver: Vulkan renderer for the graphical interface
-	provides = picoforge=0.9.0
+	provides = picoforge=0.10.2
 	conflicts = picoforge
 	conflicts = picoforge-git
-	noextract = picoforge_0.9.0_glibc-2.28_x86-64.AppImage
-	noextract = picoforge_0.9.0_glibc-2.28_aarch64.AppImage
+	noextract = picoforge_0.10.2_glibc-2.28_x86-64.AppImage
+	noextract = picoforge_0.10.2_glibc-2.28_aarch64.AppImage
 	options = !strip
 	options = !debug
-	source = picoforge-LICENSE::https://raw.githubusercontent.com/librekeys/picoforge/v0.9.0/LICENSE
+	source = picoforge-LICENSE::https://raw.githubusercontent.com/librekeys/picoforge/v0.10.2/LICENSE
 	sha256sums = d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee
-	source_x86_64 = picoforge_0.9.0_glibc-2.28_x86-64.AppImage::https://github.com/librekeys/picoforge/releases/download/v0.9.0/picoforge_0.9.0_glibc-2.28_x86-64.AppImage
-	sha256sums_x86_64 = 81c12f129cf0e55bc932f94db9781204a25ab919d94e985ed16027014f66bff5
-	source_aarch64 = picoforge_0.9.0_glibc-2.28_aarch64.AppImage::https://github.com/librekeys/picoforge/releases/download/v0.9.0/picoforge_0.9.0_glibc-2.28_aarch64.AppImage
-	sha256sums_aarch64 = 5f12489391305c7acf0b4ad6a93093b0b344e004b671f570ab8d088fdad02e51
+	source_x86_64 = picoforge_0.10.2_glibc-2.28_x86-64.AppImage::https://github.com/librekeys/picoforge/releases/download/v0.10.2/picoforge_0.10.2_glibc-2.28_x86-64.AppImage
+	sha256sums_x86_64 = 22844cd08391a6249ac57d21c5de6ebc6a487003668902a64d13d1cc5ed133a2
+	source_aarch64 = picoforge_0.10.2_glibc-2.28_aarch64.AppImage::https://github.com/librekeys/picoforge/releases/download/v0.10.2/picoforge_0.10.2_glibc-2.28_aarch64.AppImage
+	sha256sums_aarch64 = b18557faf903d47167ead5c8b0dd6e4ad5e2f6c6f6b6534f4ebb203487b3bb18
 
 pkgname = picoforge-bin
