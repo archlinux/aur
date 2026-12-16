@@ -1,5 +1,5 @@
 pkgname=simple-deadlock-mod-manager
-pkgver=0.8.2
+pkgver=0.8.3
 pkgrel=1
 pkgdesc="A simple mod manager for Deadlock"
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ depends=('cairo' 'desktop-file-utils' 'gdk-pixbuf2' 'glib2' 'gtk3' 'hicolor-icon
 options=('!strip' '!emptydirs')
 install=${pkgname}.install
 source_x86_64=("${url}/releases/download/v${pkgver}/simple-deadlock-mod-manager_${pkgver}_amd64.deb")
-sha256sums_x86_64=('a75f4e77e1a836214cbe1dc4b57ee85e768c0d848737953823bf828844824852')
+sha256sums_x86_64=('9be15fd37b3c18b90a81a720a9233d84730e74b1929ceee0e83363d4534f68d1')
 
 package() {
   # Extract package data

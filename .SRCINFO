@@ -1,6 +1,6 @@
 pkgbase = simple-deadlock-mod-manager
 	pkgdesc = A simple mod manager for Deadlock
-	pkgver = 0.8.2
+	pkgver = 0.8.3
 	pkgrel = 1
 	url = https://github.com/jayyd-kit/simple-deadlock-mod-manager
 	install = simple-deadlock-mod-manager.install
@@ -18,7 +18,7 @@ pkgbase = simple-deadlock-mod-manager
 	depends = webkit2gtk-4.1
 	options = !strip
 	options = !emptydirs
-	source_x86_64 = https://github.com/jayyd-kit/simple-deadlock-mod-manager/releases/download/v0.8.2/simple-deadlock-mod-manager_0.8.2_amd64.deb
-	sha256sums_x86_64 = a75f4e77e1a836214cbe1dc4b57ee85e768c0d848737953823bf828844824852
+	source_x86_64 = https://github.com/jayyd-kit/simple-deadlock-mod-manager/releases/download/v0.8.3/simple-deadlock-mod-manager_0.8.3_amd64.deb
+	sha256sums_x86_64 = 9be15fd37b3c18b90a81a720a9233d84730e74b1929ceee0e83363d4534f68d1
 
 pkgname = simple-deadlock-mod-manager
