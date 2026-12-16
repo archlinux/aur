@@ -3,7 +3,7 @@
 # Contributor: korjjj <korjjj+aur[at]gmail[dot]com>
 
 pkgname=gns3-gui
-pkgver=3.1.0a7
+pkgver=3.1.0a8
 pkgrel=1
 pkgdesc='GNS3 network simulator. Graphical user interface package.'
 arch=(any)
@@ -34,9 +34,9 @@ optdepends=(
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
         gns3.desktop
         fix_requirements_for_Arch.patch)
-sha256sums=('53d71fed6d38c3f752c3d2f0910b76d5269c5574322ca7fb783fdbba25493355'
+sha256sums=('8c9677110d0dd4946b4376418b56ce5c01b808d958fa8283c663586edab625b3'
             '51e6db5b47e6af3d008d85e8c597755369fafb75ddb2af9e79a441f943f4c166'
-            '693e66b0a9da6218cb8b0f12ab8b0b03c325ea9105a9ee75aa12b50c8fffb2c7')
+            '845984c532baf6249d42fe98e6e87ae5113325f6217907bb648a46a0ebf824dc')
 
 prepare() {
     cd "$pkgname-$pkgver"
