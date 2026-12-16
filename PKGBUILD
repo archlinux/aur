@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-js-bin
 pkgdesc="Run JavaScript with browser Web APIs, right from your terminal"
 
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('262957b49f1587a0cabff0c905520cfce00b76bdda13f39621d633490828f469')
-sha256sums_aarch64=('806b0d3ff003d2f7d5a8cb1e48f003e956e976fd08b97cb40a7d7ebac28a7cce')
+sha256sums_x86_64=('d19c9d4bbf335f0abb84255c64d1187e9997c7a58d8e76b99eb73725823f8787')
+sha256sums_aarch64=('bdf20b86c1406feae2fd8d84ceeee48b6f2a62166621871aa2c76065c7557432')
 
 
 case ${CARCH} in
@@ -45,7 +45,7 @@ esac
 prepare() {
 	cd "${srcdir}/" || exit
 
-	rm -rf git && git clone -n --depth=1 --filter=tree:0 "${_ghurl}" git
+	rm -rf git && git clone -n --depth=1 --filter=tree:0 --branch "${_gitversion}" "${_ghurl}" git
 
 	cd git && git sparse-checkout set --no-cone /examples && git checkout
 }
