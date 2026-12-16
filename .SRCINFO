@@ -1,6 +1,6 @@
 pkgbase = pi-ui-bin
 	pkgdesc = Use pi-ui in your browser
-	pkgver = 0.83.2
+	pkgver = 0.84.0
 	pkgrel = 1
 	url = https://github.com/hyperpuncher/pi-ui
 	arch = x86_64
@@ -8,14 +8,14 @@ pkgbase = pi-ui-bin
 	license = MIT
 	depends = glibc
 	depends = libgcc
-	provides = pi-ui=0.83.2
+	provides = pi-ui=0.84.0
 	conflicts = pi-ui
 	options = !strip
 	source = LICENSE
 	sha256sums = 6b7faf66323093e92a63a7d6d0cd20ef3718b77a2192e06cb00466fe870f14cf
-	source_x86_64 = pi-ui-bin-0.83.2-x86_64.tar.zst::https://github.com/hyperpuncher/pi-ui/releases/download/v0.83.2/pi-ui-linux-x64.tar.zst
-	sha256sums_x86_64 = 1a83a698b4845dbe40704cafb36b3960b57e8b51c440e92c6aa7f059477b8468
-	source_aarch64 = pi-ui-bin-0.83.2-aarch64.tar.zst::https://github.com/hyperpuncher/pi-ui/releases/download/v0.83.2/pi-ui-linux-arm64.tar.zst
-	sha256sums_aarch64 = abc4a01726e5f6cdb96c25030b94e8291cd50fa67615c7a8a821ea3298530dcf
+	source_x86_64 = pi-ui-bin-0.84.0-x86_64.tar.zst::https://github.com/hyperpuncher/pi-ui/releases/download/v0.84.0/pi-ui-linux-x64.tar.zst
+	sha256sums_x86_64 = d7a20e4b37a4bd96970e689de9ad4c0994a68158f98e0c2d7ba95d7f2e10cd5d
+	source_aarch64 = pi-ui-bin-0.84.0-aarch64.tar.zst::https://github.com/hyperpuncher/pi-ui/releases/download/v0.84.0/pi-ui-linux-arm64.tar.zst
+	sha256sums_aarch64 = ad35478bec344b6c3b8fe0f8a2cbb686565ed15d19204770987fa004e74b9d96
 
 pkgname = pi-ui-bin
