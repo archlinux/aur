@@ -15,7 +15,7 @@ _tinyasr_commit=e034289132667fa8e87dd8d474a4dc59d447b2dc
 _tinylid_commit=dc720ee2289ff0cbf5959a888294be1b928ac072
 _tmath_commit=07d318749f99f6fb876d94191fb816595eb32eb3
 _tmarkdown_commit=dd7cf4866be733acc1e22becc257143f4720c198
-pkgrel=1
+pkgrel=2
 pkgdesc='Privacy-focused Telegram Desktop fork'
 arch=('x86_64')
 url="https://mercurygram.org/"
@@ -125,6 +125,11 @@ sha512sums=('0dbcd847620d32bb1449e8513b115191bac7753966a570199f0cb92c8843b4119be
 
 prepare() {
   local _patches="$srcdir/tdesktop-$pkgver-full/Telegram/ThirdParty/patches"
+
+  # Install the widget helper in its own libexec folder, upstream reuses
+  # telegram-desktop's /usr/lib/TelegramDesktop and conflicts with it
+  sed -i 's|/TelegramDesktop"|/MercurygramDesktop"|' \
+    "$srcdir/tdesktop-$pkgver-full/Telegram/cmake/telegram_widget_helper.cmake"
 
   cd "$srcdir/tg_owt"
   git rm src/third_party/{abseil-cpp,libsrtp}
