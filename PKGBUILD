@@ -2,7 +2,7 @@
 pkgname=xibe-bin
 _pkgname=xibe
 # pkgver is rewritten from CMakeLists.txt (project VERSION) by scripts/release.sh.
-pkgver=0.9.80
+pkgver=0.9.81
 pkgrel=1
 pkgdesc="Blazing-fast Claude in your terminal — 8.8 MB static binary, sandboxed by default, one-command SSH airgap. C++26 alternative to claude-code."
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ source_aarch64=("${_pkgname}-${pkgver}-aarch64::${url}/releases/download/v${pkgv
 
 # Placeholders — release.sh runs `updpkgsums` and rewrites these from the
 # published SHA256SUMS before tagging the AUR commit.
-sha256sums_x86_64=('1f8f6514c8e9d842d0afe60bafb61458c9a9d3eb891846849844a8b88f5a01df')
-sha256sums_aarch64=('0aeea4d48970099536ec46f7c99117ca07d5bb7e164dce5579d8e56bd0e1de86')
+sha256sums_x86_64=('e52717ef35db18328fe040c2abb0930b8c55a3f6b882d9cd1f4e6d7ad674e3b6')
+sha256sums_aarch64=('5070f834f2f5e12cdfd1fade1f4c7d94e05fece1e5ee9be0fae86c68ba7ea8ab')
 
 package() {
     install -Dm755 "${srcdir}/${_pkgname}-${pkgver}-${CARCH}" \
