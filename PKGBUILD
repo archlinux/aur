@@ -5,14 +5,14 @@
 
 pkgbase=gridcoinresearch-git
 pkgname=(gridcoinresearch-qt-git gridcoinresearchd-git)
-pkgrel=1
+pkgrel=2
 pkgver=5.5.3.0
 pkgdesc="A cryptocurrency that rewards users for participating on the BOINC network"
-makedepends=('cmake' 'boost' 'qt6-tools' 'qt6-5compat')
+makedepends=('git' 'cmake' 'boost' 'qt6-tools' 'qt6-5compat')
 depends=('db5.3' 'libzip' 'boost-libs' 'miniupnpc' 'qrencode' 'qt6-base' 'qt6-charts' 'qt6-svg')
 optdepends=('boinc: to earn Gridcoin rewards by doing computational research')
 
-arch=('x86_64')
+arch=('x86_64' 'i686' 'armv7h' 'aarch64')
 url="https://gridcoin.us"
 license=('custom:gridcoin')
 

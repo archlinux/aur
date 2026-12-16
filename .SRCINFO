@@ -4,6 +4,9 @@ pkgver = 5.5.3.0
 pkgrel = 1
 url = https://gridcoin.us
 arch = x86_64
+arch = i686
+arch = armv7h
+arch = aarch64
 license = custom:gridcoin
 source = git+https://github.com/gridcoin-community/Gridcoin-Research.git#branch=master
 sha256sums = SKIP
