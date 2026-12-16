@@ -2,7 +2,7 @@
 pkgname=kubectl-find
 # renovate: datasource=github-releases depName=alikhil/kubectl-find
 pkgver=0.19.4
-pkgrel=1
+pkgrel=2
 pkgdesc='plugin for kubectl that gives you a UNIX find-like experience'
 arch=('x86_64' 'aarch64')
 url='https://github.com/alikhil/kubectl-find'
@@ -40,6 +40,7 @@ build() {
 
   cd "${pkgname}-${pkgver}"
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=main.} -linkmode external" \
     -o bin/ \
     ./...
