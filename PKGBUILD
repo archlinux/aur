@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=pixtuoid
-pkgver=0.23.0
+pkgver=0.24.0
 pkgrel=1
 pkgdesc='Terminal pixel-art office for AI coding agents'
 arch=('x86_64' 'aarch64')
@@ -19,7 +19,7 @@ optdepends=('libxkbcommon: floating window'
             'libglvnd: floating window with OpenGL')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('3fa152fb9e2517d4ff9c9fcb90c078d95eab9ffd40fe31d6af69cc17fbe97ab9')
+sha256sums=('8b761c22c4639e53e0df3c439bc8c0d8e42e0bd1b78154df3eede7348bb67d6b')
 
 _home_env() {
   export HOME="${srcdir}/home"

@@ -1,6 +1,6 @@
 pkgbase = pixtuoid
 	pkgdesc = Terminal pixel-art office for AI coding agents
-	pkgver = 0.23.0
+	pkgver = 0.24.0
 	pkgrel = 1
 	url = https://github.com/pixtuoid/pixtuoid
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = pixtuoid
 	optdepends = vulkan-icd-loader: floating window with Vulkan, OpenGL without it
 	optdepends = libglvnd: floating window with OpenGL
 	options = !lto
-	source = pixtuoid-0.23.0.tar.gz::https://github.com/pixtuoid/pixtuoid/archive/refs/tags/v0.23.0.tar.gz
-	sha256sums = 3fa152fb9e2517d4ff9c9fcb90c078d95eab9ffd40fe31d6af69cc17fbe97ab9
+	source = pixtuoid-0.24.0.tar.gz::https://github.com/pixtuoid/pixtuoid/archive/refs/tags/v0.24.0.tar.gz
+	sha256sums = 8b761c22c4639e53e0df3c439bc8c0d8e42e0bd1b78154df3eede7348bb67d6b
 
 pkgname = pixtuoid
