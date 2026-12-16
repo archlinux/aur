@@ -5,7 +5,7 @@
 
 pkgname="python-holidays"
 _pkgname="${pkgname#python-}"
-pkgver=0.110
+pkgver=0.111
 pkgrel=1
 pkgdesc="Generate and work with holidays in Python"
 arch=("any")
@@ -15,7 +15,7 @@ makedepends=("python-build" "python-installer" "python-wheel" "python-setuptools
 depends=("python"
 	 "python-dateutil")
 source=("https://files.pythonhosted.org/packages/source/${_pkgname::1}/$_pkgname/$_pkgname-$pkgver.tar.gz")
-b2sums=('201d733f0bc52436cb25c03dd4b7eb4d5b29a4c2092911d48ec703ed49048651dc7f12f021759dd259ded13a1e5bc01f14ffe5b068158e4e4129a46f7aee8113')
+b2sums=('74f63815d7457e7cead7c34ed42e884c20b7f37776ef78c126739901d1aff0b4c64a132e39b68358bd25a506e13631ecb821e33e53bff94f0d25d4058bddcf04')
 
 build(){
  cd ${srcdir}/${_pkgname}-${pkgver}
