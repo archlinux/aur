@@ -2,7 +2,7 @@
 # Contributor: ThePirate42 <aur at thepirate42 dot org>
 
 pkgname=datamodel-code-generator
-pkgver=0.111.0
+pkgver=0.112.0
 pkgrel=1
 pkgdesc='Generate Python models from JSON Schema, OpenAPI, JSON, and YAML'
 arch=('any')
@@ -31,7 +31,7 @@ optdepends=(
   'python-openapi-spec-validator: optional OpenAPI validation'
   'python-prance: optional OpenAPI validation'
 )
-_commit=ff21b9dbff4ef6021b3c0ba0a05d5f219e741155
+_commit=f519fe62d339e34bee1bc07d65d2d97250a224ec
 source=("source::git+${url}.git#commit=$_commit")
 sha256sums=('SKIP')
 
