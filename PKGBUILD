@@ -1,7 +1,7 @@
 # openchamber-desktop-bin
-# depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) from OpenChamber 2.10.1 amd64 deb, resolved against core+extra 2026-12-15
+# depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) from OpenChamber 2.10.2 amd64 deb, resolved against core+extra 2026-12-16
 pkgname=openchamber-desktop-bin
-pkgver=2.10.1
+pkgver=2.10.2
 pkgrel=1
 pkgdesc="Agentic Development Environment based on OpenCode AI agent"
 arch=('x86_64')
@@ -44,8 +44,13 @@ optdepends=('dunst: org.freedesktop.Notifications daemon for sessions without on
             'gnome-keyring: org.freedesktop.secrets credential storage'
             'gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray host on GNOME'
             'kwallet: org.freedesktop.secrets KDE Secret Service provider'
+            'pipewire: media server for audio playback and voice capture (libpipewire and libpulse clients)'
+            'pipewire-alsa: ALSA client bridge to the PipeWire audio server for voice and audio devices'
+            'pipewire-pulse: PulseAudio-compatible server for the libpulse audio client'
             'plasma-desktop: org.kde.StatusNotifierItem tray host on KDE Plasma'
+            'speech-dispatcher: speech synthesis daemon for read-aloud text-to-speech (libspeechd)'
             'waybar: org.kde.StatusNotifierItem tray host on wlroots compositors'
+            'wireplumber: PipeWire session and policy manager for voice and audio devices'
             'xdg-desktop-portal: org.freedesktop.portal.FileChooser file dialogs, screen cast and settings'
             'xdg-desktop-portal-gtk: FileChooser portal backend on GTK desktops'
             'xdg-desktop-portal-kde: FileChooser and ScreenCast portal backend on KDE Plasma'
@@ -57,7 +62,7 @@ makedepends=('patchelf'
              'zstd')
 source=("OpenChamber-${pkgver}-linux-amd64.deb::https://github.com/openchamber/openchamber/releases/download/v${pkgver}/OpenChamber-${pkgver}-linux-amd64.deb"
         "LICENSE::https://raw.githubusercontent.com/openchamber/openchamber/v${pkgver}/LICENSE")
-sha256sums=('3d95778110e8dd8ffc50dc41786b3aa4d4d005a79d7e9886cee3f91038742ca5'
+sha256sums=('f76f54500a9720af3f54f453e0790bd4db9292264a40ccac755801f8e650afb0'
             '1f6e869a3feff6b4eb07907afc89176562b1f4324389f163d9fd94f09864b44e')
 prepare() {
     local deb="${srcdir}/OpenChamber-${pkgver}-linux-amd64.deb"
