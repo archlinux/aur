@@ -2,7 +2,7 @@
 # Contributor: MFW78 <mfw78@chasingseed.com>
 
 pkgname=swarm-bee
-pkgver=2.8.4
+pkgver=2.8.5
 pkgrel=1
 pkgdesc="Swarm network client implemented in Go"
 arch=(x86_64 i686 armv7h aarch64)
@@ -16,7 +16,7 @@ install="$pkgname.install"
 source=("$pkgname::git+$url#tag=v$pkgver"
         "$pkgname.sysusers"
         "$pkgname.tmpfiles")
-sha256sums=('0532d8a7f6a098b25139739c12fc065e2c175cb1f18eca1f70f822b8a3205c16'
+sha256sums=('6f56b20226a0b562dd8f98a8f7ac5939231aed6ddbefa1c501bf9fcf91a089e9'
             'e38f838c087d7e1986775a64cf1c4293ce3234bb50f0e2366b9b8ce89faf8b2a'
             '4aab758b7e4702771f3fb2d4db11ac094cc9163f4a4cf9ecfd321530f9cfab2e')
 
