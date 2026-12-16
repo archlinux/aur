@@ -39,6 +39,6 @@ pkgbase = scrcpy-gui-private-bin
 	options = !strip
 	options = !debug
 	source = https://github.com/SimonAKing/scrcpy-gui/releases/download/v2.5.0/Scrcpy.GUI-2.5.0-linux-amd64.deb
-	sha256sums = SKIP
+	sha256sums = f56c4273a99ef28907d884a4a5b4c1b61e6152e588e65b741f2b2c3bf7c9124e
 
 pkgname = scrcpy-gui-private-bin

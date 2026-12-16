@@ -46,7 +46,7 @@ options=('!strip' '!debug')
 
 # 不重命名 asset：makepkg 取 URL 末段作文件名，package() 按该名解包。
 source=("https://github.com/SimonAKing/scrcpy-gui/releases/download/v${pkgver}/Scrcpy.GUI-${pkgver}-linux-amd64.deb")
-sha256sums=('SKIP')
+sha256sums=('f56c4273a99ef28907d884a4a5b4c1b61e6152e588e65b741f2b2c3bf7c9124e')
 
 package() {
   cd "$srcdir"
