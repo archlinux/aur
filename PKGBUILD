@@ -2,7 +2,7 @@
 # Contributor: Mysti
 
 pkgname=proton-pass-bin
-pkgver=1.45.0
+pkgver=1.46.0
 pkgrel=1
 pkgdesc="Open-source password manager for effortless protection. Securely store, share and auto-login your accounts with Proton Pass, using end-to-end encryption trusted by millions."
 arch=("x86_64")
@@ -16,7 +16,7 @@ depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'glib2' 'glibc' 'gtk3'
 provides=('proton-pass' 'protonpass')
 conflicts=('proton-pass' 'protonpass')
 source=("https://proton.me/download/PassDesktop/linux/x64/proton-pass_${pkgver}_amd64.deb")
-sha512sums=('50a97afde730759ea0f753be3050b3bcd8aadf366a0846defa7c094d87f467d15f4c663075303757a4cc0b8401620047c5220d23030ebfd3f555a36960d7cb79')
+sha512sums=('64e3dabc4da9e37e39443b1e4d372376062166035a61e74ead639810c7dd4157d8a5b492afbdcf711d8c36095ccb0a2d171f7e26fd9102a171fa3c2d8c080b65')
 
 package() {
 	tar -xvf data.tar.xz -C "$pkgdir/"
