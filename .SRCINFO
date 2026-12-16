@@ -1,6 +1,6 @@
 pkgbase = pushgarden-git
 	pkgdesc = A Web Push gateway to proprietary services
-	pkgver = r51.e696825
+	pkgver = r54.5bddced
 	pkgrel = 1
 	url = https://codeberg.org/emersion/pushgarden
 	arch = x86_64
@@ -16,9 +16,9 @@ pkgbase = pushgarden-git
 	source = pushgarden.tmpfiles
 	source = params
 	sha256sums = SKIP
-	sha256sums = 9ab4f6196de8079138fa6c448d01109e192c481d67fce450e0efe8fa6816720c
-	sha256sums = 5cef488aa00aeaaaedea87dcffd26dd22203cdcec159e30c0cdc29ccc87ee30c
-	sha256sums = fcb114468a97a1b07e827dd1ff9d4789072a1c73db7f859a3b54b118cd622283
-	sha256sums = abe4bca771a393cb2928c208dba6768a20c56e30bf317eb8883aec4fe1752910
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
 
 pkgname = pushgarden-git

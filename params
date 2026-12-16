@@ -2,3 +2,4 @@ GOOGLE_APPLICATION_CREDENTIALS=
 APPLE_CERTIFICATE=
 listen=:8080
 debug=false
+listen_metrics=

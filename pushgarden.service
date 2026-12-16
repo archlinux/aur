@@ -8,7 +8,7 @@ User=pushgarden
 Restart=always
 Environment=debug=false
 EnvironmentFile=/etc/pushgarden/params
-ExecStart=/usr/bin/pushgarden -listen=${listen} -db=/var/lib/pushgarden/db -debug=${debug}
+ExecStart=/usr/bin/pushgarden -listen=${listen} -db=/var/lib/pushgarden/db -debug=${debug} -listen-metrics=${listen_metrics}
 
 [Install]
 WantedBy=multi-user.target
