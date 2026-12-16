@@ -1,10 +1,10 @@
 # Maintainer: M-Maciej <io3v819oa@mozmail.com>
 
 pkgname=hyprland-screenshot
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
-pkgdesc="A Hyprland screenshot tool with zero-freeze compositor-native area selection (hyprselect plugin), wayfreeze fallback, cursor-monitor, window, and all-monitors modes."
-arch=('any')
+pkgdesc="Hyprland screenshot tool with built-in zero-freeze compositor plugin (hyprselect), wayfreeze fallback, cursor-monitor, window, and all-monitors modes."
+arch=('x86_64' 'aarch64')
 url="https://github.com/M-Maciej/hyprland-screenshot"
 license=('MIT')
 depends=(
@@ -19,14 +19,25 @@ depends=(
   'libcanberra'
   'xdg-utils'
 )
+makedepends=(
+  'gcc'
+  'make'
+  'pkgconf'
+)
 optdepends=(
   'noto-fonts-emoji: display emoji icons in notifications'
 )
-source=("${pkgname}.sh" "LICENSE")
-sha256sums=('4d213aa90d59f44f75022c9d8b0662c843976159e4042b252eccf5040f4bafe8'
-            '6baec815498f2fba64e76ad1b87ba1391971257c62ed8e4251b812fd50db0f3b')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('8bb334b7fcca750fdf1cb44023e0104a6afdf0edd4726c564932f7552238db1d')
+
+build() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  make -C plugin all
+}
 
 package() {
-  install -Dm755 "${srcdir}/${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
-  install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  install -Dm755 "${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
+  install -Dm755 "plugin/hyprselect.so" "${pkgdir}/usr/lib/${pkgname}/hyprselect.so"
+  install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
