@@ -22,8 +22,8 @@
 # installation providing them works. The dashboard itself is pure Python and
 # is tested without a GPU; no model weights are bundled.
 pkgname=project-maya-rocm-git
-_commit=d6b923f8857fb5423a81c3277aadef01c6cf640d
-pkgver=1.2.18.r2.gd6b923f
+_commit=f8cbd3e0ba75bd661664dc146ea64ec5ea1017fb
+pkgver=1.2.19.r0.gf8cbd3e
 pkgrel=1
 pkgdesc='Project Maya LLM inference server and dashboard (ROCm/HIP, host-native GPU target)'
 arch=('x86_64')
