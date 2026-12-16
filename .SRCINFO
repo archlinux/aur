@@ -1,6 +1,6 @@
 pkgbase = girlie-music-bin
 	pkgdesc = Independent Apple Music client with live radio, music videos and local playback
-	pkgver = 0.1+git23.4986619
+	pkgver = 0.1+git24.24cebe0
 	pkgrel = 1
 	url = https://github.com/novesce/girlie-music
 	arch = x86_64
@@ -39,13 +39,13 @@ pkgbase = girlie-music-bin
 	optdepends = libpulse: control spatial effects with pactl
 	optdepends = libsecret: remember Apple Music API tokens in the desktop keyring
 	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean text
-	provides = girlie-music=0.1+git23.4986619
+	provides = girlie-music=0.1+git24.24cebe0
 	conflicts = girlie-music
-	noextract = girlie-music_0.1+git23.4986619_amd64.deb
+	noextract = girlie-music_0.1+git24.24cebe0_amd64.deb
 	options = !strip
 	options = !debug
 	options = docs
-	source = https://github.com/novesce/avernella-packaging/releases/download/girlie-music-498661961d24b81afa3b3a467bcc21e41c1a6a8f/girlie-music_0.1+git23.4986619_amd64.deb
-	sha256sums = 27930b20b91c30933316c7fec8cb5416505d1300f4277acd00fbaafb22054757
+	source = https://github.com/novesce/avernella-packaging/releases/download/girlie-music-24cebe0c7dcd4e992bca28e6d4830a3c7066ecf8/girlie-music_0.1+git24.24cebe0_amd64.deb
+	sha256sums = 98bbe9aac1d3931d581da0d6b8a310017ccd7f7e421bce97de9fa69e6369f3fb
 
 pkgname = girlie-music-bin
