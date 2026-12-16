@@ -31,9 +31,9 @@ _URLS = {
         'usage-deblur.qza',
         'ad6e8e9d129e0f5d41379679ac39e0f094cdecf6cfd7b53eaeb01ce3f3bc6066',
         'binary/octet-stream'),
-    'https://docs.qiime2.org/jupyterbooks/cancer-microbiome-intervention-tutorial/data/030-tutorial-downstream/020-taxonomy/taxonomy.qza': (
+    'https://qiime2-data.s3.us-west-2.amazonaws.com/usage-examples/other/taxonomy.qza': (
         'usage-cancer-taxonomy.qza',
-        '14bb7fa2e85968098db77292d7cf5275ca3ce72b13ff77243147ed99969ea130',
+        'a60252aff63a4fdb878e13ac79aafa5bb50bd68651a5cb9f969907fe0132cc71',
         'application/octet-stream'),
 }
 

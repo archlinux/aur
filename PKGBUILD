@@ -1,7 +1,7 @@
 # Maintainer: Smoolak <smoolak@gmail.com>
 
 pkgname=q2-feature-table
-pkgver=2026.10.0
+pkgver=2026.10.1
 pkgrel=1
 pkgdesc='QIIME 2 manipulation and visualization of sample by feature tables'
 arch=(any)
@@ -14,7 +14,7 @@ optdepends=('python-selenium: Run the installed browser tests'
             'chromium: Run the installed Chromium visualization tests'
             'firefox: Run the installed Firefox visualization tests'
             'geckodriver: Drive Firefox in the installed visualization tests')
-_commit=92201e4db69880e2741a233509e24161dfacfa8b
+_commit=6d8c28e6a2d72f8f93b0c4daf50eb33512981caf
 _vega_commit=e43613a3266dab4c0954133ab7f9941a345f7d51
 _embed_commit=d58e37cc521868168688cb08a7be59bc1d992468
 _jquery_commit=ef18fe9af5db5088657d42fde07bb23b19d0c494
@@ -37,8 +37,8 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/$_commit.tar.gz"
         "usage-rep-seqs.qza::https://data.qiime2.org/usage-examples/metadata/rep-seqs.qza"
         "usage-dada2.qza::https://data.qiime2.org/usage-examples/moving-pictures/rep-seqs-dada2.qza"
         "usage-deblur.qza::https://data.qiime2.org/usage-examples/moving-pictures/rep-seqs-deblur.qza"
-        "usage-cancer-taxonomy.qza::https://docs.qiime2.org/jupyterbooks/cancer-microbiome-intervention-tutorial/data/030-tutorial-downstream/020-taxonomy/taxonomy.qza")
-sha256sums=('817fbb07a13d7fc0b33a6fe293e73e12b9b7953da322f13eed13c0626d6db38f'
+        "usage-cancer-taxonomy.qza::https://qiime2-data.s3.us-west-2.amazonaws.com/usage-examples/other/taxonomy.qza")
+sha256sums=('1cb4baa7b1679143ad714428a438d3d787da9765e9fab9b60a94fec0f416bbfc'
             'b26cccb03a9c7609da3aed99229df9c299d436910a22caf4ac1699f819b3124b'
             'a31fb8a338d0d119ab5d9bea89f22771cc7f9f547f39a2669bf58e61c7abd6e2'
             'cbbe3247a2cde36397a6de5330acfada93d4f0711d65fc11c164c1e10f968bb1'
@@ -54,13 +54,13 @@ sha256sums=('817fbb07a13d7fc0b33a6fe293e73e12b9b7953da322f13eed13c0626d6db38f'
             '9627c74d66f28b6ac90437a9b542f9f285c1d9e98d1bb301e66b965c8be6f02d'
             '1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc'
             '308028e93fcf84972523cdf6e616f73168546b4953895f516d01287f16fe7bee'
-            '80a32a5208c0899ac4f3b8cb16b72bfc068b3928c3520994a559e14666818bc9'
+            '6e7c4e34d689e4c4b125dea32e72349e69babe1d24033d0c782497f05db27421'
             '9dbfbedd90776d77c431faa914d81b0d6299fff10c364216dbcd5c6df5382cc9'
             '0efe295afb8bb4b1d3ec836346ad09aebf51cbd6db51e2d7a3515625b966abbf'
             '0de504061ecb85462fbfe4a09636050820292379cf860d9834980d04dae22dd9'
             'b081ce79cdf92328812d5819db3089b5199b771cc643801893526b4bd36d3bba'
             'ad6e8e9d129e0f5d41379679ac39e0f094cdecf6cfd7b53eaeb01ce3f3bc6066'
-            '14bb7fa2e85968098db77292d7cf5275ca3ce72b13ff77243147ed99969ea130')
+            'a60252aff63a4fdb878e13ac79aafa5bb50bd68651a5cb9f969907fe0132cc71')
 noextract=('usage-filtering-table.qza' 'usage-rep-seqs.qza' 'usage-dada2.qza' 'usage-deblur.qza' 'usage-cancer-taxonomy.qza')
 
 prepare() {
