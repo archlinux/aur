@@ -3,7 +3,7 @@
 
 _name=extract
 pkgname=nextcloud-app-extract
-pkgver=1.3.6
+pkgver=3.1.8
 pkgrel=1
 pkgdesc="Bring extraction to your nextcloud web interface"
 arch=('any')
@@ -11,8 +11,8 @@ url="https://github.com/PaulLereverend/NextcloudExtract"
 license=('AGPL3')
 makedepends=('nextcloud' 'yq')
 options=('!strip')
-source=("${_name}-${pkgver}.tar.gz::${url}/releases/download/${pkgver}/${_name}.tar.gz")
-sha512sums=('59b772d3890ec2301ebd40c8f8478d45919656d46a88334eca06f0c78261d0925f99589b2c2a48cdd461d5bdf8c1c6ad3df6c0b1da00dbb349493da86d10e1c5')
+source=("${_name}-v${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_name}-v${pkgver}.tar.gz")
+sha512sums=('8e5bcb5d03a967f1c3319f23d9e18e75ccaefc0f73d76c7063dee1dae7353922dea6843a84a8e28fc2ce12bb0c2980384e9ccf6f9f59856b693e9845dd293edc')
 
 
 # BEGIN boilerplate nextcloud app version clamping, see also other packages in group
