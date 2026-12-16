@@ -1,7 +1,7 @@
 # Maintainer: Agil Mammadov <mammadovagil@proton.me>
 
 pkgname=tidra-bin
-pkgver=1.1.4
+pkgver=1.1.5
 pkgrel=1
 pkgdesc="Keep every project you maintain up to date from one desktop app (prebuilt)"
 arch=('x86_64')
@@ -38,7 +38,7 @@ provides=("tidra=$pkgver")
 conflicts=('tidra')
 options=('!strip' '!debug')
 source=("$pkgname-$pkgver-amd64.deb::$url/releases/download/v$pkgver/Tidra_${pkgver}_amd64.deb")
-sha256sums=('dafe57a6a76ec7545de9e26951fa8623692f63569d5128f329415e5fbc7b8dff')
+sha256sums=('807fe025d184318235a2af8d4f3d4836b96abe0db108b551c6f4a1b3c63de27a')
 
 prepare() {
     bsdtar -xf data.tar.gz
