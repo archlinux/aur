@@ -1,6 +1,6 @@
 pkgbase = xfce4-panel-devel
 	pkgdesc = Panel for the Xfce desktop environment (development release)
-	pkgver = 4.21.3
+	pkgver = 4.21.4
 	pkgrel = 1
 	url = https://docs.xfce.org/xfce/xfce4-panel/start
 	arch = i686
@@ -22,13 +22,13 @@ pkgbase = xfce4-panel-devel
 	depends = hicolor-icon-theme
 	depends = desktop-file-utils
 	depends = libdbusmenu-gtk3
-	depends = libxfce4windowing
+	depends = libxfce4windowing>=4.21.0
 	depends = gtk-layer-shell
-	provides = xfce4-panel=4.21.3
+	provides = xfce4-panel=4.21.4
 	conflicts = xfce4-panel
 	conflicts = xfce4-statusnotifier-plugin
 	replaces = xfce4-statusnotifier-plugin
-	source = https://archive.xfce.org/src/xfce/xfce4-panel/4.21/xfce4-panel-4.21.3.tar.xz
-	sha256sums = daa277162735e024552586dac0df24bf9e0ed3fdcaa3bc4210b97c0679013db3
+	source = https://archive.xfce.org/src/xfce/xfce4-panel/4.21/xfce4-panel-4.21.4.tar.xz
+	sha256sums = 228f82d7f806f9b62740b46eb18e5eef65d84b6842919e3640d0e4ceaf86687b
 
 pkgname = xfce4-panel-devel
