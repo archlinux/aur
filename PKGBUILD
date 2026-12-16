@@ -5,13 +5,13 @@ _pkgname=dux-files
 _binname=dfiles
 _appid=dev.duxlabs.files
 _portalservice=org.freedesktop.impl.portal.desktop.dfiles.service
-pkgver=2.1.0.r0.gbb784ed
-pkgrel=3
+pkgver=2.1.0.r131.gbfccf1c
+pkgrel=1
 pkgdesc='File manager for Wayland from Dux Labs (git)'
 arch=('x86_64' 'aarch64')
 url="https://github.com/duxlabs-dev/$_pkgname"
 license=('MIT')
-depends=('libdux-qt-base.so' 'qt6-declarative')
+depends=('libdux-qt-runtime.so' 'qt6-declarative')
 optdepends=('bubblewrap: run external thumbnailers in a sandbox'
             'ffmpegthumbnailer: video thumbnails'
             'poppler: pdf thumbnails'

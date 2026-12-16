@@ -1,14 +1,14 @@
 pkgbase = dux-files-git
 	pkgdesc = File manager for Wayland from Dux Labs (git)
-	pkgver = 2.1.0.r0.gbb784ed
-	pkgrel = 3
+	pkgver = 2.1.0.r131.gbfccf1c
+	pkgrel = 1
 	url = https://github.com/duxlabs-dev/dux-files
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = git
 	makedepends = go>=2:1.27
-	depends = libdux-qt-base.so
+	depends = libdux-qt-runtime.so
 	depends = qt6-declarative
 	optdepends = bubblewrap: run external thumbnailers in a sandbox
 	optdepends = ffmpegthumbnailer: video thumbnails
@@ -18,8 +18,8 @@ pkgbase = dux-files-git
 	optdepends = udisks2: the devices sidebar
 	optdepends = polkit: retry denied operations as administrator
 	optdepends = xdg-desktop-portal: use dfiles as the file chooser
-	provides = dfiles=2.1.0.r0.gbb784ed
-	provides = dux-files=2.1.0.r0.gbb784ed
+	provides = dfiles=2.1.0.r131.gbfccf1c
+	provides = dux-files=2.1.0.r131.gbfccf1c
 	conflicts = dfiles
 	conflicts = dux-files
 	conflicts = dux-files-bin
