@@ -1,0 +1,5 @@
+--- a/frontends/webview/main.lisp
++++ b/frontends/webview/main.lisp
+@@ -11,0 +12,2 @@
++(push (cons #'webview::load-libwebview 0) lem:*after-init-hook*)
++

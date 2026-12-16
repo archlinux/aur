@@ -1,0 +1,18 @@
+--- a/webview.lisp
++++ b/webview.lisp
+@@ -27,8 +27,2 @@
+-(define-foreign-library (libwebview
+-                         :search-path (asdf:system-relative-pathname
+-                                       :webview
+-                                       (format nil
+-                                               "~(lib/~A/~A/~)"
+-                                               (uiop:operating-system)
+-                                               (or (uiop:architecture)
+-                                                   #+arm64 "arm64"))))
++(define-foreign-library (libwebview
++                         :search-path #p"/usr/lib/lem/")
+@@ -40 +34,3 @@
+-(use-foreign-library libwebview)
++(defun load-libwebview ()
++  (ignore-errors
++    (cffi:use-foreign-library libwebview)))

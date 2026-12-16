@@ -1,7 +1,7 @@
 pkgbase = lem-webview-nightly
 	pkgdesc = Common Lisp editor/IDE with WebKit GUI frontend (nightly build)
 	pkgver = nightly.latest.r0.g96b8faa57
-	pkgrel = 9
+	pkgrel = 12
 	url = https://github.com/lem-project/lem
 	arch = x86_64
 	license = MIT
@@ -24,7 +24,11 @@ pkgbase = lem-webview-nightly
 	options = !strip
 	source = lem-webview-nightly::git+https://github.com/lem-project/lem.git#tag=nightly-latest
 	source = terminal-runtime-path.patch
+	source = webview-init-hook.patch
+	source = webview-runtime-path.patch
 	sha256sums = SKIP
-	sha256sums = fe8c16975378d2b8bc91ff48795cbe172f24f7ac5b1b83f944b6ed3feb0cece0
+	sha256sums = 2683ee180da9f5f4a569b25a8a5161bc526f14d2f5d98dbf854efc93a379f972
+	sha256sums = 0b7a21ac8e5587778f7b94f5e8bf1e518e9085cd6b70a29f0cc6c0e12fe4d139
+	sha256sums = 0ca274cf8bb39d40a2a5c28442bd2365ba185aa4129975da4fb19cc2226d3048
 
 pkgname = lem-webview-nightly
