@@ -1,25 +1,42 @@
-# Maintainer: sineptic <sineptic0@gmail.com>
-pkgname=sse-bin
-pkgver=15.0.8_1
-pkgrel=1
-pkgdesc="Paranoia Secret Space Encryptor File and Text desktop utilities from Paranoiaworks"
-arch=('x86_64')
-url="https://paranoiaworks.mobi"
-license=('custom')
-source=(
-    "$url/download/files/pfte_${pkgver//_/-}_amd64.deb"
-    "license.txt"
-)
-sha256sums=(
-    '31b3fae30d3e26804f5ed77bbd66920e824042a239c94720023dded78c571e3c'
-    'f23431d1e94d187fe3e0254b8a530a875d8615bbe451e9d3f564627835e7d527'
-)
+# Maintainer: Diego Miguel Lozano <hello@diegomiguel.me>
 
-options=('!strip')
+pkgname=mapache-bin
+_pkgname=mapache
+pkgver=2026.12.16a
+pkgrel=1
+pkgdesc="A desktop OpenStreetMap editor (prebuilt binary, includes mapache-cli)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/oxcar/mapache"
+license=('GPL-3.0-or-later')
+depends=('glibc')
+provides=("$_pkgname")
+conflicts=("$_pkgname")
+options=('!strip' '!debug')
+
+_src="$url/releases/download/v$pkgver"
+source=("mapache_logo_round.png")
+source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$_src/mapache-linux-x86_64.tar.gz")
+source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::$_src/mapache-linux-arm64.tar.gz")
+sha256sums=('c229b50fe9fa552f13de1bf0bacf64826e123d29d0974de2e1b0453347920974')
+sha256sums_x86_64=('51fb82c8590c5d7e299716822d00b55410eefd76067d4a6ababc7ca3a215e2d4')
+sha256sums_aarch64=('a491859bd54b11145236e46200610efcb6a853afee17de6d489c41f4c551a74d')
 
 package() {
-    bsdtar -xf "${srcdir}/data.tar.zst" -C "${pkgdir}"
-    echo "Installing license and desktop file..."
-    install -Dm644 license.txt "${pkgdir}/usr/share/licenses/${pkgname}/license.txt"
-    install -Dm644 "${pkgdir}/opt/pfte/lib/pfte-Paranoia_File_and_Text_Encryption.desktop" "${pkgdir}/usr/share/applications/pfte-Paranoia_File_and_Text_Encryption.desktop"
+  install -Dm755 "$srcdir/mapache"     "$pkgdir/usr/bin/mapache"
+  install -Dm755 "$srcdir/mapache-cli" "$pkgdir/usr/bin/mapache-cli"
+  install -Dm644 "$srcdir/THIRD-PARTY-LICENSES.txt" \
+    "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY-LICENSES.txt"
+  install -Dm644 "$srcdir/mapache_logo_round.png" \
+    "$pkgdir/usr/share/pixmaps/$_pkgname.png"
+
+  install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/$_pkgname.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Mapache
+Comment=A desktop OpenStreetMap editor
+Exec=mapache %F
+Icon=$_pkgname
+Terminal=false
+Categories=Education;Geography;Science;
+EOF
 }
