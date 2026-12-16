@@ -1,7 +1,7 @@
 # Maintainer: raininja <daniel.mclellan@gmail.com
 
 pkgname=modoboa
-pkgver=2.13.1
+pkgver=2.14.1
 pkgrel=1
 pkgdesc="Mail hosting made simple"
 arch=(any)
@@ -21,7 +21,7 @@ optdepends=('python-virtualenv' 'mysql' 'postgresql' 'sqlite' 'python-mysql-conn
 provides=('modoboa')
 conflicts=('modoboa-git')
 source=("https://files.pythonhosted.org/packages/source/${pkgname::1}/${pkgname}/${pkgname}-${pkgver}.tar.gz")
-sha512sums=('357c3d4e92d37eeea68a7dda72f4448cbe9eaed05812ac765f255fa86ded32832fa74fda6c8c5f06b3f331cb4ceb47d73ff8a7302f94240ac6d94dc520a9fc39')
+sha512sums=('ba0e029b4a434b8586dd23a8e3fc0faa11aa56cffbcbf9d7eb7df4140c429ee76f21e9d24928c8e51f3a69318922a334ed9a15060ee4e4f97673f36366fef537')
 
 package() {
   cd "$srcdir/$pkgname-$pkgver"
