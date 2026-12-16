@@ -5,7 +5,7 @@ _pkgname=rust
 pkgname=mingw-w64-rust-bin
 _prefix=opt/rust
 pkgver=1.100.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Systems programming language focused on safety, speed and concurrency (mingw-w64)"
 arch=('x86_64')
 url="https://www.rust-lang.org"
@@ -36,8 +36,6 @@ b2sums=('8accc9a36e2196e427902addbab42eeb1ae225c886aa7f11c3a8ffd4eb7bf13fd21a5c5
         'f4b7b6b69bb2aaa00fc276e9bd85b282f616214a269a06678861a4368eeeb887eaba0dcc4961cbe362242fc64974954f011a462eb8ac012586b37b646f476262'
         'SKIP')
 validpgpkeys=('108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE') # Rust Language (Tag and Release Signing Key) <rust-key@rust-lang.org>
-
-backup=("opt/${_pkgname}/cargo/config")
 
 prepare() {
   cd ${srcdir}
@@ -97,7 +95,7 @@ package() {
   x86_64-w64-mingw32-strip --strip-unneeded "${pkgdir}/${_prefix}/lib/rustlib/x86_64-pc-windows-gnu/lib/"*.dll
 
   # config
-  install -dm777 "${pkgdir}/${_prefix}/cargo"
+  install -dm755 "${pkgdir}/${_prefix}/cargo"
   cat << EOF >> "${pkgdir}/${_prefix}/cargo/config"
 [target.i686-pc-windows-gnu]
 linker = "/usr/bin/i686-w64-mingw32-gcc"
@@ -127,6 +125,7 @@ rustflags = [
             ]
 
 EOF
+  chmod 644 "${pkgdir}/${_prefix}/cargo/config"
 }
 
 # vim:set ts=2 sw=2 et:
