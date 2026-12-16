@@ -2,7 +2,7 @@
 
 _pkgname=xfdesktop
 pkgname=${_pkgname}-devel
-pkgver=4.21.1
+pkgver=4.21.2
 pkgrel=1
 pkgdesc="A desktop manager for Xfce (development release)"
 arch=('i686' 'x86_64' 'aarch64' 'armv7h')
@@ -17,7 +17,7 @@ conflicts=('xfce4-menueditor' "${_pkgname}")
 provides=("${_pkgname}=${pkgver}")
 replaces=('xfce4-menueditor')
 source=("https://archive.xfce.org/src/xfce/${_pkgname}/${pkgver%.*}/${_pkgname}-${pkgver}.tar.xz")
-sha256sums=('a1b798d045c8b188af49503e2b015632b460cd179e1893cb3d2eec93eb59a33f')
+sha256sums=('8f0c0db8bcd54f4dc97a22750751c16bcde29cea86a5d5d4704ab9f3d4ca909c')
 
 build() {
   local meson_options=(
