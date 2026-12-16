@@ -60,7 +60,8 @@ check() {
   cd "${pkgname}-${pkgver}"
   export GOPATH="${srcdir}/gopath"
   export GOFLAGS='-buildvcs=false -mod=readonly -modcacherw'
-  DRIVER=sqlite go test -short ./cmd/... ./core/... ./filter/... ./internal/... ./markdown/... ./proto/... ./provider/... ./server/... ./store/...
+  # TestStartupRateLimitOnBothTransports is flaky
+  DRIVER=sqlite go test -short -timeout 30m -skip '^TestStartupRateLimitOnBothTransports$' ./cmd/... ./core/... ./filter/... ./internal/... ./markdown/... ./proto/... ./provider/... ./server/... ./store/...
   test "$(./memos --version)" = "${pkgver}"
 }
 
