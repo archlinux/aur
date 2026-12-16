@@ -75,6 +75,10 @@ package() {
 
   install -Dm644 packaging/io.narl.proton-drive-linux.desktop \
     "$pkgdir/usr/share/applications/io.narl.proton-drive-linux.desktop"
+  install -Dm644 packaging/io.narl.proton-drive-linux-docs.desktop \
+    "$pkgdir/usr/share/applications/io.narl.proton-drive-linux-docs.desktop"
+  install -Dm644 packaging/io.narl.proton-drive-linux.mime.xml \
+    "$pkgdir/usr/share/mime/packages/io.narl.proton-drive-linux.xml"
   install -Dm644 packaging/io.narl.proton-drive-linux-tray.desktop \
     "$pkgdir/etc/xdg/autostart/io.narl.proton-drive-linux-tray.desktop"
   install -Dm644 packaging/io.narl.proton-drive-linux.svg \
