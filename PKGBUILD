@@ -84,6 +84,32 @@ build() {
 
     npm run ts:build
 
+    # jixel 0.5.16 (Rust 2024) calls FMA intrinsics inside
+    # #[target_feature(enable = "avx2"/"sse4.1")] without an unsafe block.
+    # With x86-64-v3 builds (fma enabled) rustc rejects them with E0133.
+    # Fetch dependencies and wrap those two calls before native builds.
+    cargo fetch --locked
+    local _jixel_src _patched=0
+    for _jixel_src in "${CARGO_HOME:-$HOME/.cargo}"/registry/src/*/jixel-0.5.16; do
+        [[ -d "$_jixel_src" ]] || continue
+        sed -i \
+            's/^        _mm256_fmadd_ps(a, b, c)$/        unsafe { _mm256_fmadd_ps(a, b, c) }/' \
+            "$_jixel_src/src/avx/dc_ops.rs"
+        sed -i \
+            's/^        _mm_fmadd_ps(a, b, c)$/        unsafe { _mm_fmadd_ps(a, b, c) }/' \
+            "$_jixel_src/src/sse/dc_ops.rs"
+        if grep -q 'unsafe { _mm256_fmadd_ps(a, b, c) }' \
+                "$_jixel_src/src/avx/dc_ops.rs" &&
+            grep -q 'unsafe { _mm_fmadd_ps(a, b, c) }' \
+                "$_jixel_src/src/sse/dc_ops.rs"; then
+            _patched=1
+        fi
+    done
+    (( _patched )) || {
+        echo 'ERROR: jixel-0.5.16 source not found for FMA unsafe patch' >&2
+        return 1
+    }
+
     node build/scripts/download.js
     node build/scripts/prepare-zadark.js
     node build/scripts/prepare-app.js
