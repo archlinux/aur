@@ -1,6 +1,6 @@
 pkgbase = tailremote-bin
 	pkgdesc = Pure-C11 remote desktop host for Hyprland, Omarchy & Wayland over Tailscale
-	pkgver = 2.1.0
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://github.com/LewisOrton/tailremote
 	install = tailremote-bin.install
@@ -17,10 +17,10 @@ pkgbase = tailremote-bin
 	optdepends = ufw: automatic tailscale0 firewall rule on install
 	provides = tailremote
 	conflicts = tailremote
-	noextract = tailremote-2.1.0-1-x86_64.pkg.tar.zst
+	noextract = tailremote-2.2.0-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source_x86_64 = tailremote-2.1.0-1-x86_64.pkg.tar.zst::https://github.com/LewisOrton/tailremote/releases/download/v2.1.0/tailremote-2.1.0-1-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = 5638e05b1cef4b1dcf1a559adffec2f4997b524a054b75398858a6208a930ba9
+	source_x86_64 = tailremote-2.2.0-1-x86_64.pkg.tar.zst::https://github.com/LewisOrton/tailremote/releases/download/v2.2.0/tailremote-2.2.0-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = fc80e7be0523727a157eab1d1b6b9eaa6a6a72b0306ef486bf6150908deca766
 
 pkgname = tailremote-bin
