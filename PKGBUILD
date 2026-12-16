@@ -19,8 +19,8 @@ pkgname=()
 makedepends=(cargo clang cmake)
 _want cpu && pkgname+=(whisrs)
 _want cuda && pkgname+=(whisrs-cuda) && makedepends+=(cuda)
-_want vulkan && pkgname+=(whisrs-vulkan) && makedepends+=(vulkan-headers vulkan-icd-loader shaderc)
-pkgver=0.2.4
+_want vulkan && pkgname+=(whisrs-vulkan) && makedepends+=(vulkan-headers vulkan-icd-loader shaderc spirv-headers)
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Linux-first voice-to-text dictation tool, written in Rust'
 arch=(x86_64)
@@ -30,7 +30,7 @@ depends=(gcc-libs alsa-lib libxkbcommon)
 options=('!lto')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
 )
-sha256sums=('6dcc02911933d23d102adbfff9d65dd3f3753e1a2a1f01d6a4a8851f81d08a75')
+sha256sums=('bce18067610e09babbc04ce46522d364795f2bcc2510c833758cc63f8250e694')
 
 prepare() {
   cd $pkgbase-$pkgver
@@ -56,6 +56,16 @@ _cuda_env() {
   # host code needs its hardening here. This replaces whisper-rs-sys's own
   # value, so -fPIC must stay. No commas inside a flag: -Xcompiler splits on them.
   export CMAKE_CUDA_FLAGS="-Xcompiler=-fPIC,-fstack-protector-strong,-fstack-clash-protection,-fcf-protection,-U_FORTIFY_SOURCE,-D_FORTIFY_SOURCE=3"
+
+  # transcribe-cpp-sys ignores CMAKE_* env vars; it takes TRANSCRIBE_CMAKE_ARGS.
+  TRANSCRIBE_CMAKE_ARGS="-DCMAKE_CUDA_FLAGS=$CMAKE_CUDA_FLAGS"
+  if [[ -n ${_cuda_arch} ]]; then
+    TRANSCRIBE_CMAKE_ARGS+=" -DCMAKE_CUDA_ARCHITECTURES=${_cuda_arch}"
+  fi
+  export TRANSCRIBE_CMAKE_ARGS
+  # Its static link manifest omits the CUDA libs ggml-cuda needs, so
+  # whisrs-engine fails to link without these.
+  export RUSTFLAGS="$RUSTFLAGS -Clink-arg=-L/opt/cuda/lib64 -Clink-arg=-L/opt/cuda/lib64/stubs -Clink-arg=-lcudart -Clink-arg=-lcublas -Clink-arg=-lcublasLt -Clink-arg=-lcuda"
 }
 
 build() {
@@ -80,11 +90,12 @@ _package() {
 
   install -Dm755 target-$1/release/whisrs "$pkgdir/usr/bin/whisrs"
   install -Dm755 target-$1/release/whisrsd "$pkgdir/usr/bin/whisrsd"
+  install -Dm755 target-$1/release/whisrs-engine "$pkgdir/usr/bin/whisrs-engine"
 
   install -Dm644 contrib/whisrs.1 "$pkgdir/usr/share/man/man1/whisrs.1"
   install -Dm644 contrib/whisrsd.1 "$pkgdir/usr/share/man/man1/whisrsd.1"
 
-  install -Dm644 contrib/99-whisrs.rules "$pkgdir/usr/lib/udev/rules.d/99-whisrs.rules"
+  install -Dm644 contrib/70-whisrs.rules "$pkgdir/usr/lib/udev/rules.d/70-whisrs.rules"
   install -Dm644 contrib/whisrs.service "$pkgdir/usr/lib/systemd/user/whisrs.service"
 
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
