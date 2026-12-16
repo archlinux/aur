@@ -6,7 +6,7 @@
 _pkgname='languagetool'
 pkgname="${_pkgname}-snapshot"
 _revision='6.9'
-_date='20261215'
+_date='20261216'
 pkgver="${_revision}.${_date}"
 pkgrel=1
 pkgdesc='Grammar and style checker (daily snapshot)'
@@ -29,7 +29,7 @@ source=(
 )
 noextract=("LanguageTool-${_date}-snapshot.zip")
 b2sums=(
-	'0821d85ae3a365e15076e64a2d93ca2512f05a3d51456660ecf04338b7e66edf38f4371293db0d7ea1d65b4ad0d0abd006f098433f2d6819e4e5d5c1e75587b3'
+	'614a9662384ddac300c63e5d4edf755c6ea89a0429fd06208598197dd19e27564b162f65214ea2a8ec4eb61a63c4d80c33a33f8d1ebb870b0938b08c476b4ceb'
 	'3f8367e3e6e2c95741824804f061d1ce5a8267567576db4005c7e2538ccd793c79e5ea70b4e74cfb34f1fca7a175eb5de264542431ac4cc91f5f5a33bc9d4aa3'
 	'78d16d615b5af43eb50f49e91dfc4089432a6af6f9892c1e623ca596e27aa12a2375c705351750f89f99477e6478d5fa39e92b33c9e8dac1c86ab37a616a98da'
 )
