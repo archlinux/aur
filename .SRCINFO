@@ -1,6 +1,6 @@
 pkgbase = python-parsl
 	pkgdesc = Parallel Python workflows with data dependency tracking
-	pkgver = 2026.11.30
+	pkgver = 2026.12.14
 	pkgrel = 1
 	url = https://github.com/Parsl/parsl
 	arch = any
@@ -17,7 +17,8 @@ pkgbase = python-parsl
 	depends = python
 	depends = python-pyzmq
 	depends = python-typeguard
-	depends = python-typing_extensions
+	depends = python-typing_extensions>=4.13
+	depends = python-msgspec>=0.19
 	depends = python-dill
 	depends = python-tblib
 	depends = python-requests
@@ -37,9 +38,9 @@ pkgbase = python-parsl
 	optdepends = python-pandas: workflow visualization
 	optdepends = python-plotly: workflow visualization
 	optdepends = python-daemon: visualization server
-	source = python-parsl-2026.11.30.tar.gz::https://github.com/Parsl/parsl/archive/68372cb41e010c741e3d26afc0d38123358ba1c7.tar.gz
+	source = python-parsl-2026.12.14.tar.gz::https://github.com/Parsl/parsl/archive/d38a83a9d73bc9186f94f49baf4dd9721143117a.tar.gz
 	source = pytest9-path-hook.patch
-	sha256sums = 122ebaaf73bfb0bb82063079843a30eea98956a80f543b8d5fa13b2c771b47db
+	sha256sums = 3871accc21aba814b3274a9ca53b896c3f62ca5492e719d7dbba24ddfce949e2
 	sha256sums = a51ee1f7da5aab4b907e0536efc3c6285e0b50930a6dca4f7e18b98836fbce43
 
 pkgname = python-parsl

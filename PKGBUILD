@@ -1,19 +1,19 @@
 # Maintainer: Smoolak <smoolak@gmail.com>
 
 pkgname=python-parsl
-pkgver=2026.11.30
+pkgver=2026.12.14
 pkgrel=1
 pkgdesc='Parallel Python workflows with data dependency tracking'
 arch=(any)
 url=https://github.com/Parsl/parsl
 license=(Apache-2.0)
-depends=('python' 'python-pyzmq' 'python-typeguard' 'python-typing_extensions' 'python-dill' 'python-tblib' 'python-requests' 'python-sortedcontainers' 'python-psutil' 'python-setproctitle' 'python-filelock')
+depends=('python' 'python-pyzmq' 'python-typeguard' 'python-typing_extensions>=4.13' 'python-msgspec>=0.19' 'python-dill' 'python-tblib' 'python-requests' 'python-sortedcontainers' 'python-psutil' 'python-setproctitle' 'python-filelock')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 checkdepends=('python-pytest' 'python-pytest-cov' 'python-sqlalchemy' 'python-numpy' 'python-pandas')
-_commit=68372cb41e010c741e3d26afc0d38123358ba1c7
+_commit=d38a83a9d73bc9186f94f49baf4dd9721143117a
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$_commit.tar.gz"
         pytest9-path-hook.patch)
-sha256sums=('122ebaaf73bfb0bb82063079843a30eea98956a80f543b8d5fa13b2c771b47db'
+sha256sums=('3871accc21aba814b3274a9ca53b896c3f62ca5492e719d7dbba24ddfce949e2'
             'a51ee1f7da5aab4b907e0536efc3c6285e0b50930a6dca4f7e18b98836fbce43')
 optdepends=('python-sqlalchemy: workflow monitoring' 'python-boto3: AWS execution' 'python-kubernetes: Kubernetes execution' 'python-google-api-python-client: Google Cloud execution' 'python-globus-sdk: Globus data transfers' 'python-networkx: workflow visualization' 'python-pydot: workflow visualization' 'python-flask: workflow visualization' 'python-flask-sqlalchemy: workflow visualization' 'python-pandas: workflow visualization' 'python-plotly: workflow visualization' 'python-daemon: visualization server')
 prepare() {
