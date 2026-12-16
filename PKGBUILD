@@ -2,7 +2,7 @@
 
 pkgname=python-sphinx-toolbox
 _name=${pkgname#python-}
-pkgver=4.4.0
+pkgver=4.5.0
 pkgrel=1
 pkgdesc='Box of handy tools for Sphinx 🧰 📔'
 arch=('any')
@@ -43,7 +43,7 @@ makedepends=(
 )
 optdepends=()
 source=("${_name}::git+${url}.git#tag=v$pkgver")
-sha512sums=('818bbf28bc2594031bb916bdce821d01702cef682f453c4523925e87223c729279887c6c7a14a43f4b2032da37a766a20ef20be3f83884fdc2fb0f3e7f1f9d9e')
+sha512sums=('abdc741d3a181dc73f8027541d3950d0b61cff90f41c61354058964cd97bc07ac43596e8361cfa56f8528115044d12213a5374d66e01418493c8798c3f7a8554')
 
 prepare() {
     git -C "${srcdir}/${_name}" clean -dfx
