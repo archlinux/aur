@@ -2,29 +2,31 @@
 
 pkgname=python-blacksheep
 _name=${pkgname#python-}
-pkgver=2.6.3
+pkgver=2.6.4
 pkgrel=1
 epoch=
 pkgdesc="Fast web framework for Python asyncio"
 arch=($CARCH)
-# url="https://pypi.org/project/${_name}"
 url="https://github.com/Neoteroi/BlackSheep"
 license=(MIT)
 groups=()
 provides=(${_name} ${pkgname})
 conflicts=(${_name} ${pkgname})
 depends=(
-    glibc
     python
     python-certifi
-    #     python-dateutil
+    python-cryptography
+    python-defusedxml
     python-h11
+    python-h2
     python-httptools
     python-itsdangerous
     python-jinja
     python-pydantic
     python-pyjwt
+    python-websockets
     #AUR
+    python-async-timeout
     python-essentials
     python-essentials-openapi
     python-guardpost
@@ -52,34 +54,26 @@ checkdepends=(
 )
 optdepends=()
 options=()
-# source=("${_name}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
 source=("${_name}::git+${url}.git#tag=v${pkgver}")
 noextract=()
-sha256sums=('4a5dee50beb1f68ce66f2915606e3f1be67c52d5154661875a64821f62c0a9a6')
+sha256sums=('55c0a007f526afd7e1db74542e05445f234423d3cbe3dccdc9e843901cb248a2')
 
 prepare() {
     git -C "${srcdir}/${_name}" clean -dfx
+    
+    cd ${srcdir}/${_name}
+    git cherry-pick -n 4c1395208bf3612ff2f03406dc2061b6fcf4d70b
+    # 707 Fix messages.pyx
+    git cherry-pick -n ac0ec67b770b7a8be5148b26ecb0e580b4bdb795
+    git cherry-pick -n 6edc50b7c490cf455e0fb038b3b8908b94719a06
+    git cherry-pick -n cc68f0443cf2a35550577a66a2e987ff8fc77ac9
 }
 
 build() {
     cd "${srcdir}/${_name}"
-
-    sed -i 's/{self.name)}/{self.name}/g' blacksheep/cookies.pyx
-    cython blacksheep/url.pyx
-    cython blacksheep/exceptions.pyx
-    cython blacksheep/headers.pyx
-    cython blacksheep/cookies.pyx
-    cython blacksheep/contents.pyx
-    cython blacksheep/messages.pyx
-    cython blacksheep/scribe.pyx
-    cython blacksheep/baseapp.pyx
-    python setup.py build_ext --inplace
-
-    #     make buildext
-    #     make annotate
-    #     make build
+    
+    make compile
     python -m build --wheel --no-isolation
-
 }
 
 package() {
