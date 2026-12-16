@@ -1,7 +1,7 @@
 # Maintainer: Aaron Bockelie <aaronsb@gmail.com>
 
 pkgname=ya-claude-code
-pkgver=2.1.347
+pkgver=2.1.348
 pkgrel=1
 pkgdesc="Claude Code CLI, verified at build time against Anthropic's signed release manifest"
 arch=('x86_64')
@@ -39,7 +39,7 @@ source=("claude-${pkgver}::${_rel}/linux-x64/claude"
 # text is prose that upstream edits in place; none of the three can carry a fixed
 # hash. The binary's hash is pinned and additionally re-derived from the signed
 # manifest in prepare().
-sha256sums=('4e4eea994ca6eb684ac161b897e1871aa286d900b57cd7a0a813c96cdc394fb9'
+sha256sums=('4b9d91c439fe61367d06c797a894a59838b82b8b381425660361cf04cfcc5257'
             'SKIP'
             'SKIP'
             'SKIP'
