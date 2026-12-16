@@ -1,6 +1,6 @@
 pkgbase = vcvrack-autinn
 	pkgdesc = Autinn VCV Rack modules
-	pkgver = 2.6.40
+	pkgver = 2.6.41
 	pkgrel = 1
 	url = https://github.com/NikolaiVChr/Autinn
 	arch = aarch64
@@ -13,7 +13,7 @@ pkgbase = vcvrack-autinn
 	makedepends = zstd
 	depends = gcc-libs
 	depends = vcvrack
-	source = git+https://github.com/NikolaiVChr/Autinn#tag=v2.6.40
-	sha256sums = 17509ea4eba3ebd17c4590b5b4c1a562da6f1c9e543a77abcde5da3d32ce4b63
+	source = git+https://github.com/NikolaiVChr/Autinn#tag=v2.6.41
+	sha256sums = e3b2463a2cbf3328a29b4c7373f0ce84de1ababffdabf9f5020dc2334b923213
 
 pkgname = vcvrack-autinn
