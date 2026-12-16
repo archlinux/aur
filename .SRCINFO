@@ -1,8 +1,8 @@
 pkgbase = visagate
 	pkgdesc = Face unlock (RGB+IR) for Logitech webcams via PAM, Howdy-style
-	pkgver = 0.2.4
+	pkgver = 0.2.8
 	pkgrel = 1
-	url = https://github.com/minerofthesoal/visagate
+	url = https://github.com/trail-b1az3r/visagate
 	arch = any
 	license = MIT
 	makedepends = python-build
@@ -17,7 +17,7 @@ pkgbase = visagate
 	depends = v4l-utils
 	options = !strip
 	options = !debug
-	source = git+https://github.com/minerofthesoal/visagate.git#tag=v0.2.4
+	source = git+https://github.com/trail-b1az3r/visagate.git#tag=v0.2.8
 	sha256sums = SKIP
 
 pkgname = visagate
