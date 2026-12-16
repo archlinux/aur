@@ -2,7 +2,7 @@
 # Contributor: Vladislav Minakov <v@minakov.pro>
 
 pkgname=ketesa
-pkgver=1.5.2
+pkgver=1.5.3
 pkgrel=1
 pkgdesc="A Matrix administration panel using react-admin"
 arch=('any')
@@ -13,7 +13,7 @@ optdepends=(
 )
 url="https://github.com/etkecc/ketesa"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${pkgname}.tar.gz")
-sha512sums=('f52ad974f111b5a6c314329aab36add3d3728908fc0aa8654b77b8fe510c3d9114d6ab5d2f5c7f72989e8bc383c837d6147c3accde6ad21cf953af5c5b360d7e')
+sha512sums=('6b83eb0a4cd0c11157f9f7eca171a657af85f9ab060cd3d12df79bc6e4b1b8892c3ab5bee6f55e932fdd72caaeec2ae4876e877b91d2a4a2b47362af773c1ff2')
 
 
 package() {
