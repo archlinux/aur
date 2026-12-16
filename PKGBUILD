@@ -4,7 +4,7 @@
 # Contributor: David Roheim <david dot roheim at gmail dot com>
 
 pkgname=trafficserver
-pkgver=10.2.1
+pkgver=10.2.2
 pkgrel=1
 pkgdesc='Fast, scalable and extensible HTTP/1.1, HTTP/2 and HTTP/3 caching proxy server'
 arch=('x86_64' 'aarch64')
@@ -85,7 +85,7 @@ source=(
   "${pkgname}.sysusers"
   "${pkgname}.tmpfiles"
 )
-sha256sums=('352957dc55cab2dd9accfa6b02f1c827109a6b6bb34607381743dbfb8de3b87f'
+sha256sums=('f4be2b5cd49d50414d520e64b4aa6695a1d5be3ab9f1c115d1bc88c78afabe9d'
             'SKIP'
             'af3895b30462ad7f230a733d07dc8a8b0d3996dc084d909a29fed251504d3319'
             '803233caa576d36e20071350580aa14da37c2079e06064ed60dd8f7d5cab39ce')
