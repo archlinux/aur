@@ -6,13 +6,13 @@
 # venv keeps it usable after makepkg moves it under /opt. The local files
 # (keep-venv-interpreter.patch, release-date-from-stamp.patch,
 # system-browser-fallback.patch, packaged-desktop-launch.patch,
-# system-tools.py, hermes_agent_env.py, hermes-agent-gateway.hook,
-# hermes-agent-gateway-restart) are the same files as in hermes-agent-bin,
-# whose CI builds this PKGBUILD under that name
+# gateway-unit-identity.patch, system-tools.py, hermes_agent_env.py,
+# hermes-agent-gateway.hook, hermes-agent-gateway-restart) are the same files
+# as in hermes-agent-bin, whose CI builds this PKGBUILD under that name
 # (https://github.com/jabla/hermes-agent-bin).
 pkgname=hermes-agent
-_pkgver_tag=v1.0.4
-_commit=3158e0779add50282a6fa69e16e4eb2a26a9a623
+_pkgver_tag=v1.0.5
+_commit=e84079c39520fd83a678a41cbeaab2c01dc4c114
 _tagver=${_pkgver_tag#v}           # tag without the leading v: GitHub strips it from the archive dir
 _optname=hermes-agent              # fixed install dir (pkgname-independent, matches source pkg)
 _pyver=3.14                        # Arch's python minor. Keep depends=() in step.
@@ -20,8 +20,8 @@ _uvmin=0.13.5                      # pm's uv pin (pm/lock.json). check() stops w
 _pnpmver=12.15.0                   # pm's pnpm pin (pm/lock.json). prepare() stops when it moves.
 # The venv's extras (see build()). system-tools.py records them for pm.
 _extras=all,messaging,anthropic,edge-tts,ddgs,doc-extract,keychain,feishu,matrix,matrix-e2ee,teams,google-chat
-pkgver=1.0.4
-pkgrel=2
+pkgver=1.0.5
+pkgrel=1
 pkgdesc="Locally-run AI agent with tool use, web browsing, and automation"
 arch=('x86_64')
 url='https://github.com/NousResearch/hermes-agent'
@@ -50,16 +50,18 @@ source=(
   'release-date-from-stamp.patch'
   'system-browser-fallback.patch'
   'packaged-desktop-launch.patch'
+  'gateway-unit-identity.patch'
   'system-tools.py'
   'hermes_agent_env.py'
   'hermes-agent-gateway.hook'
   'hermes-agent-gateway-restart'
 )
-sha256sums=('58ea134a2a8805555c71f23abbcd95693c4d84e007138a14f2894c5c24d64b5a'
+sha256sums=('78d0b3ecbf9544f6f485beb9208b51224d8f3a97680c87d8245e4cc5baed1c96'
             'af26cfa7fddc297385485b8a804c7f0766a80ea7502461ce99814f9b48770fa4'
             '0d7ba134037ee7565f40091262eee82b18d089a63238a6bdca7c88d7f5eb324d'
             '196ba6f200257073a5f02bab284a11594e67bfe1e10470a83ab0fc9437ef777b'
             'ed4f7711730a63328ab7bdf27fa1aa62d0576b8231189076e4a82737fa4d9652'
+            '699a48bd8ca361b86c2f25b6be65cea214f5a9f1c8e22180dc3cafba3a71afb2'
             '5d7430a688676e05989cb5c8f6ac5a6321309777a7c023b2ddeb2f4da2ccc726'
             'fc51d76f7d4845e28ef9f84edf6571a9abfbac66413a226cdc1c07e586403b96'
             '0e8b4aecdd406c3943215d93b3fb0c84b20bab36f767f8fd8ae20fac24c8e324'
@@ -132,6 +134,7 @@ prepare() {
   patch --batch --fuzz=0 -Np1 -i "${srcdir}/release-date-from-stamp.patch"
   patch --batch --fuzz=0 -Np1 -i "${srcdir}/system-browser-fallback.patch"
   patch --batch --fuzz=0 -Np1 -i "${srcdir}/packaged-desktop-launch.patch"
+  patch --batch --fuzz=0 -Np1 -i "${srcdir}/gateway-unit-identity.patch"
 
   # The executable and the launcher's dist/ in one directory, as pm unpacks
   # them.

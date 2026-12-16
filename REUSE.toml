@@ -10,6 +10,7 @@ path = [
     "release-date-from-stamp.patch",
     "system-browser-fallback.patch",
     "packaged-desktop-launch.patch",
+    "gateway-unit-identity.patch",
     "system-tools.py",
     "hermes_agent_env.py",
     "hermes-agent-gateway.hook",
