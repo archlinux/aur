@@ -2,7 +2,7 @@
 
 pkgname=zword-bin
 _pkgname=zword
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc='Fast reverse engineering engine and MCP server for AI agents (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -22,10 +22,10 @@ source_aarch64=(
   "https://github.com/sai2fast/zword/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz"
 )
 sha256sums_x86_64=(
-  '0ed2f9f8ed54c0c5347ed2a5fd7f9d879946a15c315c165ed9fbf7ec18a7f213'
+  '419effa4964b2a648c0f70a2cd482e81a6e8d3f6d02049f9c001f8698540ecb3'
 )
 sha256sums_aarch64=(
-  '14116a608b6daef35de2086743cc59686f2815ccade2febbcfd3d42b4ee50e53'
+  '294328d854fb73e2d0e7711287020762b7bf16f2def93e6bfe620996038ae3fc'
 )
 
 package() {
