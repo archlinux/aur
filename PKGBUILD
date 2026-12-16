@@ -9,7 +9,7 @@ arch=(x86_64 aarch64)
 url="https://git-annex.branchable.com"
 license=('LicenseRef-custom')
 depends=("botan" "bzip2" "file" "git" "glibc" "gmp" "libffi" "libyaml" "lsof" "rsync" "sqlite" "zlib")
-depends_aarch64=("libffi8")
+#depends_aarch64=("libffi")
 provides=("git-annex")
 conflicts=("git-annex")
 

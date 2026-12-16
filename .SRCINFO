@@ -27,7 +27,6 @@ pkgbase = git-annex-standalone
 	sha256sums_x86_64 = SKIP
 	source_aarch64 = git-annex-standalone-arm64-10.20261215.tar.gz::https://downloads.kitenet.net/git-annex/linux/current/git-annex-standalone-arm64.tar.gz
 	source_aarch64 = git-annex-standalone-arm64-10.20261215.tar.gz.sig::https://downloads.kitenet.net/git-annex/linux/current/git-annex-standalone-arm64.tar.gz.sig
-	depends_aarch64 = libffi8
 	sha256sums_aarch64 = 0e2d19967a1500395c9be61de6f78593d4f65b787fc0c5cd195925faa3002417
 	sha256sums_aarch64 = SKIP
 
