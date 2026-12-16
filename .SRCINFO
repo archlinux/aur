@@ -1,7 +1,7 @@
 pkgbase = project-maya-rocm-git
 	pkgdesc = Project Maya LLM inference server and dashboard (ROCm/HIP, host-native GPU target)
 	pkgver = 1.2.19
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/mw00/project-maya
 	arch = x86_64
 	license = MIT
