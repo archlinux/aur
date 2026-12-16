@@ -1,6 +1,6 @@
 pkgbase = pocket-id
 	pkgdesc = A simple and easy-to-use OIDC provider that allows users to authenticate with their passkeys to your services.
-	pkgver = 3.1.0
+	pkgver = 3.2.0
 	pkgrel = 1
 	url = https://github.com/pocket-id/pocket-id
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = pocket-id
 	makedepends = nodejs
 	depends = glibc
 	conflicts = pocket-id
-	source = pocket-id::git+https://github.com/pocket-id/pocket-id.git#tag=v3.1.0
-	sha256sums = b57f05b32fc987d01f0b3886dfe81b8ba50f1f8fad3cea8aeed4e4e7743945e2
+	source = pocket-id::git+https://github.com/pocket-id/pocket-id.git#tag=v3.2.0
+	sha256sums = cb273a76058536e22962a9b5aac96b0fd288f72a9c81a62061adb1fb01bca5ca
 
 pkgname = pocket-id
