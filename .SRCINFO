@@ -1,6 +1,6 @@
 pkgbase = dsh-bin
 	pkgdesc = DeepSeek Harness: Everything is a Plugin
-	pkgver = 0.3.0_rc.2
+	pkgver = 0.3.0_rc.3
 	pkgrel = 1
 	url = https://github.com/deepseek-ai/deepseek-harness
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = dsh-bin
 	conflicts = deepseek-harness-bin
 	conflicts = deepseek-harness-git
 	options = !strip
-	source = dsh-0.3.0_rc.2.tgz::https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.3.0-rc.2.tgz
-	sha256sums = ea7632ce50de572d55abd24ca347287a04d11c8b3025140a3e65281ed2bcf439
+	source = dsh-0.3.0_rc.3.tgz::https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.3.0-rc.3.tgz
+	sha256sums = 1a2b525d5892a1a5c76558d15d1cc599b2dae3c4fe5266e27172c3d15ddc7b8d
 
 pkgname = dsh-bin
