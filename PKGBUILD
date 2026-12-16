@@ -2,18 +2,22 @@
 
 pkgname=reticulum-meshchatx-bin
 pkgver=4.13.0
-pkgrel=1
+pkgrel=2
 pkgdesc='All-in-one Reticulum client, fork of Reticulum MeshChat'
 arch=('x86_64')
+options=('!strip' '!debug') # to preserve appimage
 url="https://github.com/Quad4-Software/MeshChatX"
 license=('0BSD')
-source=("${url}/releases/download/v${pkgver}/meshchatx-desktop-x64.deb")
-sha256sums=('51330a16bef10e09cb5a47b10015b3f10831ac386189e216529b2414c678411f')
+source=("${url}/releases/download/v${pkgver}/ReticulumMeshChatX-v${pkgver}-linux-x64.AppImage")
+sha256sums=('84b4f279c90471a415924941b7c3d81357253af04d123b357122cee77782f34b')
 
 package() {
-    tar xf data.tar.xz
-    mkdir -p "$pkgdir/opt/" "$pkgdir/usr/bin/"
-    cp -ar 'opt/Reticulum MeshChatX/' "$pkgdir/opt/"
-    cp -ar 'usr/share/' "$pkgdir/usr/"
-    ln -s '/opt/Reticulum MeshChatX/reticulum-meshchatx' "$pkgdir/usr/bin/reticulum-meshchatx"
+    chmod +x "ReticulumMeshChatX-v${pkgver}-linux-x64.AppImage"
+    for i in usr/share/icons/hicolor/512x512/apps/com.meshchatx.app.png usr/share/metainfo/com.meshchatx.app.metainfo.xml; do
+        "./ReticulumMeshChatX-v${pkgver}-linux-x64.AppImage" --appimage-extract $i
+        install -Dm644 "squashfs-root/$i" "$pkgdir/$i"
+    done
+    "./ReticulumMeshChatX-v${pkgver}-linux-x64.AppImage" --appimage-extract meshchatx-desktop.desktop
+    install -Dm644 "squashfs-root/meshchatx-desktop.desktop" "$pkgdir/usr/share/applications/meshchatx-desktop.desktop"
+    install -Dm755 "ReticulumMeshChatX-v${pkgver}-linux-x64.AppImage" "$pkgdir/usr/bin/meshchatx-desktop"
 }
