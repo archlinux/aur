@@ -1,7 +1,7 @@
 pkgbase = ubuntu-themes
 	pkgdesc = Ubuntu monochrome icon theme, Ambiance and Radiance themes, and Ubuntu artwork
 	pkgver = 24.04
-	pkgrel = 1
+	pkgrel = 2
 	url = https://launchpad.net/ubuntu-themes
 	arch = any
 	groups = unity-extra
@@ -12,13 +12,11 @@ pkgbase = ubuntu-themes
 	depends = humanity-icon-theme
 	depends = adwaita-icon-theme
 	depends = hicolor-icon-theme
-	depends = gtk-engine-murrine
 	provides = light-themes
 	provides = ubuntu-mono
 	conflicts = light-themes
 	conflicts = ubuntu-mono
-	source = https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/ubuntu-themes/24.04-0ubuntu1/ubuntu-themes_24.04.orig.tar.gz
+	source = https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/ubuntu-themes/24.04-0ubuntu2/ubuntu-themes_24.04.orig.tar.gz
 	sha512sums = f213105c0821bd2bf95c0be6501c2f0dbc03a32e29d0649748bcf3a10d0a5594e2a1e6fc33efc023c847993edf3ff25448e0abf1c5c062c97e9654009f33cfc7
 
 pkgname = ubuntu-themes
-

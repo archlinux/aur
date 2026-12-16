@@ -1,19 +1,17 @@
-# Maintainer: Michael Healy <horsemanoffaith@gmail.com>
-# Maintainer: Solomon Choina <shlomochoina@gmail.com>
+# Maintainer: David Becerra
 # vercheck-pkgbuild: auto
 # vercheck-ubuntu: name=${pkgname}, repo=bionic
 
 pkgname=ubuntu-themes
-_ubuntu_rel=0ubuntu1
+_ubuntu_rel=0ubuntu2
 pkgver=24.04
-pkgrel=1
+pkgrel=2
 pkgdesc="Ubuntu monochrome icon theme, Ambiance and Radiance themes, and Ubuntu artwork"
 arch=(any)
 url="https://launchpad.net/ubuntu-themes"
 license=(CCPL)
 groups=(unity-extra)
-depends=(humanity-icon-theme adwaita-icon-theme hicolor-icon-theme
-         gtk-engine-murrine)
+depends=(humanity-icon-theme adwaita-icon-theme hicolor-icon-theme)
 makedepends=(python imagemagick icon-naming-utils)
 provides=(light-themes ubuntu-mono)
 conflicts=(light-themes ubuntu-mono)
@@ -30,8 +28,11 @@ package() {
   # Install themes
   cd "$srcdir/$pkgname-$pkgver"
   install -dm755   "$pkgdir/usr/share/themes/"
+  
   cp -av Ambiance/ "$pkgdir/usr/share/themes/"
   cp -av Radiance/ "$pkgdir/usr/share/themes/"
+  rm -rf "$pkgdir/usr/share/themes/Ambiance/gtk-2.0"
+  rm -rf "$pkgdir/usr/share/themes/Radiance/gtk-2.0"
 
   # Install icons
   install -dm755            "$pkgdir/usr/share/icons/"
