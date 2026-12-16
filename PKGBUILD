@@ -1,6 +1,6 @@
 # Maintainer: ToRvaLDz <torvalds@github.com>
 pkgname=monique
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='MONitor Integrated QUick Editor - graphical monitor configurator for Hyprland, Sway, Niri and Umbriel'
 arch=('any')
@@ -29,7 +29,7 @@ makedepends=(
     'python-wheel'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/ToRvaLDz/monique/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('27afc4a44f26dda8a0abb635b921c36431cf4839fd9a922f2e7536156c4fa02e')
+sha256sums=('ebdfc8f32c3f7d9a67c40b5c79142bb7b133a579434ca7dc4e95173394cc8f55')
 
 build() {
     cd "$pkgname-$pkgver"

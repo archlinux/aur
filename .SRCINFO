@@ -1,6 +1,6 @@
 pkgbase = monique
 	pkgdesc = MONitor Integrated QUick Editor - graphical monitor configurator for Hyprland, Sway, Niri and Umbriel
-	pkgver = 1.0.0
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/ToRvaLDz/monique
 	arch = any
@@ -21,7 +21,7 @@ pkgbase = monique
 	optdepends = sddm: login screen layout sync via Xsetup
 	optdepends = polkit: passwordless SDDM Xsetup writes
 	optdepends = python-pyudev: hardware hotplug detection for Niri
-	source = monique-1.0.0.tar.gz::https://github.com/ToRvaLDz/monique/archive/refs/tags/v1.0.0.tar.gz
-	sha256sums = 27afc4a44f26dda8a0abb635b921c36431cf4839fd9a922f2e7536156c4fa02e
+	source = monique-1.1.0.tar.gz::https://github.com/ToRvaLDz/monique/archive/refs/tags/v1.1.0.tar.gz
+	sha256sums = ebdfc8f32c3f7d9a67c40b5c79142bb7b133a579434ca7dc4e95173394cc8f55
 
 pkgname = monique
