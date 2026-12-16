@@ -13,7 +13,7 @@
 # 三者必须保持兄弟关系：主进程按 execPath 相对定位 resources/ 和 native/。
 
 pkgname=weq-bin
-pkgver=2.8.5
+pkgver=2.8.6
 pkgrel=1
 pkgdesc="QQ NT 本地聊天记录解密、导出、查看与年度报告"
 arch=('x86_64' 'aarch64')
@@ -56,8 +56,8 @@ source_aarch64=(
 )
 # sha256（GitHub Release API 的 digest），由 publish-aur.mjs 填入；
 # 本地两个辅助文件的哈希由脚本一并算好。
-sha256sums_x86_64=('a8ca7825519d594dad299cd6422a98a9060ac8f91872d8d9155e215e7e2d3c19' 'e9df74452c972f4ba963fb5b3108cfa37646d62405fe73f8ec25782cd79a87f5' '6fea57d279ca442dac439a2dba39572dd075336778fb6846a7b09cb0b795fa3c')
-sha256sums_aarch64=('a8ca7825519d594dad299cd6422a98a9060ac8f91872d8d9155e215e7e2d3c19' 'e9df74452c972f4ba963fb5b3108cfa37646d62405fe73f8ec25782cd79a87f5' '60906815ea019ba84353d844760c03fb4e80902729c07ef26343383bc027e883')
+sha256sums_x86_64=('a8ca7825519d594dad299cd6422a98a9060ac8f91872d8d9155e215e7e2d3c19' 'e9df74452c972f4ba963fb5b3108cfa37646d62405fe73f8ec25782cd79a87f5' '185082b3cb1a8a0dadab33420aaf7a3d4ade31e3887383901048c9c066a93c97')
+sha256sums_aarch64=('a8ca7825519d594dad299cd6422a98a9060ac8f91872d8d9155e215e7e2d3c19' 'e9df74452c972f4ba963fb5b3108cfa37646d62405fe73f8ec25782cd79a87f5' 'c706da54f9e02de9d4f77f9f3d4c38ada41e38818641c4b0cbd20241af8c4764')
 
 package() {
   # 上游按 x86_64 / arm64 命名 tarball，这里把 Arch 的 CARCH 映射过去。
