@@ -5,6 +5,7 @@ path = [
     "PKGBUILD",
     ".SRCINFO",
     ".gitignore",
+    "terminal-runtime-path.patch",
     ".nvchecker.toml",
 ]
 SPDX-FileCopyrightText = "Frestein <fresteinart@gmail.com>"
