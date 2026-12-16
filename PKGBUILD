@@ -7,7 +7,7 @@
 # or use: $ curl -sSf https://dl.google.com/linux/chrome/deb/dists/stable/main/binary-amd64/Packages | grep -A1 "Package: google-chrome-stable" | awk '/Version/{print $2}' | cut -d '-' -f1
 
 pkgname=google-chrome
-pkgver=159.0.8154.58
+pkgver=159.0.8154.107
 pkgrel=1
 pkgdesc="The popular web browser by Google (Stable Channel)"
 arch=(
@@ -39,8 +39,8 @@ source=('eula_text.html'
         "google-chrome-$_channel.sh")
 sha512sums=('a225555c06b7c32f9f2657004558e3f996c981481dbb0d3cd79b1d59fa3f05d591af88399422d3ab29d9446c103e98d567aeafe061d9550817ab6e7eb0498396'
             'de02b498a4b5b93e21622c8dba57befe795d733a04656be911cc38e28bfef0e20470450f44be523bbde8d4de28f79c10434846ca01fc2a2f4e67707b79332f94')
-sha512sums_x86_64=('eae45d0c105ca1a43a4a5d5ae1460d27ce50eef5204448e379168607d58f5e75b0a725d42962e669c5ab62ffb7185e11e64722ce0de16d38c9ac1c52fc7618f6')
-sha512sums_aarch64=('68259976a3433d47ad5938c995f586bb139c8b7f638b3cc026416aa07118d2b9b8ecb3b56c1e3b3e4267b983c26dba33f0f6a883920500b7bfb0c3884acbafce')
+sha512sums_x86_64=('86a378a3d223545e1a15e784407aae93f36ac35be1513604328aa9a23d781c12c3143494a688aed78246cd0ccfc0f94d31f6ad0e4f60028f66d61eda2a2f0f66')
+sha512sums_aarch64=('60f74dfb2cf28a655ce75a8e2b7997d52f64592537b910a5bf4000d75c18ef4adc1def8bdc42336a42fea35156dac024e4aa6a6b420d1b4e5dda91b24b611119')
 
 source_x86_64=("https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-${_channel}/google-chrome-${_channel}_${pkgver}-1_amd64.deb")
 source_aarch64=("https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-${_channel}/google-chrome-${_channel}_${pkgver}-1_arm64.deb")
