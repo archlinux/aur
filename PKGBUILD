@@ -3,7 +3,7 @@
 # Contributor: Matthew Murray <matt@compti.me>
 
 pkgname=mautrix-whatsapp
-pkgver=0.2611.0
+pkgver=0.2612.0
 pkgrel=1
 pkgdesc="A Matrix-WhatsApp puppeting bridge"
 arch=('x86_64' 'aarch64')
@@ -26,7 +26,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"
   mautrix-whatsapp.service
 )
 backup=("etc/${pkgname}/mautrix-whatsapp.yaml")
-sha256sums=('f924831fad2bea1abe230827e5b4d744a28427196aa242f11e9897f717f9bd20'
+sha256sums=('b2d632a41f512c074a0aa87fa70c40f359a1505b3406389e68c504516de10cbb'
             '409e8fb3e35de1bd1ceebefa0ac275ad62ec66680117648058bcc177ddd2f9a1'
             '0c5996b627d4bf4f7952e09e518bb1e559f27a49855baef9281c24d09228acc3'
             '0f909a1b9170a72efc8cca5f51334b73d0e04e5346ae23b75169eaccca7574a2')
