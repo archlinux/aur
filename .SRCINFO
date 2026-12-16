@@ -1,7 +1,7 @@
 pkgbase = plasmashot
 	pkgdesc = Capture and record windows, regions and displays on Plasma Wayland with HDR screenshot export
 	pkgver = 0.8.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/0ekk/plasmashot
 	arch = x86_64
 	license = GPL-3.0-only
