@@ -1,6 +1,6 @@
 # Maintainer: TheAssFoundation <https://github.com/TheAssFoundation>
 pkgname=asscode
-pkgver=1.0.5
+pkgver=1.0.6
 pkgrel=1
 pkgdesc="Coding-agent workspace: Claude, Codex and Ollama work through governed, sandboxed tools in your folders"
 arch=('x86_64')
@@ -11,12 +11,14 @@ depends=('gtk4' 'glib2' 'graphene' 'wayland' 'sqlite' 'libgcc' 'glibc' 'bash' 'b
          'python')
 makedepends=('cargo')
 optdepends=('ollama: local models'
+            'github-cli: GitHub sign-in, clone, push and pull requests'
+            'espeak-ng: speech when a model tells you something'
             'plasma-workspace: the Usage Meter widget (local.usagemeter) for the panel or desktop')
 install=asscode.install
 # Pin the reviewed source independently of moving branches and release tags.
-_commit=7b44004035a518ed01abac0cf09e31f877e3a37e
+_commit=a65811e6baa921cad48d35e02ca8275c5c1a20f4
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/TheAssFoundation/asscode/tar.gz/$_commit")
-sha256sums=('3a1204e5e79ba0dd52a5bdd0763d50bfe1a21bba6a5a3f6f345b6cebad665da8')
+sha256sums=('f7301005e8894714c4814ca3fcb209eb3505282f22cbc33054769ba5f92b58ae')
 options=('!lto')
 
 prepare() {
