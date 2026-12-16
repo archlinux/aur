@@ -2,10 +2,10 @@
 
 _pkgname="redot-mono"
 pkgname="$_pkgname-bin"
-_pkgver=26.3-stable
-pkgver=26.3_stable
+_pkgver=26.4-beta.1
+pkgver=26.4_beta.1
 _pkgfmt=_linux_mono_
-pkgrel=2
+pkgrel=1
 pkgdesc="A multi-platform 2D and 3D game engine"
 url="https://www.redotengine.org/"
 license=('MIT')
@@ -53,8 +53,8 @@ sha256sums=('SKIP' 'SKIP' 'SKIP')
 source_x86_64=("https://github.com/Redot-Engine/redot-engine/releases/download/redot-${_pkgver}/Redot_v${_pkgver}${_pkgfmt}${_arch}.zip")
 source_aarch64=("https://github.com/Redot-Engine/redot-engine/releases/download/redot-${_pkgver}/Redot_v${_pkgver}${_pkgfmt}${_arch}.zip")
 
-sha256sums_x86_64=('cec03c6d15ef17037ff3e715c40b37091604ed077333b06fe84fa42d898b9a40')
-sha256sums_aarch64=('863b9a750c28d6c71daeaecf08204718254a7c5c2900483fa117b37de716dce2')
+sha256sums_x86_64=('633e93a2e3980ba846e447bda0b63b1581548c16214dd007d78524717353cee1')
+sha256sums_aarch64=('12548b3dedccb31e72748aa8d98341979f32cf2854195be4e1a9750b7917f5aa')
 
 package() {
   mkdir -p ${pkgdir}/opt/${_pkgname}
