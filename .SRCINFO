@@ -1,13 +1,18 @@
 pkgbase = laravel
 	pkgdesc = The Laravel application installer. Allows you to run laravel new.
-	pkgver = 5.33.0
+	pkgver = 0.2.7
 	pkgrel = 1
-	url = https://github.com/laravel/installer
-	arch = any
+	url = https://github.com/laravel/cli
+	arch = x86_64
+	arch = armv6h
+	arch = armv7h
+	arch = aarch64
 	license = MIT
-	depends = php
-	depends = composer
-	source = laravel-5.33.0.tar.gz::https://github.com/laravel/installer/archive/refs/tags/v5.33.0.tar.gz
-	b2sums = 627e74148f1d142fb2159048979e8e60d810b383cfec461fedee4542f9651e91dc183d9511c065e4f022e8d5d4853352c9d4d36de79647e68bc9726fb23423af
+	checkdepends = git
+	checkdepends = go
+	checkdepends = php
+	makedepends = cargo
+	source = laravel-0.2.7.tar.gz::https://github.com/laravel/cli/archive/refs/tags/v0.2.7.tar.gz
+	b2sums = 9c6c4cb0e13c6cfb8c5d65552c503075f5048a1e8bb551768f5d55482366a13909a0241271de08ca4528df3f9c6adfbee14f9ac1b62e41a2d61da46a6da72f69
 
 pkgname = laravel
