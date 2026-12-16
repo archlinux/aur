@@ -1,6 +1,6 @@
 pkgbase = inputplumber-bin
 	pkgdesc = Open source input router and remapper daemon for Linux
-	pkgver = v0.86.0
+	pkgver = v0.86.1
 	pkgrel = 1
 	url = https://github.com/ShadowBlip/inputplumber
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = inputplumber-bin
 	optdepends = polkit
 	provides = inputplumber
 	conflicts = inputplumber-git
-	source = inputplumber-v0.86.0.tar.gz::https://github.com/ShadowBlip/inputplumber/releases/download/v0.86.0/inputplumber-x86_64.tar.gz
-	sha256sums = 62501947eaea04b2535a9900cc01d8e0cebbec9ba1619145d5057c79d5dcbfaa
+	source = inputplumber-v0.86.1.tar.gz::https://github.com/ShadowBlip/inputplumber/releases/download/v0.86.1/inputplumber-x86_64.tar.gz
+	sha256sums = 8860694632de1117f734db3784c4388e52a0ed76680005a95dbc1278481a2c6e
 
 pkgname = inputplumber-bin
