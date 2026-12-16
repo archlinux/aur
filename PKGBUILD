@@ -1,7 +1,7 @@
 # Maintainer: Benjamin Abendroth <braph93@gmx.de>
 
 pkgname=nbfc-tray
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Generic System Tray Applet for NBFC-Linux"
 arch=('i686' 'x86_64')
@@ -10,7 +10,7 @@ license=('GPL-3.0-only')
 makedepends=('meson' 'gtk3')
 depends=('gtk3')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/nbfc-linux/nbfc-tray/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('5aa078622447b9d8f6e447615e82612fbabdcc55d1320f33410f41dae2c354ba')
+sha256sums=('53462764700bf3ec1aaf512232deab7ab64324e06a29275029774c64f42abcea')
 
 build() {
 	cd "${srcdir}/${pkgname}-${pkgver}"
