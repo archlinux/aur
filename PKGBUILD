@@ -1,4 +1,5 @@
-# Maintainer: redponike <proton (dot) me>
+# Maintainer: Smoolak <smoolak@gmail.com>
+# Contributor: redponike <proton (dot) me>
 # Contributor: a821
 # Contributor: Alexandr Parkhomenko <it@52tour.ru>
 
