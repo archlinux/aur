@@ -1,7 +1,7 @@
 # Maintainer: braytac <https://github.com/braytac>
 # Built from source with Cargo.
 pkgname=navicraft
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc="Lightweight native Navicat alternative for MySQL, MariaDB and PostgreSQL: SSH tunnels, dual panel, data transfer, SQL autocomplete"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ optdepends=('openssh: SSH tunnels'
             'wayland: native Wayland windows')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('9d43118270f767959be680518c4e589ae2854a36b68db585abab4d1e1b16aed2')
+sha256sums=('dfbc4de2c8fe85743fc6ca14b483a227105cd02273ba56a53f825b1f5fd21152')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
