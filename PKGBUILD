@@ -2,7 +2,7 @@
 
 _name=smithy-aws-core
 pkgname=python-$_name
-pkgver=0.17.0
+pkgver=0.18.0
 pkgrel=1
 pkgdesc='Core Smithy components for AWS services and protocols.'
 arch=('any')
@@ -31,7 +31,7 @@ optdepends=('python-smithy-aws-checksums: checksums'
 
             'python-smithy-xml: xml')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$_name/v$pkgver.tar.gz")
-sha256sums=('2af35e73315989caebc7dac336d7e0d8e0a2814b66a9ce5d849337c394751dbc')
+sha256sums=('2136cf4bf1f6246d6ced75a5ab30fc81f56b7f89796995a82214dc23ef1d71df')
 
 build() {
   cd "smithy-python-$_name-v$pkgver/packages/$_name"
