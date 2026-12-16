@@ -1,6 +1,6 @@
 pkgbase = floe-bin
 	pkgdesc = Encrypted peer-to-peer file transfer with no accounts or uploads
-	pkgver = 1.12.11
+	pkgver = 1.12.12
 	pkgrel = 1
 	url = https://github.com/jannskiee/floe
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = floe-bin
 	provides = floe
 	conflicts = floe
 	options = !debug
-	source_x86_64 = floe-bin-1.12.11-x86_64.tar.gz::https://github.com/jannskiee/floe/releases/download/v1.12.11/floe_1.12.11_linux_amd64.tar.gz
-	sha256sums_x86_64 = 0432a2dabf29f58cc5cdee6481a57a78c03c7e6bd0014ca9d0247b25c4a0b90c
-	source_aarch64 = floe-bin-1.12.11-aarch64.tar.gz::https://github.com/jannskiee/floe/releases/download/v1.12.11/floe_1.12.11_linux_arm64.tar.gz
-	sha256sums_aarch64 = 017d590389c466cfb08f08136c583739fe277c8d55da46f8d3aa89c28b036624
+	source_x86_64 = floe-bin-1.12.12-x86_64.tar.gz::https://github.com/jannskiee/floe/releases/download/v1.12.12/floe_1.12.12_linux_amd64.tar.gz
+	sha256sums_x86_64 = 23c88f3cc92a371ebada5fac6f583e720f252d03703104e127d3bbeb82b40b3c
+	source_aarch64 = floe-bin-1.12.12-aarch64.tar.gz::https://github.com/jannskiee/floe/releases/download/v1.12.12/floe_1.12.12_linux_arm64.tar.gz
+	sha256sums_aarch64 = 2dec6d4106f6e3b59e72b9dc7ffb5c4ea305d5950205945bfe3a4c3200962855
 
 pkgname = floe-bin
