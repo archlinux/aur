@@ -3,12 +3,18 @@
 # strata-manager-bin: official prebuilt binaries (upstream .deb), no compilation
 
 pkgname=strata-manager-bin
-pkgver=0.2.67
+pkgver=0.2.68
 pkgrel=1
 pkgdesc="Desktop manager for the official Strata runtime (Tauri v2 app, prebuilt binaries)"
 arch=('x86_64')
 url="https://github.com/hongfaqiu/strata-manager"
 license=('MIT')
+
+# Upstream .deb ships stripped binaries with no debug symbols. The auto debug
+# subpackage would be empty and conflicts across -bin/-git/source variants
+# (same /usr/lib/debug/usr/bin/* paths, different package names).
+options=(!debug)
+
 depends=(
   'webkit2gtk-4.1'
   'libayatana-appindicator'
@@ -18,12 +24,16 @@ depends=(
   'openssl'
   'dbus'
   'xdg-utils'
-  'gnome-keyring'
   'libsecret'
   'p11-kit'
   'libcap-ng'
   'python-dbus'
   'sqlite'
+)
+optdepends=(
+  'gnome-keyring: Secret Service backend for credential storage (GNOME)'
+  'kwallet: Secret Service backend for credential storage (KDE Plasma)'
+  'keepassxc: Secret Service backend for credential storage (alternative)'
 )
 provides=('strata-manager')
 conflicts=('strata-manager' 'strata-manager-git')
@@ -32,7 +42,7 @@ source=(
   "LICENSE::https://raw.githubusercontent.com/hongfaqiu/strata-manager/v${pkgver}/LICENSE"
 )
 sha256sums=(
-  'b8951bf4cf7e7e17ac1ded8cebd03420cd217d204d038b278b9cfe7d6d590abf'
+  '5cb1dfc9ed82ae8d7c935459c7429b967025fabc2982918fa8777a95727aa64d'
   '2beb36707b016f0dcaa78fd35d5de80310dbf70faea865cc915171f6e48ced6b'
 )
 
