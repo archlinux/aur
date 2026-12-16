@@ -1,6 +1,6 @@
 # Maintainer: Assaf Sapir <assaf AT sapir.io>
 pkgname=tar1090-git
-pkgver=3.14.1827.r2406.g9e1b6a4
+pkgver=3.14.1828.r2408.gdee77cd
 pkgrel=1
 pkgdesc="Web interface for readsb / dump1090-fa with track history, heatmap, range outline and aircraft database"
 arch=('any')
