@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=corvid-lang-bin
-pkgver=0.2.3
+pkgver=0.2.4
 pkgrel=1
 pkgdesc="Programming language that checks your AI before it runs"
 arch=('x86_64')
@@ -14,7 +14,7 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/Micrurus-Ai/Corvid-lang/v${pkgver}/LICENSE")
 sha256sums=('48a0f393143d8f884273ef484c6d753c0a27486d6d775aebb8c63fde12281550')
-sha256sums_x86_64=('5ad767075efebf9785fb5edf83a278b62a53e796f4681c1b4b8bcc5e70779db4')
+sha256sums_x86_64=('d308e183c42805d0f61e624fc007c35d18ff04258ca725fc65f50f21ca077293')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/corvid-x86_64-unknown-linux-gnu.tar.gz")
 
 package() {
