@@ -32,6 +32,7 @@ build() {
 }
 package_credentialsd() {
     depends+=(publicsuffix-list xdg-desktop-portal-credentialsd)
+    optdepends=('python-dbus-next: Use the firefox extension helper.')
 
     meson install -C build --destdir "$pkgdir"
 }

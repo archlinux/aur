@@ -31,6 +31,7 @@ pkgname = credentialsd
 	depends = pcsclite
 	depends = publicsuffix-list
 	depends = xdg-desktop-portal-credentialsd
+	optdepends = python-dbus-next: Use the firefox extension helper.
 
 pkgname = firefox-extension-credentialsd
 	pkgdesc = Firefox helper extension for credentialsd
