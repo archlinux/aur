@@ -1,7 +1,7 @@
 # Maintainer: Benevant Mathew <benevantmathewv@gmail.com>
 
 pkgname=quantumpdf
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="QuantumPDF desktop tools for editing, merging, subsetting, decoding, and converting PDFs."
 arch=('any')
@@ -11,7 +11,7 @@ depends=('python' 'tk' 'img2pdf' 'python-pikepdf' 'python-pillow' 'python-pymupd
 optdepends=('zenity: native file and folder dialogs')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 source=("https://files.pythonhosted.org/packages/source/${pkgname:0:1}/${pkgname}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('7c8997d34ccea58f7be2915ce3ff95da250aac8094291d6c2306b03880e88d6d')
+sha256sums=('24c85c8727639e7b4188be549eef08391efb0d6431ba0350e3371a01baac616b')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"

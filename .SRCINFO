@@ -1,6 +1,6 @@
 pkgbase = quantumpdf
 	pkgdesc = QuantumPDF desktop tools for editing, merging, subsetting, decoding, and converting PDFs.
-	pkgver = 1.0.0
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://pypi.org/project/quantumpdf/
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = quantumpdf
 	depends = python-pymupdf
 	depends = python-pypdf2
 	optdepends = zenity: native file and folder dialogs
-	source = https://files.pythonhosted.org/packages/source/q/quantumpdf/quantumpdf-1.0.0.tar.gz
-	sha256sums = 7c8997d34ccea58f7be2915ce3ff95da250aac8094291d6c2306b03880e88d6d
+	source = https://files.pythonhosted.org/packages/source/q/quantumpdf/quantumpdf-1.1.0.tar.gz
+	sha256sums = 24c85c8727639e7b4188be549eef08391efb0d6431ba0350e3371a01baac616b
 
 pkgname = quantumpdf
