@@ -2,7 +2,8 @@
 pkgname=ohos-sdk
 pkgver=26.0.0.38
 _api=26
-pkgrel=1
+_reldate=20260829
+pkgrel=2
 pkgdesc="OpenHarmony SDK (Linux x86_64)：native 交叉工具链(OHOS clang 15/LLVM+musl sysroot)、toolchains、ets/js/previewer 整包"
 arch=('x86_64')
 url="https://gitcode.com/openharmony/manifest"
@@ -17,16 +18,16 @@ optdepends=(
 options=('!strip' 'staticlibs' '!debug' '!emptydirs')
 # 上游只提供预编译 SDK（华为云 OpenHarmony 发布镜像），无从源码构建流程。
 # 合包内含 windows/ohos 侧组件，本包只取 linux 侧。
-source=("ohos-sdk-${pkgver}.tar.gz::https://mirrors.huaweicloud.com/openharmony/os/7.0-Release/ohos-sdk-windows_linux-public.tar.gz")
-sha256sums=('130a438cbcddd46a2a5b09ee9925339cddf4cca99223329b860f96a5c72f338f')
-noextract=("ohos-sdk-${pkgver}.tar.gz")
+source=("ohos-sdk-${pkgver}-${_reldate}.tar.gz::https://mirrors.huaweicloud.com/openharmony/os/7.0-Release/ohos-sdk-windows_linux-public_${_reldate}.tar.gz")
+sha256sums=('6bf6ae1efe8de0e8bd15ddbd7fac58bcb54d9620262a541b9b219439317a4c42')
+noextract=("ohos-sdk-${pkgver}-${_reldate}.tar.gz")
 
 _prefix="/opt/ohos-sdk"
 
 package() {
     cd "${srcdir}"
     # 只从合包里取 linux 侧组件 zip（丢弃 windows/ 与 ohos/）
-    bsdtar -xf "ohos-sdk-${pkgver}.tar.gz" ohos-sdk/linux manifest_tag.xml
+    bsdtar -xf "ohos-sdk-${pkgver}-${_reldate}.tar.gz" ohos-sdk/linux manifest_tag.xml
 
     install -dm755 "${pkgdir}${_prefix}/${_api}"
     local _z
