@@ -1,0 +1,12 @@
+*.tar
+*.tar.*
+*.tgz
+*.zip
+*.log
+*.log.*
+*.sig
+
+*-LICENSE.md
+
+pkg/
+src/

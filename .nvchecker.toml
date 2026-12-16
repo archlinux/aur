@@ -1,0 +1,4 @@
+[openappa-bin]
+source = "git"
+git = "https://github.com/archestra-ai/OpenAPPA.git"
+prefix = "v"
