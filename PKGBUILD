@@ -1,7 +1,7 @@
 # Maintainer: nugget <vincent@sshmoi.com>
 
 pkgname=kickoutchi-bin
-pkgver=1.7.4
+pkgver=1.8.0
 pkgrel=1
 pkgdesc="TUI and CLI to see which process owns a local port and kill it safely (prebuilt)"
 arch=("x86_64" "aarch64")
@@ -16,8 +16,8 @@ _archive_x86_64="kickoutchi-x86_64-unknown-linux-gnu.tar.xz"
 _archive_aarch64="kickoutchi-aarch64-unknown-linux-gnu.tar.xz"
 source_x86_64=("${pkgname}-${pkgver}-x86_64-unknown-linux-gnu.tar.xz::${url}/releases/download/v${pkgver}/${_archive_x86_64}")
 source_aarch64=("${pkgname}-${pkgver}-aarch64-unknown-linux-gnu.tar.xz::${url}/releases/download/v${pkgver}/${_archive_aarch64}")
-sha256sums_x86_64=("25d4e17e951f1edceb13c718ff75a76f44541f1c4157c052eff0027929b1127a")
-sha256sums_aarch64=("00822d04558fdc558a106a96bf6639696f51beb56d9fa74dfb3b33a6bfbc5720")
+sha256sums_x86_64=("45768dce878160e04dd45c38617086dbd1b844c091d0a7248857fbaf301b4fed")
+sha256sums_aarch64=("79c929e82f7b3e6160f38a3cfef214e298dcf6c972eedf1c6c0ebeed845bc7f4")
 
 _dist_target() {
   case "${CARCH}" in
