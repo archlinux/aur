@@ -7,9 +7,9 @@
 # expect their sources, data and build/ output to live (upstream's setup never
 # installs system-wide and CMake has no install() rules).
 #
-# The commit is pinned for reproducibility; lilac moves it forward on new
-# upstream commits (the _commit diff line satisfies the AUR -git gate).
-# pkgver() describes the pinned commit with upstream's vX.Y.Z tags.
+# The upstream release tag is pinned for reproducibility; lilac moves it
+# forward when a new GitHub release appears (the _tag diff line satisfies
+# the AUR -git gate). The source is the release tarball from codeload.
 #
 # GPU architecture is NOT pinned: AUR users build from source on their own
 # machine, so build() detects the local AMD card with amdgpu-arch (or sysfs)
@@ -22,9 +22,9 @@
 # installation providing them works. The dashboard itself is pure Python and
 # is tested without a GPU; no model weights are bundled.
 pkgname=project-maya-rocm-git
-_commit=f8cbd3e0ba75bd661664dc146ea64ec5ea1017fb
-pkgver=1.2.19.r0.gf8cbd3e
-pkgrel=1
+_tag=v1.2.19
+pkgver=1.2.19
+pkgrel=2
 pkgdesc='Project Maya LLM inference server and dashboard (ROCm/HIP, host-native GPU target)'
 arch=('x86_64')
 url='https://github.com/mw00/project-maya'
@@ -52,28 +52,33 @@ depends=(
   'python-jsonschema'
 )
 # clang ships /usr/bin/amdgpu-arch, used for native GPU detection.
+# git is still needed at build time: upstream CMake FetchContent clones
+# strata_llamacpp even when our own source comes from a release tarball.
 makedepends=('git' 'cmake' 'ninja' 'patchelf' 'rocm-hip-sdk' 'clang')
 # The engine links a lot of HIP code; LTO across HIP/C++ objects is fragile.
 options=('strip' '!lto' '!debug')
 source=(
-  "project-maya::git+https://github.com/mw00/project-maya.git#commit=$_commit"
+  "project-maya-$_tag.tar.gz::https://codeload.github.com/mw00/project-maya/tar.gz/refs/tags/$_tag"
   'maya-rocm-wrapper.sh'
 )
 sha512sums=('SKIP'
             'SKIP')
 
 pkgver() {
-  cd "$srcdir/project-maya"
-  # Upstream tags are lightweight or annotated vX.Y.Z; HEAD may sit on a tag.
-  # git describe --long --tags yields e.g. v1.2.16-0-g58ad940.
-  if _v="$(git describe --long --tags --abbrev=7 2>/dev/null)"; then
-    printf '%s\n' "$_v" | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
-  else
-    printf 'r%s.g%s\n' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
-  fi
+  # The pinned tag is the version (v1.2.19 -> 1.2.19). A release tarball has
+  # no .git directory, so git describe is not available here.
+  printf '%s\n' "${_tag#v}"
 }
 
 prepare() {
+  # GitHub's tag tarball extracts to project-maya-<version>; normalize the
+  # directory name so build()/check()/package() keep using $srcdir/project-maya.
+  local _src
+  for _src in "$srcdir"/project-maya-*; do
+    [[ -d $_src ]] || continue
+    mv "$_src" "$srcdir/project-maya"
+    break
+  done
   cd "$srcdir/project-maya"
   # Nothing to patch; upstream sources build as-is with the flags in build().
   :
