@@ -2,9 +2,9 @@
 # Maintainer: Dominic Meiser [git at msrd0 dot de]
 
 _crate="faketty"
-_cratever="1.0.21"
+_cratever="1.0.22"
 pkgname="faketty"
-pkgver=1.0.21
+pkgver=1.0.22
 pkgrel=1
 pkgdesc='Wrapper to exec a command in a pty, even if redirecting the output'
 url='https://crates.io/crates/faketty'
@@ -13,8 +13,8 @@ license=('Apache-2.0' 'MIT')
 depends=('libgcc')
 makedepends=('cargo' 'cargo-auditable')
 
-source=("$_crate-$_cratever.tar.gz::https://static.crates.io/crates/faketty/1.0.21/download")
-sha512sums=('fc996e7eab621682c17625abf1b0e82029681d9f17100ae9f7266d34bc329c173329fbde5d4fafe98ce6d59db762b513d2bca82d19c2ba0dffedec81177662c3')
+source=("$_crate-$_cratever.tar.gz::https://static.crates.io/crates/faketty/1.0.22/download")
+sha512sums=('c10b5b43af0c722aaa35d7c616107aee2b0c56599a16f73d7034579034396f672a0f8510fa41b73da9a442119250cc352ceca43d04f6082351502b4cdd0ec7a5')
 
 # Tier 1 architectures supported by Rust (https://doc.rust-lang.org/nightly/rustc/platform-support.html#tier-1)
 arch=('aarch64' 'i686' 'x86_64')
