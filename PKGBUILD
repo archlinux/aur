@@ -2,7 +2,7 @@
 pkgname=kubectl-plugin_completion
 # renovate: datasource=github-releases depName=MartinSimango/kubectl-plugin_completion
 pkgver=0.1.2
-pkgrel=2
+pkgrel=3
 pkgdesc='kubectl plugin for allowing kubectl plugin completions'
 arch=('x86_64' 'aarch64')
 url='https://github.com/MartinSimango/kubectl-plugin_completion'
@@ -41,6 +41,7 @@ build() {
 
   cd "${pkgname}-${pkgver}"
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=main.} -linkmode external" \
     -o bin/ \
     ./...
