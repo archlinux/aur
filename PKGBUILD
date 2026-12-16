@@ -2,7 +2,7 @@
 
 pkgbase=cloud-fs-bin
 pkgname=(cloud-fs-bin clouddrive)
-pkgver=1.2.3
+pkgver=1.2.4
 pkgrel=1
 epoch=2
 pkgdesc="Unlocking the Unlimited Possibilities of Cloud Storage"
@@ -30,8 +30,8 @@ source=(
 )
 sha256sums=('c336f41e259916212c7fdd3e21a26a2faf94d725b5daf686bca501978efbf17e'
             'f2d0bffedcfcb542ee07eef4f797dc848703f6d63f0d7b837a89a190dcc09780'
-            '6588adac66b16cba89b83924378e794c5bfa2cd475ff86c263ccbcf0540e43bf'
-            '3f7643f3e8f91020e7ed9a7729b16cf740220d5860debe461d820507fe3dc884')
+            '73790f4b99f41fb7a4d9efff7a3750d05af6d7a8d4c095e001ed06bf3de6fad9'
+            '549ec38f39b035faa1ca4d17f3477108776828eab42dabc600346133b3f3e626')
 noextract=(
     clouddrive-${epoch}-x86_64-${pkgver}.tgz
     clouddrive-${epoch}-aarch64-${pkgver}.tgz
