@@ -1,6 +1,6 @@
 # Maintainer: 4s3ti <4s3ti@4s3ti.net>
 
-_pkgver=1.13.0
+_pkgver=1.14.0
 # _tag and _appimage are rewritten by precommit.sh from the actual GitHub release,
 # because upstream tag/asset naming is inconsistent. Only bump _pkgver by hand.
 _tag="v${_pkgver}"
@@ -10,7 +10,7 @@ _udev_rules="/etc/udev/rules.d/60-dygma.rules"
 
 pkgname="bazecor"
 pkgver=${_pkgver/-/.}
-pkgrel=3
+pkgrel=1
 pkgdesc="Graphical configurator for Dygma keyboards"
 url="https://github.com/Dygmalab/Bazecor"
 license=("GPL-3.0-only")
@@ -24,7 +24,7 @@ noextract=("${_appimage}")
 # https://github.com/Dygmalab/Bazecor/releases/download/v1.4.0-rc4/Bazecor-1.4.0-rc.4-x64.AppImage
 source=("${url}/releases/download/${_tag}/${_appimage}"
   "60-dygma.rules")
-sha256sums=('22e6abe94bfa81f421e26ff0b5826cccfee598fdd92572e6f8b8022498ece62f'
+sha256sums=('87f7b1c19165fefdacc51945fe09af4002a897e122a14830b272961fd90fec37'
             'fb41ab779d29b04af7957dc773c3d516c70b7a2730e56b57163959e3d6b83245')
 
 prepare() {
