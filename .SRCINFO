@@ -10,6 +10,7 @@ pkgbase = easycrypt-bin
 	depends = ocaml
 	depends = gmp
 	depends = mpfr
+	depends = pcre2
 	depends = why3-bin
 	options = !strip
 	options = !debug

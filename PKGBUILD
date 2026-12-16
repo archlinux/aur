@@ -17,6 +17,7 @@ depends=(
   'ocaml'
   'gmp'
   'mpfr'
+  'pcre2'
   'why3-bin'
 )
 
