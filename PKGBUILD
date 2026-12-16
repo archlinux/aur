@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="TUI for Github Pull Requests"
 
-pkgver=1.0.8
+pkgver=1.0.9
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=(!strip)
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('ba2c375013f65696481c95d63ba769913e8817fc30ea26f8f59eabd531697893')
-sha256sums_aarch64=('d4daf2f6ca97f27652505f63cda56f58c49282e18f0d81cd7dfec2ab706c18ce')
+sha256sums_x86_64=('220a3a8ef94b2b1d9e1cd456fc85f70ba0fd485921a329be720765b880ae3778')
+sha256sums_aarch64=('1517f2d1dc885bf56c0e0e8f6357c12f9035dc525fc95294bb419e3dafcbe4f9')
 
 
 package() {
