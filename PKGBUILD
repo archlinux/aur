@@ -1,6 +1,6 @@
 # Maintainer: Bruce Zhang <BruceZhang1993@users.noreply.github.com>
 pkgname=open-inphic-driver
-pkgver=0.5.1
+pkgver=0.5.2
 pkgrel=1
 pkgdesc='Unofficial settings and firmware upgrade tool for INPHIC mice'
 arch=('any')
@@ -11,8 +11,10 @@ makedepends=('python-build' 'python-installer' 'python-setuptools')
 checkdepends=('python-pytest')
 optdepends=('bluez: Bluetooth battery status'
             'innoextract: extract firmware from the vendor installer')
-source=("open-inphic-driver-v0.5.1.tar.gz::https://github.com/BruceZhang1993/open-inphic-driver/archive/refs/tags/v0.5.1.tar.gz"
+source=("open-inphic-driver-v0.5.2.tar.gz::https://github.com/BruceZhang1993/open-inphic-driver/archive/refs/tags/v0.5.2.tar.gz"
         'open-inphic.desktop')
+
+export PYTHONNOUSERSITE=1
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -39,5 +41,5 @@ package() {
   install -Dm644 "$srcdir/open-inphic.desktop" "$pkgdir/usr/share/applications/open-inphic.desktop"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
-sha256sums=('ea24e91d0cc7905c5c3bd2e8216e1a655c3a39d4ab5c690964431aa56ba257df'
-            '022438a9257bfd2c70e4f9b1bf0d8212d0408d1dc4c3028ce9e67dd45d0db2bd')
+sha256sums=('cc67e456995a77c0eff1dd785477e7c7da2b89154adf3f2beb79cff3c2faf335'
+            '0a1cbc51be31b38e97897017af81af1a35edeff3a1973d8b8502d3d3dc1ae5a0')
