@@ -25,7 +25,6 @@ pkgbase = ura-git
 	depends = spdlog
 	optdepends = foot: default terminal in init.js
 	optdepends = git: install and upgrade plugins via ura plugin
-	optdepends = typescript: compile TypeScript plugins via ura plugin install
 	provides = ura
 	conflicts = ura
 	source = ura-git::git+https://github.com/levinion/ura.git
