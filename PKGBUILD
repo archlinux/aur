@@ -2,7 +2,7 @@
 
 pkgname=rhythmbox-albumartist-filter
 _foldername=albumartistfilter
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
 pkgdesc="Album Artist filtering plugin for Rhythmbox"
 arch=('x86_64')
@@ -10,7 +10,7 @@ url="https://github.com/username227/Rhythmbox-AlbumArtist-Filter"
 license=('GPL-3.0-or-later')
 depends=('rhythmbox' 'libpeas' 'python-gobject')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('eb5b951d887bc95a6e9f490fc266c0eef3b5bfd955e81d600d8696c09827268b')
+sha256sums=('5dab71263b5075284319ae8de75d1f0d1d8a84f36c24106dbe833b9409239104')
 
 package() {
     cd "${srcdir}/Rhythmbox-AlbumArtist-Filter-${pkgver}"
