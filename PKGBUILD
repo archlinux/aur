@@ -2,7 +2,7 @@
 
 pkgname=helixscreen-bin
 _pkgname=helixscreen
-pkgver=1.1.3
+pkgver=1.1.4
 pkgrel=1
 pkgdesc="Touchscreen interface for Klipper 3D printers, running in a desktop window"
 arch=('x86_64')
@@ -41,7 +41,7 @@ source=(
   "${_pkgname}.desktop"
 )
 noextract=("${_pkgname}-${pkgver}.zip")
-sha256sums=('bbf522acb0f614269a1c173baaab48be4660139badfb955475697771fc9d36cf'
+sha256sums=('09165fc663d268c9670bcf4968ef1151d81a372e32494d88d9835e87cc015ae1'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
             '38a4cd71ca3b568105504857463dc68508894a5ad03cca2ee0c86f4f6cbedf06'
             '17f859365a03201cef032d7aee6f685b1af07e6e20a3fe1a6b7f5d30fb62f7ce')
