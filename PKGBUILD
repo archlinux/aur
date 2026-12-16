@@ -1,6 +1,6 @@
 # Maintainer: kay-ws <a3.works@gmail.com>
 pkgname=bcon
-pkgver=1.9.0
+pkgver=1.9.1
 pkgrel=1
 pkgdesc="GPU-accelerated terminal emulator for Linux console (DRM/KMS)"
 arch=('x86_64')
@@ -45,7 +45,7 @@ optdepends=(
 
 source=("bcon-${pkgver}.tar.gz::https://github.com/sanohiro/bcon/archive/refs/tags/v${pkgver}.tar.gz"
         "bcon-default.toml")
-sha256sums=('5663c86fba21345b436747ade6d42fec1628e0ec986497c843e1e79c49cdee30'
+sha256sums=('83d70b21b566ac4c59d7f2ff738d68eef04cfb849c46ee101d088b65bfc3a639'
             'bb6638795c3a1844a04b202a98f7e112315ecc8031a43f2fb2e163ec949fb094')
 
 prepare() {
