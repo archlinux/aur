@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Open INPHIC
+Comment=Configure INPHIC mice from the system tray
+Comment[zh_CN]=通过系统托盘配置英菲克鼠标
+Exec=open-inphic-gui
+Icon=input-mouse
+Terminal=false
+Categories=Settings;HardwareSettings;
