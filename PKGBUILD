@@ -2,18 +2,20 @@
 pkgname=dbrust
 pkgver=0.1.1
 pkgrel=1
-pkgdesc="Lightweight database desktop client (PostgreSQL, SQL Server, ClickHouse, Redis, MongoDB)"
+pkgdesc="Lightweight database desktop client (PostgreSQL, SQL Server, ClickHouse, Redis, MongoDB, SQLite)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/edoaurahman/DbRust"
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'openssl' 'zlib' 'zstd' 'brotli'
+depends=('gcc-libs' 'glibc' 'openssl' 'sqlite' 'zlib' 'zstd' 'brotli'
          'libxkbcommon' 'hicolor-icon-theme')
 makedepends=('cargo')
 optdepends=('vulkan-icd-loader: GPU rendering via Vulkan'
             'libglvnd: GPU rendering via OpenGL'
             'wayland: Wayland session support'
             'libx11: X11 session support'
-            'gnome-keyring: save passwords in the OS keyring (or KeePassXC/KWallet with Secret Service)')
+            'gnome-keyring: save passwords in the OS keyring (or KeePassXC/KWallet with Secret Service)'
+            'zenity: file picker for SQLite databases'
+            'kdialog: file picker for SQLite databases (KDE)')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('ad4cefa424182b8f1602e35c54e3570b71e1b5f88070c5efe1664c06d0826ed2')
 
