@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A modern terminal calendar with two-way sync (Google, iCloud, CalDAV)"
 
-pkgver=0.2.6
+pkgver=0.2.7
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -31,7 +31,7 @@ install="${_appname}.install"
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
-sha256sums_x86_64=('94b3631a7c812120ab2b1f0c73bc7e01565395598031976fc0338ae91e774802')
+sha256sums_x86_64=('c924f7f0965469e6817f74fe1fa76446922628cd87adfb164842429b55bcb108')
 
 
 package() {
