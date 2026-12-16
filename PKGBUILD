@@ -1,7 +1,7 @@
 # Maintainer: Brandon Doornbos <b.doornbos at pm dot me>
 # Co-maintainer: Benoit Brummer (Trougnouf) <trougnouf@gmail.com>
 pkgname=cfait-bin
-pkgver=1.2.1
+pkgver=1.2.2
 pkgrel=1
 pkgdesc="Powerful, fast and elegant task / TODO manager. (GUI & TUI, CalDAV & local)"
 arch=('x86_64')
@@ -27,14 +27,14 @@ optdepends=(
 )
 
 options=('!strip' '!emptydirs')
-source=("https://github.com/trougnouf/cfait/releases/download/v${pkgver}/cfait-linux-v${pkgver}.tar.gz")
-sha256sums=('019b8f46a061c2e040e2ffcc1eb2356a80c3e1219a312756677abdce5303dacd')
+source=("${url}/releases/download/v${pkgver}/cfait-linux-v${pkgver}.tar.xz")
+sha256sums=('b6fd925cdb9bcc1fff49ce2e00b3bb5babaae17dc2ec18b8ea5d5ceaa305b8dd')
 replaces=('rustycal' 'rustache' 'fairouille')
 provides=('cfait' 'cfait-gui')
 conflicts=('cfait')
 
 package() {
-    cd "cfait-v${pkgver}"
+    cd "cfait-linux-${pkgver}"
 
     install -Dm755 cfait -t "${pkgdir}/usr/bin/"
     install -Dm755 cfait-gui -t "${pkgdir}/usr/bin/"
