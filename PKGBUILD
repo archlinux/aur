@@ -1,7 +1,7 @@
 # Maintainer: Nikos Toutountzoglou <nikos.toutou@protonmail.com>
 
 pkgname=tsduck-bin
-_pkgver=3.45-4798
+_pkgver=3.46-5001
 pkgver="${_pkgver%-*}"
 pkgrel=1
 pkgdesc="MPEG Transport Stream Toolkit"
@@ -33,10 +33,10 @@ source_aarch64=(
   "https://github.com/tsduck/tsduck/releases/download/v${_pkgver}/tsduck-${_pkgver}.fc44.aarch64.rpm"
   "https://github.com/tsduck/tsduck/releases/download/v${_pkgver}/tsduck-devel-${_pkgver}.fc44.aarch64.rpm"
 )
-sha256sums_x86_64=('4c9fc820fe26c8210d7967529b74df67941a1c89ad5dc6ecb6c719d008579b10'
-                   '6fd860ea753b5d2283a4f2e82a07948696f1f4761fb4b1ad4c547b8edfa4654b')
-sha256sums_aarch64=('04c38f90f8f5dc1352652ff2b349ca32f17079f53933cb0647e6a9f2b30d4400'
-                    '27b00b171f47ddaacf0eef1313eb6061cf02ca55a3a11c24ad6eb846f9cea8d5')
+sha256sums_x86_64=('cc7e1fc26f4727b3f4a499f3e66e1ada27622b735ec30be9c7646218fd303da7'
+                   'c5ecac1356915bd5c5bcc8995c5d6ad04770b973cea3d5ac8a376681f5da7b9e')
+sha256sums_aarch64=('4ca84725c93806401957c5a6def6396e91cdc0dc0b102947be44a7b4b5f7d161'
+                    '171b722d53c5047dc2af350aac353b75cde28b3651d2c52b6219b1a7fc28c7f5')
 
 prepare() {
   # Move all libs to /usr/lib
