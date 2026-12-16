@@ -1,6 +1,6 @@
 pkgbase = lyrical
 	pkgdesc = Simple lyrics program for waybar and others
-	pkgver = 0.5.1
+	pkgver = 0.5.2
 	pkgrel = 1
 	url = https://github.com/tblelrd/lyrical
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = lyrical
 	depends = dbus
 	depends = libgcc
 	depends = openssl
-	source = lyrical-0.5.1.tar.gz::https://static.crates.io/crates/lyrical/lyrical-0.5.1.crate
-	sha256sums = c40d6bd42d6781fbb9beb1944e309eb29140e568d2edf25fb2c727ef15738251
+	source = lyrical-0.5.2.tar.gz::https://static.crates.io/crates/lyrical/lyrical-0.5.2.crate
+	sha256sums = 9f98ea40a34cd0930a99809bc583b94da41711e81e617e252dad8a988338f531
 
 pkgname = lyrical

@@ -1,8 +1,8 @@
-# Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
+# Maintainer: Luis Martinez <aur at lmartinez dot dev>
 # Contributor: hanchain <85230240+HanchaiN@users.noreply.github.com>
 
 pkgname=lyrical
-pkgver=0.5.1
+pkgver=0.5.2
 pkgrel=1
 pkgdesc='Simple lyrics program for waybar and others'
 arch=(x86_64)
@@ -11,7 +11,7 @@ license=(GPL-3.0-or-later)
 depends=(dbus libgcc openssl)
 makedepends=(cargo)
 source=("$pkgname-$pkgver.tar.gz::https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate")
-sha256sums=('c40d6bd42d6781fbb9beb1944e309eb29140e568d2edf25fb2c727ef15738251')
+sha256sums=('9f98ea40a34cd0930a99809bc583b94da41711e81e617e252dad8a988338f531')
 
 prepare() {
     cd "$pkgname-$pkgver"
