@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: 0BSD
 
 pkgname=mongreldb-viewer
-pkgver=1.10.0
+pkgver=1.11.0
 pkgrel=1
 _ortver=1.31.0
 pkgdesc='Desktop viewer for exploring MongrelDB databases'
@@ -33,7 +33,7 @@ source=(
   "onnxruntime-$_ortver-ThirdPartyNotices.txt::https://raw.githubusercontent.com/microsoft/onnxruntime/v$_ortver/ThirdPartyNotices.txt"
 )
 noextract=("onnxruntime-$_ortver-x86_64.tar.lzma2")
-sha256sums=('d05d360961bcff5a91120e6301a8338c65ab75aea03fb9f44de4d76349f4499d'
+sha256sums=('08b12d73487d4e0a1d7a2c0aca2139d65e7998b4bc1ecaa52bee90ffad88cf00'
             '10e74160895b60fa9efc6ee06d4ff1cec3852d940c4c0c87e60b1bd06a8bff26'
             '02aac0d3b4927026292088986d7a377c657c88761b1c068be217a67b35447678'
             '2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c'
