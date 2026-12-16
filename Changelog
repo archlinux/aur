@@ -1,11 +1,14 @@
 -------------------------------------------------------
  Changelog    : ssl-mgr
- Tags         : 8.3.0 ➙ 9.0.2
-              : 2026-12-03 ➙ 2026-12-16
+ Tags         : 8.4.0 ➙ 9.0.3
+              : 2026-12-05 ➙ 2026-12-16
               : 6 tags. See Docs for full changelog
 -------------------------------------------------------
 
- 2026-12-16   : 9.0.2
+ 2026-12-16   : 9.0.3
+              - 9.0.3** Improve --status output formatt of list of SANs
+
+ 2026-12-16   : 9.0.2, origin/master
               - **9.0.2**
             
                 * Code review, code improvements and bug fixes
@@ -52,7 +55,7 @@
                   Note that comments are lost in the auto conversion process but they remain
                   in the backed up original files.
 
- 2026-12-10   : 8.6.0, origin/master
+ 2026-12-10   : 8.6.0
               - **8.6.0**
                 * Fix html output
                   Long lines were wrapped at 80 columns.
@@ -86,10 +89,3 @@
                   See the manual section *Post Quantum Cryptography* for more information and examples.
  2026-12-04   ⋯
               - Add missed Changes-recent file
-
- 2026-12-03   : 8.3.0
-              - **8.3.0 : No More Diffie-Hellman**
-                * sslm-dhparm has been removed as it is no longer needed.
-            
-                  - Finite Field Diffie Hellman (which replaced earlier DH) as is now also deprecated.
-                  - See `RFC 10015 <https://www.rfc-editor.org/info/rfc10015/>`_

@@ -12,7 +12,7 @@ pkgname='ssl-mgr'
 pkgdesc='Manage (re)new certificates and handle DANE TLSA key rollover'
 _gitname='ssl-mgr'
 
-pkgver="9.0.2"
+pkgver="9.0.3"
 pkgrel=1
 url="https://github.com/gene-git/ssl-mgr"
 
@@ -67,7 +67,7 @@ validpgpkeys=( '7CCA1BA66669F3273DB52678E5B81343AB9809E1')   # Gene C
 
 #source=("git+https://github.com/gene-git/${_gitname}#tag=${pkgver}?signed")
 source=("git+https://github.com/gene-git/${_gitname}#tag=${pkgver}")
-sha512sums=('f249cc988d22972d38f5bcadb4dbdd85bb18aa44bd3f213ec5700891fde8fc85b1e7fb0d2ac3a7d81cd2314b07f2676ad0995b19497f49a66bdb3709d98ffd33')
+sha512sums=('003d04dd3cd2a53be85cc1b2ae4a50934b95d41561a984c1f348eb8e7a39d48248630838160707670e6cc79429e18740556a4f8270c6fa4b23ade9bdacf85868')
 
 build() {
     cd "${_gitname}"
