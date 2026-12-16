@@ -2,7 +2,7 @@
 
 pkgname=tclint-git
 pkgver=0.8.0.r6.g04b377d
-pkgrel=5
+pkgrel=6
 pkgdesc="Tcl linter, formatter and language server"
 arch=('any')
 url="https://github.com/nmoroze/tclint"
@@ -14,7 +14,7 @@ conflicts=('tclint')
 source=("${pkgname}::git+https://github.com/nmoroze/tclint.git"
 	"pygls-2.patch")
 sha256sums=('SKIP'
-	'a6719ad1589b3ab3923f4d071834574b2322d5ae66a51bbc6cb3e0a04cb4f681')
+	'0c68016acb53290bbd03df72945de3c7cf57c335e24dc141c6c21c0e599d6765')
 
 prepare() {
 	cd "${pkgname}"
