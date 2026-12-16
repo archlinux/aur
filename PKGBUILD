@@ -2,7 +2,7 @@
 pkgname=cyphernetes
 # renovate: datasource=github-releases depName=avitaltamir/cyphernetes
 pkgver=0.18.2
-pkgrel=2
+pkgrel=3
 pkgdesc='A Kubernetes Query Language'
 arch=('x86_64' 'aarch64')
 url='https://github.com/AvitalTamir/cyphernetes'
@@ -44,6 +44,7 @@ build() {
     (
       cd "./cmd/${i}"
       go build -v \
+    -buildvcs=false \
         -ldflags="${_x[*]/#/-X=main.} -linkmode external" \
         -o ../../bin/
     )
