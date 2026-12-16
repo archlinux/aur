@@ -2,7 +2,7 @@
 
 _pkgname=thunar
 pkgname=${_pkgname}-devel
-pkgver=4.21.8
+pkgver=4.21.9
 pkgrel=1
 pkgdesc='File manager for Xfce (development version)'
 arch=('i686' 'x86_64' 'armv7h' 'aarch64')
@@ -22,7 +22,7 @@ optdepends=('gvfs: trash support, mounting with udisks, and remote filesystems'
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 source=("https://archive.xfce.org/src/xfce/${_pkgname}/${pkgver%.*}/${_pkgname}-${pkgver}.tar.xz")
-sha256sums=('1251624d9418787a174d1896c231eb9782a2aea31390d4653b811535104c4f79')
+sha256sums=('7609b3e0510705a2ad97f99da38dedfda2d5f3d0b6ca72594840618f4bff9152')
 
 build() {
   local meson_options=(
