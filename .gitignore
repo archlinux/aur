@@ -1,0 +1,9 @@
+*
+
+!*.patch
+!.gitignore
+!.SRCINFO
+!foo2zjs.install
+!listweb.patch
+!PKGBUILD
+!unweb.patch

@@ -1,20 +1,21 @@
-# Maintainer: Ivan Shapovalov <intelfx@intelfx.name>
+# Maintainer: Fermín Olaiz <fermin@olaiz.net>
+# Contributor: Ivan Shapovalov <intelfx@intelfx.name>
 # Contributor: Peter Reschenhofer <peter.reschenhofer@gmail.com>
 # Contributor: Nicola Bignami <nicola@kernel-panic.no-ip.net>
 # Contributor: Muhammed Uluyol <uluyol0@gmail.com>
 
 pkgname=foo2zjs-nightly
 pkgver=20201127
-pkgrel=1
+pkgrel=2
 pkgdesc="foo2zjs Printer Drivers (automatically updated). Includes also foo2hp, foo2hbpl, foo2oak, foo2xqx, foo2qpdl, foo2slx, foo2hiperc and foo2lava drivers."
 url="http://foo2zjs.linkevich.net/"
-license=('GPL' 'custom')
-depends=('psutils' 'cups')
+license=('GPL-2.0-or-later' 'LicenseRef-foo2zjs-firmware')
+depends=('psutils' 'cups' 'ghostscript')
 conflicts=('foo2zjs')
 provides=('foo2zjs')
-replaces=('foo2zjs')
-makedepends=('unzip' 'bc' 'wget' 'foomatic-db-engine' 'ghostscript')
-optdepends=('tix: required by hplj10xx_gui.tcl')
+makedepends=('unzip' 'bc' 'wget' 'foomatic-db-engine')
+optdepends=('tk: required by hplj10xx_gui.tcl'
+            'tix: required by hplj10xx_gui.tcl')
 arch=('i686' 'x86_64')
 options=('!emptydirs' '!ccache')
 install='foo2zjs.install'
@@ -59,20 +60,8 @@ _firmware=(
         http://foo2zjs.linkevich.net/foo2zjs/icm/km2430.tar.gz
 )
 
-pkgver() {
-	local date=$(curl -s https://foo2zjs.linkevich.net | grep 'Current version' | awk '{print $3}')
-	if ! [[ "$date" ]]; then
-		error "Could not extract package last modification date '$date', please report this to the maintainer"
-		return 1
-	fi
-
-	date +%Y%m%d -u -d "$date"
-}
-
-# `source` is evaluated before `pkgver()`, so a lazy downloader will not re-download the existing source file even if version changes.
-# Hence, manually include `pkgver()` in the source file name so that it will be re-downloaded if version changes.
 source=(
-	"foo2zjs-$(pkgver).tar.gz::http://foo2zjs.linkevich.net/foo2zjs/foo2zjs.tar.gz"
+	"foo2zjs-$pkgver.tar.gz::http://foo2zjs.linkevich.net/foo2zjs/foo2zjs.tar.gz"
 	"${_patches[@]}"
 	"${_firmware[@]}"
 	'listweb.patch'
@@ -128,7 +117,7 @@ prepare() {
 		patch -Np1 -i "$srcdir/$p"
 	done
 
-	msg "Processing pre-downloaded 'getweb' firmware"
+	echo "Processing pre-downloaded 'getweb' firmware"
 
 	make getweb
 	chmod 755 getweb
@@ -138,7 +127,6 @@ prepare() {
 	readarray -t _new_firmware < <(./listweb all | sort -u)
 	if [[ "${_new_firmware[*]}" != "${_firmware[*]}" ]]; then
 		echo "_firmware=("; printf "\t%s\n" "${_new_firmware[@]}"; echo ")"
-		#error "Firmware list changed in upstream:\n$(diff -u <(printf '%s\n' "${_firmware[@]}") <(printf '%s\n' "${_new_firmware[@]}"))\n\nPlease report this to the maintainer."
 		return 1
 	fi
 
