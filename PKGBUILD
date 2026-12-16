@@ -2,7 +2,7 @@
 
 _pkgname=tumbler
 pkgname=${_pkgname}-devel
-pkgver=4.21.1
+pkgver=4.21.2
 pkgrel=1
 pkgdesc="D-Bus service for applications to request thumbnails"
 arch=('i686' 'x86_64' 'armv7h' 'aarch64')
@@ -11,7 +11,7 @@ license=('GPL-2.0-or-later')
 groups=('xfce4-devel')
 depends=('gdk-pixbuf2' 'libxfce4util')
 makedepends=('meson' 'glib2-devel' 'ffmpegthumbnailer' 'poppler-glib' 'libgsf'
-             'libopenraw' 'freetype2' 'libgepub')
+             'libopenraw' 'freetype2' 'libgepub' 'xfce4-dev-tools')
 optdepends=('ffmpegthumbnailer: for video thumbnails'
             'poppler-glib: for PDF thumbnails'
             'libgsf: for ODF thumbnails'
@@ -22,7 +22,7 @@ provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 backup=('etc/xdg/tumbler/tumbler.rc')
 source=("https://archive.xfce.org/src/xfce/${_pkgname}/${pkgver%.*}/${_pkgname}-${pkgver}.tar.xz")
-sha256sums=('0f499f79a2a7ee49726a433584dd8a680d514101b72bd1b003360611ce1dc244')
+sha256sums=('bde729f23b80c9e021211978da8fe7628b64a04908ea461b826c234dae428705')
 
 build() {
   local meson_options=(

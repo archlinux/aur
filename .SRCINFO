@@ -1,6 +1,6 @@
 pkgbase = tumbler-devel
 	pkgdesc = D-Bus service for applications to request thumbnails
-	pkgver = 4.21.1
+	pkgver = 4.21.2
 	pkgrel = 1
 	url = https://docs.xfce.org/xfce/tumbler/start
 	arch = i686
@@ -17,6 +17,7 @@ pkgbase = tumbler-devel
 	makedepends = libopenraw
 	makedepends = freetype2
 	makedepends = libgepub
+	makedepends = xfce4-dev-tools
 	depends = gdk-pixbuf2
 	depends = libxfce4util
 	optdepends = ffmpegthumbnailer: for video thumbnails
@@ -25,10 +26,10 @@ pkgbase = tumbler-devel
 	optdepends = libopenraw: for RAW thumbnails
 	optdepends = freetype2: for font thumbnails
 	optdepends = libgepub: for epub thumbnails
-	provides = tumbler=4.21.1
+	provides = tumbler=4.21.2
 	conflicts = tumbler
 	backup = etc/xdg/tumbler/tumbler.rc
-	source = https://archive.xfce.org/src/xfce/tumbler/4.21/tumbler-4.21.1.tar.xz
-	sha256sums = 0f499f79a2a7ee49726a433584dd8a680d514101b72bd1b003360611ce1dc244
+	source = https://archive.xfce.org/src/xfce/tumbler/4.21/tumbler-4.21.2.tar.xz
+	sha256sums = bde729f23b80c9e021211978da8fe7628b64a04908ea461b826c234dae428705
 
 pkgname = tumbler-devel
