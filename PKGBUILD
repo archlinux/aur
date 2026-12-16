@@ -6,7 +6,7 @@
 # and pushes this file to aur.archlinux.org on every release.
 
 pkgname=oynix-bin
-pkgver=5.5.0
+pkgver=5.5.1
 pkgrel=1
 pkgdesc="Fast, private web browser (Rust + QML, Qt 6.12) with Chrome/Firefox extension support (prebuilt)"
 arch=('x86_64')
@@ -23,7 +23,7 @@ conflicts=('oynix')
 options=(!strip !debug)
 noextract=("oynix-${pkgver}-1-x86_64.pkg.tar.zst")
 source=("oynix-${pkgver}-1-x86_64.pkg.tar.zst::${url}/releases/download/v${pkgver}/oynix-${pkgver}-1-x86_64.pkg.tar.zst")
-sha256sums=('b606944b77bdee989895a3d5d51b46d222b939fe4c3e9b995d737c1c53d42d5b')
+sha256sums=('13f8a5de80d149a6cd0a00d79634db889a0d0b8d34dbca9df766259bf495ace6')
 
 package() {
   bsdtar -xf "oynix-${pkgver}-1-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude '.PKGINFO' --exclude '.BUILDINFO' --exclude '.MTREE' --exclude '.INSTALL'

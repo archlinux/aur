@@ -1,6 +1,6 @@
 pkgbase = oynix-bin
 	pkgdesc = Fast, private web browser (Rust + QML, Qt 6.12) with Chrome/Firefox extension support (prebuilt)
-	pkgver = 5.5.0
+	pkgver = 5.5.1
 	pkgrel = 1
 	url = https://github.com/trail-b1az3r/OyNIx
 	arch = x86_64
@@ -29,10 +29,10 @@ pkgbase = oynix-bin
 	optdepends = nvidia-utils: Vulkan on NVIDIA
 	provides = oynix
 	conflicts = oynix
-	noextract = oynix-5.5.0-1-x86_64.pkg.tar.zst
+	noextract = oynix-5.5.1-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = oynix-5.5.0-1-x86_64.pkg.tar.zst::https://github.com/trail-b1az3r/OyNIx/releases/download/v5.5.0/oynix-5.5.0-1-x86_64.pkg.tar.zst
-	sha256sums = b606944b77bdee989895a3d5d51b46d222b939fe4c3e9b995d737c1c53d42d5b
+	source = oynix-5.5.1-1-x86_64.pkg.tar.zst::https://github.com/trail-b1az3r/OyNIx/releases/download/v5.5.1/oynix-5.5.1-1-x86_64.pkg.tar.zst
+	sha256sums = 13f8a5de80d149a6cd0a00d79634db889a0d0b8d34dbca9df766259bf495ace6
 
 pkgname = oynix-bin
