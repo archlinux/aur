@@ -1,6 +1,6 @@
 pkgbase = essc-git
 	pkgdesc = Universal, ultra-lightweight hybrid systems programming language (E// compiler and bytecode VM)
-	pkgver = 0.4.0.r0.g6603074
+	pkgver = nightly.r0.g7e1073c
 	pkgrel = 1
 	url = https://github.com/AndresDev859674/e-lang
 	arch = x86_64
