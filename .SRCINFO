@@ -1,7 +1,7 @@
 pkgbase = hplip-plugin
 	pkgdesc = Binary plugin for HPs hplip printer driver library
 	pkgver = 3.26.10
-	pkgrel = 1
+	pkgrel = 2
 	url = https://developers.hp.com/hp-linux-imaging-and-printing/binary_plugin.html
 	arch = x86_64
 	arch = aarch64

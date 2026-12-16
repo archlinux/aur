@@ -5,7 +5,7 @@
 
 pkgname=hplip-plugin
 pkgver=3.26.10
-pkgrel=1
+pkgrel=2
 pkgdesc="Binary plugin for HPs hplip printer driver library"
 arch=(x86_64 aarch64 armv6h armv7h i686)
 url="https://developers.hp.com/hp-linux-imaging-and-printing/binary_plugin.html"
@@ -50,7 +50,7 @@ package() {
   esac
   local _firmware="$pkgdir$_home/data/firmware"
   local _license="$pkgdir$_home/data/plugins"
-  local _print="$pkgdir$_home/print/plugins"
+  local _print="$pkgdir$_home/prnt/plugins"
   local _scan="$pkgdir$_home/scan/plugins"
   local _fax="$pkgdir$_home/fax/plugins"
   local _sane="$pkgdir/usr/lib/sane"
