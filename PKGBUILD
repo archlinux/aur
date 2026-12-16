@@ -1,55 +1,42 @@
-# Maintainer: mdmrk <mariodavo.20@gmail.com>
+# Maintainer: Rodney Osodo <socials@rodneyosodo.com>
+
+# Prebuilt Ladybird from master: CI builds ladybird-nightly-git, attaches it to a GitHub Release, and publishes this
+# PKGBUILD to the AUR with pkgver and sha256sums filled in (see .github/workflows/ladybird.yml). The values below are
+# placeholders.
 
 pkgname=ladybird-nightly-bin
-_pkgname=ladybird
-pkgver=r72241.7fb65283c23
-_shortcommit=7fb65283c23
+pkgver=r101715.cb983de798
 pkgrel=1
-pkgdesc="Nightly release of the Ladybird web browser"
-arch=('x86_64')
-url="https://github.com/LadybirdBrowser/ladybird"
-license=('BSD-2-Clause')
-options=('!strip')
-provides=('ladybird')
-conflicts=('ladybird' 'ladybird-git')
+pkgdesc='Truly independent web browser, prebuilt from the latest master'
+arch=(x86_64)
+url='https://ladybird.org'
+license=(BSD-2-Clause)
 depends=(
-  curl
+  gcc-libs
+  glibc
   libgl
-  simdutf-git
+  libpulse
   qt6-base
-  qt6-multimedia
-  qt6-tools
-  qt6-wayland
+  qt6-positioning
   ttf-liberation
+  wayland
+  xcb-util-wm
 )
-source=(
-  "ladybird-nightly-${pkgver}.tar.zst::https://github.com/mdmrk/ladybird-nightly-bin/releases/download/vr72235.1a3635cda57/ladybird-nightly-r72235.1a3635cda57.tar.zst"
+optdepends=(
+  'ffmpeg: audio and video playback'
+  'qt6-wayland: native Wayland support'
 )
-sha256sums=(
-  'SKIP'
-)
+provides=(ladybird)
+conflicts=(ladybird ladybird-nightly-git)
+options=(!strip !debug)
+_repo=rodneyosodo/PKGBUILDs
+_file="ladybird-nightly-$pkgver-$CARCH.pkg.tar.zst"
+source=("$_file::https://github.com/$_repo/releases/download/ladybird-nightly-$pkgver/$_file")
+noextract=("$_file")
+sha256sums=('0aa1c61ed82003743a95efceeb59e4067238044249c5f9790cb03b13b5ced64a')
 
 package() {
-  install -d "${pkgdir}/opt"
-  cp -a "${srcdir}/opt/ladybird" "${pkgdir}/opt/"
-
-  install -d "${pkgdir}/usr"
-  mv "${pkgdir}/opt/ladybird/usr/share" "${pkgdir}/usr/"
-
-  sed -i 's#^Exec=.*#Exec=/opt/ladybird/usr/bin/Ladybird %U#' \
-    "${pkgdir}/usr/share/applications/org.ladybird.Ladybird.desktop"
-
-  sed -i 's#^Exec=.*#Exec=/opt/ladybird/usr/bin/Ladybird %U#' \
-    "${pkgdir}/usr/share/applications/org.ladybird.Ladybird.desktop"
-
-  sed -i 's#^Icon=.*#Icon=org.ladybird.Ladybird#' \
-    "${pkgdir}/usr/share/applications/org.ladybird.Ladybird.desktop"
-
-  install -d "${pkgdir}/usr/bin"
-  ln -s /opt/ladybird/usr/bin/Ladybird "${pkgdir}/usr/bin/ladybird"
-
-  install -Dm644 "${srcdir}/opt/ladybird/usr/share/licenses/ladybird-nightly-build/LICENSE" \
-    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-  
-  rm -rf "${pkgdir}/usr/share/licenses/ladybird-nightly-build"
+  bsdtar -xf "$srcdir/$_file" -C "$pkgdir" \
+    --exclude .PKGINFO --exclude .BUILDINFO --exclude .MTREE --exclude .INSTALL
+  mv "$pkgdir/usr/share/licenses/ladybird-nightly-git" "$pkgdir/usr/share/licenses/$pkgname"
 }
