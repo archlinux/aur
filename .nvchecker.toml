@@ -1,0 +1,5 @@
+[audiotop-bin]
+source = "github"
+github = "aroum/audiotop"
+use_latest_release = true
+prefix = "v"
