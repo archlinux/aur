@@ -4,7 +4,7 @@
 
 pkgname=capture-studio-bin
 _pkgname=tenzen
-pkgver=0.1.54
+pkgver=0.1.55
 pkgrel=1
 pkgdesc="Record and edit product demos: cut pauses, add zooms and captions (upstream Flatpak bundle)"
 arch=('x86_64')
@@ -22,7 +22,7 @@ options=('!strip' '!debug')
 _bundle="Capture-Studio-${pkgver}-linux-x64.flatpak"
 source=("${_bundle}::https://downloads.tenzen.studio/desktop/stable/linux/${pkgver}/${_bundle}")
 noextract=("${_bundle}")
-sha256sums=('6df1b970df757f670e74ed7f1ba183a835eba26547c56faf2e893b24c947e7c7')
+sha256sums=('2a244e61e896af8cff34880e84d98b62bdc094f8ba51ba98f2e422b42f234d24')
 
 prepare() {
   # A Flatpak bundle is an OSTree static delta carrying a single commit:
