@@ -3,15 +3,15 @@
 pkgname=dux-greeter-git
 _pkgname=dux-greeter
 _binname=dms-greeter
-pkgver=2.1.0.r0.gcc00abd
-pkgrel=3
+pkgver=2.1.0.r51.g34fad52
+pkgrel=1
 pkgdesc='Greetd login screen with the Dux Shell aesthetic (git)'
 arch=('x86_64' 'aarch64')
 url="https://github.com/duxlabs-dev/$_pkgname"
 license=('MIT')
 depends=(
     'greetd'
-    'libdux-qt-base.so'
+    'libdux-qt-runtime.so'
     'qt6-declarative'
 )
 optdepends=(
