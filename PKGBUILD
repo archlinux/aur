@@ -1,12 +1,12 @@
 # Maintainer: Imperator Storm <imperatorstorm11@protonmail.com>
 pkgname=3beans-git
-pkgver=r234.059f190
-pkgrel=2
+pkgver=r252.43b92eb
+pkgrel=1
 pkgdesc="A low-level 3DS emulator"
 arch=(x86_64 aarch64)
 url="https://github.com/Hydr8gon/3Beans"
 license=('GPL-3.0-or-later')
-depends=(wxwidgets-gtk3-git # HACK: replace with wxwidgets-gtk3>=3.3.2
+depends=(wxwidgets-gtk3
 portaudio
 libepoxy)
 makedepends=(git)

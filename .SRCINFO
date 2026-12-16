@@ -1,13 +1,13 @@
 pkgbase = 3beans-git
 	pkgdesc = A low-level 3DS emulator
-	pkgver = r234.059f190
-	pkgrel = 2
+	pkgver = r252.43b92eb
+	pkgrel = 1
 	url = https://github.com/Hydr8gon/3Beans
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-or-later
 	makedepends = git
-	depends = wxwidgets-gtk3-git
+	depends = wxwidgets-gtk3
 	depends = portaudio
 	depends = libepoxy
 	provides = 3beans
