@@ -3,7 +3,7 @@
 #
 
 pkgname=cevomapgen
-pkgver=45
+pkgver=46
 pkgrel=1
 pkgdesc="External Random Map Generator for C-evo"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ depends=('qt6pas' 'glibc' 'libx11' 'hicolor-icon-theme')
 makedepends=('fpc' 'lazarus-qt6')
 source=(https://sourceforge.net/projects/$pkgname/files/Source/$pkgname-$pkgver.tar.xz)
 # source=("$pkgname-$pkgver".tar.xz)
-sha256sums=('1dd5e9c4344fd4180e1122326d9758d225e4aafa58a384c0883f2716f4fbbdee')
+sha256sums=('84838d9cf7d59964de5bd1fbfd412652d7ef399951d82ae28a2ebe7a5e0a54fd')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
