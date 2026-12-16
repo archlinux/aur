@@ -1,6 +1,6 @@
 pkgbase = lianwalld-bin
-	pkgdesc = LianWall daemon - built-in Vulkan image/video wallpaper engine
-	pkgver = 6.0.4
+	pkgdesc = LianWall daemon - built-in Vulkan multi-output image/video wallpaper engine
+	pkgver = 7.0.0
 	pkgrel = 1
 	url = https://github.com/Yueosa/lianwall
 	arch = x86_64
@@ -19,11 +19,11 @@ pkgbase = lianwalld-bin
 	optdepends = mpvpaper>=1.9: optional external video backend
 	optdepends = nvidia-utils: NVIDIA VRAM monitoring
 	optdepends = rocm-smi-lib: AMD VRAM monitoring
-	provides = lianwalld=6.0.4
+	provides = lianwalld=7.0.0
 	conflicts = lianwalld
 	options = !strip
 	options = !debug
-	source = https://github.com/Yueosa/lianwall/releases/download/v6.0.4/lianwalld_6.0.4_linux_x86_64
-	sha256sums = 451e6a4f5ac5c95982849061cf0c26e4c2319ce4eff7a7e35a1639fdc0fd3fe2
+	source = https://github.com/Yueosa/lianwall/releases/download/v7.0.0/lianwalld_7.0.0_linux_x86_64
+	sha256sums = 1149a8517fbab8b7aac338a582ee6d230eef68874567fbb2a45b9e8f9a43114b
 
 pkgname = lianwalld-bin
