@@ -1,7 +1,7 @@
 # Maintainer: William Tang <ttc0419@outlook.com>
 
 pkgname=bricscad
-pkgver=26.2.03
+pkgver=27.1.07
 pkgrel=1
 pkgdesc="CAD Software for People Who Build the Future"
 arch=('x86_64')
@@ -9,12 +9,12 @@ url='https://www.bricsys.com/'
 license=('custom')
 
 conflicts=('bricscad-cn')
-depends=('alsa-lib' 'glu' 'gtk3' 'libsecret' 'libsm' 'libxcrypt-compat' 'libxkbcommon-x11' 'libxkbfile' 'libxml2-legacy' 'nss' 'xcb-util-cursor' 'xcb-util-keysyms' 'xcb-util-wm')
-optdepends=('bricscad-communicator>=26: Addtional import/export file format support')
+depends=('alsa-lib' 'glu' 'gtk3' 'libatomic' 'libgomp' 'libsecret' 'libsm' 'libxcrypt-compat' 'libxkbcommon-x11' 'libxkbfile' 'nss' 'openssl-3' 'xcb-util-cursor' 'xcb-util-keysyms' 'xcb-util-wm')
+optdepends=('bricscad-communicator>=27: Addtional import/export file format support')
 
 DLAGENTS+=('manual::/usr/bin/echo \ \ Note: Please download the package manually from the official website')
-source=("manual://BricsCAD-V${pkgver}-1-en_US-amd64.deb")
-sha256sums=('6d8eb84f9ae1cc31313b036ac6c5e176acb455a6af9a4221f32143ec7e9a3c03')
+source=("manual://BricsCAD-V${pkgver}-1-x64-en_US.deb")
+sha256sums=('b9a4ad216e01fffaf047ceccb3554d7b7b8598014399b7f6ecd2a7327a94333e')
 
 options=(!strip)
 install='bricscad.install'
