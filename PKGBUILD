@@ -1,7 +1,7 @@
 # Maintainer: Brody <archfan at brodix dot de>
 
 pkgname=python-google-cloud-core
-pkgver=2.8.0
+pkgver=2.9.2
 pkgrel=1
 pkgdesc='Google Cloud API client core library'
 _pkgname=${pkgname#python-}
@@ -25,7 +25,7 @@ makedepends=(
 )
 optdepends=('python-grpcio: for grpc support')
 source=(${pkgname}-${pkgver}.tar.gz::${url%/tree*}/archive/${_pkgname}-v${pkgver}.tar.gz)
-b2sums=('da9924b89bb2f3977b9f7bb109c6f59a0b4c75fb80d5815faebb72968ec20d0c9e93da9d78adc9b7e8e448c098983218a855251d19efa265a830231707866636')
+b2sums=('d04315d20b1f73f9f82e882bd7e670b037781ff6758cba483de8b679b65694662f60df1e3ff515b7a8e27311173f3dfd643d9cf212d37a452bebc2f4b619c9ae')
 
 build() {
   cd ${_reponame}-${_pkgname}-v${pkgver}/packages/${_pkgname}
