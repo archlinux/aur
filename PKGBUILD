@@ -1,5 +1,5 @@
 pkgname=essc-git
-pkgver=nightly.r0.g7e1073c
+pkgver=nightly.r1.gbc9015c
 pkgrel=1
 pkgdesc="Universal, ultra-lightweight hybrid systems programming language (E// compiler and bytecode VM)"
 arch=('x86_64' 'i686' 'aarch64' 'riscv64')
