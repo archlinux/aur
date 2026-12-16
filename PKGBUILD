@@ -5,7 +5,7 @@ _gitname=xnvme
 _pkgname="${_gitname}"
 pkgname="${_pkgname}-nosystemd-git"
 pkgver=0.8.1+54.r2639.20261215.465156d8
-pkgrel=1
+pkgrel=2
 pkgdesc="Cross-platform libraries and tools for NVMe devices. Build without systemd dependencies from latest git checkout."
 arch=('x86_64' 'i686')
 url="https://xnvme.io"
@@ -18,6 +18,7 @@ depends=(
   'libuuid.so'
   #'libvfn'  # Fails to build if `-Dwith-libvfn=enabled`, so disabled and do not depend on it.
   'numactl'
+  'openssl'
   'glibc'
   'rdma'    # Provided by 'rdma-core'.
   #'spdk'    # Is downloaded and built from source anyway.
