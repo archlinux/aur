@@ -3,7 +3,7 @@
 # Contributor: Alexandr Parkhomenko <it@52tour.ru>
 
 pkgname=python-orange-canvas-core
-pkgver=0.2.10
+pkgver=0.2.11
 pkgrel=1
 pkgdesc="Orange Canvas core workflow editor."
 arch=('x86_64')
@@ -27,13 +27,12 @@ depends=(
   'python-pip>=18'
   'python-dictdiffer'
   'python-qasync>=0.10.0'
-  'python-typing_extensions'
   'python-packaging'
   'python-numpy'
   'python-truststore'
 )
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/biolab/orange-canvas-core/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('6eee9ab37012993c0de52266faace83e0dd49a4f32e338049cb6ade735a8bdf0')
+sha256sums=('b61d0e5572a365dacbf02e4f89031424417de319524d05bbd968695fab66f31b')
 
 build() {
   cd "${srcdir}/orange-canvas-core-$pkgver"
