@@ -1,7 +1,7 @@
 # Maintainer: Davide Carnemolla <herbrant@protonmail.com>
 
 pkgname=libjasmin-easycrypt-bin
-pkgver=2026.09.0
+pkgver=2026.09.1
 pkgrel=1
 pkgdesc="EasyCrypt libraries used for verifying Jasmin implementations"
 arch=('x86_64')
@@ -18,14 +18,15 @@ makedepends=('binutils' 'tar')
 _pkgname=libjasmin-easycrypt
 
 # Debian package version (may include dashes, unlike pkgver)
-_debver="${pkgver}-1"
+_debdist=trixie
+_debver="${pkgver}-1+${_debdist}"
 
 source=(
   "${_pkgname}_${_debver}_amd64.deb::https://repo.formosa-crypto.org/debian/pool/main/j/jasmin-compiler/${_pkgname}_${_debver}_amd64.deb"
   "LICENSE-${pkgver}::https://raw.githubusercontent.com/jasmin-lang/jasmin/v${pkgver}/LICENSE"
 )
 
-sha256sums=('950604d7ae822e2d892cf9007439686e3dde07efd7fe87169049cc1725781ce6'
+sha256sums=('4477388f4106deb986b0ef7ec366fd2b1ba8fc486ddfee438faaefcd3b389391'
             'c7232c2cda11e4270104f2fd4bfbc7b368f536ad58271a9ad2775d1000aefc05')
 
 package() {

@@ -1,15 +1,15 @@
 pkgbase = libjasmin-easycrypt-bin
 	pkgdesc = EasyCrypt libraries used for verifying Jasmin implementations
-	pkgver = 2026.09.0
+	pkgver = 2026.09.1
 	pkgrel = 1
 	url = https://github.com/jasmin-lang/jasmin
 	arch = x86_64
 	license = MIT
 	makedepends = binutils
 	makedepends = tar
-	source = libjasmin-easycrypt_2026.09.0-1_amd64.deb::https://repo.formosa-crypto.org/debian/pool/main/j/jasmin-compiler/libjasmin-easycrypt_2026.09.0-1_amd64.deb
-	source = LICENSE-2026.09.0::https://raw.githubusercontent.com/jasmin-lang/jasmin/v2026.09.0/LICENSE
-	sha256sums = 950604d7ae822e2d892cf9007439686e3dde07efd7fe87169049cc1725781ce6
+	source = libjasmin-easycrypt_2026.09.1-1+trixie_amd64.deb::https://repo.formosa-crypto.org/debian/pool/main/j/jasmin-compiler/libjasmin-easycrypt_2026.09.1-1+trixie_amd64.deb
+	source = LICENSE-2026.09.1::https://raw.githubusercontent.com/jasmin-lang/jasmin/v2026.09.1/LICENSE
+	sha256sums = 4477388f4106deb986b0ef7ec366fd2b1ba8fc486ddfee438faaefcd3b389391
 	sha256sums = c7232c2cda11e4270104f2fd4bfbc7b368f536ad58271a9ad2775d1000aefc05
 
 pkgname = libjasmin-easycrypt-bin
