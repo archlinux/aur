@@ -2,7 +2,7 @@
 
 pkgbase=kanidm-bin
 pkgname=(kanidm-clients-bin kanidm-unixd-clients-bin kanidm-server-bin kanidm-bin)
-pkgver=1.12.3
+pkgver=1.12.4
 pkgrel=1  # set by CI: 1 per new pkgver, +1 per packaging change
 pkgdesc='Modern identity management platform (prebuilt binaries)'
 arch=(x86_64 aarch64)
@@ -14,8 +14,8 @@ _publisher=bendik/kanidm
 
 source_x86_64=("kanidm-v${pkgver}-x86_64-linux-gnu.tar.gz::https://github.com/${_publisher}/releases/download/v${pkgver}-bin/kanidm-v${pkgver}-x86_64-linux-gnu.tar.gz")
 source_aarch64=("kanidm-v${pkgver}-aarch64-linux-gnu.tar.gz::https://github.com/${_publisher}/releases/download/v${pkgver}-bin/kanidm-v${pkgver}-aarch64-linux-gnu.tar.gz")
-sha256sums_x86_64=('1ebd9c850efc2e0a9493d71e9ab9d5d1cbc6b5495648accd62b63d5b1232f18e')
-sha256sums_aarch64=('788e74e15270086d6e87bc8c0283f284065113a358419556c03e18c19d2d9552')
+sha256sums_x86_64=('bab1d8377970ea6f15fada5a86373a6c9abe8308db17c6bd1176e89322dcb67f')
+sha256sums_aarch64=('7de267d98ef6c065ce5c631ef95635c5ac2eb3626ef1db8725c0ae17f3f69793')
 
 _srcdir() {
   if [[ $CARCH == x86_64 ]]; then echo "kanidm-v${pkgver}-x86_64-linux-gnu"
