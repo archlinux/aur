@@ -1,7 +1,7 @@
 pkgbase = jdk-openjdk-ea
 	pkgdesc = OpenJDK 29 early access build, compiled from the openjdk/jdk sources
 	pkgver = 29+2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://openjdk.org/
 	install = jdk-openjdk-ea.install
 	arch = x86_64
@@ -9,6 +9,7 @@ pkgbase = jdk-openjdk-ea
 	makedepends = java-environment>=27
 	makedepends = bash
 	makedepends = cpio
+	makedepends = fontconfig
 	makedepends = libcups
 	makedepends = libxrandr
 	makedepends = libxt
@@ -23,6 +24,7 @@ pkgbase = jdk-openjdk-ea
 	depends = giflib
 	depends = glibc
 	depends = harfbuzz
+	depends = hicolor-icon-theme
 	depends = lcms2
 	depends = libgcc
 	depends = libjpeg-turbo

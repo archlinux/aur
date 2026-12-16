@@ -2,18 +2,19 @@
 
 pkgname=jdk-openjdk-ea
 pkgver=29+2
-pkgrel=1
+pkgrel=2
 _major=${pkgver%%+*}
 pkgdesc="OpenJDK ${_major} early access build, compiled from the openjdk/jdk sources"
 arch=('x86_64')
 url="https://openjdk.org/"
 license=('LicenseRef-Java')
 depends=('java-runtime-common>=3' 'java-environment-common=3' 'ca-certificates-utils'
-         'alsa-lib' 'freetype2' 'giflib' 'glibc' 'harfbuzz' 'lcms2' 'libgcc' 'libjpeg-turbo'
-         'libpng' 'libstdc++' 'libx11' 'libxext' 'libxi' 'libxrender' 'libxtst' 'zlib')
+         'alsa-lib' 'freetype2' 'giflib' 'glibc' 'harfbuzz' 'hicolor-icon-theme' 'lcms2' 'libgcc'
+         'libjpeg-turbo' 'libpng' 'libstdc++' 'libx11' 'libxext' 'libxi' 'libxrender' 'libxtst'
+         'zlib')
 # The lowest of DEFAULT_ACCEPTABLE_BOOT_VERSIONS in make/conf/version-numbers.conf
-makedepends=('java-environment>=27' 'bash' 'cpio' 'libcups' 'libxrandr' 'libxt' 'pandoc'
-             'unzip' 'zip')
+makedepends=('java-environment>=27' 'bash' 'cpio' 'fontconfig' 'libcups' 'libxrandr' 'libxt'
+             'pandoc' 'unzip' 'zip')
 optdepends=('gtk3: GTK look and feel'
             'nss: SunPKCS11 with the NSS softtoken')
 provides=("java-environment=${_major}"
