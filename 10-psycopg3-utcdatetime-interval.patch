@@ -1,0 +1,137 @@
+--- a/viseron/components/storage/models.py
++++ b/viseron/components/storage/models.py
+@@ -6,7 +6,7 @@ import datetime
+ from collections.abc import Callable
+ from dataclasses import dataclass
+ from enum import Enum
+-from typing import Literal
++from typing import TYPE_CHECKING, Any, Literal
+ 
+ from sqlalchemy import (
+     ColumnElement,
+@@ -14,16 +14,21 @@ from sqlalchemy import (
+     Float,
+     Index,
+     Integer,
++    Interval,
+     Label,
+     LargeBinary,
+     String,
++    bindparam,
+     text,
+     types,
+ )
+ from sqlalchemy.dialects.postgresql import JSONB
+ from sqlalchemy.ext.compiler import compiles
+ from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
+-from sqlalchemy.sql import expression
++from sqlalchemy.sql import expression, operators
++
++if TYPE_CHECKING:
++    from sqlalchemy.sql.operators import OperatorType
+ 
+ ColumnMeta = dict[str, str]
+ 
+@@ -77,6 +82,23 @@ class UTCDateTime(types.TypeDecorator):
+                 "local_timestamp"
+             )
+ 
++        def operate(
++            self, op: OperatorType, *other: Any, **kwargs: Any
++        ) -> ColumnElement[Any]:
++            """Bind timedelta operands as SQL Interval for psycopg v3 compatibility."""
++            if (
++                op in (operators.add, operators.sub)
++                and other
++                and isinstance(other[0], datetime.timedelta)
++            ):
++                return super().operate(
++                    op,
++                    bindparam(None, other[0], type_=Interval()),
++                    *other[1:],
++                    **kwargs,
++                )
++            return super().operate(op, *other, **kwargs)
++
+     comparator_factory = Comparator
+ 
+ 
+--- a/viseron/components/webserver/api/v1/events.py
++++ b/viseron/components/webserver/api/v1/events.py
+@@ -364,45 +364,49 @@ class EventsAPIHandler(BaseAPIHandler):
+         camera_identifiers: list[str],
+     ) -> dict[str, dict[str, Any]]:
+         with get_session() as session:
++            motion_date = func.date(Motion.start_time + self.utc_offset)
+             stmt = (
+                 select(
+-                    func.date(Motion.start_time + self.utc_offset),
++                    motion_date,
+                     func.count(),  # pylint: disable=not-callable
+                 )
+                 .where(Motion.camera_identifier.in_(camera_identifiers))
+-                .group_by(func.date(Motion.start_time + self.utc_offset))
++                .group_by(motion_date)
+             )
+             motion_events = session.execute(stmt).all()
+ 
++            recording_date = func.date(Recordings.start_time + self.utc_offset)
+             stmt = (
+                 select(
+-                    func.date(Recordings.start_time + self.utc_offset),
++                    recording_date,
+                     func.count(),  # pylint: disable=not-callable
+                 )
+                 .where(Recordings.camera_identifier.in_(camera_identifiers))
+-                .group_by(func.date(Recordings.start_time + self.utc_offset))
++                .group_by(recording_date)
+             )
+             recording_events = session.execute(stmt).all()
+ 
++            object_date = func.date(Objects.created_at + self.utc_offset)
+             stmt = (
+                 select(
+-                    func.date(Objects.created_at + self.utc_offset),
++                    object_date,
+                     func.count(),  # pylint: disable=not-callable
+                 )
+                 .where(Objects.camera_identifier.in_(camera_identifiers))
+-                .group_by(func.date(Objects.created_at + self.utc_offset))
++                .group_by(object_date)
+             )
+             object_events = session.execute(stmt).all()
+ 
++            pp_date = func.date(PostProcessorResults.created_at + self.utc_offset)
+             stmt_pp = (
+                 select(
+-                    func.date(PostProcessorResults.created_at + self.utc_offset),
++                    pp_date,
+                     PostProcessorResults.domain,
+                     func.count(),  # pylint: disable=not-callable
+                 )
+                 .where(PostProcessorResults.camera_identifier.in_(camera_identifiers))
+                 .group_by(
+-                    func.date(PostProcessorResults.created_at + self.utc_offset),
++                    pp_date,
+                     PostProcessorResults.domain,
+                 )
+             )
+@@ -513,14 +517,13 @@ def _get_timespans_per_day(
+     utc_offset: datetime.timedelta,
+ ) -> list[str]:
+     """Get the dates with timespans available for multiple cameras."""
++    local_date = func.date(Files.created_at + utc_offset)
+     with get_session() as session:
+         stmt = (
+-            select(
+-                func.date(Files.created_at + utc_offset),
+-            )
++            select(local_date)
+             .where(Files.camera_identifier.in_(camera_identifiers))
+-            .group_by(func.date(Files.created_at + utc_offset))
+-            .order_by(func.date(Files.created_at + utc_offset))
++            .group_by(local_date)
++            .order_by(local_date)
+         )
+         dates = session.execute(stmt).all()
+     return [str(d[0]) for d in dates]
