@@ -1,6 +1,6 @@
 pkgbase = xfce4-dev-tools-devel
 	pkgdesc = Xfce developer tools (Development release)
-	pkgver = 4.21.3
+	pkgver = 4.21.4
 	pkgrel = 1
 	url = https://docs.xfce.org/xfce/xfce4-dev-tools/start
 	arch = i686
@@ -12,9 +12,9 @@ pkgbase = xfce4-dev-tools-devel
 	depends = glib2
 	depends = libxslt
 	optdepends = docker: xfce-build helper script
-	provides = xfce4-dev-tools=4.21.3
+	provides = xfce4-dev-tools=4.21.4
 	conflicts = xfce4-dev-tools
-	source = https://archive.xfce.org/src/xfce/xfce4-dev-tools/4.21/xfce4-dev-tools-4.21.3.tar.xz
-	sha256sums = e3137493ed47e36a4a177843e9043c7959eaf412e50600de4ab62d3454f50902
+	source = https://archive.xfce.org/src/xfce/xfce4-dev-tools/4.21/xfce4-dev-tools-4.21.4.tar.xz
+	sha256sums = 1c203e28dc1e48f9a9e299a221a23d9fa9f345a8da2541d2f380934b905b4fee
 
 pkgname = xfce4-dev-tools-devel
