@@ -2,7 +2,7 @@
 pkgname=clk-sdl
 pkgver=2026_10_14
 pkgrel=1
-epoch=
+epoch=1
 pkgdesc="a latency hating emulator for 8 and 16 bit platforms(sdl version)"
 arch=(x86_64)
 url="https://github.com/TomHarte/CLK"
