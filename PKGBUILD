@@ -5,7 +5,7 @@
 _ghrepo="mrquantumoff/audioclock"
 
 pkgname=audioclock-bin
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Inspect and manage PipeWire and WirePlumber audio clock and format settings (prebuilt)"
 arch=('x86_64' 'aarch64')
@@ -22,8 +22,8 @@ conflicts=('audioclock')
 _rel="https://github.com/${_ghrepo}/releases/download/v${pkgver}"
 source_x86_64=("${_rel}/audioclock_${pkgver}-1_amd64.deb")
 source_aarch64=("${_rel}/audioclock_${pkgver}-1_arm64.deb")
-sha256sums_x86_64=('a86d81fae1e48fff1774ee10f73d2bdd8ff1dbf366a963e529ac69828b49676f')
-sha256sums_aarch64=('8f6ba901983d414898e72996cfce5cbde83e4b2a8537ff208c704a4f78def62b')
+sha256sums_x86_64=('3fa2667c3f066fd71feb4a63f140ac0341fd0f37dd36b540436e75c4c7207433')
+sha256sums_aarch64=('6dd50a0bf8d5c3a2e3c00b59ceb5c4e22fb3e35446c60214c09e0b9b2cddd0a2')
 
 package() {
     cd "$srcdir"
