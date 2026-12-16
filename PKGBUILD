@@ -5,7 +5,7 @@ _pkgname=cliamp
 pkgname=${_pkgname}-bin
 pkgdesc="A retro terminal music player inspired by Winamp 2.x"
 
-pkgver=3.0.1
+pkgver=3.0.2
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -32,8 +32,8 @@ sha256sums=('3e2af63bbd6ddfbee31f2312a82d39d56bb332d209f2593450a4c93194386ebe'
             '5970299c8877716c4ebabfe9024cf5d4e2225afe8b61bee4b5a3218ce28b9292'
             '57764ebae827c1c96dc5c1b74e2579ff34d3abcaabb54f5e5498fb2f612330cc'
             '180e930ae58b1403b02487f19a1288c4bbb671e4092e7c3378bad3ac3f3c2abf')
-sha256sums_x86_64=('89ad28b6b794d35d378178f351c00c698615600a8fdb34ff22c7a8c4a32fd124')
-sha256sums_aarch64=('98552aa709dd10d18db4314ef882b1492c5f840b04395cbdbfc48a7f620858b8')
+sha256sums_x86_64=('eea044fd1bab76b285ee3ea8f94c1896a985f031dfb4a984307d8e858cdd86d2')
+sha256sums_aarch64=('63c2c5301ddb373bfc67144b0a77c06006d7f9f86ecab838a480ab792d792f98')
 
 
 package() {
