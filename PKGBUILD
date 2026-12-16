@@ -2,7 +2,7 @@
 pkgname=kubectl-swiftnp
 # renovate: datasource=github-releases depName=bmuschko/kubectl-swiftnp
 pkgver=0.1.0
-pkgrel=4
+pkgrel=5
 pkgdesc='kubectl plugin for rendering details of network policies'
 arch=('x86_64' 'aarch64')
 url='https://github.com/bmuschko/kubectl-swiftnp'
@@ -39,6 +39,7 @@ build() {
 
   cd "${pkgname}-${pkgver}"
   go build \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=${url/https:\/\/}/pkg/version.} -linkmode external" \
     -o bin/ \
     ./...
