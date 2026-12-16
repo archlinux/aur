@@ -2,7 +2,7 @@
 
 _realname=rift
 pkgname=${_realname}-bin
-pkgver=6.7.0
+pkgver=6.8.0
 pkgrel=1
 pkgdesc="The RIFT Intel Fusion Tool, for Eve Online"
 arch=('x86_64')
@@ -33,9 +33,9 @@ provides=("${_realname}")
 
 conflicts=("${_realname}")
 
-source=("https://riftforeve.online/download/debian/rift_6.7.0_amd64.deb")
+source=("https://riftforeve.online/download/debian/rift_6.8.0_amd64.deb")
 
-sha256sums=('7f84926179cd384ea9ea3e1bc52d1d2c785eac9149f39e6733760b37be5f561d')
+sha256sums=('b0db9a7bb66d805968b2a7c9bb5e13a23166199a04869605d58afbdd4201ac03')
 
 prepare() {
   bsdtar -x -f data.tar.xz || bsdtar -x -f data.tar.gz || bsdtar -x -f data.tar.zst || true
