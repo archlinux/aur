@@ -2,7 +2,7 @@
 
 _pkgname=muster
 pkgname=$_pkgname-bin
-pkgver=5.72.0 # renovate: datasource=github-releases depName=giantswarm/muster
+pkgver=5.79.0 # renovate: datasource=github-releases depName=giantswarm/muster
 pkgrel=1
 pkgdesc="MCP tool management and workflow proxy"
 url="https://github.com/giantswarm/$_pkgname"
@@ -16,8 +16,8 @@ source_x86_64=(
 source_aarch64=(
   "$_pkgname-$pkgver-aarch64::$url/releases/download/v$pkgver/${_pkgname}-linux-arm64"
 )
-sha512sums_x86_64=('75f34f7d27cd880affcc2cab97cbfc6915499cc7ff811af3b252bc4612b48f5ec9f123c0c0f80026d2e0aa38a4631df8de86bfb4e3af7d0b7f23b84a4446b02e')
-sha512sums_aarch64=('7043e18672f8576674067d29de734cfa87e51b3cad3e5d3c18209270374fafc93fe9eac2722cfb44f184692a9aab5d9356974438e47813e44330e50dee3d71f6')
+sha512sums_x86_64=('1f409ef9b89245c121f14d2d7ae2d57fe11f7545824a5bd62d20d8dec4d68bda3c4b845671ea32fc05b27ca8c3324a2e84647e882c2e08b5e32410d6a0e0ef0c')
+sha512sums_aarch64=('208ada33f48f1123110016dd8ccc2146082f00d1476873cc6ff187c2a5edf01825de85b2b465fadca4bb209ae6646ed6b5eac8d8f9db0ee2b7fe35d11ba952eb')
 
 package() {
   install -D -m 0755 "$srcdir/$_pkgname-$pkgver-$CARCH" "$pkgdir/usr/bin/$_pkgname"
