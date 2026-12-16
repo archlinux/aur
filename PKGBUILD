@@ -3,7 +3,7 @@
 #
 pkgname='terabox-bin'
 _pkgname="$(echo $pkgname |cut -d - -f 1 | tr 'tb' 'TB')"
-pkgver='1.47.0'
+pkgver='1.49.5'
 pkgrel='1'
 pkgdesc='Baidu netdisc international version'
 arch=('x86_64')
@@ -26,7 +26,7 @@ optdepends=(
 # DEB package
 source=("https://data.nephobox.com/issue/terabox/Linux/${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
 
-sha256sums=('f08433982bb1de139028e41f004518d18e31e2b93d6cfcf72f801d0546899f7d')
+sha256sums=('79c659ece937f9b04cb4a93b666ff975f8e9737615ee659724cca949e012bdfb')
 
 options=(!strip)
 
