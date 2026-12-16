@@ -1,6 +1,6 @@
 # Maintainer: Eternal_night <learnzwk@gmail.com>
 pkgname=dsh-next-bin
-pkgver=2.0.28_next
+pkgver=2.0.29_next
 pkgrel=1
 pkgdesc="DSH Desktop NEXT - desktop client for DeepSeek Harness"
 arch=('x86_64')
@@ -11,7 +11,7 @@ license=('custom')
 depends=('gtk3' 'libnotify' 'nss' 'libxss' 'libxtst' 'at-spi2-core' 'xdg-utils' 'util-linux' 'libsecret' 'mesa' 'alsa-lib')
 
 source_x86_64=("${url}/releases/download/v${pkgver//_/-}/DSH-NEXT-${pkgver//_/-}-amd64.deb")
-sha256sums_x86_64=('7f025892fa106013e4d318639244aaace7fc8c3521f8db25d697aebb385f89d6')
+sha256sums_x86_64=('e20ecbfd0ac0f018e82a8443cdd8c1e0066a1b4472bdb1c70566cd608cda1a0f')
 
 package() {
     ar x "${srcdir}/DSH-NEXT-${pkgver//_/-}-amd64.deb"
