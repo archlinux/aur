@@ -25,6 +25,8 @@ build() {
   cd "${pkgname}-${pkgver}"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
+  export RUSTFLAGS+=" --remap-path-prefix=${srcdir}=/"
+  export CFLAGS+=" -ffile-prefix-map=${srcdir}=/"
   cargo build --frozen --release -p fallow-cli -p fallow-lsp -p fallow-mcp --bin fallow --bin fallow-lsp --bin fallow-mcp
   cargo build --frozen --release --manifest-path tools/similar-code-sidecar/Cargo.toml
 }
