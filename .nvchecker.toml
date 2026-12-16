@@ -1,0 +1,4 @@
+[deps-fnl]
+source = "git"
+git = "https://codeberg.org/andreyorst/deps.fnl.git"
+use_max_tag = true
