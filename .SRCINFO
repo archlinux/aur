@@ -1,15 +1,15 @@
 pkgbase = python-kaldi-native-fbank
 	pkgdesc = Kaldi-compatible native fbank feature extractor
-	pkgver = 1.23.3
-	pkgrel = 2
+	pkgver = 1.24.0
+	pkgrel = 1
 	url = https://github.com/csukuangfj/kaldi-native-fbank
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = python-installer
 	depends = python
-	provides = kaldi-native-fbank=1.23.3
+	provides = kaldi-native-fbank=1.24.0
 	conflicts = kaldi-native-fbank
-	source = kaldi_native_fbank-1.23.3-cp314-cp314-manylinux2014_x86_64.whl::https://files.pythonhosted.org/packages/9f/b4/b9d53146fe2891acd7b663e5ea3c4049054503860dff25b5094c65b61d7e/kaldi_native_fbank-1.23.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
-	sha512sums = b1cbd96f320bb10fbb898bfff10427b6c792972226fa1e21aea01e1532e7174420aa38d0648c822e78522494b1ebe1b45ee73d019029b5d02bc3e34768f563b8
+	source = kaldi_native_fbank-1.24.0-cp314-cp314-manylinux2014_x86_64.whl::https://files.pythonhosted.org/packages/ab/08/e378b61e1839ea5bed3075163a97a940576f1e0c211d7d6ef8ced766d4e6/kaldi_native_fbank-1.24.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+	sha512sums = a255963fc557be6dcf6daa8ad5f1a8eaf6db4e021eacd59fbf14db647ea777064aee0d30542c65ecdaf7cb2a4cb921f1b414eed4e18ab18b63e3c3f3427815eb
 
 pkgname = python-kaldi-native-fbank
