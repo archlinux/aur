@@ -4,7 +4,8 @@
 
 pkgname=teleport
 _pkgname=teleport
-pkgver=18.10.0
+_llvmver=21
+pkgver=19.0.2
 pkgrel=1
 pkgdesc="Modern SSH server for teams managing distributed infrastructure"
 arch=('i386' 'x86_64' 'armv7h' 'aarch64')
@@ -12,10 +13,12 @@ url="https://github.com/gravitational/teleport"
 license=('AGPLv3')
 depends=('glibc' 'libbpf')
 makedepends=('go>=1.17.0' 'rustup' 'yarn' 'libbpf-static>=1.2.0' 'python'
-             'python-setuptools' 'libfido2' 'nvm' 'clang' 'llvm')
+             'python-setuptools' 'libfido2' 'nvm'
+             "clang${_llvmver}" "llvm${_llvmver}" "lld${_llvmver}")
 provides=('tctl' 'tsh' 'teleport-client')
 replaces=('teleport-client')
 conflicts=('teleport-client')
+options=('!buildflags')
 
 _go_srcpath="go/src/github.com/gravitational"
 
@@ -28,6 +31,9 @@ source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/gravitational/teleport
 prepare() {
     export CARGO_HOME="${srcdir}/cargo"
     export RUSTUP_HOME="${srcdir}/rustup"
+    if [ -n "${_llvmver:-}" ]; then
+        export PATH="/usr/lib/llvm${_llvmver}/bin:$PATH"
+    fi
 
     install -dm755 "${srcdir}/go/src/github.com"
 
@@ -46,6 +52,7 @@ prepare() {
 
     RUST_VERSION="$(make -s -C build.assets print-rust-version 2>/dev/null)"
     rustup install $RUST_VERSION
+    rustup target add --toolchain=$RUST_VERSION wasm32-unknown-unknown
 
     NODE_VERSION="$(make -s -C build.assets print-node-version 2>/dev/null)"
     . /usr/share/nvm/init-nvm.sh
@@ -58,19 +65,20 @@ prepare() {
 build() {
     cd "${srcdir}/${_go_srcpath}"
 
+    if [ -n "${_llvmver:-}" ]; then
+        export PATH="/usr/lib/llvm${_llvmver}/bin:$PATH"
+    fi
+    local _clang="$(command -v clang)"
+    local _clangpp="$(command -v clang++)"
+
     export GOPATH="${srcdir}/go"
     export CARGO_HOME="${srcdir}/cargo"
     export RUSTUP_HOME="${srcdir}/rustup"
     export CC="clang"
     export CXX="clang++"
 
-    # See: https://wiki.archlinux.org/index.php/Go_package_guidelines
-    export CGO_CC="clang"
-    export CGO_CXX="clang++"
-    export CGO_CPPFLAGS="${CPPFLAGS}"
-    export CGO_CFLAGS="${CFLAGS}"
-    export CGO_CXXFLAGS="${CXXFLAGS}"
-    export CGO_LDFLAGS="${LDFLAGS}"
+    export CGO_CC="${_clang}"
+    export CGO_CXX="${_clangpp}"
     export ADDFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
 
     RUST_VERSION="$(make -s -C build.assets print-rust-version 2>/dev/null)"
@@ -84,6 +92,8 @@ build() {
     # Build
     rustup run $RUST_VERSION \
         env PATH="${PATH}:${CARGO_HOME}/bin" \
+            TELEPORT_UPDATE_DEV_BUILD=1 \
+            CGO_LDFLAGS_ALLOW='^-l:librdp_client\.a$' \
         make full
 
     # Make sure go path is writable so it can be cleaned up
@@ -118,7 +128,7 @@ package_teleport() {
     cp -r examples "${pkgdir}/usr/share/teleport/"
 }
 
-sha512sums=('d0dd50863cb08d85944c58cc635111b5a18d9b3df5f6201a3f4a25061713f7b6f6586829979bc645f4e10baa1e333d10bbd36270c1f6761c59c81bdcc58b6898'
+sha512sums=('b50a646d5234d35f213095e7551304b9817faac84593cd3194a42be9fcd8b65214e89f0c68070c11c9feb6a2d99e2a63649a399f2e16bb9611a4256db07daac1'
             '409116e201c40b7e0a379b316123500ab7691cbf441ecee048811885f97cd1185671676bb61bf36cb288399e8c0355a0a9f963ce7f94e44ba49e061187c9249e'
             '469249bebaa974e5e205c66c0459ed071b06a35aa9b94a3f34d3cbc5e75aa0f290d70ba8e5c63b49a6319a0f524a846ded459e07e3dde4c260e7668959821b96'
             '71edc21c14d83fec85be730eb6c83c5371932cc08113d0d69167e1bc7a810965b82b3a8591ee7adb3f4b1004db66ee1857350d4fd30a30dcbf20f1146ffdc345')
