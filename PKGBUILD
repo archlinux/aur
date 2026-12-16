@@ -1,47 +1,62 @@
-# Maintainer: redponike <proton (dot) me>
+# Maintainer: Smoolak <smoolak@gmail.com>
+# Contributor: redponike <proton (dot) me>
 # Contributor: Fabio Zanini <fabio.zanini _at_ fastmail.fm>
 
 pkgname=python-scikit-bio
-pkgver=0.6.3
+pkgver=0.7.4
 pkgrel=1
-pkgdesc="Python package providing data structures, algorithms, and educational resources for bioinformatics"
+pkgdesc="Python data structures and algorithms for bioinformatics"
 arch=('x86_64')
 url="https://scikit.bio"
 license=('BSD-3-Clause')
 depends=(
-    'python>=3.9'
-    'python-requests>=2.20.0'
-    'python-decorator>=3.4.2'
-    'python-natsort>=4.0.3'
-    'python-numpy>=1.17.0'
-    'python-pandas>=1.5.0'
-    'python-scipy>=1.9.0'
-    'python-h5py'
-    'python-biom-format>=2.1.16'
-    'python-statsmodels>=0.14.0'
-    'python-patsy>=0.5.0'
+  'python'
+  'python-array-api-compat>=1.3'
+  'python-biom-format>=2.1.16'
+  'python-decorator>=3.4.2'
+  'python-h5py>=3.6.0'
+  'python-numpy>=2'
+  'python-pandas>=1.5.0'
+  'python-patsy>=0.5.0'
+  'python-requests>=2.20.0'
+  # The source-built SciPy MKL variants provide an unversioned capability.
+  'python-scipy'
+  'python-statsmodels>=0.14.0'
 )
-makedepends=('python-setuptools' 'cython')
-options=(!emptydirs)
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/scikit-bio/scikit-bio/archive/${pkgver}.tar.gz")
-sha256sums=('e7c2727d0bc84fb46eeeebdd38e5c98287407a8fa6a7e6be4c73f9134b934ce8')
-
-prepare(){
-  cd scikit-bio-${pkgver}
-  find . -iname "*.pyx" | xargs -n 1 cython
-}
+makedepends=('cython' 'python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+checkdepends=('python-coverage' 'python-matplotlib' 'python-packaging' 'python-pytest' 'python-responses')
+optdepends=(
+  'python-matplotlib: plotting and installed test suite'
+  'python-pytest: installed test suite'
+  'python-responses: HTTP mocks for the installed test suite'
+)
+source=("$pkgname-$pkgver.tar.gz::https://github.com/scikit-bio/scikit-bio/archive/refs/tags/$pkgver.tar.gz")
+sha256sums=('a7445cba68cfc9ac48ab01cfaa5c1104b4c320480190ec229b5738419770af03')
 
 build() {
-  cd scikit-bio-${pkgver}
-  python setup.py build
+  cd "scikit-bio-$pkgver"
+  python -m build --wheel --no-isolation
 }
 
-check(){
-  cd scikit-bio-${pkgver}
-  python setup.py test || :
+check() {
+  local test_root
+  test_root=$(mktemp -d "$srcdir/check.XXXXXX")
+  python -m installer --destdir="$test_root" "scikit-bio-$pkgver"/dist/*.whl
+  export PYTHONPATH="$test_root$(python -c 'import site; print(site.getsitepackages()[0])')"
+  cd "$test_root"
+  python - <<'PYTESTPROVIDERS'
+from importlib.metadata import version
+from packaging.version import Version
+
+assert Version(version('numpy')) >= Version('2.0')
+assert Version(version('scipy')) >= Version('1.9.0')
+PYTESTPROVIDERS
+  PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m skbio.test \
+    -c "$srcdir/scikit-bio-$pkgver/pyproject.toml"
 }
 
 package() {
-  cd scikit-bio-${pkgver}
-  python setup.py install --root="$pkgdir" --optimize=1 --skip-build
+  cd "scikit-bio-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
