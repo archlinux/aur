@@ -1,6 +1,6 @@
 pkgbase = gitsocial-bin
 	pkgdesc = Git-native cross-forge collaboration: posts, issues, PRs, releases, all in your repo
-	pkgver = 0.31.0
+	pkgver = 0.32.0
 	pkgrel = 1
 	url = https://gitsocial.org/
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = gitsocial-bin
 	provides = gitsocial
 	conflicts = gitsocial
 	options = !strip
-	source_x86_64 = gitsocial-x86_64-0.31.0.tgz::https://github.com/gitsocial-org/gitsocial/releases/download/v0.31.0/gitsocial_0.31.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = ce8d20064f6f11d2b403f1ffa89987ac0ee9c264ce824daa5d005e9798b8b47b
-	source_aarch64 = gitsocial-aarch64-0.31.0.tgz::https://github.com/gitsocial-org/gitsocial/releases/download/v0.31.0/gitsocial_0.31.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = ac81656916723a25cfcb0e1aa4d694b04c313d47e7bf4805d8ec7a8ff94616d2
+	source_x86_64 = gitsocial-x86_64-0.32.0.tgz::https://github.com/gitsocial-org/gitsocial/releases/download/v0.32.0/gitsocial_0.32.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = cc474d019e6eefebaa91a47cae5dca9d36fd7f4cba34f049d62c4a3347190fbd
+	source_aarch64 = gitsocial-aarch64-0.32.0.tgz::https://github.com/gitsocial-org/gitsocial/releases/download/v0.32.0/gitsocial_0.32.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 8cf11e2a01ef2187f3699e02e763c19fd3bb7bb3f153eedfebbb34a76d24613c
 
 pkgname = gitsocial-bin
