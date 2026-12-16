@@ -1,7 +1,7 @@
 # Maintainer: Georg Nagel <g.schlmm at gmail dot com>
 
 pkgname=livekit
-pkgver=1.14.0
+pkgver=1.14.1
 pkgrel=1
 pkgdesc='LiveKit: Real-time video, audio and data for developers'
 arch=(x86_64)
@@ -15,7 +15,7 @@ source=(
   "${pkgname}.service"
 )
 sha256sums=(
-  'be703c4c2c70b644039ffe4eec44e88fdb72eb6556c8dc5dc48120987873532d'
+  '89382b8770c6da8e1ee1f5b61144582b152fe42ecc12ccb35b7bba9508767f73'
   'c23c7576f6ab9e94cde3501581a5732e3678bd51321903cff3171906456c40bf'
 )
 
