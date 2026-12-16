@@ -2,12 +2,12 @@
 
 pkgname=opencrabs-bin
 pkgver=0.6.2
-pkgrel=2
+pkgrel=3
 pkgdesc='Autonomous, self-improving AI agent in a single Rust binary (prebuilt)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/opencrabs/opencrabs'
 license=('MIT')
-depends=('glibc' 'libgcc' 'libgomp' 'libstdc++' 'openssl-3')
+depends=('alsa-lib' 'glibc' 'libgcc' 'libgomp' 'libstdc++' 'openssl-3')
 optdepends=('rtk: filter shell command output to save tokens')
 provides=("opencrabs=${pkgver}")
 conflicts=('opencrabs')
