@@ -1,6 +1,6 @@
 pkgbase = rkd-dev-bin
 	pkgdesc = RKD desktop client (beta/development channel)
-	pkgver = 0.5.1_beta.1
+	pkgver = 0.5.1_beta.2
 	pkgrel = 1
 	url = https://git.rkd.nanoya.biz/rkd/releases
 	install = rkd-dev-bin.install
@@ -18,10 +18,10 @@ pkgbase = rkd-dev-bin
 	depends = xdg-utils
 	optdepends = libayatana-appindicator: tray icon support
 	provides = rkd
-	noextract = rkd-dev-bin-0.5.1_beta.1.deb
+	noextract = rkd-dev-bin-0.5.1_beta.2.deb
 	options = !strip
 	options = !debug
-	source = rkd-dev-bin-0.5.1_beta.1.deb::https://git.rkd.nanoya.biz/rkd/releases/releases/download/v0.5.1-beta.1/RKD-electron-rkd_0.5.1-beta.1_amd64.deb
-	sha256sums = 66c473c45cff34a9632c8df416b4351c08cb7f34ac56698b26b1ed1961505986
+	source = rkd-dev-bin-0.5.1_beta.2.deb::https://git.rkd.nanoya.biz/rkd/releases/releases/download/v0.5.1-beta.2/RKD-electron-rkd_0.5.1-beta.2_amd64.deb
+	sha256sums = ec5fff52118eec607ed739d2d8c965ec18daff649d784fd7c83abf9136a8057d
 
 pkgname = rkd-dev-bin
