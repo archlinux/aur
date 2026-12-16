@@ -1,0 +1,20 @@
+pkgbase = tuxlava
+	pkgdesc = Python library and command line tool for generating LAVA jobs
+	pkgver = 0.30.0
+	pkgrel = 1
+	url = https://tuxlava.org/
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	checkdepends = python-pytest-mock
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-flit-core
+	depends = python
+	depends = python-jinja
+	depends = python-requests
+	depends = python-yaml
+	source = https://files.pythonhosted.org/packages/source/t/tuxlava/tuxlava-0.30.0.tar.gz
+	sha256sums = 25f0f525cd6dde31915666448928d91a87e8beea13480f5ea753b33fe494489b
+
+pkgname = tuxlava
