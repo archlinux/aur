@@ -1,23 +1,23 @@
 # Maintainer: bookshiyi <bookshiyi at users dot noreply dot github dot com>
 #
-# 由 .github/workflows/aur.yml 在每次 tag 发布后渲染：pkgver 和 sha256sums
+# 由 .github/packaging/publish/render-pkgbuild.sh 在每次 tag 发布后渲染：pkgver 和 sha256sums
 # 会被替换成实际版本和 release 资产校验和。手工更新时改完这两项再跑
 # updpkgsums 即可。
 pkgname=cam4u-bin
 _pkgname=cam4u
-pkgver=0.2.5
+pkgver=0.2.6
 pkgrel=1
 pkgdesc="Multi-camera USB preview app built with Rust and GPUI"
 arch=('x86_64')
 url="https://github.com/bookshiyi/cam4u"
-license=('MIT')
+license=('Apache-2.0')
 depends=('libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'libstdc++' 'vulkan-icd-loader')
 options=('!strip' '!debug')
 provides=("cam4u=$pkgver")
 conflicts=('cam4u')
 optdepends=('ffmpeg: 录制视频')
 source=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/cam4u-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums=('9c55d6896149d055df2d16b7159e7e1ff86bb222e3818696fcaa71f34a1b888f')
+sha256sums=('9cbfdbfe2130a1f07865858bdf5d6860ce55d6adaae267bdade767c46e6290d7')
 
 package() {
     install -Dm755 "$srcdir/cam4u" "$pkgdir/usr/bin/cam4u"
