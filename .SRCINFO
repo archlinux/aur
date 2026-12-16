@@ -1,6 +1,6 @@
 pkgbase = xtouch-daemon-bin
 	pkgdesc = Use a Behringer X-Touch Extender as a hardware mixer for PipeWire: motor faders, meters, scribble strips
-	pkgver = 0.11.0
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/markusressel/xtouch-daemon
 	arch = x86_64
@@ -14,11 +14,11 @@ pkgbase = xtouch-daemon-bin
 	optdepends = xtouch-daemon-gui-bin: the GUI
 	optdepends = mumble: voip strips with the people of a Mumble channel (the plugin is in /usr/share/xtouch-daemon)
 	optdepends = teamspeak3: voip strips with the people of a TeamSpeak channel (the plugin is in /usr/share/xtouch-daemon)
-	provides = xtouch-daemon=0.11.0
+	provides = xtouch-daemon=0.12.0
 	conflicts = xtouch-daemon
 	options = !strip
 	options = !debug
-	source = xtouch-daemon-0.11.0-x86_64.tar.gz::https://github.com/markusressel/xtouch-daemon/releases/download/0.11.0/xtouch-daemon-0.11.0-x86_64.tar.gz
-	sha256sums = bfc698e6c446559c98e380e71d151f486cde86437884becad3abacd0f24f3a30
+	source = xtouch-daemon-0.12.0-x86_64.tar.gz::https://github.com/markusressel/xtouch-daemon/releases/download/0.12.0/xtouch-daemon-0.12.0-x86_64.tar.gz
+	sha256sums = 1ad4806c9bff36de63e6d73f21e403e8891c340080c849b05968f0fa9cee89ff
 
 pkgname = xtouch-daemon-bin
