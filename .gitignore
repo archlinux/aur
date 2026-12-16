@@ -1,7 +1,7 @@
-/src/
-/pkg/
-/multmux/
-/multmux-git/
-*.pkg.tar.*
-*.log
-/sync.sh
+# Ignore everything; AUR-bound files are listed explicitly below.
+*
+!.gitignore
+!.SRCINFO
+!PKGBUILD
+!LICENSE
+!*.patch

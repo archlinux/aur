@@ -1,4 +1,4 @@
-# Maintainer: Your Name <your.email@example.com>
+# Maintainer: A. Kulkarni <cd+aur [shift-2] terminal.space>
 
 pkgname=multmux-git
 _pkgname=multmux
