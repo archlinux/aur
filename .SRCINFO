@@ -1,6 +1,6 @@
 pkgbase = python-pyperscan
 	pkgdesc = An opinionated Python binding for Hyperscan focusing on easy of use and safety
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/vlaci/pyperscan
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = python-pyperscan
 	options = !debug
 	options = !lto
 	options = !strip
-	source = pyperscan::git+https://github.com/vlaci/pyperscan.git#tag=v0.3.0
-	sha256sums = 37c1105db0eced8a58e4bd118fb5eda81b1703a1d2a520900d5d922584db9f28
+	source = pyperscan::git+https://github.com/vlaci/pyperscan.git#tag=v0.4.0
+	sha256sums = 0d6466e39741d02505ef4894632294f1dda9132a8840bf0d01d26ff34766e605
 
 pkgname = python-pyperscan

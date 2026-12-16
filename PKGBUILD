@@ -2,7 +2,7 @@
 
 pkgname=python-pyperscan
 _name=${pkgname#python-}
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="An opinionated Python binding for Hyperscan focusing on easy of use and safety"
 provides=(${pkgname})
@@ -34,7 +34,7 @@ source=(
     "${_name}::git+${url}.git#tag=v$pkgver"
     # "git+https://github.com/VectorCamp/vectorscan.git"
 )
-sha256sums=('37c1105db0eced8a58e4bd118fb5eda81b1703a1d2a520900d5d922584db9f28')
+sha256sums=('0d6466e39741d02505ef4894632294f1dda9132a8840bf0d01d26ff34766e605')
 
 prepare() {
     git -C "${srcdir}/${_name}" clean -dfx
