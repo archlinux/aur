@@ -1,6 +1,6 @@
 pkgbase = llvm-mingw-w64-toolchain-msvcrt-bin
 	pkgdesc = LLVM/Clang/LLD based mingw-w64 toolchain (MSVCRT) targeting i686, x86-64, armv7, and aarch64
-	pkgver = 20260616
+	pkgver = 20261215
 	pkgrel = 1
 	url = https://github.com/mstorsjo/llvm-mingw
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = llvm-mingw-w64-toolchain-msvcrt-bin
 	depends = zlib
 	depends = zstd
 	provides = llvm-mingw-w64-toolchain
-	source = https://github.com/mstorsjo/llvm-mingw/releases/download/20260616/llvm-mingw-20260616-msvcrt-ubuntu-22.04-x86_64.tar.xz
-	sha256sums = a1f7968b48ba8d949194d6dee6c76f3cd0f61cba91658599af2c2c834a55ab87
+	source = https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-msvcrt-ubuntu-22.04-x86_64.tar.xz
+	sha256sums = 3977993456c53a4347f444c103d84db2dc05a83e358c3a30816601ed1ad6a9a7
 
 pkgname = llvm-mingw-w64-toolchain-msvcrt-bin
