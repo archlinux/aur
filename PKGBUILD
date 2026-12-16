@@ -2,7 +2,7 @@
 # Maintainer: Daniel Lee Harple <git@dlh.dev>
 
 pkgname='vedi'
-pkgver=2.16.3
+pkgver=2.17.0
 pkgrel=1
 pkgdesc='Fast pager for reading, selecting and copying text with the keyboard or mouse'
 url='https://github.com/dlh/vedi'
@@ -13,7 +13,7 @@ conflicts=('vedi')
 depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
 source=("${pkgname}_${pkgver}.tar.gz::https://github.com/dlh/vedi/releases/download/v${pkgver}/vedi-${pkgver}.tar.gz")
-sha256sums=('ca677dc893bd34383ce021db8b27e202a883223a8ea968691b20d3e2fccd6e6e')
+sha256sums=('159f7d46f612ba9e3ce6bdd477257582ee0ef0d65c9ef17ec2b5342465adaa86')
 prepare() {
   cd "${pkgname}-${pkgver}"
   export RUSTUP_TOOLCHAIN=stable
@@ -33,6 +33,5 @@ package() {
   install -Dm644 vedi/completions/vedi.bash "${pkgdir}/usr/share/bash-completion/completions/vedi"
   install -Dm644 vedi/completions/_vedi "${pkgdir}/usr/share/zsh/site-functions/_vedi"
   install -Dm644 vedi/completions/vedi.fish "${pkgdir}/usr/share/fish/vendor_completions.d/vedi.fish"
-  install -Dm644 -t "${pkgdir}/usr/share/vedi/themes" vedi/themes/*.conf
   install -Dm644 -t "${pkgdir}/usr/share/doc/vedi" README.md CHANGELOG.md docs/*.md
 }
