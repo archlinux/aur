@@ -1,7 +1,7 @@
 pkgbase = selah-bin
 	pkgdesc = A cross-platform Bible study app using Flutter and the 1769 King James Version
 	pkgver = 1.1.9
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/toazd/selah
 	arch = x86_64
 	license = Unlicense
@@ -11,7 +11,7 @@ pkgbase = selah-bin
 	depends = glibc
 	provides = selah
 	conflicts = selah
-	source = selah-bin-1.1.9-2.deb::https://github.com/toazd/selah/releases/download/v1.1.9-build.245/selah_1.1.9_amd64.deb
-	sha256sums = 123852ceca4eba29d33473f7bd5166a2dedf266457524f1753bca35bfbd205e7
+	source = selah-bin-1.1.9-3.deb::https://github.com/toazd/selah/releases/download/v1.1.9-build.247/selah_1.1.9_amd64.deb
+	sha256sums = 735227947a3c02e35e22f4a80c1336d73ab09dbfe6e1eff19ca3fc066f525d74
 
 pkgname = selah-bin
