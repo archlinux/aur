@@ -5,7 +5,7 @@ pkgname=kendex
 # 5.x a machine already holds and refuses the upgrade. Every kendex package
 # carries the same epoch so the four stay comparable with each other.
 epoch=1
-pkgver=1.27.1
+pkgver=1.28.0
 pkgrel=1
 pkgdesc='Package manager for AI coding agents, skills, and hooks (desktop app and CLI)'
 arch=('x86_64' 'aarch64')
@@ -46,7 +46,7 @@ makedepends=('cargo' 'npm')
 # makepkg LTO makes ring's C objects fail to link with rust-lld.
 options=('!lto')
 source=("kendex-$pkgver.tar.gz::https://github.com/vanillagreencom/kendex/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('af9531d40bfec61daef1f5822126e2b047babe0146d99fd7060e14c5f0e4a182')
+sha256sums=('277f29cea9176b5b9547de062da6049e0d0757776df48ae7dbc443364bef24bf')
 
 prepare() {
   cd "$srcdir/kendex-$pkgver"
