@@ -8,6 +8,7 @@ pkgbase = mingw-w64-python315-bin
 	makedepends = mingw-w64-tools
 	makedepends = mingw-w64-binutils
 	depends = mingw-w64-openssl-3
+	depends = mingw-w64-libffi
 	optdepends = mingw-w64-wine: runtime support
 	noextract = python-3.15.3-embed-win32.zip
 	noextract = python-3.15.3-embed-amd64.zip
