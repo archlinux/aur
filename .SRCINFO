@@ -1,6 +1,6 @@
 pkgbase = asscode
 	pkgdesc = Coding-agent workspace: Claude, Codex and Ollama work through governed, sandboxed tools in your folders
-	pkgver = 1.0.6
+	pkgver = 1.0.7
 	pkgrel = 1
 	url = https://github.com/TheAssFoundation/asscode
 	install = asscode.install
@@ -19,12 +19,14 @@ pkgbase = asscode
 	depends = git
 	depends = hicolor-icon-theme
 	depends = python
+	optdepends = claude-code: Claude models on your Claude plan (the claude command)
+	optdepends = openai-codex: OpenAI models on your ChatGPT plan (the codex command)
 	optdepends = ollama: local models
 	optdepends = github-cli: GitHub sign-in, clone, push and pull requests
 	optdepends = espeak-ng: speech when a model tells you something
 	optdepends = plasma-workspace: the Usage Meter widget (local.usagemeter) for the panel or desktop
 	options = !lto
-	source = asscode-a65811e6baa921cad48d35e02ca8275c5c1a20f4.tar.gz::https://codeload.github.com/TheAssFoundation/asscode/tar.gz/a65811e6baa921cad48d35e02ca8275c5c1a20f4
-	sha256sums = f7301005e8894714c4814ca3fcb209eb3505282f22cbc33054769ba5f92b58ae
+	source = asscode-211a64fefc66bfe8727ddf7bc1d3ab3bbbdefe68.tar.gz::https://codeload.github.com/TheAssFoundation/asscode/tar.gz/211a64fefc66bfe8727ddf7bc1d3ab3bbbdefe68
+	sha256sums = dfc63a1fe44960713565d7d6afede752035a48d2325ef6a428c97f698deb205b
 
 pkgname = asscode

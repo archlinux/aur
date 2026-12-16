@@ -1,6 +1,6 @@
 # Maintainer: TheAssFoundation <https://github.com/TheAssFoundation>
 pkgname=asscode
-pkgver=1.0.6
+pkgver=1.0.7
 pkgrel=1
 pkgdesc="Coding-agent workspace: Claude, Codex and Ollama work through governed, sandboxed tools in your folders"
 arch=('x86_64')
@@ -10,15 +10,17 @@ license=('GPL-3.0-or-later')
 depends=('gtk4' 'glib2' 'graphene' 'wayland' 'sqlite' 'libgcc' 'glibc' 'bash' 'bubblewrap' 'git' 'hicolor-icon-theme'
          'python')
 makedepends=('cargo')
-optdepends=('ollama: local models'
+optdepends=('claude-code: Claude models on your Claude plan (the claude command)'
+            'openai-codex: OpenAI models on your ChatGPT plan (the codex command)'
+            'ollama: local models'
             'github-cli: GitHub sign-in, clone, push and pull requests'
             'espeak-ng: speech when a model tells you something'
             'plasma-workspace: the Usage Meter widget (local.usagemeter) for the panel or desktop')
 install=asscode.install
 # Pin the reviewed source independently of moving branches and release tags.
-_commit=a65811e6baa921cad48d35e02ca8275c5c1a20f4
+_commit=211a64fefc66bfe8727ddf7bc1d3ab3bbbdefe68
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/TheAssFoundation/asscode/tar.gz/$_commit")
-sha256sums=('f7301005e8894714c4814ca3fcb209eb3505282f22cbc33054769ba5f92b58ae')
+sha256sums=('dfc63a1fe44960713565d7d6afede752035a48d2325ef6a428c97f698deb205b')
 options=('!lto')
 
 prepare() {
