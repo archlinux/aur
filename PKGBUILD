@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=ming-bin
-pkgver=0.1.6
+pkgver=0.1.7
 pkgrel=1
 pkgdesc="MingHub desktop client for the EasyTier control plane"
 arch=('x86_64')
@@ -17,7 +17,7 @@ _archive="ming-linux-x86_64.tar.gz"
 source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/ca-x/minghub/ming-v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-linux-x86_64.tar.gz::https://github.com/ca-x/minghub/releases/download/ming-v${pkgver}/${_archive}")
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('753ca78c8a1f74081cb64c23feea495e3446732dea31e6e38d808137068b3dda')
+sha256sums_x86_64=('93037c8b06c64ffd51947964930959ace93eab33207a86998ea1b5e30bc90e81')
 
 package() {
     # The NSH runtime resolves nsh/ next to the canonical executable path, so
