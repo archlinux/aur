@@ -1,16 +1,16 @@
 # Maintainer: Jax Young <jaxvanyang@gmail.com>
 _name=pysgf
 pkgname="python-$_name"
-pkgver=0.9.0
-pkgrel=1
+pkgver=1.1.0
+pkgrel=2
 pkgdesc="Simple SGF parser"
 arch=('any')
 url="https://pypi.org/project/pysgf"
 license=('MIT')
-depends=('python>=3.6')
-makedepends=(python-build python-installer python-wheel python-poetry-core)
+depends=('python>=3.11' 'python-chardet>=5.2.0')
+makedepends=(python-build python-installer python-wheel python-hatchling)
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
-sha256sums=('ff6a95e3891818a12e09af022aebec0bfaeca8617599f34e647a94ae02ee0303')
+sha256sums=('f0f691cd4f458fea3347f996518d9266f2376c45fc278b7e9f6ad06518c69549')
 
 build() {
 	cd "$_name-$pkgver"
