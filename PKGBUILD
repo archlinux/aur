@@ -2,7 +2,7 @@
 
 _pkgname=playontv
 pkgname=${_pkgname}-git
-pkgver=0.8.0.r44.gf466b3b
+pkgver=0.9.9.2.r44.g0000000
 pkgrel=1
 pkgdesc="10-foot TV launcher built in Lazarus/FPC (Qt6) with remote, built-in gamepad mouse, and PWA support"
 arch=('x86_64' 'aarch64')
@@ -43,8 +43,12 @@ pkgver() {
 
 build() {
   cd "${srcdir}/${_pkgname}"
+  local _appver
+  _appver=$(git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//')
+  [ -z "${_appver}" ] && _appver="${pkgver}"
+  printf "const\n  APP_VERSION = '%s';\n  GITHUB_REPO = 'nightranger73/PlayOnTV';\n" "${_appver}" > version.inc
   mkdir -p "${srcdir}/lazconfig"
-  lazbuild \
+  lazbuild -B \
     --lazarusdir=/usr/lib/lazarus \
     --primary-config-path="${srcdir}/lazconfig" \
     --widgetset=qt6 \
