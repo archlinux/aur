@@ -2,7 +2,7 @@
 # Maintainer: Rubin Simons <me@rubin55.org>
 
 pkgname=mistral-vibe
-pkgver=3.2.3
+pkgver=3.2.4
 pkgrel=1
 pkgdesc='Minimal CLI coding agent by Mistral'
 arch=('x86_64')
@@ -79,7 +79,31 @@ checkdepends=(
     "uv"
 )
 source=("git+${url}.git#tag=v${pkgver}")
-sha256sums=('5a50c5df2dffad4b3cd469a3ae459fdc980b7c0926a35cd5caef54cc4fcfb787')
+sha256sums=('10b7ad7e547021613710d0a7708c9144e2a11a516bb47b53ad2decb252014211')
+
+prepare() {
+    cd "$pkgname"
+    # The shared test servers and stubs create their homes with
+    # tempfile.mkdtemp(dir="/tmp") to keep their Unix socket paths short
+    # (104 bytes on macOS). On Linux that pins those homes to /tmp, and a
+    # shared home hosts every session log, recording and plugin cache of
+    # the thousands of app-server tests that run against it - the single
+    # largest scratch consumer of the suite, far more than what follows
+    # TMPDIR. With /tmp as a tmpfs (the Arch default) the homes overflow
+    # it mid-suite with "No space left on device" even when TMPDIR points
+    # elsewhere (see the TMPDIR export in check()). Drop the dir=
+    # argument so mkdtemp falls back to tempfile.gettempdir(), which
+    # honors TMPDIR; the check() scratch prefix is short enough for every
+    # socket path limit.
+    sed -i \
+        -e 's|mkdtemp(prefix="vs-", dir="/tmp")|mkdtemp(prefix="vs-")|' \
+        -e 's|mkdtemp(prefix="vibe-sb-", dir="/tmp")|mkdtemp(prefix="vibe-sb-")|' \
+        -e 's|mkdtemp(prefix="vsbt-", dir="/tmp")|mkdtemp(prefix="vsbt-")|' \
+        tests/app_server/_shared_servers.py \
+        tests/app_server/test_peer_process.py \
+        tests/stubs/fake_agent_server.py \
+        tests/scripts/perf/test_perf_socket_client.py
+}
 
 build() {
     cd "$pkgname"
@@ -152,6 +176,29 @@ build() {
 check() {
     cd "$pkgname"
     uv sync
+    # The suite's scratch space must live on the build disk, in a place
+    # that is neither inside a git checkout nor under $HOME. Why the disk:
+    # pytest's tmp_path factories alone hold ~3.5G for the whole session,
+    # and since 3.2.4 the grown app-server / backend-contract tests (the
+    # both-runtimes ones spawn the Python app server and the vibe-rs TUI
+    # per test) transiently write far more through the runtimes' session
+    # dirs, which live under the system temp dir. Arch mounts /tmp as a
+    # tmpfs (half of RAM by default) and a 16G one overflows mid-suite
+    # with "No space left on device", turning every remaining test into a
+    # teardown error; upstream CI never sees this because its /tmp is
+    # disk-backed. Why not $srcdir or $HOME: dozens of tests walk up from
+    # their tmp cwd expecting a neutral sandbox - inside the AUR checkout
+    # they find its .git and report a repository root where the tests
+    # expect none (GitStatus, build-id, worktree, repository-root tests),
+    # and under $HOME the project-config walk-up finds the builder's real
+    # ~/.vibe/config.toml (config-layer tests). /var/tmp sits on the root
+    # filesystem, outside every checkout and outside $HOME. pytest's
+    # factory, Python's tempfile and the Rust std::env::temp_dir() of the
+    # runtimes all honor TMPDIR, and the few tests that hardcode /tmp as a
+    # workdir or for tiny mkdtemp() server dirs do not care where TMPDIR
+    # points. A successful check() removes the directory below; a failed
+    # one leaves it behind for inspection.
+    export TMPDIR="$(mktemp -d /var/tmp/mistral-vibe-check.XXXXXX)"
     # The build environment has no D-Bus session bus, so keyring's
     # SecretService backend blocks indefinitely on every lookup (e.g. during
     # ACP initialize and CLI onboarding), which times out the e2e and ACP
@@ -189,7 +236,17 @@ check() {
     # exposes /usr/bin/vibe in the same way: install.sh then takes the
     # "another vibe in PATH" branch and never prints the expected
     # `export PATH=...` line to stderr.
+    # test_git_bash_fixes_only_its_drive_and_temp_mounts computes its
+    # expected value from tempfile.gettempdir() when the test module is
+    # imported, and the function under test calls gettempdir() again at
+    # run time. Under pytest-xdist those two disagree once TMPDIR is moved
+    # off /tmp (see the TMPDIR export above): the baked /tmp/out.log
+    # expectation no longer matches the live value, and the parameter
+    # fails deterministically. Deselect the whole test: its other
+    # parameters never consult gettempdir() and this one only asserts
+    # that git-bash's /tmp maps to the system temp dir.
     local deselect=(
+        --deselect tests/app_server/test_unified_permissions.py::test_git_bash_fixes_only_its_drive_and_temp_mounts
         --deselect tests/test_install_script.py::test_install_reports_missing_path_for_uv_tool_bin
         --deselect tests/test_install_script.py::test_install_fails_when_vibe_not_in_uv_tool_dir
         --deselect tests/test_install_script.py::test_install_pins_the_gil_build_of_python_314
@@ -204,6 +261,11 @@ check() {
     # e2e tests are skipped in the AUR build as they require a specific environment
     # and are known to be flaky (timeout issues, TUI interaction, etc.)
     uv run pytest -n4 --timeout=60 "${deselect[@]}" --ignore=tests/e2e
+    # The tests spawn real runtimes whose plugin caches install read-only
+    # files inside read-only directories; make the directories writable
+    # again so the scratch tree can be removed.
+    find "$TMPDIR" -type d -exec chmod u+w {} +
+    rm -rf "$TMPDIR"
 }
 
 package() {
