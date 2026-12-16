@@ -3,7 +3,7 @@
 # Maintainer: tblFlip <root@tblflip.de>
 _pkgname=surrealdb
 pkgname="${_pkgname}-bin"
-pkgver=3.2.0
+pkgver=4.0.2
 pkgrel=1
 pkgdesc="A scalable, distributed, collaborative, document-graph database, for the realtime web"
 arch=('x86_64' 'aarch64')
@@ -21,11 +21,11 @@ sha256sums=(
 )
 
 sha256sums_x86_64=(
-	"9c0a9ae29444f3b144a1261fc923116b0e10a3cbadc478cabc9009b3beb9bb3a"
+	"e68d53a556a2ab6cfdba2a91caefc9914de9d4f851af969a234ecbd380c77f8c"
 )
 
 sha256sums_aarch64=(
-	"8dc83157d74d906e573d80b0c33c6fb80185ceb58c9553ea1768b8d7b4c7703c"
+	"db08ccfd64f108f62403158ace90cbe779950c0b28a10c7fe54c6dcd46ecf675"
 )
 
 package() {

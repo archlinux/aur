@@ -1,6 +1,6 @@
 pkgbase = surrealdb-bin
 	pkgdesc = A scalable, distributed, collaborative, document-graph database, for the realtime web
-	pkgver = 3.2.0
+	pkgver = 4.0.2
 	pkgrel = 1
 	url = https://github.com/surrealdb/surrealdb
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = surrealdb-bin
 	depends = gcc-libs
 	provides = surrealdb
 	conflicts = surrealdb
-	source = https://github.com/surrealdb/surrealdb/releases/download/v3.2.0/LICENSE
+	source = https://github.com/surrealdb/surrealdb/releases/download/v4.0.2/LICENSE
 	sha256sums = 98a94ac615f88370865016487b436fa404560910bd329794ed7502277a94b805
-	source_x86_64 = https://github.com/surrealdb/surrealdb/releases/download/v3.2.0/surreal-v3.2.0.linux-amd64.tgz
-	sha256sums_x86_64 = 9c0a9ae29444f3b144a1261fc923116b0e10a3cbadc478cabc9009b3beb9bb3a
-	source_aarch64 = https://github.com/surrealdb/surrealdb/releases/download/v3.2.0/surreal-v3.2.0.linux-arm64.tgz
-	sha256sums_aarch64 = 8dc83157d74d906e573d80b0c33c6fb80185ceb58c9553ea1768b8d7b4c7703c
+	source_x86_64 = https://github.com/surrealdb/surrealdb/releases/download/v4.0.2/surreal-v4.0.2.linux-amd64.tgz
+	sha256sums_x86_64 = e68d53a556a2ab6cfdba2a91caefc9914de9d4f851af969a234ecbd380c77f8c
+	source_aarch64 = https://github.com/surrealdb/surrealdb/releases/download/v4.0.2/surreal-v4.0.2.linux-arm64.tgz
+	sha256sums_aarch64 = db08ccfd64f108f62403158ace90cbe779950c0b28a10c7fe54c6dcd46ecf675
 
 pkgname = surrealdb-bin
