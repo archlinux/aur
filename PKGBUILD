@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=freesbc-bin
-pkgver=0.9.6
+pkgver=0.9.7
 pkgrel=1
 pkgdesc="SIP and WebRTC edge proxy and session border controller in one binary"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/freesbc_v${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/freesbc_v${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('4b176abb0b1dbf0ef6eef25023fdb21f12d3f56881f2de1cf4b3a7d648026e3f')
-sha256sums_aarch64=('f0056a9c4f0c97ee7a003e2966423ba6fc86b6d9b17832735328526384f7009f')
+sha256sums_x86_64=('21c17bb93dfa42a35ce1a11136dd976c34b1271f4cd5e6e218e02e3ef3f2ab5f')
+sha256sums_aarch64=('115c155f13ce6a6f7ee7e46a98a12a1011216a35614eb36fb2a625d251c28df6')
 
 package() {
   local _dir
