@@ -2,7 +2,7 @@
 pkgname=mynav
 # renovate: datasource=github-releases depName=GianlucaP106/mynav
 pkgver=2.2.0
-pkgrel=3
+pkgrel=4
 pkgdesc='terminal-based workspace navigator and session manager'
 arch=('x86_64' 'aarch64')
 url='https://github.com/GianlucaP106/mynav'
@@ -40,6 +40,7 @@ build() {
   cd "${pkgname}-${pkgver}"
   mkdir bin
   go build \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=${url/https:\/\/}/pkg/version.} -linkmode external" \
     -o bin/ \
     ./...
