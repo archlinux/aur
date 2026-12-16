@@ -4,15 +4,24 @@
 # WorkFort desktop app (Tauri + WebKitGTK) at /usr/bin/workfort, plus the
 # headless service shell/proxy (scope-server) at /usr/bin/workfort-server.
 pkgname=workfort
-pkgver=0.23.6
+pkgver=0.24.0
 pkgrel=1
 pkgdesc='Desktop app for Sharkfin chat and fort services, plus the headless service shell'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Work-Fort/Scope'
 license=('Apache-2.0')
 # at-spi2-core: libatk-1.0 is linked directly by src-tauri/csrc (ATK guard).
+# GStreamer plugins for <video>/<audio> in WebKitGTK (webkit2gtk-4.1 only
+# pulls in the GStreamer libraries, not the plugins):
+#   gst-plugins-base: playbin/decodebin, typefind, appsrc/appsink, GL and
+#                     converters; Ogg demux, Vorbis, Opus, Theora.
+#   gst-plugins-good: MP4 demux (isomp4), WebM/Matroska demux, VP8/VP9,
+#                     MP3 (mpg123, mpegaudioparse), AAC parse, autoaudiosink
+#                     and PulseAudio sink.
+#   gst-libav:        H.264 and AAC decoders (avdec_h264, avdec_aac).
 depends=('webkit2gtk-4.1' 'gtk3' 'libsoup3' 'glib2' 'cairo' 'pango'
-         'gdk-pixbuf2' 'at-spi2-core' 'hicolor-icon-theme' 'gcc-libs' 'glibc')
+         'gdk-pixbuf2' 'at-spi2-core' 'hicolor-icon-theme' 'gcc-libs' 'glibc'
+         'gst-plugins-base' 'gst-plugins-good' 'gst-libav')
 optdepends=('xdg-utils: open sign-in in the default browser'
             'libnotify: desktop notification daemon client')
 makedepends=('rust' 'cargo' 'nodejs' 'pnpm' 'pkg-config')
@@ -23,7 +32,7 @@ options=('!lto')
 # 0.21.0 repurposed /usr/bin/workfort (headless server -> desktop app).
 install=workfort.install
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('69e5f97b931848d62f45ca8fa6a2fe47ff22bec5b7651b2cf888b10dffdd1b94')
+sha256sums=('c39fd7a56cfee7811d92dff49c620e5e1c27908673ac6b2b444d9ceefb35256e')
 
 prepare() {
     cd "Scope-${pkgver}"
