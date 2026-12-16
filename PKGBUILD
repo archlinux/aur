@@ -1,6 +1,6 @@
 # Maintainer: dennisreyoonjiho <dennisreyoonjiho@gmail.com>
 pkgname=easykiconverter
-pkgver=3.1.14
+pkgver=3.1.15
 pkgrel=1
 pkgdesc="Convert LCSC and EasyEDA components to KiCad libraries"
 arch=('x86_64' 'aarch64')
@@ -19,13 +19,14 @@ makedepends=(
     'gcc'
     'git'
     'ninja'
+    'python'
     'qt6-tools'
 )
 optdepends=(
     'qt6-5compat: for some legacy QML components'
 )
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/EasyKiconverter/EasyKiConverter/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f7cbedf4513096b88c99b55205eb8dc8edaac53eadef67b38f6cd79b669501ce')
+source=("easykiconverter-3.1.15.tar.gz::https://github.com/EasyKiconverter/EasyKiConverter/archive/refs/tags/v3.1.15.tar.gz")
+sha256sums=('8faa84a2761dd4de792d999550af332363cee2b0d7aad0862572ad9f1b7bd83e')
 
 build() {
     cd "EasyKiConverter-${pkgver}"
