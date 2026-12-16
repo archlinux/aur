@@ -33,11 +33,14 @@
 #   tss-esapi build script rejects the suffix (see _tss2_pkgconfig)
 # - skel-symlinks.patch, upstream PR #2098 (merged after 4.0.11), so a home
 #   seeded from /etc/skel keeps its symlinks; drop it once a release has it
+# - sif-reauth.patch, the core of upstream PR #2089 (merged after 4.0.11), so a
+#   Hello PIN asks for password and MFA when the tenant's sign-in frequency
+#   expires its token, instead of refusing; drop it once a 4.0.x release has it
 # Upstream does not sign its tags, so the archive checksum is the integrity check.
 
 pkgname=himmelblau
 pkgver=4.0.11
-pkgrel=2
+pkgrel=3
 pkgdesc="Azure Entra ID authentication for Linux (daemon, PAM, NSS, broker, SSO)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/himmelblau-idm/himmelblau"
@@ -104,9 +107,11 @@ install=himmelblau.install
 # !debug: the release binaries are packaged stripped, as on the other distros.
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz"
-        "skel-symlinks.patch")
+        "skel-symlinks.patch"
+        "sif-reauth.patch")
 sha256sums=('574200a34d0609256b946efdfa5edd180253e820f4d30b59ffd81f78f126d360'
-            '95fed4abfacc28622d12041027bd4574bbd70ead62fe2f5279dfc753c9019bfb')
+            '95fed4abfacc28622d12041027bd4574bbd70ead62fe2f5279dfc753c9019bfb'
+            'f6228f214bf2f0b3c471639e13702657ff0e471e3f1636932f6a4bdc722a07f6')
 
 # tpm2-tss 4.2.2s (the PGP-signed re-tag of 4.2.2) installs .pc files with
 # Version: 4.2.2s, which the tss-esapi build script cannot parse as semver.
@@ -124,6 +129,7 @@ _tss2_pkgconfig() {
 prepare() {
   cd "$pkgname-$pkgver"
   patch -Np1 -F0 -i "$srcdir/skel-symlinks.patch"
+  patch -Np1 -F0 -i "$srcdir/sif-reauth.patch"
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }

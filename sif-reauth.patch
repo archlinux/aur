@@ -1,0 +1,218 @@
+Ask for password and MFA again when sign-in frequency expires a Hello PIN token.
+
+Backport of the core of https://github.com/himmelblau-idm/himmelblau/pull/2089
+(merged to main as 438c7b44, issue #2088) to the 4.0.11 tag. With a Conditional
+Access sign-in frequency, Entra refuses the Hello PIN's token with AADSTS70043
+once it lapses; 4.0.11 then denies the PIN with that raw error and offers no
+way back. This treats 70043 like an expired session: the PIN is kept, the
+expired sealed PRT is dropped, and the user is asked for password and MFA,
+which re-seal a fresh PRT under the existing Hello key.
+
+Only the 70043 handling and the lock-release restructuring it needs are
+backported (each Hello call is bound before its match, so reauthentication can
+take the client lock). Upstream's password-change, FIDO-fallback and OTP
+reauthentication refinements are not. Drop this patch once a 4.0.x release
+includes the fix.
+
+diff --git a/src/common/src/idprovider/himmelblau.rs b/src/common/src/idprovider/himmelblau.rs
+index 4ec0369..21e4e33 100644
+--- a/src/common/src/idprovider/himmelblau.rs
++++ b/src/common/src/idprovider/himmelblau.rs
+@@ -97,6 +97,14 @@ const THROTTLING_ERROR: u32 = 90055;
+ // AADSTS90006: ExternalServerRetryableError - The service is temporarily unavailable.
+ const RETRYABLE_ERROR: u32 = 90006;
+ 
++const SIGN_IN_FREQUENCY_EXPIRED: u32 = 70043;
++
++fn is_sign_in_frequency_expired(error_codes: &[u32]) -> bool {
++    error_codes.contains(&SIGN_IN_FREQUENCY_EXPIRED)
++        && !error_codes.contains(&135011_u32)
++        && !error_codes.contains(&DEVICE_AUTH_FAIL)
++}
++
+ fn unexpired_prt_entry(prt: SealedData, prt_expired: bool) -> Option<RefreshCacheEntry> {
+     (!prt_expired).then_some(RefreshCacheEntry::Prt(prt))
+ }
+@@ -2951,7 +2959,7 @@ impl IdProvider for HimmelblauProvider {
+                     )
+                 };
+                 let token = if $keytype == KeyType::Hello {
+-                    match self
++                    let hello_result = self
+                         .client
+                         .lock()
+                         .await
+@@ -2965,8 +2973,8 @@ impl IdProvider for HimmelblauProvider {
+                             machine_key,
+                             &$cred,
+                         )
+-                        .await
+-                    {
++                        .await;
++                    match hello_result {
+                         Ok(token) => {
+                             self.bad_pin_counter.reset_bad_pin_count(account_id).await;
+                             token
+@@ -3021,14 +3029,17 @@ impl IdProvider for HimmelblauProvider {
+                             ));
+                         }
+                         Err(MsalError::AcquireTokenFailed(e)) => {
+-                            if e.error_codes.contains(&CONSENT_REQUIRED) {
++                            if is_sign_in_frequency_expired(&e.error_codes) {
++                                self.bad_pin_counter.reset_bad_pin_count(account_id).await;
++                                request_reauth!($cred.clone());
++                            } else if e.error_codes.contains(&CONSENT_REQUIRED) {
+                                 /* Consent has not been granted for the application
+                                  * to access the Graph API. Retry without Graph API
+                                  * scopes - authentication can still proceed but group
+                                  * names will not be resolved. */
+                                 warn!("Consent not granted for Graph API access. \
+                                        Retrying authentication without Graph API scopes.");
+-                                match self
++                                let retry_result = self
+                                     .client
+                                     .lock()
+                                     .await
+@@ -3042,12 +3053,16 @@ impl IdProvider for HimmelblauProvider {
+                                         machine_key,
+                                         &$cred,
+                                     )
+-                                    .await
+-                                {
++                                    .await;
++                                match retry_result {
+                                     Ok(token) => {
+                                         self.bad_pin_counter.reset_bad_pin_count(account_id).await;
+                                         token
+                                     }
++                                    Err(MsalError::AcquireTokenFailed(e)) if is_sign_in_frequency_expired(&e.error_codes) => {
++                                        self.bad_pin_counter.reset_bad_pin_count(account_id).await;
++                                        request_reauth!($cred.clone());
++                                    }
+                                     Err(e) => {
+                                         error!("Failed to authenticate with hello key (retry): {:?}", e);
+                                         let err_msg = msal_error_to_user_message(&e);
+@@ -3071,7 +3086,7 @@ impl IdProvider for HimmelblauProvider {
+                                      Retrying with default app ID.",
+                                     e.error_description
+                                 );
+-                                match self
++                                let retry_result = self
+                                     .client
+                                     .lock()
+                                     .await
+@@ -3085,12 +3100,16 @@ impl IdProvider for HimmelblauProvider {
+                                         machine_key,
+                                         &$cred,
+                                     )
+-                                    .await
+-                                {
++                                    .await;
++                                match retry_result {
+                                     Ok(token) => {
+                                         self.bad_pin_counter.reset_bad_pin_count(account_id).await;
+                                         token
+                                     }
++                                    Err(MsalError::AcquireTokenFailed(e)) if is_sign_in_frequency_expired(&e.error_codes) => {
++                                        self.bad_pin_counter.reset_bad_pin_count(account_id).await;
++                                        request_reauth!($cred.clone());
++                                    }
+                                     Err(e) => {
+                                         error!("Failed to authenticate with hello key (fallback): {:?}", e);
+                                         let err_msg = msal_error_to_user_message(&e);
+@@ -3118,7 +3137,7 @@ impl IdProvider for HimmelblauProvider {
+                                 "AADSTS error with Edge Browser app. \
+                                  Retrying with default app ID."
+                             );
+-                            match self
++                            let retry_result = self
+                                 .client
+                                 .lock()
+                                 .await
+@@ -3132,12 +3151,16 @@ impl IdProvider for HimmelblauProvider {
+                                     machine_key,
+                                     &$cred,
+                                 )
+-                                .await
+-                            {
++                                .await;
++                            match retry_result {
+                                 Ok(token) => {
+                                     self.bad_pin_counter.reset_bad_pin_count(account_id).await;
+                                     token
+                                 }
++                                Err(MsalError::AcquireTokenFailed(e)) if is_sign_in_frequency_expired(&e.error_codes) => {
++                                    self.bad_pin_counter.reset_bad_pin_count(account_id).await;
++                                    request_reauth!($cred.clone());
++                                }
+                                 Err(e) => {
+                                     error!("Failed to authenticate with hello key (AADSTS fallback): {:?}", e);
+                                     let err_msg = msal_error_to_user_message(&e);
+@@ -3305,14 +3328,21 @@ impl IdProvider for HimmelblauProvider {
+                                     ));
+                                 }
+                                 Err(MsalError::AcquireTokenFailed(e)) => {
+-                                    if e.error_codes.contains(&CONSENT_REQUIRED) {
++                                    if is_sign_in_frequency_expired(&e.error_codes) {
++                                        keystore.delete_tagged_hsm_key(&hello_prt_tag).map_err(|err| {
++                                            error!("Failed to delete expired hello PRT: {:?}", err);
++                                            IdpError::Tpm
++                                        })?;
++                                        self.bad_pin_counter.reset_bad_pin_count(account_id).await;
++                                        request_reauth!($cred.clone());
++                                    } else if e.error_codes.contains(&CONSENT_REQUIRED) {
+                                         /* Consent has not been granted for the application
+                                          * to access the Graph API. Retry without Graph API
+                                          * scopes - authentication can still proceed but group
+                                          * names will not be resolved. */
+                                         warn!("Consent not granted for Graph API access. \
+                                                Retrying token exchange without Graph API scopes.");
+-                                        match self
++                                        let retry_result = self
+                                             .client
+                                             .lock()
+                                             .await
+@@ -3325,7 +3355,8 @@ impl IdProvider for HimmelblauProvider {
+                                                 machine_key,
+                                                 None,
+                                                 None,
+-                                            ).await {
++                                            ).await;
++                                        match retry_result {
+                                                 Ok(mut token) => {
+                                                     if let Ok(new_prt) = self
+                                                         .client
+@@ -3342,6 +3373,14 @@ impl IdProvider for HimmelblauProvider {
+                                                     self.bad_pin_counter.reset_bad_pin_count(account_id).await;
+                                                     token
+                                                 }
++                                                Err(MsalError::AcquireTokenFailed(e)) if is_sign_in_frequency_expired(&e.error_codes) => {
++                                                    keystore.delete_tagged_hsm_key(&hello_prt_tag).map_err(|err| {
++                                                        error!("Failed to delete expired hello PRT: {:?}", err);
++                                                        IdpError::Tpm
++                                                    })?;
++                                                    self.bad_pin_counter.reset_bad_pin_count(account_id).await;
++                                                    request_reauth!($cred.clone());
++                                                }
+                                                 Err(e) => {
+                                                     error!("Failed to exchange PRT (retry): {:?}", e);
+                                                     let err_msg = msal_error_to_user_message(&e);
+@@ -5779,6 +5818,18 @@ impl HimmelblauProvider {
+ 
+ #[cfg(test)]
+ mod tests {
++    #[test]
++    fn sign_in_frequency_expiration_is_narrowly_classified() {
++        assert!(super::is_sign_in_frequency_expired(&[70043]));
++        assert!(super::is_sign_in_frequency_expired(&[
++            70043,
++            super::CONSENT_REQUIRED
++        ]));
++        assert!(!super::is_sign_in_frequency_expired(&[]));
++        assert!(!super::is_sign_in_frequency_expired(&[70044]));
++        assert!(!super::is_sign_in_frequency_expired(&[70043, 135011]));
++    }
++
+     use super::{
+         cached_prt_or_refresh_token, is_mfa_required_for_enrollment, is_sspr_required,
+         is_unavailable_mfa_method_error, mfa_flow_uses_push_hint, password_change_required,
