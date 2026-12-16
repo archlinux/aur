@@ -1,7 +1,7 @@
 pkgbase = jdk-temurin-ea-bin
 	pkgdesc = Temurin 28 early access build, OpenJDK binaries by Adoptium
 	pkgver = 28+27
-	pkgrel = 1
+	pkgrel = 2
 	url = https://adoptium.net/temurin/
 	install = jdk-temurin-ea-bin.install
 	arch = x86_64
@@ -14,6 +14,7 @@ pkgbase = jdk-temurin-ea-bin
 	depends = ca-certificates-utils
 	depends = alsa-lib
 	depends = glibc
+	depends = hicolor-icon-theme
 	depends = libx11
 	depends = libxext
 	depends = libxi

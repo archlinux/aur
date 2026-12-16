@@ -2,14 +2,14 @@
 
 pkgname=jdk-temurin-ea-bin
 pkgver=28+27
-pkgrel=1
+pkgrel=2
 _major=${pkgver%%+*}
 pkgdesc="Temurin ${_major} early access build, OpenJDK binaries by Adoptium"
 arch=('x86_64' 'aarch64' 'powerpc64le' 'riscv64')
 url="https://adoptium.net/temurin/"
 license=('LicenseRef-Java')
 depends=('java-runtime-common>=3' 'java-environment-common=3' 'ca-certificates-utils'
-         'alsa-lib' 'glibc' 'libx11' 'libxext' 'libxi' 'libxrender' 'libxtst')
+         'alsa-lib' 'glibc' 'hicolor-icon-theme' 'libx11' 'libxext' 'libxi' 'libxrender' 'libxtst')
 optdepends=('gtk3: GTK look and feel')
 provides=("java-environment=${_major}"
           "java-environment-openjdk=${_major}"
