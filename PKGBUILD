@@ -1,8 +1,8 @@
 # Maintainer: 朝倉水希 <mizuk1@mzk1.dev>
-_sha1=91910c486f53ff3d7bf87d3877c3f4946a5ec894
+_sha1=6e41e89fcfe6b560631b4387edbe3740c398f73c
 _channel=stable
 pkgname=defold-bin
-pkgver=1.14.2.91910c4
+pkgver=1.14.2
 pkgrel=1
 pkgdesc='Defold is a completely free to use game engine for development of desktop, mobile and web games.'
 arch=('x86_64')
@@ -13,17 +13,17 @@ provides=('defold')
 conflicts=('defold')
 replaces=('defold')
 options=('!strip')
-source=("${pkgname}-${pkgver}.tar.gz::https://d.defold.com/archive/${_channel}/${_sha1}/${_channel}/editor2/Defold-x86_64-linux.tar.gz"
-        "${pkgname}-${pkgver}-LICENSE.txt::https://github.com/defold/defold/raw/${_sha1}/LICENSE.txt"
+source=("${pkgname}-${_sha1}.tar.gz::https://d.defold.com/archive/${_channel}/${_sha1}/${_channel}/editor2/Defold-x86_64-linux.tar.gz"
+        "${pkgname}-${_sha1}-LICENSE.txt::https://github.com/defold/defold/raw/${_sha1}/LICENSE.txt"
         'Defold.desktop')
-sha256sums=('5af21df2b2b1060f49fc0ab3d345d8b6e7af45ba60489c6b8a5fe95c239b4f1b'
+sha256sums=('3e89e12b788de40ed60cc6a002119961d01a04da10ec405720fb0d00c76e16f3'
             'be6e9921ba01445d200ba3dc09b5cab149a58d57a76ca98376b52af87d817a7a'
             '915892954b9156c9cd8e8b85b959de897e240d438289192d973804c4cf04f9bf')
 
 package() {
     bsdtar -xf Defold/packages/defold-${_sha1}.jar --strip-components 2 icons/document.iconset
 
-    install -Dm644 "${pkgname}-${pkgver}-LICENSE.txt" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.txt"
+    install -Dm644 "${pkgname}-${_sha1}-LICENSE.txt" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.txt"
     install -Dm644 Defold.desktop -t "$pkgdir/usr/share/applications"
     install -Dm644 icon_16x16.png "$pkgdir/usr/share/icons/hicolor/16x16/apps/defold.png"
     install -Dm644 icon_16x16@2x.png "$pkgdir/usr/share/icons/hicolor/32x32/apps/defold.png"
