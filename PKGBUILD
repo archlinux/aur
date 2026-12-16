@@ -1,6 +1,6 @@
 # Maintainer: Evilleader evilleader91@gmail.com
 pkgname=optiscaler-client-bin
-pkgver=1.0.9
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="A modern manager for OptiScaler"
 arch=('x86_64')
@@ -20,7 +20,7 @@ source=(
 # Do NOT use 'SKIP' here -- 'SKIP' tells updpkgsums to leave that entry
 # untouched, which is exactly the "skipped verification" behavior that got
 # flagged. Any non-SKIP placeholder works since it's always replaced.
-sha256sums=('e412c1304572bf8aa95b4d2605d5b0bfbeda23961114fbe64cf79c9369d36b11'
+sha256sums=('a3900aba9ff6a0e0ef73e049e08242c7085f355d08eaf6f174e4db63d18640c8'
             '6cbd9f7a125322895f5d2081c274a24580ea4c499e96e7c0624174b41f5abe06'
             '1fee9e445e1633a393d5cb27b415dbf432aa2d6195fcd92b8e05cd79fe6bf955')
 
