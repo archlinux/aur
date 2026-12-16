@@ -1,0 +1,25 @@
+--- a/tests/unit/test_process_read_stranding.py
++++ b/tests/unit/test_process_read_stranding.py
+@@ -21,3 +21,5 @@
++import fcntl
+ import io
+ import os
+ import select
++import socket
+@@ -77,7 +79,16 @@
+ @pytest.fixture
+ def pipe():
+     read_fd, write_fd = os.pipe()
++    # These tests queue up to 20 KiB before the first read. Linux can
++    # limit pipes to two pages and deny attempts to enlarge them.
++    if fcntl.fcntl(write_fd, fcntl.F_GETPIPE_SZ) < 32768:
++        os.close(read_fd)
++        os.close(write_fd)
++        reader, writer = socket.socketpair()
++        writer.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 32768)
++        read_fd, write_fd = reader.detach(), writer.detach()
+     os.set_blocking(read_fd, False)
++    os.set_blocking(write_fd, False)
+     yield read_fd, write_fd
+     os.close(read_fd)
+     os.close(write_fd)

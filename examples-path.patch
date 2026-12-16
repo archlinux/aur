@@ -1,0 +1,9 @@
+--- a/setup.py
++++ b/setup.py
+@@ -34,4 +34,4 @@
+ data_files = [
+-    ('etc/exabgp/examples', filesOf('etc/exabgp')),
+-    ('etc/exabgp/examples/run', filesOf('etc/exabgp/run')),
++    ('share/doc/exabgp/examples', filesOf('etc/exabgp')),
++    ('share/doc/exabgp/examples/run', filesOf('etc/exabgp/run')),
+ ]
