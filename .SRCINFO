@@ -1,6 +1,6 @@
 pkgbase = openmasterhub-bin
 	pkgdesc = Service and desktop app for the Cooler Master MasterHUB modular controller
-	pkgver = 2.7.0
+	pkgver = 2.7.1
 	pkgrel = 1
 	url = https://github.com/hoxton314/openmasterhub
 	install = openmasterhub.install
@@ -21,7 +21,7 @@ pkgbase = openmasterhub-bin
 	provides = openmasterhub
 	conflicts = openmasterhub
 	conflicts = openmasterhub-git
-	source = openmasterhub-2.7.0-x86_64.tar.gz::https://github.com/hoxton314/openmasterhub/releases/download/v2.7.0/openmasterhub-2.7.0-x86_64.tar.gz
-	sha256sums = 8bf5e8c9b100f39266c9e14a6a4e1e4cd98a87087a478a8d2885db157c88673e
+	source = openmasterhub-2.7.1-x86_64.tar.gz::https://github.com/hoxton314/openmasterhub/releases/download/v2.7.1/openmasterhub-2.7.1-x86_64.tar.gz
+	sha256sums = 871400085087d999ae725488bb5474e6f68b2630792373c356b4baf642f3d4d4
 
 pkgname = openmasterhub-bin
