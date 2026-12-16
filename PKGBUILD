@@ -1,7 +1,7 @@
 # Maintainer: Bernardo Pinto Gomes <bernardopgomes@hotmail.com>
 # Release package: builds the tagged source archive.
 pkgname=bitter-browser
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc='Focused, native web browser for the Linux desktop'
 arch=('x86_64')
@@ -22,7 +22,7 @@ conflicts=('bitter-browser-bin' 'bitter-browser-git')
 options=('!lto')
 # The release asset, not GitHub's generated archive, whose checksum is not stable.
 source=("https://github.com/bernardopg/bitter-browser/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('1fe85b45b455ef8f8ec32e6084665bdd5893b1ffa75c0b859f505d15a47692a6')
+sha256sums=('17d4474dcf8530b9629294a04914dbcda1d3d7798bdda222762db47832843dba')
 
 prepare() {
     cd "$pkgname-$pkgver"
