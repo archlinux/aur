@@ -1,0 +1,4 @@
+[HyperClix]
+title=HyperClix
+description=Screen mirroring and Wi-Fi Direct media streams (RTP/RTCP over UDP)
+ports=32768:60999/udp

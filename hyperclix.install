@@ -1,0 +1,68 @@
+_reload_networkmanager() {
+  if systemctl is-active --quiet NetworkManager.service 2>/dev/null; then
+    nmcli general reload conf 2>/dev/null || systemctl reload NetworkManager.service 2>/dev/null || true
+  fi
+}
+
+_ufw_active() {
+  command -v ufw >/dev/null 2>&1 && ufw status 2>/dev/null | grep -q '^Status: active'
+}
+
+# The phone initiates the RTP/RTCP stream, so a default-deny firewall drops it
+# while the PC-initiated control plane keeps working. Allow the media ports
+# from each local IPv4 subnet via the packaged ufw application profile.
+_ufw_apply() {
+  _ufw_active || return 0
+  install -d /var/lib/hyperclix
+  : > /var/lib/hyperclix/ufw.rules
+  local cidr dev
+  while read -r cidr dev; do
+    [ "$dev" = lo ] && continue
+    case "$cidr" in
+      */*) ;;
+      *) continue ;;
+    esac
+    case "$cidr" in 169.254.*) continue ;; esac
+    if ufw allow from "$cidr" to any app HyperClix >/dev/null 2>&1; then
+      echo "$cidr" >> /var/lib/hyperclix/ufw.rules
+    fi
+  done < <(ip -o -4 route show scope link | awk '{print $1, $3}')
+  if [ -s /var/lib/hyperclix/ufw.rules ]; then
+    echo "==> ufw: allowed HyperClix media ports from $(paste -sd, /var/lib/hyperclix/ufw.rules)"
+  fi
+}
+
+_ufw_remove() {
+  [ -f /var/lib/hyperclix/ufw.rules ] || return 0
+  command -v ufw >/dev/null 2>&1 || return 0
+  local cidr
+  while read -r cidr; do
+    ufw delete allow from "$cidr" to any app HyperClix >/dev/null 2>&1 || true
+  done < /var/lib/hyperclix/ufw.rules
+  rm -f /var/lib/hyperclix/ufw.rules
+}
+
+post_install() {
+  _reload_networkmanager
+  _ufw_apply
+  cat <<'EOF'
+==> HyperClix keeps background connectivity through a user session daemon:
+    systemctl --user daemon-reload
+    systemctl --user enable --now hyperclixd.service
+EOF
+}
+
+post_upgrade() {
+  _reload_networkmanager
+  _ufw_apply
+  systemctl try-restart hyperclix-p2pd.service 2>/dev/null || true
+  cat <<'EOF'
+==> Restart the user session daemon to finish the upgrade:
+    systemctl --user daemon-reload && systemctl --user restart hyperclixd.service
+EOF
+}
+
+pre_remove() {
+  _ufw_remove
+  systemctl stop hyperclix-p2pd.service 2>/dev/null || true
+}
