@@ -1,0 +1,23 @@
+pkgbase = baku-bin
+	pkgdesc = Headless Blender CLI and MCP server for agents
+	pkgver = 0.7.2
+	pkgrel = 1
+	url = https://github.com/anomalyco/baku
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	optdepends = vulkan-icd-loader: EEVEE and Workbench GPU rendering
+	optdepends = vulkan-driver: Vulkan GPU driver for EEVEE and Workbench
+	optdepends = nvidia-utils: Cycles CUDA/OptiX rendering and GPU denoising
+	optdepends = hip-runtime-amd: Cycles HIP rendering and AMD GPU denoising
+	optdepends = level-zero-loader: Intel oneAPI/SYCL GPU denoising
+	provides = baku=0.7.2
+	conflicts = baku
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/anomalyco/baku/releases/download/v0.7.2/baku-0.7.2-linux-x64.tar.zst
+	sha256sums_x86_64 = c60803ba6537f7e4dfb8cfe16bcdd4e44c0a29b0d1d4f0f33d42dfab339fc0c7
+
+pkgname = baku-bin
