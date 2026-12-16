@@ -13,7 +13,7 @@
 # there and no WebKit is compiled here.
 
 pkgname=viewport-wpe
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=1
 pkgdesc='Wayland compositor whose entire shell is a web page — the Smithay rewrite'
 arch=('x86_64' 'aarch64')
@@ -29,7 +29,11 @@ license=('GPL-3.0-or-later')
 # how many commits past it, and which one — because naming a stale tag would be
 # a lie about what was built. At a release the two say the same thing and the
 # tag is the one anybody can check.
-_tag=v0.12.0
+_tag=v0.13.0
+# The immutable commit `_tag` points at. A tag is a movable ref, so the
+# source line pins by commit — a retag must not silently change what
+# `pkgver=0.13.0` builds. See "Cutting a release" in packaging/aur/README.md.
+_commit=98f566f05c868230813139409c623b4785092fb3
 
 depends=(
   'wayland'
@@ -101,9 +105,9 @@ provides=("viewport=$pkgver")
 conflicts=('viewport' 'viewport-webkitgtk' 'viewport-chromium')
 options=('!lto')
 
-# makepkg skips checksums for VCS sources by design; the tag in `#tag=` is
-# the pin, not a tarball hash.
-source=("git+https://github.com/codebam/viewport.git#tag=$_tag")
+# makepkg skips checksums for VCS sources by design; the immutable commit in
+# `#commit=` is the pin, not a tarball hash.
+source=("git+https://github.com/codebam/viewport.git#commit=$_commit")
 sha256sums=('SKIP')
 
 prepare() {
