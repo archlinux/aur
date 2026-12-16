@@ -3,9 +3,9 @@
 _pkgname=firedragon
 __pkgname=$_pkgname-catppuccin
 _rdns=org.garudalinux.$__pkgname
-_pkgver=13.15.1
+_pkgver=13.15.2
 _branding=catppuccin
-_gentoo=firefox-162-patches-02.tar.xz
+_gentoo=firefox-162-patches-03.tar.xz
 _gentoo_exclude=(0014-bgo-940031-wasm-support-firefox-155.patch)
 
 pkgname=$__pkgname
@@ -97,10 +97,8 @@ source=(
   $_pkgname-v$_pkgver.source.tar.xz::$url/-/releases/v$_pkgver/downloads/$_pkgname.source.tar.xz
   https://dev.gentoo.org/~juippis/mozilla/patchsets/$_gentoo
 )
-sha256sums=(
-  0463bfd1a82efcd587d1a0f9efab221e4926b69c8579ebed002d4288c17653d7
-  bb1f349a2846d2daa1c49e995e120c9a1e78f399e3d3008afccde73ae00e17b1
-)
+sha256sums=('e99c4fc82b2948a0009957e1da2416d33072f2e91f5ce9a9e06e77fe8150256b'
+  'cac92e08cd5191350a3e5b005471cec87107eb7cff5ea0ed88ecaf7976aa547d')
 
 prepare() {
   mkdir -p mozbuild pnpm
