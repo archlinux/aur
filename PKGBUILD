@@ -1,9 +1,9 @@
 # Maintainer: Smoolak <smoolak@gmail.com>
 
 pkgname=python-entropack
-pkgver=0.1.9
+pkgver=0.1.10
 pkgrel=1
-_commit=a483a3cb2186d9d844484889a5657654ed0f98d2
+_commit=230b0e731ab1ada5095c474252a5853173ad0eda
 pkgdesc='CUDA tensor compression library for PyTorch'
 arch=(x86_64)
 url='https://github.com/modelscope/entropack'
@@ -17,7 +17,7 @@ depends=(
 )
 makedepends=('python-build' 'python-installer' 'python-setuptools>=77.0.3' 'python-wheel')
 source=("$pkgname-$_commit.tar.gz::$url/archive/$_commit.tar.gz")
-sha256sums=('b5a28ca6457821e68c25955d41e98ff8bb41665bc0120d53816a4dd740b61c0e')
+sha256sums=('7356d0bece0274a73cde0a0c0b0e0365801f35ea504949da649bf82da07ca6a9')
 
 build() {
   cd "entropack-$_commit"
