@@ -1,10 +1,11 @@
 pkgbase = zerus-git
 	pkgdesc = Agent development environment for AI coding agents across your machines
-	pkgver = 0.48.0.r6568.g76712669d
+	pkgver = 0.49.0.r13171.g9ffd7bad5
 	pkgrel = 1
 	url = https://github.com/ufna/zerus
 	arch = x86_64
 	license = MIT
+	checkdepends = xorg-server-xvfb
 	makedepends = git
 	makedepends = rust
 	makedepends = nodejs
@@ -43,7 +44,7 @@ pkgbase = zerus-git
 	optdepends = npm: install Codex and DeepSeek Harness from Accounts
 	optdepends = git: Git repository and worktree features
 	optdepends = systemd: user service autostart and isolated DeepSeek scopes
-	provides = zerus=0.48.0.r6568.g76712669d
+	provides = zerus=0.49.0.r13171.g9ffd7bad5
 	provides = hgs
 	provides = hgs-tray
 	conflicts = zerus

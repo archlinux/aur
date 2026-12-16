@@ -1,6 +1,6 @@
 # Maintainer: Vladimir Alyamkin <ufna@ufna.dev>
 pkgname=zerus-git
-pkgver=0.48.0.r6568.g76712669d
+pkgver=0.49.0.r13171.g9ffd7bad5
 pkgrel=1
 pkgdesc='Agent development environment for AI coding agents across your machines'
 arch=('x86_64')
@@ -12,6 +12,7 @@ depends=('webkit2gtk-4.1' 'gtk3' 'gdk-pixbuf2' 'glib2' 'cairo' 'libsoup3'
          'gst-plugins-base' 'gst-plugins-good' 'gst-plugins-bad' 'gst-plugins-ugly' 'gst-libav'
          'tmux>=3.7' 'openssh' 'python' 'curl' 'procps-ng' 'libgcc' 'libstdc++' 'glibc' 'hicolor-icon-theme' 'bash' 'tar')
 makedepends=('git' 'rust' 'nodejs' 'npm')
+checkdepends=('xorg-server-xvfb')
 optdepends=('konsole: external KDE terminal integration'
             'wl-clipboard: clipboard transfers on Wayland'
             'xclip: clipboard transfers on X11'
@@ -57,6 +58,8 @@ check() {
     cd "$srcdir/zerus"
     export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR="$PWD/target"
     cargo test --frozen --release
+    # The drive-folder tests run the release CLI that build() made from this source.
+    HGS_TEST_BIN="$CARGO_TARGET_DIR/release/hgs" \
     cargo test --frozen --release --manifest-path client/src-tauri/Cargo.toml --features video --lib
     # The journal handoff tests need a Python connector with aiohttp; CI runs them.
     cargo test --frozen --release --manifest-path services/mobile/connector/Cargo.toml \
