@@ -1,6 +1,6 @@
 pkgbase = girlie-music-bin
 	pkgdesc = Independent Apple Music client with live radio, music videos and local playback
-	pkgver = 0.1+git20.9ea8965
+	pkgver = 0.1+git21.f8efbcd
 	pkgrel = 1
 	url = https://github.com/novesce/girlie-music
 	arch = x86_64
@@ -40,13 +40,13 @@ pkgbase = girlie-music-bin
 	optdepends = android-tools: control the optional Android player via adb
 	optdepends = jre-openjdk: run the Android SDK tools for APKM installation
 	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean text
-	provides = girlie-music=0.1+git20.9ea8965
+	provides = girlie-music=0.1+git21.f8efbcd
 	conflicts = girlie-music
-	noextract = girlie-music_0.1+git20.9ea8965_amd64.deb
+	noextract = girlie-music_0.1+git21.f8efbcd_amd64.deb
 	options = !strip
 	options = !debug
 	options = docs
-	source = https://github.com/novesce/avernella-packaging/releases/download/girlie-music-9ea89656a37562d2c731d29de6c007af50bed020/girlie-music_0.1+git20.9ea8965_amd64.deb
-	sha256sums = 73ca1b6c1b9158bb36a9540ce5ae225c09fd58761ac0923072510acdb8c9f567
+	source = https://github.com/novesce/avernella-packaging/releases/download/girlie-music-f8efbcd8f217813e07b351ea41c6b26203eddc1a/girlie-music_0.1+git21.f8efbcd_amd64.deb
+	sha256sums = 4929cf0e1a59d6174b535b93dc93feed02f45d154d174d3efbc39fc62708b01b
 
 pkgname = girlie-music-bin
