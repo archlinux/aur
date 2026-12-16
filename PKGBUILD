@@ -4,7 +4,7 @@
 # Releases: https://lumo.protondownload.com/code/<version>/
 
 pkgname=lumo-code-bin
-pkgver=0.6.7
+pkgver=0.6.9
 pkgrel=1
 pkgdesc="Official Lumo Code CLI — your private coding environment, Proton's privacy-first AI assistant"
 arch=('x86_64' 'aarch64')
