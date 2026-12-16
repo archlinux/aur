@@ -1,7 +1,7 @@
 # Maintainer: Robin Trioux <robin@trioux.eu>
 
 pkgname=mistral-vibe-bin
-pkgver=3.2.3
+pkgver=3.2.4
 pkgrel=1
 pkgdesc='Minimal CLI coding agent by Mistral (binary release)'
 arch=('x86_64' 'aarch64')
@@ -66,10 +66,10 @@ makedepends=("python-installer")
 # works. No official-repo or AUR package provides it yet, so it is left out
 # of depends; packaging it (python-mistralai-otel-observability, pure Python)
 # would let that feature work too.
-source_x86_64=("https://files.pythonhosted.org/packages/59/b1/1ab4d0eca6e0a3a09469e49583ff033f18ca4f5de37fe5fe7234f3286aec/mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_x86_64.whl")
-source_aarch64=("https://files.pythonhosted.org/packages/46/74/6b40932039e1ae8cdf3abe5f84d56307093ef321974083a8baa922169091/mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_aarch64.whl")
-sha256sums_x86_64=('2d961ac24402d4262bbae271437d7a560d8ab5f86b9fe9405dff889e537bacad')
-sha256sums_aarch64=('4ed36fe56a7b3858e2631029cf23f5d472992d075a4c0cedd41235afc217416a')
+source_x86_64=("https://files.pythonhosted.org/packages/fc/2b/b39fedd6f7aa590f76bb10d38ac33b3ec945b0e8dc4ed0b8baa6be3a1b57/mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_x86_64.whl")
+source_aarch64=("https://files.pythonhosted.org/packages/9d/8e/c0a1e0dc4876a7d42d12c90357dfc8d64ca494f23e394adcb40e0486c136/mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_aarch64.whl")
+sha256sums_x86_64=('7f901613cda38911016e3fc1d7bab641830e184ed9961368ed6bae587285d05a')
+sha256sums_aarch64=('d1bc1f13a3281b94fea5bcda7d4f931f292caaf88b74ad39118f66849f74371d')
 noextract=("mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_x86_64.whl"
            "mistral_vibe-${pkgver}-cp312-abi3-manylinux_2_28_aarch64.whl")
 
