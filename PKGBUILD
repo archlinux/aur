@@ -3,7 +3,7 @@ pkgname=kubectl-rakkess
 _pkgname=rakkess
 # renovate: datasource=github-releases depName=corneliusweig/rakkess
 pkgver=0.5.1
-pkgrel=5
+pkgrel=6
 pkgdesc='kubectl plugin to show an access matrix for server resources'
 arch=('x86_64' 'aarch64')
 url='https://github.com/corneliusweig/rakkess'
@@ -45,6 +45,7 @@ build() {
 
   cd "${_pkgname}-${pkgver}"
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=${url/https:\/\/}/pkg/version.} -linkmode=external" \
     -o bin/ \
     ./...
