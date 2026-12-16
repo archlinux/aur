@@ -1,8 +1,8 @@
 # Maintainer: lucas007 <lucaszhou007@163.com>
 _pkg_groupname="mozhi"
-_commit_hash='579767090137663b733bf9cff868d30443d5aac2'
+_commit_hash='568fc377b431960976ccb39fb8693ee5d419068b'
 pkgname="mozhi-git"
-pkgver=r268.5797670
+pkgver=r270.568fc37
 pkgrel=1
 provides=('mozhi')
 conflicts=('mozhi' 'mozhi-bin')
@@ -27,7 +27,14 @@ pkgver() {
 prepare() {
   cd "$_pkg_groupname" || exit
   export GOPRIVATE=codeberg.org/aryak/libmozhi
-  go mod download -modcacherw
+  # The module proxy redirects to GCS signed URLs that can transiently return
+  # EOF; retry a few times before giving up.
+  local _i
+  for _i in 1 2 3; do
+    go mod download -modcacherw && break
+    (( _i == 3 )) && return 1
+    sleep 5
+  done
   go run github.com/swaggo/swag/cmd/swag@latest init --parseDependency
 }
 

@@ -1,6 +1,6 @@
 pkgbase = mozhi-git
 	pkgdesc = Alternative frontend for multiple translation engines, a maintained fork‑rewrite of SimplyTranslate‑Web with API, webapp and CLI support
-	pkgver = r268.5797670
+	pkgver = r270.568fc37
 	pkgrel = 1
 	url = https://codeberg.org/aryak/mozhi
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = mozhi-git
 	conflicts = mozhi-bin
 	options = !strip
 	options = !debug
-	source = git+https://codeberg.org/aryak/mozhi.git#commit=579767090137663b733bf9cff868d30443d5aac2
+	source = git+https://codeberg.org/aryak/mozhi.git#commit=568fc377b431960976ccb39fb8693ee5d419068b
 	source = mozhi-server.service
 	source = mozhi-server.sysusers
 	sha256sums = SKIP
