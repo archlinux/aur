@@ -23,6 +23,7 @@ prepare() {
 build() {
   cd "${pkgname}-${pkgver}"
   export CARGO_HOME="${srcdir}/cargo-home"
+  export RUSTFLAGS+=" --remap-path-prefix=${srcdir}=/"
   export RUSTUP_TOOLCHAIN=stable
   cargo build --frozen --release --all-features
 }
@@ -30,6 +31,7 @@ build() {
 check() {
   cd "${pkgname}-${pkgver}"
   export CARGO_HOME="${srcdir}/cargo-home"
+  export RUSTFLAGS+=" --remap-path-prefix=${srcdir}=/"
   cargo test --frozen --release
 }
 
