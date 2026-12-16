@@ -3,7 +3,7 @@
 
 _pkgname="sngrep"
 pkgname="${_pkgname}-bin"
-pkgver=1.10.0
+pkgver=1.10.1
 pkgrel=1
 pkgdesc="A tool for displaying SIP call message flows from a terminal (prebuilt)"
 arch=('x86_64')
@@ -21,10 +21,10 @@ source=("${_pkgsrc}-README.md::${url}/raw/refs/tags/v${pkgver}/README"
         "${_pkgname}.sh")
 source_x86_64=("${_pkgsrc}-x86_64::https://packages.irontec.com/binaries/${_pkgname}-static-amd64-linux-gnu-${pkgver}")
 sha256sums=('6aab9564131a94f4d0cd03f93376010cb7ab66d0402d1c6aa2d5f82ed594d3ab'
-            'ea78544eb07419eb89e820a007cfc4c5d3dd5dd5cc7afd45098b8208cfed785d'
+            'f720e833effd13d765eef4ed8cb03ff3c3dd762ad3a91b3bc662ef888ff6e12e'
             'dc7609a7acac3caeae44adb87f4b51d113186939507a19a7d3cb3d06334362d9'
             'd1612085ffe73d5d02ed06e8835031ebf403b648eea78fe76a08a88741e1004b')
-sha256sums_x86_64=('efc63f96c05d19ad462e75746c382b6bed5b32a6cba1fe68b66157508bf83a57')
+sha256sums_x86_64=('f25e319848ff03692cb352aafd12780218d469ec27c70c6bad3ed393b05e4d9f')
 
 package() {
   cd "${srcdir}"
