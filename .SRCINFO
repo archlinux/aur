@@ -1,6 +1,6 @@
 pkgbase = navicraft-bin
 	pkgdesc = Lightweight native Navicat alternative for MySQL, MariaDB and PostgreSQL: SSH tunnels, dual panel, data transfer, SQL autocomplete (prebuilt)
-	pkgver = 0.4.1
+	pkgver = 0.4.2
 	pkgrel = 1
 	url = https://github.com/braytac/navicraft
 	arch = x86_64
@@ -17,13 +17,13 @@ pkgbase = navicraft-bin
 	optdepends = wayland: native Wayland windows
 	provides = navicraft
 	conflicts = navicraft
-	noextract = navicraft-0.4.1-x86_64-archlinux.AppImage
+	noextract = navicraft-0.4.2-x86_64-archlinux.AppImage
 	options = !strip
 	options = !debug
-	source = navicraft-0.4.1-x86_64-archlinux.AppImage::https://github.com/braytac/navicraft/releases/download/v0.4.1/navicraft-0.4.1-x86_64-archlinux.AppImage
-	source = LICENSE-MIT::https://raw.githubusercontent.com/braytac/navicraft/v0.4.1/LICENSE-MIT
-	source = LICENSE-APACHE::https://raw.githubusercontent.com/braytac/navicraft/v0.4.1/LICENSE-APACHE
-	sha256sums = 19be22dc826175235d280f73a090ec243ce6620b40badb4b164015a5a068a390
+	source = navicraft-0.4.2-x86_64-archlinux.AppImage::https://github.com/braytac/navicraft/releases/download/v0.4.2/navicraft-0.4.2-x86_64-archlinux.AppImage
+	source = LICENSE-MIT::https://raw.githubusercontent.com/braytac/navicraft/v0.4.2/LICENSE-MIT
+	source = LICENSE-APACHE::https://raw.githubusercontent.com/braytac/navicraft/v0.4.2/LICENSE-APACHE
+	sha256sums = e59f9b6ebb55a34b46b8b06409a998ee7729494f56ac93f795a65dace3c7461b
 	sha256sums = 777b5f0c65bd9c289cb234e32857b594745d5c76d613034870aa05bd00d32622
 	sha256sums = 0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
 
