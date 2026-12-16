@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=argocd-lovely-plugin-bin
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="Argo CD plugin that combines Helm, Kustomize and other tools"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/argocd-lovely-plugin-v${pkgver}-linux-amd64.tar.gz")
-sha256sums_x86_64=('7f3d3b9cc772c80460de446580d035dd2ca379c97a8c7e9581ab9489fb55947e')
+sha256sums_x86_64=('8093a658fa49011c1733edfc8ff6af8138e757993548f6761a378b4a3561d077')
 
 package() {
   install -Dm755 "argocd-lovely-plugin" "${pkgdir}/usr/bin/argocd-lovely-plugin"
