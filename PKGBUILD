@@ -1,7 +1,7 @@
 # Maintainer Chris Werner Rau <aur@cwrau.io>
 
 pkgname=pi-acp
-pkgver=0.0.35 # renovate: datasource=npm depName=pi-acp
+pkgver=0.0.36 # renovate: datasource=npm depName=pi-acp
 pkgrel=1
 pkgdesc="ACP adapter for the pi coding agent"
 arch=("any")
@@ -11,7 +11,7 @@ depends=("nodejs" "pi")
 makedepends=("npm")
 source=("https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz")
 noextract=("${pkgname}-${pkgver}.tgz")
-sha512sums=('259021606f4f449e474f27d09e42870d3b73aa7b8f14c3d6a0036db6b901c8dfba97f8fcc0b4aacc4fef50290658e7692f32e4148135544ca8c7dd73c908a74d')
+sha512sums=('feff9bcd5c641c0a663d631b77595594dd83960a16675981fe7629dcaa92bc4913a53d214f7c9dbf973fe73b22ea909ce698d728637f9dabfff2192cea4f03aa')
 
 package() {
   npm install --omit=dev -g --prefix "${pkgdir}/usr" "${srcdir}/${pkgname}-${pkgver}.tgz"
