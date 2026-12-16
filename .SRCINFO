@@ -1,6 +1,6 @@
 pkgbase = rufin-nightly-bin
 	pkgdesc = Native music player for Jellyfin, Navidrome/OpenSubsonic, Plex, and Emby servers; local folders, WebDAV including a direct Nextcloud browser login path, Samba and NAS shares.
-	pkgver = 0.22.0.25
+	pkgver = 0.22.0.34
 	pkgrel = 1
 	url = https://rufin.app
 	arch = x86_64
@@ -19,11 +19,11 @@ pkgbase = rufin-nightly-bin
 	depends = gtk4
 	depends = hicolor-icon-theme
 	depends = libadwaita
-	provides = rufin-nightly=0.22.0.25
+	provides = rufin-nightly=0.22.0.34
 	conflicts = rufin-nightly
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/rufin-app/rufin-nightly/releases/download/v0.22.0.25/rufin-nightly-0.22.0.25-archlinux-x86_64.tar.zst
-	sha256sums_x86_64 = 90cacaa31983e0bfeaab184fe8ae71d409b40aca99c0fee6fd7b5262ceb968c2
+	source_x86_64 = https://github.com/rufin-app/rufin-nightly/releases/download/v0.22.0.34/rufin-nightly-0.22.0.34-archlinux-x86_64.tar.zst
+	sha256sums_x86_64 = 6943617375e079cac1f53d52152715772f9a4fc14b60d702e2d2acd985dbf204
 
 pkgname = rufin-nightly-bin
