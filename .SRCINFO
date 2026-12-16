@@ -1,6 +1,6 @@
 pkgbase = omenctl
 	pkgdesc = Fans and power for HP OMEN laptops (fan control verified on 88D2; power/monitoring portable)
-	pkgver = 0.13.0
+	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://github.com/ismail-bahloul/omenctl
 	install = omenctl.install
@@ -13,7 +13,7 @@ pkgbase = omenctl
 	optdepends = iw: WiFi power save
 	conflicts = omenctl-git
 	conflicts = omenctl-bin
-	source = omenctl-0.13.0.tar.gz::https://github.com/ismail-bahloul/omenctl/archive/refs/tags/v0.13.0.tar.gz
-	sha256sums = af792e03e58a06de4334bf8ac17b0d6f9d621bd75f7eab2d40dfd85b0bde19eb
+	source = omenctl-0.14.0.tar.gz::https://github.com/ismail-bahloul/omenctl/archive/refs/tags/v0.14.0.tar.gz
+	sha256sums = 1b78f934d9efdebae0625fb871cfe223acae8cbcab9c9e3d4fe4de11c66a2d80
 
 pkgname = omenctl
