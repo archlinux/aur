@@ -1,14 +1,14 @@
 pkgbase = dman
 	pkgdesc = A dotfile manager focused on Git overlay model and snapshots
-	pkgver = 1.9.0
+	pkgver = 1.10.0
 	pkgrel = 1
 	url = https://github.com/alexjoedt/dman
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	source_x86_64 = dman-1.9.0-x86_64.tar.gz::https://github.com/alexjoedt/dman/releases/download/v1.9.0/dman_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 6bdbbe778a2921416625d60a21541337293ef242834a15093f3b395a2da3f0ce
-	source_aarch64 = dman-1.9.0-aarch64.tar.gz::https://github.com/alexjoedt/dman/releases/download/v1.9.0/dman_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 628ac3628443c175585086f4159d1928385f18f780f3addc14f9dcdd6dbce707
+	source_x86_64 = dman-1.10.0-x86_64.tar.gz::https://github.com/alexjoedt/dman/releases/download/v1.10.0/dman_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = be8fea5ab569ee12986e29a312c44195b0ea78053ead6eab3c69499de678a816
+	source_aarch64 = dman-1.10.0-aarch64.tar.gz::https://github.com/alexjoedt/dman/releases/download/v1.10.0/dman_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 4542443c64f5e88302bcc2b8e33e551a21574744d13c46beebbefeacda9d0635
 
 pkgname = dman
