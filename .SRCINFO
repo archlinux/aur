@@ -1,16 +1,16 @@
 pkgbase = regina-core-bin
 	pkgdesc = Regina persistent terminal daemon and CLI (regina-core / rgn, prebuilt binary)
-	pkgver = 0.1.60
+	pkgver = 0.1.61
 	pkgrel = 1
 	url = https://github.com/patcito/regina
 	arch = x86_64
 	license = Apache-2.0
 	provides = regina-core
 	conflicts = regina-core
-	noextract = regina-core-0.1.60-1-x86_64.pkg.tar.zst
+	noextract = regina-core-0.1.61-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = https://github.com/patcito/regina/releases/download/v0.1.60/regina-core-0.1.60-1-x86_64.pkg.tar.zst
-	sha256sums = 4b6218bc1273186f1556bf467a4c3310c01d6dec84ff3a8a2587b0384277704a
+	source = https://github.com/patcito/regina/releases/download/v0.1.61/regina-core-0.1.61-1-x86_64.pkg.tar.zst
+	sha256sums = 9c8500363eecf3bdfbc9e5018fe4df9e1d446e333792f4480dceb509a46222fb
 
 pkgname = regina-core-bin
