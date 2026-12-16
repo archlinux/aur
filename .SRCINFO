@@ -1,6 +1,6 @@
 pkgbase = tree-sitter-c-sharp
 	pkgdesc = C# grammar for tree-sitter
-	pkgver = 0.24.0
+	pkgver = 0.25.0
 	pkgrel = 1
 	url = https://github.com/tree-sitter/tree-sitter-c-sharp
 	arch = i686
@@ -12,7 +12,7 @@ pkgbase = tree-sitter-c-sharp
 	depends = glibc
 	provides = libtree-sitter-c-sharp.so
 	options = staticlibs
-	source = tree-sitter-c-sharp-0.24.0-src.tar.gz::https://github.com/tree-sitter/tree-sitter-c-sharp/archive/refs/tags/v0.24.0.tar.gz
-	sha256sums = 207d4fa4132dcb4503ba9efce808d3c42d60126910ef092a68eb41291fc1c9b2
+	source = tree-sitter-c-sharp-0.25.0-src.tar.gz::https://github.com/tree-sitter/tree-sitter-c-sharp/archive/refs/tags/v0.25.0.tar.gz
+	sha256sums = 613356ba6dcc0fe0c4e56267980b6612b7c10af039842ffe57ae005ab3e78b80
 
 pkgname = tree-sitter-c-sharp
