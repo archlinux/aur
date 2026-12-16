@@ -3,7 +3,7 @@
 pkgname=kor
 # renovate: datasource=github-releases depName=yonahd/kor
 pkgver=0.7.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Kubernetes Orphaned Resources Finder'
 arch=('x86_64')
 url=https://github.com/yonahd/kor
@@ -41,6 +41,7 @@ build() {
 
   cd "${pkgname}-${pkgver}"
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=main.} -linkmode external" \
     -o bin/ \
     ./...
