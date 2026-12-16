@@ -1,0 +1,27 @@
+pkgbase = xnvme-nosystemd-git
+	pkgdesc = Cross-platform libraries and tools for NVMe devices. Build without systemd dependencies from latest git checkout.
+	pkgver = 0.8.1+54.r2639.20261215.465156d8
+	pkgrel = 1
+	url = https://xnvme.io
+	arch = x86_64
+	arch = i686
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = meson
+	makedepends = python>=3
+	depends = isa-l
+	depends = libaio
+	depends = libarchive
+	depends = liburing
+	depends = libuuid.so
+	depends = numactl
+	depends = glibc
+	depends = rdma
+	provides = xnvme=0.8.1+54.r2639.20261215.465156d8
+	provides = xnvme-git=0.8.1+54.r2639.20261215.465156d8
+	provides = xnvme-nosystemd=0.8.1+54.r2639.20261215.465156d8
+	conflicts = xnvme
+	source = xnvme::git+https://github.com/xnvme/xnvme.git
+	sha256sums = SKIP
+
+pkgname = xnvme-nosystemd-git
