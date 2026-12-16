@@ -1,0 +1,30 @@
+pkgbase = upcie-git
+	pkgdesc = A set of header-only C libraries (and test tools) for user-space PCIe device interaction on Linux. Latest git checkout.
+	pkgver = 0.13.1+1.r484.20261210.94d75b2
+	pkgrel = 1
+	url = https://github.com/safl/upcie
+	arch = x86_64
+	arch = i686
+	license = BSD-3-Clause
+	checkdepends = meson
+	makedepends = git
+	makedepends = meson
+	makedepends = doxygen
+	makedepends = glibc
+	makedepends = python-breathe
+	makedepends = python-myst-parser
+	makedepends = python-linkify-it-py
+	makedepends = python-sphinx
+	makedepends = python-sphinx-copybutton
+	makedepends = python-sphinx-furo
+	makedepends = python-sphinxcontrib-mermaid
+	source = upcie::git+https://github.com/safl/upcie.git
+	sha256sums = SKIP
+
+pkgname = upcie-git
+	pkgdesc = A set of header-only C libraries (and test tools) for user-space PCIe device interaction on Linux. Latest git checkout.
+	depends = glibc
+	provides = upcie=0.13.1+1.r484.20261210.94d75b2
+	provides = upcie-test-tools=0.13.1+1.r484.20261210.94d75b2
+	conflicts = upcie
+	conflicts = upcie-test-tools
