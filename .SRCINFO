@@ -1,6 +1,6 @@
 pkgbase = clash-rs
 	pkgdesc = custom protocol network proxy
-	pkgver = 0.12.1
+	pkgver = 0.12.2
 	pkgrel = 1
 	url = https://github.com/ibigbug/clash-rs
 	arch = x86_64
@@ -18,13 +18,15 @@ pkgbase = clash-rs
 	options = !lto
 	options = !debug
 	backup = etc/clash-rs/config.yaml
-	source = clash-rs-0.12.1.tar.gz::https://github.com/ibigbug/clash-rs/archive/v0.12.1.tar.gz
+	source = clash-rs-0.12.2.tar.gz::https://github.com/ibigbug/clash-rs/archive/v0.12.2.tar.gz
 	source = clash-rs.service
 	source = clash-rs@.service
 	source = config.yaml
-	sha256sums = c0baade3a3b53ae6feb74986fb7f22622275fd8d2bd7da1c3d9707401d1e6323
+	source = fix-lib-tests.patch::https://github.com/ibigbug/clash-rs/commit/93e7f489b3a53d02690ec35e68ea3cb3f7a06f71.patch
+	sha256sums = 78bd56f17539792b7167f95ea1e66a37e7b19aab6cdffbd8e012deb3069435c3
 	sha256sums = 64c1b08fe40af101b5a113212e28aec7e91f63424bec85d50efc5b0fc9ce62ce
 	sha256sums = c1629d3f5b48053616141076ad8d21031fbca84a352b123d9e3c5bad6406f4a7
 	sha256sums = d6f1782c0a57591ef6b8c4c898fc7a883363ec45742ae41eee8b91eb68d90f05
+	sha256sums = e15854c10037191a60b4600f0c083d324c0100f37c00bc072a18fe3dbb1448a3
 
 pkgname = clash-rs
