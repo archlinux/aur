@@ -1,14 +1,14 @@
 pkgbase = rtpengine-kernel-dkms
 	pkgdesc = Kernel module for Sipwise rtpengine media proxy (DKMS)
-	pkgver = 26.3.1.6
+	pkgver = 26.3.1.7
 	pkgrel = 1
 	url = https://github.com/sipwise/rtpengine
 	arch = any
 	license = GPL-3.0-or-later
 	depends = dkms
-	provides = rtpengine-kernel-module=26.3.1.6
+	provides = rtpengine-kernel-module=26.3.1.7
 	conflicts = rtpengine-kernel-module
-	source = rtpengine-kernel-dkms-26.3.1.6.tar.gz::https://github.com/sipwise/rtpengine/archive/refs/tags/mr26.3.1.6.tar.gz
-	sha256sums = 8ce434a5408762dd17e1b7a344f6bdfaaf5811c0271a4d715cd1dbf577b7d625
+	source = rtpengine-kernel-dkms-26.3.1.7.tar.gz::https://github.com/sipwise/rtpengine/archive/refs/tags/mr26.3.1.7.tar.gz
+	sha256sums = 45eda1481847a7deaf7c9a73c7006359f72436ea2fc9b0cca2bc80bc8a99c4cf
 
 pkgname = rtpengine-kernel-dkms
