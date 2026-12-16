@@ -3,7 +3,7 @@
 # CI updates pkgver and the checksums when upstream releases (see .github/workflows/release-packages.yml).
 
 pkgname=fix-storage
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='See what is filling your disk, find the culprit, and clear what is safe to clear, from the terminal'
 arch=(x86_64 aarch64)
@@ -38,7 +38,7 @@ depends=(
 makedepends=(npm unzip)
 options=(!strip !debug)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('95533d9c08d3e2c92b5069f7261c2aef0e3d373e2778213bb5d240e19ae5a7e6')
+sha256sums=('bb6bec2ccda3dc5c7b38041b71ff0f3dd6499f62f026570ba5650777a02c4e9a')
 
 prepare() {
   cd "$pkgname-$pkgver"

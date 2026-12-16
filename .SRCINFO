@@ -1,6 +1,6 @@
 pkgbase = fix-storage
 	pkgdesc = See what is filling your disk, find the culprit, and clear what is safe to clear, from the terminal
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/govijr/fix-storage
 	arch = x86_64
@@ -32,7 +32,7 @@ pkgbase = fix-storage
 	depends = systemd-libs
 	options = !strip
 	options = !debug
-	source = fix-storage-0.1.0.tar.gz::https://github.com/govijr/fix-storage/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = 95533d9c08d3e2c92b5069f7261c2aef0e3d373e2778213bb5d240e19ae5a7e6
+	source = fix-storage-0.2.0.tar.gz::https://github.com/govijr/fix-storage/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = bb6bec2ccda3dc5c7b38041b71ff0f3dd6499f62f026570ba5650777a02c4e9a
 
 pkgname = fix-storage
