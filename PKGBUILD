@@ -19,8 +19,10 @@ build() {
 package() {
   cd "$pkgname-$pkgver"
 
+  #make PREFIX="$pkgdir/usr" install # TODO: Enable when upstream uses install instead of cp
   install -Dm755 "$pkgname" -t "$pkgdir/usr/bin"
   install -Dm644 "$pkgname.1" -t "$pkgdir/usr/share/man/man1"
+
   install -Dm644 "LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname"
 }
 # vim:set ts=2 sw=2 et:
