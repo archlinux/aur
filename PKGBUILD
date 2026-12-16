@@ -3,9 +3,9 @@
 _pkgbase=unsloth
 pkgname="$_pkgbase"
 pkgver=0.1.935.beta
-pkgrel=1
+pkgrel=2
 pkgdesc='Local UI to run and train LLMs and diffusion models'
-arch=('x86_64')
+arch=('any')
 url='https://github.com/unslothai/unsloth'
 license=('Apache-2.0' 'AGPL-3.0-or-later')
 depends=(
@@ -14,6 +14,7 @@ depends=(
 	'python-pydantic'
 	'python-yaml'
 	'python-nest-asyncio'
+	'hicolor-icon-theme'
 )
 makedepends=(
 	'git'
@@ -36,7 +37,7 @@ sha256sums=('b75eaab513c537e71d1d87364b2bbe1c6b2593c6353a63c373998ddd87ed7b6d'
 build() {
 	# Build the Vite/TypeScript frontend
 	cd "$_pkgbase/studio/frontend"
-	npm install
+	npm ci --cache "$srcdir/npm-cache"
 	npm run build
 	cd "$srcdir/$_pkgbase"
 

@@ -1,10 +1,10 @@
 pkgbase = unsloth
 	pkgdesc = Local UI to run and train LLMs and diffusion models
 	pkgver = 0.1.935.beta
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/unslothai/unsloth
 	install = setup.install
-	arch = x86_64
+	arch = any
 	license = Apache-2.0
 	license = AGPL-3.0-or-later
 	makedepends = git
@@ -16,6 +16,7 @@ pkgbase = unsloth
 	depends = python-pydantic
 	depends = python-yaml
 	depends = python-nest-asyncio
+	depends = hicolor-icon-theme
 	provides = unsloth
 	conflicts = unsloth
 	source = unsloth::git+https://github.com/unslothai/unsloth.git#tag=v0.1.935-beta
