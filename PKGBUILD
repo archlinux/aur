@@ -1,23 +1,47 @@
 # Maintainer: Oystein Sture <oysstu@gmail.com>
-# Contributor: 
+# Contributor:
 
 pkgname=python-gpy
 _name=GPy
-pkgver=1.14.2
+pkgver=1.16.0
 pkgrel=1
 pkgdesc="Gaussian processes framework in python"
 arch=("any")
 license=("BSD")
 url="https://github.com/SheffieldML/GPy"
-depends=('python' 'python-numpy' 'python-scipy' 'python-six' 'python-paramz' 'python-matplotlib' 'python-climin-git')
-optdepends=('python-plotly' 'ipython' 'python-sphinx' 'python-ipykernel' 'python-ipywidgets' 'python-jupyter_client' 'jupyter-notebook' 'python-mpi4py')
-makedepends=('python-setuptools' 'python-numpy' 'cython' 'python-build' 'python-installer' 'python-wheel')
+depends=(
+  'python'
+  'python-six'
+  'python-scipy'
+  'python-numpy'
+  'python-decorator'
+  'python-climin-git'
+)
+optdepends=(
+  'ipython'
+  'jupyter-notebook'
+  'python-h5py'
+  'python-ipykernel'
+  'python-ipywidgets'
+  'python-jupyter_client'
+  'python-matplotlib'
+  'python-mpi4py'
+  'python-mpi4py'
+  'python-plotly'
+  'python-sphinx'
+)
+makedepends=(
+  'cython'
+  'python-build'
+  'python-installer'
+  'python-poetry-core'
+)
 source=("https://github.com/SheffieldML/GPy/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('760f205c0205c1ce14d2b27b64b83f1f01c63c856deea892fc54c624d0723617')
+sha256sums=('199807fe95c37c64b13634d68dd244134c0bc88da769d8ccd994ef1064cb704b')
 
 prepare() {
     cd "GPy-${pkgver}"
-    
+
     # Forcibly update cython for python 3+ (https://github.com/SheffieldML/GPy/issues/649)
     find . -name '*.pyx' -exec cython -v -3 {} \;
 }
