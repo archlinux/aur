@@ -1,0 +1,13 @@
+pkgbase = ya-rot-git
+	pkgdesc = Controllo del rotore d'antenna con mappa azimutale, by Costantino IC8TEM (precompiled)
+	pkgver = 1.0.3
+	pkgrel = 1
+	url = https://github.com/ic8tem/YA-ROT
+	arch = x86_64
+	license = GPL3
+	makedepends = curl
+	provides = ya-rot
+	conflicts = ya-rot
+	options = !strip
+
+pkgname = ya-rot-git
