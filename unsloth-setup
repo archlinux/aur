@@ -1,3 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
-exec bash /usr/share/unsloth/install.sh "$@"
+
+# Upstream's installer builds ~/.unsloth/studio/unsloth_studio with unsloth from PyPI.
+# Afterwards, swap in the unsloth wheel shipped by this package (plus unsloth-zoo from
+# git, as upstream's --local mode does) so the environment matches the packaged code.
+bash /usr/share/unsloth/install.sh "$@"
+
+studio_home=${UNSLOTH_STUDIO_HOME:-${STUDIO_HOME:-${UNSLOTH_HOME:+$UNSLOTH_HOME/studio}}}
+venv_python="${studio_home:-$HOME/.unsloth/studio}/unsloth_studio/bin/python"
+[ -x "$venv_python" ] || exit 0
+
+echo "==> Installing packaged unsloth into the Studio environment..."
+# --no-deps, like upstream's --local overlay: resolving deps here would swap the torch build
+# install.sh picked (ROCm/CPU/--no-torch) for the default CUDA one.
+uv pip install --python "$venv_python" --no-deps \
+	--reinstall-package unsloth --reinstall-package unsloth-zoo \
+	/usr/share/unsloth/unsloth-*.whl \
+	'unsloth-zoo @ git+https://github.com/unslothai/unsloth-zoo'

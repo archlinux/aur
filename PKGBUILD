@@ -2,7 +2,7 @@
 
 _pkgbase=unsloth
 pkgname="$_pkgbase-git"
-pkgver=0.1.935.beta.r128.gb332b3b
+pkgver=0.1.935.beta.r166.gdb05102
 pkgrel=1
 pkgdesc='Local UI to run and train LLMs and diffusion models'
 arch=('any')
@@ -15,9 +15,10 @@ depends=(
 	'python-yaml'
 	'python-nest-asyncio'
 	'hicolor-icon-theme'
+	'uv'
+	'git'
 )
 makedepends=(
-	'git'
 	'python-build'
 	'python-installer'
 	'npm'
@@ -31,7 +32,7 @@ source=(
 	"unsloth-studio.desktop"
 )
 sha256sums=('SKIP'
-            '14444b022bd50269d474df655e74c3309959c1bd312214b7b431ed341b26a222'
+            'fc8e989e73821980e01f0bbf2e7590f57dc9974d673eb5701d845cac4898186d'
             '7eb6fb0d8576c26ab9e647dc4a69b546fc8f9a972a66a0f7f44eec0695610b6f')
 
 pkgver() {
@@ -57,6 +58,9 @@ package() {
 	# Ship install.sh so users can run it post-install to create the per-user
 	# studio venv (~/.unsloth/studio/unsloth_studio) with PyTorch etc.
 	install -Dm755 install.sh "$pkgdir/usr/share/$_pkgbase/install.sh"
+
+	# unsloth-setup installs this wheel into that venv in place of the PyPI release.
+	install -Dm644 -t "$pkgdir/usr/share/$_pkgbase" dist/*.whl
 
 	# Convenience wrapper to run the setup installer from PATH.
 	install -Dm755 "$srcdir/unsloth-setup" "$pkgdir/usr/bin/unsloth-setup"
