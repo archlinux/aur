@@ -3,7 +3,7 @@
 
 _vkprefix=Vulkan-Tools-vulkan-sdk
 pkgname=lib32-vulkan-tools
-pkgver=1.4.363.0
+pkgver=1.4.370.0
 pkgrel=1
 arch=(x86_64)
 url="https://www.khronos.org/vulkan/"
@@ -12,7 +12,7 @@ license=('Apache-2.0')
 depends=('lib32-libx11' 'lib32-libxcb' 'lib32-wayland' 'lib32-vulkan-icd-loader')
 makedepends=('cmake' 'python' 'vulkan-headers' 'wayland-protocols' 'glslang' 'spirv-tools' 'git')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/KhronosGroup/Vulkan-Tools/archive/vulkan-sdk-${pkgver}.tar.gz")
-sha256sums=('6cbeb83294434e636a0c78760f1a6dfe3e50c1bab0cffa154603ce73e70508f1')
+sha256sums=('1fd217d1a7adc4dd224840bd4c606bd8d8423771ce98f7d6288baba2419fccc7')
 
 build() {
   export CFLAGS="-m32 ${CFLAGS}"
