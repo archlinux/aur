@@ -14,7 +14,7 @@ pkgbase = lttng-tools
 	depends = libstdc++
 	depends = libxml2
 	depends = liburcu
-	depends = lttng-ust>=2.16.0
+	depends = lttng-ust>=2.16
 	depends = popt
 	optdepends = babeltrace2: read traces with lttng view
 	optdepends = lttng-modules: kernel tracing
