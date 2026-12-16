@@ -1,6 +1,6 @@
 # Maintainer: shimoxi123 <shimoxijimu@163.com>
 pkgname=zorite
-pkgver=0.15.0
+pkgver=0.16.0
 pkgrel=1
 pkgdesc="A local-first outliner and daily-journal note app (Logseq-style)."
 arch=('x86_64')
@@ -19,7 +19,7 @@ depends=(
 # rust 已包含 cargo；git 依赖由 cargo 内置的 libgit2 拉取，无需 git 包
 makedepends=('rust' 'pkg-config')
 source=("https://github.com/packetThrower/zorite/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ee772298f5e6349e2f5adf965040214eedad38c06c8011f2e7e0f0c57cdaa2a9')
+sha256sums=('e43aae64c846b3831eb8d6e50a221873d0362b2538e074db0e7b3c1e3bc69b07')
 
 build() {
   cd "$srcdir/zorite-$pkgver"
