@@ -1,7 +1,7 @@
 # Maintainer: Ellipsus GmbH <support at ellipsus dot com>
 
 pkgname=ellipsus-bin
-pkgver=0.1.18
+pkgver=0.1.19
 pkgrel=1
 pkgdesc='Write like a human'
 arch=('any')
@@ -24,7 +24,7 @@ source=(
   'terms-of-service.txt'
 )
 noextract=("${_deb}")
-sha256sums=('da06708f3435f21f58be9cc41e2342f02c60882472ab5545708fc751d75f0d02' '991c2e7aca178ad65c0d4b6f88adcc938410a9b20ba7b4e6098d82d408d9f969' 'f79d63fa6be411cb07016ffd1120ae93f1ac7f0db17ad648bb3414e5f21a47c0')
+sha256sums=('b19d238a83297c6fb59d241d45e147abf1bc8537c06b2852a78a59448a64e4f9' '3abe1daca234bdd4a2b1f4e021990f6259bee4afdc380c6454333f20a6ff7c53' 'f79d63fa6be411cb07016ffd1120ae93f1ac7f0db17ad648bb3414e5f21a47c0')
 
 prepare() {
   mkdir -p deb
@@ -33,8 +33,8 @@ prepare() {
 
 package() {
   install -dm755 "${pkgdir}/usr/share/ellipsus"
-  cp -a deb/usr/lib/ellipsus/resources/app "${pkgdir}/usr/share/ellipsus/app"
-  printf aur > "${pkgdir}/usr/share/ellipsus/app/packaging"
+  install -Dm644 deb/usr/lib/ellipsus/resources/app.asar -t "${pkgdir}/usr/share/ellipsus"
+  printf aur > "${pkgdir}/usr/share/ellipsus/packaging"
   install -Dm755 ellipsus.sh "${pkgdir}/usr/bin/ellipsus"
   install -Dm644 deb/usr/share/applications/com.ellipsus.app.desktop -t "${pkgdir}/usr/share/applications"
   cp -a deb/usr/share/icons "${pkgdir}/usr/share/icons"
