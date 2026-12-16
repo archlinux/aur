@@ -7,7 +7,7 @@ _appid=dev.duxlabs.edit
 
 pkgname=dux-edit-bin
 pkgver=0.2.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Text and document editor for Wayland from Dux Labs (prebuilt binary)"
 arch=('x86_64' 'aarch64')
 _barch=('amd64' 'arm64')
@@ -15,7 +15,7 @@ url="https://github.com/${_pkgauthor}/${_repo}"
 _urlraw="https://raw.githubusercontent.com/${_pkgauthor}/${_repo}/v${pkgver}"
 _urlrel="${url}/releases/download/v${pkgver}"
 license=('MIT')
-depends=('libdux-qt-base.so' 'qt6-declarative')
+depends=('libdux-qt-runtime.so' 'qt6-declarative')
 optdepends=('hunspell: spellcheck'
             'hunspell-en_us: English spellcheck dictionary'
             'polkit: save root-owned files')

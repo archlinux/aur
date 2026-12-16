@@ -1,12 +1,12 @@
 pkgbase = dux-edit-bin
 	pkgdesc = Text and document editor for Wayland from Dux Labs (prebuilt binary)
 	pkgver = 0.2.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/duxlabs-dev/dux-edit
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	depends = libdux-qt-base.so
+	depends = libdux-qt-runtime.so
 	depends = qt6-declarative
 	optdepends = hunspell: spellcheck
 	optdepends = hunspell-en_us: English spellcheck dictionary
