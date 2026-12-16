@@ -2,7 +2,7 @@
 # Maintainer: coolapso <coolapso@coolapso.tech>
 
 pkgname='dygma-indicator-bin'
-pkgver=1.1.2
+pkgver=1.1.3
 pkgrel=1
 pkgdesc='A simple CLI utility to get the battery level of Dygma keyboards'
 url='https://github.com/coolapso/dygma-indicator'
@@ -11,14 +11,14 @@ license=('MIT')
 provides=('dygma-indicator')
 conflicts=('dygma-indicator')
 
-source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/coolapso/dygma-indicator/releases/download/v1.1.2/dygma-indicator_1.1.2_linux_arm64.tar.gz")
-sha256sums_aarch64=('f84002f1a28900205e803af7f66ef6af6f55a26f08916873a449a7fefcfcd0f5')
+source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/coolapso/dygma-indicator/releases/download/v1.1.3/dygma-indicator_1.1.3_linux_arm64.tar.gz")
+sha256sums_aarch64=('006fc8075f224a3173cbedbfa3f9e20c3309323f69761dc78b2b324d9e664489')
 
-source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/coolapso/dygma-indicator/releases/download/v1.1.2/dygma-indicator_1.1.2_linux_386.tar.gz")
-sha256sums_i686=('057d33ab282950ee1774940172c28d20133fef678b9f28b6f3636568190f18f8')
+source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/coolapso/dygma-indicator/releases/download/v1.1.3/dygma-indicator_1.1.3_linux_386.tar.gz")
+sha256sums_i686=('fc488ee32b737c1bc4e3096c86487245f4897c93d9988f6e2b6a1315f5688551')
 
-source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/coolapso/dygma-indicator/releases/download/v1.1.2/dygma-indicator_1.1.2_linux_amd64.tar.gz")
-sha256sums_x86_64=('1da718603881a9049707d9539cb3cdeb3fc15793c5103d9cc9b34fd0be4aff22')
+source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/coolapso/dygma-indicator/releases/download/v1.1.3/dygma-indicator_1.1.3_linux_amd64.tar.gz")
+sha256sums_x86_64=('cb4cc6dd38dc7fb41a7e4bf4169e42009b510708943da09ceae3d70c89bd98f2')
 
 package() {
   install -Dm755 "./dygma-indicator" "${pkgdir}/usr/bin/dygma-indicator"
