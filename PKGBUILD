@@ -3,7 +3,7 @@
 
 pkgbase=kicad-library-nightly
 pkgname=('kicad-library-nightly' 'kicad-library-3d-nightly')
-pkgver=10.99.0_7431_g529ef1ed9d
+pkgver=11.0.0_rc1_21_gf9aae6b601
 pkgrel=1
 pkgdesc='KiCAD component and footprint libraries'
 arch=('any')
