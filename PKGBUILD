@@ -1,7 +1,7 @@
 # Maintainer: Julien Virey <julien.virey@gmail.com>
 
 pkgname=git-statuses-bin
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='A command-line tool to display the status of multiple Git repositories.'
 arch=('x86_64')
@@ -19,7 +19,7 @@ source=(
   "LICENSE_$pkgver::$_rawurl/LICENSE"
 )
 
-sha256sums=('bd82e6116ed80397942da47370fdd08b7d084bd805863c2970f423e1197237a2'
+sha256sums=('11fa7aee3af6caf38b751f5d166c87ec787d52fe7075bff638109612f610a84d'
             'cbe4e9b21763ba9a7cb13d61ca20026d7b8f1a92b9257d76b579639f44793e1a')
 
 package() {

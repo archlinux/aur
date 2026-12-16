@@ -1,6 +1,6 @@
 pkgbase = git-statuses-bin
 	pkgdesc = A command-line tool to display the status of multiple Git repositories.
-	pkgver = 1.0.0
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/bircni/git-statuses
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = git-statuses-bin
 	provides = git-statuses
 	conflicts = git-statuses
 	options = !lto
-	source = git-statuses-bin-1.0.0-x86_64.tar.gz::https://github.com/bircni/git-statuses/releases/download/1.0.0/git-statuses-1.0.0-x86_64-unknown-linux-musl.tar.gz
-	source = LICENSE_1.0.0::https://raw.githubusercontent.com/bircni/git-statuses/refs/tags/1.0.0/LICENSE
-	sha256sums = bd82e6116ed80397942da47370fdd08b7d084bd805863c2970f423e1197237a2
+	source = git-statuses-bin-1.1.0-x86_64.tar.gz::https://github.com/bircni/git-statuses/releases/download/1.1.0/git-statuses-1.1.0-x86_64-unknown-linux-musl.tar.gz
+	source = LICENSE_1.1.0::https://raw.githubusercontent.com/bircni/git-statuses/refs/tags/1.1.0/LICENSE
+	sha256sums = 11fa7aee3af6caf38b751f5d166c87ec787d52fe7075bff638109612f610a84d
 	sha256sums = cbe4e9b21763ba9a7cb13d61ca20026d7b8f1a92b9257d76b579639f44793e1a
 
 pkgname = git-statuses-bin
