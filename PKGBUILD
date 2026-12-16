@@ -2,7 +2,7 @@
 
 _pkgname=xfce4-session
 pkgname=${_pkgname}-devel
-pkgver=4.21.2
+pkgver=4.21.3
 pkgrel=1
 pkgdesc="A session manager for Xfce"
 arch=('i686' 'x86_64' 'armv7h' 'aarch64')
@@ -17,13 +17,13 @@ optdepends=('gnome-keyring: for keyring support when GNOME compatibility is enab
             'xfce4-screensaver: for locking screen with xflock4'
             'xscreensaver: for locking screen with xflock4'
             'light-locker: for locking screen with xflock4'
-            'labwc: default wayland compositor for the experimental wayland session')
+            'xfwl4: wayland session')
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 replaces=('xfce-utils')
 source=("https://archive.xfce.org/src/xfce/$_pkgname/${pkgver%.*}/$_pkgname-$pkgver.tar.xz"
         'xfce-polkit-gnome-authentication-agent-1.desktop')
-sha256sums=('1809216cb1c658cba50c56b70bcdc1bd073bd357980a4dc335d442eb559bf18a'
+sha256sums=('8ef048da84c44692f7d36fb13f3205c0419f1e6f8d752e0f0b92485b76771f4d'
             '74c94c5f7893d714e04ec7d8b8520c978a5748757a0cdcf5128492f09f31b643')
 build() {
   local meson_options=(
