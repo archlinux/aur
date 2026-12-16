@@ -1,0 +1,27 @@
+pkgbase = python-pyperscan
+	pkgdesc = An opinionated Python binding for Hyperscan focusing on easy of use and safety
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/vlaci/pyperscan
+	arch = x86_64
+	license = Apache-2.0 AND MIT
+	checkdepends = python-pytest
+	makedepends = git
+	makedepends = clang
+	makedepends = simde
+	makedepends = python-maturin
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = hyperscan
+	depends = python
+	provides = python-pyperscan
+	conflicts = python-pyperscan
+	options = !debug
+	options = !lto
+	options = !strip
+	source = pyperscan::git+https://github.com/vlaci/pyperscan.git#tag=v0.3.0
+	sha256sums = 37c1105db0eced8a58e4bd118fb5eda81b1703a1d2a520900d5d922584db9f28
+
+pkgname = python-pyperscan
