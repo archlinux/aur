@@ -4,9 +4,12 @@
 
 pkgname=teleport
 _pkgname=teleport
-_llvmver=21
+# Uncomment to pin LLVM components to a specific major version.
+# As of 2026-12-16, llvm in extra is 23.1.7.
+# Teleport 19.0.2 is verified against this version.
+# _llvmver=21
 pkgver=19.0.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Modern SSH server for teams managing distributed infrastructure"
 arch=('i386' 'x86_64' 'armv7h' 'aarch64')
 url="https://github.com/gravitational/teleport"
@@ -14,7 +17,7 @@ license=('AGPLv3')
 depends=('glibc' 'libbpf')
 makedepends=('go>=1.17.0' 'rustup' 'yarn' 'libbpf-static>=1.2.0' 'python'
              'python-setuptools' 'libfido2' 'nvm'
-             "clang${_llvmver}" "llvm${_llvmver}" "lld${_llvmver}")
+             "clang${_llvmver:-}" "llvm${_llvmver:-}" "lld${_llvmver:-}")
 provides=('tctl' 'tsh' 'teleport-client')
 replaces=('teleport-client')
 conflicts=('teleport-client')
