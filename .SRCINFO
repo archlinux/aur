@@ -1,0 +1,19 @@
+pkgbase = frm-rs
+	pkgdesc = Fast, safe multi-threaded rm replacement for Linux
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/f-toolbox/frm
+	arch = x86_64
+	license = MIT
+	makedepends = rust
+	makedepends = git
+	depends = glibc
+	depends = gcc-libs
+	provides = frm
+	conflicts = frm
+	conflicts = frm-rs-bin
+	options = !lto
+	source = frm-rs::git+https://github.com/f-toolbox/frm.git#tag=v0.1.0
+	sha256sums = SKIP
+
+pkgname = frm-rs
