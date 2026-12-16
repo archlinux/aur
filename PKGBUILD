@@ -2,7 +2,7 @@
 pkgname=kubectl-count
 # renovate: datasource=github-releases depName=chenjiandongx/kubectl-count
 pkgver=0.2.6
-pkgrel=4
+pkgrel=5
 pkgdesc='kubectl plugin to list and count resources by kind'
 arch=('x86_64' 'aarch64')
 url='https://github.com/chenjiandongx/kubectl-count'
@@ -39,6 +39,7 @@ build() {
 
   cd "${pkgname}-${pkgver}"
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=${url/https:\/\/}/pkg/version.} -linkmode external" \
     -o bin/ \
     ./...
