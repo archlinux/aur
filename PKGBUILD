@@ -4,7 +4,7 @@
 # Contributor: Pierre Dommerc <pierre@nymtech.net>
 
 pkgname=nym-vpnd
-pkgver=2026.17.0
+pkgver=2026.18.0
 pkgrel=1
 pkgdesc='NymVPN daemon as a systemd service'
 arch=('x86_64' 'aarch64')
@@ -15,9 +15,9 @@ makedepends=('rust' 'cargo' 'go' 'protobuf')
 provides=('nym-vpnd' 'nym-exclude' 'nym-socks5-proxy')
 conflicts=('nym-vpnd')
 options=(!debug)
-source=("$url/archive/refs/tags/nym-vpn-v2026.17.0.tar.gz" 'nym-vpnd.service' 'nym-vpn.conf')
-sha256sums=(56e4c057e3fd9f27781f784b1aee8b06f67d6ef5ddc65ceb31fead85d0c9fa12 5252c7e76941e2941a1469b603d7fc9b5844e0033ce40152873475fd1c5616d0 af03cbdb98708e60038d784503d99f382595f3a1e020fea41d5c2cc5800de319)
-_srcdir="nym-vpn-client-nym-vpn-v2026.17.0"
+source=("$url/archive/refs/tags/nym-vpn-v2026.18.0.tar.gz" 'nym-vpnd.service' 'nym-vpn.conf')
+sha256sums=(dcab40aaab2d5bdf8667d66fadd9c2e9ca5c5285f3415890ac4cd5bee3a40ed7 5252c7e76941e2941a1469b603d7fc9b5844e0033ce40152873475fd1c5616d0 af03cbdb98708e60038d784503d99f382595f3a1e020fea41d5c2cc5800de319)
+_srcdir="nym-vpn-client-nym-vpn-v2026.18.0"
 
 prepare() {
   pushd "$_srcdir"
