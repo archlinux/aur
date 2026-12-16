@@ -25,20 +25,3 @@ diff -rupN fim-0.8.0/src/FbiStuffPdf.cpp fim-0.8.0b/src/FbiStuffPdf.cpp
  	        if (ds->od)
  #ifdef POPPLER_VERSION	/* as of 0.20.2, from poppler/poppler-config.h */
  			/* FIXME: this is an incomplete fix (triggered on 20120719's email on fim-devel);
-diff -rupN fim-0.8.0/src/lex.lex fim-0.8.0b/src/lex.lex
---- fim-0.8.0/src/lex.lex	2026-09-30 02:40:28.000000000 -0400
-+++ fim-0.8.0b/src/lex.lex	2026-11-13 22:50:49.251270047 -0500
-@@ -251,3 +251,13 @@ STRINGC_DQ {STRINGC}|\'
- #if HAVE_FLEXLEXER_H
- yyFlexLexer lexer; // better here than FlexLexer*lexer elsewhere
- #endif /* HAVE_FLEXLEXER_H */
-+
-+#if defined(YY_FLEX_MINOR_VERSION) && (YY_FLEX_MINOR_VERSION > 6 || (YY_FLEX_MINOR_VERSION == 6 && YY_FLEX_SUBMINOR_VERSION >= 10))
-+/* flex >= 2.6.10 declares yyread() in FlexLexer.h but does not define it when YY_INPUT is user-defined. */
-+int yyFlexLexer::yyread(char *buf, size_t max_size)
-+{
-+       int result;
-+       YY_INPUT(buf, result, max_size);
-+       return result;
-+}
-+#endif
