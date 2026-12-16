@@ -1,0 +1,24 @@
+pkgbase = tuxbake
+	pkgdesc = Command line tool to build OpenEmbedded and Yocto images
+	pkgver = 1.1.1
+	pkgrel = 1
+	url = https://tuxbake.org/
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-flit-core
+	depends = python
+	depends = python-yaml
+	depends = python-tenacity
+	depends = python-requests
+	depends = tuxmake>=1.2.0
+	depends = git
+	optdepends = docker: build in containers (default runtime)
+	optdepends = podman: build in containers
+	optdepends = repo: builds that fetch sources with a repo manifest
+	source = https://files.pythonhosted.org/packages/source/t/tuxbake/tuxbake-1.1.1.tar.gz
+	sha256sums = d80937c0c807e93cf9b7fce543ade5b86fcddab50912f8502aff67707c0ced89
+
+pkgname = tuxbake
