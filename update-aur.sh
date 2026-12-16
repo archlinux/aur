@@ -12,9 +12,9 @@ dry=false
 case ${1:-} in
     --dry-run) dry=true ;;
     '') ;;
-    *) fail 'Usage: ./update-clipwire-bin.sh [--dry-run]' ;;
+    *) fail 'Usage: ./update-aur.sh [--dry-run]' ;;
 esac
-(( $# <= 1 && EUID != 0 )) || fail 'Run as your regular user: ./update-clipwire-bin.sh [--dry-run]'
+(( $# <= 1 && EUID != 0 )) || fail 'Run as your regular user: ./update-aur.sh [--dry-run]'
 for tool in git curl jq vercmp makepkg sha256sum flock; do
     command -v "$tool" >/dev/null || fail "Missing tool: $tool"
 done
