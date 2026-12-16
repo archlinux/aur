@@ -3,39 +3,30 @@
 
 _pkgname=xfwm4
 pkgname=${_pkgname}-devel
-pkgver=4.19.1
+pkgver=4.21.0
 pkgrel=1
 pkgdesc="Xfce window manager (development snapshot)"
 arch=('i686' 'x86_64' 'armv7h' 'aarch64')
 url="https://www.xfce.org/"
 license=('GPL2')
 groups=('xfce4-devel')
-depends=('libxfce4ui' 'xfconf' 'libwnck3' 'libepoxy' 'libxpresent' 'hicolor-icon-theme')
+depends=('libxfce4ui' 'libxfce4util' 'libxfce4windowing' 'xfconf'
+         'libwnck3' 'libepoxy' 'libxpresent' 'hicolor-icon-theme')
 makedepends=('intltool')
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 options=('!libtool')
-source=("https://archive.xfce.org/src/xfce/${_pkgname}/${pkgver%.*}/${_pkgname}-${pkgver}.tar.bz2")
-sha256sums=('89e8066dbc8d20ee2b46a7d79810f9dce20e1ca1ac8d7809a5461d21304a03b5')
+source=("https://archive.xfce.org/src/xfce/${_pkgname}/${pkgver%.*}/${_pkgname}-${pkgver}.tar.xz")
+sha256sums=('1624ff6b03ce67bbd60d992da7c64f3dffce439bdf0a8a61272e4a5f1abfbcd3')
 
 build() {
-  cd "${_pkgname}-${pkgver}"
-  ./configure \
-    --prefix=/usr \
-    --sysconfdir=/etc \
-    --libexecdir=/usr/lib \
-    --localstatedir=/var \
-    --disable-static \
-    --enable-startup-notification \
-    --enable-randr \
-    --enable-compositor \
-    --enable-xsync \
-    --enable-xpresent \
-    --disable-debug
-  make
+  local meson_options=(
+  )
+
+  arch-meson "${_pkgname}-${pkgver}" build "${meson_options[@]}"
+  meson compile -C build
 }
 
 package() {
-  cd "${_pkgname}-${pkgver}"
-  make DESTDIR="$pkgdir" install
+  meson install -C build --destdir "$pkgdir"
 }

@@ -1,6 +1,6 @@
 pkgbase = xfwm4-devel
 	pkgdesc = Xfce window manager (development snapshot)
-	pkgver = 4.19.1
+	pkgver = 4.21.0
 	pkgrel = 1
 	url = https://www.xfce.org/
 	arch = i686
@@ -11,15 +11,17 @@ pkgbase = xfwm4-devel
 	license = GPL2
 	makedepends = intltool
 	depends = libxfce4ui
+	depends = libxfce4util
+	depends = libxfce4windowing
 	depends = xfconf
 	depends = libwnck3
 	depends = libepoxy
 	depends = libxpresent
 	depends = hicolor-icon-theme
-	provides = xfwm4=4.19.1
+	provides = xfwm4=4.21.0
 	conflicts = xfwm4
 	options = !libtool
-	source = https://archive.xfce.org/src/xfce/xfwm4/4.19/xfwm4-4.19.1.tar.bz2
-	sha256sums = 89e8066dbc8d20ee2b46a7d79810f9dce20e1ca1ac8d7809a5461d21304a03b5
+	source = https://archive.xfce.org/src/xfce/xfwm4/4.21/xfwm4-4.21.0.tar.xz
+	sha256sums = 1624ff6b03ce67bbd60d992da7c64f3dffce439bdf0a8a61272e4a5f1abfbcd3
 
 pkgname = xfwm4-devel
