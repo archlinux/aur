@@ -1,6 +1,6 @@
 pkgbase = lttng-tools
 	pkgdesc = LTTng tracing control tools
-	pkgver = 2.16.0
+	pkgver = 2.16.1
 	pkgrel = 1
 	url = https://lttng.org/
 	arch = x86_64
@@ -20,10 +20,10 @@ pkgbase = lttng-tools
 	optdepends = lttng-modules: kernel tracing
 	optdepends = man-db: man pages through lttng help
 	provides = lttng
-	source = https://lttng.org/files/lttng-tools/lttng-tools-2.16.0.tar.bz2
-	source = https://lttng.org/files/lttng-tools/lttng-tools-2.16.0.tar.bz2.asc
+	source = https://lttng.org/files/lttng-tools/lttng-tools-2.16.1.tar.bz2
+	source = https://lttng.org/files/lttng-tools/lttng-tools-2.16.1.tar.bz2.asc
 	validpgpkeys = 7F49314A26E0DE78427680E05F1B2A0789F12B11
-	sha256sums = b8b3244894e49e773d4942b8899f768057974edf75c18dbb48b65bb123c7b2c7
+	sha256sums = 5cb7e2c74303a5544202f5e487e8d80b747733cf979d7ef04a9aa7795fc92f52
 	sha256sums = SKIP
 
 pkgname = lttng-tools

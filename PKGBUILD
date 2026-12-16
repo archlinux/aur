@@ -5,7 +5,7 @@
 # Contributor: Manuel Mendez <mmendez534 at gmail dot com>
 
 pkgname=lttng-tools
-pkgver=2.16.0
+pkgver=2.16.1
 pkgrel=1
 pkgdesc='LTTng tracing control tools'
 arch=('x86_64')
@@ -19,7 +19,7 @@ optdepends=('babeltrace2: read traces with lttng view'
 provides=('lttng')
 source=("https://lttng.org/files/${pkgname}/${pkgname}-${pkgver}.tar.bz2"
         "https://lttng.org/files/${pkgname}/${pkgname}-${pkgver}.tar.bz2.asc")
-sha256sums=('b8b3244894e49e773d4942b8899f768057974edf75c18dbb48b65bb123c7b2c7'
+sha256sums=('5cb7e2c74303a5544202f5e487e8d80b747733cf979d7ef04a9aa7795fc92f52'
             'SKIP')
 validpgpkeys=('7F49314A26E0DE78427680E05F1B2A0789F12B11')
 
