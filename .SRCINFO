@@ -1,6 +1,6 @@
 pkgbase = python-yoctopuce
 	pkgdesc = Yoctopuce library for Python
-	pkgver = 2.1.16772
+	pkgver = 2.1.17561
 	pkgrel = 1
 	url = https://github.com/yoctopuce/yoctolib_python
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-yoctopuce
 	makedepends = python-wheel
 	depends = python
 	depends = yoctopuce
-	source = python-yoctopuce-2.1.16772.tar.gz::https://files.pythonhosted.org/packages/source/y/yoctopuce/yoctopuce-2.1.16772.tar.gz
-	sha256sums = 3370a6e6ea1e99455c705200c5bfafdeeaca6e23ffaf4be96aa08bb149836ae4
+	source = python-yoctopuce-2.1.17561.tar.gz::https://files.pythonhosted.org/packages/source/y/yoctopuce/yoctopuce-2.1.17561.tar.gz
+	sha256sums = 60788a345fa018bc8730840cc43e3ff0538d4c21ff68fdbd26815da9cf3bfb98
 
 pkgname = python-yoctopuce

@@ -4,7 +4,7 @@
 
 pkgname=python-yoctopuce
 _pkg="${pkgname#python-}"
-pkgver=2.1.16772
+pkgver=2.1.17561
 pkgrel=1
 pkgdesc="Yoctopuce library for Python"
 arch=('any')
@@ -22,7 +22,7 @@ makedepends=(
 	'python-wheel'
 )
 source=("$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/y/$_pkg/$_pkg-$pkgver.tar.gz")
-sha256sums=('3370a6e6ea1e99455c705200c5bfafdeeaca6e23ffaf4be96aa08bb149836ae4')
+sha256sums=('60788a345fa018bc8730840cc43e3ff0538d4c21ff68fdbd26815da9cf3bfb98')
 
 prepare() {
 	cd "$_pkg-$pkgver/$_pkg/"
