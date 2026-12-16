@@ -1,7 +1,7 @@
 # Maintainer: Brody <archfan at brodix dot de>
 
 pkgname=python-google-cloud-storage
-pkgver=3.17.3
+pkgver=3.18.1
 pkgrel=1
 pkgdesc='Google Cloud Storage API client library'
 arch=(any)
@@ -40,7 +40,7 @@ makedepends=(
 #  python-pyyaml
 #)
 source=(${pkgname}-${pkgver}.tar.gz::${url%/tree*}/archive/${_pkgname}-v${pkgver}.tar.gz)
-b2sums=('81405f1cad90a84786b313563790f196a744c6b726cdf7ecc4538726a747feb154e4da8e3a642ade3b2d84ad3d7ae8f785ebc9d1aad7202cf94b0731506bbbac')
+b2sums=('ce505b400ee1a2e608ba9a6e1ff27a553c86c3fd25eb150439330a0cf3f9e89cc44b579b55994aa212271313fe6ad931a5e123d221976d248cf92f36d60334b5')
 
 build() {
   cd ${_reponame}-${_pkgname}-v${pkgver}/packages/${_pkgname}
