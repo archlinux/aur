@@ -1,6 +1,6 @@
 pkgbase = libxfce4windowing-devel
 	pkgdesc = Windowing concept abstraction library for X11 and Wayland (Development version)
-	pkgver = 4.19.10
+	pkgver = 4.21.0
 	pkgrel = 1
 	url = https://docs.xfce.org/xfce/libxfce4windowing/start
 	arch = i686
@@ -8,19 +8,21 @@ pkgbase = libxfce4windowing-devel
 	arch = armv7h
 	arch = aarch64
 	groups = xfce4-devel
-	license = LGPL2.1
+	license = LGPL-2.1-only
+	makedepends = glib2-devel
 	makedepends = meson
-	makedepends = xfce4-dev-tools>=4.19.2
+	makedepends = xfce4-dev-tools
 	makedepends = gtk-doc
 	makedepends = gobject-introspection
+	makedepends = vala
 	makedepends = wayland-protocols
 	makedepends = wlr-protocols
 	depends = libwnck3
 	depends = wayland
 	depends = libdisplay-info
-	provides = libxfce4windowing=4.19.10
+	provides = libxfce4windowing=4.21.0
 	conflicts = libxfce4windowing
-	source = https://archive.xfce.org/src/xfce/libxfce4windowing/4.19/libxfce4windowing-4.19.10.tar.bz2
-	sha256sums = 356a08b92a04b887fefa0675cba705dc2e7d337d37f0ee6f28a7e9a1491e62d5
+	source = https://archive.xfce.org/src/xfce/libxfce4windowing/4.21/libxfce4windowing-4.21.0.tar.xz
+	sha256sums = 67a8d52785971a4e7c080a9f0e6ff8704d270195c80770518b2878d542ac41a1
 
 pkgname = libxfce4windowing-devel
