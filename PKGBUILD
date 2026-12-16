@@ -1,7 +1,7 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=launcher-studio
 _app_id=fr.arnaudmichel.launcherstudio
-pkgver=0.1.6
+pkgver=0.1.7
 pkgrel=1
 pkgdesc="A GTK4 desktop application for creating and managing .desktop files"
 arch=('x86_64')
@@ -17,7 +17,7 @@ checkdepends=(
   'desktop-file-utils'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/MrArnaudMichel/launcher_studio/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c292eb593fbb481a38d67fb08d67aa1107927f3f507ade59ba1707c29296e242')
+sha256sums=('ba5c822823c7e6e30c66580fd1225e729ae95d9d51678f92c268ca0dc5a9297f')
 
 prepare() {
   cd "launcher_studio-$pkgver"
