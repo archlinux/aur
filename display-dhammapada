@@ -63,7 +63,7 @@ FORTUNE=$(command -v fortune) || { printf "Error: fortune-mod is required.\n" >&
 GAWK=$(command -v gawk) || { printf "Error: gawk is required.\n" >&2; exit 1; }
 
 # Locate fortune data directory across Fedora, Debian/Ubuntu, Arch, and /usr/local
-F_DIR="$("$FORTUNE" -f 2>&1 | "$GAWK" 'NR == 1 {print $NF}')"
+F_DIR="$( ("$FORTUNE" -f 2>&1 || true) | "$GAWK" 'NR == 1 {print $NF}' )"
 F_PATH=""
 for candidate in \
   "/usr/local/share/games/fortunes" \

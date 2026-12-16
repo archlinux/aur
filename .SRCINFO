@@ -1,7 +1,7 @@
 pkgbase = display-dhammapada
 	pkgdesc = display-dhammapada
 	pkgver = 2.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/bodhi.zazen/display-dhammapada
 	arch = any
 	license = GPLv3
@@ -18,7 +18,7 @@ pkgbase = display-dhammapada
 	sha256sums = 2a67fe3c801483f5885342f34ed843fd7dd11100285a8eb38015187eab4e5245
 	sha256sums = cd6dd5f178eab774f7caf55f72747ca6cf9d0be98c74f725acc883f687a31a8f
 	sha256sums = 0aec40c21d9be7c384f8250e371b39b025a00dde62d8a7b3b5fce5f35156112c
-	sha256sums = 247bf12bea052e7515f5dc28402459492b1a4d1864334bfa7ce8d59de21001fe
+	sha256sums = 72174b14f9fe2037fc1972f788911e617524374ddaf6664f89f9da41c7da0e56
 	sha256sums = 0595214576769921791106f7f803d93647595f85b5b9fce7a404c464ecf04279
 
 pkgname = display-dhammapada
