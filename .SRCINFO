@@ -1,6 +1,6 @@
 pkgbase = writer-bin
 	pkgdesc = Fast, local-first markdown editor for writers
-	pkgver = 0.15.0
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://writer.computer
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = writer-bin
 	conflicts = writer
 	options = !strip
 	options = !debug
-	source = Writer_0.15.0_amd64.deb::https://github.com/Belphemur/writer-computer/releases/download/v0.15.0/Writer_0.15.0_amd64.deb
-	sha256sums = 22f47cfe5d25ec219f9881e77f0a476c2ad4b69b95f1232998dce0833569fe1e
+	source = Writer_0.16.0_amd64.deb::https://github.com/Belphemur/writer-computer/releases/download/v0.16.0/Writer_0.16.0_amd64.deb
+	sha256sums = 853ed3d608603dc1683ff73802f7b3d593f0dc9035a660625ec42b2f525de0e0
 
 pkgname = writer-bin
