@@ -1,6 +1,6 @@
 pkgbase = xfce4-power-manager-devel
-	pkgdesc = Power manager for Xfce desktop
-	pkgver = 4.21.1
+	pkgdesc = Power manager for Xfce desktop (development release)
+	pkgver = 4.21.2
 	pkgrel = 1
 	url = https://docs.xfce.org/xfce/xfce4-power-manager/start
 	arch = i686
@@ -16,14 +16,16 @@ pkgbase = xfce4-power-manager-devel
 	makedepends = glib2-devel
 	makedepends = wlr-protocols
 	depends = libxfce4ui>=4.21.0
+	depends = libxfce4util>=4.21.1
+	depends = xfce4-session>=4.21.2
 	depends = upower
 	depends = libnotify
 	depends = xfce4-notifyd
 	depends = hicolor-icon-theme
 	optdepends = xfce4-panel: Xfce panel plugin support
-	provides = xfce4-power-manager=4.21.1
+	provides = xfce4-power-manager=4.21.2
 	conflicts = xfce4-power-manager
-	source = https://archive.xfce.org/src/xfce/xfce4-power-manager/4.21/xfce4-power-manager-4.21.1.tar.xz
-	sha256sums = bb89be7b1be431b29e765e2c632e98fb20a688e495e4ef18495bd70c1524767a
+	source = https://archive.xfce.org/src/xfce/xfce4-power-manager/4.21/xfce4-power-manager-4.21.2.tar.xz
+	sha256sums = 8f8c60261507253667bb9ac05696968a5fd86f55de256c63443a42e6ea07a325
 
 pkgname = xfce4-power-manager-devel
