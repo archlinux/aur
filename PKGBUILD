@@ -6,11 +6,11 @@
 
 pkgname=grok-bot
 pkgver=1.11.3
-pkgrel=1
+pkgrel=2
 _commit=54b433c79d03a12404eb11ca3cb74992591d2e8a
-pkgdesc='Grok Bot desktop agent'
+pkgdesc='Official Grok Bot desktop app'
 arch=('x86_64')
-url='https://cursor.com'
+url='https://grok.com/product/bot'
 license=('LicenseRef-Proprietary')
 depends=(
     'alsa-lib'
@@ -36,6 +36,7 @@ conflicts=(
     'grok-bot-cursor'
     'grok-bot-desktop'
     'grok-bot-desktop-bin'
+    'grok-bot-unmodified'
     'grokbot-linux-port'
     'grokbot-linux-port-bin'
 )
@@ -55,6 +56,10 @@ package() {
     # Install launcher wrapper (Debian postinst uses update-alternatives)
     install -Dm755 "${srcdir}/grok-bot.sh" "${pkgdir}/usr/bin/grok-bot"
     ln -s grok-bot "${pkgdir}/usr/bin/sand"
+
+    # Point desktop entry at the launcher wrapper so grok-bot-flags.conf applies
+    sed -i 's|^Exec=.*|Exec=grok-bot -- %U|' \
+        "${pkgdir}/usr/share/applications/grok-bot.desktop"
 
     # Install bundled AppArmor profile (Debian postinst copies it to /etc/apparmor.d)
     install -Dm644 "${pkgdir}/opt/Grok Bot/resources/apparmor-profile" \
