@@ -2,7 +2,7 @@
 
 pkgname=stably-orca-bin
 pkgver=1.4.311
-pkgrel=1
+pkgrel=2
 pkgdesc="Stably AI Orca - Electron-based agentic coding IDE (prebuilt AppImage)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/stablyai/orca"
@@ -30,7 +30,7 @@ source=(
 source_x86_64=("${pkgname}-${pkgver}-x86_64.AppImage::${url}/releases/download/v${pkgver}/orca-linux.AppImage")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.AppImage::${url}/releases/download/v${pkgver}/orca-linux-arm64.AppImage")
 sha256sums=('99a4d39e313a217f68cae6eb5e5437f2522da037b99de989291e34524484795c'
-            '05728d7dfad97b6b8d6b10dc3859fff566334500e480df4c5c8372491cf4f172')
+            '2274b810cace4218e1cf884c547fcb9924cd14e779e571d328bfa54727ef5484')
 sha256sums_x86_64=('2d9807218dd7d0b3815bf72c8fdfe0a4820ddf0c73320f0b972e406e1f2089dc')
 sha256sums_aarch64=('076ce6189dceb9f9d128705c433e29c740667f8cc057b38eb16d3af408dd0222')
 noextract=("${pkgname}-${pkgver}-x86_64.AppImage" "${pkgname}-${pkgver}-aarch64.AppImage")
