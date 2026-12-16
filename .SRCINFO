@@ -9,6 +9,7 @@ pkgbase = liquidsoap
 	makedepends = git
 	makedepends = opam
 	makedepends = pandoc-cli
+	makedepends = rsync
 	makedepends = unzip
 	depends = curl
 	depends = ffmpeg
