@@ -1,6 +1,6 @@
 pkgbase = aurelia
 	pkgdesc = A fast, lightweight, command-line Steam launcher and library manager written in Rust
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/Drackrath/Aurelia
 	install = aurelia.install
@@ -23,7 +23,7 @@ pkgbase = aurelia
 	provides = aurelia
 	options = !strip
 	options = !lto
-	source = aurelia-0.6.0.tgz::https://github.com/Drackrath/Aurelia/archive/refs/tags/v0.6.0.tar.gz
-	sha256sums = 9f6c9844330df2c0e412bdd51e642e9894e4e16867f6df51a4288ffae163a42e
+	source = aurelia-0.6.1.tgz::https://github.com/Drackrath/Aurelia/archive/refs/tags/v0.6.1.tar.gz
+	sha256sums = 4711fa390404cd83c10bb1e562330e66eb86c7527ffa17ada5230991a4e37791
 
 pkgname = aurelia

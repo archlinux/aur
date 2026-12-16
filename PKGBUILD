@@ -7,7 +7,7 @@ _appname=${_gitname,,}
 pkgname=${_appname}
 pkgdesc="A fast, lightweight, command-line Steam launcher and library manager written in Rust"
 
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -33,7 +33,7 @@ install=aurelia.install
 options=(!strip !lto)
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/refs/tags/${_gitversion}.tar.gz")
-sha256sums=('9f6c9844330df2c0e412bdd51e642e9894e4e16867f6df51a4288ffae163a42e')
+sha256sums=('4711fa390404cd83c10bb1e562330e66eb86c7527ffa17ada5230991a4e37791')
 
 
 prepare() {
