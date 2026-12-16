@@ -2,8 +2,8 @@
 
 pkgname=gnosis-vpn-bin
 _pkgname=gnosisvpn
-pkgver=1.4.1
-pkgrel=2
+pkgver=1.4.2
+pkgrel=1
 pkgdesc='Decentralized, trustless VPN over the HOPR mixnet (client service, CLI and tray app)'
 arch=('x86_64' 'aarch64')
 url='https://vpn.gnosis.eth.limo/'
@@ -40,9 +40,9 @@ install=gnosis-vpn.install
 _release="https://github.com/gnosis/gnosis_vpn/releases/download/v${pkgver}"
 source_x86_64=("${_release}/${_pkgname}_${pkgver}_amd64.deb"{,.asc})
 source_aarch64=("${_release}/${_pkgname}_${pkgver}_arm64.deb"{,.asc})
-sha256sums_x86_64=('0a59b9792d583a6ea5797b76f5c227a774be863753827c647536a0bb050fc405'
+sha256sums_x86_64=('3a69b6e6c512ab7e86e2d772a7da9c9df7fac4c5c6a9ac546d997630a4b9c398'
                    'SKIP')
-sha256sums_aarch64=('a49d82cb9b96ee8210c7f339739fa24bb024d29643850c440cc73e9748fe2149'
+sha256sums_aarch64=('f82f94ec33e25c14805a684906e94487f744d45eec79b48093a39cc255ef6cb4'
                     'SKIP')
 validpgpkeys=('9A308031FD3BFE8EDBF5076D84F73FEA46D10972') # GnosisVPN <tech@hoprnet.org>
 
