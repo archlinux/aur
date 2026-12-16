@@ -6,7 +6,7 @@
 # sit on the same machine without pacman having to pick one.
 
 pkgname=heatsync-tui
-pkgver=0.20.4
+pkgver=0.20.6
 pkgrel=1
 pkgdesc='heat-sorted live multichat in the terminal — twitch, kick + youtube (read-only), real emotes, vim keys'
 arch=('x86_64' 'aarch64')
@@ -19,7 +19,7 @@ depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
 optdepends=('noto-fonts-emoji: emoji pictures on the bare linux console')
 source=("$pkgname-$pkgver.tar.gz::https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate")
-sha256sums=('246177cef93d07e36cf8bdefc2fa6ecb36dfd5224fa34b192e35bf9cd34502ce')
+sha256sums=('d0cef60e692e4ec17a467eb74c8971ad283085f28307921eac665dfbf5967809')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -45,6 +45,6 @@ package() {
   install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/$pkgname"
   # short alias — no pacman package claims /usr/bin/hs
   ln -s heatsync-tui "$pkgdir/usr/bin/hs"
-  install -Dm0644 -t "$pkgdir/usr/share/licenses/$pkgname/" LICENSE
+  install -Dm0644 -t "$pkgdir/usr/share/licenses/$pkgname/" LICENSE THIRD-PARTY-NOTICES.txt
   install -Dm0644 -t "$pkgdir/usr/share/doc/$pkgname/" README.md
 }
