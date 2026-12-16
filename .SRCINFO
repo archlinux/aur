@@ -1,8 +1,8 @@
 pkgbase = audiowaveform
 	pkgdesc = Generate waveform data and render waveform images from audio files
-	pkgver = 1.10.3
+	pkgver = 1.11.1
 	pkgrel = 1
-	url = https://github.com/bbc/audiowaveform
+	url = https://codeberg.org/chrisn/audiowaveform
 	arch = i686
 	arch = x86_64
 	license = GPL-3.0-only
@@ -14,9 +14,11 @@ pkgbase = audiowaveform
 	depends = libid3tag
 	depends = gd
 	depends = boost-libs
-	depends = gcc-libs
 	depends = glibc
-	source = audiowaveform-1.10.3.tar.gz::https://github.com/bbc/audiowaveform/archive/1.10.3.tar.gz
-	sha256sums = 191b7d46964de9080b6321411d79c6a2746c6da40bda283bb0d46cc7e718c90b
+	depends = libstdc++
+	depends = libgcc
+	options = !debug
+	source = audiowaveform-1.11.1.tar.gz::https://codeberg.org/chrisn/audiowaveform/archive/1.11.1.tar.gz
+	sha256sums = cf827d835efe4edb48c16f48be7a9502d7572c9d6f92f811af5238d64b36bda2
 
 pkgname = audiowaveform
