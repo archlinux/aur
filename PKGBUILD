@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=channelterm-bin
-pkgver=0.4.2
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Shared terminal sessions for humans and AI agents, starting with serial debugging"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/akira-i
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/channelterm_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/channelterm_${pkgver}_linux_arm64.tar.gz")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('023b9e71fca030c6a80d2f60adb18e086e91d71f9b2b11da0aca11eeb7e92572')
-sha256sums_aarch64=('2b65f906abfd6116952cbf93fc7e5a846241afa21b268daeebbeceb70d4a98f3')
+sha256sums_x86_64=('e58f18edbe37e5faa3477591eca896cb1fe4cfd7bbcff85c0ecf2ecdbc55ce74')
+sha256sums_aarch64=('23a0ee3724f79bfd7dd9292dca5ee70ad0d3e4ae6c700778a3a716bd6646f53f')
 
 package() {
   install -Dm755 "channelterm" "${pkgdir}/usr/bin/channelterm"
