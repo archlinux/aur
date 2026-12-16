@@ -3,7 +3,7 @@
 pkgname=pv-migrate
 # renovate: datasource=github-releases depName=utkuozdemir/pv-migrate
 pkgver=3.9.0
-pkgrel=1
+pkgrel=2
 pkgdesc='kubectl plugin to easily migrate the contents of one Kubernetes PersistentVolumeClaim to another'
 arch=('x86_64')
 url=https://github.com/utkuozdemir/pv-migrate
@@ -45,6 +45,7 @@ build() {
 
   cd "${pkgname}-${pkgver}"
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=main.} -linkmode external" \
     -o bin/ \
     ./...
