@@ -1,11 +1,12 @@
 pkgbase = merman-bin
 	pkgdesc = Mermaid.js, but headless, in Rust (prebuilt)
 	pkgver = 0.12.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Latias94/merman
 	arch = x86_64
 	arch = aarch64
 	license = MIT OR Apache-2.0
+	depends = fontconfig
 	depends = glibc
 	depends = libgcc
 	provides = merman=0.12.4

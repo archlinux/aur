@@ -3,12 +3,12 @@
 pkgname=merman-bin
 _pkgname=merman
 pkgver=0.12.4
-pkgrel=1
+pkgrel=2
 pkgdesc='Mermaid.js, but headless, in Rust (prebuilt)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Latias94/merman'
 license=('MIT OR Apache-2.0')
-depends=('glibc' 'libgcc')
+depends=('fontconfig' 'glibc' 'libgcc')
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 _release="${url}/releases/download/v${pkgver}"
