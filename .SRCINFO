@@ -1,7 +1,7 @@
 pkgbase = why3-bin
 	pkgdesc = Software verification platform for deductive program verification
 	pkgver = 1.8.2
-	pkgrel = 3
+	pkgrel = 4
 	url = https://gitlab.inria.fr/why3/why3
 	arch = x86_64
 	license = LGPL-2.1-only
@@ -16,7 +16,7 @@ pkgbase = why3-bin
 	optdepends = cvc5: SMT prover backend
 	options = !strip
 	options = !debug
-	source = why3_1.8.2-3+b2_amd64.deb::https://deb.debian.org/debian/pool/main/w/why3/why3_1.8.2-3+b2_amd64.deb
-	sha256sums = 26391efd4f33c8d6e241cf32ce162a1968354b0d89d59b9adccbeb0354795b45
+	source = why3_1.8.2-3+b3_amd64.deb::https://deb.debian.org/debian/pool/main/w/why3/why3_1.8.2-3+b3_amd64.deb
+	sha256sums = 2c6a71084220acdff726edf6740e5e224fbc0a70111a04d162dbdf5ddb1353cf
 
 pkgname = why3-bin

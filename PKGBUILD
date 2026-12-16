@@ -2,7 +2,7 @@
 
 pkgname=why3-bin
 pkgver=1.8.2
-pkgrel=3
+pkgrel=4
 pkgdesc="Software verification platform for deductive program verification"
 arch=('x86_64')
 url="https://gitlab.inria.fr/why3/why3"
@@ -35,13 +35,13 @@ makedepends=('binutils' 'tar')
 _pkgname=why3
 
 # Debian package version string from stable (trixie)
-_debver="1.8.2-3+b2"
+_debver="1.8.2-3+b3"
 
 source=(
   "${_pkgname}_${_debver}_amd64.deb::https://deb.debian.org/debian/pool/main/w/${_pkgname}/${_pkgname}_${_debver}_amd64.deb"
 )
 
-sha256sums=('26391efd4f33c8d6e241cf32ce162a1968354b0d89d59b9adccbeb0354795b45')
+sha256sums=('2c6a71084220acdff726edf6740e5e224fbc0a70111a04d162dbdf5ddb1353cf')
 
 package() {
   cd "$srcdir"
