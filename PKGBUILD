@@ -1,16 +1,16 @@
 # Maintainer: Alexander isoniasid@gmail.com
-# SSH client and connection manager: tabs, SFTP, tunnels, serial, Telnet, RDP in a tab.
+# SSH client and connection manager: tabs, SFTP, tunnels, serial, Telnet, RDP and VNC in a tab.
 # Built from source at the tagged release. The in-app update checker is compiled out:
 # pacman delivers updates (the same choice upstream makes for its Flatpak build).
 
 pkgname=myxterm
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc="Open-source SSH client and connection manager (MobaXterm alternative)"
 arch=('x86_64')
 url="https://myxterm.org"
 license=('Apache-2.0')
-depends=('glibc' 'gcc-libs' 'libxkbcommon' 'libxkbcommon-x11' 'libxcb' 'wayland' 'fontconfig' 'freetype2' 'hicolor-icon-theme')
+depends=('glibc' 'libgcc' 'libxkbcommon' 'libxkbcommon-x11' 'libxcb' 'wayland' 'fontconfig' 'hicolor-icon-theme')
 makedepends=('git' 'cargo' 'pkgconf')
 optdepends=('openssh: ssh-agent and ~/.ssh/config support')
 options=('!lto' '!debug')
@@ -31,6 +31,7 @@ build() {
   export CARGO_TARGET_DIR=target
   export MYXTERM_VERSION="$pkgver"
   cargo build --frozen --release -p myxterm-desktop --no-default-features
+  cargo build --frozen --release -p myxterm-vnc-engine
   cargo build --frozen --release --manifest-path engines/rdp-engine/Cargo.toml --target-dir target
 }
 
@@ -39,6 +40,7 @@ package() {
 
   install -Dm755 target/release/myxterm             "$pkgdir/usr/bin/myxterm"
   install -Dm755 target/release/myxterm-rdp-engine  "$pkgdir/usr/bin/myxterm-rdp-engine"
+  install -Dm755 target/release/myxterm-vnc-engine  "$pkgdir/usr/bin/myxterm-vnc-engine"
 
   install -Dm644 packaging/linux/org.myxterm.MyXterm.desktop \
     "$pkgdir/usr/share/applications/org.myxterm.MyXterm.desktop"
