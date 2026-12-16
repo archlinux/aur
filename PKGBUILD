@@ -10,7 +10,7 @@
 # the uploaded helper.
 _pkgname=muxflow
 pkgname=muxflow-teejer-git
-pkgver=0.1.46.r2323.g56668edc
+pkgver=0.1.53.r2552.gf5543c15
 pkgrel=1
 pkgdesc='Graphical IDE for local and remote tmux sessions (Teejer fork, source build)'
 url='https://github.com/Teejer/muxflow'
@@ -22,15 +22,15 @@ provides=('muxflow')
 conflicts=('muxflow')
 options=('!lto' '!debug') # the repo's own Cargo profile controls LTO
 _gitroot='https://github.com/Teejer/muxflow'
-_gitbranch='master'
+_gitbranch='main'
 source=("${_pkgname}::git+${_gitroot}#branch=${_gitbranch}")
 sha256sums=('SKIP')
 
 pkgver() {
   cd "${_pkgname}"
-  # The version the app itself reports, plus the git position: 0.1.39.r624.gcabc198a.
+  # The version the app itself reports, plus the git position: 0.1.53.r2552.gf5543c15.
   # (Upstream's history rewrite leaves their newer tags unreachable from the
-  # merged master, so git describe would name the stale v0.1.38.)
+  # merged main, so git describe would name a stale tag.)
   local version
   version=$(sed -n 's/^version = "\(.*\)"$/\1/p' apps/desktop-gpui/Cargo.toml | head -n1)
   printf '%s.r%s.g%s\n' "${version}" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
