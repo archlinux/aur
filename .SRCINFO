@@ -1,12 +1,13 @@
 pkgbase = lsi-sas2ircu
 	pkgdesc = LSI cfggen utility for 2004/2008 chipset based Avago / LSI Fusion MPT2 SAS devices.
 	pkgver = 20.00.00.00
-	pkgrel = 11
-	url = http://www.lsi.com
+	pkgrel = 12
+	url = https://www.broadcom.com/support/download-search?pg=Storage+Adapters,+Controllers,+and+ICs&pf=SAS/SATA+Host+Bus+Adapters
 	arch = x86_64
-	arch = i686
-	license = none
+	license = LicenseRef-Broadcom-proprietary
 	source = https://docs.broadcom.com/docs-and-downloads/host-bus-adapters/host-bus-adapters-common-files/sas_sata_6g_p20/SAS2IRCU_P20.zip
+	source = LICENSE
 	sha256sums = cfcd37dcdb0ccd86d5546e1945e40cfcd11ba8fdaaeee94521a03855f448f35d
+	sha256sums = cbeb32207ebf7e37548b990766f43dcc977dbff03626d487f653b97d81e37bbf
 
 pkgname = lsi-sas2ircu
