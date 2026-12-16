@@ -5,6 +5,7 @@ path = [
     "PKGBUILD",
     ".SRCINFO",
     ".gitignore",
+    "terminal-runtime-path.patch",
 ]
 SPDX-FileCopyrightText = "Frestein <fresteinart@gmail.com>"
 SPDX-License-Identifier = "0BSD"
