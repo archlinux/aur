@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-VERSION="1.1.1"
+VERSION="1.2.0"
 DEFAULT_MODE="area"
 DEFAULT_PREFIX="Screenshot"
 DEFAULT_LOCATION="$HOME/Screenshots"
@@ -14,8 +14,15 @@ echo -e "\n=== $(date '+%F %T.%3N') - Starting screenshot (v$VERSION) ===" >> "$
 # === Track temp resources and background helpers for guaranteed cleanup ===
 FREEZE_PID=""
 FREEZE_FIFO=""
+SELECT_FIFO=""
+HYPRSELECT_ACTIVE=""
 
 cleanup() {
+  if [[ -n "$HYPRSELECT_ACTIVE" ]]; then
+    hyprctl hyprselect cancel >/dev/null 2>&1 || true
+    HYPRSELECT_ACTIVE=""
+  fi
+  [[ -n "$SELECT_FIFO" ]] && rm -f "$SELECT_FIFO"
   if [[ -n "$FREEZE_PID" ]] && kill -0 "$FREEZE_PID" 2>/dev/null; then
     kill "$FREEZE_PID" 2>/dev/null || true
     wait "$FREEZE_PID" 2>/dev/null || true
@@ -25,7 +32,9 @@ cleanup() {
     rm -f "$PIDFILE"
   fi
 }
-trap cleanup EXIT INT TERM
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 # === Kill only a previous active instance (via PID file, never pgrep -f) ===
 if [[ -f "$PIDFILE" ]]; then
@@ -46,6 +55,7 @@ FILENAME_OVERRIDE=""
 SOUND_ENABLED="true"
 QUIET="false"
 FREEZE="true"
+USE_PLUGIN="true"
 
 # === Emoji / Notification Icon Check ===
 EMOJI_CAM=""
@@ -84,8 +94,9 @@ Options:
   -p, --prefix     PREFIX      Prefix before timestamp (default: $DEFAULT_PREFIX)
   -n, --name       NAME        Full custom filename (no timestamp)
   -s, --sound      on|off      Enable or disable shutter sound (default: on)
-      --freeze                 Freeze screen with wayfreeze before area selection (default: on)
-      --no-freeze              Disable screen freeze during area selection
+      --freeze                 Freeze screen with wayfreeze when plugin is not loaded (default: on)
+      --no-freeze              Disable screen freeze during slurp fallback
+      --no-plugin              Skip hyprselect compositor plugin even if loaded
   -q, --quiet                  Suppress notifications
   -v, --version                Print version and exit
   -h, --help                   Show this help message and exit
@@ -109,6 +120,7 @@ while [[ "$#" -gt 0 ]]; do
       shift ;;
     --freeze) FREEZE="true" ;;
     --no-freeze) FREEZE="false" ;;
+    --no-plugin) USE_PLUGIN="false" ;;
     -q|--quiet) QUIET="true" ;;
     -v|--version) echo "hyprland-screenshot v$VERSION"; exit 0 ;;
     -h|--help) print_help ;;
@@ -117,7 +129,7 @@ while [[ "$#" -gt 0 ]]; do
   shift
 done
 
-echo "Mode: $MODE | Freeze: $FREEZE | Sound: $SOUND_ENABLED" >> "$LOGFILE"
+echo "Mode: $MODE | Plugin: $USE_PLUGIN | Freeze: $FREEZE | Sound: $SOUND_ENABLED" >> "$LOGFILE"
 
 # === Determine filename ===
 mkdir -p "$LOCATION"
@@ -165,6 +177,49 @@ get_cursor_monitor() {
   printf '%s\n' "$monitor"
 }
 
+# === Helper: check whether the hyprselect compositor plugin is loaded ===
+hyprselect_available() {
+  [[ "$USE_PLUGIN" == "true" ]] && [[ "$(hyprctl hyprselect ping 2>/dev/null | tr -d '[:space:]')" == "pong" ]]
+}
+
+# === Helper: live zero-freeze area selection via hyprselect plugin (sets GEOM directly in main shell) ===
+select_area_hyprselect() {
+  GEOM=""
+  SELECT_FIFO=$(mktemp -u "${XDG_RUNTIME_DIR:-/tmp}/hyprselect.XXXXXX")
+  mkfifo "$SELECT_FIFO"
+  exec 4<>"$SELECT_FIFO"
+
+  local resp
+  resp=$(hyprctl hyprselect start "$SELECT_FIFO" 2>>"$LOGFILE" | tr -d '\r\n' || true)
+  if [[ "$resp" != "ok" ]]; then
+    echo "hyprselect start failed: $resp" >> "$LOGFILE"
+    exec 4>&-
+    rm -f "$SELECT_FIFO"
+    SELECT_FIFO=""
+    return 1
+  fi
+
+  HYPRSELECT_ACTIVE="1"
+  local line="" rc=0
+  while true; do
+    rc=0
+    IFS= read -r -t 0.2 line <&4 || rc=$?
+    if [[ "$rc" -eq 0 || "$rc" -le 128 ]]; then
+      break
+    fi
+  done
+  HYPRSELECT_ACTIVE=""
+
+  exec 4>&-
+  rm -f "$SELECT_FIFO"
+  SELECT_FIFO=""
+
+  if [[ "$line" != "cancelled" && -n "$line" ]]; then
+    GEOM="$line"
+  fi
+  return 0
+}
+
 # === Helper: start wayfreeze and wait until all outputs are frozen (fast-fail if it exits) ===
 start_wayfreeze() {
   FREEZE_FIFO=$(mktemp -u "${XDG_RUNTIME_DIR:-/tmp}/hyprland-screenshot-freeze.XXXXXX")
@@ -201,17 +256,32 @@ stop_wayfreeze() {
 # === Take screenshot ===
 case "$MODE" in
   area)
-    if [[ "$FREEZE" == "true" ]] && command -v wayfreeze &>/dev/null; then
-      echo "Freezing screen with wayfreeze before slurp" >> "$LOGFILE"
-      if ! start_wayfreeze; then
-        echo "wayfreeze did not signal ready; proceeding without freeze" >> "$LOGFILE"
-        stop_wayfreeze
+    GEOM=""
+    USED_PLUGIN="false"
+    if hyprselect_available; then
+      echo "Using hyprselect compositor plugin (live zero-freeze selection)" >> "$LOGFILE"
+      if select_area_hyprselect; then
+        USED_PLUGIN="true"
+      else
+        echo "Falling back to slurp after hyprselect start error" >> "$LOGFILE"
       fi
-    elif [[ "$FREEZE" == "true" ]]; then
-      echo "wayfreeze not installed; running unfrozen slurp" >> "$LOGFILE"
     fi
 
-    GEOM=$(slurp 2>>"$LOGFILE" || true)
+    # Fallback to wayfreeze + slurp when hyprselect plugin is not loaded
+    if [[ "$USED_PLUGIN" == "false" ]]; then
+      if [[ "$FREEZE" == "true" ]] && command -v wayfreeze &>/dev/null; then
+        echo "Freezing screen with wayfreeze before slurp" >> "$LOGFILE"
+        if ! start_wayfreeze; then
+          echo "wayfreeze did not signal ready; proceeding without freeze" >> "$LOGFILE"
+          stop_wayfreeze
+        fi
+      elif [[ "$FREEZE" == "true" ]]; then
+        echo "wayfreeze not installed; running unfrozen slurp" >> "$LOGFILE"
+      fi
+
+      GEOM=$(slurp 2>>"$LOGFILE" || true)
+    fi
+
     if [[ -z "$GEOM" ]]; then
       stop_wayfreeze
       notify_err "Screenshot cancelled" "No area selected"
