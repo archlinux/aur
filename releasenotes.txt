@@ -1,28 +1,59 @@
-# Gaia Sky 4.0.1
+# Gaia Sky 4.0.2
 
-This is a small bug-fix release on top of Gaia Sky 4.0. It fixes a crash in the dataset manager, the orientation of labels in cubemap modes (planetarium, panorama, etc.) and the MPCDI blend mask in multi-projector installations, and updates the documentation links.
+This release adds configurable external URLs and connection tests, sky coordinate search, minimap navigation, JSON export and new constellation visibility controls. It also brings rendering, VR and UI improvements and fixes several bugs.
+
+## Features
+
+### Search and navigation
+- Search for sky coordinates in RA/Dec, using degrees or hours, minutes and seconds. Gaia Sky switches to free camera mode and points at the coordinates([#960](https://codeberg.org/gaiasky/gaiasky/issues/960)).
+- Update default Sesame URL to 
+- Click on any of the minimap views to move the camera to that position([#959](https://codeberg.org/gaiasky/gaiasky/issues/959).
+
+### Objects and data
+- Procedurally generated planets and galaxies are now clearly marked as such in the camera info panel and object info window ([#956](https://codeberg.org/gaiasky/gaiasky/issues/956)).
+- The data info window can now export the data of the current object as JSON, to the clipboard or to a file.
+- The procedural planet generation window can copy the surface, cloud and atmosphere setup to the clipboard as JSON.
+
+### Constellations
+- Added constellation art, originally created for Stellarium by Johan Meuris. Requires a base data package update.
+- Constellation lines, boundaries and art can now be toggled separately in the visibility pane.
+- Constellation boundaries are hidden unless constellations are enabled.
+- <kbd>Shift</kbd>+<kbd>B</kbd> is now mapped to constellation art by default.
+
+### Preferences and connections
+- REST server tab in the preferences window renamed to "Connections".
+- All external URLs are configurable in the new Connections tab: data mirrors, Gaia archive (TAP), Gaia single source viewer, SIMBAD and Sesame.
+- Data mirrors can be listed one per line, in order of preference, and tested from the window.
+- Sesame name discovery can be enabled or disabled from the same tab.
+- The `program::url` settings now use `dataMirrors`, `dataDescriptorFiles`, `tap`, `singleSource` and `simbad`. The old `dataMirror` and `dataDescriptor` keys are no longer read.
+
+### Rendering and performance
+- Dynamic resolution and buffer settings moved to the Performance tab. Low-resolution buffer scale and maximum height can now be adjusted there and in the configuration file.
+- Dynamic resolution now uses GPU time instead of frame time.
+- Reworked automatic exposure. Target brightness, range and adaptation times can be adjusted in the preferences window and configuration file.
+- Light shafts now support up to three light sources, for systems with two or three stars.
+- Rework star streak effect to remove seams and make fades and resets smoother.
+- Added a skybox overlay group for skyboxes drawn over the background.
+- OpenGL version selection at startup rewritten, with fallback to older versions. Added `--opengl-version` to force a specific version.
+- In VR, the OpenGL version range is now queried from the active OpenXR runtime.
+- Improved shader cache reliability and added a per-driver cache directory.
+
+### VR, UI and translations
+- Added OpenXR ARM64 Linux natives, for Steam Frame.
+- Reworked UI skin so icons and controls stay sharp when scaled.
+- New look for checkboxes and radio buttons.
+- The camera info panel now uses icon-only buttons for info, archive and SIMBAD.
+- Bookmarks in camera info panel and context menu now use the bookmark icon.
+- Added an external link icon to the top links in the archive view window.
+- Fixed controller navigation: tab switching and stick scrolling now work in windows and the welcome screen.
+- Updated the Bulgarian translation.
 
 ## Bug Fixes
 
-### Dataset manager
-- Opening the details of a dataset that replaces the one currently in use no longer crashes, and no longer lands on the wrong tab.
-- Each tab keeps its own scroll position again, so switching between the available and installed lists no longer carries the offset over.
-- Installing or selecting a dataset no longer tries to scroll a list that is not on screen, which left the pane at the wrong place.
-
-### Labels and cubemaps
-- Three-dimensional labels in cubemap mode are now oriented from a single up vector, that of the front camera, instead of using the global orientation of the equatorial north.
-
-### VR and MPCDI
-- The blend mask is sampled in display space, and it now modulates the color as well as the brightness.
-- The alpha map declared in the `.mpcdi` container is read and applied.
-- Invalid warp data is rejected instead of drawn: wrong grid sizes and element counts, out-of-range values and NaN nodes no longer produce artifacts, and the affected area renders black. The ASCII warp mesh reader is hardened against malformed input.
-- New warp row-order setting (`flipY`), for PFM files that follow the MPCDI convention and store the top row first. Off by default, which keeps the old bottom-up behavior.
-- The geometric warp is now applied after the XBRZ upscale.
-
-### Network
-- The HTTP(S) timeout goes from 10 to 20 seconds, so the server has more room to respond during busy times.
-
-### Translations and metadata
-- The documentation links point to `docs.gaiasky.space` again.
-- Update and complete Bulgarian translation (#952).
-- Tags and categories in the metainfo and desktop files are updated for the Gaia DR4 release, and the metainfo description mentions planetarium software.
+- Archive connection errors now show the HTTP status code instead of an internal object name.
+- Fixed a crash in the UCD parser with some datasets ([#962](https://codeberg.org/gaiasky/gaiasky/issues/962)).
+- Stars with an out-of-range B-V color index no longer render black ([#953](https://codeberg.org/gaiasky/gaiasky/issues/953)).
+- The Sesame resolver now follows redirects ([#957](https://codeberg.org/gaiasky/gaiasky/issues/957)).
+- Fixed a crash in SAMP and a dependency conflict with the Eclipse SAX package.
+- Fixed the procedural galaxy window opening at the wrong position. It now opens at the top-left, like the procedural planet window.
+- Fixed a regression with the constellation title in the visibility pane.
