@@ -30,6 +30,11 @@ sha256sums=('39f7a2237e722c40c628ba4b1fac1acbc579af76021068563d16525aece19e7e'
             '6e787bbebf5c9efdb793f6cd1f023230c4413306605f24f299f12869f95aa472'
             '2283fc4684751caa41e87023755bba5c3468475b6ed632b13a4ac6e9c748c512')
 
+prepare() {
+	# Stale build dirs break after meson upgrades
+	rm -rf build
+}
+
 build() {
 	arch-meson "$_pkgbase/howdy" build
 	meson compile -C build
