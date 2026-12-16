@@ -3,7 +3,7 @@ pkgname=netpol-analyzer
 _pkgname=k8snetpolicy
 # renovate: datasource=github-releases depName=np-guard/netpol-analyzer
 pkgver=1.4.4
-pkgrel=2
+pkgrel=3
 pkgdesc='CLI for analyzing k8s connectivity-configuration resources'
 arch=('x86_64')
 url="https://github.com/np-guard/netpol-analyzer"
