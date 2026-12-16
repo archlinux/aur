@@ -1,12 +1,12 @@
 pkgname=mingw-w64-python315-bin
-pkgver=3.15.1
+pkgver=3.15.3
 _pybasever=315
 pkgrel=1
 pkgdesc="The Python programming language (native MSVC version) (mingw-w64)"
 arch=('any')
 license=('PSF')
 url="http://www.python.org/"
-depends=('mingw-w64-openssl')
+depends=('mingw-w64-openssl-3')
 optdepends=('mingw-w64-wine: runtime support')
 makedepends=('mingw-w64-tools' 'mingw-w64-binutils')
 options=('staticlibs' '!buildflags' '!strip')
@@ -16,9 +16,9 @@ source=("https://www.python.org/ftp/python/${pkgver}/python-${pkgver}-embed-win3
         wine-python.sh)
 noextract=("python-${pkgver}-embed-win32.zip"
            "python-${pkgver}-embed-amd64.zip")
-sha256sums=('ef9ed8348e9b752c54503d494b8a42efd7cf115082ca88a778735bddba967187'
-            '352e232f25b5120508f11a6dfc1bd9076d3e70c30977d552a63338838c2ae8fb'
-            '133d85e118dc32621cda1d9d1d7d9694fe0c5e82bc339a7d528c109fe8b36387'
+sha256sums=('182d117abedca7bc2741039fef538c4048c144262ea421cff82bf3252b6db55c'
+            '7a81e95e5d28752c0a22b3eb6511738ce22749c78d58785bcd41678477b1be50'
+            'c2ff884704a084b8c9ef7b63f4ab2f1c533901fad36be52cfac6835be8e6baf6'
             'a797c287c853e468a2595c506f5f55916d8136ed1582c960f37cfd478ed6f202')
 
 _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
@@ -62,4 +62,7 @@ package() {
     install -m755 ${_arch}-python${_pybasever}-bin "$pkgdir"/usr/bin
     ${_arch}-strip --strip-unneeded "$pkgdir"/usr/${_arch}/bin/*.dll
   done
+  # ssl libs without suffix
+  install -m 755 /usr/x86_64-w64-mingw32/bin/libcrypto-3-x64.dll "$pkgdir"/usr/x86_64-w64-mingw32/bin/libcrypto-3.dll
+  install -m 755 /usr/x86_64-w64-mingw32/bin/libssl-3-x64.dll "$pkgdir"/usr/x86_64-w64-mingw32/bin/libssl-3.dll
 }
