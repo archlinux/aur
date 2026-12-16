@@ -1,14 +1,17 @@
 -------------------------------------------------------
  Changelog    : ssl-mgr
- Tags         : 8.4.0 ➙ 9.0.3
-              : 2026-12-05 ➙ 2026-12-16
+ Tags         : 8.5.0 ➙ 9.1.0
+              : 2026-12-09 ➙ 2026-12-16
               : 6 tags. See Docs for full changelog
 -------------------------------------------------------
 
- 2026-12-16   : 9.0.3
+ 2026-12-16   : 9.1.0
+              - **9.1.0**  Fix: Sans not displayed for newer certs without X509 Subject
+
+ 2026-12-16   : 9.0.3, origin/master
               - 9.0.3** Improve --status output formatt of list of SANs
 
- 2026-12-16   : 9.0.2, origin/master
+ 2026-12-16   : 9.0.2
               - **9.0.2**
             
                 * Code review, code improvements and bug fixes
@@ -79,13 +82,3 @@
             
                   - New dependency python-rich
                   - Note that while this touches a lot of files most are trivial changes to output loggin/messaging
-
- 2026-12-05   : 8.4.0
-              - **8.4.0**
-                * PQC : Add support for ML-DSA keys
-                  - N.B. These are not yet supported by letsencrypt
-                  - They can be used internally where self signed certs are acceptable.
-            
-                  See the manual section *Post Quantum Cryptography* for more information and examples.
- 2026-12-04   ⋯
-              - Add missed Changes-recent file
