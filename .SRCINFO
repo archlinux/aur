@@ -1,13 +1,13 @@
 pkgbase = django-rq
 	pkgdesc = A simple app that provides django integration for RQ (Redis Queue)
-	pkgver = 4.2
+	pkgver = 4.3
 	pkgrel = 1
 	url = https://github.com/ui/django-rq
 	arch = any
 	license = MIT
 	makedepends = python
 	makedepends = python-django
-	makedepends = python-rq
+	makedepends = python-rq>=3.0
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-wheel
@@ -15,11 +15,11 @@ pkgbase = django-rq
 	makedepends = python-redis
 	depends = python
 	depends = python-django
-	depends = python-rq
+	depends = python-rq>=3.0
 	depends = python-hatchling
 	depends = python-redis
 	optdepends = python-prometheus_client
-	source = django-rq-4.2.tar.gz::https://github.com/ui/django-rq/archive/v4.2.tar.gz
-	sha512sums = c82ccd04d180b0a2ff5581c194fa5262cc2b479fdba2a8cddc9b4ef82e2722757518dda3541df1ce12594200a989bb4052f7bc6b412d4d754b67e52c5810db68
+	source = django-rq-4.3.tar.gz::https://github.com/ui/django-rq/archive/v4.3.tar.gz
+	sha512sums = 3159847576956f8c1100f7e28cfa22cf06ffb040aae328ad820fa3910dc91d8c0eea9ebcb1fc439c1b73cf16e5ca6ee1a95ba5a03554d8f0d045106989d50a4f
 
 pkgname = python-django-rq

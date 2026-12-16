@@ -2,17 +2,17 @@
 
 pkgbase=django-rq
 pkgname=('python-django-rq')
-pkgver=4.2
+pkgver=4.3
 pkgrel=1
 pkgdesc="A simple app that provides django integration for RQ (Redis Queue)"
 arch=('any')
 license=('MIT')
 url="https://github.com/ui/django-rq"
-makedepends=('python' 'python-django' 'python-rq' 'python-build' 'python-installer' 'python-wheel' 'python-hatchling' 'python-redis')
-depends=('python' 'python-django' 'python-rq' 'python-hatchling' 'python-redis')
+makedepends=('python' 'python-django' 'python-rq>=3.0' 'python-build' 'python-installer' 'python-wheel' 'python-hatchling' 'python-redis')
+depends=('python' 'python-django' 'python-rq>=3.0' 'python-hatchling' 'python-redis')
 optdepends=('python-prometheus_client')
 source=("django-rq-${pkgver}.tar.gz::https://github.com/ui/django-rq/archive/v${pkgver}.tar.gz")
-sha512sums=('c82ccd04d180b0a2ff5581c194fa5262cc2b479fdba2a8cddc9b4ef82e2722757518dda3541df1ce12594200a989bb4052f7bc6b412d4d754b67e52c5810db68')
+sha512sums=('3159847576956f8c1100f7e28cfa22cf06ffb040aae328ad820fa3910dc91d8c0eea9ebcb1fc439c1b73cf16e5ca6ee1a95ba5a03554d8f0d045106989d50a4f')
 
 build() {
 	cd "${srcdir}/${pkgbase}-${pkgver}"
