@@ -1,7 +1,7 @@
 # Maintainer: BartSte bartsteensma@outlook.com
 
     pkgname=fzf-help
-    pkgver=2.4.1
+    pkgver=2.5.0
     pkgrel=1
     pkgdesc="Use fzf to select command line options from --help"
     arch=('any')
