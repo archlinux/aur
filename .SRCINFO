@@ -1,6 +1,6 @@
 pkgbase = python-puzpy
 	pkgdesc = Python library for reading and writing across lite crossword puzzle .puz files.
-	pkgver = 0.6.1
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/alexdej/puzpy
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = python-puzpy
 	makedepends = python-installer
 	makedepends = python-setuptools
 	depends = python
-	source = https://files.pythonhosted.org/packages/source/p/puzpy/puzpy-0.6.1.tar.gz
-	b2sums = 3c7ba268d1059d27728dfec04feec48035945177b83b64b7f48e37850e36c3af17a47662265c577bacd3531bf090a9a1e2fdb0be23728dee7c5315e4fd27792c
+	source = https://files.pythonhosted.org/packages/source/p/puzpy/puzpy-0.7.0.tar.gz
+	b2sums = 0077f8612820e6dae83026f708db1e1e9cb3e7391b432526946b0ad70c310bb1ac2620d93cb805375a3cdd7b5df48e0ed10595b8b1419fff4c7f9d242a39f995
 
 pkgname = python-puzpy
