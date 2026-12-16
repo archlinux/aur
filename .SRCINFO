@@ -1,7 +1,7 @@
 pkgbase = 1password-beta
 	pkgdesc = Password manager and secure wallet
-	pkgver = 8.12.50_18.BETA
-	pkgrel = 18
+	pkgver = 8.12.50_23.BETA
+	pkgrel = 23
 	url = https://1password.com
 	install = 1password.install
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = 1password-beta
 	conflicts = 1password
 	conflicts = 1password-beta-bin
 	options = !strip
-	source = https://downloads.1password.com/linux/tar/beta/x86_64/1password-8.12.50-18.BETA.x64.tar.gz
-	source = https://downloads.1password.com/linux/tar/beta/x86_64/1password-8.12.50-18.BETA.x64.tar.gz.sig
+	source = https://downloads.1password.com/linux/tar/beta/x86_64/1password-8.12.50-23.BETA.x64.tar.gz
+	source = https://downloads.1password.com/linux/tar/beta/x86_64/1password-8.12.50-23.BETA.x64.tar.gz.sig
 	validpgpkeys = 3FEF9748469ADBE15DA7CA80AC2D62742012EA22
-	sha256sums = 745df0ac6174b1fda63cf138c6ebeb3f5b0e696d2b2f01204d156f51c85dcd63
-	sha256sums = 69931b5173639352090e43ddbd21c31ef7f5ec7ef32fe703ac27f29438582d7f
+	sha256sums = 955ec3658ec184f548fa6262e5ffa406e9dd877658ad7e2c7dff1ec5c9785542
+	sha256sums = f125b4a2d08f65cdf79e8d4987661202cb7487c329a84a41baf977e7d4a7b4f3
 
 pkgname = 1password-beta
 	depends = hicolor-icon-theme
