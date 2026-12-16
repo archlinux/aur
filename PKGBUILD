@@ -1,6 +1,6 @@
 # Maintainer: gfrank227 [at] gmail [dot] com
 pkgname=nordvpn-gui
-pkgver=6.2.0
+pkgver=6.2.1
 pkgrel=1
 arch=('x86_64')
 pkgdesc='GUI for NordVPN'
@@ -11,7 +11,7 @@ makedepends=('fvm' 'cmake' 'ninja' 'clang')
 options=('!debug')
 source=("${pkgname}-${pkgver}::https://github.com/NordSecurity/nordvpn-linux/archive/refs/tags/${pkgver}.tar.gz"
 		"nordvpn-gui.desktop")
-sha256sums=('822f1d54d623a6974d3719dc3fd5819447cdb8291cebfcde4c812347c11dc8c9'
+sha256sums=('12f41216e2fd8c33a86eaf569faa84e91eff21a3a634fca20c428967e33783c2'
             'a9db53b6c1b5894bf8acf1dac3b63031377fcad3f9695ad190cce8e7d3032705')
 fvmversion=3.47.9
 build() {
