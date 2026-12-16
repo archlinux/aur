@@ -2,7 +2,7 @@
 
 _pkgname=xfconf
 pkgname=${_pkgname}-devel
-pkgver=4.21.2
+pkgver=4.21.3
 pkgrel=1
 pkgdesc="A simple client-server configuration storage and query system"
 arch=('i686' 'x86_64' 'armv7h' 'aarch64')
@@ -14,7 +14,7 @@ makedepends=('meson' 'xfce4-dev-tools' 'gtk-doc' 'vala' 'gobject-introspection' 
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 source=("https://archive.xfce.org/src/xfce/$_pkgname/${pkgver%.*}/${_pkgname}-${pkgver}.tar.xz")
-sha256sums=('99aa4366e909ba7b9f746aba48b610b9e9d2933aeb283c7fa5f37a7c3dc7a3a6')
+sha256sums=('5c318b0d1057cbf686d4d921e4edd3b72c9443f5e86fd8d8f9ca9c25e50f9fcd')
 
 build() {
   local meson_options=(

@@ -1,6 +1,6 @@
 pkgbase = xfconf-devel
 	pkgdesc = A simple client-server configuration storage and query system
-	pkgver = 4.21.2
+	pkgver = 4.21.3
 	pkgrel = 1
 	url = https://docs.xfce.org/xfce/xfconf/start
 	arch = i686
@@ -16,9 +16,9 @@ pkgbase = xfconf-devel
 	makedepends = gobject-introspection
 	makedepends = glib2-devel
 	depends = libxfce4util
-	provides = xfconf=4.21.2
+	provides = xfconf=4.21.3
 	conflicts = xfconf
-	source = https://archive.xfce.org/src/xfce/xfconf/4.21/xfconf-4.21.2.tar.xz
-	sha256sums = 99aa4366e909ba7b9f746aba48b610b9e9d2933aeb283c7fa5f37a7c3dc7a3a6
+	source = https://archive.xfce.org/src/xfce/xfconf/4.21/xfconf-4.21.3.tar.xz
+	sha256sums = 5c318b0d1057cbf686d4d921e4edd3b72c9443f5e86fd8d8f9ca9c25e50f9fcd
 
 pkgname = xfconf-devel
