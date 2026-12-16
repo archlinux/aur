@@ -3,7 +3,7 @@ pkgname=(zot zli zb zxp zot-docs)
 pkgbase=zot
 # renovate: datasource=github-releases depName=project-zot/zot
 pkgver=2.1.24
-pkgrel=1
+pkgrel=2
 pkgdesc='A scale-out production-ready vendor-neutral OCI-native container image/artifact registry'
 arch=('x86_64' 'aarch64')
 url='https://github.com/project-zot/zot'
@@ -60,6 +60,7 @@ build() {
   do
     if [[ ${i} != zot-docs ]] && [[ ${i} != zxp ]] ; then
       env GOEXPERIMENT=jsonv2 go build -v \
+    -buildvcs=false \
         -ldflags="${_x[*]/#/-X=main.} -linkmode external" \
         -tags "${TAGS}" \
         -o bin/ \
