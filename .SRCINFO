@@ -1,7 +1,7 @@
 pkgbase = xtrabackup80
 	pkgdesc = Non-blocking backup tool for MySQL
 	pkgver = 8.0.35_34
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.percona.com/software/mysql-database/percona-xtrabackup
 	arch = x86_64
 	license = GPL-2.0-only
@@ -23,6 +23,7 @@ pkgbase = xtrabackup80
 	depends = zlib
 	depends = zstd
 	depends = lz4
+	depends = openssl-3
 	optdepends = qpress: for compressed backups
 	source = https://downloads.percona.com/downloads/Percona-XtraBackup-8.0/Percona-XtraBackup-8.0.35-34/source/tarball/percona-xtrabackup-8.0.35-34.tar.gz
 	source = https://archives.boost.io/release/1.77.0/source/boost_1_77_0.tar.gz
