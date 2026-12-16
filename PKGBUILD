@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=elyterminal-bin
-pkgver=0.2.9
+pkgver=0.2.10
 pkgrel=1
 pkgdesc="A GPU-accelerated terminal emulator built on GPUI"
 arch=('x86_64')
@@ -11,7 +11,7 @@ provides=('elyterminal')
 conflicts=('elyterminal')
 options=('!strip' '!debug')
 source_x86_64=("ELYTerminal-${pkgver}-linux-x86_64.tar.gz::https://github.com/ELY-Open-Source/ELYTerminal/releases/download/v${pkgver}/ELYTerminal-${pkgver}-linux-x86_64.tar.gz")
-sha256sums_x86_64=('a43fbfc746b44e00f1eb9260201702a8b63cbf0c5168d0da054bdf0638d05973')
+sha256sums_x86_64=('6be1806bc5dbf92389efe445edd3937cbca145dae968741a931b03169444ec6f')
 
 package() {
     local _dir="ELYTerminal-${pkgver}-linux-x86_64"
