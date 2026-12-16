@@ -1,0 +1,15 @@
+diff --git a/qt/aqt/update.py b/qt/aqt/update.py
+index ea27a04a1..f73b33570 100644
+--- a/qt/aqt/update.py
++++ b/qt/aqt/update.py
+@@ -42,6 +42,10 @@ def _release_is_newer(
+ 
+ 
+ def check_for_update(*, parent: aqt.AnkiQt, manual: bool) -> None:
++    # Updates come from the package manager; only check when asked to.
++    if not manual:
++        return
++
+     from packaging.version import Version
+ 
+     version = Version(version_str)
