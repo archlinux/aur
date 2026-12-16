@@ -1,6 +1,6 @@
 pkgbase = go-musicfox
 	pkgdesc = Command-line Netease Cloud Music written in Go.
-	pkgver = 5.1.0
+	pkgver = 5.4.0
 	pkgrel = 1
 	url = https://github.com/anhoder/go-musicfox
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = go-musicfox
 	provides = musicfox
 	conflicts = go-musicfox-bin
 	conflicts = musicfox
-	source = go-musicfox-5.1.0.tar.gz::https://github.com/anhoder/go-musicfox/archive/refs/tags/v5.1.0.tar.gz
-	sha256sums = 258b1e0fe997d34ae24cf9c3f066b52d0b20fdc1cb696a32c3bc7c17c93797b6
+	source = go-musicfox-5.4.0.tar.gz::https://github.com/anhoder/go-musicfox/archive/refs/tags/v5.4.0.tar.gz
+	sha256sums = e34697dbdf9c9a622ce365b1deadfdb5750b54b3cb177dd40a8bb0f0b4a23b31
 
 pkgname = go-musicfox
