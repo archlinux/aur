@@ -3,7 +3,7 @@ pkgname=vesta-bin
 _pkgname=vesta
 _srcname=vesta
 _appid=com.vesta.desktop
-pkgver=1.9.0
+pkgver=1.9.1
 pkgrel=1
 pkgdesc="Video Extraction, Sync & Translation for Anki"
 arch=('x86_64')
@@ -38,7 +38,7 @@ options=('!debug')
 source=("${_pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/${_srcname}_${pkgver}_amd64.deb"
         "LICENSE-${pkgver}::${url}/raw/v${pkgver}/LICENSE")
 
-sha256sums=('40511a9c432a1b18983074a70652da3aff5c87d2a581fbbef9edebd6d91dd5e4'
+sha256sums=('131459c92db249cf12857a53ace6baf26ded4ececb0f3413b05436b919b7c336'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 package() {
