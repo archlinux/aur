@@ -1,6 +1,6 @@
 pkgbase = llvm-mingw-w64-toolchain-ucrt-bin
 	pkgdesc = LLVM/Clang/LLD based mingw-w64 toolchain (UCRT) targeting i686, x86-64, armv7, and aarch64
-	pkgver = 20260616
+	pkgver = 20261215
 	pkgrel = 1
 	url = https://github.com/mstorsjo/llvm-mingw
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = llvm-mingw-w64-toolchain-ucrt-bin
 	depends = zlib
 	depends = zstd
 	provides = llvm-mingw-w64-toolchain
-	source_x86_64 = https://github.com/mstorsjo/llvm-mingw/releases/download/20260616/llvm-mingw-20260616-ucrt-ubuntu-22.04-x86_64.tar.xz
-	sha256sums_x86_64 = 534b92e067b22a6b4441f48ae9240a3341b17825d04d577eab0cf85c44b4deda
-	source_aarch64 = https://github.com/mstorsjo/llvm-mingw/releases/download/20260616/llvm-mingw-20260616-ucrt-ubuntu-22.04-aarch64.tar.xz
-	sha256sums_aarch64 = e7e5d135d93d3f2a3beaaea633a5b0e66ac75391a53feae654391913dd76102b
+	source_x86_64 = https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-ubuntu-22.04-x86_64.tar.xz
+	sha256sums_x86_64 = 7f4e94c4c3a22644d55d161c15c3c0cb4aae2373a83af87e460bb8c0af7058be
+	source_aarch64 = https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-ubuntu-22.04-aarch64.tar.xz
+	sha256sums_aarch64 = 8285046ceb5fb848bcdb8db2bdaef075725453b128ab339f8d4498140dd62eb5
 
 pkgname = llvm-mingw-w64-toolchain-ucrt-bin

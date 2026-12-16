@@ -7,7 +7,7 @@ _crt=ucrt
 _distro=ubuntu-22.04
 
 pkgname=llvm-mingw-w64-toolchain-${_crt}-bin
-pkgver=20260616
+pkgver=20261215
 pkgrel=1
 pkgdesc="LLVM/Clang/LLD based mingw-w64 toolchain (UCRT) targeting i686, x86-64, armv7, and aarch64"
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ makedepends=('patchelf')
 provides=('llvm-mingw-w64-toolchain')
 source_x86_64=("https://github.com/mstorsjo/llvm-mingw/releases/download/${pkgver}/llvm-mingw-${pkgver}-${_crt}-${_distro}-x86_64.tar.xz")
 source_aarch64=("https://github.com/mstorsjo/llvm-mingw/releases/download/${pkgver}/llvm-mingw-${pkgver}-${_crt}-${_distro}-aarch64.tar.xz")
-sha256sums_x86_64=('534b92e067b22a6b4441f48ae9240a3341b17825d04d577eab0cf85c44b4deda')
-sha256sums_aarch64=('e7e5d135d93d3f2a3beaaea633a5b0e66ac75391a53feae654391913dd76102b')
+sha256sums_x86_64=('7f4e94c4c3a22644d55d161c15c3c0cb4aae2373a83af87e460bb8c0af7058be')
+sha256sums_aarch64=('8285046ceb5fb848bcdb8db2bdaef075725453b128ab339f8d4498140dd62eb5')
 
 package() {
    mkdir -p "${pkgdir}"/opt/llvm-mingw/llvm-mingw-${_crt}
