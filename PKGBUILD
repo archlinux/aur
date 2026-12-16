@@ -1,7 +1,7 @@
 # Maintainer: Octopus118 <idlansdowne at gmail dot com>
 
 pkgname=foxglove-bin
-pkgver=3.7.0
+pkgver=3.8.0
 pkgrel=1
 pkgdesc='An integrated visualization and diagnosis tool for robotics'
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ conflicts=('foxglove-studio')
 replaces=('foxglove-studio-bin')
 source_x86_64=("$pkgname-$pkgver-x86_64.deb::https://get.foxglove.dev/desktop/v$pkgver/foxglove-studio-$pkgver-linux-amd64.deb")
 source_aarch64=("$pkgname-$pkgver-aarch64.deb::https://get.foxglove.dev/desktop/v$pkgver/foxglove-studio-$pkgver-linux-arm64.deb")
-sha256sums_x86_64=('83f27b2c3e4f911935293fc0573fb0784c4bd338a616b9391046d183e254d2be')
-sha256sums_aarch64=('8a85a35254ff66257d26196e15c4a8bec03f575345509a63de0fb844b4b8005c')
+sha256sums_x86_64=('659ed0fb9cc24fde4ca892f697d3934547f1d065c33942cf3c7a2478848154f5')
+sha256sums_aarch64=('b7264a17374e4ea9f3426716e341d1c156de877abb95a6b0b444136fb9894f81')
 
 package() {
     tar -xf "$srcdir/data.tar.xz" -C "$pkgdir"
