@@ -2,7 +2,7 @@
 
 pkgname=python-vondb
 _name=${pkgname#python-}
-pkgver=3.8.0
+pkgver=3.9.0
 pkgrel=1
 pkgdesc="VON: vEnhance's Olympiad Navigator"
 arch=(any)
@@ -15,7 +15,7 @@ optdepends=(
   'texlive-latex: for LaTeX support'
 )
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
-b2sums=('7d3dfbaa97a3d681c7c3781b1acab452bfa77cbe5df81042aafac5939b83bfc507e87d666cb1fd4ff1771f939b4cba89da5635f7a515df06ad403ad7814b91b1')
+b2sums=('15ad3c1173cdb680dbbbad5d59aad5da1b090fc50b983fd87abfe80c1ad81e1075f59e3eb5ed54bc712311dda33a2c8e3284dfa89969eaab66b302a6c0c1837b')
 
 build() {
   cd "$_name-$pkgver"
