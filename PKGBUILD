@@ -1,7 +1,7 @@
 # Maintainer: qubeck <qubeck [AT] disroot [DOT] org>
 
 pkgname=libpdfium
-pkgver=159.0.8154.58
+pkgver=159.0.8154.107
 pkgrel=1
 pkgdesc='PDF rendering and manipulation library'
 arch=(x86_64)
@@ -34,7 +34,7 @@ provides=(${pkgname}.so)
 options=(!lto)
 
 # PDFium revision pinned by the current Chromium release
-_pdfium_commit=8ebce9f265a884d64320228ce83b383d7d5b6c06
+_pdfium_commit=0e1e2a6f7b72d979f6771d922c61c3c52323632a
 
 # Pinned by PDFium's DEPS at the revision above
 _build_commit=0c62137b8623a3fab2c6aa5d7c94f719b3aa31f6
@@ -57,7 +57,7 @@ source=(
   'pdfium-shared-library.patch'
   'pdfium-system-lcms2.patch'
 )
-sha256sums=('afc0f1b4835db77a353db667f39ad0b877d2118e3344a2ccf1b8353143ebfbe0'
+sha256sums=('3a8d9b6311191ff9932509c8bcc44589f4862eeb5a9d73cd0d4fd0f79b0d5f76'
             '08a75af20574af12f1ba05c6e74027a45a1b4890e5f503c6b017bb871091565b'
             '9713f8e3e6a617f887e91ba2c9cf5b94d9c52d6f4383985da5f662c652213af5'
             '88802a1cba3dc54a7cf2920e631b0fc4e8942cf8c795f638821ba573fa55003f'

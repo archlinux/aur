@@ -1,6 +1,6 @@
 pkgbase = libpdfium
 	pkgdesc = PDF rendering and manipulation library
-	pkgver = 159.0.8154.58
+	pkgver = 159.0.8154.107
 	pkgrel = 1
 	url = https://pdfium.googlesource.com/pdfium/
 	arch = x86_64
@@ -26,19 +26,19 @@ pkgbase = libpdfium
 	depends = zlib
 	provides = libpdfium.so
 	options = !lto
-	source = pdfium::git+https://pdfium.googlesource.com/pdfium.git#commit=8ebce9f265a884d64320228ce83b383d7d5b6c06
+	source = pdfium::git+https://pdfium.googlesource.com/pdfium.git#commit=0e1e2a6f7b72d979f6771d922c61c3c52323632a
 	source = build::git+https://chromium.googlesource.com/chromium/src/build.git#commit=0c62137b8623a3fab2c6aa5d7c94f719b3aa31f6
 	source = buildtools::git+https://chromium.googlesource.com/chromium/src/buildtools.git#commit=d0d4c192e3c718016b3a0c5d44ccec632bccfe96
 	source = abseil-cpp::git+https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp.git#commit=56722f9eb6f40fb1a140caffd36e8f1f61b57aaf
 	source = dragonbox::git+https://chromium.googlesource.com/external/github.com/jk-jeon/dragonbox.git#commit=beeeef91cf6fef89a4d4ba5e95d47ca64ccb3a44
-	source = generate_shim_headers.py::https://cdn.jsdelivr.net/gh/chromium/chromium@159.0.8154.58/tools/generate_shim_headers/generate_shim_headers.py
+	source = generate_shim_headers.py::https://cdn.jsdelivr.net/gh/chromium/chromium@159.0.8154.107/tools/generate_shim_headers/generate_shim_headers.py
 	source = compiler-rt-adjust-paths.patch
 	source = hermetic-python.patch
 	source = increase-fortify-level.patch
 	source = pdfium-installed-headers.patch
 	source = pdfium-shared-library.patch
 	source = pdfium-system-lcms2.patch
-	sha256sums = afc0f1b4835db77a353db667f39ad0b877d2118e3344a2ccf1b8353143ebfbe0
+	sha256sums = 3a8d9b6311191ff9932509c8bcc44589f4862eeb5a9d73cd0d4fd0f79b0d5f76
 	sha256sums = 08a75af20574af12f1ba05c6e74027a45a1b4890e5f503c6b017bb871091565b
 	sha256sums = 9713f8e3e6a617f887e91ba2c9cf5b94d9c52d6f4383985da5f662c652213af5
 	sha256sums = 88802a1cba3dc54a7cf2920e631b0fc4e8942cf8c795f638821ba573fa55003f
