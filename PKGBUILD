@@ -1,7 +1,7 @@
 # Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
 
 pkgname=gitmun
-pkgver=0.15.1
+pkgver=0.16.0
 pkgrel=1
 _commit=1abbc93
 pkgdesc="A cross-platform Git GUI built with Tauri"
@@ -10,7 +10,6 @@ url="https://github.com/cst8t/gitmun"
 license=(GPL-3.0-only)
 depends=(
   cairo
-  desktop-file-utils
   gdk-pixbuf2
   git
   glib2

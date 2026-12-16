@@ -1,6 +1,6 @@
 pkgbase = gitmun
 	pkgdesc = A cross-platform Git GUI built with Tauri
-	pkgver = 0.15.1
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://github.com/cst8t/gitmun
 	arch = x86_64
@@ -8,7 +8,6 @@ pkgbase = gitmun
 	makedepends = npm
 	makedepends = cargo-tauri
 	depends = cairo
-	depends = desktop-file-utils
 	depends = gdk-pixbuf2
 	depends = git
 	depends = glib2
