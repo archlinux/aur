@@ -1,6 +1,6 @@
 # Maintainer: ParsaGP <psrzp1386@gmail.com>
 pkgname=beatmapexporter-cli-bin
-pkgver=2.8.0
+pkgver=2.8.1
 pkgrel=1
 pkgdesc="osu!lazer Beatmap Exporter utility - CLI version"
 arch=("x86_64")
@@ -13,7 +13,7 @@ source=(
 )
 noextract=()
 sha256sums=(
-    "e9280eb2c7c55db24be97ca352b1c0cba10da61d5bcf877d8e7034985e8ab42d"
+    "05ff2bba5146b3b29b11f15cf2631deeef2429bb2e2eb896eb64799c02ca093a"
 )
 
 package() {
