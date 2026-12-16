@@ -2,7 +2,7 @@
 
 pkgname=tclint
 pkgver=0.9.0
-pkgrel=4
+pkgrel=5
 pkgdesc="Tcl linter, formatter and language server"
 arch=('any')
 url="https://github.com/nmoroze/tclint"
@@ -12,7 +12,7 @@ makedepends=('python-setuptools' 'python-wheel' 'python-build' 'python-installer
 source=("${pkgname}-${pkgver}::git+https://github.com/nmoroze/tclint.git#tag=v${pkgver}"
         "pygls-2.patch")
 sha256sums=('f888d1cbbc1f6e093583edc9e8ad8b3c75dc6e00b6ed873583bba7a021ed797d'
-            'a6719ad1589b3ab3923f4d071834574b2322d5ae66a51bbc6cb3e0a04cb4f681')
+            '0c68016acb53290bbd03df72945de3c7cf57c335e24dc141c6c21c0e599d6765')
 
 prepare() {
 	cd "${pkgname}-${pkgver}"

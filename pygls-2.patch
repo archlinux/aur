@@ -10,7 +10,7 @@ index 31e5bc7..3efd711 100644
 +    "pygls>=1.3.1,<3",
      "voluptuous==0.15.2",
  ]
- 
+
 diff --git a/src/tclint/cli/tclsp.py b/src/tclint/cli/tclsp.py
 index 3bac696..8bd3e68 100644
 --- a/src/tclint/cli/tclsp.py
@@ -21,7 +21,7 @@ index 3bac696..8bd3e68 100644
  from pathlib import Path
 -from typing import Optional
 +from typing import TYPE_CHECKING, Optional
- 
+
  from lsprotocol import types as lsp
 -from pygls.server import LanguageServer
 +
@@ -34,11 +34,11 @@ index 3bac696..8bd3e68 100644
 +        from pygls.server import LanguageServer
  from pygls.uris import to_fs_path
  from pygls.workspace import TextDocument
- 
+
 @@ -108,6 +115,34 @@ class TclspServer(LanguageServer):
- 
+
          self.plugin_manager = PluginManager()
- 
+
 +    def _show_message(
 +        self, message: str, kind: lsp.MessageType = lsp.MessageType.Info
 +    ) -> None:
@@ -71,7 +71,7 @@ index 3bac696..8bd3e68 100644
          """Returns root folders currently open in the workspace."""
          roots = []
 @@ -150,7 +185,9 @@ class TclspServer(LanguageServer):
- 
+
      def show_config_error(self, msg: str, path: Path):
          if path not in self.invalid_configs:
 -            self.show_message(f"Error loading config file: {msg}")
@@ -79,16 +79,16 @@ index 3bac696..8bd3e68 100644
 +                f"Error loading config file: {msg}", lsp.MessageType.Error
 +            )
          self.invalid_configs.add(path)
- 
+
      def load_config(self, path: Path, root: Path) -> Optional[Config]:
 @@ -365,7 +402,7 @@ def change_watched_files(ls: TclspServer, params: lsp.DidChangeWatchedFilesParam
      ls.invalid_configs = set()
- 
+
      if ls.client_supports_refresh:
 -        ls.lsp.send_request(lsp.WORKSPACE_DIAGNOSTIC_REFRESH, None)
 +        ls._refresh_diagnostics()
- 
- 
+
+
  @server.feature(lsp.TEXT_DOCUMENT_FORMATTING)
 @@ -429,8 +466,9 @@ def initialize(ls: TclspServer, params: lsp.InitializeParams) -> None:
      if globalSettings.get("configPath"):
@@ -105,7 +105,7 @@ index 3bac696..8bd3e68 100644
 @@ -482,7 +520,7 @@ def init(ls: TclspServer, params: lsp.InitializeParams):
                      lsp.FileSystemWatcher(glob_pattern=str(settings.config_file))
                  )
- 
+
 -        ls.register_capability(
 +        ls._register_capability(
              lsp.RegistrationParams(
@@ -121,6 +121,6 @@ index e8a3b6f..39d5960 100644
      )
 -    assert results.items == []
 +    assert list(results.items) == []
- 
- 
+
+
  @pytest.mark.asyncio
