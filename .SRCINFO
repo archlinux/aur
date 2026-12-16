@@ -1,0 +1,17 @@
+pkgbase = hermesview
+	pkgdesc = A local, read-only viewer for Hermes Agent conversations
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://pypi.org/project/hermesview/
+	arch = any
+	license = LicenseRef-Unknown
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = tk
+	source = https://files.pythonhosted.org/packages/source/h/hermesview/hermesview-0.1.0.tar.gz
+	sha256sums = 82b1e3def40d2f4eed3ccb756509688b18eec162bb8b8b7ef5fca4c843538158
+
+pkgname = hermesview
