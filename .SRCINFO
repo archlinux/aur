@@ -1,6 +1,6 @@
 pkgbase = rocketchat-desktop
 	pkgdesc = Rocket.Chat Native Cross-Platform Desktop Application via Electron
-	pkgver = 4.19.5
+	pkgver = 4.20.0
 	pkgrel = 1
 	url = https://github.com/RocketChat/Rocket.Chat.Electron
 	install = rocketchat-desktop.install
@@ -14,9 +14,9 @@ pkgbase = rocketchat-desktop
 	depends = electron43
 	depends = nodejs
 	depends = libvips
-	source = rocketchat-desktop-4.19.5.tar.gz::https://github.com/RocketChat/Rocket.Chat.Electron/archive/4.19.5/rocketchat-desktop-4.19.5.tar.gz
+	source = rocketchat-desktop-4.20.0.tar.gz::https://github.com/RocketChat/Rocket.Chat.Electron/archive/4.20.0/rocketchat-desktop-4.20.0.tar.gz
 	source = rocketchat-desktop.desktop
-	sha256sums = 37aab2084b87a373d620b148ef2e82f057f13ed384485e7b5bdabf759429457e
+	sha256sums = 504a88a1272d1313dc61e4e150f2a5cd89cbccface2b4bc6c70ec65549306689
 	sha256sums = 31fae4f98a61a774f84030fd43d2ef92c7633740dc5aa55967a21d0e29ea621a
 
 pkgname = rocketchat-desktop
