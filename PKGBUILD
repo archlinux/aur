@@ -1,9 +1,9 @@
 # Maintainer: Bebbssos
-# Template — placeholders (0.3.1 / @SHA256_*@) are filled in by
+# Template — placeholders (0.3.2 / @SHA256_*@) are filled in by
 # pkg/aur/render.sh at release time. Do not edit the rendered output by hand;
 # edit this file and let the release workflow re-render it.
 pkgname=ixr-bin
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="Unofficial Rust port of the Internxt CLI (faster, single static binary, streaming transfers)"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ optdepends=('fuse3: needed by `mount`/`serve fuse` — provides the fusermount3 
 # the (correct, updated) sha256 check.
 source_x86_64=("ixr-x86_64-unknown-linux-gnu-${pkgver}.tar.gz::https://github.com/Bebbssos/internxt-cli-rust/releases/download/v${pkgver}/ixr-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("ixr-aarch64-unknown-linux-gnu-${pkgver}.tar.gz::https://github.com/Bebbssos/internxt-cli-rust/releases/download/v${pkgver}/ixr-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('9fc41732a51357cbc52cc80c0feefa39c9cdeb4b555a1ae431db87977531f150')
-sha256sums_aarch64=('f7caded736792cec224b8a7834b3c56ca1715bd5fa017a560442bfbc5cc08c12')
+sha256sums_x86_64=('76cbb00602a017e862108e78af5690eba1b381c338e78879d742b258ed18945e')
+sha256sums_aarch64=('0a9627068af4ed7483a24e19ef154de80ead00f2601886b4ad4607a27070abf8')
 
 package() {
   install -Dm755 "${srcdir}/ixr" "${pkgdir}/usr/bin/ixr"
