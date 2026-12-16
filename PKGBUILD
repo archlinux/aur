@@ -4,7 +4,7 @@
 # and published to the AUR with packaging/aur/publish.sh (see RELEASING.md). Don't edit it on the AUR directly.
 pkgname=xtouch-daemon-gui-bin
 _pkgname=xtouch-daemon-gui
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="The GUI of xtouch-daemon: edit the configuration of the X-Touch Extender with a live view of the device, and the mixer xtouch-mixer"
 arch=('any')
@@ -17,7 +17,7 @@ depends=("xtouch-daemon-bin>=${pkgver}" 'python>=3.14' 'python<3.15' 'python-pyq
 provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 source=("${_pkgname}-${pkgver}-any.tar.gz::${url}/releases/download/${pkgver}/${_pkgname}-${pkgver}-any.tar.gz")
-sha256sums=('c899f6000c4dc4eca7e01a87faa2801497801767e24710681ffbbd82913bab1a')
+sha256sums=('f86716d5e055d2c3be5de77079abc781a24bb8df5bcf9f0dc9868d146c5896b7')
 
 package() {
 	cd "${srcdir}/${_pkgname}-${pkgver}-any"
