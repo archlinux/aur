@@ -5,7 +5,7 @@
 
 _extname=swoole
 pkgname=php-$_extname
-pkgver=6.1.2
+pkgver=6.3.1
 pkgrel=1
 pkgdesc='Coroutine-based concurrency library for PHP'
 arch=('x86_64')
@@ -15,7 +15,7 @@ depends=('php-pgsql')
 makedepends=('autoconf' 'gcc' 'make')
 
 source=("https://github.com/swoole/swoole-src/archive/refs/tags/v$pkgver.tar.gz" "$_extname.ini")
-sha256sums=('240d9ab8afbd18fc50f7f5f3b98127a9620f80179998e9337423e554e4d59a65'
+sha256sums=('2d510e728789fd98d55b38ee71506c9a58c0b17bd125854f04939d1275cfdf81'
             '970534465ebbbf9be58ec8dba5399f7b9473c432cb5b42098125b4bcf1fdef85')
 
 build() {
