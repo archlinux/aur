@@ -19,7 +19,7 @@ pkgname=dsh-desktop-linux-bin
 # 版本串与上游 Arch 包逐字一致(上游的 pkgver 拼法不带点:0.3.0alpha1)。本包此前跟随 deb
 # 文件名写成 0.3.0alpha.1,而 vercmp 认定 0.3.0alpha1 < 0.3.0alpha.1,所以换版本串时必须用
 # epoch,否则 pacman 看到的是降级。epoch 只需这一次,之后跟着上游的版本串走即可。
-pkgver=0.3.0rc2
+pkgver=0.3.0rc3
 pkgrel=1
 epoch=1
 pkgdesc='Official DeepSeek Harness desktop packaging ported to Linux (prebuilt)'
@@ -53,7 +53,7 @@ source=("dsh-desktop-linux-$pkgver-$_assetrel-$_assetarch.pkg.tar.zst::https://g
 # makepkg 按 file(1) 的输出选解包方式,.pkg.tar.zst 会被它当普通 tar 解开 —— 1.2 GiB、3.5 万个
 # 文件,还混进上游自己的 .PKGINFO/.MTREE。本包自己解到暂存目录,所以禁止它解。
 noextract=("dsh-desktop-linux-$pkgver-$_assetrel-$_assetarch.pkg.tar.zst")
-sha256sums=('c296655bc23079991801183ecc9df02f84b3cea83557415a5b6ff8c680c48b1d')
+sha256sums=('af156faf22715cc59eef5a753a6480b65b8551df7cdaf81d722f8915de3d20c5')
 
 package() {
   cd "$srcdir"

@@ -1,6 +1,6 @@
 pkgbase = dsh-desktop-linux-bin
 	pkgdesc = Official DeepSeek Harness desktop packaging ported to Linux (prebuilt)
-	pkgver = 0.3.0rc2
+	pkgver = 0.3.0rc3
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/ffyfox/dsh-desktop-linux
@@ -25,11 +25,11 @@ pkgbase = dsh-desktop-linux-bin
 	optdepends = kdialog: native directory dialogs on Plasma
 	conflicts = deepseek-harness-desktop
 	conflicts = dsh-desktop-linux
-	noextract = dsh-desktop-linux-0.3.0rc2-1-x86_64.pkg.tar.zst
+	noextract = dsh-desktop-linux-0.3.0rc3-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
 	options = !emptydirs
-	source = dsh-desktop-linux-0.3.0rc2-1-x86_64.pkg.tar.zst::https://github.com/ffyfox/dsh-desktop-linux/releases/download/v0.3.0rc2/dsh-desktop-linux-0.3.0rc2-1-x86_64.pkg.tar.zst
-	sha256sums = c296655bc23079991801183ecc9df02f84b3cea83557415a5b6ff8c680c48b1d
+	source = dsh-desktop-linux-0.3.0rc3-1-x86_64.pkg.tar.zst::https://github.com/ffyfox/dsh-desktop-linux/releases/download/v0.3.0rc3/dsh-desktop-linux-0.3.0rc3-1-x86_64.pkg.tar.zst
+	sha256sums = af156faf22715cc59eef5a753a6480b65b8551df7cdaf81d722f8915de3d20c5
 
 pkgname = dsh-desktop-linux-bin
