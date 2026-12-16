@@ -2,7 +2,7 @@
 # Maintainer: Rafael Silva <perigoso@riseup.net>
 
 pkgname=kicad-nightly
-pkgver=11.0.0_rc1_21_gf9aae6b601
+pkgver=11.0.0_rc1_189_g9f0a0d03df
 pkgrel=1
 pkgdesc='Electronic schematic and printed circuit board (PCB) design tools'
 arch=('x86_64')
@@ -16,7 +16,7 @@ optdepends=(
 )
 options=('!strip')
 source=(
-	"$pkgname::git+https://gitlab.com/kicad/code/kicad.git"#commit=f9aae6b601
+	"$pkgname::git+https://gitlab.com/kicad/code/kicad.git"#commit=9f0a0d03df
 	'kicad-nightly-wrapper.sh'
 	'fix-version-string.patch'
 )

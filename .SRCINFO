@@ -1,6 +1,6 @@
 pkgbase = kicad-nightly
 	pkgdesc = Electronic schematic and printed circuit board (PCB) design tools
-	pkgver = 11.0.0_rc1_21_gf9aae6b601
+	pkgver = 11.0.0_rc1_189_g9f0a0d03df
 	pkgrel = 1
 	url = https://kicad.org/
 	arch = x86_64
@@ -31,7 +31,7 @@ pkgbase = kicad-nightly
 	optdepends = kicad-library-nightly: for footprints and symbols
 	optdepends = kicad-library-3d-nightly: for 3d models of components
 	options = !strip
-	source = kicad-nightly::git+https://gitlab.com/kicad/code/kicad.git#commit=f9aae6b601
+	source = kicad-nightly::git+https://gitlab.com/kicad/code/kicad.git#commit=9f0a0d03df
 	source = kicad-nightly-wrapper.sh
 	source = fix-version-string.patch
 	sha256sums = SKIP
