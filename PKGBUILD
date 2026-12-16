@@ -9,12 +9,11 @@ source=(
   "git+https://gitlab.com/sequoia-pgp/sequoia-keystore.git?signed#tag=keystore/v$pkgver"
 )
 validpgpkeys=(
-  CBCD8F030588653EEDD7E2659B7DD433F254904A  # Justus Winter <justus@sequoia-pgp.org>
   8F17777118A33DDA9BA48E62AACB3243630052D9  # Neal H. Walfield <neal@sequoia-pgp.org>
 )
 sha256sums=('710f220d91512530d89326a40ef44684066eddecf0dba80ecd1a24ba08c65fff')
 arch=('x86_64')
-depends=('glibc' 'libgcc' 'sqlite' 'openssl' 'libcrypto.so')
+depends=('glibc' 'libgcc' 'openssl' 'libcrypto.so')
 makedepends=('cargo' 'capnproto' 'pkgconf' 'clang')
 
 prepare() {

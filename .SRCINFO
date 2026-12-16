@@ -11,11 +11,9 @@ pkgbase = sequoia-keystore
 	makedepends = clang
 	depends = glibc
 	depends = libgcc
-	depends = sqlite
 	depends = openssl
 	depends = libcrypto.so
 	source = git+https://gitlab.com/sequoia-pgp/sequoia-keystore.git?signed#tag=keystore/v0.7.3
-	validpgpkeys = CBCD8F030588653EEDD7E2659B7DD433F254904A
 	validpgpkeys = 8F17777118A33DDA9BA48E62AACB3243630052D9
 	sha256sums = 710f220d91512530d89326a40ef44684066eddecf0dba80ecd1a24ba08c65fff
 
