@@ -2,8 +2,7 @@
 
 pkgname=dux-edit-git
 _pkgname=dux-edit
-_binname=dux-edit
-_alias=dedit
+_binname=dedit
 _appid=dev.duxlabs.edit
 pkgver=0.2.4.r3.ge8d4694
 pkgrel=1
@@ -16,8 +15,8 @@ optdepends=('hunspell: spellcheck'
             'hunspell-en_us: English spellcheck dictionary'
             'polkit: save root-owned files')
 makedepends=('git' 'go>=2:1.27')
-provides=("$_pkgname=$pkgver" "$_alias")
-conflicts=("$_pkgname" "$_alias" 'dux-edit-bin')
+provides=("$_pkgname=$pkgver" "$_binname")
+conflicts=("$_pkgname" "$_binname" 'dux-edit-bin')
 source=("$pkgname::git+$url.git")
 sha256sums=('SKIP')
 
@@ -72,7 +71,6 @@ package() {
 	cd "$srcdir/$pkgname"
 
 	install -Dm755 "core/bin/$_binname" "$pkgdir/usr/bin/$_binname"
-	ln -s "$_binname" "$pkgdir/usr/bin/$_alias"
 
 	install -Dm644 "core/bin/completions/$_binname"      "$pkgdir/usr/share/bash-completion/completions/$_binname"
 	install -Dm644 "core/bin/completions/_$_binname"     "$pkgdir/usr/share/zsh/site-functions/_$_binname"
