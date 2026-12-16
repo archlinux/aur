@@ -3,7 +3,7 @@
 
 pkgname=gvfs-googledrive
 pkgver=1.62.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Virtual filesystem implementation for GIO (with Google Drive backend) - all backends"
 url="https://gitlab.gnome.org/fluhus/gvfs"
 arch=(x86_64 aarch64)
@@ -77,7 +77,7 @@ replaces=(
 groups=(gnome)
 install=gvfs-nfs.install
 source=(
-  "git+https://gitlab.gnome.org/fluhus/gvfs.git#commit=b71b1c52c2a5523c21545713f8a123429754d9c1"
+  "git+https://gitlab.gnome.org/fluhus/gvfs.git#commit=4585c3eb19b8aae301e72a451a0e43b3f8692b99"
   gvfsd.hook
 )
 b2sums=('SKIP'
