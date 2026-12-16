@@ -2,7 +2,7 @@
 _pkgname=ls-lint
 pkgname="${_pkgname}-git"
 # renovate: pkgName=https://github.com/loeffel-io/ls-lint depName=ls-lint-git
-pkgver=2.3.1.r9.49b4e7b
+pkgver=2.3.2.r8.5b5976f
 pkgrel=1
 pkgdesc='directory and filename linter'
 arch=('x86_64')
@@ -41,6 +41,7 @@ build () {
   export GO111MODULE=on
 
   go build \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=main.} -compressdwarf=false -linkmode external" \
     -o bin/ \
     "./cmd/${_pkgname//-/_}"
