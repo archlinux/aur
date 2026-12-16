@@ -1,6 +1,5 @@
-hpsahba-dkms
-pkg
-src
-*.c
-*.h
-*.tar*
+*
+
+!.gitignore
+!.SRCINFO
+!PKGBUILD
