@@ -7,7 +7,7 @@ if [[ $CARCH == aarch64 ]]; then
 fi
 
 pkgname="$_pkgname-bin"
-pkgver=1.150.0.1
+pkgver=1.151.0.1
 pkgrel=1
 pkgdesc="Visual Studio Code rebuilt as a native Rust app on GPUI (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -34,8 +34,8 @@ provides=("$_pkgname")
 options=('!strip' '!debug')
 source_x86_64=("$pkgname-$pkgver-linux-x64.tar.gz::https://github.com/rokartur/rscode/releases/download/v$pkgver/RSCode-$pkgver-linux-x64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-linux-arm64.tar.gz::https://github.com/rokartur/rscode/releases/download/v$pkgver/RSCode-$pkgver-linux-arm64.tar.gz")
-sha256sums_x86_64=('22b06ee8439a5302f0fd0e7e865535c5b340b463c90899e2a5ec73a74c372efc')
-sha256sums_aarch64=('8c84281e172039b096a58eb87115289d62a23ffa6025e31fa01688513aa78c36')
+sha256sums_x86_64=('51816fb5f8cc8b15423c462642da5917b57267953b07cfcfbcfeb9b4adaf6af1')
+sha256sums_aarch64=('ba27d5630b2bbb69198140cd3a10ad35d323264749dbe450a713e8fd6a4c1a2e')
 
 package() {
   local _srcdir="$srcdir/RSCode-linux-$_arch"
