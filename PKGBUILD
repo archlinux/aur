@@ -1,6 +1,6 @@
 # Maintainer: Josef Zoller <josef@walterzollerpiano.com>
 pkgname=zed-preview-bin
-pkgver=1.33.0
+pkgver=1.34.0
 pkgrel=1
 pkgdesc="A high-performance, multiplayer code editor from the creators of Atom and Tree-sitter"
 arch=('x86_64' 'aarch64')
@@ -39,8 +39,8 @@ provides=("${pkgname%-preview-bin}=$pkgver")
 conflicts=("${pkgname%-preview-bin}")
 source_x86_64=("$pkgname-$pkgver.tar.gz::$url/api/releases/preview/$pkgver/zed-linux-x86_64.tar.gz")
 source_aarch64=("$pkgname-$pkgver.tar.gz::$url/api/releases/preview/$pkgver/zed-linux-aarch64.tar.gz")
-sha256sums_x86_64=('b96664d98b22e28920d86d00617a9898351c53a6e2a73c97c33d3fdc24f6c087')
-sha256sums_aarch64=('d7499b88b0cac53e6df444b0a2c37d1bc5843f31393a0dbc25f0452b8e6d37ab')
+sha256sums_x86_64=('06471b36e99f35e4bd8d84f73b05b08f1ecaa0b2a5a49b15dd4456d0f75c8cec')
+sha256sums_aarch64=('4d22aa53e27db22abb1a486c017b4166d63d453206a1c1ba72b9305fc511a34b')
 
 package() {
     cd zed-preview.app
