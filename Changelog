@@ -1,14 +1,23 @@
 -------------------------------------------------------
  Changelog    : ssl-mgr
- Tags         : 8.5.0 ➙ 9.1.0
-              : 2026-12-09 ➙ 2026-12-16
+ Tags         : 8.6.0 ➙ 9.2.0
+              : 2026-12-10 ➙ 2026-12-16
               : 6 tags. See Docs for full changelog
 -------------------------------------------------------
 
- 2026-12-16   : 9.1.0
+ 2026-12-16   : 9.2.0
+              - **9.2.0**
+                * Fix: status now shows the first SAN when there is no subject CN
+                * Fix: Limit certbot logs kept in *<logdir>/letsencrypt*
+                       New global config *certbot_log_keep* (default 20) passed as
+                       certbot option ``--max-log-backups``.
+                       Logs above the limit, including left overs from certbot default of 1000,
+                       are removed after each certbot run.
+
+ 2026-12-16   : 9.1.0, origin/master
               - **9.1.0**  Fix: Sans not displayed for newer certs without X509 Subject
 
- 2026-12-16   : 9.0.3, origin/master
+ 2026-12-16   : 9.0.3
               - 9.0.3** Improve --status output formatt of list of SANs
 
  2026-12-16   : 9.0.2
@@ -64,21 +73,3 @@
                   Long lines were wrapped at 80 columns.
  2026-12-09   ⋯
               - rst format fix for Changes-recent.rst
-
- 2026-12-09   : 8.5.0
-              - * Better output
-                  - New --style <value> option : unicode, ascii.color, ascii and html
-                  By default uses unicode when stdout is a tty, otherwise ascii.
-            
-                  If using cron that sends email (cronie or fcrontab) you can now have that
-                  use html. For example, this crontab file using:
-            
-                    CONTENT_TYPE="text/html; charset=utf-8
-                    30 14 * * * root /usr/bin/sslm-mgr --style html -renew
-                    30 17 * * * root /usr/bin/sslm-mgr --style html -roll
-            
-                  will have the cron email use html and have a similar appearance to
-                  manual runs in a terminal.
-            
-                  - New dependency python-rich
-                  - Note that while this touches a lot of files most are trivial changes to output loggin/messaging
