@@ -2,7 +2,7 @@
 pkgname=pg_flame
 # renovate: datasource=github-releases depName=mgartner/pg_flame versioning=loose
 pkgver=1.2
-pkgrel=3
+pkgrel=4
 pkgdesc="A flamegraph generator for Postgres EXPLAIN ANALYZE output."
 arch=('i686' 'pentium4' 'x86_64' 'arm' 'armv7h' 'armv6h' 'aarch64')
 url="https://github.com/mgartner/pg_flame"
@@ -29,6 +29,7 @@ build() {
 
   cd "${pkgname}-${pkgver}"
   go build \
+    -buildvcs=false \
     -ldflags="-s -w ${_x[*]/#/-X=main.}" \
     -o bin/ \
     ./...
