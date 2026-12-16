@@ -17,6 +17,7 @@ build() {
   cd "${pkgname}-autoconf-${pkgver}"
   mkdir -p build
   cd build
+  export CFLAGS+=" -ffile-prefix-map=${srcdir}=/"
   ../configure --prefix=/usr --enable-readline --disable-rpath
   make doltlite doltlite-remotesrv doltlite-lib
 }
