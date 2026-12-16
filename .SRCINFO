@@ -1,12 +1,12 @@
 pkgbase = johan-1595-font
 	pkgdesc = A blackletter display family with variable width and weight, historical character, and a ornamental companions
-	pkgver = 1.0.3
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://mrfrisby.com/johan-1595
 	arch = any
 	license = custom
-	source = https://mrfrisby.com/johan-1595/Johan1595-1.0.3.zip
-	sha256sums = 567a66d7cb0acd62fcdbd81e9f3c2ae2ba5e0a04fb7695bd17b42f1c2f10aa94
+	source = https://mrfrisby.com/johan-1595/Johan1595-1.1.0.zip
+	sha256sums = a3d8b88e0203df1fee6ba9f94db14360661cd7f779e8ae87691b37fb4c00748c
 
 pkgname = ttf-johan-1595
 	provides = johan-1595-font
