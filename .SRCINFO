@@ -1,6 +1,6 @@
 pkgbase = akca-bin
 	pkgdesc = Web security scanner
-	pkgver = 0.3.5
+	pkgver = 0.3.6
 	pkgrel = 1
 	url = https://github.com/akha-security/akca
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = akca-bin
 	provides = akca
 	conflicts = akca
 	options = !debug
-	source = akca-bin-0.3.5-LICENSE::https://raw.githubusercontent.com/akha-security/akca/v0.3.5/LICENSE
+	source = akca-bin-0.3.6-LICENSE::https://raw.githubusercontent.com/akha-security/akca/v0.3.6/LICENSE
 	sha256sums = f4d9b0aad8ff9e650f5890fa3eeb7c1311479cab901f8a9b416a2d9acaf54266
-	source_x86_64 = akca-bin-0.3.5-x86_64::https://github.com/akha-security/akca/releases/download/v0.3.5/akca-linux-amd64
-	sha256sums_x86_64 = e8f92c6ff11785c78bb57b33bb404e006851975fd9eb88e6cdc3c92c82b6984b
-	source_aarch64 = akca-bin-0.3.5-aarch64::https://github.com/akha-security/akca/releases/download/v0.3.5/akca-linux-arm64
-	sha256sums_aarch64 = a4c01d656c5df2eae175c42f90cfdd9ef49933dcd8158f55fd1a769baed51abc
+	source_x86_64 = akca-bin-0.3.6-x86_64::https://github.com/akha-security/akca/releases/download/v0.3.6/akca-linux-amd64
+	sha256sums_x86_64 = 323629c50fda4957686219067e2acfd6985cb02b952ade49dca6808e1b9ca8cb
+	source_aarch64 = akca-bin-0.3.6-aarch64::https://github.com/akha-security/akca/releases/download/v0.3.6/akca-linux-arm64
+	sha256sums_aarch64 = a93897d252c2dad4ffde9b197bfe67fe25c1af19cd03304a6abedefdc988ec75
 
 pkgname = akca-bin
