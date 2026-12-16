@@ -2,7 +2,7 @@
 
 pkgname=pattn
 _name=PattN
-pkgver=8.0.3.P48
+pkgver=8.0.5.P49
 pkgrel=1
 pkgdesc="A GUI client for Windows, Linux and macOS, support Xray and sing-box and others"
 arch=('x86_64')
@@ -19,7 +19,7 @@ source=("git+${url}#tag=${pkgver//.P/-P}"
         "sing-box-rules-geoip::git+https://github.com/2dust/sing-box-rules.git#branch=rule-set-geoip"
         "sing-box-rules-geosite::git+https://github.com/2dust/sing-box-rules.git#branch=rule-set-geosite"
         "${pkgname}.sh")
-sha256sums=('7305d59502c7ef2b2f02268284d22bbdd812dcb48d23fc8ef2c51deffca4acf0'
+sha256sums=('51573502ef1cf9421556968186e01797765d226832ff7cffe5eb7741b8029af4'
             'SKIP'
             'SKIP'
             'SKIP'
