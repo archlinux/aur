@@ -1,6 +1,6 @@
 pkgbase = gravityfile
 	pkgdesc = File system explorer and analyzer with an interactive TUI
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/Epistates/gravityfile
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = gravityfile
 	provides = grav
 	options = !strip
 	options = !lto
-	source = gravityfile-0.5.0.tgz::https://github.com/Epistates/gravityfile/archive/v0.5.0.tar.gz
-	sha256sums = f07892a0fb0a58ffb19d51f2abc590bc7187deae73997fe98ee073b910276f40
+	source = gravityfile-0.5.1.tgz::https://github.com/Epistates/gravityfile/archive/v0.5.1.tar.gz
+	sha256sums = 21c736854e9f4b51dd4003be2b1c53d9cf2f6d72a9f0f4d945ae3cbee5d39ccc
 
 pkgname = gravityfile

@@ -7,7 +7,7 @@ _execname=grav
 pkgname=${_appname}
 pkgdesc="File system explorer and analyzer with an interactive TUI"
 
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,7 +28,7 @@ depends=('glibc' 'libgcc' 'xz')
 options=('!strip' '!lto')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('f07892a0fb0a58ffb19d51f2abc590bc7187deae73997fe98ee073b910276f40')
+sha256sums=('21c736854e9f4b51dd4003be2b1c53d9cf2f6d72a9f0f4d945ae3cbee5d39ccc')
 
 
 prepare() {
