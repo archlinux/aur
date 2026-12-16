@@ -1,11 +1,11 @@
 pkgbase = helm-schema
 	pkgdesc = A tool for automatically generating jsonschema files for helm charts
-	pkgver = 0.24.0
+	pkgver = 0.25.0
 	pkgrel = 1
 	url = https://github.com/dadav/helm-schema
 	arch = x86_64
 	license = MIT
-	source = https://github.com/dadav/helm-schema/releases/download/0.24.0/helm-schema_0.24.0_Linux_x86_64.tar.gz
-	sha256sums = 0a075160075216d820385aa3dfb738052fee6cea56802de1551d1bda60c26f36
+	source = https://github.com/dadav/helm-schema/releases/download/0.25.0/helm-schema_0.25.0_Linux_x86_64.tar.gz
+	sha256sums = f7a60e52d049e3c5be59e294fe47f993870f691da98e7a0a5bd4f090a59724ab
 
 pkgname = helm-schema
