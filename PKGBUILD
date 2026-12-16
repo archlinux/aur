@@ -5,7 +5,7 @@
 # release. To change this PKGBUILD, change the upstream repo's release job.
 pkgname=hrdr-bin
 _pkgname=hrdr
-pkgver=0.27.0
+pkgver=0.28.0
 pkgrel=1
 pkgdesc="herder — fast, agentic coding harness for OpenAI-compatible models (binary release)"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ conflicts=("$_pkgname")
 
 source_x86_64=("hrdr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hrdr/releases/download/v${pkgver}/hrdr-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("hrdr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hrdr/releases/download/v${pkgver}/hrdr-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('6ec3760316a842c10e5568b6c66f5f01ead7c18ce4d2421db26e2847b637af57')
-sha256sums_aarch64=('abf34320d37e10fb3892c40f57339c8b2481085fcd3dc064c91096d33623b60d')
+sha256sums_x86_64=('bd56e47abf6becaacb769502b7a3db82f06e1308129c1460bea41eedd6d1c647')
+sha256sums_aarch64=('00e380c77b562d37dbf5873eb4787b163dd55fc2e9ef06437936492ab66aabca')
 
 package() {
     install -Dm755 "$srcdir/hrdr" "$pkgdir/usr/bin/hrdr"
