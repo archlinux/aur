@@ -1,7 +1,7 @@
 # Maintainer: Jean-Louis Queguiner <jlqueguiner@gladia.io>
 pkgname=python-words2num2
 _pkgname=words2num2
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Inverse of num2words2: convert spoken-form numbers back to numeric values across 100+ languages."
 # A compiled Rust extension (maturin/PyO3), not a pure-Python package.
@@ -19,7 +19,7 @@ checkdepends=('python-pytest')
 source=("https://files.pythonhosted.org/packages/source/w/${_pkgname}/${_pkgname}-${pkgver}.tar.gz")
 # pkgver and sha256sums are rewritten by .github/workflows/aur-publish.yml
 # from the PyPI sdist of each release.
-sha256sums=('858b994e077d04c5c18dc7e93ecb5f80f2ae02f09bfb52c8f78bca460beaeb53')
+sha256sums=('6105e856686f07175c125d151addb3f7f2f4beeb1e39c89607ccc98e665725c6')
 
 prepare() {
   cd "${_pkgname}-${pkgver}"
