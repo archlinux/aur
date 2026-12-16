@@ -1,34 +1,36 @@
-# shellcheck disable=all
+# Maintainer: levinion <levinnion@gmail.com>
 
 pkgname=ura-git
-_pkgname=ura
-pkgver=r338.083d904
+pkgver=0.4.0.r0.g0000000
 pkgrel=1
-pkgdesc="A highly customizable Wayland compositor driven by Lua"
+pkgdesc="Minimalist Wayland compositor built on wlroots, Hierro Vulkan renderer, and QuickJS-NG"
+arch=('x86_64' 'aarch64')
 url="https://github.com/levinion/ura"
-arch=("any")
-license=("GPLv3")
-depends=("luajit" "wlroots0.20" "spdlog" "libnotify")
-makedepends=("cmake" "pkgconf" "make" "glaze" "cxxopts" "cargo" "wget")
-optdepends=("xwayland-satellite" "foot")
-provides=("ura")
-conflicts=("ura")
-source=(
-  "$_pkgname::git+https://github.com/levinion/$_pkgname.git"
-)
+license=('GPL-3.0-or-later')
+provides=('ura')
+conflicts=('ura')
+depends=('wlroots0.20' 'wayland' 'libxkbcommon' 'libinput' 'mesa' 'libdrm' 'pixman' 'vulkan-icd-loader' 'spdlog')
+makedepends=('cmake' 'ninja' 'git' 'pkgconf' 'wayland-protocols' 'vulkan-headers' 'glaze' 'glm')
+optdepends=('foot: default terminal in init.js' 'git: install and upgrade plugins via ura plugin' 'typescript: compile TypeScript plugins via ura plugin install')
+source=("$pkgname::git+$url.git")
 sha256sums=('SKIP')
 
 pkgver() {
-  cd "$srcdir/$_pkgname"
-  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+  cd "$srcdir/$pkgname"
+  ( set -o pipefail; git describe --long --tags --abbrev=7 2>/dev/null \
+      | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g' ) \
+    || printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 build() {
-  cd "$srcdir/$_pkgname"
-  make build
+  cmake -B build -S "$srcdir/$pkgname" -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_SYSCONFDIR=/etc \
+    -DURA_BUILD_TESTS=OFF
+  cmake --build build
 }
 
 package() {
-  cd "$srcdir/$_pkgname"
-  make install DESTDIR="$pkgdir"
+  DESTDIR="$pkgdir" cmake --install build
 }
