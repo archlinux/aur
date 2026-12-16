@@ -1,5 +1,5 @@
 pkgname=rat-commander
-pkgver=1.10.1
+pkgver=1.10.2
 pkgrel=1
 pkgdesc="A self-contained 2-panel terminal file manager with modern amenities like truecolor support and many built-in system tools for viewing images, managing disks, networks and synchronizing and editing files."
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -16,7 +16,7 @@ provides=('rc' 'rcedit')
 # the final Rust link, causing "undefined symbol" errors (aws_lc_*, ZSTD_*).
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2f836f8fdea84d3268eb5db0b6e99363d12ae4fbd091486900392fd8221f99f9')
+sha256sums=('3bb0435355011e2314d71accd7a9f2d612976b45afc6bdb2a318b366ab57a066')
 
 prepare() {
 	cd "$pkgname-$pkgver"
