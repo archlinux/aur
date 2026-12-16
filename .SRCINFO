@@ -1,12 +1,13 @@
 pkgbase = autokuma-cli-git
 	pkgdesc = kuma-cli tool from the AutoKuma project
-	pkgver = v2.1.0.rc.2.r0.g1cba1f0
+	pkgver = 2.1.0.rc.2.r0.g1cba1f0
 	pkgrel = 1
 	url = https://github.com/BigBoot/AutoKuma
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = cargo
+	makedepends = git
 	depends = glibc
 	depends = openssl
 	depends = libgcc
