@@ -1,6 +1,6 @@
 pkgbase = nordvpn-gui-bin
 	pkgdesc = GUI for NordVPN
-	pkgver = 6.2.0
+	pkgver = 6.2.1
 	pkgrel = 1
 	url = https://nordvpn.com
 	install = daemon_restart.install
@@ -11,9 +11,9 @@ pkgbase = nordvpn-gui-bin
 	depends = hicolor-icon-theme
 	conflicts = nordvpn-gui
 	options = !debug
-	source = https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn-gui/nordvpn-gui_6.2.0_amd64.deb
+	source = https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn-gui/nordvpn-gui_6.2.1_amd64.deb
 	source = daemon_restart.install
-	sha256sums = 4170c4fdef9154536953ed5a081a5c25740ea2aac9e29b99f19127ebab9c937b
+	sha256sums = c8d650614f7e2813ec08f15e1c8f241094f9e38b19e1fb3e488a61a56beac7c6
 	sha256sums = b3bc3b4519769cc9c78258b16eb44765ddd8168951997d8bafdc7b8fcb73d868
 
 pkgname = nordvpn-gui-bin
