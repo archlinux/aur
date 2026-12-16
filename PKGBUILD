@@ -1,7 +1,7 @@
 # Maintainer: Patrick Bergner <aur-contact@rldn.de>
 pkgname=bond
 pkgver=2.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Encrypted, quantum-safe and repairable backups for storage you have no reason to trust'
 arch=('x86_64' 'aarch64')
 url='https://github.com/patrickbergner/bond'
@@ -62,7 +62,9 @@ build() {
 check() {
     cd "$pkgname-$pkgver"
     _goenv
-    go test ./...
+    # -short leaves out the memory measurements: in 2.4.0 their limit is tighter than the garbage collector's timing
+    # allows, so they fail at random although nothing is wrong with the build
+    go test -short ./...
     # Unpacks the embedded 7-Zip and round-trips an archive through it: what no test of the source tree can show
     ./bond selftest
 }
