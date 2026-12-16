@@ -1,6 +1,6 @@
 pkgbase = agent-sandbox
 	pkgdesc = Launch AI coding agents inside a rootless Podman sandbox
-	pkgver = 0.28.0
+	pkgver = 0.28.1
 	pkgrel = 1
 	url = https://github.com/thomaspeklak/agent-sandbox
 	install = agent-sandbox.install
@@ -10,7 +10,7 @@ pkgbase = agent-sandbox
 	depends = git
 	depends = openssh
 	depends = podman
-	source = agent-sandbox-0.28.0.tar.gz::https://github.com/thomaspeklak/agent-sandbox/archive/refs/tags/v0.28.0.tar.gz
-	sha256sums = 1e5f65eafbcf102f8ac83271de89b1448bc787c3adc3496ede4ae5ee07d2d32d
+	source = agent-sandbox-0.28.1.tar.gz::https://github.com/thomaspeklak/agent-sandbox/archive/refs/tags/v0.28.1.tar.gz
+	sha256sums = 7dde764bd31ea50c5e5a32332cc75b2ff46284c4cbd81f0a3be4b6e020a89fa4
 
 pkgname = agent-sandbox
