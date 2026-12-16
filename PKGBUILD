@@ -1,6 +1,6 @@
 # Maintainer: silverhikari <kerrickethan@gmail.com>
 pkgname=clk-sdl
-pkgver=2026_12_10
+pkgver=2026_10_14
 pkgrel=1
 epoch=
 pkgdesc="a latency hating emulator for 8 and 16 bit platforms(sdl version)"
@@ -14,7 +14,7 @@ conflicts=('clk-qt' 'clk-qt-git' 'clk-sdl-git')
 source=("https://github.com/TomHarte/CLK/archive/refs/tags/${pkgver//_/-}.tar.gz")
 noextract=()
 install="clk.install"
-sha256sums=('b7985a969ee53304ce64cbd2e704bb6e3317b0538d119928458bb84331be8f4e')
+sha256sums=('08220fcfbca91f2a1c7bf4d9a1e2f69c412f020d5add958a7dbeb9c5d5427369')
 
 build() {
 	local cmake_options=(
