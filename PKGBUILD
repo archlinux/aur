@@ -3,7 +3,7 @@
 # Strata Manager AUR Package
 
 pkgname=strata-manager
-pkgver=0.2.67
+pkgver=0.2.68
 pkgrel=1
 pkgdesc="Desktop manager for the official Strata runtime (Tauri v2 app)"
 arch=('x86_64')
@@ -14,7 +14,10 @@ license=('MIT')
 # makepkg injects -flto=auto into CFLAGS/CXXFLAGS/LDFLAGS. The ring crate
 # bundles C/asm code that then becomes GCC LTO bytecode, which fails to link
 # with undefined ring_core_* symbols. Keeping !lto is what fixes the build.
-options=(!lto)
+# !debug: release Rust builds are stripped (no debug symbols); the auto debug
+# subpackage would be empty and, worse, conflicts across -bin/-git/source
+# variants (same /usr/lib/debug/usr/bin/* paths, different package names).
+options=(!lto !debug)
 
 depends=(
   'webkit2gtk-4.1'
@@ -25,12 +28,17 @@ depends=(
   'openssl'
   'dbus'
   'xdg-utils'
-  'gnome-keyring'
   'libsecret'
   'p11-kit'
   'libcap-ng'
   'python-dbus'
   'sqlite'
+)
+
+optdepends=(
+  'gnome-keyring: Secret Service backend for credential storage (GNOME)'
+  'kwallet: Secret Service backend for credential storage (KDE Plasma)'
+  'keepassxc: Secret Service backend for credential storage (alternative)'
 )
 
 makedepends=('git' 'rust' 'pnpm' 'nodejs' 'patchelf' 'curl' 'gettext')

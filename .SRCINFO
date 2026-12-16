@@ -1,6 +1,6 @@
 pkgbase = strata-manager
 	pkgdesc = Desktop manager for the official Strata runtime (Tauri v2 app)
-	pkgver = 0.2.67
+	pkgver = 0.2.68
 	pkgrel = 1
 	url = https://github.com/hongfaqiu/strata-manager
 	arch = x86_64
@@ -20,14 +20,17 @@ pkgbase = strata-manager
 	depends = openssl
 	depends = dbus
 	depends = xdg-utils
-	depends = gnome-keyring
 	depends = libsecret
 	depends = p11-kit
 	depends = libcap-ng
 	depends = python-dbus
 	depends = sqlite
+	optdepends = gnome-keyring: Secret Service backend for credential storage (GNOME)
+	optdepends = kwallet: Secret Service backend for credential storage (KDE Plasma)
+	optdepends = keepassxc: Secret Service backend for credential storage (alternative)
 	options = !lto
-	source = git+https://github.com/hongfaqiu/strata-manager.git#tag=v0.2.67
+	options = !debug
+	source = git+https://github.com/hongfaqiu/strata-manager.git#tag=v0.2.68
 	sha256sums = SKIP
 
 pkgname = strata-manager
