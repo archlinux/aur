@@ -1,6 +1,6 @@
 pkgbase = pipewalker
 	pkgdesc = Pieces of a computer network are to be turned, to make all computers connected to the same network
-	pkgver = 1.1
+	pkgver = 1.2
 	pkgrel = 1
 	url = https://github.com/artemsen/pipewalker
 	install = pipewalker.install
@@ -9,10 +9,8 @@ pkgbase = pipewalker
 	license = GPL
 	makedepends = meson
 	makedepends = ninja
-	depends = mesa
-	depends = sdl2
-	depends = sdl2_image
-	source = https://github.com/artemsen/pipewalker/archive/refs/tags/v1.1.tar.gz
-	sha256sums = 59c4746a1b3c703fb498792e9b54d3295b73b24bbbcc39565d41b14e1daf6b18
+	depends = sdl3
+	source = https://github.com/artemsen/pipewalker/archive/refs/tags/v1.2.tar.gz
+	sha256sums = e3815922bfd71184ace776cf428fc6b393073bee845a69d0aed7b7da69fd0566
 
 pkgname = pipewalker
