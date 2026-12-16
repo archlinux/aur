@@ -12,7 +12,7 @@
 
 pkgname=gitkraken
 pkgrel=1
-pkgver=12.7.1
+pkgver=12.8.0
 pkgdesc="The intuitive, fast, and beautiful cross-platform Git client."
 url="https://www.gitkraken.com/"
 arch=('x86_64' 'aarch64')
@@ -33,8 +33,8 @@ sha256sums=('af2d2e5a44ec6e543c34f94cfb89fe34b6c05d2baf6ca9db5b6d332e4a5686e5'
             '4342596839114228740e5d61cdc49fbe9e98d05d1aabe2694ffe9d48ffd4082e'
             '4b3eaf932b79e8f1d6a6a6efd030e73cb544d3d0fbe6bf7b61b884f4c6042b0a'
             '22d30f568c6410f76f80412cd9665fbeb44a267828444df3203c37baabdf3335')
-sha256sums_x86_64=('a992f6dfd4f3ff9cf8c76b61edd082d9cb9b5486b70753001dc9c7ad18d62d05')
-sha256sums_aarch64=('01ea88916cd9d9ff0ec200f019da5ec65868ceebbfce5d1f6f745f9323e4346f')
+sha256sums_x86_64=('f773d94f4e9a460744295ddfa064e71d5c1473a59c1ac61b712d631d85d24317')
+sha256sums_aarch64=('3d3f4241253ed0b7ab08ed332b24b4e9a6b4dafce66d5ac4d176230837665dfa')
 options=('!strip' '!debug')
 
 package() {
