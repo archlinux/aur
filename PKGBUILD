@@ -5,7 +5,7 @@ pkgver=1.1.0
 pkgrel=1
 pkgdesc="Settings program for Polo wayland compositor"
 arch=('x86_64')
-url="https://github.com/KeremSoke/polo-tweaks"
+url="https://github.com/mate-desktop/polo-tweaks"
 license=('GPL-3.0-or-later')
 depends=('polo' 'mate-desktop>=1.29.3')
 makedepends=('vala' 'meson')
