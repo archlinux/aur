@@ -1,0 +1,26 @@
+pkgbase = restate
+	pkgdesc = Record what makes a machine different from a fresh install
+	pkgver = 5.6.0.10
+	pkgrel = 1
+	url = https://github.com/bceverly/restate
+	arch = x86_64
+	arch = aarch64
+	license = BSD-2-Clause
+	license = Apache-2.0
+	makedepends = perl
+	options = !debug
+	source = restate-5.6.0.10.tar.gz::https://github.com/bceverly/restate/releases/download/v5.6.0.10/restate-5.6.0.10.tar.gz
+	sha256sums = 8277253637ece9115e46f8ef08b03587c551a6662e62a09e4c3bb5403da672e8
+
+pkgname = restate
+	depends = glibc
+	depends = gnupg
+	depends = gzip
+	depends = sh
+	optdepends = curl: fetch installers and the package baseline
+	optdepends = pigz: compress on every core
+
+pkgname = restate-proxy
+	pkgdesc = Serve restate repositories over HTTPS, append-only
+	depends = glibc
+	depends = gzip
