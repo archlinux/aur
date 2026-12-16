@@ -1,6 +1,6 @@
 pkgbase = audioclock
 	pkgdesc = Inspect and manage PipeWire and WirePlumber audio clock and format settings
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/mrquantumoff/audioclock
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = audioclock
 	makedepends = cmake
 	depends = pipewire
 	depends = wireplumber
-	source = audioclock-0.4.0.tar.gz::https://github.com/mrquantumoff/audioclock/archive/refs/tags/v0.4.0.tar.gz
-	sha256sums = c7a5245ff77a1df7651d775ba9dda3f83fbb0c2660775f437da6ac8ed7b91a7a
+	source = audioclock-0.5.0.tar.gz::https://github.com/mrquantumoff/audioclock/archive/refs/tags/v0.5.0.tar.gz
+	sha256sums = 47ede2bf8319ffd558840fcf5e276d729d0662efcca11e9bd586ed4447bed42f
 
 pkgname = audioclock
