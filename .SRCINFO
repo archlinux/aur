@@ -1,6 +1,6 @@
 pkgbase = python-spsdk
 	pkgdesc = Open Source Secure Provisioning SDK for NXP MCU/MPU
-	pkgver = 3.14.1
+	pkgver = 3.15.0
 	pkgrel = 1
 	url = https://github.com/nxp-mcuxpresso/spsdk
 	arch = any
@@ -53,7 +53,7 @@ pkgbase = python-spsdk
 	depends = python-spsdk-pqc
 	depends = python-libusbsio
 	depends = python-x690
-	source = spsdk-3.14.1.tar.gz::https://files.pythonhosted.org/packages/source/s/spsdk/spsdk-3.14.1.tar.gz
-	sha512sums = 572222a77e69066f70e15e2ad67a1e62d007fb7674deb85749886a2f0f974ca9a12e3d4456a4e35a6861ca1c46cc42b552219d457f38aed317f3c2255547e63d
+	source = spsdk-3.15.0.tar.gz::https://files.pythonhosted.org/packages/source/s/spsdk/spsdk-3.15.0.tar.gz
+	sha512sums = afcbfd51600f7adf87751b5ec841425d53d6b7c835e90fff4245b1e921538fefa4c1d02deb6f4bc637bfab7aa503a40a1341d26f7c21b1ca2fca5c7bd7852423
 
 pkgname = python-spsdk
