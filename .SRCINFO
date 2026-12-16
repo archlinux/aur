@@ -1,6 +1,6 @@
 pkgbase = nimbra-bin
 	pkgdesc = A calm, fast email client
-	pkgver = 0.1.66
+	pkgver = 0.1.67
 	pkgrel = 1
 	url = https://nimbra.me
 	arch = x86_64
@@ -51,7 +51,7 @@ pkgbase = nimbra-bin
 	optdepends = vulkan-swrast: lavapipe software Vulkan ICD fallback for wgpu
 	provides = nimbra
 	conflicts = nimbra
-	source = nimbra_0.1.66_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v0.1.66/nimbra_0.1.66_amd64.deb
-	sha256sums = 4789eff0272035eb149b29161c2a40e015cc86616ed1b96b25535b10130c4755
+	source = nimbra_0.1.67_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v0.1.67/nimbra_0.1.67_amd64.deb
+	sha256sums = 8e4d53c9c6dbc573101b993d350b347767af0328f06358501666d0351a3b860e
 
 pkgname = nimbra-bin
