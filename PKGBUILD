@@ -1,6 +1,6 @@
 # Maintainer: fam007e <faisalmoshiur@gmail.com>
 pkgname=libexecinfo
-pkgver=1.1.0.27
+pkgver=1.1.0.28
 pkgrel=1
 pkgdesc="BSD-licensed clone of backtrace facility found in GNU libc"
 # armv7h/aarch64 intentionally absent: GCC does not implement
@@ -22,7 +22,7 @@ options=('staticlibs')
 # sha256sum below would silently stop matching the moment a new release
 # is published, even though pkgver here hasn't changed.
 source=("$pkgname-$pkgver.tar.gz::https://github.com/fam007e/libexecinfo/releases/download/v$pkgver/libexecinfo-$pkgver.tar.gz")
-sha256sums=('6527166b49a22039de69668c679e800addc139f2224be821698b740403d95c0e')
+sha256sums=('b5e0f336aa11badb82dc045697c1f4e6f4011434ac3305b3a73a6d0ea605265f')
 
 # No prepare()/sed step: since 1.1.0.25 the Makefile
 # generates libexecinfo.pc directly from libexecinfo.pc.in with correct
