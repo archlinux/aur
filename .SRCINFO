@@ -1,6 +1,6 @@
 pkgbase = xboxvirt
 	pkgdesc = Use your phone as a virtual Xbox 360 controller over Wi-Fi (web page + uinput, rumble, tilt)
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
 	url = https://github.com/praneethashok14/xboxvirt
 	install = xboxvirt.install
@@ -18,7 +18,7 @@ pkgbase = xboxvirt
 	depends = python-cryptography
 	depends = iproute2
 	depends = hicolor-icon-theme
-	source = xboxvirt::git+https://github.com/praneethashok14/xboxvirt.git#tag=v1.0.1
+	source = xboxvirt::git+https://github.com/praneethashok14/xboxvirt.git#tag=v1.0.2
 	sha256sums = SKIP
 
 pkgname = xboxvirt

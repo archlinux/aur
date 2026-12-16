@@ -1,6 +1,6 @@
 # Maintainer: Praneeth Ashok Kumar <praneethashok14 at gmail dot com>
 pkgname=xboxvirt
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Use your phone as a virtual Xbox 360 controller over Wi-Fi (web page + uinput, rumble, tilt)"
 arch=('any')
