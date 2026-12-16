@@ -1,26 +1,26 @@
 pkgbase = python-pybase64
 	pkgdesc = Fast Base64 encoding/decoding in Python
-	pkgver = 1.5.2
+	pkgver = 1.5.3
 	pkgrel = 1
 	url = https://github.com/mayeut/pybase64
 	arch = x86_64
 	license = BSD-2-Clause
 	checkdepends = python-pytest
-	checkdepends = python-packaging
-	checkdepends = python-typing_extensions
+	checkdepends = python-packaging>=26
+	checkdepends = python-pytest-run-parallel>=0.8.2
+	checkdepends = python-typing_extensions>=4.6
 	makedepends = git
 	makedepends = cmake
 	makedepends = python-build
 	makedepends = python-installer
-	makedepends = python-setuptools
-	makedepends = python-wheel
+	makedepends = python-scikit-build-core>=1
 	depends = glibc
 	depends = python
 	provides = pybase64
 	options = !strip
 	options = !debug
-	source = pybase64-1.5.2::git+https://github.com/mayeut/pybase64.git#tag=v1.5.2
-	source = git+https://github.com/aklomp/base64.git#commit=5d5074cb856b9a53fe64f04ddf47812a85f4fb5a
+	source = pybase64-1.5.3::git+https://github.com/mayeut/pybase64.git#tag=v1.5.3
+	source = git+https://github.com/aklomp/base64.git#commit=4de10e03ab451f7ff25ee4554e3e7c262e68e22e
 	sha256sums = SKIP
 	sha256sums = SKIP
 
