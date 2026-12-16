@@ -51,7 +51,10 @@ _dotnet_env() {
   # referenced (NU1603).
   # NuGet's audit warnings about vulnerable packages stay warnings as well (NU1901 to NU1904): it
   # flags .NET's own packages until Arch Linux's .NET has the fix, which comes with the installed
-  # runtime, not with what a library is built against. %3B is a ; that -p: doesn't split at.
+  # runtime, not with what a library is built against. They come from the environment rather than
+  # -p:, as a global property would replace the projects' own WarningsNotAsErrors, which they
+  # extend: the unit tests' SYSLIB0014 on .NET 10 since 4.94.
+  export WarningsNotAsErrors='NU1603;NU1901;NU1902;NU1903;NU1904'
   _build_arguments=(
     --configuration Release
     -p:MicrosoftIdentityClientVersion="$pkgver"
@@ -59,13 +62,13 @@ _dotnet_env() {
     -p:RepositoryUrl="$url"
     -p:SourceRevisionId="$_commit"
     -p:EnableSourceControlManagerQueries=false
-    -p:WarningsNotAsErrors=NU1603%3BNU1901%3BNU1902%3BNU1903%3BNU1904
   )
 }
 
 # .NET runtime packages MSAL is built against
 _runtimepackages=(
   Microsoft.IdentityModel.Abstractions
+  System.Formats.Asn1
 )
 
 # Writes NuGet.config, taking the runtime packages from the source-built artifacts if prepare() found
@@ -117,13 +120,9 @@ prepare() {
   done
 
   cd "microsoft-authentication-library-for-dotnet-$_commit" || exit
-  # Upstream pins the .NET 8 SDK, the libraries build with newer ones just as well
+  # Upstream pins a newer feature band of the .NET 10 SDK, which isn't needed
   rm global.json
-  # Upstream runs the unit tests on Windows only. They also target .NET Framework 4.8, which pulls in
-  # the Windows-only desktop projects, and deploy their resources with Windows paths.
-  # shellcheck disable=SC2016 # MSBuild properties, not shell expansions
-  sed -i 's|<TargetFrameworks>$(TargetFrameworkNetDesktop48);$(TargetFrameworkNet)</TargetFrameworks>|<TargetFrameworks>$(TargetFrameworkNet)</TargetFrameworks>|' \
-    tests/Microsoft.Identity.Test.Unit/Microsoft.Identity.Test.Unit.csproj
+  # Upstream runs the unit tests on Windows only. They deploy their resources with Windows paths.
   grep -rl --include='*.cs' 'DeploymentItem(' tests/Microsoft.Identity.Test.Unit |
     xargs sed -i -E 's/DeploymentItem\((@?)"Resources\\\\?/DeploymentItem(\1"Resources\//'
   _nuget_config
@@ -132,9 +131,9 @@ prepare() {
 build() {
   _dotnet_env
   cd "microsoft-authentication-library-for-dotnet-$_commit" || exit
-  # On Linux, upstream's projects build for .NET Standard 2.0 and .NET 8, not the .NET Framework,
-  # Android and iOS builds. The assemblies are signed with the key in the repository, giving them the
-  # same strong names as upstream's.
+  # On Linux, upstream's projects build for .NET Standard 2.0, .NET 8 and .NET 10, not the .NET
+  # Framework, Android and iOS builds. The assemblies are signed with the key in the repository, giving
+  # them the same strong names as upstream's.
   local _package
   for _package in "${_packages[@]}"; do
     dotnet pack "src/client/$_package/$_package.csproj" "${_build_arguments[@]}" --output "$srcdir/nupkg"
@@ -152,6 +151,8 @@ check() {
   export TMPDIR="$_test_tmp"
   # Tests of features and behaviour that only exist on Windows, which upstream doesn't run elsewhere:
   local _filter=(
+    # The tests upstream marks as Windows-only, which its Linux CI leaves out the same way
+    'TestCategory!=WindowsOnly'
     # Managed identity with mTLS proof of possession, which needs Windows CNG keys (KeyGuard)
     'FullyQualifiedName!~ManagedIdentityTests.ImdsV2Tests.'
     'FullyQualifiedName!~ManagedIdentityTests.ManagedIdentityTests.GetManagedIdentityCapabilities_ImdsV2KeyGuard_ReportsKeyGuardAsync'
@@ -184,9 +185,9 @@ check() {
     # without. Upstream ignores it in its official build (ONEBRANCH_BUILD) as well.
     'FullyQualifiedName!~WebUITests.NetCoreWebUIFactoryTests.NetCoreFactory_System'
   )
-  # The test runner targets .NET 8. The tests parse timestamps in the current culture and time zone,
-  # and expect the invariant culture and UTC like on upstream's CI. They run without the display of a
-  # graphical session, so they behave the same whether one is there or not.
+  # The tests target .NET 8 and .NET 10, and roll forward from 8. They parse timestamps in the current
+  # culture and time zone, and expect the invariant culture and UTC like on upstream's CI. They run
+  # without the display of a graphical session, so they behave the same whether one is there or not.
   env -u DISPLAY -u WAYLAND_DISPLAY TZ=UTC LC_ALL=C.UTF-8 DOTNET_ROLL_FORWARD=Major \
     dotnet test tests/Microsoft.Identity.Test.Unit/Microsoft.Identity.Test.Unit.csproj \
     "${_build_arguments[@]}" --filter "$(
