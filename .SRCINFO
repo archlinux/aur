@@ -1,6 +1,6 @@
 pkgbase = python-miniaudio
 	pkgdesc = Python bindings for the miniaudio audio playback, recording, decoding and conversion library
-	pkgver = 1.71
+	pkgver = 1.73
 	pkgrel = 1
 	url = https://github.com/irmen/pyminiaudio
 	arch = x86_64
@@ -10,7 +10,8 @@ pkgbase = python-miniaudio
 	makedepends = python-setuptools
 	depends = python
 	depends = python-cffi
-	source = https://files.pythonhosted.org/packages/source/m/miniaudio/miniaudio-1.71.tar.gz
-	sha256sums = ff51e2887bb673e2e757752b586b3dc924d59aa5fbcae9bbc45f4a111bd3262b
+	optdepends = python-numpy: numpy array support for sample buffers
+	source = https://files.pythonhosted.org/packages/source/m/miniaudio/miniaudio-1.73.tar.gz
+	sha256sums = 6652da7e60fabde24d4f3b56c062d4be5f3bfb626818c5a2877f2c782d6e2c4f
 
 pkgname = python-miniaudio
