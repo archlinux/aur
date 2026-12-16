@@ -1,6 +1,6 @@
 pkgbase = rayshot
 	pkgdesc = Fast screenshot and annotation tool for Linux (GNOME/Wayland)
-	pkgver = 0.4.3
+	pkgver = 0.4.4
 	pkgrel = 1
 	url = https://github.com/paranoica/rayshot
 	install = rayshot.install
@@ -17,7 +17,7 @@ pkgbase = rayshot
 	optdepends = tesseract-data-rus: Russian text recognition
 	provides = rayshot
 	conflicts = rayshot-git
-	source = rayshot-0.4.3.tar.gz::https://github.com/paranoica/rayshot/archive/refs/tags/v0.4.3.tar.gz
-	sha256sums = 6a35e450e43b2160ef0234da24be5b2715534207343328cb410485d8b1d47e5c
+	source = rayshot-0.4.4.tar.gz::https://github.com/paranoica/rayshot/archive/refs/tags/v0.4.4.tar.gz
+	sha256sums = c9830311471a2efe3f1a72c47dadf2447a94a0ca6ac9314b6d59f0bc6efb3cd4
 
 pkgname = rayshot
