@@ -1,8 +1,8 @@
 # Maintainer: bencevarga <bence@varga.bio>
-# Upstream tag: v0.2.20-poly.14 (pkgver cannot contain a hyphen, so - becomes .)
+# Upstream tag: v0.2.20-poly.15 (pkgver cannot contain a hyphen, so - becomes .)
 
 pkgname=polystrata
-pkgver=0.2.20.poly.14
+pkgver=0.2.20.poly.15
 pkgrel=1
 pkgdesc='Run large AI models on your own PC: Qwen3.8-Flash-Next, GLM 5.3 Flash, DeepSeek V4 Flash and more, on NVIDIA or AMD GPUs'
 arch=('any')
@@ -16,11 +16,11 @@ optdepends=(
 	'rocm-hip-sdk: AMD GPU engine through a system ROCm 7 in /opt/rocm (otherwise ROCm is downloaded into the venv on first start)'
 )
 install=polystrata.install
-_tag="v0.2.20-poly.14"
+_tag="v0.2.20-poly.15"
 _srcdir="PolyStrata-${_tag#v}"
 source=("https://github.com/simplexai-labs/PolyStrata/archive/refs/tags/$_tag.tar.gz"
         'polystrata.sh')
-sha256sums=('15591fdd20a8468d42ea35fa3bc3ea72226c754332379d29c4072e51ecc6a607'
+sha256sums=('65ba698d99dc407f79189db2af5cde2878db5a8bde715c6a51f954d6b26b0800'
             '5b13f46009a8baa3e4b5e85e63f44dcf8399f9fec9dd7b5a3ff59843f0a57c66')
 
 
