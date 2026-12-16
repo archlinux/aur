@@ -1,0 +1,20 @@
+--- a/tests/aggregate/aggregate_number_input_test.rs	2026-12-16 01:55:54.725906038 +0800
++++ b/tests/aggregate/aggregate_number_input_test.rs	2026-12-16 01:55:54.727789958 +0800
+@@ -85,7 +85,7 @@
+ }
+ 
+ fn databases() -> Vec<(String, Database, Option<tempfile::TempDir>)> {
+-    let memory = Database::open("memory://aggregate_number_input").unwrap();
++    let memory = Database::open_in_memory().unwrap();
+     create(&memory, false);
+     let mut out = vec![("memory".to_string(), memory, None)];
+     for seal in [false, true] {
+@@ -188,7 +188,7 @@
+ 
+ #[test]
+ fn a_boolean_is_refused_over_many_rows_on_the_scanning_path_too() {
+-    let db = Database::open("memory://aggregate_number_input_many").unwrap();
++    let db = Database::open_in_memory().unwrap();
+     db.execute(
+         "CREATE TABLE m (id INTEGER PRIMARY KEY, k INTEGER, b BOOLEAN)",
+         (),
