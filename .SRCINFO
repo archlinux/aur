@@ -1,11 +1,12 @@
 pkgbase = r-qsvar
 	pkgdesc = Generate Quality Surrogate Variable Analysis for Degradation Correction
-	pkgver = 1.18.0
+	pkgver = 1.18.2
 	pkgrel = 1
 	url = https://bioconductor.org/packages/qsvaR
 	arch = any
 	license = Artistic-2.0
 	checkdepends = r-testthat
+	depends = r-cli
 	depends = r-dplyr
 	depends = r-ggplot2
 	depends = r-rlang
@@ -20,8 +21,8 @@ pkgbase = r-qsvar
 	optdepends = r-rmarkdown
 	optdepends = r-sessioninfo
 	optdepends = r-testthat
-	source = https://bioconductor.org/packages/release/bioc/src/contrib/qsvaR_1.18.0.tar.gz
-	md5sums = f9f7ca930bef561bd268f4c5e5543446
-	b2sums = d3a8eadbaff57e883c574245d839c34b9f7317279417f69061a842e8c466bfebdb3962c83250c070592931ff2fc823acfbd3490ac349a47e3c0f0bebc3b132a5
+	source = https://bioconductor.org/packages/release/bioc/src/contrib/qsvaR_1.18.2.tar.gz
+	md5sums = 2e697a7d4a5237887740edacdabf4cb3
+	b2sums = 7c00ef1c86e5fd5c8ffc8c042daca09a567010cb83e1e42263cdf501f17957914fb60f200fbf176feee8867dc17fcee09dbbc711bd911ef521adbfc1973c86e8
 
 pkgname = r-qsvar

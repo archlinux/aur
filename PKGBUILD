@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=qsvaR
-_pkgver=1.18.0
+_pkgver=1.18.2
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -10,6 +10,7 @@ arch=(any)
 url="https://bioconductor.org/packages/$_pkgname"
 license=('Artistic-2.0')
 depends=(
+  r-cli
   r-dplyr
   r-ggplot2
   r-rlang
@@ -31,8 +32,8 @@ optdepends=(
   r-testthat
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('f9f7ca930bef561bd268f4c5e5543446')
-b2sums=('d3a8eadbaff57e883c574245d839c34b9f7317279417f69061a842e8c466bfebdb3962c83250c070592931ff2fc823acfbd3490ac349a47e3c0f0bebc3b132a5')
+md5sums=('2e697a7d4a5237887740edacdabf4cb3')
+b2sums=('7c00ef1c86e5fd5c8ffc8c042daca09a567010cb83e1e42263cdf501f17957914fb60f200fbf176feee8867dc17fcee09dbbc711bd911ef521adbfc1973c86e8')
 
 build() {
   mkdir build
