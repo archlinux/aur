@@ -1,0 +1,4 @@
+[piko]
+source = "git"
+git = "https://github.com/guinux/piko.git"
+prefix = "v"
