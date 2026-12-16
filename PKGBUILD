@@ -1,6 +1,6 @@
 # Maintainer: Svätopluk Hanzel <svatoplukhanzel@pm.me>
 pkgname=kraken-cli-bin
-pkgver=0.5.1
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Kraken exchange CLI, interactive shell, and MCP server (upstream binaries)'
 arch=('x86_64' 'aarch64')
@@ -11,9 +11,9 @@ provides=("kraken-cli=$pkgver")
 conflicts=('kraken-cli')
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/kraken-cli-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('a5110521449d74d3d334acb42ffee3b5a7b50112ec845159c1f4a63335148263')
+sha256sums_x86_64=('c1a15f912e92f0a3cbe43684547a6db8fb64e0be8fa26178ce49746a1d64aafb')
 source_aarch64=("$url/releases/download/v$pkgver/kraken-cli-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_aarch64=('6faa83a6f78b096b3a429094fec78d102fcb1dfdd1fc0358755c463a2ec9a215')
+sha256sums_aarch64=('db237ef561d6e662b7e979b299955b7fe80bf521c4a185bfc895574579c9aa21')
 
 package() {
   cd "kraken-cli-$CARCH-unknown-linux-gnu"
