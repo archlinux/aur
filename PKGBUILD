@@ -3,19 +3,20 @@
 # below (and .SRCINFO) for a new tag, then publishes. the app inside updates through pacman, not itself
 pkgname=heatsync-chat-bin
 _name=heatsync-chat
-pkgver=0.4.70
+pkgver=0.4.71
 pkgrel=1
 pkgdesc='twitch, kick and youtube chat in one native window, with heatsync emotes (prebuilt release)'
 url='https://github.com/mellen9999/heatsync-chat'
 license=(MIT)
-depends=(glibc fontconfig libxkbcommon wayland)
+depends=(glibc fontconfig libxkbcommon wayland libx11 libxcb libxcursor libxi libxkbcommon-x11 ca-certificates)
+# the x11 libraries are hard dependencies: the window opens them on an x11 session, and without them it ends at start
+# ("failed to load one of xlib's shared libraries"). wayland-only machines carry a few small libraries more
 optdepends=(
   'libnotify: desktop notification on an @mention'
   'xdg-utils: open the login page and links'
   'zenity: file dialog for uploads'
   'wl-clipboard: copy and paste on wayland'
   'xclip: copy and paste on x11'
-  'libx11: x11 sessions'
   'mpv: video links play in their own window'
   'yt-dlp: lets mpv play youtube and clip links'
   'pipewire: the mention sound (paplay or aplay work too)'
@@ -28,8 +29,8 @@ source_x86_64=("$_name-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/$_
 source_aarch64=("$_name-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/$_name-aarch64-linux.tar.gz")
 # >>> release files: packaging/aur.sh rewrites these lines, don't edit by hand
 arch=(x86_64 aarch64)
-sha256sums_x86_64=('03091ef71209e42a1f46f45fd4200f7161776aab45229799762edf7062b5ea17')
-sha256sums_aarch64=('900a8968548f47abd61b0e99afcae148eb307e4944f73f4a07bf171ceac1a596')
+sha256sums_x86_64=('18cbe7355acd388399bca0287a29c4dc0d53ebc2884a6a4d05ec8cc56dbe9e41')
+sha256sums_aarch64=('327ad6e8dfdeb2b7cdfbd7592197efbace376f13b69c16a1691f9cc30e53d563')
 # <<<
 
 package() {
