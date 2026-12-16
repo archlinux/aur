@@ -2,19 +2,16 @@
 # Contributor: skrewball <aur at joickle dot com> gitlab.com/skrewball/aur
 # Contributor: malacology <guoyizhang at malacology dot net>
 pkgname=gnome-shell-extension-blur-my-shell
-pkgver=78
+pkgver=80
 pkgrel=1
 pkgdesc="Extension that adds a blur look to different parts of the GNOME Shell"
 arch=('any')
 url="https://github.com/aunetx/blur-my-shell"
 license=('MIT')
 depends=('gnome-shell')
-makedepends=(
-  'git'
-  'jq'
-)
+makedepends=('git')
 source=("git+https://github.com/aunetx/blur-my-shell.git#tag=v$pkgver")
-sha256sums=('5e2fee95776ae54964cd518a6bd752e82b753bd16f3ad9491556e1acaacb1d17')
+sha256sums=('339098f3b3f573c4dde90d412d0b28c94dbe233188fec8bd4d6ea0f2c109ba89')
 
 build() {
   cd blur-my-shell
@@ -23,16 +20,7 @@ build() {
 
 package() {
   cd blur-my-shell
-  _uuid=$(jq -r .uuid metadata.json)
-
-  install -d "$pkgdir/usr/share/gnome-shell/extensions/${_uuid}"
-  bsdtar xvf "build/${_uuid}.shell-extension.zip" -C \
-    "$pkgdir/usr/share/gnome-shell/extensions/${_uuid}/" --no-same-owner
-
-  mv "$pkgdir/usr/share/gnome-shell/extensions/${_uuid}/locale" "$pkgdir/usr/share"
-
-  install -Dm644 schemas/*.gschema.xml -t "$pkgdir/usr/share/glib-2.0/schemas/"
-  rm -rf "$pkgdir/usr/share/gnome-shell/extensions/${_uuid}/schemas"
+  make PREFIX='/usr' DESTDIR="$pkgdir" install
 
   install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
