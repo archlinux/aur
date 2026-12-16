@@ -1,6 +1,6 @@
 pkgbase = gitmun
 	pkgdesc = A cross-platform Git GUI built with Tauri
-	pkgver = 0.16.1
+	pkgver = 0.16.2
 	pkgrel = 1
 	url = https://github.com/cst8t/gitmun
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = gitmun
 	depends = xdg-desktop-portal
 	depends = zenity
 	options = !lto
-	source = gitmun::git+https://github.com/cst8t/gitmun#commit=e3918f7
-	sha256sums = fef6224aa5ffc8addc237bebedae10c6d4a4335118ea6390220354bcb0701949
+	source = gitmun::git+https://github.com/cst8t/gitmun#commit=a6d9e81
+	sha256sums = 48cf80b08b9488491a6efbc126051a425bd6f48f6e7354cf5ca81767c6acc507
 
 pkgname = gitmun
