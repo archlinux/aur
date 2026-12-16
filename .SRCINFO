@@ -1,0 +1,24 @@
+pkgbase = tuxrun
+	pkgdesc = Command line tool for testing Linux under QEMU
+	pkgver = 1.13.0
+	pkgrel = 1
+	url = https://tuxrun.org/
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	checkdepends = python-pytest-mock
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-flit-core
+	depends = python
+	depends = python-argcomplete
+	depends = python-jinja
+	depends = python-requests
+	depends = python-yaml
+	depends = tuxlava>=0.29.0
+	optdepends = podman: run tests in containers (default runtime)
+	optdepends = docker: run tests in containers
+	source = https://files.pythonhosted.org/packages/source/t/tuxrun/tuxrun-1.13.0.tar.gz
+	sha256sums = 68e38c6802a2362ad678907587f00b52d32f5a029ade45e4522043473b807b2c
+
+pkgname = tuxrun
