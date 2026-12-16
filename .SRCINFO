@@ -1,6 +1,6 @@
 pkgbase = hc-tui-bin
 	pkgdesc = Terminal UI for herdr-core (hc): sidebar with live agent status, tabs, splits, local or over SSH (unofficial)
-	pkgver = 0.1.39
+	pkgver = 0.1.40
 	pkgrel = 1
 	url = https://github.com/followcat/hc-tui
 	arch = x86_64
@@ -13,13 +13,13 @@ pkgbase = hc-tui-bin
 	conflicts = hc-tui-git
 	options = !strip
 	options = !debug
-	source = LICENSE-0.1.39::https://raw.githubusercontent.com/followcat/hc-tui/v0.1.39/LICENSE
-	source = NOTICE-0.1.39::https://raw.githubusercontent.com/followcat/hc-tui/v0.1.39/NOTICE
+	source = LICENSE-0.1.40::https://raw.githubusercontent.com/followcat/hc-tui/v0.1.40/LICENSE
+	source = NOTICE-0.1.40::https://raw.githubusercontent.com/followcat/hc-tui/v0.1.40/NOTICE
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 	sha256sums = 4badbab5f95176783601d5f44a05b9a2c36e9cefd6d3b252c9591d38b0b230cb
-	source_x86_64 = hc-tui-0.1.39-x86_64.tar.gz::https://github.com/followcat/hc-tui/releases/download/v0.1.39/hc-tui-0.1.39-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = 3efe9fdbfe6d6d57f4c56c9e48a466166c408eaaf8a2e25b7c85c79d9429b204
-	source_aarch64 = hc-tui-0.1.39-aarch64.tar.gz::https://github.com/followcat/hc-tui/releases/download/v0.1.39/hc-tui-0.1.39-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = 875af943ed23bd120945d619e023a3bbbfd816a1fe12f7e59d32a53eea56022e
+	source_x86_64 = hc-tui-0.1.40-x86_64.tar.gz::https://github.com/followcat/hc-tui/releases/download/v0.1.40/hc-tui-0.1.40-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 078585ae4c24a1b6e8f217e0f3e09b2a92b6b981ebf636ab35c586543092109b
+	source_aarch64 = hc-tui-0.1.40-aarch64.tar.gz::https://github.com/followcat/hc-tui/releases/download/v0.1.40/hc-tui-0.1.40-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 1564abfe7297f73ae9d508bb597d2a60ac1097e044781cf068f362bc7fd083d9
 
 pkgname = hc-tui-bin
