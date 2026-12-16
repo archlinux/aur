@@ -1,7 +1,9 @@
+# Maintainer: John Karpn
+
 pkgname=xtrabackup80
 pkgver=8.0.35_34
 _boost_ver=1.77.0
-pkgrel=3
+pkgrel=4
 pkgdesc='Non-blocking backup tool for MySQL'
 arch=('x86_64')
 url='https://www.percona.com/software/mysql-database/percona-xtrabackup'
@@ -16,7 +18,11 @@ sha256sums=('6ca81cd647e7cb1d8fd341f97cd32248bd719f9104a63eb24f1edda6a2d2441c'
             '5347464af5b14ac54bb945dc68f1dd7c56f0dad7262816b956138fc53bcc0131')
 
 prepare() {
-  mkdir -p build
+  rm -rf build
+  mkdir build
+
+  sed -i 's/^MYSQL_CHECK_SSL_DLLS()$/# &/' \
+    percona-xtrabackup-${pkgver//_/-}/CMakeLists.txt
   mkdir -p openssl-3
   ln -sfn /usr/include/openssl-3 openssl-3/include
   ln -sfn /usr/lib/openssl-3 openssl-3/lib
