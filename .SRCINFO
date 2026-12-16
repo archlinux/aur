@@ -1,6 +1,6 @@
 pkgbase = raft-desktop-bin
 	pkgdesc = Collaborative human and AI messaging desktop app
-	pkgver = 1.69.0
+	pkgver = 1.70.0
 	pkgrel = 1
 	url = https://raft.build
 	arch = x86_64
@@ -43,7 +43,7 @@ pkgbase = raft-desktop-bin
 	conflicts = raft-desktop
 	options = !strip
 	options = !debug
-	source = https://github.com/botiverse/desktop/releases/download/v1.69.0/Raft-Desktop-1.69.0-amd64.deb
-	sha256sums = bae72973268d5ff73a103244ffdfb49cb70a840276203c57fcf3181ad720e2fd
+	source = https://github.com/botiverse/desktop/releases/download/v1.70.0/Raft-Desktop-1.70.0-amd64.deb
+	sha256sums = 1335dc9924fe7eff04de68c9cf63a158d361fc79c12e0dbad8b1b30a1bb0eb54
 
 pkgname = raft-desktop-bin
