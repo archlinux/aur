@@ -1,5 +1,5 @@
 pkgbase = pleazyng-bin
-	pkgdesc = Plex client with Jellyfin and Emby support, offline downloads, and HDR
+	pkgdesc = Play movies, shows and music from Plex, Jellyfin or Emby
 	pkgver = 3.0.55
 	pkgrel = 1
 	url = https://github.com/snapetech-org/pleazyng
@@ -43,7 +43,7 @@ pkgbase = pleazyng-bin
 	source = install-webkit-helpers.py
 	source = webkit-runtime.json
 	source = rebuild-pixbuf-cache.py
-	sha256sums = 128aa0babfce8d659c4a407b59fb8af85138c630e0b53c69a3f2159b871f324b
+	sha256sums = 9cd5f09252c7eb60ce3dce41d4f07806720510e96e986c44565bb73206877817
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
 	sha256sums = fc28ccb4ff06df8fd5ff4212f84d221143560b9309ad497cf47b72c366ed71ba
 	sha256sums = 5959f61ef75290b094abbf4f257b5f4f2e76040cb2522e28ed8b4711a08af8f2

@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
 Name=Pleazyng
-Comment=Plex client with Jellyfin and Emby support, offline downloads, and HDR
+Comment=Play movies, shows and music from Plex, Jellyfin or Emby
 Exec=pleazyng %u
 MimeType=x-scheme-handler/pleazyng;x-scheme-handler/plezyng;x-scheme-handler/plezxyng;
 Icon=pleazyng
 Terminal=false
 Categories=AudioVideo;Video;Player;
-Keywords=plex;jellyfin;emby;media;streaming;video;
+Keywords=plex;jellyfin;emby;media;streaming;video;music;audiobooks;podcasts;comics;ebooks;
 StartupWMClass=pleazyng
