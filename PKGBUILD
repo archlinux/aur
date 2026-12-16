@@ -3,7 +3,7 @@ pkgname=xeol
 # renovate: datasource=github-releases depName=noqcks/xeol
 pkgver=0.10.8
 _pkgver=v${pkgver}
-pkgrel=1
+pkgrel=2
 pkgdesc='An End Of Life (EOL) package scannner for container images and filesystems.'
 arch=(x86_64)
 url='https://github.com/noqcks/xeol'
@@ -20,7 +20,7 @@ build() {
   export CGO_CFLAGS="${CFLAGS}"
   export CGO_CPPFLAGS="${CPPFLAGS}"
   export CGO_CXXFLAGS="${CXXFLAGS}"
-  export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
+  export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw -buildvcs=false"
   mkdir .tmp
   VERSION="$pkgver" \
   GOOS=linux \
