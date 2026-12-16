@@ -1,6 +1,6 @@
 pkgbase = serial-studio
 	pkgdesc = Multi-purpose serial data visualization & processing program
-	pkgver = 4.2.3
+	pkgver = 4.2.4
 	pkgrel = 1
 	url = https://github.com/Serial-Studio/Serial-Studio
 	arch = x86_64
@@ -40,7 +40,7 @@ pkgbase = serial-studio
 	depends = zlib
 	provides = serial-studio
 	conflicts = serial-studio
-	source = serial-studio::git+https://github.com/Serial-Studio/Serial-Studio.git#tag=v4.2.3
-	sha256sums = fdffcb08094e8cb1afba27d0857e07a61844b2fe269922bd423e96eb649693dc
+	source = serial-studio::git+https://github.com/Serial-Studio/Serial-Studio.git#tag=v4.2.4
+	sha256sums = c5a36659138493f5db671a4f635d55943869d7b3e0e43ad09a158ab0ca72c03e
 
 pkgname = serial-studio
