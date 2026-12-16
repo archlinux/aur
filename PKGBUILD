@@ -1,7 +1,7 @@
 # Maintainer: Julien Virey <julien.virey@gmail.com>
 
 pkgname=git-statuses
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='A command-line tool to display the status of multiple Git repositories.'
 arch=('x86_64')
@@ -13,7 +13,7 @@ makedepends=(cargo)
 conflicts=("$pkgname-bin")
 
 source=($pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz)
-sha256sums=('8259234a45822abbd2c1c2c8e8f0d06b16ef909175be8a945a44b58a52e582e3')
+sha256sums=('76af132f9a41aa64c9bc22f0cf580cbc60b0039ef519e735a009a64ed28d0641')
 
 prepare() {
   cd $pkgname-$pkgver
