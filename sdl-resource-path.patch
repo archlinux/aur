@@ -1,0 +1,17 @@
+--- a/frontends/sdl2/resource.lisp
++++ b/frontends/sdl2/resource.lisp
+@@ -6,7 +6,10 @@
+ (defvar *resource-directory* nil)
+ 
+ (defun get-resource-pathname (pathname)
+-  (if *resource-directory*
+-      (merge-pathnames pathname *resource-directory*)
+-      (or (lem:lem-relative-pathname pathname)
+-          (asdf:system-relative-pathname :lem-sdl2 pathname))))
++  (let ((directory (or *resource-directory*
++                       (uiop:getenv "LEM_RESOURCE_DIRECTORY")
++                       #p"/usr/share/lem/")))
++    (if directory
++        (merge-pathnames pathname directory)
++        (or (lem:lem-relative-pathname pathname)
++            (asdf:system-relative-pathname :lem-sdl2 pathname)))))

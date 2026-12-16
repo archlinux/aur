@@ -6,6 +6,7 @@ path = [
     ".SRCINFO",
     ".gitignore",
     "terminal-runtime-path.patch",
+    "sdl-resource-path.patch",
     ".nvchecker.toml",
 ]
 SPDX-FileCopyrightText = "Frestein <fresteinart@gmail.com>"
