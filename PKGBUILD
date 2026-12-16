@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=vilauncher-bin
-pkgver=2.5.0
+pkgver=2.5.1
 pkgrel=1
 pkgdesc="Community launcher that installs, updates and starts VIctory-based game projects, with your own game files (upstream binary)"
 arch=('x86_64')
@@ -20,7 +20,7 @@ conflicts=('vilauncher')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/VILauncher_${pkgver}_amd64.deb")
 noextract=("${pkgname}-${pkgver}.deb")
-sha256sums=('2e103e863b0f7e3ecde764526c189f4b3c07c2760919962f4a67f6b3a804d3a1')
+sha256sums=('768068b9543be3880f0d95af2eba56e5fe14770654fbe7fb5a1bfe93cdd7bc3d')
 
 package() {
   bsdtar -xOf "$srcdir/${pkgname}-${pkgver}.deb" 'data.tar.*' \
