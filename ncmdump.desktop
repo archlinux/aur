@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=ncmdump
+GenericName=NCM Converter
+Comment=Convert NetEase Cloud Music ncm files to mp3/flac
+Exec=ncmdump-gui
+Icon=audio-x-generic
+Terminal=false
+Categories=AudioVideo;Audio;Utility;
