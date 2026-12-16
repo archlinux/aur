@@ -1,7 +1,7 @@
 pkgbase = lazydb-bin
-	pkgdesc = Terminal database client with MCP support
+	pkgdesc = A beautiful and convenient TUI database client with MCP support.
 	pkgver = 0.3.7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/yelog/lazydb
 	arch = x86_64
 	arch = aarch64
