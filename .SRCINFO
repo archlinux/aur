@@ -1,6 +1,6 @@
 pkgbase = termcpy
 	pkgdesc = Mirror and control Android devices in your terminal
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/cesarferreira/termcpy
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = termcpy
 	depends = android-tools
 	provides = termcpy
 	conflicts = termcpy
-	source = termcpy-0.2.0.crate::https://crates.io/api/v1/crates/termcpy/0.2.0/download
-	sha256sums = 86e3bc42d28449724ef7865329e2e55efb682c778add59daad78b0e8f81808ea
+	source = termcpy-0.3.0.crate::https://crates.io/api/v1/crates/termcpy/0.3.0/download
+	sha256sums = e4a9edc0f2df6034359e47379812b8aa6aa53c50f196f415b2b7c6a7ce0fa6cd
 
 pkgname = termcpy
