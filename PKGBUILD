@@ -3,7 +3,7 @@
 pkgname=stably-orca-git
 _gitname=orca
 pkgver=1.4.214.r22803.geddcd832a
-pkgrel=1
+pkgrel=2
 pkgdesc="Stably AI Orca - Electron-based agentic coding IDE (built from main)"
 arch=('x86_64')
 url="https://github.com/stablyai/orca"
