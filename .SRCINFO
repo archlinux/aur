@@ -1,16 +1,16 @@
 pkgbase = lianwall-bin
 	pkgdesc = LianWall CLI - wallpaper playback, library and diagnostics client
-	pkgver = 6.0.4
+	pkgver = 7.0.0
 	pkgrel = 1
 	url = https://github.com/Yueosa/lianwall
 	arch = x86_64
 	license = MIT
-	depends = lianwalld-bin>=6.0.0
-	provides = lianwall=6.0.4
+	depends = lianwalld-bin>=7.0.0
+	provides = lianwall=7.0.0
 	conflicts = lianwall
 	options = !strip
 	options = !debug
-	source = https://github.com/Yueosa/lianwall/releases/download/v6.0.4/lianwall_6.0.4_linux_x86_64
-	sha256sums = 8fe24d915abea3a8efac9304c06ac605652e82dc4510c55285ec4c7b9a00ad36
+	source = https://github.com/Yueosa/lianwall/releases/download/v7.0.0/lianwall_7.0.0_linux_x86_64
+	sha256sums = dbf54e35fe2898f79a28fce65aedceec4aa5fabba76fabd07c744cd302cb5761
 
 pkgname = lianwall-bin
