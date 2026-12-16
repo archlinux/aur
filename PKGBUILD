@@ -4,9 +4,9 @@
 
 _browser=vivaldi-snapshot
 pkgname=${_browser}-ffmpeg-codecs
-pkgver=160.0.8181.0
+pkgver=160.0.8195.42
 _vivaldi_major_version=8.4
-_commit=070991985f9bb0e5e7c7522b664d223eeda0f0a6
+_commit=69fcec9338cdd9f1c48ee80851c2edbb337328b7
 #_commit=$(curl -sL "https://chromium.googlesource.com/chromium/src.git/+/refs/tags/${pkgver}/DEPS?format=TEXT" | base64 -d | grep -oP "'ffmpeg_revision': '\K[0-9a-f]{40}'" | tr -d \')
 pkgrel=1
 pkgdesc="additional support for proprietary codecs for ${_browser}"
@@ -17,7 +17,7 @@ depends=(glibc)
 makedepends=(nasm git)
 options=(!debug)
 source=("chromium-ffmpeg::git+${url}.git#commit=${_commit}")
-sha256sums=('aa9975c973c9c076f2c6c73ce7773e4003c438b12a37b92720846140f40641f6')
+sha256sums=('6e3d0ef9df0e7e13520c993e7f75a09907907f3caa82d14f9e5b354e486e0e69')
 
 prepare() {
   cd chromium-ffmpeg
