@@ -6,13 +6,13 @@
 # and publishes it on AUR as kalliope-bin (.github/workflows/aur.yml). See docs/releasing.md.
 
 pkgname=kalliope-bin
-pkgver=1.1
+pkgver=1.2
 # A test of the release workflow, 0.0-test.N, is written 0.0_test.N here: pkgver cannot contain "-".
 _version=${pkgver//_/-}
 pkgrel=1
 pkgdesc='Type, and be heard in video calls: a local voice through a virtual microphone'
 arch=('x86_64')
-url='https://github.com/SANSEVIERIA-OU/kalliope'
+url='https://github.com/brianidavide/kalliope'
 license=('LicenseRef-SANSEVIERIA-1.1')
 # One Slint window on every desktop, drawn by Skia on the CPU: no toolkit, no scripting runtime, no GPU driver. Linked: glibc, gcc-libs,
 # fontconfig. Loaded at run time for the window: libxkbcommon, libwayland-client (Wayland), libX11, libX11-xcb, libXcursor, libXi and
@@ -31,7 +31,7 @@ provides=('kalliope')
 conflicts=('kalliope')
 options=('!strip' '!debug')
 source=("$url/releases/download/v$_version/kalliope-$_version-linux-x86_64.tar.gz")
-sha256sums=('ba1230de44d57999b553c4733acc0bf87a560e65f84b64a5d1bffea5b734ed45')
+sha256sums=('4808c7db2d4124c2cf0005d6d8e5137239fd1f556b3de59eab485d3939c94356')
 
 package() {
   cd "kalliope-$_version-linux-x86_64"
