@@ -6,7 +6,7 @@ _appname=${_pkgname}-tui
 pkgname=${_appname}-bin
 pkgdesc="A beautiful terminal UI for visualizing Git repository statistics, inspired by htop/btop"
 
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -23,8 +23,8 @@ conflicts=("${_appname}")
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('f7758d4ee68a110e458db98c5686c2a36b410d99c0ba3062bc52a1d780ebf37b')
-sha256sums_aarch64=('829c56eec3b4d47901d2b56230b28453836f0ac194be43df67df63d362cabcfb')
+sha256sums_x86_64=('8a645dca4e64c593a411db06f69133693e186e81fa3c284e4f57ef220c8e17d7')
+sha256sums_aarch64=('04ee6e17df328cf37271dfae824578fedae4bd2922a7fe8312f77f53307e83a8')
 
 
 package() {
