@@ -1,7 +1,7 @@
 # Maintainer: pvtoari <arielroque@protonmail.com>
 
 pkgname=mistral-vibe-desktop-bin
-pkgver=1.9.0
+pkgver=1.12.0
 pkgrel=1
 pkgdesc='Desktop client for Mistral Vibe'
 arch=('x86_64')
@@ -23,11 +23,10 @@ depends=(
   'xdg-utils'
 )
 optdepends=(
-  'libappindicator-gtk3: system tray icon'
   'xdotool: window automation features'
 )
 source=("https://storage.googleapis.com/mistralai-ci-desktop-app/vibe-${pkgver}-amd64-linux.deb")
-sha256sums=('bd12be14b4cc40c6252defda3f93ef409ac9574ee5fb399af1128c5c9e2ac0f6')
+sha256sums=('46177d597a8cf7cddc6f0a5adbcdc24b214d4bfce06ce5d524934633c2abdbc0')
 options=(!strip)
 
 prepare() {
