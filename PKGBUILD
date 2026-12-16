@@ -13,7 +13,7 @@
 # above the release it came after and says on sight what it is.
 
 pkgname=viewport-chromium-git
-pkgver=0.12.0.r0.g39d06dc
+pkgver=0.13.0.r0.g98f566f
 pkgrel=1
 pkgdesc='Wayland compositor whose shell is a web page — Chromium, driven as a child process (git)'
 arch=('x86_64' 'aarch64')
@@ -121,12 +121,14 @@ package() {
 
   # Which engine this package installed, said outright. The binary picks a
   # default of its own and cannot know which shell program is beside it, so a
-  # wrapper names it. `${VIEWPORT_SHELL_BACKEND:-}` first, so `--shell-backend`
-  # and the config file still win.
+  # wrapper names it unconditionally: a running session exports this to every
+  # process it starts, so a terminal inside a Viewport session would otherwise
+  # launch this package on the parent session's engine. `--shell-backend` still
+  # wins over the env var, which is where "use something else" lives.
   install -Dm755 target/release/viewport "$pkgdir/usr/lib/viewport/viewport"
   install -Dm755 /dev/stdin "$pkgdir/usr/bin/viewport" <<'EOF'
 #!/bin/sh
-export VIEWPORT_SHELL_BACKEND="${VIEWPORT_SHELL_BACKEND:-chromium}"
+export VIEWPORT_SHELL_BACKEND=chromium
 export VIEWPORT_CHROMIUM_BIN="${VIEWPORT_CHROMIUM_BIN:-/usr/bin/chromium}"
 # And where the shell is. The compositor finds its own assets at
 # `<prefix>/share/viewport`, taken from the directory two above the binary —
