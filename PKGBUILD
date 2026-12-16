@@ -1,8 +1,8 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=merman
-pkgver=0.12.4
-pkgrel=2
+pkgver=0.12.5
+pkgrel=1
 pkgdesc='Mermaid.js, but headless, in Rust'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Latias94/merman'
@@ -12,7 +12,7 @@ makedepends=('cargo')
 checkdepends=('ttf-dejavu')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('e00538b9e6c7362b996a2954d580e5d51c0955a3dce339c71c4f573753254e87')
+sha256sums=('274925e8577fb6540647851b600e74ce89049f0ca062f14fcdf7281ff93be7dd')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
