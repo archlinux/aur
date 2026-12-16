@@ -1,6 +1,6 @@
 pkgbase = sharky-shell-bin
 	pkgdesc = Unix-first interactive shell written in Rust (prebuilt binary, alpha)
-	pkgver = 0.1.3
+	pkgver = 0.1.4
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/mafuzyk/sharky-shell
@@ -12,9 +12,9 @@ pkgbase = sharky-shell-bin
 	conflicts = sharky-shell
 	conflicts = sharky-shell-git
 	options = !strip
-	source = sharky-shell-bin-0.1.3-x86_64.tar.gz::https://github.com/mafuzyk/sharky-shell/releases/download/v0.1.3/sharky-x86_64-unknown-linux-musl.tar.gz
-	source = LICENSE-0.1.3::https://github.com/mafuzyk/sharky-shell/raw/v0.1.3/LICENSE
-	sha256sums = 050b765a093b023c9ed10a83a0d803c6a6a427f3e1138584bd99e9374e440ca3
+	source = sharky-shell-bin-0.1.4-x86_64.tar.gz::https://github.com/mafuzyk/sharky-shell/releases/download/v0.1.4/sharky-x86_64-unknown-linux-musl.tar.gz
+	source = LICENSE-0.1.4::https://github.com/mafuzyk/sharky-shell/raw/v0.1.4/LICENSE
+	sha256sums = cdc3681bc4df1246d1b9034aefeb9d10d6d91b70541cece347f5a8024822ce7b
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
 
 pkgname = sharky-shell-bin
