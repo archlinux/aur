@@ -3,8 +3,8 @@
 
 _appname=integration_gitlab
 pkgname=nextcloud-app-${_appname/_/-}
-pkgver=6.0.0
-pkgrel=2
+pkgver=6.1.0
+pkgrel=1
 pkgdesc='GitLab integration into Nextcloud'
 arch=(any)
 url="https://github.com/nextcloud/$_appname"
@@ -15,7 +15,7 @@ makedepends=(nextcloud
              yq)
 _archive="$_appname-v$pkgver"
 source=("$_url/releases/download/v$pkgver/$_archive.tar.gz")
-sha256sums=('8ea4b85f491f52dacb104c0fdb66e377f77a5327e49140788fbbfd6a0f7ef395')
+sha256sums=('acb2045ebc4259a833459bb01959cf3133e83c9177a98d46b21e7a76c2382437')
 
 # BEGIN boilerplate nextcloud app version clamping, see also other packages in group
 # 1. Call respective function helpers in check() and package() *after* cd'ing to the source directory
