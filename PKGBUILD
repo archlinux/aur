@@ -2,7 +2,7 @@
 # Contributor: Philip Goto <philip.goto@gmail.com>
 
 pkgname=crosswords-puzzle-sets-gnome
-pkgver=0.4.5
+pkgver=0.4.6
 pkgrel=1
 pkgdesc='Additional official English puzzles for the app Crosswords'
 arch=(any)
@@ -12,7 +12,7 @@ depends=('crosswords')
 makedepends=('meson')
 _srcdir="puzzle-sets-gnome-${pkgver}"
 source=("${url}/-/archive/${pkgver}/${_srcdir}.tar.gz")
-b2sums=('21f84f685a727df82fb32980da6041337d19b1e0baa011c47bceae3b82fb29f8e3f0a9fb2bbbc183d43874512c5308d3787165ff2dcdc2a131e9170ff3a7ef16')
+b2sums=('2116606248c46c8f60233016da8f53047ee76ac459af463066c17dff6e6ab5aa319dc055444ea4187626bd9561070e623513423caa2a0013687e9d255a1e2d2f')
 
 build() {
 	arch-meson "${_srcdir}" build
