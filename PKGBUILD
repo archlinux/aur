@@ -74,9 +74,6 @@ sha256sums=(
 	"ef8f9aa04aadb340d662197e74ba03c1bd0e1f14182c85653d537ee94babedeb"
 )
 
-provides=("$pkgname")
-conflicts=("$pkgname")
-
 build() {
 	cd "TagStudio-$_pkgver"
 	# setuptools allegedly does not support PEP-639 yet
