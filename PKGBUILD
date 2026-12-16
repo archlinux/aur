@@ -8,7 +8,7 @@
 # and a fresh .SRCINFO to the AUR, and commits it back to main.
 
 pkgname=ttymap
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='Scriptable globe for the terminal — Mapbox Vector Tiles rendered as Unicode Braille'
 arch=('x86_64' 'aarch64')
@@ -22,7 +22,7 @@ makedepends=('cargo')
 # lua_* symbol comes back undefined at link time.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8e7deed2a90a22790bc3045ae09f2d3332f87baf2cc76812a22b13ec84259dda')
+sha256sums=('602c2e82359c37cd1d59d92858d3ff3cbce46e159745b1d9932b9b753cded5a0')
 
 prepare() {
   cd "$pkgname-$pkgver"
