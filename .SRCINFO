@@ -1,6 +1,6 @@
 pkgbase = mercurygram-desktop
 	pkgdesc = Privacy-focused Telegram Desktop fork
-	pkgver = 7.4.7.1
+	pkgver = 7.5.3.1
 	pkgrel = 1
 	url = https://mercurygram.org/
 	arch = x86_64
@@ -12,19 +12,21 @@ pkgbase = mercurygram-desktop
 	makedepends = git
 	makedepends = glib2-devel
 	makedepends = gobject-introspection
-	makedepends = just
 	makedepends = qt6-shadertools
 	makedepends = gperf
-	makedepends = libtg_owt
+	makedepends = libepoxy
+	makedepends = libva
 	makedepends = microsoft-gsl
 	makedepends = ninja
 	makedepends = python
 	makedepends = range-v3
 	makedepends = tl-expected
 	makedepends = vulkan-headers
+	makedepends = yasm
 	depends = abseil-cpp
 	depends = ada
 	depends = cairo
+	depends = dav1d
 	depends = ffmpeg
 	depends = fontconfig
 	depends = glib2
@@ -38,6 +40,7 @@ pkgbase = mercurygram-desktop
 	depends = libheif
 	depends = libjpeg-turbo
 	depends = libjxl
+	depends = libdrm
 	depends = libpipewire
 	depends = libsrtp
 	depends = libstdc++
@@ -67,19 +70,32 @@ pkgbase = mercurygram-desktop
 	depends = qt6-webchannel
 	depends = qt6-webengine
 	depends = rnnoise
-	depends = tlottie
 	depends = xxhash
 	depends = zlib
 	optdepends = geoclue: geoinformation support
 	optdepends = crow-translate: translation provider
 	optdepends = xdg-desktop-portal: desktop integration
-	source = https://github.com/Mercurygram/mdesktop/releases/download/v7.4.7.1/Mercurygram-7.4.7.1-source-full.tar.gz
+	source = https://github.com/Mercurygram/mdesktop/releases/download/v7.5.3.1/Mercurygram-7.5.3.1-source-full.tar.gz
 	source = git+https://github.com/tdlib/td.git#commit=51743dfd01dff6179e2d8f7095729caa4e2222e9
-	source = wallet-engine-e59e0d89d7ee90c388bf36e3334c5b276f396697.tar.gz::https://github.com/i582/wallet-engine/archive/e59e0d89d7ee90c388bf36e3334c5b276f396697.tar.gz
-	source = wallet-engine-b6ab1d68dcb0ddff1f03628c110efc24db123c87.patch::https://github.com/desktop-app/patches/raw/b6ab1d68dcb0ddff1f03628c110efc24db123c87/wallet-engine.patch
-	sha512sums = 00897f4eda614f258a5bcec6f0407ba1739c0973d4abc8f4239288a62305710dab360ea5e88908e21f7f4ebc5fe1a472e89201c6f5dc97c18fa78a171cac719a
+	source = git+https://github.com/desktop-app/tg_owt.git#commit=b0f60203a4348eb4062346a18276170a499f9234
+	source = git+https://gitlab.com/chromiumsrc/libyuv.git
+	source = git+https://github.com/cisco/sframe.git
+	source = git+https://github.com/dkaraush/tlottie.git#commit=92df98dc209bc39b1e567ec74a8c86a0af5239de
+	source = git+https://github.com/i582/wallet-engine.git#commit=e59e0d89d7ee90c388bf36e3334c5b276f396697
+	source = git+https://github.com/dkaraush/tinyasr.git#commit=e034289132667fa8e87dd8d474a4dc59d447b2dc
+	source = git+https://github.com/dkaraush/tinylid.git#commit=dc720ee2289ff0cbf5959a888294be1b928ac072
+	source = git+https://github.com/desktop-app/tmath.git#commit=07d318749f99f6fb876d94191fb816595eb32eb3
+	source = git+https://github.com/desktop-app/tmarkdown.git#commit=dd7cf4866be733acc1e22becc257143f4720c198
+	sha512sums = 0dbcd847620d32bb1449e8513b115191bac7753966a570199f0cb92c8843b4119be5e40e8e2556e1c9f8f3af0d40b85a63e6820567e18c3d8986e5d92b7946d6
 	sha512sums = d622b8f3580ee49415546d025c4ba45f5b2de50b315fc379dc57c0427c5f815c7cc3820cca937c12182ee461641bb61f87ebc99b6c74a1a666cea9a08f0f41a0
-	sha512sums = 750a03d429e838b80068c8f608cf7ce3d6550a914b33fd4e1300b6d3eb1e4be7dbcc798b1a998f41930c45efbab147938eb9e257694b19e495f9642838151686
-	sha512sums = 02a56630652d9fbf80a78a4aba46d64a6a32cc9768dab8465a5ede75686895d10716b9ade03957eefdbec50abb4d93788352bf507f782a7e9b9f890ff2eca91d
+	sha512sums = a46bb3e9fac3e07343bc32a4698a6204bf33e29f4f41d36e2fa5603a86a2f137f62fe6aa580c598ede7a13cf2e4d4b883d47ebea076c535a2448f53041078b4e
+	sha512sums = SKIP
+	sha512sums = SKIP
+	sha512sums = a7314f2d08e5a18e83f2d152f7b16f2279e8f43e5825b70f789cd3212d9455067251503dd18c9ae95a6a5ef764467a02aa1b177d196229ed4c9122669c0f95e1
+	sha512sums = 65bcdd86fa48896d4640f813c6e363b96310396ccb14db80539b4eefabe554c732e8771dec25a11b08382a4cd974d04d57e940c887d8e6497c9354edfe2e2f41
+	sha512sums = 412b129e16e9c3eea91d542fc10f8b448a5a733df8fc82f17a9e502dfdd7bd95c0a12dfa6fb1447aec31ff4b440ff0757bf9f01f0351279b2aeeb5ddf9de2be7
+	sha512sums = d1470cce77a8c4d3260e0800b256b9f10a2195fe3804fcc3403e11b3abb6303c5c659104d15cbeebc1f2d91d496732af776f5374ed73b779db06110673f8648e
+	sha512sums = 2517312b5a11bd147b3f17e115cbd28568aed1a1e3575f528f23077b143f94afbabd093828ef9e60c7ad0232ad5961d38eefc32ab62cb81c5980d217194e1b2c
+	sha512sums = 2572fc73e83e1eabc0fa96d3784173898f93ee69fcb0c236e9d154b36b9d76c89eb56e0579e937efac3f60bb162f3ab279eae4e07833b5207b62f8a88a7a8567
 
 pkgname = mercurygram-desktop
