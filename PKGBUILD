@@ -2,7 +2,7 @@
 
 pkgname=lem-sdl2
 pkgver=2.3.0
-pkgrel=7
+pkgrel=8
 pkgdesc='Common Lisp editor/IDE with SDL2 frontend'
 arch=('x86_64')
 url='https://github.com/lem-project/lem'
@@ -17,7 +17,7 @@ source=("${pkgname}-${pkgver}::git+https://github.com/lem-project/lem.git#tag=v$
 	"sdl-resource-path.patch")
 sha256sums=('a59fe4b3f9f214b7e8e308649a60f94b4acbde695f2aaa73fbb0444ce67b89b1'
 	'2683ee180da9f5f4a569b25a8a5161bc526f14d2f5d98dbf854efc93a379f972'
-	'e442ba248e9ba856b19b50034f3c6200ad752178a5fa0bad813c88ae3a48c250')
+	'd606b5736c9c901a568826722ef5bf5e63360da71e3959fe30c858551aa9ab00')
 
 prepare() {
 	cd "${pkgname}-${pkgver}"

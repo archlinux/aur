@@ -2,7 +2,7 @@
 +++ b/frontends/sdl2/resource.lisp
 @@ -6,7 +6,10 @@
  (defvar *resource-directory* nil)
- 
+
  (defun get-resource-pathname (pathname)
 -  (if *resource-directory*
 -      (merge-pathnames pathname *resource-directory*)
