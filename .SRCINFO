@@ -1,16 +1,16 @@
 pkgbase = hrdr-bin
 	pkgdesc = herder — fast, agentic coding harness for OpenAI-compatible models (binary release)
-	pkgver = 0.26.1
+	pkgver = 0.27.0
 	pkgrel = 1
 	url = https://github.com/kryptic-sh/hrdr
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	provides = hrdr=0.26.1
+	provides = hrdr=0.27.0
 	conflicts = hrdr
-	source_x86_64 = hrdr-v0.26.1-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hrdr/releases/download/v0.26.1/hrdr-v0.26.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = e91c01b53f32c5af95d7c4368056ca5e1e96568e838004213814661453686a74
-	source_aarch64 = hrdr-v0.26.1-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hrdr/releases/download/v0.26.1/hrdr-v0.26.1-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = e1e68a721d0db3fe1e0ce35f7a644bb22665528ce3456666a978c0411c92c2cb
+	source_x86_64 = hrdr-v0.27.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hrdr/releases/download/v0.27.0/hrdr-v0.27.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 6ec3760316a842c10e5568b6c66f5f01ead7c18ce4d2421db26e2847b637af57
+	source_aarch64 = hrdr-v0.27.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/kryptic-sh/hrdr/releases/download/v0.27.0/hrdr-v0.27.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = abf34320d37e10fb3892c40f57339c8b2481085fcd3dc064c91096d33623b60d
 
 pkgname = hrdr-bin
