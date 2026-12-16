@@ -2,12 +2,12 @@
 
 _pkgname=kryshell
 pkgname=kryshell-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="A cross-platform shell with Bash syntax, smart completions and a POSIX mode (prebuilt binary)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/R4ZXRN3T/kryshell"
-license=('GPL-3.0-only')
+license=('GPL-3.0-or-later')
 depends=('glibc' 'gcc-libs')
 optdepends=('carapace: argument completions for 1000+ commands'
             'starship: starship prompt (KRYSHELL_PROMPT=starship)')
@@ -21,8 +21,8 @@ source_x86_64=("$_pkgname-$pkgver-x86_64.zip::$url/releases/download/$pkgver/$_p
 source_aarch64=("$_pkgname-$pkgver-aarch64.zip::$url/releases/download/$pkgver/$_pkgname-$pkgver-Linux-aarch64.zip")
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
             'ddfa5c6ecdd37ba37c1b227bc52cc314559ae545891a17504e32616ad3526bde')
-sha256sums_x86_64=('e68214a88b94d8f4b70565c3822a4eb926f42bff77785858fce329528e825131')
-sha256sums_aarch64=('4ec62f06cae7f6ee2ac7c43faf555a71874ca31e7a2fb45ee426ac5bd7b19544')
+sha256sums_x86_64=('9a7ae732fb6d501f23060214f5b27bada46badc9dbc941a7a6aa3906e0fe9b59')
+sha256sums_aarch64=('a4716cf9b38d2e1dbd4bcbfe10254d2000280535d338218b3b57fff63a1e991f')
 
 package() {
 	install -Dm755 krsh -t "$pkgdir/usr/bin/"
