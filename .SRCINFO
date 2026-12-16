@@ -1,6 +1,6 @@
 pkgbase = proc-cli
 	pkgdesc = Semantic CLI tool for process management. Target by port, PID, name or path.
-	pkgver = 2.5.0
+	pkgver = 2.6.0
 	pkgrel = 1
 	url = https://github.com/yazeed/proc-cli
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = proc-cli
 	replaces = proc
 	options = !lto
 	options = !strip
-	source = proc-cli-2.5.0.tgz::https://github.com/yazeed/proc-cli/archive/v2.5.0.tar.gz
-	sha256sums = 10e7056309191d2a65e7b39f77d1e89c2e35f70cf5c9c970ac5cddef3ef48450
+	source = proc-cli-2.6.0.tgz::https://github.com/yazeed/proc-cli/archive/v2.6.0.tar.gz
+	sha256sums = ed39d47204559137d44aab9bfc8d7aa64ca153be4eb9583c0a2615d61994ebb8
 
 pkgname = proc-cli

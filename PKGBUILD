@@ -6,7 +6,7 @@ _appname=${_pkgname%-cli}
 pkgname=${_pkgname}
 pkgdesc="Semantic CLI tool for process management. Target by port, PID, name or path."
 
-pkgver=2.5.0
+pkgver=2.6.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -25,7 +25,7 @@ replaces=("${pkgname%-cli}")
 options=('!lto' '!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('10e7056309191d2a65e7b39f77d1e89c2e35f70cf5c9c970ac5cddef3ef48450')
+sha256sums=('ed39d47204559137d44aab9bfc8d7aa64ca153be4eb9583c0a2615d61994ebb8')
 
 prepare() {
 	cd "${_pkgname}-${pkgver}" || exit
