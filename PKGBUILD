@@ -2,7 +2,7 @@
 
 pkgname=freefilesync-bin
 _pkgname=freefilesync
-pkgver=14.11
+pkgver=14.14
 pkgrel=1
 pkgdesc="Folder comparison and synchronization"
 arch=("i686" "x86_64")
@@ -26,7 +26,7 @@ source=(
 )
 sha256sums=(
     "21ad62ebf8659bb49a27d1cb1ff29fb7073f206a0ebd4c44340a9afa2b7da218"
-    "f6fafae17bf45f471b8f6e7b3d7df7186aa7bde8ef395adc790917e642486bb0"
+    "201e9d704cc27e5489ef7ea2e8aaac04e84621401131719d96a46962c4836478"
 )
 options=(!strip !debug)
 install=".install"
