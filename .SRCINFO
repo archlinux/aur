@@ -1,6 +1,6 @@
 pkgbase = open-city-builder-bin
 	pkgdesc = City building on Linux, on your own installed copy of the game (GOG, Steam or disc edition)
-	pkgver = 0.1.2
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/codingncaffeine/Open-City-Builder
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = open-city-builder-bin
 	optdepends = xdg-desktop-portal: the folder picker through the desktop
 	provides = open-city-builder
 	conflicts = open-city-builder
-	noextract = open-city-builder-0.1.2-linux-x64.tar.gz
+	noextract = open-city-builder-0.1.3-linux-x64.tar.gz
 	options = !strip
-	source = https://github.com/codingncaffeine/Open-City-Builder/releases/download/v0.1.2/open-city-builder-0.1.2-linux-x64.tar.gz
-	sha256sums = 2fca6a7dacb975554c0d96231ebf10ca35b5d24cef70b5ed2a0dc5e801062938
+	source = https://github.com/codingncaffeine/Open-City-Builder/releases/download/v0.1.3/open-city-builder-0.1.3-linux-x64.tar.gz
+	sha256sums = af6aaa46cd15a2e5e992df3ddd05ad7664effb7893f6298cbc74144dbf1c5b4f
 
 pkgname = open-city-builder-bin
