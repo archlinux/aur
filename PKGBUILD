@@ -1,4 +1,5 @@
-# Maintainer: ooxx
+# Maintainer: Umar Alfarouk <medrivia@gmail.com>
+# Co-Maintainer: ooxxcc <chinazp1@gmail.com>
 # Upstream: https://github.com/followcat/hc-tui
 
 pkgname=hc-tui-bin
