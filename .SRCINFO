@@ -1,6 +1,6 @@
 pkgbase = atomdrift-scan
 	pkgdesc = ML-powered malware classification using cleave static analysis
-	pkgver = 2.13.0
+	pkgver = 3.0.0
 	pkgrel = 1
 	url = https://github.com/atomdrift-project/scan
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = atomdrift-scan
 	provides = atomscan
 	provides = ascan
 	options = !lto
-	source = atomdrift-scan-2.13.0.tar.gz::https://github.com/atomdrift-project/scan/archive/v2.13.0.tar.gz
-	sha256sums = 51ef3a34ea283be2f5e455e8ec4c3bf1381dd67d10b8e72e64f5b8bb9c3d183a
+	source = atomdrift-scan-3.0.0.tar.gz::https://github.com/atomdrift-project/scan/archive/v3.0.0.tar.gz
+	sha256sums = 1ab674483cd5008c8b6798b9c1f30f64fd84bf8dd0390acfacd9acdc97b06038
 
 pkgname = atomdrift-scan
