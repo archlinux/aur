@@ -1,7 +1,7 @@
 # Maintainer: Misaka13514 <Misaka13514 at gmail dot com>
 _pkgname=python-client
 pkgname="python-appium-$_pkgname"
-pkgver=6.7.7
+pkgver=6.7.8
 pkgrel=1
 pkgdesc="Python language bindings for Appium"
 arch=('any')
@@ -11,7 +11,7 @@ depends=('python' 'python-selenium' 'python-typing_extensions')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools' 'python-hatchling')
 # checkdepends=('python-pytest' 'python-httpretty' 'python-mock')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('20ffab33ffdb038cb171609374b51716b2926a7261aff8ee4ec34e8f7f71a4c4')
+sha256sums=('234a4492cd2b65a6ab493add0dad2289065abdbe06b89e8f4bef68a40024ec9a')
 
 build() {
   cd $_pkgname-$pkgver
