@@ -5,7 +5,7 @@
 
 pkgname=ladybird
 epoch=1
-pkgver=2026.50.2
+pkgver=2026.51.0
 pkgrel=1
 pkgdesc='Truly independent web browser'
 arch=(x86_64)
@@ -16,7 +16,7 @@ makedepends=(autoconf-archive automake cmake git libtool lld make nasm ninja pat
 options=('!lto' '!debug' '!buildflags' '!staticlibs' '!emptydirs')
 source=(
   "git+$url#tag=${pkgver}"
-  "git+https://github.com/microsoft/vcpkg.git#commit=944dee83774536dd280cf459f41989584b9ef86a" # vcpkg.json:builtin-baseline
+  "git+https://github.com/microsoft/vcpkg.git#commit=50148a28eff131ab790ec49383ac5d27ebb2ea59" # vcpkg.json:builtin-baseline
   "hb-fc-whole-archive.patch"
   "gcc-build.patch"
 )
