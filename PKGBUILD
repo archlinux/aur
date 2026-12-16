@@ -4,7 +4,7 @@
 # sha256sums and pushes it here. Send changes there.
 
 pkgname=ibus-ngosen
-pkgver=1.9.0
+pkgver=1.9.1
 pkgrel=1
 pkgdesc="Ngó Sen, a Vietnamese input method for IBus"
 arch=('x86_64')
@@ -18,7 +18,7 @@ conflicts=('fcitx5-ngosen')
 options=('!debug')
 # The release tarball, unlike the tag archive, carries the ngosen submodule.
 source=("$pkgname-$pkgver-$pkgrel.tar.gz::$url/releases/download/$pkgname-$pkgver-$pkgrel/$pkgname-$pkgver.tar.gz")
-sha256sums=('e2a3a5854e19101cc2022da0fa3b7b5016fe11f9733767d305ed134d1994a41b')
+sha256sums=('413dc6ad383b258b443fefc08ad77158bd68563cbd1fa43edd4a6f7779d52229')
 
 build() {
     cmake -S "$pkgname-$pkgver" -B build \
