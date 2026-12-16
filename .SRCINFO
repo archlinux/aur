@@ -1,13 +1,19 @@
 pkgbase = mostaqem
-	pkgdesc = An Islamic app
-	pkgver = .2.7.0
+	pkgdesc = Quran player for the desktop
+	pkgver = 2.8.0
 	pkgrel = 1
+	epoch = 1
 	url = https://github.com/Mostaqem/mostaqem_desktop
 	arch = x86_64
-	license = GNU-V3
+	license = LicenseRef-MCL
+	depends = gtk3
 	depends = mpv
 	depends = zenity
-	source = mostaqem-linux-.2.7.0-x86_64.tar.gz::https://github.com/Mostaqem/mostaqem_desktop/releases/download/v.2.7.0/mostaqem-linux-x86_64.tar.gz
-	sha256sums = 2b1f7d5cf94d76cfffeae46b5acfa46ec2dbc07c4c4608bcceb42e952835407e
+	options = !strip
+	options = !debug
+	source = mostaqem-2.8.0-x86_64.tar.gz::https://github.com/Mostaqem/mostaqem_desktop/releases/download/v2.8.0/mostaqem-linux-x86_64.tar.gz
+	source = LICENSE-2.8.0::https://raw.githubusercontent.com/Mostaqem/mostaqem_desktop/v2.8.0/LICENSE
+	sha256sums = 48e8bc79d911a0d7a2671ef202eae4aa4f80901ba2d7dee9f0ef6099c0a93080
+	sha256sums = afec9a3e5b75116f4cbf80cacc57b33eed5ad8abf86d1284f101b614fac98856
 
 pkgname = mostaqem
