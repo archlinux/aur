@@ -1,7 +1,7 @@
 # Maintainer: Fred Mitchell <fred at atomlogik dot de>
 
 pkgname=mitchell-gravity-set
-pkgver=0.2.2.2
+pkgver=0.2.2.3
 pkgrel=1
 pkgdesc="The Mitchell Gravity Set: explore a 3D fractal of Newtonian gravity, live"
 arch=('x86_64')
@@ -19,7 +19,7 @@ makedepends=('ghc' 'ghc-static' 'cabal-install')
 # GHC binaries carry no debug info: a -debug package would be empty.
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('72adb3c5b18359646157f9da4045e4ed285e7d3ff9b260fa0b03d1f2bcd11098')
+sha256sums=('13e5f464ab3536db0db9491c1246c51ab59a3d52ad5916325717c64ded5f431f')
 
 _srcdir() { echo "$srcdir/mitchell-gravity-set-hs-$pkgver"; }
 
