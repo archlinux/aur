@@ -1,3 +1,5 @@
-src
-pkg
-v*.tar.gz
+*
+
+!.gitignore
+!.SRCINFO
+!PKGBUILD

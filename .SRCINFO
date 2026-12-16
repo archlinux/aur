@@ -1,13 +1,14 @@
 pkgbase = passbolt-cli
 	pkgdesc = Passbolt CLI tool
-	pkgver = 0.5.1
+	pkgver = 0.5.3
 	pkgrel = 1
 	url = https://github.com/passbolt/go-passbolt-cli
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = go
-	source = https://github.com/passbolt/go-passbolt-cli/archive/refs/tags/v0.5.1.tar.gz
-	sha256sums = 845383bb8c33ec97d1e708a3e5a7a9475c970d977876faa307271d2d6ff77115
+	depends = glibc
+	source = passbolt-cli-0.5.3.tar.gz::https://github.com/passbolt/go-passbolt-cli/archive/refs/tags/v0.5.3.tar.gz
+	sha256sums = e9150c09cd05d78b666cfdbe8475dd0124bbd8a4719561411a9ec82ea1980893
 
 pkgname = passbolt-cli

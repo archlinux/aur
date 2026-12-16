@@ -2,15 +2,16 @@
 
 pkgname=passbolt-cli
 _pkgname=go-passbolt-cli
-pkgver=0.5.1
+pkgver=0.5.3
 pkgrel=1
 pkgdesc='Passbolt CLI tool'
 arch=('x86_64' 'aarch64')
 url="https://github.com/passbolt/go-passbolt-cli"
 license=('MIT')
+depends=('glibc')
 makedepends=('go')
-source=("https://github.com/passbolt/$_pkgname/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('845383bb8c33ec97d1e708a3e5a7a9475c970d977876faa307271d2d6ff77115')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/passbolt/$_pkgname/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('e9150c09cd05d78b666cfdbe8475dd0124bbd8a4719561411a9ec82ea1980893')
 
 prepare() {
   cd "$srcdir/$_pkgname-$pkgver"
@@ -31,12 +32,13 @@ build() {
   export CGO_CXXFLAGS="${CXXFLAGS}"
   export CGO_LDFLAGS="${LDFLAGS}"
   export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
-  go build -ldflags "-linkmode=external -X=main.version=${pkgver} -X=main.date=$(date -u +"%Y-%m-%dT%H:%M:%SZ")" -o build .
+  go build -ldflags "-linkmode=external -X=main.version=${pkgver} -X=main.date=$(date -u -d "@${SOURCE_DATE_EPOCH}" +"%Y-%m-%dT%H:%M:%SZ")" -o build .
 }
 
 package() {
   cd "$srcdir/$_pkgname-$pkgver"
   install -Dm755 build/$_pkgname "$pkgdir"/usr/bin/passbolt
+  install -Dm644 LICENSE "$pkgdir"/usr/share/licenses/$pkgname/LICENSE
   # Completions
   install -Dm644 completion/bash "$pkgdir"/usr/share/bash-completion/completions/passbolt
   install -Dm644 completion/zsh "$pkgdir"/usr/share/zsh/site-functions/_passbolt
