@@ -1,6 +1,6 @@
 pkgbase = darkly-art-bin
 	pkgdesc = Forbidden Editor for Artists
-	pkgver = 0.10.0
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/darkly-art/darkly
 	arch = x86_64
@@ -40,11 +40,11 @@ pkgbase = darkly-art-bin
 	optdepends = libva: hardware video decoding
 	optdepends = gtk4: --gtk-version=4 support
 	optdepends = lsb-release: distribution detection
-	provides = darkly-art=0.10.0
+	provides = darkly-art=0.12.0
 	conflicts = darkly-art
 	options = !strip
 	options = !debug
-	source = darkly-art-bin-v0.10.0.deb::https://github.com/darkly-art/darkly/releases/download/v0.10.0/darkly-desktop_0.10.0_amd64.deb
-	sha256sums = c74ec6621ed3e6323c5c9d7fc0b612f58d46e336af0a9dde200b0e9255f90c87
+	source = darkly-art-bin-v0.12.0.deb::https://github.com/darkly-art/darkly/releases/download/v0.12.0/darkly-desktop_0.12.0_amd64.deb
+	sha256sums = 1379ae20a8e8ef143a26026044a8ffaf750ba805bb8bfbcf09597601f4827bfa
 
 pkgname = darkly-art-bin

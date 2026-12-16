@@ -1,7 +1,7 @@
 # Maintainer: Nyefan <archuserrepository at nyefan dot org>
 
 pkgname="darkly-art-bin"
-pkgver="0.10.0"
+pkgver="0.12.0"
 pkgrel="1"
 pkgdesc="Forbidden Editor for Artists"
 arch=("x86_64")
@@ -32,7 +32,7 @@ optdepends=(
 provides=("darkly-art=${pkgver}")
 conflicts=("darkly-art")
 source=("${pkgname}-v${pkgver}.deb::https://github.com/darkly-art/darkly/releases/download/v${pkgver}/darkly-desktop_${pkgver}_amd64.deb")
-sha256sums=("c74ec6621ed3e6323c5c9d7fc0b612f58d46e336af0a9dde200b0e9255f90c87")
+sha256sums=('1379ae20a8e8ef143a26026044a8ffaf750ba805bb8bfbcf09597601f4827bfa')
 
 prepare() {
   pushd "${srcdir}" >/dev/null
