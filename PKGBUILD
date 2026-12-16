@@ -1,6 +1,6 @@
 # Maintainer: Bolt J Woofson <labs@boop.no>
 pkgname=brum
-pkgver=1.28.0
+pkgver=1.29.0
 pkgrel=1
 pkgdesc="Multi-Pane Web Environment (File Commander/Manager) - By Woofson"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ backup=('etc/brum/config.toml')
 makedepends=('cargo' 'rust' 'pkgconf')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('5b7b402982d459051bd8dc092fa61df073e1400687f45d6b08da3d86794a7e57')
+sha256sums=('e576aa23a2d5390292e9019f0773b9a6dda70e12ae40fc3d8fcbad164d120eee')
 
 prepare() {
     cd "$pkgname-$pkgver"
