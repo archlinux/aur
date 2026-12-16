@@ -3,7 +3,7 @@
 # Contributor: korjjj <korjjj+aur[at]gmail[dot]com>
 
 pkgname=gns3-server
-pkgver=3.1.0a7
+pkgver=3.1.0a8
 pkgrel=1
 pkgdesc='GNS3 network simulator, Server package'
 arch=(x86_64 aarch64)
@@ -21,9 +21,9 @@ depends=(
     python-distro
     python-email-validator
     python-fastapi
-    python-greenlet
     python-jinja
     python-joserfc
+    python-ldap3
     python-magic
     python-mcp
     python-platformdirs
@@ -61,9 +61,9 @@ install="$pkgname".install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
         "$pkgname@.service"
         fix_requirements_for_Arch.patch)
-sha256sums=('019f67c60dc50f21dfc1baee0c49505b47b6a6fcb517900d731bdaf01abe2e17'
+sha256sums=('ead41ea48961d3c1abab76418c80327d9a0f9d84f83a9b97da0aff9781c516ef'
             'b43f0ead963a06e613d3303d2c66372b57f46c750b3d6df20eb99c11078de65f'
-            '87ac2e965700514dc033bbd6e6bfc32db4d7d3f243f75c3de8a197c7d664f9d1')
+            '2e8093e3d7c43d9fedd86164abb58f1331ad8fcec7a66527657747450d79d109')
 
 prepare() {
     cd "$pkgname-$pkgver"
