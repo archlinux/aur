@@ -1,7 +1,7 @@
 pkgbase = gridcoinresearch-git
 pkgdesc = A cryptocurrency that rewards users for participating on the BOINC network
 pkgver = 5.5.3.0
-pkgrel = 1
+pkgrel = 3
 url = https://gridcoin.us
 arch = x86_64
 arch = i686

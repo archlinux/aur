@@ -5,7 +5,7 @@
 
 pkgbase=gridcoinresearch-git
 pkgname=(gridcoinresearch-qt-git gridcoinresearchd-git)
-pkgrel=2
+pkgrel=3
 pkgver=5.5.3.0
 pkgdesc="A cryptocurrency that rewards users for participating on the BOINC network"
 makedepends=('git' 'cmake' 'boost' 'qt6-tools' 'qt6-5compat')
