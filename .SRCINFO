@@ -1,6 +1,6 @@
 pkgbase = dbx-bin
 	pkgdesc = Open-source, lightweight, cross-platform database client. Supports MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, ClickHouse, SQL Server
-	pkgver = 0.6.81
+	pkgver = 0.6.82
 	pkgrel = 1
 	url = https://github.com/t8y2/dbx
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = dbx-bin
 	conflicts = dbx
 	options = !strip
 	options = !debug
-	source_x86_64 = dbx_0.6.81_amd64.deb::https://github.com/t8y2/dbx/releases/download/v0.6.81/dbx_0.6.81_amd64.deb
-	sha256sums_x86_64 = 597b28d3b4fbc8f923cead1251d8e5d295ce2633046b9bb38eac0ea3740f479b
+	source_x86_64 = dbx_0.6.82_amd64.deb::https://github.com/t8y2/dbx/releases/download/v0.6.82/dbx_0.6.82_amd64.deb
+	sha256sums_x86_64 = f4fe2b82981f05b3e0ed3540ded5be308cc1aa93f04a4408afed17cbdc5c6d7a
 
 pkgname = dbx-bin
