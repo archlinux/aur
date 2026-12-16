@@ -1,6 +1,6 @@
 pkgbase = xsystem4-git
 	pkgdesc = This is a cross-platform implementation of AliceSoft's System 4 engine
-	pkgver = 1.0.0.r223.g5bb36c7
+	pkgver = 1.0.0.r367.g5977ad9
 	pkgrel = 1
 	url = https://github.com/nunuhara/xsystem4
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = xsystem4-git
 	depends = libwebp
 	depends = sdl2
 	depends = zlib
-	provides = xsystem4=1.0.0.r223.g5bb36c7
+	provides = xsystem4=1.0.0.r367.g5977ad9
 	conflicts = xsystem4
 	source = xsystem4-git::git+https://github.com/nunuhara/xsystem4.git
 	sha256sums = SKIP
