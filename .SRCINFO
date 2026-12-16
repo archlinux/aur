@@ -1,7 +1,7 @@
 pkgbase = kryshell
 	pkgdesc = A cross-platform shell with Bash syntax, smart completions and a POSIX mode
-	pkgver = 0.1.0
-	pkgrel = 2
+	pkgver = 0.1.1
+	pkgrel = 1
 	url = https://github.com/R4ZXRN3T/kryshell
 	install = kryshell.install
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = kryshell
 	optdepends = starship: starship prompt (KRYSHELL_PROMPT=starship)
 	conflicts = kryshell-bin
 	options = !debug
-	source = kryshell-0.1.0.tar.gz::https://github.com/R4ZXRN3T/kryshell/archive/refs/tags/0.1.0.tar.gz
-	sha256sums = df4b2bf9428e6309fc3c2afb3b5673fab082775808a227767ce6cf00c81d684a
+	source = kryshell-0.1.1.tar.gz::https://github.com/R4ZXRN3T/kryshell/archive/refs/tags/0.1.1.tar.gz
+	sha256sums = d103ca362630cad823c9a0f5ed58ac4614677f956a52c71a6367215ac73319eb
 
 pkgname = kryshell
