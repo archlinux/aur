@@ -1,6 +1,6 @@
 pkgbase = python-sqladmin
 	pkgdesc = SQLAlchemy Admin for FastAPI and Starlette
-	pkgver = 0.33.0
+	pkgver = 0.34.0
 	pkgrel = 1
 	url = https://smithyhq.github.io/sqladmin/
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = python-sqladmin
 	depends = python-wtforms
 	depends = python-python-multipart
 	depends = python-sqlalchemy
-	source = python-sqladmin-0.33.0.zip::https://github.com/smithyhq/sqladmin/archive/refs/tags/0.33.0.zip
-	sha256sums = 871d8234c55d9346b27ac289f7f8761680c446ec7349173ebde9972dc5ea413c
+	source = python-sqladmin-0.34.0.zip::https://github.com/smithyhq/sqladmin/archive/refs/tags/0.34.0.zip
+	sha256sums = 77a0635e1d935338f054d250c67d9eef17e49ec907e94ea6b22c7948a26ecf55
 
 pkgname = python-sqladmin

@@ -1,7 +1,7 @@
 # Maintainer: Agil Mammadov <mammadovagil@proton.me>
 pkgname=python-sqladmin
 _pkgname=${pkgname#python-}
-pkgver=0.33.0
+pkgver=0.34.0
 pkgrel=1
 pkgdesc="SQLAlchemy Admin for FastAPI and Starlette"
 arch=("any")
@@ -10,7 +10,7 @@ license=("BSD-3-Clause")
 depends=(python python-starlette python-jinja python-wtforms python-python-multipart python-sqlalchemy)
 makedepends=(python-build python-uv-build python-installer python-wheel)
 source=("${pkgname}-${pkgver}.zip::https://github.com/smithyhq/sqladmin/archive/refs/tags/$pkgver.zip")
-sha256sums=('871d8234c55d9346b27ac289f7f8761680c446ec7349173ebde9972dc5ea413c')
+sha256sums=('77a0635e1d935338f054d250c67d9eef17e49ec907e94ea6b22c7948a26ecf55')
 
 build() {
 	cd $srcdir/${_pkgname}-$pkgver
