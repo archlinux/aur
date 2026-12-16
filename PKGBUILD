@@ -1,8 +1,8 @@
 # Maintainer: Sqrilizz <https://github.com/Sqrilizz>
 
 pkgname=ffind-rs
-pkgver=0.5.0
-pkgrel=2
+pkgver=0.5.1
+pkgrel=1
 pkgdesc="High-performance, multi-threaded file finder for Linux with gitignore support and fuzzy matching"
 arch=(x86_64)
 url="https://github.com/f-toolbox/ffind"
@@ -35,5 +35,6 @@ check() {
 package() {
   cd "$pkgname"
   install -Dm 755 target/release/ffind -t "$pkgdir/usr/bin"
+  install -Dm 644 docs/ffind.1 -t "$pkgdir/usr/share/man/man1"
   install -Dm 644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
 }
