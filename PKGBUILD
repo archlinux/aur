@@ -2,12 +2,20 @@
 # KRDC with an integrated AI assistant panel: a right-hand chat dock that can
 # screenshot the remote machine and drive its mouse and keyboard, with one
 # conversation per connection. The AI code lives entirely in ai/ plus small
-# hooks; upstream is otherwise untouched. Patch applies to the pinned commit;
-# to refresh, re-diff against a newer upstream commit at ../krdc.
+# hooks; upstream is otherwise untouched. Also carries a client-side dark mode
+# filter (SmartInvert) and an opt-in RDP certificate verification bypass.
+#
+# The patch is generated from the source branch, not edited by hand:
+#   https://github.com/Teejer/krdc-ai  branch ai-assistant, which combines the
+#   AI assistant, the dark mode filter and the certificate setting
+# Diff it on top of the pinned upstream commit, e.g.
+#   git diff <upstream-commit>..ai-assistant > krdc-ai.patch
+# Editing the patch directly once worked, but it left the branch behind and
+# nearly lost those fixes on the next refresh; land fixes on the branch first.
 pkgname=krdc-ai
-_commit=318f9f035bcdde5f8d26fc4bfa5c71e2c1177c58
+_commit=a049d064d2556ccab52cd16a1d7da15cf45dacd7
 pkgver=27.03.70
-pkgrel=2
+pkgrel=3
 pkgdesc="KDE Remote Desktop Client with an integrated AI assistant panel and a client-side dark mode filter"
 arch=('x86_64')
 url="https://invent.kde.org/network/krdc"

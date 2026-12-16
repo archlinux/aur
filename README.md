@@ -16,9 +16,10 @@ section pointing at Ollama) carries over unchanged.
 
 ## Updating to a newer KRDC
 
-The AI work lives on the `ai-assistant` branch of `../krdc` as a six-commit
-series (core API → focus bugfix → RDP backend → panel → main-window wiring →
-engine test). The package patch is just that range squashed:
+The AI work lives on the `ai-assistant` branch of `../krdc` — a combined
+series carrying the assistant panel, the SmartInvert dark mode filter and the
+RDP certificate setting (the old separate `dark-mode-filter` branch was
+folded into it). The package patch is just that range squashed:
 
 1. In `../krdc`: `git fetch`, rebase the branch onto the new upstream commit
    (`git rebase --onto <new-upstream> origin/master~0 ai-assistant` or resolve
@@ -26,7 +27,7 @@ engine test). The package patch is just that range squashed:
 2. Regenerate the patch:
    ```bash
    cd ../krdc
-   git diff origin/master..ai-assistant > ../pkg/krdc-ai.patch
+   git diff <new upstream commit>..ai-assistant > ../pkg/krdc-ai.patch
    ```
 3. Update `_commit` (the new upstream base), `pkgver` (see
    `RELEASE_SERVICE_VERSION_*` in CMakeLists.txt) and `pkgrel=1`.
