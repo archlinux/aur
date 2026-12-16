@@ -6,7 +6,7 @@ _appname=zl
 pkgname=${_gitname}-bin
 pkgdesc="A modern ls alternative written in Zig"
 
-pkgver=0.1.25
+pkgver=0.1.26
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -31,8 +31,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/downloa
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
 sha256sums=('9c0a6c94f40f34bf1b51524252e46b8952e0f7631ef9170e35ce7b032e3d4ed2'
             '0cc8677757eeadbb8743f51a8a5302af7af538ea75c0b8e1b301d277d0280c08')
-sha256sums_x86_64=('efb1b55cf163d859376a5364366671bd7ac717c5422d7f5ef5cb2271a1dda988')
-sha256sums_aarch64=('c751c03ae58d5ded4a619eaed05d1b295eb0afc6cb168ea4f977a4bb58980a10')
+sha256sums_x86_64=('4982242ecf3b58a4727a87e21a9284a829972e239a46056ca5f720cf752ee6f8')
+sha256sums_aarch64=('b728f8ac0d7cabe958c0a8272a69e5bcd78e5c9c34625cbbcaffc3ced3f3414c')
 
 
 case ${CARCH} in
