@@ -1,13 +1,13 @@
 pkgbase = dux-mail-git
 	pkgdesc = Multi-account Linux mail app (Gmail, Graph, IMAP/SMTP) with Go daemon, Quickshell UI, rich composer, and MCP server (git)
 	pkgver = r126.edb1e01
-	pkgrel = 5
+	pkgrel = 6
 	url = https://github.com/arqueon/dux-mail
 	install = dux-mail.install
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-or-later
-	makedepends = go
+	makedepends = go>=2:1.27
 	makedepends = git
 	depends = quickshell
 	depends = xdg-utils
