@@ -1,10 +1,10 @@
 # Maintainer: blazebsc <blakeisfruity at proton dot me>
 # Maintainer: ofatrii <pub@oftr.me>
 pkgname=froststrap
-_tag='v2.0.9'
+_tag='v2.0.11'
 pkgver=${_tag#v}
 pkgver=${pkgver//-/.}
-pkgrel=3
+pkgrel=1
 pkgdesc="A fork of Fishstrap/Bloxstrap, focused on performance and customization"
 arch=('x86_64')
 url="https://github.com/Froststrap/Froststrap"
