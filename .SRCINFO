@@ -1,6 +1,6 @@
 pkgbase = high-tide
 	pkgdesc = Linux client for TIDAL streaming service
-	pkgver = 1.16.0
+	pkgver = 1.17.1
 	pkgrel = 1
 	url = https://github.com/Nokse22/high-tide
 	arch = any
@@ -27,8 +27,8 @@ pkgbase = high-tide
 	depends = python-urllib3
 	depends = xdg-desktop-portal
 	optdepends = alsa-utils: Advanced details in ALSA device picker
-	source = high-tide-1.16.0.tar.gz::https://github.com/Nokse22/high-tide/archive/refs/tags/v1.16.0.tar.gz
-	sha256sums = bba6158b17feefd059ab3b1434e1a0982a3538094da6522928d1ce8a8c00d792
-	b2sums = 7b7e845b140b9afe072b9b327efa7c2a882d82d1ae18379608b9656d14c7704f0d719090f6c4048416b89f823596431723be50748467c3e03ad3b45db00b92cf
+	source = high-tide-1.17.1.tar.gz::https://github.com/Nokse22/high-tide/archive/refs/tags/v1.17.1.tar.gz
+	sha256sums = 7dbf663f8a99aa6b489d3457d34ba1e9e3e4056e5d164e0ca5bcdc6d3aeb78d2
+	b2sums = 900e9a319a37ef8656497e5a6541c0978e58cbb42b5550557a45cce38ed7ad2a5984bae3a061c09432daee2028b3f008e9d7d2dd4893a33e87af5136139881e4
 
 pkgname = high-tide
