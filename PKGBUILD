@@ -2,18 +2,19 @@
 
 _gitname=dwmblocks-async
 pkgname=sarbs-dwmblocks-async-git
-pkgver=2026.05.01.r84.g2e64357
+pkgver=2026.12.02.r85.g22a3ea1
 pkgrel=1
 pkgdesc="Asynchrone, modulare Statusbar für dwm (Teil von SARBS)"
 arch=('x86_64')
 url="https://codeberg.org/Sergius/dwmblocks-async"
 license=('GPL-2.0-or-later')
-depends=('libxcb')
+depends=('libxcb' 'xcb-util')
 makedepends=('git' 'pkgconf')
 provides=('dwmblocks-async')
 conflicts=('dwmblocks-async')
 source=("git+$url")
 sha256sums=('SKIP')
+options=(!debug)
 
 pkgver() {
   cd "$_gitname"

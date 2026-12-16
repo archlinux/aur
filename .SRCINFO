@@ -1,6 +1,6 @@
 pkgbase = sarbs-dwmblocks-async-git
 	pkgdesc = Asynchrone, modulare Statusbar für dwm (Teil von SARBS)
-	pkgver = 2026.05.01.r84.g2e64357
+	pkgver = 2026.12.02.r85.g22a3ea1
 	pkgrel = 1
 	url = https://codeberg.org/Sergius/dwmblocks-async
 	arch = x86_64
@@ -8,8 +8,10 @@ pkgbase = sarbs-dwmblocks-async-git
 	makedepends = git
 	makedepends = pkgconf
 	depends = libxcb
+	depends = xcb-util
 	provides = dwmblocks-async
 	conflicts = dwmblocks-async
+	options = !debug
 	source = git+https://codeberg.org/Sergius/dwmblocks-async
 	sha256sums = SKIP
 
