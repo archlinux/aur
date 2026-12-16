@@ -17,7 +17,8 @@ pkgdesc="A Library for Large Linear Classification"
 arch=('x86_64')
 url="https://www.csie.ntu.edu.tw/~cjlin/liblinear/"
 license=('BSD-3-Clause')
-makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+makedepends=('python-build' 'python-installer' 'python-numpy' 'python-scipy' 'python-setuptools'
+             'python-wheel')
 source=("https://www.csie.ntu.edu.tw/~cjlin/$pkgbase/$pkgbase-$pkgver.tar.gz"
         "liblinear-use-makepkg-flags.patch")
 sha256sums=('e5eeafe2159c41148b59304da2ba0ed12648e3d491ce2b9625058e174e96ca29'
