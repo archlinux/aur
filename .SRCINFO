@@ -1,6 +1,6 @@
 pkgbase = plays-bin
 	pkgdesc = Video and audio player that plays many files at once (prebuilt binary)
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/velocityzen/Plays
 	arch = x86_64
@@ -20,9 +20,9 @@ pkgbase = plays-bin
 	depends = zlib
 	options = !strip
 	options = !debug
-	source_x86_64 = Plays-0.7.0-linux-x86_64.tar.gz::https://github.com/velocityzen/Plays/releases/download/0.7.0/Plays-0.7.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 81cc551d01e0ed3079cddec7b18d916b002d46a138a3fefbe458d10c1970c6d6
-	source_aarch64 = Plays-0.7.0-linux-aarch64.tar.gz::https://github.com/velocityzen/Plays/releases/download/0.7.0/Plays-0.7.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 9116514b07c193185584ac6edd1f780b2857aa10b935442601af099ac981487a
+	source_x86_64 = Plays-0.8.0-linux-x86_64.tar.gz::https://github.com/velocityzen/Plays/releases/download/0.8.0/Plays-0.8.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 0b056e453a4933bd93e67c44677113f2e305db3a662a7bc4657ef8600715d72b
+	source_aarch64 = Plays-0.8.0-linux-aarch64.tar.gz::https://github.com/velocityzen/Plays/releases/download/0.8.0/Plays-0.8.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 9652491ac434a027aae6292fa4904c16e546a2eddc2cc99e1b573f11b11ba84e
 
 pkgname = plays-bin
