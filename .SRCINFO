@@ -1,7 +1,7 @@
 pkgbase = ingress2gateway
 	pkgdesc = translate Ingress and provider-specific resources (CRDs) to Gateway API resources.
 	pkgver = 1.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/kubernetes-sigs/ingress2gateway
 	arch = x86_64
 	license = Apache-2.0

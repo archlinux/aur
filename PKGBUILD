@@ -2,7 +2,7 @@
 pkgname="ingress2gateway"
 # renovate: datasource=github-releases depName=kubernetes-sigs/ingress2gateway
 pkgver=1.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc="translate Ingress and provider-specific resources (CRDs) to Gateway API resources."
 arch=('x86_64')
 url="https://github.com/kubernetes-sigs/ingress2gateway"
@@ -38,6 +38,7 @@ build() {
   fi
 
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=${url/https:\/\/}/pkg/util.} -linkmode=external" \
     -o bin/ \
     ./...
