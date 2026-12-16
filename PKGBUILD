@@ -2,7 +2,7 @@
 pkgname=kubectl-oomd
 # renovate: datasource=github-releases depName=jdockerty/kubectl-oomd
 pkgver=0.0.7
-pkgrel=4
+pkgrel=5
 pkgdesc='kubectl plugin to display the pods and containers which have recently been OOMKilled'
 arch=('x86_64' 'aarch64')
 url='https://github.com/jdockerty/kubectl-oomd'
@@ -39,6 +39,7 @@ build() {
 
   cd "${pkgname}-${pkgver}"
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=main.} -linkmode=external" \
     -o bin/ \
     ./...
