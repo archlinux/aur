@@ -1,0 +1,44 @@
+pkgbase = dux-qt-runtime-bin
+	pkgdesc = Quickshell QML runtime as a shared library with a C entry point (prebuilt)
+	pkgver = 0.4.82
+	pkgrel = 1
+	url = https://github.com/duxlabs-dev/dux-qt-runtime
+	arch = x86_64
+	arch = aarch64
+	license = LGPL-3.0-only
+	depends = cpptrace
+	depends = gcc-libs
+	depends = glib2
+	depends = libdrm
+	depends = libglvnd
+	depends = libpipewire
+	depends = libxcb
+	depends = libxkbcommon
+	depends = mesa
+	depends = pam
+	depends = polkit
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-wayland
+	depends = wayland
+	optdepends = qt6-svg: svg images and icons
+	provides = dux-qt-runtime=0.4.82
+	provides = libdux-qt-runtime.so
+	provides = libdux-qt-base.so
+	provides = dux-qt-base=0.4.82
+	conflicts = dux-qt-runtime
+	conflicts = dux-qt-runtime-git
+	conflicts = dux-qt-base
+	conflicts = dux-qt-base-git
+	conflicts = dux-qt-base-bin
+	replaces = dux-qt-base-bin
+	source = LICENSE-0.4.82::https://raw.githubusercontent.com/duxlabs-dev/dux-qt-runtime/v0.4.82/LICENSE
+	source = LICENSE-GPL-0.4.82::https://raw.githubusercontent.com/duxlabs-dev/dux-qt-runtime/v0.4.82/LICENSE-GPL
+	sha256sums = e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118
+	sha256sums = 1b3782ccad7b8614100cda30d3faf42fc39f2e97932908c543005053b654ca68
+	source_x86_64 = dux-qt-runtime-0.4.82-qt6.12.1-x86_64.tar.zst::https://github.com/duxlabs-dev/dux-qt-runtime/releases/download/v0.4.82/dux-qt-runtime-0.4.82-qt6.12.1-x86_64.tar.zst
+	sha256sums_x86_64 = daa82adccb725fbaec253a6cc55b09187496d6ecec39c6401600529b7dfaf30a
+	source_aarch64 = dux-qt-runtime-0.4.82-qt6.12.1-aarch64.tar.zst::https://github.com/duxlabs-dev/dux-qt-runtime/releases/download/v0.4.82/dux-qt-runtime-0.4.82-qt6.12.1-aarch64.tar.zst
+	sha256sums_aarch64 = 0cc33e3e50ef73ed93b0e409cdfd2d8267fb795add5b84c6a61f8fd6eb8484bc
+
+pkgname = dux-qt-runtime-bin
