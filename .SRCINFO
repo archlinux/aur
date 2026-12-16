@@ -1,0 +1,19 @@
+pkgbase = evbunpack-bin
+	pkgdesc = Rust implementation of the Enigma Virtual Box unpacker (CLI, prebuilt binary)
+	pkgver = 0.0.4
+	pkgrel = 1
+	url = https://gitlab.com/vrdons/evbunpack-rs
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = gcc-libs
+	provides = evbunpack
+	conflicts = evbunpack
+	options = !strip
+	options = !debug
+	source_x86_64 = evbunpack-x86_64-unknown-linux-gnu-0.0.4.tar.gz::https://gitlab.com/api/v4/projects/vrdons%2Fevbunpack-rs/packages/generic/evbunpack/0.0.4/evbunpack-x86_64-unknown-linux-gnu-0.0.4.tar.gz
+	sha256sums_x86_64 = 7496296682cd508f9a274ea9876e6939aa6284f0b536a3bf5553501fc0f815e4
+	source_aarch64 = evbunpack-aarch64-unknown-linux-gnu-0.0.4.tar.gz::https://gitlab.com/api/v4/projects/vrdons%2Fevbunpack-rs/packages/generic/evbunpack/0.0.4/evbunpack-aarch64-unknown-linux-gnu-0.0.4.tar.gz
+	sha256sums_aarch64 = a88133677a8caa1d3c95c4bdb8d31b8d82aeb7f8f07a5d6fa71634e46e809796
+
+pkgname = evbunpack-bin
