@@ -2,7 +2,7 @@
 
 pkgname=kiota
 pkgver=1.39.0
-pkgrel=1
+pkgrel=2
 pkgdesc='OpenAPI based HTTP client code generator'
 arch=('x86_64')
 url='https://github.com/microsoft/kiota'
@@ -30,6 +30,8 @@ prepare() {
   _dotnet_env
   # global.json pins SDK 10.0.402, newer than the SDK in extra
   rm global.json
+  sed -i 's|^  <ItemGroup>$|&\n    <PackageVersion Include="System.Text.Json" Version="11.0.1" />|' Directory.Packages.props
+  sed -i 's|^    <PackageReference Include="Azure.Monitor.OpenTelemetry.Exporter" />\r$|&\n    <PackageReference Include="System.Text.Json" />\r|' "${_project}"
   dotnet restore "${_project}" --disable-build-servers
 }
 

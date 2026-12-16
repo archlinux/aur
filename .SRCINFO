@@ -1,7 +1,7 @@
 pkgbase = kiota
 	pkgdesc = OpenAPI based HTTP client code generator
 	pkgver = 1.39.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/microsoft/kiota
 	install = kiota.install
 	arch = x86_64
