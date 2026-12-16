@@ -1,6 +1,6 @@
 pkgbase = swift-bin
 	pkgdesc = Binary builds of the Swift programming language
-	pkgver = 6.4.3
+	pkgver = 6.4.4
 	pkgrel = 1
 	url = https://www.swift.org/
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = swift-bin
 	provides = swift-language
 	replaces = swift-language-bin
 	options = !strip
-	source_x86_64 = https://download.swift.org/swift-6.4.3-release/ubi10/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE-ubi10.tar.gz
-	sha256sums_x86_64 = 9ce6ec35b13bf5cb106ae67fa940a7e68939da0d677ca49352a079bab28e3deb
-	source_aarch64 = https://download.swift.org/swift-6.4.3-release/ubi10-aarch64/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE-ubi10-aarch64.tar.gz
-	sha256sums_aarch64 = 7bf5e3121626d2f9bcb0eb7ca144fea663f89b9d1ca621bddcbc47ac6c137d87
+	source_x86_64 = https://download.swift.org/swift-6.4.4-release/ubi10/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE-ubi10.tar.gz
+	sha256sums_x86_64 = c32f27b43f66de930e0e2957b20bdac41c5453845cc40ceca092e0c8ff48e764
+	source_aarch64 = https://download.swift.org/swift-6.4.4-release/ubi10-aarch64/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE-ubi10-aarch64.tar.gz
+	sha256sums_aarch64 = 9ea233822171cb79d6caaef706ccd0bea29894f9131f0da0c8b89f81ab8281e0
 
 pkgname = swift-bin
