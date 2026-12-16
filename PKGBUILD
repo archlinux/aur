@@ -3,35 +3,30 @@
 _pkgname=thunar-volman
 pkgname=${_pkgname}-devel
 epoch=1
-pkgver=4.19.1
+pkgver=4.21.0
 pkgrel=1
 pkgdesc="automatic management for removeable devices in thunar"
 arch=('i686' 'x86_64' 'armv7h' 'aarch64')
-license=('GPL2')
+license=('GPL-2.0-or-later')
 url="https://goodies.xfce.org/projects/thunar-plugins/thunar-volman"
 groups=('xfce4-goodies-devel')
-depends=('thunar' 'hicolor-icon-theme')
-makedepends=('intltool')
+depends=('thunar' 'libnotify' 'libxfce4ui>=4.21.8' 'hicolor-icon-theme')
+makedepends=('meson' 'xfce4-dev-tools')
 conflicts=("${_pkgname}")
 provides=("${_pkgname}=${pkgver}")
 options=('!libtool')
-source=("https://archive.xfce.org/src/xfce/$_pkgname/${pkgver%.*}/$_pkgname-$pkgver.tar.bz2")
-sha256sums=('b495c8e79565317f0005c2b888aceb75080c44bcaf1a814e0524956864e1f18e')
+source=("https://archive.xfce.org/src/xfce/$_pkgname/${pkgver%.*}/$_pkgname-$pkgver.tar.xz")
+sha256sums=('e0fbce63d4d017f31a2618ed3f475b2bc69bacd74dbf3e6bfbebc543d605f5bd')
 
 build() {
-  cd "${srcdir}/${_pkgname}-${pkgver}"
-  
-  ./configure \
-    --prefix=/usr \
-    --sysconfdir=/etc \
-    --libexecdir=/usr/lib/xfce4 \
-    --localstatedir=/var \
-    --disable-static \
-    --disable-debug
-  make
+  local meson_options=(
+    --localstatedir=/var
+  )
+
+  arch-meson "${_pkgname}-${pkgver}" build "${meson_options[@]}"
+  meson compile -C build
 }
 
 package() {
-  cd "${srcdir}/${_pkgname}-${pkgver}"
-  make DESTDIR="${pkgdir}" install
+  meson install -C build --destdir "$pkgdir"
 }

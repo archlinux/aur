@@ -1,6 +1,6 @@
 pkgbase = thunar-volman-devel
 	pkgdesc = automatic management for removeable devices in thunar
-	pkgver = 4.19.1
+	pkgver = 4.21.0
 	pkgrel = 1
 	epoch = 1
 	url = https://goodies.xfce.org/projects/thunar-plugins/thunar-volman
@@ -9,14 +9,17 @@ pkgbase = thunar-volman-devel
 	arch = armv7h
 	arch = aarch64
 	groups = xfce4-goodies-devel
-	license = GPL2
-	makedepends = intltool
+	license = GPL-2.0-or-later
+	makedepends = meson
+	makedepends = xfce4-dev-tools
 	depends = thunar
+	depends = libnotify
+	depends = libxfce4ui>=4.21.8
 	depends = hicolor-icon-theme
-	provides = thunar-volman=4.19.1
+	provides = thunar-volman=4.21.0
 	conflicts = thunar-volman
 	options = !libtool
-	source = https://archive.xfce.org/src/xfce/thunar-volman/4.19/thunar-volman-4.19.1.tar.bz2
-	sha256sums = b495c8e79565317f0005c2b888aceb75080c44bcaf1a814e0524956864e1f18e
+	source = https://archive.xfce.org/src/xfce/thunar-volman/4.21/thunar-volman-4.21.0.tar.xz
+	sha256sums = e0fbce63d4d017f31a2618ed3f475b2bc69bacd74dbf3e6bfbebc543d605f5bd
 
 pkgname = thunar-volman-devel
