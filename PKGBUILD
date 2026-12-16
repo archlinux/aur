@@ -2,10 +2,10 @@
 
 pkgname=ffind-rs-bin
 pkgver=0.5.0
-pkgrel=1
+pkgrel=2
 pkgdesc="High-performance, multi-threaded file finder for Linux with gitignore support and fuzzy matching (prebuilt binary)"
 arch=(x86_64)
-url="https://github.com/Sqrilizz/ffind"
+url="https://github.com/f-toolbox/ffind"
 license=(MIT)
 provides=(ffind)
 conflicts=(ffind ffind-rs)
