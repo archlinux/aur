@@ -12,12 +12,19 @@
 # its model-revision commit sha.
 
 server:
-  host: 0.0.0.0
-  port: 8080
-  download-dir: /srv/models/rad        # where `model: <owner/name>` repo ids are fetched
-  kernels: libr4d,spechub,libavx,libgeneric,libref, #opencast
-  # set in /etc/radiance/radiance.env and then uncomment
-  # api-key-env: RADIANCE_API_KEY
+  # The engine default is 127.0.0.1 with no TLS and no auth; keep localhost unless a
+  # TLS-terminating proxy sits in front (docs/GUIDE.md). Use "::" for IPv6+IPv4.
+  host: 127.0.0.1
+  port: 8000
+  # Where `model: <owner/name>` repo ids are fetched to (server-level key; default
+  # $XDG_CACHE_HOME/radiance/hf). Files land at <download-dir>/<owner>/<name>/...
+  # Needs ReadWritePaths=/srv/models/rad in radiance.service (ProtectSystem=strict
+  # makes /srv read-only) and the dir shipped by the package. docs/GUIDE.md 3.1.
+  download-dir: /srv/models/rad
+  # Uncomment to require Authorization: Bearer <key>, with the key coming from
+  # RADIANCE_API_KEY in /etc/radiance/radiance.env (0600 root:root). An unset or
+  # empty RADIANCE_API_KEY refuses startup, same as an empty server.api-key.
+  #api-key-env: RADIANCE_API_KEY
 
 scheduler:
   # Default true: at start the server fills free VRAM with the other models, which here
@@ -34,8 +41,8 @@ memory:
 #     bundle: /srv/models/rad/ocast/control-vector.ocast
 #     profile: quality          # auto | quality | fast | agentic-safe
 #     ttc-port: 8081            # 0 = disabled; >0 = start embedded Multi-Stream TTC gateway
-#     ttc-host: 0.0.0.0
-#     backend: 0.0.0.0:8080
+#     ttc-host: 127.0.0.1
+#     backend: 127.0.0.1:8080
 
 
 # models:
