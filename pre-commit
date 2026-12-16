@@ -1,0 +1,6 @@
+#!/bin/sh
+
+set -eu
+
+makepkg --printsrcinfo > .SRCINFO
+git add .SRCINFO
