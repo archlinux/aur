@@ -2,7 +2,7 @@
 # Maintainer: Cleber Matheus <clebermatheus@outlook.com>
 
 pkgname=blivet-gui-git
-pkgver=2.6.0.r491.g89e7e77
+pkgver=2.6.0.r503.g4cb1aec
 pkgrel=1
 pkgdesc='GUI tool for storage configuration'
 arch=('any')
