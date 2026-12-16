@@ -1,6 +1,6 @@
 # Maintainer: Chris Watson (watzon)
 pkgname=sayso-bin
-pkgver=0.18.0
+pkgver=0.19.0
 pkgrel=1
 pkgdesc="Local voice dictation into any app"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ conflicts=('sayso')
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/watzon/sayso/releases/download/v$pkgver/sayso-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("https://github.com/watzon/sayso/releases/download/v$pkgver/sayso-$pkgver-linux-aarch64.tar.gz")
-sha256sums_x86_64=('c58c1041d1926b42a44cabf85a26b77023922a0588fcc0ebf4d1a8fabfb48dd9')
-sha256sums_aarch64=('829ce710d7c314c63ec4c22087b6ac751a9504cb53905cf1fa9882dcf2d59891')
+sha256sums_x86_64=('3bee80c915a79745e30fa84ff46f362a2ced6ef841007ed4e8eadc3f09e4d552')
+sha256sums_aarch64=('ba39bc941238c396dbe5de3436ba3794fd7e1cbbe36081af7be8c15908f7f53e')
 
 package() {
   cd "sayso-$pkgver-linux-$CARCH"
