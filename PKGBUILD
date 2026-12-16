@@ -2,7 +2,7 @@
 
 pkgname=python-wifit3
 _name=${pkgname#python-}
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="A standalone USB Wi-Fi auditor"
 provides=(${pkgname})
@@ -33,7 +33,7 @@ makedepends=(
 optdepends=()
 license=('GPL-2.0-only')
 source=("${_name}::git+${url}.git#tag=v$pkgver")
-sha256sums=('e133c43fd62a46073f1429e73be8fed36761abadf64ac3a33afc22e6f0821e5d')
+sha256sums=('7d27289aa94b4cff798b000dc1e320bded252607be70f83259bc153d540fa996')
 
 prepare() {
     git -C "${srcdir}/${_name}" clean -dfx
