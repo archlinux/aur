@@ -51,15 +51,15 @@ diff --git a/FreeFileSync/Source/ui/gui_status_handler.cpp b/FreeFileSync/Source
      ZEN_ON_SCOPE_EXIT(if (!refGlobalColorHook()) refGlobalColorHook() = std::make_unique<SysColorsHook>()); //*after* SetAppearance()
  
      //caveat: on macOS there are more themes than light/dark: https://developer.apple.com/documentation/appkit/nsappearance/name-swift.struct
-@@ -87,11 +87,6 @@ void zen::changeColorTheme(ColorTheme colTheme) //throw ErrorRestartRequired, Fi
+@@ -87,11 +87,6 @@ void zen::changeColorTheme(ColorTheme colTheme) //throw FileError, ErrorRestartR
  
      try
      {
 -        if (const wxApp::AppearanceResult rv = wxTheApp->SetAppearance(colTheme);
 -            rv != wxApp::AppearanceResult::Ok)
 -            assert(rv != wxApp::AppearanceResult::CannotChange), //unused since wx 3.3.4
--                   throw SysError(formatSystemError("wxApp::SetAppearance", L"", L"" /*errorMsg*/));
--                
+-            throw SysError(formatSystemError("wxApp::SetAppearance", L"", L"" /*errorMsg*/));
+-
          refGlobalColorHook() = std::make_unique<SysColorsHook>();
      }
      catch (const SysError& e) { throw FileError(_("Failed to update the color theme."), e.toString()); }
@@ -83,7 +83,7 @@ diff --git a/FreeFileSync/Source/ui/gui_status_handler.cpp b/FreeFileSync/Source
  void colorThemeCleanup();
 @@ -23,3 +25,22 @@ bool equalAppearance(ColorTheme colTheme1, ColorTheme colTheme2);
  DEFINE_NEW_FILE_ERROR(ErrorRestartRequired)
- void changeColorTheme(ColorTheme colTheme); //throw ErrorRestartRequired, FileError
+ void changeColorTheme(ColorTheme colTheme); //throw FileError, ErrorRestartRequired
  }
 +struct wxColorHook
 +{
@@ -147,7 +147,7 @@ diff --git a/FreeFileSync/Source/ui/gui_status_handler.cpp b/FreeFileSync/Source
  
      menu.popup(*this);
  }
-@@ -6036,12 +6038,12 @@ void MainDialog::updateGuiForFolderPair()
+@@ -6045,12 +6047,12 @@ void MainDialog::updateGuiForFolderPair()
      addPairCountLast_ = addPairCountOpt;
  
      wxAuiPaneInfo& dirPane = auiMgr_.GetPane(m_panelDirectoryPairs);
