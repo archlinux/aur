@@ -2,7 +2,7 @@
 # Contributor: gilcu3
 _pkgname=ctranslate2
 pkgname=python-$_pkgname-bin
-pkgver=4.9.2
+pkgver=4.9.3
 pkgrel=1
 pkgdesc="CTranslate2 is a C++ and Python library for efficient inference with Transformer models."
 arch=('x86_64' 'aarch64')
@@ -28,5 +28,5 @@ package() {
     local _wheel="_wheel_name_${CARCH}"
     python -m installer --destdir="$pkgdir" "$srcdir/${!_wheel}"
 }
-sha256sums_x86_64=('81d33ffa285c16ae5e3525d800b2c8227163b1e5ffe685416afa11b653e4aba5')
-sha256sums_aarch64=('f491a3bddb3ed129b2f6bbbab98ca39290935adba3ab2a0f1b73c25ad135ed41')
+sha256sums_x86_64=('805a9255944e0228d1efc76a2bc83b38ab60518ea85ec388732a5341e0bf75a7')
+sha256sums_aarch64=('ec9217bf9c5e429637baffc15a57e672ced511651d93bdf0b2fab4a712ce3350')
