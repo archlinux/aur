@@ -1,0 +1,22 @@
+pkgbase = unredact-tools
+	pkgdesc = See what metadata and hidden content your files leak, then scrub them locally
+	pkgver = 0.2.1
+	pkgrel = 1
+	url = https://unredact.tools
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-lxml
+	depends = python-pikepdf
+	depends = python-pillow
+	depends = python-pymupdf
+	optdepends = ffmpeg: video/audio metadata scrubbing
+	optdepends = tesseract: OCR inspection
+	source = unredact_tools-0.2.1.tar.gz::https://files.pythonhosted.org/packages/27/2c/a0cfad19f497e24a5a5d80147d66d883077a6c429068e5ee2a138e29f9f3/unredact_tools-0.2.1.tar.gz
+	sha256sums = 65b8c38c94a23425fd3ca9b34d4d39b9847ee04e9143a80421a2bee2ceddfe19
+
+pkgname = unredact-tools
