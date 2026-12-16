@@ -1,0 +1,17 @@
+pkgbase = skills-cli
+	pkgdesc = Blazing-fast Vercel Skills CLI, reborn in Rust
+	pkgver = 0.8.3
+	pkgrel = 1
+	url = https://github.com/qntx-labs/skill
+	arch = x86_64
+	license = MIT OR Apache-2.0
+	makedepends = cargo
+	depends = gcc-libs
+	depends = glibc
+	depends = git
+	optdepends = github-cli: use gh authentication token for GitHub API requests
+	options = !lto
+	source = skill-0.8.3.tar.gz::https://github.com/qntx-labs/skill/archive/refs/tags/v0.8.3.tar.gz
+	b2sums = ac89f71e7eb9ba5a7fcdf3b79af22c3eb9c5e9f814ada043d1f52cea5081c826e3cd8582e285793adb59e26312c1ef34f78387b73435d3829e2330f53314195f
+
+pkgname = skills-cli
