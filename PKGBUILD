@@ -1,10 +1,10 @@
 # Maintainer: Nym Technologies SA <contact@nymtech.net>
 
 pkgname=nym-vpn-app-bin
-pkgver=2026.17.0
+pkgver=2026.18.0
 # upstream version
-_pkgver=2026.17.0
-_release_tag=nym-vpn-v2026.17.0
+_pkgver=2026.18.0
+_release_tag=nym-vpn-v2026.18.0
 pkgrel=1
 pkgdesc='NymVPN desktop client'
 arch=('x86_64')
@@ -19,7 +19,7 @@ source=("$url/releases/download/$_release_tag/nym-vpn_${_pkgver}_linux_x64"
     'nym-vpn.desktop'
     'nym-vpn.svg')
 sha256sums=(
-    '40307ce66df40fe974fcfa33bd256e53fb76e22ebd4e692e70f0dd54e3584806' 
+    '0eae6bf4daf59658407c0542ccf2cb73c42a21a43b1dbb09d438b8a1857ac174' 
     '143fd3eb05ccc8d714cda55c83221ffe6c5f83d85d5cce8407c188a8e72952d8' 
     '8058039c52c588e38285971c4c37d50fdb8e05e50bbc19d7ffeb89d662a21f1e')
 
