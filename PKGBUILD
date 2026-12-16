@@ -1,6 +1,6 @@
 # Maintainer: Cenk Kılıç <cenk1cenk2cenk3@gmail.com>
 pkgname=hyprpilot-bin
-pkgver=4.11.0 # x-release-please-version
+pkgver=4.12.0 # x-release-please-version
 pkgrel=1
 pkgdesc="Config-driven CLI launcher that execs the vendor's native agent CLI (prebuilt binary)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ source=("$pkgname-$pkgver.tar.zst::https://github.com/hyprpilot/hyprpilot/releas
 # always carries real checksums against the freshly-uploaded
 # tarball). Local-build path: run `updpkgsums` manually after a
 # pkgver edit.
-b2sums=('9be1e103f19a90950e0bc1d506fb20a9e61a576723f2598e02c42f73ab2735a1d903eb5c8815d13669c3879abe7a837e277db35bc35dfe528c5abce7c9ac45f9')
+b2sums=('54af6525c8f918eb58f7fb699495249e3ceafe9ef20448adacf911d161592de814942b665348bc314b951d5e20313ee58cbc530da45b4914dd92605722a70e22')
 
 package() {
   cd "$srcdir/hyprpilot"

@@ -1,13 +1,13 @@
 pkgbase = hyprpilot-bin
 	pkgdesc = Config-driven CLI launcher that execs the vendor's native agent CLI (prebuilt binary)
-	pkgver = 4.11.0
+	pkgver = 4.12.0
 	pkgrel = 1
 	url = https://github.com/hyprpilot/hyprpilot
 	arch = x86_64
 	license = MIT
 	provides = hyprpilot
 	conflicts = hyprpilot-git
-	source = hyprpilot-bin-4.11.0.tar.zst::https://github.com/hyprpilot/hyprpilot/releases/download/v4.11.0/hyprpilot-v4.11.0-x86_64-unknown-linux-gnu.tar.zst
-	b2sums = 9be1e103f19a90950e0bc1d506fb20a9e61a576723f2598e02c42f73ab2735a1d903eb5c8815d13669c3879abe7a837e277db35bc35dfe528c5abce7c9ac45f9
+	source = hyprpilot-bin-4.12.0.tar.zst::https://github.com/hyprpilot/hyprpilot/releases/download/v4.12.0/hyprpilot-v4.12.0-x86_64-unknown-linux-gnu.tar.zst
+	b2sums = 54af6525c8f918eb58f7fb699495249e3ceafe9ef20448adacf911d161592de814942b665348bc314b951d5e20313ee58cbc530da45b4914dd92605722a70e22
 
 pkgname = hyprpilot-bin
