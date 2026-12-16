@@ -1,8 +1,8 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=enroll
 _app_id="org.cosmic_utils.$pkgname"
-pkgver=1.2.12
-pkgrel=2
+pkgver=1.2.13
+pkgrel=1
 pkgdesc="GUI application for fingerprint management designed for COSMIC DE."
 arch=('x86_64' 'aarch64')
 url="https://cosmic-ext-orbit.github.io/enroll"
@@ -25,7 +25,7 @@ checkdepends=(
   'desktop-file-utils'
 )
 source=("git+https://github.com/cosmic-ext-orbit/enroll.git#tag=v$pkgver")
-sha256sums=('97e69255974953786529e35031cc294bb18356f9d957c80bd7bdc5c94675358a')
+sha256sums=('442b322e82fad3c4eb6a3c11d8b576b38312d9fce35e6d37f77bce1166809a12')
 
 prepare() {
   cd "$pkgname"
@@ -39,8 +39,6 @@ prepare() {
 build() {
   cd "$pkgname"
   export RUSTUP_TOOLCHAIN=stable
-  export CARGO_PROFILE_RELEASE_LTO=true
-  export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
   just build-release --frozen
 }
 
