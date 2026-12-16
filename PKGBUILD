@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: 0BSD
 
 pkgname=caishen-bin
-pkgver=1.7.0
+pkgver=1.8.0
 pkgrel=1
 pkgdesc="Local-first, always-encrypted household financial ledger"
 arch=('x86_64')
@@ -31,7 +31,7 @@ provides=('caishen' 'caishen-desktop' 'caishen-host')
 conflicts=('caishen' 'caishen-git')
 options=('!strip' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/caishen-$pkgver-linux-$CARCH.tar.gz")
-sha256sums=('9b24b642f5d6ab2e39951bb82c18ae7de5dc9e0e3534ab1618e5b6cc1469809c')
+sha256sums=('92bdd1d32f959762444e6ad4f7bf05da18ff06c19c7aa29d1de6dff31affdcea')
 
 package() {
     cd "caishen-$pkgver-linux-$CARCH"
