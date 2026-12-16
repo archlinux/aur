@@ -1,8 +1,8 @@
 # Maintainer: AkusenArcade <akudesyn@gmail.com>
 
 pkgname=bioma-shell
-_tag=v1.0.0-beta.98
-pkgver=1.0.0beta98
+_tag=v1.0.0-beta.99
+pkgver=1.0.0beta99
 pkgrel=1
 pkgdesc="Desktop shell for niri, Hyprland, Umbriel and Stroma: living surfaces rather than a bar"
 arch=('x86_64' 'aarch64')
@@ -122,7 +122,7 @@ install=bioma-shell.install
 # but one switched off here must not come back with the next update.
 backup=('etc/xdg/autostart/bioma.desktop')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_tag.tar.gz")
-sha256sums=('71d8b02be172b1255eefd0aa7e7959a2d992cadeab1a2b27748dadf6349512ed')
+sha256sums=('0b9080341ec6173e598d15744d76cc583f33c2d44613c00976db7e1d7191b8e4')
 
 _srcdir() {
     printf '%s/Bioma-%s' "$srcdir" "${_tag#v}"
