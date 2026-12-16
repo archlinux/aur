@@ -1,0 +1,20 @@
+pkgbase = bettertui
+	pkgdesc = Friendlier TUI and web dashboard for bettercap over its REST/WebSocket API
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/legitbizXYZ/bettertui
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-hatchling
+	makedepends = python-installer
+	makedepends = python-wheel
+	depends = bettercap
+	depends = python
+	depends = python-httpx
+	depends = python-textual
+	optdepends = python-websockets: live WebSocket event streaming
+	source = bettertui-0.1.0.tar.gz::https://github.com/legitbizXYZ/bettertui/archive/e16c0361842cf7536bf1dbe5060c56b517e8ea94.tar.gz
+	sha256sums = 528a38163a47d026bf2e9830ba06562034a8ac2e06c9d14d7234a22d7bc7947a
+
+pkgname = bettertui
