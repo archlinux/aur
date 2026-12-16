@@ -1,7 +1,7 @@
 pkgbase = exdesktop-git
 	pkgdesc = Unofficial Telegram Desktop fork with exteraGram features, channel feed and Python plugins (git version)
 	pkgver = 7.5.1.3.r5.ga54cafc8
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/metawka/exDesktop
 	arch = x86_64
 	license = GPL-3.0-or-later WITH OpenSSL-exception
@@ -13,7 +13,6 @@ pkgbase = exdesktop-git
 	makedepends = glib2-devel
 	makedepends = gobject-introspection
 	makedepends = gperf
-	makedepends = just
 	makedepends = libtg_owt
 	makedepends = microsoft-gsl
 	makedepends = ninja
@@ -65,7 +64,6 @@ pkgbase = exdesktop-git
 	depends = qt6-svg
 	depends = qt6-wayland
 	depends = rnnoise
-	depends = tlottie
 	depends = xxhash
 	depends = zlib
 	optdepends = webkit2gtk-4.1: embedded browser features provided by webkit2gtk-4.1 (gtk3)
@@ -78,11 +76,21 @@ pkgbase = exdesktop-git
 	options = !lto
 	source = exDesktop::git+https://github.com/metawka/exDesktop.git#branch=main
 	source = telegram-tdlib::git+https://github.com/tdlib/td.git#commit=51743dfd01dff6179e2d8f7095729caa4e2222e9
+	source = tlottie::git+https://github.com/dkaraush/tlottie.git#commit=92df98dc209bc39b1e567ec74a8c86a0af5239de
 	source = wallet-engine::git+https://github.com/i582/wallet-engine.git#commit=e59e0d89d7ee90c388bf36e3334c5b276f396697
-	source = wallet-engine-a895fef40eaa7d66481cff542c623b039b7ce494.patch::https://github.com/desktop-app/patches/raw/a895fef40eaa7d66481cff542c623b039b7ce494/wallet-engine.patch
+	source = tinyasr::git+https://github.com/dkaraush/tinyasr.git#commit=e034289132667fa8e87dd8d474a4dc59d447b2dc
+	source = tinylid::git+https://github.com/dkaraush/tinylid.git#commit=dc720ee2289ff0cbf5959a888294be1b928ac072
+	source = tmath::git+https://github.com/desktop-app/tmath.git#commit=07d318749f99f6fb876d94191fb816595eb32eb3
+	source = tmarkdown::git+https://github.com/desktop-app/tmarkdown.git#commit=dd7cf4866be733acc1e22becc257143f4720c198
+	source = wallet-engine-cb0462cbe5e54f7db94d91a5986ecd32ce65943b.patch::https://github.com/desktop-app/patches/raw/cb0462cbe5e54f7db94d91a5986ecd32ce65943b/wallet-engine.patch
 	sha256sums = SKIP
 	sha256sums = 142098b7cb73193e14c5b37b014ee8f95e92ceceb4558cf5a89b7f8292d8b0c9
+	sha256sums = e314c632a3d2029ad41e1dabdb978fd5b90e3dea1c1fca57d58a407b6c68b4b7
 	sha256sums = b930f701b1ab75075f3239b8bcdd3896eaa560f22e98d878bc0d5c846e8e895c
-	sha256sums = b40aba82c39a42d0526a85ecfa40d613baa57b1a2d6600e601a42a1576b3b822
+	sha256sums = 21466c392c99058eef7356e00b92c9ef52482ee815fffef99049d3eb9e496ec7
+	sha256sums = 73213bfaae033d9765c5af02a9119ad5891a0b19662da8263d7f78e402e7635b
+	sha256sums = aff05a83c0e19c1d7053b19a44d0bc8a685c38dbc85da934883262d649ec73a0
+	sha256sums = 9de6f5a9473a56426b92a460884273abe60234c057ea5db7883cc52eea5c83c3
+	sha256sums = 47dcde3477e056de86ba13c8cf55eadf4b1309d0e904bbe06ab0592f0fbe2cfe
 
 pkgname = exdesktop-git

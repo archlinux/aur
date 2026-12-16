@@ -10,7 +10,7 @@ export DEBUG_CXXFLAGS="-g1"
 _pkgname=exdesktop
 pkgname="$_pkgname-git"
 pkgver=7.5.1.3.r5.ga54cafc8
-pkgrel=1
+pkgrel=2
 pkgdesc='Unofficial Telegram Desktop fork with exteraGram features, channel feed and Python plugins (git version)'
 arch=('x86_64')
 url='https://github.com/metawka/exDesktop'
@@ -60,7 +60,6 @@ depends=(
 	'qt6-svg'
 	'qt6-wayland'
 	'rnnoise'
-	'tlottie'
 	'xxhash'
 	'zlib'
 )
@@ -73,7 +72,6 @@ makedepends=(
 	'glib2-devel'
 	'gobject-introspection'
 	'gperf'
-	'just'
 	'libtg_owt'
 	'microsoft-gsl'
 	'ninja'
@@ -98,27 +96,63 @@ _pkgsrc_we=wallet-engine
 # The commit of tdlib with the tde2e library that the project builds against,
 # see Telegram/build/docker/centos_env/Dockerfile.
 _td_commit=51743dfd01dff6179e2d8f7095729caa4e2222e9
-# The wallet-engine commit and the desktop-app/patches commit that carries
-# its patch, both pinned the same way in that Dockerfile.
+# The Rust libraries that upstream builds into one tdesktop_rust archive, and
+# the desktop-app/patches commit that carries the wallet-engine patch, all
+# pinned the same way in that Dockerfile.
+_tlottie_commit=92df98dc209bc39b1e567ec74a8c86a0af5239de
 _we_commit=e59e0d89d7ee90c388bf36e3334c5b276f396697
-_patches_commit=a895fef40eaa7d66481cff542c623b039b7ce494
+_tinyasr_commit=e034289132667fa8e87dd8d474a4dc59d447b2dc
+_tinylid_commit=dc720ee2289ff0cbf5959a888294be1b928ac072
+_tmath_commit=07d318749f99f6fb876d94191fb816595eb32eb3
+_tmarkdown_commit=dd7cf4866be733acc1e22becc257143f4720c198
+_patches_commit=cb0462cbe5e54f7db94d91a5986ecd32ce65943b
 
 source=(
 	"$_pkgsrc"::"git+$url.git${_commit:+#commit=$_commit}${_commit:-${_branch:+#branch=$_branch}}"
 	"$_pkgsrc_td"::"git+https://github.com/tdlib/td.git#commit=$_td_commit"
+	"tlottie"::"git+https://github.com/dkaraush/tlottie.git#commit=$_tlottie_commit"
 	"$_pkgsrc_we"::"git+https://github.com/i582/wallet-engine.git#commit=$_we_commit"
+	"tinyasr"::"git+https://github.com/dkaraush/tinyasr.git#commit=$_tinyasr_commit"
+	"tinylid"::"git+https://github.com/dkaraush/tinylid.git#commit=$_tinylid_commit"
+	"tmath"::"git+https://github.com/desktop-app/tmath.git#commit=$_tmath_commit"
+	"tmarkdown"::"git+https://github.com/desktop-app/tmarkdown.git#commit=$_tmarkdown_commit"
 	"wallet-engine-$_patches_commit.patch::https://github.com/desktop-app/patches/raw/$_patches_commit/wallet-engine.patch"
 )
 sha256sums=('SKIP'
             '142098b7cb73193e14c5b37b014ee8f95e92ceceb4558cf5a89b7f8292d8b0c9'
+            'e314c632a3d2029ad41e1dabdb978fd5b90e3dea1c1fca57d58a407b6c68b4b7'
             'b930f701b1ab75075f3239b8bcdd3896eaa560f22e98d878bc0d5c846e8e895c'
-            'b40aba82c39a42d0526a85ecfa40d613baa57b1a2d6600e601a42a1576b3b822')
+            '21466c392c99058eef7356e00b92c9ef52482ee815fffef99049d3eb9e496ec7'
+            '73213bfaae033d9765c5af02a9119ad5891a0b19662da8263d7f78e402e7635b'
+            'aff05a83c0e19c1d7053b19a44d0bc8a685c38dbc85da934883262d649ec73a0'
+            '9de6f5a9473a56426b92a460884273abe60234c057ea5db7883cc52eea5c83c3'
+            '47dcde3477e056de86ba13c8cf55eadf4b1309d0e904bbe06ab0592f0fbe2cfe')
 
 prepare() {
+	local _target="$(rustc -vV | sed -n 's/^host: //p')"
+
 	# tdesktop requires a massive patch against wallet-engine.
 	cd "$_pkgsrc_we"
 	patch -Np1 -i "$srcdir/wallet-engine-$_patches_commit.patch"
-	cargo fetch --locked --target "$(rustc -vV | sed -n 's/^host: //p')"
+	# The serde pin that upstream applies in its Dockerfile.
+	sed -i 's/1.0.229/1.0.228/' Cargo.toml crates/ton-connect-client/Cargo.toml crates/ton-connect-core/Cargo.toml
+	cargo fetch --locked --manifest-path bindgen/cpp/bindgen/Cargo.toml --target "$_target"
+	cd ..
+
+	# Every Rust library goes into one archive, the way the tdesktop_rust stage
+	# of upstream's Dockerfile builds it: each staticlib carries its own copy of
+	# the Rust standard library, and two of them do not link together.
+	rm -rf tdesktop_rust
+	cargo new --lib --vcs none tdesktop_rust
+	cd tdesktop_rust
+	printf 'pub use ::tlottie;\npub use ::wallet_engine;\npub use ::tinyasr;\npub use ::tinylid;\npub use ::tmath_c;\npub use ::tmarkdown_c;\n' > src/lib.rs
+	cargo add --path ../tlottie --features c-api
+	cargo add --path "../$_pkgsrc_we"
+	cargo add --path ../tinyasr --features c-api
+	cargo add --path ../tinylid --features c-api
+	cargo add --path ../tmath/ffi
+	cargo add --path ../tmarkdown/ffi
+	cargo fetch --target "$_target"
 	cd ..
 
 	cd "$_pkgsrc"
@@ -130,6 +164,9 @@ prepare() {
 		git config "submodule.Telegram/ThirdParty/$lib.update" none
 	done
 	git submodule update --init --recursive --depth=1
+
+	# TelegramWidgetHelper's Rust library, which cmake builds with cargo.
+	cargo fetch --locked --manifest-path Telegram/ThirdParty/twidget/rust/Cargo.toml --target "$_target"
 }
 
 pkgver() {
@@ -139,12 +176,20 @@ pkgver() {
 }
 
 build() {
-	# Build wallet-engine
-	pushd "$_pkgsrc_we"
-	just build
-	just bindings-cpp
-	install -Dm644 target/release/libwallet_engine.a -t "$srcdir/deps/lib/"
-	install -Dm644 bindings/cpp-experimental/* -t "$srcdir/deps/include/wallet_engine/"
+	# Build tdesktop_rust
+	pushd tdesktop_rust
+	cargo rustc --frozen --lib --release --crate-type staticlib --crate-type cdylib
+	install -Dm644 target/release/libtdesktop_rust.a -t "$srcdir/deps/lib/"
+	install -Dm644 ../tlottie/include/tlottie.h -t "$srcdir/deps/include/tlottie/"
+	install -Dm644 ../tinyasr/include/tinyasr.h -t "$srcdir/deps/include/tinyasr/"
+	install -Dm644 ../tinylid/include/tinylid.h -t "$srcdir/deps/include/tinylid/"
+	install -Dm644 ../tmath/include/tmath.h -t "$srcdir/deps/include/tmath/"
+	cp -r ../tmath/replay/. "$srcdir/deps/include/tmath/"
+	install -Dm644 ../tmarkdown/include/tmarkdown.h -t "$srcdir/deps/include/tmarkdown/"
+	install -d "$srcdir/deps/include/wallet_engine"
+	cargo run --frozen --manifest-path "../$_pkgsrc_we/bindgen/cpp/bindgen/Cargo.toml" -- \
+		--library --out-dir "$srcdir/deps/include/wallet_engine" \
+		target/release/libtdesktop_rust.so
 	popd
 
 	# Build tde2e
@@ -166,6 +211,7 @@ build() {
 		-G Ninja \
 		-DCMAKE_BUILD_TYPE=None \
 		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBEXECDIR=lib \
 		-DCMAKE_PREFIX_PATH="$srcdir/deps/usr;$srcdir/deps" \
 		-Dtde2e_DIR="$srcdir/deps/usr/lib/cmake/tde2e" \
 		-DDESKTOP_APP_DISABLE_AUTOUPDATE=ON \
@@ -181,7 +227,7 @@ package() {
 
 	# The Python plugin engine looks for its host scripts here.
 	install -d "$pkgdir/usr/share/exDesktop/python/extera"
-	cp -r --no-preserve=ownership "$_pkgsrc/Telegram/SourceFiles/extera/python/." \
+	cp -r --no-preserve=ownership "$_pkgsrc/Telegram/SourceFiles/exd/python/." \
 		"$pkgdir/usr/share/exDesktop/python/extera/"
 	find "$pkgdir/usr/share/exDesktop" -name __pycache__ -type d -prune -exec rm -rf {} +
 
