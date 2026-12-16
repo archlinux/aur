@@ -2,10 +2,10 @@
 
 pkgname=fmv-rs
 pkgver=0.4.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast, multi-threaded mv replacement for Linux"
 arch=(x86_64)
-url="https://github.com/Sqrilizz/fmv"
+url="https://github.com/f-toolbox/fmv"
 license=(MIT)
 depends=(glibc gcc-libs)
 makedepends=(rust git)
