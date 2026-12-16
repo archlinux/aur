@@ -4,7 +4,7 @@
 pkgname=onedev-tod
 _pkgname=tod
 pkgver=4.6.1
-pkgrel=1
+pkgrel=2
 _pkgsrc="${_pkgname}-${pkgver}"
 pkgdesc='TheOneDev CLI: OneDev issues, pull requests, builds and CI/CD jobs against local changes'
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ makedepends=('go')
 conflicts=('tod')
 # The GitHub mirror carries the release tags the updater tracks.
 source=("${_pkgsrc}.tar.gz::https://github.com/theonedev/tod/archive/refs/tags/v${pkgver}.tar.gz")
-b2sums=('f31d14e130c6a06e8ba0fec9629bdab99738b9d1cc737a45e7ae1bf88980c4bac9481400ebaaa059f0bd5c313013ea20ae0d8bc286c52e34269d0288634ac8f4')
+b2sums=('a0e27b22b201ffea3f25f60c18f9f5e46ef0fd154bb2c7d5ef7e89d913bc2116e874cf477043986e8d3ea3c8fcdfe90e7313965d5baa387796e2ce2780417030')
 
 prepare() {
   cd "${_pkgsrc}"
