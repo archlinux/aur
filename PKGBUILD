@@ -2,13 +2,13 @@
 # Contributor: Xwang <xwaang1976@gmail.com>
 
 pkgname=openmodelica-git
-pkgver=r40556.52bdbf2baf
+pkgver=r40977.9b4603f9f2
 pkgrel=1
 pkgdesc="Open-source Modelica-based modeling and simulation environment (git)"
 arch=('x86_64')
 url="https://www.openmodelica.org"
 license=('OSMC-PL')
-depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'libgfortran' 'readline' 'curl' 'blas' 'lapack' 'util-linux-libs' 'boost-libs' 'libffi' 'libglvnd' 'icu' 'openscenegraph' 'qt6-base' 'qt6-httpserver' 'qt6-webengine' 'qt6-svg' 'qt6-5compat' 'qt6-quick3d' 'zip')
+depends=('glibc' 'libgcc' 'libstdc++' 'libgomp' 'libgfortran' 'readline' 'curl' 'blas' 'lapack' 'util-linux-libs' 'boost-libs' 'libglvnd' 'icu' 'openscenegraph' 'qt6-base' 'qt6-httpserver' 'qt6-webengine' 'qt6-svg' 'qt6-5compat' 'qt6-quick3d' 'zip')
 makedepends=('gcc-fortran' 'cmake' 'boost' 'java-environment' 'qt6-tools' 'git' 'rust' 'wasi-compiler-rt')
 provides=('openmodelica' 'openmodelica-omc')
 conflicts=('openmodelica')
@@ -31,17 +31,25 @@ pkgver() {
  
 build() {
   cd $pkgname
-  cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DOM_USE_CCACHE=OFF -DOM_USE_SYSTEM_LIBFFI=ON -DOM_QT_MAJOR_VERSION=6 -B build .
+  # The omc Rust workspace needs the pinned nightly toolchain
+  export RUSTUP_HOME="$srcdir/rustup-home"
+  export CARGO_HOME="$srcdir/cargo-home"
+  export RUSTUP_AUTO_SELF_UPDATE=disable
+  export RUSTUP_INIT_SKIP_PATH_CHECK=yes
+  export PATH="$CARGO_HOME/bin:$PATH"
+  if [ ! -x "$CARGO_HOME/bin/cargo" ]; then
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+      | sh -s -- -y --no-modify-path --profile minimal --default-toolchain none
+  fi
+  # the proxy needs a default stable to run because rust-toolchain.toml is absent
+  rustup default stable
+  cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DOM_USE_CCACHE=OFF -B build .
   cmake --build build
 }
  
 package() {  
   cd $pkgname
   DESTDIR="${pkgdir}" cmake --build build --target install
-  rm -r "${pkgdir}"/usr/share/zmq
-  rm -r "${pkgdir}"/usr/share/cminpack
-  rm -r "${pkgdir}"/usr/include/cminpack-1
-  rm -r "${pkgdir}"/usr/share/cmake
   rm -r "${pkgdir}"/usr/include/{FMI*,JM}
   rm -r "${pkgdir}"/home
 }
