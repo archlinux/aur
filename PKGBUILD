@@ -2,7 +2,7 @@
 # Contributor: gilcu3
 
 pkgname=near-cli-rs
-pkgver=0.31.1
+pkgver=0.32.0
 pkgrel=1
 pkgdesc="Your human-friendly companion that helps to interact with NEAR Protocol from command line"
 url="https://github.com/near/near-cli-rs"
@@ -11,7 +11,7 @@ arch=("any")
 makedepends=(cargo)
 options=(!lto)
 source=($pkgname-$pkgver.tar.gz::https://github.com/near/$pkgname/archive/refs/tags/v$pkgver.tar.gz)
-sha256sums=('f21d6cfb7261548915e226aec99d04e8ee810a6f831ca6b37c90e22baf02016c')
+sha256sums=('3db5562599e8df3df4f8de8e007391bdb7b2327501213846efc8a9a53afcf4c3')
 
 prepare() {
     cd $srcdir/$pkgname-$pkgver
