@@ -1,8 +1,9 @@
 # Maintainer: SelfRef <arch@selfref.dev>
 
 _pkgbase=howdy
+_models_commit=fd81b6308a6a73d4ce08859eb2f4b628a21e27a2
 pkgname="$_pkgbase-git"
-pkgver=r657.cbbb67c
+pkgver=r668.15329d6
 pkgrel=1
 pkgdesc="Windows Hello style facial authentication for Linux"
 arch=('x86_64')
@@ -16,16 +17,16 @@ backup=('etc/howdy/config.ini')
 install=howdy.install
 source=(
 	"howdy::git+https://github.com/boltgolt/howdy.git"
-	"https://github.com/davisking/dlib-models/raw/master/dlib_face_recognition_resnet_model_v1.dat.bz2"
-	"https://github.com/davisking/dlib-models/raw/master/mmod_human_face_detector.dat.bz2"
-	"https://github.com/davisking/dlib-models/raw/master/shape_predictor_5_face_landmarks.dat.bz2"
+	"https://github.com/davisking/dlib-models/raw/$_models_commit/dlib_face_recognition_resnet_model_v1.dat.bz2"
+	"https://github.com/davisking/dlib-models/raw/$_models_commit/mmod_human_face_detector.dat.bz2"
+	"https://github.com/davisking/dlib-models/raw/$_models_commit/shape_predictor_5_face_landmarks.dat.bz2"
 	"polkit-agent-helper-howdy.conf"
 )
-md5sums=('SKIP'
-         '1b31cc4419cc8f1018117249b64bd683'
-         '5edccec8ac713d743be4865ff6ead7f7'
-         'ef591cf713630226b35b11d0e1733118'
-         '4a3f094d3123029f67a7e6885fcc49bb')
+sha256sums=('SKIP'
+            'abb1f61041e434465855ce81c2bd546e830d28bcbed8d27ffbe5bb408b11553a'
+            'db9e9e40f092c118d5eb3e643935b216838170793559515541c56a2b50d9fc84'
+            '6e787bbebf5c9efdb793f6cd1f023230c4413306605f24f299f12869f95aa472'
+            '2283fc4684751caa41e87023755bba5c3468475b6ed632b13a4ac6e9c748c512')
 
 pkgver() {
 	cd $_pkgbase
