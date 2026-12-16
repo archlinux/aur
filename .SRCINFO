@@ -1,6 +1,6 @@
 pkgbase = tagstudio
 	pkgdesc = A User-Focused Photo & File Management System
-	pkgver = alpha9.6.1
+	pkgver = alpha9.6.4
 	pkgrel = 1
 	url = https://github.com/TagStudioDev/TagStudio
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = tagstudio
 	makedepends = python-wheel
 	makedepends = python-setuptools-scm
 	makedepends = python-hatchling
-	depends = python>=3.13
+	depends = python>=3.14
 	depends = python-humanfriendly>=10.0
 	depends = python-opencv>=4.10.0.84
 	depends = python-pillow>=10.3
@@ -48,11 +48,11 @@ pkgbase = tagstudio
 	optdepends = qt-wayland
 	provides = tagstudio
 	conflicts = tagstudio
-	source = tagstudio-9.6.1.tar.gz::https://github.com/TagStudioDev/TagStudio/archive/refs/tags/v9.6.1.tar.gz
+	source = tagstudio-9.6.4.tar.gz::https://github.com/TagStudioDev/TagStudio/archive/refs/tags/v9.6.4.tar.gz
 	source = tagstudio.desktop
 	source = tagstudio
 	source = MANIFEST.in
-	sha256sums = 58b525246e0d8f7ff3aa2a2d68fdf55d5824386c543c90bb2e8d7c997c1c1061
+	sha256sums = b816f303cd105f83c5e785500a4deb084f30426e418ec9695bfd0904474e2002
 	sha256sums = 75ef43dcb45445544daf48c002e5de8878c4e4a84408e607c817f582f7fa19d3
 	sha256sums = 7a611755db416558c892b083ce7c802c115f68bca86facfdb66cca29cf0ff36f
 	sha256sums = ef8f9aa04aadb340d662197e74ba03c1bd0e1f14182c85653d537ee94babedeb

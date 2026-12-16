@@ -1,7 +1,7 @@
 # Maintainer: tblFlip <root@tblflip.de>
 
 pkgname=tagstudio
-pkgver=alpha9.6.1
+pkgver=alpha9.6.4
 pkgrel=1
 pkgdesc="A User-Focused Photo & File Management System "
 _pkgver=${pkgver#alpha}
@@ -11,7 +11,7 @@ url="https://github.com/TagStudioDev/TagStudio"
 license=("GPL-3.0-only")
 
 depends=(
-	"python>=3.13"
+	"python>=3.14"
 	"python-humanfriendly>=10.0"
 	"python-opencv>=4.10.0.84"
 	"python-pillow>=10.3"
@@ -68,7 +68,7 @@ source=(
 )
 
 sha256sums=(
-	"58b525246e0d8f7ff3aa2a2d68fdf55d5824386c543c90bb2e8d7c997c1c1061"
+	"b816f303cd105f83c5e785500a4deb084f30426e418ec9695bfd0904474e2002"
 	"75ef43dcb45445544daf48c002e5de8878c4e4a84408e607c817f582f7fa19d3"
 	"7a611755db416558c892b083ce7c802c115f68bca86facfdb66cca29cf0ff36f"
 	"ef8f9aa04aadb340d662197e74ba03c1bd0e1f14182c85653d537ee94babedeb"
@@ -82,7 +82,7 @@ build() {
 	# setuptools allegedly does not support PEP-639 yet
 	sed -i 's/license = "GPL-3.0-only"/license = {text = "GPL-3.0-only"}/' pyproject.toml
 	# python-opencv currently does not ship cv2.typing
-	sed -i 's/from cv2.typing import MatLike/class MatLike: pass/' src/tagstudio/qt/previews/renderer.py
+	sed -i 's/from cv2.typing import MatLike/class MatLike: pass/' src/tagstudio/previews/renderers/video.py
 	python -m build --wheel --no-isolation
 }
 
