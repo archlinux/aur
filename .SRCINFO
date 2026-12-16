@@ -1,0 +1,35 @@
+pkgbase = libvfn-git
+	pkgdesc = A zero-dependency library for interacting with PCIe-based NVMe devices from user-space using the Linux kernel vfio-pci driver. Build from latest git.
+	pkgver = 5.1.0+103.r361.20260918.ba741f7
+	pkgrel = 1
+	url = https://github.com/SamsungDS/libvfn
+	arch = x86_64
+	arch = i686
+	license = LGPL-2.1-or-later
+	license = MIT
+	checkdepends = meson
+	checkdepends = ninja
+	makedepends = git
+	makedepends = libnvme
+	makedepends = meson
+	makedepends = ninja
+	makedepends = python-sphinx
+	makedepends = python-sphinx_rtd_theme
+	source = libvfn::git+https://github.com/SamsungDS/libvfn.git
+	sha256sums = SKIP
+
+pkgname = libvfn-git
+	pkgdesc = A zero-dependency library for interacting with PCIe-based NVMe devices from user-space using the Linux kernel vfio-pci driver. Build from latest git.
+	depends = libgcc
+	depends = glibc
+	provides = libvfn=5.1.0+103.r361.20260918.ba741f7
+	provides = vfntool=5.1.0+103.r361.20260918.ba741f7
+	provides = vfntool-git=5.1.0+103.r361.20260918.ba741f7
+	conflicts = libvfn
+	conflicts = vfntool
+
+pkgname = libvfn-docs-git
+	pkgdesc = Documentation for 'libvfn', a zero-dependency library for interacting with PCIe-based NVMe devices from user-space using the Linux kernel vfio-pci driver. Build from latest git.
+	arch = any
+	provides = libvfn-docs=5.1.0+103.r361.20260918.ba741f7
+	conflicts = libvfn-docs
