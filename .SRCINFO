@@ -1,6 +1,6 @@
 pkgbase = resonance-bin
 	pkgdesc = A local-first, zero-account API client with excellent user experience
-	pkgver = 3.6.7
+	pkgver = 3.7.0
 	pkgrel = 1
 	url = https://github.com/db-mobile/resonance
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = resonance-bin
 	provides = resonance
 	conflicts = resonance
 	options = !strip
-	source = resonance-3.6.7-source.tar.gz::https://github.com/db-mobile/resonance/archive/refs/tags/v3.6.7.tar.gz
-	sha256sums = 48064f88727510508f506c9486a84d842071565e8c30024f8ca5b9d41844cb3a
-	source_x86_64 = resonance-3.6.7-amd64.deb::https://github.com/db-mobile/resonance/releases/download/v3.6.7/resonance_3.6.7_amd64.deb
-	sha256sums_x86_64 = 2eff5090491820e3239d1afa3bb28f6279fc1e7ff0ec683c595601a4bde6a57c
-	source_aarch64 = resonance-3.6.7-arm64.deb::https://github.com/db-mobile/resonance/releases/download/v3.6.7/resonance_3.6.7_arm64.deb
-	sha256sums_aarch64 = 434945abc9c09b5875f57550792cd2ff9bd5598300382355065d5228c25d8628
+	source = resonance-3.7.0-source.tar.gz::https://github.com/db-mobile/resonance/archive/refs/tags/v3.7.0.tar.gz
+	sha256sums = 3f3f55dd3b296bf0e61f495c459ba4e9c7828a1faf6262af2429a8bddfde76ff
+	source_x86_64 = resonance-3.7.0-amd64.deb::https://github.com/db-mobile/resonance/releases/download/v3.7.0/resonance_3.7.0_amd64.deb
+	sha256sums_x86_64 = 2375e7af18aa469e5e04402aa8eccd9e3480dec4d7febbde80dbf42c4f454595
+	source_aarch64 = resonance-3.7.0-arm64.deb::https://github.com/db-mobile/resonance/releases/download/v3.7.0/resonance_3.7.0_arm64.deb
+	sha256sums_aarch64 = 972053ac8d0d78b216d98617b0bf7fccc9a369e1583f6e1fd14ab03f3b11c86e
 
 pkgname = resonance-bin
