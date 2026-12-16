@@ -1,6 +1,6 @@
 pkgbase = gitkraken-standalone
 	pkgdesc = The intuitive, fast, and beautiful cross-platform Git client. Serverless version (requires license file).
-	pkgver = 12.7.1
+	pkgver = 12.8.0
 	pkgrel = 1
 	url = https://help.gitkraken.com/gitkraken-desktop/serverless/
 	arch = x86_64
@@ -51,9 +51,9 @@ pkgbase = gitkraken-standalone
 	sha256sums = 078fa2cdf6826d956bf73387fb2ef147b1aca5f4a7a3cb4be8c71e6105fc9c6c
 	sha256sums = 5b7b39b331bc32a606e1e79c695df4519c9b220225be00fb34ef368c3af319a6
 	sha256sums = 6e6c6ac37287e1ec5d5266689a49d18899488be901b21f5cb9749f545453626f
-	source_x86_64 = gitkraken-standalone-12.7.1-x86_64.tar.gz::https://api.gitkraken.dev/releases/standalone/production/linux/x64/12.7.1/gitkraken-amd64.tar.gz
-	sha256sums_x86_64 = fa12293718d6fd7d5fc6b57c717920b1b960843fb1a7ebc686118e2887ec908f
-	source_aarch64 = gitkraken-standalone-12.7.1-aarch64.tar.gz::https://api.gitkraken.dev/releases/standalone/production/linux/arm64/12.7.1/gitkraken-aarch64.tar.gz
-	sha256sums_aarch64 = 4a7d920da87ff879690941bf6050058eebab2d0e72a0f78be421a95f211d3091
+	source_x86_64 = gitkraken-standalone-12.8.0-x86_64.tar.gz::https://api.gitkraken.dev/releases/standalone/production/linux/x64/12.8.0/gitkraken-amd64.tar.gz
+	sha256sums_x86_64 = 5edf9f0435c196658df33a6532131c463747435747fc01a54622babaa684e4fa
+	source_aarch64 = gitkraken-standalone-12.8.0-aarch64.tar.gz::https://api.gitkraken.dev/releases/standalone/production/linux/arm64/12.8.0/gitkraken-aarch64.tar.gz
+	sha256sums_aarch64 = 04f13703464f434d0ec699f2fc2466632534d1140a15eaa90ae2a7f4697ee110
 
 pkgname = gitkraken-standalone
