@@ -1,7 +1,7 @@
 # Maintainer: Werenter <werenter@cock.li>
 
 pkgname=gcli
-pkgver=2.14.0
+pkgver=2.14.1
 pkgdesc="A CLI for Github, Gitlab and Gitea written in C"
 pkgrel=1
 arch=('any')
@@ -9,7 +9,7 @@ license=('BSD-2-Clause')
 url="https://github.com/herrhotzenplotz/gcli"
 depends=('curl')
 source=("https://herrhotzenplotz.de/gcli/releases/gcli-$pkgver/gcli-$pkgver.tar.bz2")
-sha256sums=('252520788f4de48dee006aa6793b004d3f80396ff4fa7398d1c56f762676806e')
+sha256sums=('d2463f46ce8eb4895c8d1bfa94a8143c41589c68b0280519fcfe359350c56482')
 
 build() {
 	cd "${pkgname}-${pkgver}"
