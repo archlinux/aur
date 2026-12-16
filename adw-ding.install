@@ -1,0 +1,14 @@
+post_install() {
+  if command -v systemctl >/dev/null 2>&1 &&
+     systemctl is-active --quiet apparmor.service; then
+    systemctl restart apparmor.service >/dev/null 2>&1 || :
+  fi
+}
+
+post_upgrade() {
+  post_install
+}
+
+post_remove() {
+  post_install
+}
