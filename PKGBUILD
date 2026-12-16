@@ -2,7 +2,7 @@
 pkgname=shef
 # renovate: datasource=github-releases depName=eduardoagarcia/shef
 pkgver=0.3.3
-pkgrel=4
+pkgrel=5
 pkgdesc='CLI framework for cooking up dynamic shell recipes'
 arch=('x86_64')
 url="https://github.com/eduardoagarcia/shef"
@@ -39,6 +39,7 @@ build() {
   
   cd "${pkgname}-${pkgver}"
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=main.} -linkmode external" \
     -o bin/ \
     ./...
