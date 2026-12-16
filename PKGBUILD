@@ -2,7 +2,7 @@
 pkgname=kubectl-terminate
 # renovate: datasource=github-releases depName=xcoulon/kubectl-terminate
 pkgver=0.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc='kubectl plugin to remove finalizers and finally delete k8s resources'
 arch=('x86_64' 'aarch64')
 url='https://github.com/xcoulon/kubectl-terminate'
@@ -39,6 +39,7 @@ build() {
 
   cd "${pkgname}-${pkgver}"
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=main.} -linkmode external" \
     -o bin/ \
     ./...
