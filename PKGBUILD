@@ -5,7 +5,7 @@ _pkgname=catwalk
 pkgname=${_pkgname}-bin
 pkgdesc="🐈 A collection of LLM inference providers and models"
 
-pkgver=3.10.0
+pkgver=3.11.2
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -24,10 +24,10 @@ source=("README-${pkgver}.md::${_urlraw}/README.md"
 		"LICENSE-${pkgver}::${_urlraw}/LICENSE")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums=('3d3dfd93e5b340282fc0c99c9b36fe95fab5e79a3c52d560ab78c180f7d2662e'
+sha256sums=('094ae294438e933f7f80b54df5009ab3b7bf9350869d527c8d34ee638e13fd50'
             '8a77c755a1d1fbdc932e86f0449549121820b6f4cc1234b12fcfc8d38013c1de')
-sha256sums_x86_64=('b4b2c7a63c8dafb85225f06dcd05a17e851837543adb9353e358b116a1c8740c')
-sha256sums_aarch64=('a93d992497a05f8460ad0146cfbdd56a7989b509266bed22b7212df6b089adeb')
+sha256sums_x86_64=('ea188933d6d983569faceb52e65fab646dcaf19503a9690511cd81a15a0fbd30')
+sha256sums_aarch64=('3c5832ef6d78bfbe014cd3a1e866fde4f9a9450b19bae71ef3eab814e3220173')
 
 
 package() {
