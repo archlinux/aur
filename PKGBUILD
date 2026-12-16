@@ -1,7 +1,7 @@
 # Maintainer: Guru <anjanaya@gmail.com>
 pkgname=agent-browser
-pkgver=0.45.0
-pkgrel=2
+pkgver=0.45.1
+pkgrel=1
 pkgdesc="Headless browser automation CLI for AI agents"
 arch=('x86_64' 'aarch64')
 url="https://github.com/vercel-labs/agent-browser"
@@ -14,9 +14,9 @@ source=("https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz")
 source_x86_64=("${pkgname}-native-${pkgver}-x86_64.tgz::https://registry.npmjs.org/@agent-browser/cli-linux-x64-gnu/-/cli-linux-x64-gnu-${pkgver}.tgz")
 source_aarch64=("${pkgname}-native-${pkgver}-aarch64.tgz::https://registry.npmjs.org/@agent-browser/cli-linux-arm64-gnu/-/cli-linux-arm64-gnu-${pkgver}.tgz")
 noextract=("${pkgname}-${pkgver}.tgz")
-sha256sums=('81dc341752891b7e47c0c58226a9ecfe563066c5e69fed1628f1e01bc9b789c1')
-sha256sums_x86_64=('6f94b49e3393e41d4c7355dca461d0d650addbf3adcc1ddca8a9af335ebe04f6')
-sha256sums_aarch64=('ae36beee3d602231fcb910f66989e4b7c27fe1a5f8455bd2191929fc47606f13')
+sha256sums=('a53242fcac9709ea795726da14d622a2dcdd11a7aa7c82749ce16511ce430526')
+sha256sums_x86_64=('1ef2edd9df1c5522ccc9b2d68ce3469e17815205025ca41929aee6291a74f7a6')
+sha256sums_aarch64=('1d3443581d2c1e6d8e25841235c8c32c22e4a6beb14be83df0400f4148e100a0')
 
 package() {
     # --offline: the native binary comes from the per-arch source above; npm then skips the
