@@ -4,7 +4,7 @@ _pkgauthor=jdx
 _pkgname=aube
 _execname=(${_pkgname} ${_pkgname//e/r} ${_pkgname//e/x})
 pkgname=${_pkgname}-bin
-pkgver=2.12.0
+pkgver=2.12.1
 _pkgvername=v${pkgver}
 pkgrel=1
 pkgdesc="A fast Node.js package manager"
@@ -23,9 +23,9 @@ source=("LICENSE-${pkgver}::${_urlraw}/LICENSE"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tar.gz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_pkgvername}-${_barch[0]}-unknown-linux-gnu.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tar.gz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_pkgvername}-${_barch[1]}-unknown-linux-gnu.tar.gz")
 sha256sums=('d12ab62ad9f4de7596b77e508910e6bcbb320f9550d665b581ce5b2e4a203e5a'
-            '1be9daa2e7b0681b5cc42b1945512534b87cd0eda5913fb603dec86c87e8a25d')
-sha256sums_x86_64=('427c89f144cd12ed5b0deeff2a59658cffbcb792cbc7310b2c48ff2eb4133cea')
-sha256sums_aarch64=('ed67521d84093727b0d1be5c34e6122db65dfcc2c57e134717ec71c4b9218c22')
+            '509787c496b26ca361b1bce06b2dc56840688fafde8ac6c847bda861b5c317e9')
+sha256sums_x86_64=('565849f88b6e79d9dd0c95820b0d6ebc9aea40f23bf927bbf958391e7ac69232')
+sha256sums_aarch64=('6cc8c99ec333f43f0b1d91cff559cb1a2c3cd2bf5867a97cd07acdeea6c0fe41')
 
 
 package() {
