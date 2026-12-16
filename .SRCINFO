@@ -1,6 +1,6 @@
 pkgbase = mstflint
 	pkgdesc = Open source version of MFT (Mellanox Firmware Tools)
-	pkgver = 4.38.0.1
+	pkgver = 4.38.1.1
 	pkgrel = 1
 	url = https://github.com/Mellanox/mstflint
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = mstflint
 	depends = curl
 	depends = libnghttp2
 	depends = muparser
-	source = mstflint-4.38.0-1.tar.gz::https://codeload.github.com/Mellanox/mstflint/tar.gz/refs/tags/v4.38.0-1
-	sha256sums = 23cfdc2fa2f98defe970706fd752f622e3a651a9a1636f8882e9a7b4f8567384
+	source = mstflint-4.38.1-1.tar.gz::https://codeload.github.com/Mellanox/mstflint/tar.gz/refs/tags/v4.38.1-1
+	sha256sums = 140c7b6593bb5d9c4e302523014cda6714da1a23a66e5c4ef1ba33e211096e80
 
 pkgname = mstflint
