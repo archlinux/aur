@@ -2,7 +2,7 @@
 pkgname=kubectl-topology
 # renovate: datasource=github-releases depName=bmcustodio/kubectl-topology
 pkgver=0.1.1
-pkgrel=3
+pkgrel=4
 pkgdesc='kubectl plugin that provides insight into the topology of a Kubernetes cluster'
 arch=('x86_64' 'aarch64')
 url='https://github.com/bmcustodio/kubectl-topology'
@@ -39,6 +39,7 @@ build() {
 
   cd "${pkgname}-${pkgver}"
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=${url/https:\/\/}/pkg/version.} -linkmode=external" \
     -o bin/ \
     ./...
