@@ -1,28 +1,46 @@
 # nimbra-bin
-# depends: DT_NEEDED union + by-name loads (libvulkan.so.1, libEGL.so.1, secret/portal/notification strings) from nimbra 0.1.65 amd64 deb, resolved against core+extra 2026-12-15
+# depends: DT_NEEDED union of installed ELFs (main binary + bundled usr/lib/nimbra WPE runtime, RUNPATH $ORIGIN/../lib/nimbra) minus bundled sonames, plus by-name libvulkan/libEGL, from nimbra 0.1.66 deb, resolved against core+extra 2026-12-16
 pkgname=nimbra-bin
-pkgver=0.1.65
+pkgver=0.1.66
 pkgrel=1
 pkgdesc="A calm, fast email client"
 arch=('x86_64')
 url="https://nimbra.me"
 license=('MIT')
-depends=('ca-certificates-mozilla>=3.131.1'
-         'cairo'
+depends=('at-spi2-core'
+         'ca-certificates-mozilla>=3.131.1'
+         'expat'
+         'fontconfig'
+         'freetype2'
          'glib2'
-         'gtk3'
+         'harfbuzz'
+         'lcms2'
+         'libdrm'
+         'libepoxy'
          'libgcc'
+         'libgcrypt'
          'libglvnd'
+         'libpng'
+         'libseccomp'
          'libsoup3'
+         'libstdc++'
+         'libtasn1'
+         'libwebp'
          'libxcb'
          'libxkbcommon'
          'libxkbcommon-x11'
+         'mesa'
          'openssl'
+         'sqlite'
          'vulkan-icd-loader'
-         'webkit2gtk-4.1')
+         'xz'
+         'zlib')
 provides=('nimbra')
 conflicts=('nimbra')
-optdepends=('gnome-keyring: org.freedesktop.secrets credential storage'
+optdepends=('gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray host on GNOME'
+            'plasma-desktop: org.kde.StatusNotifierItem tray host on KDE Plasma'
+            'waybar: org.kde.StatusNotifierItem tray host on wlroots compositors'
+            'gnome-keyring: org.freedesktop.secrets credential storage'
             'kwallet: KDE Secret Service provider for credential storage'
             'xdg-desktop-portal: Background portal (open-at-login) and settings portal'
             'xdg-desktop-portal-gtk: FileChooser and settings backend on GTK desktops'
@@ -36,7 +54,7 @@ optdepends=('gnome-keyring: org.freedesktop.secrets credential storage'
 makedepends=('xz'
              'zstd')
 source=("nimbra_${pkgver}_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v${pkgver}/nimbra_${pkgver}_amd64.deb")
-sha256sums=('bbd00dfb37134fbe1ffe2ed1e7029430db332b3a920fd56baf16e1d8696b1238')
+sha256sums=('4789eff0272035eb149b29161c2a40e015cc86616ed1b96b25535b10130c4755')
 prepare() {
     local deb="${srcdir}/nimbra_${pkgver}_amd64.deb"
     rm -rf "${srcdir}/extract"
@@ -54,9 +72,16 @@ prepare() {
         printf 'payload has no executable usr/bin/nimbra\n' >&2
         return 1
     fi
+    #bundled-wpe:binary-links-libWPEWebKit-from-usr/lib/nimbra-via-runpath
+    if [ ! -e "${srcdir}/extract/usr/lib/nimbra/libWPEWebKit-2.0.so.1" ]; then
+        printf 'payload has no bundled WPE runtime the binary RUNPATH expects\n' >&2
+        return 1
+    fi
 }
 package() {
     install -Dm755 "${srcdir}/extract/usr/bin/nimbra" "${pkgdir}/usr/bin/nimbra"
+    install -dm755 "${pkgdir}/usr/lib/nimbra"
+    cp -a "${srcdir}/extract/usr/lib/nimbra/." "${pkgdir}/usr/lib/nimbra/"
 
     install -dm755 "${pkgdir}/usr/share/applications" "${pkgdir}/usr/share/icons" \
         "${pkgdir}/usr/share/metainfo" "${pkgdir}/usr/share/licenses/${pkgname}"
