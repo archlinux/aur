@@ -13,7 +13,7 @@ depends=('java-runtime>=26' 'xorg-xrandr')
 changelog=releasenotes.txt
 source=("https://gaia.ari.uni-heidelberg.de/gaiasky/files/releases/${_versionstr//_/-}/$pkgname-${_versionstr//_/-}.tar.gz")
 noextract=()
-sha256sums=("467948fa5e14b13aab909660bf8fe92fb149fb7d0303249a24d3037d1385df45")
+sha256sums=("857be614d80331afc7520cec77c6eefafd23686ecc9cb42572b4253b3c547833")
 validpgpkeys=()
 
 prepare() {

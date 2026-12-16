@@ -10,6 +10,6 @@ pkgbase = gaiasky
 	depends = java-runtime>=26
 	depends = xorg-xrandr
 	source = https://gaia.ari.uni-heidelberg.de/gaiasky/files/releases/4.0.2.c3ba10af6/gaiasky-4.0.2.c3ba10af6.tar.gz
-	sha256sums = 467948fa5e14b13aab909660bf8fe92fb149fb7d0303249a24d3037d1385df45
+	sha256sums = 857be614d80331afc7520cec77c6eefafd23686ecc9cb42572b4253b3c547833
 
 pkgname = gaiasky
