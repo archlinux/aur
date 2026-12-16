@@ -1,7 +1,7 @@
 # Maintainer: Smoolak <smoolak@gmail.com>
 
 pkgname=python-ultralytics-platform
-pkgver=0.2.5
+pkgver=0.2.10
 pkgrel=1
 pkgdesc='Typed Python SDK and command-line client for the Ultralytics Platform API'
 arch=('any')
@@ -11,7 +11,7 @@ depends=('python>=3.11' 'python-httpx2>=2.18.1')
 makedepends=('python-build' 'python-installer' 'python-uv-build>=0.12.3' 'python-uv-build<0.14')
 checkdepends=('python-pytest')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8c67f88df5841dcf16043f3402795bb41ce5eaf3ddb36ed2aa76f8f27fe69674')
+sha256sums=('58e39c32a7e126f003c1b8c205a2a3a2702ff164e1c7493dc0f46e4eb4e6baad')
 
 prepare() {
   cd "sdk-$pkgver/sdk/python"
