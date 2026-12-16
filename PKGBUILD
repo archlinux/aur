@@ -3,8 +3,8 @@
 # shellcheck shell=bash
 
 pkgname=dotnet-microsoft-identity-client
-pkgver=4.93.0
-pkgrel=2
+pkgver=4.94.0
+pkgrel=1
 pkgdesc="Microsoft Authentication Library for .NET (MSAL.NET), Microsoft.Identity.Client and its extensions (NuGet packages)"
 arch=(any)
 url='https://github.com/AzureAD/microsoft-authentication-library-for-dotnet'
@@ -14,14 +14,14 @@ makedepends=(
   "dotnet-build-deps-$_dotnetsdkver"
 )
 # The commit the packages were published from
-_commit="d7cbc6fd0a12c136f822bc38db743ba467bc588e"
+_commit="aa95fe1ff49f4c186926c7633e731dc8806f80fa"
 _packages=(
   Microsoft.Identity.Client
   Microsoft.Identity.Client.Extensions.Msal
 )
 source=("microsoft-authentication-library-for-dotnet-$_commit.tar.gz::$url/archive/$_commit.tar.gz")
-sha512sums=('ba24c26704e923ce7e24dc35295bb2c5a26f2207cb5cba4b60262cc2dfcc260781efa5116f4d20d5f15b6e4c3e7e5135d11ffbecd2c14e03dd365a3119adc1a2')
-b2sums=('b3738a126f8c3ba48559ce127b91d6e40b599125d2f042b45dfebcb46743f229a1c70020f96a42c886fa054e9a055d2bc940b809d399c6ec8a2eba7d0de9315d')
+sha512sums=('03347d4e3df9d1ed9439f661066c07929fab0686211fcb79ee423bd85fbb61b1b68714c07efc2f2a2e76880b1739485b3f52ef2704aef10c78b91151cfc780c0')
+b2sums=('fc5213769a4a29d8f3c4f56c6091a186c0ed8ae7ba0ca921baed7d5e6f35d576ffbe73c94efa0045149cc7d466eae004d7f564eae396b344556a3bf50bcd03db')
 
 # The .NET SDK to build with: the one the installed selector names (dotnet-build-deps-10.0, or its
 # -bin variant), whose version is its SDK's (10.0.14.sdk114 for 10.0.114), rather than the newest one
