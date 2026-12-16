@@ -1,6 +1,6 @@
-# Maintainer: David Grimm < david[dot]dg[dot]grimm [replace this with the swirly a sign] gmail[dot]com >
+# Maintainer: Carla Grimm < dgrmm7 [replace this with the swirly a sign] vegri[dot]net >
 pkgname=ov-client
-pkgver="0.31.40"
+pkgver="0.32.11"
 pkgrel=1
 epoch=
 pkgdesc="Client to share and receive spatial realtime Audio"
@@ -77,7 +77,9 @@ prepare() {
 	cd ov-client
 	git pull
 	git submodule update --init --recursive
-	git checkout -q 2c85d6338c3ae1addcea1568b75dcd74475063f6
+	git checkout -q 6c2891119f71898803e01945dbcf671dd0aeccac
+	# original makefiles use bashism for pkg-config expansion of libraries
+	sed -i -e 's/`pkg-config\(.*\)`/$(shell pkg-config\1)/' $(find . -name Makefile)
 }
 
 build() {
@@ -85,14 +87,12 @@ build() {
 	# the make routine only works on a clean repository
 	make clean
 	make -j
-	rm build/*.*
 }
 
-# cmake fails to detect a working c++ compiler and is needed by google test
-#check() {
-#	cd ov-client
-#	make libtest
-#}
+check() {
+	cd ov-client
+	make libtest
+}
 
 package() {
 	cd ov-client
