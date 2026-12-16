@@ -1,0 +1,16 @@
+pkgbase = deps-fnl-git
+	pkgdesc = Dependency and PATH manager for Fennel projects
+	pkgver = 0.2.10.r5.g62a725b
+	pkgrel = 1
+	url = https://codeberg.org/andreyorst/deps.fnl
+	arch = any
+	license = MIT
+	depends = fennel
+	depends = git
+	optdepends = luarocks: for Lua rock dependencies
+	provides = deps-fnl
+	conflicts = deps-fnl
+	source = deps-fnl-git::git+https://codeberg.org/andreyorst/deps.fnl.git
+	sha256sums = SKIP
+
+pkgname = deps-fnl-git
