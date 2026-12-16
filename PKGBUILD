@@ -1,7 +1,7 @@
 # Maintainer: Ateles
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=llm-visuals-git
-pkgver=0.14.0.r50.g7a241dd
+pkgver=0.14.0.r58.g084bf00
 pkgrel=1
 pkgdesc='Live truecolor terminal dashboard for a locally running LLM'
 arch=('x86_64' 'aarch64')
