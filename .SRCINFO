@@ -1,6 +1,6 @@
 pkgbase = rayshot-git
 	pkgdesc = Fast screenshot and annotation tool for Linux (GNOME/Wayland)
-	pkgver = 0.4.3.r0.gd819d32
+	pkgver = 0.4.4.r0.gccc7cec
 	pkgrel = 1
 	url = https://github.com/paranoica/rayshot
 	install = rayshot.install
