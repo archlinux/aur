@@ -5,7 +5,7 @@
 # Contributor: Vinay S Shastry <vinayshastry@gmail.com>
 
 pkgname=wxmaxima
-pkgver=26.12.0
+pkgver=26.12.1
 pkgrel=1
 pkgdesc="A wxWidgets GUI for the computer algebra system Maxima"
 arch=(x86_64)
@@ -17,7 +17,7 @@ checkdepends=(xorg-server-xvfb)
 optdepends=('bash-completion: for completion when using bash'
   'man-db: manual pages for wxMaxima')
 source=(${pkgname}-Version-${pkgver}.tar.gz::${url}/archive/Version-${pkgver}.tar.gz)
-sha512sums=('1c226e9bdc22d8fd71719b61c5174d4805874b5a901d11ec9eaa987c3ea0bc65914d95a2e1b6c8bb2a2e0f4f980d3ac4df8076107694fa98298508f4ee44dc85')
+sha512sums=('025914081ce33cc47685849aa696217b98e7c19f2c61145660e202b84837982a62d2ed95425d14a474ebd17edc7402b499457a346c840171af428c21066d6bce')
 
 build() {
   cmake \
