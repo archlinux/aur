@@ -39,7 +39,7 @@ options=('!debug' '!strip')
 _repo='https://github.com/Nixie24/hyperclix-aur'
 source=("hyperclix-bin-$pkgver-$pkgrel-$CARCH.tar.zst::$_repo/releases/download/v$pkgver-$pkgrel/hyperclix-bin-$pkgver-$pkgrel-$CARCH.tar.zst")
 sha256sums=(
-  'e250958ce3ef085533d225b7af566cf78afc3cc59583a50cdb72b2b5f6b1c437'
+  '6ab056e55b978ba3f21cef391728b6eb933276e79e0bb87b30c5eef1b10da4f8'
 )
 
 package() {
