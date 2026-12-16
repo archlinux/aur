@@ -1,6 +1,6 @@
 # Maintainer: Vladimir Alyamkin <ufna@ufna.dev>
 pkgname=zerus
-pkgver=0.48.3
+pkgver=0.49.0
 pkgrel=1
 pkgdesc='Agent development environment for AI coding agents across your machines'
 arch=('x86_64')
@@ -12,6 +12,7 @@ depends=('webkit2gtk-4.1' 'gtk3' 'gdk-pixbuf2' 'glib2' 'cairo' 'libsoup3'
          'gst-plugins-base' 'gst-plugins-good' 'gst-plugins-bad' 'gst-plugins-ugly' 'gst-libav'
          'tmux>=3.7' 'openssh' 'python' 'curl' 'procps-ng' 'libgcc' 'libstdc++' 'glibc' 'hicolor-icon-theme' 'bash' 'tar')
 makedepends=('rust' 'nodejs' 'npm')
+checkdepends=('xorg-server-xvfb')
 optdepends=('konsole: external KDE terminal integration'
             'wl-clipboard: clipboard transfers on Wayland'
             'xclip: clipboard transfers on X11'
@@ -23,7 +24,7 @@ provides=('hgs' 'hgs-tray')
 conflicts=('zerus-git' 'zerus-ade-bin')
 options=('!lto' '!debug')
 source=("https://github.com/ufna/zerus/releases/download/v${pkgver}/zerus-${pkgver}-source.tar.gz")
-sha256sums=('4562ba06b04591fbb1af4281a2fc34c5b97becfe6aeeb2122ecc38661372da4d')
+sha256sums=('f20730015a0950a2e59b3b7b5148336852ea58eb495f944bafc0392785b75b1d')
 
 prepare() {
     cd "$srcdir/zerus-$pkgver"
@@ -52,6 +53,8 @@ check() {
     cd "$srcdir/zerus-$pkgver"
     export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR="$PWD/target"
     cargo test --frozen --release
+    # The drive-folder tests run the release CLI that build() made from this source.
+    HGS_TEST_BIN="$CARGO_TARGET_DIR/release/hgs" \
     cargo test --frozen --release --manifest-path client/src-tauri/Cargo.toml --features video --lib
     # The journal handoff tests need a Python connector with aiohttp; CI runs them.
     cargo test --frozen --release --manifest-path services/mobile/connector/Cargo.toml \
