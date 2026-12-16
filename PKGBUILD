@@ -1,7 +1,7 @@
 # Maintainer: ParsaGP <psrzp1386@gmail.com>
 pkgname=beatmapexporter-bin
-pkgver=2.8.0
-pkgrel=2
+pkgver=2.8.1
+pkgrel=1
 pkgdesc="osu!lazer Beatmap Exporter utility"
 arch=("x86_64")
 url="https://github.com/kabiiQ/BeatmapExporter"
@@ -14,7 +14,7 @@ source=(
 )
 noextract=()
 sha256sums=(
-    "de05c24f861f5fcc54b8a9cc04111cc1145de97294203b36ca1d16831779723a"
+    "0ce770381587d3774000ba2c8e28d362c5321a61a6380ba9c145f93dacc7bc85"
     "e506354a746daf7fe842c7c5a79034dc4677b1efc3784683bfcfdbc38d6e2365"
 )
 
