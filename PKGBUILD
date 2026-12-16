@@ -2,7 +2,7 @@
 
 _name=nanoarrow
 pkgname=python-$_name
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='Python bindings to the nanoarrow C library'
 arch=('x86_64' 'aarch64')
@@ -26,7 +26,7 @@ _flatcc=fd3c4ae5cd39f0651eda6a3a1a374278070135d6
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/apache-arrow-$_name-$pkgver.tar.gz"
         "flatcc-$_flatcc.tar.gz::https://github.com/dvidelabs/flatcc/archive/$_flatcc.tar.gz")
 noextract=("flatcc-$_flatcc.tar.gz")
-sha256sums=('22c3edeaa5cb384c6da091f32a4e1c937779f2d62f84d646028de658b03d4385'
+sha256sums=('1ca7e1614c10c01f1a1c54f187d1a8373c524cbcda0bf650c9b37721be9d613f'
             '353cb04a619865383b87c8077eb39b63b01a3fc44f7bebd558a88f139c6b6f77')
 
 prepare() {
