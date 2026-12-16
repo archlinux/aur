@@ -1,7 +1,7 @@
 # Maintainer: Fermín Olaiz <fermin@olaiz.net>
 
 pkgname=nushell-plugin-hcl
-pkgver=0.116.0
+pkgver=0.117.0
 pkgrel=1
 pkgdesc="A nushell plugin for parsing Hashicorp Configuration Language file format"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ makedepends=('cargo')
 install=nushell-plugin-hcl.install
 source=("$pkgname-$pkgver.tar.gz::https://static.crates.io/crates/nu_plugin_hcl/nu_plugin_hcl-$pkgver.crate"
         "https://raw.githubusercontent.com/Yethal/nu_plugin_hcl/refs/heads/main/LICENSE")
-sha256sums=('752fe51894ba2550c136d6437573e806a656bad3e0f7ea0da36f26865c943def'
+sha256sums=('7dde3a031925a2d111ce2b5a023a8fefcd84c8e662a0fee222228692e9904a56'
             '3f9622d715adf3762d9448c869727ac3d3ed50cad29bbe6e411b7864205d8581')
 
 prepare() {
