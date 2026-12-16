@@ -1,7 +1,7 @@
 # Set MAKEPKG_DXVK_MULTILIB to true to enable lib32 package
 
 pkgname=(dxvk)
-pkgver=3.1.1
+pkgver=3.2.1
 pkgrel=1
 pkgdesc="Vulkan-based implementation of D3D8, 9, 10 and 11 for Linux / Wine."
 arch=(x86_64)
@@ -22,7 +22,7 @@ source=("git+https://github.com/doitsujin/dxvk.git#tag=v$pkgver"
         "git+https://github.com/doitsujin/libdisplay-info.git"
         "git+https://github.com/doitsujin/dxbc-spirv.git"
         "0001-prefer-system-headers.diff")
-sha256sums=('a186af690b633ca3b14037e56649d1b7135e07d0b53657976330f3ab462b2a6c'
+sha256sums=('08a9c23e1fab157daefcbebecee66707b85e732445590be50a7040f0c32b7f40'
             'SKIP'
             'SKIP'
             'SKIP'
