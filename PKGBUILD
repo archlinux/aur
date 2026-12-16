@@ -7,7 +7,7 @@
 # Contributor: Felix Yan <felixonmars@archlinux.org>
 
 pkgname=python316
-pkgver=3.16.0a2
+pkgver=3.16.0a3
 pkgrel=1
 _pybasever=${pkgver%.*}
 pkgdesc="The Python programming language (version $_pybasever)"
@@ -23,7 +23,7 @@ source=(
 	EXTERNALLY-MANAGED
 )
 sha256sums=(
-	"5fb6a0b8b7a70af2ee1386edcfb832e9636a5331b2bf0376a06cac33c43aa0d0"
+	"304f84f98efadb6ee5766bae648d64dff1779e5358de892d8b8720155066a8c1"
 	"d96bca8f7be0d1a83eb88f7c40924434168b1cb8a57870a55ad34207a3718c0a"
 )
 validpgpkeys=(

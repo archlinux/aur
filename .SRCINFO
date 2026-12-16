@@ -1,6 +1,6 @@
 pkgbase = python316
 	pkgdesc = The Python programming language (version 3.16)
-	pkgver = 3.16.0a2
+	pkgver = 3.16.0a3
 	pkgrel = 1
 	url = https://www.python.org/
 	arch = x86_64
@@ -16,9 +16,9 @@ pkgbase = python316
 	options = strip
 	options = !debug
 	options = !lto
-	source = https://www.python.org/ftp/python/3.16.0/Python-3.16.0a2.tar.xz
+	source = https://www.python.org/ftp/python/3.16.0/Python-3.16.0a3.tar.xz
 	source = EXTERNALLY-MANAGED
-	sha256sums = 5fb6a0b8b7a70af2ee1386edcfb832e9636a5331b2bf0376a06cac33c43aa0d0
+	sha256sums = 304f84f98efadb6ee5766bae648d64dff1779e5358de892d8b8720155066a8c1
 	sha256sums = d96bca8f7be0d1a83eb88f7c40924434168b1cb8a57870a55ad34207a3718c0a
 
 pkgname = python316
