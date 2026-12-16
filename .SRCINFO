@@ -1,6 +1,6 @@
 pkgbase = fcitx5-misstype-bin
 	pkgdesc = Offline, fuzzy Zhuyin input method for fcitx5 (prebuilt)
-	pkgver = 0.7.3
+	pkgver = 0.7.4
 	pkgrel = 1
 	url = https://github.com/Yukaii/misstype
 	arch = x86_64
@@ -17,20 +17,20 @@ pkgbase = fcitx5-misstype-bin
 	optdepends = gtk4: misstype-dictionary-editor
 	optdepends = fcitx5-gtk: GTK application integration
 	optdepends = fcitx5-qt: Qt application integration
-	provides = fcitx5-misstype=0.7.3
+	provides = fcitx5-misstype=0.7.4
 	conflicts = fcitx5-misstype
 	conflicts = fcitx5-misstype-git
 	conflicts = fcitx5-mistype-git
 	conflicts = ibus-misstype
 	conflicts = ibus-misstype-git
 	conflicts = ibus-misstype-bin
-	noextract = Misstype-0.7.3-arch-x86_64.pkg.tar.zst
-	noextract = Misstype-0.7.3-arch-aarch64.pkg.tar.zst
+	noextract = Misstype-0.7.4-arch-x86_64.pkg.tar.zst
+	noextract = Misstype-0.7.4-arch-aarch64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/Yukaii/misstype/releases/download/v0.7.3/Misstype-0.7.3-arch-x86_64.pkg.tar.zst
-	sha256sums_x86_64 = e38f943f7eb3165e7ee2a6e9bfc2b467e064b41f533caf39635a2b68338615c8
-	source_aarch64 = https://github.com/Yukaii/misstype/releases/download/v0.7.3/Misstype-0.7.3-arch-aarch64.pkg.tar.zst
-	sha256sums_aarch64 = f0d3e77c7d2fe26c5150835135fbd3837c7bd899518968c374ffbf1775946d85
+	source_x86_64 = https://github.com/Yukaii/misstype/releases/download/v0.7.4/Misstype-0.7.4-arch-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 7c2cab25a70888ac28f73b58091da91e4be87a036e5ba345308bcb62294d5c41
+	source_aarch64 = https://github.com/Yukaii/misstype/releases/download/v0.7.4/Misstype-0.7.4-arch-aarch64.pkg.tar.zst
+	sha256sums_aarch64 = bbe5202e586cc349fb164030f3195faa435cff6f3bd6be1c717253870bcc47f8
 
 pkgname = fcitx5-misstype-bin
