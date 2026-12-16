@@ -7,7 +7,7 @@ _appname=${_gitname}
 pkgname=${_gitname}-bin
 pkgdesc="Professional-grade cinematic Matrix rain renderer for serious terminal environments"
 
-pkgver=100.2.1
+pkgver=100.3.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -33,10 +33,10 @@ options=('!strip')
 _asset="${_gitname}-${_gitversion}-${_barch[0]}.tar.gz"
 
 source_x86_64=("${_ghurl}/releases/download/${_gitversion}/${_asset}"{,.b3sum,.sha512sum,.shake256})
-sha256sums_x86_64=('7c90a91058c8366c4695e5889f91a33196924853b74c1fe5df3390ae714f520f'
-                   'cd6a88ef732acdb1e13779214c98245389a1be8caa7cb6f302a2490873fcefc9'
-                   '2dc079d7fc5168cfc6e85511701e5f17aba54c4b2e78224d087a0b6cf1dc886a'
-                   'b8b496722efe53288fe0f72c06209edae3b4cf8cec969c324534f587e66c09e4')
+sha256sums_x86_64=('f9bc36700ac37387e0f48fa232e446d663686d6cfb6e1a2b83dfbdb883d11008'
+                   '9860e44213ec48f05023f3b8d0211d52b26a2d0dd455c47cdd0651e5f6bbf275'
+                   '200a4d89e01a3e8f6f06d5cfcafc37f45468ebf8ed5e7a52efbe31e25b4d98ee'
+                   '26c68cab186d6e998e55565e31f9ea9b347adfea982d69af72aaf135e1f0af03')
 
 
 verify() {
