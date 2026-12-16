@@ -2,7 +2,7 @@
 # Maintainer: jonahz <jonah.zuercher@adfinis.com>
 
 pkgname='baoctx-bin'
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=1
 pkgdesc='A CLI tool to manage context profiles for OpenBao'
 url='https://github.com/adfinis/baoctx'
@@ -12,13 +12,13 @@ provides=('baoctx')
 conflicts=('baoctx')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/adfinis/baoctx/releases/download/v${pkgver}/baoctx-v${pkgver}-linux-arm64.tar.gz")
-sha256sums_aarch64=('58af13efd6ad09a53e945eeb54ba749c70addeaa1161b5cbbc825c2b03241f3f')
+sha256sums_aarch64=('e832721f1b09931f484bc6132afe5594a7f288dbfa394de0aef1b1500cd4fbe6')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/adfinis/baoctx/releases/download/v${pkgver}/baoctx-v${pkgver}-linux-amd64.tar.gz")
-sha256sums_x86_64=('86934f32d542041cce3f566e18db2dcec4786264c8d7129b9690f34f66eeaf7d')
+sha256sums_x86_64=('b548222ffd4edd517713f07014b021938c6a3653df5d538f97528ec8e3d3c244')
 
 package() {
-  cd ./baoctx-v1.0.2-linux-amd64
+  cd ./baoctx-v1.0.3-linux-amd64
   # bin
   install -Dm755 "./baoctx" "${pkgdir}/usr/bin/baoctx"
   # license

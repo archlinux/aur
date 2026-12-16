@@ -1,16 +1,16 @@
 pkgbase = baoctx-bin
 	pkgdesc = A CLI tool to manage context profiles for OpenBao
-	pkgver = 1.0.2
+	pkgver = 1.0.3
 	pkgrel = 1
 	url = https://github.com/adfinis/baoctx
 	license = Apache-2.0
 	conflicts = baoctx
 	provides = baoctx
 	arch = aarch64
-	source_aarch64 = https://github.com/adfinis/baoctx/releases/download/v1.0.2/baoctx-v1.0.2-linux-arm64.tar.gz
-	sha256sums_aarch64 = 58af13efd6ad09a53e945eeb54ba749c70addeaa1161b5cbbc825c2b03241f3f
+	source_aarch64 = baoctx-bin_1.0.3_aarch64.tar.gz::https://github.com/adfinis/baoctx/releases/download/v1.0.3/baoctx-v1.0.3-linux-arm64.tar.gz
+	sha256sums_aarch64 = e832721f1b09931f484bc6132afe5594a7f288dbfa394de0aef1b1500cd4fbe6
 	arch = x86_64
-	source_x86_64 = https://github.com/adfinis/baoctx/releases/download/v1.0.2/baoctx-v1.0.2-linux-amd64.tar.gz
-	sha256sums_x86_64 = 86934f32d542041cce3f566e18db2dcec4786264c8d7129b9690f34f66eeaf7d
+	source_x86_64 = baoctx-bin_1.0.3_x86_64.tar.gz::https://github.com/adfinis/baoctx/releases/download/v1.0.3/baoctx-v1.0.3-linux-amd64.tar.gz
+	sha256sums_x86_64 = b548222ffd4edd517713f07014b021938c6a3653df5d538f97528ec8e3d3c244
 	
 pkgname = baoctx-bin
