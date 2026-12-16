@@ -7,7 +7,7 @@
 _pkgname=ClassiCube
 pkgname=classicube
 pkgver=1.3.8
-pkgrel=1
+pkgrel=2
 pkgdesc="A custom Minecraft Classic compatible client written in C from scratch"
 arch=('x86_64')
 url="https://www.classicube.net/"
@@ -19,7 +19,7 @@ depends=('bash' 'libglvnd' 'openal' 'sdl3')
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/${_pkgname}/${_pkgname}/archive/${pkgver}.tar.gz"
         ClassiCubeLauncher)
 sha256sums=('35293acf1e63baeca832dec2512283f2975c79ddf80cc855a12c10464723a6c4'
-            '8a562c0358bca5217ea914f76dfe821a121d035d72b98287162750b850a4c25d')
+            'dcbfb6a3b76326eba818ff26e745d9f19951f31f1cb9eaa4b83e10d86f3b2d2e')
 
 prepare() {
   cd "${_pkgname}-${pkgver}"

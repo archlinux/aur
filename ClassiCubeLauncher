@@ -2,7 +2,7 @@
 
 set -eu
 
-[ -z "${XDG_DATA_HOME}" ] && _xdg_data="${HOME}/.local/share" || _xdg_data="${XDG_DATA_HOME}"
+_xdg_data="${XDG_DATA_HOME:-${HOME}/.local/share}"
 mkdir -p "${_xdg_data}/ClassiCube"
 cd "${_xdg_data}/ClassiCube"
 
