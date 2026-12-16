@@ -1,8 +1,8 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=artcraft
-pkgver=0.41.0
-pkgrel=4
+pkgver=0.41.1
+pkgrel=1
 url="https://getartcraft.com"
 _url="https://github.com/storytold/$pkgname"
 pkgdesc='IDE for interactive AI image and video creation'
@@ -34,7 +34,7 @@ options=(!lto)
 _tag="$pkgname-v$pkgver"
 _archive="$pkgname-$_tag"
 source=("$_url/archive/refs/tags/$_tag/$_archive.tar.gz")
-sha256sums=('c10a89be18b8322e51d9ee6985032ba79872ceb0477beaf72c753d4340baba00')
+sha256sums=('cefc7b5acd71d668cccd5dca3b719f724e432a51042dd0277d552cd7deffbce4')
 
 _srcenv() {
 	cd "$_archive"
@@ -89,5 +89,5 @@ package() {
 	          libsoup-3.0.so)
 	cd "$_archive"
 	install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/$pkgname"
-	install -Dm0644 -t "$pkgdir/usr/share/licenses/$pkgname/" LICENSE.md
+	install -Dm0644 -t "$pkgdir/usr/share/licenses/$pkgname/" LICENSE-{APACHE,MIT}
 }

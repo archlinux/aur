@@ -1,7 +1,7 @@
 pkgbase = artcraft
 	pkgdesc = IDE for interactive AI image and video creation
-	pkgver = 0.41.0
-	pkgrel = 4
+	pkgver = 0.41.1
+	pkgrel = 1
 	url = https://getartcraft.com
 	arch = x86_64
 	license = MIT
@@ -28,8 +28,8 @@ pkgbase = artcraft
 	depends = sqlite
 	depends = webkit2gtk-4.1
 	options = !lto
-	source = https://github.com/storytold/artcraft/archive/refs/tags/artcraft-v0.41.0/artcraft-artcraft-v0.41.0.tar.gz
-	sha256sums = c10a89be18b8322e51d9ee6985032ba79872ceb0477beaf72c753d4340baba00
+	source = https://github.com/storytold/artcraft/archive/refs/tags/artcraft-v0.41.1/artcraft-artcraft-v0.41.1.tar.gz
+	sha256sums = cefc7b5acd71d668cccd5dca3b719f724e432a51042dd0277d552cd7deffbce4
 
 pkgname = artcraft
 	depends = alsa-lib
