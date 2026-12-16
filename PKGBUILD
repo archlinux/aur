@@ -1,7 +1,7 @@
 # Maintainer: danieltetraquark
 pkgname=scanservjs
-pkgver=3.0.3
-pkgrel=2
+pkgver=3.3.0
+pkgrel=1
 pkgdesc="SANE scanner nodejs web ui"
 arch=('any')
 url="https://github.com/sbs20/scanservjs"
@@ -15,7 +15,7 @@ source=(
 "scanservjs.sysusersd"
 "scanservjs.service"
 )
-sha512sums=('e3746cfab118b08b75fe5a862e1b06d35bce3fafe7b5cf482ddfd28aad8ac9879981eef5bdadc35a783607aac49eef95b966ff1d2ddf431eaf6e2d7e335623fb'
+sha512sums=('3f76faea9767e1e3d755aaae0a78f68c92e78f849c0f96abd89ec78b4c5c74d44b870ae28fe7220ad6cf1c0c0c647862b74350e4e299165ae8b59132802f2fe3'
             '48cfc5f2ec0fb1428d6d745cfe9e63f1a020d8bdd94225058b9ab16e077ad83492a68b2b974a4c55f071bddf90202a8b3a7b25fdabdb20ac7a94cef8acd7e6d6'
             '07659a9b3e65f32b42977e2d39d114ae45fcab5fcb486b0f3c7a653e7656b27a95af00f3a1af51ec953c37ffa6c6983bf7c9b1c70ca7bcd85b615781231f753f')
 
@@ -24,22 +24,15 @@ _foldername=${pkgname}-${pkgver}
 build() {
     cd ${_foldername}
 
-    npm clean-install .
+    # root devDeps (fs-extra for build.js) + per-app deps (no workspaces since 3.x)
+    npm clean-install
+    npm run bootstrap
     npm run build
-    npm clean-install --omit=dev --only=prod --loglevel=error
-#    find dist/node_modules -name "*.map" -type f -delete
 
-#   npm run build:version && npm run build --workspaces && node build.js --assemble
-
-#    export NODE_OPTIONS=--openssl-legacy-provider
-#    npm run install
-#    npm run build
-
-#    npm run package
-
+    # runtime dependencies for the assembled server
     cd dist
-    npm install --production
-
+    npm clean-install --omit=dev --loglevel=error
+    find . -name "*.map" -type f -delete
 }
 
 package() {
