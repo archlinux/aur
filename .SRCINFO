@@ -1,0 +1,22 @@
+pkgbase = doxxx
+	pkgdesc = OSINT CLI and MCP server for email, username, and phone intelligence
+	pkgver = 1.7.0.2
+	pkgrel = 1
+	url = https://github.com/legitbizXYZ/doxxx
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-flit-core
+	makedepends = python-installer
+	makedepends = python-wheel
+	depends = python
+	depends = python-colorama
+	depends = python-curl_cffi
+	depends = python-httpx
+	depends = python-phonenumbers
+	depends = python-rich
+	depends = python-socksio
+	source = doxxx-1.7.0.2.tar.gz::https://github.com/legitbizXYZ/doxxx/archive/refs/tags/v1.7.0.2.tar.gz
+	sha256sums = 63da41d2553172bf7c7bd4dc0ba1a1339be2062a881ecc12809771b136971d17
+
+pkgname = doxxx
