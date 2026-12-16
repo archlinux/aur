@@ -1,7 +1,7 @@
 # Maintainer: Brody <archfan at brodix dot de>
 
 pkgname=python-google-cloud-bigquery
-pkgver=3.47.1
+pkgver=3.47.2
 pkgrel=1
 pkgdesc='Google BigQuery API client library'
 arch=(any)
@@ -40,7 +40,7 @@ optdepends=(
   'python-tqdm: tqdm support'
 )
 source=(${pkgname}-${pkgver}.tar.gz::${url%/tree*}/archive/${_pkgname}-v${pkgver}.tar.gz)
-b2sums=('ddc9cd2df46be95495345e109520c6362f65e528685bc9610871502192f93163f53d1263cf6d78b5b447b39c083a7e4dbaa0d7ae4c9b7375d77ac4d291da506b')
+b2sums=('ab953ee90c549ded340ed6372c3918c2954f681e9ba7f803970d4fd66b92a87d106a261c319e5dc8e7e72bb9f0c9f4845a02fba594bc361999b6b1d67856b9d1')
 
 build() {
   cd ${_reponame}-${_pkgname}-v${pkgver}/packages/${_pkgname}
