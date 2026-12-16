@@ -1,6 +1,6 @@
 # Maintainer: Svätopluk Hanzel <svatoplukhanzel@pm.me>
 pkgname=kraken-cli
-pkgver=0.5.1
+pkgver=0.6.0
 pkgrel=1
 pkgdesc='Kraken exchange CLI, interactive shell, and MCP server'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ conflicts=('kraken-cli-bin')
 # Rust's linker cannot consume GCC LTO objects from bundled DuckDB.
 options=('!debug' '!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/source.tar.gz")
-sha256sums=('48082c89d48b0126a7cc9befb55447d159b120bb7a3f8981b47098631e8a399a')
+sha256sums=('f20586b0e1e33c40c232322a5b1b25858e72252aff8c903eeb72ba6cc2e9b312')
 
 prepare() {
   cd "$pkgname-$pkgver"
