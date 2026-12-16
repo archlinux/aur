@@ -1,12 +1,13 @@
 pkgbase = girlie-music-bin
 	pkgdesc = Independent Apple Music client with live radio, music videos and local playback
-	pkgver = 0.1+git27.dbad2a7
+	pkgver = 0.1+git28.6c2a927
 	pkgrel = 1
 	url = https://github.com/novesce/girlie-music
 	arch = x86_64
 	license = GPL-3.0-only
 	license = MIT
 	license = OFL-1.1
+	license = BSD-3-Clause
 	depends = alsa-lib
 	depends = ca-certificates
 	depends = dbus
@@ -41,15 +42,18 @@ pkgbase = girlie-music-bin
 	optdepends = pipewire: stereo spatial effects
 	optdepends = pipewire-pulse: route audio through spatial effects
 	optdepends = libpulse: control spatial effects with pactl
-	optdepends = libsecret: remember Apple Music API tokens in the desktop keyring
+	optdepends = pipewire-zeroconf: discover compatible AirPlay speakers
+	optdepends = avahi: local AirPlay discovery
+	optdepends = qrencode: display a phone remote invitation
+	optdepends = libsecret: remember Apple Music and Last.fm connections
 	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean text
-	provides = girlie-music=0.1+git27.dbad2a7
+	provides = girlie-music=0.1+git28.6c2a927
 	conflicts = girlie-music
-	noextract = girlie-music_0.1+git27.dbad2a7_amd64.deb
+	noextract = girlie-music_0.1+git28.6c2a927_amd64.deb
 	options = !strip
 	options = !debug
 	options = docs
-	source = https://github.com/novesce/avernella-packaging/releases/download/girlie-music-dbad2a7891ffac01e289271d4261b92ac512ddee/girlie-music_0.1+git27.dbad2a7_amd64.deb
-	sha256sums = e65a152964a0fc9a58a098acecce705f1f7b53aee4263312365193e0f8b97b95
+	source = https://github.com/novesce/avernella-packaging/releases/download/girlie-music-6c2a927577b825a7be76d2ee38ee60b377281dc1/girlie-music_0.1+git28.6c2a927_amd64.deb
+	sha256sums = 762a8fb95ec5aac7a859e0358b40de7fc8169f72fe2b82dacb1955479a64f804
 
 pkgname = girlie-music-bin
