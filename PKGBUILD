@@ -6,7 +6,7 @@ _appname=${_gitname,,}
 pkgname=${_appname}
 pkgdesc="A Rust TUI tool for monitoring system, hardware, and network information using ratatui and sysinfo"
 
-pkgver=0.4.2
+pkgver=0.5.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,7 +27,7 @@ depends=('glibc' 'libgcc')
 options=('!lto' '!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('2b1a8aa1222da60743ae825539260cf47e50e503961ae18b2806972d89ec684a')
+sha256sums=('0a6f384a8b12c5fbeb714c65c3b6c7763bcfd3e0277e471f0a71e9f0c7a2e043')
 
 
 prepare() {
