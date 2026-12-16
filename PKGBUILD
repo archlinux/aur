@@ -1,6 +1,6 @@
 # Maintainer: voxan24 <admin@hessfr.fr>
 pkgname=3proxy
-pkgver=1.0.4
+pkgver=1.0.5
 pkgrel=1
 pkgdesc="A tiny crossplatform proxy server"
 arch=('any')
@@ -9,15 +9,15 @@ license=('BSD')
 depends=('glibc' 'openssl' 'pcre2')
 makedepends=('gcc' 'make')
 backup=('etc/3proxy/3proxy.cfg')
-source=("https://github.com/z3APA3A/3proxy/archive/$pkgver.tar.gz"
+source=("https://github.com/3proxy/3proxy/archive/$pkgver.tar.gz"
         "3proxy.service"
         "sysusers"
         "tmpfiles"
 )
-md5sums=('058ac912b1a4fef36735e9e325413226'
-'99fbf305116df79fde910402c1132295'
-'6cafc741aa7ca8aab877f24a132c8bd1'
-'127ddc9c57a7b30ed8c70782f94e69b1')
+sha256sums=('a3ffd3f977306f9d35b4e09eefa35134355e35c7b91650e154336aaa0173c913'
+            'eaa4aa2d8792ce3b2873043124532786eebbe59e3e4df864538163b60dbfff3b'
+            '862161b0e139a0c501b7c1d1941189234018d9730013f3bb23797a7893a098f5'
+            'cf3892e615f10576d9cbb6d324b7f7c35c8364ac12154a7d6cef718638696538')
 _prefix=/usr
 _etcdir=/etc/3proxy
 _initdir=/etc/init.d

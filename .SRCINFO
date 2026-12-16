@@ -1,6 +1,6 @@
 pkgbase = 3proxy
 	pkgdesc = A tiny crossplatform proxy server
-	pkgver = 1.0.4
+	pkgver = 1.0.5
 	pkgrel = 1
 	url = http://www.3proxy.ru/
 	arch = any
@@ -11,13 +11,13 @@ pkgbase = 3proxy
 	depends = openssl
 	depends = pcre2
 	backup = etc/3proxy/3proxy.cfg
-	source = https://github.com/z3APA3A/3proxy/archive/1.0.4.tar.gz
+	source = https://github.com/3proxy/3proxy/archive/1.0.5.tar.gz
 	source = 3proxy.service
 	source = sysusers
 	source = tmpfiles
-	md5sums = 058ac912b1a4fef36735e9e325413226
-	md5sums = 99fbf305116df79fde910402c1132295
-	md5sums = 6cafc741aa7ca8aab877f24a132c8bd1
-	md5sums = 127ddc9c57a7b30ed8c70782f94e69b1
+	sha256sums = a3ffd3f977306f9d35b4e09eefa35134355e35c7b91650e154336aaa0173c913
+	sha256sums = eaa4aa2d8792ce3b2873043124532786eebbe59e3e4df864538163b60dbfff3b
+	sha256sums = 862161b0e139a0c501b7c1d1941189234018d9730013f3bb23797a7893a098f5
+	sha256sums = cf3892e615f10576d9cbb6d324b7f7c35c8364ac12154a7d6cef718638696538
 
 pkgname = 3proxy
