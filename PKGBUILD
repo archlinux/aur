@@ -1,21 +1,21 @@
 # Maintainer: Johnathan Corgan <johnathan@corganlabs.com>
 pkgname=fips
-pkgver=0.5.3
+pkgver=0.5.4
 pkgrel=1
 pkgdesc="Distributed, decentralized network routing protocol for mesh nodes"
 url="https://github.com/jmcorgan/fips"
 license=('MIT')
 arch=('x86_64')
 depends=('dbus' 'gcc-libs' 'glibc')
-makedepends=('cargo' 'clang')
+makedepends=('cargo')
 optdepends=('systemd-resolved: .fips DNS resolution' 'nftables: fips-firewall.service ruleset')
 conflicts=('fips-git' 'fips-git-debug')
 backup=('etc/fips/fips.yaml' 'etc/fips/hosts' 'etc/fips/fips.nft')
 install=fips.install
-source=("$pkgname-$pkgver.tar.gz::https://github.com/jmcorgan/fips/archive/v$pkgver.tar.gz"
+source=("fips-$pkgver-source.tar.gz::https://github.com/jmcorgan/fips/releases/download/v$pkgver/fips-$pkgver-source.tar.gz"
         "fips.sysusers"
         "fips.tmpfiles")
-b2sums=('58b05b454f170291d8d12f6fbecd33ac0b04498907aad3cfae5a6431487fc4454d6908c9e4986a0598c7b3aa9a346285f8a42cbadd1bacf7a33c603d7806e48b'
+b2sums=('0b4b45097bd87eac2d24c272539eb7cd0612ab86104c18fb6b202a5a3b13fd480a9ddccafa6d51bdbbcc550b3e365d2658599cde57f7787d2c65f93ea6c24675'
         '25a0552f3d67d12f48dfd40fe4776ad7c46afeeab76bd2674b48e234db3c145810a24569a8c1a7f4c186eb546f0fae2ebe1550080c0e91d8eb72ba9934c752a6'
         '844257cb8e09cd935d0d6345922d0f3ec777411daca20e24175b346a7b3cb95ebce12631a9466c4d94f1588ed8d62d92514ff24025ccfd0efb358e542b454b00')
 options=('!lto' '!debug')
