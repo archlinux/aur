@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=github_exporter-bin
-pkgver=21.5.0
+pkgver=21.6.0
 pkgrel=1
 pkgdesc="Prometheus exporter for GitHub"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/github-exporter-${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/github-exporter-${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('fa8a410d1d1684fe79bdde7c98095771ae6844e3afa5ea40bb245504bf39bb27')
-sha256sums_aarch64=('ee5dae038b867437c5375264879ba6513ea0d75d41bc2e083d3c430cc1cf2167')
+sha256sums_x86_64=('9927b6963d5cfdb749eeeaaf678ee45661c6dd69c8524bda1d1664cd2b0b23c7')
+sha256sums_aarch64=('b952448bf17f4191b049ab962ffc95fceac379a95544e82297422893b06bd9ad')
 
 package() {
   install -Dm755 "github_exporter" "${pkgdir}/usr/bin/github_exporter"
