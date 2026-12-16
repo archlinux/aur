@@ -3,8 +3,8 @@
 
 pkgname=python-imagehash
 _pkgname=imagehash
-pkgver=4.3.2
-pkgrel=2
+pkgver=5.0.3
+pkgrel=1
 pkgdesc='A Python Perceptual Image Hashing Module'
 arch=('any')
 url='https://github.com/JohannesBuchner/imagehash'
@@ -27,7 +27,7 @@ checkdepends=(
 )
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/JohannesBuchner/imagehash/archive/v${pkgver}.tar.gz"
 )
-sha512sums=('9071e93e71903d0695ece879462acd45b3ae07a962c72816149a5af3d7fcb56330b208f9dcea6ad177e0efcfe3c5574479e5eda6b2d5f4b2f6453098c11d8f70')
+sha512sums=('c1301b713dc742aa76a16301fb341683e95509ba3ae4903a9f84ae8eb0e6307298f44dabbb632b77e17ec4a4aab46843e4d1d1062ff4ae44d93161d3933463e7')
 
 build() {
   cd "${srcdir}/${_pkgname}-${pkgver}"
