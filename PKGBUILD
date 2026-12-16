@@ -1,5 +1,5 @@
 pkgname='mautrix-telegram'
-pkgver=0.2611.0
+pkgver=0.2612.0
 pkgrel=1
 pkgdesc="Matrix-Telegram hybrid puppeting/relaybot bridge"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -23,7 +23,7 @@ source=(
   "${pkgname}.sysusers"
   "${pkgname}.tmpfiles"
 )
-sha256sums=('94d8d7f3b5bc12ef0b6aa7e663bdbcda20822814e4da92fe45f31beb37cccc04'
+sha256sums=('f236dac4883a392a8c3793e2ecb7b265472f78c7884119f009947e782e1f73fe'
             'afd12dd5194ca379cfb6db346d098f52d087703fcd6a0f0f89063867dc7cdb0f'
             '83dc721df0451c199d23ea74b60a065d92f98e9026dd779aca30d25195b88cf9'
             '2185b7fa56681be6960cb9fe24bad2680eeb74a3a0e1d630b4e1a2c887c2c6fe')
