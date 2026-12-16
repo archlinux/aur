@@ -52,7 +52,9 @@ _dotnet_env() {
   # is in instead. Newtonsoft.Json from the system feed is newer than the version referenced (NU1603).
   # NuGet's audit warnings about vulnerable packages stay warnings as well (NU1901 to NU1904): it
   # flags .NET's own packages until Arch Linux's .NET has the fix, which comes with the installed
-  # runtime, not with what a library is built against. %3B is a ; that -p: doesn't split at.
+  # runtime, not with what a library is built against. They come from the environment rather than
+  # -p:, as a global property would replace the projects' own WarningsNotAsErrors, which they extend.
+  export WarningsNotAsErrors='NU1603;NU1901;NU1902;NU1903;NU1904'
   _build_arguments=(
     --configuration Release
     -p:SourceRevisionId="$_commit"
@@ -61,7 +63,6 @@ _dotnet_env() {
     -p:RepositoryType=git
     -p:RepositoryCommit="$_commit"
     -p:RepositoryUrl="$url"
-    -p:WarningsNotAsErrors=NU1603%3BNU1901%3BNU1902%3BNU1903%3BNU1904
   )
 }
 
