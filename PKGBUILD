@@ -4,7 +4,7 @@
 # Contributor: Peter Sutton (foxxy) <foxxy@foxdogstudios.com>
 
 pkgname=ngrok
-pkgver=3.39.14
+pkgver=3.39.15
 pkgrel=1
 pkgdesc='A tunneling, reverse proxy for developing and understanding networked, HTTP services'
 url='https://ngrok.com'
@@ -12,15 +12,15 @@ license=('LicenseRef-custom')
 arch=('i686' 'x86_64' 'armv7h' 'aarch64')
 optdepends=('bash-completion: Bash completion support')
 source=("TERMS-OF-SERVICE.txt")
-source_x86_64=("https://bin.equinox.io/a/4aBgazkK4kp/ngrok-v3-3.39.14-linux-amd64.tar.gz")
-source_i686=("https://bin.equinox.io/a/i6FB4tUnDAp/ngrok-v3-3.39.14-linux-386.tar.gz")
-source_armv7h=("https://bin.equinox.io/a/5mraPMztPZT/ngrok-v3-3.39.14-linux-arm.tar.gz")
-source_aarch64=("https://bin.equinox.io/a/meLh4QDkkBK/ngrok-v3-3.39.14-linux-arm64.tar.gz")
+source_x86_64=("https://bin.equinox.io/a/mHS7ZryrvbS/ngrok-v3-3.39.15-linux-amd64.tar.gz")
+source_i686=("https://bin.equinox.io/a/fFqekf8Wgk8/ngrok-v3-3.39.15-linux-386.tar.gz")
+source_armv7h=("https://bin.equinox.io/a/d2j2Sfum2T7/ngrok-v3-3.39.15-linux-arm.tar.gz")
+source_aarch64=("https://bin.equinox.io/a/dKSsFRSdoqi/ngrok-v3-3.39.15-linux-arm64.tar.gz")
 sha256sums=('d1fce3c7e78d5f7e5307238ee5f371b7a10911aeb249e3358e945eaa8cf2f1b2')
-sha256sums_i686=('86f0fd2e240413878e405a3f53d591fdfa634a3c22fa18214f456a0d8b9a6aa4')
-sha256sums_x86_64=('51ed7e62432045c6097a84a3bfc5a6c7a6cdde7f6dea14fafdb17534b32499b5')
-sha256sums_armv7h=('ec77667fe4e431816d8814b192263bd80505f84b14d2174ffcdfd0354086dc2a')
-sha256sums_aarch64=('d660e1b310fcb72e0e7bece4c4f1459a2a95628131c00ce31599edea4834346b')
+sha256sums_i686=('74926201c82c025e427c8e6879a05a7d5bd0495593114af71b86a25b99123a63')
+sha256sums_x86_64=('18eacd51452637097540e238de585168f47d1d8ec689ea262443e0353a55394b')
+sha256sums_armv7h=('d1e65b6c19738e6e463025b5b036cf8543c8410c5a8a95d2586873d4867e33e3')
+sha256sums_aarch64=('032036e5890e072ff26d982b321f96e66b99189b8d1f11ff30a48d9083c612f9')
 
 # In order to make Ngrok's built-in updater happy, we need to avoid modifying the binary
 options=(!strip)
