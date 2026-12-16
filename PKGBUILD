@@ -1,6 +1,6 @@
 # Maintainer: Julian Houba <info@craftingdragon.ch>
 pkgname=opengrep
-pkgver=2.1.0
+pkgver=2.2.0
 pkgrel=1
 _memprof_limits_commit=c2cced325a93d2271379f0712db85867b29dbee1
 _visitors_commit=e18a7a67150a54a3aef51661e0317cacc313d764
@@ -42,7 +42,7 @@ _semgrep_typescript_commit=08a13a2a846e6d64dc859435be5f0214dff2d72c
 _ocaml_tree_sitter_core_commit=1392efc21e60d5acde72d0d1c6586f5692fedace
 _pcre2_ocaml_commit=2633911369201dd7e2b58dc479940924b443578b
 _testo_commit=634c978b8c03f02f8f172820fed4554aff721313
-_semgrep_rules_commit=a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+_semgrep_rules_commit=bcee624f7732fd29d7fea9a3256a4aa9d3a9bbe3
 _memtrace_commit=874e70b283cf8bd7734d5c598dc176d0eb2547f3
 _opam_switch_stamp=6
 pkgdesc="Lightweight static analysis for many languages. Find bug variants with patterns that look like source code. Fork of semgrep"

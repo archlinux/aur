@@ -1,6 +1,6 @@
 pkgbase = opengrep
 	pkgdesc = Lightweight static analysis for many languages. Find bug variants with patterns that look like source code. Fork of semgrep
-	pkgver = 2.1.0
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://github.com/opengrep/opengrep
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = opengrep
 	depends = libev
 	depends = pcre2>=10.43
 	depends = tree-sitter
-	source = opengrep::git+https://github.com/opengrep/opengrep.git#tag=v2.1.0
+	source = opengrep::git+https://github.com/opengrep/opengrep.git#tag=v2.2.0
 	source = memprof-limits::git+https://gitlab.com/dimitris-m/memprof-limits.git#commit=c2cced325a93d2271379f0712db85867b29dbee1
 	source = memtrace::git+https://github.com/opengrep/memtrace.git#commit=874e70b283cf8bd7734d5c598dc176d0eb2547f3
 	source = visitors::git+https://github.com/opengrep/visitors.git#commit=e18a7a67150a54a3aef51661e0317cacc313d764
@@ -63,7 +63,7 @@ pkgbase = opengrep
 	source = ocaml-tree-sitter-core::git+https://github.com/opengrep/ocaml-tree-sitter-core.git#commit=1392efc21e60d5acde72d0d1c6586f5692fedace
 	source = pcre2-ocaml::git+https://github.com/semgrep/pcre2-ocaml#commit=2633911369201dd7e2b58dc479940924b443578b
 	source = testo::git+https://github.com/semgrep/testo.git#commit=634c978b8c03f02f8f172820fed4554aff721313
-	source = semgrep-rules::git+https://github.com/semgrep/semgrep-rules.git#commit=a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+	source = semgrep-rules::git+https://github.com/semgrep/semgrep-rules.git#commit=bcee624f7732fd29d7fea9a3256a4aa9d3a9bbe3
 	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
