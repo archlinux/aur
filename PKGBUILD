@@ -8,7 +8,7 @@
 # Contributor: Hans Janssen <hans@janserv.xs4all.nl>
 
 pkgname=flightgear
-pkgver=2024.1.7
+pkgver=2024.1.8
 pkgrel=1
 pkgdesc="An open-source, multi-platform flight simulator"
 arch=('x86_64')
@@ -25,6 +25,7 @@ depends=('dbus'
          'libx11'
          'openal'
          'openscenegraph'
+         'openxr'
          'qt6-base'
          'qt6-declarative'
          'simgear'
@@ -33,10 +34,10 @@ depends=('dbus'
          'sqlite'
          'systemd-libs'
          'zlib')
-makedepends=('boost' 'cmake' 'plib' 'qt6-svg' 'qt6-tools')
+makedepends=('boost' 'ccache' 'cmake' 'ninja' 'plib' 'qt6-svg' 'qt6-tools' 'vulkan-headers')
 optdepends=('flightgear-data: Base data package')
 source=("https://gitlab.com/flightgear/flightgear/-/archive/${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('b1e6d621c93e00a9374dcaca0260006f80731191c3195f3077de7f80a5e65b96')
+sha256sums=('93d79285d9e2f832797cd34c5c87ebf862e536d2656db26a82a301c6136182c1')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
@@ -46,13 +47,17 @@ prepare() {
 build() {
     local cmake_options=(
         -B build
-        -D CMAKE_BUILD_TYPE=Release
+        -G Ninja
+        -S "${pkgname}-${pkgver}"
+        -W no-author
+        -D CMAKE_BUILD_TYPE=None
         -D CMAKE_INSTALL_PREFIX=/usr
+        -D CMAKE_POLICY_VERSION_MINIMUM=3.5
         -D CHECK_FOR_QT5=OFF
         -D ENABLE_CCACHE=ON
+        -D ENABLE_FGQCANVAS=ON
         -D FG_DATA_DIR=/usr/share/flightgear/data
         -D SYSTEM_SQLITE=ON
-        -S "${pkgname}-${pkgver}"
     )
     cmake "${cmake_options[@]}"
     cmake --build build
