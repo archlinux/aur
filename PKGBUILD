@@ -1,17 +1,18 @@
 # Maintainer: Himalian <Himalian9227@proton.me>, phucvinh57 <npvinh0507@gmail.com>
 pkgname=biopass-bin
-pkgver=2.1.0
-pkgrel=2
+pkgver=2.1.1
+pkgrel=1
 pkgdesc="An alternative to Windows Hello/Howdy"
 arch=('x86_64' 'aarch64')
 url="https://github.com/phucvinh57/biopass"
 license=('MIT')
-depends=('fprintd' 'webkit2gtk-4.1' 'gtk3' 'hicolor-icon-theme' 'gst-plugins-good' 'pam' 'libjpeg-turbo' 'libyaml' 'libglvnd' 'polkit' 'tpm2-tss' 'trousers' 'libxcrypt-compat')
+depends=('fprintd' 'webkit2gtk-4.1' 'gtk3' 'hicolor-icon-theme' 'gst-plugins-good' 'pam' 'libjpeg-turbo' 'libyaml' 'libglvnd' 'polkit' 'tpm2-tss' 'libxcrypt-compat')
+optdepends=('trousers: TPM 1.2 keyring fallback (tcsd)')
 makedepends=('patchelf')
 provides=('biopass')
 conflicts=('biopass')
-sha256sums_x86_64=('b858c845b0db8d19136b94a94fa4c8dbd3221e23011805c2144ddfe8f4a6c7e4')
-sha256sums_aarch64=('bcb06055ceea2cccc5fec261473bc388c4d6f2d1c218fcab592cee72d0b852a5')
+sha256sums_x86_64=('b3243c22d395bf2a82fb814b2c54d7eaa4634f7999ea4c2e5288beaa98a5e928')
+sha256sums_aarch64=('5078cc94c6795d118686266f99f28efc426a74c51e731af0996fc33c553b0b3e')
 _apt_pool="https://packages.phucvinh57.dev/biopass/apt/pool/main/b/biopass"
 source_x86_64=("biopass_${pkgver}_amd64.deb::${_apt_pool}/${sha256sums_x86_64[0]}/biopass_${pkgver}_amd64.deb")
 source_aarch64=("biopass_${pkgver}_arm64.deb::${_apt_pool}/${sha256sums_aarch64[0]}/biopass_${pkgver}_arm64.deb")
@@ -26,9 +27,9 @@ prepare() {
     *) printf 'Unsupported architecture: %s\n' "${CARCH}" >&2; return 1 ;;
   esac
 
-  # Extract data.tar.gz from the debian package
-  ar x "${deb_file}" data.tar.gz
-  tar -xzf data.tar.gz
+  # The data member is data.tar.gz or data.tar.zst, depending on the dpkg that
+  # packed the deb. bsdtar reads the deb and finds the compression itself.
+  bsdtar -xOf "${deb_file}" 'data.tar.*' | bsdtar -xf -
 }
 
 package() {
