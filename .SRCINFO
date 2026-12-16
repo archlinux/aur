@@ -1,10 +1,10 @@
 pkgbase = kalipso-bin
 	pkgdesc = Teleprompter that keeps your place: follows your voice on your computer, scrolls at a steady pace or waits for your pedal (prebuilt)
-	pkgver = 3.3
+	pkgver = 3.4
 	pkgrel = 1
-	url = https://sansevieria-ou.github.io/kalipso/
+	url = https://brianidavide.github.io/kalipso/
 	arch = x86_64
-	license = LicenseRef-SANSEVIERIA-1.0
+	license = LicenseRef-SANSEVIERIA-1.1
 	license = AGPL-3.0-or-later
 	depends = glibc
 	depends = hicolor-icon-theme
@@ -20,10 +20,10 @@ pkgbase = kalipso-bin
 	provides = kalipso
 	conflicts = kalipso
 	conflicts = kalipso-git
-	noextract = kalipso-3.3-archlinux-x86_64.tar.zst
+	noextract = kalipso-3.4-archlinux-x86_64.tar.zst
 	options = !strip
 	options = !debug
-	source = https://github.com/SANSEVIERIA-OU/kalipso/releases/download/v3.3/kalipso-3.3-archlinux-x86_64.tar.zst
-	sha256sums = 3db21266bc3b0a75ea1ca3e33f87a2d350eff45d66bb8feb07bab22ba734d9ee
+	source = https://github.com/brianidavide/kalipso/releases/download/v3.4/kalipso-3.4-archlinux-x86_64.tar.zst
+	sha256sums = 368c24dbd181888602d44b1128e5bd96ec2b60c1bd75d7d85d0d38f7b48d82f9
 
 pkgname = kalipso-bin
