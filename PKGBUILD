@@ -2,7 +2,7 @@
 
 _name=fal-client
 pkgname=python-$_name
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc='Python client for fal.ai.'
 arch=('any')
@@ -27,7 +27,7 @@ checkdepends=('python-pytest'
               'python-pytest-mock'
               'python-pillow')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/${_name//-/_}_v$pkgver.tar.gz")
-sha256sums=('8f43d0263bfa94039373286dabb2e7bb347a6b62d2b1bd65821fd93bc2174c97')
+sha256sums=('2c2e7dc5be44b0c265768c50f762e3a8ff9cf6061e4d19cafb6760e0fdea2377')
 
 prepare() {
   cd "fal-${_name//-/_}_v$pkgver/projects/${_name//-/_}"
