@@ -1,6 +1,6 @@
 # Maintainer: shimoxi123 <shimoxijimu@163.com>
 pkgname=zorite-bin
-pkgver=0.15.0
+pkgver=0.16.0
 pkgrel=1
 pkgdesc="A local-first outliner and daily-journal note app (Logseq-style)."
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ conflicts=('zorite')
 options=('!strip' '!debug')  # 预编译二进制,无调试信息,不开 split debug
 source_x86_64=("https://github.com/packetThrower/zorite/releases/download/v$pkgver/zorite-$pkgver-1-x86_64.pkg.tar.zst")
 source_aarch64=("https://github.com/packetThrower/zorite/releases/download/v$pkgver/zorite-$pkgver-1-aarch64.pkg.tar.zst")
-sha256sums_x86_64=('0df54628e5709e5e00f1cdff849641e937f57fdb55dba2e7ebeb81d70aa19f8c')
-sha256sums_aarch64=('b0d5a0e163f58f99d33f50cce464287b0eaeee8878e0751e21662952daa14525')
+sha256sums_x86_64=('47f9d2b58d36c993e3349c0f136405cb6b56b1f4a7027dc7ef7f0a3b01fcc9d4')
+sha256sums_aarch64=('5c170c7768bb83aeefbbbc87de9a1709c17177d827eb26d1517d691ed09ef066')
 
 package() {
   cp -a "$srcdir/usr/." "$pkgdir/usr/"
