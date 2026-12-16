@@ -55,10 +55,10 @@ _htmldocs_enable=
 _major=7.3
 _srcname=linux-${_major}
 _lqxpatchname=liquorix-package
-_lqxpatchrel=11
+_lqxpatchrel=12
 _lqxpatchver=${_lqxpatchname}-${_major}-${_lqxpatchrel}
 pkgbase=linux-lqx
-pkgver=7.3.9.lqx1
+pkgver=7.3.9.lqx2
 pkgrel=1
 pkgdesc='Linux Liquorix'
 url='https://liquorix.net/'
@@ -111,7 +111,7 @@ validpgpkeys=(
 )
 sha512sums=('14b99ea7cc2adc0798a183ac5f3e184587f2496c3b2d1d53b625574389891c69e8be375b5d03875fe859b09ac9314aa15da604087274ba815671135bd6a0e590'
             'SKIP'
-            'ca3ba8bef96f640a755664b332936966ade06bc4ce31bc797063bee524035c501e09cdd2a79e438b1ebbe4c4d7d23a71f1e0fced293ca2b6efdc7640df8d3e12')
+            '321bd831de9da1de36b35814ecca49686b7968198a00c60dbe372cc1da7c9c383496d3b1abb5ce42968f45e9535f1b6f466dccd7c6503514cf30f7cf4a05ea4a')
 
 
 
