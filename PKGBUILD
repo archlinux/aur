@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Transparent terminal multiplexer"
 
-pkgver=0.1.4
+pkgver=0.1.5
 pkgrel=1
 _gitversion=${pkgver}
 
@@ -26,8 +26,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('dcba69bdef61eacc8d889ca0946a54d2550032aa267804b818392199e54d381d')
-sha256sums_aarch64=('1acf5b2252e3f48ccddcaa21efda184ea86416ddd187c9bd16e98f9690af5fd6')
+sha256sums_x86_64=('b7792bff8f6a1d2f4f28d2db94c4df52159d19f63b3f67c2ae69cd1a88b3da25')
+sha256sums_aarch64=('b0a7ed475f2919df79940ce7d368b159da0512e916382fd37fe5f9d637fa16f0')
 
 
 case ${CARCH} in

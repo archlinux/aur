@@ -1,6 +1,6 @@
 pkgbase = mpx-bin
 	pkgdesc = Transparent terminal multiplexer
-	pkgver = 0.1.4
+	pkgver = 0.1.5
 	pkgrel = 1
 	url = https://github.com/capocasa/mpx
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = mpx-bin
 	provides = mpx
 	conflicts = mpx
 	options = !strip
-	source_x86_64 = mpx-x86_64-0.1.4.tgz::https://github.com/capocasa/mpx/releases/download/0.1.4/mpx-linux-amd64.tar.gz
-	sha256sums_x86_64 = dcba69bdef61eacc8d889ca0946a54d2550032aa267804b818392199e54d381d
-	source_aarch64 = mpx-aarch64-0.1.4.tgz::https://github.com/capocasa/mpx/releases/download/0.1.4/mpx-linux-arm64.tar.gz
-	sha256sums_aarch64 = 1acf5b2252e3f48ccddcaa21efda184ea86416ddd187c9bd16e98f9690af5fd6
+	source_x86_64 = mpx-x86_64-0.1.5.tgz::https://github.com/capocasa/mpx/releases/download/0.1.5/mpx-linux-amd64.tar.gz
+	sha256sums_x86_64 = b7792bff8f6a1d2f4f28d2db94c4df52159d19f63b3f67c2ae69cd1a88b3da25
+	source_aarch64 = mpx-aarch64-0.1.5.tgz::https://github.com/capocasa/mpx/releases/download/0.1.5/mpx-linux-arm64.tar.gz
+	sha256sums_aarch64 = b0a7ed475f2919df79940ce7d368b159da0512e916382fd37fe5f9d637fa16f0
 
 pkgname = mpx-bin
