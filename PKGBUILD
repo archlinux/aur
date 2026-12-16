@@ -2,7 +2,7 @@
 
 pkgname=droidloom-keymapper-bin
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Host-side keyboard-to-touch keymapper for Droidloom on Linux (prebuilt release archive)"
 arch=('any')
 url="https://github.com/lumexren/droidloom-keymapper"
@@ -24,8 +24,8 @@ optdepends=(
 provides=('droidloom-keymapper')
 conflicts=('droidloom-keymapper')
 install=droidloom-keymapper.install
-source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/droidloom-keymapper-${pkgver}.tar.gz")
-sha256sums=('a17f9cd145d27987d29110053fd994126fc22fcf2034abe325a4c2c3d7914b01')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/${pkgver}/droidloom-keymapper-${pkgver}.tar.gz")
+sha256sums=('dab1488858879b36ad1e9318a0c0cc3a0f781f38f7edaadece860f2e75e2791d')
 
 package() {
     cd "$srcdir/droidloom-keymapper-${pkgver}"
