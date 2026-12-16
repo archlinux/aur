@@ -1,7 +1,7 @@
 # Maintainer: Rigel Kent <sendmemail at rigelk dot eu>
 # Maintainer: Pierre-Alain TORET <pierre-alain.toret at protonmail dot com>
 pkgname=peertube
-pkgver=9.0.0
+pkgver=9.0.1
 pkgrel=1
 pkgdesc="ActivityPub-federated video streaming platform using P2P directly in your web browser"
 arch=("x86_64")
@@ -16,7 +16,7 @@ source=("https://github.com/Chocobozzz/PeerTube/releases/download/v$pkgver/$pkgn
         "$pkgname.tmpfiles"
         "$pkgname.sysusers"
         "$pkgname")
-b2sums=('a51d34126c6922dc2ce733ab777fbf07561b37ea9231143244ce7be1181c94a61ec0f5f9e7283a13ed8dc516741df1b8feba7be9549c2822cdf6ffab20cb95dd'
+b2sums=('448b8817697a13107aef2e3b1c3aff06ebefde00fdfd637140a82320a73279f5be7ccfae6a5fb04a6fe774753b3f01e839cd475ac125fad701874a3cc7b0f2bb'
         'SKIP'
         '10531710848bf58892fb0cefc3bc08b63b05231ece16cb143c2eae48d2d6d6c64613cf72303116701ece32b64cdbe64acffeca25030a4f2edde26f29de0360d0'
         '287a1a1b8f279b4f50d02f73b8069c39c49e6d79917f912f6f57db900064b34de91af0a5c0ee2fd743d130dc07e557b582222351491b605c7f5982c03b84b4c3'
