@@ -1,6 +1,6 @@
 # Maintainer: Siyia <eutychios23@gmail.com>
 pkgname=iso-commander-bin
-pkgver=8.0.71
+pkgver=8.0.72
 pkgrel=1
 pkgdesc='The Fastest ISO Manager on the Planet, written in C++'
 arch=('x86_64')
@@ -18,9 +18,9 @@ source=(
     "isocmd.1::https://raw.githubusercontent.com/siyia2/iso-commander/refs/tags/v${pkgver}/man/isocmd.1"
     "isocmd.conf.5::https://raw.githubusercontent.com/siyia2/iso-commander/refs/tags/v${pkgver}/man/isocmd.conf.5"
 )
-md5sums=('9d686dd9a35fe62037d3b88eeba74ceb'
-         '46aec803b72f99d9a52308066013a16b'
-         '86e536b5b8cbd904211f2a2d5ea73f7c')
+md5sums=('5559ab64cf6c9fc5f8444a4cf5f0a151'
+         'e9f77de2cd9453f431232c476c7eb379'
+         '9e9de8549021b4e156d95bbcf1f899d8')
 package() {
     install -Dm755 "${srcdir}/isocmd" "${pkgdir}/usr/bin/isocmd"
     install -Dm644 "${srcdir}/isocmd.1" "${pkgdir}/usr/share/man/man1/isocmd.1"
