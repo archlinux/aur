@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Maintainer: Eduardo Barretto <edusbarretto@gmail.com>
 pkgname=nettray
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Network status system tray (Wi-Fi, wired, VPN, airplane mode) with daemon, tray and CLI'
 url='https://github.com/dodys/nettray'
@@ -17,12 +17,14 @@ optdepends=(
 )
 backup=('etc/nettray/config.toml')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('d09082701ce1841bc42b568591ad9cd753c10b07f864ad176e545658a1c64cf5')
+sha256sums=('1a6731cd61af3ec701f23c978f8343a77985f33c3acd461986994f8a91a2d475')
 options=(!lto)
 
 # Where the daemon and tray live; nettray --daemon/--tray and the systemd
 # unit both point here.
 _libexecdir="/usr/lib/$pkgname"
+# Group that owns the daemon's socket: Arch's admin group.
+_group=wheel
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -48,7 +50,8 @@ package() {
   install -Dm755 target/release/nettray-daemon "$pkgdir$_libexecdir/nettray-daemon"
   install -Dm755 target/release/nettray-tray "$pkgdir$_libexecdir/nettray-tray"
 
-  sed "s|@LIBEXEC_DIR@|$_libexecdir|" packaging/systemd/nettray-daemon.service |
+  sed -e "s|@LIBEXEC_DIR@|$_libexecdir|" -e "s|@GROUP@|$_group|" \
+    packaging/systemd/nettray-daemon.service |
     install -Dm644 /dev/stdin "$pkgdir/usr/lib/systemd/system/nettray-daemon.service"
 
   install -Dm644 packaging/xdg/nettray-tray.desktop \
