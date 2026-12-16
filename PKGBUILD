@@ -1,6 +1,6 @@
 # Maintainer: Ivan Malison <IvanMalison@gmail.com>
 pkgname=freefall-bin
-pkgver=0.3.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc='Native Linux WebRTC client and click-through ink overlay for OpenAI Skydive'
 arch=('x86_64')
@@ -15,6 +15,7 @@ depends=(
   'libstdc++'
   'libxcb'
   'libxkbcommon'
+  'libxkbcommon-x11'
   'mesa'
   'opus'
 )
@@ -26,16 +27,19 @@ optdepends=(
   'espeak-ng: optional local speech readback (--speak-labels)'
 )
 options=('!debug')
-source=("${url}/releases/download/v${pkgver}/freefall-v${pkgver}-linux-${CARCH}.tar.gz")
-sha256sums=('27a3175df235b65380594fef896eb0e8c2bb02317dbe4dd8de7036505381cba1')
+source=("${url}/releases/download/v0.4.2/freefall-v0.4.2-linux-${CARCH}.tar.gz")
+sha256sums=('b6c20752ad7b35f418985ff8a6f912db4b84393e2c752e9493be5b0005e9795b')
 
 package() {
-  cd "${srcdir}/freefall-v${pkgver}-linux-${CARCH}"
+  cd "${srcdir}/freefall-v0.4.2-linux-${CARCH}"
   install -Dm755 freefall "${pkgdir}/usr/bin/freefall"
   install -Dm755 freefall-rtc "${pkgdir}/usr/bin/freefall-rtc"
   install -Dm755 freefall-wayland "${pkgdir}/usr/bin/freefall-wayland"
   install -Dm644 freefall.desktop "${pkgdir}/usr/share/applications/freefall.desktop"
   install -Dm644 freefall.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/freefall.svg"
+  install -Dm644 freefall.png "${pkgdir}/usr/share/icons/hicolor/256x256/apps/freefall.png"
+  install -Dm644 io.github.colonelpanic8.freefall.appdata.xml \
+    "${pkgdir}/usr/share/metainfo/io.github.colonelpanic8.freefall.appdata.xml"
   install -Dm644 README.md "${pkgdir}/usr/share/doc/freefall/README.md"
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
