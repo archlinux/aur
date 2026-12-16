@@ -1,0 +1,33 @@
+_notes() {
+  cat <<'NOTES'
+==> The laravel CLI shells out to each language's own toolchain. Install what you need:
+
+    PHP (laravel new --php):
+      pacman -S --needed php composer nodejs npm php-sqlite
+      Enable the SQLite driver used by the default database in /etc/php/php.ini:
+        extension=pdo_sqlite
+        extension=sqlite3
+      (npm is not needed if you pass --no-node.)
+
+    Rust (laravel new --rust):
+      pacman -S --needed rust gcc nodejs npm
+      (or rustup instead of rust, then: rustup default stable)
+
+    Go (laravel new --go):
+      pacman -S --needed go nodejs npm
+
+==> The CLI's self-updater is disabled in this package; updates come through pacman.
+    If it offers to install Rust or Go for you, decline and use pacman instead.
+NOTES
+}
+
+post_install() {
+  _notes
+}
+
+post_upgrade() {
+  # Only when migrating from the old PHP-based package (5.33.0).
+  if [[ $2 == 5.33.0-* ]]; then
+    _notes
+  fi
+}
