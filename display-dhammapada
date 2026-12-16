@@ -1,127 +1,258 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
+shopt -s extglob
 
-export PATH="$PATH:/usr/local/games:/usr/games"
+export PATH="/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:${PATH:-}"
 
-USAGE="
+USAGE="Usage: display-dhammapada [OPTION | NUMBER] [TRANSLATION]
 
-display-dhammapada
+Display verses from the Dhammapada (Theravada Pali Canon) using fortune(6).
 
-No argument prints a random verse from Richards translation
+Options:
+  (none)           Display a random verse (uses DE/PL locale if set, else English)
+  1-423            Display a specific verse (or grouped verse block) by number
+  all              Display the entire Dhammapada
+  about            Display Dhammapada background and translation notes
+  -h, --help       Display this help message
 
-display-dhammapada [TRANSLATION]
+Translations:
+  -r, r            Use John Richards's translation (default)
+  -m, m            Use F. Max Müller's translation
+  -b, b            Display the same verse(s) from both English translations
+  -pl, pl          Use Polish language translation
+  -de, de          Use German language translation
 
-Prints a random verse from specified translation
-  
-display-dhammapada [ARGUMENT] [TRANSLATION]
+(C) December 2025 by bodhi.zazen <bodhi.zazen@proton.me> and contributors.
+Copying policy: GPL v3. No warranty.
+"
 
-Prints specified verse(s) or translation notes from specified translation
+# Starting verse number for each of the 347 fortune records (1-indexed)
+readonly -a VERSE_STARTS=(
+  0
+    1   3   5   6   7   9  11  13  15  17  19  21  23  25  27  29  31  33  34  36
+   37  38  40  42  44  46  47  48  49  50  51  53  54  55  56  57  58  60  61  62
+   63  64  66  67  69  70  71  72  73  76  77  78  79  80  81  82  83  84  85  87
+   89  90  91  92  93  94  95  96  97  98  99 100 101 102 103 104 106 107 108 109
+  110 111 112 113 114 115 116 117 119 121 123 125 126 127 129 131 133 134 135 136
+  137 141 143 144 145 146 147 148 149 150 151 152 153 155 156 157 158 159 160 161
+  162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181
+  182 183 184 185 186 188 193 194 195 197 198 199 200 201 202 203 205 206 208 209
+  210 212 213 214 215 216 217 218 219 221 222 223 224 225 226 227 228 229 231 232
+  233 234 235 237 239 240 241 242 243 244 246 249 251 252 253 254 255 256 258 259
+  260 262 264 266 268 270 271 273 274 275 276 277 278 279 280 281 282 283 284 285
+  286 287 288 290 291 292 294 296 297 298 299 300 301 302 303 304 305 306 307 308
+  309 310 311 312 313 314 315 316 317 318 320 321 322 323 324 325 326 327 328 330
+  332 333 334 335 337 338 339 340 341 342 343 344 345 347 348 349 352 353 354 355
+  356 357 358 359 360 361 362 363 364 365 366 367 368 369 370 371 372 373 374 375
+  377 378 379 380 381 382 383 384 385 386 387 388 389 390 391 392 393 394 395 396
+  397 398 399 400 401 402 403 404 405 406 407 408 409 410 411 412 413 414 415 416
+  417 418 419 420 421 422 423
+)
 
-Arguments:
-            number	Specify the number of the verse(s) to display
-            all		Display entire Dhammapada
-            about	The Dhammapada and Translation note
-
-Translations are optional, if not given set by locale (Richards for English)
-		   
-          -r   Use John Richard's translation (default)
-          -m   Use F. Max Muller's translation
-          -de  Use German language translation
-          -pl  Use Polish language translation
- 
- (C) January 2026 by bodhi.zazen <https://gitlab.com/bodhi.zazen/display-dhammapada> and contributors.
- Copying policy: GPL v3.
- No warranty.
- "
-# test number of arguments	
-if [[ "$#" -gt 2 ]]; then printf "%s\n" "$USAGE" ;  exit 1 ; fi
-
- GAWK=$(command -v gawk) || { printf "\nError: gawk is required.\n\n" >&2; exit 1; }
-FORTUNE=$(command -v fortune) || { printf "\nError: fortune-mod is required.\n\n" >&2; exit 1; }
-
- trans (){
-        case "$lang"  in
-                r | -r )
-                        TRANS="dhammapada"
-                        ;;
-                m | -m )
-                        TRANS="dhammapada.m"
-                        ;;
-                de |-de )
-                        TRANS="dhammapada.de"
-                        ;;
-                pl |-pl )
-                        TRANS="dhammapada.pl"
-                        ;;
-                * )
-                        #should never reach this, bad kitty
-                        printf "%s\n" "$USAGE"
-                        exit 1
-                        ;;
-        esac
+usage_err() {
+  if [[ -t 2 ]]; then
+    printf "\e[38;5;160m%s\e[0m" "$USAGE" >&2
+  else
+    printf "%s" "$USAGE" >&2
+  fi
+  exit 1
 }
 
-verse (){
-# Set path to files
-# Path to files
-local F_PATH="$("$FORTUNE" -f 2>&1 | head -n 1 | awk '{print $NF}')"
-local A_PATH="/usr/share/display-dhammapada"
+# Verify required dependencies
+FORTUNE=$(command -v fortune) || { printf "Error: fortune-mod is required.\n" >&2; exit 1; }
+GAWK=$(command -v gawk) || { printf "Error: gawk is required.\n" >&2; exit 1; }
 
-# Set TRANS as a local variable
-	local TRANS=""
-	local verse=""
-	local num=""
-	lang=""
+# Locate fortune data directory across Fedora, Debian/Ubuntu, Arch, and /usr/local
+F_DIR="$("$FORTUNE" -f 2>&1 | "$GAWK" 'NR == 1 {print $NF}')"
+F_PATH=""
+for candidate in \
+  "/usr/local/share/games/fortunes" \
+  "/usr/local/share/fortune" \
+  "$F_DIR" \
+  "/usr/share/games/fortune" \
+  "/usr/share/games/fortunes" \
+  "/usr/share/fortune"; do
+  if [[ -f "$candidate/dhammapada" && -r "$candidate/dhammapada" ]]; then
+    F_PATH="$candidate"
+    break
+  fi
+done
 
-# Set default translation
-	if locale | grep -q "LANG=.*pl_PL" ; then TRANS="dhammapada.pl"
-	elif locale | grep -q "LANG=.*de_DE" ; then TRANS="dhammapada.de"
-	else TRANS="dhammapada"
-	fi
+if [[ -z "$F_PATH" ]]; then
+  printf "Error: dhammapada fortune files not found.\n" >&2
+  exit 1
+fi
 
-#Set Trans if specified
-	if [[ ! -z "$2" ]]; then
-	lang="$2"
-	trans
-	fi
-
-# Handle $1
-    if [[ $1 =~ ^[0-9]+$ ]]; then
-		numb="$((10#$1))"
-		if [[ "$numb" -lt 1 ]] ; then 
-		verse=1
-		elif [[ "$numb" -gt 423 ]] ; then 
-		verse=423
-		else
-		verse="$numb" 
-		fi
-	else
-	case "$1" in
-		all )
-        	printf "\n"
-        	sed 's/^%//' "$F_PATH"/"$TRANS" | grep -v -E '%|Richard|Muller' | cat -s 
-			return 0 
-		;;
-		about )
-        	sed 's/^%//' "$A_PATH"/"$TRANS".about | grep -v -E '%|Richard|Muller' | cat -s 
-			return 0
-		;;
-		r | m | de | pl | -r | -m | -de | -pl)
-		lang="$1"
-		trans
-		verse=$(( RANDOM % 423 + 1 ))
-		;;
-		"" )
-		verse=$(( RANDOM % 423 + 1 ))
-		;;
-		* )
-        #should never reach this, bad kitty
-        printf "%s\n" "$USAGE"
-        return 1
-		;;
-	esac
-	fi
-	if [[ "$1" == 1 || "$2" == 1 ]] ; then printf "\n"; fi
-"$GAWK" -v RS=% -v num="$verse" '$0 ~ "\\<" num "\\>"' "$F_PATH"/"$TRANS"
+default_lang_flag() {
+  local loc="${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}"
+  case "$loc" in
+    de*|DE*) printf "%s" "-de" ;;
+    pl*|PL*) printf "%s" "-pl" ;;
+    *)       printf "%s" "-r" ;;
+  esac
 }
 
-verse "$1" "$2"
+TRANS="dhammapada"
+LINE_NUM=1
+
+is_trans_flag() {
+  case "$1" in
+    -r|r|-m|m|-de|de|-pl|pl|-b|b) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+set_trans() {
+  case "$1" in
+    -r|r)   TRANS="dhammapada" ;;
+    -m|m)   TRANS="dhammapada.m" ;;
+    -de|de) TRANS="dhammapada.de" ;;
+    -pl|pl) TRANS="dhammapada.pl" ;;
+    *)
+      #should never reach this, bad kitty
+      usage_err
+      ;;
+  esac
+
+  if [[ ! -f "$F_PATH/$TRANS" || ! -r "$F_PATH/$TRANS" ]]; then
+    printf "Error: Translation file not found (%s/%s).\n" "$F_PATH" "$TRANS" >&2
+    exit 1
+  fi
+}
+
+clamp_verse() {
+  local v="$1"
+  if (( v > 423 )); then
+    LINE_NUM=423
+  elif (( v < 1 )); then
+    LINE_NUM=1
+  else
+    LINE_NUM="$v"
+  fi
+}
+
+get_verse() {
+  local rec="$1"
+  "$GAWK" -v RS='%' -v pat="$rec" '
+    NR == pat {
+      gsub(/-- (Richard|Muller)[^\n]*\n?/, "")
+      sub(/^\n+/, "")
+      sub(/\n+$/, "")
+      print ""
+      print $0
+      print ""
+      exit
+    }
+  ' "$F_PATH/$TRANS"
+}
+
+map_verse() {
+  local verse="$1"
+  local idx=1
+  local i
+
+  for (( i = 1; i < ${#VERSE_STARTS[@]}; i++ )); do
+    if (( verse >= VERSE_STARTS[i] )); then
+      idx="$i"
+    else
+      break
+    fi
+  done
+
+  get_verse "$idx"
+}
+
+show_both() {
+  local num="$1"
+  printf "\n%s\n" "John Richards's translation:"
+  set_trans "-r"
+  map_verse "$num"
+  printf "%s\n" "F. Max Müller's translation:"
+  set_trans "-m"
+  map_verse "$num"
+}
+
+run_action() {
+  local trans_arg="$1"
+  local act_arg="$2"
+
+  if [[ "$trans_arg" == "-b" || "$trans_arg" == "b" ]]; then
+    case "$act_arg" in
+      "")
+        show_both "$((RANDOM % 423 + 1))"
+        exit 0
+        ;;
+      [1-9]*([0-9]))
+        clamp_verse "$act_arg"
+        show_both "$LINE_NUM"
+        exit 0
+        ;;
+      *)
+        usage_err
+        ;;
+    esac
+  fi
+
+  set_trans "$trans_arg"
+  case "$act_arg" in
+    "")
+      "$FORTUNE" "$F_PATH/$TRANS"
+      exit 0
+      ;;
+    [1-9]*([0-9]))
+      clamp_verse "$act_arg"
+      map_verse "$LINE_NUM"
+      exit 0
+      ;;
+    all)
+      "$GAWK" '!/^%$/ && !/-- (Richard|Muller)/' "$F_PATH/$TRANS"
+      exit 0
+      ;;
+    about)
+      if [[ -f "$F_PATH/$TRANS.about" && -r "$F_PATH/$TRANS.about" ]]; then
+        cat "$F_PATH/$TRANS.about"
+        exit 0
+      else
+        printf "Error: Translation notes not found (%s/%s.about).\n" "$F_PATH" "$TRANS" >&2
+        exit 1
+      fi
+      ;;
+    *)
+      #should never reach this, bad kitty
+      usage_err
+      ;;
+  esac
+}
+
+if (( $# > 2 )); then
+  usage_err
+fi
+
+if (( $# == 0 )); then
+  run_action "$(default_lang_flag)" ""
+fi
+
+if (( $# == 1 )); then
+  case "$1" in
+    -h|--help)
+      printf "%s" "$USAGE"
+      exit 0
+      ;;
+    *)
+      if is_trans_flag "$1"; then
+        run_action "$1" ""
+      else
+        run_action "$(default_lang_flag)" "$1"
+      fi
+      ;;
+  esac
+fi
+
+# Two arguments ($# == 2): support both [TRANSLATION] [ACTION] and [ACTION] [TRANSLATION]
+if is_trans_flag "$1" && ! is_trans_flag "$2"; then
+  run_action "$1" "$2"
+elif ! is_trans_flag "$1" && is_trans_flag "$2"; then
+  run_action "$2" "$1"
+else
+  usage_err
+fi

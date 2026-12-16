@@ -1,7 +1,7 @@
 # Maintainer: bodhi.zazen <bodhi.zazen@proton.me>
 pkgname=display-dhammapada
-pkgver=2.0
-pkgrel=2
+pkgver=2.1
+pkgrel=1
 pkgdesc="display-dhammapada"
 arch=('any')
 license=('GPLv3')
@@ -23,9 +23,11 @@ package() {
     install -Dm644 "${srcdir}/display-dhammapada.1.gz" "${pkgdir}/usr/share/man/man1/display-dhammapada.1.gz"
 }
 
-sha256sums=('55aed3bd5a0a80ecff5a6e5a65b5e9d579bbf600706856e83895b02fba539a7f'
+sha256sums=(
+            '55aed3bd5a0a80ecff5a6e5a65b5e9d579bbf600706856e83895b02fba539a7f'
             '2a67fe3c801483f5885342f34ed843fd7dd11100285a8eb38015187eab4e5245'
             'cd6dd5f178eab774f7caf55f72747ca6cf9d0be98c74f725acc883f687a31a8f'
             '0aec40c21d9be7c384f8250e371b39b025a00dde62d8a7b3b5fce5f35156112c'
-            '1ca1e89a20f5ee3576337be5963e2259d7936f857dc5e9da877fd85f8e719a9e'
-            '0595214576769921791106f7f803d93647595f85b5b9fce7a404c464ecf04279')
+            '247bf12bea052e7515f5dc28402459492b1a4d1864334bfa7ce8d59de21001fe'
+            '0595214576769921791106f7f803d93647595f85b5b9fce7a404c464ecf04279'
+)
