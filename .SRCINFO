@@ -1,6 +1,6 @@
 pkgbase = roam
 	pkgdesc = Roam: Your Cloud HQ
-	pkgver = 243.0.0.beta001
+	pkgver = 244.0.0.beta001
 	pkgrel = 1
 	url = https://ro.am
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = roam
 	depends = org.freedesktop.secrets
 	depends = libpulse
 	options = !debug
-	source_x86_64 = https://download.ro.am/Roam/8a86d88cfc9da3551063102e9a4e2a83/linux/debian/binary/243.0.0-beta001-roam_243.0.0-beta001_amd64.deb
-	sha256sums_x86_64 = 0d002ed0a9ea1ff16b7b58f9e4c050880df755b5aa4263fee13159fc51dba4dd
-	source_aarch64 = https://download.ro.am/Roam/8a86d88cfc9da3551063102e9a4e2a83/linux/debian/binary/243.0.0-beta001-roam_243.0.0-beta001_arm64.deb
-	sha256sums_aarch64 = 3ce08aacbe823215d0f9fa07c87269fe224cb52b94b9f9e5125c51208219f36b
+	source_x86_64 = https://download.ro.am/Roam/8a86d88cfc9da3551063102e9a4e2a83/linux/debian/binary/244.0.0-beta001-roam_244.0.0-beta001_amd64.deb
+	sha256sums_x86_64 = 63492d1d6b798c88f1bef50e437ed87800dc33b16c78d08f0afad7d7ef6d5a87
+	source_aarch64 = https://download.ro.am/Roam/8a86d88cfc9da3551063102e9a4e2a83/linux/debian/binary/244.0.0-beta001-roam_244.0.0-beta001_arm64.deb
+	sha256sums_aarch64 = f43a48d0ee5e42377d9f208f9a57828dbb4433865d094bc4ff5d45d59ab5be4b
 
 pkgname = roam
