@@ -2,7 +2,7 @@
 
 _pkgname=fht-share-picker
 pkgname="$_pkgname-git"
-pkgver=25.10.0.r808.daa57e6
+pkgver=25.10.0.r888.046381d
 pkgrel=1
 pkgdesc='A Wayland XDG screencast output picker'
 groups=('fht-desktop')
