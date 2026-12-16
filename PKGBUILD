@@ -1,13 +1,13 @@
 pkgname=piper-tts
 _pkgname=piper1-gpl
-pkgver=1.8.0
+pkgver=1.9.2
 pkgrel=1
 pkgdesc="Fast and local neural text-to-speech engine"
 arch=('x86_64')
 url="https://github.com/OHF-Voice/piper1-gpl"
 license=('GPL-3.0-or-later')
 provides=('piper-tts')
-conflicts=('piper-tts' 'piper')
+conflicts=('piper-tts')
 depends=(glibc onnxruntime python-numpy python-onnxruntime python-pathvalidate)
 optdepends=(
 	'espeak-ng: dictionaries'
@@ -17,11 +17,13 @@ optdepends=(
 )
 makedepends=(git python-setuptools python-build python-installer python-wheel python-scikit-build cmake ninja)
 source=("git+https://github.com/OHF-Voice/piper1-gpl.git#tag=v$pkgver")
-sha256sums=('70d062c1e80b0967b311f53e6036d9c78e146a6065d7444f3cec4a2fe85d2ea5')
+sha256sums=('f5392d2fbf561989a92f91aae1dc66d1395ec3eb70ae8f3fe2d33f152395a3e4')
 
 prepare() {
 	cd ${_pkgname}
 	sed -i 's/"cmake", "ninja"//' pyproject.toml
+	# avoid conflict with GTK application 'piper'
+	sed -i 's/"piper",//' setup.py
 }
 
 build() {
@@ -56,8 +58,9 @@ package() {
   DESTDIR="$pkgdir" cmake --install build
 
   # avoid conflict with GTK application 'piper'
-  mv "$pkgdir"/usr/bin/piper "$pkgdir"/usr/bin/piper-tts
+  rm "$pkgdir"/usr/bin/piper
 
+  rm "$pkgdir"/usr/CMakeLists.txt
   rm "$pkgdir"/usr/COPYING
   rm -r "$pkgdir"/usr/share
 }
