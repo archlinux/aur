@@ -1,12 +1,12 @@
 pkgbase = dbdelve
 	pkgdesc = A modern and performant database client for PostgreSQL, MySQL and SQLite
-	pkgver = 0.8.0
+	pkgver = 0.8.2
 	pkgrel = 1
 	url = https://github.com/ShayanAbbas1/dbdelve
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-or-later AND MIT AND OFL-1.1
-	makedepends = cargo
+	makedepends = rustup
 	depends = glibc
 	depends = libgcc
 	depends = hicolor-icon-theme
@@ -20,7 +20,8 @@ pkgbase = dbdelve
 	optdepends = org.freedesktop.secrets: store database passwords in a Secret Service keyring
 	optdepends = xdg-desktop-portal: file export dialogs
 	options = !lto
-	source = dbdelve-0.8.0.tar.gz::https://github.com/ShayanAbbas1/dbdelve/archive/v0.8.0.tar.gz
-	sha256sums = 6d1b8fa524bb9f2c0eca4824598de045e193dc06c309f7f6e7341faa230d4347
+	options = !debug
+	source = dbdelve-0.8.2.tar.gz::https://github.com/ShayanAbbas1/dbdelve/archive/v0.8.2.tar.gz
+	sha256sums = 5e73cd7e687ce716359bc7df8239f9bf39d97b76b3ab3b3a3904cb295d3ae7e7
 
 pkgname = dbdelve

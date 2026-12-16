@@ -1,7 +1,8 @@
+# Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
 # Contributor: PandaDEV <contact@pandadev.net>
 
 pkgname=dbdelve
-pkgver=0.8.0
+pkgver=0.8.2
 pkgrel=1
 pkgdesc='A modern and performant database client for PostgreSQL, MySQL and SQLite'
 arch=(x86_64 aarch64)
@@ -9,29 +10,27 @@ url='https://github.com/ShayanAbbas1/dbdelve'
 license=('GPL-3.0-or-later AND MIT AND OFL-1.1')
 depends=(glibc libgcc hicolor-icon-theme fontconfig libxcb libxkbcommon libxkbcommon-x11
          libglvnd vulkan-icd-loader wayland)
-makedepends=(cargo)
+makedepends=(rustup)
 optdepends=('org.freedesktop.secrets: store database passwords in a Secret Service keyring'
             'xdg-desktop-portal: file export dialogs')
-options=(!lto)
+options=(!lto !debug)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('6d1b8fa524bb9f2c0eca4824598de045e193dc06c309f7f6e7341faa230d4347')
+sha256sums=('5e73cd7e687ce716359bc7df8239f9bf39d97b76b3ab3b3a3904cb295d3ae7e7')
 
 prepare() {
-    export RUSTUP_TOOLCHAIN=stable
     cd "$pkgname-$pkgver"
     cargo fetch --locked --target host-tuple
 }
 
 build() {
-    export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
     cd "$pkgname-$pkgver"
-    cargo build --frozen --release --all-features
+    CARGO_BUILD_JOBS=2 cargo build --frozen --release
 }
 
 check() {
     cd "$pkgname-$pkgver"
-    cargo test --frozen --all-features
+    CARGO_BUILD_JOBS=2 cargo test --frozen
 }
 
 package() {

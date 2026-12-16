@@ -1,0 +1,4 @@
+WARNING
+========
+
+This package requires a LOT of memory to build.
