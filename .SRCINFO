@@ -1,26 +1,26 @@
 pkgbase = lianwall-gui-bin
-	pkgdesc = LianWall GUI - Qt Quick wallpaper player and library manager
-	pkgver = 2.0.3
+	pkgdesc = LianWall GUI - Qt Quick multi-screen wallpaper stage and gallery
+	pkgver = 3.0.0
 	pkgrel = 1
 	url = https://github.com/Yueosa/lianwall-gui
 	arch = x86_64
 	license = LicenseRef-LianWall
-	depends = lianwalld-bin>=6.0.0
+	depends = lianwalld-bin>=7.0.0
 	depends = qt6-base>=6.12
 	depends = qt6-base<6.13
 	depends = qt6-declarative>=6.12
 	depends = qt6-declarative<6.13
 	depends = ffmpeg
 	optdepends = lianwall-bin: CLI client for lianwalld
-	provides = lianwall-gui=2.0.3
+	provides = lianwall-gui=3.0.0
 	conflicts = lianwall-gui
 	options = !strip
 	options = !debug
-	source = lianwall-gui-2.0.3::https://github.com/Yueosa/lianwall-gui/releases/download/v2.0.3/lianwall-gui_2.0.3_linux_x86_64
-	source = lianwall.png-2.0.3::https://raw.githubusercontent.com/Yueosa/lianwall-gui/v2.0.3/resources/icons/lianwall.png
-	source = lianwall-gui.desktop-2.0.3::https://raw.githubusercontent.com/Yueosa/lianwall-gui/v2.0.3/packaging/lianwall-gui.desktop
-	source = LICENSE-2.0.3::https://raw.githubusercontent.com/Yueosa/lianwall-gui/v2.0.3/LICENSE
-	sha256sums = b69d8df567a6017b2f7b9d51c28ea3b3974a6452a13081acb6986840bb8d5989
+	source = lianwall-gui-3.0.0::https://github.com/Yueosa/lianwall-gui/releases/download/v3.0.0/lianwall-gui_3.0.0_linux_x86_64
+	source = lianwall.png-3.0.0::https://raw.githubusercontent.com/Yueosa/lianwall-gui/v3.0.0/resources/icons/lianwall.png
+	source = lianwall-gui.desktop-3.0.0::https://raw.githubusercontent.com/Yueosa/lianwall-gui/v3.0.0/packaging/lianwall-gui.desktop
+	source = LICENSE-3.0.0::https://raw.githubusercontent.com/Yueosa/lianwall-gui/v3.0.0/LICENSE
+	sha256sums = 646d858489c8714b109a656b5d99c7caf45cd7779241b19582c1551428b2e904
 	sha256sums = fde2d2388bc059c25d5b8dc68bed3183475f4d8bfdd8227bb1b2c8c6904c028e
 	sha256sums = a6f5b58d83aeb98bb9c1a9622290e2b0d04424f90cf0706c03671587bbfa692e
 	sha256sums = 051973239643c829b13ced4aea4820f2dc90fb1eaa202976d90946b08ea3487d
