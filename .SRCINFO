@@ -1,6 +1,6 @@
 pkgbase = vilauncher
 	pkgdesc = Community launcher that installs, updates and starts VIctory-based game projects, with your own game files
-	pkgver = 2.5.0
+	pkgver = 2.5.1
 	pkgrel = 1
 	url = https://github.com/dazacode/vilauncher
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = vilauncher
 	optdepends = cargo: build projects
 	options = !lto
 	options = !debug
-	source = vilauncher-2.5.0.tar.gz::https://github.com/dazacode/vilauncher/archive/refs/tags/v2.5.0.tar.gz
-	sha256sums = cdd4eb23d8bb608af5fa237694280c61388828a7b9d180beb3d4bda862aa457d
+	source = vilauncher-2.5.1.tar.gz::https://github.com/dazacode/vilauncher/archive/refs/tags/v2.5.1.tar.gz
+	sha256sums = fdb62674766a7aa4200f7118455ac28cdf79871952585b880a87d016245a60a5
 
 pkgname = vilauncher
