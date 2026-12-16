@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=vectorcraft
-pkgver=0.25.3
+pkgver=0.26.0
 pkgrel=1
 url="https://getartcraft.com/apps/$pkgname"
 _url="https://github.com/storytold/$pkgname"
@@ -14,7 +14,7 @@ depends=(glibc # libc.so libm.so
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$_url/archive/refs/tags/v$pkgver/$_archive.tar.gz")
-sha256sums=('deadcf72ba3dff6a95de5d9b84e5198df0ad9e678b304b0608a8db9cb386d066')
+sha256sums=('85d0ed27caa2f364970e78bbda93cde1b755ba275276a298b97d3375bc2b8818')
 
 _srcenv() {
 	cd "$_archive"
