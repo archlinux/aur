@@ -1,0 +1,22 @@
+diff --git a/minegrub/theme.txt b/minegrub/theme.txt
+index acf1d7e..2c03fec 100644
+--- a/minegrub/theme.txt
++++ b/minegrub/theme.txt
+@@ -90,7 +90,7 @@ terminal-font: "Monocraft Regular 22"
+ 	height = 54
+ 	width = 200
+ 
+-	text = "Minegrub 3.1.0"
++	text = "Minegrub 4.0.0"
+ 	font = "Minecraft Regular 30"
+ 	color = "white"
+ }
+@@ -102,7 +102,7 @@ terminal-font: "Monocraft Regular 22"
+ 	height = 54
+ 	width = 200
+ 
+-	text = "Minegrub 3.1.0"
++	text = "Minegrub 4.0.0"
+ 	font = "Minecraft Regular 30"
+ 	color = "#3f3f3f"
+ }
