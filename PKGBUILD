@@ -2,7 +2,7 @@
 pkgname=ksniff
 # renovate: datasource=github-releases depName=eldadru/ksniff
 pkgver=1.6.2
-pkgrel=3
+pkgrel=4
 pkgdesc='kubectl plugin that utilizes tcpdump and Wireshark to start a remote capture on any pod in your Kubernetes cluster'
 arch=('x86_64' 'aarch64')
 url='https://github.com/eldadru/ksniff'
@@ -40,6 +40,7 @@ build() {
 
   cd "${pkgname}-${pkgver}"
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=${url/https:\/\/}/pkg/version.} -linkmode external" \
     -o bin/ \
     ./...
