@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=faynosync-bin
-pkgver=2.11.0
+pkgver=2.12.0
 pkgrel=1
 pkgdesc="Self-hosted update server for desktop apps"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/faynoSync_v${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/faynoSync_v${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('bb1ddceda75e916018d991cfd2d6d0a2769d4f39ba9d05c2542d8e9670e5a176')
-sha256sums_aarch64=('65054c6b1387554ab3f97c57c6dbfaba75b423ae565910597d3583ba87bee719')
+sha256sums_x86_64=('7d677fee2718481e709eb45eb0f9adc2b269b0e137974ca3cde83fe0fa780bd8')
+sha256sums_aarch64=('45505bd18a123dcbf364a001ed9a6bfcc280bacd7dae97a90bc0e9de40ff932c')
 
 package() {
   local _dir
