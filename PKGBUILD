@@ -3,7 +3,7 @@
 
 pkgname=oxiclean
 pkgver=1.10.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast Cross-Distribution Linux System Cleaner"
 arch=('x86_64')
 url="https://github.com/croaky-fx/oxiclean"
@@ -33,7 +33,10 @@ build() {
 check() {
   export RUSTUP_TOOLCHAIN=stable
   cd "$pkgname"
-  cargo test --frozen --all-features
+  # Some tests of 1.10.0 write a program and run it at once. If another test
+  # starts a process in between, the run is refused with "Text file busy", so
+  # the tests run one at a time. Later versions do not need this.
+  cargo test --frozen --all-features -- --test-threads=1
 }
 
 package() {
