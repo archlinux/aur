@@ -1,20 +1,20 @@
 pkgbase = nsc-bin
 	pkgdesc = Tool for creating NATS operator, account and user access configurations (prebuilt binary)
-	pkgver = 2.15.1
+	pkgver = 2.16.0
 	pkgrel = 1
 	url = https://github.com/nats-io/nsc
 	arch = x86_64
 	arch = aarch64
 	arch = armv7h
 	license = Apache-2.0
-	provides = nsc=2.15.1
+	provides = nsc=2.16.0
 	conflicts = nsc
 	options = !debug
-	source_x86_64 = nsc-2.15.1-amd64.zip::https://github.com/nats-io/nsc/releases/download/v2.15.1/nsc-linux-amd64.zip
-	sha256sums_x86_64 = d0a69120fd81ed3b5ccff8285f866b16a807eaedd50f4d75a2c9300539aecab1
-	source_aarch64 = nsc-2.15.1-arm64.zip::https://github.com/nats-io/nsc/releases/download/v2.15.1/nsc-linux-arm64.zip
-	sha256sums_aarch64 = eeace5acb08faaf91d2079ad2977ec8cce922c7567edb8a593dee32c07a3f0ac
-	source_armv7h = nsc-2.15.1-armv7.zip::https://github.com/nats-io/nsc/releases/download/v2.15.1/nsc-linux-armv7.zip
-	sha256sums_armv7h = 8a1a82b154d709dc2c97986022fe883af5b26c1ff967259cad3d729a29539dce
+	source_x86_64 = nsc-2.16.0-amd64.zip::https://github.com/nats-io/nsc/releases/download/v2.16.0/nsc-linux-amd64.zip
+	sha256sums_x86_64 = cebc6a8a8d7a995114497249edf548ceb3b0b18ec4b9646203560b8c85c1ef84
+	source_aarch64 = nsc-2.16.0-arm64.zip::https://github.com/nats-io/nsc/releases/download/v2.16.0/nsc-linux-arm64.zip
+	sha256sums_aarch64 = bd9496c6c0e20f305932ec0141fab6b9943907a2f1dd240b819e99df1e340d76
+	source_armv7h = nsc-2.16.0-armv7.zip::https://github.com/nats-io/nsc/releases/download/v2.16.0/nsc-linux-armv7.zip
+	sha256sums_armv7h = b7529f78fc21bba8bd885dd6209b7cfeac585c0b1699ea8d765fcc91218eced0
 
 pkgname = nsc-bin

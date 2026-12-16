@@ -2,7 +2,7 @@
 
 pkgname=nsc-bin
 _pkgname=nsc
-pkgver=2.15.1
+pkgver=2.16.0
 pkgrel=1
 pkgdesc="Tool for creating NATS operator, account and user access configurations (prebuilt binary)"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -16,9 +16,9 @@ source_x86_64=("${_pkgname}-${pkgver}-amd64.zip::${_release}/nsc-linux-amd64.zip
 source_aarch64=("${_pkgname}-${pkgver}-arm64.zip::${_release}/nsc-linux-arm64.zip")
 source_armv7h=("${_pkgname}-${pkgver}-armv7.zip::${_release}/nsc-linux-armv7.zip")
 # From upstream SHA256SUMS-nsc.txt
-sha256sums_x86_64=('d0a69120fd81ed3b5ccff8285f866b16a807eaedd50f4d75a2c9300539aecab1')
-sha256sums_aarch64=('eeace5acb08faaf91d2079ad2977ec8cce922c7567edb8a593dee32c07a3f0ac')
-sha256sums_armv7h=('8a1a82b154d709dc2c97986022fe883af5b26c1ff967259cad3d729a29539dce')
+sha256sums_x86_64=('cebc6a8a8d7a995114497249edf548ceb3b0b18ec4b9646203560b8c85c1ef84')
+sha256sums_aarch64=('bd9496c6c0e20f305932ec0141fab6b9943907a2f1dd240b819e99df1e340d76')
+sha256sums_armv7h=('b7529f78fc21bba8bd885dd6209b7cfeac585c0b1699ea8d765fcc91218eced0')
 
 build() {
   # Completions; nsc writes a config dir on first run, so keep it out of $HOME.
