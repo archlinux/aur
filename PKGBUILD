@@ -1,8 +1,8 @@
 # Maintainer: Brandon Pollack <brandonpollack23@gmail.com>
 pkgname=hyprfocus-hyprland-0.57.2-and-up
-pkgver=2.1.0
+pkgver=2.2.0
 pkgrel=1
-pkgdesc="Focus animations (flash, shrink) for Hyprland, pyt0xic's hyprfocus ported to Hyprland 0.57.2 and up"
+pkgdesc="Focus animations (flash, shrink, slide) for Hyprland, pyt0xic's hyprfocus ported to Hyprland 0.57.2 and up"
 arch=('x86_64')
 url="https://github.com/brandonpollack23/hyprfocus"
 license=('BSD-3-Clause')
@@ -11,7 +11,7 @@ license=('BSD-3-Clause')
 depends=('hyprland>=0.56.0' 'gcc-libs' 'glibc')
 install=hyprfocus.install
 source=("hyprfocus-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('b1c4a8d5c9eb46f781de8aba5b46a642bf199c1ec508a8cbac7ba0c9bbd618e6')
+sha256sums=('94de0c93cb2ba17a68eb8d5ddbc437941ce86998d89e74f9717bf98898019668')
 
 build() {
     cd "hyprfocus-${pkgver}"
