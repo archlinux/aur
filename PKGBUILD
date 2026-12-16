@@ -19,9 +19,9 @@
 #   wheel layer). SGLang is its own serving engine and does NOT depend on
 #   vLLM; never use the stock python-pytorch (CUDA) on this machine.
 pkgname=sglang-rocm-gfx90a
-_commit=c79830bfaa50e62e794fc79c0b9e78a5bd675b15
-pkgver=0.5.12.r24486.gc79830b
-pkgrel=3
+_commit=7724dd6fc33dc72c5db46f1850e98db23a8efcee
+pkgver=0.5.12.r24497.g7724dd6
+pkgrel=1
 pkgdesc='Fast serving framework for LLMs and multimodal models (jdjingdian gfx90a/MI210 fork)'
 arch=('x86_64')
 url='https://github.com/jdjingdian/sglang'
@@ -84,6 +84,7 @@ optdepends=(
   'python-tilelang: DeepSeek V4 model support'
   'python-timm: vision model library'
   'python-gguf: GGUF model support'
+  'python-accelerate: ModelOpt quantization and accelerate device-map paths (guarded import, upstream lists it only in the diffusion/test extras)'
 )
 conflicts=('sglang' 'sglang-git')
 provides=('sglang')

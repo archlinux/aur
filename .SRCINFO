@@ -1,7 +1,7 @@
 pkgbase = sglang-rocm-gfx90a
 	pkgdesc = Fast serving framework for LLMs and multimodal models (jdjingdian gfx90a/MI210 fork)
-	pkgver = 0.5.12.r24486.gc79830b
-	pkgrel = 3
+	pkgver = 0.5.12.r24497.g7724dd6
+	pkgrel = 1
 	url = https://github.com/jdjingdian/sglang
 	arch = x86_64
 	license = Apache-2.0
@@ -58,11 +58,12 @@ pkgbase = sglang-rocm-gfx90a
 	optdepends = python-tilelang: DeepSeek V4 model support
 	optdepends = python-timm: vision model library
 	optdepends = python-gguf: GGUF model support
+	optdepends = python-accelerate: ModelOpt quantization and accelerate device-map paths (guarded import, upstream lists it only in the diffusion/test extras)
 	provides = sglang
 	conflicts = sglang
 	conflicts = sglang-git
 	options = !debug
-	source = sglang-rocm-gfx90a::git+https://github.com/jdjingdian/sglang.git#commit=c79830bfaa50e62e794fc79c0b9e78a5bd675b15
+	source = sglang-rocm-gfx90a::git+https://github.com/jdjingdian/sglang.git#commit=7724dd6fc33dc72c5db46f1850e98db23a8efcee
 	sha512sums = SKIP
 
 pkgname = sglang-rocm-gfx90a
