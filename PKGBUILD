@@ -2,13 +2,13 @@
 
 pkgname=opencrabs
 pkgver=0.6.2
-pkgrel=2
+pkgrel=3
 pkgdesc='Autonomous, self-improving AI agent in a single Rust binary'
 arch=('x86_64' 'aarch64')
 url='https://github.com/opencrabs/opencrabs'
 license=('MIT')
-depends=('glibc' 'libgcc' 'libgomp' 'libstdc++' 'openssl')
-makedepends=('alsa-lib' 'cargo' 'clang' 'cmake')
+depends=('alsa-lib' 'glibc' 'libgcc' 'libgomp' 'libstdc++' 'openssl')
+makedepends=('cargo' 'clang' 'cmake' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11')
 optdepends=('rtk: filter shell command output to save tokens')
 options=('!lto')
 install=opencrabs.install
@@ -32,7 +32,7 @@ build() {
   cd "${pkgname}-${pkgver}"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
-  cargo build --frozen --release --all-features
+  cargo build --frozen --release --all-features --bin opencrabs
   _home_env
   for shell in bash fish zsh; do
     target/release/opencrabs completions "${shell}" > "completion.${shell}"
