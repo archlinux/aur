@@ -3,8 +3,8 @@
 
 _name=ytcui
 pkgname="${_name}"
-pkgver=5.0.4
-pkgrel=3
+pkgver=5.0.5
+pkgrel=1
 pkgdesc='A lightweight terminal-based YouTube client written in C++'
 arch=('x86_64')
 url="https://github.com/MilkmanAbi/${_name}"
