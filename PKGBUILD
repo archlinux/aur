@@ -23,6 +23,9 @@ build() {
   cd "${pkgname}-${pkgver}"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
+  export RUSTFLAGS+=" --remap-path-prefix=${srcdir}=/"
+  export CFLAGS+=" -ffile-prefix-map=${srcdir}=/"
+  export CXXFLAGS+=" -ffile-prefix-map=${srcdir}=/"
   # Link the system OpenSSL instead of the copy the SQL Server driver vendors
   export OPENSSL_NO_VENDOR=1
   cargo build --frozen --profile dist -p rsql_cli
