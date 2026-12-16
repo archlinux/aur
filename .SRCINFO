@@ -1,6 +1,6 @@
 pkgbase = nyaterm-bin
 	pkgdesc = Native GPUI terminal workspace with SSH, SFTP, RDP and VNC
-	pkgver = 2.1.3
+	pkgver = 2.1.4
 	pkgrel = 1
 	url = https://github.com/nyakang/nyaterm
 	arch = x86_64
@@ -24,11 +24,11 @@ pkgbase = nyaterm-bin
 	optdepends = vulkan-icd-loader: Vulkan loader required by GPUI
 	optdepends = vulkan-driver: hardware-specific Vulkan implementation
 	options = !debug
-	source = nyaterm-2.1.3-LICENSE::https://raw.githubusercontent.com/nyakang/nyaterm/v2.1.3/LICENSE
+	source = nyaterm-2.1.4-LICENSE::https://raw.githubusercontent.com/nyakang/nyaterm/v2.1.4/LICENSE
 	sha256sums = 2b2c292eb1999d49a2b57dfd026a557525e3447c003618ab890711f9d21304f2
-	source_x86_64 = nyaterm-bin-2.1.3-x86_64.deb::https://github.com/nyakang/nyaterm/releases/download/v2.1.3/NyaTerm_2.1.3_linux_x64.deb
-	sha256sums_x86_64 = 664f4be769b660422f7b2892af3a060db7cd65ee67faf9d1d50bafb3563070ab
-	source_aarch64 = nyaterm-bin-2.1.3-aarch64.deb::https://github.com/nyakang/nyaterm/releases/download/v2.1.3/NyaTerm_2.1.3_linux_arm64.deb
-	sha256sums_aarch64 = 2454b1d9d798ad38e093dff444c407767bd8a07b7a36642cbb5181377d6497ba
+	source_x86_64 = nyaterm-bin-2.1.4-x86_64.deb::https://github.com/nyakang/nyaterm/releases/download/v2.1.4/NyaTerm_2.1.4_linux_x64.deb
+	sha256sums_x86_64 = 5f0bfd86e5e0e0051e6fcd727e6d1870c883b11d0b364a1cb71b58619613a34d
+	source_aarch64 = nyaterm-bin-2.1.4-aarch64.deb::https://github.com/nyakang/nyaterm/releases/download/v2.1.4/NyaTerm_2.1.4_linux_arm64.deb
+	sha256sums_aarch64 = fcdc837e93f9e0c717495dfffa5208aaae710b1652bda55d104a0c869c217947
 
 pkgname = nyaterm-bin
