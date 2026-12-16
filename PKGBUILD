@@ -3,7 +3,7 @@
 
 pkgname=omniroute-bin
 pkgver=3.8.55 # renovate: datasource=github-tags depName=diegosouzapw/OmniRoute versioning=semver-coerced extractVersion=^v?(?<version>.*)$
-pkgrel=1
+pkgrel=2
 pkgdesc="OmniRoute desktop app (prebuilt AppImage)"
 arch=('x86_64')
 url="https://github.com/diegosouzapw/OmniRoute"
@@ -12,12 +12,17 @@ depends=('fuse2' 'hicolor-icon-theme' 'libx11' 'libxext' 'nss' 'glib2')
 optdepends=('xdg-utils: open links/files with desktop defaults')
 conflicts=('omniroute')
 provides=('omniroute')
+install="${pkgname}.install"
 options=('!strip')
 
 source=(
   "OmniRoute-${pkgver}.AppImage::https://github.com/diegosouzapw/OmniRoute/releases/download/v${pkgver}/OmniRoute-${pkgver}.AppImage"
+  'omniroute.service'
+  '.env.example'
 )
-sha256sums=('4aa0dbe5b7e4d257dc233a14b8b005fef6bf0c2a14ff6cdf2abac25d7a629541')
+sha256sums=('4aa0dbe5b7e4d257dc233a14b8b005fef6bf0c2a14ff6cdf2abac25d7a629541'
+            '1f7b0f2be6e071841d639ed36ec7a1e0f7ea3d010e39c3015b9f5b603c9321a0'
+            '003036fc05dd602fa7b0199b3e1a40b1145ac97d755c407b5045ac5695d830d3')
 
 prepare() {
   chmod +x "${srcdir}/OmniRoute-${pkgver}.AppImage"
@@ -31,6 +36,9 @@ package() {
 #!/usr/bin/env bash
 exec /opt/omniroute-bin/OmniRoute.AppImage "$@"
 EOF
+
+  install -Dm644 "${srcdir}/omniroute.service" "${pkgdir}/usr/lib/systemd/user/omniroute.service"
+  install -Dm644 "${srcdir}/.env.example" "${pkgdir}/usr/share/doc/${pkgname}/.env.example"
 
   if [[ -f "${srcdir}/squashfs-root/omniroute.desktop" ]]; then
     install -Dm644 "${srcdir}/squashfs-root/omniroute.desktop" "${pkgdir}/usr/share/applications/omniroute.desktop"

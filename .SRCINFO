@@ -1,8 +1,9 @@
 pkgbase = omniroute-bin
 	pkgdesc = OmniRoute desktop app (prebuilt AppImage)
 	pkgver = 3.8.55
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/diegosouzapw/OmniRoute
+	install = omniroute-bin.install
 	arch = x86_64
 	license = MIT
 	depends = fuse2
@@ -16,6 +17,10 @@ pkgbase = omniroute-bin
 	conflicts = omniroute
 	options = !strip
 	source = OmniRoute-3.8.55.AppImage::https://github.com/diegosouzapw/OmniRoute/releases/download/v3.8.55/OmniRoute-3.8.55.AppImage
+	source = omniroute.service
+	source = .env.example
 	sha256sums = 4aa0dbe5b7e4d257dc233a14b8b005fef6bf0c2a14ff6cdf2abac25d7a629541
+	sha256sums = 1f7b0f2be6e071841d639ed36ec7a1e0f7ea3d010e39c3015b9f5b603c9321a0
+	sha256sums = 003036fc05dd602fa7b0199b3e1a40b1145ac97d755c407b5045ac5695d830d3
 
 pkgname = omniroute-bin
