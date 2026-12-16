@@ -1,9 +1,10 @@
 # Maintainer: Ridho Aulia' Rahman <edoaurahman@gmail.com>
 pkgname=dbrust
 pkgver=0.1.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Lightweight database desktop client (PostgreSQL, SQL Server, ClickHouse, Redis, MongoDB, SQLite)"
 arch=('x86_64' 'aarch64')
+options=('!lto')  # bundled sqlite + GCC LTO objects break lld link
 url="https://github.com/edoaurahman/DbRust"
 license=('MIT')
 depends=('gcc-libs' 'glibc' 'openssl' 'sqlite' 'zlib' 'zstd' 'brotli'
