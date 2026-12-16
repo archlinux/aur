@@ -3,7 +3,7 @@
 # and fill in the checksum with `updpkgsums`.
 
 pkgname=sharky-shell-git
-pkgver=0.1.3.r18.ge579151
+pkgver=0.1.4.r22.gc7740b1
 pkgrel=1
 epoch=1
 pkgdesc="Unix-first interactive shell written in Rust (alpha)"
