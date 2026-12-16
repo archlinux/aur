@@ -1,0 +1,5 @@
+["thorn-bin"]
+source = "github"
+github = "anomalyco/thorn"
+use_latest_release = true
+prefix = "v"
