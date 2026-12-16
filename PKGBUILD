@@ -3,7 +3,7 @@ _pkgname=outdated
 pkgname="kubectl-${_pkgname}"
 # renovate: datasource=github-releases depName=replicatedhq/outdated
 pkgver=0.4.1
-pkgrel=2
+pkgrel=3
 pkgdesc='kubectl plugin that displays all out-of-date images running in a Kubernetes cluster'
 arch=('x86_64' 'aarch64')
 url='https://github.com/replicatedhq/outdated'
@@ -34,6 +34,7 @@ build() {
   mkdir bin
   go mod tidy
   go build \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=${url/https:\/\/}/pkg/util.} -linkmode=external" \
     -o bin/ \
     ./...
