@@ -179,6 +179,49 @@
     "fix": "async function Si($KIND) { return require(\"./linux.cjs\").openSettings($KIND); }"
   },
   {
+    "id": "linux-display-capture-consent",
+    "language": "JavaScript",
+    "files": ["src/main.js"],
+    "metadata": {"expectedMatches": "1"},
+    "rule": {"pattern": "async function uH($DECISION, $WC) { $$$BODY }"},
+    "fix": "async function uH($DECISION, $WC) { if (require(\"./linux.cjs\").allowDisplayCapture($DECISION)) return; $$$BODY }"
+  },
+  {
+    "id": "linux-display-media-handler",
+    "language": "JavaScript",
+    "files": ["src/main.js"],
+    "metadata": {"expectedMatches": "1"},
+    "rule": {"pattern": "function sH($REQ, $CB) { $$$BODY }"},
+    "fix": "function sH($REQ, $CB) { return require(\"./linux.cjs\").handleDisplayMedia($REQ, $CB, gs(iH($REQ.frame))); }"
+  },
+  {
+    "id": "linux-display-media-system-picker",
+    "language": "JavaScript",
+    "files": ["src/main.js"],
+    "metadata": {"expectedMatches": "2"},
+    "rule": {
+      "pattern": "$SESSION?.setDisplayMediaRequestHandler(($REQ, $CB) => { sH($REQ, $CB) })",
+      "inside": {"pattern": "function dH($$$ARGS) { $$$BODY }", "stopBy": "end"}
+    },
+    "fix": "$SESSION?.setDisplayMediaRequestHandler(($REQ, $CB) => { sH($REQ, $CB) }, { useSystemPicker: true })"
+  },
+  {
+    "id": "linux-list-window-sources",
+    "language": "JavaScript",
+    "files": ["src/main.js"],
+    "metadata": {"expectedMatches": "1"},
+    "rule": {"pattern": "async function z7() { $$$BODY }"},
+    "fix": "async function z7() { return require(\"./linux.cjs\").listWindowSources(); }"
+  },
+  {
+    "id": "linux-capture-window-source",
+    "language": "JavaScript",
+    "files": ["src/main.js"],
+    "metadata": {"expectedMatches": "1"},
+    "rule": {"pattern": "async function j7($ID) { $$$BODY }"},
+    "fix": "async function j7($ID) { return require(\"./linux.cjs\").captureWindowSource($ID); }"
+  },
+  {
     "id": "linux-package-metadata",
     "language": "Json",
     "files": ["package.json"],

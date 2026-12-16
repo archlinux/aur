@@ -24,6 +24,7 @@ source=(
   'build.rs'
   'native.rs'
   'native-a11y.rs'
+  'native-portal.rs'
   'native-x11.rs'
   'prepare.cjs'
   'linux-patches.json'
@@ -38,13 +39,14 @@ noextract=("Gemini-${pkgver}.crx3")
 sha256sums=('c34c745dda014214f3c9492f0837750aa32d4cbfd93a479facf7ca7366b31c4d'
             'c35a6d50d39ec9a67d72b7c35acca38e833ca7dc519e1fcc105443d049fa65ff'
             '0523bc49cbe47e0c040c944f90481221c2c8e30692d272f40a17fe36b9d0ca9f'
-            'b5db441f474cee3177158a8a2be239280f6410123111fde94ce2554933506b1c'
-            'f0462a5d6a9901bbe3cac87402b5dfffdbf4a13f0276d5d52c4d5f387d528ab4'
+            '3b3b2593ad99897025624dddbb322c9d9cfb04b05ee083ff9a6dd128f64fecc0'
+            '369284679bdcf8e16971ffcbeb9fe00bebce68d5fb62899398cb0de8cb967c92'
             '3127acea99660fc6b427b2167f03352735a828633b333c9078a9690a4b0a897d'
+            '15e00aa9cf49fec7f0a929bc89db88ed147fb5c98dbe94c620f503acf9a2fb28'
             'fcd3b2497016656548768f832d7dd5fcd62e5343eaa00b9a344eb434f8f67877'
             '733dec7b5a6eb1eec10fce3bac9fa333bcb9a92ed02b6c49500e97cb3d85e86c'
-            'b111d3963a987f64385cc81d2bdf0fd8b70456f25e19325909818ab01c7dab1e'
-            'c31d4c7b8a70a4972b861e22f2426b689034e5c69c1d792b5090912a9e82839f'
+            '30d78eea40a8a80f6ea37905e0e5c05de0f3f0ea8966cdc150847acfc01fb940'
+            '182e6e4ad6b1032453bc83d89219a923ad4bc4d9105b8685a468e38cc603e41d'
             '894d2d741607a2b38fb23cdb82acf8459c078cac92c851d8581de890cf7bccfe'
             '952f3ae8fb865b676a6dba397446e577ca90a8aedf7613fdbf4ffd314182f7a2'
             'af7628b60edcfc6b9c7760b2fd2a19f942e6503f73564bfe074aa17d35edb2bd'
@@ -75,7 +77,7 @@ check() {
 
 package() {
   install -d "${pkgdir}/usr/lib/gemini-desktop"
-  cp -a app/. "${pkgdir}/usr/lib/gemini-desktop/"
+  cp -a --no-preserve=ownership app/. "${pkgdir}/usr/lib/gemini-desktop/"
   install -Dm755 gemini-desktop "${pkgdir}/usr/bin/gemini-desktop"
   install -Dm644 com.google.Gemini.desktop "${pkgdir}/usr/share/applications/com.google.Gemini.desktop"
   install -Dm644 app/assets/icon.png "${pkgdir}/usr/share/icons/hicolor/256x256/apps/gemini-desktop.png"

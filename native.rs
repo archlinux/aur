@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: MIT
 use arboard::{Clipboard, GetExtLinux, LinuxClipboardKind};
-use napi::{Error, Result};
+use napi::{Env, Error, Result, Task, bindgen_prelude::AsyncTask};
 use napi_derive::napi;
 use std::sync::{Mutex, OnceLock};
 
 #[path = "native-a11y.rs"]
 mod a11y;
+#[path = "native-portal.rs"]
+mod portal;
 #[path = "native-x11.rs"]
 mod x11;
 
@@ -48,6 +50,33 @@ pub struct A11yElement {
     pub automation_id: String,
     pub value: String,
     pub bounds: Bounds,
+}
+
+#[napi(object)]
+pub struct PortalScreenshotResult {
+    pub status: String,
+    pub uri: String,
+    pub error: String,
+}
+
+pub struct PortalScreenshotTask;
+
+impl Task for PortalScreenshotTask {
+    type Output = PortalScreenshotResult;
+    type JsValue = PortalScreenshotResult;
+
+    fn compute(&mut self) -> Result<Self::Output> {
+        Ok(portal::screenshot())
+    }
+
+    fn resolve(&mut self, _env: Env, output: Self::Output) -> Result<Self::JsValue> {
+        Ok(output)
+    }
+}
+
+#[napi]
+pub fn portal_screenshot() -> AsyncTask<PortalScreenshotTask> {
+    AsyncTask::new(PortalScreenshotTask)
 }
 
 fn wayland() -> bool {
