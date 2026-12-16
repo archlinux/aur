@@ -1,7 +1,7 @@
 pkgbase = kryshell
 	pkgdesc = A cross-platform shell with Bash syntax, smart completions and a POSIX mode
 	pkgver = 0.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/R4ZXRN3T/kryshell
 	install = kryshell.install
 	arch = x86_64

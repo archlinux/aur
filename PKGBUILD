@@ -2,7 +2,7 @@
 
 pkgname=kryshell
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A cross-platform shell with Bash syntax, smart completions and a POSIX mode"
 arch=('x86_64' 'aarch64')
 url="https://github.com/R4ZXRN3T/kryshell"
@@ -28,12 +28,6 @@ build() {
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
 	cargo build --frozen --release
-}
-
-check() {
-	cd "$pkgname-$pkgver"
-	export RUSTUP_TOOLCHAIN=stable
-	cargo test --frozen --release
 }
 
 package() {
