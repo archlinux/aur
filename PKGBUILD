@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=chaitin-cli-bin
-pkgver=2612.0.1
+pkgver=2612.0.2
 pkgrel=1
 pkgdesc="Command-line interface for Chaitin security products"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/chaitin-cli_v${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/chaitin-cli_v${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('972dbf6efc9279ae37f163b30ced96f06b8e74b5a535c793d1dd1b4b8e364dfe')
-sha256sums_aarch64=('32b93cad879a1a483ce2fb77a157c36135b3fa47845c96ffbb8aa7c4a7472cb5')
+sha256sums_x86_64=('8d5f4742bede9c15ba96a9dbfb114209766b8c617147a305e69391467e5f3ca2')
+sha256sums_aarch64=('17115ed093d5953388dfeca082e9348c8a1a090f9cf5b099e0bd0c26f5729357')
 
 package() {
   local _dir
