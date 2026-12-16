@@ -1,15 +1,15 @@
 pkgbase = nginx-mod-fancyindex
 	pkgdesc = Fancy indexes module for the Nginx web server
-	pkgver = 0.5.2
+	pkgver = 0.6.0+1.30.9
 	pkgrel = 1
 	url = https://github.com/aperezdc/ngx-fancyindex
 	arch = i686
 	arch = x86_64
 	license = BSD
-	makedepends = nginx-src
-	depends = nginx
-	source = https://github.com/aperezdc/ngx-fancyindex/archive/v0.5.2.tar.gz
+	makedepends = nginx-src=1.30.9
+	depends = nginx=1.30.9
+	source = https://github.com/aperezdc/ngx-fancyindex/archive/v0.6.0.tar.gz
 	validpgpkeys = B0F4253373F8F6F510D42178520A9993A1C052F8
-	md5sums = 5d29c959724b7f1b23879cd122bd0b1d
+	md5sums = b3ea4d8125e9557951b1d4c0e540c74f
 
 pkgname = nginx-mod-fancyindex
