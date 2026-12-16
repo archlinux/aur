@@ -2,14 +2,14 @@
 
 pkgname=silverscreen-git
 pkgver=0.1.0.r0.g0000000
-pkgrel=2
+pkgrel=3
 pkgdesc='Native GTK4 YouTube client that plays videos with MPV'
 arch=('x86_64')
 url='https://github.com/XSilverTH/SilverScreen'
 license=('GPL-3.0-or-later')
 depends=('gtk4' 'libadwaita' 'webkitgtk-6.0' 'libsoup3' 'mpv' 'hicolor-icon-theme')
 optdepends=('yt-dlp: view videos through external mpv')
-makedepends=('git' 'dotnet-sdk>=11' 'blueprint-compiler' 'glib2' 'clang' 'pkgconf')
+makedepends=('git' 'dotnet-sdk>=11' 'blueprint-compiler' 'gobject-introspection' 'glib2' 'clang' 'pkgconf')
 provides=('silverscreen')
 conflicts=('silverscreen')
 source=("git+$url.git")
