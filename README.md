@@ -1,7 +1,7 @@
 # typeless-bin
 
-Repackages the official Typeless 2.2.0 x86_64 Linux release for Arch Linux.
-The upstream Debian package revision is 2.2.0-25.
+Repackages the official Typeless x86_64 Linux release for Arch Linux.
+See `pkgver` in the [PKGBUILD](PKGBUILD) for the packaged version.
 
 Build and install with `makepkg -si`.
 
