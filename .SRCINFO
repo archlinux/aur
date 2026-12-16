@@ -1,7 +1,7 @@
 pkgbase = kubepug
 	pkgdesc = kubernetes Pre UpGrade (Checker)
 	pkgver = 1.7.1
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/kubepug/kubepug
 	arch = x86_64
 	arch = aarch64

@@ -2,7 +2,7 @@
 pkgname=kubepug
 # renovate: datasource=github-releases depName=kubepug/kubepug
 pkgver=1.7.1
-pkgrel=2
+pkgrel=3
 pkgdesc='kubernetes Pre UpGrade (Checker)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/kubepug/kubepug'
@@ -40,6 +40,7 @@ build() {
 
   cd "${pkgname}-${pkgver}"
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=main.} -linkmode external" \
     -o bin/ \
     ./...
