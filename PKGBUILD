@@ -2,7 +2,7 @@
 pkgname=bashhub-server
 # renovate: datasource=github-releases depName=nicksherron/bashhub-server
 pkgver=0.2.5
-pkgrel=4
+pkgrel=5
 pkgdesc='a private cloud alternative for bashhub-client with some added features like regex search.'
 arch=('x86_64')
 url='https://github.com/nicksherron/bashhub-server'
@@ -54,6 +54,7 @@ build () {
   mkdir bin
 
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=main.} -linkmode external" \
     -o bin/ \
     ./...
