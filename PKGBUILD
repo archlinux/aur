@@ -2,14 +2,14 @@
 # Contributor: Yann Büchau <nobodyinperson at posteo de>
 # Contributor: tee < teeaur at duck dot com >
 pkgname=git-annex-standalone
-pkgver=10.20261113
+pkgver=10.20261215
 pkgrel=1
 pkgdesc="Manage files with git, without checking their contents into git. Standalone version, with no Haskell dependency."
 arch=(x86_64 aarch64)
 url="https://git-annex.branchable.com"
-license=('custom')
+license=('LicenseRef-custom')
 depends=("botan" "bzip2" "file" "git" "glibc" "gmp" "libffi" "libyaml" "lsof" "rsync" "sqlite" "zlib")
-depends_aarch64=("libffi7")
+depends_aarch64=("libffi8")
 provides=("git-annex")
 conflicts=("git-annex")
 
