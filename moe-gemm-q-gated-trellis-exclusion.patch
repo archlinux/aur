@@ -1,0 +1,38 @@
+# moe-gemm-q-gated-trellis-exclusion.patch — radiance 2.10.1 regression fix
+#
+# 2.10.1 introduced the fused MoE op moe_gemm_q_gated (abi/rad_op_schemas.h:966,
+# kRadSp_150 -> kRadSo_moe_gated; absent in 2.9.0/2.10.0). The declaration gate in
+# arch/common/rad_block_moe_q.h declares it when the cohort's dtype tag is "i8a8h"
+# plus shape conditions — WITHOUT excluding trellis/IQR-encoded weights: kMoeFmts
+# gives plain rotated int8 (fmt 10) AND the IQR trellis (fmt 11) the same served8
+# tag "i8a8h" (rad_block_moe_q.h:640-641). The only registered kernel,
+# moe_gemm_i8a8_gated (libr4d/r4d_rows.cpp:5137), reads plain int8 row-major codes
+# with bf16 scales (layout hook r4d_rad_layout_moe_i8 -> rad_layout_i8_rowmajor)
+# and refuses trellis encodings ("does not read 'blk.N.ffn_gate_up_exps.0.weight'
+# encoded trellis:codes=u4[1x1],...,trellis=i8{65536x1},.../fwht128"). The engine
+# treats a fused device band that resolves to no kernel as FATAL ("device band(s)
+# resolved to no kernel ... not starting"), so IQR-v4 MoE models (qwen4, qwen4exp)
+# refuse to load on 2.10.1; 2.10.0 is unaffected.
+#
+# Fix: the gate requires the cohort's gate_up format to be plain rotated int8
+# (fmt 10), so trellis/IQR cohorts declare only the unfused ops (op_gu + gq_exp),
+# which stay declared and already serve them via moe_gemm_iqr — the same fmt-10
+# requirement the CPU-tail test (ct_ok, rad_block_moe_q.h:1681-1683) already
+# applies for exactly this reason. No abi/ change; non-trellis models keep the
+# fused path unchanged.
+--- a/radiance/arch/common/rad_block_moe_q.h	2026-12-16 16:03:37.314426599 -0500
++++ b/radiance/arch/common/rad_block_moe_q.h	2026-12-16 16:03:49.356439465 -0500
+@@ -1995,7 +1995,12 @@
+         !c.calib && rad_op_declared(b, "moe_gemm_q_gated")) {
+         const Cohort& co = cohorts[0];
+         const char* const dtype = edtype_of(co, 0);
+-        if (dtype && !std::strcmp(dtype, "i8a8h")) {
++        /* The gated kernel reads plain rotated int8 (fmt 10) alone: the IQR trellis (fmt 11)
++         * shares the served8 tag "i8a8h" (kMoeFmts), but its codes are a trellis the kernel's
++         * layout hook refuses, so declaring the op for a trellis cohort leaves the band with no
++         * kernel and the engine refuses to start. The unfused op_gu + gq_exp above serve it; the
++         * CPU-tail test (ct_ok) excludes the trellis the same way. */
++        if (dtype && !std::strcmp(dtype, "i8a8h") && co.s[0].f == 10) {
+             const std::vector<rad_weight> tab = tables(co, w_gu, w_gus);
+             const RadParam pg[] = { RAD_RANGE("M", 1, c.rows), RAD_INT("N", gu * wq[0]),
+                                     RAD_INT("K", g.n_embd), RAD_INT("n_expert", co.len),

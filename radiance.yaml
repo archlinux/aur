@@ -21,8 +21,11 @@ server:
   # Needs ReadWritePaths=/srv/models/rad in radiance.service (ProtectSystem=strict
   # makes /srv read-only) and the dir shipped by the package. docs/GUIDE.md 3.1.
   download-dir: /srv/models/rad
-  # Uncomment if using opencast, list the .so files in `ls /usr/share/radiance/kernels`
-  # kernels: libr4d,spechub,libavx,libgeneric,libref,opencast
+  # Uncomment if using opencast, list the .so files in `ls /usr/share/radiance/kernels`.
+  # Order is first-wins and every lib must be named: opencast leads because libr4d registers
+  # the same hc_cast_* ops and would win them, silently disabling steering; glm is not
+  # loaded at all unless it is named.
+  # kernels: opencast,glm,libr4d,spechub,libgeneric,libavx,libref
   # Uncomment to require Authorization: Bearer <key>, with the key coming from
   # RADIANCE_API_KEY in /etc/radiance/radiance.env (0600 root:root). An unset or
   # empty RADIANCE_API_KEY refuses startup, same as an empty server.api-key.
