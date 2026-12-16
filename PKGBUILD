@@ -15,6 +15,7 @@ depends=(
 	'python-yaml'
 	'python-nest-asyncio'
 	'hicolor-icon-theme'
+	'uv'
 )
 makedepends=(
 	'git'
@@ -31,7 +32,7 @@ source=(
 	"unsloth-studio.desktop"
 )
 sha256sums=('b75eaab513c537e71d1d87364b2bbe1c6b2593c6353a63c373998ddd87ed7b6d'
-            '14444b022bd50269d474df655e74c3309959c1bd312214b7b431ed341b26a222'
+            '5e9727d4d62c45c32fae5c1a8eb8263c6c098ffa7a5fec9f80ac129185ead70d'
             '7eb6fb0d8576c26ab9e647dc4a69b546fc8f9a972a66a0f7f44eec0695610b6f')
 
 build() {
@@ -52,6 +53,9 @@ package() {
 	# Ship install.sh so users can run it post-install to create the per-user
 	# studio venv (~/.unsloth/studio/unsloth_studio) with PyTorch etc.
 	install -Dm755 install.sh "$pkgdir/usr/share/$_pkgbase/install.sh"
+
+	# unsloth-setup installs this wheel into that venv in place of the PyPI release.
+	install -Dm644 -t "$pkgdir/usr/share/$_pkgbase" dist/*.whl
 
 	# Convenience wrapper to run the setup installer from PATH.
 	install -Dm755 "$srcdir/unsloth-setup" "$pkgdir/usr/bin/unsloth-setup"
