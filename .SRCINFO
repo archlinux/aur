@@ -1,0 +1,18 @@
+pkgbase = kubectl-operator
+	pkgdesc = Manage Kubernetes Operators from the command line
+	pkgver = 0.6.0
+	pkgrel = 1
+	url = https://github.com/operator-framework/kubectl-operator
+	arch = x86_64
+	arch = aarch64
+	groups = kubectl-plugins
+	license = Apache-2.0
+	makedepends = go
+	depends = kubectl
+	depends = glibc
+	depends = bash
+	source = https://github.com/operator-framework/kubectl-operator/archive/v0.6.0/kubectl-operator-0.6.0.tar.gz
+	sha512sums = 837ee89d27de8cdbda5d0fc4df608725ae9de3c0727c6eff6b787645a866183c46138d99466aa2ec74b38c838af319c49eb6de1bbeaf5a04d7ffc8fb50598ef7
+	b2sums = db64cb55b05f9a111e81cccf28adb8bb49fa19a3df2b6cf5bf73939deb4267d530ef651ab552c186879d4c4ca66bc24410cda7d7eaa2a314978be1470f38040a
+
+pkgname = kubectl-operator
