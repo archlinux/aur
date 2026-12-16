@@ -2,7 +2,7 @@
 
 pkgname=lem-sdl3-nightly
 pkgver=nightly.latest.r0.g96b8faa57
-pkgrel=4
+pkgrel=5
 pkgdesc="Common Lisp editor/IDE with SDL3 frontend (nightly build)"
 arch=('x86_64')
 url="https://github.com/lem-project/lem"
@@ -12,12 +12,19 @@ makedepends=('git' 'qlot')
 optdepends=('fd: for fuzzy file search')
 conflicts=('lem' 'lem-nightly' 'lem-webview' 'lem-webview-nightly' 'lem-sdl2')
 options=('!strip')
-source=("${pkgname}::git+https://github.com/lem-project/lem.git#tag=nightly-latest")
-sha256sums=('SKIP')
+source=("${pkgname}::git+https://github.com/lem-project/lem.git#tag=nightly-latest"
+	"terminal-runtime-path.patch")
+sha256sums=('SKIP'
+	'fe8c16975378d2b8bc91ff48795cbe172f24f7ac5b1b83f944b6ed3feb0cece0')
 
 pkgver() {
 	cd "${pkgname}"
 	git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+prepare() {
+	cd "${pkgname}"
+	patch -Np1 -i "$srcdir/terminal-runtime-path.patch"
 }
 
 build() {
@@ -27,6 +34,19 @@ build() {
 	make sdl3
 	ts_wrapper=$(find -L .qlot -path '*/tree-sitter-cl-*/c-wrapper/ts-wrapper.c' -print -quit)
 	cc -shared -fPIC -o libts-wrapper.so "$ts_wrapper" -ltree-sitter
+}
+
+check() {
+	cd "${pkgname}"
+	test -d extensions/terminal/lib
+	mv extensions/terminal/lib extensions/terminal/lib.hidden
+	if timeout 10 ./lem --version; then
+		status=0
+	else
+		status=$?
+	fi
+	mv extensions/terminal/lib.hidden extensions/terminal/lib
+	return "$status"
 }
 
 package() {

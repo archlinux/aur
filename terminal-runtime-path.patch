@@ -1,0 +1,20 @@
+--- a/extensions/terminal/ffi.lisp
++++ b/extensions/terminal/ffi.lisp
+@@ -5,6 +5 @@
+-(pushnew (asdf:system-relative-pathname
+-          :lem-terminal (format nil
+-                                "~(lib/~A/~A/~)"
+-                                (uiop:operating-system)
+-                                (uiop:architecture)))
+-         cffi:*foreign-library-directories*
++(pushnew #p"/usr/lib/lem/" cffi:*foreign-library-directories*
+@@ -16,2 +11,7 @@
+-(ignore-errors
+-  (cffi:use-foreign-library terminal))
++(defun load-terminal-library ()
++  (ignore-errors
++    (cffi:use-foreign-library terminal)))
++
++(let ((hook (find-symbol "*AFTER-INIT-HOOK*" :lem-core)))
++  (when hook
++    (push #'load-terminal-library (symbol-value hook))))
