@@ -2,7 +2,7 @@
 
 pkgname=visual-studio-code-insiders-bin
 _pkgname=visual-studio-code-insiders
-pkgver=1797363532
+pkgver=1797399581
 pkgrel=1
 pkgdesc="Visual Studio Code Insiders (vscode): Editor for building and debugging modern web and cloud applications (official binary version)"
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -26,12 +26,12 @@ optdepends=('glib2: Needed for move to trash functionality'
             'bubblewrap: Agent host sandboxing' 'socat: Agent host sandboxing'
             )
 source=(${_pkgname}-bin.sh)
-source_x86_64=(code_x64_1797363532.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/f264d4e47f8fb017364ec6a1d0ec07d2b72f60fd/code-insiders_1.152.0-1797363532_amd64.deb)
-source_aarch64=(code_arm64_1797363532.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/f264d4e47f8fb017364ec6a1d0ec07d2b72f60fd/code-insiders_1.152.0-1797363532_arm64.deb)
+source_x86_64=(code_x64_1797399581.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/5c6958af0a7f476e35087488e2eb2f1e61f4c89f/code-insiders_1.152.0-1797399581_amd64.deb)
+source_aarch64=(code_arm64_1797399573.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/5c6958af0a7f476e35087488e2eb2f1e61f4c89f/code-insiders_1.152.0-1797399573_arm64.deb)
 source_armv7h=(code_armhf_1796981001.deb::https://vscode.download.prss.microsoft.com/dbazure/download/insider/20d998eddb6e754209acfd380463fa0567ac93c2/code-insiders_1.151.0-1796981001_armhf.deb)
 sha256sums=('bf8abef6671392bf1f11d203fd940cc44e764e9c6352be7799880535c2f15087')
-sha256sums_x86_64=('3c8f7a9a355970e467d2620fd0c55f69fabdad6fc644b8ed6b811f31d5b99d16')
-sha256sums_aarch64=('e5338909b792ef4ed1de8ca6223bf483275accc7e37d246e46435769349544a4')
+sha256sums_x86_64=('7bbb55d1ebc9e30cb6f5b5f77f8563a5f1e827ee7bfda988e11c96afd915937c')
+sha256sums_aarch64=('532f503f57ad6176f70b293b7e6fb01b9e1e9bffc3630c131c5c604b5e337ea7')
 sha256sums_armv7h=('3fd7d89f322697be3a855712ad7fbffd2cd4aa9d0fbd64bec09c9edf03bf4d37')
 
 package() {
