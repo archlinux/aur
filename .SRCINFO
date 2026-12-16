@@ -1,6 +1,6 @@
 pkgbase = onorca-bin
 	pkgdesc = Orca - next-gen IDE for working with a fleet of parallel coding agents
-	pkgver = 1.4.310
+	pkgver = 1.4.311
 	pkgrel = 1
 	url = https://github.com/stablyai/orca
 	arch = x86_64
@@ -46,11 +46,11 @@ pkgbase = onorca-bin
 	conflicts = orca-ide
 	options = !strip
 	options = !debug
-	source = LICENSE-1.4.310::https://raw.githubusercontent.com/stablyai/orca/v1.4.310/LICENSE
+	source = LICENSE-1.4.311::https://raw.githubusercontent.com/stablyai/orca/v1.4.311/LICENSE
 	sha256sums = ff1b611f80580d49f4b97e93a97b24eb050b0671b26b8afe16341fab699112f3
-	source_x86_64 = onorca-bin-1.4.310-x86_64.deb::https://github.com/stablyai/orca/releases/download/v1.4.310/orca-ide_1.4.310_amd64.deb
-	sha256sums_x86_64 = 15bb08cd96d0833697d865d4ed02ca0d1165d0fd393bda7b31c3034d9994071f
-	source_aarch64 = onorca-bin-1.4.310-aarch64.deb::https://github.com/stablyai/orca/releases/download/v1.4.310/orca-ide_1.4.310_arm64.deb
-	sha256sums_aarch64 = 7833ffa3a5c055efd22521f4e7709edfca6ff360c0c1fe23a980ac0d94dab555
+	source_x86_64 = onorca-bin-1.4.311-x86_64.deb::https://github.com/stablyai/orca/releases/download/v1.4.311/orca-ide_1.4.311_amd64.deb
+	sha256sums_x86_64 = 77e741ad296d25e89b801be918ee94ebe2ad1e17fa462aa0993ae2998325bb54
+	source_aarch64 = onorca-bin-1.4.311-aarch64.deb::https://github.com/stablyai/orca/releases/download/v1.4.311/orca-ide_1.4.311_arm64.deb
+	sha256sums_aarch64 = e8ecf93c6c2c3e5ef951f0bb60aaa63b05e1a6ef58f1f1bb731f0ff735d6b6ec
 
 pkgname = onorca-bin
