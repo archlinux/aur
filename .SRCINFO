@@ -1,0 +1,24 @@
+pkgbase = kitbash
+	pkgdesc = Linux/Proton manager for game upscaler packs: OptiScaler, DLSS-NR (DLSSNR-AMD), RR (OtterRR/OpenRR) and FSR 4, with per-game install, sync and exact uninstall
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/eugenesflanagin-spec/kitbash
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	depends = cairo
+	depends = dbus
+	depends = gdk-pixbuf2
+	depends = glib2
+	depends = glibc
+	depends = gtk3
+	depends = hicolor-icon-theme
+	depends = libarchive
+	depends = libgcc
+	depends = libsoup3
+	depends = webkit2gtk-4.1
+	options = !lto
+	source = kitbash-0.3.0.tar.gz::https://github.com/eugenesflanagin-spec/kitbash/archive/refs/tags/v0.3.0.tar.gz
+	sha256sums = f3b44ad0c292b0f4462a15cfe39d8a70c59e71938f0921be6cf7ac5a4e629304
+
+pkgname = kitbash
