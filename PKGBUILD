@@ -1,8 +1,8 @@
 # Maintainer: Sqrilizz <https://github.com/Sqrilizz>
 
 pkgname=fmv-rs
-pkgver=0.4.1
-pkgrel=2
+pkgver=0.4.2
+pkgrel=1
 pkgdesc="Fast, multi-threaded mv replacement for Linux"
 arch=(x86_64)
 url="https://github.com/f-toolbox/fmv"

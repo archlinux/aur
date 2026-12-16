@@ -1,7 +1,7 @@
 pkgbase = fmv-rs
 	pkgdesc = Fast, multi-threaded mv replacement for Linux
-	pkgver = 0.4.1
-	pkgrel = 2
+	pkgver = 0.4.2
+	pkgrel = 1
 	url = https://github.com/f-toolbox/fmv
 	arch = x86_64
 	license = MIT
@@ -13,7 +13,7 @@ pkgbase = fmv-rs
 	conflicts = fmv
 	conflicts = fmv-rs-bin
 	options = !lto
-	source = fmv-rs::git+https://github.com/f-toolbox/fmv.git#tag=v0.4.1
+	source = fmv-rs::git+https://github.com/f-toolbox/fmv.git#tag=v0.4.2
 	sha256sums = SKIP
 
 pkgname = fmv-rs
