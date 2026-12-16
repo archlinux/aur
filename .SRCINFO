@@ -5,6 +5,7 @@ pkgbase = scorecard
 	url = https://github.com/ossf/scorecard
 	arch = x86_64
 	license = Apache-2.0
+	checkdepends = git
 	makedepends = go
 	depends = glibc
 	source = scorecard-5.7.0.tar.gz::https://github.com/ossf/scorecard/archive/refs/tags/v5.7.0.tar.gz

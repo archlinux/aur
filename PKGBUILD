@@ -10,6 +10,7 @@ url='https://github.com/ossf/scorecard'
 license=('Apache-2.0')
 depends=('glibc')
 makedepends=('go')
+checkdepends=('git')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ossf/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
 b2sums=('dbd11067e9d07bf3f59e68648d9da1582a66923992cf0d7f442d55830a0f5feabc76696a29bf80b8299009f3a66b85917445e33fcec248f79181dbd19e769dd2')
 
