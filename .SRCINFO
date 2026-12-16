@@ -1,0 +1,17 @@
+pkgbase = ozzy-dkms-git
+	pkgdesc = ALSA driver for Ploytec-based USB audio interfaces (Dynacord CMS-3/PowerMate-3, Allen & Heath Xone, Akai EIE Pro, ...) - DKMS
+	pkgver = r398.e09e6c1
+	pkgrel = 1
+	url = https://github.com/mischa85/Ozzy
+	arch = any
+	license = MIT
+	makedepends = git
+	depends = dkms
+	optdepends = linux-headers: build the module for the linux kernel
+	optdepends = linux-lts-headers: build the module for the linux-lts kernel
+	provides = ozzy-dkms
+	conflicts = ozzy-dkms
+	source = ozzy::git+https://github.com/mischa85/Ozzy.git
+	sha256sums = SKIP
+
+pkgname = ozzy-dkms-git
