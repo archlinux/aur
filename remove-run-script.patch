@@ -1,0 +1,23 @@
+diff -Npur a/meson.build b/meson.build
+--- a/meson.build	2026-12-16 10:39:33.115026074 -0700
++++ b/meson.build	2026-12-16 11:01:35.473584943 -0700
+@@ -3,7 +3,7 @@
+ # Copyright (C) 2025 Alessandro Iepure
+ # SPDX-License-Identifier: GPL-3.0-or-later
+ 
+-project('devtoolbox', 'rust', 
++project('devtoolbox', 'rust',
+   version: '2.0.0',
+   meson_version: '>= 1.0.0',
+   default_options: [ 'warning_level=2', 'werror=false', ],
+@@ -23,10 +23,6 @@ test('blueprint-lint',
+   suite: 'lint',
+ )
+ 
+-install_data('build-aux/devtoolbox-run-script', 
+-  install_dir: join_paths(get_option('prefix'), meson.project_name())
+-)
+-
+ gnome.post_install(
+   glib_compile_schemas: true,
+   gtk_update_icon_cache: true,

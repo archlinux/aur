@@ -7,4 +7,4 @@
 !.SRCINFO
 !.nvchecker.toml
 !LICENSE
-!restore-markdown-preview.patch
+!remove-run-script.patch
