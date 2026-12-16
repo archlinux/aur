@@ -2,7 +2,7 @@
 
 pkgname=freedv-gui
 pkgver=2.4.1
-pkgrel=2
+pkgrel=3
 pkgdesc="Digital Voice for Radio Amateurs"
 arch=('x86_64' 'aarch64')
 license=('LGPL-2.1-or-later')
@@ -30,7 +30,7 @@ radae_bins=(
   "lpcnet_demo"
 )
 radae_libs=(
-  "librade.so.0.1"
+  "librade.so.2.5"
 )
 
 build() {
