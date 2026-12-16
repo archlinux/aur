@@ -2,7 +2,7 @@
 # Maintainer: Daniel Lee Harple <git@dlh.dev>
 
 pkgname='vedi-bin'
-pkgver=2.16.3
+pkgver=2.17.0
 pkgrel=1
 pkgdesc='Fast pager for reading, selecting and copying text with the keyboard or mouse'
 url='https://github.com/dlh/vedi'
@@ -13,10 +13,10 @@ conflicts=('vedi')
 depends=('gcc-libs' 'glibc')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/dlh/vedi/releases/download/v${pkgver}/vedi_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('fd90b5ecfd8543a37e6c7503a28a42d6d9297b6582a2533357a9946f86a1d56e')
+sha256sums_aarch64=('addf78e533c2d9caf3a668c16035ae7e09638898cef93cc935cf7949f7610701')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/dlh/vedi/releases/download/v${pkgver}/vedi_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('2b8b3ebd1a0a2647a6ceaed7fd5cf127bb6b28c6039497accd084fb8206e24f3')
+sha256sums_x86_64=('a6f193856171e804b2a0964e402d05b502f6a7847d386b16bde1ae17c00382f9')
 
 package() {
   install -Dm755 vedi "${pkgdir}/usr/bin/vedi"
@@ -25,6 +25,5 @@ package() {
   install -Dm644 completions/vedi.bash "${pkgdir}/usr/share/bash-completion/completions/vedi"
   install -Dm644 completions/_vedi "${pkgdir}/usr/share/zsh/site-functions/_vedi"
   install -Dm644 completions/vedi.fish "${pkgdir}/usr/share/fish/vendor_completions.d/vedi.fish"
-  install -Dm644 -t "${pkgdir}/usr/share/vedi/themes" themes/*.conf
   install -Dm644 -t "${pkgdir}/usr/share/doc/vedi" README.md CHANGELOG.md docs/*.md
 }
