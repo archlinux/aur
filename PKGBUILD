@@ -2,24 +2,26 @@
 #
 # resinview-bin: the release tarball built by resinview's CI, from its
 # website's download library (each file checked against its published
-# SHA-256 there). Updated by the "aur" job of resinview's tag pipeline:
-# pkgver and sha256sums below are rewritten for each release.
+# SHA-256 there). Updated by resinview's tag pipeline: "aur:check" sets
+# pkgver and sha256sums (packaging/aur/update.sh), builds and tries the
+# package in Arch Linux, then "aur" pushes it.
 
 pkgname=resinview-bin
-pkgver=0.9.3
+pkgver=0.9.4
 pkgrel=1
 pkgdesc="Prepare and check resin (MSLA) prints: orient, support, hollow and slice STL to .pm7, analyse sliced files"
 arch=('x86_64')
 url="https://resinview.spectronet.org"
 license=('AGPL-3.0-only')
 depends=('glibc' 'gcc-libs' 'libglvnd' 'libx11' 'libxcursor' 'libxrandr' 'libxinerama' 'libxi' 'hicolor-icon-theme')
-optdepends=('kdialog: file dialogs on KDE'
-            'zenity: file dialogs elsewhere')
+optdepends=('xdg-desktop-portal: the desktop'"'"'s own file dialogs (with its KDE or GTK backend)'
+            'kdialog: file dialogs on KDE without the portal'
+            'zenity: file dialogs elsewhere without the portal')
 provides=('resinview')
 conflicts=('resinview')
 options=('!strip' '!debug')
 source=("https://resinview.spectronet.org/downloads/v${pkgver}/resinview-v${pkgver}-linux-amd64.tar.gz")
-sha256sums=('edd9c3c9067a3e4e587b6b86c4901823ce7ca77865d8fc8262bec3cb240dcb07')
+sha256sums=('962bf8fe98c3c9f4328f36e74d32cca5101395e3cb2c5a3b1f15338e06c9ea3b')
 
 package() {
   cd "resinview-v${pkgver}-linux-amd64"

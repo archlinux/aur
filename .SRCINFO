@@ -1,6 +1,6 @@
 pkgbase = resinview-bin
 	pkgdesc = Prepare and check resin (MSLA) prints: orient, support, hollow and slice STL to .pm7, analyse sliced files
-	pkgver = 0.9.3
+	pkgver = 0.9.4
 	pkgrel = 1
 	url = https://resinview.spectronet.org
 	arch = x86_64
@@ -14,13 +14,14 @@ pkgbase = resinview-bin
 	depends = libxinerama
 	depends = libxi
 	depends = hicolor-icon-theme
-	optdepends = kdialog: file dialogs on KDE
-	optdepends = zenity: file dialogs elsewhere
+	optdepends = xdg-desktop-portal: the desktop's own file dialogs (with its KDE or GTK backend)
+	optdepends = kdialog: file dialogs on KDE without the portal
+	optdepends = zenity: file dialogs elsewhere without the portal
 	provides = resinview
 	conflicts = resinview
 	options = !strip
 	options = !debug
-	source = https://resinview.spectronet.org/downloads/v0.9.3/resinview-v0.9.3-linux-amd64.tar.gz
-	sha256sums = edd9c3c9067a3e4e587b6b86c4901823ce7ca77865d8fc8262bec3cb240dcb07
+	source = https://resinview.spectronet.org/downloads/v0.9.4/resinview-v0.9.4-linux-amd64.tar.gz
+	sha256sums = 962bf8fe98c3c9f4328f36e74d32cca5101395e3cb2c5a3b1f15338e06c9ea3b
 
 pkgname = resinview-bin
