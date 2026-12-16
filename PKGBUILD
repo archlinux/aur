@@ -2,7 +2,7 @@
 
 pkgname=flectar-mail-git
 _srcname=mail
-pkgver=0.1.0alpha.7.r1315.g723cba1
+pkgver=0.1.0beta.1.r1151.gb309318
 pkgrel=1
 pkgdesc='Native email client built with Rust and Slint'
 arch=('x86_64')
@@ -31,12 +31,12 @@ options=('!lto' '!debug')
 # (scripts/stage-pdfium.py). Fetch it as a declared source instead of letting
 # that script download during build(); prepare() fails loudly if upstream moves
 # the pin so this never silently ships a different runtime than upstream tested.
-_pdfium_release=8044
+_pdfium_release=8179
 source=("git+$url.git"
         "pdfium-linux-x64-$_pdfium_release.tgz::https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/$_pdfium_release/pdfium-linux-x64.tgz")
 noextract=("pdfium-linux-x64-$_pdfium_release.tgz")
 sha256sums=('SKIP'
-            'eb142f416aed3a72fc5a02dbd5884868a16cb99dc0cf53e6bdd64afbf67b05f4')
+            'b4766a6bf2856efbcc6c3cc7d6ae9022bdc6bb36ddc1acdd92d1f1873f773f4b')
 
 pkgver() {
     cd "$_srcname"
@@ -72,31 +72,49 @@ build() {
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
 
-    # Slint turns the UI into a ~100 MB generated app.rs inside the flectar-mail
-    # crate. Measured on 2026-11-19 (723cba14, peak RSS of that one rustc):
-    #   upstream codegen-units=1   17.6 GiB  (the OOM kill reported on the AUR)
-    #   codegen-units=16           11.8 GiB  (and ~30% faster overall)
-    #   codegen-units=256          11.5 GiB  (rustc's front end is the floor)
-    # Split only that crate; dependencies keep upstream's release profile.
+    # Slint generates a ~100 MiB app.rs. Split the UI crate into multiple
+    # codegen units without changing the release profile of its dependencies.
     local -a cargo_config=(--config 'profile.release.package.flectar-mail.codegen-units=16')
 
-    local mem_kib swap_kib total_gib jobs
+    local mem_kib swap_kib total_gib jobs group limit
     mem_kib=$(awk '/^MemTotal:/ { print $2 }' /proc/meminfo)
     swap_kib=$(awk '/^SwapTotal:/ { print $2 }' /proc/meminfo)
+    # /proc/meminfo can report the host totals in a container or Slurm job.
+    # A cgroup v2 limit can be inherited from any visible ancestor.
+    group=/sys/fs/cgroup$(sed -n 's/^0:://p' /proc/self/cgroup)
+    group=${group%/}
+    while [[ $group == /sys/fs/cgroup* ]]; do
+        if [[ -r $group/memory.max ]] && read -r limit < "$group/memory.max" &&
+           [[ $limit =~ ^[0-9]+$ ]] && (( limit / 1024 < mem_kib )); then
+            mem_kib=$((limit / 1024))
+        fi
+        if [[ -r $group/memory.swap.max ]] && read -r limit < "$group/memory.swap.max" &&
+           [[ $limit =~ ^[0-9]+$ ]] && (( limit / 1024 < swap_kib )); then
+            swap_kib=$((limit / 1024))
+        fi
+        group=${group%/*}
+    done
     total_gib=$(((mem_kib + swap_kib) / 1048576))
-    if (( total_gib < 14 )); then
-        warning "Compiling flectar-mail needs about 12 GiB of free memory for one rustc process;"
-        warning "this machine has %s GiB of RAM + swap and will likely be OOM-killed." "$total_gib"
+    # At opt-level=3 the UI crate alone reached 14.9 GiB (b309318).
+    # Reduce LLVM work on smaller builders; keep dependencies optimized.
+    if (( mem_kib < 20 * 1048576 )); then
+        cargo_config+=(--config 'profile.release.package.flectar-mail.opt-level=1')
+    fi
+    if (( total_gib < 16 )); then
+        warning "Compiling the generated UI can take over 12 GiB in a single rustc process."
+        warning "this build has at most %s GiB of RAM + swap and will likely be OOM-killed." "$total_gib"
         warning "Add swap or zram, or install flectar-mail-bin instead."
     fi
 
-    # The checked-in .cargo/config.toml pins `jobs = 1` for 16 GiB dev hosts.
-    # Budget ~8 GiB of RAM per job rather than one per core: the final crate
-    # builds alongside the last dependencies, and nproc jobs is what runs a big
-    # many-core box out of memory.
-    jobs=$((mem_kib / 1048576 / 8))
+    # Reserve 12 GiB for the generated UI and 2 GiB for the system. The
+    # core crate can occupy another 4+ GiB concurrently, so keep upstream's
+    # single-job default on 16 GiB machines. Allow 6 GiB per extra job.
+    jobs=$((1 + (mem_kib / 1048576 - 14) / 6))
     (( jobs < 1 )) && jobs=1
     (( jobs > $(nproc) )) && jobs=$(nproc)
+    if [[ $CARGO_BUILD_JOBS =~ ^[1-9][0-9]*$ ]] && (( CARGO_BUILD_JOBS < jobs )); then
+        jobs=$CARGO_BUILD_JOBS
+    fi
     export CARGO_BUILD_JOBS="$jobs"
     msg2 "Building with %s parallel job(s) for %s GiB of RAM" "$jobs" "$((mem_kib / 1048576))"
     # Software rendering, no WGPU. Upstream's packages (scripts/build-deb.sh)

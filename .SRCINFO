@@ -1,6 +1,6 @@
 pkgbase = flectar-mail-git
 	pkgdesc = Native email client built with Rust and Slint
-	pkgver = 0.1.0alpha.7.r1315.g723cba1
+	pkgver = 0.1.0beta.1.r1151.gb309318
 	pkgrel = 1
 	url = https://github.com/flectar/mail
 	arch = x86_64
@@ -24,14 +24,14 @@ pkgbase = flectar-mail-git
 	optdepends = org.freedesktop.secrets: storing account credentials
 	optdepends = gnupg: OpenPGP signing and encryption
 	optdepends = xdg-desktop-portal: native file dialogs
-	provides = flectar-mail=0.1.0alpha.7.r1315.g723cba1
+	provides = flectar-mail=0.1.0beta.1.r1151.gb309318
 	conflicts = flectar-mail
-	noextract = pdfium-linux-x64-8044.tgz
+	noextract = pdfium-linux-x64-8179.tgz
 	options = !lto
 	options = !debug
 	source = git+https://github.com/flectar/mail.git
-	source = pdfium-linux-x64-8044.tgz::https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8044/pdfium-linux-x64.tgz
+	source = pdfium-linux-x64-8179.tgz::https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8179/pdfium-linux-x64.tgz
 	sha256sums = SKIP
-	sha256sums = eb142f416aed3a72fc5a02dbd5884868a16cb99dc0cf53e6bdd64afbf67b05f4
+	sha256sums = b4766a6bf2856efbcc6c3cc7d6ae9022bdc6bb36ddc1acdd92d1f1873f773f4b
 
 pkgname = flectar-mail-git
