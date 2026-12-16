@@ -1,6 +1,6 @@
 pkgbase = vicinae
 	pkgdesc = A focused launcher for your desktop — native, fast, extensible
-	pkgver = 0.31.1
+	pkgver = 0.31.2
 	pkgrel = 1
 	url = https://github.com/vicinaehq/vicinae
 	install = vicinae.install
@@ -29,9 +29,9 @@ pkgbase = vicinae
 	depends = syntax-highlighting
 	provides = vicinae
 	conflicts = vicinae
-	source = vicinae-v0.31.1.tar.gz::https://github.com/vicinaehq/vicinae/archive/refs/tags/v0.31.1.tar.gz
+	source = vicinae-v0.31.2.tar.gz::https://github.com/vicinaehq/vicinae/archive/refs/tags/v0.31.2.tar.gz
 	source = vicinae.hook
-	sha256sums = 1a36fc40f0fa472fe20eb40f0aaa66dc83cf8947d5facbf8e1b9088722a828bc
+	sha256sums = b7581eac665d6ddf706a7ce8c83408822c106ca557e0a601e17b2d95a62e5f4b
 	sha256sums = 196fc6a6afea06fc94d6ca4ff45c422bdef02aa25b8f2a80579dce27e56a2ae1
 
 pkgname = vicinae
