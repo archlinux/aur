@@ -1,6 +1,6 @@
 # Maintainer: novesce <120620395+novesce@users.noreply.github.com>
 pkgname=girlie-music-bin
-pkgver=0.1+git24.24cebe0
+pkgver=0.1+git25.961daed
 pkgrel=1
 pkgdesc='Independent Apple Music client with live radio, music videos and local playback'
 arch=('x86_64')
@@ -20,8 +20,8 @@ provides=("girlie-music=$pkgver")
 conflicts=('girlie-music')
 options=('!strip' '!debug' 'docs')
 _deb="girlie-music_${pkgver}_amd64.deb"
-source=("https://github.com/novesce/avernella-packaging/releases/download/girlie-music-24cebe0c7dcd4e992bca28e6d4830a3c7066ecf8/$_deb")
-sha256sums=('98bbe9aac1d3931d581da0d6b8a310017ccd7f7e421bce97de9fa69e6369f3fb')
+source=("https://github.com/novesce/avernella-packaging/releases/download/girlie-music-961daedc3958b66a77db217d5499818c328ed8fd/$_deb")
+sha256sums=('86b63281101abf4e2ead5513de5e50a36aa41f267ea9f3fc02025b2ad2faf528')
 noextract=("$_deb")
 
 package() {
