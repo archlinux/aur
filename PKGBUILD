@@ -5,7 +5,7 @@ _pkgname=styx
 # renovate: pkgName=https://github.com/go-pluto/styx depName=styx-go-git
 _commit=da5d264310b8c062c3426bf8f8524e53396fe39a
 pkgver=r30.da5d264
-pkgrel=1
+pkgrel=2
 pkgdesc='Export Prometheus data as CSV or directly plot with gnuplot & matplotlib'
 arch=('x86_64')
 url=https://github.com/go-pluto/"${_pkgname}"
@@ -54,6 +54,7 @@ build() {
   fi
 
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=main.} -linkmode external" \
     -o bin/ \
     ./...
