@@ -4,7 +4,7 @@ pkgname=chorus
 pkgver=0.7.0
 pkgrel=1
 pkgdesc="A graphical client to display synced/plain lyrics for the current playing track"
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url="https://github.com/f1nniboy/chorus"
 license=('MIT')
 depends=(
@@ -20,6 +20,7 @@ depends=(
 makedepends=(
   'git'
   'go'
+  'gobject-introspection'
 )
 optdepends=()
 checkdepends=(
@@ -48,7 +49,6 @@ check() {
 package() {
   cd "$pkgname-$pkgver"
   install -Dm755 $pkgname "$pkgdir"/usr/bin/$pkgname
-  install -Dm755 "$pkgname" "$pkgdir/usr/bin/$pkgname"
   install -Dm644 data/space.f1nn.chorus.gschema.xml "$pkgdir/usr/share/glib-2.0/schemas/space.f1nn.chorus.gschema.xml"
   install -Dm644 data/space.f1nn.chorus.desktop "$pkgdir/usr/share/applications/space.f1nn.chorus.desktop"
   install -Dm644 data/space.f1nn.chorus.metainfo.xml "$pkgdir/usr/share/metainfo/space.f1nn.chorus.metainfo.xml"

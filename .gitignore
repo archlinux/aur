@@ -1,8 +1,0 @@
-# Build & source directories
-/src/
-/pkg/
-/chorus/
-
-# Downloaded source tarballs & built packages
-*.tar.gz
-*.pkg.tar.*
