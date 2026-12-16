@@ -1,8 +1,8 @@
-# Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
+# Maintainer: Luis Martinez <aur at lmartinez dot dev>
 # WARNING: This package uses a lot of memory to build (16+ GB)
 
 pkgname=symbolicator
-pkgver=26.9.0
+pkgver=26.12.0
 pkgrel=1
 pkgdesc="A sentry symbolication service for native stacktraces"
 arch=(x86_64)
@@ -16,11 +16,11 @@ depends=(
     zstd        libzstd.so)
 makedepends=(cargo git)
 backup=('etc/symbolicator/symbolicator.yml')
-options=(!lto)
+options=(!lto !debug)
 source=(
     "$pkgname::git+$url#tag=$pkgver"
     "symbolicator.service")
-sha256sums=('e95f89b2f6077ca98e8bd5a19493b82630be4ecd60634570f78bb88de5b6be8f'
+sha256sums=('b7b73114b7e70b8c52a7dfe0fdea8e935fcf1022ff65645b4f5b048b877199c9'
             '1e249394e2f17aba6c8c4d44bf6ad473669d020f2a1627085f82c8cc0cc96f47')
 
 prepare() {

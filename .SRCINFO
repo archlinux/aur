@@ -1,6 +1,6 @@
 pkgbase = symbolicator
 	pkgdesc = A sentry symbolication service for native stacktraces
-	pkgver = 26.9.0
+	pkgver = 26.12.0
 	pkgrel = 1
 	url = https://github.com/getsentry/symbolicator
 	arch = x86_64
@@ -18,10 +18,11 @@ pkgbase = symbolicator
 	depends = zstd
 	depends = libzstd.so
 	options = !lto
+	options = !debug
 	backup = etc/symbolicator/symbolicator.yml
-	source = symbolicator::git+https://github.com/getsentry/symbolicator#tag=26.9.0
+	source = symbolicator::git+https://github.com/getsentry/symbolicator#tag=26.12.0
 	source = symbolicator.service
-	sha256sums = e95f89b2f6077ca98e8bd5a19493b82630be4ecd60634570f78bb88de5b6be8f
+	sha256sums = b7b73114b7e70b8c52a7dfe0fdea8e935fcf1022ff65645b4f5b048b877199c9
 	sha256sums = 1e249394e2f17aba6c8c4d44bf6ad473669d020f2a1627085f82c8cc0cc96f47
 
 pkgname = symbolicator
