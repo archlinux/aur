@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Maintainer: Kaz Walker <me@kazatron.com>
 pkgname=nexus-virt
-pkgver=0.39.0
+pkgver=0.39.1
 pkgrel=1
 pkgdesc='VM lifecycle daemon for containerd and Kata Containers, and a cluster job scheduler'
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,8 @@ optdepends=(
 )
 makedepends=('go' 'nodejs' 'pnpm')
 install=nexus-virt.install
-backup=('etc/kata-containers/configuration.toml')
+backup=('etc/kata-containers/configuration.toml'
+        'etc/polkit-1/rules.d/49-nexus-resolved.rules')
 
 _node_exporter_ver=1.10.2
 _anvil_kernel_ver=6.19.6
@@ -28,7 +29,7 @@ source_aarch64=("https://github.com/prometheus/node_exporter/releases/download/v
               "https://github.com/Work-Fort/Anvil/releases/download/v${_anvil_kernel_ver}/Image-${_anvil_kernel_ver}-aarch64.xz")
 noextract=("vmlinux-${_anvil_kernel_ver}-x86_64.xz"
            "Image-${_anvil_kernel_ver}-aarch64.xz")
-sha256sums=('7755184ee1adc4f3e8de5a8d8662b7e917363947fb25ae293a7cd66f757bf397')
+sha256sums=('7db64d30d5d73a9c8c52f15c7220f2cb1533bafc88684491f846d32da8e7fba1')
 sha256sums_x86_64=('c46e5b6f53948477ff3a19d97c58307394a29fe64a01905646f026ddc32cb65b'
                    '6f12bb335921fdc1334c288e52ad7cbf60c10ceabc6a0d0c8ad10f55d66eadef')
 sha256sums_aarch64=('de69ec8341c8068b7c8e4cfe3eb85065d24d984a3b33007f575d307d13eb89a6'
@@ -75,7 +76,8 @@ package() {
     grep -q '^ExecStart=/usr/bin/nexus daemon$' "${pkgdir}/usr/lib/systemd/user/nexus.service"
     # group "nexus" may run the setcap helpers (see nexus-virt.install)
     install -Dm644 dist/nexus.sysusers "${pkgdir}/usr/lib/sysusers.d/nexus-virt.conf"
-    install -dm750 "${pkgdir}/etc/polkit-1/rules.d"
+    # same as the polkit package: gid 102 is polkitd, which must read the rules
+    install -dm750 -g 102 "${pkgdir}/etc/polkit-1/rules.d"
     install -m644 dist/49-nexus-resolved.rules "${pkgdir}/etc/polkit-1/rules.d/49-nexus-resolved.rules"
 
     # node_exporter from upstream Prometheus release (strip debug symbols to
