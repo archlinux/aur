@@ -1,7 +1,7 @@
 # rootapp-bin
-# depends: DT_NEEDED union + payload strings (ASCII/UTF-16) from Root 0.9.173 x86_64 AppImage, resolved against core+extra 2026-12-11
+# depends: DT_NEEDED union + payload strings (ASCII/UTF-16) from Root 1.0.0 x86_64 AppImage, resolved against core+extra 2026-12-16
 pkgname=rootapp-bin
-pkgver=0.9.173
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="Root App is a new Discord alternative, designed for gaming communities and large online groups"
 arch=('x86_64')
@@ -18,6 +18,7 @@ depends=('alsa-lib'
          'libgcc'
          'libglvnd'
          'libice'
+         'libinput'
          'libpipewire'
          'libpulse'
          'libsm'
@@ -29,13 +30,13 @@ depends=('alsa-lib'
          'libxext'
          'libxfixes'
          'libxi'
-         'libxinerama'
          'libxkbcommon'
          'libxrandr'
          'libxss'
          'libxt'
          'libxtst'
          'openssl'
+         'systemd-libs'
          'vulkan-icd-loader'
          'wayland'
          'xdg-utils')
@@ -80,7 +81,7 @@ optdepends=('xdg-desktop-portal: file-picker and screen-share dialogs'
 options=('!strip' '!debug')
 
 source=("Root-${pkgver}-x86_64.AppImage::https://installer.rootapp.com/installer/Linux/X64/Root.AppImage")
-sha256sums=('f58f5bf4ba7ad341d855f7a756dc335a20376aa49a9b0aeb2e6fc16580c273ee')
+sha256sums=('805f4570858b6767b750774010b3b1ae84330c16bc34237fd20712981139a6fc')
 prepare() {
     chmod +x "${srcdir}/Root-${pkgver}-x86_64.AppImage"
     rm -rf "${srcdir}/squashfs-root"
