@@ -1,7 +1,7 @@
 pkgbase = lem
 	pkgdesc = Common Lisp editor/IDE with ncurses frontend
 	pkgver = 2.3.0
-	pkgrel = 6
+	pkgrel = 7
 	url = https://github.com/lem-project/lem
 	arch = x86_64
 	license = MIT
@@ -19,6 +19,6 @@ pkgbase = lem
 	source = lem-2.3.0::git+https://github.com/lem-project/lem.git#tag=v2.3.0
 	source = terminal-runtime-path.patch
 	sha256sums = a59fe4b3f9f214b7e8e308649a60f94b4acbde695f2aaa73fbb0444ce67b89b1
-	sha256sums = fe8c16975378d2b8bc91ff48795cbe172f24f7ac5b1b83f944b6ed3feb0cece0
+	sha256sums = 2683ee180da9f5f4a569b25a8a5161bc526f14d2f5d98dbf854efc93a379f972
 
 pkgname = lem

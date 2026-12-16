@@ -2,7 +2,7 @@
 
 pkgname=lem
 pkgver=2.3.0
-pkgrel=6
+pkgrel=7
 pkgdesc='Common Lisp editor/IDE with ncurses frontend'
 arch=('x86_64')
 url='https://github.com/lem-project/lem'
@@ -15,7 +15,7 @@ options=('!strip')
 source=("${pkgname}-${pkgver}::git+https://github.com/lem-project/lem.git#tag=v${pkgver}"
 	"terminal-runtime-path.patch")
 sha256sums=('a59fe4b3f9f214b7e8e308649a60f94b4acbde695f2aaa73fbb0444ce67b89b1'
-	'fe8c16975378d2b8bc91ff48795cbe172f24f7ac5b1b83f944b6ed3feb0cece0')
+	'2683ee180da9f5f4a569b25a8a5161bc526f14d2f5d98dbf854efc93a379f972')
 
 prepare() {
 	cd "${pkgname}-${pkgver}"
