@@ -1,0 +1,9 @@
+post_install() {
+    cat <<'MSG'
+==> Load hyprfocus from ~/.config/hypr/hyprland.lua:
+      hl.plugin.load("/usr/lib/hyprfocus.so")
+    Don't load it together with hyprland-plugin-hyprfocus: both use the same
+    plugin name and settings prefix.
+==> Rebuild this package after every Hyprland update.
+MSG
+}
