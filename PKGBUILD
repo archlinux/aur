@@ -5,7 +5,7 @@ _architectures="i686-w64-mingw32 x86_64-w64-mingw32"
 
 pkgname=mingw-w64-librsvg
 pkgver=2.63.4
-pkgrel=1
+pkgrel=2
 pkgdesc="SVG rendering library (mingw-w64)"
 arch=('any')
 url="https://wiki.gnome.org/action/show/Projects/LibRsvg"
@@ -39,10 +39,6 @@ prepare() {
   else
     export PATH="/opt/rust/bin:${PATH}"
   fi
-  if [[ ! -d "${CARGO_HOME}" ]] ; then
-    export CARGO_HOME="/opt/rust/cargo"
-  fi
-
   cd "${srcdir}/librsvg"
   cargo fetch --locked --target "i686-pc-windows-gnu"
   cargo fetch --locked --target "x86_64-pc-windows-gnu"
@@ -57,10 +53,6 @@ build() {
   else
     export PATH="/opt/rust/bin:${PATH}"
   fi
-  if [[ ! -d "${CARGO_HOME}" ]] ; then
-    export CARGO_HOME="/opt/rust/cargo"
-  fi
-
   # get CHOST from gcc
   export CHOST=$(LANG=C gcc -v 2>&1 | grep "^Target" | grep -o '[^ ]*$')
 
