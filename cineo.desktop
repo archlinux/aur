@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Cineo
+Comment=Media center for Stremio-protocol addons
+Exec=cineo
+Icon=cineo
+Terminal=false
+Categories=AudioVideo;Video;Player;
+StartupWMClass=cineo
