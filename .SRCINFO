@@ -1,7 +1,7 @@
 pkgbase = python-drissionget-git
-	pkgdesc = A lightweight music downloader written in pure python
+	pkgdesc = A simple and easy-to-use multithreaded file download tool
 	pkgver = 0.3.5.r49.g8130135
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitcode.com/g1879/DrissionGet
 	arch = any
 	license = BSD-3-Clause
