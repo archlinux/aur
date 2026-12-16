@@ -3,7 +3,7 @@
 _sdk=11.0
 _name="FsAutoComplete"
 pkgname="${_name,,}"
-pkgver=0.88.1
+pkgver=0.88.2
 pkgrel=2
 pkgdesc="F# language server using Language Server Protocol (LSP)"
 arch=('any')
@@ -16,7 +16,7 @@ depends=("dotnet-sdk-${_sdk}" 'sh')
 makedepends=("dotnet-sdk-${_sdk}")
 conflicts=("${pkgname}-bin")
 source=("${pkgname}-${pkgver}.tar.gz::${_url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('b4b5c9cf26a3e37082d360703889ad0daff23bc73425b0c28a0cf057fefaa629')
+sha256sums=('d872b3dd3a011128a3e75559296effd85c8a32edfce6d43b6ad501cf0cfbb60a')
 
 _dotnet_env() {
     export DOTNET_CLI_TELEMETRY_OPTOUT=1
