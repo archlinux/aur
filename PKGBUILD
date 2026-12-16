@@ -2,7 +2,7 @@
 pkgname=gonzo
 # renovate: datasource=github-releases depName=control-theory/gonzo
 pkgver=0.5.1
-pkgrel=1
+pkgrel=2
 pkgdesc='TUI log analysis tool'
 arch=('x86_64' 'aarch64')
 url=https://github.com/control-theory/gonzo
@@ -38,6 +38,7 @@ build() {
 
   cd "${pkgname}-${pkgver}"
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=main.} -linkmode external" \
     -o bin/ \
     ./...
