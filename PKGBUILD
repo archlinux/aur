@@ -1,7 +1,7 @@
 # Maintainer: Faizan Asad <m.faizanasad97@gmail.com>
 
 pkgname=zuno
-pkgver=1.5.0
+pkgver=1.6.0
 pkgrel=1
 pkgdesc="YouTube Music as a focused desktop app — tabs, offline downloads, synced lyrics"
 arch=('x86_64')
@@ -54,7 +54,7 @@ conflicts=('zuno-bin')
 options=('!strip' '!emptydirs')
 
 source=("${pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/Zuno_${pkgver}_amd64.deb")
-sha256sums=('de11f4a880e08c96c4957bfb7a7c61300844277297da516c9599e5a93077aaf2')
+sha256sums=('60cc49af41a4a57d8583b011ce057ab3d85075657df2163644dc2e30b81ae0a6')
 
 package() {
   # bsdtar reads the ar archive and the inner tarball without needing dpkg installed.
