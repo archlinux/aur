@@ -1,23 +1,34 @@
 pkgbase = python-pypsrp
 	pkgdesc = Python PowerShell Remoting Protocol Client Library
-	pkgver = 0.9.1
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/jborean93/pypsrp
 	arch = any
 	license = MIT
+	checkdepends = python-krb5>=0.3.0
+	checkdepends = python-gssapi>=1.6.0
+	checkdepends = python-pytest
+	checkdepends = python-pytest-cov
+	checkdepends = python-pytest-mock
+	checkdepends = python-pyyaml
+	checkdepends = python-requests-credssp
+	checkdepends = python-types-pyyaml
+	checkdepends = python-types-requests
+	checkdepends = xmldiff
 	makedepends = python-build
 	makedepends = python-installer
 	makedepends = python-wheel
-	makedepends = python-setuptools>=77.0.0
+	makedepends = python-setuptools>=77.0.3
 	makedepends = git
 	depends = python>=3.10
+	depends = python-pyspnego>=0.7.0
 	depends = python-cryptography>=3.1
 	depends = python-requests>=2.27.0
-	depends = python-pyspnego>=0.7.0
-	optdepends = python-krb5: for Kerberos authentication on Linux
-	optdepends = python-gssapi: For Kerberos authentication on Linux
-	optdepends = python-requests-credssp: for CredSSP authentication
-	source = git+https://github.com/jborean93/pypsrp#tag=v0.9.1
-	b2sums = 8b69e818f35ad6b426d2ebc08243a9af955361072025e01ca2b73cbe125533503ac198cb1c13d36232d3430dad68610c2f1111860a1722b3ce0481c6f827a26e
+	depends = python-urllib3>=1.21.1
+	optdepends = python-krb5>=0.3.0: for Kerberos authentication
+	optdepends = python-gssapi>=1.6.0: For Kerberos authentication
+	optdepends = python-requests-credssp>=2.0.0: for CredSSP authentication
+	source = git+https://github.com/jborean93/pypsrp#tag=v0.10.0
+	b2sums = 5a82654f49acdeeef7638ee9c9d8a38bf07a1b9f7ef4c1176e374a889df10110827c47ada25adfff0dc44dd8f756f43eb895b51e4db9809370421b4dc003f269
 
 pkgname = python-pypsrp
