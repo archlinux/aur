@@ -3,7 +3,7 @@
 
 pkgname=yt-dlp-nightly-bin
 _pkgname=yt-dlp
-pkgver=2026.12.06.003813
+pkgver=2026.12.14.235905
 pkgrel=1
 pkgdesc='A youtube-dl fork with additional features and fixes (Nightly binary build)'
 arch=('any')
@@ -39,8 +39,8 @@ optdepends=('ffmpeg: for video post-processing'
 
 source=("$_pkgname-$pkgver::https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/download/$pkgver/yt-dlp"
         "$_pkgname-src-$pkgver.tar.gz::https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/download/$pkgver/yt-dlp.tar.gz")
-sha256sums=('6719564a18c764419522d0da8dea1f54c4ee49f47e0e2bdde91962b75ac45173'
-            'd6973c876bc3997fdb52654679a64b045f84a4368b5e05b1d0db774d6e37da51')
+sha256sums=('416289f1c642cb0705206b80efa51b9bafead2e1581182dddaeb533d9feb6361'
+            '050ebc228b8fd81c86b5da223869ebe73059514935f83f6ebac71faf6f936998')
 
 package() {
   install -Dm755 "$srcdir/$_pkgname-$pkgver" "$pkgdir/usr/bin/$_pkgname"
