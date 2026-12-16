@@ -1,6 +1,6 @@
 # Maintainer: Shorin <shorin@example.com>
 pkgname=linuxqq-wayland-fix
-pkgver=0.2.37
+pkgver=0.2.38
 pkgrel=1
 pkgdesc="修复 Linux QQ 在 Wayland 下的屏幕共享、共享电脑声音、剪贴板和截图问题"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ options=('!debug')
 optdepends=('xdg-desktop-portal: 屏幕录制（需要合成器对应的后端）')
 
 source=("$pkgname-$pkgver.tar.gz::https://github.com/SHORiN-KiWATA/linuxqq-wayland-fix/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d9e13df19bc98e406e9158f54508183e19a503b22d501ed7288de137f9cb7c60')
+sha256sums=('ce1454aaa0b567ae9f3ab3981eb84f8e7b8cc0031a6d2d1d6a622a2fece3ce31')
 
 build() {
     cd "$pkgname-$pkgver"
