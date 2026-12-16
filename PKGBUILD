@@ -2,7 +2,7 @@
 # Previous Maintainer: Jack R <rubacha dot jack03 at gmail.com>
 # Contributor: Jack R <rubacha dot jack03 at gmail.com>
 pkgname=open-numismat
-pkgver=1.11.3
+pkgver=1.11.4
 # since yearcalculator is tightly ingrained into open-numismat, use thr closest version of it to the one released (as submodules aren't bundled in github releases)
 _yearcalc_pkgname=YearCalculator
 _yearcalc_pkgver=0.3
@@ -24,8 +24,8 @@ source=("https://github.com/OpenNumismat/open-numismat/archive/refs/tags/${pkgve
         "https://github.com/OpenNumismat/${_yearcalc_pkgname}/archive/refs/tags/${_yearcalc_pkgver}.tar.gz"
         "https://github.com/OpenNumismat/${_imageeditor_pkgname}/archive/refs/tags/${_imageeditor_pkgver}.tar.gz")
 noextract=("open-numismat_${pkgver}_all.deb")
-sha512sums=('273db64075792b75661865a48003836a9f581c22e7e4b70db854083ccaee0dbeea815622fcd869ec3abc21f928c8e37a565fd7fd8962134d5b1807181afcc188'
-            '0b4944e8c0f36376dcf164d31b4aea6acc2e54bbf729503b4d9871b615a24cc701543a158a7ad1b9b86274448803918d411ff97d8be3982606df02b09e2ec795'
+sha512sums=('3ca4c7a4ec53fe6d279e5f6a871fa9a87a3fab1964c4bc6e93f3cf37f22174ff920b85916841d477c2e305fe0bc1387ddd2297eab0a539b5d66db75bb2510661'
+            '4060d35dd0c94113d8b175be1c617c4d2b4e0faa9a7714ce39e1e30a2b07cfa82ac77a676f2305e47a4878f758549d3363657c1e6d885ed47d16f05a323da408'
             '93800c7bd9baba4912c97e88403c59e36df96b2f1e48069ac9492041a244a8321f7bb82ca62d7a9e19b81a9e3936f57ee517437fff274cd5baa0d37a26fc7df9'
             '305305beaf8432c73988d645713d96a86e9f7258e51c54514ec2258259bad90c3867dc6f618ac3169f68c00afdbe3a6c9a5a90fa6174da246127b5e3be8beb48')
 
