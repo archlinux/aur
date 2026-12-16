@@ -11,7 +11,7 @@ url="https://github.com/PaulLereverend/NextcloudExtract"
 license=('AGPL3')
 makedepends=('nextcloud' 'yq')
 options=('!strip')
-source=("${_name}-v${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_name}-v${pkgver}.tar.gz")
+source=("${_name}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_name}-v${pkgver}.tar.gz")
 sha512sums=('8e5bcb5d03a967f1c3319f23d9e18e75ccaefc0f73d76c7063dee1dae7353922dea6843a84a8e28fc2ce12bb0c2980384e9ccf6f9f59856b693e9845dd293edc')
 
 
