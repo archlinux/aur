@@ -1,11 +1,14 @@
 post_install() {
-  echo "Nexus Launcher needs a Wine/Proton runtime, which is installed and"
-  echo "updated per user from the app:"
-  echo "  Settings > Xodus backend > Standard runtime"
+  echo "Nexus Backend and the Wine/Proton runtimes are installed and updated per"
+  echo "user from the app, not by pacman. Install Standard Runtime in Settings"
+  echo "before playing. The launcher itself is updated by pacman."
 }
 
 post_upgrade() {
-  echo "The Xodus backend and the runtimes are updated per user from the app,"
-  echo "not by pacman. Use \"Check for updates\" in:"
-  echo "  Settings > Xodus backend"
+  if (( $(vercmp "$2" 0.6.0) < 0 )); then
+    echo "Nexus Launcher 0.6 is a native rewrite that uses a new profile, so you need"
+    echo "to sign in again. To copy the saves from the previous launcher use:"
+    echo "  Settings > Advanced > Import saved data"
+    post_install
+  fi
 }
