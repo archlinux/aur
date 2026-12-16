@@ -1,6 +1,6 @@
 pkgbase = dux-edit-git
 	pkgdesc = Text and document editor for Wayland from Dux Labs (git)
-	pkgver = 0.1.0.r0.g67ad782
+	pkgver = 0.2.4.r3.ge8d4694
 	pkgrel = 1
 	url = https://github.com/duxlabs-dev/dux-edit
 	arch = x86_64
@@ -8,12 +8,12 @@ pkgbase = dux-edit-git
 	license = MIT
 	makedepends = git
 	makedepends = go>=2:1.27
-	depends = libdux-qt-base.so
+	depends = libdux-qt-runtime.so
 	depends = qt6-declarative
 	optdepends = hunspell: spellcheck
 	optdepends = hunspell-en_us: English spellcheck dictionary
 	optdepends = polkit: save root-owned files
-	provides = dux-edit=0.1.0.r0.g67ad782
+	provides = dux-edit=0.2.4.r3.ge8d4694
 	provides = dedit
 	conflicts = dux-edit
 	conflicts = dedit

@@ -5,13 +5,13 @@ _pkgname=dux-edit
 _binname=dux-edit
 _alias=dedit
 _appid=dev.duxlabs.edit
-pkgver=0.1.0.r0.g67ad782
+pkgver=0.2.4.r3.ge8d4694
 pkgrel=1
 pkgdesc='Text and document editor for Wayland from Dux Labs (git)'
 arch=('x86_64' 'aarch64')
 url="https://github.com/duxlabs-dev/$_pkgname"
 license=('MIT')
-depends=('libdux-qt-base.so' 'qt6-declarative')
+depends=('libdux-qt-runtime.so' 'qt6-declarative')
 optdepends=('hunspell: spellcheck'
             'hunspell-en_us: English spellcheck dictionary'
             'polkit: save root-owned files')
@@ -24,7 +24,7 @@ sha256sums=('SKIP')
 prepare() {
 	cd "$srcdir/$pkgname"
 	git submodule sync
-	# dux-qt-base comes from the libdux-qt-base.so package; only the QML common lib is needed
+	# dux-qt-runtime comes from the libdux-qt-runtime.so package; only the QML common lib is needed
 	git submodule update --init --recursive dux-qml-common
 }
 
