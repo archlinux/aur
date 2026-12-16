@@ -7,7 +7,7 @@ _root_relative_src_launcher_file_path=opt/ElectronMail/electron-mail-launcher
 _launcher_target_file_name=electron-mail
 
 pkgname=electronmail-bin
-pkgver=5.3.10
+pkgver=5.3.11
 pkgrel=1
 pkgdesc="Unofficial ProtonMail Desktop App"
 arch=('x86_64')
@@ -23,7 +23,7 @@ install="${pkgname}.install"
 source=("https://github.com/vladimiry/ElectronMail/releases/download/v${pkgver}/electron-mail-${pkgver}-linux-x64.pacman"
         "${pkgname}.install"
         "LICENSE")
-sha256sums=('fb69f6fc263435920ab8a4dbe75a1e31aff7bfbb9564e46021b04f01ff3bbb46'
+sha256sums=('da5044651002cdc61b74e2902e0a79081160128a1b46b947298ea02b3ee2668a'
             'a008441fe5eb1095cd657f5eca4ae517c48493a7389e3183131d5f299458843b'
             '1b3782ccad7b8614100cda30d3faf42fc39f2e97932908c543005053b654ca68')
 options=(!debug)
