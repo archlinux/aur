@@ -1,7 +1,7 @@
 # Maintainer: pika02 <pikakolendo02 at gmail dot com>
 
 pkgname=workdaddy-m87-bin
-pkgver=5.2.0.11
+pkgver=5.2.0.12
 pkgrel=1
 pkgdesc='WorkBuddy desktop enhancement assistant (WorkDaddy M87 community fork, Linux DEB repack)'
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ noextract=("WorkDaddy_${pkgver}_amd64.deb" "WorkDaddy_${pkgver}_arm64.deb")
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("WorkDaddy_${pkgver}_amd64.deb::${_dl}/WorkDaddy_${pkgver}_amd64.deb")
 source_aarch64=("WorkDaddy_${pkgver}_arm64.deb::${_dl}/WorkDaddy_${pkgver}_arm64.deb")
-sha256sums_x86_64=('05aec949de2c6d067bf067f1d82ed5508113198b1a17e783c87f8cc9e9a32f23')
-sha256sums_aarch64=('091cbf6f329b7a51135cc67c5d7294b771668b712f54f89cd6830acf4045a967')
+sha256sums_x86_64=('fd70329145d9bea1bc097a328b5efeddf586083dc56ccf93dbb14251d44925ac')
+sha256sums_aarch64=('47729358af29e12d4c8fd7268139153cfa035fd39de90cde0a04f6df5f652f83')
 
 package() {
   local _deb
