@@ -1,7 +1,7 @@
 pkgbase = kubectl-dfi
 	pkgdesc = Print disk usage of container image on Kubernetes node(s) like a linux "df" command
 	pkgver = 0.1.2
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/makocchi-git/kubectl-dfi
 	arch = x86_64
 	arch = aarch64

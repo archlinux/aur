@@ -2,7 +2,7 @@
 pkgname=kubectl-dfi
 # renovate: datasource=github-releases depName=makocchi-git/kubectl-dfi
 pkgver=0.1.2
-pkgrel=2
+pkgrel=3
 pkgdesc='Print disk usage of container image on Kubernetes node(s) like a linux "df" command'
 arch=('x86_64' 'aarch64')
 url='https://github.com/makocchi-git/kubectl-dfi'
@@ -48,6 +48,7 @@ build() {
 
   mkdir bin
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=main.} -linkmode external" \
     -o bin/ \
     ./...
