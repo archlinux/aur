@@ -2,7 +2,7 @@
 
 pkgname=lem-sdl3-nightly
 pkgver=nightly.latest.r0.g96b8faa57
-pkgrel=6
+pkgrel=7
 pkgdesc="Common Lisp editor/IDE with SDL3 frontend (nightly build)"
 arch=('x86_64')
 url="https://github.com/lem-project/lem"
@@ -13,9 +13,11 @@ optdepends=('fd: for fuzzy file search')
 conflicts=('lem' 'lem-nightly' 'lem-webview' 'lem-webview-nightly' 'lem-sdl2')
 options=('!strip')
 source=("${pkgname}::git+https://github.com/lem-project/lem.git#tag=nightly-latest"
-	"terminal-runtime-path.patch")
+	"terminal-runtime-path.patch"
+	"sdl-resource-path.patch")
 sha256sums=('SKIP'
-	'2683ee180da9f5f4a569b25a8a5161bc526f14d2f5d98dbf854efc93a379f972')
+	'2683ee180da9f5f4a569b25a8a5161bc526f14d2f5d98dbf854efc93a379f972'
+	'06ca4ddecb9b2b1d72ea017c238999d4e8336c6f1dcf1042d886890410422a50')
 
 pkgver() {
 	cd "${pkgname}"
@@ -25,6 +27,7 @@ pkgver() {
 prepare() {
 	cd "${pkgname}"
 	patch -Np1 -i "$srcdir/terminal-runtime-path.patch"
+	patch -Np1 -i "$srcdir/sdl-resource-path.patch"
 }
 
 build() {
@@ -38,13 +41,14 @@ build() {
 
 check() {
 	cd "${pkgname}"
+	local status=0
 	test -d extensions/terminal/lib
+	test -f frontends/sdl3/resources/fonts/NotoSansMono-Regular.ttf
 	mv extensions/terminal/lib extensions/terminal/lib.hidden
-	if timeout 10 ./lem --version; then
-		status=0
-	else
-		status=$?
-	fi
+	timeout 10 ./lem --version || status=$?
+	LEM_RESOURCE_DIRECTORY="$PWD/frontends/sdl3/" \
+		SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy SDL_RENDER_DRIVER=software \
+		timeout 20 ./lem -i sdl3 -q --eval '(lem:exit-lem)' || status=$?
 	mv extensions/terminal/lib.hidden extensions/terminal/lib
 	return "$status"
 }
@@ -58,6 +62,8 @@ package() {
 	async_lib=$(find -L .qlot -path '*/async-process-*/static/x86_64/Linux/libasyncprocess.so' -print -quit)
 	install -Dm755 "$async_lib" "${pkgdir}/usr/lib/lem/libasyncprocess.so"
 	install -Dm755 libts-wrapper.so "${pkgdir}/usr/lib/lem/libts-wrapper.so"
+	install -d "$pkgdir/usr/share/lem"
+	cp -a frontends/sdl3/resources "$pkgdir/usr/share/lem/"
 	install -Dm644 scripts/install/lem-sdl3.desktop \
 		"${pkgdir}/usr/share/applications/lem-sdl3-nightly.desktop"
 	sed -i 's|/usr/local/bin/lem|/usr/bin/lem|' \

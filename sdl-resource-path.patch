@@ -1,0 +1,20 @@
+--- a/frontends/sdl3/resource.lisp
++++ b/frontends/sdl3/resource.lisp
+@@ -14,10 +14,13 @@
+ (defun get-resource-pathname (pathname)
+   "Return the pathname of the resource PATHNAME, e.g. \"resources/icon.png\".
+ In a deployed build without *resource-directory* the file must exist."
+-  (if *resource-directory*
+-      (merge-pathnames pathname *resource-directory*)
+-      (or (lem:lem-relative-pathname pathname)
+-          (asdf:system-relative-pathname :lem-sdl3 pathname))))
++  (let ((directory (or *resource-directory*
++                       (uiop:getenv "LEM_RESOURCE_DIRECTORY")
++                       #p"/usr/share/lem/")))
++    (if directory
++        (merge-pathnames pathname directory)
++        (or (lem:lem-relative-pathname pathname)
++            (asdf:system-relative-pathname :lem-sdl3 pathname)))))
+ 
+ (defun find-resource-pathname (pathname)
+   "Return the pathname of the resource PATHNAME if that file exists, else NIL.
