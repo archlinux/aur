@@ -10,7 +10,7 @@
 # so they conflict with each other: a machine takes one engine in one form.
 
 pkgname=viewport-chromium
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=1
 pkgdesc='Wayland compositor whose shell is a web page — Chromium, driven as a child process'
 arch=('x86_64' 'aarch64')
@@ -26,7 +26,11 @@ license=('GPL-3.0-or-later')
 # how many commits past it, and which one — because naming a stale tag would be
 # a lie about what was built. At a release the two say the same thing and the
 # tag is the one anybody can check.
-_tag=v0.12.0
+_tag=v0.13.0
+# The immutable commit `_tag` points at. A tag is a movable ref, so the
+# source line pins by commit — a retag must not silently change what
+# `pkgver=0.13.0` builds. See "Cutting a release" in packaging/aur/README.md.
+_commit=98f566f05c868230813139409c623b4785092fb3
 
 depends=(
   'wayland'
@@ -87,9 +91,9 @@ conflicts=('viewport'
            'viewport-webkitgtk')
 options=('!lto')
 
-# makepkg skips checksums for VCS sources by design; the tag in `#tag=` is
-# the pin, not a tarball hash.
-source=("git+https://github.com/codebam/viewport.git#tag=$_tag")
+# makepkg skips checksums for VCS sources by design; the immutable commit in
+# `#commit=` is the pin, not a tarball hash.
+source=("git+https://github.com/codebam/viewport.git#commit=$_commit")
 sha256sums=('SKIP')
 
 prepare() {
@@ -113,12 +117,14 @@ package() {
 
   # Which engine this package installed, said outright. The binary picks a
   # default of its own and cannot know which shell program is beside it, so a
-  # wrapper names it. `${VIEWPORT_SHELL_BACKEND:-}` first, so `--shell-backend`
-  # and the config file still win.
+  # wrapper names it unconditionally: a running session exports this to every
+  # process it starts, so a terminal inside a Viewport session would otherwise
+  # launch this package on the parent session's engine. `--shell-backend` still
+  # wins over the env var, which is where "use something else" lives.
   install -Dm755 target/release/viewport "$pkgdir/usr/lib/viewport/viewport"
   install -Dm755 /dev/stdin "$pkgdir/usr/bin/viewport" <<'EOF'
 #!/bin/sh
-export VIEWPORT_SHELL_BACKEND="${VIEWPORT_SHELL_BACKEND:-chromium}"
+export VIEWPORT_SHELL_BACKEND=chromium
 export VIEWPORT_CHROMIUM_BIN="${VIEWPORT_CHROMIUM_BIN:-/usr/bin/chromium}"
 # And where the shell is. The compositor finds its own assets at
 # `<prefix>/share/viewport`, taken from the directory two above the binary —
