@@ -1,6 +1,6 @@
 pkgbase = cline-cli
 	pkgdesc = Autonomous coding agent CLI - capable of creating/editing files, running commands, using the browser, and more.
-	pkgver = 3.0.76
+	pkgver = 3.0.77
 	pkgrel = 1
 	url = https://www.npmjs.com/package/cline
 	arch = x86_64
@@ -13,12 +13,12 @@ pkgbase = cline-cli
 	depends = nodejs
 	provides = cline
 	replaces = nodejs-cline
-	noextract = cline-cli-3.0.76.tgz
+	noextract = cline-cli-3.0.77.tgz
 	options = !strip
 	options = emptydirs
 	options = staticlibs
 	options = zipman
-	source = cline-cli-3.0.76.tgz::https://registry.npmjs.org/cline/-/cline-3.0.76.tgz
-	b2sums = 8c88bb6a13e4e70f246fb5453a654b462bfa60dae185620ed161e2dd2fb9e8723c03824ff38005e26d66db58c3d7f80232785d02870cda7f5c803804e1a498b7
+	source = cline-cli-3.0.77.tgz::https://registry.npmjs.org/cline/-/cline-3.0.77.tgz
+	b2sums = fd0acd0139246b810a384f04e8339ddad60fddd1a8e1dc536113757a934d98022716bb37a8e705ec437dee19a61c65ac512a76d385a1616aa4991081710f8e04
 
 pkgname = cline-cli
