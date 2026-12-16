@@ -1,6 +1,6 @@
 # Maintainer: Guru <anjanaya@gmail.com>
 pkgname=tetheron-bin
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Connect an Android phone to the Linux desktop over your own network (Phone Link for Linux)"
 arch=('x86_64')
@@ -17,7 +17,7 @@ conflicts=('tetheron' 'tether')
 options=('!strip' '!debug')
 install=tetheron-bin.install
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/tetheron/tetheron/releases/download/v${pkgver}/tether-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('1805d220982db9e56f8ea85a896582418204f782e6d40687dc9fbf59032e1374')
+sha256sums=('9631e81738fe049b43e640349d52dbdb252700b5aae812a492cc9edbdbbe4f91')
 
 package() {
     cd "tether-${pkgver}-linux-x86_64"
