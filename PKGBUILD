@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Terminal audio analyzer and visualizer"
 
-pkgver=26.12.15
+pkgver=26.12.16
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,10 +30,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}.tar.gz")
-sha256sums=('275f34848161c1420e0f7f00e59769f1181fe69965a923ea7d098c2e45db83fc'
+sha256sums=('aedca665d02b0c6ae0637747db93622c4c81ccb6857dbd199fd32a9422020101'
             'a4afc54d8b9a125f6eac842c9fdc21583f9c1ddf2beace360436f60728d80815')
-sha256sums_x86_64=('36d05a4ce2f4286e569896c2ffbe5ae528055110dd8f576f95fd74b9ff1a81b2')
-sha256sums_aarch64=('29ca2ce44a62325bc6dae0b9b6a971c30f89d95e20ef0aaf415b5305d60f45a8')
+sha256sums_x86_64=('64bf8bd7a526552d1c7781e7a7a32acf715a6d5a4532d737e34c78eed12a4b98')
+sha256sums_aarch64=('718b194cb793a022daca00ccdcd121a73fb01c0e01bc39d4e38dc90d061b15a5')
 
 
 package() {
