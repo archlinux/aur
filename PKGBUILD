@@ -7,7 +7,7 @@
 pkgbase=solana
 pkgname=(solana-cli agave-validator solana-dev solana)
 epoch=1
-pkgver=4.4.2
+pkgver=4.5.0
 pkgrel=1
 # Latest spl-token CLI. Ignore pinned version
 _splTokenCliVersion=6.0.0
@@ -25,7 +25,7 @@ source=("git+https://github.com/anza-xyz/agave.git#tag=v${pkgver}"
         "https://github.com/anza-xyz/platform-tools/releases/download/v${_platformToolsVersion}/platform-tools-linux-x86_64.tar.bz2"
         $pkgbase-sbf_sdk-path.patch)
 noextract=(platform-tools-linux-x86_64.tar.bz2)
-sha256sums=('abd475bb5bf60b295fd9a70755e24f4c7b357a7e0ad672377bfb152c00f65f26'
+sha256sums=('91d663130412bf01bdce76dc71891824b505d1207300f7aa175dc97c25d7e99e'
             '3a2e9c5d741e86353f6cc31044e79fee87ad37ae0a5230293c0e09ac88342519'
             'c750e9374a42d1dd8e1004ca8d8ceab5811b14aa8739979a0fa123e9e53d88b6'
             '7b82eb420b5aebd1e5590db0ae25c523eca06724d4238ae02139690535636c37'
@@ -54,7 +54,6 @@ _MAIN_BINS=(
 # so that feature does not unify into the binaries above.
 _ROOT_DCOU_BINS=(
   agave-store-histogram
-  solana-accounts-cluster-bench
 )
 
 # Devbins https://github.com/anza-xyz/agave/blob/v$pkgver/dev-bins/Cargo.toml
@@ -66,13 +65,12 @@ _DEVBINS=(
 # Tainted packages to exclude from main workspace build
 _dcou_tainted_packages=(
   agave-store-histogram
-  solana-accounts-cluster-bench
   solana-local-cluster
 )
 
 # Packaging lists
 _solana_bins=(solana solana-keygen solana-gossip solana-faucet solana-stake-accounts solana-tokens)
-_validator_bins=(agave-validator agave-watchtower solana-genesis agave-store-histogram solana-accounts-cluster-bench)
+_validator_bins=(agave-validator agave-watchtower solana-genesis agave-store-histogram)
 _dev_bins=(solana-test-validator agave-ledger-tool agave-store-tool solana-poh-bench rbpf-cli)
 
 prepare() {
@@ -95,7 +93,7 @@ prepare() {
   cd "$srcdir/cargo-build-sbf"
   #Temporary: fetch newer openssl versions until cargo-build-sbf ships something newer
   cargo update -p openssl --precise "0.10.81"
-  cargo update -p openssl-sys --precise "0.9.117"
+  cargo update -p openssl-sys --precise "0.9.118"
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 
   cd "$srcdir/token-2022"
@@ -199,3 +197,4 @@ package_solana() {
   pkgdesc="A fast, secure, and censorship resistant blockchain (meta package)"
   depends=(solana-cli agave-validator solana-dev)
 }
+
