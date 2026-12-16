@@ -7,6 +7,7 @@ pkgdesc='Unofficial Linux cross-device interconnect client compatible with Xiaom
 arch=('x86_64')
 url='https://github.com/ZeroFormStudio/HyperClix'
 license=('MIT')
+keywords=('hyperconnect' 'xiaomi' 'screen-mirroring' 'clipboard-sync' 'cross-device' 'wayland' 'x11')
 depends=(
   'alsa-lib'
   'dbus'
