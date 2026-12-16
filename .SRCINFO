@@ -1,7 +1,7 @@
 pkgbase = fcp-rs
 	pkgdesc = Fast, multi-threaded cp replacement for Linux
-	pkgver = 0.1.0
-	pkgrel = 3
+	pkgver = 0.2.0
+	pkgrel = 1
 	url = https://github.com/f-toolbox/fcp
 	arch = x86_64
 	license = MIT
@@ -13,7 +13,7 @@ pkgbase = fcp-rs
 	conflicts = fcp
 	conflicts = fcp-rs-bin
 	options = !lto
-	source = fcp-rs::git+https://github.com/f-toolbox/fcp.git#tag=v0.1.0
+	source = fcp-rs::git+https://github.com/f-toolbox/fcp.git#tag=v0.2.0
 	sha256sums = SKIP
 
 pkgname = fcp-rs

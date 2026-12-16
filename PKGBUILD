@@ -1,8 +1,8 @@
 # Maintainer: Sqrilizz <https://github.com/Sqrilizz>
 
 pkgname=fcp-rs
-pkgver=0.1.0
-pkgrel=3
+pkgver=0.2.0
+pkgrel=1
 pkgdesc="Fast, multi-threaded cp replacement for Linux"
 arch=(x86_64)
 url="https://github.com/f-toolbox/fcp"
