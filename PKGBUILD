@@ -1,7 +1,7 @@
 # Maintainer: gaou-piou <i.am.piou@gmail.com>
 
 pkgname=muster-agent-bin
-pkgver=0.3.20
+pkgver=0.3.21
 pkgrel=1
 pkgdesc='Agentic development environment (ADE) for Codex, Claude Code, OpenCode and local models'
 arch=('x86_64')
@@ -36,9 +36,9 @@ _url="https://github.com/musterhq/muster-code/releases/download/agent-v${pkgver}
 source=("${_deb}::${_url}/${_deb}"
         "LICENSE::https://raw.githubusercontent.com/musterhq/muster-code/agent-v${pkgver}/LICENSE"
         'fix-mcp-launchers.py')
-sha256sums=('925162f5ba957b74260b390ef2b69a7df2f72db74f114c66fdca3b86f7426a2d'
+sha256sums=('b2a74388f45b08fbc26ce8a0546bf17adf14da7d803e421ca0fe32bae29ea372'
             '8be9dc5eea50ccc91e9c3be00ffd5c973531f2f0a7098e9bd979b4355523661e'
-            'a30f7c9121250253050f902cade779185fcd62b5a83ac84ac7c4fce5990dfaef')
+            '5e68f07c35935cf509c2f15d9489d16697ed90f6c557824e5c62625b2ea37e93')
 
 prepare() {
   cd "${srcdir}"
