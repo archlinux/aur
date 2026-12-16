@@ -2,7 +2,7 @@
 # https://github.com/stiermid/aur-pkgbuilds
 
 pkgname="nob.h"
-pkgver=3.10.0
+pkgver=3.11.0
 pkgrel=1
 pkgdesc="Header only library for writing build recipes in C"
 arch=('any')
@@ -17,7 +17,7 @@ options=()
 install=
 changelog=
 source=("nob.h-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('263f7ca2a83f9cd4556e39b9dd36ab56223f5d8e338bdb2a273b815a803b26e7')
+sha256sums=('4eab2ffd274618208dd23f3971c08b732f72dcc4f238daee32b06ef73425e61c')
 
 package() {
 	cd "$pkgname-$pkgver"
