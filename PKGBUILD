@@ -5,11 +5,11 @@ _pkgname=linuxqq
 _Pkgname=Linuxqq
 _disname=qq
 _version=3.2.36
-_update_date=2026-12-02
-_image_url_x86_64=https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.38/release/94678ac2/QQ_3.2.36_261202_x86_64_01.AppImage
-_image_sha256sums_x86_64=83a97e48c1807520ce200b2947b2961ce18f1fad72995e641e43bace49848de7
-_image_url_aarch64=https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.38/release/94678ac2/QQ_3.2.36_261202_arm64_01.AppImage
-_image_sha256sums_aarch64=379561fe7c3b8c5355ca2bff445141f371acec1686d9ca96ee2a933099667394
+_update_date=2026-12-16
+_image_url_x86_64=https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.38/release/1f13231a/QQ_3.2.36_261216_x86_64_01.AppImage
+_image_sha256sums_x86_64=c7867a1c505f3e7f4466d5551c96825238972ab6c7fe6e75e7555df72f44626c
+_image_url_aarch64=https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.38/release/1f13231a/QQ_3.2.36_261216_arm64_01.AppImage
+_image_sha256sums_aarch64=79a8ba0caea226d2cc44249551e8092c3ecde0dd8b1ce22d898c7d618d5089b4
 
 pkgname="${_pkgname}"-appimage
 pkgver="${_version}_${_update_date//-/}"
