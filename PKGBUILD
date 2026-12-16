@@ -74,6 +74,8 @@ package() {
   # to /usr/bin instead of living only under the config dir above.
   rm -f "$dest/bin/crux-dns"
   install -Dm755 bin/crux-dns "$pkgdir/usr/bin/crux-dns"
+  # -D would create the directory as 755; the sudo package owns it as 750, and pacman warns on a mismatch.
+  install -dm750 "$pkgdir/etc/sudoers.d"
   install -Dm440 packaging/crux-dns.sudoers "$pkgdir/etc/sudoers.d/crux-dns"
 
   # The login screen's greetd and compositor configs. greetd's own /etc/greetd/config.toml is left to the
