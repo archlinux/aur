@@ -78,6 +78,7 @@
 
 # CPU compiler optimizations - Defaults to native if left empty
 # - "native" (use compiler autodetection)
+# - "zen3" (Use znver3 compiler optimizations)
 # - "zen4" (Use znver4 compiler optimizations)
 # - "generic" (kernel's default - to share the package between machines with different CPU µarch as long as they are x86-64)
 : "${_processor_opt:=}"
@@ -317,8 +318,9 @@ prepare() {
         case "$MARCH" in
             GENERIC_V[1-4]) scripts/config -e GENERIC_CPU -d MZEN4 -d X86_NATIVE_CPU \
                 --set-val X86_64_VERSION "${MARCH//GENERIC_V}";;
+            ZEN3) scripts/config -d GENERIC_CPU -e MZEN3 -d X86_NATIVE_CPU;;
             ZEN4) scripts/config -d GENERIC_CPU -e MZEN4 -d X86_NATIVE_CPU;;
-            NATIVE) scripts/config -d GENERIC_CPU -d MZEN4 -e X86_NATIVE_CPU;;
+            NATIVE) scripts/config -d GENERIC_CPU -d MZEN3 -d MZEN4 -e X86_NATIVE_CPU;;
         esac
     else
         scripts/config -d GENERIC_CPU -d MZEN4 -e X86_NATIVE_CPU
