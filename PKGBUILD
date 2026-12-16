@@ -3,7 +3,7 @@ pkgname=kyverno-cli
 _pkgname=kyverno
 # renovate: datasource=github-releases depName=kyverno/kyverno
 pkgver=1.20.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Cloud Native Policy Management'
 arch=('x86_64' 'aarch64')
 url='https://github.com/kyverno/kyverno'
@@ -42,6 +42,7 @@ build() {
 
   cd "${_pkgname}-${pkgver}"
   go build -v \
+    -buildvcs=false \
     -ldflags="${_x[*]/#/-X=main.} -linkmode external" \
     -o bin/ \
     "./cmd/cli/kubectl-${_pkgname}"
