@@ -1,6 +1,6 @@
 pkgbase = bouncer
 	pkgdesc = An application to help you choose the correct firewall zone for wireless connections.
-	pkgver = 51.0.0
+	pkgver = 51.1.0
 	pkgrel = 1
 	url = https://github.com/justinrdonnelly/bouncer
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = bouncer
 	depends = libportal
 	depends = libportal-gtk4
 	depends = networkmanager
-	source = bouncer-51.0.0.tar.gz::https://github.com/justinrdonnelly/bouncer/archive/refs/tags/51.0.0.tar.gz
-	sha256sums = 5e6f3994d3a81a1e9525d61a14f97ba5aa3160ed463c3b7b094e30b7f9676dd9
+	source = bouncer-51.1.0.tar.gz::https://github.com/justinrdonnelly/bouncer/archive/refs/tags/51.1.0.tar.gz
+	sha256sums = 8d32482291aec49c4ae1e7f0d714e1f52b73031fdca520d6ef0c91771f4ee541
 
 pkgname = bouncer

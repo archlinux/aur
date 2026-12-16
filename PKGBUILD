@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=bouncer
-pkgver=51.0.0
+pkgver=51.1.0
 pkgrel=1
 pkgdesc="An application to help you choose the correct firewall zone for wireless connections."
 arch=('any')
@@ -21,7 +21,7 @@ checkdepends=(
 )
 makedepends=('meson')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('5e6f3994d3a81a1e9525d61a14f97ba5aa3160ed463c3b7b094e30b7f9676dd9')
+sha256sums=('8d32482291aec49c4ae1e7f0d714e1f52b73031fdca520d6ef0c91771f4ee541')
 
 build() {
   arch-meson "$pkgname-$pkgver" build
