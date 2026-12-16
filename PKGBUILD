@@ -2,7 +2,7 @@
 
 _pkgname=xfwl4
 pkgname=${_pkgname}-devel
-pkgver=4.21.1
+pkgver=4.21.2
 pkgrel=1
 pkgdesc="Wayland compositor for xfce4 (development snapshot)"
 arch=('x86_64' 'i686' 'armv7h' 'aarch64')
@@ -17,7 +17,7 @@ depends=('gtk3' 'xfconf>=4.21.2' 'libxfce4ui>=4.21.4' 'libdisplay-info' 'libdrm'
 depends+=('xfwm4' 'xfce4-settings>=4.21.3' 'xfdesktop>=4.21.0' 'libxfce4windowing>=4.20.7')
 makedepends=('cargo' 'rust' 'meson' 'gettext')
 source=("https://archive.xfce.org/src/xfce/$_pkgname/${pkgver%.*}/${_pkgname}-${pkgver}.tar.xz")
-sha256sums=('fee9a4777009bdbee160fd9e247d99060a26ef933e942303f7689d19cf6441ff')
+sha256sums=('069a2ad3626fdc3a4c3d37504d5b041ba6a9a1c29033e9f1c0b11cd569cdc78e')
 
 build() {
   local meson_options=(
@@ -30,4 +30,7 @@ build() {
 
 package() {
   meson install -C build --destdir "$pkgdir"
+  # Make it easier to differentiate the xfwl4 session from the 
+  # xfce4 4.20 on labwc session (This shouldn't be necessary after 4.22)
+  sed -i 's:(Wayland):(xfwl4):' "$pkgdir"/usr/share/wayland-sessions/xfwl4.desktop
 }
