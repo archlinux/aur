@@ -1,9 +1,10 @@
 # Maintainer: SelfRef <arch@selfref.dev>
 
 _pkgbase=howdy
+_models_commit=fd81b6308a6a73d4ce08859eb2f4b628a21e27a2
 pkgname="$_pkgbase-bin"
 pkgver=3.0.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Windows Hello style facial authentication for Linux"
 arch=('x86_64')
 url="https://github.com/boltgolt/howdy"
@@ -15,9 +16,9 @@ backup=('etc/howdy/config.ini')
 install=howdy.install
 source=(
 	"$_pkgbase-$pkgver.deb::https://github.com/boltgolt/howdy/releases/download/v$pkgver/howdy_${pkgver}_amd64.deb"
-	"https://github.com/davisking/dlib-models/raw/master/dlib_face_recognition_resnet_model_v1.dat.bz2"
-	"https://github.com/davisking/dlib-models/raw/master/mmod_human_face_detector.dat.bz2"
-	"https://github.com/davisking/dlib-models/raw/master/shape_predictor_5_face_landmarks.dat.bz2"
+	"https://github.com/davisking/dlib-models/raw/$_models_commit/dlib_face_recognition_resnet_model_v1.dat.bz2"
+	"https://github.com/davisking/dlib-models/raw/$_models_commit/mmod_human_face_detector.dat.bz2"
+	"https://github.com/davisking/dlib-models/raw/$_models_commit/shape_predictor_5_face_landmarks.dat.bz2"
 	"polkit-agent-helper-howdy.conf"
 )
 noextract=("$_pkgbase-$pkgver.deb")
