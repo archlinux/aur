@@ -15,7 +15,7 @@
 pkgname=krdc-ai
 _commit=a049d064d2556ccab52cd16a1d7da15cf45dacd7
 pkgver=27.03.70
-pkgrel=3
+pkgrel=4
 pkgdesc="KDE Remote Desktop Client with an integrated AI assistant panel and a client-side dark mode filter"
 arch=('x86_64')
 url="https://invent.kde.org/network/krdc"

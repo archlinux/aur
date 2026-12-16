@@ -3054,7 +3054,7 @@ index 00000000..2a327790
 +}
 diff --git a/ai/aipanel.cpp b/ai/aipanel.cpp
 new file mode 100644
-index 00000000..0f5e5597
+index 00000000..d1780487
 --- /dev/null
 +++ b/ai/aipanel.cpp
 @@ -0,0 +1,191 @@
@@ -3234,10 +3234,10 @@ index 00000000..0f5e5597
 +    const bool focusInMainWindow = mainWindow && mainWindow->inherits("QMainWindow");
 +
 +    if (focusInPanel && !m_grabSuspended) {
-+        // Give the keys to the chat input: drop the remote view's exclusive
-+        // keyboard grab for now. setKeyboardGrabSuspended keeps the user's
-+        // "grab all keys" setting untouched and restores the grab as soon as
-+        // the view is focused again.
++        // Give the keys to the chat input: the remote view captures the
++        // keyboard only while it has focus, so suspending the grab here makes
++        // keyboardCaptured() false and keystrokes reach the chat instead.
++        // The grab resumes on its own when the view is focused again.
 +        if (m_activeView) {
 +            m_activeView->setKeyboardGrabSuspended(true);
 +        }
@@ -4395,7 +4395,7 @@ index c5e8309a..9c45fb69 100644
    <group name="NX">
      <entry name="NxWidth" type="Int">
 diff --git a/core/remoteview.cpp b/core/remoteview.cpp
-index 92866c21..29b57bb3 100644
+index 92866c21..f4ef7c9a 100644
 --- a/core/remoteview.cpp
 +++ b/core/remoteview.cpp
 @@ -536,7 +536,7 @@ void RemoteView::setViewOnly(bool viewOnly)
@@ -4407,7 +4407,7 @@ index 92866c21..29b57bb3 100644
  }
  
  void RemoteView::updateKeyboardGrab()
-@@ -640,6 +640,72 @@ bool RemoteView::acceptPasswordDialog(const KPasswordDialog &dialog)
+@@ -640,6 +640,71 @@ bool RemoteView::acceptPasswordDialog(const KPasswordDialog &dialog)
      return dialog.keepPassword();
  }
  
@@ -4460,9 +4460,8 @@ index 92866c21..29b57bb3 100644
 +    }
 +    m_keyboardGrabSuspended = suspended;
 +    // Let the keys reach whatever widget outside the remote view now has the
-+    // focus, without touching the user's shortcut settings: while suspended
-+    // keyboardCaptured() is false, and resuming lets updateKeyboardGrab()
-+    // restore the grab wherever the settings still call for one.
++    // focus: while suspended keyboardCaptured() is false, and resuming lets
++    // updateKeyboardGrab() retake the grab if the view still qualifies.
 +    updateKeyboardGrab();
 +}
 +
@@ -4480,7 +4479,7 @@ index 92866c21..29b57bb3 100644
  QString RemoteView::readWalletPassword(bool fromUserNameOnly)
  {
      return readWalletPasswordForKey(fromUserNameOnly ? m_url.userName() : m_url.toDisplayString(QUrl::StripTrailingSlash));
-@@ -799,6 +865,14 @@ bool RemoteView::event(QEvent *event)
+@@ -799,6 +864,14 @@ bool RemoteView::event(QEvent *event)
      case QEvent::MouseButtonPress:
      case QEvent::MouseButtonRelease:
      case QEvent::MouseMove:
