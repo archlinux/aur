@@ -1,6 +1,6 @@
 pkgbase = firedragon
 	pkgdesc = FireDragon is a cross-platform, feature-rich and privacy-focused web browser
-	pkgver = 13.15.1
+	pkgver = 13.15.2
 	pkgrel = 1
 	epoch = 2
 	url = https://gitlab.com/garuda-linux/firedragon/firedragon13
@@ -69,13 +69,13 @@ pkgbase = firedragon
 	provides = firedragon
 	conflicts = firedragon
 	replaces = firedragon-next
-	noextract = firefox-162-patches-02.tar.xz
+	noextract = firefox-162-patches-03.tar.xz
 	options = !emptydirs
 	options = !lto
 	options = !makeflags
-	source = firedragon-v13.15.1.source.tar.xz::https://gitlab.com/garuda-linux/firedragon/firedragon13/-/releases/v13.15.1/downloads/firedragon.source.tar.xz
-	source = https://dev.gentoo.org/~juippis/mozilla/patchsets/firefox-162-patches-02.tar.xz
-	sha256sums = 0463bfd1a82efcd587d1a0f9efab221e4926b69c8579ebed002d4288c17653d7
-	sha256sums = bb1f349a2846d2daa1c49e995e120c9a1e78f399e3d3008afccde73ae00e17b1
+	source = firedragon-v13.15.2.source.tar.xz::https://gitlab.com/garuda-linux/firedragon/firedragon13/-/releases/v13.15.2/downloads/firedragon.source.tar.xz
+	source = https://dev.gentoo.org/~juippis/mozilla/patchsets/firefox-162-patches-03.tar.xz
+	sha256sums = e99c4fc82b2948a0009957e1da2416d33072f2e91f5ce9a9e06e77fe8150256b
+	sha256sums = cac92e08cd5191350a3e5b005471cec87107eb7cff5ea0ed88ecaf7976aa547d
 
 pkgname = firedragon
