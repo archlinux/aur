@@ -1,7 +1,7 @@
 # Maintainer: aur.chaotic.cx
 # Contributor: Marcel <aur-feedback [ät] marehr.dialup.fu-berlin.de>
 
-: ${_pkgver:=924984::10.13.1-2026-07-28}
+: ${_pkgver:=934942::10.17.0-2026-12-02}
 
 _pkgname="intel-sde"
 pkgname="$_pkgname"
@@ -29,7 +29,7 @@ options=('!debug' '!strip')
 _pkgsrc="sde-external-${_pkgver##*::}-lin"
 _pkgext="tar.xz"
 source=("https://downloadmirror.intel.com/${_pkgver%%::*}/$_pkgsrc.$_pkgext")
-sha256sums=('94e97d623fec54385686e1e7ba65ebc9941748c05ee451423948334892bf2b50')
+sha512sums=('9c6d0d012648cb50eadb63d9fcb5813ae0d5dd253ac86201618e88742dfe5a30d6d184c8255243cb8a2047d6c36c772f40aa6fca5676c2858c30ef6b667cda43')
 
 package() {
   mkdir -pm755 "$pkgdir/opt/$_pkgname"

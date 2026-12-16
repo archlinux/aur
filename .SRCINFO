@@ -1,6 +1,6 @@
 pkgbase = intel-sde
 	pkgdesc = Intel Software Development Emulator
-	pkgver = 10.13.1
+	pkgver = 10.17.0
 	pkgrel = 1
 	url = https://software.intel.com/en-us/articles/intel-software-development-emulator/
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = intel-sde
 	conflicts = intel-xed
 	options = !debug
 	options = !strip
-	source = https://downloadmirror.intel.com/924984/sde-external-10.13.1-2026-07-28-lin.tar.xz
-	sha256sums = 94e97d623fec54385686e1e7ba65ebc9941748c05ee451423948334892bf2b50
+	source = https://downloadmirror.intel.com/934942/sde-external-10.17.0-2026-12-02-lin.tar.xz
+	sha512sums = 9c6d0d012648cb50eadb63d9fcb5813ae0d5dd253ac86201618e88742dfe5a30d6d184c8255243cb8a2047d6c36c772f40aa6fca5676c2858c30ef6b667cda43
 
 pkgname = intel-sde
