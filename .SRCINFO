@@ -1,6 +1,6 @@
 pkgbase = dux-qt-runtime-bin
 	pkgdesc = Quickshell QML runtime as a shared library with a C entry point (prebuilt)
-	pkgver = 0.4.82
+	pkgver = 0.4.83
 	pkgrel = 1
 	url = https://github.com/duxlabs-dev/dux-qt-runtime
 	arch = x86_64
@@ -22,23 +22,23 @@ pkgbase = dux-qt-runtime-bin
 	depends = qt6-wayland
 	depends = wayland
 	optdepends = qt6-svg: svg images and icons
-	provides = dux-qt-runtime=0.4.82
+	provides = dux-qt-runtime=0.4.83
 	provides = libdux-qt-runtime.so
 	provides = libdux-qt-base.so
-	provides = dux-qt-base=0.4.82
+	provides = dux-qt-base=0.4.83
 	conflicts = dux-qt-runtime
 	conflicts = dux-qt-runtime-git
 	conflicts = dux-qt-base
 	conflicts = dux-qt-base-git
 	conflicts = dux-qt-base-bin
 	replaces = dux-qt-base-bin
-	source = LICENSE-0.4.82::https://raw.githubusercontent.com/duxlabs-dev/dux-qt-runtime/v0.4.82/LICENSE
-	source = LICENSE-GPL-0.4.82::https://raw.githubusercontent.com/duxlabs-dev/dux-qt-runtime/v0.4.82/LICENSE-GPL
+	source = LICENSE-0.4.83::https://raw.githubusercontent.com/duxlabs-dev/dux-qt-runtime/v0.4.83/LICENSE
+	source = LICENSE-GPL-0.4.83::https://raw.githubusercontent.com/duxlabs-dev/dux-qt-runtime/v0.4.83/LICENSE-GPL
 	sha256sums = e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118
 	sha256sums = 1b3782ccad7b8614100cda30d3faf42fc39f2e97932908c543005053b654ca68
-	source_x86_64 = dux-qt-runtime-0.4.82-qt6.12.1-x86_64.tar.zst::https://github.com/duxlabs-dev/dux-qt-runtime/releases/download/v0.4.82/dux-qt-runtime-0.4.82-qt6.12.1-x86_64.tar.zst
-	sha256sums_x86_64 = daa82adccb725fbaec253a6cc55b09187496d6ecec39c6401600529b7dfaf30a
-	source_aarch64 = dux-qt-runtime-0.4.82-qt6.12.1-aarch64.tar.zst::https://github.com/duxlabs-dev/dux-qt-runtime/releases/download/v0.4.82/dux-qt-runtime-0.4.82-qt6.12.1-aarch64.tar.zst
-	sha256sums_aarch64 = 0cc33e3e50ef73ed93b0e409cdfd2d8267fb795add5b84c6a61f8fd6eb8484bc
+	source_x86_64 = dux-qt-runtime-0.4.83-qt6.12.1-x86_64.tar.zst::https://github.com/duxlabs-dev/dux-qt-runtime/releases/download/v0.4.83/dux-qt-runtime-0.4.83-qt6.12.1-x86_64.tar.zst
+	sha256sums_x86_64 = 4fd3e4bda8593718adbb23a3f4fe78c66a2998f672b3aa454cb8ce9ee619be8f
+	source_aarch64 = dux-qt-runtime-0.4.83-qt6.12.1-aarch64.tar.zst::https://github.com/duxlabs-dev/dux-qt-runtime/releases/download/v0.4.83/dux-qt-runtime-0.4.83-qt6.12.1-aarch64.tar.zst
+	sha256sums_aarch64 = 49523c3be9c7552b0cd86ceaec1c3f28fa5afb219a49eb28d17f139fb15cc89c
 
 pkgname = dux-qt-runtime-bin
