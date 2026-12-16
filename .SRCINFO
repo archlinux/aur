@@ -1,0 +1,22 @@
+pkgbase = python-drissonget-git
+	pkgdesc = A lightweight music downloader written in pure python
+	pkgver = 0.3.5.r49.g8130135
+	pkgrel = 1
+	url = https://gitcode.com/g1879/DrissionGet
+	arch = any
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-requests
+	depends = python-drissonrecord
+	provides = python-drissonget
+	conflicts = python-drissonget
+	options = !debug
+	source = drissonget::git+https://gitcode.com/g1879/DrissionGet.git
+	sha256sums = SKIP
+
+pkgname = python-drissonget-git
