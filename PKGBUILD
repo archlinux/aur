@@ -3,7 +3,7 @@
 _pkgname=Trezor-Suite
 _upkgname=trezor-suite
 pkgname=trezor-suite-appimage
-pkgver=26.11.2
+pkgver=26.12.1
 pkgrel=1
 pkgdesc="desktop app for Trezor hardware wallets"
 arch=('x86_64' 'arm64')
@@ -15,7 +15,7 @@ options=(!strip)
 validpgpkeys=('EB483B26B078A4AA1B6F425EE21B6950A2ECB65C')
 
 source=("https://github.com/trezor/trezor-suite/releases/download/v$pkgver/$_pkgname-$pkgver-linux-$arch.AppImage"{,.asc})
-sha256sums=('ec440525be7f52607168226fbb15d412353023573b79724cdad688692f848e3d'
+sha256sums=('4d5cfe67c3e5870af1777d0af932193db9e2a3ec145b1ab889348a20805c89ee'
             'SKIP')
 
 prepare() {
