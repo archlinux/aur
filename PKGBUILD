@@ -1,14 +1,14 @@
 # Maintainer: RK <rk@rkevin.dev>
 
 pkgname=reticulum-meshchatx-bin
-pkgver=4.11.0
+pkgver=4.13.0
 pkgrel=1
 pkgdesc='All-in-one Reticulum client, fork of Reticulum MeshChat'
 arch=('x86_64')
 url="https://github.com/Quad4-Software/MeshChatX"
 license=('0BSD')
-source=("${url}/releases/download/v${pkgver}/ReticulumMeshChatX-v${pkgver}-linux-amd64.deb")
-sha256sums=('95984e81ab4454e10fa27230ade3268a14e12b77810b10da734ee82840aa01be')
+source=("${url}/releases/download/v${pkgver}/meshchatx-desktop-x64.deb")
+sha256sums=('51330a16bef10e09cb5a47b10015b3f10831ac386189e216529b2414c678411f')
 
 package() {
     tar xf data.tar.xz
