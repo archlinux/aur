@@ -1,16 +1,17 @@
 # Maintainer: novesce <120620395+novesce@users.noreply.github.com>
 pkgname=girlie-music-bin
-pkgver=0.1+git25.961daed
+pkgver=0.1+git26.76f9567
 pkgrel=1
 pkgdesc='Independent Apple Music client with live radio, music videos and local playback'
 arch=('x86_64')
 url='https://github.com/novesce/girlie-music'
 license=('GPL-3.0-only' 'MIT' 'OFL-1.1')
-depends=('ca-certificates' 'dbus' 'ffmpeg' 'firefox' 'fontconfig' 'glib2' 'glibc'
+depends=('alsa-lib' 'ca-certificates' 'dbus' 'ffmpeg' 'gnupg' 'tar' 'xz' 'fontconfig' 'glib2' 'glibc'
          'gtk3' 'icu' 'krb5' 'libgcc' 'libglvnd' 'libice' 'libsm' 'libstdc++'
          'libx11' 'libxcursor' 'libxext' 'libxfixes' 'libxi' 'libxrandr'
          'libxrender' 'mpv' 'openssl' 'util-linux' 'zlib')
-optdepends=('xorg-xwayland: run on a Wayland desktop'
+optdepends=('firefox: use a system browser instead of installing the private runtime'
+            'xorg-xwayland: run on a Wayland desktop'
             'pipewire: stereo spatial effects'
             'pipewire-pulse: route audio through spatial effects'
             'libpulse: control spatial effects with pactl'
@@ -20,8 +21,8 @@ provides=("girlie-music=$pkgver")
 conflicts=('girlie-music')
 options=('!strip' '!debug' 'docs')
 _deb="girlie-music_${pkgver}_amd64.deb"
-source=("https://github.com/novesce/avernella-packaging/releases/download/girlie-music-961daedc3958b66a77db217d5499818c328ed8fd/$_deb")
-sha256sums=('86b63281101abf4e2ead5513de5e50a36aa41f267ea9f3fc02025b2ad2faf528')
+source=("https://github.com/novesce/avernella-packaging/releases/download/girlie-music-76f95670f05ea070546b3c6a4363bb7491c964d2/$_deb")
+sha256sums=('351d3835b583165c1371cf338b08cb6a026dc33c129a8d0637c10b4c3a3e2bb5')
 noextract=("$_deb")
 
 package() {
