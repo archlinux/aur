@@ -2,7 +2,7 @@
 
 pkgname=lem-nightly
 pkgver=nightly.latest.r0.g96b8faa57
-pkgrel=6
+pkgrel=7
 pkgdesc="Common Lisp editor/IDE with ncurses frontend (nightly build)"
 arch=('x86_64')
 url="https://github.com/lem-project/lem"
@@ -15,7 +15,7 @@ options=('!strip')
 source=("${pkgname}::git+https://github.com/lem-project/lem.git#tag=nightly-latest"
 	"terminal-runtime-path.patch")
 sha256sums=('SKIP'
-	'fe8c16975378d2b8bc91ff48795cbe172f24f7ac5b1b83f944b6ed3feb0cece0')
+	'2683ee180da9f5f4a569b25a8a5161bc526f14d2f5d98dbf854efc93a379f972')
 
 pkgver() {
 	cd "${pkgname}"

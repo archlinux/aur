@@ -17,4 +17,4 @@
 +
 +(let ((hook (find-symbol "*AFTER-INIT-HOOK*" :lem-core)))
 +  (when hook
-+    (push #'load-terminal-library (symbol-value hook))))
++    (push (cons #'load-terminal-library 0) (symbol-value hook))))
