@@ -1,6 +1,6 @@
 # Maintainer: CastSound Team <ci@castsound.app>
 pkgname=castsound-bin
-pkgver=1.0.41
+pkgver=1.0.42
 pkgrel=1
 pkgdesc="Turn your smartphone into complete PC peripherals (speaker, mic, webcam) with ultra-low latency"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source=('.managed_by_aur')
 sha256sums=('e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')
 source_x86_64=("CastSound-${pkgver}-linux-x86_64.tar.gz::https://github.com/CastSound/CastSound-Desktop/releases/download/v${pkgver}/CastSound-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("CastSound-${pkgver}-linux-aarch64.tar.gz::https://github.com/CastSound/CastSound-Desktop/releases/download/v${pkgver}/CastSound-${pkgver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('1f812242f390273aa6d651d68c782db9256c2d7081817da589d986679e677287')
-sha256sums_aarch64=('def787e082f473721caf9a5ee2bac82b0f90b32dd2e86dea913eb69502f89e95')
+sha256sums_x86_64=('3e5e4d6e0050fea3e4f882bce19690bde68266bbdb6fb5e362304b7597a27a06')
+sha256sums_aarch64=('f440803c37c9a0ef12240204d6be51d7d83070a093ec1d06e8eb13e4a89d0b65')
 
 package() {
   cd "${srcdir}"
