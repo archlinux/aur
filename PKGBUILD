@@ -2,7 +2,7 @@
 # Contributor: Leonidas Spyropoulos <artafinde@archlinux.org>
 
 pkgname=mingw-w64-trompeloeil
-pkgver=49
+pkgver=50
 pkgrel=1
 pkgdesc="Thread-safe header-only mocking framework for C++11/14"
 arch=('x86_64')
@@ -11,8 +11,8 @@ license=('Boost')
 makedepends=(cmake ninja)
 checkdepends=(catch2)
 source=("trompeloeil-$pkgver.tar.gz::https://github.com/rollbear/trompeloeil/archive/v${pkgver}.tar.gz")
-sha256sums=('2523571fb7920b2813cbc23b46e60294aba8ead7eba434bfec69c24408615593')
-b2sums=('b6e5807f43becc27ea6cee6614485cf537c81eb12dee92e47800470673f7b912a20d30318e6c1bb3abc5a7f3013db89b60bea36962f8694305d5e807b46d8ad0')
+sha256sums=('bdc43d4581835f2aa60e6bb00cff4931f474358ab4d56c490a0290b523d41898')
+b2sums=('7a024a0100529defd4f34886fce864ef9c7749b587b03b7a58e0e8f377c52c63913196d20332ecda2ef5bd4dc82d407663e95df1d910bdc9631576bf67f9a079')
 # Build fails with `buildflags` because ld.exe doesn't recognize `-z`
 options=(!buildflags !strip)
 
