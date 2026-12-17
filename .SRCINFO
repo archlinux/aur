@@ -1,25 +1,28 @@
 pkgbase = pipelab-bin
-	pkgdesc = A visual tool to create task automation workflows.(Prebuilt version.Use system-wide electron)
-	pkgver = 1.42.3
+	pkgdesc = A visual tool to create task automation workflows.
+	pkgver = 1.43.0
 	pkgrel = 1
 	url = https://pipelab.app/
 	arch = x86_64
 	license = LicenseRef-FSL-1.1-MIT
 	makedepends = gendesk
+	makedepends = imagemagick
 	depends = electron32
 	depends = python
 	depends = python-typing_extensions
 	depends = python-packaging
 	depends = nodejs
-	provides = pipelab=1.42.3
+	provides = pipelab=1.43.0
 	conflicts = pipelab
 	options = !emptydirs
 	options = !strip
-	source = pipelab-1.42.3-x86_64.zip::https://github.com/CynToolkit/pipelab/releases/download/v1.42.3/Pipelab-linux-x64-1.42.3.zip
-	source = LICENSE-1.42.3.md::https://raw.githubusercontent.com/CynToolkit/pipelab/v1.42.3/LICENSE.md
+	source = pipelab-1.43.0-x86_64.zip::https://github.com/CynToolkit/pipelab/releases/download/v1.43.0/Pipelab-linux-x64-1.43.0.zip
+	source = LICENSE-1.43.0.md::https://raw.githubusercontent.com/CynToolkit/pipelab/v1.43.0/LICENSE.md
+	source = pipelab.js
 	source = pipelab.sh
-	sha256sums = e10440f248ab392043eb0a23c793660353292dfaf8d5714c911fb68a2c7b02e5
+	sha256sums = 0acf683492ee2a5f7119ffcfba5d719cd5536db3f14d6720e3da2e852672ec3a
 	sha256sums = 92ddb84a1531980e4142c76f4936b1ff8ea132777df206d4bf6da123c094f8f4
-	sha256sums = a774c2f54fbbeeaac3cefc0f7250796d30c86d27f0fd40b7eaf9c0fdb021623d
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = pipelab-bin
