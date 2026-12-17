@@ -1,6 +1,6 @@
 pkgbase = camilo-bin
 	pkgdesc = Terminal camera app for Kitty (prebuilt portable binary)
-	pkgver = 1.0.1
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/MiguelRegueiro/camilo
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = camilo-bin
 	depends = glibc
 	depends = hicolor-icon-theme
 	optdepends = kitty: recommended terminal with graphics protocol support
-	provides = camilo=1.0.1
+	provides = camilo=1.1.0
 	conflicts = camilo
-	source = camilo-1.0.1-x86_64-unknown-linux-gnu.tar.gz::https://github.com/MiguelRegueiro/camilo/releases/download/v1.0.1/camilo-1.0.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = fe7033c9e126d2ecc5e6a5e9df2e962980cb9102c9fbc102c5434c607f9c65d9
+	source = camilo-1.1.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/MiguelRegueiro/camilo/releases/download/v1.1.0/camilo-1.1.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = e9dbaa852df05fe0a75f6cce486cac737a13ed432369cd2733179727d5d24e45
 
 pkgname = camilo-bin
