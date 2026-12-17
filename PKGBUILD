@@ -6,7 +6,7 @@
 # Contributor: Eric Bélanger <eric@archlinux.org>
 
 pkgname=tenacity-git
-pkgver=r16055.gb1dfd6b46
+pkgver=r16096.g5433dc039
 pkgrel=1
 epoch=1
 pkgdesc="An easy-to-use multi-track audio editor and recorder, forked from Audacity"
@@ -60,7 +60,7 @@ makedepends=(
     gst-plugins-bad-libs
     gstreamer
     libnotify
-    libsoup
+    libsoup3
     nasm
     python
     rapidjson
@@ -70,8 +70,10 @@ optdepends=('ffmpeg: additional import/export capabilities')
 provides=(tenacity)
 conflicts=(tenacity)
 source=("git+https://codeberg.org/tenacityteam/tenacity.git"
+        "git+https://github.com/marton78/pffft"
         "tenacity-libnyquist::git+https://codeberg.org/tenacityteam/libnyquist.git")
 sha256sums=('SKIP'
+            'SKIP'
             'SKIP')
 
 pkgver() {
@@ -84,6 +86,7 @@ prepare() {
   git submodule init
   git config submodule.vcpkg.update none
   git config submodule.linux/flatpak/shared-modules.update none
+  git config submodule.lib-src/pffft2.url "${srcdir}/pffft"
   git config submodule.lib-src/libnyquist.url "${srcdir}/tenacity-libnyquist"
   git -c protocol.file.allow=always submodule update
 
@@ -98,9 +101,14 @@ prepare() {
 
 build() {
   export CC=/usr/bin/gcc CXX=/usr/bin/g++
+  #export CC=clang CXX=clang++
+
+  # Disable all warnings
+  export CFLAGS+=" -w"
+  export CXXFLAGS+=" -w"
 
   local _flags=(
-    -DCMAKE_SKIP_RPATH=ON
+    #-DCMAKE_SKIP_RPATH=ON
     -DwxWidgets_CONFIG_EXECUTABLE=/usr/bin/wx-config
   )
 

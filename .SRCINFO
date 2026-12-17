@@ -1,6 +1,6 @@
 pkgbase = tenacity-git
 	pkgdesc = An easy-to-use multi-track audio editor and recorder, forked from Audacity
-	pkgver = r16055.gb1dfd6b46
+	pkgver = r16096.g5433dc039
 	pkgrel = 1
 	epoch = 1
 	url = https://tenacityaudio.org
@@ -14,7 +14,7 @@ pkgbase = tenacity-git
 	makedepends = gst-plugins-bad-libs
 	makedepends = gstreamer
 	makedepends = libnotify
-	makedepends = libsoup
+	makedepends = libsoup3
 	makedepends = nasm
 	makedepends = python
 	makedepends = rapidjson
@@ -59,7 +59,9 @@ pkgbase = tenacity-git
 	provides = tenacity
 	conflicts = tenacity
 	source = git+https://codeberg.org/tenacityteam/tenacity.git
+	source = git+https://github.com/marton78/pffft
 	source = tenacity-libnyquist::git+https://codeberg.org/tenacityteam/libnyquist.git
+	sha256sums = SKIP
 	sha256sums = SKIP
 	sha256sums = SKIP
 
