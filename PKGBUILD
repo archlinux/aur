@@ -49,8 +49,8 @@ prepare() {
   ln -sfn /usr/share/powershell/Modules modules
   # The tests of the update check ask aka.ms for the current releases of PowerShell and expect the
   # ones of their time: 7.4 as LTS, 7.6 as stable. Every release breaks them, since 7.7 they get
-  # 7.6.11 and 7.7.1; upstream updates the versions by hand (PowerShell/vscode-powershell@83c2e1ff).
-  # They test the release feed rather than the extension.
+  # 7.6.11 and 7.7.1. Upstream updates the versions by hand (PowerShell/vscode-powershell@83c2e1ff,
+  # for 7.7 PowerShell/vscode-powershell#5738). They test the release feed rather than the extension.
   sed -i -E 's/^( *)it\("Would update to (LTS|stable)"/\1it.skip("Would update to \2"/' \
     test/features/UpdatePowerShell.test.ts
   # The tests run in the installed Code - OSS instead of a downloaded VS Code Insiders. They start
