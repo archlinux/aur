@@ -6,7 +6,7 @@
 
 pkgbase=hyprseat-git
 pkgname=(hyprseat-git hyprseat-compositor-git)
-pkgver=0.3.0alpha.r0.g0000000
+pkgver=0.3.1alpha.r0.g0000000
 pkgrel=1
 _hyprland=0.57.2
 _aquamarine=0.16.0
@@ -86,6 +86,7 @@ package_hyprseat-git() {
 	install=hyprseat.install
 	cd "$srcdir/$_src"
 	scripts/package-files.sh "$pkgdir" target/release
+	mv "$pkgdir/usr/share/licenses/hyprseat" "$pkgdir/usr/share/licenses/$pkgname"
 }
 
 package_hyprseat-compositor-git() {
