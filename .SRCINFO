@@ -1,6 +1,6 @@
 pkgbase = kendex
 	pkgdesc = Package manager for AI coding agents, skills, and hooks (desktop app and CLI)
-	pkgver = 1.29.0
+	pkgver = 1.30.0
 	pkgrel = 1
 	epoch = 1
 	url = https://kendex.ai
@@ -20,7 +20,7 @@ pkgbase = kendex
 	conflicts = kendex-bin
 	conflicts = kendex-cli-git
 	options = !lto
-	source = kendex-1.29.0.tar.gz::https://github.com/vanillagreencom/kendex/archive/refs/tags/v1.29.0.tar.gz
-	sha256sums = b1d01cd3b8246394ade0aef2d04194be49c5a20226d5faa6d1fe505b8d28d326
+	source = kendex-1.30.0.tar.gz::https://github.com/vanillagreencom/kendex/archive/refs/tags/v1.30.0.tar.gz
+	sha256sums = 77a6d3e12f4bb7c585dfed240057240752067402fb0efe4a5813d3107c5e676d
 
 pkgname = kendex
