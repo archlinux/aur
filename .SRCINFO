@@ -1,7 +1,7 @@
 pkgbase = otf-apple-sf-pro
 	pkgdesc = Apples San Francisco typeface family. System font.
 	pkgver = 22.3d1e4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://developer.apple.com/fonts/
 	arch = any
 	license = custom:apple-restricted-font
@@ -11,7 +11,7 @@ pkgbase = otf-apple-sf-pro
 	source = otf-apple-sf-pro-22.3d1e4.dmg::https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg
 	source = license.awk
 	source = version.awk
-	sha256sums = 0ad8ad1728212cf481206c98b1e5f8afe6e8d973e14d1c37d125d6e5499ad6ed
+	sha256sums = 5b916588257c288c3b3c84a913de8d5268a96e9a6a098a1f8d916042874605c6
 	sha256sums = cd45a6edaa3829837b090a5a18d3c906816931e7a779b33b6ada23b49b5a5889
 	sha256sums = 55a4e9e108e50b07481044fad445636e502f2d95d7e8964e1d4cda3e9618b198
 
