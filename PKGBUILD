@@ -4,14 +4,17 @@ _pkgname=neocities-deploy
 pkgname=$_pkgname-git
 pkgdesc='Command-line tool for deploying your Neocities site'
 url="https://github.com/kugland/$_pkgname"
-pkgver=v0.1.31.5e011374
+pkgver=0.2.0.r0.g8f3ae393
 pkgrel=1
-arch=('any')
+arch=('x86_64' 'i686' 'aarch64' 'armv7h')
 source=("$_pkgname::git+${url}#branch=master")
 sha256sums=('SKIP')
-makedepends=(cargo)
+depends=(glibc libgcc)
+makedepends=(cargo git)
 license=('GPL-3.0-or-later')
-options=(!lto)
+provides=("$_pkgname")
+conflicts=("$_pkgname")
+options=(!lto !debug)
 
 prepare() {
     cd "$srcdir/$_pkgname"
@@ -35,10 +38,10 @@ check() {
 package() {
     cd "$srcdir/$_pkgname"
     install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/$_pkgname"
-    install -Dm0644 -t "$pkgdir/usr/doc/$_pkgname/" README.md
+    install -Dm0644 -t "$pkgdir/usr/share/doc/$_pkgname/" README.md
 }
 
 pkgver() {
     cd "$srcdir/$_pkgname"
-    echo $(git tag | sort -V | tail -n1).$(git rev-parse HEAD | sed -E 's/^(.{8}).*$/\1/g')
+    git describe --long --tags --abbrev=8 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
