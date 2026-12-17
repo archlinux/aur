@@ -1,6 +1,6 @@
 pkgbase = risuko-cli-bin
 	pkgdesc = Command-line client and download engine for Risuko
-	pkgver = 2.0.5
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://risuko.app/
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = risuko-cli-bin
 	conflicts = risuko-cli
 	options = !strip
 	options = !debug
-	source_x86_64 = risuko-cli_2.0.5_amd64.deb::https://dl.risuko.app/apt/pool/main/r/risuko-cli/risuko-cli_2.0.5_amd64.deb
-	sha256sums_x86_64 = 989f1fc110a1645584c2a2576eac054f50ffcd04ee57d9da872364764e1ca1f2
-	source_aarch64 = risuko-cli_2.0.5_arm64.deb::https://dl.risuko.app/apt/pool/main/r/risuko-cli/risuko-cli_2.0.5_arm64.deb
-	sha256sums_aarch64 = 8926836cb582d929ff2eebd6fc360d1c1a941b990eaf172c483dbc70791366d9
+	source_x86_64 = risuko-cli_2.1.0_amd64.deb::https://dl.risuko.app/apt/pool/main/r/risuko-cli/risuko-cli_2.1.0_amd64.deb
+	sha256sums_x86_64 = dbe5a967bfdaf07afa834554b6da8d644dad54585a011908a271aeace5e4a72a
+	source_aarch64 = risuko-cli_2.1.0_arm64.deb::https://dl.risuko.app/apt/pool/main/r/risuko-cli/risuko-cli_2.1.0_arm64.deb
+	sha256sums_aarch64 = d10dcbddd948d41644e917c6bc20678e97b884956692f7db3ca60d507d263381
 
 pkgname = risuko-cli-bin
