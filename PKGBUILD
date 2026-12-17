@@ -2,8 +2,8 @@
 
 pkgname=python-opentelemetry-exporter-prometheus
 _distname=opentelemetry-exporter-prometheus
-_release=1.46.1
-pkgver=0.67b1
+_release=1.46.2
+pkgver=0.67b2
 pkgrel=1
 pkgdesc='Prometheus metric exporter for OpenTelemetry'
 arch=('any')
@@ -25,7 +25,13 @@ checkdepends=(
   'python-pytest'
   'python-wrapt')
 source=("$pkgname-$_release.tar.gz::$url/archive/refs/tags/v$_release.tar.gz")
-sha256sums=('116ac503aa80badc54c10930acfa8eef89d55b05d2fb829c16b01e9b4c1d4363')
+sha256sums=('d4404a181af772710b86157243f5d8b18d700269b8c06e8174f7bfde006e1585')
+
+prepare() {
+  # The exporter implementation and SDK metrics code are unchanged from 1.46.1.
+  sed -i 's/opentelemetry-sdk ~= 1.46.2/opentelemetry-sdk ~= 1.46.1/' \
+    "opentelemetry-python-$_release/exporter/$_distname/pyproject.toml"
+}
 
 build() {
   cd "opentelemetry-python-$_release/exporter/$_distname"

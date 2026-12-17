@@ -1,6 +1,6 @@
 pkgbase = python-opentelemetry-exporter-prometheus
 	pkgdesc = Prometheus metric exporter for OpenTelemetry
-	pkgver = 0.67b1
+	pkgver = 0.67b2
 	pkgrel = 1
 	url = https://github.com/open-telemetry/opentelemetry-python
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = python-opentelemetry-exporter-prometheus
 	depends = python-opentelemetry-sdk>=1.46.1
 	depends = python-opentelemetry-sdk<1.47
 	depends = python-prometheus_client
-	source = python-opentelemetry-exporter-prometheus-1.46.1.tar.gz::https://github.com/open-telemetry/opentelemetry-python/archive/refs/tags/v1.46.1.tar.gz
-	sha256sums = 116ac503aa80badc54c10930acfa8eef89d55b05d2fb829c16b01e9b4c1d4363
+	source = python-opentelemetry-exporter-prometheus-1.46.2.tar.gz::https://github.com/open-telemetry/opentelemetry-python/archive/refs/tags/v1.46.2.tar.gz
+	sha256sums = d4404a181af772710b86157243f5d8b18d700269b8c06e8174f7bfde006e1585
 
 pkgname = python-opentelemetry-exporter-prometheus
