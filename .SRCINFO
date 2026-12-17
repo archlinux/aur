@@ -1,6 +1,6 @@
 pkgbase = dune-cli-bin
 	pkgdesc = Dune Analytics CLI
-	pkgver = 0.1.27
+	pkgver = 0.1.28
 	pkgrel = 1
 	url = https://github.com/duneanalytics/cli
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = dune-cli-bin
 	conflicts = dune-cli
 	conflicts = dune-cli-git
 	conflicts = dune-cli-bin
-	source_x86_64 = dune-cli_0.1.27_linux_amd64.tar.gz::https://github.com/duneanalytics/cli/releases/download/v0.1.27/dune-cli_0.1.27_linux_amd64.tar.gz
-	sha256sums_x86_64 = 0896dba5a4448257b7455753dd77c6cc65671688b9c77888d98798c8b05bc133
-	source_aarch64 = dune-cli_0.1.27_linux_arm64.tar.gz::https://github.com/duneanalytics/cli/releases/download/v0.1.27/dune-cli_0.1.27_linux_arm64.tar.gz
-	sha256sums_aarch64 = 6ab097b90e091b2f5133761ca12fe3ec081dbc67ba623bc7214b7bc6a2e961fc
+	source_x86_64 = dune-cli_0.1.28_linux_amd64.tar.gz::https://github.com/duneanalytics/cli/releases/download/v0.1.28/dune-cli_0.1.28_linux_amd64.tar.gz
+	sha256sums_x86_64 = 7f85383020212f5a11f279755006459cf7818d8df8a44b860a3169c73d18e710
+	source_aarch64 = dune-cli_0.1.28_linux_arm64.tar.gz::https://github.com/duneanalytics/cli/releases/download/v0.1.28/dune-cli_0.1.28_linux_arm64.tar.gz
+	sha256sums_aarch64 = 33d149176e97a10d44841b43442741d209699770a59dea72cf97985cbd7b1302
 
 pkgname = dune-cli-bin
