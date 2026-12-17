@@ -2,19 +2,19 @@
 # Maintainer: BrLi <brli at chakralinux dot org>
 
 pkgname=pencil
-pkgver=3.1.1
-pkgrel=2
+pkgver=4.1.0
+pkgrel=1
 pkgdesc="Sketching and GUI prototyping/wireframing tool"
 arch=('any')
-license=('GPL2')
+license=('GPL-2.0-only')
 url="https://github.com/evolus/pencil"
-_electron=electron21
+_electron=electron44
 depends=($_electron)
 makedepends=(yarn)
 options=('!strip')
-source=("https://github.com/evolus/pencil/archive/v$pkgver.tar.gz"
+source=("https://github.com/evolus/pencil/archive/$pkgver.tar.gz"
         '0001-do-not-download-electron.patch')
-sha256sums=('84675567281ccdd0d5e273e628cf99a9b76d15245794ef4d38c5bfb2d64c0468'
+sha256sums=('dcbfa254d1c3566cd303dea39527a3c55e3a29b1b66cfb8eecd1ab519b541df5'
             '273aa85290169ac313d0990c41d9d697a1266dbca885fc389d9ef8f415d37720')
 
 prepare() {
@@ -40,7 +40,6 @@ build() {
                  --cache-folder "${srcdir}/cache" \
                  --link-folder "${srcdir}/link" \
                  --ignore-scripts
-
 
     # Aggressively remove binary and useless files in node_modules
     cd "${srcdir}/${pkgname}-${pkgver}/app/node_modules"
