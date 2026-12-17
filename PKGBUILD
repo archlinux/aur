@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Maintainer: zerou <zerou@staropensource.de>
 
-pkgname=gendex-git
+pkgname=gendex
 pkgver=1.0.2
 pkgrel=1
 pkgdesc="Generates directory indexes as static HTML files. Is fast (as in sub second), has tons of options, is FLOSS and and queer forever."

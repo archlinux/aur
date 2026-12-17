@@ -1,6 +1,6 @@
 pkgbase = gendex
 	pkgdesc = Generates directory indexes as static HTML files. Is fast (as in sub second), has tons of options, is FLOSS and and queer forever.
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
 	url = https://git.staropensource.de/StarOpenSource/gendex.git
 	arch = any
@@ -8,10 +8,12 @@ pkgbase = gendex
 	makedepends = gcc
 	makedepends = cmake
 	makedepends = ninja
+	makedepends = microsoft-gsl
 	makedepends = file
+	makedepends = argparse
 	depends = file
 	conflicts = gendex
-	source = git+https://git.staropensource.de/StarOpenSource/gendex.git
+	source = gendex::git+https://git.staropensource.de/StarOpenSource/gendex.git
 	sha512sums = SKIP
 
 pkgname = gendex
