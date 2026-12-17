@@ -1,0 +1,6 @@
+[dotnet-yamldotnet]
+source = "github"
+github = "aaubry/YamlDotNet"
+use_max_tag = true
+prefix = "v"
+exclude_regex = ".*-.*"
