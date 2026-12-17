@@ -1,7 +1,7 @@
 pkgbase = heatsync-tui
 	pkgdesc = heat-sorted live multichat in the terminal — twitch, kick + youtube (read-only), real emotes, vim keys
 	pkgver = 0.20.7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mellen9999/heatsync-tui
 	arch = x86_64
 	arch = aarch64

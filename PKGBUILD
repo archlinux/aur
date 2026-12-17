@@ -7,7 +7,7 @@
 
 pkgname=heatsync-tui
 pkgver=0.20.7
-pkgrel=1
+pkgrel=2
 pkgdesc='heat-sorted live multichat in the terminal — twitch, kick + youtube (read-only), real emotes, vim keys'
 arch=('x86_64' 'aarch64')
 url='https://github.com/mellen9999/heatsync-tui'
@@ -36,8 +36,11 @@ build() {
 
 check() {
   cd "$pkgname-$pkgver"
-  export RUSTUP_TOOLCHAIN=stable
-  cargo test --frozen --all-features
+  # the program just built starts and says its version. the test suite is not run here: it runs on linux,
+  # mac and windows on every change, and against this very tarball before a release (scripts/packaged-test.sh).
+  # on a user's machine it failed for reasons that were the machine's: the terminal the build ran in
+  # (0.20.7: the linux console, kitty, wezterm, iterm2), a busy disk, a slow board
+  [ "$(target/release/$pkgname --version)" = "$pkgname $pkgver" ]
 }
 
 package() {
