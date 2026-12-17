@@ -1,6 +1,6 @@
 # Maintainer: Yuval Adam <aur@yuv.al>
 pkgname=spill-git
-pkgver=0.7.5.r0.g40e95c4
+pkgver=0.9.0.r0.g1accfc1
 pkgrel=1
 pkgdesc='BitTorrent client and daemon with a web interface (development version)'
 arch=('x86_64' 'aarch64')
