@@ -1,7 +1,7 @@
 # Maintainer: tmtaxman <tmtaxman2 at gmail dot com>
 
 pkgname=omnidb-bin
-pkgver=5.6.0
+pkgver=5.6.1
 pkgrel=1
 pkgdesc="OmniDB Desktop Application"
 arch=('x86_64')
@@ -17,7 +17,7 @@ source=("$pkgname-$pkgver.tar.gz::$_source/releases/download/v$pkgver/OmniDB-lin
   "$pkgname-LICENSE::https://raw.githubusercontent.com/heptau/omnidb/refs/heads/master/LICENSE"
   "omnidb.png::https://raw.githubusercontent.com/heptau/omnidb/master/wails-app/build/appicon.png"
 )
-sha256sums=('68f20ef49e9affd88a40f2c149feeaaf0264f26c4ba11f1c428865f73352f7c2'
+sha256sums=('b8ee12dd10c45c42333990963067b99bea20271b0c330fee31387dd0269c4a01'
             'f0d93a9344e68bfd296783b282d1fec6971a063ce44ced52f7dbd426ec68e4b6'
             '3e4202f15cda411ca517f31bcdbdc95530c28fc9f398ae3c0d22112ca1cece69')
 
