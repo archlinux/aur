@@ -12,13 +12,13 @@ _version_yyyy_r_n_m=2026.3.2.0
 #   1. matching-hash build number tag at https://github.com/JetBrains/intellij-community/tags
 #   2. https://youtrack.jetbrains.com/articles/IDEA-A-21/IDEA-Latest-Builds-And-Release-Notes
 #   3. installing closed-source build via "snap install intellij-idea --classic --edge" and checking Help --> About
-_build_number=263.9005.22
+_build_number=263.9005.84
 # like "eap_5", "rc", etc.
-_pre_release_identifier_snake_case=preview
+_pre_release_identifier_snake_case=
 pkgver="$_version_yyyy_r_n_m.$_build_number${_pre_release_identifier_snake_case:+.$_pre_release_identifier_snake_case}"
 pkgrel=1
 
-_tag=idea/2026.3.2-preview
+_tag=idea/2026.3.2
 # Override Git hash if needed, for when they change a tag's hash and build number after pushing, as with
 # the "idea/2026.2.1" tag.
 _git_hash_override_idea=
@@ -52,7 +52,7 @@ optdepends=(
 source=("git+https://github.com/JetBrains/intellij-community.git#$_github_source_fragment_idea"
   idea-android::"git+https://github.com/JetBrains/android.git#$_github_source_fragment_android"
   idea.desktop)
-sha256sums=('6b9e8e8d999087ab2dd95a7df4aacfa40cecbc8365e1e3824450616cafc04047'
+sha256sums=('338a55bd7f0acc1ed1094027783b6ab0d34ecbc4ad2f38bb36ebf88d4175e697'
   '44b267b0b42b35e69bbd162d0ac940c02ae4122dcf115d37557228e4f45a28a2'
   '077937dc8653ceb1a2bb20d0e2f1bca4046eba52d792b8d5fb2bf84e01ed5dc9')
 
