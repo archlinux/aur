@@ -1,6 +1,6 @@
 pkgbase = sequoia-octopus-librnp
 	pkgdesc = A Sequoia-based OpenPGP Backend for Thunderbird
-	pkgver = 1.11.1
+	pkgver = 1.12.0
 	pkgrel = 1
 	url = https://gitlab.com/sequoia-pgp/sequoia-octopus-librnp
 	install = sequoia-octopus-librnp.install
@@ -13,10 +13,13 @@ pkgbase = sequoia-octopus-librnp
 	license = GPL2
 	makedepends = cargo
 	makedepends = clang
+	makedepends = capnproto
 	depends = thunderbird
-	source = sequoia-octopus-librnp-1.11.1.tar.gz::https://gitlab.com/sequoia-pgp/sequoia-octopus-librnp/-/archive/v1.11.1/sequoia-octopus-librnp-v1.11.1.tar.gz
+	depends = openssl
+	options = !lto
+	source = sequoia-octopus-librnp-1.12.0.tar.gz::https://gitlab.com/sequoia-pgp/sequoia-octopus-librnp/-/archive/v1.12.0/sequoia-octopus-librnp-v1.12.0.tar.gz
 	source = sequoia-octopus-librnp.hook
-	sha256sums = fae46cddf0fc4962c3547b65d6388ea19f475960d65d2bb0e1c3e8a7978b2f40
+	sha256sums = 33d349bc31d9797c157d945abfac67702890f09731fd72702468cbbdfacb5dce
 	sha256sums = aa2bda370a1e9b4a880e275291caac486db65095c34d013561d6127777589709
 
 pkgname = sequoia-octopus-librnp
