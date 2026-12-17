@@ -8,9 +8,9 @@
 # _license_ref, pkgver, and the checksums and pushes the result to the AUR.
 
 pkgname=vibex-nightly-bin
-_tag=0.1.16-nightly.1.20261214
-_license_ref=d7c839f1a154e82330df6b692193554a8316a223
-pkgver=0.1.16.nightly.1.20261214
+_tag=0.1.16-nightly.2.20261217
+_license_ref=91e2f50b25b5fb8a077e7f9481ced6074093551b
+pkgver=0.1.16.nightly.2.20261217
 pkgrel=1
 pkgdesc='Local-first AI coding workbench (Nightly): Agent sessions, Git, terminals, and previews'
 arch=('x86_64' 'aarch64')
@@ -50,11 +50,11 @@ source_aarch64=(
   "vibex-${_tag}-LICENSE::https://raw.githubusercontent.com/vibex-ai/vibex/${_license_ref}/LICENSE"
 )
 sha256sums_x86_64=(
-  '5215460ddde41dfe215d84b0a64deb1aa7e54bafb3ff3c4e71381da25dc2e509'
+  '63350d20641ff9de290e16bbd58388baece808bc66af2cdd068199caa0420410'
   '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
 )
 sha256sums_aarch64=(
-  '5ff96bfa35f63e77ac35cbc4c58ab799c8c8488e0e3680cc919aec5a27cbf14e'
+  '3ddb1061e52e36eb9a435d1cc71713e24cde993da36f13cb07f00bab5e60a901'
   '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
 )
 
