@@ -1,7 +1,7 @@
 pkgbase = hylki
 	pkgdesc = A clean, fast GNOME-native email client
-	pkgver = 2.1.3
-	pkgrel = 2
+	pkgver = 2.2.0
+	pkgrel = 1
 	url = https://hylki.hyprlab.co
 	arch = x86_64
 	arch = aarch64
@@ -29,7 +29,7 @@ pkgbase = hylki
 	optdepends = nautilus-python: GNOME Files right-click attachment integration
 	options = !lto
 	options = !debug
-	source = hylki-2.1.3.tar.gz::https://github.com/hyprlab/hylki/archive/refs/tags/v2.1.3.tar.gz
-	sha256sums = ef0d3cfd50042e9bf6c1a20add00622e14c8db3ca40ec3dfb1f9b9fc5a18a923
+	source = hylki-2.2.0.tar.gz::https://github.com/hyprlab/hylki/archive/refs/tags/v2.2.0.tar.gz
+	sha256sums = 5ced88a724db8219315cf79191469affe62ba870232d00da22037102d35dd506
 
 pkgname = hylki

@@ -1,8 +1,8 @@
 # Maintainer: Yo'av Moshe <aur@yoavmoshe.com>
 
 pkgname=hylki
-pkgver=2.1.3
-pkgrel=2
+pkgver=2.2.0
+pkgrel=1
 pkgdesc="A clean, fast GNOME-native email client"
 arch=('x86_64' 'aarch64')
 url="https://hylki.hyprlab.co"
@@ -38,7 +38,7 @@ options=('!lto' '!debug')
 source=(
   "$pkgname-$pkgver.tar.gz::https://github.com/hyprlab/hylki/archive/refs/tags/v$pkgver.tar.gz"
 )
-sha256sums=('ef0d3cfd50042e9bf6c1a20add00622e14c8db3ca40ec3dfb1f9b9fc5a18a923')
+sha256sums=('5ced88a724db8219315cf79191469affe62ba870232d00da22037102d35dd506')
 
 prepare() {
   cd "$pkgname-$pkgver"
