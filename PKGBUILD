@@ -9,10 +9,15 @@
 # and only swaps the source for the local working tree.
 #
 # `xray` is satisfied by any package that provides it (xray, xray-bin, xray-git).
+#
+# networkmanager-vpn-plugin-xray-data is the version of the vpn.data format the
+# service reads; plasma-nm-vpn-plugin-xray requires the same number. Bump
+# _dataver in both PKGBUILDs only when that format changes incompatibly.
 
 pkgname=networkmanager-vpn-plugin-xray
 pkgver=0.1.2
-pkgrel=1
+pkgrel=2
+_dataver=1
 pkgdesc="NetworkManager VPN plugin for Xray-core (VLESS/Reality/XTLS, Trojan) using Xray's native TUN"
 arch=('x86_64')
 url='https://github.com/pinecrew/networkmanager-xray'
@@ -20,6 +25,7 @@ license=('GPL-2.0-or-later')
 depends=('libnm' 'json-glib' 'glib2' 'xray' 'nftables' 'iproute2')
 makedepends=('git' 'pkgconf' 'cmake')
 checkdepends=('xray' 'python')
+provides=("networkmanager-vpn-plugin-xray-data=${_dataver}")
 optdepends=('v2ray-domain-list-community: geosite: entries in split-sites'
             'v2ray-geoip: geoip: entries in split-sites'
             'plasma-nm-vpn-plugin-xray: Plasma network applet and System Settings support')
