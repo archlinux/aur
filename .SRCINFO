@@ -1,6 +1,6 @@
 pkgbase = element-call
 	pkgdesc = Group calls powered by Matrix
-	pkgver = 0.30.1
+	pkgver = 0.30.2
 	pkgrel = 1
 	url = https://github.com/element-hq/element-call
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = element-call
 	makedepends = pnpm
 	makedepends = nodejs-vite
 	provides = element-call
-	source = git+https://github.com/element-hq/element-call#tag=v0.30.1
-	md5sums = 0957671928f251bc4f4211d91c821f2b
+	source = git+https://github.com/element-hq/element-call#tag=v0.30.2
+	md5sums = bdda0087a41228726f9d903d2c72c37f
 
 pkgname = element-call
