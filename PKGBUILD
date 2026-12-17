@@ -1,5 +1,5 @@
 pkgname=companion-satellite
-pkgver=3.9.0
+pkgver=3.9.1
 pkgrel=1
 pkgdesc='Bitfocus Companion Satellite - connects local Stream Decks to a remote Companion instance'
 arch=('x86_64')
@@ -9,7 +9,7 @@ depends=('nodejs' 'libusb' 'hidapi' 'fontconfig' 'systemd-libs')
 makedepends=('nodejs>=24' 'corepack' 'python' 'gcc' 'make' 'pkg-config')
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/bitfocus/companion-satellite/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8a505fa43ca50983292c051e7877ad0236821254f68fb5701111d1438f7648ee')
+sha256sums=('163060d700c724026f80d1f0ab64c87e8a7b3a8b88037f9457109b19562a1b8e')
 
 build() {
     cd "${pkgname}-${pkgver}"
