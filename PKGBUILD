@@ -41,7 +41,7 @@ _bundle="zapret-zen-$pkgver-linux-$CARCH"
 _aursrc="$url/releases/download/$_tag/zapret-zen-v$pkgver-linux-$CARCH.tar.gz"
 
 source=("$pkgname-$pkgver.tar.gz::$_aursrc")
-sha256sums=('e1be54feeb11c3c199dd03b9f28e5eb03aefd7d77db500bc6b29eec04e78c1ea')
+sha256sums=('b58521b95d17dcadb4556439cb786c0f500eb2396fc4cd852c80e43b23093a93')
 
 package() {
   cd "$srcdir"
