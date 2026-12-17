@@ -2,8 +2,8 @@
 
 pkgname=data-logging-service
 _name=dls
-pkgver=1.6.8
-pkgrel=2
+pkgver=1.6.9
+pkgrel=1
 pkgdesc="The Data Logging Service (DLS) is a data logging system for EtherLab, that is capable of collecting, compressing and storing high-frequency realtime data. The goal is, to allow the user unlimited and performant access to the stored data."
 arch=($CARCH)
 url="https://gitlab.com/etherlab.org/dls"
@@ -46,7 +46,7 @@ options=()
 source=(
     "${_name}-${pkgver}.tar.gz::${url}/-/archive/${pkgver}/${_name}-${pkgver}.tar.gz")
 
-sha256sums=('8c9aeada5b3cf167f8f7cdaaae6dff171a6e473ef3e2994146de89dc807bbf3b')
+sha256sums=('5db1664db791234c0c7368293158dc008da280b7e1ebedb80df3561fffd91618')
 
 build() {
     cd "${srcdir}/${_name}-${pkgver}"
