@@ -2,7 +2,7 @@
 
 pkgname=sea-trader
 _npmname=ctrader
-pkgver=3.2.0
+pkgver=3.2.1
 pkgrel=1
 pkgdesc="Terminal trading game inspired by Taipan!"
 arch=('any')
@@ -12,7 +12,7 @@ depends=('nodejs')
 makedepends=('npm')
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/ctrader-${pkgver}.tgz")
 noextract=("${pkgname}-${pkgver}.tgz")
-sha256sums=('a04a08662e856bbcdfe8eb5b673995e96d561eed5da03265bb89119884a3d007')
+sha256sums=('7ca1838563c77c73b16c0173e8ac82abc9e848d45938b4f0bdb5fd78dc1ec163')
 
 package() {
   npm install -g --cache "${srcdir}/npm-cache" --prefix "${pkgdir}/usr" "${srcdir}/${pkgname}-${pkgver}.tgz"
