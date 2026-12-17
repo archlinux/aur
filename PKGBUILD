@@ -1,7 +1,7 @@
 # Maintainer: mellen <mellen@heatsync.org>
 
 pkgname=viquest
-pkgver=1.1.4
+pkgver=1.1.5
 pkgrel=1
 pkgdesc='a dungeon made of text, walked with real vi keys'
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ url='https://github.com/mellen9999/viquest'
 license=('MIT')
 depends=('glibc')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9bb4f841c56db38a9797fce291c9e9050770e81543cabef39e9cc4fd7b76b371')
+sha256sums=('4afc602873ba47ec0241a3aed82feca06a340780f5241fed262e58a38b875bc7')
 
 build() {
   cd "$pkgname-$pkgver"
