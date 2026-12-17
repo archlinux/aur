@@ -4,7 +4,7 @@
 pkgname=zensical-bin
 _name=zensical
 pkgver=0.1.7
-pkgrel=1
+pkgrel=2
 pkgdesc='A modern static site generator designed to simplify building and maintaining project documentation (prebuilt)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/zensical/zensical'
@@ -13,12 +13,17 @@ depends=('glibc' 'libgcc' 'python' 'python-click' 'python-jinja' 'python-markdow
          'python-markupsafe' 'python-pathspec' 'python-pygments' 'python-pymdown-extensions'
          'python-tomli' 'python-yaml' 'python-zensical-ui')
 makedepends=('python-installer')
-optdepends=('mkdocs-autorefs: mkdocstrings plugin'
+optdepends=('jupyter-nbconvert: mkdocs-jupyter plugin'
+            'mkdocs-autorefs: mkdocstrings plugin'
             'mkdocstrings: mkdocstrings plugin'
             'mkdocstrings-python: mkdocstrings plugin'
+            'python-beautifulsoup4: mkdocs-jupyter plugin'
+            'python-jupytext: mkdocs-jupyter plugin'
             'python-markdown-exec: markdown-exec blocks'
+            'python-mistune: mkdocs-jupyter plugin'
             'python-pandas: table_reader extension'
-            'python-tabulate: table_reader extension')
+            'python-tabulate: table_reader extension'
+            'python-traitlets: mkdocs-jupyter plugin')
 provides=("${_name}=${pkgver}")
 conflicts=("${_name}")
 options=('!debug')

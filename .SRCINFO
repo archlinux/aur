@@ -1,7 +1,7 @@
 pkgbase = zensical-bin
 	pkgdesc = A modern static site generator designed to simplify building and maintaining project documentation (prebuilt)
 	pkgver = 0.1.7
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/zensical/zensical
 	arch = x86_64
 	arch = aarch64
@@ -20,12 +20,17 @@ pkgbase = zensical-bin
 	depends = python-tomli
 	depends = python-yaml
 	depends = python-zensical-ui
+	optdepends = jupyter-nbconvert: mkdocs-jupyter plugin
 	optdepends = mkdocs-autorefs: mkdocstrings plugin
 	optdepends = mkdocstrings: mkdocstrings plugin
 	optdepends = mkdocstrings-python: mkdocstrings plugin
+	optdepends = python-beautifulsoup4: mkdocs-jupyter plugin
+	optdepends = python-jupytext: mkdocs-jupyter plugin
 	optdepends = python-markdown-exec: markdown-exec blocks
+	optdepends = python-mistune: mkdocs-jupyter plugin
 	optdepends = python-pandas: table_reader extension
 	optdepends = python-tabulate: table_reader extension
+	optdepends = python-traitlets: mkdocs-jupyter plugin
 	provides = zensical=0.1.7
 	conflicts = zensical
 	noextract = zensical-0.1.7-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
