@@ -1,6 +1,6 @@
 pkgbase = dopeiptv
 	pkgdesc = Linux IPTV player with Xtream Codes, M3U, EPG, timeshift, recording and multiview
-	pkgver = 2.0.0
+	pkgver = 2.0.2
 	pkgrel = 1
 	url = https://github.com/slimture/dopeIPTV
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = dopeiptv
 	conflicts = dopeiptv-git
 	conflicts = dopeiptv-bin
 	conflicts = dopeiptv
-	source = dopeIPTV::git+https://github.com/slimture/dopeIPTV.git#tag=v2.0.0
-	sha256sums = 090d686b8db0d50dddb602aeb15328d81604e551470a55e937147bc1d4fdd8a0
+	source = dopeIPTV::git+https://github.com/slimture/dopeIPTV.git#tag=v2.0.2
+	sha256sums = ea0ae3de5d8ecf343eb6a47d27a4451bed894b2ff569aaf9991d2587a7cb158c
 
 pkgname = dopeiptv
