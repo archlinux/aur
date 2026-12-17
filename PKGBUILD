@@ -13,7 +13,14 @@ depends=(glibc libgcc bash)
 # PowerShell before 7.6.9-3 crashes when started from pwsh, which the PowerShell adapter does
 optdepends=('powershell>=7.6.9-3: PowerShell adapter and resources')
 makedepends=(git cargo tree-sitter-cli nodejs protobuf 'powershell>=7.6.9-3')
-checkdepends=(powershell-pester-4)
+# Pester 5 or later, YaYaml and PSToml for DSC's own tests, Pester 4 for PowerShell's test of its DSC
+# resource for profiles (dsc-profile-test.ps1)
+checkdepends=(
+  powershell-pester
+  powershell-pester-4
+  powershell-pstoml
+  powershell-yayaml
+)
 # Upstream created the v3.3.0 tag from main (3.4.0-preview.1) instead of the release commit
 # on release/v3.3, which the published release was built from
 _commit="ea572fa755dbd49fb52339043409fbd50a625600"
@@ -33,7 +40,7 @@ source=("$pkgname::git+$url#commit=$_commit"
   "$_pwshtests/psprofile_export.dsc.yaml")
 sha512sums=('4a52d6505cc110c2b14a0609994d3a30c6bc2a1cca8bd01e7eed76eca5c8d41ad25e991b7763b0ff5a94ec4bbb7d1a724818625336939b37649bc302fd2bafb1'
   '0f762c3f7dbb670271d0ab8eef000b2c4ca775fdd6d83df9cefb6c19ac0b80f3c0f4130af580ec8f042e097fb7b04dedf0d30d9c38ad1d697861a23c0aeb1201'
-  '42ac292c0153c023f331c8e625eabe7b47fc4a3994339efdacaa907284bfb94d93110a249e0f626f055580ef31267fd94bc762d627d1bc23132e7d8f402e7e10'
+  '3a8c9c44d8dea465efbd6ea684057228063cc8b56980ab46e93640fda26e5e63222a443e7991f0d10740448ec591673215388638eedeae569adba540daf1d3e3'
   '09892272b6a2e254a02b16fe886f10d38e0393613eeeb815fa709e0adf9c012d51371432a6b2107c46ee42137b6b8c00ad4ad186b7e4f18d5bb4807838226415'
   '03cf6b804742898d7ffc31ec7ac95d5331345344c0ae37af0d9c8e357852d69435f7b41a53c5e36d8907834ab440d1619b4d39942f89357800bd6896e61fb83c'
   'bf7f14353e8012043e5e323ad984729ce8c163a7b02c53f9ba3a0a90b3acbf8162370114cd2ae4cc1d725a72f9f3930d044c7a3cd29c3e9efb19116cf24dff57'
@@ -43,7 +50,7 @@ sha512sums=('4a52d6505cc110c2b14a0609994d3a30c6bc2a1cca8bd01e7eed76eca5c8d41ad25
   '9fb2d467b065223115d22b7c8def7b5655b94a9ffccd4759c6e3bf702454b5b375a22775ea2fbf0424fedfa3f9d7eedd3f641f86409fa188a04234e263762cb4')
 b2sums=('6b85f40d3aa0cdc98a3ca6fc64542be38ea62b69b08a5cb7ab666e810fa81882834799394755e7c5b2fb473e7ae275f63e2f0f53e19a862f467cde57a4231bd3'
   'a748f6bd6fd936dde3474c4f408a9bd02fee7835c74a64f743efbe21b63c25dda651f683d1a84ee00e390a76136fe92dee2f40fe0a7c2225e32cfbe6fc336c1d'
-  'b9847257dd67b82122397627bb2a09ed405349489da53ebc13367ac69b8003b919fb2f7ba1727f10d97096a9d8b0308021dfbf1918a6dd979444a8bc8286bffb'
+  'b9cdc11bff71d0372571b8fa2a23ad9ec651e19f519847c43da3fb9e53ac856727f0d40dbfec7c68d602f9bbf616ffa617925b97bdc6a882b08101b95a715df1'
   'ec2b170b1e54b10de1deed49e54684c8437b658765cce345c34f0f966fca0cd329ed70a7cd6d829ee6ea2b92186126aeb1a913923e07c79b9f447662c2353277'
   '1d1dc447d99267dee933fa483b3e04305e6492153a725bd4d949d93c3634e969a2ab056cb81797609c9f435a8e3ac202eb8a630e1340ac9ad2b5936bb4c11f49'
   '3ac05a07200e7099e6f880dfb9a52091adaa5c26f062869962b554b72a028e8ed6853c06832837caba03944eef094cd100b3a54d87e46a8e5d37bfbc0b8ae5d9'
@@ -146,7 +153,7 @@ check() {
   mkdir -p "$HOME"
 
   cd "$srcdir" || exit
-  pwsh -NoProfile -NonInteractive -File dsc-test.ps1 -SourcePath "$srcdir/$pkgname" -ModulePath "$srcdir/test-modules"
+  pwsh -NoProfile -NonInteractive -File dsc-test.ps1 -SourcePath "$srcdir/$pkgname"
   pwsh -NoProfile -NonInteractive -File dsc-profile-test.ps1 -DscRoot "$srcdir/$pkgname/bin/release" \
     -TestPath "$srcdir/dsc.profileresource.Tests.ps1"
   rm -rf "${_test_tmp:?}"

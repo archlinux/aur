@@ -3,9 +3,7 @@
     Justification = 'Test-ProjectWithPester runs Pester from its module, which only sees a global PesterPreference')]
 param(
     # The DSC repository, which has to be built already
-    [Parameter(Mandatory)] [string] $SourcePath,
-    # Folder to save the PowerShell modules the tests need into
-    [Parameter(Mandatory)] [string] $ModulePath
+    [Parameter(Mandatory)] [string] $SourcePath
 )
 
 Set-StrictMode -Version 3.0
@@ -13,12 +11,12 @@ $ErrorActionPreference = 'Stop'
 
 Set-Location -LiteralPath $SourcePath
 
-$null = New-Item -ItemType Directory -Path $ModulePath -Force
-$env:PSModulePath = $ModulePath + [System.IO.Path]::PathSeparator + $env:PSModulePath
-foreach ($module in 'Pester', 'YaYaml', 'PSToml') {
-    Save-PSResource -Name $module -Repository PSGallery -TrustRepository -Path $ModulePath
-    Import-Module $module
-}
+# The modules the tests need, from powershell-pester, powershell-yayaml and powershell-pstoml. The
+# helpers only install Pester when there's none at all, and Pester 4 from powershell-pester-4, which
+# PowerShell's own tests need, is too old for these.
+Import-Module -Name Pester -MinimumVersion 5.0
+Import-Module -Name Yayaml
+Import-Module -Name PSToml
 
 Import-Module ./helpers.build.psm1
 $buildData = Import-DscBuildData -RefreshProjects
