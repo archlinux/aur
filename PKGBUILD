@@ -1,8 +1,8 @@
 # Maintainer: Sentria <admin@sentrialabs.com>
 
 pkgname=maryanne-bin
-pkgver=4.8.1
-pkgrel=24
+pkgver=4.8.2
+pkgrel=25
 pkgdesc='Maryanne: EPUB & PDF reader with natural voice read-aloud'
 arch=('x86_64')
 url='https://maryanne.app'
@@ -16,11 +16,11 @@ source=(
   "maryanne-${pkgver}-${pkgrel}.desktop::https://github.com/${release_repo}/releases/download/v${pkgver}/maryanne.desktop"
   "maryanne-${pkgver}-${pkgrel}.png::https://github.com/${release_repo}/releases/download/v${pkgver}/maryanne.png"
 )
-sha256sums_x86_64=('3ab25584ac60083d814f68ce2bb531061c7d8f28753ab7d2997f36d4a6818172')
+sha256sums_x86_64=('f707cd02669fc5b2dca3c8023fb243470449b8484e6672735e45867135a8a9a4')
 
 sha256sums=(
   '95d45120b42db100bbf316c828d3a49f4b3486c128daaf7c0a11b4a8734f7c15'
-  'b246c6b10c9fd78e0d4bda365293c88f0bda613a412dd64b177ed45a7d10c513'
+  'fcb01a4f72fa0b67e567dd83984c40e6d46f31ddcafb1f8ada3d2f779c9c9767'
 )
 
 package() {
