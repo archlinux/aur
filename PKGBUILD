@@ -108,8 +108,8 @@ pkgname=(vivado)
 _installprefix=/opt/Xilinx
 
 _srcname=FPGAs_AdaptiveSoCs_Unified_SDI
-pkgver=2026.1
-_more_ver=0616_1700
+pkgver=2026.2
+_more_ver=1109_1430
 pkgrel=1
 pkgdesc="FPGA & Adaptive SoC tools for AMD devices"
 url="https://www.amd.com/en/products/software/adaptive-socs-and-fpgas/vivado.html"
@@ -132,7 +132,7 @@ source=(
 )
 
 md5sums=(
-    'b577835d4304f07e40292c51a4018482'
+    '13ce79164b4c850c55683d425d3e2f50'
     # Checksum from https://www.xilinx.com/support/download.html
     # => click `Verify Download`
 
