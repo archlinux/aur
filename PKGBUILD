@@ -4,7 +4,7 @@ _pkgauthor=jpillora
 _pkgname=meads
 _execname=md
 pkgname=${_pkgname}-bin
-pkgver=0.42.0
+pkgver=0.43.0
 pkgrel=1
 pkgdesc='Task tracking in a single file — just TASKS.md and git'
 url="https://github.com/${_pkgauthor}/${_pkgname}"
@@ -24,9 +24,9 @@ source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/v
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/v${pkgver}/${_execname}_${pkgver}_linux_${_barch[1]}.tar.gz")
 
 sha256sums=('1a92d94f8eb94c93edd66675141c929d86b61aeab9387bbdc65ed6e7b9bb1e30'
-            'c882a6fbae9034260bd78aa469c45c15188bcd3ad7e40efb30e7500ae792d490')
-sha256sums_x86_64=('a01e969461f0abd9444f02a90d5b86f78f643bd32c9b7a236d747a8fc3f109b4')
-sha256sums_aarch64=('d12a7f39f21c2560718eaf80f250fe61ba4c4d75daeb64dd2e77f3432c758983')
+            '5a260e85fcac363bf8732cbf8f5062328a6c11997af01bc54c1162602c523718')
+sha256sums_x86_64=('58b28c7a0d201dce55b0e5ca2bb8280a753f9375c7120709a458163124bb7349')
+sha256sums_aarch64=('0967f0696f42c9cb396ef723c1c931d2ccc12b82fc9f46685a928c747e4f01c4')
 
 
 package() {
