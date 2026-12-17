@@ -1,8 +1,9 @@
 pkgbase = sysmanage
 	pkgdesc = Centralized system management server with web-based interface
-	pkgver = 3.16.0.20
+	pkgver = 3.16.1.10
 	pkgrel = 1
 	url = https://github.com/bceverly/sysmanage
+	install = sysmanage.install
 	arch = any
 	license = AGPL-3.0-only
 	makedepends = python-setuptools
@@ -33,7 +34,7 @@ pkgbase = sysmanage
 	depends = python-websockets
 	backup = etc/sysmanage.yaml
 	backup = etc/nginx/conf.d/sysmanage-nginx.conf
-	source = sysmanage-3.16.0.20.tar.gz::https://github.com/bceverly/sysmanage/archive/refs/tags/v3.16.0.20.tar.gz
-	sha256sums = 0a7749d75f7b6b813b3122724ea4fb9f6e314506a46c44cc0227a7bf48466907
+	source = sysmanage-3.16.1.10.tar.gz::https://github.com/bceverly/sysmanage/archive/refs/tags/v3.16.1.10.tar.gz
+	sha256sums = 1990f36b5990ebe4310304ab4fdb03d0b01ad6477c43902a484fe75bb52260bf
 
 pkgname = sysmanage

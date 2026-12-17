@@ -1,0 +1,19 @@
+# pacman install hooks for sysmanage.
+#
+# The restart watcher behind "Restart SysManage now" in the UI: the server
+# writes a request file and never restarts itself; sysmanage-restart.path
+# notices it and the root-owned helper restarts sysmanage from outside the
+# server's process tree.  It does nothing until asked.
+
+post_install() {
+    systemctl daemon-reload >/dev/null 2>&1 || true
+    systemctl enable --now sysmanage-restart.path >/dev/null 2>&1 || true
+}
+
+post_upgrade() {
+    post_install
+}
+
+pre_remove() {
+    systemctl disable --now sysmanage-restart.path >/dev/null 2>&1 || true
+}

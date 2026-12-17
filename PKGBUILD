@@ -19,7 +19,7 @@
 # PostgreSQL 15+ and nginx are runtime deps (matches the RPM spec which
 # pins postgresql-server >= 12 and Requires: nginx).
 pkgname=sysmanage
-pkgver=3.16.0.20
+pkgver=3.16.1.10
 pkgrel=1
 pkgdesc="Centralized system management server with web-based interface"
 arch=('any')
@@ -54,7 +54,9 @@ depends=(
 makedepends=('python-setuptools' 'python-pip')
 backup=('etc/sysmanage.yaml' 'etc/nginx/conf.d/sysmanage-nginx.conf')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/bceverly/sysmanage/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('0a7749d75f7b6b813b3122724ea4fb9f6e314506a46c44cc0227a7bf48466907')
+sha256sums=('1990f36b5990ebe4310304ab4fdb03d0b01ad6477c43902a484fe75bb52260bf')
+# Enables the restart watcher ("Restart SysManage now" in the UI).
+install=sysmanage.install
 
 package() {
     cd "${srcdir}/${pkgname}-${pkgver}"
@@ -94,6 +96,17 @@ package() {
     install -d "${pkgdir}/usr/lib/systemd/system"
     install -m 0644 installer/opensuse/sysmanage.service \
         "${pkgdir}/usr/lib/systemd/system/${pkgname}.service"
+
+    # The restart watcher behind "Restart SysManage now" in the UI: the path
+    # unit waits for the request file the server writes, the one-shot runs
+    # the root-owned helper, which restarts sysmanage from outside its own
+    # process tree (sysmanage.install enables it).
+    install -m 0644 installer/restart-helper/sysmanage-restart.path \
+        "${pkgdir}/usr/lib/systemd/system/sysmanage-restart.path"
+    install -m 0644 installer/restart-helper/sysmanage-restart.service \
+        "${pkgdir}/usr/lib/systemd/system/sysmanage-restart.service"
+    install -Dm0755 installer/restart-helper/sysmanage-restart-helper.sh \
+        "${pkgdir}/usr/bin/sysmanage-restart-helper"
 
     # nginx site config (Arch nginx ships /etc/nginx/conf.d/ as a drop-in
     # directory -- mirror the RPM placement).
