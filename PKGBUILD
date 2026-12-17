@@ -3,7 +3,7 @@
 # Contributor: Malte Jürgens <maltejur@dismail.de>
 
 pkgname=libation
-pkgver=14.3.0
+pkgver=14.3.2
 pkgrel=1
 pkgdesc="A free, open-source application for downloading and managing your Audible audiobooks"
 arch=('x86_64')
@@ -11,8 +11,8 @@ url="https://getlibation.com"
 license=('GPL-3.0-only')
 depends=('bash' 'dotnet-runtime=10.0' 'fontconfig' 'glibc' 'hicolor-icon-theme' 'libgcc' 'libstdc++')
 makedepends=('dotnet-sdk=10.0')
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/rmcrackan/Libation/archive/v${pkgver}.tar.gz")
-sha256sums=('0e81fe9d88968d992ca2c0790764cd548bc77e7483d94851a0b4667aa2a3c3dd')
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/LibationOrg/Libation/archive/v${pkgver}.tar.gz")
+sha256sums=('584fc5f655da4183cd4f17c77bcb1b0b3f71c9c4dc1dae8591ccada7fce3d4ed')
 
 prepare() {
     cd "${pkgname^}-${pkgver}"

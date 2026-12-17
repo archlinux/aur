@@ -2,4 +2,4 @@
 source = "git"
 git = "https://github.com/rmcrackan/Libation.git"
 prefix = "v"
-exclude_regex = ".*(rc).*"
+exclude_regex = ".*(alpha|beta|rc).*"
