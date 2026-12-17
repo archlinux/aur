@@ -1,6 +1,6 @@
 pkgbase = electron45-bin
 	pkgdesc = Build cross platform desktop apps with web technologies — prebuilt
-	pkgver = 45.7.0
+	pkgver = 45.8.0
 	pkgrel = 1
 	url = https://electronjs.org
 	arch = aarch64
@@ -16,20 +16,20 @@ pkgbase = electron45-bin
 	optdepends = gtk4: for --gtk-version=4 (GTK4 IME might work better on Wayland)
 	optdepends = trash-cli: file deletion support (trash-put)
 	optdepends = xdg-utils: open URLs with desktop's default (xdg-email, xdg-open)
-	provides = electron45=45.7.0
+	provides = electron45=45.8.0
 	conflicts = electron45
-	noextract = electron45-chromedriver-45.7.0-x86_64.zip
-	noextract = electron45-45.7.0-x86_64.zip
+	noextract = electron45-chromedriver-45.8.0-x86_64.zip
+	noextract = electron45-45.8.0-x86_64.zip
 	options = !debug
 	source = electron45.sh
 	sha256sums = 3fc91f3cbd94eeff7f37420454a13fc30b5f6caaaa4c338bc9d63530c4dcc728
-	source_aarch64 = electron45-chromedriver-45.7.0-aarch64.zip::https://github.com/electron/electron/releases/download/v45.7.0/chromedriver-v45.7.0-linux-arm64.zip
-	source_aarch64 = electron45-45.7.0-aarch64.zip::https://github.com/electron/electron/releases/download/v45.7.0/electron-v45.7.0-linux-arm64.zip
-	sha256sums_aarch64 = bd641a45cac5b26af02cdb29c342b2a0c97475735d0fd7b05e0d5e1000426a7a
-	sha256sums_aarch64 = 34f0aa414768e9703a00dc64fcd9e318ed4a65fa182e4ccac5e6b2e86c1121a8
-	source_x86_64 = electron45-chromedriver-45.7.0-x86_64.zip::https://github.com/electron/electron/releases/download/v45.7.0/chromedriver-v45.7.0-linux-x64.zip
-	source_x86_64 = electron45-45.7.0-x86_64.zip::https://github.com/electron/electron/releases/download/v45.7.0/electron-v45.7.0-linux-x64.zip
-	sha256sums_x86_64 = afd74790134aa9b4b65b9dedae2af57a3d0f97a839577b05067e55d1f2486499
-	sha256sums_x86_64 = 12d485d751fd7b301898d7186704f8826e639d9d246be12edc7f3bb0090e768d
+	source_aarch64 = electron45-chromedriver-45.8.0-aarch64.zip::https://github.com/electron/electron/releases/download/v45.8.0/chromedriver-v45.8.0-linux-arm64.zip
+	source_aarch64 = electron45-45.8.0-aarch64.zip::https://github.com/electron/electron/releases/download/v45.8.0/electron-v45.8.0-linux-arm64.zip
+	sha256sums_aarch64 = e1595293584d66db82dcae7b73b3087ef915c9442c6a33c2d24360697b8427b7
+	sha256sums_aarch64 = a210f761cc141ddf817c4990c67bbef1c159f4bccc7e4137e65511128738e1b0
+	source_x86_64 = electron45-chromedriver-45.8.0-x86_64.zip::https://github.com/electron/electron/releases/download/v45.8.0/chromedriver-v45.8.0-linux-x64.zip
+	source_x86_64 = electron45-45.8.0-x86_64.zip::https://github.com/electron/electron/releases/download/v45.8.0/electron-v45.8.0-linux-x64.zip
+	sha256sums_x86_64 = bcd0cd163394224a0a3bc86d95e496ed533b65bf5c364738ab902faf1af9bfe3
+	sha256sums_x86_64 = 3cd5f5ac6fceb1a79f4ec6c581ae533f254303836680a9a4144a1fafe889a9e3
 
 pkgname = electron45-bin
