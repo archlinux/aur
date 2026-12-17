@@ -1,0 +1,27 @@
+pkgbase = santhra-bin
+	pkgdesc = Offline live captions and translation for system audio (prebuilt binaries)
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/sankity/santhra
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = libpipewire
+	depends = libpulse
+	depends = libstdc++
+	depends = libxkbcommon
+	optdepends = libxkbcommon-x11: X11 session support
+	optdepends = pipewire: PipeWire audio daemon for system playback capture
+	optdepends = pipewire-pulse: per-application stream listing via pactl
+	optdepends = wayland: Wayland session support
+	optdepends = xdg-desktop-portal: native save dialogs, global shortcuts, and notifications
+	provides = santhra
+	conflicts = santhra
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/sankity/santhra/releases/download/v1.0.0/santhra-1.0.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 7321042fc3451bbf3f5ffef01eaf20ee64e835f05b7c54dd59e95e62a73eb4bd
+
+pkgname = santhra-bin
