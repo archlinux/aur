@@ -1,7 +1,7 @@
 # Maintainer: Koutheir Attouchi <koutheir at gmail dot com>
 # Maintainer: zer0def <zer0def@github>
 pkgname=cloud-hypervisor-bin
-pkgver=54.0
+pkgver=55.0
 pkgrel=1
 pkgdesc="A Virtual Machine Monitor for modern Cloud workloads"
 url="https://github.com/cloud-hypervisor/cloud-hypervisor"
@@ -29,17 +29,17 @@ if [[ "$CARCH" == 'x86_64' ]]; then
         "https://github.com/cloud-hypervisor/cloud-hypervisor/releases/download/v${pkgver}/ch-remote-static"
         "https://github.com/cloud-hypervisor/cloud-hypervisor/releases/download/v${pkgver}/cloud-hypervisor-static"
     )
-    sha256sums+=('978dbc10deae6c83beb119b8187f968e4b2963b73ef7163cac791c8c1522dfee'
-            'acd5be240d5c73373effbe818908fc03e313ec8486237904bff11d93b71b1c83'
-            '4f4f98a3d661a40f3e5272627cc895a1b2e525f2f6bedf5f895f9cd21ba5c65b')
+    sha256sums+=('da4c4093d276b8da85422d73c004233fcc82442ca06d5cd094c9683179e9fd16'
+            '2a77651c6a628a5a0edf9ec07b79a2996104577662489ec670ae65511f17ba69'
+            'ce7133bf535ed5a4e2a63ea1f26025445a5b1241f73ddfb81ff2fbcb2e803a59')
 
 elif [[ "$CARCH" == 'aarch64' ]]; then
     source+=(
         "ch-remote-static::https://github.com/cloud-hypervisor/cloud-hypervisor/releases/download/v${pkgver}/ch-remote-static-${CARCH}"
         "cloud-hypervisor-static::https://github.com/cloud-hypervisor/cloud-hypervisor/releases/download/v${pkgver}/cloud-hypervisor-static-${CARCH}"
     )
-    sha256sums+=('44521d7415eb45ac3188e1d90ab3b12f689e6548606df779ec87c4fcce297d9e'
-                 'e8a6d9786ea678e739f1a386682846e93742dcb9c7b6e3e0c62e3bda6cff0ef3')
+    sha256sums+=('b637ca7ecba7e1cbe020926a1137504ad59ff7936f005fe593a9d0353e8583fb'
+                 '446de7552dacc83bc86d1137e7ffa7c2d204cdda4850eac4f2d2666d63c0f697')
 fi
 
 package() {
