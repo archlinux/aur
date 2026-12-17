@@ -41,4 +41,5 @@ build() {
 package() {
     cd "gendex/build"
     ninja install
+    mv -v "${pkgdir}/usr/share/licenses/gendex" "${pkgdir}/usr/share/licenses/${pkgname}"
 }
