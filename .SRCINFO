@@ -1,6 +1,6 @@
 pkgbase = wireview-hwmon
 	pkgdesc = WireView Pro II and WireView II hwmon daemon, CLI and DKMS kernel module
-	pkgver = 2.0.0
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://github.com/emaspa/wireview-hwmon
 	arch = x86_64
@@ -8,10 +8,10 @@ pkgbase = wireview-hwmon
 	license = GPL-2.0-only
 	makedepends = gcc
 	options = !debug
-	source = wireview-hwmon-2.0.0.tar.gz::https://github.com/emaspa/wireview-hwmon/archive/refs/tags/v2.0.0.tar.gz
+	source = wireview-hwmon-2.0.1.tar.gz::https://github.com/emaspa/wireview-hwmon/archive/refs/tags/v2.0.1.tar.gz
 	source = wireview-hwmon.sysusers
 	source = wireview-hwmon.tmpfiles
-	sha256sums = ef9b3e888a0667eae397bd29ff9e1227764dd71babf9c83b600ebbcbccd44a6a
+	sha256sums = afdc5c2edd9f54e584e49deb45f001bf8601edbc4ba0a176be55a6e60d0130da
 	sha256sums = dec7ef8e8cc0bcfb7a692a0484b9df3fbd8909f89ee63658f1c3f77ab20d7660
 	sha256sums = 01ca092a9409307d362c4edbe4421d21837b02f7de443cc34c053284952407cf
 
