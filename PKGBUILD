@@ -6,7 +6,7 @@
 
 _basename=koharu
 pkgname=${_basename}-bin
-pkgver=0.123.0
+pkgver=0.123.1
 pkgrel=1
 pkgdesc="Manga translation tools"
 arch=("x86_64" "aarch64")
@@ -23,11 +23,11 @@ options=("!debug")
 makedepends=("libarchive")
 
 _release="${url}/releases/download/${pkgver}"
-source_x86_64=("${_basename}-${pkgver}-x86_64.deb::${_release}/Koharu_0.123.0_amd64.deb")
-source_aarch64=("${_basename}-${pkgver}-aarch64.deb::${_release}/Koharu_0.123.0_arm64.deb")
+source_x86_64=("${_basename}-${pkgver}-x86_64.deb::${_release}/Koharu_0.123.1_amd64.deb")
+source_aarch64=("${_basename}-${pkgver}-aarch64.deb::${_release}/Koharu_0.123.1_arm64.deb")
 
-sha256sums_x86_64=('064386de06c213fbf0045c5702a3c9e48e1f70ba19faa225ba89a3171673f0a7')
-sha256sums_aarch64=('d5a67653d2143f1e5cccdad382195d1023eb7ab804ed108b437cc6af9359c0e0')
+sha256sums_x86_64=('59dd31a340c6f4a3919697c04088f8932bc4e75b73910b0d77f5ff632140e44d')
+sha256sums_aarch64=('f502636a5882ebf8faf876e798b3e98e60e9cada996317759ae6816e6845ec60')
 
 package() {
   bsdtar -xf "$srcdir/${_basename}-${pkgver}-${CARCH}.deb" 'data.tar.*'

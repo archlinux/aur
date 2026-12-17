@@ -1,6 +1,6 @@
 pkgbase = koharu-bin
 	pkgdesc = Manga translation tools
-	pkgver = 0.123.0
+	pkgver = 0.123.1
 	pkgrel = 1
 	url = https://github.com/koharu-rs/koharu
 	arch = x86_64
@@ -18,9 +18,9 @@ pkgbase = koharu-bin
 	provides = koharu
 	conflicts = koharu
 	options = !debug
-	source_x86_64 = koharu-0.123.0-x86_64.deb::https://github.com/koharu-rs/koharu/releases/download/0.123.0/Koharu_0.123.0_amd64.deb
-	sha256sums_x86_64 = 064386de06c213fbf0045c5702a3c9e48e1f70ba19faa225ba89a3171673f0a7
-	source_aarch64 = koharu-0.123.0-aarch64.deb::https://github.com/koharu-rs/koharu/releases/download/0.123.0/Koharu_0.123.0_arm64.deb
-	sha256sums_aarch64 = d5a67653d2143f1e5cccdad382195d1023eb7ab804ed108b437cc6af9359c0e0
+	source_x86_64 = koharu-0.123.1-x86_64.deb::https://github.com/koharu-rs/koharu/releases/download/0.123.1/Koharu_0.123.1_amd64.deb
+	sha256sums_x86_64 = 59dd31a340c6f4a3919697c04088f8932bc4e75b73910b0d77f5ff632140e44d
+	source_aarch64 = koharu-0.123.1-aarch64.deb::https://github.com/koharu-rs/koharu/releases/download/0.123.1/Koharu_0.123.1_arm64.deb
+	sha256sums_aarch64 = f502636a5882ebf8faf876e798b3e98e60e9cada996317759ae6816e6845ec60
 
 pkgname = koharu-bin
