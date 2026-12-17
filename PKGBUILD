@@ -4,7 +4,7 @@
 
 pkgname=dotnet-system-clientmodel
 _nugetid=System.ClientModel
-pkgver=1.17.1
+pkgver=1.18.0
 pkgrel=1
 pkgdesc="Building blocks for .NET clients that call cloud services, System.ClientModel (NuGet package)"
 arch=(any)
@@ -17,11 +17,11 @@ makedepends=(
 )
 # The commit the package was published from, and the official build of it, whose date and build
 # number the file version of its assemblies encodes
-_commit="05cae762e10937d4d92d99d00fca961a406e0d2f"
-_officialbuildid="20261214.3"
+_commit="bc88be33b63fbaa1a9f6e922ec65df8c8e3fd241"
+_officialbuildid="20261216.5"
 source=("azure-sdk-for-net-$_commit.tar.gz::$url/archive/$_commit.tar.gz")
-sha512sums=('1bc924dd09d387427d05f3bbca8a198e95e615178fec1be279eaef3913fd6cdd502e3d6916442c5c638ceaa04da8d2d21de27c66e840aab6e7d86460dc007346')
-b2sums=('2ccf033a1ec586ed7d0a61b4abeb45b519e35b9c69ffcebd04f2bfb2cfe6911239e13d9b3a49b4c30cc148766b8fb85745c88d7026bd9bdb511f6692ca7505f3')
+sha512sums=('7dc5eaff3d0c52c8d71aa4fa580498705f33db484afcd649e1da698c29ac6d2ac70db4d50efce9ab30fc07c9f0ea3e63e91aed2ab25921366237ccd36c0cb646')
+b2sums=('caa41baea638e19927bb1e7014a2938031060dba9a386e4cd11344b59ff55bf09e0c13a00a46c35dca16c62dbc15a228b520565aeee5ac5d570af5101e7dc983')
 
 # The .NET SDK to build with: the one the installed selector names (dotnet-build-deps-10.0, or its
 # -bin variant), whose version is its SDK's (10.0.14.sdk114 for 10.0.114), rather than the newest one
