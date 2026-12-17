@@ -1,0 +1,25 @@
+pkgbase = fwts
+	pkgdesc = Firmware Test Suite: tests for ACPI, UEFI and other firmware
+	pkgver = 26.11.00
+	pkgrel = 1
+	url = https://github.com/fwts/fwts
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0-or-later
+	makedepends = autoconf
+	makedepends = automake
+	makedepends = libtool
+	makedepends = bison
+	makedepends = flex
+	makedepends = pkgconf
+	depends = glib2
+	depends = libbsd
+	depends = dtc
+	depends = json-c
+	depends = pcre2
+	depends = pciutils
+	conflicts = fwts-git
+	source = https://github.com/fwts/fwts/releases/download/V26.11.00/fwts-V26.11.00.tar.gz
+	sha256sums = d7cdacebafafa552ed9eca41c2695ce555c3ebe97101ad1b8c14b15f99bc7250
+
+pkgname = fwts
