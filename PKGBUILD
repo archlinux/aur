@@ -1,5 +1,5 @@
 pkgname=hylki-bin
-pkgver=2.1.3
+pkgver=2.2.0
 pkgrel=1
 pkgdesc="GNOME email and calendar client (upstream binary)"
 arch=('x86_64' 'aarch64')
@@ -35,8 +35,8 @@ options=('!debug' '!strip')
 _release="https://github.com/hyprlab/hylki/releases/download/v${pkgver}"
 source_x86_64=("${_release}/hylki_${pkgver}-1_amd64.deb")
 source_aarch64=("${_release}/hylki_${pkgver}-1_arm64.deb")
-sha256sums_x86_64=('23dafff2b052bd9bb51c3ddbbd82f610430ca94299626317a496836ad3502d36')
-sha256sums_aarch64=('b52ffbb08d3c3555ddbcd5678a071ce7de8fcd4f80793a2ac0c78b91a138a073')
+sha256sums_x86_64=('360bc250e364ee53ea699407f5670ba5830e18ce49dcc989fb23231eeb37ae97')
+sha256sums_aarch64=('875d30e0b2b4278e57e15300b6818cfcdebeed60a1de5e26648af7159f13794c')
 
 package() {
   bsdtar -xf data.tar.* -C "${pkgdir}" usr/bin/hylki usr/share/{applications,icons,locale,metainfo}

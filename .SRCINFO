@@ -1,6 +1,6 @@
 pkgbase = hylki-bin
 	pkgdesc = GNOME email and calendar client (upstream binary)
-	pkgver = 2.1.3
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://hylki.hyprlab.co
 	arch = x86_64
@@ -26,14 +26,14 @@ pkgbase = hylki-bin
 	optdepends = nautilus-python: attach files from GNOME Files
 	optdepends = org.freedesktop.secrets: store credentials and the mail cache key
 	optdepends = xdg-utils: open sign-in links when the desktop portal is unavailable
-	provides = hylki=2.1.3
+	provides = hylki=2.2.0
 	conflicts = hylki
 	conflicts = hylki-git
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/hyprlab/hylki/releases/download/v2.1.3/hylki_2.1.3-1_amd64.deb
-	sha256sums_x86_64 = 23dafff2b052bd9bb51c3ddbbd82f610430ca94299626317a496836ad3502d36
-	source_aarch64 = https://github.com/hyprlab/hylki/releases/download/v2.1.3/hylki_2.1.3-1_arm64.deb
-	sha256sums_aarch64 = b52ffbb08d3c3555ddbcd5678a071ce7de8fcd4f80793a2ac0c78b91a138a073
+	source_x86_64 = https://github.com/hyprlab/hylki/releases/download/v2.2.0/hylki_2.2.0-1_amd64.deb
+	sha256sums_x86_64 = 360bc250e364ee53ea699407f5670ba5830e18ce49dcc989fb23231eeb37ae97
+	source_aarch64 = https://github.com/hyprlab/hylki/releases/download/v2.2.0/hylki_2.2.0-1_arm64.deb
+	sha256sums_aarch64 = 875d30e0b2b4278e57e15300b6818cfcdebeed60a1de5e26648af7159f13794c
 
 pkgname = hylki-bin
