@@ -1,18 +1,18 @@
 pkgbase = zen-koan
 	pkgdesc = Display and search Zen koans from The Gateless Gate
-	pkgver = 1.1
+	pkgver = 1.2
 	pkgrel = 1
-	url = https://gitlab.com/bodhi.zazen/zen-koan
+	url = https://gitlab.com
 	arch = any
 	license = MIT
-	license = LicenseRef-Public-Domain
-	makedepends = fortune-mod
+	license = Unlicense
 	depends = bash
 	depends = fortune-mod
 	depends = gawk
 	depends = grep
 	depends = sed
-	source = https://gitlab.com/bodhi.zazen/zen-koan/-/raw/main/zen-koan-1.1.tar.xz
-	sha256sums = f703807e3e5f6629e6debd97fb4855e4379c12c3ecd62cbcb440769404f94e19
+	depends = zenity
+	source = https://gitlab.com/bodhi.zazen/zen-koan/-/archive/v1.2/zen-koan-v1.2.tar.gz
+	sha256sums = 3deafa647741a40be37f22702b81ade54b5eebe3415266ce761c7d93206d1f44
 
 pkgname = zen-koan
