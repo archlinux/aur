@@ -2,7 +2,7 @@
 
 _binname="gsa"
 pkgname="go-size-analyzer"
-pkgver=1.14.1
+pkgver=1.15.0
 pkgrel=1
 pkgdesc="A tool for analyzing the dependencies in compiled Golang binaries"
 arch=(
@@ -24,7 +24,7 @@ _pkgsrc="${pkgname}-${pkgver}"
 source=(
   "${_url}/archive/refs/tags/v${pkgver}/${_pkgsrc}.tar.gz"
 )
-b2sums=('b6815fe87ecf24d4560a86e2c904baf7540482dabf77e491c6f9168fecf449747fdf715410a161cafc9c3746b06bb5eee17d1d314b7147bdcba033c1ebe017ac')
+b2sums=('e15ded7f2d35eb489079f9e46f970353638986d336e3e4a99a19d72ea020e470566742b045a004339709cdffac9505688b96acaa3d5d9fa3cafa42c9ef2d0de9')
 
 prepare() {
   export GOMODCACHE="${srcdir}/go-mod-cache"
