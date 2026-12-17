@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=filee-bin
-pkgver=2.6.0
+pkgver=2.7.0
 pkgrel=1
 pkgdesc="Offline file converter for images, PDF, Office, HWP, video, audio, e-books and archives (upstream binary)"
 arch=('x86_64' 'aarch64')
@@ -31,10 +31,10 @@ source=("com.filee.app.desktop")
 sha256sums=('7924b339c9845b737fc76dc5f779f6d4d63a606990fcccfa40052d4e5a46b596')
 
 source_x86_64=("https://github.com/KnifeLemon/Filee/releases/download/v${pkgver}/Filee-${pkgver}-linux-x64.tar.gz")
-sha256sums_x86_64=('5b2522ed54022e089ee77fe0bfdc1b9046e9b2b3582c9d04c51af877856662c9')
+sha256sums_x86_64=('1f0c014056cef1d7b5adef68702d5f0446db94dbc8d421fbd280df9fb1fe0e6f')
 
 source_aarch64=("https://github.com/KnifeLemon/Filee/releases/download/v${pkgver}/Filee-${pkgver}-linux-arm64.tar.gz")
-sha256sums_aarch64=('0d16bd1bef4f09a8cdd89d79f97f13e5b07419a8aa7913d13eb04c6696af0baa')
+sha256sums_aarch64=('c245d58861b099986d2c90d5a1ce7ace9d1ee5f628592f0d1c459fbc7d0bfa15')
 
 package() {
   local _dir="$srcdir/Filee-${pkgver}-linux-x64"
