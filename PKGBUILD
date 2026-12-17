@@ -1,6 +1,6 @@
 # Maintainer: Jon Kinney <jon@headway.io>
 pkgname=hyprcorrect
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="Keyboard-driven desktop spelling and typo corrector (Hyprland-first)"
 arch=('x86_64' 'aarch64')
@@ -31,7 +31,7 @@ optdepends=(
     'polkit: authenticate explicit Docker actions when the system socket is restricted'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/jondkinney/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b3da65f9dcfe0188d17983b587095ce51c0793c22150b6b57296d3247adf7551')
+sha256sums=('2e7f9d8e4eb22223478d2b16ae5144a7894ec112fccd2d95a9486dd4b2466c45')
 
 prepare() {
     cd "$pkgname-$pkgver"
