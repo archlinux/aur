@@ -1,19 +1,19 @@
 pkgbase = imagenormalizer-bin
 	pkgdesc = A cross-platform command-line batch-processing tool that resizes and compresses images.
-	pkgver = 1.2026.11.11
+	pkgver = 1.2026.12.16
 	pkgrel = 1
 	url = https://github.com/mihnea-radulescu/imagenormalizer
 	arch = aarch64
 	arch = x86_64
-	license = GPL-3.0-only
-	depends = dotnet-runtime>=10
-	provides = imagenormalizer=1.2026.11.11
+	license = Apache-2.0
+	depends = dotnet-runtime>=11
+	provides = imagenormalizer=1.2026.12.16
 	conflicts = imagenormalizer
 	options = !strip
 	options = staticlibs
-	source_aarch64 = imagenormalizer-1.2026.11.11-aarch64.tar.gz::https://github.com/mihnea-radulescu/imagenormalizer/releases/download/1.2026.11.11/ImageNormalizer_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 6d8b2862c8fc66cc0bb4bfa7ce647f632784cbb268cb01765ca4c1c8ba19b0db
-	source_x86_64 = imagenormalizer-1.2026.11.11-x86_64.tar.gz::https://github.com/mihnea-radulescu/imagenormalizer/releases/download/1.2026.11.11/ImageNormalizer_Linux_x64.tar.gz
-	sha256sums_x86_64 = 09a2908dd4f8b7916182df00385a5e5b3d8385ba775c21eb95958c14bbe4640d
+	source_aarch64 = imagenormalizer-1.2026.12.16-aarch64.tar.gz::https://github.com/mihnea-radulescu/imagenormalizer/releases/download/1.2026.12.16/ImageNormalizer_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 745ad4b90d1e57b30a9f793a27c70500a2f35a97dd05b156819fad387c53c4f7
+	source_x86_64 = imagenormalizer-1.2026.12.16-x86_64.tar.gz::https://github.com/mihnea-radulescu/imagenormalizer/releases/download/1.2026.12.16/ImageNormalizer_Linux_x64.tar.gz
+	sha256sums_x86_64 = a1e56e0cebb8b733e134783c41969324ab79e858cde8cf2d864d43cc12b1d2de
 
 pkgname = imagenormalizer-bin
