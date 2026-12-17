@@ -1,6 +1,6 @@
 # Maintainer: Papilot <https://github.com/PapilotAI/papilot>
 pkgname=papilot-bin
-pkgver=0.17.2
+pkgver=0.18.0
 pkgrel=1
 pkgdesc='A desktop workspace for reading and editing LaTeX papers'
 arch=('x86_64')
@@ -16,7 +16,7 @@ _deb="Papilot-${pkgver}-linux-amd64.deb"
 source=("https://github.com/PapilotAI/papilot/releases/download/v${pkgver}/${_deb}"
         'papilot' 'LICENSE')
 noextract=("${_deb}")
-sha256sums=('6d1b4f04dae0fdf80d1b4d667bfb93b6c486302b17bf73caa01cc145a0b04e69'
+sha256sums=('165e168ccdf592f543e2b5443fbed97035c5babf8c6ab7f2719aa87086e630dd'
             'ad622fa0b5b6747d3b3c366cacde6b390a0ac491e414be4e2a9a8ab67a8e5d27'
             '65b0962d74726bf248ac48e02f7e794422146edd860786fd84f6d647e78c26f7')
 options=('!strip' '!debug')
