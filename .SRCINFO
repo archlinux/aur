@@ -1,6 +1,6 @@
 pkgbase = ellipsus-bin
 	pkgdesc = Write like a human
-	pkgver = 0.1.19
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://ellipsus.com/
 	arch = any
@@ -13,11 +13,11 @@ pkgbase = ellipsus-bin
 	optdepends = gnome-keyring: a Secret Service to keep the session in
 	provides = ellipsus
 	conflicts = ellipsus
-	noextract = ellipsus_0.1.19_amd64.deb
-	source = https://apt.ellipsus.com/pool/main/ellipsus_0.1.19_amd64.deb
+	noextract = ellipsus_0.2.0_amd64.deb
+	source = https://apt.ellipsus.com/pool/main/ellipsus_0.2.0_amd64.deb
 	source = ellipsus.sh
 	source = terms-of-service.txt
-	sha256sums = b19d238a83297c6fb59d241d45e147abf1bc8537c06b2852a78a59448a64e4f9
+	sha256sums = 6500e14f8debde77b305cfa2a7c22b732872a148205db047202fb26c15d3e810
 	sha256sums = 3abe1daca234bdd4a2b1f4e021990f6259bee4afdc380c6454333f20a6ff7c53
 	sha256sums = f79d63fa6be411cb07016ffd1120ae93f1ac7f0db17ad648bb3414e5f21a47c0
 

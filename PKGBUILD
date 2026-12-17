@@ -1,7 +1,7 @@
 # Maintainer: Ellipsus GmbH <support at ellipsus dot com>
 
 pkgname=ellipsus-bin
-pkgver=0.1.19
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Write like a human'
 arch=('any')
@@ -24,7 +24,7 @@ source=(
   'terms-of-service.txt'
 )
 noextract=("${_deb}")
-sha256sums=('b19d238a83297c6fb59d241d45e147abf1bc8537c06b2852a78a59448a64e4f9' '3abe1daca234bdd4a2b1f4e021990f6259bee4afdc380c6454333f20a6ff7c53' 'f79d63fa6be411cb07016ffd1120ae93f1ac7f0db17ad648bb3414e5f21a47c0')
+sha256sums=('6500e14f8debde77b305cfa2a7c22b732872a148205db047202fb26c15d3e810' '3abe1daca234bdd4a2b1f4e021990f6259bee4afdc380c6454333f20a6ff7c53' 'f79d63fa6be411cb07016ffd1120ae93f1ac7f0db17ad648bb3414e5f21a47c0')
 
 prepare() {
   mkdir -p deb
