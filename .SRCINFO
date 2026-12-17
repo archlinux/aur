@@ -1,6 +1,6 @@
 pkgbase = ty-bin
 	pkgdesc = Extremely fast Python type checker and language server (prebuilt binary)
-	pkgver = 1.4.0
+	pkgver = 1.5.0
 	pkgrel = 1
 	url = https://github.com/astral-sh/ty
 	arch = x86_64
@@ -9,17 +9,17 @@ pkgbase = ty-bin
 	license = MIT
 	depends = glibc
 	depends = libgcc
-	provides = ty=1.4.0
+	provides = ty=1.5.0
 	conflicts = ty
 	options = !strip
 	options = !debug
-	source = LICENSE-1.4.0::https://raw.githubusercontent.com/astral-sh/ty/d4c667b08fb337e0270f2ddebfd254b75c371803/LICENSE
+	source = LICENSE-1.5.0::https://raw.githubusercontent.com/astral-sh/ty/0942e1bcb2317ba81e6d109671fc8c5b3927ecea/LICENSE
 	sha256sums = 860e3d7a86b84e6a7012c7a635fc64df475cebc6cce34dfeb73a5982ec58176c
-	source_x86_64 = ty-bin-1.4.0-x86_64.tar.gz::https://github.com/astral-sh/ty/releases/download/1.4.0/ty-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 73f8cb4e670ea6467568dc3d2314b8180794b32fe8cfa61e983465df8598dc15
-	source_aarch64 = ty-bin-1.4.0-aarch64.tar.gz::https://github.com/astral-sh/ty/releases/download/1.4.0/ty-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = b2185a4dff24defd8e21841d9767ccf6692649afcaaa5cc363c363cf7912de17
-	source_armv7h = ty-bin-1.4.0-armv7h.tar.gz::https://github.com/astral-sh/ty/releases/download/1.4.0/ty-armv7-unknown-linux-gnueabihf.tar.gz
-	sha256sums_armv7h = 471f84d1bf687d8323d2c81f11baa0c90a73464ce3f9dfb729d695a59dc47748
+	source_x86_64 = ty-bin-1.5.0-x86_64.tar.gz::https://github.com/astral-sh/ty/releases/download/1.5.0/ty-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = de0fbbcdecc1de7c6afc6f27719e342786113836ee1dc493c998b5a311e95e2e
+	source_aarch64 = ty-bin-1.5.0-aarch64.tar.gz::https://github.com/astral-sh/ty/releases/download/1.5.0/ty-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = c36bc9968dcc9dd8788bd220eef0b3d988e9e160cb4326ef43fb2796466eddd2
+	source_armv7h = ty-bin-1.5.0-armv7h.tar.gz::https://github.com/astral-sh/ty/releases/download/1.5.0/ty-armv7-unknown-linux-gnueabihf.tar.gz
+	sha256sums_armv7h = 9a379c083bca916e7ebda289c1d265be93a06237b45ffc91cd15d5cf269749c2
 
 pkgname = ty-bin
