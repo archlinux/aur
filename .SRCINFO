@@ -1,6 +1,6 @@
 pkgbase = sui-bin
 	pkgdesc = A next-generation smart contract platform with high throughput, low latency, and an asset-oriented programming model
-	pkgver = 1.85.3
+	pkgver = 1.86.1
 	pkgrel = 2
 	url = https://github.com/MystenLabs/sui
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = sui-bin
 	makedepends = fakeroot
 	provides = sui
 	conflicts = sui
-	source_x86_64 = sui-1.85.3-x86_64.tgz::https://github.com/MystenLabs/sui/releases/download/mainnet-v1.85.3/sui-mainnet-v1.85.3-ubuntu-x86_64.tgz
-	sha256sums_x86_64 = fd1d717f642cf8f5f1b19a5493d17546cc0d2efc911aff8584b1f5ce1353858d
-	source_aarch64 = sui-1.85.3-aarch64.tgz::https://github.com/MystenLabs/sui/releases/download/mainnet-v1.85.3/sui-mainnet-v1.85.3-ubuntu-aarch64.tgz
-	sha256sums_aarch64 = 6064274323ae8de161920993d88263384872fd296266b5646fcb9ac716832a5d
+	source_x86_64 = sui-1.86.1-x86_64.tgz::https://github.com/MystenLabs/sui/releases/download/mainnet-v1.86.1/sui-mainnet-v1.86.1-ubuntu-x86_64.tgz
+	sha256sums_x86_64 = 9a632333709e0b61703e0cf63def76082ebec2b14dbc33aedf734107d41139f0
+	source_aarch64 = sui-1.86.1-aarch64.tgz::https://github.com/MystenLabs/sui/releases/download/mainnet-v1.86.1/sui-mainnet-v1.86.1-ubuntu-aarch64.tgz
+	sha256sums_aarch64 = 0774521abe77948a1ea94e49c38888e73120f6751aeb97fb8fa3f9f0ab96ab94
 
 pkgname = sui-bin
