@@ -26,6 +26,11 @@ makepkg -si
 Requires `fuse3` at runtime: since 3.0 the AppImage uses the static type2
 runtime, which only needs a `fusermount` binary (no libfuse2).
 
+The launcher forces `QT_QPA_PLATFORM=xcb`: 3.0.3 started bundling Qt's native
+Wayland plugin and can abort at startup in a Wayland session, but runs fine
+through XWayland (`xorg-xwayland`). To check whether a newer version fixed it,
+run the AppImage in `/opt/appimages/` directly; if it starts, drop the variable.
+
 ## Updating to a new version
 
 nPerf's Linux downloads live at `https://repo.nperf.com/linux/nperf/`. To bump:

@@ -1,11 +1,12 @@
 pkgbase = nperf-gui-appimage
 	pkgdesc = Nperf wide-area network speed test application.
 	pkgver = 3.0.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.nperf.com/
 	arch = x86_64
 	license = LicenseRef-nPerf
 	depends = fuse3
+	optdepends = xorg-xwayland: required in Wayland sessions
 	provides = nperf-gui
 	options = !strip
 	options = !debug
