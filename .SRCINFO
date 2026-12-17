@@ -1,6 +1,6 @@
 pkgbase = evener-bin
 	pkgdesc = Coding agent with native tool-calling for OpenAI, Anthropic and Google models
-	pkgver = 0.3.46
+	pkgver = 0.3.47
 	pkgrel = 1
 	url = https://github.com/prime-radiant-inc/evener
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = evener-bin
 	provides = evener
 	conflicts = evener
 	options = !debug
-	source_x86_64 = evener-bin-0.3.46-x86_64.tar.gz::https://github.com/prime-radiant-inc/evener/releases/download/v0.3.46/evener_linux_amd64.tar.gz
-	sha256sums_x86_64 = 76373bb7f750a303579b576545f9b35c2e17a32e1496c6cab750e63de6035692
+	source_x86_64 = evener-bin-0.3.47-x86_64.tar.gz::https://github.com/prime-radiant-inc/evener/releases/download/v0.3.47/evener_linux_amd64.tar.gz
+	sha256sums_x86_64 = e95a757e17b7506d38173541b67f7903246c9615fbf298d139ebbfc385ec0372
 
 pkgname = evener-bin
