@@ -5,10 +5,10 @@
 # Maintainer: Matheus <matheusgwdl@protonmail.com>
 # Contributor: Matheus <matheusgwdl@protonmail.com>
 
-declare -r _tag="b9c4e36f76c7b20e7947cf53b0762f37ba9c9af6"
+declare -r _tag="bb2b0fd8865558d41cdf3b2dd444f4a62f893998"
 
 pkgname="matomo"
-pkgver="6.0.0"
+pkgver="6.0.1"
 pkgrel="1"
 pkgdesc="A powerful web analytics platform."
 arch=("x86_64")
@@ -54,7 +54,7 @@ source=("${pkgname}::git+${url}.git#tag=${_tag}"
     "git+https://github.com/matomo-org/tag-manager.git"
     "git+https://github.com/matomo-org/travis-scripts.git"
     "override-${pkgname}.conf")
-sha512sums=("e50f7ab304b747e9ec235ef13d54233e62cbb4a06ec2b9b99b3416d8c2222fdf6bb148de54a9cc4499bd9cb8853966f75d50f8cdb431b15a068dca250b72e4e1"
+sha512sums=("ebfffc91aa7090f66b00ee4fa564e0e55ae07473ffb902bd5dd9e6893037b53e3665440448d0f843b670ce0382b7fc3e02a76924870b8004ac34b288f97e59fe"
     "SKIP"
     "SKIP"
     "SKIP"
