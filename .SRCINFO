@@ -1,21 +1,21 @@
 pkgbase = soulfire-bin
 	pkgdesc = A frontend for the SoulFire server , with Electron while still using the official SoulFire gRPC API.
-	pkgver = 2.10.8
+	pkgver = 2.10.9
 	pkgrel = 1
 	url = https://app.soulfiremc.com/
 	arch = aarch64
 	arch = x86_64
 	license = AGPL-3.0-or-later
 	depends = electron45
-	provides = soulfire=2.10.8
+	provides = soulfire=2.10.9
 	conflicts = soulfire
 	source = soulfire.js
 	source = soulfire.sh
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
-	source_aarch64 = soulfire-2.10.8-aarch64.pacman::https://github.com/AlexProgrammerDE/SoulFireClient/releases/download/2.10.8/SoulFire-2.10.8-aarch64.pacman
-	sha256sums_aarch64 = b58bb61173a0de6a866cc2dd2444a077dd53862eabfae70324f91302c5022357
-	source_x86_64 = soulfire-2.10.8-x86_64.pacman::https://github.com/AlexProgrammerDE/SoulFireClient/releases/download/2.10.8/SoulFire-2.10.8-x64.pacman
-	sha256sums_x86_64 = 3d8be5af83d3328ec8b8e4d32d8c8033549732d3acb5dc07e13e687acb3341ab
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = soulfire-2.10.9-aarch64.pacman::https://github.com/AlexProgrammerDE/SoulFireClient/releases/download/2.10.9/SoulFire-2.10.9-aarch64.pacman
+	sha256sums_aarch64 = 66e647f145e4ea41e5b117be638832d3ab70e85a61a60acd825dd4b2b2bdb498
+	source_x86_64 = soulfire-2.10.9-x86_64.pacman::https://github.com/AlexProgrammerDE/SoulFireClient/releases/download/2.10.9/SoulFire-2.10.9-x64.pacman
+	sha256sums_x86_64 = 85d20d2daa297fd3f3977be0bdece13eb39f90ad1e75edf1526a71cf154bb054
 
 pkgname = soulfire-bin
