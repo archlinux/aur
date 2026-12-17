@@ -42,7 +42,7 @@ provides=('caishen-desktop' 'caishen-host')
 conflicts=('caishen-bin' 'caishen-git')
 options=('!lto')
 source=("$pkgname::git+$url#tag=v$pkgver?signed")
-sha256sums=('9871751f12f51dc97b143f32482c1e4a69784c522cdfe53ef23efcda3a58eb93')
+sha256sums=('e8e6b2bd61bca413614dba2112bc4aecf9db588a1133c2b00013f3de70cad316')
 validpgpkeys=('198BC500E85FE8B2C24227B90526453161165CE5')
 
 prepare() {
