@@ -2,7 +2,7 @@
 
 _pkgbase=unsloth
 pkgname="$_pkgbase-git"
-pkgver=0.1.935.beta.r166.gdb05102
+pkgver=0.1.936.beta.r83.g22f279c
 pkgrel=1
 pkgdesc='Local UI to run and train LLMs and diffusion models'
 arch=('any')
