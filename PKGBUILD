@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=detectseparation
-_pkgver=0.4.0
+_pkgver=0.5.0
 pkgname=r-${_pkgname,,}
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Detect and Check for Separation and Infinite Maximum Likelihood Estimates'
 arch=('any')
@@ -29,7 +29,7 @@ optdepends=(
   r-tinytest
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('339d4384735934466826812c2a8ece689e03b0d5d620a3cbe1602cb9f35a59de')
+sha256sums=('aaa08c308968ab7762a59075a7669b46c162c04d2ec9215670c4125342322fc9')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"

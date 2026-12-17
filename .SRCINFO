@@ -1,6 +1,6 @@
 pkgbase = r-detectseparation
 	pkgdesc = Detect and Check for Separation and Infinite Maximum Likelihood Estimates
-	pkgver = 0.4.0
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://cran.r-project.org/package=detectseparation
 	arch = any
@@ -20,7 +20,7 @@ pkgbase = r-detectseparation
 	optdepends = r-roi.plugin.glpk
 	optdepends = r-roi.plugin.neos
 	optdepends = r-tinytest
-	source = https://cran.r-project.org/src/contrib/detectseparation_0.4.0.tar.gz
-	sha256sums = 339d4384735934466826812c2a8ece689e03b0d5d620a3cbe1602cb9f35a59de
+	source = https://cran.r-project.org/src/contrib/detectseparation_0.5.0.tar.gz
+	sha256sums = aaa08c308968ab7762a59075a7669b46c162c04d2ec9215670c4125342322fc9
 
 pkgname = r-detectseparation
