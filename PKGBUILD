@@ -1,6 +1,6 @@
 # Maintainer: meanlint <meanlint@outlook.com>
 pkgname=gemini-web2api-go-bin
-pkgver=4.36.0
+pkgver=4.37.0
 pkgrel=1
 pkgdesc="Self-hosted OpenAI-compatible proxy for the Gemini web app (no API key needed), prebuilt binary"
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ source_aarch64=(
     "gemini-web2api-go::https://github.com/zexadev/gemini-web2api-go/releases/download/v${pkgver}/gemini-web2api-go_v${pkgver}_linux_arm64"
 )
 
-sha256sums_x86_64=('e3e0540aab609d577ced8ceb0a6be3c281659adec75b83e7d0f0601dfef6b4ec')
-sha256sums_aarch64=('60920950ae558233bb2a54567c35aa0e851898739d401348fce4430fb5dbcf46')
+sha256sums_x86_64=('4a5c6d8545cf8c0ac96d8a2f9278a3719a2aa469c935137bc9af3cb13c8b0afa')
+sha256sums_aarch64=('e74831b860992c975e861d42a6d2938216d64becfd9513843ce08481399ab80c')
 
 source=(
     "gemini-web2api-go.service"
