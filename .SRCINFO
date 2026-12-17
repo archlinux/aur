@@ -1,8 +1,8 @@
 pkgbase = wtwitch
 	pkgdesc = Terminal user interface for Twitch
-	pkgver = 2.6.3
+	pkgver = 2.7.0
 	pkgrel = 1
-	url = https://github.com/krathalan/wtwitch
+	url = https://codeberg.org/krathalan/wtwitch
 	changelog = CHANGELOG
 	arch = any
 	license = GPL3
@@ -15,10 +15,10 @@ pkgbase = wtwitch
 	optdepends = vlc: for watching streams
 	optdepends = youtube-dl: for watching VODs
 	optdepends = yt-dlp: for watching VODs
-	source = https://github.com/krathalan/wtwitch/archive/refs/tags/2.6.3.tar.gz
-	source = https://github.com/krathalan/wtwitch/releases/download/2.6.3/2.6.3.tar.gz.sig
+	source = https://codeberg.org/krathalan/wtwitch/archive/2.7.0.tar.gz
+	source = 2.7.0.tar.gz.sig
 	validpgpkeys = 0C6B73F391FA26F0EBCD1F75C0F9AEE56E47D174
-	sha256sums = 71e24e6f818779811b33726dd1101693df85e1821fd0aad205a9f1a9ddcee98e
-	sha256sums = b1940cdf26c9c699bbe075fdd8f29dfff958d45110ebdde2c0dfaadd2f5d283e
+	sha256sums = 46fd9ffb963ff14dda2f9082126c1e96c9f5d1ea851888bd7cfaba83eb54d250
+	sha256sums = SKIP
 
 pkgname = wtwitch
