@@ -73,7 +73,7 @@ check() {
   # it, whose paths can't be longer than 108 bytes.
   local _test_tmp
   _test_tmp=$(mktemp -d)
-  export TMPDIR="$_test_tmp"
+  local -x TMPDIR="$_test_tmp"
   # There's no test build for net10.0, run the one for net9.0 on the current runtime
   DOTNET_ROLL_FORWARD=Major dotnet test src/Json.More.Tests/Json.More.Tests.csproj --configuration Release \
     --framework net9.0
