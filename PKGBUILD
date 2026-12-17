@@ -28,7 +28,7 @@ sha256sums_aarch64=('3f2f95a3cbc5c0e0f0c46c5477aae964598f4a96ace35e8007ae30cc31a
 package(){
   # Extract package data
   bsdtar -xpf "${srcdir}/data.tar.xz" \
-    --xattrs-include='*' \
+    --xattrs \
     --numeric-owner \
     -C "${pkgdir}"
 
