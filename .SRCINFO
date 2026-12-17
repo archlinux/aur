@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-ur
 	pkgdesc = Urdu language pack for Firefox Nightly
-	pkgver = 164.0a1.20261216.095257
+	pkgver = 164.0a1.20261216.214702
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-ur
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-ur-164.0a1.20261216.095257.xpi
-	source = firefox-nightly-i18n-ur-164.0a1.20261216.095257.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.ur.langpack.xpi
-	sha256sums = c028b82592b828fe280e80a16278a771a8f0482f712d302ea2c9fa68d38d19ab
+	noextract = firefox-nightly-i18n-ur-164.0a1.20261216.214702.xpi
+	source = firefox-nightly-i18n-ur-164.0a1.20261216.214702.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.ur.langpack.xpi
+	sha256sums = 1ba1bbe71b0f9aafcb0a5fb547498651595e7ee9dafb6554c84e845dc0aae194
 
 pkgname = firefox-nightly-i18n-ur
