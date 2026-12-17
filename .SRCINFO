@@ -1,6 +1,6 @@
 pkgbase = 3code-bin
 	pkgdesc = Economical coding agent
-	pkgver = 0.9.0
+	pkgver = 0.9.1
 	pkgrel = 1
 	url = https://github.com/capocasa/3code
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = 3code-bin
 	provides = 3code
 	conflicts = 3code
 	options = !debug
-	source_x86_64 = 3code-bin-0.9.0-x86_64.tar.gz::https://github.com/capocasa/3code/releases/download/0.9.0/3code-linux-amd64.tar.gz
-	sha256sums_x86_64 = baf3d70d1970ead925afd4a9f090a55aadfff65fe389479c99c901cecb171f04
-	source_aarch64 = 3code-bin-0.9.0-aarch64.tar.gz::https://github.com/capocasa/3code/releases/download/0.9.0/3code-linux-arm64.tar.gz
-	sha256sums_aarch64 = 5f3dc3d2fca6494a20b54a2bfa62e2ed51438c88405be3e346bcea2e424ae896
+	source_x86_64 = 3code-bin-0.9.1-x86_64.tar.gz::https://github.com/capocasa/3code/releases/download/0.9.1/3code-linux-amd64.tar.gz
+	sha256sums_x86_64 = 1c2115c4076efb922de7a94b0fc4558817ad59171682f524e1f2af8a5d1edeb0
+	source_aarch64 = 3code-bin-0.9.1-aarch64.tar.gz::https://github.com/capocasa/3code/releases/download/0.9.1/3code-linux-arm64.tar.gz
+	sha256sums_aarch64 = 181615415aa6972303c1b2fd9f347110465793415261ab1b184e97cc6e8d39c6
 
 pkgname = 3code-bin
