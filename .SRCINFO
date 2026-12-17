@@ -8,6 +8,6 @@ pkgbase = make-ls
 	license = MIT
 	makedepends = go
 	source = make-ls-0.1.27.tar.gz::https://github.com/owenrumney/make-ls/archive/refs/tags/v0.1.27.tar.gz
-	sha256sums = 619f37cb1d62b73b455dba1159a0dbe6befc7d23711691f779c694650de523cc
+	sha256sums = d26b33a7868ccbbdcf0feb5d69d960643285582b31920d5fcf7cbb11be853d31
 
 pkgname = make-ls
