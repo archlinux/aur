@@ -1,6 +1,6 @@
 # Maintainer: smiley <smiley@aur.archlinux.org>
 pkgname=cosmic-ext-tweaks
-pkgver=0.2.5
+pkgver=0.2.7
 pkgrel=1
 pkgdesc="A tweaking tool for the COSMIC desktop."
 arch=('x86_64')
@@ -18,7 +18,7 @@ makedepends=(
 )
 conflicts=('cosmic-ext-tweaks-git')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/cosmic-ext-orbit/cosmic-ext-tweaks/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('bb8f7fa84315149f84e38ddf6d969c8d397c3ce3cbf5e04c918e5ee949505da6')
+sha256sums=('0bdd880edb0a0db77cea4398826fbdb2a2505ca9b7b09f287b2808f28a6cd427')
 
 prepare() {
   cd cosmic-ext-tweaks-$pkgver
