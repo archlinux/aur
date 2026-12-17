@@ -5,8 +5,9 @@ post_install() {
 	     # sudo -u postgres createuser mosaico
 	     # sudo -u postgres createdb -O mosaico mosaico
 	   For an instance elsewhere, set [database] in /etc/mosaicod/config.toml.
-	   Then start the daemon and its daily store cleanup:
-	     # systemctl enable --now mosaicod.service mosaico-cleanup.timer
+	   Then start the daemon and its daily store cleanup and optimization:
+	     # systemctl enable --now mosaicod.service mosaico-cleanup.timer \\
+	         mosaico-store-optimizer.timer
 	   API keys are off, so anyone who can reach the daemon can read and write
 	   data. To require them, set api_key_enabled = true under [server],
 	   restart mosaicod.service and create a key:

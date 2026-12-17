@@ -1,0 +1,10 @@
+[Unit]
+Description=Mosaico store optimizer
+Documentation=https://docs.mosaico.dev/daemon/store_optimizer
+After=network-online.target postgresql.service mosaicod.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=mosaico
+ExecStart=/usr/bin/mosaicod store-optimizer --time-interval 0
