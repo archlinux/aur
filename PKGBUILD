@@ -1,6 +1,6 @@
 # Maintainer: Rotko Networks <noc@rotko.net>
 pkgname=warlok-bin
-pkgver=0.9.7
+pkgver=0.9.8
 pkgrel=1
 pkgdesc="Free multiplayer arena brawler: knock warlocks into the lava (WC3 Warlocks spirit, free party rave theme)"
 arch=('x86_64')
@@ -10,7 +10,7 @@ provides=('warlok')
 conflicts=('warlok')
 depends=('webkit2gtk-4.1' 'gtk3' 'libsoup3' 'hicolor-icon-theme')
 source=("warlok-linux-x64-$pkgver.tar.gz::https://github.com/rotkonetworks/warlok-releases/releases/download/desktop-v$pkgver/warlok-linux-x64.tar.gz")
-sha256sums=('d9f7bb40c5d2f07a7730b47e86175db4fe133cef4fbf40e65b028506014c0895')
+sha256sums=('11ed7ff859c35dc53ac61620234dc1b2da2581b818339e6d41f84e3068c5cbd3')
 
 package() {
     install -Dm755 "$srcdir/warlok/warlok" "$pkgdir/usr/bin/warlok"
