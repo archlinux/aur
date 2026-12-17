@@ -1,0 +1,16 @@
+pkgbase = ssh-agent-fs
+	pkgdesc = Read-only FUSE filesystem exposing SSH agent public keys as predictable files
+	pkgver = 1.0.3
+	pkgrel = 1
+	url = https://github.com/shinsterneck/ssh-agent-fs
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	depends = fuse3
+	depends = gcc-libs
+	depends = glibc
+	source = ssh-agent-fs-1.0.3.tar.gz::https://github.com/shinsterneck/ssh-agent-fs/archive/refs/tags/v1.0.3.tar.gz
+	sha256sums = 16a51db8ea7ce795d2b07616186baba9dace94f681c0e951196769511d673f95
+
+pkgname = ssh-agent-fs
