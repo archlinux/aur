@@ -1,6 +1,6 @@
 pkgbase = cosmic-ext-applet-logomenu
 	pkgdesc = Logo Menu applet for the COSMIC desktop
-	pkgver = 0.8.0
+	pkgver = 0.9.1
 	pkgrel = 1
 	url = https://github.com/cosmic-utils/cosmic-ext-applet-logomenu
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = cosmic-ext-applet-logomenu
 	depends = cosmic-applets
 	provides = cosmic-ext-applet-logomenu
 	conflicts = cosmic-ext-applet-logomenu-git
-	source = https://github.com/cosmic-utils/cosmic-ext-applet-logomenu/archive/v0.8.0.tar.gz
-	sha256sums = 9e0c3dfd9faeddc70229791f23961c9f91851427afc74ae3f9f58f651025c1b8
+	source = https://github.com/cosmic-utils/cosmic-ext-applet-logomenu/archive/v0.9.1.tar.gz
+	sha256sums = 57fae5236cbf7203094f841c5204fded8c5c8712c02f7b9e352a3d678d2adf35
 
 pkgname = cosmic-ext-applet-logomenu
