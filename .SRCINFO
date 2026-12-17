@@ -1,6 +1,6 @@
 pkgbase = waywallen
 	pkgdesc = Wallpaper Manager for Linux.
-	pkgver = 0.6.3
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/waywallen/waywallen
 	arch = x86_64
@@ -8,15 +8,13 @@ pkgbase = waywallen
 	makedepends = git
 	makedepends = cmake
 	makedepends = cargo
-	makedepends = lito>=0.8.5
+	makedepends = lito>=0.8.21
 	makedepends = clang>=22
 	makedepends = lld
 	makedepends = llvm
 	makedepends = vulkan-headers
 	makedepends = ninja
-	makedepends = qt6-tools
-	makedepends = git-lfs
-	makedepends = qt6-shadertools
+	makedepends = protobuf
 	depends = libgcc
 	depends = libstdc++
 	depends = glibc
@@ -24,30 +22,34 @@ pkgbase = waywallen
 	depends = mesa
 	depends = sqlite
 	depends = vulkan-icd-loader
+	depends = wayland
+	depends = libx11
+	depends = libxcb
+	depends = libxext
+	depends = libxkbcommon
+	depends = libxrandr
+	depends = libxrender
+	depends = fontconfig
+	depends = harfbuzz
+	depends = freetype2
+	depends = expat
+	depends = icu
 	depends = openssl
-	depends = libxml2
-	depends = qt6-base
-	depends = qt6-declarative
-	depends = qt6-grpc
-	depends = qt6-websockets
+	depends = glslang
 	depends = zstd
 	depends = lua
 	optdepends = waywallen-display: Required for layer-shell based compositors
 	options = !lto
-	source = git+https://github.com/waywallen/waywallen.git#tag=v0.6.3
-	source = git+https://github.com/litocpp/luato.git#commit=500fa77514f1ea32c9dffd1d68a16ab5bd31e069
-	source = git+https://github.com/hypengw/wavsen.git#commit=a93fbd8f61a8dcaccbd817bcffc38db2ddf3d119
-	source = git+https://github.com/hypengw/QExtra.git#commit=9497df3060a8b406d5f00743cbc2ebf09c0ba8df
-	source = git+https://github.com/vecren/vecgltf.git#commit=573de6bd6f4be883e5a5c8c8085621455c062491
-	source = git+https://github.com/vecren/vrento.git#commit=ecf0509f10ce61f124e787777f87b026ab5b6d43
-	source = git+https://github.com/hypengw/QmlMaterial.git#commit=712fb288660c470e7883b590569f5ec06f25a24c
-	sha256sums = c2a0154cd7ee3a28307ba6ef9dcd757003248010f87a68e32b613d01280132e9
-	sha256sums = 03c85e20d4a80e20552f6f2e6655409d68ebaac554dd0044e4c0b150a386f355
-	sha256sums = 9d6a8347f623fd1eac1b527585a5344305084cdb266f54af4e9da61b5108f5e3
-	sha256sums = 77faa4eee4ecea3eef6a1848d3c22e6cececbe68e33f4f9ed9cff4f8fc7d605d
-	sha256sums = d91f9736bc0445592316a2f956a95c17da5fcaa21f7f79f8af319c040a1cee61
-	sha256sums = 4c46799da28f2ad621d35eee7587fd2574ec3c50721e83f389474d0f98c45cbc
-	sha256sums = e2be7ff53b4b21abd6c4ce518f7023ccdd56a6c99bd3280a5a4d811a051f172c
+	source = git+https://github.com/waywallen/waywallen.git#tag=v0.7.1
+	source = git+https://github.com/litocpp/luato.git#commit=54e82be9a191dda866eeb6809b5081ca3af67c89
+	source = git+https://github.com/hypengw/wavsen.git#commit=d1dadc03071c291fdc3b21b76ee51f4eb64d43a5
+	source = git+https://github.com/vecren/vecgltf.git#commit=9eb0c20c6e95fb21f9b74f8c027e8e7abd349137
+	source = git+https://github.com/vecren/vui-material3.git#commit=4570a089d319c449e8195ca91c515805ff10a214
+	sha256sums = 9b8e5edc778faaf1722661b6953de0343d520a8768bc84bcca37fc9b06ab4b32
+	sha256sums = 5fb52d1018d8817b50efc42a3048eca51a09d9e8a16f5d3f88d01b8c680d7668
+	sha256sums = de15ba828e2d2d2e5db773faf8294c7d4e097d31bcb846d05b2063bd1040db71
+	sha256sums = 24c2961b2ea8c0783c300cbd8df965451b2c3755f86d47710ac003f05b027b41
+	sha256sums = a192f50f630852e2c81770b00b4cf0b8d424ac5522b86e56a8aceb32ab1d017f
 
 pkgname = waywallen
 	depends = libgcc
@@ -57,12 +59,20 @@ pkgname = waywallen
 	depends = mesa
 	depends = sqlite
 	depends = vulkan-icd-loader
+	depends = wayland
+	depends = libx11
+	depends = libxcb
+	depends = libxext
+	depends = libxkbcommon
+	depends = libxrandr
+	depends = libxrender
+	depends = fontconfig
+	depends = harfbuzz
+	depends = freetype2
+	depends = expat
+	depends = icu
 	depends = openssl
-	depends = libxml2
-	depends = qt6-base
-	depends = qt6-declarative
-	depends = qt6-grpc
-	depends = qt6-websockets
+	depends = glslang
 	depends = zstd
 	depends = lua
 	depends = hicolor-icon-theme
