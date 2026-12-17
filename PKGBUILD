@@ -20,19 +20,41 @@
 # QoderWake service (https://qoder.cn/).
 
 pkgname=qoderwake-cn-bin
-_upstreamver=1.3.0-cn
-pkgver=1.3.0_cn
-pkgrel=1
+_upstreamver=1.3.4-cn
+pkgver=1.3.4_cn
+pkgrel=2
 pkgdesc="QoderWake 国内版 local CLI and daemon (official prebuilt Linux runtime)"
 arch=('x86_64' 'aarch64')
 url='https://qoder.cn/'
 license=('LicenseRef-custom')
 depends=('glibc' 'python')
-makedepends=('imagemagick' 'ttf-dejavu')
 optdepends=('xdg-utils: open the QoderWake console in the default browser')
 options=('!strip' '!debug')
 provides=("${pkgname%-bin}=${pkgver}")
 conflicts=("${pkgname%-bin}")
+
+source=(
+  'qoderwake-cn-16.png'
+  'qoderwake-cn-22.png'
+  'qoderwake-cn-24.png'
+  'qoderwake-cn-32.png'
+  'qoderwake-cn-48.png'
+  'qoderwake-cn-64.png'
+  'qoderwake-cn-128.png'
+  'qoderwake-cn-256.png'
+  'qoderwake-cn-512.png'
+)
+sha256sums=(
+  '636c1f8fff821455c625aab6b670f7c839fdbf5d852d5628e36e6840cbbf7faf'
+  'a69a09dd0acb26ff7c5b27fee5fc2fd6ea097db677c8cb04a6002ef592feedda'
+  '5e670fafabd2183dea44a6527aff3db7ddaf110ed5bacd734a582be4142ac22a'
+  '4b17593f32e6cce1c1332ce5f5b44f88c0eaa551484b33b8e18c1bdec80b31da'
+  'f9526dfb32c2789b36fa4168bbfecbcf513e96e06ace309b30234d8b7b935f0b'
+  '24bfbf270386802d64aa773c45f8cd44d539972806319d20847b31b815df7feb'
+  'fc4b2a49b3e667e6b15de722468cb08b83f47afc346e74c3bd8e468d6d4d50b3'
+  '7f52fd75636876ff0ed203d6d4259eaa4740585e97297bdee2a0676818af156c'
+  '4964215522fa967de61e776ffa94c6a12afb86506fae0ddcec648602bc62229a'
+)
 
 source_x86_64=(
   "qoderwake-cn-${_upstreamver}-linux-amd64.tar.gz::https://ide.qoder.com.cn/qoderwake-cn/releases/${_upstreamver}/qoderwake-cn_${_upstreamver}_linux_amd64.tar.gz"
@@ -40,31 +62,8 @@ source_x86_64=(
 source_aarch64=(
   "qoderwake-cn-${_upstreamver}-linux-arm64.tar.gz::https://ide.qoder.com.cn/qoderwake-cn/releases/${_upstreamver}/qoderwake-cn_${_upstreamver}_linux_arm64.tar.gz"
 )
-sha256sums_x86_64=('666cf5e25442d096ee2d65b7ca433353db5f861174928b158836111be409de15')
-sha256sums_aarch64=('89a08a89e475cfba88fdd6e9b2af0d5d74c59a52ba7699caadbb751efab44a5d')
-
-# 上游两版包内的位图 logo 相同；国内版右下角合成 CN 角标以便区分（console
-# 页面本身已使用 qoderwake-icon-cn.svg）。
-_badge_icon() {
-    local src="$1" dst="$2" size="$3" label="${4:-CN}" bg="${5:-#C8102E}"
-    local bw pad ring pointsize tmp
-    bw=$(( size * 30 / 100 )); [ "$bw" -lt 7 ] && bw=7
-    pad=$(( size * 5 / 100 )); [ "$pad" -lt 1 ] && pad=1
-    ring=$(( bw / 12 )); [ "$ring" -lt 1 ] && ring=1
-    pointsize=$(( bw * 45 / 100 )); [ "${#label}" -ge 4 ] && pointsize=$(( bw * 27 / 100 ))
-    [ "$pointsize" -lt 4 ] && pointsize=4
-    tmp="$(mktemp --suffix=.png)"
-    install -dm755 "$(dirname "${dst}")"
-    magick -size "${bw}x${bw}" xc:none \
-        -fill white -draw "circle $(( bw / 2 )),$(( bw / 2 )) $(( bw / 2 )),0" \
-        -fill "${bg}" -draw "circle $(( bw / 2 )),$(( bw / 2 )) $(( bw / 2 )),${ring}" \
-        -gravity center -font DejaVu-Sans-Bold -pointsize "${pointsize}" \
-        -fill white -annotate +0+0 "${label}" "${tmp}" || return 1
-    install -dm755 "$(dirname "${dst}")"
-    magick "${src}" -resize "${size}x${size}" \
-        "${tmp}" -gravity southeast -geometry "+${pad}+${pad}" -composite "${dst}"
-    rm -f "${tmp}"
-}
+sha256sums_x86_64=('47a0281c55c731d3604f48172f2b9806653f709388ad0606776df33876afab3e')
+sha256sums_aarch64=('0c95eb6305938da32d1acec372104aa0da476e2bfc5b6412cd18032d7a4032e8')
 
 # 区域不是由登录账号决定，而是二进制内的构建期常量：上游把区域占位符替换成
 # cn/global，再由它选择域名表（qoder.com.cn / qoder.com）、homeDir 和 binaryName。
@@ -129,13 +128,11 @@ exec "${_runtime}/qoderwake-cn" "$@"
 WRAPPER
   sed -i "s|@RUNTIMEVER@|${_upstreamver}|" "${pkgdir}/usr/bin/qoderwake-cn"
 
-  # Upstream ships no desktop integration; the product is a CLI plus a local
-  # web console. Add a launcher that starts the daemon and opens that console,
-  # using the QoderWake logo bundled in the runtime.
-  _badge_icon "${srcdir}/resources/browser-connector/chrome-extension/qwork-logo-light.png" \
-    "${pkgdir}/usr/share/icons/hicolor/512x512/apps/qoderwake-cn.png" 512
-  _badge_icon "${srcdir}/resources/browser-connector/chrome-extension/icons/icon-128.png" \
-    "${pkgdir}/usr/share/icons/hicolor/128x128/apps/qoderwake-cn.png" 128
+  # Install confirmed offline artwork without adding another badge.
+  for _size in 16 22 24 32 48 64 128 256 512; do
+    install -Dm644 "${srcdir}/qoderwake-cn-${_size}.png" \
+      "${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps/qoderwake-cn.png"
+  done
 
   install -Dm755 /dev/stdin "${pkgdir}/usr/lib/qoderwake-cn/qoderwake-cn-console" <<'CONSOLE'
 #!/bin/sh
