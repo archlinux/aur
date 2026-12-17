@@ -1,13 +1,13 @@
 pkgbase = newrelic-cli
 	pkgdesc = The New Relic Command Line Interface
-	pkgver = 0.116.0
+	pkgver = 0.117.11
 	pkgrel = 1
 	url = https://github.com/newrelic/newrelic-cli
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = go
 	depends = glibc
-	source = https://github.com/newrelic/newrelic-cli/archive/v0.116.0/newrelic-cli-0.116.0.tar.gz
-	sha256sums = 3aae7cb09d01236a2ae309aac7bf8a62576209cf424ac1518878fbb6559ec02e
+	source = https://github.com/newrelic/newrelic-cli/archive/v0.117.11/newrelic-cli-0.117.11.tar.gz
+	sha256sums = 3192114601f77f835cdc1348d87eabdba903d2680ce467b90c2e7e9be97a8c72
 
 pkgname = newrelic-cli

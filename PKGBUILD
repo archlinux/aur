@@ -1,7 +1,7 @@
 # Maintainer: Mario Finelli <mario at finel dot li>
 
 pkgname=newrelic-cli
-pkgver=0.116.0
+pkgver=0.117.11
 pkgrel=1
 pkgdesc="The New Relic Command Line Interface"
 arch=(x86_64)
@@ -10,7 +10,7 @@ license=(Apache-2.0)
 depends=(glibc)
 makedepends=(go)
 source=(${url}/archive/v${pkgver}/$pkgname-$pkgver.tar.gz)
-sha256sums=('3aae7cb09d01236a2ae309aac7bf8a62576209cf424ac1518878fbb6559ec02e')
+sha256sums=('3192114601f77f835cdc1348d87eabdba903d2680ce467b90c2e7e9be97a8c72')
 
 prepare() {
   cd $pkgname-$pkgver
