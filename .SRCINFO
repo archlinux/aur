@@ -1,6 +1,6 @@
 pkgbase = spinframework-cli
 	pkgdesc = an open source framework for building and running fast, secure, and composable cloud microservices with WebAssembly
-	pkgver = 4.3.1
+	pkgver = 4.4.0
 	pkgrel = 1
 	url = https://spinframework.dev/
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = spinframework-cli
 	conflicts = fermyon-spin
 	options = !lto
 	options = !debug
-	source = https://github.com/spinframework/spin/archive/v4.3.1/spin-4.3.1.tar.gz
-	sha256sums = 66a9c57a52e51f0473f02c0dff09bc23f45906c2028cfc21fa22cee5404d1b17
+	source = https://github.com/spinframework/spin/archive/v4.4.0/spin-4.4.0.tar.gz
+	sha256sums = 9246232cac8cf16e85cbf564aa014934ec757e276dfa232d48489c713e21233d
 
 pkgname = spinframework-cli
