@@ -1,6 +1,6 @@
 pkgbase = wado-bin
 	pkgdesc = Wado programming language
-	pkgver = 0.0.53
+	pkgver = 0.0.54
 	pkgrel = 1
 	url = https://github.com/wado-lang/wado
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = wado-bin
 	provides = wado
 	conflicts = wado
 	options = !debug
-	source_x86_64 = wado-bin-0.0.53-x86_64.tar.gz::https://github.com/wado-lang/wado/releases/download/v0.0.53/wado-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 83717cf2c5b227589deaf368c72e2671570b86681295fd482213155e20788bfc
-	source_aarch64 = wado-bin-0.0.53-aarch64.tar.gz::https://github.com/wado-lang/wado/releases/download/v0.0.53/wado-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 72df0f156d0230c07c83030b0f975aa6771c779d450f5f7065363d7b98fd5278
+	source_x86_64 = wado-bin-0.0.54-x86_64.tar.gz::https://github.com/wado-lang/wado/releases/download/v0.0.54/wado-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 8f3f5685c74624b64c7f31a40e992560baca6058a6405b4f0f818b12e3e583b9
+	source_aarch64 = wado-bin-0.0.54-aarch64.tar.gz::https://github.com/wado-lang/wado/releases/download/v0.0.54/wado-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 854094ed857776e416908767c2e2fc52e32c9571a8852f3cffefec084b8cc3a2
 
 pkgname = wado-bin
