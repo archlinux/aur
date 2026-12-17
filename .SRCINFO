@@ -1,0 +1,21 @@
+pkgbase = termgram-bin
+	pkgdesc = A lightweight, keyboard-first Telegram client for the terminal (prebuilt binary)
+	pkgver = 0.1.52
+	pkgrel = 1
+	url = https://github.com/iebb/termgram
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	optdepends = xdg-utils: open files and links
+	provides = termgram
+	conflicts = termgram
+	options = !strip
+	options = !debug
+	source = termgram-0.1.52-LICENSE::https://raw.githubusercontent.com/iebb/termgram/v0.1.52/LICENSE
+	sha256sums = ae6268319b7ceffb025f8792dda0381d0e07a6614aab0354098ceb60c3cb8ae5
+	source_x86_64 = termgram-bin-0.1.52-x86_64.tar.gz::https://github.com/iebb/termgram/releases/download/v0.1.52/termgram-0.1.52-linux.tar.gz
+	sha256sums_x86_64 = e31a2de1490e9ecf2d9be55eb160877742d6b66724ccc4b1e7f5c49dad6eef83
+	source_aarch64 = termgram-bin-0.1.52-aarch64.tar.gz::https://github.com/iebb/termgram/releases/download/v0.1.52/termgram-0.1.52-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 3ad7f3bf54c50cb63283da40d19964ecfbb8543ec8936cbe4daa66113eaf7f48
+
+pkgname = termgram-bin
