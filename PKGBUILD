@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=xpipe-bin
 _pkgname=XPipe
-pkgver=25.3
+pkgver=25.4
 pkgrel=1
 pkgdesc="Access your entire server infrastructure from your local desktop."
 arch=(
@@ -24,8 +24,8 @@ source=("${pkgname%-bin}.sh")
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/download/${pkgver}/${pkgname%-bin}-installer-linux-arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/${pkgver}/${pkgname%-bin}-installer-linux-x86_64.deb")
 sha256sums=('c12f8021fc72dc6378d9f80d7fb98053918811b360aa7b15a9b102b65d0bc698')
-sha256sums_aarch64=('24f22a484e2ee99d2b5bb91a49065c924f82b8ece10fe32b3a127676dc2d8df5')
-sha256sums_x86_64=('d304c81127f99edf8f39ff1f692eb21c0f9784eaad3be10bb085983506844fd2')
+sha256sums_aarch64=('ae5714d7a5c46942569296ae67045b9251cb318f00f6f669db261d6e7b07d4cf')
+sha256sums_x86_64=('59f26b6d15ab05c768e4ddaa3e7bfefe4ee92ad5721774e349264fb5b8d7cc4c')
 _install_icons() {
 	_search_dir="${1:-$srcdir}"; _app_name="${pkgname%-bin}"
 	while IFS= read -r -d '' _icon; do
