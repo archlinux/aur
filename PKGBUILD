@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 # Contributor: Brittany Figueroa <dormwear underscore iure at crowley dot seership dot dev>
 pkgname=kpt-bin
-pkgver=1.0.1
+pkgver=1.1.1
 pkgrel=1
 pkgdesc="Automate Kubernetes Configuration Editing"
 arch=(
@@ -19,12 +19,12 @@ depends=(
 	'git'
 	'kubectl'
 )
-source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.tar.gz::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_linux_arm64-${pkgver}.tar.gz")
-source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.tar.gz::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_linux_amd64-${pkgver}.tar.gz")
-sha256sums_aarch64=('fefa41439d013ced2145ac9faf7b8b94c3e512d160cf0cb34e7b48008f522a88')
-sha256sums_x86_64=('42e30a2c6dfcffd6f65a8725bfd1052baed5aeb96d2785b29fa9c0138919eef5')
+source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.tar.gz::${_ghurl}/releases/download/cli%2Fv${pkgver}/${pkgname%-bin}_linux_arm64-${pkgver}.tar.gz")
+source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.tar.gz::${_ghurl}/releases/download/cli%2Fv${pkgver}/${pkgname%-bin}_linux_amd64-${pkgver}.tar.gz")
+sha256sums_aarch64=('d2b08f37a73877467ba87e71cfd2be472826c5a64ea561c30e4ca2e93fd50d7e')
+sha256sums_x86_64=('f84f0248a8fd190d85e1a7b00faf1837cf7cebfad89e24a3f325832cc61e5fb3')
 package() {
-    install -Dm755 "${srcdir}/${pkgname%-bin}" -t "${pkgdir}/usr/bin"
+	install -Dm755 "${srcdir}/${pkgname%-bin}" -t "${pkgdir}/usr/bin"
 	"${srcdir}/${pkgname%-bin}" completion bash > "${srcdir}/${pkgname%-bin}.bash"
 	install -Dm644 "${srcdir}/${pkgname%-bin}.bash" "${pkgdir}/usr/share/bash-completion/completions/${pkgname%-bin}"
 	if [ -f "/usr/bin/fish" ];then
@@ -35,5 +35,5 @@ package() {
 		"${srcdir}/${pkgname%-bin}" completion zsh > "${srcdir}/${pkgname%-bin}.zsh"
 		install -Dm644 "${srcdir}/${pkgname%-bin}.zsh" -t "${pkgdir}/usr/share/zsh/site-functions"
 	fi
-    install -Dm644 "${srcdir}/LICENSES.txt" -t "${pkgdir}/usr/share/licenses/${pkgname}"
+	install -Dm644 "${srcdir}/LICENSES.txt" -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }

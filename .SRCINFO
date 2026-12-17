@@ -1,6 +1,6 @@
 pkgbase = kpt-bin
 	pkgdesc = Automate Kubernetes Configuration Editing
-	pkgver = 1.0.1
+	pkgver = 1.1.1
 	pkgrel = 1
 	url = https://kpt.dev/
 	arch = aarch64
@@ -10,11 +10,11 @@ pkgbase = kpt-bin
 	depends = docker
 	depends = git
 	depends = kubectl
-	provides = kpt=1.0.1
+	provides = kpt=1.1.1
 	conflicts = kpt
-	source_aarch64 = kpt-1.0.1-aarch64.tar.gz::https://github.com/kptdev/kpt/releases/download/v1.0.1/kpt_linux_arm64-1.0.1.tar.gz
-	sha256sums_aarch64 = fefa41439d013ced2145ac9faf7b8b94c3e512d160cf0cb34e7b48008f522a88
-	source_x86_64 = kpt-1.0.1-x86_64.tar.gz::https://github.com/kptdev/kpt/releases/download/v1.0.1/kpt_linux_amd64-1.0.1.tar.gz
-	sha256sums_x86_64 = 42e30a2c6dfcffd6f65a8725bfd1052baed5aeb96d2785b29fa9c0138919eef5
+	source_aarch64 = kpt-1.1.1-aarch64.tar.gz::https://github.com/kptdev/kpt/releases/download/cli%2Fv1.1.1/kpt_linux_arm64-1.1.1.tar.gz
+	sha256sums_aarch64 = d2b08f37a73877467ba87e71cfd2be472826c5a64ea561c30e4ca2e93fd50d7e
+	source_x86_64 = kpt-1.1.1-x86_64.tar.gz::https://github.com/kptdev/kpt/releases/download/cli%2Fv1.1.1/kpt_linux_amd64-1.1.1.tar.gz
+	sha256sums_x86_64 = f84f0248a8fd190d85e1a7b00faf1837cf7cebfad89e24a3f325832cc61e5fb3
 
 pkgname = kpt-bin
