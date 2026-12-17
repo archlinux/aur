@@ -1,13 +1,13 @@
 pkgbase = pluto
 	pkgdesc = A cli tool to help discover deprecated apiVersions in Kubernetes
-	pkgver = 5.24.5
+	pkgver = 5.24.7
 	pkgrel = 1
 	url = https://github.com/FairwindsOps/pluto
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = go
 	depends = glibc
-	source = pluto-5.24.5.tar.gz::https://github.com/FairwindsOps/pluto/archive/v5.24.5.tar.gz
-	sha256sums = 2ef9554f2156ce6d2eb8334f41e8c4046f59520d8813a730633a25818fece6ce
+	source = pluto-5.24.7.tar.gz::https://github.com/FairwindsOps/pluto/archive/v5.24.7.tar.gz
+	sha256sums = bb04e3d7df7869dbe3a51d81ac0ad5b6be646fedb9f1f89776912350aaf57e24
 
 pkgname = pluto
