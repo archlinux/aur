@@ -1,6 +1,6 @@
 pkgbase = zenith-bar
 	pkgdesc = The lightest beautiful status bar for Wayland: GTK4 glass themes at zero idle CPU, for Hyprland, Sway, niri and river
-	pkgver = 2.6.0
+	pkgver = 2.6.1
 	pkgrel = 1
 	url = https://github.com/CPT-Dawn/Zenith
 	install = zenith-bar.install
@@ -18,7 +18,7 @@ pkgbase = zenith-bar
 	optdepends = ttf-inter: the recommended UI font
 	optdepends = hoarder: clipboard history for the clipboard module
 	options = !lto
-	source = zenith-bar-2.6.0.tar.gz::https://github.com/CPT-Dawn/Zenith/archive/refs/tags/v2.6.0.tar.gz
-	sha256sums = 28b937d7e44fb86a409bfadca30041a9bf22c8f4da8baa5aca80c7c245a0e370
+	source = zenith-bar-2.6.1.tar.gz::https://github.com/CPT-Dawn/Zenith/archive/refs/tags/v2.6.1.tar.gz
+	sha256sums = 9ecc55c27875654dc7c4f8ee982d38b77bb6bff7187bca22671503435cd820ab
 
 pkgname = zenith-bar
