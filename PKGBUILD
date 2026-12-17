@@ -1,6 +1,6 @@
 # Maintainer: Naqua Darazaki <n.darazaki@gmail.com>
 pkgname=clockode
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=1
 pkgdesc="Simple TOTP client (2FA codes) with KeePass storage"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('gst-plugins-base' 'gst-plugins-good' 'gst-plugins-bad' 'gst-plugins-ug
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
 conflicts=()
-b2sums=('1bfce0ecdb0fd494cedd8d242bac1dfe2f3f003a59dafc73274d0fdf9e8d650404dbeb74352433db02b4f3fe3d189ecd1efc938ed871ad303c434e00cdb3a809')
+b2sums=('ae84124cc7b3b20a58b70895e0a846fc5033f3cc988e78545eeca9f2b48d9c74bda86a9ec0592c7617205659148088a927053884963c871b0dfdcf343f14e4cb')
 
 cargo_do() {
     RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target cargo "$@"
@@ -24,7 +24,7 @@ prepare() {
 build() {
     cd "$pkgname-$pkgver"
     # Use the "flatpak-camera" feature to avoid the AUR dependency on mozjpeg which doesn't currently build
-    cargo_do build --frozen --release --features flatpak-camera
+    cargo_do build --frozen --release --no-default-features --features flatpak-camera
 }
 
 package() {

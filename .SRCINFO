@@ -1,6 +1,6 @@
 pkgbase = clockode
 	pkgdesc = Simple TOTP client (2FA codes) with KeePass storage
-	pkgver = 0.4.0
+	pkgver = 0.4.1
 	pkgrel = 1
 	url = https://github.com/mariinkys/clockode
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = clockode
 	depends = gst-plugins-good
 	depends = gst-plugins-bad
 	depends = gst-plugins-ugly
-	source = clockode-0.4.0.tar.gz::https://github.com/mariinkys/clockode/archive/refs/tags/0.4.0.tar.gz
-	b2sums = 1bfce0ecdb0fd494cedd8d242bac1dfe2f3f003a59dafc73274d0fdf9e8d650404dbeb74352433db02b4f3fe3d189ecd1efc938ed871ad303c434e00cdb3a809
+	source = clockode-0.4.1.tar.gz::https://github.com/mariinkys/clockode/archive/refs/tags/0.4.1.tar.gz
+	b2sums = ae84124cc7b3b20a58b70895e0a846fc5033f3cc988e78545eeca9f2b48d9c74bda86a9ec0592c7617205659148088a927053884963c871b0dfdcf343f14e4cb
 
 pkgname = clockode
