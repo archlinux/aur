@@ -1,6 +1,6 @@
 pkgbase = gotenberg
 	pkgdesc = A developer-friendly API for converting numerous document formats into PDF files, and more!
-	pkgver = 9.15.0
+	pkgver = 9.16.0
 	pkgrel = 1
 	url = https://github.com/gotenberg/gotenberg
 	arch = i686
@@ -20,10 +20,10 @@ pkgbase = gotenberg
 	depends = perl-image-exiftool
 	depends = qpdf
 	backup = etc/default/gotenberg
-	source = https://github.com/gotenberg/gotenberg/archive/refs/tags/v9.15.0/gotenberg-9.15.0.tar.gz
+	source = https://github.com/gotenberg/gotenberg/archive/refs/tags/v9.16.0/gotenberg-9.16.0.tar.gz
 	source = gotenberg.env
 	source = gotenberg.service
-	sha256sums = f2129a2e02e4c10024bf8fecac9c1dfb9f95218fc7fff8e4bba655ef801dc5df
+	sha256sums = baa4b236580118e644ba84e34c3cc929199b46c7f9d4e37e0b8b8aafbc2cff1c
 	sha256sums = 99449d281a2228da65f976b6d836b0c04e5f5031c750dae74a36cc005ecdc514
 	sha256sums = 1b3567e2fe374ce104150d198de3fe372724d3b8510aba64716e3dcb3b37c50a
 
