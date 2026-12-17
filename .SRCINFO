@@ -1,6 +1,6 @@
 pkgbase = gitoui-bin
 	pkgdesc = Terminal Git client with an image-rendered commit graph and GitHub PRs
-	pkgver = 0.5.6
+	pkgver = 0.5.8
 	pkgrel = 1
 	url = https://github.com/NayJi7/gitoui
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = gitoui-bin
 	provides = gitoui
 	conflicts = gitoui
 	options = !strip
-	source = README-0.5.6.md::https://raw.githubusercontent.com/NayJi7/gitoui/v0.5.6/README.md
-	source = LICENSE-0.5.6::https://raw.githubusercontent.com/NayJi7/gitoui/v0.5.6/LICENSE
+	source = README-0.5.8.md::https://raw.githubusercontent.com/NayJi7/gitoui/v0.5.8/README.md
+	source = LICENSE-0.5.8::https://raw.githubusercontent.com/NayJi7/gitoui/v0.5.8/LICENSE
 	sha256sums = 7cbe1e7f4760291a83e0df7f212bdf230dfdad8d7df049aaa045fac3bf333f72
 	sha256sums = 99d61b26cd4453bbc03103277ebb8ff89f7854eade50dbf20ac68b86c1b2be05
-	source_x86_64 = gitoui-x86_64-0.5.6.tgz::https://github.com/NayJi7/gitoui/releases/download/v0.5.6/gitoui-0.5.6-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 39cf5c864473e2e27e957d06674a5e37cb9c29567c9a99b4fe3568dbf23c3dc7
-	source_aarch64 = gitoui-aarch64-0.5.6.tgz::https://github.com/NayJi7/gitoui/releases/download/v0.5.6/gitoui-0.5.6-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = af51f94cd6c6690d77946dc0024375d7a76ad7e1ddf5fb9c988fea7a57f42c41
+	source_x86_64 = gitoui-x86_64-0.5.8.tgz::https://github.com/NayJi7/gitoui/releases/download/v0.5.8/gitoui-0.5.8-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 9b2625802a081fe6bc0f1f6816abadf52bcd7ecb8bf4588bff176d7af189a1a2
+	source_aarch64 = gitoui-aarch64-0.5.8.tgz::https://github.com/NayJi7/gitoui/releases/download/v0.5.8/gitoui-0.5.8-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 6232b1afd5dba10697b8f055790ab400fe8cb4172ae330864122a80f2a8150e5
 
 pkgname = gitoui-bin
