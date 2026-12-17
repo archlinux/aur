@@ -1,6 +1,6 @@
 pkgbase = tcg-lightning-staging-bin
 	pkgdesc = Staging builds of TCG Lightning, Magic: The Gathering deck building app with Scryfall, EDHREC, Archidekt, Commander Spellbook support
-	pkgver = 0.1.38rc.18
+	pkgver = 0.1.38rc.19
 	pkgrel = 1
 	url = https://github.com/Dimfred/tcg-lightning
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = tcg-lightning-staging-bin
 	depends = gtk3
 	provides = tcg-lightning-staging
 	conflicts = tcg-lightning-staging
-	source_x86_64 = tcg-lightning-staging-bin-0.1.38rc.18-x86_64.deb::https://github.com/Dimfred/tcg-lightning/releases/download/v0.1.38-rc.18/linux-tcg-lightning-staging_0.1.38-rc.18_amd64.deb
-	sha256sums_x86_64 = 09bb5655a4763b14577e007a6e31004b7f53a37f466113c2c57cba1005dba7ae
-	source_aarch64 = tcg-lightning-staging-bin-0.1.38rc.18-aarch64.deb::https://github.com/Dimfred/tcg-lightning/releases/download/v0.1.38-rc.18/linux-tcg-lightning-staging_0.1.38-rc.18_arm64.deb
-	sha256sums_aarch64 = af6e6ba8c7217b3b0a3f60ade42824ba651920e5d2c10f8ae325e89cde96e64d
+	source_x86_64 = tcg-lightning-staging-bin-0.1.38rc.19-x86_64.deb::https://github.com/Dimfred/tcg-lightning/releases/download/v0.1.38-rc.19/linux-tcg-lightning-staging_0.1.38-rc.19_amd64.deb
+	sha256sums_x86_64 = 92383197838efb3bb628e02b62b124e681537cd6b184beecefcafb96a4e60711
+	source_aarch64 = tcg-lightning-staging-bin-0.1.38rc.19-aarch64.deb::https://github.com/Dimfred/tcg-lightning/releases/download/v0.1.38-rc.19/linux-tcg-lightning-staging_0.1.38-rc.19_arm64.deb
+	sha256sums_aarch64 = 25f6ad1a7f85430c869b3747d21a8152b3d04424bc06d6916326e515c0266a32
 
 pkgname = tcg-lightning-staging-bin
