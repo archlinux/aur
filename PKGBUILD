@@ -1,13 +1,13 @@
 # Maintainer: yobson <aur@yobson.xyz>
 pkgname=ccusage-git
-pkgver=20.0.20.r101.g813d801
+pkgver=20.1.3.r63.g6afb42d
 pkgrel=1
 pkgdesc='Analyze coding (agent) CLI token usage and costs from local data.'
 arch=(x86_64 aarch64)
 url='https://github.com/ryoppippi/ccusage'
 license=(MIT)
 depends=(gcc-libs)
-makedepends=(git cargo)
+makedepends=(git rustup)
 options=(!lto)
 source=("${pkgname}::git+${url}.git")
 cksums=(SKIP)
@@ -22,15 +22,12 @@ pkgver() {
 prepare() {
     cd "${srcdir}/${pkgname}/rust"
 
-    export RUSTUP_TOOLCHAIN=stable
-
     cargo fetch --locked --target host-tuple
 }
 
 build() {
     cd "${srcdir}/${pkgname}/rust"
 
-    export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
 
     cargo build --release --frozen --all-features
