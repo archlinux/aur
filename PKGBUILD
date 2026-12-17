@@ -1,6 +1,6 @@
 # john git@johne.lanlabs.org
 pkgname=hermes-agent-hardening
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
 pkgdesc="System hardening for Hermes Agent instances"
 arch=('any')
@@ -24,7 +24,7 @@ source=(
     'default.conf'
     'README.md'
 )
-sha256sums=('e9b25144ebd698a12612cc4277d2856d2343c98e388f0bfb1cf4e0f8acaf62ee'
+sha256sums=('b008fa352b6ff1f8113e9fba59c95f7bc1f2b3a16990713104228b911ce36ad1'
             '5834b2c66d2229f6b6012cf73c3772817edad817e09d6086d1466835993902d3'
             'cd60f3270b2403d2967f36a5bac000c8a5d3a30365329c1cfdf029147e891363'
             'ad5325226cb7ce8f6d69ad73bd6a8c364e7698d79514640eac5ff84a1b1b9106'

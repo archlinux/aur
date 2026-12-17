@@ -10,7 +10,6 @@ User=%i
 Group=%i
 WorkingDirectory=/var/lib/%i
 Environment="HOME=/var/lib/%i"
-Environment=HERMES_DISABLE_LAZY_INSTALLS=1
 ExecStart=/usr/bin/hermes gateway run
 Restart=on-failure
 RestartSec=10s
