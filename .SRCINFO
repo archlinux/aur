@@ -1,0 +1,24 @@
+pkgbase = realfilter
+	pkgdesc = PipeWire AEC and noise suppression plugins with LV2 and offline CLI
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/gotenksIN/realfilter
+	arch = x86_64
+	license = MIT
+	makedepends = clang
+	makedepends = lld
+	makedepends = llvm
+	makedepends = cmake
+	makedepends = pkgconf
+	makedepends = lv2
+	depends = fftw
+	depends = glibc
+	depends = libgcc
+	depends = libsndfile
+	depends = libpipewire
+	depends = libstdc++
+	depends = pipewire-audio
+	source = realfilter-0.1.0.tar.gz::https://github.com/gotenksIN/realfilter/archive/v0.1.0.tar.gz
+	sha256sums = ec248e5abaf2d0b2ad397f49609850d5b05092ce53b974bfe9992acbb185e9e4
+
+pkgname = realfilter
