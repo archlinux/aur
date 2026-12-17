@@ -2,7 +2,7 @@
 # Rendered by scripts/packages.sh and pushed to the AUR by packages.yml: edit it
 # in gockup's repository, never the AUR copy.
 pkgname=gockup-bin
-pkgver=0.7.1
+pkgver=0.7.2
 pkgrel=1
 pkgdesc="Mockups drawn with your real Gio components, by your model over MCP"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ optdepends=('go: add your own design system'
 options=('!strip' '!debug')
 source_x86_64=("gockup-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/gockup_linux_amd64.tar.gz")
 source_aarch64=("gockup-${pkgver}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/gockup_linux_arm64.tar.gz")
-sha256sums_x86_64=('9e6aa21fe2b854d2548fa0ccd66e37a0ba5a93ce748fdc158e29bea60cafbf40')
-sha256sums_aarch64=('cd6993255f90406072dcb3cbf8e7c6efe3d62d0a4c75e5f103666b40cea228a6')
+sha256sums_x86_64=('048e3d33cfd21f646ff30b78238e16804c3972e2664db833cedb1152db02edf6')
+sha256sums_aarch64=('5001b23684d4531ef9772af656584491a4169300e2cb93cb18526b0647e9afe4')
 
 package() {
   install -Dm755 gockup "${pkgdir}/usr/bin/gockup"
