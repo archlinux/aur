@@ -1,6 +1,6 @@
 pkgbase = screepy
 	pkgdesc = Screenshot, screen recording, OCR and QR tool for Hyprland, Sway and other layer-shell Wayland compositors
-	pkgver = 0.1.16
+	pkgver = 0.1.17
 	pkgrel = 1
 	url = https://github.com/erencanucarr/screepy
 	arch = x86_64
@@ -33,7 +33,7 @@ pkgbase = screepy
 	optdepends = curl: download the PP-OCRv5 models (screepy models --install)
 	optdepends = xdg-desktop-portal-kde: screenshots on KDE Plasma
 	options = !lto
-	source = screepy-0.1.16.tar.gz::https://github.com/erencanucarr/screepy/archive/v0.1.16.tar.gz
-	sha256sums = dc4373f37e662bbfa9dbb5acec56f4432ea56336e4b3d7379a0d26b09db3ce1d
+	source = screepy-0.1.17.tar.gz::https://github.com/erencanucarr/screepy/archive/v0.1.17.tar.gz
+	sha256sums = 05d8c7095bcc8b3a2a5542ec96bf1a972edfd1ec5666e8756231e01eb835c287
 
 pkgname = screepy
