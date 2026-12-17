@@ -1,6 +1,6 @@
 # Maintainer: cjber <cjberragan at gmail dot com>
 pkgname=kiln-agents-bin
-pkgver=0.43.1
+pkgver=0.44.0
 pkgrel=1
 pkgdesc="Native Claude and Codex session launcher with a paired phone client"
 arch=('x86_64' 'aarch64')
@@ -12,11 +12,11 @@ provides=('kiln' 'kiln-agents')
 conflicts=('kiln' 'kiln-agents')
 options=('!strip')
 source=("kiln-${pkgver}.tar.gz::https://github.com/cjber/kiln/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('6e42d6801b6986746dd378fd16d2741bf5a779bce0202f5af97efcef48c3b37d')
+sha256sums=('f0970ccf46102a43467c5fd775b1a85d8918788ab9c9585bf465bd646225ff64')
 source_x86_64=("kiln-linux-x64-${pkgver}::https://github.com/cjber/kiln/releases/download/v${pkgver}/kiln-linux-x64")
-sha256sums_x86_64=('264bbfd97c33ee56dcc4e91ce9ed9e126be3d51b2cf953d60bcefa2f0abb9c75')
+sha256sums_x86_64=('f5972f896c6fbf975133271e3f6b89d97da6fcdd73f2f390ed26e605708300e7')
 source_aarch64=("kiln-linux-arm64-${pkgver}::https://github.com/cjber/kiln/releases/download/v${pkgver}/kiln-linux-arm64")
-sha256sums_aarch64=('1c05248cd94bc8a8dd6e2fd8d14f881bbc7617556f06b9e546f74a7d9c920544')
+sha256sums_aarch64=('faffc0ad7a325f0e101b0a54bb1abe0f791573a96883d951531ef14733c72d99')
 
 package() {
   local binary=kiln-linux-x64
