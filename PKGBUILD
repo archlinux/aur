@@ -152,7 +152,7 @@ check() {
   # it, whose paths can't be longer than 108 bytes.
   local _test_tmp
   _test_tmp=$(mktemp -d)
-  export TMPDIR="$_test_tmp"
+  local -x TMPDIR="$_test_tmp"
   # Lamar, which the tests use, needs the runtime packages of .NET 8 from nuget.org, so MediatR is
   # restored (NuGet doesn't notice the changed package source mapping) and built again against them
   _nuget_config "nuget.org=https://api.nuget.org/v3/index.json" tests
