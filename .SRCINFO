@@ -1,7 +1,7 @@
 pkgbase = your-szu-life-bin
 	pkgdesc = 泥深 - 你的SZU助手
 	pkgver = 0.18.8
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/rinnein/your-szu-life
 	arch = x86_64
 	license = MIT
@@ -15,6 +15,6 @@ pkgbase = your-szu-life-bin
 	options = !strip
 	options = !debug
 	source_x86_64 = your-szu-life_linux_x64_0.18.8-release.deb::https://cnb.cool/rinnein/szu/your-szu-life/-/releases/download/canary/your-szu-life_linux_x64_0.18.8-release.deb
-	sha256sums_x86_64 = 7c2a159658ea9a10a1f547f70b9611935baf31cada36bb06003b99b5a622714e
+	sha256sums_x86_64 = 4add8d28d8e67047cd187499cbab1871db9bee6178f4e78966eaa23418e5066c
 
 pkgname = your-szu-life-bin
