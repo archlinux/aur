@@ -3,8 +3,8 @@
 # Contributor: Justin Kromlinger <hashworks@archlinux.org>
 # Contributor: Wesley Moore <wes@wezm.net>
 pkgname=mdcat
-pkgver=2.20.2
-pkgrel=2
+pkgver=2.21.0
+pkgrel=1
 pkgdesc='Sophisticated Markdown rendering for the terminal'
 arch=('i686' 'x86_64')
 url="https://github.com/BIRSAx2/mdcat"
@@ -17,7 +17,7 @@ checkdepends=('less' 'fzf')
 optdepends=('less: for mdless'
             'fzf: for mdpick')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgname-$pkgver.tar.gz")
-sha256sums=('511a20572635faa0d6b0fd1080d7336a5b38738ad6d189abe9c7a71facd3c5d7')
+sha256sums=('4063603fe1c7fc913c78dff37c03d58dd4fdc4c2681388e7a9b089fb4866a767')
 
 prepare() {
   cd "${pkgname}-${pkgname}-${pkgver}"
