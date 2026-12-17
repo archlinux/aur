@@ -1,24 +1,27 @@
 pkgbase = mailspring-bin
 	pkgdesc = A beautiful, fast and fully open source mail client.
-	pkgver = 1.26.2
+	pkgver = 2.0.2
 	pkgrel = 1
 	url = https://getmailspring.com/
 	arch = aarch64
 	arch = x86_64
 	license = GPL-3.0-only
-	depends = electron44
+	makedepends = imagemagick
+	depends = electron45
 	depends = krb5
 	depends = db5.3
-	depends = tidy
-	provides = mailspring=1.26.2
+	depends = openssl-3
+	depends = vulkan-icd-loader
+	depends = nodejs
+	provides = mailspring=2.0.2
 	conflicts = mailspring
 	source = mailspring.js
 	source = mailspring.sh
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = 0f4675ddc96a032accf82723c7b6b66007bafd18aa8d919b61e983a68fd25328
-	source_aarch64 = mailspring-1.26.2-aarch64.rpm::https://github.com/Foundry376/Mailspring/releases/download/1.26.2/mailspring-1.26.2-0.1.aarch64.rpm
-	sha256sums_aarch64 = 31ec6250dfc11a5c48a08ca26bd469b864ef92ba57b4fef2e2401e4fbfb73e39
-	source_x86_64 = mailspring-1.26.2-x86_64.rpm::https://github.com/Foundry376/Mailspring/releases/download/1.26.2/mailspring-1.26.2-0.1.x86_64.rpm
-	sha256sums_x86_64 = 94eea2db420faae4ee6a05ee65c7a6b7fa21ee19972a51bef67c02368eb30621
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
+	source_aarch64 = mailspring-2.0.2-aarch64.deb::https://github.com/Foundry376/Mailspring/releases/download/2.0.2/mailspring-2.0.2-arm64.deb
+	sha256sums_aarch64 = 50500ba39dc3239c24e82cd4f78f427fa6591d8419d1df5660f84def46c48874
+	source_x86_64 = mailspring-2.0.2-x86_64.deb::https://github.com/Foundry376/Mailspring/releases/download/2.0.2/mailspring-2.0.2-amd64.deb
+	sha256sums_x86_64 = 111fc5437de76f9abb9dd92530152294285a9917b50ba2ad72b06ab36ba32a36
 
 pkgname = mailspring-bin
