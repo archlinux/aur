@@ -1,8 +1,8 @@
 # Maintainer: cgar <notify-cgar -AT- outlook -DOT- com>
 
 pkgname='nkit'
-pkgver='3.2.2'
-pkgrel=2
+pkgver='3.2.4'
+pkgrel=1
 
 _pkgname='NKit'
 _gc_gh_ver='GrindCore-20261105-230'
@@ -28,7 +28,7 @@ source=(
 )
 
 b2sums=(
-  c6189dd319b1f323d3332bbfca1661e889de7f0a055e6696f900011be3bd903af53f126ee2e8df520e4acc8747062cc8660a30ac50803e95cbfa1f704fa956e7
+  63b0a3572ceed9421572b59ad7cf2437035692858c6769542a408aa49fc8d090ac98ae090ec409dc8a4102e8b517e7f7daa3625795fd9867fd898d42af16bbcb
   82c907161dc3b3d0f9d3c2febae077de3f31a1b9817ac3d81501a0c17c37ef0b5b73d816000133240716493a4c8bc7289eefca5677bb416a8d8ad0ba9015d670
 )
 
