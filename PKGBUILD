@@ -2,7 +2,7 @@
 # Maintainer: Marko Ivankovic <marko@ivankovic.me>
 
 pkgname=omnidiff
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Fast, robust, accurate content-aware diffing"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
 options=(!lto !debug)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9b984e5a8f044bf77e3be74d5b7a17d690be26cebfb3b6fa79d01fb62501718e')
+sha256sums=('f57924e9ff43bf56cb1e72a5420ef741c7f7680ef2f5b4fd33479250739b26a0')
 
 prepare() {
 	cd "$pkgname-$pkgver"
