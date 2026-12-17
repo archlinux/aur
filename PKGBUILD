@@ -3,7 +3,7 @@
 _pkgauthor=TheKhanj
 _pkgname=salsa
 pkgname=${_pkgname}-bin
-pkgver=0.0.8
+pkgver=0.0.9
 _pkgvername=v${pkgver}
 pkgrel=1
 pkgdesc="TCP load balancer proxy with health checks"
@@ -25,9 +25,9 @@ source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/$
 source_i686=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${_pkgvername}_${_barch[1]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[2]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${_pkgvername}_${_barch[2]}.tar.gz")
 sha256sums=('7362543def8c5f14537fc9852ea6b4fc1c13113d247098b5bb0ef0aa9f63828f')
-sha256sums_x86_64=('dd70fda33967a1f5dfe618f3560cd491bd53fe6b50d4526bdecb2852c345f9f9')
-sha256sums_i686=('b75256bf32581b3052552eadd09dc3e954c31485ec58a4493e78fc4d9976189c')
-sha256sums_aarch64=('dd70fda33967a1f5dfe618f3560cd491bd53fe6b50d4526bdecb2852c345f9f9')
+sha256sums_x86_64=('e2bbd5f577fddda4489efb349251d5bee3cad9f8a79a19bf8c449d50f5a7bc1e')
+sha256sums_i686=('82df90fb211a52a63e2c7970bced9ba0f092221a9e67dfd2cf16a6974cb51743')
+sha256sums_aarch64=('e2bbd5f577fddda4489efb349251d5bee3cad9f8a79a19bf8c449d50f5a7bc1e')
 
 
 case ${CARCH} in
