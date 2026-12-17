@@ -1,7 +1,7 @@
 # Maintainer: chwair <74615216+chwair@users.noreply.github.com>
 _pkgname=magnolia
 pkgname=magnolia-bin
-pkgver=2.8.4
+pkgver=2.8.5
 pkgrel=1
 pkgdesc="Torrent streaming client for PCs"
 arch=('x86_64')
@@ -21,7 +21,7 @@ source=(
   "${pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/Magnolia_${pkgver}_amd64.deb"
   "LICENSE-${pkgver}::${url}/raw/v${pkgver}/LICENSE-MIT"
 )
-sha256sums=('7e2360149a1c3d003bc89880c15e1a3d9f488a4f66762a7477acbb62fadfa974'
+sha256sums=('bc34d7f1181d368d5bf311bba1ef13a2740dc6106fd8f95481aefce424f09d43'
             'e0d124d15a52e371bc20830765d7d874fde8e88abc5c2dd4debd71117f4b7ed7')
 noextract=("${pkgname}-${pkgver}.deb")
 
