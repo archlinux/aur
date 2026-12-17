@@ -1,0 +1,18 @@
+pkgbase = encryptednotepad2-bin
+	pkgdesc = A Notepad-like simple text editor where files are saved (and later loaded) encrypted with AES-256.
+	pkgver = 0.7
+	pkgrel = 1
+	url = https://github.com/ivoras/EncryptedNotepad2
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = imagemagick
+	depends = hicolor-icon-theme
+	depends = glibc
+	provides = encryptednotepad2=0.7
+	conflicts = encryptednotepad2
+	source = encryptednotepad2-0.7::https://github.com/ivoras/EncryptedNotepad2/releases/download/v0.7/EncryptedNotepad2-linux-amd64
+	source = encryptednotepad2-0.7.png::https://raw.githubusercontent.com/ivoras/EncryptedNotepad2/v0.7/Icon.png
+	sha256sums = c34e263d7de9ceea609155225a8bf8d0bf94e4f6fd3b32de5b43e1f96f6f01b7
+	sha256sums = ad400eddfc045110533be8ebf84254a8dbee94202e1503799b81804832d27f97
+
+pkgname = encryptednotepad2-bin
