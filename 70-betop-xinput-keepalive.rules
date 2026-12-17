@@ -1,0 +1,6 @@
+# Start betop-xinput-keepalive whenever a BEITONG receiver enumerates, so it is
+# already running when the receiver switches identity.
+# 20bc:5195 = receiver with the controller linked (XINPUT/NS/BFM),
+# 20dd:5195 = receiver waiting for the controller.
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="20bc", ATTR{idProduct}=="5195", TAG+="systemd", ENV{SYSTEMD_WANTS}+="betop-xinput-keepalive.service"
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="20dd", ATTR{idProduct}=="5195", TAG+="systemd", ENV{SYSTEMD_WANTS}+="betop-xinput-keepalive.service"

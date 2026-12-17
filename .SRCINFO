@@ -1,0 +1,19 @@
+pkgbase = betop-xinput-keepalive
+	pkgdesc = Keep BEITONG (Betop) KP40 wireless receivers in XINPUT mode on Linux
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://aur.archlinux.org/packages/betop-xinput-keepalive
+	arch = any
+	license = MIT
+	depends = python
+	depends = systemd
+	source = betop-xinput-keepalive.py
+	source = betop-xinput-keepalive.service
+	source = 70-betop-xinput-keepalive.rules
+	source = LICENSE
+	sha256sums = 1043e6535b95a2620cd3f058c1f3e657e3e6cc79cb7b99de72e76fde47129555
+	sha256sums = 544b9e5a87944c1a5d1885034b996c6910be64344ca4d2d72db0715f9804aacc
+	sha256sums = 7c39e1ad47ccd35128377c992181e9cf892fe457c0ed6e2787acea1c36abbb26
+	sha256sums = 3e9adbcf4e688db3f7493fbdfe70727bf7bfa0eb26ec65bb1891373eec6f7213
+
+pkgname = betop-xinput-keepalive

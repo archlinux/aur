@@ -1,0 +1,33 @@
+[Unit]
+Description=Keep BEITONG gamepad receivers in XINPUT mode
+Documentation=file:///usr/lib/betop-xinput-keepalive/betop-xinput-keepalive
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I /usr/lib/betop-xinput-keepalive/betop-xinput-keepalive
+Restart=on-failure
+RestartSec=1
+
+# Only the receiver's usbfs node (handshake) and its evdev/hidraw node (keep open) are needed.
+DevicePolicy=closed
+DeviceAllow=char-usb_device rw
+DeviceAllow=char-input r
+DeviceAllow=char-hidraw r
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_NETLINK AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
