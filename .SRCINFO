@@ -1,6 +1,6 @@
 pkgbase = ftcli
 	pkgdesc = Foundry Tools command line font editor
-	pkgver = 3.4.4
+	pkgver = 3.4.5
 	pkgrel = 1
 	url = https://github.com/ftCLI/FoundryTools-CLI
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = ftcli
 	depends = python-pathvalidate
 	depends = python-foundrytools
 	depends = python-rich
-	source = https://github.com/ftCLI/FoundryTools-CLI/archive/v3.4.4/FoundryTools-CLI-3.4.4.tar.gz
-	sha256sums = e45f5a55dda7778a2aa748ff9a8be8813b9c69982847df07295188dfc956ca68
+	source = https://github.com/ftCLI/FoundryTools-CLI/archive/v3.4.5/FoundryTools-CLI-3.4.5.tar.gz
+	sha256sums = 2d91e7a1b7a9c49ae7503732b2b7f963a7dc3e2333962e6ae55eb0ae008ae9f1
 
 pkgname = ftcli
