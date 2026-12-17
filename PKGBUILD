@@ -32,27 +32,27 @@ validpgpkeys=('8AE4BE429B60A59B311C2E739823FAA60ED1E580') # Greenbone Community 
 
 
 prepare() {
-	cd "$pkgname-$pkgver"
-	sed -i '/-Werror/d' CMakeLists.txt
+    cd "$pkgname-$pkgver"
+    sed -i '/-Werror/d' CMakeLists.txt
 }
 
 build() {
-	cmake \
-		-B build \
-		-S "$pkgname-$pkgver" \
-		-DCMAKE_BUILD_TYPE=None \
-		-DCMAKE_INSTALL_PREFIX=/usr \
-		-DSBINDIR=/usr/bin \
-		-DLIBDIR=/usr/lib \
-		-DSYSCONFDIR=/etc \
-		-DLOCALSTATEDIR=/var \
-		-DGVMD_RUN_DIR=/run/gvmd \
-		-DGSAD_RUN_DIR=/run/gsad
-	make -C build
+    cmake \
+        -B build \
+        -S "$pkgname-$pkgver" \
+        -DCMAKE_BUILD_TYPE=None \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DSBINDIR=/usr/bin \
+        -DLIBDIR=/usr/lib \
+        -DSYSCONFDIR=/etc \
+        -DLOCALSTATEDIR=/var \
+        -DGVMD_RUN_DIR=/run/gvmd \
+        -DGSAD_RUN_DIR=/run/gsad
+    make -C build
 }
 
 package() {
-	make DESTDIR="${pkgdir}/" -C build install
+    make DESTDIR="${pkgdir}/" -C build install
 
-	install -Dm 644 ${pkgname}.tmpfiles "${pkgdir}"/usr/lib/tmpfiles.d/${pkgname}.conf
+    install -Dm 644 ${pkgname}.tmpfiles "${pkgdir}"/usr/lib/tmpfiles.d/${pkgname}.conf
 }
