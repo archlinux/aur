@@ -1,0 +1,20 @@
+pkgbase = powershell-pester
+	pkgdesc = Test and mock framework for PowerShell, Pester
+	pkgver = 6.3.0
+	pkgrel = 1
+	url = https://github.com/pester/Pester
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	checkdepends = inetutils
+	makedepends = dotnet-build-deps-11.0
+	makedepends = git
+	depends = powershell
+	source = git+https://github.com/pester/Pester.git#tag=6.3.0
+	source = crossgen2-pack.targets
+	sha512sums = 8234b3fab967fd020d621bfcb0cb4b940fd2766278733dfb4fc209f2f0bf6140375c7e862b5f60a992934a12a11d8ea7d55c64b7f6366e3e78ccdb89f74ff535
+	sha512sums = 0e1d6cc06c5ba0fcb465d3560d15dc63372e612be3c398cac09f225a40c6a8032781733e1aeda503ea64da97c9b9470fc5554bca2f6254ae45b9d0b3cf8d37a9
+	b2sums = 00706758b59c8fca7d9cc89341a039bc1d91be5fa54422dd919a0ab91c0fa4193a6413f9dd92731771a7f147dc56e89f356336d8fbac2d23d9b79a7ce327d944
+	b2sums = 1c6d0dd9a35c57922f1ee7d746785106cb16666106b806a787c80e2a9e18c3523a241e68b6c0d964ff8378ef1c41a4875bb3ecb3366a21ff0e54b833c4e7d8a4
+
+pkgname = powershell-pester

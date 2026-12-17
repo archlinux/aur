@@ -1,0 +1,7 @@
+# The latest stable release of the current major version, Pester 6; Pester 4, which PowerShell's own
+# tests are written for, is powershell-pester-4
+[powershell-pester]
+source = "github"
+github = "pester/Pester"
+use_max_tag = true
+exclude_regex = ".*-.*"
