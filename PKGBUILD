@@ -1,5 +1,5 @@
 pkgname=warp-ai-terminal-bin
-pkgver=0.2026.12.09.08.19.stable_01
+pkgver=0.2026.12.16.08.18.stable_00
 pkgrel=1
 pkgdesc="Blazingly fast, AI-powered terminal with modern UX"
 arch=(x86_64 aarch64)
@@ -10,11 +10,11 @@ depends=("fuse2")
 options=(!strip !debug)
 
 _appimage_x86_64="Warp-x86_64.AppImage"
-source_x86_64=("${_appimage_x86_64}::https://releases.warp.dev/stable/v0.2026.12.09.08.19.stable_01/Warp-x86_64.AppImage")
-sha256sums_x86_64=('b2eef9bcfb1609365d8516dbc7c53a4dbc09d5883e299811a83fb8b65c794771')
+source_x86_64=("${_appimage_x86_64}::https://releases.warp.dev/stable/v0.2026.12.16.08.18.stable_00/Warp-x86_64.AppImage")
+sha256sums_x86_64=('796113dcff6360549a980e2baf5dead26bf875e1c40279f7a61600a6c05f7e0c')
 _appimage_aarch64="Warp-aarch64.AppImage"
-source_aarch64=("${_appimage_aarch64}::https://releases.warp.dev/stable/v0.2026.12.09.08.19.stable_01/Warp-aarch64.AppImage")
-sha256sums_aarch64=('e30ec4dc50252681111f63910edbee1e6b2f86d8e6ec597f921063e73893f314')
+source_aarch64=("${_appimage_aarch64}::https://releases.warp.dev/stable/v0.2026.12.16.08.18.stable_00/Warp-aarch64.AppImage")
+sha256sums_aarch64=('476653620477ef8ef7e7c96afc71c5c4f1af577f60fc7514bb481c11398cf89f')
 case "${CARCH}" in
     x86_64) _appimage="${_appimage_x86_64}" ;;
     aarch64) _appimage="${_appimage_aarch64}" ;;
