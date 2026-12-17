@@ -5,9 +5,9 @@
 
 pkgname=hoarder-bin
 _pkgname=hoarder
-pkgver=1.0.4
+pkgver=1.0.5
 pkgrel=1
-pkgdesc='Pixel-exact screenshots and a clipboard that outlives the app that set it, for Wayland (prebuilt)'
+pkgdesc='Pixel-exact screenshots and clipboard history for Wayland, in one Rust binary that replaces grim and cliphist (prebuilt)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/CPT-Dawn/Hoarder'
 license=('MIT')
@@ -20,8 +20,8 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('a63632613b449062cad8611dfaa36c5eb9db0e4058d70ee474e825799601a81b')
-sha256sums_aarch64=('d88fdb8f7520d191c93a825bba97b9ba7678a9ff4275babe681dfd8312f8c157')
+sha256sums_x86_64=('4d24e735f2faa3420324d829f40a22f7d2f8703e3802f4d24f99f2a839aa34ff')
+sha256sums_aarch64=('52673d27e0117877d4166d2f82724c8f5e1a9aa984991336a24062a01e4aacef')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-unknown-linux-gnu"
