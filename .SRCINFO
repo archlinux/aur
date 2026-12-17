@@ -1,0 +1,24 @@
+pkgbase = python-rimelabs-sdk
+	pkgdesc = Async Rime speech SDK.
+	pkgver = 0.1.0a35
+	pkgrel = 1
+	url = https://github.com/rimelabs/rime-sdk/tree/main/python
+	arch = any
+	license = MIT AND Apache-2.0
+	checkdepends = python-pytest
+	checkdepends = python-pytest-asyncio
+	checkdepends = python-jsonschema
+	checkdepends = python-pyyaml
+	makedepends = python-hatchling
+	makedepends = python-build
+	makedepends = python-installer
+	depends = python
+	depends = python-grpcio
+	depends = python-rime-api
+	depends = python-httpx
+	depends = python-websockets
+	depends = python-audioop-lts
+	source = rimelabs-sdk-0.1.0a35.tar.gz::https://github.com/rimelabs/rime-sdk/archive/refs/tags/python-v0.1.0-alpha.35.tar.gz
+	sha256sums = 4fe20ac26e1cc7b33edb308cc65fdd913ad884fc26560778dd2d16b52b630ce0
+
+pkgname = python-rimelabs-sdk
