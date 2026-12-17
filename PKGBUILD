@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=miteiru
 _pkgname=Miteiru
-pkgver=8.6.0
+pkgver=8.6.1
 _nodeversion=24
 pkgrel=1
 pkgdesc="Free video player for learning Japanese, Mandarin, Cantonese and Vietnamese from what you watch. Click any subtitle word for its reading and offline dictionary meaning. Plays local files and YouTube, with dual subtitles, karaoke lyrics and Anki export."
@@ -36,7 +36,7 @@ optdepends=(
 	'gst-libav'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${_ghurl}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('e946f514a3a96300bb285fe2fc84da2a50bbfde3c47956230cb771472c15c618')
+sha256sums=('b596cfa315807a39eac51051587b46785b861361c218c1449753408b0958564e')
 _get_project_dir() {
 	printf '%s\n' "${srcdir}/${pkgname}-${pkgver}"
 }
@@ -47,9 +47,7 @@ _ensure_local_nvm() {
 	nvm use "${_nodeversion}"
 }
 _get_app_dir() {
-	find "$(_get_project_dir)" -type d -path '*/src-tauri/target/release' \
-		-exec sh -c 'for f in "$1"/*; do [ -f "$f" ] && [ -x "$f" ] && exit 0; done; exit 1' _ {} \; \
-		-print -quit 2>/dev/null
+	printf '%s\n' "${srcdir}/${pkgname}-${pkgver}/src-tauri/target/release"
 }
 _set_build_cache() {
 	export HOME="${srcdir}/.home"
@@ -121,9 +119,10 @@ build() {
 	npm run tauri:build
 }
 package() {
-	install -Dm755 "$(_get_app_dir)/${pkgname%-bin}" -t "${pkgdir}/usr/bin"
+	_app_dir="$(_get_app_dir)"
+	install -Dm755 "${_app_dir}/${pkgname%-bin}" -t "${pkgdir}/usr/bin"
 	install -Dm755 -d "${pkgdir}/usr/lib/${_pkgname}"
-	cp -a "$(_get_app_dir)/"{libmpv,live-captions,language-packs.json} "${pkgdir}/usr/lib/${_pkgname}"
+	cp -a "${_app_dir}/"{libmpv,live-captions,language-packs.json} "${pkgdir}/usr/lib/${_pkgname}"
 	_generate_icons
 	install -Dm644 "$(_get_project_dir)/${pkgname%-git}.desktop" -t "${pkgdir}/usr/share/applications"
 	install -Dm644 "$(_get_project_dir)/LICENSE.md" -t "${pkgdir}/usr/share/licenses/${pkgname}"
