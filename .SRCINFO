@@ -1,7 +1,7 @@
 pkgbase = kiota
 	pkgdesc = OpenAPI based HTTP client code generator
-	pkgver = 1.39.0
-	pkgrel = 2
+	pkgver = 1.40.0
+	pkgrel = 1
 	url = https://github.com/microsoft/kiota
 	install = kiota.install
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = kiota
 	depends = libgcc
 	depends = libstdc++
 	options = !debug
-	source = kiota-1.39.0.tar.gz::https://github.com/microsoft/kiota/archive/refs/tags/v1.39.0.tar.gz
-	sha256sums = bdccb057d063fecd650d10ee2f289d6894a68ca3a554c2636d308b3047c1ef48
+	source = kiota-1.40.0.tar.gz::https://github.com/microsoft/kiota/archive/refs/tags/v1.40.0.tar.gz
+	sha256sums = f1720eba7f98904c54c1e2028a270590db28e6c57c4005b333ea99d3cbecae47
 
 pkgname = kiota

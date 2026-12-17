@@ -1,8 +1,8 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=kiota
-pkgver=1.39.0
-pkgrel=2
+pkgver=1.40.0
+pkgrel=1
 pkgdesc='OpenAPI based HTTP client code generator'
 arch=('x86_64')
 url='https://github.com/microsoft/kiota'
@@ -12,7 +12,7 @@ makedepends=('dotnet-sdk-10.0')
 options=('!debug')
 install=kiota.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('bdccb057d063fecd650d10ee2f289d6894a68ca3a554c2636d308b3047c1ef48')
+sha256sums=('f1720eba7f98904c54c1e2028a270590db28e6c57c4005b333ea99d3cbecae47')
 
 _project=src/kiota/kiota.csproj
 
