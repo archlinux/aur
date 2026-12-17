@@ -1,7 +1,7 @@
 # Maintainer: Nikolas Koesling <nikolas@koesling.info>
 
 pkgname=ncfuse
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Nextcloud FUSE client: on-demand download, offline pinning and two-way sync'
 arch=('x86_64' 'aarch64')
