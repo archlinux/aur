@@ -1,6 +1,6 @@
 pkgbase = crux-shell-git
 	pkgdesc = A personal QuickShell desktop shell for Hyprland
-	pkgver = 0.4.9
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/teezlabs/crux-shell
 	arch = any
@@ -17,6 +17,7 @@ pkgbase = crux-shell-git
 	depends = bluez-utils
 	depends = python
 	depends = git
+	depends = rtkit
 	optdepends = grim: settings-panel/verification screenshots
 	optdepends = lm_sensors: CPU temperature in Control Center
 	optdepends = wf-recorder: Control Center RECORD action tile
