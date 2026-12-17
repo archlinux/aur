@@ -5,7 +5,7 @@ pkgname=kendex-bin
 # 5.x a machine already holds and refuses the upgrade. Every kendex package
 # carries the same epoch so the four stay comparable with each other.
 epoch=1
-pkgver=1.28.0
+pkgver=1.29.0
 pkgrel=1
 pkgdesc='Package manager for AI coding agents, skills, and hooks (prebuilt desktop app and CLI)'
 arch=('x86_64' 'aarch64')
@@ -61,12 +61,12 @@ sha256sums=(
   '1097d93034e32eaa55c2a08e73960a886a62394691f8c3456617336c458dfc36'
 )
 sha256sums_x86_64=(
-  'd2b763846259b85d9e022d6963edeac818efa104d5d09c573e1f5c673763a394'
-  '3f3b682eb375df08150f888fc01c8bf3e7ba935ed3803555171c5778b6d0c460'
+  '55d87b1f2eacb0ddbbe86f090b668eae76ad4be69df8bff13ccaaa32254a2a3c'
+  '185a0a9211bdaa136d0350cf7009f052cc57fd8b28722d74e2432941ca5f3047'
 )
 sha256sums_aarch64=(
-  '1cd9cd6a13a299729df3f7ff8f6662f1d9af8bd1154f7e5428538e8f7992c354'
-  '5a0d04582ecb2fb1f2635690e85da3f3eba4633c121e8af8b33d0ccecd11c8d9'
+  '6efce92b4fc8d4d719b384f367c86ebc7e6ad09b7fa5ac91a666869bbd843485'
+  '7ebfd9e025d2714e878fe191350186980e61aa0f28cdf217969c74f45caf7a26'
 )
 
 package() {
