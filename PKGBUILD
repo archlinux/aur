@@ -6,7 +6,7 @@ _appid=dev.duxlabs.files
 _portalservice=org.freedesktop.impl.portal.desktop.dfiles.service
 
 pkgname=dux-files-bin
-pkgver=2.1.2
+pkgver=2.2.0
 pkgrel=1
 pkgdesc="File manager for Wayland from Dux Labs (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -44,7 +44,7 @@ source_x86_64=("${_binname}-${arch[0]}-${pkgver}.gz::${_urlrel}/${_binname}-linu
 source_aarch64=("${_binname}-${arch[1]}-${pkgver}.gz::${_urlrel}/${_binname}-linux-${_barch[1]}.gz")
 
 sha256sums=('0c4c01a73eb7d2d1286a7e60e580dd53b605636dc46a57c9c3318e8e23efc676'
-            '3ab55795015d478746e1439e208cc9c28a9d2254aa35636fe958a8986fbd9424'
+            '7bc1ccbd014363bc47f6664ba4cfb26b58439030d3c7b377559fe4ccc2ec8068'
             '0f230c913a248cbac737341ef5ee0a9e6ccfdda08b459ca14b5af99dd49f773d'
             '3fca7d27b64bd0c81e93868f4c3c5ac3ef71790c95b58608890e9c022be62ed0'
             '52fa30b44fefa5a632996075e370923c83b911cd198ffcff959a79789d1e5e17'
@@ -52,10 +52,10 @@ sha256sums=('0c4c01a73eb7d2d1286a7e60e580dd53b605636dc46a57c9c3318e8e23efc676'
             'edafb25bfd85273bc28e9761dd06b43c61a2d5a6d6dab725766a2b0c6c717bca'
             '1cf796976f0381a7967dd8785ef326414d6b62eb0fde1ff3691e06a744577669'
             '705b8b9636c11c3ef62acffea7870000b92481df6dd73d6b1ffa4ae3d54863c6'
-            'a01be1c1c3780f8ea3ff3df530374c23088fd78265e070fdf93e5d41ee53fd69'
-            '6baeb3eba328927bf20dc6288e49a7d1578a6fb169feddfa6d147ef6c4df162d')
-sha256sums_x86_64=('1b8522cee72137631bc93e7b087bbc5bc2335971865e163b4ec324592941ba1d')
-sha256sums_aarch64=('d58ae5d4b6b5fb06b0e9831327ea6141fdec06caa0c00933bcbdd537dcd9087c')
+            '1eba0dcc62a8acf9525c4e8ba5ee80b178da3c6a0deab78936618485643be0f4'
+            'ff5b2eff0f46d8c095be19e6d3f433ad9a55881985831bdc76ed37bc04b93787')
+sha256sums_x86_64=('65abb2abbc73a8aaf9efb848d4980dbf0a6fd0f009cae806439d3e4214e19e6e')
+sha256sums_aarch64=('0e4a42c95572e9ddefc0b03d2da26afb48a2e128d87652c7eb9d316156216950')
 
 # makepkg's mime sniffing does not reliably detect a gzipped ELF, so decompress it ourselves
 noextract=("${_binname}-${arch[0]}-${pkgver}.gz" "${_binname}-${arch[1]}-${pkgver}.gz")
