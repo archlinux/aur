@@ -1,6 +1,6 @@
 pkgbase = scrollback-bin
 	pkgdesc = Search, read and resume your coding-agent chats (Claude Code, Codex, Cursor) from all your machines.
-	pkgver = 0.7.6
+	pkgver = 0.7.7
 	pkgrel = 1
 	url = https://github.com/j4y-w4lk3r/scrollback
 	license = MIT
@@ -8,10 +8,10 @@ pkgbase = scrollback-bin
 	conflicts = scrollback-git
 	provides = scrollback
 	arch = aarch64
-	source_aarch64 = scrollback-bin_0.7.6_aarch64.tar.gz::https://github.com/j4y-w4lk3r/scrollback/releases/download/v0.7.6/scrollback_0.7.6_Linux_arm64.tar.gz
-	sha256sums_aarch64 = a08f86fc2af5b45294b5e5fb95b251afc0511d24e62b9cec98a0a17a0cee0f32
+	source_aarch64 = scrollback-bin_0.7.7_aarch64.tar.gz::https://github.com/j4y-w4lk3r/scrollback/releases/download/v0.7.7/scrollback_0.7.7_Linux_arm64.tar.gz
+	sha256sums_aarch64 = cf8369734df11a9bc4e86e2cbe282651459fe43f794d50d85ca0cffb4cb0710c
 	arch = x86_64
-	source_x86_64 = scrollback-bin_0.7.6_x86_64.tar.gz::https://github.com/j4y-w4lk3r/scrollback/releases/download/v0.7.6/scrollback_0.7.6_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 01ccc5cf799b88ac661d35cbfd6a78adb1382c3fada3d67da17a338d3c7d4db4
+	source_x86_64 = scrollback-bin_0.7.7_x86_64.tar.gz::https://github.com/j4y-w4lk3r/scrollback/releases/download/v0.7.7/scrollback_0.7.7_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 70bb6ed42d0f74777a72f7520cb27af995a7ac27e436b4673def1624b9f8be3e
 	
 pkgname = scrollback-bin
