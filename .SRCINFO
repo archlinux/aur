@@ -1,6 +1,6 @@
 pkgbase = libei-basu-git
 	pkgdesc = library for Emulated Input - tweaked to use basu instead of systemd.
-	pkgver = 1.5.0.r25.ge8994df
+	pkgver = 1.6.0.r35.ga9bf31d
 	pkgrel = 1
 	url = https://gitlab.freedesktop.org/libinput/libei/
 	arch = x86_64
@@ -19,6 +19,6 @@ pkgbase = libei-basu-git
 	provides = libei
 	conflicts = libei
 	source = libei::git+https://gitlab.freedesktop.org/libinput/libei.git/
-	md5sums = SKIP
+	b2sums = SKIP
 
 pkgname = libei-basu-git

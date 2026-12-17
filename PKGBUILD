@@ -3,7 +3,7 @@
 # PKGBUILD forked from https://aur.archlinux.org/packages/libei-git by
 # Maintainer: PisonJay <PisonJay@outlook.com>
 pkgname=libei-basu-git
-pkgver=1.5.0.r25.ge8994df
+pkgver=1.6.0.r35.ga9bf31d
 pkgrel=1
 pkgdesc="library for Emulated Input - tweaked to use basu instead of systemd."
 url="https://gitlab.freedesktop.org/libinput/libei/"
@@ -11,7 +11,6 @@ arch=(x86_64)
 license=('MIT')
 provides=('libei')
 conflicts=('libei')
-
 depends=(
     basu
     libevdev
@@ -28,7 +27,7 @@ makedepends=(
   python-yaml
 )
 source=("libei::git+https://gitlab.freedesktop.org/libinput/libei.git/")
-md5sums=('SKIP')
+b2sums=('SKIP')
 
 pkgver() {
 	cd "$srcdir/libei"
@@ -37,7 +36,7 @@ pkgver() {
 
 build() {
     arch-meson libei build \
-    -D tests=disabled -D sd-bus-provider=basu
+    -Dtests=disabled -Dsd-bus-provider=basu -Dauto_features=enabled
     meson compile -C build
 }
 
@@ -45,5 +44,5 @@ package() {
     DESTDIR="$pkgdir" meson install -C build
 
     install -Dvm644 libei/COPYING \
-        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+      "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
