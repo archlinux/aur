@@ -6,12 +6,9 @@ pkgbase = hc-tui-bin
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
-	optdepends = herdr-core: local/remote terminal runtime backend (hc)
-	optdepends = openssh: attach to remote herdr-core sessions over SSH
-	provides = hc-tui
+	optdepends = herdr-core: local herdr-core (hc) backend, auto-started by hc-tui (not needed for --remote SSH mode)
+	provides = hc-tui=0.1.41
 	conflicts = hc-tui
-	conflicts = hc-tui-git
-	options = !strip
 	options = !debug
 	source = LICENSE-0.1.41::https://raw.githubusercontent.com/followcat/hc-tui/v0.1.41/LICENSE
 	source = NOTICE-0.1.41::https://raw.githubusercontent.com/followcat/hc-tui/v0.1.41/NOTICE
