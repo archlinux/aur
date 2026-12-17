@@ -1,5 +1,5 @@
 pkgbase = goland
-	pkgver = 2026.3.1
+	pkgver = 2026.3.2
 	pkgrel = 1
 	url = https://www.jetbrains.com/go/
 	arch = x86_64
@@ -7,10 +7,10 @@ pkgbase = goland
 	license = custom:jetbrains
 	depends = glib2
 	options = !strip
-	source = https://download.jetbrains.com/go/goland-2026.3.1.tar.gz
+	source = https://download.jetbrains.com/go/goland-2026.3.2.tar.gz
 	source = jetbrains-goland.desktop
 	source = LICENSE
-	b2sums = f3d34f1aca9643f99cf7f3f44cc9b21e705919db3b1b190c9cb0aa53304530204ec949fe9f243c6dae648c975b09ff714890cf8eb341d2c21e41f09adfe0c5ea
+	b2sums = 9aa1f954d4b327627aca21a93f12d3cd1f4996a8ee52368c800b664333efa516f04626fcf82ea52d4de1cb8128c86cac1b9623832dddab0161b62c9fda1810d3
 	b2sums = cd1f894e3364affc6ffc2aa4427d4466500934b5d382ee970cd8e0c4d485a4cb9b2eae91b06c10865e0823c2721557d539e220bbf000aad3e3916020c519b5f5
 	b2sums = dadaf0e67b598aa7a7a4bf8644943a7ee8ebf4412abb17cd307f5989e36caf9d0db529a0e717a9df5d9537b10c4b13e814b955ada6f0d445913c812b63804e77
 
