@@ -1,6 +1,6 @@
 # Maintainer: Benigno B. Junior <benignobjunior@gmail.com>
 pkgname=k3k-bin
-pkgver=1.2.1
+pkgver=1.2.2
 pkgrel=1
 pkgdesc='Kubernetes in Kubernetes: CLI to create and manage K3s clusters in Kubernetes'
 arch=('x86_64' 'aarch64')
@@ -13,9 +13,9 @@ source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/rancher/k3k/v${pkg
 source_x86_64=("${pkgname}-${pkgver}::https://github.com/rancher/k3k/releases/download/v${pkgver}/k3kcli-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}::https://github.com/rancher/k3k/releases/download/v${pkgver}/k3kcli-linux-arm64")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4'
-            'a3838322f11929480361107cbd7e55cbbbf559bce6b125f16288f57c13c7ff1d')
-sha256sums_x86_64=('d244121df73498e7383e4422ae3a6362476eba7308dc555d9497177820201a88')
-sha256sums_aarch64=('d244121df73498e7383e4422ae3a6362476eba7308dc555d9497177820201a88')
+            '3e481ac6c282e0451cfb38966d5027f396385cfbdc45eaa2d683cacb0d3ab817')
+sha256sums_x86_64=('bfd131a7c4db897d9d85c1483f134f1e72f3c4733ba7dcbbb04db39c035c799a')
+sha256sums_aarch64=('bfd131a7c4db897d9d85c1483f134f1e72f3c4733ba7dcbbb04db39c035c799a')
 
 package() {
     install -Dm755 "${pkgname}-${pkgver}" "${pkgdir}/usr/bin/k3kcli"
