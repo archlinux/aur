@@ -1,6 +1,6 @@
 pkgbase = classin-bin
 	pkgdesc = Proprietary remote classroom application by EEO.
-	pkgver = 6.0.10.2077
+	pkgver = 6.0.11.2387
 	pkgrel = 1
 	url = https://www.eeo.cn/cn/classin
 	install = classin-bin.install
@@ -9,7 +9,7 @@ pkgbase = classin-bin
 	depends = alsa-lib
 	options = !strip
 	options = !emptydirs
-	source_x86_64 = classin-6.0.10.2077.deb::https://www.eeo.cn/download/client/classin_6.0.10.2077_amd64.deb
-	sha512sums_x86_64 = 1d8e3373682c62349eca2148a0ce697409bff7aa1fcb04392f92d36dc01e56ffb60bff3f49f6cc15898055e7a41936e9624e4ff8d9de92f4d7435f31569c82d4
+	source_x86_64 = classin-6.0.11.2387.deb::https://www.eeo.cn/download/client/classin_6.0.11.2387_amd64.deb
+	sha512sums_x86_64 = f26d5d70cd7a977822a8014a25cde76f8ef6aa66d3031dfebec9d7b0e442c6d3e1c844c55f3f9ccb4ae9d5486a2a7a1d09974cde48c73804ff7ce100133b5f41
 
 pkgname = classin-bin
