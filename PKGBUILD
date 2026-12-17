@@ -10,10 +10,10 @@
 # keeps the build independent of raw.githubusercontent.com.
 
 pkgname=xdm-app-bin
-pkgver=9.0.12
+pkgver=9.0.13
 pkgrel=1
 # Upstream switched to v-prefixed release tags at 9.0.9 (9.0.8 was untagged).
-_tag=9.0.12
+_tag=9.0.13
 pkgdesc='Fast, resumable download accelerator and video downloader with HLS/DASH support'
 arch=('x86_64' 'aarch64')
 url='https://xtremedownloadmanager.com/'
@@ -32,8 +32,8 @@ replaces=('xdman' 'xdman_gtk')
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/subhra74/xdm/releases/download/$_tag/xdm-app-$pkgver-linux-x64.tar.gz")
 source_aarch64=("https://github.com/subhra74/xdm/releases/download/$_tag/xdm-app-$pkgver-linux-arm64.tar.gz")
-sha256sums_x86_64=('d1203f36fd7bd388d245b6c12c88aad866f27d76a621db9931b8c128ee44da62')
-sha256sums_aarch64=('e2a183500c776b44e7986cfa991089cf6ea57e49e17e09812c45a559210e4524')
+sha256sums_x86_64=('8a7cc7f20d5993942f8aad1e415695e751a67516ecb0a23140d9f0b08358aa06')
+sha256sums_aarch64=('b985ae2807e8e7de4acb1fc75c5e23308ffc8096a4555257fc3ee3f8253400ea')
 
 package() {
   install -dm755 "$pkgdir/opt" "$pkgdir/usr/bin" \

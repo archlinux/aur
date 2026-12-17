@@ -1,6 +1,6 @@
 pkgbase = xdm-app-bin
 	pkgdesc = Fast, resumable download accelerator and video downloader with HLS/DASH support
-	pkgver = 9.0.12
+	pkgver = 9.0.13
 	pkgrel = 1
 	url = https://xtremedownloadmanager.com/
 	arch = x86_64
@@ -26,9 +26,9 @@ pkgbase = xdm-app-bin
 	replaces = xdman_gtk
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/subhra74/xdm/releases/download/9.0.12/xdm-app-9.0.12-linux-x64.tar.gz
-	sha256sums_x86_64 = d1203f36fd7bd388d245b6c12c88aad866f27d76a621db9931b8c128ee44da62
-	source_aarch64 = https://github.com/subhra74/xdm/releases/download/9.0.12/xdm-app-9.0.12-linux-arm64.tar.gz
-	sha256sums_aarch64 = e2a183500c776b44e7986cfa991089cf6ea57e49e17e09812c45a559210e4524
+	source_x86_64 = https://github.com/subhra74/xdm/releases/download/9.0.13/xdm-app-9.0.13-linux-x64.tar.gz
+	sha256sums_x86_64 = 8a7cc7f20d5993942f8aad1e415695e751a67516ecb0a23140d9f0b08358aa06
+	source_aarch64 = https://github.com/subhra74/xdm/releases/download/9.0.13/xdm-app-9.0.13-linux-arm64.tar.gz
+	sha256sums_aarch64 = b985ae2807e8e7de4acb1fc75c5e23308ffc8096a4555257fc3ee3f8253400ea
 
 pkgname = xdm-app-bin
