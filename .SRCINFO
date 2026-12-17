@@ -1,6 +1,6 @@
 pkgbase = electerm
 	pkgdesc = Free and open-sourced terminal/ssh/sftp/ftp/telnet/serialport/RDP/VNC/Spice client.
-	pkgver = 6.5.8
+	pkgver = 6.6.6
 	pkgrel = 1
 	url = https://electerm.org/
 	arch = aarch64
@@ -16,10 +16,10 @@ pkgbase = electerm
 	makedepends = imagemagick
 	depends = electron44
 	conflicts = electerm
-	source = electerm-6.5.8.tar.gz::https://github.com/electerm/electerm/archive/refs/tags/v6.5.8.tar.gz
+	source = electerm-6.6.6.tar.gz::https://github.com/electerm/electerm/archive/refs/tags/v6.6.6.tar.gz
 	source = electerm.js
 	source = electerm.sh
-	sha256sums = c39606013f6a3c5db43e72222144f0fdd9e0be8c93b05c54b736987ad0da227d
+	sha256sums = e0d64f6a45cb1a29d326920d014f70e9a113e99eba14f1e9cb7e86be915692eb
 	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
