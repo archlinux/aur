@@ -1,0 +1,5 @@
+post_install() {
+  echo ":: msga is installed to /usr/bin/msga and managed by pacman."
+  echo ":: Update this package via your AUR helper rather than msga's built-in updater."
+  echo ":: On Wayland, launch with: QT_WAYLAND_DISABLE_WINDOWDECORATION=1 msga"
+}

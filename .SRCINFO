@@ -1,0 +1,19 @@
+pkgbase = msga-bin
+	pkgdesc = Fast, lightweight native Slack client (pre-built static binary)
+	pkgver = 2026.12.13
+	pkgrel = 1
+	url = https://github.com/punarinta/make-slack-great-again
+	install = msga-bin.install
+	arch = x86_64
+	license = GPL-3.0-only
+	optdepends = hicolor-icon-theme: icon theme directory support
+	provides = msga
+	conflicts = msga
+	conflicts = msga-git
+	options = !strip
+	source = msga-bin-2026.12.13::https://github.com/punarinta/make-slack-great-again/releases/download/2026-12-13/msga-linux-x86_64
+	source = make-slack-great-again-2026-12-13.tar.gz::https://github.com/punarinta/make-slack-great-again/archive/refs/tags/2026-12-13.tar.gz
+	sha256sums = b243c1df29b2e96646e1fbed89a38ac9ca4139664929825fdcd7f4f089ba7d7a
+	sha256sums = 0795b12241343d2d2a9f5b968cc5f1eb447af6936b987159a89f10d51cab299a
+
+pkgname = msga-bin
