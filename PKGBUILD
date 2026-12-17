@@ -9,7 +9,7 @@
 
 pkgname=voxmasq-bin
 _pkgname=voxmasq
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc='Streaming dictation for Linux with local Qwen3-ASR or hosted backends and an LLM correction pass (prebuilt)'
 arch=('x86_64')
@@ -54,8 +54,8 @@ _release="https://github.com/nyrda/voxmasq/releases/download/v$pkgver"
 source=("$_release/$_pkgname-$pkgver-py3-none-any.whl")
 source_x86_64=("$_release/$_pkgname-native-$pkgver-x86_64.tar.zst")
 noextract=("$_pkgname-$pkgver-py3-none-any.whl")
-sha256sums=('4792de41b646d782ab5b4aaf8505f7e4fd3d38f5e59e4a069649f4a92721156c')
-sha256sums_x86_64=('3153e71cd4309a17599a30c41b0e43fb64251e88f47f0b29fb18f02733e57083')
+sha256sums=('609e9cf2b4caec04aa17128932c1ae7faa96c75ea8ef5b3ce9aa47dde7683f3a')
+sha256sums_x86_64=('748211e2d6a1578380f7dac0b34154106f46e1961d1656f54dae068d4543fcce')
 
 package() {
   python -m installer --destdir="$pkgdir" "$_pkgname-$pkgver-py3-none-any.whl"

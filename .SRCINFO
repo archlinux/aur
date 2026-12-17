@@ -1,6 +1,6 @@
 pkgbase = voxmasq-bin
 	pkgdesc = Streaming dictation for Linux with local Qwen3-ASR or hosted backends and an LLM correction pass (prebuilt)
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/nyrda/voxmasq
 	arch = x86_64
@@ -38,14 +38,14 @@ pkgbase = voxmasq-bin
 	optdepends = pi-coding-agent: the correction pass through pi
 	optdepends = claude-code: the correction pass through Claude Code
 	optdepends = openai-codex: the correction pass through Codex
-	provides = voxmasq=0.2.0
+	provides = voxmasq=0.2.1
 	conflicts = voxmasq
-	noextract = voxmasq-0.2.0-py3-none-any.whl
+	noextract = voxmasq-0.2.1-py3-none-any.whl
 	options = !strip
 	options = !debug
-	source = https://github.com/nyrda/voxmasq/releases/download/v0.2.0/voxmasq-0.2.0-py3-none-any.whl
-	sha256sums = 4792de41b646d782ab5b4aaf8505f7e4fd3d38f5e59e4a069649f4a92721156c
-	source_x86_64 = https://github.com/nyrda/voxmasq/releases/download/v0.2.0/voxmasq-native-0.2.0-x86_64.tar.zst
-	sha256sums_x86_64 = 3153e71cd4309a17599a30c41b0e43fb64251e88f47f0b29fb18f02733e57083
+	source = https://github.com/nyrda/voxmasq/releases/download/v0.2.1/voxmasq-0.2.1-py3-none-any.whl
+	sha256sums = 609e9cf2b4caec04aa17128932c1ae7faa96c75ea8ef5b3ce9aa47dde7683f3a
+	source_x86_64 = https://github.com/nyrda/voxmasq/releases/download/v0.2.1/voxmasq-native-0.2.1-x86_64.tar.zst
+	sha256sums_x86_64 = 748211e2d6a1578380f7dac0b34154106f46e1961d1656f54dae068d4543fcce
 
 pkgname = voxmasq-bin
