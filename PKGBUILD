@@ -4,7 +4,7 @@
 # WorkFort desktop app (Tauri + WebKitGTK) at /usr/bin/workfort, plus the
 # headless service shell/proxy (scope-server) at /usr/bin/workfort-server.
 pkgname=workfort
-pkgver=0.28.0
+pkgver=0.28.1
 pkgrel=1
 pkgdesc='Desktop app for Sharkfin chat and fort services, plus the headless service shell'
 arch=('x86_64' 'aarch64')
@@ -32,7 +32,7 @@ options=('!lto')
 # 0.21.0 repurposed /usr/bin/workfort (headless server -> desktop app).
 install=workfort.install
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('4eaa083898b4bc2fe685c99304388a4ff919a0058107ac941d63dd1c7c52e5b2')
+sha256sums=('5c39d8d436a45296fb9510811764dfe866790c045e744105c58982631ded7312')
 
 prepare() {
     cd "Scope-${pkgver}"
