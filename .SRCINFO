@@ -1,6 +1,6 @@
 pkgbase = agent-purge-bin
 	pkgdesc = One persona, many coding agents
-	pkgver = 0.2.43
+	pkgver = 0.2.44
 	pkgrel = 1
 	url = https://github.com/ZiChuanLan/agent-purge
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = agent-purge-bin
 	provides = agent-purge
 	conflicts = agent-purge
 	options = !debug
-	source_x86_64 = agent-purge-bin-0.2.43-x86_64.tar.gz::https://github.com/ZiChuanLan/agent-purge/releases/download/v0.2.43/agent-purge-0.2.43-linux-x64.tar.gz
-	sha256sums_x86_64 = be90f0219523f5090124a3bfd0fba990e5d82fce49039eda324631c013664ba1
-	source_aarch64 = agent-purge-bin-0.2.43-aarch64.tar.gz::https://github.com/ZiChuanLan/agent-purge/releases/download/v0.2.43/agent-purge-0.2.43-linux-arm64.tar.gz
-	sha256sums_aarch64 = fa7b99bdd4ad9b726a127cfd7fb1501d7ddc1571b11808136a8bf0b82df1dd42
+	source_x86_64 = agent-purge-bin-0.2.44-x86_64.tar.gz::https://github.com/ZiChuanLan/agent-purge/releases/download/v0.2.44/agent-purge-0.2.44-linux-x64.tar.gz
+	sha256sums_x86_64 = c77dbe2fcc96bc0f49e6ac78ddb42d03714a6cc93207a288545cc091af8fdc1a
+	source_aarch64 = agent-purge-bin-0.2.44-aarch64.tar.gz::https://github.com/ZiChuanLan/agent-purge/releases/download/v0.2.44/agent-purge-0.2.44-linux-arm64.tar.gz
+	sha256sums_aarch64 = 7aa991308f059aade2eb679a4456c88d3ff98d3b5da3a68c79dd71149cabb306
 
 pkgname = agent-purge-bin
