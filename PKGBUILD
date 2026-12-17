@@ -1,5 +1,5 @@
 pkgname=xerabora-bin
-pkgver=2.6.0
+pkgver=2.7.0
 pkgrel=1
 pkgdesc="Desktop RetroAchievements client with live tracking for a real PlayStation 2 through a patched Open PS2 Loader - prebuilt binary with Discord support"
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ sha256sums=('083892fe5ef652a4f3b07aee1383272f9f4d03d518072dc9c85774fcd37658e3'
             '10de7bef918e0f28c1d279f891bd7fb5ca8846a537570a881ca9c7c1a1f2ae95'
             '10893d77fcac28ab2e90729d7fd22e652cb24669bed101f67d95ed7a9a492772'
             'de1f8e91560ee89b6ed3e259fbd1119cbab9daccf10c543e2078fbb6637ad673')
-sha256sums_x86_64=('68d30fc245a6e7d5b2755f6aea96499470f1db5cc6ef9d4e1924f9d4602c9a80')
-sha256sums_aarch64=('614259bf5c386f1de1095ae0733afbd06dfe854ffb9c9caf4079f5cdc0599e9d')
+sha256sums_x86_64=('f1344bf8dc3e225055c1c55dfc635bcce907e9fa3ef574307a7df6c23dc1a0cc')
+sha256sums_aarch64=('eaf4aed9cbf271bd1507f4338369b1955285ed4c2d31e38e98f5cdeff44e9d46')
 
 package() {
   install -Dm755 "$srcdir/xerabora-$pkgver-$CARCH" "$pkgdir/usr/bin/xerabora"
