@@ -1,0 +1,37 @@
+pkgbase = bakbak-git
+	pkgdesc = Offline push-to-talk voice dictation (git)
+	pkgver = 1.0.0.r0.g589496a
+	pkgrel = 1
+	url = https://github.com/pshycodr/bakbak
+	install = bakbak.install
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = uv
+	makedepends = cmake
+	makedepends = rust
+	makedepends = base-devel
+	depends = python
+	depends = portaudio
+	depends = libsndfile
+	depends = wl-clipboard
+	depends = xclip
+	depends = wtype
+	depends = xdotool
+	depends = libglvnd
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = xcb-util-cursor
+	depends = xcb-util-wm
+	depends = xcb-util-keysyms
+	depends = libxcb
+	depends = dbus
+	depends = fontconfig
+	depends = wayland
+	provides = bakbak
+	conflicts = bakbak
+	options = !strip
+	source = bakbak-git::git+https://github.com/pshycodr/bakbak.git#branch=main
+	sha256sums = SKIP
+
+pkgname = bakbak-git
