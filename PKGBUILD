@@ -2,7 +2,7 @@
 
 pkgbase=dataspell
 pkgname=(dataspell dataspell-jre)
-pkgver=2026.1.3.2
+pkgver=2026.1.3.3
 pkgrel=1
 pkgdesc='Python IDE for data scientists'
 arch=('x86_64' 'i686')
@@ -13,7 +13,7 @@ options=('!strip')
 source=("https://download.jetbrains.com/python/dataspell-${pkgver}.tar.gz"
         jetbrains-dataspell.desktop
         LICENSE)
-b2sums=('487693454444a3c8eb31baf5a8281a5a9876e7ce8895a6b3612aad19a85b09109c2be1d883e5c55b1f7e849d2e19533ef3e12b9b447b54e3f9f2cc2561436f10'
+b2sums=('4d29971fdf4232f7849ce969a24bfcac0d3057c6524deeb3ccaa09982b22433b6001ee18bb932b145347df0cebc9b496ab9f96e31152699091ba08fe3d9dd6d3'
         '8be7fe3930b001992d249893fd80f5af3d11bd9c3095dfe4a0a95a5c3cdc07c3963971aa29bdeaca76a0b8413103d1c6d940f34e0ad6695ba7bac007f81411db'
         'dadaf0e67b598aa7a7a4bf8644943a7ee8ebf4412abb17cd307f5989e36caf9d0db529a0e717a9df5d9537b10c4b13e814b955ada6f0d445913c812b63804e77')
 
