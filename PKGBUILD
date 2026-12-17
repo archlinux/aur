@@ -1,6 +1,6 @@
 pkgname=deepseek-harness-bin
-_npmver=0.2.2-rc.5
-pkgver=0.2.2rc.5
+_npmver=0.3.0-rc.3
+pkgver=0.3.0rc.3
 pkgrel=1
 pkgdesc='DeepSeek Harness CLI and agent harness'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ options=('!strip')
 provides=('deepseek-harness')
 conflicts=('deepseek-harness' 'deepseek-harness-git')
 source=("dsh-${_npmver}.tgz::https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-${_npmver}.tgz")
-sha256sums=('67da5a3c458f46cd278e0eec6ad0e3a44e99fd13087c6f11a1b362268900a52c')
+sha256sums=('1a2b525d5892a1a5c76558d15d1cc599b2dae3c4fe5266e27172c3d15ddc7b8d')
 
 prepare() {
   rm -rf npm-root npm-cache
