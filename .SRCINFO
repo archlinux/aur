@@ -1,0 +1,23 @@
+pkgbase = python-drissionpage-mcp
+	pkgdesc = Professional browser automation for Codex, Claude Code, and MCP clients powered by DrissionPage
+	pkgver = 0.8.5
+	pkgrel = 1
+	url = https://github.com/jumodada/Drissionpage-MCP-Server
+	arch = any
+	license = Apache-2.0
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-mcp
+	depends = python-drissionpage
+	depends = python-pydantic
+	depends = python-typing_extensions
+	provides = python-drissionpage-mcp
+	conflicts = python-drissionpage-mcp
+	source = drissionpage-mcp::git+https://github.com/jumodada/Drissionpage-MCP-Server.git#tag=v0.8.5
+	sha256sums = 78fe678fbe79cacc301664b37654f4b40fba9b0d43389021c721ccfa5327449a
+
+pkgname = python-drissionpage-mcp
