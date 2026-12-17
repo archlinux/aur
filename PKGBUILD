@@ -1,7 +1,7 @@
 # Maintainer: Snoopey <thomas dot h dot f dot wright at gmail dot com>
 # Stable DEBs from the signed Anarlog update feed.
 pkgname=anarlog-bin
-pkgver=2.0.18
+pkgver=2.0.19
 pkgrel=1
 pkgdesc="AI notepad for meetings — local-first, E2EE desktop note-taking app"
 arch=('x86_64' 'aarch64')
@@ -35,13 +35,13 @@ conflicts=('anarlog')
 options=('!strip')
 _release="desktop_v${pkgver}"
 source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/fastrepl/anarlog/${_release}/LICENSE")
-_asset_x86_64=01M9Z6BSK0DAT797Q0984RBT7R
+_asset_x86_64=01MA215V2RTM0R98FSMY4SJBFV
 source_x86_64=("anarlog-${pkgver}-x86_64.deb::https://cdn.crabnebula.app/asset/${_asset_x86_64}")
-_asset_aarch64=01M9Z6C70JXVVBZF17S1AJPWSG
+_asset_aarch64=01MA216AZDTQKMAX8ZSMJEYC4W
 source_aarch64=("anarlog-${pkgver}-aarch64.deb::https://cdn.crabnebula.app/asset/${_asset_aarch64}")
 sha256sums=('ba9cc3a7e074c5cfe3985d6956f24c9f7575592a0483e314c9fcb4f72ee1b615')
-sha256sums_x86_64=('df80a4ed03eef6cfd0398a55a2a63e6d6cd1a764d2e74d626e181ce16d0887fa')
-sha256sums_aarch64=('dc1736c059b2c724f618ed54952d213c3685d5dde219f2202200b2a24ae12bf7')
+sha256sums_x86_64=('e6edda0c0a6cfb1065d616c8f686188d2f2d22202324029c638287c36c6c6e81')
+sha256sums_aarch64=('4531f7a4ea4a9df7672c230a4d01e6f32a52e74865d362fbcbe3463184d50bf4')
 
 package() {
   bsdtar -xf data.tar.zst -C "$pkgdir"
