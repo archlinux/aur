@@ -1,24 +1,24 @@
 pkgbase = arsminal-bin
 	pkgdesc = The messenger for your team of AI agents.Every Claude Code session is a chat. Chats on the left, the conversation on the right.
-	pkgver = 1.0.4
+	pkgver = 1.0.5
 	pkgrel = 1
 	url = https://arsminal.com
 	arch = x86_64
 	license = LicenseRef-Arsminal
 	depends = python
-	provides = arsminal=1.0.4
+	depends = nodejs
+	depends = electron45
+	provides = arsminal=1.0.5
 	conflicts = arsminal
 	options = !strip
 	options = !emptydirs
-	source = arsminal-1.0.4-x86_64.AppImage::https://github.com/arsentev-ai/arsminal/releases/download/v1.0.4/Arsminal-1.0.4-x86_64.AppImage
-	source = LICENSE-1.0.4.txt::https://raw.githubusercontent.com/arsentev-ai/arsminal/v1.0.4/LICENSE.txt
+	source = arsminal-1.0.5-x86_64.AppImage::https://github.com/arsentev-ai/arsminal/releases/download/v1.0.5/Arsminal-1.0.5-x86_64.AppImage
+	source = LICENSE-1.0.5.txt::https://raw.githubusercontent.com/arsentev-ai/arsminal/v1.0.5/LICENSE.txt
 	source = arsminal.js
 	source = arsminal.sh
-	sha256sums = cd24136c678f04465492955285f844d09080b25f60c81fddf73070e61d731a6f
+	sha256sums = 1f7e59755b8e639d91a2639620eb789264188369139d972dd302457728955822
 	sha256sums = c8f1f350679785fa4d3ac8667eea9056bdaaae39d48a0331ccc31b1412a869a9
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = arsminal-bin
-	depends = python
-	depends = electron
