@@ -1,0 +1,20 @@
+pkgbase = python-speechmatics-agent-stt
+	pkgdesc = Speechmatics Agent STT Python client for agent transcription.
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://github.com/speechmatics/speechmatics-python-sdk/tree/main/sdk/agent_stt
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	checkdepends = python-pytest-asyncio
+	makedepends = python-setuptools
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	depends = python
+	depends = python-speechmatics-rt
+	optdepends = python-aiohttp: jwt
+	source = speechmatics-agent-stt-0.4.0.tar.gz::https://github.com/speechmatics/speechmatics-python-sdk/archive/refs/tags/agent-stt/v0.4.0.tar.gz
+	sha256sums = 576d1fab71fa37ca4c69281124390062fe16036ce31057148a29f2bf14eca9e5
+
+pkgname = python-speechmatics-agent-stt
