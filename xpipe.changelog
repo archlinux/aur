@@ -1,14 +1,9 @@
-- The integrated Windows RDP client can now open sessions in separate windows, fullscreen, and multimon instead of tabs in the remote desktop window. This can be chosen with a new display mode option in the RDP client settings and in the advanced options of each RDP connection
-- The integrated Windows RDP client now supports the manual options `screen mode id`, `use multimon`, and `selectedmonitors` RDP options as well
-- RDP connections now have an MFA code prompt option, which asks for a one-time code on launch and appends it to either the username or the password
-- RDP connections with Entra ID sign-in enabled via `enablerdsaadauth` no longer ask for a password, as the sign-in is handled by the RDP client itself
-- The integrated Windows RDP client now supports more RDP options: Remote Credential Guard, Restricted Admin mode, CredSSP, administrative sessions, and the connection bar
-- Tabs in the remote desktop window can now be reordered via drag and drop. A restarted session also keeps its tab position
-- Fix multi identity access scope handling properly by deriving the scope based on its children
-- Fix RDP desktop applications failing to launch when the tunnel session of the RDP connection was not started yet
-- Circular references between entries, e.g. scripts or identities that include each other, are now detected for all entry types
-- Fix Hermes agent failing to launch when its profile already had MCP servers configured
-- Fix Webtop deployment on Proxmox failing to determine the next VM ID for non-root users
-- Fix MCP file tools failing with an unclear error on systems where the shell does not support file operations
-- Fix windows rendering blank on macOS when they were larger than 4096 pixels, e.g. when maximized on a high-resolution display
-- Fix bitwarden on macOS looking for the wrong SSH socket with app store installs
+- Add support for the Antigravity CLI as an agent
+- Docked sessions of the integrated Windows RDP client can now be switched to fullscreen with a new button in the remote desktop window
+- The sidebar is now located on the left side by default. Existing users are asked once on startup where they want it
+- Fix RDP connections through PAM proxies with composite usernames were split into a domain and username
+- Fix dialogs of a fullscreen RDP session bringing the remote desktop window in front of the session
+- Fix docked RDP sessions briefly showing white areas while repainting
+- Fix the Windows SSH key file permission fix failing for accounts where the username could not be resolved, e.g. Entra ID accounts
+- Fix GitHub Copilot CLI failing to launch when its settings could not be changed, e.g. with older versions
+- Fix waiting for shell output using a full CPU core, which could freeze startup on systems with few cores
