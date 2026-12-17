@@ -1,6 +1,6 @@
 pkgbase = graftcp
 	pkgdesc = A flexible tool for redirecting a program's TCP, UDP, and DNS traffic to SOCKS5 or HTTP proxies.
-	pkgver = 0.11.1
+	pkgver = 0.12.0
 	pkgrel = 1
 	url = https://github.com/hmgle/graftcp
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = graftcp
 	makedepends = make
 	makedepends = pkgconf
 	depends = glibc
-	source = graftcp-0.11.1.tar.gz::https://github.com/hmgle/graftcp/archive/v0.11.1.tar.gz
-	sha256sums = 7f070a442936c9f861ab6d168053e8820b1c3e286aee24e61a74e13540dab4f2
+	source = graftcp-0.12.0.tar.gz::https://github.com/hmgle/graftcp/archive/v0.12.0.tar.gz
+	sha256sums = f81bbbccd613def7b123f592be7fe6efdf410ef729abd212112dac27a7669d90
 
 pkgname = graftcp

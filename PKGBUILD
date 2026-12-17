@@ -1,7 +1,7 @@
 # Maintainer: Hmgle <dustgle@gmail.com>
 
 pkgname=graftcp
-pkgver=0.11.1
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="A flexible tool for redirecting a program's TCP, UDP, and DNS traffic to SOCKS5 or HTTP proxies."
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('GPL-3.0-or-later')
 depends=('glibc')
 makedepends=('go' 'gcc' 'make' 'pkgconf')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/hmgle/${pkgname}/archive/v${pkgver}.tar.gz")
-sha256sums=('7f070a442936c9f861ab6d168053e8820b1c3e286aee24e61a74e13540dab4f2')
+sha256sums=('f81bbbccd613def7b123f592be7fe6efdf410ef729abd212112dac27a7669d90')
 
 build() {
         cd "$srcdir/$pkgname-$pkgver"
