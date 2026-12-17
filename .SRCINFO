@@ -1,0 +1,21 @@
+pkgbase = python-rime-api
+	pkgdesc = Generated protocol definitions for Rime text-to-speech and speech-to-text.
+	pkgver = 0.6.0
+	pkgrel = 1
+	url = https://github.com/rimelabs/rime-api
+	arch = any
+	license = Apache-2.0
+	checkdepends = python-grpcio
+	makedepends = protobuf
+	makedepends = grpc
+	makedepends = python-hatchling
+	makedepends = python-build
+	makedepends = python-installer
+	depends = python
+	depends = python-protobuf
+	depends = python-googleapis-common-protos
+	optdepends = python-grpcio: grpc
+	source = rime-api-0.6.0.tar.gz::https://github.com/rimelabs/rime-api/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = aea224ceda9ed8333b6251812936626be8d1e984aab94925634564c3c611667b
+
+pkgname = python-rime-api
