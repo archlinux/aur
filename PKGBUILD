@@ -3,7 +3,7 @@
 # Maintainer: Soramane <soramane32 at gmail dot com>
 
 pkgname='caelestia-lib'
-pkgver=0.0.2
+pkgver=0.0.3
 pkgrel=1
 pkgdesc='Shared C++ library for Caelestia'
 arch=('x86_64' 'aarch64')
@@ -14,19 +14,19 @@ depends=(
     'qt6-declarative'
     'ffmpeg'
     'wayland'
+    'gpu-screen-recorder'
 )
 optdepends=(
     'dart-sass: Discord theming'
     'dconf: GTK theming'
     'papirus-folders: folder icon theming'
-    'gpu-screen-recorder: screen recorder'
 )
 makedepends=('git' 'cmake' 'ninja' 'qt6-wayland' 'wayland-protocols>=1.37')
 provides=($pkgname)
 conflicts=($pkgname-git)
 _pkg="${pkgname}-v${pkgver}"
 source=("${url}/releases/download/v${pkgver}/${_pkg}.tar.gz")
-sha256sums=('6695dc30995e77d49c1927e27004b2d980918b4a4d8fbd64fc53b64f982c0877')
+sha256sums=('223c22933029fcc584228da0d06671ef4daf285d4887184c9b181dd49abe0358')
 
 build() {
     cd "${srcdir}/${_pkg}"

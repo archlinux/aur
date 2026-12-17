@@ -1,6 +1,6 @@
 pkgbase = caelestia-lib
 	pkgdesc = Shared C++ library for Caelestia
-	pkgver = 0.0.2
+	pkgver = 0.0.3
 	pkgrel = 1
 	url = https://github.com/caelestia-dots/lib
 	arch = x86_64
@@ -15,13 +15,13 @@ pkgbase = caelestia-lib
 	depends = qt6-declarative
 	depends = ffmpeg
 	depends = wayland
+	depends = gpu-screen-recorder
 	optdepends = dart-sass: Discord theming
 	optdepends = dconf: GTK theming
 	optdepends = papirus-folders: folder icon theming
-	optdepends = gpu-screen-recorder: screen recorder
 	provides = caelestia-lib
 	conflicts = caelestia-lib-git
-	source = https://github.com/caelestia-dots/lib/releases/download/v0.0.2/caelestia-lib-v0.0.2.tar.gz
-	sha256sums = 6695dc30995e77d49c1927e27004b2d980918b4a4d8fbd64fc53b64f982c0877
+	source = https://github.com/caelestia-dots/lib/releases/download/v0.0.3/caelestia-lib-v0.0.3.tar.gz
+	sha256sums = 223c22933029fcc584228da0d06671ef4daf285d4887184c9b181dd49abe0358
 
 pkgname = caelestia-lib
