@@ -6,7 +6,7 @@
 # `_upstream` and the tag path in `source` — nothing else depends on the host.
 
 _pkgname=quill
-_upstream="https://codeberg.org/samibr/quill"
+_upstream="https://github.com/samibr/quill"
 
 pkgname=quill-bin
 pkgver=0.1.0
@@ -23,7 +23,7 @@ options=('!strip' '!debug')
 
 _asset="quill-$pkgver-x86_64-linux.tar.gz"
 source=("$_asset::$_upstream/releases/download/v$pkgver/$_asset")
-sha256sums=('cbd958c9e375e8439420017dce923b7d43e26ab0c136878ff87e7a5aaa07053e')
+sha256sums=('4b89bc7b81b136d8d1e3d5dd65ffdfeb3ed877cbdc4ec815fab17c7c641d06b5')
 
 package() {
   cd "$srcdir/quill-$pkgver-x86_64-linux"
