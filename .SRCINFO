@@ -1,13 +1,13 @@
 pkgbase = osdctl
 	pkgdesc = CLI for the OSD utilities
-	pkgver = 0.68.0
+	pkgver = 0.69.0
 	pkgrel = 0
 	url = https://github.com/openshift/osdctl
 	arch = any
 	license = Apache
 	makedepends = go
 	makedepends = goreleaser
-	source = osdctl-0.68.0::git+https://github.com/openshift/osdctl#tag=v0.68.0
-	sha256sums = c46b41d50bdd344cf20a83bf070ed788a5383e3d41920d80c70c7e7d89c5e327
+	source = osdctl-0.69.0::git+https://github.com/openshift/osdctl#tag=v0.69.0
+	sha256sums = 258040e983b8f750e058c2351617e39bc5e600bb8d13b3c77e73a2d1adbea23f
 
 pkgname = osdctl
