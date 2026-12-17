@@ -1,4 +1,4 @@
-# Maintainer: 00ein00 <Ein420@proton.me>
+# Maintainer: 00ein00 Ein420@proton.me
 
 pkgname=nakagawa-recomp-git
 _repo=Nakagawa-Recomp
@@ -89,14 +89,13 @@ package() {
   # source/: what BUILD PACKAGE reads (Python tools, Makefile, runtime C
   # sources, assets) every time a game is built. It stays read-only: builds
   # and caches go to the per-user data folder (~/.local/share/Nakagawa).
-  # Left out: CI and tests, docs, Android, the tools' own unit tests, and the
-  # screenshot capture script (a developer tool that needs python-pillow).
+  # The whole committed tree, as upstream's own installer stages it. Nothing is
+  # left out on purpose: the build's HLE manifest check opens the test files
+  # that handlers cite as evidence (tests/native/*.c, tools/test_*.py), so
+  # trimming tests/ made every game build fail with
+  # "cites non-existent evidence file".
   install -d "$pkgdir$_lib/source"
-  git archive HEAD -- . \
-    ':(exclude).github' ':(exclude).devcontainer' ':(exclude).clusterfuzzlite' \
-    ':(exclude)android' ':(exclude)fastlane' ':(exclude)docs' ':(exclude)tests' \
-    ':(exclude)tools/test_*.py' ':(exclude)tools/capture_native_screenshots.py' |
-    tar -x -C "$pkgdir$_lib/source"
+  git archive HEAD | tar -x -C "$pkgdir$_lib/source"
 
   # Precompile the tools; a read-only install can't cache bytecode on first run.
   # Only a speed-up, so a file that doesn't compile is not worth failing for.
@@ -104,9 +103,13 @@ package() {
 
   # Launcher. The player finds tools/nk_cli.py and the runtime sources by their
   # place next to its own executable (bin/ beside source/), so the wrapper
-  # starts it by its real path.
+  # starts it by its real path. The install is read-only, but the game Makefile
+  # writes its SDL3/Vulkan discovery cache to $BUILD_ROOT (default: build/ in
+  # the cwd, i.e. inside the install), so point that at a per-user cache.
   install -Dm755 /dev/stdin "$pkgdir/usr/bin/nakagawa-recomp" <<EOF
 #!/bin/sh
+: "\${BUILD_ROOT:=\${XDG_CACHE_HOME:-\$HOME/.cache}/nakagawa-recomp/make}"
+export BUILD_ROOT
 exec $_lib/bin/nakagawa_player "\$@"
 EOF
 
