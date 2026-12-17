@@ -1,6 +1,6 @@
 pkgbase = runn-bin
 	pkgdesc = Run API and browser operations following a scenario
-	pkgver = 1.11.2
+	pkgver = 1.12.0
 	pkgrel = 1
 	url = https://github.com/k1LoW/runn
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = runn-bin
 	provides = runn
 	conflicts = runn
 	options = !debug
-	source_x86_64 = runn-bin-1.11.2-x86_64.tar.gz::https://github.com/k1LoW/runn/releases/download/v1.11.2/runn_v1.11.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = 4e6cedd536511a40e1fcb51895a23ab814a7173fc3cd909aeff9cb7fd8dc22e0
-	source_aarch64 = runn-bin-1.11.2-aarch64.tar.gz::https://github.com/k1LoW/runn/releases/download/v1.11.2/runn_v1.11.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = b914afbf9dd7f3658d05bf90d4411ed24c7c84ccd599340031e09a47a41e3b29
+	source_x86_64 = runn-bin-1.12.0-x86_64.tar.gz::https://github.com/k1LoW/runn/releases/download/v1.12.0/runn_v1.12.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 953eb87d78d149ae89233842f5e16d7430781db784f763c48890ecef6f331f22
+	source_aarch64 = runn-bin-1.12.0-aarch64.tar.gz::https://github.com/k1LoW/runn/releases/download/v1.12.0/runn_v1.12.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = fdd65e5fe0ae184e7ddff436ebd47eb317d93eccea4c36e5f8badfe735753be1
 
 pkgname = runn-bin

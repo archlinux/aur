@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=runn-bin
-pkgver=1.11.2
+pkgver=1.12.0
 pkgrel=1
 pkgdesc="Run API and browser operations following a scenario"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/runn_v${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/runn_v${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('4e6cedd536511a40e1fcb51895a23ab814a7173fc3cd909aeff9cb7fd8dc22e0')
-sha256sums_aarch64=('b914afbf9dd7f3658d05bf90d4411ed24c7c84ccd599340031e09a47a41e3b29')
+sha256sums_x86_64=('953eb87d78d149ae89233842f5e16d7430781db784f763c48890ecef6f331f22')
+sha256sums_aarch64=('fdd65e5fe0ae184e7ddff436ebd47eb317d93eccea4c36e5f8badfe735753be1')
 
 package() {
   install -Dm755 "runn" "${pkgdir}/usr/bin/runn"
