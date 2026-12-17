@@ -1,7 +1,7 @@
 # Maintainer: Guoyi <kuoi@bioarchlinux.org>
 
 _pkgname=ggtangle
-_pkgver=0.1.6
+_pkgver=0.1.7
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//[:-]/.}
 pkgrel=1
@@ -28,8 +28,8 @@ optdepends=(
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('a6c8d2506652337a0793bba94276cc4c')
-b2sums=('dde39c406486e362115d7d87000f2e626a16c359b0ddb26692b42fce8679f26906e74e6539bf6f76c522d843fc648bbf37a1e6c5ce45cf2f4c8b7a2be265b1cd')
+md5sums=('b93e2c9c05151bc0a57866a399d8faf4')
+b2sums=('46d950cd975f12ce969e50b8fe87353b7635992bdc67f91a65319c3087ceaf8b0b81247a888e7b141d6b28d8f92aaccb3f5404634e72ef7cecef4dd44e905e15')
 
 build() {
   mkdir build
