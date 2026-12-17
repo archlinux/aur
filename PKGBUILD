@@ -2,7 +2,7 @@
 # Co-Maintainer: Aaron J. Graves <linux@ajgraves.com>
 # Contributor: ganthern <https://github.com/ganthern>
 pkgname=tutanota-desktop
-pkgver=376.261210.1
+pkgver=377.261215.0
 pkgrel=1
 _nodeversion=24
 pkgdesc="The desktop client for Tutanota, the secure e-mail service."
@@ -28,7 +28,7 @@ source=("git+https://github.com/tutao/tutanota.git#tag=$pkgname-release-$pkgver"
         'git+https://github.com/open-quantum-safe/liboqs.git'
         'git+https://github.com/tutao/Signal-FTS5-Extension.git'
         "$pkgname.desktop")
-sha256sums=('836d0d76522545f8b29a0b603e10a6d4c56dd29430517b848bea2455b9396e77'
+sha256sums=('6f56579756ffb17ff29d66b923f78dee2249596905599da5a07ef01ab3003096'
             'SKIP'
             'SKIP'
             'SKIP'
@@ -51,9 +51,6 @@ prepare() {
   git config submodule.libs/webassembly/liboqs.url "$srcdir/liboqs"
   git config submodule.libs/Signal-FTS5-Extension.url "$srcdir/Signal-FTS5-Extension"
   git -c protocol.file.allow=always submodule update
-
-  # [build] fix --custom-desktop-release option in the desktop build script
-  git cherry-pick -n 9bcc2c0d2ed0b42d826724679282cc6a75441c89
 
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --target host-tuple
