@@ -1,6 +1,6 @@
 pkgbase = omp-ctl-bin
 	pkgdesc = Desktop GUI for managing omp configuration in ~/.omp-ctl (prebuilt)
-	pkgver = 0.9.8
+	pkgver = 0.9.9
 	pkgrel = 1
 	url = https://github.com/moecly/omp-ctl
 	arch = x86_64
@@ -12,10 +12,10 @@ pkgbase = omp-ctl-bin
 	depends = gcc-libs
 	provides = omp-ctl
 	conflicts = omp-ctl
-	noextract = omp-ctl_0.9.8_amd64.deb
+	noextract = omp-ctl_0.9.9_amd64.deb
 	options = !strip
 	options = !debug
-	source = https://github.com/moecly/omp-ctl/releases/download/v0.9.8/omp-ctl_0.9.8_amd64.deb
-	sha256sums = f3d702e635769ee670cdfcf50772de93067a8873ab5ef63951f816b06a00f3a0
+	source = https://github.com/moecly/omp-ctl/releases/download/v0.9.9/omp-ctl_0.9.9_amd64.deb
+	sha256sums = 819707f36c68be40648c7c62a4904df3779d1bceadf2ec777424173e9e457fff
 
 pkgname = omp-ctl-bin
