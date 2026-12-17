@@ -1,7 +1,7 @@
 # Maintainer: Julien Virey <julien.virey+aur@gmail.com>
 
 pkgname='grype'
-pkgver=0.122.1
+pkgver=0.124.0
 pkgrel=1
 pkgdesc='A vulnerability scanner for container images and filesystems.'
 url='https://github.com/anchore/grype'
@@ -10,7 +10,7 @@ arch=(aarch64 x86_64)
 depends=(glibc)
 makedepends=(go)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d801d084d24d19cd916a3cb4aaa1e12b26833f50698cd968c9ff815a0e7839b4')
+sha256sums=('11e45594f73761fd4442fc9c147fa28845a06bd08c87c647cb33b3036062cbd4')
 
 prepare() {
   cd "${pkgname}-${pkgver}/cmd/$pkgname"
