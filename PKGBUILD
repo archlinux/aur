@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=tray-link-bin
 _pkgname='Tray Link'
-pkgver=3.2.0
+pkgver=3.3.0
 pkgrel=1
 pkgdesc="System tray application to provide a shortcut for your projects on vscode and github-desktop."
 arch=(
@@ -24,12 +24,12 @@ source=("LICENSE-${pkgver}.md::https://raw.githubusercontent.com/thejoaov/tray-l
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_amd64.deb")
 sha256sums=('be00cde8cf7e88b67a13d34c071a6ac3aaf002c91ed7bb7959094350eb31be06')
-sha256sums_aarch64=('8b1f1bd2764f33108018a0f7a9abcc8d8a1fcc1d42d67f84effc7bc100a23ed8')
-sha256sums_x86_64=('3e7d5e4cc43fdee0fde35d8bb71314c599facacae4fd5c4de8406d124f4b8e98')
+sha256sums_aarch64=('6a45df97689b8c39f7ed77cb819a254a715af737053f3cdfd0273d923880c3cc')
+sha256sums_x86_64=('743a60e03d6ca9db28fc5bfdf350049da793e96fc7fdd457c0f37ec8668c2ca4')
 makedepends+=('imagemagick')
 _generate_icons() {
-	local _src="${srcdir}/usr/share/icons/hicolor/512x512/apps/${pkgname%-bin}.png" _max _size
-	local _dir="${pkgdir}/usr/share/icons/hicolor"
+	_src="${srcdir}/usr/share/icons/hicolor/512x512/apps/${pkgname%-bin}.png"
+	_dir="${pkgdir}/usr/share/icons/hicolor"
 	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
 	for _size in 16 24 32 48 64 96 128 256 512 1024; do
 		(( _size <= _max )) || continue
