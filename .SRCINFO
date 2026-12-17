@@ -1,6 +1,6 @@
 pkgbase = pear-music-bin
 	pkgdesc = Independent Apple Music client with live radio, music videos and local playback
-	pkgver = 0.1+git34.d3f6cdb
+	pkgver = 0.1+git35.119da38
 	pkgrel = 1
 	url = https://github.com/novesce/pear-music
 	arch = x86_64
@@ -49,13 +49,13 @@ pkgbase = pear-music-bin
 	optdepends = qrencode: display a phone remote invitation
 	optdepends = libsecret: remember Apple Music and Last.fm connections
 	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean text
-	provides = pear-music=0.1+git34.d3f6cdb
+	provides = pear-music=0.1+git35.119da38
 	conflicts = pear-music
-	noextract = pear-music_0.1+git34.d3f6cdb_amd64.deb
+	noextract = pear-music_0.1+git35.119da38_amd64.deb
 	options = !strip
 	options = !debug
 	options = docs
-	source = https://github.com/novesce/avernella-packaging/releases/download/pear-music-d3f6cdbeeac969e48235b6f585cacc90529eb210/pear-music_0.1+git34.d3f6cdb_amd64.deb
-	sha256sums = 3a8e18699a9f0492154bd5bc69137d30bee0b71781ba7e38a41b4d4b93a626be
+	source = https://github.com/novesce/avernella-packaging/releases/download/pear-music-119da380bf66c719d12e65dcaa794c34e7ffbe65/pear-music_0.1+git35.119da38_amd64.deb
+	sha256sums = 1cea3649c9245be6f2aa9e0a1499cfdc50d5ec8c7dd93a18846b9f974ac4cdd0
 
 pkgname = pear-music-bin
