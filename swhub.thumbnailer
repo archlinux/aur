@@ -1,0 +1,4 @@
+[Thumbnailer Entry]
+TryExec=/usr/lib/swhub/swhub_sgf_thumbnail
+Exec=/usr/lib/swhub/swhub_sgf_thumbnail %i %o %s
+MimeType=application/x-go-sgf;application/x-sgf;text/x-sgf;
