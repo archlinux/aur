@@ -1,6 +1,6 @@
 pkgbase = linux-lqx
 	pkgdesc = Linux Liquorix
-	pkgver = 7.3.9.lqx4
+	pkgver = 7.3.9.lqx5
 	pkgrel = 1
 	url = https://liquorix.net/
 	arch = x86_64
@@ -29,12 +29,12 @@ pkgbase = linux-lqx
 	options = !strip
 	source = https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.tar.xz
 	source = https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.tar.sign
-	source = https://github.com/damentz/liquorix-package/archive/7.3-14.tar.gz
+	source = https://github.com/damentz/liquorix-package/archive/7.3-15.tar.gz
 	validpgpkeys = ABAF11C65A2970B130ABE3C479BE3E4300411886
 	validpgpkeys = 647F28654894E3BD457199BE38DBBDC86092693E
 	sha512sums = 14b99ea7cc2adc0798a183ac5f3e184587f2496c3b2d1d53b625574389891c69e8be375b5d03875fe859b09ac9314aa15da604087274ba815671135bd6a0e590
 	sha512sums = SKIP
-	sha512sums = 82061c4b63575c3838a3a737b7b978a1088cf1a4ba09074da7479032d8937523d31f13d428bc50424ffa04e3ed0f1348fd9ddbf57b963d5f36e574db85b92f6c
+	sha512sums = 3ada32d8d882b4b4cb6dfe936c1b42f2b08653ef9cf08964514822d37baece32d245f47e8946aec838b08e5aa0a7bfffa8fb5a6f00fb2eea8ce966ba20ed8bcd
 
 pkgname = linux-lqx
 	pkgdesc = The Linux Liquorix kernel and modules
