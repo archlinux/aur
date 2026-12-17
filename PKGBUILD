@@ -2,7 +2,7 @@
 # Builds a release of Aegis from its source tarball. `just arch-update <version>` bumps pkgver and the checksum.
 pkgbase=aegis
 pkgname=(aegis aegis-agent aegis-controller)
-pkgver=0.2.4
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='GitOps for Docker Compose stacks: the CLI, the host agent and the controller'
 arch=(x86_64 aarch64)
@@ -11,7 +11,7 @@ license=(Apache-2.0)
 makedepends=(cargo)
 options=(!lto)
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('376d8ab4be062bff2c42297731d5938e01155cab1109b8796d7790845501626a')
+sha256sums=('97d256cadf88579477f0ef1c0801f2f14c4ff5d99cc32f757aa2fc7972579256')
 
 prepare() {
   cd "$pkgbase-$pkgver"
@@ -32,8 +32,8 @@ build() {
 }
 
 package_aegis() {
-  pkgdesc='Command line to validate, diff, sync and bootstrap GitOps stacks'
-  optdepends=('docker: aegis bootstrap installs the agent and controller as containers')
+  pkgdesc='Command line to validate, diff, sync and install GitOps stacks'
+  optdepends=('docker: aegis install installs the agent and controller as containers')
   cd "$pkgbase-$pkgver"
   install -Dm755 target/release/aegis -t "$pkgdir/usr/bin"
   install -Dm644 gen/aegis "$pkgdir/usr/share/bash-completion/completions/aegis"
