@@ -1,6 +1,6 @@
 pkgbase = feishu-bin
 	pkgdesc = Linux client of Feishu (Lark) from Bytedance.
-	pkgver = 7.72.23
+	pkgver = 8.4.23
 	pkgrel = 1
 	url = https://www.feishu.cn/
 	install = feishu-bin.install
@@ -17,9 +17,9 @@ pkgbase = feishu-bin
 	replaces = bytedance-feishu-stable-bin
 	options = !strip
 	options = !emptydirs
-	source_x86_64 = https://sf3-cn.feishucdn.com/obj/ee-appcenter/fc38d53a/Feishu-linux_x64-7.72.23.deb
-	sha256sums_x86_64 = 7c744ce101e29f50d8d0fc099788b64cb389dde3178178a7fce9ffcdbf296e13
-	source_aarch64 = https://sf3-cn.feishucdn.com/obj/ee-appcenter/8d668c7a/Feishu-linux_arm64-7.72.23.deb
-	sha256sums_aarch64 = 8052d22189546438e24b3691d64871805961ecea7a45804c75a2960ed2b8710e
+	source_x86_64 = https://sf3-cn.feishucdn.com/obj/ee-appcenter/3f2411ec/Feishu-linux_x64-8.4.23.deb
+	sha256sums_x86_64 = 5212a8706d24c34fdf472850295a8e0d5a2f6843b46274905fbd896474bcbd46
+	source_aarch64 = https://sf3-cn.feishucdn.com/obj/ee-appcenter/d83d6d7c/Feishu-linux_arm64-8.4.23.deb
+	sha256sums_aarch64 = 3f2f95a3cbc5c0e0f0c46c5477aae964598f4a96ace35e8007ae30cc31ab77a8
 
 pkgname = feishu-bin

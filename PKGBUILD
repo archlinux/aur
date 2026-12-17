@@ -4,11 +4,11 @@
 # Maintainer: Zhou Zhiqiang <aur@strrl.dev>
 # Contributor: Feishu Linux Team <contact@feishu.cn>
 pkgname=feishu-bin
-pkgver=7.72.23
+pkgver=8.4.23
 #_pkgrel=1
 _pkgtyp=stable
-_pkghash_x64=fc38d53a
-_pkghash_arm64=8d668c7a
+_pkghash_x64=3f2411ec
+_pkghash_arm64=d83d6d7c
 pkgrel=1
 pkgdesc="Linux client of Feishu (Lark) from Bytedance."
 arch=('x86_64' 'aarch64')
@@ -22,8 +22,8 @@ options=('!strip' '!emptydirs')
 install=${pkgname}.install
 source_x86_64=("https://sf3-cn.feishucdn.com/obj/ee-appcenter/${_pkghash_x64}/Feishu-linux_x64-${pkgver}.deb")
 source_aarch64=("https://sf3-cn.feishucdn.com/obj/ee-appcenter/${_pkghash_arm64}/Feishu-linux_arm64-${pkgver}.deb")
-sha256sums_x86_64=('7c744ce101e29f50d8d0fc099788b64cb389dde3178178a7fce9ffcdbf296e13')
-sha256sums_aarch64=('8052d22189546438e24b3691d64871805961ecea7a45804c75a2960ed2b8710e')
+sha256sums_x86_64=('5212a8706d24c34fdf472850295a8e0d5a2f6843b46274905fbd896474bcbd46')
+sha256sums_aarch64=('3f2f95a3cbc5c0e0f0c46c5477aae964598f4a96ace35e8007ae30cc31ab77a8')
 
 package(){
   # Extract package data
