@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=esp-emulator-bin
-pkgver=1.5.0
+pkgver=1.6.0
 pkgrel=1
 pkgdesc="Emulator for ESP32 series SoCs"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/espress
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/esp-emu-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/esp-emu-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('6913e0dca08023ed0e298499a05ef05518feecfca8c6812ca93ebd9fe5adb9c9')
-sha256sums_aarch64=('db3547cd824963a517a372cd646b63e4182110102934b5a02072af57de9cf48f')
+sha256sums_x86_64=('702c6b3e10eeca2634c4a760cb7f03997a47cbf30c58fc155c95f7b610402dec')
+sha256sums_aarch64=('c13ae18cf8733aa95242a3c232b281b597ab5bc36b80d0fdf0bdf66149217f3f')
 
 package() {
   local _dir
