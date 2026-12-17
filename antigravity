@@ -1,0 +1,42 @@
+#!/usr/bin/python3
+"""Launch one immutable Antigravity release while coordinating with its updater."""
+from contextlib import ExitStack
+import fcntl
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+BUNDLED = Path('/usr/lib/antigravity-autoupdate/bundled')
+ROOT = Path('/var/lib/antigravity-autoupdate')
+
+
+def main():
+    if os.geteuid() == 0:
+        raise SystemExit('Do not run Antigravity as root.')
+    with ExitStack() as stack:
+        try:
+            lock = stack.enter_context((ROOT / '.update.lock').open('rb'))
+        except FileNotFoundError:
+            release = BUNDLED.resolve(strict=True)
+        else:
+            fcntl.flock(lock, fcntl.LOCK_SH)
+            current = ROOT / 'current'
+            release = (
+                current if (current / 'antigravity').is_file() else BUNDLED
+            ).resolve(strict=True)
+        # Popen returns after exec: /proc now exposes this release's executable.
+        # close_fds prevents child processes from retaining our shared lock.
+        child = subprocess.Popen(
+            [str(release / 'antigravity'), *sys.argv[1:]],
+            close_fds=True,
+        )
+    try:
+        status = child.wait()
+    except KeyboardInterrupt:
+        return 130
+    return status if status >= 0 else 128 - status
+
+
+if __name__ == '__main__':
+    sys.exit(main())

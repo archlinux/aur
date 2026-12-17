@@ -1,0 +1,132 @@
+#!/usr/bin/python3
+"""Update the system Antigravity Desktop installation directly from Google.
+
+Invoked by antigravity-update.service as the dedicated antigravity-autoupdate
+account. Updates are atomic and do not restart open windows. User settings and
+plugins are not modified. To check manually:
+sudo systemctl start antigravity-update.service.
+"""
+import fcntl
+import os
+from pathlib import Path
+import re
+import shutil
+import sys
+import tarfile
+import tempfile
+from urllib.parse import urlparse
+from urllib.request import urlopen
+
+ROOT = Path('/var/lib/antigravity-autoupdate')
+DOWNLOAD_PAGE = 'https://antigravity.google/download/linux'
+RELEASE_RE = re.compile(r'release-[0-9]+(?:\.[0-9]+)+-[0-9]+')
+ARCHIVE_URL_RE = re.compile(
+    r'https://storage\.googleapis\.com/antigravity-public/antigravity-hub/'
+    r'([0-9]+(?:\.[0-9]+)+-[0-9]+)/linux-x64/Antigravity\.tar\.gz'
+)
+
+
+def fetch(url):
+    response = urlopen(url, timeout=120)
+    if urlparse(response.url).scheme != 'https':
+        response.close()
+        raise ValueError('Download redirected outside HTTPS')
+    return response
+
+
+def discover_latest():
+    with fetch(DOWNLOAD_PAGE) as response:
+        html = response.read().decode('utf-8', errors='replace')
+    matches = sorted(set(ARCHIVE_URL_RE.finditer(html)), key=lambda m: m.group(0))
+    urls = sorted({m.group(0): m.group(1) for m in matches}.items())
+    if len(urls) != 1:
+        raise ValueError(f'Expected 1 linux-x64 download URL, found {len(urls)}')
+    download_url, release_id = urls[0]
+    parsed = urlparse(download_url)
+    if parsed.scheme != 'https' or parsed.hostname != 'storage.googleapis.com':
+        raise ValueError('Invalid download metadata')
+    return release_id, download_url
+
+
+def prune(root):
+    for staging in root.glob('.update-*'):
+        if staging.is_symlink():
+            staging.unlink()
+        elif staging.is_dir():
+            shutil.rmtree(staging)
+    current = (root / 'current').resolve()
+    running = set()
+    for entry in Path('/proc').iterdir():
+        if entry.name.isdigit():
+            try:
+                running.add((entry / 'exe').resolve(strict=True))
+            except (OSError, RuntimeError):
+                # Protected non-app daemons (agents, systemd) are common.
+                # An app process or a vanished PID can be a handoff.
+                try:
+                    name = (entry / 'comm').read_text().strip()
+                except OSError:
+                    return
+                if name.startswith(('antigravity', 'electron', 'language_server')):
+                    return
+    for release in root.glob('release-*'):
+        in_use = any(exe == release or release in exe.parents for exe in running)
+        if (RELEASE_RE.fullmatch(release.name)
+                and release.is_dir() and not release.is_symlink()
+                and release != current and not in_use):
+            shutil.rmtree(release)
+
+
+def update(root):
+    if os.geteuid() == 0:
+        raise SystemExit('Run the updater as its unprivileged service account, not root.')
+    if not root.is_dir() or root.is_symlink() or root.stat().st_uid != os.getuid():
+        raise SystemExit(f'{root} must be a directory owned by your user.')
+    with (root / '.update.lock').open('w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        prune(root)
+        release_id, download_url = discover_latest()
+        version = release_id.split('-', 1)[0]
+        release = root / ('release-' + release_id)
+        current = root / 'current'
+        if current.resolve().name == release.name:
+            print(f'Antigravity {version} ({release_id}) is up to date.')
+            return
+        with tempfile.TemporaryDirectory(prefix='.update-', dir=root) as tmp:
+            tmp = Path(tmp)
+            archive = tmp / 'Antigravity.tar.gz'
+            print(f'Downloading Antigravity {version} from Google...', flush=True)
+            with fetch(download_url) as response, archive.open('wb') as output:
+                expected_length = getattr(response, 'headers', None)
+                expected_bytes = None
+                if expected_length is not None:
+                    raw_len = expected_length.get('Content-Length')
+                    if raw_len is not None:
+                        expected_bytes = int(raw_len)
+                shutil.copyfileobj(response, output)
+            if expected_bytes is not None and archive.stat().st_size != expected_bytes:
+                raise ValueError('Download size mismatch')
+            with tarfile.open(archive) as bundle:
+                bundle.extractall(tmp / 'unpacked', filter='data')
+            app = tmp / 'unpacked' / 'Antigravity-x64'
+            if not (os.access(app / 'antigravity', os.X_OK)
+                    and (app / 'resources/app.asar').is_file()):
+                raise ValueError('Archive does not match the expected Antigravity layout')
+            if not release.exists():
+                app.rename(release)
+            link = tmp / 'current'
+            link.symlink_to(release.name)
+            link.replace(current)
+        prune(root)
+        print(f'Antigravity {version} installed. Reopen Antigravity to use it.')
+
+
+def main():
+    if len(sys.argv) != 1:
+        print(__doc__)
+        return
+    update(ROOT)
+
+
+if __name__ == '__main__':
+    main()

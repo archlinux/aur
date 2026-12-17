@@ -1,0 +1,16 @@
+[Unit]
+Description=Update Google Antigravity Desktop
+
+[Service]
+Type=oneshot
+User=antigravity-autoupdate
+Group=antigravity-autoupdate
+StateDirectory=antigravity-autoupdate
+StateDirectoryMode=0755
+UMask=0022
+ExecStart=/usr/lib/antigravity-autoupdate/antigravity-update
+TimeoutStartSec=15min
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

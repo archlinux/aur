@@ -1,0 +1,3 @@
+d /var/lib/antigravity-autoupdate 0755 antigravity-autoupdate antigravity-autoupdate -
+f /var/lib/antigravity-autoupdate/.update.lock 0644 antigravity-autoupdate antigravity-autoupdate -
+L /var/lib/antigravity-autoupdate/current - - - - /usr/lib/antigravity-autoupdate/bundled

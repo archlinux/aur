@@ -1,0 +1,33 @@
+post_install() {
+  systemd-sysusers /usr/lib/sysusers.d/antigravity-autoupdate.conf || return
+  systemd-tmpfiles --create /usr/lib/tmpfiles.d/antigravity-autoupdate.conf || return
+  systemctl --no-reload enable antigravity-update.timer || return
+  if [[ -d /run/systemd/system ]]; then
+    systemctl daemon-reload || return
+    systemctl start antigravity-update.timer || return
+  fi
+  printf '%s\n' 'Antigravity and automatic updates are ready. Open Antigravity from the menu or run antigravity.'
+}
+
+post_upgrade() {
+  post_install
+}
+
+pre_remove() {
+  systemctl --no-reload disable antigravity-update.timer
+  if [[ -d /run/systemd/system ]]; then
+    systemctl daemon-reload
+    systemctl stop antigravity-update.timer antigravity-update.service
+  fi
+}
+
+post_remove() {
+  rm -rf --one-file-system -- /var/lib/antigravity-autoupdate
+  rm -f -- /var/lib/systemd/timers/stamp-antigravity-update.timer
+  if getent passwd antigravity-autoupdate >/dev/null; then
+    userdel antigravity-autoupdate || return
+  fi
+  if getent group antigravity-autoupdate >/dev/null; then
+    groupdel antigravity-autoupdate
+  fi
+}

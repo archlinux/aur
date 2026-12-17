@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Antigravity
+GenericName=AI Development Environment
+Comment=Google Antigravity
+Exec=/usr/bin/antigravity %F
+Icon=antigravity
+Terminal=false
+Categories=Development;IDE;
+MimeType=x-scheme-handler/antigravity;
+Keywords=google;gemini;agent;ai;ide;
+StartupNotify=true
+StartupWMClass=Antigravity
