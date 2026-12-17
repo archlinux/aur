@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=mc-monitor-bin
-pkgver=1.21.2
+pkgver=1.22.0
 pkgrel=1
 pkgdesc="Monitor Minecraft server status with Prometheus and InfluxDB output"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/mc-monitor_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/mc-monitor_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('ac27a054bf51e2499c6b6114f8638cdd6fc1277ad750faa1ac175185bfe1a811')
-sha256sums_aarch64=('b23d6e0985d82198eb0bf9e9cfd7d8b90faa4558c14c937fd1f37a2583021b7a')
+sha256sums_x86_64=('6b2db7da7c36b55b969a76163da5335c038a975a79bf1b442af26b8dd7e97142')
+sha256sums_aarch64=('f5fa7c8484b597ebef847f74775bfae8c0bca411c3c2826bdc8cbbd0cfb125dc')
 
 package() {
   install -Dm755 "mc-monitor" "${pkgdir}/usr/bin/mc-monitor"

@@ -1,6 +1,6 @@
 pkgbase = mc-monitor-bin
 	pkgdesc = Monitor Minecraft server status with Prometheus and InfluxDB output
-	pkgver = 1.21.2
+	pkgver = 1.22.0
 	pkgrel = 1
 	url = https://github.com/itzg/mc-monitor
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = mc-monitor-bin
 	provides = mc-monitor
 	conflicts = mc-monitor
 	options = !debug
-	source_x86_64 = mc-monitor-bin-1.21.2-x86_64.tar.gz::https://github.com/itzg/mc-monitor/releases/download/1.21.2/mc-monitor_1.21.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = ac27a054bf51e2499c6b6114f8638cdd6fc1277ad750faa1ac175185bfe1a811
-	source_aarch64 = mc-monitor-bin-1.21.2-aarch64.tar.gz::https://github.com/itzg/mc-monitor/releases/download/1.21.2/mc-monitor_1.21.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = b23d6e0985d82198eb0bf9e9cfd7d8b90faa4558c14c937fd1f37a2583021b7a
+	source_x86_64 = mc-monitor-bin-1.22.0-x86_64.tar.gz::https://github.com/itzg/mc-monitor/releases/download/1.22.0/mc-monitor_1.22.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 6b2db7da7c36b55b969a76163da5335c038a975a79bf1b442af26b8dd7e97142
+	source_aarch64 = mc-monitor-bin-1.22.0-aarch64.tar.gz::https://github.com/itzg/mc-monitor/releases/download/1.22.0/mc-monitor_1.22.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = f5fa7c8484b597ebef847f74775bfae8c0bca411c3c2826bdc8cbbd0cfb125dc
 
 pkgname = mc-monitor-bin
