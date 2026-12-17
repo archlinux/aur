@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=ymir-bin
-pkgver=0.4.2
+pkgver=0.4.3
 pkgrel=1
 pkgdesc="Sega Saturn emulator"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/ymir-linux-x86_64-AVX2-v${pkgver}.tar.xz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.xz::${_dl}/ymir-linux-AArch64-NEON-v${pkgver}.tar.xz")
-sha256sums_x86_64=('dbc784238b27a880e4838ab21f0a648a8f965a2fa7c543f4f4811376523c5589')
-sha256sums_aarch64=('3b096937af8b0369be77bd20a2254ee08d0d8faf80cbb0aab1c252ca40c09231')
+sha256sums_x86_64=('088573455b07a39b0526e1860e04d3488077798978ca8005d0f04eb7c78e9ef5')
+sha256sums_aarch64=('3750b00f67e7477a120be56a3c1458d17363b53a26fef291873e2c9474c60033')
 
 package() {
   install -Dm755 "ymir-sdl3" "${pkgdir}/usr/bin/ymir-sdl3"
