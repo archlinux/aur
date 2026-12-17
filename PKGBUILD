@@ -1,6 +1,6 @@
 # Maintainer: Markus Weimar <mail@markusweimar.de>
 pkgname=noto-fonts-main
-pkgver=20241122
+pkgver=20261217
 pkgrel=1
 epoch=2
 pkgdesc='Google Noto for Latin, Greek, Cyrillic scripts.'
@@ -11,7 +11,7 @@ provides=('noto-fonts')
 conflicts=('noto-fonts'
            'noto-fonts-extra')
 source=("https://www.markusweimar.de/public/noto-fonts-main-${pkgver}.tar.zst")
-sha256sums=('7a48ee68ce911bc7c7ccf0f8e7e7dfdae68cea2e7e9bb62c4aa6a874d126fc32')
+sha256sums=('c59c2dcaad553cdc7b67e2a42b3ef28cf32cdcd1b29d3a421f2f7c5fa9bd2b5c')
 
 package() {
     install -d ${pkgdir}/usr/share/fonts/TTF/
