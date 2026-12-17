@@ -1,0 +1,29 @@
+--- a/pytest_asyncio_concurrent/fixture_async.py
++++ b/pytest_asyncio_concurrent/fixture_async.py
+@@ -121,6 +121,26 @@ def pytest_sessionstart_cache_fixture(session: pytest.Session):
+ 
+     fixManager.getfixturedefs = getfixturedefs_wrapper  # type: ignore
+ 
++    # pytest >= 9.1 only resolves fixtures for nodes on the SetupState stack,
++    # group members are never pushed there, only their group is.
++    setupState = session._setupstate
++    if not hasattr(setupState, "is_node_active"):
++        return
++    is_node_active_original = setupState.is_node_active
++
++    @functools.wraps(is_node_active_original)
++    def is_node_active_wrapper(node: nodes.Node) -> bool:
++        if is_node_active_original(node):
++            return True
++        group = getattr(node, "group", None)
++        return (
++            group is not None
++            and node in getattr(group, "children_finalizer", ())
++            and is_node_active_original(group)
++        )
++
++    setupState.is_node_active = is_node_active_wrapper  # type: ignore
++
+ 
+ def _clone_function_fixture(fixtureDef: pytest.FixtureDef) -> pytest.FixtureDef:
+     if fixtureDef.scope != "function":
