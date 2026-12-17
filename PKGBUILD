@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=dffy-render-mermaid-bin
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="dffy renderer plugin that draws Mermaid flowcharts and sequence diagrams with box characters, so their changes read as a diagram in the diff view"
 arch=('x86_64' 'aarch64')
@@ -23,8 +23,8 @@ source_aarch64=("${_tar_aarch64}::https://github.com/amalucelli/dffy/releases/do
 # Both archives hold a file called dffy-render-mermaid, so they are unpacked by
 # arch below instead of into the same source directory.
 noextract=("${_tar_x86_64}" "${_tar_aarch64}")
-sha256sums_x86_64=('79f789203070a40f187991421ddb9eab99d98fd7518c33f177636ece9dd82720')
-sha256sums_aarch64=('54d9260fc1b6adafecfed730331842d2f7ebd0dcdb6e8b0dce4de4078ed0332b')
+sha256sums_x86_64=('6df2cb713b2c655bca59d40fcf655b503ceb876d3b04471ed3d3bb3c75f25e2f')
+sha256sums_aarch64=('ac66f2f3b91d391e40dc170c5eb059c2d516a8d3177040ffbd8cc37e95c2744a')
 
 package() {
   local tar_var="_tar_${CARCH}"

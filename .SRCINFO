@@ -1,6 +1,6 @@
 pkgbase = dffy-render-mermaid-bin
 	pkgdesc = dffy renderer plugin that draws Mermaid flowcharts and sequence diagrams with box characters, so their changes read as a diagram in the diff view
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/amalucelli/dffy
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = dffy-render-mermaid-bin
 	optdepends = dffy-bin: the diff viewer this renderer plugs into
 	provides = dffy-render-mermaid
 	conflicts = dffy-render-mermaid
-	noextract = dffy-render-mermaid_0.7.0_linux_amd64.tar.gz
-	noextract = dffy-render-mermaid_0.7.0_linux_arm64.tar.gz
+	noextract = dffy-render-mermaid_0.8.0_linux_amd64.tar.gz
+	noextract = dffy-render-mermaid_0.8.0_linux_arm64.tar.gz
 	options = !strip
 	options = !debug
-	source_x86_64 = dffy-render-mermaid_0.7.0_linux_amd64.tar.gz::https://github.com/amalucelli/dffy/releases/download/v0.7.0/dffy-render-mermaid_linux_amd64.tar.gz
-	sha256sums_x86_64 = 79f789203070a40f187991421ddb9eab99d98fd7518c33f177636ece9dd82720
-	source_aarch64 = dffy-render-mermaid_0.7.0_linux_arm64.tar.gz::https://github.com/amalucelli/dffy/releases/download/v0.7.0/dffy-render-mermaid_linux_arm64.tar.gz
-	sha256sums_aarch64 = 54d9260fc1b6adafecfed730331842d2f7ebd0dcdb6e8b0dce4de4078ed0332b
+	source_x86_64 = dffy-render-mermaid_0.8.0_linux_amd64.tar.gz::https://github.com/amalucelli/dffy/releases/download/v0.8.0/dffy-render-mermaid_linux_amd64.tar.gz
+	sha256sums_x86_64 = 6df2cb713b2c655bca59d40fcf655b503ceb876d3b04471ed3d3bb3c75f25e2f
+	source_aarch64 = dffy-render-mermaid_0.8.0_linux_arm64.tar.gz::https://github.com/amalucelli/dffy/releases/download/v0.8.0/dffy-render-mermaid_linux_arm64.tar.gz
+	sha256sums_aarch64 = ac66f2f3b91d391e40dc170c5eb059c2d516a8d3177040ffbd8cc37e95c2744a
 
 pkgname = dffy-render-mermaid-bin
