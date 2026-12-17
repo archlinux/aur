@@ -3,7 +3,7 @@
 pkgname=mautrix-instagram
 _name=instagram
 _base_name=meta
-pkgver=0.2611.0
+pkgver=0.2612.0
 pkgrel=1
 pkgdesc="A Matrix-Instagram puppeting bridge"
 arch=('x86_64' 'aarch64')
@@ -25,7 +25,7 @@ source=(
   log-path.diff
 )
 backup=("etc/${pkgname}/${pkgname}.yaml")
-sha256sums=('33cb1b4b50cf946cc12cc5485e8f14bb2f38527a0492fddb0faa2a8a1d49ed6a'
+sha256sums=('c62d70ee00c14934e07b7d46aa2ca702a8a6aa448b78422446a8048bdf5434fd'
             'd2b32fa5a94b95f2147e0fad47bc4ba0a8d9253cbf5e1db46c3ce8036b27ae5c'
             'fe826cbf14546f131cdda250b2c959ca0854d1769287b86ef0c1ce64f1d46b20'
             'b16101895a888cbaf89b1b73f91f67933996931cfdb2f223234b5f1ddfeb92a1'
