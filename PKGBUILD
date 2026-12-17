@@ -5,7 +5,7 @@
 # Contributor: Felipe Contreras <felipe.contreras@gmail.com>
 
 pkgname=flex
-pkgver=2.7.15
+pkgver=2.7.20
 pkgrel=1
 pkgdesc="A tool for generating text-scanning programs"
 arch=('x86_64')
@@ -18,7 +18,7 @@ depends+=("flex>=${pkgver}")
 options=('!debug')
 _srcdir="flex-$pkgver"
 source=("https://github.com/westes/flex/releases/download/v$pkgver/flex-$pkgver.tar.gz")
-sha256sums=('662a46fe197e40ce32b88ee562f06e407237b6c45c3b8650008c3d0326be3aa3')
+sha256sums=('a01c4a5e5b39c924b0d1de728e846b8fe6c1984c96bd42153caec959490f85c2')
 validpgpkeys=('56D664C70CC2364CF5164914B7DFE8BB6C241FED'  # Flex Releases
               '56C67868E93390AA1039AD1CE4B29C8D64885307') # Will Estes
 
