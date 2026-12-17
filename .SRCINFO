@@ -1,6 +1,6 @@
 pkgbase = loopers-oss-bin
 	pkgdesc = Firewall for AI agents
-	pkgver = 2.25.2
+	pkgver = 2.25.3
 	pkgrel = 1
 	url = https://github.com/try-loopers/loopers-oss
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = loopers-oss-bin
 	provides = loopers-oss
 	conflicts = loopers-oss
 	options = !debug
-	source_x86_64 = loopers-oss-bin-2.25.2-x86_64.tar.gz::https://github.com/try-loopers/loopers-oss/releases/download/v2.25.2/loopers_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 19e4d949df84fb5d22c35ceb10fcd6079927535d2a92cb0ccb1d3de4e4fa47a9
-	source_aarch64 = loopers-oss-bin-2.25.2-aarch64.tar.gz::https://github.com/try-loopers/loopers-oss/releases/download/v2.25.2/loopers_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 3a1b2c115ba93bac86062e3ad477b4855db9eaef25b09034063f30d8964581c6
+	source_x86_64 = loopers-oss-bin-2.25.3-x86_64.tar.gz::https://github.com/try-loopers/loopers-oss/releases/download/v2.25.3/loopers_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 33a6b93e25c57b975681c9fed4ce83f9888a882aa4e128771a12a5f80462818b
+	source_aarch64 = loopers-oss-bin-2.25.3-aarch64.tar.gz::https://github.com/try-loopers/loopers-oss/releases/download/v2.25.3/loopers_Linux_arm64.tar.gz
+	sha256sums_aarch64 = ed693c2805371f28f204cdd3e8b376a19ea83fd46d0a501832088c2d3816fffc
 
 pkgname = loopers-oss-bin
