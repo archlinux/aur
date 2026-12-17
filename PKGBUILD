@@ -1,8 +1,8 @@
 # Maintainer: smiley <smiley@archlinux.org>
 
 pkgname=cosmic-ext-calendar
-pkgver=0.2.1
-pkgrel=2
+pkgver=0.2.2
+pkgrel=1
 pkgdesc='Calendar application for the COSMIC desktop'
 arch=('x86_64' 'aarch64')
 url='https://github.com/cosmic-ext-orbit/cosmic-ext-calendar'
@@ -28,7 +28,7 @@ checkdepends=(
 )
 conflicts=('cosmic-ext-calendar-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('60544e6c38e3b9011b23616a111b273db9e8c3cee1f2327dd947f6dfc7d73a64')
+sha256sums=('07eac121d9f0a85606cbb4d597827cff6ab2f7e85b83158c63b5da8bf7f2ecdc')
 
 prepare() {
   cd "$pkgname-$pkgver"
