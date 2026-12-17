@@ -2,7 +2,7 @@
 
 pkgname=python-drissionpage-mcp
 _name=${pkgname#python-}
-pkgver=0.8.5
+pkgver=0.8.8
 pkgrel=1
 pkgdesc="Professional browser automation for Codex, Claude Code, and MCP clients powered by DrissionPage"
 provides=(${pkgname})
@@ -31,7 +31,7 @@ makedepends=(
 # )
 license=('Apache-2.0')
 source=("${_name}::git+${url}.git#tag=v$pkgver")
-sha256sums=('78fe678fbe79cacc301664b37654f4b40fba9b0d43389021c721ccfa5327449a')
+sha256sums=('2574cc40d7cd7dd025836e0ad471ff89a7739701ec33393812eb572bd22e151a')
 
 prepare() {
     git -C "${srcdir}/${_name}" clean -dfx
