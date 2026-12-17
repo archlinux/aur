@@ -3,7 +3,7 @@
 # Contributor: Leon <aur@adigitoleo.dissimulo.com>
 _base=bytecode
 pkgname=python-${_base}
-pkgver=0.19.2
+pkgver=0.19.3
 pkgrel=1
 pkgdesc="Python module to generate and modify bytecode"
 arch=(any)
@@ -13,7 +13,7 @@ depends=(python)
 makedepends=(python-build python-installer python-setuptools python-wheel)
 checkdepends=(python-pytest)
 source=(https://pypi.org/packages/source/${_base::1}/${_base}/${_base}-${pkgver}.tar.gz)
-sha512sums=('19f6e8deb90ecaa35343ee9c15f9850b288d41f272902002300756810dfb47a59fb2e6457b5328122169cab0d83a58cab246833025cbdc316b4a03dc9039b9c6')
+sha512sums=('9a81929a4576bb12689d0125db103667b44190a745e47685d81d834aac669890257555bdce23d697b7613116a46a0cc11f1997b55e5da286303b7fe6c1967f0b')
 
 build() {
   cd ${_base}-${pkgver}
