@@ -1,6 +1,6 @@
 pkgbase = zeen-bin
 	pkgdesc = Compiler, language server and package manager of the Zeen language
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/zeen-lang/zeen
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = zeen-bin
 	depends = zlib
 	conflicts = zeen
 	options = !strip
-	source_x86_64 = zeen-x86_64-0.7.0.tgz::https://github.com/zeen-lang/zeen/releases/download/v0.7.0/zeen-0.7.0-linux-x86_64-gnu.tar.gz
-	sha256sums_x86_64 = 48538981c2d854df9c4142de7ef272aa71835235e3731de6c31d68a6cb817d2f
-	source_aarch64 = zeen-aarch64-0.7.0.tgz::https://github.com/zeen-lang/zeen/releases/download/v0.7.0/zeen-0.7.0-linux-aarch64-gnu.tar.gz
-	sha256sums_aarch64 = 592a777b4efbb69e09877fb71887a942c4846d8144109c8338e59793228fcf09
+	source_x86_64 = zeen-x86_64-0.8.0.tgz::https://github.com/zeen-lang/zeen/releases/download/v0.8.0/zeen-0.8.0-linux-x86_64-gnu.tar.gz
+	sha256sums_x86_64 = 28a9063b1169d04d0feecc124754add0128e0e0d27e44993810f1b9ec07c9bfd
+	source_aarch64 = zeen-aarch64-0.8.0.tgz::https://github.com/zeen-lang/zeen/releases/download/v0.8.0/zeen-0.8.0-linux-aarch64-gnu.tar.gz
+	sha256sums_aarch64 = 49a0689408298b4aca9c4bc14637f0bb1dd973e42c02a3fb138aa92475d13c3c
 
 pkgname = zeen-bin
