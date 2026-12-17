@@ -1,23 +1,23 @@
 pkgbase = tgrep-bin
 	pkgdesc = Trigram-indexed grep with a client/server architecture for fast local regex search in large codebases
-	pkgver = 1.3.1
+	pkgver = 1.3.2
 	pkgrel = 1
 	url = https://github.com/microsoft/tgrep
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	makedepends = libarchive
-	provides = tgrep=1.3.1
+	provides = tgrep=1.3.2
 	conflicts = tgrep
-	noextract = tgrep-v1.3.1-x86_64-unknown-linux-musl.tar.gz
-	noextract = tgrep-v1.3.1-aarch64-unknown-linux-musl.tar.gz
+	noextract = tgrep-v1.3.2-x86_64-unknown-linux-musl.tar.gz
+	noextract = tgrep-v1.3.2-aarch64-unknown-linux-musl.tar.gz
 	options = !strip
 	options = !debug
-	source = tgrep-1.3.1-LICENSE::https://raw.githubusercontent.com/microsoft/tgrep/v1.3.1/LICENSE
+	source = tgrep-1.3.2-LICENSE::https://raw.githubusercontent.com/microsoft/tgrep/v1.3.2/LICENSE
 	sha256sums = 5baa259ffd1a975780869d7d2925212224c92206cefb96fb2bf0b146650e5029
-	source_x86_64 = tgrep-v1.3.1-x86_64-unknown-linux-musl.tar.gz::https://github.com/microsoft/tgrep/releases/download/v1.3.1/tgrep-v1.3.1-x86_64-unknown-linux-musl.tar.gz
-	sha256sums_x86_64 = c73c4447464d07b6a59c22cd4a1b4b5f6e586d456e5d6854ec2e09479fc01e49
-	source_aarch64 = tgrep-v1.3.1-aarch64-unknown-linux-musl.tar.gz::https://github.com/microsoft/tgrep/releases/download/v1.3.1/tgrep-v1.3.1-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = 944d3b40a2a9b906d78a5def9c01212b9329955336565501d21943933d7cf328
+	source_x86_64 = tgrep-v1.3.2-x86_64-unknown-linux-musl.tar.gz::https://github.com/microsoft/tgrep/releases/download/v1.3.2/tgrep-v1.3.2-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 60fe3e1d7bfaff0f98507104174fb3adf422adef0644af67283c0b71cf5ad294
+	source_aarch64 = tgrep-v1.3.2-aarch64-unknown-linux-musl.tar.gz::https://github.com/microsoft/tgrep/releases/download/v1.3.2/tgrep-v1.3.2-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = f45aec4a9b4072e68f78aae5cddf0a8a779355e81487d89a66001b5bfcfcbf5f
 
 pkgname = tgrep-bin
