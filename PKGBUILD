@@ -3,7 +3,7 @@
 
 pkgname=plecs-standalone
 _pkgname="plecs"
-pkgver=v5.0.10
+pkgver=v5.0.11
 _pkgver=$(echo "${pkgver#v}" | sed 's/\./-/g')
 pkgrel=1
 pkgdesc="A circuit simulation tool written by Plexim (license needed / 30-days free trial)"
@@ -20,7 +20,7 @@ options=(!strip)
 md5sums=('940b5e0762379b8aa80ca01080b7ba0d'
          '8ed62f1ce2de47c761c9244531dc154e'
          '760ba8ecadc6dd64bf7ba6931ef09bc6'
-         '137c2adb45ceb42c0ab1af8e915b6f7b')
+         '13bc0f908bfe796ff47e1ed73932ae8e')
 
 package() {
     # Install icon an desktop file
