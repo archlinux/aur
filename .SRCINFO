@@ -1,6 +1,6 @@
 pkgbase = vykar-bin
 	pkgdesc = Fast, encrypted, deduplicated backups in Rust — with friendly YAML config, a desktop GUI, and support for S3, custom REST and SFTP storage.
-	pkgver = 0.30.0
+	pkgver = 0.31.0
 	pkgrel = 1
 	url = https://vykar.borgbase.com
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = vykar-bin
 	depends = xdotool
 	provides = vykar
 	conflicts = vykar
-	source_x86_64 = vykar-0.30.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/borgbase/vykar/releases/download/v0.30.0/vykar-v0.30.0-x86_64-unknown-linux-gnu.tar.gz
-	sha512sums_x86_64 = 1bc4e29e1559588be36e437cdee35354399380d29c0484022b5ec786474b8a25658516aeb8f9e53ee9338323ed364a7f38fa334fd5f4b6f6d1e77931b6902967
+	source_x86_64 = vykar-0.31.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/borgbase/vykar/releases/download/v0.31.0/vykar-v0.31.0-x86_64-unknown-linux-gnu.tar.gz
+	sha512sums_x86_64 = 8859cb47144374f40d1804d348436566d775a129f34c43b3bfa5feae9df17d9a4b152beb97aa08fb508b6f8d91f8ae45b63d068111dcd34070e522746d3fe93e
 
 pkgname = vykar-bin

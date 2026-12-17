@@ -2,7 +2,7 @@
 
 pkgname=vykar-bin
 _pkgname=vykar
-pkgver=0.30.0
+pkgver=0.31.0
 pkgrel=1
 pkgdesc='Fast, encrypted, deduplicated backups in Rust — with friendly YAML config, a desktop GUI, and support for S3, custom REST and SFTP storage.'
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('glibc' 'gcc-libs' 'gtk3' 'glib2' 'gdk-pixbuf2' 'freetype2' 'fontconfig
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 source_x86_64=("$_pkgname-$pkgver-$CARCH-unknown-linux-gnu.tar.gz::https://github.com/borgbase/$_pkgname/releases/download/v$pkgver/$_pkgname-v$pkgver-$CARCH-unknown-linux-gnu.tar.gz")
-sha512sums_x86_64=('1bc4e29e1559588be36e437cdee35354399380d29c0484022b5ec786474b8a25658516aeb8f9e53ee9338323ed364a7f38fa334fd5f4b6f6d1e77931b6902967')
+sha512sums_x86_64=('8859cb47144374f40d1804d348436566d775a129f34c43b3bfa5feae9df17d9a4b152beb97aa08fb508b6f8d91f8ae45b63d068111dcd34070e522746d3fe93e')
 
 package() {
     install -Dm755 "$srcdir/vykar" "$pkgdir/usr/bin/vykar"
