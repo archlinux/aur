@@ -1,7 +1,7 @@
 pkgbase = python-smolagents
 	pkgdesc = A barebones library for agents that write Python code to call tools or orchestrate other agents
-	pkgver = 1.26.0
-	pkgrel = 2
+	pkgver = 1.26.1
+	pkgrel = 1
 	url = https://github.com/huggingface/smolagents
 	arch = any
 	license = Apache-2.0
@@ -34,7 +34,7 @@ pkgbase = python-smolagents
 	optdepends = python-docker: for Docker code execution
 	optdepends = python-mcp: for MCP tool support
 	optdepends = python-boto3: for AWS Bedrock model support
-	source = python-smolagents-1.26.0.tar.gz::https://github.com/huggingface/smolagents/archive/refs/tags/v1.26.0.tar.gz
-	sha256sums = c1703dc9578c54ff4b8aaf3d2a80df24879c6fcc56e652ba50cba06924e04cdd
+	source = python-smolagents-1.26.1.tar.gz::https://github.com/huggingface/smolagents/archive/refs/tags/v1.26.1.tar.gz
+	sha256sums = a9853ab1f61fcbd65826cbd86931d1db0c4c65187943c4d873312742342d24c3
 
 pkgname = python-smolagents

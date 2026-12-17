@@ -2,8 +2,8 @@
 
 pkgname=python-smolagents
 _pkgname=smolagents
-pkgver=1.26.0
-pkgrel=2
+pkgver=1.26.1
+pkgrel=1
 pkgdesc="A barebones library for agents that write Python code to call tools or orchestrate other agents"
 arch=('any')
 url="https://github.com/huggingface/smolagents"
@@ -46,7 +46,7 @@ optdepends=(
     'python-boto3: for AWS Bedrock model support'
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/huggingface/smolagents/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c1703dc9578c54ff4b8aaf3d2a80df24879c6fcc56e652ba50cba06924e04cdd')
+sha256sums=('a9853ab1f61fcbd65826cbd86931d1db0c4c65187943c4d873312742342d24c3')
 
 build() {
     cd "$_pkgname-$pkgver"
