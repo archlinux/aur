@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=thunderid-bin
-pkgver=1.1.1
+pkgver=1.1.2
 pkgrel=1
 pkgdesc="Open-source identity and access management for humans, AI agents and machines"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/thunder
 source_x86_64=("${pkgname}-${pkgver}-x86_64.zip::${_dl}/thunderid-${pkgver}-linux-x64.zip")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.zip::${_dl}/thunderid-${pkgver}-linux-arm64.zip")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('27a70400241f14e51b738bc88ef32a6d652619f069a2ce1efdac15cc3b1cd906')
-sha256sums_aarch64=('3e68a0350f570dabb80ff6894c78d8a758d2047378046c032872f54630d35abf')
+sha256sums_x86_64=('6f192e9e19b85864123ad70acd1c84d4d7b3b841003e1f769c1c9fa4d4a22688')
+sha256sums_aarch64=('b988b44942c38c682e0e2fa6f4ed9f53f51cf99f1b820fb7243da06693cd8de8')
 
 package() {
   local _dir
