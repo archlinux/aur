@@ -1,6 +1,6 @@
 pkgbase = project-maya-rocm-git
 	pkgdesc = Project Maya LLM inference server and dashboard (ROCm/HIP, host-native GPU target)
-	pkgver = 1.2.21
+	pkgver = 1.2.22
 	pkgrel = 1
 	url = https://github.com/mw00/project-maya
 	arch = x86_64
@@ -31,7 +31,7 @@ pkgbase = project-maya-rocm-git
 	options = strip
 	options = !lto
 	options = !debug
-	source = project-maya-v1.2.21.tar.gz::https://codeload.github.com/mw00/project-maya/tar.gz/refs/tags/v1.2.21
+	source = project-maya-v1.2.22.tar.gz::https://codeload.github.com/mw00/project-maya/tar.gz/refs/tags/v1.2.22
 	source = maya-rocm-wrapper.sh
 	sha512sums = SKIP
 	sha512sums = SKIP
