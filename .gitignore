@@ -3,10 +3,11 @@ pkg/
 *.pkg.tar.zst
 *.pkg.tar.xz
 *.tar.gz
-*.deb
+*.AppImage
 *.log
 
 codenomad-bin.LICENSE
+codenomad-bin.THIRD_PARTY_NOTICES
 
 oldver.json
 newver.json

@@ -2,92 +2,73 @@
 # Contributor: robertfoster <morf3089 at gmail dot com>
 
 pkgname=codenomad-bin
-pkgver=1.3.0
+pkgver=2.0.0
 pkgrel=1
-pkgdesc='A fast, multi-instance workspace for running OpenCode sessions (Electron build)'
+pkgdesc='The AI Coding Cockpit for OpenCode (native Rust desktop app)'
 arch=('x86_64')
 url='https://github.com/NeuralNomadsAI/CodeNomad'
 license=('MIT')
+# Includes runtime-dlopen libraries not visible to DT_NEEDED; keep explicit despite namcap warnings.
 depends=(
-  'alsa-lib'
-  'at-spi2-core'
-  'cairo'
-  'dbus'
-  'expat'
-  'gcc-libs'
+  'fontconfig'
+  'libgcc'
   'glib2'
   'glibc'
   'gtk3'
   'hicolor-icon-theme'
-  'libcups'
-  'libnotify'
-  'libpulse'
-  'libsecret'
+  'libglvnd'
+  'libsoup3'
   'libx11'
-  'libxcb'
-  'libxcomposite'
-  'libxdamage'
-  'libxext'
-  'libxfixes'
   'libxkbcommon'
-  'libxrandr'
-  'mesa'
-  'nspr'
-  'nss'
-  'pango'
-  'systemd-libs'
+  'libxkbcommon-x11'
+  'wayland'
+  'webkit2gtk-4.1'
 )
 optdepends=(
-  'opencode>=2.4.2: OpenCode V2 CLI (2.4.3 recommended) that drives the coding sessions'
+  'opencode>=2.4.2: OpenCode V2 CLI (2.5.1 recommended) that drives the coding sessions'
   'git: repository and worktree features'
-  'xdg-utils: open links with the desktop default handler'
+  'xdg-utils: open files and links with the desktop default handler'
+  'alsa-lib: local voice capture via ALSA'
+  'libpulse: local voice capture via PulseAudio/PipeWire'
+  'ffmpeg: speech playback via ffplay'
 )
 provides=("codenomad=$pkgver")
 conflicts=('codenomad' 'codenomad-git' 'codenomad-tauri-bin')
 options=('!strip' '!debug')
 
 _pkgname='CodeNomad'
-_distname="${_pkgname}-Electron-linux-x64-${pkgver}"
+_distname="${_pkgname}-linux-x64-${pkgver}.AppImage"
 
 source=("codenomad.desktop"
         "${pkgname}.LICENSE::${url}/raw/v${pkgver}/LICENSE"
-        "${_distname}.deb::${url}/releases/download/v${pkgver}/${_distname}.deb")
-noextract=("${_distname}.deb")
-b2sums=('959ec0b4bb861e8e0947a71210cfa7448a34274a794786e2079a51ef20df825b917dc280668036b2ad5d4cb1671d7bb51206f33304bf3f902d39b38ccf5dd992'
+        "${pkgname}.THIRD_PARTY_NOTICES::${url}/raw/v${pkgver}/THIRD_PARTY_NOTICES.md"
+        "${_distname}::${url}/releases/download/v${pkgver}/${_distname}")
+noextract=("${_distname}")
+b2sums=('eddf23500d3c7e9f3cb20f58b8347c38a565bff35a525d9003f72eb488834b971489ca92fc79ad576b159c01f51fbd3c23f6a9afc01a26ee7c85b71532539686'
         '1200e66eb498d10ee23b51c89c526716b1582bd0f0c7bcf45d78d4b4687e7e6d28002249e881e4c6c7e75d00775ce2bc2a32c4576e3fe51e8b5e09bc6de46920'
-        'd3eb04d06a69c2b90fdc32ae9ba909232c01552cd5a5c02a2425d578393f7c96e5dddc51d6ee39ea47bf1c7fcce956f5ea00890b0cf163eb1ba68f064d64db2e')
+        'e71c08180aac5be52ecac89e4fa155032f0d6988ae81d520f0b2bee22d3f183445c2f9e48d9b9d65682005ff2ac5090ec512d526a123e5ac0214e15760e4fb20'
+        'f4750725dd91c332a3d34fafba1c59f8a6fd1bd28fa67f1468065b3f23237071abb002ca71786dd6bf329d11c2ce7a6e582d1d50e27a0f0be5a796174a407e67')
 
 package() {
-  set -o pipefail
-  bsdtar -xOf "$srcdir/${_distname}.deb" 'data.tar.*' | bsdtar -xf - -C "$pkgdir"
-  mv "$pkgdir/opt/$_pkgname" "$pkgdir/opt/$pkgname"
-  rm -f "$pkgdir/usr/share/applications/CodeNomad.desktop"
-  rm -rf "$pkgdir/usr/share/doc" "$pkgdir/usr/share/icons"
+  rm -rf "$srcdir/squashfs-root"
+  (cd "$srcdir" && chmod +x "${_distname}" && "./${_distname}" --appimage-extract >/dev/null)
 
-  chmod 4755 "$pkgdir/opt/$pkgname/chrome-sandbox"
+  install -d "$pkgdir/opt/$pkgname"
+  cp -a "$srcdir/squashfs-root/usr/bin/." "$pkgdir/opt/$pkgname/"
+  find "$pkgdir/opt/$pkgname" -type d -exec chmod 755 {} +
+  find "$pkgdir/opt/$pkgname" -type f -exec chmod 644 {} +
+  chmod 755 "$pkgdir/opt/$pkgname/codenomad" "$pkgdir/opt/$pkgname/codenomad-rs"
 
-  # The launcher pins the packaged UI and disables the remote UI downloader, so
-  # upstream's self-update paths cannot replace package-owned files.
-  install -Dm755 /dev/stdin "$pkgdir/usr/bin/codenomad" <<EOF
-#!/bin/sh
-export CLI_UI_DIR=/opt/$pkgname/resources/server/public
-export CLI_UI_NO_UPDATE=1
-exec /opt/$pkgname/CodeNomad "\$@"
-EOF
+  install -d "$pkgdir/usr/bin"
+  ln -s "/opt/$pkgname/codenomad" "$pkgdir/usr/bin/codenomad"
 
   install -Dm644 "$srcdir/codenomad.desktop" \
     "$pkgdir/usr/share/applications/codenomad.desktop"
-  install -Dm644 "$pkgdir/opt/$pkgname/resources/icon.png" \
-    "$pkgdir/usr/share/icons/hicolor/512x512/apps/codenomad.png"
+  install -Dm644 "$srcdir/squashfs-root/codenomad.png" \
+    "$pkgdir/usr/share/icons/hicolor/1024x1024/apps/codenomad.png"
 
   install -Dm644 "$srcdir/${pkgname}.LICENSE" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 "$pkgdir/opt/$pkgname/LICENSE.electron.txt" \
-    "$pkgdir/usr/share/licenses/$pkgname/LICENSE.electron.txt"
-  install -Dm644 "$pkgdir/opt/$pkgname/LICENSES.chromium.html" \
-    "$pkgdir/usr/share/licenses/$pkgname/LICENSES.chromium.html"
-  # 1.1.0 dropped the bundled Node runtime (and its LICENSE); npm now runs on
-  # Electron's built-in Node, so ship npm's license instead.
-  install -Dm644 "$pkgdir/opt/$pkgname/resources/node/linux-x64/npm/LICENSE" \
-    "$pkgdir/usr/share/licenses/$pkgname/LICENSE.npm.txt"
+  install -Dm644 "$srcdir/${pkgname}.THIRD_PARTY_NOTICES" \
+    "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY_NOTICES.md"
 }
