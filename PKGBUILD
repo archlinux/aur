@@ -38,21 +38,37 @@ _nvm_env() {
 
   # set up nvm
   source /usr/share/nvm/init-nvm.sh || [[ $? != 1 ]]
-  nvm install node
-  nvm use node
+  nvm install --lts
+  nvm use --lts
 }
 
 _electron_env() {
   [ -n "$ELECTRON_SKIP_BINARY_DOWNLOAD" ] && return
   export ELECTRON_SKIP_BINARY_DOWNLOAD=1
 
-  local _electron_version=$(grep -Pom1 '^\s*"electron":\s*"\K[0-9.]+' "$srcdir/$_pkgsrc/package.json")
+  local _electron_version=$(grep -Pom1 '^\s*"electron":\s*"\K[0-9.]+' "$srcdir/$_pkgsrc/app/package.json")
   : ${_electron_version:?}
 
-  export SYSTEM_ELECTRON_VERSION=$(LC_ALL=C pacman -Si "electron${_electron_version%%.*}" | grep -Pom1 '^Version\s+:\s+\K\S+(?=-[0-9])')
+  local _electron_package="electron${_electron_version%%.*}"
+
+  # look for electron in repositories
+  export SYSTEM_ELECTRON_VERSION=$(
+    LC_ALL=C pacman -Si "$_electron_package" "${_electron_package}-bin" 2> /dev/null \
+      | grep -Pom1 '^Version\s+:\s+\K\S+(?=-[0-9])'
+  )
+
+  # look in installed packages
+  if [ -z "${SYSTEM_ELECTRON_VERSION}" ]; then
+    SYSTEM_ELECTRON_VERSION=$(
+      LC_ALL=C pacman -Qi "$_electron_package" "${_electron_package}-bin" 2> /dev/null \
+        | grep -Pom1 '^Version\s+:\s+\K\S+(?=-[0-9])'
+    )
+  fi
+
+  # make sure electron package was found
   : ${SYSTEM_ELECTRON_VERSION:?}
 
-  export ELECTRON_VERSION=$(sed -E 's&\..*&&' <<< "${SYSTEM_ELECTRON_VERSION%%.*}")
+  export ELECTRON_VERSION="${SYSTEM_ELECTRON_VERSION%%.*}"
   : ${ELECTRON_VERSION:?}
 }
 
