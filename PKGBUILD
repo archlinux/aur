@@ -6,8 +6,8 @@
 # dropped from extra when Plasma 6.8 removed X11; carried past the last official 26.08.2-1
 
 pkgname=colord-kde
-pkgver=26.08.3
-pkgrel=3
+pkgver=26.12.0
+pkgrel=1
 pkgdesc='Interfaces and session daemon to colord for KDE'
 arch=(x86_64)
 url='https://userbase.kde.org/Color_Management'
@@ -32,7 +32,7 @@ makedepends=(extra-cmake-modules
 groups=(kde-applications
         kde-graphics)
 source=(https://download.kde.org/stable/release-service/$pkgver/src/$pkgname-$pkgver.tar.xz{,.sig})
-sha256sums=('3e78ffac79dd3669ce9f0ac92d71665927fd4fa3543cd15ca5455aea0cc75958'
+sha256sums=('82413135ff5cf6dfbf0aa4f8f7fe9523cb80b173c74f8fa4a4be5c6a419b3a23'
             'SKIP')
 validpgpkeys=(CA262C6C83DE4D2FB28A332A3A6A4DB839EAA6D7  # Albert Astals Cid <aacid@kde.org>
               F23275E4BF10AFC1DF6914A6DBD2CE893E2D1C87  # Christoph Feck <cfeck@kde.org>

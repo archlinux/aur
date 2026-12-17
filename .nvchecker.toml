@@ -1,6 +1,9 @@
+# Track the current release-service line, not a pinned series: the previous
+# include_regex = 'v26\.08\.[0-9]+' froze this at 26.08.3 and reported OK.
+# Betas are tagged x.y.80/.90, which outrank the real release, so exclude them.
 [colord-kde]
 source = "git"
 git = "https://invent.kde.org/graphics/colord-kde.git"
 prefix = "v"
 use_max_tag = true
-include_regex = 'v26\.08\.[0-9]+'
+exclude_regex = 'v[0-9]+\.[0-9]+\.(8|9)[0-9]'
