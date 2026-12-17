@@ -1,6 +1,6 @@
 pkgbase = bettbox-lite-pre-bin
 	pkgdesc = A cross-platform network traffic routing and DNS debugging tool, deeply built on the powerful Mihomo core. (Lite build: no EasyTier/Tailscale/ZeroTier/fake-TCP/gVisor)
-	pkgver = 1.20.5pre1
+	pkgver = 1.20.5pre2
 	pkgrel = 1
 	url = https://github.com/appshubcc/Bettbox
 	install = bettbox.install
@@ -12,7 +12,7 @@ pkgbase = bettbox-lite-pre-bin
 	depends = libayatana-indicator
 	depends = libkeybinder3
 	optdepends = polkit: for TUN authorization
-	provides = bettbox=1.20.5pre1
+	provides = bettbox=1.20.5pre2
 	conflicts = bettbox
 	conflicts = bettbox-bin
 	conflicts = bettbox-compatible
@@ -33,9 +33,9 @@ pkgbase = bettbox-lite-pre-bin
 	source = bettbox.install
 	sha256sums = 03d4aadb32c7a3876ac3dbafeb3d2ecd38b0fc87d19ff57d5dc46d452fd026a2
 	sha256sums = c6a494309939447475c29c83020d0ad19b12bed0b3f5aaae3c7c8b5f32942d2b
-	source_x86_64 = bettbox-lite-pre-bin-1.20.5pre1-x86_64.deb::https://github.com/appshubcc/Bettbox/releases/download/v1.20.5-pre1/Bettbox-1.20.5-linux-amd64.deb
-	sha256sums_x86_64 = 5bcad415e7516bd09ff1d4f075d06b09e5f903b4ca9f265a7a25a247d5571ecb
-	source_aarch64 = bettbox-lite-pre-bin-1.20.5pre1-aarch64.deb::https://github.com/appshubcc/Bettbox/releases/download/v1.20.5-pre1/Bettbox-1.20.5-linux-arm64.deb
-	sha256sums_aarch64 = 90e2283fa1c691d4e928b73054a24e34018a37cedb2932a1d515b6146e442149
+	source_x86_64 = bettbox-lite-pre-bin-1.20.5pre2-x86_64.deb::https://github.com/appshubcc/Bettbox/releases/download/v1.20.5-pre2/Bettbox-1.20.5-linux-amd64.deb
+	sha256sums_x86_64 = b16b3e8a8ec8940f9987ba62ae40516ca7ccdbe106fa9771bff3b337bf12d71d
+	source_aarch64 = bettbox-lite-pre-bin-1.20.5pre2-aarch64.deb::https://github.com/appshubcc/Bettbox/releases/download/v1.20.5-pre2/Bettbox-1.20.5-linux-arm64.deb
+	sha256sums_aarch64 = 363d57f24dd060146db2e5be73c6f5763eb052fc13b907ff5df1ad52388fc87f
 
 pkgname = bettbox-lite-pre-bin
