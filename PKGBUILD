@@ -2,9 +2,9 @@
 
 pkgname=python-unsloth
 _pkgname=unsloth
-pkgver=2026.12.8
-# Pin the commit that introduces version 2026.12.5 in unsloth/_version.py.
-_commit=d42b2e35c3fa45c2b1017ecbe5898c3c81d46c8c
+pkgver=2026.12.10
+# Pin the commit that introduces version 2026.12.10 in unsloth/_version.py.
+_commit=def51d49e9c57b77ace586a8eaf528b922721c4a
 _source="${_pkgname}-${_commit}"
 pkgrel=1
 pkgdesc="2-5x faster LLM fine-tuning with 70% less memory"
@@ -21,7 +21,7 @@ depends=(
     'glibc'
     'gcc-libs'
     'python'
-    'python-unsloth-zoo>=2026.12.6'
+    'python-unsloth-zoo>=2026.12.8'
     'python-pytorch>=2.4'
     'python-pytorch<2.16'
     'python-torchvision'
@@ -35,9 +35,9 @@ depends=(
     'python-protobuf'
     'python-sentencepiece>=0.2'
     'python-transformers>=4.52.4'
-    'python-transformers<6'
+    'python-transformers<=5.27.1'
     'python-datasets>=3.4.1'
-    'python-datasets<6'
+    'python-datasets<=5.2.0'
     'python-accelerate>=0.34.1'
     'python-accelerate<2'
     'python-peft>=0.18'
@@ -64,7 +64,7 @@ depends=(
     'python-nest-asyncio'
     # Direct imports used by the CLI, loaders and tokenizer helpers.
     'python-click'
-    'python-jinja'
+    'python-jinja>=1:3.1.6'
     'python-requests'
     'python-safetensors'
     'python-structlog'
@@ -82,6 +82,7 @@ depends=(
     'python-cryptography'
     'python-fastapi'
     'python-httpx'
+    'python-fonttools>=4.22'
     'python-matplotlib'
     'python-multipart'
     'python-pandas'
@@ -199,7 +200,7 @@ source=(
     'oxc-notice-c71d239df91726fc519c.txt::https://raw.githubusercontent.com/cloudwego/sonic-rs/41ae6e8a5962da26eab34432d1412f35ea6d199e/licenses/LICENSE-sonic'
 )
 sha256sums=(
-    'bfe79e9aa72778338c4c10d65ab1c7308069b834830f4e936315304165ee7329'
+    'cf3a00c57a5fedf35fa5c4536c522a5c0fa98192385c58b21fb8e2bd3b4369bf'
     '25fd9c2f251904b0ff5547c3b6023b22295028ebb33d436f2070dc395965fe1a'
     '7a6a453af08875e984ef1addb673122b0232bf3979c282435a96111e1183aa3f'
     '6f76ab18ae09ee637f89058bedafcf3c031f31e289922e78e23d83af9c3b4fba'
@@ -280,6 +281,18 @@ prepare() {
     cd "$_source"
     patch -Np1 --fuzz=0 -i "$srcdir/arch-torchvision-pair.patch"
     patch -Np1 --fuzz=0 -i "$srcdir/optional-hub-kernels.patch"
+    # The backend now passes the size pattern directly to re.search. Keep
+    # comparing its exact expression with the frontend and test fixture.
+    python - <<'PYQWEN'
+from pathlib import Path
+
+test = Path("studio/frontend/tests/qwen-thinking-size-gate.test.ts")
+source = test.read_text()
+old = r'/size_re = r"(.+?)"\r?\n/'
+new = r'/match = re\.search\(r"(.+?)", segment\)/'
+assert source.count(old) == 1
+test.write_text(source.replace(old, new))
+PYQWEN
     # TRL 0.28 exposes both a deprecated GKD shim and the experimental class.
     # Patch the actual class before the legacy walk can patch only its config.
     python - <<'PYGKD'
@@ -304,11 +317,6 @@ PYGKD
     # without requiring its exact bootstrap patch versions.
     sed -i 's/setuptools==84.1.0/setuptools>=84.1.0/' pyproject.toml
     sed -i 's/setuptools-scm==9.2.2/setuptools-scm>=9.2.2/' pyproject.toml
-    # New upstream source already excludes its test and node_modules trees.
-    # Validate the retained compatibility suites against Arch's current stack.
-    # These widened bounds are a candidate compatibility trial, never proof by
-    # metadata alone. CPU and real GPU functional gates are required.
-    sed -i 's/<=5.17.0/<6/g; s/<5.0.0/<6/g' pyproject.toml
     # Upstream caps Typer below 0.29 only because its Windows setup command
     # keeps pydantic_core's extension open while re-pinning Pydantic. Arch
     # packages Pydantic separately. check() runs the CLI with Arch's Typer.
@@ -344,7 +352,21 @@ build() {
     cd studio/frontend
     npm ci --ignore-scripts --no-audit --no-fund
     python "$srcdir/frontend-source-build.py" "$srcdir" "$PWD"
+    # Bundle Three.js from its source modules for the Studio snow globe.
+    test -f node_modules/three/src/Three.js
+    node --input-type=commonjs <<'NODE'
+const fs = require("node:fs");
+const path = "node_modules/three/package.json";
+const pkg = JSON.parse(fs.readFileSync(path, "utf8"));
+if (pkg.exports["."].import !== "./build/three.module.js") throw Error("Unexpected Three.js entry point");
+pkg.exports["."].import = "./src/Three.js";
+fs.writeFileSync(path, JSON.stringify(pkg));
+NODE
     npm run build -- --config frontend-vite.config.ts
+    grep -Fq 'node_modules/three/src/' .runtime-modules.json
+    if grep -Fq 'node_modules/three/build/' .runtime-modules.json; then
+        return 1
+    fi
     python "$srcdir/frontend-notices.py" "$PWD" "$srcdir"
     cd "$srcdir/$_source"
     python "$srcdir/docs-ui-source-build.py" "$srcdir" "$PWD"
