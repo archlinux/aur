@@ -3,7 +3,7 @@
 # Contributor: lynix <lynix47@gmail.com>
 
 pkgname=linphone-desktop-appimage
-pkgver=6.2.3
+pkgver=6.2.5
 pkgrel=1
 pkgdesc="A free VoIP and video softphone based on the SIP protocol (AppImage version)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ provides=("linphone-desktop=${pkgver}" "linphone=${pkgver}")
 conflicts=('linphone-desktop-all' 'linphone-desktop-git' 'linphone-desktop-all-git' 'linphone-git')
 source=("https://download.linphone.org/releases/linux/app/Linphone-${pkgver}-x86_64.AppImage"
         'linphone.sh')
-sha256sums=('59f51be46a6eb75802239239a3628d0bcb53ddac0c22c78ae968bafca922aa0b'
+sha256sums=('30f97d17ee0e3c6f2d393a77c72809bf06ea4ec9f0113424d3b88e0f2ee4db8e'
             '1238a372faa4d6de8569b508c95ac39b7d21d3619660740b3ac4306642076bd2')
 options=(!strip !debug)
 _image="$(basename "${source[0]}")"
