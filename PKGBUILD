@@ -6,7 +6,7 @@
 # Contributor: SpidFightFR <spidfight@disroot.org>
 
 pkgname=session-desktop-bin
-pkgver=1.18.5
+pkgver=1.19.1
 pkgrel=1
 pkgdesc="Private messaging from your desktop"
 arch=(x86_64)
@@ -18,7 +18,7 @@ provides=(session-desktop)
 conflicts=(session-desktop)
 options=(!strip)
 source=(https://github.com/session-foundation/session-desktop/releases/download/v$pkgver/session-desktop-linux-amd64-$pkgver.deb)
-sha256sums=('ff2aec788ba0b02dfcb630448d7b15fcf98e6f224bc23765bc83a2c819fd13d3')
+sha256sums=('de4eace485b7809e6759b9848a3651d3f080dcca9ee1ef984c045b1b110f3219')
 
 package() {
     tar --no-same-owner -xf "$srcdir/data.tar.xz" -C "$pkgdir"
