@@ -3,7 +3,7 @@
 pkgname=vykar-server
 _name=vykar
 pkgver=0.30.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Fast, encrypted, deduplicated backups in Rust - only server component'
 url='https://github.com/borgbase/vykar'
 license=('GPL-3.0-or-later')
@@ -15,7 +15,7 @@ source=(
   "${pkgname}.service"
 )
 b2sums=('b34714f9b733a7a84e08642f5f5586f82bf45698f1c7d857b499159c79bc39674582bebb0c34343431f6c67836f7d4c2b6a17d2cf9423dab202e37d782bdb518'
-        'a50fbfaf866dd1953ad5448a56569fd703498b1a78034906f316932b648da2d4bc74f0154a9440fd4f4dc42c41fcf732febf7c83c28bf51c37ae906ad1e280c9')
+        'fff9e0e0c9e8a4f7b2aca35ae25b3e0a02bd8ccc5ee99694512bda9ef2da887adee0dfe1dceadc79d0cb8f85f89675325014db3aedd426260e4967d528b3b48a')
 options=(!lto)
 
 prepare() {
