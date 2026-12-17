@@ -1,0 +1,22 @@
+pkgbase = vremote-bin
+	pkgdesc = Linux voice remote daemon, PipeWire virtual microphone, CLI and GUI
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/vinput-universe/vremote
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = bluez
+	depends = dbus
+	depends = pipewire
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = wayland
+	depends = libxcb
+	depends = fontconfig
+	provides = vremote=0.1.0
+	conflicts = vremote
+	options = !strip
+	source_x86_64 = https://github.com/vinput-universe/vremote/releases/download/v0.1.0/vremote-0.1.0-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 9df4521217fdf3d46f3ce63319d29723eab382e649c1fe2396da8dc65669a8e7
+
+pkgname = vremote-bin
