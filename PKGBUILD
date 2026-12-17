@@ -7,7 +7,7 @@
 
 _pkgname="floorp"
 pkgname="$_pkgname-bin"
-pkgver=12.21.5
+pkgver=12.21.6
 pkgrel=1
 pkgdesc="Firefox-based web browser focused on performance and customizability"
 url="https://github.com/Floorp-Projects/Floorp"
@@ -40,8 +40,8 @@ source_aarch64=("$_pkgname-$pkgver-linux-aarch64.tar.xz"::"$url/releases/downloa
 
 sha256sums=('8b38d000950cddd5fa0e1598540590af21f1aae1d30212fb11197c8526662604'
             '71f1bee3ae03473884d7c202b4dfb260f8d68470d6c79695d1208fb944b6f5c8')
-sha256sums_x86_64=('b1410d7612e472402e5718f04ae4e4ac6e8b667528d5f00e54bd096b51b595d8')
-sha256sums_aarch64=('aa8bc8e643669694a7a21e0005ebc017493106a89e4974c20a55376f521f6fe6')
+sha256sums_x86_64=('831699e2a04b7a1eefac12740f7b696536b78b32e314daa24c58fe9a81d212e3')
+sha256sums_aarch64=('cbf5642d0b21877b29fb87833da2cf87e60d11e0a992bf925ba91674256a2aef')
 
 package() {
   depends=(
