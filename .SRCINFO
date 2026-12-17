@@ -1,6 +1,6 @@
 pkgbase = r-xfun
 	pkgdesc = Supporting Functions for Packages Maintained by 'Yihui Xie'
-	pkgver = 0.63
+	pkgver = 0.64
 	pkgrel = 1
 	url = https://cran.r-project.org/package=xfun
 	arch = x86_64
@@ -22,8 +22,8 @@ pkgbase = r-xfun
 	optdepends = r-tinytex
 	optdepends = r-xml2
 	optdepends = r-yaml
-	source = https://cran.r-project.org/src/contrib/xfun_0.63.tar.gz
-	md5sums = 7cd98bde947d959ebede747698411d85
-	b2sums = 1886a31289c68cd877ef9e44b881a1d33e5ba4edd4ea2968bdfe3ddc9edbbe06077966dfed18b19e0a2655e06218a82c5da15cd8ab3d379abe8293aea227765b
+	source = https://cran.r-project.org/src/contrib/xfun_0.64.tar.gz
+	md5sums = 19e1c7adca8532e8d6a003b8dc165d4a
+	b2sums = 74a70238ebb05a3605b962dc933dd8a93568785194e46775e18845b6ad84af99fd2bb6cf516a5207340bd15d63f4466a5946ad92435f96bbe70326e9c429f6af
 
 pkgname = r-xfun
