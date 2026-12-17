@@ -1,7 +1,7 @@
 # nimbra-bin
-# depends: DT_NEEDED union of installed ELFs (main binary + bundled usr/lib/nimbra WPE runtime, RUNPATH $ORIGIN/../lib/nimbra) minus bundled sonames, plus by-name libvulkan/libEGL, from nimbra 0.1.68 deb, resolved against core+extra 2026-12-17
+# depends: DT_NEEDED union of installed ELFs (main binary + bundled usr/lib/nimbra WPE runtime, RUNPATH $ORIGIN/../lib/nimbra) minus bundled sonames, plus by-name libvulkan/libEGL, from nimbra 0.1.70 deb, resolved against core+extra 2026-12-17
 pkgname=nimbra-bin
-pkgver=0.1.68
+pkgver=0.1.70
 pkgrel=1
 pkgdesc="A calm, fast email client"
 arch=('x86_64')
@@ -42,7 +42,7 @@ optdepends=('gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray
             'waybar: org.kde.StatusNotifierItem tray host on wlroots compositors'
             'gnome-keyring: org.freedesktop.secrets credential storage'
             'kwallet: KDE Secret Service provider for credential storage'
-            'xdg-desktop-portal: Background portal (open-at-login) and settings portal'
+            'xdg-desktop-portal: org.freedesktop.portal.FileChooser file dialogs and settings portal'
             'xdg-desktop-portal-gtk: FileChooser and settings backend on GTK desktops'
             'xdg-desktop-portal-kde: FileChooser backend on KDE Plasma'
             'xdg-desktop-portal-gnome: FileChooser and settings backend on GNOME'
@@ -54,7 +54,7 @@ optdepends=('gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray
 makedepends=('xz'
              'zstd')
 source=("nimbra_${pkgver}_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v${pkgver}/nimbra_${pkgver}_amd64.deb")
-sha256sums=('f99fc608b0227febec5977100442c7c7fd463868f172d248a9b26f9e4c177dab')
+sha256sums=('6d67719cdaed51e4bbe0f1c589ff36746ae989dee9955a2587f96744582bd4ab')
 prepare() {
     local deb="${srcdir}/nimbra_${pkgver}_amd64.deb"
     rm -rf "${srcdir}/extract"
@@ -72,6 +72,10 @@ prepare() {
         printf 'payload has no executable usr/bin/nimbra\n' >&2
         return 1
     fi
+    if [ ! -x "${srcdir}/extract/usr/bin/nimbra-mcp" ]; then
+        printf 'payload has no executable usr/bin/nimbra-mcp\n' >&2
+        return 1
+    fi
     #bundled-wpe:binary-links-libWPEWebKit-from-usr/lib/nimbra-via-runpath
     if [ ! -e "${srcdir}/extract/usr/lib/nimbra/libWPEWebKit-2.0.so.1" ]; then
         printf 'payload has no bundled WPE runtime the binary RUNPATH expects\n' >&2
@@ -80,6 +84,7 @@ prepare() {
 }
 package() {
     install -Dm755 "${srcdir}/extract/usr/bin/nimbra" "${pkgdir}/usr/bin/nimbra"
+    install -Dm755 "${srcdir}/extract/usr/bin/nimbra-mcp" "${pkgdir}/usr/bin/nimbra-mcp"
     install -dm755 "${pkgdir}/usr/lib/nimbra"
     cp -a "${srcdir}/extract/usr/lib/nimbra/." "${pkgdir}/usr/lib/nimbra/"
 

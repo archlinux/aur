@@ -1,6 +1,6 @@
 pkgbase = nimbra-bin
 	pkgdesc = A calm, fast email client
-	pkgver = 0.1.68
+	pkgver = 0.1.70
 	pkgrel = 1
 	url = https://nimbra.me
 	arch = x86_64
@@ -40,7 +40,7 @@ pkgbase = nimbra-bin
 	optdepends = waybar: org.kde.StatusNotifierItem tray host on wlroots compositors
 	optdepends = gnome-keyring: org.freedesktop.secrets credential storage
 	optdepends = kwallet: KDE Secret Service provider for credential storage
-	optdepends = xdg-desktop-portal: Background portal (open-at-login) and settings portal
+	optdepends = xdg-desktop-portal: org.freedesktop.portal.FileChooser file dialogs and settings portal
 	optdepends = xdg-desktop-portal-gtk: FileChooser and settings backend on GTK desktops
 	optdepends = xdg-desktop-portal-kde: FileChooser backend on KDE Plasma
 	optdepends = xdg-desktop-portal-gnome: FileChooser and settings backend on GNOME
@@ -51,7 +51,7 @@ pkgbase = nimbra-bin
 	optdepends = vulkan-swrast: lavapipe software Vulkan ICD fallback for wgpu
 	provides = nimbra
 	conflicts = nimbra
-	source = nimbra_0.1.68_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v0.1.68/nimbra_0.1.68_amd64.deb
-	sha256sums = f99fc608b0227febec5977100442c7c7fd463868f172d248a9b26f9e4c177dab
+	source = nimbra_0.1.70_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v0.1.70/nimbra_0.1.70_amd64.deb
+	sha256sums = 6d67719cdaed51e4bbe0f1c589ff36746ae989dee9955a2587f96744582bd4ab
 
 pkgname = nimbra-bin
