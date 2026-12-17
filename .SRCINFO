@@ -1,6 +1,6 @@
 pkgbase = python-vercel-internal-core
 	pkgdesc = Shared internal runtime for Vercel Python packages.
-	pkgver = 0.3.3
+	pkgver = 0.3.4
 	pkgrel = 1
 	url = https://github.com/vercel/vercel-py/tree/main/src/vercel-internal-core
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = python-vercel-internal-core
 	depends = python
 	depends = python-httpx2
 	depends = python-anyio
-	source = vercel-internal-core-0.3.3.tar.gz::https://github.com/vercel/vercel-py/archive/refs/tags/vercel-internal-core-v0.3.3.tar.gz
-	sha256sums = aa923dfa76952f46dcdf3ceac2ae7544b3c3fef26a861cd59e48b1072faa5b40
+	source = vercel-internal-core-0.3.4.tar.gz::https://github.com/vercel/vercel-py/archive/refs/tags/vercel-internal-core-v0.3.4.tar.gz
+	sha256sums = 3500ed6d74b9f42326296284163b8d7c6d3666218b023f182417e5f3424c3d38
 
 pkgname = python-vercel-internal-core
