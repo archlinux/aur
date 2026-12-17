@@ -1,6 +1,6 @@
 pkgbase = boss-bin
 	pkgdesc = Dependency manager for Delphi and Lazarus
-	pkgver = 3.0.20
+	pkgver = 3.0.23
 	pkgrel = 1
 	url = https://github.com/HashLoad/boss
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = boss-bin
 	provides = boss
 	conflicts = boss
 	options = !debug
-	source_x86_64 = boss-bin-3.0.20-x86_64.tar.gz::https://github.com/HashLoad/boss/releases/download/v3.0.20/boss_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = dff06708fdebb3784172b6416d1ebaaa34653b576d5f4c4e633a86c498fdd057
-	source_aarch64 = boss-bin-3.0.20-aarch64.tar.gz::https://github.com/HashLoad/boss/releases/download/v3.0.20/boss_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 23f34f15aba749b1ec8e5d74a0617c89caec2a83668049ab8a86e222b3572918
+	source_x86_64 = boss-bin-3.0.23-x86_64.tar.gz::https://github.com/HashLoad/boss/releases/download/v3.0.23/boss_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 2231b567de5664bd47c70c4715bf2524cb045a9ddde668a6904d66aed8591839
+	source_aarch64 = boss-bin-3.0.23-aarch64.tar.gz::https://github.com/HashLoad/boss/releases/download/v3.0.23/boss_Linux_arm64.tar.gz
+	sha256sums_aarch64 = bacf63325845bbed174a1d8e105e73844806638eeef67568de44b253015e4407
 
 pkgname = boss-bin
