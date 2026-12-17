@@ -8,7 +8,7 @@
 
 pkgname=minimax-code-bin
 _pkgname='@minimax-ai/code'
-pkgver=0.8.8
+pkgver=0.8.9
 pkgrel=1
 # upstream optionalDependencies pin
 _better_sqlite3_ver=12.11.1
@@ -47,7 +47,7 @@ source_x86_64=(
   "better-sqlite3-node-${_better_sqlite3_ver}-linux-x64.tar.gz::https://github.com/WiseLibs/better-sqlite3/releases/download/v${_better_sqlite3_ver}/better-sqlite3-v${_better_sqlite3_ver}-node-v147-linux-x64.tar.gz"
 )
 sha256sums_x86_64=(
-  '6f5040c679327aac9a5553e9a51169595de10d9edcf1d0b528c33bcea62b0cdd'
+  '5c6eb327bc09964ec8cf6ff584fd37dbc3a69a32546ae679af6c246a9984bcac'
   '6d12c8978be61caa15721b226583b52d1a0397a3a1745296f7c7cfa387249069'
   '8cc06e25e29f9c258ee9a09eecd7707c1ea2e99d9e76151e53dbe39f8d6b4a09'
   '25986ebeecaffadf3d1dd5f9199869057e4b64c37d7069c7f31c231dd86b5639'
