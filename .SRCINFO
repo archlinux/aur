@@ -1,6 +1,6 @@
 pkgbase = python-pyvistaqt
 	pkgdesc = Qt support for PyVista
-	pkgver = 0.13.2
+	pkgver = 0.14.2
 	pkgrel = 1
 	url = https://github.com/pyvista/pyvistaqt
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = python-pyvistaqt
 	depends = python
 	depends = python-pyvista
 	depends = python-qtpy
-	source = https://files.pythonhosted.org/packages/source/p/pyvistaqt/pyvistaqt-0.13.2.tar.gz
-	sha256sums = 82aef38012e3110fbe9a3aa92feb8175142cbcee0ae167cd99068c697dce81e1
+	source = https://files.pythonhosted.org/packages/source/p/pyvistaqt/pyvistaqt-0.14.2.tar.gz
+	sha256sums = 2dc6ed23a6f65dbe79c668b1e94810d942f73400e76f1ad9adbf1cf1aa341bfa
 
 pkgname = python-pyvistaqt
