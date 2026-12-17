@@ -1,7 +1,7 @@
 # Maintainer: Joseph Gagnon <joe.atticlabs@gmail.com>
 
 pkgname=vhdl-ls
-pkgver=0.88.0
+pkgver=0.89.0
 pkgrel=1
 pkgdesc="Language server for VHDL Written in rust"
 arch=(x86_64)
@@ -12,7 +12,7 @@ makedepends=('rust' 'cargo')
 provides=('vhdl-ls')
 conflicts=('rust_hdl')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/VHDL-LS/rust_hdl/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0f51c4fd1964a86f9cebdc3e62d6b9c661845f9a455b79a039aa405e63f51057')
+sha256sums=('30ac51a51fe28970d49dbbbb24507c1c0c16ca2896ac7e9c628181d62a7e0bcb')
 
 build() {
     cd "rust_hdl-$pkgver"
