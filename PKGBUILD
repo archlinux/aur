@@ -31,7 +31,7 @@ makedepends=(
   clang
   git
   jq
-  nodejs-lts-iron-bin
+  nodejs-lts-iron
   npm
   python-setuptools
   yarn
