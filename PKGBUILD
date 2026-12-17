@@ -3,7 +3,7 @@
 
 pkgname=scriber-bin
 _pkgname=scriber
-pkgver=0.18.1
+pkgver=0.18.2
 pkgrel=1
 pkgdesc="Query, search, and analyze coding agent sessions across 21 harnesses (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -42,8 +42,8 @@ source_aarch64=("${url}/releases/download/v${pkgver}/${_pkgname}-aarch64-unknown
 # Rewritten by scripts/aur/update-pkgbuild.sh on every release.
 # 'SKIP' is a placeholder for hand-applied dev work — CI should
 # never push a PKGBUILD with SKIP in these fields.
-sha256sums_x86_64=('7064c3e5fe07af5fded77a85cebc9f4d38676169e2c4bd40b70168185c19518b')
-sha256sums_aarch64=('122a1be1a9a63e2fd1347ad608c0fa9ac28adaccbe5e7d753c70a658526d78b1')
+sha256sums_x86_64=('dfa1fbd5632d1f16b202ac19ca2845c6986e32c02016ea2dbb67d564a20724b2')
+sha256sums_aarch64=('169aa496529605943a9386f0a3b21ed82c3486f0eeb52a0ac33122db174736de')
 
 package() {
   install -Dm755 "${srcdir}/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
