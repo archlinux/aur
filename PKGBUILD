@@ -3,7 +3,7 @@
 # shellcheck shell=bash
 
 pkgname=dotnet-yamldotnet
-pkgver=18.1.0
+pkgver=18.1.1
 pkgrel=1
 pkgdesc="YAML library for .NET (NuGet packages)"
 arch=(any)
@@ -18,9 +18,9 @@ makedepends=(
 _yamltestsuitecommit=6e6c296ae9c9d2d5c4134b4b64d01b29ac19ff6f
 source=("git+$url.git#tag=v$pkgver"
   "git+https://github.com/yaml/yaml-test-suite.git#commit=$_yamltestsuitecommit")
-sha512sums=('3d2b074d220a373b9411cda032e74e7e7ba9a5a35b6f445db1c9e1aeb19631174f3951d2c96c2be4aa8c26d1a4a617db4733816f4fd6c1e0f92243918f1aba8d'
+sha512sums=('c55e35b1c5adae59d68e4667b3ada59361993fff16d6d83b7c8b76809d6324a42682b59a051ecbef1de58a51cd744235275b20fb15f28944a4d346abb4dabaae'
   '98910241a52f9a5700a6c3b4e000bfb7d3096aad7e668b98a6f0407899f633cbbea4853680e55e1249489d833b32bd671dc7ec6dd5796e11514be99f07777c5a')
-b2sums=('b048d83357d9ab8456b69f9f5d779291e8c447711f3561826e995ec4e18faff98c15793cf24399376c4d8860b9c54ed6560438ff8788b927d8fd2c31092af64f'
+b2sums=('7bd3ba6f9b3b02585207f0eaf0936469581dd7cd8126a7c19490568bec214ce1bc780db77689081bde7b1d9869902c5fc27116823fc82b3a6cd689f2b7087803'
   '63d603bb657770e91f236c4891d12f297360a1f374eae97f0cd2d6a870cdedaa84200efafd36951f69e073c6eba6d58c7bcfab89584c7e50644d6b352594a368')
 
 # The .NET SDK to build with: the one the installed selector names (dotnet-build-deps-10.0, or its
