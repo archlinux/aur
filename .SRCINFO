@@ -31,7 +31,6 @@ pkgbase = dux-qt-runtime
 	depends = wayland
 	optdepends = qt6-svg: svg images and icons
 	provides = libdux-qt-runtime.so
-	provides = libdux-qt-base.so
 	provides = dux-qt-base=0.4.85
 	conflicts = dux-qt-runtime-git
 	conflicts = dux-qt-runtime-bin

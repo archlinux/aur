@@ -32,7 +32,6 @@ makedepends=(cli11
              wayland-protocols)
 optdepends=('qt6-svg: svg images and icons')
 provides=(libdux-qt-runtime.so
-          libdux-qt-base.so
           "dux-qt-base=$pkgver")
 conflicts=("$pkgname-git" "$pkgname-bin" dux-qt-base dux-qt-base-git dux-qt-base-bin)
 replaces=(dux-qt-base)
