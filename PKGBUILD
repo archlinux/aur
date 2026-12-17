@@ -4,7 +4,7 @@ _build=1000
 _base=chromapper
 pkgname="${_base}-dev-bin"
 pkgver="0.14.${_build}"
-pkgrel=1
+pkgrel=2
 pkgdesc='Unity-based map editor for Beat Saber (binary, dev)'
 arch=(x86_64)
 url='https://github.com/Caeden117/ChroMapper/'
@@ -13,13 +13,13 @@ provides=("${_base}=${pkgver}")
 conflicts=("${_base}" "${_base}-dev" "${_base}-bin")
 options=(!strip)
 depends=(glibc libgcc)
-makedepends=(python3 xdelta3)
+makedepends=(bash tar gzip xdelta3)
 noextract=("${_stable}.patch")
 source=(
     "https://cm.topc.at/nix/${_stable}/Linux.tar.gz"
     "https://cm.topc.at/nix/${_build}/${_stable}.patch"
     "https://cm.topc.at/cm.svg"
-    "apply-patch.py"
+    "apply-patch.sh"
 )
 sha256sums=(
     "f4c4f2199a8b4fed4c5cd296105232b5f8ef013ab51a0f402421613352e5ae5c" 
@@ -43,7 +43,7 @@ build() {
 
 	# Apply patches
 	echo "Applying patches..."
-	python3 apply-patch.py
+	./apply-patch.sh
 }
 
 package() {
