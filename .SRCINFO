@@ -1,0 +1,19 @@
+pkgbase = zdotool
+	pkgdesc = Cross-platform command-line input automation tool (Wayland backend)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Monjaris/zdotool
+	arch = x86_64
+	license = AGPL-3.0-only
+	makedepends = xmake
+	makedepends = wayland
+	depends = glibc
+	depends = gcc-libs
+	depends = wayland
+	options = !debug
+	source = zdotool-0.1.0.tar.gz::https://github.com/Monjaris/zdotool/archive/refs/tags/v0.1.0.tar.gz
+	source = LICENSE
+	sha256sums = SKIP
+	sha256sums = d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee
+
+pkgname = zdotool
