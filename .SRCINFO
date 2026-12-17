@@ -1,6 +1,6 @@
 pkgbase = moonfin-bin
     pkgdesc = Jellyfin & Emby media client for Linux (binary release)
-    pkgver = 3.1.1
+    pkgver = 3.2.0
     pkgrel = 1
     url = https://github.com/Moonfin-Client/Moonfin-Core
     arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = moonfin-bin
     depends = xdg-user-dirs
     provides = moonfin
     conflicts = moonfin
-    source = moonfin-bin-3.1.1.tar.gz::https://github.com/Moonfin-Client/Moonfin-Core/releases/download/3.1.1/Moonfin_Linux_v3.1.1_system-libs.tar.gz
-    sha256sums = b6e6aa8fcacf170e28a9db7b7da3ef9207bf9a95c0151ba49363ebae09587326
+    source = moonfin-bin-3.2.0.tar.gz::https://github.com/Moonfin-Client/Moonfin-Core/releases/download/3.2.0/Moonfin_Linux_v3.2.0_system-libs.tar.gz
+    sha256sums = 8ef949ec2bdf7bcc4c64991450c123be5e45618a33b8f40219785e0acac73626
 
 pkgname = moonfin-bin

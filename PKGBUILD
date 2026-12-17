@@ -1,7 +1,7 @@
 # Maintainer: RadicalMuffinMan <support@moonfin.app>
 # Written by the Moonfin release workflow. Edits here are overwritten.
 pkgname=moonfin-bin
-pkgver=3.1.1
+pkgver=3.2.0
 pkgrel=1
 pkgdesc='Jellyfin & Emby media client for Linux (binary release)'
 arch=('x86_64')
@@ -14,7 +14,7 @@ conflicts=('moonfin')
 # makepkg's pass over a prebuilt Flutter bundle can break it.
 options=('!strip')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Moonfin-Client/Moonfin-Core/releases/download/${pkgver}/Moonfin_Linux_v${pkgver}_system-libs.tar.gz")
-sha256sums=('b6e6aa8fcacf170e28a9db7b7da3ef9207bf9a95c0151ba49363ebae09587326')
+sha256sums=('8ef949ec2bdf7bcc4c64991450c123be5e45618a33b8f40219785e0acac73626')
 
 package() {
   cd "${srcdir}/moonfin-${pkgver}"
