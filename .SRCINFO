@@ -1,17 +1,17 @@
 pkgbase = command-code
 	pkgdesc = AI coding agent that continuously learns your coding taste
-	pkgver = 1.96.2
+	pkgver = 1.96.3
 	pkgrel = 1
 	url = https://commandcode.ai
 	arch = x86_64
 	license = LicenseRef-command-code
 	makedepends = npm
 	depends = nodejs>=22
-	noextract = command-code-1.96.2.tgz
+	noextract = command-code-1.96.3.tgz
 	options = !strip
-	source = command-code-1.96.2.tgz::https://registry.npmjs.org/command-code/-/command-code-1.96.2.tgz
+	source = command-code-1.96.3.tgz::https://registry.npmjs.org/command-code/-/command-code-1.96.3.tgz
 	source = LICENSE-command-code
-	sha512sums = 616f365c994b3fb895f2f2c7c826b27becf0b6a716f7d02ac04c98b8a224da797ce7e5673a237a5bb2939936939adbbce8b2185dbea28b4493eb2a471fdd6837
+	sha512sums = 941732d92bf65e879afc7829a456913a6276c4341431a7e47613b4cfef4a1eecd53058188fd9b6ec3a9abbb64f0c5c1a7f7ae9420223b56fdb5c3c139f3f9e1b
 	sha512sums = 3a21c0ece6566af238a2f34cf9ca9a5453b992e828a09bbe1a9c5ce0fda8d7ba382bcbdf7b2eb5563009af6f8ba71f2dbeca7b66ac9bcb148ef0dca25788ad13
 
 pkgname = command-code
