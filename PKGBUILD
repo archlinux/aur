@@ -2,7 +2,7 @@
 
 _name=openinference-instrumentation-litellm
 pkgname=python-$_name
-pkgver=0.1.64
+pkgver=0.1.65
 pkgrel=1
 pkgdesc="OpenInference liteLLM Instrumentation."
 arch=('any')
@@ -31,7 +31,7 @@ checkdepends=('python-pytest-asyncio'
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$pkgname-v$pkgver.tar.gz"
         "fix-duplicated-thinking-text.patch"
         "litellm-1.113-tests.patch")
-sha256sums=('86d73c19bd017e894fdcc561d7590e973b3089cd7d93cfbb22baf72604e4feeb'
+sha256sums=('79f2bfffd40fc059bbc2fb84e8d2e616dae5b070e807649302e5a2cfd0dd46dd'
             '40007b9e2e2557deae751e058df6d0a289aea0721eca29e64f97318beb635474'
             'd87ffcfdf04500dd930e0e528b49047638b2c7684239aa19da43dbf07471152f')
 
