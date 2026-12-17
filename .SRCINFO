@@ -1,6 +1,6 @@
 pkgbase = giligili-bin
 	pkgdesc = A native Bilibili desktop client
-	pkgver = 0.1.18
+	pkgver = 0.1.19
 	pkgrel = 1
 	url = https://github.com/mengdehong/GiliGili
 	arch = x86_64
@@ -21,11 +21,11 @@ pkgbase = giligili-bin
 	depends = mpv
 	depends = openssl
 	depends = wayland
-	provides = giligili=0.1.18
+	provides = giligili=0.1.19
 	conflicts = giligili
 	options = !strip
 	options = !debug
-	source = giligili-0.1.18-arch-x64.pkg.tar.zst::https://github.com/mengdehong/GiliGili/releases/download/v0.1.18/giligili-arch-x64.pkg.tar.zst
-	sha256sums = 3e72be8ed8a5d4423234cf1646afb524b7b52ee0f411b3735df30501ae3df3f8
+	source = giligili-0.1.19-arch-x64.pkg.tar.zst::https://github.com/mengdehong/GiliGili/releases/download/v0.1.19/giligili-arch-x64.pkg.tar.zst
+	sha256sums = 6e665965f8a7e91875f3fbf5a95248943cc7658b338086eac28ed4273ff6baa7
 
 pkgname = giligili-bin
