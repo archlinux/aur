@@ -2,7 +2,7 @@
 # Contributor: Nicolas Martyanoff <nicolas@n16f.net>
 
 pkgname="k3s-bin"
-pkgver="1.37.3+k3s1"
+pkgver="1.37.4+k3s1"
 pkgrel="1"
 pkgdesc="Lightweight Kubernetes"
 url="https://k3s.io"
@@ -31,9 +31,9 @@ source_aarch64=(
 
 sha256sums=('6dae4b76712fc5ad7e515ad8a14fee0b961bfb0cd624d998ac954c233aa90ff5'
             '667199fa6b811dde3aef3e626e2695a566ad64c9a03d19d0c94a1f104a7612d0')
-sha256sums_x86_64=('08ff1663d3e1aa392785c3d8928a33b296ccb6753037e00b490ce35a9810ec3c')
-sha256sums_armv7h=('ee9e2f3d8f9dbb854e69454043c83074978e976926eb8228122686911e9f22e5')
-sha256sums_aarch64=('7bbdc4f00188922273a26ab6309a9faa5ae197bd9665a2c30f9449a51693af84')
+sha256sums_x86_64=('ad6b0a993104a25431e33689048daa021c446e0dbe084da22ab3efe4cea65107')
+sha256sums_armv7h=('555566f76131e13bed0af8b6fb95c709eb984d4e8cd4ead30c1dcb064924eb19')
+sha256sums_aarch64=('01b36617b995c4f796072a711c52eb82631cb7340e0de07884b80ff6125118f0')
 
 
 
