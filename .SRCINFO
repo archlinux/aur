@@ -1,0 +1,19 @@
+pkgbase = brother-mfc-l2900dw
+	pkgdesc = LPR and CUPS driver for the Brother MFC-L2900DW monochrome laser multifunctional printer
+	pkgver = 4.1.1_0
+	pkgrel = 1
+	url = https://support.brother.com/g/b/producttop.aspx?c=us&lang=en&prod=mfcl2900dw_us
+	install = brother-mfc-l2900dw.install
+	arch = i686
+	arch = x86_64
+	license = custom:brother
+	depends = cups
+	depends = lib32-libcups
+	depends = perl
+	optdepends = brscan5: scanning support
+	optdepends = brscan-skey: support sending scans to PC directly from printer
+	optdepends = brother-pc-fax: support sending faxes directly from PC
+	source = https://download.brother.com/welcome/dlf106080/mfcl2900dwpdrv-4.1.1-0.i386.deb
+	sha256sums = 76bf9ea3a0793b3bb00cbbf8751890d70933c2de9e09ceb41a2b1adb161e9914
+
+pkgname = brother-mfc-l2900dw
