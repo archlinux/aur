@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=pixtuoid-tui
-pkgver=0.23.0
+pkgver=0.24.0
 pkgrel=1
 _srcdir="pixtuoid-${pkgver}"
 pkgdesc="Live pixel-art office for AI coding agents"
@@ -12,7 +12,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('3fa152fb9e2517d4ff9c9fcb90c078d95eab9ffd40fe31d6af69cc17fbe97ab9')
+sha256sums=('8b761c22c4639e53e0df3c439bc8c0d8e42e0bd1b78154df3eede7348bb67d6b')
 
 prepare() {
   cd "${_srcdir}"
