@@ -3,7 +3,7 @@
 pkgname=cs-firewall-bouncer
 _altpkgname=crowdsec-firewall-bouncer
 pkgver=0.0.38
-pkgrel=1
+pkgrel=2
 _gitpkgrel=0.0.38
 pkgdesc="Use the CrowdSec API to create a dynamic blocklist used by supported firewalls."
 arch=('any')
@@ -55,5 +55,5 @@ package() {
 	cp -R ${srcdir}/${pkgname}-${_gitpkgrel}/${_altpkgname}-${_gitpkgrel}/* ${pkgdir}/usr/local/installers/${pkgname}
 }
 sha256sums=('da89f16986ce8e82c4479a1cca82274546dfcc8d4859d282d1e0c8ca7a321296'
-            'f5354b4e609355af90738bc02a905ed95d69c11877a8b20f5935c6f58700fc27'
+            '888766a76d28c7e9bc8ccfa26fd2c6f7904d4cbb1abd52a8c02de39f35117263'
             'ba497cc11b456853604dcf38492580369f9557550944acaa56b0a99fc3028800')

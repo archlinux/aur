@@ -21,11 +21,11 @@ post_upgrade() {
 	sh ./upgrade.sh 
 	
 	# Check if old AUR installer files still exist.
-        # I set this keep installers in same dir. the wizard.sh actually removes the /var/lib/crowdsec directory
-        # So they had to move.
-
-        [[ -d "/var/lib/crowdsec/installers/cs-firewall-bouncer/" ]] && rm -rf /var/lib/crowdsec/installers/cs-firewall-bouncer
-
+	# I set this keep installers in same dir. the wizard.sh actually removes the /var/lib/crowdsec directory
+	# So they had to move.
+    if [[ -d "/var/lib/crowdsec/installers/cs-firewall-bouncer/" ]]; then
+        rm -rf /var/lib/crowdsec/installers/cs-firewall-bouncer
+    fi
 }
 pre_install(){
 	echo " Check for existing cs-firewall-bouncer installations"
