@@ -10,7 +10,7 @@
 # the uploaded helper.
 _pkgname=muxflow
 pkgname=muxflow-teejer-git
-pkgver=0.1.53.r2552.gf5543c15
+pkgver=0.1.54.r2589.g4c3ea509
 pkgrel=1
 pkgdesc='Graphical IDE for local and remote tmux sessions (Teejer fork, source build)'
 url='https://github.com/Teejer/muxflow'
