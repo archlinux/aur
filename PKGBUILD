@@ -1,6 +1,6 @@
 # Maintainer: dillacorn (AUR: dillacorn, Reddit: u/dillacorn)
 pkgname=awtwall
-pkgver=3.1.0
+pkgver=3.1.1
 pkgrel=1
 pkgdesc='Fast TUI wallpaper picker for Wayland with libsixel previews'
 arch=('any')
@@ -30,7 +30,7 @@ optdepends=(
 )
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/dillacorn/awtwall/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('07433bdc1bc013470eee66ad7987f6279e69757aa864555b1e418d55d28433ef')
+sha256sums=('731f6b7ee32ba15ce6faaaae94cf16c13979cb32c33ea91dc08481a70bfbc036')
 
 package() {
   cd "${srcdir}/${pkgname}-${pkgver}"
