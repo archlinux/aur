@@ -1,0 +1,31 @@
+pkgbase = dux-music-git
+	pkgdesc = Music player for local libraries, YouTube Music and Navidrome, Subsonic and Jellyfin servers, in the style of Dux Shell (latest master)
+	pkgver = r292.57a616e
+	pkgrel = 1
+	url = https://github.com/Conava/dux-music
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = go>=2:1.27
+	makedepends = git
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = dux-qt-runtime
+	optdepends = mpv: ALAC and other formats, crossfade, equalizer, several outputs
+	optdepends = ffmpeg: loudness and silence measurement, lyrics timing
+	optdepends = wireplumber: several outputs, equalizer, system volume
+	optdepends = org.freedesktop.secrets: storing server passwords and sign-in tokens
+	optdepends = yt-dlp: YouTube Music tracks YouTube refuses to stream directly
+	optdepends = deno: age-restricted YouTube Music tracks, with yt-dlp
+	optdepends = cast-helper: casting
+	provides = dux-music=r292.57a616e
+	conflicts = dux-music
+	conflicts = dmusic
+	conflicts = dux-player
+	replaces = dux-player-git
+	source = dux-music::git+https://github.com/Conava/dux-music.git
+	source = dux-qml-common::git+https://github.com/duxlabs-dev/dux-qml-common.git
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = dux-music-git
