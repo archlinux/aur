@@ -1,8 +1,8 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=firmware-manager-git
 _app_id=com.system76.FirmwareManager
-pkgver=0.1.5.r15.ga45bdc7
-pkgrel=8
+pkgver=0.1.5.r30.gfe2d580
+pkgrel=1
 pkgdesc="Generic framework and GTK UI for firmware updates from system76-firmware and fwupd"
 arch=('x86_64' 'aarch64')
 url="https://github.com/pop-os/firmware-manager"
@@ -27,11 +27,9 @@ optdepends=(
 )
 conflicts=('libfirmware-manager')
 source=('git+https://github.com/pop-os/firmware-manager.git'
-        'update-system76-firmware.patch'
         "${_app_id}.policy"
         "${pkgname%-git}.sh")
 sha256sums=('SKIP'
-            '8e30dfb488f80cb72897afb5383d1384c08ba26d78341231db8797d446c05f6d'
             '3d268c7f9675af3d7f661f141ee165e4ed5471ba0961bf7755059a423cac5319'
             'fb8395e19bfd54f756dad1d073135c5b41caa2ad27ee0621350fba50b2e7363b')
 
@@ -43,20 +41,13 @@ pkgver() {
 prepare() {
   cd "${pkgname%-git}"
   export RUSTUP_TOOLCHAIN=stable
-
-  # Update system76-firmware to fix builds
-  # https://github.com/pop-os/firmware-manager/pull/166
-  patch -Np1 -i ../update-system76-firmware.patch
-
   cargo fetch --locked --target host-tuple
 }
 
 build() {
   cd "${pkgname%-git}"
   CFLAGS+=" -ffat-lto-objects"
-  export OPENSSL_NO_VENDOR=1
   export RUSTUP_TOOLCHAIN=stable
-  export CARGO_PROFILE_RELEASE_LTO=true
   export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
   make prefix=/usr
 
