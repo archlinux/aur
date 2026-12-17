@@ -5,7 +5,7 @@
 # https://github.com/zed-extensions/matlab?tab=readme-ov-file#installation-steps
 
 pkgname="matlab-language-server"
-pkgver=1.3.16
+pkgver=1.3.17
 pkgrel=1
 pkgdesc="Implementation of the Microsoft Language Server Protocol for the MATLAB language"
 arch=(
@@ -26,7 +26,7 @@ _pkgsrc="${url##*/}-${pkgver}"
 source=(
   "${url}/archive/refs/tags/v${pkgver}/${_pkgsrc}.tar.gz"
 )
-sha256sums=('a0cd08b0ae292a3cc99b4c9337eb3cd65bd6c1c2aafb0bf22177b8f46d55a13b')
+sha256sums=('e52fe56651f8cab89dc474e929c031bc83ebc58855176d3678ad938d9a8fb1dc')
 
 _source() {
   export NPM_CONFIG_CACHE="${srcdir}/.npm"
