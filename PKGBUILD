@@ -169,7 +169,7 @@ check() {
   # it, whose paths can't be longer than 108 bytes.
   local _test_tmp
   _test_tmp=$(mktemp -d)
-  export TMPDIR="$_test_tmp"
+  local -x TMPDIR="$_test_tmp"
   # The test runner targets .NET 8. global.json selects Microsoft.Testing.Platform for dotnet test.
   # OfferNullErrorCompletedPipe expects the message .NET 8 gives NullReferenceException(null), newer
   # .NET gives it the default message.
