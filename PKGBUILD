@@ -6,10 +6,10 @@
 # Contributor: Matheus <matheusgwdl@protonmail.com>
 
 declare -r _pkgname="lightning"
-declare -r _tag="e8b1609e67575036bd80aec32605e830f8f651cc"
+declare -r _tag="5022ec69fb1e6e288924717ce12d306c5b25779f"
 
 pkgname="core-lightning"
-pkgver="26.06.10"
+pkgver="26.12.1"
 pkgrel="1"
 pkgdesc="Lightning Network implementation focusing on specification compliance and performance."
 arch=("x86_64")
@@ -31,7 +31,7 @@ source=("${pkgname}::git+${url}.git#tag=${_tag}"
     "git+https://github.com/rustyrussell/lnprototest.git"
     "git+https://github.com/valyala/gheap.git"
     "git+https://github.com/zserge/jsmn.git")
-sha512sums=("ab4539b0003e36d53e2c991c7599d2ab9b26b9955c6d1c6e42b9b765a0b620ab23182846aa6cfc0d2a38c6756c23561ed2f67cee382bac45c5bd91c0c78d506a"
+sha512sums=("f6c380398874938b97f1d593e29183dc183eb9c739451848a48bfee2e895dce07b481f2637ecf00fb82dfb29e5a627c3eda9fa522396de381bb2b65d4ae0b792"
     "SKIP"
     "SKIP"
     "SKIP"
