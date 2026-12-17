@@ -2,7 +2,7 @@
 
 _name=aws_sdk_transcribe_streaming
 pkgname=python-$_name
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc='aws_sdk_transcribe_streaming client.'
 arch=('any')
@@ -21,31 +21,39 @@ depends=('python'
 makedepends=('python-hatchling'
              'python-build'
              'python-installer')
-checkdepends=('python-boto3'
+checkdepends=('python-smithy-xml'
+              'python-smithy-aws-checksums'
               'python-pytest'
               'python-pytest-asyncio'
               'python-smithy-test'
               'python-awscrt')
 optdepends=('python-awscrt: awscrt')
-source=("https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
-sha256sums=('736a09f6b0696788da43088321768e51a57f83b73a7f7e8ba0b55e9d95bd5bb6')
+source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/${_name//_/-}/v$pkgver.tar.gz")
+sha256sums=('41309fa5e7d2e9fd4af8352b0d133a0931a712f6db399e9f0d9b8f45106f6528')
 
 build() {
-  cd "$_name-$pkgver"
+  cd "aws-sdk-python-${_name//_/-}-v$pkgver/clients/${_name//_/-}"
   python -m build --wheel --no-isolation
+  python -m build --wheel --no-isolation ../aws-sdk-iam
+  python -m build --wheel --no-isolation ../aws-sdk-s3
+  python -m build --wheel --no-isolation ../aws-sdk-sts
 }
 
 check() {
   local pytest_options=(
     -vv
     --disable-warnings
-    --deselect tests/integration
   )
-  cd "$_name-$pkgver"
-  PYTHONPATH=$PWD/src pytest "${pytest_options[@]}" tests
+  cd "aws-sdk-python-${_name//_/-}-v$pkgver/clients/${_name//_/-}"
+  python -m venv --system-site-packages test-env
+  test-env/bin/python -m installer dist/*.whl
+  test-env/bin/python -m installer ../aws-sdk-iam/dist/*.whl
+  test-env/bin/python -m installer ../aws-sdk-s3/dist/*.whl
+  test-env/bin/python -m installer ../aws-sdk-sts/dist/*.whl
+  test-env/bin/python -P -m pytest "${pytest_options[@]}" tests
 }
 
 package() {
-  cd "$_name-$pkgver"
+  cd "aws-sdk-python-${_name//_/-}-v$pkgver/clients/${_name//_/-}"
   python -m installer --destdir="$pkgdir" dist/*.whl
 }
