@@ -1,6 +1,6 @@
 pkgbase = mailspring-git
 	pkgdesc = A beautiful, fast and fully open source mail client.
-	pkgver = 1.26.2.r106.g52e4958
+	pkgver = 2.0.2.r4.gfd9ca58
 	pkgrel = 1
 	url = https://getmailspring.com/
 	arch = x86_64
@@ -19,23 +19,22 @@ pkgbase = mailspring-git
 	makedepends = ctemplate
 	makedepends = cyrus-sasl
 	makedepends = icu
-	depends = electron44
+	makedepends = imagemagick
+	depends = electron45
+	depends = krb5
 	depends = db5.3
-	depends = glib2
-	depends = openssl
-	depends = curl
-	depends = libxml2
-	depends = xz
-	depends = c-ares
-	depends = util-linux-libs
-	provides = mailspring=1.26.2
+	depends = openssl-3
+	depends = vulkan-icd-loader
+	depends = nodejs
+	depends = ctemplate
+	provides = mailspring=2.0.2
 	conflicts = mailspring
 	options = !strip
 	source = mailspring.git::git+https://github.com/Foundry376/Mailspring.git
 	source = mailspring.js
 	source = mailspring.sh
 	sha256sums = SKIP
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = 0f4675ddc96a032accf82723c7b6b66007bafd18aa8d919b61e983a68fd25328
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = mailspring-git
