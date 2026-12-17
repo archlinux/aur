@@ -1,0 +1,23 @@
+pkgbase = python-speechify-api
+	pkgdesc = Official Speechify API SDK.
+	pkgver = 5.0.0
+	pkgrel = 1
+	url = https://github.com/Speechify-AI/sdk-python
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	checkdepends = python-pytest-asyncio
+	makedepends = python-poetry-core
+	makedepends = python-build
+	makedepends = python-installer
+	depends = python
+	depends = python-httpx
+	depends = python-pydantic
+	depends = python-pydantic-core
+	depends = python-typing_extensions
+	optdepends = python-aiohttp: aiohttp
+	optdepends = python-httpx-aiohttp: aiohttp
+	source = speechify-api-5.0.0.tar.gz::https://github.com/Speechify-AI/sdk-python/archive/refs/tags/5.0.0.tar.gz
+	sha256sums = 533abb12550daa98ea9021f13ab4c627644063a428f6b1b84ab6c8d862f87dad
+
+pkgname = python-speechify-api
