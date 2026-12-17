@@ -1,7 +1,7 @@
 pkgbase = chatgpt.sh
 	pkgdesc = Wrapper for ChatGPT, STT, and TTS. Features Ollama, Gemini, Anthropic, and more
 	pkgver = 0.138.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/fenixdragao/shellchatgpt
 	arch = any
 	license = GPL-3.0-or-later
@@ -26,7 +26,7 @@ pkgbase = chatgpt.sh
 	optdepends = dialog: file picker (kdialog, zenity, vifm, ranger, nnn)
 	optdepends = yt-dlp: dump YouTube captions
 	optdepends = bash-completion: load the supplied bash completion
-	source = chatgpt.sh::git+https://gitlab.com/fenixdragao/shellchatgpt.git#commit=d92afcbfc189930e935be56e50162f248a35c8e8
+	source = chatgpt.sh::git+https://gitlab.com/fenixdragao/shellchatgpt.git#commit=ecea7ba87fd696d25f3c09e2631f7514964a6215
 	sha256sums = SKIP
 
 pkgname = chatgpt.sh

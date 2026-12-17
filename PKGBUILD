@@ -1,8 +1,8 @@
 # Maintainer: lilikoi <jamilbio20[at]gmail[dot]com>
 pkgname='chatgpt.sh'
 pkgver=0.138.2
-pkgrel=1
-_commit=d92afcbfc189930e935be56e50162f248a35c8e8
+pkgrel=2
+_commit=ecea7ba87fd696d25f3c09e2631f7514964a6215
 pkgdesc="Wrapper for ChatGPT, STT, and TTS. Features Ollama, Gemini, Anthropic, and more"
 url='https://gitlab.com/fenixdragao/shellchatgpt'
 arch=('any')
