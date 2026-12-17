@@ -3,7 +3,7 @@
 ## GPG key: https://greenbone.net/GBCommunitySigningKey.asc
 
 pkgname=gsad
-pkgver=27.8.0
+pkgver=27.9.0
 pkgrel=1
 pkgdesc='server talking to the Greenbone Vulnerability Management daemon (gvmd)'
 arch=('x86_64')
@@ -25,9 +25,9 @@ optdepends=('logrotate: for rotating logs')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$pkgname-$pkgver.tar.gz.asc::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz.asc"
         "gsad.tmpfiles")
-sha256sums=('323502b0c6a6087521789c616d5d88534811addfb213d79e1e3ac5dab4132a0c'
+sha512sums=('d849beccabc12c321ef57fa8f6fed5b67f6c12793fee442bfcdefad62209155d176eb3bd43ecfa9ae372379cc945aeaa6f20cceb3a1cba97aaa12ef2bf01c2c3'
             'SKIP'
-            '9d978e755f969c8635f1f729b38c2c116e20a954925322c33df1859cb3031f60')
+            '660b1e31b807e265c219ca801cd50808fb98e644b241aca0aed94a2f94cbec59f47f3d0021db040bfa033ade4966766b468f1f4b20faa30b5d34075e4c264055')
 validpgpkeys=('8AE4BE429B60A59B311C2E739823FAA60ED1E580') # Greenbone Community Feed integrity key
 
 
