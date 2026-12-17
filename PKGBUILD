@@ -2,9 +2,9 @@
 pkgbase=wireview-hwmon
 pkgname=('wireview-hwmon' 'wireview-hwmon-dkms')
 # Must match the top-level VERSION file ("make check-version").
-pkgver=1.9.0
+pkgver=2.0.0
 pkgrel=1
-pkgdesc="WireView Pro II hwmon daemon, CLI and DKMS kernel module"
+pkgdesc="WireView Pro II and WireView II hwmon daemon, CLI and DKMS kernel module"
 arch=('x86_64')
 url="https://github.com/emaspa/wireview-hwmon"
 license=('GPL-3.0-or-later' 'GPL-2.0-only')
@@ -13,7 +13,7 @@ options=('!debug')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "$pkgbase.sysusers"
         "$pkgbase.tmpfiles")
-sha256sums=('8d2ed775c351eee47cf073508aa9e7633b12f3005aecba51a220c7550f0f3aea'
+sha256sums=('ef9b3e888a0667eae397bd29ff9e1227764dd71babf9c83b600ebbcbccd44a6a'
             'dec7ef8e8cc0bcfb7a692a0484b9df3fbd8909f89ee63658f1c3f77ab20d7660'
             '01ca092a9409307d362c4edbe4421d21837b02f7de443cc34c053284952407cf')
 
@@ -25,7 +25,7 @@ build() {
 }
 
 package_wireview-hwmon() {
-  pkgdesc="WireView Pro II hwmon daemon and CLI (userspace)"
+  pkgdesc="WireView Pro II and WireView II hwmon daemon and CLI (userspace)"
   license=('GPL-3.0-or-later')
   depends=('glibc')
   # 1.7.0 shipped the firmware image in a package of its own
@@ -69,7 +69,7 @@ package_wireview-hwmon() {
 }
 
 package_wireview-hwmon-dkms() {
-  pkgdesc="WireView Pro II hwmon kernel module (DKMS)"
+  pkgdesc="WireView Pro II and WireView II hwmon kernel module (DKMS)"
   license=('GPL-2.0-only')
   depends=('dkms')
   cd "$pkgbase-$pkgver"
