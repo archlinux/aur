@@ -1,6 +1,6 @@
 pkgname=audiomuse-ai-web
-pkgver=3.8.0
-pkgrel=2
+pkgver=3.8.3
+pkgrel=1
 pkgdesc='Web interface and API for AudioMuse-AI'
 arch=('x86_64')
 url='https://github.com/NeptuneHub/AudioMuse-AI'
@@ -9,6 +9,7 @@ license=('AGPL-3.0-only')
 depends=(
   'audiomuse-ai-clap-text-model'
   'audiomuse-ai-gte-model'
+  'silero-vad-onnx-model'
 
   'gunicorn'
   'supervisor'
@@ -43,6 +44,7 @@ depends=(
   'python-soxr'
   'python-sqlglot'
   'python-sympy'
+  'python-threadpoolctl'
   'python-tokenizers'
   'python-transformers'
   'python-umap-learn'
@@ -68,12 +70,15 @@ backup=(
   'etc/audiomuse-ai/web-supervisord.conf'
 )
 
+_model_tag='v5.0.0-model'
 _sae_tag='v1'
 
 source=(
   "$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
   "dclap-sae-encoder-$pkgver.onnx::https://github.com/NeptuneHub/AudioMuse-AI-SAE/releases/download/$_sae_tag/dclap_sae_k20_d1024_best_encoder.onnx"
   "dclap-sae-decoder-$pkgver.onnx::https://github.com/NeptuneHub/AudioMuse-AI-SAE/releases/download/$_sae_tag/dclap_sae_k20_d1024_best_decoder.onnx"
+  "musicnn_embedding.onnx::$url/releases/download/$_model_tag/musicnn_embedding.onnx"
+  "musicnn_prediction.onnx::$url/releases/download/$_model_tag/musicnn_prediction.onnx"
   'swagger-compat.py'
   'roberta-tokenizer-compat.patch'
   'no-flasgger.patch'
@@ -85,18 +90,20 @@ source=(
   'web.env'
 )
 
-sha256sums=('20da66547fdf6059c014c5b3a6e390f205482246a52b610be8a6ca970f90e2c3'
+sha256sums=('36c7cdef5a6af3e1f052b8e204b94f23ef4e26f86f751dd7ad39cb88e6ad33a3'
             'd81723cc7d14566057e8b199f2bc4ea3ea1e2ca7a79529a40f3fcd5399f976f6'
             '7b16ee06c79810664aea026e2b6d29b65db68d756d87bee88a855a1e2cffcbf6'
+            'a48ad887950a557aefbb4dcddf58ad4802213ff5fc6fb51eda3507cd797bb9b0'
+            '0d4e78dd43c610aec88c099e41f4a8969797da5ac2612ea6ca21faa9e1a428f3'
             'eefb4cee2ece6c81b0b37969462929156b035a66071faaafc1fcf9626dcc4b21'
-            '7aea2aeb6bec2e1a97b778c09190f787b7466a3b041306765b6812edef1817cd'
+            '004ca211d8319bcd1065782562a8e0aeaf833bdb0f6a9b68c1d8e5138eca150c'
             '510505a82e94521b23959a4c67b1772517958edf01842c5a0e62e6475cf29d51'
-            '31f18db3e5ad6729f990234ab9ba904c349c28db23ae1b6bf22411f425fba8fc'
-            '29335dff1064c9037db296e7bd228a3cf5fa47ba7ab765ade2d0b6e58d860bc4'
+            '8e527565d27b88eb161ba09d08999355305eff1982aec726255d11ecc421f18d'
+            '10af595afbb98ab51330cf47ee1583884e4e16d6e04eec02627b69fd77b3d6f8'
             '564e265c56cb8991eb31a698257584d6ca7eff60214e69a13570ed8bd289968a'
             '9344589685639d833e4c405013172119f4e1929ed78d9a223886e55b3d96a676'
             'f2a4370ba7ced81b39a583a583684b8623e083eb0943f9b1b604a5913dc16f24'
-            '4fb101e4ebbe2fc30284b92c5ab7807862d850dcba4b4a9a3f260b52b90108d5')
+            '21e7be9cba5ad1a875b12a34ca89450e8fc65ef1b8a0dd277c692c08a8243b01')
 
 prepare() {
   cd "AudioMuse-AI-$pkgver"
@@ -127,6 +134,12 @@ package() {
 
   install -Dm644 "$srcdir/dclap-sae-decoder-$pkgver.onnx" \
     "$_models/dclap_sae_k20_d1024_best_decoder.onnx"
+
+  install -Dm644 "$srcdir/musicnn_embedding.onnx" \
+    "$_models/musicnn_embedding.onnx"
+
+  install -Dm644 "$srcdir/musicnn_prediction.onnx" \
+    "$_models/musicnn_prediction.onnx"
 
   install -Dm644 "$srcdir/audiomuse-ai-web.service" \
     "$pkgdir/usr/lib/systemd/system/audiomuse-ai-web.service"

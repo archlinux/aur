@@ -1,6 +1,8 @@
+diff --git a/tasks/clap_analyzer.py b/tasks/clap_analyzer.py
+index 9ca8b4c..bd30372 100644
 --- a/tasks/clap_analyzer.py
 +++ b/tasks/clap_analyzer.py
-@@ -251,11 +251,27 @@
+@@ -250,11 +250,27 @@ def _load_text_model():
  
  
  def _load_tokenizer():

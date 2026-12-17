@@ -86,4 +86,19 @@ so it takes longer than usual.
 
 EOF
   fi
+
+  if [ "$(vercmp "$2" 3.8.3-1)" -lt 0 ]; then
+    cat <<'EOF'
+
+AudioMuse-AI 3.8.3 migration:
+
+Smart Fade voice checks now find their models: this package ships the MusiCNN
+models and depends on silero-vad-onnx-model. If you kept your existing web.env,
+the service unit already points EMBEDDING_MODEL_PATH, PREDICTION_MODEL_PATH and
+SILERO_VAD_ONNX_PATH at the packaged models. Restart the service to apply:
+
+  systemctl restart audiomuse-ai-web.service
+
+EOF
+  fi
 }
