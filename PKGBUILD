@@ -21,8 +21,8 @@
 # architecture is pinned separately below.
 
 pkgname=zcode-intl-bin
-pkgver=4.2.0_11320
-pkgrel=1
+pkgver=4.2.1_11467
+pkgrel=2
 pkgdesc='ZCode — agentic development environment for GLM (official Linux build, Z.ai global login only)'
 arch=('x86_64' 'aarch64')
 url='https://zcode.z.ai/'
@@ -43,41 +43,44 @@ depends=(
   'xdg-utils'
 )
 optdepends=('libappindicator-gtk3: tray icon support')
-makedepends=('asar' 'libarchive' 'nodejs' 'imagemagick' 'ttf-dejavu')
+makedepends=('asar' 'libarchive' 'nodejs')
 install="${pkgname}.install"
 conflicts=('zcode' 'z-code-bin' 'zcode-bin' 'zcode-desktop-bin')
 provides=('zcode')
 options=('!strip')
-source=("${pkgname}.sh" 'patch.cjs')
-source_x86_64=("ZCode-4.2.0-linux-x64.deb::https://cdn-zcode.z.ai/zcode/electron/releases/4.2.0/linux-x64/ZCode-4.2.0-linux-x64.deb")
-source_aarch64=("ZCode-4.2.0-linux-arm64.deb::https://cdn-zcode.z.ai/zcode/electron/releases/4.2.0/linux-arm64/ZCode-4.2.0-linux-arm64.deb")
-noextract=('ZCode-4.2.0-linux-x64.deb' 'ZCode-4.2.0-linux-arm64.deb')
-sha256sums=('ab210858bfe149fe257d70c1fb3d9690891c0d091aa0c43faf35dd61ff1c4453'
-            'fce42a4e7a25700b43c8c4407ce3a205458dbe5f9c52f6de38c07b0c65579b43')
-sha256sums_x86_64=('789c58b5ab465ee3a088a27c49a0f0e9b1ee5bdf788610a2fb64547066d758da')
-sha256sums_aarch64=('7396758096b1b78fcf74b6bff11ebd0e3945390d955cc038ce40034c640ad656')
-
-# 三个版本共用上游图标，右下角合成角标区分：国际版 INTL、BigModel 版 CN、
-# Z.ai 中国版 ZCN。
-_badge_icon() {
-  local src="$1" dst="$2" size="$3" label="${4:-CN}" bg="${5:-#C8102E}"
-  local bw pad ring pointsize tmp
-  bw=$(( size * 30 / 100 )); [ "$bw" -lt 7 ] && bw=7
-  pad=$(( size * 5 / 100 )); [ "$pad" -lt 1 ] && pad=1
-  ring=$(( bw / 12 )); [ "$ring" -lt 1 ] && ring=1
-  pointsize=$(( bw * 45 / 100 )); [ "${#label}" -ge 4 ] && pointsize=$(( bw * 27 / 100 ))
-  [ "$pointsize" -lt 4 ] && pointsize=4
-  tmp="$(mktemp --suffix=.png)"
-  install -dm755 "$(dirname "${dst}")"
-  magick -size "${bw}x${bw}" xc:none \
-    -fill white -draw "circle $(( bw / 2 )),$(( bw / 2 )) $(( bw / 2 )),0" \
-    -fill "${bg}" -draw "circle $(( bw / 2 )),$(( bw / 2 )) $(( bw / 2 )),${ring}" \
-    -gravity center -font DejaVu-Sans-Bold -pointsize "${pointsize}" \
-    -fill white -annotate +0+0 "${label}" "${tmp}" || return 1
-  magick "${src}" -resize "${size}x${size}" \
-    "${tmp}" -gravity southeast -geometry "+${pad}+${pad}" -composite "${dst}"
-  rm -f "${tmp}"
-}
+source=(
+  "${pkgname}.sh"
+  'patch.cjs'
+  'zcode-16.png'
+  'zcode-22.png'
+  'zcode-24.png'
+  'zcode-32.png'
+  'zcode-48.png'
+  'zcode-64.png'
+  'zcode-128.png'
+  'zcode-256.png'
+  'zcode-512.png'
+  'zcode-1024.png'
+)
+source_x86_64=("ZCode-4.2.1-linux-x64.deb::https://cdn-zcode.z.ai/zcode/electron/releases/4.2.1/linux-x64/ZCode-4.2.1-linux-x64.deb")
+source_aarch64=("ZCode-4.2.1-linux-arm64.deb::https://cdn-zcode.z.ai/zcode/electron/releases/4.2.1/linux-arm64/ZCode-4.2.1-linux-arm64.deb")
+noextract=('ZCode-4.2.1-linux-x64.deb' 'ZCode-4.2.1-linux-arm64.deb')
+sha256sums=(
+  'ab210858bfe149fe257d70c1fb3d9690891c0d091aa0c43faf35dd61ff1c4453'
+  'fce42a4e7a25700b43c8c4407ce3a205458dbe5f9c52f6de38c07b0c65579b43'
+  '38f65835215f2bba9de91054784351a58a124fb046008bf3856d36cf2f4800da'
+  'b99e2e27a4233bcc4c1769b26f5d90329b9c79bded2fc8f7b6b720ebe6eb08b5'
+  'e5297fc3cacf05fe0c01417b10fcb54050830c14c74a6ccb9c11736bd225394e'
+  '4f04990990957ca609fbd64605c81823196133b83f5dbb268c90ef8bc1a32439'
+  'd1477ddd74f9cd1b6d3fe5ddf29e11c6f786c9f0c901cdac44bdea5f18c19b4a'
+  '9336c373e96cb2981e318513fb00af46bc71e9fe00b690e2da815a8a48472e4c'
+  'ffa51937276bd90de548580317c5aab24e374ce42186c97e563d2ab071bc4e35'
+  'fedf4eec74dbca30dd3c26ad728df7f4cac93c98a550a40c370b5874d4e53a1d'
+  '22d08f466900f9ae03b6de8020d7b2fbc836f14f61f0c7c29479b968313c0114'
+  'f6e0e8f2751613c0ecdf43d26ce769b47414eda8c66047b43705ecab0d6a24a8'
+)
+sha256sums_x86_64=('0459ab8d321affa6df302b283997637c097a343a17ff8de9bdd8d0081e5fb087')
+sha256sums_aarch64=('6038ff0b7a92e846fe5b6b81c9f4f4fd87a2d92de59e184691d9739fd88832a4')
 
 package() {
   local _extractdir _data _size _arch
@@ -88,7 +91,7 @@ package() {
     *) echo "unsupported architecture: ${CARCH}" >&2; return 1 ;;
   esac
 
-  bsdtar -C "${_extractdir}" -xf "${srcdir}/ZCode-4.2.0-linux-${_arch}.deb"
+  bsdtar -C "${_extractdir}" -xf "${srcdir}/ZCode-4.2.1-linux-${_arch}.deb"
   _data="$(find "${_extractdir}" -maxdepth 1 -name 'data.tar.*' -print)"
   [[ -n "${_data}" ]] || { echo 'no data.tar.* in deb' >&2; return 1; }
   bsdtar -C "${_extractdir}" -xf "${_data}"
@@ -119,10 +122,10 @@ package() {
   sed -i 's|/opt/ZCode|/opt/zcode|g' \
     "${pkgdir}/opt/zcode/resources/apparmor-profile"
 
-  for _size in 16 24 32 48 64 128 256 512 1024; do
-    _badge_icon "${_extractdir}/usr/share/icons/hicolor/${_size}x${_size}/apps/zcode.png" \
-      "${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps/zcode.png" \
-      "${_size}" INTL '#2C549E'
+  # Install confirmed offline artwork without adding another badge.
+  for _size in 16 22 24 32 48 64 128 256 512 1024; do
+    install -Dm644 "${srcdir}/zcode-${_size}.png" \
+      "${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps/zcode.png"
   done
 
   install -Dm644 "${_extractdir}/usr/share/applications/zcode.desktop" \
