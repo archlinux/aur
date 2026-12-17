@@ -1,5 +1,5 @@
 {
   "pkgver": "0.18.8",
-  "pkgrel": 3,
-  "fingerprint": "canary|2026-10-10T17:18:03Z|ed6c982d3f531379a2df4e3c31cbc9cbb4d9b3ec|your-szu-life_android_arm64_0.18.8-release.apk:45004274:2026-12-17T14:10:10Z|your-szu-life_android_arm64_0.18.8-release.apk.gz:43843045:2026-12-17T14:10:14Z|your-szu-life_linux_x64_0.18.8-release.AppImage:123660792:2026-12-17T14:10:19Z|your-szu-life_linux_x64_0.18.8-release.deb:42032836:2026-12-17T14:10:22Z|your-szu-life_windows_x64_0.18.8-release.msi:44761088:2026-12-17T14:10:30Z"
+  "pkgrel": 4,
+  "fingerprint": "canary|2026-10-10T17:18:03Z|feddaae70431c5181aac83a224683422295e36f2|your-szu-life_android_arm64_0.18.8-release.apk:45005346:2026-12-17T15:54:09Z|your-szu-life_android_arm64_0.18.8-release.apk.gz:43843244:2026-12-17T15:54:20Z|your-szu-life_linux_x64_0.18.8-release.AppImage:123656696:2026-12-17T15:54:27Z|your-szu-life_linux_x64_0.18.8-release.deb:42033302:2026-12-17T15:54:36Z|your-szu-life_windows_x64_0.18.8-release.msi:44765184:2026-12-17T15:54:40Z"
 }
