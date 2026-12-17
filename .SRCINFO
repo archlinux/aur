@@ -1,0 +1,18 @@
+pkgbase = bookmarkfs
+	pkgdesc = A FUSE-based pseudo-filesystem which provides an interface to the bookmark data of web browsers
+	pkgver = 0.1.9
+	pkgrel = 1
+	url = https://nongnu.org/bookmarkfs
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = autoconf-archive
+	depends = fuse3
+	depends = glibc
+	depends = jansson
+	depends = libseccomp
+	depends = readline
+	depends = sqlite
+	source = bookmarkfs-0.1.9.tgz::https://git.sr.ht/~cismonx/bookmarkfs/archive/v0.1.9.tar.gz
+	b2sums = 9fdda73eb879b89e79db64938c6caeae75c922ddf463913451aeb24927a7a281f62a220bb8e9ba001cacce9301dacc5b72f21958de565ad625e9c6b94facf3e0
+
+pkgname = bookmarkfs
