@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=bibavpn-desktop-bin
-pkgver=1.7.3
+pkgver=1.7.4
 pkgrel=1
 pkgdesc="BibaVPN desktop GUI (Tauri): DPI-resistant SOCKS5/HTTP tunnel over TLS+WebSocket"
 arch=('x86_64')
@@ -24,7 +24,7 @@ _appver=0.2.0
 
 source_x86_64=("${pkgname%-bin}-${pkgver}.deb::${url}/releases/download/v${pkgver}/BibaVPN_${_appver}_amd64.deb"
                "bibavpn-LICENSE::${url}/raw/v${pkgver}/LICENSE")
-sha256sums_x86_64=('5e4e3ff11e133f1e7b57f27f708e2339eba8cdf6dddbe7194e7a64ca84c7bf4d' '2c9a8300f872e1a0170f8cd2bc9aa82448bec4d32d3f1c937834d538e901fef7')
+sha256sums_x86_64=('cb6f5ecdd1eff3f504a7e47be11483916dff89c54c4d3d5693cfa8213a356694' '2c9a8300f872e1a0170f8cd2bc9aa82448bec4d32d3f1c937834d538e901fef7')
 
 latestver() {
     git ls-remote --tags --refs "$url" |
