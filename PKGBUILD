@@ -3,7 +3,7 @@
 
 pkgname=nectarlink-bin
 pkgver=0.1.7
-pkgrel=1
+pkgrel=2
 pkgdesc="Your Android phone and your PC, working as one"
 url="https://nectarlink.org"
 arch=('x86_64' 'aarch64')
@@ -19,7 +19,7 @@ conflicts=('nectarlink' 'nectarlink-git')
 source=('nectarlink-desktop.sh')
 source_x86_64=("nectarlink-v${pkgver}-x64.tar.gz::https://github.com/thtbee/nectarlink/releases/download/v${pkgver}/Nectarlink-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("nectarlink-v${pkgver}-aarch64.tar.gz::https://github.com/thtbee/nectarlink/releases/download/v${pkgver}/Nectarlink-${pkgver}-linux-aarch64.tar.gz")
-sha256sums=('62a0b5b74267025f073d7895f8d208b6ac3bd6ca873fdb3118afd438fd5c93b9')
+sha256sums=('43b2e73a60494a0f0961627e2a9c29d580335af3db0a6052f595dea68a29c2f9')
 sha256sums_x86_64=('1a965ced7421efe2783a6ee17b95fb293d8e375b558902b1f26fa9f3bf5f79fc')
 sha256sums_aarch64=('d4b0b087fbfaa1addb2f798a0172483c39009ce0715fa2388bf37db2564886ae')
 
