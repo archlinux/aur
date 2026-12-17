@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=tackler
-pkgver=26.10.1
+pkgver=26.12.1
 pkgrel=1
 pkgdesc="Plain text accounting engine with native Git support"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('0f37579adede3976789b4d0d15ed6476697469e6131e1ea961a0371a161fd92e')
+sha256sums=('4012d1eafb5caddd63d7611e302b1828f8a1f560bac031c2a828a5a2b0acf798')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
