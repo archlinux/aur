@@ -1,6 +1,6 @@
 pkgbase = nats-surveyor-bin
 	pkgdesc = Monitoring for NATS
-	pkgver = 0.9.14
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/nats-io/nats-surveyor
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = nats-surveyor-bin
 	provides = nats-surveyor
 	conflicts = nats-surveyor
 	options = !debug
-	source_x86_64 = nats-surveyor-bin-0.9.14-x86_64.tar.gz::https://github.com/nats-io/nats-surveyor/releases/download/v0.9.14/nats-surveyor-v0.9.14-linux-amd64.tar.gz
-	sha256sums_x86_64 = c69194745e531e984b8bcb36539b3f4b089c4269658e46a93c271494255d61a1
-	source_aarch64 = nats-surveyor-bin-0.9.14-aarch64.tar.gz::https://github.com/nats-io/nats-surveyor/releases/download/v0.9.14/nats-surveyor-v0.9.14-linux-arm64.tar.gz
-	sha256sums_aarch64 = 400dfbb47a13780d84b8ab749cc890bc1b5b659a7b094b0bf9b6431267509695
+	source_x86_64 = nats-surveyor-bin-0.10.0-x86_64.tar.gz::https://github.com/nats-io/nats-surveyor/releases/download/v0.10.0/nats-surveyor-v0.10.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 6de66cfdfdce5a572033c7beece1174736911943476980be89a9748f5c805448
+	source_aarch64 = nats-surveyor-bin-0.10.0-aarch64.tar.gz::https://github.com/nats-io/nats-surveyor/releases/download/v0.10.0/nats-surveyor-v0.10.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 7d23adf83141dd72b89ac0ea9e0e851f9c25762e6cb948b24e2d9e6d8b0f65db
 
 pkgname = nats-surveyor-bin
