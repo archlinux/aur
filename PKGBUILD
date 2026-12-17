@@ -1,8 +1,8 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=requestly-git
 _pkgname=Requestly
-pkgver=2025.04.13.r132.g64de559
-_electronversion=42
+pkgver=26.12.16.r0.g64de559
+_electronversion=43
 _nodeversion=24
 pkgrel=1
 pkgdesc="Debug your network request across all platforms and browsers using a single app.(Use syetem-wide electron)"
@@ -15,7 +15,6 @@ provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
 depends=(
 	"electron${_electronversion}"
-	'nodejs'
 	'java-runtime'
 	'python'
 )
@@ -34,15 +33,15 @@ source=(
 	"${pkgname%-git}.sh"
 )
 sha256sums=('SKIP'
-            'SKIP'
-            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+			'SKIP'
+			'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
 	printf '%s\n' "${srcdir}/${pkgname%-git}.git"
 }
 pkgver() {
 	cd "$(_get_project_dir)" || return 1
-	_pkver_tag=$(while IFS= read -r _tag; do printf '%s\t%s\n' "${_tag#[vV]}" "${_tag}"; done < <(git tag --list | grep -E '^[vV]?[0-9]+(\.[0-9]+)+(-[0-9A-Za-z][0-9A-Za-z.-]*)?$' || :) | sort -t$'\t' -k1,1Vr | head -n1 | cut -f2)
+	_pkver_tag=$(git describe --tags --abbrev=0 2>/dev/null || :)
 	_pkver_count=$(git rev-list --count "${_pkver_tag:+${_pkver_tag}..}HEAD");_pkver_short=$(git rev-parse --short=7 HEAD)
 	_pkver_version=${_pkver_tag#[vV]}; _pkver_version=${_pkver_version//-/_}
 	[[ -n ${_pkver_tag} ]] && printf '%s.r%s.g%s\n' "${_pkver_version}" "${_pkver_count}" "${_pkver_short}" || printf 'r%s.%s\n' "${_pkver_count}" "${_pkver_short}"
@@ -152,5 +151,5 @@ package() {
 	cp -a "${_app_dir}/resources/." "${pkgdir}/usr/lib/${pkgname%-git}/"
 	install -Dm644 "$(_get_project_dir)/${pkgname%-git}.desktop" -t "${pkgdir}/usr/share/applications"
 	_generate_icons
-	install -Dm644 "$(_get_project_dir)/LICENSE" -t "${srcdir}/usr/share/licenses/${pkgname}"
+	install -Dm644 "$(_get_project_dir)/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }

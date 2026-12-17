@@ -1,6 +1,6 @@
 pkgbase = requestly-git
 	pkgdesc = Debug your network request across all platforms and browsers using a single app.(Use syetem-wide electron)
-	pkgver = 2025.04.13.r132.g64de559
+	pkgver = 26.12.16.r0.g64de559
 	pkgrel = 1
 	url = https://requestly.com/
 	arch = x86_64
@@ -12,8 +12,7 @@ pkgbase = requestly-git
 	makedepends = python-setuptools
 	makedepends = jq
 	makedepends = imagemagick
-	depends = electron42
-	depends = nodejs
+	depends = electron43
 	depends = java-runtime
 	depends = python
 	provides = requestly
