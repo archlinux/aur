@@ -1,15 +1,18 @@
 pkgbase = dash-git
 	pkgdesc = A POSIX compliant shell that aims to be as small as possible
-	pkgver = 0.5.12.r24.gb00288f
+	pkgver = 0.5.13.6.r0.g0a896bf
 	pkgrel = 1
 	url = http://gondor.apana.org.au/~herbert/dash/
 	install = dash.install
 	arch = i686
 	arch = x86_64
-	license = BSD
+	license = BSD-3-Clause
 	makedepends = git
+	makedepends = libedit
 	depends = glibc
-	provides = dash=0.5.12.r24.gb00288f
+	depends = libedit.so
+	provides = dash=0.5.13.6.r0.g0a896bf
+	provides = sh
 	conflicts = dash
 	source = git+https://git.kernel.org/pub/scm/utils/dash/dash.git
 	sha256sums = SKIP
