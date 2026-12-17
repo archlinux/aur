@@ -1,6 +1,6 @@
 pkgbase = artcraft-cadcraft-bin
 	pkgdesc = Open-source native CAD and drafting app, AutoCAD alternative (prebuilt binary)
-	pkgver = 0.21.0
+	pkgver = 0.22.1
 	pkgrel = 1
 	url = https://github.com/storytold/cadcraft
 	arch = x86_64
@@ -12,15 +12,15 @@ pkgbase = artcraft-cadcraft-bin
 	depends = hicolor-icon-theme
 	depends = libxkbcommon
 	optdepends = vulkan-icd-loader: GPU-accelerated rendering
-	provides = cadcraft=0.21.0
+	provides = cadcraft=0.22.1
 	conflicts = cadcraft
 	conflicts = cadcraft-bin
 	conflicts = cadcraft-git
 	conflicts = ai.storyteller.cadcraft
 	options = !strip
-	source_x86_64 = cadcraft-0.21.0-linux-x86_64.tar.gz::https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-0.21.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = b636a7e7e5a417f3f3425167013b848a9829b961f21372603654a5523524dff4
-	source_aarch64 = cadcraft-0.21.0-linux-aarch64.tar.gz::https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-0.21.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 30bef41575004048383aaa0c41009aadc2413dc34ae816d288262d5fb3a515f7
+	source_x86_64 = cadcraft-0.22.1-linux-x86_64.tar.gz::https://github.com/storytold/cadcraft/releases/download/v0.22.1/cadcraft-0.22.1-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 591a1f8041c3142cabd25849e2771823ba9490b6f6a485b18eb8595e5c36cd2b
+	source_aarch64 = cadcraft-0.22.1-linux-aarch64.tar.gz::https://github.com/storytold/cadcraft/releases/download/v0.22.1/cadcraft-0.22.1-linux-aarch64.tar.gz
+	sha256sums_aarch64 = c76d5a5e0151a4beda1fc8464d54de926928a5241eb824a2f3d061ce1140baf9
 
 pkgname = artcraft-cadcraft-bin
