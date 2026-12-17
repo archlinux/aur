@@ -1,6 +1,6 @@
 pkgbase = orchestra-bin
 	pkgdesc = Run parallel Claude Code and Codex agents in isolated git worktrees.
-	pkgver = 0.5.434
+	pkgver = 0.5.441
 	pkgrel = 1
 	url = https://github.com/lcsmas/orchestra
 	arch = aarch64
@@ -9,16 +9,16 @@ pkgbase = orchestra-bin
 	makedepends = imagemagick
 	depends = python
 	depends = electron33
-	provides = orchestra=0.5.434
+	provides = orchestra=0.5.441
 	conflicts = orchestra
 	options = !emptydirs
 	source = orchestra.js
 	source = orchestra.sh
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = orchestra-0.5.434-aarch64.AppImage::https://github.com/lcsmas/orchestra/releases/download/v0.5.434/Orchestra-arm64.AppImage
-	sha256sums_aarch64 = 586075e48bcb07fc3f724db26fa56ff49b94d4c10c4e5ccf45a1cffc4b55f455
-	source_x86_64 = orchestra-0.5.434-x86_64.AppImage::https://github.com/lcsmas/orchestra/releases/download/v0.5.434/Orchestra-x64.AppImage
-	sha256sums_x86_64 = efadca823dcf9d41658c4fca3fd99ecb707a13928ed946a8f2d3134da67b64c9
+	source_aarch64 = orchestra-0.5.441-aarch64.AppImage::https://github.com/lcsmas/orchestra/releases/download/v0.5.441/Orchestra-arm64.AppImage
+	sha256sums_aarch64 = 214ba7bbdc49dd0585ca49e921063b356ae962f54266f1e671ac728975991429
+	source_x86_64 = orchestra-0.5.441-x86_64.AppImage::https://github.com/lcsmas/orchestra/releases/download/v0.5.441/Orchestra-x64.AppImage
+	sha256sums_x86_64 = 591aea6bd521692bb0b4d13a2caa7aff9b33371782716b5cbfa064449dcc2a8c
 
 pkgname = orchestra-bin
