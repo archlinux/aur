@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-xh
 	pkgdesc = Xhosa language pack for Firefox Nightly
-	pkgver = 164.0a1.20261216.214702
+	pkgver = 164.0a1.20261217.094530
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-xh
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-xh-164.0a1.20261216.214702.xpi
-	source = firefox-nightly-i18n-xh-164.0a1.20261216.214702.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.xh.langpack.xpi
-	sha256sums = bd7f75b249a23c6188ee1e1e40bbc677e098c0b0a4356b83d28459f2feb9c35e
+	noextract = firefox-nightly-i18n-xh-164.0a1.20261217.094530.xpi
+	source = firefox-nightly-i18n-xh-164.0a1.20261217.094530.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.xh.langpack.xpi
+	sha256sums = 09a3c0dd0cb468f2e42f5b420189b41d8546df01101cd9d20e14510582d7ec8e
 
 pkgname = firefox-nightly-i18n-xh
