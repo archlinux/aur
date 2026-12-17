@@ -1,7 +1,7 @@
 pkgbase = telegram-desktop-export-bin
 	pkgdesc = Telegram Desktop with export patches: media reused between exports, size limits per media type, no hangs on lost media
-	pkgver = 7.5.2
-	pkgrel = 2
+	pkgver = 7.5.3
+	pkgrel = 1
 	url = https://github.com/Remenod/telegram-desktop-export
 	arch = x86_64
 	license = GPL-3.0-or-later WITH OpenSSL-exception
@@ -63,10 +63,10 @@ pkgbase = telegram-desktop-export-bin
 	provides = telegram-desktop-export
 	conflicts = telegram-desktop
 	conflicts = telegram-desktop-export
-	noextract = telegram-desktop-export-7.5.2-2-x86_64.pkg.tar.zst
+	noextract = telegram-desktop-export-7.5.3-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/Remenod/telegram-desktop-export/releases/download/pkg-7.5.2-2/telegram-desktop-export-7.5.2-2-x86_64.pkg.tar.zst
-	sha512sums_x86_64 = 87252de305459aadc3e20ea4565c9a9f0b9b38f42b8c528aac566d186d9ce53e044d430a462f070b338382733c507e21165039c472fe4a7efd9951217158ec79
+	source_x86_64 = https://github.com/Remenod/telegram-desktop-export/releases/download/pkg-7.5.3-1/telegram-desktop-export-7.5.3-1-x86_64.pkg.tar.zst
+	sha512sums_x86_64 = 808cf1d5ebb89c28c204a6e43e09c1429b248096d1c7fa18ffe461a62d3b8a682a5a81a9390d03c52f4f628de1e6cf3d4fd73eea0679dcab480fc8def4b9ea5f
 
 pkgname = telegram-desktop-export-bin
