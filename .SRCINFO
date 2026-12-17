@@ -1,6 +1,6 @@
 pkgbase = auggie
 	pkgdesc = Augment Code's agentic AI CLI for context-aware code analysis and automation
-	pkgver = 1.2.3
+	pkgver = 1.3.0
 	pkgrel = 1
 	url = https://www.augmentcode.com
 	arch = any
@@ -10,10 +10,10 @@ pkgbase = auggie
 	provides = auggie-bin
 	conflicts = auggie-bin
 	replaces = auggie-bin
-	noextract = auggie-1.2.3.tgz
-	source = https://registry.npmjs.org/@augmentcode/auggie/-/auggie-1.2.3.tgz
+	noextract = auggie-1.3.0.tgz
+	source = https://registry.npmjs.org/@augmentcode/auggie/-/auggie-1.3.0.tgz
 	source = auggie.js
-	b2sums = 92ef1775eb94d03d5cd5017a5eef2d746ff0a76edc76b4ad88c52ee9eef568c4f60c944db9e898c2aa11d4c1aa66d93157dc8c096b42aa2bd0fb0491319c4c8c
+	b2sums = a73b02ae187fc92b3b23340308d1ee935954a498a02d038817170fbf4af96b596a8e67119047817c6aa1e77d8b7279330f28b50a3c2b9bb44904588459c1d4a3
 	b2sums = 2c8f1a5c09118a74bac9f426dd5602652c71325e61a001198753b64337567e5696a44ba29d6cea3ee344842d71ad89b5f71137f017166f3a2bd140d2295a7308
 
 pkgname = auggie
