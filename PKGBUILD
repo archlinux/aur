@@ -4,14 +4,14 @@ pkgname=luch-git
 _projname=luch
 _release_ver=0.1.0.r0
 pkgver=0.1.0.r0.g54e4257
-pkgrel=2
-pkgdesc="Link router for Linux/Wayland — pick which browser opens a URL — git master"
+pkgrel=3
+pkgdesc="Link router for Linux/Wayland - pick which browser opens a URL - git master"
 arch=('x86_64' 'aarch64')
-url="https://github.com/alexindigo/luch"
+url="https://github.com/atmosphera-dev/luch"
 license=('GPL-3.0-or-later')
 depends=('qt6-base' 'qt6-declarative' 'layer-shell-qt' 'qt6-xdgiconqml'
-         'qt6-wayland' 'hicolor-icon-theme')
-makedepends=('cmake' 'git' 'wayland-protocols')
+         'qt6-wayland' 'libseccomp' 'hicolor-icon-theme')
+makedepends=('cmake' 'extra-cmake-modules' 'git' 'wayland-protocols')
 optdepends=('wl-clipboard: Ctrl+C copy survives the popup exiting')
 provides=('luch')
 conflicts=('luch')
