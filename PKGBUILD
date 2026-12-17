@@ -2,7 +2,7 @@
 # Contributor: Kimiblock Moe
 
 pkgname=clash-rs-git
-pkgver=latest.r10.g99828f03
+pkgver=0.12.2.r28.g99828f03
 pkgrel=1
 pkgdesc="custom protocol network proxy"
 arch=(x86_64 armv7h aarch64 i686)
@@ -22,7 +22,7 @@ sha256sums=('SKIP'
             'd6f1782c0a57591ef6b8c4c898fc7a883363ec45742ae41eee8b91eb68d90f05')
 
 pkgver() {
-    git -C "$pkgname" describe --long --tags | sed 's/^v//;s/-/.r/;s/-/./'
+    git -C "$pkgname" describe --long --tags --exclude latest | sed 's/v//;s/-/.r/;s/-/./'
 }
 
 prepare() {

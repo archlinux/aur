@@ -1,6 +1,6 @@
 pkgbase = clash-rs-git
 	pkgdesc = custom protocol network proxy
-	pkgver = latest.r10.g99828f03
+	pkgver = 0.12.2.r28.g99828f03
 	pkgrel = 1
 	url = https://github.com/oxi-proxy/clash-rs
 	arch = x86_64
