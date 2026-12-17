@@ -1,6 +1,6 @@
 pkgbase = crazy-diamond-bin
 	pkgdesc = Native download manager with segmented downloads, video, torrents and queues (a Slint/Qt fork of Prism, no web view)
-	pkgver = 1.3.3
+	pkgver = 1.3.4
 	pkgrel = 1
 	url = https://github.com/sxdot/crazy-diamond
 	arch = x86_64
@@ -20,11 +20,11 @@ pkgbase = crazy-diamond-bin
 	optdepends = xdg-desktop-portal: file and folder pickers
 	optdepends = xdg-utils: open download folders
 	optdepends = clamav: scan finished downloads
-	provides = crazy-diamond=1.3.3
+	provides = crazy-diamond=1.3.4
 	conflicts = crazy-diamond
 	options = !strip
 	options = !debug
-	source = https://github.com/sxdot/crazy-diamond/releases/download/v1.3.3/crazy-diamond-1.3.3-linux-x86_64.tar.gz
-	sha256sums = b2cd9af5c90a97c3a276538cb5f5c7d3985a3b652789ac579f0d0269949246e1
+	source = https://github.com/sxdot/crazy-diamond/releases/download/v1.3.4/crazy-diamond-1.3.4-linux-x86_64.tar.gz
+	sha256sums = 72c7523415da37d6853ec0fb8deb77a633bbdaa1937d50c17e3c41021cfde9f3
 
 pkgname = crazy-diamond-bin
