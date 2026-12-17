@@ -1,5 +1,5 @@
 pkgbase = linux-mnt-reform-bin
-	pkgver = 7.3.9.reform1
+	pkgver = 7.3.9.reform2
 	pkgrel = 1
 	url = https://github.com/cetola/mnt-build
 	arch = aarch64
@@ -14,19 +14,19 @@ pkgbase = linux-mnt-reform-bin
 	source = mnt-reform-initramfs.hook
 	source = mnt-reform-initramfs.sh
 	sha256sums = 19f4c4f1606daa548e5b8b9f007f76f11b57a205f6fb8217540858eafe132ee7
-	sha256sums = fe290f3290978607302a09745204815013f5c1dfa3e50abc6ed4e9c7b7208853
+	sha256sums = e67292e80ff9e96de895d59470394956ae7d438ec1f9cb5520c99b083906dba7
 	sha256sums = 24e36fc74f7aa27fe699e5eac923c14ae80c7bc85038cfab3d8cd93148d7cb3e
-	sha256sums = bc91eb3c693eeba65b434f258c373a2f5deca088d047fe9ef9c1adb0c05aa59c
-	source_aarch64 = https://github.com/cetola/mnt-build/releases/download/7.3.9.reform1-aarch64/kernel-7.3.9.reform1-aarch64.tar.gz
-	source_aarch64 = https://github.com/cetola/mnt-build/releases/download/7.3.9.reform1-aarch64/headers-7.3.9.reform1-aarch64.tar.gz
-	sha256sums_aarch64 = 0fffac9ecd1cc369759cdbb9f51e85e2d0575bf15fae1ba8caf3257b5f180cce
-	sha256sums_aarch64 = fd279acddb69c6b3284156c1fe7212ade2fac9c545c0f952794de8c0528acd45
-	source_x86_64 = https://github.com/cetola/mnt-build/releases/download/7.3.9.reform1-x86_64/kernel-7.3.9.reform1-x86_64.tar.gz
-	source_x86_64 = https://github.com/cetola/mnt-build/releases/download/7.3.9.reform1-x86_64/headers-7.3.9.reform1-x86_64.tar.gz
-	sha256sums_x86_64 = 02c6eff23e008dd900bed8445155c708ede72491942f0cbb7e7f9d281eefd4ac
-	sha256sums_x86_64 = 8336e78d91fb634294a2913b325ac4545e7816ff8cc5e39f3ae72830fb1bca6b
-	source_riscv64 = https://github.com/cetola/mnt-build/releases/download/7.3.9.reform1-riscv64/kernel-7.3.9.reform1-riscv64.tar.gz
-	source_riscv64 = https://github.com/cetola/mnt-build/releases/download/7.3.9.reform1-riscv64/headers-7.3.9.reform1-riscv64.tar.gz
+	sha256sums = b0e161c6a6194d6b7764785c643ec6d0d5c220a01ab5d469727b47fe36dd564d
+	source_aarch64 = https://github.com/cetola/mnt-build/releases/download/7.3.9.reform2-aarch64/kernel-7.3.9.reform2-aarch64.tar.gz
+	source_aarch64 = https://github.com/cetola/mnt-build/releases/download/7.3.9.reform2-aarch64/headers-7.3.9.reform2-aarch64.tar.gz
+	sha256sums_aarch64 = c915b85beacd6047da5d2505790512d24146130d89ee2c569118dd1e73cb7dfa
+	sha256sums_aarch64 = a135dd254d8847a8445764eb42469f56113663e1f80c0c7c824b11433f17deaf
+	source_x86_64 = https://github.com/cetola/mnt-build/releases/download/7.3.9.reform2-x86_64/kernel-7.3.9.reform2-x86_64.tar.gz
+	source_x86_64 = https://github.com/cetola/mnt-build/releases/download/7.3.9.reform2-x86_64/headers-7.3.9.reform2-x86_64.tar.gz
+	sha256sums_x86_64 = 2b0520f345e06946bc90d3effb431c6eed344d3235af46e2d7e83879eb763c50
+	sha256sums_x86_64 = ed909d1e3fe932861f40683282bfcdb5bdece6313cc9bfbeac4b968706a29ec1
+	source_riscv64 = https://github.com/cetola/mnt-build/releases/download/7.3.9.reform2-riscv64/kernel-7.3.9.reform2-riscv64.tar.gz
+	source_riscv64 = https://github.com/cetola/mnt-build/releases/download/7.3.9.reform2-riscv64/headers-7.3.9.reform2-riscv64.tar.gz
 	sha256sums_riscv64 = 0000000000000000000000000000000000000000000000000000000000000000
 	sha256sums_riscv64 = 0000000000000000000000000000000000000000000000000000000000000000
 
@@ -44,6 +44,6 @@ pkgname = linux-mnt-reform-bin
 pkgname = linux-mnt-reform-bin-headers
 	pkgdesc = Header files and scripts for building modules for linux-mnt-reform-bin kernel
 	depends = perl
-	depends = linux-mnt-reform-bin=7.3.9.reform1-1
+	depends = linux-mnt-reform-bin=7.3.9.reform2-1
 	provides = linux-headers=7.3.9
 	conflicts = linux-mnt-reform-headers
