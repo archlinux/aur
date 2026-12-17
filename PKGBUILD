@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=cromma-code-bin
-pkgver=1.0.53
+pkgver=1.0.54
 pkgrel=1
 pkgdesc="The playful desktop terminal for Claude Code and Codex: watch agents work as a game and dispatch worker bees"
 arch=('x86_64')
@@ -18,7 +18,7 @@ options=('!strip' '!debug')
 # so the deb URL has no version and makepkg must not reuse cached downloads.
 source=("crommacode-${pkgver}.deb::https://dl.cromma.ai/code/artifacts/${pkgver}/CrommaCode-${pkgver}-linux-amd64.deb")
 noextract=("crommacode-${pkgver}.deb")
-sha256sums=('a3ff8739aa4b79af4c85f0c925897859442f431701abdfc6cd68bd48d0460a6f')
+sha256sums=('bbe75d5ad16577b3c49c426bbc3fab9b04911b35242e2d4b04c1edd0a62e2f4a')
 
 package() {
     # Keep the upstream layout: binaries live in /opt/crommacode and
