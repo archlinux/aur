@@ -1,7 +1,7 @@
 # Maintainer: nahdd123 <nahdd123@gmail.com>
 pkgname=wps-office-kr-bin
 pkgver=12.1.2.30327
-pkgrel=1
+pkgrel=2
 pkgdesc='WPS Office Korean-patched build (prebuilt binary from GitHub Releases)'
 arch=('x86_64')
 url='https://github.com/nahdd123uosackr/wps-office-kr'
@@ -21,9 +21,9 @@ install=wps-office-kr-bin.install
 
 _gh="https://github.com/nahdd123uosackr/wps-office-kr/releases/download/v${pkgver}"
 _pkgs=(
-  "wps-office-kr-${pkgver}-1-x86_64.pkg.tar.zst"
-  "wps-office-kr-mime-${pkgver}-1-any.pkg.tar.zst"
-  "wps-office-kr-fonts-${pkgver}-1-any.pkg.tar.zst"
+  "wps-office-kr-${pkgver}-${pkgrel}-x86_64.pkg.tar.zst"
+  "wps-office-kr-mime-${pkgver}-${pkgrel}-any.pkg.tar.zst"
+  "wps-office-kr-fonts-${pkgver}-${pkgrel}-any.pkg.tar.zst"
 )
 
 source=("${_pkgs[0]}::${_gh}/${_pkgs[0]}"
