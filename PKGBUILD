@@ -2,7 +2,7 @@
 
 pkgname=bicraft-bin
 _pkgname=bicraft
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='Open-source native business intelligence app, Power BI alternative (binary release)'
 arch=('x86_64')
@@ -96,7 +96,7 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 # The sums match upstream's SHA256SUMS, which is not signed
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x64.tar.gz")
-sha256sums_x86_64=('0c53ed9271648b7ec824e68f3bd4f6a674c375c19722f67ff72def479998a677')
+sha256sums_x86_64=('483c555091f68b5e000a0db67b626778f300d2f5876b030c63d3bdd9b050a262')
 
 package() {
   cd "$_pkgname-$pkgver-linux-x64"
