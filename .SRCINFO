@@ -1,15 +1,15 @@
 pkgbase = thorn-bin
 	pkgdesc = Package manager and build system with JavaScript recipes
-	pkgver = 0.3.4
+	pkgver = 0.3.6
 	pkgrel = 1
 	url = https://github.com/anomalyco/thorn
 	arch = x86_64
 	license = LicenseRef-proprietary
-	provides = thorn=0.3.4
+	provides = thorn=0.3.6
 	conflicts = thorn
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/anomalyco/thorn/releases/download/v0.3.4/thorn-0.3.4-linux-x64.tar.gz
-	sha256sums_x86_64 = f748582bb7e2a31cb34e220b4787a4d815c0110d46aabef49129cd32cf7e9148
+	source_x86_64 = https://github.com/anomalyco/thorn/releases/download/v0.3.6/thorn-0.3.6-linux-x64.tar.gz
+	sha256sums_x86_64 = 24dabf4925c554151ef566b433a662e48e1b840de927bee7ed2a0d40d0632716
 
 pkgname = thorn-bin
