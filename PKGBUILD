@@ -1,6 +1,5 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
-
 _gitauthor=GermanEmpire
 _gitname=termos
 _appname=${_gitname}
