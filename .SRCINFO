@@ -1,6 +1,6 @@
 pkgbase = webclaw-bin
 	pkgdesc = Fast, local-first web content extraction for LLMs
-	pkgver = 0.7.10
+	pkgver = 0.7.11
 	pkgrel = 1
 	url = https://github.com/0xMassi/webclaw
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = webclaw-bin
 	provides = webclaw-mcp
 	conflicts = webclaw
 	options = !strip
-	source_x86_64 = webclaw-x86_64-0.7.10.tgz::https://github.com/0xMassi/webclaw/releases/download/v0.7.10/webclaw-v0.7.10-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 6223829e0f02b5a7fcb8c0c07aaf994d59660dca1a5c99ee9dce24e903ed58fa
-	source_aarch64 = webclaw-aarch64-0.7.10.tgz::https://github.com/0xMassi/webclaw/releases/download/v0.7.10/webclaw-v0.7.10-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 74ed2d218e4179b8b9ae38992e312208c7533b3b5bcc17d183c236ec91fe9b61
+	source_x86_64 = webclaw-x86_64-0.7.11.tgz::https://github.com/0xMassi/webclaw/releases/download/v0.7.11/webclaw-v0.7.11-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 12a1ab424baa1255f9692bd7610f4615e7d671143191402d6d9f06c21a0a52be
+	source_aarch64 = webclaw-aarch64-0.7.11.tgz::https://github.com/0xMassi/webclaw/releases/download/v0.7.11/webclaw-v0.7.11-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 74794077a30358731008ed23171218d8d9322f51c76c0a43d38da4d488baabbd
 
 pkgname = webclaw-bin
