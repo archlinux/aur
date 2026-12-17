@@ -1,6 +1,6 @@
 pkgbase = litellm
 	pkgdesc = Library to easily interface with LLM API providers.
-	pkgver = 1.113.5
+	pkgver = 1.114.0
 	pkgrel = 1
 	url = https://github.com/BerriAI/litellm
 	arch = x86_64
@@ -140,7 +140,7 @@ pkgbase = litellm
 	provides = python-litellm
 	options = !lto
 	options = !strip
-	source = litellm-1.113.5.tar.gz::https://github.com/BerriAI/litellm/archive/refs/tags/v1.113.5.tar.gz
-	sha256sums = 02eccb99ea7d4d40427f2dd6fdee8b89556dc5736bd3b2ca3b6f72a649c947eb
+	source = litellm-1.114.0.tar.gz::https://github.com/BerriAI/litellm/archive/refs/tags/v1.114.0.tar.gz
+	sha256sums = 03d40daaf54e8d3c9f1e38c758a76fe1059ced46f3b973cc33616692266966ca
 
 pkgname = litellm
