@@ -246,6 +246,7 @@ prepare() {
         gstreamer
         libsoup
         meson
+        nvidia-libs/dxvk-nvapi
         nvidia-libs/nvcuda
         nvidia-libs/nvcuda32
         nvidia-libs/nvenc
