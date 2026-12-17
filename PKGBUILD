@@ -20,31 +20,34 @@ url=${_ghurl}
 license=('Apache-2.0')
 
 provides=("${_appname}")
-conflicts=("${_appname}")
-depends=('glibc' 'libgcc')
+conflicts=("${pkgname%-bin}")
 
-options=(!strip)
+options=('!strip')
 
-source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
-sha256sums_x86_64=('f2860cb8f2bfdd81c50f55926656c164ccd0886b1463b142bb57a769ad7e1025')
+source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz"
+			   "${_appname}-language-pack-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-language-pack-${pkgver}-${_barch[0]}.tar.gz")
+sha256sums_x86_64=('f2860cb8f2bfdd81c50f55926656c164ccd0886b1463b142bb57a769ad7e1025'
+                   '8f8d39cc3a2c39a13d89a0f4ce005b7301ccc2a8b984592ae9dd060986321709')
 
 
 case ${CARCH} in
-  ${arch[0]})
-    _CARCH=${_barch[0]}
-    ;;
-
-  ${arch[1]})
-    _CARCH=${_barch[1]}
-    ;;
+	${arch[0]})
+		_CARCH=${_barch[0]}
+	;;
 esac
+
+prepare() {
+	cd "${srcdir}/" || exit
+
+	rsync -a --remove-source-files grammars ${_appname}-${pkgver}-${_CARCH}/share/${_appname}/ && rmdir grammars
+}
 
 build() {
 	cd "${srcdir}/${_appname}-${pkgver}-${_CARCH}/" || exit
 
-	./${_appname} do completions bash > ${_appname}.bash
-	./${_appname} do completions zsh > ${_appname}.zsh
-	./${_appname} do completions fish > ${_appname}.fish
+	./${_appname} completions bash > ${_appname}.bash
+	./${_appname} completions zsh > ${_appname}.zsh
+	./${_appname} completions fish > ${_appname}.fish
 }
 
 package() {
