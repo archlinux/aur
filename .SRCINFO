@@ -1,6 +1,6 @@
 pkgbase = cloudquery-cli
 	pkgdesc = The open source high performance ELT framework powered by Apache Arrow
-	pkgver = 6.51.1
+	pkgver = 6.52.0
 	pkgrel = 1
 	url = https://github.com/cloudquery/cloudquery
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = cloudquery-cli
 	license = MPL-2.0
 	makedepends = go>=1.21
 	options = !lto
-	source = cloudquery-cli-6.51.1.tar.gz::https://github.com/cloudquery/cloudquery/archive/refs/tags/cli-v6.51.1.zip
-	sha256sums = 58b38e4e85e69b3ef0fef5bd42a603bdcbd6ed791b1b6ce2b9a1da80614d31b3
+	source = cloudquery-cli-6.52.0.tar.gz::https://github.com/cloudquery/cloudquery/archive/refs/tags/cli-v6.52.0.zip
+	sha256sums = de6aec954a464bcee2ffb18aa969760afc46a941a78e57c66408a5c2ce54bd5b
 
 pkgname = cloudquery-cli
