@@ -1,0 +1,24 @@
+pkgbase = source-highlight-git
+	pkgdesc = Convert source code to syntax highlighted document
+	pkgver = 3.1.9.r20.g894cacd
+	pkgrel = 1
+	url = https://www.gnu.org/software/src-highlite/
+	arch = i686
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = boost
+	makedepends = ctags
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	optdepends = lesspipe: src-hilite-lesspipe.sh
+	optdepends = sh
+	provides = source-highlight=3.1.9.r20.g894cacd
+	provides = libsource-highlight.so
+	conflicts = source-highlight
+	options = staticlibs
+	source = git+https://git.savannah.gnu.org/git/src-highlite.git
+	sha256sums = SKIP
+
+pkgname = source-highlight-git
