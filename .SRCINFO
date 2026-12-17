@@ -1,6 +1,6 @@
 pkgbase = open-code-review
 	pkgdesc = AI-powered code review CLI (Alibaba)
-	pkgver = 1.14.14
+	pkgver = 1.14.15
 	pkgrel = 1
 	url = https://github.com/alibaba/open-code-review
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = open-code-review
 	makedepends = go>=1.25
 	makedepends = git
 	depends = glibc
-	source = open-code-review-1.14.14.tar.gz::https://github.com/alibaba/open-code-review/archive/refs/tags/v1.14.14.tar.gz
-	sha256sums = a5f79e6be2ab358fa2b5412d3c41f4afcfaa713b990b4ed33ef23d7e0f9d684a
+	source = open-code-review-1.14.15.tar.gz::https://github.com/alibaba/open-code-review/archive/refs/tags/v1.14.15.tar.gz
+	sha256sums = 03341621dece97708d44583e141f22399197eb38f7020cf35597864a02ad01d8
 
 pkgname = open-code-review
