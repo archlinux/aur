@@ -1,0 +1,24 @@
+post_install() {
+	cat <<'MSG'
+==> Hyprseat: to finish
+    sudo systemctl enable --now hyprseatd
+    sudo hyprseat policy add admin <you>      # you manage the seats
+    sudo systemctl --global enable hyprseat-provide hyprseat-panel
+    Then sign out and pick "Hyprland (Hyprseat)" in SDDM; `hyprseat doctor` says what is missing.
+    Seat users: sudo hyprseat policy add user <name>.  Guide: https://hyprseat.github.io/hyprseat/
+MSG
+}
+
+post_upgrade() {
+	echo '==> Hyprseat: restart the service when no seat runs: sudo systemctl restart hyprseatd'
+}
+
+pre_remove() {
+	# SDDM must not be left pointing at a compositor that is going away
+	/opt/hyprseat/bin/hyprseat login-screen off >/dev/null 2>&1 || true
+	if grep -qx 'CompositorCommand=/opt/hyprseat/bin/hyprseat-login-compositor' /etc/sddm.conf.d/hyprseat.conf 2>/dev/null; then
+		rm -f /etc/sddm.conf.d/hyprseat.conf
+	fi
+	systemctl disable --now hyprseatd.service >/dev/null 2>&1 || true
+	systemctl --global disable hyprseat-provide.service hyprseat-panel.service >/dev/null 2>&1 || true
+}
