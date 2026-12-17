@@ -177,7 +177,7 @@ check() {
   # it, whose paths can't be longer than 108 bytes.
   local _test_tmp
   _test_tmp=$(mktemp -d)
-  export TMPDIR="$_test_tmp"
+  local -x TMPDIR="$_test_tmp"
   # The tests need packages from the feeds upstream uses
   local _feeds=()
   mapfile -t _feeds < <(sed -n -E 's|.*<add key="([^"]+)" value="(https[^"]+)".*|\1=\2|p' NuGet.config.upstream)
