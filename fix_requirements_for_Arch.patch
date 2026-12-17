@@ -1,15 +1,14 @@
---- a/gns3-gui-2.2.61/requirements.txt	2026-07-30 12:52:29.000000000 +0200
-+++ b/gns3-gui-2.2.61/requirements.txt	2026-07-31 21:11:46.933986921 +0200
+--- a/gns3-gui-2.2.63/requirements.txt	2026-12-06 04:39:32.000000000 +0100
++++ b/gns3-gui-2.2.63/requirements.txt	2026-12-17 10:38:30.350938816 +0100
 @@ -1,7 +1,6 @@
 -jsonschema==4.25.1; python_version == '3.9'  # version 4.25.1 is the last to support Python 3.9
 -jsonschema>=4.26.0,<4.27; python_version >= '3.10'
--sentry-sdk>=2.59.0,<3  # optional dependency
+-sentry-sdk>=2.76.0,<3  # optional dependency
 +jsonschema>=4.26.0
-+sentry-sdk>=2.59.0
++sentry-sdk>=2.76.0
  psutil>=7.2.2
  distro>=1.9.0
--truststore>=0.10.4; python_version >= '3.10'
+ truststore>=0.10.5
 -QDarkStyle==3.2.3
 \ No newline at end of file
-+truststore>=0.10.4
 +QDarkStyle>=3.2.3
