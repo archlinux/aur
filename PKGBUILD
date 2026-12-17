@@ -1,18 +1,18 @@
 # Maintainer: Petrov Vlad <petrov.vlad@ya.ru>
 
 pkgname=freelib-dev-git
-pkgver=6.2.48
+pkgver=6.2.57
 pkgrel=1
 pkgdesc="Book library manager"
 arch=(x86_64)
 url="https://github.com/petrovvlad/freeLib"
 license=(GPL3)
-depends=(qt6-base qt6-svg qt6-httpserver 7zip onetbb qtkeychain-qt6)
+depends=(qt6-base qt6-svg qt6-httpserver 7zip onetbb qtkeychain-qt6  yaml-cpp)
 optdepends=('kindlegen: convert to MOBI, AZW3'
   'djvulibre: djvu covers'
   'poppler-qt6: pdf covers'
   'kio: KDE integration')
-makedepends=(git cmake)
+makedepends=(git cmake qt6-tools)
 provides=(freelib)
 conflicts=(freelib freelib-git)
 source=("git+https://github.com/petrovvlad/freeLib.git#branch=develop"
