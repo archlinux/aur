@@ -11,7 +11,7 @@ pkgbase = twad-bin
 	source = twad-0.41.0-LICENSE::https://github.com/zmnpl/twad/raw/refs/tags/v0.41.0/LICENSE
 	sha256sums = 941186484102f9f2fc280b652e83e39af6ada376e7b2e95591be4eec3373971a
 	sha256sums = 9894c7a8db2482af976d25348ef173529a16ae8cf210bd7689601fc578657f33
-	source_x86_64 = twad-0.41.0-linux_v0.41.0.zip::https://github.com/zmnpl/twad/releases/download/v0.41.0/twad-linux_v0.41.0.zip
+	source_x86_64 = https://github.com/zmnpl/twad/releases/download/v0.41.0/twad-linux_v0.41.0.zip
 	sha256sums_x86_64 = d337af025efc8857eda26eff2311c65fea42848b1f986d67f0e7035a13a3fcae
 
 pkgname = twad-bin

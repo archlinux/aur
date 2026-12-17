@@ -24,7 +24,7 @@ source=(
   "${_pkgsrc}-LICENSE::${url}/raw/refs/tags/v${pkgver}/LICENSE"
 )
 source_x86_64=(
-  "${_pkgname}-${pkgver}-linux_v${pkgver}.zip::${url}/releases/download/v${pkgver}/${_pkgname}-linux_v${pkgver}.zip"
+  "${url}/releases/download/v${pkgver}/${_pkgname}-linux_v${pkgver}.zip"
 )
 sha256sums=('941186484102f9f2fc280b652e83e39af6ada376e7b2e95591be4eec3373971a'
             '9894c7a8db2482af976d25348ef173529a16ae8cf210bd7689601fc578657f33')
