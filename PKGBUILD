@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=perles-bin
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc="Terminal UI kanban and query tool for Beads issue tracking"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/perles_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/perles_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('b111a143cf79e6da307f5b254777cc5ed930ec50c380fd29127655849a8ef96d')
-sha256sums_aarch64=('52822a14cdbc63cfea62c6f12ebf688145b93763f0e25fd6822271f814b88b22')
+sha256sums_x86_64=('6abf0179882e07a8ebe4878b8319a6fcb8464aac827c0f3f2d14169c45b46c35')
+sha256sums_aarch64=('4258b16b8fd50a46c0a9a332ba8f96934d63c149c56e2611d67750ec015cabbd')
 
 package() {
   install -Dm755 "perles" "${pkgdir}/usr/bin/perles"
