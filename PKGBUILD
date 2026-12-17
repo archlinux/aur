@@ -45,8 +45,6 @@ check() {
     --test-dir ${_pkgname}/build
     # show the stdout and stderr when the test fails
     --output-on-failure
-    # execute tests in parallel
-    --parallel $(nproc)
   )
   ctest "${ctest_flags[@]}"
 }
