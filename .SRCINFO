@@ -1,0 +1,19 @@
+pkgbase = panache-app
+	pkgdesc = Panache — 把文字、公式、表格和电路图排成手写稿的离线工作台（官方预编译包）
+	pkgver = 1.26.0
+	pkgrel = 1
+	url = https://github.com/SXP-Simon/Panache
+	arch = x86_64
+	license = AGPL-3.0-only
+	depends = gtk3
+	depends = libgl
+	depends = hicolor-icon-theme
+	optdepends = xdg-utils
+	options = !strip
+	options = !debug
+	source = Flutter-Panache-1.26.0-linux-x64.tar.gz::https://github.com/SXP-Simon/Panache/releases/download/v1.26.0/Flutter-Panache-1.26.0-linux-x64.tar.gz
+	source = panache.desktop
+	sha256sums = 0aa78fc338cc5ff1402d8529d8e6b447f2430c58959ec9b10d1fba73b5819298
+	sha256sums = e8788bf1759929b54fb8847720ff323ab588351311b13a41167317e7b18b6815
+
+pkgname = panache-app
