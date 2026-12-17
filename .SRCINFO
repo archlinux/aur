@@ -1,5 +1,5 @@
 pkgbase = lui-file-manager-git
-	pkgdesc = a tui file-manager in ls style
+	pkgdesc = A lightweight TUI file manager with an ls-style interface
 	pkgver = r251.e12d292
 	pkgrel = 1
 	url = https://codeberg.org/lukeflo/lui
