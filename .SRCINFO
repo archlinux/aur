@@ -1,0 +1,27 @@
+pkgbase = vproxy-bin
+	pkgdesc = Cross-platform proxy workstation: subscription collection, node probing and multi-core driving (Mihomo/sing-box/VP-Core/Xray)
+	pkgver = 1.17.8
+	pkgrel = 1
+	url = https://github.com/mateo-ki/vproxy
+	arch = x86_64
+	license = MIT
+	depends = ca-certificates
+	depends = gcc-libs
+	depends = glibc
+	depends = libglvnd
+	depends = libxcb
+	depends = libxkbcommon
+	depends = wayland
+	depends = zlib
+	optdepends = noto-fonts-cjk: 中文界面字体
+	provides = vproxy
+	provides = vpn-parser
+	conflicts = vproxy
+	conflicts = vpn-parser
+	noextract = vproxy_1.17.8-1_amd64.deb
+	options = !strip
+	options = !debug
+	source = vproxy_1.17.8-1_amd64.deb::https://github.com/mateo-ki/vproxy/releases/download/v1.17.8/vproxy_1.17.8-1_amd64.deb
+	sha256sums = 78628f7c631afc739000eefb8200893e1853ea43f1d9ae22cee49eca185a6853
+
+pkgname = vproxy-bin
