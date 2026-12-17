@@ -1,19 +1,77 @@
-# Maintainer: Mahmoud Al Nagar <mnwhisperer@gmail.com>
+# Maintainer: nagar
+# Maintainer: crux <crrvx@outlook.com>
 
 pkgname=nectarlink-bin
-pkgver=0.1.6
+pkgver=0.1.7
 pkgrel=1
-pkgdesc="A cross-platform client for Nectar"
-arch=('x86_64')
-url="https://github.com/thtbee/nectarlink"
-license=('MIT')
-depends=('gtk3' 'nss' 'alsa-lib')
+pkgdesc="Your Android phone and your PC, working as one"
+url="https://nectarlink.org"
+arch=('x86_64' 'aarch64')
+# GPL-3.0-or-later with the upstream app-store exception; core libraries are MPL-2.0
+license=('GPL-3.0-or-later' 'MPL-2.0')
+depends=('gtk3' 'nss' 'alsa-lib' 'hicolor-icon-theme'
+         'libxcb' 'xcb-util' 'xcb-util-cursor' 'xcb-util-image'
+         'xcb-util-keysyms' 'xcb-util-renderutil' 'xcb-util-wm'
+         'libxkbcommon-x11')
 provides=('nectarlink')
-conflicts=('nectarlink')
+conflicts=('nectarlink' 'nectarlink-git')
 
-source=("nectarlink_${pkgver}_amd64.deb::https://github.com/thtbee/nectarlink/releases/download/v${pkgver}/nectarlink_${pkgver}_amd64.deb")
-sha256sums=('f734f3460d8fe70c494ea1e5095c148ca53e15b565bca0014b4a254c7a2fa760')
+source=('nectarlink-desktop.sh')
+source_x86_64=("nectarlink-v${pkgver}-x64.tar.gz::https://github.com/thtbee/nectarlink/releases/download/v${pkgver}/Nectarlink-${pkgver}-linux-x86_64.tar.gz")
+source_aarch64=("nectarlink-v${pkgver}-aarch64.tar.gz::https://github.com/thtbee/nectarlink/releases/download/v${pkgver}/Nectarlink-${pkgver}-linux-aarch64.tar.gz")
+sha256sums=('62a0b5b74267025f073d7895f8d208b6ac3bd6ca873fdb3118afd438fd5c93b9')
+sha256sums_x86_64=('1a965ced7421efe2783a6ee17b95fb293d8e375b558902b1f26fa9f3bf5f79fc')
+sha256sums_aarch64=('d4b0b087fbfaa1addb2f798a0172483c39009ce0715fa2388bf37db2564886ae')
 
 package() {
-    tar xf "${srcdir}"/data.tar.* -C "${pkgdir}"
+    local _srcdir="${srcdir}/Nectarlink-${pkgver}-linux-${CARCH}"
+    local _appdir="${pkgdir}/opt/nectarlink"
+
+    # 1. Main binaries and runtime resources (preserve upstream layout)
+    install -dm0755 "${_appdir}"
+    install -Dm0755 \
+        "${_srcdir}/nectarlink-desktop" \
+        "${_appdir}/nectarlink-desktop"
+    install -Dm0755 \
+        "${_srcdir}/nectarlink-agent" \
+        "${_appdir}/nectarlink-agent"
+    install -Dm0755 -t \
+        "${_appdir}" \
+        "${_srcdir}"/libnectarlink-video-ffmpeg*.so
+    install -Dm0644 -t \
+        "${_appdir}" \
+        "${_srcdir}/LICENSE" \
+        "${_srcdir}/THIRD-PARTY-NOTICES.txt" \
+        "${_srcdir}/VERSION" \
+        "${_srcdir}/qt.conf" \
+        "${_srcdir}"/nectarlink_*.qm
+
+    cp -a --no-preserve=ownership \
+        "${_srcdir}/lib" \
+        "${_srcdir}/plugins" \
+        "${_srcdir}/qml" \
+        "${_appdir}/"
+
+    # 2. /usr/bin launcher
+    install -Dm0755 \
+        "${srcdir}/nectarlink-desktop.sh" \
+        "${pkgdir}/usr/bin/nectarlink-desktop"
+
+    # 3. Desktop file, icons, and metainfo
+    install -Dm0644 \
+        "${_srcdir}/share/applications/nectarlink.desktop" \
+        "${pkgdir}/usr/share/applications/nectarlink.desktop"
+    install -Dm0644 \
+        "${_srcdir}/share/metainfo/org.nectarlink.desktop.metainfo.xml" \
+        "${pkgdir}/usr/share/metainfo/org.nectarlink.desktop.metainfo.xml"
+
+    install -dm0755 "${pkgdir}/usr/share/icons/hicolor"
+    cp -a --no-preserve=ownership \
+        "${_srcdir}/share/icons/hicolor/." \
+        "${pkgdir}/usr/share/icons/hicolor/"
+
+    # 4. License
+    install -Dm0644 \
+        "${_srcdir}/LICENSE" \
+        "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
