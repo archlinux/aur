@@ -2,7 +2,7 @@
 
 _pkgbase=chordpro
 pkgname=$_pkgbase-cli
-pkgver=6.101.0
+pkgver=6.111.1
 pkgrel=1
 _pkgdownload=App-Music-ChordPro-$pkgver
 pkgdesc="A lyrics and chords formatting program (CLI)"
@@ -36,7 +36,7 @@ provides=($_pkgbase)
 conflicts=($_pkgbase)
 source=("https://github.com/ChordPro/chordpro/releases/download/R$pkgver/$_pkgdownload.tar.gz"
         "$_pkgbase.sh")
-sha256sums=('554dfc744b882d8fa05f300dd8d1a06c4c547a4d91edf8bd19ba0c65ce616f9c'
+sha256sums=('f00232abc9da2cf0b8207f86de56a40df6accdcc208a7e6ec3308619dccb0e42'
             '43e8ae43866b1900824ff862fec1dc41594b9feacb95c1df47bb9bcc427a90ed')
 
 build() {
