@@ -1,7 +1,7 @@
 # Maintainer: wzl <git@wzl.cc>
 
 pkgname=nvpair-bin
-pkgver=1.0.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc='NVIDIA Personal AI Router for local inference (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -28,8 +28,8 @@ source_x86_64=(
 source_aarch64=(
   "${pkgname}-${pkgver}-aarch64.deb::https://github.com/NVIDIA/Personal-AI-Router/releases/download/v${pkgver}/NVPAIR-Setup-${pkgver}-arm64.deb"
 )
-sha256sums_x86_64=('1a77e976adbb97f319b80b170302c05f86151c69ae39b0794e5db18c948ce499')
-sha256sums_aarch64=('3890ce8e59eda74b119406b5eaefa8ec45244d37dee41546aafa21cca4dddbee')
+sha256sums_x86_64=('f8d3134b4477748c6e8f29a1a1b1c16b30a86dda5d9fc2941fc26e40ef81e402')
+sha256sums_aarch64=('8aea392088827a53fc6c2ea6d87921fa43246784109f18636722799097017828')
 noextract=(
   "${pkgname}-${pkgver}-x86_64.deb"
   "${pkgname}-${pkgver}-aarch64.deb"
