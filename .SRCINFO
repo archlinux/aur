@@ -1,6 +1,6 @@
 pkgbase = nextpnr-nexus-nightly
 	pkgdesc = nextpnr portable FPGA place and route tool - for nexus
-	pkgver = 20261216_nextpnr_0.11.1_179_g2747fb63
+	pkgver = 20261217_nextpnr_0.11.1_185_g9760c32f
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/YosysHQ/nextpnr
@@ -24,7 +24,7 @@ pkgbase = nextpnr-nexus-nightly
 	conflicts = nextpnr-git
 	conflicts = nextpnr-all-nightly
 	options = !strip
-	source = nextpnr::git+https://github.com/YosysHQ/nextpnr.git#commit=2747fb63
+	source = nextpnr::git+https://github.com/YosysHQ/nextpnr.git#commit=9760c32f
 	sha256sums = SKIP
 
 pkgname = nextpnr-nexus-nightly
