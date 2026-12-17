@@ -1,6 +1,6 @@
 pkgbase = python-diffsynth
 	pkgdesc = Enjoy the magic of Diffusion models! Diffusion engine by the ModelScope team
-	pkgver = 2.2.4
+	pkgver = 2.2.5
 	pkgrel = 1
 	url = https://github.com/modelscope/DiffSynth-Studio
 	arch = any
@@ -53,9 +53,9 @@ pkgbase = python-diffsynth
 	optdepends = python-torchao>=0.16: TorchAO quantization (quant extra)
 	optdepends = python-entropack>=0.1.7: EntroPack quantization and CUDA weight offload
 	optdepends = python-tiktoken: Yue2 tokenization
-	source = python-diffsynth-f1a21def4c78aebe8c83b8872f424d7eff029412.tar.gz::https://github.com/modelscope/DiffSynth-Studio/archive/f1a21def4c78aebe8c83b8872f424d7eff029412.tar.gz
+	source = python-diffsynth-7388cfb3e3e097fad41a4c657b0c6774fad8d980.tar.gz::https://github.com/modelscope/DiffSynth-Studio/archive/7388cfb3e3e097fad41a4c657b0c6774fad8d980.tar.gz
 	source = entropack-optional.patch
-	sha256sums = 9a4d9cd9243f766b27163fdb9737011119a11e13874b02062e7a20f13788f9dc
+	sha256sums = 7534e0b29fce2158c4b0870e35442d3f5b3b22d1b1797f5db71bea36c8032276
 	sha256sums = 330ff2bf9db83543a4404f1e2758598656b16f7535aca8dae57654bfd251743a
 
 pkgname = python-diffsynth

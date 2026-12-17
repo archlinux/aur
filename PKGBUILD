@@ -2,7 +2,7 @@
 
 pkgname=python-diffsynth
 _pkgname=diffsynth
-pkgver=2.2.4
+pkgver=2.2.5
 pkgrel=1
 pkgdesc="Enjoy the magic of Diffusion models! Diffusion engine by the ModelScope team"
 arch=('any')
@@ -63,11 +63,11 @@ optdepends=(
     'python-entropack>=0.1.7: EntroPack quantization and CUDA weight offload'
     'python-tiktoken: Yue2 tokenization'
 )
-_commit=f1a21def4c78aebe8c83b8872f424d7eff029412
+_commit=7388cfb3e3e097fad41a4c657b0c6774fad8d980
 _archive="DiffSynth-Studio-${_commit}"
 source=("${pkgname}-${_commit}.tar.gz::${url}/archive/${_commit}.tar.gz"
         entropack-optional.patch)
-sha256sums=('9a4d9cd9243f766b27163fdb9737011119a11e13874b02062e7a20f13788f9dc'
+sha256sums=('7534e0b29fce2158c4b0870e35442d3f5b3b22d1b1797f5db71bea36c8032276'
             '330ff2bf9db83543a4404f1e2758598656b16f7535aca8dae57654bfd251743a')
 
 prepare() {
