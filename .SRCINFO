@@ -1,0 +1,13 @@
+pkgbase = nbmodes-ic8tem-git
+	pkgdesc = Modi digitali, by Costantino IC8TEM (precompiled)
+	pkgver = 1.10.0
+	pkgrel = 1
+	url = https://github.com/ic8tem/NBMODES-IC8TEM/
+	arch = x86_64
+	license = GPL3
+	makedepends = curl
+	provides = nbmodes-ic8tem
+	conflicts = nbmodes-ic8tem
+	options = !strip
+
+pkgname = nbmodes-ic8tem-git
