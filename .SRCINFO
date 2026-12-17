@@ -1,6 +1,6 @@
 pkgbase = voxmasq
 	pkgdesc = Streaming dictation for Linux with local Qwen3-ASR or hosted backends and an LLM correction pass
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/nyrda/voxmasq
 	arch = x86_64
@@ -52,9 +52,9 @@ pkgbase = voxmasq
 	optdepends = openai-codex: the correction pass through Codex
 	noextract = llama.cpp-fcac19079f3f2985fe74ed845f0880e7e9a8030a.tar.gz
 	options = !lto
-	source = voxmasq-0.2.0.tar.gz::https://github.com/nyrda/voxmasq/archive/refs/tags/v0.2.0.tar.gz
+	source = voxmasq-0.2.1.tar.gz::https://github.com/nyrda/voxmasq/archive/refs/tags/v0.2.1.tar.gz
 	source = llama.cpp-fcac19079f3f2985fe74ed845f0880e7e9a8030a.tar.gz::https://github.com/ggml-org/llama.cpp/archive/fcac19079f3f2985fe74ed845f0880e7e9a8030a.tar.gz
-	sha256sums = 46a327f4de1a22dcdafbc75c86f9951abd249033170bb796224e8cdbf8797756
+	sha256sums = 2014490fd19390f84aab5180e1f1eafb2ccc3d98ac95f3b1c9a88dd027331afb
 	sha256sums = a21ce74f04381068e59083495405e3aa4cc3adb790b98bce59b853d41f41de88
 
 pkgname = voxmasq

@@ -7,7 +7,7 @@
 # packaging/aur/README.md.
 
 pkgname=voxmasq
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc='Streaming dictation for Linux with local Qwen3-ASR or hosted backends and an LLM correction pass'
 arch=('x86_64')
@@ -70,7 +70,7 @@ source=(
 )
 # CMake unpacks and patches llama.cpp itself, from the local archive.
 noextract=("llama.cpp-$_llama_rev.tar.gz")
-sha256sums=('46a327f4de1a22dcdafbc75c86f9951abd249033170bb796224e8cdbf8797756'
+sha256sums=('2014490fd19390f84aab5180e1f1eafb2ccc3d98ac95f3b1c9a88dd027331afb'
             'a21ce74f04381068e59083495405e3aa4cc3adb790b98bce59b853d41f41de88')
 
 _cargo() {
