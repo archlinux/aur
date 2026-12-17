@@ -1,7 +1,7 @@
 # Maintainer: Jérôme Poulin <jeromepoulin@gmail.com>
 pkgname=claude-conversation-search-bin
 _pkgname=claude-conversation-search
-pkgver=2.0.0
+pkgver=2.1.0
 pkgrel=1
 pkgdesc="CLI + MCP tool for searching Claude Code conversation history with Tantivy/BM25"
 arch=('x86_64' 'aarch64')
@@ -18,11 +18,11 @@ source_x86_64=("$_pkgname-$pkgver-x86_64::$url/releases/download/v$pkgver/$_pkgn
                "$_pkgname-$pkgver-x86_64.asc::$url/releases/download/v$pkgver/$_pkgname-linux-x86_64.asc")
 source_aarch64=("$_pkgname-$pkgver-aarch64::$url/releases/download/v$pkgver/$_pkgname-linux-aarch64"
                 "$_pkgname-$pkgver-aarch64.asc::$url/releases/download/v$pkgver/$_pkgname-linux-aarch64.asc")
-sha256sums=('d3d3d3ccdfc2e981056bcef8e20764dc8ca9ab4418a3b10773984daa88592143'
+sha256sums=('89d1f4eb8e034664c9148bbaafbdd6d0b01c19fb04743a881f7427aaddf6c00e'
             'SKIP')
-sha256sums_x86_64=('0f25bbc8b12725d7239d9b06858754b395467af20b9a94e0a7602d1a2848c8af'
+sha256sums_x86_64=('8f043722c732380f566d4433e431addcf94dd20f204eac12947a9533f7a617d8'
                    'SKIP')
-sha256sums_aarch64=('f1af26b658d69816d4e55c3cd5c9130c10583f46812180940060bf2c48e3dbbf'
+sha256sums_aarch64=('1d91ef0729522a5faaac8e1e4256f78b44022ddafd7378dd8e4b18e292b1fb53'
                     'SKIP')
 
 package() {
@@ -36,6 +36,7 @@ package() {
     "$bin" completions fish > "$pkgdir/usr/share/fish/vendor_completions.d/$_pkgname.fish"
     cd "$_pkgname-$pkgver"
     install -Dm644 packaging/$_pkgname-index.service "$pkgdir/usr/lib/systemd/user/$_pkgname-index.service"
+    install -Dm644 packaging/$_pkgname-index.socket "$pkgdir/usr/lib/systemd/user/$_pkgname-index.socket"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
