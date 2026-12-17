@@ -1,5 +1,5 @@
 pkgname=hyperledger-fabric-bin
-pkgver=3.1.5
+pkgver=2.5.17
 pkgrel=1
 pkgdesc="Hyperledger Fabric precompiled binaries (configtxgen, configtxlator, cryptogen, discover, ledgerutil, orderer, osnadmin, peer)"
 arch=('x86_64')
@@ -10,7 +10,7 @@ provides=('hyperledger-fabric')
 conflicts=('hyperledger-fabric')
 options=('!strip')
 source=("https://github.com/hyperledger/fabric/releases/download/v${pkgver}/hyperledger-fabric-linux-amd64-${pkgver}.tar.gz")
-sha256sums=('b9c31fd490991e76f8acb1835dee09fc19fee5428cb13e190ee6e0bdd2c37858')
+sha256sums=('a02488a6c08992f841f0b100c3654fb71f234a9daff67a3bb476fa3b6d59221c')
 
 package() {
   local _bins=(
