@@ -1,6 +1,6 @@
 # Maintainer: Yuval Adam <aur@yuv.al>
 pkgname=spill
-pkgver=0.7.5
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='BitTorrent client and daemon with a web interface'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ backup=('etc/spill/spill.toml')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         'spill-system.service' 'spill-user.service' 'spill.sysusers'
         'spill.toml' 'spill-user.toml')
-sha256sums=('4b2165157632cc338b3a7f20014a8d60e899eed976375fd1960b42a6b5326ff4'
+sha256sums=('a5213500abc9c15f0f48e400d68d2a001e5a2e61214cd7dfed0971509c40c2d5'
             'fb1ad0e724ad411a5a1c7e7b9cbda8d0ea125bdcaac6c05aac0083d4c8701ce3'
             '5b65f6a5750a05135483e3d6c07ff0fa2396805c1824b7ce6b27d146b5ab16b1'
             '48eff72045dc86fc4a8ab0e45186aadef232d03a71029e74ac42b272824968e1'
