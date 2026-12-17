@@ -1,6 +1,6 @@
 pkgbase = kitab-bin
 	pkgdesc = Fast, native GPU-drawn reader for PDF, ebooks, comics, DjVu and Markdown (binary release)
-	pkgver = 1.40.0
+	pkgver = 1.50.1
 	pkgrel = 1
 	url = https://github.com/t21dev/kitab
 	arch = x86_64
@@ -17,13 +17,13 @@ pkgbase = kitab-bin
 	optdepends = speech-dispatcher: read documents aloud
 	provides = kitab
 	conflicts = kitab
-	noextract = kitab-1.40.0-amd64.deb
-	noextract = kitab-1.40.0-arm64.deb
+	noextract = kitab-1.50.1-amd64.deb
+	noextract = kitab-1.50.1-arm64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = kitab-1.40.0-amd64.deb::https://github.com/t21dev/kitab/releases/download/v1.40.0/Kitab_1.40.0_amd64.deb
-	sha256sums_x86_64 = 9e83a49fd74d1711701478178391c9b578e6364e82a178a4817226512ce617a7
-	source_aarch64 = kitab-1.40.0-arm64.deb::https://github.com/t21dev/kitab/releases/download/v1.40.0/Kitab_1.40.0_arm64.deb
-	sha256sums_aarch64 = 3e30fd8dfaaf8c1134019b49a7e1da46001cfb8f14453c4d2be6eb0fee1c18a4
+	source_x86_64 = kitab-1.50.1-amd64.deb::https://github.com/t21dev/kitab/releases/download/v1.50.1/Kitab_1.50.1_amd64.deb
+	sha256sums_x86_64 = e3f050b2c5d5949eae3990551d564f8d1e745dd6345326da7213c23b368c0837
+	source_aarch64 = kitab-1.50.1-arm64.deb::https://github.com/t21dev/kitab/releases/download/v1.50.1/Kitab_1.50.1_arm64.deb
+	sha256sums_aarch64 = 950a285506ae59e191b55777f156faa4429864f98515e6eb5aad10390109a129
 
 pkgname = kitab-bin

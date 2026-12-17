@@ -2,7 +2,7 @@
 
 pkgname=kitab-bin
 _pkgname=kitab
-pkgver=1.40.0 # renovate: datasource=github-releases depName=t21dev/kitab
+pkgver=1.50.1 # renovate: datasource=github-releases depName=t21dev/kitab
 pkgrel=1
 pkgdesc="Fast, native GPU-drawn reader for PDF, ebooks, comics, DjVu and Markdown (binary release)"
 arch=(x86_64 aarch64)
@@ -24,8 +24,8 @@ conflicts=(kitab)
 options=(!strip !debug)
 source_x86_64=("${_pkgname}-${pkgver}-amd64.deb::${url}/releases/download/v${pkgver}/Kitab_${pkgver}_amd64.deb")
 source_aarch64=("${_pkgname}-${pkgver}-arm64.deb::${url}/releases/download/v${pkgver}/Kitab_${pkgver}_arm64.deb")
-sha256sums_x86_64=('9e83a49fd74d1711701478178391c9b578e6364e82a178a4817226512ce617a7')
-sha256sums_aarch64=('3e30fd8dfaaf8c1134019b49a7e1da46001cfb8f14453c4d2be6eb0fee1c18a4')
+sha256sums_x86_64=('e3f050b2c5d5949eae3990551d564f8d1e745dd6345326da7213c23b368c0837')
+sha256sums_aarch64=('950a285506ae59e191b55777f156faa4429864f98515e6eb5aad10390109a129')
 noextract=("${_pkgname}-${pkgver}-amd64.deb" "${_pkgname}-${pkgver}-arm64.deb")
 
 package() {
