@@ -1,6 +1,6 @@
 # Maintainer: AuthenticSm1les <khidarlaminehamdi@gmail.com>
 pkgname=cosmic-ext-tasks
-pkgver=0.4.2
+pkgver=0.4.3
 pkgrel=1
 pkgdesc="A simple task management application for the COSMIC desktop"
 arch=('x86_64' 'aarch64')
@@ -34,9 +34,6 @@ sha256sums=('SKIP')
 prepare() {
   cd "$pkgname"
   export RUSTUP_TOOLCHAIN=stable
-  # Upstream's Cargo.lock still records the workspace package at the previous
-  # version, so `cargo fetch --locked` refuses to run. Fix up that entry only.
-  sed -i '/^name = "tasks"$/{n;s/^version = ".*"$/version = "'"$pkgver"'"/}' Cargo.lock
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 

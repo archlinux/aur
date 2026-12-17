@@ -1,6 +1,6 @@
 pkgbase = cosmic-ext-tasks
 	pkgdesc = A simple task management application for the COSMIC desktop
-	pkgver = 0.4.2
+	pkgver = 0.4.3
 	pkgrel = 1
 	url = https://github.com/cosmic-ext-orbit/cosmic-ext-tasks
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = cosmic-ext-tasks
 	conflicts = cosmic-tasks-git
 	conflicts = cosmic-ext-tasks-git
 	replaces = tasks
-	source = git+https://github.com/cosmic-ext-orbit/cosmic-ext-tasks.git#tag=0.4.2
+	source = git+https://github.com/cosmic-ext-orbit/cosmic-ext-tasks.git#tag=0.4.3
 	sha256sums = SKIP
 
 pkgname = cosmic-ext-tasks
