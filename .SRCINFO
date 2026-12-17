@@ -1,6 +1,6 @@
 pkgbase = profer-git
 	pkgdesc = General AI Agent desktop application based on Claude Agent SDK and Pi runtime: multi-model access, collaborative sub-agent, timed task automation, tablet remote access, and team workspace.
-	pkgver = 0.17.41.r2.gc9c1d6e
+	pkgver = 0.17.49.r0.g3fe6177
 	pkgrel = 1
 	url = https://profer.cn
 	arch = any
@@ -20,7 +20,7 @@ pkgbase = profer-git
 	depends = python-yaml
 	depends = python-pillow
 	depends = python-defusedxml
-	provides = profer=0.17.41
+	provides = profer=0.17.49
 	conflicts = profer
 	source = profer.git::git+https://github.com/Yuan-lai-ru-ci/ProferAI.git
 	source = profer.js
