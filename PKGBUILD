@@ -7,7 +7,7 @@ _pkgname=LiquidLauncher
 _binname=liquidlauncher
 
 pkgname="liquidlauncher-appimage"
-pkgver=0.7.1
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="A custom Minecraft launcher for LiquidBounce"
 arch=('x86_64' 'aarch64')
@@ -20,8 +20,8 @@ _appimage="${_pkgname}-${pkgver}-${CARCH}.AppImage"
 noextract=("${_pkgname}-${pkgver}-x86_64.AppImage" "${_pkgname}-${pkgver}-aarch64.AppImage")
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.AppImage::https://github.com/CCBlueX/LiquidLauncher/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.AppImage")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.AppImage::https://github.com/CCBlueX/LiquidLauncher/releases/download/v${pkgver}/${_pkgname}_${pkgver}_aarch64.AppImage")
-sha512sums_x86_64=('d08c9b2ba6edec963f091a9a48d4ac2068de81e51c8f26869dd7009280b1b97bce83615951d86de9179f3c0974d9b77745673e92c26b30e92df909328d32eeac')
-sha512sums_aarch64=('f2ad23afec60a4fb74b8184044c57b94d7bcd109477a58854193b869ada864b132433727f4d11559873617463079a95a874d5294aac21908b761cf5b5767558a')
+sha512sums_x86_64=('9026eee22b815ec65b715dfee6d7538dcb09a70f834877dfcaf62138e2b564a85d326de2c8573337499ba8cc90a5ddcdaf190c897937a59de358429b7c487523')
+sha512sums_aarch64=('2365aa988250d011f61e2674f380e4de63495c843d11dc0d68e2c20dd294daa22da6fd18e7ec79f2162719682c0f5a826073882463896387348db0d908f15cbd')
 
 prepare() {
     chmod +x "${_appimage}"
