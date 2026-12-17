@@ -2,7 +2,7 @@
 # Contributor: Luis Martinez <luis dot martinez at disroot dot org>
 _base=quicktions
 pkgname=python-${_base}
-pkgver=1.24
+pkgver=1.25
 pkgrel=1
 pkgdesc="Fast fractions data type for rational numbers"
 arch=(x86_64)
@@ -12,7 +12,7 @@ depends=(python glibc)
 makedepends=(python-build python-installer python-setuptools python-wheel cython)
 checkdepends=(python-pytest)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz)
-sha512sums=('50f51a5a007b939aefd57f0cba34421c186a714d1b0ac81194058a8938bfae32c8f9f443ced43967ed7951f7fa70c6f0c698d91e2f17ebd1d927fea662faf556')
+sha512sums=('c270628d2d453b5f35c51321ce5a2dc140b0d057ae69394ec7076025fef5b205e1175df7ea53c28c715b992d999649f4a829cabb943561b19d43c1d61181f0dd')
 
 build() {
   cd ${_base}-${pkgver}
