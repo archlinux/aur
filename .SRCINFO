@@ -1,6 +1,6 @@
 pkgbase = paper-desktop-bin
 	pkgdesc = Paper is a modern and powerful design tool that helps you create, share, and ship your best work.
-	pkgver = 0.5.19
+	pkgver = 0.5.20
 	pkgrel = 1
 	url = https://paper.design
 	arch = x86_64
@@ -21,9 +21,9 @@ pkgbase = paper-desktop-bin
 	conflicts = paper-desktop
 	options = !strip
 	options = !debug
-	source_x86_64 = paper-desktop-0.5.19-x86_64.deb::https://download.paper.design/apt/paper-desktop-0.5.19-build-261113wtgdq1unn-amd64.deb
-	sha256sums_x86_64 = 1c9b46f96021f339b6b55e068d68d726f213edac3d2dbdc83fc814df8bbb307f
-	source_aarch64 = paper-desktop-0.5.19-aarch64.deb::https://download.paper.design/apt/paper-desktop-0.5.19-build-261113wtgdq1unn-arm64.deb
-	sha256sums_aarch64 = 41e261823fb3cef72670c808b098d10b75a6b15d65c6cb289f5df99864f19363
+	source_x86_64 = paper-desktop-0.5.20-x86_64.deb::https://download.paper.design/apt/paper-desktop-0.5.20-build-261216k8c31fnyo-amd64.deb
+	sha256sums_x86_64 = 81f3c2a4666597cbff7280db91e7908ab720d1fbc0220c2e50a30d5f515b58e2
+	source_aarch64 = paper-desktop-0.5.20-aarch64.deb::https://download.paper.design/apt/paper-desktop-0.5.20-build-261216k8c31fnyo-arm64.deb
+	sha256sums_aarch64 = 540e17bddd70375382151eaede529d166842397a350238e93fbebd22eec80877
 
 pkgname = paper-desktop-bin
