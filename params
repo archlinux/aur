@@ -1,4 +1,5 @@
 listen=:3333
+listen_metrics=
 
 gh_app_id=
 gh_private_key=

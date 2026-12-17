@@ -2,7 +2,7 @@
 
 pkgname=hottub-git
 _pkgname=hottub
-pkgver=r68.967ba166c53a
+pkgver=r73.8850431
 pkgrel=1
 pkgdesc='A CI bridge from GitHub to SourceHut'
 arch=('x86_64')
@@ -21,10 +21,10 @@ source=(
 )
 sha256sums=(
 	'SKIP'
-	'a10cde06155cd8a70f14ce6e2898d9743ea8a07f122ef59ace0ac781dce42f04'
-	'37ad30b17c564b43331a390405a34bdd35f2139e1de220f7374b46ceac6707c1'
-	'38313409f2f1c974473f42b2f8e00c836033afe5fffa7677bfb932480ef989c3'
-	'854056e63276c1418ff1ba832fe4ebf14e31b957f754db778062f63b8f83f0e0'
+	'SKIP'
+	'SKIP'
+	'SKIP'
+	'SKIP'
 )
 
 pkgver() {
