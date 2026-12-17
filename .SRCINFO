@@ -1,0 +1,23 @@
+pkgbase = restroke
+	pkgdesc = Easystroke-style mouse gestures for Wayland: hold a button, draw a shape, run an action
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/sproclavism/restroke
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	depends = cairo
+	depends = fontconfig
+	depends = gcc-libs
+	depends = glib2
+	depends = glibc
+	depends = gtk4
+	depends = libxkbcommon
+	optdepends = hyprland: window targeting (per-app gestures) and trail at the cursor
+	optdepends = libnotify: notify-send, used by the example gestures of the default config
+	optdepends = wtype: typing text and layout-dependent shortcuts from gesture commands
+	source = restroke-0.1.1.tar.gz::https://github.com/sproclavism/restroke/archive/refs/tags/v0.1.1.tar.gz
+	sha256sums = 77d6e288c0d9d25442b764d536b0d1bfe6cf93810cd249948fc76090e9418e5b
+
+pkgname = restroke
