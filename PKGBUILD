@@ -2,7 +2,7 @@
 # Contributor: dougEfresh <dchimento@gmail.com>
 
 pkgname="github-mcp-server"
-pkgver=2.3.0
+pkgver=2.4.1
 pkgrel=1
 pkgdesc="GitHub's official MCP server which connects AI tools directly to GitHub's platform"
 arch=(
@@ -29,8 +29,8 @@ source=(
   "${url}/archive/refs/tags/v${pkgver}/${_pkgsrc}.tar.gz"
   "${_pkgsrc}.github.json::https://api.github.com/repos/github/${pkgname}/commits/v${pkgver}"
 )
-sha256sums=('a2b31bd783c497f41913705945b5f0e253748e5ff27b464731eae19d1c657489'
-            'c8bf49228d4f28ea42890ff523e0b17f632a489146b50120d7e8cabd589e333c')
+sha256sums=('858b7b9dc779e27142691997d455ab252a278cd8e59b24b9c53870144a86117a'
+            '16d2a91a0542b85c8ea1c8d695a67f0877a13f4cfb629d8fd24a2868df499891')
 
 prepare() {
   export GOMODCACHE="${srcdir}/go-mod-cache"

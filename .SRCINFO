@@ -1,6 +1,6 @@
 pkgbase = github-mcp-server
 	pkgdesc = GitHub's official MCP server which connects AI tools directly to GitHub's platform
-	pkgver = 2.3.0
+	pkgver = 2.4.1
 	pkgrel = 1
 	url = https://github.com/github/github-mcp-server
 	arch = aarch64
@@ -10,9 +10,9 @@ pkgbase = github-mcp-server
 	makedepends = go
 	makedepends = jq
 	depends = glibc
-	source = https://github.com/github/github-mcp-server/archive/refs/tags/v2.3.0/github-mcp-server-2.3.0.tar.gz
-	source = github-mcp-server-2.3.0.github.json::https://api.github.com/repos/github/github-mcp-server/commits/v2.3.0
-	sha256sums = a2b31bd783c497f41913705945b5f0e253748e5ff27b464731eae19d1c657489
-	sha256sums = c8bf49228d4f28ea42890ff523e0b17f632a489146b50120d7e8cabd589e333c
+	source = https://github.com/github/github-mcp-server/archive/refs/tags/v2.4.1/github-mcp-server-2.4.1.tar.gz
+	source = github-mcp-server-2.4.1.github.json::https://api.github.com/repos/github/github-mcp-server/commits/v2.4.1
+	sha256sums = 858b7b9dc779e27142691997d455ab252a278cd8e59b24b9c53870144a86117a
+	sha256sums = 16d2a91a0542b85c8ea1c8d695a67f0877a13f4cfb629d8fd24a2868df499891
 
 pkgname = github-mcp-server
