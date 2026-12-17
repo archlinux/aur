@@ -2,7 +2,7 @@
 
 _pkgname=geogebra
 pkgname="${_pkgname}-html"
-pkgver=5.4.938.0
+pkgver=5.4.940.0
 pkgrel=1
 pkgdesc="Dynamic mathematics software with interactive graphics, algebra and spreadsheet (HTML files only)"
 arch=("any")
@@ -12,7 +12,7 @@ optdepends=("caddy: for serving ${_pkgname} HTML files"
             "nginx: for serving ${_pkgname} HTML files"
             "traefik: for serving ${_pkgname} HTML files")
 source=("${_pkgname}-${pkgver}.zip::https://download.geogebra.org/installers/${pkgver%.*.*}/geogebra-math-apps-bundle-${pkgver//./-}.zip")
-sha256sums=('b4bd731751d1e60f939481063f791ec5587eca254749d49da0659192660a6979')
+sha256sums=('6de9badf110cd868ab86ea2c78aba6ec7750ec094a44a2a8c414335a6d450202')
 
 package() {
     cd GeoGebra/HTML5/5.0

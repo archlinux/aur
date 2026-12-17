@@ -1,6 +1,6 @@
 pkgbase = geogebra-html
 	pkgdesc = Dynamic mathematics software with interactive graphics, algebra and spreadsheet (HTML files only)
-	pkgver = 5.4.938.0
+	pkgver = 5.4.940.0
 	pkgrel = 1
 	url = https://www.geogebra.org
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = geogebra-html
 	optdepends = caddy: for serving geogebra HTML files
 	optdepends = nginx: for serving geogebra HTML files
 	optdepends = traefik: for serving geogebra HTML files
-	source = geogebra-5.4.938.0.zip::https://download.geogebra.org/installers/5.4/geogebra-math-apps-bundle-5-4-938-0.zip
-	sha256sums = b4bd731751d1e60f939481063f791ec5587eca254749d49da0659192660a6979
+	source = geogebra-5.4.940.0.zip::https://download.geogebra.org/installers/5.4/geogebra-math-apps-bundle-5-4-940-0.zip
+	sha256sums = 6de9badf110cd868ab86ea2c78aba6ec7750ec094a44a2a8c414335a6d450202
 
 pkgname = geogebra-html
