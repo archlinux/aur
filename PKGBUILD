@@ -8,13 +8,14 @@ license=('MIT OR Apache-2.0')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/me3-linux-amd64.tar.gz")
 sha256sums=('f31579deebf75b4702059694b664bdd8917c4773ab0c266715ca8f92e1e93fc1')
 depends=(
-    'glibc'
-    'gcc-libs'
-    'openssl'
+   'glibc'
+   'libgcc'
+   'openssl-3'
+   'hicolor-icon-theme'
 )
 provides=("me3=$pkgver")
 conflicts=('me3')
-options=('!strip')
+options=('!strip' '!debug')
 
 package() {
   cd "$srcdir"
