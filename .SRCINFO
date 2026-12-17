@@ -1,6 +1,6 @@
 pkgbase = rusty-teams-bin
 	pkgdesc = A fast, native Microsoft Teams chat client written in Rust with GPUI (pre-built binary)
-	pkgver = 0.9.0
+	pkgver = 0.10.1
 	pkgrel = 1
 	url = https://github.com/danieldaeschle/rusty-teams
 	arch = x86_64
@@ -31,7 +31,7 @@ pkgbase = rusty-teams-bin
 	conflicts = rusty-teams
 	conflicts = rusty-teams-git
 	conflicts = teams
-	source = rusty-teams-0.9.0-linux-x86_64.pkg.tar.zst::https://github.com/danieldaeschle/rusty-teams/releases/download/v0.9.0/rusty-teams-0.9.0-linux-x86_64.pkg.tar.zst
-	sha256sums = 61930373fbd6a5aca8e8640c35a096f90be8039106c7d2910a7d9f0c03bbaa58
+	source_x86_64 = rusty-teams-0.10.1-linux-x86_64.pkg.tar.zst::https://github.com/danieldaeschle/rusty-teams/releases/download/v0.10.1/rusty-teams-0.10.1-linux-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = 96b9e6908582e62babbefcf813b1cf6e6a72d1acad7bb44b35ecd98912fee4b9
 
 pkgname = rusty-teams-bin

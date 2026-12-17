@@ -1,6 +1,7 @@
-# Maintainer: Mahmoud Al Nagar <your-email@example.com>
+# Maintainer: nagar
+
 pkgname=rusty-teams-bin
-pkgver=0.9.0
+pkgver=0.10.1
 pkgrel=1
 pkgdesc="A fast, native Microsoft Teams chat client written in Rust with GPUI (pre-built binary)"
 arch=('x86_64')
@@ -34,12 +35,15 @@ optdepends=(
 )
 provides=('rusty-teams')
 conflicts=('rusty-teams' 'rusty-teams-git' 'teams')
-source=("rusty-teams-${pkgver}-linux-x86_64.pkg.tar.zst::${url}/releases/download/v${pkgver}/rusty-teams-${pkgver}-linux-x86_64.pkg.tar.zst")
-sha256sums=('61930373fbd6a5aca8e8640c35a096f90be8039106c7d2910a7d9f0c03bbaa58')
+
+source_x86_64=("rusty-teams-${pkgver}-linux-x86_64.pkg.tar.zst::${url}/releases/download/v${pkgver}/rusty-teams-${pkgver}-linux-x86_64.pkg.tar.zst")
+sha256sums_x86_64=('96b9e6908582e62babbefcf813b1cf6e6a72d1acad7bb44b35ecd98912fee4b9')
 
 package() {
-    cp -r --no-preserve=ownership "${srcdir}/usr" "${pkgdir}/"
+    cp -a --no-preserve=ownership "${srcdir}/usr" "${pkgdir}/"
 
-    install -Dm644 "${pkgdir}/usr/share/doc/rusty-teams/LICENSE" \
-        "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    if [[ -f "${pkgdir}/usr/share/doc/rusty-teams/LICENSE" ]]; then
+        install -Dm644 "${pkgdir}/usr/share/doc/rusty-teams/LICENSE" \
+            "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+    fi
 }
