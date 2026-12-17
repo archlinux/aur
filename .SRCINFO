@@ -1,6 +1,6 @@
 pkgbase = astralparty-toys-bin
 	pkgdesc = Astral Party toolbox (AstralParty.Toys): the official Windows build, run through Steam Proton
-	pkgver = 3.1.3
+	pkgver = 3.2.1
 	pkgrel = 1
 	url = https://github.com/ParticleG/AstralParty.Toys.Linux
 	arch = x86_64
@@ -18,12 +18,12 @@ pkgbase = astralparty-toys-bin
 	optdepends = libnotify: desktop notifications when started from the application menu
 	provides = astralparty-toys
 	conflicts = astralparty-toys
-	noextract = AstralParty.Toys-3.1.3.zip
+	noextract = AstralParty.Toys-3.2.1.zip
 	noextract = webview2-157.0.4341.60.cab
-	source = AstralParty.Toys-3.1.3.zip::https://github.com/higashitaniyume/AstralParty.Toys/releases/download/v3.1.3/AstralParty.Toys-v3.1.3-win-x64-self-contained-portable.zip
+	source = AstralParty.Toys-3.2.1.zip::https://github.com/higashitaniyume/AstralParty.Toys/releases/download/v3.2.1/AstralParty.Toys-v3.2.1-win-x64-self-contained-portable.zip
 	source = astralparty-toys-helper-0.2.2.tar.gz::https://github.com/ParticleG/AstralParty.Toys.Linux/archive/refs/tags/helper-v0.2.2.tar.gz
 	source = webview2-157.0.4341.60.cab::https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/9d6605ff-c172-41a1-8116-e1bb02b93a01/Microsoft.WebView2.FixedVersionRuntime.157.0.4341.60.x64.cab
-	sha256sums = f87b2b21a2f6b24572646280dc428b4ffc3ce82651cfc764454e610cd2ecd123
+	sha256sums = 6ceb6a0cccfdde9ba688294fe9dc2e0b8c04976531e21f674a50211232723d60
 	sha256sums = f6652ef6329ab3f9e5f6f48dae6f524ca0817335022578f88baffcf820b51696
 	sha256sums = 1bad3df802a4c21f6b271cf3cd640912056291e3915b86fa7577a18899f761b9
 
