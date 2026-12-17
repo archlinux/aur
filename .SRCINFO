@@ -1,16 +1,18 @@
 pkgbase = python-unblob
 	pkgdesc = Extract files from any kind of container formats
-	pkgver = 26.6.4
+	pkgver = 26.11.26
 	pkgrel = 1
 	url = https://github.com/onekey-sec/unblob
 	arch = x86_64
 	license = MIT
 	checkdepends = 7zip
+	checkdepends = unrar
 	checkdepends = python-pexpect
 	checkdepends = python-psutil
 	checkdepends = python-pytest
 	checkdepends = python-pytest-cov
 	makedepends = git
+	makedepends = git-lfs
 	makedepends = python-maturin
 	makedepends = python-build
 	makedepends = python-installer
@@ -41,13 +43,14 @@ pkgbase = python-unblob
 	depends = python-structlog
 	depends = python-treelib
 	depends = python-ubi-reader
-	depends = python-pyzstd
+	depends = python-zstandard
 	provides = python-unblob
+	provides = unblob
 	conflicts = python-unblob
+	conflicts = unblob
 	options = !debug
 	options = !lto
-	options = !strip
-	source = unblob::git+https://github.com/onekey-sec/unblob.git#tag=26.6.4
-	sha256sums = 1661e27582b46b902dd4816b51ffd603d2f45ce73d63b0ae019a8b927f3aceec
+	source = unblob::git+https://github.com/onekey-sec/unblob.git#tag=26.11.26
+	sha256sums = df2f6059695ed820c8027941fd88e8ed14adb98d197881191b2ce0ac3eaee7ad
 
 pkgname = python-unblob
