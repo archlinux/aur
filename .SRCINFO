@@ -1,6 +1,6 @@
 pkgbase = gnucash-asx-fetch
 	pkgdesc = Utility to fetch and add current ASX prices to one or more gnucash XML files
-	pkgver = 1.8
+	pkgver = 1.9
 	pkgrel = 1
 	url = https://github.com/bulletmark/gnucash-asx-fetch
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = gnucash-asx-fetch
 	makedepends = python-setuptools-scm
 	depends = python>=3.7
 	depends = python-yfinance
-	source = gnucash-asx-fetch-1.8.tar.gz::https://github.com/bulletmark/gnucash-asx-fetch/archive/1.8.tar.gz
-	sha1sums = c8096c3e3999884152cef7db40e9a8b9f1820b3d
+	source = gnucash-asx-fetch-1.9.tar.gz::https://github.com/bulletmark/gnucash-asx-fetch/archive/1.9.tar.gz
+	sha1sums = 3d001743c2aff9017a2eb65e51c74d740dd4e50f
 
 pkgname = gnucash-asx-fetch
