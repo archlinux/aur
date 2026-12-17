@@ -1,6 +1,6 @@
 pkgbase = wardgate-bin
 	pkgdesc = Security gateway for AI agents with credential isolation and policy-gated execution
-	pkgver = 0.18.0
+	pkgver = 0.20.0
 	pkgrel = 1
 	url = https://github.com/wardgate/wardgate
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = wardgate-bin
 	provides = wardgate
 	conflicts = wardgate
 	options = !debug
-	source_x86_64 = wardgate-bin-0.18.0-x86_64.tar.gz::https://github.com/wardgate/wardgate/releases/download/v0.18.0/wardgate_0.18.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 709e6e5e00d21dac4c62177553a28b9474697da53e9f7ebfd475503902de2273
-	source_aarch64 = wardgate-bin-0.18.0-aarch64.tar.gz::https://github.com/wardgate/wardgate/releases/download/v0.18.0/wardgate_0.18.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = e127471228c42545b4696e884b2267c8b466fdb3ff4562331dc0762545753dd8
+	source_x86_64 = wardgate-bin-0.20.0-x86_64.tar.gz::https://github.com/wardgate/wardgate/releases/download/v0.20.0/wardgate_0.20.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 3a2c38b2848818c2c5005d62e35550f79934b324d873cbea9d8d0fc633cdaf26
+	source_aarch64 = wardgate-bin-0.20.0-aarch64.tar.gz::https://github.com/wardgate/wardgate/releases/download/v0.20.0/wardgate_0.20.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = d2abdd9aa859190c81b711072f7ca37b0b8af72277db12d0a741f62bf47bcdd5
 
 pkgname = wardgate-bin

@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=wardgate-bin
-pkgver=0.18.0
+pkgver=0.20.0
 pkgrel=1
 pkgdesc="Security gateway for AI agents with credential isolation and policy-gated execution"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/wardgate_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/wardgate_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('709e6e5e00d21dac4c62177553a28b9474697da53e9f7ebfd475503902de2273')
-sha256sums_aarch64=('e127471228c42545b4696e884b2267c8b466fdb3ff4562331dc0762545753dd8')
+sha256sums_x86_64=('3a2c38b2848818c2c5005d62e35550f79934b324d873cbea9d8d0fc633cdaf26')
+sha256sums_aarch64=('d2abdd9aa859190c81b711072f7ca37b0b8af72277db12d0a741f62bf47bcdd5')
 
 package() {
   install -Dm755 "wardgate" "${pkgdir}/usr/bin/wardgate"
