@@ -2,14 +2,14 @@
 
 pkgname=termgram
 pkgver=0.1.52
-pkgrel=1
+pkgrel=2
 pkgdesc="A lightweight, keyboard-first Telegram client for the terminal"
 arch=('x86_64' 'aarch64')
 url="https://github.com/iebb/termgram"
 license=('MIT')
 depends=(
     'glibc'
-    'gcc-libs'
+    'libgcc'
 )
 makedepends=('cargo')
 optdepends=('xdg-utils: open files and links')
