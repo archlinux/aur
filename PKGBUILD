@@ -8,7 +8,7 @@ _upstream_ver=${pkgver/beta./-beta.}
 pkgdesc='UI enhancements and local usage telemetry for Google Antigravity'
 arch=('any')
 url='https://github.com/WhiteBr1ck/agy-powertools'
-license=('MIT')
+license=('MIT AND Apache-2.0 AND Zlib')
 depends=('antigravity>=2.33' 'nodejs>=22.13' 'sh')
 optdepends=('libsecret: Secret Service integration for multiple accounts')
 provides=("${_pkgname}=${pkgver}")

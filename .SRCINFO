@@ -5,7 +5,7 @@ pkgbase = agy-powertools-beta
 	url = https://github.com/WhiteBr1ck/agy-powertools
 	install = agy-powertools.install
 	arch = any
-	license = MIT
+	license = MIT AND Apache-2.0 AND Zlib
 	depends = antigravity>=2.33
 	depends = nodejs>=22.13
 	depends = sh
