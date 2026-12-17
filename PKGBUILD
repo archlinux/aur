@@ -2,7 +2,7 @@
 
 pkgbase=gemmul8
 pkgname=('gemmul8-cuda' 'gemmul8-rocm')
-pkgver=3.5.4
+pkgver=3.5.7
 pkgrel=1
 arch=('x86_64' 'aarch64')
 pkgdesc='emulating GEMM using low-precision matrix engines, including int8 and fp8'
@@ -12,7 +12,7 @@ license=('MIT')
 source=(
 	"${url}/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('8bb14aaa60d9f513bcd70e06ef9c74f59f485948d82503f3cde3be5e978d81f0')
+sha256sums=('bd069b12cbe4aaf0595da47ce8cc8b5828c1199443e960a53267b4c1413b4ea0')
 
 options=(staticlibs)
 
