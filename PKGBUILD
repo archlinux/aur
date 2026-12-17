@@ -1,5 +1,5 @@
 pkgname=xerabora
-pkgver=2.5.0
+pkgver=2.6.0
 pkgrel=1
 pkgdesc="Desktop RetroAchievements client with live tracking for a real PlayStation 2 through a patched Open PS2 Loader"
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ source=("git+https://github.com/hacan359/xerabora.git#tag=v$pkgver"
         "git+https://github.com/RetroAchievements/rcheevos.git"
         "xerabora.service"
         "xerabora.desktop")
-sha256sums=('b85a3353aeb373fa2619f8d2821be11df925c30b69a2453cd242bafb94b64f34'
+sha256sums=('3515c1787aa7b2ba00966be5921e73f5cf885f96474b263dd8c4ea458c63aa7d'
             'SKIP'
             '10893d77fcac28ab2e90729d7fd22e652cb24669bed101f67d95ed7a9a492772'
             'de1f8e91560ee89b6ed3e259fbd1119cbab9daccf10c543e2078fbb6637ad673')
