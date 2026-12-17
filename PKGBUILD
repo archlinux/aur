@@ -7,7 +7,7 @@ pkgbase=nzbget-git
 pkgdesc="Download from Usenet using .nzb files (testing release)"
 pkgname=nzbget-git
 pkgrel=1
-pkgver=27.0.0.r2856.5b6749b7
+pkgver=27.0.0.r2861.24373a34
 
 arch=('x86_64')
 install=nzbget.install
