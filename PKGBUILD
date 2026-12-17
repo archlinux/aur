@@ -1,5 +1,5 @@
 pkgname=fuoevolve
-pkgver=1.6.3
+pkgver=1.7.2
 pkgrel=1
 pkgdesc='Open-source cross-platform music player based on FeelUOwn'
 arch=('x86_64')
@@ -29,7 +29,7 @@ makedepends=(
   'xorg-server-xvfb'
 )
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/feeluown/FuoEvolve/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('ccaafc6f1c1fc6eb7e1a81e57bd87cd37ed24303179ef66ca1e52f3d564c7c4e')
+sha256sums=('d56c6c25d093f33b3e8d23218f1af94ce55056b6c5e548ee323e21f3305b8e13')
 
 build() {
   cd "FuoEvolve-${pkgver}"
@@ -39,7 +39,7 @@ build() {
   export FUOEVOLVE_PACKAGE_VERSION="${pkgver}"
   export FUOEVOLVE_DESKTOP_CHANNEL='stable'
   export FUOEVOLVE_DESKTOP_VERSION_LABEL="${pkgver}"
-  export FUOEVOLVE_COMMIT_SHA='23623f20871af9f7d556f80e69b0ef954ccb266c'
+  export FUOEVOLVE_COMMIT_SHA='35e3371fb346545fefdef9fc3a7b33e2e58f1822'
 
   chmod +x gradlew
 
