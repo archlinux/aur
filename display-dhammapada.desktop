@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Dhammapada
+GenericName=Buddhist Scripture Verses
+Comment=Read verses from the Dhammapada
+Exec=display-dhammapada --gui
+Icon=accessories-dictionary
+Terminal=false
+Categories=Education;Literature;
+Keywords=buddhism;pali;verses;fortune;

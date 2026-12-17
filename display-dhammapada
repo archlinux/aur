@@ -4,7 +4,7 @@ shopt -s extglob
 
 export PATH="/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:${PATH:-}"
 
-USAGE="Usage: display-dhammapada [OPTION | NUMBER] [TRANSLATION]
+USAGE="Usage: display-dhammapada [OPTION | NUMBER] [TRANSLATION] [-g | gui | --gui]
 
 Display verses from the Dhammapada (Theravada Pali Canon) using fortune(6).
 
@@ -13,6 +13,7 @@ Options:
   1-423            Display a specific verse (or grouped verse block) by number
   all              Display the entire Dhammapada
   about            Display Dhammapada background and translation notes
+  -g, gui, --gui   Display output in a Zenity graphical dialog (falls back to terminal)
   -h, --help       Display this help message
 
 Translations:
@@ -22,7 +23,7 @@ Translations:
   -pl, pl          Use Polish language translation
   -de, de          Use German language translation
 
-(C) December 2025 by bodhi.zazen <bodhi.zazen@proton.me> and contributors.
+(C) December 2025-2026 by bodhi.zazen <bodhi.zazen@proton.me> and contributors.
 Copying policy: GPL v3. No warranty.
 "
 
@@ -58,11 +59,37 @@ usage_err() {
   exit 1
 }
 
-# Verify required dependencies
+USE_GUI=0
+ARGS=()
+for arg in "$@"; do
+  case "$arg" in
+    -g|gui|--gui) USE_GUI=1 ;;
+    *) ARGS+=("$arg") ;;
+  esac
+done
+
+if (( USE_GUI == 1 )); then
+  if [[ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]] && command -v zenity >/dev/null 2>&1; then
+    while true; do
+      text="$("$0" "${ARGS[@]}" | sed 's/\x1b\[[0-9;]*m//g')"
+      action="$(printf '%s\n' "$text" | zenity --text-info \
+        --title="Dhammapada" \
+        --font="Monospace 10" \
+        --width=720 \
+        --height=450 \
+        --ok-label="Close" \
+        --extra-button="Next" 2>/dev/null)" || true
+      [[ "$action" != "Next" ]] && break
+    done
+    exit 0
+  fi
+fi
+
+set -- "${ARGS[@]}"
+
 FORTUNE=$(command -v fortune) || { printf "Error: fortune-mod is required.\n" >&2; exit 1; }
 GAWK=$(command -v gawk) || { printf "Error: gawk is required.\n" >&2; exit 1; }
 
-# Locate fortune data directory across Fedora, Debian/Ubuntu, Arch, and /usr/local
 F_DIR="$( ("$FORTUNE" -f 2>&1 || true) | "$GAWK" 'NR == 1 {print $NF}' )"
 F_PATH=""
 for candidate in \
@@ -108,10 +135,7 @@ set_trans() {
     -m|m)   TRANS="dhammapada.m" ;;
     -de|de) TRANS="dhammapada.de" ;;
     -pl|pl) TRANS="dhammapada.pl" ;;
-    *)
-      #should never reach this, bad kitty
-      usage_err
-      ;;
+    *)      usage_err ;;
   esac
 
   if [[ ! -f "$F_PATH/$TRANS" || ! -r "$F_PATH/$TRANS" ]]; then
@@ -150,7 +174,6 @@ map_verse() {
   local verse="$1"
   local idx=1
   local i
-
   for (( i = 1; i < ${#VERSE_STARTS[@]}; i++ )); do
     if (( verse >= VERSE_STARTS[i] )); then
       idx="$i"
@@ -158,7 +181,6 @@ map_verse() {
       break
     fi
   done
-
   get_verse "$idx"
 }
 
@@ -178,77 +200,43 @@ run_action() {
 
   if [[ "$trans_arg" == "-b" || "$trans_arg" == "b" ]]; then
     case "$act_arg" in
-      "")
-        show_both "$((RANDOM % 423 + 1))"
-        exit 0
-        ;;
-      [1-9]*([0-9]))
-        clamp_verse "$act_arg"
-        show_both "$LINE_NUM"
-        exit 0
-        ;;
-      *)
-        usage_err
-        ;;
+      "")            show_both "$((RANDOM % 423 + 1))"; exit 0 ;;
+      [1-9]*([0-9])) clamp_verse "$act_arg"; show_both "$LINE_NUM"; exit 0 ;;
+      *)             usage_err ;;
     esac
   fi
 
   set_trans "$trans_arg"
   case "$act_arg" in
-    "")
-      "$FORTUNE" "$F_PATH/$TRANS"
-      exit 0
-      ;;
-    [1-9]*([0-9]))
-      clamp_verse "$act_arg"
-      map_verse "$LINE_NUM"
-      exit 0
-      ;;
-    all)
-      "$GAWK" '!/^%$/ && !/-- (Richard|Muller)/' "$F_PATH/$TRANS"
-      exit 0
-      ;;
+    "")            "$FORTUNE" "$F_PATH/$TRANS"; exit 0 ;;
+    [1-9]*([0-9])) clamp_verse "$act_arg"; map_verse "$LINE_NUM"; exit 0 ;;
+    all)           "$GAWK" '!/^%$/ && !/-- (Richard|Muller)/' "$F_PATH/$TRANS"; exit 0 ;;
     about)
       if [[ -f "$F_PATH/$TRANS.about" && -r "$F_PATH/$TRANS.about" ]]; then
-        cat "$F_PATH/$TRANS.about"
-        exit 0
+        cat "$F_PATH/$TRANS.about"; exit 0
       else
         printf "Error: Translation notes not found (%s/%s.about).\n" "$F_PATH" "$TRANS" >&2
         exit 1
       fi
       ;;
-    *)
-      #should never reach this, bad kitty
-      usage_err
-      ;;
+    *) usage_err ;;
   esac
 }
 
-if (( $# > 2 )); then
-  usage_err
-fi
-
-if (( $# == 0 )); then
-  run_action "$(default_lang_flag)" ""
-fi
+if (( $# > 2 )); then usage_err; fi
+if (( $# == 0 )); then run_action "$(default_lang_flag)" ""; fi
 
 if (( $# == 1 )); then
   case "$1" in
-    -h|--help)
-      printf "%s" "$USAGE"
-      exit 0
-      ;;
+    -h|--help) printf "%s" "$USAGE"; exit 0 ;;
     *)
-      if is_trans_flag "$1"; then
-        run_action "$1" ""
-      else
-        run_action "$(default_lang_flag)" "$1"
+      if is_trans_flag "$1"; then run_action "$1" ""
+      else run_action "$(default_lang_flag)" "$1"
       fi
       ;;
   esac
 fi
 
-# Two arguments ($# == 2): support both [TRANSLATION] [ACTION] and [ACTION] [TRANSLATION]
 if is_trans_flag "$1" && ! is_trans_flag "$2"; then
   run_action "$1" "$2"
 elif ! is_trans_flag "$1" && is_trans_flag "$2"; then
