@@ -1,6 +1,6 @@
 pkgbase = unifiedsysmon-bin
 	pkgdesc = System monitor and port scanner desktop app with multi-server support
-	pkgver = 2.3.0
+	pkgver = 2.3.1
 	pkgrel = 1
 	url = https://github.com/BibekTripathy/unifiedSysMon
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = unifiedsysmon-bin
 	conflicts = unifiedsysmon
 	options = !strip
 	options = !debug
-	source = unifiedsysmon-bin-2.3.0.deb::https://github.com/BibekTripathy/unifiedSysMon/releases/download/v2.3.0/unifiedSysMon_2.3.0_amd64.deb
-	sha256sums = b54611a8d68a44522f53abfa21f942b7846999c88276031422e954294ab076f0
+	source = unifiedsysmon-bin-2.3.1.deb::https://github.com/BibekTripathy/unifiedSysMon/releases/download/v2.3.1/unifiedSysMon_2.3.1_amd64.deb
+	sha256sums = 2a418c8cb13e6bf9b5a677795f8e9878952542dfd39d3b3d66fd8d87d2bcd21f
 
 pkgname = unifiedsysmon-bin
