@@ -29,8 +29,6 @@ prepare() {
   sed -i 's/^CPPFLAGS =/CPPFLAGS +=/' config.mk
   sed -i 's/^CFLAGS =/CFLAGS +=/' config.mk
   sed -i 's/^LDFLAGS =/LDFLAGS +=/' config.mk
-  # -s entfernen: makepkg strippt selbst und extrahiert sonst kein Debug-Split
-  sed -i '/^LDFLAGS +=/s/-s //' config.mk
 }
 
 build() {

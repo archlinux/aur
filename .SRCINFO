@@ -1,6 +1,6 @@
 pkgbase = sarbs-slock-git
 	pkgdesc = Einfache Bildschirmsperre für X11
-	pkgver = 2026.08.07.r2.ga8b7b43
+	pkgver = 2026.12.15.r8.gaebb0a3
 	pkgrel = 1
 	url = https://codeberg.org/Sergius/slock
 	install = sarbs-slock-git.install
