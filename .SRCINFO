@@ -1,6 +1,6 @@
 pkgbase = airhand-bin
 	pkgdesc = High-performance, low-latency remote desktop over QUIC
-	pkgver = 0.4.7
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/sqlpxc/airhand
 	arch = x86_64
@@ -29,10 +29,10 @@ pkgbase = airhand-bin
 	provides = airhand
 	conflicts = airhand
 	conflicts = airhand-bin
-	noextract = Airhand_0.4.7_linux-x64.deb
+	noextract = Airhand_0.5.1_linux-x64.deb
 	options = !strip
 	options = !debug
-	source = Airhand_0.4.7_linux-x64.deb::https://github.com/sqlpxc/airhand/releases/download/v0.4.7/Airhand_0.4.7_linux-x64.deb
-	sha256sums = d803beabba20431c423e2b21b28731d248ca0145324bfd271da1ff752d5f066b
+	source = Airhand_0.5.1_linux-x64.deb::https://github.com/sqlpxc/airhand/releases/download/v0.5.1/Airhand_0.5.1_linux-x64.deb
+	sha256sums = 3619ec3a592da57a1295c3391457c7b32a1d54160fd08bd9cc2ebbf0ef0a0891
 
 pkgname = airhand-bin
