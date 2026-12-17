@@ -66,6 +66,9 @@ package() {
   # with `module "qs.<Name>" is not installed`.
   cp -r shell.qml greeter.qml Commons Services Modules Widgets Assets bin "$dest/"
 
+  # The settings panel's Home and About tabs read this, since there's no .git to ask here.
+  echo "v$pkgver" > "$dest/version"
+
   # bin/ holds a couple of Python/bash helper scripts crux shells out to
   # (matugen post-hooks, wallpaper-picker glue) — keep them executable.
   find "$dest/bin" -maxdepth 1 -type f -exec chmod 755 {} \;
