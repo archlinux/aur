@@ -27,9 +27,9 @@ options=('!strip')
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[0]}.tar.gz")
 source_i686=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[1]}.tar.gz")
 source_aarch64=("${_appname}-${arch[2]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[2]}.tar.gz")
-sha256sums_x86_64=('e716f612654bb9ff67f530b70c3327f722051b7e466b53720e78fae4a1f89297')
-sha256sums_i686=('ca4e18f0720dc7f6782d4f3c5533ff0545317bc1b5c17a4763461887a27cd896')
-sha256sums_aarch64=('b0c63225bd619120574427ac49be1f9c1048639219ede03fc76d55b1b5e6b005')
+sha256sums_x86_64=('92dc24fec61cf8021704590cd2a8db96eea714c210f4b5d5fc6ede8a31653fba')
+sha256sums_i686=('49e6160f696141bf497dd3fcf1fc41d079e660f35839a9e62872c57f70afde1d')
+sha256sums_aarch64=('e195faa3e99b1ce5b850de0dbacc1e0c95fc59cd04e1f3063a3ef65ce5d56fbd')
 
 
 package() {
