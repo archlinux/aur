@@ -1,7 +1,7 @@
 # Maintainer: Timur Bagautdinov <mr.bagautdinov14 at gmail dot com>
 
 pkgname="voxelcore"
-pkgver=0.33.0
+pkgver=0.33.1
 pkgrel=1
 pkgdesc="Minecraft-like game engine in C++ with OpenGL"
 url="https://github.com/MihailRis/$pkgname"
@@ -15,7 +15,7 @@ source=(
     "voxelcore.sh"
 )
 sha256sums=(
-    "50908cb8ef884a2239327cb2c02d8ea2dd78b59d57a510529156dbb11912aae3"
+    "5c045f01630423e925d96dc359762e08068d63540302888ce1d25eddd286c0c0"
     "b74faf05a669b42e743c39b62eb65078c86ae67beb06477901787a8cffd2c62c"
 )
 
