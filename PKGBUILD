@@ -1,22 +1,22 @@
 # Maintainer: Kanehekili <kanehekili.media@gmail.com>
 pkgname=easyplayer
-pkgver=1.7.1
+pkgver=1.8.0
 pkgrel=1
 pkgdesc="Simple video and audio player based on mpv"
 url="https://github.com/kanehekili/EasyPlayer"
 license=('GPL-2.0-or-later')
 depends=('python-pyqt6' 'qt6-svg' 'mpv' 'ffmpeg')
-optdepends=('python-numpy: spectrum analyzer')
+optdepends=('python-numpy: spectrum analyzer' 'exiv2: lossless picture rotation')
 arch=('x86_64' 'aarch64')
-source=(https://github.com/kanehekili/EasyPlayer/releases/download/1.7.1/easyplayer1.7.1.tar)
-sha256sums=(cba7ddef7c016a5cb0ee2e0e3ea8eeee1ec330687b0025767e0d14a536dfa679)
+source=(https://github.com/kanehekili/EasyPlayer/releases/download/1.8.0/easyplayer1.8.0.tar)
+sha256sums=(d1c6da6ea323bc73bebfa4140ac00b2ce30363ae2dc7774f17c420e7258b8142)
 
 package() {
   cd "${srcdir}/easyplayer"
 
   install -Dm 644 *.py           -t "${pkgdir}/opt/easyplayer"
   install -Dm 755 EasyPlayer.py  -t "${pkgdir}/opt/easyplayer"
-  find icons lib -type f \
+  find icons lib i18n -type f \
     -exec install -Dm 644 "{}" "${pkgdir}/opt/easyplayer/{}" \;
 
   install -Dm 644 *.desktop -t "${pkgdir}/usr/share/applications"
