@@ -1,6 +1,6 @@
 pkgbase = riptide-browser-bin
 	pkgdesc = Keyboard-driven web browser with vim-like bindings, built on CEF
-	pkgver = 0.27.0
+	pkgver = 0.27.1
 	pkgrel = 1
 	url = https://joshzcold.github.io/riptide/
 	arch = x86_64
@@ -30,7 +30,7 @@ pkgbase = riptide-browser-bin
 	conflicts = riptide-bin
 	options = !strip
 	options = !debug
-	source = https://github.com/joshzcold/riptide/releases/download/v0.27.0/riptide-0.27.0-linux-x86_64.tar.gz
-	sha256sums = 50c8807521065c4111e587b5454d5aeb5bd40030142b35b35807f7f57de2a2cf
+	source = https://github.com/joshzcold/riptide/releases/download/v0.27.1/riptide-0.27.1-linux-x86_64.tar.gz
+	sha256sums = 8b4cdce59e6275671f43437911c78407cc298c4c0afc64ea87a9cf96157f854c
 
 pkgname = riptide-browser-bin
