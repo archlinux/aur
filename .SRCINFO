@@ -1,6 +1,6 @@
 pkgbase = kodama-bin
 	pkgdesc = Typst-friendly static Zettelkasten site generator
-	pkgver = 1.4.1
+	pkgver = 1.4.2
 	pkgrel = 1
 	url = https://github.com/kodama-community/kodama
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = kodama-bin
 	provides = kodama
 	conflicts = kodama
 	options = !debug
-	source = kodama-bin-1.4.1-LICENSE::https://raw.githubusercontent.com/kodama-community/kodama/v1.4.1/LICENSE
+	source = kodama-bin-1.4.2-LICENSE::https://raw.githubusercontent.com/kodama-community/kodama/v1.4.2/LICENSE
 	sha256sums = 8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b
-	source_x86_64 = kodama-bin-1.4.1-x86_64.tar.gz::https://github.com/kodama-community/kodama/releases/download/v1.4.1/kodama-v1.4.1-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = a8731e1aa5ef8327760aef202ae7697e455cdfc27f61591128da9976f95cfa9d
-	source_aarch64 = kodama-bin-1.4.1-aarch64.tar.gz::https://github.com/kodama-community/kodama/releases/download/v1.4.1/kodama-v1.4.1-aarch64-unknown-linux-musl.tar.gz
-	sha256sums_aarch64 = 52e1b3fa105bcae1f003cf239d0b2ce3cbdc0ae61c436f8de8b45597faf5d3ee
+	source_x86_64 = kodama-bin-1.4.2-x86_64.tar.gz::https://github.com/kodama-community/kodama/releases/download/v1.4.2/kodama-v1.4.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = f32f9f7a329bb9287e7138c670c497ba148ab658652d17f3639772999bae365a
+	source_aarch64 = kodama-bin-1.4.2-aarch64.tar.gz::https://github.com/kodama-community/kodama/releases/download/v1.4.2/kodama-v1.4.2-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 979bf7fb5f9428b0e8b7cdad491cc48c37068a941e69f2d3a2bf163ea5c6bbaf
 
 pkgname = kodama-bin
