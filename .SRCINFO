@@ -1,6 +1,6 @@
 pkgbase = v2raya
 	pkgdesc = A web GUI client of Project V which supports VMess, VLESS, Shadowsocks, Trojan, TUIC, Juicity and AnyTLSs
-	pkgver = 2.5.17
+	pkgver = 2.5.18
 	pkgrel = 1
 	url = https://github.com/v2rayA/v2rayA
 	arch = i686
@@ -17,8 +17,8 @@ pkgbase = v2raya
 	makedepends = yarn
 	depends = glibc
 	backup = etc/default/v2raya
-	source = v2raya-2.5.17.tar.gz::https://github.com/v2rayA/v2rayA/archive/refs/tags/v2.5.17.tar.gz
-	sha256sums = f689126110342a6518bdad69da104e47ddce35c93dd9d78d3905693a42d03ee1
+	source = v2raya-2.5.18.tar.gz::https://github.com/v2rayA/v2rayA/archive/refs/tags/v2.5.18.tar.gz
+	sha256sums = a89790eff0aacd086a04598eff10b6245088c811deca9206f4c0e574e6d261e1
 
 pkgname = v2raya
 	depends = glibc

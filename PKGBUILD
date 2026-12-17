@@ -1,7 +1,7 @@
 # Maintainer: mzz2017 <mzz@tuta.io>
 
 pkgname=v2raya
-pkgver=2.5.17
+pkgver=2.5.18
 pkgrel=1
 pkgdesc="A web GUI client of Project V which supports VMess, VLESS, Shadowsocks, Trojan, TUIC, Juicity and AnyTLSs"
 arch=('i686' 'pentium4' 'x86_64' 'arm' 'armv7h' 'armv6h' 'aarch64' 'loong64')
@@ -10,7 +10,7 @@ license=('AGPL3')
 depends=('glibc')
 makedepends=('go>=2:1.26.0-1' 'nodejs>=24' 'yarn')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/v2rayA/v2rayA/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f689126110342a6518bdad69da104e47ddce35c93dd9d78d3905693a42d03ee1')
+sha256sums=('a89790eff0aacd086a04598eff10b6245088c811deca9206f4c0e574e6d261e1')
 backup=("etc/default/v2raya")
 
 build() {
