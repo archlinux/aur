@@ -1,6 +1,6 @@
 pkgbase = oasdiff
 	pkgdesc = Diff and breaking changes for OpenAPI specifications
-	pkgver = 1.45.0
+	pkgver = 1.46.0
 	pkgrel = 1
 	url = https://github.com/oasdiff/oasdiff
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = oasdiff
 	checkdepends = git
 	makedepends = go
 	depends = glibc
-	source = oasdiff-1.45.0.tar.gz::https://github.com/oasdiff/oasdiff/archive/refs/tags/v1.45.0.tar.gz
-	sha256sums = 0b236d10273e1ebb8fb430fb69ec81aa540c6f3b3bac174a4b00d67cd26ed03e
+	source = oasdiff-1.46.0.tar.gz::https://github.com/oasdiff/oasdiff/archive/refs/tags/v1.46.0.tar.gz
+	sha256sums = 2fc28f728da8984cad4deb89d0a7a153417f99afa18db11cbd5c77342dacf46b
 
 pkgname = oasdiff
