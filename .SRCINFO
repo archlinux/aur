@@ -1,13 +1,13 @@
 pkgbase = wps-office-cn
 	pkgdesc = Kingsoft Office (WPS Office) CN version - an office productivity suite
 	pkgver = 12.1.2.30327
-	pkgrel = 2
+	pkgrel = 3
 	url = https://linux.wps.cn
 	arch = x86_64
 	license = LicenseRef-WPS-EULA
 	options = !emptydirs
 	options = !debug
-	source_x86_64 = wps-office_12.1.2.30327_amd64.deb::https://wps-linux-personal.wpscdn.cn/wps/download/ep/Linux2023/30327/wps-office_12.1.2.30327.AK.preread.sw.Personal_873350_amd64.deb?t=1797404076&k=5ace070e9b4f5e0c43fe1edfaecbb625
+	source_x86_64 = wps-office_12.1.2.30327_amd64.deb::https://wps-linux-personal.wpscdn.cn/wps/download/ep/Linux2023/30327/wps-office_12.1.2.30327.AK.preread.sw.Personal_873350_amd64.deb?t=1797491450&k=2aca10d50ac3aaa1cd4818854e9df73b
 	sha256sums_x86_64 = 7b3b25acb55f66471981e2884990c235013feb097214e833815eb6cc19e988be
 
 pkgname = wps-office-cn

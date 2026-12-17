@@ -10,7 +10,7 @@
 pkgbase=wps-office-cn
 pkgname=('wps-office-cn' 'wps-office-mime-cn' 'wps-office-mui-zh-cn')
 pkgver=12.1.2.30327
-pkgrel=2
+pkgrel=3
 pkgdesc="Kingsoft Office (WPS Office) CN version - an office productivity suite"
 #arch=('x86_64' 'aarch64')
 arch=('x86_64')
@@ -45,6 +45,9 @@ prepare() {
     cd "${srcdir}/usr/bin"
     sed -i 's|/opt/kingsoft/wps-office|/usr/lib|' *
     [[ "$CARCH" = "aarch64" ]] && sed -i '2a export LD_PRELOAD=/usr/lib/libfreetype.so' *
+
+    cd "${srcdir}/usr/share/applications"
+    sed -i 's|/opt/kingsoft/wps-office|/usr/lib|' *.desktop
 
 #   cd "${srcdir}/usr/share/icons/hicolor"
 #   for _file in ./*; do
