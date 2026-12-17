@@ -1,6 +1,6 @@
 pkgbase = rustmius-bin
 	pkgdesc = Fast, native, open-source SSH client and host manager for Linux (precompiled binary)
-	pkgver = 3.1.2
+	pkgver = 3.2.0
 	pkgrel = 1
 	url = https://github.com/Cleboost/Rustmius
 	arch = x86_64
@@ -17,10 +17,10 @@ pkgbase = rustmius-bin
 	source = org.rustmius.Rustmius.desktop::https://raw.githubusercontent.com/Cleboost/Rustmius/refs/heads/master/packages/org.rustmius.Rustmius.desktop
 	source = rustmius.png::https://raw.githubusercontent.com/Cleboost/Rustmius/refs/heads/master/packages/rustmius.png
 	source = LICENSE::https://raw.githubusercontent.com/Cleboost/Rustmius/refs/heads/master/LICENSE
-	source = rustmius-3.1.2-x86_64::https://github.com/Cleboost/Rustmius/releases/download/v3.1.2/rustmius-x86_64
+	source = rustmius-3.2.0-x86_64::https://github.com/Cleboost/Rustmius/releases/download/v3.2.0/rustmius-x86_64
 	sha256sums = 1498673b59f13bdd2a5beb43d72fc8e9330599324f9a4d70bd52e1d303ad9959
 	sha256sums = c8c9adc6e26cc54f2b8d8ce41a093b71b5e9e4338d6e278803d87d2a6e94422d
 	sha256sums = 8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
-	sha256sums = fc8e410b213b20dc38334744c545f989fe1883a68f38cbbf0bbc0a2b43c8af12
+	sha256sums = 6e518168d138620b874e3d6ec32248004ffa45a94be0b96aaa82ed26b30da119
 
 pkgname = rustmius-bin
