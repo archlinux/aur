@@ -2,7 +2,7 @@
 
 pkgname=v2raya-bin
 _pkgname=v2raya
-pkgver=2.5.17
+pkgver=2.5.18
 pkgrel=1
 pkgdesc="A web GUI client of Project V which supports VMess, VLESS, Shadowsocks, Trojan, TUIC, Juicity and AnyTLSs"
 arch=('i686' 'x86_64' 'armv7h' 'aarch64' 'loong64')
@@ -28,11 +28,11 @@ source_loong64=(
     "installer_archlinux_loongarch64_${pkgver}.pkg.tar.zst::https://github.com/v2rayA/v2rayA/releases/download/v${pkgver}/installer_archlinux_loongarch64_${pkgver}.pkg.tar.zst"
 )
 
-sha256sums_i686=('d99b8b9b3e3e88585f6d5af3aaa46e33a15e799c98f73218a1a6c700738ecd3e')
-sha256sums_x86_64=('f9dcb663a345cc08f6bc0f87c26d29810dc605026378de1928c02aedc61e4625')
-sha256sums_armv7h=('6bb22d2a3337a8f723b5fd1494dadde4eaa10ef29731ccf308795569da36d6c8')
-sha256sums_aarch64=('21fd67237dafb3116485ddcd3d7ee26fc5cd6e09af1c854e728b39c8d0e4645f')
-sha256sums_loong64=('0dcda8200532774fd456dcf11cc3473da9cac297fd06ee966b2c0ca59ba649c4')
+sha256sums_i686=('a963ab25b24f41e538a3d83e6ec30e6644f4a96daf96cf0dca6389c761b1b877')
+sha256sums_x86_64=('144a288b25d0624c1f23494889d0510a13e35d6577a33be5a1cf69168adbec4e')
+sha256sums_armv7h=('ef868c6d4c5c0d9832b3821e39419c6da668323d4163f5c25a5b2d660f6d86ff')
+sha256sums_aarch64=('776664934953e11eb22531d33ebb68f94373302599a8c5e67a4c8f363ca6dbdd')
+sha256sums_loong64=('4d442333564ddf4fc9859576e39ecb07bb92a262b204c4053f435d4ebd5d4d80')
 
 package() {
     depends+=('v2ray-domain-list-community' 'v2ray-geoip')
