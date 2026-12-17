@@ -1,13 +1,13 @@
 pkgbase = zoyi_gui
 	pkgdesc = Desktop app for the ZOYI ZT703S and ZT706S scopemeters running OpenOSC firmware
-	pkgver = 0.1.13
+	pkgver = 0.1.27
 	pkgrel = 1
 	url = https://github.com/fletto2/zoyi_gui
 	arch = any
 	license = MIT
 	depends = qt6-base
 	depends = qt6-serialport
-	source = zoyi_gui-0.1.13.tar.gz::https://github.com/fletto2/zoyi_gui/archive/v0.1.13.tar.gz
-	sha256sums = 00a04ed976a20dd840431c217e9048828de1a865ad43d6784b24a155c4382191
+	source = zoyi_gui-0.1.27.tar.gz::https://github.com/fletto2/zoyi_gui/archive/v0.1.27.tar.gz
+	sha256sums = fbdae4f5247908963359d8a1cacf8c183cd549defc9bd43a12c0631982fccd4d
 
 pkgname = zoyi_gui
