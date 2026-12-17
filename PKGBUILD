@@ -2,9 +2,9 @@
 # Maintainer: bnema <b at bnema dot dev>
 
 pkgname='neferwl-bin'
-pkgver=0.19.0
+pkgver=0.20.0
 pkgrel=1
-pkgdesc='A Wayland compositor that spends its frames on your apps, not on itself'
+pkgdesc='A Vulkan-based tiling Wayland compositor written in Go without cgo'
 url='https://git.bnema.dev/neferwl'
 arch=('aarch64' 'x86_64')
 license=('AGPL-3.0-only')
@@ -15,10 +15,10 @@ optdepends=('xorg-xwayland: X11 apps (built-in window manager)' 'foot: default t
 install=neferwl.install
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://git.bnema.dev/neferwl/releases/download/v${pkgver}/neferwl_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('4517c4e4f76e05344d0c8a3ee622add7fb9fc464801978c9ad0180670f3a37e9')
+sha256sums_aarch64=('95ff53881b41865315857bdaecdbf16563480d7cb83753b0ac6dbe95933def5f')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://git.bnema.dev/neferwl/releases/download/v${pkgver}/neferwl_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('24af4ec31d85da0b1136d6576ebdad407e4fcd4f470778ec5675393c060e2fca')
+sha256sums_x86_64=('fcb684c0e71a9e84ba63e489f7d3e870cb8f6b1b507b9acb15cad7f37fe5079d')
 
 package() {
   install -Dm755 ./neferwl "${pkgdir}/usr/bin/neferwl"

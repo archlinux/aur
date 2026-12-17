@@ -1,6 +1,6 @@
 pkgbase = neferwl-bin
-	pkgdesc = A Wayland compositor that spends its frames on your apps, not on itself
-	pkgver = 0.19.0
+	pkgdesc = A Vulkan-based tiling Wayland compositor written in Go without cgo
+	pkgver = 0.20.0
 	pkgrel = 1
 	url = https://git.bnema.dev/neferwl
 	install = neferwl.install
@@ -27,9 +27,9 @@ pkgbase = neferwl-bin
 	provides = neferwl
 	conflicts = neferwl
 	conflicts = neferwl-git
-	source_aarch64 = neferwl-bin_0.19.0_aarch64.tar.gz::https://git.bnema.dev/neferwl/releases/download/v0.19.0/neferwl_0.19.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 4517c4e4f76e05344d0c8a3ee622add7fb9fc464801978c9ad0180670f3a37e9
-	source_x86_64 = neferwl-bin_0.19.0_x86_64.tar.gz::https://git.bnema.dev/neferwl/releases/download/v0.19.0/neferwl_0.19.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 24af4ec31d85da0b1136d6576ebdad407e4fcd4f470778ec5675393c060e2fca
+	source_aarch64 = neferwl-bin_0.20.0_aarch64.tar.gz::https://git.bnema.dev/neferwl/releases/download/v0.20.0/neferwl_0.20.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 95ff53881b41865315857bdaecdbf16563480d7cb83753b0ac6dbe95933def5f
+	source_x86_64 = neferwl-bin_0.20.0_x86_64.tar.gz::https://git.bnema.dev/neferwl/releases/download/v0.20.0/neferwl_0.20.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = fcb684c0e71a9e84ba63e489f7d3e870cb8f6b1b507b9acb15cad7f37fe5079d
 
 pkgname = neferwl-bin
