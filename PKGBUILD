@@ -3,7 +3,7 @@
 # Contributor: Will Handley <wh260@cam.ac.uk> (aur.archlinux.org/account/wjhandley)
 _base=ripser
 pkgname=python-${_base}
-pkgver=0.6.16
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="A Lean Persistent Homology Library for Python"
 arch=(x86_64)
@@ -14,7 +14,7 @@ makedepends=(python-build python-installer python-setuptools python-wheel cython
 checkdepends=(python-pytest)
 changelog=CHANGELOG.md
 source=(${_base}.py-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('67f856960f4211149d27f6ad45be39b34507d119cf490d9435049ae2de8da06ff6a45431e32f4c877f8cd86f5f256bdc2b2c0217f15039fddb33090f74f4f64a')
+sha512sums=('ca0affe8865ce4b1d8701d96ed2d1cde87f6bac93abfae11efcd37c8741858889e34dc973256988f3cf34da66e309086b29bbf321eb0cdb22c9d3cccbb0b93a2')
 
 build() {
   cd ${_base}.py-${pkgver}

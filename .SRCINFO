@@ -1,6 +1,6 @@
 pkgbase = python-ripser
 	pkgdesc = A Lean Persistent Homology Library for Python
-	pkgver = 0.6.16
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/scikit-tda/ripser.py
 	changelog = CHANGELOG.md
@@ -13,7 +13,7 @@ pkgbase = python-ripser
 	makedepends = python-wheel
 	makedepends = cython
 	depends = python-persim
-	source = ripser.py-0.6.16.tar.gz::https://github.com/scikit-tda/ripser.py/archive/v0.6.16.tar.gz
-	sha512sums = 67f856960f4211149d27f6ad45be39b34507d119cf490d9435049ae2de8da06ff6a45431e32f4c877f8cd86f5f256bdc2b2c0217f15039fddb33090f74f4f64a
+	source = ripser.py-0.7.0.tar.gz::https://github.com/scikit-tda/ripser.py/archive/v0.7.0.tar.gz
+	sha512sums = ca0affe8865ce4b1d8701d96ed2d1cde87f6bac93abfae11efcd37c8741858889e34dc973256988f3cf34da66e309086b29bbf321eb0cdb22c9d3cccbb0b93a2
 
 pkgname = python-ripser
