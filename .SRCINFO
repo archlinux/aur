@@ -1,6 +1,6 @@
 pkgbase = pear-music-bin
 	pkgdesc = Apple Music client with Avalonia and native Wayland/Vulkan interfaces
-	pkgver = 0.1+git41.d69ae8b
+	pkgver = 0.1+git42.034299b
 	pkgrel = 1
 	url = https://github.com/novesce/pear-music
 	arch = x86_64
@@ -60,13 +60,13 @@ pkgbase = pear-music-bin
 	optdepends = libsecret: remember Apple Music and Last.fm connections
 	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean text
 	optdepends = vulkan-driver: GPU support for the native Wayland player
-	provides = pear-music=0.1+git41.d69ae8b
+	provides = pear-music=0.1+git42.034299b
 	conflicts = pear-music
-	noextract = pear-music_0.1+git41.d69ae8b_amd64.deb
+	noextract = pear-music_0.1+git42.034299b_amd64.deb
 	options = !strip
 	options = !debug
 	options = docs
-	source = https://github.com/novesce/avernella-packaging/releases/download/pear-music-d69ae8ba254388ce90e0f7d18f6a3e20bf2a313d/pear-music_0.1+git41.d69ae8b_amd64.deb
-	sha256sums = a88a9a4f8ca7a7e9081b4c2fb4c4d60d40a800955d48a3900e6f4f9f867aab22
+	source = https://github.com/novesce/avernella-packaging/releases/download/pear-music-034299be96fa6662a3f3f68bab631a6f94977535/pear-music_0.1+git42.034299b_amd64.deb
+	sha256sums = 4e5c088c2690a0b931dae1e38cb9c15466707ca2662760afe19618b4447720c9
 
 pkgname = pear-music-bin
