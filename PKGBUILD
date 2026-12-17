@@ -2,8 +2,8 @@
 # Automation: https://github.com/its-me/aur.cake-wallet
 
 pkgname=cake-wallet
-pkgver=6.6.1
-pkgrel=2
+pkgver=6.7.0
+pkgrel=1
 pkgdesc="Open-source, non-custodial, multi-currency wallet for Monero, Bitcoin, Ethereum and more, built from source"
 arch=('x86_64')
 url="https://github.com/cake-tech/cake_wallet"
@@ -34,7 +34,7 @@ source=(
     "${pkgname}-${pkgver}.tar.gz::https://github.com/cake-tech/cake_wallet/archive/refs/tags/v${pkgver}.tar.gz"
     "flutter::git+https://github.com/flutter/flutter.git"
 )
-sha256sums=('c6d4efa862913b945ebcc9ecc9d85ccff9926d1d1b769c03913e09b50ceae09e'
+sha256sums=('2ef10725d2115012a0d5239aedc34e34812cc6bd3655f249a27b4a68e529f0b2'
             'SKIP')
 
 # Upstream builds in Docker; everything below mirrors scripts/linux and the
