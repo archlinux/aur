@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=pgdash-bin
-pkgver=1.14.1
+pkgver=1.15.0
 pkgrel=1
 pkgdesc="Command-line tool for sending PostgreSQL reports to pgdash.io"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/pgdash_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/pgdash_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('14fac54d0e7d3088c92a3ae46fdb9a483654bbf38b58c25261712a8ce64ba918')
-sha256sums_aarch64=('0c818690428d102e56278d67fdc1951725ac3a575b2cf9d06c9189efbfecd483')
+sha256sums_x86_64=('ef65bfc73ab17478c0b34e02253f02351dedc4afcb9e12f0f0ce8ddcdc7066b7')
+sha256sums_aarch64=('70b9b8b9f9ba6b2fec7da5f6f4dc80588788cabeca04a32b8a35b07b3a75dfa6')
 
 package() {
   local _dir
