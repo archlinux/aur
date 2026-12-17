@@ -1,6 +1,6 @@
 pkgbase = githits
 	pkgdesc = CLI and MCP server giving AI coding agents code context from open-source packages (GitHits)
-	pkgver = 0.46.0
+	pkgver = 0.47.0
 	pkgrel = 1
 	url = https://githits.com
 	arch = x86_64
@@ -11,8 +11,8 @@ pkgbase = githits
 	depends = libgcc
 	optdepends = gnome-keyring: Secret Service backend for storing OAuth credentials (or set GITHITS_AUTH_STORAGE=file)
 	optdepends = kwallet: Secret Service backend for storing OAuth credentials (or set GITHITS_AUTH_STORAGE=file)
-	noextract = githits-0.46.0.tgz
-	source = githits-0.46.0.tgz::https://registry.npmjs.org/githits/-/githits-0.46.0.tgz
-	sha256sums = 6d44a538c869f9e0b4f0afebaa5300fb20ce87954c7dee2b68807d0351a01903
+	noextract = githits-0.47.0.tgz
+	source = githits-0.47.0.tgz::https://registry.npmjs.org/githits/-/githits-0.47.0.tgz
+	sha256sums = f4c9b9fe2e22e0f87ed2227f67cb86c2669aaab4b3f6f0c43790df64908b564b
 
 pkgname = githits
