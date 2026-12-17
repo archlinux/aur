@@ -3,7 +3,7 @@
 
 pkgauthor=nik012003
 pkgname=ripdrag
-pkgver=0.4.13
+pkgver=0.4.14
 pkgrel=1
 pkgdesc="Drag and drop files to and from the terminal"
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=("${pkgname}")
 makedepends=('cargo')
 
 source=("${pkgname}-${pkgver}.tgz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f3d546233b8ba979f5ea4778f61267968a088e5b3b3035dd391ac9e6cc96162b')
+sha256sums=('476e4ed480d4eb653c8e764240ccc4b14706c3be8cbfd72975684f090d578e28')
 
 prepare() {
 	cd "${pkgname}-${pkgver}"
