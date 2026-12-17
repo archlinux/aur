@@ -1,7 +1,7 @@
 # Maintainer: Rhácius Castelo <rhacius@gmail.com>
 
 pkgname=genex-desktop-bin
-pkgver=0.1.5
+pkgver=0.2.15
 pkgrel=1
 pkgdesc='Desktop app for game development with AI'
 arch=('x86_64')
@@ -33,10 +33,10 @@ source=(
 )
 noextract=("Genex-linux-x64-${pkgver}.zip")
 sha256sums=(
-  '6f378f81eaa5025be871f7c9c6352399e2db87042ad8f3ab08f55880b04eb5c3'
+  '0fe95b72e2589c314e1d1b653c928fe79d462b65359356c777793d164b422aef'
   '0376a357a2468c521c0cb3d31776f8d3956fd1a357185c432f9d54239b0798bb'
   '93e610b38d0e6b1f81989c13c1421f18461f943c1ca3ea8ca7eecf8327807c1e'
-  '4ac1006c53822401942205b3901e6a1fb527aa887193b1616d33999c32b4f367'
+  'e4f028d0cc2dd81cbcde42e36df08c87b9fb2e4c10eb42d3fca41065ef898be2'
   '1f7c03a65c358dfc84ef994f39279b76702653d6545c051519c1aaab936d2d95'
 )
 
