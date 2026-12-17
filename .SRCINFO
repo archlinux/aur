@@ -1,7 +1,7 @@
 pkgbase = gibcert
 	pkgdesc = Declarative ACME, local CA, DANE TLSA, and TLS ECH manager.
 	pkgver = 0.3.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitfield.org/fsky/gibcert
 	arch = x86_64
 	license = Apache-2.0
