@@ -6,7 +6,7 @@ _appname=${_pkgname,,}
 pkgname=${_pkgname,,}-bin
 pkgdesc="From git log to SemVer in no time"
 
-pkgver=7.0.1
+pkgver=7.0.2
 pkgrel=1
 _pkgvername=${pkgver}
 
@@ -30,8 +30,8 @@ source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/$
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_appname}-${_barch[1]}-${_pkgvername}.tar.gz")
 sha256sums=('fa8a87311383df96201b15bfa7f91bbfbdfcc0942bcd4fc8c0588099d370cd50'
             '3bdeb88619a256f8b8615599a67db3195028d969490c0e87a8cb4b5917bf340c')
-sha256sums_x86_64=('c7aa20fb7bf4f3cfbbe7e04bbfd5900ce541569db6595cda711707ec530bc1de')
-sha256sums_aarch64=('720d6f6c7365b4029582f28184739f914e60364dca53e1222436809ce5c2614f')
+sha256sums_x86_64=('5daa10b4c58f18f26d85e3c35435b926f180f60feb910d4cf59993231135044b')
+sha256sums_aarch64=('a35aa943cc18971f71793c122d2498ceffadb3093ff4075dc520482ec55e4644')
 
 
 package() {
