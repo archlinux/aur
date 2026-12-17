@@ -1,6 +1,6 @@
 pkgbase = epixnet-bin
 	pkgdesc = Decentralized peer-to-peer web platform (official binary AppImage release)
-	pkgver = 0.7.2
+	pkgver = 0.7.3
 	pkgrel = 1
 	url = https://github.com/EpixZone/EpixNet
 	arch = x86_64
@@ -12,10 +12,10 @@ pkgbase = epixnet-bin
 	provides = epixnet
 	conflicts = epixnet
 	conflicts = epixnet-git
-	noextract = EpixNet-0.7.2-x86_64.AppImage
+	noextract = EpixNet-0.7.3-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source_x86_64 = EpixNet-0.7.2-x86_64.AppImage::https://github.com/EpixZone/EpixNet/releases/download/v0.7.2/EpixNet-0.7.2-x86_64.AppImage
-	sha256sums_x86_64 = 57031999156cc9028b877794e2560f18c03f49672771404e5869282238f07b65
+	source_x86_64 = EpixNet-0.7.3-x86_64.AppImage::https://github.com/EpixZone/EpixNet/releases/download/v0.7.3/EpixNet-0.7.3-x86_64.AppImage
+	sha256sums_x86_64 = 09c50777edff5f5eb16204a58ab9338a2a2973cb223e1aac3e7ab90842b6c77e
 
 pkgname = epixnet-bin
