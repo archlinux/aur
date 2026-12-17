@@ -1,6 +1,6 @@
 pkgbase = lerxu-bin
 	pkgdesc = A modern download manager powered by the XferCore engine.
-	pkgver = 3.3.1
+	pkgver = 3.3.3
 	pkgrel = 1
 	url = https://github.com/MochengCK/Lerxu
 	arch = aarch64
@@ -8,17 +8,17 @@ pkgbase = lerxu-bin
 	license = MIT
 	depends = electron45
 	depends = ffmpeg
-	provides = lerxu=3.3.1
+	provides = lerxu=3.3.3
 	conflicts = lerxu
-	source = LICENSE-3.3.1::https://raw.githubusercontent.com/MochengCK/Lerxu/v3.3.1/LICENSE
+	source = LICENSE-3.3.3::https://raw.githubusercontent.com/MochengCK/Lerxu/v3.3.3/LICENSE
 	source = lerxu.js
 	source = lerxu.sh
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = lerxu-3.3.1-aarch64.deb::https://github.com/MochengCK/Lerxu/releases/download/v3.3.1/lerxu_3.3.1_arm64.deb
-	sha256sums_aarch64 = 4d763303c1a6a545699c9ee8a747724f69ad0af30f043556ef3939184b1591ce
-	source_x86_64 = lerxu-3.3.1-x86_64.deb::https://github.com/MochengCK/Lerxu/releases/download/v3.3.1/lerxu_3.3.1_amd64.deb
-	sha256sums_x86_64 = 10acaec58c3c0256add7b8b8de2c77f768df10946ce60e609cbe615596eb7373
+	source_aarch64 = lerxu-3.3.3-aarch64.deb::https://github.com/MochengCK/Lerxu/releases/download/v3.3.3/lerxu_3.3.3_arm64.deb
+	sha256sums_aarch64 = 7487dc6febf2cdcf75164be92f67a9458f7f9fd7f1063dab440b601861c67a16
+	source_x86_64 = lerxu-3.3.3-x86_64.deb::https://github.com/MochengCK/Lerxu/releases/download/v3.3.3/lerxu_3.3.3_amd64.deb
+	sha256sums_x86_64 = ab96612b8e2df55b70b1fb1b032fd6802bc212fc816f2b926c3b8e6043c4965b
 
 pkgname = lerxu-bin
