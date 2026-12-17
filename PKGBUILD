@@ -2,7 +2,7 @@
 _base=tqdm
 pkgname=pypy3-${_base}
 pkgdesc="Fast, Extensible Progress Meter"
-pkgver=4.70.1
+pkgver=4.70.2
 pkgrel=1
 arch=(any)
 url="https://github.com/${_base}/${_base}"
@@ -10,7 +10,7 @@ license=(MPL-2.0 MIT)
 depends=(pypy3)
 makedepends=(pypy3-build pypy3-installer pypy3-setuptools)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('34e90860dcaad5608f6d20c9229a9774141e27ca51fc11ebd25e2c24e68526d736995428bbd9b55692a81b77bca82b6ab0c379a24399840aee6cada3328e06be')
+sha512sums=('4434aa199700edacceb810b4dbc1afb3dc81785dd7c49087fd2fcfbde34f29d959577ef14bff00aeace8f6efdd325084d052d863d7f95a87d8f085d2cebe233e')
 
 build() {
   cd ${_base}-${pkgver}
