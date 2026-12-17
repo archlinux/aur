@@ -2,7 +2,7 @@
 # Builds upkeep from the Soroi Desktop monorepo. Updated by .github/workflows/release.yml.
 pkgname=soroi-upkeep
 _app=upkeep
-pkgver=0.12.1
+pkgver=0.12.2
 pkgrel=1
 pkgdesc="See what a pacman and AUR upgrade changes, and what needs your attention, before you run it"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ optdepends=('yay: upgrade AUR packages too' 'paru: upgrade AUR packages too')
 makedepends=('cargo')
 conflicts=('upkeep')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$_app-v$pkgver.tar.gz")
-sha256sums=('7ad3c492791f0fdfdcc4063d7dfe87a4bc9a5f08c1f97ecafdf0b24b54cccd73')
+sha256sums=('94db8f5e5d516810b374450f05a4b871408767109af083f7795c0a542908ea7a')
 
 prepare() {
   cd "soroi-desktop-$_app-v$pkgver"
