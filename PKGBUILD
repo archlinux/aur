@@ -17,7 +17,7 @@ depends=(
 	'ffmpeg'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${_ghurl}/releases/download/v${pkgver}/${_rpmname}-linux-amd64.deb")
-sha256sums=('78b842b1f6e19401d66aa3152e1dea2cd9b5c6c50e1276e15fc34e99480f12cd')
+sha256sums=('74f91de2a6423988c17c0fc23cff4e86ff3ac2cbfc16387f3f6656a5670f62e0')
 makedepends+=('imagemagick')
 _generate_icons() {
 	_src="${srcdir}/usr/share/icons/hicolor/256x256/apps/${_rpmname}.png"
