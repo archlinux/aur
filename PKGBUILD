@@ -2,7 +2,7 @@
 _base=PyFinitDiff
 pkgname=python-${_base,,}
 pkgdesc="A package for generating finite-difference matrices, particularly suited for physics and engineering applications"
-pkgver=2.4.5
+pkgver=3.0.1
 pkgrel=1
 arch=(any)
 url="https://github.com/MartinPdeS/${_base}"
@@ -11,7 +11,7 @@ depends=(python-scipy python-mpsplots python-tabulate)
 makedepends=(python-build python-installer python-setuptools python-wheel)
 checkdepends=(python-pytest)
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('72661c44170cb25936419af157ac1ea2512865668353521e692d89f3091863beeff47338c92143d4c587368e4386b6da01eb233415a126427f3a63cdcd9e3257')
+sha512sums=('df8fba12f879a49ee4ef3b0e4728b4cbee24cf3e91513716b92ccb871daef3fcafee2fc1fcc5ecf65ad54d72dc7376a541318dcdda3d0720940a5e954b559f5d')
 
 build() {
   cd ${_base}-${pkgver}
