@@ -2,7 +2,7 @@
 
 pkgname=gtw-bin
 _pkgname=gtw
-pkgver=0.2.7
+pkgver=0.2.8
 pkgrel=1
 pkgdesc='Wikipedia in your terminal: cached reading, rich rendering, inline media, and offline lists (prebuilt binary)'
 arch=('x86_64' 'aarch64')
