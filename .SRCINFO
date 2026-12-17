@@ -1,6 +1,6 @@
 pkgbase = nightjar-desktop-bin
 	pkgdesc = Moonlight-protocol game-streaming client
-	pkgver = 7.9.4
+	pkgver = 7.9.6
 	pkgrel = 1
 	url = https://github.com/RamazanKara/nightjar
 	install = nightjar-desktop-bin.install
@@ -25,11 +25,11 @@ pkgbase = nightjar-desktop-bin
 	conflicts = nightjar
 	options = !strip
 	options = !debug
-	source = https://raw.githubusercontent.com/RamazanKara/nightjar/v7.9.4/LICENSE.txt
+	source = https://raw.githubusercontent.com/RamazanKara/nightjar/v7.9.6/LICENSE.txt
 	sha256sums = 8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
-	source_x86_64 = https://github.com/RamazanKara/nightjar/releases/download/v7.9.4/nightjar-desktop-7.9.4-linux-x86_64.tar.gz
-	sha256sums_x86_64 = c59d367103a6c174af3fe158feca2148bf964e6d84c2112a4d0c69a0870f473f
-	source_aarch64 = https://github.com/RamazanKara/nightjar/releases/download/v7.9.4/nightjar-desktop-7.9.4-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 1d5a6292b379b9ecbb6bb775e552f7b6b4d119c0ca77846ae1ca9317048a6d61
+	source_x86_64 = https://github.com/RamazanKara/nightjar/releases/download/v7.9.6/nightjar-desktop-7.9.6-linux-x86_64.tar.gz
+	sha256sums_x86_64 = c7346dc658e5b67c22d4cf51676e275f7314f4c7e1dc83eacdd54d6bcd879468
+	source_aarch64 = https://github.com/RamazanKara/nightjar/releases/download/v7.9.6/nightjar-desktop-7.9.6-linux-aarch64.tar.gz
+	sha256sums_aarch64 = fa98cd8fcafb78c280f2c405e0da7aefac4ec4ffc349df48781bb0ff140ac5ad
 
 pkgname = nightjar-desktop-bin

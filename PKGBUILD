@@ -8,11 +8,11 @@
 # USB-forwarding integration. See README.md for the design and verification notes.
 
 pkgname=nightjar-desktop-bin
-pkgver=7.9.4
+pkgver=7.9.6
 # Version string as it appears in GitHub tags and release asset names. Equals $pkgver for stable
 # tags. For a prerelease tag v4.13.0-rc.1 use pkgver=4.13.0_rc.1 and _version=4.13.0-rc.1
 # (Arch forbids '-' in pkgver; upstream's generator maps '-' <-> '_').
-_version=7.9.4
+_version=7.9.6
 pkgrel=1
 pkgdesc='Moonlight-protocol game-streaming client'
 arch=('x86_64' 'aarch64')
@@ -48,8 +48,8 @@ source=("https://raw.githubusercontent.com/RamazanKara/nightjar/v$_version/LICEN
 source_x86_64=("https://github.com/RamazanKara/nightjar/releases/download/v$_version/nightjar-desktop-$_version-linux-x86_64.tar.gz")
 source_aarch64=("https://github.com/RamazanKara/nightjar/releases/download/v$_version/nightjar-desktop-$_version-linux-aarch64.tar.gz")
 sha256sums=('8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903')
-sha256sums_x86_64=('c59d367103a6c174af3fe158feca2148bf964e6d84c2112a4d0c69a0870f473f')
-sha256sums_aarch64=('1d5a6292b379b9ecbb6bb775e552f7b6b4d119c0ca77846ae1ca9317048a6d61')
+sha256sums_x86_64=('c7346dc658e5b67c22d4cf51676e275f7314f4c7e1dc83eacdd54d6bcd879468')
+sha256sums_aarch64=('fa98cd8fcafb78c280f2c405e0da7aefac4ec4ffc349df48781bb0ff140ac5ad')
 
 package() {
   # Whole prebuilt tree under /opt: binary, bundled FFmpeg/dav1d/PyroWave libs in lib/, the
