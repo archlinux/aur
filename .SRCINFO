@@ -1,6 +1,6 @@
 pkgbase = tidgi-desktop-git
 	pkgdesc = An privatcy-in-mind, automated, auto-git-backup, freely-deployed Tiddlywiki knowledge management Desktop note app, with local REST API.
-	pkgver = 0.14.6.r0.g2942743
+	pkgver = 0.14.9.r0.ge127c07
 	pkgrel = 1
 	url = https://tidgi.fun/
 	arch = aarch64
