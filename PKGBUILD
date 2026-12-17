@@ -2,7 +2,7 @@
 # Previous Maintainer: Kubescape Maintainers <cncf hyphen kubescape hyphen maintainers at lists dot cncf dot io>
 
 pkgname=kubescape
-pkgver=4.0.21
+pkgver=4.0.23
 pkgrel=1
 epoch=0
 pkgdesc="An open-source Kubernetes security platform for your IDE, CI/CD pipelines, and clusters."
@@ -13,7 +13,7 @@ makedepends=('go>=2:1.20.0')
 provides=('kubescape')
 conflicts=('kubescape-bin')
 source=("https://github.com/${pkgname}/${pkgname}/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha512sums=('034bed27ab726f16ffe01abee0006d446e7f54160943c2120ef5ff06d5f6d052406caa7652471d2d93e0fb35f51eb44802d4e2a0663e67e51ba321c44e75b159')
+sha512sums=('fc6a54fbf93822eba6e1de1280ca8fdd102630be50fa1282f27e227bda105f9a77a688ad51aa3206356e017df409f2cdd8b47aab419f978a18bed82ec9eb36de')
 
 build() {
   cd "${pkgname}-${pkgver}"
