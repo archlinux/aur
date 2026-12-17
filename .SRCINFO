@@ -1,6 +1,6 @@
 pkgbase = keymapper
 	pkgdesc = A cross-platform context-aware keyremapper
-	pkgver = 5.8.1
+	pkgver = 5.8.2
 	pkgrel = 1
 	url = https://github.com/houmain/keymapper
 	arch = i686
@@ -17,7 +17,7 @@ pkgbase = keymapper
 	depends = libxkbcommon
 	depends = libxkbcommon-x11
 	depends = wayland
-	source = https://github.com/houmain/keymapper/archive/5.8.1/keymapper-5.8.1.tar.gz
-	sha256sums = 5b8851c67945803648d5b7392e1a954abb52de50b42013c46e2d44cb973116e4
+	source = https://github.com/houmain/keymapper/archive/5.8.2/keymapper-5.8.2.tar.gz
+	sha256sums = cfac57040bc607ff801b4868a2af0b8d36d92d47644f5f6e75bb1cc03bb74eee
 
 pkgname = keymapper
