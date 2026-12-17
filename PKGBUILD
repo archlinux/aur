@@ -1,7 +1,7 @@
 # Maintainer: xifan <xifan2333@gmail.com>
 pkgname=wlrec-bin
 _pkgname=wlrec
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Zero-copy Wayland screen recorder with camera and cursor trajectory sidecar"
 arch=('x86_64')
@@ -11,8 +11,8 @@ depends=('wayland' 'ffmpeg' 'libpulse' 'libdrm' 'libva' 'mesa')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}" "${_pkgname}-git")
 options=(!strip)
-source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/xifan2333/wlrec/releases/download/v0.1.1/wlrec-0.1.1-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('3df6fffa4a100744c84723ed7e232afe7fbaa69fe551b0b2f31cf01db6f3df4e')
+source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/xifan2333/wlrec/releases/download/v0.2.0/wlrec-0.2.0-x86_64-unknown-linux-gnu.tar.gz")
+sha256sums_x86_64=('31a5d98d57fa2a8d94e5485379713ba0a8ee728daf7372d6f2f47a17e5138f0e')
 
 package() {
 	cd "${srcdir}/wlrec-${pkgver}-x86_64-unknown-linux-gnu"
