@@ -131,7 +131,7 @@ check() {
   # it, whose paths can't be longer than 108 bytes.
   local _test_tmp
   _test_tmp=$(mktemp -d)
-  export TMPDIR="$_test_tmp"
+  local -x TMPDIR="$_test_tmp"
   # The test framework comes from nuget.org
   _nuget_config "nuget.org=https://api.nuget.org/v3/index.json"
   # The validation tests check the built packages: the reference assemblies are marked as built by
