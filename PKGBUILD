@@ -1,7 +1,7 @@
 # Maintainer: Daniele Bartolini <dbartolini crownengine org>
 
 pkgname=crown-nightly-bin
-pkgver=0.66.0.r10135.g50b9ea164
+pkgver=0.66.0.r10146.g57e01afe0
 pkgrel=1
 pkgdesc="A complete and cross-platform game engine designed for flexibility, performance, and fast-iterations."
 arch=(x86_64)
@@ -15,12 +15,12 @@ depends=('glib2>=2.64.6'
          'libxrandr'
          )
 _upstream_version=0.66.0
-_commit=50b9ea164
-_gdrive_id=1iFsgNwOewG0-3hO1DfK2QIthsg_STC1h
+_commit=57e01afe0
+_gdrive_id=1_evnZgzVzZ0H9XGQLj10OA5QaSWtBDWc
 source=("crown-${_upstream_version}-master-${_commit}-linux-x64.tar.gz::https://drive.usercontent.google.com/download?id=${_gdrive_id}&export=download&confirm=t"
         "crown.sh"
         )
-sha256sums=('907e4ffc651be8990836f285a5b9d1cd9c6739cc620e836b10a4457588c9d509'
+sha256sums=('eab44b9f18980ef3ae839acbf301bb3cd7998a9408512361416db512311bc635'
             '514892dfc9ccfb0d83c847d459642186f532a527af9f46bdb1402218820f7062')
 options=('!strip')
 
