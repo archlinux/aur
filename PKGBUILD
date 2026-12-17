@@ -2,23 +2,16 @@
 # Contributor: Kevin Slagle <kjslag at gmail dot com>
 
 pkgname=regina-normal
-pkgver=7.4.1
-pkgrel=3
+pkgver=8.0
+pkgrel=1
 pkgdesc='Software for low-dimensional topology'
 arch=('x86_64')
 url='https://regina-normal.github.io'
-license=('GPL-2.0-or-later')
-depends=('gmp' 'graphviz' 'jansson' 'libxml2' 'lmdb' 'popt' 'python3' 'qt6-base' 'qt6-svg' 'zlib')
-makedepends=('cmake')
-optdepends=('doxygen: Generate C++/Python API docs'
-            'cppunit: Build full test suite'
-            'libxslt: Generate the user handbook')
+license=('GPL-3.0-or-later')
+depends=('gmp' 'graphviz' 'libxml2' 'lmdb' 'python3' 'qt6-base' 'qt6-svg' 'xz' 'zlib')
+makedepends=('cmake' 'shared-mime-info')
 source=("https://github.com/${pkgname}/regina/archive/regina-${pkgver}.tar.gz")
-sha256sums=('fc5db92a1c92f19dbbc9ca58ba37881b5cfbe9bc38736dad05ee767d98957803')
-
-prepare() {
-  sed -i '31i\#include <cstdint>' "regina-regina-${pkgver}/engine/link/knotplot.cpp"
-}
+sha256sums=('4b5b15a8df3acf5134c2b9926a3ad71b68ae530571d3b3732f1437dfe11e5b61')
 
 build() {
   local cmake_options=(
