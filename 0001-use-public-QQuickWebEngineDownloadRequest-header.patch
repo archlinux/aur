@@ -1,0 +1,36 @@
+diff -Naur maui-fiery-2.0.0.orig/src/controllers/downloadsmanager.cpp maui-fiery-2.0.0/src/controllers/downloadsmanager.cpp
+--- maui-fiery-2.0.0.orig/src/controllers/downloadsmanager.cpp	2026-12-17 08:25:31.169789878 +0100
++++ maui-fiery-2.0.0/src/controllers/downloadsmanager.cpp	2026-12-17 08:25:31.171749218 +0100
+@@ -2,7 +2,7 @@
+ #include <QDebug>
+ #include <QUrl>
+ 
+-#include <private/qquickwebenginedownloadrequest_p.h>
++#include <QQuickWebEngineDownloadRequest>
+ 
+ DownloadsManager::DownloadsManager(QObject *parent) : QObject(parent)
+     ,m_model(new DownloadsModel(this))
+diff -Naur maui-fiery-2.0.0.orig/src/controllers/fierywebprofile.cpp maui-fiery-2.0.0/src/controllers/fierywebprofile.cpp
+--- maui-fiery-2.0.0.orig/src/controllers/fierywebprofile.cpp	2026-12-17 08:25:31.169818558 +0100
++++ maui-fiery-2.0.0/src/controllers/fierywebprofile.cpp	2026-12-17 08:25:31.171097129 +0100
+@@ -8,7 +8,7 @@
+ 
+ #include "downloadsmanager.h"
+ 
+-#include <private/qquickwebenginedownloadrequest_p.h>
++#include <QQuickWebEngineDownloadRequest>
+ 
+ FieryWebProfile::FieryWebProfile(QObject *parent)
+     : QQuickWebEngineProfile{parent}
+diff -Naur maui-fiery-2.0.0.orig/src/models/downloadsmodel.cpp maui-fiery-2.0.0/src/models/downloadsmodel.cpp
+--- maui-fiery-2.0.0.orig/src/models/downloadsmodel.cpp	2026-12-17 08:25:31.169709480 +0100
++++ maui-fiery-2.0.0/src/models/downloadsmodel.cpp	2026-12-17 08:25:31.172399965 +0100
+@@ -6,7 +6,7 @@
+ #include <QMimeDatabase>
+ #include <QDir>
+ 
+-#include <private/qquickwebenginedownloadrequest_p.h>
++#include <QQuickWebEngineDownloadRequest>
+ 
+ DownloadsModel::DownloadsModel(DownloadsManager *parent) : QAbstractListModel(parent)
+     ,m_manager(parent)
