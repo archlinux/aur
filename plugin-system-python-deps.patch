@@ -1,6 +1,8 @@
+diff --git a/plugin/manager.py b/plugin/manager.py
+index be51bf5..f98db9e 100644
 --- a/plugin/manager.py
 +++ b/plugin/manager.py
-@@ -418,17 +418,14 @@
+@@ -425,17 +425,14 @@ class PluginManager:
              sys.path.append(lib_dir)
  
      def _installed_dist_versions(self):

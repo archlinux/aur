@@ -1,25 +1,39 @@
 diff --git a/app.py b/app.py
+index a068b5f..f4670d5 100644
 --- a/app.py
 +++ b/app.py
-@@ -34,2 +34,2 @@
+@@ -35,7 +35,7 @@ from sanitization import sanitize_for_log
+ from tasks.setup_manager import setup_manager
+ 
  # Swagger imports
 -from flasgger import Swagger
 +from swagger_compat import Swagger
-
+ 
+ # Import configuration
+ from config import TEMP_DIR, APP_VERSION, ENABLE_PROXY_FIX, JWT_SECRET
 diff --git a/app_chat.py b/app_chat.py
+index 5feca93..0050055 100644
 --- a/app_chat.py
 +++ b/app_chat.py
-@@ -23,3 +23,3 @@
-
- from flask import Blueprint, render_template, request, jsonify, Response, stream_with_context
+@@ -26,7 +26,7 @@ Main Features:
+ """
+ 
+ from flask import Blueprint, render_template, request, jsonify, Response, stream_with_context, g
 -from flasgger import swag_from  # Import swag_from
 +from swagger_compat import swag_from
  import json  # For JSON serialization of tool arguments
+ import logging
+ import math
 diff --git a/app_sync.py b/app_sync.py
+index e5e987a..b190041 100644
 --- a/app_sync.py
 +++ b/app_sync.py
-@@ -28,3 +28,3 @@
+@@ -27,7 +27,7 @@ import logging
+ 
  import psycopg2.extras
  from flask import Blueprint, request, jsonify
 -from flasgger import swag_from
 +from swagger_compat import swag_from
+ 
+ import config
+ from database import get_db, load_map_projection

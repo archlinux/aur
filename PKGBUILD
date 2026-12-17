@@ -1,6 +1,6 @@
 pkgname=audiomuse-ai-worker
-pkgver=3.8.0
-pkgrel=2
+pkgver=3.8.3
+pkgrel=1
 pkgdesc='AudioMuse-AI analysis and task queue worker'
 arch=('x86_64')
 url='https://github.com/NeptuneHub/AudioMuse-AI'
@@ -40,6 +40,7 @@ depends=(
   'python-soundfile'
   'python-soxr'
   'python-sqlglot'
+  'python-threadpoolctl'
   'python-tokenizers'
   'python-transformers'
   'python-umap-learn'
@@ -90,15 +91,15 @@ source=(
   'worker.env'
 )
 
-sha256sums=('20da66547fdf6059c014c5b3a6e390f205482246a52b610be8a6ca970f90e2c3'
+sha256sums=('36c7cdef5a6af3e1f052b8e204b94f23ef4e26f86f751dd7ad39cb88e6ad33a3'
             'a48ad887950a557aefbb4dcddf58ad4802213ff5fc6fb51eda3507cd797bb9b0'
             '0d4e78dd43c610aec88c099e41f4a8969797da5ac2612ea6ca21faa9e1a428f3'
             '17860403f8fc90aff8ac0632a0741eb5e58d8c0b0ad2fce5ced967274b0ea971'
             '2a735b23c2aad7b12d9ffc85334cebcc659c07696d2ff60e2e378da28b6df657'
             'eefb4cee2ece6c81b0b37969462929156b035a66071faaafc1fcf9626dcc4b21'
-            '7aea2aeb6bec2e1a97b778c09190f787b7466a3b041306765b6812edef1817cd'
-            '773c336c3fbdc1ed74ea1f7a23d7c518e8071517789a47d4e8dc7ff7ee543622'
-            '31f18db3e5ad6729f990234ab9ba904c349c28db23ae1b6bf22411f425fba8fc'
+            '004ca211d8319bcd1065782562a8e0aeaf833bdb0f6a9b68c1d8e5138eca150c'
+            '237f1733609647ed062c330e53dae4255e5c5801902fae5e9332ce07b52f9bb6'
+            '8e527565d27b88eb161ba09d08999355305eff1982aec726255d11ecc421f18d'
             '018fd47e65d84de4b47e1d8f451fe66bf55cd8583765d43cb509861d938b1e94'
             '24744c8f628b6aadaef63b928d57446db5e80f55ae0312e2aafc75fefaac0a36'
             'cc4b4f32e7b7f1f5a4fc7fa4b949ab603f7a863ec8183dc339aefa0272da9228'
