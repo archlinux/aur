@@ -1,6 +1,6 @@
 pkgbase = python-kagglesdk
 	pkgdesc = Basic python bindings for Kaggle's external-facing endpoints
-	pkgver = 0.1.39
+	pkgver = 0.1.40
 	pkgrel = 1
 	url = https://github.com/Kaggle/kagglesdk
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-kagglesdk
 	depends = python
 	depends = python-requests
 	depends = python-protobuf
-	source = https://files.pythonhosted.org/packages/source/k/kagglesdk/kagglesdk-0.1.39.tar.gz
-	sha256sums = 9cc0130ff7d0c69134924fd6a745292a53f2d4ce2cc3b419465fb752ebb39e22
+	source = https://files.pythonhosted.org/packages/source/k/kagglesdk/kagglesdk-0.1.40.tar.gz
+	sha256sums = 673930d115f4606a020ea5637c3b2582f4d4adb9e91c0590511ff3bb248e88c0
 
 pkgname = python-kagglesdk
