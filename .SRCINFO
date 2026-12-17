@@ -1,6 +1,6 @@
 pkgbase = monkeyai-bin
 	pkgdesc = Team AI workspace desktop client (百智办公 / MonkeyAI, official Linux build)
-	pkgver = 26.1209.1
+	pkgver = 26.1217.1
 	pkgrel = 1
 	url = https://work.baizhi.cloud/
 	install = monkeyai-bin.install
@@ -21,12 +21,12 @@ pkgbase = monkeyai-bin
 	optdepends = libappindicator: tray icon support
 	provides = monkeyai
 	conflicts = monkeyai
-	noextract = monkeyai-26.1209.1-amd64.deb
-	noextract = monkeyai-26.1209.1-arm64.deb
+	noextract = monkeyai-26.1217.1-amd64.deb
+	noextract = monkeyai-26.1217.1-arm64.deb
 	options = !strip
-	source_x86_64 = monkeyai-26.1209.1-amd64.deb::https://release.monkeycode-ai.com/public/monkeyai/desktop/linux/x64/MonkeyAI-26.1209.1-linux-amd64.deb
-	sha256sums_x86_64 = d4911e6c37ed01b8f1fc879402e7e16d78b03c139b0c83431b9ed5fb6a452676
-	source_aarch64 = monkeyai-26.1209.1-arm64.deb::https://release.monkeycode-ai.com/public/monkeyai/desktop/linux/arm64/MonkeyAI-26.1209.1-linux-arm64.deb
-	sha256sums_aarch64 = be4b8522361db56ec0cc47f2b9b26274fa077da5522d2a67859da286a26fc3d6
+	source_x86_64 = monkeyai-26.1217.1-amd64.deb::https://release.monkeycode-ai.com/public/monkeyai/desktop/linux/x64/MonkeyAI-26.1217.1-linux-amd64.deb
+	sha256sums_x86_64 = cb85e00011d40ad8c7fd801e0334c2ab814274af6f70029a2d64d5ce646570d5
+	source_aarch64 = monkeyai-26.1217.1-arm64.deb::https://release.monkeycode-ai.com/public/monkeyai/desktop/linux/arm64/MonkeyAI-26.1217.1-linux-arm64.deb
+	sha256sums_aarch64 = 170f3bf68d4c93aefbb3b32e0cbe3509d97d463122aee97a6552d65bf566f14d
 
 pkgname = monkeyai-bin
