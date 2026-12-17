@@ -1,7 +1,7 @@
 # Maintainer: Jean-Louis Queguiner <jlqueguiner@gladia.io>
 pkgname=python-num2words2
 _pkgname=num2words2
-pkgver=1.0.21
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Rust port of the num2words conversion engine with a Python binder: number-to-words in 120+ languages."
 # A compiled Rust extension (maturin/PyO3), not a pure-Python package.
@@ -18,7 +18,7 @@ checkdepends=('python-pytest')
 source=("https://files.pythonhosted.org/packages/source/n/${_pkgname}/${_pkgname}-${pkgver}.tar.gz")
 # pkgver and sha256sums are rewritten by .github/workflows/oss-release.yml (the aur job)
 # from the PyPI sdist of each release.
-sha256sums=('a1c57b15c257db6059a57f2293c3aa8d29b5e8d955c3bbcfe6deacff06b4dcdf')
+sha256sums=('fa1beaffbd854275ed0c74606e92d0ebd08de9c13bbb98b02deb1e97f3fb56db')
 
 prepare() {
   cd "${_pkgname}-${pkgver}"

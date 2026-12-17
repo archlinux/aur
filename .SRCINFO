@@ -1,6 +1,6 @@
 pkgbase = python-num2words2
 	pkgdesc = Rust port of the num2words conversion engine with a Python binder: number-to-words in 120+ languages.
-	pkgver = 1.0.21
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/gladiaio/gladia-enterprise/tree/main/oss/num2words2
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = python-num2words2
 	depends = python
 	depends = gcc-libs
 	depends = glibc
-	source = https://files.pythonhosted.org/packages/source/n/num2words2/num2words2-1.0.21.tar.gz
-	sha256sums = a1c57b15c257db6059a57f2293c3aa8d29b5e8d955c3bbcfe6deacff06b4dcdf
+	source = https://files.pythonhosted.org/packages/source/n/num2words2/num2words2-1.1.0.tar.gz
+	sha256sums = fa1beaffbd854275ed0c74606e92d0ebd08de9c13bbb98b02deb1e97f3fb56db
 
 pkgname = python-num2words2
