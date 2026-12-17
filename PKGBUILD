@@ -1,7 +1,7 @@
 # Maintainer: Radu Potop <radu@wooptoo.com>
 
 pkgname=gufo
-pkgver=0.42.0
+pkgver=0.43.0
 pkgrel=1
 pkgdesc="Fast inference engine for AMD Strix Halo (gfx1151)"
 arch=(x86_64)
@@ -45,7 +45,7 @@ options=(!lto !debug)
 source=(
   "${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('7236b9c46345b8072b4c760192b316145cc95f88d158b98e18afc2c48ac01bdf')
+sha256sums=('d7425efebd48f80d24e9da76ad04f549e77959e14df843e28044861ec59d0e47')
 
 build() {
   # HIP's __noinline__ macro conflicts with GCC 16's <format> attributes.
