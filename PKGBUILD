@@ -1,14 +1,14 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 # Contributor: Kevin Maris <aur@kmaris.net>
 pkgname=devbox-bin
-pkgver=0.23.0
+pkgver=0.23.1
 pkgrel=1
 pkgdesc="A command-line tool that lets you easily create isolated shells for development."
 arch=(
-    'aarch64'
-    'armv7h'
-    'i686'
-    'x86_64'
+	'aarch64'
+	'armv7h'
+	'i686'
+	'x86_64'
 )
 url="https://www.jetify.com/devbox/"
 _ghurl="https://github.com/jetify-com/devbox"
@@ -16,17 +16,17 @@ license=('Apache-2.0')
 provides=("${pkgname%-bin}=${pkgver}")
 conflicts=("${pkgname%-bin}")
 depends=(
-    'docker'
-    'nix'
+	'docker'
+	'nix'
 )
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.tar.gz::${_ghurl}/releases/download/${pkgver}/${pkgname%-bin}_${pkgver}_linux_arm64.tar.gz")
 source_armv7h=("${pkgname%-bin}-${pkgver}-armv7h.tar.gz::${_ghurl}/releases/download/${pkgver}/${pkgname%-bin}_${pkgver}_linux_armv7l.tar.gz")
 source_i686=("${pkgname%-bin}-${pkgver}-i686.tar.gz::${_ghurl}/releases/download/${pkgver}/${pkgname%-bin}_${pkgver}_linux_386.tar.gz")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.tar.gz::${_ghurl}/releases/download/${pkgver}/${pkgname%-bin}_${pkgver}_linux_amd64.tar.gz")
-sha256sums_aarch64=('9428ae5c91292aff8800bc8effa2fb94b51ce0e8a6226ffb61e62431a23aa901')
-sha256sums_armv7h=('b9db02d2cae87cbf0c18f110a35b5187b5e31b6bfe3bd51b9f6291720bc7ee48')
-sha256sums_i686=('8974515e7da2ebff7ac91ce9a67713782a7dd390a02ed3b0a3993e1fb0cd2e0c')
-sha256sums_x86_64=('c6a853f6b7b4bb3d575299528459a534d5a70fa5ff84210c39dfc1899c32a108')
+sha256sums_aarch64=('6700ebc1a050cd8fd9c86cb8cb4230f805abf468dba8d68ce9ee88bd93dfc6fb')
+sha256sums_armv7h=('66686f86bf4ee419c9f076ce6e9f7865e4f4a8097824ba0662809845e7a59aae')
+sha256sums_i686=('7ea7af4585fc2eae91405ced03a7554c9f533772ebe0fe45fac210d4e8a0dd12')
+sha256sums_x86_64=('f0b065baf8f49ab06ff6cd169777353fbc577d5eaa6e3150782512f13be996a7')
 package() {
 	install -Dm755 "${srcdir}/${pkgname%-bin}" -t "${pkgdir}/usr/bin"
 	for _shell in bash fish zsh; do
