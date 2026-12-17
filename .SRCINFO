@@ -1,6 +1,6 @@
 pkgbase = floema
 	pkgdesc = Terminal emulator for Linux where every command is a living capsule, a Genoma app in Bioma's style
-	pkgver = 1.0.3
+	pkgver = 1.0.4
 	pkgrel = 1
 	url = https://github.com/AkusenArcade/Floema
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = floema
 	depends = ttf-jetbrains-mono
 	optdepends = xdg-terminal-exec: Floema as the desktop's terminal, switched in its settings
 	optdepends = libnotify: commands that end unseen, told
-	source = floema-1.0.3.tar.gz::https://github.com/AkusenArcade/Floema/archive/refs/tags/v1.0.3.tar.gz
-	sha256sums = 3e1e494b60d7e427793fb21586bea297a52d6a7294a04289d7d7fcd820ca1c36
+	source = floema-1.0.4.tar.gz::https://github.com/AkusenArcade/Floema/archive/refs/tags/v1.0.4.tar.gz
+	sha256sums = eb018f4d0a1cb4c61e397a03ccc089fa42bf30004763aa8d67b54f7abfdce4c6
 
 pkgname = floema
