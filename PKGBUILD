@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=yet-another-electron-term
 _pkgname=YAET
-pkgver=8.2.1
+pkgver=8.2.3
 _electronversion=42
 _nodeversion=24
 pkgrel=1
@@ -27,9 +27,9 @@ source=(
 	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('61f6d0b9a2bad090674f8940510e65ef66d2a84b86df8d3947426d3fbd902870'
-            'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+sha256sums=('46cdd016086a6e7ee9d2f2ef529d387cc271c82a2d8554bcffaea3dc3ed9f9bf'
+			'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
 	printf '%s\n' "${srcdir}/${_pkgname}-${pkgver}"
 }
@@ -40,8 +40,8 @@ _ensure_local_nvm() {
 	nvm use "${_nodeversion}"
 }
 _get_app_dir() {
-	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
-		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
+	find "${srcdir}" -type f -name "resources.pak" ! -path "*/node_modules/*" -printf '%h\n' 2>/dev/null \
+		| while read -r d; do [[ -d "${d}/resources" ]] && { echo "$d"; return 0; }; done
 }
 _get_electron_version() {
 	_electronversion=$(jq -r '.. | (.electron? // empty) | strings' "$(_get_project_dir)/package.json" 2>/dev/null | sed 's/^[^0-9]*//' | grep -E '^[0-9]' | head -1 | sed 's/\..*//')
@@ -85,8 +85,8 @@ _set_npm_build_env() {
 }
 makedepends+=('imagemagick')
 _generate_icons() {
-	local _src="$(_get_project_dir)/back/src/host/electron/assets/icons/app-icon.png" _max _size
-	local _dir="${pkgdir}/usr/share/icons/hicolor"
+	_src="$(_get_project_dir)/back/src/host/electron/assets/icons/app-icon.png"
+	_dir="${pkgdir}/usr/share/icons/hicolor"
 	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
 	for _size in 16 24 32 48 64 96 128 256 512 1024; do
 		(( _size <= _max )) || continue
