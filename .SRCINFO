@@ -1,18 +1,18 @@
 pkgbase = litemiyu-bin
 	pkgdesc = Extremely Lightweight TUI Agent Harness, yet user-friendly and capable enough for everyday work.
-	pkgver = 2026.12.1
+	pkgver = 2026.12.2
 	pkgrel = 1
 	url = https://github.com/miyu-agent/litemiyu
 	arch = x86_64
 	arch = aarch64
 	license = AGPL-3.0-or-later
-	provides = litemiyu=2026.12.1
+	provides = litemiyu=2026.12.2
 	conflicts = litemiyu
 	options = !strip
 	options = !debug
-	source_x86_64 = litemiyu-2026.12.1-linux-x86_64.tar.gz::https://github.com/miyu-agent/litemiyu/releases/download/v2026.12.1/litemiyu-2026.12.1-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 90591e1fa8d3b37f9054b93035d760d876b95369c3d35bdeaead33d575302c49
-	source_aarch64 = litemiyu-2026.12.1-linux-aarch64.tar.gz::https://github.com/miyu-agent/litemiyu/releases/download/v2026.12.1/litemiyu-2026.12.1-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 47c4f57fcfb3a7aff390f0857bcd39cdad90f7bdf8434803e8daebed49fd59af
+	source_x86_64 = litemiyu-2026.12.2-linux-x86_64.tar.gz::https://github.com/miyu-agent/litemiyu/releases/download/v2026.12.2/litemiyu-2026.12.2-linux-x86_64.tar.gz
+	sha256sums_x86_64 = daadad194f5989bdfb2df3950d191916d868957e8ce8200c9576d3793fc6eeb0
+	source_aarch64 = litemiyu-2026.12.2-linux-aarch64.tar.gz::https://github.com/miyu-agent/litemiyu/releases/download/v2026.12.2/litemiyu-2026.12.2-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 18cf81b1480589055ee37afa9fbe53969f0fa75127eeeabd169b35807905c64e
 
 pkgname = litemiyu-bin
