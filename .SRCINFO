@@ -1,0 +1,16 @@
+pkgbase = lui-file-manager-git
+	pkgdesc = a tui file-manager in ls style
+	pkgver = r251.e12d292
+	pkgrel = 1
+	url = https://codeberg.org/lukeflo/lui
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = zig
+	depends = glibc
+	provides = lui-file-manager
+	conflicts = lui-file-manager
+	source = lui-file-manager::git+https://codeberg.org/lukeflo/lui
+	sha256sums = SKIP
+
+pkgname = lui-file-manager-git
