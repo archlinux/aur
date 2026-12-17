@@ -34,8 +34,8 @@ optdepends=('xorg-xwayland: X applications'
             'fcitx5: input methods')
 backup=('etc/xdg/owlbox/rc.xml' 'etc/xdg/owlbox/menu.xml'
         'etc/xdg/owlbox/autostart' 'etc/xdg/owlbox/environment')
-# owbox-git built owlbox's files from r43 until it was pinned
-conflicts=('owbox-git>=0.9.0.r43')
+# owlbox's old name, to be removed in March 2027
+conflicts=('owbox' 'owbox-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('fdf3c32efa0205aecabf8d073aa80e6a9677c2eb7ae8f528d2f4c2e6f89ce515')
 

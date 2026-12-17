@@ -45,7 +45,8 @@ pkgbase = owlbox
 	optdepends = waybar: the panels (see /usr/share/owlbox/examples)
 	optdepends = fuzzel: the launcher tapping Super shows
 	optdepends = fcitx5: input methods
-	conflicts = owbox-git>=0.9.0.r43
+	conflicts = owbox
+	conflicts = owbox-git
 	backup = etc/xdg/owlbox/rc.xml
 	backup = etc/xdg/owlbox/menu.xml
 	backup = etc/xdg/owlbox/autostart
