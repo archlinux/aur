@@ -2,10 +2,10 @@
 
 # General package information
 pkgname=wtwitch
-pkgver=2.6.3
+pkgver=2.7.0
 pkgrel=1
 pkgdesc="Terminal user interface for Twitch"
-url="https://github.com/krathalan/wtwitch"
+url="https://codeberg.org/krathalan/wtwitch"
 license=("GPL3")
 arch=("any")
 changelog="CHANGELOG"
@@ -20,21 +20,19 @@ optdepends=('fzf: for browsing and watching streams with fzf'
             'yt-dlp: for watching VODs')
 
 # Download information
-source=("${url}/archive/refs/tags/${pkgver}.tar.gz"
-        "${url}/releases/download/${pkgver}/${pkgver}.tar.gz.sig")
-sha256sums=("71e24e6f818779811b33726dd1101693df85e1821fd0aad205a9f1a9ddcee98e"
-            "b1940cdf26c9c699bbe075fdd8f29dfff958d45110ebdde2c0dfaadd2f5d283e")
+source=("${url}/archive/${pkgver}.tar.gz" "${pkgver}.tar.gz.sig")
+sha256sums=("46fd9ffb963ff14dda2f9082126c1e96c9f5d1ea851888bd7cfaba83eb54d250" "SKIP")
 validpgpkeys=("0C6B73F391FA26F0EBCD1F75C0F9AEE56E47D174")
 
 build() {
-  cd "${srcdir}/${pkgname}-${pkgver}/src"
+  cd "${srcdir}/${pkgname}/src"
 
   # Create man page
   scdoc < wtwitch.1.scd > wtwitch.1
 }
 
 package() {
-  cd "${srcdir}/${pkgname}-${pkgver}/src"
+  cd "${srcdir}/${pkgname}/src"
 
   # wtwitch "binary"
   install -D -m755 wtwitch "${pkgdir}/usr/bin/${pkgname}"
