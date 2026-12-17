@@ -2,7 +2,7 @@
 
 pkgbase=datagrip
 pkgname=(datagrip datagrip-jre)
-pkgver=2026.3.1
+pkgver=2026.3.2
 pkgrel=1
 pkgdesc='Smart SQL Editor and Advanced Database Client Packed Together for Optimum Productivity'
 arch=('any')
@@ -14,7 +14,7 @@ options=('!strip')
 source=("https://download.jetbrains.com/${pkgbase}/${pkgbase}-${pkgver}.tar.gz"
         jetbrains-datagrip.desktop
         LICENSE)
-b2sums=('69f0c020c37fad3b36555c496d70d5257b14892e5dd4ce1efdcb761a741d16056b59168096a84084832f4c876bb2062f21ea305a9de0f46bcf7cbc4b09dc803c'
+b2sums=('e600c434dfb2dbb9e4affb98b8cbaab6f7dea5e254d0eda5cfa6b15aabe257ac02dde2a644c6e3e682295c033111f5c62571df33d78609610860953b5b69b21b'
         'a06ba3ed28a0e972f3b09b4713754da81970c3520df78730ce078b6d2097b3e79461a649f214e096081bb39e663779bcc143fa8695eaa53bbbab49521099030e'
         'dadaf0e67b598aa7a7a4bf8644943a7ee8ebf4412abb17cd307f5989e36caf9d0db529a0e717a9df5d9537b10c4b13e814b955ada6f0d445913c812b63804e77')
 
