@@ -1,7 +1,7 @@
 # Maintainer: Terrasse <terrasse@qq.com>
 # Maintainer: ccmywish <ccmywish@qq.com>
 pkgname=chsrc-bin
-pkgver=0.2.7
+pkgver=0.2.8
 pkgrel=2
 pkgdesc="A cli tool to change source for every software on every platform"
 arch=('x86_64') # TODO: add more archs
@@ -27,11 +27,11 @@ source=(
 	"https://github.com/RubyMetric/chsrc/raw/v$pkgver/tool/completion/bash_completion.sh"
 )
 noextract=()
-sha256sums=('70d236dbd346e969a3d2abe507343eb07419be494ff40fd117cad44c619465d5'
+sha256sums=('de7b921b61685fbfb223b016cc40e71a6e1d90ba7adeabe63204fef3210da7a7'
             '64fbbf5be547a2de5ff9f49591e0a57e6e1e15b989a5da8e786bc40b5dca0907'
-            'adde87c3f202a9d9faffe046f7d4ab656817f16f2f1e70db2687030da6c1cad9'
-            '8a536fcb336738637ef27a9bb28357b5a8871462ef395f52c195947d3b9bcd1f'
-            'afa68667fe40633a07f9c697173201eb7f10769780c15749bfb006b75b82cf89')
+            'b7428966c0038254cb2cc627701193b06296cfbdb47de9cdd5ff732936b7bb35'
+            'a9c197003f51ebbd1fd1bdab3185150d8160c35eafcceaf5d1e4bf73c6586851'
+            '5e1951c022872b24f17aa8485534ee077c519dccf70e0b3a118905c30ca6e7f7')
 validpgpkeys=()
 
 package() {
