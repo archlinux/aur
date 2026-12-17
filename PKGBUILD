@@ -2,7 +2,7 @@
 # Maintainer: zerou <zerou@staropensource.de>
 
 pkgname=gendex-git
-pkgver=v1.0.2.r0.5c26101
+pkgver=v1.0.2.r0.98f3ded
 pkgrel=1
 pkgdesc="Generates directory indexes as static HTML files. Is fast (as in sub second), has tons of options, is FLOSS and and queer forever."
 arch=("any")
@@ -44,4 +44,5 @@ build() {
 package() {
     cd "gendex/build"
     ninja install
+    mv -v "${pkgdir}/usr/share/licenses/gendex" "${pkgdir}/usr/share/licenses/${pkgname}"
 }

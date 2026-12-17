@@ -1,6 +1,6 @@
 pkgbase = gendex-git
 	pkgdesc = Generates directory indexes as static HTML files. Is fast (as in sub second), has tons of options, is FLOSS and and queer forever.
-	pkgver = v1.0.2.r0.5c26101
+	pkgver = v1.0.2.r0.98f3ded
 	pkgrel = 1
 	url = https://git.staropensource.de/StarOpenSource/gendex.git
 	arch = any
