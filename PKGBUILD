@@ -4,22 +4,22 @@
 # Contributor: George Hu <integral@archlinux.org>
 # Contributor: DeepChirp <deepchirp@archlinux.org>
 # Contributor: hexchain <i@hexchain.org>
-# Generated from Arch Linux's extra/telegram-desktop 7.5.2-2
+# Generated from Arch Linux's extra/telegram-desktop 7.5.3-1
 # by https://github.com/Remenod/telegram-desktop-export (packaging branch).
 
 pkgname=telegram-desktop-export
-pkgver=7.5.2
+pkgver=7.5.3
 # Pinned commits can be found in snap/snapcraft.yaml:
 # https://github.com/telegramdesktop/tdesktop/blob/dev/snap/snapcraft.yaml
 _td_commit=d18edaa2992e9caf2968d44b5fb8bec52ebd1e66
-_tg_owt_commit=3c0cd50d09e268004a9b83702692760da415e3e4
+_tg_owt_commit=b0f60203a4348eb4062346a18276170a499f9234
 _tlottie_commit=92df98dc209bc39b1e567ec74a8c86a0af5239de
 _wallet_engine_commit=e59e0d89d7ee90c388bf36e3334c5b276f396697
 _tinyasr_commit=e034289132667fa8e87dd8d474a4dc59d447b2dc
 _tinylid_commit=dc720ee2289ff0cbf5959a888294be1b928ac072
 _tmath_commit=07d318749f99f6fb876d94191fb816595eb32eb3
 _tmarkdown_commit=dd7cf4866be733acc1e22becc257143f4720c198
-pkgrel=2
+pkgrel=1
 pkgdesc='Telegram Desktop with export patches: media reused between exports, size limits per media type, no hangs on lost media'
 arch=('x86_64')
 url="https://github.com/Remenod/telegram-desktop-export"
@@ -125,9 +125,9 @@ source=(
   "tdesktop-rust.lib.rs"
   export-patches.patch
 )
-sha512sums=('495569bb44931f69f6f84621dead3e5a3462b595b1e57b536a7ae7535d18af4b8251445ca5b5c7fbed7fd9b2627565d82466eb5a27510a96e9f919b9945eb01a'
+sha512sums=('5b535f8daf4c05942846492f01518f4d2f5047c68dfe93538750bcf1575a076567eae2604006c780bc60facf67b6ddbf09d4d53950a1cb7651a40699b3579575'
             'b224a8488ce904af4c9aa03384878811af2fb779aee2bd7daa76acbd3adfd5e0688340e4eea619f069c324397dc0422002526b2f9445c9f3bc0344c767fbbd54'
-            'fd557b4b0d617c7a63ef036c05a024357792ae48ac0d9706876c2f348d570f5016d609593e073ee64f371295957bcd0f83d2013f139dd7d2605e075cc0e23847'
+            'a46bb3e9fac3e07343bc32a4698a6204bf33e29f4f41d36e2fa5603a86a2f137f62fe6aa580c598ede7a13cf2e4d4b883d47ebea076c535a2448f53041078b4e'
             'SKIP'
             'SKIP'
             'a7314f2d08e5a18e83f2d152f7b16f2279e8f43e5825b70f789cd3212d9455067251503dd18c9ae95a6a5ef764467a02aa1b177d196229ed4c9122669c0f95e1'
@@ -137,7 +137,7 @@ sha512sums=('495569bb44931f69f6f84621dead3e5a3462b595b1e57b536a7ae7535d18af4b825
             '2517312b5a11bd147b3f17e115cbd28568aed1a1e3575f528f23077b143f94afbabd093828ef9e60c7ad0232ad5961d38eefc32ab62cb81c5980d217194e1b2c'
             '2572fc73e83e1eabc0fa96d3784173898f93ee69fcb0c236e9d154b36b9d76c89eb56e0579e937efac3f60bb162f3ab279eae4e07833b5207b62f8a88a7a8567'
             'd495686b7993dbc3f92de5e0198d06d5248d987c4580f9814bb784a6593cd2ec1447e735472ed0ef80371a25f405ca4aa6fa8825721ffb89472fec704b1ad05b'
-            '02b7f2cd4a1b8bd8bec7b3467f3eac81e7c95262dad355b6781603382654d14d4338d7cb8056ab6bf556b25a9fdf71ab536b9ebdedef33ec759af20f151e6bcc')
+            'a33144374502591cfe99d018025e6d08bf64c6dff17df72bcbf2faf8bf305f3921a7933b3704c4f0ab532dc61e02c441239d61ab27368464a66e080121984a9b')
 
 prepare() {
   patch -Np1 -d "$srcdir/tdesktop-$pkgver-full" -i "$srcdir/export-patches.patch"
@@ -205,7 +205,11 @@ _build_tg_owt() {
   cmake --install "$srcdir/tg_owt/build"
 }
 
-_build_tdesktop() {
+build() {
+  _build_tdesktop_rust
+  _build_td
+  _build_tg_owt
+
   # Turns out we're allowed to use the official API key that telegram uses for
   # their snap builds:
   # https://github.com/telegramdesktop/tdesktop/blob/8fab9167beb2407c1153930ed03a4badd0c2b59f/snap/snapcraft.yaml#L87-L88
@@ -222,13 +226,6 @@ _build_tdesktop() {
     -DTDESKTOP_API_ID=611335 \
     -DTDESKTOP_API_HASH=d524b414d21f4d37f08684c1df41ac9c
   cmake --build "$srcdir/build"
-}
-
-build() {
-  _build_tdesktop_rust
-  _build_td
-  _build_tg_owt
-  _build_tdesktop
 }
 
 package() {

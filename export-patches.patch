@@ -1391,10 +1391,10 @@ index 948c253..cc94f9c 100644
  exportFormatButtonTop: 1px;
  exportFormatButton: RoundButton(defaultLightButton) {
 diff --git a/Telegram/SourceFiles/export/view/export_view_panel_controller.cpp b/Telegram/SourceFiles/export/view/export_view_panel_controller.cpp
-index c9bbe92..4117798 100644
+index 7fcf9b6..c73ffe1 100644
 --- a/Telegram/SourceFiles/export/view/export_view_panel_controller.cpp
 +++ b/Telegram/SourceFiles/export/view/export_view_panel_controller.cpp
-@@ -175,6 +175,10 @@ void PanelController::createPanel() {
+@@ -174,6 +174,10 @@ void PanelController::createPanel() {
  	_panel = base::make_unique_q<Ui::SeparatePanel>(Ui::SeparatePanelArgs{
  		.onAllSpaces = true,
  	});
@@ -1405,7 +1405,7 @@ index c9bbe92..4117798 100644
  	_panel->setTitle((singleTopic
  		? tr::lng_export_header_topic
  		: singlePeer
-@@ -338,7 +342,12 @@ void PanelController::showProgress() {
+@@ -337,7 +341,12 @@ void PanelController::showProgress() {
  	}, progress->lifetime());
  
  	_panel->showInner(std::move(progress));
@@ -1420,10 +1420,10 @@ index c9bbe92..4117798 100644
  
  void PanelController::stopWithConfirmation(Fn<void()> callback) {
 diff --git a/Telegram/SourceFiles/export/view/export_view_settings.cpp b/Telegram/SourceFiles/export/view/export_view_settings.cpp
-index c28bfd7..5315ae9 100644
+index 4a747d9..a8c36f9 100644
 --- a/Telegram/SourceFiles/export/view/export_view_settings.cpp
 +++ b/Telegram/SourceFiles/export/view/export_view_settings.cpp
-@@ -58,16 +58,6 @@ constexpr auto kMegabyte = int64(1024) * 1024;
+@@ -56,16 +56,6 @@ constexpr auto kMegabyte = int64(1024) * 1024;
  	});
  }
  
@@ -1440,7 +1440,7 @@ index c28bfd7..5315ae9 100644
  } // namespace
  
  int64 SizeLimitByIndex(int index) {
-@@ -736,35 +726,49 @@ void SettingsWidget::addChatOption(
+@@ -734,35 +724,49 @@ void SettingsWidget::addChatOption(
  
  void SettingsWidget::addMediaOptions(
  		not_null<Ui::VerticalLayout*> container) {
@@ -1515,7 +1515,7 @@ index c28bfd7..5315ae9 100644
  }
  
  not_null<Ui::Checkbox*> SettingsWidget::addMediaOption(
-@@ -793,66 +797,50 @@ not_null<Ui::Checkbox*> SettingsWidget::addMediaOption(
+@@ -791,66 +795,50 @@ not_null<Ui::Checkbox*> SettingsWidget::addMediaOption(
  
  void SettingsWidget::addSizeSlider(
  		not_null<Ui::VerticalLayout*> container,
@@ -1632,10 +1632,10 @@ index dcfc379..a9cdf79 100644
  		not_null<Ui::VerticalLayout*> container);
  	void addFormatAndLocation(
 diff --git a/Telegram/SourceFiles/storage/storage_account.cpp b/Telegram/SourceFiles/storage/storage_account.cpp
-index 9ad600c..01cfb3d 100644
+index 41733a3..cb1ff66 100644
 --- a/Telegram/SourceFiles/storage/storage_account.cpp
 +++ b/Telegram/SourceFiles/storage/storage_account.cpp
-@@ -66,6 +66,12 @@ constexpr auto kSinglePeerTypeChat = qint32(8 + 2);
+@@ -65,6 +65,12 @@ constexpr auto kSinglePeerTypeChat = qint32(8 + 2);
  constexpr auto kSinglePeerTypeChannel = qint32(8 + 3);
  constexpr auto kSinglePeerTypeSelf = qint32(4);
  constexpr auto kSinglePeerTypeEmpty = qint32(0);
@@ -1648,7 +1648,7 @@ index 9ad600c..01cfb3d 100644
  constexpr auto kMultiDraftTagOld = quint64(0xFFFF'FFFF'FFFF'FF01ULL);
  constexpr auto kMultiDraftCursorsTagOld = quint64(0xFFFF'FFFF'FFFF'FF02ULL);
  constexpr auto kMultiDraftTag = quint64(0xFFFF'FFFF'FFFF'FF03ULL);
-@@ -3012,6 +3018,8 @@ void Account::writeExportSettings(const Export::Settings &settings) {
+@@ -3011,6 +3017,8 @@ void Account::writeExportSettings(const Export::Settings &settings) {
  		&& settings.fullChats == check.fullChats
  		&& settings.media.types == check.media.types
  		&& settings.media.sizeLimit == check.media.sizeLimit
@@ -1657,7 +1657,7 @@ index 9ad600c..01cfb3d 100644
  		&& settings.path == check.path
  		&& settings.format == check.format
  		&& settings.availableAt == check.availableAt
-@@ -3029,7 +3037,10 @@ void Account::writeExportSettings(const Export::Settings &settings) {
+@@ -3028,7 +3036,10 @@ void Account::writeExportSettings(const Export::Settings &settings) {
  	}
  	quint32 size = sizeof(quint32) * 6
  		+ Serialize::stringSize(settings.path)
@@ -1669,7 +1669,7 @@ index 9ad600c..01cfb3d 100644
  	EncryptedDescriptor data(size);
  	data.stream
  		<< quint32(settings.types)
-@@ -3063,6 +3074,17 @@ void Account::writeExportSettings(const Export::Settings &settings) {
+@@ -3062,6 +3073,17 @@ void Account::writeExportSettings(const Export::Settings &settings) {
  	data.stream << qint32(settings.singlePeerFrom);
  	data.stream << qint32(settings.singlePeerTill);
  
@@ -1687,7 +1687,7 @@ index 9ad600c..01cfb3d 100644
  	FileWriteDescriptor file(_exportSettingsKey, _basePath);
  	file.writeEncrypted(data, _localKey);
  }
-@@ -3118,11 +3140,40 @@ Export::Settings Account::readExportSettings() {
+@@ -3117,11 +3139,40 @@ Export::Settings Account::readExportSettings() {
  	if (!file.stream.atEnd()) {
  		file.stream >> singlePeerFrom >> singlePeerTill;
  	}
