@@ -1,7 +1,7 @@
 # Maintainer: Arkadiusz Dzięgielewski <arek.dzski@gmail.com>
 
 pkgname=teamspeak
-pkgver=6.0.0beta5.1
+pkgver=6.0.0beta5.3
 pkgrel=1
 pkgdesc="Software for quality voice communication via the Internet"
 url="http://www.teamspeak.com"
@@ -24,7 +24,7 @@ optdepends=('libpulse')
 arch=('x86_64')
 source=("teamspeak-client-$pkgver.tar.xz::https://files.teamspeak-services.com/pre_releases/client/${pkgver/beta/-beta}/teamspeak-client.tar.xz"
         "teamspeak-client.desktop")
-sha512sums=('048c445e10b44ad2685e95ce577492e51cd5a454a37d81416d6298cef17b2555c0ed7801688c6038b6d8063662a9f9c50c7a617186cc3d635ef5efe3e259f8bb'
+sha512sums=('95ca9b86aa460fe206b6ba4ac6febd030e8e40437c47102fa22b18b7046ff857508da2757c2621e7431b536e8e034aa0ad93fcfde920c74fa2a108ab4bd0bd15'
             '28f6cfbb842cd25d51819eccaa282aa0edd1e5b37e7eb14ef7e7e07723bd83fa7b3babc8f303021f83d3591a7d7f4db824f770c86d1b6a7326466e256cf787d0')
 
 package() {
