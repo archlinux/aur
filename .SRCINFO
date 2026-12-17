@@ -1,6 +1,6 @@
 pkgbase = tidra
 	pkgdesc = Keep every project you maintain up to date from one desktop app
-	pkgver = 1.1.5
+	pkgver = 1.1.6
 	pkgrel = 1
 	url = https://github.com/yusifaliyevpro/tidra-app
 	arch = x86_64
@@ -33,7 +33,7 @@ pkgbase = tidra
 	optdepends = bun: manage Bun projects
 	optdepends = github-cli: import an existing GitHub CLI authentication token
 	options = !lto
-	source = tidra-1.1.5.tar.gz::https://github.com/yusifaliyevpro/tidra-app/archive/refs/tags/v1.1.5.tar.gz
-	sha256sums = 4b1374f5af0359c9c03cab3be56d2c144500966d10880fdeea541fb620c4af94
+	source = tidra-1.1.6.tar.gz::https://github.com/yusifaliyevpro/tidra-app/archive/refs/tags/v1.1.6.tar.gz
+	sha256sums = 81100e8e7e64b6f49ad4e9b1b1fc46e34bb014a4bdefdc5a54eb36c91c244f74
 
 pkgname = tidra

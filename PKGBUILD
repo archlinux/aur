@@ -1,7 +1,7 @@
 # Maintainer: Agil Mammadov <mammadovagil@proton.me>
 
 pkgname=tidra
-pkgver=1.1.5
+pkgver=1.1.6
 pkgrel=1
 pkgdesc="Keep every project you maintain up to date from one desktop app"
 arch=('x86_64' 'aarch64')
@@ -36,7 +36,7 @@ optdepends=(
     'github-cli: import an existing GitHub CLI authentication token'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4b1374f5af0359c9c03cab3be56d2c144500966d10880fdeea541fb620c4af94')
+sha256sums=('81100e8e7e64b6f49ad4e9b1b1fc46e34bb014a4bdefdc5a54eb36c91c244f74')
 # Use upstream's Rust LTO settings instead of makepkg's compiler flags.
 options=('!lto')
 
