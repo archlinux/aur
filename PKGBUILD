@@ -1,22 +1,22 @@
 # Maintainer: bodhi.zazen <bodhi.zazen@proton.me>
 pkgname=zen-stories
-pkgver=1.0
+pkgver=1.1
 pkgrel=1
 pkgdesc="Display and search classic Zen teaching stories and parables"
 arch=('any')
-url="https://gitlab.com/bodhi.zazen/zen-stories"
+url="https://gitlab.com"
 license=('MIT' 'LicenseRef-scancode-public-domain')
-depends=('bash' 'fortune-mod' 'gawk')
-source=("https://gitlab.com/bodhi.zazen/zen-stories/-/raw/main/${pkgname}-${pkgver}.tar.xz")
-sha256sums=('14afd53db4b54199b3e5a7310057c05cd98ad5ee7765b93e3b8ad9ac6b041ce7')
+depends=('bash' 'fortune-mod' 'gawk' 'zenity')
+source=("https://gitlab.com{pkgname}/-/archive/v${pkgver}/${pkgname}-v${pkgver}.tar.gz")
+sha256sums=('edf8de8fb0d17ae198a650b347811e3bf5ac82cfd5ed7af5b2b544a21bc95ff8')
 
 build() {
-  cd "${srcdir}/${pkgname}-${pkgver}"
+  cd "${srcdir}/${pkgname}-v${pkgver}"
   make FORTUNE_DIR=/usr/share/fortune
 }
 
 package() {
-  cd "${srcdir}/${pkgname}-${pkgver}"
+  cd "${srcdir}/${pkgname}-v${pkgver}"
   make DESTDIR="${pkgdir}" PREFIX=/usr FORTUNE_DIR=/usr/share/fortune install
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -Dm644 ATTRIBUTION.md "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE-PUBLIC-DOMAIN"
