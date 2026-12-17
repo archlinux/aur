@@ -1,6 +1,6 @@
 pkgbase = python-tree-sitter-matlab
 	pkgdesc = MATLAB tree-sitter parser
-	pkgver = 1.3.4
+	pkgver = 1.3.5
 	pkgrel = 1
 	url = https://github.com/acristoffers/tree-sitter-matlab
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = python-tree-sitter-matlab
 	makedepends = python-setuptools
 	makedepends = python-wheel
 	depends = python
-	source = tree-sitter-matlab-1.3.4.tar.gz::https://github.com/acristoffers/tree-sitter-matlab/archive/v1.3.4.tar.gz
-	sha512sums = 7958bdf854c408ff5335aa271820d60f63a3c197624ab6410c6936ac76ae5df103b2ca4aad04f4c3efcbd837818475e533d337b357a2513b4b0de63454898305
+	source = tree-sitter-matlab-1.3.5.tar.gz::https://github.com/acristoffers/tree-sitter-matlab/archive/v1.3.5.tar.gz
+	sha512sums = 5c6bf7885875bd5f2010e7d9f8308a5f3c76c84f3daebbaa2cab27dc81fb4ae06eb81bcdb551fc94253e887f565b298e9da1541d925ebf7e971ff09f9393cc4b
 
 pkgname = python-tree-sitter-matlab
