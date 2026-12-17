@@ -1,6 +1,6 @@
 pkgbase = layerbase-bin
 	pkgdesc = A beautiful GUI for managing all your local databases. Create, query, backup, and monitor PostgreSQL, MySQL, MongoDB, Redis, and more. No terminal required. (precompiled binary)
-	pkgver = 0.41.9
+	pkgver = 0.41.10
 	pkgrel = 1
 	url = https://layerbase.com
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = layerbase-bin
 	provides = layerbase
 	conflicts = layerbase
 	options = !strip
-	source_x86_64 = layerbase-0.41.9-amd64.deb::https://layerbase.com/api/download/linux?format=deb
-	sha256sums_x86_64 = 0a51149b0ff80d914324024939892cbdad1a2372192ab9d4cbf7443c72bc655a
+	source_x86_64 = layerbase-0.41.10-amd64.deb::https://layerbase.com/api/download/linux?format=deb
+	sha256sums_x86_64 = d0e1935e699f86d93e8c507d7ecb31c8a4d88e4f39b153d82d576c9c902b7e49
 
 pkgname = layerbase-bin
