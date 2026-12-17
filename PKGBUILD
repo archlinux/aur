@@ -1,5 +1,5 @@
 pkgname=object0-bin
-pkgver=1.5.0
+pkgver=2.0.0
 pkgrel=1
 pkgdesc="FOSS desktop S3 bucket manager built with Tauri"
 arch=('x86_64')
@@ -9,7 +9,7 @@ depends=('cairo' 'desktop-file-utils' 'glib2' 'hicolor-icon-theme' 'libsoup3' 'p
 options=(!strip)
 
 source_x86_64=("object0-${pkgver}.deb::https://github.com/sayedhfatimi/object0/releases/download/v${pkgver}/object0_${pkgver}_linux_x64_installer.deb")
-sha256sums_x86_64=('78ff7205ec5ebeaa14aa83f0a6a54dbcd2a4b25a60fe6f38c89771851464f08b')
+sha256sums_x86_64=('9d87d49c752b67fbcf4a3e32622761e0b44f3ef23f9a9048a3b0cfa2490254b4')
 
 package() {
   cd "${srcdir}"
