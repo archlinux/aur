@@ -2,7 +2,7 @@
 # Contributor: Xwang <xwaang1976@gmail.com>
 
 pkgname=openmodelica-git
-pkgver=r40977.9b4603f9f2
+pkgver=r40999.5d2aeeaf45
 pkgrel=1
 pkgdesc="Open-source Modelica-based modeling and simulation environment (git)"
 arch=('x86_64')
@@ -50,6 +50,11 @@ build() {
 package() {  
   cd $pkgname
   DESTDIR="${pkgdir}" cmake --build build --target install
+  rm -rf "${pkgdir}"/usr/share/zmq
+  rm -rf "${pkgdir}"/usr/share/cminpack
+  rm -rf "${pkgdir}"/usr/include/cminpack-1
+  rm -rf "${pkgdir}"/usr/share/cmake
   rm -r "${pkgdir}"/usr/include/{FMI*,JM}
   rm -r "${pkgdir}"/home
+  rm -f "${pkgdir}"/usr/bin/lld
 }
