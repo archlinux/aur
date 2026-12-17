@@ -15,7 +15,7 @@ _urlrel="${url}/releases/download/v${pkgver}"
 license=('MIT')
 depends=(
     'greetd'
-    'quickshell'
+    'libdux-qt-runtime.so'
     'qt6-declarative'
 )
 optdepends=(
