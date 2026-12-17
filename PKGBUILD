@@ -108,7 +108,7 @@ check() {
   # it, whose paths can't be longer than 108 bytes.
   local _test_tmp
   _test_tmp=$(mktemp -d)
-  export TMPDIR="$_test_tmp"
+  local -x TMPDIR="$_test_tmp"
   dotnet test tests/Tests.System.Reactive/Tests.System.Reactive.csproj "${_build_arguments[@]}"
   rm -rf "${_test_tmp:?}"
 }
