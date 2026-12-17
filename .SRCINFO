@@ -1,8 +1,8 @@
 pkgbase = prx
 	pkgdesc = Safe proxy routing manager that keeps inbound connections (e.g. SSH) alive
 	pkgver = 0.1.0
-	pkgrel = 2
-	url = https://src.panahifar.ir/ahp/prx
+	pkgrel = 3
+	url = https://github.com/Panahifarah/prx
 	arch = x86_64
 	arch = aarch64
 	license = MIT
@@ -15,7 +15,7 @@ pkgbase = prx
 	optdepends = polkit: run privileged actions through pkexec without sudo
 	options = !strip
 	options = !debug
-	source = prx-0.1.0.tar.gz::https://src.panahifar.ir/ahp/prx/archive/v0.1.0.tar.gz
-	sha256sums = 681f7f51880d74001a78dba3d7d3191da20136473e74263269b26be904afd44e
+	source = prx-0.1.0.tar.gz::https://github.com/Panahifarah/prx/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 0010dce48fd7e90f0b73f9e5a567cea78ac8e75884025da1261a971da6e11b54
 
 pkgname = prx

@@ -2,10 +2,10 @@
 
 pkgname=prx
 pkgver=0.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Safe proxy routing manager that keeps inbound connections (e.g. SSH) alive"
 arch=('x86_64' 'aarch64')
-url="https://src.panahifar.ir/ahp/prx"
+url="https://github.com/Panahifarah/prx"
 license=('MIT')
 depends=('glibc' 'nftables>=0.9.4' 'iproute2' 'systemd')
 optdepends=(
@@ -14,11 +14,11 @@ optdepends=(
 )
 makedepends=('go')
 options=('!strip' '!debug')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('681f7f51880d74001a78dba3d7d3191da20136473e74263269b26be904afd44e')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('0010dce48fd7e90f0b73f9e5a567cea78ac8e75884025da1261a971da6e11b54')
 
 build() {
-  cd "$srcdir/$pkgname"
+  cd "$srcdir/$pkgname-$pkgver"
   export CGO_ENABLED=0
   export GOFLAGS="-trimpath -mod=mod"
   go build -ldflags "-s -w -buildid= -X prx/internal/version.Version=$pkgver" -o prx ./cmd/prx
@@ -26,7 +26,7 @@ build() {
 }
 
 package() {
-  cd "$srcdir/$pkgname"
+  cd "$srcdir/$pkgname-$pkgver"
 
   install -Dm755 prx "$pkgdir/usr/bin/prx"
   install -Dm755 prx-helper "$pkgdir/usr/lib/prx/prx-helper"
