@@ -1,7 +1,7 @@
 # Maintainer: Nikolas Koesling <nikolas@koesling.info>
 
 pkgname=ncfuse-status
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='State window of the ncfuse tray applet'
 arch=('x86_64' 'aarch64')
