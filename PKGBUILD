@@ -825,12 +825,15 @@ check() {
   # expects the home to have visible content like any real home.
   # The timezone is fixed as well, some tests depend on it.
   rm -rf "$srcdir/test-home"
-  export HOME="$srcdir/test-home"
-  export XDG_CONFIG_HOME="$HOME/.config"
-  export XDG_DATA_HOME="$HOME/.local/share"
-  export XDG_CACHE_HOME="$HOME/.cache"
-  export XDG_STATE_HOME="$HOME/.local/state"
-  export TZ=UTC
+  # local -x, here and below: exported to check()'s commands only. makepkg runs check() in its own
+  # shell, where an export would stay for package() and makepkg's own steps: its signing would run
+  # gpg under the tests' HOME, on an empty keyring.
+  local -x HOME="$srcdir/test-home"
+  local -x XDG_CONFIG_HOME="$HOME/.config"
+  local -x XDG_DATA_HOME="$HOME/.local/share"
+  local -x XDG_CACHE_HOME="$HOME/.cache"
+  local -x XDG_STATE_HOME="$HOME/.local/state"
+  local -x TZ=UTC
   mkdir -p "$XDG_CONFIG_HOME/powershell" "$HOME/Documents"
   # A temp folder of their own as well: some tests write files with fixed names there, like
   # WebListener's ServerCert.pfx, which fail when another user's build left them in /tmp. It stays in
@@ -838,14 +841,14 @@ check() {
   # whose paths can't be longer than 108 bytes.
   local _test_tmp
   _test_tmp=$(mktemp -d)
-  export TMPDIR="$_test_tmp"
+  local -x TMPDIR="$_test_tmp"
 
   ctest --test-dir build-psl-native --output-on-failure
 
   _dotnet_env
   cd PowerShell || exit
   # The xUnit tests aren't run from the publish folder, so they need to find libpsl-native
-  export LD_LIBRARY_PATH="$srcdir/PowerShell-Native/src/powershell-unix${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+  local -x LD_LIBRARY_PATH="$srcdir/PowerShell-Native/src/powershell-unix${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
 
   cd test/powershell || exit
   # Pester 4 can't leave out single tests from the outside, so they're skipped in their files, or whole
@@ -921,7 +924,7 @@ check() {
   echo '{}' >"$_test_pshome/powershell.config.json"
 
   # Add the test tools and pwsh to path
-  export PATH="$_test_pshome:$PWD/bin${PATH:+:${PATH}}"
+  local -x PATH="$_test_pshome:$PWD/bin${PATH:+:${PATH}}"
 
   # The modules the tests use from the PowerShell Gallery (PSGalleryTestModules.csproj), from source
   cp -R "$srcdir/SelfSignedCertificate/SelfSignedCertificate" test/tools/Modules/
@@ -944,8 +947,8 @@ check() {
   fi
 
   # Some tests are locale dependent, so we need to ensure the en-US locale is being used.
-  export LANG=en_US.UTF-8
-  export LC_ALL=en_US.UTF-8
+  local -x LANG=en_US.UTF-8
+  local -x LC_ALL=en_US.UTF-8
 
   # PSResourceGet is built for .NET here, which upstream doesn't test. Its own tests need the PowerShell
   # Gallery, so it gets a smoke test with a local repository instead.
