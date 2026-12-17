@@ -1,6 +1,6 @@
 pkgbase = ls-horizons-bin
 	pkgdesc = Terminal UI for visualizing NASA's Deep Space Network in real time
-	pkgver = 0.12.0
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/litescript/ls-horizons
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = ls-horizons-bin
 	provides = ls-horizons
 	conflicts = ls-horizons
 	options = !debug
-	source_x86_64 = ls-horizons-bin-0.12.0-x86_64.tar.gz::https://github.com/litescript/ls-horizons/releases/download/v0.12.0/ls-horizons-v0.12.0-linux-amd64.tar.gz
-	sha256sums_x86_64 = f554ca478657fdb9efbb0cdc8dfb85f3330a60897cf777cfef3e93be49a1c956
+	source_x86_64 = ls-horizons-bin-0.13.0-x86_64.tar.gz::https://github.com/litescript/ls-horizons/releases/download/v0.13.0/ls-horizons-v0.13.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 20883a5c7be4556b02ad1ac087e97a21864d4887abcc3626032500459b288de2
 
 pkgname = ls-horizons-bin
