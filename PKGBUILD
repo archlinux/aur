@@ -1,7 +1,7 @@
 # Maintainer: Fredy García <frealgagu at gmail dot com>
 
 pkgname=flutter-git
-pkgver=3.52.0.0.1.pre.r93435.f2ac49c8d3a
+pkgver=3.52.0.0.1.pre.r93473.6f41bd7d874
 pkgrel=1
 pkgdesc="A new mobile app SDK to help developers and designers build modern mobile apps for iOS and Android."
 arch=("x86_64")
