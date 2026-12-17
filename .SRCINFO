@@ -1,6 +1,6 @@
 pkgbase = zinit
 	pkgdesc = A flexible and fast Zsh plugin manager.
-	pkgver = 3.17.1
+	pkgver = 3.17.2
 	pkgrel = 1
 	url = https://github.com/zdharma-continuum/zinit
 	install = zinit.install
@@ -11,7 +11,7 @@ pkgbase = zinit
 	depends = zsh
 	provides = zinit
 	conflicts = zinit-git
-	source = zinit-3.17.1.zip::https://github.com/zdharma-continuum/zinit/archive/refs/tags/v3.17.1.zip
-	sha256sums = 29401b87c9e36e37254ad530b52b934f38ac9769f4bdcfc96b32733fafac53c8
+	source = zinit-3.17.2.zip::https://github.com/zdharma-continuum/zinit/archive/refs/tags/v3.17.2.zip
+	sha256sums = e8b4b019dd43f5db11c06950b5f978c1b17480c5734cf7e20f2e120fdd34f916
 
 pkgname = zinit
