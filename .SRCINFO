@@ -1,6 +1,6 @@
 pkgbase = mineral-glass
 	pkgdesc = Mineral Glass for Plasma Wayland with MineralCursorGL, Glass Text Clock and Tahoe Launcher
-	pkgver = 0.4.1
+	pkgver = 0.4.2
 	pkgrel = 1
 	url = https://github.com/TheAssFoundation/mineral-glass
 	arch = x86_64
@@ -61,7 +61,7 @@ pkgbase = mineral-glass
 	depends = vulkan-icd-loader
 	optdepends = kdepim-addons: PIM settings for the calendar applet
 	conflicts = mineral-glass-mesh-git
-	source = mineral-glass::git+https://github.com/TheAssFoundation/mineral-glass.git#tag=v0.4.1?signed
+	source = mineral-glass::git+https://github.com/TheAssFoundation/mineral-glass.git#tag=v0.4.2?signed
 	validpgpkeys = 4432F6A5D9B5FB41D61706F957510BE6600288FE
 	sha256sums = SKIP
 
