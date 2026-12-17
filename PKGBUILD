@@ -6,8 +6,9 @@ pkgdesc="Quickly create and run optimised Windows, macOS and Linux desktop virtu
 arch=(any)
 url="https://github.com/quickemu-project/quickemu"
 license=('MIT')
-depends=('qemu' 'coreutils' 'grep' 'jq' 'procps' 'python3' 'cdrtools' 'usbutils' 'util-linux' 'sed' 'spice-gtk' 'swtpm' 'wget' 'xorg-xrandr' 'zsync' 'edk2-ovmf' 'xdg-user-dirs' 'socat')
-optdepends=('quickgui: graphical user interface' 'aria2: faster downloads')
+depends=('qemu-desktop' 'jq' 'python' 'cdrtools' 'unzip' 'usbutils' 'spice-gtk' 'swtpm' 'xorg-xrandr' 'zsync' 'edk2-ovmf' 'xdg-user-dirs' 'socat')
+optdepends=('quickgui: graphical user interface'
+            'mesa-utils: detect host OpenGL support (glxinfo)')
 provides=("$pkgname")
 conflicts=("$pkgname")
 source=("$pkgname-$pkgver.tar.gz"::"https://github.com/quickemu-project/quickemu/archive/refs/tags/$pkgver.tar.gz")
