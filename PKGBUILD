@@ -1,8 +1,8 @@
 # Maintainer: Antonio Rojas <arojas@archlinux.org>
 
 pkgname=fiery
-pkgver=1.0.2
-pkgrel=2
+pkgver=2.0.0
+pkgrel=1
 epoch=1
 pkgdesc='A convergent web browser'
 url='https://mauikit.org/'
@@ -21,7 +21,7 @@ depends=(glibc
 makedepends=(extra-cmake-modules)
 groups=(maui)
 source=(https://download.kde.org/stable/maui/$pkgname/$pkgver/maui-$pkgname-$pkgver.tar.xz)
-sha256sums=('ad668b02b7d020be6abf0fd9b7ef6ebf3e97f3ef4c4bc4f5d1a0a0f92447171f')
+sha256sums=('19b0cd70175296d64fca24df2a85b189ab0459527bd0ffc6e784e4e005524785')
 
 prepare() {
   sed -i '/find_package(Qt6WebEngineQuick REQUIRED)/a find_package(Qt6CorePrivate REQUIRED)\nfind_package(Qt6WebEngineQuickPrivate REQUIRED)' maui-$pkgname-$pkgver/CMakeLists.txt
