@@ -6,6 +6,7 @@ pkgbase = gibcert
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = go
+	options = !debug
 	source = gibcert-0.3.0.tar.gz::https://gitfield.org/api/v1/repos/fsky/gibcert/archive/c9c4d0e4918c76f55758ae912ab209ae3d4627f1.tar.gz?rev=c9c4d0e4918c76f55758ae912ab209ae3d4627f1
 	b2sums = 64681614e864281fb8e826b328756075906e9875a6dbbb87ad07b6fccd2ae9bc8c7c0eb62be17874a61c6a7aa4dfbab988bec7285d8c3891c92d50b4747ab95c
 
