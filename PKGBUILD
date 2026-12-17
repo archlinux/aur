@@ -4,7 +4,7 @@
 # the Wolf CE source by tools/aur-update.sh.
 pkgname=wolf-ce-bin
 _pkgname=wolf-ce
-pkgver=2.2.23
+pkgver=2.2.24
 pkgrel=1
 pkgdesc="Memory scanner, debugger and trainer for Linux, Wine, Proton and Steam games; opens Cheat Engine tables (release build)"
 arch=('x86_64')
@@ -32,7 +32,7 @@ noextract=("$_file")
 # The package's checksum is the release's; its checksum file must also carry
 # the publisher's signature (prepare), by one of the keys of
 # packaging/release-key.pub in the Wolf CE source.
-sha256sums=('286fe42f57495093040b1f2d99be0f47cdfc47749d00765694783987349cdc27' 'SKIP' 'SKIP'
+sha256sums=('1a99009b741d1be082429a58d2312a60b1a7a7488139a77c46a4eb197002cdb4' 'SKIP' 'SKIP'
             'd020b3af2d9e20612a62f7fa4d137cd8e81df8d62e913a4659de9cc90f7291de' 'f6718491a1e72b6aadd54591cf3f563a513c646bc48c4f604e63a4c034274323' '2152f5fd8d7789cac4153fddad4ae077f3931fa61f911360fa51469fb176c6f5')
 _releasekeys=('8b8ca8922cde5f4788e813b31f5bcdafab84c4277c32e68c95531c37483b228b')
 
