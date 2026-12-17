@@ -1,7 +1,7 @@
 # Maintainer: Vaishnav Sabari Girish <vaishnav.sabari.girish@gmail.com>
 
 pkgname=gtw
-pkgver=0.2.7
+pkgver=0.2.8
 pkgrel=1
 pkgdesc='Wikipedia in your terminal: cached reading, rich rendering, inline media, and offline lists'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ makedepends=('cargo' 'clang' 'cmake' 'git')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Run `updpkgsums` to fill this in before building/publishing.
-sha256sums=('69dfe2cb9a2ab97a2efc74ad1d84e42b089b047b9ef4c5b5fd66f8ec8405d251')
+sha256sums=('8a22455e0882b38f110237f7d36b1e28f9a51d2e0eeafee2e83aea1af7b6ed31')
 
 prepare() {
   cd "$pkgname-$pkgver"
