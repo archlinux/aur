@@ -1,7 +1,7 @@
 # Maintainer: Sashetophizika
 
 pkgname=hyprscratch
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="Improved scratchpad functiontality for Hyprland"
 url="https://github.com/sashetophizika/hyprscratch"
@@ -11,7 +11,7 @@ optdepends=('fzf' 'rofi')
 arch=('x86_64')
 license=('MIT')
 source=("https://github.com/sashetophizika/hyprscratch/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('3165c12d589846b338b560035428a2010d4140034c0372cfc34f8797350099dd')
+sha256sums=('e77e71cd3de86a5d0bc3dc94d34aed51a0e2a5756a6abdd554f2a80e84e4c26d')
 
 build() {
   export RUSTUP_TOOLCHAIN=stable
