@@ -1,6 +1,6 @@
 pkgbase = cyberdog-bin
 	pkgdesc = Modern SSH/SFTP manager: file explorer, terminal, server health dashboard and quick actions
-	pkgver = 2.2.2
+	pkgver = 2.3.0
 	pkgrel = 1
 	url = https://github.com/pickywawa/cyberdog
 	arch = x86_64
@@ -33,11 +33,11 @@ pkgbase = cyberdog-bin
 	depends = hicolor-icon-theme
 	conflicts = cyberdog
 	options = !strip
-	source = README-2.2.2.md::https://raw.githubusercontent.com/pickywawa/cyberdog/v2.2.2/README.md
-	source = LICENSE-2.2.2::https://raw.githubusercontent.com/pickywawa/cyberdog/v2.2.2/LICENSE
-	sha256sums = f4af9f5abc6b20887546ee41d97209e73db83a20d0a6e3bc9d43804ed12f94c2
+	source = README-2.3.0.md::https://raw.githubusercontent.com/pickywawa/cyberdog/v2.3.0/README.md
+	source = LICENSE-2.3.0::https://raw.githubusercontent.com/pickywawa/cyberdog/v2.3.0/LICENSE
+	sha256sums = 0fe0fd1db5c9f7ca6c337dc895cd466922297d21bbe0a32433f25492f674bbb3
 	sha256sums = 6fb2a4ba14ccdf8691158f5dae6eb13e4381be8070f2d78182efbd4239cc4f68
-	source_x86_64 = cyberdog-x86_64-2.2.2.deb::https://github.com/pickywawa/cyberdog/releases/download/v2.2.2/Cyberdog-2.2.2-linux-amd64.deb
-	sha256sums_x86_64 = d4a375c085523b6ac6d3f20d2f813d8d0a6e6ccc07073d8efe3c9702c5c86c57
+	source_x86_64 = cyberdog-x86_64-2.3.0.deb::https://github.com/pickywawa/cyberdog/releases/download/v2.3.0/Cyberdog-2.3.0-linux-amd64.deb
+	sha256sums_x86_64 = 4e7944e2e4d39ab748ad17d85e29e56e923ed2aa7d7f1ee69f5df380465c0190
 
 pkgname = cyberdog-bin
