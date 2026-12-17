@@ -1,49 +1,79 @@
-# Maintainer : Greg Aluise <galuise@giantg.net>
-# Contributer: David Mazieres (http://www.scs.stanford.edu/~dm/addr/)
+# Maintainer: Greg Aluise <galuise@giantg.net>
+# Contributor: David Mazieres (http://www.scs.stanford.edu/~dm/addr/)
 
 pkgname=droidcam-obs-plugin-git
-pkgver=2.4.3.r0.e873e48
+pkgver=2.5.1.r0.ddfa888
 pkgrel=1
-pkgdesc="plugin for droidcam obs"
+pkgdesc="DroidCam camera source plugin for OBS Studio (Git version)"
 arch=('x86_64' 'i686')
 url="https://dev47apps.com/obs/"
-srcurl="https://github.com/dev47apps/droidcam-obs-plugin.git"
-license=('GPL')
-groups=()
-depends=('obs-studio' 'libusbmuxd' 'libjpeg-turbo' 'libimobiledevice')
-makedepends=('git')
-provides=("${pkgname%-git}")
-conflicts=("${pkgname%-git}")
-replaces=()
-backup=()
-options=()
-install=
-pkgstem=${pkgname%-git}
-source=("${pkgstem}::git+${srcurl}")
-noextract=()
+_srcurl="https://github.com/dev47apps/droidcam-obs-plugin.git"
+_pkgstem=${pkgname%-git}
+license=('GPL-2.0-or-later')
+
+depends=(
+	'obs-studio'
+	'ffmpeg'
+	'libusbmuxd'
+	'libjpeg-turbo'
+	'libimobiledevice'
+	'glibc'
+	'libgcc'
+	'libstdc++'
+)
+
+makedepends=(
+	'git'
+	'simde'
+)
+
+provides=("${_pkgstem}=${pkgver}")
+conflicts=("${_pkgstem}")
+
+source=("${_pkgstem}::git+${_srcurl}")
 sha256sums=('SKIP')
 
 pkgver() {
-	cd "$srcdir/$pkgstem"
-	printf "%s" "$(git describe --tags --long | \
-	       sed 's/\([^-]*-\)g/r\1/;s/-/./g')"
+	cd "$srcdir/$_pkgstem"
+
+	git describe --tags --long |
+		sed 's/\([^-]*-\)g/r\1/;s/-/./g'
 }
 
 prepare() {
-	cd "$srcdir/$pkgstem"
+	cd "$srcdir/$_pkgstem"
+
 	mkdir -p build
+
+	# Honor distribution linker flags.
+	sed -i \
+		's/$(CXX) $(CXXFLAGS) $(INCLUDES)/$(CXX) $(CXXFLAGS) $(LDFLAGS) $(INCLUDES)/' \
+		Makefile
+
+	# Correct library ordering for --as-needed.
+	sed -i \
+		's/$(LDD_LIBS) $(LDD_FLAG) $\^ $(STATIC)/$(LDD_FLAG) $^ $(STATIC) $(LDD_LIBS) -lavcodec -lavutil/' \
+		Makefile
 }
 
 build() {
-	cd "$srcdir/$pkgstem"
-	make LIBUSBMUXD=libusbmuxd-2.0 LIBIMOBILEDEV=libimobiledevice-1.0 ALLOW_STATIC=no
+	cd "$srcdir/$_pkgstem"
+
+	make \
+		LIBUSBMUXD=libusbmuxd-2.0 \
+		LIBIMOBILEDEV=libimobiledevice-1.0 \
+		ALLOW_STATIC=no \
+		LDFLAGS="$LDFLAGS -Wl,-z,defs"
 }
 
 package() {
-	mkdir -p "$pkgdir/usr/lib/obs-plugins"
-	cp "$srcdir/$pkgstem/build/droidcam-obs.so" \
-	   "$pkgdir/usr/lib/obs-plugins/"
-	mkdir -p "$pkgdir/usr/share/obs/obs-plugins/droidcam-obs"
-	cp -r "$srcdir/$pkgstem/data/locale" \
-	   "$pkgdir/usr/share/obs/obs-plugins/droidcam-obs/"
+	cd "$srcdir/$_pkgstem"
+
+	install -Dm755 build/droidcam-obs.so \
+		"$pkgdir/usr/lib/obs-plugins/droidcam-obs.so"
+
+	local datadir="$pkgdir/usr/share/obs/obs-plugins/droidcam-obs"
+
+	install -d "$datadir"
+	cp -r data/locale "$datadir/"
 }
