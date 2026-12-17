@@ -11,7 +11,7 @@
 # Von dort wird gepusht — nicht von hier.
 
 pkgname=yakuda-connect
-pkgver=1.5.7
+pkgver=1.5.9
 pkgrel=1
 pkgdesc="WiVRn VR management software with gaming optimization and OpenXR/OpenVR fixes"
 arch=('any')
@@ -40,7 +40,7 @@ conflicts=('yakuda-connect-git')
 # Tag-Format im Repo ist v<version> -> v1.1.2
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Wird von 'updpkgsums' im AUR-Ordner gesetzt — NICHT von Hand eintragen.
-sha256sums=('f3fb4fa4060e8f6f4692c2b2d5194b488cef716d902d98b2c06062739892f1c1')
+sha256sums=('c6f9baf5b7c6ceebcb65cda682fe1b18a0d439e3f3d9941b57e5f49eccbb1220')
 
 package() {
     cd "$srcdir/$pkgname-$pkgver"
@@ -85,7 +85,8 @@ LAUNCH
     local shim cmd
     for shim in YC-help:help YC-status:status YC-wivrn-toggle:wivrn-toggle \
                 YC-openvr:openvr YC-encoder:encoder YC-GPU:gpu \
-                YC-killapps:killapps YC-autostart-reset:autostart-reset YC-pairing:pairing; do
+                YC-killapps:killapps YC-autostart-reset:autostart-reset YC-pairing:pairing \
+                YC-cleanup:cleanup; do
         cmd="${shim#*:}"
         printf '#!/bin/sh\n# yakuda-connect cli shim\nexec /usr/bin/yakuda-connect --cli %s "$@"\n' \
             "$cmd" > "$pkgdir/usr/bin/${shim%%:*}"
