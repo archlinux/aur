@@ -1,8 +1,8 @@
 # Maintainer: CPT Dawn <ping@cptdawn.dev>
 pkgname=nexus-nm
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
-pkgdesc='A network manager for Wayland desktops: a user daemon and a TUI over NetworkManager'
+pkgdesc='Keyboard-first TUI and CLI for NetworkManager on Wayland: Wi-Fi, Ethernet, VPN, hotspot and tethering, never as root'
 arch=('x86_64' 'aarch64')
 url='https://github.com/CPT-Dawn/Nexus'
 license=('MIT')
@@ -15,7 +15,7 @@ optdepends=('polkit: authorise Wi-Fi and Profile changes (see /usr/share/doc/nex
 provides=('nexus')
 conflicts=('nexus' 'nexus-nm-bin')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/CPT-Dawn/Nexus/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ed2d9d24b18e8e7775b95b366b48cd80c5ff206e45311eab044e0c571d05be6b')
+sha256sums=('7f66a41c0df871e1ad9c7a7284ba852bf533f4f6092a983c0dfcc1c7be20b3b0')
 
 prepare() {
   cd "Nexus-$pkgver"
