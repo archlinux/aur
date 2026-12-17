@@ -1,6 +1,6 @@
 # Maintainer: yobson <aur@yobson.xyz>
 pkgname=stremio-web
-pkgver=6.2.0
+pkgver=6.3.2
 pkgrel=1
 pkgdesc="Stremio web client frontend"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('GPL-2.0-only')
 depends=('nodejs')
 makedepends=('nvm' 'pnpm' 'esbuild')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver//_/-}.tar.gz")
-sha256sums=('8d49aace8fc0405df7344ccddb42e58fade6702ab95537b4e15e956b9abf9bc1')
+sha256sums=('ac78cb2b82776559b462610b981f699967e8d795de5b17f8ca7fb1227d2f2b83')
 
 # https://wiki.archlinux.org/title/Node.js_package_guidelines#Using_nvm
 _ensure_local_nvm() {
