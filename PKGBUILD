@@ -2,22 +2,30 @@
 
 pkgname=gibcert
 pkgver=0.3.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Declarative ACME, local CA, DANE TLSA, and TLS ECH manager."
 arch=('x86_64')
 url="https://gitfield.org/fsky/gibcert"
 license=('Apache-2.0')
 makedepends=('go')
 # Sadly https://gitfield.org/fsky/gibcert/archive/v$pkgver.tar.gz does not work (request is blocked)
-source=("$pkgname-$pkgver.tar.gz::https://gitfield.org/api/v1/repos/fsky/gibcert/archive/c9c4d0e4918c76f55758ae912ab209ae3d4627f1.tar.gz?rev=c9c4d0e4918c76f55758ae912ab209ae3d4627f1")
+_commit="c9c4d0e4918c76f55758ae912ab209ae3d4627f1"
+source=("$pkgname-$pkgver.tar.gz::https://gitfield.org/api/v1/repos/fsky/gibcert/archive/$_commit.tar.gz?rev=$_commit")
 b2sums=('64681614e864281fb8e826b328756075906e9875a6dbbb87ad07b6fccd2ae9bc8c7c0eb62be17874a61c6a7aa4dfbab988bec7285d8c3891c92d50b4747ab95c')
 options=(!debug)
 
 build() {
 	cd "$srcdir/$pkgname"
 
-	go build -o "$pkgname" "./cmd/$pkgname"
-	go build -o "$pkgname-receive" "./cmd/$pkgname-receive"
+	local _module _date _ldflags
+	_module=$(go list -m)
+	_date=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+	_ldflags="-s -w -X ${_module}/internal/buildinfo.Version=${pkgver} -X ${_module}/internal/buildinfo.Commit=${_commit} -X ${_module}/internal/buildinfo.Date=${_date} -X ${_module}/internal/buildinfo.BuiltBy=makepkg"
+
+	local -a _buildflags=(-trimpath -ldflags "$_ldflags")
+
+	go build "${_buildflags[@]}" -o "$pkgname" "./cmd/$pkgname"
+	go build "${_buildflags[@]}" -o "$pkgname-receive" "./cmd/$pkgname-receive"
 
 	./$pkgname completion bash > contrib/completions/$pkgname.bash
 	./$pkgname completion zsh  > contrib/completions/_$pkgname
