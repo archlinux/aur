@@ -12,8 +12,9 @@
 # all die at ICE, because nothing had opened the media block. 48010:48033/udp
 # was that block up to 0.3.0, on Sunshine's RTSP port: an upgrade closes it.
 # The media block and the tunnel's ports in TCP are for passive ICE-TCP, how a
-# browser on a network that lets no UDP out gets in (see PORTS there).
-_mw_ports="443/tcp 80/tcp 48550:48573/udp 48550:48573/tcp 3478:3481/tcp 5349:5352/tcp 46000:46031/tcp"
+# browser on a network that lets no UDP out gets in (see PORTS there). The
+# conferencing ports in UDP are the ones every stream shares ("ice_udp_mux").
+_mw_ports="443/tcp 80/tcp 48550:48573/udp 48550:48573/tcp 3478:3481/udp 3478:3481/tcp 5349:5352/udp 5349:5352/tcp 46000:46031/tcp"
 _mw_media=48550-48573
 _mw_sysctl=/etc/sysctl.d/60-moonlightweb.conf
 
@@ -62,10 +63,17 @@ _mw_reserve() { # add | remove
 }
 
 post_install() {
-    if ! setcap cap_sys_admin,cap_sys_nice+p /opt/moonlightweb/bin/moonlightweb-launch 2>/dev/null; then
-        echo "warning: could not set cap_sys_admin,cap_sys_nice on moonlightweb-launch — the host"
+    # CAP_SYS_ADMIN on moonlightweb-kms alone, CAP_SYS_NICE on the launcher
+    # alone — the launcher's replaced as a whole (see make-packages.sh).
+    setcap -r /opt/moonlightweb/bin/moonlightweb-launch >/dev/null 2>&1 || true
+    if ! setcap cap_sys_admin+p /opt/moonlightweb/bin/moonlightweb-kms 2>/dev/null; then
+        echo "warning: could not set cap_sys_admin on moonlightweb-kms — the host"
         echo "         cannot capture its screen until you run:"
-        echo "         sudo setcap cap_sys_admin,cap_sys_nice+p /opt/moonlightweb/bin/moonlightweb-launch"
+        echo "         sudo setcap cap_sys_admin+p /opt/moonlightweb/bin/moonlightweb-kms"
+    fi
+    if ! setcap cap_sys_nice+p /opt/moonlightweb/bin/moonlightweb-launch 2>/dev/null; then
+        echo "warning: could not set cap_sys_nice on moonlightweb-launch — the stream's"
+        echo "         GPU work will run at normal priority"
     fi
     _mw_firewall add
     _mw_reserve add

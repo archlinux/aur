@@ -1,6 +1,6 @@
 pkgbase = moonlightweb-bin
 	pkgdesc = Stream your gaming PC to any device with a browser
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://moonlightweb.top/
 	install = moonlightweb-bin.install
@@ -24,7 +24,7 @@ pkgbase = moonlightweb-bin
 	depends = mesa
 	depends = pipewire
 	depends = libcap
-	source = moonlightweb-0.5.0.deb::https://github.com/linckosz/moonlight-web/releases/download/v0.5.0/moonlightweb-0.5.0-linux-x64.deb
-	sha256sums = 35ec7e7cf6a0e44bb60d82475874724e464556d13302f0fc3f5834cee2a201ad
+	source = moonlightweb-0.5.1.deb::https://github.com/linckosz/moonlight-web/releases/download/v0.5.1/moonlightweb-0.5.1-linux-x64.deb
+	sha256sums = 1334d24c27a657b0215d1e46bf92b66376d83c06320fc71591787abdd219f92f
 
 pkgname = moonlightweb-bin
