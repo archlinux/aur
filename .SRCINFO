@@ -1,8 +1,8 @@
 pkgbase = bitrate
-	pkgdesc = A simple speedtest app
+	pkgdesc = A speedtest app for Linux
 	pkgver = 0.6.1
-	pkgrel = 1
-	url = https://github.com/vani-tty1/velocity
+	pkgrel = 2
+	url = https://github.com/vani-tty1/bitrate
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-or-later
@@ -14,8 +14,9 @@ pkgbase = bitrate
 	depends = libadwaita
 	depends = libepoxy
 	depends = libsoup3
+	depends = json-glib
 	options = !debug
-	source = bitrate-0.6.1.tar.gz::https://github.com/vani-tty1/velocity/archive/refs/tags/v0.6.1.tar.gz
+	source = bitrate-0.6.1.tar.gz::https://github.com/vani-tty1/bitrate/archive/refs/tags/v0.6.1.tar.gz
 	sha256sums = 0028cbdd66b578fc3bff33a5ebaf947e2267731913f5850234088cac339944c9
 
 pkgname = bitrate
