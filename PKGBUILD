@@ -3,7 +3,7 @@
 # Contributor: Trevor Mosey <trevor dot mosey at gmail dot com>
 
 pkgname=flyctl
-pkgver=0.5.36
+pkgver=0.5.37
 pkgrel=1
 pkgdesc="Command line tools for fly.io services"
 arch=("x86_64")
@@ -11,7 +11,7 @@ url="https://github.com/superfly/flyctl"
 license=("Apache-2.0")
 makedepends=("go" "ruby-rake")
 source=("$url/archive/v$pkgver/$pkgname-$pkgver.tar.gz")
-b2sums=('650c32378db38b8acac0595e5cf978fb77cc649ec2abf3dd3cfac43bce170b331f12155a2cec0e700e0fc948155ac76d029a49e51264f2b10e179349bb0cbfb5')
+b2sums=('e2ea146a9ab9f8c46af35d5f7d94274a860f1631cc3ba7cbc3c3490ac11cffbcbb79a569118326d6467a32293589517120e07344689e09d244fd93d759b3f57c')
 
 build() {
   cd "$pkgname-$pkgver"
