@@ -3,7 +3,7 @@
 
 pkgname=tidal-hifi-bin
 pkgver=9.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="The web version of Tidal running in electron with hifi support thanks to widevine"
 arch=(x86_64)
 url="https://github.com/Mastermindzh/tidal-hifi"
@@ -14,7 +14,7 @@ provides=("tidal-hifi")
 source=("tidal-hifi-${pkgver}.tar.gz::https://github.com/Mastermindzh/tidal-hifi/releases/download/${pkgver}/tidal-hifi-${pkgver}.tar.gz"
         "tidal-hifi.desktop"
         "icon.png")
-sha256sums=('1636554a0df6123aa3d1283df45d7843ec82adab619450d9b14c3edfefc61318'
+sha256sums=('de385a61587ddc74819ea6837372e67f309efcda7351104107ad5bff0689d5f2'
             '32a4b8c709b1a39b8f53ce5da8a592b8b67c98d6fee7de57ef6f3393d385c4f6'
             '6f6f94798ed49083fec99f54c9dd90cf95c86eeaf6f17dcee01b00bb194207b5')
 
