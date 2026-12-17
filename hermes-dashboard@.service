@@ -7,7 +7,7 @@ Wants=network-online.target
 Type=simple
 WorkingDirectory=/var/lib/%i
 Environment="HOME=/var/lib/%i"
-Environment=HERMES_DISABLE_LAZY_INSTALLS=1
+Environment="HERMES_DISABLE_LAZY_INSTALLS="
 ExecStart=/usr/bin/hermes dashboard --host 127.0.0.1 --port 9119 --no-open
 Restart=on-failure
 RestartSec=10s
