@@ -15,13 +15,13 @@ optdepends=('xorg-xwayland: X applications'
             'xdg-desktop-portal-wlr: screenshots and screen sharing'
             'wireplumber: screen sharing (connects the streams)'
             'xdg-desktop-portal-gtk: file choosers and other portals'
-            'python-gobject: owlbox Settings'
-            'gtk4: owlbox Settings'
+            'python-gobject: Owlbox Settings'
+            'gtk4: Owlbox Settings'
             'foot: a terminal emulator (or any other, set TERMINAL)'
             'grim: screenshots (Print Screen)'
             'slurp: screenshots of an area'
             'wl-clipboard: screenshots copied to the clipboard'
-            "libpulse: the volume keys and owlbox Settings' Sound page (pactl)"
+            "libpulse: the volume keys and Owlbox Settings' Sound page (pactl)"
             'playerctl: the media keys'
             "brightnessctl: the brightness keys (a laptop's screen)"
             'ddcutil: the brightness of external monitors'
