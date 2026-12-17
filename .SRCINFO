@@ -1,6 +1,6 @@
 pkgbase = voicenux-bin
 	pkgdesc = VoiceMod for Linux. Real-time voice changer and soundboard for PipeWire (upstream binary)
-	pkgver = 0.6.2
+	pkgver = 0.6.3
 	pkgrel = 1
 	url = https://github.com/voicenux/voicenux
 	arch = x86_64
@@ -25,9 +25,9 @@ pkgbase = voicenux-bin
 	conflicts = voicenux
 	options = !strip
 	options = !debug
-	source = voicenux-bin-0.6.2.tar.zst::https://github.com/voicenux/voicenux/releases/download/v0.6.2/voicenux-0.6.2-arch-x86_64.tar.zst
-	source = LICENSE.emoji-0.6.2::https://raw.githubusercontent.com/voicenux/voicenux/v0.6.2/data/icons/LICENSE
-	sha256sums = 6b5800f3c524a9f81d2170b9fbbf5503d9b8366bdf6cf126443a5f58cfbe5f3a
+	source = voicenux-bin-0.6.3.tar.zst::https://github.com/voicenux/voicenux/releases/download/v0.6.3/voicenux-0.6.3-arch-x86_64.tar.zst
+	source = LICENSE.emoji-0.6.3::https://raw.githubusercontent.com/voicenux/voicenux/v0.6.3/data/icons/LICENSE
+	sha256sums = fac715b49e011d1697f9563af5885e0a26a62af759f624b13a3390dd8016d5d8
 	sha256sums = a4cf5895899b9910cf9ffaaf35fb8592f2808acf5b4cebe42164eadc5aa26910
 
 pkgname = voicenux-bin
