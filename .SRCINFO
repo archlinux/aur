@@ -1,0 +1,25 @@
+pkgbase = streaming-lan-cast
+	pkgdesc = Local helper that casts the video in a browser tab to DLNA/UPnP and Google Cast devices (pairs with the Streaming LAN Cast browser extension)
+	pkgver = 0.6.4
+	pkgrel = 1
+	url = https://fabriziosantidev.github.io/streaming-lan-cast/
+	install = streaming-lan-cast.install
+	arch = any
+	license = LicenseRef-PolyForm-Noncommercial-1.0.0
+	depends = ffmpeg
+	depends = python
+	depends = python-curl_cffi
+	depends = python-pychromecast
+	depends = python-requests
+	depends = python-zeroconf
+	depends = streamlink
+	depends = yt-dlp
+	optdepends = python-jeepney: keep the desktop from suspending or locking while casting
+	source = streaming-lan-cast-0.6.4.tar.gz::https://github.com/fabriziosantidev/streaming-lan-cast/archive/refs/tags/v0.6.4.tar.gz
+	source = streaming-lan-cast.service
+	source = streaming-lan-cast.sh
+	sha256sums = a31a45703f5c11b31df2eaac5a611c462d1236358f5121eb81f1bc019b382205
+	sha256sums = 39a79fffd96be55ae88ac943873ee6ad81103427c68c13f35e20a0057909c374
+	sha256sums = ae1f3f69e9509dcd90c6b7d1c0f5c5ef780f3f15123d91b77d9efaf13634695c
+
+pkgname = streaming-lan-cast

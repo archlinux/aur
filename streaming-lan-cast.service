@@ -1,0 +1,15 @@
+[Unit]
+Description=Streaming LAN Cast helper (local control server for the browser extension)
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/streaming-lan-cast-helper --serve
+# Signal only the main --serve process on stop/restart, leaving a detached cast proxy running,
+# as the project's own unit does, so restarting after an update doesn't cut the TV.
+KillMode=process
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,11 @@
+post_install() {
+	echo ":: Start the helper as your normal user (not root), and pair it with the extension:"
+	echo "     systemctl --user enable --now streaming-lan-cast.service"
+	echo "     cat ~/.streaming-lan-cast/token    # paste into the extension's Options"
+	echo ":: Then install the browser extension from the Firefox add-on or Chrome Web Store page"
+	echo "   linked at https://fabriziosantidev.github.io/streaming-lan-cast/"
+}
+
+post_upgrade() {
+	echo ":: Restart the helper: systemctl --user restart streaming-lan-cast.service"
+}
