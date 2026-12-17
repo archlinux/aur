@@ -1,6 +1,6 @@
 pkgbase = neferwl-git
-	pkgdesc = A Wayland compositor that spends its frames on your apps, not on itself (git version)
-	pkgver = 0.19.0.r0.ga84f4b0
+	pkgdesc = A Vulkan-based tiling Wayland compositor written in Go without cgo (git version)
+	pkgver = 0.20.0.r0.gd0be002
 	pkgrel = 1
 	url = https://git.bnema.dev/neferwl
 	install = neferwl.install

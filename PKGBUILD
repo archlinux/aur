@@ -2,9 +2,9 @@
 # The release workflow sets pkgver and publishes this file to the AUR on every
 # release tag, so the AUR version never falls behind the latest tag.
 pkgname=neferwl-git
-pkgver=0.19.0.r0.ga84f4b0
+pkgver=0.20.0.r0.gd0be002
 pkgrel=1
-pkgdesc='A Wayland compositor that spends its frames on your apps, not on itself (git version)'
+pkgdesc='A Vulkan-based tiling Wayland compositor written in Go without cgo (git version)'
 arch=('x86_64' 'aarch64')
 url='https://git.bnema.dev/neferwl'
 license=('AGPL-3.0-only')
