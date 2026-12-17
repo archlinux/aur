@@ -2,7 +2,7 @@
 # Official downloads: https://apifox.com/download
 
 pkgname=api-fox-bin
-pkgver=2.8.57
+pkgver=2.8.58
 pkgrel=1
 pkgdesc="Apifox API documentation, debugging, mocking, and automated testing tool"
 arch=('x86_64' 'aarch64')
@@ -59,8 +59,8 @@ source_aarch64=(
   "${_zip_aarch64}::https://file-assets.apifox.com/download/Apifox-linux-arm64-deb-latest.zip?version=${pkgver}"
 )
 noextract=("${_zip_x86_64}" "${_zip_aarch64}")
-sha256sums_x86_64=('732874650222b21dc6851da84add6fbdec6f3ceb8fd3ffb068533723719bfe53')
-sha256sums_aarch64=('cc0b14b3c381cf8ec87e2cb30159392f2b21067cef0700aab749c56a98bcd4a4')
+sha256sums_x86_64=('79a833e35d9aa2926a2c1b9a9ae1b2c65189e8ff76d4bcbbfebed90a1a9d529c')
+sha256sums_aarch64=('9c6476c0cf5261fe37e339f3a432bbf50bd742810c08f8b1b7f63049aa5fa034')
 
 package() {
   local zip_var="_zip_${CARCH}"
