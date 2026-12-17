@@ -1,7 +1,7 @@
 # Maintainer: Miguel Regueiro <miguelpr4242@gmail.com>
 
 pkgname=enzo
-pkgver=1.3.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc='Terminal video player with a graphical interface'
 arch=('x86_64' 'aarch64')
@@ -21,7 +21,7 @@ makedepends=('cargo' 'pkgconf')
 conflicts=('enzo-bin')
 options=('!lto')
 source=("${pkgname}-${pkgver}.crate::https://static.crates.io/crates/${pkgname}/${pkgname}-${pkgver}.crate")
-sha256sums=('d39e9818c4391d8dfffce5e2fb41f566d9f7257a2996329ef8d82b22b8cb4c7b')
+sha256sums=('38347c106d2ef27455be433638d57dc8b43b48294ee4655e4316d8a6adc8b61d')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
