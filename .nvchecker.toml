@@ -1,0 +1,5 @@
+[twad-bin]
+source = "github"
+github = "zmnpl/twad"
+use_latest_release = true
+prefix = "v"
