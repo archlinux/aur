@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=llm-cost-dashboard-bin
-pkgver=1.4.2
+pkgver=1.5.1
 pkgrel=1
 pkgdesc="Prices every LLM API call from OpenAI, Anthropic and Claude Code logs, with a budget"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/llm-cost-dashboard-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/llm-cost-dashboard-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('d40c300558b8dcd0cff0fb6cff3fde57710112cd307ff7f619ede9dbaed55187')
-sha256sums_aarch64=('2fa2a89f75d858342dfeac66a6bb46bfa36deab3e4fbb6b7526cd58a48d9ac49')
+sha256sums_x86_64=('a8150b2451351ca2311abf0bb627d018f904768b89a60c1300685b417460a647')
+sha256sums_aarch64=('b26886b769d27768732fa93a729a0647e76b89771e1474068402e1ca35a8e2e8')
 
 package() {
   local _dir
