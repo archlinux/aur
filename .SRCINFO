@@ -1,6 +1,6 @@
 pkgbase = omnictl-bin
 	pkgdesc = CLI for Omni - SaaS-simple Kubernetes management platform by Sidero Labs
-	pkgver = 1.15.0
+	pkgver = 1.15.1
 	pkgrel = 1
 	url = https://github.com/siderolabs/omni
 	arch = x86_64
@@ -8,11 +8,11 @@ pkgbase = omnictl-bin
 	license = BUSL-1.1
 	provides = omnictl
 	conflicts = omnictl
-	source = omni-1.15.0.tar.gz::https://github.com/siderolabs/omni/archive/refs/tags/v1.15.0.tar.gz
-	sha256sums = c9964a909639187c723ab7dc23100345b7d82a9e2808fc880c2e66b0bf73bcc5
-	source_x86_64 = omnictl-1.15.0::https://github.com/siderolabs/omni/releases/download/v1.15.0/omnictl-linux-amd64
-	sha256sums_x86_64 = d7191065813295a418baf2693eb8b11d8a73f639027b01d878d0fe1260f1591f
-	source_aarch64 = omnictl-1.15.0::https://github.com/siderolabs/omni/releases/download/v1.15.0/omnictl-linux-arm64
-	sha256sums_aarch64 = d7191065813295a418baf2693eb8b11d8a73f639027b01d878d0fe1260f1591f
+	source = omni-1.15.1.tar.gz::https://github.com/siderolabs/omni/archive/refs/tags/v1.15.1.tar.gz
+	sha256sums = e79c373b6c3a50fb155d3f888ebd1400fc287e069ba821afe0fba2c4e251f9cb
+	source_x86_64 = omnictl-1.15.1::https://github.com/siderolabs/omni/releases/download/v1.15.1/omnictl-linux-amd64
+	sha256sums_x86_64 = 9341f9ff3f9b473d49894990d2495834ec9179313eec0934307f553bb3f3570e
+	source_aarch64 = omnictl-1.15.1::https://github.com/siderolabs/omni/releases/download/v1.15.1/omnictl-linux-arm64
+	sha256sums_aarch64 = 9341f9ff3f9b473d49894990d2495834ec9179313eec0934307f553bb3f3570e
 
 pkgname = omnictl-bin
