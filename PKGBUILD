@@ -7,10 +7,10 @@
 # Its updater does nothing here (no Velopack install context, and the package marker
 # /opt/hyperbox/package.json): pacman updates it.
 pkgname=hyperbox-bin
-pkgver=0.1.63
+pkgver=0.1.64
 pkgrel=1
 pkgdesc='Hyper fast email client for the modern human, written in Rust'
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url='https://hyperbox.email'
 license=('GPL-3.0-or-later')
 # What the bundled Qt leaves to the system (ldd of every file on a bare Arch Linux).
@@ -28,7 +28,9 @@ conflicts=('hyperbox')
 options=('!debug' '!strip')
 _release="https://github.com/daedlock/hyperbox/releases/download/v${pkgver}"
 source_x86_64=("${_release}/hyperbox-${pkgver}-x86_64.tar.gz")
-sha256sums_x86_64=('b00d40b0e91aa85939b3255162ffe4962357d16e90170e3a00f7a1350cf80fea')
+source_aarch64=("${_release}/hyperbox-${pkgver}-aarch64.tar.gz")
+sha256sums_x86_64=('4d7284a000115bd56731a9858d552a706653d287e09a772866765818f12e7100')
+sha256sums_aarch64=('c108351a4dd40c66b12f0f4121728b5bfb05f141613fbc9c66884dadb66fe927')
 
 package() {
   local app=opt/hyperbox share="${srcdir}/opt/hyperbox/usr/share"
