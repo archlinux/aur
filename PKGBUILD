@@ -3,7 +3,7 @@
 
 pkgname=zensical-bin
 _name=zensical
-pkgver=0.1.6
+pkgver=0.1.7
 pkgrel=1
 pkgdesc='A modern static site generator designed to simplify building and maintaining project documentation (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -26,8 +26,8 @@ source_x86_64=("https://files.pythonhosted.org/packages/cp311/${_name::1}/${_nam
 source_aarch64=("https://files.pythonhosted.org/packages/cp311/${_name::1}/${_name}/${_name}-${pkgver}-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl")
 noextract=("${_name}-${pkgver}-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
            "${_name}-${pkgver}-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl")
-sha256sums_x86_64=('dd08fdc77e537b7453af7f219f316d0f252adb566b911d3b344eb25348ce2a9c')
-sha256sums_aarch64=('e1a4f3f0e8a62c05ac88d821f6646d8011721bb49f07b0ecad5fbbbefec65dc0')
+sha256sums_x86_64=('332bfc6915940a806b80c23082b6fadcecdbadcfc7b08d8f3626b07121969877')
+sha256sums_aarch64=('f8179a46f1ff18db1425f517bfa579948d7c17adbc7a89440c597f5415eb329f')
 
 check() {
   rm -rf test test-site
