@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=deskdrive-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Native Rust real-time voice and vision desktop control agent"
 arch=('x86_64' 'aarch64')
@@ -28,9 +28,9 @@ source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_releases_url}/deskdive-x8
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_releases_url}/deskdive-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4'
             '40f8dcde58755f5701edbca55b9c717905700e0b8347bd7295a3dd999c8f3b5a'
-            '7ea5d1d0b3ac25ddf55c605c3dace201874804c5af8b8b5a3dc4f035e196fb6c')
-sha256sums_x86_64=('d77d7b266f1df1806b992d9117a46d8fe3264861ad11ae7c17d39a49abf9e8d7')
-sha256sums_aarch64=('3245ad8b6583a930811116f63da3852c9cdec711f7fb67c860182db898baf3db')
+            '535dd403fece7137339ac627dbb8c6390c6a163ac2ad320d2f496bee0d595022')
+sha256sums_x86_64=('c298f035aa2f6fe3f3adb74117a72b37673bee8def74bbb6473f9e6d779b33f5')
+sha256sums_aarch64=('b3f9cc5fdd8098daeb38a5ec8cee8adade52763db098ac596b654c070b129081')
 
 package() {
     install -Dm755 "${srcdir}/deskdive" "${pkgdir}/usr/bin/deskdive"
