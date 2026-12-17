@@ -1,7 +1,7 @@
 # Maintainer: Mario Finelli <mario at finel dot li>
 
 pkgname=nodejs-lhci-cli
-pkgver=0.16.1
+pkgver=0.17.0
 pkgrel=1
 pkgdesc="The Lighthouse CI CLI"
 arch=(any)
@@ -11,7 +11,7 @@ depends=(nodejs)
 makedepends=(npm)
 source=(https://registry.npmjs.org/@lhci/cli/-/cli-$pkgver.tgz)
 noextract=(cli-$pkgver.tgz)
-sha256sums=('7581a2a07981de2472484af60732f7a33cfdf41af145dca59bee0bbd4518bf1b')
+sha256sums=('492877ce2814886b1779a03ed1b14dba796c79475312e6ce8d786c73f36d2293')
 
 package() {
   npm install --global \
