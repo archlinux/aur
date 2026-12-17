@@ -1,7 +1,7 @@
 # Maintainer: Jon Kinney <jon@headway.io>
 pkgname=hyprcorrect-bin
 _pkgname=hyprcorrect
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="Keyboard-driven desktop spelling and typo corrector (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -29,8 +29,8 @@ provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname" "$_pkgname-git")
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::https://github.com/jondkinney/$_pkgname/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::https://github.com/jondkinney/$_pkgname/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64.tar.gz")
-sha256sums_x86_64=('19b8368a25a9a29ffa7b03d30305982c00eddfe19775bb025b9f71d6de67334c')
-sha256sums_aarch64=('67cc8008e17263d71ed502a300a5a6ce7e1abee1561867eae7c77ff6c2f5979a')
+sha256sums_x86_64=('a092e179042b5305bc2d804d2219baae408398204f624b27bd8c93723cc3fac2')
+sha256sums_aarch64=('41b898c64e617c02bada971656dea552857a2b012e03bd08b2ce6c4aab7d657e')
 
 package() {
     # The release tarball is named after the host arch — $CARCH is set
