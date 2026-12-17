@@ -10,7 +10,7 @@
 # der Starter meldet eine neue Version nur (signierte Liste, höchstens einmal am Tag, abschaltbar).
 
 pkgname=stargate-redial
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 _patchtag=3374-rc3
 _patchzip=OldUnreal-UT2004Patch3374-Windows-d906d39a.zip
@@ -64,12 +64,12 @@ noextract=(
 )
 sha256sums=('43e9182ae20bcbc0f6f4588fee6c1b336c261f1465403118a1973b09b1a22541'
             '16bd65fcf736163e1f00fbb9404a492489bea6869d87496dcd15c2fed4d96dd2'
-            '4c554248fc636f784c2835a2026ecca06ae599063cbab9bf7fcc57d7bbb435b3'
-            '2a5a95db5272158b96847cd6cf7826b9d971328bf0c7bab39d4d0f9b28aec50b'
+            '778378fcd0225fa4ef9618b48de1f72f3af750c119007cdfdd11729d0f83754b'
+            'a1918e4c03bfef3cd7460a221631866ec75432b85f5faa02ab6ba0e10427a6c5'
             'd70e15d5ceb479bb8443f2c0bcf2d8884f913a02033d7d8a8e33f80e622d47f4'
             '500ddf7957c8a132ab577b37e98256f5d1baa129c562da880de025c1fbca1633'
             'e80db2dad715a6c5adabe292d31ed54e11f4e9b99ca349827b50573b175891bc'
-            'b76a7f824bc9c56efa4cb3c2d12737f13f4c3ff5fd29687eb3772218a7865fd8')
+            'ef330afce6557475b2c55ef1adbe982255525c3c6d6b11c2296106aedb6667b0')
 
 prepare() {
   bash "$srcdir/$_scripts/stargate-redial-build" verify-sig \
