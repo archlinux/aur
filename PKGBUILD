@@ -7,7 +7,7 @@
 # ssh://aur@aur.archlinux.org/libfprint-egis0575.git on every
 # egis0575-v* tag (pkgver + sha256sums updated automatically).
 pkgname=libfprint-egis0575
-pkgver=0.2.3
+pkgver=0.2.5
 pkgrel=1
 pkgdesc="libfprint with the experimental EgisTec EH575 (1c7a:0575) fingerprint driver (press-snapshot + Windows-engine matcher port)"
 arch=(x86_64)
@@ -28,13 +28,13 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/cosct/libfprint-egis0575/ar
 # the hash below pins the pkgver tarball so a direct build from this repo
 # copy verifies its download; the release CI (updpkgsums) refreshes it for
 # each new tag, where the tarball — and therefore the hash — changes
-sha256sums=('4b0ba1cf48a198121f7b1e3a4c53e34dca7d99198179039b245f1b8c4e442c43')
+sha256sums=('4c5fd3669aa76efc06400a3862ecdaaecd342e65a9f5b1bab49f1df55f96e243')
 
 build() {
   # align with the deb/rpm builds: no docs, introspection or installed tests.
-  # udev_hwdb=enabled: meson's auto mode skips the autosuspend hwdb when
-  # systemd >= 248 ships one, but systemd's list lacks the out-of-tree
-  # EH575 — install ours (intentional duplicate, meson warns).
+  # Install libfprint's hwdb alongside the systemd fingerprint-reader hwdb.
+  # EH575 is deliberately not marked autosuspend-capable in our list;
+  # distribution or local power-management rules may still apply.
   arch-meson "libfprint-egis0575-egis0575-v$pkgver/libfprint" build \
     -D introspection=false -D doc=false -D installed-tests=false \
     -D gtk-examples=false \
