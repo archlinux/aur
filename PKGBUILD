@@ -2,7 +2,7 @@
 # Contributor: Richard PALO <richard.palo@free.fr>
 _base=tryton
 pkgname=python-${_base}
-pkgver=8.2.2
+pkgver=8.2.3
 pkgrel=1
 pkgdesc="Tryton desktop client"
 arch=(any)
@@ -13,7 +13,7 @@ makedepends=(python-build python-installer python-setuptools python-wheel)
 optdepends=('python-goocalendar: calendar support'
   'python-playsound: sound support')
 source=(https://pypi.org/packages/source/${_base::1}/${_base}/${_base}-${pkgver}.tar.gz)
-sha512sums=('aa08cafd35efcb97b10fc40feb4d4546f76b5f5b7a25737ca17d0ed722664649fc3cd74dc51fa7877e9de2be3b32c24b736043bb2d8b2449745008fc98696091')
+sha512sums=('700525cb1ddf7e75edee5c08b871215b66f23814520daef0f333752b8d34a5d157832b910687ed6d006c0bb68fccf12b56ccd2a33ab35e282ded3f192d2afa64')
 provides=(${_base})
 conflicts=(${_base})
 
