@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kelvin
+GenericName=PCB Design
+Comment=PCB editor for KiCad 10 projects
+Exec=kelvin-app %F
+Icon=kelvin
+Terminal=false
+Categories=Development;Electronics;Engineering;
