@@ -1,6 +1,6 @@
 pkgbase = electron44-bin
 	pkgdesc = Build cross platform desktop apps with web technologies — prebuilt
-	pkgver = 44.12.2
+	pkgver = 44.13.1
 	pkgrel = 1
 	url = https://electronjs.org
 	arch = aarch64
@@ -16,20 +16,20 @@ pkgbase = electron44-bin
 	optdepends = gtk4: for --gtk-version=4 (GTK4 IME might work better on Wayland)
 	optdepends = trash-cli: file deletion support (trash-put)
 	optdepends = xdg-utils: open URLs with desktop's default (xdg-email, xdg-open)
-	provides = electron44=44.12.2
+	provides = electron44=44.13.1
 	conflicts = electron44
-	noextract = electron44-chromedriver-44.12.2-x86_64.zip
-	noextract = electron44-44.12.2-x86_64.zip
+	noextract = electron44-chromedriver-44.13.1-x86_64.zip
+	noextract = electron44-44.13.1-x86_64.zip
 	options = !debug
 	source = electron44.sh
 	sha256sums = 3fc91f3cbd94eeff7f37420454a13fc30b5f6caaaa4c338bc9d63530c4dcc728
-	source_aarch64 = electron44-chromedriver-44.12.2-aarch64.zip::https://github.com/electron/electron/releases/download/v44.12.2/chromedriver-v44.12.2-linux-arm64.zip
-	source_aarch64 = electron44-44.12.2-aarch64.zip::https://github.com/electron/electron/releases/download/v44.12.2/electron-v44.12.2-linux-arm64.zip
-	sha256sums_aarch64 = 4ba562a46a9114979c18b64eb051f068966c42a8400f26772433f3cad40dc8e0
-	sha256sums_aarch64 = 909eb238381b193c2493f946989d629f9e3496ffbfb28114bbc62b0a2546169d
-	source_x86_64 = electron44-chromedriver-44.12.2-x86_64.zip::https://github.com/electron/electron/releases/download/v44.12.2/chromedriver-v44.12.2-linux-x64.zip
-	source_x86_64 = electron44-44.12.2-x86_64.zip::https://github.com/electron/electron/releases/download/v44.12.2/electron-v44.12.2-linux-x64.zip
-	sha256sums_x86_64 = d752945519357d3730de9ceab92ddf17b5b747865a0acc214f4df0139e937fad
-	sha256sums_x86_64 = 4cd0f3ae7a1c95dde0320681628023804f56beed5b7d109c586964e267dc9936
+	source_aarch64 = electron44-chromedriver-44.13.1-aarch64.zip::https://github.com/electron/electron/releases/download/v44.13.1/chromedriver-v44.13.1-linux-arm64.zip
+	source_aarch64 = electron44-44.13.1-aarch64.zip::https://github.com/electron/electron/releases/download/v44.13.1/electron-v44.13.1-linux-arm64.zip
+	sha256sums_aarch64 = 147d3879f00b28dbafb4ac95cfecea87010ddd900af088835bec516b5aa91640
+	sha256sums_aarch64 = 4aa1556066f63a4be85e8ecb2efebdcfac20d6ffca43363f77d453b5ab0cf844
+	source_x86_64 = electron44-chromedriver-44.13.1-x86_64.zip::https://github.com/electron/electron/releases/download/v44.13.1/chromedriver-v44.13.1-linux-x64.zip
+	source_x86_64 = electron44-44.13.1-x86_64.zip::https://github.com/electron/electron/releases/download/v44.13.1/electron-v44.13.1-linux-x64.zip
+	sha256sums_x86_64 = 1baa0c238b3cdfe1073f7a52145bdb3b6c6bcb233ad7212a31c088b29173e7d8
+	sha256sums_x86_64 = 1d60e1375d8cc5d388cb7a7bda243f2e63ba2b083dfe14a32bb1de30c31007f5
 
 pkgname = electron44-bin
