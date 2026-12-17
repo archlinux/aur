@@ -1,6 +1,6 @@
 pkgbase = python-sphinx-lint
 	pkgdesc = Check for stylistic and formal issues in .rst and .py files included in the documentation.
-	pkgver = 1.0.2
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/sphinx-contrib/sphinx-lint
 	arch = any
@@ -11,9 +11,9 @@ pkgbase = python-sphinx-lint
 	makedepends = python-hatchling
 	makedepends = python-installer
 	depends = python
-	depends = python-regex
 	depends = python-polib
-	source = python-sphinx-lint::git+https://github.com/sphinx-contrib/sphinx-lint#tag=v1.0.2
-	b2sums = 2ae70dc292080d9242ff79ba5950bc894a85de04f0677c9410bf558515342eeffaa715fabe1c4f2f97eed61009a9aec48c64cf8000bdf316db697a3b60c3737c
+	depends = python-regex
+	source = python-sphinx-lint::git+https://github.com/sphinx-contrib/sphinx-lint#tag=v1.1.0
+	b2sums = 7394e06b2c1195868e72b9102d075b4a02fed0d704c792306d6bbdb5c56eb753f31e6250ce36a1b671df501da4e7948d87f138c610db0e450411a10bbb99ea54
 
 pkgname = python-sphinx-lint
