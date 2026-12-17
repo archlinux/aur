@@ -1,17 +1,17 @@
 pkgbase = dbgate-premium-bin
 	pkgdesc = Database manager for MySQL, PostgreSQL, SQL Server, MongoDB, SQLite and others. Premium edition (proprietary). (Uses system-wide Electron)
-	pkgver = 7.3.7
+	pkgver = 7.4.0
 	pkgrel = 1
 	url = https://github.com/dbgate/dbgate
 	arch = x86_64
 	license = MIT
 	depends = electron44
-	provides = dbgate-premium=7.3.7
+	provides = dbgate-premium=7.4.0
 	conflicts = dbgate-premium
-	source = dbgate-premium-7.3.7.AppImage::https://github.com/dbgate/dbgate/releases/download/v7.3.7/dbgate-premium-latest.AppImage
-	source = LICENSE-7.3.7::https://raw.githubusercontent.com/dbgate/dbgate/v7.3.7/LICENSE
+	source = dbgate-premium-7.4.0.AppImage::https://github.com/dbgate/dbgate/releases/download/v7.4.0/dbgate-premium-latest.AppImage
+	source = LICENSE-7.4.0::https://raw.githubusercontent.com/dbgate/dbgate/v7.4.0/LICENSE
 	source = dbgate-premium.sh
-	sha256sums = 32a9e072fd2ac70bb5e27fe7781851938e13bb9a494bc993a645545410fae065
+	sha256sums = 9dece548c651223843bdbac143b1431c3a3f401fa928c55dab556a9efb369a2b
 	sha256sums = SKIP
 	sha256sums = 5a5efc7622eff23064bb00809b9549df58e48ba9dec6c56ca6a735ea57bb18d7
 
