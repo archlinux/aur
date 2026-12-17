@@ -1,6 +1,6 @@
 pkgbase = lynxhub-bin
 	pkgdesc = Cross-platform, extensible terminal/browser for AI management.
-	pkgver = 3.7.0
+	pkgver = 3.7.2
 	pkgrel = 1
 	url = https://lynxhub.app
 	arch = aarch64
@@ -9,15 +9,15 @@ pkgbase = lynxhub-bin
 	makedepends = imagemagick
 	depends = electron45
 	depends = nodejs
-	provides = lynxhub=3.7.0
+	provides = lynxhub=3.7.2
 	conflicts = lynxhub
 	source = lynxhub.js
 	source = lynxhub.sh
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = lynxhub-3.7.0-aarch64.deb::https://github.com/KindaBrazy/LynxHub/releases/download/V3.7.0/LynxHub-V3.7.0-linux_arm64.deb
-	sha256sums_aarch64 = 1a4525dd2a178073e64eee1d7042b6a3d4fd1d93c382453a7a3af34ce1692c09
-	source_x86_64 = lynxhub-3.7.0-x86_64.deb::https://github.com/KindaBrazy/LynxHub/releases/download/V3.7.0/LynxHub-V3.7.0-linux_amd64.deb
-	sha256sums_x86_64 = 1b01b4ebf819f3b4ac76ceeaa65d5c585c6d1326f164baca865694d13687c9e1
+	source_aarch64 = lynxhub-3.7.2-aarch64.deb::https://github.com/KindaBrazy/LynxHub/releases/download/V3.7.2/LynxHub-V3.7.2-linux_arm64.deb
+	sha256sums_aarch64 = ccce9d99cdff7acfa506e3df65036d8c715963a5f947a10aa46b0468323fcbd1
+	source_x86_64 = lynxhub-3.7.2-x86_64.deb::https://github.com/KindaBrazy/LynxHub/releases/download/V3.7.2/LynxHub-V3.7.2-linux_amd64.deb
+	sha256sums_x86_64 = 39f22228a46f0e89d44f85f1a041ce4c891986dc4c202afa6378626891da135b
 
 pkgname = lynxhub-bin
