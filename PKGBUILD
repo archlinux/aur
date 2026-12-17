@@ -1,6 +1,6 @@
 # Maintainer: sinbud2004 <sinbud2004@gmail.com>
 pkgname=lambo-movie-cut-tools
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Minimal GTK4 video cutter: remove segments frame-accurately, burn in or rewrite SRT/VTT subtitles"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('gtk4' 'ffmpeg')
 makedepends=('rust' 'cargo' 'pkgconf')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Paul-sinbud2004/lambo-movie-cut-tools/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('5c0b46be5a1fbf99b290b26ae46a7d0e3c8d1383349c01efe58415e6edfb6630')
+sha256sums=('62b86e8b9ddd82a13bdb694c091ceeaacbf9c1f3fdb7121ce4b56e84d10a6c1b')
 
 prepare() {
     cd "$pkgname-$pkgver"
