@@ -1,6 +1,6 @@
 pkgbase = opencode-quota
 	pkgdesc = OpenCode plugin for quota & token usage tracking with zero context window pollution
-	pkgver = 6.3.1
+	pkgver = 6.4.1
 	pkgrel = 1
 	url = https://github.com/slkiser/opencode-quota
 	install = opencode-quota.install
@@ -11,7 +11,7 @@ pkgbase = opencode-quota
 	depends = nodejs
 	depends = opencode
 	options = !debug
-	source = opencode-quota-6.3.1.tgz::https://registry.npmjs.org/@slkiser/opencode-quota/-/opencode-quota-6.3.1.tgz
-	sha256sums = 609871ceb779576d6ae3e1fbd981bc0e0468bbe2c121bd219e8e8e7455c01eeb
+	source = opencode-quota-6.4.1.tgz::https://registry.npmjs.org/@slkiser/opencode-quota/-/opencode-quota-6.4.1.tgz
+	sha256sums = 61ed50203c2ada50b0e7395b8ab188ca5534e8e7f62c8e1820cd48fca0d5b5bf
 
 pkgname = opencode-quota
