@@ -1,7 +1,7 @@
 # Maintainer: Polyfrost <contact@atmofrost.org>
 pkgname=oneclient-bin
 _appname=OneClient
-pkgver=2.15.0
+pkgver=2.16.0
 pkgrel=1
 pkgdesc="Next-generation open source Minecraft launcher (prebuilt)"
 arch=('x86_64')
@@ -23,7 +23,7 @@ conflicts=('oneclient')
 options=('!strip')
 _debfile="${_appname}_${pkgver}_linux_x86_64.deb"
 source=("${_debfile}::${url}/releases/download/oneclient-${pkgver}/${_debfile}")
-sha256sums=('a7fd3efcc59d79636d166acde250f5ac82ab949ce28c13bb11c318040a5f0b56')
+sha256sums=('72b18e32c0e265ee92210f086e098bf254bfe2ea3400d4cf8fa6e211e8bd8628')
 
 package() {
   cd "$pkgdir"

@@ -1,6 +1,6 @@
 pkgbase = oneclient-bin
 	pkgdesc = Next-generation open source Minecraft launcher (prebuilt)
-	pkgver = 2.15.0
+	pkgver = 2.16.0
 	pkgrel = 1
 	url = https://github.com/Polyfrost/OneLauncher
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = oneclient-bin
 	provides = oneclient
 	conflicts = oneclient
 	options = !strip
-	source = OneClient_2.15.0_linux_x86_64.deb::https://github.com/Polyfrost/OneLauncher/releases/download/oneclient-2.15.0/OneClient_2.15.0_linux_x86_64.deb
-	sha256sums = a7fd3efcc59d79636d166acde250f5ac82ab949ce28c13bb11c318040a5f0b56
+	source = OneClient_2.16.0_linux_x86_64.deb::https://github.com/Polyfrost/OneLauncher/releases/download/oneclient-2.16.0/OneClient_2.16.0_linux_x86_64.deb
+	sha256sums = 72b18e32c0e265ee92210f086e098bf254bfe2ea3400d4cf8fa6e211e8bd8628
 
 pkgname = oneclient-bin
