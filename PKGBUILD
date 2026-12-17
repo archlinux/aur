@@ -6,7 +6,7 @@
 
 pkgbase=phpstorm
 pkgname=(phpstorm phpstorm-jre)
-pkgver=2026.3.1
+pkgver=2026.3.2
 pkgrel=1
 pkgdesc='Lightweight and Smart PHP IDE'
 arch=('x86_64' 'i686')
@@ -17,7 +17,7 @@ options=('!strip')
 source=("https://download.jetbrains.com/webide/PhpStorm-${pkgver%b*}.tar.gz"
         jetbrains-phpstorm.desktop
         LICENSE)
-b2sums=('dad657b72ae10ee1723b2dac12d0d4966b7ab9865d0dc448b2cbea43fcffbb84d86ee771fc8fba2ceecd4c1942f4d0863c13490fb3cd6ca2abf5df405dc9bd3e'
+b2sums=('6faafd8a6bc10eacfae537814ffebf2aee1818de32f07e1bf7eb421c6ec519b19f5dcdc4c7ef6eb032fc87c0b21e8f9c3b0c4720503924fea0bdc2a7a6599792'
         'ae7f5b69c057c78dac26ca571fc29c5deff0ae7c2955dd39561168a1ab0e25dfd3b0c6570a42af135588e9791c96958ffaaeea6db983f4fd8e8ec68efad413a5'
         'dadaf0e67b598aa7a7a4bf8644943a7ee8ebf4412abb17cd307f5989e36caf9d0db529a0e717a9df5d9537b10c4b13e814b955ada6f0d445913c812b63804e77')
 
