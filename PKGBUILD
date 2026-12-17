@@ -7,7 +7,7 @@ _aliasname=${_appname}edit
 pkgname=${_gitname}-bin
 pkgdesc="A self-contained 2-panel terminal file manager with modern amenities like truecolor support and many built-in system tools for viewing images, managing disks, networks and synchronizing and editing files"
 
-pkgver=1.10.1
+pkgver=1.10.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -33,8 +33,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/downloa
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[1]}.tar.gz")
 sha256sums=('8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643'
             '414031b5f9e01892b2ceb58fae68b9670966f50ae0ee66c330258cb608cd1280')
-sha256sums_x86_64=('7ea0219522d3172bec489d0dc7a0cdf44d45f2b12e9763a68c732b93c2ac0107')
-sha256sums_aarch64=('998c5a65d783b8bc19379a7e8137991d8658dcca53253ae78da637ffda5d006e')
+sha256sums_x86_64=('f3d85ac56e38f510059bf1debe6a778065677ae9591a8c0ef92fd7143cca7baf')
+sha256sums_aarch64=('30ecb78500cb18ed8995afaf59a6ebdecf47ed6ff1d40322dbe360782e82511b')
 
 
 package() {
