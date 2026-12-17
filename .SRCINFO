@@ -1,18 +1,18 @@
 pkgbase = sql-pipe
 	pkgdesc = Read CSV via stdin, run SQL, emit CSV via stdout
-	pkgver = 0.28.0
-	pkgrel = 2
+	pkgver = 0.28.1
+	pkgrel = 1
 	url = https://github.com/vmvarela/sql-pipe
 	arch = x86_64
 	arch = aarch64
 	license = MIT
 	provides = sql-pipe
 	conflicts = sql-pipe
-	source = sql-pipe-0.28.0.LICENSE::https://raw.githubusercontent.com/vmvarela/sql-pipe/v0.28.0/LICENSE
+	source = sql-pipe-0.28.1.LICENSE::https://raw.githubusercontent.com/vmvarela/sql-pipe/v0.28.1/LICENSE
 	sha256sums = aa0a1ee0bc207810098f0c95dce3cd21e47dca12b9fbd642ddfaff418b199faf
-	source_x86_64 = sql-pipe-0.28.0-x86_64::https://github.com/vmvarela/sql-pipe/releases/download/v0.28.0/sql-pipe-x86_64-linux
-	sha256sums_x86_64 = 423d42698b1d1804800acbd146a58f709c0405d07ea4a8ee5a545239d24aae73
-	source_aarch64 = sql-pipe-0.28.0-aarch64::https://github.com/vmvarela/sql-pipe/releases/download/v0.28.0/sql-pipe-aarch64-linux
-	sha256sums_aarch64 = 463bb5491441850051eaaad773c7d9368004aa86b6d77f7ad1095163a8c07fe5
+	source_x86_64 = sql-pipe-0.28.1-x86_64::https://github.com/vmvarela/sql-pipe/releases/download/v0.28.1/sql-pipe-x86_64-linux
+	sha256sums_x86_64 = cdb8a9149facb5779cf4bd03f55df7ac55495cbe38ae7ea4d1c4ee1682ca6f54
+	source_aarch64 = sql-pipe-0.28.1-aarch64::https://github.com/vmvarela/sql-pipe/releases/download/v0.28.1/sql-pipe-aarch64-linux
+	sha256sums_aarch64 = 51e0a6755ed3bb0bc132439bed75e026135d8e53f9b66a966356e37989854ef7
 
 pkgname = sql-pipe
