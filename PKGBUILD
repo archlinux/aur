@@ -1,7 +1,7 @@
 # Maintainer: Popolon <popolon (aL popolon d0t org>
 
 pkgname=mapache
-pkgver=2026.12.5b
+pkgver=2026.12.16c
 pkgrel=1
 pkgdesc="A desktop OpenStreetMap editor."
 arch=($CARCH)
@@ -12,7 +12,7 @@ makedepends=('cargo' 'clang' 'rust')
 depends=('gcc-libs' 'glibc')
 conflicts=('mapache-git')
 source=("https://github.com/oxcar/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('59ea977934fd1a0f1cbe4ac982ecf5b8ae3c5cadd7b4037d4eabd24e55755068')
+sha256sums=('205e7486f4ae7c488c0e3dc3445925a116ea2123f63974a8cda773429e72804b')
 
 prepare() {
   cd "$pkgname-$pkgver"
