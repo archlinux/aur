@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=openapi-changes-bin
-pkgver=0.4.4
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="OpenAPI breaking changes detector"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/openapi-changes_${pkgver}_linux_x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/openapi-changes_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('9316c7fbb9bd62ee794ffe07ae97aee43ea4f483226bbb4cf9d07f658439883a')
-sha256sums_aarch64=('0ed4b378beecd3f49e5dbdc49cb2ed2503e98aa95eb9b4ecf921173fa7fcb775')
+sha256sums_x86_64=('9f31cdd47ca3b23823090b9fc666310b3956f1eb7ff69a0e28ba3d7ebbd0b434')
+sha256sums_aarch64=('2dc0c6aef06f4c701c8c6af5aeff92cdfeb682c48862b3f54188ce04b3caffdc')
 
 package() {
   install -Dm755 "openapi-changes" "${pkgdir}/usr/bin/openapi-changes"
