@@ -5,9 +5,9 @@
 _name=wakatime-cli
 pkgname=wakatime
 pkgver="2.28.5"
-pkgrel="1"
+pkgrel="2"
 pkgdesc="Command line interface used by all WakaTime text editor plugins"
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url="https://github.com/wakatime/wakatime-cli"
 license=('BSD-3-Clause')
 depends=('glibc')
