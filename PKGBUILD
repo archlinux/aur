@@ -115,6 +115,11 @@ prepare() {
   # Tests: New-TimeSpan -mi is ambiguous on PowerShell 7 (-Milliseconds), upstream fix after 4.10.1
   # upstream: backport pester/Pester#2919
   patch -Np1 -i "$srcdir/pester-tests-new-timespan.patch"
+  # Tests: [decimal] 1.1 converts the double 1.1 to a decimal, which keeps its exact value since
+  # .NET 11 (1.1000000000000000888178419700) rather than rounding it to 15 digits; the decimal
+  # literal 1.1d is the decimal the test means. Pester's main branch has the same test.
+  # upstream: pending pester/Pester#3148
+  sed -i 's/@{ Value = \[decimal\] 1\.1; }/@{ Value = 1.1d; }/' Dependencies/Format/Format.Tests.ps1
 }
 
 build() {
