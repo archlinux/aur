@@ -15,7 +15,7 @@ url="https://github.com/${_pkgauthor}/${_repo}"
 _urlraw="https://raw.githubusercontent.com/${_pkgauthor}/${_repo}/v${pkgver}"
 _urlrel="${url}/releases/download/v${pkgver}"
 license=('MIT')
-depends=('quickshell' 'qt6-declarative')
+depends=('libdux-qt-runtime.so' 'qt6-declarative')
 optdepends=('bubblewrap: run external thumbnailers in a sandbox'
             'ffmpegthumbnailer: video thumbnails'
             'poppler: pdf thumbnails'
