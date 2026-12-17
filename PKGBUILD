@@ -7,15 +7,17 @@
 
 pkgname="powershell-editor-services"
 pkgver=4.7.0
-pkgrel=6
+pkgrel=7
 pkgdesc='A common platform for PowerShell development support in any editor or application'
 url="https://github.com/PowerShell/PowerShellEditorServices"
 # The assemblies are compiled to ReadyToRun images for the architecture
 arch=(x86_64 aarch64)
 license=(MIT)
-_dotnetsdkver='10.0'
+# The .NET of powershell, whose process PSES runs in and whose System.Management.Automation it is
+# compiled against: PowerShell 7.7 runs on .NET 11
+_dotnetsdkver='11.0'
 depends=(powershell "dotnet-runtime-$_dotnetsdkver")
-# The packages of .NET itself come from the .NET dotnet-build-deps-10.0 chooses, the libraries from
+# The packages of .NET itself come from the .NET dotnet-build-deps-11.0 chooses, the libraries from
 # powershell-editor-services-build-deps (built from source) or nuget.org
 # (powershell-editor-services-build-deps-bin), see _nuget_feeds()
 makedepends=(
@@ -59,9 +61,9 @@ b2sums=('94bbeb6af2cef3feed161759ff732370ef34929235220c5b827263493dfe405de1afe56
   '216c25e61acacc59927c5745ce68eb97018c8b4f879c9c23c8c539335ddcaee2ac8f60fd049cf8f25aeee7523b3309adccc740ab91f3dbb468289134b57608f0'
   '1c6d0dd9a35c57922f1ee7d746785106cb16666106b806a787c80e2a9e18c3523a241e68b6c0d964ff8378ef1c41a4875bb3ecb3366a21ff0e54b833c4e7d8a4')
 
-# The .NET SDK to build with: the one the installed selector names (dotnet-build-deps-10.0, or its
-# -bin variant), whose version is its SDK's (10.0.14.sdk114 for 10.0.114), rather than the newest one
-# installed, which dotnet would take, e.g. a .NET 11 next to .NET 10. Without a selector (makepkg -d,
+# The .NET SDK to build with: the one the installed selector names (dotnet-build-deps-11.0, or its
+# -bin variant), whose version is its SDK's (11.0.1.sdk101 for 11.0.101), rather than the newest one
+# installed, which dotnet would take, e.g. a prerelease of the next .NET. Without a selector (makepkg -d,
 # or a package the selectors depend on), the newest SDK of .NET $_dotnetsdkver.
 _dotnet_sdk() {
   local _ver
@@ -144,17 +146,17 @@ _nupkg_info() {
 # - dotnet-source-built-artifacts, the packages of the source-built .NET, so they exactly match the .NET
 #   we're building and running with ($1 is its runtime version). This includes the runtime and crossgen
 #   packs. Together with them, the packages built from the same sources by their own packages, in
-#   /usr/share/nuget/dotnet-10.0/packages (dotnet-system-io-ports-native). With
-#   dotnet-build-deps-10.0-bin (Microsoft's .NET, e.g. on Arch Linux ARM), there are none, and they
+#   /usr/share/nuget/dotnet-11.0/packages (dotnet-system-io-ports-native). With
+#   dotnet-build-deps-11.0-bin (Microsoft's .NET, e.g. on Arch Linux ARM), there are none, and they
 #   come from nuget.org.
 # - /usr/share/nuget/packages, libraries built from source by their own packages (dotnet-*,
 #   powershell-editor-services-build-deps). References to them (also central package versions) are set
 #   to the installed version with the same major version, or the newest installed one if there's none.
 #   With powershell-editor-services-build-deps-bin, the ones that aren't installed come from nuget.org.
-# - dotnet-source-build-reference-packages (part of dotnet-build-deps-10.0), the reference packages
+# - dotnet-source-build-reference-packages (part of dotnet-build-deps-11.0), the reference packages
 #   PSScriptAnalyzer's CrossCompatibility (.NET Standard 2.0) compiles against. Only these, as some
 #   reference packages have reference assemblies in lib/, which must not end up in applications.
-#   Microsoft's originals from nuget.org with dotnet-build-deps-10.0-bin.
+#   Microsoft's originals from nuget.org with dotnet-build-deps-11.0-bin.
 # - nuget.org for everything else
 # With "tests" as $2, the runtime packages come from nuget.org instead, as the PowerShell SDK the
 # tests run on (from nuget.org) may need newer ones.
@@ -312,8 +314,9 @@ prepare() {
   find src test -type f -name "*.csproj" -exec sed -i -E \
     -e "s|(TargetFrameworks?>)[^<]*|\1net$_dotnetsdkver|" -e "s|net8\.0|net$_dotnetsdkver|g" {} +
   # Runtime packages in the version of the installed .NET, like powershell's PKGBUILD does. OmniSharp
-  # 0.19.11 needs newer ones than upstream references.
-  sed -i -E "s|(<PackageVersion Include=\"[^\"]+\" Version=\")${_dotnetsdkver//./\\.}\.[0-9]+\"|\1$_runtimever\"|" \
+  # 0.19.11 needs newer ones than upstream references. Upstream references those of an earlier .NET
+  # (Microsoft.Extensions.* 10.0.5), which the artifacts of this .NET don't have.
+  sed -i -E "s|(<PackageVersion Include=\"Microsoft\.Extensions\.[^\"]+\" Version=\")[^\"]+\"|\1$_runtimever\"|" \
     Directory.Packages.props
   # Packages for .NET Standard and .NET Framework, which current .NET has built in
   local _assembly _project
@@ -474,13 +477,13 @@ check() {
 # Fails if a binary in $pkgdir, also inside the .nupkg files there, is identical to one of the packages
 # restored from a remote feed like nuget.org into $1, so no prebuilt binary slips in instead of one built
 # from source. Left out are the packages that come from nuget.org by choice: Microsoft's packages of .NET
-# itself (built by the VMR, dotnet/dotnet) with dotnet-build-deps-10.0-bin, the other libraries with
+# itself (built by the VMR, dotnet/dotnet) with dotnet-build-deps-11.0-bin, the other libraries with
 # powershell-editor-services-build-deps-bin.
 _check_prebuilt() {
   local _extracted="$srcdir/check-prebuilt" _metadata _file _hash _found=0 _dotnetbin=false _libsbin=false
   local _binaries=(-type f '(' -name '*.dll' -o -name '*.exe' -o -name '*.so' -o -name '*.so.*' -o -name '*.dylib' ')')
   local -A _prebuilt=()
-  # .NET's packages from nuget.org with dotnet-build-deps-10.0-bin, and for the target of a cross build
+  # .NET's packages from nuget.org with dotnet-build-deps-11.0-bin, and for the target of a cross build
   # ($CARCH differs from the build host), which has no source-built .NET
   if pacman -T dotnet-build-deps-"$_dotnetsdkver"-bin >/dev/null || [[ "$(uname -m)" != "$CARCH" ]]; then
     _dotnetbin=true

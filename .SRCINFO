@@ -1,16 +1,16 @@
 pkgbase = powershell-editor-services
 	pkgdesc = A common platform for PowerShell development support in any editor or application
 	pkgver = 4.7.0
-	pkgrel = 6
+	pkgrel = 7
 	url = https://github.com/PowerShell/PowerShellEditorServices
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	makedepends = dotnet-build-deps-10.0
+	makedepends = dotnet-build-deps-11.0
 	makedepends = git
 	makedepends = powershell-editor-services-build-deps
 	depends = powershell
-	depends = dotnet-runtime-10.0
+	depends = dotnet-runtime-11.0
 	options = !debug
 	source = git+https://github.com/PowerShell/PowerShellEditorServices.git#tag=v4.7.0
 	source = git+https://github.com/PowerShell/PSScriptAnalyzer.git#tag=1.25.0
