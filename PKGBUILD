@@ -127,19 +127,22 @@ check() {
   # it, whose paths can't be longer than 108 bytes.
   local _test_tmp
   _test_tmp=$(mktemp -d)
-  export TMPDIR="$_test_tmp"
-  export CARGO_NET_OFFLINE=true
+  # local -x, here and below: exported to check()'s commands only. makepkg runs check() in its own
+  # shell, where an export would stay for package() and makepkg's own steps: its signing would run
+  # gpg under the tests' HOME, on an empty keyring.
+  local -x TMPDIR="$_test_tmp"
+  local -x CARGO_NET_OFFLINE=true
   # Run the tests with a home of their own, so they neither see the profiles, modules and configs
   # of the user building the package, nor leave their own files behind in the user's home.
   # Cargo and rustup keep using the builder's ones, which have what prepare() fetched.
-  export CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}"
-  export RUSTUP_HOME="${RUSTUP_HOME:-$HOME/.rustup}"
+  local -x CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}"
+  local -x RUSTUP_HOME="${RUSTUP_HOME:-$HOME/.rustup}"
   rm -rf "$srcdir/test-home"
-  export HOME="$srcdir/test-home"
-  export XDG_CONFIG_HOME="$HOME/.config"
-  export XDG_DATA_HOME="$HOME/.local/share"
-  export XDG_CACHE_HOME="$HOME/.cache"
-  export XDG_STATE_HOME="$HOME/.local/state"
+  local -x HOME="$srcdir/test-home"
+  local -x XDG_CONFIG_HOME="$HOME/.config"
+  local -x XDG_DATA_HOME="$HOME/.local/share"
+  local -x XDG_CACHE_HOME="$HOME/.cache"
+  local -x XDG_STATE_HOME="$HOME/.local/state"
   mkdir -p "$HOME"
 
   cd "$srcdir" || exit
