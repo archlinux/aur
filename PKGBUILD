@@ -148,7 +148,7 @@ check() {
   # it, whose paths can't be longer than 108 bytes.
   local _test_tmp
   _test_tmp=$(mktemp -d)
-  export TMPDIR="$_test_tmp"
+  local -x TMPDIR="$_test_tmp"
   # Tests of features and behaviour that only exist on Windows, which upstream doesn't run elsewhere:
   local _filter=(
     # The tests upstream marks as Windows-only, which its Linux CI leaves out the same way
