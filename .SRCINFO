@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-eo
 	pkgdesc = Esperanto language pack for Firefox Nightly
-	pkgver = 164.0a1.20261216.095257
+	pkgver = 164.0a1.20261216.214702
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-eo
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-eo-164.0a1.20261216.095257.xpi
-	source = firefox-nightly-i18n-eo-164.0a1.20261216.095257.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.eo.langpack.xpi
-	sha256sums = 13cbace9739afba7ca4de97c07be7259a2f1c1f4f1c68803741a85c62f02a6ad
+	noextract = firefox-nightly-i18n-eo-164.0a1.20261216.214702.xpi
+	source = firefox-nightly-i18n-eo-164.0a1.20261216.214702.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.eo.langpack.xpi
+	sha256sums = d901037642df6835946def1f012e129ab740dbf7bce85ccff3914e4797a2deaa
 
 pkgname = firefox-nightly-i18n-eo
