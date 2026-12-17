@@ -1,7 +1,7 @@
 # Maintainer: Chocobo1 <chocobo1 AT archlinux DOT net>
 
 pkgname=lean-bin
-pkgver=4.37.0
+pkgver=4.37.1
 pkgrel=1
 pkgdesc="An interactive theorem prover"
 arch=('aarch64' 'x86_64')
@@ -13,8 +13,8 @@ conflicts=('lean')
 options=('staticlibs')
 source_aarch64=("https://github.com/leanprover/lean4/releases/download/v$pkgver/lean-$pkgver-linux_aarch64.tar.zst")
 source_x86_64=("https://github.com/leanprover/lean4/releases/download/v$pkgver/lean-$pkgver-linux.tar.zst")
-sha256sums_aarch64=('fa099aaa5180a3fe5ee9765eacab0db88f4c7c510b39fe01d03095643fef0483')
-sha256sums_x86_64=('7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43')
+sha256sums_aarch64=('58a922df91f3ffb084639f0cacc2cf370716c520a41d26c2a4da7e22fc31078f')
+sha256sums_x86_64=('dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1')
 
 
 package() {

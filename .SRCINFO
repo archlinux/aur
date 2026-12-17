@@ -1,18 +1,18 @@
 pkgbase = lean-bin
 	pkgdesc = An interactive theorem prover
-	pkgver = 4.37.0
+	pkgver = 4.37.1
 	pkgrel = 1
 	url = https://leanprover.github.io/
 	arch = aarch64
 	arch = x86_64
 	license = Apache-2.0
 	optdepends = bash
-	provides = lean=4.37.0
+	provides = lean=4.37.1
 	conflicts = lean
 	options = staticlibs
-	source_aarch64 = https://github.com/leanprover/lean4/releases/download/v4.37.0/lean-4.37.0-linux_aarch64.tar.zst
-	sha256sums_aarch64 = fa099aaa5180a3fe5ee9765eacab0db88f4c7c510b39fe01d03095643fef0483
-	source_x86_64 = https://github.com/leanprover/lean4/releases/download/v4.37.0/lean-4.37.0-linux.tar.zst
-	sha256sums_x86_64 = 7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43
+	source_aarch64 = https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-linux_aarch64.tar.zst
+	sha256sums_aarch64 = 58a922df91f3ffb084639f0cacc2cf370716c520a41d26c2a4da7e22fc31078f
+	source_x86_64 = https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-linux.tar.zst
+	sha256sums_x86_64 = dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1
 
 pkgname = lean-bin
