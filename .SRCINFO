@@ -1,6 +1,6 @@
 pkgbase = cline-desktop-bin
 	pkgdesc = Cline AI coding agent.
-	pkgver = 0.0.51
+	pkgver = 0.0.52
 	pkgrel = 1
 	url = https://cline.bot/
 	arch = aarch64
@@ -11,13 +11,13 @@ pkgbase = cline-desktop-bin
 	depends = webkit2gtk-4.1
 	depends = libayatana-indicator
 	depends = libappindicator
-	provides = cline-desktop=0.0.51
+	provides = cline-desktop=0.0.52
 	conflicts = cline-desktop
 	conflicts = cline-cli
 	options = !strip
-	source_aarch64 = cline-desktop-0.0.51-aarch64.deb::https://github.com/cline/cline/releases/download/desktop-v0.0.51/Cline_0.0.51_arm64.deb
-	sha256sums_aarch64 = 0b616c496c9e7df91d593809330eb1218a85f2dee95955b46c188620c920e3ab
-	source_x86_64 = cline-desktop-0.0.51-x86_64.deb::https://github.com/cline/cline/releases/download/desktop-v0.0.51/Cline_0.0.51_amd64.deb
-	sha256sums_x86_64 = f7d9e7043a6d87db491922475edc88ccdc15ecf19c8a65e990abcd40885629da
+	source_aarch64 = cline-desktop-0.0.52-aarch64.deb::https://github.com/cline/cline/releases/download/desktop-v0.0.52/Cline_0.0.52_arm64.deb
+	sha256sums_aarch64 = c7584fa81808b0a76108a777bee41057cd482056cb16a3bf3e139f3e3a1d4055
+	source_x86_64 = cline-desktop-0.0.52-x86_64.deb::https://github.com/cline/cline/releases/download/desktop-v0.0.52/Cline_0.0.52_amd64.deb
+	sha256sums_x86_64 = 34205134c4afadd080b2d76857f8360860ae5d505e87ec86b205c560b813d38d
 
 pkgname = cline-desktop-bin
