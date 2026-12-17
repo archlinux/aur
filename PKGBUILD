@@ -4,13 +4,13 @@
 #
 # This PKGBUILD installs the pre-built Bitwarden Password Manager WASM
 # provider for rosec from the GitHub release.
-# The release workflow renders this file by substituting 0.2.2 and
-# c76fc33c49c21c64a7e244279dc6573577403c8c4f361b19c50ed1f41365f838 before committing to the AUR.
+# The release workflow renders this file by substituting 0.2.4 and
+# e263fe6003c724094fe7ce0a2d078994caab2f8d3ce0d6905853b71e20299590 before committing to the AUR.
 #
 # To build manually, replace the placeholders and run makepkg -si.
 
 pkgname=rosec-provider-bitwarden-pm-bin
-pkgver=0.2.2
+pkgver=0.2.4
 pkgrel=1
 pkgdesc="Bitwarden Password Manager provider for rosec (sync, SSH keys) (prebuilt)"
 arch=('any')
@@ -25,7 +25,7 @@ conflicts=('rosec-provider-bitwarden-pm')
 source=(
     "rosec-provider-bitwarden-pm-${pkgver}.wasm.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v${pkgver}/rosec-provider-bitwarden-pm-${pkgver}.wasm.tar.gz"
 )
-sha256sums=('c76fc33c49c21c64a7e244279dc6573577403c8c4f361b19c50ed1f41365f838')
+sha256sums=('e263fe6003c724094fe7ce0a2d078994caab2f8d3ce0d6905853b71e20299590')
 
 package() {
     install -Dm644 "${srcdir}/rosec_bitwarden_pm.wasm" \
