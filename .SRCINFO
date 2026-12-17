@@ -1,7 +1,7 @@
 pkgbase = python-unsloth-zoo-bin
 	pkgdesc = Utility functions for Unsloth fine-tuning framework (prebuilt PyPI wheel)
 	pkgver = 2026.12.8
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/unslothai/unsloth-zoo
 	arch = any
 	license = LGPL-3.0-or-later

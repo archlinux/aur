@@ -18,7 +18,7 @@
 pkgname=python-unsloth-zoo-bin
 _pkgname=unsloth_zoo
 pkgver=2026.12.8
-pkgrel=1
+pkgrel=2
 pkgdesc='Utility functions for Unsloth fine-tuning framework (prebuilt PyPI wheel)'
 arch=('any')
 url='https://github.com/unslothai/unsloth-zoo'
@@ -68,7 +68,7 @@ optdepends=(
 provides=("python-unsloth-zoo=$pkgver")
 conflicts=('python-unsloth-zoo')
 source=(
-  "${_pkgname}-${pkgver}-py3-none-any.whl::https://files.pythonhosted.org/packages/ae/61/c7df40ab28abbf38a59f8b0b768d6d652343ca8bd1fd59e0fa4eab8b43fb/unsloth_zoo-2026.12.8-py3-none-any.whl"
+  "${_pkgname}-2026.12.8-py3-none-any.whl::https://files.pythonhosted.org/packages/ae/61/c7df40ab28abbf38a59f8b0b768d6d652343ca8bd1fd59e0fa4eab8b43fb/unsloth_zoo-2026.12.8-py3-none-any.whl"
 )
 sha512sums=('e5ea1a42bd4bf7509fc3895c8c453d050634e53681380710ed91d227c16ea0c14fa7a8ce4c891c6f9b46a156de08754f8cea456c41abdc6abc6445dd2afd6e83')
 
