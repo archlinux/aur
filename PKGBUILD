@@ -1,6 +1,6 @@
 # Maintainer: novesce <120620395+novesce@users.noreply.github.com>
 pkgname=pear-music-bin
-pkgver=0.1+git35.119da38
+pkgver=0.1+git36.afe9c9e
 pkgrel=1
 pkgdesc='Independent Apple Music client with live radio, music videos and local playback'
 arch=('x86_64')
@@ -26,8 +26,8 @@ provides=("pear-music=$pkgver")
 conflicts=('pear-music')
 options=('!strip' '!debug' 'docs')
 _deb="pear-music_${pkgver}_amd64.deb"
-source=("https://github.com/novesce/avernella-packaging/releases/download/pear-music-119da380bf66c719d12e65dcaa794c34e7ffbe65/$_deb")
-sha256sums=('1cea3649c9245be6f2aa9e0a1499cfdc50d5ec8c7dd93a18846b9f974ac4cdd0')
+source=("https://github.com/novesce/avernella-packaging/releases/download/pear-music-afe9c9ea143b7475362cd030300287b09fe66bdb/$_deb")
+sha256sums=('27d3db95f504c1eaec6d80460beb83d63239d0bc9fd86109020e64d85f7c07b6')
 noextract=("$_deb")
 
 package() {
