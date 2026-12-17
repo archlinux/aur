@@ -1,0 +1,11 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -157,7 +157,7 @@
+   )
+   target_include_directories(ocast_plugin_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+   if(OPENCAST_USE_RAD_PLUGIN_MACRO)
+-    target_link_libraries(ocast_plugin_test PRIVATE rad_abi Threads::Threads ${CMAKE_DL_LIBS})
++    target_link_libraries(ocast_plugin_test PRIVATE radiance::abi Threads::Threads ${CMAKE_DL_LIBS})
+   else()
+     target_include_directories(ocast_plugin_test PRIVATE ${OPENCAST_ABI_INCLUDE_DIR})
+     target_link_libraries(ocast_plugin_test PRIVATE Threads::Threads ${CMAKE_DL_LIBS})

@@ -1,0 +1,20 @@
+pkgbase = radiance-inference-opencast
+	pkgdesc = OpenCast CAST-v6.5 kernel plugin for radiance-inference (geodesic steering, multi-prototype token gates, .ocast v1/v2)
+	pkgver = 6.5.0
+	pkgrel = 1
+	url = https://github.com/Code000-211/RadianceOpenCast
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = radiance-inference=2.10.1
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = rocm-hip-sdk
+	depends = radiance-inference=2.10.1
+	depends = python
+	options = !lto
+	source = RadianceOpenCast-4e0b5bf08c81cb739bd2f2f41e8be98f5fac87e9.tar.gz::https://github.com/Code000-211/RadianceOpenCast/archive/4e0b5bf08c81cb739bd2f2f41e8be98f5fac87e9.tar.gz
+	source = ocast-test-link-target.patch
+	sha256sums = 36158f8e9ed9e5e1537d149917c828a78f2eeaf9ead059629218097433930822
+	sha256sums = b351baacc89a09fa04a8b972fb16417cb9c7a3f218668fe0d52d40e3c7b1cd28
+
+pkgname = radiance-inference-opencast
