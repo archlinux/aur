@@ -1,8 +1,8 @@
 # Maintainer: Jonathan Lahav <j.lahav@gmail.com>
 
 pkgname=owlbox
-pkgver=0.10.0
-pkgrel=2
+pkgver=0.11.0
+pkgrel=1
 pkgdesc="Stacking Wayland compositor based on Openbox, compatible with its config and themes (not Openbox itself)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/SoleSoul/owlbox"
@@ -15,13 +15,13 @@ optdepends=('xorg-xwayland: X applications'
             'xdg-desktop-portal-wlr: screenshots and screen sharing'
             'wireplumber: screen sharing (connects the streams)'
             'xdg-desktop-portal-gtk: file choosers and other portals'
-            'python-gobject: owlbox Settings'
-            'gtk4: owlbox Settings'
+            'python-gobject: Owlbox Settings'
+            'gtk4: Owlbox Settings'
             'foot: a terminal emulator (or any other, set TERMINAL)'
             'grim: screenshots (Print Screen)'
             'slurp: screenshots of an area'
             'wl-clipboard: screenshots copied to the clipboard'
-            "libpulse: the volume keys and owlbox Settings' Sound page (pactl)"
+            "libpulse: the volume keys and Owlbox Settings' Sound page (pactl)"
             'playerctl: the media keys'
             "brightnessctl: the brightness keys (a laptop's screen)"
             'ddcutil: the brightness of external monitors'
@@ -37,7 +37,7 @@ backup=('etc/xdg/owlbox/rc.xml' 'etc/xdg/owlbox/menu.xml'
 # owbox-git built owlbox's files from r43 until it was pinned
 conflicts=('owbox-git>=0.9.0.r43')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f105482dec65374a8305580681b14346ea50e345e26b322c67399107c3533b1b')
+sha256sums=('fdf3c32efa0205aecabf8d073aa80e6a9677c2eb7ae8f528d2f4c2e6f89ce515')
 
 build() {
   arch-meson "$pkgname-$pkgver" "$pkgname-$pkgver/build"
