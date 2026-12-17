@@ -1,6 +1,6 @@
 pkgname=qtjambi
 pkgver=6.12.1
-pkgrel=2
+pkgrel=3
 qtver=6.12.1
 qtjambiver=6.12.1
 pkgdesc="QtJambi is Qt bindings for the Java programming language originally developed by Trolltech"
@@ -55,7 +55,7 @@ makedepends=(
   "qt6-virtualkeyboard=${qtver}"
   "qt6-wayland=${qtver}"
   "qt6-webchannel=${qtver}"
-  "qt6-webengine=6.140.0"
+  "qt6-webengine=6.140.1"
   "qt6-websockets=${qtver}"
   "qt6-webview=${qtver}"
   "qt6-xcb-private-headers=${qtver}"
