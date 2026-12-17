@@ -27,7 +27,10 @@ sha256sums_aarch64=('3f2f95a3cbc5c0e0f0c46c5477aae964598f4a96ace35e8007ae30cc31a
 
 package(){
   # Extract package data
-  tar xpvf "${srcdir}/data.tar.xz" --xattrs-include='*' --numeric-owner -C "${pkgdir}"
+  bsdtar -xpf "${srcdir}/data.tar.xz" \
+    --xattrs-include='*' \
+    --numeric-owner \
+    -C "${pkgdir}"
 
   # Modify files
   cd "${pkgdir}"
@@ -47,22 +50,33 @@ EOF
 
   chmod +x usr/bin/feishu
 
+  # Install icons as package files. This lets pacman's icon-cache hook do
+  # the cache refresh and means pacman can remove them cleanly.
+  for size in 16 24 32 48 64 128 256; do
+    install -Dm644 \
+      "opt/bytedance/feishu/product_logo_${size}.png" \
+      "usr/share/icons/hicolor/${size}x${size}/apps/feishu.png"
+  done
+  install -Dm644 \
+    opt/bytedance/feishu/product_logo_256.svg \
+    usr/share/icons/hicolor/scalable/apps/feishu.svg
+
   sed -i "s/bytedance-feishu-${_pkgtyp}/feishu/g" "${pkgdir}/usr/share/applications/bytedance-feishu.desktop"
   sed -i 's/StartupNotify=true/StartupNotify=true\nStartupWMClass=feishu/g' "${pkgdir}/usr/share/applications/bytedance-feishu.desktop"
+  sed -i 's/^Icon=bytedance-feishu$/Icon=feishu/' "${pkgdir}/usr/share/applications/bytedance-feishu.desktop"
 
-  sed -i "s/bytedance-feishu-${_pkgtyp}/feishu/g" "${pkgdir}/usr/share/menu/bytedance-feishu.menu"
-  sed -i "s/bytedance-feishu/feishu/g" "${pkgdir}/usr/share/menu/bytedance-feishu.menu"
+  # Debian's legacy menu database is not used by Arch desktop environments.
+  rm -f "${pkgdir}/usr/share/menu/bytedance-feishu.menu"
 
   sed -i 's/bytedance-feishu/feishu/g' "${pkgdir}/usr/share/appdata/bytedance-feishu.appdata.xml"
 
   sed -i 's/bytedance-feishu/feishu/g' "${pkgdir}/opt/bytedance/feishu/bytedance-feishu"
 
-  mv "${pkgdir}"/usr/share/menu/{bytedance-,}feishu.menu
   mv "${pkgdir}"/usr/share/applications/{bytedance-,}feishu.desktop
   mv "${pkgdir}"/usr/share/appdata/{bytedance-,}feishu.appdata.xml
   mv "${pkgdir}"/usr/share/man/man1/{bytedance-feishu-${_pkgtyp},feishu}.1.gz
   mv "${pkgdir}"/usr/share/doc/{bytedance-feishu-${_pkgtyp},feishu}
 
   # Fix directory permissions
-  find "${pkgdir}" -type d | xargs chmod 755
+  find "${pkgdir}" -type d -exec chmod 755 {} +
 }
