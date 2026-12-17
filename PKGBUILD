@@ -1,7 +1,7 @@
 # Maintainer: Paco Navarrete <paco.j.navarrete@gmail.com>
 
 pkgname=kagan-bin
-pkgver=0.21.0
+pkgver=0.26.2
 pkgrel=1
 pkgdesc='Desktop app for coding with agents'
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ conflicts=('kagan' 'kagan-appimage')
 options=('!strip' '!debug')
 source_x86_64=("kagan-$pkgver-amd64.deb::https://github.com/kagan-sh/kagan/releases/download/v$pkgver/kagan_${pkgver}_amd64.deb")
 source_aarch64=("kagan-$pkgver-arm64.deb::https://github.com/kagan-sh/kagan/releases/download/v$pkgver/kagan_${pkgver}_arm64.deb")
-sha256sums_x86_64=('9a1ec22dfa1b8870a4ad00828d6d5e030fb3d47c4983e9a5bb0f27abb55704f9')
-sha256sums_aarch64=('779748b9defd7cde95dc1d65df2936f85d57986a423437658876575b1536e63e')
+sha256sums_x86_64=('26b772fa0b7756423f5e10b370fb38317007e1fda8f96a7b201e860a4bdd5fb7')
+sha256sums_aarch64=('5fdbb1c991f3de7e8bdcc99072f410e13c5391444959665d97db9735ede653b4')
 
 package() {
   case "$CARCH" in
