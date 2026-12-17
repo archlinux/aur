@@ -2,7 +2,7 @@
 
 pkgname=gibcert
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Declarative ACME, local CA, DANE TLSA, and TLS ECH manager."
 arch=('x86_64')
 url="https://gitfield.org/fsky/gibcert"
