@@ -3,13 +3,13 @@
 # Contributor: Daniel J Griffiths <ghost1227@archlinux.us>
 
 #_opt_OpenSSL='-1.1'
-_opt_OpenSSL='-3'
+_opt_OpenSSL=''
 
 set -u
 pkgname='proftpd'
 #pkgname+='-git'
-pkgver=1.3.9e
-pkgrel=2
+pkgver=1.3.9g
+pkgrel=1
 epoch='2'
 pkgdesc='High-performance, scalable FTP SSL TLS and SFTP server'
 arch=('x86_64' 'i686')
@@ -31,7 +31,7 @@ backup=(
   'etc/dhparams.pem' # moduli
   'etc/blacklist.dat'
 )
-options=('!emptydirs')
+options=('!emptydirs' '!debug')
 _srcdir="${pkgname}-${pkgver}"
 source=(
   "${_srcdir}.tar.gz::https://github.com/proftpd/proftpd/archive/refs/tags/v${pkgver}.tar.gz"
@@ -40,11 +40,11 @@ source=(
   'proftpd.service'
   'proftpd.tmpfiles'
 )
-md5sums=('be360852af16c39434a0527234bf7db4'
+md5sums=('9a9f19a2a9050ac38156100dc9f355b3'
          '4d7a3eedc1852d4fa9faafc072fb8320'
          'f7e0c3a402a845ba8d546b2801f77ed2'
          '907b149a120b046f05647c73502e23c9')
-sha256sums=('7db91f229f8c3ad18e233f38a3c1749bd11bf92e1079b6c7f86e51a3fcfce5eb'
+sha256sums=('4ffe82920d07cc5ab3ff06759c04471e48ff2d33927695ef29afb39094b91bf5'
             'eaacf8df09c3d267cb08e962910af9cab50d1d5b007b232eb79b5240d8c5a721'
             '3a4558773ed747ab66b51551b6fc1732148e30908edc010f00a5e8675c817e64'
             '359cb8f5b30e66627929f7c50cbdd7dcc6919f7261f36eb617045210caf90abb')
