@@ -1,6 +1,6 @@
 pkgbase = wendy-agent
 	pkgdesc = Wendy Agent - Runs on target devices for remote debugging and deployment
-	pkgver = 2026.11.30_181953
+	pkgver = 2026.12.17_182329
 	pkgrel = 1
 	url = https://wendy.dev
 	arch = x86_64
@@ -20,9 +20,9 @@ pkgbase = wendy-agent
 	conflicts = wendy-agent-git
 	backup = etc/wendy-agent/config.json
 	backup = etc/default/wendy-agent
-	source_x86_64 = wendy-agent-2026.11.30-181953-x86_64.tar.gz::https://github.com/wendylabsinc/wendy-agent/releases/download/2026.11.30-181953/wendy-agent-linux-amd64-2026.11.30-181953.tar.gz
-	sha256sums_x86_64 = 6812e5f0fb146e6b8cb85be15f3b4fb0ab97cbcac7c0d3324774846a2a12c3d7
-	source_aarch64 = wendy-agent-2026.11.30-181953-aarch64.tar.gz::https://github.com/wendylabsinc/wendy-agent/releases/download/2026.11.30-181953/wendy-agent-linux-arm64-2026.11.30-181953.tar.gz
-	sha256sums_aarch64 = ca7e75f8b3c9df11fe1c1c54c658d324a280285a9c28117825cadd619e4458d7
+	source_x86_64 = wendy-agent-2026.12.17-182329-x86_64.tar.gz::https://github.com/wendylabsinc/wendy-agent/releases/download/2026.12.17-182329/wendy-agent-linux-amd64-2026.12.17-182329.tar.gz
+	sha256sums_x86_64 = 0d34c29ee376f7aa1ac9dbb181773ae896ef2ac6e96ff9667ca549cda211a000
+	source_aarch64 = wendy-agent-2026.12.17-182329-aarch64.tar.gz::https://github.com/wendylabsinc/wendy-agent/releases/download/2026.12.17-182329/wendy-agent-linux-arm64-2026.12.17-182329.tar.gz
+	sha256sums_aarch64 = 9ddc7de7491c171fe2b7d44235a46cc6a6de91726f01dfdb9e3bbe83c98af74f
 
 pkgname = wendy-agent
