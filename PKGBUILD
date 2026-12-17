@@ -5,11 +5,13 @@ pkgname=gendex
 pkgver=1.0.2
 pkgrel=1
 pkgdesc="Generates directory indexes as static HTML files. Is fast (as in sub second), has tons of options, is FLOSS and and queer forever."
-arch=("any")
 url="https://git.staropensource.de/StarOpenSource/gendex.git"
 license=("AGPL-3.0-or-later")
-sha512sums=("SKIP")
+arch=("any")
+
 source=("gendex::git+${url}")
+sha512sums=("SKIP")
+
 makedepends=("gcc"
              "cmake"
              "ninja"
