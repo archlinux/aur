@@ -1,0 +1,17 @@
+pkgbase = dotnet-tomlyn
+	pkgdesc = TOML parser, validator and authoring library for .NET (NuGet packages)
+	pkgver = 0.19.0
+	pkgrel = 1
+	url = https://github.com/xoofx/Tomlyn
+	arch = any
+	license = BSD-2-Clause
+	makedepends = dotnet-build-deps-10.0
+	makedepends = git
+	source = git+https://github.com/xoofx/Tomlyn.git#tag=0.19.0
+	source = git+https://github.com/toml-lang/toml-test.git#commit=4f6d38300ca184205490204812fc26fdfe7b5e45
+	sha512sums = 2561793013cfc0bbb34891561e2a5d54e8be1310b175e19035ce8945fcc75d2bb6ec431c07b294cf2cfdcafe2f94df8aa178d5251c102760934907e0cb1c3a61
+	sha512sums = ee8bdd1abb71833fd0278cd3202079032b2baa13ab2ff32301e88e11563b79cd8cd2d6c919abc43303143c35c5a285de12cbc8e19cf00c49a1971a4806c058fe
+	b2sums = a0e9c45d12f13c277b0b79b7419df09845539f355d463c86e0f3e02870a270243b42533a53441cf8d242a85586085700a22f27b9699fbfb4e22eea5c6b51d65d
+	b2sums = 1cbcfbb784dec807aed6e6e04229150a4b41b81e0ec30049fef1144eca8f58ad6698ba0645cd4547553613ff1795f78f26a28ff56e3e3f593689a262595e8cba
+
+pkgname = dotnet-tomlyn

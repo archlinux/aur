@@ -1,0 +1,5 @@
+[dotnet-tomlyn]
+source = "github"
+github = "xoofx/Tomlyn"
+use_max_tag = true
+exclude_regex = ".*-.*"
