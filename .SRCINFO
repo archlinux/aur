@@ -1,6 +1,6 @@
 pkgbase = wirecat-tg-cli
 	pkgdesc = Personal-account Telegram CLI and MCP server for agents
-	pkgver = 0.149.7
+	pkgver = 0.149.13
 	pkgrel = 1
 	url = https://wirecat.dev/en/docs/tg
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = wirecat-tg-cli
 	optdepends = ffmpeg: audio and video conversion
 	options = !debug
 	options = !strip
-	source = wirecat-tg-cli-0.149.7.tar.gz::https://github.com/WireCatLabs/tg-cli/archive/refs/tags/v0.149.7.tar.gz
+	source = wirecat-tg-cli-0.149.13.tar.gz::https://github.com/WireCatLabs/tg-cli/archive/refs/tags/v0.149.13.tar.gz
 	source = wirecat-tg
-	sha256sums = d9a304de6e8215415a7959fdd1db7f15c7006032f65ac1b3e5ee9d7cf5873344
+	sha256sums = 2adafdfd0afe02b29e33cda504ae441879be898fc1833af9947801851578c033
 	sha256sums = 2b43fca302985ce034b1be423cf1524297d272a29f2c401e9695577c7a0b94fb
 
 pkgname = wirecat-tg-cli
