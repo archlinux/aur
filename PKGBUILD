@@ -14,12 +14,12 @@
 # publishes an arm64 deb; this package ships the x86_64 build only.
 
 pkgname=mimo-desktop-intl-bin
-pkgver=26.1201.11135
+pkgver=26.1209.91715
 pkgrel=1
 # CDN file names omit the Debian revision but append the build number:
 # ".../XiaomiMiMo-AI-${_srcver}-x64.${_debbuild}.deb". The name without the
 # build number does not exist (HTTP 404).
-_srcver=26.1201.11135
+_srcver=26.1209.91715
 _debbuild=10001
 _debfile="XiaomiMiMo-AI-${_srcver}-x64.${_debbuild}.deb"
 _appdir='Xiaomi MiMo AI'
@@ -43,19 +43,40 @@ depends=(
   'xdg-utils'
 )
 optdepends=('libappindicator-gtk3: tray icon support')
-makedepends=('imagemagick' 'libarchive' 'ttf-dejavu')
+makedepends=('libarchive')
 install="${pkgname}.install"
 conflicts=('mimo-desktop-ai')
 provides=("mimo-desktop-ai=${pkgver}")
 options=('!strip')
-source=("${pkgname}.sh" 'envguard.c')
+source=(
+  "${pkgname}.sh"
+  'envguard.c'
+  'mimo-desktop-intl-bin-16.png'
+  'mimo-desktop-intl-bin-22.png'
+  'mimo-desktop-intl-bin-24.png'
+  'mimo-desktop-intl-bin-32.png'
+  'mimo-desktop-intl-bin-48.png'
+  'mimo-desktop-intl-bin-64.png'
+  'mimo-desktop-intl-bin-128.png'
+  'mimo-desktop-intl-bin-256.png'
+  'mimo-desktop-intl-bin-512.png'
+)
 source_x86_64=("${_debfile}::https://mimocode-cdn.xiaomimimo.com/mimocode/mimodesktopai/${_debfile}")
 noextract=("${_debfile}")
 sha256sums=(
-  '7df2fa70aeaa6e96ac883012f077c73d37800f4839f5517e8c093e0c7ae6cff6'  # launcher
-  '2b780d88d12f498a1f1b1531699e297dbda1c18116d01f365f04944e8e1d5828'  # envguard.c
+  '7df2fa70aeaa6e96ac883012f077c73d37800f4839f5517e8c093e0c7ae6cff6'
+  '2b780d88d12f498a1f1b1531699e297dbda1c18116d01f365f04944e8e1d5828'
+  '0fc30c45b99c8331a23a92fc181c6e8a2e0ab2c268eb1445ad4f73bb8e230164'
+  'db07fb54762b1160f96902545262380756586193a198c8a78bce2c22a3d84067'
+  'fc8c675c7d4cb7ae429fd494d86a5b77e74659d1c5de91c36b8382de3833a118'
+  '8ad3cc6b5c12555578f284b463f0c5d15519227c26cec8f5f51748e6a51cd458'
+  '574a5e2cb27c66ffbd206e4739fdf403f76e67340d9d3163f17b7483a443e002'
+  '8da2481d19b0f700f36a270d5520e496f051eb79494be4cac27a90abb8e163f7'
+  '39a31a29b9ec3c17e47cc950a81185dd14dfef6df9bd09a861cd6c214f45dfef'
+  '3ff749f1710f3b1980f73fc9146aaea6c69f6580ccf068289239feecb86e2492'
+  'c1e82431f63e3bb9f751b4be4729edfc8670e90d7214eb3e7c60d436cca274b2'
 )
-sha256sums_x86_64=('e8b6f05dcd77933be6ff768a1149f0bd796fec9c75cf931c44ea027dd8ef6962')
+sha256sums_x86_64=('1cfa5d72ba2a03adb43f16e1fc57a658c92a0c83d865546bad1220d6fc0bbb2e')
 
 build() {
   # Fallback only: see envguard.c. Recent builds keep the agent prompts in
@@ -67,29 +88,8 @@ build() {
     "${srcdir}/envguard.c"
 }
 
-# 国际版与国内版共用同一张 logo；国际版右下角合成 INTL 角标以便区分。
-_badge_icon() {
-  local src="$1" dst="$2" size="$3" label="${4:-CN}" bg="${5:-#C8102E}"
-  local bw pad ring pointsize tmp
-  bw=$(( size * 30 / 100 )); [ "$bw" -lt 7 ] && bw=7
-  pad=$(( size * 5 / 100 )); [ "$pad" -lt 1 ] && pad=1
-  ring=$(( bw / 12 )); [ "$ring" -lt 1 ] && ring=1
-  pointsize=$(( bw * 45 / 100 )); [ "${#label}" -ge 4 ] && pointsize=$(( bw * 27 / 100 ))
-  [ "$pointsize" -lt 4 ] && pointsize=4
-  tmp="$(mktemp --suffix=.png)"
-  install -dm755 "$(dirname "${dst}")"
-  magick -size "${bw}x${bw}" xc:none \
-    -fill white -draw "circle $(( bw / 2 )),$(( bw / 2 )) $(( bw / 2 )),0" \
-    -fill "${bg}" -draw "circle $(( bw / 2 )),$(( bw / 2 )) $(( bw / 2 )),${ring}" \
-    -gravity center -font DejaVu-Sans-Bold -pointsize "${pointsize}" \
-    -fill white -annotate +0+0 "${label}" "${tmp}" || return 1
-  magick "${src}" -resize "${size}x${size}" \
-    "${tmp}" -gravity southeast -geometry "+${pad}+${pad}" -composite "${dst}"
-  rm -f "${tmp}"
-}
-
 package() {
-  local _extractdir _icon _size _debver _missing=() _path
+  local _extractdir _size _debver _missing=() _path
   _extractdir="$(mktemp -d)"
 
   bsdtar -C "${_extractdir}" -xf "${srcdir}/${_debfile}"
@@ -100,11 +100,16 @@ package() {
   # package would report a version it does not contain. Debian spells a
   # revision with "-", Arch with "_" (as in the domestic package).
   _debver="$(sed -n 's/^Version:[[:space:]]*//p' "${_extractdir}/control")"
-  [[ "${_debver//-/_}" == "${pkgver}" ]] || {
+  # 26.1209.91715 起上游把内部构建号写进 control Version（如 -2554），发布号
+  # 仍是 pkgver 前缀；只允许这种"纯数字构建号后缀"，其余不匹配仍然失败。
+  case "${_debver}" in
+    "${pkgver}" | "${pkgver}"-[0-9]*) ;;
+    *)
     printf 'error: deb control Version "%s" does not match pkgver "%s"\n' \
       "${_debver}" "${pkgver}" >&2
-    return 1
-  }
+      return 1
+      ;;
+  esac
 
   # Everything below addresses these paths; fail here with the names instead of
   # dying in cp/sed/install further down if upstream reshuffles the payload.
@@ -132,17 +137,10 @@ package() {
 
   cp -a "${_extractdir}/opt/${_appdir}" "${pkgdir}/opt/"
 
-  # Upstream ships a single 512x512 PNG (it used to be 1024x1024), and
-  # hicolor-icon-theme's index.theme only lists directories up to 512x512, so
-  # a launcher asking for any of the usual sizes finds nothing and falls back
-  # to a missing icon. Derive the indexed sizes from the source image.
-  _icon="${_extractdir}/usr/share/icons/hicolor/512x512/apps/xiaomi-mimo-desktop-ai.png"
-  _badge_icon "${_icon}" \
-    "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${pkgname}.png" 512 INTL '#2C549E'
-  for _size in 256 128 64 48 32 24 16; do
-    _badge_icon "${_icon}" \
-      "${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps/${pkgname}.png" \
-      "${_size}" INTL '#2C549E'
+  # Install confirmed offline artwork without adding another badge.
+  for _size in 16 22 24 32 48 64 128 256 512; do
+    install -Dm644 "${srcdir}/mimo-desktop-intl-bin-${_size}.png" \
+      "${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps/mimo-desktop-intl-bin.png"
   done
 
   # Keep upstream's desktop file name: it is what the app declares as
