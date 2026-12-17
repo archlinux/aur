@@ -1,6 +1,6 @@
 pkgbase = percho-bin
 	pkgdesc = Desktop GUI for the Pi coding agent (prebuilt Electron app)
-	pkgver = 0.7.14
+	pkgver = 0.7.15
 	pkgrel = 1
 	url = https://github.com/Jaxton07/percho
 	arch = x86_64
@@ -32,12 +32,12 @@ pkgbase = percho-bin
 	optdepends = fd: used by the agent instead of a downloaded copy
 	provides = percho
 	conflicts = percho
-	noextract = percho-bin-0.7.14.AppImage
+	noextract = percho-bin-0.7.15.AppImage
 	options = !strip
 	options = !debug
-	source = LICENSE-0.7.14::https://raw.githubusercontent.com/Jaxton07/percho/v0.7.14/LICENSE
+	source = LICENSE-0.7.15::https://raw.githubusercontent.com/Jaxton07/percho/v0.7.15/LICENSE
 	sha256sums = 27e29ff5583c46bfba33748632fb4024427f7fa3783aeb728fc628caa002d2bd
-	source_x86_64 = percho-bin-0.7.14.AppImage::https://github.com/Jaxton07/percho/releases/download/v0.7.14/percho-linux-x86_64.AppImage
-	sha256sums_x86_64 = 19d520182e9795f6c4a03618c47435f4ae33d32ef498733000450a0c789310b1
+	source_x86_64 = percho-bin-0.7.15.AppImage::https://github.com/Jaxton07/percho/releases/download/v0.7.15/percho-linux-x86_64.AppImage
+	sha256sums_x86_64 = 8ad03fa47c7387562ef22e47393e51f1188b69f05a7b4e2fc9b8a0659499ddde
 
 pkgname = percho-bin
