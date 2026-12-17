@@ -1,0 +1,15 @@
+pkgbase = trusted-firmware-a-tools
+	pkgdesc = Trusted Firmware-A host tools: fiptool, cert_create and encrypt_fw
+	pkgver = 2.16.0
+	pkgrel = 1
+	url = https://www.trustedfirmware.org/projects/tf-a/
+	arch = x86_64
+	arch = aarch64
+	license = BSD-3-Clause
+	depends = openssl
+	depends = openssl-3
+	provides = fiptool
+	source = trusted-firmware-a-2.16.0.tar.gz::https://github.com/TrustedFirmware-A/trusted-firmware-a/archive/refs/tags/v2.16.0.tar.gz
+	sha256sums = d6973fd46089aade8673ad1f0c121d7e08647496bf405595d491290afd415bbe
+
+pkgname = trusted-firmware-a-tools
