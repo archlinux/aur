@@ -2,7 +2,7 @@
 
 pkgname=nvrlink-git
 _pkgname=nvrlink
-pkgver=0.6.0.r0.gb588f73
+pkgver=0.6.0.r2.g6b3e16f
 pkgrel=1
 pkgdesc='Desktop client for Reolink-compatible NVRs: live view, playback and alerts (not affiliated with Reolink; development version)'
 arch=('x86_64' 'aarch64')
@@ -26,7 +26,10 @@ optdepends=(
 )
 provides=("$_pkgname")
 conflicts=("$_pkgname")
-options=('!debug')  # release profile already strips symbols
+# !debug: the release profile already strips symbols. !lto: makepkg's lto option adds
+# -flto=auto to CFLAGS, so ring's C code is built as GCC LTO bytecode, which rust-lld
+# (Rust's default linker) can't read: the link fails with undefined ring_core_* symbols.
+options=('!debug' '!lto')
 source=("$_pkgname::git+$url.git"
         "$_pkgname.desktop")
 sha256sums=('SKIP'
@@ -34,7 +37,7 @@ sha256sums=('SKIP'
 
 pkgver() {
   cd "$_pkgname"
-  git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+  git describe --long --tags --abbrev=7 --match 'v*' | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 prepare() {
