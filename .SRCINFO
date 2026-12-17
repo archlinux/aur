@@ -1,13 +1,13 @@
 pkgbase = chsrc
 	pkgdesc = A cli tool to change source for every software on every platform
-	pkgver = 0.2.7
+	pkgver = 0.2.8
 	pkgrel = 4
 	url = https://github.com/RubyMetric/chsrc
 	arch = x86_64
 	license = GPL-3.0-or-later
 	license = MIT
 	optdepends = bash-completion: Bash auto-completion
-	source = chsrc-0.2.7.tar.gz::https://github.com/RubyMetric/chsrc/archive/refs/tags/v0.2.7.tar.gz
-	sha256sums = 0c1ff6ec9e8860d6c0455bc2f0e228647e578fbbe1874141850ec253a9693f10
+	source = chsrc-0.2.8.tar.gz::https://github.com/RubyMetric/chsrc/archive/refs/tags/v0.2.8.tar.gz
+	sha256sums = cfb5b0d8bbe1699b72f46780b412eed138884309bfbc21811234f6bce7225d62
 
 pkgname = chsrc
