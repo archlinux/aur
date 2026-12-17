@@ -92,7 +92,7 @@ check() {
   # it, whose paths can't be longer than 108 bytes.
   local _test_tmp
   _test_tmp=$(mktemp -d)
-  export TMPDIR="$_test_tmp"
+  local -x TMPDIR="$_test_tmp"
   # Approve_Public_Api crashes in ApiApprover on current .NET, and the French byte sizes expect Windows'
   # culture data, ICU uses a narrow no-break space as group separator
   local _filter=(
