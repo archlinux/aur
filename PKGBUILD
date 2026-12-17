@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=score-compose-bin
-pkgver=0.50.0
+pkgver=0.52.0
 pkgrel=1
 pkgdesc="Reference Score implementation for Docker Compose"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/score-compose_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/score-compose_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('7257a7eed0079f92382668ff3ea4abc3158d93bce4b5b2f40b1476d84d313564')
-sha256sums_aarch64=('5c999033dec805d53cd1179f5516499e1fd90af951096a17270d9d1edfec2fe0')
+sha256sums_x86_64=('c4cb4a1b8dfb15bddb77797a7b2f772108f172c878906be4a739d2ae0143c510')
+sha256sums_aarch64=('6aad406a3a772c952315d925f07f74edf0daa59ffff6f2575bfaefbd698c2d0f')
 
 package() {
   install -Dm755 "score-compose" "${pkgdir}/usr/bin/score-compose"
