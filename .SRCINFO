@@ -1,6 +1,6 @@
 pkgbase = skm-bin
 	pkgdesc = A simple and powerful SSH keys manager
-	pkgver = 0.9.3
+	pkgver = 0.9.5
 	pkgrel = 1
 	url = https://timothyye.github.io/skm
 	arch = aarch64
@@ -8,15 +8,17 @@ pkgbase = skm-bin
 	arch = i686
 	arch = x86_64
 	license = MIT
-	provides = skm=0.9.3
+	optdepends = fish
+	optdepends = zsh
+	provides = skm=0.9.5
 	conflicts = skm
-	source_aarch64 = skm-0.9.3-aarch64.tar.gz::https://github.com/TimothyYe/skm/releases/download/v0.9.3/skm_0.9.3_Linux_arm64.tar.gz
-	sha256sums_aarch64 = f1e875057339d72da7b51a58bb0474283de3f3c5dfe24c7696f5bd0aaac08bee
-	source_armv7h = skm-0.9.3-armv7h.tar.gz::https://github.com/TimothyYe/skm/releases/download/v0.9.3/skm_0.9.3_Linux_arm.tar.gz
-	sha256sums_armv7h = 4f43885c4f6dd0410652fcb72489fc12e86f1312655308b316f434bcf8210922
-	source_i686 = skm-0.9.3-i686.tar.gz::https://github.com/TimothyYe/skm/releases/download/v0.9.3/skm_0.9.3_Linux_386.tar.gz
-	sha256sums_i686 = 05db5016924ad410be1c7cbc294763559c18d6579f5b2f7d2aed5682cd1ad681
-	source_x86_64 = skm-0.9.3-x86_64.tar.gz::https://github.com/TimothyYe/skm/releases/download/v0.9.3/skm_0.9.3_Linux_amd64.tar.gz
-	sha256sums_x86_64 = 9ec81d386318de455e2b769753e280ca916ccc372150e8c72f968311941368c9
+	source_aarch64 = skm-0.9.5-aarch64.tar.gz::https://github.com/TimothyYe/skm/releases/download/v0.9.5/skm_0.9.5_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 4064c7a3cf9b0cb76d36efa4c7bb3630ad01cf48e7b591ee389678817d9c57f8
+	source_armv7h = skm-0.9.5-armv7h.tar.gz::https://github.com/TimothyYe/skm/releases/download/v0.9.5/skm_0.9.5_Linux_arm.tar.gz
+	sha256sums_armv7h = 5b619f3b9e253e83239aed142f002d8b40fefc0403f649958f839506b2b42308
+	source_i686 = skm-0.9.5-i686.tar.gz::https://github.com/TimothyYe/skm/releases/download/v0.9.5/skm_0.9.5_Linux_386.tar.gz
+	sha256sums_i686 = f5932904f564b7acf865b232bdf9693e6855fc167aff074f1873ffa4933e310b
+	source_x86_64 = skm-0.9.5-x86_64.tar.gz::https://github.com/TimothyYe/skm/releases/download/v0.9.5/skm_0.9.5_Linux_amd64.tar.gz
+	sha256sums_x86_64 = a764a725db1293b23602550375aa0d1d4427ba9b97cf5bf6c8a030370860af3f
 
 pkgname = skm-bin
