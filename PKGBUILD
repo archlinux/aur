@@ -26,7 +26,7 @@ _appname=${_gitname,,}
 pkgname=${_appname}-beta-bin
 pkgdesc="A cross-platform launcher that simply works"
 
-pkgver=2.5.2.2
+pkgver=2.5.3.1
 pkgrel=1
 _gitversion=$(format_version "${pkgver}")
 
@@ -52,9 +52,9 @@ source=("LAUNCHER-${pkgver}.desktop::${_ghurlraw}/assets/linux/${_appname}.deskt
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
 sha256sums=('3b377b2e4bb7a83cf0a4eb74af39e9f9c563ea3ee9cdedb9c6f53125d710e4a0'
             '38a27a633c153a32015ff1d026aa55bb049c021411db30d48167c74ee348dfdd'
-            '8eb6e5e4a250ca6e58154d94bed5f08340603ec357a516891956624edf256c20'
+            '47b3990200d42c4a562d9bfe36fecdc856be1fc9d5df06e0f6ebad036e1ca4e3'
             '8475252f3dafb9b1a132511d368806daff74275050afcb425e743058f8a6c83c')
-sha256sums_x86_64=('82502ff8a04d35d877014197daa7e46c550c17db07bfa8d0f6dcc705826f6899')
+sha256sums_x86_64=('3c31599f394f28bb35f19797d7320e7286f8302fa92d123191653013103bf171')
 
 _appid="io.github.WoxLauncher.Wox"
 
