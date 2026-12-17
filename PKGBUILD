@@ -1,7 +1,7 @@
 # Maintainer: TheAssFoundation <https://github.com/TheAssFoundation>
 pkgname=asscode
 pkgver=1.0.7
-pkgrel=2
+pkgrel=3
 pkgdesc="Coding-agent workspace: Claude, Codex and Ollama work through governed, sandboxed tools in your folders"
 arch=('x86_64')
 url="https://github.com/TheAssFoundation/asscode"
@@ -19,9 +19,9 @@ optdepends=('claude-code: Claude models on your Claude plan (the claude command)
             'plasma-workspace: the Usage Meter widget (local.usagemeter) for the panel or desktop')
 install=asscode.install
 # Pin the reviewed source independently of moving branches and release tags.
-_commit=1f8fad98ce6367214ad3497122f07cd73e9835ae
+_commit=18d60150bdbc78d39d6a5597fa45898bf903bbd5
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/TheAssFoundation/asscode/tar.gz/$_commit")
-sha256sums=('9ecfa5001d35a57d4b14e116657da591f9ac0ae15d9b324391a15d9bd7a238e4')
+sha256sums=('d03d21732bc966beab294d340db8412cb08d9de01a813ddf0fbafd1758070355')
 options=('!lto')
 
 prepare() {
