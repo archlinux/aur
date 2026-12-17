@@ -1,6 +1,6 @@
 # Maintainer: Dmitry Yarikov <dmitry@yarikov.com>
 pkgname=kvn-tui-bin
-pkgver=0.39.0
+pkgver=0.39.1
 pkgrel=1
 pkgdesc="Terminal VPN client for Arch Linux with vim navigation (transitional, replaced by kvn-bin)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ provides=('kvn' 'kvn-tui')
 conflicts=('kvn' 'kvn-tui')
 options=('!debug' '!strip')
 source_x86_64=("$url/releases/download/v$pkgver/kvn-tui-$pkgver-x86_64-linux.tar.gz")
-sha256sums_x86_64=('613880740212685a44475c1e68524615e06ddacb0c3548ec1dc0327ff2de4806')
+sha256sums_x86_64=('2a3c9063c2e3a5acd46d2fa41950904299ae8b83efaa54c70bc8d3db3e2d9ff0')
 
 package() {
     cd "kvn-$pkgver-$CARCH-linux"
