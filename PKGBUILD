@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=macondo-bin
-pkgver=1.0.4
+pkgver=1.0.6
 pkgrel=1
 pkgdesc="Crossword board game AI"
 arch=('x86_64')
@@ -15,7 +15,7 @@ _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/domino14/macondo/v${pkgver}/LICENSE.md")
 source_x86_64=("${pkgname}-${pkgver}-x86_64.zip::${_dl}/macondo-v${pkgver}-linux-x86_64.zip")
 sha256sums=('e1c0ad728983d8a57335e52cf1064f1affd1d454173d8cebd3ed8b4a72b48704')
-sha256sums_x86_64=('6abc7c28a797688e2cb9cb498c42479b1a9097629388863dbe73edc1f964b3d4')
+sha256sums_x86_64=('588ac4b58635385922c8d43f67d00764f5ed9e45da077662af23656d9e6e4738')
 
 package() {
   install -Dm755 "macondo" "${pkgdir}/usr/bin/macondo"
