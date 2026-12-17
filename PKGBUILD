@@ -1,6 +1,6 @@
 # Maintainer: TwilightMC OSS <https://github.com/BlackCatOfficialytb/TwilightMC-OSS>
 pkgname=twilightmc-star-bin
-pkgver=0.8.0~b8
+pkgver=0.8.0~pre1
 pkgrel=1
 pkgdesc="TwilightMC launcher (Star beta)"
 arch=('x86_64')
@@ -10,14 +10,14 @@ depends=('webkit2gtk-4.1' 'gtk3' 'openssl' 'alsa-lib' 'dbus')
 provides=('twilightmc' 'twilightmc-bin')
 conflicts=('twilightmc' 'twilightmc-bin')
 options=('!strip' '!debug')
-source=('twilight-v0.8.0b8-linux-gcc-x86_64.tar.zst::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/releases/download/v0.8.0b8/twilight-v0.8.0b8-linux-gcc-x86_64.tar.zst'
+source=('twilight-v0.8.0pre1-linux-gcc-x86_64.tar.zst::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/releases/download/v0.8.0pre1/twilight-v0.8.0pre1-linux-gcc-x86_64.tar.zst'
         'logo.png::https://github.com/BlackCatOfficialytb/TwilightMC-OSS/blob/main/crates/twilight-ui/ui/public/logo.png?raw=true')
-sha256sums=('3fb803a61fb3a59b628adfea003ee76f9cebfeb06dbd7a13cb1ba51e3a338322'
+sha256sums=('ab7e8f7c1da335014e6124ffda9acf9ebf2206dea5107e557b8a2da06c471539'
             '4be2d2796ba5d85713db617bd22a9330ad76b0ee40a66bb06395c4615a3fdc5a')
 
 package() {
   cd "${srcdir}" || return 1
-  tar -xf 'twilight-v0.8.0b8-linux-gcc-x86_64.tar.zst'
+  tar -xf 'twilight-v0.8.0pre1-linux-gcc-x86_64.tar.zst'
   local bin
   bin="$(find "${srcdir}" -maxdepth 4 -type f -name 'twilight' -perm -u+x -print -quit)"
   if [ -z "$bin" ]; then
