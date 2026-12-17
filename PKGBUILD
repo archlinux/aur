@@ -1,15 +1,15 @@
 # Maintainer: crowforkotlin <crowforkotlin@gmail.com>
 pkgname=claude-ctl
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc='Desktop GUI for editing native Claude Code configuration files'
 arch=('x86_64' 'aarch64')
 url='https://github.com/crowforkotlin/claude-ctl'
 license=('custom')
 depends=('gtk3' 'webkit2gtk-4.1' 'libsoup3' 'dbus' 'glibc' 'gcc-libs')
-makedepends=('bun' 'cargo')
+makedepends=('nodejs' 'npm' 'cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e2ee64cbe5ac5cc831c8fbbe9ea664e2a61c8d06a69de11425ef846eb22ace43')
+sha256sums=('c4e5a08dacd695dddf52e92e6eff95b10cc08e2be2a30368cf3019867a2dbdd4')
 options=('!debug')
 
 build() {
@@ -21,8 +21,7 @@ build() {
     export CFLAGS="${CFLAGS//-flto=auto/}" CXXFLAGS="${CXXFLAGS//-flto=auto/}" LDFLAGS="${LDFLAGS//-flto=auto/}"
 
     # 前端产物必须先生成：tauri::generate_context! 在编译期读取 ../dist。
-    # extra/bun 落后于仓库 web/bun.lock 的 lockfileVersion 2，读不了就退回自动解析。
-    (cd web && (bun install --frozen-lockfile || bun install) && bun run build)
+    (cd web && npm ci && npm run build)
 
     # custom-protocol 不能省：tauri::is_dev() = !cfg!(feature = "custom-protocol")，
     # 少了它编出来的是 dev 模式二进制，运行时去连 devUrl（127.0.0.1:1420）而不是内嵌前端，
