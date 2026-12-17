@@ -1,6 +1,6 @@
 pkgbase = peersky-browser
 	pkgdesc = A local-first, peer-to-peer web browser for a surveillance-free internet.
-	pkgver = 1.1.0
+	pkgver = 1.1.1
 	pkgrel = 1
 	url = https://peersky.p2plabs.xyz/
 	arch = aarch64
@@ -16,10 +16,10 @@ pkgbase = peersky-browser
 	conflicts = peersky-browser
 	options = !emptydirs
 	options = !strip
-	source = peersky-browser-1.1.0.tar.gz::https://github.com/p2plabsxyz/peersky-browser/archive/refs/tags/v1.1.0.tar.gz
+	source = peersky-browser-1.1.1.tar.gz::https://github.com/p2plabsxyz/peersky-browser/archive/refs/tags/v1.1.1.tar.gz
 	source = peersky-browser.js
 	source = peersky-browser.sh
-	sha256sums = 269db68a01322edc670045f4e1a80af3f0fdd5c84aaf88187b08e734631e5568
+	sha256sums = b4d6c8d0dd0273e6c196c3ccd04be159cc6f2a2efe88e1c7d95e041491022a06
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
