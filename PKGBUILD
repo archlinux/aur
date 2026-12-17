@@ -24,18 +24,15 @@ makedepends=(
   "dotnet-build-deps-$_dotnetsdkver"
   git
   powershell-editor-services-build-deps
+  # platyPS 0.x, which builds the help of the modules (BuildCmdletHelp in
+  # PowerShellEditorServices.build.ps1)
+  powershell-platyps
 )
 # PSScriptAnalyzer, which the editor services bundle (RestorePsesModules in
 # PowerShellEditorServices.build.ps1). PSReadLine isn't bundled, PowerShell already has it.
 _pssaver=1.25.0
-# platyPS and YamlDotNet, which only build the help of the modules (BuildCmdletHelp in
-# PowerShellEditorServices.build.ps1)
-_platypsver=0.14.2
-_yamldotnetver=5.0.0
 source=("git+$url.git#tag=v$pkgver"
   "git+https://github.com/PowerShell/PSScriptAnalyzer.git#tag=$_pssaver"
-  "git+https://github.com/PowerShell/platyPS.git#tag=$_platypsver"
-  "git+https://github.com/aaubry/YamlDotNet.git#tag=v$_yamldotnetver"
   "pssa-cim-windows-only.patch"
   "pssa-exported-function-race.patch"
   "pses-mediatr-12.patch"
@@ -44,21 +41,17 @@ source=("git+$url.git#tag=v$pkgver"
 options=(!debug)
 sha512sums=('c9408c3462334a6fd6f78ae793b8483dd550ad3918cac969bf78a6e1d753820ece6d57536770eb929ce029c8dc644d770b3ec84c417af8f04da212b366a948ac'
   '5815b257a2169f99cf346d783ffb38656e128a27dc57ba9606a98b8ad480b1e797fabbdb50545dfc141928da556bb52122938b5a84e3bad27a1552ca175b1139'
-  'db7d147644d74081c49d8ea2700138e56f5deecf390f7ad704ce6decf0dc4f1719fce2c3325c778d32c6f9d80f46c0dce3ee49942cf6ff9e72a2d30715eb149f'
-  'd93763f7840a6f9fa4d20fc38a08d8f39c71d3a8603019ec4733c2b42b085829a4e3a82b6c9ab7ca09c615737f632057749884fa2884c2adcba0799c15e6dc9f'
   '133f038fd06dd264b231ffd8eb173e9ac45bf3121777df6c2d90a27a51b382de11d160b9dac1b538ed524e36887a203f5af02fed8780658bec675532c06464a1'
   '31e095c0682b195e3d6279276060f2fdcfd93461be3fe6f7b7aa9c16f368d8c56dd421fda3440ff6671e4d4756aae79d998fad97882db19eb4765de32f03edbb'
   'd51cfddaf4242e53a37c78391e821c87c8c844099a5186d394385b44fbe1230bbac482bf8e4995b8a880df93311496693f6429a0f0adefa071e338660366e95f'
-  'f9ff895f834a45ba83181de172114b9db5e0ee23d41a0685f975381a575aca3ef85e06f65fee2f212d499fa8cb890b2defa4321c22e32e76da318b9f5670017c'
+  '46ca3189eac3e8c9b49165adc134caa10efc983c9b1bedd3e51860d54f723eba05d98bc2c925567e3a37fc32113006f16c360f2d238576541bcf8b4534774781'
   '0e1d6cc06c5ba0fcb465d3560d15dc63372e612be3c398cac09f225a40c6a8032781733e1aeda503ea64da97c9b9470fc5554bca2f6254ae45b9d0b3cf8d37a9')
 b2sums=('94bbeb6af2cef3feed161759ff732370ef34929235220c5b827263493dfe405de1afe56032738367aeb0160defa8fa3012d77d7fd676d14576b2699f38e2b5fd'
   '39b8c4f12570cda16d38f7083939665c3a176dbab86a83c399b8f0d35b8b1c855bf787a3e581790466cd761a74ffe37992ed4fa88f3fbe0d717f18642c28a749'
-  '561dfa14710bcea1e4326d79d30f1a78a71550bd03a573e915b3d8d931a51ca74b5ad5bb4cb65fac1f4e9d1965330515a4a322f4459a6464e12c500a1479215f'
-  'a06533f981bb46bf2627833a0263be3ec6dc33380a1da573fb44c1a62304f4ea4791221f1c8cc99d0e91d2c3a9f2b55826ebcbe675c5008af3757d6826ed5568'
   '8a1781bc94cb602b54d490725035e86abe4309b272fbccd3db4ba4fbcb90415910bb73821b07b0502f77bbbbb6e09b77c8b2c8fa27e6000eded061c649d250a2'
   'ee1060ad2b16f2916ea08eed41006538f575a3b02e7e0fb62f424c4d16050c73e74eeb8fedc9536070a8852fd6ba1c87e023be01c8d2ad07c86652677d32702b'
   'ecc233f3555243a9f5e1d2acd6e309441dba1f86b02252af0dc7c52baca32bb16780940f12fa693a6fe76da81e4557c5fd74a2f51c7d13a79fd4c3bf9b84293e'
-  '216c25e61acacc59927c5745ce68eb97018c8b4f879c9c23c8c539335ddcaee2ac8f60fd049cf8f25aeee7523b3309adccc740ab91f3dbb468289134b57608f0'
+  '1802104d9bd4df47230262ee98f3ecc80efa947d163c61eb828027e6636360e05f8d3ae61d53d167026d671ffad14d037e7eaabde370308908a0fb29fcd14963'
   '1c6d0dd9a35c57922f1ee7d746785106cb16666106b806a787c80e2a9e18c3523a241e68b6c0d964ff8378ef1c41a4875bb3ecb3366a21ff0e54b833c4e7d8a4')
 
 # The .NET SDK to build with: the one the installed selector names (dotnet-build-deps-11.0, or its
@@ -254,22 +247,6 @@ prepare() {
   printf '{ "sdk": { "version": "%s", "rollForward": "latestPatch" } }\n' "$(_dotnet_sdk)" >"$srcdir/global.json"
   _dotnet_env
 
-  ## platyPS, built for the installed .NET against YamlDotNet from source
-  cd "$srcdir"/YamlDotNet || exit
-  # The code for .NET Standard 1.3 is the one for current .NET. HashCode clashes with System.HashCode.
-  sed -i -e "s|<TargetFrameworks>[^<]*</TargetFrameworks>|<TargetFrameworks>net$_dotnetsdkver</TargetFrameworks>\n    <DefineConstants>\$(DefineConstants);NETSTANDARD1_3</DefineConstants>|" \
-    -e "s|'netstandard1.3'|'net$_dotnetsdkver'|g" \
-    -e '/<PackageReference Include="System.Runtime.Serialization.Formatters">/,/<\/PackageReference>/d' \
-    -e '/<PackageReference Include="System.ComponentModel.TypeConverter">/,/<\/PackageReference>/d' \
-    YamlDotNet/YamlDotNet.csproj
-  sed -i 's/\bHashCode\.CombineHashCodes/YamlDotNet.Core.HashCode.CombineHashCodes/' \
-    YamlDotNet/Serialization/YamlAttributeOverrides.cs
-  cd "$srcdir"/platyPS || exit
-  sed -i -e "s|<TargetFrameworks>[^<]*</TargetFrameworks>|<TargetFrameworks>net$_dotnetsdkver</TargetFrameworks>|" \
-    -e '/System.Collections.NonGeneric/d' \
-    -e "s|<PackageReference Include=\"YamlDotNet\" Version=\"[^\"]*\" />|<ProjectReference Include=\"$srcdir/YamlDotNet/YamlDotNet/YamlDotNet.csproj\" />|" \
-    src/Markdown.MAML/Markdown.MAML.csproj
-
   ## PSScriptAnalyzer
   cd "$srcdir"/PSScriptAnalyzer || exit
   # CIM (Microsoft.Management.Infrastructure) is only supported on Windows, and powershell doesn't
@@ -365,16 +342,6 @@ EOF
 build() {
   _dotnet_env
 
-  ## platyPS, assembled like its build.ps1 does
-  cd "$srcdir"/platyPS || exit
-  dotnet publish src/Markdown.MAML --configuration Release --framework "net$_dotnetsdkver" \
-    -p:TreatWarningsAsErrors=false --output "$srcdir/platyPS-publish"
-  local _platyps="$srcdir/platyPS-module/platyPS"
-  rm -rf "$_platyps"
-  mkdir -p "$_platyps"
-  cp -R src/platyPS/. platyPS.schema.md "$srcdir"/platyPS-publish/{Markdown.MAML,YamlDotNet}.dll "$_platyps"/
-  cp -R templates "$_platyps"/
-
   ## PSScriptAnalyzer, assembled like Start-ScriptAnalyzerBuild in its build.psm1 does
   cd "$srcdir"/PSScriptAnalyzer || exit
   dotnet publish Rules/Rules.csproj "${_publish_arguments[@]}" -p:ModuleVersion="$_pssaver" \
@@ -390,7 +357,7 @@ build() {
     "$_pssa/PSv7/"
   cp Engine/Settings/* "$_pssa/Settings/"
   cp PSCompatibilityCollector/profiles/* "$_pssa/compatibility_profiles/"
-  pwsh -NoProfile -NonInteractive -File "$srcdir/build-help.ps1" -PlatyPSPath "$_platyps" \
+  pwsh -NoProfile -NonInteractive -File "$srcdir/build-help.ps1" \
     -DocsPath docs/Cmdlets -OutputPath "$_pssa/en-US"
 
   ## PowerShellEditorServices, assembled like the AssembleModule task of
@@ -414,7 +381,7 @@ build() {
     [[ -e "$_pses/bin/Common/${_file##*/}" || "${_file##*/}" == System.Management.Automation.dll ]] && continue
     cp "$_file" "$_pses/bin/Core/"
   done
-  pwsh -NoProfile -NonInteractive -File "$srcdir/build-help.ps1" -PlatyPSPath "$_platyps" \
+  pwsh -NoProfile -NonInteractive -File "$srcdir/build-help.ps1" \
     -DocsPath module/docs -OutputPath "$_pses/Commands/en-US"
 }
 
