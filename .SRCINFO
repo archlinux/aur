@@ -1,6 +1,6 @@
 pkgbase = gocut-bin
 	pkgdesc = Fast, local-first native video editor for creators
-	pkgver = 0.2.5
+	pkgver = 0.2.6
 	pkgrel = 1
 	url = https://gocut.app
 	arch = x86_64
@@ -19,13 +19,13 @@ pkgbase = gocut-bin
 	optdepends = gst-plugins-ugly: x264/x265 encoder support for MP4 export
 	optdepends = libsecret: store secrets in the system keyring
 	optdepends = gtk4-layer-shell: layer-shell panels and overlays on Wayland
-	provides = gocut=0.2.5
+	provides = gocut=0.2.6
 	conflicts = gocut
 	options = !strip
 	options = !debug
-	source_x86_64 = gocut-0.2.5-amd64.deb::https://github.com/egoist/gocut-support/releases/download/v0.2.5/gocut_0.2.5_amd64.deb
-	sha256sums_x86_64 = a540ed58feb7f127e595c4d37863f2c827717a7524fc4bc27d140fc887cf3dcb
-	source_aarch64 = gocut-0.2.5-arm64.deb::https://github.com/egoist/gocut-support/releases/download/v0.2.5/gocut_0.2.5_arm64.deb
-	sha256sums_aarch64 = 5b903831a8ff0050bbe88733eeaa6306a3ab83eed289bc6ca39b51d585928fcb
+	source_x86_64 = gocut-0.2.6-amd64.deb::https://github.com/egoist/gocut-support/releases/download/v0.2.6/gocut_0.2.6_amd64.deb
+	sha256sums_x86_64 = 400a0d399936585422ff0be55de056e1d35a58846256802c163f4df60a8ed727
+	source_aarch64 = gocut-0.2.6-arm64.deb::https://github.com/egoist/gocut-support/releases/download/v0.2.6/gocut_0.2.6_arm64.deb
+	sha256sums_aarch64 = 28bd8dbac61156fdb17b1fc21554ec220ff8c88b6ffea848ef260896df7374b4
 
 pkgname = gocut-bin
