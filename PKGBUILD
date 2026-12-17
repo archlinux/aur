@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=textus-bin
-pkgver=1.4.11
+pkgver=1.5.0
 pkgrel=1
 pkgdesc="Writing environment with documents, AI and plugins side by side"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/Textus_${pkgver}_linux_x86_64.tar.gz")
-sha256sums_x86_64=('0995c132e9208b5884e92ca09af50f763cc15adbe397b8e3470c9ce389e6fd21')
+sha256sums_x86_64=('43529b801e6196420fca82e5d448394c2a1f1ca3dfe8a5eb338cd9f2a800f13e')
 
 package() {
   install -Dm755 "Textus/bin/textus" "${pkgdir}/usr/bin/textus"
