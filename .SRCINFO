@@ -1,6 +1,6 @@
 pkgbase = murmure-bin
 	pkgdesc = Privacy-first speech-to-text, running entirely on your machine (precompiled binary)
-	pkgver = 2.0.3
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/Kieirra/murmure
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = murmure-bin
 	provides = murmure
 	conflicts = murmure
 	options = !strip
-	source_x86_64 = murmure-2.0.3-amd64.deb::https://github.com/Kieirra/murmure/releases/download/2.0.3/Murmure_amd64.deb
-	sha256sums_x86_64 = 338f81e9392b6cc50c02b33b98e070e7d65a308f333af507ee08e25eab45652a
+	source_x86_64 = murmure-2.1.0-amd64.deb::https://github.com/Kieirra/murmure/releases/download/2.1.0/Murmure_amd64.deb
+	sha256sums_x86_64 = e7336da3a81c2dcb314f4ecc0259fe1cb1eb408459d42a624512b72dbc7a34b4
 
 pkgname = murmure-bin
