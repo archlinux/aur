@@ -1,7 +1,7 @@
 # Maintainer: ThatOneCalculator (Kainoa Kanter) <kainoa@t1c.dev>
 _pkgname="dune-cli"
 pkgname="${_pkgname}"
-pkgver=0.1.27
+pkgver=0.1.28
 pkgrel=1
 pkgdesc="Dune Analytics CLI"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ conflicts=(
     "${_pkgname}-bin"
 )
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('fa2d1dda6f242edcb4bfacded24a63d002ebd4c38f66db23bb13dfcafe9e42fd')
+sha256sums=('7125c41108b8ca85d78cf11b189db966b0f4eb7ceea768652f8faa3fdce9d91b')
 
 build() {
     cd "${srcdir}/cli-${pkgver}" || exit
