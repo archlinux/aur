@@ -1,6 +1,6 @@
 # Maintainer: Tim Falken <tim@timfalken.com>
 pkgname=bluegit
-pkgver=20261209125625
+pkgver=20261217150320
 pkgrel=1
 pkgdesc='Self-hosted git-platform'
 arch=('x86_64')
@@ -11,9 +11,9 @@ makedepends=('go')
 backup=('etc/bluegit/config.yml')
 options=('!debug')
 install=bluegit.install
-_commit=874a48b955fb7ea642a388ca6abe5ee7453df9a4
+_commit=d43feb28bb6c16d0d3ebf3d234f345e6526f3086
 source=("bluegit-${_commit}.tar.gz::https://git.timfalken.com/timfa/bluegit/-/archive/${_commit}/bluegit-${_commit}.tar.gz")
-sha256sums=('aeece83fc4719efe370f4b5bd061d6c31b2ce6c400c0f53ab4c7ec513a7d0463')
+sha256sums=('1ea004389c293c4efb04b314cfa47f6ea632a2aef394f836b0dc5941d4cd4fd8')
 
 build() {
   cd "$srcdir/bluegit-${_commit}"
