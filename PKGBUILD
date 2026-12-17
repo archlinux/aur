@@ -1,5 +1,5 @@
 pkgname=libelectron
-pkgver=2026.9
+pkgver=2026.10
 pkgrel=1
 libsplashver=1.2.2
 libadblockver=1.6.4
@@ -10,7 +10,7 @@ license=('GPL')
 depends=('npm' 'git' 'icu')
 pkgdesc="A meta package for electron and electron dependencies."
 makedepends=('unzip')
-sha256sums=('9ba90e5cd208de652b1ab1469f037251eb814390bd26c699bf49b4a029bb5768'
+sha256sums=('1586ee37f51f6736e5d1a7f81179f7a1f64b3e7e96e8801bf8bca632b5c3b599'
             '2617eb7a1523fb285931611bc48eceb593713d1730ca8864066e776c5674cf1c'
             '71bf6c7c971a7bc86d19363b29832aef3624143d901bc24cd49c5aac240c62a7'
             '9fc283a91a8048c78866677c8b099e06a91346b3d2973b85b3aafb5fc72f8a48')
