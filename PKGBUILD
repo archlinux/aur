@@ -4,7 +4,7 @@
 
 _pkgname=krita
 pkgname=krita-appimage
-pkgver=6.0.4
+pkgver=6.0.5
 pkgrel=1
 pkgdesc="Edit and paint images (official AppImage release)"
 arch=('x86_64')
@@ -16,7 +16,7 @@ conflicts=('krita')
 source=(
 	"https://download.kde.org/stable/${_pkgname}/${pkgver}/${_pkgname}-${pkgver}-${arch}.AppImage"{,.sig}
 )
-sha256sums=('4ec9a45892308134b0ff5410f30aa9e68ae58d0dae5fb122666cfd27dfd6de9f'
+sha256sums=('e269c691f1968878f647d8e5f9a9289953a33a7652cc8b972c81867582618cbb'
             'SKIP')
 validpgpkeys=('05D00A8B73A686789E0A156858B9596C722EA3BD'  # Boudewijn Rempt <foundation@krita.org>
 	      'E9FB29E74ADEACC5E3035B8AB69EB4CF7468332F'  # Dmitry Kazakov (main key) <dimula73@gmail.com>
