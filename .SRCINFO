@@ -1,6 +1,6 @@
 pkgbase = cosmic-ext-applet-now-playing
 	pkgdesc = Now Playing applet for the COSMIC desktop
-	pkgver = 0.2.2
+	pkgver = 0.2.3
 	pkgrel = 1
 	url = https://github.com/cosmic-ext-orbit/cosmic-ext-applet-now-playing
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = cosmic-ext-applet-now-playing
 	depends = libxkbcommon
 	conflicts = cosmic-ext-applet-now-playing-git
 	options = !lto
-	source = cosmic-ext-applet-now-playing-0.2.2.tar.gz::https://github.com/cosmic-ext-orbit/cosmic-ext-applet-now-playing/archive/refs/tags/v0.2.2.tar.gz
-	sha256sums = 669b32cd892da4581d5f2bc6951a903aa4ab97a295f2276e760733b3a8c75722
+	source = cosmic-ext-applet-now-playing-0.2.3.tar.gz::https://github.com/cosmic-ext-orbit/cosmic-ext-applet-now-playing/archive/refs/tags/v0.2.3.tar.gz
+	sha256sums = dfce56b3e8fc1f4680553e0b3a24ced262f09cb3590c3c8d2c368511ea923b81
 
 pkgname = cosmic-ext-applet-now-playing

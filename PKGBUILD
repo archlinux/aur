@@ -1,7 +1,7 @@
 # Maintainer: smiley <smiley@archlinux.org>
 
 pkgname=cosmic-ext-applet-now-playing
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc='Now Playing applet for the COSMIC desktop'
 arch=('x86_64' 'aarch64')
@@ -28,7 +28,7 @@ checkdepends=(
 )
 conflicts=('cosmic-ext-applet-now-playing-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('669b32cd892da4581d5f2bc6951a903aa4ab97a295f2276e760733b3a8c75722')
+sha256sums=('dfce56b3e8fc1f4680553e0b3a24ced262f09cb3590c3c8d2c368511ea923b81')
 
 prepare() {
   cd "$pkgname-$pkgver"
