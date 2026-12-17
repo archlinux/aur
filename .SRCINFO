@@ -1,6 +1,6 @@
 pkgbase = nog
 	pkgdesc = A tier-aware package manager for Arch Linux — pacman with a safety net, in Rust; one tool for the repos, the AUR, Flatpak and Snap: install, search, update, lock, clean. Arch and Arch-based distros; no desktop needed; works on a text console (tty)
-	pkgver = 2.1.5
+	pkgver = 2.1.6
 	pkgrel = 1
 	url = https://github.com/jetomev/nog
 	arch = x86_64
@@ -19,10 +19,10 @@ pkgbase = nog
 	options = !debug
 	backup = etc/nog/nog.conf
 	backup = etc/nog/tier-pins.toml
-	source = nog-2.1.5.tar.gz::https://github.com/jetomev/nog/releases/download/v2.1.5/nog-2.1.5.tar.gz
-	source = nog-2.1.5.tar.gz.asc::https://github.com/jetomev/nog/releases/download/v2.1.5/nog-2.1.5.tar.gz.asc
+	source = nog-2.1.6.tar.gz::https://github.com/jetomev/nog/releases/download/v2.1.6/nog-2.1.6.tar.gz
+	source = nog-2.1.6.tar.gz.asc::https://github.com/jetomev/nog/releases/download/v2.1.6/nog-2.1.6.tar.gz.asc
 	validpgpkeys = 32E1D2AB9380BFD6BFE3BC1EAC2A3407CC070F9E
-	sha256sums = 2d25f777e5b03a5740a73f9b15e45e8ab5a318262d59647b00d93fb783b5fa7a
+	sha256sums = 12c4775cf9b4c8ab846b9e916ac49936c2748da2bf224fa4c2bbd2a8562dfa1a
 	sha256sums = SKIP
 
 pkgname = nog
