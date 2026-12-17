@@ -5,8 +5,8 @@
 # Regenerate checksums and .SRCINFO for a release with scripts/linux/gen-aur.sh.
 pkgname=linuxfiles-bin
 _pkgname=linuxfiles
-_tag=0.1.0-alpha16
-pkgver=0.1.0alpha16
+_tag=0.1.0-alpha17
+pkgver=0.1.0alpha17
 pkgrel=1
 pkgdesc='LinuxFiles, Files for Linux: unofficial port of Files by the Files Community (Uno Platform), prebuilt binaries'
 arch=('x86_64')
@@ -28,7 +28,7 @@ _base="$url/releases/download/linux-v$_tag"
 source=("$pkgname-$pkgver.tar.gz::$_base/files-linux-x64.tar.gz"
         "$pkgname-packaging-$pkgver.tar.gz::$_base/files-packaging.tar.gz")
 noextract=("$pkgname-$pkgver.tar.gz" "$pkgname-packaging-$pkgver.tar.gz")
-sha256sums=('78bddf89ab0c5b7e60121496b07bf1bfc9f338ae929aa1e26c2c28e04f27b9a9' 'b892248a3e0d7cf4c6da2a16c890789247689975e1f52ef09f0dea962f28ff06')
+sha256sums=('f50809db8ca4e05243922700bfddfcdaf39c13a7880b93b6efa3c4ee7270612b' '9dc039722b304bedbd634483320706d4df18aaee34b5a48807607a315ac7553b')
 
 prepare() {
   mkdir -p app packaging
