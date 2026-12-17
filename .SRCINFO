@@ -1,13 +1,13 @@
 pkgbase = plenti-bin
 	pkgdesc = Static Site Generator with Go backend and Svelte frontend
-	pkgver = 0.8.18
+	pkgver = 0.8.20
 	pkgrel = 1
 	url = https://github.com/plentico/plenti
 	arch = x86_64
 	license = Apache-2.0
 	provides = plenti
 	conflicts = plenti
-	source_x86_64 = plenti-x86_64-0.8.18.tgz::https://github.com/plentico/plenti/releases/download/v0.8.18/plenti_0.8.18_Linux_64-bit.tar.gz
-	sha256sums_x86_64 = 2a7ad2f7a14e518dec00cb5560af8de2e038de238438960fae3ff9caef9dfe62
+	source_x86_64 = plenti-x86_64-0.8.20.tgz::https://github.com/plentico/plenti/releases/download/v0.8.20/plenti_0.8.20_Linux_64-bit.tar.gz
+	sha256sums_x86_64 = a87c374a86de65c35d636603b0b0b1de5789b937838aeb6b650c678097d8ab28
 
 pkgname = plenti-bin
