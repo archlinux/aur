@@ -1,3 +1,4 @@
+# Maintainer:neuro_filtered@outlook.com
 pkgname=macrohard-todo-bin
 pkgver=0.2.3
 pkgrel=1
