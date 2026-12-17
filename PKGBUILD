@@ -2,7 +2,7 @@
 _base=handcalcs
 pkgname=python-${_base}
 pkgdesc="Python library for converting Python calculations into rendered latex"
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 arch=(any)
 url="https://github.com/connorferster/${_base}"
@@ -12,7 +12,7 @@ makedepends=(python-build python-flit-core python-installer)
 checkdepends=(python-pytest python-forallpeople python-pint python-sympy ipython)
 optdepends=('python-nb-hideinputs: exporter support')
 source=(${_base}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz)
-sha512sums=('1207e2ccbdce918cd52a65fa94758d5e7f8ec8336c44050962baa8724646745135524cc813dd53f9d0e7ff1c0012d66169d3d1f8df5772bb272bfd90f22668e2')
+sha512sums=('03856c55e66f065d22d034cd2fdde69a58b9d700b38a71629c6afe4239905ddb8a57462b64b5bbea179950218d1d25e3a53c9bb34473b21ac5a7e07d37f259a7')
 
 build() {
   cd ${_base}-${pkgver}
