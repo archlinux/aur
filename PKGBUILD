@@ -1,6 +1,6 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=romacs-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Extensible text editor (prebuilt binary)'
 arch=('x86_64')
@@ -14,8 +14,8 @@ _source="$url/archive/refs/tags/v$pkgver.tar.gz"
 source=("romacs-$pkgver-linux-x86_64.tar.gz::$_release/romacs-x86_64-linux.tar.gz"
         "romacs-$pkgver-source.tar.gz::$_source"
         "romacs.sh")
-sha256sums=('8a76e203884653c8ab03294c31bbdf41d055864113238635967d1a5dbaa1f6b6'
-            '708feb13119afdd5eb1e1d5bb54127dd2a82aae1cc723f8316d98fb514c1e039'
+sha256sums=('b6eff7755494b868bb506f383c27f5c71aefaf4adb3cd4018ef5b80e276a0535'
+            '1b7d84d8e3d05f31655746acd0226798755df5b5b43bae0ca1a45812978e4db0'
             'ceb74df3be332f0c6f2f5b5ca96cbc476c70603c45a8b8b64091ab90db0ec5b7')
 
 package() {
