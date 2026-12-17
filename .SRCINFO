@@ -1,14 +1,14 @@
 pkgbase = snazzgit-bin
 	pkgdesc = A snazzy cross-platform Git GUI client
 	pkgver = 0.4.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/tr0llslay3r/SnazzGit
 	arch = x86_64
 	license = MIT
 	depends = webkit2gtk-4.1
 	depends = gtk3
 	depends = glib2
-	depends = openssl
+	depends = openssl-3
 	provides = snazzgit
 	conflicts = snazzgit
 	conflicts = snazzgit-git
