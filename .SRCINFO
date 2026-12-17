@@ -1,16 +1,16 @@
 pkgbase = proton-cli-bin
 	pkgdesc = Unofficial, end-to-end encrypted CLI for Proton Mail, Drive, Calendar, Pass, Meet and Contacts.
-	pkgver = 5.8.1
+	pkgver = 5.9.0
 	pkgrel = 1
 	url = https://github.com/roman-16/proton-cli
 	license = MIT
 	conflicts = proton-cli
 	provides = proton-cli
 	arch = aarch64
-	source_aarch64 = proton-cli-bin_5.8.1_aarch64.tar.gz::https://github.com/roman-16/proton-cli/releases/download/v5.8.1/proton-cli_5.8.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = 105d6e57efad487cdf4c65db45c07ecb6f9c1fe2d58b21c25106fadd0fb46d7e
+	source_aarch64 = proton-cli-bin_5.9.0_aarch64.tar.gz::https://github.com/roman-16/proton-cli/releases/download/v5.9.0/proton-cli_5.9.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 7ad7e379f7e743674e1e6a169d89c2735bf8526c9415d99e1bf92874c8353abd
 	arch = x86_64
-	source_x86_64 = proton-cli-bin_5.8.1_x86_64.tar.gz::https://github.com/roman-16/proton-cli/releases/download/v5.8.1/proton-cli_5.8.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = 5a4c820da0bbb69233a057a8c3acc52ffa5110ed3950d35b4d0f7dd0cbfc311b
+	source_x86_64 = proton-cli-bin_5.9.0_x86_64.tar.gz::https://github.com/roman-16/proton-cli/releases/download/v5.9.0/proton-cli_5.9.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 18c68b9685dfc097744a535344065bcd4a79411ebc2bdad3d600728ec410073c
 	
 pkgname = proton-cli-bin
