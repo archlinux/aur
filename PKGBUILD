@@ -1,6 +1,6 @@
 # Maintainer: Eric Langlois <eric@langlois.xyz>
 pkgname=mujoco-bin
-pkgver=4.1.0
+pkgver=4.2.0
 _pkgname="${pkgname%-bin}"
 pkgrel=1
 pkgdesc="Multi-Joint dynamics with Contact. A general purpose physics simulator."
@@ -13,8 +13,8 @@ conflicts=('mujoco')
 _src_url_prefix="https://github.com/deepmind/${_pkgname}/releases/download/${pkgver}/${_pkgname}-${pkgver}-linux"
 source_x86_64=("${_src_url_prefix}-x86_64.tar.gz")
 source_aarch64=("${_src_url_prefix}-aarch64.tar.gz")
-sha256sums_x86_64=('37ccefc17bbd880239337c1a51622140b19287769130acb619ceccf921eae8a7')
-sha256sums_aarch64=('622b605b48805efc24ddc536d5e4bddcd555840290823f96e0ae5070c213b2af')
+sha256sums_x86_64=('dcee29be206ff8a6505e976c92276943eefc5b7dc74a5ff3cd2522ef03df3152')
+sha256sums_aarch64=('0c4d33b02f9089bfa3b935b5801e53fedd5907aed27a776e8ace91b0f8c18db8')
 
 package() {
 	cd "${_pkgname}-${pkgver}"
