@@ -1,6 +1,6 @@
 pkgbase = con-bin
 	pkgdesc = The Native Terminal Emulator with a builtin AI Harness
-	pkgver = 0.1.0.beta.231
+	pkgver = 0.1.0.beta.234
 	pkgrel = 1
 	url = https://con.nowledge.co
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = con-bin
 	provides = con
 	conflicts = con
 	options = !strip
-	source_x86_64 = con-0.1.0-beta.231-linux-x86_64.tar.gz::https://github.com/nowledge-co/con-terminal/releases/download/v0.1.0-beta.231/con-0.1.0-beta.231-linux-x86_64.tar.gz
-	sha256sums_x86_64 = fbc272e71c4f870cb54a01ab758be2058f583ac3f1fe1a62601e477fad278749
+	source_x86_64 = con-0.1.0-beta.234-linux-x86_64.tar.gz::https://github.com/nowledge-co/con-terminal/releases/download/v0.1.0-beta.234/con-0.1.0-beta.234-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 1a0e44275521bc16312677226ebadfb2d07d6bdc57054031fbb7b017c36843e9
 
 pkgname = con-bin
