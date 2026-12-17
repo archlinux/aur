@@ -1,6 +1,6 @@
 pkgbase = network-sandbox-engine
 	pkgdesc = A Linux engine for deterministic nftables firewall testing inside isolated network namespaces
-	pkgver = 3.0.0
+	pkgver = 3.1.0
 	pkgrel = 1
 	url = https://github.com/onyks-os/NetworkSandboxEngine
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = network-sandbox-engine
 	depends = python-yaml
 	depends = python-scapy
 	provides = nse-runner
-	source = git+https://github.com/onyks-os/NetworkSandboxEngine.git#tag=v3.0.0
-	sha256sums = db4126abe7499eb11916c43b342f3238a96cf1565ff470c8b02129fe62e14437
+	source = git+https://github.com/onyks-os/NetworkSandboxEngine.git#tag=v3.1.0
+	sha256sums = 0db5f345f05d2336705bd91f792de0b067dbb3668177c0653e8f186923c01cc5
 
 pkgname = network-sandbox-engine
