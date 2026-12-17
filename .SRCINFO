@@ -1,6 +1,6 @@
 pkgbase = python-compressed-tensors
 	pkgdesc = versatile and efficient way to store and manage compressed tensor data
-	pkgver = 0.20.1
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/vllm-project/compressed-tensors
 	arch = any
@@ -26,10 +26,10 @@ pkgbase = python-compressed-tensors
 	depends = python-tqdm
 	depends = python-transformers>=4.45
 	optdepends = python-accelerate: interoperability with Accelerate model offloading
-	source = python-compressed-tensors-0.20.1.tar.gz::https://github.com/vllm-project/compressed-tensors/archive/refs/tags/0.20.1.tar.gz
+	source = python-compressed-tensors-0.21.0.tar.gz::https://github.com/vllm-project/compressed-tensors/archive/refs/tags/0.21.0.tar.gz
 	source = cpu-only-test-suite.patch
 	source = initialize-qparams-deterministically.patch
-	sha256sums = c63e8a4327d88b6209859a7ad9e56cfa84bcba9734936b837c8de329bffb24fa
+	sha256sums = e1bb264eb916208f6eacb1e1826a1aeff859341d39a07c654e18545c2e62a605
 	sha256sums = 06af8eb98ce30f1ba506fc6791118deff885483c3b29280656feb8ab95b62ac5
 	sha256sums = b045590c8352ee6ff2fa149c37506195fe7370d8289b1ff34dbbae186cd90ed5
 

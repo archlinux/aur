@@ -3,7 +3,7 @@
 # shellcheck shell=bash disable=SC2034,SC2154
 pkgname=python-compressed-tensors
 _pkgname=compressed-tensors
-pkgver=0.20.1
+pkgver=0.21.0
 pkgrel=1
 pkgdesc="versatile and efficient way to store and manage compressed tensor data"
 arch=('any')
@@ -44,7 +44,7 @@ source=(
   initialize-qparams-deterministically.patch
 )
 sha256sums=(
-  'c63e8a4327d88b6209859a7ad9e56cfa84bcba9734936b837c8de329bffb24fa'
+  'e1bb264eb916208f6eacb1e1826a1aeff859341d39a07c654e18545c2e62a605'
   '06af8eb98ce30f1ba506fc6791118deff885483c3b29280656feb8ab95b62ac5'
   'b045590c8352ee6ff2fa149c37506195fe7370d8289b1ff34dbbae186cd90ed5'
 )
