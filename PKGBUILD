@@ -1,7 +1,7 @@
 # Maintainer: illusory <becomeillusory@gmail.com>
 # 自用维护：仅信任官方 GitHub release 资产，sha256 锁定官方 SHA256SUMS.txt。
 pkgname=vectorcraft-private-bin
-pkgver=0.25.3
+pkgver=0.26.0
 pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 Adobe Illustrator 替代（矢量插画），上游 storytold/vectorcraft'
 arch=('x86_64')
@@ -24,7 +24,7 @@ optdepends=('alsa-lib: sound support'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
 source=("https://github.com/storytold/vectorcraft/releases/download/v${pkgver}/vectorcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
-sha256sums=('3ebc7a675534bf42853377f92f47234522eb2fd6229eef37ec642779b31c2911')
+sha256sums=('415eb39c324b81bbb520bbe375e45125679d92ce568dae4bfa154d2e0979062f')
 
 package() {
   bsdtar -xf "$srcdir/vectorcraft-$pkgver-linux-x86_64.pkg.tar.zst" \
