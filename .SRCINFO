@@ -1,7 +1,7 @@
 pkgbase = python-weasel
 	pkgdesc = A small and easy workflow system
 	pkgver = 1.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/explosion/weasel/
 	arch = any
 	license = MIT
@@ -9,6 +9,8 @@ pkgbase = python-weasel
 	makedepends = python-installer
 	makedepends = python-setuptools
 	makedepends = python-wheel
+	makedepends = python-pytest
+	makedepends = git
 	depends = python-click
 	depends = python-confection
 	depends = python-wasabi
@@ -18,7 +20,7 @@ pkgbase = python-weasel
 	depends = python-smart_open
 	depends = python-httpx2
 	depends = python-pydantic
-	source = python-weasel-1.1.0-1.tar.gz::https://github.com/explosion/weasel//releases/download/release-v1.1.0/weasel-1.1.0.tar.gz
+	source = python-weasel-1.1.0-2.tar.gz::https://github.com/explosion/weasel//releases/download/release-v1.1.0/weasel-1.1.0.tar.gz
 	sha256sums = 9d7a05e976956a2506e9b0c7615187b0591f7922153070a98e8bb25272892639
 
 pkgname = python-weasel

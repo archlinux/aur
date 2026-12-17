@@ -3,7 +3,7 @@
 pkgname=python-weasel
 _pkg="${pkgname#python-}"
 pkgver=1.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A small and easy workflow system"
 url="https://github.com/explosion/weasel/"
 depends=(
@@ -22,6 +22,8 @@ makedepends=(
 	"python-installer"
 	"python-setuptools"
 	"python-wheel"
+    "python-pytest"
+    "git"
 )
 license=("MIT")
 arch=(any)
