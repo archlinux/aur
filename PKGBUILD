@@ -2,9 +2,9 @@
 # All config files from (go2rtc)[https://aur.archlinux.org/packages/go2rtc]
 # Thanks the maintainer of go2rtc for providing this package!
 pkgname=go2rtc-bin
-pkgver=1.10.0
+pkgver=1.11.0
 pkgrel=1
-pkgdesc="Ultimate camera streaming application with support RTSP, RTMP, HTTP-FLV, WebRTC, MSE, HLS, MP4, MJPEG, HomeKit, FFmpeg, etc.(Prebuilt version)"
+pkgdesc="Ultimate camera streaming application with support RTSP, RTMP, HTTP-FLV, WebRTC, MSE, HLS, MP4, MJPEG, HomeKit, FFmpeg, etc."
 arch=(
 	'aarch64'
 	'armv7h'
@@ -29,14 +29,14 @@ source_armv7h=("${pkgname%-bin}-${pkgver}-armv7h::${url}/releases/download/v${pk
 source_i686=("${pkgname%-bin}-${pkgver}-i686::${url}/releases/download/v${pkgver}/${pkgname%-bin}_linux_i386")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64::${url}/releases/download/v${pkgver}/${pkgname%-bin}_linux_amd64")
 sha256sums=('b0dcf4855af5a72b4dfbd9117c207b330f4cc35658576a0b5351d6e2becac546'
-			'0b23c4f5416494a31e4720693e5cc53bc8d15b04351a718e017f8bc0744e69a9'
-			'f8caf9965af10be2ca90819898f9124966b69dcb3a477a9436e050cfb6bb5a29'
-			'd1e19d906719b847456a11c430a77b4dd0ec73414e60e629df76be65bc372a10'
-			'8e6c994be0a3fc65d909d23ead70dbc2b32c8747cc96bb1f5c2a83e93f16f7f5')
-sha256sums_aarch64=('60cf1bd3fa7fe6fbcbcba94fc61fc628a7576b14e4b485609b68160c86900b58')
-sha256sums_armv7h=('6f30661c9f310cf84265a534dbd945394f4a70f82aba098a09850f4fa215bc91')
-sha256sums_i686=('470a0398dc0787bc91016bfb132a5813d1ab8523d5e155565cfdbf72625ae07f')
-sha256sums_x86_64=('4446615151954aa0dd107f69f93cbc643058d891c685c02ac93c385c67c5b922')
+            '0b23c4f5416494a31e4720693e5cc53bc8d15b04351a718e017f8bc0744e69a9'
+            'f8caf9965af10be2ca90819898f9124966b69dcb3a477a9436e050cfb6bb5a29'
+            'd1e19d906719b847456a11c430a77b4dd0ec73414e60e629df76be65bc372a10'
+            '8e6c994be0a3fc65d909d23ead70dbc2b32c8747cc96bb1f5c2a83e93f16f7f5')
+sha256sums_aarch64=('876cb62cd9140e8bb21db02b4539d44aed5b565bc24996cb94f8b9e87ea035f0')
+sha256sums_armv7h=('f201654cb8ef20fbad5b7ab9b2c92255e985a91d1b9fc43ce49cd00cbfc180cc')
+sha256sums_i686=('5017ea09e2463383d49f661e38f7093489afd3d70c9cb847bec7803674cc5254')
+sha256sums_x86_64=('1929e3f41bbb9dae76e0180a25271f019c66e291aef316e225fd044fbb51686c')
 package() {
 	install -Dm755 "${srcdir}/${pkgname%-bin}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/${pkgname%-bin}"
 	install -Dm644 "${srcdir}/LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
