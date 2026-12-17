@@ -8,9 +8,9 @@
 # and a fresh .SRCINFO to the AUR, and commits it back to main.
 
 pkgname=ttymap
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
-pkgdesc='Scriptable globe for the terminal — Mapbox Vector Tiles rendered as Unicode Braille'
+pkgdesc='The world in your terminal. Pan it, tilt it into 3D, fly over it, and script all of it in Lua.'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Kohei-Wada/ttymap'
 license=('MIT' 'Apache-2.0')
@@ -22,7 +22,7 @@ makedepends=('cargo')
 # lua_* symbol comes back undefined at link time.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('602c2e82359c37cd1d59d92858d3ff3cbce46e159745b1d9932b9b753cded5a0')
+sha256sums=('16ab23ac1989d61f8d6884aa360dd2d1729aeac794c2031eb6960fa05f8799e0')
 
 prepare() {
   cd "$pkgname-$pkgver"

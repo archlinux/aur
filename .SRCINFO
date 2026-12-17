@@ -1,6 +1,6 @@
 pkgbase = ttymap
-	pkgdesc = Scriptable globe for the terminal — Mapbox Vector Tiles rendered as Unicode Braille
-	pkgver = 0.10.0
+	pkgdesc = The world in your terminal. Pan it, tilt it into 3D, fly over it, and script all of it in Lua.
+	pkgver = 0.11.0
 	pkgrel = 1
 	url = https://github.com/Kohei-Wada/ttymap
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = ttymap
 	depends = git
 	depends = openssl
 	options = !lto
-	source = ttymap-0.10.0.tar.gz::https://github.com/Kohei-Wada/ttymap/archive/refs/tags/v0.10.0.tar.gz
-	sha256sums = 602c2e82359c37cd1d59d92858d3ff3cbce46e159745b1d9932b9b753cded5a0
+	source = ttymap-0.11.0.tar.gz::https://github.com/Kohei-Wada/ttymap/archive/refs/tags/v0.11.0.tar.gz
+	sha256sums = 16ab23ac1989d61f8d6884aa360dd2d1729aeac794c2031eb6960fa05f8799e0
 
 pkgname = ttymap
