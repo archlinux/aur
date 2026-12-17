@@ -1,7 +1,7 @@
 # Maintainer: Jonathan Lahav <j.lahav@gmail.com>
 
 pkgname=owlbox
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="Stacking Wayland compositor based on Openbox, compatible with its config and themes (not Openbox itself)"
 arch=('x86_64' 'aarch64')
@@ -37,7 +37,7 @@ backup=('etc/xdg/owlbox/rc.xml' 'etc/xdg/owlbox/menu.xml'
 # owlbox's old name, to be removed in March 2027
 conflicts=('owbox' 'owbox-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('fdf3c32efa0205aecabf8d073aa80e6a9677c2eb7ae8f528d2f4c2e6f89ce515')
+sha256sums=('5862667a235c6e0561dc974a066c5439351f0b477b54d2ecc95f17cfbfba307b')
 
 build() {
   arch-meson "$pkgname-$pkgver" "$pkgname-$pkgver/build"
