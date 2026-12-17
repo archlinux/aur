@@ -13,6 +13,7 @@ pkgbase = sarbs-dmenu-git
 	depends = libxrender
 	provides = dmenu
 	conflicts = dmenu
+	options = !debug
 	source = git+https://codeberg.org/Sergius/dmenu.git
 	sha256sums = SKIP
 

@@ -12,6 +12,7 @@ provides=('dmenu')
 conflicts=('dmenu')
 source=("git+https://codeberg.org/Sergius/dmenu.git")
 sha256sums=('SKIP')
+options=(!debug)
 
 pkgver() {
   cd "dmenu"
