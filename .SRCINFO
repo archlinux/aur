@@ -1,6 +1,6 @@
 pkgbase = lific-bin
 	pkgdesc = Local-first, lightweight issue tracker
-	pkgver = 3.0.4
+	pkgver = 3.0.5
 	pkgrel = 1
 	url = https://github.com/VoidNullable/lific
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = lific-bin
 	provides = lific
 	conflicts = lific
 	options = !debug
-	source = lific-bin-3.0.4-LICENSE::https://raw.githubusercontent.com/VoidNullable/lific/v3.0.4/LICENSE
+	source = lific-bin-3.0.5-LICENSE::https://raw.githubusercontent.com/VoidNullable/lific/v3.0.5/LICENSE
 	sha256sums = eea6648f7d5c389db3a7ed39a7d450a7b0a34749aeae9afab8e3471dcf8fde96
-	source_x86_64 = lific-bin-3.0.4-x86_64::https://github.com/VoidNullable/lific/releases/download/v3.0.4/lific-linux-x86_64
-	sha256sums_x86_64 = d0cb70067d3a4ae0ea8737d8f5dda49c6e3f7fab2b82c9c17bd0b7f3be4b20ff
-	source_aarch64 = lific-bin-3.0.4-aarch64::https://github.com/VoidNullable/lific/releases/download/v3.0.4/lific-linux-aarch64
-	sha256sums_aarch64 = 740ca460c8c4da5d18bec6fad745a09407faa765e244a306ef42a5e7e161d8fe
+	source_x86_64 = lific-bin-3.0.5-x86_64::https://github.com/VoidNullable/lific/releases/download/v3.0.5/lific-linux-x86_64
+	sha256sums_x86_64 = ffc3d687e0bb5b9e0f49c628c5063a9c0368b37ec5cd29c2ec30e384674034f3
+	source_aarch64 = lific-bin-3.0.5-aarch64::https://github.com/VoidNullable/lific/releases/download/v3.0.5/lific-linux-aarch64
+	sha256sums_aarch64 = 7663a6d9f69a2fdb82323b8fb0b29759e5e1a942285c1f04eb412ab0974eceb3
 
 pkgname = lific-bin
