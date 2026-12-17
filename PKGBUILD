@@ -32,9 +32,8 @@
 # Cargo.toml expects.
 
 pkgname=harletty-bridge
-# The first harletty release that ships the family plugins (bridge_api 0.6).
-pkgver=0.9.0
-pkgrel=3
+pkgver=0.10.0
+pkgrel=1
 pkgdesc="Format-decoder bridge plugins for the orender engine, one per codec family, and the harletty offline decoder"
 arch=('x86_64')
 url="https://github.com/harletty/harletty-bridge"
@@ -67,7 +66,7 @@ _families=(dolby dts iamf)
 
 source=("harletty-bridge-$pkgver.tar.gz::https://github.com/harletty/harletty-bridge/archive/refs/tags/v$pkgver.tar.gz"
         "omniphony-$_omniver.tar.gz::https://github.com/mgth/Omniphony/archive/refs/tags/v$_omniver.tar.gz")
-sha256sums=('a4e40f5a98991bd0c466ac054525756d35e66511084365019aab9f09c05b3b45'
+sha256sums=('0cbdf190354dba5ebd47ea534c7dbdad0a5cd52627a19cd36fb1d04a033808d6'
             'ad1a093ddbd83e71ed6182a49009f66b7b5c421efdd25915cc72451c33844f38')
 
 _bridge="harletty-bridge-$pkgver"
