@@ -1,7 +1,7 @@
 # Maintainer: Torleif Skår <torleif.skaar AT gmail DOT com>
 _pkgname="netgen"
 pkgname="${_pkgname}-lvs"
-pkgver=1.5.336
+pkgver=1.5.337
 pkgrel=1
 pkgdesc="Layout Vs Schematic (LVS) for comparing SPICE or Verilog netlists"
 arch=('x86_64')
@@ -22,7 +22,7 @@ makedepends=(
 provides=('netgen-lvs')
 conflicts=("${pkgname}-git")
 source=("${_pkgname}::git+${_url}#tag=${pkgver}")
-b2sums=('027b572a50bf48c503dcc34cb4442a9d339be13266cb1a530972fa52dd4312e5bf132c7272dfbcc9238f9f4ffd553e65d6bf8973ee848c74916bf4a37f8cedf4')
+b2sums=('f6bf08ced3ebb86f9edd3a8beda7265c221af85ebaeece4985839cd939e87c820fb8d22ded5357422534038b9f21068e90a02f6049a161387db86fb867b8e7b1')
 
 build() {
     local custom_cflags=(
