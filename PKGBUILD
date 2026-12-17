@@ -1,7 +1,7 @@
 # Maintainer: Ben Copeland <ben@copeland.me.uk>
 pkgname=laam
 pkgver=0.16.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Remote control for Linaro Automation Appliances (LAA)"
 arch=('any')
 url="https://gitlab.com/Linaro/lava/appliance/laam"
@@ -26,7 +26,7 @@ check() {
   PATH="$PWD/test_install/usr/bin:$PATH" PYTHONPATH="$PWD/test_install$site" python -m pytest tests \
     --ignore=tests/console/test_laa.py \
     --ignore=tests/pythonmodule/test_laa.py \
-    --ignore=tests/pythonmodule/test_mcp.py
+    --deselect=tests/pythonmodule/test_mcp.py::test_file_pull_reports_progress
 }
 
 package() {

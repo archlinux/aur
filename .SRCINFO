@@ -1,7 +1,7 @@
 pkgbase = laam
 	pkgdesc = Remote control for Linaro Automation Appliances (LAA)
 	pkgver = 0.16.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.com/Linaro/lava/appliance/laam
 	arch = any
 	license = MIT
