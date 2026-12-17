@@ -2,7 +2,7 @@
 
 _npmname=postcss
 pkgname=nodejs-$_npmname
-pkgver=8.5.32
+pkgver=8.5.35
 pkgrel=1
 pkgdesc="Tool for transforming styles with JS plugins"
 arch=(any)
@@ -12,7 +12,7 @@ depends=(nodejs)
 makedepends=(npm)
 source=(https://registry.npmjs.org/$_npmname/-/$_npmname-$pkgver.tgz)
 noextract=($_npmname-$pkgver.tgz)
-sha256sums=('8e8eb3453860bfc35cd0e51653a3565980a2d83e4ddcf93f8fa5455754cf9066')
+sha256sums=('88b69910edc43c975539dd1ac66ba77d9210fac92e55024ff1f9ddb796f90ff0')
 
 package() {
   npm install --global \
