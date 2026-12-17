@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=terraform-provider-alicloud-bin
-pkgver=2.6.0
+pkgver=2.7.0
 pkgrel=1
 pkgdesc="Terraform AliCloud provider."
 arch=(
@@ -19,10 +19,10 @@ source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.zip::${_ghurl}/releases/downl
 source_armv7h=("${pkgname%-bin}-${pkgver}-armv7h.zip::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_linux_arm.zip")
 source_i686=("${pkgname%-bin}-${pkgver}-i686.zip::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_linux_386.zip")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.zip::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_linux_amd64.zip")
-sha256sums_aarch64=('a1ba015366a5928066e8b0e461aa8f3674755b3dbddd0fda14101d27a1551ae8')
-sha256sums_armv7h=('24778535e9e5a5e17012a292b003620850b5924d82c4e99671fcb0f21bbef8a8')
-sha256sums_i686=('33935bfe0e4f4bebee9bff9230eb45a6e8fb7ee9eafc7180ff0277a40891e48e')
-sha256sums_x86_64=('4389141b317b5b713b05c8f735793c5763c8f05f5e569d0b1732f01f37686940')
+sha256sums_aarch64=('032fd09f5e01029356fb04f526f35ca4e24ca54ece6ff6ef24ef99970c06af20')
+sha256sums_armv7h=('d0c57d4471606c0ba4d8d4d7f3fd6fda578f2a8e574952910076d9963b3a655f')
+sha256sums_i686=('2e3b9e476707336c2909be439436d85651baa032a738c1b3f40a7d6e3ac98293')
+sha256sums_x86_64=('c6b51089c46f593a265e8ef29ea5334c4ebfda794ac3f0f5226c9df8d1f0eabe')
 package() {
 	install -Dm755 "${srcdir}/${pkgname%-bin}_v${pkgver}" "${pkgdir}/usr/bin/${pkgname%-bin}"
 }
