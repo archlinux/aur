@@ -1,7 +1,7 @@
 pkgbase = freebuff-desktop-bin
 	pkgdesc = Desktop app for the Freebuff coding agent
-	pkgver = 0.0.211
-	pkgrel = 4
+	pkgver = 0.0.212
+	pkgrel = 1
 	url = https://freebuff.com
 	arch = x86_64
 	license = MIT
@@ -55,9 +55,9 @@ pkgbase = freebuff-desktop-bin
 	optdepends = xdg-desktop-portal-wlr: ScreenCast portal backend on wlroots compositors
 	options = !strip
 	options = !debug
-	source = Freebuff-0.0.211-linux-amd64.deb::https://github.com/CodebuffAI/codebuff-community/releases/download/freebuff-desktop-v0.0.211/Freebuff-0.0.211-linux-amd64.deb
-	source = LICENSE::https://raw.githubusercontent.com/CodebuffAI/codebuff-community/freebuff-desktop-v0.0.211/LICENSE
-	sha256sums = 3567965d91bcf2a0160cfac603a0c07197316200b11d89f4f569dcaeb8d26f59
+	source = Freebuff-0.0.212-linux-amd64.deb::https://github.com/CodebuffAI/codebuff-community/releases/download/freebuff-desktop-v0.0.212/Freebuff-0.0.212-linux-amd64.deb
+	source = LICENSE::https://raw.githubusercontent.com/CodebuffAI/codebuff-community/freebuff-desktop-v0.0.212/LICENSE
+	sha256sums = 5fb9917956cf5d3aae9066c914435695b4c282c844b75743e7032b06a822ce57
 	sha256sums = afa36c5fdd18bfbceb572158b94604e0c9e358da7f349d00777ee47b5ca139c3
 
 pkgname = freebuff-desktop-bin

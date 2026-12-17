@@ -1,8 +1,8 @@
 # freebuff-desktop-bin
-# depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) from Freebuff 0.0.211 amd64 deb, resolved against core+extra 2026-12-16
+# depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) from Freebuff 0.0.212 amd64 deb, resolved against core+extra 2026-12-17
 pkgname=freebuff-desktop-bin
-pkgver=0.0.211
-pkgrel=4
+pkgver=0.0.212
+pkgrel=1
 pkgdesc="Desktop app for the Freebuff coding agent"
 arch=('x86_64')
 url="https://freebuff.com"
@@ -58,7 +58,7 @@ makedepends=('xz'
              'zstd')
 source=("Freebuff-${pkgver}-linux-amd64.deb::https://github.com/CodebuffAI/codebuff-community/releases/download/freebuff-desktop-v${pkgver}/Freebuff-${pkgver}-linux-amd64.deb"
         "LICENSE::https://raw.githubusercontent.com/CodebuffAI/codebuff-community/freebuff-desktop-v${pkgver}/LICENSE")
-sha256sums=('3567965d91bcf2a0160cfac603a0c07197316200b11d89f4f569dcaeb8d26f59'
+sha256sums=('5fb9917956cf5d3aae9066c914435695b4c282c844b75743e7032b06a822ce57'
             'afa36c5fdd18bfbceb572158b94604e0c9e358da7f349d00777ee47b5ca139c3')
 prepare() {
     local deb="${srcdir}/Freebuff-${pkgver}-linux-amd64.deb"
