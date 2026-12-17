@@ -1,5 +1,5 @@
 pkgname=goanime
-pkgver=2.0.5
+pkgver=2.0.6
 pkgrel=1
 pkgdesc="Search, stream and download anime, movies and TV shows from the terminal"
 arch=('x86_64')
@@ -9,7 +9,7 @@ depends=('mpv')
 optdepends=('ffmpeg: embed subtitles in downloads and upscale videos'
             'discord: Discord Rich Presence')
 source=("${pkgname}-${pkgver}::https://github.com/alvarorichard/GoAnime/releases/download/v${pkgver}/goanime-linux-amd64")
-sha256sums=('a2652a10e329c49ded8b63f65422ebec594ba2a4ad4127397f8565737d440483')
+sha256sums=('30bd7e7563196381e4a352f8ef42b1637742c5f9a6d93e348681d3fe4e656dec')
 
 package() {
   install -Dm755 "${srcdir}/${pkgname}-${pkgver}" "${pkgdir}/usr/bin/goanime"
