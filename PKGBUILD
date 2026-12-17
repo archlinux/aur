@@ -1,7 +1,7 @@
 # Maintainer: Evert Vorster <superchief@evertvorster.com>
 
 pkgname=greenboost-git
-pkgver=3.2.r45.157ee71
+pkgver=3.5.r109.6dc3c59
 pkgrel=1
 pkgdesc="CUDA memory orchestrator for NVIDIA GPUs — unified VRAM + System RAM + SSD pool"
 arch=('x86_64')
@@ -70,19 +70,10 @@ package() {
     sed -i "s/^PACKAGE_VERSION=.*/PACKAGE_VERSION=\"${_dkms_ver}\"/" \
         "$_dkms_dir/dkms.conf"
 
-    # Fix M=${build_dir} and suppress clang warning on -fprefetch-loop-arrays.
-    #
-    # M=${build_dir}: ${build_dir} is not a reliably exported DKMS variable — it
-    # works on fresh source installs but fails after DKMS clean removes the build
-    # tree.  Use real DKMS variables (${dkms_tree}, PACKAGE_NAME, PACKAGE_VERSION)
-    # to construct the path deterministically.
-    #
     # KCFLAGS=-Wno-error=ignored-optimization-argument: the upstream Kbuild uses
     # -Werror, which turns clang's ignored-optimization-argument warning (GCC-only
     # -fprefetch-loop-arrays) into a fatal error.
-    sed -i \
-        -e 's|M=\${build_dir}|M=\${dkms_tree}/${PACKAGE_NAME}/${PACKAGE_VERSION}/build|g' \
-        -e '/^MAKE\[0\]=/ s/modules"/KCFLAGS=-Wno-error=ignored-optimization-argument &/' \
+    sed -i '/^MAKE\[0\]=/ s/modules"/KCFLAGS=-Wno-error=ignored-optimization-argument &/' \
         "$_dkms_dir/dkms.conf"
 
     # ── Userspace libraries ────────────────────────────────────────────

@@ -1,6 +1,6 @@
 pkgbase = greenboost-git
 	pkgdesc = CUDA memory orchestrator for NVIDIA GPUs — unified VRAM + System RAM + SSD pool
-	pkgver = 3.2.r45.157ee71
+	pkgver = 3.5.r109.6dc3c59
 	pkgrel = 1
 	url = https://gitlab.com/IsolatedOctopi/greenboost
 	install = greenboost-git.install
