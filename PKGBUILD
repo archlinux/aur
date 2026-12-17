@@ -2,7 +2,7 @@
 
 _pkgname=EasyExtractUnitypackage
 pkgname=easyextractunitypackage-bin
-pkgver=2.10.8
+pkgver=2.10.11
 pkgrel=1
 pkgdesc="Powerful tool to extract, inspect, and manage Unity packages (.unitypackage) without opening Unity Editor"
 arch=('x86_64')
@@ -13,7 +13,7 @@ provides=("easyextractunitypackage=$pkgver")
 conflicts=('easyextractunitypackage')
 source=("$pkgname-$pkgver.nupkg::https://github.com/HakuSystems/$_pkgname/releases/download/V$pkgver/EasyExtractCrossPlatform-$pkgver-linux-full.nupkg"
         "easyextract.png::https://raw.githubusercontent.com/HakuSystems/$_pkgname/main/EasyExtractUnitypackageRework/EasyExtractCrossPlatform/Assets/AppLogo.png")
-sha256sums=('d74483bf5a303ed9190be9e32fa7f7bb70dc651e1fbe0705e1aaa291b0022a5a'
+sha256sums=('e5fcf171742c9fc070fd887724f4df4783eb3590bf616c73a88c395407f062c1'
             '53efada8b952471ce2634f7e705abf99cfa802f744c13b02f2985afab35291c0')
 options=('!debug' '!strip')
 
