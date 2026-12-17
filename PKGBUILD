@@ -3,7 +3,7 @@
 _binname="gsa"
 _pkgname="go-size-analyzer"
 pkgname="${_pkgname}-bin"
-pkgver=1.14.1
+pkgver=1.15.0
 pkgrel=1
 pkgdesc="A tool for analyzing the dependencies in compiled Golang binaries"
 arch=(
@@ -27,8 +27,8 @@ source_aarch64=(
 source_x86_64=(
   "${_url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_amd64.tar.gz"
 )
-sha256sums_aarch64=('33e2d9dfdbb8b0fdfd289531d6a4d1fd7896facc7c310e2dc384a5d80011a593')
-sha256sums_x86_64=('f43e1b260638a05ee6c626d5bdc89ec6f8ace7fdf13f26581605d7e6e6033162')
+sha256sums_aarch64=('2b5f39cb7abee3d5824eb3e479ebf994c67b8dfa1b7c4479fcc2cb47370c17b4')
+sha256sums_x86_64=('951dbf1cb21abb0229969d3e855b07cba05d5309d80b13babb57120fc5cf7f1f')
 
 package() {
   cd "${srcdir}"
