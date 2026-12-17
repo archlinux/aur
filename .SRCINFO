@@ -1,6 +1,6 @@
 pkgbase = codex-security
 	pkgdesc = SDK and CLI for finding, validating, and fixing security vulnerabilities in code
-	pkgver = 0.13.0
+	pkgver = 0.14.1
 	pkgrel = 1
 	url = https://github.com/openai/codex-security
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = codex-security
 	makedepends = pnpm
 	depends = nodejs>=22
 	depends = git
-	source = codex-security-0.13.0.tar.gz::https://github.com/openai/codex-security/archive/refs/tags/npm-v0.13.0.tar.gz
-	source = https://registry.npmjs.org/@openai/codex-security/-/codex-security-0.13.0.tgz
-	sha256sums = 378c0238580d0eb38ed165f7484f224594f95050c5508d07b38ebe9b2f85c356
-	sha256sums = ff9e023f746a6242689d28e3ef77f528937286f5df8d8f9b7e92e4795a643470
+	source = codex-security-0.14.1.tar.gz::https://github.com/openai/codex-security/archive/refs/tags/npm-v0.14.1.tar.gz
+	source = https://registry.npmjs.org/@openai/codex-security/-/codex-security-0.14.1.tgz
+	sha256sums = f671791c78c9655fb26acde3c48a2431eba53ed1dd0da6ffeb8cd2a2a43c5e37
+	sha256sums = 38f89e5feb3b9fb7b6ee36937efea91cdd31411586985339982969e43843f384
 
 pkgname = codex-security
