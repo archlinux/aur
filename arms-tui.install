@@ -1,0 +1,14 @@
+post_install() {
+  /usr/bin/arms-dedicated data-folder
+}
+
+post_upgrade() {
+  post_install
+}
+
+pre_remove() {
+  # Otherwise the main screen would be left without ARMS or a login prompt.
+  if /usr/bin/arms-dedicated status >/dev/null; then
+    /usr/bin/arms-dedicated disable
+  fi
+}
