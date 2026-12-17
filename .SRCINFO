@@ -1,6 +1,6 @@
 pkgbase = hyprcorrect-git
 	pkgdesc = Keyboard-driven desktop spelling and typo corrector (latest main)
-	pkgver = 0.7.0
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/jondkinney/hyprcorrect
 	arch = x86_64
@@ -23,7 +23,7 @@ pkgbase = hyprcorrect-git
 	depends = wayland
 	optdepends = gnome-keyring: persistent LLM credential storage (or another Secret Service provider)
 	optdepends = polkit: authenticate explicit Docker actions when the system socket is restricted
-	provides = hyprcorrect=0.7.0
+	provides = hyprcorrect=0.7.1
 	conflicts = hyprcorrect
 	conflicts = hyprcorrect-bin
 	options = !debug
