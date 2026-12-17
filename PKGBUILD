@@ -5,7 +5,7 @@
 # Contributor: Armin Schrenk <armin.schrenk@skymatic.de>
 
 pkgname=cryptomator-bin
-pkgver=1.19.7
+pkgver=1.20.0
 pkgrel=1
 pkgdesc="Multiplatform transparent client-side encryption of your files in the cloud."
 arch=('x86_64' 'aarch64')
@@ -33,9 +33,9 @@ sha256sums=('53c509fe54ef1c5c28b469d86291536649367fb2030b2c0fb3101da2031f8e6e'
             '6286d0a409389bc3542ccad53552f85ec5d05422e0c855342304194fd36ccdba'
             '0f815a749d2299ef68b1662e0d5532de96b6b66b5b31cc6aa98a8ae913ccf8be'
             '78537ead26dcc1488d7fff02f47fce559f70f9bb2d7fa7fa1741ad3cd151bfad')
-sha256sums_x86_64=('7f0367d8b83fcda665016e1a907683a9037e61589f2493c4206ea850d55fef4e'
+sha256sums_x86_64=('a36995f81234a2748b0636285cf726ae0fa2d8c07f34fe06ad4fb89d0b25db86'
                    'SKIP')
-sha256sums_aarch64=('92a9a2d461b227e7a9e09a155630fb36776ab9da9e780b0ec3c061b5a57a5139'
+sha256sums_aarch64=('ba1292f18711774f9c64541707448146272e05b8e3a6316f7a6d1672bf220fbf'
                     'SKIP')
 options=('!strip')
 
