@@ -2,7 +2,7 @@
 
 pkgauthor="jzr-supove"
 pkgname="jzr-tools"
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="Everyday file and machine jobs from one command, all on your machine"
 
@@ -22,7 +22,7 @@ depends=('python' 'python-psutil' 'python-click' 'python-questionary' 'python-pr
 
 # source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
 source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('6b1cfadf7c92cb847242fdc8139f8fd4e1fcbc160827abb7a459128a8c5413d8')
+sha256sums=('20411ad2346b15e2dc1ca470f1c6a3646c06dcc5440b4bfabdb464275dbca497')
 
 build() {
     cd "${srcdir}/${_pypi_package}-${_pypi_version}/" || exit
