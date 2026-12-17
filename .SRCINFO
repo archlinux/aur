@@ -1,6 +1,6 @@
 pkgbase = deepseek-harness-bin-autotrack
 	pkgdesc = DeepSeek Harness CLI and agent harness (auto-tracked npm releases)
-	pkgver = 0.3.0~rc.3
+	pkgver = 0.3.0~rc.4
 	pkgrel = 1
 	url = https://github.com/deepseek-ai/deepseek-harness
 	install = deepseek-harness-bin-autotrack.install
@@ -20,9 +20,9 @@ pkgbase = deepseek-harness-bin-autotrack
 	conflicts = deepseek-harness-git
 	conflicts = deepseek-harness-cli-git
 	options = !strip
-	source = dsh-0.3.0-rc.3.tgz::https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.3.0-rc.3.tgz
+	source = dsh-0.3.0-rc.4.tgz::https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.3.0-rc.4.tgz
 	source = dsh-web.service
-	sha256sums = 1a2b525d5892a1a5c76558d15d1cc599b2dae3c4fe5266e27172c3d15ddc7b8d
+	sha256sums = b4fb1d441a2249ad0fbfdadbe43962dc9361ec90186921b9c8e93d615ace8382
 	sha256sums = 69613f7934e1062261bb47eda8db29fd54e0d6246ebb552dd3c75b31bbe6da27
 
 pkgname = deepseek-harness-bin-autotrack
