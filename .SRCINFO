@@ -1,0 +1,23 @@
+pkgbase = gb-cli-exp-git
+	pkgdesc = gb is a cli tool for everyday tasks (experimental version)
+	pkgver = v1.3.0.r0.g6148fe0
+	pkgrel = 1
+	url = https://codefloe.com/grassblock/gb.rs
+	arch = x86_64
+	license = MPL-2.0
+	checkdepends = kconfig
+	checkdepends = qt6-tools
+	makedepends = cargo
+	makedepends = git
+	depends = libgcc
+	depends = glibc
+	provides = gb
+	conflicts = gb-cli
+	conflicts = gb-cli-git
+	conflicts = gb-cli-exp
+	replaces = gb-cli-exp
+	source = gb-cli-exp::git+https://codefloe.com/grassblock/gb.rs
+	sha256sums = SKIP
+	b2sums = SKIP
+
+pkgname = gb-cli-exp-git
