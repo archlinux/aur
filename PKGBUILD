@@ -2,7 +2,7 @@
 
 _name=vercel-drives
 pkgname=python-$_name
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc='Python SDK for Vercel Drives.'
 arch=('any')
@@ -21,7 +21,7 @@ makedepends=('python-hatchling'
 checkdepends=('python-pytest'
               'python-pytest-asyncio')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$_name-v$pkgver.tar.gz")
-sha256sums=('d2d2811ff388643e3aff7e3cc689cc1542bd50f876d990d74826949104522ef9')
+sha256sums=('36c13f915f217506c27c9d41cf95892054809ad77c409395f117f6679a7250a7')
 
 prepare() {
   cd "vercel-py-$_name-v$pkgver/src/$_name"
