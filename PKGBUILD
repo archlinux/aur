@@ -2,7 +2,7 @@
 # Maintainer: Marcus Johansson <polarn@polarn.net>
 
 pkgname='ghpill-bin'
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='GitHub pull requests, reviews and workflow runs as a Waybar pill with a fuzzel picker'
 url='https://github.com/polarn/ghpill'
@@ -14,10 +14,10 @@ depends=('github-cli')
 optdepends=('waybar: the bar that shows the pill' 'fuzzel: the picker behind a click' 'libnotify: desktop notifications' 'xdg-utils: opening pages in the browser' 'ttf-nerd-fonts-symbols: the glyphs')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/polarn/ghpill/releases/download/v${pkgver}/ghpill_Linux_arm64.tar.gz")
-sha256sums_aarch64=('cacd27df4e0a6ca56f916d0df9b70513b64ff463f6b1438339e90ab7488f45a3')
+sha256sums_aarch64=('adcb080cf4fd19c7020f4bf38630160f0ec471e6326120409aed0d377d217894')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/polarn/ghpill/releases/download/v${pkgver}/ghpill_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('ff588a17159b68aaa828657f6a985f3caaeb98809d42033e9e6f6b66fcad1e05')
+sha256sums_x86_64=('7ff59a8161c6eb08c5ccd0f9d33532dcf51f4a7cb9b6c99952f5cafce445a4ad')
 
 package() {
   install -Dm755 "./ghpill" "${pkgdir}/usr/bin/ghpill"
