@@ -1,6 +1,6 @@
 # Maintainer: ca-x <https://github.com/ca-x>
 pkgname=lightos-remoted-bin
-pkgver=0.1.26
+pkgver=0.1.28
 pkgrel=1
 pkgdesc='Cross-platform Rust remote desktop host for browser clients (Linux binary)'
 arch=('x86_64')
@@ -22,11 +22,11 @@ source=("aquamarine-0.15.1-${_aqcommit}.tar.gz::https://codeload.github.com/hypr
         "lightos-remoted-source-${pkgver}.tar.gz::https://codeload.github.com/ca-x/lightos-remote-desktop/tar.gz/refs/tags/v${pkgver}"
         'aquamarine-wayland.patch' 'lightos-remoted-bin.install')
 sha256sums=('975a3479b458722ec2e34e5fed9cdd46f77fa70485431f70093693532f685ff3'
-            '1a07dfa7adf9762f3c2be42079954be7e17cd40cd63c19c3fb37de422248caff'
+            'b6bbf52cfcea5cb01e814979516b0537ff18c960e61330ea6d5da6450521d2db'
             'c905d0cb7abb194e2772b4a655bd834b7f198f92b38de228040d37e4cc492986'
             'f31d2a33bae7aeecf890e927e8575f6768a2ebfa0d21da3a26c0b81e79b81c78')
-sha256sums_x86_64=('1561069187ac7b5340f50c3fad15fb567d7e686722b67e2d212abb0535173087'
-                   '94925530af58f70b9eedec42940e4da439c98cf2d804f27da6cf859af40ff13a')
+sha256sums_x86_64=('2de57a4dfc25d89810e718c9885baaa9d733c99799471c2fdeb2004224e4384e'
+                   'b789a38cd61d34f169d1d860051d0445e1c0bee123020a76b7e7a0939da2b70b')
 source_x86_64=("${_bundle}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_bundle}.tar.gz"
                "${_bundle}-${pkgver}.tar.gz.sha256::${url}/releases/download/v${pkgver}/${_bundle}.tar.gz.sha256")
 
