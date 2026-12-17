@@ -6,7 +6,7 @@
 _base=yaml
 pkgbase=pypy-${_base}
 pkgname=pypy3-${_base}
-pkgver=6.0.4
+pkgver=6.0.5
 pkgrel=1
 pkgdesc="YAML parser and emitter for Python"
 arch=(i686 x86_64)
@@ -15,7 +15,7 @@ license=(MIT)
 makedepends=(pypy3-setuptools pypy3-cython)
 install=${pkgbase}.install
 source=(py${_base}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz)
-sha512sums=('201f0b4dc59293facd9563ae0d9ceed1d8c379c8b82eb5b2e6109376e5804d18dc0e4b98324b37b28c83959816f2e394f4bd17b73bea4f98f8ac26f056881b89')
+sha512sums=('23b6374cef8e53a308220dc0fda64cb8e35003c90a58fecce7eebd19c68497e87791108a19855a04a6c9a09d369176b0065102b59f04f4074e06b6836bb6eea9')
 
 build() {
   cd py${_base}-${pkgver}
