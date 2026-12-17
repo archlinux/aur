@@ -1,6 +1,6 @@
 pkgbase = crux-shell
 	pkgdesc = A personal QuickShell desktop shell for Hyprland
-	pkgver = 0.5.1
+	pkgver = 0.5.2
 	pkgrel = 1
 	url = https://github.com/teezlabs/crux-shell
 	arch = any
@@ -36,7 +36,7 @@ pkgbase = crux-shell
 	optdepends = sudo: passwordless DNS-provider switching in the Wifi popup (falls back to a polkit prompt every time without it)
 	conflicts = crux-shell-git
 	backup = etc/sudoers.d/crux-dns
-	source = crux-shell-0.5.1.tar.gz::https://github.com/teezlabs/crux-shell/archive/refs/tags/v0.5.1.tar.gz
-	sha256sums = 4881042e3e5557369ba349b0325e85cfa8579339dc9fe85c9f4c86b1fba64478
+	source = crux-shell-0.5.2.tar.gz::https://github.com/teezlabs/crux-shell/archive/refs/tags/v0.5.2.tar.gz
+	sha256sums = 4afa25be1ca977d53993563994f2d8a2cba64d15cbb04ab62d34fbe13e2cd08e
 
 pkgname = crux-shell
