@@ -1,6 +1,6 @@
 pkgbase = portable-unstable
 	pkgdesc = Fast, private, efficient sandbox for Linux desktop. Unstable beta versions.
-	pkgver = 21.0
+	pkgver = 21.0.1
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/Kraftland/portable
@@ -26,7 +26,7 @@ pkgbase = portable-unstable
 	optdepends = stashpak: Install Portable packages with ease
 	optdepends = bawn: Transient sandbox generator
 	provides = portable
-	source = portable::git+https://github.com/Kraftland/portable.git#tag=21.0
-	md5sums = deaac8708d9b4dc1d6a6e4bf636c95b6
+	source = portable::git+https://github.com/Kraftland/portable.git#tag=21.0.1
+	md5sums = 6c0f8a20e635b9a3dcf3f85cf718be08
 
 pkgname = portable-unstable
