@@ -6,7 +6,7 @@ _appname=${_gitname,}
 pkgname=${_appname}-bin
 pkgdesc="A fast customised text editor in rust"
 
-pkgver=0.9.2
+pkgver=0.9.4
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname%-editor}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname%-editor}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('215d3fb5d55abaea72f7dc7202729968d1ed7ababf93e7acfdb22cb6c04d3a2b')
-sha256sums_aarch64=('7bb40358dbbb3edbd74b7da08c70683dd9e13421bb7ece4c62e6cd40152eaed5')
+sha256sums_x86_64=('df1ce61584ee5a82fb3f1a30ee1e6891c8cea712a1d9557fd3796e25b0757c80')
+sha256sums_aarch64=('da98cdc59d6715575c2c8405902d2de45e60d3c294eac56bf0923f351d4521f2')
 
 
 case ${CARCH} in
