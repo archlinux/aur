@@ -1,0 +1,5 @@
+[termos]
+source = "github"
+github = "GermanEmpire/termos"
+use_latest_release = true
+prefix = "v"

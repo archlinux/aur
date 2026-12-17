@@ -1,0 +1,21 @@
+# pacman install script for termos (shared by termos and termos-git).
+
+post_install() {
+    # Let termos be picked as a login shell (chsh -s /usr/bin/termos).
+    grep -qxF /usr/bin/termos /etc/shells || echo /usr/bin/termos >> /etc/shells
+    echo ":: Start termos on a TTY:  sudo termos-service enable tty3 --now"
+    echo ":: Login screen session:   sudo pacman -S cage foot wlr-randr"
+}
+
+post_upgrade() {
+    grep -qxF /usr/bin/termos /etc/shells || echo /usr/bin/termos >> /etc/shells
+}
+
+pre_remove() {
+    sed -i '\|^/usr/bin/termos$|d' /etc/shells
+    # The zsh line `termos-service enable` added.
+    for f in /etc/zsh/zprofile /etc/zprofile; do
+        [ -f "$f" ] && sed -i '/^# termos login hook (termos-service)$/,+1d' "$f"
+    done
+    return 0
+}
