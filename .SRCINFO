@@ -1,6 +1,6 @@
 pkgbase = holyarrs-bin
 	pkgdesc = One self-hosted app for your shows, movies and music
-	pkgver = 1.4.2
+	pkgver = 1.4.3
 	pkgrel = 1
 	url = https://github.com/HolyArrs/HolyArrs
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = holyarrs-bin
 	provides = holyarrs
 	conflicts = holyarrs
 	options = !debug
-	source_x86_64 = holyarrs-bin-1.4.2-x86_64.tar.gz::https://github.com/HolyArrs/HolyArrs/releases/download/1.4.2/holyarrs_1.4.2_linux_amd64.tar.gz
-	sha256sums_x86_64 = 49f6db0ea4e96a9fc929d3bb8d1b7b8a877dfd8384a6baf4398868cb386ebfed
-	source_aarch64 = holyarrs-bin-1.4.2-aarch64.tar.gz::https://github.com/HolyArrs/HolyArrs/releases/download/1.4.2/holyarrs_1.4.2_linux_arm64.tar.gz
-	sha256sums_aarch64 = 2b73ceb5b0895ddbaa97a1831c130d4f9dc3e0fa121fca944422fcf8baf3ff79
+	source_x86_64 = holyarrs-bin-1.4.3-x86_64.tar.gz::https://github.com/HolyArrs/HolyArrs/releases/download/1.4.3/holyarrs_1.4.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = 10e95ba0e95705a7a32d63d955609a09984e1d391c3c26c8c15e0249563e5cdf
+	source_aarch64 = holyarrs-bin-1.4.3-aarch64.tar.gz::https://github.com/HolyArrs/HolyArrs/releases/download/1.4.3/holyarrs_1.4.3_linux_arm64.tar.gz
+	sha256sums_aarch64 = f4b2626fdc68c8e35d3259cb63c80facc0c8352b9d5ed5e7e14e29cbaa9875a3
 
 pkgname = holyarrs-bin
