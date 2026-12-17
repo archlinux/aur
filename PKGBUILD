@@ -1,6 +1,6 @@
 # Maintainer: TheAssFoundation <356856693+TheAssFoundation@users.noreply.github.com>
 pkgname=mineral-glass
-pkgver=0.4.2
+pkgver=0.4.3
 pkgrel=1
 pkgdesc='Mineral Glass for Plasma Wayland with MineralCursorGL, Glass Text Clock and Tahoe Launcher'
 arch=('x86_64')
