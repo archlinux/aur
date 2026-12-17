@@ -1,13 +1,19 @@
 pkgbase = neocities-deploy
 	pkgdesc = Command-line tool for deploying your Neocities site
-	pkgver = 0.1.31
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/kugland/neocities-deploy
-	arch = any
+	arch = x86_64
+	arch = i686
+	arch = aarch64
+	arch = armv7h
 	license = GPL-3.0-or-later
 	makedepends = cargo
+	depends = glibc
+	depends = libgcc
 	options = !lto
-	source = neocities-deploy-0.1.31.tar.gz::https://github.com/kugland/neocities-deploy/archive/refs/tags/v0.1.31.tar.gz
-	sha256sums = 4dc88d862d30a90456dd63790397eaef1ed7c229fd55c9d0d517e0b695beb5c4
+	options = !debug
+	source = neocities-deploy-0.2.0.tar.gz::https://github.com/kugland/neocities-deploy/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = dc16033ac2e434db59de06ce3dda765b26a3daa38fa2384731dba36168c3619b
 
 pkgname = neocities-deploy

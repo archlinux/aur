@@ -4,14 +4,15 @@ _pkgname=neocities-deploy
 pkgname=$_pkgname
 pkgdesc='Command-line tool for deploying your Neocities site'
 url="https://github.com/kugland/$_pkgname"
-pkgver=0.1.31
+pkgver=0.2.0
 pkgrel=1
-arch=('any')
+arch=('x86_64' 'i686' 'aarch64' 'armv7h')
 source=("$_pkgname-$pkgver.tar.gz::${url}/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4dc88d862d30a90456dd63790397eaef1ed7c229fd55c9d0d517e0b695beb5c4')
+sha256sums=('dc16033ac2e434db59de06ce3dda765b26a3daa38fa2384731dba36168c3619b')
+depends=(glibc libgcc)
 makedepends=(cargo)
 license=('GPL-3.0-or-later')
-options=(!lto)
+options=(!lto !debug)
 
 prepare() {
     cd "$srcdir/$_pkgname-$pkgver"
@@ -35,5 +36,5 @@ check() {
 package() {
     cd "$srcdir/$_pkgname-$pkgver"
     install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/$_pkgname"
-    install -Dm0644 -t "$pkgdir/usr/doc/$_pkgname/" README.md
+    install -Dm0644 -t "$pkgdir/usr/share/doc/$_pkgname/" README.md
 }
