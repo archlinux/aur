@@ -1,6 +1,6 @@
 pkgbase = goose-desktop-bin
 	pkgdesc = Goose Desktop and CLI (prebuilt) - an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM
-	pkgver = 1.63.0
+	pkgver = 1.64.0
 	pkgrel = 1
 	url = https://github.com/aaif-goose/goose
 	arch = x86_64
@@ -22,9 +22,9 @@ pkgbase = goose-desktop-bin
 	provides = goose-desktop
 	conflicts = goose-desktop
 	options = !strip
-	source = goose_1.63.0_amd64-vulkan.deb::https://github.com/aaif-goose/goose/releases/download/v1.63.0/goose_1.63.0_amd64-vulkan.deb
-	source = goose-cli-1.63.0-vulkan.tar.bz2::https://github.com/aaif-goose/goose/releases/download/v1.63.0/goose-x86_64-unknown-linux-gnu-vulkan.tar.bz2
-	b2sums = 90f64eaa727157c4240abeff0ac64f189a3e14225dda4ee87f511f858f2dd077e9e463798b3e1e7d8e350c5403bf2f122fd3311275df71c87daf39dd7903296f
-	b2sums = e61afeb3a157deb0d5743e8606937a86b87c78a8a3e6d6312f1e2a9e5110600cd5760c352b1bff513b475a391fa53f9c8b00b0daf893a4e32d27e0c142c47cd8
+	source = goose_1.64.0_amd64-vulkan.deb::https://github.com/aaif-goose/goose/releases/download/v1.64.0/goose_1.64.0_amd64-vulkan.deb
+	source = goose-cli-1.64.0-vulkan.tar.bz2::https://github.com/aaif-goose/goose/releases/download/v1.64.0/goose-x86_64-unknown-linux-gnu-vulkan.tar.bz2
+	b2sums = 29ba5e634e4013e1ab1b0bd1afe01a7c225d1a2d5cc913f9f5b00bd4bca854915e6cbbb9c3179c05a5106adec23fa9e2c17a05a15a194579b4dd6a9219177861
+	b2sums = b6c037c6d7e273a484f89581edcc3f1707c95c51e1ff816c856912ef00d867cbd2e0d719462761b1075f978a9e928304a0180750a49df32c7b37057cce0f73ee
 
 pkgname = goose-desktop-bin
