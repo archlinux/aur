@@ -1,8 +1,8 @@
 # Maintainer: futpib-bot <futpib-bot@users.noreply.github.com>
 
 pkgname=cache-clean-git
-pkgver=r2.73f386e
-pkgrel=2
+pkgver=r4.50a0af5
+pkgrel=1
 pkgdesc='Bounded-memory cleanup of reproducible caches and build artifacts, including full disks'
 arch=('x86_64')
 url='https://github.com/futpib/cache-clean'
@@ -20,7 +20,7 @@ optdepends=(
 provides=('cache-clean')
 conflicts=('cache-clean')
 source=("cache-clean::git+$url.git#branch=master" 'README.arch')
-sha256sums=('SKIP' 'd0d2d3961ac63b65b61f0ea0aeb0571ca5d3b31d1faea118a6282902ec3fed8e')
+sha256sums=('SKIP' 'e9d80f13530871c9b3ccd0b8b247d642949a2c9025cf16b19e1638213f45c926')
 
 export RUSTUP_TOOLCHAIN=stable
 export CARGO_TARGET_DIR=target
@@ -53,4 +53,7 @@ package() {
     install -Dm644 systemd/cache-clean.timer "$pkgdir/usr/lib/systemd/user/cache-clean.timer"
     install -Dm644 -t "$pkgdir/usr/share/doc/cache-clean" README.md "$srcdir/README.arch"
     install -Dm644 config/cache-clean.conf "$pkgdir/usr/share/doc/cache-clean/cache-clean.conf"
+    if [[ -f config/defaults.toml ]]; then
+        install -Dm644 config/defaults.toml "$pkgdir/usr/share/cache-clean/defaults.toml"
+    fi
 }

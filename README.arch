@@ -16,6 +16,12 @@ The configuration copy preserves an existing file. The default pressure
 watermarks are 5% and 8%. The service has a 96 MiB soft memory limit and a
 128 MiB hard limit. Its EnvironmentFile reads ~/.config/cache-clean.conf.
 
+Run cache-clean --print-defaults to see the built-in cleanup rules. The package
+also installs a reference copy at /usr/share/cache-clean/defaults.toml.
+Both the CLI and the timer read ~/.config/cache-clean/config.toml (under
+XDG_CONFIG_HOME if set). Put just your overrides there so package upgrades
+can supply new defaults. For examples, see /usr/share/doc/cache-clean/README.md.
+
 When migrating from the dotfiles/source installer, inspect the active command:
 
     command -v cache-clean
