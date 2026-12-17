@@ -22,7 +22,7 @@ changelog=
 source=("https://github.com/tosuapp/${pkgname}/releases/download/v${pkgver}/${pkgname}-linux-v${pkgver}.zip"
 	"tosu-bin.sh"        
 )
-sha256sums=("9dc9de175e7c3177cd3b927747a4b37653945a21961c95e94950779f5cdce19e"
+sha256sums=("26041edb88bf16b56fc51cdacb44c079856f1140555c9dc8261ba90141c1ac67"
 	"ada3abbdb7bd09dea02e8149a63dc3a730bd300186ac3a136d624acaaa9d225f"
 )
 validpgpkeys=()
