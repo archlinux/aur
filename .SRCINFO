@@ -1,5 +1,5 @@
 pkgbase = hyprseat
-	pkgver = 0.3.0alpha
+	pkgver = 0.3.1alpha
 	pkgrel = 1
 	url = https://github.com/hyprseat/hyprseat
 	arch = x86_64
@@ -55,17 +55,17 @@ pkgbase = hyprseat
 	makedepends = xcb-util-renderutil
 	makedepends = xcb-util-wm
 	options = !lto
-	source = hyprseat-0.3.0-alpha.tar.gz::https://github.com/hyprseat/hyprseat/archive/refs/tags/v0.3.0-alpha.tar.gz
+	source = hyprseat-0.3.1-alpha.tar.gz::https://github.com/hyprseat/hyprseat/archive/refs/tags/v0.3.1-alpha.tar.gz
 	source = aquamarine-0.16.0.tar.gz::https://github.com/hyprwm/aquamarine/archive/v0.16.0/aquamarine-0.16.0.tar.gz
 	source = hyprland-0.57.2.tar.gz::https://github.com/hyprwm/Hyprland/releases/download/v0.57.2/source-v0.57.2.tar.gz
-	sha256sums = 89d9a88ddf648a57eed7b19c744c235e5262d5b7a9a20623f24c1128c93d2ba7
+	sha256sums = ad38b4514f01a9644372a27a1a2af712044b1d37185ad34cfd527c8736df153f
 	sha256sums = 42339c3096c9de6582c0d71bc86b7e63334a3faf6a2b917d385ad093caf66c3c
 	sha256sums = 34dbec0738ab88c8228caf89385662688ab1601ea58fbe5c60a6b6ab383db46d
 
 pkgname = hyprseat
 	pkgdesc = Seats on one computer: lend a monitor and a keyboard from your Hyprland desktop to another user
 	install = hyprseat.install
-	depends = hyprseat-compositor=0.3.0alpha
+	depends = hyprseat-compositor=0.3.1alpha
 	depends = cairo
 	depends = glib2
 	depends = glibc
