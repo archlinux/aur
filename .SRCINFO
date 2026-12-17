@@ -1,6 +1,6 @@
 pkgbase = anyshift-annie-bin
 	pkgdesc = AI-powered infrastructure observability CLI
-	pkgver = 0.9.50
+	pkgver = 0.9.51
 	pkgrel = 1
 	url = https://anyshift.io
 	license = Proprietary
@@ -8,10 +8,10 @@ pkgbase = anyshift-annie-bin
 	conflicts = annie
 	provides = annie
 	arch = aarch64
-	source_aarch64 = anyshift-annie-bin_0.9.50_aarch64.tar.gz::https://annie-cli.anyshift.io/releases/0.9.50/annie-0.9.50-linux-arm64.tar.gz
-	sha256sums_aarch64 = c5c2b6e2ec3af019ad5e4305358a4be736de209fe0ace481b730cb97201dba28
+	source_aarch64 = anyshift-annie-bin_0.9.51_aarch64.tar.gz::https://annie-cli.anyshift.io/releases/0.9.51/annie-0.9.51-linux-arm64.tar.gz
+	sha256sums_aarch64 = 45dfe70a308bf2e208251c6dd511065f8c90c228f86e3ba39f45c09d44b06fdd
 	arch = x86_64
-	source_x86_64 = anyshift-annie-bin_0.9.50_x86_64.tar.gz::https://annie-cli.anyshift.io/releases/0.9.50/annie-0.9.50-linux-amd64.tar.gz
-	sha256sums_x86_64 = 32813aeafd269a5ceb40b02e351064a7fc907aae9a4bf7f0b96a4e58a570b286
+	source_x86_64 = anyshift-annie-bin_0.9.51_x86_64.tar.gz::https://annie-cli.anyshift.io/releases/0.9.51/annie-0.9.51-linux-amd64.tar.gz
+	sha256sums_x86_64 = 481e26371fe224b9d8503fb029476afc55ebe8c059dc81e037b3d464a1067e42
 	
 pkgname = anyshift-annie-bin
