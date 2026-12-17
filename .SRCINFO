@@ -1,0 +1,17 @@
+pkgbase = brother-pc-fax
+	pkgdesc = utility to send faxes directly from PC using certain Brother printers
+	pkgver = 2.0.2_3
+	pkgrel = 1
+	url = https://support.brother.com
+	install = brother-pc-fax.install
+	arch = i686
+	arch = x86_64
+	arch = armv7l
+	license = custom:brother
+	depends = cups
+	depends = lib32-libcups
+	depends = perl
+	source = https://download.brother.com/welcome/dlf105191/brmfcfaxdrv-2.0.2-3.amd64.deb
+	sha256sums = 386ce26f24f8e0b9589e8b622cc55b773aa0f200c24843d6b86b02fc5a13bdd9
+
+pkgname = brother-pc-fax

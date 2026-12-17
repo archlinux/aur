@@ -1,0 +1,11 @@
+post_install() {
+	/opt/brother/fax/brmfcfax/postinst
+}
+
+pre_remove() {
+	/opt/brother/fax/brmfcfax/prerm
+}
+
+post_remove() {
+	/opt/brother/fax/brmfcfax/postrm
+}
