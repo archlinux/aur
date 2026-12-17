@@ -1,6 +1,6 @@
 # Maintainer: MuntasirSZN <muntasir.joypurhat@gmail.com>
 pkgname=getquotes
-pkgver=0.7.3
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="A simple cli tool to get quotes in your terminal using WikiQuotes"
 arch=('x86_64' 'aarch64')
@@ -8,8 +8,8 @@ url="https://github.com/MuntasirSZN/getquotes"
 license=('MIT')
 source_x86_64=("https://github.com/MuntasirSZN/getquotes/releases/download/v${pkgver}/getquotes-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("https://github.com/MuntasirSZN/getquotes/releases/download/v${pkgver}/getquotes-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('080cdf2a583b0d83acef8ee0905a8efa3895cd094d556d81140a0d2241ef3d8e')
-sha256sums_aarch64=('c84492f609981cc7c0cb6452250c3ea6558ed31431c28b1b6c00b3ea0dd73eef')
+sha256sums_x86_64=('5346289315373bef49bf026dbb659e4b3013d4ea410173f985d801c730248ce4')
+sha256sums_aarch64=('eebef1d81e98d640e78f970fa591b36fbd6cf390db3cc5a709953a7cbaf9672f')
 conflicts=('getquotes-git')
 
 package() {
