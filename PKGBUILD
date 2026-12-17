@@ -3,7 +3,7 @@
 
 pkgname=ttf-twcns-fonts
 pkgdesc='Chinese TrueType fonts by Ministry of Education of Taiwan government, support CNS11643 standard, including Kai and Sung fontface.'
-pkgver=20260318
+pkgver=20261116
 pkgrel=1
 arch=('any')
 url='https://data.gov.tw/dataset/5961'
@@ -12,8 +12,8 @@ source=('https://www.cns11643.gov.tw/opendata/Fonts_Sung.zip'
         'https://www.cns11643.gov.tw/opendata/Fonts_Kai.zip'
         '46-twcns.conf' '66-twcns.conf'
         '政府資料開放授權條款-第一版' 'OGDL-1.0' 'COPYRIGHT')
-sha256sums=('f44886e9f8d96ee1340ebb2afacc08061fff133f62db924fd7b0f61443957b73'
-            '812389cdbb0cb4053e76ab764ba4b78c8c1d7aaccd81072ec2ce703bad3b5f85'
+sha256sums=('2ec825cb85314782c46a6503fcbd1de4faf14f1a328bfa79416b2ed4e0f3c235'
+            'c602f1518f496252184ffd38f3cc8dc0a2d50fef4815e9340edda71dd501920f'
             'c5f5178b7a54d64ed7602baf92f05a90dfc881cbf6f2fbe0487919efb83a04f9'
             '001c0395c97ba4a95db3f1a390263bf5abe9df989085052e6112c1718534b93f'
             '5752216377a7b59433b2cc83164be2f93533446e72953a1d4769ceddd1349a00'
