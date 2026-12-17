@@ -1,6 +1,6 @@
 pkgbase = nothing-less
 	pkgdesc = A TUI paging application with enhanced support for tabular data and real-time streaming
-	pkgver = 1.17.0
+	pkgver = 1.18.0
 	pkgrel = 1
 	url = https://github.com/mpryor/nothing-less
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = nothing-less
 	depends = python-rich
 	depends = python-pyperclip
 	provides = nless
-	source = nothing-less-1.17.0.tar.gz::https://github.com/mpryor/nothing-less/archive/refs/tags/1.17.0.tar.gz
-	sha256sums = d031eba926f6901fa8a359998e441b6e4e0dbe28d6cc5dea162a956569517d73
+	source = nothing-less-1.18.0.tar.gz::https://github.com/mpryor/nothing-less/archive/refs/tags/1.18.0.tar.gz
+	sha256sums = 3a197ae3973bc35c10a115d821189edc8fa6ebe78c953874b05f45120a7c8670
 
 pkgname = nothing-less

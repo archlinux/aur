@@ -1,39 +1,38 @@
 # Maintainer: Rafael Dominiquini <rafaeldominiquini at gmail dot com>
 
-_upstreamver='1.17.0'
-_upstreamver_regex='^[0-9]+\.[0-9]+\.[0-9]+$'
-_source_type='pypi-releases'
-_pypi_package='nothing-less'
 _execname=nless
-
-pkgname="${_pypi_package}"
-pkgver="${_upstreamver}"
+pkgauthor=mpryor
+pkgname=nothing-less
+pkgver=1.18.0
 pkgrel=1
 pkgdesc="A TUI paging application with enhanced support for tabular data and real-time streaming"
+
+_pypi_package=${pkgname}
+_pypi_version=${pkgver}
 
 license=('MIT')
 arch=('any')
 
-_url_pypi='https://pypi.org/project/nothing-less/'
-_url_github='https://github.com/mpryor/nothing-less'
+_url_pypi="https://pypi.org/project/${_pypi_package}/"
+_url_github="https://github.com/${pkgauthor}/${pkgname}"
 url="${_url_github}"
 
 provides=("${_execname}")
 makedepends=('python-setuptools' 'python-wheel' 'python-build' 'python-installer' 'python-poetry' 'python-hatchling')
 depends=('python' 'python-textual' 'python-packaging' 'python-rich' 'python-pyperclip')
 
-# source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${pkgver}.tar.gz")
-source=("${_pypi_package}-${_upstreamver}.tar.gz::${_url_github}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('d031eba926f6901fa8a359998e441b6e4e0dbe28d6cc5dea162a956569517d73')
+# source=("https://files.pythonhosted.org/packages/source/${_pypi_package::1}/${_pypi_package//-/_}/${_pypi_package//-/_}-${_pypi_version}.tar.gz")
+source=("${_pypi_package}-${_pypi_version}.tar.gz::${_url_github}/archive/refs/tags/${_pypi_version}.tar.gz")
+sha256sums=('3a197ae3973bc35c10a115d821189edc8fa6ebe78c953874b05f45120a7c8670')
 
 build() {
-    cd "${srcdir}/${_pypi_package}-${pkgver}/" || exit
+    cd "${srcdir}/${_pypi_package}-${_pypi_version}/" || exit
 
     python -m build --wheel --no-isolation
 }
 
 package() {
-    cd "${srcdir}/${_pypi_package}-${pkgver}/" || exit
+    cd "${srcdir}/${_pypi_package}-${_pypi_version}/" || exit
 
     python -m installer --destdir="${pkgdir}" dist/*.whl
 
