@@ -2,7 +2,7 @@
 # Contributor: fossdd <fossdd@pwned.life
 # Contributor: Julian <juliannfairfax@protonmail.com>
 pkgname=pipeline-gtk
-pkgver=4.1.3
+pkgver=4.1.4
 pkgrel=1
 pkgdesc="Watch YouTube and PeerTube videos in one place"
 arch=('x86_64' 'aarch64')
@@ -21,6 +21,7 @@ depends=(
 makedepends=(
   'blueprint-compiler'
   'cargo'
+  'clang'
   'meson'
 )
 checkdepends=(
@@ -29,10 +30,10 @@ checkdepends=(
 )
 conflicts=('tubefeeder')
 source=("$url/-/archive/$pkgver/pipeline-$pkgver.tar.gz")
-sha256sums=('91c851e1142376174267153ca411e3546c02c99877ae4a840cad17ec8090464b')
+sha256sums=('3ecf35658bf2ec1fa02976c8166f4c176a8c54e162f437508969d900958af1b5')
 
 prepare() {
-  cd pipeline-$pkgver
+  cd "pipeline-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --target host-tuple
 }
@@ -40,9 +41,8 @@ prepare() {
 build() {
   export GETTEXT_SYSTEM=true
   export LIBSQLITE3_SYS_USE_PKG_CONFIG=1
-  export OPENSSL_NO_VENDOR=1
   export RUSTUP_TOOLCHAIN=stable
-  arch-meson pipeline-$pkgver build
+  arch-meson "pipeline-$pkgver" build
   meson compile -C build
 }
 
