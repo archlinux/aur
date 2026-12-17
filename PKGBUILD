@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=teahouse-bin
-pkgver=0.87.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='LAN-only instant messaging and file transfer tool (茶话间)'
 arch=('x86_64' 'aarch64')
@@ -22,8 +22,8 @@ _deb_aarch64="Teahouse-${pkgver}-linux-arm64.deb"
 source_x86_64=("${url}/releases/download/v${pkgver}/${_deb_x86_64}")
 source_aarch64=("${url}/releases/download/v${pkgver}/${_deb_aarch64}")
 noextract=("${_deb_x86_64}" "${_deb_aarch64}")
-sha256sums_x86_64=('5d195cde66623e7f0c4ec28a7f471e10e55fa3de8ace3ed1e79de7762801c676')
-sha256sums_aarch64=('98944cb42c20e039db1462067177ecc9f39a20bb2f02db84487369d994f5724f')
+sha256sums_x86_64=('d533d1ba111cd46c77d5b0713333affee0a034e7485856f490ffc8f3c9aa210b')
+sha256sums_aarch64=('b8ddf3e391a0e59b3730b4df522f3d6ae76df78da5000fe1c1bbbbbd03eefc86')
 
 package() {
   local deb_var="_deb_${CARCH}"
