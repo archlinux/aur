@@ -244,6 +244,17 @@ check() {
   # The tests need packages from the feed upstream uses, which mirrors nuget.org
   local _feed
   _feed=$(sed -n -E 's|.*<add key="([^"]+)" value="(https[^"]+)".*|\1=\2|p' NuGet.Config.upstream)
+  # The tests build Azure.Core from the sources of this commit (1.53.0), which still call
+  # IClientBuilder.PostConfigure: System.ClientModel 1.18.0 removed it, as Azure.Core did since
+  # (Azure/azure-sdk-for-net#59375). So for them, System.ClientModel comes from nuget.org in the version
+  # upstream pins at this commit, rather than from dotnet-system-clientmodel; the package itself is
+  # built against that, and Azure.Core of dotnet-azure-core. Drop this with a release of Azure.Identity
+  # from after that change.
+  local _package _testsystempackages=()
+  for _package in "${_systempackages[@]}"; do
+    [[ "$_package" == System.ClientModel ]] || _testsystempackages+=("$_package")
+  done
+  local _systempackages=("${_testsystempackages[@]}")
   # Microsoft's packages from nuget.org, as upstream's feed only has the versions upstream's builds
   # saved there, not e.g. the ones of the installed runtime (see below)
   _nuget_config "$_feed" 'Microsoft.AspNetCore.*' 'Microsoft.Bcl.*' 'Microsoft.Extensions.*' 'Microsoft.Net.Http.Headers' 'System.*'
