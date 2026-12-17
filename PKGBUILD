@@ -1,6 +1,6 @@
 # Maintainer: Alexander Mot <alexander@amot.dev>
 pkgname=eddiscovery-proton
-pkgver=20.1.0
+pkgver=20.1.1
 pkgrel=1
 epoch=
 pkgdesc="Captains log and 3d star map for Elite Dangerous. Runs in ED's Proton-GE prefix"
@@ -26,7 +26,7 @@ changelog=
 source=("${pkgname}-${pkgver}.zip::${url}/releases/download/Release_${pkgver}/EDDiscovery.Portable.$pkgver.zip"
         "eddiscovery-proton"
 		"eddiscovery-proton.desktop")
-md5sums=('013bb3051b9b57868d28e349ebb23bd2'
+md5sums=('4fe0c6515e6e73d5155c88600fa8696c'
          '53ab58142d4a01639174d4f92f5e4086'
          'c46f498c3ad628d12b7a2692443de1ff')
 noextract=()
