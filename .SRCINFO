@@ -1,0 +1,19 @@
+pkgbase = kirk
+	pkgdesc = Test executor for the Linux Test Project
+	pkgver = 4.2.0
+	pkgrel = 1
+	url = https://github.com/linux-test-project/kirk
+	arch = any
+	license = GPL-2.0-or-later
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	optdepends = ltp: the test suites to run
+	optdepends = python-asyncssh: run tests on a remote host over SSH
+	optdepends = python-msgpack: run tests through LTX
+	source = https://files.pythonhosted.org/packages/source/k/kirk/kirk-4.2.0.tar.gz
+	sha256sums = 92007f840a2a0af387b6f0d88f51f5c710853238ff3bd9d2b91a34f731739c06
+
+pkgname = kirk
