@@ -5,7 +5,7 @@ _binname=dedit
 _appid=dev.duxlabs.edit
 
 pkgname=dux-edit-bin
-pkgver=0.2.5
+pkgver=0.2.6
 pkgrel=1
 pkgdesc="Text and document editor for Wayland from Dux Labs (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -40,9 +40,9 @@ sha256sums=('0c4c01a73eb7d2d1286a7e60e580dd53b605636dc46a57c9c3318e8e23efc676'
             'f78bec0e01d1c8de81984d5179889cc339967125748f65cf54c3c8d90c7dcb54'
             'bcbe1cdf6784bedce0b8d0ea2e9f0c1fe54ebc63079677fbb760b93d5c760ffe'
             '53a1d1b7c5cafc5aecf02ca2f1943aa398e5dba0634757bce832c87500fa9580'
-            'e2f8819e48074570c4656d7fd1c07c6bc3bce4afe434a886e0fbdd0ed8520d27')
-sha256sums_x86_64=('8a013406971e5486fdd6fe13eff7dbb2280a5531fb4f82a4b92523366e9ec9ac')
-sha256sums_aarch64=('05265a64a05c8bba8fc256ed04a55e15931c5403cd93490f5da57a68b4670e47')
+            '68ffe33fd188a985b21f36c4f4d6e3e104a6337e974027eaf34cd02194fad965')
+sha256sums_x86_64=('11366e6ed566b544b44929f230c8df7f4ec29a7068e384ea5ae3792bc92d982f')
+sha256sums_aarch64=('86a5e3d1f8e031106f145bc9cc69104f05171b3d2e165d656f3ad6a17a5bf9c6')
 
 # makepkg's mime sniffing does not reliably detect a gzipped ELF, so decompress it ourselves
 noextract=("${_binname}-${arch[0]}-${pkgver}.gz" "${_binname}-${arch[1]}-${pkgver}.gz")
