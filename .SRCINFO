@@ -1,6 +1,6 @@
 pkgbase = txtx-bin
 	pkgdesc = Infrastructure-as-code runbooks for web3
-	pkgver = 0.5.2
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/solana-foundation/txtx
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = txtx-bin
 	provides = txtx
 	conflicts = txtx
 	options = !debug
-	source = txtx-bin-0.5.2-LICENSE::https://raw.githubusercontent.com/solana-foundation/txtx/v0.5.2/LICENSE
+	source = txtx-bin-0.6.0-LICENSE::https://raw.githubusercontent.com/solana-foundation/txtx/v0.6.0/LICENSE
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
-	source_x86_64 = txtx-bin-0.5.2-x86_64.tar.gz::https://github.com/solana-foundation/txtx/releases/download/v0.5.2/txtx-linux-x64.tar.gz
-	sha256sums_x86_64 = a3b54564e7291e2398c8766d22d9c38768cdf2db508ad38d84f46bfe19490d28
+	source_x86_64 = txtx-bin-0.6.0-x86_64.tar.gz::https://github.com/solana-foundation/txtx/releases/download/v0.6.0/txtx-linux-x64.tar.gz
+	sha256sums_x86_64 = 283071b418aac3313a2519a12513e44dfa023ad5f08f48644ab7efe4a5db5756
 
 pkgname = txtx-bin
