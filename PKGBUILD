@@ -1,5 +1,5 @@
 pkgname=vigaphone-piano-tuner-midi-synth-bin
-pkgver=2.0.0_beta2
+pkgver=2.0.0_beta3
 pkgrel=1
 options=('!strip' '!debug')
 groups=('pro-audio' 'vst3-plugins')
@@ -8,7 +8,7 @@ arch=('x86_64')
 url="https://github.com/ViGAWorld-FR/ViGAWorld-ViGAPhone"
 license=('custom')
 source=("https://github.com/ViGAWorld-FR/ViGAWorld-ViGAPhone/releases/download/R${pkgver}/ViGAPhoneR_linux_amd64.tar.gz")
-sha256sums=('9860bc595c47cfb8eaa67e1da8565d989c938768171398972ac364b189993080')
+sha256sums=('147ab9a95d8dd9203efb61e73c5cb4c4b79ef789828f228899cbea39ced4d18d')
 
 #provides=('vigaphone-bin')
 conflicts=('vigaphone-bin')
