@@ -1,7 +1,7 @@
 # Contributor: Matthias Fulz < mfulz [at] olznet [dot] de >
 
 pkgname=gvmd
-pkgver=26.46.0
+pkgver=26.47.0
 pkgrel=1
 pkgdesc='Vulnerability manager Daemon'
 arch=('x86_64')
@@ -17,7 +17,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"
         ${pkgname}-${pkgver}.tar.gz.asc::${url}/releases/download/v${pkgver}/${pkgname}-${pkgver}.tar.gz.asc
         "0001-libical3.patch"
         "gvmd.tmpfiles")
-sha512sums=('3f45938e33f5051d59ce930ece9a710e1ba262a4cac582072841a5332fa3ec3bc3ca87013bb6157bdb9f2928b44f4a39b05dbfe254f62182e42783472fe21db6'
+sha512sums=('08cc609ca5fa2bf343dd42be151c413a82f3c3d4b8f5f99b872f2fa05f7b152d05ffd40daa957eba7fb6d8db3e2b08c91c0fc7b3e5f493cb710d5a55c6f548de'
             'SKIP'
             '3dd7f574f16c685f67d523bc672a163efebd6cc570c5efa598dd7dda27a37f6c9a18b00200dae9ecdd4121111371831c63fd8b243d98ea032036362427a10620'
             '6c95fadda6646288ea86c725fa9cbebb46a6b1c6249faeb56de563435fe01f7ef21e66a91b27cf820eab97a2aa2fa88dd4300e61279a896915d21d129039fa88')
@@ -25,8 +25,8 @@ validpgpkeys=('8AE4BE429B60A59B311C2E739823FAA60ED1E580') # Greenbone Community 
 
 
 prepare() {
-	cd "${pkgname}-${pkgver}"
-	patch --forward --strip=2 --input="${srcdir}/0001-libical3.patch"
+  cd "${pkgname}-${pkgver}"
+  patch --forward --strip=2 --input="${srcdir}/0001-libical3.patch"
 }
 
 build() {
