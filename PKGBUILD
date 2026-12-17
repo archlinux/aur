@@ -24,7 +24,6 @@ package() {
     # keep the whole bundle in one directory and link to its launcher.
     install -dm755 "${pkgdir}/usr/lib/ming"
     cp -a "${srcdir}/ming/." "${pkgdir}/usr/lib/ming/"
-    rm -f "${pkgdir}/usr/lib/ming/.ming-portable"
 
     install -dm755 "${pkgdir}/usr/bin"
     ln -s ../lib/ming/ming "${pkgdir}/usr/bin/ming"
