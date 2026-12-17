@@ -1,7 +1,7 @@
 pkgbase = owlbox
 	pkgdesc = Stacking Wayland compositor based on Openbox, compatible with its config and themes (not Openbox itself)
 	pkgver = 0.10.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/SoleSoul/owlbox
 	arch = x86_64
 	arch = aarch64
@@ -45,7 +45,6 @@ pkgbase = owlbox
 	optdepends = waybar: the panels (see /usr/share/owlbox/examples)
 	optdepends = fuzzel: the launcher tapping Super shows
 	optdepends = fcitx5: input methods
-	optdepends = openbox: more themes
 	conflicts = owbox-git>=0.9.0.r43
 	backup = etc/xdg/owlbox/rc.xml
 	backup = etc/xdg/owlbox/menu.xml
