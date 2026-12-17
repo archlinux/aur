@@ -1,6 +1,6 @@
 pkgbase = python-coincidence
 	pkgdesc = Helper functions for pytest
-	pkgver = 0.6.6
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/python-coincidence/coincidence
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = python-coincidence
 	depends = python-pytest-regressions
 	depends = python-toml
 	depends = python-typing_extensions
-	source = coincidence::git+https://github.com/python-coincidence/coincidence.git#tag=v0.6.6
-	sha512sums = 020fcfc06a30f3b1416c255a94faec5feacc58dbed194d3146235da74d72db78f125da433140060e992e25a02e57ea0fb0ce517b49d3282a86b3997ae9cf0295
+	source = coincidence::git+https://github.com/python-coincidence/coincidence.git#tag=v0.7.0
+	sha512sums = cd611f10939b88fb3e7bc7ceb4a863832cd43b0ad1794a8793671712e05a616adf1d0dd16ba90a34b0fa2e074c0e941fcd2b5c5e9324886b51dc8dac604c71bf
 
 pkgname = python-coincidence
