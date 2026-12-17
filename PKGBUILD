@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=delta-app-bin
-pkgver=0.32.3
-pkgrel=2
+pkgver=0.33.0
+pkgrel=1
 pkgdesc="Delta - AI-native code editor"
 arch=('x86_64' 'aarch64')
 url="https://delta.dev"
@@ -15,8 +15,8 @@ options=('!strip' '!debug')
 # Upstream serves a small JSON manifest that points at the versioned tarball.
 source_x86_64=("delta-linux-x86_64.tar.gz::https://releases.delta.dev/releases/stable/${pkgver}/delta-linux-x86_64.tar.gz")
 source_aarch64=("delta-linux-aarch64.tar.gz::https://releases.delta.dev/releases/stable/${pkgver}/delta-linux-aarch64.tar.gz")
-sha256sums_x86_64=('e99958a8219a83697d36a339201179bdaa0c5743a3f5f50942f4d66049958647')
-sha256sums_aarch64=('c27c5b45bbbc53a99a9627bfe2e20a56e18c8300a0b58045af2cf5a854984ea6')
+sha256sums_x86_64=('95900342110e51dc366a80f603386d7a9b0dca3d4bcf5d61f00df5b24f4933f0')
+sha256sums_aarch64=('e06c6ff51ac417d05152b2ebfb440a2c172fca9d506151fb89753c473ea8f3a2')
 
 package() {
     local _arch="x86_64"
