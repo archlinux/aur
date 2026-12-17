@@ -2,8 +2,8 @@
 
 _pkgname=Stacks
 pkgname=stacks-game-git
-pkgver=1.0.0.r24.gaa561ab
-pkgrel=3
+pkgver=1.0.0.r4.g61bfe38
+pkgrel=1
 pkgdesc="Color-and-number-matching card game for GNOME"
 arch=('any')
 url="https://github.com/workonfire/Stacks"

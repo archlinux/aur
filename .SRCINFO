@@ -1,7 +1,7 @@
 pkgbase = stacks-game-git
 	pkgdesc = Color-and-number-matching card game for GNOME
-	pkgver = 1.0.0.r24.gaa561ab
-	pkgrel = 3
+	pkgver = 1.0.0.r4.g61bfe38
+	pkgrel = 1
 	url = https://github.com/workonfire/Stacks
 	arch = any
 	license = GPL-3.0-or-later
