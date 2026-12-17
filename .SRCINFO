@@ -1,0 +1,20 @@
+pkgbase = obs-midi-cuehand-git
+	pkgdesc = OBS Studio plugin that maps MIDI control surface faders, knobs and buttons to OBS actions
+	pkgver = 1.0.5
+	pkgrel = 1
+	url = https://git.deadhexagon.com/deadhexagon/obs-midi-cuehand
+	arch = x86_64
+	license = GPL-2.0-or-later
+	makedepends = git
+	depends = obs-studio>=33
+	depends = qt6-base
+	depends = alsa-lib
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	provides = obs-midi-cuehand=1.0.5
+	conflicts = obs-midi-cuehand
+	source = obs-midi-cuehand::git+https://git.deadhexagon.com/deadhexagon/obs-midi-cuehand.git#commit=da877cfe7952877018b6b2b3b65399bc88454c6d
+	sha256sums = 3cbf554c488018c6195f25153f4b139e63b0e2ac93011eade358c01b3684452c
+
+pkgname = obs-midi-cuehand-git
