@@ -1,6 +1,6 @@
 pkgbase = wikid-bin
 	pkgdesc = A feature-rich terminal wikipedia client
-	pkgver = 4.0.0
+	pkgver = 4.0.1
 	pkgrel = 1
 	url = https://github.com/sharkthakftw/wikid
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = wikid-bin
 	provides = wikid
 	conflicts = wikid
 	options = !strip
-	source_x86_64 = wikid-x86_64-4.0.0.tgz::https://github.com/sharkthakftw/wikid/releases/download/v4.0.0/wikid-v4.0.0-x86_64-linux.tar.gz
-	sha256sums_x86_64 = be2444f3b40f264cf29ac8ba5aa0e46f2b6dd23802de6593ff825f7d8d8bb86d
+	source_x86_64 = wikid-x86_64-4.0.1.tgz::https://github.com/sharkthakftw/wikid/releases/download/v4.0.1/wikid-v4.0.1-x86_64-linux.tar.gz
+	sha256sums_x86_64 = f521b8fe59c090746d0aae36d03ed62fb8cd42eb3d7c77fc7ec68cba9d22f514
 
 pkgname = wikid-bin
