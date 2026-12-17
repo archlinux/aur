@@ -1,7 +1,7 @@
 # Maintainer: Ben Copeland <ben@copeland.me.uk>
 pkgname=laam
-pkgver=0.16.0
-pkgrel=2
+pkgver=0.16.1
+pkgrel=1
 pkgdesc="Remote control for Linaro Automation Appliances (LAA)"
 arch=('any')
 url="https://gitlab.com/Linaro/lava/appliance/laam"
@@ -11,7 +11,7 @@ depends=('python' 'python-aiohttp' 'python-mcp' 'python-pexpect' 'python-pydanti
 makedepends=('python-build' 'python-installer' 'python-flit-core')
 checkdepends=('python-pytest' 'python-pytest-asyncio' 'python-pytest-httpserver')
 source=("https://gitlab.com/Linaro/lava/appliance/laam/-/archive/v$pkgver/laam-v$pkgver.tar.gz")
-sha256sums=('9adb253355b60ee254ee0e3b95db3f7e7b2a11aa0776604204009720ddce5f7c')
+sha256sums=('d326ab2d688aefee3c6e51271af1207760b293ca4ac0312b789abc9a6642137c')
 
 build() {
   cd "$pkgname-v$pkgver"
