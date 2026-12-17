@@ -1,6 +1,6 @@
 pkgbase = fuoevolve-bin
 	pkgdesc = Open-source cross-platform music player based on FeelUOwn (prebuilt binary)
-	pkgver = 1.6.3
+	pkgver = 1.7.2
 	pkgrel = 1
 	url = https://feeluown.github.io/FuoEvolve/
 	arch = x86_64
@@ -15,11 +15,11 @@ pkgbase = fuoevolve-bin
 	depends = alsa-lib
 	depends = pipewire
 	depends = libpulse
-	provides = fuoevolve=1.6.3
+	provides = fuoevolve=1.7.2
 	conflicts = fuoevolve
 	options = !strip
-	source = FuoEvolve-1.6.3-linux-x64.pkg.tar.zst::https://github.com/feeluown/FuoEvolve/releases/download/1.6.3/FuoEvolve-1.6.3-linux-x64.pkg.tar.zst
-	noextract = FuoEvolve-1.6.3-linux-x64.pkg.tar.zst
-	sha256sums = 5f5edcd092df3265a2b43e044713f9f07066cb0edc6c8d11f29984cffb4c3c0b
+	source = FuoEvolve-1.7.2-linux-x64.pkg.tar.zst::https://github.com/feeluown/FuoEvolve/releases/download/1.7.2/FuoEvolve-1.7.2-linux-x64.pkg.tar.zst
+	noextract = FuoEvolve-1.7.2-linux-x64.pkg.tar.zst
+	sha256sums = 0b8d41d8a18b25c6e6351c364c88112b1fba41729a7e657133bba53cd2410ffd
 
 pkgname = fuoevolve-bin
