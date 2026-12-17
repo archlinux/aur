@@ -1,7 +1,7 @@
 # Maintainer: Capricornus007 <sihaogang@gmail.com>
 
 pkgbase=linux-cjktty
-pkgver=7.3.8.arch1
+pkgver=7.3.9.arch1
 pkgrel=1
 pkgdesc='Linux (with cjktty-patches)'
 url='https://github.com/archlinux/linux'
@@ -41,18 +41,18 @@ validpgpkeys=(
   83BC8889351B5DEBBB68416EB8AC08600F108CDF  # Jan Alexander Steffens (heftig)
 )
 # https://www.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc
-sha256sums=('92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec'
+sha256sums=('0b4e36affa68dcfe85fee4575e1760060fbf5d47b1794d63f9509c1a5dcc34ae'
             'SKIP'
-            'a0ec177eb3a93f03227724b7a509f2aa91f78ed25cbfa24f0758b0b8fc927133'
+            'c9cf57a470d6a2bd2151929e0f74e78364629221f567ee61b957f12134d64b2e'
             'SKIP'
-            'b6e9aae6e8a89e341b9dcabd0bbd78bf789dbcc8754489e4916a45fa4e1e2865'
+            '2d89704a64040a7e2deb52da1c0a9abe64c6497d02a24e686a7128c253666fa8'
             'b9080cb91c14886043c4173759e1ba368c714a21b5f1d0824ad5e3ccd2af35be'
             'c648ff21f0a5714743bbae85d6c6e1ed2bf961b6bca976d4c6b4c8d3f6b2739f')
-b2sums=('5873e9fbacb6f5e5e8fbea280bd0372bc3b4dfd532716ec64910fda23191e7890e9b63e7da2eb9349211e3bf8f7e33a55f5385c6febd389a78b49498e00971ad'
+b2sums=('bbf6ef24a9c9b334dc8d2c8cbc58c804ba03a1dd925de5d8c23e9e7cc40d48496269da3b668b8e2be6d9ea92100d55e14c5feaa5ef81b4da6ff2cf6c9630a324'
         'SKIP'
-        '3e04101dd7f3cd9f5d50f70a7d719e06be1e01e8d581c588198d43295297f4eb20ac34971860bb85515aa6169f24ecc27314debff79e3e8b15bc1c07f4de9798'
+        '541e2ef4fc3da2365a6b4cd5dbf920116abc17b33d0eeb6278d9f7068b47e3e3e0c96cca992a8a2dea364fa886a370ba87c117aa401838a7a7842a322c5969a3'
         'SKIP'
-        '085591bef3104e4eb90caa6cae9644e3918bc4f0b135728dd3753b011a84dea1530b8a2f91c08512c361cebf1ba2c2c12bc878fa4f88f7d154762912ca0bec8d'
+        '84fbaab8232cc1090e906bf4d56bd65f0b7bbbf6b82796deb05e4d28027f0a0c7c8b466319922b1c6a2f990b6f99a681a9faf81a8241dc805944800c89e31787'
         'b24ca37c5371cd7aabcea64fe073c33e58434614e706d0fd014a0d1cd8ca960f5db99c73ee53dd1d913ca6dd8c8f2a4365936273f07677b21d5c70c30db965cf'
         '101996793aeede5e456b23b35c2fd4af5c38fd363473dcdda0bce6e21d110a9f88a67e325b1ebf8efef4a7511f135c4f64ff1fc54b8ef925a5df8d6292ba7678')
 
