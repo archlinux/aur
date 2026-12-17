@@ -254,6 +254,11 @@ prepare() {
         nvidia-libs/wine-nvoptix
         openvr
         protonfixes
+        steam-audio/flatbuffers
+        steam-audio/libmysofa
+        steam-audio/pffft
+        steam-audio/steam-audio
+        steam-audio/zlib 
         vkd3d
         vkd3d-proton
         vklayers/Vulkan-Utility-Libraries
