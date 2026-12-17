@@ -5,7 +5,7 @@
 # as usr/lib/dalinira-browser/gecko.
 
 pkgname=dalinira-bin
-pkgver=9.1.2
+pkgver=9.1.3
 pkgrel=1
 pkgdesc="DaliNira Browser native binary package (Mozilla Gecko)"
 arch=('x86_64')
@@ -23,6 +23,8 @@ depends=(
   # Built from source on Arch, the binary links libsecret (vault device key in
   # the Secret Service).
   'libsecret'
+  # Native PipeWire audio-effects bridge (libpipewire-0.3), also for DRM/Widevine audio.
+  'libpipewire'
   'libstdc++'
   'libxcb'
   'libxkbcommon'
@@ -70,7 +72,7 @@ depends=(
 provides=('dalinira-browser' 'dalinira' 'dalinira-webmedia')
 conflicts=('dalinira-browser' 'dalinira' 'dalinira-webmedia')
 source=("dalinira-browser-${pkgver}-arch-x86_64.tar.zst::https://github.com/Muhammed-Dali/DaliNira-Browser/releases/download/v${pkgver}/dalinira-browser-${pkgver}-arch-x86_64.tar.zst")
-sha256sums=('b46d114fd92f74bdf7f51eb8ff2385c18a7ac0f7295bc399956b1d1f8b3c9395')
+sha256sums=('91dfded2eb0884c9e8b051b1df88e84058e5f334c43f2558c8ba6d7007fd1406')
 options=('!strip' '!debug')
 
 package() {

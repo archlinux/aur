@@ -1,6 +1,6 @@
 pkgbase = dalinira-bin
 	pkgdesc = DaliNira Browser native binary package (Mozilla Gecko)
-	pkgver = 9.1.2
+	pkgver = 9.1.3
 	pkgrel = 1
 	url = https://github.com/Muhammed-Dali/DaliNira-Browser
 	arch = x86_64
@@ -14,6 +14,7 @@ pkgbase = dalinira-bin
 	depends = libglvnd
 	depends = libpsl
 	depends = libsecret
+	depends = libpipewire
 	depends = libstdc++
 	depends = libxcb
 	depends = libxkbcommon
@@ -60,7 +61,7 @@ pkgbase = dalinira-bin
 	conflicts = dalinira-webmedia
 	options = !strip
 	options = !debug
-	source = dalinira-browser-9.1.2-arch-x86_64.tar.zst::https://github.com/Muhammed-Dali/DaliNira-Browser/releases/download/v9.1.2/dalinira-browser-9.1.2-arch-x86_64.tar.zst
-	sha256sums = b46d114fd92f74bdf7f51eb8ff2385c18a7ac0f7295bc399956b1d1f8b3c9395
+	source = dalinira-browser-9.1.3-arch-x86_64.tar.zst::https://github.com/Muhammed-Dali/DaliNira-Browser/releases/download/v9.1.3/dalinira-browser-9.1.3-arch-x86_64.tar.zst
+	sha256sums = 91dfded2eb0884c9e8b051b1df88e84058e5f334c43f2558c8ba6d7007fd1406
 
 pkgname = dalinira-bin
