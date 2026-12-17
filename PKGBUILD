@@ -2,8 +2,8 @@
 
 _pkgbase=unsloth
 pkgname="$_pkgbase"
-pkgver=0.1.935.beta
-pkgrel=2
+pkgver=0.1.936.beta
+pkgrel=1
 pkgdesc='Local UI to run and train LLMs and diffusion models'
 arch=('any')
 url='https://github.com/unslothai/unsloth'
@@ -31,7 +31,7 @@ source=(
 	"unsloth-setup"
 	"unsloth-studio.desktop"
 )
-sha256sums=('b75eaab513c537e71d1d87364b2bbe1c6b2593c6353a63c373998ddd87ed7b6d'
+sha256sums=('b42cd94740507fbb489ed0aee09e0c781cfb9f960d07a63c42bc858c300903be'
             '5e9727d4d62c45c32fae5c1a8eb8263c6c098ffa7a5fec9f80ac129185ead70d'
             '7eb6fb0d8576c26ab9e647dc4a69b546fc8f9a972a66a0f7f44eec0695610b6f')
 
