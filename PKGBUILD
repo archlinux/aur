@@ -11,7 +11,7 @@
 
 pkgname=atomcode-bin
 _pkgname=atomcode
-pkgver=5.2.10
+pkgver=5.3.0
 pkgrel=1
 pkgdesc='Open-source terminal AI coding agent: connect any LLM, edit code, run commands, verify changes (official prebuilt build)'
 arch=('x86_64' 'aarch64')
@@ -32,8 +32,8 @@ noextract=(
   "${_pkgname}-v${pkgver}-linux-arm64.tar.gz"
 )
 sha256sums=('ed8e99eaee0e2c00b0a8802c7235ec792181f54e9d7b157feeafa631b4e93dd8')
-sha256sums_x86_64=('666b49ea4e950f6cd93a6f2ab15ba6273aab0500cbef65e439fe10d651c833aa')
-sha256sums_aarch64=('faf34eb8210a03e108fbae19150fe60a34083a930314e02f60675c0961d982b5')
+sha256sums_x86_64=('eb4775c78444c679433ef6d612dc622d37b4ca7fcdf09c6965c3a814f29e94a3')
+sha256sums_aarch64=('eaef8eb7a65eb8917cc89513acaa589710acfb34778bb5c8544ab92d4e161b5f')
 
 package() {
   local _archive _arch _workdir
