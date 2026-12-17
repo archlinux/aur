@@ -1,0 +1,17 @@
+pkgbase = tcl-ls
+	pkgdesc = Tcl language server, checker, and metadata toolkit
+	pkgver = 1.0.1
+	pkgrel = 1
+	url = https://github.com/lewis6991/tcl-ls
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-hatchling
+	depends = python
+	depends = python-pygls
+	depends = tcl
+	source = tcl-ls-1.0.1.tar.gz::https://github.com/lewis6991/tcl-ls/archive/refs/tags/v1.0.1.tar.gz
+	sha256sums = 2ffed0c2977d23af47f1678959b8d001764f32e09ca6a91ff8407fc754ea7d17
+
+pkgname = tcl-ls
