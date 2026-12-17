@@ -4,8 +4,8 @@
 # 应用整体安装在独立 /opt 前缀，命令名 kimi-code-cn，与国际版可并存。
 
 pkgname=kimi-code-cn-bin
-pkgver=1.7.0
-pkgrel=1
+pkgver=1.7.1
+pkgrel=2
 _appname='Kimi Code'
 _prefix='/opt/kimi-code-cn'
 pkgdesc='Kimi Code Desktop, mainland China build pinned to the China API'
@@ -33,6 +33,7 @@ source=(
   'kimi-code-cn.sh'
   'kimi-code-cn.desktop'
   'kimi-code-cn-16.png'
+  'kimi-code-cn-22.png'
   'kimi-code-cn-24.png'
   'kimi-code-cn-32.png'
   'kimi-code-cn-48.png'
@@ -43,18 +44,19 @@ source=(
 )
 noextract=("KimiCode-${pkgver}-linux-amd64.deb")
 sha256sums=(
-  'dad2c1bcaf6557fdbebd2395de0f0f7a59a90ac64313db31dd27307c7c4b956d'
+  '2e2ee281cecc46fd0728c9e14afca49008fac783761742f39c11e5d36a307bf2'
   '9e3570916fcb938223ad4fa0f83cda7a9d54f7c4ebc671a9d201085a805ee080'
   'cd3a8e58ee3e369d19b17e1bf4d6ac9bdaa490f2994a2936a17910d3a81b7ab6'
   '85d85fd09213f93b5f05b36b366fa0198015ac37b6050b4e2779c4e33fbfd8c3'
-  '2c26abb1ca0208f866db6975a894570d55bd94cb08fb2f1feb183a9d98443ba8'
-  '884ac98a6e69847d68cc4ea3fb92d203ceccd1b4dd652c17fb74d0a824648f54'
-  '148c2ac9b3985f4d8f8c7167998d543d861aa7e54533d52aace9f8e8086b951d'
-  'd8eec165a90bc1f58c3ace00713ab1609af22c5ba91b12367fc58068405c1e6b'
-  '057eb3aea6fa95f87501b29109d5bef3ca650251f677fccd67b2e414aaf419b7'
-  'eec3d1f9ca77cfbbbf06d65213649e815aba4a2c4bce91d605af8a9a34d4fc1c'
-  'd3e41fdbab2249a67ae8a8febaed83bfe37c22440246ccc54b6c193713bb9790'
-  '719e62a25e3ce9644f727629f1e7d5c4f6f94a41046f7dc4bd749b5164129bd5'
+  '65a2e072d0124126366fcf31e66d1a3c812b62f6b466dae946362a4c256f6719'
+  'be52824f99e36d936c67de5749a2d5800831b9e84e5e5bdc3e115d1cb82965fb'
+  '38515928481ea6a6cd8983ba1299ad434acfbde0d867755ba43af3cb373458a5'
+  '0ac7ee5b20676899625eb2e42d444d768a9d6b781060403bda555fa77b243049'
+  '202d0a8b26179d18836671465166996dc6650dc3d60ead552d158302f2b547cb'
+  'a20da98cbc7059ceecb1f6f66fdfdc4e6fd9e706904b65b20094dae0240bd9b1'
+  'caf39d9b8aabad343d22e0076a5c4194d7b2f7b0ad559cacf2561a56bb0e8eb5'
+  '1eca9dfb870702b093f24c53015e439672dd5ae3ab2fe050d84bf2f186c5d41d'
+  '9299081ace7d119a1dd74924cb598330ef0e0bea531eb49e5db63ea739cb39fc'
 )
 
 prepare() {
@@ -100,7 +102,7 @@ package() {
   install -Dm644 "${srcdir}/kimi-code-cn.desktop" \
     "${pkgdir}/usr/share/applications/kimi-code-cn.desktop"
   local _size
-  for _size in 16 24 32 48 64 128 256 512; do
+  for _size in 16 22 24 32 48 64 128 256 512; do
     install -Dm644 "${srcdir}/kimi-code-cn-${_size}.png" \
       "${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps/kimi-code-cn.png"
   done
