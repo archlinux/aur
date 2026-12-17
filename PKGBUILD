@@ -2,7 +2,7 @@
 
 _npmname=autoprefixer
 pkgname=nodejs-$_npmname
-pkgver=10.6.2
+pkgver=10.7.1
 pkgrel=1
 pkgdesc="Parse CSS and add vendor prefixes to rules by Can I Use"
 arch=(any)
@@ -12,7 +12,7 @@ depends=(nodejs)
 makedepends=(npm)
 source=(https://registry.npmjs.org/$_npmname/-/$_npmname-$pkgver.tgz)
 noextract=($_npmname-$pkgver.tgz)
-sha256sums=('bcfdd43aebea49fc5af69745530286e78e35f350665e87f53db9fc566ee50a3e')
+sha256sums=('1df42c2c109d318c72fa81d55f2d7081fbbbfa95a0f6b1d7322ebca6ce03740c')
 
 package() {
   npm install --global \
