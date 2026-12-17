@@ -1,144 +1,99 @@
-opentubex (0.38.7) stable; urgency=medium
+opentubex (0.39.0) stable; urgency=medium
+
+  [ Highlights ]
+  * Comments, descriptions, posts, captions, and live chat can now be translated
+    on your device with Mozilla's language models, so no text leaves it. Live
+    chat messages get a Translate button and can translate automatically, and
+    your own Twitch messages can be sent in the stream's language.
 
   [ New features ]
-  * The new Volume Steps option in Playback settings sets how much the arrow
-    keys and scrolling over the player change the volume.
-  * Choose the mini player's buttons and their order under Customize interface.
-    The desktop mini player now shows its buttons at the bottom, and the mobile
-    mini player plays the next or previous video when you swipe it sideways.
-  * In Settings → General → Browsing, you can now make the profile icon open the
-    profile list first. Right-click or press and hold the icon to open quick
-    settings.
-  * Under Appearance → Content → Thumbnail previews, choose Play videos to
-    preview videos by hovering over their thumbnails. Videos play muted and stay
-    out of your watch history.
-  * You now also get a notification when a watched comment of yours reaches 1,
-    10, 100, or more likes.
-  * A new player setting lets navigation keys, such as the arrow keys, scroll
-    the watch page after you click outside the player, such as in the comments,
-    instead of changing the volume or seeking.
-  * PeerTube searches can go to an instance or search index of your choice
-    instead of SepiaSearch. Set it in Settings → Subscription → Other platforms.
-  * Recommended for you on Home can hide music, so songs and music videos you
-    watched or imported stop shaping your recommendations.
-  * When you scroll away from the playing video in a playlist on the watch page,
-    a Jump to current video button scrolls back to it.
-  * Recommendations on Home and Up Next can leave out videos from channels you
-    subscribe to, so they make room for new channels.
-  * A video's menu in search results and recommendations can now hide just that
-    video. Distraction Free settings list the hidden videos so you can show them
-    again.
-  * You can now move tabs to a new window from their context menu.
-  * The RSS feed manager now shows how many feeds you follow. You can search,
-    sort, rename, reorder, and remove several feeds at once, and the podcast
-    search stays open, so you can follow several podcasts in a row.
-  * Twitch chat now shows subscriptions, gifts, raids, announcements, cheers,
-    and timeouts, with clickable links. Names open a viewer's profile and
-    messages, and the message box suggests emotes after : and commands such as
-    /me after /.
-  * Podcast episodes and other media that play on the media page can be saved in
-    playlists and Watch Later, and their cards get the thumbnail buttons and
-    swipe gestures of YouTube videos. Playlists synced with a YouTube account
-    only take YouTube videos.
-  * Turn on the bell next to an RSS feed in the feed manager to get notified
-    about its new items, such as podcast episodes. RSS feeds and channels you
-    follow on other platforms can also refresh together with your subscription
-    feeds.
-  * Podcast episodes show their chapters and show notes, also when you rest the
-    pointer on one. Downloaded episodes play without a connection, and an
-    optional setting removes them once you have listened to them.
-  * Searches that YouTube age-restricts can now be retried with your signed-in
-    YouTube account.
+  * Up Next can leave out videos saved in your playlists. A menu beside its
+    title switches this and hiding subscribed channels.
+  * Twitch streams that several channels stream together name all of them, with
+    each one's viewers, and their chat explains refused messages in the app's
+    language.
+  * When you paste several video links into the search bar, even mixed with
+    other text, you can add them all to the queue or a playlist, or open each in
+    a new tab.
+  * The Channels page can list channels with their groups and last upload, and
+    add several to groups, change their subscription settings or unsubscribe
+    from them at once. Groups get an Ungrouped tab and channels a Recently Added
+    sort. Its search also subscribes to pasted YouTube channel addresses.
+  * Encrypted sync can now keep your pinned comments, and your search history
+    once you turn it on, the same on all your devices. Backups now include
+    pinned comments too.
+  * The download dialog lists the resolutions, audio tracks, and subtitle
+    languages a video actually has. Pick several audio tracks to get them in one
+    file, each labeled with its language.
+  * Recommended for you and YouTube recommendations can show their whole feed on
+    Home again instead of a row, from the option in their menu.
+  * Notifications can now show only inside the app, without system
+    notifications. The bell keeps the ones you missed.
+  * Follow Bilibili channels without an account, see their uploads and live
+    streams in the Platforms feed, browse their collections, and search Bilibili
+    videos and channels.
+  * Followed Twitch channels can play their live streams on their own in a
+    silent background tab while OpenTubeX runs, also from the tray, so your
+    account keeps its watch streaks.
 
   [ Improvements ]
-  * Releases now include a .pacman package for ARM64 Arch Linux devices.
-  * Scrolling the transcript during playback no longer jumps back to the current
-    line. Like in the chapters list, a Sync to video time button returns to it.
-  * Playback speed sliders now move in 0.05× steps, so you can choose speeds
-    like 1.1×, and the speed menu offers a short list of common speeds instead
-    of a button for every step.
-  * New windows now appear as soon as you open them, instead of after their
-    content starts loading.
-  * Downloads now say what they are doing while they prepare and process, such
-    as fetching video info, retrying after an error, or merging video and audio,
-    with a timer and yt-dlp's latest output. A new button shows yt-dlp's full
-    log.
-  * Swiping to the next Short starts it sooner, and Shorts you swipe back to
-    show the frame you left them at instead of their thumbnail. Phones held
-    upright no longer show a fullscreen button on Shorts.
-  * OpenTubeX no longer keeps a second copy of your library for OpenTubeX 0.36.1
-    and earlier, and syncing no longer rewrites megabytes of data each time,
-    which frees up storage space. Those versions now start with an empty
-    library.
-  * Media from other sites, such as Twitch streams and VODs, now opens faster
-    when you open it again, also after restarting the app, while its stream
-    links are still valid.
-  * History, Playlists and Channels now leave more room for what they list.
-    Select the magnifying glass beside the page title to start filtering, or
-    press Ctrl+F (Command+F on Mac).
-  * Compare estimated file sizes when choosing a video resolution or audio
-    format before downloading.
-  * The From and To dates in the History filters open a calendar that matches
-    your theme, and each one only offers days that fit the other.
-  * Recommended for you and YouTube recommendations have their own tabs on Home,
-    which load more videos as you scroll. The overview shows a row of each.
-  * Large libraries are faster: marking subscription videos as seen, editing
-    long playlists, opening Stats, and ranking Recommended for you take much
-    less time.
-  * SponsorBlock's segment categories now open from a row below Enable
-    SponsorBlock, describe what each category covers, and offer their colors as
-    swatches grouped by palette, such as Catppuccin or Dracula.
-  * Short comments and replies written in another alphabet, such as "Awesome!"
-    when the app is in Russian, can now be translated, also automatically.
-  * Search results from channels you subscribe to or follow now show a badge
-    beside the channel name.
-  * The video zoom shortcuts zoom into the part of the video under the mouse
-    pointer.
-  * The confirmation after subscribing to a channel can add it to a subscription
-    group, and channel menus have Add to Group for channels you subscribe to.
-  * Searching your playlists, channels, tabs and other saved items now finds
-    titles and names despite typos or missing letters, as History already did.
-    Put words in quotes to match them exactly.
-  * Ctrl+clicking or Cmd+clicking a link now opens it in a background tab, like
-    in browsers. Turn on "Switch to new tabs" in General settings to switch to
-    it instead.
+  * Notifications about new videos, posts, and feed items now show just the
+    channel or feed name as their title, leaving more room for the name.
+  * Settings keep each topic in one place, with new tabs such as Notifications,
+    Tabs, Navigation, Controls, Viewing, Channel settings, and Troubleshooting,
+    and Playback is now called Player. Each customizer opens beside its
+    settings, and every search result opens its setting.
+  * Every panel beside the video, including live chat, the transcript, and the
+    queue, now resizes from a handle in its corner and keeps its size.
+  * What you like or dislike with your YouTube account, and your votes in polls
+    and quizzes, stay after you switch channels or restart the app. Rating
+    videos and posts no longer needs a setting, and a new opt-in setting also
+    shows the likes you made elsewhere on YouTube.
+  * When "After closing the active tab" is set to "Last active tab" (the
+    default), closing tabs you opened from one page shows the next of them, and
+    closing the last takes you back to that page, like in web browsers.
+  * RSS feeds appear in the Channels list, where you can search, sort, add and
+    remove them. In the desktop app, feed items in notifications offer the same
+    right-click commands as videos. The watch queue and notifications show how
+    far you watched.
+  * Encrypted sync now keeps your RSS feeds, their names, and the channels you
+    follow on other platforms such as Twitch with your subscriptions, so they
+    reach your other devices even when you don't sync settings.
+  * Podcast episodes and other media played from a playlist now show the
+    playlist beside the player, like videos do, so you can see what comes next,
+    shuffle, loop, and reorder it while you listen.
+  * Hiding AI slop channels now also works with Invidious and in the web
+    version, and still catches listed channels after they change their handle.
 
   [ Fixed bugs ]
-  * Videos no longer sometimes fail to play with an HTTP 403 error because
-    YouTube rejected the app's proof of origin token.
-  * Links to YouTube posts that look like video links, such as some shared links
-    and Trending items, no longer fail with an IP block error.
-  * With Start Videos Automatically turned off, skipping to the next or previous
-    video with the media keys or the player's buttons keeps playing instead of
-    pausing on the new video.
-  * Pages no longer scroll back to the top on their own while a racing wheel,
-    flight stick, or other game controller is connected.
-  * The Command Palette and Tab Organizer no longer jump back to the top while
-    you scroll through search results that are still updating.
-  * Saving subscribed channels in the background no longer gets stuck after a
-    network change, keeps what it loaded when the app closes, and its setting
-    shows how many channels are fully saved.
-  * The AppImage now starts on Ubuntu 24.04 and later, and on other systems that
-    block the user namespaces Chromium's sandbox needs. It runs without the
-    sandbox there; the .deb package keeps it.
-  * The TV layout responds faster, especially on slow TV boxes such as the Fire
-    TV Stick, and Home stays quick with hundreds of new videos. Held remote keys
-    no longer move the focus after you let go, and the remote now reaches the
-    buttons of prompts and of the player's settings.
-  * Downloads interrupted by quitting, restarting, or a crash now continue where
-    they stopped, and live recordings keep what they recorded. OpenTubeX also
-    asks before quitting or restarting while downloads run, which you can turn
-    off under Confirm before… in the General settings.
-  * Some videos no longer stop with an HTTP 403 error and reload shortly after
-    they start playing.
-  * Reopen Closed Window now also brings back windows closed before OpenTubeX
-    quit, so their tabs are no longer lost when another window is closed last.
-  * Podcast episodes from Spreaker, and media from other sites that offer a
-    single file, now play instead of failing with "yt-dlp did not return any
-    playable formats".
-  * Channel Playlists tabs that YouTube shows as a grid load again instead of
-    saying that the tab could not be loaded.
-  * The AppImage's built-in updater and AppImage managers such as AppManager now
-    find new releases, and download only the parts that changed.
+  * Videos no longer fail with a PO token timeout when the connection stalls,
+    such as right after the device starts. They wait for the connection and then
+    play.
+  * With Prefer untranslated video text on, descriptions of videos in other
+    languages show the titles and icons of their links again instead of bare
+    URLs.
+  * YouTube Takeout ZIPs that include videos or were repacked with another tool
+    import again instead of failing or missing data, and large archives open
+    much faster.
+  * The System language setting now picks Traditional Chinese for Hong Kong and
+    Macau, and Norwegian Bokmål for Norwegian.
+  * With falling back to the other backend turned on, YouTube, an Invidious
+    instance or a Yattee server that can't be reached no longer leaves pages
+    waiting for it. They load from the other backend instead.
+  * Internet radio streams play from links that end in .audio or a similar name,
+    and play as live instead of showing a seek bar and saving a position.
+  * Hiding or dismissing the media controls of a paused video or podcast no
+    longer resets its saved progress, so playing it again continues where you
+    paused.
+  * Refreshing Shorts no longer gets blocked by YouTube with HTTP 429 errors
+    while YouTube's RSS feeds are down, and Shorts of some channels no longer
+    fail to load on phones and tablets.
+  * Hide music on Home now also hides live music streams, such as 24/7 radio
+    streams.
+  * Movie trailers play again, Up Next lists movies again, and the YouTube
+    Movies & TV channel loads again.
+  * While videos are queued, the player's Autoplay button now shows and changes
+    whether autoplay continues after the queue. Before, it always showed as on,
+    and tapping it could only turn autoplay off.
 
- -- OpenTubeX contributors <info@opentubex.org>  Tue, 15 Dec 2026 13:49:38 +0000
+ -- OpenTubeX contributors <info@opentubex.org>  Thu, 17 Dec 2026 23:17:14 +0000
