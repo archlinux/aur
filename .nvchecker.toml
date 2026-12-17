@@ -1,0 +1,6 @@
+[powershell-pstoml]
+source = "github"
+github = "jborean93/PSToml"
+use_max_tag = true
+prefix = "v"
+exclude_regex = ".*-.*"
