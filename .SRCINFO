@@ -1,6 +1,6 @@
 pkgbase = tidra-bin
 	pkgdesc = Keep every project you maintain up to date from one desktop app (prebuilt)
-	pkgver = 1.1.5
+	pkgver = 1.1.6
 	pkgrel = 1
 	url = https://github.com/yusifaliyevpro/tidra-app
 	arch = x86_64
@@ -28,11 +28,11 @@ pkgbase = tidra-bin
 	optdepends = yarn: manage Yarn projects
 	optdepends = bun: manage Bun projects
 	optdepends = github-cli: import an existing GitHub CLI authentication token
-	provides = tidra=1.1.5
+	provides = tidra=1.1.6
 	conflicts = tidra
 	options = !strip
 	options = !debug
-	source = tidra-bin-1.1.5-amd64.deb::https://github.com/yusifaliyevpro/tidra-app/releases/download/v1.1.5/Tidra_1.1.5_amd64.deb
-	sha256sums = 807fe025d184318235a2af8d4f3d4836b96abe0db108b551c6f4a1b3c63de27a
+	source = tidra-bin-1.1.6-amd64.deb::https://github.com/yusifaliyevpro/tidra-app/releases/download/v1.1.6/Tidra_1.1.6_amd64.deb
+	sha256sums = 630ba5e362dc97a7db56dc7a479aeadb8fadc929c930009bf3d86bd47042eee3
 
 pkgname = tidra-bin
