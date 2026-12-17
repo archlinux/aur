@@ -1,6 +1,6 @@
 pkgbase = flexbv6-free-bin
 	pkgdesc = Free version of the FlexBV6 boardview software
-	pkgver = 6.0518
+	pkgver = 6.0554
 	pkgrel = 1
 	url = https://pldaniels.com/flexbv/
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = flexbv6-free-bin
 	conflicts = flexbv5-bin
 	conflicts = flexbv6-bin
 	conflicts = flexbv5-free-bin
-	source = flexbv-free-6.0518-linux-x86_64.tar.gz::https://pldaniels.com/flexbv6/releases/flexbv-free-6.0518-linux-x86_64.tar.gz
-	sha512sums = 29b18a3230a2b02587821af1d95bd86555f679d238a971f196d6cf1e7771112a3ad63b56cd011db36e9be485d7254b2c869a4636c2c097f8e2e5c4bb510b8c17
-	b2sums = 54b39fb477f60e05ea53c5f06025d2510a85e2a0364f7dc07eac8d9d2d67b9052c9af263d24f5f4fee4dac12a86d581b5b3fb22ea5a5107f2726c16fa3cd775b
+	source = flexbv-free-6.0554-linux-x86_64.tar.gz::https://pldaniels.com/flexbv6/releases/flexbv-free-6.0554-linux-x86_64.tar.gz
+	sha512sums = 20a58ae7993b6033ae4f86e9803c49f65ce5b6c6b5186382806df6713c490e3e4e20aff5638a53aafdb388d9199a1525e0f6fb4dfe16cbd8e3c66a6ff3983fa0
+	b2sums = 16e7dc2bd91c2fa0a0ccb37a0e8f070a86d593058845fb6273d88fc196cdaad298c84cdd975bc320446987f4fcc542a537d70b2349553400488d5cd12b44efab
 
 pkgname = flexbv6-free-bin
