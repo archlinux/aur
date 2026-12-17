@@ -4,7 +4,7 @@ _pkgauthor=JetpackDuba
 _pkgname=Gitnuro
 _execname=${_pkgname,,}
 pkgname=${_execname}-bin
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 _sourceversion=${pkgver%\.0}-${pkgver}
 pkgdesc='A FOSS Git multiplatform client for newbies and pros'
@@ -28,8 +28,8 @@ sha256sums=('40625c5934897ac2290c0ace5a24b72a7d62ce7cde305cefa92f82b8d5e1ddab'
             'c881f04e9af5eb3ec865656c91880748d503a0ce929d2a09e0a571629e43c240'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
             '03e534fb67226ea2983d15f4429b6e131cdb1786717a6e8c47fd9cfb9c467a81')
-sha256sums_x86_64=('b40c0e25e38b9443308ecf6d332c328c868246e9494769eb0d902260d2eb133f')
-sha256sums_aarch64=('f45a64e91e8a32cb92ea80ae93e38cb469406a6a5ddca453ea50f16fbb2511ab')
+sha256sums_x86_64=('48a19ee1fed04733c8b796b052fa774bfc245f5bec5f7384ebc0e54ed5a4aaad')
+sha256sums_aarch64=('39b9bf039ba289323120b6a65a247de8a9a52e9f5f488044dc204faaa214313b')
 
 prepare() {
   cd "${srcdir}/" || exit
