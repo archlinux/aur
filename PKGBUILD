@@ -4,7 +4,7 @@
 _appname=dragonfly
 _appauthor=dragonflydb
 pkgname=${_appname}-bin
-pkgver=2.2.0
+pkgver=2.2.1
 pkgrel=1
 pkgdesc="Dragonfly is a modern in-memory datastore, fully compatible with Redis and Memcached APIs"
 
@@ -28,8 +28,8 @@ sha256sums=('148d8c6c9981b82f66f3c53f3a6f99b4190fe47fe35db6303d0f28bfe2ade547'
             'ac7e5bfbf6e33de1140e1804374ca1e01c2b86215daf75b532d00bcdc04355ee'
             '1fc7b7cd3da8d9efc427b78116274a5c801feb5652b86a339521c2ab729e19be'
             'c2390e6ea09e629450946fb2c8b9875c447e7034c5174dd3e0286d6f9410003b')
-sha256sums_x86_64=('532f86e3a6b6ba87bad41a2600640f7b589d627200a074a26da6da558bec11d8')
-sha256sums_aarch64=('2b445556e03cb56df3e3410c36d8c35992d0ac7a8519f8bacbf2383bac50c4f6')
+sha256sums_x86_64=('1a2aa305387a8797218a8824be7d3af9f77961479f41c1453bc16fbc5aa3c88b')
+sha256sums_aarch64=('0cf7cb578a017235806ee7fd1e1ea35fce35c97817279cb720db378cb75451db')
 
 package() {
     install -Dm755 "${_appname}-${CARCH}" "${pkgdir}/usr/bin/${_appname}"
