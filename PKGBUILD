@@ -3,24 +3,25 @@
 # Issues and fixes: https://github.com/shbernal/aur-packages
 
 pkgname=rexon
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
-pkgdesc="Universal desktop environment manager for Linux: install/switch DE, themes, live wallpapers"
+pkgdesc="Desktops, themes, wallpapers and widgets in one place"
 arch=('x86_64')
 url="https://github.com/wehrwolfmann/rexon"
 license=('Apache-2.0' 'MPL-2.0' 'MIT' 'BSD-3-Clause' 'OFL-1.1')
-# Lowest engine versions the vendored protocol and plugin contract were checked against.
-_ww_min=0.6.3
-_owe_min=0.3.4
+# Lowest engine versions the vendored protocol and plugin contract were checked
+# against: waywallen 0.6.3, open-wallpaper-engine 0.3.4. Not used in depends:
+# waywallen-bin provides an unversioned waywallen, which pacman does not count
+# for a versioned dependency.
 depends=(
   glibc libgcc libstdc++ bash
   qt6-base qt6-declarative qt6-translations qt6-svg qt6-imageformats
-  qt6-webengine qt6-multimedia qt6-websockets qt6-grpc layer-shell-qt qt6ct
-  vulkan-icd-loader alsa-lib mpv wayland libglvnd dbus openssl polkit
+  qt6-webengine qt6-multimedia qt6-websockets qt6-grpc layer-shell-qt
+  vulkan-icd-loader alsa-lib mpv wayland libglvnd dbus dconf openssl polkit
   pacman-contrib hicolor-icon-theme noto-fonts noto-fonts-emoji
-  libarchive xorg-server-xvfb ffmpeg libva curl
-  "waywallen>=$_ww_min"
-  "open-wallpaper-engine>=$_owe_min"
+  libarchive ffmpeg libva curl
+  waywallen
+  open-wallpaper-engine
 )
 makedepends=(git glib2 rust cmake ninja protobuf qt6-shadertools
              'lito>=0.8.11' clang lld llvm glslang vulkan-headers libpulse
@@ -37,6 +38,8 @@ optdepends=(
   'kwin: KDE window decoration preview'
   'plasma-wallpaper-waywallen: live wallpapers on Plasma (Rexon installs it on KDE)'
   'waywallen-display: Wallpaper Engine scenes on X11 desktops without Plasma'
+  'xorg-server-xvfb: previews of Conky widgets and Plymouth themes'
+  'qt6ct: make other Qt apps follow the chosen style outside Plasma'
 )
 conflicts=(rexon-git)
 # cxx-qt builds its C++ with makepkg's CFLAGS; with LTO the static libraries
@@ -67,8 +70,8 @@ for _f in "${_qm_fonts[@]}"; do
 done
 unset _f
 validpgpkeys=('B4505C7C7841ECC12D7A0E9D0083083C32159A72') # Alexander Berg (Wehrwolfmann)
-sha256sums=('SKIP'
-            'SKIP'
+sha256sums=('a04fac8f9bd267aa2a24c96d9c9fc7cc080c62bc591ac684a3b87bd8b60124c2'
+            'e2be7ff53b4b21abd6c4ce518f7023ccdd56a6c99bd3280a5a4d811a051f172c'
             '3c6e3ffd275c96a220ae28ddb55b8c2b86b44ffecc1eeb6c8195c1536de4ac74'
             '07ed9055319f2adc50a16bc7e636fe1547ab745eb986e40b6384956dc1fc6cfd'
             '143e9b3d74c73e856478680149d51015e9cb37263510c6fce9e8c840166fb755'

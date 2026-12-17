@@ -1,6 +1,6 @@
 pkgbase = rexon
-	pkgdesc = Universal desktop environment manager for Linux: install/switch DE, themes, live wallpapers
-	pkgver = 0.1.3
+	pkgdesc = Desktops, themes, wallpapers and widgets in one place
+	pkgver = 0.1.4
 	pkgrel = 1
 	url = https://github.com/wehrwolfmann/rexon
 	install = rexon.install
@@ -42,13 +42,13 @@ pkgbase = rexon
 	depends = qt6-websockets
 	depends = qt6-grpc
 	depends = layer-shell-qt
-	depends = qt6ct
 	depends = vulkan-icd-loader
 	depends = alsa-lib
 	depends = mpv
 	depends = wayland
 	depends = libglvnd
 	depends = dbus
+	depends = dconf
 	depends = openssl
 	depends = polkit
 	depends = pacman-contrib
@@ -56,12 +56,11 @@ pkgbase = rexon
 	depends = noto-fonts
 	depends = noto-fonts-emoji
 	depends = libarchive
-	depends = xorg-server-xvfb
 	depends = ffmpeg
 	depends = libva
 	depends = curl
-	depends = waywallen>=0.6.3
-	depends = open-wallpaper-engine>=0.3.4
+	depends = waywallen
+	depends = open-wallpaper-engine
 	optdepends = yt-dlp: YouTube wallpapers
 	optdepends = yay: install AUR themes from the Appearance tab
 	optdepends = xdg-terminal-exec: correct default terminal for GLib launches
@@ -72,10 +71,12 @@ pkgbase = rexon
 	optdepends = kwin: KDE window decoration preview
 	optdepends = plasma-wallpaper-waywallen: live wallpapers on Plasma (Rexon installs it on KDE)
 	optdepends = waywallen-display: Wallpaper Engine scenes on X11 desktops without Plasma
+	optdepends = xorg-server-xvfb: previews of Conky widgets and Plymouth themes
+	optdepends = qt6ct: make other Qt apps follow the chosen style outside Plasma
 	conflicts = rexon-git
 	options = !lto
 	options = !debug
-	source = rexon::git+https://github.com/wehrwolfmann/rexon.git#tag=v0.1.3?signed
+	source = rexon::git+https://github.com/wehrwolfmann/rexon.git#tag=v0.1.4?signed
 	source = QmlMaterial::git+https://github.com/hypengw/QmlMaterial.git#commit=712fb288660c470e7883b590569f5ec06f25a24c
 	source = AYqN3ysX-model.enru.intgemm.alphas.bin.gz::https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-ru/student_base_AYqN3ysXRp2EGkEqeaA5Rg/exported/model.enru.intgemm.alphas.bin.gz
 	source = AYqN3ysX-vocab.enru.spm.gz::https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-ru/student_base_AYqN3ysXRp2EGkEqeaA5Rg/exported/vocab.enru.spm.gz
@@ -85,8 +86,8 @@ pkgbase = rexon
 	source = 712fb288660c-MaterialSymbolsRounded.wght_400.opsz_24.fill_1.woff2::https://media.githubusercontent.com/media/hypengw/QmlMaterial/712fb288660c470e7883b590569f5ec06f25a24c/assets/MaterialSymbolsRounded.wght_400.opsz_24.fill_1.woff2
 	source = 712fb288660c-MaterialSymbolsRounded.wght_400.opsz_24.woff2::https://media.githubusercontent.com/media/hypengw/QmlMaterial/712fb288660c470e7883b590569f5ec06f25a24c/assets/MaterialSymbolsRounded.wght_400.opsz_24.woff2
 	validpgpkeys = B4505C7C7841ECC12D7A0E9D0083083C32159A72
-	sha256sums = SKIP
-	sha256sums = SKIP
+	sha256sums = a04fac8f9bd267aa2a24c96d9c9fc7cc080c62bc591ac684a3b87bd8b60124c2
+	sha256sums = e2be7ff53b4b21abd6c4ce518f7023ccdd56a6c99bd3280a5a4d811a051f172c
 	sha256sums = 3c6e3ffd275c96a220ae28ddb55b8c2b86b44ffecc1eeb6c8195c1536de4ac74
 	sha256sums = 07ed9055319f2adc50a16bc7e636fe1547ab745eb986e40b6384956dc1fc6cfd
 	sha256sums = 143e9b3d74c73e856478680149d51015e9cb37263510c6fce9e8c840166fb755
