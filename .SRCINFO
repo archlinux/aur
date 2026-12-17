@@ -1,20 +1,24 @@
 pkgbase = discord-history-tracker-bin
-	pkgdesc = Desktop app & browser script that saves Discord chat history into a file, and an offline viewer that displays the file.(Prebuilt version)
-	pkgver = 47.4
-	pkgrel = 2
+	pkgdesc = Desktop app & browser script that saves Discord chat history into a file, and an offline viewer that displays the file.
+	pkgver = 47.5
+	pkgrel = 1
 	url = https://dht.chylex.com/
 	arch = x86_64
 	license = MIT
 	makedepends = gendesk
+	makedepends = imagemagick
 	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = hicolor-icon-theme
 	depends = zlib
-	provides = discord-history-tracker=47.4
+	provides = discord-history-tracker=47.5
 	conflicts = discord-history-tracker
 	options = !strip
-	source = discord-history-tracker-47.4.zip::https://github.com/chylex/Discord-History-Tracker/releases/download/v47.4/linux-x64.zip
-	source = discord-history-tracker-47.4.png::https://raw.githubusercontent.com/chylex/Discord-History-Tracker/v47.4/app/Resources/Icons/256.png
-	source = LICENSE-47.4.md::https://raw.githubusercontent.com/chylex/Discord-History-Tracker/v47.4/LICENSE.md
-	sha256sums = 5a0f668f9038ec2c67ecd57b03c9a4c9d0335df493b9057996bd53fca0b729d5
+	source = discord-history-tracker-47.5.zip::https://github.com/chylex/Discord-History-Tracker/releases/download/v47.5/linux-x64.zip
+	source = discord-history-tracker-47.5.png::https://raw.githubusercontent.com/chylex/Discord-History-Tracker/v47.5/app/Resources/Icons/256.png
+	source = LICENSE-47.5.md::https://raw.githubusercontent.com/chylex/Discord-History-Tracker/v47.5/LICENSE.md
+	sha256sums = d4f33ba07b6cb3f7de1b700cb4497c34702322ed5bb42671cbebe28dc52cc6bf
 	sha256sums = 44042026cb69b982e6161587f394ec7d17a02d240adfb11f996f15c0b1e2503a
 	sha256sums = d8c316ff6707f6cae3b874ed41b4c69c71d4aa52526abe4433927a0d06346115
 
