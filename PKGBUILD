@@ -5,7 +5,7 @@
 # makepkg --printsrcinfo > .SRCINFO
 
 pkgname=liquidlauncher-bin
-pkgver=0.7.1
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="A custom Minecraft launcher for LiquidBounce"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ options=('!strip' '!emptydirs')
 install=${pkgname}.install
 source_x86_64=("https://github.com/CCBlueX/LiquidLauncher/releases/download/v${pkgver}/liquidlauncher_${pkgver}_amd64.deb")
 source_aarch64=("https://github.com/CCBlueX/LiquidLauncher/releases/download/v${pkgver}/liquidlauncher_${pkgver}_arm64.deb")
-sha512sums_x86_64=('a89c74a65ec8c558ff976c39810ca2ef33af16a3c24dee69475f845b9b2b945681c66e7185a5163d8019121ef57732c5a132d91035926a10fd3ed4f14862a327')
-sha512sums_aarch64=('0a491952232cecfbb435c88617136f16fdd42c5550a4358fd25e7ed51d260a27c6e2665d8232d5a1fe71cf3713c45ce14c6537fa2f8640d8de1494250d067c13')
+sha512sums_x86_64=('1b92175e55a5ba8d2d97583677b3d09859c9b811b98fd0d519483d115302efe3b8f5701c3cafdeae1cefe85fcf9ed7eb3c0a0090099bc18c8cbe343ff648bb54')
+sha512sums_aarch64=('cfbc8a2ecade68c1445b0ae7a7c924741c1e7447fbcdf47042dff94918567c16b775c86a406fe463afd0a7270ae4f377de6980cf6e2a2ee72989bc249e6dbbb3')
 
 package(){
 	# Extract package data
