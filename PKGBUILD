@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=chrome-devtools-mcp
-pkgver=1.16.0
+pkgver=1.17.0
 pkgrel=1
 pkgdesc="MCP server for Chrome DevTools"
 arch=('any')
@@ -13,7 +13,7 @@ optdepends=(
 )
 options=('!debug')
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz")
-sha512sums=('d2dd5c19ceef27f9ac22f02a0a494b380ec03e985f4929307734223bbc186cb5e8243d5ab303df881a51dcadbbd62ff9ffa0de9fbb1e5c29e47971953b41b56b')
+sha512sums=('6a4e348a9dd0e61a7d538e43b5ae2728cd6b986d4f84a3bae89a10bd1d6309d7ea2bc9bf1d63f11215c2f4b653e1555e9c052436391f9d80a3ae2b17e77ac73e')
 
 latestver() {
   curl -fsSL "https://registry.npmjs.org/${pkgname}/latest" | jq -r '.version'
