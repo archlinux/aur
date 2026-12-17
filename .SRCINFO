@@ -19,7 +19,11 @@ pkgbase = sequoia-octopus-librnp
 	options = !lto
 	source = sequoia-octopus-librnp-1.12.0.tar.gz::https://gitlab.com/sequoia-pgp/sequoia-octopus-librnp/-/archive/v1.12.0/sequoia-octopus-librnp-v1.12.0.tar.gz
 	source = sequoia-octopus-librnp.hook
+	source = add-rnp_key_get_version.patch
+	source = rusqlite-0.37.patch
 	sha256sums = 33d349bc31d9797c157d945abfac67702890f09731fd72702468cbbdfacb5dce
 	sha256sums = aa2bda370a1e9b4a880e275291caac486db65095c34d013561d6127777589709
+	sha256sums = 9167ed4a3bf163501f44dde8623f1f2cd2c98904e40bea37a14109befec59726
+	sha256sums = de1d39c13ad96f1c76ba34c969fd064a7c590aabbdfc1788491e900571f9db47
 
 pkgname = sequoia-octopus-librnp

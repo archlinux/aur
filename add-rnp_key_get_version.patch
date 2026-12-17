@@ -1,0 +1,22 @@
+--- a/src/key.rs
++++ b/src/key.rs
+@@ -533,6 +533,19 @@
+     })
+ }
+ 
++// Version 0.18.0
++#[no_mangle] pub unsafe extern "C"
++fn rnp_key_get_version(key: *const RnpKey,
++                       version: *mut u32)
++                       -> RnpResult {
++    rnp_function!(rnp_key_get_version, crate::TRACE);
++    let key = assert_ptr_ref!(key);
++    let version = assert_ptr_mut!(version);
++
++    *version = (*key).version().into();
++    rnp_success!()
++}
++
+ #[no_mangle] pub unsafe extern "C"
+ fn rnp_key_get_creation(key: *const RnpKey,
+                         creation: *mut u32)

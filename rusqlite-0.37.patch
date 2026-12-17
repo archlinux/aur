@@ -1,0 +1,124 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -33,7 +33,7 @@
+ num_cpus = "1"
+ rand = { version = "0.8", default-features = false, features = ["std", "std_rng"] }
+ rand_distr = { version = "0.4", default-features = false }
+-rusqlite = ">=0.29, <0.44"
++rusqlite = ">=0.29, <0.38"
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+ sequoia-openpgp = { version = "2", default-features = false }
+@@ -49,7 +49,7 @@
+ sequoia-ipc = { version = "0.36", default-features = false }
+ 
+ [target.'cfg(windows)'.dependencies]
+-rusqlite = { version = ">=0.29, <0.44", features = ["bundled"] }
++rusqlite = { version = ">=0.29, <0.38", features = ["bundled"] }
+ 
+ [lib]
+ crate-type = ["cdylib"]
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1045,12 +1045,6 @@
+ checksum = "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2"
+ 
+ [[package]]
+-name = "foldhash"
+-version = "0.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
+-
+-[[package]]
+ name = "form_urlencoded"
+ version = "1.2.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -1273,7 +1267,7 @@
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1"
+ dependencies = [
+- "foldhash 0.1.5",
++ "foldhash",
+ ]
+ 
+ [[package]]
+@@ -1281,17 +1275,14 @@
+ version = "0.17.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
+-dependencies = [
+- "foldhash 0.2.0",
+-]
+ 
+ [[package]]
+ name = "hashlink"
+-version = "0.12.3"
++version = "0.10.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8fe4badf6aa94b0c8888a01da97c6c5b5757556ca683880f3bc77ff3ca3d2aae"
++checksum = "7382cf6263419f2d8df38c55d7da83da5c18aef87fc7a7fc1fb1e344edfe14c1"
+ dependencies = [
+- "hashbrown 0.17.2",
++ "hashbrown 0.15.5",
+ ]
+ 
+ [[package]]
+@@ -1856,9 +1847,9 @@
+ 
+ [[package]]
+ name = "libsqlite3-sys"
+-version = "0.40.0"
++version = "0.35.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b06e69070b7e12262b0cd90832f0a7396f142a2b330181255562decf9f0c6215"
++checksum = "133c182a6a2c87864fe97778797e46c7e999672690dc9fa3ee8e241aa4a9c13f"
+ dependencies = [
+  "cc",
+  "pkg-config",
+@@ -2575,19 +2566,10 @@
+ ]
+ 
+ [[package]]
+-name = "rsqlite-vfs"
+-version = "0.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "353b74f9810d5b085b6c42c9d86a5f0fdb795553235cdd48753b32e3809d18a7"
+-dependencies = [
+- "thiserror",
+-]
+-
+-[[package]]
+ name = "rusqlite"
+-version = "0.43.0"
++version = "0.37.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f172c4812a19b26d1c23cdb0070e69db335503dfa378b910eb857386e5b8beba"
++checksum = "165ca6e57b20e1351573e3729b958bc62f0e48025386970b6e4d29e7a7e71f3f"
+ dependencies = [
+  "bitflags",
+  "fallible-iterator",
+@@ -2595,7 +2577,6 @@
+  "hashlink",
+  "libsqlite3-sys",
+  "smallvec",
+- "sqlite-wasm-rs",
+ ]
+ 
+ [[package]]
+@@ -3204,16 +3185,6 @@
+ checksum = "3a0219bd7d979d58245a4f41f695e1ac9f8befdffadd7f61f1bae9e39abc6620"
+ 
+ [[package]]
+-name = "sqlite-wasm-rs"
+-version = "0.6.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a6cd504cecbfe7eef649988840f9a6cb768d11085efec138f8e99f160632d867"
+-dependencies = [
+- "cc",
+- "rsqlite-vfs",
+-]
+-
+-[[package]]
+ name = "stable_deref_trait"
+ version = "1.2.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
