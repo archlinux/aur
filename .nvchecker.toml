@@ -1,0 +1,5 @@
+[foundation-bin]
+source = "github"
+github = "mirkobrombin/foundation-lang"
+use_latest_release = true
+prefix = "v"
