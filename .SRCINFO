@@ -1,0 +1,26 @@
+pkgbase = iput-bin
+	pkgdesc = iPod sync tool for music and music videos
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/atmosphera-dev/iput
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = qt6-base>=6.8
+	depends = qt6-declarative>=6.8
+	depends = qt6-dbusqml>=1.1.2
+	depends = qt6-svg
+	depends = libgpod
+	depends = taglib>=2.0
+	depends = sqlite
+	depends = ffmpeg
+	depends = glib2
+	depends = udisks2
+	provides = iput=0.1.0
+	conflicts = iput
+	conflicts = iput-git
+	options = !strip
+	options = !debug
+	source = https://github.com/atmosphera-dev/iput/releases/download/v0.1.0/iput-0.1.0-linux-x86_64.tar.gz
+	sha256sums = 04fdf64b2f596d16b2b7feb9497b2d4a82d07751b730d6dfb0cee1b680bbc691
+
+pkgname = iput-bin
