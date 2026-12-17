@@ -1,6 +1,6 @@
 pkgbase = sarbs-dwm-git
 	pkgdesc = Sergi's build of dwm (Teil von SARBS)
-	pkgver = 2026.12.02.r2015.g633285a
+	pkgver = 2026.12.17.r2016.g9cf8f06
 	pkgrel = 1
 	url = https://codeberg.org/Sergius/dwm
 	arch = x86_64

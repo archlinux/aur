@@ -2,7 +2,7 @@
 
 _pkgname=dwm
 pkgname=sarbs-dwm-git
-pkgver=2026.12.02.r2015.g633285a
+pkgver=2026.12.17.r2016.g9cf8f06
 pkgrel=1
 pkgdesc="Sergi's build of dwm (Teil von SARBS)"
 arch=('x86_64')
