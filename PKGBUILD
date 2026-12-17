@@ -1,6 +1,6 @@
 # Maintainer: Xavier Pedraza <xpedraza542@gmail.com>
 _stable=892
-_build=996
+_build=1000
 _base=chromapper
 pkgname="${_base}-dev-bin"
 pkgver="0.14.${_build}"
@@ -23,7 +23,7 @@ source=(
 )
 sha256sums=(
     "f4c4f2199a8b4fed4c5cd296105232b5f8ef013ab51a0f402421613352e5ae5c" 
-    "212a0e837dcf6bee792ffd6682e00b5d3ca7551cb41beda18cf7ad161ec24122"
+    "ae0b7dcf0d77ac43c11f56f4e5e7dbc021b6c9a1b3fe7daa4ce105233e4be540"
     "533bdae8c7e95a94a4941a01de5f0ee94684ac2119d7297e4f5abe950ec64e80"
     "SKIP"
 )
