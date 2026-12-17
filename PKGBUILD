@@ -1,11 +1,11 @@
 # Maintainer: novesce <120620395+novesce@users.noreply.github.com>
 pkgname=liney-bin
-pkgver=1.3.24
+pkgver=1.3.25
 pkgrel=1
 pkgdesc='Unofficial LINE desktop client for Linux, packaged from the upstream Liney release'
 arch=('x86_64')
 url='https://github.com/Cytech-Team/Liney'
-license=('LicenseRef-TLL-1.0')
+license=('LicenseRef-TLL-1.1')
 depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'glib2' 'glibc'
          'gtk3' 'libcups' 'libgcc' 'libnotify' 'libpipewire' 'libsecret'
          'libstdc++' 'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext'
@@ -22,7 +22,7 @@ _deb="Liney-${pkgver}-amd64.deb"
 _license="Liney-${pkgver}-LICENSE"
 source=("$url/releases/download/v$pkgver/$_deb"
         "$_license::https://raw.githubusercontent.com/Cytech-Team/Liney/v$pkgver/LICENSE")
-sha256sums=('b1fbce1d8c36299593ff1ae33c97ec216ccfec5af6b812fb1bb0e5d1a417b444' '9f0db73b7644a3628dcc9cf4728ce2a098b598a967a55a3988c750f78586fb0f')
+sha256sums=('a60a73958a37cbfc62cf32ee8c9c9bcb21d1d4e258d8a33f329cc0e14bef1fbe' 'b5097c45019b7a75b1f95772aef9a58445ff0e0882f49bec19b17ebfc6fbb103')
 noextract=("$_deb")
 
 package() {
