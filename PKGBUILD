@@ -1,6 +1,6 @@
 # Maintainer: Feydreva <feydreva.aur at paradize dot io>
 pkgname=winamax-bin
-pkgver=5.3.1
+pkgver=5.3.2
 pkgrel=1
 pkgdesc="Winamax Poker"
 arch=('x86_64')
@@ -8,8 +8,8 @@ url="https://www.winamax.fr"
 license=('custom')
 depends=(libxtst nss mesa alsa-lib)
 optdepends=(libappindicator-gtk3)
-source=("https://dl.winamax.fr/client/electron/linux/all/winamax-5.3.1.deb")
-sha256sums=('82ab22f7775cb4e7b56cb2a0285991142dfd335ed35c5ca7994970c691d2f643')
+source=("https://dl.winamax.fr/client/electron/linux/all/winamax-5.3.2.deb")
+sha256sums=('9baa4fb346ddadc5f0f4918049d614e90c5c5cdddbc70d32757b2869b56b0eb2')
 options=('!debug')
 package() {
   export LANG=C.UTF-8
