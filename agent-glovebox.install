@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 post_install() {
-  echo 'Sessions require the glovebox-cell runtime, which has no Arch package.'
+  echo 'Sessions require the glovebox-runtime package, which has no Arch package.'
 }
 
 post_upgrade() {
