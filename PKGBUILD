@@ -19,6 +19,9 @@ depends=(
     #'gtk3'
     #'openssl-1.0'
 )
+# Prebuilt binaries: nothing to strip, no debug symbols to split out (makepkg's default
+# 'debug' otherwise runs gdb-add-index on every bundled file and builds an empty -debug package).
+options=('!strip' '!debug')
 source=("https://github.com/ActivityWatch/activitywatch/releases/download/v${pkgver}/activitywatch-v${pkgver}-linux-x86_64.zip")
 md5sums=('a712224e086a22f77d82fc2d13aec35f')
 
