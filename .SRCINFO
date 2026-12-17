@@ -1,6 +1,6 @@
 pkgbase = metro2-bin
 	pkgdesc = Create and validate Metro 2 credit reporting files
-	pkgver = 0.10.5
+	pkgver = 0.10.6
 	pkgrel = 1
 	url = https://github.com/moov-io/metro2
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = metro2-bin
 	provides = metro2
 	conflicts = metro2
 	options = !debug
-	source = metro2-bin-0.10.5-LICENSE::https://raw.githubusercontent.com/moov-io/metro2/v0.10.5/LICENSE
+	source = metro2-bin-0.10.6-LICENSE::https://raw.githubusercontent.com/moov-io/metro2/v0.10.6/LICENSE
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
-	source_x86_64 = metro2-bin-0.10.5-x86_64::https://github.com/moov-io/metro2/releases/download/v0.10.5/metro2-linux-amd64
-	sha256sums_x86_64 = 3e1dbd549ca2a6afa4979ad19e8414337371490b6ea46e865120b448a2ffc5aa
+	source_x86_64 = metro2-bin-0.10.6-x86_64::https://github.com/moov-io/metro2/releases/download/v0.10.6/metro2-linux-amd64
+	sha256sums_x86_64 = 5df09ed42ee3e98a22048e070be56bd4bca91b4c73ea5bc66ae4d2c427292ba1
 
 pkgname = metro2-bin
