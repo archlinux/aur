@@ -1,6 +1,6 @@
 pkgbase = poenskelisten-bin
 	pkgdesc = Self-hosted wishlist sharing and gift coordination
-	pkgver = 2.7.0
+	pkgver = 2.8.0
 	pkgrel = 1
 	url = https://github.com/aunefyren/poenskelisten
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = poenskelisten-bin
 	provides = poenskelisten
 	conflicts = poenskelisten
 	options = !debug
-	source_x86_64 = poenskelisten-bin-2.7.0-x86_64.tar.gz::https://github.com/aunefyren/poenskelisten/releases/download/v2.7.0/poenskelisten-v2.7.0-linux-amd64.tar.gz
-	sha256sums_x86_64 = dd1db87094be4f5af6c579feccb3602f0925ede57da428f2079c972ad1688ba5
-	source_aarch64 = poenskelisten-bin-2.7.0-aarch64.tar.gz::https://github.com/aunefyren/poenskelisten/releases/download/v2.7.0/poenskelisten-v2.7.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = db69e11a9a6bf22af176c2db1669c72fa0314998926125903bf555b50c18e5d0
+	source_x86_64 = poenskelisten-bin-2.8.0-x86_64.tar.gz::https://github.com/aunefyren/poenskelisten/releases/download/v2.8.0/poenskelisten-v2.8.0-linux-amd64.tar.gz
+	sha256sums_x86_64 = 641e60effd3ad496d43be53aefce03059268df483b0923f7d2720dfb29125de3
+	source_aarch64 = poenskelisten-bin-2.8.0-aarch64.tar.gz::https://github.com/aunefyren/poenskelisten/releases/download/v2.8.0/poenskelisten-v2.8.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 4b154485b3723de9dff9c18924c7d1595863b72a5dfd01d396d0932886cc3a9a
 
 pkgname = poenskelisten-bin
