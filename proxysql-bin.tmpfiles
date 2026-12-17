@@ -1,1 +1,2 @@
 d /var/lib/proxysql 0770 proxysql proxysql -
+z /etc/proxysql.cnf 0640 root proxysql -

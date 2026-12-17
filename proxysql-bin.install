@@ -2,9 +2,9 @@ post_install() {
   # systemd-sysusers and systemd-tmpfiles automatically handle:
   # - Creating the proxysql system user
   # - Creating /var/lib/proxysql directory with correct permissions
+  # - Setting root:proxysql ownership and 0640 mode on /etc/proxysql.cnf
 
-  # Set ownership on configuration file
-  chown root:proxysql /etc/proxysql.cnf
+  # Set mode here; tmpfiles sets ownership after sysusers creates the group.
   chmod 640 /etc/proxysql.cnf
 
   echo "==> ProxySQL has been installed."

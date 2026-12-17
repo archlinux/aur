@@ -1,7 +1,7 @@
 # Maintainer: William Varmus <0@willvar.tw>
 
 pkgname=proxysql-bin
-pkgver=3.0.13
+pkgver=3.0.14
 pkgrel=1
 pkgdesc='High-performance MySQL proxy with query routing, caching, and load balancing'
 arch=('x86_64')
@@ -16,9 +16,9 @@ install="${pkgname}.install"
 source=("proxysql_${pkgver}-ubuntu24_amd64.deb::https://github.com/sysown/proxysql/releases/download/v${pkgver}/proxysql_${pkgver}-ubuntu24_amd64.deb"
         "${pkgname}.sysusers"
         "${pkgname}.tmpfiles")
-sha256sums=('d7dff1cf5efc05c10ab385ef25f925be6036901084548888743456cf2fee44bb'
+sha256sums=('a90185bcd14155a8b8f37b1c1073d040510699aa1d494eedd1d215a9bcdf9836'
             'b02df38d60e58d221a8143c6cc67046d2f23aa8fad2ccd8634629065e6ca3eb8'
-            '1bd718424a1d5cc52d2c7b789254b6ee147532da801090aa0448ba28a9dbc1ca')
+            '4ae70c531574127046694bf1c9d6e66509d9d270cb5dd16e8c4d5f3eabd959cc')
 
 prepare() {
   cd "${srcdir}"

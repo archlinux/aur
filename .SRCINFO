@@ -1,6 +1,6 @@
 pkgbase = proxysql-bin
 	pkgdesc = High-performance MySQL proxy with query routing, caching, and load balancing
-	pkgver = 3.0.13
+	pkgver = 3.0.14
 	pkgrel = 1
 	url = https://proxysql.com/
 	install = proxysql-bin.install
@@ -12,11 +12,11 @@ pkgbase = proxysql-bin
 	provides = proxysql
 	conflicts = proxysql
 	backup = etc/proxysql.cnf
-	source = proxysql_3.0.13-ubuntu24_amd64.deb::https://github.com/sysown/proxysql/releases/download/v3.0.13/proxysql_3.0.13-ubuntu24_amd64.deb
+	source = proxysql_3.0.14-ubuntu24_amd64.deb::https://github.com/sysown/proxysql/releases/download/v3.0.14/proxysql_3.0.14-ubuntu24_amd64.deb
 	source = proxysql-bin.sysusers
 	source = proxysql-bin.tmpfiles
-	sha256sums = d7dff1cf5efc05c10ab385ef25f925be6036901084548888743456cf2fee44bb
+	sha256sums = a90185bcd14155a8b8f37b1c1073d040510699aa1d494eedd1d215a9bcdf9836
 	sha256sums = b02df38d60e58d221a8143c6cc67046d2f23aa8fad2ccd8634629065e6ca3eb8
-	sha256sums = 1bd718424a1d5cc52d2c7b789254b6ee147532da801090aa0448ba28a9dbc1ca
+	sha256sums = 4ae70c531574127046694bf1c9d6e66509d9d270cb5dd16e8c4d5f3eabd959cc
 
 pkgname = proxysql-bin
