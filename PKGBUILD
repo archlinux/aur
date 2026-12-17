@@ -1,7 +1,7 @@
 # Maintainer: MojArch
 
 pkgname=opera-developer
-pkgver=143.0.6102.0
+pkgver=143.0.6113.0
 pkgrel=1
 pkgdesc='Fast, secure, easy-to-use web browser (Developer Stream)'
 arch=('x86_64')
@@ -58,7 +58,7 @@ optdepends=(
     'upower'
 )
 
-_nwjs_ffmpeg_version=0.121.0
+_nwjs_ffmpeg_version=0.122.0
 _upstream_deb_pkg='opera-developer'
 _debfile="${_upstream_deb_pkg}_${pkgver}_amd64.deb"
 _deburl="https://get.opera.com/pub/opera-developer/${pkgver}/linux/${_debfile}"
@@ -71,10 +71,10 @@ source=(
     "nwjs-ffmpeg-${_ffmpeg_zip}::https://github.com/nwjs-ffmpeg-prebuilt/nwjs-ffmpeg-prebuilt/releases/download/${_nwjs_ffmpeg_version}/${_ffmpeg_zip}"
 )
 
-sha256sums=('c7484887790a44ae794aae749768eb865bc3deaf148da4937cb0c6ff946e2b2c'
+sha256sums=('0c3e1184ef2eb3731b2db5495713615796995b4f47f75066f2b2af122f576b28'
             '508512464e24126fddfb2c41a1e2e86624bdb0c0748084b6a922573b6cf6b9c5'
             '99fc0d2822edd14e234d451995db47148125e4580221a292598959421d131231'
-            '38fc9c42f528da48cec2b20dc73fc109a0095ead15e23d62ad47e20f75ad0ab6')
+            '8b3b079a6e89b9cc24d1116c248fc275a01c03ea1f83ea76d7771f265fca515f')
 
 prepare() {
     sed -e 's|%pkgname%|opera-developer|g' \
