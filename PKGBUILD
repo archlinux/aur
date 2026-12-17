@@ -1,6 +1,6 @@
 # Maintainer: Teez <dmedoro13@gmail.com>
 pkgname=crux-shell
-pkgver=0.4.9
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="A personal QuickShell desktop shell for Hyprland"
 arch=('any')
@@ -19,6 +19,8 @@ depends=(
   'bluez-utils'
   'python'
   'git'
+  # without it PipeWire leaves crux with a realtime limit of 0, which every app it launches inherits and can be killed by
+  'rtkit'
 )
 optdepends=(
   'grim: settings-panel/verification screenshots'
@@ -41,7 +43,7 @@ optdepends=(
 conflicts=('crux-shell-git')
 backup=('etc/sudoers.d/crux-dns')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('2dcb2bec80d88448ac85bf216eecef5ee441f5c4c266f06ac15943c1a8cefb01')
+sha256sums=('9f370c93db63d687e3f9fde8c523adb9108d906b5c5c21190e97fb7abdd56b83')
 
 package() {
   cd "$pkgname-$pkgver"
