@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-ja
 	pkgdesc = Japanese language pack for Firefox Nightly
-	pkgver = 164.0a1.20261216.095257
+	pkgver = 164.0a1.20261216.214702
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-ja
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-ja-164.0a1.20261216.095257.xpi
-	source = firefox-nightly-i18n-ja-164.0a1.20261216.095257.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.ja.langpack.xpi
-	sha256sums = 3eee1858a23bd4d87f1621620315ea6916707790ec2133f5fa13753abd9f2b4b
+	noextract = firefox-nightly-i18n-ja-164.0a1.20261216.214702.xpi
+	source = firefox-nightly-i18n-ja-164.0a1.20261216.214702.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.ja.langpack.xpi
+	sha256sums = 17fe12c1672cf1f7fe2fa9be5230b522d914396f6ded9a5f7543c46706bd15c7
 
 pkgname = firefox-nightly-i18n-ja
