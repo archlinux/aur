@@ -1,6 +1,6 @@
 pkgbase = emergent-bin
 	pkgdesc = Event-driven workflow engine using publish-subscribe primitives
-	pkgver = 0.17.0
+	pkgver = 0.18.0
 	pkgrel = 1
 	url = https://github.com/Govcraft/emergent
 	arch = x86_64
@@ -10,13 +10,13 @@ pkgbase = emergent-bin
 	provides = emergent
 	conflicts = emergent
 	validpgpkeys = EDAAD3730AB9855765E57445965785C9F837377C
-	source_x86_64 = https://github.com/Govcraft/emergent/releases/download/v0.17.0/emergent-0.17.0-x86_64-unknown-linux-gnu.tar.gz
-	source_x86_64 = https://github.com/Govcraft/emergent/releases/download/v0.17.0/emergent-0.17.0-x86_64-unknown-linux-gnu.tar.gz.asc
-	sha256sums_x86_64 = 96f3d0ddbcec8b5f2cba52621e691d1c8f6f8bd34d15c9224358b7d8459c2b92
+	source_x86_64 = https://github.com/Govcraft/emergent/releases/download/v0.18.0/emergent-0.18.0-x86_64-unknown-linux-gnu.tar.gz
+	source_x86_64 = https://github.com/Govcraft/emergent/releases/download/v0.18.0/emergent-0.18.0-x86_64-unknown-linux-gnu.tar.gz.asc
+	sha256sums_x86_64 = a4458a3f01a326e39ac5edf75b9493c4310ef8308d53689a01da32b062fe71bd
 	sha256sums_x86_64 = SKIP
-	source_aarch64 = https://github.com/Govcraft/emergent/releases/download/v0.17.0/emergent-0.17.0-aarch64-unknown-linux-gnu.tar.gz
-	source_aarch64 = https://github.com/Govcraft/emergent/releases/download/v0.17.0/emergent-0.17.0-aarch64-unknown-linux-gnu.tar.gz.asc
-	sha256sums_aarch64 = 91a9839d3b7d40d1c34ed689638997104e007d344a6ba276620c4b53c3213261
+	source_aarch64 = https://github.com/Govcraft/emergent/releases/download/v0.18.0/emergent-0.18.0-aarch64-unknown-linux-gnu.tar.gz
+	source_aarch64 = https://github.com/Govcraft/emergent/releases/download/v0.18.0/emergent-0.18.0-aarch64-unknown-linux-gnu.tar.gz.asc
+	sha256sums_aarch64 = cd0887c485104648de80e2f6d5bab40f99d51ce413912de4415f41cf23d82494
 	sha256sums_aarch64 = SKIP
 
 pkgname = emergent-bin
