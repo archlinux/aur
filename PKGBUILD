@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-rs-bin
 pkgdesc="Modal text editor for writers written in Rust"
 
-pkgver=0.1.102
+pkgver=0.1.103
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,8 +30,8 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
 sha256sums=('b9e22da70f0fc935749feb6440d2725fad63bf95559cf90e5328464483cc520f')
-sha256sums_x86_64=('acaeb7fc88018a68985919e88e1c0fd30666ef66d60ffbdd1fa2a40a33e9ee3f')
-sha256sums_aarch64=('54772d283463c8b20b69dd8534c4e2120d2c44e54dab61dbb38087c229421f8d')
+sha256sums_x86_64=('3bbb6fccb4c43f0da3fe481c5f5d6e0b3cdeac85ae98f1922189bdfa87d77722')
+sha256sums_aarch64=('4f2b3135a4034b4c0c6f77ca767ee5944e8e6e0067992f8e2bf78608e8f77c79')
 
 
 package() {

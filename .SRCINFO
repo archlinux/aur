@@ -1,6 +1,6 @@
 pkgbase = scribe-rs-bin
 	pkgdesc = Modal text editor for writers written in Rust
-	pkgver = 0.1.102
+	pkgver = 0.1.103
 	pkgrel = 1
 	url = https://github.com/isene/scribe
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = scribe-rs-bin
 	provides = scribe
 	conflicts = scribe-rs
 	options = !strip
-	source = README-0.1.102.md::https://raw.githubusercontent.com/isene/scribe/v0.1.102/README.md
+	source = README-0.1.103.md::https://raw.githubusercontent.com/isene/scribe/v0.1.103/README.md
 	sha256sums = b9e22da70f0fc935749feb6440d2725fad63bf95559cf90e5328464483cc520f
-	source_x86_64 = scribe-x86_64-0.1.102::https://github.com/isene/scribe/releases/download/v0.1.102/scribe-linux-x86_64
-	sha256sums_x86_64 = acaeb7fc88018a68985919e88e1c0fd30666ef66d60ffbdd1fa2a40a33e9ee3f
-	source_aarch64 = scribe-aarch64-0.1.102::https://github.com/isene/scribe/releases/download/v0.1.102/scribe-linux-aarch64
-	sha256sums_aarch64 = 54772d283463c8b20b69dd8534c4e2120d2c44e54dab61dbb38087c229421f8d
+	source_x86_64 = scribe-x86_64-0.1.103::https://github.com/isene/scribe/releases/download/v0.1.103/scribe-linux-x86_64
+	sha256sums_x86_64 = 3bbb6fccb4c43f0da3fe481c5f5d6e0b3cdeac85ae98f1922189bdfa87d77722
+	source_aarch64 = scribe-aarch64-0.1.103::https://github.com/isene/scribe/releases/download/v0.1.103/scribe-linux-aarch64
+	sha256sums_aarch64 = 4f2b3135a4034b4c0c6f77ca767ee5944e8e6e0067992f8e2bf78608e8f77c79
 
 pkgname = scribe-rs-bin
