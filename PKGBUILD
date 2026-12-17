@@ -4,7 +4,7 @@ _repo=dux-greeter
 _binname=dms-greeter
 
 pkgname=dux-greeter-bin
-pkgver=2.1.2
+pkgver=2.2.0
 pkgrel=1
 pkgdesc='Greetd login screen with the Dux Shell aesthetic (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -40,13 +40,13 @@ source_x86_64=("${_binname}-${arch[0]}-${pkgver}.gz::${_urlrel}/${_binname}-linu
 source_aarch64=("${_binname}-${arch[1]}-${pkgver}.gz::${_urlrel}/${_binname}-linux-${_barch[1]}.gz")
 
 sha256sums=('0c4c01a73eb7d2d1286a7e60e580dd53b605636dc46a57c9c3318e8e23efc676'
-            '40331d18c29600ea9858d6e78099a80044b5a1b2dfc5d5201120b48876d1155d'
+            '091855dc2d5c2084a49d418389c35ed445df1eefaa1b176635a61bfc63671b83'
             '3dc267a18f22d06f595a80fb77275db56fe88c48b838db364ba3a1d307572a50'
             '0376981f71a7331e3a8e5fdf71628f8c0e3881328969011f31fc1da6d54036c0'
             '1697f1cf527a911d08b7cd4dd935727ecc22cc2707819a5ef6253a2d59faee2b'
-            'fac4f302a8551ec39d400f5d92ce596a68cf0112349ba9f51842fbe539f4dec6')
-sha256sums_x86_64=('61d70aa875e136f5124c67fe8517ac139ec61c88fb0b6b879b6c7f7e9e93dc95')
-sha256sums_aarch64=('fc39875dbe9c7ef53da46edef057fb2008aea47e8c7a969eabc005cd5257370e')
+            '7a040d8d05d3e0813d2405ab4a163387944f48148a0578aadc438bca36be86fc')
+sha256sums_x86_64=('c9459d8a5c91aa59e19820259e210aceba826f473f6d31fd328e9d144a26f1d6')
+sha256sums_aarch64=('827f6ef99e844ac295f99aa8d8d1e53c854a8784ca3ecf8ef2269bf197bf94bd')
 
 package() {
   cd "${srcdir}" || exit 1
