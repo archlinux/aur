@@ -1,6 +1,6 @@
 # Maintainer: galak9 <alterk@qq.com>
 pkgname=qoder-cli-cn-bin
-pkgver=1.1.114
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="Qoder CLI (CN version) - An agentic AI coding tool built for command-line developers"
 arch=('x86_64' 'aarch64')
@@ -29,8 +29,8 @@ sha256sums=('b3c2f69ca7701015b1a7a2f7fa335aba917e7658129bee10fa96d066ba305bda'
             '563610c8624be209fa8353b8b64b6371532400dc43a4139895ec8dc445db7da1'
             '35b2db9d976fd8ac3ec609d0ac4d13c5f47598c25d7a299a16ddd4a2d430cf31'
             'acbcecde9ec8b3843b17f6a8b374babd62505bbc53277d50c2ec0399ec10809b')
-sha256sums_x86_64=('e076a085c2288b82a6f7909a59bf1de37c20563e0b7f7ddb33cc3cb154743010')
-sha256sums_aarch64=('427b1ab58acb2869167ede321228e3c2fc5771f095ebea6b433a582c848ad558')
+sha256sums_x86_64=('b7cdfba1d055bb2244593e1e4022e673a415a3f895a2220518cdcdb02be74a72')
+sha256sums_aarch64=('44e597ea0f0a3123aa5c64f5b59de68fccaaa4eae4d3dcf0621e8fff653e4f77')
 
 package() {
   install -Dm755 "${srcdir}/qoderclicn" "${pkgdir}/usr/bin/qoderclicn"
