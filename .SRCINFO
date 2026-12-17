@@ -1,6 +1,6 @@
 pkgbase = mpz
 	pkgdesc = Music player for the large local collections
-	pkgver = 2.1.9
+	pkgver = 2.1.10
 	pkgrel = 0
 	url = https://github.com/olegantonyan/mpz
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = mpz
 	depends = libebur128
 	depends = sqlite3
 	provides = mpz
-	source = mpz-2.1.9-0.zip::https://github.com/olegantonyan/mpz/archive/2d2f2ea294b91d1c0fcef306b2c3390084299ec7.zip
-	sha256sums = 22c254127d053e320bea5657c7bcc939b2eded05db78096825876e84d9841d2a
+	source = mpz-2.1.10-0.zip::https://github.com/olegantonyan/mpz/archive/1a4f6eb2f3913321715730a32afe3e9825956fee.zip
+	sha256sums = ad6b74910288bd0b3ff8315909d916039de69ec7e3b0866c345dd8ccbf7e1cf7
 
 pkgname = mpz

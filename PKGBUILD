@@ -2,7 +2,7 @@
 # Contributor: Oleg Antonyan <oleg.b.antonyan@gmail.com>
 
 pkgname=mpz
-pkgver=2.1.9
+pkgver=2.1.10
 pkgrel=0
 pkgdesc='Music player for the large local collections'
 arch=('x86_64')
@@ -11,11 +11,11 @@ license=('GPL3')
 depends=('qt6-multimedia' 'qt6-svg' 'hicolor-icon-theme' 'yaml-cpp' 'taglib' 'libmpdclient' 'cpptrace' 'libebur128' 'sqlite3')
 makedepends=('cmake')
 provides=('mpz')
-source=("$pkgname-$pkgver-$pkgrel.zip::https://github.com/olegantonyan/mpz/archive/2d2f2ea294b91d1c0fcef306b2c3390084299ec7.zip")
-sha256sums=('22c254127d053e320bea5657c7bcc939b2eded05db78096825876e84d9841d2a')
+source=("$pkgname-$pkgver-$pkgrel.zip::https://github.com/olegantonyan/mpz/archive/1a4f6eb2f3913321715730a32afe3e9825956fee.zip")
+sha256sums=('ad6b74910288bd0b3ff8315909d916039de69ec7e3b0866c345dd8ccbf7e1cf7')
 
 build() {
-    cd mpz-2d2f2ea294b91d1c0fcef306b2c3390084299ec7
+    cd mpz-1a4f6eb2f3913321715730a32afe3e9825956fee
 
     rm -rf build
     mkdir build
@@ -33,7 +33,7 @@ build() {
 }
 
 package() {
-    cd mpz-2d2f2ea294b91d1c0fcef306b2c3390084299ec7
+    cd mpz-1a4f6eb2f3913321715730a32afe3e9825956fee
 
     cd build
     DESTDIR="$pkgdir" cmake --install .
