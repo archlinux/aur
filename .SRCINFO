@@ -1,6 +1,6 @@
 pkgbase = companion
 	pkgdesc = Control software for the Elgato Streamdeck with a focus on broadcasting.
-	pkgver = 5.1.3
+	pkgver = 5.1.4
 	pkgrel = 1
 	url = https://github.com/bitfocus/companion
 	install = companion.install
@@ -16,11 +16,11 @@ pkgbase = companion
 	depends = nss
 	depends = hicolor-icon-theme
 	depends = libusb
-	source = companion-5.1.3::git+https://github.com/bitfocus/companion.git#tag=v5.1.3
+	source = companion-5.1.4::git+https://github.com/bitfocus/companion.git#tag=v5.1.4
 	source = bitfocus-companion.desktop
-	sha256sums = fe40e5dfdf1c3370c4e2f5da16fa8b08654bd4173f4aa36ad42fd456ddc7f647
+	sha256sums = 6167f980ba5f90ed0542dd92458393cde5d7338e6c1cbe734219e4526e9cfc9e
 	sha256sums = 65289895360dae94dd710e6804709c1e3f95e6bc275b1621cb88eb8a7cbd348f
-	b2sums = cde6d6339f5c49ec2fe72f16006baa56b63a1026fcb47b5fbf0b89bcaf9cd7b499d88d781aedb1fe46df246429ec199496c769216929ca4ae0d6f7c02a313276
+	b2sums = cd6ef8f5d85acfb4b74f75b6e53bc130c4e12485d5379da94b10271bf797dc9efa590f284c4fd2d73e776f7c2931c9c1575691068c8b40aa3b3d9afbfa444191
 	b2sums = 718976c7c24fa0a2a8979a6704b36650ebe71e87edec944c1cc745cfa0e7e5aba7211efb3408b1bf12dc0065f838ed976bea75a818d5abefa23471e2e4354882
 
 pkgname = companion
