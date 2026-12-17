@@ -1,14 +1,14 @@
 pkgbase = nodejs-appium-espresso-driver
 	pkgdesc = Espresso integration for Appium
-	pkgver = 11.4.3
+	pkgver = 11.4.4
 	pkgrel = 1
 	url = https://www.npmjs.com/package/appium-espresso-driver
 	arch = x86_64
 	license = Apache-2.0
 	makedepends = npm
 	depends = nodejs
-	noextract = nodejs-appium-espresso-driver-11.4.3.tgz
-	source = nodejs-appium-espresso-driver-11.4.3.tgz::https://registry.npmjs.org/appium-espresso-driver/-/appium-espresso-driver-11.4.3.tgz
-	sha256sums = 454939e390ba0dd636b34cfc5b7ede2fcd6cd97eafa8e5f0ba15119cbda36d61
+	noextract = nodejs-appium-espresso-driver-11.4.4.tgz
+	source = nodejs-appium-espresso-driver-11.4.4.tgz::https://registry.npmjs.org/appium-espresso-driver/-/appium-espresso-driver-11.4.4.tgz
+	sha256sums = b5115c2d547830a0f3e614d737b3395714943b41e26b4674cc2ff13899730734
 
 pkgname = nodejs-appium-espresso-driver
