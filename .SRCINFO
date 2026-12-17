@@ -1,0 +1,24 @@
+pkgbase = vlmx-git
+	pkgdesc = A one-shot Wayland volume mixer
+	pkgver = r1.g0000000
+	pkgrel = 1
+	url = https://github.com/SsubezZ/vlmx
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = git
+	makedepends = meson
+	makedepends = scdoc
+	makedepends = wayland-protocols
+	depends = cairo
+	depends = glib2
+	depends = libpulse
+	depends = pango
+	depends = playerctl
+	depends = wayland
+	provides = vlmx
+	conflicts = vlmx
+	source = git+https://github.com/SsubezZ/vlmx.git
+	sha256sums = SKIP
+
+pkgname = vlmx-git
