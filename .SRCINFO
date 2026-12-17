@@ -1,6 +1,6 @@
 pkgbase = epic-games-launcher-proton-bin
 	pkgdesc = Native Epic Games Launcher Preview with per-game Proton selection
-	pkgver = 0.136.1
+	pkgver = 0.137.0
 	pkgrel = 1
 	url = https://github.com/Adiker/egl-arch
 	arch = x86_64
@@ -31,13 +31,13 @@ pkgbase = epic-games-launcher-proton-bin
 	depends = util-linux
 	depends = webkit2gtk-4.1
 	depends = xdg-utils
-	provides = epic-games-launcher=0.136.1
+	provides = epic-games-launcher=0.137.0
 	conflicts = epic-games-launcher
 	conflicts = epic-games-launcher-bin
-	noextract = egl-arch-release-0.136.1-1-x86_64.tar.zst
+	noextract = egl-arch-release-0.137.0-1-x86_64.tar.zst
 	options = !strip
 	options = !debug
-	source = egl-arch-release-0.136.1-1-x86_64.tar.zst::https://github.com/Adiker/egl-arch/releases/download/v0.136.1-1/epic-games-launcher-proton-bin-0.136.1-1-x86_64.pkg.tar.zst
-	sha256sums = b49f62dac58549a849c6c3f0b91e2489a3b5d2df6884ccc59a184ff409d5952d
+	source = egl-arch-release-0.137.0-1-x86_64.tar.zst::https://github.com/Adiker/egl-arch/releases/download/v0.137.0-1/epic-games-launcher-proton-bin-0.137.0-1-x86_64.pkg.tar.zst
+	sha256sums = a30cf1a0d5874dc3f985fb6713faf6b7e77312839a22a8d8266ea0b105ed06d8
 
 pkgname = epic-games-launcher-proton-bin
