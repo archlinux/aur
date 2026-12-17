@@ -1,6 +1,6 @@
 # Maintainer: Sayed H. Fatimi <sayedhfatimi@users.noreply.github.com>
 pkgname=fleetdeck-bin
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
 pkgdesc="Open-source BYOK desktop multi-cloud compute control plane powered by convex-fleet"
 arch=('x86_64')
@@ -11,7 +11,7 @@ provides=('fleetdeck')
 conflicts=('fleetdeck')
 options=('!strip' '!emptydirs')
 source_x86_64=("fleetdeck-${pkgver}.deb::https://github.com/sayedhfatimi/fleetdeck/releases/download/v${pkgver}/fleetdeck_${pkgver}_linux_x64_installer.deb")
-sha256sums_x86_64=('1ea3ac9438225058acc4f8a611955287fea94105a92d21a51aa9bd9bd03fdb87')
+sha256sums_x86_64=('4629d7b1f3d605b5471aaa8e134029e1c6c7d19a04b187983406970f40dda78a')
 
 package() {
   bsdtar -xf "${srcdir}/data.tar."* -C "${pkgdir}"
