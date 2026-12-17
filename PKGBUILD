@@ -1,9 +1,8 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
-
-pkgname=checkup
+pkgname=checkup-rs-bin
 pkgver=0.1.9
-pkgrel=1
-pkgdesc="Repository release tracker"
+pkgrel=2
+pkgdesc="Single binary repository release tracker with an http api written in Rust"
 arch=('x86_64' 'aarch64')
 url="https://github.com/skorotkiewicz/checkup"
 license=('MIT')
@@ -18,7 +17,7 @@ source_x86_64=("checkup-x86_64-$pkgver-$pkgrel::$url/releases/download/v$pkgver/
 source_aarch64=("checkup-aarch64-$pkgver-$pkgrel::$url/releases/download/v$pkgver/checkup-linux-aarch64")
 
 sha256sums=('184086b302ece79e686ac701ca404fe7a49499626c82f684dce1b820af59710c'
-            '497a8322a8df697d6547bded2672aee9828fc0b372a5690c99f504b2cdb15027'
+            '1a4d6a5c8dac7c1f090b77a1fd2312b06ba0a4be6c2198b669c9dca0cbfc8ca5'
             '46f32d04d4a3a8a95c9be0eb68fb6faad63b21c34cca38c88b970f2136468959')
 sha256sums_x86_64=('538df87fb9dcf845d5860c8c462aa2d4c4049d0aa5e1619dcf307ef31d548b81')
 sha256sums_aarch64=('d859b4c33ac8ef6c0bfc0a62466388bb4f1da4a37cea0cbc2854fb0d0fb2ff3f')

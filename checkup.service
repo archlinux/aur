@@ -1,5 +1,5 @@
 [Unit]
-Description=Checkup - Repository Release Tracker
+Description=Single binary repository release tracker with an http api written in Rust
 After=network.target
 
 [Service]
