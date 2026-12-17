@@ -1,6 +1,6 @@
 pkgbase = rosec-provider-gnome-keyring-bin
 	pkgdesc = GNOME Keyring read-only provider for rosec (prebuilt)
-	pkgver = 0.2.2
+	pkgver = 0.2.4
 	pkgrel = 1
 	url = https://github.com/jmylchreest/rosec
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = rosec-provider-gnome-keyring-bin
 	depends = rosec
 	provides = rosec-provider-gnome-keyring
 	conflicts = rosec-provider-gnome-keyring
-	source = rosec-provider-gnome-keyring-0.2.2.wasm.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.2.2/rosec-provider-gnome-keyring-0.2.2.wasm.tar.gz
-	sha256sums = 6d7607410249481387114b5359accde1c8ead34512f1eca6cd9a969cc42a0b0f
+	source = rosec-provider-gnome-keyring-0.2.4.wasm.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v0.2.4/rosec-provider-gnome-keyring-0.2.4.wasm.tar.gz
+	sha256sums = fe17a24ea86ffe4c3c194452cadea24d659ab4d390a4ebd92a8b57994bfb5a54
 
 pkgname = rosec-provider-gnome-keyring-bin

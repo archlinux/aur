@@ -4,13 +4,13 @@
 #
 # This PKGBUILD installs the pre-built GNOME Keyring WASM provider for
 # rosec from the GitHub release.
-# The release workflow renders this file by substituting 0.2.2 and
-# 6d7607410249481387114b5359accde1c8ead34512f1eca6cd9a969cc42a0b0f before committing to the AUR.
+# The release workflow renders this file by substituting 0.2.4 and
+# fe17a24ea86ffe4c3c194452cadea24d659ab4d390a4ebd92a8b57994bfb5a54 before committing to the AUR.
 #
 # To build manually, replace the placeholders and run makepkg -si.
 
 pkgname=rosec-provider-gnome-keyring-bin
-pkgver=0.2.2
+pkgver=0.2.4
 pkgrel=1
 pkgdesc="GNOME Keyring read-only provider for rosec (prebuilt)"
 arch=('any')
@@ -25,7 +25,7 @@ conflicts=('rosec-provider-gnome-keyring')
 source=(
     "rosec-provider-gnome-keyring-${pkgver}.wasm.tar.gz::https://github.com/jmylchreest/rosec/releases/download/v${pkgver}/rosec-provider-gnome-keyring-${pkgver}.wasm.tar.gz"
 )
-sha256sums=('6d7607410249481387114b5359accde1c8ead34512f1eca6cd9a969cc42a0b0f')
+sha256sums=('fe17a24ea86ffe4c3c194452cadea24d659ab4d390a4ebd92a8b57994bfb5a54')
 
 package() {
     install -Dm644 "${srcdir}/rosec_gnome_keyring.wasm" \
