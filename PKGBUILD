@@ -29,8 +29,10 @@ provides=('ayugram-desktop')
 conflicts=('ayugram-desktop')
 options=('!debug' '!strip')
 
-source=("https://cdn77.cachyos.org/repo/${CARCH}/cachyos/ayugram-desktop-${pkgver}-${_cachyrel}-${CARCH}.pkg.tar.zst")
-sha256sums=('d411231c15ecf2b78dadf839a0f1f93b84c855f0506e51c50babb04b6f4a64a8')
+_pkgurl="https://cdn77.cachyos.org/repo/${CARCH}/cachyos/ayugram-desktop-${pkgver}-${_cachyrel}-${CARCH}.pkg.tar.zst"
+source=("${_pkgurl}" "${_pkgurl}.sig")
+sha256sums=('d411231c15ecf2b78dadf839a0f1f93b84c855f0506e51c50babb04b6f4a64a8' 'SKIP')
+validpgpkeys=('882DCFE48E2051D48E2562ABF3B607488DB35A47')  # CachyOS
 
 package() {
     # Binary

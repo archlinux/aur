@@ -56,6 +56,9 @@ pkgbase = ayugram-desktop-bin
 	options = !debug
 	options = !strip
 	source = https://cdn77.cachyos.org/repo/x86_64/cachyos/ayugram-desktop-7.2.9-4-x86_64.pkg.tar.zst
+	source = https://cdn77.cachyos.org/repo/x86_64/cachyos/ayugram-desktop-7.2.9-4-x86_64.pkg.tar.zst.sig
+	validpgpkeys = 882DCFE48E2051D48E2562ABF3B607488DB35A47
 	sha256sums = d411231c15ecf2b78dadf839a0f1f93b84c855f0506e51c50babb04b6f4a64a8
+	sha256sums = SKIP
 
 pkgname = ayugram-desktop-bin
