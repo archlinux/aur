@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=elevenlabs-cli-bin
-pkgver=1.18.0
+pkgver=1.19.0
 pkgrel=1
 pkgdesc="Command line interface for ElevenLabs voice agents"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/elevenlabs-cli-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/elevenlabs-cli-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('f90960e1142acaddf5f2324f256a28a144327e67b193d8b38bfcc681044544b5')
-sha256sums_aarch64=('490f1866356394ccb37b9268caa59c391b0d5030644a904bd23979679c4bc9e7')
+sha256sums_x86_64=('4440be1d4a0692f7126eb260cf3d223eb30eb31a297dbbfdea12f8e00131f7c0')
+sha256sums_aarch64=('4613333b9d612a322346c200cbf8464c9bfb9430f44e4d5b4cb9a9b59ae185d5')
 
 package() {
   local _dir
