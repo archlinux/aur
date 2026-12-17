@@ -2,7 +2,7 @@
 
 pkgname=libsignal-ffi
 _pkgname=libsignal
-pkgver=0.106.1
+pkgver=0.109.3
 pkgrel=1
 pkgdesc='Library for the Signal Protocol (ffi component)'
 url="https://github.com/signalapp/${_pkgname}/tree/main/rust/bridge/ffi"
@@ -23,7 +23,7 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/signalapp/${_pkgname}/archive/refs/tags/v$pkgver.tar.gz"
 )
 
-sha256sums=('9287efdd196eb4ebb0f9b41e0e232ec1b7202e7b40a2f5b8846097cf1865b5be')
+sha256sums=('d3820386d223b8f310fedf6cfd93937fbb9516e28645cadc8188aebafa2b9e67')
 
 prepare() {
   cd "${srcdir}/${_pkgname}-${pkgver}"
