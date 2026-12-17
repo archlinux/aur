@@ -1,6 +1,6 @@
 pkgbase = emacs-ess
 	pkgdesc = Emacs Speaks Statistics: A Universal Interface for Statistical Analysis
-	pkgver = 25.01.0
+	pkgver = 26.05.0
 	pkgrel = 1
 	epoch = 2
 	url = http://ess.r-project.org/
@@ -9,7 +9,9 @@ pkgbase = emacs-ess
 	license = GPL-3.0-only
 	depends = emacs
 	depends = r
-	source = https://github.com/emacs-ess/ESS/archive/refs/tags/v25.01.0.tar.gz
-	sha256sums = fa83adc48b71a242a2d2c63e27b4d3b98398a0111340ef4defbdb784602db1c3
+	source = https://ess.r-project.org/ess-26.05.0.tar.gz
+	source = https://raw.githubusercontent.com/JuliaEditorSupport/julia-emacs/master/julia-mode-latexsubs.el
+	sha256sums = 4737b60ea4ae83d7e7b02248bd0b829ba88f690b6ea0616fbe3e27d48ed17c70
+	sha256sums = 8df3be3fe0e262feba2193372d396c30e0632596521ff6bed2f06eb2c6fc9583
 
 pkgname = emacs-ess

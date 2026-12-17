@@ -1,15 +1,13 @@
 post_install() {
-  echo "Please put the lines"
-  echo "(setq load-path (cons \"/usr/share/emacs/site-lisp/ess\" load-path))"
+  echo "Please add the lines"
   echo "(require 'ess-site)"
-  echo "to your ~/.emacs" 
+  echo "to your ~/.config/emacs/init.el" 
 }
 post_update() {
   post_install
 }
 pre_remove() {
-  echo "Please remove the line containing"
-  echo "(setq load-path (cons \"/usr/share/emacs/site-lisp/ess\" load-path))"
-  echo "(load \"/usr/share/emacs/site-lisp/ess/ess-site\")"
-  echo "from your ~/.emacs"
+  echo "Please remove the lines"
+  echo "(require 'ess-site)"
+  echo "from your ~/.config/emacs/init.el"
 }
