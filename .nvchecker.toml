@@ -1,0 +1,5 @@
+[blip-bin]
+source = "github"
+github = "picogeeks/blip"
+use_latest_release = true
+prefix = "v"

@@ -1,0 +1,25 @@
+pkgbase = blip-bin
+	pkgdesc = A lightweight internet speed test utility (TUI & command), written in Rust.
+	pkgver = 0.6.3
+	pkgrel = 1
+	url = https://github.com/picogeeks/blip
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = blip
+	conflicts = blip
+	options = !strip
+	source = MAN-0.6.3.1::https://raw.githubusercontent.com/picogeeks/blip/v0.6.3/man/blip.1
+	source = README-0.6.3.md::https://raw.githubusercontent.com/picogeeks/blip/v0.6.3/README.md
+	source = LICENSE-0.6.3::https://raw.githubusercontent.com/picogeeks/blip/v0.6.3/LICENSE
+	sha256sums = 51e6fb2aa4cc66dcd336bad4fa840ea83c58c2e819abcd6d74b4dae49d35a1cf
+	sha256sums = 1691acd7882c90bc4e62a141b12adfeea526baa7f80da23f6fe8382d0a4efd97
+	sha256sums = 1af83de9d86d0c51a0db2443bf3b66cc3e8bb87f849b40b5ef019c37d53c24f6
+	source_x86_64 = blip-x86_64-0.6.3::https://github.com/picogeeks/blip/releases/download/v0.6.3/blip-linux-x86_64
+	sha256sums_x86_64 = 27b94f67e5a54e7347fd79bd8b5c970371080b3a55f86d271d6e782296ecda6b
+	source_aarch64 = blip-aarch64-0.6.3::https://github.com/picogeeks/blip/releases/download/v0.6.3/blip-linux-aarch64
+	sha256sums_aarch64 = 5cd72defb9c32b1ed1a7676a5913103b8abd6e31b27255adb335710bab13c526
+
+pkgname = blip-bin
