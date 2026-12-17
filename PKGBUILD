@@ -6,7 +6,7 @@
 # 发新版本时仅需更新 pkgver 与第一个 sha256sums（可由 .github/workflows/AUR.yml 代办）。
 
 pkgname=opp-bin
-pkgver=0.6.1
+pkgver=0.7.0
 pkgrel=1
 pkgdesc='An all-in-one osu! toolkit'
 url='https://github.com/osuplusplus/OPP'
@@ -37,7 +37,7 @@ conflicts=(opp)
 source=("https://github.com/osuplusplus/OPP/releases/download/v${pkgver}/OPP_${pkgver}_linux_amd64.deb"
         'LICENSE')
 noextract=("OPP_${pkgver}_linux_amd64.deb")
-sha256sums=('41d75540dd9f3b280a2d6e416620654b585782ab438a896bb1dfd907a6a364d7'
+sha256sums=('7d422e2f4ef43d4f9bbe2c632ba31b26cb8930b37108694bc126a1b0e492030b'
             '90e042cc6b2fdeb48c52142ffec83ce6f7706a664fef3bb11d65eb7a68d80039')
 
 package() {
