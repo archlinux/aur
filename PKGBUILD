@@ -2,7 +2,7 @@
 
 pkgname=tv-lite
 pkgver=0.8.2
-pkgrel=1
+pkgrel=2
 pkgdesc="IPTV player with Sopcast and Acestream handling capabilities.  It wants to be a replacement for the older TV-Maxe"
 arch=('i686' 'x86_64')
 url="https://www.tv-lite.com"
