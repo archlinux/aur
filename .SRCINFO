@@ -1,6 +1,6 @@
 pkgbase = nono-ai
 	pkgdesc = Secure, kernel-enforced sandbox for AI agents, MCP servers and LLM workloads using Landlock
-	pkgver = 0.83.0
+	pkgver = 0.84.0
 	pkgrel = 1
 	url = https://github.com/nolabs-ai/nono
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = nono-ai
 	depends = gcc-libs
 	depends = glibc
 	optdepends = gnome-keyring: Secret Service credential storage (or any org.freedesktop.secrets provider)
-	provides = nono=0.83.0
+	provides = nono=0.84.0
 	conflicts = nono
 	conflicts = nono-ai-bin
 	options = !lto
-	source = nono-0.83.0.tar.gz::https://github.com/nolabs-ai/nono/archive/refs/tags/v0.83.0.tar.gz
-	sha256sums = d9b86a4d0228b0a9810480ee09fe5344a623c6698eb48439102d21bf903f8551
+	source = nono-0.84.0.tar.gz::https://github.com/nolabs-ai/nono/archive/refs/tags/v0.84.0.tar.gz
+	sha256sums = a5fa86cc635105adec472b42f1921b9d9300af80a955c8ef5edd164193d7d24f
 
 pkgname = nono-ai
