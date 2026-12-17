@@ -1,6 +1,6 @@
 pkgbase = movo
 	pkgdesc = Wayland client for HDRezka
-	pkgver = 0.7.1
+	pkgver = 0.7.2
 	pkgrel = 1
 	url = https://github.com/sachesi/movo
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = movo
 	optdepends = vulkan-icd-loader: client-side rendering on Wayland
 	optdepends = meridian-picture-loader: decode poster images
 	options = !lto
-	source = movo-0.7.1.tar.gz::https://github.com/sachesi/movo/archive/v0.7.1/movo-0.7.1.tar.gz
-	sha256sums = 33e44851d8585da3c0245bcbfe3c22159576266ae60176096b7788368528fc92
+	source = movo-0.7.2.tar.gz::https://github.com/sachesi/movo/archive/v0.7.2/movo-0.7.2.tar.gz
+	sha256sums = fd0bb9829430453cac987fccdb5127c5ad6b772d48469c172f5225495808fd85
 
 pkgname = movo
