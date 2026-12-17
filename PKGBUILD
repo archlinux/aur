@@ -1,4 +1,4 @@
-# Maintainer: 00ein00
+# Maintainer: 00ein00 <Ein420@proton.me>
 
 pkgname=nakagawa-recomp-git
 _repo=Nakagawa-Recomp
@@ -20,6 +20,8 @@ depends=(
   'vulkan-icd-loader' # libvulkan
   'vulkan-headers'    # <vulkan/vulkan.h>
   'vulkan-driver'     # any ICD: vulkan-radeon, vulkan-intel, nvidia-utils, ...
+  # The menu icons go under /usr/share/icons/hicolor:
+  'hicolor-icon-theme'
 )
 makedepends=('cmake' 'git' 'ninja')
 optdepends=('xdg-utils: open the saves and build folders from the launcher')
@@ -87,12 +89,13 @@ package() {
   # source/: what BUILD PACKAGE reads (Python tools, Makefile, runtime C
   # sources, assets) every time a game is built. It stays read-only: builds
   # and caches go to the per-user data folder (~/.local/share/Nakagawa).
-  # Left out: CI and tests, docs, Android, and the tools' own unit tests.
+  # Left out: CI and tests, docs, Android, the tools' own unit tests, and the
+  # screenshot capture script (a developer tool that needs python-pillow).
   install -d "$pkgdir$_lib/source"
   git archive HEAD -- . \
     ':(exclude).github' ':(exclude).devcontainer' ':(exclude).clusterfuzzlite' \
     ':(exclude)android' ':(exclude)fastlane' ':(exclude)docs' ':(exclude)tests' \
-    ':(exclude)tools/test_*.py' |
+    ':(exclude)tools/test_*.py' ':(exclude)tools/capture_native_screenshots.py' |
     tar -x -C "$pkgdir$_lib/source"
 
   # Precompile the tools; a read-only install can't cache bytecode on first run.

@@ -17,6 +17,7 @@ pkgbase = nakagawa-recomp-git
 	depends = vulkan-icd-loader
 	depends = vulkan-headers
 	depends = vulkan-driver
+	depends = hicolor-icon-theme
 	optdepends = xdg-utils: open the saves and build folders from the launcher
 	provides = nakagawa-recomp
 	conflicts = nakagawa-recomp
