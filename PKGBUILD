@@ -1,7 +1,7 @@
 # Maintainer: CPT-Dawn <ping@cptdawn.dev>
 pkgname=voidlink-bin
 _pkgname=voidlink
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc="Keyboard-first Bluetooth manager for the terminal (TUI for BlueZ) - prebuilt binary"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ conflicts=('voidlink')
 install=voidlink.install
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-linux.tar.gz")
-sha256sums_x86_64=('e0941deb07f9c6513cf3f313fd2eb77d92e30891609ccd4885197b4e65a086e6')
-sha256sums_aarch64=('83295544dc7b53b3f1b0f3636fa1fd232f1644a312c8aae6f400a129d0202265')
+sha256sums_x86_64=('59f841b98b4296e8d4dd043f421759adf4d3c618a102526494343daa2711d253')
+sha256sums_aarch64=('79f939d95d936f873178bd3c737f0665407df343f79ade5e7ae602f62402b365')
 
 package() {
   cd "$_pkgname-$pkgver-$CARCH-linux"
