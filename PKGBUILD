@@ -2,7 +2,7 @@
 pkgname=mautrix-telegram-bin
 provides=('mautrix-telegram')
 conflicts=('mautrix-telegram')
-pkgver=0.2611.0
+pkgver=0.2612.0
 pkgrel=1
 pkgdesc="A Matrix-Telegram puppeting bridge (binary release)"
 arch=('x86_64' 'armv7h' 'aarch64')
@@ -16,13 +16,13 @@ source=("${pkgname/-bin}-${pkgver}.zip::${url}/archive/refs/tags/v${pkgver}.zip"
         sysusers-mautrix-telegram.conf
         mautrix-telegram.tmpfiles
 	mautrix-telegram.service)
-sha256sums=('4a3190ffdeff687ee76b20be0a2887f83d87fd10b613282daf0cbcaa595e7fad'
+sha256sums=('e3765a27c15aa77855558366ca6f098f487048366d6193027e1fbaea2ebb98ef'
             '918db359125a6952e5fd138444f6a69d942e1ac79387bc59833b1cf9393a476b'
             'b5d32d45e5619ce7dca0e885262768852a868d20147572629644775fdaef3fab'
             '833506358e65cd8af721db030da97c4193f1d209c0a07bfb86b4564346f6624a')
-sha256sums_x86_64=('58e0c43186cf17c633e3cad2e17ad046a4605980d2950bd13786ff68c87c2d2b')
-sha256sums_armv7h=('ee050fc8dcaa1637d73c9009ec9c19cc7c95bda6d29489db1ee005dcf703865d')
-sha256sums_aarch64=('4f6f502fee76c4b97a4b0f51d74e4710735d0fe4d5ed2459374ab451f6a1b157')
+sha256sums_x86_64=('e531139934eecac58e7286f5534d99e52864d7a5e987660e4177500972b97c2b')
+sha256sums_armv7h=('32c472f685e9b9e2a190c4f4895560672c9d12c1d12df82b4682f4f0435540ee')
+sha256sums_aarch64=('34b8ce1db3889b1ab0b7f8d21e8676bf0e0e3d3903760149a2e0b68f84f68ff0')
 backup=("etc/${pkgname/-bin}/mautrix-telegram.yaml")
 
 
