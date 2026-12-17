@@ -1,28 +1,30 @@
 # Maintainer: Koutheir Attouchi <koutheir at gmail dot com>
 pkgname=llvm-bolt-bin
-pkgver=22.1.8
+pkgver=23.1.8
 pkgrel=1
 pkgdesc='Post-link optimizer developed to speed up large applications'
 url="https://github.com/llvm/llvm-project/tree/llvmorg-${pkgver}/bolt"
 license=('Apache-2.0 WITH LLVM-exception')
 arch=('x86_64')
 depends=('glibc' 'libgcc' 'libstdc++' 'zlib')
-makedepends=('libarchive' 'xz')
+makedepends=('libarchive' 'zstd')
 checkdepends=()
 optdepends=()
 backup=()
 options=(!debug !strip)
 install=
 source=("https://github.com/llvm/llvm-project/raw/refs/tags/llvmorg-${pkgver}/LICENSE.TXT"
-        "https://github.com/llvm/llvm-project/releases/download/llvmorg-${pkgver}/LLVM-${pkgver}-Linux-X64.tar.xz")
-noextract=("LLVM-${pkgver}-Linux-X64.tar.xz")
+        "https://github.com/llvm/llvm-project/releases/download/llvmorg-${pkgver}/LLVM-${pkgver}-Linux-X64.tar.zst")
+noextract=("LLVM-${pkgver}-Linux-X64.tar.zst")
 sha256sums=('8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee'
-            'df0e1ecf16caf3489a272a5eea4eec9b0d82878f6477fa309504f918a0006384')
+            'd14d3b1a4aa77813d489e79ea27c9dd8f9d560f6be416ece307dffaf8e3a4c0b')
 validpgpkeys=()
 
 prepare() {
     cd "${srcdir}"
-    bsdtar -x -f "LLVM-${pkgver}-Linux-X64.tar.xz" "LLVM-${pkgver}-Linux-X64/bin"/{llvm-bolt*,perf2bolt,merge-fdata}
+
+    zstd --decompress --stdout --long=31 < "LLVM-${pkgver}-Linux-X64.tar.zst" | \
+        bsdtar -x -f - "LLVM-${pkgver}-Linux-X64/bin"/{llvm-bolt*,perf2bolt,merge-fdata}
 }
 
 build() {
