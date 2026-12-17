@@ -5,7 +5,7 @@ _pkgname=geelark
 _appname=GeeLark
 pkgname=${_pkgname}-bin
 pkgver=4.5.7
-pkgrel=1
+pkgrel=2
 pkgdesc='Desktop client for GeeLark cloud phones and antidetect browser profiles'
 arch=('x86_64')
 url='https://www.geelark.com'
@@ -54,7 +54,7 @@ source=("https://appdownload1.geelark.com/app/release/linux/${_deb}"
 noextract=("${_deb}")
 sha256sums=('bf633bdf3138a4f5f8b88249b3cf85fef973782281c182254538ab37eca1743c'
             '658a423224047fb431619796254b77ca7ff06b5ef0fd5fb4b8cf7864cf62ee32'
-            '81b026d288a8f6a91aee08a4b19cb6d170a4e15b7034ad0ba1a279fc1aed2a3b')
+            '3fff37dc27ee039d6ce660d97138cc06146f42332fe82c3c391867a95a359ebf')
 
 prepare() {
   mkdir -p deb
