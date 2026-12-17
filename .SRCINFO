@@ -1,6 +1,6 @@
 pkgbase = tessera-tiling-bin
 	pkgdesc = Tiling application for Xfce on X11 (Xfwm4 stays the window manager), prebuilt binaries
-	pkgver = 0.1.0alpha.1
+	pkgver = 0.1.0alpha.2
 	pkgrel = 1
 	url = https://tesseratiling.app/
 	arch = x86_64
@@ -10,10 +10,10 @@ pkgbase = tessera-tiling-bin
 	options = !debug
 	source = tessera.service
 	sha256sums = cc099d337e2fd2443547c07a77acfcff3f619172d38a9f9edafccc954d16c360
-	source_x86_64 = tessera-0.1.0-alpha.1-linux-x86_64.tar.gz::https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.1/tessera-0.1.0-alpha.1-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 9ece533a5753753ea24021be82587e01b62bc624c9ec8f680ca22af780694e35
-	source_aarch64 = tessera-0.1.0-alpha.1-linux-aarch64.tar.gz::https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.1/tessera-0.1.0-alpha.1-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 8248adbd939b52e3bf7827bd344b9943c8163f3c797ef150dc576c63822198c6
+	source_x86_64 = tessera-0.1.0-alpha.2-linux-x86_64.tar.gz::https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.2/tessera-0.1.0-alpha.2-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 8062749de337158ce2645d39b1d4356b9719259131a7cad7a556cc15d42d66a4
+	source_aarch64 = tessera-0.1.0-alpha.2-linux-aarch64.tar.gz::https://github.com/tessera-tiling/tessera-tiling/releases/download/0.1.0-alpha.2/tessera-0.1.0-alpha.2-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 965f15d8c8cde68ef750acd8b5770950fc76b66ff12624d6ed69a7ec3c311805
 
 pkgname = tessera-tiling-bin
 	depends = gcc-libs
@@ -23,7 +23,7 @@ pkgname = tessera-tiling-bin
 	optdepends = xfwm4: window manager of the Xfce on X11 profile
 	optdepends = tessera-tiling-ui-gtk-bin: GTK 4 UI provider
 	optdepends = tessera-tiling-ui-qt-bin: Qt 6 / Kirigami UI provider
-	provides = tessera-tiling=0.1.0alpha.1
+	provides = tessera-tiling=0.1.0alpha.2
 	conflicts = tessera
 	conflicts = tessera-tiling
 	replaces = tessera
@@ -31,11 +31,11 @@ pkgname = tessera-tiling-bin
 
 pkgname = tessera-tiling-ui-gtk-bin
 	pkgdesc = GTK 4 UI provider plugin for Tessera, prebuilt
-	depends = tessera-tiling-bin=0.1.0alpha.1
+	depends = tessera-tiling-bin=0.1.0alpha.2
 	depends = gtk4>=4.18
 	optdepends = libadwaita>=1.5: Adwaita look on GNOME
-	provides = tessera-ui=0.1.0alpha.1
-	provides = tessera-tiling-ui-gtk=0.1.0alpha.1
+	provides = tessera-ui=0.1.0alpha.2
+	provides = tessera-tiling-ui-gtk=0.1.0alpha.2
 	conflicts = tessera-ui-gtk
 	conflicts = tessera-tiling-ui-gtk
 	replaces = tessera-ui-gtk
@@ -43,7 +43,7 @@ pkgname = tessera-tiling-ui-gtk-bin
 
 pkgname = tessera-tiling-ui-qt-bin
 	pkgdesc = Qt 6 / Kirigami UI provider plugin for Tessera, prebuilt
-	depends = tessera-tiling-bin=0.1.0alpha.1
+	depends = tessera-tiling-bin=0.1.0alpha.2
 	depends = qt6-base
 	depends = qt6-declarative
 	depends = ki18n
@@ -51,8 +51,8 @@ pkgname = tessera-tiling-ui-qt-bin
 	depends = kirigami-addons
 	depends = kdeclarative
 	optdepends = layer-shell-qt: layer-shell HUD overlay on Wayland
-	provides = tessera-ui=0.1.0alpha.1
-	provides = tessera-tiling-ui-qt=0.1.0alpha.1
+	provides = tessera-ui=0.1.0alpha.2
+	provides = tessera-tiling-ui-qt=0.1.0alpha.2
 	conflicts = tessera-ui-qt
 	conflicts = tessera-tiling-ui-qt
 	replaces = tessera-ui-qt
