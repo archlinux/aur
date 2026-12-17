@@ -1,5 +1,6 @@
 # Maintainer: thynkon <thynkon at protonmail dot com>
 # Maintainer: Florian Freund <florian 88 freund aatt gmail ddoott ccoomm>
+# Contributor: PiReCS
 # Contributor: Mark Coolen <mark ddoott coolen aatt gmail ddoott ccoomm nniiccee!>
 # Contributor: Keshav Amburay <(the ddoott ridikulus ddoott rat) (aatt) (gemmaeiil) (ddoott) (ccoomm)>
 
