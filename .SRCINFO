@@ -1,6 +1,6 @@
 pkgbase = chromedriver-beta
 	pkgdesc = Standalone server that implements the W3C WebDriver standard (for google-chrome-beta)
-	pkgver = 160.0.8195.19
+	pkgver = 161.0.8219.4
 	pkgrel = 1
 	url = https://chromedriver.chromium.org/
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = chromedriver-beta
 	provides = chromedriver
 	conflicts = chromium
 	conflicts = chromedriver
-	source = chromedriver_160.0.8195.19_linux64.zip::https://storage.googleapis.com/chrome-for-testing-public/160.0.8195.19/linux64/chromedriver-linux64.zip
-	sha512sums = 8a6efd0c2c2501153e490e8bd1084218bacf06d6d827d992cb278b7bd82a53cf9c86be92266a6e41a9518862bc394ab4793cfb85d0ac762d662610911dbaa680
+	source = chromedriver_161.0.8219.4_linux64.zip::https://storage.googleapis.com/chrome-for-testing-public/161.0.8219.4/linux64/chromedriver-linux64.zip
+	sha512sums = bca656daa5f728eda0636a8ed2c808591bf63b9e7b69828a4f432718d9ae349e8aecfe81b8c8c1d7e2a4cc3bc45308152a30e1f9dc453733aff0f90fa367aa1a
 
 pkgname = chromedriver-beta
