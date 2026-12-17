@@ -1,6 +1,6 @@
 pkgbase = autopkgtest
 	pkgdesc = automatic as-installed testing for Debian packages
-	pkgver = 6.7
+	pkgver = 6.8
 	pkgrel = 1
 	url = https://salsa.debian.org/ci-team/autopkgtest
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = autopkgtest
 	depends = python-debian
 	depends = python-docutils
 	depends = python-mock
-	source = https://salsa.debian.org/ci-team/autopkgtest/-/archive/debian/6.7/autopkgtest-debian-6.7.tar.gz
-	sha512sums = 3a97c3801f284706aa6271b8d3acb115f99f77a902b644f0d868469e0159143e1d98e8627e711e5feb2d5951067fe0c04e42f2230236d40672c591cc729558ea
+	source = https://salsa.debian.org/ci-team/autopkgtest/-/archive/debian/6.8/autopkgtest-debian-6.8.tar.gz
+	sha512sums = 8eb271b27a2c9ae75c7da6029672078f56fcda340d2cfc50e85b94a4e16d7629cadca9ee67dc0c99d4115b61509233f25193b4fee92c13606255f2841237628d
 
 pkgname = autopkgtest
