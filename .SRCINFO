@@ -1,6 +1,6 @@
 pkgbase = openscience-bin
 	pkgdesc = The open-source AI workbench for scientific research
-	pkgver = 2.0.154
+	pkgver = 2.0.156
 	pkgrel = 1
 	url = https://github.com/synthetic-sciences/openscience
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = openscience-bin
 	provides = openscience
 	conflicts = openscience
 	options = !debug
-	source = openscience-bin-2.0.154-LICENSE::https://raw.githubusercontent.com/synthetic-sciences/openscience/v2.0.154/LICENSE
+	source = openscience-bin-2.0.156-LICENSE::https://raw.githubusercontent.com/synthetic-sciences/openscience/v2.0.156/LICENSE
 	sha256sums = d8ac5e917b2099e5cbe2999f297b56e2cc946e545f39aebc1e1aa91dd5cb0e9f
-	source_x86_64 = openscience-bin-2.0.154-x86_64.tar.gz::https://github.com/synthetic-sciences/openscience/releases/download/v2.0.154/openscience-linux-x64.tar.gz
-	sha256sums_x86_64 = 3728362aa8d10339ff5dba8bcec7b913ddb78347772fb65c999aec2d335dbfff
-	source_aarch64 = openscience-bin-2.0.154-aarch64.tar.gz::https://github.com/synthetic-sciences/openscience/releases/download/v2.0.154/openscience-linux-arm64.tar.gz
-	sha256sums_aarch64 = 5770b0e1629cca207833970126330965d607508588effca64303f9c597401d67
+	source_x86_64 = openscience-bin-2.0.156-x86_64.tar.gz::https://github.com/synthetic-sciences/openscience/releases/download/v2.0.156/openscience-linux-x64.tar.gz
+	sha256sums_x86_64 = b1d99a487f5bcd4f474b95d776542da7cde6aed060341fb757ce9eca12142594
+	source_aarch64 = openscience-bin-2.0.156-aarch64.tar.gz::https://github.com/synthetic-sciences/openscience/releases/download/v2.0.156/openscience-linux-arm64.tar.gz
+	sha256sums_aarch64 = 467385840d1f3927d955039f401e91f9519e89a4f4020e9300c9e68e023c38df
 
 pkgname = openscience-bin
