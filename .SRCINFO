@@ -1,6 +1,6 @@
 pkgbase = koushi-matrix-bin
 	pkgdesc = Koushi — a Matrix desktop client.
-	pkgver = 0.42.1
+	pkgver = 0.42.2
 	pkgrel = 1
 	url = https://github.com/matrix-org/matrix-rust-sdk
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = koushi-matrix-bin
 	conflicts = koushi-matrix
 	options = !strip
 	options = !debug
-	source_x86_64 = Koushi_0.42.1_x86_64.tar.gz::https://github.com/shinaoka/koushi-matrix/releases/download/v0.42.1/Koushi-linux-x64-pacman.tar.gz
-	sha512sums_x86_64 = 680a94f05bb73e8bb233b269ec9cd730d34ca67f8f0eacc9fb9d4d0efa74ad3cca62a150e7f095b8573f5ae64e917bba1b4712402ca86ac1fb36565e7801008c
+	source_x86_64 = Koushi_0.42.2_x86_64.tar.gz::https://github.com/shinaoka/koushi-matrix/releases/download/v0.42.2/Koushi-linux-x64-pacman.tar.gz
+	sha512sums_x86_64 = 44ac79ae28a4fe30a101f11f0d822545d38efb626fd5208b7e1d58bc1b43f0c33012c902e9c0d53b38df005e9caca4947d04343ee8fe6532a87fdc1bc2ea9fe6
 
 pkgname = koushi-matrix-bin
