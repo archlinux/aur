@@ -6,7 +6,7 @@
 # The newest state of main, built from source.
 
 pkgname=kudari-git
-pkgver=0.7.0.r6.g3448a16
+pkgver=0.7.1.r2.g08fa8c9
 pkgrel=1
 pkgdesc='A drop-down terminal for KDE Plasma on Wayland (newest state of main)'
 arch=('x86_64')
@@ -39,6 +39,14 @@ prepare() {
   cd kudari
   # Not the toolchain that rustup has as its default, which may be nightly.
   export RUSTUP_TOOLCHAIN=stable
+  # rustup updates it only when asked to; cargo would stop later, without saying what to do.
+  local needed found
+  needed=$(sed -n 's/^rust-version = "\(.*\)"/\1/p' Cargo.toml)
+  found=$(rustc --version | cut -d' ' -f2)
+  if (($(vercmp "$found" "$needed") < 0)); then
+    echo "Kudari needs Rust $needed or newer, but this is $found. Update it, with rustup by: rustup update stable" >&2
+    return 1
+  fi
   cargo fetch --locked --target "$(rustc --print host-tuple)"
 }
 
