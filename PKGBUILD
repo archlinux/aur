@@ -31,7 +31,6 @@ depends=(cpptrace
 optdepends=('qt6-svg: svg images and icons')
 provides=("$_pkgname=$pkgver"
           libdux-qt-runtime.so
-          libdux-qt-base.so
           "dux-qt-base=$pkgver")
 conflicts=("$_pkgname" "$_pkgname-git" dux-qt-base dux-qt-base-git dux-qt-base-bin)
 replaces=(dux-qt-base-bin)
