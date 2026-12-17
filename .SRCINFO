@@ -1,6 +1,6 @@
 pkgbase = python-smithy-core
 	pkgdesc = Core components for implementing Smithy tooling in Python.
-	pkgver = 0.15.0
+	pkgver = 0.15.1
 	pkgrel = 1
 	url = https://github.com/smithy-lang/smithy-python/tree/develop/packages/smithy-core
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = python-smithy-core
 	makedepends = python-installer
 	depends = python
 	optdepends = python-typing_extensions: typing
-	source = smithy-core-0.15.0.tar.gz::https://github.com/smithy-lang/smithy-python/archive/refs/tags/smithy-core/v0.15.0.tar.gz
-	sha256sums = d2fc0df2194e948977ef2771d67dd7d79802b19257435d2d29a19246919f11cb
+	source = smithy-core-0.15.1.tar.gz::https://github.com/smithy-lang/smithy-python/archive/refs/tags/smithy-core/v0.15.1.tar.gz
+	sha256sums = 41745e4de32b21319357e6ec712b192df30776593f3ebc9193cd3b4a2b31c1e9
 
 pkgname = python-smithy-core

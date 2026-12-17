@@ -2,7 +2,7 @@
 
 _name=smithy-core
 pkgname=python-$_name
-pkgver=0.15.0
+pkgver=0.15.1
 pkgrel=1
 pkgdesc='Core components for implementing Smithy tooling in Python.'
 arch=('any')
@@ -18,7 +18,7 @@ checkdepends=('python-pytest'
               'python-freezegun')
 optdepends=('python-typing_extensions: typing')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/$_name/v$pkgver.tar.gz")
-sha256sums=('d2fc0df2194e948977ef2771d67dd7d79802b19257435d2d29a19246919f11cb')
+sha256sums=('41745e4de32b21319357e6ec712b192df30776593f3ebc9193cd3b4a2b31c1e9')
 
 build() {
   cd "smithy-python-$_name-v$pkgver/packages/$_name"
