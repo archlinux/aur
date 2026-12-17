@@ -1,5 +1,9 @@
 # Maintainer: Athulkrishna <athulkrishnasv2015@gmail.com>
 pkgname=ardia-bin
+_upstream_url=https://github.com/ardia-browser/ardia
+_distname=Ardia
+_linux_arch_x86_64=x64
+_asset_ext=tar.xz
 pkgver=0.2.51
 pkgrel=1
 pkgdesc="A Chromium-based browser with Arc's sidebar and Dia's polish (prebuilt binary)"
