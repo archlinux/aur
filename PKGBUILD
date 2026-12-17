@@ -1,11 +1,11 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=archive-utils
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Safe, predictable archive extractor (x) and creator (c) built on bsdtar, GNU tar, 7-Zip and zip"
 arch=('x86_64' 'aarch64')
-url="https://src.panahifar.ir/ahp/archive-utils"
+url="https://github.com/Panahifarah/archive-utils"
 license=('Unlicense')
 depends=(
   'glibc'
@@ -22,8 +22,8 @@ optdepends=(
   'xz: x for .xz and .lzma; c for tar.xz'
   'zstd: x for .zst; c for tar.zst'
 )
-source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('7cbe821459737f4cdf5740670671e56d370e09ff73a80f92df5ce2c4a419af95')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('14adae81b693651457c2f7d30d626a34d172538d1e8e864c2d4bd9748049af90')
 
 _goenv() {
   export CGO_CPPFLAGS="$CPPFLAGS" CGO_CFLAGS="$CFLAGS" CGO_CXXFLAGS="$CXXFLAGS" CGO_LDFLAGS="$LDFLAGS"
@@ -32,27 +32,28 @@ _goenv() {
 }
 
 prepare() {
-  cd "$srcdir/$pkgname"
+  cd "$srcdir/$pkgname-$pkgver"
   _goenv
   go mod download
 }
 
 build() {
-  cd "$srcdir/$pkgname"
+  cd "$srcdir/$pkgname-$pkgver"
   _goenv
   go build \
-    -ldflags "-linkmode=external -X src.panahifar.ir/ahp/archive-utils/internal/cli.Version=$pkgver" \
+    -ldflags "-linkmode=external -X github.com/Panahifarah/archive-utils/internal/cli.Version=$pkgver" \
     -o build/ ./cmd/x ./cmd/c
 }
 
 check() {
-  cd "$srcdir/$pkgname"
+  cd "$srcdir/$pkgname-$pkgver"
   _goenv
   go test -short ./...
 }
 
 package() {
-  cd "$srcdir/$pkgname"
+  cd "$srcdir/$pkgname-$pkgver"
   install -Dm755 build/x build/c -t "$pkgdir/usr/bin/"
+  install -Dm644 man/x.1 man/c.1 -t "$pkgdir/usr/share/man/man1/"
   install -Dm644 README.md DESIGN.md -t "$pkgdir/usr/share/doc/$pkgname/"
 }
