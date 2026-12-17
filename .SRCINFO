@@ -1,6 +1,6 @@
 pkgbase = laam
 	pkgdesc = Remote control for Linaro Automation Appliances (LAA)
-	pkgver = 0.15.0
+	pkgver = 0.16.0
 	pkgrel = 1
 	url = https://gitlab.com/Linaro/lava/appliance/laam
 	arch = any
@@ -22,7 +22,7 @@ pkgbase = laam
 	depends = python-tqdm
 	depends = python-websocket-client
 	depends = python-yarl
-	source = https://gitlab.com/Linaro/lava/appliance/laam/-/archive/v0.15.0/laam-v0.15.0.tar.gz
-	sha256sums = b0e4a96662deb57d231b3690bcc54cff7dcbbbdba3cd45d107cc541fbe7b78a5
+	source = https://gitlab.com/Linaro/lava/appliance/laam/-/archive/v0.16.0/laam-v0.16.0.tar.gz
+	sha256sums = 9adb253355b60ee254ee0e3b95db3f7e7b2a11aa0776604204009720ddce5f7c
 
 pkgname = laam
