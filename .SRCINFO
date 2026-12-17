@@ -1,0 +1,19 @@
+pkgbase = qspanishtv
+	pkgdesc = Televisión española en directo con plugins y PiP nativo para KDE
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/miguelangellv/qspanishtv
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cmake
+	makedepends = ninja
+	depends = hicolor-icon-theme
+	depends = qt6-base
+	depends = qt6-multimedia
+	depends = qt6-svg
+	options = !debug
+	source = qspanishtv-0.1.0.tar.gz::https://github.com/miguelangellv/qspanishtv/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = dac939764d9938d5df6a072915ee7d47a2a937dcfdeb628923efd600073255df
+
+pkgname = qspanishtv
