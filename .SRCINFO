@@ -1,6 +1,6 @@
 pkgbase = python-zensical-ui
 	pkgdesc = Templates and browser assets for Zensical
-	pkgver = 0.0.45
+	pkgver = 0.0.46
 	pkgrel = 1
 	url = https://github.com/zensical/ui
 	arch = any
@@ -9,7 +9,7 @@ pkgbase = python-zensical-ui
 	makedepends = python-hatchling
 	makedepends = python-installer
 	depends = python
-	source = https://files.pythonhosted.org/packages/source/z/zensical_ui/zensical_ui-0.0.45.tar.gz
-	sha256sums = d894cc122af985b27631336d7220a54fe2ecfc809fc52125d467d6b0dee46503
+	source = https://files.pythonhosted.org/packages/source/z/zensical_ui/zensical_ui-0.0.46.tar.gz
+	sha256sums = ba90f90210f3856fc6a82e82cab720cb285df26c22f395f9b9fd1a026fd4155d
 
 pkgname = python-zensical-ui

@@ -2,7 +2,7 @@
 
 pkgname=python-zensical-ui
 _name=zensical_ui
-pkgver=0.0.45
+pkgver=0.0.46
 pkgrel=1
 pkgdesc='Templates and browser assets for Zensical'
 arch=('any')
@@ -11,7 +11,7 @@ license=('MIT')
 depends=('python')
 makedepends=('python-build' 'python-hatchling' 'python-installer')
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name}/${_name}-${pkgver}.tar.gz")
-sha256sums=('d894cc122af985b27631336d7220a54fe2ecfc809fc52125d467d6b0dee46503')
+sha256sums=('ba90f90210f3856fc6a82e82cab720cb285df26c22f395f9b9fd1a026fd4155d')
 
 build() {
   cd "${_name}-${pkgver}"
