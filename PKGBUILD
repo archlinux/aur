@@ -2,14 +2,16 @@
 
 _pkgbase=biopass
 pkgname="$_pkgbase"
-pkgver=1.4.1
+pkgver=2.2.0
 pkgrel=1
 pkgdesc='An alternative to Windows Hello/Howdy'
 arch=('x86_64')
 url='https://github.com/TickLabVN/biopass'
 license=('MIT')
-depends=('libwebkit2gtk-4.1.so' 'librsvg-2.so' 'libssl.so' 'libxdo.so' 'libturbojpeg.so')
-optdepends=('libayatana-appindicator: for tray icon support')
+depends=('libwebkit2gtk-4.1.so' 'libturbojpeg.so' 'libtss2-esys.so' 'libcrypt.so'
+         'libyaml' 'libelf' 'libunwind' 'pam' 'polkit' 'gstreamer' 'gst-plugins-good')
+optdepends=('libayatana-appindicator: for tray icon support'
+            'fprintd: for fingerprint authentication')
 makedepends=('git' 'bun' 'cmake' 'rust' 'cli11' 'meson' 'ninja'
              'python-jinja' 'python-yaml' 'python-ply')
 provides=("$_pkgbase")
@@ -17,7 +19,7 @@ conflicts=("$_pkgbase")
 options=(!lto !debug)
 install='setup.install'
 source=("$_pkgbase::git+https://github.com/TickLabVN/biopass.git#tag=$pkgver")
-sha256sums=('aa3358436e97e67c3418121a4aad574cb3621d0623ab72f827c56462aacd9f31')
+sha256sums=('5336b2141ceb173939f874755d2779aac67a99a2623014c2703c97f2a7b2c1c5')
 
 prepare() {
 	cd "$_pkgbase"

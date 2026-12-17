@@ -6,4 +6,15 @@ post_install() {
 	echo 'to either:'
 	echo '- `/etc/pam.d/system-auth` file just before `pam_unix.so` for global auth'
 	echo '- `/etc/pam.d/sudo` at the beginning for `sudo` use only'
+	echo 'To keep a saved keyring password in sync on password change, add after'
+	echo 'the `password ... pam_unix.so` line in `/etc/pam.d/system-auth`:'
+	echo 'password optional libbiopass_pam.so'
+}
+
+post_upgrade() {
+	if [ "$(vercmp "$2" 2.0.0)" -lt 0 ]; then
+		echo 'Biopass 2.0 keeps all data in root-owned /var/lib/biopass.'
+		echo 'To move your 1.x settings, faces and models from your home folder, run:'
+		echo '  sudo biopass-migrate'
+	fi
 }

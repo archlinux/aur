@@ -1,6 +1,6 @@
 pkgbase = biopass
 	pkgdesc = An alternative to Windows Hello/Howdy
-	pkgver = 1.4.1
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://github.com/TickLabVN/biopass
 	install = setup.install
@@ -11,16 +11,29 @@ pkgbase = biopass
 	makedepends = cmake
 	makedepends = rust
 	makedepends = cli11
+	makedepends = meson
+	makedepends = ninja
+	makedepends = python-jinja
+	makedepends = python-yaml
+	makedepends = python-ply
 	depends = libwebkit2gtk-4.1.so
-	depends = librsvg-2.so
-	depends = libssl.so
-	depends = libxdo.so
+	depends = libturbojpeg.so
+	depends = libtss2-esys.so
+	depends = libcrypt.so
+	depends = libyaml
+	depends = libelf
+	depends = libunwind
+	depends = pam
+	depends = polkit
+	depends = gstreamer
+	depends = gst-plugins-good
 	optdepends = libayatana-appindicator: for tray icon support
+	optdepends = fprintd: for fingerprint authentication
 	provides = biopass
 	conflicts = biopass
 	options = !lto
 	options = !debug
-	source = biopass::git+https://github.com/TickLabVN/biopass.git#tag=1.4.1
-	sha256sums = aa3358436e97e67c3418121a4aad574cb3621d0623ab72f827c56462aacd9f31
+	source = biopass::git+https://github.com/TickLabVN/biopass.git#tag=2.2.0
+	sha256sums = 5336b2141ceb173939f874755d2779aac67a99a2623014c2703c97f2a7b2c1c5
 
 pkgname = biopass
