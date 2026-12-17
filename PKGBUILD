@@ -3,7 +3,7 @@
 
 pkgname=tosu
 pkgver=4.27.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Eponymous software for reading osu! memory"
 arch=(x86_64)
 url="https://github.com/tosuapp/tosu"
