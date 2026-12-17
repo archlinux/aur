@@ -5,7 +5,7 @@ _pkgname=msgvault
 pkgname=${_pkgname}-bin
 pkgdesc="Archive a lifetime of email and chat. Offline search, analytics, and AI query over your full message history. Powered by DuckDB."
 
-pkgver=0.27.0
+pkgver=0.28.0
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -25,10 +25,10 @@ source=("README-${pkgver}.md::${_urlraw}/README.md"
 		"LICENSE-${pkgver}::${_urlraw}/LICENSE")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums=('d0b87025f39c09abdc765859850f0991f0442b332affc5e5400e05bf03632330'
+sha256sums=('0be364a44ace410bb8e7f3fe4af7b2e256552efdc88bbdfa89fecb92de856d68'
             '6c53c20cce3570ab804556dc5ae92ca9a0dcc429b41b28c5fd0c3cc1910fe3be')
-sha256sums_x86_64=('afde26a0dd2de4338df7da6d1fdbabf3fc01c507a90b47bd6c31ed63386ceff1')
-sha256sums_aarch64=('2fdf827a6b86b8d5353c21e0824c8b8c2fb1abc75d72278df5aaa04d297b98ec')
+sha256sums_x86_64=('6831a6d90b25935ed5d657e5e735e4f923be5b8cc49c515d1a711f92e83e7a31')
+sha256sums_aarch64=('9fc0a7ea309408513b5717e4046383af4ac6134c44650b05819c56bed032b00e')
 
 
 package() {
