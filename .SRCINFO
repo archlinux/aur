@@ -1,6 +1,6 @@
 pkgbase = twc-rs
 	pkgdesc = Fast CLI and interactive TUI dashboard for managing Timeweb Cloud infrastructure
-	pkgver = 4.0.9
+	pkgver = 4.1.2
 	pkgrel = 1
 	url = https://github.com/RAprogramm/twc-rs
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = twc-rs
 	depends = libgcc
 	depends = libgcc_s.so
 	options = !lto
-	source = twc-rs-4.0.9.tar.gz::https://github.com/RAprogramm/twc-rs/archive/v4.0.9.tar.gz
-	sha256sums = 4398d4f8c33009043a1e44e9e4ca0458d79330a9e18cb069cf6cc67bc3411fce
+	source = twc-rs-4.1.2.tar.gz::https://github.com/RAprogramm/twc-rs/archive/v4.1.2.tar.gz
+	sha256sums = 0013ec2bd57b441f9245f216cc44f5ba7220125fd2eb8d8452b77369810c5ef0
 
 pkgname = twc-rs
