@@ -1,7 +1,7 @@
 # Contributor: Nguyễn Quang Minh <minhnbnt at gmail dot com>
 
 pkgname=angie-bin
-pkgver=Angie-1.12.6 # datasource=github-releases depName=webserver-llc/angie
+pkgver=Angie-1.12.7 # datasource=github-releases depName=webserver-llc/angie
 pkgver=${pkgver#Angie-}
 _pkgver="${pkgver}-1"
 pkgrel=1
@@ -88,8 +88,8 @@ for package in "${_packages[@]}"; do
 	)
 done
 
-sha256sums_x86_64=('775a834d62be42283f77ca6fc7cdd038ff95e3bdefe12869c1948f5bd22715eb')
-sha256sums_aarch64=('10d5891a3860fa0928fc7fc7340cafe9f685dc860d143c6fd0087947e74c8f93')
+sha256sums_x86_64=('fe58807077b4aa31b6252efc129da2ee69876b4e4de417b5751dffb9ba132b51')
+sha256sums_aarch64=('2dd6bc4c3a3cc1c01f2e106e6caa1f9c3cbff79124b5ab8a6812f8d301ba11b4')
 
 package() {
 
