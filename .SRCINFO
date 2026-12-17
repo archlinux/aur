@@ -1,6 +1,6 @@
 pkgbase = camilo
 	pkgdesc = Terminal camera app for Kitty
-	pkgver = 1.0.1
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/MiguelRegueiro/camilo
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = camilo
 	optdepends = kitty: recommended terminal with graphics protocol support
 	conflicts = camilo-bin
 	options = !lto
-	source = camilo-1.0.1.crate::https://static.crates.io/crates/camilo/camilo-1.0.1.crate
-	sha256sums = 87d7757ef1e79ec448541450546419b8670c26961c84be835de569b7b15b6f95
+	source = camilo-1.1.0.crate::https://static.crates.io/crates/camilo/camilo-1.1.0.crate
+	sha256sums = 60089cb56e1206d978e54a1c235bf286e44d040d8958f40b0912c42480b7272d
 
 pkgname = camilo
