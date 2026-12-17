@@ -1,6 +1,6 @@
 pkgbase = kagan
 	pkgdesc = Desktop app for coding with agents
-	pkgver = 0.21.0
+	pkgver = 0.26.2
 	pkgrel = 1
 	url = https://kagan.sh/
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = kagan
 	conflicts = kagan-bin
 	conflicts = kagan-appimage
 	options = !lto
-	source = kagan-0.21.0.tar.gz::https://github.com/kagan-sh/kagan/archive/v0.21.0.tar.gz
-	sha256sums = 909539de7f9a034ba53cd24c6cccb835e8bd267869c842c99c9280c2823f9b58
+	source = kagan-0.26.2.tar.gz::https://github.com/kagan-sh/kagan/archive/v0.26.2.tar.gz
+	sha256sums = 050c706223ef943853ae4be354df513518ee9d65e14467a5e9f80c6dc03cca05
 
 pkgname = kagan

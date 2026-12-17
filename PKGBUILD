@@ -1,7 +1,7 @@
 # Maintainer: Paco Navarrete <paco.j.navarrete@gmail.com>
 
 pkgname=kagan
-pkgver=0.21.0
+pkgver=0.26.2
 pkgrel=1
 pkgdesc='Desktop app for coding with agents'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ conflicts=('kagan-bin' 'kagan-appimage')
 # and quickjs-jit then fails with "can't find crate for rquickjs_macro".
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/kagan-sh/kagan/archive/v$pkgver.tar.gz")
-sha256sums=('909539de7f9a034ba53cd24c6cccb835e8bd267869c842c99c9280c2823f9b58')
+sha256sums=('050c706223ef943853ae4be354df513518ee9d65e14467a5e9f80c6dc03cca05')
 
 build() {
   cd "$pkgname-$pkgver"
