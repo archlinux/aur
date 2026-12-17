@@ -1,6 +1,6 @@
 # Maintainer: crowforkotlin <crowforkotlin@gmail.com>
 pkgname=claude-ctl-bin
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc='Desktop GUI for editing native Claude Code configuration files (prebuilt)'
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('gtk3' 'webkit2gtk-4.1' 'libsoup3' 'dbus' 'glibc' 'gcc-libs')
 provides=('claude-ctl')
 conflicts=('claude-ctl')
 source=("$url/releases/download/v$pkgver/claude-ctl_${pkgver}_amd64.deb")
-sha256sums=('3680c3212ca290640311054f465fe81798a37cccb91619ae2f7255df33b50b5d')
+sha256sums=('5d48506fd2440c1ddf1bed443de46b629a9357bda041dc62063d5ad53960208b')
 noextract=("claude-ctl_${pkgver}_amd64.deb")
 options=('!strip' '!debug')
 
