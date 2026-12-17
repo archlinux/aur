@@ -1,6 +1,6 @@
 pkgbase = zeen
 	pkgdesc = Compiler, language server and package manager of the Zeen language
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/zeen-lang/zeen
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = zeen
 	depends = llvm-libs
 	options = !lto
 	options = !strip
-	source = zeen-0.7.0.tgz::https://github.com/zeen-lang/zeen/archive/v0.7.0.tar.gz
+	source = zeen-0.8.0.tgz::https://github.com/zeen-lang/zeen/archive/v0.8.0.tar.gz
 	source = zora::git+https://github.com/zeen-lang/zora
-	sha256sums = a64cbfee2ce1153f48947be015a2367c3fea30285e1cd6c89aa8bf536e19c5aa
+	sha256sums = d9bdac40f2e943f83174ce0a57e6243a05d423d2d9a8fb196db5da7fc32ca02a
 	sha256sums = SKIP
 
 pkgname = zeen
