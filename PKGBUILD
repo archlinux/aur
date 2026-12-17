@@ -18,6 +18,10 @@ build() {
 
 	go build -o "$pkgname" "./cmd/$pkgname"
 	go build -o "$pkgname-receive" "./cmd/$pkgname-receive"
+
+	./$pkgname completion bash > contrib/completions/$pkgname.bash
+	./$pkgname completion zsh  > contrib/completions/_$pkgname
+	./$pkgname completion fish > contrib/completions/$pkgname.fish
 }
 
 package() {
@@ -42,4 +46,8 @@ package() {
 
 	install -Dm644 -t "$pkgdir/usr/share/man/man1/" docs/man/*.1
 	install -Dm644 -t "$pkgdir/usr/share/man/man5/" docs/man/*.5
+
+	install -Dm644 "contrib/completions/$pkgname.bash" "$pkgdir/usr/share/bash-completion/completions/$pkgname"
+	install -Dm644 "contrib/completions/_$pkgname" "$pkgdir/usr/share/zsh/site-functions/_$pkgname"
+	install -Dm644 "contrib/completions/$pkgname.fish" "$pkgdir/usr/share/fish/vendor_completions.d/$pkgname.fish"
 }
