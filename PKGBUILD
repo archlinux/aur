@@ -1,6 +1,6 @@
 # Maintainer: MemerGamer <https://github.com/MemerGamer>
 pkgname=oxideshelf-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Desktop launcher for Oxideshelf, a curated catalog of Rust alternatives to Microsoft apps on Linux"
 arch=('x86_64')
@@ -25,7 +25,7 @@ provides=('oxideshelf')
 conflicts=('oxideshelf')
 options=('!strip' '!debug')
 source=("https://github.com/MemerGamer/oxideshelf/releases/download/v${pkgver}/oxideshelf-${pkgver}-x86_64.tar.gz")
-sha256sums=('d493ec0ed451b74f69c4ccfdee00eb0e7eb62d23825686d0ffaf283c35de3322')
+sha256sums=('f05fccfb9be979c7f60abe806ccf15b4746e9d4d62c3d6a4894cb9604b444b5b')
 
 package() {
   cd "oxideshelf-${pkgver}-x86_64"
