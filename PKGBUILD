@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=logmerger
-pkgver=0.13.0
+pkgver=0.14.0
 pkgrel=1
 pkgdesc="View multiple log files on one merged timeline"
 arch=('any')
@@ -13,7 +13,7 @@ optdepends=(
 )
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
 source=("https://files.pythonhosted.org/packages/source/l/logmerger/logmerger-${pkgver}.tar.gz")
-sha256sums=('66e97e0db2bda2d97022bb8d730bed730ed8b6b8a0b60e4e70bfe3c2278ecc04')
+sha256sums=('e6b77e4c31aa02b50d81dfc61559d4b27fb0343db059035d31255ef4bc4dd836')
 
 build() {
   cd "logmerger-${pkgver}"
