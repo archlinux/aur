@@ -1,6 +1,6 @@
 pkgbase = google-chrome-beta
 	pkgdesc = The popular web browser by Google (Beta Channel)
-	pkgver = 160.0.8195.19
+	pkgver = 161.0.8219.4
 	pkgrel = 1
 	url = https://www.google.com/chrome
 	install = google-chrome-beta.install
@@ -26,9 +26,9 @@ pkgbase = google-chrome-beta
 	source = google-chrome-beta.sh
 	sha512sums = a225555c06b7c32f9f2657004558e3f996c981481dbb0d3cd79b1d59fa3f05d591af88399422d3ab29d9446c103e98d567aeafe061d9550817ab6e7eb0498396
 	sha512sums = 17827849624a365b501da6b4e9648f324dfa1ee081dbb46f8e9519de355c4b2996075c3acb254921afd7553e4814877fa6e4355ab29bbed5825c9cffa3032f03
-	source_x86_64 = https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-beta/google-chrome-beta_160.0.8195.19-1_amd64.deb
-	sha512sums_x86_64 = ffccf04aa59b38692c117154dd475b97ad9d3ac8e7c990be193053e4da33bba8e7c1cda0cdf9c0d5e57e812bf712c1448c26fb5eeaa34eade79ddf07261448ad
-	source_aarch64 = https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-beta/google-chrome-beta_160.0.8195.19-1_arm64.deb
-	sha512sums_aarch64 = 5a2c59f70906d9c67bda31cd946ed1d2d0da64ad0d3d59c31ce36bba2b8349dbe19b20d9bcce0d2a64ed0984ea8b6d89bb527401f687178b01fd6f697ab1d9b0
+	source_x86_64 = https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-beta/google-chrome-beta_161.0.8219.4-1_amd64.deb
+	sha512sums_x86_64 = c69f0b05c0eff2e1382417b9d7324bafb996c027a9e6c382c9f826446d842cf35cb4885e575caf13ad09f33dbe4d8e0dd65191cb683d1b9b0217eff5182627bd
+	source_aarch64 = https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-beta/google-chrome-beta_161.0.8219.4-1_arm64.deb
+	sha512sums_aarch64 = 83695aa1be0b6cc89b3f2066cc09d731295e488c261cb7d3a8b9b89d5fedb418556b22a457a5607dd2857a57bc676890c977ae08eaeccbed645d05ef04af3566
 
 pkgname = google-chrome-beta
