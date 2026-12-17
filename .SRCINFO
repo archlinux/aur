@@ -1,6 +1,6 @@
 pkgbase = kaze
 	pkgdesc = A calm, intelligent local music player
-	pkgver = 2.2.6
+	pkgver = 2.2.7
 	pkgrel = 1
 	url = https://github.com/selfAnnihilator/kaze
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = kaze
 	depends = sqlite
 	depends = hicolor-icon-theme
 	options = !lto
-	source = kaze-2.2.6.tar.gz::https://github.com/selfAnnihilator/kaze/archive/refs/tags/v2.2.6.tar.gz
+	source = kaze-2.2.7.tar.gz::https://github.com/selfAnnihilator/kaze/archive/refs/tags/v2.2.7.tar.gz
 	source = kaze.desktop
-	sha256sums = d842879fd77a579cf50c1678a7763adb70fb39ddf5b2b400852a28a3faca9b34
+	sha256sums = 81358a406c036e831cf99c352b9bb488228d60bd482999241b3b3ee6b827f738
 	sha256sums = eaf39dc7d4a05cefeb1543018e5a2ae84148343e3b5a8de50ba365087d43dd0c
 
 pkgname = kaze
