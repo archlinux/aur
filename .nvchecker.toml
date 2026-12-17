@@ -1,0 +1,7 @@
+# platyPS 0.x, which New-ExternalHelp of the modules is written for; 1.x is the rewrite
+# Microsoft.PowerShell.PlatyPS
+[powershell-platyps]
+source = "github"
+github = "PowerShell/platyPS"
+use_max_tag = true
+include_regex = '0\.\d+\.\d+'

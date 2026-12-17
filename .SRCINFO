@@ -1,0 +1,29 @@
+pkgbase = powershell-platyps
+	pkgdesc = Writes PowerShell external help in markdown, platyPS (version 0)
+	pkgver = 0.14.2
+	pkgrel = 1
+	url = https://github.com/PowerShell/platyPS
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	checkdepends = powershell-pester-4
+	makedepends = dotnet-build-deps-11.0
+	makedepends = git
+	depends = powershell
+	source = git+https://github.com/PowerShell/platyPS.git#tag=0.14.2
+	source = git+https://github.com/aaubry/YamlDotNet.git#tag=v5.0.0
+	source = build-help.ps1
+	source = invoke-tests.ps1
+	source = crossgen2-pack.targets
+	sha512sums = db7d147644d74081c49d8ea2700138e56f5deecf390f7ad704ce6decf0dc4f1719fce2c3325c778d32c6f9d80f46c0dce3ee49942cf6ff9e72a2d30715eb149f
+	sha512sums = d93763f7840a6f9fa4d20fc38a08d8f39c71d3a8603019ec4733c2b42b085829a4e3a82b6c9ab7ca09c615737f632057749884fa2884c2adcba0799c15e6dc9f
+	sha512sums = 56e0959b8eb60c8172bd8053aadd031f8c57b1ff2741d4aa2c9f6169bdd3642565af191cd70936daf3ad0e42d02b1f5c7b3d6758690fa969bbcf576f341d08fb
+	sha512sums = c3407fe5474768a62bc63b9c1e7294026f2c06c593e56d5595fb61c154a164cb8a659d8fccbf5790bed7981949a62b0c2745958c8924c1a97722009db808c519
+	sha512sums = 0e1d6cc06c5ba0fcb465d3560d15dc63372e612be3c398cac09f225a40c6a8032781733e1aeda503ea64da97c9b9470fc5554bca2f6254ae45b9d0b3cf8d37a9
+	b2sums = 561dfa14710bcea1e4326d79d30f1a78a71550bd03a573e915b3d8d931a51ca74b5ad5bb4cb65fac1f4e9d1965330515a4a322f4459a6464e12c500a1479215f
+	b2sums = a06533f981bb46bf2627833a0263be3ec6dc33380a1da573fb44c1a62304f4ea4791221f1c8cc99d0e91d2c3a9f2b55826ebcbe675c5008af3757d6826ed5568
+	b2sums = b712eb4aebc276f7586e33b3904e140a5703cd1da0010217ef464d8c876eb3e70c2b217e6f20eb65f5e23a2e9105062e918b32d4bcf0a35e2832736bb5197fed
+	b2sums = 7479569283008d7f0275de711ec2fc9abb4bb69b0ab224549c72fbfa8ee484786694ec757d058a1e9c2368c7c14a2012c66ad4a63ac2123bce2ca915fd3e8dcb
+	b2sums = 1c6d0dd9a35c57922f1ee7d746785106cb16666106b806a787c80e2a9e18c3523a241e68b6c0d964ff8378ef1c41a4875bb3ecb3366a21ff0e54b833c4e7d8a4
+
+pkgname = powershell-platyps
