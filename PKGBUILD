@@ -1,6 +1,6 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=epic-lore-bin
-pkgver=0.15.0
+pkgver=0.16.0
 pkgrel=1
 pkgdesc='Epic Games Lore version control system (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
@@ -25,10 +25,10 @@ source_aarch64=(
 sha256sums=('1e719ba96030560ebb8f23fa7f18d15c9e94b230d5cd451e9c0edc027113499c'
             'd6899f04359ee944316aaa6336cbede36824364724c4b987e5dec744a3c8e398'
             '731ff6b7b872fcb5ab22f7d07038762cdae8f1786ff590b785f4dee9fdf4f066')
-sha256sums_x86_64=('5da5feb601b350b22e70cd3a97f5da27f70528817f363d83b2583386b2904d20'
-                   '99e5ea68c9b555ab847d77e678faf3e9b4a57415f33547b3fa87393a0ae525ce')
-sha256sums_aarch64=('b65d9554bf1f18c683114e232839f37b6acc9ed02e4a9ff9158a6e04bc78f645'
-                    '30b28a8c43aa40c9600024bd99b8945879f7c29d675b2b9c19ab13951dd39908')
+sha256sums_x86_64=('f07340b06324b583e130280a0da0f7e3c3d78ed1b48c944ab10d28b52274eb04'
+                   '326f2044480736b72ad3381e6fce20c806684c6726aeb94635e5565edda1a0a4')
+sha256sums_aarch64=('12b9ebdda4c9c876caf7df7fae04f52499797bdd6c11d6f99ff2317759a4fc3e'
+                    'cd2b05ec0d51f88970b9242f8df162150fe8a482e93defaad5c5a662906e22a3')
 
 package() {
   cd "$srcdir"
