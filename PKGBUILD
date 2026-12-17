@@ -5,7 +5,7 @@
 # Maintainer: Harvey <harv at gmx dot de>
 
 pkgname=jameica-nightly
-pkgver=2.13.0
+pkgver=2.15.0
 # Revision ändern wegen Updatescripts!
 pkgrel=1
 pkgdesc="Free Java application platform"
