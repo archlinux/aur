@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=tweedie
-_pkgver=3.3.1
+_pkgver=3.3.2
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -23,8 +23,8 @@ optdepends=(
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('87241f0982c097c3a2b0caf76bae05b9')
-b2sums=('518f6d6d7ab80355a30b7ad9a1deea51002737039771d1cb6693f8e233b66f0045ce031e3a6e379bdf6229b073f62ccad507a2ad8748afe30ccc8ad99019609b')
+md5sums=('7280831d5146869aa44a0b9fd8c37b94')
+b2sums=('47ebe769b4ec33950ab9ea1a6f2250dbfe7ac42cdc0d2a13d040b546be9e3b2a60a9c9bff02519dd6708293f853506eb813f4d8eda45688bbfbd922fd4fcbf8a')
 
 build() {
   mkdir build
