@@ -1,6 +1,6 @@
 pkgbase = github-mcp-server-bin
 	pkgdesc = GitHub's official MCP server which connects AI tools directly to GitHub's platform
-	pkgver = 2.3.0
+	pkgver = 2.4.1
 	pkgrel = 1
 	url = https://github.com/github/github-mcp-server
 	arch = aarch64
@@ -9,11 +9,11 @@ pkgbase = github-mcp-server-bin
 	license = MIT
 	provides = github-mcp-server
 	conflicts = github-mcp-server
-	source_aarch64 = github-mcp-server_2.3.0_Linux_arm64.tar.gz::https://github.com/github/github-mcp-server/releases/download/v2.3.0/github-mcp-server_Linux_arm64.tar.gz
-	sha256sums_aarch64 = 6f79d97406ab6ac5a19f418f25ad5eca2a739f8d651d3b59595cbb90c0b8b648
-	source_i686 = github-mcp-server_2.3.0_Linux_i386.tar.gz::https://github.com/github/github-mcp-server/releases/download/v2.3.0/github-mcp-server_Linux_i386.tar.gz
-	sha256sums_i686 = 322dd3f37edc776b6c5c35da4dc997051694166b83503606c57814ebebcf6137
-	source_x86_64 = github-mcp-server_2.3.0_Linux_x86_64.tar.gz::https://github.com/github/github-mcp-server/releases/download/v2.3.0/github-mcp-server_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = c420926e6a59bf29b18eb80c36f0f48fafb733c3c008bb1d487c294f4d3c6fd7
+	source_aarch64 = github-mcp-server_2.4.1_Linux_arm64.tar.gz::https://github.com/github/github-mcp-server/releases/download/v2.4.1/github-mcp-server_Linux_arm64.tar.gz
+	sha256sums_aarch64 = dda9898e823dacf2da849406ca33387cf60636a2d93cff1dd85514620daa88dd
+	source_i686 = github-mcp-server_2.4.1_Linux_i386.tar.gz::https://github.com/github/github-mcp-server/releases/download/v2.4.1/github-mcp-server_Linux_i386.tar.gz
+	sha256sums_i686 = be9be700ba9cec4baa84e8074654fa066c2b82e34914072ad073197be79969f1
+	source_x86_64 = github-mcp-server_2.4.1_Linux_x86_64.tar.gz::https://github.com/github/github-mcp-server/releases/download/v2.4.1/github-mcp-server_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 0cfa5ad51b4351c33d4f8ffd81a7216a08dc30833af578d25d5df1bb8c662c17
 
 pkgname = github-mcp-server-bin
