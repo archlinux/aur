@@ -1,6 +1,6 @@
 pkgbase = beardrive-bin
 	pkgdesc = Synced file system for AI agents to mount, sync, and track folders
-	pkgver = 0.20.1
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/runbear-io/beardrive
 	install = beardrive-bin.install
@@ -10,11 +10,11 @@ pkgbase = beardrive-bin
 	depends = ca-certificates
 	optdepends = git: detect the author email from Git configuration
 	optdepends = xdg-utils: open the browser during login
-	provides = beardrive=0.20.1
+	provides = beardrive=0.21.0
 	conflicts = beardrive
-	source_x86_64 = https://github.com/runbear-io/beardrive/releases/download/v0.20.1/beardrive_0.20.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = deb0dfb883bf077244587c834f0a86ca12b590c4e58417bee609aebe394820ec
-	source_aarch64 = https://github.com/runbear-io/beardrive/releases/download/v0.20.1/beardrive_0.20.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = ea3cb486d8e92e066475853c86c6d378b61329242abe5d53ddc31d32cef5adc0
+	source_x86_64 = https://github.com/runbear-io/beardrive/releases/download/v0.21.0/beardrive_0.21.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = b1b4970f1b7b762ddee3fe36ae031eeed80ec4934464b03431564bfaec79f04f
+	source_aarch64 = https://github.com/runbear-io/beardrive/releases/download/v0.21.0/beardrive_0.21.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = b07e25e958172387d2b74bcbd4f3bf37cbee3066b8b66e3144e92ef31fcedbdd
 
 pkgname = beardrive-bin
