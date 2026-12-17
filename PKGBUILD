@@ -1,7 +1,7 @@
 # Maintainer: Ismet Togay <ismet.togay@gmail.com>
 
 pkgname=threadstepper-git
-pkgver=r459.aef314f
+pkgver=r462.1a2f5db
 pkgrel=1
 pkgdesc="A stability and stress tester for AMD Curve Optimizer and PBO on Linux"
 arch=('any')
