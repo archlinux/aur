@@ -1,8 +1,8 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=mifblender-mcp
-pkgver=1.5.3
-pkgrel=2
+pkgver=1.5.6
+pkgrel=1
 pkgdesc="Unofficial community package: MCP server and Blender add-on that let an AI assistant drive a running Blender. Issues go to github.com/mifsopo1/MifBlender"
 arch=('any')
 url="https://github.com/mifsopo1/MifBlender"
@@ -20,7 +20,7 @@ optdepends=(
 )
 _pkgname=mifblender_mcp
 source=("${pkgname}-${pkgver}.tar.gz::https://files.pythonhosted.org/packages/source/${pkgname:0:1}/${pkgname}/${_pkgname}-${pkgver}.tar.gz")
-sha256sums=('2f1593237f1c59a54c574fd0c902e0dc07d51e586ca37f7a78a80d94ab0f4179')
+sha256sums=('5d3abd42e6aeadd7da631c7b0ff5bfa23d7081437815269284c2664220ed2f76')
 
 # The server needs mcp 1.x (FastMCP), which upstream pins as `mcp<1.31`. AUR's
 # python-mcp1 provides that API and conflicts with python-mcp 2.x, so installing
