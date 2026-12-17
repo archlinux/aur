@@ -1,14 +1,13 @@
 pkgbase = ultralog-bin
 	pkgdesc = UltraLog: ClassicMiniDIY's prebuilt binary log viewer (prebuilt, from GitHub releases)
-	pkgver = 2.12.0
+	pkgver = 4.1.0
 	pkgrel = 1
 	url = https://github.com/ClassicMiniDIY/UltraLog
 	arch = x86_64
 	license = GPL
-	source = ultralog-linux.tar.gz::https://github.com/ClassicMiniDIY/UltraLog/releases/download/v2.12.0/ultralog-linux.tar.gz
+	source = ultralog-linux.tar.gz::https://github.com/ClassicMiniDIY/UltraLog/releases/download/v4.1.0/ultralog-linux.tar.gz
 	source = license.txt
-	sha256sums = SKIP
-	sha256sums = SKIP
+	sha256sums = 201f9cc324e48c4125aaf273b50d84a6b7a1f4696fe3290ba0aa3862e02fead0
+	sha256sums = 3f858cff307f910257cb3c18627e8f40443db1b89bc1344dc27a6506933842d9
 
 pkgname = ultralog-bin
-
