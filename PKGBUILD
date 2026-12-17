@@ -1,6 +1,6 @@
 # Maintainer: Sebastian Korotkiewicz <skorotkiewicz@gmail.com>
 pkgname=convex-bin
-pkgver=20261130.ge48d3c8
+pkgver=20261217.geff3605
 pkgrel=1
 pkgdesc='Self-hosted Convex backend and dashboard (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
@@ -26,7 +26,7 @@ source=("convex-dashboard-$pkgver.zip::$_release/dashboard.zip"
 source_x86_64=("convex-backend-$pkgver-x86_64.zip::$_release/convex-local-backend-x86_64-unknown-linux-gnu.zip")
 source_aarch64=("convex-backend-$pkgver-aarch64.zip::$_release/convex-local-backend-aarch64-unknown-linux-gnu.zip")
 noextract=("convex-dashboard-$pkgver.zip")
-sha256sums=('226b1c153b0b709286b98c01e8780afdec37dba4eccd0c8a9eec6065818e0b2a'
+sha256sums=('6de6bbfbad2400607d4eb1be9b6c6005772fade427cc2aca0850b50efbaa9487'
             '563cea54ba1ad9d2a1b36f4a62b1ebdc3e1dcfb8776a7afee06c99aad5294588'
             '0b76474cc5dcd9bff93ad88102bfabbd681e144f19ba09e96f2ab81015e2db7a'
             '474264631a77817a3938753b3b27603a70adf8b3b2445c21c69ba168a3456824'
@@ -34,8 +34,8 @@ sha256sums=('226b1c153b0b709286b98c01e8780afdec37dba4eccd0c8a9eec6065818e0b2a'
             'b737ad0b86a68d10f97e50fdd68528054630a6fee0a05f152119524e84fe7fb3'
             'c7531e58abeed63b29b5147f4e5143107d23a5d1f1d0df81f99076a862b26827'
             'f89744275d7eb26f33f272b2a01e319737a84edeccb50deb79de11fd490a3b88')
-sha256sums_x86_64=('ebae14bd0ab6a8086f12df77c47a9e66c2e4ab04470c77bc08aa97254a80d24c')
-sha256sums_aarch64=('37b7f23aa3b79223e52f30034659b311132c9f48f2d4427725574ef0f95aa0f9')
+sha256sums_x86_64=('2fb1098b713d15a92e5a3570392149855d7a9a6999efb9675cb364e5c45ef4b0')
+sha256sums_aarch64=('f9563892f0a1a9185d8b10b076bf0f33e077e8cdc0728cb96c042e3c32c72df2')
 
 package() {
   install -Dm755 "$srcdir/convex-local-backend" "$pkgdir/usr/bin/convex-local-backend"
