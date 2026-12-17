@@ -1,6 +1,6 @@
 # Maintainer: Nomadcxx <noovie@gmail.com>
 pkgname=plex2jellyfin
-pkgver=0.1.14
+pkgver=0.1.16
 pkgrel=1
 pkgdesc="Migrate a Plex library to Jellyfin and keep new downloads clean"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,8 @@ optdepends=(
 # Tagged source ships embedded/frontend/; no npm at build time.
 makedepends=('go>=1.25')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Nomadcxx/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('37b1b68782d9fa9aea185802342450c96b23db64f1be77072e31f1a464a7248a')
+# The AUR publish copy replaces this with the tagged archive hash.
+sha256sums=('7d01872bb50084505253577180ba35539b53956106d0615d84c62b6e044fe97e')
 install=${pkgname}.install
 
 build() {

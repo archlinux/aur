@@ -55,13 +55,12 @@ post_install() {
 
 post_upgrade() {
     echo "==> Reloading systemd..."
-    systemctl daemon-reload || true
+    if systemctl daemon-reload 2>/dev/null; then
+        systemctl --job-mode=ignore-dependencies try-restart plex2jellyfin-daemon.service plex2jellyfin-web.service || return
+    fi
 
     _print_banner
     echo "==> plex2jellyfin upgraded to $1!"
-    echo ""
-    echo "If services were already running:"
-    echo "  sudo systemctl restart plex2jellyfin-daemon plex2jellyfin-web"
     echo ""
     echo "Check: systemctl status plex2jellyfin-daemon plex2jellyfin-web"
     echo "       plex2jellyfin version"
