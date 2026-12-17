@@ -1,7 +1,7 @@
 pkgbase = quickemu
 	pkgdesc = Quickly create and run optimised Windows, macOS and Linux desktop virtual machines.
-	pkgver = 4.9.9
-	pkgrel = 2
+	pkgver = 4.9.10
+	pkgrel = 1
 	url = https://github.com/quickemu-project/quickemu
 	arch = any
 	license = MIT
@@ -27,7 +27,7 @@ pkgbase = quickemu
 	optdepends = aria2: faster downloads
 	provides = quickemu
 	conflicts = quickemu
-	source = quickemu-4.9.9.tar.gz::https://github.com/quickemu-project/quickemu/archive/refs/tags/4.9.9.tar.gz
-	sha256sums = ef5c5015e91c4fef6797c4961c400d18e1ae8191a8d1eae6e3512823dd2ff2a8
+	source = quickemu-4.9.10.tar.gz::https://github.com/quickemu-project/quickemu/archive/refs/tags/4.9.10.tar.gz
+	sha256sums = 94f72d6a44881088f532f13ddbec44dd72a6573cdf05c60932066568f7f3c066
 
 pkgname = quickemu
