@@ -2,7 +2,7 @@
 
 pkgname=mapache-bin
 _pkgname=mapache
-pkgver=2026.12.16a
+pkgver=2026.12.16c
 pkgrel=1
 pkgdesc="A desktop OpenStreetMap editor (prebuilt binary, includes mapache-cli)"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source=("mapache_logo_round.png")
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$_src/mapache-linux-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::$_src/mapache-linux-arm64.tar.gz")
 sha256sums=('c229b50fe9fa552f13de1bf0bacf64826e123d29d0974de2e1b0453347920974')
-sha256sums_x86_64=('51fb82c8590c5d7e299716822d00b55410eefd76067d4a6ababc7ca3a215e2d4')
-sha256sums_aarch64=('a491859bd54b11145236e46200610efcb6a853afee17de6d489c41f4c551a74d')
+sha256sums_x86_64=('5bb1d1407a126d672a1c4bd16862a89ac2a2f1cbcf5ee79ec6df13e0c4625578')
+sha256sums_aarch64=('cdb6f0c064ef440edd959ea1e4145a4d5b5bc544c0456ed560728d9e9d4a8d35')
 
 package() {
   install -Dm755 "$srcdir/mapache"     "$pkgdir/usr/bin/mapache"
@@ -40,3 +40,4 @@ Terminal=false
 Categories=Education;Geography;Science;
 EOF
 }
+
