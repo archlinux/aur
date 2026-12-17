@@ -1,0 +1,27 @@
+pkgbase = nakagawa-recomp-git
+	pkgdesc = Static recompiler that turns a PSP game disc image you own into a native program (experimental)
+	pkgver = 0.0.4.r353.g337a5ab
+	pkgrel = 1
+	url = https://github.com/Jstar269/Nakagawa-Recomp
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cmake
+	makedepends = git
+	makedepends = ninja
+	depends = gcc
+	depends = make
+	depends = python>=3.14
+	depends = pkgconf
+	depends = sdl3
+	depends = sdl3_ttf
+	depends = vulkan-icd-loader
+	depends = vulkan-headers
+	depends = vulkan-driver
+	optdepends = xdg-utils: open the saves and build folders from the launcher
+	provides = nakagawa-recomp
+	conflicts = nakagawa-recomp
+	options = !lto
+	source = git+https://github.com/Jstar269/Nakagawa-Recomp.git
+	sha256sums = SKIP
+
+pkgname = nakagawa-recomp-git
