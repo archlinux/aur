@@ -1,5 +1,5 @@
 pkgbase = tripod
-	pkgver = 0.0.3
+	pkgver = 0.0.4
 	pkgrel = 1
 	arch = x86_64
 	arch = aarch64
@@ -10,10 +10,10 @@ pkgbase = tripod
 	source = sh.tripod.app.desktop
 	sha256sums = 023af59154959b8f3f87303c2d26b7137ac18ecc12ea919be9d35fb6fd3654fe
 	sha256sums = 707c4732751f6d19b75572d021a6ce9b7ec571ab530488c9851341f82c169cac
-	source_x86_64 = https://storage.googleapis.com/tripod-client/releases/0.0.3/tripod-0.0.3-linux-amd64.tar.gz
-	sha256sums_x86_64 = d3a7d6d16c4471989d6dddccd214937242816274f35c164c0381855a2d9f8a9c
-	source_aarch64 = https://storage.googleapis.com/tripod-client/releases/0.0.3/tripod-0.0.3-linux-arm64.tar.gz
-	sha256sums_aarch64 = 9cac64804708955c0c9ca89296c9cbaefbc2c83cb701358e351bbb33f9162a1e
+	source_x86_64 = https://storage.googleapis.com/tripod-client/releases/0.0.4/tripod-0.0.4-linux-amd64.tar.gz
+	sha256sums_x86_64 = 0eda580e20998fac43b386e79521f2f930417f4876f47c09cbd1abfaa0bfc321
+	source_aarch64 = https://storage.googleapis.com/tripod-client/releases/0.0.4/tripod-0.0.4-linux-arm64.tar.gz
+	sha256sums_aarch64 = c01e99fe4330f2340807759742386ef767bc1e4812531090712c4b4b17808d77
 
 pkgname = tripod
 	pkgdesc = Tripod tunnel client daemon and command line tool
@@ -22,7 +22,7 @@ pkgname = tripod
 
 pkgname = tripod-app
 	pkgdesc = Tripod tunnel client desktop app
-	depends = tripod=0.0.3
+	depends = tripod=0.0.4
 	depends = gtk3
 	depends = libepoxy
 	depends = wayland
