@@ -2,8 +2,8 @@
 # Contributor: Andrei Marinescu <iandrei.marinescu@gmail.com>
 
 pkgname=wavebox-beta
-_pkgver=160.3.51_3
-pkgver=160.3.51_3
+_pkgver=160.3.54_3
+pkgver=160.3.54_3
 pkgrel=1
 pkgdesc="The next generation of web-desktop communication."
 arch=(x86_64)
@@ -13,12 +13,12 @@ options=(!strip !debug)
 depends=('ttf-liberation' 'libappindicator-gtk3' 'at-spi2-atk' 'cairo' 'libcups' 'gdk-pixbuf2' 'glib2' 'gtk3' 'nspr' 'nss' 'libxss' 'wget' 'xdg-utils')
 optdepends=('pam-u2f: Two-Factor Auth')
 conflicts=('wavebox-bin' 'wavebox-bin-beta' 'wavebox')
-source=("wavebox-$pkgver.tar.gz::https://download.wavebox.app/beta/linux/aur/Wavebox_160.3.51-3_aur.tar.gz"
+source=("wavebox-$pkgver.tar.gz::https://download.wavebox.app/beta/linux/aur/Wavebox_160.3.54-3_aur.tar.gz"
         'wavebox.appdata.xml'
         'wavebox.menu'
         'wavebox.sh'
         'LICENSE')
-md5sums=('259bc77f47e6be31ba0fbad2bddb685a'
+md5sums=('b81006fc9c5743993a6edcbb62744fcb'
          '170a7d4e04402fa5c759e8f5e87e9d9c'
          '4f08794ea93eafd0e77b522ac7738638'
          'e0bb84adc9eb1ef6e74cf5fcfe291675'
