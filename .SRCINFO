@@ -1,6 +1,6 @@
 pkgbase = kiln-agents
 	pkgdesc = Native Claude and Codex session launcher with a paired phone client
-	pkgver = 0.44.0
+	pkgver = 0.44.1
 	pkgrel = 1
 	url = https://github.com/cjber/kiln
 	arch = x86_64
@@ -11,12 +11,12 @@ pkgbase = kiln-agents
 	depends = fzf
 	optdepends = libnotify: desktop notifications for input requests and completed turns
 	optdepends = zoxide: rank the directories offered for new sessions
-	optdepends = openai-codex: native Codex sessions and cloud discovery
+	optdepends = openai-codex: native Codex sessions
 	provides = kiln
 	conflicts = kiln
 	conflicts = kiln-agents-bin
 	options = !strip
-	source = kiln-agents-0.44.0.tar.gz::https://github.com/cjber/kiln/archive/refs/tags/v0.44.0.tar.gz
-	sha256sums = f0970ccf46102a43467c5fd775b1a85d8918788ab9c9585bf465bd646225ff64
+	source = kiln-agents-0.44.1.tar.gz::https://github.com/cjber/kiln/archive/refs/tags/v0.44.1.tar.gz
+	sha256sums = f6fdf371a865cbd83aaa784d310e396aec12c0572dc6fa06b860a2a71b165047
 
 pkgname = kiln-agents
