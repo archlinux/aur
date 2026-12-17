@@ -26,14 +26,14 @@
 #   alembic      -> python-alembic
 #   defusedxml   -> python-defusedxml
 pkgname=sysmanage-agent
-pkgver=3.16.0.18
+pkgver=3.16.1.12
 pkgrel=1
 pkgdesc="Cross-platform system management agent for SysManage"
 arch=('any')
 url="https://github.com/bceverly/sysmanage-agent"
 license=('AGPL-3.0-or-later')
 depends=(
-    'python>=3.9'
+    'python>=3.11'
     'python-aiohttp'
     'python-yaml'
     'python-bcrypt'
@@ -51,12 +51,22 @@ depends=(
     # The agent upgrades itself by building this package (makepkg).
     'fakeroot'
 )
-makedepends=('python-setuptools')
+# gettext: msgfmt compiles the translations (.mo is not in the source tree).
+makedepends=('gettext')
 # Pure Python: nothing to strip, no debug package.
 options=('!strip' '!debug')
-backup=('etc/sysmanage-agent.yaml')
+backup=('etc/sysmanage-agent.yaml' 'etc/sysmanage-agent-helper.json')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/bceverly/sysmanage-agent/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ec81f176ac5b6752c9ede123df3c8904d6715f51271397d26f5ee7751f35aacd')
+sha256sums=('4c0f154a09eaf9cedd57d132d813c2f1b9bc11ca79fa6394177f5bd921831318')
+
+build() {
+    cd "${srcdir}/${pkgname}-${pkgver}"
+    # The release tarball carries the .po catalogs only (.mo is gitignored):
+    # without this every host ran the agent in English whatever its locale.
+    for po in src/i18n/locales/*/LC_MESSAGES/messages.po; do
+        msgfmt -o "${po%.po}.mo" "$po"
+    done
+}
 
 package() {
     cd "${srcdir}/${pkgname}-${pkgver}"
@@ -99,6 +109,24 @@ LAUNCH_EOF
     # The restore drill allow-list helper (/usr/sbin is /usr/bin on Arch).
     install -Dm 0755 installer/common/drill-firewall \
         "${pkgdir}/usr/bin/sysmanage-drill-firewall"
+    # The narrow root helper (/usr/sbin is /usr/bin on Arch) and its
+    # root-owned rules, kept across upgrades by ``backup=()``.
+    install -Dm 0755 installer/common/agent-helper \
+        "${pkgdir}/usr/bin/sysmanage-agent-helper"
+    install -Dm 0644 installer/common/agent-helper-crypto \
+        "${pkgdir}/usr/bin/sysmanage-agent-helper-crypto"
+    install -Dm 0644 installer/common/agent-helper-repos \
+        "${pkgdir}/usr/bin/sysmanage-agent-helper-repos"
+    install -Dm 0644 installer/common/agent-helper-files \
+        "${pkgdir}/usr/bin/sysmanage-agent-helper-files"
+    install -Dm 0644 installer/common/agent-helper-plan \
+        "${pkgdir}/usr/bin/sysmanage-agent-helper-plan"
+    install -Dm 0644 installer/common/agent-helper-ops \
+        "${pkgdir}/usr/bin/sysmanage-agent-helper-ops"
+    install -Dm 0644 installer/common/agent-helper-backup \
+        "${pkgdir}/usr/bin/sysmanage-agent-helper-backup"
+    install -Dm 0644 installer/common/agent-helper.json \
+        "${pkgdir}/etc/sysmanage-agent-helper.json"
 
     # Example config -- package owns this path via the ``backup=()`` entry
     # so pacman keeps user edits on upgrade.

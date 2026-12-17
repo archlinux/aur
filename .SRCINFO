@@ -1,12 +1,12 @@
 pkgbase = sysmanage-agent
 	pkgdesc = Cross-platform system management agent for SysManage
-	pkgver = 3.16.0.18
+	pkgver = 3.16.1.12
 	pkgrel = 1
 	url = https://github.com/bceverly/sysmanage-agent
 	arch = any
 	license = AGPL-3.0-or-later
-	makedepends = python-setuptools
-	depends = python>=3.9
+	makedepends = gettext
+	depends = python>=3.11
 	depends = python-aiohttp
 	depends = python-yaml
 	depends = python-bcrypt
@@ -25,7 +25,8 @@ pkgbase = sysmanage-agent
 	options = !strip
 	options = !debug
 	backup = etc/sysmanage-agent.yaml
-	source = sysmanage-agent-3.16.0.18.tar.gz::https://github.com/bceverly/sysmanage-agent/archive/refs/tags/v3.16.0.18.tar.gz
-	sha256sums = ec81f176ac5b6752c9ede123df3c8904d6715f51271397d26f5ee7751f35aacd
+	backup = etc/sysmanage-agent-helper.json
+	source = sysmanage-agent-3.16.1.12.tar.gz::https://github.com/bceverly/sysmanage-agent/archive/refs/tags/v3.16.1.12.tar.gz
+	sha256sums = 4c0f154a09eaf9cedd57d132d813c2f1b9bc11ca79fa6394177f5bd921831318
 
 pkgname = sysmanage-agent
