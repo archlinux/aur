@@ -428,11 +428,14 @@ check() {
   # it, whose paths can't be longer than 108 bytes.
   local _test_tmp
   _test_tmp=$(mktemp -d)
-  export TMPDIR="$_test_tmp"
+  # local -x, here and below: exported to check()'s commands only. makepkg runs check() in its own
+  # shell, where an export would stay for package() and makepkg's own steps: its signing would run
+  # gpg under the tests' HOME, on an empty keyring.
+  local -x TMPDIR="$_test_tmp"
   cd "$srcdir"/PowerShellEditorServices || exit
   # The tests install help for Microsoft.PowerShell.Archive for the current user, see the
   # SetupHelpForTests task of PowerShellEditorServices.build.ps1
-  export HOME="$srcdir/home"
+  local -x HOME="$srcdir/home"
   mkdir -p "$HOME"
   # shellcheck disable=SC2016
   pwsh -NoProfile -NonInteractive -Command '
