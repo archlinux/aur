@@ -1,0 +1,17 @@
+pkgbase = warlok-bin
+	pkgdesc = Free multiplayer arena brawler: knock warlocks into the lava (WC3 Warlocks spirit, free party rave theme)
+	pkgver = 0.9.6
+	pkgrel = 1
+	url = https://warlok.xyz
+	arch = x86_64
+	license = LicenseRef-proprietary
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libsoup3
+	depends = hicolor-icon-theme
+	provides = warlok
+	conflicts = warlok
+	source = warlok-linux-x64-0.9.6.tar.gz::https://github.com/rotkonetworks/warlok-releases/releases/download/desktop-v0.9.6/warlok-linux-x64.tar.gz
+	sha256sums = a76ade94f2db4a6db8a83982f7a78b95551d9497d3c9c9a82e18627073690a3b
+
+pkgname = warlok-bin
