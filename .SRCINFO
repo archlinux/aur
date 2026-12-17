@@ -1,6 +1,6 @@
 pkgbase = python-lib-detect-testenv
 	pkgdesc = Detects test environment like pytest, doctest or pyrunner on pycharm
-	pkgver = 3.0.8
+	pkgver = 3.0.9
 	pkgrel = 1
 	url = https://github.com/bitranox/lib_detect_testenv
 	arch = any
@@ -8,10 +8,10 @@ pkgbase = python-lib-detect-testenv
 	checkdepends = python-pytest
 	makedepends = python-build
 	makedepends = python-installer
-	makedepends = python-hatchling>=1.27.0
+	makedepends = python-hatchling>=1.33.0
 	depends = python>=3.10
 	depends = python-rich-click>=1.9.9
-	source = https://files.pythonhosted.org/packages/source/l/lib_detect_testenv/lib_detect_testenv-3.0.8.tar.gz
-	sha256sums = f1ea68134f399cf0703a81883ab1e9e8117c52cc2e11c7fd47f0749f520b5c34
+	source = https://files.pythonhosted.org/packages/source/l/lib_detect_testenv/lib_detect_testenv-3.0.9.tar.gz
+	sha256sums = 6c23dad28301736fa9a879a616058d64e1e1b739bb615009da2daf6de3426072
 
 pkgname = python-lib-detect-testenv
