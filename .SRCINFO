@@ -1,6 +1,6 @@
 pkgbase = opencode-sandbox-git
 	pkgdesc = Run OpenCode inside an isolated container (git master)
-	pkgver = 2.0.0
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/Antiquete/opencode-sandbox
 	arch = any
