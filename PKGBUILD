@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A calm way to find and watch YouTube from your terminal"
 
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('56c2f765fa5a17c25b73c64463deb529ca24136edc8d5ea8eb4d3472bae569ec')
-sha256sums_aarch64=('074c4bb2bb9857cad49143769436555f6f30929d5ad902446d0fbb3496028dd5')
+sha256sums_x86_64=('15242eb11c3846b469bac37ab118d6cde72ff924c98c968c3f3d2b3d3363b4e5')
+sha256sums_aarch64=('bf48fb64e6934d029d25a7b65e6c882468bdadbd12996192f416aef5b3d00c97')
 
 
 package() {
