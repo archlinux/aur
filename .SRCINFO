@@ -1,6 +1,6 @@
 pkgbase = tach
 	pkgdesc = Pure-Rust terminal system monitor with braille wave graphs and glow bars
-	pkgver = 0.3.1
+	pkgver = 0.3.4
 	pkgrel = 1
 	url = https://github.com/l1a/tach
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = tach
 	depends = gcc-libs
 	depends = glibc
 	options = !lto
-	source = tach-0.3.1.tar.gz::https://github.com/l1a/tach/archive/refs/tags/v0.3.1.tar.gz
-	sha256sums = 33bc22442112f8530a498fdb41189133b9e42692adcdae2ce79903f665218dcf
+	source = tach-0.3.4.tar.gz::https://github.com/l1a/tach/archive/refs/tags/v0.3.4.tar.gz
+	sha256sums = 60d847bd00cd0743ff5fada7860cd4a1ef53652ccc02fe561feeab0d5fc6ba79
 
 pkgname = tach
