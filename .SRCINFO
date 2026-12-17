@@ -1,6 +1,6 @@
 pkgbase = termide
 	pkgdesc = All-in-one terminal workspace: editor, file manager, terminal, git and coding agent
-	pkgver = 0.52.1
+	pkgver = 0.52.2
 	pkgrel = 1
 	url = https://github.com/termide/termide
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = termide
 	makedepends = cargo
 	depends = gcc-libs
 	options = !lto
-	source = termide-0.52.1.tar.gz::https://github.com/termide/termide/archive/0.52.1.tar.gz
-	sha256sums = 1dd02a82f479b2165fb1425dca2dc7a9795469dbef2c59658910a42487e31f6b
+	source = termide-0.52.2.tar.gz::https://github.com/termide/termide/archive/0.52.2.tar.gz
+	sha256sums = 0c1f84e1634f866a4c78f9379f1f9fae189ca87042eadd2ef4cc28bd4a066ea9
 
 pkgname = termide

@@ -1,7 +1,7 @@
 # Maintainer: Nick Nizovtsev <nizovtsevnv@gmail.com>
 
 pkgname=termide
-pkgver=0.52.1
+pkgver=0.52.2
 pkgrel=1
 pkgdesc="All-in-one terminal workspace: editor, file manager, terminal, git and coding agent"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('gcc-libs')
 makedepends=('rust' 'cargo')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/termide/termide/archive/$pkgver.tar.gz")
-sha256sums=('1dd02a82f479b2165fb1425dca2dc7a9795469dbef2c59658910a42487e31f6b')
+sha256sums=('0c1f84e1634f866a4c78f9379f1f9fae189ca87042eadd2ef4cc28bd4a066ea9')
 # makepkg's LTO turns the grammars' C objects into GCC bytecode that rustc's
 # link cannot resolve (undefined tree_sitter_* symbols).
 options=('!lto')
