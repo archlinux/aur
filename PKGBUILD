@@ -1,8 +1,8 @@
 # Maintainer: AugusDogus <augie@linux.com>
 
 pkgname=cursor-nightly-bin
-pkgver=3.35.4
-_upstream_pkgver=3.35.4
+pkgver=3.35.5
+_upstream_pkgver=3.35.5
 pkgrel=1
 pkgdesc='AI-first coding environment (nightly channel, bundled Electron)'
 arch=('x86_64' 'aarch64')
@@ -28,7 +28,7 @@ optdepends=(
   'libdbusmenu-glib: KDE global menu support'
 )
 options=(!strip !debug)
-_commit=212f328bc5d0111a7380463c78912885b648b440
+_commit=e08ae57cb9842ba8064175b7c0b0cca979622846
 source_x86_64=(
   "cursor_${_upstream_pkgver}_amd64.deb::https://downloads.cursor.com/production/${_commit}/linux/x64/deb/amd64/deb/cursor_${_upstream_pkgver}_amd64.deb"
 )
@@ -44,8 +44,8 @@ sha512sums_aarch64=('SKIP')
 sha512sums=(
   '037aa5d878eddb06fc1d5be788e7bc64545773decacb34228053be746dfc33237371ad49cc331dac8e3437d7d885a9bc1564d0f114fc22e308827b33d0c55ad8'
   '9defecd35fd033a484642732605264cc00faf5791d852234d9705bf9ac005c76173780cd496208e4150685ac9ddbb73c8eb87cd5141526dd4521d455342e8233')
-sha512sums_x86_64[0]=30ed5528c3801421111e4982f2be3dbe28eb47b7d97db307cfb830820ebb96bd8a24ea83ec37ca99e064f04b975e2ee6018a86c9db394acb0b3972c380f6dc38
-sha512sums_aarch64[0]=b555a126d000a181b01f473cdeeb6e95c78b500168b0e23637d1d4a864af929fb889533aaec156e83ee76a3296ac08bdcfe35d93a3fc744afb11604db9736344
+sha512sums_x86_64[0]=70e8d335610b2e5b54e32038e7b431d22da9b634acc9c9a1af7f96c4f128b89f07804009ac02afcc0aa6255c23ff9f9f89e1adac73df71e0e4f10da5f1a85c58
+sha512sums_aarch64[0]=262e68f91e2b43e1c5122423513e7d71736c6489b4d5e739ea954520f7d14b4f1e4ce9a5d4c9b11c1fe7d5f20ca37bb7bd7dcec59303494c57399b63e92846f7
 noextract=(
   "cursor_${_upstream_pkgver}_amd64.deb"
   "cursor_${_upstream_pkgver}_arm64.deb"
@@ -86,6 +86,7 @@ package() {
     chmod 4755 "$pkgdir/usr/share/cursor/chrome-sandbox"
   fi
 }
+
 
 
 
