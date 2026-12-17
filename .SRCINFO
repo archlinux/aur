@@ -1,7 +1,7 @@
 pkgbase = firmware-manager
 	pkgdesc = Generic framework and GTK UI for firmware updates from system76-firmware and fwupd
-	pkgver = 0.1.5+15+ga45bdc7
-	pkgrel = 7
+	pkgver = 0.1.5+30+gfe2d580
+	pkgrel = 1
 	url = https://github.com/pop-os/firmware-manager
 	install = firmware-manager.install
 	arch = x86_64
@@ -21,11 +21,9 @@ pkgbase = firmware-manager
 	optdepends = system76-firmware: System76 firmware updates
 	conflicts = libfirmware-manager
 	source = git+https://github.com/pop-os/firmware-manager.git#commit=a45bdc7ba6fe5a9ae640ebe72d81641eec4a8003
-	source = update-system76-firmware.patch
 	source = com.system76.FirmwareManager.policy
 	source = firmware-manager.sh
-	sha256sums = d7527cc3d8e527ebcd9b7f179ed0748c89a62dc2f99b7779cd66dcc202c96a8b
-	sha256sums = 8e30dfb488f80cb72897afb5383d1384c08ba26d78341231db8797d446c05f6d
+	sha256sums = 3263c4b155f6616226bd4beee578e5dcb478ca911ff29ea00be2db02475e85f4
 	sha256sums = 3d268c7f9675af3d7f661f141ee165e4ed5471ba0961bf7755059a423cac5319
 	sha256sums = fb8395e19bfd54f756dad1d073135c5b41caa2ad27ee0621350fba50b2e7363b
 
