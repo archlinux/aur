@@ -1,16 +1,16 @@
 pkgbase = statemate-bin
 	pkgdesc = Declarative system configuration management
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/subbeh/statemate
 	license = MIT
 	conflicts = statemate
 	provides = statemate
 	arch = aarch64
-	source_aarch64 = statemate-bin_0.7.0_aarch64.tar.gz::https://github.com/subbeh/statemate/releases/download/v0.7.0/statemate_0.7.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = 7467d775764d943b0122556c3c9ef8c59c7e861ed1f5cb8d4ccd1f4cb21cbd98
+	source_aarch64 = statemate-bin_0.8.0_aarch64.tar.gz::https://github.com/subbeh/statemate/releases/download/v0.8.0/statemate_0.8.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = b26f7c17ab59a2319f38bdc59180396ae655effeeca533abcd1809478e04603f
 	arch = x86_64
-	source_x86_64 = statemate-bin_0.7.0_x86_64.tar.gz::https://github.com/subbeh/statemate/releases/download/v0.7.0/statemate_0.7.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 1d74da19bb1852634d3c776a500ab36beec066bb10e92830b5c2f7efe1546e84
+	source_x86_64 = statemate-bin_0.8.0_x86_64.tar.gz::https://github.com/subbeh/statemate/releases/download/v0.8.0/statemate_0.8.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = e58c701e6feccb76dd1c20d0efbcfb68602d09cac2f685009e29838d17718eb9
 	
 pkgname = statemate-bin
