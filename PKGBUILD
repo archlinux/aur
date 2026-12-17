@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=splitrail-bin
-pkgver=3.13.1
+pkgver=3.13.2
 pkgrel=1
 pkgdesc="Real-time token usage and cost tracker for AI coding agents"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/splitrail-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/splitrail-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('a212ca9b35f8a1ecc591d6c1f2d4c4bb6dd97cd6727b516249210586d948b99f')
-sha256sums_aarch64=('075249f25d3316a15688176a26af9cb5469dba5e116d0ec680fdf755a2c9700a')
+sha256sums_x86_64=('4d154988a8a361e4de4a8951c5b9ff6e56d64ff59fcc92358a225e2e7d2eb04e')
+sha256sums_aarch64=('3350e4b596a0e79956ddd98c61b3c71cf9435fd19a9e864109237bae7bda9243')
 
 package() {
   local _dir
