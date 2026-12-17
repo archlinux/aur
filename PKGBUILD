@@ -3,7 +3,7 @@
 
 pkgname=plecs-blockset
 _pkgname="plecs-blockset"
-pkgver=v5.0.10
+pkgver=v5.0.11
 _pkgver=$(echo "${pkgver#v}" | sed 's/\./-/g')
 pkgrel=1
 pkgdesc="PLECS integration into MATLAB/Simulink (license needed / 30-days free trial)"
@@ -20,7 +20,7 @@ source=("plecs-blockset.desktop"
 md5sums=('381be723bc77af74c5aca5f070d5925c'
          '8ed62f1ce2de47c761c9244531dc154e'
          'b9bb6bb0bfc5832e1ab721337b996d4e'
-         '35ead0a1694ea052c61223a7bb5ff206')
+         '7aedf8dbcd54fe4c89e2567678e25f2d')
 
 package() {
     # Install icon an desktop file
