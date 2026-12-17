@@ -2,7 +2,7 @@
 
 pkgbase=wyc
 pkgname=wyc
-pkgver=8.0.44
+pkgver=8.0.45
 pkgrel=1
 pkgdesc="网云穿最便捷的端口映射"
 license=('LicenseRef-scancode-commercial-license')
@@ -30,8 +30,8 @@ sha256sums=('93c8aa4f7cf2252396dc8de9b7288345867dc30bac36a52174037d506f742062'
             '02517bed1a977b4ad8edc04282300760049f32f97e648da96d86198080ce2d9c'
             '1f64b0ebd17ccbf69024e62622816474800f07049a5a5bc85ede142a0ea77523'
             '138f00be0f1c0a8b2a16728e0f146d837f009ae18aeff3c7bee1c08a9fb37e2f')
-sha256sums_x86_64=('038f0a139fad329ef33de40c873ec07e802f991dc19c23030dbf598c487eec2b')
-sha256sums_aarch64=('3b5f1a0e02f777be719bfa41aa7181b69f123b6ca46a3bdf82c1d853949bab66')
+sha256sums_x86_64=('291f3d3cf390dc921d047aff6f3bfc174f58128ae8482001b96d2931879d8361')
+sha256sums_aarch64=('3d96edc7f0c17ac3f28dd3f5607c448554ba09087a4002fbfafd397f6ba858f0')
 noextract=(
     "${pkgname}-clent-linux-x64-${pkgver}.tar.gz"
     "${pkgname}-clent-linux-arm64-${pkgver}.tar.gz"
