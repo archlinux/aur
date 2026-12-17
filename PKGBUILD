@@ -1,14 +1,12 @@
 # Please report maintenance problems to the project GitHub issue tracker
 #   i.e. https://github.com/Student-Team-Projects/email-client/issues
 
-# Published to the AUR by .github/workflows/aur-release.yml on every push to the
-# `main` branch. pkgver and sha256sums are filled in by the workflow (pkgver
-# comes from project(VERSION) in CMakeLists.txt), so do not edit them here.
-# Bump pkgrel only for a packaging-only fix of an already released version,
-# and reset it to 1 together with a version bump.
+# Published to the AUR by .github/workflows/aur-release.yml when a PR labelled
+# release:patch/minor/major is merged into `main`. pkgver and sha256sums are
+# filled in by the workflow (pkgver is the new version tag), so do not edit them.
 
 pkgname=email-client
-pkgver=2.1.0
+pkgver=2.2.0
 pkgrel=1
 pkgdesc="A CLI email client for Arch Linux"
 arch=('x86_64')
@@ -26,6 +24,7 @@ depends=(
   'libffi'
   'sqlite'
   'libxml2'
+  'libsecret'
 
   # AUR – skips having to install it by hand just for us
   'vmime'
@@ -39,7 +38,7 @@ makedepends=(
 )
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Student-Team-Projects/Email-Client/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('5b0bf545052c890e656d9fc9c0a19e198db44311b2f758f9f16f68d3bf387ccb')
+sha256sums=('f6274e3b7338600b1e0646ff959ea90172a03e2524806b6682a40868a28b1eaa')
 
 build() {
   cmake -S "Email-Client-${pkgver}" -B build \

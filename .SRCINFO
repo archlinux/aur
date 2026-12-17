@@ -1,6 +1,6 @@
 pkgbase = email-client
 	pkgdesc = A CLI email client for Arch Linux
-	pkgver = 2.1.0
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://github.com/Student-Team-Projects/email-client
 	arch = x86_64
@@ -17,8 +17,9 @@ pkgbase = email-client
 	depends = libffi
 	depends = sqlite
 	depends = libxml2
+	depends = libsecret
 	depends = vmime
-	source = email-client-2.1.0.tar.gz::https://github.com/Student-Team-Projects/Email-Client/archive/refs/tags/2.1.0.tar.gz
-	sha256sums = 5b0bf545052c890e656d9fc9c0a19e198db44311b2f758f9f16f68d3bf387ccb
+	source = email-client-2.2.0.tar.gz::https://github.com/Student-Team-Projects/Email-Client/archive/refs/tags/2.2.0.tar.gz
+	sha256sums = f6274e3b7338600b1e0646ff959ea90172a03e2524806b6682a40868a28b1eaa
 
 pkgname = email-client
