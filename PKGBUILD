@@ -1,6 +1,6 @@
 # Maintainer: Bujju (https://github.com/BujjuIsABee)
 pkgname=shimelinux
-pkgver=1.5.2
+pkgver=1.5.3
 pkgrel=1
 pkgdesc="An unofficial Linux port of Shimeji-ee Desktop Pet"
 arch=(any)
@@ -9,7 +9,7 @@ license=('BSD-3-Clause')
 depends=('libappindicator' 'java-runtime>=21')
 makedepends=('git' 'java-environment>=21' 'cargo' 'libxkbcommon' 'pkgconf')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/BujjuIsABee/shimelinux/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f406daf84fd3057895ac97fcf35d27dc42ecc3ce0fd28ecf8891e83289a2154f')
+sha256sums=('d4582be846346f849ec2108fb1936cd9926107220f6f5f0d4fba33a72842bf28')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"
