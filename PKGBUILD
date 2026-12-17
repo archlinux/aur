@@ -7,7 +7,7 @@ _appname=mdc
 pkgname=${_pkgname}-bin
 pkgdesc="A TUI dual-panel terminal file manager written in Go, inspired by Midnight Commander."
 
-pkgver=0.17
+pkgver=0.18
 pkgrel=1
 _ghversion=${pkgver}
 _ghversionname=v${pkgver}
@@ -26,8 +26,8 @@ conflicts=("${pkgname%-bin}")
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_ghversionname}/${_ghname}_${_ghversion}_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_ghversionname}/${_ghname}_${_ghversion}_${_barch[1]}.tar.gz")
-sha256sums_x86_64=('15cb6a56913ae9d246c25b8783b9dd11e1c35dc9a8e43fa49cee535b77dad55a')
-sha256sums_aarch64=('62fbf0c259f5a775ae8712a197d2cb4105c74f454898de06db63e8a4b01e6325')
+sha256sums_x86_64=('c6ef068caccd12816b674f5d1a98d5579df74999f5e8bd705410c7f7f5ae370b')
+sha256sums_aarch64=('065f146d5c8f4879fc32d6949774841f8930d3690e043433a84b6ce677e55a1f')
 
 
 prepare() {
