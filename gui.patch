@@ -1,5 +1,5 @@
 Author: tee < teeaur at duck dot com >
-diff --git a/FreeFileSync/Source/ui/gui_status_handler.cpp b/FreeFileSync/Source/ui/gui_status_handler.cpp
+diff
 --- a/FreeFileSync/Source/ui/gui_status_handler.cpp
 +++ b/FreeFileSync/Source/ui/gui_status_handler.cpp
 @@ -70,27 +70,33 @@ void StatusHandlerTemporaryPanel::showStatsPanel()
@@ -65,10 +65,10 @@ diff --git a/FreeFileSync/Source/ui/gui_status_handler.cpp b/FreeFileSync/Source
      catch (const SysError& e) { throw FileError(_("Failed to update the color theme."), e.toString()); }
 --- a/wx+/darkmode.h
 +++ b/wx+/darkmode.h
-@@ -8,12 +8,14 @@
+@@ -8,12 +8,18 @@
  #include <zen/file_error.h>
  #include <wx/app.h>
-
+ 
 +#include <wx/settings.h>
 +enum class Appearance{System,Light,Dark};
  namespace zen
@@ -77,14 +77,18 @@ diff --git a/FreeFileSync/Source/ui/gui_status_handler.cpp b/FreeFileSync/Source
  
  //support not only "dark mode" but dark themes in general
 -using ColorTheme = wxApp::Appearance; //why reinvent the wheel?
-+using ColorTheme = Appearance; //why reinvent the wheel?
++using ColorTheme =
++#if wxVERSION_NUMBER >= 3300
++  wxApp::
++#endif
++  Appearance; //why reinvent the wheel?
  
  void colorThemeInit(wxApp& app, ColorTheme colTheme); //throw FileError
  void colorThemeCleanup();
-@@ -23,3 +25,22 @@ bool equalAppearance(ColorTheme colTheme1, ColorTheme colTheme2);
+@@ -22,4 +28,23 @@ bool equalAppearance(ColorTheme colTheme1, ColorTheme colTheme2);
+ 
  DEFINE_NEW_FILE_ERROR(ErrorRestartRequired)
  void changeColorTheme(ColorTheme colTheme); //throw FileError, ErrorRestartRequired
- }
 +struct wxColorHook
 +{
 +    virtual ~wxColorHook() {}
@@ -104,6 +108,7 @@ diff --git a/FreeFileSync/Source/ui/gui_status_handler.cpp b/FreeFileSync/Source
 +        return wxSystemSettingsNative::GetColour(index);
 +    }
 +};
+ }
 --- a/FreeFilesync/Source/ui/main_dlg.cpp
 +++ b/FreeFileSync/Source/ui/main_dlg.cpp
 @@ -438,8 +438,6 @@ void updateTopButton(wxBitmapButton& btn,

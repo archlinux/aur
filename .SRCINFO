@@ -1,10 +1,11 @@
 pkgbase = freefilesync
 	pkgdesc = Folder comparison and synchronization software
 	pkgver = 14.14
-	pkgrel = 1
+	pkgrel = 2
 	url = https://freefilesync.org
 	arch = x86_64
 	license = LicenseRef-custom
+	makedepends = git
 	depends = curl
 	depends = gdk-pixbuf2
 	depends = glib2
@@ -26,6 +27,6 @@ pkgbase = freefilesync
 	b2sums = 0ad2788835fe100eb246e27593cf16bb9331b10c946fe8fb16668b6e7db1a893baa6666cdf3fae2ed536c23a42dca915dd4eaf25420bab29b7354ddd42f8fa65
 	b2sums = 3a73e4811bca6636a40d8ac07cfd8b0e2151dbf77f2d2eec1605ccd9c53b94c744c6dfa4f720c98a0f84a6a8bda64607d2c45897a9b391c2bc2b7b43e4dbad1a
 	b2sums = 851494004c3513bd589a577ccbd1435a8749ab8aef687da38041f4513ad5fddb3b10a54171208e9501e92fdeeb0f8391f3aa785926472434d14fca7a83d84cf2
-	b2sums = 05487ff5bb19735bde0daafb3024a4b9e709a595792be81752ad9cb36d63dafc3d94f0dfadf6dd95f718ae4a39ca90a3618b2c4c356cf144410fc30a2f82ec60
+	b2sums = dd3b65eeb1856b53277b41c03eb6a641d26befbdf5c438674f1f110fad34de34585818912a998fe5acd8211ddbc75467ec322eb44a30caee43cd543282e2fabe
 
 pkgname = freefilesync
