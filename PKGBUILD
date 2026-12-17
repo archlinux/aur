@@ -1,5 +1,5 @@
 pkgname=deskify-bin
-pkgver=0.1.1.alpha.3
+pkgver=0.1.1.alpha.4
 pkgrel=1
 pkgdesc="Turn websites into Linux desktop apps (prebuilt binary package)"
 arch=('x86_64')
@@ -10,11 +10,11 @@ optdepends=('chromium: for --backend chromium')
 provides=('deskify')
 conflicts=('deskify')
 
-_tag="v0.1.1-alpha.3"
+_tag="v0.1.1-alpha.4"
 source=("deskify::https://github.com/spalencsar/deskify/releases/download/${_tag}/deskify-linux-x86_64"
         "LICENSE::https://raw.githubusercontent.com/spalencsar/deskify/${_tag}/LICENSE")
 
-sha256sums=('a23281bcbea76797c256bcda42a83e3694d2ee220783d7c5795d1865b49cd386'
+sha256sums=('d89a77e99e10737a87cf160945a5e78b18b47711e6519e9dc9e6ef4b2c26b452'
             'd4e53458cd2dd461f234186497b6d9b21566c477737a4d31fa6f018ef610486f')
 
 package() {
