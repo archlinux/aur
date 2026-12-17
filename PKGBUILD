@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=tui-test-bin
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Control, record and test TUI apps in real terminals"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/microso
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/tui-test-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/tui-test-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383')
-sha256sums_x86_64=('ae1f32afb34c713284b0637ea41d855124fe0ac298defb38a4018cd952c158ca')
-sha256sums_aarch64=('99588dd2e296f9b2685d7fb71d68a3dde3b1fed8c0e8f1af4d215538e858bd09')
+sha256sums_x86_64=('18fe66f24d8a3ac86c4d3590caba4c61a87dad02e9db673ae05014eb3f0dc128')
+sha256sums_aarch64=('d2182d9a318829233241982de791a20e385782e5d0b80a56b856d42779967987')
 
 package() {
   install -Dm755 "tui-test" "${pkgdir}/usr/bin/tui-test"
