@@ -2,7 +2,7 @@
 # contributor: Caltlgin Stsodaat <contact@fossdaily.xyz>
 
 pkgname="proxify"
-pkgver=0.0.17
+pkgver=0.0.18
 pkgrel=1
 pkgdesc="Swiss Army knife Proxy tool for HTTP/HTTPS traffic capture, manipulation and replay"
 arch=(
@@ -26,7 +26,7 @@ _pkgsrc="${url##*/}"
 source=(
   "${_pkgsrc}::git+${url}.git#tag=v${pkgver}"
 )
-b2sums=('8977ced35aa93f0f57700d543dd916d17dc15953a983c38dc7a06f512ec1fed77d428fe0ed355d8729bd1c6b7c0b9701aafee249f198e0c418d6b5dac27baa12')
+b2sums=('2c36b4b9c3d262911c23b8e9b557df95b2af5a12667b080ff21e8d587d5f8a2f69d9ef88913145f990e8ad90812af739067c4a02f308a652f6e4fff69449be6d')
 
 prepare() {
   export GOMODCACHE="${srcdir}/go-mod-cache"
