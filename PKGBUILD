@@ -2,7 +2,7 @@
 # Co-Maintainer: 67mustard41
 
 pkgname=opera-gx
-pkgver=142.0.6098.35
+pkgver=142.0.6098.52
 pkgrel=1
 pkgdesc='Opera GX The Gaming Browser'
 arch=('x86_64')
@@ -65,7 +65,7 @@ optdepends=(
     'upower: battery save support'
 )
 
-_nwjs_ffmpeg_version=0.121.0
+_nwjs_ffmpeg_version=0.122.0
 
 _upstream_deb_pkg='opera-gx-stable'
 _debfile="${_upstream_deb_pkg}_${pkgver}_amd64.deb"
@@ -87,13 +87,13 @@ noextract=(
     "nwjs-ffmpeg-${_ffmpeg_zip}"
 )
 
-sha256sums=('39c65c0f434bd234ee3082d07349ac04132012bf5a5438a8336e74b6e92b31c5'
+sha256sums=('6ac5d4bf2807ddc9243989416cf11c8efb5e235a755a82fb49c83b6e0eb13d28'
             'baeb75b7d52f1f75ec46027b05f0df0f4a22d6c47ab5816562f6e183c3af4034'
             '99fc0d2822edd14e234d451995db47148125e4580221a292598959421d131231'
             '3c48827275d36f2a38a9ac63ce81875211f11022d390d7ada302d26e475271ea'
             'd67656e82d68ab88841b3e16a24e60aabd9f242e42b7010f9613282df57d7003'
             'cb50dfd6f03cafffbb0565f4cf6d8f943b2709dcdb30acc3d0a52c9c99af3e32'
-            '38fc9c42f528da48cec2b20dc73fc109a0095ead15e23d62ad47e20f75ad0ab6')
+            '8b3b079a6e89b9cc24d1116c248fc275a01c03ea1f83ea76d7771f265fca515f')
 
 prepare() {
     sed \
