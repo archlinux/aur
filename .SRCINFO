@@ -1,0 +1,20 @@
+pkgbase = harness9-server-bin
+	pkgdesc = Local-first AI agent runtime as an HTTP/SSE server
+	pkgver = 2.1.4
+	pkgrel = 1
+	url = https://github.com/ZhangShenao/harness9
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	provides = harness9-server
+	conflicts = harness9-server
+	options = !strip
+	options = !debug
+	source = harness9-server-bin-2.1.4-LICENSE::https://raw.githubusercontent.com/ZhangShenao/harness9/v2.1.4/LICENSE
+	sha256sums = 5a1201bcde46cca602d94cfa8b8c8823269f2b97547d3d323b984b43a65b1940
+	source_x86_64 = harness9-server-bin-2.1.4-x86_64.tar.gz::https://github.com/ZhangShenao/harness9/releases/download/v2.1.4/harness9-server_2.1.4_linux_amd64.tar.gz
+	sha256sums_x86_64 = dfecd15b2b7dfcb0122f341a81398692f2704c1b1812345f5a5b5762f62981ab
+	source_aarch64 = harness9-server-bin-2.1.4-aarch64.tar.gz::https://github.com/ZhangShenao/harness9/releases/download/v2.1.4/harness9-server_2.1.4_linux_arm64.tar.gz
+	sha256sums_aarch64 = 48bde9757ef384ea31147154fa09037059917472a88e134a0f8c0934670b65ed
+
+pkgname = harness9-server-bin
