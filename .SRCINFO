@@ -1,18 +1,19 @@
 pkgbase = wonderwall
-	pkgdesc = WonderWall - Wallpaper browser and downloader for Linux and Windows Desktop
-	pkgver = 8.1.0
+	pkgdesc = Download and change 4K wallpapers: discover, search, set one on every screen and change it automatically
+	pkgver = 9.0.0
 	pkgrel = 1
-	url = https://snapcraft.io/wonderwall
+	url = https://ktechpit.com/USS/public/product.php?slug=wonderwall
 	arch = x86_64
 	license = LicenseRef-proprietary
 	makedepends = squashfs-tools
 	makedepends = curl
 	makedepends = jq
 	depends = qt6-base
-	depends = qt6-webengine
+	depends = qt6-svg
+	optdepends = qt6-wayland: native Wayland window
 	options = !strip
 	options = !debug
-	source = wonderwall-8.1.0.snap::snap://api.snapcraft.io/v2/snaps/info/wonderwall
+	source = wonderwall-9.0.0.snap::snap://api.snapcraft.io/v2/snaps/info/wonderwall
 	source = snap-dlagent.sh
 	sha256sums = SKIP
 	sha256sums = c880bdde94b5d41416f14303e50380442404e21596223516de32c32d3cc96357

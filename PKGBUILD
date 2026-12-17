@@ -1,16 +1,19 @@
 # Maintainer: Keshav Bhatt <keshavnrj@gmail.com>
 
 pkgname=wonderwall
-pkgver=8.1.0
+pkgver=9.0.0
 pkgrel=1
-pkgdesc="WonderWall - Wallpaper browser and downloader for Linux and Windows Desktop"
+pkgdesc="Download and change 4K wallpapers: discover, search, set one on every screen and change it automatically"
 arch=('x86_64')
-url="https://snapcraft.io/wonderwall"
+url="https://ktechpit.com/USS/public/product.php?slug=wonderwall"
 license=('LicenseRef-proprietary')
 options=('!strip' '!debug')
 depends=(
   'qt6-base'
-  'qt6-webengine'
+  'qt6-svg'
+)
+optdepends=(
+  'qt6-wayland: native Wayland window'
 )
 makedepends=(
   'squashfs-tools'
@@ -36,12 +39,14 @@ package() {
   install -Dm755 squashfs-root/usr/bin/wonderwall \
     "${pkgdir}/usr/bin/${pkgname}"
 
-  # Icon (hicolor 512x512)
-  install -Dm644 \
-    squashfs-root/usr/share/icons/hicolor/512x512/apps/com.ktechpit.wonderwall.png \
-    "${pkgdir}/usr/share/icons/hicolor/512x512/apps/com.ktechpit.wonderwall.png"
+  # Icons (hicolor, every size the app ships)
+  for icon in squashfs-root/usr/share/icons/hicolor/*/apps/com.ktechpit.wonderwall.png; do
+    size=$(basename "$(dirname "$(dirname "${icon}")")")
+    install -Dm644 "${icon}" \
+      "${pkgdir}/usr/share/icons/hicolor/${size}/apps/com.ktechpit.wonderwall.png"
+  done
 
-  # Desktop file — the snap build rewrites Icon= to ${SNAP}/meta/gui/icon.png;
+  # Desktop file: the snap build rewrites Icon= to ${SNAP}/meta/gui/icon.png;
   # restore it to a plain icon name for the system installation.
   install -Dm644 \
     squashfs-root/usr/share/applications/com.ktechpit.wonderwall.desktop \
