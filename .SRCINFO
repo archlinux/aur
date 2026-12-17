@@ -1,6 +1,6 @@
 pkgbase = dcr
   pkgdesc = Cargo-like utility to manage C/C++ projects
-  pkgver = 0.9.7
+  pkgver = 0.9.8
   pkgrel = 1
   url = https://github.com/dexoron-dev/dcr
   arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = dcr
   optdepends = gcc: build C/C++ projects with GCC
   optdepends = clang: build C/C++ projects with Clang
   options = !lto
-  source = dcr-0.9.7.tar.gz::https://github.com/dexoron-dev/dcr/archive/refs/tags/v0.9.7.tar.gz
-  sha256sums = f08fccf772626808e3e7cb84e31b3d0a37e3686d3772d6ef625fa063ad064e9d
+  source = dcr-0.9.8.tar.gz::https://github.com/dexoron-dev/dcr/archive/refs/tags/v0.9.8.tar.gz
+  sha256sums = 97cdc2928afec2dd1a5672ade43da6caa3d30e5694e788246f3abb6083538031
 
 pkgname = dcr
