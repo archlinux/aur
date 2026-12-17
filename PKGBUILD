@@ -2,7 +2,7 @@
 
 _appname=throne
 pkgname=$_appname-bin
-pkgver=1.4.6
+pkgver=1.4.7
 pkgrel=1
 pkgdesc='Cross-platform GUI proxy utility (Empowered by sing-box)'
 arch=(x86_64 aarch64)
@@ -23,8 +23,8 @@ source_x86_64=($_appname-$_appver-x86_64.zip::$_dlurl/$_appver/Throne-$_appver-l
 source_aarch64=($_appname-$_appver-aarch64.zip::$_dlurl/$_appver/Throne-$_appver-linux-arm64.zip)
 sha256sums=('1d7019ed30127fb3c7219016ed9e08bdc4809c65af13d2b02e59eed87a69082d'
             '91adcc748f6e80b4030baeb1f4a5a5271f503cdf2cbea22733dfb297cd171f61')
-sha256sums_x86_64=('81e1a25e84c465d98e614368a60b8cf2ed226368e171120701cdf12beab7d4b4')
-sha256sums_aarch64=('94364077fadd1c204ee8ce017107c21dcac5bedcc783a3d3730882ea3ac5f6dd')
+sha256sums_x86_64=('d249827be0b4636e80bd34a063d51c74fc1f71b775328893f957d473f034e442')
+sha256sums_aarch64=('3f33044dbf98cf2b980f54e249b7e85719fde63e51b72b17bb955e81ce86d281')
 
 package() {
   install -Dm755 Throne/Throne{,Core} -t "$pkgdir"/opt/Throne/
