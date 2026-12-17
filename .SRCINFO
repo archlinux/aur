@@ -1,14 +1,19 @@
 pkgbase = tempest
-	pkgdesc = TEMPest is \a CLI tool to help manage temporary content - writtent in go
-	pkgver = 0.1.1
+	pkgdesc = A thunderstorm simulation in your terminal!
+	pkgver = 1.0.0
 	pkgrel = 1
-	url = https://chacas0.github.io/tempest/
+	url = https://github.com/Feeeeddmmmeee/tempest
 	arch = x86_64
-	arch = i686
 	license = MIT
-	makedepends = dep
-	depends = git
-	depends = go
+	makedepends = git
+	makedepends = cmake
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = notcurses
+	conflicts = tempest-git
+	conflicts = python-tempest
+	source = tempest-1.0.0.tar.gz::https://github.com/Feeeeddmmmeee/tempest/archive/v1.0.0.tar.gz
+	sha256sums = 188a7dfb0f20705f04e51fc5278ce8473db039e89936ef37bd098d4ad4adafd1
 
 pkgname = tempest
-
