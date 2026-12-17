@@ -1,6 +1,6 @@
 # Maintainer: hyperpuncher
 pkgname=baku-bin
-pkgver=0.7.2
+pkgver=0.7.4
 pkgrel=1
 pkgdesc='Headless Blender CLI and MCP server for agents'
 arch=('x86_64')
@@ -18,7 +18,7 @@ provides=("baku=${pkgver}")
 conflicts=('baku')
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/baku-${pkgver}-linux-x64.tar.zst")
-sha256sums_x86_64=('c60803ba6537f7e4dfb8cfe16bcdd4e44c0a29b0d1d4f0f33d42dfab339fc0c7')
+sha256sums_x86_64=('1a0c4fd8343372ab233e60a22f43fc975f1ecf2df6f3871d050d5a242745ebbe')
 
 package() {
 	# Keep the upstream layout and private libraries together for relative RPATHs.
