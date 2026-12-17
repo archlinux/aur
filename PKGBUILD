@@ -7,8 +7,8 @@ arch=('any')
 url="https://gitlab.com"
 license=('MIT' 'LicenseRef-scancode-public-domain')
 depends=('bash' 'fortune-mod' 'gawk' 'zenity')
-source=("https://gitlab.com{pkgname}/-/archive/v${pkgver}/${pkgname}-v${pkgver}.tar.gz")
-sha256sums=('edf8de8fb0d17ae198a650b347811e3bf5ac82cfd5ed7af5b2b544a21bc95ff8')
+source=("https://gitlab.com/bodhi.zazen/${pkgname}/-/archive/v${pkgver}/${pkgname}-v${pkgver}.tar.gz")
+sha256sums=('2d78997a7cbfa96482b169fd768ac5b95bda780b7588d9161c2757a50f2ea2d5')
 
 build() {
   cd "${srcdir}/${pkgname}-v${pkgver}"

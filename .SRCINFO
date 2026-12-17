@@ -1,15 +1,16 @@
 pkgbase = zen-stories
 	pkgdesc = Display and search classic Zen teaching stories and parables
-	pkgver = 1.0
+	pkgver = 1.1
 	pkgrel = 1
-	url = https://gitlab.com/bodhi.zazen/zen-stories
+	url = https://gitlab.com
 	arch = any
 	license = MIT
 	license = LicenseRef-scancode-public-domain
 	depends = bash
 	depends = fortune-mod
 	depends = gawk
-	source = https://gitlab.com/bodhi.zazen/zen-stories/-/raw/main/zen-stories-1.0.tar.xz
-	sha256sums = 14afd53db4b54199b3e5a7310057c05cd98ad5ee7765b93e3b8ad9ac6b041ce7
+	depends = zenity
+	source = https://gitlab.com/bodhi.zazen/zen-stories/-/archive/v1.1/zen-stories-v1.1.tar.gz
+	sha256sums = 2d78997a7cbfa96482b169fd768ac5b95bda780b7588d9161c2757a50f2ea2d5
 
 pkgname = zen-stories
