@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-ga-ie
 	pkgdesc = Irish language pack for Firefox Nightly
-	pkgver = 164.0a1.20261216.095257
+	pkgver = 164.0a1.20261216.214702
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-ga-ie
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-ga-IE-164.0a1.20261216.095257.xpi
-	source = firefox-nightly-i18n-ga-IE-164.0a1.20261216.095257.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.ga-IE.langpack.xpi
-	sha256sums = 6650f32de1c5ca7476913f97d3d8046f65800086d0a137ef6378ad35c4e28291
+	noextract = firefox-nightly-i18n-ga-IE-164.0a1.20261216.214702.xpi
+	source = firefox-nightly-i18n-ga-IE-164.0a1.20261216.214702.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.ga-IE.langpack.xpi
+	sha256sums = 779db6acc4fa8120fce2439867aa66a03eeae49e2b18ea83827534dc3dbd077c
 
 pkgname = firefox-nightly-i18n-ga-ie
