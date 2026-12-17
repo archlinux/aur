@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=apk-installer
 _pkgname="Apk Installer"
-pkgver=2.1.1
+pkgver=2.2.0
 _nodeversion=24
 pkgrel=1
 pkgdesc="Apk installer software, quickly install Apk to mobile phones.一款Apk安装器软件,快速安装Apk至手机。"
@@ -23,7 +23,7 @@ makedepends=(
 	'jq'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d57f51e9d324f8b77933e927596a31c7c783efd2eaaaffd40a78f62e2212564f')
+sha256sums=('3cdc76f6e39e3e2a7c722b6e36ba5ce8b8d4ea92406f9d50d5464665f3c4055a')
 _get_project_dir() {
 	printf '%s\n' "${srcdir}/${pkgname}-${pkgver}"
 }

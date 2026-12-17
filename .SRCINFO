@@ -1,6 +1,6 @@
 pkgbase = apk-installer
 	pkgdesc = Apk installer software, quickly install Apk to mobile phones.一款Apk安装器软件,快速安装Apk至手机。
-	pkgver = 2.1.1
+	pkgver = 2.2.0
 	pkgrel = 1
 	url = https://github.com/zhujiaming/apk-installer
 	arch = any
@@ -15,7 +15,7 @@ pkgbase = apk-installer
 	depends = gdk-pixbuf2
 	depends = webkit2gtk-4.1
 	conflicts = apk-installer
-	source = apk-installer-2.1.1.tar.gz::https://github.com/zhujiaming/apk-installer/archive/refs/tags/v2.1.1.tar.gz
-	sha256sums = d57f51e9d324f8b77933e927596a31c7c783efd2eaaaffd40a78f62e2212564f
+	source = apk-installer-2.2.0.tar.gz::https://github.com/zhujiaming/apk-installer/archive/refs/tags/v2.2.0.tar.gz
+	sha256sums = 3cdc76f6e39e3e2a7c722b6e36ba5ce8b8d4ea92406f9d50d5464665f3c4055a
 
 pkgname = apk-installer
