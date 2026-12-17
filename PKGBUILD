@@ -3,7 +3,7 @@
 # Contributor: DeaDDooMER <deaddoomer@deadsoftware.ru>
 
 pkgname=xkb-switch-git
-pkgver=1.8.5.r10.g2687564
+pkgver=1.8.5.r19.g47d73c7
 pkgrel=1
 pkgdesc='Program that allows to query and change the XKB layout state'
 arch=('i686' 'x86_64')
@@ -23,11 +23,11 @@ pkgver() {
 
 build() {
     cd xkb-switch
-    cmake -DCMAKE_INSTALL_PREFIX=/usr .
-    make
+    cmake -B build -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build build
 }
 
 package() {
     cd xkb-switch
-    make DESTDIR="$pkgdir/" install
+    DESTDIR="$pkgdir" cmake --install build
 }

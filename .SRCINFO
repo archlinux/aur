@@ -1,6 +1,6 @@
 pkgbase = xkb-switch-git
 	pkgdesc = Program that allows to query and change the XKB layout state
-	pkgver = 1.8.5.r10.g2687564
+	pkgver = 1.8.5.r19.g47d73c7
 	pkgrel = 1
 	url = https://github.com/grwlf/xkb-switch
 	arch = i686
@@ -10,7 +10,7 @@ pkgbase = xkb-switch-git
 	makedepends = cmake
 	depends = libx11
 	depends = libxkbfile
-	provides = xkb-switch=1.8.5.r10.g2687564
+	provides = xkb-switch=1.8.5.r19.g47d73c7
 	conflicts = xkb-switch
 	source = git+https://github.com/grwlf/xkb-switch
 	sha1sums = SKIP
