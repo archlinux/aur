@@ -1,6 +1,6 @@
 pkgbase = subwave-bin
 	pkgdesc = Personal internet radio: Agentic AI DJ
-	pkgver = 1.36.0
+	pkgver = 1.37.0
 	pkgrel = 1
 	url = https://github.com/perminder-klair/subwave
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = subwave-bin
 	provides = subwave
 	conflicts = subwave
 	options = !debug
-	source = subwave-bin-1.36.0-LICENSE::https://raw.githubusercontent.com/perminder-klair/subwave/v1.36.0/LICENSE
+	source = subwave-bin-1.37.0-LICENSE::https://raw.githubusercontent.com/perminder-klair/subwave/v1.37.0/LICENSE
 	sha256sums = 0735adbd0d3294cc8b3f498f345d22a3b605b9a5be6ddf28eebc6d96a62d3406
-	source_x86_64 = subwave-bin-1.36.0-x86_64::https://github.com/perminder-klair/subwave/releases/download/v1.36.0/subwave-linux-x64
-	sha256sums_x86_64 = b672af9ec6def143d44f151fc375bb5fd6ef7e19800202e2e1f6a0b6c7f6d790
-	source_aarch64 = subwave-bin-1.36.0-aarch64::https://github.com/perminder-klair/subwave/releases/download/v1.36.0/subwave-linux-arm64
-	sha256sums_aarch64 = 5a14b8e118c1b454f2bb8033bf30431226d1f9a44a9e953cd1e8eab9a1881967
+	source_x86_64 = subwave-bin-1.37.0-x86_64::https://github.com/perminder-klair/subwave/releases/download/v1.37.0/subwave-linux-x64
+	sha256sums_x86_64 = 96aa7bd2ae920855bba058280436a92045340e80524a4f877e44e743eff243b8
+	source_aarch64 = subwave-bin-1.37.0-aarch64::https://github.com/perminder-klair/subwave/releases/download/v1.37.0/subwave-linux-arm64
+	sha256sums_aarch64 = 65dafeb95f36c2310d8bcc997130c7c16806a45caac550025f094540e55003b9
 
 pkgname = subwave-bin
