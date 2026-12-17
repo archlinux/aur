@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=resend-cli-bin
-pkgver=2.31.0
+pkgver=2.32.0
 pkgrel=1
 pkgdesc="Command-line interface for the Resend email API"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/resend/
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/resend-linux-x64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/resend-linux-arm64.tar.gz")
 sha256sums=('1959acb1978684aadd7cee9f1510fd9ea31bedac0bc4223de1fe5d2381f300c8')
-sha256sums_x86_64=('c9ee725e054de5d469a48c69d75d1418c1efb70145d919244c0cb220a4b10c75')
-sha256sums_aarch64=('ecdc41b6c4f636254914ba55b9fa823f5cde9448b23a0ac77171678ac586ea5e')
+sha256sums_x86_64=('935bc83a1dc88b5e0cd7c6426dfdfc5699fb8cde053f2a108baf932b389e598b')
+sha256sums_aarch64=('bd3ff5b0c6e084aaa3bfe69a84b28ccbca4944f242874244ab38dc8ec8c01d41')
 
 package() {
   install -Dm755 "resend" "${pkgdir}/usr/bin/resend"
