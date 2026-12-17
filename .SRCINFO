@@ -25,6 +25,7 @@ pkgbase = termos
 	optdepends = xclip: system clipboard on X11
 	optdepends = btop: default CPU/RAM bar click action
 	optdepends = networkmanager: default network bar click action (nmtui)
+	provides = termos
 	source = termos-0.3.13.tar.gz::https://github.com/GermanEmpire/termos/archive/v0.3.13.tar.gz
 	sha256sums = 0cfb1a3aac1496a6e7a0b50da3f82a111691108e4457d1d3e8865a694e23b179
 

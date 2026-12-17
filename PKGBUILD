@@ -11,6 +11,8 @@ arch=('x86_64' 'aarch64')
 license=('GPL-3.0-or-later')
 url="https://github.com/${pkgauthor}/${pkgname}"
 
+provides=("${pkgname}")
+
 makedepends=('cargo')
 depends=('glibc' 'libgcc' 'systemd')
 optdepends=(
