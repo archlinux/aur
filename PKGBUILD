@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=open-pdf-studio-bin
 _pkgname=Open.PDF.Studio
-pkgver=2026.51.1
+pkgver=2026.51.4
 pkgrel=1
 pkgdesc="a lightweight, native desktop application that provides professional-grade PDF annotation, markup, and editing tools without subscriptions, telemetry, or bloatware. "
 arch=('x86_64')
@@ -15,18 +15,18 @@ depends=(
 	'webkit2gtk-4.1'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
-sha256sums=('a8a164e22473465743e4c5a83a5607e75c2a3aaeb3862c2c44bbb55339c7b20c')
+sha256sums=('b226341ebeec6b3323557ae5c13f3c0b048b48fd917d1b2bc0e0738e9347e824')
 _install_icons() {
-	local _s="${1:-$srcdir}" _n="${pkgname%-bin}" _i _e _z
-	while IFS= read -r -d '' _i; do
-		_e=${_i##*.}
-		_z=scalable
-		[[ $_e == png ]] && _z=$(od -An -tu4 --endian=big -j16 -N8 "$_i" | \
-			awk '{print $1"x"$2}')
-		[[ $_z =~ ^[0-9]+x[0-9]+$ ]] || _z=scalable
-		install -Dm644 "$_i" "${pkgdir}/usr/share/icons/hicolor/$_z/apps/$_n.$_e"
-	done < <(find "$_s" \( -path '*icons/hicolor/*' -o -path '*/share/pixmaps/*' \) \
-		-type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
+	_search_dir="${1:-$srcdir}"; _app_name="${pkgname%-bin}"
+	while IFS= read -r -d '' _icon; do
+		_icon_ext=${_icon##*.}; _icon_size=scalable
+		[[ $_icon_ext == png ]] && {
+			_icon_size=$(od -An -tu4 --endian=big -j16 -N8 "$_icon" | awk '{print $1"x"$2}')
+			[[ $_icon_size =~ ^[0-9]+x[0-9]+$ ]] || _icon_size=scalable
+		}
+		install -Dm644 "$_icon" "${pkgdir}/usr/share/icons/hicolor/${_icon_size}/apps/${_app_name}.${_icon_ext}"
+	done < <(find "$_search_dir" $ -path '*icons/hicolor/*' -o -path '*/share/pixmaps/*' $ \
+		-type f $ -name '*.png' -o -name '*.svg' $ -print0 2>/dev/null)
 }
 prepare() {
 	bsdtar -xf "${srcdir}/data."*
