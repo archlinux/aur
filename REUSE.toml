@@ -1,0 +1,17 @@
+version = 1
+
+[[annotations]]
+path = [
+  "PKGBUILD",
+  "build-help.ps1",
+  "crossgen2-pack.targets",
+  "invoke-tests.ps1",
+  ".SRCINFO",
+  ".nvchecker.toml",
+  ".gitignore",
+  ".editorconfig",
+  ".pre-commit-config.yaml",
+  ".typos.toml",
+]
+SPDX-FileCopyrightText = "Arch Linux contributors"
+SPDX-License-Identifier = "0BSD"

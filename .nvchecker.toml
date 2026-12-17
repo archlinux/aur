@@ -1,0 +1,6 @@
+[powershell-yayaml]
+source = "github"
+github = "jborean93/PowerShell-Yayaml"
+use_max_tag = true
+prefix = "v"
+exclude_regex = ".*-.*"

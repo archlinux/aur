@@ -1,0 +1,28 @@
+pkgbase = powershell-yayaml
+	pkgdesc = YAML parser and writer for PowerShell, Yayaml
+	pkgver = 0.8.0
+	pkgrel = 1
+	url = https://github.com/jborean93/PowerShell-Yayaml
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	checkdepends = powershell-pester
+	makedepends = dotnet-build-deps-11.0
+	makedepends = dotnet-yamldotnet
+	makedepends = git
+	makedepends = powershell-platyps
+	depends = powershell
+	source = git+https://github.com/jborean93/PowerShell-Yayaml.git#tag=v0.8.0
+	source = build-help.ps1
+	source = invoke-tests.ps1
+	source = crossgen2-pack.targets
+	sha512sums = d5cd719a720e50b1b46878a1091f113ef5f070d605858d74d7c336973896a3e5237dce27469a99b096cdd4015c5d239fe45b8d3c46205d2b1a824bd60547d88f
+	sha512sums = 1b4eba972336f8627da27a5f6073bd88031b810b5dcabbf548c84c5db7d13cfb7335f388d392bef68656504e7724a803c3c14a24cf171f3a18d70ac394438d2a
+	sha512sums = 39082101560f02ae6a663e3d073e2453d5a3d96a2e3af98aa8e2a0e66b30994a1eb7bb02b36df71d8c5fd4ab798ebc712c76edb56f0181406701c63f0e265700
+	sha512sums = 0e1d6cc06c5ba0fcb465d3560d15dc63372e612be3c398cac09f225a40c6a8032781733e1aeda503ea64da97c9b9470fc5554bca2f6254ae45b9d0b3cf8d37a9
+	b2sums = b6f68b69c930b72bb91d4903ca94d0f34c35ab3dc4c8c145093b7a08cbf4ab85abbc69bded3ab6aa3e7e43a1a4dbd0c26416c94593b693c31e587da3d2a944a6
+	b2sums = d0d3a27315122a8fcd447828e57f8886720e446150d105a26999553543c02205efd8ad98ebf302148d908d20017911fbadb7e453f15ef8d3f4ea2e5828126577
+	b2sums = f003eb27877a90eac2e31afac5bee264c3504c44e380b1fdb652b653d9517e24107f6cd724099dfe00d3fdca82d22ce79bc2e5e0956baa81b4130ec6e2daed04
+	b2sums = 1c6d0dd9a35c57922f1ee7d746785106cb16666106b806a787c80e2a9e18c3523a241e68b6c0d964ff8378ef1c41a4875bb3ecb3366a21ff0e54b833c4e7d8a4
+
+pkgname = powershell-yayaml
