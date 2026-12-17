@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=openagentd-bin
-pkgver=3.67.0
+pkgver=4.1.0
 pkgrel=1
 pkgdesc="Local coding agent with a desktop app"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/openagentd-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/openagentd-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('01e0a85b9b0b2b6e0a1bb495892e251ed68d0824f0ce8f8ee09b0bbb04a42fcd')
-sha256sums_aarch64=('92db8deda8bc2ad7abbe5a4b091ae87c9fcd36af7f9d258fc4a2faf76c86ba8e')
+sha256sums_x86_64=('5f1a3e5d076e0cbd4cdd7871c1107c3f7ba2aefcd6bfda331430e1271077c7e6')
+sha256sums_aarch64=('92583ea84a3a931096c3a1b202d5d5440826d924647e53ea433dd976bb2e7db5')
 
 package() {
   local _dir
