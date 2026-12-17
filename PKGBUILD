@@ -1,9 +1,9 @@
 _fwver=580.178.04 # Check README.md for compatible version
-_commit=2294243bd3286f6bfb159664b7e7d287d7d67202
+_commit=84225abe7d4097cf51fb43c7fbe33441f9d38603
 
 pkgbase=nvdriver
 pkgname=(nvdriver-dkms nvdriver-utils)
-pkgver=0.3.2
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="A clean-room, open-source #![no_std] Rust Linux kernel driver for NVIDIA GPUs."
 arch=(x86_64 aarch64)
@@ -17,7 +17,7 @@ source=("git+https://github.com/nvdriver/nvdriver.git#commit=${_commit}"
         0001-add-uvm-and-modeset-bridge.diff
         0002-no-check-or-build-rust.diff
         0003-fix-build-on-7.4.diff)
-sha256sums=('2c965a0e3bf35a48b017ea4c2723887da2a2308fa947082befcae14f362b4a3d'
+sha256sums=('60a2a548293834f6250d34af369580659fa432cd09cf11550c95fdcd7efb17e3'
             '5975a86ee45bffcb626f51ae33d1169b108186a2ea47ad651e72f13fa4b6d6f9'
             '635bb641b16f28f0d6808a25db6215c81ff76548e92c2ff8c686276451156970'
             '0c3326ebbd44e34a38f2adf411a4cd6d20bad46252335ce79ec246b8894cc8db'
@@ -35,6 +35,8 @@ prepare() {
     rustup toolchain install
     rustup target add "${CARCH}-unknown-none"
     cargo fetch --locked --target "${CARCH}-unknown-none"
+    cd src/tools/nvdriver-tune
+    cargo fetch --locked --target host-tuple
 }
 pkgver() {
     cd "${pkgbase}"
@@ -50,6 +52,7 @@ build() {
     export RUSTUP_HOME="${srcdir}/rustup"
     export CARGO_TARGET_DIR=target
     make -C src/nvidia all
+    cargo build --frozen --release --all-features --manifest-path src/tools/nvdriver-tune/Cargo.toml
 }
 package_nvdriver-dkms() {
     pkgdesc+=" - DKMS source"
@@ -74,8 +77,7 @@ package_nvdriver-dkms() {
 }
 package_nvdriver-utils() {
     pkgdesc+=" - Utilities"
-    arch=(any)
-    depends+=(sh)
+    depends+=(glibc libgcc sh)
     optdepends+=('volta-forever: CUDA 13 compatibility for Volta / V100' # github.com/nbald/volta-forever
                  'python-yaml: Integration with nvidia-container-toolkit')
     cp -a "${srcdir}/firmware" "${pkgdir}/usr"
@@ -138,6 +140,24 @@ ExecStop=/usr/bin/nvdriver-bind-dev-nodes --unbind
 WantedBy=multi-user.target
 EOF
     install -Dm755 tools/patch_cdi.py "${pkgdir}/usr/bin/nvdriver-cdi-patch"
+    install -Dm644 /dev/stdin "${pkgdir}/usr/lib/systemd/system/nvdriver-tune.service" << EOF
+[Unit]
+Description=Per-GPU silicon calibrator, profile applier, and fault ratchet for nvidia_rs
+ConditionPathIsDirectory=/sys/module/nvidia_rs/parameters
+After=systemd-modules-load.service systemd-udev-trigger.service nvdriver-devnodes.service
+
+[Service]
+Type=simple
+Nice=19
+IOSchedulingClass=idle
+ExecStart=/usr/bin/nvdriver-tune watch
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+EOF
+    install -Dm755 -t "${pkgdir}/usr/bin" target/release/nvdriver-tune
     install -Dm644 /dev/stdin "${pkgdir}/usr/lib/systemd/system/nvidia-cdi-refresh.service.d/10-nvdriver-dev-char.conf" << EOF
 [Unit]
 After=nvdriver-devnodes.service
