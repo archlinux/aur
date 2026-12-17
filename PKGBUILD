@@ -1,11 +1,11 @@
 # Maintainer: Teez <dmedoro13@gmail.com>
 pkgname=crux-shell
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="A personal QuickShell desktop shell for Hyprland"
 arch=('any')
 url="https://github.com/teezlabs/crux-shell"
-license=('custom')
+license=('MIT')
 depends=(
   'quickshell'
   'matugen'
@@ -43,7 +43,7 @@ optdepends=(
 conflicts=('crux-shell-git')
 backup=('etc/sudoers.d/crux-dns')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9f370c93db63d687e3f9fde8c523adb9108d906b5c5c21190e97fb7abdd56b83')
+sha256sums=('4881042e3e5557369ba349b0325e85cfa8579339dc9fe85c9f4c86b1fba64478')
 
 package() {
   cd "$pkgname-$pkgver"
@@ -60,6 +60,9 @@ package() {
   # with `module "qs.<Name>" is not installed`.
   cp -r shell.qml greeter.qml Commons Services Modules Widgets Assets bin "$dest/"
 
+  # The settings panel's Home and About tabs read this, since there's no .git to ask here.
+  echo "v$pkgver" > "$dest/version"
+
   # bin/ holds a couple of Python/bash helper scripts crux shells out to
   # (matugen post-hooks, wallpaper-picker glue) — keep them executable.
   find "$dest/bin" -maxdepth 1 -type f -exec chmod 755 {} \;
@@ -73,6 +76,8 @@ package() {
   # -D would create the directory as 755; the sudo package owns it as 750, and pacman warns on a mismatch.
   install -dm750 "$pkgdir/etc/sudoers.d"
   install -Dm440 packaging/crux-dns.sudoers "$pkgdir/etc/sudoers.d/crux-dns"
+
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 
   # The login screen's greetd and compositor configs. greetd's own /etc/greetd/config.toml is left to the
   # user (it belongs to the greetd package), and the compositor config is read from here so it updates with crux.
