@@ -4,7 +4,7 @@ _pkgname=uscreen
 _upstream_url=https://github.com/majmichu1/UScreen
 _distname=uscreen
 _sums_file=SHA256SUMS
-pkgver=1.2.17
+pkgver=1.2.20
 pkgrel=1
 pkgdesc="Use an Android tablet as a USB second display and graphics tablet (prebuilt binary)"
 arch=('x86_64')
@@ -23,7 +23,7 @@ sha256sums=('a56b3410502afc790faa75e4d430147bd35a3dda330129efd9ac4a798c6d308c'
             'b89ee6d19024a833f48d8d156d898e0ff21e1da1c20c81e5a06449e4fe2a4bcb'
             'c4161ce032b2bd02eb4bd19132b0c5ea1502fd96a426ba40d4c6bed6d515f2e0')
 source_x86_64=("$_distname-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/$_distname-$pkgver-linux-x86_64.tar.gz")
-sha256sums_x86_64=('6f35e4c3d1782497fd1984bdd55e36c4fb2edbbc664a33365b094d87d50e4ded')
+sha256sums_x86_64=('ec52f16b0f9f5b19de2e35904763577122ae40dd69b007a525069f66b933cdd1')
 
 package() {
 	local _root="$srcdir/$_distname-$pkgver"
