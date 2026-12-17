@@ -7,7 +7,7 @@
 # Its updater does nothing here (no Velopack install context, and the package marker
 # /opt/hyperbox/package.json): pacman updates it.
 pkgname=hyperbox-bin
-pkgver=0.1.64
+pkgver=0.1.65
 pkgrel=1
 pkgdesc='Hyper fast email client for the modern human, written in Rust'
 arch=('x86_64' 'aarch64')
@@ -29,8 +29,8 @@ options=('!debug' '!strip')
 _release="https://github.com/daedlock/hyperbox/releases/download/v${pkgver}"
 source_x86_64=("${_release}/hyperbox-${pkgver}-x86_64.tar.gz")
 source_aarch64=("${_release}/hyperbox-${pkgver}-aarch64.tar.gz")
-sha256sums_x86_64=('4d7284a000115bd56731a9858d552a706653d287e09a772866765818f12e7100')
-sha256sums_aarch64=('c108351a4dd40c66b12f0f4121728b5bfb05f141613fbc9c66884dadb66fe927')
+sha256sums_x86_64=('fb8d04aec6a4724c13fc76c21fb57c85ebfe18adc998b9955e13bf58597816c7')
+sha256sums_aarch64=('60ffa4d50f5c61bf7d7ec0ed059ab030b10686ad92bdd73f1b13f878b8a0fdbd')
 
 package() {
   local app=opt/hyperbox share="${srcdir}/opt/hyperbox/usr/share"
@@ -46,6 +46,11 @@ package() {
   install -d "${pkgdir}/usr/share/dbus-1/services"
   printf '[D-BUS Service]\nName=email.hyperbox.Hyperbox\nExec=/%s/AppRun --background\n' "${app}" \
     > "${pkgdir}/usr/share/dbus-1/services/email.hyperbox.Hyperbox.service"
+  # Older tarballs have no AppStream entry.
+  if [[ -f "${share}/metainfo/email.hyperbox.Hyperbox.metainfo.xml" ]]; then
+    install -Dm644 "${share}/metainfo/email.hyperbox.Hyperbox.metainfo.xml" \
+      "${pkgdir}/usr/share/metainfo/email.hyperbox.Hyperbox.metainfo.xml"
+  fi
   install -d "${pkgdir}/usr/share/icons"
   cp -a "${share}/icons/hicolor" "${pkgdir}/usr/share/icons/"
   install -Dm644 "${share}/licenses/hyperbox/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
