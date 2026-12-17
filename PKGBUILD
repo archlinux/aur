@@ -4,7 +4,7 @@ pkgname=databricks-cli-bin
 _pkgname=databricks-cli
 provides=($_pkgname)
 conflicts=('python-databricks-cli' 'python-dbx')
-pkgver=1.31.0
+pkgver=1.32.0
 pkgrel=1
 pkgdesc="Databricks CLI"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ makedepends=('unzip')
 depends=()
 source_x86_64=("https://github.com/databricks/cli/releases/download/v${pkgver}/databricks_cli_${pkgver}_linux_amd64.zip")
 source_aarch64=("https://github.com/databricks/cli/releases/download/v${pkgver}/databricks_cli_${pkgver}_linux_arm64.zip")
-sha256sums_x86_64=('cc33ba2243521c1be27996134b83e2ec974de11d45221c91a5b8af2f7a1e9fcf')
-sha256sums_aarch64=('79a9b24ec16cb2206752803fd9bf4bf9bb1e12bb62f8ca663e1e6840aff92074')
+sha256sums_x86_64=('78834faf550f393cc3d9e27962e0f45cf562c5b28a173f9ce446e981bd8ee466')
+sha256sums_aarch64=('a4b394fa706b1607adf8c203e733d2d39408b879b5d7c7e6f3d39bccd7ad7cc1')
 
 package() {
 	install -Dm0755 $srcdir/databricks $pkgdir/usr/bin/databricks
