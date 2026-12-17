@@ -10,7 +10,7 @@
 
 pkgname=ffmpeg-headless
 pkgver=9.1
-pkgrel=3
+pkgrel=4
 epoch=1
 pkgdesc='Complete solution to record, convert and stream audio and video; optimised for server (headless) systems'
 arch=(i686 x86_64 armv7h armv6h aarch64)
@@ -118,13 +118,18 @@ _git_mirror="https://github.com/FFmpeg/FFmpeg.git#tag=n${pkgver}"
 source=(
   "$pkgname::git+${_git_mirror}"
   # "https://ffmpeg.org/releases/ffmpeg-${pkgver}.tar.xz"{,.asc}
+  fix_build_with_vulkan_headers_1.4.370.patch::https://github.com/FFmpeg/FFmpeg/commit/8538c65284488a4d6fb16e1a2f1624269b98e7bc.patch
 )
-b2sums=('e1aaa1362a3c5bdc4db84bae74d5df76c30f78cfe2be44bd210f0891deb5816a25be1fe9b2a945dfa46b7776d943a544930b3831fd2bc3505d8f69673ecd5349')
+b2sums=('e1aaa1362a3c5bdc4db84bae74d5df76c30f78cfe2be44bd210f0891deb5816a25be1fe9b2a945dfa46b7776d943a544930b3831fd2bc3505d8f69673ecd5349'
+        '2763ff0bc788d1f1f49f2b321fac322bc17ae86f3bc44966febb3ee6619051af9088ff25e9ea61a03efd72129577f500396c49528edd90eb0a86540ece71ea3a')
 validpgpkeys=('DD1EC9E8DE085C629B3E1846B18E8928B3948D64')   # Michael Niedermayer <michael@niedermayer.cc>
 
-# prepare() {
-#   cd "${pkgname}" || exit 1
-# }
+prepare() {
+  cd "${pkgname}" || exit 1
+
+  # https://github.com/FFmpeg/FFmpeg/commit/8538c65284488a4d6fb16e1a2f1624269b98e7bc
+  git apply -3 ../fix_build_with_vulkan_headers_1.4.370.patch
+}
 
 build() {
   export PKG_CONFIG_PATH='/usr/lib/mbedtls2/pkgconfig'

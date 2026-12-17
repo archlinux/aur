@@ -1,7 +1,7 @@
 pkgbase = ffmpeg-headless
 	pkgdesc = Complete solution to record, convert and stream audio and video; optimised for server (headless) systems
 	pkgver = 9.1
-	pkgrel = 3
+	pkgrel = 4
 	epoch = 1
 	url = https://ffmpeg.org
 	arch = i686
@@ -100,8 +100,10 @@ pkgbase = ffmpeg-headless
 	provides = ffmpeg
 	conflicts = ffmpeg
 	source = ffmpeg-headless::git+https://github.com/FFmpeg/FFmpeg.git#tag=n9.1
+	source = fix_build_with_vulkan_headers_1.4.370.patch::https://github.com/FFmpeg/FFmpeg/commit/8538c65284488a4d6fb16e1a2f1624269b98e7bc.patch
 	validpgpkeys = DD1EC9E8DE085C629B3E1846B18E8928B3948D64
 	b2sums = e1aaa1362a3c5bdc4db84bae74d5df76c30f78cfe2be44bd210f0891deb5816a25be1fe9b2a945dfa46b7776d943a544930b3831fd2bc3505d8f69673ecd5349
+	b2sums = 2763ff0bc788d1f1f49f2b321fac322bc17ae86f3bc44966febb3ee6619051af9088ff25e9ea61a03efd72129577f500396c49528edd90eb0a86540ece71ea3a
 
 pkgname = ffmpeg-headless
 	depends = aom
