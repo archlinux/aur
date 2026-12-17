@@ -3,12 +3,12 @@
 pkgname=python-unsloth-zoo
 _pkgname=unsloth_zoo
 _archive=unsloth-zoo
-pkgver=2026.12.6
+pkgver=2026.12.8
 # Upstream does not tag releases. This is the version-bump commit immediately
 # preceding the PyPI upload.
-_commit=18ac4ff93e91fd422675d1814e73b0c64e530514
-# Match the Unsloth 2026.12.6 source release used as the staged test companion.
-_unsloth_commit=339a5c8d1218c3ce7ba711466228466c8357ea16
+_commit=63b5210806012a3740130c08ce322c79860540cb
+# Match the Unsloth 2026.12.10 source release used as the staged test companion.
+_unsloth_commit=def51d49e9c57b77ace586a8eaf528b922721c4a
 _source="${_archive}-${_commit}"
 _unsloth_source="unsloth-${_unsloth_commit}"
 pkgrel=1
@@ -33,7 +33,7 @@ depends=(
     'python-filelock'
     'python-sentencepiece>=0.2'
     'python-transformers>=4.52.4'
-    'python-transformers<6'
+    'python-transformers<=5.27.1'
     'python-datasets>=3.4.1'
     'python-datasets<=5.2.0'
     'python-accelerate>=0.34.1'
@@ -84,8 +84,8 @@ source=(
     'preserve-installed-triton.patch'
     'arch-torchvision-pair.patch'
 )
-sha256sums=('4d30cda804ede8d87e3c0be32d621e246f40d859078d88af388cae614e51b3bd'
-            '4b4aeffb7e4b26e73d37b9d6455dda6005c41da5791286a08ee450495485525c'
+sha256sums=('fc282f5806d493bcd198f2885f5bd1ae9acda4d2df49796f8efe7a76244af78d'
+            'cf3a00c57a5fedf35fa5c4536c522a5c0fa98192385c58b21fb8e2bd3b4369bf'
             '35fe50103cf0bda8c86bb705d14d7035abc8775a745fa9e252897138970e6de0'
             '6f76ab18ae09ee637f89058bedafcf3c031f31e289922e78e23d83af9c3b4fba')
 
@@ -96,10 +96,6 @@ prepare() {
     # Use Arch's build backends while preserving the upstream minimums.
     sed -i 's/setuptools==84.2.1/setuptools>=84.2.1/' pyproject.toml
     sed -i 's/setuptools-scm==10.3.4/setuptools-scm>=10.3.4/' pyproject.toml
-    # Validate Arch's Transformers 5.19 and Datasets 5 with the retained
-    # CPU compatibility suite before widening this upstream Transformers ceiling.
-    sed -i 's/<=5.18.0/<6/g' pyproject.toml
-
     cd "$srcdir/$_unsloth_source"
     sed -i 's/setuptools==84.1.0/setuptools>=84.1.0/' pyproject.toml
     sed -i 's/setuptools-scm==9.2.2/setuptools-scm>=9.2.2/' pyproject.toml
