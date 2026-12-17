@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}
 pkgdesc="An opinionated personal dashboard for your terminal"
 
-pkgver=1.23.0
+pkgver=1.24.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -25,7 +25,7 @@ makedepends=('cargo')
 options=('!lto' '!strip')
 
 source=("${pkgname}-${pkgver}.tgz::${_ghurl}/archive/${_gitversion}.tar.gz")
-sha256sums=('4b8f38e756241dc0f1ad0fbd7e100547b13f624b2f19960d975ca15136e4d176')
+sha256sums=('b90516baa8a18c3c94bb6a0d29b696b70ea210052d2dcbb15992a442f5df282e')
 
 
 prepare() {
