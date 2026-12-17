@@ -7,23 +7,20 @@ pkgname=(
 	grub-theme-minegrub
 	minegrub-theme-update-service
 	minegrub-theme-backgrounds)
-pkgver=4.0.0
+pkgver=4.0.1
 pkgrel=1
 pkgdesc="The minegrub theme and related utilities"
 arch=('any')
 url="https://github.com/Lxtharia/minegrub-theme"
 license=('MIT')
-#depends=('grub')
 source=(
 	"${pkgbase}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz"
 	"0001-fix_update_theme_script_path.patch"
 	"0002-fix_cachedir_path.patch"
-	"0003-fix_version_mismatch.patch"
 )
-sha256sums=('f93c3373ff4ad1d9caa5bc450df58c1f8d58f8aeed1293ea3687e0c7a16ee485'
+sha256sums=('809bb12e592166a097d2970ba25b9fd58bcae2d6f9bad869f3128a4b4ea85df2'
             '45739b6d506d0c57fc66f291bcd951c0de8103c3c7eeeb0c39b1875761f14e66'
-            '695c88c58200f85e69a4f01b2b1e5388403f3b05e5b545490c779fc383b8bdf9'
-            '7498414e6d5a19bca760e3fc415ac1752efe83d48b1ed46f7a4c547cb5d621fe')
+            '695c88c58200f85e69a4f01b2b1e5388403f3b05e5b545490c779fc383b8bdf9')
 
 prepare() {
 	cd "${srcdir}"
@@ -31,7 +28,6 @@ prepare() {
 	cd "${pkgbase}-${pkgver}"
 	patch -i "${srcdir}/0001-fix_update_theme_script_path.patch" -p1
 	patch -i "${srcdir}/0002-fix_cachedir_path.patch" -p1
-	patch -i "${srcdir}/0003-fix_version_mismatch.patch" -p1
 	mv background_options backgrounds
 }
 
