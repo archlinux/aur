@@ -4,7 +4,7 @@
 DLAGENTS=('https::/usr/bin/curl -qgb "" -fLC - --retry 3 --user-agent Mozilla --retry-delay 3 -o %o %u')
 
 pkgname=passmark-performancetest-bin
-pkgver=12.0.17545
+pkgver=12.0.17696
 pkgrel=1
 pkgdesc="PassMark PerformanceTest Linux - Fast, easy to use, Linux system speed testing and benchmarking."
 arch=('x86_64')
@@ -25,9 +25,9 @@ source=("$pkgname-$pkgver.deb::https://www.passmark.com/downloads/PerformanceTes
 	'passmark-lsblk.sh'
 	'webkit-fixes.c'
 	'font-fix.c')
-sha256sums=('51d1c6774228f81cf9d9dba0c0a90d7756f3059cd5567e1f185d92ee6b226001'
+sha256sums=('118c7f9cc1c5271bb5b860749a067ee63a07fed0f69fe7d82a18eceb094515c7'
             '011f353c78bc64c461404e3b87b49c639e8cadf6cbc7affb60248558c8e0839d'
-            'c38c3b67f0ddad80be18e7d0ba18732dc6331f61be88d686211752486a17ddaf'
+            '80fa5746cd9e8be1773d282c0626070421d2b3cdb7043db345f97a008ada911b'
             '78116b58bc2bbbca45e70b6a28fb92f026fc548d96f014688c0cf742f2ba40b7'
             'e759c0f4844c06a2b8aba9efe32c4d4aa367d6278ee2b812e3912f55a01e124c'
             'a58f39c4a6d56563a38d8ca5f030eec758a601c4fb543fa4de62fb48ffabf42d')
@@ -50,7 +50,6 @@ package() {
 	# Read-only install; user data goes to the XDG dirs
 	install -d "$_app"
 	cp -r --no-preserve=ownership usr/local/share/PerformanceTest_V12/. "$_app/"
-	install -Dm644 -t "$_app" var/lib/PassMark/PerformanceTest12/userinfo12.dat
 
 	# Space Battle writes its result beside itself; keep it in /var/lib
 	ln -s /var/lib/PassMark/PerformanceTest12/PT_SpaceBattleResults.txt \
