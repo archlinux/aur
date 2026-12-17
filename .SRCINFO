@@ -1,6 +1,6 @@
 pkgbase = ccr-resume
 	pkgdesc = CLI Code Resume - TUI session picker across Claude Code, Codex, and Gemini CLI
-	pkgver = 0.2.11
+	pkgver = 0.2.12
 	pkgrel = 1
 	url = https://github.com/brevity1swos/ccr
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = ccr-resume
 	makedepends = cargo
 	depends = gcc-libs
 	options = !lto
-	source = ccr-resume-0.2.11.tar.gz::https://github.com/brevity1swos/ccr/archive/refs/tags/v0.2.11.tar.gz
-	sha256sums = 1d267eb7d1431ab77dd316ec4d2288f6f1e2d17f7466149530f018ddea4f5c98
+	source = ccr-resume-0.2.12.tar.gz::https://github.com/brevity1swos/ccr/archive/refs/tags/v0.2.12.tar.gz
+	sha256sums = 5e2cc6769235a83cd7bd15b1c2900d0c1dd4c77b49cb9617589ce0898bca0541
 
 pkgname = ccr-resume
