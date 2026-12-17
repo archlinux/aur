@@ -1,6 +1,6 @@
 pkgbase = rushdb-bin
 	pkgdesc = Graph, vector and analytics database for AI agents
-	pkgver = 3.0.19
+	pkgver = 3.0.20
 	pkgrel = 1
 	url = https://github.com/rush-db/rushdb
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = rushdb-bin
 	provides = rushdb
 	conflicts = rushdb
 	options = !debug
-	source_x86_64 = rushdb-bin-3.0.19-x86_64.tar.gz::https://github.com/rush-db/rushdb/releases/download/v3.0.19/rushdb-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = de1f5282d2a3adb16fb25e0359cdca3bf30c5154f70ae320a80abaefd245462b
-	source_aarch64 = rushdb-bin-3.0.19-aarch64.tar.gz::https://github.com/rush-db/rushdb/releases/download/v3.0.19/rushdb-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = bc94f0998bdc8b684b284f3add60f03b2e8c8400cc5927716ac00dd4cb419302
+	source_x86_64 = rushdb-bin-3.0.20-x86_64.tar.gz::https://github.com/rush-db/rushdb/releases/download/v3.0.20/rushdb-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 8dd9b8625578b031fa332be28bbed90ae31da7197a7909c733ee788100d7d4c3
+	source_aarch64 = rushdb-bin-3.0.20-aarch64.tar.gz::https://github.com/rush-db/rushdb/releases/download/v3.0.20/rushdb-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = ede30cf28f7895f9862724773ad383dbcecbf6efae4894d3575480f77b19fe11
 
 pkgname = rushdb-bin
