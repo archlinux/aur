@@ -1,5 +1,7 @@
+# Tomlyn 0.x, which powershell-pstoml, its only user here, is written for: Tomlyn 2 changed the API,
+# and PSToml's move to it (jborean93/PSToml#19) isn't released
 [dotnet-tomlyn]
 source = "github"
 github = "xoofx/Tomlyn"
 use_max_tag = true
-exclude_regex = ".*-.*"
+include_regex = '0\.\d+\.\d+'
