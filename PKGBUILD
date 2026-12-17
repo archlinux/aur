@@ -3,7 +3,7 @@
 # Maintainer: TRCC Linux Contributors <noreply@github.com>
 
 pkgname=thermalright-trcc
-pkgver=9.12.8
+pkgver=9.12.9
 pkgrel=1
 pkgdesc="Thermalright LCD/LED Control Center for Linux (unofficial AUR package)"
 arch=('any')
@@ -54,7 +54,7 @@ conflicts=('thermalright-trcc-git')
 source=(
   "thermalright-trcc-linux-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('2dd6f0e2f0d46097a18ffbf7cfb667eca1093d03ab964cb068f5ab10a9fe59aa')
+sha256sums=('7bb67e26a349c265539f5b392b4f64f1f689fc0e9d4baee9015dc7df0e3a27b3')
 
 build() {
   cd "${srcdir}/thermalright-trcc-linux-${pkgver}" || return 1
