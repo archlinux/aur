@@ -1,7 +1,7 @@
 # Maintainer: Cole Leavitt <coleleavitt@protonmail.com>
 
 pkgname=sf
-pkgver=2.161.16
+pkgver=2.162.7
 pkgrel=1
 pkgdesc="A tool for creating and managing Salesforce DX projects from the command line"
 arch=('x86_64')
@@ -12,7 +12,7 @@ optdepends=('gnome-keyring: for saving default credentials')
 provides=('sf')
 options=('!strip')
 source=("${pkgname}-${pkgver}.tar.xz::https://developer.salesforce.com/media/salesforce-cli/sf/channels/stable/sf-linux-x64.tar.xz")
-sha256sums=('a52532a9fced635b2de0342fca7a293482c09cb54b933439a051d0cfbe01aeb0')
+sha256sums=('d61ce56dbf1dea404e79c0ef6d30443cb83d2641bac7f06f62c73d536eeb78ba')
 changelog=CHANGELOG
 
 prepare() {
