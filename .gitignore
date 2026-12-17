@@ -1,0 +1,11 @@
+*
+!.gitignore
+!PKGBUILD
+!.SRCINFO
+!inkling2-format-security.patch
+!qwenimageeditplus-format-security.patch
+!moe-gemm-q-gated-trellis-exclusion.patch
+!radiance-inference.install
+!radiance.env
+!radiance.service
+!radiance.yaml
