@@ -61,7 +61,7 @@ build() {
     cd "$_reponame-$pkgver-stable"
 
     export BUILD_NAME=arch_linux
-    export PKG_CONFIG_PATH=/usr/lib/mbedtls3/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}
+    #export PKG_CONFIG_PATH=/usr/lib/mbedtls3/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}
 
     export _godot_arch=x86_32 # Explicitly set 32-bit build.
 
