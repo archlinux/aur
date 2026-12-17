@@ -1,6 +1,6 @@
 pkgbase = frenly-bin
 	pkgdesc = e2e-only messenger on its own protocol, post-quantum
-	pkgver = 0.64.2
+	pkgver = 0.64.3
 	pkgrel = 1
 	url = https://git.josf.dev/josefandersson/frenly
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = frenly-bin
 	replaces = frenfoil-bin
 	options = !strip
 	options = !debug
-	source = frenly-0.64.2-linux-x64.zip::https://git.josf.dev/josefandersson/frenly/releases/download/v0.64.2/frenly-0.64.2-linux-x64.zip
+	source = frenly-0.64.3-linux-x64.zip::https://git.josf.dev/josefandersson/frenly/releases/download/v0.64.3/frenly-0.64.3-linux-x64.zip
 	source = frenly.desktop
-	sha256sums = 80beb23840dbaa15a3854f7f74a00c0e3a861e54baafdfc2222499704bd8efaf
+	sha256sums = a0f03f6426f1cee1b94c01b2db33a7f761b0b0437aadc4b6f01bbc525e846a51
 	sha256sums = 2ef78774ddd2bea74ee773690a8510996d2f9217fa34252494fcc0f32449e388
 
 pkgname = frenly-bin
