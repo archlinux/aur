@@ -1,0 +1,24 @@
+pkgbase = cyst-bin
+	pkgdesc = systemd TUI and CLI
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Squirreljetpack/cyst
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0
+	depends = glibc
+	depends = libgcc
+	provides = cyst
+	conflicts = cyst
+	source = COMPLETION-0.1.0.zsh::https://raw.githubusercontent.com/Squirreljetpack/cyst/0.1.0/assets/completions/_cyst
+	source = COMPLETION-0.1.0.bash::https://raw.githubusercontent.com/Squirreljetpack/cyst/0.1.0/assets/completions/cyst.bash
+	source = COMPLETION-0.1.0.fish::https://raw.githubusercontent.com/Squirreljetpack/cyst/0.1.0/assets/completions/cyst.fish
+	sha256sums = f8f294cf30ea006716b000c05808b555295a336addca36163630be349a6554e2
+	sha256sums = 8410f9c081b70b7a3b3d07ecef09b9561949dc3a67eb4d58089178c08e7abeeb
+	sha256sums = afd7ed2cce16880c53f49cc117c723db91d72ef04d09282c19920af9af9815d5
+	source_x86_64 = cyst-x86_64-0.1.0.txz::https://github.com/Squirreljetpack/cyst/releases/download/0.1.0/matchmaker-cyst-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 0f27065a6531186f455158a2f863c85c59e53890f09c4e722b52949159199dcf
+	source_aarch64 = cyst-aarch64-0.1.0.txz::https://github.com/Squirreljetpack/cyst/releases/download/0.1.0/matchmaker-cyst-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = 2c0a9d58cb43479977c20cdc3bddb489079ae89d384f046713205ac5206adc93
+
+pkgname = cyst-bin
