@@ -127,7 +127,7 @@ check() {
   # it, whose paths can't be longer than 108 bytes.
   local _test_tmp
   _test_tmp=$(mktemp -d)
-  export TMPDIR="$_test_tmp"
+  local -x TMPDIR="$_test_tmp"
   dotnet test Gherkin.Specs/Gherkin.Specs.csproj "${_build_arguments[@]}"
 
   # The acceptance tests of the Makefile, without the .NET Framework builds that need Mono: the
