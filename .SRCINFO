@@ -1,6 +1,6 @@
 pkgbase = zerus-ade-bin
 	pkgdesc = Agent development environment for AI coding agents across your machines
-	pkgver = 0.50.0
+	pkgver = 0.51.0
 	pkgrel = 1
 	url = https://github.com/ufna/zerus
 	arch = x86_64
@@ -39,14 +39,14 @@ pkgbase = zerus-ade-bin
 	optdepends = npm: install Codex and DeepSeek Harness from Accounts
 	optdepends = git: Git repository and worktree features
 	optdepends = systemd: user service autostart and isolated DeepSeek scopes
-	provides = zerus=0.50.0
+	provides = zerus=0.51.0
 	provides = hgs
 	provides = hgs-tray
 	conflicts = zerus
 	conflicts = zerus-git
 	options = !strip
 	options = !debug
-	source = https://github.com/ufna/zerus/releases/download/v0.50.0/zerus-0.50.0-arch-x86_64.tar.gz
-	sha256sums = d6ba57acb40b78187d12bc36aea4f60998144521bbdd22180720fef758e8929a
+	source = https://github.com/ufna/zerus/releases/download/v0.51.0/zerus-0.51.0-arch-x86_64.tar.gz
+	sha256sums = 2651e9bea176965384fa56a0e24816732189fadac86b75223d7e2e3e3e1026bb
 
 pkgname = zerus-ade-bin
