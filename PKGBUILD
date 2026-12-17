@@ -1,6 +1,6 @@
 # Maintainer: Vladimir Alyamkin <ufna@ufna.dev>
 pkgname=zerus
-pkgver=0.50.0
+pkgver=0.51.0
 pkgrel=1
 pkgdesc='Agent development environment for AI coding agents across your machines'
 arch=('x86_64')
@@ -24,7 +24,7 @@ provides=('hgs' 'hgs-tray')
 conflicts=('zerus-git' 'zerus-ade-bin')
 options=('!lto' '!debug')
 source=("https://github.com/ufna/zerus/releases/download/v${pkgver}/zerus-${pkgver}-source.tar.gz")
-sha256sums=('c3a5e4f868e7ef0d31519203ca4aa3d6ad5fb3d9ea93389fce4968443a15ebcc')
+sha256sums=('3590b91e7cdd0f06fb849ee105b573d8678613f80ddf411575cbedc20f1911e9')
 
 prepare() {
     cd "$srcdir/zerus-$pkgver"
