@@ -2,7 +2,7 @@
 # https://github.com/axpdev-lab/aeroftp
 
 pkgname=aeroftp-bin
-pkgver=4.2.8
+pkgver=4.2.9
 pkgrel=1
 pkgdesc="Modern multi-protocol file client with AI, encryption and cloud storage (FTP, FTPS, SFTP, SCP, WebDAV, S3, Azure, Swift, MTP)"
 arch=('x86_64')
@@ -43,7 +43,7 @@ source=(
     "${pkgname}-${pkgver}.deb.sigstore.json::https://github.com/axpdev-lab/aeroftp/releases/download/v${pkgver}/AeroFTP_${pkgver}_amd64.deb.sigstore.json"
 )
 sha256sums=(
-    'c9c11e26eeeb39d7c34be839f49e4a4967ca8ac4382932f3c143569b6b25a197'
+    'b1c088fa9af2170287c91e19b042354e5b2740a1c94c18251e463b3791f84aca'
     'SKIP'
 )
 
@@ -55,7 +55,7 @@ sha256sums=(
 # src-tauri/scripts/deb-postinst.sh (REQUIRED_DESKTOP_MIMES and the loop below it).
 # The archive types are what feeds the in-app File associations panel; without them
 # Arch users get the AeroFTP-owned formats only.
-_mimetypes='application/x-aerovault application/x-aeroftp application/x-aeroftp-keystore application/x-aerozip application/x-aeroftp-script application/zip application/x-7z-compressed application/vnd.rar application/x-rar-compressed application/x-tar application/x-compressed-tar application/gzip application/x-xz application/x-bzip2 x-scheme-handler/ftp x-scheme-handler/ftps x-scheme-handler/sftp'
+_mimetypes='application/x-aerovault application/x-aeroftp application/x-aeroftp-keystore application/x-aerozip application/x-aeroftp-script application/zip application/x-7z-compressed application/vnd.rar application/x-rar-compressed application/x-tar application/x-compressed-tar application/gzip application/x-xz application/x-bzip2 x-scheme-handler/ftp x-scheme-handler/ftps x-scheme-handler/ftpes x-scheme-handler/sftp x-scheme-handler/scp x-scheme-handler/webdav x-scheme-handler/webdavs x-scheme-handler/dav x-scheme-handler/davs x-scheme-handler/s3'
 _categories='Network;FileTransfer;'
 _keywords='ftp;sftp;ftps;webdav;s3;transfer;file;sync;cloud;encryption;'
 

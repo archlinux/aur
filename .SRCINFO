@@ -1,6 +1,6 @@
 pkgbase = aeroftp-bin
 	pkgdesc = Modern multi-protocol file client with AI, encryption and cloud storage (FTP, FTPS, SFTP, SCP, WebDAV, S3, Azure, Swift, MTP)
-	pkgver = 4.2.8
+	pkgver = 4.2.9
 	pkgrel = 1
 	url = https://aeroftp.app
 	arch = x86_64
@@ -24,9 +24,9 @@ pkgbase = aeroftp-bin
 	conflicts = aeroftp-git
 	options = !strip
 	options = !debug
-	source = aeroftp-bin-4.2.8.deb::https://github.com/axpdev-lab/aeroftp/releases/download/v4.2.8/AeroFTP_4.2.8_amd64.deb
-	source = aeroftp-bin-4.2.8.deb.sigstore.json::https://github.com/axpdev-lab/aeroftp/releases/download/v4.2.8/AeroFTP_4.2.8_amd64.deb.sigstore.json
-	sha256sums = c9c11e26eeeb39d7c34be839f49e4a4967ca8ac4382932f3c143569b6b25a197
+	source = aeroftp-bin-4.2.9.deb::https://github.com/axpdev-lab/aeroftp/releases/download/v4.2.9/AeroFTP_4.2.9_amd64.deb
+	source = aeroftp-bin-4.2.9.deb.sigstore.json::https://github.com/axpdev-lab/aeroftp/releases/download/v4.2.9/AeroFTP_4.2.9_amd64.deb.sigstore.json
+	sha256sums = b1c088fa9af2170287c91e19b042354e5b2740a1c94c18251e463b3791f84aca
 	sha256sums = SKIP
 
 pkgname = aeroftp-bin
