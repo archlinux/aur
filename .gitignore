@@ -1,0 +1,8 @@
+*
+!.gitignore
+!.SRCINFO
+!PKGBUILD
+!LICENSE
+!70-antumbra.rules
+!antumbra.desktop
+!antumbra-git.install

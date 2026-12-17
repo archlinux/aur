@@ -1,0 +1,14 @@
+post_install() {
+  echo ':: To use antumbra outside a local desktop session (e.g. over SSH), add your user to the uucp group.'
+  post_upgrade
+}
+
+post_upgrade() {
+  # The PKGBUILD in penumbra's repository, also named antumbra-git, writes this file and
+  # deletes it only in post_remove, which pacman skips when this package replaces it.
+  if [ "$(cat /etc/udev/rules.d/80-mediatek.rules 2>/dev/null)" = 'SUBSYSTEM=="usb", ATTR{idVendor}=="0e8d", MODE="0666", GROUP="uucp"' ]; then
+    echo ':: /etc/udev/rules.d/80-mediatek.rules was left behind by the PKGBUILD in the penumbra repository.'
+    echo '   It gives every user read and write access to all MediaTek USB devices and overrides 70-antumbra.rules.'
+    echo '   Remove it with: sudo rm /etc/udev/rules.d/80-mediatek.rules'
+  fi
+}

@@ -1,0 +1,25 @@
+pkgbase = antumbra-git
+	pkgdesc = TUI and CLI flash tool for MediaTek devices (Penumbra)
+	pkgver = 2.0.0.r57.gce1d4a9
+	pkgrel = 1
+	url = https://github.com/shomykohai/penumbra
+	install = antumbra-git.install
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	makedepends = cargo
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	depends = libusb
+	depends = systemd-libs
+	provides = antumbra=2.0.0.r57.gce1d4a9
+	conflicts = antumbra
+	options = !lto
+	source = git+https://github.com/shomykohai/penumbra.git
+	source = 70-antumbra.rules
+	source = antumbra.desktop
+	sha256sums = SKIP
+	sha256sums = 80c21ad612b5a4610a5bdcbeb6dd3aa9c538c85aacebf80c454cc132008baad7
+	sha256sums = 6c5ac1c1be6c5d320d8fb14d62eb677b8c0163ee84792f19f1ef66dd8b835ce1
+
+pkgname = antumbra-git

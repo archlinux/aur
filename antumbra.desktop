@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Antumbra
+GenericName=MediaTek Flash Tool
+Comment=Flash, back up and unbrick MediaTek devices
+Exec=antumbra --tui
+Icon=antumbra
+Terminal=true
+Categories=Development;
+Keywords=MediaTek;MTK;BROM;flash;unbrick;Penumbra;

@@ -1,0 +1,30 @@
+# udev rules for antumbra (Penumbra): phones in BROM, preloader or DA mode.
+# The USB IDs are the ones antumbra looks for (KNOWN_PORTS in penumbra's core).
+#
+# TAG+="uaccess" gives the user at the active local seat access; it only works
+# from a file that sorts before 73-seat-late.rules.
+# GROUP="uucp" (Arch's group for serial ports) gives its members access outside
+# a seat session, for example over SSH. For the LG and Sony IDs it replaces the
+# adbusers group that android-udev's 51-android.rules sets.
+# ID_MM_DEVICE_IGNORE keeps ModemManager from probing the ports while flashing.
+
+ACTION=="remove", GOTO="antumbra_end"
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", GOTO="antumbra_ids"
+SUBSYSTEM=="tty", GOTO="antumbra_ids"
+GOTO="antumbra_end"
+
+LABEL="antumbra_ids"
+# MediaTek: BROM 0003; preloader 2000, 20ff, 3000, 6000; DA 2001
+ATTRS{idVendor}=="0e8d", ATTRS{idProduct}=="0003|2000|2001|20ff|3000|6000", GOTO="antumbra_access"
+# LG preloader
+ATTRS{idVendor}=="1004", ATTRS{idProduct}=="6000", GOTO="antumbra_access"
+# OPPO preloader
+ATTRS{idVendor}=="22d9", ATTRS{idProduct}=="0006", GOTO="antumbra_access"
+# Sony BROM
+ATTRS{idVendor}=="0fce", ATTRS{idProduct}=="f200|d1e9|d1e2|d1ec|d1dd", GOTO="antumbra_access"
+GOTO="antumbra_end"
+
+LABEL="antumbra_access"
+MODE="0660", GROUP="uucp", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"
+
+LABEL="antumbra_end"
