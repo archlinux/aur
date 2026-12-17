@@ -9,7 +9,7 @@ declare -Ag _arch=(
 
 _pkgname="vsearch"
 pkgname="${_pkgname}-bin"
-pkgver=2.32.0
+pkgver=2.33.0
 pkgrel=1
 pkgdesc="Versatile open-source tool for microbiome analysis. https://doi.org/10.7717/peerj.2584"
 arch=(
@@ -36,10 +36,10 @@ source_${_carch}=(
   '${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-${_arch[${_carch}]}.tar.gz'
 )"
 done
-sha256sums_aarch64=('43296e39f29aa7fcd5e3aadcc1a3f0dee910840d8d0d84cf07a78c61b4a75a11')
-sha256sums_riscv64=('0594d7bc3b069b42088f959312ec9df9016baf32439841470f70b7a70926be8d')
-sha256sums_x86_64=('c9d7ad4e10e942286ad84004a913e0f2f82957f6156c97a7d6d2389750dd6e41')
-sha256sums_powerpc64le=('c2e0be3be59961e404b4f3f7d064baec6d02e5d6c7ef29b8ad032393c38bac4a')
+sha256sums_aarch64=('b5be6437501c5c545997b6bf10b4ced9fc45d26b2675c1e097d4a758672ac977')
+sha256sums_riscv64=('c22ffc5df7e7b12933c9308c5d59b03c6b3eaedf6920c28a3c589ec5063bad8b')
+sha256sums_x86_64=('7e24c6f66eac2b85fbc4006611b09e4cc0857a530a2ad6c785fe473cb56db6dd')
+sha256sums_powerpc64le=('78425c62f7232377979865a5b8161a2f03aa460a3e1bfcbbe1fef1383909458c')
 
 package() {
   cd "${srcdir}/${_pkgname}-${pkgver}-linux-${_arch[${CARCH}]}"
