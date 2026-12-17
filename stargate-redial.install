@@ -18,8 +18,9 @@ MSG
 post_upgrade() {
   echo '==> Stargate Redial: Spielerordner werden beim nächsten Start mit der neuen Version abgeglichen.'
   echo '==> Deine Sprache, Grafik- und Toneinstellungen, Tasten und eigene Spielpfade bleiben.'
-  echo '==> Redial 0.2.1 behebt Fehler in Mission 4 (M04A: Stabkanonen, Kontrollpunkt, Ausgang).'
-  echo '==>   Online brauchen alle 0.2.1 (mit 0.2.0 geht es nicht zusammen).'
+  echo '==> Redial 0.2.2: Minentore in Mission 10 (M10D) gehen wieder auf, das DHD leuchtet beim Anwählen,'
+  echo '==>   online Korrekturen (Stargate-Ton, doppelte Waffen und Schüsse, Effekte für alle Spieler).'
+  echo '==>   Online brauchen alle 0.2.2 (mit 0.2.1 geht es nicht zusammen).'
   # wer 0.2.0 übersprungen hat, bekommt dessen Neuerungen genannt
   if [ "$(vercmp "${2:-0}" 0.2.0)" -lt 0 ]; then
     echo '==> Neu seit Redial 0.2.0: Koop-Kampagne für bis zu vier Spieler (Hauptmenü -> Koop), Sprachchat'
