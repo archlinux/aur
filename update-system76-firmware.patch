@@ -1,7 +1,7 @@
 From d6ae475b5b37c4629f5c91ab6115e10adcbc5686 Mon Sep 17 00:00:00 2001
 From: Michael Aaron Murphy <michael@mmurphy.dev>
 Date: Fri, 2 Oct 2026 20:38:31 +0200
-Subject: [PATCH 1/9] chore: remove rust-toolchain
+Subject: [PATCH 01/15] chore: remove rust-toolchain
 
 ---
  rust-toolchain.toml | 2 --
@@ -20,7 +20,7 @@ index 22048ac..0000000
 From d52cbc83f7f6712481d7e3d797b0446ee506f08d Mon Sep 17 00:00:00 2001
 From: Michael Aaron Murphy <michael@mmurphy.dev>
 Date: Fri, 2 Oct 2026 20:38:47 +0200
-Subject: [PATCH 2/9] chore: upgrade all dependencies to fix build errors
+Subject: [PATCH 02/15] chore: upgrade all dependencies to fix build errors
 
 ---
  Cargo.lock         | 2505 ++++++++++++++++++++++++++++----------------
@@ -4825,7 +4825,7 @@ index 14bbb31..8aff7b3 100644
 From 4f3629c24dca9f85638caf5961480ff4fab4c707 Mon Sep 17 00:00:00 2001
 From: Michael Aaron Murphy <michael@mmurphy.dev>
 Date: Fri, 2 Oct 2026 22:37:51 +0200
-Subject: [PATCH 3/9] chore: remove unused gtk/ffi/Cargo.lock
+Subject: [PATCH 03/15] chore: remove unused gtk/ffi/Cargo.lock
 
 ---
  gtk/ffi/Cargo.lock | 2183 --------------------------------------------
@@ -7025,7 +7025,7 @@ index 191b2af..0000000
 From 433bd3d189b1bedb1e4687be7b431e834c9350c1 Mon Sep 17 00:00:00 2001
 From: Michael Aaron Murphy <michael@mmurphy.dev>
 Date: Fri, 2 Oct 2026 22:38:13 +0200
-Subject: [PATCH 4/9] chore: add rust-toolchain set to 1.91
+Subject: [PATCH 04/15] chore: add rust-toolchain set to 1.91
 
 ---
  rust-toolchain.toml | 3 +++
@@ -7045,7 +7045,7 @@ index 0000000..fdfacc4
 From 41c56f8774c59e8098d06de013ddf0f5377a0663 Mon Sep 17 00:00:00 2001
 From: Michael Aaron Murphy <michael@mmurphy.dev>
 Date: Fri, 2 Oct 2026 22:38:36 +0200
-Subject: [PATCH 5/9] build(debian): use rustc-1.91 over rustc
+Subject: [PATCH 05/15] build(debian): use rustc-1.91 over rustc
 
 ---
  debian/control | 4 ++--
@@ -7070,7 +7070,7 @@ index 4e777bb..2445702 100644
 From 3d6436b8647700895c3d43569cb51606e60e26c5 Mon Sep 17 00:00:00 2001
 From: Michael Aaron Murphy <michael@mmurphy.dev>
 Date: Fri, 11 Dec 2026 22:59:58 +0100
-Subject: [PATCH 6/9] chore: update dependencies
+Subject: [PATCH 06/15] chore: update dependencies
 
 ---
  Cargo.lock         | 1560 ++++++++++++++++++--------------------------
@@ -10701,7 +10701,7 @@ index d06cd7b..7525469 100644
 From d0caeea54cb14579f80ac83e52738090a10f3f67 Mon Sep 17 00:00:00 2001
 From: Michael Aaron Murphy <michael@mmurphy.dev>
 Date: Sat, 12 Dec 2026 00:07:12 +0100
-Subject: [PATCH 7/9] chore: update build dependencies
+Subject: [PATCH 07/15] chore: update build dependencies
 
 ---
  debian/changelog | 6 ++++++
@@ -10752,7 +10752,7 @@ index 2445702..e1a9a8b 100644
 From 5ee3709104896dfc7fb96331fb2cde7166b958a7 Mon Sep 17 00:00:00 2001
 From: Michael Aaron Murphy <michael@mmurphy.dev>
 Date: Mon, 14 Dec 2026 18:49:26 +0100
-Subject: [PATCH 8/9] chore: apply rustfmt
+Subject: [PATCH 08/15] chore: apply rustfmt
 
 ---
  gtk/ffi/build.rs            |  5 +++-
@@ -11939,7 +11939,7 @@ index ba9cea1..6489627 100644
 From 1a180fcb3d275f25ee64c4b6cba09495d6b2fcd9 Mon Sep 17 00:00:00 2001
 From: Michael Aaron Murphy <michael@mmurphy.dev>
 Date: Mon, 14 Dec 2026 18:50:57 +0100
-Subject: [PATCH 9/9] fix: panic on missing Release URI
+Subject: [PATCH 09/15] fix: panic on missing Release URI
 
 Updates fwupd-dbus to 0.4.1 with fix to read the new Locations properties that has replaced the URI property
 ---
@@ -12009,3 +12009,311 @@ index d559010..8bd835f 100644
  [build-dependencies]
  fomat-macros = "0.3.2"
  
+
+From e3995816972f89f0b681a866b9545d2d2c057072 Mon Sep 17 00:00:00 2001
+From: Michael Aaron Murphy <michael@mmurphy.dev>
+Date: Wed, 16 Dec 2026 17:47:11 +0100
+Subject: [PATCH 10/15] fix(debian): set rust-1.97-all for Ubuntu builds
+
+---
+ debian/control      | 3 +--
+ rust-toolchain.toml | 2 +-
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/debian/control b/debian/control
+index e1a9a8b..0ee7efa 100644
+--- a/debian/control
++++ b/debian/control
+@@ -4,14 +4,13 @@ Priority: optional
+ Maintainer: System76 <info@system76.com>
+ Build-Depends:
+   debhelper-compat (= 13),
+-  cargo,
+-  rustc,
+   libdbus-1-dev,
+   libgtk-3-dev,
+   liblzma-dev,
+   libssl-dev,
+   libudev-dev,
+   pkg-config,
++  rust-1.97-all,
+ Standards-Version: 4.1.4
+ Homepage: https://github.com/pop-os/firmware-manager
+ 
+diff --git a/rust-toolchain.toml b/rust-toolchain.toml
+index fb5449a..59277fe 100644
+--- a/rust-toolchain.toml
++++ b/rust-toolchain.toml
+@@ -1,3 +1,3 @@
+ [toolchain]
+-channel = "1.93.0"
++channel = "1.97.1"
+ components = ["clippy", "rustfmt"]
+
+From d1deb8493f171629696109a2f7520f9de74b9ead Mon Sep 17 00:00:00 2001
+From: Michael Aaron Murphy <michael@mmurphy.dev>
+Date: Wed, 16 Dec 2026 17:54:37 +0100
+Subject: [PATCH 11/15] fix(notify): enable REQUESTS and REQUESTS_NON_GENERIC
+ feature flags
+
+---
+ notify/src/main.rs | 4 +++-
+ src/lib.rs         | 4 ++--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/notify/src/main.rs b/notify/src/main.rs
+index a14f2ab..79c6d01 100644
+--- a/notify/src/main.rs
++++ b/notify/src/main.rs
+@@ -1,6 +1,6 @@
+ mod localize;
+ 
+-use firmware_manager::{get_client, FirmwareSignal, FwupdError, FwupdSignal};
++use firmware_manager::{get_client, FeatureFlags, FirmwareSignal, FwupdError, FwupdSignal};
+ use i18n_embed::DesktopLanguageRequester;
+ use notify_rust::{Notification, Timeout};
+ use std::path::Path;
+@@ -29,6 +29,8 @@ fn main() {
+         || {
+             let client = FwupdClient::new()?;
+             client.ping()?;
++            _ = client
++                .set_feature_flags(FeatureFlags::REQUESTS | FeatureFlags::REQUESTS_NON_GENERIC);
+             Ok(client)
+         },
+     );
+diff --git a/src/lib.rs b/src/lib.rs
+index 90189af..ef770da 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -24,9 +24,9 @@ mod system76;
+ pub use self::users::user_is_admin;
+ 
+ use futures::StreamExt;
+-use fwupd_dbus::FeatureFlags;
+ pub use fwupd_dbus::{
+-    Client as FwupdClient, Device as FwupdDevice, Error as FwupdError, Release as FwupdRelease,
++    Client as FwupdClient, Device as FwupdDevice, Error as FwupdError, FeatureFlags,
++    Release as FwupdRelease,
+ };
+ 
+ pub use system76_firmware_daemon::{
+
+From a57889206762c7f6e9dafb7f514f63ad14cbb837 Mon Sep 17 00:00:00 2001
+From: Michael Aaron Murphy <michael@mmurphy.dev>
+Date: Wed, 16 Dec 2026 19:49:27 +0100
+Subject: [PATCH 12/15] build: make cargo binary configurable
+
+---
+ Makefile     | 17 +++++++++--------
+ debian/rules |  2 +-
+ 2 files changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index 3c967fe..48ed209 100644
+--- a/Makefile
++++ b/Makefile
+@@ -10,6 +10,7 @@ export CARGO_C_LIBDIR = $(libdir)
+ TARGET = debug
+ DEBUG ?= 0
+ S76_DEV ?= 0
++CARGO ?= cargo
+ 
+ ARGS = --no-default-features
+ 
+@@ -49,7 +50,7 @@ FFI_SOURCES = $(shell find gtk/ffi/src -type f -name '*.rs') \
+ all: bin bin-notify ffi desktop notify-desktop
+ 
+ clean:
+-	cargo clean
++	$(CARGO) clean
+ 
+ distclean: clean
+ 	rm -rf .cargo vendor vendor.tar
+@@ -57,16 +58,16 @@ distclean: clean
+ ## Building the binaries
+ 
+ bin $(GTKBINARY): $(DESKTOP) vendor-extract
+-	cargo build --locked -p firmware-manager-gtk $(ARGS)
++	$(CARGO) build --locked -p firmware-manager-gtk $(ARGS)
+ 
+ bin-notify $(NOTBINARY) $(NOTIFY_SERVICE) $(NOTIFY_TIMER): $(STARTUP_DESKTOP) vendor-extract
+ 	env APPID=$(NOTIFY_APPID) prefix=$(prefix) \
+-		cargo build -p firmware-manager-notify --locked $(ARGS)
++		$(CARGO) build -p firmware-manager-notify --locked $(ARGS)
+ 
+ ## Builds the desktop entry in the target directory.
+ 
+ desktop $(DESKTOP): vendor-extract
+-	@cargo run -p tools --bin desktop-entry $(DESKTOP_ARGS) -- \
++	@$(CARGO) run -p tools --bin desktop-entry $(DESKTOP_ARGS) -- \
+ 		--appid $(APPID) \
+ 		--name "Firmware Manager" \
+ 		--icon firmware-manager \
+@@ -82,7 +83,7 @@ desktop $(DESKTOP): vendor-extract
+ 		--startup-notify
+ 
+ notify-desktop $(STARTUP_DESKTOP): vendor-extract
+-	@cargo run -p tools --bin desktop-entry $(DESKTOP_ARGS) -- \
++	@$(CARGO) run -p tools --bin desktop-entry $(DESKTOP_ARGS) -- \
+ 		--appid $(NOTIFY_APPID) \
+ 		--name "Firmware Manager Check" \
+ 		--icon firmware-manager \
+@@ -96,12 +97,12 @@ notify-desktop $(STARTUP_DESKTOP): vendor-extract
+ ffi: $(LIBRARY) $(PKGCONFIG)
+ 
+ $(LIBRARY): $(SOURCES) $(FFI_SOURCES) vendor-extract
+-	cargo build -p firmware-manager-gtk-ffi --locked $(ARGS)
++	$(CARGO) build -p firmware-manager-gtk-ffi --locked $(ARGS)
+ 
+ ## Builds the pkg-config file necessary to locate the library.
+ 
+ $(PKGCONFIG): tools/src/pkgconfig.rs
+-	cargo run -p tools --bin pkgconfig $(DESKTOP_ARGS) -- \
++	$(CARGO) run -p tools --bin pkgconfig $(DESKTOP_ARGS) -- \
+ 		$(PACKAGE) $(libdir) $(includedir)
+ 
+ ## Install commands
+@@ -149,7 +150,7 @@ vendor: vendor.tar
+ 
+ vendor.tar:
+ 	mkdir -p .cargo
+-	cargo vendor --locked \
++	$(CARGO) vendor --locked \
+ 		--sync gtk/Cargo.toml \
+ 		--sync gtk/ffi/Cargo.toml \
+ 		--sync notify/Cargo.toml \
+diff --git a/debian/rules b/debian/rules
+index f8d52c0..9611315 100755
+--- a/debian/rules
++++ b/debian/rules
+@@ -9,7 +9,7 @@ override_dh_auto_clean:
+ 	ischroot || (make distclean && make vendor)
+ 
+ override_dh_auto_build:
+-	make all VENDOR=1 prefix=/usr
++	CARGO=cargo-1.97 make all VENDOR=1 prefix=/usr
+ 
+ override_dh_auto_install:
+ 	make install DESTDIR=$(DESTDIR) prefix=/usr
+
+From fba02cdd2faccb6763faea80f45204687bc42b32 Mon Sep 17 00:00:00 2001
+From: Michael Aaron Murphy <michael@mmurphy.dev>
+Date: Wed, 16 Dec 2026 20:10:09 +0100
+Subject: [PATCH 13/15] build: make rustc path configurable
+
+---
+ Makefile     | 3 ++-
+ debian/rules | 2 +-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index 48ed209..b9efdce 100644
+--- a/Makefile
++++ b/Makefile
+@@ -10,7 +10,8 @@ export CARGO_C_LIBDIR = $(libdir)
+ TARGET = debug
+ DEBUG ?= 0
+ S76_DEV ?= 0
+-CARGO ?= cargo
++export CARGO ?= cargo
++export RUSTC ?= rustc
+ 
+ ARGS = --no-default-features
+ 
+diff --git a/debian/rules b/debian/rules
+index 9611315..cc30b23 100755
+--- a/debian/rules
++++ b/debian/rules
+@@ -9,7 +9,7 @@ override_dh_auto_clean:
+ 	ischroot || (make distclean && make vendor)
+ 
+ override_dh_auto_build:
+-	CARGO=cargo-1.97 make all VENDOR=1 prefix=/usr
++	CARGO=cargo-1.97 RUSTC=rustc-1.97 make all VENDOR=1 prefix=/usr
+ 
+ override_dh_auto_install:
+ 	make install DESTDIR=$(DESTDIR) prefix=/usr
+
+From 006a1bbb0161c899c103b86e59e60f65d0828418 Mon Sep 17 00:00:00 2001
+From: Michael Aaron Murphy <michael@mmurphy.dev>
+Date: Wed, 16 Dec 2026 20:28:33 +0100
+Subject: [PATCH 14/15] fix: libudev-sys fork to use RUSTC env
+
+---
+ Cargo.lock | 3 +--
+ Cargo.toml | 3 +++
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/Cargo.lock b/Cargo.lock
+index cdd8198..56492b0 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -2039,8 +2039,7 @@ dependencies = [
+ [[package]]
+ name = "libudev-sys"
+ version = "0.1.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3c8469b4a23b962c1396b9b451dda50ef5b283e8dd309d69033475fa9b334324"
++source = "git+https://github.com/alok-oai/libudev-sys?rev=521c248#521c248079dd3a60240b1bd651e32ff8b61b5d05"
+ dependencies = [
+  "libc",
+  "pkg-config",
+diff --git a/Cargo.toml b/Cargo.toml
+index d639367..130f713 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -39,3 +39,6 @@ tokio-udev = "0.10.1"
+ users = "0.11.0"
+ xdg = "3.0"
+ zbus = "6.6.0"
++
++[patch.crates-io]
++libudev-sys = { git = "https://github.com/alok-oai/libudev-sys", rev = "521c248" }
+
+From e922071ac36afdc8938455111e18d986b07deaff Mon Sep 17 00:00:00 2001
+From: Michael Aaron Murphy <michael@mmurphy.dev>
+Date: Wed, 16 Dec 2026 22:34:18 +0100
+Subject: [PATCH 15/15] chore: lower Rust to 1.91 for Jammy
+
+---
+ debian/control      | 2 +-
+ debian/rules        | 2 +-
+ rust-toolchain.toml | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/debian/control b/debian/control
+index 0ee7efa..53a3391 100644
+--- a/debian/control
++++ b/debian/control
+@@ -10,7 +10,7 @@ Build-Depends:
+   libssl-dev,
+   libudev-dev,
+   pkg-config,
+-  rust-1.97-all,
++  rust-1.91-all,
+ Standards-Version: 4.1.4
+ Homepage: https://github.com/pop-os/firmware-manager
+ 
+diff --git a/debian/rules b/debian/rules
+index cc30b23..994c91f 100755
+--- a/debian/rules
++++ b/debian/rules
+@@ -9,7 +9,7 @@ override_dh_auto_clean:
+ 	ischroot || (make distclean && make vendor)
+ 
+ override_dh_auto_build:
+-	CARGO=cargo-1.97 RUSTC=rustc-1.97 make all VENDOR=1 prefix=/usr
++	CARGO=cargo-1.91 RUSTC=rustc-1.91 make all VENDOR=1 prefix=/usr
+ 
+ override_dh_auto_install:
+ 	make install DESTDIR=$(DESTDIR) prefix=/usr
+diff --git a/rust-toolchain.toml b/rust-toolchain.toml
+index 59277fe..47a730b 100644
+--- a/rust-toolchain.toml
++++ b/rust-toolchain.toml
+@@ -1,3 +1,3 @@
+ [toolchain]
+-channel = "1.97.1"
++channel = "1.91.1"
+ components = ["clippy", "rustfmt"]

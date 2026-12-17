@@ -3,7 +3,7 @@
 pkgname=firmware-manager
 _app_id=com.system76.FirmwareManager
 pkgver=0.1.5+15+ga45bdc7
-pkgrel=6
+pkgrel=7
 pkgdesc="Generic framework and GTK UI for firmware updates from system76-firmware and fwupd"
 arch=('x86_64' 'aarch64')
 url="https://github.com/pop-os/firmware-manager"
@@ -11,9 +11,10 @@ license=('GPL-3.0-or-later')
 depends=(
   'dbus'
   'gtk3'
-  'libgudev'
+  'libgcc'
   'openssl'
   'polkit'
+  'systemd-libs'
 )
 makedepends=(
   'cargo'
@@ -33,7 +34,7 @@ source=("git+https://github.com/pop-os/firmware-manager.git#commit=${_commit}"
         "${_app_id}.policy"
         "$pkgname.sh")
 sha256sums=('d7527cc3d8e527ebcd9b7f179ed0748c89a62dc2f99b7779cd66dcc202c96a8b'
-            '9dac89a4606097f63bf17f9cf14f12e86b00511ce1d12999dc6b226d0fe948bf'
+            '8e30dfb488f80cb72897afb5383d1384c08ba26d78341231db8797d446c05f6d'
             '3d268c7f9675af3d7f661f141ee165e4ed5471ba0961bf7755059a423cac5319'
             'fb8395e19bfd54f756dad1d073135c5b41caa2ad27ee0621350fba50b2e7363b')
 
