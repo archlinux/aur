@@ -1,0 +1,11 @@
+post_install() {
+  cat <<'EOF'
+==> For global push-to-talk hotkeys on Linux (evdev), add your user to the 'input' group:
+    sudo usermod -aG input "$USER"
+==> Log out and back in for the group change to take effect.
+EOF
+}
+
+post_upgrade() {
+  post_install
+}
