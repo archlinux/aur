@@ -1,8 +1,8 @@
 # Maintainer: asm0dey <pavel.finkelshtein@gmail.com>
 
 pkgname=f4
-_tag=v0.3.0-beta
-pkgver=0.3.0beta
+pkgver=0.4.0beta
+_tag=v${pkgver/beta/-beta}
 pkgrel=1
 pkgdesc='Dual-pane Far Manager / far2l-style file manager with TUI and GUI'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ depends=('glibc' 'hicolor-icon-theme')
 makedepends=('go')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$_tag.tar.gz")
-sha256sums=('ca7b2c711cc3d4dc14e63a0b08b0098e58e0c40b75441e44f828a8ec7ae1b4be')
+sha256sums=('8b923ef895773925d95774f6646f80eca15bdbf2898442e2afecdb6d7f1adc6f')
 
 prepare() {
     cd "$pkgname-${_tag#v}"

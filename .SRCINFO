@@ -1,6 +1,6 @@
 pkgbase = f4
 	pkgdesc = Dual-pane Far Manager / far2l-style file manager with TUI and GUI
-	pkgver = 0.3.0beta
+	pkgver = 0.4.0beta
 	pkgrel = 1
 	url = https://github.com/unxed/f4
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = f4
 	depends = glibc
 	depends = hicolor-icon-theme
 	options = !lto
-	source = f4-0.3.0beta.tar.gz::https://github.com/unxed/f4/archive/v0.3.0-beta.tar.gz
-	sha256sums = ca7b2c711cc3d4dc14e63a0b08b0098e58e0c40b75441e44f828a8ec7ae1b4be
+	source = f4-0.4.0beta.tar.gz::https://github.com/unxed/f4/archive/v0.4.0-beta.tar.gz
+	sha256sums = 8b923ef895773925d95774f6646f80eca15bdbf2898442e2afecdb6d7f1adc6f
 
 pkgname = f4
