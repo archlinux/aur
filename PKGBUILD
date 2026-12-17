@@ -1,6 +1,6 @@
 # Maintainer: athulkrishna <athulkrishnasv2015@gmail.com>
 pkgname=kcircle
-pkgver=0.3.3
+pkgver=0.3.4
 pkgrel=1
 pkgdesc='Circle to Search for KDE Plasma on Wayland: search anything on screen'
 arch=('any')
@@ -27,7 +27,7 @@ optdepends=(
 # The workflow-built sdist release asset (stable bytes), not GitHub's
 # generated source archive, whose compression has changed underfoot before.
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('0e8cf24e5905cb689dd5e125b4c35f5c1e46ff1a927b0b79e08903b76f578792')
+sha256sums=('4c65d3faffd53dce74a1481f7bcae2a31857d5c1322b45a2f45897920f12d15a')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
