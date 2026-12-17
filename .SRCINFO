@@ -1,6 +1,6 @@
 pkgbase = lambo-movie-cut-tools
 	pkgdesc = Minimal GTK4 video cutter: remove segments frame-accurately, burn in or rewrite SRT/VTT subtitles
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
 	url = https://github.com/Paul-sinbud2004/lambo-movie-cut-tools
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = lambo-movie-cut-tools
 	makedepends = pkgconf
 	depends = gtk4
 	depends = ffmpeg
-	source = lambo-movie-cut-tools-1.0.1.tar.gz::https://github.com/Paul-sinbud2004/lambo-movie-cut-tools/archive/refs/tags/v1.0.1.tar.gz
-	sha256sums = 62b86e8b9ddd82a13bdb694c091ceeaacbf9c1f3fdb7121ce4b56e84d10a6c1b
+	source = lambo-movie-cut-tools-1.0.2.tar.gz::https://github.com/Paul-sinbud2004/lambo-movie-cut-tools/archive/refs/tags/v1.0.2.tar.gz
+	sha256sums = b9013a21cabc67ff927904bbc27d4d5104f1eb6719838c3c2b20f35946bd1d6e
 
 pkgname = lambo-movie-cut-tools
