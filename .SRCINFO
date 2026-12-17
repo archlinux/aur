@@ -1,0 +1,15 @@
+pkgbase = bibsmith
+	pkgdesc = Write biblatex .bbl files in Rust, without Perl or a TeX install
+	pkgver = 0.1.3
+	pkgrel = 1
+	url = https://github.com/marceanlabs/bibsmith
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = cargo
+	depends = gcc-libs
+	options = !lto
+	source = bibsmith-0.1.3.tar.gz::https://github.com/marceanlabs/bibsmith/archive/refs/tags/v0.1.3.tar.gz
+	sha256sums = 80bdfd0e9fcae50d3b6e4a2f624d0ed4a8382b8825438a8cdd2c371a38c06fc4
+	b2sums = c50e93079ad457ed4569b70fef52e1e5855826ebb130f917a979099c8f783be97676e7e9c2ac93220ade572b3cdc7362f278fc59598b7c1c39754a82a66127ca
+
+pkgname = bibsmith
