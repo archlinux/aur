@@ -1,6 +1,6 @@
 # Maintainer: yakuda <yakuda@outlook.de>
 pkgname=linuxvr-viewshot
-pkgver=1.2.4
+pkgver=1.2.5
 pkgrel=1
 pkgdesc="Take photos in VR with a hand-frame gesture on Linux (WiVRn / Monado) - OpenXR API layer + desktop app"
 # Der OpenXR-Layer ist eine native .so (Rust) -> nicht 'any'
@@ -57,7 +57,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz"
 # Hinweis nach Installation/Update: einmal "Installieren" in der App drücken
 install="${pkgname}.install"
 # sha256sums=('SKIP')   # vor dem Upload mit  updpkgsums  ersetzen!
-sha256sums=('690c20f5a657b9c178d21f4ad46c4da4dcb9a20eba29e2034f6950bdc43b0903'
+sha256sums=('41a1e312a1ddc53c9c5a790ec19aa7061edd6cc235c3944b418622d0626d56e6'
             '090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f'
             'e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c'
             '6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884')
