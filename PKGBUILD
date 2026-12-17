@@ -1,6 +1,6 @@
-# Maintainer: Marcel W. Wysocki <maci.stgn@gmail.com>
+# Maintainer: Paseo Bun contributors
 pkgname=paseo-bun
-pkgver=0.21.3
+pkgver=0.21.5
 pkgrel=1
 pkgdesc='Paseo desktop and daemon with native Bun AOT, Elysia, Tauri v2 and UI performance patches'
 arch=('x86_64')
@@ -11,7 +11,7 @@ makedepends=('bun' 'nodejs>=24' 'npm' 'rust' 'pkgconf')
 optdepends=('openssh: SSH connections and Git remotes')
 conflicts=('paseo-bun-bin')
 options=('!strip' '!debug')
-_commit=f137170c1949c4652e3eaca3d729f58cabfddd8d
+_commit=27c55ed18f818138c10fb5cf402e48d8210eafb0
 source=("paseo-bun-source::git+https://github.com/maci0/paseo.git#commit=${_commit}")
 sha256sums=('SKIP')
 
