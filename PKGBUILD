@@ -3,7 +3,7 @@
 pkgname=owlbox-git
 _name=owlbox
 pkgver=0.10.0.r0.7205d98
-pkgrel=1
+pkgrel=2
 pkgdesc="Stacking Wayland compositor based on Openbox, compatible with its config and themes (not Openbox itself; latest commit)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/SoleSoul/owlbox"
@@ -31,8 +31,7 @@ optdepends=('xorg-xwayland: X applications'
             'swaybg: a wallpaper'
             'waybar: the panels (see /usr/share/owlbox/examples)'
             'fuzzel: the launcher tapping Super shows'
-            'fcitx5: input methods'
-            'openbox: more themes')
+            'fcitx5: input methods')
 backup=('etc/xdg/owlbox/rc.xml' 'etc/xdg/owlbox/menu.xml'
         'etc/xdg/owlbox/autostart' 'etc/xdg/owlbox/environment')
 provides=('owlbox')
