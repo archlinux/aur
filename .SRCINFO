@@ -1,6 +1,6 @@
 pkgbase = cryptomator
 	pkgdesc = Multiplatform transparent client-side encryption of your files in the cloud.
-	pkgver = 1.19.7
+	pkgver = 1.20.0
 	pkgrel = 1
 	url = https://cryptomator.org/
 	arch = any
@@ -15,13 +15,13 @@ pkgbase = cryptomator
 	depends = libxrender
 	optdepends = keepassxc-cryptomator: Use KeePassXC to store vault passwords
 	optdepends = ttf-hanazono: Install this font when using Japanese system language
-	noextract = jdk-26.0.1+8.tar.gz
+	noextract = jdk-27.0.1.1+4.tar.gz
 	noextract = openjfx-25.0.5.zip
 	options = !strip
-	source = cryptomator-1.19.7.tar.gz::https://github.com/cryptomator/cryptomator/archive/refs/tags/1.19.7.tar.gz
-	source = cryptomator-1.19.7.tar.gz.asc::https://github.com/cryptomator/cryptomator/releases/download/1.19.7/cryptomator-1.19.7.tar.gz.asc
+	source = cryptomator-1.20.0.tar.gz::https://github.com/cryptomator/cryptomator/archive/refs/tags/1.20.0.tar.gz
+	source = cryptomator-1.20.0.tar.gz.asc::https://github.com/cryptomator/cryptomator/releases/download/1.20.0/cryptomator-1.20.0.tar.gz.asc
 	validpgpkeys = 58117AFA1F85B3EEC154677D615D449FE6E6A235
-	sha256sums = f88ff8f38f698ba96b360cda9118de7a6aa158e36276a9291aad02b2e6f82b5c
+	sha256sums = 75afba48c590be0645100d7e1ab87ad308251b6915b8b16097309841705ff512
 	sha256sums = SKIP
 
 pkgname = cryptomator
