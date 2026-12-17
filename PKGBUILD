@@ -1,8 +1,8 @@
 # Maintainer: smiley <smiley@archlinux.org>
 
 pkgname=cosmic-ext-mail
-pkgver=0.2.1
-pkgrel=2
+pkgver=0.2.2
+pkgrel=1
 pkgdesc='Mail client for the COSMIC desktop'
 arch=('x86_64' 'aarch64')
 url='https://github.com/cosmic-ext-orbit/cosmic-ext-mail'
@@ -29,7 +29,7 @@ conflicts=('cosmic-ext-mail-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
 source_x86_64=('libmozjs-x86_64.tar.gz::https://github.com/servo/mozjs/releases/download/mozjs-sys-v153.6.0-1/libmozjs-x86_64-unknown-linux-gnu.tar.gz')
 source_aarch64=('libmozjs-aarch64.tar.gz::https://github.com/servo/mozjs/releases/download/mozjs-sys-v153.6.0-1/libmozjs-aarch64-unknown-linux-gnu.tar.gz')
-sha256sums=('e61ed80dddf24747adea6dd5b01e47f9ee84fd9baefd455a39c34284042a6549')
+sha256sums=('c5c63cc735291b394c4718065ffd6ab2d26a8ef92a2aff6a0ee593f9e284328b')
 sha256sums_x86_64=('4b08d48e98839e058c6523ed103f7874874acfa57a1d54ef93cadc21e7168f37')
 sha256sums_aarch64=('69808fce029a3751079892fa1c103776d8c29da6395a03e63f5fa039259780a6')
 
