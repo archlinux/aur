@@ -1,6 +1,6 @@
 # Maintainer: novesce <120620395+novesce@users.noreply.github.com>
 pkgname=pear-music-bin
-pkgver=0.1+git40.2457867
+pkgver=0.1+git41.d69ae8b
 pkgrel=1
 pkgdesc='Independent Apple Music client with live radio, music videos and local playback'
 arch=('x86_64')
@@ -14,7 +14,6 @@ optdepends=('firefox: use a system browser instead of installing the private run
             'xorg-xwayland: run on a Wayland desktop'
             'pipewire: Auto Mix, stereo spatial effects and live meters'
             'pipewire-pulse: route audio through Auto Mix and spatial effects'
-            'libpulse: control spatial effects with pactl'
             'pipewire-zeroconf: discover compatible AirPlay speakers'
             'webkitgtk-6.0: Cider plugin windows'
             'bubblewrap: isolate Cider plugins'
@@ -22,22 +21,44 @@ optdepends=('firefox: use a system browser instead of installing the private run
             'qrencode: display a phone remote invitation'
             'libsecret: remember Apple Music and Last.fm connections'
             'noto-fonts-cjk: Chinese, Japanese and Korean text')
+_native=true
+if [[ $_native == true ]]; then
+    pkgdesc='Apple Music client with Avalonia and native Wayland/Vulkan interfaces'
+    license+=('IJG' 'Zlib')
+    depends+=('curl' 'freetype2' 'jansson' 'libpng' 'libpulse' 'libxkbcommon'
+              'openssl-3' 'vulkan-icd-loader' 'wayland')
+    optdepends+=('vulkan-driver: GPU support for the native Wayland player')
+else
+    optdepends+=('libpulse: control spatial effects with pactl')
+fi
 provides=("pear-music=$pkgver")
 conflicts=('pear-music')
 options=('!strip' '!debug' 'docs')
 _deb="pear-music_${pkgver}_amd64.deb"
-source=("https://github.com/novesce/avernella-packaging/releases/download/pear-music-2457867a32c0e4a728d788504217d45e45b188fc/$_deb")
-sha256sums=('e6720389a9c66784498597b75562da6bc70a0bee45b6e28e6636761be0b94d26')
+source=("https://github.com/novesce/avernella-packaging/releases/download/pear-music-d69ae8ba254388ce90e0f7d18f6a3e20bf2a313d/$_deb")
+sha256sums=('a88a9a4f8ca7a7e9081b4c2fb4c4d60d40a800955d48a3900e6f4f9f867aab22')
 noextract=("$_deb")
 
 package() {
     set -o pipefail
+    local entries=(./usr/bin/pear-music ./usr/lib/pear-music ./usr/share/doc/pear-music
+                   ./usr/share/applications/pear-music.desktop ./usr/share/icons/hicolor)
+    if [[ $_native == true ]]; then
+        entries+=(./usr/bin/pear-native ./usr/share/applications/pear-music-native.desktop)
+    fi
     bsdtar -xOf "$srcdir/$_deb" data.tar.xz |
         bsdtar --no-same-owner --no-acls --no-xattrs --no-fflags -xf - -C "$pkgdir" \
-            ./usr/bin/pear-music ./usr/lib/pear-music ./usr/share/doc/pear-music \
-            ./usr/share/applications/pear-music.desktop ./usr/share/icons/hicolor
+            "${entries[@]}" || return 1
     [[ -x $pkgdir/usr/lib/pear-music/pear-atmos ]] || return 1
     local docs="$pkgdir/usr/share/doc/pear-music"
+    if [[ $_native == true ]]; then
+        [[ -x $pkgdir/usr/bin/pear-native && -s $docs/native.md ]] || return 1
+        local binary
+        for binary in pear-native pear-cider-worker pear-studio-worker; do
+            [[ -x $pkgdir/usr/lib/pear-music/$binary ]] || return 1
+        done
+        install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" "$docs/libjpeg-copyright" || return 1
+    fi
     install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" \
         "$docs"/{copyright,google-sans-copyright,kapple-copyright,third-party-notices} \
         "$docs"/{mit-kemar-copyright,decoder-notices,liquid-glass-copyright,sharpcaster-copyright}
