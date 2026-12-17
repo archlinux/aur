@@ -1,0 +1,21 @@
+pkgbase = tangled-cli-bin
+	pkgdesc = Work with Tangled repositories, issues and pull requests from the terminal (pre-compiled binary)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://tangled.org/docs/guides/cli/
+	arch = x86_64
+	license = MIT
+	license = LicenseRef-Tangled-Brand
+	optdepends = git: Git repository integration
+	optdepends = jujutsu: Jujutsu repository integration
+	provides = tangled-cli
+	conflicts = tangled-cli
+	options = !strip
+	source = https://tangled.org/tangled.org/core/tags/cli-v0.1.0/download/tangled-v0.1.0-x86_64-linux.tar.gz
+	source = tangled-cli-bin-0.1.0-LICENSE::https://tangled.org/tangled.org/core/raw/cli-v0.1.0/license
+	source = tangled-cli-bin-0.1.0-LICENSE-BRAND::https://tangled.org/tangled.org/core/raw/cli-v0.1.0/license-brand
+	sha256sums = 944590f226f60447f89186feb1c06287eb1460843dacec5753e415081a0edb73
+	sha256sums = 76c4a618ec1b6a184d3786c9e8d24b42e8a5ffacf12d50ee912db1444ba0e6ac
+	sha256sums = ce59b3ffa49bfe5f56bd4cd52765fdebf0bdd6d2cb7fe8e20bb494472ba32e79
+
+pkgname = tangled-cli-bin
