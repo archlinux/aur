@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=runwisp-bin
-pkgver=1.13.0
+pkgver=1.14.0
 pkgrel=1
 pkgdesc="Cron job manager and process supervisor in one binary"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/runwisp
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/runwisp-linux-x64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/runwisp-linux-arm64.tar.gz")
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('4bb33ff2bf39f3658fa45d09f6242c03eac7a5583c3a3f7efac95ccf4f142a66')
-sha256sums_aarch64=('ff6d9fe82d20032813a3c67341270c6de9293e2598569f89cc77292923d92ac1')
+sha256sums_x86_64=('778bfa1c5e4f5b1f0444fec6b5164fff72fd273cd409657858c6bb3aecc07089')
+sha256sums_aarch64=('4f9d6247520037232910478c2d0a77283a92ce5096944e9f7ed37f4fb980fdf3')
 
 package() {
   install -Dm755 "runwisp" "${pkgdir}/usr/bin/runwisp"
