@@ -1,6 +1,6 @@
 pkgbase = meow-rs-bin
 	pkgdesc = Rust implementation of the mihomo (Clash Meta) proxy kernel
-	pkgver = 0.31.2
+	pkgver = 0.31.3
 	pkgrel = 1
 	url = https://github.com/meow-rs/meow-rs
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = meow-rs-bin
 	provides = meow-rs
 	conflicts = meow-rs
 	options = !debug
-	source_x86_64 = meow-rs-bin-0.31.2-x86_64.tar.gz::https://github.com/meow-rs/meow-rs/releases/download/v0.31.2/meow-v0.31.2-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = fca460bc0ae955ffd755962b592d3d25042994a2d81704d3bf77c89fa044bf22
-	source_aarch64 = meow-rs-bin-0.31.2-aarch64.tar.gz::https://github.com/meow-rs/meow-rs/releases/download/v0.31.2/meow-v0.31.2-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 3af980b843ce45f3650178150fbb7646bfbd9b0dc80910369a6881947ca2947c
+	source_x86_64 = meow-rs-bin-0.31.3-x86_64.tar.gz::https://github.com/meow-rs/meow-rs/releases/download/v0.31.3/meow-v0.31.3-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 7625bb63196b380afe54bee40f38926372a573ea403f93d60e7b84a72e7936a8
+	source_aarch64 = meow-rs-bin-0.31.3-aarch64.tar.gz::https://github.com/meow-rs/meow-rs/releases/download/v0.31.3/meow-v0.31.3-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 3db1d6cd8b487c3c4f5b5b14f6f98ea629a306a836eb2540468b557e01fe86f9
 
 pkgname = meow-rs-bin
