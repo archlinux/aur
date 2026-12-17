@@ -1,7 +1,7 @@
 # Maintainer: Praneeth Ashok Kumar <praneethashok14@gmail.com>
 pkgname=nexus-hub
 _pkgname=nexus
-pkgver=1.5.1
+pkgver=1.6.0
 pkgrel=1
 pkgdesc="Productivity hub for KDE Plasma: AI chat with tools, a top-of-screen notch with shelf, LocalSend and AirDrop file sharing, Virtual Desktop (devices as mirrors and extra displays), system monitor, clipboard history and automation"
 arch=('x86_64')
