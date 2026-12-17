@@ -1,7 +1,7 @@
 pkgbase = asscode
 	pkgdesc = Coding-agent workspace for Claude, Codex and Ollama with sandboxed tools and optional desktop commands
-	pkgver = 1.0.7
-	pkgrel = 5
+	pkgver = 1.0.8
+	pkgrel = 1
 	url = https://github.com/TheAssFoundation/asscode
 	install = asscode.install
 	arch = x86_64
@@ -34,7 +34,7 @@ pkgbase = asscode
 	optdepends = vulkan-driver: hardware Vulkan 1.3 rendering for Mineral Glass materials
 	optdepends = plasma-workspace: the Usage Meter widget (local.usagemeter) for the panel or desktop
 	options = !lto
-	source = asscode-5ed4ca84193b47f3bbde373ccfb0d8322cf1db53.tar.gz::https://codeload.github.com/TheAssFoundation/asscode/tar.gz/5ed4ca84193b47f3bbde373ccfb0d8322cf1db53
-	sha256sums = 6cd2d8562454df72df2d2f3f1e102c26ba9063bbb5b205f831eedd64fd9d8659
+	source = asscode-1e96442ebe4a630b107154646a0763ad49849d6e.tar.gz::https://codeload.github.com/TheAssFoundation/asscode/tar.gz/1e96442ebe4a630b107154646a0763ad49849d6e
+	sha256sums = 8c67b0644b33886784071a5d69d1a6914ea4cb7bec3acaa3f2ae2d0b0a4dee5e
 
 pkgname = asscode

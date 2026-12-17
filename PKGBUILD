@@ -1,7 +1,7 @@
 # Maintainer: TheAssFoundation <https://github.com/TheAssFoundation>
 pkgname=asscode
-pkgver=1.0.7
-pkgrel=5
+pkgver=1.0.8
+pkgrel=1
 pkgdesc="Coding-agent workspace for Claude, Codex and Ollama with sandboxed tools and optional desktop commands"
 arch=('x86_64')
 url="https://github.com/TheAssFoundation/asscode"
@@ -19,9 +19,9 @@ optdepends=('claude-code: Claude models on your Claude plan (the claude command)
             'plasma-workspace: the Usage Meter widget (local.usagemeter) for the panel or desktop')
 install=asscode.install
 # Pin the reviewed source independently of moving branches and release tags.
-_commit=5ed4ca84193b47f3bbde373ccfb0d8322cf1db53
+_commit=1e96442ebe4a630b107154646a0763ad49849d6e
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/TheAssFoundation/asscode/tar.gz/$_commit")
-sha256sums=('6cd2d8562454df72df2d2f3f1e102c26ba9063bbb5b205f831eedd64fd9d8659')
+sha256sums=('8c67b0644b33886784071a5d69d1a6914ea4cb7bec3acaa3f2ae2d0b0a4dee5e')
 options=('!lto')
 
 prepare() {
@@ -32,7 +32,6 @@ prepare() {
 
 _build_env() {
     export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
-    export ASSCODE_PACKAGE_VERSION="$pkgver-$pkgrel"
     # QuickJS embeds __FILE__ from Cargo's absolute build directory in its assertions.
     export CFLAGS="$CFLAGS -fmacro-prefix-map=$srcdir=."
 }
@@ -46,6 +45,8 @@ build() {
 check() {
     cd "$pkgname-$_commit"
     _build_env
+    test "$(target/release/asscode-desktop --version)" = "AssCode $pkgver-$pkgrel"
+    test "$(target/release/asscode --version | python -c 'import json,sys; print(json.load(sys.stdin)["version"])')" = "$pkgver-$pkgrel"
     # The parts that need no sandbox, display or model: policy, store and provider logic.
     cargo test --frozen --release -p asscode-policy -p asscode-store -p asscode-providers
     cargo test --frozen --release -p asscode-app theme::stylesheet_tests
