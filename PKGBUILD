@@ -1,5 +1,5 @@
 pkgname=nzportable-bin
-pkgver=2.0.0indev20261202041433
+pkgver=2.0.0indev20261212225923
 pkgrel=1
 scriptver=1.8
 pkgdesc='Nazi Zombies: Portable, a Call of Duty: Zombies "de-make" powered by various enhanced forks of the Quake engine'
@@ -9,10 +9,10 @@ license=('GPL2')
 depends=('sdl2' 'zenity')
 makedepends=('unzip')
 sha256sums=('f1a2513213abcdd03f2abab326c46ffc845299f0a4136f94a8ba7937ad8f17b3')
-sha256sums_x86_64=('c731b91de1bf7beafcd6f127e03122bd2ac8b95d694306499cdbae3612913a99')
-sha256sums_i686=('5d70947dd101bb937d83844dbb521330b3a61b87ec1d220d062ebe9b217c0f6f')
-sha256sums_aarch64=('f411d9826672687fcc8ed2a10986e04174c3cfd9e9dfb157080732dd1407e69d')
-sha256sums_armv7l=('6b345a746b4e974236e9da9c484d6f95e5864ff43b103690b9194e901ec7acc8')
+sha256sums_x86_64=('21aa1c8df7ae05e6ad2d7a1bc792e79e08999a2797fc79db857bfa0ce480824d')
+sha256sums_i686=('1eccf8f816d2054ad634f4b4e3601b7ff651d45031b1e45469d6eb35ddfc9cb1')
+sha256sums_aarch64=('6b6ca5c793aff6144a3833c6c544f1034d564e216e887c556c05a5654dc61777')
+sha256sums_armv7l=('ca44eb28855f9116b5afb1acceb59b08e8c7aa3238ae5aa93760398d8f42ffe6')
                    
 source=("https://gitlab.com/linuxbombay/nzp/nzp-packaging/-/archive/$scriptver/nzp-packaging-$scriptver.tar.bz2")
 source_x86_64=("nzportable-$pkgver-linux64.zip::https://gitlab.com/linuxbombay/nzp/binaries/$pkgver/-/raw/main/nzportable-linux64.zip")
