@@ -1,6 +1,6 @@
 # Maintainer: ca-x <https://github.com/ca-x>
 pkgname=lightos-remoted-bin
-pkgver=0.1.24
+pkgver=0.1.26
 pkgrel=1
 pkgdesc='Cross-platform Rust remote desktop host for browser clients (Linux binary)'
 arch=('x86_64')
@@ -11,7 +11,6 @@ depends=('glibc' 'libgcc' 'libstdc++' 'wayland' 'libxkbcommon' 'libpulse'
          'libglvnd' 'libhyprutils.so' 'libdisplay-info.so' 'libinput' 'mesa' 'pixman' 'seatd' 'systemd-libs'
          'cage' 'ghostty' 'ttf-liberation' 'dbus' 'pipewire' 'pipewire-pulse'
          'wireplumber' 'wl-clipboard' 'xorg-xauth' 'systemd' 'shadow' 'bash' 'coreutils' 'util-linux' 'gawk')
-optdepends=('lightos-codec-ffmpeg-bin: Optional native hardware H.264 encoders; software fallback remains available')
 makedepends=('cmake' 'ninja' 'pkgconf' 'hyprwayland-scanner' 'wayland-protocols' 'hwdata' 'patch')
 provides=("lightos-remoted=$pkgver" "lightos-remote-desktop=$pkgver")
 conflicts=('lightos-remoted' 'lightos-remote-desktop')
@@ -23,11 +22,11 @@ source=("aquamarine-0.15.1-${_aqcommit}.tar.gz::https://codeload.github.com/hypr
         "lightos-remoted-source-${pkgver}.tar.gz::https://codeload.github.com/ca-x/lightos-remote-desktop/tar.gz/refs/tags/v${pkgver}"
         'aquamarine-wayland.patch' 'lightos-remoted-bin.install')
 sha256sums=('975a3479b458722ec2e34e5fed9cdd46f77fa70485431f70093693532f685ff3'
-            'c9443225502b0718469c8c9814ffb4bb70086eaab82a9ccac4542ce1ead3fd2b'
+            '1a07dfa7adf9762f3c2be42079954be7e17cd40cd63c19c3fb37de422248caff'
             'c905d0cb7abb194e2772b4a655bd834b7f198f92b38de228040d37e4cc492986'
             'f31d2a33bae7aeecf890e927e8575f6768a2ebfa0d21da3a26c0b81e79b81c78')
-sha256sums_x86_64=('0ae7d56f4c3b1940144fcf5bb7ebe99a82a9b05e778f907e09f9e03d4c9bd9b3'
-                   '8469350f0d4062f840b6746abdd090cc5d2244bd2eefb3ae2c30a7c73257b8c6')
+sha256sums_x86_64=('1561069187ac7b5340f50c3fad15fb567d7e686722b67e2d212abb0535173087'
+                   '94925530af58f70b9eedec42940e4da439c98cf2d804f27da6cf859af40ff13a')
 source_x86_64=("${_bundle}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_bundle}.tar.gz"
                "${_bundle}-${pkgver}.tar.gz.sha256::${url}/releases/download/v${pkgver}/${_bundle}.tar.gz.sha256")
 
