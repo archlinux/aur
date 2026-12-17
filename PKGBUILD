@@ -14,8 +14,8 @@ conflicts=("$_pkgname")
 options=('!strip')
 source_x86_64=("$_pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/gtw-arch-x86_64.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/gtw-arch-aarch64.tar.gz")
-sha256sums_x86_64=('6cb38ac3fc3c3e91aa90266e621f98edae42ff89ee62aa46e63acc321ac1ac4f')
-sha256sums_aarch64=('4099b39b0a1206d5cb804e440419d338eff11f9f08798fe06549e02ab07fe33d')
+sha256sums_x86_64=('afb92b2671460033249cc6a76a6107e6c8efbf060848c88d6b67ab5c83561e87')
+sha256sums_aarch64=('a4f6a9f61d22bd85afa50853e67d411585420072e8321b58c64863b7b9d1de6c')
 
 package() {
   cd "$srcdir/gtw-arch-$CARCH"
