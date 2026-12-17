@@ -7,7 +7,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Find, verify, and analyze leaked credentials"
 
-pkgver=3.100.1
+pkgver=3.100.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -32,8 +32,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/downloa
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[1]}.tar.gz")
 sha256sums=('37e56a67543eea634967c9516831c823967fb2e2cbfedc036be25648f5d696d2'
             'b1dc9104998919f161e89aa8512699ed20b50c601cfbcebc4ba630e69cf3e62e')
-sha256sums_x86_64=('b2460688116f29ce33f1afe16d14fef3fa3db928e74ba55a6c9fed392c60ad69')
-sha256sums_aarch64=('017b4f2124199c164579caff85c07839be1c79f6e5908b0f1dd3bccc775c6452')
+sha256sums_x86_64=('95768c11ecada399e88df145e9ea00fee3a83f473a63498892b492b168b06ee6')
+sha256sums_aarch64=('50c31206b9a4e8db118b673af3085d5b4d326d73e472219232724bf0a2685a63')
 
 
 package() {
