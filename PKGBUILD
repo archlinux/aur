@@ -244,15 +244,16 @@ check() {
   # The tests need packages from the feed upstream uses, which mirrors nuget.org
   local _feed
   _feed=$(sed -n -E 's|.*<add key="([^"]+)" value="(https[^"]+)".*|\1=\2|p' NuGet.Config.upstream)
-  # The tests build Azure.Core from the sources of this commit (1.53.0), which still call
-  # IClientBuilder.PostConfigure: System.ClientModel 1.18.0 removed it, as Azure.Core did since
-  # (Azure/azure-sdk-for-net#59375). So for them, System.ClientModel comes from nuget.org in the version
-  # upstream pins at this commit, rather than from dotnet-system-clientmodel; the package itself is
-  # built against that, and Azure.Core of dotnet-azure-core. Drop this with a release of Azure.Identity
-  # from after that change.
+  # The tests are those of this commit, which only build against its Azure.Core (1.53.0): the test
+  # framework compiles it from its sources, which call IClientBuilder.PostConfigure that
+  # System.ClientModel 1.18.0 removed, and Azure.Core since has types of Azure.Identity forwarded to it
+  # (Azure/azure-sdk-for-net#59375, Azure/azure-sdk-for-net@424b7541), which the tests' mocks clash
+  # with. So for them, Azure.Core and System.ClientModel come from upstream's feed in the versions
+  # upstream pins at this commit, rather than from dotnet-azure-core and dotnet-system-clientmodel; the
+  # package itself is built against those. Drop this with a release of Azure.Identity from after them.
   local _package _testsystempackages=()
   for _package in "${_systempackages[@]}"; do
-    [[ "$_package" == System.ClientModel ]] || _testsystempackages+=("$_package")
+    [[ "$_package" == Azure.Core || "$_package" == System.ClientModel ]] || _testsystempackages+=("$_package")
   done
   local _systempackages=("${_testsystempackages[@]}")
   # Microsoft's packages from nuget.org, as upstream's feed only has the versions upstream's builds
