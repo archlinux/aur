@@ -1,6 +1,6 @@
 # Maintainer: Benigno B. Junior <benignobjunior@gmail.com>
 pkgname=k3k
-pkgver=1.2.1
+pkgver=1.2.2
 pkgrel=1
 pkgdesc='Kubernetes in Kubernetes: CLI to create and manage K3s clusters in Kubernetes'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('glibc')
 makedepends=('go')
 conflicts=('k3k-bin')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/rancher/k3k/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('57904be3be8115e236a7884911c222e0deda46e569f75b3e89857c3bcc9fde0d')
+sha256sums=('fdb442c2a8ba35447cf18b2cb7060cd6c9e437281b8f05f83cea508e33ae7637')
 
 build() {
     cd "${pkgname}-${pkgver}"
