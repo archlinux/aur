@@ -183,7 +183,7 @@ check() {
   # it, whose paths can't be longer than 108 bytes.
   local _test_tmp
   _test_tmp=$(mktemp -d)
-  export TMPDIR="$_test_tmp"
+  local -x TMPDIR="$_test_tmp"
   # The tests need packages from the feed upstream uses, which mirrors nuget.org
   _nuget_config "$(sed -n -E 's|.*<add key="([^"]+)" value="(https[^"]+)".*|\1=\2|p' nuget.config.upstream)"
   # The test runner targets .NET 8. global.json selects Microsoft.Testing.Platform for dotnet test.
