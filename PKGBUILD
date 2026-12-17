@@ -35,8 +35,8 @@ optdepends=('xorg-xwayland: X applications'
 backup=('etc/xdg/owlbox/rc.xml' 'etc/xdg/owlbox/menu.xml'
         'etc/xdg/owlbox/autostart' 'etc/xdg/owlbox/environment')
 provides=('owlbox')
-# owbox-git built owlbox's files from r43 until it was pinned
-conflicts=('owlbox' 'owbox-git>=0.9.0.r43')
+# owlbox's old name, to be removed in March 2027
+conflicts=('owlbox' 'owbox' 'owbox-git')
 source=("git+$url.git")
 sha256sums=('SKIP')
 
