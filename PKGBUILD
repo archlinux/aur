@@ -1,3 +1,5 @@
+# Maintainer: burgernado <burg at burg dot cool>
+
 pkgname=me3-bin
 pkgver=0.13.0
 pkgrel=1
