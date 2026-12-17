@@ -1,14 +1,15 @@
 pkgbase = hibiscus-nightly
 	pkgdesc = Hibiscus HBCI banking plugin for Jameica (nightly)
-	pkgver = 2.13.0
+	pkgver = 2.15.0
 	pkgrel = 1
 	url = http://www.willuhn.de/products/hibiscus/
 	arch = any
 	license = GPL2
 	makedepends = unzip
-	depends = jameica-nightly>=2.13
+	depends = jameica-nightly>=2.15
 	conflicts = hibiscus
-	source = http://www.willuhn.de/products/hibiscus/releases/nightly/hibiscus-2.13.0-nightly.zip
+	options = !debug
+	source = http://www.willuhn.de/products/hibiscus/releases/nightly/hibiscus-2.15.0-nightly.zip
 	sha256sums = SKIP
 
 pkgname = hibiscus-nightly
