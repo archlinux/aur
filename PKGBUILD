@@ -2,7 +2,7 @@
 # Contributor: László Várady <laszlo.varady93@gmail.com>
 
 pkgname="paho-mqtt-c"
-pkgver=1.3.16
+pkgver=1.3.17
 pkgrel=1
 pkgdesc="Eclipse Paho C Client Library for the MQTT Protocol"
 arch=(
@@ -34,7 +34,7 @@ _pkgsrc="${_url##*/}"
 source=(
   "${_pkgsrc}::git+${_url}.git#tag=v${pkgver}?signed"
 )
-sha256sums=('4274c5ed75e3891973723232173d9f8d96aad551623a1b6dbaa8a9ccfc518252')
+sha256sums=('acded2749795fd4766cdb51e9acc9ae797c26094164b8ba820782ffe79bad8fb')
 validpgpkeys=(
   '0C3CFB4764727BB13196B0ABA7AE1A8F2CCAB186' # Ian Craggs (Github signing) <icraggs@gmail.com>
 )
@@ -44,7 +44,7 @@ build() {
     -B "${_pkgsrc}/build"
     -S "${_pkgsrc}"
     -G 'Unix Makefiles'
-    -W no-dev
+    -W no-author
     -D CMAKE_BUILD_TYPE:STRING='None'
     -D CMAKE_INSTALL_PREFIX:PATH='/usr'
     -D CMAKE_C_STANDARD=11
