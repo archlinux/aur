@@ -6,7 +6,7 @@
 # filled in by the workflow (pkgver is the new version tag), so do not edit them.
 
 pkgname=email-client
-pkgver=2.3.0
+pkgver=2.4.0
 pkgrel=1
 pkgdesc="A CLI email client for Arch Linux"
 arch=('x86_64')
@@ -38,7 +38,7 @@ makedepends=(
 )
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Student-Team-Projects/Email-Client/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('1a5a73e8ac026cb418a05dac87ec6d4cf63f94a07a069c458e7679060ff14837')
+sha256sums=('b6f5c27384c8fd7e137ffd34543fa74bd973b95c8b7c62e23bedd15c434a7c8f')
 
 build() {
   cmake -S "Email-Client-${pkgver}" -B build \
