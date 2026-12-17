@@ -1,7 +1,7 @@
 pkgname=extera-next-bin
-pkgver=26.6.1
+pkgver=26.6.2
 pkgrel=1
-pkgdesc="A feature-rich Matrix client made in Flutter"
+pkgdesc="A Matrix client built for the modern age"
 arch=('x86_64')
 url="https://source.extera.xyz/Extera/Extera"
 license=('AGPL-3.0-only')
@@ -40,8 +40,8 @@ package() {
   install -d "$pkgdir/usr/share/applications"
   cat > "$pkgdir/usr/share/applications/extera-next.desktop" <<EOF
 [Desktop Entry]
-Name=extera-next
-Comment=A feature-rich Matrix client made in Flutter
+Name=Extera
+Comment=A Matrix client built for the modern age
 Exec=extera-next
 Icon=extera
 Type=Application
