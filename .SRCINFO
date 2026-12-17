@@ -1,10 +1,10 @@
 pkgbase = crux-shell-git
 	pkgdesc = A personal QuickShell desktop shell for Hyprland
-	pkgver = 0.5.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/teezlabs/crux-shell
 	arch = any
-	license = custom
+	license = MIT
 	depends = quickshell
 	depends = matugen
 	depends = brightnessctl

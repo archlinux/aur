@@ -1,11 +1,11 @@
 # Maintainer: Teez <dmedoro13@gmail.com>
 pkgname=crux-shell-git
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="A personal QuickShell desktop shell for Hyprland"
 arch=('any')
 url="https://github.com/teezlabs/crux-shell"
-license=('custom')
+license=('MIT')
 depends=(
   'quickshell'
   'matugen'
@@ -82,6 +82,8 @@ package() {
   # -D would create the directory as 755; the sudo package owns it as 750, and pacman warns on a mismatch.
   install -dm750 "$pkgdir/etc/sudoers.d"
   install -Dm440 packaging/crux-dns.sudoers "$pkgdir/etc/sudoers.d/crux-dns"
+
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 
   # The login screen's greetd and compositor configs. greetd's own /etc/greetd/config.toml is left to the
   # user (it belongs to the greetd package), and the compositor config is read from here so it updates with crux.
