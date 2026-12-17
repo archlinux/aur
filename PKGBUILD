@@ -4,8 +4,8 @@
 # workflow (scripts/linux-packages.mjs pkgbuild); change the template there, not this copy.
 
 pkgname=atomic-chat-bin
-pkgver=2.6.15
-_version=2.6.15
+pkgver=2.7.2
+_version=2.7.2
 pkgrel=1
 pkgdesc='Local AI app and inference engine for agents: run open-weight LLMs locally (https://atomic.chat)'
 arch=('x86_64' 'aarch64')
@@ -26,11 +26,11 @@ options=('!strip' '!debug')
 install=atomic-chat-bin.install
 
 # The release's deb, the same files the deb and rpm install.
-_base='https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.15'
+_base='https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.7.2'
 source_x86_64=("atomic-chat-${_version}-x86_64.deb::${_base}/atomic-chat_${_version}_amd64.deb")
 source_aarch64=("atomic-chat-${_version}-aarch64.deb::${_base}/atomic-chat_${_version}_arm64.deb")
-sha256sums_x86_64=('e3e1654febbe026a1fdf5c82452bd4b2290612c0ad4f091cc33d109e4f777549')
-sha256sums_aarch64=('cdf648c21ef82508fa45069eb7075c78e989391da29e3511ad76a46247c30e92')
+sha256sums_x86_64=('0c5ad17dc9496d959bd315b40acb13cbc626afa9c383d01213137fdf061bcba6')
+sha256sums_aarch64=('b0dc38463782521cf0a22af3177fe73c829407567ddc911331fff6399198e98c')
 
 package() {
   bsdtar -xf "${srcdir}/data.tar.zst" -C "${pkgdir}"
