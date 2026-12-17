@@ -2,7 +2,7 @@
 
 _pkgname=qq
 pkgname=${_pkgname}-bin
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="jq, but with many interoperable configuration format transcodings and interactive querying."
 arch=('x86_64' 'aarch64')
@@ -18,9 +18,9 @@ source=("LICENSE_${pkgver}::${_urlraw}/LICENSE"
 source_x86_64=("${_pkgname}_${pkgver}_x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${_pkgname}_${pkgver}_aarch64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linux-arm64.tar.gz")
 md5sums=('2334c8619b392ef67df716363660a45d'
-         '7a98f02f7b1ca5cfb0590d8b359f873a')
-md5sums_x86_64=('fd3651df7b40297656886493860a1648')
-md5sums_aarch64=('4129ba37195c778339a36bbb95a4122d')
+         'b4ae1c906f4b0a64d98ba51dbf73b128')
+md5sums_x86_64=('a2bcb91fbc2defb48cd2577748f765bd')
+md5sums_aarch64=('8a56f0b110a0da530f5650c7a516c25e')
 
 build() {
   cd "${srcdir}/" || exit
