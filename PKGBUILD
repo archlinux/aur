@@ -1,7 +1,7 @@
 # Maintainer: phil-gru <goldencat@tutamail.com>                                     
 # Contributor: elementh <hello@lucasmarino.me>
 pkgname=anytype-bin
-pkgver=0.57.7
+pkgver=0.58.0
 pkgrel=1
 pkgdesc="Operating environment for the new internet. Anytype is a next generation software that breaks down barriers between applications, gives back privacy and data ownership to users."
 arch=('x86_64')
@@ -20,8 +20,8 @@ source=(
     "anytype.png"
     )
 noextract=("${_appimage}")
-sha256sums=('84ee6c67d82ea08c9e39616fe9057c2dd7add7163278fb9ec8c90361dde15d5f'
-            'a69afefb5425b5953dcf44a74137d3d7db38337de07ebeb7d6e4176090d5e300'
+sha256sums=('b6b5341b4446599faeb003a8740d516f01ef4e0e50ef78b86d6ca8b74d0ea902'
+            '3c4eb51442401f7c06d063084b3141ddaa031056ac47e69904bcf950674a4e82'
             '41dede6dc49b7fc9beebc92437f8d0257f209f149e909b570a877cc1d7463251')
 
 package() {
