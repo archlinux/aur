@@ -1,7 +1,7 @@
 # Maintainer: Lucas Schwiderski <lucas@lschwiderski.de>
 _pkgname=sesh
 pkgname=${_pkgname}-bin
-pkgver=2.37.0
+pkgver=2.38.0
 pkgrel=1
 pkgdesc="Smart session manager for the terminal"
 arch=("x86_64" "aarch64" "i686")
@@ -14,9 +14,9 @@ source_x86_64=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}
 source_i686=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_i386.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_arm64.tar.gz")
 source=("${_pkgname}.sh")
-sha256sums_x86_64=('3c4cd942a4619657a35242ee9b0f3bfd5b6346559f16b9469ca5e66afff082d8')
-sha256sums_aarch64=('09a96c95c6cbd3ad60f81204a57d979d13f45e24e7cb2d70f1bfcd01a4f971c1')
-sha256sums_i686=('27e8fc4b60dd7a8d075f33400455de48f14b1fdd750ee5884934b72be232946a')
+sha256sums_x86_64=('a7f5b821501e726bef763f4f1d76b7e31440a6072cbe78e75d6d05433894bb26')
+sha256sums_aarch64=('2480ef91e248fb55d716f64dbde170a64c3b36b9a88555277fd5ce826969b554')
+sha256sums_i686=('d410364c79f07d4e28ef81cdf53d4332093c4f5470dd4a8fb133714b3e9a1b09')
 sha256sums=('a489db7885d8d21cbe9940e8e3ee4a54176f508bd83a0a75eaa10a494a09695a')
 
 package() {
