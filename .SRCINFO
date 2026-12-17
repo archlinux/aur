@@ -1,6 +1,6 @@
 pkgbase = poe-waytrade
 	pkgdesc = In-game Vulkan price-check overlay for Path of Exile and Path of Exile 2 on Wayland
-	pkgver = 3.1.1
+	pkgver = 3.2.0
 	pkgrel = 1
 	url = https://github.com/Maselkov/poe-waytrade
 	install = poe-waytrade.install
@@ -21,10 +21,10 @@ pkgbase = poe-waytrade
 	optdepends = chromium: trade search for rare items (or google-chrome)
 	optdepends = xdg-utils: open trade searches in your browser
 	options = !lto
-	source = poe-waytrade-3.1.1.tar.gz::https://github.com/Maselkov/poe-waytrade/archive/v3.1.1.tar.gz
+	source = poe-waytrade-3.2.0.tar.gz::https://github.com/Maselkov/poe-waytrade/archive/v3.2.0.tar.gz
 	source = https://ocrs-models.s3-accelerate.amazonaws.com/text-detection.onnx
 	source = https://ocrs-models.s3-accelerate.amazonaws.com/text-recognition.onnx
-	sha256sums = 3d7c011b8cd961d07c5c95ffbae55db93e111f2d771601462e30cd596d0a0cf1
+	sha256sums = 541920b7c8945b6510f434a95d6ddb54038a13737d172bb1fbd7028f36c39e05
 	sha256sums = a917b23dbd9524b465df7e922641b3ff2981623df4ded5a0234004ef2fee7cfe
 	sha256sums = 86c145c2edb96c8caed5b1ebb8f44d706408922211451c309c625157dd6061c5
 
