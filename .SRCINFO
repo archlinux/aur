@@ -1,6 +1,6 @@
 pkgbase = antigravity-cli
 	pkgdesc = Google's agentic development platform (CLI companion)
-	pkgver = 1.5.31_6688508300099584
+	pkgver = 1.6.0_6289397793030144
 	pkgrel = 1
 	url = https://antigravity.google/product/antigravity-cli
 	install = antigravity-cli.install
@@ -14,9 +14,9 @@ pkgbase = antigravity-cli
 	options = !strip
 	source = LICENSE
 	sha256sums = 7bcdb3cf53451b33c75e04f1f0e623e8aa8b7943a72f54f4781a7ad545a7d1ce
-	source_x86_64 = antigravity-cli-1.5.31_6688508300099584-x86_64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.31-6688508300099584/linux-x64/cli_linux_x64.tar.gz
-	sha256sums_x86_64 = 5aa8b7ef5fe9c5d008bfceeb9db6ad9519f5a4be4b32d15711e5991e9138d076
-	source_aarch64 = antigravity-cli-1.5.31_6688508300099584-aarch64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.31-6688508300099584/linux-arm/cli_linux_arm64.tar.gz
-	sha256sums_aarch64 = 821aa8ed33fc494b53f178b1a77b6fb9e9bbb4fd3f9e41ea32fb6ded19be4d08
+	source_x86_64 = antigravity-cli-1.6.0_6289397793030144-x86_64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.0-6289397793030144/linux-x64/cli_linux_x64.tar.gz
+	sha256sums_x86_64 = fa87f972d284c69cc2dad2ed3f080c7a3ef2293ab49798ac6f338acd7db8b4c6
+	source_aarch64 = antigravity-cli-1.6.0_6289397793030144-aarch64.tar.gz::https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.0-6289397793030144/linux-arm/cli_linux_arm64.tar.gz
+	sha256sums_aarch64 = b638ca47e4d6accf481455061cd8108daea8b89ac92f76594aa06ded6a3b4ae8
 
 pkgname = antigravity-cli
