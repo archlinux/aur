@@ -1,76 +1,144 @@
-Binary files crane_gps_watch/.git/index and crane_gps_watch.new/.git/index differ
-diff '--color=auto' -ruN crane_gps_watch/src/main.cpp crane_gps_watch.new/src/main.cpp
---- crane_gps_watch/src/main.cpp	2026-12-15 00:06:36.651246887 +0100
-+++ crane_gps_watch.new/src/main.cpp	2026-12-15 03:59:39.847855649 +0100
-@@ -73,12 +73,14 @@
-         std::string device_fn;
-         std::string output_fn;
-         std::string epo_fn;
-+        std::string epo_dump_fn;
-         opterr = 0;
-         while (1) {
-             static struct option long_options[] = {
-                   {"help", no_argument, 0, 'h'},
-                   {"output", required_argument, 0, 'f'},
-                   {"epo", required_argument, 0, 'e'},
-+                  {"dump-epo", required_argument, 0, 'D'},
-                   {"clear", no_argument, 0, 'c'},
-                   {"device", required_argument, 0, 'd'},
-                   {"from_image", required_argument, 0, 'i'},
-@@ -108,6 +110,8 @@
-                   "\n"
-                   "crane_gps_watch_client [--clear] [--epo epo-filename] [--output output-filename | --split] [--device auto | --from_image image-file] [--to_image image-file] [--verbose]\n" 
-                   "\n"
-+                  "crane_gps_watch_client --dump-epo output.bin [--device auto | --from_image image-file] [--verbose]\n"
-+                  "\n"
-                   "See README.md or https://github.com/mru00/crane_gps_watch for details\n"
-                   "Send bugreports to " PACKAGE_BUGREPORT
-                   << std::endl;
-@@ -129,6 +133,12 @@
-               case 'e':
-                 epo_fn = optarg;
-                 break;
-+              case 'D':
-+                epo_dump_fn = optarg;
-+                if (epo_dump_fn.empty()) {
-+                    throw std::runtime_error("--dump-epo requires a nonempty filename");
-+                }
-+                break;
-               case 's':
-                 if (!output_fn.empty()) {
-                     throw std::runtime_error("cannot use --output and --split at the same time");
-@@ -162,6 +172,14 @@
-             }
-         }
+diff --git a/src/DeviceInterface.hpp b/src/DeviceInterface.hpp
+index 5ceb613..e1d580d 100644
+--- a/src/DeviceInterface.hpp
++++ b/src/DeviceInterface.hpp
+@@ -7,6 +7,7 @@
  
-+        if (!epo_dump_fn.empty() && (clear_workouts || !epo_fn.empty() ||
-+                !output_fn.empty() || split_by_track || !to_image.empty() || do_lint)) {
-+            throw std::runtime_error("--dump-epo is a standalone read-only operation");
-+        }
-+        if (!epo_dump_fn.empty() && epo_dump_fn == from_image) {
-+            throw std::runtime_error("EPO dump must not overwrite the source image");
-+        }
+ 
+ #include <string>
++#include <vector>
+ 
+ 
+ class DeviceInterface {
+@@ -35,4 +36,12 @@ class DeviceInterface {
+     virtual void clearFlash2(unsigned int segment) = 0;
+ 
+     virtual void setEpoEol(unsigned char, unsigned char, unsigned char) = 0;
 +
-         if (device_fn.empty()) {
-             device_fn = "auto";
-         }
-@@ -189,6 +207,12 @@
++    // Real serial devices can verify and finalize the upload in a fresh
++    // session. The image backend retains its original no-op date handling.
++    virtual void finalizeEpoUpload(unsigned, const std::vector<unsigned char>&,
++                                   unsigned char year, unsigned char month,
++                                   unsigned char day) {
++        setEpoEol(year, month, day);
++    }
+ };
+diff --git a/src/SerialLink.cpp b/src/SerialLink.cpp
+index 5325b52..09f5990 100644
+--- a/src/SerialLink.cpp
++++ b/src/SerialLink.cpp
+@@ -10,6 +10,8 @@
+ #include <stdexcept>
+ #include <sstream>
+ #include <fstream>
++#include <chrono>
++#include <thread>
  
-         Watch watch(device);
+ #include <cstring>
  
-+        if (!epo_dump_fn.empty()) {
-+            watch.addRecipient(std::make_shared<DebugWriter>(debug_level));
-+            watch.dumpEPO(epo_dump_fn);
-+            return 0;
-+        }
+@@ -37,6 +39,9 @@ void SerialLink::readMemory(unsigned addr, unsigned count, unsigned char* it) {
+     tx[3] = count;
+     sendCommand(0x12, tx);
+     receiveReply(0x13, rx);
++    if (rx.size() != count) {
++        throw std::runtime_error("Serial link: unexpected readMemory reply length");
++    }
+     std::copy(rx.begin(), rx.end(), it);
+ }
+ 
+@@ -112,6 +117,49 @@ void SerialLink::setEpoEol(unsigned char year, unsigned char month, unsigned cha
+     data[2] = day;
+     sendCommand(0x2e, data);
+     receiveReply(0x2f, tmp);
++    if (!tmp.empty()) {
++        throw std::runtime_error("Serial link: unexpected AGPS expiry reply payload");
++    }
++}
 +
-         watch.addRecipient(std::make_shared<LapWriter>());
-         watch.addRecipient(std::make_shared<TcxWriter>(output_fn, split_by_track));
-         if (!to_image.empty()) {
-diff '--color=auto' -ruN crane_gps_watch/src/SerialPort.cpp crane_gps_watch.new/src/SerialPort.cpp
---- crane_gps_watch/src/SerialPort.cpp	2026-12-15 00:06:36.650246882 +0100
-+++ crane_gps_watch.new/src/SerialPort.cpp	2026-12-15 00:27:28.811661702 +0100
-@@ -39,13 +39,32 @@
++
++void SerialLink::finalizeEpoUpload(unsigned addr,
++        const std::vector<unsigned char>& expected, unsigned char year,
++        unsigned char month, unsigned char day) {
++    // The expiry command was acknowledged on Ver1.20 after reconnecting and
++    // reading back the flash, but sometimes timed out immediately after a
++    // write. Repeat the successful sequence; the settling delay is conservative.
++    std::cout << "Waiting 2 seconds and reconnecting before AGPS expiry update..."
++              << std::endl;
++    port.close();
++    std::this_thread::sleep_for(std::chrono::seconds(2));
++    port.open(filename);
++    std::cout << "Watch firmware: " << readVersion() << std::endl;
++
++    const size_t chunk_size = 128;
++    std::vector<unsigned char> actual(chunk_size);
++    std::cout << "Verifying EPO flash readback..." << std::endl;
++    for (size_t offset = 0; offset < expected.size(); offset += chunk_size) {
++        const size_t n = std::min(chunk_size, expected.size() - offset);
++        readMemory(addr + static_cast<unsigned>(offset),
++                   static_cast<unsigned>(n), actual.data());
++        if (!std::equal(actual.begin(), actual.begin() + n,
++                        expected.begin() + offset)) {
++            std::ostringstream msg;
++            msg << "EPO flash readback mismatch at address 0x" << std::hex
++                << addr + offset << "; AGPS expiry not changed";
++            throw std::runtime_error(msg.str());
++        }
++    }
++    std::cout << std::dec << "EPO flash readback: exact match (" << expected.size()
++              << " bytes)" << std::endl;
++    std::cout << "Updating AGPS expiry to " << unsigned(year) + 2000 << "-"
++              << std::setw(2) << std::setfill('0') << unsigned(month) << "-"
++              << std::setw(2) << unsigned(day) << std::setfill(' ') << "..."
++              << std::endl;
++    // Do not retry an uncertain update or rewrite the flash.
++    setEpoEol(year, month, day);
++    std::cout << "AGPS expiry update acknowledged (0x2f)." << std::endl;
+ }
+ 
+ 
+diff --git a/src/SerialLink.hpp b/src/SerialLink.hpp
+index a92b7f3..e9134fe 100644
+--- a/src/SerialLink.hpp
++++ b/src/SerialLink.hpp
+@@ -23,7 +23,10 @@ class SerialLink : public DeviceInterface {
+     std::string readVersion2() override;
+     void clearFlash1() override;
+     void clearFlash2(unsigned int segment) override;
+-    void setEpoEol(unsigned char year, unsigned char month, unsigned char day);
++    void setEpoEol(unsigned char year, unsigned char month, unsigned char day) override;
++    void finalizeEpoUpload(unsigned addr, const std::vector<unsigned char>& expected,
++                           unsigned char year, unsigned char month,
++                           unsigned char day) override;
+ 
+   private:
+ 
+diff --git a/src/SerialPort.cpp b/src/SerialPort.cpp
+index ef40db6..4bce001 100644
+--- a/src/SerialPort.cpp
++++ b/src/SerialPort.cpp
+@@ -1,5 +1,6 @@
+ // Copyright (C) 2014 - 2015 mru@sisyphus.teil.cc
+ 
++#include <algorithm>
+ #include <memory>
+ #include <sstream>
+ #include <iostream>
+@@ -26,6 +27,14 @@
+ SerialPort::SerialPort() : d(new SerialPortD()) {
+ }
+ 
++// Define here, where SerialPortD is complete (its Linux destructor closes fd).
++SerialPort::~SerialPort() {
++}
++
++bool SerialPort::isOpen() {
++    return d->isopen();
++}
++
+ void SerialPort::open(const std::string& filename) {
+     std::cerr << "Opening serial port '" << filename << "'" << std::endl;
+     d->open(filename);
+@@ -39,13 +48,26 @@ void SerialPort::read(std::vector<unsigned char>& buf) {
      if (!d->isopen()) {
          throw std::runtime_error("trying to read from closed serial port");
      }
@@ -81,73 +149,88 @@ diff '--color=auto' -ruN crane_gps_watch/src/SerialPort.cpp crane_gps_watch.new/
 -          << " expected: " << (int) buf.size()
 -          << " actual: " << (int) nread;
 -        throw std::runtime_error(d->formatLastError(ss.str()));
-+
-+    size_t total = 0;
-+
-+    while (total < buf.size()) {
-+        std::vector<unsigned char> chunk(buf.size() - total);
-+        ssize_t nread = d->read(chunk);
-+
-+        if (nread < 0) {
++    // A serial read may return any number of available bytes, not a whole
++    // protocol packet. Accumulate until the caller's buffer is full.
++    size_t done = 0;
++    std::vector<unsigned char> chunk;
++    while (done < buf.size()) {
++        chunk.resize(buf.size() - done);
++        const ssize_t nread = d->read(chunk);
++        if (nread <= 0) {
 +            std::stringstream ss;
-+            ss << "Serial link: read failed after "
-+               << total << " of " << buf.size() << " bytes";
-+            throw std::runtime_error(d->formatLastError(ss.str()));
++            if (nread == 0)
++                ss << "Serial link: read timeout after ";
++            else
++                ss << "Serial link: read failed after ";
++            ss << done << " of " << buf.size() << " bytes";
++            throw std::runtime_error(nread == 0 ? ss.str() : d->formatLastError(ss.str()));
 +        }
-+
-+        if (nread == 0) {
-+            std::stringstream ss;
-+            ss << "Serial link: timeout after "
-+               << total << " of " << buf.size() << " bytes";
-+            throw std::runtime_error(ss.str());
-+        }
-+
-+        for (ssize_t i = 0; i < nread; ++i) {
-+            buf[total + i] = chunk[i];
-+        }
-+
-+        total += static_cast<size_t>(nread);
++        if (static_cast<size_t>(nread) > chunk.size())
++            throw std::runtime_error("Serial link: invalid read byte count");
++        std::copy_n(chunk.begin(), nread, buf.begin() + done);
++        done += static_cast<size_t>(nread);
      }
  }
  
-@@ -53,9 +72,26 @@
+@@ -53,9 +75,23 @@ void SerialPort::write(const std::vector<unsigned char>& buf) {
      if (!d->isopen()) {
          throw std::runtime_error("trying to write on closed serial port");
      }
 -    ssize_t nwrite = d->write(buf);
 -    if ( nwrite != (ssize_t)buf.size() ) {
 -        throw std::runtime_error(d->formatLastError("Serial link: failed to write expected number of bytes"));
-+
-+    size_t total = 0;
-+
-+    while (total < buf.size()) {
-+        std::vector<unsigned char> chunk(buf.begin() + total, buf.end());
-+        ssize_t nwrite = d->write(chunk);
-+
-+        if (nwrite < 0) {
-+            throw std::runtime_error(
-+                d->formatLastError("Serial link: write failed"));
-+        }
-+
-+        if (nwrite == 0) {
++    // Do not discard the unwritten suffix of a short write.
++    size_t done = 0;
++    while (done < buf.size()) {
++        const std::vector<unsigned char> chunk(buf.begin() + done, buf.end());
++        const ssize_t nwrite = d->write(chunk);
++        if (nwrite <= 0) {
 +            std::stringstream ss;
-+            ss << "Serial link: write returned zero after "
-+               << total << " of " << buf.size() << " bytes";
-+            throw std::runtime_error(ss.str());
++            if (nwrite == 0)
++                ss << "Serial link: write timeout after ";
++            else
++                ss << "Serial link: write failed after ";
++            ss << done << " of " << buf.size() << " bytes";
++            throw std::runtime_error(nwrite == 0 ? ss.str() : d->formatLastError(ss.str()));
 +        }
-+
-+        total += static_cast<size_t>(nwrite);
++        if (static_cast<size_t>(nwrite) > chunk.size())
++            throw std::runtime_error("Serial link: invalid write byte count");
++        done += static_cast<size_t>(nwrite);
      }
  }
  
-diff '--color=auto' -ruN crane_gps_watch/src/SerialPortLinux.inc crane_gps_watch.new/src/SerialPortLinux.inc
---- crane_gps_watch/src/SerialPortLinux.inc	2026-12-15 00:06:36.650246882 +0100
-+++ crane_gps_watch.new/src/SerialPortLinux.inc	2026-12-15 00:48:39.894404048 +0100
-@@ -6,14 +6,42 @@
+diff --git a/src/SerialPort.hpp b/src/SerialPort.hpp
+index 8b13652..72cebf9 100644
+--- a/src/SerialPort.hpp
++++ b/src/SerialPort.hpp
+@@ -13,6 +13,7 @@
+ class SerialPort {
+   public:
+     SerialPort();
++    ~SerialPort();
+     bool isOpen();
+     void open(const std::string& filename);
+     void close();
+@@ -22,7 +23,7 @@ class SerialPort {
+     static std::list<std::string> enumeratePorts();
+   private:
+     class SerialPortD;
+-    std::auto_ptr<SerialPortD> d;
++    std::unique_ptr<SerialPortD> d;
+ };
+ 
+ std::string formatLastError(const std::string& msg);
+diff --git a/src/SerialPortLinux.inc b/src/SerialPortLinux.inc
+index 14b466d..376b43d 100644
+--- a/src/SerialPortLinux.inc
++++ b/src/SerialPortLinux.inc
+@@ -6,46 +6,90 @@
  #include <unistd.h>
  #include <fcntl.h>
  #include <termios.h>
 +#include <poll.h>
++#include <cerrno>
++#include <chrono>
  
  
  class SerialPort::SerialPortD {
@@ -155,85 +238,177 @@ diff '--color=auto' -ruN crane_gps_watch/src/SerialPortLinux.inc crane_gps_watch
 -    ssize_t read(std::vector<unsigned char> & buf) {
 -        errno = 0;
 -        return ::read(fd, &buf[0], buf.size());
-+ssize_t read(std::vector<unsigned char>& buf) {
-+    errno = 0;
++    SerialPortD() : fd(-1) {}
++    ~SerialPortD() { close(); }
 +
-+    struct pollfd pfd;
-+    pfd.fd = fd;
-+    pfd.events = POLLIN;
-+    pfd.revents = 0;
++    ssize_t read(std::vector<unsigned char>& buf) {
++        if (buf.empty()) return 0;
++        const auto deadline = Clock::now() + std::chrono::seconds(5);
++        for (;;) {
++            const int ready = waitFor(POLLIN, deadline);
++            if (ready <= 0) return ready;
++            const ssize_t n = ::read(fd, buf.data(), buf.size());
++            if (n > 0) return n;
++            if (n == 0) {
++                // In nonblocking raw mode with VMIN=1, EOF means lost device.
++                errno = EIO;
++                return -1;
++            }
++            if (errno != EINTR && errno != EAGAIN && errno != EWOULDBLOCK)
++                return -1;
++        }
+     }
+-    ssize_t write(const std::vector<unsigned char> & buf) {
+-        return ::write(fd, &buf[0], buf.size());
 +
-+    int ret;
-+
-+    do {
-+        ret = ::poll(&pfd, 1, 5000);   // 5 seconds
-+    } while (ret < 0 && errno == EINTR);
-+
-+    if (ret < 0) {
-+        return -1;
++    ssize_t write(const std::vector<unsigned char>& buf) {
++        if (buf.empty()) return 0;
++        const auto deadline = Clock::now() + std::chrono::seconds(5);
++        for (;;) {
++            const int ready = waitFor(POLLOUT, deadline);
++            if (ready <= 0) return ready;
++            const ssize_t n = ::write(fd, buf.data(), buf.size());
++            if (n > 0) return n;
++            if (n == 0) {
++                errno = EIO;
++                return -1;
++            }
++            if (errno != EINTR && errno != EAGAIN && errno != EWOULDBLOCK)
++                return -1;
++        }
      }
 +
-+    if (ret == 0) {
-+        // Real timeout: no serial data became available for 5 seconds.
-+        errno = ETIMEDOUT;
-+        return -1;
-+    }
-+
-+    if (pfd.revents & (POLLERR | POLLHUP | POLLNVAL)) {
-+        errno = EIO;
-+        return -1;
-+    }
-+
-+    return ::read(fd, &buf[0], buf.size());
-+}
-     ssize_t write(const std::vector<unsigned char> & buf) {
-         return ::write(fd, &buf[0], buf.size());
+     bool isopen() {
+         return fd != -1;
      }
-diff '--color=auto' -ruN crane_gps_watch/src/Watch.cpp crane_gps_watch.new/src/Watch.cpp
---- crane_gps_watch/src/Watch.cpp	2026-12-15 00:06:36.651246887 +0100
-+++ crane_gps_watch.new/src/Watch.cpp	2026-12-15 03:59:55.714965878 +0100
-@@ -26,6 +26,10 @@
- 
- #include "Watch.hpp"
- 
-+#ifndef __MINGW32__
-+#include <unistd.h>
-+#endif
 +
+     void close() {
+-        ::close(fd);
+-        fd = -1;
++        if (fd != -1) {
++            ::close(fd);
++            fd = -1;
++        }
+     }
++
+     void open(const std::string& filename) {
+-        fd = ::open (filename.c_str(), O_RDWR);
++        close();
++        // Keep the descriptor nonblocking: poll() enforces the timeout,
++        // even if readiness changes before the read/write system call.
++        fd = ::open(filename.c_str(), O_RDWR | O_NOCTTY | O_NONBLOCK);
+         if (fd == -1) {
+             throw std::runtime_error(formatLastError("failed to open serial port '" + filename + "'"));
+         }
  
- static int16_t parse_int16(WatchMemoryBlock::mem_it_t it) {
-     return *it + ( *(it+1) << 8 );
-@@ -80,119 +84,123 @@
- }
- 
- void Watch::downloadEPO(const std::string& epo_fn) {
--    //
--    // ftp://ftp.leadtek.com/gps/9023/G-monitor%203.26/User%20Manual/EPO%20Format%20and%20Protocol/LEADTEK%20EPO%20Format%20and%20Protocol%20Reference%20Manual%20V1.0.pdf
--    //
--    // XXX not very trustworthy!
--    // there are probably bugs in here.
--    std::ifstream epo;
--    epo.open(epo_fn, std::ios_base::in | std::ios_base::binary);
--    if (! epo.good()) {
--        throw std::runtime_error("Failed to open EPO file");
--    }
+         struct termios options;
 -
+         if (tcgetattr(fd, &options) != 0) {
+-            close();
+-            throw std::runtime_error(formatLastError("failed to configure serial port '" + filename + "'"));
++            configurationError(filename);
+         }
+ 
+-        cfsetispeed(&options, B115200);
+-        cfsetospeed(&options, B115200);
+         cfmakeraw(&options);
+-        options.c_cc[VMIN] = 0;
+-        options.c_cc[VTIME] = 50;
++        if (cfsetispeed(&options, B115200) != 0 ||
++            cfsetospeed(&options, B115200) != 0) {
++            configurationError(filename);
++        }
++        options.c_cflag |= CLOCAL | CREAD;
++        options.c_cflag &= ~(CSTOPB | CRTSCTS | PARENB);
++        options.c_iflag &= ~(IXON | IXOFF | IXANY);
++        // No termios byte timer: poll() is the only timeout mechanism.
++        options.c_cc[VMIN] = 1;
++        options.c_cc[VTIME] = 0;
+ 
+-        if(tcsetattr(fd, TCSANOW, &options) != 0) {
+-            close();
+-            throw std::runtime_error(formatLastError("failed to configure serial port '" + filename + "'"));
++        if (tcsetattr(fd, TCSANOW, &options) != 0) {
++            configurationError(filename);
+         }
+     }
+     std::list<std::string> enumeratePorts() {
+@@ -89,12 +133,50 @@ class SerialPort::SerialPortD {
+     }
+ 
+     std::string formatLastError(const std::string& msg) {
++        const int error = errno;
+         std::ostringstream ss;
+-        ss << msg << ": " << strerror(errno);
++        ss << msg << ": " << strerror(error);
+         return ss.str();
+     }
+ 
+-  public:
++  private:
++    typedef std::chrono::steady_clock Clock;
++
++    // Return 1 for readiness, 0 for timeout, -1 for a genuine error.
++    // EINTR and EAGAIN retry without extending the five-second deadline.
++    int waitFor(short event, const Clock::time_point& deadline) {
++        for (;;) {
++            const auto remaining = deadline - Clock::now();
++            if (remaining <= Clock::duration::zero()) return 0;
++            const int ms = static_cast<int>(
++                std::chrono::duration_cast<std::chrono::milliseconds>(remaining).count()) + 1;
++            struct pollfd pfd = {fd, event, 0};
++            const int result = ::poll(&pfd, 1, ms);
++            if (result == 0) return 0;
++            if (result < 0) {
++                if (errno == EINTR) continue;
++                return -1;
++            }
++            if (pfd.revents & POLLNVAL) {
++                errno = EBADF;
++                return -1;
++            }
++            // Read buffered bytes even when a hangup accompanies POLLIN.
++            if (event == POLLIN && (pfd.revents & POLLIN)) return 1;
++            if (pfd.revents & (POLLERR | POLLHUP)) {
++                errno = EIO;
++                return -1;
++            }
++            if (pfd.revents & event) return 1;
++        }
++    }
++
++    void configurationError(const std::string& filename) {
++        const int error = errno;
++        close();
++        errno = error;
++        throw std::runtime_error(formatLastError("failed to configure serial port '" + filename + "'"));
++    }
++
+     int fd;
+ };
+-
+diff --git a/src/Watch.cpp b/src/Watch.cpp
+index 822a866..22fbc53 100644
+--- a/src/Watch.cpp
++++ b/src/Watch.cpp
+@@ -91,7 +91,6 @@ void Watch::downloadEPO(const std::string& epo_fn) {
+         throw std::runtime_error("Failed to open EPO file");
+     }
+ 
 -    struct tm epo_eol;
--    std::list<std::vector<char> > epo_entries;
--    const size_t epo_entry_size = 0x3c;
--    std::vector<char> epo_entry(epo_entry_size, 0x00);
--
--    // parse epo file
--    while ( epo.read(&epo_entry[0], epo_entry_size)) {
--        epo_entries.push_back(epo_entry);
--    }
--
--    // only support MTK7d.EPO .. .7 days a 4 records a 32 entries
+     std::list<std::vector<char> > epo_entries;
+     const size_t epo_entry_size = 0x3c;
+     std::vector<char> epo_entry(epo_entry_size, 0x00);
+@@ -102,26 +101,40 @@ void Watch::downloadEPO(const std::string& epo_fn) {
+     }
+ 
+     // only support MTK7d.EPO .. .7 days a 4 records a 32 entries
 -    if (epo_entries.size() != 896) {
--        throw std::runtime_error("Failed to parse EPO file, wrong number of entries.");
--    }
--
--
++    if (!epo.eof() || epo.gcount() != 0 || epo_entries.size() != 896) {
+         throw std::runtime_error("Failed to parse EPO file, wrong number of entries.");
+     }
+ 
+ 
 -    // just a guess: the first three bytes of the entry 
 -    // contain the number of hours since the first GPS epoch, 
 -    // which started 06.jan.1980.
@@ -248,249 +423,87 @@ diff '--color=auto' -ruN crane_gps_watch/src/Watch.cpp crane_gps_watch.new/src/W
 -    ::mktime(&epo_eol);
 -
 -    std::cout << "EPO data valid until " << asctime(&epo_eol) << std::endl;
--
--
--    std::fill(epo_entry.begin(), epo_entry.end(), 0);
--    epo_entries.push_back(epo_entry);
--    epo_entries.push_back(epo_entry);
--    epo_entries.push_back(epo_entry);
--    epo_entries.push_back(epo_entry);
--
--    WatchMemoryBlock mb(0xe6, 1 + 0xf3 - 0xe6);
--
--    WatchMemoryBlock::mem_it_t it = mb.memory.begin();
--
--    int idx = 0;
--    while (epo_entries.size()) {
--
--        WatchMemoryBlock::mem_it_t cs_begin;
--
--        // leader:
++    // Size alone is not sufficient: GPS Master also pads EPO-II files to
++    // 53760 bytes. Verify all 896 EPO-I records before touching watch flash.
++    const auto gpsHour = [](const std::vector<char>& entry) -> unsigned {
++        return static_cast<unsigned char>(entry[0]) |
++               (static_cast<unsigned>(static_cast<unsigned char>(entry[1])) << 8) |
++               (static_cast<unsigned>(static_cast<unsigned char>(entry[2])) << 16);
++    };
++    const unsigned start_hour = gpsHour(epo_entries.front());
++    unsigned record = 0;
++    for (const auto& entry : epo_entries) {
++        const unsigned prn = static_cast<unsigned char>(entry[3]);
++        if (start_hour % 6 != 0 ||
++            gpsHour(entry) != start_hour + (record / 32) * 6 ||
++            (prn != 0 && prn != record % 32 + 1)) {
++            throw std::runtime_error("Invalid EPO-I satellite record or timestamp");
++        }
++        ++record;
++    }
+ 
++    // The final six-hour interval ends six hours after the last epoch.
++    const time_t end = static_cast<time_t>(315964800LL +
++        (static_cast<long long>(gpsHour(epo_entries.back())) + 6) * 3600);
++    const struct tm* end_tm = ::gmtime(&end);
++    if (!end_tm || end_tm->tm_year < 100 || end_tm->tm_year > 199) {
++        throw std::runtime_error("EPO expiry date outside supported years 2000-2099");
++    }
++    // Copy the calendar date now: gmtime() may use shared static storage.
++    const struct tm epo_eol = *end_tm;
++    std::cout << "EPO data valid until (GPS time) " << asctime(&epo_eol);
+ 
+     std::fill(epo_entry.begin(), epo_entry.end(), 0);
+     epo_entries.push_back(epo_entry);
+@@ -139,9 +152,10 @@ void Watch::downloadEPO(const std::string& epo_fn) {
+         WatchMemoryBlock::mem_it_t cs_begin;
+ 
+         // leader:
 -        *it++ = 0x04; *it++ = 0x24; *it++ = 0xbf; *it++ = 0x00;
 -
--        cs_begin = it;
--
--        // data begin:
-+    // GPS Master format: 299 data packets, one terminator, 44-byte footer.
-+    const size_t set_size = 2304, payload_size = 53760, max_sets = 23;
-+    std::ifstream epo(epo_fn.c_str(), std::ios::binary);
-+    if (!epo) throw std::runtime_error("Failed to open EPO file");
-+    epo.seekg(0, std::ios::end);
-+    const std::streamoff length = epo.tellg();
-+    if (length <= 0 || length > 16 * 1024 * 1024)
-+        throw std::runtime_error("Invalid EPO file size");
-+    epo.seekg(0);
-+    std::vector<unsigned char> input(static_cast<size_t>(length));
-+    epo.read(reinterpret_cast<char*>(input.data()), length);
-+    if (!epo) throw std::runtime_error("Failed to read EPO file");
-+
-+    const auto hours = [&](size_t offset) -> unsigned {
-+        return input[offset] | (unsigned(input[offset+1]) << 8) |
-+               (unsigned(input[offset+2]) << 16);
-+    };
-+    size_t sets = 0;
-+    while ((sets + 1) * set_size <= input.size()) {
-+        const size_t base = sets * set_size;
-+        if (input[base] == 0xff && input[base+1] == 0xff &&
-+            input[base+2] == 0xff) break;
-+        for (size_t sat = 0; sat < 32; ++sat) {
-+            const size_t off = base + sat * 72;
-+            if (hours(off) != hours(base) || input[off+3] != sat + 1)
-+                throw std::runtime_error("Invalid EPO-II satellite record");
-+        }
-+        if (sets && hours(base) != hours(base-set_size) + 6)
-+            throw std::runtime_error("Nonconsecutive EPO-II timestamps");
-+        ++sets;
-+    }
-+    if (!sets) throw std::runtime_error("No complete EPO-II sets found");
-+    const bool padded = input.size() == payload_size &&
-+        std::find_if(input.begin() + sets * set_size, input.end(),
-+                     [](unsigned char b) { return b != 0xff; }) == input.end();
-+    if (!padded && input.size() != sets * set_size)
-+        throw std::runtime_error("Unrecognized EPO-II file layout");
-+
-+    // Nominal GPS epoch; UTC differs by GPS leap seconds.
-+    const long long epoch = 315964800LL;
-+    const long long now = static_cast<long long>(::time(NULL));
-+    size_t first = 0, count = sets;
-+    std::vector<unsigned char> payload(payload_size + 60, 0xff);
-+    if (padded) {
-+        std::copy(input.begin(), input.end(), payload.begin());
-+        std::cout << "Detected GPS Master padded EPO-II" << std::endl;
-+    } else {
-+        while (first < sets && epoch + (hours(first*set_size)+6LL)*3600 <= now)
-+            ++first;
-+        if (first == sets) throw std::runtime_error("Raw EPO-II file has expired");
-+        count = std::min(max_sets, sets-first);
-+        std::copy(input.begin()+first*set_size,
-+                  input.begin()+(first+count)*set_size, payload.begin());
-+        std::cout << "Detected raw EPO-II" << std::endl;
-+    }
-+    std::fill(payload.begin()+payload_size, payload.end(), 0);
-+    const time_t start = static_cast<time_t>(epoch + hours(first*set_size)*3600LL);
-+    const time_t end = static_cast<time_t>(epoch + (hours((first+count-1)*set_size)+6LL)*3600);
-+    std::cout << "EPO-II file contains " << sets << " sets; using sets "
-+              << first+1 << ".." << first+count << std::endl;
-+    if (struct tm* t = ::gmtime(&start)) std::cout << "Nominal GPS start: " << asctime(t);
-+    if (struct tm* t = ::gmtime(&end)) std::cout << "Nominal GPS end: " << asctime(t);
-+    if (now >= static_cast<long long>(end)) std::cout << "Warning: supplied official EPO is expired" << std::endl;
-+    if (now < static_cast<long long>(start)) std::cout << "Warning: EPO starts in the future" << std::endl;
-+
-+    WatchMemoryBlock mb(0xe6, 14);
-+    auto it = mb.memory.begin();
-+    for (unsigned n = 0; n < 300; ++n) {
-+        auto packet = it;
-+        const unsigned seq = n == 299 ? 0xffff : n;
-+        *it++ = 0x04; *it++ = 0x24; *it++ = 0xbf; *it++ = 0;
-         *it++ = 0xd2; *it++ = 0x02;
-+        *it++ = seq & 0xff; *it++ = seq >> 8;
-+        for (size_t j = 0; j < 180; ++j)
-+            *it++ = n == 299 ? 0 : payload[n*180+j];
-+        unsigned char checksum = 0;
-+        for (auto p = packet+2; p != it; ++p) checksum ^= *p;
-+        *it++ = checksum; *it++ = 0x0d; *it++ = 0x0a;
-+    }
-+    // Captured GPS Master footer. Two variable fields remain undecoded;
-+    // reuse this reference verbatim, not a claimed timestamp calculation.
-+    static const unsigned char metadata[44] = {
-+        0x2c,0x01,0,0, 0,0,0,0, 0x0d,0,0,0, 0xf3,0,0,0,
-+        0,0,0,0, 0x60,0xeb,0x96,0x02, 0x54,0xa3,0x56,0,
-+        0,0,0,0, 1,0,0,0, 0,0,0,0, 0,0,0,0
-+    };
-+    if (mb.memory.end()-it != sizeof(metadata))
-+        throw std::runtime_error("Unexpected EPO flash image size");
-+    std::copy(metadata, metadata+sizeof(metadata), it);
-+    std::cout << "Generated 299 GPS Master data packets + terminator" << std::endl;
-+    std::cout << "Using captured GPS Master metadata (variable fields undecoded)" << std::endl;
-+    writeBlock(mb);
-+    // Do not send setEpoEol: this firmware previously failed to acknowledge it.
-+    std::cout << "EPO-II flash write completed successfully." << std::endl;
-+}
++        *it++ = 0x04; *it++ = 0x24;
++        // GPS Master and snoops/gen_dl_epo.pl include the length in the XOR.
+         cs_begin = it;
++        *it++ = 0xbf; *it++ = 0x00;
  
--        // index: 0xffff if last entry, else index
--        if (epo_entries.size() == 3) {
--            *it++ = 0xff; *it++ = 0xff;
--        }
--        else {
--            *it++ = idx; *it++ = idx >> 8;
--        }
--
--        // copy 3 epo entries to the output
--        for (int i = 0; i < 3; i++) {
--            for (auto v: epo_entries.front()) {
--                *it++ = v;
--            }
--            epo_entries.pop_front();
--        }
+         // data begin:
+         *it++ = 0xd2; *it++ = 0x02;
+@@ -162,13 +176,14 @@ void Watch::downloadEPO(const std::string& epo_fn) {
+             epo_entries.pop_front();
+         }
  
 -        char cs = 0;
--        while (cs_begin < it) {
--            cs ^= *cs_begin++;
--        }
--
--        // trailer: checksum + \r\n
--        *it++ = cs; *it++ = 0x0d; *it++ = 0x0a;
--    }
--
--    // some unknown data... most of it seems constant
--    *it++ = 0x2C; *it++ = 0x01; *it++ = 0x00; *it++ = 0x00;
--    *it++ = 0x00; *it++ = 0x00; *it++ = 0x00; *it++ = 0x00;
--    *it++ = 0x0D; *it++ = 0x00; *it++ = 0x00; *it++ = 0x00;
--    *it++ = 0xF3; *it++ = 0x00; *it++ = 0x00; *it++ = 0x00;
--    *it++ = 0x00; *it++ = 0x00; *it++ = 0x00; *it++ = 0x00;
--    *it++ = 0xB0; *it++ = 0xEE; 
--    *it++ = 0x2E; // observed: not constant
--    *it++ = 0x02;
--    *it++ = 0xDC; // observed: not constant
--    *it++ = 0xAE; *it++ = 0x57; *it++ = 0x00;
--    *it++ = 0x00; *it++ = 0x00; *it++ = 0x00; *it++ = 0x00;
--    *it++ = 0x01; *it++ = 0x00; *it++ = 0x00; *it++ = 0x00;
--    *it++ = 0x00; *it++ = 0x00; *it++ = 0x00; *it++ = 0x00;
--    *it++ = 0x00; *it++ = 0x00; *it++ = 0x00; *it++ = 0x00;
++        unsigned char cs = 0;
+         while (cs_begin < it) {
+             cs ^= *cs_begin++;
+         }
  
--    // download data
--    writeBlock(mb);
-+void Watch::dumpEPO(const std::string& output_fn) {
-+    // Read only the reserved EPO flash region (14 blocks, 56 KiB).
-+    device->readVersion();
-+    WatchMemoryBlock mb(0xe6, 1 + 0xf3 - 0xe6);
-+    readBlock(mb);
+         // trailer: checksum + \r\n
+         *it++ = cs; *it++ = 0x0d; *it++ = 0x0a;
++        ++idx;
+     }
+ 
+     // some unknown data... most of it seems constant
+@@ -190,9 +205,19 @@ void Watch::downloadEPO(const std::string& epo_fn) {
+     // download data
+     writeBlock(mb);
  
 -    // update "valid through" of agps data.
 -    // i think this value is only for display purposes (menu..gps..agps..expiry).
 -    device->setEpoEol(epo_eol.tm_year - 100, epo_eol.tm_mon + 1, epo_eol.tm_mday);
-+    std::ofstream out(output_fn.c_str(),
-+                      std::ios::binary | std::ios::trunc);
-+    if (!out) {
-+        throw std::runtime_error("Failed to open EPO dump: " + output_fn);
-+    }
-+    out.write(reinterpret_cast<const char*>(mb.memory.data()),
-+              static_cast<std::streamsize>(mb.memory.size()));
-+    out.close();
-+    if (!out) {
-+        throw std::runtime_error("Failed to write EPO dump: " + output_fn);
-+    }
-+    std::cerr << "Dumped EPO flash blocks 0xe6..0xf3 to " << output_fn
-+              << " (" << std::dec << mb.memory.size() << " bytes)" << std::endl;
- }
- 
- 
-@@ -799,33 +807,34 @@
- }
- 
- void Watch::writeBlock(WatchMemoryBlock& b) {
--    // read b.count bytes from block# b.id
-     const unsigned readSize = 0x80;
-     const unsigned rcount = b.blockSize / readSize;
- 
-     WatchMemoryBlock::mem_it_t mem_it = b.memory.begin();
--    for (unsigned block = 0; block < b.count; block++) {
- 
-+    for (unsigned block = 0; block < b.count; block++) {
-+        unsigned block_start = (b.id + block) * b.blockSize;
- 
--        unsigned block_start = (b.id+block)*b.blockSize;
--
--        // enables clear flash, clearFlash2 fails without clearFlash1
-         device->clearFlash1();
--
--        // really clears flash - everything, also settings
-         device->clearFlash2(block_start);
- 
--
-         for (unsigned nbyte = 0; nbyte < rcount; nbyte++) {
--
--            // special case for write settings after flash clear:
--            // only download the first 0x100 bytes, not the full segment
--
-             if (mem_it >= b.memory.end()) return;
- 
--            device->writeMemory(block_start + nbyte*readSize, readSize, &*mem_it);
-+            device->writeMemory(
-+                block_start + nbyte * readSize,
-+                readSize,
-+                &*mem_it
-+            );
++    std::cout << "EPO-I flash write completed successfully." << std::endl;
 +
-             mem_it += readSize;
-         }
-+
-+//#ifndef __MINGW32__
-+//        // Some KRIP firmware needs a short settling interval after
-+//        // programming a complete 4 KiB flash block before the next erase.
-+//        usleep(250000); // 100 ms
-+//#endif
-     }
++    // Update the actual expiry of this EPO file, not the computer's date.
++    // The serial backend verifies flash in a fresh session before sending 0x2e.
++    try {
++        device->finalizeEpoUpload(mb.id * mb.blockSize, mb.memory,
++            static_cast<unsigned char>(epo_eol.tm_year - 100),
++            static_cast<unsigned char>(epo_eol.tm_mon + 1),
++            static_cast<unsigned char>(epo_eol.tm_mday));
++    } catch (const std::runtime_error& e) {
++        throw std::runtime_error(std::string("EPO flash write completed, but AGPS finalization failed: ")
++            + e.what() + ". Do not assume the expiry was updated; check the watch.");
++    }
  }
  
-diff '--color=auto' -ruN crane_gps_watch/src/Watch.hpp crane_gps_watch.new/src/Watch.hpp
---- crane_gps_watch/src/Watch.hpp	2026-12-15 00:06:36.651246887 +0100
-+++ crane_gps_watch.new/src/Watch.hpp	2026-12-15 03:59:39.847710961 +0100
-@@ -23,6 +23,7 @@
-     void parse();
-     void clearWorkouts();
-     void downloadEPO(const std::string& epo_fn);
-+    void dumpEPO(const std::string& output_fn);
-   private:
  
-     void parseGpsEle(GpsEle& l, WatchMemoryBlock::mem_it_t it);
