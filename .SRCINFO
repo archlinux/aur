@@ -1,6 +1,6 @@
 pkgbase = amsel_suite-bin
 	pkgdesc = TTRPG Game Master companion
-	pkgver = 1.14.4_L1152_T1152
+	pkgver = 1.14.4_L1153_T1153
 	pkgrel = 1
 	url = https://www.amsel-suite.com/
 	arch = x86_64
@@ -21,12 +21,12 @@ pkgbase = amsel_suite-bin
 	provides = amsel_tome
 	conflicts = amsel_suite
 	source = https://github.com/OllamTechnologies/launcher-releases/releases/download/v1.14.4/AmselSuite-linux-x64.AppImage
-	source = https://github.com/OllamTechnologies/lore-releases/releases/download/v1.15.2/Lore-linux-x64-1.15.2.zip
-	source = https://github.com/OllamTechnologies/tome-releases/releases/download/v1.15.2/Tome-linux-x64-1.15.2.zip
+	source = https://github.com/OllamTechnologies/lore-releases/releases/download/v1.15.3/Lore-linux-x64-1.15.3.zip
+	source = https://github.com/OllamTechnologies/tome-releases/releases/download/v1.15.3/Tome-linux-x64-1.15.3.zip
 	source = amsel-suite
 	sha256sums = 70c437380d6a8a62e71f16dce0cc4a135efd54e2633cd8774b41413767c57ec0
-	sha256sums = b5c62c06d29a253e054e6c3018ca7f833016f0bca93b3ba98ae2436b734cb6aa
-	sha256sums = 9c56ada471828d6d9f180811de6f0d1cac6eca6abff5c2602f3886f19764f272
+	sha256sums = 8aef2949d4f0f300b0643339db59ac3dc7d6ba9f5b2103ef4bd8517a27147b12
+	sha256sums = b31ec290abe1f8feb8ec499c923f7af5a50f1caacec47dd3368657e16e0604a5
 	sha256sums = de91a5d9f51e1efa094cd32d8ef3b10ef156b053acce40f83042ef8f80262b7d
 
 pkgname = amsel_suite-bin

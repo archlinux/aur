@@ -6,8 +6,8 @@ lore_rel='lore-releases/releases/download'
 tome_rel='tome-releases/releases/download'
 
 launcherVer=1.14.4
-loreVer=1.15.2
-tomeVer=1.15.2
+loreVer=1.15.3
+tomeVer=1.15.3
 
 pkgname=amsel_suite-bin
 pkgdesc="TTRPG Game Master companion"
@@ -29,8 +29,8 @@ source=(
 )
 
 sha256sums=('70c437380d6a8a62e71f16dce0cc4a135efd54e2633cd8774b41413767c57ec0'
-            'b5c62c06d29a253e054e6c3018ca7f833016f0bca93b3ba98ae2436b734cb6aa'
-            '9c56ada471828d6d9f180811de6f0d1cac6eca6abff5c2602f3886f19764f272'
+            '8aef2949d4f0f300b0643339db59ac3dc7d6ba9f5b2103ef4bd8517a27147b12'
+            'b31ec290abe1f8feb8ec499c923f7af5a50f1caacec47dd3368657e16e0604a5'
             'de91a5d9f51e1efa094cd32d8ef3b10ef156b053acce40f83042ef8f80262b7d')
 
 prepare() {
