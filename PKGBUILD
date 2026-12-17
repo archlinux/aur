@@ -3,7 +3,7 @@
 # Maintainer: caarlos0 <carlos@charm.sh>
 
 pkgname='crush-bin'
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='A powerful terminal-based AI assistant for developers, providing intelligent coding assistance directly in your terminal.'
 url='https://charm.sh/crush'
@@ -13,16 +13,16 @@ provides=('crush')
 conflicts=('crush')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/charmbracelet/crush/releases/download/v${pkgver}/crush_${pkgver}_Linux_arm64.tar.gz")
-sha256sums_aarch64=('5fa575b79f7546bf6a953b3077effd2026c30825ade12c0dfc67150eeff9ab3e')
+sha256sums_aarch64=('91c386a23ee64420ec772f23f0db3b22c6964a3186595b1afdac2703500639d2')
 
 source_armv7h=("${pkgname}_${pkgver}_armv7h.tar.gz::https://github.com/charmbracelet/crush/releases/download/v${pkgver}/crush_${pkgver}_Linux_armv7.tar.gz")
-sha256sums_armv7h=('e6d5603d0247b745a730b7f0758e4576ae9c8e1bfd905c3e87f6a32d06254f75')
+sha256sums_armv7h=('73eb0620db3cd95d60a469c7b9cdcdcbce62bebd54ae1ffa3ab2a6b2e620d097')
 
 source_i686=("${pkgname}_${pkgver}_i686.tar.gz::https://github.com/charmbracelet/crush/releases/download/v${pkgver}/crush_${pkgver}_Linux_i386.tar.gz")
-sha256sums_i686=('3fa385b6e6a92c3babe2dc0f8ee51571bcfd31ec8d1e1c8a4e6581778947c0e2')
+sha256sums_i686=('be1dec3d0d578f60fa8bed60dca706bbe3dbc2d9551b3faeb465949fadecaeae')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/charmbracelet/crush/releases/download/v${pkgver}/crush_${pkgver}_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('0f4b5c737e080a6d85dacc7b947523198732b543c89d98b686bf7a1d5dabb99e')
+sha256sums_x86_64=('240c0f0635f2817432b57e9decdbb3b55e14fd0716ae51c25b7165993a4233b9')
 
 package() {
   case "$CARCH" in
