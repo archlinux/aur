@@ -1,5 +1,5 @@
 pkgname=atproto-pds
-pkgver=0.4.600
+pkgver=0.4.7001
 pkgrel=1
 epoch=1
 pkgdesc='AT Protocol PDS (Personal Data Server)'
@@ -17,7 +17,7 @@ source=(
   pds.tmpfiles
   pds.env
 )
-sha256sums=('6cf9c15f586f1b3d5d432762c871e932a9da37bfffdd77c75410fc995e610a5a'
+sha256sums=('1621c0d85b66e775e001b7000796b73ee5cd874c1391a52b5743a1c1c2bbd3af'
             '8db83f5e10377fe00577e68c96281a1d1a4ae727e0bc4cca106f8b2785d93ee7'
             '7e4472e1daf25a384726ff725371db3c3ceca09804553043039d9605d7408f38'
             'dc420b300e9c691b5d01a5a384acd9a7e0afe3777b5a97ecd0e0ff07c80b9edc'
