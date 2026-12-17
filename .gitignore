@@ -1,0 +1,4 @@
+*.deb
+*.part
+*.tar.gz
+*.pkg.tar.*
