@@ -1,6 +1,6 @@
 pkgbase = zerus
 	pkgdesc = Agent development environment for AI coding agents across your machines
-	pkgver = 0.49.0
+	pkgver = 0.50.0
 	pkgrel = 1
 	url = https://github.com/ufna/zerus
 	arch = x86_64
@@ -49,7 +49,7 @@ pkgbase = zerus
 	conflicts = zerus-ade-bin
 	options = !lto
 	options = !debug
-	source = https://github.com/ufna/zerus/releases/download/v0.49.0/zerus-0.49.0-source.tar.gz
-	sha256sums = f20730015a0950a2e59b3b7b5148336852ea58eb495f944bafc0392785b75b1d
+	source = https://github.com/ufna/zerus/releases/download/v0.50.0/zerus-0.50.0-source.tar.gz
+	sha256sums = c3a5e4f868e7ef0d31519203ca4aa3d6ad5fb3d9ea93389fce4968443a15ebcc
 
 pkgname = zerus

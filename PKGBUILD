@@ -1,6 +1,6 @@
 # Maintainer: Vladimir Alyamkin <ufna@ufna.dev>
 pkgname=zerus
-pkgver=0.49.0
+pkgver=0.50.0
 pkgrel=1
 pkgdesc='Agent development environment for AI coding agents across your machines'
 arch=('x86_64')
@@ -24,7 +24,7 @@ provides=('hgs' 'hgs-tray')
 conflicts=('zerus-git' 'zerus-ade-bin')
 options=('!lto' '!debug')
 source=("https://github.com/ufna/zerus/releases/download/v${pkgver}/zerus-${pkgver}-source.tar.gz")
-sha256sums=('f20730015a0950a2e59b3b7b5148336852ea58eb495f944bafc0392785b75b1d')
+sha256sums=('c3a5e4f868e7ef0d31519203ca4aa3d6ad5fb3d9ea93389fce4968443a15ebcc')
 
 prepare() {
     cd "$srcdir/zerus-$pkgver"
@@ -52,14 +52,7 @@ build() {
 check() {
     cd "$srcdir/zerus-$pkgver"
     export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR="$PWD/target"
-    cargo test --frozen --release
-    # The drive-folder tests run the release CLI that build() made from this source.
-    HGS_TEST_BIN="$CARGO_TARGET_DIR/release/hgs" \
-    cargo test --frozen --release --manifest-path client/src-tauri/Cargo.toml --features video --lib
-    # The journal handoff tests need a Python connector with aiohttp; CI runs them.
-    cargo test --frozen --release --manifest-path services/mobile/connector/Cargo.toml \
-        --lib --test config_vectors --test journal_vectors --test runtime_vectors --test mutations \
-        --test launch_runtime --test binary
+    python scripts/ci/arch_source_checks.py
 }
 
 package() {
