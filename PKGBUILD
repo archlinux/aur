@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=zeroid-bin
-pkgver=1.44.0
+pkgver=1.46.0
 pkgrel=1
 pkgdesc="Identity management for autonomous AI agents"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/zeroid_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/zeroid_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('98eae6848b04ea2d54d9ea45d1f178fe3179d4e390674eb10c211980335e408d')
-sha256sums_aarch64=('e3ae7702ac26e95b0827b42ea28e666e3d18f9885bac0389a47674621336eadc')
+sha256sums_x86_64=('cde2b8223f78e8523f8b6cab2c3361933700006883f1ebde392456ec05eac67a')
+sha256sums_aarch64=('d319ca8ace1ec26d3c635ed72be1ac713c339b08706b866f4746d21692ce000f')
 
 package() {
   install -Dm755 "zeroid" "${pkgdir}/usr/bin/zeroid"
