@@ -1,9 +1,9 @@
 # Maintainer: solsTiCe d'Hiver <solsticedhiver@gmail.com>
 pkgname=opennow
 _pkgname=OpenNOW
-pkgver=1.0.7
+pkgver=1.0.8
 _pkgver="$pkgver"
-pkgrel=3
+pkgrel=1
 pkgdesc="custom GeForce Now client"
 url="https://opennow.zortos.me/"
 license=('MIT')
@@ -16,7 +16,7 @@ conflicts=('opennow-appimage')
 arch=('x86_64')
 source=(opennow-${pkgver}.tar.gz::https://github.com/OpenCloudGaming/OpenNOW/archive/refs/tags/v${_pkgver}.tar.gz)
 
-sha256sums=('0128f32258c7c2f66614333f8ef39b7db1dfce183232c4e91f8cae9a33e2fa33')
+sha256sums=('a2f1c3f8a29fb919b4490648994d204e9c9c144f93736218a385ab73fb21aafb')
 
 #prepare() {
 #}
