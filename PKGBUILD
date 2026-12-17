@@ -1,40 +1,42 @@
 #!/usr/bin/env bash
 # Maintainer: zerou <zerou@staropensource.de>
 
-pkgname=gendex
-pkgver=1.0.1
+pkgname=gendex-git
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Generates directory indexes as static HTML files. Is fast (as in sub second), has tons of options, is FLOSS and and queer forever."
 arch=("any")
 url="https://git.staropensource.de/StarOpenSource/gendex.git"
 license=("AGPL-3.0-or-later")
 sha512sums=("SKIP")
-source=("git+${url}")
+source=("gendex::git+${url}")
 makedepends=("gcc"
              "cmake"
              "ninja"
-             "file")
+             "microsoft-gsl"
+             "file"
+             "argparse")
 depends=("file")
 conflicts=("gendex")
 
 prepare() {
     cd "gendex"
-    git switch --detach v1.0.1
+    git fetch
+    git switch --detach v1.0.2
     git submodule update --init --recursive
 }
 
 build() {
     cd "gendex"
-    mkdir -vp "build"
+    cmake . -G Ninja \
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo" "-DCMAKE_UNITY_BUILD=ON" "-DCMAKE_INSTALL_PREFIX=${pkgdir}/usr" \
+      "-DGENDEX_LIBMAGIC_DEFAULT_DB_PATH=/usr/share/file/misc/magic.mgc" "-DGENDEX_DEPS_LIBMAGIC_PKGCONFIG=OFF" \
+      -B build
     cd "build"
-    cmake .. -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_UNITY_BUILD=ON -DBUILD_SHARED_LIBS=OFF -DGENDEX_LIBMAGIC_DEFAULT_DB_PATH=/usr/share/file/misc/magic.mgc
     ninja
 }
 
 package() {
-    cd "gendex"
-    install -Dm755  build/gendex              "${pkgdir}/usr/bin/gendex"
-    install -Ddm644 dist/templates            "${pkgdir}/usr/share/gendex/templates"
-    install -Dm644  LICENSE                   "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-    install -Dm644  dist/templates/LICENSE.md "${pkgdir}/usr/share/licenses/${pkgname}/TEMPLATE_LICENSES"
+    cd "gendex/build"
+    ninja install
 }
