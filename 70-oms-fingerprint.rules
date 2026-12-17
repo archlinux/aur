@@ -1,0 +1,4 @@
+# OMS 33a7:2388 fingerprint sensor: disable USB autosuspend (chip hangs on suspend).
+# Do not add TAG+="uaccess": fprintd runs as root, and exposing raw USB access
+# would allow any local user to erase on-chip templates.
+ACTION=="add|change", SUBSYSTEM=="usb", ATTR{idVendor}=="33a7", ATTR{idProduct}=="2388", ATTR{power/control}="on"

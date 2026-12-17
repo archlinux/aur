@@ -1,0 +1,33 @@
+pkgbase = libfprint-omsmoc
+	pkgdesc = Library for fingerprint readers, with the Jiangxi OMS match-on-chip driver (33a7:2388)
+	pkgver = 1.94.100
+	pkgrel = 1
+	url = https://github.com/linruowuyin/OMS-fingerprint-linux
+	arch = x86_64
+	arch = aarch64
+	groups = fprint
+	license = LGPL-2.1-or-later
+	makedepends = cairo
+	makedepends = glib2-devel
+	makedepends = gobject-introspection
+	makedepends = meson
+	makedepends = ninja
+	depends = glib2
+	depends = glibc
+	depends = libgcc
+	depends = libgudev
+	depends = libgusb
+	depends = openssl
+	depends = pixman
+	provides = libfprint=1.94.100
+	provides = libfprint-2.so=2-64
+	conflicts = libfprint>=1.90
+	options = !emptydirs
+	source = https://gitlab.freedesktop.org/libfprint/libfprint/-/archive/v1.94.100/libfprint-v1.94.100.tar.gz
+	source = libfprint-omsmoc-1.94.100.patch::https://raw.githubusercontent.com/linruowuyin/omsmoc-patches/v1.94.100/omsmoc-driver.patch
+	source = 70-oms-fingerprint.rules
+	sha256sums = edc90e02f330a7595ceaf37f2c6ec32ed43541347fe936d3273b0bb2524fd19c
+	sha256sums = 181e3ab5d960e07763dcd45c271ef9b154a5ee7ba37a4e83320248a34b6979f2
+	sha256sums = 85a6b1e3ef4072a7c5095a0005649c1fff6dfd31779124e9fc228e01e08e2cd6
+
+pkgname = libfprint-omsmoc
