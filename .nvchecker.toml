@@ -1,0 +1,5 @@
+[lsi]
+source = "github"
+github = "aissasell/lsi"
+use_latest_release = true
+prefix = ""

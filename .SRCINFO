@@ -1,0 +1,18 @@
+pkgbase = lsi
+	pkgdesc = Interactive ls built with rust
+	pkgver = 1.9.2
+	pkgrel = 1
+	url = https://github.com/aissasell/lsi
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	provides = lsi
+	options = !lto
+	options = !strip
+	source = lsi-1.9.2.tgz::https://github.com/aissasell/lsi/archive/1.9.2.tar.gz
+	sha256sums = 114678e7a39482796be252579f774ef7050dc527a47cbbdc80eaadf52818846d
+
+pkgname = lsi
