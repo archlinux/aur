@@ -33,7 +33,6 @@ pkgbase = dux-qt-runtime-git
 	optdepends = qt6-svg: svg images and icons
 	provides = dux-qt-runtime=0.4.82.r1007.g1e4dee0
 	provides = libdux-qt-runtime.so
-	provides = libdux-qt-base.so
 	provides = dux-qt-base=0.4.82.r1007.g1e4dee0
 	conflicts = dux-qt-runtime
 	conflicts = dux-qt-runtime-bin
