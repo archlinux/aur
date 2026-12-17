@@ -17,7 +17,7 @@ source_x86_64=("$url/releases/download/v${pkgver//_/-}/surreal-v${pkgver//_/-}.l
 source_aarch64=("$url/releases/download/v${pkgver//_/-}/surreal-v${pkgver//_/-}.linux-arm64.tgz")
 
 sha256sums=(
-	"98a94ac615f88370865016487b436fa404560910bd329794ed7502277a94b805"
+	"c6ced847ed26f18394b2bfdd73909f50b0a394d639305d592136014a5e6d262a"
 )
 
 sha256sums_x86_64=(
