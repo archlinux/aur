@@ -201,7 +201,7 @@ check() {
   # it, whose paths can't be longer than 108 bytes.
   local _test_tmp
   _test_tmp=$(mktemp -d)
-  export TMPDIR="$_test_tmp"
+  local -x TMPDIR="$_test_tmp"
   local _project
   for _project in test/*/*.csproj; do
     dotnet test "$_project" "${_build_arguments[@]}"
