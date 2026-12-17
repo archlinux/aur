@@ -4,7 +4,7 @@
 # WorkFort desktop app (Tauri + WebKitGTK) at /usr/bin/workfort, plus the
 # headless service shell/proxy (scope-server) at /usr/bin/workfort-server.
 pkgname=workfort
-pkgver=0.30.0
+pkgver=0.30.1
 pkgrel=1
 pkgdesc='Desktop app for Sharkfin chat and fort services, plus the headless service shell'
 arch=('x86_64' 'aarch64')
@@ -32,9 +32,31 @@ options=('!lto')
 # 0.21.0 repurposed /usr/bin/workfort (headless server -> desktop app).
 install=workfort.install
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d6b2cb15cae56e0463810986d781361704f4634a624b7c9ad4e51ee15eff5a4d')
+sha256sums=('f238b665b06dbc8ebe0580322842d9de97b18bdb2c14f723d0226609e57b364d')
+
+# User tool managers (mise) put shims ahead of /usr/bin. Cargo runs rustc from
+# inside git dependency checkouts (~/.cargo/git/checkouts/...), where a mise
+# shim picks up the dependency's own mise config, tries to install another
+# Rust and fails on untrusted config files. Build with the Arch makedepends.
+_use_system_toolchain() {
+    local dir path=/usr/bin
+    local -a dirs
+    IFS=: read -r -a dirs <<< "${PATH}"
+    for dir in "${dirs[@]}"; do
+        case "${dir}" in
+            ''|/usr/bin|*/mise/shims|*/mise/shims/*|*/mise/installs|*/mise/installs/*) ;;
+            *) path="${path}:${dir}" ;;
+        esac
+    done
+    export PATH="${path}"
+    unset RUSTC CARGO
+    case "${RUSTC_WRAPPER:-}" in
+        */mise/*) unset RUSTC_WRAPPER ;;
+    esac
+}
 
 prepare() {
+    _use_system_toolchain
     cd "Scope-${pkgver}"
 
     # Remove mise.toml to avoid tool version conflicts
@@ -45,6 +67,7 @@ prepare() {
 }
 
 build() {
+    _use_system_toolchain
     cd "Scope-${pkgver}"
 
     export RUSTUP_TOOLCHAIN=stable
