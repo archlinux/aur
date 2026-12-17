@@ -1,26 +1,24 @@
---- a/gns3-server-2.2.61/requirements.txt	2026-07-30 12:53:08.000000000 +0200
-+++ b/gns3-server-2.2.61/requirements.txt	2026-07-31 21:09:33.119830204 +0200
+--- a/gns3-server-2.2.63/requirements.txt	2026-12-06 04:39:22.000000000 +0100
++++ b/gns3-server-2.2.63/requirements.txt	2026-12-17 10:33:52.196028044 +0100
 @@ -1,13 +1,12 @@
 -jsonschema==4.25.1; python_version == '3.9'  # version 4.25.1 is the last to support Python 3.9
 -jsonschema>=4.26.0,<4.27; python_version >= '3.10'
--aiohttp>=3.13.5,<3.14
+-aiohttp>=3.14.5,<3.15
 -aiohttp-cors>=0.8.1,<0.9
 -aiofiles>=25.1.0,<26.0
 -Jinja2>=3.1.6,<3.2
--sentry-sdk>=2.59.0,<3  # optional dependency
+-sentry-sdk>=2.76.0,<3  # optional dependency
 +jsonschema>=4.26.0
-+aiohttp>=3.13.5
++aiohttp>=3.14.3
 +aiohttp-cors>=0.8.1
 +aiofiles>=25.1.0
 +Jinja2>=3.1.6
-+sentry-sdk>=2.59.0
++sentry-sdk>=2.76.0
  psutil>=7.2.2
--async-timeout>=5.0.1,<5.1  # this library has effectively been upstreamed into Python 3.11+
-+async-timeout>=5.0.1
+ async-timeout>=5.0.1,<5.1  # this library has effectively been upstreamed into Python 3.11+
  distro>=1.9.0
 -py-cpuinfo>=9.0.0,<10.0
 -platformdirs>=2.4.0,<3  # platformdirs >=3 conflicts when building Debian packages
--truststore>=0.10.4; python_version >= '3.10'
 +py-cpuinfo>=9.0.0
 +platformdirs>=2.4.0
-+truststore>=0.10.4
+ truststore>=0.10.5
