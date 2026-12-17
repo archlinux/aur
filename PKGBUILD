@@ -6,8 +6,8 @@
 # _reltag carries the real GitHub tag because pkgver must be
 # makepkg-safe (no hyphens), while tags use hyphens (v0.2.0-preview2).
 pkgname=horneroctl-bin
-_reltag=horneroctl-v0.4.1
-pkgver=0.4.1
+_reltag=horneroctl-v0.5.0
+pkgver=0.5.0
 pkgrel=1
 epoch=1
 pkgdesc='HorneroOS system CLI (native binary)'
@@ -57,8 +57,8 @@ source_aarch64=(
 # weaken signature verification to work around a missing key; see
 # docs/RELEASE_SIGNING.md.
 validpgpkeys=('FCFBEE43925AB5429362278AE59EAB44AA2498DC')
-sha256sums_x86_64=('73f2c95370792169989d4e1a82f4fdd28b821618964fa21d2f54b999be4c98ee' '698bdf0cdb805429fa778b642ddc5f748fc4b539f989048381dec2c1e002235d')
-sha256sums_aarch64=('9df781e7749170374b3f8cb91b71a0d59ca54612bc902968af8edac7df04550a' '01e2eeefdeea078dea4ed0b0144d8c04cf953e90cf7ee2c470c1d850ff0c094d')
+sha256sums_x86_64=('ae1fdc64ac6557f2bae8afb252998a399d00d2ded59267dbb8dc7d7d42d6da4b' 'f310633a5c53ca810cfef79796b08cda9b173616230a6b1e479cd07ff24f8b15')
+sha256sums_aarch64=('91ae2fafaf07758fcc7914692a25597d387b52aecc8d4ab1d661d917339892ab' '5a0e27471c9cdbbfd0ed0485e566cae02ca393c8521241cd0633a3be8466e16f')
 
 package() {
   install -Dm755 "${srcdir}/horneroctl-${pkgver}" "${pkgdir}/usr/bin/horneroctl"
