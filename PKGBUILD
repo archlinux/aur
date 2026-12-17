@@ -1,7 +1,7 @@
 # Maintainer: Bernardo Pinto Gomes <bernardopgomes@hotmail.com>
 # Development package: builds the latest commit of the main branch.
 pkgname=bitter-browser-git
-pkgver=0.9.1.r0.gb08e498
+pkgver=0.9.2.r0.g10b6fde
 pkgrel=1
 pkgdesc='Focused, native web browser for the Linux desktop'
 arch=('x86_64')
