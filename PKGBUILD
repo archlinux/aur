@@ -1,0 +1,30 @@
+pkgname=me3-bin
+pkgver=0.13.0
+pkgrel=1
+pkgdesc="Mod loader and instrumentation framework for FromSoftware games"
+arch=('x86_64')
+url="https://github.com/garyttierney/me3"
+license=('MIT OR Apache-2.0')
+source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/me3-linux-amd64.tar.gz")
+sha256sums=('f31579deebf75b4702059694b664bdd8917c4773ab0c266715ca8f92e1e93fc1')
+depends=(
+    'glibc'
+    'gcc-libs'
+    'openssl'
+)
+provides=("me3=$pkgver")
+conflicts=('me3')
+options=('!strip')
+
+package() {
+  cd "$srcdir"
+  install -Dm644 LICENSE-MIT "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
+  install -Dm644 LICENSE-APACHE "$pkgdir/usr/share/licenses/$pkgname/LICENSE-APACHE"
+  install -Dm755 bin/me3 "$pkgdir/usr/bin/me3"
+  install -Dm644 bin/win64/me3-launcher.exe "$pkgdir/usr/lib/me3/x86_64-windows/me3-launcher.exe"
+  install -Dm644 bin/win64/me3_mod_host.dll "$pkgdir/usr/lib/me3/x86_64-windows/me3_mod_host.dll"
+  install -Dm644 dist/me3-launch.desktop "$pkgdir/usr/share/applications/me3-launch.desktop"
+  install -Dm644 dist/me3.xml "$pkgdir/usr/share/mime/packages/me3.xml"
+  install -Dm644 dist/me3.png "$pkgdir/usr/share/icons/hicolor/128x128/apps/me3.png"
+  install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname/examples" ./*.me3
+}

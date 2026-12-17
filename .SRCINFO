@@ -1,0 +1,17 @@
+pkgbase = me3-bin
+	pkgdesc = Mod loader and instrumentation framework for FromSoftware games
+	pkgver = 0.13.0
+	pkgrel = 1
+	url = https://github.com/garyttierney/me3
+	arch = x86_64
+	license = MIT OR Apache-2.0
+	depends = glibc
+	depends = gcc-libs
+	depends = openssl
+	provides = me3=0.13.0
+	conflicts = me3
+	options = !strip
+	source = me3-bin-0.13.0.tar.gz::https://github.com/garyttierney/me3/releases/download/v0.13.0/me3-linux-amd64.tar.gz
+	sha256sums = f31579deebf75b4702059694b664bdd8917c4773ab0c266715ca8f92e1e93fc1
+
+pkgname = me3-bin
