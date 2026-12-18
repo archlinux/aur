@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A desktop terminal for running several coding agents at once, with a sidebar that shows what each one is doing right now"
 
-pkgver=0.6.2
+pkgver=0.6.3
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,8 +30,8 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}_${_barch[1]}.tar.gz")
 sha256sums=('02003b496257457ec667cb4a853fd11e914f18cf44df40693d487bb323f57eda')
-sha256sums_x86_64=('f9e013e365f1ed13be9b1b3357aa45e952ba077314c16275eb19920a2215af00')
-sha256sums_aarch64=('1d438c131c0bd5eeb1b716f1a345939b35ca76b6304164c1bce5726cb4e79796')
+sha256sums_x86_64=('59c8319dcbc01027112a8a4c86c14ee492a9ea60ca19b54a2aab347b931d9512')
+sha256sums_aarch64=('2f06218ccab44c92fc0659a4bde0a21c6c17848284fd46d60ce1498cd5133162')
 
 
 package() {
