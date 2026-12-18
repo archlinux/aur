@@ -1,6 +1,6 @@
 pkgbase = kumo-bin
 	pkgdesc = Lightweight AWS service emulator
-	pkgver = 0.34.0
+	pkgver = 0.35.0
 	pkgrel = 1
 	url = https://github.com/sivchari/kumo
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = kumo-bin
 	provides = kumo
 	conflicts = kumo
 	options = !debug
-	source_x86_64 = kumo-bin-0.34.0-x86_64.tar.gz::https://github.com/sivchari/kumo/releases/download/v0.34.0/kumo_0.34.0_linux_amd64.tar.gz
-	sha256sums_x86_64 = 1c3de9859c4ea89bb6486e26dab3cbbb0d8b8c7f6b0b6e0bbff2ce57aa665afd
-	source_aarch64 = kumo-bin-0.34.0-aarch64.tar.gz::https://github.com/sivchari/kumo/releases/download/v0.34.0/kumo_0.34.0_linux_arm64.tar.gz
-	sha256sums_aarch64 = c26de8c7095693d1c3dbce6eb6e24830599b5bcbbe819de3c13cb66aad777978
+	source_x86_64 = kumo-bin-0.35.0-x86_64.tar.gz::https://github.com/sivchari/kumo/releases/download/v0.35.0/kumo_0.35.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = ec435816111fa7534a545c92508232c390648136d5c6af69bc0b4e8f997b38ab
+	source_aarch64 = kumo-bin-0.35.0-aarch64.tar.gz::https://github.com/sivchari/kumo/releases/download/v0.35.0/kumo_0.35.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = d36251630cb594714110f79d215d732add82d26c6e690c1100731e4a644f0cb6
 
 pkgname = kumo-bin
