@@ -2,7 +2,7 @@
 # depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) from OpenChamber 2.10.2 amd64 deb, resolved against core+extra 2026-12-16
 pkgname=openchamber-desktop-bin
 pkgver=2.10.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Agentic Development Environment based on OpenCode AI agent"
 arch=('x86_64')
 url="https://openchamber.dev"
@@ -91,6 +91,7 @@ package() {
     cp -a "${srcdir}/extract/opt/OpenChamber/." "${pkgdir}/opt/${pkgname}/"
     rm -f "${pkgdir}/opt/${pkgname}/chrome-sandbox" \
           "${pkgdir}/opt/${pkgname}/resources/package-type" \
+          "${pkgdir}/opt/${pkgname}/resources/app-update.yml" \
           "${pkgdir}/opt/${pkgname}/resources/apparmor-profile"
 
     install -dm755 "${pkgdir}/usr/bin"
