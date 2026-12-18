@@ -6,7 +6,7 @@
 # repository records a release and nothing can drift.
 
 pkgname=tach
-pkgver=0.3.5
+pkgver=0.3.6
 pkgrel=1
 pkgdesc="Pure-Rust terminal system monitor with braille wave graphs and glow bars"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('132c13ea0fadb93744004a09d9a074ccdd745a8d6f8b524f8da005a3cdc62d91')
+sha256sums=('9c887aed1daf2316d1a3f7632b77cb72ddc688e3871091cbc0df319c31b8d917')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -55,4 +55,8 @@ package() {
   install -Dm644 "$srcdir/_tach"                "$pkgdir/usr/share/zsh/site-functions/_tach"
   install -Dm644 "$srcdir/tach.fish"            "$pkgdir/usr/share/fish/vendor_completions.d/tach.fish"
   install -Dm644 "$srcdir/50tach-completions.nu" "$pkgdir/usr/share/nushell/vendor/autoload/50tach-completions.nu"
+
+  install -Dm644 assets/tach.desktop "$pkgdir/usr/share/applications/tach.desktop"
+  install -Dm644 assets/tach.svg     "$pkgdir/usr/share/icons/hicolor/scalable/apps/tach.svg"
+  install -Dm644 assets/tach.png     "$pkgdir/usr/share/icons/hicolor/256x256/apps/tach.png"
 }
