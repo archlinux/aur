@@ -1,8 +1,8 @@
 # Maintainer: Fermín Olaiz <fermin@olaiz.net>
 
 pkgname=elecwhat
-pkgver=1.16.2
-pkgrel=2
+pkgver=1.16.4
+pkgrel=1
 pkgdesc='Simple desktop WhatsApp client for Linux'
 arch=('x86_64')
 url='https://github.com/piec/elecwhat'
@@ -20,7 +20,7 @@ source=(
     "node-addon-api-8.5.0.tgz::https://registry.npmjs.org/node-addon-api/-/node-addon-api-8.5.0.tgz"
 )
 sha256sums=(
-    '08e08af0f800f49ea45af436c234e9e4b58fdade3d8df9d798b275e7a04ba4cf'
+    '1d1285179ba23c14357f973f28ff2ed1a35b5e31a28849df1fd135107b72ce17'
     '72e93aafe32142ca912effb4aafb5609fd5d1a16c02c3c5c1db03b386f9fc8cd'
     'f072239f7e5b3a3dd13ca8d7438b55a98971455dec7107e2b3abce7d23a5255d'
     'a06f6f4fe6213483d7f1971455b1ff4ba7d6e8d26c4e10dc9e22b3a4592789fd'
