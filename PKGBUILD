@@ -1,5 +1,5 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from Nemotron 3.5 Lightning 30B A3B.
+# Created with assistance from Hy4 flash.
 
 pkgname=qlinux-device-manager-appimage
 pkgver=2.0.0

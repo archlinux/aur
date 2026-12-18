@@ -1,6 +1,6 @@
 pkgbase = qlinux-device-manager-appimage
 	pkgdesc = Device manager and hardware information viewer for Linux (bundled AppImage)
-	pkgver = 1.3.0
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/birdie-github/QLinuxDeviceManager
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = qlinux-device-manager-appimage
 	depends = fuse2
 	options = !strip
 	options = !debug
-	source = QLinuxDeviceManager-1.3.0-Linux-AppImage-x86_64.zip::https://github.com/birdie-github/QLinuxDeviceManager/releases/download/v1.3.0/QLinuxDeviceManager-1.3.0-Linux-AppImage-x86_64.zip
-	sha256sums = fce45aae388f8aa3660abed4992111206b12eba562ea911d37686219551518b6
+	source = QLinuxDeviceManager-2.0.0-Linux-AppImage-x86_64.zip::https://github.com/birdie-github/QLinuxDeviceManager/releases/download/v2.0.0/QLinuxDeviceManager-2.0.0-Linux-AppImage-x86_64.zip
+	sha256sums = 147dd66d78b3a4b2a61551cac1da8eaade170dc5b412d403472e7479376ae8b1
 
 pkgname = qlinux-device-manager-appimage
