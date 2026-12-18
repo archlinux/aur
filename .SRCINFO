@@ -1,6 +1,6 @@
 pkgbase = heimdall-dashboard-bin
 	pkgdesc = Heimdall dashboard — real-time terminal UI rendering the whole fleet (prebuilt binary)
-	pkgver = 2.7.6
+	pkgver = 2.7.7
 	pkgrel = 1
 	url = https://github.com/kinncj/Heimdall
 	arch = x86_64
@@ -8,11 +8,11 @@ pkgbase = heimdall-dashboard-bin
 	license = AGPL-3.0-or-later
 	provides = heimdall-dashboard
 	conflicts = heimdall-dashboard
-	source = heimdall-dashboard_2.7.6.1::https://github.com/kinncj/Heimdall/releases/download/v2.7.6/heimdall-dashboard.1
-	sha256sums = 38c7d0c9d4c67eaba2ed626bc9e5e42d9a92132b9f6b8a547d8eb4c67f9f8fdc
-	source_x86_64 = heimdall-dashboard_2.7.6_x86_64::https://github.com/kinncj/Heimdall/releases/download/v2.7.6/heimdall-dashboard_linux_amd64
-	sha256sums_x86_64 = b7800f16887716a924c0c6a81f8ee1102d7f14f2c02a902bebe46db97086523f
-	source_aarch64 = heimdall-dashboard_2.7.6_aarch64::https://github.com/kinncj/Heimdall/releases/download/v2.7.6/heimdall-dashboard_linux_arm64
-	sha256sums_aarch64 = e040c7bb830cb0392367ea31b5a4389eff2662cf48775780dee4abba37669a65
+	source = heimdall-dashboard_2.7.7.1::https://github.com/kinncj/Heimdall/releases/download/v2.7.7/heimdall-dashboard.1
+	sha256sums = d486f811f6ea66357f48a6d2df8f1bb194f7b0bc5789af727d6c9ed0766f2e7d
+	source_x86_64 = heimdall-dashboard_2.7.7_x86_64::https://github.com/kinncj/Heimdall/releases/download/v2.7.7/heimdall-dashboard_linux_amd64
+	sha256sums_x86_64 = faadfef48bab1adb831609a4e865c9d1f51b8eeccab17fe588be746cda78a42e
+	source_aarch64 = heimdall-dashboard_2.7.7_aarch64::https://github.com/kinncj/Heimdall/releases/download/v2.7.7/heimdall-dashboard_linux_arm64
+	sha256sums_aarch64 = c7b17b2263edc6384359129dc31b33f92fce12bbfedb53d821b179ed62c85591
 
 pkgname = heimdall-dashboard-bin
