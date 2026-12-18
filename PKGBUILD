@@ -10,7 +10,7 @@
 # 配置在 /etc/crw/config.toml（pacman backup 文件，升级不会覆盖你的修改）
 
 pkgname=crw-bin
-pkgver=0.56.3
+pkgver=0.57.0
 pkgrel=1
 pkgdesc="Fast, lightweight Firecrawl/Tavily alternative in Rust — web scraper, crawler & search API with MCP server"
 arch=('x86_64' 'aarch64')
@@ -39,16 +39,16 @@ source_aarch64=("$pkgname-$pkgver.tar.gz::$_rel/crw-linux-arm64.tar.gz"
                 "crw.service"
                 "config.toml")
 
-sha256sums_x86_64=('a900c928397d7f3d33557d26f23341c5ff2d7d1b0fd83db8aa56ca7a8877461e'
-                  '19822342f90184f138b37ddcb8c1507b958bdd5e8ece97cbc985f89a17c0ebbf'
-                  '31effccbd048b620ddd8b263c8702024d09702812620a332291b43ee08360e82'
+sha256sums_x86_64=('0f1d8e0b8054953f4b0abe75d2589643d76756a4bcd79f7f49de8aceb952d387'
+                  '12396bfe28dd5aefa8d31133549fcc43b417d2692d14d219c5a257fd6f62d726'
+                  '95f23aa72751fdfdc673dd6157f91531f6660796c0ee4f32b426c88eac60bd4b'
                   '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
                   'SKIP'
                   'SKIP')
 
-sha256sums_aarch64=('88a1617ba43c77cae635439d5eb78be70b7b94815fdf073b7dd484161d26799a'
-                   '62ae4715ad4667a16113620e7c26939c1603d94e30262d4738c4b6d82781b55d'
-                   '123649f9e4225aa616b1f0965cec8eb2ac3267d31acc27060f80fe247fb51389'
+sha256sums_aarch64=('a821f38f5997e6a05d832ecb8a222d7763d7be65a30f525bdf955e8a3870463c'
+                   'b2c3a64d5cfc3813906615fa359d516705c361603b9d6f704e5f1fe454dda443'
+                   '23848aecba2f125bc2c6540ef5a482c10b41fe83760e324680f1885de4793eff'
                    '0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0'
                    'SKIP'
                    'SKIP')
