@@ -1,7 +1,7 @@
 # Maintainer: hyperpuncher
 pkgname=darkline-git
 pkgver=r2165.98fa4d6
-pkgrel=1
+pkgrel=2
 pkgdesc='Native PDF reader, editor, and CLI built in Rust'
 arch=('x86_64' 'aarch64')
 url='https://github.com/anomalyco/darkline'
@@ -45,14 +45,14 @@ build() {
 	cd "${srcdir}/darkline"
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
-	cargo build --frozen --release -p reader-desktop -p reader-cli
+	cargo build --frozen --profile dist -p reader-desktop -p reader-cli
 }
 
 package() {
 	cd "${srcdir}/darkline"
 	local id='anomaly.darkline'
-	install -Dm755 target/release/reader-desktop "${pkgdir}/usr/bin/darkline-desktop"
-	install -Dm755 target/release/darkline "${pkgdir}/usr/bin/darkline"
+	install -Dm755 target/dist/reader-desktop "${pkgdir}/usr/bin/darkline-desktop"
+	install -Dm755 target/dist/darkline "${pkgdir}/usr/bin/darkline"
 	local size
 	for size in 16 24 32 36 48 64 128 256 512; do
 		install -Dm644 "apps/desktop/assets/icon/png/icon-${size}.png" \

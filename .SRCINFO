@@ -1,7 +1,7 @@
 pkgbase = darkline-git
 	pkgdesc = Native PDF reader, editor, and CLI built in Rust
 	pkgver = r2165.98fa4d6
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/anomalyco/darkline
 	arch = x86_64
 	arch = aarch64
