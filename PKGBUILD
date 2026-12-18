@@ -1,6 +1,6 @@
 # Maintainer: Lander
 pkgname=rmfakecloud
-pkgver=0.0.33
+pkgver=0.0.34
 pkgrel=1
 pkgdesc="host your own cloud for the remarkable"
 arch=('x86_64')
@@ -19,7 +19,7 @@ source=(
   "rmfakecloud.conf"
 )
 sha256sums=(
-  'b118af8cdfe655be366e8ed96c96be06f2622f547e9d50885630e392f529b64e'
+  '29d509efcb0f9df84e34dc78ebad48e968a9a8dcd6bccf76d9e0261a4eb5e3da'
   '5f5ba109ab19df8f00bae6300f0f7028a7995f2b54d0505e703dd5f04d83468a'
   'f992a133142f9706e700531fc23ea7eb8ba7f2bfda97626bcccd121e06610a10'
 )
