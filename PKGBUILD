@@ -1,6 +1,6 @@
 # Maintainer: loteran <https://github.com/loteran>
 pkgname=arctis-sound-manager
-pkgver=1.7.20
+pkgver=1.7.21
 pkgrel=1
 pkgdesc="Linux GUI for SteelSeries Arctis headsets — all GG/Sonar features: mixer, EQ, ANC, mic processing, surround"
 arch=('any')
@@ -76,7 +76,7 @@ optdepends=(
 makedepends=('python-installer' 'uv' 'python-ruamel-yaml')
 install=arctis-sound-manager.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/loteran/Arctis-Sound-Manager/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('ad5b3940fe351bf5556810b581941616ff6eef74326c963dba50686ed7c47f79')
+sha256sums=('7595d32313c5026ad49b452df8d641618fabfecc307fc2da4e48600fa6aa451d')
 
 build() {
     cd "Arctis-Sound-Manager-$pkgver"
