@@ -12,7 +12,7 @@ depends=('libchamplain' 'geoclue' 'gst-plugins-base' 'gst-plugins-bad' 'geocode-
 makedepends=('intltool' 'itstool' 'python')
 conflicts=('gnome-internet-radio-locator')
 replaces=('gnome-internet-radio-locator')
-source=(http://www.gnomeradio.org/src/gnome-radio-85.0.1.tar.xz)
+source=(http://www.aamot.org/software/radio/gnome-radio-85.0.1.tar.xz)
 sha256sums=('d234f8ee47e6a183f896b677566a97f58e79db8d0e112d830d0a8b8b6b0c278b')
 
 prepare() {
