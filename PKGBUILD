@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=capri-desktop-bin
-pkgver=1.0.3
+pkgver=1.0.4
 pkgrel=1
 pkgdesc="Unofficial Capri desktop companion: she sits on your windows, chats and does things for you (upstream binary)"
 arch=('x86_64')
@@ -34,7 +34,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/Capri-
         "capri-desktop-${pkgver}.desktop::${_raw}/cross/linux/capri-desktop.desktop"
         "capri-desktop-${pkgver}.png::${_raw}/cross/icon.png"
         "LICENSE-${pkgver}.md::${_raw}/LICENSE.md")
-sha256sums=('99c2594d8963c72386761e06454dc9a3319b1ac303b5cc529a87e3eff827bd2c' 'ef76e759b9ff07156b3bffc636ebfd5a9130c89f9ebe52c1528926da831f2d07' '6cedeb269c5358588e5d871fa43eb959ed325a685ab680d61df48e726fb519d6' '0dfe0f5fd9fd5ea4bb2e43e228a340e2551a1734dcb646a2dabe211c26ed2d63')
+sha256sums=('998feb7f721cb852050ff08fa79b6774dd35b554a89654f904a3f1d734ed2d5a' 'ef76e759b9ff07156b3bffc636ebfd5a9130c89f9ebe52c1528926da831f2d07' '6cedeb269c5358588e5d871fa43eb959ed325a685ab680d61df48e726fb519d6' '0dfe0f5fd9fd5ea4bb2e43e228a340e2551a1734dcb646a2dabe211c26ed2d63')
 
 package() {
   install -Dm755 Capri/Capri -t "$pkgdir/opt/capri-desktop"
