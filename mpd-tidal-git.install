@@ -1,0 +1,16 @@
+post_install() {
+  cat <<EOF
+==> To play from Tidal, log in once before starting MPD, as the user
+    MPD runs as.  For the system service (user "mpd"):
+
+        sudo -u mpd mpd-tidal-login --pkce /var/lib/mpd/tidal.json
+
+    For your own user (systemctl --user):
+
+        mpd-tidal-login --pkce ~/.config/mpd/tidal.json
+
+    Then add the "input" and "database" blocks of
+    /usr/share/doc/mpd/tidal/mpd.conf to your mpd.conf, with that file
+    as "session_file".  See /usr/share/doc/mpd/tidal/README.md
+EOF
+}
