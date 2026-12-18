@@ -1,6 +1,6 @@
 pkgbase = pam_authelia-git
 	pkgdesc = PAM module that delegates authentication (including 2FA) to an Authelia server.
-	pkgver = 0.1.2.r0.g30432ec
+	pkgver = 0.2.0.r0.gbdcff38
 	pkgrel = 1
 	url = https://github.com/authelia/pam
 	arch = x86_64
