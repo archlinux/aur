@@ -1,0 +1,14 @@
+pkgbase = multica-cli-bin
+	pkgdesc = Agent skill for operating Multica through the local CLI (Claude Code, Codex, Cursor)
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/multica-ai/multica-cli
+	arch = any
+	license = MIT
+	depends = multica
+	provides = multica-cli
+	conflicts = multica-cli
+	source = multica-cli-1.1.0.tar.gz::https://github.com/multica-ai/multica-cli/archive/refs/tags/v1.1.0.tar.gz
+	sha256sums = 551e7bca2edfe5a9216b0b50437ca5810818c71278340b740d68b2041a4e4fb5
+
+pkgname = multica-cli-bin
