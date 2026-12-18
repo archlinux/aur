@@ -3,8 +3,8 @@
 _sdk=11.0
 _name="FsAutoComplete"
 pkgname="${_name,,}"
-pkgver=0.88.2
-pkgrel=2
+pkgver=0.88.3
+pkgrel=1
 pkgdesc="F# language server using Language Server Protocol (LSP)"
 arch=('any')
 url="https://ionide.io/Tools/fsac.html"
@@ -16,7 +16,7 @@ depends=("dotnet-sdk-${_sdk}" 'sh')
 makedepends=("dotnet-sdk-${_sdk}")
 conflicts=("${pkgname}-bin")
 source=("${pkgname}-${pkgver}.tar.gz::${_url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d872b3dd3a011128a3e75559296effd85c8a32edfce6d43b6ad501cf0cfbb60a')
+sha256sums=('f1a7a4083673f0106dcfb654f2678009772f39d7e9d7284f7f9bcc6eced0f22b')
 
 _dotnet_env() {
     export DOTNET_CLI_TELEMETRY_OPTOUT=1
