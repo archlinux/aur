@@ -1,6 +1,6 @@
 pkgbase = python-wifit3
 	pkgdesc = A standalone USB Wi-Fi auditor
-	pkgver = 0.8.1
+	pkgver = 0.8.2
 	pkgrel = 1
 	url = https://github.com/derv82/wifit3
 	arch = any
@@ -20,7 +20,7 @@ pkgbase = python-wifit3
 	depends = python-libusb-package
 	provides = python-wifit3
 	conflicts = python-wifit3
-	source = wifit3::git+https://github.com/derv82/wifit3.git#tag=v0.8.1
-	sha256sums = 7d27289aa94b4cff798b000dc1e320bded252607be70f83259bc153d540fa996
+	source = wifit3::git+https://github.com/derv82/wifit3.git#tag=v0.8.2
+	sha256sums = e7b2484ae9d7212b3d7b61fb6822f444ba6c9a14ec6e12a3abfacec94e7a858b
 
 pkgname = python-wifit3
