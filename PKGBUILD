@@ -1,6 +1,6 @@
 # Maintainer: Guru <anjanaya@gmail.com>
 pkgname=qodana-cli-bin
-pkgver=2026.3.3
+pkgver=2026.3.4
 pkgrel=1
 pkgdesc="JetBrains Qodana CLI - code quality tool for analyzing projects"
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ conflicts=('qodana' 'qodana-cli')
 options=('!debug')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/JetBrains/qodana-cli/releases/download/v${pkgver}/qodana_linux_x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/JetBrains/qodana-cli/releases/download/v${pkgver}/qodana_linux_arm64.tar.gz")
-sha256sums_x86_64=('ff11e085677c62441c70f52d40537f2ec30f3c53786debc3ae71f8f1921bfbaf')
-sha256sums_aarch64=('e22d5331aa8f7f237ca36261fb39905862d727cd680711ad633f134aa70d4417')
+sha256sums_x86_64=('1e44b08a7dee25a0140bc334a12ca4456b29e01b903982befd88cea315aca5e5')
+sha256sums_aarch64=('2b6ad51876d9cdd5b72f3312a990314c2ee020bac16c6de1c67c2f4afa2e55d4')
 
 package() {
     install -Dm755 "${srcdir}/qodana" "${pkgdir}/usr/bin/qodana"
