@@ -1,6 +1,6 @@
 pkgbase = reostream-bin
 	pkgdesc = Reolink camera proxy serving RTSP and HTTP for NVRs
-	pkgver = 0.2.21
+	pkgver = 0.2.22
 	pkgrel = 1
 	url = https://github.com/VoltTech21/reostream
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = reostream-bin
 	provides = reostream
 	conflicts = reostream
 	options = !debug
-	source = reostream-bin-0.2.21-LICENSE::https://raw.githubusercontent.com/VoltTech21/reostream/v0.2.21/LICENSE
+	source = reostream-bin-0.2.22-LICENSE::https://raw.githubusercontent.com/VoltTech21/reostream/v0.2.22/LICENSE
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
-	source_x86_64 = reostream-bin-0.2.21-x86_64::https://github.com/VoltTech21/reostream/releases/download/v0.2.21/reostream-linux-amd64
-	sha256sums_x86_64 = a35d95d24e1b3aed3ea84f98ab8beff8ce138f368b675fa8c062af1415b493a4
-	source_aarch64 = reostream-bin-0.2.21-aarch64::https://github.com/VoltTech21/reostream/releases/download/v0.2.21/reostream-linux-arm64
-	sha256sums_aarch64 = dcc186221624715474ed2696eb6b81edb0ee1b4431634948571491a329dfe3db
+	source_x86_64 = reostream-bin-0.2.22-x86_64::https://github.com/VoltTech21/reostream/releases/download/v0.2.22/reostream-linux-amd64
+	sha256sums_x86_64 = e2f77a00b315e51cf629fe6a18d0b7a3bc0cf19d96b48b615af563f902475bdc
+	source_aarch64 = reostream-bin-0.2.22-aarch64::https://github.com/VoltTech21/reostream/releases/download/v0.2.22/reostream-linux-arm64
+	sha256sums_aarch64 = c1eae36de77a88f13c695c109c827d96e7f77dbec148c1c99d328181a79186f7
 
 pkgname = reostream-bin
