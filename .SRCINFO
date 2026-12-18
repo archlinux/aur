@@ -1,6 +1,6 @@
 pkgbase = mihomo-party-git
 	pkgdesc = Another Mihomo GUI.
-	pkgver = 2.0.5.r33.g8ca28864
+	pkgver = 2.0.5.r55.g6281313c
 	pkgrel = 1
 	url = https://github.com/mihomo-party-org/mihomo-party
 	install = mihomo-party.install
@@ -9,6 +9,7 @@ pkgbase = mihomo-party-git
 	license = GPL3
 	makedepends = nodejs
 	makedepends = pnpm
+	makedepends = cargo
 	makedepends = jq
 	makedepends = libxcrypt-compat
 	depends = gtk3
