@@ -1,6 +1,6 @@
 # Maintainer: Philipp Wagner <philipp@wagnersnetz.de>
 pkgname=kst4contest-git
-pkgver=1.50.0.r388.g8695eadc
+pkgver=1.50.0.r456.g259ba27a
 pkgrel=1
 pkgdesc="ON4KST Chat Client for VHF/UHF contest operation (git)"
 arch=('x86_64')
@@ -41,12 +41,20 @@ build() {
     # cache, every dependency added since the last local build broke the package.
     export GRADLE_USER_HOME="${srcdir}/gradle-home"
 
+    # -PpackageType and -PappVersion feed the in-app update (#61): an Arch package
+    # is updated by pacman, so the app only points there. A git build reports
+    # <composePackageVersion>-git.<sha7>.
+    local _appversion
+    _appversion="$(grep -m1 '^composePackageVersion=' gradle.properties | cut -d= -f2)-git.$(git rev-parse --short=7 HEAD)"
+
     # The Java toolchain, and with it jpackage, would otherwise pick any JDK 21 it
     # finds in /usr/lib/jvm, the system one included.
     ./gradlew --no-daemon -S \
         -Porg.gradle.java.installations.auto-detect=false \
         -Porg.gradle.java.installations.auto-download=false \
         -Porg.gradle.java.installations.paths="${JAVA_HOME}" \
+        -PpackageType=linux-arch \
+        "-PappVersion=${_appversion}" \
         :app-desktop:createDistributable
 
     # package() reads dist/KST4Contest. Application name, icon and the JDK
