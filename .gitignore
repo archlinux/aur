@@ -1,0 +1,8 @@
+# Ignore everything
+*
+
+# Whitelist specific files or directories
+!.gitignore
+!PKGBUILD
+!.SRCINFO
+!minisign.pub
