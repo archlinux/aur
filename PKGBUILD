@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=kurocat-bin
-pkgver=1.9.0
+pkgver=1.9.1
 pkgrel=1
 pkgdesc="Ultra-lightweight keyboard & mouse desktop cat pet, with full-state key capture and 2.5D head tracking"
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ source_x86_64=("${_deb_x86_64}::https://github.com/chanke17/KuroCat/releases/dow
 source_aarch64=("${_deb_aarch64}::https://github.com/chanke17/KuroCat/releases/download/v${pkgver}/KuroCat-Linux-arm64.deb")
 noextract=("${_deb_x86_64}" "${_deb_aarch64}")
 sha256sums=('58bfcd4bbdaf17f433e1fee161351e6ca4135d18ae2d46178eafabb0d5a56be9')
-sha256sums_x86_64=('626d27602679f5f73fadc858f89689645673ccadea7d515bacc93d0b97a9e30c')
-sha256sums_aarch64=('c5007c4627a8370b42a545c2eba6beb28d289472ba875b676840be97bf4b030c')
+sha256sums_x86_64=('68367384e08b9705bbc750005a003f99bef0570994e081933ae199cc8e481dd0')
+sha256sums_aarch64=('b19a7b7bdb2ec50a38bfdc4482b29dd9d4099521acf9510eeb4517ae9c1990d8')
 
 package() {
   local deb_var="_deb_${CARCH}"
