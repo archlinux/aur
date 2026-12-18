@@ -3,10 +3,10 @@
 _pkgname="discord-phoenix"
 pkgname="${_pkgname}-sunbird-prerelease-bin"
 pkgver=2.0.101991
-pkgrel=1
-_sunbird_ver="2026.12.14.1351-3317fb429-pre.1797256318"
-_sunbird_rev="3317fb429cc7577b4db40038a862e60a0e5d6776"
-_sunbird_sha256="076b4d4254f1d34e8887a5987e731472e41778a4797f1558ce68a3ca418f8ed4"
+pkgrel=2
+_sunbird_ver="2026.12.17.1810-f215d3acb"
+_sunbird_rev="f215d3acb6178fdba9d79081217a8113791be3b1"
+_sunbird_sha256="bc114102017f279a8ee83a44610e8609402da7943992ecacd6a10280ff1155bb"
 pkgdesc="Discord Phoenix (development channel) with the Sunbird pre-release runtime"
 arch=("x86_64")
 url="https://github.com/sunbird-tools/sunbird"
@@ -72,7 +72,7 @@ options=("!strip" "!debug")
 
 # Upstream manifest: https://discord.com/api/updates/distributions/phoenix/manifests/latest?channel=development&platform=linux&arch=x64
 _distro_url="https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/${pkgver}/full.distro"
-_sunbird_release="https://github.com/sunbird-tools/sunbird/releases/download/prerelease-build"
+_sunbird_release="https://github.com/sunbird-tools/sunbird/releases/download/v0.8.5"
 _sunbird_raw="https://raw.githubusercontent.com/sunbird-tools/sunbird"
 _icon_sizes=(16 22 24 32 48 64 128 256)
 
