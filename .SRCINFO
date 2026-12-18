@@ -1,6 +1,6 @@
 pkgbase = datacraft-bin
 	pkgdesc = Lightweight desktop client for SQL databases (precompiled release)
-	pkgver = 0.22.3
+	pkgver = 0.23.0
 	pkgrel = 1
 	url = https://github.com/javy-fernandez/datacraft
 	arch = x86_64
@@ -39,9 +39,9 @@ pkgbase = datacraft-bin
 	sha256sums = 773fa9c96dd0dbef887e39d0ed6177f141cce4d68e6041df77570aa3702dfa13
 	sha256sums = 4d7d9c95e7d7f2f0ebf76d5e0b344826b74e903a34028ee18ab54bb639e45906
 	sha256sums = 30f0c136e3c88e422d0791acd97238870f9054a9729bc34cf2ff0d4ed8cac4ad
-	source_x86_64 = datacraft-bin-0.22.3-x86_64.tar.gz::https://github.com/javy-fernandez/datacraft/releases/download/v0.22.3/DataCraft-0.22.3-linux-x64.tar.gz
-	sha256sums_x86_64 = eaa9331a4f816c451d83efb767d0d813175da286dd0e37b3cfc3cb02b69ac9ad
-	source_aarch64 = datacraft-bin-0.22.3-aarch64.tar.gz::https://github.com/javy-fernandez/datacraft/releases/download/v0.22.3/DataCraft-0.22.3-linux-arm64.tar.gz
-	sha256sums_aarch64 = 73fe11204a3e223281d5f84cf27dd1602b43c756f6888240a58e977948001363
+	source_x86_64 = datacraft-bin-0.23.0-x86_64.tar.gz::https://github.com/javy-fernandez/datacraft/releases/download/v0.23.0/DataCraft-0.23.0-linux-x64.tar.gz
+	sha256sums_x86_64 = e0253c34cb200908bffda9fe0a6d7e74a5c19e5301c70eeff8fc2d3f35574f39
+	source_aarch64 = datacraft-bin-0.23.0-aarch64.tar.gz::https://github.com/javy-fernandez/datacraft/releases/download/v0.23.0/DataCraft-0.23.0-linux-arm64.tar.gz
+	sha256sums_aarch64 = 6a279a7c277b1477041d2d6ef60fd3f0f5ab6dc4a9ae804b7d13d7d54c664cd7
 
 pkgname = datacraft-bin
