@@ -1,6 +1,6 @@
 # Maintainer: İbrahim Hakkı Ergin <ibrahimh.ergin@gmail.com>
 pkgname=linux-boot-analyzer-bin
-pkgver=1.3.1
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="A terminal UI that analyses boot time and manages systemd services"
 arch=('x86_64' 'aarch64')
@@ -19,8 +19,8 @@ _upstream="linux-boot-analyzer-$pkgver"
 
 source_x86_64=("$url/releases/download/v$pkgver/$_upstream-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/$_upstream-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('04f05b3629a9272dc8c91263e191100fa4ed5a57682e2298906a257f156c33bd')
-sha256sums_aarch64=('c589636d5c0bd86937d418d9044cada92119d64765200d9d9b369b22f28e9ee2')
+sha256sums_x86_64=('df04e12dd632ce7a20a6752c20eb04da9dc9179f7a7d0105f1a6a1721ba10aa6')
+sha256sums_aarch64=('3cc195303607f58d6f59f6b16766c03e735962fe7db5926ce0a6152d5e928b69')
 
 package() {
     install -Dm755 "$srcdir/$_upstream-$_triple/linux-boot-analyzer" \
