@@ -1,6 +1,6 @@
 pkgbase = dotnet-core-10.0-bin
 	pkgver = 10.0.16.sdk405
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.microsoft.com/net/core
 	arch = x86_64
 	arch = armv7h
@@ -17,6 +17,7 @@ pkgbase = dotnet-core-10.0-bin
 pkgname = aspnet-runtime-10.0-bin
 	pkgdesc = The ASP.NET Core runtime (binary)
 	depends = dotnet-runtime-10.0-bin
+	provides = aspnet-runtime=10.0
 	provides = aspnet-runtime=10.0.16
 	provides = aspnet-runtime-10.0
 	conflicts = aspnet-runtime=10.0.16
@@ -34,6 +35,7 @@ pkgname = dotnet-runtime-10.0-bin
 	depends = zlib
 	depends = openssl
 	optdepends = lttng-ust2.12: CoreCLR tracing
+	provides = dotnet-runtime=10.0
 	provides = dotnet-runtime=10.0.16
 	provides = dotnet-runtime-10.0
 	conflicts = dotnet-runtime=10.0.16
@@ -48,6 +50,7 @@ pkgname = dotnet-sdk-10.0-bin
 	depends = dotnet-targeting-pack-10.0-bin
 	depends = netstandard-targeting-pack
 	optdepends = aspnet-targeting-pack-bin: Build ASP.NET Core applications
+	provides = dotnet-sdk=10.0
 	provides = dotnet-sdk=10.0.16.sdk405
 	provides = dotnet-sdk-10.0
 	conflicts = dotnet-sdk=10.0.16.sdk405
@@ -56,6 +59,7 @@ pkgname = dotnet-sdk-10.0-bin
 pkgname = dotnet-targeting-pack-10.0-bin
 	pkgdesc = The .NET Core targeting pack (binary)
 	depends = netstandard-targeting-pack
+	provides = dotnet-targeting-pack=10.0
 	provides = dotnet-targeting-pack=10.0.16
 	provides = dotnet-targeting-pack-10.0
 	conflicts = dotnet-targeting-pack=10.0.16
@@ -64,6 +68,7 @@ pkgname = dotnet-targeting-pack-10.0-bin
 pkgname = aspnet-targeting-pack-10.0-bin
 	pkgdesc = The ASP.NET Core targeting pack (binary)
 	depends = dotnet-targeting-pack-10.0-bin
+	provides = aspnet-targeting-pack=10.0
 	provides = aspnet-targeting-pack=10.0.16
 	provides = aspnet-targeting-pack-10.0
 	conflicts = aspnet-targeting-pack=10.0.16

@@ -12,7 +12,7 @@ pkgname=(
 pkgver=10.0.16.sdk405
 _runtimever=10.0.16
 _sdkver=10.0.405
-pkgrel=1
+pkgrel=2
 arch=('x86_64' 'armv7h' 'aarch64')
 url='https://www.microsoft.com/net/core'
 license=('MIT')
@@ -38,7 +38,7 @@ package_dotnet-runtime-10.0-bin() {
     'openssl'
   )
   optdepends=('lttng-ust2.12: CoreCLR tracing')
-  provides=("dotnet-runtime=${_runtimever}" "dotnet-runtime-10.0")
+  provides=("dotnet-runtime=${_runtimever%.*}" "dotnet-runtime=${_runtimever}" "dotnet-runtime-10.0")
   conflicts=("dotnet-runtime=${_runtimever}" "dotnet-runtime-10.0")
 
   install -dm 755 "${pkgdir}"/usr/share/{dotnet/shared,licenses}
@@ -49,7 +49,7 @@ package_dotnet-runtime-10.0-bin() {
 package_aspnet-runtime-10.0-bin() {
   pkgdesc='The ASP.NET Core runtime (binary)'
   depends=('dotnet-runtime-10.0-bin')
-  provides=("aspnet-runtime=${_runtimever}" "aspnet-runtime-10.0")
+  provides=("aspnet-runtime=${_runtimever%.*}" "aspnet-runtime=${_runtimever}" "aspnet-runtime-10.0")
   conflicts=("aspnet-runtime=${_runtimever}" "aspnet-runtime-10.0")
 
   install -dm 755 "${pkgdir}"/usr/share/{dotnet/shared,licenses}
@@ -67,7 +67,7 @@ package_dotnet-sdk-10.0-bin() {
     'dotnet-targeting-pack-10.0-bin'
     'netstandard-targeting-pack')
   optdepends=('aspnet-targeting-pack-bin: Build ASP.NET Core applications')
-  provides=("dotnet-sdk=${pkgver}" "dotnet-sdk-10.0")
+  provides=("dotnet-sdk=${pkgver%.*.sdk*}" "dotnet-sdk=${pkgver}" "dotnet-sdk-10.0")
   conflicts=("dotnet-sdk=${pkgver}" "dotnet-sdk-10.0")
 
   install -dm 755 "${pkgdir}"/usr/share/{dotnet,licenses}
@@ -82,7 +82,7 @@ package_dotnet-targeting-pack-10.0-bin() {
   depends=(
     'netstandard-targeting-pack'
   )
-  provides=(dotnet-targeting-pack=${_runtimever} dotnet-targeting-pack-10.0)
+  provides=(dotnet-targeting-pack=${_runtimever%.*} dotnet-targeting-pack=${_runtimever} dotnet-targeting-pack-10.0)
   conflicts=(dotnet-targeting-pack=${_runtimever} dotnet-targeting-pack-10.0)
 
   if [ $CARCH = 'x86_64' ]; then msarch=x64;
@@ -99,7 +99,7 @@ package_aspnet-targeting-pack-10.0-bin() {
   depends=(
     'dotnet-targeting-pack-10.0-bin'
   )
-  provides=(aspnet-targeting-pack=${_runtimever} aspnet-targeting-pack-10.0)
+  provides=(aspnet-targeting-pack=${_runtimever%.*} aspnet-targeting-pack=${_runtimever} aspnet-targeting-pack-10.0)
   conflicts=(aspnet-targeting-pack=${_runtimever} aspnet-targeting-pack-10.0)
 
   install -dm 755 "${pkgdir}"/usr/share/{dotnet,dotnet/packs,licenses}
