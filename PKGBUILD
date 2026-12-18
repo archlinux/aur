@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A lightweight internet speed test utility (TUI & command), written in Rust."
 
-pkgver=0.6.3
+pkgver=0.7.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -31,11 +31,11 @@ source=("MAN-${pkgver}.1::${_ghurlraw}/man/${_appname}.1"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
-sha256sums=('51e6fb2aa4cc66dcd336bad4fa840ea83c58c2e819abcd6d74b4dae49d35a1cf'
-            '1691acd7882c90bc4e62a141b12adfeea526baa7f80da23f6fe8382d0a4efd97'
+sha256sums=('8da589048072e6b498c02f94615637b50737e592ca7b2070fdf7b549fd9ebbcb'
+            'd0f567cff36ec7882e51a953d47f9e0206f37c4ee3ced20b76cf66c47dd0833b'
             '1af83de9d86d0c51a0db2443bf3b66cc3e8bb87f849b40b5ef019c37d53c24f6')
-sha256sums_x86_64=('27b94f67e5a54e7347fd79bd8b5c970371080b3a55f86d271d6e782296ecda6b')
-sha256sums_aarch64=('5cd72defb9c32b1ed1a7676a5913103b8abd6e31b27255adb335710bab13c526')
+sha256sums_x86_64=('5b70c55d94c85d30632919e9ecc66a2dfae5f2f2f2bfb39075e9c66eb31f6477')
+sha256sums_aarch64=('20a3c14b368e74caecb735835b687ece20ebd0992964a4a387b60f04c24f5a03')
 
 
 package() {
