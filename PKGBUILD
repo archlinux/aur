@@ -1,6 +1,6 @@
 # Maintainer: kobe-koto <k [at] koto [dot] cc>
 pkgname=preaur-bin
-pkgver=0.0.6
+pkgver=0.0.8
 pkgrel=1
 pkgdesc="PreAUR, build AUR (not only) pkgbuilds ahead of time. (prebuilt binary)"
 arch=('x86_64')
@@ -17,7 +17,7 @@ conflicts=('preaur')
 source=(
   "preaur-v${pkgver}.tar.gz::${url}/releases/download/v${pkgver}/preaur-v${pkgver}.tar.gz"
 )
-sha256sums=('430185a9598741fb4428d8c8d1426deba544ecf1e24ba7473c6cc14260f71f8f')
+sha256sums=('047c23cd1807e887e137f9d99d0fca2a669121497d69715d400448d59e76afd0')
 
 package() {
   local release_dir="$srcdir/preaur-v${pkgver}"
@@ -28,4 +28,10 @@ package() {
   install -Dm644 "$release_dir/docs/man/preaur.1" "$pkgdir/usr/share/man/man1/preaur.1"
   install -Dm644 "$release_dir/docs/man/preaur-config.5" "$pkgdir/usr/share/man/man5/preaur-config.5"
   install -Dm644 "$release_dir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+
+  install -Dm644 "$release_dir/packaging/preaur.sysusers" "$pkgdir/usr/lib/sysusers.d/preaur.conf"
+  install -Dm644 "$release_dir/packaging/preaur.tmpfiles" "$pkgdir/usr/lib/tmpfiles.d/preaur.conf"
+  install -Dm644 "$release_dir/packaging/preaur@.service" "$pkgdir/usr/lib/systemd/system/preaur@.service"
+  install -Dm644 "$release_dir/packaging/preaur@.timer" "$pkgdir/usr/lib/systemd/system/preaur@.timer"
+  install -Dm644 "$release_dir/packaging/preaur.sudoers.example" "$pkgdir/usr/share/doc/$pkgname/preaur.sudoers.example"
 }

@@ -1,6 +1,6 @@
 pkgbase = preaur-bin
 	pkgdesc = PreAUR, build AUR (not only) pkgbuilds ahead of time. (prebuilt binary)
-	pkgver = 0.0.6
+	pkgver = 0.0.8
 	pkgrel = 1
 	url = https://github.com/kobe-koto/preaur
 	arch = x86_64
@@ -11,7 +11,7 @@ pkgbase = preaur-bin
 	depends = base-devel
 	provides = preaur
 	conflicts = preaur
-	source = preaur-v0.0.6.tar.gz::https://github.com/kobe-koto/preaur/releases/download/v0.0.6/preaur-v0.0.6.tar.gz
-	sha256sums = 430185a9598741fb4428d8c8d1426deba544ecf1e24ba7473c6cc14260f71f8f
+	source = preaur-v0.0.8.tar.gz::https://github.com/kobe-koto/preaur/releases/download/v0.0.8/preaur-v0.0.8.tar.gz
+	sha256sums = 047c23cd1807e887e137f9d99d0fca2a669121497d69715d400448d59e76afd0
 
 pkgname = preaur-bin
