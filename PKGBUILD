@@ -3,7 +3,7 @@
 pkgname=tammy-bin
 pkgver=26.12.2
 pkgrel=1
-pkgdesc='Matrix messenger based on Trixnity Messenger'
+pkgdesc='A fast and secure Matrix messenger using Kotlin Multiplatform and Trixnity.'
 arch=('x86_64')
 url='https://tammy.connect2x.de'
 license=('AGPL-3.0-or-later')
