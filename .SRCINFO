@@ -1,0 +1,26 @@
+pkgbase = cozy-studio-bin
+	pkgdesc = Local-first image studio for generating, reviewing and organizing AI images through your agents (prebuilt)
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/gvastethecreator/cozy-studio
+	arch = x86_64
+	license = MIT
+	depends = bash
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = xdg-utils
+	depends = hicolor-icon-theme
+	optdepends = codex: Codex image generation provider
+	provides = cozy-studio=0.3.0
+	conflicts = cozy-studio
+	options = !strip
+	options = !debug
+	source = cozy-studio-0.3.0-linux-x64.zip::https://github.com/gvastethecreator/cozy-studio/releases/download/v0.3.0/Cozy-Studio-linux-x64.zip
+	source = cozy-studio.sh
+	source = cozy-studio.desktop
+	sha256sums = 632cca0008454bd733d0e1cad048eb49e578ae82cd1a271e4a5ddf02430906bb
+	sha256sums = b6ac54f0f4525908e25d581c446a7a08c0e45fca6f30e5137681ba39faa9f437
+	sha256sums = 0ac412b53ff701be94eb28bfd1e88c255a73ef74eba2eb5a7e30177e6ed9e3a7
+
+pkgname = cozy-studio-bin

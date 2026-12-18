@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Cozy Studio
+Comment=Local-first image studio for AI images
+Exec=cozy-studio
+Icon=cozy-studio
+Terminal=true
+Categories=Graphics;
