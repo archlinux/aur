@@ -1,6 +1,6 @@
 pkgbase = python-livekit-protocol
 	pkgdesc = Python protocol stubs for LiveKit.
-	pkgver = 2.0.1
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/livekit/python-sdks/tree/main/livekit-protocol
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = python-livekit-protocol
 	makedepends = python-installer
 	depends = python
 	depends = python-protobuf
-	source = livekit-protocol-2.0.1.tar.gz::https://github.com/livekit/python-sdks/archive/refs/tags/protocol-v2.0.1.tar.gz
-	sha256sums = 0b032c67b3cfbba4b59ff6f3ee5b386f39dda80531330385b8c2af352eeb446a
+	source = livekit-protocol-2.1.0.tar.gz::https://github.com/livekit/python-sdks/archive/refs/tags/protocol-v2.1.0.tar.gz
+	sha256sums = 72c99999598d167aadf7732bdb495eefefc173ffc502b42e10c22bc2db130e60
 
 pkgname = python-livekit-protocol

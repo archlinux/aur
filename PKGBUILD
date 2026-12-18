@@ -2,7 +2,7 @@
 
 _name=livekit-protocol
 pkgname=python-$_name
-pkgver=2.0.1
+pkgver=2.1.0
 pkgrel=1
 pkgdesc='Python protocol stubs for LiveKit.'
 arch=('any')
@@ -15,7 +15,7 @@ makedepends=('python-hatchling'
              'python-build'
              'python-installer')
 source=("$_name-$pkgver.tar.gz::$_repo/archive/refs/tags/protocol-v$pkgver.tar.gz")
-sha256sums=('0b032c67b3cfbba4b59ff6f3ee5b386f39dda80531330385b8c2af352eeb446a')
+sha256sums=('72c99999598d167aadf7732bdb495eefefc173ffc502b42e10c22bc2db130e60')
 
 build() {
   cd "python-sdks-protocol-v$pkgver"
