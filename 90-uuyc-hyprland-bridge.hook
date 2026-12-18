@@ -1,0 +1,9 @@
+[Trigger]
+Operation = Upgrade
+Type = Package
+Target = hyprland
+
+[Action]
+Description = Reminding to rebuild UU Remote Hyprland bridge plugin for new Hyprland ABI...
+When = PostTransaction
+Exec = /usr/bin/printf '\n==> WARNING: hyprland was upgraded. Rebuild your UU Remote Hyprland plugin package (uu-remote-official-bin-hyprland or uu-remote-official-bin-hyprland-patch) and run "hyprctl reload" so the plugin matches the new Hyprland ABI.\n\n'

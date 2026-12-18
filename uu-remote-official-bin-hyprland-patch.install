@@ -1,0 +1,27 @@
+_print_hyprland_setup() {
+  cat <<'EOF'
+==> uuyc-hyprland-bridge installed to:
+      /usr/lib/uuyc-hyprland-bridge/uuyc-hyprland-bridge.so
+
+    Enable it in Hyprland:
+      1) Standard ~/.config/hypr/hyprland.conf:
+           plugin = /usr/lib/uuyc-hyprland-bridge/uuyc-hyprland-bridge.so
+
+      2) Omarchy ~/.config/hypr/hyprland.lua:
+           hl.plugin.load("/usr/lib/uuyc-hyprland-bridge/uuyc-hyprland-bridge.so")
+
+      3) Load immediately in the current session:
+           hyprctl plugin load /usr/lib/uuyc-hyprland-bridge/uuyc-hyprland-bridge.so
+
+    Note: Rebuild this package after any hyprland version upgrade so the C++
+    plugin matches Hyprland's exact ABI hash, then run `hyprctl reload`.
+EOF
+}
+
+post_install() {
+  _print_hyprland_setup
+}
+
+post_upgrade() {
+  printf '%s\n' '==> uuyc-hyprland-bridge upgraded. Run `hyprctl reload` in your Hyprland session to reload the plugin.'
+}
