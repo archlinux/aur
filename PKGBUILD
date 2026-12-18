@@ -9,9 +9,9 @@
 # 程序在包文件夹的 bin/ 里。
 
 pkgname=miyu-tui
-_release=2026.12.3
-pkgver=2026.12.3
-_version=2026.12.3
+_release=2026.12.4
+pkgver=2026.12.4
+_version=2026.12.4
 pkgrel=1
 pkgdesc='Miyu, an AI assistant that runs on your own computer: the terminal interface'
 arch=('x86_64' 'aarch64')
@@ -19,12 +19,12 @@ url='https://github.com/miyu-agent/miyu'
 license=('AGPL-3.0-or-later')
 # 过渡（issue #81）：rc.6 到 rc.10 的 miyu-tui、miyu-agent 要求核心「等于」那一版，paru 一个个升时先装新核心会被已装的旧包拦住。
 # 这里另外声明自己也满足那几个确切的旧版本，旧包在升级途中照样满足；rc.11 起依赖都是 >=，正式版发出以后删掉这几项。
-depends=('miyu-core>=2026.12.3' 'glibc' 'gcc-libs')
+depends=('miyu-core>=2026.12.4' 'glibc' 'gcc-libs')
 options=('!strip' '!debug')
 source_x86_64=("miyu-tui-${_version}-linux-x86_64.tar.gz::${url}/releases/download/v${_release}/tui-${_version}-linux-x86_64.tar.gz")
 source_aarch64=("miyu-tui-${_version}-linux-aarch64.tar.gz::${url}/releases/download/v${_release}/tui-${_version}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('3b8f66cc5beda5f72f56733ae26af9f5b9ebc231e586e386360968a4daa5b1c7')
-sha256sums_aarch64=('7fbf8473d22c6c0b1fd629558d8022194fff427bc6c3818d54797c521019f199')
+sha256sums_x86_64=('1f7ca9e3af4dd8c647a6c28868aea8e8e7bb4d7339b46b28d34b815c7846a32b')
+sha256sums_aarch64=('ca811551e9c70f9766ccd0c790b84bf4f869a3b25d6fbd9ede6228730f8eb054')
 
 package() {
   install -d "${pkgdir}/usr/share/miyu/packages"
