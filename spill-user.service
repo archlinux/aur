@@ -8,7 +8,6 @@ StandardError=journal
 SyslogIdentifier=spill
 SyslogLevelPrefix=true
 ExecStart=/usr/bin/spill serve
-UMask=0077
 Restart=on-failure
 RestartSec=10s
 TimeoutStopSec=120s
