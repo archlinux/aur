@@ -1,6 +1,6 @@
 # Maintainer: Wasylq <wasylq@protonmail.com>
 pkgname=spolia
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Downloads whole albums from file hosts and archives creator pages, with resume'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ replaces=('msd')
 depends=('glibc')
 makedepends=('go>=1.26')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums=('1332ccf5e54313e1e6751a4e43e7d676b1dfdc480e1c1ccfb853de9201defe95')
+sha256sums=('abbc6bd716c8a3dd7d66618d873df51dc253ca960790a76981419c91b07decee')
 
 build() {
     cd "Spolia-${pkgver}"

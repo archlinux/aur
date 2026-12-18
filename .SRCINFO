@@ -1,6 +1,6 @@
 pkgbase = spolia
 	pkgdesc = Downloads whole albums from file hosts and archives creator pages, with resume
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/Anastylosis/Spolia
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = spolia
 	makedepends = go>=1.26
 	depends = glibc
 	replaces = msd
-	source = spolia-0.3.0.tar.gz::https://github.com/Anastylosis/Spolia/archive/v0.3.0.tar.gz
-	sha256sums = 1332ccf5e54313e1e6751a4e43e7d676b1dfdc480e1c1ccfb853de9201defe95
+	source = spolia-0.4.0.tar.gz::https://github.com/Anastylosis/Spolia/archive/v0.4.0.tar.gz
+	sha256sums = abbc6bd716c8a3dd7d66618d873df51dc253ca960790a76981419c91b07decee
 
 pkgname = spolia
