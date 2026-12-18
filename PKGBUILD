@@ -13,9 +13,9 @@
 #   cd libfprint-goodix55b4-milan/packaging/arch && makepkg -si
 
 pkgname=libfprint-goodix55b4
-pkgver=1.94.100.m10
+pkgver=1.94.100.m11
 pkgrel=1
-pkgdesc="libfprint with the Goodix 27c6:55b4/5584 driver using the native Milan matcher"
+pkgdesc="libfprint with the Goodix 27c6:55b4/5584/55a4 driver using the native Milan matcher"
 arch=('x86_64')
 url="https://github.com/TheWeirdDev/libfprint-goodix55b4-milan"
 license=('LGPL-2.1-or-later')
@@ -33,7 +33,7 @@ source=("libfprint::git+https://gitlab.freedesktop.org/libfprint/libfprint.git#c
 # cannot be: this file is part of the tagged tree. RELEASING.md step 6 runs
 # updpkgsums on the AUR copy, which pins the tag's exact content there.
 sha256sums=('18fcee9ffb2adb9ba2ea229850e9266d0bcad2df5fad556beffce6c8ba84f192'
-            'b8c1afc3be02ddb45905ecd38abe76847253fb9b0f426904f49278e70c61a8e3')
+            'a6043423e3b62994e89694751697d9ef7f63f428c5e9ad8211b771f31a8087e6')
 
 _examples=(img-capture enroll verify identify manage-prints)
 
@@ -54,12 +54,14 @@ build() {
 }
 
 check() {
-  # integrate.py must have moved 55b4 from the "unsupported" list to the
-  # goodix55b4 driver. (The autosuspend hwdb itself ships with systemd.)
+  # integrate.py must have moved 55b4/5584/55a4 from the "unsupported" list
+  # to the goodix55b4 driver. (The autosuspend hwdb itself ships with
+  # systemd.)
   grep -q '^usb:v27C6p55B4' libfprint/data/autosuspend.hwdb
   grep -q '^usb:v27C6p5584' libfprint/data/autosuspend.hwdb
-  if grep -qE '0x(55b4|5584)' libfprint/libfprint/fprint-list-udev-hwdb.c; then
-    echo "55b4/5584 still listed as unsupported" >&2
+  grep -q '^usb:v27C6p55A4' libfprint/data/autosuspend.hwdb
+  if grep -qE '0x(55b4|5584|55a4)' libfprint/libfprint/fprint-list-udev-hwdb.c; then
+    echo "55b4/5584/55a4 still listed as unsupported" >&2
     return 1
   fi
   meson test -C build --print-errorlogs
