@@ -2,14 +2,16 @@
 # Built from a release's source. The release workflow (.github/workflows/release.yml) fills in
 # pkgver and the checksum for each tag; beam-tv-bin is the same package, prebuilt.
 pkgname=beam-tv
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Beam: control LG, Samsung, Android/Google, Chromecast and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux"
 arch=('x86_64' 'aarch64')
 url="https://github.com/eyadsibai/beam-tv"
 license=('MIT')
-depends=('python' 'uv' 'jq' 'bash' 'ffmpeg' 'yt-dlp' 'iproute2')
+depends=('ffmpeg')
 optdepends=(
+  'yt-dlp: list YouTube search results and cast web links requiring extraction'
+  'iproute2: fallback neighbour MAC lookup for Wake-on-LAN and discovery'
   'avahi: find LG TVs automatically (LGwebOSTV.local)'
   'sunshine: use the TV as a wireless Hyprland monitor (tv-screen)'
   'hyprland: wireless monitor (tv-screen)'
@@ -21,17 +23,19 @@ optdepends=(
   'soco-cli: beam sonos commands beyond volume, mute and playback'
 )
 makedepends=('go')
+# Go parity and simulator tests still use these; the installed program does not.
+checkdepends=('python' 'jq' 'iproute2' 'openssl' 'dbus')
 conflicts=('beam-tv-git' 'beam-tv-bin')
 install=beam-tv.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('5acdebca5858750269b27d24ddf552f2e067fb7eb5646c676b78865c76f1fbba')
+sha256sums=('c1ac9afed8c5713bd59457250646c860396310aaca94cff932c968b562616e39')
 
 build() {
   cd "$pkgname-$pkgver/core"
   # Arch's Go packaging guidelines: the system's flags, a PIE, no network
   export CGO_CPPFLAGS="${CPPFLAGS}" CGO_CFLAGS="${CFLAGS}" CGO_CXXFLAGS="${CXXFLAGS}" CGO_LDFLAGS="${LDFLAGS}"
   export GOFLAGS="-buildmode=pie -trimpath -ldflags=-linkmode=external -mod=readonly -modcacherw"
-  go build -o beam-core ./cmd/beam-core
+  go build -o beam ./cmd/beam
 }
 
 check() {
@@ -43,5 +47,5 @@ check() {
 
 package() {
   cd "$pkgname-$pkgver"
-  bash packaging/aur/install-files.sh "$pkgdir" core/beam-core "$pkgname"
+  bash packaging/aur/install-files.sh "$pkgdir" core/beam "$pkgname"
 }
