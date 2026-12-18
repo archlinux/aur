@@ -6,7 +6,7 @@ pkgver=150.0.14.api1.21.r1237.007a9cfd
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/JetBrains/jcef"
-license=('BSD')
+license=('BSD-3-Clause')
 depends=('java-runtime' 'libxcursor' 'at-spi2-atk' 'libxkbcommon' 'libxcomposite' 'mesa' 'libcups' 'pango' 'libxrandr' 'alsa-lib' 'nss' 'libxdamage')
 makedepends=('jdk21-openjdk' 'cmake' 'git' 'ninja' 'python' 'ant' 'unzip' 'zip')
 source=("git+$url.git#branch=dev")
