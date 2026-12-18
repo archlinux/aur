@@ -5,7 +5,7 @@
 
 pkgname=mingw-w64-rav1e
 pkgver=0.8.1
-pkgrel=1
+pkgrel=2
 pkgdesc='An AV1 encoder focused on speed and safety (mingw-w64)'
 arch=(any)
 url=https://github.com/xiph/rav1e/
@@ -45,9 +45,6 @@ prepare() {
   else
     export PATH="/opt/rust/bin:${PATH}"
   fi
-  if [[ ! -d "${CARGO_HOME}" ]] ; then
-    export CARGO_HOME="/opt/rust/cargo"
-  fi
 
   for _arch in ${_architectures}; do
     if [[ ${_arch} = i686-w64-mingw32 ]] ; then
@@ -74,9 +71,6 @@ build() {
     export PATH="${RUST_PATH}:${PATH}"
   else
     export PATH="/opt/rust/bin:${PATH}"
-  fi
-  if [[ ! -d "${CARGO_HOME}" ]] ; then
-    export CARGO_HOME="/opt/rust/cargo"
   fi
 
   cd "${srcdir}/rav1e"
@@ -114,9 +108,6 @@ check() {
   else
     export PATH="/opt/rust/bin:${PATH}"
   fi
-  if [[ ! -d "${CARGO_HOME}" ]] ; then
-    export CARGO_HOME="/opt/rust/cargo"
-  fi
 
   cd "${srcdir}/rav1e"
   for _arch in ${_architectures}; do
@@ -142,9 +133,6 @@ package() {
     export PATH="${RUST_PATH}:${PATH}"
   else
     export PATH="/opt/rust/bin:${PATH}"
-  fi
-  if [[ ! -d "${CARGO_HOME}" ]] ; then
-    export CARGO_HOME="/opt/rust/cargo"
   fi
 
   cd "${srcdir}/rav1e"
