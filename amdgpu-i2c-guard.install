@@ -1,0 +1,17 @@
+# amdgpu-i2c-guard is Copyright (C) 2026 by Eugene Flanagin. Licensed under GPL-3.0-or-later.
+
+post_install() {
+	udevadm control --reload 2>/dev/null || true
+	udevadm trigger --subsystem-match=i2c-dev --action=change || true
+}
+
+post_upgrade() {
+	post_install
+}
+
+post_remove() {
+	udevadm control --reload 2>/dev/null || true
+	udevadm trigger --subsystem-match=i2c-dev --action=change || true
+	echo "amdgpu-i2c-guard removed: the udev trigger re-runs the rules, so access comes back right away"
+	echo "(at the latest at the next login or reboot)."
+}

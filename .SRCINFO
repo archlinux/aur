@@ -1,0 +1,15 @@
+pkgbase = amdgpu-i2c-guard
+	pkgdesc = Make unsafe AMD GPU i2c buses root-only; keep HDMI/DVI DDC and DP aux usable
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/eugenesflanagin-spec/amdgpu-i2c-guard
+	install = amdgpu-i2c-guard.install
+	arch = any
+	license = GPL-3.0-or-later
+	depends = sh
+	depends = acl
+	depends = systemd
+	source = amdgpu-i2c-guard-0.1.0.tar.gz::https://github.com/eugenesflanagin-spec/amdgpu-i2c-guard/archive/v0.1.0.tar.gz
+	sha256sums = 39c85160baddc4993b8b2785b4abfe7a84f81a948a511a14c61b1ea64111e421
+
+pkgname = amdgpu-i2c-guard
