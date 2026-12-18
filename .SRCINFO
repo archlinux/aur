@@ -1,6 +1,6 @@
 pkgbase = immich
 	pkgdesc = Self-hosted photos and videos backup tool
-	pkgver = 3.4.3
+	pkgver = 4.0.0
 	pkgrel = 1
 	url = https://github.com/immich-app/immich
 	arch = x86_64
@@ -10,9 +10,11 @@ pkgbase = immich
 	makedepends = pnpm
 	makedepends = ts-node
 	makedepends = mise
+	makedepends = rust
+	makedepends = nasm
 	depends = redis
 	depends = postgresql>=14
-	depends = nodejs>=22
+	depends = nodejs>=24
 	depends = vectorchord>=0.3
 	depends = vectorchord<2
 	depends = zlib
@@ -42,7 +44,7 @@ pkgbase = immich
 	depends = brotli
 	depends = perl-io-compress-brotli
 	depends = highway
-	source = immich-3.4.3.tar.gz::https://github.com/immich-app/immich/archive/refs/tags/v3.4.3.tar.gz
+	source = immich-4.0.0.tar.gz::https://github.com/immich-app/immich/archive/refs/tags/v4.0.0.tar.gz
 	source = postgres-path.patch
 	source = sh-serverhome.patch
 	source = sharp.patch
@@ -56,9 +58,9 @@ pkgbase = immich
 	source = https://download.geonames.org/export/dump/admin2Codes.txt
 	source = https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson
 	source = https://download.geonames.org/export/dump/countryInfo.txt
-	b2sums = 23f86d1d2624a40252797663194a2ae7681ae6801693690d1d3f42b97150ad5e516b576c81ba03da542116f6d3db6757007c6b484b17b1dbc8a21818669103ec
+	b2sums = 536d2d7e55e245defb4d340c3ea097643708a7500347d8db68fda9dd3ade880e4763ec86bf966a40e977ae1b9932fc9dcae4c704208eb13f2d3dfaccaa1be531
 	b2sums = 6c8decad88b49a2d62c1ffbcc682c26250e459c0205f2e300973a837578841d896a51dfabf9ec8a4bc288e966303cf32dae02cebb9f78fdad807b07b3fd410c6
-	b2sums = 2d94fcc21861067920f0df1e6e5ac74b4413515777b204070c5d8fc01026c54e993e4eff65dabeb3629ee24d238a1a52793c061947009ddac5f0ebf64a58312d
+	b2sums = 09ba1fa398a11b7df37b34914647e0dad6e045036b404704f86dad403d0ab1cc2cde4ba08c4b7b337bb04450842459f1d1cc949568cba36dc825cf34160a8ab4
 	b2sums = 48cf0c345047b50831f1f5a4fc0f5478aedddc50c6d62faf4205a6a093213a402e15567594a10987c9a97fb69f47894835409a9461d0cda9bf579e25e0d0e42b
 	b2sums = 1c3dd54673a3f27cc1cdf9ff6767b99396144555689c69b70c050719195120b407a8018512df54aafb591d5bc05aff1b5d7d3135434428251fa239e58f695142
 	b2sums = c6071ce12cc719a6bf33d9486f54648edb62c710b216181524fef9a9fec26cf9ced6d65a3433b2af941e75b03fc4b261d5e901a7f736de29b0b98192df59fdd2

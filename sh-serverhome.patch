@@ -1,17 +1,19 @@
 --- a/server/bin/start.sh
 +++ b/server/bin/start.sh
-@@ -15,13 +15,8 @@
+@@ -15,6 +15,7 @@
  
  log_message "Initializing Immich $IMMICH_SOURCE_REF"
  
 -lib_path="/usr/lib/$(arch)-linux-gnu/libmimalloc.so.3"
--if [ -f "$lib_path" ]; then
--  export LD_PRELOAD="$lib_path"
--else
--  echo "skipping libmimalloc - path not found $lib_path"
--fi
--SERVER_HOME="$(readlink -f "$(dirname "$0")/..")"
 +export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/usr/lib/jellyfin-ffmpeg/lib"
++lib_path="/usr/lib/libmimalloc.so.3"
+ if [ -f "$lib_path" ]; then
+   export LD_PRELOAD="$lib_path"
+@@ -26,7 +27,7 @@
+ else
+   echo "skipping libmimalloc - path not found $lib_path"
+ fi
+-SERVER_HOME="$(readlink -f "$(dirname "$0")/..")"
 +SERVER_HOME="/usr/lib/immich/app/server"
  
  read_file_and_export() {

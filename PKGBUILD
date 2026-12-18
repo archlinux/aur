@@ -8,13 +8,13 @@
 pkgbase=immich
 pkgname=('immich-server' 'immich-cli')
 pkgrel=1
-pkgver=3.4.3
+pkgver=4.0.0
 pkgdesc='Self-hosted photos and videos backup tool'
 url='https://github.com/immich-app/immich'
 license=('AGPL-3.0-only')
 arch=(x86_64 aarch64)
 # ts-node required for CLI
-makedepends=('git' 'pnpm' 'ts-node' 'mise')
+makedepends=('git' 'pnpm' 'ts-node' 'mise' 'rust' 'nasm')
 
 # combination of server/CLI deps, see split package functions
 # for individual deps and commentary
@@ -22,7 +22,7 @@ makedepends=('git' 'pnpm' 'ts-node' 'mise')
 # dependencies generated from base-images repository
 # https://github.com/immich-app/base-images/blob/main/server/Dockerfile
 # 1.101.0-2: liborc dep found to be not required
-depends=('redis' 'postgresql>=14' 'nodejs>=22'
+depends=('redis' 'postgresql>=14' 'nodejs>=24'
 	'vectorchord>=0.3' 'vectorchord<2'  # server/src/constants.ts
 	'zlib'
 	'glib2'
@@ -76,9 +76,9 @@ source=("${pkgbase}-${pkgver}.tar.gz::https://github.com/immich-app/immich/archi
 	'https://download.geonames.org/export/dump/admin2Codes.txt'
 	'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson'
 	'https://download.geonames.org/export/dump/countryInfo.txt')
-b2sums=('23f86d1d2624a40252797663194a2ae7681ae6801693690d1d3f42b97150ad5e516b576c81ba03da542116f6d3db6757007c6b484b17b1dbc8a21818669103ec'
+b2sums=('536d2d7e55e245defb4d340c3ea097643708a7500347d8db68fda9dd3ade880e4763ec86bf966a40e977ae1b9932fc9dcae4c704208eb13f2d3dfaccaa1be531'
         '6c8decad88b49a2d62c1ffbcc682c26250e459c0205f2e300973a837578841d896a51dfabf9ec8a4bc288e966303cf32dae02cebb9f78fdad807b07b3fd410c6'
-        '2d94fcc21861067920f0df1e6e5ac74b4413515777b204070c5d8fc01026c54e993e4eff65dabeb3629ee24d238a1a52793c061947009ddac5f0ebf64a58312d'
+        '09ba1fa398a11b7df37b34914647e0dad6e045036b404704f86dad403d0ab1cc2cde4ba08c4b7b337bb04450842459f1d1cc949568cba36dc825cf34160a8ab4'
         '48cf0c345047b50831f1f5a4fc0f5478aedddc50c6d62faf4205a6a093213a402e15567594a10987c9a97fb69f47894835409a9461d0cda9bf579e25e0d0e42b'
         '1c3dd54673a3f27cc1cdf9ff6767b99396144555689c69b70c050719195120b407a8018512df54aafb591d5bc05aff1b5d7d3135434428251fa239e58f695142'
         'c6071ce12cc719a6bf33d9486f54648edb62c710b216181524fef9a9fec26cf9ced6d65a3433b2af941e75b03fc4b261d5e901a7f736de29b0b98192df59fdd2'
@@ -119,6 +119,8 @@ build() {
 	export IMMICH_BUILD="${pkgver}-arch${pkgrel}@${TIME}"  # build ID
 
 	pnpm --filter @immich/sdk --filter @immich/plugin-sdk build
+	pnpm --filter @immich/native-core install --frozen-lockfile
+	pnpm --filter @immich/native-core build
 
 	# build server
 	## add a flag to pnpm --filter immich build to make swagger plugin work
