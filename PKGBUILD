@@ -1,9 +1,9 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from SubQ Savant 1.4 Free.
+# Created with assistance from DeepSeek V4.1 Flash.
 
 pkgname=pake-cli
 pkgver=3.22.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Turn any webpage into a desktop app with one command (Tauri/Rust-based CLI)"
 arch=('any')
 url="https://github.com/tw93/Pake"
@@ -78,8 +78,13 @@ _usr_ver=$(node -p "require('$PAKE_USER_DIR/package.json').version" 2>/dev/null)
 
 if [[ "$_sys_ver" != "$_usr_ver" ]]; then
     echo "pake-cli: updating working directory to version $_sys_ver ..."
-    rm -rf "$PAKE_USER_DIR"
-    cp -r "$PAKE_SYS_DIR" "$PAKE_USER_DIR"
+    # do not rm -rf the whole user dir: only refresh the files owned by the
+    # package, leaving anything else the user keeps there untouched
+    mkdir -p "$PAKE_USER_DIR"
+    cp -r "$PAKE_SYS_DIR/dist"      "$PAKE_USER_DIR/dist"
+    cp -r "$PAKE_SYS_DIR/src-tauri" "$PAKE_USER_DIR/src-tauri"
+    cp -r "$PAKE_SYS_DIR/node_modules" "$PAKE_USER_DIR/node_modules"
+    cp "$PAKE_SYS_DIR/package.json" "$PAKE_USER_DIR/package.json"
 
     # Fix: D-Bus identifier segments must not start with a digit.
     # pake generates identifiers like com.pake.9fd638 which causes a panic.
