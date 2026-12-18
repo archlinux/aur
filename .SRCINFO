@@ -1,6 +1,6 @@
 pkgbase = tune-server
 	pkgdesc = self-hosted multi-room music server in Rust: local library (FLAC/DSD) + Qobuz/Tidal/Deezer to DLNA/UPnP, Chromecast, AirPlay
-	pkgver = 1.0.0.rc18.1
+	pkgver = 1.0.0.rc19
 	pkgrel = 1
 	url = https://mozaiklabs.fr/
 	install = tune-server.install
@@ -25,9 +25,9 @@ pkgbase = tune-server
 	sha256sums = 57cc779089fdd19aae126c1bf6d3257af48d34c4bf6f4f16ae0f77a532f61a60
 	sha256sums = ea2a97dca78b25341876c1d62b66a9561a7fd40197137b0e104c565b25d59cf4
 	sha256sums = 6e7a92685d8020446dd929c6da56a69f5d2e82d40d90cf82c43607b559943396
-	source_x86_64 = https://download.tune.audio/1.0.0-rc18.1/tune-server-v1.0.0-rc18.1-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 1a6adbc7e8dab808dd0dec3c608e420d90ab471eeb9c74514b89e0d9e57b46aa
-	source_aarch64 = https://download.tune.audio/1.0.0-rc18.1/tune-server-v1.0.0-rc18.1-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 9ac92c61e44f7730bbe9800610344a2cda86b376fccdf9be89a6666d5e9332af
+	source_x86_64 = https://download.tune.audio/1.0.0-rc19/tune-server-v1.0.0-rc19-linux-x86_64.tar.gz
+	sha256sums_x86_64 = ae313aa268b01a6a2c1df31bc979ed7e3837d5dbb5804fbdba172033f7302449
+	source_aarch64 = https://download.tune.audio/1.0.0-rc19/tune-server-v1.0.0-rc19-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 4c3e132cc8ef6e08c40fe206b1ddafb13e8debc4bdf8b0e2630c9705e8fde7c5
 
 pkgname = tune-server
