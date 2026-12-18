@@ -1,6 +1,6 @@
 pkgbase = andbible-dev-bin
 	pkgdesc = Offline Bible study app (beta channel)
-	pkgver = 6.0.1293
+	pkgver = 6.0.1294
 	pkgrel = 1
 	url = https://andbible.org
 	arch = x86_64
@@ -45,7 +45,7 @@ pkgbase = andbible-dev-bin
 	conflicts = andbible
 	options = !strip
 	options = !debug
-	source = https://github.com/AndBible/and-bible/releases/download/beta-1293/andbible-desktop-beta-1293-amd64.deb
-	sha256sums = c9bd5db5a49626c399cb97df1d721a075fbd1e1bb51a9796ec906d2febe675e4
+	source = https://github.com/AndBible/and-bible/releases/download/production-1294/andbible-desktop-production-1294-amd64.deb
+	sha256sums = 2dafbce401c5913d4c73043aa92c696fc8e29de5112ffb9cdc99c3767bed01fb
 
 pkgname = andbible-dev-bin

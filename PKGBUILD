@@ -2,10 +2,10 @@
 
 pkgname=andbible-dev-bin
 _pkgname=andbible
-pkgver=6.0.1293
+pkgver=6.0.1294
 pkgrel=1
 # Upstream tags releases as <channel>-<build>, e.g. beta-1257.
-_channel=beta
+_channel=production
 _build=${pkgver##*.}
 pkgdesc='Offline Bible study app (beta channel)'
 arch=('x86_64')
@@ -27,7 +27,7 @@ conflicts=("$_pkgname")
 # Prebuilt jpackage image with its own Java runtime and Chromium (CEF).
 options=('!strip' '!debug')
 source=("https://github.com/AndBible/and-bible/releases/download/${_channel}-${_build}/${_pkgname}-desktop-${_channel}-${_build}-amd64.deb")
-sha256sums=('c9bd5db5a49626c399cb97df1d721a075fbd1e1bb51a9796ec906d2febe675e4')
+sha256sums=('2dafbce401c5913d4c73043aa92c696fc8e29de5112ffb9cdc99c3767bed01fb')
 
 package() {
   bsdtar -xf data.tar.xz -C "$pkgdir"
