@@ -1,7 +1,7 @@
 # Maintainer: tee < teeaur at duck dot com >
 _pkgname=WasmEdge
 pkgname=wasmedge-bin
-pkgver=0.18.2
+pkgver=0.19.0
 pkgrel=1
 pkgdesc="WasmEdge is a lightweight, high-performance, and extensible WebAssembly runtime"
 arch=(x86_64 aarch64)
@@ -14,15 +14,15 @@ source=("$_url/raw/$pkgver/LICENSE")
 source_x86_64=("$_url/releases/download/$pkgver/$_pkgname-$pkgver-manylinux_2_28_x86_64.tar.xz")
 source_aarch64=("$_url/releases/download/$pkgver/$_pkgname-$pkgver-manylinux_2_28_aarch64.tar.xz")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('eb2d257915948bcdaa0b9a3c913648cea4b4fd0d9d7e149e999aadb19df89926')
-sha256sums_aarch64=('ec086b1de79b7c4c40196ec3e754663ff828da165c58a608d55cc3e4e7f26771')
+sha256sums_x86_64=('0fb281de151acb18d07dacf2804032f15c8f060ae877a62ebcc06e3afa933fa0')
+sha256sums_aarch64=('55d95b009b4de69ced5d13d2ca28b847f71b5e67b75c58ec0e2cb92770c647bd')
 
 package() {
-    install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/${_pkgname,,}/"
-    install -Dm755 "bin/${_pkgname,,}" -t "$pkgdir/usr/bin/"
-    install -Dm755 "bin/${_pkgname,,}c" -t "$pkgdir/usr/bin/"
+    _pkgname=${_pkgname,,}
+    install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$_pkgname/"
+    install -Dm755 bin/* -t "$pkgdir/usr/bin/"
     install -Dm755 lib64/libwasmedge.so.0.1.1 -t "$pkgdir/usr/lib/"
     cp -d lib64/libwasmedge.so -t "$pkgdir/usr/lib/"
     cp -d lib64/libwasmedge.so.0 -t "$pkgdir/usr/lib/"
-    install -D "include/${_pkgname,,}"/* -t "$pkgdir/usr/include/"
+    install -D "include/$_pkgname"/* -t "$pkgdir/usr/include/"
 }
