@@ -1,6 +1,6 @@
 pkgbase = abu-bin
 	pkgdesc = Lets AI agents work in your real browser: the host, command line and MCP server for the Auren Browser Use extension
-	pkgver = 0.1.1
+	pkgver = 0.1.3
 	pkgrel = 1
 	url = https://github.com/kvm404/auren-browser-use
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = abu-bin
 	provides = abu
 	conflicts = abu
 	options = !debug
-	source = abu-v0.1.1-x86_64-linux.tar.gz::https://github.com/kvm404/auren-browser-use/releases/download/v0.1.1/abu-v0.1.1-x86_64-linux.tar.gz
-	sha256sums = 7f5bee221f364f947ee6a40f42e8f7ba749fdf7a6e801a99e6063677ad3d0b65
+	source = abu-v0.1.3-x86_64-linux.tar.gz::https://github.com/kvm404/auren-browser-use/releases/download/v0.1.3/abu-v0.1.3-x86_64-linux.tar.gz
+	sha256sums = fc69264834c6bc296582ef12e50c5617ddd70cd65d79b16b440163e74e15a209
 
 pkgname = abu-bin

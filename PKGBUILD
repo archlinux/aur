@@ -5,7 +5,7 @@
 # the AUR. The extension is inside the binary: `abu setup <browser>` unpacks it.
 
 pkgname=abu-bin
-pkgver=0.1.1
+pkgver=0.1.3
 pkgrel=1
 pkgdesc='Lets AI agents work in your real browser: the host, command line and MCP server for the Auren Browser Use extension'
 arch=('x86_64')
@@ -16,7 +16,7 @@ depends=('glibc' 'gcc-libs')
 provides=('abu')
 conflicts=('abu')
 source=("abu-v$pkgver-x86_64-linux.tar.gz::$url/releases/download/v$pkgver/abu-v$pkgver-x86_64-linux.tar.gz")
-sha256sums=('7f5bee221f364f947ee6a40f42e8f7ba749fdf7a6e801a99e6063677ad3d0b65')
+sha256sums=('fc69264834c6bc296582ef12e50c5617ddd70cd65d79b16b440163e74e15a209')
 
 package() {
   cd "abu-v$pkgver-x86_64-linux"
