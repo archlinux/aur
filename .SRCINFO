@@ -1,12 +1,13 @@
 pkgbase = decky-loader
 	pkgdesc = Unofficial Arch build of Decky Loader, a homebrew plugin launcher for the Steam Deck.
-	pkgver = 3.3.1
+	pkgver = 4.0.0
 	pkgrel = 1
 	url = https://github.com/SteamDeckHomebrew/decky-loader
 	arch = x86_64
 	license = GPL-2.0-only
 	makedepends = pnpm
 	makedepends = python-poetry
+	makedepends = nodejs
 	depends = python
 	depends = python-aiohttp
 	depends = python-aiohttp-jinja2
@@ -18,10 +19,10 @@ pkgbase = decky-loader
 	depends = python-setproctitle
 	provides = decky-loader
 	conflicts = decky-loader
-	source = decky-loader-3.3.1.tar.gz::https://github.com/SteamDeckHomebrew/decky-loader/archive/v3.3.1.tar.gz
+	source = decky-loader-4.0.0.tar.gz::https://github.com/SteamDeckHomebrew/decky-loader/archive/v4.0.0.tar.gz
 	source = decky-loader@.service
 	source = decky-loader-helper
-	sha256sums = 8c102ef54c7be4b2505564850e865c124f85712e5636b164bc73134ecf0a5813
+	sha256sums = a1ace9ed37241900dad70f54373ecab473cabb4bb695eaf770e6a0cc7580cba9
 	sha256sums = 902c18ea31d3bfbbfa9cf38c3f4c60d04c4108c68d68f203a71399854181e255
 	sha256sums = 57ad5807a25f39777569982a632a87bce41c5b25d25f3a82168a14cced359f48
 
