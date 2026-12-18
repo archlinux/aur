@@ -1,0 +1,17 @@
+pkgbase = fortune-mod-blue-cliff
+	pkgdesc = The Blue Cliff Record (Hekiganroku / Biyan Lu) kōans and commentary reader for fortune-mod
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://gitlab.com/bodhi.zazen/blue-cliff-record
+	arch = any
+	license = GPL-3.0-or-later
+	depends = fortune-mod
+	depends = python
+	depends = tk
+	depends = poppler
+	optdepends = zenity: alternative plain-text dialog frontend
+	optdepends = noto-fonts-cjk: CJK brush-serif rendering for 碧巌録 header
+	source = fortune-mod-blue-cliff-1.0.0.tar.gz::https://gitlab.com/bodhi.zazen/blue-cliff-record/-/archive/v1.0.0/blue-cliff-record-v1.0.0.tar.gz
+	sha256sums = 73f7abb3a8ea832dc1d07bca557f7a7ed95410fde5437b04a443ef8e47880451
+
+pkgname = fortune-mod-blue-cliff
