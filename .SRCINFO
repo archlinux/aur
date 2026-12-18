@@ -1,8 +1,8 @@
 pkgbase = app-adw-ding
 	pkgdesc = Desktop icons application for Wayland with GNOME Shell 50, 51 integration
-	pkgver = 100.23
+	pkgver = 100.34
 	pkgrel = 1
-	url = https://extensions.gnome.org/extension/5263/gtk4-desktop-icons-ng-ding
+	url = https://gitlab.com/smedius/desktop-icons-ng
 	install = adw-ding.install
 	arch = any
 	license = GPL3
@@ -36,7 +36,7 @@ pkgbase = app-adw-ding
 	conflicts = gnome-shell-extension-desktop-icons
 	conflicts = gnome-shell-extension-gtk4-desktop-icons-ng
 	backup = etc/apparmor.d/adw-desktop-icons
-	source = git+https://gitlab.com/smedius/desktop-icons-ng.git#commit=2fd75dec0f521a1d32ddd44178d5e52561cbb8a3
+	source = git+https://gitlab.com/smedius/desktop-icons-ng.git#commit=4a340d1741a961f4973cacd13534790f220c8e44
 	sha256sums = SKIP
 
 pkgname = app-adw-ding

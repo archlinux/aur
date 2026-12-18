@@ -1,0 +1,14 @@
+# makepkg source checkout, build output, and package staging
+/src/
+/pkg/
+/build/
+/desktop-icons-ng/
+
+# Built binary/source packages and their signatures (all compression formats)
+*.pkg.tar
+*.pkg.tar.*
+*.src.tar
+*.src.tar.*
+
+# Build logs
+*.log
