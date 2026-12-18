@@ -2,7 +2,7 @@
 
 pkgbase=td-system-tools
 pkgname=td-system-tools
-pkgver=3.0.1
+pkgver=3.0.2
 pkgrel=1
 groups=()
 pkgdesc="Tools for Basic System Management"
@@ -29,7 +29,7 @@ checkdepends=()
 optdepends=()
 options=('!debug')
 source=("${pkgname}::git+${url}.git#tag=${pkgname}-${pkgver}")
-sha256sums=('8b73d6d7a7b88013366dfef8897bfc7c3f027774eb925c851ffed756ac27b4ec')
+sha256sums=('931a01b9dc10c469c503cdcc8eb3ecf552309b7fc22dd6c9d3821d737a92a39d')
 
 prepare()
 {
