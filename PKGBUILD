@@ -15,7 +15,7 @@
 # binary version of this package (-bin): github.com/noahvogt/ungoogled-chromium-xdg-bin-aur
 
 pkgname=ungoogled-chromium-xdg
-pkgver=159.0.8154.58
+pkgver=159.0.8154.112
 pkgrel=1
 _launcher_ver=8
 _manual_clone=0
@@ -112,6 +112,7 @@ source=(https://commondatastorage.googleapis.com/chromium-browser-official/chrom
         chromium-157-typescript.patch
         chromium-158-isolatedDeclarations.patch
         chromium-158-revert-gn-check-includes.patch
+        chromium-159-libdrm-includes.patch
         compiler-rt-adjust-paths.patch
         increase-fortify-level.patch
         enable-widevine-arm64.patch
@@ -119,9 +120,9 @@ source=(https://commondatastorage.googleapis.com/chromium-browser-official/chrom
         glibc-2.42-baud-rate-fix.patch
         # ungoogled-chromium-xdg patches
         no-omnibox-suggestion-autocomplete.patch)
-sha256sums=('14785ef091598166f20dcd3b787f0e945929db56150010febecc5c7fdf5349c6'
+sha256sums=('3a8baafad4d3c8d02d4be08255a64494e5f00487aaeb678a1a15f33b91d8b9ba'
             '2376952d2f79295aafcaddb192372212e8a589419db6ee490e558631e5ce896e'
-            '918d810f17b54c157847fe824c7601cea6595808dd0a59cc57213aeddb5f603b'
+            '4dceeef97226a866d3c797f723a35c9b681fa1d40812c17f7d826950d7121ff4'
             '213e50f48b67feb4441078d50b0fd431df34323be15be97c55302d3fdac4483a'
             '11a96ffa21448ec4c63dd5c8d6795a1998d8e5cd5a689d91aea4d2bdd13fb06e'
             '4fc040a0656a0a524dd8ad090cd129fc5b6cb21adcc66be82080165789e8c13e'
@@ -135,6 +136,7 @@ sha256sums=('14785ef091598166f20dcd3b787f0e945929db56150010febecc5c7fdf5349c6'
             '655a43eaff824ba27f359790c31c43abd9fc4234026b0d039b8f2633dcb057cb'
             '1aa9498c8056d4c40e0e5adb690b0712b263d9a29ac44953aba60af417f4199e'
             'a41079e62008c016c179643f085107a55b095c8e2d64867b701ff0047951b0b6'
+            '7c3303d0ef639bf79249b68e0f3deb6a6cc41e3b5e6bad58da9b1bcaf4b859af'
             'ec8e49b7114e2fa2d359155c9ef722ff1ba5fe2c518fa48e30863d71d3b82863'
             'd634d2ce1fc63da7ac41f432b1e84c59b7cceabf19d510848a7cff40c8025342'
             '5ee4bb69379ac0cea7946c9f8f4ca9e20e0a9e4ee2ee9121eb0ebbb94dd7e928'
@@ -173,7 +175,9 @@ declare -gA _system_libs=(
   #[libvpx]=libvpx
   [libwebp]=libwebp
   [libxml]=libxml2
-  [libxslt]=libxslt
+  # Bundle until CVE-2026-153182, CVE-2026-153231, CVE-2026-153258 are patched in libxslt
+  # https://gitlab.archlinux.org/archlinux/packaging/packages/libxslt/-/merge_requests/2
+  #[libxslt]=libxslt
   [openh264]=openh264
   [opus]=opus
   #[re2]=re2          # needs libstdc++
@@ -266,6 +270,8 @@ prepare() {
   patch -Np1 -i ../chromium-157-typescript.patch
 
   patch -Np1 -i ../chromium-158-revert-gn-check-includes.patch
+
+  patch -Np1 -i ../chromium-159-libdrm-includes.patch
 
   # The unbundled brotli doesn't provide brotli:headers
   sed -i '/brotli:headers/ d' third_party/pdfium/core/fxcodec/BUILD.gn
