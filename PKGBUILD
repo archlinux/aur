@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=bilibili
-_pkgver=1.21.1
+_pkgver=1.21.2
 _subver=1
 pkgver="${_pkgver}_${_subver}"
 _electronversion=45
@@ -46,7 +46,7 @@ source=(
 	"${pkgname}.js"
 	"${pkgname}.sh"
 )
-sha256sums=('d23efb0c302d669229631eb9e408f3735fd177647e321a3689860de2d164dbfb'
+sha256sums=('1640d4d4d47b0adf6f782ef3dc2fea6545533e0822533308529255da0c290db4'
             'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_project_dir() {
@@ -62,20 +62,19 @@ _get_app_dir() {
 	printf '%s\n' "$(_get_project_dir)/app"
 }
 _get_electron_version() {
-	local _v=$(find "$(_get_project_dir)" -name package.json ! -path '*/node_modules/*' -exec jq -r '.. | (.electron? // empty) | strings' {} + 2>/dev/null | sed 's/^[^0-9]*//' | grep -E '^[0-9]' | head -1 | sed 's/\..*//')
-	_v=${_v:-$(grep -hoE 'electron[@":][^0-9]*[0-9]+\.[0-9.]+' "$(_get_project_dir)"/*lock* 2>/dev/null | grep -oE '[0-9]+\.[0-9.]+' | head -1 | sed 's/\..*//')}
-	[[ "$_v" =~ ^[0-9] ]] || return 1
-	(( ${_v} == _electronversion )) && echo -e "\033[1;32mElectron version: ${_v}\033[0m" || echo -e "\033[1;31mElectron version: ${_v} (expected ${_electronversion})\033[0m"
+	_electronversion=$(jq -r '.. | (.electron? // empty) | strings' "$(_get_project_dir)/package.json" 2>/dev/null | sed 's/^[^0-9]*//' | grep -E '^[0-9]' | head -1 | sed 's/\..*//')
+	[[ "$_electronversion" =~ ^[0-9] ]] || return 1
+	echo -e "Electron version: \033[1;32m${_electronversion}\033[0m"
 }
 _delete_other_arch_files() {
-	local r='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32' x;
-	[[ -d ${_app_dir}/resources ]] && a+=/resources
-	[[ ${CARCH:-} == aarch64 ]] && r+='|x64|amd64|x86_64' || r+='|arm64|aarch64|armv[67]l?'
-	x=".*/([^/]*[^[:alnum:]])?($r)([^[:alnum:]].*)?$"
-	find "${_app_dir}" -mindepth 1 -regextype posix-extended \
+	_arch_regex='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32'
+	_target_dir="${_app_dir}"
+	[[ ${CARCH:-} == aarch64 ]] && _arch_regex+='|x64|amd64|x86_64' || _arch_regex+='|arm64|aarch64|armv[67]l?'
+	_regex_full=".*/([^/]*[^[:alnum:]])?(${_arch_regex})([^[:alnum:]].*)?$"
+	find "${_target_dir}" -mindepth 1 -regextype posix-extended \
 		\( -ipath '*/assets/*' -o -ipath '*/icons/*' -o -ipath '*/locales/*' -o -ipath '*.appiconset*' -o -ipath '*.iconset*' \) -prune -o \
-		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "$x" \
-		-o \( -type f -iregex '.*/resources/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' \) \) -prune -exec rm -rf -- {} +
+		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "${_regex_full}" \
+		-o \( -type f -iregex '.*/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' \) \) -prune -exec rm -rf -- {} +
 }
 _set_electron_build_env() {
 	export ELECTRON_DIST="/usr/lib/electron${_electronversion}"
@@ -94,7 +93,7 @@ _set_build_cache() {
 }
 _set_pnpm_build_env() {
 	_set_build_cache
-		export PNPM_HOME="${HOME}/.pnpm/bin" pnpm_config_cache_dir="${HOME}/.pnpm_cache" \
+	export PNPM_HOME="${HOME}/.pnpm/bin" pnpm_config_cache_dir="${HOME}/.pnpm_cache" \
 		pnpm_config_store_dir="${HOME}/.pnpm_store" pnpm_config_global_dir="${HOME}/.pnpm/global" \
 		pnpm_config_state_dir="${HOME}/.pnpm/state" pnpm_config_node_linker=hoisted \
 		pnpm_config_minimum_release_age=0 pnpm_config_update_notifier=false \
@@ -109,8 +108,21 @@ _set_pnpm_build_env() {
 	[ -n "${_ver}" ] || _ver="$(grep -oE '"pnpm"[[:space:]]*:[[:space:]]*"[^"]+"' "${_pkgjson}" 2>/dev/null | grep -oE '[0-9][0-9.]*' | head -n1)"
 	[ -n "${_ver}" ] && npm install -g "pnpm@${_ver}" --prefix "${HOME}/.pnpm" --registry "${COREPACK_NPM_REGISTRY}" || :
 }
+makedepends+=('imagemagick')
+_generate_icons() {
+	_src="$(_get_project_dir)/res/icons/${pkgname}.svg"
+	_dir="${pkgdir}/usr/share/icons/hicolor"
+	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
+	for _size in 16 24 32 48 64 96 128 256 512 1024; do
+		((_size <= _max)) || continue
+		install -d "${_dir}/${_size}x${_size}/apps"
+		magick "$_src" -background none -filter Lanczos -resize "${_size}x${_size}^" \
+			-gravity center -extent "${_size}x${_size}" -strip \
+			-define png:compression-level=9 "${_dir}/${_size}x${_size}/apps/${pkgname%-git}.png"
+	done
+}
 prepare() {
-	cd "$(_get_project_dir)"
+	cd "$(_get_project_dir)" || exit
 	_get_electron_version
 	sed -i -e "
 		s/@electronversion@/${_electronversion}/g
@@ -120,12 +132,12 @@ prepare() {
 	_ensure_local_nvm
 	_set_electron_build_env
 	_set_pnpm_build_env
-	jq --arg ver "${SYSTEM_ELECTRON_VERSION}" '.devDependencies.electron = $ver' conf/build.json > conf/build.json.tmp && mv conf/build.json.tmp conf/build.json
+	jq --arg ver "${SYSTEM_ELECTRON_VERSION}" '.devDependencies.electron = $ver' conf/build.json >conf/build.json.tmp && mv conf/build.json.tmp conf/build.json
 	export NODE_ENV=development
 	pnpm install
 }
 build() {
-	cd "$(_get_project_dir)"
+	cd "$(_get_project_dir)" || exit
 	_ensure_local_nvm
 	_set_electron_build_env
 	_set_pnpm_build_env
@@ -143,10 +155,6 @@ package() {
 	install -Dm644 "${srcdir}/${pkgname}.js" -t "${pkgdir}/usr/lib/${pkgname}"
 	cp -a "${_app_dir}/." "${pkgdir}/usr/lib/${pkgname}/"
 	install -Dm644 "$(_get_project_dir)/res/${pkgname}.desktop" -t "${pkgdir}/usr/share/applications"
-	_icon_sizes=(16x16 24x24 32x32 48x48 64x64 96x96 128x128 256x256 512x512 1024x1024)
-	for _icons in "${_icon_sizes[@]}";do
-		install -Dm644 "$(_get_project_dir)/res/icons/${_icons}.png" \
-			"${pkgdir}/usr/share/icons/hicolor/${_icons}/apps/${pkgname}.png"
-	done
+	_generate_icons
 	install -Dm644 "$(_get_project_dir)/license" -t "${pkgdir}/usr/share/licenses/${pkgname}"
 }
