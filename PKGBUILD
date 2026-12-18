@@ -11,7 +11,7 @@ source_x86_64=(
     "license::https://raw.githubusercontent.com/lei-ctyh/MacroHardTodo/refs/heads/master/LICENSE"
     )
 sha256sums_x86_64=(
-    '6c507c4a6a710b58cb401b26c0f70e961838773192aea19a808c7557cde45119'
+    'f46d8cf31a29a6d3c17b608538c44511de129a70bf984d495c7fe3c9624c9a62'
     '0573f213a04e9aa91c2f54f708ee2e7cfb1a7d311a40fef6aeb4bbd2c28e5a3b'
     )
 depends=(
