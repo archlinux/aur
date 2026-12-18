@@ -1,7 +1,7 @@
 # Maintainer: Fermín Olaiz <fermin@olaiz.net>
 
 pkgname=hcl-tools
-pkgver=2.25.0
+pkgver=2.26.0
 pkgrel=1
 pkgdesc="Tools for parsing and formatting HCL based files (hcldec, hclfmt, hclspecsuite)"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('MPL-2.0')
 depends=('glibc')
 makedepends=('git' 'go')
 source=("git+${url}.git#tag=v${pkgver}")
-sha256sums=('53689ee1205c77b9f5666f19cc277f2afd41d4a2e69b4e6612c7840315b53cce')
+sha256sums=('a491ac5418a335b9cfa5ba6e68e5ffa6a4899e0e429b7e7be0ae18449941b44b')
 
 build() {
     cd "${srcdir}/hcl"
@@ -19,7 +19,7 @@ build() {
     export CGO_CXXFLAGS="$CXXFLAGS"
     export CGO_LDFLAGS="$LDFLAGS"
     export GOPATH="${srcdir}"
-    export GOFLAGS="-buildmode=pie -mod=readonly -modcacherw"
+    export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
     go build -ldflags "-compressdwarf=false -linkmode external" -o build/ ./cmd/...
 }
 
