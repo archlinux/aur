@@ -1,7 +1,7 @@
 # Maintainer: Ry2X <45420571+ry2x@users.noreply.github.com>
 
 pkgname=par_tui
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Terminal interface for Arch Linux updates with selective package exclusion"
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('MIT OR Apache-2.0')
 depends=('glibc' 'libgcc' 'pacman' 'pacman-contrib' 'paru' 'sudo' 'which')
 makedepends=('rust' 'cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('d2c33790d2ac5346fed7324f4cba65231c2305131508579328c6fb4d39908260')
+sha256sums=('88e60490320dcd0b690ae42f47da737a7a7f891e2351aa664f8815e3dcbd64f2')
 
 prepare() {
     cd "$pkgname-$pkgver"

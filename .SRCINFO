@@ -1,6 +1,6 @@
 pkgbase = par_tui
 	pkgdesc = Terminal interface for Arch Linux updates with selective package exclusion
-	pkgver = 0.2.0
+	pkgver = 0.2.1
 	pkgrel = 1
 	url = https://github.com/ry2x/par_tui
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = par_tui
 	depends = paru
 	depends = sudo
 	depends = which
-	source = par_tui-0.2.0.tar.gz::https://github.com/ry2x/par_tui/archive/v0.2.0.tar.gz
-	sha256sums = d2c33790d2ac5346fed7324f4cba65231c2305131508579328c6fb4d39908260
+	source = par_tui-0.2.1.tar.gz::https://github.com/ry2x/par_tui/archive/v0.2.1.tar.gz
+	sha256sums = 88e60490320dcd0b690ae42f47da737a7a7f891e2351aa664f8815e3dcbd64f2
 
 pkgname = par_tui
