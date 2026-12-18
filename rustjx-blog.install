@@ -1,0 +1,16 @@
+post_install() {
+  cat <<'MESSAGE'
+RustJX Blog quick start (systemd):
+
+  1. Edit the configuration:
+       sudoedit /etc/rustjx-blog.env
+     Set BLOG_EDITOR_PASSWORD if you want to enable publishing and admin access.
+
+  2. Enable and start the service:
+       sudo systemctl enable --now rustjx-blog.service
+
+  3. Open http://127.0.0.1:8080 (the default local address).
+
+  View logs: sudo journalctl -u rustjx-blog.service -f
+MESSAGE
+}

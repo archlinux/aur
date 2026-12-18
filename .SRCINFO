@@ -1,0 +1,23 @@
+pkgbase = rustjx-blog-bin
+	pkgdesc = Portable RustJX blog server with Markdown posts and file-based storage
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/skorotkiewicz/rustjx-blog
+	install = rustjx-blog.install
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = gcc-libs
+	optdepends = systemd: run the blog as a system service
+	provides = rustjx-blog=0.1.1
+	conflicts = rustjx-blog
+	options = !strip
+	options = !debug
+	backup = etc/rustjx-blog.env
+	source_x86_64 = rustjx-blog-bin-0.1.1-x86_64.tar.gz::https://github.com/skorotkiewicz/rustjx-blog/releases/download/v0.1.1/rustjx-blog-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = e9fc330c07ed8f3fcc35f741436e525c9c8a71a63fed8f2dfaed514ec4dd6d76
+	source_aarch64 = rustjx-blog-bin-0.1.1-aarch64.tar.gz::https://github.com/skorotkiewicz/rustjx-blog/releases/download/v0.1.1/rustjx-blog-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 37d8d61e3a7b1bc7a44e57ff80c350c7f371d5e8bdb04037c66b3a3e2cf185d3
+
+pkgname = rustjx-blog-bin
