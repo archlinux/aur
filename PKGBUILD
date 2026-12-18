@@ -1,7 +1,7 @@
 # Maintainer: Faugus <felix.ribeiro@live.com>
 
 pkgname=faugus-launcher
-pkgver=2.6.5
+pkgver=2.6.6
 pkgrel=1
 pkgdesc="A lightweight and minimalist game launcher"
 arch=('any')
