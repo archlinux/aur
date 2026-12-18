@@ -1,6 +1,6 @@
 # Maintainer: ooxxcc <chinazp1@gmail.com>
 pkgname=ida-mcp-bin
-pkgver=9.5.2
+pkgver=9.5.4
 pkgrel=1
 pkgdesc="Headless IDA Pro MCP Server (Rust binary)"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/blacktop/ida-mcp-rs/releases/download/v${pkgver}/ida-mcp_${pkgver}_linux_x86_64.tar.gz")
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/blacktop/ida-mcp-rs/releases/download/v${pkgver}/ida-mcp_${pkgver}_linux_arm64.tar.gz")
 
-sha256sums_x86_64=('50f20bbeccbac1bd6bf87ef6db392ea802174b6456a4572d7a931d7d48aaf693')
-sha256sums_aarch64=('6cebc28f9f1845efec1ccd0c61ee0aeaf3bd89e1a52536db3ce5d12988a9b558')
+sha256sums_x86_64=('6c37253c1418e2b2608edc80fb708acb09508bc779da3ff4d7c8f860c4c4438b')
+sha256sums_aarch64=('5705d05e9da8709ac9ee7df9f3ae4252f39c5865577dfd0cb5e1f44d0291f957')
 
 package() {
   install -Dm755 "${srcdir}/ida-mcp" "${pkgdir}/usr/bin/ida-mcp"
