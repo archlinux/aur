@@ -1,7 +1,7 @@
 pkgbase = kor
 	pkgdesc = Kubernetes Orphaned Resources Finder
-	pkgver = 0.7.2
-	pkgrel = 2
+	pkgver = 0.7.3
+	pkgrel = 1
 	url = https://github.com/yonahd/kor
 	arch = x86_64
 	groups = kubectl-plugins
@@ -11,8 +11,8 @@ pkgbase = kor
 	depends = glibc
 	depends = kubectl
 	provides = kubectl-kor
-	source = https://github.com/yonahd/kor/archive/v0.7.2/kor-0.7.2.tar.gz
-	sha256sums = 4e1287df86f69cea2bcb7040b36103c6b4ff703e6c60b4a4e7ef4ed58cc808fe
-	b2sums = 9abc4aa6038831518931ee028f6654ce3574490df29cbcd49d999ba27656a3fa9bdb1dd5e18e114297b864e866690cd49205fc27dd0bd556871456bff627f102
+	source = https://github.com/yonahd/kor/archive/v0.7.3/kor-0.7.3.tar.gz
+	sha256sums = b528bf900ecb0487110e51db2c628987ff30f7557f00afcfc7ab93be2ab8e406
+	b2sums = 480db2e29e53445bd4d8b82c8869fd186986538f266b2677ab4f9fefe39b09a8874fc8fb7d0d1305c7bf6ec100f8fb53bd9109ea56ae3af26d8652171c8e79ed
 
 pkgname = kor
