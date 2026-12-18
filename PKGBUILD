@@ -1,7 +1,7 @@
 # Maintainer: Alex Dewar <alex.dewar@gmx.co.uk>
 pkgname=nodejs-markdown-table-formatter
 _pkgname=${pkgname#nodejs-}
-pkgver=1.4.0
+pkgver=2.1.0
 pkgrel=1
 pkgdesc="A tool for checking markdown table formatting and applying fixes"
 arch=('any')
@@ -19,4 +19,4 @@ package() {
     # https://bugs.archlinux.org/task/63396
     chown -R root:root "${pkgdir}"
 }
-sha256sums=('2d110d7f26119fbbefc6e48e43d1c881db419bedc04eca5d32e28ced68d71aa9')
+sha256sums=('84e0dbdce88ec5dc97ff7bfe05c1ca92914ece6c5644c08ea570de481729b049')
