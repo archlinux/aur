@@ -44,10 +44,10 @@ pkgbase = t3-code-libre-bin
 	conflicts = t3code-bin
 	conflicts = t3code-git
 	conflicts = t3code-nightly-bin
-	noextract = t3code-0.1.16-3-x86_64.pkg.tar.zst
+	noextract = t3code-0.1.16-4-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = t3code-0.1.16-3-x86_64.pkg.tar.zst::https://github.com/realazizk/t3code-libre/releases/download/v0.1.16-3/t3code-0.1.16-3-x86_64.pkg.tar.zst
-	sha256sums = ad7afac2b021a96034cff113d572d4505b8a73a1ee53bed82484c0068fc12a2e
+	source = t3code-0.1.16-4-x86_64.pkg.tar.zst::https://github.com/realazizk/t3code-libre/releases/download/v0.1.16-4/t3code-0.1.16-4-x86_64.pkg.tar.zst
+	sha256sums = 95eb48c766497adfd9f2bc26720da7954bcad87ab0fc49f0c6e5bbbedc0e8d3e
 
 pkgname = t3-code-libre-bin
