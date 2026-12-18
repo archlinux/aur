@@ -1,6 +1,6 @@
 pkgbase = rustiferin
 	pkgdesc = Rust ambient-lighting agent for Glow Worm Luciferin (Plasma Wayland + MQTT)
-	pkgver = 0.4.2
+	pkgver = 0.4.3
 	pkgrel = 1
 	url = https://github.com/dalsh/rustiferin
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = rustiferin
 	optdepends = mosquitto: local MQTT broker if you do not have one elsewhere on the LAN
 	optdepends = gpu-screen-recorder: low-overhead KMS capture (set capture.backend=kms) for gaming without an FPS hit
 	options = !lto
-	source = rustiferin-0.4.2.tar.gz::https://github.com/dalsh/rustiferin/archive/refs/tags/v0.4.2.tar.gz
-	sha256sums = afe53ea3307b695e5933432a73338b190c62aded0b1d401d05cd50ad3dc190bd
+	source = rustiferin-0.4.3.tar.gz::https://github.com/dalsh/rustiferin/archive/refs/tags/v0.4.3.tar.gz
+	sha256sums = 15a05d80df5d6de0dfd98ee529b198dd129f72b1d7d061feb71aacb6f8cabaa9
 
 pkgname = rustiferin

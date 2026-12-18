@@ -1,6 +1,6 @@
 # Maintainer: Adrien Plagnol <adrien.plagnol@believe.com>
 pkgname=rustiferin
-pkgver=0.4.2
+pkgver=0.4.3
 pkgrel=1
 pkgdesc='Rust ambient-lighting agent for Glow Worm Luciferin (Plasma Wayland + MQTT)'
 url='https://github.com/dalsh/rustiferin'
@@ -17,7 +17,7 @@ optdepends=('mosquitto: local MQTT broker if you do not have one elsewhere on th
 # fails to resolve aws_lc_0_*_* symbols at the final link.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('afe53ea3307b695e5933432a73338b190c62aded0b1d401d05cd50ad3dc190bd')
+sha256sums=('15a05d80df5d6de0dfd98ee529b198dd129f72b1d7d061feb71aacb6f8cabaa9')
 
 prepare() {
   cd "$pkgname-$pkgver"
