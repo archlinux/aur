@@ -1,6 +1,6 @@
 pkgbase = runnersh-bin
 	pkgdesc = Local desktop cockpit for CLI coding agents
-	pkgver = 0.21.3
+	pkgver = 0.22.1
 	pkgrel = 1
 	url = https://github.com/yicheng47/runner
 	arch = x86_64
@@ -24,16 +24,16 @@ pkgbase = runnersh-bin
 	optdepends = git: repository status, diffs and worktree support
 	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean font coverage
 	optdepends = xdg-desktop-portal: desktop integration for file dialogs
-	provides = runnersh=0.21.3
+	provides = runnersh=0.22.1
 	conflicts = runnersh
 	conflicts = runner-bin
 	options = !strip
 	options = !debug
-	source = runner-0.21.3-LICENSE::https://raw.githubusercontent.com/yicheng47/runner/v0.21.3/LICENSE
+	source = runner-0.22.1-LICENSE::https://raw.githubusercontent.com/yicheng47/runner/v0.22.1/LICENSE
 	sha256sums = 9cd05f17e4eb355ec72bcc88306c54e0e0d19a9d701fe38ddb02604f0ea68af7
-	source_x86_64 = https://github.com/yicheng47/runner/releases/download/v0.21.3/Runner_0.21.3_linux-x64.deb
-	sha256sums_x86_64 = 2a8fd651f55469429aa3dd80ff6724625f22b169444400885abc0e2bfe979e30
-	source_aarch64 = https://github.com/yicheng47/runner/releases/download/v0.21.3/Runner_0.21.3_linux-arm64.deb
-	sha256sums_aarch64 = 155c6b418a9d573fd699ed95018b479a20b3e4a7dcfc7a189e138a3276e51de8
+	source_x86_64 = https://github.com/yicheng47/runner/releases/download/v0.22.1/Runner_0.22.1_linux-x64.deb
+	sha256sums_x86_64 = 7f94572cb969d459f5c1c99798ab6db760e381156b5f62fb9a4d77e5e7a70d58
+	source_aarch64 = https://github.com/yicheng47/runner/releases/download/v0.22.1/Runner_0.22.1_linux-arm64.deb
+	sha256sums_aarch64 = eabd8c0a7652ae9c464442d46a2ae373c34f4cc147ac5ac20c33c09060f5d312
 
 pkgname = runnersh-bin

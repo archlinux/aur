@@ -1,7 +1,7 @@
 # Maintainer: YageGeng <icoderdev@outlook.com>
 # 使用官网域名对应的名称，区分 AUR 上另一个曾叫 runner-bin 的项目。
 pkgname=runnersh-bin
-pkgver=0.21.3
+pkgver=0.22.1
 pkgrel=1
 pkgdesc='Local desktop cockpit for CLI coding agents'
 arch=('x86_64' 'aarch64')
@@ -26,8 +26,8 @@ source=("runner-$pkgver-LICENSE::https://raw.githubusercontent.com/yicheng47/run
 source_x86_64=("$url/releases/download/v$pkgver/Runner_${pkgver}_linux-x64.deb")
 source_aarch64=("$url/releases/download/v$pkgver/Runner_${pkgver}_linux-arm64.deb")
 sha256sums=('9cd05f17e4eb355ec72bcc88306c54e0e0d19a9d701fe38ddb02604f0ea68af7')
-sha256sums_x86_64=('2a8fd651f55469429aa3dd80ff6724625f22b169444400885abc0e2bfe979e30')
-sha256sums_aarch64=('155c6b418a9d573fd699ed95018b479a20b3e4a7dcfc7a189e138a3276e51de8')
+sha256sums_x86_64=('7f94572cb969d459f5c1c99798ab6db760e381156b5f62fb9a4d77e5e7a70d58')
+sha256sums_aarch64=('eabd8c0a7652ae9c464442d46a2ae373c34f4cc147ac5ac20c33c09060f5d312')
 
 # 安装官方载荷及许可证，并将命令入口交给 pacman 管理。
 package() {
