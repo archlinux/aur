@@ -1,7 +1,7 @@
 # Maintainer: thelooter <evekolb2204@gmail.com>
 
 pkgname=gcx-git
-pkgver=1.11.0.r3.g5e13490
+pkgver=1.12.0.r10.g22fa4a9
 pkgrel=1
 pkgdesc='A CLI for managing Grafana Cloud resources, optimized for agentic usage (VCS, builds the main branch)'
 arch=('x86_64' 'aarch64')
