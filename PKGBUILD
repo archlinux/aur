@@ -2,7 +2,7 @@
 
 pkgbase=immortal-barons
 pkgname=('immortal-barons' 'immortal-barons-sysop')
-pkgver=0.2.6
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Persistent multiplayer BBS door game inspired by Barren Realms Elite'
 arch=('x86_64')
@@ -22,7 +22,7 @@ makedepends=(
 # The vendored-source asset, not the tag archive: the repo does not commit
 # vendor/, so this is the one that builds without downloading modules.
 source=("${url}/releases/download/v${pkgver}/${pkgbase}-v${pkgver}-vendored-source.tar.gz")
-sha256sums=('029c6fe33b3e4f0a5aacef1de06b262a7ad17271c7491b43f6925f4efd0b0d39')
+sha256sums=('67c095b3e03f84240dc7e406516992444f9c5c764a2e487b413ba21f407647b7')
 
 build() {
   cd "${pkgbase}-v${pkgver}"
@@ -51,9 +51,11 @@ package_immortal-barons() {
   install -Dm644 README.md ChangeLog install-xtrn.ini \
     -t "${pkgdir}/usr/share/doc/immortal-barons"
   install -Dm644 docs/{bbs-cfg,bulletins,charset,command-reference}.md \
-    docs/{door-setup,faq,ftn-transport,inter-bbs}.md \
+    docs/{door-setup,faq,ftn-transport,inter-bbs,mod-reference,mods}.md \
     docs/{inter-bbs-troubleshooting,playing,sysop-panel,translating}.md \
     -t "${pkgdir}/usr/share/doc/immortal-barons/docs"
+  cp -R docs/examples "${pkgdir}/usr/share/doc/immortal-barons/docs/"
+  find "${pkgdir}/usr/share/doc/immortal-barons/docs/examples" -type f -exec chmod 644 {} +
   install -Dm644 LICENSE -t "${pkgdir}/usr/share/licenses/immortal-barons"
 }
 
