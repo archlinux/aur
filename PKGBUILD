@@ -7,7 +7,7 @@ arch=('x86_64' 'aarch64')
 options=('!lto')  # bundled sqlite + GCC LTO objects break lld link
 url="https://github.com/edoaurahman/DbRust"
 license=('MIT')
-depends=('gcc-libs' 'glibc' 'openssl' 'sqlite' 'zlib' 'zstd' 'brotli'
+depends=('gcc-libs' 'glibc' 'openssl' 'zlib' 'zstd' 'brotli'
          'libxkbcommon' 'hicolor-icon-theme')
 makedepends=('cargo')
 optdepends=('vulkan-icd-loader: GPU rendering via Vulkan'

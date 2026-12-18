@@ -10,7 +10,6 @@ pkgbase = dbrust
 	depends = gcc-libs
 	depends = glibc
 	depends = openssl
-	depends = sqlite
 	depends = zlib
 	depends = zstd
 	depends = brotli
