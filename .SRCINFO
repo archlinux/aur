@@ -1,6 +1,6 @@
 pkgbase = freebasic-ng
 	pkgdesc = FreeBASIC-NG compiler
-	pkgver = 1.26.1
+	pkgver = 1.27.0
 	pkgrel = 1
 	url = https://github.com/metaneutrons/freebasic-ng
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = freebasic-ng
 	conflicts = freebasic-ng-bin
 	options = !lto
 	options = staticlibs
-	source = freebasic-ng-1.26.1.tar.gz::https://github.com/metaneutrons/freebasic-ng/releases/download/v1.26.1/freebasic-ng-1.26.1-source.tar.gz
-	sha256sums = 92ca62a2b9ec31038a2f236fab7eda455cd936c397e767d2342c46bedc07c148
+	source = freebasic-ng-1.27.0.tar.gz::https://github.com/metaneutrons/freebasic-ng/releases/download/v1.27.0/freebasic-ng-1.27.0-source.tar.gz
+	sha256sums = f442a1e9df8383cc4a62b6b9cec901be950fc426ac8d1a591a5ba9fcac6bde3f
 
 pkgname = freebasic-ng
