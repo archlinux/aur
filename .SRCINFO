@@ -1,12 +1,12 @@
 pkgbase = keepass-plugin-rpc
 	pkgdesc = RPC plugin for Keepass
-	pkgver = 2.0.2
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/kee-org/keepassrpc
 	arch = any
 	license = GPL
-	depends = keepass>=2.57
-	source = https://github.com/kee-org/keepassrpc/releases/download/v2.0.2/KeePassRPC.plgx
-	sha256sums = fad2fa6f502b9b6624385c952bfe9d5f18077c843e855e738b34a88d5b6fc67e
+	depends = keepass>=2.61
+	source = https://github.com/kee-org/keepassrpc/releases/download/v2.1.0/KeePassRPC.plgx
+	sha256sums = 3839ba1e93c03f42e894a69be95512b969ff3de3e1f549839cacc4ede4b2992f
 
 pkgname = keepass-plugin-rpc
