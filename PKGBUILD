@@ -6,7 +6,7 @@
 pkgname=neptune-player-bin
 _name=NepTune
 pkgver=1.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Free open-source YouTube Music player: no ads, synced lyrics, lossless add-ons (upstream Electron build)"
 arch=('x86_64')
 url="https://github.com/justshivv/Opentune"
@@ -16,7 +16,6 @@ depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'libgcc' 'glib2' 'glib
          'libxcomposite' 'libxdamage' 'libxext' 'libxfixes' 'libxkbcommon' 'libxrandr'
          'mesa' 'nspr' 'nss' 'pango' 'systemd-libs' 'xdg-utils')
 optdepends=('libappindicator-gtk3: tray icon')
-provides=('neptune')
 conflicts=('neptune-git')
 options=('!strip' '!debug')
 source=("$_name-$pkgver-linux-amd64.deb::$url/releases/download/v$pkgver/$_name-$pkgver-linux-amd64.deb")

@@ -1,7 +1,7 @@
 pkgbase = neptune-player-bin
 	pkgdesc = Free open-source YouTube Music player: no ads, synced lyrics, lossless add-ons (upstream Electron build)
 	pkgver = 1.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/justshivv/Opentune
 	arch = x86_64
 	license = GPL-3.0-only
@@ -33,7 +33,6 @@ pkgbase = neptune-player-bin
 	depends = systemd-libs
 	depends = xdg-utils
 	optdepends = libappindicator-gtk3: tray icon
-	provides = neptune
 	conflicts = neptune-git
 	noextract = NepTune-1.2.0-linux-amd64.deb
 	options = !strip
