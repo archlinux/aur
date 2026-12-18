@@ -281,18 +281,6 @@ prepare() {
     cd "$_source"
     patch -Np1 --fuzz=0 -i "$srcdir/arch-torchvision-pair.patch"
     patch -Np1 --fuzz=0 -i "$srcdir/optional-hub-kernels.patch"
-    # The backend now passes the size pattern directly to re.search. Keep
-    # comparing its exact expression with the frontend and test fixture.
-    python - <<'PYQWEN'
-from pathlib import Path
-
-test = Path("studio/frontend/tests/qwen-thinking-size-gate.test.ts")
-source = test.read_text()
-old = r'/size_re = r"(.+?)"\r?\n/'
-new = r'/match = re\.search\(r"(.+?)", segment\)/'
-assert source.count(old) == 1
-test.write_text(source.replace(old, new))
-PYQWEN
     # TRL 0.28 exposes both a deprecated GKD shim and the experimental class.
     # Patch the actual class before the legacy walk can patch only its config.
     python - <<'PYGKD'
