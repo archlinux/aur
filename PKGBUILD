@@ -5,7 +5,7 @@
 # Contributor: Sir-Photch <sir-photch@posteo.me>
 
 pkgname=litellm
-pkgver=1.114.0
+pkgver=1.114.1
 pkgrel=1
 pkgdesc='Library to easily interface with LLM API providers.'
 arch=('x86_64' 'aarch64')
@@ -32,6 +32,7 @@ depends=('python'
          'python-pydantic-settings'
          'python-jsonschema'
          'python-boto3'
+         'python-cachetools'
          'python-certifi'
          'python-typing_extensions'
          'glibc'
@@ -95,6 +96,7 @@ optdepends=('python-nemo-switchyard: switchyard'
             'python-inquirerpy: cli'
             'python-keyring: cli'
             'python-tomlkit: cli'
+            'python-truststore: cli'
             
             'python-prisma: extra_proxy'
             'python-psycopg: extra_proxy'
@@ -159,7 +161,7 @@ optdepends=('python-nemo-switchyard: switchyard'
 provides=("python-${pkgname}")
 options=('!lto' '!strip')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('03d40daaf54e8d3c9f1e38c758a76fe1059ced46f3b973cc33616692266966ca')
+sha256sums=('cdb2a1d7d3646bccd76b9646aa911e148143242a5a7848b2c3bcecbe051ed1fc')
 
 prepare() {
   cd "$pkgname-$pkgver"
