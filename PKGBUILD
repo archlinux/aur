@@ -4,7 +4,7 @@ pkgname=strata-app
 _pkgname=strata
 _binaryname=strata-desktop
 pkgdesc="Strata Desktop - Local inference engine and GUI for frontier AI models"
-pkgver=0.2.32
+pkgver=0.2.34
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/Niko1221/Strata"
@@ -58,7 +58,7 @@ _node_version=24.12.0
 _node_sha256=6159227e0af7d7c3c6bb2fa900452b04a6cb8841a702a79acc613209d70b04d0
 # makepkg's checksums (a git archive of the ref) of the two git sources, which
 # have no upstream digest; they make a moved tag fail the build
-_src_sha256=f8eadbc3d6b772605108a3c1c4b426d429b948ab21ac68cd9a4d3464043a86c0
+_src_sha256=a44ed234d0faaacf8a34c7c7f00a1b098da2e2ec016383a676867f6f42b3d194
 _harness_sha256=0828e92122ddbae364d23b85b76ca24dd83de726734d43845a4c1b2c42f399c2
 
 _pbs_file="cpython-${_python_version}_${_pbs_release}-x86_64-unknown-linux-gnu-install_only.tar.gz"
@@ -98,6 +98,13 @@ prepare() {
     # the in-app updater would try to replace /usr/bin/strata-desktop with the
     # release AppImage; point users to pacman instead
     patch -Np1 -i "${srcdir}/disable-app-updater.patch"
+
+    # upstream's release bump (0.2.32 -> 0.2.33) also rewrote the unrelated
+    # time-macros entry of Cargo.lock to 0.2.33, a version that doesn't exist
+    # (time 0.3.55 requires =0.2.32; the checksum left in place is 0.2.32's), so
+    # --locked refuses the lock. Restore it; a no-op once upstream fixes the lock
+    sed -i '/^name = "time-macros"$/{n;s/^version = "0\.2\.33"$/version = "0.2.32"/}' \
+        app/desktop/src-tauri/Cargo.lock
 
     npm ci --prefix app/host
     npm ci --prefix app/desktop
