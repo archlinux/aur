@@ -1,6 +1,6 @@
 pkgbase = kimi-work-bin
 	pkgdesc = Kimi Work desktop client, repackaged for the system Electron runtime
-	pkgver = 3.2.30
+	pkgver = 3.2.33
 	pkgrel = 1
 	url = https://www.kimi.com/products/kimi-work
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = kimi-work-bin
 	depends = python
 	depends = uv
 	conflicts = kimi-bin
-	noextract = kimi_3.2.30.exe
+	noextract = kimi_3.2.33.exe
 	options = !strip
 	source = LICENSE
 	source = kimi-work.sh
@@ -24,7 +24,7 @@ pkgbase = kimi-work-bin
 	sha256sums = c47de36fda4c29968fac150b2d54fc91bede6233e1723f5a5762e17e9d0858a0
 	sha256sums = 85e9c4268a8ee267755f0f3faa4b7cd957db27d57d0c22d53cb2c691d34f0ec2
 	sha256sums = 817e0d47bca30dfb87aa2e9df40fb94ba1d3704305d2b6b0f2b4359e4ab7e304
-	source_x86_64 = kimi_3.2.30.exe::https://kimi-img.moonshot.cn/app/download/windows/kimi_3.2.30.exe
-	sha256sums_x86_64 = 3f04a889f04bf66c44b58b7bf46924a1210762f5339bc290577fe333728a26bc
+	source_x86_64 = kimi_3.2.33.exe::https://kimi-img.moonshot.cn/app/download/windows/kimi_3.2.33.exe
+	sha256sums_x86_64 = 070190f6f56500153f622f033f52b217248db4fab84d37aa6077749d41ec481f
 
 pkgname = kimi-work-bin
