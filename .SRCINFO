@@ -1,6 +1,6 @@
 pkgbase = navop-bin
 	pkgdesc = A native, all-in-one workspace for databases, SSH, SFTP, terminals, remote desktop, monitoring, and AI.
-	pkgver = 0.28.1
+	pkgver = 0.28.2
 	pkgrel = 1
 	url = https://navop.dev/
 	arch = aarch64
@@ -11,11 +11,11 @@ pkgbase = navop-bin
 	depends = systemd-libs
 	depends = libappindicator
 	depends = libayatana-appindicator
-	provides = navop=0.28.1
+	provides = navop=0.28.2
 	conflicts = navop
-	source_aarch64 = navop-0.28.1-aarch64.deb::https://github.com/feigeCode/navop/releases/download/v0.28.1/navop_0.28.1_arm64.deb
-	sha256sums_aarch64 = 1a38894b2c6b66b07b9993f4e76a3374ff0a82fc4e5dafa7a480dcfd14c7aeaa
-	source_x86_64 = navop-0.28.1-x86_64.deb::https://github.com/feigeCode/navop/releases/download/v0.28.1/navop_0.28.1_amd64.deb
-	sha256sums_x86_64 = 8a6e3f1c54e0bb838550ecfc532d436b52db35f1a6fffaf9cccaf860130a8fcf
+	source_aarch64 = navop-0.28.2-aarch64.deb::https://github.com/feigeCode/navop/releases/download/v0.28.2/navop_0.28.2_arm64.deb
+	sha256sums_aarch64 = a6d250dfc796b46e5f105b0f204d4ae6f18da28023469a350d7994b77691ffcd
+	source_x86_64 = navop-0.28.2-x86_64.deb::https://github.com/feigeCode/navop/releases/download/v0.28.2/navop_0.28.2_amd64.deb
+	sha256sums_x86_64 = d90f68702ec4ce3e9d5d35b52e61a25856e6e072578d9d0e7bb52fbbe2133bed
 
 pkgname = navop-bin

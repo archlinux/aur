@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=navop-bin
 _pkgname=Navop
-pkgver=0.28.1
+pkgver=0.28.2
 pkgrel=1
 pkgdesc="A native, all-in-one workspace for databases, SSH, SFTP, terminals, remote desktop, monitoring, and AI."
 arch=(
@@ -22,8 +22,8 @@ depends=(
 )
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}_${pkgver}_amd64.deb")
-sha256sums_aarch64=('1a38894b2c6b66b07b9993f4e76a3374ff0a82fc4e5dafa7a480dcfd14c7aeaa')
-sha256sums_x86_64=('8a6e3f1c54e0bb838550ecfc532d436b52db35f1a6fffaf9cccaf860130a8fcf')
+sha256sums_aarch64=('a6d250dfc796b46e5f105b0f204d4ae6f18da28023469a350d7994b77691ffcd')
+sha256sums_x86_64=('d90f68702ec4ce3e9d5d35b52e61a25856e6e072578d9d0e7bb52fbbe2133bed')
 _install_icons() {
 	_search_dir="${1:-$srcdir}"; _app_name="${pkgname%-bin}"
 	while IFS= read -r -d '' _icon; do
@@ -33,8 +33,8 @@ _install_icons() {
 			[[ $_icon_size =~ ^[0-9]+x[0-9]+$ ]] || _icon_size=scalable
 		}
 		install -Dm644 "$_icon" "${pkgdir}/usr/share/icons/hicolor/${_icon_size}/apps/${_app_name}.${_icon_ext}"
-	done < <(find "$_search_dir" $ -path '*icons/hicolor/*' -o -path '*/share/pixmaps/*' $ \
-		-type f $ -name '*.png' -o -name '*.svg' $ -print0 2>/dev/null)
+	done < <(find "$_search_dir" \( -path '*icons/hicolor/*' -o -path '*/share/pixmaps/*' \) \
+		-type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
 }
 prepare() {
 	bsdtar -xf "${srcdir}/data."*
