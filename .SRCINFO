@@ -1,0 +1,20 @@
+pkgbase = ngrind-bin
+	pkgdesc = Vanity npub and NIP-13 proof of work miner for the GPU or the CPU
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/v0l/ngrind
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	depends = glibc
+	depends = gcc-libs
+	optdepends = nvidia-utils: CUDA backend
+	provides = ngrind
+	conflicts = ngrind
+	options = !debug
+	source_x86_64 = ngrind-v0.3.0-x86_64-unknown-linux-gnu.tar.gz::https://github.com/v0l/ngrind/releases/download/v0.3.0/ngrind-v0.3.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 0ec8624c8c7c6252c8af8f0ed5a265549ecf0af95aeb729dbdc676499e8e81a7
+	source_aarch64 = ngrind-v0.3.0-aarch64-unknown-linux-gnu.tar.gz::https://github.com/v0l/ngrind/releases/download/v0.3.0/ngrind-v0.3.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 87f8ee5810ee68b03e74064299266aaea46aca8d6f39a3e635e69bd626d911b1
+
+pkgname = ngrind-bin
