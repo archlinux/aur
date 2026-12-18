@@ -1,7 +1,7 @@
 # Maintainer: Pando85 <pando855@gmail.com>
 _pkgname=passless
 pkgname="${_pkgname}-bin"
-pkgver=0.28.0
+pkgver=0.30.0
 pkgrel=1
 pkgdesc="Virtual FIDO2 device and client FIDO 2 utility. Passkeys made easy."
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ source=("https://github.com/pando85/passless/releases/download/v${pkgver}/passle
         "passless-${pkgver}.tar.gz::https://github.com/pando85/passless/archive/refs/tags/v${pkgver}.tar.gz"
         "https://github.com/pando85/passless/releases/download/v${pkgver}/passless-completions-${pkgver}.tar.gz"
         "passless.install")
-sha256sums=('d94dc17a692daf95eac6001a8e6e74a1832d4b88edf44ac5f3bd44eeb1422076'
+sha256sums=('975ad588213aad4a7aff7101cfbafe5962664c92309ec3bbbfecc0a76b596469'
             'SKIP'
             'SKIP'
             'SKIP')
@@ -26,6 +26,7 @@ package() {
 	install -Dm755 passless-git-sync "${pkgdir}/usr/bin/passless-git-sync"
 	install -Dm755 sign-proxy "${pkgdir}/usr/bin/sign-proxy"
 	install -Dm755 agent-prompt-probe "${pkgdir}/usr/bin/agent-prompt-probe"
+	install -Dm755 raa-gateway "${pkgdir}/usr/bin/raa-gateway"
 
 	# Install shell completions (the tarball is required, fail if any file is missing)
 	install -Dm0644 passless.bash \
