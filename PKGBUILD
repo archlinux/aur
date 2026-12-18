@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=hyscribe-bin
-pkgver=0.2.6
+pkgver=0.2.7
 pkgrel=1
 pkgdesc="Self-hosted CMS written in Rust, a drop-in replacement for WordPress"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/hyscribe_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/hyscribe_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('5d35f5ebf5209f81f3a9464502ac0c59c908ad3ab6cc321079ea75e0179fb03b')
-sha256sums_aarch64=('7c136c5339f2ae2311f7af78b27e40354a8d49dc0c4d2930632297257d7d0304')
+sha256sums_x86_64=('7231ebf40f853b2bea62fc369a6f24b2e5c3fe65a398d2a94b44b49b1284b481')
+sha256sums_aarch64=('c82b613671dd7f0e53ccb40127be4a60a086f0fb1ef05b7032b741eaae479187')
 
 package() {
   install -Dm755 "hyscribe/hyscribe" "${pkgdir}/usr/bin/hyscribe"
