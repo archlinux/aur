@@ -4,11 +4,11 @@
 # a lossless TrueHD/MLP stream carrying object metadata, or to IAMF in
 # Matroska. Pure Rust, headless.
 #
-# Built with the `opus` feature, which links the system libopus (found by
-# pkg-config), so `iamf --codec opus` works.
+# Built with the `opus` feature, so `iamf --codec opus` works. From 0.2.0 the
+# Opus encoder is in Rust: the binary links no libopus.
 
 pkgname=harlettizer
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Open encoding engine for immersive audio: object masters to TrueHD/MLP with object metadata, or IAMF"
 arch=('x86_64')
@@ -16,10 +16,10 @@ url="https://github.com/harletty/harlettizer"
 # The program is GPL-3.0-or-later; code ported into it keeps its own terms,
 # whose notices are in LICENSES/ (Apache-2.0, BSD-3-Clause).
 license=('GPL-3.0-or-later' 'Apache-2.0' 'BSD-3-Clause')
-depends=('gcc-libs' 'glibc' 'opus')
-makedepends=('cargo' 'pkgconf')
+depends=('gcc-libs' 'glibc')
+makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0cc373f71da6ee1875ff578c38287c4f0769d3c7a56367f4a6d7020cffc41db6')
+sha256sums=('4e2ce02ab816f14fcc8ee567b0d3a7b14eda54f54f127269fc4484005f63f827')
 
 prepare() {
     cd "$pkgname-$pkgver"
