@@ -1,0 +1,20 @@
+pkgbase = musicdock-bin
+	pkgdesc = Local-first liquid glass music player: Nine-source aggregated search, lossless priority download, automatic cover and lyrics archiving.
+	pkgver = 2.1.0
+	pkgrel = 1
+	url = https://github.com/HRuiCcc/RuiC-MusicDock
+	arch = x86_64
+	license = MIT
+	makedepends = imagemagick
+	depends = webkit2gtk-4.1
+	depends = hicolor-icon-theme
+	depends = gtk3
+	provides = musicdock=2.1.0
+	conflicts = musicdock
+	options = !strip
+	source = musicdock-2.1.0.deb::https://github.com/HRuiCcc/RuiC-MusicDock/releases/download/v2.1.0/MusicDock-2.1.0-Linux-x64.deb
+	source = LICENSE-2.1.0::https://raw.githubusercontent.com/HRuiCcc/RuiC-MusicDock/v2.1.0/LICENSE
+	sha256sums = 6de58e3d44d6ea11a3cebf4ed2332022284223f91f9b16b52208b9d963ad66e5
+	sha256sums = 1b713ceeccf6731d85a01b8b182d6bbe6a72a4e538528893316721b9a04443ac
+
+pkgname = musicdock-bin
