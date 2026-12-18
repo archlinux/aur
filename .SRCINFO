@@ -1,0 +1,16 @@
+pkgbase = nmrs-tui-bin
+	pkgdesc = A fast Vim-friendly NetworkManager TUI built in Rust (prebuilt binary).
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/y2w8/nmrs-tui
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	depends = networkmanager
+	provides = nmrs-tui
+	source_x86_64 = nmrs-tui-bin-0.2.0-x86_64::https://github.com/y2w8/nmrs-tui/releases/download/v0.2.0/nmrs-tui-x86_64-linux
+	sha256sums_x86_64 = cf7e4c3ea8df3da3b72178c832f6daf6cf4d80e155a14c1270d7f156e276c5fa
+	source_aarch64 = nmrs-tui-bin-0.2.0-aarch64::https://github.com/y2w8/nmrs-tui/releases/download/v0.2.0/nmrs-tui-aarch64-linux
+	sha256sums_aarch64 = 81db9724c204d088e646e1e2d6eff48239a0d424bad2a0affe4c2f54b59305c3
+
+pkgname = nmrs-tui-bin
