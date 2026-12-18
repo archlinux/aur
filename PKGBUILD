@@ -85,7 +85,7 @@ prepare() {
 	_check_electron_version
 	sed -i -e "
 		s/^Exec=.*/Exec=${pkgname%-bin} %U/g
-		s/^Icon=.*/Icon=${pkgname%-bin} %U/g
+		s/^Icon=.*/Icon=${pkgname%-bin}/g
 	" "${srcdir}/usr/share/applications/${_appname}.desktop"
 	_delete_other_arch_files
 }
