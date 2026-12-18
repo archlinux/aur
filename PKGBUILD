@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=unifyterm-bin
-pkgver=0.40.1
+pkgver=0.41.0
 pkgrel=1
 pkgdesc="One terminal for Windows, macOS and Linux: the same Unix commands everywhere, a command history you can search as you type, pictures and markdown in the terminal"
 arch=('x86_64')
@@ -24,7 +24,7 @@ _deb="unifyterm_${pkgver}-${_deb_rev}_amd64.deb"
 
 source=("${_deb}::https://github.com/newdee/unifyterm/releases/download/v${pkgver}/${_deb}")
 noextract=("${_deb}")
-sha256sums=('7aa48869f299f3f85ff5471ad5383dbe984fa52a0a478053a622402c0e8932c5')
+sha256sums=('e02b2dcaefbe90c2c54d5650f1d622a24506f9efab6ff30d7a1c55d27cf7e0c2')
 
 package() {
   local data_archive
