@@ -7,7 +7,7 @@
 pkgname=t3-code-libre-bin
 _pkgname=t3code
 pkgver=0.1.16
-_rel=2
+_rel=3
 pkgrel=1
 pkgdesc='Desktop control surface for local coding agents (no telemetry, accounts, or cloud relay)'
 arch=('x86_64')
@@ -53,7 +53,7 @@ options=('!strip' '!debug')
 install=t3-code-libre-bin.install
 source=("$_pkgname-$pkgver-$_rel-x86_64.pkg.tar.zst::$url/releases/download/v$pkgver-$_rel/$_pkgname-$pkgver-$_rel-x86_64.pkg.tar.zst")
 noextract=("$_pkgname-$pkgver-$_rel-x86_64.pkg.tar.zst")
-sha256sums=('d030b04b53c73f56cfe7ec1b9377a95ad32171e42781e6b113a50c84c18eff5f')
+sha256sums=('ad7afac2b021a96034cff113d572d4505b8a73a1ee53bed82484c0068fc12a2e')
 
 package() {
   bsdtar -xf "$_pkgname-$pkgver-$_rel-x86_64.pkg.tar.zst" -C "$pkgdir" --exclude '.*'
