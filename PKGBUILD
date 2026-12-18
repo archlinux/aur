@@ -1,55 +1,67 @@
 # Maintainer: Asuka Minato <i at asukaminato dot eu dot org>
 pkgname=z-library-electron
-pkgver=3.1.0
+pkgver=3.3.3
 pkgrel=1
 pkgdesc="Your gateway to knowledge and culture. use system electron"
 arch=(x86_64)
 url="https://articles.sk/"
-license=('unknown')
+license=('LicenseRef-unknown')
 makedepends=(asar nodejs)
-depends=(electron37 bash hicolor-icon-theme openssl zlib glibc libevent)
+depends=(electron44 bash hicolor-icon-theme openssl-3 zlib glibc libevent libstdc++ libgcc)
 source=("https://s3proxy-alp.cdn-zlib.sk/swfs_second_public_files/soft/desktop/Z-Library_${pkgver}_amd64.deb")
-sha256sums=('9b56b14741eba877e8cfed6dbe108eaf5c6ad255641e3c6badfd8a9d303b6558')
+sha256sums=('c43b23ed3457844312da1a5d51f7ff26924e69a4716e4d09af416c4c1d379232')
 options=(!emptydirs)
 
 package() {
 	bsdtar -xf data.tar.* -C $pkgdir
 
-	local resources="$pkgdir/opt/Z-Library/resources"
+	# The application uses the system Electron, so keep only its resources and
+	# drop the bundled runtime. ELF files belong below /usr/lib rather than /opt.
+	install -d "$pkgdir/usr/lib"
+	mv "$pkgdir/opt/Z-Library/resources" "$pkgdir/usr/lib/z-library"
+	rm -rf "$pkgdir/opt"
+
+	local resources="$pkgdir/usr/lib/z-library"
 	local appdir="$resources/app"
 	local tor_proxy="$resources/proxies/torProxy"
+	local xray_proxy="$resources/proxies/xray-proxy"
 
+	# asar extract also copies the native modules from app.asar.unpacked.
 	asar extract "$resources/app.asar" "$appdir"
-	rm "$resources/app.asar"
+	rm -rf "$resources/app.asar" "$resources/app.asar.unpacked"
 
-	# The application uses the system Electron, so remove the bundled runtime.
-	find "$pkgdir/opt/Z-Library" -mindepth 1 -maxdepth 1 \
-		! -name resources -exec rm -rf -- {} +
-
-	# The production code loads Tor from resources/proxies/torProxy. The copies
-	# below dist-electron are build artifacts, and Windows binaries cannot run
-	# in this Linux package.
+	# The production code loads Tor, Xray and zstd.dict from resources. The
+	# copies below dist-electron are only used in development, and Windows
+	# binaries cannot run in this Linux package.
 	rm -rf \
-		"$appdir/dist-electron/configs" \
 		"$appdir/dist-electron/tor" \
-		"$appdir/dist-electron/tor-windows" \
+		"$appdir/dist-electron/xray" \
+		"$appdir/dist-electron/zstd.dict" \
+		"$resources/proxies/utils" \
 		"$tor_proxy/configs/pluggable_transports" \
-		"$tor_proxy/tor-windows"
+		"$tor_proxy/windows-64" \
+		"$xray_proxy/xray/windows-64"
+	find "$resources/proxies" -type f \( -name '*.ts' -o -name '*.map' \) -delete
 
 	# torrc_template only configures lyrebird; Conjure and its metadata are not
 	# referenced by the application.
 	rm -f \
-		"$tor_proxy/tor/pluggable_transports/conjure-client" \
-		"$tor_proxy/tor/pluggable_transports/README.CONJURE.md" \
-		"$tor_proxy/tor/pluggable_transports/pt_config.json"
+		"$tor_proxy/linux-64/pluggable_transports/conjure-client" \
+		"$tor_proxy/linux-64/pluggable_transports/README.CONJURE.md" \
+		"$tor_proxy/linux-64/pluggable_transports/pt_config.json"
+
+	# Tor has no RPATH and is only started with the bundled libevent preloaded,
+	# so it links against the system OpenSSL 3 and these copies are unused.
+	rm -f "$tor_proxy/linux-64/libcrypto.so.3" "$tor_proxy/linux-64/libssl.so.3"
 
 	# With a system Electron, process.resourcesPath points into /usr/lib rather
-	# than next to this application. Resolve the proxy from app.getAppPath().
-	local old_proxy_path='dirname = path.join(process.resourcesPath, "proxies/torProxy");'
-	local new_proxy_path='dirname = path.join(app.getAppPath(), "..", "proxies/torProxy");'
-	grep -Fq "$old_proxy_path" "$appdir/dist-electron/main.js" ||
-		{ error "Unable to locate the Tor resource path"; return 1; }
-	sed -i "s|$old_proxy_path|$new_proxy_path|" \
+	# than next to this application. Resolve the Tor and Xray proxies and the
+	# zstd dictionary from app.getAppPath() instead.
+	local old_resources='dirname = path.join(process.resourcesPath'
+	local new_resources='dirname = path.join(app.getAppPath(), ".."'
+	[[ $(grep -Fc "$old_resources" "$appdir/dist-electron/main.js") == 3 ]] ||
+		{ error "Unable to locate the resource paths"; return 1; }
+	sed -i "s|$old_resources|$new_resources|" \
 		"$appdir/dist-electron/main.js"
 
 	# The upstream package marks build and renderer dependencies as production
@@ -63,6 +75,9 @@ const appDir = path.resolve(process.argv[2]);
 const modulesDir = path.join(appDir, "node_modules");
 const electronDir = path.join(appDir, "dist-electron");
 const keep = new Set();
+// zstd-napi lists its build tooling as dependencies; the prebuilt binding
+// does not load them at runtime.
+const buildOnly = new Set(["@types/node", "node-addon-api", "prebuild-install"]);
 const entryPackages = new Set();
 
 function packageName(specifier) {
@@ -90,7 +105,7 @@ function scanImports(directory) {
       for (const match of source.matchAll(pattern)) {
         const specifier = match[1];
         if (
-          specifier === "electron" ||
+          packageName(specifier) === "electron" ||
           specifier.startsWith("node:") ||
           specifier.startsWith(".") ||
           specifier.startsWith("/")
@@ -114,6 +129,7 @@ function resolvePackage(name, fromDirectory) {
 }
 
 function addPackage(name, fromDirectory, optional = false) {
+  if (buildOnly.has(name)) return;
   const directory = resolvePackage(name, fromDirectory);
   if (!directory) {
     if (optional) return;
@@ -180,7 +196,16 @@ EOF
 	ln -sf dist "$appdir/public" # fix an upstream path bug
 
 	printf "#!/bin/sh
-exec env ELECTRON_ENABLE_LOGGING=1 electron37 /opt/Z-Library/resources/app \"\$@\"
+exec env ELECTRON_ENABLE_LOGGING=1 electron44 /usr/lib/z-library/app \"\$@\"
 " | install -Dm755 /dev/stdin $pkgdir/usr/bin/z-library
 	find $pkgdir -name "*.desktop" -print -exec sed -i "s/^Exec=.*/Exec=z-library/g" {} \;
+
+	# Upstream does not publish a license; record that for LicenseRef-unknown.
+	printf '%s\n' \
+		'Z-Library does not provide license terms for this application.' \
+		'All rights are reserved by the copyright holders.' |
+		install -Dm644 /dev/stdin "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+
+	# Upstream ships several files as world writable.
+	chmod -R go-w "$pkgdir"
 }
