@@ -9,10 +9,26 @@
 
 _pkgname=tuxedo-drivers
 pkgname=kc57-drivers-dkms
-pkgver=$(curl https://raw.githubusercontent.com/tuxedocomputers/tuxedo-drivers/refs/heads/main/package.yml | sed -nE 's/.*version:\s"([0-9]+\.[0-9]+\.[0-9]+)"/\1/p' | head -n1)
+url="https://github.com/tuxedocomputers/tuxedo-drivers"
+
+_upstream_version=$(
+  set -o pipefail
+  git ls-remote --refs --tags "${url}.git" |
+    sed -nE 's|^.*[[:space:]]refs/tags/v([0-9]+\.[0-9]+\.[0-9]+)$|\1|p' |
+    LC_ALL=C sort -V |
+    tail -n1
+) || return 1
+
+if [[ -z "$_upstream_version" ]] ||
+   ! curl -fsSIL --retry 3 --connect-timeout 10 --max-time 30 \
+     "${url}/archive/v${_upstream_version}.tar.gz" >/dev/null; then
+  printf '%s\n' 'Failed to determine a downloadable upstream release version' >&2
+  return 1
+fi
+
+pkgver="$_upstream_version"
 pkgrel=1
 pkgdesc="Intel NUC X15(LAPKC51E, LAPKC71E, LAPKC71F) kernel module drivers for general hardware I/O using the SysFS interface"
-url="https://github.com/tuxedocomputers/tuxedo-drivers"
 license=('GPL2' 'GPL3')
 arch=('x86_64')
 depends=('dkms')
