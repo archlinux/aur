@@ -43,7 +43,10 @@ optdepends=(
 )
 provides=("flclash=$pkgver")
 # 与同上游的包互斥：都占用 app_id com.follow.clash、URL scheme 与 flclash-helper 单元。
-conflicts=('flclash' 'flclash-bin' 'flclash-oixcloud' 'flclash-appimage-bin')
+# myflavor fork 的 flclash-myflavor-bin 文件路径不重叠，但 application-id 同为
+# com.follow.clash，数据目录都落在 ~/.local/share/com.follow.clash（schema 未必兼容）。
+conflicts=('flclash' 'flclash-bin' 'flclash-oixcloud' 'flclash-appimage-bin'
+           'flclash-myflavor-bin' 'flclash-myflavor')
 # manifest.json 锁了 FlClashCore 的 sha256，helper 启动内核前会校验；strip 会改写它。
 options=('!strip' '!debug')
 
