@@ -1,6 +1,6 @@
 pkgbase = fast-anything-bin
 	pkgdesc = Find what is slow in a command, test fixes in private copies and produce a verified patch
-	pkgver = 3.0.0
+	pkgver = 3.1.0
 	pkgrel = 1
 	url = https://github.com/EL4CTEO/fast-anything
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = fast-anything-bin
 	depends = nodejs>=24.14
 	provides = fast-anything
 	conflicts = fast-anything
-	noextract = fast-anything-bin-3.0.0.tgz
+	noextract = fast-anything-bin-3.1.0.tgz
 	options = !debug
-	source = fast-anything-bin-3.0.0.tgz::https://registry.npmjs.org/@el4cteo/fast-anything/-/fast-anything-3.0.0.tgz
-	sha256sums = f3a59ba65419246495f9afb8fcc03b4cdbee75cd92b05c20a92d8bf0156c68ce
+	source = fast-anything-bin-3.1.0.tgz::https://registry.npmjs.org/@el4cteo/fast-anything/-/fast-anything-3.1.0.tgz
+	sha256sums = 05fff258849838041c1e26216aa75c439ebaa4b4da97eaef7dc7e2faa1533665
 
 pkgname = fast-anything-bin
