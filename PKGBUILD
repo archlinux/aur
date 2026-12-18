@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=mcp-toolbox
-pkgver=1.20.0
+pkgver=1.21.0
 pkgrel=1
 pkgdesc='MCP server for databases'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('Apache-2.0')
 depends=('glibc')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('20629bf5d9c5a820aea4296e2310118fceaccf2f1beed5642a6b7860a4153c98')
+sha256sums=('cf3e082ad924475905f05b9a84a33724d3cb7a3cc2f23dc224452584a696a18d')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
