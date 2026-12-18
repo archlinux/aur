@@ -1,7 +1,7 @@
 # Maintainer: VVS <vvs@example.com>
 
 pkgname=pipedash-bin
-pkgver=0.1.1
+pkgver=0.16.0
 pkgrel=1
 pkgdesc="Manage CI/CD pipelines from multiple providers - desktop app"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ provides=('pipedash')
 conflicts=('pipedash')
 source_x86_64=("https://github.com/hcavarsan/pipedash/releases/download/v${pkgver}/pipedash_${pkgver}_amd64.deb")
 source_aarch64=("https://github.com/hcavarsan/pipedash/releases/download/v${pkgver}/pipedash_${pkgver}_arm64.deb")
-sha256sums_x86_64=('3b37373ad81c50fd1455c7502fb54c6319e7ea4c935f46b96b5cd235a77d6f7c')
-sha256sums_aarch64=('6a3a4073383592fe2cb82622254d612de1de6346a34bdf60bd9cb24ff18dee4d')
+sha256sums_x86_64=('3b91aa4bf15937114e24a571755a389dadf82aee5e9aac5153e6f7c402e108d8')
+sha256sums_aarch64=('69a5b2339e26c64c1fc3679b434e74ee4a462c25c06dc70b42a0cf756135dbee')
 
 build() {
   bsdtar -x -f pipedash_${pkgver}_*.deb
@@ -30,6 +30,7 @@ build() {
 package() {
   install -Dm755 usr/bin/pipedash-desktop "$pkgdir/usr/bin/pipedash"
   install -Dm644 usr/share/applications/pipedash.desktop "$pkgdir/usr/share/applications/pipedash.desktop"
+  install -Dm755 usr/lib/pipedash/gstreamer-1.0/libgsttauriasset.so "$pkgdir/usr/lib/pipedash/gstreamer-1.0/libgsttauriasset.so"
 
   for _size in 32x32 128x128 '256x256@2'; do
     _src="usr/share/icons/hicolor/${_size}/apps/pipedash.png"
