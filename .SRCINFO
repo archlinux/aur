@@ -1,0 +1,25 @@
+pkgbase = dxc-bin
+	pkgdesc = Microsoft DirectX Shader Compiler (dxc/dxv) and DXIL libraries (binary redistributable)
+	pkgver = 1.10.2611
+	pkgrel = 1
+	url = https://github.com/microsoft/DirectXShaderCompiler
+	arch = x86_64
+	license = MIT
+	license = Apache-2.0
+	depends = glibc
+	depends = gcc-libs
+	depends = zlib
+	provides = dxc
+	provides = dxcompiler
+	provides = dxil
+	conflicts = dxc
+	conflicts = dxcompiler
+	options = !strip
+	options = !debug
+	options = !libtool
+	options = !staticlibs
+	options = !zipman
+	source = dxc-bin-1.10.2611.tar.gz::https://github.com/microsoft/DirectXShaderCompiler/releases/download/v1.10.2611/linux_dxc_2026_11_25.x86_x64.tar.gz
+	sha256sums = 71ee050836a94a9086dd8dfae37c7aa82e7bec55743f4601c3c38d6fb648f005
+
+pkgname = dxc-bin
