@@ -1,6 +1,6 @@
 # Maintainer: Braulio Oliveira <brauliobo@gmail.com>
 pkgname=pg_search
-pkgver=0.28.1
+pkgver=0.28.2
 pkgrel=1
 _pgrxver=0.20.1
 pkgdesc='ParadeDB full-text search and BM25 ranking extension for PostgreSQL, powered by Tantivy'
@@ -12,7 +12,7 @@ makedepends=('rust' 'clang' 'llvm' 'lld')
 options=('!lto' '!debug')
 source=("paradedb-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "cargo-pgrx-$_pgrxver.crate::https://static.crates.io/crates/cargo-pgrx/cargo-pgrx-$_pgrxver.crate")
-sha256sums=('dc9aba134412f0145166d2989c0cd691767294b1df9cd7bbf1034f4b7fbde5ca'
+sha256sums=('3899688e5f90ea275d7e7c4735c30e0f8baac055e09417734418fac1018730f5'
             '7824ce76094cd2dbc015e15b87d50c319c703e924a88ee3575dc963f41c53016')
 
 _env() {
