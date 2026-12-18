@@ -20,36 +20,36 @@ sha256sums=('771adb3a4a01898f927b85266f240923a2a0b183aa6054c05738450654213d97'
             '8fe1352dae97c301bf63be9419e56c9775683e124b0218e118f020588d95565b')
 
 build() {
-    cd "${srcdir}/TidaLuna"
-    pnpm install
-    pnpm run build
+  cd "${srcdir}/TidaLuna"
+  pnpm install
+  pnpm run build
 
-    cd "${srcdir}/tidal-hifi-${pkgver}"
-    npm install --allow-git=all
-    npm run build-unpacked
+  cd "${srcdir}/tidal-hifi-${pkgver}"
+  npm install --allow-git=all
+  npm run build-unpacked
 
-    cd "${srcdir}"
-    mv --verbose \
-        "${srcdir}/tidal-hifi-${pkgver}/dist/linux-unpacked/resources/app.asar" \
-        "${srcdir}/tidal-hifi-${pkgver}/dist/linux-unpacked/resources/original.asar"
-    mkdir -p \
-        "${srcdir}/tidal-hifi-${pkgver}/dist/linux-unpacked/resources/app"
-    mv --verbose \
-        "${srcdir}/TidaLuna/dist/"* \
-        "${srcdir}/tidal-hifi-${pkgver}/dist/linux-unpacked/resources/app"
+  cd "${srcdir}"
+  mv --verbose \
+    "${srcdir}/tidal-hifi-${pkgver}/dist/linux-unpacked/resources/app.asar" \
+    "${srcdir}/tidal-hifi-${pkgver}/dist/linux-unpacked/resources/original.asar"
+  mkdir -p \
+    "${srcdir}/tidal-hifi-${pkgver}/dist/linux-unpacked/resources/app"
+  mv --verbose \
+    "${srcdir}/TidaLuna/dist/"* \
+    "${srcdir}/tidal-hifi-${pkgver}/dist/linux-unpacked/resources/app"
 }
 
 package() {
-    cd "tidal-hifi-${pkgver}"
+  cd "tidal-hifi-${pkgver}"
 
-    install -d "${pkgdir}/opt/tidal-hifi/" "${pkgdir}/usr/bin"
+  install -d "${pkgdir}/opt/tidal-hifi/" "${pkgdir}/usr/bin"
 
-    cp -r dist/linux-unpacked/* "${pkgdir}/opt/tidal-hifi/"
-    chmod +x "${pkgdir}/opt/tidal-hifi/tidal-hifi"
+  cp -r dist/linux-unpacked/* "${pkgdir}/opt/tidal-hifi/"
+  chmod +x "${pkgdir}/opt/tidal-hifi/tidal-hifi"
 
-    ln -s "/opt/tidal-hifi/tidal-hifi" "${pkgdir}/usr/bin/tidal-hifi"
+  ln -s "/opt/tidal-hifi/tidal-hifi" "${pkgdir}/usr/bin/tidal-hifi"
 
-    install -Dm644 "assets/icon.png" "${pkgdir}/usr/share/pixmaps/tidal-hifi.png"
-    install -Dm644 "${srcdir}/tidal-hifi-tidaluna.desktop" -t "${pkgdir}/usr/share/applications"
-    install -Dm644 "LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+  install -Dm644 "assets/icon.png" "${pkgdir}/usr/share/pixmaps/tidal-hifi.png"
+  install -Dm644 "${srcdir}/tidal-hifi-tidaluna.desktop" -t "${pkgdir}/usr/share/applications"
+  install -Dm644 "LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}/"
 }
