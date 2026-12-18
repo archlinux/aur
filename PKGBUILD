@@ -2,7 +2,7 @@
 # Contact about package issues tho. <bjoel2@i2pmail.org>
 
 pkgname="prismlauncher-themes-git"
-pkgver=2025.06.06_1749223820.r2.g3b87732
+pkgver=2026.10.20_1792521461.r8.ge88fbbb
 pkgrel=1
 pkgdesc="PrismLauncher themes from their official github"
 arch=('any')
