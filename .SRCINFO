@@ -1,0 +1,10 @@
+pkgbase = ttf-heebo
+	pkgdesc = Heebo is a Hebrew and Latin typeface family that is based on Roboto
+	pkgver = 1
+	pkgrel = 1
+	arch = any
+	license = OFL-1.1
+	source = git+https://github.com/OdedEzer/heebo.git
+	sha256sums = SKIP
+
+pkgname = ttf-heebo
