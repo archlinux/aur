@@ -1,5 +1,5 @@
 pkgname=mbelib-neo-git
-pkgver=2.6.15.r3.g2c67e24
+pkgver=2.6.15.r4.g0084445
 pkgrel=1
 pkgdesc="IMBE, AMBE and AMBE+2 vocoder library with TETRA ACELP decoding. Supports P25 Phase 1/2, DMR, NXDN, D-STAR, YSF, dPMR, X2-TDMA, ProVoice and TETRA."
 arch=('x86_64' 'aarch64')
