@@ -1,0 +1,17 @@
+pkgbase = adb-pairqr
+	pkgdesc = Pair Android devices for Wireless Debugging by QR code, as Android Studio does
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/AquilaIrreale/adb-pairqr
+	arch = x86_64
+	arch = pentium4
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	optdepends = android-tools: local ADB server
+	source = adb-pairqr-1.0.0.tar.gz::https://static.crates.io/crates/adb-pairqr/adb-pairqr-1.0.0.crate
+	sha512sums = e5a496d4fad19befab7cd5b8b05654273d2a2877401791df5d30d652159fc887d7dff678d980c99185e5463c6b878c93d9d24d00b901d694e7e94c173b31d0c3
+
+pkgname = adb-pairqr
