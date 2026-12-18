@@ -10,7 +10,7 @@ pkgbase = opencode-rust
 	makedepends = cargo
 	depends = gcc-libs
 	depends = glibc
-	source = opencode-rust-2.5.0.tar.gz::https://github.com/ivlev-dev/opencode-rust/archive/refs/tags/v2.5.0.tar.gz
+	source = opencode-rust-2.5.2.tar.gz::https://github.com/ivlev-dev/opencode-rust/archive/refs/tags/v2.5.2.tar.gz
 	sha256sums = 9d944017ab3a44f1b0cf49977479e08db09608bb64bef9504ddbf8c8284e1cbd
 
 pkgname = opencode-rust
