@@ -1,17 +1,20 @@
 pkgbase = orender
-	pkgdesc = Omniphony spatial audio engine (orender CLI + liborender.so)
-	pkgver = 0.7.0
+	pkgdesc = Omniphony spatial audio engine (orender CLI + liborender.so + head-tracker helper)
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/mgth/Omniphony
 	arch = x86_64
 	license = GPL-3.0-only
 	makedepends = rust
 	makedepends = cargo
+	makedepends = pkgconf
 	depends = gcc-libs
 	depends = pipewire
+	depends = dbus
 	optdepends = harletty-bridge: decode compressed/object-audio formats via the orender bridge plugin
+	optdepends = bluez: Bluetooth head trackers (the helper talks to bluetoothd)
 	options = !lto
-	source = omniphony-0.7.0.tar.gz::https://github.com/mgth/Omniphony/archive/refs/tags/v0.7.0.tar.gz
-	sha256sums = ad1a093ddbd83e71ed6182a49009f66b7b5c421efdd25915cc72451c33844f38
+	source = omniphony-0.8.0.tar.gz::https://github.com/mgth/Omniphony/archive/refs/tags/v0.8.0.tar.gz
+	sha256sums = ab89038720132f8346f72bc78bd15cda93ee312d0b14966ff15959801f5cd797
 
 pkgname = orender
