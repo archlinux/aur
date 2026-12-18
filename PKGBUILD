@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=webcodex-bin
-pkgver=0.5.1
+pkgver=0.5.2
 pkgrel=1
 pkgdesc="Give cloud AI agents a real development environment on your own machines"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/yyjeqhc
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/webcodex-v${pkgver}-linux-x64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/webcodex-v${pkgver}-linux-arm64.tar.gz")
 sha256sums=('c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c')
-sha256sums_x86_64=('6aabd89ddd38e9ef5e47db78e861317c4df792b5e1a27206c80c9563dd7efffd')
-sha256sums_aarch64=('c31fe3aa4510b51380c6c195ab8a5f55381a5468b2f9e26a7d0f268c9711f68e')
+sha256sums_x86_64=('59bad820a01c6cf906288df580f6209b252d690967814947ea097a850941e11a')
+sha256sums_aarch64=('5430f84c34d886f19fe6dc42d2752cb5e424a57182a5bf9e13efe3921f92d7cc')
 
 package() {
   install -Dm755 "webcodex" "${pkgdir}/usr/bin/webcodex"
