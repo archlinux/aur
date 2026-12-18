@@ -1,6 +1,6 @@
 pkgbase = grpc-health-probe-bin
 	pkgdesc = Command-line tool to health-check gRPC applications
-	pkgver = 0.4.64
+	pkgver = 0.4.65
 	pkgrel = 1
 	url = https://github.com/grpc-ecosystem/grpc-health-probe
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = grpc-health-probe-bin
 	provides = grpc-health-probe
 	conflicts = grpc-health-probe
 	options = !debug
-	source = grpc-health-probe-bin-0.4.64-LICENSE::https://raw.githubusercontent.com/grpc-ecosystem/grpc-health-probe/v0.4.64/LICENSE
+	source = grpc-health-probe-bin-0.4.65-LICENSE::https://raw.githubusercontent.com/grpc-ecosystem/grpc-health-probe/v0.4.65/LICENSE
 	sha256sums = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-	source_x86_64 = grpc-health-probe-bin-0.4.64-x86_64::https://github.com/grpc-ecosystem/grpc-health-probe/releases/download/v0.4.64/grpc_health_probe-linux-amd64
-	sha256sums_x86_64 = c31c3681887865fc797338e2c8292c8b4316f608999b0a374d453b3bbc6efdd1
-	source_aarch64 = grpc-health-probe-bin-0.4.64-aarch64::https://github.com/grpc-ecosystem/grpc-health-probe/releases/download/v0.4.64/grpc_health_probe-linux-arm64
-	sha256sums_aarch64 = 40af53764b6991b7865373a56590ffe9794d3b888a345434f7085b7dde14095a
+	source_x86_64 = grpc-health-probe-bin-0.4.65-x86_64::https://github.com/grpc-ecosystem/grpc-health-probe/releases/download/v0.4.65/grpc_health_probe-linux-amd64
+	sha256sums_x86_64 = 8ead5bb481af9ae94f809dca53b1f3eed3e5ffd43d7193eb80cc9a01bc9f21cc
+	source_aarch64 = grpc-health-probe-bin-0.4.65-aarch64::https://github.com/grpc-ecosystem/grpc-health-probe/releases/download/v0.4.65/grpc_health_probe-linux-arm64
+	sha256sums_aarch64 = 565ac711945e3e027cb4edcb4e9c7f02a47187fe2c95933b8848983a0ff96a29
 
 pkgname = grpc-health-probe-bin
