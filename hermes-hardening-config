@@ -10,7 +10,6 @@ Usage:
 import base64
 import getpass
 import hashlib
-import json
 import os
 import pwd
 import re
@@ -125,25 +124,6 @@ def limit_line(limits, key, systemd_key=None, default=None):
         value = value[-1]
     return f"{systemd_key or key}={value}\n"
 
-
-def venv_path(instance):
-    installs = rooted(f"/var/lib/{instance}/.hermes/installs")
-    if not installs.is_dir():
-        return None
-    facts_files = sorted(
-        installs.glob("*/facts.json"),
-        key=lambda p: p.stat().st_mtime,
-        reverse=True,
-    )
-    for facts in facts_files:
-        try:
-            data = json.loads(facts.read_text())
-        except (OSError, json.JSONDecodeError):
-            continue
-        venv = data.get("packages", {}).get("venv", {}).get("environment", "")
-        if venv and rooted(venv).is_dir():
-            return venv
-    return None
 
 def generate_apparmor(instance, cfg):
     mode = cfg["AppArmor"].get("Mode", "complain")
@@ -316,17 +296,8 @@ def generate_systemd(instance, uid, cfg):
         f"[Service]\n{allow_lines}{network_body}",
     )
 
-    venv = venv_path(instance)
-    if venv:
-        write(f"{gw_dir}/readonly-env.conf",
-              f"[Service]\nReadOnlyPaths={venv}\n")
-    else:
-        stale = rooted(f"{gw_dir}/readonly-env.conf")
-        if stale.exists():
-            stale.unlink()
-            print(f"  removed stale {stale}")
-        print(f"  note: no managed venv found for {instance}, "
-              f"readonly-env.conf disabled")
+    # Remove legacy venv protection from previous package versions.
+    rooted(f"{gw_dir}/readonly-env.conf").unlink(missing_ok=True)
 
     dash_dir = f"/etc/systemd/user/hermes-dashboard@{instance}.service.d"
     write(
@@ -338,14 +309,7 @@ def generate_systemd(instance, uid, cfg):
         f"InaccessiblePaths=/run/user/{uid}/bus /run/user/{uid}/systemd\n",
     )
 
-    if venv:
-        write(f"{dash_dir}/readonly-env.conf",
-              f"[Service]\nReadOnlyPaths={venv}\n")
-    else:
-        stale = rooted(f"{dash_dir}/readonly-env.conf")
-        if stale.exists():
-            stale.unlink()
-            print(f"  removed stale {stale}")
+    rooted(f"{dash_dir}/readonly-env.conf").unlink(missing_ok=True)
 
     # Slice limits AND network (both generated from config)
     slice_dir = f"/etc/systemd/system/user-{uid}.slice.d"

@@ -10,7 +10,6 @@ Systemd hardening, AppArmor profiles, and instance management for Hermes Agent.
 - Generates per-instance AppArmor profiles in complain or enforce mode
 - Applies memory, CPU, and task limits
 - Blocks LAN access except addresses you explicitly allow
-- Makes the Hermes managed venv read-only inside services
 - Prevents the agent from modifying its own systemd configuration
 - Provides a restricted log helper (`hermes-logs`)
 
@@ -201,19 +200,8 @@ name. `hermes-instance enable NAME` creates the user, calls the
 generator (`hermes-hardening-config`) to produce per-instance drop-ins
 and AppArmor profiles, then enables the service.
 
-A pacman hook regenerates all instance hardening after each
-`hermes-agent` update, so the read-only venv path and other versioned
-references stay current.
+Hardening is regenerated automatically when this package is upgraded.
 
-### Environment changes
-
-If Hermes rebuilds its managed environment at runtime (e.g. after
-`hermes pm repair`), the read-only venv path may change. Run:
-
-```sh
-sudo hermes-instance regenerate --all
-```
-
-to update the read-only drop-ins. The pacman hook handles this
-automatically after `hermes-agent` package updates, but not after
-Hermes' own environment changes.
+Hermes-managed Python environments remain writable to support native
+dependency management, lazy installations and environment replacement.
+The hardening package does not track individual environment generations.

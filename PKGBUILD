@@ -1,6 +1,6 @@
 # john git@johne.lanlabs.org
 pkgname=hermes-agent-hardening
-pkgver=0.1.9
+pkgver=0.1.10
 pkgrel=1
 pkgdesc="System hardening for Hermes Agent instances"
 arch=('any')
@@ -20,7 +20,6 @@ source=(
     'hermes-instance'
     'hermes-hardening-config'
     'hermes-agent-hardening.apparmor.tmpl'
-    '95-hermes-update-instances.hook'
     'default.conf'
     'README.md'
 )
@@ -29,11 +28,10 @@ sha256sums=('067eae12f1b9fd0ec6920210d547ee7756344e82be8818852bde7f56144e4f00'
             'e03d3e25e18a6dbff50161131cae68c2c66970b33257595593da795a6110af77'
             'ad5325226cb7ce8f6d69ad73bd6a8c364e7698d79514640eac5ff84a1b1b9106'
             '427e356435519a56358096d1819196c54c512d32f5c025e3fa1744b9cccede0a'
-            '0ce26cfcbd4bd0e725af426114eb945187405686e13fd219753ace28aeb6e675'
+            '95526566362f7b05dc7ca8354197d1761d6d798dcc92a340d06bb60db54f4685'
             'f93db1ca1b362b17dbd649d647b99e0681b6a4674456d787a1df633332622694'
-            '0e793147e5d3310a26e69f56fa75e05c44f6dc602c14e483298dc399c993d5b1'
             'a19d914cfe0ee5ae6d1e44fc7d56bb9ac0af4abe5f3c7e6dd933a48527422465'
-            'd79997a4d6fcad1ea8699778802993e5a19b8b51000a040dec5b3d425d124215')
+            '40e7feee78aa34f565af3b109b628755e1742e6db407e7b738d63ead8ba1d1a6')
 options=('!debug' '!strip')
 
 check() {
@@ -72,10 +70,6 @@ package() {
         "$pkgdir/usr/share/hermes-agent-hardening/hermes-hardening-config"
     install -Dm644 'hermes-agent-hardening.apparmor.tmpl' \
         "$pkgdir/usr/share/hermes-agent-hardening/hermes-agent-hardening.apparmor.tmpl"
-
-    # Pacman hook
-    install -Dm644 95-hermes-update-instances.hook \
-        "$pkgdir/usr/share/libalpm/hooks/95-hermes-update-instances.hook"
 
     # Default config (preserved on upgrade via backup=())
     install -Dm644 default.conf \
