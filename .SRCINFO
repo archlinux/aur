@@ -1,0 +1,13 @@
+pkgbase = ip-trx-ctrl-git
+	pkgdesc = IP-TRX-CTRL the remote-controlled radio over the internet: audio, CAT, PTT, keyer, and CW, end-to-end encrypted. By Costantino IC8TEM (precompiled)
+	pkgver = 0.5.4
+	pkgrel = 1
+	url = https://github.com/ic8tem/IP-TRX-CTRL
+	arch = x86_64
+	license = GPL3
+	makedepends = curl
+	provides = ip-trx-ctrl
+	conflicts = ip-trx-ctrl
+	options = !strip
+
+pkgname = ip-trx-ctrl-git
