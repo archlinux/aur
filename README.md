@@ -16,4 +16,4 @@ cd qrookie-fix
 makepkg -si
 ```
 
-The package builds from the `v0.4.2-fix5` source tag and installs `/usr/bin/qrookie`.
+The package builds from the `v0.4.2-fix6` source tag and installs `/usr/bin/qrookie`.
