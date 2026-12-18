@@ -1,6 +1,6 @@
 pkgbase = python-ultralytics-thop
 	pkgdesc = Count PyTorch model operations and parameters
-	pkgver = 2.2.5
+	pkgver = 2.2.6
 	pkgrel = 1
 	url = https://github.com/ultralytics/thop
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = python-ultralytics-thop
 	depends = python-pytorch
 	conflicts = python-thop
 	conflicts = python-pytorch-thop-git
-	source = python-ultralytics-thop-2.2.5.tar.gz::https://github.com/ultralytics/thop/archive/refs/tags/v2.2.5.tar.gz
-	sha256sums = 665e5cf4e5940c6fe91a7fa4ee1e46565e7565f0cc7844122a496d7a1a184362
+	source = python-ultralytics-thop-2.2.6.tar.gz::https://github.com/ultralytics/thop/archive/refs/tags/v2.2.6.tar.gz
+	sha256sums = 573633d3af15d8dbc2ff90cd774d6e91b8cea0b7b97b1a67ce1313c043319578
 
 pkgname = python-ultralytics-thop

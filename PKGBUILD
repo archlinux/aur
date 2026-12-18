@@ -1,7 +1,7 @@
 # Maintainer: Smoolak <smoolak@gmail.com>
 
 pkgname=python-ultralytics-thop
-pkgver=2.2.5
+pkgver=2.2.6
 pkgrel=1
 pkgdesc='Count PyTorch model operations and parameters'
 arch=('any')
@@ -11,7 +11,7 @@ depends=('python' 'python-numpy' 'python-pytorch')
 makedepends=('python-build' 'python-installer' 'python-setuptools>=70' 'python-wheel')
 conflicts=('python-thop' 'python-pytorch-thop-git')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('665e5cf4e5940c6fe91a7fa4ee1e46565e7565f0cc7844122a496d7a1a184362')
+sha256sums=('573633d3af15d8dbc2ff90cd774d6e91b8cea0b7b97b1a67ce1313c043319578')
 
 build() {
   cd "thop-$pkgver"
@@ -28,7 +28,7 @@ from importlib.metadata import version
 from thop import profile
 from torch import nn, zeros
 
-assert version("ultralytics-thop") == "2.2.5"
+assert version("ultralytics-thop") == "2.2.6"
 macs, parameters = profile(nn.Sequential(nn.Linear(4, 3)), inputs=(zeros(1, 4),), verbose=False)
 assert (macs, parameters) == (12, 15)
 PYWORK
