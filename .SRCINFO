@@ -1,6 +1,6 @@
 pkgbase = strata-manager-bin
 	pkgdesc = Desktop manager for the official Strata runtime (Tauri v2 app, prebuilt binaries)
-	pkgver = 0.2.68
+	pkgver = 0.2.69
 	pkgrel = 1
 	url = https://github.com/hongfaqiu/strata-manager
 	arch = x86_64
@@ -25,9 +25,9 @@ pkgbase = strata-manager-bin
 	conflicts = strata-manager
 	conflicts = strata-manager-git
 	options = !debug
-	source = Strata.Manager_0.2.68_amd64.deb::https://github.com/hongfaqiu/strata-manager/releases/download/v0.2.68/Strata.Manager_0.2.68_amd64.deb
-	source = LICENSE::https://raw.githubusercontent.com/hongfaqiu/strata-manager/v0.2.68/LICENSE
-	sha256sums = 5cb1dfc9ed82ae8d7c935459c7429b967025fabc2982918fa8777a95727aa64d
+	source = Strata.Manager_0.2.69_amd64.deb::https://github.com/hongfaqiu/strata-manager/releases/download/v0.2.69/Strata.Manager_0.2.69_amd64.deb
+	source = LICENSE::https://raw.githubusercontent.com/hongfaqiu/strata-manager/v0.2.69/LICENSE
+	sha256sums = c8b4019d6e1b30f3407ba7213bfd7ee7b191c099228e0f02ca0a306f4bd07b41
 	sha256sums = 2beb36707b016f0dcaa78fd35d5de80310dbf70faea865cc915171f6e48ced6b
 
 pkgname = strata-manager-bin
