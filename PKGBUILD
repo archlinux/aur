@@ -2,7 +2,7 @@
 
 pkgname=python-flash-linear-attention
 _pkgname=flash_linear_attention
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc="Fast linear attention models and layers (high-level fla package)"
 arch=('any')
@@ -41,7 +41,7 @@ source=(
     'optional-hub-kernels.patch'
 )
 sha256sums=(
-    '37db727866b9d9375a976d14afa1bab33a6dd6bd9d65b4737a80d7fefb8063e1'
+    '35ca5ca94591549e06f9178f473113deca42139b54b432ead323d140728654f5'
     '72acc3da18c34853e19311511307cb17636e68aec812b5efeeb4b649d3d95c15'
     '3bbb3cefcaa1f4e2baccbee2a0c1de1585b1a5ca46346381e4a167fd3c6e6510'
 )
@@ -69,7 +69,7 @@ for name in ('tests/ops/utils/test_index.py',
 # Cache fixtures now use the normalized device_name alias as well.
 p = Path('tests/models/test_cache.py')
 s = p.read_text()
-old = 'from fla.utils import assert_close, device, device_name\n'
+old = 'from fla.utils import IS_AMD, IS_INTEL, IS_NVIDIA, assert_close, device, device_name, find_spec_cached\n'
 assert s.count(old) == 1
 p.write_text(s.replace(old, old + 'if not getattr(torch, device).is_available():\n    device = device_name = "cpu"\n'))
 

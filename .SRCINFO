@@ -1,6 +1,6 @@
 pkgbase = python-flash-linear-attention
 	pkgdesc = Fast linear attention models and layers (high-level fla package)
-	pkgver = 0.6.1
+	pkgver = 0.6.2
 	pkgrel = 1
 	url = https://github.com/fla-org/flash-linear-attention
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = python-flash-linear-attention
 	makedepends = python-setuptools
 	depends = python
 	depends = python-einops
-	depends = python-fla-core=0.6.1
+	depends = python-fla-core=0.6.2
 	depends = python-packaging
 	depends = python-pytorch>=2.7
 	depends = python-transformers>=5.6.2
@@ -23,10 +23,10 @@ pkgbase = python-flash-linear-attention
 	optdepends = python-matplotlib: benchmark extra
 	optdepends = python-datasets: benchmark extra (datasets>=3.3.0)
 	optdepends = python-pytest: test extra
-	source = python-flash-linear-attention-0.6.1.tar.gz::https://github.com/fla-org/flash-linear-attention/archive/refs/tags/v0.6.1.tar.gz
+	source = python-flash-linear-attention-0.6.2.tar.gz::https://github.com/fla-org/flash-linear-attention/archive/refs/tags/v0.6.2.tar.gz
 	source = no-pip-split-validation.py
 	source = optional-hub-kernels.patch
-	sha256sums = 37db727866b9d9375a976d14afa1bab33a6dd6bd9d65b4737a80d7fefb8063e1
+	sha256sums = 35ca5ca94591549e06f9178f473113deca42139b54b432ead323d140728654f5
 	sha256sums = 72acc3da18c34853e19311511307cb17636e68aec812b5efeeb4b649d3d95c15
 	sha256sums = 3bbb3cefcaa1f4e2baccbee2a0c1de1585b1a5ca46346381e4a167fd3c6e6510
 
