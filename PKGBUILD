@@ -2,7 +2,7 @@
 
 pkgname=dux-qt-runtime-bin
 _pkgname=${pkgname%-bin}
-pkgver=0.4.86
+pkgver=0.4.87
 pkgrel=1
 # no qt version pins: they deadlock pacman -Syu against makepkg on every qt bump
 _qtver_x86_64=6.12.1
@@ -40,8 +40,8 @@ source_x86_64=("$_pkgname-$pkgver-qt$_qtver_x86_64-x86_64.tar.zst::$_urlrel/$_pk
 source_aarch64=("$_pkgname-$pkgver-qt$_qtver_aarch64-aarch64.tar.zst::$_urlrel/$_pkgname-$pkgver-qt$_qtver_aarch64-aarch64.tar.zst")
 sha256sums=('e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118'
             '1b3782ccad7b8614100cda30d3faf42fc39f2e97932908c543005053b654ca68')
-sha256sums_x86_64=('2e44215806a06856ac32d54ffdd44326b9a57de6285e308f225984a7afb808a1')
-sha256sums_aarch64=('893efd75d1b937d5a98a1196b3c29927e116b0d0e9d669e448abd8a0cc68d592')
+sha256sums_x86_64=('3ab0342fffef6ba021b64796a860593cadb5d23f8e3925cca03d8201643c0881')
+sha256sums_aarch64=('7ca7e00eff55e173bd2b4c32bd6926569ba73ae5f9874723f22f353f8f8ff676')
 
 package() {
 	cp -a "$srcdir/usr" "$pkgdir/"
