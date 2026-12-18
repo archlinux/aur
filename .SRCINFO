@@ -1,6 +1,6 @@
 pkgbase = edex-de
 	pkgdesc = eDEX-DE — sci-fi desktop shell for Hyprland (Rust + wgpu); installs as a session next to your desktop
-	pkgver = 4.4.0
+	pkgver = 4.5.0
 	pkgrel = 1
 	url = https://github.com/eDEX-OS/eDEX-DE
 	install = edex-de.install
@@ -65,7 +65,7 @@ pkgbase = edex-de
 	optdepends = brave-bin: Brave follows the eDEX theme (edex-de brave-setup)
 	options = !lto
 	backup = etc/edex-greeter/greeter.toml
-	source = edex-de-4.4.0.tar.gz::https://github.com/eDEX-OS/eDEX-DE/archive/refs/tags/v4.4.0.tar.gz
-	sha256sums = 03e37ca22295b7baf000f427e0c19efcedba6c18e43edab8b87d339ba99bc7d6
+	source = edex-de-4.5.0.tar.gz::https://github.com/eDEX-OS/eDEX-DE/archive/refs/tags/v4.5.0.tar.gz
+	sha256sums = 9c2819c5e1904b3adb1884b307587feee94ae9656bab28427a43c298e842de33
 
 pkgname = edex-de
