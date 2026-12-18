@@ -1,6 +1,6 @@
 # Maintainer: danalec
 pkgname=rgx-ripgrep-compat
-pkgver=0.4.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Drop-in ripgrep compatibility shim: symlinks /usr/bin/rg to rgx and satisfies ripgrep dependencies"
 arch=('any')
