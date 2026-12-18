@@ -9,6 +9,19 @@ If this project saves you or your company time, consider [sponsoring](https://gi
 
 <!-- ## [Unreleased] -->
 
+## [2.28.0] - 2026-12-18
+
+### Changed
+- Create Service: Improve default WantedBy targets for User interface and time triggered Services
+[Issue 93](https://github.com/plrigaux/sysd-manager/issues/93)
+- UX Change the Unit Creation flow and menu opening
+- Russian translation
+
+### Fixed
+- Create Timer: Fix OnCalendar validator [Issue 91](https://github.com/plrigaux/sysd-manager/issues/91)
+- Create Service & Timer: Fix incorrect filenames and labels [Issue 92](https://github.com/plrigaux/sysd-manager/issues/92)
+- Fix Unit Name sorting in the browser
+
 ## [2.27.4] - 2026-12-11
 
 ### Changed
