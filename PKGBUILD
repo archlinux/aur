@@ -1,18 +1,18 @@
 # Maintainer: Rubin Simons <me@rubin55.org>
 
 pkgname=maki
-pkgver=0.7.4
+pkgver=0.8.0
 pkgrel=1
 pkgdesc='An efficient AI coding agent extendable by neovim like Lua plugins'
 arch=('x86_64' 'aarch64')
 url='https://github.com/tontinton/maki'
 license=('MIT')
-makedepends=('cargo')
+makedepends=('cargo' 'cmake')
 depends=('gcc-libs' 'glibc' 'zlib')
 optdepends=('rtk: for reduced token consumption')
 conflicts=('maki-bin')
 source=("${pkgname}-v${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('ef36113861acbf94e745caf5254d455f42047be9cc14d67ee2df32aa0929f77e')
+sha256sums=('f052db82b4cc1673324631eae0a618cdf42ee7b2faf66a1c51a525da51fa6253')
 
 prepare() {
     export RUSTUP_TOOLCHAIN=stable
