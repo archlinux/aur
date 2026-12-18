@@ -1,4 +1,4 @@
-[glslang]
+[lib32-glslang]
 source = "git"
 git = "https://github.com/KhronosGroup/glslang.git"
 include_regex = 'vulkan-sdk-\d+(\.\d+)*'

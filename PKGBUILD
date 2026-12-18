@@ -1,4 +1,5 @@
-# Maintainer: Alexandre Demers <alexandre.f.demers@gmail.com>
+# Maintainer: asyync1024 <asyync1024 at proton dot me>
+# Contributor: Alexandre Demers <alexandre.f.demers@gmail.com>
 
 _setPrefix="/usr"
 _setLibdir="lib32"
@@ -6,8 +7,8 @@ _setFullLibdir="${_setPrefix}/${_setLibdir}"
 _pkgbasename=glslang
 
 pkgname=lib32-$_pkgbasename
-pkgver=1.4.341.0
-pkgrel=2
+pkgver=1.4.370.0
+pkgrel=1
 epoch=1
 pkgdesc='OpenGL and OpenGL ES shader front end and validator (32bit)'
 arch=('x86_64')
@@ -28,12 +29,8 @@ makedepends=(
   'spirv-headers'
 )
 options=('staticlibs')
-source=(
-  "git+${url}.git#tag=vulkan-sdk-${pkgver}"
-)
-sha256sums=(
-  'bf7d224dc960f044884d9ca2285d0df56b618a76c501eee0bc24d10c40cf2c38'
-)
+source=("git+${url}.git#tag=vulkan-sdk-${pkgver}")
+sha256sums=('d7655e597d343d281b4cdadb81dcf84b394e43f0e53073affc98a40bc2c1e00c')
 
 prepare() {
   echo "Patching if needed"
