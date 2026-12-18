@@ -1,7 +1,7 @@
 # Maintainer: Torleif Skår <torleif.skaar AT gmail DOT com>
 _pkgname=strumpack
 pkgname="${_pkgname}-git"
-pkgver=8.1.0.r5.ge40a15c
+pkgver=8.1.0.r44.ge6f6835
 pkgrel=1
 pkgdesc="Library providing linear algebra routines and linear system solvers for spare and for dense rank-structured linear systems."
 arch=('x86_64')
@@ -13,7 +13,7 @@ depends=(
     'butterflypack'
     'scalapack'
     'lapack'
-    'blas'
+    'openblas'
     'libgomp'
     'libgfortran'
     'libgcc'
@@ -36,11 +36,9 @@ conflicts=("${_pkgname}")
 source=(
     "${_pkgname}::git+${url}"
     "0001-link-butterflypack.patch"
-    "0002-fix-rpath.patch"
 )
 b2sums=('SKIP'
-        '8e61e6f70ff9e7d63c6ab95464130aa33ebd79fbb92185fc5d6a94eb974a62ebcf8926e471eb1db6f5267d5f0d2d357073e43cedfa4ef75c414c70bd147fb0ae'
-        '1d43b742e41b5ba9d9fb64b094798bc93a82404ddcd71cb0e7d858297286f74634bbd0c61115bc538010ad0b2daaa0d1529281aa38d84d40698a1f11a8a294cb')
+        '8e61e6f70ff9e7d63c6ab95464130aa33ebd79fbb92185fc5d6a94eb974a62ebcf8926e471eb1db6f5267d5f0d2d357073e43cedfa4ef75c414c70bd147fb0ae')
 options=()
 
 pkgver() {
@@ -57,9 +55,6 @@ prepare() {
 
     # For ButterFlyPack, we have one "super" library rather than individual targets
     patch -Np1 < ../"0001-link-butterflypack.patch"
-
-    # RPath handling is currently broken, remove all of the custom options here
-    patch -Np1 < ../"0002-fix-rpath.patch"
 }
 
 build() {
@@ -119,7 +114,7 @@ build() {
 
 package() {
     DESTDIR="$pkgdir/" cmake --install build
-    install -Dm644 "${_pkgname}/LICENSE" "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE"
+    install -Dm644 "${_pkgname}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
 # vim: set ts=4 sw=4 et:
