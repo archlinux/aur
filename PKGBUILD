@@ -1,6 +1,6 @@
 # Maintainer: sunnysab <i@sunnysab.cn>
 pkgname=intel-xpu-smi-bin
-pkgver=2.4.0
+pkgver=2.4.1
 pkgrel=1
 # The build version part from the filename
 _buildver=1.24.04
@@ -24,7 +24,7 @@ conflicts=('intel-xpumanager' 'intel-xpumanager-bin' 'intel-xpu-smi')
 provides=('intel-xpu-smi')
 
 source=("https://github.com/intel/xpumanager/releases/download/v${pkgver}/xpu-smi_${pkgver}-${_buildver}_amd64.deb")
-sha256sums=('f952cdd1c90d784c6d9066f4de1fa9716a37c69587fa4892002da4eb56010cb3')
+sha256sums=('c6558ff39f9a1038bcc320ec857e0b6f3e53ddd401fc9f5a68ee6be3bb28994c')
 
 package() {
     msg2 "Extracting data.tar.zst..."
