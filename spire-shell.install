@@ -1,0 +1,13 @@
+# keep /usr/bin/spire in /etc/shells so chsh accepts it
+post_install() {
+  grep -qxF /usr/bin/spire /etc/shells || echo /usr/bin/spire >> /etc/shells
+  echo ">>> To make Spire your login shell: chsh -s /usr/bin/spire"
+}
+
+post_upgrade() {
+  grep -qxF /usr/bin/spire /etc/shells || echo /usr/bin/spire >> /etc/shells
+}
+
+pre_remove() {
+  sed -i '\|^/usr/bin/spire$|d' /etc/shells
+}
