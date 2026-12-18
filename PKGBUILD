@@ -1,26 +1,26 @@
-# Contributor: Ordoban <dirk.langer@vvovgonik.de>
+# Contributor: Ordoban <gabba.head@gmx.de>
 # Generator  : CPANPLUS::Dist::Arch 1.32
 
 pkgname='perl-date-easter'
-pkgver='1.22'
-pkgrel='2'
+pkgver='1.29'
+pkgrel='1'
 pkgdesc="Calculates Easter for any given year"
 arch=('any')
-license=('PerlArtistic' 'GPL')
+license=('Artistic-1.0')
 options=('!emptydirs')
-depends=('perl>=0')
+depends=('perl>=5.8.3')
 makedepends=()
-url='https://metacpan.org/pod/Date::Easter'
+url='https://metacpan.org/release/Date-Easter'
 source=("https://cpan.metacpan.org/authors/id/R/RB/RBOW/Date-Easter-$pkgver.tar.gz")
-md5sums=('05030e2943f4daf99d7715e80b9e3cfc')
-sha512sums=('60a4f43c94ed250ce4d21f397566aacd46e6a4bfbfad47e1587bdd3924f59c436e3d1a6248ac246d909df1854d27a0198d08fa96562f8d790baea8a9ffc20e18')
+md5sums=('400e234131acd6cb61345a66b36d0d1b')
+sha512sums=('107bb4ad83056d774324d35f23b09c13cd118544066552f1e7bb1b58e65d7a9e73d9ac5968539b370790f1049d1d81deebea8e55c6df3eb2ed496061efdd3940')
 _distdir="Date-Easter-$pkgver"
 
 build() {
   export PERL_MM_USE_DEFAULT=1 PERL5LIB=""                      \
          PERL_AUTOINSTALL=--skipdeps                            \
-         PERL_MM_OPT="INSTALLDIRS=vendor DESTDIR='$pkgdir'"     \
-         PERL_MB_OPT="--installdirs vendor --destdir '$pkgdir'" \
+         PERL_MM_OPT="INSTALLDIRS=vendor DESTDIR='$pkgdir' NO_PACKLIST=1 NO_PERLLOCAL=1"\
+         PERL_MB_OPT="--installdirs vendor --destdir '$pkgdir' --create_packlist 0" \
          MODULEBUILDRC=/dev/null
 
   cd "$srcdir/$_distdir"
@@ -37,8 +37,6 @@ check() {
 package() {
   cd "$srcdir/$_distdir"
   make install
-
-  find "$pkgdir" \( -name .packlist -o -name perllocal.pod \) -delete
 }
 
 # Local Variables:
