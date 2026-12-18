@@ -6,7 +6,7 @@
 # Do not push the template verbatim to AUR; push the rendered file.
 
 pkgname=hpd-handheld-power-daemon
-pkgver=3.3.0
+pkgver=3.3.1
 # pkgrel is static (not a placeholder): reset to 1 when bumping pkgver,
 # increment for packaging-only respins of the same version.
 pkgrel=1
@@ -21,7 +21,7 @@ backup=('etc/hpd/config.toml.example')
 install="hpd.install"
 options=(!debug)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('fac90329cd6fb15d0cbc21f99d1469459132bd1089efa00988fcb98fdef309ec')
+sha256sums=('a4b86bbb4cbfe588684d2a4e95923696d6446bc278b68fc90c6cac45628362fe')
 
 prepare() {
     cd "$pkgname-$pkgver"
