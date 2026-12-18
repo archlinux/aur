@@ -1,7 +1,7 @@
 # Maintainer: Yuval Adam <aur@yuv.al>
 pkgname=spill
-pkgver=0.9.0
-pkgrel=2
+pkgver=0.9.2
+pkgrel=1
 pkgdesc='BitTorrent engine and daemon for modern swarms'
 arch=('x86_64' 'aarch64')
 url='https://github.com/spillrs/spill'
@@ -12,12 +12,13 @@ makedepends=('cargo' 'pkgconf')
 options=('!lto')
 backup=('etc/spill/spill.toml')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
-        'spill-system.service' 'spill-user.service' 'spill.sysusers' 'spill.toml')
-sha256sums=('a5213500abc9c15f0f48e400d68d2a001e5a2e61214cd7dfed0971509c40c2d5'
-            '68bfe3fe058d1fd44e0b0a72f1f081fc99bc5bfbd09cb986af7aa6b888d6faf9'
-            '218e80b354f01f789ab5cbed50a5304f31e97a55386c2e6feed6ffd425f6f16a'
+        'spill-system.service' 'spill-user.service' 'spill.sysusers' 'spill.tmpfiles' 'spill.toml')
+sha256sums=('af68ad5386435fcf3e9f2372fce970a28f2c74b4a3276c25b083b25d1832bdc2'
+            '6338521f958cc4ec924fe1c6ffeff061f2a9ee114466ef3ef8d44f0cb6a16809'
+            '63823c9811430e54479b3283abe9bee1a9b63b059520dfe561c945ab6f81fdea'
             '48eff72045dc86fc4a8ab0e45186aadef232d03a71029e74ac42b272824968e1'
-            '7b7c0138bcbf2b9be15f75577c8216ee7979787eac3da185648075dbb8a1dc2b')
+            'e5cddcf77a8f559c7e391e903902d4a8f3bb73cd6df05cf5f7b6865a4ad63d11'
+            '4f05efc9f70af7a4492e7dff0526d1f7d8eb6f7d8543efba0bfba62e38ac27ec')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -37,6 +38,7 @@ package() {
   install -Dm644 "$srcdir/spill-system.service" "$pkgdir/usr/lib/systemd/system/spill.service"
   install -Dm644 "$srcdir/spill-user.service" "$pkgdir/usr/lib/systemd/user/spill.service"
   install -Dm644 "$srcdir/spill.sysusers" "$pkgdir/usr/lib/sysusers.d/spill.conf"
+  install -Dm644 "$srcdir/spill.tmpfiles" "$pkgdir/usr/lib/tmpfiles.d/spill.conf"
   install -Dm644 "$srcdir/spill.toml" "$pkgdir/etc/spill/spill.toml"
   install -dm755 \
     "$pkgdir/usr/share/bash-completion/completions" \

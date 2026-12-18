@@ -1,6 +1,6 @@
 # Used by the system service. Other settings use spill's defaults.
 state_dir = "/var/lib/spill"
-download_dir = "/var/lib/spill/downloads"
+download_dir = "/var/lib/spill-downloads"
 control_socket = "/run/spill/control.sock"
 port_mapping = false
 # Set web_listen = "" to disable HTTP. No built-in auth/TLS; keep loopback unless behind a firewall/VPN/proxy.
