@@ -1,10 +1,7 @@
 # Maintainer: hawkeye116477 <hawkeye11647 at gmail dot com>
 pkgname=steamachievementnotifier
-_pkgname="Steam Achievement Notifier"
-_mainver=1.9
-_subver=48
-pkgver="${_mainver}.${_subver}"
-_electron=electron44
+pkgver=2.0.2
+_electron=electron45
 pkgrel=1
 pkgdesc="Shows fully customisable notifications when you unlock any achievement on Steam"
 arch=('x86_64')
@@ -22,18 +19,18 @@ makedepends=(
     'npm'
     'python'
 )
-source=("git+https://github.com/SteamAchievementNotifier/SteamAchievementNotifier.git#tag=${pkgver}")
+source=("${pkgname}::git+https://github.com/SteamAchievementNotifier/SteamAchievementNotifier.git#tag=${pkgver}")
 sha256sums=('SKIP')
 
 
 build() {
-  cd SteamAchievementNotifier
+  cd "$pkgname"
   HOME="${srcdir}/.electron-gyp" npm install
   npx tsc --build --clean && npx tsc && ./node_modules/.bin/electron-builder --linux --x64 --dir -c.electronDist=/usr/lib/$_electron/ -c.electronVersion=$(cat /usr/lib/$_electron/version)
 }
 
 package() {
-    cd "SteamAchievementNotifier"
+    cd "$pkgname"
     install -d "${pkgdir}/usr/lib/${pkgname}"
     cp -rf _release/linux-unpacked/resources/* "${pkgdir}/usr/lib/${pkgname}/"
     install -Dm755 /dev/stdin "${pkgdir}/usr/bin/${pkgname}" <<EOF
