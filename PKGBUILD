@@ -1,3 +1,4 @@
+# Maintainer: Fermín Olaiz <fermin@olaiz.net>
 # Contributor: Kyle Keen <keenerd@gmail.com>
 # Contributor: Danilo Luvizotto <danilo.luvizotto@gmail.com>
 # Contributor: Wieland Hoffmann <the_mineo@web.de>
@@ -9,7 +10,7 @@ pkgrel=1
 pkgdesc='Small printer daemon intended for diskless workstations that passes jobs directly to the printer'
 arch=('x86_64')
 url='https://github.com/kenyapcomau/p910nd'
-license=('GPL2')
+license=('GPL-2.0-only')
 depends=('glibc')
 backup=('etc/conf.d/p910nd')
 source=("https://github.com/kenyapcomau/$pkgname/archive/$pkgver/$pkgname-$pkgver.tar.gz"
