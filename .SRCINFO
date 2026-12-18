@@ -1,6 +1,6 @@
 pkgbase = zed-private-bin
 	pkgdesc = 自用维护：Zed 编辑器多语言版（LI-NA/zed-i18n 预编译 Debian 包重打包）
-	pkgver = 1.32.0+i18n.2
+	pkgver = 1.33.0+i18n.1
 	pkgrel = 1
 	url = https://github.com/LI-NA/zed-i18n
 	arch = x86_64
@@ -35,7 +35,7 @@ pkgbase = zed-private-bin
 	conflicts = zed-i18n-bin
 	options = !debug
 	options = !strip
-	source = https://github.com/LI-NA/zed-i18n/releases/download/v1.32.0-i18n.2/zed-i18n-linux-x86_64.deb
-	sha256sums = 887206aab17135c2830d0850f86a0a78ecc154d2bb3247c592e6cc9a7a7dc9f8
+	source = https://github.com/LI-NA/zed-i18n/releases/download/v1.33.0-i18n.1/zed-i18n-linux-x86_64.deb
+	sha256sums = 2f2d89a771ae06d5d75c1fb704dd09d8eb0907c493513891fbfe91426cb54ab5
 
 pkgname = zed-private-bin
