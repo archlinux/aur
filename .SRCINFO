@@ -1,22 +1,20 @@
 pkgbase = kunyin-desktop-bin
 	pkgdesc = A desktop music player that aggregates multi-platform audio sources.聚合多平台音源的桌面音乐播放器
-	pkgver = 1.1.0
+	pkgver = 1.1.3
 	pkgrel = 1
-	url = https://github.com/ikunshare/kunyin-desktop
+	url = https://github.com/ikunshare/kunyin-release
 	arch = x86_64
-	license = MIT
+	license = LicenseRef-Unknown
 	depends = electron44
 	depends = nodejs
 	depends = ffmpeg
-	provides = kunyin-desktop=1.1.0
+	provides = kunyin-desktop=1.1.3
 	conflicts = kunyin-desktop
-	source = kunyin-desktop-1.1.0.deb::https://github.com/ikunshare/kunyin-desktop/releases/download/v1.1.0/kunyin-desktop_1.1.0_amd64.deb
-	source = LICENSE-1.1.0::https://raw.githubusercontent.com/ikunshare/kunyin-desktop/v1.1.0/LICENSE
+	source = kunyin-desktop-1.1.3.deb::https://github.com/ikunshare/kunyin-release/releases/download/desktop-v1.1.3/kunyin-desktop_1.1.3_amd64.deb
 	source = kunyin-desktop.js
 	source = kunyin-desktop.sh
-	sha256sums = b04d4d74c4489c8929ea1ef5dcb9b72bb47e7f8f17be3243bfbeaa4d8ee3893c
-	sha256sums = 1b19fe707eab955d1070c99dfed63f5984b1deee79b57c161979eefcf0b61763
-	sha256sums = 562897be8a17076176f8d985c0d7bc1c685f2e7c9b3a932339ce015963243627
-	sha256sums = d1e4e7e73d690e97039739dd1bf8f1eb046c2fd7e44305b15008ad842a503904
+	sha256sums = 3fed78692496800ee37e8685cc0a82c63e2d6eba4be8194c1d7250021a6b0223
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = kunyin-desktop-bin
