@@ -6,7 +6,7 @@ _appname=${_gitname,,}
 pkgname=${_appname}-bin
 pkgdesc="A Rust TUI tool for monitoring system, hardware, and network information using ratatui and sysinfo"
 
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,9 +29,9 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
-sha256sums=('a17a777cb642b25ee9773f9602704f8830a6a7947c42054dcaf5704c508cf598'
+sha256sums=('3a141a77a6375d05802e2414ecd62223fc67e40794e141d7c6bfc9b0f9d314e7'
             'e6e53364cccf0446d91740e4afc9484fe9f84dc2165a7a92bb51a825ca96267d')
-sha256sums_x86_64=('f53e788c97fd3a407b99fc13e7abc4835669fe44feb3c32afdbb17c20cfe62bc')
+sha256sums_x86_64=('41b6d2e5f803bec23c38513163148bf829fa6175ba7dd8190648d165fc6b214e')
 
 
 package() {
