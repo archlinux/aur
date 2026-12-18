@@ -1,6 +1,6 @@
 # Maintainer: Teez <dmedoro13@gmail.com>
 pkgname=crux-shell
-pkgver=0.5.2
+pkgver=0.5.3
 pkgrel=1
 pkgdesc="A personal QuickShell desktop shell for Hyprland"
 arch=('any')
@@ -43,7 +43,7 @@ optdepends=(
 conflicts=('crux-shell-git')
 backup=('etc/sudoers.d/crux-dns')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('4afa25be1ca977d53993563994f2d8a2cba64d15cbb04ab62d34fbe13e2cd08e')
+sha256sums=('e8433a020909ad3489eb19d4c57123ad89554a4af4addaa11ee7d4f921833a91')
 
 package() {
   cd "$pkgname-$pkgver"
@@ -58,7 +58,7 @@ package() {
   # Every top-level QML module directory has to be listed here. Missing one
   # doesn't fail the build — it fails at runtime, on the user's machine,
   # with `module "qs.<Name>" is not installed`.
-  cp -r shell.qml greeter.qml Commons Services Modules Widgets Assets bin "$dest/"
+  cp -r shell.qml greeter.qml Commons Services Modules Widgets Assets bin plugins "$dest/"
 
   # The settings panel's Home and About tabs read this, since there's no .git to ask here.
   echo "v$pkgver" > "$dest/version"
