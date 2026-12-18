@@ -1,0 +1,37 @@
+pkgbase = skills-manager-fork-git
+	pkgdesc = AI agent skills manager with native Linux window decorations (development version)
+	pkgver = 1.46.0.r744.ga1083f8
+	pkgrel = 1
+	url = https://github.com/YageGeng/skills-manager
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = patch
+	makedepends = git
+	makedepends = rust
+	makedepends = cargo
+	makedepends = nodejs
+	makedepends = npm
+	makedepends = pkgconf
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libayatana-appindicator
+	depends = openssl
+	depends = libgcc
+	depends = glibc
+	depends = xdg-utils
+	depends = hicolor-icon-theme
+	provides = skills-manager
+	conflicts = skills-manager
+	conflicts = skills-manager-bin
+	conflicts = skills-manager-git
+	options = !lto
+	options = !debug
+	source = skills-manager::git+https://github.com/YageGeng/skills-manager.git#branch=main
+	source = skills-manager.desktop
+	source = tauri-wayland.patch
+	sha256sums = SKIP
+	sha256sums = e3edc317ed8d6bc28d6ed3026c801bae072ce57b35942037a981e34a7ef44a92
+	sha256sums = d317385a3280920a6fbb0186b976ba7fff354c37233ef3816af86f4a1ad01abd
+
+pkgname = skills-manager-fork-git

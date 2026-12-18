@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Skills Manager
+Comment=Manage AI agent skills
+Exec=skills-manager %U
+Icon=skills-manager
+Terminal=false
+Categories=Development;Utility;
+StartupWMClass=skills-manager
