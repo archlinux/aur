@@ -1,6 +1,6 @@
 pkgbase = opencode-browse-bin
 	pkgdesc = MCP server and relay that let AI agents drive your own Chromium-family browser
-	pkgver = 0.4.0
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://opencode.ai/product/browse
 	install = opencode-browse-bin.install
@@ -11,9 +11,9 @@ pkgbase = opencode-browse-bin
 	optdepends = xdg-utils: open the extension page from `browse install`
 	options = !strip
 	options = !debug
-	source_x86_64 = opencode-browse-x86_64-0.4.0.tgz::https://registry.npmjs.org/@opencode/browse-linux-x64/-/browse-linux-x64-0.4.0.tgz
-	sha256sums_x86_64 = 7f9b4266a85428114c9a405f7c53eab159f2c5930c816fbfdbbf5a8f9d521986
-	source_aarch64 = opencode-browse-aarch64-0.4.0.tgz::https://registry.npmjs.org/@opencode/browse-linux-arm64/-/browse-linux-arm64-0.4.0.tgz
-	sha256sums_aarch64 = 095652f9325b69011441b0d61b330462ba75ef48ca343742234636fddc386192
+	source_x86_64 = opencode-browse-x86_64-0.5.1.tgz::https://registry.npmjs.org/@opencode/browse-linux-x64/-/browse-linux-x64-0.5.1.tgz
+	sha256sums_x86_64 = d76643b59d07174939417155d450b0f3c74e140c6fdd7dc8f1172e33eb8bfda8
+	source_aarch64 = opencode-browse-aarch64-0.5.1.tgz::https://registry.npmjs.org/@opencode/browse-linux-arm64/-/browse-linux-arm64-0.5.1.tgz
+	sha256sums_aarch64 = 88bb50c73d80fe380b2730d3aa42b1707e8c7f85e27a7d165c5fde2cf98f5ea3
 
 pkgname = opencode-browse-bin
