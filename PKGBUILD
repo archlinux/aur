@@ -3,14 +3,14 @@
 # Source package - builds from source
 
 pkgname=fresh-editor
-pkgver=0.5.11
+pkgver=0.5.13
 pkgrel=1
 pkgdesc="A lightweight, fast terminal-based text editor with LSP support and TypeScript plugins"
 url="https://sinelaw.github.io/fresh/"
 license=("GPL-3.0-or-later")
 arch=('x86_64' 'aarch64')
 depends=("gcc-libs" "glibc")
-makedepends=("cargo" "clang")
+makedepends=("cargo" "clang" "rust-wasm")
 provides=("fresh-editor")
 conflicts=("fresh-editor-bin")
 # `!lto`: makepkg's default `lto` option adds -flto=auto to CFLAGS, so clang
@@ -20,7 +20,7 @@ conflicts=("fresh-editor-bin")
 # version coupling; Rust's own LTO (profile.release) is unaffected.
 options=('!debug' '!lto')
 source=("fresh-editor-${pkgver}-source.tar.gz::https://github.com/sinelaw/fresh/releases/download/v${pkgver}/fresh-editor-${pkgver}-source.tar.gz")
-sha256sums=("e5d0934e43990498dab78ce6059bdda5edb0d8f3cf6cb3aee6043c160f8aea2d")
+sha256sums=("a785bab4354b983eca90bfc451245bdc4c622bce7836fe43a7a5b4d417816db1")
 
 prepare() {
     cd "fresh-$pkgver"
