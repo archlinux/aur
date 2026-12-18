@@ -5,7 +5,7 @@
 # driver cannot probe). It reads fan tachometers, CPU/GPU temperatures and PWM
 # values; it never writes to the EC.
 pkgname=uniwill-ec-hwmon-dkms
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Read-only hwmon driver for Uniwill/Tongfang ECs over ACPI-WMI (fan RPM, CPU/GPU temps, PWM)"
 arch=('any')

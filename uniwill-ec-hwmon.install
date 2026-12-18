@@ -1,7 +1,7 @@
 post_install() {
-	dkms add -m uniwill-ec-hwmon -v 0.1.0 || true
-	dkms build -m uniwill-ec-hwmon -v 0.1.0
-	dkms install -m uniwill-ec-hwmon -v 0.1.0
+	dkms add -m uniwill-ec-hwmon -v 0.1.1 || true
+	dkms build -m uniwill-ec-hwmon -v 0.1.1
+	dkms install -m uniwill-ec-hwmon -v 0.1.1
 	depmod -a
 	echo "uniwill-ec-hwmon: read-only fan RPM/temps via ACPI-WMI."
 	echo "Verify with: sensors | grep -A8 uniwill_ec"
@@ -9,12 +9,17 @@ post_install() {
 }
 
 post_upgrade() {
-	dkms build -m uniwill-ec-hwmon -v 0.1.0
-	dkms install -m uniwill-ec-hwmon -v 0.1.0
+	dkms add -m uniwill-ec-hwmon -v 0.1.1 || true
+	dkms build -m uniwill-ec-hwmon -v 0.1.1
+	dkms install -m uniwill-ec-hwmon -v 0.1.1
 	depmod -a
+	# Remove DKMS state left by older package versions.
+	for v in $(dkms status -m uniwill-ec-hwmon 2>/dev/null | cut -d/ -f2 | cut -d, -f1 | sort -u); do
+		[ "$v" = "0.1.1" ] || dkms remove -m uniwill-ec-hwmon -v "$v" --all || true
+	done
 }
 
 pre_remove() {
-	dkms remove -m uniwill-ec-hwmon -v 0.1.0 --all || true
+	dkms remove -m uniwill-ec-hwmon -v 0.1.1 --all || true
 	depmod -a
 }
