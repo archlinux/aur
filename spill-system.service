@@ -1,9 +1,14 @@
 [Unit]
-Description=spill BitTorrent daemon
-After=network.target
+Description=spill torrent daemon
+Wants=network-online.target
+After=network-online.target
 
 [Service]
-Type=exec
+Type=notify
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=spill
+SyslogLevelPrefix=true
 User=spill
 Group=spill
 ExecStart=/usr/bin/spill serve --config /etc/spill/spill.toml
@@ -15,11 +20,13 @@ UMask=0077
 Restart=on-failure
 RestartSec=10s
 TimeoutStopSec=120s
+KillSignal=SIGTERM
 NoNewPrivileges=yes
 PrivateTmp=yes
 ProtectSystem=strict
 ProtectHome=yes
 RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+MemoryAccounting=true
 
 [Install]
 WantedBy=multi-user.target
