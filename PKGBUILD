@@ -2,7 +2,7 @@
 # Contributor: Massimiliano Torromeo <mtorromeo@archlinux.org>
 
 pkgname=sonora
-pkgver=0.54.0
+pkgver=0.55.0
 pkgrel=1
 pkgdesc='A native, familiar music streaming client'
 arch=('x86_64' 'aarch64')
@@ -19,7 +19,7 @@ optdepends=('vulkan-radeon: Vulkan driver for AMD GPUs'
 makedepends=('rust' 'cmake')
 options=('!lto')
 source=("https://github.com/sonorahq/sonora/archive/refs/tags/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('a9d3de575ccca6e73689fbb0e99d15d2386c5c5404395d32b4e1020736b8a9fe')
+sha256sums=('81b7bba542a39361bebde58546ba02f6f1b95d2052db5b53fc12c783d50ef2a5')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
@@ -55,17 +55,5 @@ package() {
       "${pkgdir}/usr/share/icons/hicolor/${size}/apps/sonora.png"
   done
 
-  install -Dm644 COPYING "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-  install -Dm644 docs/THIRD-PARTY.md "${pkgdir}/usr/share/licenses/${pkgname}/THIRD-PARTY.md"
-  install -Dm644 assets/fonts/LICENSE.txt \
-    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.Inter"
-  install -Dm644 assets/icons/LICENSE \
-    "${pkgdir}/usr/share/licenses/${pkgname}/icons/LICENSE"
-
-  for licence in assets/icons/*/LICENSE; do
-    local pack
-    pack=$(basename "$(dirname "${licence}")")
-    install -Dm644 "${licence}" \
-      "${pkgdir}/usr/share/licenses/${pkgname}/icons/LICENSE.${pack}"
-  done
+  bash scripts/install-licenses.sh "${pkgdir}/usr/share/licenses/${pkgname}"
 }
