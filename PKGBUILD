@@ -13,8 +13,8 @@ _pkgname="${pkgname}"
 __pkgname=konform
 : ${_ffsrcvername:=153.9.0esr}
 : ${_ffbuild:=1}
-: ${_lwrelver:=100}
-: ${_l10n_commit=2727528d7a299d3d8f6d1b4f5cbbcb23a4c848c7}
+: ${_lwrelver:=101}
+: ${_l10n_commit=7098ff573b1c7bd1983e7fbb8ac33f18717a923f}
 _ffsrcver="${_ffsrcvername%esr*}"
 if [[ "${_ffsrcver}" =~ .+\..+\..+ ]]; then
   _srcver="${_ffsrcver}"
@@ -150,13 +150,13 @@ source=(
   "security-state--intermediates-${_tag}.zip::https://codeberg.org/konform-browser/source/releases/download/${_tag}/security-state--intermediates.zip"
 )
 noextract=("security-state--intermediates-${_tag}.zip")
-sha512sums=('48ba16b1725b31a1f0a97a3c14015ddc7c21bb4be53550902b5d168e8023d9b51ad457efdaf1042b45ab50f29b3dc664be46b31fa65ed28ffaf2c5710c409286'
+sha512sums=('005416e1a953b0ea5ac3b637fa263e3a8343b057acb12729ca39c961dae7515ea46ddc2941c348b9590551c0c827cf8ebe880551d3d283bde1f6767a649e708c'
             'fbb4216481440e9c3ba390c3ca1522d751dfafade5e7c3befcf61a569fe0c7b7563b65d7cb94d817f88b781bc08d7b891d1ffba6f562beee083897c9c5317a23'
             'SKIP'
-            'f66a15a9d88afb0ffe919ffcb52c908ff6da58d186b427fa53d43646d0ab4ff98a463ca01abb84b0fdbd0c6cb72a32f0f491d779184dcbe48ce1099ee6dad286'
+            '57075c53bde121a9015918d77831e2fa9042743e4e8210ddbbeafee6dbf4208c1b791ac58782abad06df74cd31a07792f23a1a3c3438f2b2c5a4eef062ec0d35'
             '69aea8d5910e03073d5ff9ede769cbff67a6a417ef0fdf1c1a2e8407fa901768d9245d32e7e2f0043603ef254d193f9421463929b26d37959d1438273a4c0287'
             '88bb5ea42385f7c9e3baa81ca6254d592e9cce98a657f5ec35e0425efd0b6d7a60ca1dfa5c8a55ed6ce96f799bb6d6b3741227d8c31d20ba8da548c0401d62d3'
-            'd7be587abb2e1b65b59abc5ef02213b71b150e89a7a035237e12a266714f069dc58be3c6105abdf61aae7a143a1f0d34d45734acf31f0f09c9d90845b165904a')
+            '55da08bf678b0d37527264e6be9c05f47f88b3cf5bf4850413b40b2173a84a14a4fb870822619ca0b51cff5ee79b16980b70826e1e6ea22a51362288c20f8a39')
 
 validpgpkeys=(
   # Mozilla Software Releases <release@mozilla.com>
