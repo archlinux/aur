@@ -2,7 +2,7 @@
 # BugHex from the release's Linux archive, with its own Java runtime.
 
 pkgname=bughex-bin
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Hexagonal bug strategy game for two, compatible with Hive: a port of the Mzinga engine and AI (prebuilt, with its own Java runtime)"
 arch=('x86_64')
@@ -16,7 +16,7 @@ source=("BugHex-$pkgver-linux-x64.tar.gz::$url/releases/download/v$pkgver/BugHex
         "LICENSE-$pkgver::https://raw.githubusercontent.com/sergiodavies/BugHex/v$pkgver/LICENSE"
         "NOTICE-$pkgver.md::https://raw.githubusercontent.com/sergiodavies/BugHex/v$pkgver/NOTICE.md"
         "bughex.desktop")
-sha256sums=('a2f86b7a5b6c5ada345776cdf1488e684182f8e653907d8719ec930580d85956'
+sha256sums=('712cf8f04397a8540091ae41722ddf21b2377041610bf2be69011e61a48097c7'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
             '245c290ac024a0e56a6d9bb7d9651e4a1e698d356c3460697be1fe28167662eb'
             '0e3912d301864ce83acfbc1ab8c32bb342e016467af9ebcc3722aade6e391d37')
