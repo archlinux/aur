@@ -1,9 +1,9 @@
 # Maintainer: Alex Potapenko <opotapenko@gmail.com>
 
 pkgname=strata-engine-bin
-pkgver=0.2.33
+pkgver=0.2.34
 pkgrel=1
-_control=0.1.83     # the Terminal (strata-control) of release 0.2.33, from install-manifest.txt
+_control=0.1.84     # the Terminal (strata-control) of release 0.2.34, from install-manifest.txt
 pkgdesc='Run large MoE models (Qwen3.8-Flash-Next, Qwen4-35B-A3B, Hy4-Flash, ...) on consumer NVIDIA GPUs plus system RAM, with a local OpenAI/Anthropic-compatible API (official CUDA 13 binaries)'
 arch=('x86_64')
 url='https://github.com/Niko1221/Strata'
@@ -25,14 +25,14 @@ conflicts=('strata-engine' 'strata-engine-git')
 # engines' manifests are signed): makepkg must not strip, nor add debug info, or Strata refuses them.
 options=('!strip' '!debug')
 
-# Release assets. The update feed of 0.2.33 (strata-feed.json) still points at the engine builds of earlier
+# Release assets. The update feed of 0.2.34 (strata-feed.json) still points at the engine builds of earlier
 # releases where nothing newer was built, so the URLs below name several tags. Hashes are the feed's.
 _dl="$url/releases/download"
 _terminal="strata-control-$_control-linux-x86_64.tar.gz"
 # name in the feed : shape (or "engine" for the main engine) : version : release tag : file
 _engines=(
-  "engine:0.1.83:v0.2.33:strata-engine-0.1.83-linux-x86_64-cuda-cuda13.tar.gz"
-  "q4_lite:0.1.83:v0.2.33:strata-q4-lite-0.1.83-linux-x86_64-cuda-cuda13.tar.gz"
+  "engine:0.1.84:v0.2.34:strata-engine-0.1.84-linux-x86_64-cuda-cuda13.tar.gz"
+  "q4_lite:0.1.84:v0.2.34:strata-q4-lite-0.1.84-linux-x86_64-cuda-cuda13.tar.gz"
   "hy4:0.1.83:v0.2.33:strata-hy4-0.1.83-linux-x86_64-cuda-cuda13.tar.gz"
   "inkling2:0.1.83:v0.2.33:strata-inkling-0.1.83-linux-x86_64-cuda-cuda13.tar.gz"
   "ling32:0.1.83:v0.2.33:strata-ling32-0.1.83-linux-x86_64-cuda-cuda13.tar.gz"
@@ -47,9 +47,9 @@ source+=("LICENSE-$pkgver::https://raw.githubusercontent.com/Niko1221/Strata/v$p
 # The tarballs have no top folder (each holds its own BUILD.json, engine-component.json and libraries):
 # package() unpacks each one into its own folder.
 noextract=("${source[@]##*/}")
-sha256sums=('128fef84f3cf8ea335133f93b7aaf44882514ae5e1cd0e4db8dc14459ba8c2dd'
-            '332dbde31aa521422351eeb2a8eda3c977c063928b5bb4d52c7cf8d0226aedc0'
-            '0246ef46406122beaf94a7646db4ffa99fb38dd492dea4ee282dc3b759c6c927'
+sha256sums=('31dba1e9187041191e783fcfb5c0c9c1e65d96351fcad913d6f6f0851fc609c7'
+            '795996ff0d4f898b98787f64796f189d7ca868287444a2b5678756da54c1ee28'
+            '3af144ef6d58f1a8a57a7f4a4a6f600716858158715700a61e32e7ddbf293163'
             '70564e0ed272ac68e3ca3a84fc15c0e9c47e85fed957982f47851547893b647e'
             'd2122af7192c21bc59660f2582f84bfb0232dca13b22f5d19103661e88e54e3a'
             '1651e35c220a65a66128c80ea9a659bf7778bdbd1640b1a132ac6f414182c110'
