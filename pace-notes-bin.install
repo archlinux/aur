@@ -1,0 +1,19 @@
+post_install() {
+    cat <<'TEXT'
+==> paceNotes: start it for your user, now and at each login:
+        systemctl --user enable --now pace-notes.service
+    Its page is at http://127.0.0.1:8772/ and its command is pace-notes.
+    It runs with its defaults. To change its port, games or paths:
+        pace-notes init
+    then edit ~/.config/pace-notes/config.json and restart the service.
+    /usr/share/doc/pace-notes/install.md has each game's setup.
+TEXT
+}
+
+post_upgrade() {
+    cat <<'TEXT'
+==> paceNotes: a running service restarts by itself within a minute, or once
+    no game runs. To restart it now:
+        systemctl --user restart pace-notes.service
+TEXT
+}
