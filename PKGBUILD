@@ -1,7 +1,7 @@
 # Maintainer: BarbUk <julien.virey@gmail.com>
 
 pkgname=rackpeek
-pkgver=2.3.0
+pkgver=2.4.0
 pkgrel=1
 pkgdesc='CLI tool to discover, manage, and document your IT infrastructure and home lab.'
 arch=(x86_64 aarch64)
@@ -15,7 +15,7 @@ source=(
   "$pkgname-$pkgver.tar.gz::$url/archive/${url##*/}-$pkgver.tar.gz"
 )
 sha256sums=('14cd89ed266911aff4d52d76bb976a4cb3ad602cbbc939785a72fd3e45cd4c01'
-            'b00d8f82f56780349ac4ed6bfeaa7a68f7bf15b1433f15abd2a9c6921469fcfb')
+            '9b1a85f4a603545d2067fd8c13086fcdaf767426fde24b2567daad8a0a4584fd')
 install=$pkgname.install
 
 case ${CARCH} in
@@ -23,7 +23,7 @@ case ${CARCH} in
   aarch64) _CARCH='arm64' ;;
 esac
 
-_framework='net10.0'
+_framework='net11.0'
 _runtime="linux-${_CARCH}"
 _artifacts="artifacts/$pkgname-$pkgver-linux-$_CARCH"
 
