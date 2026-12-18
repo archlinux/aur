@@ -1,6 +1,6 @@
 pkgbase = lvgl-editor-bin
 	pkgdesc = LVGL editor (AppImage)
-	pkgver = 2.2.0
+	pkgver = 2.2.1
 	pkgrel = 1
 	url = https://lvgl.io/editor
 	arch = x86_64
@@ -31,10 +31,10 @@ pkgbase = lvgl-editor-bin
 	depends = systemd-libs
 	optdepends = python: debugging with the bundled LLDB extension
 	options = !strip
-	source = https://github.com/lvgl/lvgl_editor/releases/download/v2.2.0/LVGL_Pro_Editor-2.2.0-linux.AppImage
+	source = https://github.com/lvgl/lvgl_editor/releases/download/v2.2.1/LVGL_Pro_Editor-2.2.1-linux.AppImage
 	source = lvgl-editor
 	source = LICENSE
-	sha256sums = 0b5affaa9641dd8a3a4578e36149fa19fabd4bf7aa544b9ef8cd046207646539
+	sha256sums = 5e0bf2333fb1e6ee51066332382efb8d2910809fca4ac9913cf400cbf5470f39
 	sha256sums = e6f3d47b68410a1cd27ac3d5bd10dd660ff0659dab7a48d94c06c8380fcadcff
 	sha256sums = 287824f938997bd4204326c9d9f435698b227e458a9fb296b685747c7420f8a7
 
