@@ -1,6 +1,6 @@
 # Maintainer: Icaro Motta <icarogomesmotta@proton.me>
 pkgname=autoanimedownloader-bin
-pkgver=2.12.0
+pkgver=2.12.1
 pkgrel=1
 pkgdesc="An app that automatically downloads your anime from Anilist"
 arch=('x86_64' 'aarch64')
@@ -10,8 +10,8 @@ provides=('autoanimedownloader')
 conflicts=('autoanimedownloader-git')
 source_x86_64=("https://github.com/icarosuper/AutoAnimeDownloader/releases/download/v${pkgver}/AutoAnimeDownloader_Linux_x86_v${pkgver}.zip")
 source_aarch64=("https://github.com/icarosuper/AutoAnimeDownloader/releases/download/v${pkgver}/AutoAnimeDownloader_Linux_Arm64_v${pkgver}.zip")
-sha256sums_x86_64=('68ea623611cafce94bbe0ef27d48bcc448771cd4364f1f286aaed84a7f5fbc5b')
-sha256sums_aarch64=('1d7bbbde89634bfd80042e758b4b759627985a7969f7423059544210b4247ca7')
+sha256sums_x86_64=('234a407ae306a8f123070fac2df7c0f3710411b02c54ebd4378d51c6c0954377')
+sha256sums_aarch64=('4b59ccd586c5d90d65ab7dfb202f4b857c65000248d02bbcbfd48505216c5382')
 
 package() {
   if [[ "${CARCH}" == "aarch64" ]]; then
