@@ -1,6 +1,6 @@
 # Maintainer: Alex Ivlev <ai@itegroup.ru>
 pkgname=opencode-rust
-pkgver=2.5.1
+pkgver=2.5.2
 pkgrel=1
 pkgdesc="The open source AI coding agent, in Rust (CLI, HTTP server and ACP)"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ options=(!lto)
 depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d662a667295d7a6dfd5b27485580e81dd54cb9b4d406a726018d70099f7953b4')
+sha256sums=('9d944017ab3a44f1b0cf49977479e08db09608bb64bef9504ddbf8c8284e1cbd')
 
 build() {
   cd "$srcdir/$pkgname-$pkgver"
