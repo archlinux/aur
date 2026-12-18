@@ -1,7 +1,7 @@
 pkgbase = dxvk
 	pkgdesc = Vulkan-based implementation of D3D8, 9, 10 and 11 for Linux / Wine.
 	pkgver = 3.2.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/doitsujin/dxvk
 	arch = x86_64
 	license = Zlib

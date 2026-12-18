@@ -2,7 +2,7 @@
 
 pkgname=(dxvk)
 pkgver=3.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Vulkan-based implementation of D3D8, 9, 10 and 11 for Linux / Wine."
 arch=(x86_64)
 url=https://github.com/doitsujin/dxvk
@@ -68,9 +68,9 @@ package_dxvk() {
     optdepends=('sdl2: Use SDL2 WSI driver'
                 'sdl3: Use SDL3 WSI driver'
                 'glfw: Use GLFW WSI driver')
-    meson install -C build-linux --destdir="$pkgdir"
-    meson install -C build-win32 --destdir="$pkgdir"
-    meson install -C build-win64 --destdir="$pkgdir"
+    meson install -C build-linux --destdir="$pkgdir" --skip-subprojects
+    meson install -C build-win32 --destdir="$pkgdir" --skip-subprojects
+    meson install -C build-win64 --destdir="$pkgdir" --skip-subprojects
     find "$pkgdir/usr/lib/dxvk/x64" -type f -name "*.dll" \
         -printf "Stripping %p...\n" \
         -exec x86_64-w64-mingw32-strip {} +
@@ -85,7 +85,7 @@ package_lib32-dxvk() {
     optdepends=('lib32-sdl2: Use SDL2 WSI driver for 32-bit support'
                 'lib32-sdl3: Use SDL3 WSI driver for 32-bit support'
                 'lib32-glfw: Use GLFW WSI driver for 32-bit support')
-    meson install -C build-linux32 --destdir="$pkgdir"
+    meson install -C build-linux32 --destdir="$pkgdir" --skip-subprojects
     rm -rf "$pkgdir/usr/include"
     install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" dxvk/LICENSE
 }
