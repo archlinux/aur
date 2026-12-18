@@ -1,7 +1,7 @@
 # Maintainer: Kenneth Shaw <kenshaw at gmail dot com>
 
 pkgname=iv-cli
-pkgver=0.24.4
+pkgver=0.24.5
 pkgrel=1
 pkgdesc='A command-line image viewer using terminal graphics (Sixel, iTerm, Kitty)'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('fontconfig' 'glibc' 'libgcc')
 optdepends=('ffmpeg: play a video, and draw the waveform of an audio file')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('8b3bcac65740af5578e7a64b26800559189bc52c0550b5f740f2f4a496fb21e1')
+sha256sums=('98a43dea9468e180c09088bc7b73bf4784352c782277d4a1f9981360f3c29677')
 
 build() {
     cd iv-$pkgver
