@@ -1,6 +1,6 @@
 pkgbase = fenriz-maintenance-bin
 	pkgdesc = System updates and maintenance for Arch Linux (Binary Release)
-	pkgver = 0.2.1
+	pkgver = 0.2.2
 	pkgrel = 1
 	url = https://github.com/zackb/fenriz
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = fenriz-maintenance-bin
 	provides = fenriz-maintenance
 	conflicts = fenriz-maintenance
 	conflicts = fenriz-maintenance-git
-	source = https://github.com/zackb/fenriz/releases/download/v0.2.1/fenriz-maintenance-0.2.1.tar.gz
-	sha256sums = b165c5da56502afe2f3a26423c1a9a7a6b32ba332d4f8ec76e68d15a1e1ee468
+	source = https://github.com/zackb/fenriz/releases/download/v0.2.2/fenriz-maintenance-0.2.2.tar.gz
+	sha256sums = e3d224d3957bf909b19d310497bb898572abb36db491b26261aa9efd0e3efacc
 
 pkgname = fenriz-maintenance-bin

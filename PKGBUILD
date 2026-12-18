@@ -1,5 +1,5 @@
 pkgname=fenriz-maintenance-bin
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="System updates and maintenance for Arch Linux (Binary Release)"
 arch=('x86_64')
@@ -14,7 +14,7 @@ optdepends=('git: AUR updates'
 provides=('fenriz-maintenance')
 conflicts=('fenriz-maintenance' 'fenriz-maintenance-git')
 source=("${url}/releases/download/v${pkgver}/fenriz-maintenance-${pkgver}.tar.gz")
-sha256sums=('b165c5da56502afe2f3a26423c1a9a7a6b32ba332d4f8ec76e68d15a1e1ee468')
+sha256sums=('e3d224d3957bf909b19d310497bb898572abb36db491b26261aa9efd0e3efacc')
 
 package() {
     cd "fenriz-maintenance-${pkgver}"
