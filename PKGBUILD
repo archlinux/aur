@@ -6,15 +6,15 @@
 # shellcheck disable=SC2034,SC2154,SC2148
 
 pkgname=go-configure-sw-hub
-_pkgver_major=6.55
-_pkgver_minor=001
+_pkgver_major=6.56
+_pkgver_minor=002
 pkgver=$_pkgver_major.$_pkgver_minor
 
 pkgrel=1
 pkgdesc="Renesas/Dialog/Silego Go Configure software hub (greenpak designer)"
 arch=('x86_64')
 url="https://www.renesas.com/us/en/software-tool/go-configure-software-hub"
-license=('custom:Go_Configure_Software_Hub_Software_Licensing_Agreement')
+license=('LicenseRef-Go_Configure_Software_Hub_Software_Licensing_Agreement')
 depends=(
     alsa-lib
     dbus
@@ -61,7 +61,7 @@ replaces=('greenpak-designer-dev' 'greenpak-designer')
 options=('!strip' '!debug')
 
 source=("https://renesasweb-greenpak.s3.us-west-2.amazonaws.com/v${_pkgver_major}/go-configure-sw-hub-v${pkgver}-debian-13-amd64.deb")
-b2sums=('3f0d2c6473922d4923bbb3619db65869e8ecd141130bd5b7a3e3775e3eb6e32e6b387dac0c93e3d86ea3aa6ad6fc816f0ef56f2ca1c815f9aef4e22acf9e142e')
+b2sums=('711d5b4fd0f7c1b5b745b106558cb0be1cebdba133f9de8416281edd75ff837ac86e8a821986d00fbdbc630c59eed00cd77112db9155b46f546476c6701214c7')
 
 package() {
     # Extract the package data
@@ -90,10 +90,17 @@ package() {
     install -dm 755 "${pkgdir}/usr/share/licenses/${pkgname}"
     ln -s "/usr/share/doc/${pkgname}/copyright" "${pkgdir}/usr/share/licenses/${pkgname}/copyright"
 
-    # Patch graphviz sonames — app was built against an older graphviz (soname 6),
-    # Arch ships soname 7/10. Only GP5 and GP6 link against graphviz.
+    # GP5/GP6 are linked against the bundled graphviz 6 (lib/libgvc.so.6); point them
+    # at Arch's graphviz. Sonames are read from the installed graphviz so a soname bump
+    # only needs a rebuild, and the build fails loudly if the patch did not apply.
+    local _gvc _cgraph _bin
+    _gvc=$(readelf -d /usr/lib/libgvc.so | sed -n 's/.*(SONAME).*\[\(.*\)\]/\1/p')
+    _cgraph=$(readelf -d /usr/lib/libcgraph.so | sed -n 's/.*(SONAME).*\[\(.*\)\]/\1/p')
     for _bin in GP5 GP6; do
-        patchelf --replace-needed libgvc.so.6 libgvc.so.7 "${pkgdir}/opt/${pkgname}/bin/${_bin}"
-        patchelf --replace-needed libcgraph.so.6 libcgraph.so.10 "${pkgdir}/opt/${pkgname}/bin/${_bin}"
+        patchelf --replace-needed libgvc.so.6 "${_gvc}" \
+                 --replace-needed libcgraph.so.6 "${_cgraph}" \
+                 "${pkgdir}/opt/${pkgname}/bin/${_bin}"
+        patchelf --print-needed "${pkgdir}/opt/${pkgname}/bin/${_bin}" | grep -qx "${_gvc}" \
+            || { error "patchelf did not retarget ${_bin} to ${_gvc}"; return 1; }
     done
 }

@@ -1,10 +1,10 @@
 pkgbase = go-configure-sw-hub
 	pkgdesc = Renesas/Dialog/Silego Go Configure software hub (greenpak designer)
-	pkgver = 6.55.001
+	pkgver = 6.56.002
 	pkgrel = 1
 	url = https://www.renesas.com/us/en/software-tool/go-configure-software-hub
 	arch = x86_64
-	license = custom:Go_Configure_Software_Hub_Software_Licensing_Agreement
+	license = LicenseRef-Go_Configure_Software_Hub_Software_Licensing_Agreement
 	makedepends = patchelf
 	depends = alsa-lib
 	depends = dbus
@@ -50,7 +50,7 @@ pkgbase = go-configure-sw-hub
 	replaces = greenpak-designer
 	options = !strip
 	options = !debug
-	source = https://renesasweb-greenpak.s3.us-west-2.amazonaws.com/v6.55/go-configure-sw-hub-v6.55.001-debian-13-amd64.deb
-	b2sums = 3f0d2c6473922d4923bbb3619db65869e8ecd141130bd5b7a3e3775e3eb6e32e6b387dac0c93e3d86ea3aa6ad6fc816f0ef56f2ca1c815f9aef4e22acf9e142e
+	source = https://renesasweb-greenpak.s3.us-west-2.amazonaws.com/v6.56/go-configure-sw-hub-v6.56.002-debian-13-amd64.deb
+	b2sums = 711d5b4fd0f7c1b5b745b106558cb0be1cebdba133f9de8416281edd75ff837ac86e8a821986d00fbdbc630c59eed00cd77112db9155b46f546476c6701214c7
 
 pkgname = go-configure-sw-hub
