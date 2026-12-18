@@ -1,6 +1,6 @@
 pkgbase = mediaharbor
 	pkgdesc = MediaHarbor is all-in-one music streaming and downloading application built with Tauri and React.
-	pkgver = 3.1.1
+	pkgver = 3.1.2
 	pkgrel = 1
 	url = https://github.com/MediaHarbor/mediaharbor
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = mediaharbor
 	depends = python
 	optdepends = python-pipx: install gamdl (pipx install gamdl)
 	options = !lto
-	source = mediaharbor-3.1.1.tar.gz::https://github.com/MediaHarbor/mediaharbor/archive/refs/tags/v3.1.1.tar.gz
-	sha256sums = 81677868ed9a160f0691c324d49562fbf3154c12e4351a96986da6f1dd21a4ce
+	source = mediaharbor-3.1.2.tar.gz::https://github.com/MediaHarbor/mediaharbor/archive/refs/tags/v3.1.2.tar.gz
+	sha256sums = c3c523bcb7becd8b59cce2161284b1102973dd95413d852d87dc486d756c94c5
 
 pkgname = mediaharbor
