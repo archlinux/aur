@@ -6,39 +6,34 @@ license=('GPL-3.0-only')
 arch=('x86_64' 'aarch64')
 depends=(
     'vulkan-icd-loader'
-    'libgl'
+    'libegl'
     'libudev.so'
-    'libasound.so'
+    'alsa-lib'
     'hicolor-icon-theme'
     'libxcb'
     'libdbus-1.so'
-    # dlopen'd by winit; X11 is the fallback even in Wayland sessions
+    # dlopen'd; Wayland if WAYLAND_DISPLAY is set, else X11, with no fallback between them
+    'wayland'
     'libx11'
-    'libxcursor'
-    'libxi'
-    'libxkbcommon-x11'
+    'libxkbcommon'
+    'libxrandr'
 )
 optdepends=(
-    'wayland: native Wayland session support'
     'libpulse: PulseAudio audio backend'
     'jack: JACK audio backend'
     'zenity: folder picker when the XDG portal is unavailable'
 )
 makedepends=(
     'cargo'
-    'cmake'
-    'ninja'
-    'vulkan-headers'
-    'pkg-config'
 )
 options=('!lto' '!debug' '!strip')
 install="${pkgname}.install"
 
-pkgver=0.6.1641
-pkgrel=3
+pkgver=0.6.1698
+pkgrel=1
 
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/pnn64/deadsync/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('17a7b5511f462931e42e1937f091a5de6d8d39bf0f912883b466d72d8f1d10a9')
+sha256sums=('7e6d61d849f6d76186a614b4bdf897a4e56b66925bc783f57cdd003b19325218')
 
 prepare() {
     cd "${srcdir}/deadsync-${pkgver}"
@@ -52,10 +47,6 @@ build() {
 
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
-    unset CFLAGS CXXFLAGS
-    # aws-lc-sys auto-adopts a system AWS-LC; -L/usr/lib from libdbus-sys then
-    # resolves -lcrypto to OpenSSL and the link fails. Build the vendored copy.
-    export AWS_LC_SYS_USE_SYSTEM=0
 
     export RUSTFLAGS="${RUSTFLAGS} \
         --remap-path-prefix=${srcdir}=/build/source \
