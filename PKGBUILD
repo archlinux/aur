@@ -5,7 +5,7 @@
 # machine.
 pkgname=bigtube-bin
 _pkgname=bigtube
-pkgver=2.4.60
+pkgver=2.4.61
 pkgrel=1
 pkgdesc="Universal Multimedia Downloader (GTK4/libadwaita + GStreamer)"
 arch=('x86_64')
@@ -22,7 +22,7 @@ provides=('bigtube')
 conflicts=('bigtube' 'bigtube-rs')
 # Prebuilt tarball published by the release workflow (layout rooted at usr/).
 source=("bigtube-${pkgver}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/bigtube-${pkgver}-x86_64.tar.gz")
-sha256sums=('24cded3a40c353abc2282131ce03dc252ffc80821af5f4950fd21d0b7c8325e7')
+sha256sums=('56883116e715a6323c21278640b73e2e7d292cb3113e5a108c65f203c9689f6d')
 
 package() {
   # The tarball already mirrors the install layout (usr/bin, usr/share, ...).
