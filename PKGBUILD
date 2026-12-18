@@ -1,8 +1,8 @@
 # Maintainer: Smoolak <smoolak@gmail.com>
 
 pkgname=python-crewai-cli
-pkgver=1.15.52
-pkgrel=2
+pkgver=1.15.53
+pkgrel=1
 pkgdesc="CLI for CrewAI: scaffold, run, deploy and manage AI agent crews"
 arch=('any')
 url="https://github.com/crewAIInc/crewAI"
@@ -13,13 +13,9 @@ depends=(
     'python-click>=8.1.7'
     'python-click<9'
     'python-pydantic>=2.11.9'
-    'python-pydantic-settings>=2.14.2'
     'python-appdirs'
-    'python-cryptography>=42'
     'python-httpx>=0.28.1'
-    'python-pyjwt>=2.15'
     'python-rich>=13.7.1'
-    'python-tomli>=2.0.2'
     'python-tomli-w>=1.1'
     'python-packaging>=23'
     'python-dotenv>=1.2.2'
@@ -40,8 +36,8 @@ checkdepends=('python-pytest')
 _archive="crewAI-$pkgver"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz"
         textual-runtime.patch check-textual-runtime.py)
-sha256sums=('0eea050e757e0142ccba1d0b59b4a468c5e225b47f74ae6b39e1ce64a6484441'
-            '2126409a8d9d77a4319ab3973dfc2e95c0d95c919184f94527e4a2ba6a033979'
+sha256sums=('9922569caee901b0758e1314517e45fd1a76e39c4f2abb7713c7f72058fcafea'
+            '68b672b81a8dcd870fc3b36df04b02b34e8d4b6dc6be7350a3935d2b7b21ba03'
             'fa7e5b5bbd68aebaa49fc2dd15d731c467a2adc46a4ca2bd17fda47400ea8585')
 
 prepare() {
@@ -49,8 +45,6 @@ prepare() {
     patch -Np1 --fuzz=0 -i "$srcdir/textual-runtime.patch"
     # Exercise the installed CLI with Arch's Python 3.14 and newer Pydantic/Tomli.
     sed -i 's/requires-python = ">=3.10, <3.14"/requires-python = ">=3.10"/' pyproject.toml
-    sed -i 's/pydantic>=2.11.9,<2.13/pydantic>=2.11.9,<3/' pyproject.toml
-    sed -i 's/tomli~=2.0.2/tomli>=2.0.2,<3/' pyproject.toml
 }
 
 build() {
