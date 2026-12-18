@@ -1,6 +1,6 @@
 pkgbase = tele-tui-bin
 	pkgdesc = Keyboard-first Telegram client for the terminal
-	pkgver = 2.1.8
+	pkgver = 2.1.9
 	pkgrel = 1
 	url = https://github.com/sorokin-vladimir/tele
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = tele-tui-bin
 	conflicts = tele-tui
 	conflicts = tele-bin
 	options = !debug
-	source_x86_64 = tele-tui-bin-2.1.8-x86_64.tar.gz::https://github.com/sorokin-vladimir/tele/releases/download/v2.1.8/tele_linux_amd64.tar.gz
-	sha256sums_x86_64 = fd4e5539a33b093d330102f9928a41114e46ee91dd1bdf19f3a3d100cebd5ee3
-	source_aarch64 = tele-tui-bin-2.1.8-aarch64.tar.gz::https://github.com/sorokin-vladimir/tele/releases/download/v2.1.8/tele_linux_arm64.tar.gz
-	sha256sums_aarch64 = 19493e84d6c783cbdbfee62c5c2b2982f69d51b9a66c03ec321c7ec59b870220
+	source_x86_64 = tele-tui-bin-2.1.9-x86_64.tar.gz::https://github.com/sorokin-vladimir/tele/releases/download/v2.1.9/tele_linux_amd64.tar.gz
+	sha256sums_x86_64 = 25733cb85523a899a9dec8308184267d0443f23b30ab36d4c08fbf064dafc1ad
+	source_aarch64 = tele-tui-bin-2.1.9-aarch64.tar.gz::https://github.com/sorokin-vladimir/tele/releases/download/v2.1.9/tele_linux_arm64.tar.gz
+	sha256sums_aarch64 = 3f2fdbed16b535b9cea0403205b0ec3add2a6e7b2ff1ebcb957852cf8156e0ed
 
 pkgname = tele-tui-bin
