@@ -1,17 +1,17 @@
 pkgbase = novadeck-bin
 	pkgdesc = Desktop terminal for running Claude Code, Codex and Antigravity side by side, with one Inbox for when they need you.
-	pkgver = 1.26.10
+	pkgver = 1.27.4
 	pkgrel = 1
 	url = https://novadeck.dev
 	arch = x86_64
 	license = GPL-3.0-or-later
 	depends = python
-	provides = novadeck=1.26.10
+	provides = novadeck=1.27.4
 	conflicts = novadeck
-	source = novadeck-1.26.10-x86_64.AppImage::https://github.com/novadeck-org/novadeck/releases/download/v1.26.10/novadeck-linux-x86_64.AppImage
+	source = novadeck-1.27.4-x86_64.AppImage::https://github.com/novadeck-org/novadeck/releases/download/v1.27.4/novadeck-linux-x86_64.AppImage
 	source = novadeck.js
 	source = novadeck.sh
-	sha256sums = f9af9cf3000a3da4923ccf6038e80bc5d9f1943dd96f56bedb660a13ecb73192
+	sha256sums = f7ffac16222b692c94bed2899d48a92f5e5081095285134fd4f36b7979e17a23
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
