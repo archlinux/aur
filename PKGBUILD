@@ -2,7 +2,7 @@
 
 _name=pyqwest
 pkgname=python-$_name
-pkgver=0.15.0
+pkgver=0.16.0
 pkgrel=1
 pkgdesc='A modern, high-performance HTTP client for Python and Rust.'
 arch=('x86_64' 'aarch64')
@@ -20,11 +20,12 @@ makedepends=('python-maturin'
              'git')
 checkdepends=('python-aiohttp'
               'python-aiodns'
+              'python-brotli'
               'python-anyio'
               'python-asgiref'
-              'python-brotli'
-              'python-httpx'
+              'python-httpx2'
               'python-h2'
+              'python-httpx'
               'python-opentelemetry-test-utils'
               'python-outcome'
               'python-pytest'
@@ -38,10 +39,10 @@ checkdepends=('python-aiohttp'
               'python-envoy-server'
               'python-find_libpython'
               'python-yaml')
-options=(!lto)
+options=('!lto')
 source=("$_name-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "pyvoy::git+https://github.com/curioswitch/pyvoy.git")
-sha256sums=('9a48cef7632dea44d7e139d218fa27077a1e1f7de39bf6bb1dc55414cf643926'
+sha256sums=('21daf3fecf2dd98438116f913d74140a620ef02559697b53ef48cfb15c0805a2'
             'SKIP')
 
 prepare() {
@@ -50,6 +51,8 @@ prepare() {
   sed -i '/^requires = /s/"maturin[<>=!~][^"]*"/"maturin"/' pyproject.toml
   # Use the standard library compression.zstd module instead of python-zstd
   sed -i 's/^import zstd\b.*/from compression import zstd/' tests/apps/asgi/kitchensink.py tests/apps/wsgi/kitchensink.py
+  # Give the mTLS client cert an identity: python-cryptography >= 51 rejects the empty SAN that python-trustme builds without one
+  sed -i 's/client_cert = ca.issue_cert($/client_cert = ca.issue_cert("someclient",/' tests/test_tls.py
   cd "$srcdir"/pyvoy
   git checkout --quiet "$(git tag -l 'v*' --sort=-v:refname | head -1)"
   # Use the maturin version shipped by Arch
