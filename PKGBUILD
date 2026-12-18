@@ -3,7 +3,7 @@
 # paceNotes from its release tarball: service, page, command, bridge program and user unit.
 # packaging/aur.sh sets pkgver and sha256sums for each release.
 pkgname=pace-notes-bin
-pkgver=0.1.1
+pkgver=0.1.18
 pkgrel=1
 pkgdesc='Local dashboard for sim rally practice: seat time, stage runs, telemetry traces and rally results'
 arch=('any')
@@ -14,7 +14,7 @@ provides=('pace-notes')
 conflicts=('pace-notes')
 install=pace-notes-bin.install
 source=("https://github.com/Jbsco/paceNotes/releases/download/v${pkgver}/pace-notes-v${pkgver}.tar.gz")
-sha256sums=('09b349a7f47ab0965feb891b7881bc60d13acfd6077448415d7127dec19fe70b')
+sha256sums=('ce362fffd30fd8d0bd0937236fa5e3b75932b701dd50d0815f5ecf5b5c565b91')
 
 package() {
     cd "${srcdir}/pace-notes-v${pkgver}"
