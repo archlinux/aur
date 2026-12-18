@@ -1,7 +1,7 @@
 # Maintainer: Wendy Labs Inc. <support@wendy.dev>
 pkgname=wendy
-_pkgver=2026.12.17-182329
-_pkgtag=2026.12.17-182329
+_pkgver=2026.12.18-202535
+_pkgtag=2026.12.18-202535
 pkgver=${_pkgver//-/_}
 pkgrel=1
 pkgdesc="Wendy CLI - Remote device debugging and deployment for Raspberry Pi, NVIDIA Jetson, and other Linux devices"
@@ -16,8 +16,8 @@ source_x86_64=("${pkgname}-${_pkgver}-x86_64.tar.gz::https://github.com/wendylab
 source_aarch64=("${pkgname}-${_pkgver}-aarch64.tar.gz::https://github.com/wendylabsinc/wendy-agent/releases/download/${_pkgtag}/wendy-cli-linux-arm64-${_pkgver}.tar.gz")
 
 # Checksums will be updated by CI
-sha256sums_x86_64=('e25e3b3985c88ba4f6e55965d55e59c76b2722f169ad5f84ea278a2791952d5c')
-sha256sums_aarch64=('19d548fd14cc4e7fcc3b17557da5245d5cb4fab2f528f316b3e8b62536136a67')
+sha256sums_x86_64=('a1ad25cabaa04adcc799f5383565f7d76291c6c1805772387f8c79f660980bf5')
+sha256sums_aarch64=('a2a87f49897a5f0ab47ff59b75b9e4dd5e92c7a958ebd70c0001438e27ba5ce7')
 
 package() {
     cd "${srcdir}"
