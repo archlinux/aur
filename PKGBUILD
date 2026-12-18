@@ -3,7 +3,7 @@
 # Maintained at: https://github.com/matt-h/aur-pkgbuilds or https://codeberg.org/matt/aur-pkgbuilds
 
 pkgname=firefox-extension-bitwarden
-pkgver=2026.11.1
+pkgver=2026.11.2
 pkgrel=1
 pkgdesc='Bitwarden browser extension for Firefox'
 arch=('any')
@@ -14,7 +14,7 @@ groups=('firefox-addons')
 pkgdesc='Bitwarden browser extension for Firefox'
 makedepends=('nodejs' 'npm' 'unzip' 'zip')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/bitwarden/clients/archive/refs/tags/browser-v${pkgver}.tar.gz")
-b2sums=('073e4ff5f66f558491122bd1f45732cbaa3b96dea1987ecfef08b29c73cc2700551ee40b343de402aaff4c4a43683b387cc5b0284c2230f2a284bec662de8357')
+b2sums=('9017b4a8e5cdb23a396b6b4282684e7301794207c0958ad63f052d59dc3da06534fab46c7bff3d6bab5a1e800f15a972557e37318e8c544a7e0d4ed265004866')
 
 prepare() {
   cd "${srcdir}/clients-browser-v${pkgver}" || exit
