@@ -1,6 +1,6 @@
 # Maintainer: Jozef Gaal <preklady@mayday.sk>
 pkgname=pakchan
-pkgver=2.2.0
+pkgver=2.3.0
 pkgrel=1
 pkgdesc="GTK4 package manager for Manjaro/Arch with real changelogs for Pacman, AUR, Flatpak, and Snap"
 arch=('any')
@@ -14,7 +14,7 @@ optdepends=('yay: AUR install and update detection'
             'snapd: Snap support'
             'vte4: embedded terminal for update output')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/dodog/pakchan/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f0124197aefa6dc18ee4285cd596e9ab6911ce910531bf04f3d5d76e1e01e502')
+sha256sums=('777e7856b273813c11309e288d62ff979bdb11e65ee6fde21d136d58c13d58d7')
 
 package() {
     cd "$srcdir/$pkgname-$pkgver"
