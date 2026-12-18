@@ -1,63 +1,54 @@
 # Maintainer: Petr Špaček <pspacek@isc.org>
 
 pkgname=bind-git
-reponame=bind9
-branch=main
-pkgver=9.21.19.r139.g7135105
+_reponame=bind9
+pkgver=9.21.29.r123.g45b743f
 pkgrel=1
 pkgdesc='A complete, highly portable implementation of the DNS protocol: development version'
 url='https://www.isc.org/software/bind/'
 license=('MPL-2.0')
 arch=('x86_64')
 options=('!emptydirs' 'debug')
-makedepends=(
-    'git' 'dnssec-anchors' 'fstrm' 'icu' 'jemalloc' 'json-c' 'krb5' 'libcap'
-    'libidn2' 'libmaxminddb' 'libnghttp2' 'libnsl' 'libuv' 'liburcu' 'libxml2' 'lmdb' 'meson' 'ninja' 'openssl'
-    'protobuf' 'protobuf-c' 'python' 'python-sphinx' 'readline' 'zlib')
-depends=('bash' 'dnssec-anchors' 'fstrm' 'glibc' 'icu' 'jemalloc' 'json-c' 'krb5'
-    'libcap' 'libedit' 'libidn2' 'libmaxminddb' 'libnghttp2' 'libnsl' 'liburcu' 'libuv' 'libxml2'
-    'lmdb' 'openssl' 'protobuf-c' 'python' 'readline' 'xz' 'zlib')
+makedepends=('git' 'meson' 'ninja' 'python-sphinx')
+depends=('fstrm' 'glibc' 'jemalloc' 'json-c' 'krb5' 'libcap' 'libedit'
+    'libidn2' 'libmaxminddb' 'libnghttp2' 'liburcu' 'libuv' 'libxml2'
+    'lmdb' 'openssl' 'protobuf-c' 'zlib')
 conflicts=('bind' 'bind-tools' 'dnsutils')
-replaces=('bind-tools' 'dnsutils' 'host')
-provides=('bind' 'bind-tools' 'dnsutils' 'dns-server')
+provides=("bind=${pkgver}" "bind-tools=${pkgver}" "dnsutils=${pkgver}" 'dns-server')
 backup=('etc/named.conf'
         'var/named/127.0.0.zone'
         'var/named/localhost.zone'
         'var/named/localhost.ip6.zone')
-install=bind.install
-source=('tmpfiles.conf'
+source=("git+https://gitlab.isc.org/isc-projects/${_reponame}.git#branch=main"
+        'tmpfiles.conf'
         'sysusers.conf'
         'named.conf'
         'named.service'
         'localhost.zone'
         'localhost.ip6.zone'
         '127.0.0.zone')
-sha256sums=('f0423c4ee8495da487e07e9144bec1d25f46a0cd2dfa7cfd7a761ef15bfefc98'
-            '7c0acefcfcc3ae093550caed7ec90fe84bec8f7477459ffa7e71dda76bcbdb2c'
-            'e08a01d41b18bdb771d534daca99642314939aafdb088e5cfcf0ef2d33f8e7eb'
+sha256sums=('SKIP'
+            'f0423c4ee8495da487e07e9144bec1d25f46a0cd2dfa7cfd7a761ef15bfefc98'
+            'c968019a5f040a4a8f9ed13d82d4ba597652224b42f7cff123d8125af2c5108c'
+            'e503b8472a82fa6bfc8d4ec011da402750166a63c319e54c48a242c81798e83a'
             '3f0f8db0a1deae270dd166b4750be7c1041b4b44891176f35a8df7dd55d24d34'
             '0011708e516128647dd25b59b6ebc465f36e85bbe0a8fbdc3eb04b7f28c2197f'
             'c06fc270e32a843c8b6d86335a2ec607d405dfba6875de8d8a9abde39a9e2c17'
             'b88fd2b99e7d42d414b329b814b9ff3304fa0ef9c67df81bde235bbfa0f3a3b8')
 
-prepare() {
-    cd "${srcdir}"
-    git clone --branch="$branch" --depth=1000 "https://gitlab.isc.org/isc-projects/${reponame}.git"
-}
-
 pkgver() {
-    cd "${srcdir}/${reponame}"
-    git describe --long --abbrev=7 | sed 's/\([^-]*-g\)/r\1/;s/-/./g' | sed 's/^v//'
+  cd "${srcdir}/${_reponame}"
+  git describe --long --abbrev=7 | sed 's/\([^-]*-g\)/r\1/;s/-/./g' | sed 's/^v//'
 }
 
 build() {
-  cd "${srcdir}/${reponame}"
+  cd "${srcdir}/${_reponame}"
   meson setup build --buildtype debug --prefix=/usr --sbindir=bin -D{dnstap,doc,doh,geoip,gssapi,idn,jemalloc,leak-detection,line,stats-json,stats-xml,zlib}=enabled
   ninja -C build
 }
 
 package() {
-  cd "${srcdir}/${reponame}"
+  cd "${srcdir}/${_reponame}"
   install -dm755 "$pkgdir/usr/share/licenses/$pkgname/"
   install -Dm644 LICENSE COPYRIGHT "$pkgdir/usr/share/licenses/$pkgname/"
   cd build
