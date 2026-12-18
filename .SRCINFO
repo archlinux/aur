@@ -1,5 +1,5 @@
 pkgbase = hyprscratch
-	pkgdesc = Improved scratchpad functiontality for Hyprland
+	pkgdesc = Improved scratchpad functionality for Hyprland
 	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/sashetophizika/hyprscratch

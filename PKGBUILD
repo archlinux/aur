@@ -3,7 +3,8 @@
 pkgname=hyprscratch
 pkgver=0.7.1
 pkgrel=1
-pkgdesc="Improved scratchpad functiontality for Hyprland"
+pkgdesc="Improved scratchpad functionality for Hyprland"
+keywords=('hyprland' 'scratchpad' 'wayland' 'window-manager' 'linux' 'rust')
 url="https://github.com/sashetophizika/hyprscratch"
 makedepends=('cargo')
 depends=('hyprland')
