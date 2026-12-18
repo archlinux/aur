@@ -3,7 +3,7 @@
 
 _name=end_to_end_encryption
 pkgname=nextcloud-app-end_to_end_encryption
-pkgver=2.6.0
+pkgver=2.7.0
 pkgrel=1
 pkgdesc="Nextcloud End-to-End-Encryption App"
 arch=('any')
@@ -12,7 +12,7 @@ license=('AGPLv3')
 makedepends=('nextcloud>=33' 'yq')
 options=('!strip')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/nextcloud-releases/${_name}/releases/download/v${pkgver/_/-}/${_name}-v${pkgver/_/-}.tar.gz")
-sha512sums=('38229a4e34b5eeaf3ff03360907a9c01750189e77c9e8e7f2d1d997c593ba86ee5f5e1e170520fb1f7e0ab4f554a09774c8de045d6ffbf37c8034ffcd5e656c8')
+sha512sums=('cf19cd1e695b8c723d3c4bbf1f4682c1e452664c125f270d1f7a98f00434398d64e4b579e9db5e68969f3e2adcd554285e1968aeb2409e8b9011ae9ee98899b6')
 
 
 # BEGIN boilerplate nextcloud app version clamping, see also other packages in group
