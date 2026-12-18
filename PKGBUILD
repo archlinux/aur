@@ -1,7 +1,7 @@
 # Maintainer: italoghost <eduprodive at posteo dot me>
 pkgname=ppsspp-bin
 _pkgname=ppsspp
-pkgver=2.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="A PSP emulator for Android, Windows, Mac and Linux, written in C++"
 arch=('x86_64')
@@ -43,7 +43,7 @@ options=('!strip' '!debug' '!emptydirs')
 _appimage=PPSSPP-v${pkgver}-anylinux-x86_64.AppImage
 noextract=("${_appimage}")
 source=("https://github.com/hrydgard/ppsspp/releases/download/v${pkgver}/${_appimage}")
-sha256sums=('3246e24f7eac5f53f19022bda9e75f59acce7e8c2f71ef1bf3718a20e3668ef7')
+sha256sums=('410bb04b598ff084a469d9cd77885c1c03f190510e9b6875e6a4d9fecc534a78')
 
 prepare() {
     # Extract AppImage
