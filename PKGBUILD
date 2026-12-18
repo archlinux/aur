@@ -1,15 +1,17 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from Hy4 flash.
+# Created with assistance from DeepSeek V4.1 Flash.
 pkgname=vykar-gui-bin
 pkgver=0.30.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Desktop GUI for Vykar backup — Slint-based, with system tray and scheduled backups"
 arch=('x86_64' 'aarch64')
 options=('!debug')
-install="${pkgname}.install"
 url="https://github.com/borgbase/vykar"
 license=('GPL-3.0-only')
-depends=('fontconfig' 'libxkbcommon' 'libgl' 'xdotool')
+# The upstream GUI binary links libstdc++/libgcc directly and uses fontconfig/freetype;
+# libxkbcommon/libgl are no longer needed. xdotool is not used at runtime — the old
+# .install symlinked libxdo.so.4 to libxdo.so.3 (untracked file of another package).
+depends=('fontconfig' 'freetype2' 'libgcc' 'libstdc++' 'glibc')
 provides=('vykar-gui')
 conflicts=('vykar-gui')
 source_x86_64=("vykar-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/borgbase/vykar/releases/download/v${pkgver}/vykar-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
