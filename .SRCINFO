@@ -1,6 +1,6 @@
 pkgbase = omniphony-studio
 	pkgdesc = Omniphony Studio — control and 3D visualization UI for the orender spatial audio engine
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/mgth/Omniphony
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = omniphony-studio
 	conflicts = omniphony-studio-egui
 	replaces = omniphony-studio-egui
 	options = !lto
-	source = omniphony-0.7.0.tar.gz::https://github.com/mgth/Omniphony/archive/refs/tags/v0.7.0.tar.gz
-	sha256sums = ad1a093ddbd83e71ed6182a49009f66b7b5c421efdd25915cc72451c33844f38
+	source = omniphony-0.8.0.tar.gz::https://github.com/mgth/Omniphony/archive/refs/tags/v0.8.0.tar.gz
+	sha256sums = ab89038720132f8346f72bc78bd15cda93ee312d0b14966ff15959801f5cd797
 
 pkgname = omniphony-studio

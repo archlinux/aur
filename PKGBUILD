@@ -20,7 +20,7 @@
 # The decoder bridge stays optional (`harletty-bridge`), matching the engine.
 
 pkgname=omniphony-studio
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc="Omniphony Studio — control and 3D visualization UI for the orender spatial audio engine"
 arch=('x86_64')
@@ -40,7 +40,7 @@ replaces=('omniphony-studio-egui')
 options=('!lto')
 source=("omniphony-$pkgver.tar.gz::https://github.com/mgth/Omniphony/archive/refs/tags/v$pkgver.tar.gz")
 # Refreshed with `updpkgsums` once the tag exists (docs/release-process.md, §8).
-sha256sums=('ad1a093ddbd83e71ed6182a49009f66b7b5c421efdd25915cc72451c33844f38')
+sha256sums=('ab89038720132f8346f72bc78bd15cda93ee312d0b14966ff15959801f5cd797')
 
 _src="Omniphony-$pkgver"
 _studio="$_src/omniphony-studio-egui"
