@@ -4,7 +4,7 @@ pkgname="${_pkgname}-desktop-bin"
 _appname=TidGi
 pkgver=0.14.9
 _electronversion=43
-pkgrel=1
+pkgrel=2
 pkgdesc="An privatcy-in-mind, automated, auto-git-backup, freely-deployed Tiddlywiki knowledge management Desktop note app, with local REST API."
 arch=(
 	'aarch64'
@@ -79,7 +79,10 @@ prepare() {
 	bsdtar -xf "${srcdir}/data."*
 	_app_dir="$(_get_app_dir)"
 	_check_electron_version
-	sed -i "s/^Exec=.*/Exec=${pkgname%-bin} %U/g" "${srcdir}/usr/share/applications/${_pkgname}.desktop"
+	sed -i -e "
+		s/^Exec=.*/Exec=${pkgname%-bin} %U/g
+		s/^Icon=.*/Icon=${pkgname%-bin}/g
+	" "${srcdir}/usr/share/applications/${_pkgname}.desktop"
 	_delete_other_arch_files
 }
 package() {
