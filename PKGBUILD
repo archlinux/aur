@@ -1,5 +1,5 @@
 pkgname=opencode-git-bin
-pkgver=2.6.3.r238.g1a56f8a
+pkgver=2.6.3.r239.gb77cbd8
 pkgrel=1
 pkgdesc='The open source coding agent (prebuilt dev binary)'
 arch=('x86_64')
