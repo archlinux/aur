@@ -47,6 +47,7 @@ pkgname = sdrmm
 	pkgdesc = Modular, client-server software-defined radio receiver (headless server)
 	depends = gcc-libs
 	depends = glibc
+	optdepends = alsa-lib: ALSA audio output for the server (dlopened at run time)
 	optdepends = soapysdr: radios through SoapySDR modules
 	optdepends = libsdrplay: SDRplay radios (SDRplay API, dlopened)
 	optdepends = vulkan-icd-loader: GPU FFT (dlopened)

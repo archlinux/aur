@@ -179,7 +179,8 @@ check() {
 package_sdrmm() {
     pkgdesc="Modular, client-server software-defined radio receiver (headless server)"
     depends=('gcc-libs' 'glibc')
-    optdepends=('soapysdr: radios through SoapySDR modules'
+    optdepends=('alsa-lib: ALSA audio output for the server (dlopened at run time)'
+                'soapysdr: radios through SoapySDR modules'
                 'libsdrplay: SDRplay radios (SDRplay API, dlopened)'
                 'vulkan-icd-loader: GPU FFT (dlopened)')
     conflicts=('sdrmm-bin')
