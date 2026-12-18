@@ -4,7 +4,7 @@ _pkgauthor=chaqchase
 _pkgname=lla
 
 pkgname=${_pkgname}-bin
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=1
 pkgdesc="Blazing fast 'ls' replacement with superpowers"
 
@@ -27,9 +27,9 @@ source_i686=("${_pkgname}-${arch[1]}-${pkgver}.tzst::${url}/releases/download/v$
 source_aarch64=("${_pkgname}-${arch[2]}-${pkgver}.tzst::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-${pkgrel}-${arch[2]}.pkg.tar.zst")
 sha256sums=('29ed92c2966b04bd1ef1c09a9f7de46ac3e0eb9ac0f95d1c43cbab1417cc124f'
             '5aa93dd4dc0c1d186296de788a59403543a5390bdec1fb7a040eccf49a261275')
-sha256sums_x86_64=('ebd7176e22fdccf4621bb1b5c8ef2938653b224ff8f5ff8c086439a43eb90caf')
-sha256sums_i686=('fdd256eee1b060e6553a3b4b974a2ecce6b150a52ec7b5b6b0b11a0a074b99f7')
-sha256sums_aarch64=('dcddda0c6ca807e984723ef83613a36a9bcdb76c289db99dfa9fe6ce3d269035')
+sha256sums_x86_64=('4dc0fc2f72044822d05f60303e889375f90d4c3e9c6436373cbc1ccbf5907991')
+sha256sums_i686=('5c87b8747b89fdb9c61e59265c31d42e00555d47ead4c28223268da2920aaac5')
+sha256sums_aarch64=('fbb48c783fe6e0aab91646e4516018b4a4f0cc7f6b900d7a1fe8520d0a51faf4')
 
 noextract=("${source_x86_64[@]%%::*}" "${source_i686[@]%%::*}" "${source_aarch64[@]%%::*}")
 
