@@ -5,7 +5,7 @@ pkgname=agildowin
 _githubuser=juglesbass
 _repo=AgildoWin
 
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Native Rust window manager helper, LIFO minimize stack, Zen Mode, per-workspace layout, and Auto Game Mode for Hyprland 0.57+"
 arch=("x86_64")
@@ -21,7 +21,7 @@ optdepends=(
 
 _source_file="${_repo}-${pkgver}.tar.gz"
 source=("${_source_file}::https://github.com/${_githubuser}/${_repo}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('e94f92f09ccc85ee5e4dbac55193335e534a8db7db17dd174be0edb3d9505531')
+sha256sums=('2013d9ab42bb6732d61484cfe827456d88b33cc39753aaba4101bc298cecd8d9')
 
 build() {
   cd "${srcdir}/${_repo}-${pkgver}"

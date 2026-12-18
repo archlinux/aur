@@ -1,6 +1,6 @@
 pkgbase = agildowin
 	pkgdesc = Native Rust window manager helper, LIFO minimize stack, Zen Mode, per-workspace layout, and Auto Game Mode for Hyprland 0.57+
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/juglesbass/AgildoWin
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = agildowin
 	optdepends = libnotify: notificações desktop ao ativar/desativar Game Mode e Modo Zen
 	optdepends = rofi: seletor interativo de janelas minimizadas (agildowin pick-minimized)
 	optdepends = agildodock: badges de Game Mode e Modo Zen na Barra Superior em tempo real
-	source = AgildoWin-0.1.0.tar.gz::https://github.com/juglesbass/AgildoWin/archive/refs/tags/v0.1.0.tar.gz
-	sha256sums = e94f92f09ccc85ee5e4dbac55193335e534a8db7db17dd174be0edb3d9505531
+	source = AgildoWin-0.1.1.tar.gz::https://github.com/juglesbass/AgildoWin/archive/refs/tags/v0.1.1.tar.gz
+	sha256sums = 2013d9ab42bb6732d61484cfe827456d88b33cc39753aaba4101bc298cecd8d9
 
 pkgname = agildowin
