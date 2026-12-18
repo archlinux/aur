@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=metro2-bin
-pkgver=0.10.6
+pkgver=0.10.7
 pkgrel=1
 pkgdesc="Create and validate Metro 2 credit reporting files"
 arch=('x86_64')
@@ -14,7 +14,7 @@ _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/moov-io/metro2/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/metro2-linux-amd64")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('5df09ed42ee3e98a22048e070be56bd4bca91b4c73ea5bc66ae4d2c427292ba1')
+sha256sums_x86_64=('ada671aaffc226c24c030f369b8c3118d330642457677030539553653641d5bc')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/metro2"
