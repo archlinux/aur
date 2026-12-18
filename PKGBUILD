@@ -1,7 +1,7 @@
 # Maintainer: Avenge Media <avengemediallc at gmail dot com>
 
 pkgname=dux-qt-runtime
-pkgver=0.4.86
+pkgver=0.4.87
 pkgrel=1
 pkgdesc='Quickshell QML runtime as a shared library with a C entry point'
 arch=(x86_64 aarch64)
@@ -36,7 +36,7 @@ provides=(libdux-qt-runtime.so
 conflicts=("$pkgname-git" "$pkgname-bin" dux-qt-base dux-qt-base-git dux-qt-base-bin)
 replaces=(dux-qt-base)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c8c8c474117721063303217502c47bf6b23a9aab9211016ad312d45733f79048')
+sha256sums=('0112592d4b9fd778b09a07170d3e63955a52f031e919a7a3fa3b7fe70142b994')
 
 build() {
 	cmake -GNinja -S "$pkgname-$pkgver" -B build \
