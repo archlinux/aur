@@ -1,12 +1,13 @@
 pkgbase = triliumnext-bin
 	pkgdesc = Build your personal knowledge base with TriliumNext Notes.
 	pkgver = 0.108.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://triliumnotes.org/
 	arch = aarch64
 	arch = x86_64
 	license = AGPL-3.0-only
 	makedepends = imagemagick
+	depends = electron45
 	provides = trilium
 	provides = triliumnext=0.108.1
 	conflicts = triliumnext
@@ -22,4 +23,3 @@ pkgbase = triliumnext-bin
 	sha256sums_x86_64 = 7ea4ebb83f1d894322c6d7252034b94baf93d11ade9f159b894e35efb927e56b
 
 pkgname = triliumnext-bin
-	depends = electron
