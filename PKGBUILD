@@ -2,7 +2,7 @@
 # Maintainer (AUR): voron00
 
 pkgname=proton-wineland-bin
-_srctag=11.0-20261211
+_srctag=11.0-20261217
 pkgver=${_srctag//-/.}
 pkgrel=1
 epoch=1
@@ -38,6 +38,7 @@ depends=(
   nss
   ntsync-autoload
   python
+  rtkit
   ttf-font
   usbutils
   vulkan-driver
@@ -70,8 +71,9 @@ makedepends=(
   rsync
 )
 optdepends=(
-  steam
-  umu-launcher
+  'steam'
+  'umu-launcher'
+  'vds-mango: Support cable-only features of Dualsense controllers over Bluetooth'
 )
 provides=('proton-wineland' 'proton')
 backup=(
@@ -97,5 +99,5 @@ package() {
     mv "${_compatdir}/${pkgname}"/{PATENTS.AV1,LICENSE{,.OFL}} \
         "${pkgdir}/usr/share/licenses/${pkgname}"
 }
-sha256sums=('e874a3c7f0c89e51e9b6a7ae4d35d13c7b0c930424413314417fdc618cda02cf'
+sha256sums=('7239e07f0e9b3b99f8b7845426b5974887e783fe956a481c32d7611416ffd69a'
             '6983622dc08784891929b843e8c5bf566c160eb2c23b7fc89c0f4dbabcd5db69')
