@@ -4,7 +4,7 @@
 
 pkgbase=limine-bootsmith
 pkgname=('limine-bootsmith' 'limine-bootsmith-hooks')
-pkgver=0.3.2
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Build initramfs images and keep the Limine boot menu in sync with installed kernels'
 arch=('x86_64')
@@ -28,7 +28,7 @@ optdepends=(
 _source_dir="$pkgbase-$pkgver"
 _rust_target="$CARCH-unknown-linux-gnu"
 source=("$_source_dir::git+$url.git#tag=v$pkgver")
-sha256sums=('8e2b133216768bcfc0ed6335a3c0c362c6948fb29ce977e743ca1e0e631af63d')
+sha256sums=('14a1ca788affda67b1efcc0c903a0afaf9c72b7eb4f5bd4214af467277f97f67')
 
 prepare() {
   cd "$srcdir/$_source_dir"
