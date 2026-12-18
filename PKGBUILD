@@ -2,7 +2,7 @@
 
 pkgname=codeg-server-bin
 _pkgname=codeg-server
-pkgver=0.55.0
+pkgver=0.56.0
 pkgrel=1
 pkgdesc='Standalone server of Codeg, a collaborative multi-agent AI coding workspace (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -21,8 +21,8 @@ source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/spacering-net/code
 source_x86_64=("codeg-server-linux-x64.tar.gz::https://github.com/spacering-net/codeg/releases/download/v${pkgver}/codeg-server-linux-x64.tar.gz")
 source_aarch64=("codeg-server-linux-arm64.tar.gz::https://github.com/spacering-net/codeg/releases/download/v${pkgver}/codeg-server-linux-arm64.tar.gz")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('195a4732b6c8b2c802627c176e9ffa845613fdd3ac1f409b7f58be18f100fb57')
-sha256sums_aarch64=('5a892e971a5b1cad9baaa36d0273bacba767dde406280712c6bd23abbc0ae6c5')
+sha256sums_x86_64=('af26cc850cccb68e892e33f24686cf2d04ccd737d63251c373a8171dee791025')
+sha256sums_aarch64=('d96098c9082d18fb12dbf9ba71ca2f3c4d721d7e0b235374c7d22839184144b9')
 
 package() {
   local tar_root
