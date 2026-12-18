@@ -11,6 +11,6 @@ pkgbase = clippy-rs-bin
 	provides = clippy-rs
 	conflicts = clippy-rs
 	source = clippy-rs-bin-1.7.21.deb::https://github.com/0-don/clippy/releases/download/v1.7.21/clippy_1.7.21_amd64.deb
-	sha256sums = c1a2d363e36073733ab41d6091b11b1cfe4c300344ffbabca7921c44b9d61323
+	sha256sums = a3a7a136d1625070253ba5f27a5d548468720cc09535645f6d3e56bc11e5c578
 
 pkgname = clippy-rs-bin

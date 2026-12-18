@@ -10,7 +10,7 @@ depends=('libappindicator-gtk3' 'webkit2gtk-4.1' 'gtk3')
 provides=('clippy-rs')
 conflicts=('clippy-rs')
 source=("${pkgname}-${pkgver}.deb::${url}/releases/download/v${pkgver}/clippy_${pkgver}_amd64.deb")
-sha256sums=('c1a2d363e36073733ab41d6091b11b1cfe4c300344ffbabca7921c44b9d61323')
+sha256sums=('a3a7a136d1625070253ba5f27a5d548468720cc09535645f6d3e56bc11e5c578')
 
 package() {
     bsdtar -xf data.tar.* -C "${pkgdir}/"
