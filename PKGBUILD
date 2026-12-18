@@ -1,4 +1,5 @@
 # Maintainer:  Chris Severance aur.severach aATt spamgourmet dott com
+# Co-Maintainer: Yusuf Khalifa <notyusufkhalifa@gmail.com>
 # Contributor: MadPhysicist <jfoxrabinovitz at gmail dot com>
 
 _opt_kut='kyo'
@@ -8,8 +9,8 @@ _opt_kut='ta_utax_'
 
 set -u
 pkgname='kyocera-utax-ta'
-_pkgver='9.1-0'; _rev='20220203'
-_blob='dc92d4bd-a761-4c0f-a981-0f1efc7c1a7f'
+_pkgver='9.4-0'; _rev='20240521'
+_blob='953c54967b91467e888b9453ceaadd2f'
 pkgver="${_pkgver//-/.}.${_rev}"
 pkgrel='1'
 pkgdesc='PPD drivers for Kyocera UTAX TA Triumph Adler CD CDC CLP DC LP P printers copiers wide format'
@@ -22,19 +23,19 @@ depends=('cups')
 depends+=('python-pypdf3' 'python-reportlab')
 options=('!strip')
 source=(
-  "TALinuxDriver${_pkgver%-*}-${_rev}.tar.gz::https://catalogue-prod.utax.de/blobs/${_blob}"
+  "TALinuxDriver${_pkgver%-*}-${_rev}.tar.gz::https://www.utax.com/ta/media/102600/data/${_blob}"
 )
-md5sums=('fb465c80027fbeadf5634bc91694793b')
-sha1sums=('e425379af9119a05a0f08079e664ad9c5178fdee')
-sha256sums=('86ceca48b1f5e39944c8f3115223ebd018e2f7ded53667c9d3e90afcb4241da4')
+md5sums=('5842d9353cb90416583f8aec5b4caf58')
+sha1sums=('5321f4cc9c205cb39d2327296dbac6b59a80f0e0')
+sha256sums=('c800a33579020d31a0a86e4cd13fd12c2b3c815ba94fa102abb9cfeef1d8586d')
 
 prepare() {
   set -u
   # Set number of bits: '32bit' or '64bit', depending on ${CARCH}
   declare -A _suffix=([i686]='i386' [x86_64]='x86_64')
 
-  local _ver='Redhat/Redhat/Global'
-  local _fl="${_ver}/${_opt_kut}dialog_${_suffix[${CARCH}]}/${_opt_kut}dialog-${_pkgver}.${_suffix[${CARCH}]}.rpm"
+  local _ver='Redhat/Global'
+  local _fl="${srcdir}/${_ver}/${_opt_kut}dialog_${_suffix[${CARCH}]}/${_opt_kut}dialog-${_pkgver}.${_suffix[${CARCH}]}.rpm"
   set +u; msg2 "Extracting ${_fl}"; set +u
   mkdir 'dta'
   bsdtar -C 'dta' -xf "${_fl}"
