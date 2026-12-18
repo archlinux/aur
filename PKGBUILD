@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=canvasXpress
-_pkgver=1.74.3
+_pkgver=1.76.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -32,6 +32,7 @@ optdepends=(
   r-dt
   r-ggalluvial
   r-ggally
+  r-ggdist
   r-ggh4x
   r-ggpattern
   r-ggplot2
@@ -53,10 +54,11 @@ optdepends=(
   r-testthat
   r-tibble
   r-tidyr
+  r-treemapify
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('725487b6a69aae111ea18bb162a21cff')
-b2sums=('933ac7d57e08cb51cc0847f0739a76ebd3f173c32bbced5ae0f3f56025af47805f6402a3d4c6b33024fd3ea65b29bf4867dd4784b04e0970945a373dd09cd859')
+md5sums=('602c565d6015b9c6d185ff754133f9b2')
+b2sums=('82281c91f6d5b10e17d295aee863af03da2b1f22248339051ce4a95154f5a3204894f648ac7e7c6c8b88b4a9a1d6ecc0752bbf01b988fc589a9e4be5a4062001')
 
 build() {
   mkdir build
