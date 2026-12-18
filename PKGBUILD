@@ -1,7 +1,7 @@
 # Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
 
 pkgname=azion-cli-bin
-pkgver=4.29.0
+pkgver=4.30.0
 pkgrel=1
 pkgdesc="Efficient creation and management of applications on Azion Edge Platform"
 arch=(x86_64 aarch64 i686 armv7h)
@@ -14,10 +14,10 @@ source_x86_64=("$pkgname-$pkgver-x86_64.zip::$url/releases/download/$pkgver/azio
 source_aarch64=("$pkgname-$pkgver-aarch64.zip::$url/releases/download/$pkgver/azion_${pkgver}_linux_arm64.zip")
 source_i686=("$pkgname-$pkgver-i686.zip::$url/releases/download/$pkgver/azion_${pkgver}_linux_386.zip")
 source_armv7h=("$pkgname-$pkgver-armv7h.zip::$url/releases/download/$pkgver/azion_${pkgver}_linux_armv7.zip")
-sha256sums_x86_64=('c5ad74e55e97d993157a7ec8cdf49fe289bc64272e2ee35b53f9226fa4c80074')
-sha256sums_aarch64=('13f99d9bf533fc48a9da2affedf2af455b5819876688a32fb668e3eb81971a43')
-sha256sums_i686=('fc95759acc1522000ed6503d19c5af6e114912ebddf2e6b7b86afbb1fe69f8a8')
-sha256sums_armv7h=('d4454eaf7de373182213e12e45eb4d9202afc773b89b52c965eec6eb02c94458')
+sha256sums_x86_64=('d2cdfbcfb4dc983f5375833efd4a0f5053c8ed6774aa8afd7f92bfaea7202ef2')
+sha256sums_aarch64=('c2e23f1cfd96a1578fc9a25879367bccfbd931398bae003d35c170a16d53eaea')
+sha256sums_i686=('028f2dd91e4f5e7a4d5baf0607ebef97fe0a708cc9010d9ba144c69b6aca57cf')
+sha256sums_armv7h=('a7fe22cae031674b3f82292dba82a556d1a2cf347d0e79d52afd3429759419df')
 
 package() {
     install -Dm755 azion -t "$pkgdir/usr/bin/"
