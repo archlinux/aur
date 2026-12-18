@@ -2,7 +2,7 @@
 
 pkgname=python-svgpathtools
 _name=${pkgname#python-}
-pkgver=1.7.2
+pkgver=1.8.0
 pkgrel=1
 pkgdesc='Manipulate and analyze SVG Path objects and Bezier curves'
 arch=('any')
@@ -11,7 +11,7 @@ license=('MIT')
 depends=('python' 'python-numpy' 'python-svgwrite' 'python-scipy')
 makedepends=('python-build' 'python-installer' 'python-setuptools')
 source=("$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
-sha256sums=('5974daba24825e22f284ea10aa980d7d6f77a1ca55d914d80283e3ea8a7ac450')
+sha256sums=('e5fc4a7b5aae744e4a9de698e0ff54a9d3769c578d1e420cc452eedcaf1650fb')
 
 build() {
   cd $_name-$pkgver
