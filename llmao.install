@@ -1,0 +1,8 @@
+post_install() {
+  cat <<'EOF2'
+llmao 已安装。请在 shell 配置中添加集成（放在已有的 command-not-found 配置之后）：
+  zsh:  source /usr/share/llmao/llmao.plugin.zsh
+  bash: source /usr/share/llmao/llmao.plugin.bash
+  fish: source /usr/share/llmao/llmao.plugin.fish
+EOF2
+}

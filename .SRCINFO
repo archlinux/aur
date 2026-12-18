@@ -1,0 +1,19 @@
+pkgbase = llmao
+	pkgdesc = Type prompts directly in your shell to launch coding agents
+	pkgver = 0.6.0
+	pkgrel = 1
+	url = https://github.com/mquan/llmao
+	install = llmao.install
+	arch = any
+	license = MIT
+	depends = zsh
+	optdepends = bash: Bash shell integration
+	optdepends = fish: Fish shell integration
+	optdepends = claude-code: Claude Code agent
+	optdepends = codex: Codex agent
+	optdepends = opencode: OpenCode agent
+	optdepends = gemini-cli: Gemini CLI agent
+	source = llmao-v0.6.0.tar.gz::https://github.com/mquan/llmao/releases/download/v0.6.0/llmao-v0.6.0.tar.gz
+	sha256sums = 130c864459c5b7f904c44c7fb57a2cd0b5a1cd790d8660bdd0c95b8ed20386f4
+
+pkgname = llmao
