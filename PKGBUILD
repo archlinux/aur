@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=octet-bin
-pkgver=0.10.9
+pkgver=0.10.10
 pkgrel=1
 pkgdesc="Fast, extensible coding agent with multimodal inputs"
 arch=('x86_64')
@@ -13,7 +13,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tgz::${_dl}/octet-linux-x64-gnu-${pkgver}.tgz")
-sha256sums_x86_64=('da1411ca287c7c04c9a2109678f3b501e0552b0795b2dec4021d81e88543df0f')
+sha256sums_x86_64=('9252b6b46e9208433bf6a13a181ebe8a01e73ec6d0ee7af4542a4d4c39b85eb5')
 
 package() {
   install -Dm755 "package/bin/octet" "${pkgdir}/usr/bin/octet"
