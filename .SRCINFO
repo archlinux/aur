@@ -1,0 +1,14 @@
+pkgbase = livetropovhf-git
+	pkgdesc = Live VHF/UHF tropospheric propagation for radio amateurs — by IC8TEM (precompiled)
+	pkgver = 1.7.5
+	pkgrel = 1
+	url = https://github.com/ic8tem/LIVETROPOVHF
+	arch = x86_64
+	arch = aarch64
+	license = GPL3
+	makedepends = curl
+	provides = livetropovhf
+	conflicts = livetropovhf
+	options = !strip
+
+pkgname = livetropovhf-git
