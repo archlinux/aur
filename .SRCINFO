@@ -1,6 +1,6 @@
 pkgbase = heimdall-cli-bin
 	pkgdesc = Heimdall CLI — machine- and AI-friendly JSON client that queries a hub's fleet for scripts, CI/CD, and agents (prebuilt binary)
-	pkgver = 2.7.6
+	pkgver = 2.7.7
 	pkgrel = 1
 	url = https://github.com/kinncj/Heimdall
 	arch = x86_64
@@ -8,11 +8,11 @@ pkgbase = heimdall-cli-bin
 	license = AGPL-3.0-or-later
 	provides = heimdall-cli
 	conflicts = heimdall-cli
-	source = heimdall-cli_2.7.6.1::https://github.com/kinncj/Heimdall/releases/download/v2.7.6/heimdall-cli.1
-	sha256sums = 9221bbb3540d0072caaff45c78f71f909a8d3b0bf0d80a7d561782786c641a01
-	source_x86_64 = heimdall-cli_2.7.6_x86_64::https://github.com/kinncj/Heimdall/releases/download/v2.7.6/heimdall-cli_linux_amd64
-	sha256sums_x86_64 = fbc918dda109271f5be1b71bcd6799b495b3e09896c467b7d2349ba5cdc867fb
-	source_aarch64 = heimdall-cli_2.7.6_aarch64::https://github.com/kinncj/Heimdall/releases/download/v2.7.6/heimdall-cli_linux_arm64
-	sha256sums_aarch64 = c76abf9b8520b93ed711ee3e3b04d6c8833849d376165fea8efb810fe54f374a
+	source = heimdall-cli_2.7.7.1::https://github.com/kinncj/Heimdall/releases/download/v2.7.7/heimdall-cli.1
+	sha256sums = 350770cc815626c4e72f93f93cfe04a329cb54a91eee1b15e6e7a8e6cfc59b9d
+	source_x86_64 = heimdall-cli_2.7.7_x86_64::https://github.com/kinncj/Heimdall/releases/download/v2.7.7/heimdall-cli_linux_amd64
+	sha256sums_x86_64 = edda025dbff5efca025e74edb914735504c1b35b8e2b0f0c5f10cf6c2602fc8d
+	source_aarch64 = heimdall-cli_2.7.7_aarch64::https://github.com/kinncj/Heimdall/releases/download/v2.7.7/heimdall-cli_linux_arm64
+	sha256sums_aarch64 = fe99db003b76225506fbfc251584bca53e12a9b27ee840080f7c615fb0b38a59
 
 pkgname = heimdall-cli-bin
