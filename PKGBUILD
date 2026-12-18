@@ -1,6 +1,6 @@
 # Maintainer: danalec
 pkgname=rgx-search-avx2-bin
-pkgver=0.4.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="Ripgrep-compatible search inside PDFs, Office documents, archives, 3D models, LLM checkpoints, databases and e-mail (AVX2 optimized binary release)"
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('glibc' 'gcc-libs')
 provides=('rgx' 'rgx-search-bin')
 conflicts=('rgx-search-bin' 'rgx-search-v2-bin' 'rgx-search-v4-bin' 'rgx-search-znver4-bin')
 source=("rgx-v${pkgver}-avx2-linux.tar.gz::https://github.com/danalec/rgx/releases/download/rgx-v${pkgver}/rgx-v${pkgver}-avx2-linux.tar.gz")
-sha256sums=('78702b3a96b2db22b56775043b26ff3d40bb7e0c613ec0bc0ca3312d030dcf8e')
+sha256sums=('ce8e9b96ad5f2ffed7d8ebb9320bb3901f7b38b761fb88d89d5e6ed58df7aa65')
 options=('!strip')
 
 package() {
