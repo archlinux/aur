@@ -11,10 +11,7 @@ arch=(x86_64)
 license=('MIT')
 provides=('libei')
 conflicts=('libei')
-depends=(
-    basu
-    libevdev
-)
+depends=(basu libevdev)
 makedepends=(
   git
   libxkbcommon
@@ -36,7 +33,7 @@ pkgver() {
 
 build() {
     arch-meson libei build \
-    -Dtests=disabled -Dsd-bus-provider=basu -Dauto_features=enabled
+    -Dtests=disabled -Dsd-bus-provider=basu # -Dauto_features=enabled
     meson compile -C build
 }
 
