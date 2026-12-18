@@ -2,7 +2,7 @@
 
 pkgname=beluga-git
 _pkgname=beluga
-pkgver=1.4.3_r1_g477edb3
+pkgver=1.4.4_r1_ga6c195f
 pkgrel=1
 pkgdesc='File manager written with plain GTK 4, a rewrite of KDE Dolphin without Qt or KDE Frameworks (git version)'
 arch=('x86_64' 'aarch64')
@@ -13,6 +13,9 @@ makedepends=('git' 'cmake' 'pkgconf' 'gettext')
 optdepends=('udisks2: drives and partitions in the Places panel'
             'tumbler: previews of videos and documents'
             'gvfs: network locations such as sftp:// and smb://'
+            'gvfs-mtp: phones and players (MTP) under Devices'
+            'gvfs-gphoto2: cameras and phones in photo mode (PTP) under Devices'
+            'gvfs-afc: iPhones and iPads under Devices'
             'xdg-desktop-portal: Beluga as the file chooser of other programs'
             'polkit: View › Act as Administrator (with a polkit agent)')
 provides=('beluga')
