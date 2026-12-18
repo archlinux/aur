@@ -1,6 +1,6 @@
 pkgbase = mini-swe-agent
 	pkgdesc = Minimal AI agent that solves GitHub issues and helps in the command line
-	pkgver = 2.4.6
+	pkgver = 3.0.0
 	pkgrel = 1
 	url = https://github.com/SWE-agent/mini-swe-agent
 	arch = any
@@ -24,7 +24,7 @@ pkgbase = mini-swe-agent
 	depends = python-textual
 	depends = python-typer
 	depends = python-yaml
-	source = https://files.pythonhosted.org/packages/source/m/mini_swe_agent/mini_swe_agent-2.4.6.tar.gz
-	sha256sums = 0532c8193a763409fa52bb2b5a5d7ac9052dcb1c2cae43945b14b1b7f6ba869a
+	source = https://files.pythonhosted.org/packages/source/m/mini_swe_agent/mini_swe_agent-3.0.0.tar.gz
+	sha256sums = 34fb254d14a500f4b2719cdf23e3a650307d3bf81c5f95f9bb59470ef6ca3744
 
 pkgname = mini-swe-agent
