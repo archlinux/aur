@@ -1,6 +1,6 @@
 pkgbase = mingle-bin
 	pkgdesc = Bring your agent companion into the chat apps you already use: it runs on your machine, no server needed
-	pkgver = 0.4.22
+	pkgver = 0.4.23
 	pkgrel = 1
 	url = https://github.com/earayu/Mingle
 	arch = x86_64
@@ -17,13 +17,13 @@ pkgbase = mingle-bin
 	optdepends = nodejs: run the scripts that come with the agents by hand
 	provides = mingle
 	conflicts = mingle
-	noextract = mingle_0.4.22_amd64.deb
-	noextract = mingle_0.4.22_arm64.deb
+	noextract = mingle_0.4.23_amd64.deb
+	noextract = mingle_0.4.23_arm64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = mingle_0.4.22_amd64.deb::https://github.com/earayu/Mingle/releases/download/v0.4.22/mingle_0.4.22_amd64.deb
-	sha256sums_x86_64 = df394892afa1b20ec11245b50e0f134b7eaf16d6c41d0bcf15a2a37cfcc97422
-	source_aarch64 = mingle_0.4.22_arm64.deb::https://github.com/earayu/Mingle/releases/download/v0.4.22/mingle_0.4.22_arm64.deb
-	sha256sums_aarch64 = dfc874c15a85c1e2631de932ed3dadcc69c674630339f1b19592848d49ddf89e
+	source_x86_64 = mingle_0.4.23_amd64.deb::https://github.com/earayu/Mingle/releases/download/v0.4.23/mingle_0.4.23_amd64.deb
+	sha256sums_x86_64 = 1fe757513fd0990840bfcb02cb06208b1f6278f628c479f59d8b2612a3cb8661
+	source_aarch64 = mingle_0.4.23_arm64.deb::https://github.com/earayu/Mingle/releases/download/v0.4.23/mingle_0.4.23_arm64.deb
+	sha256sums_aarch64 = 2f779c5ea0b4a0160af7f225d64899d864c1b164b4e2ea3fc9da41fd46180329
 
 pkgname = mingle-bin
