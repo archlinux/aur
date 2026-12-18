@@ -2,7 +2,7 @@
 _pkgname=GitVersion
 pkgname=gitversion
 # renovate: datasource=github-releases depName=GitTools/GitVersion
-pkgver=7.0.1
+pkgver=7.0.2
 pkgrel=1
 _dotnet_version=11.0
 pkgdesc='From git log to SemVer in no time'
@@ -27,7 +27,7 @@ makedepends=(
   'moreutils'
   'jq'
 )
-sha512sums=('3443ebd5c69c90200550ceb60a99c7205370c03b330d7426dae83349bc45873d6b7ae9c18455b5ab7e34129383e2bf08b6fa57596b220aa82dccb8690a870a7d')
+sha512sums=('7d4654ae9120217830e4980f99c9cfd02df88b8de73106962f96c6eba42da94073c4ceb3459f693341560114f82728c58909ed2277aa9663c6365b593a508a6d')
 
 prepare() {
   cd "${srcdir}/${_pkgname}-${pkgver}"
