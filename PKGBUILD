@@ -1,6 +1,6 @@
 # Maintainer: Victor Coscrato <vcoscrato@users.noreply.github.com>
 pkgname=speshell-bin
-pkgver=r74.ge3c1e7d
+pkgver=r75.g15040e8
 pkgrel=1
 pkgdesc="A desktop shell for Wayland: a bar and its panels, a launcher, and animated themes"
 url="https://github.com/vcoscrato/speshell"
@@ -29,6 +29,7 @@ depends=(
   'libglvnd'
   'libxkbcommon'
   'networkmanager'
+  'openssl'
   'pam'
   'pipewire'
   'pipewire-pulse'
@@ -42,7 +43,7 @@ depends=(
   'speshell-system-bin'
 )
 optdepends=(
-  'hyprland: workspaces in the bar, the Displays panel, and turning the displays off on idle'
+  'hyprland: workspaces, window switching, the Displays panel, keyboard layouts, and turning the displays off on idle'
   'hyprshutdown: closing apps gracefully on logging out of Hyprland'
   'tailscale: Tailscale in the Network panel'
   'power-profiles-daemon: the system power profile following the power mode'
@@ -59,13 +60,12 @@ optdepends=(
   'wf-recorder: record tool'
   'onnxruntime-cpu: local Parakeet dictation on CPU'
   'whisper-cpp: dictation with Whisper models or a language list'
-  'wl-clipboard: fallback copying on compositors without data control'
-  'wtype: dictation tool, typing the text'
+  'wtype: pasting from the clipboard history'
   'zbar: scan code tool'
 )
 options=('!strip' '!debug')
-source=('https://github.com/vcoscrato/speshell/releases/download/r74.ge3c1e7d/speshell-r74.ge3c1e7d-x86_64.tar.zst')
-sha256sums=('9b40aed095b6fb6b7431dc672119b3d0432fa7e6a72e7d40261a3884ba03194d')
+source=('https://github.com/vcoscrato/speshell/releases/download/r75.g15040e8/speshell-r75.g15040e8-x86_64.tar.zst')
+sha256sums=('4e150db7fd963e610961b457ff137bc077de9d6744ac4927cdcccc1ac35cea9a')
 
 package() {
   cp -a usr "$pkgdir/"
