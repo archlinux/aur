@@ -1,0 +1,3 @@
+# tflite_runtime/__init__.py, the version is filled in by the PKGBUILD
+__version__ = '@VERSION@'
+__git_version__ = 'v@VERSION@'
