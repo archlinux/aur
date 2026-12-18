@@ -1,21 +1,22 @@
 pkgbase = media-hoarder-bin
 	pkgdesc = The media frontend for data hoarders and movie lovers.
-	pkgver = 1.5.5
+	pkgver = 1.6.0
 	pkgrel = 1
 	url = https://media.hoarder.software/
 	arch = x86_64
 	license = MIT
-	makedepends = asar
-	depends = electron40
+	depends = electron45
 	depends = mediainfo
 	depends = vlc
-	provides = media-hoarder=1.5.5
+	provides = media-hoarder=1.6.0
 	conflicts = media-hoarder
-	source = media-hoarder-1.5.5.pacman::https://github.com/theMK2k/Media-Hoarder/releases/download/v1.5.5/media-hoarder-1.5.5-linux-x64.pacman
-	source = LICENSE-1.5.5.md::https://raw.githubusercontent.com/theMK2k/Media-Hoarder/v1.5.5/LICENSE.md
+	source = media-hoarder-1.6.0.pacman::https://github.com/theMK2k/Media-Hoarder/releases/download/v1.6.0/media-hoarder-1.6.0-linux-x64.pacman
+	source = LICENSE-1.6.0.md::https://raw.githubusercontent.com/theMK2k/Media-Hoarder/v1.6.0/LICENSE.md
+	source = media-hoarder.js
 	source = media-hoarder.sh
-	sha256sums = 7904a691ded4a5fbf0b2327e40757b28690199241e835f21f1f746bdaf953cc0
+	sha256sums = f1d2d14dcc9d3d5a2dc69122ad2718406ea43395466103be74421a5127434ff3
 	sha256sums = 3c67fce0428a3d133bb589cd1db329789ec235049af1412511f89420c99ae9a6
-	sha256sums = a774c2f54fbbeeaac3cefc0f7250796d30c86d27f0fd40b7eaf9c0fdb021623d
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = media-hoarder-bin
