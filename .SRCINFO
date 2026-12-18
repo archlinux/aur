@@ -1,26 +1,26 @@
 pkgbase = universal-gcode-sender
 	pkgdesc = Java based GRBL compatible cross-platform G-Code sender
-	pkgver = 2.1.22
+	pkgver = 2.1.30
 	pkgrel = 1
 	url = https://github.com/winder/Universal-G-Code-Sender
 	arch = any
 	license = GPL3
-	makedepends = java-runtime=17
+	makedepends = java-environment=25
 	makedepends = npm
 	makedepends = maven
 	makedepends = ttf-font
 	makedepends = fontconfig
-	depends = java-runtime=17
+	depends = java-runtime=25
 	depends = npm
 	depends = ttf-font
 	depends = fontconfig
 	provides = universal-gcode-sender
 	conflicts = universal-gcode-sender-git
-	source = universal-gcode-sender-2.1.22.tar.gz::https://github.com/winder/Universal-G-Code-Sender/archive/v2.1.22.tar.gz
+	source = universal-gcode-sender-2.1.30.tar.gz::https://github.com/winder/Universal-G-Code-Sender/archive/v2.1.30.tar.gz
 	source = universal-gcode-sender.desktop
 	source = ugs_logo_square.svg
-	sha256sums = 58061ccf42a3651c88a2a06c5b65bed0c23fcc1f9e174e45dc124c670bcaf8d3
-	sha256sums = a9b9014f7e154d9e789f0774e0efab1015fdfa67e0af866ec56507d66a6d0f69
+	sha256sums = 497c6da4f7f95be876eb272daa5a52cd8ac92d2f01db6bbdd33358d746888062
+	sha256sums = ed983858d354d707b0df5985dc75a5099241575bb76f44ad51574d062189af1e
 	sha256sums = 821f25d7fb74e6fc831a05d3220e1a70561833f725cd43b8566854ca05290d9a
 
 pkgname = universal-gcode-sender
