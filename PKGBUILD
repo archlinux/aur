@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=devvm-bin
-pkgver=0.1.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="One development VM for every project"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/devvm-${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/devvm-${pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('fc939a651614917404766c8bf1c7f64aed8c136605e133e0602c55101a82284c')
-sha256sums_aarch64=('7f5c4c5c43b2d9a24bc2c394b54d31659ad1782ff0067e5a46fd918883c41440')
+sha256sums_x86_64=('f97497a089ffae9a19a1e8e3a5c25292fa46d45f3cdef14b03638f3cdcb389f2')
+sha256sums_aarch64=('add79f76485f990f5a03060dde8c41357aa148a7dd346170555d62da14dc6d88')
 
 package() {
   local _dir
