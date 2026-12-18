@@ -101,45 +101,74 @@ source=(https://commondatastorage.googleapis.com/chromium-browser-official/chrom
         "ungoogled-chromium-$_uc_ver.tar.gz::https://github.com/$_uc_usr/ungoogled-chromium/archive/$_uc_ver.tar.gz"
         https://github.com/foutrelis/chromium-launcher/archive/v$_launcher_ver/chromium-launcher-$_launcher_ver.tar.gz
         chromium-138-nodejs-version-check.patch
-        chromium-145-fix-SYS_SECCOMP.patch
         chromium-147-rust-1.95-bytemuck.patch
-        chromium-150-revert-avx-flag-change.patch
         chromium-152-unbundle-minizip-undo-unicode.patch
         chromium-152-unbundle-opus-devtools.patch
-        chromium-153-hermetic-python.patch
-        chromium-153-iamf-tools-unbundled-opus.patch
         chromium-155-use-system-esbuild.patch
-        chromium-157-typescript.patch
         chromium-158-isolatedDeclarations.patch
         chromium-158-revert-gn-check-includes.patch
         chromium-159-libdrm-includes.patch
-        compiler-rt-adjust-paths.patch
-        increase-fortify-level.patch
         enable-widevine-arm64.patch
+
+        # https://crbug.com/456218403
+        chromium-145-fix-SYS_SECCOMP.patch
+
+        # Fix issue about missing AVX functions
+        # Credit: https://github.com/ungoogled-software/ungoogled-chromium/pull/3837
+        chromium-150-revert-avx-flag-change.patch
+
+        # Use system python3 instead of the hermetic cpython3 interpreter
+        # https://github.com/ungoogled-software/ungoogled-chromium/pull/3946
+        chromium-153-hermetic-python.patch
+
+        # third_party/iamf_tools includes vendored Opus via relative "include/opus.h"
+        # paths that only resolve against a real bundled Opus checkout; fix them up
+        # for the unbundled system Opus build
+        chromium-153-iamf-tools-unbundled-opus.patch
+
+        # Work around TypeScript becoming a build dependency: disable tsgo for the
+        # WebUI and point devtools at the system tsc binary
+        # https://github.com/ungoogled-software/ungoogled-chromium/pull/3966
+        chromium-157-typescript.patch
+
+        # Allow libclang_rt.builtins from compiler-rt >= 16 to be used
+        compiler-rt-adjust-paths.patch
+
+        # Increase _FORTIFY_SOURCE level to match Arch's default flags
+        increase-fortify-level.patch
+
+        # Use the --oauth2-client-id= and --oauth2-client-secret= switches for
+        # setting GOOGLE_DEFAULT_CLIENT_ID and GOOGLE_DEFAULT_CLIENT_SECRET at
+        # runtime -- this allows signing into Chromium without baked-in values
         use-oauth2-client-switches-as-default.patch
+
+        # https://crbug.com/456677057
         glibc-2.42-baud-rate-fix.patch
-        # ungoogled-chromium-xdg patches
+
+        # You can now set '1' in the flag #omnibox-ui-max-autocomplete-matches to
+        # effectively disable autocompletion in the url bar (and therefore the so-
+        # called 'shoulder surfing').
         no-omnibox-suggestion-autocomplete.patch)
 sha256sums=('3a8baafad4d3c8d02d4be08255a64494e5f00487aaeb678a1a15f33b91d8b9ba'
             '2376952d2f79295aafcaddb192372212e8a589419db6ee490e558631e5ce896e'
             '4dceeef97226a866d3c797f723a35c9b681fa1d40812c17f7d826950d7121ff4'
             '213e50f48b67feb4441078d50b0fd431df34323be15be97c55302d3fdac4483a'
             '11a96ffa21448ec4c63dd5c8d6795a1998d8e5cd5a689d91aea4d2bdd13fb06e'
-            '4fc040a0656a0a524dd8ad090cd129fc5b6cb21adcc66be82080165789e8c13e'
             'b9e6339221efe03540ffb360c161d93604a1fc93a5a1c53e5e9849066f987d05'
-            '5f6ccb7b945c8a13c690493723bad816b36f2f25792d47e677b56f8200907e60'
             '890e5d98088ef1c7c075a551442f03385d1db266cad8a65576704a22720683f9'
             '3276453f2ce655b6286476f48d4df837be952d9447afa46583f79ec71f2288c3'
-            'ebf74154266d0b6d6cc957c413f845052c5fcfce7745befb8821595cdf3f7d49'
-            '2ab9fbe653829ce692f83ee780aad07e8c83a6686e51ab9459ad736cfa2850ee'
             'ded2abcb912ac4b6ad139e56384eea8f3b470cf57ecb0baa2c2d042df7575a23'
-            '655a43eaff824ba27f359790c31c43abd9fc4234026b0d039b8f2633dcb057cb'
             '1aa9498c8056d4c40e0e5adb690b0712b263d9a29ac44953aba60af417f4199e'
             'a41079e62008c016c179643f085107a55b095c8e2d64867b701ff0047951b0b6'
             '7c3303d0ef639bf79249b68e0f3deb6a6cc41e3b5e6bad58da9b1bcaf4b859af'
+            '5ee4bb69379ac0cea7946c9f8f4ca9e20e0a9e4ee2ee9121eb0ebbb94dd7e928'
+            '4fc040a0656a0a524dd8ad090cd129fc5b6cb21adcc66be82080165789e8c13e'
+            '5f6ccb7b945c8a13c690493723bad816b36f2f25792d47e677b56f8200907e60'
+            'ebf74154266d0b6d6cc957c413f845052c5fcfce7745befb8821595cdf3f7d49'
+            '2ab9fbe653829ce692f83ee780aad07e8c83a6686e51ab9459ad736cfa2850ee'
+            '655a43eaff824ba27f359790c31c43abd9fc4234026b0d039b8f2633dcb057cb'
             'ec8e49b7114e2fa2d359155c9ef722ff1ba5fe2c518fa48e30863d71d3b82863'
             'd634d2ce1fc63da7ac41f432b1e84c59b7cceabf19d510848a7cff40c8025342'
-            '5ee4bb69379ac0cea7946c9f8f4ca9e20e0a9e4ee2ee9121eb0ebbb94dd7e928'
             '9343afa1a4308a7cfb3317229f5aff7778688debcc03c4a74a85908aa1d0cc3a'
             '1c1898f263eaacbc069a8e1a3e732852350350d1dad4cb1a6bba430e3b796cd0'
             'ed335a6b4b9c05fff5fbfb530e83bdd165c002f2219d0adbf9773bc3239620e6')
@@ -216,62 +245,16 @@ prepare() {
     third_party/blink/renderer/core/xml/parser/xml_document_parser.cc \
     third_party/libxml/chromium/*.cc
 
-  # Use the --oauth2-client-id= and --oauth2-client-secret= switches for
-  # setting GOOGLE_DEFAULT_CLIENT_ID and GOOGLE_DEFAULT_CLIENT_SECRET at
-  # runtime -- this allows signing into Chromium without baked-in values
-  patch -Np1 -i ../use-oauth2-client-switches-as-default.patch
-
-  # Upstream fixes
-
-  # Fixes from Gentoo
-  patch -Np1 -i ../chromium-138-nodejs-version-check.patch
-
-  # Allow libclang_rt.builtins from compiler-rt >= 16 to be used
-  patch -Np1 -i ../compiler-rt-adjust-paths.patch
-
-  # Increase _FORTIFY_SOURCE level to match Arch's default flags
-  patch -Np1 -i ../increase-fortify-level.patch
-
-  # https://crbug.com/456218403
-  patch -Np1 -i ../chromium-145-fix-SYS_SECCOMP.patch
-
-  patch -Np1 -i ../chromium-147-rust-1.95-bytemuck.patch
-
-  # enable widevine for arm64
-  patch -Np1 -i ../enable-widevine-arm64.patch
-
-  # https://crbug.com/456677057
-  patch -Np1 -i ../glibc-2.42-baud-rate-fix.patch
-
-  # Fix issue about missing AVX functions
-  # Credit: https://github.com/ungoogled-software/ungoogled-chromium/pull/3837
-  patch -Np1 -i ../chromium-150-revert-avx-flag-change.patch
-
-  patch -Np1 -i ../chromium-152-unbundle-minizip-undo-unicode.patch
-
-  patch -Np1 -i ../chromium-152-unbundle-opus-devtools.patch
-
-  # Use system python3 instead of the hermetic cpython3 interpreter
-  # https://github.com/ungoogled-software/ungoogled-chromium/pull/3946
-  patch -Np1 -i ../chromium-153-hermetic-python.patch
-
-  # third_party/iamf_tools includes vendored Opus via relative "include/opus.h"
-  # paths that only resolve against a real bundled Opus checkout; fix them up
-  # for the unbundled system Opus build
-  patch -Np1 -i ../chromium-153-iamf-tools-unbundled-opus.patch
-
-  patch -Np1 -i ../chromium-155-use-system-esbuild.patch
-
-  patch -Np1 -i ../chromium-158-isolatedDeclarations.patch
-
-  # Work around TypeScript becoming a build dependency: disable tsgo for the
-  # WebUI and point devtools at the system tsc binary
-  # https://github.com/ungoogled-software/ungoogled-chromium/pull/3966
-  patch -Np1 -i ../chromium-157-typescript.patch
-
-  patch -Np1 -i ../chromium-158-revert-gn-check-includes.patch
-
-  patch -Np1 -i ../chromium-159-libdrm-includes.patch
+  # apply all patches in the source array
+  local src
+  for src in "${source[@]}"; do
+    src="${src%%::*}"
+    src="${src##*/}"
+    src="${src%.zst}"
+    [[ $src = *.patch ]] || continue
+    echo "==> Applying patch $src..."
+    patch -Np1 -i "../$src"
+  done
 
   # The unbundled brotli doesn't provide brotli:headers
   sed -i '/brotli:headers/ d' third_party/pdfium/core/fxcodec/BUILD.gn
@@ -280,13 +263,6 @@ prepare() {
   # https://chromium-review.googlesource.com/c/chromium/src/+/8809914
   sed -i '/^    "\/\/third_party\/zstd:headers",$/d' \
     tools/binary_size/libsupersize/viewer/caspian/BUILD.gn
-
-  # Custom Patches
-
-  # You can now set '1' in the flag #omnibox-ui-max-autocomplete-matches to
-  # effectively disable autocompletion in the url bar (and therefore the so-
-  # called 'shoulder surfing').
-  patch -p1 -i ../no-omnibox-suggestion-autocomplete.patch
 
   if (( !_system_clang )); then
     # Use prebuilt rust as system rust cannot be used due to the error:
