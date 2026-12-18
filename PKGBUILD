@@ -4,7 +4,7 @@
 # tagged release and publishes this file to the AUR unchanged otherwise.
 
 pkgname=kanso-tui-git
-pkgver=0.7.0.r0.ga2ac5c8
+pkgver=0.8.0.r0.ga45f5a4
 pkgrel=1
 pkgdesc='Terminal cockpit for Jira, GitLab merge requests and Claude Code'
 arch=('x86_64' 'aarch64')
