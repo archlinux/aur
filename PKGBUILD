@@ -1,5 +1,5 @@
 # Maintainer: Kurt McAlpine <kurt at linux dot com>
-# Maintainer: Fermin Olaiz <ferminolaiz@gmail.com>
+# Maintainer: Fermín Olaiz <fermin@olaiz.net>
 # Contributor: Michael Zimmermann <sigmaepsilon92@gmail.com>
 # Contributor: Emil Renner Berthing <aur@esmil.dk>
 # Contributor: yhfudev <yhfudev ta gmail dot com>
@@ -11,18 +11,18 @@
 # Contributor: Samuel Tardieu <sam@rfc1149.net>
 
 pkgname=openocd-esp32
-_pkgver=v0.12.0-esp32-20260424
+_pkgver=v0.12.0-esp32-20260831
 pkgver="${_pkgver//-/_}"
 pkgrel=1
 pkgdesc='Fork of OpenOCD that has ESP32 support'
 arch=('i686' 'x86_64' 'arm')
 url='https://github.com/espressif/openocd-esp32'
-license=('GPL')
-depends=('libftdi' 'libftdi-compat' 'libusb' 'libusb-compat' 'hidapi' )
-makedepends=('git' 'automake>=1.11' 'autoconf' 'libtool' 'tcl' 'jimtcl')
+license=('GPL-2.0-or-later')
+depends=('libftdi' 'libftdi-compat' 'libusb' 'libusb-compat' 'hidapi' 'jimtcl')
+makedepends=('git' 'automake>=1.11' 'autoconf' 'libtool' 'tcl')
 options=(!strip)
 source=("$pkgname-$pkgver::git+https://github.com/espressif/openocd-esp32.git#tag=${pkgver//_/-}")
-sha256sums=('fd5a70cf75ee8d4b468d41fb709dc0ceb04e04bba7d4881c4f35c58af905eefd')
+sha256sums=('db8e8ceebcbd0295fce9a6821c53af17f8df59ae2a7c6f99487904c932e59598')
 
 pkgver() {
   cd "$srcdir/$pkgname-$pkgver"
@@ -45,7 +45,7 @@ build() {
   ./bootstrap
   ./configure \
     --prefix=/usr \
-    --program-prefix=${pkgname%openocd} \
+    --program-suffix=-esp32 \
     --disable-werror \
     --with-gnu-ld
 
@@ -58,4 +58,8 @@ package() {
   make pkgdatadir="/usr/share/$pkgname" DESTDIR="$pkgdir" install
 
   rm -r "$pkgdir/usr/share/info"
+
+  # Compatibility: between 2021 and 2026 the binary was accidentally installed as
+  # openocd-esp32openocd. Keep that name working for a while; drop in a later release.
+  ln -s openocd-esp32 "$pkgdir/usr/bin/openocd-esp32openocd"
 }
