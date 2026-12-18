@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=ssmctl-bin
-pkgver=2.5.0
+pkgver=2.5.1
 pkgrel=1
 pkgdesc="CLI for AWS SSM sessions, remote commands, port forwarding and file transfer"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/rhysmcn
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/ssmctl-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/ssmctl-linux-arm64")
 sha256sums=('3e384ecf6e1969a62c8459c8c0f9127384bc41aa66a9d92cdf909c7ef3461cd0')
-sha256sums_x86_64=('bfa6dbcc37e3c7a27872144f2a5f44bb262bce2972b4e9dc682a4e7d8f0c3352')
-sha256sums_aarch64=('49f78c2df60a4458929a4525c1263f3924d2b2747134fe830c170e1b00198413')
+sha256sums_x86_64=('e4a61651778f3abbf9da85c177ed4e69a2b0b60d43badf1dff9dea7bb9c22c05')
+sha256sums_aarch64=('dcfd681751d363def6d6ec456ccf268c154a97f81213f5f183ecf2040cb8e52b')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/ssmctl"
