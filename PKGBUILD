@@ -2,7 +2,7 @@
 
 pkgname=bicraft-bin
 _pkgname=bicraft
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='Open-source native business intelligence app, Power BI alternative (binary release)'
 arch=('x86_64')
@@ -22,11 +22,12 @@ url='https://github.com/digorpeptra/BIcraft'
 license=(
   # BIcraft, and the DeckCraft and DashCraft code it ports
   'MIT OR Apache-2.0'
-  # Crates with no choice: MIT only (rfd, zbus, harfrust, ruzstd, the
-  # Wayland crates), or Apache-2.0 only (swc, the TypeScript compiler of
-  # custom visuals; winit, accesskit_winit, rpassword); Microsoft's
-  # XPress9 codec (ported), PBIR and report theme schemas and best
-  # practice rules; Lucide's icons drawn from Feather
+  # Crates with no choice: MIT only (rfd, zbus, harfrust, ruzstd,
+  # glutin-winit, the Wayland crates), or Apache-2.0 only (swc, the
+  # TypeScript compiler of custom visuals; winit, glutin,
+  # accesskit_winit, rpassword); Microsoft's XPress9 codec (ported),
+  # PBIR and report theme schemas and best practice rules; Lucide's
+  # icons drawn from Feather
   'MIT'
   'Apache-2.0'
   # tiny-skia, subtle; d3's chart layout algorithms (ported)
@@ -60,13 +61,14 @@ depends=(
   'glibc'
   'hicolor-icon-theme'
   'libgcc'
-  'libglvnd'  # libEGL: OpenGL fallback of wgpu
+  'libglvnd'  # libEGL, libGL: the OpenGL renderers (wgpu's, --renderer gl)
   'libx11'
   'libxcb'
   'libxcursor'
   'libxi'
   'libxkbcommon'
   'libxkbcommon-x11'  # the window cannot open on X11 without it
+  'libxrender'  # --renderer gl panics on X11 without it (glutin)
   'vulkan-icd-loader'
   'wayland'
 )
@@ -85,7 +87,7 @@ optdepends=(
   'noto-fonts-cjk: Chinese, Japanese and Korean text in renders and PDFs'
   'python-pandas: Python scripts in Power Query (Python.Execute)'
   'r: R scripts in Power Query (R.Execute)'
-  'vulkan-driver: Vulkan rendering (falls back to OpenGL/EGL without one)'
+  'vulkan-driver: Vulkan rendering (falls back to OpenGL without one)'
   'xdg-desktop-portal: native open and save dialogs'
   'xdg-utils: open links, the live viewer and Open in Power BI Desktop'
   'zenity: open and save dialogs without a desktop portal'
@@ -96,7 +98,7 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 # The sums match upstream's SHA256SUMS, which is not signed
 source_x86_64=("$url/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x64.tar.gz")
-sha256sums_x86_64=('483c555091f68b5e000a0db67b626778f300d2f5876b030c63d3bdd9b050a262')
+sha256sums_x86_64=('24a3ddb950204add941bb59e9d6dff2b6d38e0607e0a1a09964c038816516e63')
 
 package() {
   cd "$_pkgname-$pkgver-linux-x64"

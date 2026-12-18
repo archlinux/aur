@@ -1,6 +1,6 @@
 pkgbase = bicraft-bin
 	pkgdesc = Open-source native business intelligence app, Power BI alternative (binary release)
-	pkgver = 0.9.0
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://github.com/digorpeptra/BIcraft
 	arch = x86_64
@@ -27,6 +27,7 @@ pkgbase = bicraft-bin
 	depends = libxi
 	depends = libxkbcommon
 	depends = libxkbcommon-x11
+	depends = libxrender
 	depends = vulkan-icd-loader
 	depends = wayland
 	optdepends = git: compare revisions of a report (bicraft-cli diff --git)
@@ -34,15 +35,15 @@ pkgbase = bicraft-bin
 	optdepends = noto-fonts-cjk: Chinese, Japanese and Korean text in renders and PDFs
 	optdepends = python-pandas: Python scripts in Power Query (Python.Execute)
 	optdepends = r: R scripts in Power Query (R.Execute)
-	optdepends = vulkan-driver: Vulkan rendering (falls back to OpenGL/EGL without one)
+	optdepends = vulkan-driver: Vulkan rendering (falls back to OpenGL without one)
 	optdepends = xdg-desktop-portal: native open and save dialogs
 	optdepends = xdg-utils: open links, the live viewer and Open in Power BI Desktop
 	optdepends = zenity: open and save dialogs without a desktop portal
-	provides = bicraft=0.9.0
+	provides = bicraft=0.10.0
 	conflicts = bicraft
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/digorpeptra/BIcraft/releases/download/v0.9.0/bicraft-0.9.0-linux-x64.tar.gz
-	sha256sums_x86_64 = 483c555091f68b5e000a0db67b626778f300d2f5876b030c63d3bdd9b050a262
+	source_x86_64 = https://github.com/digorpeptra/BIcraft/releases/download/v0.10.0/bicraft-0.10.0-linux-x64.tar.gz
+	sha256sums_x86_64 = 24a3ddb950204add941bb59e9d6dff2b6d38e0607e0a1a09964c038816516e63
 
 pkgname = bicraft-bin
