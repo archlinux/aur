@@ -4,7 +4,7 @@
 pkgname=livekit-bin
 provides=('livekit')
 conflicts=('livekit')
-pkgver=1.14.0
+pkgver=1.14.1
 pkgrel=1
 pkgdesc='LiveKit: Real-time video, audio and data for developers'
 arch=(x86_64 aarch64 armv7h)
@@ -29,11 +29,11 @@ source_armv7h=(
     "https://github.com/livekit/livekit/releases/download/v${pkgver}/livekit_${pkgver}_linux_armv7.tar.gz"
 )
 
-sha256sums=('be703c4c2c70b644039ffe4eec44e88fdb72eb6556c8dc5dc48120987873532d'
+sha256sums=('89382b8770c6da8e1ee1f5b61144582b152fe42ecc12ccb35b7bba9508767f73'
             'c23c7576f6ab9e94cde3501581a5732e3678bd51321903cff3171906456c40bf')
-sha256sums_x86_64=('9e1e8fccab70d0b5c0c9a507e94d0935fa8aead7aeef9bb4140a1127a1af793b')
-sha256sums_aarch64=('30938fd4ffbee4d9e828e5c411342d7d3c9babe4dc0313b6046400ef7c4908c5')
-sha256sums_armv7h=('3343dcf9120df51aa82f78023d01e6e31969c2cc328440cf155f3d11a6339065')
+sha256sums_x86_64=('29343c0fec9fd0ef87e68fd339eb7aae4b8c9c22217db7b5695bb0290f91eb54')
+sha256sums_aarch64=('b1c0e69aee187f43b31bf819abd269458a1d592cea10a6b2e7b839739740d21b')
+sha256sums_armv7h=('26f1e994dea165bf3bc15326df1be86dc510747ae7f58b714ab846496b5cbfde')
 
 package() {
   install -vDm755 "${srcdir}/livekit-server" -t "$pkgdir/usr/bin"
