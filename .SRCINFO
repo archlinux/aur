@@ -1,6 +1,6 @@
 pkgbase = python-cos-python-sdk-v5
 	pkgdesc = 腾讯云COSV5Python SDK
-	pkgver = 1.9.46
+	pkgver = 1.9.47
 	pkgrel = 1
 	url = https://github.com/tencentyun/cos-python-sdk-v5
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = python-cos-python-sdk-v5
 	depends = python-xmltodict
 	depends = python-crcmod
 	depends = python-pycryptodome
-	source = python-cos-python-sdk-v5-1.9.46.tar.gz::https://github.com/tencentyun/cos-python-sdk-v5/archive/V1.9.46.tar.gz
-	sha256sums = 61f367284dadf247859eb20ce4741cee8f0ac49ac8e2d4ad8fda147ae146aba1
+	source = python-cos-python-sdk-v5-1.9.47.tar.gz::https://github.com/tencentyun/cos-python-sdk-v5/archive/V1.9.47.tar.gz
+	sha256sums = 408cb11e01707ca271026553bee903aa8c38e536ed0ca19de3b437e29c021031
 
 pkgname = python-cos-python-sdk-v5
