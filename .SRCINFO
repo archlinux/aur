@@ -1,14 +1,15 @@
 pkgbase = chwp-bin
 	pkgdesc = Changes the background wallpaper and lockscreen from the command line.
 	pkgver = 1.239.92
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/RouHim/chwp
 	arch = x86_64
 	license = GPL-3.0-or-later
 	provides = chwp
 	conflicts = chwp
-	noextract = ${_pkgname}-linux-x86-64
-	source = chwp::https://github.com/RouHim/chwp/releases/download/1.239.92/chwp-linux-x86-64
-	sha1sums = SKIP
+	noextract = chwp-1.239.92
+	options = !strip
+	source = chwp-1.239.92::https://github.com/RouHim/chwp/releases/download/1.239.92/chwp-linux-x86-64
+	sha256sums = dea05e56ffb8804dd7a51e4f5ef0574ff307c25b8e3374e9e7b409a50a9a5c60
 
 pkgname = chwp-bin
