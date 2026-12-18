@@ -2,7 +2,7 @@
 # Contributor: Fermín Olaiz <ferminolaiz@gmail.com>
 
 pkgname=aerion-bin
-pkgver=0.3.6
+pkgver=0.3.7
 pkgrel=1
 pkgdesc="An Open Source Lightweight E-Mail Client"
 arch=(x86_64 aarch64)
@@ -13,8 +13,8 @@ provides=(aerion)
 conflicts=(aerion)
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::https://github.com/hkdb/aerion/releases/download/v$pkgver/aerion-linux-amd64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::https://github.com/hkdb/aerion/releases/download/v$pkgver/aerion-linux-arm64.tar.gz")
-sha256sums_x86_64=('0bfd9bf2f331417c5ac03b357a20cf5c1fbb7209e124c91cd30c48ec95985dfb')
-sha256sums_aarch64=('d5c4866bd59af3d0975583997249319fe21920585da88b8cfc0559279158d4a3')
+sha256sums_x86_64=('6f8fe2ecfcc41f9a5013b9a10fd3926bbd173117c477bed629593b2d246b5513')
+sha256sums_aarch64=('f0a8d7c3ad9ff8400d0bb3046f31b31abfd6a31482943fe9ae573b84a6747ec4')
 
 package() {
     install -Dm755 -t "$pkgdir/usr/bin/" aerion
