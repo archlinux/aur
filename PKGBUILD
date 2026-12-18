@@ -2,7 +2,7 @@
 # Maintainer: Daniel Lee Harple <git@dlh.dev>
 
 pkgname='vedi'
-pkgver=2.17.1
+pkgver=2.18.0
 pkgrel=1
 pkgdesc='Fast pager for reading, selecting and copying text with the keyboard or mouse'
 url='https://github.com/dlh/vedi'
@@ -13,7 +13,7 @@ conflicts=('vedi')
 depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
 source=("${pkgname}_${pkgver}.tar.gz::https://github.com/dlh/vedi/releases/download/v${pkgver}/vedi-${pkgver}.tar.gz")
-sha256sums=('796199e39a17f19e7b06479805b28461377166949689e3b6a08ad317faba7a91')
+sha256sums=('8f36ebbbf00db47fdfba6153ffe8de33289418deadc4c165d2cca512cf5e866c')
 prepare() {
   cd "${pkgname}-${pkgver}"
   export RUSTUP_TOOLCHAIN=stable
