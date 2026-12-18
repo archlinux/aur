@@ -1,7 +1,7 @@
 # Maintainer: kobe-koto <k [at] koto [dot] cc>
 pkgname=preaur-git
 _repo=PreAUR
-pkgver=0.0.7.r9.gf7a358f
+pkgver=0.0.8.r0.g7a63c3c
 pkgrel=1
 pkgdesc="PreAUR, build AUR (not only) pkgbuilds ahead of time."
 arch=('any')
