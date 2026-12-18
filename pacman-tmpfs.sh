@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# v40
+#    added func have
 # v39
 #    /etc/{makepkg.conf,pacman.conf} используется без измений кроме Color, VerbosePkgLists
 #    новая логика:
@@ -183,7 +185,7 @@ function _restore_packagers_links ()
 function _check_packer_exist ()
 {
     PACKER_BIN="/usr/bin/${CALLABLE_PACKER}"
-    if ! command -v ${PACKER_BIN} > /dev/null 2>&1; then
+    if ! have ${PACKER_BIN}; then
         warning ":: error: ${CALLABLE_PACKER}: packer command: /usr/bin/${CALLABLE_PACKER} not found. Not installed ? ... exit"
         exit 1
     fi
@@ -192,8 +194,8 @@ function _check_packer_exist ()
 #-------------------------------------------------------------------------------
 function _get_available_sudo_method ()
 {
-    command -v sudo > /dev/null 2>&1 && { SUDO_METHOD='sudo'; return 0; }
-    command -v doas > /dev/null 2>&1 && { SUDO_METHOD='doas'; return 0; }
+    have sudo && { SUDO_METHOD='sudo'; return 0; }
+    have doas && { SUDO_METHOD='doas'; return 0; }
     SUDO_METHOD='run0'
 }
 
@@ -249,5 +251,7 @@ function _run_packer ()
 function say    () { ! [[ -t 1 ]] && return 0; colorCode='0;36'; printf "\033[${colorCode}m%s\n\033[0m" "$*"; }
 #-------------------------------------------------------------------------------
 function warning() { ! [[ -t 1 ]] && return 0; colorCode='0;91'; printf "\033[${colorCode}m%s\n\033[0m" "$*"; }
+#-------------------------------------------------------------------------------
+function have() { command -v "${1}" >/dev/null 2>&1; }
 #-------------------------------------------------------------------------------
 __main__ "${@}"

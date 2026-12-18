@@ -45,7 +45,7 @@ Usage:
 #---------------------------------------------------------------------------------------------
 
 pkgname=pacman-tmpfs
-pkgver=2026.11.14
+pkgver=2026.12.18
 pkgrel=1
 
 pkgdesc='Wrapper for pacman, yay, paru using tmpfs for caches and auto cleaning.'
@@ -61,7 +61,7 @@ options=('!debug')
 source=(
     pacman-tmpfs.sh     # хранится в git aur. в source пересчитывает sha256sums
 )
-sha256sums=('47b9a539c345bc0f91992cd3f695b753420e8005145edd87c4f5af975eac1c18')
+sha256sums=('2f035422822d83f709276d7bdddbc16efb98476b7b78c8c2afcaf816bbcc194d')
 
 #---------------------------------------------------------------------------------------------
 package() {
