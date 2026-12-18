@@ -1,6 +1,6 @@
 pkgbase = cam4u-bin
 	pkgdesc = Multi-camera USB preview app built with Rust and GPUI
-	pkgver = 0.2.6
+	pkgver = 0.2.7
 	pkgrel = 1
 	url = https://github.com/bookshiyi/cam4u
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = cam4u-bin
 	depends = libstdc++
 	depends = vulkan-icd-loader
 	optdepends = ffmpeg: 录制视频
-	provides = cam4u=0.2.6
+	provides = cam4u=0.2.7
 	conflicts = cam4u
 	options = !strip
 	options = !debug
-	source = cam4u-0.2.6-x86_64.tar.gz::https://github.com/bookshiyi/cam4u/releases/download/v0.2.6/cam4u-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = 9cbfdbfe2130a1f07865858bdf5d6860ce55d6adaae267bdade767c46e6290d7
+	source = cam4u-0.2.7-x86_64.tar.gz::https://github.com/bookshiyi/cam4u/releases/download/v0.2.7/cam4u-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = aabf0f766476adfb3634eaabcb314c91263b9627069832757f5860e7fe710163
 
 pkgname = cam4u-bin
