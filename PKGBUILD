@@ -1,6 +1,6 @@
 # Maintainer: eDEX-OS <edex-de@github.com>
 pkgname=edex-de
-pkgver=4.0.3
+pkgver=4.1.1
 pkgrel=1
 pkgdesc="eDEX-DE — sci-fi desktop shell for Hyprland (Rust + wgpu); installs as a session next to your desktop"
 arch=('x86_64')
@@ -58,13 +58,14 @@ optdepends=(
     'wf-recorder: screen recording when gpu-screen-recorder is missing'
     'jq: window screenshots shared with Aetheris'
     'inter-font: the Modern preset UI font'
+    'brave-bin: Brave follows the eDEX theme (edex-de brave-setup)'
 )
 # aws-lc-sys (rustls crypto) builds C code; makepkg's LTO flags break linking it.
 options=('!lto')
 install=edex-de.install
 backup=('etc/edex-greeter/greeter.toml')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/eDEX-OS/eDEX-DE/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('0e83aebcaea73a1633f6269af49802edb2671bfffdc2396192e7e18bf1f08704')
+sha256sums=('a3c5a78918b144daa3e62dd59b59ac344f0fc2737e4c27ea92f0f0f96f7e8209')
 
 build() {
     cd "eDEX-DE-${pkgver}"
@@ -89,6 +90,11 @@ package() {
     install -Dm644 -t "$pkgdir/usr/share/applications" packaging/applications/*.desktop
     install -Dm644 packaging/session/edex-de-portals.conf "$pkgdir/usr/share/xdg-desktop-portal/edex-de-portals.conf"
     install -Dm644 packaging/systemd/edex-de.service "$pkgdir/usr/lib/systemd/user/edex-de.service"
+    # Brave follows the eDEX theme: the new tab extension (packed per user by
+    # `edex-de brave-setup`) and the optional root bridge for Brave's theme-colour policy.
+    install -Dm644 -t "$pkgdir/usr/share/edex-de/brave/extension" share/brave/extension/*
+    install -Dm644 packaging/tmpfiles/edex-de-brave.conf "$pkgdir/usr/lib/tmpfiles.d/edex-de-brave.conf"
+    install -Dm644 -t "$pkgdir/usr/lib/systemd/system" packaging/systemd/edex-brave-policy.path packaging/systemd/edex-brave-policy.service
     # Only for the optional eDEX login screen (needs the greeter user from greetd).
     install -Dm644 packaging/tmpfiles/edex-greeter.conf "$pkgdir/usr/share/edex-de/greetd/edex-greeter.tmpfiles"
     install -Dm644 packaging/polkit/50-edex-greeter-power.rules "$pkgdir/usr/share/polkit-1/rules.d/50-edex-greeter-power.rules"
