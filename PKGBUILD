@@ -1,9 +1,9 @@
 # Maintainer: HurricanePootis <hurricanepootis@protonmail.com>
 pkgname=svt-av2-git
 pkgver=0.1.rc.r114.g1650875
-pkgrel=1
+pkgrel=2
 epoch=
-#pkgdesc="SVT-AV2 is an open software encoder for AV2"
+pkgdesc="SVT-AV2 is an open software encoder for AV2"
 arch=('x86_64')
 url="https://github.com/AOMediaCodec/SVT-AV2"
 license=('BSD-3-Clause')

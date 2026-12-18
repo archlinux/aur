@@ -1,6 +1,7 @@
 pkgbase = svt-av2-git
+	pkgdesc = SVT-AV2 is an open software encoder for AV2
 	pkgver = 0.1.rc.r114.g1650875
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/AOMediaCodec/SVT-AV2
 	arch = x86_64
 	license = BSD-3-Clause
