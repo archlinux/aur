@@ -3,7 +3,7 @@
 
 pkgname=portfolio
 pkgver=0.91.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Track your portfolio performance (finance)"
 arch=('i686' 'x86_64')
 url="https://github.com/portfolio-performance/portfolio"
@@ -17,13 +17,13 @@ _DEST="/usr/share/portfolio"
 [ "$CARCH" = "i686" ]   && _platform="x86"
 [ "$CARCH" = "x86_64" ] && _platform="x86_64"
 
-_mvnver=3.10.2
+_mvnver=3.10.3
 
 source=("https://github.com/buchen/portfolio/archive/$pkgver.tar.gz"
         "https://dlcdn.apache.org/maven/maven-3/$_mvnver/binaries/apache-maven-$_mvnver-bin.tar.gz"
         "portfolio.sh")
 sha1sums=('d9226c2f8b26dece2797f69527e97dbbc2e1009c'
-          '797a015f7091a8cf56ecd68bb44f121b40aca9b8'
+          '8e322a710035a8cf1f1074b3a06207896c62914f'
           '044c48a939e20311b27a1bbbd98d4866ee3eff3c')
 
 prepare() {
