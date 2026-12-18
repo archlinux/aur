@@ -1,6 +1,6 @@
 pkgbase = brave-bin
 	pkgdesc = Web browser that blocks ads and trackers by default (binary release)
-	pkgver = 1.101.66
+	pkgver = 1.101.67
 	pkgrel = 1
 	epoch = 1
 	url = https://brave.com
@@ -17,19 +17,19 @@ pkgbase = brave-bin
 	optdepends = cups: Printer support
 	optdepends = libgnome-keyring: Enable GNOME keyring support
 	optdepends = libnotify: Native notification support
-	provides = brave=1.101.66
+	provides = brave=1.101.67
 	provides = brave-browser
 	conflicts = brave
-	noextract = brave-bin-1.101.66-x86_64.zip
-	noextract = brave-bin-1.101.66-aarch64.zip
+	noextract = brave-bin-1.101.67-x86_64.zip
+	noextract = brave-bin-1.101.67-aarch64.zip
 	options = !strip
 	source = brave-bin.sh
 	source = brave-browser.desktop
 	sha256sums = 75a87dd17b42fcc6f27adfd16c82bed1c08e9251b07d2012f8d49f7412fa1d00
 	sha256sums = c07276b69c7304981525ecb022f92daf7ae125a4fb05ac3442157b50826e257a
-	source_x86_64 = brave-bin-1.101.66-x86_64.zip::https://github.com/brave/brave-browser/releases/download/v1.101.66/brave-browser-1.101.66-linux-amd64.zip
-	sha256sums_x86_64 = 349d5d32b32e9ef711321a6774b65ff90e86a8ebc5355dc26b4997462ecaed62
-	source_aarch64 = brave-bin-1.101.66-aarch64.zip::https://github.com/brave/brave-browser/releases/download/v1.101.66/brave-browser-1.101.66-linux-arm64.zip
-	sha256sums_aarch64 = 022cbe6f72bee3e4b41e0c2af7c9961bae212843b2f57c9e66f493e30e55797f
+	source_x86_64 = brave-bin-1.101.67-x86_64.zip::https://github.com/brave/brave-browser/releases/download/v1.101.67/brave-browser-1.101.67-linux-amd64.zip
+	sha256sums_x86_64 = 5d4eea4e935fae41d41845c6ec176ebd8faafdc34d40083943d32a3914558062
+	source_aarch64 = brave-bin-1.101.67-aarch64.zip::https://github.com/brave/brave-browser/releases/download/v1.101.67/brave-browser-1.101.67-linux-arm64.zip
+	sha256sums_aarch64 = cc9927c25f46ab51c3c5b20bbfbb6b0655a90af553fdda71f41f6d026c945437
 
 pkgname = brave-bin
