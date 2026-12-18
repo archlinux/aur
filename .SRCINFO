@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-it
 	pkgdesc = Italian language pack for Firefox Nightly
-	pkgver = 164.0a1.20261217.094530
+	pkgver = 164.0a1.20261217.215134
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-it
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-it-164.0a1.20261217.094530.xpi
-	source = firefox-nightly-i18n-it-164.0a1.20261217.094530.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.it.langpack.xpi
-	sha256sums = 6b27f61f0545a31089fe01bf86cfc9770f49a2c6149886e03a613618c7eb5831
+	noextract = firefox-nightly-i18n-it-164.0a1.20261217.215134.xpi
+	source = firefox-nightly-i18n-it-164.0a1.20261217.215134.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.it.langpack.xpi
+	sha256sums = 6659e171e019e0e0024d08f3d6867726b4fa69e66e5815b58366f14e13d3153a
 
 pkgname = firefox-nightly-i18n-it
