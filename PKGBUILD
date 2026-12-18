@@ -3,7 +3,7 @@
 pkgbase=openixsuit-bin
 pkgname=openixsuit-bin
 _pkgname=OpenixSuit
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 arch=('x86_64')
 _name=${_pkgname}_${pkgver}_amd64
@@ -33,7 +33,7 @@ url="https://github.com/YuzukiTsuru/OpenixSuit"
 install=${pkgname}.install
 source=("${url}/releases/download/v${pkgver}/${_name}.deb"
     ${pkgname}.install)
-sha256sums=('3c4583aa7448e841393676ba495c7189a46d84da282b25447fbea02fb7a36fe2'
+sha256sums=('88cfee12877bf75ef701fff1d750cb3a5bd5f7c3cec93a6a2e6feffb0ac3b8f8'
             '763f59e338643858260b27c93c510541616de1f81f4b7946c9dc81116bbba33f')
 # noextract=()
 
