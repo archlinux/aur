@@ -1,7 +1,7 @@
 # Maintainer: CoderDayton <coderdayton14@gmail.com>
 
 pkgname=nightcap-mac-git
-pkgver=0.2.3.r0.g46884b7c
+pkgver=0.2.4.r0.gab86eff3
 pkgrel=1
 pkgdesc="Runs Roblox's macOS client on Linux (latest main)"
 arch=('x86_64')
