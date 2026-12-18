@@ -1,0 +1,21 @@
+pkgbase = aviary
+	pkgdesc = Manage independent NetBird connections
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Fr0g-Not-Found/aviary
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = go
+	depends = glibc
+	depends = netbird
+	depends = iproute2
+	depends = polkit
+	depends = util-linux
+	optdepends = systemd: manage NetBird services
+	optdepends = glib2: switch the NetBird UI over D-Bus
+	optdepends = netbird-ui: open the official NetBird desktop client for a selected instance
+	source = aviary-0.1.0.tar.gz::https://github.com/Fr0g-Not-Found/aviary/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = c949b4dcd6e9cc1aa063eaa0ad90099a58d0b30ba64f97edf7a122bff108b10f
+
+pkgname = aviary
