@@ -1,6 +1,6 @@
 pkgbase = bilibili-bin
 	pkgdesc = Bilibili official desktop client.哔哩哔哩官方客户端linux移植版。
-	pkgver = 1.21.1_1
+	pkgver = 1.21.2_1
 	pkgrel = 1
 	epoch = 5
 	url = https://github.com/msojocs/bilibili-linux
@@ -10,21 +10,18 @@ pkgbase = bilibili-bin
 	depends = ffmpeg
 	depends = libappindicator
 	depends = libinput
-	provides = bilibili=1.21.1_1
+	depends = electron45
+	provides = bilibili=1.21.2_1
 	conflicts = bilibili
-	source = LICENSE-1.21.1_1::https://raw.githubusercontent.com/msojocs/bilibili-linux/v1.21.1-1/license
+	source = LICENSE-1.21.2_1::https://raw.githubusercontent.com/msojocs/bilibili-linux/v1.21.2-1/license
 	source = bilibili.js
 	source = bilibili.sh
 	sha256sums = 21668b8229199de1a523b82805c80d6e110a67fef5766aa7cc3c7df4416d1468
 	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = bilibili-1.21.1_1-aarch64.AppImage::https://github.com/msojocs/bilibili-linux/releases/download/v1.21.1-1/bilibili-1.21.1-arm64.AppImage
-	sha256sums_aarch64 = d06ba206d28ac13cc0ca80c6b5f7520e5ce5be589b2b1bda9e4509a6ad2e4040
-	source_x86_64 = bilibili-1.21.1_1-x86_64.AppImage::https://github.com/msojocs/bilibili-linux/releases/download/v1.21.1-1/bilibili-1.21.1-x86_64.AppImage
-	sha256sums_x86_64 = df3cd3250f3ef8d2d11c239c84e32a66fea31f446191352732cff4a8c39cecf6
+	source_aarch64 = bilibili-1.21.2_1-aarch64.AppImage::https://github.com/msojocs/bilibili-linux/releases/download/v1.21.2-1/bilibili-1.21.2-arm64.AppImage
+	sha256sums_aarch64 = 36ee98c834a0c8cdbbb98673f0fadb32dd06313768b414aba5f9e4d66a093f4d
+	source_x86_64 = bilibili-1.21.2_1-x86_64.AppImage::https://github.com/msojocs/bilibili-linux/releases/download/v1.21.2-1/bilibili-1.21.2-x86_64.AppImage
+	sha256sums_x86_64 = 25f1d146aff90db01ba462350da0495a892d1417b8d2c6eea0fef09d4235253b
 
 pkgname = bilibili-bin
-	depends = ffmpeg
-	depends = libappindicator
-	depends = libinput
-	depends = electron
