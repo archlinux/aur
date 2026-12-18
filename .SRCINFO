@@ -1,6 +1,6 @@
 pkgbase = notecraft-bin
 	pkgdesc = Open-source native note-taking app, OneNote alternative (binary release)
-	pkgver = 0.0.37
+	pkgver = 0.0.38
 	pkgrel = 1
 	url = https://notecraft.cloud
 	arch = x86_64
@@ -61,16 +61,16 @@ pkgbase = notecraft-bin
 	optdepends = xdg-utils: open links and folders with xdg-open
 	optdepends = xfce4-screenshooter: screen clipping
 	optdepends = zenity: open and save dialogs without a desktop portal
-	provides = notecraft=0.0.37
+	provides = notecraft=0.0.38
 	conflicts = notecraft
 	options = !debug
 	source = epaint_default_fonts-0.37.0.tar.gz::https://static.crates.io/crates/epaint_default_fonts/epaint_default_fonts-0.37.0.crate
 	source = webpki-roots-1.0.12.tar.gz::https://static.crates.io/crates/webpki-roots/webpki-roots-1.0.12.crate
 	sha256sums = cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19
 	sha256sums = 7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297
-	source_x86_64 = https://github.com/AlienTechSoftware/notecraft/releases/download/v0.0.37/notecraft-0.0.37-linux-x86_64.tar.gz
-	sha256sums_x86_64 = da7231cda26bc82a8ff43dc50eb931a1d9c25916e3e41b74e7b42619be320c4f
-	source_aarch64 = https://github.com/AlienTechSoftware/notecraft/releases/download/v0.0.37/notecraft-0.0.37-linux-aarch64.tar.gz
-	sha256sums_aarch64 = b44c25ab8972dd01b395283b88151d00bf1e1d9bc67d6af64ea1de37d7a2e0cf
+	source_x86_64 = https://github.com/AlienTechSoftware/notecraft/releases/download/v0.0.38/notecraft-0.0.38-linux-x86_64.tar.gz
+	sha256sums_x86_64 = d6f03ab11a6b67852be81d4e0e4135656207cc9aa232aca8dc818f25dc00f039
+	source_aarch64 = https://github.com/AlienTechSoftware/notecraft/releases/download/v0.0.38/notecraft-0.0.38-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 2144b3c3d1b9e96775559ba57ed435765f52ab4b392ca0cff1b1e3f8768c65bc
 
 pkgname = notecraft-bin
