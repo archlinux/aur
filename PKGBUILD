@@ -3,7 +3,7 @@
 # Written from the PyPI release by scripts/aur_package.py, which sets pkgver and sha256sums.
 
 pkgname=fastbrowse
-pkgver=0.13.0
+pkgver=0.13.1
 pkgrel=1
 pkgdesc="Browser automation with cited answers, structured output and code-controlled credentials and authorization"
 # The wheel carries the Rust core as `fastbrowse._native`, compiled here from the sdist, so the package is one per
@@ -27,7 +27,7 @@ optdepends=(
   'google-chrome: a local browser for --local'
 )
 source=("https://files.pythonhosted.org/packages/source/f/fastbrowse/fastbrowse-$pkgver.tar.gz")
-sha256sums=('580a4a3368379a4228739bfe20a1d6d28cd8155c6efd0fabeaf2bf4f10334ad7')
+sha256sums=('bbba5c81a5d29fdf0c49c7f6e5bd394c94e1171a8359462cb9b01b0ede37a9f0')
 
 build() {
   cd "$srcdir/fastbrowse-$pkgver"
