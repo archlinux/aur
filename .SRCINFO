@@ -1,6 +1,6 @@
 pkgbase = woterm-bin
 	pkgdesc = Easy to Use / Practical / Powerful / Modern (Prebuilt version)一款易用、实用、强大、现代的跨平台终端
-	pkgver = 10.9.1
+	pkgver = 10.9.2
 	pkgrel = 1
 	url = http://woterm.com/
 	arch = x86_64
@@ -16,12 +16,12 @@ pkgbase = woterm-bin
 	depends = qt6-charts
 	depends = qt6-declarative
 	depends = libssh
-	provides = woterm=10.9.1
+	provides = woterm=10.9.2
 	conflicts = woterm
 	options = !strip
-	source = woterm-10.9.1.tar.gz::https://github.com/aoyiduo/woterm/releases/download/v10.9.1/woterm-linux-x86_64-portable-v10.9.1-202612060830.tar.gz
+	source = woterm-10.9.2.tar.gz::https://github.com/aoyiduo/woterm/releases/download/v10.9.2/woterm-linux-x86_64-portable-v10.9.2-202612172112.tar.gz
 	source = woterm.sh
-	sha256sums = e1bd297c636206763c880e39ecf565d6e58fa0b253f98f4b49baecea9eb86c68
+	sha256sums = 372c396c217ab48a66a2c47cea59c40d376eda058c493b2eeadfec3f44281ebd
 	sha256sums = 6a544c36499027c03082b996c4154798bcfd2238c89578f5003708463e1176c5
 
 pkgname = woterm-bin
