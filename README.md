@@ -31,8 +31,8 @@ Please only submit PRs to the `develop` branch. Pull requests to the `master` br
 This package installs the following file paths onto your system:
 
 ```plain
-/usr/bin/gendex                               The gendex executable
-/usr/share/gendex/templates                   Bundled templates, located at 'dist/templates' within gendex' repository
-/usr/share/licenses/gendex/LICENSE            gendex's LICENSE file
-/usr/share/licenses/gendex/TEMPLATE_LICENSES  File containing all the licenses of all the bundled templates
+/usr/include/minlib                 minlib headers
+/usr/lib/cmake/Findminlib.cmake     CMake find module for minlib
+/usr/lib/pkg-config/minlib.pc       pkg-config .pc file for minlib
+/usr/share/licenses/minlib/LICENSE  minlib's LICENSE file
 ```
