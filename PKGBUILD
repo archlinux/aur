@@ -1,7 +1,7 @@
 # Maintainer: Bazyli Cyran <bazyli@cyran.dev>
 
 pkgname=timewall
-pkgver=2.1.0
+pkgver=2.1.3
 pkgrel=1
 pkgdesc='Apple dynamic HEIF wallpapers on GNU/Linux'
 url='https://github.com/bcyran/timewall'
@@ -13,7 +13,7 @@ checkdepends=('cargo')
 license=('MIT')
 arch=('x86_64')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/bcyran/${pkgname}/archive/${pkgver}.tar.gz")
-sha256sums=('5262e5d6974891e8a1eb47b02137e0a4b3c84c4cba1d5f4b1aeb73df73729f03')
+sha256sums=('62667fb6002cff8511cbc9c0e1fe1f3960bde7a58b64cfbffc0da1371ad334af')
 
 build() {
     cd "${pkgname}-${pkgver}"
