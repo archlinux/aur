@@ -18,17 +18,17 @@
 # See DISCLAIMER and port.sh for the conversion steps.
 
 pkgname=workbuddy-agent
-_pkgver=5.12.3.45538627
-_build=ecf7b820
+_pkgver=5.13.2.46730741
+_build=396a5079
 _hostver=5.11.8.45417984
 _hostbuild=2cb2a2cb
 _electron=37.10.3
-_sandbox=5.13.11
+_sandbox=5.14.4
 _harness=0.2.0-beta.16
 # 载荷声明的 Node 版本；官方 deb 运行时尚未跟上时用它替换运行时 node。
 _nodever=22.23.4
 pkgver=${_pkgver}_${_build}
-pkgrel=3
+pkgrel=1
 pkgdesc="腾讯云代码助手推出的 AI Agent 办公工具"
 arch=('x86_64' 'aarch64')
 url="https://www.workbuddy.cn/app"
@@ -97,7 +97,7 @@ noextract=(
 sha256sums=(
   '66575261903954ffac5e7b0f7e3c331c4cfcd266e81bb825e7af1ff264131c1a'  # port.sh
   'ca8662605d323ad64d32fe90a907fa5803eed0e02687c14e7262c4ad467f51dc'  # asar.cjs
-  '3075ee2d3800097f4919ecd13a91c6a8d957558790bf6ceea331029bb8d3b787'  # patch.cjs
+  '688250ef22c2703dece788d9684362c462a0fe05e0e43efd996614ba9778fef8'  # patch.cjs
   '08679e5b3425f9d60ba1a27e4478845293aba0722cdd0c33b604be35c79d026a'  # verify-native.cjs
   'b84bfec17cf7eb6478567b292e907faf454327a0509f6993996e5aaa87eda119'  # WorkBuddy.desktop
   '7bb2f875b641770db3918eca62831398ef5328ce516f3dce37b899cfcf8e2054'
@@ -112,14 +112,14 @@ sha256sums=(
   'f460d3c646720cf0cab795f4521a59107eb8b917c4ee64fa20335ac5c0d77535'  # DISCLAIMER
 )
 sha256sums_x86_64=(
-  '3e044088f4bea1299ae93921d57bbb498ad0f432786f4aeacb1bbe0c6a4a125a'
+  'c381aebba7da0e99321d6a6ad108b0404faa5ac424643207789a56459c618e66'
   '916d1a8e08f33b0b6376d6fe99d30fe3e15ba680a03f7ebe50237ee8d7576a22'
-  'faec0c15496165d53ddff2e6b25cff4f0475ba8ac1ca8a37c52ebdb17050eacb'
+  '0f93ecfad60a75d7344ea35c4ee6c03c3b2f9ee69d35914ddb46cee98087684d'
   '834fe6f1a07cecc42ffbd8ef263cc9a1eb08c515457ab1ca0121917cbb88ebe9'
   '1805bcd35e6815559bd2eb97db438d3fdb0eb3a5e6a977b7c1badca76337e9ce'
 )
 sha256sums_aarch64=(
-  '3e044088f4bea1299ae93921d57bbb498ad0f432786f4aeacb1bbe0c6a4a125a'
+  'c381aebba7da0e99321d6a6ad108b0404faa5ac424643207789a56459c618e66'
   '1981b6665fcc1d1a356c438c54236c1d0e4559b40f5430da48da166e74113e3a'
   '2393f87f0b7aa4f5bfeaab6e48f36898b41f0029b8aba97b43df94267c3f4995'
   '6651fa80faac30d822a9ee3e44f342db26f381110c5da5ef3b931eb8c7d4e704'
