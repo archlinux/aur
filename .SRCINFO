@@ -1,24 +1,24 @@
 pkgbase = imagefanreloaded-avalonia-bin
 	pkgdesc = ImageFan Reloaded is a light-weight image viewer, supporting multi-core processing.
-	pkgver = 1.2026.12.01
+	pkgver = 1.2026.12.16
 	pkgrel = 1
 	url = https://github.com/mihnea-radulescu/imagefanreloaded
 	arch = aarch64
 	arch = x86_64
 	license = GPL-3.0-only
 	license = MIT
-	makedepends = imagemagick
 	makedepends = gendesk
+	makedepends = imagemagick
 	depends = fontconfig
-	depends = dotnet-runtime>=10
+	depends = dotnet-runtime>=11
 	depends = hicolor-icon-theme
-	provides = imagefanreloaded-avalonia=1.2026.12.01
+	provides = imagefanreloaded-avalonia=1.2026.12.16
 	conflicts = imagefanreloaded-avalonia
 	options = !strip
 	options = staticlibs
-	source_aarch64 = imagefanreloaded-avalonia-1.2026.12.01-aarch64.tar.gz::https://github.com/mihnea-radulescu/imagefanreloaded/releases/download/1.2026.12.01/ImageFanReloaded_Linux_arm64.tar.gz
-	sha256sums_aarch64 = d2395609043d32a21f46f45e118e7a3118c96907df8844b75a13ad9a8dd067ee
-	source_x86_64 = imagefanreloaded-avalonia-1.2026.12.01-x86_64.tar.gz::https://github.com/mihnea-radulescu/imagefanreloaded/releases/download/1.2026.12.01/ImageFanReloaded_Linux_x64.tar.gz
-	sha256sums_x86_64 = 69a4048c1bee9e2652ba7b621d2d0b3f3eaefdf1bee384add03b49907ea3980f
+	source_aarch64 = imagefanreloaded-avalonia-1.2026.12.16-aarch64.tar.gz::https://github.com/mihnea-radulescu/imagefanreloaded/releases/download/1.2026.12.16/ImageFanReloaded_Linux_arm64.tar.gz
+	sha256sums_aarch64 = 1b83896130d04039dfa271c3400a7e4188a708db0bde4dc7809a6967c087e8b1
+	source_x86_64 = imagefanreloaded-avalonia-1.2026.12.16-x86_64.tar.gz::https://github.com/mihnea-radulescu/imagefanreloaded/releases/download/1.2026.12.16/ImageFanReloaded_Linux_x64.tar.gz
+	sha256sums_x86_64 = 4646e17e3fdb43d98e58535f1b3cafb858039f5c6acf75f95d4c7098517f0e39
 
 pkgname = imagefanreloaded-avalonia-bin
