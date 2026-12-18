@@ -2,7 +2,7 @@
 
 _pkgname=passless
 pkgname="${_pkgname}"
-pkgver=0.28.0
+pkgver=0.30.0
 pkgrel=1
 pkgdesc="Virtual FIDO2 device and client FIDO 2 utility. Passkeys made easy."
 arch=('x86_64' 'aarch64')
@@ -70,6 +70,7 @@ package() {
     install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/passless-git-sync"
     install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/sign-proxy"
     install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/agent-prompt-probe"
+    install -Dm0755 -t "$pkgdir/usr/bin/" "target/release/raa-gateway"
 
     # Install shell completions. Cargo >= 1.100 uses build/<pkg>/<hash>/out, older versions build/<pkg>-<hash>/out.
     local _completion_dir
