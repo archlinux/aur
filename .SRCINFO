@@ -1,6 +1,6 @@
 pkgbase = whoisdigger-bin
 	pkgdesc = Bulk Domain WHOIS/RDAP/DNS Lookup Tool built with Tauri
-	pkgver = 1.26.2
+	pkgver = 1.26.3
 	pkgrel = 1
 	url = https://supermarsx.github.io/whoisdigger
 	arch = aarch64
@@ -10,13 +10,13 @@ pkgbase = whoisdigger-bin
 	depends = gtk3
 	depends = webkit2gtk-4.1
 	depends = openssl-3
-	provides = whoisdigger=1.26.2
+	provides = whoisdigger=1.26.3
 	conflicts = whoisdigger
-	source = LICENSE-1.26.2.md::https://raw.githubusercontent.com/supermarsx/whoisdigger/v1.26.2/license.md
+	source = LICENSE-1.26.3.md::https://raw.githubusercontent.com/supermarsx/whoisdigger/v1.26.3/license.md
 	sha256sums = f4b49e32f0a85a903bcc38bd05cbd3b6c7b213c21c2f3d728f3bfe6f6bc316b6
-	source_aarch64 = whoisdigger-1.26.2-aarch64.deb::https://github.com/supermarsx/whoisdigger/releases/download/v1.26.2/whoisdigger-linux-arm64.deb
-	sha256sums_aarch64 = bcafb94e87ad6905668cf6479f53655c18af7ab487b270bf20894fa1843846f5
-	source_x86_64 = whoisdigger-1.26.2-x86_64.deb::https://github.com/supermarsx/whoisdigger/releases/download/v1.26.2/whoisdigger-linux-x64.deb
-	sha256sums_x86_64 = 859189bf013ccd4b58a1db642877183a935e755e1b0cdb14a9c6ecdd35136a67
+	source_aarch64 = whoisdigger-1.26.3-aarch64.deb::https://github.com/supermarsx/whoisdigger/releases/download/v1.26.3/whoisdigger-linux-arm64.deb
+	sha256sums_aarch64 = 80f0a803cda21597a89c7df1ae4540fb93a8f1ba1c76b115f717706a604515a3
+	source_x86_64 = whoisdigger-1.26.3-x86_64.deb::https://github.com/supermarsx/whoisdigger/releases/download/v1.26.3/whoisdigger-linux-x64.deb
+	sha256sums_x86_64 = 94bf1305d62eabb284927c52c41731401e98cdb63f8505f656a4c28e9e808b42
 
 pkgname = whoisdigger-bin

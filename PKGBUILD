@@ -2,7 +2,7 @@
 # contributor: Asuka Minato <asukaminato at nyan dot eu dot org>
 pkgname=whoisdigger-bin
 _pkgname=WhoisDigger
-pkgver=1.26.2
+pkgver=1.26.3
 pkgrel=1
 pkgdesc="Bulk Domain WHOIS/RDAP/DNS Lookup Tool built with Tauri"
 arch=(
@@ -23,8 +23,8 @@ source=("LICENSE-${pkgver}.md::https://raw.githubusercontent.com/supermarsx/whoi
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}-linux-arm64.deb")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.deb::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}-linux-x64.deb")
 sha256sums=('f4b49e32f0a85a903bcc38bd05cbd3b6c7b213c21c2f3d728f3bfe6f6bc316b6')
-sha256sums_aarch64=('bcafb94e87ad6905668cf6479f53655c18af7ab487b270bf20894fa1843846f5')
-sha256sums_x86_64=('859189bf013ccd4b58a1db642877183a935e755e1b0cdb14a9c6ecdd35136a67')
+sha256sums_aarch64=('80f0a803cda21597a89c7df1ae4540fb93a8f1ba1c76b115f717706a604515a3')
+sha256sums_x86_64=('94bf1305d62eabb284927c52c41731401e98cdb63f8505f656a4c28e9e808b42')
 makedepends+=('imagemagick')
 _generate_icons() {
 	_src="${srcdir}/usr/share/icons/hicolor/600x600@2/apps/${pkgname%-bin}-gui.png"
