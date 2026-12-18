@@ -1,6 +1,6 @@
 # Maintainer:neuro_filtered@outlook.com
 pkgname=macrohard-todo-bin
-pkgver=0.2.3
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="MacroHard Todo - a local-first task manager"
 arch=("x86_64")
