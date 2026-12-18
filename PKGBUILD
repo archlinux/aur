@@ -1,7 +1,7 @@
 # Maintainer: MeoArch <https://github.com/QwQdoge>
-_srcdir=meo-kde-70c06de301277bce19979dced8921b612710b301
+_srcdir=meo-kde-1b2f4747b04ca76094689d94b8707f437ca8142b
 pkgname=meo-desktop-beta
-pkgver=0.5.1beta2
+pkgver=0.5.1beta3
 pkgrel=1
 pkgdesc="Meo Desktop integration for MeoArch, powered by KDE Plasma (Beta channel)"
 arch=('x86_64')
@@ -24,7 +24,7 @@ optdepends=('meo-plasma-login-manager: MeoArch login experience; the Meo session
             'prelockd: optional bounded desktop memory locking (disabled by default)'
             'fcitx5-configtool: advanced Fcitx configuration fallback')
 options=('!debug')
-provides=('meo-kde-runtime=0.5.0' 'meo-desktop=0.5.1beta2')
+provides=('meo-kde-runtime=0.5.0' 'meo-desktop=0.5.1beta3')
 conflicts=('meo-kde-runtime' 'meo-desktop')
 replaces=('meo-kde-runtime')
 install=meo-desktop.install
@@ -33,8 +33,8 @@ install=meo-desktop.install
 # pacman writes the reviewed package payload as .pacnew and the install hook
 # below atomically adopts it during the same transaction.
 backup=('usr/lib/qt6/plugins/org.kde.kdecoration3/org.meo.decoration.so')
-source=('meo-kde-70c06de301277bce19979dced8921b612710b301.tar.gz::https://codeload.github.com/QwQdoge/meo-kde/tar.gz/70c06de301277bce19979dced8921b612710b301')
-sha256sums=('1fbd94490f5cd134b92ccd04efd6d55cd14715c1e4a08fb3faac1a2ef71f57ab')
+source=('meo-kde-1b2f4747b04ca76094689d94b8707f437ca8142b.tar.gz::https://codeload.github.com/QwQdoge/meo-kde/tar.gz/1b2f4747b04ca76094689d94b8707f437ca8142b')
+sha256sums=('1d98dfe631144734d151b110f1707456a5e04e35176e17070a866300199b84e8')
 
 # The release renderer supplies a pinned source tree as $srcdir/$_srcdir. This
 # recipe intentionally never reads a developer sibling checkout.
@@ -139,9 +139,24 @@ package() {
     fi
   done
 
-  # os-release is target branding, not an overwrite of Arch filesystem's
-  # package-owned symlink. The Installer applies this packaged template.
+  # os-release, lsb-release, issue, and fastfetch branding are target templates,
+  # not an overwrite of Arch filesystem's package-owned files. The Installer
+  # applies these packaged templates on MeoArch targets.
   install -Dm644 "$source/defaults/system/os-release" "$pkgdir/usr/share/meo-desktop/os-release"
+  local system_template
+  for system_template in lsb-release issue; do
+    if [ -f "$source/defaults/system/$system_template" ]; then
+      install -Dm644 "$source/defaults/system/$system_template" \
+        "$pkgdir/usr/share/meo-desktop/$system_template"
+    fi
+  done
+  local fastfetch_asset
+  for fastfetch_asset in config.jsonc logo.txt; do
+    if [ -f "$source/defaults/fastfetch/$fastfetch_asset" ]; then
+      install -Dm644 "$source/defaults/fastfetch/$fastfetch_asset" \
+        "$pkgdir/usr/share/meo-desktop/fastfetch/$fastfetch_asset"
+    fi
+  done
 
   install -d "$pkgdir/usr/share/fcitx5/themes"
   cp -a "$source/themes/input-method/fcitx5/MeoInputMethod-Light" "$source/themes/input-method/fcitx5/MeoInputMethod-Dark" "$pkgdir/usr/share/fcitx5/themes/"
