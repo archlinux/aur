@@ -1,6 +1,6 @@
 pkgbase = opencode-desktop-git-bin
 	pkgdesc = OpenCode desktop client (prebuilt dev binary)
-	pkgver = 2.6.3.dev.r5681.g82bf272
+	pkgver = 2.6.3.dev.r5690.g7884177d
 	pkgrel = 1
 	url = https://github.com/SashaMTR/opencode-desktop
 	arch = x86_64
@@ -17,6 +17,6 @@ pkgbase = opencode-desktop-git-bin
 	conflicts = opencode-rune-git
 	conflicts = opencode-rune-git-bin
 	conflicts = opencode-rune-bin
-	source = opencode-desktop-git-2.6.3.dev.r5681.g82bf272-1-x86_64.pkg.tar.zst::https://github.com/SashaMTR/opencode-desktop/releases/download/bin-2.6.3.dev.r5681.g82bf272/opencode-desktop-git-2.6.3.dev.r5681.g82bf272-1-x86_64.pkg.tar.zst
-	sha256sums = dadbf8d53a4d411cd4eafbe7fc37978db13043d3985ca9af3d83a98b7a4dd9fa
+	source = opencode-desktop-git-2.6.3.dev.r5690.g7884177d-1-x86_64.pkg.tar.zst::https://github.com/SashaMTR/opencode-desktop/releases/download/bin-2.6.3.dev.r5690.g7884177d/opencode-desktop-git-2.6.3.dev.r5690.g7884177d-1-x86_64.pkg.tar.zst
+	sha256sums = e2c751fcc4ca104b897ca46de872ee8dbfe92a4688f14699755cb9c02008c52a
 pkgname = opencode-desktop-git-bin
