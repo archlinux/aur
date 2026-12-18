@@ -1,7 +1,7 @@
 # Maintainer: illusory <becomeillusory@gmail.com>
 # 自用维护：仅信任官方 GitHub release 资产，sha256 锁定官方 SHA256SUMS.txt。
 pkgname=cadcraft-private-bin
-pkgver=0.21.0
+pkgver=0.22.1
 pkgrel=4
 pkgdesc='自用维护：开源 clean-room 版 AutoCAD 替代（CAD 制图），上游 storytold/cadcraft'
 arch=('x86_64')
@@ -24,7 +24,7 @@ optdepends=('alsa-lib: sound support'
             'xdg-desktop-portal: native desktop integration and file dialogs'
             'cups: printing support')
 source=("https://github.com/storytold/cadcraft/releases/download/v${pkgver}/cadcraft-${pkgver}-linux-x86_64.pkg.tar.zst")
-sha256sums=('d28ab99e7638c69ea904388baf96ae6efba870ad52408c237f69d8c7366d775d')
+sha256sums=('b85d35ba3f678f89b3560d5686963b96a9e33e5f3e44506127db323b6347747f')
 
 package() {
   bsdtar -xf "$srcdir/cadcraft-$pkgver-linux-x86_64.pkg.tar.zst" \
