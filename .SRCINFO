@@ -1,6 +1,6 @@
 pkgbase = gt4-specii-revisited-bin
 	pkgdesc = Native reimplementation of Gran Turismo 4 with Spec II mod support, using your own disc image
-	pkgver = 0.9.9
+	pkgver = 1.0.0rc1
 	pkgrel = 1
 	url = https://github.com/sxdot/GT4-SpecII-Revisited
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = gt4-specii-revisited-bin
 	conflicts = gt4-specii-revisited
 	options = !strip
 	options = !debug
-	source = gt4-specii-revisited-bin-0.9.9-x86_64.tar.gz::https://github.com/sxdot/GT4-SpecII-Revisited/releases/download/v0.9.9/gt4r-specii-linux-x86_64.tar.gz
-	sha256sums = 88e49af730fe71a8849daf4242f305b5fd5f2cb10cc47829c3c637da69da715a
+	source = gt4-specii-revisited-bin-1.0.0rc1-x86_64.tar.gz::https://github.com/sxdot/GT4-SpecII-Revisited/releases/download/v1.0.0-rc1/gt4r-specii-linux-x86_64.tar.gz
+	sha256sums = bd909c89082a1adb3e77101eb0b76e215f5d55ebb0c448ea844a2f269f620a30
 
 pkgname = gt4-specii-revisited-bin

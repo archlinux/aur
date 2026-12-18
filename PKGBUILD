@@ -1,6 +1,7 @@
 # Maintainer: n0yd <deehark87 at gmail dot com>
 pkgname=gt4-specii-revisited-bin
-pkgver=0.9.9
+pkgver=1.0.0rc1
+_tag=1.0.0-rc1
 pkgrel=1
 pkgdesc='Native reimplementation of Gran Turismo 4 with Spec II mod support, using your own disc image'
 arch=('x86_64')
@@ -18,11 +19,11 @@ optdepends=('vulkan-driver: Vulkan rendering'
 provides=('gt4-specii-revisited')
 conflicts=('gt4-specii-revisited')
 options=('!strip' '!debug')
-source=("${pkgname}-${pkgver}-${arch[0]}.tar.gz::${url}/releases/download/v${pkgver}/gt4r-specii-linux-${arch[0]}.tar.gz")
-sha256sums=('88e49af730fe71a8849daf4242f305b5fd5f2cb10cc47829c3c637da69da715a')
+source=("${pkgname}-${pkgver}-${arch[0]}.tar.gz::${url}/releases/download/v${_tag}/gt4r-specii-linux-${arch[0]}.tar.gz")
+sha256sums=('bd909c89082a1adb3e77101eb0b76e215f5d55ebb0c448ea844a2f269f620a30')
 
 package() {
-  cd "${srcdir}/gt4-specii-v${pkgver}-linux-${arch[0]}"
+  cd "${srcdir}/gt4r-v${_tag}-linux-${arch[0]}"
 
   # Installed under its own names, so it can sit beside gt4-revisited (which owns gt4r and gt4tool).
   install -Dm755 bin/gt4r "${pkgdir}/usr/bin/gt4r-specii"
