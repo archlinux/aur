@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=capri-desktop
-pkgver=1.0.3
+pkgver=1.0.4
 pkgrel=1
 pkgdesc="Unofficial Capri desktop companion: she sits on your windows, chats and does things for you"
 arch=('x86_64')
@@ -29,7 +29,7 @@ optdepends=('ollama: her brain on this computer'
             'scrot: screenshots on X11')
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('841e2f9ea1276924938ed5e9bb18c2f69f4fea8cf620a67d30194aec25bd82ed')
+sha256sums=('ab6711a581e70671979b1cbc169e61cbc5c0ea0fa1dc6a25096658e836ded4d9')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
