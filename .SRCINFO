@@ -1,6 +1,6 @@
 pkgbase = python-transformer-engine
 	pkgdesc = NVIDIA Transformer Engine: accelerated transformer training/inference with FP8 on Hopper+ GPUs (PyTorch backend)
-	pkgver = 2.21.0
+	pkgver = 2.22.0
 	pkgrel = 1
 	url = https://github.com/NVIDIA/TransformerEngine
 	arch = x86_64
@@ -36,7 +36,7 @@ pkgbase = python-transformer-engine
 	depends = nccl
 	depends = nvidia-utils
 	options = !strip
-	source = git+https://github.com/NVIDIA/TransformerEngine.git#tag=v2.21.0
+	source = git+https://github.com/NVIDIA/TransformerEngine.git#tag=v2.22.0
 	source = te-cutlass::git+https://github.com/NVIDIA/cutlass.git#commit=cdcf8d86daa9b417840fd99875a1b1af685d389d
 	source = te-googletest::git+https://github.com/google/googletest.git#commit=f8d7d77c06936315286eb55f8de22cd23c188571
 	source = te-nccl::git+https://github.com/NVIDIA/nccl-extensions.git#commit=998d9223e00c20ee515ceeccf4f0f086ee8038cd

@@ -2,7 +2,7 @@
 
 pkgname=python-transformer-engine
 _pkgname=TransformerEngine
-pkgver=2.21.0
+pkgver=2.22.0
 pkgrel=1
 pkgdesc='NVIDIA Transformer Engine: accelerated transformer training/inference with FP8 on Hopper+ GPUs (PyTorch backend)'
 arch=('x86_64')
@@ -166,7 +166,7 @@ from importlib.metadata import version
 
 from transformer_engine.common.recipe import DelayedScaling, Format
 
-assert version("transformer_engine") == "2.21.0"
+assert version("transformer_engine") == "2.22.0"
 
 recipe = DelayedScaling(
     margin=2,
