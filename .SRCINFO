@@ -1,6 +1,6 @@
 pkgbase = python-safehttpx
 	pkgdesc = A small Python library created to help developers protect their applications from Server Side Request Forgery (SSRF) attacks.
-	pkgver = 0.2.2
+	pkgver = 0.2.3
 	pkgrel = 1
 	url = https://github.com/gradio-app/safehttpx
 	arch = any
@@ -12,7 +12,7 @@ pkgbase = python-safehttpx
 	makedepends = python-installer
 	depends = python
 	depends = python-httpx2
-	source = https://files.pythonhosted.org/packages/source/s/safehttpx/safehttpx-0.2.2.tar.gz
-	sha256sums = 8aab988fd2b3b2a8b996d963d2a5050dce3577eaf181e284446f32bcb66d7784
+	source = https://files.pythonhosted.org/packages/source/s/safehttpx/safehttpx-0.2.3.tar.gz
+	sha256sums = dbb6762d69a5b0aa5f06e09330c8616e629af285967e67826ca40657c4ee9fb7
 
 pkgname = python-safehttpx

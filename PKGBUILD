@@ -2,7 +2,7 @@
 
 _name=safehttpx
 pkgname=python-$_name
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc='A small Python library created to help developers protect their applications from Server Side Request Forgery (SSRF) attacks.'
 arch=('any')
@@ -16,7 +16,7 @@ makedepends=('python-hatchling'
 checkdepends=('python-pytest'
               'python-pytest-asyncio')
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/$_name/$_name-$pkgver.tar.gz")
-sha256sums=('8aab988fd2b3b2a8b996d963d2a5050dce3577eaf181e284446f32bcb66d7784')
+sha256sums=('dbb6762d69a5b0aa5f06e09330c8616e629af285967e67826ca40657c4ee9fb7')
 
 build() {
   cd "$_name-$pkgver"
