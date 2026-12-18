@@ -6,7 +6,7 @@
 # armv7h tester: kauron
 pkgname=duplicati-canary-bin
 pkgver=2.4.2.100
-pkgrel=2
+pkgrel=1
 _date=2026-12-12
 _branch=canary
 pkgdesc="A free backup client that securely stores encrypted, incremental, compressed backups on cloud storage services and remote file servers"
