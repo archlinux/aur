@@ -1,0 +1,7 @@
+[svt-av2]
+source = "github"
+github = "AOMediaCodec/SVT-AV2"
+use_max_tag = true
+prefix = "v"
+from_pattern = "-rc"
+to_pattern = ".rc"
