@@ -1,4 +1,4 @@
-# Maintainer: Rory Healy <roryhealy@proton.me>
+# Maintainer: Rory Healy <aur at roryhealy dot dev>
 # Contributor: Rubin Simons <me@rubin55.org>
 # Contributor: Mohammadreza Abdollahzadeh <morealaz at gmail dot com>
 # Contributor: David Wu <xdavidwuph@gmail.com>
@@ -13,10 +13,10 @@ _jdkver=21
 _jdkminor=0
 _jdkpatch=13
 _jdkmainver=${_jdkver}.${_jdkminor}.${_jdkpatch}
-_jdksubpatch=0
+_jdksubpatch=1
 _jdkfullver=${_jdkmainver}.${_jdksubpatch}
-_openj9ver=0.63.0
-_patchver=0
+_openj9ver=0.63.1
+_patchver=10
 pkgrel=1
 pkgdesc="IBM Semeru OpenJ9 with openjdk${_jdkver}"
 pkgver="${_jdkfullver}_openj9_${_openj9ver}"
@@ -36,7 +36,7 @@ conflicts=("jdk${_jdkver}-openj9-bin" "jdk${_jdkver}-openj9")
 options=(!strip)
 source=("https://github.com/ibmruntimes/semeru${_jdkver}-binaries/releases/download/jdk-${_jdkmainver}.${_patchver}/ibm-semeru-open-jdk_x64_linux_${_jdkmainver}.${_patchver}.tar.gz")
 
-sha256sums=('0c92b61ea02efe73a7b6d346f1d8324efd50fe1fb848bf3a031a577dc1181d45')
+sha256sums=('3ddc6fb3f84b55d904bbb05900f264482d3a99d2c33dcdbb9bf3fc548b85a558')
 
 _jvmdir=usr/lib/jvm/java-${_jdkver}-openj9
 
