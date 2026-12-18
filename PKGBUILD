@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=hatoba-bin
-pkgver=0.8.10
+pkgver=0.9.0
 pkgrel=1
 pkgdesc="Open-source desktop SSH client with an AI assistant and end-to-end encrypted sync through your own Cloudflare account"
 arch=('x86_64')
@@ -18,7 +18,7 @@ provides=('hatoba')
 conflicts=('hatoba')
 options=('!strip' '!debug')
 source_x86_64=("Hatoba_${pkgver}_linux-x64.deb::https://github.com/scarletkc/Hatoba/releases/download/v${pkgver}/Hatoba_${pkgver}_linux-x64.deb")
-sha256sums_x86_64=('c9e6a0ed9b61c5207afe3a5f8b456e65c89148619e97b7ca9de739cdc57075c3')
+sha256sums_x86_64=('b441eb5ba4d96ce9385a8f8a0cb54f3f3bed40278971d40073a5cc589ac52f73')
 
 package() {
     local _deb="Hatoba_${pkgver}_linux-x64.deb"
