@@ -1,22 +1,23 @@
 pkgbase = vis-launcher-bin
 	pkgdesc = Modded Minecraft launcher for servers on the VI Software Platform.
-	pkgver = 2.3.0
+	pkgver = 2.3.1
 	pkgrel = 1
 	url = https://visoftware.dev/launcher
 	arch = aarch64
 	arch = x86_64
 	license = AGPL-3.0-only
+	makedepends = imagemagick
 	depends = electron41
 	depends = java-runtime
-	provides = vis-launcher=2.3.0
+	provides = vis-launcher=2.3.1
 	conflicts = vis-launcher
 	source = vis-launcher.js
 	source = vis-launcher.sh
-	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = vis-launcher-2.3.0-aarch64.AppImage::https://github.com/VI-Software/vis-launcher/releases/download/v2.3.0/VI-Software-Launcher-2.3.0-arm64.AppImage
-	sha256sums_aarch64 = 65cd551d3c83ce57c3e887c7708587d65050cffe6b4b671e683a6a85ad6ef1c4
-	source_x86_64 = vis-launcher-2.3.0-x86_64.AppImage::https://github.com/VI-Software/vis-launcher/releases/download/v2.3.0/VI-Software-Launcher-2.3.0-x86_64.AppImage
-	sha256sums_x86_64 = a8a47dcf6e632cd5e4677c82c76db2a5b2624fa4c389ecbbb5e13a8f41f1020e
+	source_aarch64 = vis-launcher-2.3.1-aarch64.AppImage::https://github.com/VI-Software/vis-launcher/releases/download/v2.3.1/VI-Software-Launcher-2.3.1-arm64.AppImage
+	sha256sums_aarch64 = 5d261a83865342d5fcb551d198902075e1d97f3b8b1a03b348e179e41d9af248
+	source_x86_64 = vis-launcher-2.3.1-x86_64.AppImage::https://github.com/VI-Software/vis-launcher/releases/download/v2.3.1/VI-Software-Launcher-2.3.1-x86_64.AppImage
+	sha256sums_x86_64 = be18bcf539d4de71c828f1e9a95234930665db9ec6ef35714ddf0547d2079bc9
 
 pkgname = vis-launcher-bin
