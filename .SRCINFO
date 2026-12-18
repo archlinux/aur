@@ -1,6 +1,6 @@
 pkgbase = menutray-rs-bin
 	pkgdesc = Application menu in the system tray (GTK4/SNI)
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/zsh-ncursed/menutray-rs
 	arch = x86_64
@@ -8,8 +8,8 @@ pkgbase = menutray-rs-bin
 	depends = gtk4
 	depends = librsvg
 	depends = libdbusmenu-gtk3
-	provides = menutray-rs=0.1.1
-	source_x86_64 = menutray-rs-0.1.1-x86_64.tar.gz::https://github.com/zsh-ncursed/menutray-rs/releases/download/v0.1.1/menutray-rs-0.1.1-x86_64.tar.gz
-	sha256sums_x86_64 = 44f211a059024e04b303886a5c4e58ce20363750b05f5344fa89cd0ce14c2052
+	provides = menutray-rs=0.1.2
+	source_x86_64 = menutray-rs-0.1.2-x86_64.tar.gz::https://github.com/zsh-ncursed/menutray-rs/releases/download/v0.1.2/menutray-rs-0.1.2-x86_64.tar.gz
+	sha256sums_x86_64 = 38266c6a9165019f75d9128bfefa3dbfa0787d3434ed439710ce8b4e9fa836c5
 
 pkgname = menutray-rs-bin
