@@ -1,0 +1,16 @@
+pkgbase = opencode-rust
+	pkgdesc = The open source AI coding agent, in Rust (CLI, HTTP server and ACP)
+	pkgver = 2.5.0
+	pkgrel = 1
+	url = https://github.com/ivlev-dev/opencode-rust
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	options = !lto
+	makedepends = cargo
+	depends = gcc-libs
+	depends = glibc
+	source = opencode-rust-2.5.0.tar.gz::https://github.com/ivlev-dev/opencode-rust/archive/refs/tags/v2.5.0.tar.gz
+	sha256sums = 718588e571f1499074114ae783dbe0e7c2b02310ff674dcda04fed37522e73d6
+
+pkgname = opencode-rust
