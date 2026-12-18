@@ -1,6 +1,6 @@
 pkgbase = sub-store-git
 	pkgdesc = Advanced Subscription Manager for QX, Loon, Surge, Stash, Egern and Shadowrocket (git)
-	pkgver = 2.44.40.r0.g99bddddd
+	pkgver = 2.44.52.r0.g08f69a5e
 	pkgrel = 1
 	url = https://github.com/sub-store-org/Sub-Store
 	arch = any
