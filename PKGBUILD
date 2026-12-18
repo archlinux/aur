@@ -319,22 +319,24 @@ prepare() {
   python "$_utils/domain_substitution.py" apply -r "$_ungoogled_repo/domain_regex.list" \
     -f "$_ungoogled_repo/domain_substitution.list" -c domainsubcache.tar.gz ./
 
+  local _goarch="$(go env GOARCH)"
   # Link to system tools required by the build
   mkdir -p third_party/node/linux/node-linux-x64/bin \
            third_party/rust-toolchain/bin \
            third_party/jdk/current/bin \
            third_party/gperf/cipd/bin \
-           third_party/dawn/tools/golang/linux-amd64/bin \
+           third_party/dawn/tools/golang/linux-${_goarch}/bin \
            third_party/rust-toolchain/crubit/lib/third_party/
   rm -rf third_party/devtools-frontend/src/node_modules/esbuild/
   ln -s /usr/bin/node third_party/node/linux/node-linux-x64/bin/
   if (( ! _manual_colne )); then
     ln -s /usr/bin/rustc third_party/rust-toolchain/bin/
+    ln -s /usr/bin/go third_party/dawn/tools/golang/linux-${_goarch}/bin/
     ln -s "$srcdir/crubit-$_crubit_rev" third_party/rust-toolchain/crubit/lib/third_party/crubit
   fi
   ln -s /usr/bin/java third_party/jdk/current/bin/
-  ln -s /usr/bin/gperf third_party/gperf/cipd/bin/
-  ln -s /usr/bin/go third_party/dawn/tools/golang/linux-amd64/bin/
+  ln -sf /usr/bin/gperf third_party/gperf/cipd/bin/
+  ln -sf /usr/bin/gn buildtools/linux64/
   ln -s /usr/lib/node_modules/esbuild/ third_party/devtools-frontend/src/node_modules/esbuild
 
   # Remove bundled libraries for which we will use the system copies; this
