@@ -1,6 +1,6 @@
 pkgbase = mingw-w64-fast_float
 	pkgdesc = Fast and exact implementation of the C++ from_chars functions:4x faster than strtod (mingw-w64)
-	pkgver = 9.0.0
+	pkgver = 9.0.1
 	pkgrel = 1
 	url = https://github.com/fastfloat/fast_float/
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = mingw-w64-fast_float
 	options = !buildflags
 	options = !strip
 	options = staticlibs
-	source = https://github.com/fastfloat/fast_float/archive/refs/tags/v9.0.0.tar.gz
-	sha256sums = cfba46a91942ccf9261a442f3e07b7b3e08f59cf50cbcaeff2c442732f2441d7
+	source = https://github.com/fastfloat/fast_float/archive/refs/tags/v9.0.1.tar.gz
+	sha256sums = d17f29096a4a05562eff5f9480deac1173ba860c39c44e46e974de7536a5ae8c
 
 pkgname = mingw-w64-fast_float
