@@ -3,7 +3,7 @@
 # the action fills in the checksum). tests/test_packaging.py keeps the dependencies in step with
 # `nsh doctor` (deps_table in bin/nsh).
 pkgname=neoshell
-pkgver=0.4.2
+pkgver=0.4.3
 pkgrel=1
 pkgdesc='Quickshell desktop shell for niri and umbriel'
 arch=('any')
@@ -42,7 +42,7 @@ optdepends=(
   'greetd: login greeter (nsh greeter install [niri|umbriel])'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('7c0ad8a410e6c1283c2933deb52969a100aa6cb8480d1c766ce03114d8501cb0')
+sha256sums=('e4a7ccd23bb6646663080a1a8af112aa009a1a8f5947fb7aff3ba574c5b22ba8')
 
 package() {
   cd "$pkgname-$pkgver"
