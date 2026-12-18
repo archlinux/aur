@@ -2,7 +2,7 @@
 
 pkgname=catpaw
 pkgver=2026.1111.1938
-pkgrel=1
+pkgrel=2
 _electron=42.11.2
 _node=24.18.0
 _python=3.12.13
@@ -54,6 +54,7 @@ source=(
   'catpaw.sh'
   'catpaw-overseas.desktop'
   'catpaw-overseas-16.png'
+  'catpaw-overseas-22.png'
   'catpaw-overseas-24.png'
   'catpaw-overseas-32.png'
   'catpaw-overseas-48.png'
@@ -63,11 +64,11 @@ source=(
   'catpaw-overseas-512.png'
   'DISCLAIMER'
   'LICENSE.port-scripts'
+  'innoextract-linux-amd64::https://github.com/crazy-max/innoextract/releases/download/v1.13.0/innoextract-linux-amd64'
   # innoextract: upstream (dscharrer) stopped at 1.9 and cannot read Inno Setup
   # 6.4 installers; Arch only packages 1.9. crazy-max publishes static Linux
   # builds of the updated fork: version-pinned, sha256-verified, build-time
   # only (never shipped in the package).
-  'innoextract-linux-amd64::https://github.com/crazy-max/innoextract/releases/download/v1.13.0/innoextract-linux-amd64'
 )
 sha256sums=(
   'd608d7a18c7151b262e0e2ada2766efbfc86b68bc7d5062bcd0c348698ce0a29'
@@ -94,14 +95,15 @@ sha256sums=(
   'ffa303d2f54724e538f4696cc7e108d7b73c254e92250f1cd2a0ac583aee22a6'
   '8b7c70e7c9381857ef57b06adfe3abbaef16abc1ddc1bfe33ad403db742f657f'
   'c9e8109a3657b04261796d3882f29819853b63ce13ccc8f31feadb0d5ca3f2d1'
-  'a8c72cd2b5888c6453fa177705d4de2fbc29123a2e0a990fa973d7bc10770946'
-  'c5951f2307091fbb71e91cd5c804c812f2ba7dc496c9de7454fed198c2499126'
-  'b0ac8580c89f088ec18b8dbbc77394c73d62951fa2f9421f2d2220ad86916f46'
-  '2a7f6c99a0a500676bcf1a1237d3fae21758480d900c4282254713445b8540f1'
-  '6710e29719ec0a6a883f9c2171db22ad03e0352baa7775d32ad22a49596a156f'
-  '10f534ee8b8f271fd9cddb06498a6cf45ad7b738532eeb55a174569bd56b1c0e'
-  'c9615ae3202896f95c31b3a707338f6d8e658be7d5a807b557e3873257385b46'
-  'b87d064dc688195aa21741a25db5468bfd1449d48e6647986667f47ad4b6bb60'
+  '73c4dd8a1913bc4553a7a74d20d52ed8ebdb8742b18b978f7e0979a4062adbb8'
+  'c4c6d4567555a8c8a3ddea5e2bec6b7b45c807d679c2dca5ab6d9473e80b563d'
+  '71ad4f43eb51856a7e998140113caa05ec550afe095985b74e2726f451e84746'
+  '082fd8b430c19c458d5a94f29d35a687f40d15f81b7cb3b704d928805b53bf31'
+  '56808633742dc00d605c9f13c25c9890ff677eba946f9142168c6696ff3f17cc'
+  '0405644ecec4a94d8d4c1a319955a0307fb02989ce092b73de68554d9d9ddeb6'
+  '877ef790f464bc178804f18be52aad2ad42c739e877abe336ade9d5784887415'
+  '0acab66a28c42fbf3cd6a3eeabaa2853cab09fc5126f2cd9add650a51455dfbf'
+  '3aa4fdcfde350eade21ac600d56977f0fd7ccf64eb1a0c47b947dede99cf9a68'
   'c1cbc22e34b5109d993beda70d5fa3c776a958a2fa3872d895f4668515671b31'
   '315ac7033d47f8bb9c58fa42c1956b59d7654da7dc7b9790c3d5b4749538fe60'
   'c898db2ecc282ff8d943e9868d03dd6f1fc6069ddd40430341b211f93826b360'
@@ -172,7 +174,7 @@ package() {
     "$pkgdir/usr/share/applications/catpaw-overseas.desktop"
 
   local size
-  for size in 16 24 32 48 64 128 256 512; do
+  for size in 16 22 24 32 48 64 128 256 512; do
     install -Dm644 "$srcdir/catpaw-overseas-${size}.png" \
       "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/catpaw-overseas.png"
   done
