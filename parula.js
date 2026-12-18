@@ -1,4 +1,5 @@
 'use strict';
+try { if (typeof globalThis.path === 'undefined') globalThis.path = require('path'); } catch (e) {}
 try {
 	const self = __filename, argv = process.argv || [];
 	const j = argv.indexOf('--require');
