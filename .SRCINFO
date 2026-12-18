@@ -1,0 +1,27 @@
+pkgbase = yummywatch-bin
+	pkgdesc = Browse the YummyAnime catalog and watch anime with your preferred dub
+	pkgver = 0.0.12
+	pkgrel = 1
+	url = https://github.com/vicimpa/yummywatch
+	arch = x86_64
+	license = LicenseRef-custom
+	depends = glibc
+	depends = gcc-libs
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	depends = libsoup3
+	depends = desktop-file-utils
+	depends = hicolor-icon-theme
+	depends = mpv
+	depends = gst-plugins-good
+	depends = gst-plugins-bad
+	depends = gst-libav
+	provides = yummywatch=0.0.12
+	conflicts = yummywatch
+	noextract = linux-x64-yummywatch-0.0.12-1-x86_64.pkg.tar.zst
+	options = !strip
+	options = !debug
+	source = https://github.com/vicimpa/yummywatch/releases/download/v0.0.12/linux-x64-yummywatch-0.0.12-1-x86_64.pkg.tar.zst
+	sha256sums = 41aba29284fba31319ea4652d2b3d5f8830d571feb7efd793a404d63778e09f7
+
+pkgname = yummywatch-bin
