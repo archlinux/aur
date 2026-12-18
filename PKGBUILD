@@ -5,7 +5,7 @@ _pkgname=par-term
 pkgname=${_pkgname}-bin
 pkgdesc="Cross-platform GPU-accelerated terminal emulator with inline graphics support (Sixel, iTerm2, Kitty)"
 
-pkgver=0.60.0
+pkgver=0.60.1
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -31,10 +31,10 @@ source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}::${url}/releases/download/${_pk
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}::${url}/releases/download/${_pkgvername}/${_pkgname}-${_barch[1]}")
 sha256sums=('42adb7bfc245f5365f0afb67730e67e6a74e9b2e976c86a3dfda4bd479962b95'
             '297de4c331d29fdf2de56264cefc498be9d7dcf9459b3b76f6794b60f3cb70f4'
-            '4e1546b6f0fe0cf9ed41f0899a1bfe4f9c48dbdea2fc0f98bb6d14d903f7463d'
+            'c7b63ad719fa60b2dddb98589049e35b1f757dad95ddfdee967e849087d29f8e'
             '1605cdfa94fa4cbe47338cf5d7db9769fe4e795992594667f27ec4fa31a0558a')
-sha256sums_x86_64=('001f3686c67848f57aba3266ddb055f5997445b207997b2c9c4afdf251bcd369')
-sha256sums_aarch64=('8757fe4a9b75c74c0803c0f97184f4d81bb5624fa56016940c80a3f368cd71dd')
+sha256sums_x86_64=('a3386706011156bc5053b5c6b76c6b9c6e803be5d96a0a8896d72441f5848db7')
+sha256sums_aarch64=('cec5ada76a30003695d7a6ac1a566df45a111c49c3b2e9b461ae39225f2c66ff')
 
 
 prepare() {
