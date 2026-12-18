@@ -2,12 +2,13 @@
 
 pkgname=nushell-plugin-hcl
 pkgver=0.117.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A nushell plugin for parsing Hashicorp Configuration Language file format"
 arch=('x86_64' 'aarch64')
 url='https://crates.io/crates/nu_plugin_hcl'
 license=('MIT')
-depends=('glibc' 'nushell')
+# Plugins only load in the nushell version they were built against: keep in sync with pkgver
+depends=('glibc' 'nushell>=0.117' 'nushell<0.118')
 makedepends=('cargo')
 install=nushell-plugin-hcl.install
 source=("$pkgname-$pkgver.tar.gz::https://static.crates.io/crates/nu_plugin_hcl/nu_plugin_hcl-$pkgver.crate"

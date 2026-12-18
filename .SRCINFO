@@ -1,7 +1,7 @@
 pkgbase = nushell-plugin-hcl
 	pkgdesc = A nushell plugin for parsing Hashicorp Configuration Language file format
 	pkgver = 0.117.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://crates.io/crates/nu_plugin_hcl
 	install = nushell-plugin-hcl.install
 	arch = x86_64
@@ -9,7 +9,8 @@ pkgbase = nushell-plugin-hcl
 	license = MIT
 	makedepends = cargo
 	depends = glibc
-	depends = nushell
+	depends = nushell>=0.117
+	depends = nushell<0.118
 	source = nushell-plugin-hcl-0.117.0.tar.gz::https://static.crates.io/crates/nu_plugin_hcl/nu_plugin_hcl-0.117.0.crate
 	source = https://raw.githubusercontent.com/Yethal/nu_plugin_hcl/refs/heads/main/LICENSE
 	sha256sums = 7dde3a031925a2d111ce2b5a023a8fefcd84c8e662a0fee222228692e9904a56
