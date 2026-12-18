@@ -1,5 +1,5 @@
 pkgname=proton-vpn-qt-app
-pkgver=1.15.0
+pkgver=1.15.1
 pkgrel=1
 pkgdesc="A Qt GUI frontend for the ProtonVPN CLI"
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ makedepends=(
 source=(
   "git+https://github.com/wheat32/proton-vpn-qt-app.git#tag=v${pkgver}"
 )
-sha256sums=('d1234dfe40a2034f8fb283654fc5f1147a7b8984d4d8c5c5d3c66566ebbc35ed')
+sha256sums=('9fcb6baa163716fd72317361d61160b74cac3bdbff27bd76bda2ab022c20c3b3')
 
 build() {
     cmake -S "${srcdir}/${pkgname}/src" \
