@@ -1,6 +1,6 @@
 pkgbase = iput-bin
 	pkgdesc = iPod sync tool for music and music videos
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/atmosphera-dev/iput
 	arch = x86_64
@@ -15,12 +15,12 @@ pkgbase = iput-bin
 	depends = ffmpeg
 	depends = glib2
 	depends = udisks2
-	provides = iput=0.1.0
+	provides = iput=0.1.1
 	conflicts = iput
 	conflicts = iput-git
 	options = !strip
 	options = !debug
-	source = https://github.com/atmosphera-dev/iput/releases/download/v0.1.0/iput-0.1.0-linux-x86_64.tar.gz
-	sha256sums = 04fdf64b2f596d16b2b7feb9497b2d4a82d07751b730d6dfb0cee1b680bbc691
+	source = https://github.com/atmosphera-dev/iput/releases/download/v0.1.1/iput-0.1.1-linux-x86_64.tar.gz
+	sha256sums = 57d970350257a390430f8828835bcbe73b564bbab005b5186cae2424b86a92ba
 
 pkgname = iput-bin
