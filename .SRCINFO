@@ -1,8 +1,9 @@
 pkgbase = mingw-w64-rust
 	pkgdesc = Systems programming language focused on safety, speed and concurrency (mingw-w64)
 	pkgver = 1.100.1
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.rust-lang.org
+	install = mingw-w64-rust.install
 	arch = x86_64
 	license = Apache-2.0 OR MIT
 	makedepends = gdb
@@ -33,6 +34,7 @@ pkgbase = mingw-w64-rust
 	source = https://static.rust-lang.org/dist/2026-10-01/cargo-1.99.0-x86_64-unknown-linux-gnu.tar.xz
 	source = https://static.rust-lang.org/dist/2026-10-01/cargo-1.99.0-x86_64-unknown-linux-gnu.tar.xz.asc
 	source = mingw-config.toml
+	source = mingw-w64-rust.install
 	validpgpkeys = 108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE
 	b2sums = 3e0e6e84d1f7b0ff36b505811c598e34c42d25029ed6b488a41060cb4eea0cceb29271cf1146753270d13e7f27fcff0bc66ffd9083cc9fb68df3e1541be21876
 	b2sums = SKIP
@@ -43,5 +45,6 @@ pkgbase = mingw-w64-rust
 	b2sums = cf040a9beec83d97429d2da229593f7a49b192c77f09d534bdf9700192f2df9654fd73f1462ed24a770e552fbb02f22b88f4791f1eb06b5be3a4839a43a167cd
 	b2sums = SKIP
 	b2sums = bca8f8260a2aa79e96e14cc0fe7f8e7bca256ae91b0e43cc267fead62fb5dff9d564ae1ae88667fb7d784da3d57184d2711e3d673bc0580437dce99abed68fb3
+	b2sums = 5a56d55f0a1c61a3a22f45af5c2ae5b2f2fe52339054fee3c72524e79e7abdbb8242f12df55cc6f44db6057576e0cffc854449c33d49d0a98fcec3446609cb3f
 
 pkgname = mingw-w64-rust
