@@ -1,8 +1,0 @@
-pkg/
-src/
-*.tar.gz
-*pkg.tar.zst
-qrookie-*
-PKGBUILD-namcap.log
-.vscode/
-build

@@ -1,0 +1,275 @@
+diff --git a/src/http_downloader.cpp b/src/http_downloader.cpp
+index 6f09179..2f3e9a7 100644
+--- a/src/http_downloader.cpp
++++ b/src/http_downloader.cpp
+@@ -33,6 +33,7 @@ HttpDownloader::HttpDownloader(QObject *parent)
+     , manager_(nullptr)
+     , download_directory_("./")
+     , base_url_("")
++    , api_key_("")
+ {
+ }
+ 
+@@ -65,7 +66,10 @@ QCoro::Task<bool> HttpDownloader::download(const QString file_path)
+ 
+     QUrl url = base_url_ + file_path;
+     QNetworkRequest request(url);
+-    request.setHeader(QNetworkRequest::UserAgentHeader, "rclone/v1.65.2");
++    request.setHeader(QNetworkRequest::UserAgentHeader, "rclone/v1.76.0");
++    if (!api_key_.isEmpty()) {
++        request.setRawHeader("X-API-Key", api_key_.toUtf8());
++    }
+     if (downloaded_bytes_ > 0) {
+         request.setRawHeader("Range", QString("bytes=%1-").arg(downloaded_bytes_).toUtf8());
+     }
+@@ -114,7 +118,10 @@ QCoro::Task<bool> HttpDownloader::downloadDir(const QString dir_path)
+ {
+     QUrl url = base_url_ + dir_path + "/";
+     QNetworkRequest request(url);
+-    request.setHeader(QNetworkRequest::UserAgentHeader, "rclone/v1.65.2");
++    request.setHeader(QNetworkRequest::UserAgentHeader, "rclone/v1.76.0");
++    if (!api_key_.isEmpty()) {
++        request.setRawHeader("X-API-Key", api_key_.toUtf8());
++    }
+     auto *reply = co_await manager_.get(request);
+     auto html = co_await qCoro(reply).readAll();
+ 
+diff --git a/src/http_downloader.h b/src/http_downloader.h
+index 2c95942..ab08e3a 100644
+--- a/src/http_downloader.h
++++ b/src/http_downloader.h
+@@ -36,6 +36,10 @@ class HttpDownloader : public QObject
+     {
+         base_url_ = url;
+     }
++    void setApiKey(const QString &key)
++    {
++        api_key_ = key;
++    }
+     QString downloadDirectory() const
+     {
+         return download_directory_;
+@@ -66,6 +70,7 @@ class HttpDownloader : public QObject
+     QNetworkAccessManager manager_;
+     QString download_directory_;
+     QString base_url_;
++    QString api_key_;
+     QStack<QString> abort_files_;
+     QStack<QString> abort_dirs_;
+ };
+diff --git a/src/vrp_manager.cpp b/src/vrp_manager.cpp
+index 9f00252..f3d466d 100644
+--- a/src/vrp_manager.cpp
++++ b/src/vrp_manager.cpp
+@@ -120,6 +120,7 @@ QCoro::Task<bool> VrpManager::updateMetadata()
+         co_return false;
+     } else {
+         http_downloader_.setBaseUrl(vrp_public_.baseUrl());
++        http_downloader_.setApiKey(vrp_public_.apiKey());
+     }
+ 
+     if (!co_await downloadMetadata()) {
+@@ -167,14 +168,16 @@ QCoro::Task<bool> VrpManager::downloadMetadata()
+ 
+ bool VrpManager::parseMetadata()
+ {
+-    QFile file(data_path_ + "/VRP-GameList.txt");
+-    if (!file.exists()) {
+-        qWarning() << "VRP-GameList.txt not found";
++    const QStringList list_files =
++        QDir(data_path_).entryList(QStringList{"GameList.txt", "VRP-GameList.txt", "*GameList.txt", "*amelist.txt"}, QDir::Files, QDir::Name);
++    if (list_files.isEmpty()) {
++        qWarning() << "Game list file not found in" << data_path_;
+         return false;
+     }
+ 
++    QFile file(data_path_ + "/" + list_files.first());
+     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+-        qWarning() << "VRP-GameList.txt open failed";
++        qWarning() << "Game list file open failed:" << file.fileName();
+         return false;
+     }
+ 
+diff --git a/src/vrp_public.cpp b/src/vrp_public.cpp
+index 9ae5810..12f1484 100644
+--- a/src/vrp_public.cpp
++++ b/src/vrp_public.cpp
+@@ -17,64 +17,116 @@
+ 
+ #include "vrp_public.h"
+ 
+-#include <QCoroNetworkReply>
+ #include <QCoroSignal>
++#include <QDir>
++#include <QFile>
++#include <QFileInfo>
+ #include <QJsonDocument>
+ #include <QJsonObject>
+-#include <QNetworkReply>
+-#include <QNetworkRequest>
++#include <QStandardPaths>
++
++namespace
++{
++// The fix from the README asks for a local vrp-public.json with blank
++// baseUri/password fields that the user can fill with a custom mirror. When
++// the file is blank we fall back to the current public mirror.
++constexpr auto FALLBACK_BASE_URI = "https://go.srcdl1.xyz/";
++constexpr auto FALLBACK_PASSWORD = "Z0w1OVZmZ1B4b0hS";
++// Public mirror API key. The mirror now rejects requests without X-API-Key.
++constexpr auto FALLBACK_API_KEY = "6ca62a7d57d5eff818789f441eac3af033877be9eed862865aea6d2afb6f2091";
++// Old baked-in default from an earlier build; replace it with the blank
++// template so users pick up the fallback mirror.
++constexpr auto OBSOLETE_BASE_URI = "https://theapp.vrrookie.xyz/";
++
++QByteArray blankConfigJson()
++{
++    QJsonObject config;
++    config.insert("baseUri", "");
++    config.insert("password", "");
++    return QJsonDocument(config).toJson(QJsonDocument::Indented);
++}
++
++void setFallbackConfig(QString &base_url, QString &password, QString &api_key)
++{
++    base_url = FALLBACK_BASE_URI;
++    password = QString(QByteArray::fromBase64(FALLBACK_PASSWORD));
++    api_key = FALLBACK_API_KEY;
++}
++} // namespace
+ 
+ VrpPublic::VrpPublic(QObject *parent)
+     : QObject(parent)
+     , base_url_("")
+     , password_("")
++    , api_key_("")
+     , manager_(nullptr)
+ {
+ }
+ 
+ QCoro::Task<bool> VrpPublic::update()
+ {
+-    static const QVector<QString> urls = {"https://vrpirates.wiki/downloads/vrp-public.json"};
+-
+-    for (auto url : urls) {
+-        qDebug() << "Downloading vrp-public.json from " << url;
+-        auto [success, data] = co_await downloadJson(url);
+-        if (!success) {
+-            continue;
++    // Create the blank template automatically, matching the local-mirror fix
++    // described in the README.
++    const QString file_path = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/qrookie/vrp-public.json";
++    QDir().mkpath(QFileInfo(file_path).absolutePath());
++
++    qDebug() << "Reading vrp-public.json from " << file_path;
++
++    api_key_.clear();
++
++    QFile file(file_path);
++    if (!file.exists()) {
++        if (file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
++            file.write(blankConfigJson());
++            file.close();
++            qDebug() << "Created blank vrp-public.json at" << file_path;
++        } else {
++            qWarning() << "Could not create vrp-public.json at" << file_path;
+         }
++    }
+ 
+-        auto [base_url, password] = parseJson(data);
++    if (file.open(QIODevice::ReadOnly)) {
++        const QByteArray data = file.readAll();
++        file.close();
++
++        QString api_key;
++        auto [base_url, password] = parseJson(data, &api_key);
+         if (!base_url.isEmpty() && !password.isEmpty()) {
+-            base_url_ = base_url;
+-            password_ = password;
+-            co_return true;
++            if (base_url == OBSOLETE_BASE_URI) {
++                if (file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
++                    file.write(blankConfigJson());
++                    file.close();
++                    qDebug() << "Replaced obsolete mirror defaults with blank vrp-public.json";
++                }
++            } else {
++                base_url_ = base_url;
++                password_ = password;
++                api_key_ = api_key;
++                co_return true;
++            }
+         }
++    } else if (file.exists()) {
++        qWarning() << "Could not read vrp-public.json:" << file_path;
+     }
+ 
+-    co_return false;
++    qDebug() << "vrp-public.json is blank, using built-in public mirror";
++    setFallbackConfig(base_url_, password_, api_key_);
++    co_return !base_url_.isEmpty() && !password_.isEmpty();
+ }
+ 
++// downloadJson is no longer needed for local file access, 
++// but kept here for structural compatibility if your header requires it.
+ QCoro::Task<QPair<bool, QByteArray>> VrpPublic::downloadJson(const QString url)
+ {
+-    QNetworkRequest request(url);
+-    auto *reply = manager_.get(request);
+-    co_await qCoro(reply, &QNetworkReply::finished);
+-
+-    if (reply->error() != QNetworkReply::NoError) {
+-        qDebug() << "Downloading json Error: " << reply->errorString();
+-        co_return QPair<bool, QByteArray>(false, QByteArray());
+-    }
+-    auto data = reply->readAll();
+-    delete reply;
+-    co_return QPair<bool, QByteArray>(true, data);
++    // This function is effectively deprecated by the local file logic in update()
++    co_return QPair<bool, QByteArray>(false, QByteArray());
+ }
+ 
+-QPair<QString, QString> VrpPublic::parseJson(const QByteArray &json)
++QPair<QString, QString> VrpPublic::parseJson(const QByteArray &json, QString *api_key)
+ {
+     QJsonDocument doc = QJsonDocument::fromJson(json);
+     if (doc.isNull()) {
+         qDebug() << "Parsing vrp-public.json Error: invalid json: " << json;
+-
+         return QPair<QString, QString>("", "");
+     }
+ 
+@@ -87,6 +139,9 @@ QPair<QString, QString> VrpPublic::parseJson(const QByteArray &json)
+     QString base_url = obj["baseUri"].toString();
+     // password is base64 encoded
+     QString password = QString(QByteArray::fromBase64(obj["password"].toString().toUtf8()));
++    if (api_key) {
++        *api_key = obj["apiKey"].toString();
++    }
+ 
+     qDebug() << "Parsed vrp-public.json";
+     return QPair<QString, QString>(base_url, password);
+diff --git a/src/vrp_public.h b/src/vrp_public.h
+index 2f05916..08d1df5 100644
+--- a/src/vrp_public.h
++++ b/src/vrp_public.h
+@@ -37,13 +37,18 @@ class VrpPublic : public QObject
+     {
+         return password_;
+     }
++    QString apiKey() const
++    {
++        return api_key_;
++    }
+ 
+ private:
+     QCoro::Task<QPair<bool, QByteArray>> downloadJson(const QString url);
+-    QPair<QString, QString> parseJson(const QByteArray &json);
++    QPair<QString, QString> parseJson(const QByteArray &json, QString *api_key = nullptr);
+ 
+     QString base_url_;
+     QString password_;
++    QString api_key_;
+     QNetworkAccessManager manager_;
+ };
+ 
