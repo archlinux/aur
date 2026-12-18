@@ -75,6 +75,31 @@ optdepends=(
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/core_v$pkgver.tar.gz")
 sha256sums=('b981f68e8c5b187859af9fbd7e4ae63b4f6137785fba6d751c1f3efc209aa651')
 
+prepare() {
+    cd "$_archive"
+    # Without Transformer Engine the upstream MagicMock bases turn layer
+    # classes into mock instances. Their closure cells break deepcopy and
+    # serialization of hybrid specs. Keep class identity, fail on actual use.
+    python - <<'PYBASE'
+from pathlib import Path
+p = Path("megatron/core/extensions/transformer_engine.py")
+text = p.read_text()
+anchor = "        te = MagicMock()"
+assert text.count(anchor) == 1
+text = text.replace("_te_dpa_supports_no_load_balance = (", "_te_dpa_supports_no_load_balance = HAVE_TE and (")
+p.write_text(text.replace(anchor, anchor + """
+
+        class _UnavailableTE:
+            def __init__(self, *args, **kwargs):
+                raise ImportError("This layer requires Transformer Engine")
+
+        te.pytorch.Linear = _UnavailableTE
+        te.pytorch.LayerNormLinear = _UnavailableTE
+        te.pytorch.DotProductAttention = _UnavailableTE
+"""))
+PYBASE
+}
+
 build() {
     cd "$_archive"
     export NO_VCS_VERSION=1
@@ -120,6 +145,31 @@ for node in sorted(nodes, key=lambda n: n.lineno, reverse=True):
     lines[node.lineno - 1:node.end_lineno] = [text]
 p.write_text("".join(lines))
 PYFIXTURE
+    # Model and argument tests inspect configuration, without executing kernels.
+    # Use the non-fused CLI option and a pre-Blackwell device for these fixtures.
+    cp -a examples "$srcdir/test-run/"
+    sed -i -e 's/defaults = vars(parser.parse_args(\[\]))/defaults = vars(parser.parse_args(["--no-rope-fusion"]))/' \
+        -e 's/args = parser.parse_args(flags)/args = parser.parse_args(["--no-rope-fusion", *flags])/' \
+        -e '/^def _minimal_training_args(monkeypatch):/a\    monkeypatch.setattr("megatron.training.arguments.get_device_arch_version", lambda: 9)' \
+        -e "s/'--freeze-base-model-for-mtp'\]/'--freeze-base-model-for-mtp', '--no-rope-fusion']/" \
+        "$srcdir/test-run/tests/unit_tests/test_argument_utils.py"
+    # Specify the version capabilities needed to construct the configuration
+    # in these two validation tests. No Transformer Engine kernels run here.
+    python - "$srcdir/test-run/tests/unit_tests" <<'PYCONFIG'
+from pathlib import Path
+import sys
+root = Path(sys.argv[1])
+for file, name in [
+    ("test_argument_utils.py", "test_optimizer_model_constraints_use_the_model_owner"),
+    ("inference/test_inference_config.py", "test_shortcut_overlap_model_validation"),
+]:
+    p = root / file
+    lines = p.read_text().splitlines(True)
+    i, = [j for j, line in enumerate(lines) if line.startswith("def " + name + "(")]
+    lines[i] = lines[i].replace("():", "(monkeypatch):") if "():" in lines[i] else lines[i].replace("):", ", monkeypatch):")
+    lines.insert(i + 1, '    monkeypatch.setattr("megatron.core.transformer.transformer_config.is_te_min_version", lambda version: version in {"2.14.0", "1.7.0.dev0", "1.11.0"})\n')
+    p.write_text("".join(lines))
+PYCONFIG
     cd "$srcdir/test-run"
 
     # Upstream's complete unit runner launches eight CUDA workers with NCCL.
