@@ -1,7 +1,7 @@
 # Maintainer: fenuks
 
 pkgname=kanata
-pkgver=1.12.0
+pkgver=1.13.0
 pkgrel=1
 pkgdesc="Bring the customizability of a QMK board to any keyboard near you"
 arch=('i686' 'pentium4' 'x86_64' 'arm' 'armv7h' 'armv6h' 'aarch64')
@@ -13,7 +13,7 @@ makedepends=(cargo)
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         'kanata.service'
 )
-sha256sums=('7081073d1d22fe4e404cf8e7d1dfa3f72562fb2d96538367c07f64877dcbf87a'
+sha256sums=('d5545d186acdf640bb28fded0f178f42897bdd86ee050ce9c0794cec8a8367be'
             '02f657a0d3e6c2621d74282b192c45bbfba868a26c35fe0f351cb77c3c666e55')
 
 prepare() {
