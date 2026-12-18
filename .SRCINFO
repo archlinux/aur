@@ -1,14 +1,14 @@
 pkgbase = snyk
 	pkgdesc = CLI and build-time tool to find & fix known vulnerabilities in open-source dependencies
-	pkgver = 1.1309.1
+	pkgver = 1.1310.0
 	pkgrel = 1
 	url = https://github.com/snyk/snyk
 	arch = i686
 	arch = x86_64
 	license = apache
-	noextract = snyk-1.1309.1
+	noextract = snyk-1.1310.0
 	options = !strip
-	source = snyk-1.1309.1::https://github.com/snyk/snyk/releases/download/v1.1309.1/snyk-linux
-	sha256sums = 728976a87371c5c631bd51a2d6f7d8dfcdcb59033cb020894c2ea85acb498d15
+	source = snyk-1.1310.0::https://github.com/snyk/snyk/releases/download/v1.1310.0/snyk-linux
+	sha256sums = a7ce3733bf7f46264ba1981dc7985fb50d6cda5dfd37d35ed774f7924af4854d
 
 pkgname = snyk
