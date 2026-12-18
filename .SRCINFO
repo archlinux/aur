@@ -1,0 +1,17 @@
+pkgbase = svt-av2-git
+	pkgver = 0.1.rc.r114.g1650875
+	pkgrel = 1
+	url = https://github.com/AOMediaCodec/SVT-AV2
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = nasm
+	depends = glibc
+	provides = svt-av2
+	conflicts = svt-av2
+	source = svt-av2::git+https://github.com/AOMediaCodec/SVT-AV2.git
+	sha256sums = SKIP
+
+pkgname = svt-av2-git
