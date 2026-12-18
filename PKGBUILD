@@ -1,20 +1,20 @@
 # Maintainer: FXS <admin@fxs.life>
 pkgname=rustle-bin
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="A modern music player built with Rust and iced, supporting NetEase Cloud Music (prebuilt binary)"
 arch=('x86_64')
 url="https://github.com/Fei-xiangShi/Rustle"
 license=('AGPL-3.0-or-later')
-depends=(
-    'dbus'
-    'alsa-lib'
-)
+depends=('alsa-lib')
 provides=('rustle')
 conflicts=('rustle')
 optdepends=(
-    'libpulse: PulseAudio support'
-    'pipewire-pulse: PipeWire audio support'
+    'dbus: System tray and MPRIS media controls'
+    'ffmpeg: Fallback decoding for local Ogg, Opus and WMA files'
+    'libpipewire: Native device monitoring with a running PipeWire service'
+    'pipewire-alsa: Route ALSA playback through PipeWire'
+    'pulseaudio-alsa: Route ALSA playback through PulseAudio'
     'vulkan-icd-loader: GPU acceleration'
 )
 options=('!strip')
@@ -22,7 +22,7 @@ source=(
     "$pkgname-$pkgver.AppImage::$url/releases/download/v$pkgver/rustle-x86_64.AppImage"
 )
 sha256sums=(
-    'c87b4f332af597466f2baebcd9be2ece649c6447b641126fb01712e1413f19d2'
+    '33e9285154d50b6f35a9b32708f58482fbba7260d0bcae328348b6ed5fe3505a'
 )
 
 prepare() {

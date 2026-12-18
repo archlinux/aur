@@ -1,19 +1,21 @@
 pkgbase = rustle-bin
 	pkgdesc = A modern music player built with Rust and iced, supporting NetEase Cloud Music (prebuilt binary)
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/Fei-xiangShi/Rustle
 	arch = x86_64
 	license = AGPL-3.0-or-later
-	depends = dbus
 	depends = alsa-lib
-	optdepends = libpulse: PulseAudio support
-	optdepends = pipewire-pulse: PipeWire audio support
+	optdepends = dbus: System tray and MPRIS media controls
+	optdepends = ffmpeg: Fallback decoding for local Ogg, Opus and WMA files
+	optdepends = libpipewire: Native device monitoring with a running PipeWire service
+	optdepends = pipewire-alsa: Route ALSA playback through PipeWire
+	optdepends = pulseaudio-alsa: Route ALSA playback through PulseAudio
 	optdepends = vulkan-icd-loader: GPU acceleration
 	provides = rustle
 	conflicts = rustle
 	options = !strip
-	source = rustle-bin-0.6.0.AppImage::https://github.com/Fei-xiangShi/Rustle/releases/download/v0.6.0/rustle-x86_64.AppImage
-	sha256sums = c87b4f332af597466f2baebcd9be2ece649c6447b641126fb01712e1413f19d2
+	source = rustle-bin-0.6.1.AppImage::https://github.com/Fei-xiangShi/Rustle/releases/download/v0.6.1/rustle-x86_64.AppImage
+	sha256sums = 33e9285154d50b6f35a9b32708f58482fbba7260d0bcae328348b6ed5fe3505a
 
 pkgname = rustle-bin
