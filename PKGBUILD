@@ -1,6 +1,6 @@
 # Maintainer: Philip Meulengracht <the_meulengracht@hotmail.com>
 pkgname=vchef
-pkgver=1.5.10
+pkgver=1.5.11
 pkgrel=1
 _gitname=bake
 epoch=
