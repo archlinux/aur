@@ -1,7 +1,7 @@
 pkgbase = uniwill-ec-hwmon-dkms
 	pkgdesc = Read-only hwmon driver for Uniwill/Tongfang ECs over ACPI-WMI (fan RPM, CPU/GPU temps, PWM)
 	pkgver = 0.1.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/renanbs/uniwill-ec-hwmon
 	install = uniwill-ec-hwmon.install
 	arch = any

@@ -6,7 +6,7 @@
 # values; it never writes to the EC.
 pkgname=uniwill-ec-hwmon-dkms
 pkgver=0.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Read-only hwmon driver for Uniwill/Tongfang ECs over ACPI-WMI (fan RPM, CPU/GPU temps, PWM)"
 arch=('any')
 url="https://github.com/renanbs/uniwill-ec-hwmon"

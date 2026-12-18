@@ -9,14 +9,16 @@ post_install() {
 }
 
 post_upgrade() {
+	# Remove DKMS state left by older package versions before installing this
+	# one: all versions share the same DEST_MODULE_LOCATION, so removing an old
+	# version after installing the new one would delete the new module files.
+	for v in $(dkms status -m uniwill-ec-hwmon 2>/dev/null | sed -n 's|^uniwill-ec-hwmon/\([^,: ]*\).*|\1|p' | sort -u); do
+		[ "$v" = "0.1.1" ] || dkms remove -m uniwill-ec-hwmon -v "$v" --all || true
+	done
 	dkms add -m uniwill-ec-hwmon -v 0.1.1 || true
 	dkms build -m uniwill-ec-hwmon -v 0.1.1
 	dkms install -m uniwill-ec-hwmon -v 0.1.1
 	depmod -a
-	# Remove DKMS state left by older package versions.
-	for v in $(dkms status -m uniwill-ec-hwmon 2>/dev/null | cut -d/ -f2 | cut -d, -f1 | sort -u); do
-		[ "$v" = "0.1.1" ] || dkms remove -m uniwill-ec-hwmon -v "$v" --all || true
-	done
 }
 
 pre_remove() {
