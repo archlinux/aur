@@ -2,7 +2,7 @@
 
 pkgname=kicad-library-espressif-git
 _repo=kicad-libraries
-pkgver=3.2.1.r2.gdd76561
+pkgver=4.0.0.r2.gd5b68fd
 pkgrel=1
 pkgdesc="KiCad libraries for Espressif chips and modules (symbols, footprints and 3D models)"
 arch=('any')

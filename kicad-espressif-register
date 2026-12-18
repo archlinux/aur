@@ -51,17 +51,21 @@ CONFIG_BASE="${XDG_CONFIG_HOME:-$HOME/.config}/kicad"
 CFG_DIR=""
 KI_VERSION=""
 
-for v in 9.0 8.0 7.0 6.0; do
-  if [ -d "$CONFIG_BASE/$v" ]; then
-    CFG_DIR="$CONFIG_BASE/$v"
+# Pick the highest <major>.<minor> directory, so new KiCad releases
+# (10.0, 11.0, ...) work without editing this script.
+for d in "$CONFIG_BASE"/[0-9]*.[0-9]*; do
+  [ -d "$d" ] || continue
+  v=$(basename "$d")
+  if [ -z "$KI_VERSION" ] || \
+     [ "$(printf '%s\n%s\n' "$KI_VERSION" "$v" | sort -V | tail -n1)" = "$v" ]; then
     KI_VERSION="$v"
-    break
+    CFG_DIR="$d"
   fi
 done
 
 if [ -z "$CFG_DIR" ]; then
   echo "ERROR: Could not find a KiCad configuration directory under:"
-  echo "  $CONFIG_BASE/{9.0,8.0,7.0,6.0}"
+  echo "  $CONFIG_BASE/<version> (e.g. $CONFIG_BASE/10.0)"
   echo "Open KiCad at least once and try again."
   exit 1
 fi
