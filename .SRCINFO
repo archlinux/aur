@@ -1,0 +1,26 @@
+pkgbase = par_tui-bin
+	pkgdesc = Terminal interface for Arch Linux updates with selective package exclusion
+	pkgver = 0.2.1
+	pkgrel = 1
+	url = https://github.com/ry2x/par_tui
+	arch = x86_64
+	license = MIT OR Apache-2.0
+	depends = glibc
+	depends = libgcc
+	depends = pacman
+	depends = pacman-contrib
+	depends = paru
+	depends = sudo
+	depends = which
+	provides = par_tui
+	conflicts = par_tui
+	source = LICENSE-MIT-0.2.1::https://github.com/ry2x/par_tui/raw/v0.2.1/LICENSE-MIT
+	source = LICENSE-APACHE-0.2.1::https://github.com/ry2x/par_tui/raw/v0.2.1/LICENSE-APACHE
+	source = README-0.2.1::https://github.com/ry2x/par_tui/raw/v0.2.1/README.md
+	sha256sums = 8eaab2882db174c9643ea8b64c587a1d69adc9326d8376973610a281d61c1611
+	sha256sums = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+	sha256sums = 4d2e8a2ef15193d8546f4a165cdbbf1d449f0f817a836695c6cbf9293f952ece
+	source_x86_64 = par_tui-0.2.1::https://github.com/ry2x/par_tui/releases/download/v0.2.1/par_tui
+	sha256sums_x86_64 = fd9d773027a5c598dd7dc7c19ad6ec54370797bca12cda9398d790ac9e0104fd
+
+pkgname = par_tui-bin
