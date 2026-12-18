@@ -1,6 +1,6 @@
 pkgbase = meo-settings-beta
 	pkgdesc = Meo Settings application for MeoArch (Beta channel)
-	pkgver = 0.3.1beta3
+	pkgver = 0.3.1beta4
 	pkgrel = 1
 	url = https://github.com/QwQdoge/MeoSettings
 	arch = x86_64
@@ -22,9 +22,9 @@ pkgbase = meo-settings-beta
 	depends = kcoreaddons
 	depends = ki18n
 	depends = solid
-	provides = meo-settings=0.3.1beta3
+	provides = meo-settings=0.3.1beta4
 	conflicts = meo-settings
-	source = MeoSettings-daff939ecfde3964715bca73a1f22195d38b1840.tar.gz::https://codeload.github.com/QwQdoge/MeoSettings/tar.gz/daff939ecfde3964715bca73a1f22195d38b1840
-	sha256sums = 7a317768b0ab8bb6dd81666e4bba8124c5c4c406741365beaa1716b6bbac85e7
+	source = MeoSettings-a0cd441a8478ec9522e22afbc8292281c0d419c3.tar.gz::https://codeload.github.com/QwQdoge/MeoSettings/tar.gz/a0cd441a8478ec9522e22afbc8292281c0d419c3
+	sha256sums = 5c5f159030c8a76953eaa6f967a792723e78217b8635dcb396f5c082451590a2
 
 pkgname = meo-settings-beta
