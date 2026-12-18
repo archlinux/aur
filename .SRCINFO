@@ -1,6 +1,6 @@
 pkgbase = ghpill-bin
 	pkgdesc = GitHub pull requests, reviews and workflow runs as a Waybar pill with a fuzzel picker
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/polarn/ghpill
 	license = Apache-2.0
@@ -13,10 +13,10 @@ pkgbase = ghpill-bin
 	conflicts = ghpill
 	provides = ghpill
 	arch = aarch64
-	source_aarch64 = ghpill-bin_0.2.0_aarch64.tar.gz::https://github.com/polarn/ghpill/releases/download/v0.2.0/ghpill_Linux_arm64.tar.gz
-	sha256sums_aarch64 = adcb080cf4fd19c7020f4bf38630160f0ec471e6326120409aed0d377d217894
+	source_aarch64 = ghpill-bin_0.3.0_aarch64.tar.gz::https://github.com/polarn/ghpill/releases/download/v0.3.0/ghpill_Linux_arm64.tar.gz
+	sha256sums_aarch64 = b3f6c5e2e4ecab4bbb2bfa4c968c5774d2ccd76549d4cf9be5675e412ded3094
 	arch = x86_64
-	source_x86_64 = ghpill-bin_0.2.0_x86_64.tar.gz::https://github.com/polarn/ghpill/releases/download/v0.2.0/ghpill_Linux_x86_64.tar.gz
-	sha256sums_x86_64 = 7ff59a8161c6eb08c5ccd0f9d33532dcf51f4a7cb9b6c99952f5cafce445a4ad
+	source_x86_64 = ghpill-bin_0.3.0_x86_64.tar.gz::https://github.com/polarn/ghpill/releases/download/v0.3.0/ghpill_Linux_x86_64.tar.gz
+	sha256sums_x86_64 = 382a8bae2e5918895bac40eef32dd9756bc22a510f534d2fd1592abd96ca552c
 	
 pkgname = ghpill-bin
