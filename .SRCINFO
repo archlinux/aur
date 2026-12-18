@@ -1,6 +1,6 @@
 pkgbase = projen
 	pkgdesc = Define and maintain complex project configuration through code. Synthesizes project configuration files from a well-typed definition written in JavaScript.
-	pkgver = 0.105.39
+	pkgver = 0.105.40
 	pkgrel = 1
 	url = https://github.com/projen/projen/
 	arch = any
@@ -10,8 +10,8 @@ pkgbase = projen
 	depends = nodejs
 	optdepends = bash-completion: Bash completion
 	optdepends = zsh: zsh completion
-	noextract = projen-0.105.39.tgz
-	source = https://registry.npmjs.org/projen/-/projen-0.105.39.tgz
-	sha256sums = 3bbe49747c05fe5f595cd06fd48ed2b025b25f10769d748b37565c24e19f9775
+	noextract = projen-0.105.40.tgz
+	source = https://registry.npmjs.org/projen/-/projen-0.105.40.tgz
+	sha256sums = ecbe032d26447c60b23345223fe2ebc21bceb620919aa437fc25e6708b9f6081
 
 pkgname = projen
