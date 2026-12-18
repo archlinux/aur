@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=zerolang-bin
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="The Programming Language for Agents"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/vercel-
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/zero-linux-x64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/zero-linux-arm64")
 sha256sums=('6bbf26264f5a7a1cc2c15a85a1c99ce50322c5a270cfaaaba548987f07f1ae04')
-sha256sums_x86_64=('c7516ee7ea788b9a4885af9b3219a30911c0c9af3baeecddf5265f7a315d0fa0')
-sha256sums_aarch64=('17037431616e3ea7a2a6d56e8e2f7bb51077bdd0782c6eae086ca920f12bc3c0')
+sha256sums_x86_64=('80cee48f2e0a8943415c27e5d32d8820c52cb12dec40989b261b711c937e75cc')
+sha256sums_aarch64=('59e0328476a91be9dff331b6004213960b5d54d56e6c470f4133500f85ba76e9')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/zero"
