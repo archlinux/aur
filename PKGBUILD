@@ -1,27 +1,24 @@
 # Maintainer: Shi Yanling <sylphenix@outlook.com>
 
 pkgname=sff
-pkgver=1.3
+pkgver=1.4
 pkgrel=1
 pkgdesc='Simple and fast terminal file manager'
 arch=('x86_64')
 url='https://codeberg.org/sylphenix/sff'
 license=('BSD-2-Clause')
-depends=('ncurses')
+depends=()
 optdepends=(
   'xdg-utils: file opening with default application'
-  '7zip: additional archive format support'
-  'fzf: fuzzy file search'
-  'chafa: image preview'
-  'poppler: PDF thumbnail generation'
-  'ffmpegthumbnailer: video thumbnail generation'
+  '7zip: additional archive formats support'
+  'fzf: fast file search'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz")
-sha256sums=('80736c30fe0150cec98afce2dae835cc5e0e3944d2ed1a618490ea78213b71de')
+sha256sums=('b830d30fc0110345a3305e8dd6250dfd8d5e2b05463e7d3da92f062f638d3fdb')
 
 build() {
   cd "${pkgname}"
-  make CFLAGS="${CFLAGS} -std=c11" LDFLAGS="${LDFLAGS} -lncursesw"
+  make CFLAGS="${CFLAGS} -std=c11" LDFLAGS="${LDFLAGS}"
 }
 
 package() {
