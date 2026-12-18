@@ -111,3 +111,11 @@ pre_remove() {
     systemctl disable --now irlume-reconcile.timer 2>/dev/null || true
     systemctl disable --now irlume-reconcile.service 2>/dev/null || true
 }
+
+post_remove() {
+    # Drop derived host-local prepacked ONNX weights (ADR-0047) on package
+    # removal so ~950 MiB is not orphaned; upgrades run post_upgrade instead.
+    if [ -d /var/cache/irlume ]; then
+        rm -rf /var/cache/irlume
+    fi
+}
