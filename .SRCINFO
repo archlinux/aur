@@ -9,6 +9,7 @@ pkgbase = pig-appimage-manager
 	makedepends = ninja
 	makedepends = clang
 	depends = gtkmm-4.0
+	depends = tomlplusplus
 	source = git+https://github.com/ryanmferreira/pig-appimage-manager.git
 	sha256sums = SKIP
 

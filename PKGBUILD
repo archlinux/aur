@@ -6,13 +6,13 @@ pkgdesc="AppImage manager written in C++ and gtkmm-4.0 (development version)"
 arch=('x86_64')
 url="https://github.com/ryanmferreira/pig-appimage-manager"
 license=('GPL-3.0-or-later')
-depends=('gtkmm-4.0')
+depends=('gtkmm-4.0' 'tomlplusplus')
 makedepends=('cmake' 'ninja' 'clang')
 
 source=("git+$url.git")
 sha256sums=('SKIP')
 
-# One day, I will create a stable release and a -git package, but for now, this is the only way to get the latest version of pig-appimage-manager.
+# One day, I will create a stable release and a "-git package, but for now, this is the only way to get the latest version of pig-appimage-manager.
 # conflicts=('pig-appimage-manager')
 # provides=('pig-appimage-manager')
 
