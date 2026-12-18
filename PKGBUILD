@@ -9,7 +9,7 @@
 # you want a fully verifiable source build.
 
 pkgname=veshell-bin
-pkgver=0.2.10
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="An innovative Not-Desktop environment for Linux built with Flutter and Rust"
 arch=('x86_64')
@@ -22,6 +22,7 @@ depends=(
   'libdisplay-info' 'wayland'
   'pipewire' 'libpulse'
   'gst-plugins-base' 'gst-plugins-base-libs' 'gst-plugins-good'
+  'gtk4' 'webkitgtk-6.0'
   'dbus' 'upower' 'polkit' 'pam'
   'xorg-xwayland' 'xdg-desktop-portal' 'xdg-utils'
 )
@@ -37,11 +38,11 @@ backup=('etc/pam.d/veshell' 'etc/pam.d/veshell-fingerprint')
 provides=('veshell' 'wayland-compositor')
 conflicts=('veshell' 'veshell-git')
 
-source=("veshell-0.2.10-x86_64.tar.zst::https://github.com/free-explorers/veshell-packaging/releases/download/v0.2.10/veshell-0.2.10-x86_64.tar.zst")
-sha256sums=('43c11a8577ea535390d11d4585b720c1aefafd91e6208c1c8f1642ec1419f5e6')
+source=("veshell-0.3.0-x86_64.tar.zst::https://github.com/free-explorers/veshell-packaging/releases/download/v0.3.0/veshell-0.3.0-x86_64.tar.zst")
+sha256sums=('5e9475998a635a029c8b828e4c6c6b57cd92340109bc57f891b550a917214424')
 
 package() {
-  bsdtar -xf "$srcdir/veshell-0.2.10-x86_64.tar.zst" -C "$pkgdir"
+  bsdtar -xf "$srcdir/veshell-0.3.0-x86_64.tar.zst" -C "$pkgdir"
   install -Dm644 "$pkgdir/usr/share/licenses/veshell/LICENSE" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE" 2>/dev/null || true
 }

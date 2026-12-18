@@ -1,6 +1,6 @@
 pkgbase = veshell-bin
 	pkgdesc = An innovative Not-Desktop environment for Linux built with Flutter and Rust
-	pkgver = 0.2.10
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/free-explorers/veshell
 	arch = x86_64
@@ -24,6 +24,8 @@ pkgbase = veshell-bin
 	depends = gst-plugins-base
 	depends = gst-plugins-base-libs
 	depends = gst-plugins-good
+	depends = gtk4
+	depends = webkitgtk-6.0
 	depends = dbus
 	depends = upower
 	depends = polkit
@@ -42,7 +44,7 @@ pkgbase = veshell-bin
 	conflicts = veshell-git
 	backup = etc/pam.d/veshell
 	backup = etc/pam.d/veshell-fingerprint
-	source = veshell-0.2.10-x86_64.tar.zst::https://github.com/free-explorers/veshell-packaging/releases/download/v0.2.10/veshell-0.2.10-x86_64.tar.zst
-	sha256sums = 43c11a8577ea535390d11d4585b720c1aefafd91e6208c1c8f1642ec1419f5e6
+	source = veshell-0.3.0-x86_64.tar.zst::https://github.com/free-explorers/veshell-packaging/releases/download/v0.3.0/veshell-0.3.0-x86_64.tar.zst
+	sha256sums = 5e9475998a635a029c8b828e4c6c6b57cd92340109bc57f891b550a917214424
 
 pkgname = veshell-bin
