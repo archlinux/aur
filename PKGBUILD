@@ -1,21 +1,21 @@
 pkgname=tlstunnel
-pkgver=0.3.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc='A TLS reverse proxy'
 arch=('x86_64')
-url="https://sr.ht/~emersion/tlstunnel"
+url='https://codeberg.org/emersion/tlstunnel'
 license=('MIT')
 makedepends=('go' 'scdoc')
 conflicts=('tlstunnel-git')
 source=(
-  "https://git.sr.ht/~emersion/tlstunnel/refs/download/v$pkgver/tlstunnel-$pkgver.tar.gz"
-  "https://git.sr.ht/~emersion/tlstunnel/refs/download/v$pkgver/tlstunnel-$pkgver.tar.gz.sig"
+  "https://codeberg.org/emersion/tlstunnel/releases/download/v$pkgver/tlstunnel-$pkgver.tar.gz"
+  "https://codeberg.org/emersion/tlstunnel/releases/download/v$pkgver/tlstunnel-$pkgver.tar.gz.sig"
   'tlstunnel.service'
   'tlstunnel.tmpfiles'
   'tlstunnel.sysusers'
 )
 validpgpkeys=("34FF9526CFEF0E97A340E2E40FDE7BE0E88F5E48")
-sha256sums=('409eafb46e86903293ab9b1ca94e7fe14fa2621c9bb86e7a150484e5073ffe07'
+sha256sums=('0ecb9e755203c712752324d04c1446964beb4f1a9c99d80899a2f4a4959f938f'
             'SKIP'
             'a298eb15cef1253c235c89e670a01f2ef9eb09276b0661c7b265cfd8bf43326a'
             '4a891acfb64531c8ff3a9b1d596df749614d89dd4edd4571f683b71c7c31a5a6'
