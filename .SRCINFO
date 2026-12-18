@@ -1,6 +1,6 @@
 pkgbase = moai-adk-bin
 	pkgdesc = Spec-driven agentic development harness for Claude Code
-	pkgver = 4.2651.0
+	pkgver = 4.2651.2
 	pkgrel = 1
 	url = https://github.com/modu-ai/moai-adk
 	arch = x86_64
@@ -10,11 +10,11 @@ pkgbase = moai-adk-bin
 	provides = moai-adk
 	conflicts = moai-adk
 	options = !debug
-	source = moai-adk-bin-4.2651.0-LICENSE::https://raw.githubusercontent.com/modu-ai/moai-adk/moai-adk-v4.2651.0/LICENSE
-	source = moai-adk-bin-4.2651.0-README.md::https://raw.githubusercontent.com/modu-ai/moai-adk/moai-adk-v4.2651.0/README.md
+	source = moai-adk-bin-4.2651.2-LICENSE::https://raw.githubusercontent.com/modu-ai/moai-adk/moai-adk-v4.2651.2/LICENSE
+	source = moai-adk-bin-4.2651.2-README.md::https://raw.githubusercontent.com/modu-ai/moai-adk/moai-adk-v4.2651.2/README.md
 	sha256sums = 955dae34deb3b002225a6e3fee61c7b7570b289a8a6957f78cf8cf4da2102707
-	sha256sums = a1f03a35248cc9a61a1a84f3bf880f8b64381c90acbe6dd493f0b6f2255fa1b8
-	source_x86_64 = moai-adk-bin-4.2651.0-x86_64.tar.xz::https://github.com/modu-ai/moai-adk/releases/download/moai-adk-v4.2651.0/moai-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = f9c0eaee7660f54e8ea4dc1ce05fd44d426e8d552580bc260aae0d7577f17183
+	sha256sums = 4c2dc530395cc303792f779f870e7319054da18c4dc5b30a1272507cee5c4f6d
+	source_x86_64 = moai-adk-bin-4.2651.2-x86_64.tar.xz::https://github.com/modu-ai/moai-adk/releases/download/moai-adk-v4.2651.2/moai-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 046582a14d8416c206803e5fcb400ea2a100ef09e677343992b035b9c57353bb
 
 pkgname = moai-adk-bin
