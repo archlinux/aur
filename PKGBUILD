@@ -1,7 +1,7 @@
 # Maintainer: Daniel Azevedo <daniazevedo77@posteo.net>
 
 pkgname=utumno
-pkgver=0.5.3
+pkgver=0.5.4
 pkgrel=1
 pkgdesc="Quickshell desktop shell for Wayland compositors (bar, launcher, dashboard, greeter)"
 arch=('any')
@@ -27,7 +27,7 @@ optdepends=(
   'xorg-xinit: X11 sessions from the greeter (startx)'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('6f9d0b7a2940fb9383034c1fb7258388a501cc78e717f9822fadcc82bbbc6c2d')
+sha256sums=('88fd015ba788d3e6cf7558ed922012d6904ec64d86b2effd0088aacaa4e218ff')
 
 package() {
     cd "$pkgname-$pkgver"
