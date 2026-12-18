@@ -2,19 +2,19 @@
 # Maintainer: RoiArthurB
 # Contributor: RoiArthurB
 pkgname=gama-platform
-pkgver='2025.06.4'
+pkgver='2026.12.1'
 pkgrel=1
 pkgdesc="GAMA is a modeling and simulation development environment for building spatially explicit agent-based simulations."
 arch=('x86_64')
 url="https://gama-platform.org"
 license=('GPL-3')
-depends=('jdk21-openjdk')
+depends=('jdk25-openjdk')
 replaces=('gama-platform')
 conflicts=('gama-platform-jdk')
 options=('!strip' '!emptydirs')
 install=${pkgname}.install
 source_x86_64=("https://github.com/gama-platform/gama/releases/download/${pkgver}/GAMA_${pkgver}_Linux.deb")
-sha512sums_x86_64=('4dfbe80cca62d8dfbd8582520aa4bbf257fc524ebcd94d260f09f5fb79abfec50c2b9d2a6030dc9ed0991ae2fdad1752685fc0084cc364cff46689397036f8bc')
+sha512sums_x86_64=('733dd1169c57572494c860c5f2fe4fbf4770145002d5ad5849aa5ebcd3db811ba6ce3eea67e22482c32aca13ba2692df7310c6d972741c027c58e8a96a5172ac')
 
 package(){
 
