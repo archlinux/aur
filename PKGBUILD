@@ -2,8 +2,8 @@
 # Contributor: venhal <1138706183@qq.com>
 
 pkgname=ctyun-clouddesk-bin
-pkgver=4.1.0.1346
-pkgrel=2
+pkgver=4.1.4.234
+pkgrel=1
 pkgdesc="天翼云电脑 Linux 客户端（Public）"
 arch=('x86_64')
 url="https://www.ctyun.cn/products/cloudcomputer"
@@ -23,9 +23,9 @@ depends=(
   'xz' 'zlib'
 )
 
-source=("${pkgname}-${pkgver}.deb::https://desk.ctyun.cn/desktop/software/clientsoftware/download/7996be544023a0e2432281e1363f9fe2"
+source=("${pkgname}-${pkgver}.deb::https://desk.ctyun.cn/desktop/software/clientsoftware/download/a24635a7fb271f56f778f39cc2df99c8"
         'ctyun-clouddesk' 'ctyunclouddeskpublic.conf' 'LICENSE')
-sha256sums=('61840ae48b70133844327c400da6f25fab1bf7f477225fccb319ff14df19f18a'
+sha256sums=('40db4688d195276c039c1484fd4e7d1189e50d6693ed2b524d650f9dac395990'
             '3688a27a5fa9ab62304f65f4842164fd2a75b4b78b746c617f3ba21165234911'
             '755c30a9b9fdd21a5ca1ce6eeee25b139e705af4acc88835bc1ffb1db292ca72'
             '1d68fcad5c0989b4a28631cf48f32eeba6fddd88a277b4603a09f183eaea7d34')
