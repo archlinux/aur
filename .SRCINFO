@@ -1,6 +1,6 @@
 pkgbase = timewall-bin
 	pkgdesc = Apple dynamic HEIF wallpapers on GNU/Linux
-	pkgver = 2.1.0
+	pkgver = 2.1.3
 	pkgrel = 1
 	url = https://github.com/bcyran/timewall
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = timewall-bin
 	depends = libheif
 	provides = timewall
 	conflicts = timewall
-	source = https://github.com/bcyran/timewall/releases/download/2.1.0/timewall-2.1.0-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums = b3ef6acaa6e35048a429d52a50d2703130a30010f23f6b43b2028b490e3350a3
+	source = https://github.com/bcyran/timewall/releases/download/2.1.3/timewall-2.1.3-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums = ccc23b3172a42d4d243f4554e66ccf0062d4ea6cd45b10e5a20043ea931a0a1f
 
 pkgname = timewall-bin
