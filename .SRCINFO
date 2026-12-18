@@ -1,6 +1,6 @@
 pkgbase = rift-clipboard-bin
 	pkgdesc = Lightweight multi-format clipboard manager for Wayland
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/hyperpuncher/rift
 	install = rift.install
@@ -8,13 +8,15 @@ pkgbase = rift-clipboard-bin
 	arch = aarch64
 	license = MIT
 	depends = glibc
-	depends = libgcc
-	provides = rift
+	provides = rift-clipboard=0.4.0
+	provides = rift=0.4.0
+	conflicts = rift-clipboard
 	conflicts = rift
-	conflicts = rift-bin
-	source_x86_64 = rift-clipboard-bin-0.3.0-linux-x64.tar.gz::https://github.com/hyperpuncher/rift/releases/download/v0.3.0/rift-linux-x64.tar.gz
-	sha256sums_x86_64 = 9938e533e72a3181e24e2d0cacb17c7a6cebc1101d4528081f460e7148e4b7bd
-	source_aarch64 = rift-clipboard-bin-0.3.0-linux-arm64.tar.gz::https://github.com/hyperpuncher/rift/releases/download/v0.3.0/rift-linux-arm64.tar.gz
-	sha256sums_aarch64 = 4284a66fa2acf8fa9ce3f51128e048751c87d8e4f177988f7aca602b16e28683
+	options = !strip
+	options = !debug
+	source_x86_64 = rift-clipboard-bin-0.4.0-linux-x64.tar.gz::https://github.com/hyperpuncher/rift/releases/download/v0.4.0/rift-linux-x64.tar.gz
+	sha256sums_x86_64 = bc7416f437cd8c27f9391c00590a0056a038a8aed9b6b62f91d216f8e38f41b7
+	source_aarch64 = rift-clipboard-bin-0.4.0-linux-arm64.tar.gz::https://github.com/hyperpuncher/rift/releases/download/v0.4.0/rift-linux-arm64.tar.gz
+	sha256sums_aarch64 = 2eb43500ffce78adddc3e12d4f458372dab2ac7e1e2fc19a991bb5d83a103cb1
 
 pkgname = rift-clipboard-bin
