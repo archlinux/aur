@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=babysmash-bin
-pkgver=4.4.0
+pkgver=4.5.0
 pkgrel=1
 pkgdesc="Keyboard-smashing game for small kids"
 arch=('x86_64')
@@ -15,7 +15,7 @@ _dl="${url}/releases/download/v${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/shanselman/babysmash/v${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/BabySmash-linux-x64.tar.gz")
 sha256sums=('85da954b2126bf58d365bdfe5a6c8b2c42eab93465417be1e046bac87a87d253')
-sha256sums_x86_64=('ef610df3e46b8646d2469592a76f1e829e4943a69929b7fbc2c838c2028db0ae')
+sha256sums_x86_64=('aa52cc0525440d6566346077979312e4719badab270e985a7ad26e836a4b6027')
 
 package() {
   install -Dm755 "./babysmash" "${pkgdir}/usr/bin/babysmash"
