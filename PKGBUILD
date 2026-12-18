@@ -6,7 +6,7 @@
 _pkgname=sunsama
 
 pkgname="${_pkgname}"-appimage
-pkgver=3.5.27
+pkgver=3.5.28
 pkgrel=1
 pkgdesc="The daily planner for elite professionals. Organize everything you need to do today in one place. Tasks, meetings, emails, you name it."
 arch=('x86_64')
@@ -17,7 +17,7 @@ options=(!strip)
 _appimage="${pkgname}-${pkgver}.AppImage"
 source_x86_64=("${_appimage}::https://desktop.sunsama.com/linux/appImage/x64")
 noextract=("${_appimage}")
-sha256sums_x86_64=('4f4739ca920aa0d890a4a6ac564caca5cc1a2e5e7c04b5a167fa4fd7fd165585')
+sha256sums_x86_64=('8c7c5f91cfc35bd07c8077163ec5570fd72167f00add07d19d4a92815efa7fc3')
 
 prepare() {
     chmod +x "${_appimage}"
