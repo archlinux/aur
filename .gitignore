@@ -1,3 +1,5 @@
-hpsahba-git
-pkg
-src
+*
+
+!.gitignore
+!.SRCINFO
+!PKGBUILD

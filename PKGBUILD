@@ -1,13 +1,13 @@
-# Maintainer: Fermín Olaiz <ferminolaiz@gmail.com>
+# Maintainer: Fermín Olaiz <fermin@olaiz.net>
 
 pkgname=hpsahba-git
 pkgver=r41.0a57a52
-pkgrel=3
+pkgrel=4
 pkgdesc="Tool to enable/disable HBA mode on some HP Smart Array controllers"
 arch=('x86_64')
 url="https://github.com/im-0/hpsahba"
-license=('GPL-2.0')
-depends=()
+license=('GPL-2.0-only')
+depends=('glibc')
 makedepends=(git pandoc)
 provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
@@ -21,13 +21,12 @@ pkgver() {
 
 build() {
 	cd "${srcdir}/${pkgname}"
-	make
+	make CFLAGS="${CPPFLAGS} ${CFLAGS}" LDFLAGS="${LDFLAGS}"
 	gzip hpsahba.8
 }
 
 package() {
 	cd "${srcdir}/${pkgname}"
-	echo $pkgdir $srcdir
 	install -D hpsahba -t "${pkgdir}/usr/bin/"
-	install -D hpsahba.8.gz -t "${pkgdir}/usr/share/man/man8/"
+	install -Dm644 hpsahba.8.gz -t "${pkgdir}/usr/share/man/man8/"
 }
