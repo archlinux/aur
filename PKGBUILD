@@ -8,24 +8,26 @@
 # signed release tag. When the pacman hook recommends a rebuild, use the split package it names
 # (for example yay -S --rebuild plasma-fusion-navigation). The widget style needs plain Qt and
 # KConfig release numbers and a compatible KDE Frameworks series. Otherwise the login check
-# uses Breeze. Running plasma-fusion update can restore the decoration before a rebuild.
+# uses Breeze. The window decoration needs plain KDecoration and Qt release numbers matching
+# its build; otherwise the login check uses the Aurorae (or Breeze) title bars even after
+# plasma-fusion update.
 # Setup and login require the navigation build to match the installed KWin's upstream version
 # exactly. Setup also checks the running KWin before loading the effect. The effect stays idle
 # if that version differs or the compositor lacks the required offscreen opacity capability.
 pkgbase=plasma-fusion
 pkgname=(plasma-fusion plasma-fusion-decoration plasma-fusion-settings plasma-fusion-navigation plasma-fusion-quicklook
          plasma-fusion-copytext plasma-fusion-style)
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="Plasma Fusion desktop for KDE Plasma 6"
 arch=(x86_64)
 url="https://github.com/archledger/plasma-fusion"
-license=('GPL-2.0-or-later' 'CC-BY-SA-4.0' 'OFL-1.1')
+license=('GPL-2.0-or-later' 'LGPL-2.0-or-later' 'CC-BY-SA-4.0' 'CC0-1.0' 'OFL-1.1')
 makedepends=(git python python-pillow python-numpy pyside6 qt6-shadertools qt6-tools gettext librsvg libxml2
              desktop-file-utils cmake ninja extra-cmake-modules qt6-base qt6-declarative kwin
              kdecoration plasma-activities kcoreaddons kconfig kconfigwidgets kglobalaccel ki18n
-             kwindowsystem kpackage kcolorscheme kcmutils kio kdbusaddons kservice vulkan-headers libepoxy libdrm
-             plasma-workspace plasma-desktop plasma5support systemsettings layer-shell-qt tesseract)
+             kwindowsystem kpackage kcolorscheme kcmutils kio kdbusaddons kservice libarchive vulkan-headers libepoxy libdrm
+             plasma-workspace plasma-desktop plasma5support systemsettings layer-shell-qt tesseract zxing-cpp)
 source=("plasma-fusion::git+https://github.com/archledger/plasma-fusion.git#tag=v${pkgver}?signed")
 sha256sums=('SKIP')
 validpgpkeys=('F35053398E3C80FE20891B82C10B8492BD7F30C6') # Wisbendji Fimerlus (release key)
@@ -78,10 +80,11 @@ package_plasma-fusion() {
   bash packaging/install-tree.sh --stage "$srcdir/stage" --plymouth "$srcdir/plymouth/plasma-fusion" \
     --sddm "$srcdir/sddm/plasmafusion" --destdir "$pkgdir" --prefix /usr --libexecdir /usr/lib
   install -d "$pkgdir/usr/share/plasma-fusion/built-against"
-  # After a kwin or kdecoration upgrade: which compiled part needs a rebuild.
+  # After a kwin, kdecoration, qt6-base or kconfig upgrade: which compiled part needs a rebuild.
   install -Dm0644 packaging/arch/plasma-fusion-rebuild.hook -t "$pkgdir/usr/share/libalpm/hooks/"
   install -Dm0755 packaging/arch/plasma-fusion-rebuild -t "$pkgdir/usr/share/libalpm/scripts/"
-  install -Dm0644 LICENSES/GPL-2.0-or-later.txt LICENSES/CC-BY-SA-4.0.txt \
+  install -Dm0644 LICENSES/GPL-2.0-or-later.txt LICENSES/LGPL-2.0-or-later.txt \
+    LICENSES/CC-BY-SA-4.0.txt LICENSES/CC0-1.0.txt \
     "$pkgdir"/usr/share/fonts/plasma-fusion/OFL-*.txt -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
 
@@ -101,18 +104,21 @@ package_plasma-fusion-settings() {
 }
 
 package_plasma-fusion-navigation() {
-  license=('GPL-2.0-or-later')
+  license=('GPL-2.0-or-later' 'LGPL-2.0-or-later')
   pkgdesc="Plasma Fusion tablet navigation gestures (KWin effect; rebuild after every kwin update)"
   depends=("plasma-fusion=$pkgver" kwin plasma-activities kconfigwidgets kglobalaccel ki18n kcoreaddons
            kwindowsystem qt6-declarative gcc-libs glibc)
   DESTDIR="$pkgdir" cmake --install "$srcdir/build-navigation"
+  install -Dm0644 "$srcdir/plasma-fusion/LICENSES/GPL-2.0-or-later.txt" \
+    "$srcdir/plasma-fusion/LICENSES/LGPL-2.0-or-later.txt" \
+    -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
 
 package_plasma-fusion-quicklook() {
   license=('GPL-2.0-or-later')
   pkgdesc="Plasma Fusion Quick Look: preview files without opening them (Space in Dolphin)"
   depends=("plasma-fusion=$pkgver" kio kdbusaddons kservice kwindowsystem ki18n kcoreaddons kirigami
-           qqc2-desktop-style syntax-highlighting qt6-declarative qt6-multimedia qt6-base gcc-libs glibc)
+           qqc2-desktop-style syntax-highlighting libarchive qt6-declarative qt6-multimedia qt6-base gcc-libs glibc)
   # Arch ships Qt PDF inside qt6-webengine; without it a PDF shows its thumbnail.
   optdepends=('qt6-webengine: PDF pages'
               'kio-extras: thumbnails of other files'
@@ -125,8 +131,8 @@ package_plasma-fusion-quicklook() {
 
 package_plasma-fusion-copytext() {
   license=('GPL-2.0-or-later')
-  pkgdesc="Plasma Fusion copy text: its own selection overlay (instead of Spectacle's)"
-  depends=("plasma-fusion=$pkgver" layer-shell-qt ki18n qt6-declarative qt6-base tesseract gcc-libs glibc)
+  pkgdesc="Plasma Fusion copy text: its own selection overlay (OCR, pin, color picker, QR)"
+  depends=("plasma-fusion=$pkgver" layer-shell-qt kconfig ki18n qt6-declarative qt6-base tesseract zxing-cpp gcc-libs glibc)
   DESTDIR="$pkgdir" cmake --install "$srcdir/build-copytext"
 }
 
