@@ -5,9 +5,9 @@
 # aarch64 tester: Irissman    <irissman@probus.ca>
 # armv7h tester: kauron
 pkgname=duplicati-beta-bin
-pkgver=2.4.2.0
-pkgrel=2
-_date=2026-12-05
+pkgver=2.4.2.1
+pkgrel=1
+_date=2026-12-16
 _branch=beta
 pkgdesc="A free backup client that securely stores encrypted, incremental, compressed backups on cloud storage services and remote file servers"
 url="http://duplicati.com"
@@ -41,8 +41,8 @@ sha256sums=('fbc76396405c645a3b9b7f00973540d4824f0cf634fa8369c6dfe2dd711cb38c'
             'b9389b399467f3e02aa8e76bb98f6efbca1166fbc4d0bdf939493f8403462959'
             '173462a64fc5eaca287bf4b0b082206ea0e99edf846dc84487d73a0b14d8ef76'
             'bdd48fd1bdce9fd0181ed018acc494c875a8a42ab6fe3a17eb6a29fecf0d2451')
-sha256sums_x86_64=('6bd2e21805762b7bbe4bb9bcd3105ab391c65d50b73a956a127ec3681261afb1')
-sha256sums_aarch64=('92d0076158cd1de949e1b67ed5a076b008d90dddf660303346f849490720281d')
+sha256sums_x86_64=('388ac7e41c718ecc8859f8dc9a11ab6840779e92c819daffbd5ef2799a8e2d91')
+sha256sums_aarch64=('8248a8343d293af9d38838c4606d35882a9b6a958c0ee1acd80ba044b8cad2b9')
 
 arch=('x86_64' 'aarch64')
 depends=()
