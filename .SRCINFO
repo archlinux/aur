@@ -1,6 +1,6 @@
 pkgbase = renovate
 	pkgdesc = Automated dependency update tool
-	pkgver = 45.41.3
+	pkgver = 45.43.1
 	pkgrel = 1
 	url = https://github.com/renovatebot/renovate
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = renovate
 	makedepends = semver
 	depends = nodejs>=24.11.0
 	depends = nodejs<27
-	source = renovate-45.41.3.tar.gz::https://github.com/renovatebot/renovate/archive/45.41.3.tar.gz
-	sha256sums = db68eb4934bdd843f8979e2d5595f07a1404590703cc4c4349cbbdd2e86e8fef
+	source = renovate-45.43.1.tar.gz::https://github.com/renovatebot/renovate/archive/45.43.1.tar.gz
+	sha256sums = 2c5136ddc758c6bdc5ed9d147da5409fdf2407bea26b619603a5b520119af812
 
 pkgname = renovate
