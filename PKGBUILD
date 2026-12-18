@@ -12,7 +12,7 @@
 # suffix and may run ahead of the Debian version.
 
 pkgname=mx-cleanup
-pkgver=26.11
+pkgver=26.12
 pkgrel=1
 pkgdesc="GUI for system cleanup and maintenance"
 arch=('x86_64' 'i686')
@@ -25,11 +25,12 @@ makedepends=('cmake' 'ninja' 'qt6-tools')
 # so arch/mx-cleanup.install is a copy of the one in the repository root.
 install=mx-cleanup.install
 
-source=("https://github.com/MX-Linux/mx-cleanup/archive/refs/tags/26.11.tar.gz")
-sha256sums=('abc618b018fa7eedbe9d3805447f5e82b30ee26b8e624bd7f49ed6dce0ce0c80')
+source=("https://github.com/MX-Linux/mx-cleanup/archive/refs/tags/26.12.tar.gz")
+sha256sums=('12274b5d3b3f78268746ef760ef0e2bd31808966bff1ef02ab0d38ed280b3adc')
 
-# GitHub omits a leading v from numeric tags in the extracted directory.
-_srcdir="${pkgname}-${pkgver#v}"
+# dpkg-source packed this tarball from a directory called "src", so that - not
+# ${pkgname}-${pkgver} - is what it unpacks to.
+_srcdir="mx-cleanup-26.12"
 
 build() {
     cd "${srcdir}/${_srcdir}"
