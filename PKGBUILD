@@ -2,9 +2,9 @@
 # Contributor: Arthur Stuhl <ArturKauffmann@proton.me>
 
 pkgname=socialstreamninja
-pkgver=0.4.40
+pkgver=0.4.73
 pkgrel=1
-_release_tag=v0.4.40
+_release_tag=v0.4.73
 pkgdesc="Standalone version of Social Stream Ninja - Electron-based application for capturing social media streams"
 arch=('x86_64')
 provides=('socialstreamninja')
@@ -15,7 +15,7 @@ depends=('zlib' 'glibc' 'gtk3' 'nss' 'alsa-lib' 'libcups' 'mesa')
 optdepends=('noto-fonts: General-purpose font coverage' 'noto-fonts-emoji: Emoji icons' 'noto-fonts-cjk: Chinese, Japanese, and Korean text' 'qt6-base: Qt6 framework integration' 'wayland: A computer display server protocol' 'libxss: X11 screensaver extension' 'libnotify: Desktop notifications' 'libxtst: X11 testing')
 source=("${pkgname}-${pkgver}.AppImage::https://github.com/steveseguin/social_stream/releases/download/${_release_tag}/socialstreamninja_linux_v${pkgver}_x86_64.AppImage"
         "socialstreamninja.desktop")
-sha256sums=('4211ab5058bf948754683dbfb1bb388c465aa62ce51dd809b140f578683ddedd'
+sha256sums=('95be106386ffcd9be79f4bd1dc1748cc13d5f40c31f0f09775a92f5b2b4ac9c0'
             'ccfc7e5ee7217e07c94fb008f9631b1747a53d54a362841bc3f412999be611c7')
 noextract=("${pkgname}-${pkgver}.AppImage")
 options=('!strip')
