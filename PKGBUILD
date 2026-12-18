@@ -4,7 +4,7 @@ _pkgname='Prospect Mail'
 pkgver=1.3.3
 _electronversion=44
 _nodeversion=24
-pkgrel=1
+pkgrel=2
 pkgdesc="An unofficial Outlook mail desktop client powered by Electron."
 arch=(
 	'aarch64'
@@ -26,6 +26,7 @@ makedepends=(
 	'npm'
 	'git'
 	'jq'
+	'yarn'
 )
 source=(
 	"${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
@@ -77,16 +78,24 @@ _set_build_cache() {
 	export XDG_STATE_HOME="${HOME}/.local/state"
 	mkdir -p "${HOME}" "${XDG_CACHE_HOME}" "${XDG_CONFIG_HOME}" "${XDG_DATA_HOME}" "${XDG_STATE_HOME}"
 }
-_set_npm_build_env() {
+_set_yarn_build_env() {
 	_set_build_cache
-	export npm_config_cache="${HOME}/.npm_cache"
-	export COREPACK_NPM_REGISTRY="${COREPACK_NPM_REGISTRY:-${NPM_CONFIG_REGISTRY:-https://registry.npmjs.org}}"
-	export COREPACK_HOME="${HOME}/.corepack"
-	export npm_config_audit=false
-	local _nodever; _nodever=$(node -v | sed 's/^v//')
-	export npm_config_nodedir="${srcdir}/.nvm/versions/node/v${_nodever}"
-	export npm_config_registry="${NPM_CONFIG_REGISTRY:-${npm_config_registry:-https://registry.npmjs.org}}"
-	mkdir -p "${npm_config_cache}" "${COREPACK_HOME}"
+	local _p="$(_get_project_dir)" _r="${NPM_CONFIG_REGISTRY:-https://registry.yarnpkg.com}"
+	export YARN_CACHE_FOLDER="${HOME}/.yarn/cache" COREPACK_HOME="${HOME}/.corepack" npm_config_cache="${HOME}/.npm_cache" \
+		COREPACK_NPM_REGISTRY="${_r}" npm_config_registry="${_r}" YARN_NETWORK_CONCURRENCY=32
+	if [[ -f "${_p}/.yarnrc.yml" ]]; then
+		local _v; _v="$(jq -r '.packageManager // "" | sub("^yarn@";"") | split("[+ ]")[0]' "${_p}/package.json" 2>/dev/null)"
+		export YARN_GLOBAL_FOLDER="${HOME}/.yarn/berry" YARN_NODE_LINKER=node-modules YARN_NM_MODE=hardlinks-local \
+			YARN_ENABLE_GLOBAL_CACHE=false YARN_ENABLE_MIRROR=false YARN_ENABLE_SCRIPTS=true YARN_ENABLE_TELEMETRY=false \
+			YARN_HTTP_TIMEOUT=600000 YARN_HTTP_RETRY=5 YARN_NPM_REGISTRY_SERVER="${_r}"
+		[[ -n "${_v}" ]] && npm install -g "@yarnpkg/cli-dist@${_v}" --prefix "${HOME}/.yarn/install" --registry "${_r}" && export PATH="${HOME}/.yarn/install/bin:${PATH}"
+	else
+		export YARN_GLOBAL_FOLDER="${HOME}/.yarn/global" YARN_LINK_FOLDER="${HOME}/.yarn/link" YARN_TEMP_FOLDER="${HOME}/.yarn/tmp" \
+			YARN_NETWORK_TIMEOUT=600000 YARN_CHILD_CONCURRENCY="$(nproc)" YARN_FROZEN_LOCKFILE=true YARN_IGNORE_ENGINES=true \
+			YARN_PRODUCTION=false YARN_REGISTRY="${_r}"
+	fi
+	mkdir -p "${YARN_CACHE_FOLDER}" "${COREPACK_HOME}" "${npm_config_cache}" "${YARN_GLOBAL_FOLDER}"
+	[[ -f "${_p}/yarn.lock" ]] && grep -q 'registry.yarnpkg.com' "${_p}/yarn.lock" && sed -i "s|https://registry.yarnpkg.com/|${_r%/}/g" "${_p}/yarn.lock" || :
 }
 prepare() {
 	cd "$(_get_project_dir)"
