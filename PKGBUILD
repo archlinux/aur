@@ -1,6 +1,6 @@
 # Maintainer: slatkin@woims.net
 pkgname=mbv
-pkgver=0.34.0
+pkgver=0.34.1
 pkgrel=1
 pkgdesc="mpv/Emby and Audiobookshelf front-end"
 arch=('x86_64')
@@ -8,7 +8,7 @@ url="https://github.com/slatkin/mbv"
 license=('MIT' 'GPL-3.0-or-later')
 depends=('mpv' 'pipewire' 'wayland' 'libxkbcommon' 'libxkbcommon-x11' 'libxcb' 'libx11' 'fontconfig' 'vulkan-icd-loader')
 source=("${pkgname}-${pkgver}-linux-x86_64.tar.gz::https://github.com/slatkin/${pkgname}/releases/download/v${pkgver}/${pkgname}-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('0b89202d4bd32cba4b695fc1603a5420f9f79d84b231c4da0530fb1cf77c1e0d')
+sha256sums=('66b1ed5ef5d23b04095827788ac7f191b677424210b5c194c2ab94f9e06b7686')
 install=mbv.install
 
 package() {
