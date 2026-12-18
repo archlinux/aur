@@ -1,6 +1,6 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=bitwarden-bin
-pkgver=2026.11.1
+pkgver=2026.11.2
 pkgrel=1
 pkgdesc="A secure and free password manager for all of your devices."
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ source_aarch64=("https://github.com/bitwarden/clients/releases/download/desktop-
 noextract=("bit-${pkgname%-bin}_${pkgver}_arm64.tar.gz")
 sha256sums=('955ba776275f22852e50034ca83acff1e9fffea58e7ffde9f5d1b0c6f0bce79a'
             '685a3279ba62b5ea90ec279b57644da747c4a83dcb67fd41bac3c25420dbb642')
-sha256sums_x86_64=('a77faef16477aa9b8cb50df774ee5ac88db9139d02ef4d75eb09a410903bdce5')
-sha256sums_aarch64=('9775f8047d44061958d68b5d3a3030322a2f6df5f9c177a54b0840f24792ebf1')
+sha256sums_x86_64=('8b74ca4a30f2e2c0def160140484bd674179e9fcaca59c4c1bd6e36d9bce814d')
+sha256sums_aarch64=('36738fb73c5f1eac126868a64c2c8ce4eca5aafcd98e8dcbfbbe55bd20f0f5f3')
 
 package() {
   if [ "${CARCH}" == "aarch64" ]; then
