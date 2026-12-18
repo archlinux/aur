@@ -1,6 +1,6 @@
 pkgbase = gdal-libkml-filegdb
 	pkgdesc = A translator library for raster and vector geospatial data formats (with libkml and filegdb support)
-	pkgver = 3.13.3
+	pkgver = 3.13.4
 	pkgrel = 1
 	url = https://gdal.org/
 	changelog = gdal.changelog
@@ -53,9 +53,9 @@ pkgbase = gdal-libkml-filegdb
 	makedepends = zstd
 	makedepends = libaec
 	makedepends = libkml-git
-	provides = gdal=3.13.3
-	source = https://download.osgeo.org/gdal/3.13.3/gdal-3.13.3.tar.xz
-	b2sums = 21e35a6318321155df27a2c55a4ca6b98f9a724ff7c5cb68866428ba6675aa017f21de1a3f1562cf506e288e23748520c87e0184a495147eb4d91ffc0e534c72
+	provides = gdal=3.13.4
+	source = https://download.osgeo.org/gdal/3.13.4/gdal-3.13.4.tar.xz
+	b2sums = ad8196fc367e95c7583a61da68066fbe2316a72d144bc69f1f6f907a6051764e74d2e7412fcc0a0021203d57d7e3523c44394486c156ae6b2e75e27179435fc4
 
 pkgname = gdal-libkml-filegdb
 	depends = proj
@@ -76,6 +76,7 @@ pkgname = gdal-libkml-filegdb
 	depends = unixodbc
 	depends = ocl-icd
 	depends = openssl
+	depends = muparser
 	depends = pcre2
 	depends = libpng
 	depends = qhull
@@ -105,7 +106,7 @@ pkgname = gdal-libkml-filegdb
 
 pkgname = python-gdal-libkml-filegdb
 	pkgdesc = Python bindings for GDAL
-	depends = gdal-libkml-filegdb=3.13.3
+	depends = gdal-libkml-filegdb=3.13.4
 	depends = python-numpy
-	provides = python-gdal=3.13.3
+	provides = python-gdal=3.13.4
 	conflicts = python-gdal
