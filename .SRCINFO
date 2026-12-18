@@ -1,6 +1,6 @@
 pkgbase = clippy-rs-bin
 	pkgdesc = Clipboard Manager built with Rust & Typescript
-	pkgver = 1.7.17
+	pkgver = 1.7.18
 	pkgrel = 1
 	url = https://github.com/0-don/clippy
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = clippy-rs-bin
 	depends = gtk3
 	provides = clippy-rs
 	conflicts = clippy-rs
-	source = clippy-rs-bin-1.7.17.deb::https://github.com/0-don/clippy/releases/download/v1.7.17/clippy_1.7.17_amd64.deb
-	sha256sums = 71ab99951d403afe6f3b4281c2d871c7330db5bd022eeaa3536bc07859b28197
+	source = clippy-rs-bin-1.7.18.deb::https://github.com/0-don/clippy/releases/download/v1.7.18/clippy_1.7.18_amd64.deb
+	sha256sums = 30fe2de2c984e3022dc83f5cd950f9bd10dfe975915cbe67b82d94507a762f64
 
 pkgname = clippy-rs-bin
