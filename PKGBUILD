@@ -2,7 +2,7 @@
 pkgname=aviary
 pkgver=0.1.0
 pkgrel=1
-pkgdesc='Manage independent NetBird connections'
+pkgdesc='Run multiple NetBird connections at once and switch the NetBird UI between them'
 arch=('x86_64' 'aarch64')
 url='https://github.com/Fr0g-Not-Found/aviary'
 license=('MIT')

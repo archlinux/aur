@@ -1,5 +1,5 @@
 pkgbase = aviary
-	pkgdesc = Manage independent NetBird connections
+	pkgdesc = Run multiple NetBird connections at once and switch the NetBird UI between them
 	pkgver = 0.1.0
 	pkgrel = 1
 	url = https://github.com/Fr0g-Not-Found/aviary
