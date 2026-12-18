@@ -1,7 +1,7 @@
 # Maintainer: antiquete <antiquete@proton.me>
 
 pkgname=opencode-sandbox-bin
-pkgver=2.1.0
+pkgver=2.1.1
 pkgrel=1
 pkgdesc="Run OpenCode inside an isolated container (prebuilt release)"
 arch=("x86_64")
@@ -12,7 +12,7 @@ conflicts=("opencode-sandbox-git")
 depends=("bash")
 optdepends=("docker: Docker runtime" "podman: Podman runtime")
 source=("opencode-sandbox-$pkgver.tar.gz::https://github.com/Antiquete/opencode-sandbox/releases/download/v$pkgver/opencode-sandbox-$pkgver.tar.gz")
-sha256sums=("c6d4d2b2955477b5ef440dcb472e42d160a55595221b39e70b2516168a33c3f7")
+sha256sums=("5aaaf741baf880f658e7c11ab7e026b812cc61e2957a9c378b4bc3eb88511b6c")
 
 package() {
     cd "$srcdir/opencode-sandbox-$pkgver"

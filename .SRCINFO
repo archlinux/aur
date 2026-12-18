@@ -1,6 +1,6 @@
 pkgbase = opencode-sandbox-bin
 	pkgdesc = Run OpenCode inside an isolated container (prebuilt release)
-	pkgver = 2.1.0
+	pkgver = 2.1.1
 	pkgrel = 1
 	url = https://github.com/Antiquete/opencode-sandbox
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = opencode-sandbox-bin
 	optdepends = podman: Podman runtime
 	provides = opencode-sandbox
 	conflicts = opencode-sandbox-git
-	source = opencode-sandbox-2.1.0.tar.gz::https://github.com/Antiquete/opencode-sandbox/releases/download/v2.1.0/opencode-sandbox-2.1.0.tar.gz
-	sha256sums = c6d4d2b2955477b5ef440dcb472e42d160a55595221b39e70b2516168a33c3f7
+	source = opencode-sandbox-2.1.1.tar.gz::https://github.com/Antiquete/opencode-sandbox/releases/download/v2.1.1/opencode-sandbox-2.1.1.tar.gz
+	sha256sums = 5aaaf741baf880f658e7c11ab7e026b812cc61e2957a9c378b4bc3eb88511b6c
 
 pkgname = opencode-sandbox-bin
