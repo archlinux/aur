@@ -1,7 +1,7 @@
 # Maintainer: Randall Winkhart <idgr at tutanota dot com>
 
 pkgname=lyricsfinder
-pkgver=1.7.2
+pkgver=1.8.2
 pkgrel=1
 pkgdesc="A cross-platform lyrics fetcher by Mediahuman"
 arch=('x86_64')
