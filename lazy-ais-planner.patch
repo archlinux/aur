@@ -9,7 +9,19 @@
  
  from dynamo._internal.ais import op_data_errors
  from dynamo.common.ais_perf_model import engine_perf_config
-@@ -383,6 +381,8 @@
+@@ -54,4 +52,2 @@
+-_OP_DATA_ERRORS = op_data_errors()
+-
+ DEFAULT_MAX_NUM_BATCHED_TOKENS = 8192
+ DEFAULT_MAX_NUM_SEQS = 512
+@@ -186,5 +182,6 @@
+         fallback_refusal: Optional[ValueError] = None
+         fallback_data_unavailable = False
++        _OP_DATA_ERRORS = op_data_errors()
+         try:
+             ais_config = self._build_ais_config()
+             try:
+@@ -383,6 +380,8 @@
          if key != self._profile_source:
              directory = TemporaryDirectory(prefix="dynamo-ais-profile-")
              try:
@@ -18,7 +30,7 @@
                  prepared = prepare_execution_profile(
                      Path(source.root),
                      source.manifest,
-@@ -402,6 +402,8 @@
+@@ -402,6 +401,8 @@
          return self._profile_config
  
      def _build_ais_config(self) -> dict[str, Any]:
