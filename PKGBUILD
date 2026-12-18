@@ -1,6 +1,6 @@
 # Maintainer: bipin kumar <kbipinkumar@pm.me>
 pkgname=cramino
-pkgver=2.0.0
+pkgver=2.1.0
 pkgrel=1
 pkgdesc='A fast tool for BAM/CRAM quality evaluation of long reads. https://doi.org/10.1093/bioinformatics/btad311'
 arch=(x86_64)
@@ -11,7 +11,7 @@ license=('MIT')
 options=(!lto)
 _tag=v${pkgver}
 source=(${pkgname}-${pkgver}::git+https://github.com/wdecoster/cramino.git#tag=${_tag})
-sha256sums=('19195646f9f055bd9f8abebbb49eb2ec4a1ff12b8518717dae2392954b95cfb5')
+sha256sums=('3d438c5c83ea376b20ebcedf4de3b27d964c78e76d9b9526f06778353af130e4')
 
 prepare() {
     cd ${pkgname}-${pkgver}
