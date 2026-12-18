@@ -43,7 +43,7 @@ _pkgname=loom-niri
 pkgver=0
 pkgrel=1
 pkgdesc="Loom: a connected desktop ecosystem built around niri"
-arch=(x86_64 aarch64)
+arch=(x86_64)
 url="https://github.com/fram446742/loom-niri"
 license=(GPL-3.0-or-later)
 makedepends=(cairo clang gcc git glib2 gtk4 libadwaita libdisplay-info libdrm libglvnd libinput libpipewire libxkbcommon mesa pango pixman pkgconf rust seatd systemd-libs vulkan-icd-loader wayland)
@@ -155,7 +155,7 @@ _install_compositor_completions() {
   install -Dm644 "${srcdir}/${bin}.zsh" \
     "${pkgdir}/usr/share/zsh/site-functions/_${bin}"
   install -Dm644 "${srcdir}/${bin}.nushell" \
-    "${pkgdir}/usr/share/nushell/completions/${bin}.nu"
+    "${pkgdir}/usr/share/nushell/vendor/autoload/${bin}.nu"
 }
 
 _compositor_depends=(
@@ -204,7 +204,6 @@ package_loom-niri-git() {
   depends=("${_compositor_depends[@]}")
   optdepends=("${_compositor_optdepends[@]}")
   provides=("loom-niri=$pkgver" wayland-compositor xdg-desktop-portal-impl)
-  options=(!strip)
 
   cd "${_pkgname}"
   local target="${srcdir}/target/release"
@@ -232,7 +231,6 @@ package_loom-niri-replace-git() {
   optdepends=("${_compositor_optdepends[@]}")
   provides=("niri=$pkgver" "loom-niri-replace=$pkgver" wayland-compositor xdg-desktop-portal-impl)
   conflicts=(niri niri-git niri-better niri-elite-git)
-  options=(!strip)
 
   cd "${_pkgname}"
   local target="${srcdir}/target/release"
@@ -257,8 +255,9 @@ package_loom-portal-git() {
   _install_completions loom-portal
   _install_completions loom-portal-picker
   pkgdesc="Standalone Screenshot/ScreenCast portal backend for Loom"
-  depends=(dbus gcc-libs glibc systemd)
+  depends=(dbus gcc-libs glibc)
   optdepends=(
+    'systemd: user unit and D-Bus activation integration'
     'xdg-desktop-portal: broker that loads loom.portal'
     'xdg-desktop-portal-gtk: fallback for interfaces loom-portal does not implement'
   )
@@ -292,6 +291,7 @@ package_loom-portal-git() {
 
 package_loom-companion-git() {
   _install_completions loom-companion
+  _install_completions loom-companion-daemon
   pkgdesc="Automation and parking daemon for Loom"
   depends=(gcc-libs glibc)
   optdepends=(
@@ -449,13 +449,13 @@ package_loom-noctalia-plugins-git() {
   depends=()
   optdepends=(
     'noctalia: shell that loads these Luau plugins'
-    'loom-companion: status and action widgets'
-    'loom-monitor: output profile widget'
-    'loom-session: context switcher widget'
-    'loom-shot: screenshot widget'
-    'loom-audio: default sink widget'
-    'loom-wallpaper: scene widget'
-    'loom-sidepanels: panel reload widget'
+    'loom-companion-git: status and action widgets'
+    'loom-monitor-git: output profile widget'
+    'loom-session-git: context switcher widget'
+    'loom-shot-git: screenshot widget'
+    'loom-audio-git: default sink widget'
+    'loom-wallpaper-git: scene widget'
+    'loom-sidepanels-git: panel reload widget'
   )
 
   cd "${_pkgname}"
