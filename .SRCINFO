@@ -1,6 +1,6 @@
 pkgbase = better-iptv-bin
 	pkgdesc = Modern, powerful IPTV player for Linux, Windows, and macOS
-	pkgver = 3.5.0
+	pkgver = 3.5.1
 	pkgrel = 1
 	url = https://github.com/mewset/better-iptv
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = better-iptv-bin
 	depends = gtk3
 	conflicts = better-iptv-git
 	options = !strip
-	source = better-iptv-bin-3.5.0.AppImage::https://github.com/mewset/better-iptv/releases/download/v3.5.0/Better.IPTV_3.5.0_amd64-arch.AppImage
-	sha256sums = 1445ea5bd60cb05b22c75829580b45edcd2b4538cd7e1f9149bc495ed8a9959d
+	source = better-iptv-bin-3.5.1.AppImage::https://github.com/mewset/better-iptv/releases/download/v3.5.1/Better.IPTV_3.5.1_amd64-arch.AppImage
+	sha256sums = bb9c81553ffe83ec3f34a1501d0842efff1eff0eb14cbc46dec91b07be5426f1
 
 pkgname = better-iptv-bin
