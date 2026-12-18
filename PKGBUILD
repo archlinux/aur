@@ -5,7 +5,7 @@
 
 _pkgname=bubblewrap
 pkgname=bubblewrap-ignoresigs
-pkgver=0.13.0
+pkgver=0.13.1
 pkgrel=1
 pkgdesc='Unprivileged sandboxing tool (ignores SIGINT/SIGQUIT while waiting for childs)'
 url='https://github.com/containers/bubblewrap'
@@ -29,7 +29,7 @@ source=(
   "git+$url?signed#tag=v$pkgver"
   "ignore-SIGINT-and-SIGQUIT-while-child-running.patch"
 )
-b2sums=('5ca3d4a066d48e04441e71ec3809fc5cb039914cd80247d49f79521c4606dbd2d5243c28abc6da7aea5b74770ce979d0f6f3b3b11761733faf20b87f7bf8c117'
+b2sums=('c7e182d4bb08afcba1bdc4beae77106a6fa75e366f328642f6703ca10299e24ee44ca428f78b00617dfee3e758e68885f889c940c1aa48e7a5c1d3d0baa5c133'
         '56a485a7751fcb7acc2c990b4ee48252f65ef90dbbccedec84843c334fcad97ab55f6c9e84ae995daa3f24918439d92c4b6ef84d27e419deeab85fd84dbfe46b')
 validpgpkeys=(
   DA98F25C0871C49A59EAFF2C4DE8FF2A63C7CC90 # Simon McVittie <smcv@collabora.com>
