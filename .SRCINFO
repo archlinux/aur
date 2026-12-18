@@ -1,7 +1,7 @@
 pkgbase = bettbox-pre
 	pkgdesc = A cross-platform network traffic routing and DNS debugging tool, deeply built on the powerful Mihomo core.
-	pkgver = 1.20.5pre2
-	pkgrel = 2
+	pkgver = 1.20.5
+	pkgrel = 1
 	url = https://github.com/appshubcc/Bettbox
 	install = bettbox.install
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = bettbox-pre
 	depends = libayatana-appindicator
 	depends = libayatana-indicator
 	depends = libkeybinder3
-	provides = bettbox=1.20.5pre2
+	provides = bettbox=1.20.5
 	conflicts = bettbox
 	conflicts = bettbox-bin
 	conflicts = bettbox-compatible
@@ -36,11 +36,11 @@ pkgbase = bettbox-pre
 	conflicts = bettbox-lite-pre-bin
 	conflicts = bettbox-pre-bin
 	options = !lto
-	source = Bettbox-1.20.5-pre2.tar.gz::https://github.com/appshubcc/Bettbox/archive/v1.20.5-pre2.tar.gz
+	source = Bettbox-1.20.5.tar.gz::https://github.com/appshubcc/Bettbox/archive/v1.20.5.tar.gz
 	source = restart-bettbox.hook
 	source = bettbox.desktop
 	source = bettbox.install
-	sha256sums = e4bef50be35a6a1173896edbecabbef91652b528bd35655eec831411bcbd97b4
+	sha256sums = 48abeaf23f8ccdac485ebeccc5441e8c7637c91f71c6d9713de551b270cb95a0
 	sha256sums = 03d4aadb32c7a3876ac3dbafeb3d2ecd38b0fc87d19ff57d5dc46d452fd026a2
 	sha256sums = d7b7bdb64b1aabcedc8092a1498d743fad66d34b7f592194f805d039004d3e0f
 	sha256sums = bc69e6a26d08eb2337aa2ebaff3812d622a4b431052d719b77ecbf7d443ae3f3
