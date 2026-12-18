@@ -1,6 +1,6 @@
 pkgbase = nextcloud-client-appimage-daily
 	pkgdesc = Nextcloud desktop client (official daily AppImage build)
-	pkgver = 20261217
+	pkgver = 20261218
 	pkgrel = 1
 	epoch = 1
 	url = https://download.nextcloud.com/desktop/daily/linux
@@ -15,9 +15,9 @@ pkgbase = nextcloud-client-appimage-daily
 	conflicts = nextcloud-client
 	conflicts = nextcloud-client-git
 	conflicts = owncloud-client
-	noextract = linux-20261217.AppImage
+	noextract = linux-20261218.AppImage
 	options = !strip
-	source = nextcloud-20261217.AppImage::https://download.nextcloud.com/desktop/daily/linux/linux-20261217.AppImage
-	sha256sums = 71fbd6ed155cccba0ec611d81fc29c879039df2225b4ba173a0fa1bd1bacbbd7
+	source = nextcloud-20261218.AppImage::https://download.nextcloud.com/desktop/daily/linux/linux-20261218.AppImage
+	sha256sums = da2a2e4a26302a21c9738ffe7925c5e198ef63c022a53971a86e41ccf4e42f64
 
 pkgname = nextcloud-client-appimage-daily
