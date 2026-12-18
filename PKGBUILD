@@ -1,9 +1,9 @@
 # Maintainer: GooseStation contributors
 
 _pkgname=goosestation-libretro
-_upstream_commit=77844bb790bc88152c6d59dc8bb82c31042f3f73
+_upstream_commit=9630c98eec86f97291a03e15ad54621c19151bc6
 _duckstation_srcdir="duckstation-${_upstream_commit}"
-_builder_tag=v0.6.14.13119
+_builder_tag=v0.6.14.13282
 _builder_raw="https://codeberg.org/hueponik/goosestation-builder/raw/tag/${_builder_tag}"
 pkgname=${_pkgname}
 pkgver=${_builder_tag#v}
@@ -37,9 +37,9 @@ source=(
   "goosify-${_builder_tag}.sh::${_builder_raw}/goosify.sh"
   "goosestation_libretro-${_builder_tag}.info::${_builder_raw}/goosestation_libretro.info"
 )
-sha256sums=('0a848d0ace2c92148ae48c7ba95aef0d2270c8dc8b56bf3898380a8b80dc9680'
-            '867323db681cf2ab8e1bcf9b2368042c8b939f6a68c7660ad616630b08a659fa'
-            'b04b858bb9ce5d46c00ce9f3d5e00032c6deb91dbef5c0d55606480ed8689b1b')
+sha256sums=('d746246a3d0a8cbdac38a4d6294e271f5f4752516ba12826391e6292b158b144'
+            '012588dc0f1cccd56b6f34782689f461534dcebe214df79a67d54f867b347de5'
+            '4565a6102a815d23096048a8c3d68f4e2d59af161ac536a7aa4296f6bee3b52f')
 
 prepare() {
   cd "duckstation-${_upstream_commit}"
