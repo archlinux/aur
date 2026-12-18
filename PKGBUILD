@@ -1,8 +1,8 @@
 # Maintainer: Fermín Olaiz <fermin@olaiz.net>
 
 pkgname=nutest-git
-pkgver=v1.2.0.r0.gc46af12
-pkgrel=2
+pkgver=1.2.0.r0.gc46af12
+pkgrel=1
 pkgdesc="A Nushell test framework"
 arch=(any)
 url='https://github.com/vyadh/nutest'
@@ -18,7 +18,7 @@ sha256sums=(SKIP
 
 pkgver() {
     cd "$pkgname"
-    git describe --long --tags --abbrev=7 | sed 's/\([^-]*-g\)/r\1/;s/-/./g'
+    git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 check() {
