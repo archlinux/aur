@@ -1,7 +1,7 @@
 pkgbase = pamac-all
 	pkgdesc = A GUI frontend for libalpm (everything in one package - snap, flatpak, appindicator, aur, appstream)
 	pkgver = 12.0.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/manjaro/pamac
 	arch = i686
 	arch = x86_64
@@ -19,12 +19,13 @@ pkgbase = pamac-all
 	depends = libpamac-full
 	depends = libhandy
 	depends = libadwaita
+	depends = jemalloc
 	optdepends = polkit-kde-agent: authentication agent for KDE
 	optdepends = polkit-qt5: Qt5 based authentication agent
 	optdepends = polkit-gnome: legacy authentication agent for Gnome
 	optdepends = mate-polkit: authentication agent for Mate
 	optdepends = plymouth: offline upgrades
-	provides = pamac=12.0.1-1
+	provides = pamac=12.0.1-2
 	conflicts = pamac
 	conflicts = pamac-gtk
 	conflicts = pamac-common
@@ -41,4 +42,5 @@ pkgname = pamac-all
 	depends = libpamac-full
 	depends = libhandy
 	depends = libadwaita
+	depends = jemalloc
 	depends = pamac-cli

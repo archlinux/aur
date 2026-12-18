@@ -2,12 +2,12 @@
 # Contributor: Zeph <zeph33@gmail.com>
 # Contributor: LSUtigers3131
 
-: ${_use_jemalloc:=0}
+: ${_use_jemalloc:=1}
 
 _pkgname=pamac
 pkgname=${_pkgname}-all
 pkgver=12.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc='A GUI frontend for libalpm (everything in one package - snap, flatpak, appindicator, aur, appstream)'
 arch=('i686' 'x86_64' 'arm' 'armv6h' 'armv7h' 'aarch64')
 url="https://github.com/manjaro/$_pkgname"
