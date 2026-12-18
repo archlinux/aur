@@ -1,7 +1,7 @@
 # Maintainer: taxin-404 <taxin404@duck.com>
 
 pkgname=bclone
-pkgver=1.75.3
+pkgver=1.76.2
 pkgrel=1
 pkgdesc="rclone with Alist, Alldebrid, iCloud Photos, Teldrive, Terabox, Tmpfs, and unofficial Google Photos (gotohp) support"
 arch=(x86_64 aarch64 armv7h)
@@ -14,7 +14,7 @@ provides=(rclone)
 conflicts=(rclone)
 options=(!strip)
 source=("git+https://github.com/BenjiThatFoxGuy/bclone.git#tag=v${pkgver}")
-sha256sums=('6b8bf060759ccd2282c7acbfd33b64f19046ec40a0c29f10a1f2b5e05f6ba517')
+sha256sums=('a69c180772241f65ba3a8ec11215f41df48c52a3c2da14e72daef05c0bad34e4')
 
 build() {
     cd "$srcdir/$pkgname"
