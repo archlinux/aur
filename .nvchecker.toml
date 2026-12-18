@@ -1,0 +1,4 @@
+[python-flatlatex]
+source = "git"
+git = "https://gitlab.com/jbleger/flatlatex.git"
+prefix = "v"

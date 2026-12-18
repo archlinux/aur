@@ -1,18 +1,20 @@
 pkgbase = python-flatlatex
 	pkgdesc = A LaTeX math converter to unicode text
-	pkgver = 0.15
+	pkgver = 1.1.1
 	pkgrel = 1
-	url = https://github.com/jb-leger/flatlatex
+	url = https://gitlab.com/jbleger/flatlatex
 	arch = any
 	license = BSD-2-Clause
 	checkdepends = python-pytest
+	makedepends = git
 	makedepends = python-build
 	makedepends = python-installer
-	makedepends = python-wheel
 	makedepends = python-setuptools
+	makedepends = python-setuptools-scm
+	makedepends = unicode-character-database
 	depends = python
 	depends = python-regex
-	source = flatlatex-0.15.tar.gz::https://github.com/jb-leger/flatlatex/archive/v0.15.tar.gz
-	sha256sums = d4762cdb85f2f0d7817b892e805b482ab8ac6ce2ab83c39d1311c4d9d5d4fc5b
+	source = git+https://gitlab.com/jbleger/flatlatex.git#tag=v1.1.1
+	sha256sums = 419dc1e53bb1703965e5624e079b2451c1b85336c0b1dcb13c0882b4a1dc46b0
 
 pkgname = python-flatlatex
