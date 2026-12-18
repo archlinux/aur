@@ -4,7 +4,7 @@
 pkgbase=gimp-openvino
 pkgname=gimp-openvino
 pkgver=3.2.1.0  # auto-set by pkgver()
-pkgrel=14
+pkgrel=15
 pkgdesc="Intel OpenVINO AI Plugins for GIMP"
 arch=('x86_64')
 url="https://github.com/intel/openvino-ai-plugins-gimp"
@@ -60,8 +60,6 @@ package() {
 
   local pyver=$(python -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')")
   local site_packages="$pkgdir/usr/lib/python$pyver/site-packages"
-  local models_dir="$pkgdir/usr/share/$pkgname"
-
    # Install pip-only deps not available in Arch repos or AUR
    PIP_REQUIRE_VIRTUALENV=0 python -m pip install \
      gdown peft openvino controlnet-aux openvino-genai tomesd \
@@ -70,27 +68,6 @@ package() {
    # Install the main package (deps handled by system packages)
    PIP_REQUIRE_VIRTUALENV=0 python -m pip install . \
      --root="$pkgdir" --prefix=/usr --no-deps --prefer-binary --ignore-installed --root-user-action=ignore
-
-  # Set up config and install bundled weights
-  GIMP_OPENVINO_MODELS_PATH="$models_dir" \
-    python -c "
-import sys, json
-sys.path.insert(0, '$site_packages')
-from gimpopenvino import install_utils
-install_utils.complete_install(repo_weights_dir='$srcdir/$pkgname/weights')
-# Fix weight_path to runtime path instead of build path
-config_file = '$site_packages/gimpopenvino/plugins/openvino_utils/tools/gimp_openvino_config.json'
-with open(config_file) as f:
-    cfg = json.load(f)
-old = '$pkgdir'
-if cfg['weight_path'].startswith(old):
-    cfg['weight_path'] = cfg['weight_path'].replace(old, '', 1)
-with open(config_file, 'w') as f:
-    json.dump(cfg, f, indent=4)
-"
-
-  # Make models directory writable so plugins can write cache images at runtime
-  chmod a+w "$models_dir"
 
   # Copy plugin files to GIMP plugin directory
   local plugindir="$pkgdir/usr/lib/gimp/3.0/plug-ins"
@@ -104,6 +81,9 @@ with open(config_file, 'w') as f:
     fi
   done
 
+  # Make plugin scripts executable (done at build time since they land in read-only system dirs)
+  chmod +x "$plugindir"/openvino_utils/*.py "$plugindir"/semseg_ov/*.py "$plugindir"/stable_diffusion_ov/*.py "$plugindir"/superresolution_ov/*.py "$plugindir"/fastsd_ov/*.py 2>/dev/null || true
+
   # Wrapper script for launching GIMP with OpenVINO support
   mkdir -p "$pkgdir/usr/bin"
   cat > "$pkgdir/usr/bin/openvino-ai-gimp" <<'EOF'
@@ -111,17 +91,16 @@ with open(config_file, 'w') as f:
 export GI_TYPELIB_PATH=/usr/lib/x86_64-linux-gnu/girepository-1.0:/usr/local/lib/x86_64-linux-gnu/girepository-1.0
 export LD_LIBRARY_PATH=/usr/local/lib/x86_64-linux-gnu
 
-# Create user models directory and symlink to system directory
+# User models/config directory — plugins download/cache models here instead of system root
 USER_MODELS_DIR="$HOME/.local/share/gimp-openvino/models"
-SYSTEM_MODELS_DIR="/usr/share/gimp-openvino/user-models"
+USER_CONFIG_DIR="$HOME/.local/share/gimp-openvino/config"
 
-mkdir -p "$USER_MODELS_DIR"
+mkdir -p "$USER_MODELS_DIR" "$USER_CONFIG_DIR"
+export GIMP_OPENVINO_MODELS_PATH="$USER_MODELS_DIR"
+export GIMP_OPENVINO_CONFIG_PATH="$USER_CONFIG_DIR"
 
-if [ ! -L "$SYSTEM_MODELS_DIR" ]; then
-    ln -sfn "$USER_MODELS_DIR" "$SYSTEM_MODELS_DIR"
-fi
-
-chmod a+w "$SYSTEM_MODELS_DIR"
+# Generate config with weight_path pointing to the user models directory
+python3 -c "from gimpopenvino import install_utils; install_utils.complete_install(repo_weights_dir=None)"
 
 exec gimp-3 "$@"
 EOF

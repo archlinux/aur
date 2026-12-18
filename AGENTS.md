@@ -31,10 +31,11 @@ makepkg -f
 - **`build()` is a no-op (`:`)**; all work happens in `package()`.
 - **No venv** — `PIP_REQUIRE_VIRTUALENV=0` bypasses pip's venv enforcement.
 - **`2>/dev/null || true`** silences errors from pip-only deps (`gdown`, `peft`, `controlnet-aux`, `openvino-genai`, `tomesd`); their deps satisfied by `depends=()`.
-- **Config `weight_path`** is patched after `complete_install()` — it points to `$pkgdir/...` at build time and must be rewritten to the runtime path.
-- **Models dir** is `chmod a+w` after install so plugins can write cache files at runtime.
+- **Config `weight_path`** is generated at runtime by the wrapper script, pointing to `~/.local/share/gimp-openvino/models/weights` — models are **not** downloaded to system root during build.
+- **Plugin scripts** are `chmod +x` at build time (they land in read-only system dirs).
+- **Models dir** is created at `~/.local/share/gimp-openvino/models` at runtime (user-writable for cache files), not in `/usr/share/`.
 - **`pkgver()`** auto-generates from git tags (`r<commit-count>.<short-hash>`); the static `pkgver=` line is a fallback.
-- **Wrapper script `openvino-ai-gimp`** sets `GI_TYPELIB_PATH` and `LD_LIBRARY_PATH`, then runs `gimp-3`.
+- **Wrapper script `openvino-ai-gimp`** sets `GI_TYPELIB_PATH` and `LD_LIBRARY_PATH`, then sets `GIMP_OPENVINO_MODELS_PATH`/`GIMP_OPENVINO_CONFIG_PATH` to `~/.local/share/gimp-openvino/`, generates the config, and runs `gimp-3`.
 - **Plugins** are copied from `$site_packages/gimpopenvino/plugins/*` to `/usr/lib/gimp/3.0/plug-ins/`.
 - **`.SRCINFO`** is often stale — always regenerate after touching PKGBUILD.
 
@@ -86,42 +87,33 @@ makepkg -f
 
 ## Adding additional models
 
-The package includes core models in `/usr/share/gimp-openvino/`. For additional models (e.g., from Hugging Face or other sources), create a user directory and symlink it:
+The package no longer installs models to `/usr/share/gimp-openvino/`. Plugins download/cache models to `~/.local/share/gimp-openvino/models/` at runtime. For additional models (e.g., from Hugging Face or other sources), place them directly in the user models directory:
 
 ```bash
-# Create user models directory (package creates this automatically)
+# Create user models directory
 mkdir -p ~/.local/share/gimp-openvino/models
 
 # Add additional model subdirectories (e.g., from Hugging Face)
 # Example: download Whisper large-v3 from Hugging Face
 # wget -P ~/.local/share/gimp-openvino/models https://huggingface.co/openvinotoolkit/whisper.cpp/resolve/main/models/ggml-large-v3.bin
-
-# Symlink user directory to system directory (read-only access)
-sudo ln -sfn ~/.local/share/gimp-openvino/models /usr/share/gimp-openvino/user-models
-
-# Make symlink writable for GIMP to write cache files
-sudo chmod a+w /usr/share/gimp-openvino/user-models
 ```
 
-This allows you to:
-- Add custom models without modifying the package
-- Keep user models separate from system models
-- Update models independently
-- Share models across different installations
-
-**Note**: The package automatically creates the `/usr/share/gimp-openvino/user-models` directory on install/upgrade. You only need to create your user directory and symlink it.
-
-The `openvino-ai-gimp` wrapper script will automatically create the symlink for you on first run.
+The `openvino-ai-gimp` wrapper script automatically creates the `~/.local/share/gimp-openvino/models` and `~/.local/share/gimp-openvino/config` directories on first run.
 
 ## Important constraints
 
-- **Models are downloaded to `$pkgdir/usr/share/gimp-openvino/` during build (system root), which is problematic for user software**
-- **Solution**: Modified PKGBUILD to download models to user directory (`~/.local/share/gimp-openvino/`) instead of system root
+- **Models are downloaded to `~/.local/share/gimp-openvino/models/` at runtime (user home), not to system root during build** — user software no longer copies to root.
+- **Config `weight_path`** is generated at runtime pointing to the user models directory.
 - **GPU acceleration requires additional drivers** (Intel compute runtime, NVIDIA CUDA, or AMD ROCm)
 - **Package depends on system packages for Python and OpenVINO runtime**
 - **Build process installs pip-only dependencies to `$pkgdir` root to avoid system conflicts**
 - **Plugins are installed to `/usr/lib/gimp/3.0/plug-ins/` with subdirectories: `openvino_utils`, `semseg_ov`, `stable_diffusion_ov`, `superresolution_ov`, `fastsd_ov`**
-- **Config file at `$site_packages/gimpopenvino/plugins/openvino_utils/tools/gimp_openvino_config.json` has `weight_path` patched to use runtime path**
+- **Config file at `$site_packages/gimpopenvino/plugins/openvino_utils/tools/gimp_openvino_config.json` is regenerated at runtime by the wrapper script with `weight_path` pointing to the user models directory**
 - **Plugin source is cloned from git and built in-place during package installation**
-- **Wrapper script `openvino-ai-gimp` automatically creates user models directory and symlink on first run**
+- **Wrapper script `openvino-ai-gimp` automatically creates user models/config directories and generates config on first run**
 
+
+## Shared agent coordination
+
+- Shared collaboration, task approval, evidence, and safety protocol: `/home/selene/Documents/Code/misc/agent-coordination-starter/AGENTS.md`.
+- When coordinating or delegating agent work, read that repository's `protocol/` files and the applicable role instructions under `agents/`.
