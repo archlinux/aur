@@ -1,7 +1,7 @@
 # Maintainer: Nguyen Ky <nhktmdzhg at google mail>
 
 pkgname=rscode
-pkgver=1.151.0.1
+pkgver=1.151.0.3
 pkgrel=1
 pkgdesc="Visual Studio Code rebuilt in Rust (native GPUI port)"
 arch=('x86_64' 'aarch64')
