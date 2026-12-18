@@ -1,6 +1,6 @@
 pkgbase = r-rapiclient
 	pkgdesc = Dynamic OpenAPI/Swagger Client
-	pkgver = 0.1.8
+	pkgver = 0.1.9
 	pkgrel = 1
 	url = https://cran.r-project.org/package=rapiclient
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = r-rapiclient
 	depends = r-jsonlite
 	depends = r-yaml
 	optdepends = r-testthat
-	source = https://cran.r-project.org/src/contrib/rapiclient_0.1.8.tar.gz
-	sha256sums = 1ced6376de92f2d99bde91c94d87dd6e8fe76ee09e6cd4b0c87b48f5379b9faa
+	source = https://cran.r-project.org/src/contrib/rapiclient_0.1.9.tar.gz
+	sha256sums = c8e47d5a7a24e2756fbdeaa1cce17f162572af3041f13417f95a42eb41904340
 
 pkgname = r-rapiclient
