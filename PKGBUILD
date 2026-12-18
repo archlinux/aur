@@ -2,7 +2,7 @@
 
 pkgname=substation
 pkgver=0.2.2
-pkgrel=1
+pkgrel=2
 pkgdesc="An OpenStack Terminal User Interface with modern experiences"
 arch=('x86_64')
 url="https://github.com/cloudnull/$pkgname"
@@ -30,6 +30,6 @@ check() {
 
 package() {
 	cd "$pkgname-$pkgver"
-	install -Dm755 -t "$pkgdir/usr/bin/" ".build/$CARCH-unknown-linux-gnu/release/substation"
+	install -Dm755 -t "$pkgdir/usr/bin/" "$(swift build -c release --show-bin-path)/substation"
 	install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname/" LICENSE
 }
