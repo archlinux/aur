@@ -1,7 +1,7 @@
 pkgbase = linksy
 	pkgdesc = Your phone and your Linux computer, working as one: files, clipboard, screens, webcam
 	pkgver = 0.19.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/LinkSy-mg/linksy-desktop
 	arch = x86_64
 	license = AGPL-3.0-or-later

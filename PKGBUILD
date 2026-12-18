@@ -1,13 +1,13 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
 # Contributor: Dokja620 <revanamike620@gmail.com>
-# Created with assistance from Hy4 flash Free.
+# Created with assistance from Hy4 flash.
 # Based on upstream packaging/aur/PKGBUILD.
 # One build, three packages, as Transmission splits its apps: linksy-common (the service and
 # tools), linksy (the GTK app) and linksy-qt (the Qt app, for KDE Plasma).
 pkgbase=linksy
 pkgname=(linksy-common linksy linksy-qt)
 pkgver=0.19.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Your phone and your Linux computer, working as one: files, clipboard, screens, webcam'
 arch=('x86_64')
 url='https://github.com/LinkSy-mg/linksy-desktop'
@@ -21,38 +21,24 @@ sha256sums=('986d1cfdbdcbb1de4cb6e3748803a068e355356b62fd1e5c0734b164654b37ce')
 
 prepare() {
   cd linksy-desktop-$pkgver
-  _prepare_rust
+  export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
   cd linksy-desktop-$pkgver
-  _prepare_rust
+  export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target QMAKE=/usr/bin/qmake6
   cargo build --frozen --release -p linksyd -p linksy -p linksy-handover -p linksy-app -p linksy-screen -p linksy-qt
 }
 
 check() {
   cd linksy-desktop-$pkgver
-  _prepare_rust
+  export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   cargo test --frozen --release -p linksy-core --lib
 }
 
-# Rust: workspace uses edition 2024, needs rustc >= 1.85.
-#  - users of the plain `rust`/`cargo` packages have no rustup at all; there
-#    RUSTUP_TOOLCHAIN is not read by anything and system rustc is current.
-#  - rustup users may have an old default pinned (e.g. 1.78, which fails), so for
-#    them we pin stable and install it when missing.
-_prepare_rust() {
-  if command -v rustup >/dev/null 2>&1; then
-    if ! rustup run stable rustc --version >/dev/null 2>&1; then
-      echo '==> rustup: installing the stable toolchain (edition 2024 needs rustc >= 1.85)'
-      rustup toolchain install stable --profile minimal --no-self-update
-    fi
-    export RUSTUP_TOOLCHAIN=stable
-  fi
-}
 
 package_linksy-common() {
   pkgdesc='Your devices, connected: the service and tools both Linksy apps share'
