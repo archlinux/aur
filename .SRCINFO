@@ -3,19 +3,21 @@ pkgbase = universal-gcode-sender
 	pkgver = 2.1.30
 	pkgrel = 1
 	url = https://github.com/winder/Universal-G-Code-Sender
-	arch = any
-	license = GPL3
+	arch = x86_64
+	arch = aarch64
+	arch = i686
+	arch = riscv64
+	license = GPL-3.0-or-later
 	makedepends = java-environment=25
 	makedepends = npm
 	makedepends = maven
-	makedepends = ttf-font
-	makedepends = fontconfig
 	depends = java-runtime=25
-	depends = npm
+	depends = glibc
 	depends = ttf-font
 	depends = fontconfig
 	provides = universal-gcode-sender
 	conflicts = universal-gcode-sender-git
+	options = !debug
 	source = universal-gcode-sender-2.1.30.tar.gz::https://github.com/winder/Universal-G-Code-Sender/archive/v2.1.30.tar.gz
 	source = universal-gcode-sender.desktop
 	source = ugs_logo_square.svg
