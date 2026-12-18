@@ -1,6 +1,6 @@
 pkgbase = durable-actors-bin
 	pkgdesc = Open-source alternative to Cloudflare Durable Objects
-	pkgver = 0.26.0
+	pkgver = 0.26.2
 	pkgrel = 1
 	url = https://github.com/TerseAI/durable-actors
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = durable-actors-bin
 	provides = durable-actors
 	conflicts = durable-actors
 	options = !debug
-	source_x86_64 = durable-actors-bin-0.26.0-x86_64.tar.gz::https://github.com/TerseAI/durable-actors/releases/download/v0.26.0/durable-actors-linux-x64.tar.gz
-	sha256sums_x86_64 = 5b3aee47c31f661e4f3455d3abc82033090ea585cc3d7cc607c3110f24d47104
-	source_aarch64 = durable-actors-bin-0.26.0-aarch64.tar.gz::https://github.com/TerseAI/durable-actors/releases/download/v0.26.0/durable-actors-linux-arm64.tar.gz
-	sha256sums_aarch64 = 5067aa915d72ea7e0c50e46b15d7cdf6cb368f28b3f870a32f90ccdc91c7dcc7
+	source_x86_64 = durable-actors-bin-0.26.2-x86_64.tar.gz::https://github.com/TerseAI/durable-actors/releases/download/v0.26.2/durable-actors-linux-x64.tar.gz
+	sha256sums_x86_64 = afd81faeb01815795f5569d319d5bee74abd75b74c9aee060f7390dfdaa1de20
+	source_aarch64 = durable-actors-bin-0.26.2-aarch64.tar.gz::https://github.com/TerseAI/durable-actors/releases/download/v0.26.2/durable-actors-linux-arm64.tar.gz
+	sha256sums_aarch64 = 1b15b7f2ee5d2556ac174af5795f7a8e6195674c4e5cde68214eb3d4d538d4d6
 
 pkgname = durable-actors-bin
