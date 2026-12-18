@@ -1,7 +1,7 @@
 post_install() {
   CORE_PATH="/usr/lib/bettbox/BettboxCore"
   if [ -f "$CORE_PATH" ]; then
-    /usr/bin/setcap 'cap_net_admin,cap_net_bind_service,cap_net_raw=+ep' "$CORE_PATH" && sync
+    /usr/bin/setcap 'cap_net_admin,cap_net_bind_service,cap_net_raw,cap_sys_ptrace=+ep' "$CORE_PATH" && sync
   fi
 }
 
