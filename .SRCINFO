@@ -1,6 +1,6 @@
 pkgbase = booru-grabber-git
 	pkgdesc = Imageboard/booru downloader with powerful file naming (git version)
-	pkgver = 1.0.0_r1_gdb9e01c
+	pkgver = 1.0.0_r2_gedcfc77
 	pkgrel = 1
 	url = https://github.com/TheElevatedOne/booru-grabber
 	arch = x86_64
