@@ -1,5 +1,5 @@
 pkgname=superset-bin
-pkgver=2.0.19
+pkgver=2.0.20
 pkgrel=1
 pkgdesc="Code Editor for the AI Agents Era - Run an army of Claude Code, Codex, etc. on your machine"
 arch=(x86_64)
@@ -12,8 +12,8 @@ conflicts=("superset-desktop-bin")
 provides=(superset-desktop)
 
 _appimage="superset-${pkgver}-${arch}.AppImage"
-source=("${_appimage}::https://github.com/ParadevAI/Paradev/releases/download/desktop-v2.0.19/paradev-2.0.19-x86_64.AppImage")
-sha256sums=('7bf7d3e4e8a55eb2e37a933b65c9fc2644738fed7954a859326568e203d8327a')
+source=("${_appimage}::https://github.com/ParadevAI/Paradev/releases/download/desktop-v2.0.20/paradev-2.0.20-x86_64.AppImage")
+sha256sums=('d46314c89aaaa08ae9f90b4808f3cb33386e4d41322c69ef8b3c1292b63b72e7')
 noextract=("${_appimage}")
 
 prepare() {
