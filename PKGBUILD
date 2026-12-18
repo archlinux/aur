@@ -1,19 +1,19 @@
 # Maintainer: Samueru-sama xdglawyer@outlook.com
 
 pkgname=glycin-ng
-pkgver=0.5.4
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="In-process image decoder without bwrap dependency or useless bloat"
 arch=('x86_64' 'aarch64')
 url=https://github.com/QaidVoid/glycin-ng
 license=('MIT' 'Apache-2.0')
-depends=('glibc' 'libgcc')
+depends=('glib2' 'glibc' 'libgcc')
 makedepends=('cargo' 'rust' 'git')
 provides=('glycin')
 conflicts=('glycin')
 replaces=('glycin')
 # Upstream libglycin ABI version the shim implements.
-_glycin_ver=2.2.2
+_glycin_ver=2.2.6
 source=("$pkgname::git+https://github.com/QaidVoid/glycin-ng.git#tag=$pkgver"
         "glycin-2-header::https://raw.githubusercontent.com/GNOME/glycin/$_glycin_ver/libglycin/include/glycin.h")
 sha256sums=('SKIP'
@@ -47,3 +47,4 @@ package() {
     ./pkgconfig/glycin-2.pc.in \
     > "$pkgdir"/usr/lib/pkgconfig/glycin-2.pc
 }
+

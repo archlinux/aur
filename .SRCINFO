@@ -1,6 +1,6 @@
 pkgbase = glycin-ng
 	pkgdesc = In-process image decoder without bwrap dependency or useless bloat
-	pkgver = 0.5.4
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/QaidVoid/glycin-ng
 	arch = x86_64
@@ -10,13 +10,14 @@ pkgbase = glycin-ng
 	makedepends = cargo
 	makedepends = rust
 	makedepends = git
+	depends = glib2
 	depends = glibc
 	depends = libgcc
 	provides = glycin
 	conflicts = glycin
 	replaces = glycin
-	source = glycin-ng::git+https://github.com/QaidVoid/glycin-ng.git#tag=0.5.4
-	source = glycin-2-header::https://raw.githubusercontent.com/GNOME/glycin/2.2.2/libglycin/include/glycin.h
+	source = glycin-ng::git+https://github.com/QaidVoid/glycin-ng.git#tag=0.6.0
+	source = glycin-2-header::https://raw.githubusercontent.com/GNOME/glycin/2.2.6/libglycin/include/glycin.h
 	sha256sums = SKIP
 	sha256sums = SKIP
 
