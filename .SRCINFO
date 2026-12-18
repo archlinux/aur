@@ -1,6 +1,6 @@
 pkgbase = smooly
 	pkgdesc = Smooth scrolling, button remapping and gestures for any mouse
-	pkgver = 0.6.19
+	pkgver = 0.6.20
 	pkgrel = 1
 	url = https://github.com/panelab/smooly
 	install = smooly.install
@@ -14,9 +14,9 @@ pkgbase = smooly
 	depends = qt6-base
 	depends = qt6-declarative
 	depends = qt6-svg
+	depends = qt6-wayland
 	depends = hicolor-icon-theme
-	optdepends = qt6-wayland: native Wayland windows
-	source = smooly-0.6.19.tar.gz::https://github.com/panelab/smooly/archive/v0.6.19.tar.gz
-	sha256sums = b0b75e1a8a749756ed5de29bc0e328f2c6a918a037c31e02a4591a5ddf99a012
+	source = smooly-0.6.20.tar.gz::https://github.com/panelab/smooly/archive/v0.6.20.tar.gz
+	sha256sums = 58137717b86e41bb1b9ff4d2859f9ec7f7e560117d365d9cd950d0a046cdacd8
 
 pkgname = smooly

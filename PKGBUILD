@@ -1,17 +1,16 @@
 # Maintainer: Nischal Dahal (broisnees) <nischaldahal01395 at gmail dot com>
 pkgname=smooly
-pkgver=0.6.19
+pkgver=0.6.20
 pkgrel=1
 pkgdesc="Smooth scrolling, button remapping and gestures for any mouse"
 arch=('x86_64' 'aarch64')
 url="https://github.com/panelab/smooly"
 license=('MIT' 'GPL-3.0-or-later' 'OFL-1.1')   # smooly is MIT; bundled cursors are GPL-3.0 / OFL
-depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'hicolor-icon-theme')
+depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'qt6-wayland' 'hicolor-icon-theme')   # qt6-wayland: native windows, no XWayland needed
 makedepends=('cmake' 'ninja')
-optdepends=('qt6-wayland: native Wayland windows')
 install=smooly.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('b0b75e1a8a749756ed5de29bc0e328f2c6a918a037c31e02a4591a5ddf99a012')
+sha256sums=('58137717b86e41bb1b9ff4d2859f9ec7f7e560117d365d9cd950d0a046cdacd8')
 
 build() {
   cmake -S "$pkgname-$pkgver" -B build -G Ninja \
