@@ -4,7 +4,7 @@ _repo=dux-search
 _binname=dsearch
 
 pkgname=dux-search-bin
-pkgver=2.2.0
+pkgver=2.2.1
 pkgrel=1
 pkgdesc="Fast filesystem search service (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ source_aarch64=("${_binname}-${arch[1]}-${pkgver}.gz::${url}/releases/download/v
 sha256sums=('4cee96286c5b7da9763a4694868bb1853b33bb1558821e0c609ad2eabd426bfa'
             '21d606307da6754f5d0f8bc7d6ad6e2ef461f6d60dae14b26cdf0e019c76183b'
             '4203149be986e77617da42b0c7297e268b5daf89bf796ecbc41263e7746b031d')
-sha256sums_x86_64=('254511dce18c625b31b4c2ba9ead740231f45fab457c7a3be7bc81192bb176b0')
-sha256sums_aarch64=('55accc47216ece80b0ac27afbcb96eb43c67cbb8d04eddc8413c047b392c947a')
+sha256sums_x86_64=('82ef9782f17f470c19a0a876c7fc76c6beefb8b925cb4079ae3c3358cf2eed9d')
+sha256sums_aarch64=('c7f52a512bdd47b294a9a8f4d8a35476ce365d27bb8e7831f99a3c2437f60405')
 
 # makepkg's mime sniffing does not reliably detect a gzipped ELF, so decompress it ourselves
 noextract=("${_binname}-${arch[0]}-${pkgver}.gz" "${_binname}-${arch[1]}-${pkgver}.gz")
