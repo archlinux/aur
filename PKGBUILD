@@ -1,14 +1,17 @@
-# Maintainer: Edward Pacman <edward at edward-p dot xyz>
+# Maintainer: Fermín Olaiz <fermin@olaiz.net>
+# Contributor: Edward Pacman <edward at edward-p dot xyz>
 
 pkgname=k5prog-git
 pkgver=r31.241ab18
-pkgrel=2
+pkgrel=3
 pkgdesc="Quansheng UV-K5 EEPROM programmer"
 arch=("x86_64")
 url="https://github.com/sq5bpf/k5prog"
 license=('GPL-3.0-or-later')
-depends=()
+depends=('glibc')
 makedepends=(git)
+provides=("${pkgname%-git}")
+conflicts=("${pkgname%-git}")
 source=("${pkgname}::git+https://github.com/sq5bpf/k5prog.git")
 sha256sums=('SKIP')
 
@@ -22,7 +25,8 @@ pkgver() {
 
 build(){
   cd "$srcdir/$pkgname"
-  make
+  # The Makefile ignores CFLAGS/LDFLAGS
+  make COPTS="$CPPFLAGS $CFLAGS $LDFLAGS"
 }
 
 package() {
