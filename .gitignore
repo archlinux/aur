@@ -1,0 +1,8 @@
+# Build artifacts
+*.pkg.tar.zst
+*.sig
+src/
+pkg/
+
+# makepkg temp
+srcpkg/

@@ -1,0 +1,24 @@
+pkgbase = hilbert-editor-bin
+	pkgdesc = Hilbert: an offline editor for Typst (unofficial), aimed at maths/physics writing
+	pkgver = 0.2.14
+	pkgrel = 1
+	url = https://github.com/aburousan/hilbert-editor
+	install = hilbert-editor-bin.install
+	arch = x86_64
+	license = MIT
+	depends = gcc-libs
+	depends = gtk3
+	depends = hicolor-icon-theme
+	depends = webkit2gtk-4.1
+	provides = hilbert-editor
+	provides = hilbert
+	conflicts = hilbert-editor
+	conflicts = hilbert
+	options = !strip
+	options = !emptydirs
+	source = https://github.com/aburousan/hilbert-editor/releases/download/tauri-v0.2.14/Hilbert_0.2.14_amd64.deb
+	source = https://raw.githubusercontent.com/aburousan/hilbert-editor/tauri-v0.2.14/LICENSE
+	sha256sums = 73ac3e99a805dc2b5a0ffdbf9bf482a641d6ca0ac33c2935fbd3adb74da45d0f
+	sha256sums = 2cde1fe439d76e921f82f6cabc012ec0d4ae8d3cd270f724f05500a7b1c68bce
+
+pkgname = hilbert-editor-bin

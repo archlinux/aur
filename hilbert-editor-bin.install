@@ -1,0 +1,17 @@
+post_install() {
+  # Refresh desktop/mime/icon caches so the app shows up in menus and
+  # *.typ files are offerable as "Open with Hilbert" right away.
+  # (update-desktop-database, update-mime-database and
+  # gtk-update-icon-cache are guaranteed present via the gtk3 dependency.)
+  update-desktop-database -q /usr/share/applications >/dev/null 2>&1 || true
+  update-mime-database /usr/share/mime >/dev/null 2>&1 || true
+  gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+}
+
+post_upgrade() {
+  post_install
+}
+
+post_remove() {
+  post_install
+}
