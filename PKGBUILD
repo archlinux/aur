@@ -5,8 +5,9 @@
 
 pkgname=gost-rdp
 pkgver=0.4.3
-pkgrel=1
+pkgrel=2
 _freerdpver=3.34.1
+_gateway_proxy_commit=72e230fdc0862a4101c0e796fcca5959fb341f5e
 _gostcommit=af2b7e69e855572202420ffc36bae06ccd70796b  # gost-engine v3.0.5-2
 _libprovcommit=d5d381f71c90fe0c91f861784b715b189554f1f2  # its libprov submodule
 pkgdesc="FreeRDP $_freerdpver with GOST TLS and RD Gateway smart card auth"
@@ -75,12 +76,14 @@ optdepends=(
 options=(!lto)
 source=(
   "$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz"
+  "freerdp-$_freerdpver-gateway-proxy.patch::https://raw.githubusercontent.com/danya02/gost-rdp/$_gateway_proxy_commit/freerdp-$_freerdpver-gateway-proxy.patch"
   "freerdp::git+https://github.com/FreeRDP/FreeRDP.git#tag=$_freerdpver"
   "gost-engine::git+https://github.com/gost-engine/engine.git#commit=$_gostcommit"
   "libprov::git+https://github.com/provider-corner/libprov.git#commit=$_libprovcommit"
 )
 _launcher="$pkgname-$pkgver/launcher"
 sha256sums=('4cacc373c7b9943fc3dda56702104e1b3a40cd01d11397fa82db0105578462d2'
+            '3d117d17f1aae834d4f184b53ed3dccb10343d285d216ae5edfe91e2b5446ae3'
             'baacfe9ca56d4354e4c9421b7bfe9ec9210588676b9a52f2ca9ba45740bd530c'
             '1ebb4522a72190d611cfdae13255e4ac48efbc1a935e17efa6c5513e7f7cddf9'
             '8a76442a96a14c63dca8b3dbf7557ddda6a715559a88bfc1e8a8830cc5ffb791')
@@ -91,6 +94,7 @@ prepare() {
   git -C gost-engine -c protocol.file.allow=always submodule update
 
   patch -d freerdp -Np1 -i "$srcdir/$pkgname-$pkgver/freerdp-$_freerdpver-gost-gateway.patch"
+  patch -d freerdp -Np1 -i "$srcdir/freerdp-$_freerdpver-gateway-proxy.patch"
   patch -d freerdp -Np1 -i "$srcdir/$pkgname-$pkgver/freerdp-$_freerdpver-sdl-events.patch"
   patch -d freerdp -Np1 -i "$srcdir/$pkgname-$pkgver/freerdp-$_freerdpver-sdl-resizable.patch"
   patch -d freerdp -Np1 -i "$srcdir/$pkgname-$pkgver/freerdp-$_freerdpver-sdl-launcher-retry.patch"
