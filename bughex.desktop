@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=BugHex
+GenericName=Hexagonal bug strategy game
+Comment=Strategy game for two, compatible with Hive: against the computer, on one computer, or over the network
+Exec=bughex
+Icon=bughex
+Terminal=false
+Categories=Game;BoardGame;StrategyGame;
+Keywords=hive;mzinga;board;strategy;
