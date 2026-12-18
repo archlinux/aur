@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-tr
 	pkgdesc = Turkish language pack for Firefox Nightly
-	pkgver = 164.0a1.20261217.215134
+	pkgver = 164.0a1.20261218.095847
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-tr
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-tr-164.0a1.20261217.215134.xpi
-	source = firefox-nightly-i18n-tr-164.0a1.20261217.215134.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.tr.langpack.xpi
-	sha256sums = e5028d6c0abef7f89ffebac66207b650925da1840dad0eada167aa535a808d28
+	noextract = firefox-nightly-i18n-tr-164.0a1.20261218.095847.xpi
+	source = firefox-nightly-i18n-tr-164.0a1.20261218.095847.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.tr.langpack.xpi
+	sha256sums = dcc78fbf992229b773d8e9c8e939553c51456dbc31f912c05465e2eb031bf887
 
 pkgname = firefox-nightly-i18n-tr
