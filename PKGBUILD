@@ -6,7 +6,7 @@
 
 pkgbase=gdal-libkml
 pkgname=(gdal-libkml python-gdal-libkml)
-pkgver=3.13.3
+pkgver=3.13.4
 pkgrel=1
 provides=("gdal=${pkgver}")
 pkgdesc="A translator library for raster and vector geospatial data formats (with libkml support)"
@@ -17,13 +17,13 @@ makedepends=(cmake opencl-headers python-setuptools python-numpy
              proj arrow blosc cfitsio curl crypto++ libdeflate expat libfreexl
              libgeotiff geos giflib libheif hdf5 libjpeg-turbo json-c libjxl xz
              libxml2 lz4 mariadb-libs netcdf unixodbc ocl-icd openexr openjpeg2
-             openssl pcre2 libpng podofo poppler postgresql-libs qhull
+             openssl muparser pcre2 libpng podofo poppler postgresql-libs qhull
              libspatialite sqlite swig libtiff libwebp xerces-c zlib zstd libaec libkml-git)
 # armadillo brunsli lerc libkml qb3 rasterlite2 sfcgal tiledb
 # ogdi
 changelog=gdal.changelog
 source=(https://download.osgeo.org/gdal/${pkgver}/gdal-${pkgver}.tar.xz)
-b2sums=('21e35a6318321155df27a2c55a4ca6b98f9a724ff7c5cb68866428ba6675aa017f21de1a3f1562cf506e288e23748520c87e0184a495147eb4d91ffc0e534c72')
+b2sums=('ad8196fc367e95c7583a61da68066fbe2316a72d144bc69f1f6f907a6051764e74d2e7412fcc0a0021203d57d7e3523c44394486c156ae6b2e75e27179435fc4')
 
 build() {
     #-DCMAKE_CXX_STANDARD=20 \
@@ -81,7 +81,7 @@ build() {
 package_gdal-libkml () {
   conflicts=('gdal')
   depends=(proj blosc crypto++ curl libdeflate expat libfreexl geos libgeotiff
-           giflib libjpeg-turbo json-c xz libxml2 lz4 unixodbc ocl-icd openssl
+           giflib libjpeg-turbo json-c xz libxml2 lz4 unixodbc ocl-icd openssl muparser
            pcre2 libpng qhull libspatialite sqlite libtiff xerces-c zlib zstd libaec libkml-git)
   optdepends=('arrow: Arrow/Parquet support'
               'cfitsio: FITS support'
