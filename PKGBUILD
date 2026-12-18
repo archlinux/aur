@@ -4,7 +4,7 @@
 
 pkgname=mingw-w64-libdovi
 pkgver=3.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Library to read and write Dolby Vision metadata (mingw-w64)'
 arch=('any')
 url=https://github.com/quietvoid/dovi_tool/tree/main/dolby_vision
@@ -30,9 +30,6 @@ prepare() {
   else
     export PATH="/opt/rust/bin:${PATH}"
   fi
-  if [[ ! -d "${CARGO_HOME}" ]] ; then
-    export CARGO_HOME="/opt/rust/cargo"
-  fi
 
   cargo fetch \
     --manifest-path dovi_tool/dolby_vision/Cargo.toml
@@ -43,9 +40,6 @@ build() {
     export PATH="${RUST_PATH}:${PATH}"
   else
     export PATH="/opt/rust/bin:${PATH}"
-  fi
-  if [[ ! -d "${CARGO_HOME}" ]] ; then
-    export CARGO_HOME="/opt/rust/cargo"
   fi
 
   for _arch in ${_architectures}; do
@@ -77,9 +71,6 @@ check() {
   else
     export PATH="/opt/rust/bin:${PATH}"
   fi
-  if [[ ! -d "${CARGO_HOME}" ]] ; then
-    export CARGO_HOME="/opt/rust/cargo"
-  fi
 
   for _arch in ${_architectures}; do
     if [[ ${_arch} = i686-w64-mingw32 ]] ; then
@@ -105,9 +96,6 @@ package() {
     export PATH="${RUST_PATH}:${PATH}"
   else
     export PATH="/opt/rust/bin:${PATH}"
-  fi
-  if [[ ! -d "${CARGO_HOME}" ]] ; then
-    export CARGO_HOME="/opt/rust/cargo"
   fi
 
   for _arch in ${_architectures}; do

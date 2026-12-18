@@ -1,7 +1,7 @@
 pkgbase = mingw-w64-libdovi
 	pkgdesc = Library to read and write Dolby Vision metadata (mingw-w64)
 	pkgver = 3.4.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/quietvoid/dovi_tool/tree/main/dolby_vision
 	arch = any
 	license = MIT
