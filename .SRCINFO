@@ -21,6 +21,7 @@ pkgbase = shorin-dux-niri-git
 	depends = qt5-multimedia
 	depends = cups-pk-helper
 	depends = kimageformats
+	depends = dux-qt-runtime
 	optdepends = satty: Screenshot editor
 	optdepends = slurp: Region selector
 	optdepends = imv: Image viewer

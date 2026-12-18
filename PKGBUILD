@@ -14,7 +14,8 @@ replaces=('shorin-dms-niri-git')
 depends=(
     'bash' 'dux-shell' 'niri' 'xdg-desktop-portal-gnome' 'xwayland-satellite'
     'libnotify' 'power-profiles-daemon' 'wl-clipboard' 'cliphist' 'cava'
-    'dgop' 'dsearch' 'qt5-multimedia' 'cups-pk-helper' 'kimageformats' 
+    'dgop' 'dsearch' 'qt5-multimedia' 'cups-pk-helper' 'kimageformats'
+    'dux-qt-runtime'
 )
 
 # 可选依赖：仅作为展示和 pacman 的参考。实际安装由 shorindms 脚本接管
