@@ -1,6 +1,6 @@
 # Maintainer: chenpi11 <chenpi11@users.noreply.github.com>
 pkgname=sub-store-bin
-pkgver=2.44.40
+pkgver=2.44.52
 pkgrel=1
 pkgdesc='Advanced Subscription Manager for QX, Loon, Surge, Stash, Egern and Shadowrocket'
 arch=('any')
@@ -17,8 +17,8 @@ source=("$url/releases/download/$pkgver/sub-store.bundle.js"
         'sub-store@.service'
         'sub-store.sysusers'
         'sub-store.tmpfiles')
-sha256sums=('c5ffe610235bb295af79ea3f9a97735f66499c8e9670037c93f53d6d147e5010'
-            '2ce7359ba882d45df61993f728e5beefb71f14cddd98f081615ef5a07770302b'
+sha256sums=('4c9334d23ccd305ceac1850f180d4477587546d52aadd521227fb2f01a509be0'
+            '283d432e6e69d70491049d5db792bdb63355cd840aea4175ca34a1eca023b4e4'
             '5d029abc62150c0c58ddcb214a8b437dfaf676974e684df0e91ab935e4b4c688'
             '08e3bf9a0da8b80a8ca22489937661f31d3f851cd37a27033645bb05bbe4da90'
             '24bf74a3cb7dd51a276ef3a15fa7b7f9c496ddf508a19f6ab9f6c5ccd6fb53f3'
