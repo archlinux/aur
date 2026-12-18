@@ -2,7 +2,7 @@
 
 pkgname=python-ttkbootstrap
 _name=${pkgname#python-}
-pkgver=2.1.0
+pkgver=2.2.8
 pkgrel=1
 pkgdesc='Theme extension for tkinter inspired by Bootstrap'
 url='https://github.com/israel-dryer/ttkbootstrap'
@@ -11,7 +11,7 @@ makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools
 license=('MIT')
 arch=('any')
 source=("https://files.pythonhosted.org/packages/source/${_name::1}/${_name}/${_name}-${pkgver}.tar.gz")
-sha256sums=('3e39916f01340f169cea55370cd5d36e8f9556399c06b78f11e759f09f24c258')
+sha256sums=('e2f8a43bfaa37a7353133155e44268bc83ee883ec0d5ddc15050becd165acd2d')
 
 build() {
     cd "${_name}-${pkgver}"
