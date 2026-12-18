@@ -1,6 +1,6 @@
 pkgbase = wallcycle-git
 	pkgdesc = Wallpaper slideshow with real-time clock overlay, GLSL shaders, and screensaver
-	pkgver = 1.0.0.r78.g745bdf9
+	pkgver = 1.1.0.r79.g2e58d60
 	pkgrel = 1
 	url = https://github.com/nightranger73/WallCycle
 	arch = x86_64
