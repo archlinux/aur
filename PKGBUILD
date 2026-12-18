@@ -1,5 +1,5 @@
 pkgname=fenriz-bar-bin
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="Status bar for Wayland compositors (Binary Release)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=('fenriz: the compositor this bar is built for'
 provides=('fenriz-bar')
 conflicts=('fenriz-bar' 'fenriz-bar-git')
 source=("${url}/releases/download/v${pkgver}/fenriz-bar-${pkgver}.tar.gz")
-sha256sums=('28ac30929adadf48f6635760ff6dcfa146777e2bdc2844fd5edde9cdb1d74add')
+sha256sums=('b6c948e7b83ec12ec19a89c1a4adb69a015db137a5bd0af4d2d445f1442d0fd1')
 
 package() {
     cd "fenriz-bar-${pkgver}"
