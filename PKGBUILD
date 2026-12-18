@@ -3,7 +3,7 @@
 
 pkgname=pgdog-bin
 _gitname=pgdog
-pkgver=0.1.68
+pkgver=0.1.69
 pkgrel=1
 epoch=
 pkgdesc="PostgreSQL connection pooler, load balancer and database sharder."
@@ -22,7 +22,7 @@ options=()
 install=
 changelog=
 source=("${_gitname}-v${pkgver}.tar.gz::https://github.com/pgdogdev/pgdog/releases/download/v${pkgver}/${_gitname}-v${pkgver}-${arch}-unknown-linux-gnu.tar.gz")
-sha256sums=('f5cf6d57b2e3d1e2d49024df9aac1f5cd9737fa4d2e7f85c9e7604aa62d0a0b8')
+sha256sums=('607a44d0a78a97ef84aaa2a36b12403fd5de53d2b93bde0dcdaf1b242b6efdf8')
 
 package() {
   srcpath="${srcdir}/${_gitname}-v${pkgver}-${arch}-unknown-linux-gnu"
