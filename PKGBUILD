@@ -4,7 +4,7 @@
 # Contributor: Michael Lass <bevan@bi-co.net>
 
 pkgname=siril
-pkgver='1.4.5'
+pkgver=1.4.6
 pkgrel=1
 pkgdesc="An astronomical image processing software for Linux. (IRIS clone)"
 url="https://www.siril.org/"
@@ -27,7 +27,7 @@ optdepends=('gvfs: web access'
 options=(!lto)
 
 source=("https://free-astro.org/download/siril-${pkgver}.tar.bz2")
-sha256sums=('ed30edc3535d6f8fde2cf84f23039db7c87380f16df740936bdc75362fa50a6d')
+sha256sums=('051040a0819f70397630130945e1e99aed511308331c6fb35cd4fbcb4b195105')
 
 prepare() {
   cd "$srcdir/$pkgname-$pkgver/"
