@@ -2,8 +2,8 @@
 post_install() {
     if [ ! -e /opt/mycoria/config.yaml ]
     then
-        /opt/mycoria/mycoria config generate | tee /opt/mycoria/config.yaml
-        echo "New mycoria config is generated. Please check /opt/mycoria/config.yaml"
+        /opt/mycoria/mycoria --dir /opt/mycoria config generate
+        echo "New mycoria config is generated. Please check /opt/mycoria/config.yaml or run `/opt/mycoria/mycoria --dir /opt/mycoria config generate` to generate it again"
     fi
     echo "To start mycoria: systemctl start mycoria. Config is at /opt/mycoria/config.yaml. Check install guide at https://mycoria.org/install/."
 }
