@@ -1,6 +1,6 @@
 pkgbase = dux-qt-runtime
 	pkgdesc = Quickshell QML runtime as a shared library with a C entry point
-	pkgver = 0.4.87
+	pkgver = 0.4.88
 	pkgrel = 1
 	url = https://github.com/duxlabs-dev/dux-qt-runtime
 	arch = x86_64
@@ -31,14 +31,14 @@ pkgbase = dux-qt-runtime
 	depends = wayland
 	optdepends = qt6-svg: svg images and icons
 	provides = libdux-qt-runtime.so
-	provides = dux-qt-base=0.4.87
+	provides = dux-qt-base=0.4.88
 	conflicts = dux-qt-runtime-git
 	conflicts = dux-qt-runtime-bin
 	conflicts = dux-qt-base
 	conflicts = dux-qt-base-git
 	conflicts = dux-qt-base-bin
 	replaces = dux-qt-base
-	source = dux-qt-runtime-0.4.87.tar.gz::https://github.com/duxlabs-dev/dux-qt-runtime/archive/refs/tags/v0.4.87.tar.gz
-	sha256sums = 0112592d4b9fd778b09a07170d3e63955a52f031e919a7a3fa3b7fe70142b994
+	source = dux-qt-runtime-0.4.88.tar.gz::https://github.com/duxlabs-dev/dux-qt-runtime/archive/refs/tags/v0.4.88.tar.gz
+	sha256sums = 65a05a371967cd6b34310858dc7eed0b7ddb6b050cbdedf91229d499e6c4b2fc
 
 pkgname = dux-qt-runtime
