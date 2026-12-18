@@ -1,7 +1,7 @@
 # Maintainer: Luis Martinez <luis dot martinez at disroot dot org>
 
 pkgname=python-smda
-pkgver=5.2.1
+pkgver=6.0.0
 pkgrel=1
 pkgdesc="Recursive diassembler optimized for CFG recovery from memory dumps"
 arch=(any)
@@ -30,7 +30,7 @@ checkdepends=(
     python-tqdm
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('d0f2fe974df25cdafcccc0264228d8e50fd9720f59a9d473913243e769d9706a')
+sha256sums=('498cd917ff294a8ba89b12b175c2fe9207c7f17f88681c221d0a5c2ed8b40c23')
 
 prepare() {
     cd "smda-$pkgver"
