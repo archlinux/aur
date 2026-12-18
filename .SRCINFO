@@ -1,6 +1,6 @@
 pkgbase = zakura-bin
 	pkgdesc = Zcash full node
-	pkgver = 1.10.0
+	pkgver = 1.10.2
 	pkgrel = 1
 	url = https://github.com/zakura-core/zakura
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = zakura-bin
 	provides = zakura
 	conflicts = zakura
 	options = !debug
-	source = zakura-bin-1.10.0-LICENSE::https://raw.githubusercontent.com/zakura-core/zakura/v1.10.0/LICENSE-APACHE
+	source = zakura-bin-1.10.2-LICENSE::https://raw.githubusercontent.com/zakura-core/zakura/v1.10.2/LICENSE-APACHE
 	sha256sums = f8f096ab5ee815515b5db3c5764754cb2efa38f19e9d93dfe509c09850b2ecc2
-	source_x86_64 = zakura-bin-1.10.0-x86_64.tar.gz::https://github.com/zakura-core/zakura/releases/download/v1.10.0/zakurad-v1.10.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = dc5e16d5b53e601f0527eb01bd8f99d9b56e408ccf0a8a557be0af33f1964fb9
-	source_aarch64 = zakura-bin-1.10.0-aarch64.tar.gz::https://github.com/zakura-core/zakura/releases/download/v1.10.0/zakurad-v1.10.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 8d2a422d2fd9e7456aa9b909374543667ff451995497be2eb61a0b88d5d19e4a
+	source_x86_64 = zakura-bin-1.10.2-x86_64.tar.gz::https://github.com/zakura-core/zakura/releases/download/v1.10.2/zakurad-v1.10.2-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 375e9917bed76e175e8b8cc962cb8e6d5a5988b13abccb21c34750508d431d6f
+	source_aarch64 = zakura-bin-1.10.2-aarch64.tar.gz::https://github.com/zakura-core/zakura/releases/download/v1.10.2/zakurad-v1.10.2-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 1d1af5d5dadd51d0b19e98f4a61f4cd765e611e589821cf7dcc4550a16318866
 
 pkgname = zakura-bin
