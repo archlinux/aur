@@ -1,0 +1,20 @@
+pkgbase = torrentplayer-bin
+	pkgdesc = Stream any torrent, video or audio, and skip to any moment in about a second. Free, open-source desktop app . No servers, no accounts, no telemetry.
+	pkgver = 0.3.3
+	pkgrel = 1
+	url = https://torrentplayer.io
+	arch = x86_64
+	license = Apache-2.0
+	license = MIT
+	makedepends = imagemagick
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	depends = ffmpeg
+	provides = torrentplayer=0.3.3
+	conflicts = torrentplayer
+	source = torrentplayer-0.3.3.deb::https://github.com/torrentplayer/torrentplayer/releases/download/v0.3.3/TorrentPlayer_0.3.3_amd64.deb
+	source = LICENSE-0.3.3::https://raw.githubusercontent.com/torrentplayer/torrentplayer/v0.3.3/LICENSE-MIT
+	sha256sums = 79bab7549ce73835ec315a1fc5b3119745b2314af07b7d2137e0ecfdd62bb0d0
+	sha256sums = d6bb2fdbddb3aab00c963592d171ef7a19045cfe2575df36ae33e37c59bdb550
+
+pkgname = torrentplayer-bin
