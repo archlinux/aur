@@ -4,7 +4,7 @@ pkgname=rune-ide
 _pkgname=rune
 _binaryname=rune
 pkgdesc="Fast, GPU-rendered, keyboard-driven IDE for power users"
-pkgver=1.4.0
+pkgver=1.4.1
 pkgrel=1
 arch=('x86_64' 'aarch64')
 url="https://github.com/unstablebuild/rune"
@@ -45,7 +45,7 @@ optdepends=(
 conflicts=("${pkgname}-bin")
 
 source=("${pkgname}-src::git+${url}.git#tag=v${pkgver}")
-sha256sums=('04b890ee7a105b8cf09c68fccf0272c932de48508e6c85029bd87c0908a43089')
+sha256sums=('24969d8e6503d278eee1af54a531c5abb31b999c8af1f9005994a3ffdea7c147')
 
 prepare() {
     cd "${srcdir}/${pkgname}-src"
