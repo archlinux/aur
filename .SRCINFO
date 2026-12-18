@@ -1,6 +1,6 @@
 pkgbase = perses-bin
 	pkgdesc = The CNCF sandbox for observability visualisation
-	pkgver = 0.55.1
+	pkgver = 0.55.2
 	pkgrel = 1
 	url = https://github.com/perses/perses
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = perses-bin
 	provides = perses
 	conflicts = perses
 	options = !debug
-	source_x86_64 = perses-bin-0.55.1-x86_64.tar.gz::https://github.com/perses/perses/releases/download/v0.55.1/perses_0.55.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = 7c38ace5ce665e22d7d4f823b8bc0c8e91f9bcef381f218d8c564e0fe62ba750
-	source_aarch64 = perses-bin-0.55.1-aarch64.tar.gz::https://github.com/perses/perses/releases/download/v0.55.1/perses_0.55.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = bd777b183622e2eaeda6645748be47d65afb67eb91aa8d8d726a7c10efd8a1c5
+	source_x86_64 = perses-bin-0.55.2-x86_64.tar.gz::https://github.com/perses/perses/releases/download/v0.55.2/perses_0.55.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = 89152c66a9167bc14d5001e4d2e406f3d3a93274c53f3636c619c605f5ba6155
+	source_aarch64 = perses-bin-0.55.2-aarch64.tar.gz::https://github.com/perses/perses/releases/download/v0.55.2/perses_0.55.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = 877d427724f28e34c1c33ff0867f28a7c881f75d9d2054ce05af79224aef794e
 
 pkgname = perses-bin

@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=perses-bin
-pkgver=0.55.1
+pkgver=0.55.2
 pkgrel=1
 pkgdesc="The CNCF sandbox for observability visualisation"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/perses_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/perses_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('7c38ace5ce665e22d7d4f823b8bc0c8e91f9bcef381f218d8c564e0fe62ba750')
-sha256sums_aarch64=('bd777b183622e2eaeda6645748be47d65afb67eb91aa8d8d726a7c10efd8a1c5')
+sha256sums_x86_64=('89152c66a9167bc14d5001e4d2e406f3d3a93274c53f3636c619c605f5ba6155')
+sha256sums_aarch64=('877d427724f28e34c1c33ff0867f28a7c881f75d9d2054ce05af79224aef794e')
 
 package() {
   install -Dm755 "percli" "${pkgdir}/usr/bin/percli"
