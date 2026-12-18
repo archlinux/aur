@@ -35,7 +35,7 @@ sha256sums=('c84a702a40f6f4135dd2032dd25ffc82f2ab6af68ad38987bab9065380db70bf'
             'd93359b3ca57aec94960975eec23b6412dc8fc0c5b5fcbce57bee0931e01ec61'
             '89bde062376feddc8a297d4a825eb1f1b230bc11643f3f94447ad2287ef51260'
             '9417ba033cfc980d6723978dc5fca100cbec6da78e5494f9e64960e4efec8c21'
-            '595ab6e8439401fbb704be485dff27c2642b3f54990be549a9cfeb48f634079c')
+            'd673a2722df08b7e96edefdadcf926dc7eebddd23a41ff533c8c85191bdb4733')
 pkgver() {
     cat "${srcdir}/.pkgver" 2>/dev/null || echo "${pkgver}"
 }
