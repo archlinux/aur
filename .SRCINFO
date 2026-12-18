@@ -1,6 +1,6 @@
 pkgbase = wattpdl
 	pkgdesc = Download Wattpad stories as offline .txt/.docx/.epub/.md/.pdf files with a Rich CLI
-	pkgver = 2.6.0
+	pkgver = 2.9.0
 	pkgrel = 1
 	url = https://github.com/nekonaru/wattpdl
 	arch = any
@@ -18,7 +18,7 @@ pkgbase = wattpdl
 	depends = python-ebooklib
 	depends = python-reportlab
 	depends = python-pillow
-	source = wattpdl-2.6.0.tar.gz::https://github.com/nekonaru/wattpdl/archive/refs/tags/v2.6.0.tar.gz
-	sha256sums = d47bc7a88ed66887ce99f08f35597d0fb325a62b12bb131763cf81ba69d04963
+	source = wattpdl-2.9.0.tar.gz::https://github.com/nekonaru/wattpdl/archive/refs/tags/v2.9.0.tar.gz
+	sha256sums = ddfa924fa5c7ac289e681033a588b63e8b86521bd567c698969f800783ed35c9
 
 pkgname = wattpdl
