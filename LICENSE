@@ -1,0 +1,8 @@
+LVGL Pro Editor is proprietary software by LVGL LLC, redistributed unmodified from
+https://github.com/lvgl/lvgl_editor/releases
+
+It is free of charge for non-commercial/hobby use; commercial use requires a
+license from LVGL. See https://lvgl.io/editor for the current terms.
+
+Bundled third-party components ship their own license files under
+/opt/lvgl-editor (Electron, Chromium, VS Code extensions, ...).
