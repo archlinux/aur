@@ -31,7 +31,7 @@ package() {
   cp -r --no-preserve=ownership "${srcdir}/${_reponame}/dist/taiki_cursor_shadow" "${pkgdir}/usr/share/icons/"
   cp -r --no-preserve=ownership "${srcdir}/${_reponame}/dist/taiki_cursor_black" "${pkgdir}/usr/share/icons/"
   cp -r --no-preserve=ownership "${srcdir}/${_reponame}/dist/taiki_cursor_black_shadow" "${pkgdir}/usr/share/icons/"
-  
+
   install -Dm644 "LICENSE.BY-SA-4.0" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.BY-SA-4.0"
   install -Dm644 "LICENSE.MIT" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.MIT"
 }
