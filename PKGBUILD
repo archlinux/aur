@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=mcpd-bin
-pkgver=0.9.0
+pkgver=0.10.1
 pkgrel=1
 pkgdesc="Declaratively define and run MCP tools across environments"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/mcpd_Linux_x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/mcpd_Linux_arm64.tar.gz")
-sha256sums_x86_64=('f35bd517ebec4d1c3d4f41f5228dd7a99d6265a6d0b834b7998bc0e85d9681b3')
-sha256sums_aarch64=('a6d9c96868159d85481866b99cc884c3c54e796d37098923768332ed7796d83f')
+sha256sums_x86_64=('84f7b90654b2a4c2ba5c8847229ec455952b06f1fcdbcbc9a5a9ae396901993e')
+sha256sums_aarch64=('c9a21a0fe7cb2dfba4f99994f1b02a0f3e5fe1c12f8ad6eb4d01441d18c58037')
 
 package() {
   install -Dm755 "mcpd" "${pkgdir}/usr/bin/mcpd"
