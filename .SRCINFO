@@ -1,0 +1,16 @@
+pkgbase = frn-bin
+	pkgdesc = Fast, security-first Linux terminal file browser, editor, and sandboxed git UI
+	pkgver = 0.1.7
+	pkgrel = 1
+	url = https://github.com/Quigleybits/frn
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = frn
+	conflicts = frn
+	options = !strip
+	source_x86_64 = frn-x86_64-0.1.7.tgz::https://github.com/Quigleybits/frn/releases/download/v0.1.7/frn-v0.1.7-x86_64-linux-gnu.tar.gz
+	sha256sums_x86_64 = 5002902094577e4954115d5d08783feacf5914052fd5e58039f0c2df6b2ca6e9
+
+pkgname = frn-bin

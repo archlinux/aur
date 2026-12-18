@@ -1,0 +1,5 @@
+[frn-bin]
+source = "github"
+github = "Quigleybits/frn"
+use_latest_release = true
+prefix = "v"
