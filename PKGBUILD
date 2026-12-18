@@ -2,7 +2,7 @@
 
 pkgname=pragtical-git
 _pkgname=pragtical
-pkgver=3.16.0.1795567770
+pkgver=3.16.0.1797616815
 pkgrel=1
 pkgdesc='The practical and pragmatic code editor.'
 arch=('x86_64')
@@ -12,6 +12,7 @@ depends=(
   # Editor Dependencies
   'luajit' 'sdl3' 'sdl3_image' 'sdl3_mixer' 'sdl3_net' 'libiconv'
   'freetype2' 'harfbuzz' 'pcre2' 'uchardet' 'hicolor-icon-theme'
+  'sqlite'
   # Plugin Manager Dependencies
   'lua' 'zlib' 'mbedtls' 'libgit2' 'libzip' 'xz'
 )

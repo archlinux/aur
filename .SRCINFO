@@ -1,6 +1,6 @@
 pkgbase = pragtical-git
 	pkgdesc = The practical and pragmatic code editor.
-	pkgver = 3.16.0.1795567770
+	pkgver = 3.16.0.1797616815
 	pkgrel = 1
 	url = https://github.com/pragtical/pragtical
 	arch = x86_64
@@ -18,6 +18,7 @@ pkgbase = pragtical-git
 	depends = pcre2
 	depends = uchardet
 	depends = hicolor-icon-theme
+	depends = sqlite
 	depends = lua
 	depends = zlib
 	depends = mbedtls
