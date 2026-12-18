@@ -1,0 +1,5 @@
+[prettygit]
+source = "github"
+github = "jonathanobino/prettygit"
+use_max_tag = true
+prefix = "v"
