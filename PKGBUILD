@@ -2,7 +2,7 @@
 
 pkgname=python-webauthn
 _name=${pkgname#python-}
-pkgver=3.0.0
+pkgver=3.1.0
 pkgrel=1
 pkgdesc="Pythonic WebAuthn"
 provides=(${pkgname})
@@ -25,7 +25,7 @@ makedepends=(
     'python-wheel')
 license=('BSD-3-Clause')
 source=("${_name}::git+${url}.git#tag=v$pkgver")
-sha256sums=('ee43cb477c7d2f645bbc1b176a2dba0844ff57ae12b9357ac18ae2b1f8c2e6f8')
+sha256sums=('523841aa32c76e14d132b5c98ae473634a63f8d59420e498abe6d42213644dab')
 
 prepare() {
     git -C "${srcdir}/${_name}" clean -dfx

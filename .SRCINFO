@@ -1,6 +1,6 @@
 pkgbase = python-webauthn
 	pkgdesc = Pythonic WebAuthn
-	pkgver = 3.0.0
+	pkgver = 3.1.0
 	pkgrel = 1
 	url = https://github.com/duo-labs/py_webauthn
 	arch = any
@@ -17,7 +17,7 @@ pkgbase = python-webauthn
 	depends = python-pyopenssl
 	provides = python-webauthn
 	conflicts = python-webauthn
-	source = webauthn::git+https://github.com/duo-labs/py_webauthn.git#tag=v3.0.0
-	sha256sums = ee43cb477c7d2f645bbc1b176a2dba0844ff57ae12b9357ac18ae2b1f8c2e6f8
+	source = webauthn::git+https://github.com/duo-labs/py_webauthn.git#tag=v3.1.0
+	sha256sums = 523841aa32c76e14d132b5c98ae473634a63f8d59420e498abe6d42213644dab
 
 pkgname = python-webauthn
