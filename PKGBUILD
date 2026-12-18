@@ -8,7 +8,7 @@
 readonly _pkgname="bench"
 
 pkgname="frappe-bench"
-pkgver="5.31.1"
+pkgver="5.32.0"
 pkgrel="1"
 pkgdesc="CLI to manage multi-tenant deployments for Frappe apps."
 arch=("any")
@@ -20,7 +20,7 @@ optdepends=("mariadb: Database"
     "nginx: HTTP server")
 provides=("bench")
 source=("${pkgname}-v${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=("8ca7802f413b5acc9be19d73a204fa1eb2d73438ff010cc425935d3a2f1e5be425ec09fc78b9a9daf9be4c01de76e576724fed4417ab6e8e15dd7ad364e4e163")
+sha512sums=("307e6c65a7ca45fd1479f79b4e506566115b74cf546909618aa12b53a33af723ec9c32a61daac52bb3a7b3d4a98a6f29ae6d2365d2ff377634b3eca8c0059ebb")
 
 build()
 {
