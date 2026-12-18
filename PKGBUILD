@@ -13,10 +13,10 @@
 # mpv-omniphony repo.
 
 pkgname=mpv-omniphony
-_tag=v0.7.0              # mpv-omniphony release tag
-_forktag=orender-v0.7.0.1  # mgth/mpv tag that release builds: MPV_FORK_STABLE_TAG of mpv-fork.env at $_tag
-_mpvver=0.41.0           # upstream mpv release the fork tag is based on (without the 'v')
-pkgver=0.7.0             # $_tag without the 'v' (hyphens, if any, become '.')
+_tag=v0.8.0              # mpv-omniphony release tag
+_forktag=orender-v0.8.0  # mgth/mpv tag that release builds: MPV_FORK_STABLE_TAG of mpv-fork.env at $_tag
+_mpvver=0.42.0           # upstream mpv release the fork tag is based on (without the 'v')
+pkgver=0.8.0             # $_tag without the 'v' (hyphens, if any, become '.')
 pkgrel=1
 pkgdesc="mpv with the orender spatial audio decoder (object rendering via liborender)"
 arch=('x86_64')
@@ -31,15 +31,19 @@ license=('GPL-3.0-or-later')
 # This is not hypothetical: 0.4.2-1 was built against ffmpeg 8 (libavcodec.so.62),
 # ffmpeg 9 landed, pacman said nothing, and /usr/bin/mpv died at startup with
 # "error while loading shared libraries: libavcodec.so.62".
-# Deliberately no `ffmpeg>=2:9.0` floor here, unlike mpv-omniphony-fel: that
-# package's floor is a *feature* floor (dovi_split BSF + DoVi stream group) and
-# says nothing about ABI. mpv 0.41.0 builds against ffmpeg 8 and 9 alike, and a
-# `>=` floor would not have caught this bump anyway — the next one (libavcodec.so.64)
-# still satisfies `>=2:9.0`. Only the soname deps give ABI safety.
+# The two version floors are not ABI guards (a `>=` bound is satisfied by
+# every later release, so it cannot catch a soname bump; only the soname deps
+# give ABI safety). `libplacebo>=7.387.0` is what mpv 0.42.0 refuses to build
+# without. `ffmpeg>=2:9.0` is a *feature* floor: mpv 0.42.0 builds against
+# older ones, but plays a Dolby Vision profile 7 enhancement layer only when
+# FFmpeg has the dovi_split BSF and the DoVi stream group, which 9.0 brought.
+# With both, this package does what mpv-omniphony-fel was a separate package
+# for. It links the distribution's libplacebo as it is: the patch of
+# patches-libplacebo/ (FP16 for externally managed color) is not applied here.
 # Only mpv's mandatory libraries are listed as sonames; feature-dependent ones
 # (libbluray, libcdio, lcms2...) vary with what is present at build time and
 # would just warn on builds that skip them.
-depends=('orender>=0.7.0' 'ffmpeg' 'libass' 'libplacebo' 'luajit' 'libx11' 'mesa'
+depends=('orender>=0.8.0' 'ffmpeg>=2:9.0' 'libass' 'libplacebo>=7.387.0' 'luajit' 'libx11' 'mesa'
          'libavcodec.so' 'libavdevice.so' 'libavfilter.so' 'libavformat.so'
          'libavutil.so' 'libswresample.so' 'libswscale.so'
          'libass.so' 'libplacebo.so')
@@ -48,13 +52,16 @@ makedepends=('meson' 'ninja' 'python')
 # Match the repo mpv's epoch (1:) so `mpv>=1:x` dependencies resolve, and
 # advertise the bundled libmpv soname like the repo package does (python-mpv,
 # celluloid & co depend on it).
-provides=("mpv=1:$_mpvver" 'libmpv.so=2-64')
-conflicts=('mpv')
+# mpv-omniphony-fel was the separate package for the enhancement layer, up to
+# 0.7.0: this one takes its place.
+provides=("mpv=1:$_mpvver" 'libmpv.so=2-64' 'mpv-omniphony-fel')
+conflicts=('mpv' 'mpv-omniphony-fel')
+replaces=('mpv-omniphony-fel')
 source=("mpv-$_forktag.tar.gz::https://github.com/mgth/mpv/archive/refs/tags/$_forktag.tar.gz"
         "mpv-omniphony-$_tag.tar.gz::https://github.com/mgth/mpv-omniphony/archive/refs/tags/$_tag.tar.gz")
-# Filled in by `updpkgsums` when the AUR package is bumped, once both tags exist.
-sha256sums=('0c79ade96cc497fa6bc4230e134891ddadbbd856d8876848ff8ce9c66faafc83'
-            '7529a0afba63726307982410e7f5e79cdf73bf69b5d13aa9ee649992b178ad2b')
+# The fork tag's tarball, then this repository's. Both from `updpkgsums`.
+sha256sums=('0fcf317403071df60c0016dfe89d1f10396d8d706de3a7c79f1c0b77d767c511'
+            '264e9b514c85d30a1f7879994979b01cab34483904466991b91c0bd7fedc24d5')
 
 _mpv="mpv-$_forktag"              # extracted fork tarball
 _repo="mpv-omniphony-${_tag#v}"   # extracted repo tarball (COPYING, notices)

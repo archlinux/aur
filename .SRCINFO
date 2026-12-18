@@ -1,6 +1,6 @@
 pkgbase = mpv-omniphony
 	pkgdesc = mpv with the orender spatial audio decoder (object rendering via liborender)
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/mgth/mpv-omniphony
 	arch = x86_64
@@ -8,10 +8,10 @@ pkgbase = mpv-omniphony
 	makedepends = meson
 	makedepends = ninja
 	makedepends = python
-	depends = orender>=0.7.0
-	depends = ffmpeg
+	depends = orender>=0.8.0
+	depends = ffmpeg>=2:9.0
 	depends = libass
-	depends = libplacebo
+	depends = libplacebo>=7.387.0
 	depends = luajit
 	depends = libx11
 	depends = mesa
@@ -25,12 +25,15 @@ pkgbase = mpv-omniphony
 	depends = libass.so
 	depends = libplacebo.so
 	optdepends = harletty-bridge: decode compressed/object-audio formats via the orender bridge plugin
-	provides = mpv=1:0.41.0
+	provides = mpv=1:0.42.0
 	provides = libmpv.so=2-64
+	provides = mpv-omniphony-fel
 	conflicts = mpv
-	source = mpv-orender-v0.7.0.1.tar.gz::https://github.com/mgth/mpv/archive/refs/tags/orender-v0.7.0.1.tar.gz
-	source = mpv-omniphony-v0.7.0.tar.gz::https://github.com/mgth/mpv-omniphony/archive/refs/tags/v0.7.0.tar.gz
-	sha256sums = 0c79ade96cc497fa6bc4230e134891ddadbbd856d8876848ff8ce9c66faafc83
-	sha256sums = 7529a0afba63726307982410e7f5e79cdf73bf69b5d13aa9ee649992b178ad2b
+	conflicts = mpv-omniphony-fel
+	replaces = mpv-omniphony-fel
+	source = mpv-orender-v0.8.0.tar.gz::https://github.com/mgth/mpv/archive/refs/tags/orender-v0.8.0.tar.gz
+	source = mpv-omniphony-v0.8.0.tar.gz::https://github.com/mgth/mpv-omniphony/archive/refs/tags/v0.8.0.tar.gz
+	sha256sums = 0fcf317403071df60c0016dfe89d1f10396d8d706de3a7c79f1c0b77d767c511
+	sha256sums = 264e9b514c85d30a1f7879994979b01cab34483904466991b91c0bd7fedc24d5
 
 pkgname = mpv-omniphony
