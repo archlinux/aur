@@ -7,7 +7,7 @@ _barch=('linux-x64' 'linux-arm64')
 pkgname=github-${_pkgname}-bin
 pkgdesc="GitHub Copilot CLI brings the power of Copilot coding agent directly to your terminal."
 
-pkgver=1.0.128
+pkgver=1.0.129
 pkgrel=1
 
 arch=('x86_64' 'aarch64')
@@ -29,10 +29,10 @@ source=("README-${pkgver}.md::${_urlraw}/README.md"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/v${pkgver}/${_appname}-${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/v${pkgver}/${_appname}-${_barch[1]}.tar.gz")
 sha256sums=('cdb416b8748368276ec567d6a72af82f3c1007cfde542c86976ae0b72fd920d6'
-            'bcb8823b6ac6e64a71ecc8464641e1dd2e8d0852d2380f9f606a3df35c926e38'
+            'a45c7dd8af24eb9a578bcea46b89feec3db8a01772dbf6a19ea893f63cdcf1e9'
             'c694e2d9b3f3bb40704ca9bdc823dc90269999ab4c013dfd8a52c407046074b4')
-sha256sums_x86_64=('9447e637f62009e9147de6708f147a90104d61bbc1fc8a1ace9de5bea32922db')
-sha256sums_aarch64=('0577f2192cd971085c6dbedd503c8b31430168c939baaf55437489dcf3680789')
+sha256sums_x86_64=('b505a3226876543e5f24a20fe00916b80ece8d349a78e7ab6d37dcb368bddf87')
+sha256sums_aarch64=('cf54443fc1a324fa72eb1a5a94f22f622252b54bf43af7c9d8e892f155ea6701')
 
 
 package() {
