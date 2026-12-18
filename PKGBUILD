@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=zot-agent-bin
-pkgver=0.5.10
+pkgver=0.5.11
 pkgrel=1
 pkgdesc="Lightweight coding agent harness"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/zot_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/zot_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('3b38beafe4f3d957627d5c22de7e4917f559576eb2d2088a5602ae07c55c6fb9')
-sha256sums_aarch64=('069bf49357325088032fd8923df351ba861066d1657265a7b4ca223c1b122990')
+sha256sums_x86_64=('4ebecb24e0b5e5df81afcb68c2bb455b8024a9f65e76e6cd41c8b3aeef6870b6')
+sha256sums_aarch64=('ba050fc21fbf392db2e96762c7c9fdb46567b38d2aed5a0580608a8474d43d5a')
 
 package() {
   install -Dm755 "zot" "${pkgdir}/usr/bin/zot"
