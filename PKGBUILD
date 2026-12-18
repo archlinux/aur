@@ -1,7 +1,7 @@
 # Maintainer: Alex Potapenko <opotapenko@gmail.com>
 
 pkgname=calibre-bin
-pkgver=9.20.0
+pkgver=9.21.0
 pkgrel=1
 pkgdesc="Official binary version Calibre"
 arch=(x86_64)
@@ -45,8 +45,8 @@ prepare() {
 
 # Checksums
 sha256sums=('c7aae61afba19c9cceed8bbafd2b39b5c4d6d683de0ccfc9c1fe2651857f757a'
-            '7627722d7357a35fa5bf5524ea5f9ae2f11a08b46a9ec58d3120aa6412fa700e'
-            'be32f3d6f6d399730e49bd8fa460aadce4182f62cf402164fb818500c9f38f32')
+            '170e9d92f522a9fa0f9d4f66598d0431ebf5fed81c4874131117d132f2d470de'
+            '204e09f4e6e2a9165922bca59754d255c63aa6374df3f9a70c891c7ec6c141b8')
 
 _build_man_pages() {
     msg2 "Building man pages using calibre-debug + sphinx..."
