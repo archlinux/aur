@@ -1,6 +1,6 @@
 pkgbase = taratormusic-bin
 	pkgdesc = A music player application with playlist support and Discord integration.
-	pkgver = 1.9.9
+	pkgver = 1.10.0
 	pkgrel = 1
 	url = https://github.com/Victiniiiii/TaratorMusic
 	arch = x86_64
@@ -9,13 +9,15 @@ pkgbase = taratormusic-bin
 	depends = ffmpeg
 	depends = yt-dlp
 	depends = nodejs
-	provides = taratormusic=1.9.9
+	provides = taratormusic=1.10.0
 	conflicts = taratormusic
 	options = !emptydirs
 	options = !strip
-	source = taratormusic-1.9.9-x86_64.AppImage::https://github.com/Victiniiiii/TaratorMusic/releases/download/1.9.9/TaratorMusic.AppImage
+	source = taratormusic-1.10.0-x86_64.AppImage::https://github.com/Victiniiiii/TaratorMusic/releases/download/1.10.0/TaratorMusic.AppImage
+	source = taratormusic.js
 	source = taratormusic.sh
-	sha256sums = 6d1e027eeb458331f1dc2522f6b1c7551ed87001e82ddcdcf78a1286b706911d
-	sha256sums = cebedc3391cbab6d43f37fbf3a87ddaad16597cb5ea487a4d55b1f478d810082
+	sha256sums = 2ec9c25085de5c0c59c3255431cc50618d0a970177dccbe507989207564dc4b1
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
+	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = taratormusic-bin
