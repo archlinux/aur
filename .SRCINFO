@@ -1,0 +1,30 @@
+pkgbase = darkline-git
+	pkgdesc = Native PDF reader, editor, and CLI built in Rust
+	pkgver = r2165.98fa4d6
+	pkgrel = 1
+	url = https://github.com/anomalyco/darkline
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	makedepends = cargo
+	makedepends = git
+	makedepends = libxkbcommon
+	depends = glibc
+	depends = libgcc
+	depends = hicolor-icon-theme
+	optdepends = vulkan-icd-loader: GPU-accelerated PDF rendering
+	optdepends = vulkan-driver: Vulkan GPU driver for GPU-accelerated rendering
+	optdepends = wayland: Wayland display support
+	optdepends = libxkbcommon: keyboard input on Wayland and X11
+	optdepends = libxkbcommon-x11: keyboard input on X11
+	optdepends = fontconfig: system font discovery
+	optdepends = libx11: X11 display support
+	optdepends = libxcursor: X11 cursor themes
+	optdepends = xdg-desktop-portal: native file dialogs and printing
+	provides = darkline=r2165.98fa4d6
+	conflicts = darkline
+	options = !lto
+	source = darkline::git+https://github.com/anomalyco/darkline.git#branch=dev
+	sha256sums = SKIP
+
+pkgname = darkline-git
