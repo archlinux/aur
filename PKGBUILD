@@ -1,21 +1,21 @@
 # Maintainer: Smoolak <smoolak@gmail.com>
 
 pkgname=python-ultralytics-platform
-pkgver=0.2.10
+pkgver=0.2.12
 pkgrel=1
 pkgdesc='Typed Python SDK and command-line client for the Ultralytics Platform API'
 arch=('any')
 url='https://github.com/ultralytics/sdk'
 license=('AGPL-3.0-only')
 depends=('python>=3.11' 'python-httpx2>=2.18.1')
-makedepends=('python-build' 'python-installer' 'python-uv-build>=0.12.3' 'python-uv-build<0.14')
+makedepends=('python-build' 'python-installer' 'python-uv-build>=0.12.3' 'python-uv-build<0.15')
 checkdepends=('python-pytest')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('58e39c32a7e126f003c1b8c205a2a3a2702ff164e1c7493dc0f46e4eb4e6baad')
+sha256sums=('dba22b60284b6bdc019469fafd329b6d2a77adc8a118a682589a928ac41fb466')
 
 prepare() {
   cd "sdk-$pkgver/sdk/python"
-  sed -i 's/uv_build>=0.12.3,<0.13/uv_build>=0.12.3,<0.14/' pyproject.toml
+  sed -i 's/uv_build>=0.12.3,<0.13/uv_build>=0.12.3,<0.15/' pyproject.toml
   # util-linux already owns /usr/bin/ul.
   sed -i 's/^"ul" = /"ultralytics-platform" = /' pyproject.toml
 }
