@@ -1,0 +1,9 @@
+# FlClashHelperService 由应用首次启用 TUN 时经 pkexec 写入
+# /etc/systemd/system/flclash-helper.service（单元里带运行者 UID/GID，不能随包预置，
+# 也不在 pacman 文件清单里）。卸载时照上游 deb 的 postrm 清理；升级不处理，
+# 应用下次启用 TUN 时会用新版 helper 覆盖并重启单元。
+post_remove() {
+  systemctl disable --now flclash-helper.service >/dev/null 2>&1 || true
+  rm -f /etc/systemd/system/flclash-helper.service
+  systemctl daemon-reload >/dev/null 2>&1 || true
+}
