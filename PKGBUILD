@@ -1,7 +1,7 @@
 # Maintainer: Sergius <sergius AT sarbs DOT xyz>
 pkgname=sarbs-st-terminal-git
-pkgver=2026.12.02.r13.g430c55e
-pkgrel=2
+pkgver=2026.12.18.r14.gf998ab4
+pkgrel=1
 pkgdesc="Sergi's build of st (Kitty) teil von SARBS"
 arch=('x86_64')
 url="https://codeberg.org/Sergius/st-terminal"
