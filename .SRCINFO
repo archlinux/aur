@@ -1,6 +1,6 @@
 pkgbase = itgray-bin
 	pkgdesc = ITG Ray - VLESS/sing-box VPN client with a privileged TUN helper (prebuilt)
-	pkgver = 0.2.1beta1
+	pkgver = 0.2.2beta1
 	pkgrel = 1
 	url = https://github.com/IvanTopGaming/ITG_Ray
 	install = itgray-bin.install
@@ -18,7 +18,7 @@ pkgbase = itgray-bin
 	options = !strip
 	options = !debug
 	options = !lto
-	source = https://github.com/IvanTopGaming/ITG_Ray/releases/download/v0.2.1-beta.1/ITGRay-0.2.1-beta.1-linux-x64.tar.gz
-	sha256sums = 42424d44895d53e61387fe230e79c22fad2975b17ed065ff94c79bc9cbc85fce
+	source = https://github.com/IvanTopGaming/ITG_Ray/releases/download/v0.2.2-beta.1/ITGRay-0.2.2-beta.1-linux-x64.tar.gz
+	sha256sums = e5abc746c9cf527d0c8af8666ca00565c8fb5c555642eab0282c2632a711e492
 
 pkgname = itgray-bin
