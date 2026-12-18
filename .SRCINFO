@@ -1,6 +1,6 @@
 pkgbase = heimdall-helper-bin
 	pkgdesc = Heimdall helper — optional root sidecar serving privileged power/GPU/thermal metrics and running delegated privileged commands for the daemon (prebuilt binary)
-	pkgver = 2.7.6
+	pkgver = 2.7.7
 	pkgrel = 1
 	url = https://github.com/kinncj/Heimdall
 	arch = x86_64
@@ -8,11 +8,11 @@ pkgbase = heimdall-helper-bin
 	license = AGPL-3.0-or-later
 	provides = heimdall-helper
 	conflicts = heimdall-helper
-	source = heimdall-helper_2.7.6.1::https://github.com/kinncj/Heimdall/releases/download/v2.7.6/heimdall-helper.1
-	sha256sums = ec2c05b8e7150781785a4a852850e429bdee28314b3faf661e4c7deee3357eb3
-	source_x86_64 = heimdall-helper_2.7.6_x86_64::https://github.com/kinncj/Heimdall/releases/download/v2.7.6/heimdall-helper_linux_amd64
-	sha256sums_x86_64 = d0e68160aa64a82b29d631dda4ec111b82eb89e44ce9c31c94b7c3159f2a4f92
-	source_aarch64 = heimdall-helper_2.7.6_aarch64::https://github.com/kinncj/Heimdall/releases/download/v2.7.6/heimdall-helper_linux_arm64
-	sha256sums_aarch64 = e6be8022c56f92997964c88633ac9fcdd2fb026e5055cc6cd42d760a9954ca4e
+	source = heimdall-helper_2.7.7.1::https://github.com/kinncj/Heimdall/releases/download/v2.7.7/heimdall-helper.1
+	sha256sums = ef48efb1fa12c0a2dd9c302ff7bb99477263d0cff1da323f2af62f7e652c28aa
+	source_x86_64 = heimdall-helper_2.7.7_x86_64::https://github.com/kinncj/Heimdall/releases/download/v2.7.7/heimdall-helper_linux_amd64
+	sha256sums_x86_64 = af4c8193028cc9acbb4d61dcdcca3e8b5de17e28f2164216a7891e2d0936fc60
+	source_aarch64 = heimdall-helper_2.7.7_aarch64::https://github.com/kinncj/Heimdall/releases/download/v2.7.7/heimdall-helper_linux_arm64
+	sha256sums_aarch64 = 602831d3cc05ca9982a680f0607e405aaaf38ca3c95177fc8307948117eb4d94
 
 pkgname = heimdall-helper-bin
