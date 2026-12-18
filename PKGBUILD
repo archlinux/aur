@@ -1,5 +1,4 @@
 # Maintainer: Nguyen Ky <nhktmdzhg at google mail>
-
 pkgname=rscode
 pkgver=1.151.0.4
 pkgrel=1
@@ -91,7 +90,7 @@ build() {
     export VSCODE_SRC="${srcdir}/upstream"
     export ZIG_GLOBAL_CACHE_DIR="${srcdir}/zig-cache"
 
-    port/tools/fetch-ghostty-zig-packages
+    port/tools/build/fetch-ghostty-zig-packages
 
     (
         cd "${VSCODE_SRC}"
@@ -99,8 +98,7 @@ build() {
         pnpm run compile
     )
 
-    port/tools/fetch-builtin-extensions
-    bun port/tools/build-exthost
+    bun port/tools/build/build-exthost
 
     rustup install stable
     rustup default stable
@@ -118,8 +116,8 @@ build() {
     cat > "${_script}" <<'EOF'
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { buildProduct, copyAppFiles } from './port/tools/app-files.ts';
-import { vscodeSrc } from './port/tools/vscode-src.ts';
+import { buildProduct, copyAppFiles } from './port/tools/package/app-files.ts';
+import { vscodeSrc } from './port/tools/lib/vscode-src.ts';
 
 const platform = 'linux';
 const arch = process.arch === 'arm64' ? 'arm64' : 'x64';
