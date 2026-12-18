@@ -1,6 +1,6 @@
 pkgbase = hadolint-git
 	pkgdesc = Dockerfile linter, validate inline bash
-	pkgver = 2.17.0.r0.g705243a
+	pkgver = 2.17.0.r1.g1e102c0
 	pkgrel = 1
 	url = https://github.com/hadolint/hadolint
 	arch = x86_64
@@ -14,9 +14,9 @@ pkgbase = hadolint-git
 	depends = zlib
 	provides = hadolint
 	conflicts = hadolint
-	source = git+https://github.com/hadolint/hadolint.git#commit=705243a7125060530cad1a88f8b04c39934a8345
+	source = git+https://github.com/hadolint/hadolint.git#commit=1e102c0188d9fd76cb9f9ab34273a7d2ed7b3c44
 	source = stack.yaml
-	sha256sums = f245dd2a4f12cc785adc04f1caf52e4678c7d443c2cec82da4669776325713eb
+	sha256sums = 2e4a7b5c1e30c87122c54fba7479c15f92fe66b0ab706a80ce94d32c0edc65ea
 	sha256sums = 25fb7ff50356d0e3d9b29c7b6c21bf3da8aa0c5f8b9b7ddddefdb597df531a15
 
 pkgname = hadolint-git
