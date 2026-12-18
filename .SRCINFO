@@ -1,6 +1,6 @@
 pkgbase = nanobanana-mcp-server
 	pkgdesc = MCP server for AI image generation with Google Gemini models
-	pkgver = 0.4.7
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/zhongweili/nanobanana-mcp-server
 	arch = any
@@ -10,15 +10,16 @@ pkgbase = nanobanana-mcp-server
 	makedepends = python-installer
 	makedepends = python-wheel
 	depends = python
-	depends = python-fastmcp>=4
+	depends = python-fastmcp>=4.2
 	depends = python-mcp
+	depends = python-mcp-types
 	depends = python-google-genai
 	depends = python-pillow
 	depends = python-pydantic
 	depends = python-dotenv
-	source = https://files.pythonhosted.org/packages/source/n/nanobanana-mcp-server/nanobanana_mcp_server-0.4.7.tar.gz
-	source = fastmcp-4-toolresult-import.patch
-	sha256sums = 845f089d6d5406373224ff9a8333e5a72d06bb4c61e1ee848c98dbda9bf35ecf
-	sha256sums = cc7da8e1fc3d4f24cbd0c4a0257be0d1fe753b65d93e79aaac4039224011073c
+	depends = python-httpx2
+	optdepends = python-fastmcp-tasks: MCP tasks support (NANOBANANA_TASKS)
+	source = https://files.pythonhosted.org/packages/source/n/nanobanana-mcp-server/nanobanana_mcp_server-0.7.0.tar.gz
+	sha256sums = d3b6e890182040056639394ef8944b272df27008413805c3c7fbd7e45beac65f
 
 pkgname = nanobanana-mcp-server
