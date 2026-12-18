@@ -1,6 +1,6 @@
 pkgbase = vibra-git
 	pkgdesc = A library and CLI tool for music recognition using the unofficial Shazam API
-	pkgver = 0.1.0.r4.g7f3cd2d
+	pkgver = 0.1.0.r5.g59cfe94
 	pkgrel = 1
 	url = https://github.com/BayernMuller/vibra
 	arch = x86_64
