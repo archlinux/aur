@@ -1,7 +1,7 @@
 # Maintainer: Martins Mozeiko <martins.mozeiko@gmail.com>
 
 pkgname=tunarr-bin
-pkgver=2026.12.0
+pkgver=2026.12.1
 pkgrel=1
 pkgdesc='Create a classic TV experience using your own media - IPTV backed by Plex/Jellyfin/Emby'
 arch=('x86_64' 'aarch64')
@@ -25,7 +25,7 @@ source=("https://github.com/chrisbenincasa/tunarr/releases/download/v${pkgver}/t
         'tunarr.tmpfiles'
         'tunarr.service'
         'tunarr.conf.d')
-sha256sums=('5e57ed9dc9205e3d4a5b932a40bc338a5c065fcff575f189e2dd043a53115949'
+sha256sums=('98e871303fdb8aca0121842b2e51714adeeaf6737f1f9e11efcfe60d9aa52103'
             '85af351451b2dc90f5f611f9be8bbda076d5e1ec42276d44b7d380b1d49767a7'
             'd642c71dd83406fd659fdaed5f3ef5b44a29443a9303e8a3a912fea757571c19'
             'b48e6580bd86be9d83acc1b45dc5957d2374c1a37bca2a8223f790c9203a7604'
