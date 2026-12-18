@@ -12,12 +12,13 @@ pkgdesc='An unofficial repackaged droidloom runtime, android image, base and gap
 license=(GPL-3.0-or-later LicenseRef-Android LicenseRef-Mesa LicenseRef-Google MIT Apache-2.0)
 options=(!strip !debug !lto !purge)
 
-_runtime_version="$pkgver-$pkgrel"
+_runtime_version='0.1.0-67'
+_image_version='0.1.0-67'
 _base_version='0.1.0-65'
 _gapps_version='4.9.20260513-65'
 _release='https://github.com/denialwm/droidloom/releases/download/packages'
 _deb_runtime="droidloom-runtime_${_runtime_version}_amd64.deb"
-_deb_image="droidloom-image_${_runtime_version}_amd64.deb"
+_deb_image="droidloom-image_${_image_version}_amd64.deb"
 _deb_base="droidloom-base_${_base_version}_amd64.deb"
 _deb_gapps="droidloom-gapps_${_gapps_version}_amd64.deb"
 
