@@ -2,7 +2,7 @@
 
 pkgname=python-odxtools
 _name=${pkgname#python-}
-pkgver=11.7.3
+pkgver=11.8.0
 pkgrel=1
 epoch=
 pkgdesc="Utilities to work with the ODX standard for automotive diagnostics"
@@ -38,7 +38,7 @@ makedepends=(
 options=('!strip')
 source=("${_name}::git+${url}.git#tag=${pkgver}")
 noextract=()
-sha256sums=('5d4d1997ccc45b840c9796abb12531b3733f36b2499d6cafeaa3372510058846')
+sha256sums=('bbb5094e9941c90c2d6d4e4e3ec84f8a6f3f2ae85be46629203d930b26f8f4f5')
 
 build() {
     cd "${srcdir}/${_name}"

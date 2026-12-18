@@ -1,6 +1,6 @@
 pkgbase = python-odxtools
 	pkgdesc = Utilities to work with the ODX standard for automotive diagnostics
-	pkgver = 11.7.3
+	pkgver = 11.8.0
 	pkgrel = 1
 	url = https://github.com/mercedes-benz/odxtools
 	arch = any
@@ -25,7 +25,7 @@ pkgbase = python-odxtools
 	provides = python-odxtools
 	conflicts = python-odxtools
 	options = !strip
-	source = odxtools::git+https://github.com/mercedes-benz/odxtools.git#tag=11.7.3
-	sha256sums = 5d4d1997ccc45b840c9796abb12531b3733f36b2499d6cafeaa3372510058846
+	source = odxtools::git+https://github.com/mercedes-benz/odxtools.git#tag=11.8.0
+	sha256sums = bbb5094e9941c90c2d6d4e4e3ec84f8a6f3f2ae85be46629203d930b26f8f4f5
 
 pkgname = python-odxtools
