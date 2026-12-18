@@ -1,14 +1,16 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from Gemini 3.1 Pro.
+# Created with assistance from Hy4 flash.
 
 pkgname=l2pe-git
 pkgver=2.4.0.r23.gbca6fbb
-pkgrel=1
+pkgrel=2
 pkgdesc="Lineage 2 unreal object properties editor"
-arch=('any')
+# jre8-openjdk and java8-openjfx-bin are x86_64-only; the app is pinned to
+# JavaFX 8 because newer JavaFX versions do not work with L2pe.
+arch=('x86_64')
 url="https://github.com/acmi/L2pe"
 license=('MIT')
-depends=('jre8-openjdk')
+depends=('jre8-openjdk' 'java8-openjfx-bin')
 makedepends=('git' 'jdk8-openjdk')
 provides=('l2pe')
 conflicts=('l2pe')
@@ -16,16 +18,8 @@ source=("git+https://github.com/acmi/L2pe.git"
         "l2pe.sh"
         "l2pe.desktop")
 sha256sums=('SKIP'
-            'SKIP'
-            'SKIP')
-
-if ! pacman -Qq java8-openjfx-bin >/dev/null 2>&1; then
-    source+=("java8-openjfx.pkg.tar.zst::https://github.com/guglovich/java8-openjfx-bin/releases/download/v8.u202-11/java8-openjfx-8.u202-11-x86_64.pkg.tar.zst")
-    sha256sums+=('SKIP')
-    _bundled_jfx=1
-else
-    depends+=('java8-openjfx-bin')
-fi
+            '710035704881964b7e1101b1f31527f359da01deac6b7776d09100fcb99c983b'
+            'c756b6578b0fcab4cfabcafcfbe17050f192e94257f4a78e056381f30b9f6cb4')
 
 pkgver() {
     cd "L2pe"
@@ -49,17 +43,9 @@ package() {
     cd "L2pe"
     install -Dm644 "build/libs/L2pe.jar" "$pkgdir/usr/share/java/l2pe/L2pe.jar"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-    
+
     # Install launcher and desktop entry
     cd "$srcdir"
     install -Dm755 "l2pe.sh" "$pkgdir/usr/bin/l2pe"
     install -Dm644 "l2pe.desktop" "$pkgdir/usr/share/applications/l2pe.desktop"
-    
-    # Bundle JavaFX if not present in the system
-    if [ -n "$_bundled_jfx" ]; then
-        msg2 "Bundling JavaFX..."
-        mkdir -p "$pkgdir/usr/share/java/l2pe/jfx"
-        cp -r "usr/lib/jvm/java-8-openjdk/jre/lib/ext" "$pkgdir/usr/share/java/l2pe/jfx/"
-        cp -r "usr/lib/jvm/java-8-openjdk/jre/lib/amd64" "$pkgdir/usr/share/java/l2pe/jfx/"
-    fi
 }
