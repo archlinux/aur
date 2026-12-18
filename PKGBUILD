@@ -5,9 +5,9 @@
 # (packaging/arch/ builds the local repository instead.)
 
 pkgname=luft
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
-pkgdesc='Review your finished chess games and train on your own computer'
+pkgdesc='Play chess and review your games with a local engine'
 arch=('x86_64')
 url='https://github.com/MrGilfy/luft'
 license=('GPL-3.0-or-later')
@@ -16,7 +16,7 @@ makedepends=('cargo' 'nodejs' 'npm')
 optdepends=('stockfish: the engine for the analysis (or choose another UCI engine in Settings)')
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/MrGilfy/luft/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9b1dfa09bf7f6670af2db87c06316b03b343be63522cfd87bc5d0f55bedb5340')
+sha256sums=('3fc6f9ef31082e9ded7b52993cc366a630d3a5e5cf7741eb446e3d136c2fe243')
 
 prepare() {
   cd "$pkgname-$pkgver"
