@@ -2,7 +2,7 @@
 
 pkgname=tokenfold-bin
 _pkgname=tokenfold
-pkgver=0.6.2
+pkgver=0.7.0
 pkgrel=1
 pkgdesc="Private, provider-neutral context compression for LLMs"
 arch=('x86_64' 'aarch64')
@@ -13,13 +13,13 @@ conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source=("${_pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/snchimata/tokenfold/v${pkgver}/LICENSE")
-source_x86_64=("${_pkgname}-${pkgver}-x86_64::${_dl}/tokenfold-x86_64-unknown-linux-musl")
-source_aarch64=("${_pkgname}-${pkgver}-aarch64::${_dl}/tokenfold-aarch64-unknown-linux-musl")
+source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/tokenfold-x86_64-unknown-linux-musl.tar.gz")
+source_aarch64=("${_pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/tokenfold-aarch64-unknown-linux-musl.tar.gz")
 sha256sums=('c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('e2c037902c93ff983b0bca8d91baeaea44d42d7923fcb86882ecfd8fb3f3d800')
-sha256sums_aarch64=('cbc31189b48446303526f48202207cec25d931a117633119dcafde136a8c102f')
+sha256sums_x86_64=('f0d493c00c18901453d70b0e3acb8cf0930243408114cf53dee16cc7b9680a31')
+sha256sums_aarch64=('bce9709306fd809cb4615046a3484f0e055179323982e9933ab558d3e2b19538')
 
 package() {
-  install -Dm755 "${_pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/tokenfold"
+  install -Dm755 tokenfold tokenfold-proxy -t "${pkgdir}/usr/bin"
   install -Dm644 "${_pkgname}-${pkgver}-LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
