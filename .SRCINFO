@@ -1,19 +1,15 @@
 pkgbase = beam-tv-bin
 	pkgdesc = Beam: control LG, Samsung, Android/Google, Chromecast and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux (prebuilt)
-	pkgver = 0.8.0
+	pkgver = 0.9.0
 	pkgrel = 1
 	url = https://github.com/eyadsibai/beam-tv
 	install = beam-tv.install
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	depends = python
-	depends = uv
-	depends = jq
-	depends = bash
 	depends = ffmpeg
-	depends = yt-dlp
-	depends = iproute2
+	optdepends = yt-dlp: list YouTube search results and cast web links requiring extraction
+	optdepends = iproute2: fallback neighbour MAC lookup for Wake-on-LAN and discovery
 	optdepends = avahi: find LG TVs automatically (LGwebOSTV.local)
 	optdepends = sunshine: use the TV as a wireless Hyprland monitor (tv-screen)
 	optdepends = hyprland: wireless monitor (tv-screen)
@@ -23,15 +19,15 @@ pkgbase = beam-tv-bin
 	optdepends = openssh: read LG Developer Mode's token (beam devmode fetch)
 	optdepends = qrencode: a QR code for the phone remote (beam web)
 	optdepends = soco-cli: beam sonos commands beyond volume, mute and playback
-	provides = beam-tv=0.8.0
+	provides = beam-tv=0.9.0
 	conflicts = beam-tv
 	conflicts = beam-tv-git
 	options = !debug
-	source = beam-tv-0.8.0.tar.gz::https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.8.0.tar.gz
-	sha256sums = 5acdebca5858750269b27d24ddf552f2e067fb7eb5646c676b78865c76f1fbba
-	source_x86_64 = beam-core-0.8.0-x86_64::https://github.com/eyadsibai/beam-tv/releases/download/v0.8.0/beam-core-linux-amd64
-	sha256sums_x86_64 = 81009df25d4d9e6801251ac54de6f250336d466011b1899e936be5fcd3a57703
-	source_aarch64 = beam-core-0.8.0-aarch64::https://github.com/eyadsibai/beam-tv/releases/download/v0.8.0/beam-core-linux-arm64
-	sha256sums_aarch64 = 5dcec06345b45e0384cf71fe1cdb31a6f67a44b76480ca849d7f997a05b6b39c
+	source = beam-tv-0.9.0.tar.gz::https://github.com/eyadsibai/beam-tv/archive/refs/tags/v0.9.0.tar.gz
+	sha256sums = c1ac9afed8c5713bd59457250646c860396310aaca94cff932c968b562616e39
+	source_x86_64 = beam-0.9.0-x86_64::https://github.com/eyadsibai/beam-tv/releases/download/v0.9.0/beam-linux-amd64
+	sha256sums_x86_64 = 3dd506c9176c8e7c992261676a7da970ee87977f17c053f96cf809ea65b0d4c0
+	source_aarch64 = beam-0.9.0-aarch64::https://github.com/eyadsibai/beam-tv/releases/download/v0.9.0/beam-linux-arm64
+	sha256sums_aarch64 = e2e24ab42a27b9a00851d10215fe68442753dd602a7ad6de3025afc9c18dbe33
 
 pkgname = beam-tv-bin
