@@ -1,14 +1,15 @@
 # freebuff-desktop-bin
-# depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) from Freebuff 0.0.212 amd64 deb, resolved against core+extra 2026-12-17
+# depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) + system curl HTTPS trust from Freebuff 0.0.212 amd64 deb, resolved against core+extra 2026-12-18
 pkgname=freebuff-desktop-bin
 pkgver=0.0.212
-pkgrel=1
+pkgrel=2
 pkgdesc="Desktop app for the Freebuff coding agent"
 arch=('x86_64')
 url="https://freebuff.com"
 license=('MIT')
 depends=('alsa-lib'
          'at-spi2-core'
+         'ca-certificates-mozilla>=3.131.1'
          'cairo'
          'curl'
          'dbus'

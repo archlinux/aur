@@ -1,7 +1,7 @@
 pkgbase = freebuff-desktop-bin
 	pkgdesc = Desktop app for the Freebuff coding agent
 	pkgver = 0.0.212
-	pkgrel = 1
+	pkgrel = 2
 	url = https://freebuff.com
 	arch = x86_64
 	license = MIT
@@ -9,6 +9,7 @@ pkgbase = freebuff-desktop-bin
 	makedepends = zstd
 	depends = alsa-lib
 	depends = at-spi2-core
+	depends = ca-certificates-mozilla>=3.131.1
 	depends = cairo
 	depends = curl
 	depends = dbus
