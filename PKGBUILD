@@ -2,7 +2,7 @@
 # Maintainer: Chandler Klüser <chandler.kluser@gmail.com>
 # Maintainer: Christer Solskogen <christer.solskogen@gmail.com>
 pkgname=amiberry
-pkgver=8.5.0
+pkgver=8.6.0
 pkgrel=1
 pkgdesc="Optimized Amiga emulator"
 arch=('x86_64' 'aarch64')
@@ -12,13 +12,13 @@ depends=('curl' 'flac' 'sdl3' 'sdl3_image' 'sdl3_ttf' 'mpg123' 'libmpeg2' 'libse
 makedepends=('glibc' 'git' 'cmake' 'ninja')
 provides=("amiberry=${pkgver}")
 conflicts=('amiberry-git' 'amiberry-lite')
-_qemu_ver=11.0.1-amiberry.7
+_qemu_ver=11.1.4-amiberry.2
 source=("${pkgname}::git+https://github.com/BlitterStudio/amiberry.git#tag=v$pkgver")
 source_aarch64=("qemu-uae-linux-aarch64-${_qemu_ver}.tar.xz::https://github.com/BlitterStudio/amiberry-qemu-uae/releases/download/v${_qemu_ver}/qemu-uae-linux-aarch64.tar.xz")
 source_x86_64=("qemu-uae-linux-x86_64-${_qemu_ver}.tar.xz::https://github.com/BlitterStudio/amiberry-qemu-uae/releases/download/v${_qemu_ver}/qemu-uae-linux-x86_64.tar.xz")
-sha256sums=('0612eab0db9514bcc24862208753f2dd92b4bab1a12e9b55fab20a13d92c68fc')
-sha256sums_x86_64=('62926ba5437d21e6daeea841bc103088c2f5849206681eb47e6d2bcabc9c8f52')
-sha256sums_aarch64=('6906cfc09c2478313c1eaddc941bc670db3d8bda63f418c69773415ebe429c8f')
+sha256sums=('d39c122faf7fd54bf4a0b810294958303c277d65779639311a3078a5ddd7d775')
+sha256sums_x86_64=('adc393c919711e2fb4ceb0f2455d7edf555938596c83c4a877dd4387a5b81c74')
+sha256sums_aarch64=('049261b0a71f4fa93c09a4b06f34ac323d5312b48670933a62db11d2e6574837')
 
 prepare() {
   cd ${pkgname}
