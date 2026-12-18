@@ -2,7 +2,7 @@
 
 pkgname=ai-usagebar-bin
 _pkgname=ai-usagebar
-pkgver=1.59.0
+pkgver=1.60.0
 pkgrel=1
 pkgdesc="Omarchy/Waybar widgets + TUI for AI plan usage (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -39,8 +39,8 @@ source_aarch64=(
     "$_pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/$_pkgname-linux-aarch64.tar.gz"
     "$_pkgname-$pkgver-aarch64.tar.gz.sig::$url/releases/download/v$pkgver/$_pkgname-linux-aarch64.tar.gz.sig"
 )
-sha256sums_x86_64=('4daa8321b3abe225f71df93f0be167881e86aa1f6b833bb12d42562143562911' 'SKIP')
-sha256sums_aarch64=('77610f79317273f4968cec6debd1fdf2af5260eeba569921c11858c877b7cf63' 'SKIP')
+sha256sums_x86_64=('c7e2cc6a6a7f213df97d7e197debb94190f256d2498f0b7af19dadf3a73c368a' 'SKIP')
+sha256sums_aarch64=('962741a6e44ffd7c0366d5f101d0e06b8a29530a9470459d604895c22c06b599' 'SKIP')
 
 package() {
     install -Dm0755 -t "$pkgdir/usr/bin/"                "ai-usagebar"
