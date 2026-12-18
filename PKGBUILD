@@ -8,7 +8,8 @@ arch=('x86_64')
 url="https://github.com/cloudnull/$pkgname"
 license=('MIT')
 depends=('glibc' 'libgcc' 'libstdc++' 'ncurses' 'curl')
-makedepends=('git' 'swift-language')
+# Needs Swift >= 6.2 (swift-tools-version); the swift-language package is stuck at 5.10
+makedepends=('git' 'swift-bin')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/cloudnull/$pkgname/archive/refs/tags/$pkgver.tar.gz")
 sha256sums=('ca277697448ddefdac7d3820cc824ade54d849b8a865ec3c81fbe43847d4ca74')
 
