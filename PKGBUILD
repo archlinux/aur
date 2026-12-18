@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=open-pdf-studio-bin
 _pkgname=Open.PDF.Studio
-pkgver=2026.51.4
+pkgver=2026.51.7
 pkgrel=1
 pkgdesc="a lightweight, native desktop application that provides professional-grade PDF annotation, markup, and editing tools without subscriptions, telemetry, or bloatware. "
 arch=('x86_64')
@@ -15,18 +15,20 @@ depends=(
 	'webkit2gtk-4.1'
 )
 source=("${pkgname%-bin}-${pkgver}.deb::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_amd64.deb")
-sha256sums=('b226341ebeec6b3323557ae5c13f3c0b048b48fd917d1b2bc0e0738e9347e824')
+sha256sums=('cb6878c21a8d3a69bc240d600da9b063c749205d6f519e86f4a7743f089f3b71')
 _install_icons() {
-	_search_dir="${1:-$srcdir}"; _app_name="${pkgname%-bin}"
+	_search_dir="${1:-$srcdir}"
+	_app_name="${pkgname%-bin}"
 	while IFS= read -r -d '' _icon; do
-		_icon_ext=${_icon##*.}; _icon_size=scalable
+		_icon_ext=${_icon##*.}
+		_icon_size=scalable
 		[[ $_icon_ext == png ]] && {
 			_icon_size=$(od -An -tu4 --endian=big -j16 -N8 "$_icon" | awk '{print $1"x"$2}')
 			[[ $_icon_size =~ ^[0-9]+x[0-9]+$ ]] || _icon_size=scalable
 		}
 		install -Dm644 "$_icon" "${pkgdir}/usr/share/icons/hicolor/${_icon_size}/apps/${_app_name}.${_icon_ext}"
-	done < <(find "$_search_dir" $ -path '*icons/hicolor/*' -o -path '*/share/pixmaps/*' $ \
-		-type f $ -name '*.png' -o -name '*.svg' $ -print0 2>/dev/null)
+	done < <(find "$_search_dir" \( -path '*icons/hicolor/*' -o -path '*/share/pixmaps/*' \) \
+		-type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
 }
 prepare() {
 	bsdtar -xf "${srcdir}/data."*
