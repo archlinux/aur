@@ -1,14 +1,14 @@
 # Maintainer: kekmacska
 
 pkgname=svt-av1-tritium-git
-pkgver=4.2.0.r5350.g6c9c8981f
+pkgver=4.3.1.r5753.g93f762311
 pkgrel=1
 pkgdesc="SVT-AV1-Tritium is a fork of SVT-AV1-HDR with PSYEX + Essential features"
 arch=('x86_64')
 url="https://github.com/Uranite/svt-av1-tritium"
 license=('BSD-3-Clause-Clear')
 depends=('libdovi' 'libhdr10plus-rs-git')
-makedepends=('git' 'clang' 'ninja' 'cmake' 'nasm')
+makedepends=('git' 'clang' 'ninja' 'cmake' 'nasm') # clang is recommended, but will compile with gcc too
 conflicts=(
   'svt-av1'
   'svt-av1-hdr-git'
@@ -43,6 +43,7 @@ pkgver() {
 
 prepare() {
   cd "$pkgname"
+  # https://github.com/Uranite/svt-av1-tritium/blob/main/README.md first paragraph
   git fetch --all
   git reset --hard origin/main
 }
@@ -50,21 +51,49 @@ prepare() {
 build() {
   cd "$pkgname/Build/linux"
 
-  # Safe optimizations for video encoders
-  CFLAGS="-O3 -march=native -mtune=native \
-          -falign-functions=32 -falign-loops=32 \
-          -fno-math-errno -fno-trapping-math \
-          -fno-semantic-interposition \
-          -fomit-frame-pointer -fno-plt \
-          -pipe -flto -Wall -Wno-unused \
-          -fstrict-aliasing -fno-rtti -fno-exceptions \
-          -fstrict-vtable-pointers -fno-asynchronous-unwind-tables \
-          -fmerge-all-constants -ffunction-sections \
-          -fdata-sections"
-  export CXXFLAGS="$CFLAGS"
-  export LDFLAGS="-flto -fno-plt -Wl,-O3 -Wl,--as-needed -Wl,-z,now"
+    BASE_CFLAGS="-O3 -march=native -mtune=native \
+    -falign-functions=32 -falign-loops=32 \
+    -fno-math-errno -fno-trapping-math \
+    -fno-semantic-interposition \
+    -fomit-frame-pointer -fno-plt \
+    -pipe -flto -Wall -Wno-unused \
+    -fstrict-aliasing -fno-rtti -fno-exceptions \
+    -fmerge-all-constants -ffunction-sections \
+    -fdata-sections -fvisibility=hidden \
+    -ftrivial-auto-var-init=zero \
+    -fstack-protector-strong -fstack-clash-protection -fcf-protection \
+    -fstrict-flex-arrays=3 \
+    -Wp,-D_FORTIFY_SOURCE=3"
 
-  bash build.sh \
+    # C++ flags
+    BASE_CXXFLAGS="$BASE_CFLAGS"
+
+    # Complete linker hardening
+    BASE_LDFLAGS="-Wl,--icf=safe -Wl,--gc-sections -Wl,-O3 -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack -Wl,-z,separate-code -flto -fno-plt"
+
+    # Clang-only flags
+    CLANG_EXTRA_CFLAGS="-fstrict-vtable-pointers -fno-asynchronous-unwind-tables"
+    CLANG_EXTRA_CXXFLAGS="-fstrict-vtable-pointers"
+    CLANG_EXTRA_LDFLAGS="-fuse-ld=lld"
+
+    # Detect compiler
+    if command -v clang >/dev/null 2>&1; then
+        export CC=clang
+        export CXX=clang++
+        export AR=llvm-ar
+        export RANLIB=llvm-ranlib
+        export CFLAGS="$BASE_CFLAGS $CLANG_EXTRA_CFLAGS"
+        export CXXFLAGS="$BASE_CXXFLAGS $CLANG_EXTRA_CXXFLAGS"
+        export LDFLAGS="$BASE_LDFLAGS $CLANG_EXTRA_LDFLAGS"
+    else
+        export CC=gcc
+        export CXX=g++
+        export CFLAGS="$BASE_CFLAGS"
+        export CXXFLAGS="$BASE_CXXFLAGS"
+        export LDFLAGS="$BASE_LDFLAGS"
+    fi
+
+  sh build.sh \
     --asm=nasm \
     --enable-dovi \
     --enable-hdr10plus \
