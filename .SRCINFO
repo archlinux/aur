@@ -1,7 +1,7 @@
 pkgbase = xdat-editor-next-bin
 	pkgdesc = XDAT Editor - edit interface.xdat Lineage 2 client file, modern fork with Java 21+ (prebuilt)
 	pkgver = 1.6.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/nascimentolh/XDAT_NEW
 	arch = x86_64
 	license = MIT
@@ -9,6 +9,8 @@ pkgbase = xdat-editor-next-bin
 	depends = java-openjfx
 	options = !strip
 	source = xdat-editor-1.6.2.zip::https://github.com/nascimentolh/XDAT_NEW/releases/download/v1.6.2/xdat-editor-1.6.2.zip
+	source = LICENSE::https://raw.githubusercontent.com/nascimentolh/XDAT_NEW/main/xdat_editor/LICENSE
 	b2sums = c139e2c41248518a766e26b24329dfc2e041699878889f4f48f5146f0c832f1314e2fed316d1560747bdc750539897e0706e5ed677e48721e638f341e735af01
+	b2sums = 1d0db2774202dd7132107688f73429cd7756613bc32e87e14ee86e0148d090099643f9286c9aba93c7ee24ab6ed37a2bf5fe2545027606f94733142246d09a72
 
 pkgname = xdat-editor-next-bin
