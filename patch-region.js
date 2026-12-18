@@ -63,10 +63,12 @@ replaceOnce(
 //    manual/lastEffective 读进模块变量，KimiEnv 直接使用 lastEffective 选择
 //    域名，不经过上面的 getter；不覆盖这里，zh-CN 机器上的 intl 包仍会被
 //    locale 播撒成 china，en-US 机器上的 cn 包会被播撒成 overseas。
-//    3.2.30 起两个字段改走字符串表（25051="manual", 20286="lastEffective"）。
+//    3.2.33 起字符串表 id 又变了，且同样的“读两个键”赋值在全文出现 34 次，
+//    所以锚定到“const state = X(dec)(); 再连续读两个键”的完整形态（唯一）。
 replaceOnce(
-  /(_0x[0-9a-f]+) = (_0x[0-9a-f]+)\[_0x[0-9a-f]+\(25051\)\], (_0x[0-9a-f]+) = \2\[_0x[0-9a-f]+\(20286\)\];/g,
-  (match, manualVar, storeVar, lastVar) => `${manualVar} = null, ${lastVar} = "${region}";`,
+  /(const (_0x[0-9a-f]+) = _0x[0-9a-f]+\[(_0x[0-9a-f]+)\(\d+\)\]\(\);\n  )(_0x[0-9a-f]+) = \2\[\3\(\d+\)\], (_0x[0-9a-f]+) = \2\[\3\(\d+\)\];/g,
+  (match, prefix, storeVar, decoder, manualVar, lastVar) =>
+    `${prefix}${manualVar} = null, ${lastVar} = "${region}";`,
   '区域状态种子'
 );
 
@@ -88,11 +90,16 @@ replaceOnce(
 
 // 4. 资源路径：Electron 的 process.resourcesPath 指向系统 electron43，
 //    这里改为优先读取 KIMI_WORK_RESOURCES（由包装脚本指向独立的 /opt 前缀）。
-//    5584 是 3.2.30 混淆字符串表里 "resourcesPath" 的 id；主进程同时存在
-//    少量未混淆的 process["resourcesPath"] 字面量（installRoot 等），一并替换。
-const resourcesPathId = '5584';
+//    resourcesPath 由 "resourcesPath": process[dec(id)] 这个对象字面量读出，
+//    3.2.33 的 id 与 3.2.30 不同，且同一个数字在别的解码器里可能表示 cwd，
+//    所以从字面量本身解析出解码器与 id，再替换该组合。
+const resourcesAnchor = source.match(/"resourcesPath": process\[(_0x[0-9a-f]+)\((\d+)\)\]/);
+if (!resourcesAnchor) {
+  console.error('resourcesPath 补丁点数量异常: 0');
+  process.exit(1);
+}
 const resourcesPathRe = new RegExp(
-  `process\\[(_0x[0-9a-f]+)\\(${resourcesPathId}\\)\\]`,
+  `process\\[${resourcesAnchor[1]}\\(${resourcesAnchor[2]}\\)\\]`,
   'g'
 );
 const resourcesPathHits = source.match(resourcesPathRe) || [];
@@ -102,24 +109,29 @@ if (resourcesPathHits.length === 0) {
 }
 source = source.replace(
   resourcesPathRe,
-  `(process.env["KIMI_WORK_RESOURCES"] || process[$1(${resourcesPathId})])`
+  `(process.env["KIMI_WORK_RESOURCES"] || process[${resourcesAnchor[1]}(${resourcesAnchor[2]})])`
 );
 source = source.replace(
   /process\["resourcesPath"\]/g,
   '(process.env["KIMI_WORK_RESOURCES"] || process["resourcesPath"])'
 );
 
-// 5. 窗口类名：运行时用配置里的 appId 推导 desktop 文件名并调用
-//    app.setDesktopName()，这会覆盖 package.json 的 desktopName，
-//    两版沿用同一个 appId 时任务栏会把窗口合并到同一个应用。
-//    3.2.30 里 appId 走字面量，只有 ".desktop" 仍在字符串表（11821）。
+// 5. 窗口类名：3.2.30 里运行时会用 appId 推导 desktop 文件名并调用
+//    app.setDesktopName()，覆盖 package.json 的 desktopName；3.2.33 删掉了
+//    这段覆盖，desktopName 只来自 package.json（上面已写入）。若上游又加回来，
+//    仍然按唯一命中把它固定成常量。
 const desktopName =
   region === 'china' ? 'kimi-work-cn.desktop' : 'kimi-work-intl.desktop';
-replaceOnce(
-  /const (_0x[0-9a-f]+) = _0x[0-9a-f]+\["appId"\] \+ _0x[0-9a-f]+\(11821\);/g,
-  `const $1 = "${desktopName}";`,
-  'desktopName 运行时'
-);
+const desktopRe = /const (_0x[0-9a-f]+) = _0x[0-9a-f]+\["appId"\] \+ _0x[0-9a-f]+\(\d+\);/g;
+const desktopHits = [...source.matchAll(desktopRe)];
+if (desktopHits.length === 1) {
+  source = source.replace(desktopRe, `const $1 = "${desktopName}";`);
+} else if (desktopHits.length > 1) {
+  console.error(`desktopName 运行时补丁点数量异常: ${desktopHits.length}`);
+  process.exit(1);
+} else {
+  console.log('desktopName 运行时覆盖不存在，沿用 package.json 的 desktopName');
+}
 
 fs.writeFileSync(mainPath, source);
 console.log(`patched ${pkg.main}: region=${region}, name=${appName}`);
