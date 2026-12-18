@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=btcd-bin
-pkgver=0.27.0
+pkgver=0.28.0
 pkgrel=1
 pkgdesc="An alternative full node bitcoin implementation written in Go (golang)"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/btcsuit
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/btcd-linux-amd64-v${pkgver}.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/btcd-linux-arm64-v${pkgver}.tar.gz")
 sha256sums=('10db068dbe11e2b3d652a3d4ae3cdd7998b84b12cdefe3d8083a2b63c295c13f')
-sha256sums_x86_64=('a783ad41811369df7d3d267cb5221aa1423aef8e32d43bf85787092194389173')
-sha256sums_aarch64=('9e1f0f0a35e58919432cb8ec0a4ea5e1b03dec6af35cc089e8be0ab281ce869a')
+sha256sums_x86_64=('2a0441ac1d9e57da24a5075072298e2907e298c44a788a61053dd84bef057604')
+sha256sums_aarch64=('73fe02aeab68ff557bb0173a0c70b4be2e6628207fc6dc06443e8f57bdb89bb4')
 
 package() {
   local _dir
