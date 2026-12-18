@@ -1,23 +1,27 @@
 pkgbase = dnscap-git
 	pkgdesc = Network capture utility designed specifically for DNS traffic
-	pkgver = v2.5.2.r1.9a3b3e3d94
+	pkgver = 2.5.3.r1.78f24b2
 	pkgrel = 1
 	url = https://www.dns-oarc.net/tools/dnscap
 	arch = x86_64
-	license = ISC
+	license = BSD-3-Clause
 	makedepends = git
+	depends = bzip2
 	depends = glibc
 	depends = ldns
 	depends = libpcap
 	depends = lz4
 	depends = openssl
+	depends = perl
 	depends = perl-yaml
 	depends = xz
 	depends = zlib
 	depends = zstd
-	provides = dnscap
+	provides = dnscap=2.5.3.r1.78f24b2
 	conflicts = dnscap
 	source = git+https://codeberg.org/DNS-OARC/dnscap.git
-	md5sums = SKIP
+	source = git+https://codeberg.org/DNS-OARC/pcap-thread.git
+	sha256sums = SKIP
+	sha256sums = SKIP
 
 pkgname = dnscap-git
