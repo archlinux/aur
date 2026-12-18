@@ -1,7 +1,7 @@
 pkgbase = discord-phoenix-sunbird-prerelease-bin
 	pkgdesc = Discord Phoenix (development channel) with the Sunbird pre-release runtime
 	pkgver = 2.0.101686
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/sunbird-tools/sunbird
 	arch = x86_64
 	license = LicenseRef-custom
@@ -64,7 +64,7 @@ pkgbase = discord-phoenix-sunbird-prerelease-bin
 	b2sums = SKIP
 	b2sums = 9dad35d859486784d89919d58f8046fcd4ed194355b4c4da911b1f566e9844a28ff9f6344862e654ae7f6e95c5619c9e5d4b3fc00f818c73a97e3f7c946c43e9
 	b2sums = 80d5a1f7869a7888840700a6ca1fcaf04a67f9b4d1be2584bc7f41f72957b27d709bfc579aafc2cac952ba795bece29b0b5f084fae44fe05572afce88f1a11f2
-	b2sums = 95555fe650769f6584dcd46ff26ac33c33cc0178ee126a1eaa82ef5ca99b127ec74b95b050a6058c2dc48c099aaa787c7377c63575114ad2603a708c5f0d64d7
+	b2sums = 9cdfd1c7fd69ef15b69d19b923697539771e040df02e5b8e34a79230ad5c2449b54b3a503592c7266ebc93dd6650703a237a1528d1081000b039ecee24d1dcf2
 	b2sums = e6dfe50ee141945038d6cc9a7530363ff4210538efceb7424e1733a8df75b728bd3b9a7d31d4e21c4db3fc66e73675598e3412acbd242aaf1337e3ae621da777
 
 pkgname = discord-phoenix-sunbird-prerelease-bin
