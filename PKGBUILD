@@ -1,12 +1,12 @@
 # Maintainer: MeoArch <https://github.com/QwQdoge>
-_srcdir=meo-ai-ef520c6fa4fe3c595e6d58ed5b3408ebddc9b765
+_srcdir=meo-ai-1a6821ddd0bc479d92cdf35fd78f08ee427a12c9
 pkgname=meo-ai-beta
-pkgver=0.1.0beta17
-pkgrel=1
+pkgver=0.2.0
+pkgrel=2
 pkgdesc="Meo AI desktop app and headless AgentService (Beta channel)"
 arch=('x86_64')
 conflicts=('meo-ai')
-provides=('meo-ai=0.1.0beta17')
+provides=('meo-ai=0.2.0')
 url='https://github.com/QwQdoge/meo-ai'
 license=('GPL-3.0-or-later' 'MIT' 'BSD-3-Clause')
 depends=('meo-account' 'meoui-qml>=1.0.4beta3' 'qt6-base' 'qt6-declarative'
@@ -23,7 +23,7 @@ optdepends=('meo-settings: manage Meo Account and device AI connections'
             'python-pyaudio: microphone input'
             'python-mcp: external MCP tools')
 options=('!debug')
-source=('meo-ai-ef520c6fa4fe3c595e6d58ed5b3408ebddc9b765.tar.gz::https://codeload.github.com/QwQdoge/meo-ai/tar.gz/ef520c6fa4fe3c595e6d58ed5b3408ebddc9b765'
+source=('meo-ai-1a6821ddd0bc479d92cdf35fd78f08ee427a12c9.tar.gz::https://codeload.github.com/QwQdoge/meo-ai/tar.gz/1a6821ddd0bc479d92cdf35fd78f08ee427a12c9'
         'org.meo.AI.desktop'
         'newspaper3k-LICENSE'
         'feedfinder2-LICENSE'
@@ -33,7 +33,7 @@ source=('meo-ai-ef520c6fa4fe3c595e6d58ed5b3408ebddc9b765.tar.gz::https://codeloa
         'feedfinder2-0.0.4.tar.gz::https://files.pythonhosted.org/packages/35/82/1251fefec3bb4b03fd966c7e7f7a41c9fc2bb00d823a34c13f847fd61406/feedfinder2-0.0.4.tar.gz'
         'newspaper3k-0.2.8-py3-none-any.whl::https://files.pythonhosted.org/packages/d7/b9/51afecb35bb61b188a4b44868001de348a0e8134b4dfa00ffc191567c4b9/newspaper3k-0.2.8-py3-none-any.whl'
         'tinysegmenter-0.3.tar.gz::https://files.pythonhosted.org/packages/17/82/86982e4b6d16e4febc79c2a1d68ee3b707e8a020c5d2bc4af8052d0f136a/tinysegmenter-0.3.tar.gz')
-sha256sums=('9b68ce14977195f48381a806c9643e3a1b51ab25927a61b158b6a014b650b2e4'
+sha256sums=('28a475f7505d4fc99a6374c4258dc20d1199f81322a9af0d46001fa626360cf2'
             '330e2822261054e9cb41a802cd51f7b4e1b3696e335a8b10cd6d91552cc11e74'
             '662ea995a58f4d1138128ae1f44a91bccd4ddb114419d04446cf165442b8217c'
             'dd878f923e4dc2e4ee6a4482fc00a94a933888c2ceb51db131827939a26739af'
