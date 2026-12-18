@@ -1,6 +1,6 @@
 pkgbase = archon-cli-bin
 	pkgdesc = Harness builder for AI coding: deterministic, repeatable agent workflows (CLI)
-	pkgver = 0.19.0
+	pkgver = 0.20.1
 	pkgrel = 1
 	url = https://github.com/coleam00/Archon
 	install = archon-cli-bin.install
@@ -16,11 +16,11 @@ pkgbase = archon-cli-bin
 	conflicts = archon-appimage
 	options = !strip
 	options = !debug
-	source = LICENSE-0.19.0::https://raw.githubusercontent.com/coleam00/Archon/v0.19.0/LICENSE
+	source = LICENSE-0.20.1::https://raw.githubusercontent.com/coleam00/Archon/v0.20.1/LICENSE
 	sha256sums = be39e59fb1d5f09c831ab6d8d38cba6d07812afb27eed300520dc493580cc7f6
-	source_x86_64 = archon-0.19.0-x86_64::https://github.com/coleam00/Archon/releases/download/v0.19.0/archon-linux-x64
-	sha256sums_x86_64 = bb198d6ccfe8183c22ac26148f9d1b7c5927418c9bda7c9b5bcbb01f0ec4428e
-	source_aarch64 = archon-0.19.0-aarch64::https://github.com/coleam00/Archon/releases/download/v0.19.0/archon-linux-arm64
-	sha256sums_aarch64 = ea1fa09f0a91dc285ec823a4ebd39ef8fdb77d22eef80a7e1adbaf98cf013d10
+	source_x86_64 = archon-0.20.1-x86_64::https://github.com/coleam00/Archon/releases/download/v0.20.1/archon-linux-x64
+	sha256sums_x86_64 = 53d9255c42e1e95604bfd6b26988aa97deeaeffca778b79a0e0c4b580039d5d4
+	source_aarch64 = archon-0.20.1-aarch64::https://github.com/coleam00/Archon/releases/download/v0.20.1/archon-linux-arm64
+	sha256sums_aarch64 = 69d789300e7b933f5fa9d8b2af909e7c3d2f5e8885c8edf4f70c32f4c4bf55f6
 
 pkgname = archon-cli-bin
