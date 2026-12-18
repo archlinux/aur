@@ -1,5 +1,5 @@
 pkgname=pinepods
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=1
 pkgdesc="Pinepods is a complete podcast management system and allows you to play, download, and keep track of podcasts you enjoy. All self hosted and enjoyed on your own server!"
 arch=('x86_64' 'aarch64')
@@ -9,8 +9,8 @@ depends=('cairo' 'desktop-file-utils' 'gdk-pixbuf2' 'glib2' 'gtk3' 'hicolor-icon
 options=('!strip' '!emptydirs')
 source_x86_64=("https://github.com/madeofpendletonwool/PinePods/releases/download/${pkgver}/Pinepods_${pkgver}_amd64.deb")
 source_aarch64=("https://github.com/madeofpendletonwool/PinePods/releases/download/${pkgver}/Pinepods_${pkgver}_arm64.deb")
-sha256sums_x86_64=('76219be93157ba49aa1647cd2d31173d79f11cc11f7ce8e4b0649aa656ee293d')
-sha256sums_aarch64=('e9d8548cf35bdd8b69f43c56a4c6986321f1c57697493c215d5792da31fcea61')
+sha256sums_x86_64=('43e0c1db93f8465a8ed4f6ffa5af4347781bb832fe2b8556d3e2448246773220')
+sha256sums_aarch64=('744e42e0f4ab0a0ebc8d5160032528edb6addcbdc6f20f5f8308ba7290699611')
 
 package() {
   # Extract the .deb package
