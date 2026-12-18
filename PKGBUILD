@@ -1,7 +1,7 @@
 # Maintainer: Crazybrain <crazybrain plus aur at tuta dot com>
 
 pkgname=ss14.launcher
-pkgver=0.40.4
+pkgver=0.41.1
 pkgrel=1
 pkgdesc="Space Station 14 launcher"
 arch=('x86_64' 'aarch64')
@@ -16,7 +16,7 @@ source=("${pkgname}.v${pkgver}.tar.gz::https://github.com/space-wizards/SS14.Lau
         "https://github.com/space-wizards/Robust.LoaderApi/archive/${_RobustLoaderApiVer}.zip"
         'spacestation14.svg' # Logo by Kanze, licensed CC BY-SA 4.0
         'ss14.launcher.desktop')
-sha256sums=('a75d8642ffe0e70037720d528cf2912222d4f0c48bd7ecb968c28a5a2c95ad0b'
+sha256sums=('79212c2e8b1b8900769375fbc9810644e94e467ff7f5fdb767d505c833c03d98'
             '363db87fc37a40affaf5eaba9f302d9d710cf5f1e5311503f060beb3b49e6c27'
             'd75d6d61398a34a3063a69354a645c369423ffe36a8e90a8fa7497b8212647f7'
             '53d7aa0900c8a68f7161a7865f10d09046ec33cb916dfd47659a27ed9864f049')
@@ -49,10 +49,10 @@ package() {
     # make sure LICENSE.txt links to licence
     install -Dm644 "$srcdir/SS14.Launcher-$pkgver/LICENSE.txt" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 
-    mkdir -p "$pkgdir/usr/lib/$pkgname/loader"
+    mkdir -p "$pkgdir/usr/lib/$pkgname/"
     install -Dm644 "$srcdir/SS14.Launcher-$pkgver/SS14.Launcher/bin/Release/net${_dotnetver}.0/linux-$_RIDARCH/publish/"* "$pkgdir/usr/lib/$pkgname/"
-    install -Dm644 "$srcdir/SS14.Launcher-$pkgver/SS14.Loader/bin/Release/net${_dotnetver}.0/linux-$_RIDARCH/publish/"* "$pkgdir/usr/lib/$pkgname/loader/"
-    chmod +x "$pkgdir/usr/lib/$pkgname/SS14.Launcher" "$pkgdir/usr/lib/$pkgname/loader/SS14.Loader"
+    install -Dm644 "$srcdir/SS14.Launcher-$pkgver/SS14.Loader/bin/Release/net${_dotnetver}.0/linux-$_RIDARCH/publish/"* "$pkgdir/usr/lib/$pkgname/"
+    chmod +x "$pkgdir/usr/lib/$pkgname/SS14.Launcher" "$pkgdir/usr/lib/$pkgname/SS14.Loader"
 
     mkdir -p "$pkgdir/usr/bin"
     ln -s "/usr/lib/$pkgname/SS14.Launcher" "$pkgdir/usr/bin/ss14.launcher"
