@@ -1,7 +1,7 @@
 # Maintainer: Syntaxxor <syntaxxorhapsody@gmail.com>
 
 pkgname=septabee
-pkgver=B_T36
+pkgver=B_T37
 pkgrel=1
 pkgdesc='A DAW built around audio rate parameter modulation and a ridiculous amount of optimization.'
 arch=('x86_64')
@@ -10,8 +10,8 @@ license=('LicenseRef-septabee')
 depends=('vulkan-driver' 'libx11' 'libstdc++')
 optdepends=('libpipewire: Audio playback via pipewire')
 install=${pkgname}.install
-source=("https://downloads.septabee.com/SEPTABEE_DOWNLOADS/septabee_linux_${pkgver}.7z" 'septabee.desktop')
-sha256sums=('553ca0a66879ded8e55f503cff727d382ed35e63e8d047e53e48279983451d21'
+source=("septabee_linux_${pkgver}-${pkgrel}.7z::https://downloads.septabee.com/SEPTABEE_DOWNLOADS/septabee_linux_${pkgver}.7z" 'septabee.desktop')
+sha256sums=('e759a244ca4558f1cded1a732d3f4b8cdf4fd51a64f65cc88307acb9a33e57e9'
             'e3b414eb7a8fa5d0b565873cb4753b79dac456e7d0b4e9bc25f1305bcf036734')
 options=(!debug !strip)
 
