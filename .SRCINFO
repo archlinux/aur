@@ -1,6 +1,6 @@
 pkgbase = kander-bin
 	pkgdesc = Kanban board for coordinating multiple AI coding agents, with isolated git worktrees and independent reviewer agents
-	pkgver = 1.6.4
+	pkgver = 1.6.5
 	pkgrel = 1
 	url = https://github.com/dualface/kander
 	arch = x86_64
@@ -13,11 +13,11 @@ pkgbase = kander-bin
 	conflicts = kander
 	options = !strip
 	options = !debug
-	source = LICENSE::https://raw.githubusercontent.com/dualface/kander/v1.6.4/LICENSE
+	source = LICENSE::https://raw.githubusercontent.com/dualface/kander/v1.6.5/LICENSE
 	sha256sums = 365a3932a1297fc06250ea4ee0f23ee99da5a8a567b3c84b3e879877170c0836
-	source_x86_64 = kander-linux-amd64.tar.gz::https://github.com/dualface/kander/releases/download/v1.6.4/kander-linux-amd64.tar.gz
-	sha256sums_x86_64 = f60a3dac16c6f1ccccf1bf71a2bb2a98a608cb4d525bb7d2db177d20dcfd902a
-	source_aarch64 = kander-linux-arm64.tar.gz::https://github.com/dualface/kander/releases/download/v1.6.4/kander-linux-arm64.tar.gz
-	sha256sums_aarch64 = 634f63c04948f2012e7659c266abf2c0edd4be1e3593f20b3e9598482009db65
+	source_x86_64 = kander-linux-amd64.tar.gz::https://github.com/dualface/kander/releases/download/v1.6.5/kander-linux-amd64.tar.gz
+	sha256sums_x86_64 = e704b3f80a07b0604a478eba8e2fe63e3330f3e7b33fefd67616824b2f029ac5
+	source_aarch64 = kander-linux-arm64.tar.gz::https://github.com/dualface/kander/releases/download/v1.6.5/kander-linux-arm64.tar.gz
+	sha256sums_aarch64 = eb91d6140d0270937e2b8b6d03a7ed40cd3647fba08ca0e09b5598d42aa32760
 
 pkgname = kander-bin
