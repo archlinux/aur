@@ -22,7 +22,7 @@
 # header comment for the coexistence rationale in full.
 
 pkgname=rkd-bin
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="RKD desktop client"
 arch=(x86_64)
@@ -55,11 +55,11 @@ optdepends=('libayatana-appindicator: tray icon support')
 
 # _pkgver: raw semver as it appears in the .deb filename.
 # _tag: the Forgejo release tag the asset was uploaded under.
-_pkgver=0.5.0
-_tag=v0.5.0
+_pkgver=0.5.1
+_tag=v0.5.1
 
 source=("$pkgname-$pkgver.deb::https://git.rkd.nanoya.biz/rkd/releases/releases/download/${_tag}/RKD-electron-rkd_${_pkgver}_amd64.deb")
-sha256sums=('d86e4ee1dbb14f66b5ef12e205e0452fa4e65c50108fc94a7901bfb6fb83dddd')
+sha256sums=('89bad6de222c72b134b93aca575780a52f25af4703c0e585f29a09333eed3e4b')
 noextract=("$pkgname-$pkgver.deb")
 # Tells whoever removes the package how to remove the rkd-activity user
 # service the app may have installed (#1145); root can't reach user units.
