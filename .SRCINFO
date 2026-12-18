@@ -1,6 +1,6 @@
 pkgbase = libcoraza
 	pkgdesc = OWASP Coraza C connector
-	pkgver = 1.8.1
+	pkgver = 1.8.2
 	pkgrel = 1
 	url = https://github.com/corazawaf/libcoraza
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = libcoraza
 	license = Apache-2.0
 	makedepends = go
 	depends = glibc
-	source = libcoraza-1.8.1.tar.gz::https://github.com/corazawaf/libcoraza/archive/refs/tags/v1.8.1.tar.gz
-	sha256sums = 2dd29dfeaff7d22452ef395fc47ec347305e4796b78b1c669a35ef5545014094
+	source = libcoraza-1.8.2.tar.gz::https://github.com/corazawaf/libcoraza/archive/refs/tags/v1.8.2.tar.gz
+	sha256sums = 0475f04653b13d9edc430d3704ada412988ad32fffbe01ec3452bcd27689f22c
 
 pkgname = libcoraza
