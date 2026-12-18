@@ -1,12 +1,10 @@
 pkgbase = saiku
-	pkgdesc = DSH-powered coding agent with a terminal UI and headless workers
-	pkgver = 1.1.0
+	pkgdesc = Saiku: DSH-powered dispatch CLI and skill for worker agents
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/ProjectArcturius/saiku
 	arch = x86_64
-	arch = aarch64
 	license = Apache-2.0
-	license = MIT
 	makedepends = cargo
 	depends = gcc-libs
 	depends = glibc
@@ -14,7 +12,7 @@ pkgbase = saiku
 	depends = npm
 	depends = git
 	options = !lto
-	source = saiku-1.1.0-source.tar.gz::https://github.com/ProjectArcturius/saiku/releases/download/v1.1.0/saiku-1.1.0-source.tar.gz
-	sha256sums = 2d3578bfefcdc1b02f4b20e46bef5faa504d22ef14d26113558723f1a8049028
+	source = saiku-1.2.0-source.tar.gz::https://github.com/ProjectArcturius/saiku/releases/download/v1.2.0/saiku-1.2.0-source.tar.gz
+	sha256sums = f45201eb34fbd252ca36e609d9e876023eb79a7725d36f1742470c5431dbc2dd
 
 pkgname = saiku
