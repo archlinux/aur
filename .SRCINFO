@@ -1,0 +1,13 @@
+pkgbase = e-layer-analyzer-git
+	pkgdesc = E-LAYER ANALYZER analisi dei modi di propagazione dello strato E (E-sporadico, F.A.I., meteor scatter con YA-MS, aurora).A cura di Costantino IC8TEM. (precompiled)
+	pkgver = 0.8.2
+	pkgrel = 1
+	url = https://github.com/ic8tem/E-LAYER-ANALYZER
+	arch = x86_64
+	license = GPL3
+	makedepends = curl
+	provides = e-layer-analyzer
+	conflicts = e-layer-analyzer
+	options = !strip
+
+pkgname = e-layer-analyzer-git
