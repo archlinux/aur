@@ -1,6 +1,6 @@
 pkgbase = heimdall-hub-bin
 	pkgdesc = Heimdall hub — central gRPC server that ingests host metrics and fans them out to dashboards (prebuilt binary)
-	pkgver = 2.7.6
+	pkgver = 2.7.7
 	pkgrel = 1
 	url = https://github.com/kinncj/Heimdall
 	arch = x86_64
@@ -8,11 +8,11 @@ pkgbase = heimdall-hub-bin
 	license = AGPL-3.0-or-later
 	provides = heimdall-hub
 	conflicts = heimdall-hub
-	source = heimdall-hub_2.7.6.1::https://github.com/kinncj/Heimdall/releases/download/v2.7.6/heimdall-hub.1
-	sha256sums = 8b75a9c93f4e5604c46f6f437718c62768a42350ee238fe46500408e64577e1a
-	source_x86_64 = heimdall-hub_2.7.6_x86_64::https://github.com/kinncj/Heimdall/releases/download/v2.7.6/heimdall-hub_linux_amd64
-	sha256sums_x86_64 = 00a161e77cd9f21a272152f7e9d9e9f32d060aac5e1f5bbb847de757bde53349
-	source_aarch64 = heimdall-hub_2.7.6_aarch64::https://github.com/kinncj/Heimdall/releases/download/v2.7.6/heimdall-hub_linux_arm64
-	sha256sums_aarch64 = 6e04276891ca79b24e3de1447d0aef8a8d48bca33fd7c80f4875f31dbb4a9ef2
+	source = heimdall-hub_2.7.7.1::https://github.com/kinncj/Heimdall/releases/download/v2.7.7/heimdall-hub.1
+	sha256sums = 2d6997a44d1e98aeb492066fa03eb77c6bbd44acfb2cb9219657134b76ccf7b7
+	source_x86_64 = heimdall-hub_2.7.7_x86_64::https://github.com/kinncj/Heimdall/releases/download/v2.7.7/heimdall-hub_linux_amd64
+	sha256sums_x86_64 = 4629297634c06446a76b1bc20d9e1a48f3baebf640f1cb68612c57c0a7770b0b
+	source_aarch64 = heimdall-hub_2.7.7_aarch64::https://github.com/kinncj/Heimdall/releases/download/v2.7.7/heimdall-hub_linux_arm64
+	sha256sums_aarch64 = c57cf87961a1ffec4ac9481524270acc85ee52147648ad100fbb55df32173e5d
 
 pkgname = heimdall-hub-bin
