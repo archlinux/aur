@@ -1,7 +1,7 @@
 # Maintainer: Rockykln <contact@rockykln.com>
 pkgname=podctl-bin
 _pkgname=podctl
-pkgver=0.5.1
+pkgver=0.5.2
 pkgrel=1
 pkgdesc="Linux control suite for AirPods — daemon, CLI, tray icon and case-open popup"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ provides=('podctl')
 conflicts=('podctl' 'podctl-git')
 source_x86_64=("${_pkgname}-${pkgver}-x86_64-linux-musl.tar.gz::${url}/releases/download/v${pkgver}/podctl-${pkgver}-x86_64-linux-musl.tar.gz")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64-linux-musl.tar.gz::${url}/releases/download/v${pkgver}/podctl-${pkgver}-aarch64-linux-musl.tar.gz")
-sha256sums_x86_64=('269ab70d6e51f5dfca41d63bf9b2a5172ea8793e55996a449fe8f54b572b7866')
-sha256sums_aarch64=('fbc8fd9ea0449175b0619a150859fc144c7c37e10652c023a7e957bcdba0a775')
+sha256sums_x86_64=('4dc85b63b747509804b7b0d9d23f7b528e136adb2b2ce21b6a0261803df08df6')
+sha256sums_aarch64=('5ca27913ef8c95515e5eb7985da57724196ba21a26eaba98e506808299e64b00')
 options=('!strip')   # musl-static binary, already stripped by release workflow
 
 package() {
