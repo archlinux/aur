@@ -1,6 +1,6 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=lyricistant-bin
-pkgver=3.5.2
+pkgver=3.5.3
 _electronversion=45
 pkgrel=1
 pkgdesc="A helpful writing assistant for lyricists!"
@@ -24,8 +24,8 @@ source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.AppImage::${_ghurl}/releases/
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/download/v${pkgver}/${pkgname%-bin}-linux_x86_64.AppImage")
 sha256sums=('a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
-sha256sums_aarch64=('3cf0f0ce80ae5700ae13e6b74f33e72bdbd356b37455fa5f1d89966e228af8da')
-sha256sums_x86_64=('94a5766b0ede87a64165526c4c2c49779a7922f0e8a30e9a07b4aca7dd29baf4')
+sha256sums_aarch64=('2bde02182118fa4cdb5318e3928047862c73b627d012ea197b3f7e85bd9fd0cc')
+sha256sums_x86_64=('127430fdbf79c9108d4ad2694bb0400a72fbc202ff9af6b22818a67c44c5bcf8')
 _get_app_dir() {
 	find "${srcdir}" -type f -name resources.pak ! -path '*/node_modules/*' \
 		-exec sh -c '[ -d "${1%/*}/resources" ] && printf "%s\n" "${1%/*}"' _ {} \; -quit 2>/dev/null
