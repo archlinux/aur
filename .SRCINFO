@@ -1,7 +1,7 @@
 pkgbase = xf86-video-mach64
 	pkgdesc = X.org mach64 video driver
 	pkgver = 6.10.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://xorg.freedesktop.org/
 	arch = i686
 	arch = x86_64
@@ -9,13 +9,11 @@ pkgbase = xf86-video-mach64
 	license = custom
 	makedepends = xorg-server-devel
 	makedepends = X-ABI-VIDEODRV_VERSION>=23
-	makedepends = X-ABI-VIDEODRV_VERSION<26
 	depends = glibc
 	optdepends = mach64-dri: DRI1 support from community repo
 	optdepends = mach64drm: Mach64 DRM module
 	conflicts = xorg-server<1.19
 	conflicts = X-ABI-VIDEODRV_VERSION<23
-	conflicts = X-ABI-VIDEODRV_VERSION>=26
 	options = !emptydirs
 	options = !libtool
 	source = https://xorg.freedesktop.org//releases/individual/driver/xf86-video-mach64-6.10.0.tar.xz
