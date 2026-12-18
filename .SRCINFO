@@ -9,6 +9,7 @@ pkgbase = imap-upload-git
 	depends = python>=3.5.0
 	depends = python-imapclient
 	provides = imap-upload
+	conflicts = imap-upload
 	source = git+https://github.com/rgladwell/imap-upload.git#branch=master
 	sha256sums = SKIP
 

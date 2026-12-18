@@ -11,6 +11,7 @@ license=('MIT')
 depends=('python>=3.5.0' 'python-imapclient')
 makedepends=('git')
 provides=("$_pkgname")
+conflicts=("$_pkgname")
 source=("git+$url.git#branch=master")
 sha256sums=('SKIP')
 
