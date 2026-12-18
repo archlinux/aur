@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-cak
 	pkgdesc = Maya Kaqchikel language pack for Firefox Nightly
-	pkgver = 164.0a1.20261217.094530
+	pkgver = 164.0a1.20261217.215134
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-cak
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-cak-164.0a1.20261217.094530.xpi
-	source = firefox-nightly-i18n-cak-164.0a1.20261217.094530.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.cak.langpack.xpi
-	sha256sums = 13554fd1dab87705294f717f50a8692cc238bb27ef8c1f907f375c346749f7f5
+	noextract = firefox-nightly-i18n-cak-164.0a1.20261217.215134.xpi
+	source = firefox-nightly-i18n-cak-164.0a1.20261217.215134.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.cak.langpack.xpi
+	sha256sums = 4c88a73297ae4047e985ddd3da8d6173b3067bf8e9196655ca2ebf8d5ec65366
 
 pkgname = firefox-nightly-i18n-cak
