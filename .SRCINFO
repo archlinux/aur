@@ -1,6 +1,6 @@
 pkgbase = python-livekit-api
 	pkgdesc = Python Server API for LiveKit.
-	pkgver = 2.0.1
+	pkgver = 2.1.0
 	pkgrel = 1
 	url = https://github.com/livekit/python-sdks/tree/main/livekit-api
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = python-livekit-api
 	depends = python-multidict
 	depends = python-protobuf
 	depends = python-livekit-protocol
-	source = livekit-api-2.0.1.tar.gz::https://github.com/livekit/python-sdks/archive/refs/tags/api-v2.0.1.tar.gz
-	sha256sums = fc01840b8fd2a2fda032bb6f91a1896a126ce4ba99830515235f2575e58669f4
+	source = livekit-api-2.1.0.tar.gz::https://github.com/livekit/python-sdks/archive/refs/tags/api-v2.1.0.tar.gz
+	sha256sums = 9d96e6479a4a860f17f83bcdce8fa26f6442bf3028cb9f55f6088e2e5dc469b6
 
 pkgname = python-livekit-api
