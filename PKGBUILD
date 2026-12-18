@@ -1,7 +1,7 @@
 # Maintainer: Danilo Bargen <aur at dbrgn dot ch>
 pkgname=alejandra
-pkgver=4.0.0
-pkgrel=2
+pkgver=6.0.1
+pkgrel=1
 pkgdesc="The Uncompromising Nix Code Formatter"
 url="https://github.com/kamadorueda/alejandra"
 license=('Unlicense')
@@ -10,7 +10,7 @@ depends=()
 options=(!lto)
 arch=('x86_64' 'armv6h' 'armv7h' 'aarch64')
 source=("alejandra-${pkgver}.tar.gz::https://github.com/kamadorueda/alejandra/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('f3f9989c3fb6a56e2050bf5329692fae32a2b54be7c0652aa394afe4660ebb74')
+sha256sums=('48155e5056eac93d5c25f92ef9668f3334f52ddb49fb7d688f7b6f2155076a18')
 
 prepare() {
   cd "$pkgname-$pkgver" || exit 1
