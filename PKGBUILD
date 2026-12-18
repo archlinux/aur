@@ -4,15 +4,15 @@
 
 _pkgname=hadolint
 pkgname=hadolint-git
-pkgver=2.16.1.r4.gdf25fc3
+pkgver=2.17.0.r0.g705243a
 pkgrel=1
 pkgdesc='Dockerfile linter, validate inline bash'
 url='https://github.com/hadolint/hadolint'
 license=('GPL-3.0-only')
-_commit=df25fc37b800aac644ec48bb7fe4da0e375464ab # renovate: datasource=git-refs depName=https://github.com/hadolint/hadolint branch=master
+_commit=705243a7125060530cad1a88f8b04c39934a8345 # renovate: datasource=git-refs depName=https://github.com/hadolint/hadolint branch=master
 source=("git+https://github.com/hadolint/hadolint.git#commit=${_commit}"
         'stack.yaml')
-sha256sums=('3cf7ccf2e57bde4cd69ca51d1d85b90e7188c8c5b098923e55d622342436e9cb'
+sha256sums=('f245dd2a4f12cc785adc04f1caf52e4678c7d443c2cec82da4669776325713eb'
             '25fb7ff50356d0e3d9b29c7b6c21bf3da8aa0c5f8b9b7ddddefdb597df531a15')
 arch=('x86_64' 'aarch64')
 depends=('glibc' 'gmp' 'libffi' 'zlib')
