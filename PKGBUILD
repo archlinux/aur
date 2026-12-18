@@ -1,7 +1,7 @@
 # Maintainer: xmengnet <my@liyp.cc>
 
 pkgname=bowel
-pkgver=0.5.7
+pkgver=0.5.8
 pkgrel=1
 pkgdesc='Desktop client for the mihomo proxy core, for non-commercial use'
 arch=('x86_64' 'aarch64')
@@ -26,7 +26,7 @@ options=('!strip' '!debug')
 _mihomo_ver=1.19.34
 # The geo data upstream bundles, at the meta-rules-dat commit that release
 # shipped: mihomo refreshes it from its own URL once a day.
-_geo_commit=58e9d88210c19388870c70ec83ca00980492761e
+_geo_commit=725a031cddf169efd8b336cf7e2ade7d58f375d1
 
 source=(
   "$pkgname-$pkgver.tar.gz::https://github.com/21stware/bowel/archive/v$pkgver.tar.gz"
@@ -41,12 +41,12 @@ source_aarch64=("mihomo-$_mihomo_ver.gz::https://github.com/MetaCubeX/mihomo/rel
 # makepkg would gunzip the core into a file named like the source tarball's
 # top directory; prepare() writes it into the resources instead.
 noextract=("mihomo-$_mihomo_ver.gz")
-sha256sums=('1bfeeb802b402530472342f9e9889eef82b04c9df2e670835867d10319d3a7d6'
+sha256sums=('470725a227abf4bc5ae30ee001cfd014ff23251a2e6ce330edb3451e688a1064'
             '29674d8efb4bb229267c3036e3c11aa17857f167a34b8723450bb767c7284c3e'
             'fdd6b28f92ddd5735bd495bfa45629aa8e34692ca0ec7e8d0764998ae49d3494'
             'e3284a44f1052f1c454c90d418faa244516c2470bf232b455ea18fc4f5fa6028'
-            '346e6ea9fe56ad1d72d5b1b9a91cd849fdfae705c09c4c2619e283d53e7fbf4d'
-            '6cc5b584ae37866261592260a80effcb2b8da8f37d1d863152f02cf10bdd3ebd')
+            '4bcc438ebd2a3508b99279bb384add33247c9138b20d88dc79aac8bdd0fb5ab9'
+            '0b2d80b71c59dd821f2ade2353cc1d88757692dcdd64c418619037cc526a0604')
 sha256sums_x86_64=('223fab877e5795ce780ba39902e5f0b1113c1256ae244a7160f1165e017e9ccc')
 sha256sums_aarch64=('daaf78a6240a282cdfd75bcbf98fe321f6bd52765cc29e79f344191198f0b50f')
 
