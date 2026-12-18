@@ -1,7 +1,7 @@
 # Maintainer: Wendy Labs Inc. <support@wendy.dev>
 pkgname=wendy-agent
-_pkgver=2026.12.17-182329
-_pkgtag=2026.12.17-182329
+_pkgver=2026.12.18-202535
+_pkgtag=2026.12.18-202535
 pkgver=${_pkgver//-/_}
 pkgrel=1
 pkgdesc="Wendy Agent - Runs on target devices for remote debugging and deployment"
@@ -24,8 +24,8 @@ source_x86_64=("${pkgname}-${_pkgver}-x86_64.tar.gz::https://github.com/wendylab
 source_aarch64=("${pkgname}-${_pkgver}-aarch64.tar.gz::https://github.com/wendylabsinc/wendy-agent/releases/download/${_pkgtag}/wendy-agent-linux-arm64-${_pkgver}.tar.gz")
 
 # Checksums will be updated by CI
-sha256sums_x86_64=('0d34c29ee376f7aa1ac9dbb181773ae896ef2ac6e96ff9667ca549cda211a000')
-sha256sums_aarch64=('9ddc7de7491c171fe2b7d44235a46cc6a6de91726f01dfdb9e3bbe83c98af74f')
+sha256sums_x86_64=('0ce21e15d1bd1f0022b1acf8a1bb56976281a225c6eeac833c6c69f58b128f24')
+sha256sums_aarch64=('4c179e71c5e47f78e6c201126b8d0f99bd1c3a1c513c82760e15f21b76fde182')
 
 package() {
     cd "${srcdir}"
