@@ -1,6 +1,6 @@
 # Maintainer: MCB-SMART-BOY <2720838051@qq.com>
 pkgname=mcbtodo
-pkgver=0.2.1
+pkgver=0.2.3
 pkgrel=1
 pkgdesc='Local-first task and workflow manager with a terminal interface'
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ license=('Apache-2.0')
 depends=('glibc' 'gcc-libs')
 makedepends=('cargo')
 source=("$pkgname-$pkgver-source.tar.gz::$url/releases/download/v$pkgver/mcbtodo-$pkgver-source.tar.gz")
-sha256sums=('2643a72e88d2e43db22d2dbb048408ee470be738122d525f99fc2443cde52133')
+sha256sums=('61b4d3473e0cb7ac04ed9eb37457f2bb516643f3a9efc53c79fa290af76ead74')
 
 build() {
   cd "$srcdir/mcbtodo-$pkgver"
