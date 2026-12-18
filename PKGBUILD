@@ -1,8 +1,8 @@
 # Maintainer: lyj404 <lyj404 at proton dot me>
 pkgname=keestone-bin
-pkgver=1.0.8
+pkgver=1.0.9
 pkgrel=1
-_release_tag=v1.0.8
+_release_tag=v1.0.9
 pkgdesc='A KeePass-compatible password manager built with Flutter'
 arch=('x86_64' 'aarch64')
 url='https://github.com/lyj404/keestone'
@@ -13,8 +13,8 @@ provides=('keestone')
 conflicts=('keestone')
 source_x86_64=("KeeStone-$_release_tag-$pkgrel-linux-x64.tar.gz::$url/releases/download/$_release_tag/KeeStone-$_release_tag-linux-x64.tar.gz")
 source_aarch64=("KeeStone-$_release_tag-$pkgrel-linux-arm64.tar.gz::$url/releases/download/$_release_tag/KeeStone-$_release_tag-linux-arm64.tar.gz")
-sha256sums_x86_64=('d6048f818135af6eb4e7f56c6989cc75bcd0642a57a8421b7aff85eb127c58ab')
-sha256sums_aarch64=('656161efaf886b99f231e25097259f363ed5e9148012720f1b181e668ee8b9d7')
+sha256sums_x86_64=('ce4645b4f842a5f7745279bf009499271fcb727932af6c12a94320e01914efaa')
+sha256sums_aarch64=('0d54f651861e7119488e5879f08c72a2058ce54194c81d8641ca22756ce066b8')
 
 package() {
   cd "$srcdir"
