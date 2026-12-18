@@ -1,6 +1,6 @@
 # Maintainer: PapyElGringo <adrien@pesler.be>
 pkgname=veshell-git
-pkgver=v0.2.10.r0.ga120c5c5
+pkgver=v0.3.0.r1.g345e978c
 pkgrel=1
 pkgdesc="An innovative Not-Desktop environment for Linux built with Flutter and Rust"
 arch=('x86_64')
@@ -13,13 +13,14 @@ depends=(
   'libdisplay-info' 'wayland'
   'pipewire' 'libpulse'
   'gst-plugins-base' 'gst-plugins-base-libs' 'gst-plugins-good'
+  'gtk4' 'webkitgtk-6.0'
   'dbus' 'upower' 'polkit' 'pam'
   'xorg-xwayland' 'xdg-desktop-portal' 'xdg-utils'
 )
 makedepends=(
   'rust' 'clang' 'cmake' 'ninja' 'pkgconf' 'git'
   'unzip' 'zstd' 'xz'
-  'gtk3' 'libpulse'
+  'gtk3' 'gtk4' 'webkitgtk-6.0' 'libpulse'
   'libinput' 'seatd' 'mesa' 'openssl' 'pam'
   'pipewire' 'gstreamer' 'gst-plugins-base-libs'
   'libxkbcommon' 'libdisplay-info' 'wayland' 'systemd-libs'
