@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=olaf-bin
-pkgver=4.1.1
+pkgver=4.1.2
 pkgrel=1
 pkgdesc="Lightweight, portable acoustic fingerprinting system"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/JorenSi
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/olaf_cli-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/olaf_cli-linux-aarch64.tar.gz")
 sha256sums=('d11d906d7e29af95d28b051cd89a064bb25ae27a5c407c9994626c47e13bdc8f')
-sha256sums_x86_64=('7ae2e1f3ee0234f0e2264a79b3f21c5b303a6c954ff70c7a41ac62d0a8e41eba')
-sha256sums_aarch64=('ca2be4a493f9cd6d77a3882266efe19e0e0f22591b60b773b5ed7aee951efe2e')
+sha256sums_x86_64=('0c9e7d708172e5a665ff91f10e2d42cd238581182ee780114194fd96a7a551c3')
+sha256sums_aarch64=('1bc28ec567a6ea799d90941d46c595bf13a645c1834a87ffe8b45c25744e767f')
 
 package() {
   install -Dm755 "olaf" "${pkgdir}/usr/bin/olaf"
