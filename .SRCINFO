@@ -1,7 +1,7 @@
 pkgbase = vkd3d-proton-clang-v4-bin
 	pkgdesc = Argonforge Clang-built vkd3d-proton for x86-64-v4 (prebuilt)
 	pkgver = 3.2
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/argonforge/vkd3d-proton-builds
 	arch = x86_64
 	license = MIT
@@ -9,6 +9,8 @@ pkgbase = vkd3d-proton-clang-v4-bin
 	depends = bash
 	options = !strip
 	source = vkd3d-proton-3.2-x86-64-v4.tar.zst::https://github.com/argonforge/vkd3d-proton-builds/releases/download/v3.2/vkd3d-proton-3.2-x86-64-v4.tar.zst
+	source = LICENSE::https://raw.githubusercontent.com/argonforge/vkd3d-proton-builds/master/LICENSE
 	sha256sums = 68c54ae5deee9f658af0e87c1a243899412e055ef8968121f6d2e2d4f4658f59
+	sha256sums = 01470cea2f6856abfbdc6702a6e59d390d39804457fb91ed8b8e147c0dd9b701
 
 pkgname = vkd3d-proton-clang-v4-bin
