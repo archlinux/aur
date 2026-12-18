@@ -1,6 +1,6 @@
 pkgbase = lightos-remoted-bin
 	pkgdesc = Cross-platform Rust remote desktop host for browser clients (Linux binary)
-	pkgver = 0.1.29
+	pkgver = 0.1.30
 	pkgrel = 1
 	url = https://github.com/ca-x/lightos-remote-desktop
 	install = lightos-remoted-bin.install
@@ -49,23 +49,23 @@ pkgbase = lightos-remoted-bin
 	depends = coreutils
 	depends = util-linux
 	depends = gawk
-	provides = lightos-remoted=0.1.29
-	provides = lightos-remote-desktop=0.1.29
+	provides = lightos-remoted=0.1.30
+	provides = lightos-remote-desktop=0.1.30
 	conflicts = lightos-remoted
 	conflicts = lightos-remote-desktop
 	options = !strip
 	options = !debug
 	source = aquamarine-0.15.1-f31c47a1b9d300847d8fc3108ad959448103dfc1.tar.gz::https://codeload.github.com/hyprwm/aquamarine/tar.gz/f31c47a1b9d300847d8fc3108ad959448103dfc1
-	source = lightos-remoted-source-0.1.29.tar.gz::https://codeload.github.com/ca-x/lightos-remote-desktop/tar.gz/refs/tags/v0.1.29
+	source = lightos-remoted-source-0.1.30.tar.gz::https://codeload.github.com/ca-x/lightos-remote-desktop/tar.gz/refs/tags/v0.1.30
 	source = aquamarine-wayland.patch
 	source = lightos-remoted-bin.install
 	sha256sums = 975a3479b458722ec2e34e5fed9cdd46f77fa70485431f70093693532f685ff3
-	sha256sums = 0a3d9aa594015b34844db7eca6cd940ef5e9c7a7659cd078b0f3ece751cad2f8
+	sha256sums = cac612c7f30daf61e7e3f19a75cefcae335bce60d14fdb82ba1cb5650f378a12
 	sha256sums = c905d0cb7abb194e2772b4a655bd834b7f198f92b38de228040d37e4cc492986
 	sha256sums = f31d2a33bae7aeecf890e927e8575f6768a2ebfa0d21da3a26c0b81e79b81c78
-	source_x86_64 = lightos-remoted-linux-x86_64-0.1.29.tar.gz::https://github.com/ca-x/lightos-remote-desktop/releases/download/v0.1.29/lightos-remoted-linux-x86_64.tar.gz
-	source_x86_64 = lightos-remoted-linux-x86_64-0.1.29.tar.gz.sha256::https://github.com/ca-x/lightos-remote-desktop/releases/download/v0.1.29/lightos-remoted-linux-x86_64.tar.gz.sha256
-	sha256sums_x86_64 = 8bcfd435e7cecaf987c689de42a34340959c6e65f5b60c2af1f2a0c97706178a
-	sha256sums_x86_64 = d72eb58bdf498673aa506af0043b077bb66ef323a3eab11ad878fc2898865953
+	source_x86_64 = lightos-remoted-linux-x86_64-0.1.30.tar.gz::https://github.com/ca-x/lightos-remote-desktop/releases/download/v0.1.30/lightos-remoted-linux-x86_64.tar.gz
+	source_x86_64 = lightos-remoted-linux-x86_64-0.1.30.tar.gz.sha256::https://github.com/ca-x/lightos-remote-desktop/releases/download/v0.1.30/lightos-remoted-linux-x86_64.tar.gz.sha256
+	sha256sums_x86_64 = c624a5a37a15b6ab20c6d532cd850cd205c9a372a7d99fbb1640d0f72c2280ca
+	sha256sums_x86_64 = fb0f2d7e0d8ce8c16e5a9b990bb4fe0b95c9743681926c8e8ee7384373f230b4
 
 pkgname = lightos-remoted-bin
