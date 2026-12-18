@@ -1,7 +1,7 @@
 pkgbase = darkline-bin
 	pkgdesc = Native PDF reader, editor, and CLI built in Rust
 	pkgver = 0.0.0.dev.288
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/anomalyco/darkline
 	arch = x86_64
 	arch = aarch64
@@ -20,7 +20,6 @@ pkgbase = darkline-bin
 	optdepends = xdg-desktop-portal: native file dialogs and printing
 	provides = darkline=0.0.0.dev.288
 	conflicts = darkline
-	options = !strip
 	options = !debug
 	source_x86_64 = https://anoma.ly/release/darkline/files/baf17b1f0f57b760bc71230f8042dc60c7674e127f9c0c6be64e41e8e4abb503/darkline-0.0.0-dev-288-linux-x64.tar.gz
 	sha256sums_x86_64 = baf17b1f0f57b760bc71230f8042dc60c7674e127f9c0c6be64e41e8e4abb503

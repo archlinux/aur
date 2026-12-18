@@ -1,7 +1,7 @@
 # Maintainer: hyperpuncher
 pkgname=darkline-bin
 pkgver=0.0.0.dev.288
-pkgrel=1
+pkgrel=2
 pkgdesc='Native PDF reader, editor, and CLI built in Rust'
 arch=('x86_64' 'aarch64')
 url='https://github.com/anomalyco/darkline'
@@ -20,7 +20,7 @@ optdepends=(
 )
 provides=("darkline=${pkgver}")
 conflicts=('darkline')
-options=('!strip' '!debug')
+options=('!debug')
 _pkgver="${pkgver/.dev./-dev-}"
 _checksums_url='https://anoma.ly/release/darkline/cli/dev/sha256sums'
 source_x86_64=("https://anoma.ly/release/darkline/files/baf17b1f0f57b760bc71230f8042dc60c7674e127f9c0c6be64e41e8e4abb503/darkline-${_pkgver}-linux-x64.tar.gz")
