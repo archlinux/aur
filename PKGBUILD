@@ -6,7 +6,7 @@ _appname=Prism
 pkgname=${_gitname}-bin
 pkgdesc="The fast, beautiful, open-source download manager for Windows, macOS and Linux — Up to 32 connections, browser integration, video & MP3 downloads, crash-safe resume"
 
-pkgver=1.3.5
+pkgver=1.4.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,9 +30,9 @@ source=("BROWSER-EXTENSION-${pkgver}.md::${_ghurlraw}/docs/guide/browser-extensi
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname,,}-${arch[0]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.deb")
 sha256sums=('6ea0b55c136fc5dc4e2b2825cdde9f2995bf5bc3df55ae45cee9fdc97fa3a672'
-            'cf7b5a0ccebd9e7138b49b6de1bb0dc2ff54d68c44734b1986b0550c4a5d9a13'
+            '4647d4304b75c8244fcae193d5c26a8c97abbe2edbad809c63df7c030c91d727'
             '25a36f52335b77308ed7ed587d1b70e074e1757d997686ef6eb936952c5da956')
-sha256sums_x86_64=('446e8f05d62ae30d3af2a339467917aed51899538ef8789b8e8c3ecfb75c8954')
+sha256sums_x86_64=('f30746902e5dfd79ff1cfe95563608944d8a1711924d0c3d32fea84918e498d7')
 
 
 package() {
