@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=lioside
+GenericName=Embedded Firmware IDE
+Comment=Lightweight native embedded firmware IDE with PlatformIO, ACP AI Assistant, and Lioslab 2D WASM Simulator
+Exec=lioside %F
+Icon=lioside
+Terminal=false
+Categories=Development;IDE;Electronics;
+Keywords=embedded;firmware;platformio;arduino;esp32;simulator;
+StartupWMClass=lioside
+StartupNotify=true
+MimeType=inode/directory;
