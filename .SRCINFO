@@ -1,7 +1,7 @@
 pkgbase = qrookie-fix
 	pkgdesc = Download and install Quest games from ROOKIE Public Mirror
 	pkgver = 0.4.2
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/SerShef/QRookie
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -22,7 +22,7 @@ pkgbase = qrookie-fix
 	provides = qrookie-vrp
 	conflicts = qrookie-vrp
 	replaces = qrookie-vrp
-	source = qrookie-fix-0.4.2.tar.gz::https://github.com/SerShef/QRookie/archive/refs/tags/v0.4.2-fix4.tar.gz
-	sha256sums = 141854b2f116f7234c0383716376879be88c58ce84493347009750b1d26a3a9c
+	source = qrookie-fix-0.4.2.tar.gz::https://github.com/SerShef/QRookie/archive/refs/tags/v0.4.2-fix5.tar.gz
+	sha256sums = 065165e19c90f4b79a9b889aaafb77425962caa148df65f6b54aac61cc9857cf
 
 pkgname = qrookie-fix
