@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=wrapperr-bin
-pkgver=3.4.0
+pkgver=3.4.1
 pkgrel=1
 pkgdesc="Summarize Plex statistics for a period in a web page"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/aunefyr
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/wrapperr--linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/wrapperr--linux-arm64.tar.gz")
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
-sha256sums_x86_64=('392738f3140f396ef7260e890102412f67a2a5282d535cdb3c77ccc9ffa71fdf')
-sha256sums_aarch64=('83f10f1c960ba3ef88d458e3114b6fa89b81f5edf171504c12d643fb814860c6')
+sha256sums_x86_64=('347444781128f446291bd7d7e4cf82cf93c7445d89be86c19257aad54cd879d5')
+sha256sums_aarch64=('cade946853bbf1f8289232d467dc24efdcbe6a091dcfb5e5b17cfc59cfb4124a')
 
 package() {
   install -Dm755 "wrapperr" "${pkgdir}/usr/bin/wrapperr"
