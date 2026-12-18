@@ -16,7 +16,7 @@ optdepends=(
 )
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Real-Yash/capture/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('c3f2455bb939450c2ad6a1174a153b95984cf53c140af343b4ab5ae30c44f571')
+sha256sums=('e8dae16b71dd74a26c7c456e8a989d631393aca92e650576bcd41c33e2a73225')
 
 build() {
   cd "$srcdir/capture-$pkgver"
