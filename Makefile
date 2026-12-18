@@ -34,10 +34,15 @@ PKGBUILD: PKGBUILD.in .version $(wildcard *.patch)
 	updpkgsums $@
 
 update_version: NEW_VERSION = $(shell $(update_check))
+update_version: OLD_VERSION = $(or $(VERSION),$(shell sed -n 's/^pkgver=//p' PKGBUILD 2>/dev/null))
 update_version:
-	@if [ "$(NEW_VERSION)" != "$(VERSION)" ]; then \
-	  echo "$(NEW_VERSION)" > .version; \
-	  echo "New version: $(NEW_VERSION)"; \
+	@new="$(NEW_VERSION)"; old="$(OLD_VERSION)"; \
+	if [ -n "$$new" ] && [ "$$new" != "$(VERSION)" ]; then \
+	  echo "$$new" > .version; \
+	  if [ -n "$$old" ] && [ "$$new" != "$$old" ]; then \
+	    sed -i -E 's/^pkgrel=[0-9]+/pkgrel=1/' PKGBUILD.in; \
+	  fi; \
+	  echo "New version: $$new"; \
 	fi
 
 $(src_dir):
