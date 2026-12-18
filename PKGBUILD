@@ -14,6 +14,7 @@ depends=(
     'qt6-declarative'
     'ffmpeg'
     'wayland'
+    'tomlplusplus'
     'gpu-screen-recorder'
 )
 optdepends=(

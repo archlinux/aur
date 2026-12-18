@@ -15,6 +15,7 @@ pkgbase = caelestia-lib
 	depends = qt6-declarative
 	depends = ffmpeg
 	depends = wayland
+	depends = tomlplusplus
 	depends = gpu-screen-recorder
 	optdepends = dart-sass: Discord theming
 	optdepends = dconf: GTK theming
