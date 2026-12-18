@@ -1,7 +1,7 @@
 # Maintainer: Māris Vilks <kaaposc@gmail.com>
 pkgname=eparaksts-token-signing
 pkgver=2.4.1
-pkgrel=1
+pkgrel=2
 pkgdesc="eParaksts browser plugins"
 arch=('x86_64')
 url="https://www.eparaksts.lv"
@@ -10,8 +10,8 @@ groups=('eparaksts')
 depends=('glibc' 'libgcc' 'libstdc++' 'openssl-3' 'pcsclite' 'qt6-base')
 optdepends=('latvia-eid-middleware: libraries for Latvia eID cards')
 install='eparaksts.install'
-source=("https://www.eparaksts.lv/files/ep3updates/debian/pool/eparaksts/e/${pkgname}/${pkgname}_${pkgver}_amd64.deb")
-sha512sums=('7335321cd6b00ac9d1ba02915535f98776b77cb7a70440e21b42fd9c49ba967201cc0e1d47a67451d8324699b149e1062201897f9c958b9ae5d0d5e92315bddc')
+source=("https://www.eparaksts.lv/files/ep3updates/debian/pool/eparaksts/e/${pkgname}/${pkgname}_${pkgver}-1_amd64.deb")
+sha512sums=('8feed63a491854847870f5fb9226682ce1c51b67492314b09fb2a76002fc530c8dd07d492a9aa1c1a9fbcaff3aa827b2c5a7085001c1debb69508bc857620f9a')
 
 package() {
 
