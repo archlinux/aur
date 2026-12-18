@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=dot-agent-deck-bin
-pkgver=0.52.3
+pkgver=0.52.4
 pkgrel=1
 pkgdesc="Collector for a terminal dashboard monitoring AI coding agent sessions"
 arch=('x86_64' 'aarch64')
@@ -17,9 +17,9 @@ source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/dot-agent-deck-collector-lin
 source_aarch64=("${pkgname}-${pkgver}-aarch64-dot-agent-deck-collector::${_dl}/dot-agent-deck-collector-linux-arm64"
             "${pkgname}-${pkgver}-aarch64-dot-agent-deck::${_dl}/dot-agent-deck-linux-arm64")
 sha256sums=('7b74d2ef93a75652bc4472402a7aaecb2325614228127ecab342c6fcd7d0699e')
-sha256sums_x86_64=('d1a20b35438778a3c21a7d4b061b0eb70e8e76c42f134474a714df62d51e6552')
-sha256sums_aarch64=('7e76dc4220ba544bda7a97bbcb30626d4c1d571ade37d7694553e2aafe41c4f7'
-                    'a09bbf9b370a546754f04128791327197ea01799df4a4fdd439f599eaf7f6fdb')
+sha256sums_x86_64=('48e27a225fefde93d3c0b3b0e703122b513c507d2422285613b3356af72bb44f')
+sha256sums_aarch64=('1c246235bd6d664b4a90aeeb56a99798d8fcda413b8839a45458e557f644f2d4'
+                    '51ee38a8c09209bce3a87946d58b871f1702b6e0028c3a29ba5e4db7313a2bc1')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/dot-agent-deck-collector"
