@@ -1,6 +1,6 @@
 pkgbase = iso8583-bin
 	pkgdesc = Marshal and unmarshal ISO 8583 messages
-	pkgver = 0.26.6
+	pkgver = 0.27.0
 	pkgrel = 1
 	url = https://github.com/moov-io/iso8583
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = iso8583-bin
 	provides = iso8583
 	conflicts = iso8583
 	options = !debug
-	source = iso8583-bin-0.26.6-LICENSE::https://raw.githubusercontent.com/moov-io/iso8583/v0.26.6/LICENSE
+	source = iso8583-bin-0.27.0-LICENSE::https://raw.githubusercontent.com/moov-io/iso8583/v0.27.0/LICENSE
 	sha256sums = 3c96c0da3de9587c2062f25bc7efccba795f81dbf1b08dc71652c856e88b01a8
-	source_x86_64 = iso8583-bin-0.26.6-x86_64::https://github.com/moov-io/iso8583/releases/download/v0.26.6/iso8583-linux-amd64
-	sha256sums_x86_64 = 5086fd6da9b9be622affce2206dcf42cef4a4921d8e69093945fce40fec80580
+	source_x86_64 = iso8583-bin-0.27.0-x86_64::https://github.com/moov-io/iso8583/releases/download/v0.27.0/iso8583-linux-amd64
+	sha256sums_x86_64 = ccf1a43d84341f11ee9117f8a33eda3f0d74ebebd0805561eb0502590ca5a9fb
 
 pkgname = iso8583-bin
