@@ -1,3 +1,6 @@
+# The PHP the panel requires (web/composer.json), which runs the script
+php-version = "8.5"
+
 # The stubs of the panel the script loads at runtime, for the analyser
 [source]
 includes = ["panel.stub.php"]
