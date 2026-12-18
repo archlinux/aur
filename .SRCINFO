@@ -1,6 +1,6 @@
 pkgbase = denise
 	pkgdesc = Highly accurate C64/Amiga emulator
-	pkgver = 2.9
+	pkgver = 3.0
 	pkgrel = 1
 	url = https://sourceforge.net/projects/deniseemu/
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = denise
 	depends = openal
 	depends = libpulse
 	depends = libusb
-	source = denise-2.9.tar.gz::https://github.com/piciji/denise/archive/refs/tags/v2.9.tar.gz
-	sha256sums = d72d5a989ff4f62dd200964bb76ead8f6f5a2993be3e121085942e7093a5b023
+	source = denise-3.0.tar.gz::https://github.com/piciji/denise/archive/refs/tags/v3.0.tar.gz
+	sha256sums = 5baa6e07ea0515a68f8162507c45aeb99f064ff1c2bc4d90ac837ea77581dd3c
 
 pkgname = denise
