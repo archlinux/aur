@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=igor-php-bin
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=1
 pkgdesc="Static analysis for FrankenPHP worker mode state bugs"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/igor-php_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/igor-php_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('8c36c682a1bac355762b56ea709ab3178683fe0f96413a9e32b0e6afdd91e839')
-sha256sums_aarch64=('b723d05c09df0e2c27b35dd4270f2bd3c3c7b6d0b8066881cb0eb94812c69a1a')
+sha256sums_x86_64=('2b319800ff5e8e5027e9a619e4b5afdd5fac47b59c953cbbd4d0cdcbe391d47e')
+sha256sums_aarch64=('7a3341156315be148a730cbe377470cb12357a43057155d3d29464e9debe1e68')
 
 package() {
   install -Dm755 "igor-php" "${pkgdir}/usr/bin/igor-php"
