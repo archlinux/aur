@@ -1,7 +1,7 @@
 # Maintainer: nizne <nizne@outlook.com>
 _pkgname=zeroclaw
 pkgname=${_pkgname}-bin
-pkgver=0.9.0
+pkgver=0.9.1
 pkgrel=1
 pkgdesc="Private AI Assistant that runs entirely on your machine (prebuilt binary)."
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::${url}/releases/download/v$
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('69ad6d0b3c96424e823dd77c3625682fefbf7cc2871a624fa38f5d762c4bcc94'
             '62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a')
-sha256sums_x86_64=('ce9cdfd3d419ff2ee668b0741d4cea41eaee9c637c6f590c3faf3e37b6507db9')
-sha256sums_aarch64=('f1ac85a2b2d35943bcc4ef651f8f99f47905ba10ff2c6db24b4bdd9fff75808d')
+sha256sums_x86_64=('970e2fe0f2edb7d3fe5bb76b23540e37e69f13fd20f910996003ad3615b1d6e8')
+sha256sums_aarch64=('fa5803aacaf0ff65ff68fe1a1940ffaedd5e9065fae0a38b99e90a2ab46a0e26')
 
 package() {
   # ZeroClaw upstream manages services at runtime via `zeroclaw service install`
