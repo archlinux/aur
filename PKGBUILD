@@ -1,7 +1,7 @@
 # Maintainer: xifan <xifan2333@gmail.com>
 pkgname=paddy-bin
 _pkgname=paddy
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
 pkgdesc="A River 0.4+ dynamic tiling Wayland window manager written in Zig with shell-scriptable layouts"
 arch=('x86_64')
@@ -11,8 +11,8 @@ depends=('river' 'wayland' 'libxkbcommon')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}" "${_pkgname}-git")
 options=(!strip)
-source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/xifan2333/paddy/releases/download/v0.1.3/paddy-0.1.3-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('3c66f5160d643a497628bfe784705ae427ab79a871a2d0d751a43acf67dd5634')
+source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/xifan2333/paddy/releases/download/v0.1.4/paddy-0.1.4-x86_64-unknown-linux-gnu.tar.gz")
+sha256sums_x86_64=('95970edb55ae7c10214e6662ea0aa440b0a4a192758344dfc7f55583949f45df')
 
 package() {
 	cd "${srcdir}/paddy-${pkgver}-x86_64-unknown-linux-gnu"
