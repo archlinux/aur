@@ -1,6 +1,6 @@
 # Maintainer: qwlp <https://github.com/qwlp>
 pkgname=omapdf-bin
-pkgver=0.0.16
+pkgver=0.0.17
 pkgrel=1
 pkgdesc='Native Wayland and X11 PDF and EPUB reader built with GPUI and MuPDF (portable binary)'
 arch=('x86_64' 'aarch64')
@@ -12,11 +12,11 @@ provides=("omapdf=$pkgver")
 conflicts=('omapdf')
 options=('!strip' '!debug')
 source=("omapdf-${pkgver}.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('6370094662079983ce66454ac67f3f31c661753b60b50f399dab2de3d6efeb69')
+sha256sums=('5821a0ecd1d71156c4faa1f034c6a9db6f634c4277a583ad19704f166476eb21')
 source_x86_64=("omapdf-${pkgver}-x86_64::$url/releases/download/v${pkgver}/omapdf-linux-x86_64")
-sha256sums_x86_64=('0764852b41dddd25fc6cd8d09bfbe51ec3f51c57f68b95b726f84ffcb591886f')
+sha256sums_x86_64=('95c48af7eaeb78edf33d9f66ba4d86da3beea3bfb32835e5c1a392ff15fdf906')
 source_aarch64=("omapdf-${pkgver}-aarch64::$url/releases/download/v${pkgver}/omapdf-linux-aarch64")
-sha256sums_aarch64=('2ae882144cb3f478971574a4ccbda53f33a9da402828eed6a9fe770e70281d23')
+sha256sums_aarch64=('6adea88fd4b942dcb2e53158da56fe1c45064117b1085800a62046ae3f5581ba')
 noextract=("omapdf-${pkgver}-x86_64" "omapdf-${pkgver}-aarch64")
 
 package() {
