@@ -2,7 +2,7 @@
 # Contact me about packaging issues tho. <bjoel2@i2pmail.org>
 
 pkgname="intel-metrics-discovery-git"
-pkgver=1.14.185.r0.g6752a06
+pkgver=1.16.200.r0.g7bf50d4
 pkgrel=1
 pkgdesc="User mode library that provides access to GPU performance data"
 arch=('x86_64')
