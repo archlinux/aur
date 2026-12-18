@@ -2,7 +2,7 @@
 
 pkgname=python-crewai-core
 _pkgname=crewai_core
-pkgver=1.15.52
+pkgver=1.15.53
 pkgrel=1
 pkgdesc="Shared utilities for CrewAI: version, paths, user-data, telemetry, printer"
 arch=('any')
@@ -21,7 +21,6 @@ depends=(
     'python-opentelemetry-api>=1.45.1'
     'python-opentelemetry-sdk>=1.45.1'
     'python-opentelemetry-exporter-otlp-proto-http>=1.45.1'
-    'python-tomli>=2.0.2'
     'python-typing_extensions'
 )
 makedepends=(
@@ -41,7 +40,7 @@ optdepends=(
 _archive="crewAI-$pkgver"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz"
         'test_lock_store.py')
-sha256sums=('0eea050e757e0142ccba1d0b59b4a468c5e225b47f74ae6b39e1ce64a6484441'
+sha256sums=('9922569caee901b0758e1314517e45fd1a76e39c4f2abb7713c7f72058fcafea'
             'cc1979d4babc95f3461490e30a82384039110fea6d0ccf4bc7c7ef3d36a8bbcb')
 
 prepare() {
@@ -49,9 +48,7 @@ prepare() {
     # Exercise Python 3.14 through the complete upstream core suite below.
     sed -i 's/requires-python = ">=3.10, <3.14"/requires-python = ">=3.10"/' pyproject.toml
     # Arch carries compatible newer releases; the upstream suite below exercises them.
-    sed -i 's/pydantic>=2.11.9,<2.13/pydantic>=2.11.9,<3/' pyproject.toml
     sed -i 's/portalocker~=2.7.0/portalocker>=2.7.0,<5/' pyproject.toml
-    sed -i 's/tomli~=2.0.2/tomli>=2.0.2,<3/' pyproject.toml
 }
 
 build() {
