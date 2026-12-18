@@ -1,0 +1,24 @@
+pkgbase = lib-pcanbasic
+	pkgdesc = API for the development of applications with PEAK CAN connection for Linux
+	pkgver = 5.0.2.14
+	pkgrel = 1
+	url = https://www.peak-system.com/fileadmin/media/linux/can-pcan-basic.php
+	arch = x86_64
+	arch = aarch64
+	license = LGPL
+	makedepends = make
+	options = !lto
+	source = https://www.peak-system.com/produktcd/Develop/PC%20interfaces/Linux/PCAN-Basic_API_for_Linux/PCAN-Basic_Linux-5.0.2.14.tar.gz
+	sha256sums = 7648cf1fe74b80253228a2272670fb401f19c46b016b2de9ae9b54b1abc35aa5
+
+pkgname = lib-pcanbasic
+	pkgdesc = PEAK CAN Basic API (new)
+	depends = peak-linux-driver
+	provides = libpcanbasic.so
+
+pkgname = lib32-pcanbasic
+	pkgdesc = PEAK CAN Basic API (32-bit, new)
+	arch = x86_64
+	depends = lib32-glibc
+	depends = peak-linux-driver
+	provides = libpcanbasic.so
