@@ -2,7 +2,7 @@
 # depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) + system curl HTTPS trust from Freebuff 0.0.212 amd64 deb, resolved against core+extra 2026-12-18
 pkgname=freebuff-desktop-bin
 pkgver=0.0.212
-pkgrel=2
+pkgrel=3
 pkgdesc="Desktop app for the Freebuff coding agent"
 arch=('x86_64')
 url="https://freebuff.com"
@@ -83,7 +83,8 @@ package() {
     install -dm755 "${pkgdir}/opt/${pkgname}"
     cp -a "${srcdir}/extract/opt/Freebuff/." "${pkgdir}/opt/${pkgname}/"
     rm -f "${pkgdir}/opt/${pkgname}/chrome-sandbox" \
-          "${pkgdir}/opt/${pkgname}/resources/package-type"
+          "${pkgdir}/opt/${pkgname}/resources/package-type" \
+          "${pkgdir}/opt/${pkgname}/resources/app-update.yml"
 
     install -dm755 "${pkgdir}/usr/bin"
     cat > "${pkgdir}/usr/bin/freebuff-desktop" <<'WRAPPER_EOF'
