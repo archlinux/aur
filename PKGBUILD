@@ -6,7 +6,7 @@
 # 通过系统 electron43 运行，与国际版、kimi-work-bin 可并存。
 
 pkgname=kimi-work-cn-bin
-pkgver=3.2.30
+pkgver=3.2.33
 pkgrel=1
 _prefix='/opt/kimi-work-cn'
 pkgdesc='Kimi Work desktop client, mainland China build pinned to the China region'
@@ -30,6 +30,7 @@ source=(
   'kimi-work-cn.desktop'
   'LICENSE'
   'kimi-work-cn-16.png'
+  'kimi-work-cn-22.png'
   'kimi-work-cn-24.png'
   'kimi-work-cn-32.png'
   'kimi-work-cn-48.png'
@@ -43,20 +44,21 @@ noextract=("kimi_${pkgver}.exe")
 sha256sums=(
   '85e9c4268a8ee267755f0f3faa4b7cd957db27d57d0c22d53cb2c691d34f0ec2'
   '817e0d47bca30dfb87aa2e9df40fb94ba1d3704305d2b6b0f2b4359e4ab7e304'
-  '395246a18a64ff70b3a2b65bd9b4ba2cec5a62c1b031ebbb1dbd8be9ba3a9543'
+  'dffdf0621e4a4fa18eeacc20cb7465b0cd90da83f1b703fd900e1616db5730b9'
   '51c1c2a95bc83082315531565fdb240af49967614c6eb098e339ae8594782e6f'
   '45c7624addd5a291ee020b20f7f890608c9291306a9d65905371583636648e41'
   'ab973d8d007cfed09bf051378baf4fd220f545a5533ab5e9269aad8674e7f468'
-  '6a7be599893f4eea75dd72a99e88071c37910f3d2f907c63913fd5f75c3a5407'
-  'df0ea90f26d64bfcaf0df30538077072d85cd84fab4fe149237ad6b3a151ecd4'
-  '192fd3979c12886fecb4fa27e766d8b366c859ea2f19dd7ccc315ca37f8c2526'
-  'a3e53780e93dcf1b0a7833bd0ee8ba0295088477aba0ef91b0dd7ea12785e78a'
-  'db76ae52aa6032ff65e8e85eea5ca7daa7a5f5cb0e2f89c11c9d7aed353e825a'
-  'e1d520e1843929da6ef2e8e34b050b5673501824246188ae703163e54def069a'
-  '3c7318f245a03160c859da344a39cf7f53ad7b54f452822af54e0cf3225071dd'
-  '45774e46306a81675a950e940ebab249aef9128267a561874d8c531e99ce245a'
+  '8bfaa226debe5d2c93c37255c053eebe82f4b1164a71f76662dffdac89386abb'
+  '0cc4736687d61921ad238ce0336f3172a8017e7c19a8de3067e753b01480de43'
+  '4f5453fe90bf6ba870b39bb4049e457e765c9f65ea311dc22b7028cfe85e7d7e'
+  '52e32d5bbdc69204488389e8e765a4278fc5890c3cd609c62951d0aa27db8e32'
+  '34ab529bf563ac54ee50d15faf738cbe7599651ad5efdf25f7f53676fee41cc7'
+  'b088782554b29c477040efc9cc89a140e33efa37783163e7cc91e26818528234'
+  '94432694fb4caf64a8452310088d5b246e2962a7a103ecadadd76d968881ac05'
+  '16f116e8e339461c564e6fcc97b7521995cb07a044504f4cd65442e37cc7eb60'
+  '7d0518c3ae35ebfbd84e59adadb70a4c282a0111ada91a772dd2a125a0d6696b'
 )
-sha256sums_x86_64=('3f04a889f04bf66c44b58b7bf46924a1210762f5339bc290577fe333728a26bc')
+sha256sums_x86_64=('070190f6f56500153f622f033f52b217248db4fab84d37aa6077749d41ec481f')
 
 prepare() {
   local _res="${srcdir}/payload/resources/resources"
@@ -125,8 +127,8 @@ prepare() {
     "${srcdir}/app/out/main/index.js"
   grep -qE '"launcherEnabled": _0x[0-9a-f]+\[("launcherEnabled"|_0x[0-9a-f]+\([0-9]+\))\] === !!\[\],' \
     "${srcdir}/app/out/main/index.js"
-  grep -qF '= "kimi-work-cn.desktop";' \
-    "${srcdir}/app/out/main/index.js"
+  # 3.2.33 删掉了运行时 app.setDesktopName 覆盖，窗口类名只来自 package.json。
+  grep -qF '"desktopName": "kimi-work-cn.desktop"' "${srcdir}/app/package.json"
 
   asar pack "${srcdir}/app" "${srcdir}/app.asar"
 }
@@ -143,7 +145,7 @@ package() {
   install -Dm644 "${srcdir}/kimi-work-cn.desktop" \
     "${pkgdir}/usr/share/applications/kimi-work-cn.desktop"
   local _size
-  for _size in 16 24 32 48 64 128 256 512; do
+  for _size in 16 22 24 32 48 64 128 256 512; do
     install -Dm644 "${srcdir}/kimi-work-cn-${_size}.png" \
       "${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps/kimi-work-cn.png"
   done
