@@ -1,6 +1,6 @@
 pkgbase = glideftp-bin
 	pkgdesc = Desktop FTP/SFTP client
-	pkgver = 1.8.0
+	pkgver = 1.8.1
 	pkgrel = 1
 	url = https://github.com/Quirky1869/GlideFTP
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = glideftp-bin
 	depends = webkit2gtk-4.1
 	provides = glideftp
 	conflicts = glideftp
-	source_x86_64 = glideftp-bin-1.8.0.tar.gz::https://github.com/Quirky1869/GlideFTP/releases/download/v1.8.0/GlideFTP-Linux-v1.8.0.tar.gz
-	sha256sums_x86_64 = 46c90bf5bc89209314c047a1535e0d25610ba998add0e5df40b96d8ddcde0e25
+	source_x86_64 = glideftp-bin-1.8.1.tar.gz::https://github.com/Quirky1869/GlideFTP/releases/download/v1.8.1/GlideFTP-Linux-v1.8.1.tar.gz
+	sha256sums_x86_64 = 36355bbbb7084a5055dd60db3751cd88bb876a0f7ec434212607feff639d1c31
 
 pkgname = glideftp-bin

@@ -1,6 +1,6 @@
 # Maintainer: Quirky1869 <quirky1869@users.noreply.github.com>
 pkgname=glideftp-bin
-pkgver=1.8.0
+pkgver=1.8.1
 pkgrel=1
 pkgdesc="Desktop FTP/SFTP client"
 arch=('x86_64')
@@ -14,7 +14,7 @@ conflicts=('glideftp')
 source_x86_64=(
     "${pkgname}-${pkgver}.tar.gz::https://github.com/Quirky1869/GlideFTP/releases/download/v${pkgver}/GlideFTP-Linux-v${pkgver}.tar.gz"
 )
-sha256sums_x86_64=('46c90bf5bc89209314c047a1535e0d25610ba998add0e5df40b96d8ddcde0e25')
+sha256sums_x86_64=('36355bbbb7084a5055dd60db3751cd88bb876a0f7ec434212607feff639d1c31')
 
 package() {
     install -Dm755 "${srcdir}/GlideFTP"           "${pkgdir}/usr/bin/glideftp"
