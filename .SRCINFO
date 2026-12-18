@@ -1,0 +1,13 @@
+pkgbase = ugreen-ctl
+	pkgdesc = Control UGREEN Bluetooth headphones from Linux (noise control, equalizer, battery)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/delta-whiplash/ugreen-ctl
+	arch = any
+	license = GPL-3.0-only
+	depends = python-dbus
+	depends = python-gobject
+	source = ugreen-ctl-0.1.0.tar.gz::https://github.com/delta-whiplash/ugreen-ctl/archive/v0.1.0.tar.gz
+	sha256sums = 22991566a9161aede9de29b5218b41d42ed789bc9ae64e96ad0615ee833c1f45
+
+pkgname = ugreen-ctl
