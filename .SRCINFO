@@ -1,0 +1,14 @@
+pkgbase = menutray-rs-bin
+	pkgdesc = Application menu in the system tray (GTK4/SNI)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/zsh-ncursed/menutray-rs
+	arch = x86_64
+	license = MIT
+	depends = gtk4
+	depends = librsvg
+	provides = menutray-rs=0.1.0
+	source_x86_64 = menutray-rs-0.1.0-x86_64.tar.gz::https://github.com/zsh-ncursed/menutray-rs/releases/download/v0.1.0/menutray-rs-0.1.0-x86_64.tar.gz
+	sha256sums_x86_64 = d274f399d11e32202d48bf32292cd911b1b609ca3378310f3570c0412328cbb7
+
+pkgname = menutray-rs-bin
