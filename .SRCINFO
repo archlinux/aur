@@ -1,7 +1,7 @@
 pkgbase = tun2proxy
 	pkgdesc = Tunnel (TUN) interface for SOCKS and HTTP proxies
 	pkgver = 0.8.9
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/tun2proxy/tun2proxy
 	arch = x86_64
 	arch = i686

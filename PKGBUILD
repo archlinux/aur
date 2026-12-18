@@ -1,9 +1,9 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from Hy4 flash.
+# Created with assistance from DeepSeek V4.1 Flash.
 
 pkgname=tun2proxy
 pkgver=0.8.9
-pkgrel=1
+pkgrel=2
 pkgdesc="Tunnel (TUN) interface for SOCKS and HTTP proxies"
 url='https://github.com/tun2proxy/tun2proxy'
 arch=('x86_64' 'i686' 'aarch64' 'armv7h')
@@ -33,7 +33,8 @@ check() {
   cd "${pkgname}-${pkgver}"
   export CARGO_HOME="$srcdir/cargo-home"
   export CARGO_TARGET_DIR="$srcdir/cargo-target"
-  cargo test 2>/dev/null || true
+  export RUSTUP_TOOLCHAIN=stable
+  cargo test --release
 }
 
 package() {
