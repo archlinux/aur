@@ -4,7 +4,7 @@
 # Contributor: dylanhall
 
 pkgname=shpool
-pkgver=0.11.7
+pkgver=0.11.8
 pkgrel=1
 pkgdesc='Think tmux, then aim... lower'
 arch=('i686' 'x86_64' 'armv7h' 'aarch64')
@@ -14,7 +14,7 @@ depends=('glibc' 'libgcc')
 makedepends=('cargo')
 checkdepends=('fish' 'less' 'zsh' 'procps-ng')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha512sums=('d8bcb2ea437aed93d3fc5e3ee661969907a888892e87cec1d4d9e78b8c86f3359a0273a4a100d22b1c440505a6dcc0fdd3944a9adc0693bfc8349524c6ad12c2')
+sha512sums=('1397cddb8099992c0bddcbcfc92b8f2b45f962694f02b7a921e35b62d160e77ac09a8f8004e1f324efc58b2772b014f9f15eda3df09b20f92a00fddff36b3cf8')
 
 build() {
   export RUSTUP_TOOLCHAIN=stable
