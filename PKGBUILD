@@ -1,6 +1,6 @@
 # Maintainer: MapleProjects <eportillo898v2@gmail.com>
 pkgname=animaple-bin
-pkgver=2.1.5
+pkgver=2.1.6
 pkgrel=1
 pkgdesc="Anime streaming app — Flutter cross-platform client (prebuilt binary)"
 arch=('x86_64')
@@ -13,7 +13,7 @@ options=('!strip' '!debug')
 source=(
     "$pkgname-$pkgver-$arch.tar.gz::$url/releases/download/v$pkgver/animaple-v$pkgver-linux-$arch.tar.gz"
 )
-sha256sums=('a64c62b05cd1db775c5c3922f48dbd97b9688018965403ed97a8259b9deda854')
+sha256sums=('da654f7eae27dbc9fa884781737eb8f98843210bdcf95b4d2699ba1324a367ad')
 
 package() {
     install -dm755 "$pkgdir/usr/lib/animaple"

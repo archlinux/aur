@@ -1,6 +1,6 @@
 pkgbase = animaple-bin
 	pkgdesc = Anime streaming app — Flutter cross-platform client (prebuilt binary)
-	pkgver = 2.1.5
+	pkgver = 2.1.6
 	pkgrel = 1
 	url = https://github.com/MapleProjects/AniMaple
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = animaple-bin
 	conflicts = animaple-git
 	options = !strip
 	options = !debug
-	source = animaple-bin-2.1.5-x86_64.tar.gz::https://github.com/MapleProjects/AniMaple/releases/download/v2.1.5/animaple-v2.1.5-linux-x86_64.tar.gz
-	sha256sums = a64c62b05cd1db775c5c3922f48dbd97b9688018965403ed97a8259b9deda854
+	source = animaple-bin-2.1.6-x86_64.tar.gz::https://github.com/MapleProjects/AniMaple/releases/download/v2.1.6/animaple-v2.1.6-linux-x86_64.tar.gz
+	sha256sums = da654f7eae27dbc9fa884781737eb8f98843210bdcf95b4d2699ba1324a367ad
 
 pkgname = animaple-bin
