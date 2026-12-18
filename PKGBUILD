@@ -1,7 +1,7 @@
 # Maintainer: Koolaid <hasoy678 at gmail dot com>
 
 pkgname=metrolist-desktop-bin
-pkgver=14.1.0
+pkgver=14.2.0
 pkgrel=1
 pkgdesc="YouTube Music client for desktop (Stable)"
 arch=('x86_64')
@@ -18,7 +18,7 @@ source=(
   'metrolist.png'
 )
 sha256sums=(
-  '30c86547d7f1ae4aa168455ac9bb51a7d6aecab68ccd702b07a3725ec09af03d'
+  '3287edf373718abcc14c3bbe97b5a8cdfc10a7a0281971508b486f0dbbf1b2ff'
   '7e3493f95a180616ce9520273676af5849de2c912471e3e24ae8da08b3391c9e'
   '5b140bb332e5d0dceb4f0ed58f5a634e1c7064b7d267d5816f09f7054f2cad68'
   '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
