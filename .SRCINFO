@@ -1,6 +1,6 @@
 pkgbase = superfar
 	pkgdesc = Dual-pane file manager: Directory Opus workflow, Thunar weight, FAR-style function keys
-	pkgver = 0.9.8
+	pkgver = 0.9.9
 	pkgrel = 1
 	url = https://github.com/crustovsky/superfar
 	arch = x86_64
@@ -15,13 +15,14 @@ pkgbase = superfar
 	depends = hicolor-icon-theme
 	optdepends = gvfs: trash, mounts, network shares, administrator access
 	optdepends = libarchive: open archives as folders, pack into them
+	optdepends = 7zip: open encrypted 7z and rar archives
 	optdepends = tumbler: thumbnails and media previews
 	optdepends = poppler: PDF pages in the preview
 	optdepends = ffmpeg: video and audio in the preview, with sound
 	optdepends = bat: syntax colours in the viewer and the preview
 	optdepends = xdg-terminal-exec: F4 and the command line in your terminal
 	options = !debug
-	source = superfar-0.9.8.tar.gz::https://github.com/crustovsky/superfar/archive/refs/tags/v0.9.8.tar.gz
-	sha256sums = adceaa0f2cc0c6239a4f26a4fe30053cbb7e9713291e97db0c7bf1410edc891c
+	source = superfar-0.9.9.tar.gz::https://github.com/crustovsky/superfar/archive/refs/tags/v0.9.9.tar.gz
+	sha256sums = deddaa593186db68d725a323d7b5ceb9b27fa9468b4b33e70505147a55bab3af
 
 pkgname = superfar
