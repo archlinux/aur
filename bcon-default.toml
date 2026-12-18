@@ -85,13 +85,13 @@ prev_tab = ["ctrl+pageup"]
 #   sudo apt install fonts-firacode fonts-noto-color-emoji fonts-noto-cjk
 
 # =============================================================================
-# LCD Subpixel Rendering (High Quality Text Rendering)
+# Text rendering
 # =============================================================================
-# Default settings are optimized for iTerm2-like sharp rendering.
+# Grayscale avoids colored edges on scaled or rotated displays.
 # These are the built-in defaults - only uncomment if you need to change them.
 #
-# render_mode = "lcd"           # "lcd" (high quality) or "grayscale"
-# lcd_filter = "default"        # Sharp (less blurry than light)
+# render_mode = "grayscale"     # Use "lcd" for LCD subpixel rendering
+# lcd_filter = "default"        # Balanced five-tap filter, or "light" for a sharper three-tap filter
 # lcd_subpixel = "rgb"          # Adjust to match your panel
 # lcd_gamma = 1.15              # Thinner/tighter appearance (1.0-1.25)
 # lcd_stem_darkening = 0.0      # Disabled recommended (for sharpness)
@@ -101,10 +101,10 @@ prev_tab = ["ctrl+pageup"]
 # lcd_hinting = "light"         # Natural curves (recommended)
 #
 # Troubleshooting:
-#   Color fringe appears -> Try lcd_subpixel = "bgr"
+#   Color fringe in LCD mode -> Check lcd_subpixel or use grayscale
 #   Blurry text          -> lcd_gamma = 1.2
 #   Text too thick       -> lcd_gamma = 1.15
-#   Vertical monitor     -> lcd_subpixel = "vrgb" or "vbgr"
+#   Vertical monitor in LCD mode -> lcd_subpixel = "vrgb" or "vbgr"
 
 
 # =============================================================================
@@ -168,6 +168,8 @@ prev_tab = ["ctrl+pageup"]
 # =============================================================================
 # [terminal]
 # scrollback_lines = 10000
+# inherit_cwd = false
+# confirm_close_tab = false
 
 # =============================================================================
 # Keyboard Settings (Optional)
@@ -201,7 +203,8 @@ prev_tab = ["ctrl+pageup"]
 # [display]
 # prefer_external = true    # Prefer external monitors (HDMI/DP) over internal (eDP)
 # auto_switch = true        # Auto-switch to external monitor on hotplug connect
-# resolution = "auto"       # Keep the current mode unless the preferred mode has more pixels.
+# Manual launches default to "current". The bcon@.service login console defaults to "auto".
+# resolution = "auto"       # Use the preferred mode if it has more pixels than the current mode.
 #                           # Or "current", "preferred", "1920x1080", "1920x1080@60".
 #                           # Use physical dimensions before rotation. Restart to apply.
 # rotation = 0              # Display rotation in clockwise degrees: 0, 90, 180, 270

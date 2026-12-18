@@ -1,6 +1,6 @@
 # Maintainer: kay-ws <a3.works@gmail.com>
 pkgname=bcon
-pkgver=1.9.1
+pkgver=1.10.0
 pkgrel=1
 pkgdesc="GPU-accelerated terminal emulator for Linux console (DRM/KMS)"
 arch=('x86_64')
@@ -45,8 +45,8 @@ optdepends=(
 
 source=("bcon-${pkgver}.tar.gz::https://github.com/sanohiro/bcon/archive/refs/tags/v${pkgver}.tar.gz"
         "bcon-default.toml")
-sha256sums=('83d70b21b566ac4c59d7f2ff738d68eef04cfb849c46ee101d088b65bfc3a639'
-            'bb6638795c3a1844a04b202a98f7e112315ecc8031a43f2fb2e163ec949fb094')
+sha256sums=('bc292f81087cb1d11e50956b0483f943a8dbdc61c3e31a8aaa4f90702acb9caf'
+            'ab5ed41d892ed3f4ab50713e2ed773a933c8a9d98c0c78157c5218307b7ca397')
 
 prepare() {
     cd "$srcdir/bcon-$pkgver"
@@ -118,6 +118,9 @@ package() {
     install -Dm755 target/release/bcon   "$pkgdir/usr/bin/bcon"
     install -Dm755 bcon-session          "$pkgdir/usr/bin/bcon-session"
     install -Dm644 bcon@.service         "$pkgdir/usr/lib/systemd/system/bcon@.service"
+    # 1.10.0: bcon@.service names this unit in OnFailure= to bring the
+    # native VT login back once bcon exhausts its start limit.
+    install -Dm644 bcon-recovery@.service "$pkgdir/usr/lib/systemd/system/bcon-recovery@.service"
     install -Dm644 bcon.desktop          "$pkgdir/usr/share/xsessions/bcon.desktop"
     install -Dm644 LICENSE               "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     install -Dm644 "$srcdir/bcon-default.toml" "$pkgdir/etc/bcon/config.toml"
