@@ -1,6 +1,6 @@
 pkgbase = principia
 	pkgdesc = Physics-based sandbox building game.
-	pkgver = 2026.10.22
+	pkgver = 2026.12.18
 	pkgrel = 1
 	url = https://github.com/Bithack/principia/
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = principia
 	depends = sdl3
 	depends = xdg-utils
 	options = !lto
-	source = principia-2026.10.22.tar.gz::https://github.com/Bithack/principia/archive/refs/tags/2026.10.22.tar.gz
-	sha256sums = 077294f53efb958880d4764ef3490dc298b92a230fadb88dba005920d1f27399
+	source = principia-2026.12.18.tar.gz::https://github.com/Bithack/principia/archive/refs/tags/2026.12.18.tar.gz
+	sha256sums = 666e135b381e1f15715055e608d67ed110a4d0f4d777d93f4c15512aafd69a74
 
 pkgname = principia
