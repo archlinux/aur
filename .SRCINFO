@@ -1,6 +1,6 @@
 pkgbase = beeper-bin
 	pkgdesc = The ultimate messaging app
-	pkgver = 4.3.418
+	pkgver = 4.3.446
 	pkgrel = 1
 	epoch = 1
 	url = https://www.beeper.com/beta
@@ -16,7 +16,7 @@ pkgbase = beeper-bin
 	conflicts = beeper-v4-bin
 	options = !strip
 	options = !debug
-	source = Beeper-4.3.418-x86_64.AppImage::https://beeper-desktop.download.beeper.com/builds/Beeper-4.3.418-x86_64.AppImage
-	sha256sums = 3828da53bb2bc3d9fc3243cfe7e266ce0e390dec2b6183e54f68c4e5c6c91236
+	source = Beeper-4.3.446-x86_64.AppImage::https://beeper-desktop.download.beeper.com/builds/Beeper-4.3.446-x86_64.AppImage
+	sha256sums = 140fb9516e9bb86f2eb3dce748aed216828d0d0d50133d3b7718a7d145223684
 
 pkgname = beeper-bin
