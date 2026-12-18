@@ -2,7 +2,7 @@
 
 _pkgname=sing-box
 pkgname=sing-box-extended
-_pkgver="1.14.9-extended-2.7.5"
+_pkgver="1.14.10-extended-2.7.6"
 pkgver="${_pkgver//-/\~}"
 pkgrel=1
 
@@ -14,7 +14,7 @@ license=("LicenseRef-${pkgname}")
 makedepends=('go' 'npm')
 source=("$pkgname-$_pkgver.tar.gz::https://github.com/shtorm-7/sing-box-extended/archive/v$_pkgver.tar.gz"
         "sing-box.rules")
-sha256sums=('937b3246ed1c49a1d3a2193c3e516187e30c9c649a329066dc60c3a84cac5e0f'
+sha256sums=('8ff3b78a11506b6bcec9af4e4c1c813db7bbf01e8520b83f5a0a85e4cbce8df2'
             '1365536e1875043b969e2e18d7313ab7c6f7f9f63387f25506bb04362b44f206')
 conflicts=($_pkgname "$_pkgname-git" "$_pkgname-beta" "$pkgname-bin" )
 depends=("glibc")
