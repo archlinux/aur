@@ -4,7 +4,7 @@
 
 _name=files_antivirus
 pkgname=nextcloud-app-files-antivirus
-pkgver=6.5.0
+pkgver=6.5.1
 pkgrel=1
 pkgdesc="Antivirus app for Nextcloud"
 arch=(any)
@@ -16,8 +16,8 @@ groups=(nextcloud-apps)
 options=(!strip)
 #source=(${pkgname}-${pkgver}.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz)
 source=($pkgname-$pkgver.tar.gz::https://github.com/nextcloud-releases/files_antivirus/releases/download/v$pkgver/files_antivirus-v$pkgver.tar.gz)
-sha256sums=('0bfd9652ac412c8ff8532689fd65f9d0b996d02e1ab28e138479b0841817f6f0')
-b2sums=('b28ed9e8b192f385c390e0f2e63d0ee0f0f7dacbc4e868aecec19cabdfe2e6608314d56bac5b0d2d51a06df4f7eb1adff18502cd3cce6542585873b7879c621f')
+sha256sums=('ac28b1e78f3429a844c4425ec459f55aa7cf8fd461efd2ac6d84faf154d0e7ad')
+b2sums=('3b80d5769c948850d51d16543e02c8bb5ea075d395f5b04f134d71e3add44061d33f95e9b8380fa528a35a45b187e9dcfa44a6c6fd8df290b5956011cd360aac')
 
 # BEGIN boilerplate nextcloud app version clamping, see also other packages in group
 # 1. Call respective function helpers in check() and package() *after* cd'ing to the source directory
