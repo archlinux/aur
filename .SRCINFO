@@ -1,6 +1,6 @@
 pkgbase = edex-de
-	pkgdesc = eDEX-DE — sci-fi desktop shell for Hyprland (Rust + wgpu), with greetd greeter
-	pkgver = 3.3.1
+	pkgdesc = eDEX-DE — sci-fi desktop shell for Hyprland (Rust + wgpu); installs as a session next to your desktop
+	pkgver = 3.4.0
 	pkgrel = 1
 	url = https://github.com/eDEX-OS/eDEX-DE
 	install = edex-de.install
@@ -13,9 +13,6 @@ pkgbase = edex-de
 	makedepends = pkgconf
 	makedepends = vulkan-headers
 	depends = hyprland>=0.55
-	depends = cage
-	depends = greetd
-	depends = greetd-tuigreet
 	depends = libxkbcommon
 	depends = wayland
 	depends = vulkan-icd-loader
@@ -53,9 +50,14 @@ pkgbase = edex-de
 	optdepends = power-profiles-daemon: power profiles
 	optdepends = accountsservice: user account editing
 	optdepends = pavucontrol: advanced audio mixer
-	optdepends = nemo: file manager for SUPER+E
+	optdepends = dolphin: file manager for SUPER+E (ranger is used when missing)
+	optdepends = xdg-desktop-portal-kde: KDE file picker in the eDEX session
+	optdepends = nvidia-prime: run chosen apps on the NVIDIA GPU (hybrid laptops)
+	optdepends = greetd: the eDEX login screen (optional; any display manager works)
+	optdepends = greetd-tuigreet: text fallback for the eDEX login screen
+	optdepends = cage: kiosk compositor that runs the eDEX login screen
 	backup = etc/edex-greeter/greeter.toml
-	source = edex-de-3.3.1.tar.gz::https://github.com/eDEX-OS/eDEX-DE/archive/refs/tags/v3.3.1.tar.gz
-	sha256sums = d624ec9d598ea0cc82ac268b9420ddbc5e05ecedfe82b1a791393e67271a0b05
+	source = edex-de-3.4.0.tar.gz::https://github.com/eDEX-OS/eDEX-DE/archive/refs/tags/v3.4.0.tar.gz
+	sha256sums = 36f176917df73882c07e93dbfd7fb97560b7f79f3c931d8ac692ea84b92abd7b
 
 pkgname = edex-de

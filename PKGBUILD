@@ -1,16 +1,13 @@
 # Maintainer: eDEX-OS <edex-de@github.com>
 pkgname=edex-de
-pkgver=3.3.1
+pkgver=3.4.0
 pkgrel=1
-pkgdesc="eDEX-DE — sci-fi desktop shell for Hyprland (Rust + wgpu), with greetd greeter"
+pkgdesc="eDEX-DE — sci-fi desktop shell for Hyprland (Rust + wgpu); installs as a session next to your desktop"
 arch=('x86_64')
 url="https://github.com/eDEX-OS/eDEX-DE"
 license=('GPL-3.0-only')
 depends=(
     'hyprland>=0.55'
-    'cage'
-    'greetd'
-    'greetd-tuigreet'
     'libxkbcommon'
     'wayland'
     'vulkan-icd-loader'
@@ -51,12 +48,17 @@ optdepends=(
     'power-profiles-daemon: power profiles'
     'accountsservice: user account editing'
     'pavucontrol: advanced audio mixer'
-    'nemo: file manager for SUPER+E'
+    'dolphin: file manager for SUPER+E (ranger is used when missing)'
+    'xdg-desktop-portal-kde: KDE file picker in the eDEX session'
+    'nvidia-prime: run chosen apps on the NVIDIA GPU (hybrid laptops)'
+    'greetd: the eDEX login screen (optional; any display manager works)'
+    'greetd-tuigreet: text fallback for the eDEX login screen'
+    'cage: kiosk compositor that runs the eDEX login screen'
 )
 install=edex-de.install
 backup=('etc/edex-greeter/greeter.toml')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/eDEX-OS/eDEX-DE/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d624ec9d598ea0cc82ac268b9420ddbc5e05ecedfe82b1a791393e67271a0b05')
+sha256sums=('36f176917df73882c07e93dbfd7fb97560b7f79f3c931d8ac692ea84b92abd7b')
 
 build() {
     cd "eDEX-DE-${pkgver}"
@@ -85,7 +87,6 @@ package() {
     install -Dm644 packaging/polkit/50-edex-greeter-power.rules "$pkgdir/usr/share/polkit-1/rules.d/50-edex-greeter-power.rules"
     install -Dm644 packaging/greeter/greeter.toml "$pkgdir/etc/edex-greeter/greeter.toml"
     install -Dm644 packaging/greetd/config.toml "$pkgdir/usr/share/edex-de/greetd/config.toml"
-    install -Dm644 share/skel/hyprland.lua "$pkgdir/etc/skel/.config/hypr/hyprland.lua"
     install -dm755 "$pkgdir/usr/share/edex-de/themes" "$pkgdir/usr/share/edex-de/hypr" \
         "$pkgdir/usr/share/edex-de/backgrounds" "$pkgdir/usr/share/edex-de/skel"
     install -m644 themes/*.toml "$pkgdir/usr/share/edex-de/themes/"
