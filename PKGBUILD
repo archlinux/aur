@@ -15,7 +15,7 @@
 # same version and is what scripts/check-upstream-updates.py reads.
 
 pkgname=apifox-appimage-bin
-pkgver=2.8.55
+pkgver=2.8.58
 pkgrel=1
 pkgdesc='Apifox = Postman + Swagger + Mock + JMeter. API design, debugging, mocking and testing client (official Linux build)'
 arch=('x86_64' 'aarch64')
@@ -65,8 +65,8 @@ noextract=("apifox-${pkgver}-x86_64.zip" "apifox-${pkgver}-aarch64.zip")
 
 source_x86_64=("apifox-${pkgver}-x86_64.zip::https://file-assets.apifox.com/download/Apifox-linux-latest.zip")
 source_aarch64=("apifox-${pkgver}-aarch64.zip::https://file-assets.apifox.com/download/Apifox-linux-arm64-latest.zip")
-sha256sums_x86_64=('2e1e42326dd1193bd0918e213ad1623b3fc41797d9507eeccfcaeccf8c607ec7')
-sha256sums_aarch64=('caca59c104b6a6913d5856fb622af19392fc6936a57865a20116be290e4c8dc0')
+sha256sums_x86_64=('43d5b16dac1b4242da4e39c6d7adf1fb6717da7baf8e6885007f10451868410f')
+sha256sums_aarch64=('e5668b2475b6fcb9d3eba3c970fb7e62e15ccede94304de43f8254e1cc36796d')
 
 pkgver() {
   local _v
