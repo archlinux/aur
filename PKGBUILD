@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=solace-nisshi-bin
-pkgver=0.9.0
+pkgver=0.9.2
 pkgrel=1
 pkgdesc="Apache Kafka compatible broker with S3, PostgreSQL, SQLite, Apache Iceberg and Delta Lake"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/nisshi-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/nisshi-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('45000d791b9a0566caab966801c8ba938f7c3cb8ac77414a17083f4e385c65af')
-sha256sums_aarch64=('e9e6a656e24fd05c141f85916c5947fdcfd7dee63212fc66e0d2aa682d62cdfe')
+sha256sums_x86_64=('b7369352ab61cf5e05322afdedee93bef1eebd84ef015b43ac1abeb2546c8ae3')
+sha256sums_aarch64=('dc3743208c2f8963c4c8ae145ccd5a83969576f975f8f6bbccaf3422adf0e57b')
 
 package() {
   install -Dm755 "./bin/nisshi" "${pkgdir}/usr/bin/nisshi"
