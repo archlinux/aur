@@ -1,0 +1,26 @@
+post_install() {
+  cat <<'EOF'
+==> Alpha Harness is a launcher. Its first start downloads Python and the app
+==> (about 330 MB) into ~/.local/share/AlphaHarness, which takes a few minutes.
+==>
+==> The app inside updates itself from GitHub releases (Settings > Updates).
+==> Updating this package replaces the launcher; the app follows on next start.
+==>
+==> Your data lives in ~/.alpha-harness and ~/.local/share/AlphaHarness.
+==> Removing this package leaves both in place.
+EOF
+}
+
+post_upgrade() {
+  cat <<'EOF'
+==> Quit Alpha Harness from its tray icon and start it again to use the new launcher.
+EOF
+}
+
+post_remove() {
+  cat <<'EOF'
+==> Your data was kept. To remove it too, run:
+    rm -rf ~/.local/share/AlphaHarness  # Python, the app, launcher log
+    rm -rf ~/.alpha-harness             # credentials and Alphas: back up first
+EOF
+}

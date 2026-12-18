@@ -1,0 +1,5 @@
+[alpha-harness]
+source = "github"
+github = "residual-lab/alpha-harness"
+use_latest_release = true
+prefix = "v"
