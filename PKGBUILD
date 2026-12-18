@@ -2,7 +2,7 @@
 
 pkgname=mangatan-bin
 _pkgname=mangatan
-pkgver=1.3.1
+pkgver=1.3.2
 pkgrel=1
 pkgdesc="Read manga and light novels, and watch anime"
 arch=('x86_64')
@@ -60,7 +60,7 @@ sha256sums=(
   'e57f1c320b8cf8798a7d2ff83a6f9e06a33a03585f6e065fea97f1d86db84052'
 )
 sha256sums_x86_64=(
-  '7e83dcebbe224b6548d964036fa8bb5b27ce1cdd61738910d8f369d2b3e98632'
+  '99b877edb3477ccf847086545e0ba34a0a2f790107e6f17020077c4343788949'
 )
 
 package() {
