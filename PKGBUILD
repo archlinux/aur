@@ -1,7 +1,7 @@
 # Maintainer: mensylisir <710080675@qq.com>
 
 pkgname=minimax-code-cn-bin
-pkgver=3.1.24
+pkgver=3.1.27
 pkgrel=1
 _electron=42.11.16
 pkgdesc='MiniMax Code 桌面应用（国内版），非官方 Linux 移植'
@@ -39,6 +39,7 @@ source=(
   'minimax-code-cn.sh'
   'minimax-code-cn.desktop'
   'minimax-code-cn-16.png'
+  'minimax-code-cn-22.png'
   'minimax-code-cn-24.png'
   'minimax-code-cn-32.png'
   'minimax-code-cn-48.png'
@@ -48,7 +49,7 @@ source=(
   'minimax-code-cn-512.png'
 )
 sha256sums=(
-  '6fd09b5ab6fb9a3d99edf3d48fb711b40a2efbc993c1c8351ca7b2d0f8616aef'
+  '4fe1851d3208f1d1fb5bc68eb9f2a7dfaf8d412302c2e8b53d4de166b37da390'
   'e27e9ec78d12edc83c817a1454b706530c000eedd217f65aed2a5d9657ec1be0'
   '4cad5a9290c681202d92bd9e991dc1708b69df4c9c3bdcfd67a9ba1e0bdb2646'
   'c7517f19083ddcb05f276904680eb2b11a6b5ecab778b8e4e5685a6d645b3f60'
@@ -57,18 +58,19 @@ sha256sums=(
   '8cc06e25e29f9c258ee9a09eecd7707c1ea2e99d9e76151e53dbe39f8d6b4a09'
   'a7eb8773af875c30047d8df4c2e63840965ab1a17b173771f07eb65944696ee1'
   '08e05d837c6b3faefdd3e77ac3155c2654392a62d241961bcccc221f3783170a'
-  'dd61dd1df6e71abd7e35b0fb2b474ecf413407b7764d327320c40249ad98dfde'
+  '78f58436860c09a8f17a3f56f2c09e03e522af24e7c7a9b374159965359d496f'
   'ef50b80ae1d55a5f48c94db21cf74c3543723af4e89f85eb9d80c0900b1efdf1'
   'd825e277c4ae5591d66c59bd62159667de1a301f48c88de27423029aeb82d86a'
   '4316795aed0ca546c547698159d41234a6ed5f11570b1259e17858fb50d17fa6'
-  '2a8a49378362677365c64123a51059922fa7cf4b666ace29aaa329391d43dd15'
-  'abbb0dceb0f2b07bdf6bfc1fd185b0467853cd1b8a5b3bd2d0b5243d6f1c1ee7'
-  'c234ea40cd68c8cba06bd2a55f6aec3176a19f0dd1e6e6859d00a77749bd7d03'
-  '1a53606a9d26a97e912136b43c2f46158f2e0f346065e07463fef95791151d7d'
-  '101093e5818d35c743dba1cb1908b23dbf0da06d23aa877442082fe7ae900839'
-  'c53cc64979808fda81639852771083a636846b44a45e9b6ad5909981b9238577'
-  '9e060c65477600c0c88d2bffa2a37e6403a2cbd6aa139f7de039b8163cf15fc3'
-  '244ead13fde7edbd082f4557221027ab9947204ff6a9d8aba0c65764f833b567'
+  'c2351a4e6f4811edb5298bea1c36624950b6c4b89f77738277d33c1fdc270c00'
+  '2290df23922352bed8ecdd76889ced0f73da9a50cbba65f6976b3f3791b276a3'
+  '6e5d1873225707a88f0cf54f498f6eab76e151c177597bd42e21f9b180615765'
+  '27568a7a3e01e5f4c608ec6916b27136b8c7068303f2d69de9d735be614cdb03'
+  '9c257c0fc42a42a717c157dfb84a4322ce161f82e3093b0545f5d555ad29bb8a'
+  'e18ed0ce8bec750eb6ee815f7313417ea1e4bc703415623cb2d4cc02f6d66482'
+  'c9d54f9f3aaeda3f4dee6ffdcb4ddea13204aa37d575adc783c1118466dc02e1'
+  '6d43f09780bb30d6e05498d3f1087b0d0b4d86913ab43b75df6b0116da690dd3'
+  'f6f4197d5453a04a9a61e7393447e7b33b6e017d07c251959c689e4b369d7d49'
 )
 
 noextract=(
@@ -101,8 +103,8 @@ prepare() {
   rm -rf "$srcdir/nsis" "$srcdir/payload"
   # 7z 在部分环境不会自建 -o 指定的输出目录，先显式建好，否则解包以 errno=2 失败。
   install -dm755 "$srcdir/nsis" "$srcdir/payload"
-  7z x -y -o"$srcdir/nsis" "minimax-code-${pkgver}.exe" >/dev/null
-  7z x -y -o"$srcdir/payload" "$srcdir/nsis/\$PLUGINSDIR/app-64.7z" >/dev/null
+  7z x -y -o"$srcdir/nsis" "minimax-code-${pkgver}.exe" >/dev/null || return 1
+  7z x -y -mmt=1 -o"$srcdir/payload" "$srcdir/nsis/\$PLUGINSDIR/app-64.7z" >/dev/null || return 1
   node "$srcdir/patch-region.js" "$srcdir/payload/resources/app.asar" cn
 }
 
@@ -169,7 +171,7 @@ package() {
     "$pkgdir/usr/share/applications/minimax-code-cn.desktop"
 
   local size
-  for size in 16 24 32 48 64 128 256 512; do
+  for size in 16 22 24 32 48 64 128 256 512; do
     install -Dm644 "$srcdir/minimax-code-cn-${size}.png" \
       "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/minimax-code-cn.png"
   done

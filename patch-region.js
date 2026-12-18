@@ -199,7 +199,7 @@ function main() {
   if (mode === 'cn') {
     const envItem = packed.find((i) => i.rel === '.env.local');
     if (!envItem || !envItem.patched) throw new Error('.env.local missing from the payload');
-    if (!envItem.patched.toString('utf8').includes('https://agent.minimax.cn')) {
+    if (!envItem.patched.toString('utf8').includes('NEXT_PUBLIC_DOMAIN_URL="https://code.minimax.cn"')) {
       throw new Error('.env.local is not the mainland build (upstream channel changed)');
     }
   }
