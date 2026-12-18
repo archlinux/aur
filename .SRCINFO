@@ -1,0 +1,20 @@
+pkgbase = coldbench-bin
+	pkgdesc = Bitcoin wallet for hardware signers: Jade, Coldcard and Trezor
+	pkgver = 0.3.2
+	pkgrel = 1
+	url = https://github.com/v0l/coldbench
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	depends = glibc
+	depends = systemd-libs
+	depends = libusb
+	provides = coldbench
+	conflicts = coldbench
+	options = !debug
+	source_x86_64 = coldbench-v0.3.2-x86_64-unknown-linux-gnu.tar.gz::https://github.com/v0l/coldbench/releases/download/v0.3.2/coldbench-v0.3.2-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 256752bf8cb7881ea8140775c2a3dfd2fe63b036ef0842abe585bbf52a766a70
+	source_aarch64 = coldbench-v0.3.2-aarch64-unknown-linux-gnu.tar.gz::https://github.com/v0l/coldbench/releases/download/v0.3.2/coldbench-v0.3.2-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 4fcb56db85e4d198b1b31b964ce8c37afeca0bd2e2c5c0966f992811859f9016
+
+pkgname = coldbench-bin
