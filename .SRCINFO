@@ -1,0 +1,21 @@
+pkgbase = pi-ext-better-render
+	pkgdesc = Streaming-first rich Markdown, code and math rendering for the Pi coding agent TUI
+	pkgver = 0.6.0
+	pkgrel = 1
+	url = https://github.com/JeffeyChou/pi-better-render
+	install = pi-ext-better-render.install
+	arch = x86_64
+	license = MIT
+	makedepends = npm
+	depends = libgcc
+	optdepends = noto-fonts-cjk: CJK text inside formulas, instead of downloading Noto Sans SC/KR on first use
+	optdepends = texlive-bin: TeX fallback (latex and dvipng) for formulas MathJax rejects
+	optdepends = tectonic: alternative TeX fallback engine
+	optdepends = poppler: pdftocairo, required by the tectonic fallback
+	optdepends = npm: Mermaid diagrams, whose renderer is installed on first use
+	options = !strip
+	options = !debug
+	source = pi-better-render-0.6.0.tgz::https://registry.npmjs.org/pi-better-render/-/pi-better-render-0.6.0.tgz
+	sha256sums = 8b31f1f3b7c271fa4b8eef322598496e20053d251c8af166efc979985d2b8550
+
+pkgname = pi-ext-better-render
