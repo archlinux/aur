@@ -1,0 +1,174 @@
+# Reimplements the official NetEase UU Remote Debian maintainer-script work
+# (adapted from uu-remote-official-bin by MareDevi) and prints Hyprland bridge
+# plugin activation instructions.
+#
+# User/machine state (~/.config/Netease/uuyc, ~/.local/share/Netease/uuyc,
+# /var/lib/Netease/uuyc) is preserved on package removal so credentials and
+# device bindings survive reinstalls and Hyprland ABI rebuilds.
+
+_uuyc_dirs() {
+  install -dm755 /var/lib/Netease/uuyc
+  install -dm700 /var/lib/Netease/uuyc/cache
+  install -dm700 /var/lib/Netease/uuyc/ftp_metadata
+  if [[ ! -e /var/lib/Netease/uuyc/install_config.ini ]]; then
+    install -m644 /usr/lib/uuyc/install_config.ini /var/lib/Netease/uuyc/install_config.ini
+  else
+    chmod 644 /var/lib/Netease/uuyc/install_config.ini
+  fi
+
+  install -dm755 /opt/uuyc/log
+  local entry dir mode
+  for entry in \
+    'client 1777' 'client/log 1777' \
+    'server 755' 'server/log 755' \
+    'healthd 755' 'healthd/log 755' \
+    'upgrade 1777' 'upgrade/log 1777' \
+    'service 755' 'service/log 755' \
+    'launcher 1777' 'launcher/log 1777' \
+    'uuyc-cli 1777' 'uuyc-cli/log 1777' \
+    'webview_host 1777' \
+    'wow_helper_plugin 1777' 'wow_helper_plugin/log 1777'
+  do
+    dir=${entry% *}
+    mode=${entry##* }
+    install -dm"$mode" "/opt/uuyc/log/$dir"
+  done
+}
+
+_uuyc_apparmor_configure() {
+  if [[ -x /usr/lib/uuyc/webview-apparmor ]]; then
+    /usr/lib/uuyc/webview-apparmor configure \
+      || printf '%s\n' 'uuyc: AppArmor WebView profile not applied; the webview may fail under restricted user namespaces.' >&2
+  fi
+}
+
+_uuyc_shell_variant() {
+  local version major minor
+  version=$(pacman -Q gnome-shell 2>/dev/null) || return 0
+  version=${version#* }
+  version=${version#*:}
+  version=${version%%-*}
+  major=${version%%.*}
+  minor=${version#*.}; minor=${minor%%.*}
+  [[ $major =~ ^[0-9]+$ && $minor =~ ^[0-9]+$ ]] || return 0
+  if [[ $major -eq 3 && " 28 30 32 34 36 38 " == *" $minor "* ]] \
+     || (( major >= 40 && major <= 44 )); then
+    printf legacy
+  elif (( major >= 45 && major <= 50 )); then
+    printf modern
+  fi
+}
+
+_uuyc_gnome_extension() {
+  local action=$1
+  local root=/usr/lib/uuyc/gnome-drag-monitor
+  local active=/usr/share/gnome-shell/extensions/drag-monitor@uuyc.netease.com
+  local marker="$active/.uuyc-managed-v1"
+  local variant
+  case $action in
+    install)
+      variant=$(_uuyc_shell_variant)
+      if [[ -z $variant ]]; then
+        _uuyc_gnome_extension remove
+        return 0
+      fi
+      if [[ -L $active || -L $marker ]]; then
+        return 0
+      fi
+      if [[ -f $marker ]]; then
+        [[ $(<"$marker") == uuyc-gnome-drag-monitor-v1 ]] || return 0
+      elif [[ -d $active ]] && [[ -n $(ls -A "$active") ]]; then
+        return 0
+      fi
+      install -dm755 /usr/share/gnome-shell/extensions "$active"
+      printf 'uuyc-gnome-drag-monitor-v1\n' > "$marker"
+      chmod 644 "$marker"
+      rm -f "$active/metadata.json"
+      install -m644 "$root/$variant/extension.js" "$active/extension.js"
+      install -m644 "$root/$variant/metadata.json" "$active/metadata.json"
+      ;;
+    remove)
+      [[ -d $active && ! -L $active ]] || return 0
+      [[ -f $marker && ! -L $marker ]] || return 0
+      [[ $(<"$marker") == uuyc-gnome-drag-monitor-v1 ]] || return 0
+      rm -f "$active/extension.js" "$active/metadata.json" "$marker"
+      rmdir "$active" 2>/dev/null || true
+      ;;
+  esac
+}
+
+_uuyc_enable_units() {
+  if [[ -d /run/systemd/system ]]; then
+    systemctl daemon-reload
+    systemctl enable uuyc.socket uuyc.service
+    systemctl start uuyc.socket
+    systemctl start uuyc.service
+  fi
+}
+
+_print_hyprland_setup() {
+  cat <<'EOF'
+==> UU Remote (uuyc) + Hyprland bridge plugin installed!
+    Plugin path: /usr/lib/uuyc-hyprland-bridge/uuyc-hyprland-bridge.so
+
+    Enable the Hyprland plugin:
+      1) Standard ~/.config/hypr/hyprland.conf:
+           plugin = /usr/lib/uuyc-hyprland-bridge/uuyc-hyprland-bridge.so
+
+      2) Omarchy ~/.config/hypr/hyprland.lua:
+           hl.plugin.load("/usr/lib/uuyc-hyprland-bridge/uuyc-hyprland-bridge.so")
+
+      3) Load immediately in the current session:
+           hyprctl plugin load /usr/lib/uuyc-hyprland-bridge/uuyc-hyprland-bridge.so
+
+    Then launch `uuyc` (网易UU远程) as your normal desktop user.
+    Note: Rebuild this package after any `hyprland` version upgrade so the C++
+    plugin matches Hyprland's exact ABI hash, then run `hyprctl reload`.
+EOF
+}
+
+post_install() {
+  _uuyc_dirs
+  _uuyc_apparmor_configure
+  _uuyc_gnome_extension install
+  _uuyc_enable_units
+  _print_hyprland_setup
+}
+
+pre_upgrade() {
+  if [[ -d /run/systemd/system ]]; then
+    systemctl stop uuyc.socket uuyc.service 2>/dev/null || true
+  fi
+  if [[ -x /opt/uuyc/bin/Upgrade ]]; then
+    /opt/uuyc/bin/Upgrade stop-clients || true
+  fi
+}
+
+post_upgrade() {
+  _uuyc_dirs
+  _uuyc_apparmor_configure
+  _uuyc_gnome_extension install
+  _uuyc_enable_units
+  printf '%s\n' '==> uuyc + uuyc-hyprland-bridge upgraded. Run `hyprctl reload` in your Hyprland session to reload the plugin.'
+}
+
+pre_remove() {
+  if [[ -x /usr/lib/uuyc/webview-apparmor ]]; then
+    /usr/lib/uuyc/webview-apparmor remove || true
+  fi
+  _uuyc_gnome_extension remove
+  if [[ -d /run/systemd/system ]]; then
+    systemctl stop uuyc.socket uuyc.service 2>/dev/null || true
+    systemctl disable uuyc.socket uuyc.service 2>/dev/null || true
+  fi
+  if [[ -x /opt/uuyc/bin/Upgrade ]]; then
+    /opt/uuyc/bin/Upgrade stop-clients || true
+  fi
+}
+
+post_remove() {
+  if [[ -d /run/systemd/system ]]; then
+    systemctl daemon-reload
+  fi
+  rmdir /opt/uuyc/log 2>/dev/null || true
+}
