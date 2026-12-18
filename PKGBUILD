@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=puls-bin
-pkgver=0.10.0
+pkgver=0.10.1
 pkgrel=1
 pkgdesc="System monitoring and management tool"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/puls-${pkgver}-x86_64-linux-musl.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/puls-${pkgver}-aarch64-linux-musl.tar.gz")
-sha256sums_x86_64=('d0cbf42376fc9c78b48fc908c9e8828b3ba6751de1f03eefc4afb4d385eded2b')
-sha256sums_aarch64=('961de6da774d300016c50b17864d306cc3bd0e3ed8ebb20aafa53709d4d54773')
+sha256sums_x86_64=('f1d0d525480119f038d9353d1b14e307e1fa4991588b1adc7a6fbe50f5c60f0b')
+sha256sums_aarch64=('58e200ab9ea97c81837a6a500236ba5c6bec1c249edb2bd91155b9b0dcf0374a')
 
 package() {
   install -Dm755 "puls" "${pkgdir}/usr/bin/puls"
