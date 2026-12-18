@@ -1,6 +1,6 @@
 # Maintainer: Yousef Alharbi <yo2w86@gmail.com>
 pkgname=nmrs-tui
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="A fast Vim-friendly NetworkManager TUI built in Rust."
 arch=('x86_64')
@@ -12,7 +12,7 @@ makedepends=('rust')
 source=(
   "$pkgname-$pkgver.tar.gz::https://github.com/y2w8/nmrs-tui/archive/refs/tags/v$pkgver.tar.gz"
 )
-sha256sums=('f29f6cf916da082dd5edb8d0f8b9f8d1674e35a0e9922785bb50dde2e4513ad6')
+sha256sums=('6d557d13c04313e32aff33eecfc19224c59f1594f75318988526f6e82674f6ce')
 
 prepare() {
     cd "$pkgname-$pkgver"
