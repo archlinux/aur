@@ -1,0 +1,13 @@
+pkgbase = pi-ext-bash-diff
+	pkgdesc = Diff of what each Bash command actually changed, for the Pi coding agent
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/lruijsink/pi-bash-diff
+	install = pi-ext-bash-diff.install
+	arch = any
+	license = MIT
+	depends = git
+	source = pi-bash-diff-0.1.1.tgz::https://registry.npmjs.org/pi-bash-diff/-/pi-bash-diff-0.1.1.tgz
+	sha256sums = 7a0043923336acff2c29e630429c2fb3c5ade5d0884d5ef38a68b9f8ec7b9347
+
+pkgname = pi-ext-bash-diff
