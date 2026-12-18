@@ -1,0 +1,22 @@
+pkgbase = capture-lite
+	pkgdesc = Lightweight Linux screen recorder (GTK4/libadwaita)
+	pkgver = 0.1
+	pkgrel = 1
+	url = https://github.com/Real-Yash/capture
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	depends = gtk4
+	depends = libadwaita
+	depends = ffmpeg
+	depends = pipewire
+	depends = pipewire-pulse
+	optdepends = wf-recorder: Wayland fallback recorder when ffmpeg lacks PipeWire support
+	optdepends = xdg-desktop-portal: Wayland screencast portal
+	optdepends = xdg-desktop-portal-hyprland: Hyprland portal backend
+	optdepends = slurp: region selection helpers
+	optdepends = grim: screenshot helpers
+	source = capture-lite-0.1.tar.gz::https://github.com/Real-Yash/capture/archive/refs/tags/v0.1.tar.gz
+	sha256sums = c3f2455bb939450c2ad6a1174a153b95984cf53c140af343b4ab5ae30c44f571
+
+pkgname = capture-lite
