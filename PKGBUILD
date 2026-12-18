@@ -1,7 +1,7 @@
 # Maintainer: Kenneth Shaw <kenshaw at gmail dot com>
 
 pkgname=iv-cli-bin
-pkgver=0.24.4
+pkgver=0.24.5
 pkgrel=1
 pkgdesc='A command-line image viewer using terminal graphics (Sixel, iTerm, Kitty)'
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source_x86_64=("$url/releases/download/v$pkgver/iv-$pkgver-linux-amd64.tar.bz2")
 source_aarch64=("$url/releases/download/v$pkgver/iv-$pkgver-linux-arm64.tar.bz2")
 
 sha256sums=('248db97f8259d10de5cf0d8e1ea451dd502939ba9fa0ceaaa6e137d92321347c')
-sha256sums_x86_64=('1720863d29e82f7837387f2cca412dab3801ede2fbbcfe9bea01ef68f9fc694d')
-sha256sums_aarch64=('78788a1747310d69036ab33d6b0b4bb612106caf53557aba72c761842ed3f436')
+sha256sums_x86_64=('c9bbd0437d203d6b69b9f1e81675081821fbd0a545d270814a150836b238656b')
+sha256sums_aarch64=('478c90309a401a977edbe7e891a79a3d548ae168b36d8b3486377b55eed33742')
 
 check() {
     ./iv --version
