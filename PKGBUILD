@@ -1,6 +1,6 @@
 # Maintainer: alex3236 <me@alex3236.moe>
 pkgname=genoffice-bin
-pkgver=0.14.953
+pkgver=0.14.1121
 pkgrel=1
 pkgdesc="Free, open-source AI office suite: docs, sheets, slides, PDF and markdown editors"
 arch=('x86_64')
@@ -27,7 +27,7 @@ optdepends=(
   'libappindicator: tray icon support'
 )
 source=("https://github.com/genspark-ai/genoffice/releases/download/v${pkgver}/genoffice_${pkgver}_amd64.deb")
-sha256sums=('85772c3021e65978f78df62b80a0829a6c92ce2af630db2c9278f787960c3e18')
+sha256sums=('921a04b8a7ab02ede2860ee7e275a95db8755b79b0c595429ff0576367305abe')
 
 package() {
   cd "$srcdir"
