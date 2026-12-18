@@ -1,6 +1,6 @@
 pkgbase = gophertube
 	pkgdesc = Minimal terminal YouTube client
-	pkgver = 3.0.0
+	pkgver = 3.0.1
 	pkgrel = 1
 	url = https://github.com/KrishnaSSH/GopherTube
 	arch = x86_64
@@ -16,7 +16,7 @@ pkgbase = gophertube
 	optdepends = ffmpeg: merge video and audio when downloading
 	options = !lto
 	options = !debug
-	source = gophertube-3.0.0.tar.gz::https://github.com/KrishnaSSH/GopherTube/archive/refs/tags/v3.0.0.tar.gz
-	sha256sums = 9add3b3530756f8b0636c869fe0dffdd27aff82e6babcf3155a37e16b1f79c69
+	source = gophertube-3.0.1.tar.gz::https://github.com/KrishnaSSH/GopherTube/archive/refs/tags/v3.0.1.tar.gz
+	sha256sums = 29f5a551a0bc30050f04f68a927badc0e081cd2b65e0b3a42809bfdc1b63bf5f
 
 pkgname = gophertube
