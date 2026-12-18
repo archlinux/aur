@@ -1,0 +1,23 @@
+pkgbase = movo-bin
+	pkgdesc = Wayland client for HDRezka (prebuilt)
+	pkgver = 0.7.2
+	pkgrel = 1
+	url = https://github.com/sachesi/movo
+	arch = x86_64
+	license = GPL-3.0-only
+	depends = fontconfig
+	depends = libpipewire
+	depends = libxkbcommon
+	depends = openh264
+	depends = hicolor-icon-theme
+	depends = gcc-libs
+	depends = glibc
+	optdepends = mpv: optional external player
+	optdepends = vulkan-icd-loader: client-side rendering on Wayland
+	optdepends = meridian-picture-loader: decode poster images
+	provides = movo
+	conflicts = movo
+	source = movo-0.7.2-1-x86_64.pkg.tar.zst::https://github.com/sachesi/movo/releases/download/v0.7.2/movo-0.7.2-1-x86_64.pkg.tar.zst
+	sha256sums = 3bfca726908e9546ea58a6b4a18824d72b4dfdaaedad50c33c41502ea54838dc
+
+pkgname = movo-bin
