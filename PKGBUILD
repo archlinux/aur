@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=dotenv-diff
-pkgver=3.6.1
+pkgver=3.6.2
 pkgrel=1
 pkgdesc="Check .env files against environment variable usage in a codebase"
 arch=('any')
@@ -11,7 +11,7 @@ depends=('nodejs')
 makedepends=('npm')
 source=("${pkgname}-${pkgver}.tgz::https://registry.npmjs.org/dotenv-diff/-/dotenv-diff-${pkgver}.tgz")
 noextract=("${pkgname}-${pkgver}.tgz")
-sha256sums=('61c5f12f3690d5dbdd14b6f789878505e9a2ebe1bd4d228331b05d345d3c5023')
+sha256sums=('e462046e58d432ea33ec3884647817a57347d8841365a44e4027187cba730393')
 
 package() {
   npm install -g --cache "${srcdir}/npm-cache" --prefix "${pkgdir}/usr" "${srcdir}/${pkgname}-${pkgver}.tgz"
