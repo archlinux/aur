@@ -1,0 +1,53 @@
+Submodule moonray/hydra/hdMoonray contains modified content
+diff --git a/moonray/hydra/hdMoonray/plugin/hd_moonray/RendererPlugin.cc b/moonray/hydra/hdMoonray/plugin/hd_moonray/RendererPlugin.cc
+index d6f8220..3bb9159 100644
+--- a/moonray/hydra/hdMoonray/plugin/hd_moonray/RendererPlugin.cc
++++ b/moonray/hydra/hdMoonray/plugin/hd_moonray/RendererPlugin.cc
+@@ -35,7 +35,13 @@ public:
+         delete renderDelegate;
+     }
+ 
+-#if HD_API_VERSION >= 97
++#if HD_API_VERSION >= 103
++    bool IsSupported(
++        HdRendererCreateArgsSchema const &rendererCreateArgs,
++        std::string *reasonWhyNot = nullptr) const override {
++        return true;
++    }
++#elif HD_API_VERSION >= 97
+     bool IsSupported(
+         HdContainerDataSourceHandle const &rendererCreateArgs,
+         std::string *reasonWhyNot = nullptr) const override {
+diff --git a/moonray/hydra/hdMoonray/plugin/hd_moonray_debug/RendererPlugin.cc b/moonray/hydra/hdMoonray/plugin/hd_moonray_debug/RendererPlugin.cc
+index dff439f..261a732 100644
+--- a/moonray/hydra/hdMoonray/plugin/hd_moonray_debug/RendererPlugin.cc
++++ b/moonray/hydra/hdMoonray/plugin/hd_moonray_debug/RendererPlugin.cc
+@@ -38,7 +38,13 @@ public:
+         delete renderDelegate;
+     }
+ 
+-#if HD_API_VERSION >= 97
++#if HD_API_VERSION >= 103
++    bool IsSupported(
++        HdRendererCreateArgsSchema const &rendererCreateArgs,
++        std::string *reasonWhyNot = nullptr) const override {
++        return true;
++    }
++#elif HD_API_VERSION >= 97
+     bool IsSupported(
+         HdContainerDataSourceHandle const &rendererCreateArgs,
+         std::string *reasonWhyNot = nullptr) const override {
+Submodule moonray/scene_rdl2 contains modified content
+diff --git a/moonray/scene_rdl2/lib/render/util/IndexableArray.h b/moonray/scene_rdl2/lib/render/util/IndexableArray.h
+index 3b0c6b5..b5a1724 100644
+--- a/moonray/scene_rdl2/lib/render/util/IndexableArray.h
++++ b/moonray/scene_rdl2/lib/render/util/IndexableArray.h
+@@ -55,7 +55,7 @@ public:
+     // vector), but we can still look the index up in constant time.
+     //
+     // We use two containers for bidirectional lookup.
+-    typedef std::unordered_multimap<typename hasher::result_type, int32_t>  map_type;
++    typedef std::unordered_multimap<std::size_t, int32_t>  map_type;
+     typedef T                                                               value_type;
+     typedef typename container_type::allocator_type                         allocator_type;
+     typedef typename container_type::size_type                              size_type;
