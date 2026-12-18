@@ -1,6 +1,6 @@
 # Maintainer: MeoArch <https://github.com/QwQdoge>
 pkgname=omnistore-bin-beta
-pkgver=0.2.1beta2
+pkgver=0.2.1beta3
 pkgrel=1
 pkgdesc="OmniStore software manager for MeoArch (Beta channel)"
 arch=('x86_64')
@@ -13,21 +13,21 @@ makedepends=('patchelf')
 optdepends=('meo-release: shared MeoArch application catalog and channel integration'
             'meo-account>=0.1.0-8: system AI connections and remembered catalog consent'
             'flatpak: install applications from Flatpak remotes')
-provides=('omnistore' 'omnistore-bin=0.2.1beta2')
+provides=('omnistore' 'omnistore-bin=0.2.1beta3')
 conflicts=('omnistore' 'omnistore-git' 'omnistore-bin')
-source=('omnistore-linux-x64.tar.gz::https://github.com/QwQdoge/OmniStore/releases/download/v0.2.1-beta.2/omnistore-linux-x64.tar.gz'
+source=('43f977d819c03b33dce57110435b225277a96904::https://codeload.github.com/QwQdoge/OmniStore/tar.gz/43f977d819c03b33dce57110435b225277a96904'
         'org.meo.OmniStore.json'
         'omnistore.desktop'
         'verify_release_exporter_contract.py::https://raw.githubusercontent.com/QwQdoge/OmniStore/64c861ccafa067e77efb67df11598cd0ec6862a0/verify_release_exporter_contract.py')
-sha256sums=('1aa3f1ced0ae4422b784da6e4d583c048dcb29c6e329dba06234ad0dce6ec364'
+sha256sums=('f9fb1b9adce5780d7357dea4a9a6321202696f997e603dc8d3245d7c0e8d5f86'
             'bb9f5e8267d2106ffed2927047df4dc0a2037a65c5b50002b51a2cf213484e1d'
             '50279aede8e00311980b46812ef4eaaf2ca33b8100d9bbb5850c9017a3df1904'
             'd4b7694e512898a32907be3a4fdf76ffba994b001ae2c957c0533b31b59c0773')
-noextract=('omnistore-linux-x64.tar.gz')
+noextract=('43f977d819c03b33dce57110435b225277a96904')
 
 prepare() {
   mkdir -p "$srcdir/release_bundle"
-  bsdtar -xf "$srcdir/omnistore-linux-x64.tar.gz" -C "$srcdir/release_bundle"
+  bsdtar -xf "$srcdir/43f977d819c03b33dce57110435b225277a96904" -C "$srcdir/release_bundle"
   test -x "$srcdir/release_bundle/backends/python_server"
   test -x "$srcdir/release_bundle/omnistore-native"
   test -f "$srcdir/release_bundle/data/systemd/user/omnistore-task.service"
