@@ -1,7 +1,7 @@
 # Maintainer: yum13241 <coolcrew45 at disroot dot org>
 
 pkgname=pineconemc
-pkgver=11.1.2
+pkgver=12.0.0
 _pkgver=${pkgver}
 pkgrel=1
 pkgdesc="Prism Launcher fork with integrated support for Ely.by accounts"
@@ -26,7 +26,7 @@ build()
 {
 	export PATH="/usr/lib/jvm/java-8-temurin/bin:$PATH"
 	cd PineconeMC-${_pkgver}
-	cmake -DCMAKE_INSTALL_PREFIX=/usr --preset linux
+	cmake -DCMAKE_INSTALL_PREFIX=/usr --preset default
 	cmake --build build --config Release -j$(nproc)
 }
 
