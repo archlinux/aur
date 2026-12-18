@@ -2,7 +2,7 @@
 # Maintainer: AnDee
 
 pkgname=asgardex-appimage
-pkgver=1.47.2
+pkgver=1.48.0
 pkgrel=1
 pkgdesc="Professional Multi-Chain Trading Platform"
 arch=('x86_64')
@@ -19,7 +19,7 @@ noextract=("$_appimage")
 options=('!strip')
 
 _msgurl="$url/download/v$pkgver/msg${pkgver//./}.asc"
-sha256sums=('9177bb721bc1328d8355b041b4065ab20ccdbe3f8c2082c2ec3b667c38bed13e')
+sha256sums=('44e1bfff0111f17f2bcadd4132a45727a1d6509ab208578126e126bc64b2c85c')
 
 verify() {
     curl -L -o signedmsg.txt $_msgurl
