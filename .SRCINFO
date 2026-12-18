@@ -1,6 +1,6 @@
 pkgbase = beluga-bin
 	pkgdesc = File manager written with plain GTK 4, a rewrite of KDE Dolphin without Qt or KDE Frameworks (prebuilt)
-	pkgver = 1.4.3
+	pkgver = 1.4.4
 	pkgrel = 1
 	url = https://github.com/TheElevatedOne/beluga
 	arch = x86_64
@@ -17,13 +17,16 @@ pkgbase = beluga-bin
 	optdepends = udisks2: drives and partitions in the Places panel
 	optdepends = tumbler: previews of videos and documents
 	optdepends = gvfs: network locations such as sftp:// and smb://
+	optdepends = gvfs-mtp: phones and players (MTP) under Devices
+	optdepends = gvfs-gphoto2: cameras and phones in photo mode (PTP) under Devices
+	optdepends = gvfs-afc: iPhones and iPads under Devices
 	optdepends = xdg-desktop-portal: Beluga as the file chooser of other programs
 	optdepends = polkit: View › Act as Administrator (with a polkit agent)
-	provides = beluga=1.4.3
+	provides = beluga=1.4.4
 	conflicts = beluga
 	options = !debug
 	options = !strip
-	source_x86_64 = https://github.com/TheElevatedOne/beluga/releases/download/1.4.3/beluga-1.4.3-linux-x86_64.tar.gz
-	sha256sums_x86_64 = aa4806e325c6576b0ee3cb5a05385bfda9daf2da2bf271178c9498a11c0c61fb
+	source_x86_64 = https://github.com/TheElevatedOne/beluga/releases/download/1.4.4/beluga-1.4.4-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 4b244df75adf5b083f1ff6897a23e6ecdc9afae3ec86dcbd3519589d7f99dad2
 
 pkgname = beluga-bin

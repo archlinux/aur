@@ -2,7 +2,7 @@
 
 pkgname=beluga-bin
 _pkgname=beluga
-pkgver=1.4.3
+pkgver=1.4.4
 pkgrel=1
 pkgdesc='File manager written with plain GTK 4, a rewrite of KDE Dolphin without Qt or KDE Frameworks (prebuilt)'
 arch=('x86_64')
@@ -12,6 +12,9 @@ depends=('gcc-libs' 'glibc' 'glib2' 'gtk4' 'gdk-pixbuf2' 'pango' 'cairo' 'libarc
 optdepends=('udisks2: drives and partitions in the Places panel'
             'tumbler: previews of videos and documents'
             'gvfs: network locations such as sftp:// and smb://'
+            'gvfs-mtp: phones and players (MTP) under Devices'
+            'gvfs-gphoto2: cameras and phones in photo mode (PTP) under Devices'
+            'gvfs-afc: iPhones and iPads under Devices'
             'xdg-desktop-portal: Beluga as the file chooser of other programs'
             'polkit: View › Act as Administrator (with a polkit agent)')
 provides=("beluga=$pkgver")
@@ -20,7 +23,7 @@ conflicts=('beluga')
 options=('!debug' '!strip')
 # Release tags have no "v" prefix. Run updpkgsums after the release is published.
 source_x86_64=("$url/releases/download/$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
-sha256sums_x86_64=('aa4806e325c6576b0ee3cb5a05385bfda9daf2da2bf271178c9498a11c0c61fb')
+sha256sums_x86_64=('4b244df75adf5b083f1ff6897a23e6ecdc9afae3ec86dcbd3519589d7f99dad2')
 
 package() {
   cd "$_pkgname-$pkgver-linux-$CARCH"
