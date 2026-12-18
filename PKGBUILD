@@ -1,8 +1,8 @@
 # Maintainer: Milad Alizadeh (git@mil.ad)
 _pkgname=sioyek
 pkgname="${_pkgname}-supernote"
-pkgver=r2097.19c614bb
-pkgrel=2
+pkgver=r2112.426f2d29
+pkgrel=1
 pkgdesc="A PDF viewer designed for reading research papers and technical books with Supernote .mark file support."
 arch=("x86_64" "i686" "aarch64" "armv7h" "armv6h")
 url="https://github.com/mil-ad/sioyek"
@@ -10,15 +10,15 @@ license=("GPL3")
 # mupdf is vendored: its SONAME encodes the minor version (libmupdf.so.28.3),
 # so every system mupdf point release breaks a dynamically linked sioyek.
 # Run ./update-mupdf.sh to pick up mupdf security fixes.
-_mupdfver=1.28.4
+_mupdfver=1.28.7
 depends=(qt6-wayland qt6-speech qt6-declarative qt6-svg sqlite3 zlib harfbuzz)
 makedepends=("cmake" "git" "qt6-tools")
 provides=("sioyek")
 conflicts=("sioyek-git" "sioyek")
-source=("git+https://github.com/mil-ad/sioyek.git#branch=feature/add-supernote-mark-support"
+source=("git+https://github.com/mil-ad/sioyek.git#branch=milad-fork"
         "https://mupdf.com/downloads/archive/mupdf-${_mupdfver}-source.tar.gz")
 sha512sums=('SKIP'
-            '74c697fdfef8068f69fc61e9018d03fc29325f7f09e36b755e0218d0027c3ebe5d7bb3075a31a3be7dba4088380b3f638d877a0b1cadfc1ea8bb17b18667f4ed')
+            '525f1fb4e1a6f0e3c333fadfa4dc96ea68fd4b4fe69d667cda2247146bdbd9a3a2b0b4e550c7f773a5901523d52044b6da4bd6e0b9597e92bf87b9823d0407c0')
 
 pkgver() {
   cd "${srcdir}/${_pkgname}"
@@ -36,24 +36,19 @@ build() {
 
   # As upstream's build_linux.sh, minus the apps sioyek doesn't need
   # (dropping them also keeps libX11/freeglut out of makedepends).
-  # Default build=release puts the .a files in mupdf/build/release.
+  # Default build=release puts the .a files in mupdf/build/release, which
+  # is where the fork's CMakeLists.txt looks for them.
   make -C "${srcdir}/${_pkgname}/mupdf" \
     USE_SYSTEM_HARFBUZZ=yes \
     HAVE_X11=no \
     HAVE_GLUT=no \
     -j"$(nproc)" \
-    libs
+    libs libmupdf-threads
 
-  # CMakeLists.txt adds the mupdf link dir only on APPLE, never names
-  # mupdf-third, and references ${HARFBUZZ_LIBRARIES} without ever setting it
-  # -- all three are needed to resolve libmupdf.a's undefined symbols.
-  # CMAKE_CXX_STANDARD_LIBRARIES puts them last, as static linking requires.
   cmake -B build -S "${srcdir}/${_pkgname}" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_PREFIX_PATH=/usr/lib/cmake/Qt6 \
-    -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=TRUE \
-    -DCMAKE_EXE_LINKER_FLAGS="-L${srcdir}/${_pkgname}/mupdf/build/release" \
-    -DCMAKE_CXX_STANDARD_LIBRARIES="-lmupdf-third $(pkg-config --libs harfbuzz)"
+    -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=TRUE
   cmake --build build
 
   # Vendoring is pointless if we ship a binary that still needs system mupdf.
