@@ -11,7 +11,7 @@ _basalt_models=all
 _prefix=/usr/lib/basalt
 
 pkgname=basalt-inference
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='Local inference engine optimized for NVIDIA Blackwell (sm_120)'
 arch=(x86_64)
@@ -19,16 +19,18 @@ url='https://github.com/jesdga95/basalt'
 license=(MIT)
 depends=(cuda python)
 optdepends=('ffmpeg: video input')
-makedepends=(git cmake ninja uv)
+makedepends=(cmake ninja uv)
 conflicts=(basalt-inference-git)
 install=basalt-inference.install
-source=("basalt::git+https://github.com/jesdga95/basalt.git#tag=v$pkgver"
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         basalt-inference.service)
-sha256sums=('SKIP'
+sha256sums=('f4e063a2297a0a53051f456966b6353409496c1eb0dc5b8528dbcbb797a4757a'
             'fe5fd2d9ce5edc62f0fd85db012b515f37086b4d2fc68a29bc89d6f7c6f708ff')
 
 build() {
-	cd basalt
+	cd "basalt-$pkgver"
+	# upstream stamps the binaries with `git rev-parse HEAD`, which would find the packaging repo around $srcdir
+	export GIT_CEILING_DIRECTORIES="$srcdir"
 	# makepkg under sudo (AUR helpers) loses CUDA_PATH and /opt/cuda/bin, and CMake only searches /usr/local/cuda
 	local cuda_root="${CUDAToolkit_ROOT:-${CUDA_PATH:-/opt/cuda}}"
 	export CUDAToolkit_ROOT="$cuda_root"
@@ -49,7 +51,7 @@ build() {
 }
 
 package() {
-	cd basalt
+	cd "basalt-$pkgver"
 	# upstream has no install() rules, the binaries land in the source tree's bin/
 	install -d "$pkgdir/usr/bin"
 	for b in basalt basalt-bench basalt-vision; do
@@ -67,7 +69,7 @@ package() {
 	install -Dm644 pyproject.toml "$pkgdir$_prefix/pyproject.toml"
 	install -m644 uv.lock "$pkgdir$_prefix/uv.lock"
 	UV_PROJECT_ENVIRONMENT="$pkgdir$_prefix/.venv" \
-		uv sync --locked --project "$srcdir/basalt" --python /usr/bin/python3 --python-preference only-system
+		uv sync --locked --project "$srcdir/basalt-$pkgver" --python /usr/bin/python3 --python-preference only-system
 	# the venv scripts bake the build-time path into their shebangs and VIRTUAL_ENV lines
 	find "$pkgdir$_prefix/.venv/bin" -type f -exec sed -i "s|$pkgdir/|$_prefix/|g" {} +
 
