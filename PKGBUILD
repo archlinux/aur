@@ -112,7 +112,7 @@ prepare() {
 		--exec="${pkgname} %U"
 	_ensure_local_nvm
 	_set_electron_build_env
-	_set_npm_build_env
+	_set_yarn_build_env
 	jq --arg ver "${SYSTEM_ELECTRON_VERSION}" '.devDependencies.electron = $ver' package.json > package.json.tmp && mv package.json.tmp package.json
 	export NODE_ENV=development
 	yarn install
@@ -121,7 +121,7 @@ build() {
 	cd "$(_get_project_dir)"
 	_ensure_local_nvm
 	_set_electron_build_env
-	_set_npm_build_env
+	_set_yarn_build_env
 	export NODE_ENV=production
 	yarn electron-builder --linux dir -c.electronDist="${ELECTRON_DIST}"
 	_app_dir="$(_get_app_dir)"
