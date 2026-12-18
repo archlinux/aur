@@ -1,6 +1,6 @@
 pkgbase = quectop-hub-git
 	pkgdesc = Dashboard and data collector for quectop probes
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/toxdes/quectop
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = quectop-hub-git
 	makedepends = bun
 	makedepends = python
 	depends = quectop
-	provides = quectop-hub=0.1.0
+	provides = quectop-hub=0.2.0
 	conflicts = quectop-hub
 	source = git+https://github.com/toxdes/quectop.git#branch=main
 	sha256sums = SKIP
