@@ -6,7 +6,7 @@
 
 pkgname=discord-ptb
 _pkgname=DiscordPTB
-pkgver=1.0.235
+pkgver=1.0.236
 pkgrel=1
 pkgdesc="All-in-one voice and text chat for gamers - public test build"
 arch=('x86_64')
@@ -19,7 +19,7 @@ optdepends=('libpulse: PulseAudio support'
 source=("https://dl-ptb.discordapp.net/apps/linux/$pkgver/$pkgname-$pkgver.tar.gz"
         "LICENSE-$pkgver.html::https://discordapp.com/terms"
         "OSS-LICENSES-$pkgver.html::https://discordapp.com/licenses")
-sha512sums=('3292e14bc1246d44ec80cddf1f1f0ecd1f189aac822d8d76ed35a71ec5029aa652a1572ab2ddff27d8a6f991319eb9705ec1e44380fd69b80db4214fe33e5f71'
+sha512sums=('04c265aeee205351e0e83af2b8004c3754a0bd5ab4f0ef3acc79ba732f74d7bde7e21a2f812378df4fdab491fbb49a02fbcb2523d65edfb32c9fdec406eee933'
             'SKIP'
             'SKIP')
 
