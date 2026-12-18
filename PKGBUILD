@@ -1,7 +1,7 @@
 # Maintainer: Myle <contact@myleapp.fr>
 # Written by the release workflow of github.com/myleapp/api (packaging/aur/PKGBUILD.in): do not edit here.
 pkgname=myle-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Command-line tool for the Myle API"
 arch=('x86_64' 'aarch64')
@@ -12,8 +12,8 @@ conflicts=('myle')
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/myleapp/api/releases/download/v${pkgver}/myle-${pkgver}-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("https://github.com/myleapp/api/releases/download/v${pkgver}/myle-${pkgver}-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('097e398962f83c08a0af39e2f6859ee882ad70a50833605ce7c4acb5d3e52030')
-sha256sums_aarch64=('3738e5a099c333447438f086269122db6ce09dbd91772357bbda06b8414f331d')
+sha256sums_x86_64=('bb011cad7e65867ed8b1b76ad0880bd2ff24c85e49b13050c12f395b5e16e2d9')
+sha256sums_aarch64=('186833f587bbec0404b32b51d5776d7dc6f1085d573a323f03d4ee94df151dac')
 
 package() {
   install -Dm755 myle "${pkgdir}/usr/bin/myle"
