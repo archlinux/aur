@@ -2,7 +2,7 @@
 # Contributor: Emanuele 'Lele aka eldios' Calo' <lele@sshadm.in>
 
 pkgname=trufflehog
-pkgver=3.100.1
+pkgver=3.100.2
 pkgrel=1
 pkgdesc="Tool for finding secrets like private keys and credentials."
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('glibc')
 makedepends=('go')
 provides=('trufflehog')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha512sums=('725563d86db867e446309faf9851d25e9ed934c3bd798c134f75c3bd76b276d8f3da8ef4aad0deeda29f2c7a3af6242f1c203617ea69f353f106218c8bfe5874')
+sha512sums=('f124636d3c32707de4cef1946ac3b267467076611f6f25462f942447fd7e1a4531227dd01c14ef2cbce7e6c0333d2b0625a0295d63838706a408a14242dc5c0b')
 
 build() {
   cd "$pkgname-$pkgver"
