@@ -1,6 +1,6 @@
 pkgbase = spire-shell-git
 	pkgdesc = Spire, a fish-style shell with bash and zsh syntax, written in Zsharpend and built to a native executable
-	pkgver = 0.2.2.r104.ga32875e
+	pkgver = 0.2.4.r109.ge5d7ea4
 	pkgrel = 1
 	url = https://github.com/trail-b1az3r/spire-shell
 	install = spire-shell.install
