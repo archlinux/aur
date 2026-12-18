@@ -6,12 +6,21 @@ pkgname=rediff-desktop-git
 # The version IS the commit identity, stamped per push by
 # .github/workflows/aur-git.yml — makepkg --printsrcinfo never evaluates
 # pkgver(), so this static line is what both .SRCINFO and builds see.
-pkgver=r72.g680ccbe
+pkgver=r72.g598ab93
 pkgrel=1
 pkgdesc="Desktop front-end for rediff — review and refine AI-assisted code changes in git repositories"
 arch=('x86_64')
 url="https://github.com/s3rius/rediff"
 license=('MIT')
+# Opt out of makepkg's global `lto` option: when enabled it appends
+# -flto=auto to CFLAGS/CXXFLAGS/LDFLAGS (buildenv/lto.sh + LTOFLAGS), and
+# cc-rs forwards CFLAGS to the C compiler. The vendored tree-sitter runtime,
+# grammar parsers, aws-lc and wayland-backend would then be compiled as GCC
+# LTO/GIMPL objects, which the final rustc/clang link cannot resolve:
+# hundreds of undefined references (ts_*, tree_sitter_*, aws_lc_*).
+# GCC<->LLVM cross-language LTO is impossible anyway, so nothing is lost.
+# See https://github.com/briansmith/ring/issues/1444 and archlinux/rfcs#4.
+options=(!lto)
 # The link closure of the built binary, mapped to packages:
 #   libgcc_s.so.1         gcc-libs  (Rust unwinding runtime)
 #   libxcb.so.1           libxcb    (also provides libxcb-xkb.so.1 and
