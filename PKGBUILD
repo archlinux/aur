@@ -1,4 +1,4 @@
-# Maintainer: Rory Healy <roryhealy@proton.me>
+# Maintainer: Rory Healy <aur at roryhealy dot dev>
 # Contributor: Pinghigh Dai <pinghigh24678@outlook.com>
 
 pkgname=jdk17-openj9-bin
@@ -6,10 +6,10 @@ _jdkver=17
 _jdkminor=0
 _jdkpatch=21
 _jdkmainver=${_jdkver}.${_jdkminor}.${_jdkpatch}
-_jdksubpatch=0
+_jdksubpatch=1
 _jdkfullver=${_jdkmainver}.${_jdksubpatch}
-_openj9ver=0.63.0
-_patchver=0
+_openj9ver=0.63.1
+_patchver=10
 pkgrel=1
 pkgdesc="IBM Semeru OpenJ9 with openjdk${_jdkver}"
 pkgver="${_jdkfullver}_openj9_${_openj9ver}"
@@ -29,7 +29,7 @@ conflicts=("jdk${_jdkver}-openj9-bin" "jdk${_jdkver}-openj9")
 options=(!strip)
 source=("https://github.com/ibmruntimes/semeru${_jdkver}-binaries/releases/download/jdk-${_jdkmainver}.${_patchver}/ibm-semeru-open-jdk_x64_linux_${_jdkmainver}.${_patchver}.tar.gz")
 
-sha256sums=('854268feba1ebddcad42cf97915b3c48e44a543bbbe8f43e587a722921a16c42')
+sha256sums=('c167fed5ae7b3c1011a73e394d0c83f2148df3237d550d48f43ef2e767bc5714')
 
 _jvmdir=usr/lib/jvm/java-${_jdkver}-openj9
 
