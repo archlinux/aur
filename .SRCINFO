@@ -1,0 +1,14 @@
+pkgbase = custodian
+	pkgdesc = Finds and resolves duplicate video scenes in a Stash or Cove library
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/Anastylosis/Custodian
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = go>=1.25
+	depends = glibc
+	source = custodian-1.0.0.tar.gz::https://github.com/Anastylosis/Custodian/archive/v1.0.0.tar.gz
+	sha256sums = cd6c6862b394f90cb38880efa3faf948ab11254b8b00c4d79c40b44bf62c0015
+
+pkgname = custodian
