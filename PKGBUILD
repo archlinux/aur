@@ -95,7 +95,7 @@ _set_yarn_build_env() {
 			YARN_PRODUCTION=false YARN_REGISTRY="${_r}"
 	fi
 	mkdir -p "${YARN_CACHE_FOLDER}" "${COREPACK_HOME}" "${npm_config_cache}" "${YARN_GLOBAL_FOLDER}"
-	[[ -f "${_p}/yarn.lock" ]] && grep -q 'registry.yarnpkg.com' "${_p}/yarn.lock" && sed -i "s|https://registry.yarnpkg.com/|${_r%/}/g" "${_p}/yarn.lock" || :
+	[[ -f "${_p}/yarn.lock" ]] && grep -q 'registry.yarnpkg.com' "${_p}/yarn.lock" && sed -i "s|https://registry.yarnpkg.com/|${_r%/}|g" "${_p}/yarn.lock" || :
 }
 prepare() {
 	cd "$(_get_project_dir)"
