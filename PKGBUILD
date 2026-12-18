@@ -3,12 +3,12 @@
 pkgname=python-unsloth-zoo
 _pkgname=unsloth_zoo
 _archive=unsloth-zoo
-pkgver=2026.12.8
+pkgver=2026.12.9
 # Upstream does not tag releases. This is the version-bump commit immediately
 # preceding the PyPI upload.
-_commit=63b5210806012a3740130c08ce322c79860540cb
-# Match the Unsloth 2026.12.10 source release used as the staged test companion.
-_unsloth_commit=def51d49e9c57b77ace586a8eaf528b922721c4a
+_commit=c402174c2d053d5c25124c05ea7451541ea510cf
+# Match the Unsloth 2026.12.11 source release used as the staged test companion.
+_unsloth_commit=27de285ee1d88e44af09d4ed0c5a764993800d72
 _source="${_archive}-${_commit}"
 _unsloth_source="unsloth-${_unsloth_commit}"
 pkgrel=1
@@ -84,8 +84,8 @@ source=(
     'preserve-installed-triton.patch'
     'arch-torchvision-pair.patch'
 )
-sha256sums=('fc282f5806d493bcd198f2885f5bd1ae9acda4d2df49796f8efe7a76244af78d'
-            'cf3a00c57a5fedf35fa5c4536c522a5c0fa98192385c58b21fb8e2bd3b4369bf'
+sha256sums=('1fd98a80bed0ce49990bcba608653f5cfce67a1a43f2dbdc17171b66845bcc22'
+            'cc91f552659955034548cb4e1b64627a2542052337671f650d84fff47c0e1767'
             '35fe50103cf0bda8c86bb705d14d7035abc8775a745fa9e252897138970e6de0'
             '6f76ab18ae09ee637f89058bedafcf3c031f31e289922e78e23d83af9c3b4fba')
 
