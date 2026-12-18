@@ -3,7 +3,7 @@
 pkgname=mimo-desktop
 _pkgname=mimo-desktop
 _appdir='Xiaomi MiMo'
-pkgver=26.1209.91715
+pkgver=26.1218.181730
 pkgrel=1
 _debfile="XiaomiMiMo-${pkgver}-x64.10001.deb"
 pkgdesc='Xiaomi MiMo desktop client with multi-agent AI for office, coding and research (official Linux release)'
@@ -25,9 +25,9 @@ depends=(
 )
 makedepends=('libarchive')
 options=('!strip' '!lto')
-source_x86_64=("XiaomiMiMo-${pkgver}-x64.10001.deb::https://mimocode-cdn.xiaomimimo.com/mimocode/mimodesktop/XiaomiMiMo-26.1209.91715-x64.10001.deb")
+source_x86_64=("XiaomiMiMo-${pkgver}-x64.10001.deb::https://mimocode-cdn.xiaomimimo.com/mimocode/mimodesktop/XiaomiMiMo-26.1218.181730-x64.10001.deb")
 noextract=("${_debfile}")
-sha256sums_x86_64=('0c48e53a96281261a29b541fb4bdb6dd02b22e4b3be9c0bc61c42d9ba5f0044c')
+sha256sums_x86_64=('607c12fd6af0d59a59002bd1dbbc5471e57d2f1bca0adab3aedc68f085c52267')
 
 package() {
   local _extractdir
