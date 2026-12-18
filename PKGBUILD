@@ -1,7 +1,7 @@
 # Maintainer: shiwenwen <shiwenwendevelopment@gmail.com>
 
 pkgname=hope-agent-bin
-pkgver=0.80.0
+pkgver=0.81.0
 pkgrel=1
 pkgdesc='Local-first AI assistant desktop app — cross-device sessions, IM channel routing'
 arch=('x86_64' 'aarch64')
@@ -13,10 +13,10 @@ conflicts=('hope-agent')
 options=('!strip' '!debug')
 
 source_x86_64=("hope-agent-${pkgver}-x86_64.deb::${url}/releases/download/v${pkgver}/Hope.Agent_${pkgver}_amd64.deb")
-sha256sums_x86_64=('365de377680150f48eb23327f2eddbbb7e3c8141469c546c14ed23c34188e54c')
+sha256sums_x86_64=('d9e671cc993ddf587b7937cd67a2317b016e77a688b08157fcf93dca70fb7a8a')
 
 source_aarch64=("hope-agent-${pkgver}-aarch64.deb::${url}/releases/download/v${pkgver}/Hope.Agent_${pkgver}_arm64.deb")
-sha256sums_aarch64=('8879cbf50c4ed801ac0fd060a0d273b04de91a3e458ea7ee67f4a564be82c44d')
+sha256sums_aarch64=('cf5a7cd9dfee3adb9b46ec4b8ff4db41066534d299a0a37e4783a94548a00211')
 
 package() {
     # `bsdtar` (libarchive) handles `ar`-style .deb archives directly.
