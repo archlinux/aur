@@ -47,7 +47,7 @@ fi
 
 pkgname=ffmpeg-obs
 pkgver=9.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Complete solution to record, convert and stream audio and video with fixes for OBS Studio. And various options in the PKGBUILD'
 arch=('x86_64' 'aarch64')
 url=https://ffmpeg.org/
@@ -69,9 +69,9 @@ _srtver=1.5
 _svtav1ver=4
 _vidstabver=1.1.1
 _vmafver=3
-_vulkanver=1.4.363
+_vulkanver=1.4.370
 _x264ver=0.164
-_x265ver=4.3
+_x265ver=4.4
 depends=(
   "aom>=$_aomver"
   "srt>=$_srtver"
@@ -184,12 +184,14 @@ source=(
   "obs-deps::git+https://github.com/obsproject/obs-deps.git#tag=${_deps_tag}"
   "0001-Add-av_stream_get_first_dts-for-Chromium.patch"
   "0002-libaomenc-presets.patch"
+  "fix_build_with_vulkan_headers_1.4.370.patch::https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/8538c65284488a4d6fb16e1a2f1624269b98e7bc.patch"
 )
 sha256sums=(
   'SKIP'
   'SKIP'
   'f865d677f8ad39c79dde69186629cb6468c2b289c4156dbb8dec8e68b0131b40'
   'd5b07a2fd197d4497e2db1d26f760a9843c78c023501a84ee2454963551f31ac'
+  'd01fdf3d5840520de1ebdb5ef4bd0f7e4ab9132cffe0b174611f5ab93e9aabe6'
 )
 
 if [[ $FFMPEG_OBS_FULL == 'ON' ]]; then
@@ -500,6 +502,8 @@ prepare() {
   ## https://crbug.com/1251779
   patch -Np1 -i "${srcdir}"/0001-Add-av_stream_get_first_dts-for-Chromium.patch
 
+  # https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/8538c65284488a4d6fb16e1a2f1624269b98e7bc
+  patch -Np1 -i "${srcdir}"/fix_build_with_vulkan_headers_1.4.370.patch
   ### OBS changes
 
   ## Patch for FFmpeg from obs-deps repository
