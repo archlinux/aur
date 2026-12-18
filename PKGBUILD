@@ -1,22 +1,25 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from Qwen 3.6 (Alibaba).
+# Created with assistance from DeepSeek V4.1 Flash.
 
 pkgname=mikumikubeam-git
 pkgver=r45.ad5d4de
-pkgrel=1
+pkgrel=2
 pkgdesc="An open-source network stresser tool but it's Hatsune Miku (Git version)"
 arch=('x86_64')
 url="https://github.com/sammwyy/MikuMikuBeam"
 license=('MIT')
-depends=('glibc')
+depends=('glibc' 'bash')
 makedepends=('go' 'git' 'nodejs' 'npm')
 provides=('mikumikubeam')
 conflicts=('mikumikubeam')
 options=('!debug' '!strip')
 install=mikumikubeam-git.install
 
-source=("$pkgname::git+https://github.com/sammwyy/MikuMikuBeam.git")
-sha256sums=('SKIP')
+source=("$pkgname::git+https://github.com/sammwyy/MikuMikuBeam.git"
+        "mmb-server.service")
+sha256sums=('SKIP'
+            'SKIP')
+validpgpkeys=()
 
 pkgver() {
     cd "$pkgname"
@@ -26,26 +29,16 @@ pkgver() {
 build() {
     cd "$pkgname"
 
-    # Сборка web-client
+    # Build the web client
     cd web-client
     npm install --no-audit --no-fund
     npm run build
-
-    # Подготовка bin директории
-    rm -rf "$srcdir/bin"
-    mkdir -p "$srcdir/bin"
-    mv dist "$srcdir/bin/web-client"
     cd ..
 
-    # Go сборка - кэш вне srcdir для избежания проблем с правами
-    export GOMODCACHE="/tmp/mikumikubeam-gomod-cache"
-    mkdir -p "$GOMODCACHE"
-    export GOFLAGS="-mod=mod"
-    go mod tidy
-
+    # Build the Go server and CLI; go.sum already has all dependencies
     export CGO_ENABLED=0
-    go build -v -trimpath -ldflags="-s -w" -o bin/mmb-server ./cmd/mmb-server
-    go build -v -trimpath -ldflags="-s -w" -o bin/mmb-cli ./cmd/mmb-cli
+    go build -trimpath -ldflags="-s -w" -o bin/mmb-server ./cmd/mmb-server
+    go build -trimpath -ldflags="-s -w" -o bin/mmb-cli ./cmd/mmb-cli
 }
 
 package() {
@@ -54,24 +47,15 @@ package() {
     install -Dm755 bin/mmb-cli "$pkgdir/usr/bin/mmb-cli"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 
-    # Копирование web-client для работы веб-интерфейса
-    # Сервер ищет статику в bin/web-client относительно текущей директории
-    # Устанавливаем в /usr/share и создаём symlink /bin/web-client
+    # The server looks for web-client/dist and data/ relative to its working
+    # directory (WorkingDirectory=/usr/share/mikumikubeam in the unit).
     install -dm755 "$pkgdir/usr/share/mikumikubeam/web-client"
-    cp -r "$srcdir/bin/web-client/public/"* "$pkgdir/usr/share/mikumikubeam/web-client/"
-
-    # Создаём директорию для данных и конфига (будут заполнены при установке)
+    cp -r web-client/dist/public "$pkgdir/usr/share/mikumikubeam/web-client/dist"
+    # data/ (the server resolves data/proxies.txt relative to its cwd) is a
+    # symlink into the state directory; ship the directory too so the link
+    # is valid right after install (post_install fills it with the default files).
     install -dm755 "$pkgdir/var/lib/mikumikubeam"
-    install -dm755 "$pkgdir/etc/mikumikubeam"
+    ln -s /var/lib/mikumikubeam "$pkgdir/usr/share/mikumikubeam/data"
 
-    # Пример конфига
-    cat > "$pkgdir/etc/mikumikubeam/config.toml.example" << 'EOF'
-proxies_file = "/var/lib/mikumikubeam/proxies.txt"
-user_agents_file = "/var/lib/mikumikubeam/uas.txt"
-server_port = 3000
-allowed_origin = "http://localhost:5173"
-EOF
-
-    # systemd сервис
-    install -Dm644 "$startdir/mmb-server.service" "$pkgdir/usr/lib/systemd/system/mmb-server.service"
+    install -Dm644 "$srcdir/mmb-server.service" "$pkgdir/usr/lib/systemd/system/mmb-server.service"
 }

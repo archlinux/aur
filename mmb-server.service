@@ -4,11 +4,10 @@ After=network.target
 
 [Service]
 Type=simple
-User=nobody
-Group=nobody
-WorkingDirectory=/
-ExecStart=/usr/bin/mmb-server --no-proxy
-Environment=ALLOW_NO_PROXY=true
+User=mmb
+Group=mmb
+WorkingDirectory=/usr/share/mikumikubeam
+ExecStart=/usr/bin/mmb-server
 Restart=on-failure
 CapabilityBoundingSet=CAP_NET_BIND_SERVICE CAP_NET_RAW
 AmbientCapabilities=CAP_NET_BIND_SERVICE CAP_NET_RAW

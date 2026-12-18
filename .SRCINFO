@@ -1,7 +1,7 @@
 pkgbase = mikumikubeam-git
 	pkgdesc = An open-source network stresser tool but it's Hatsune Miku (Git version)
 	pkgver = r45.ad5d4de
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/sammwyy/MikuMikuBeam
 	install = mikumikubeam-git.install
 	arch = x86_64
@@ -11,11 +11,14 @@ pkgbase = mikumikubeam-git
 	makedepends = nodejs
 	makedepends = npm
 	depends = glibc
+	depends = bash
 	provides = mikumikubeam
 	conflicts = mikumikubeam
 	options = !debug
 	options = !strip
 	source = mikumikubeam-git::git+https://github.com/sammwyy/MikuMikuBeam.git
+	source = mmb-server.service
+	sha256sums = SKIP
 	sha256sums = SKIP
 
 pkgname = mikumikubeam-git
