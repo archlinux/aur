@@ -1,7 +1,7 @@
 # Maintainer: robertfoster
 _name=mediapipe
 pkgname=python-mediapipe-bin
-pkgver=1.4.0 # renovate: datasource=pypi depName=mediapipe
+pkgver=1.5.0 # renovate: datasource=pypi depName=mediapipe
 pkgrel=1
 pkgdesc="A cross-platform, customizable ML solutions for live and streaming media"
 arch=('x86_64')
@@ -28,4 +28,4 @@ package() {
   python -m installer --destdir="$pkgdir" *.whl
 }
 
-sha256sums=('cb7847db594a20f00b057105000508492d00af1036824528c9a206e29a8f6b76')
+sha256sums=('1d1b1ef3be8037627342b19cfb8b16e482a406850d8c3f8439664b59774b6223')
