@@ -1,0 +1,6 @@
+["darkline-bin"]
+source = "regex"
+url = "https://anoma.ly/release/darkline/cli/dev/sha256sums"
+regex = 'darkline-([0-9]+\.[0-9]+\.[0-9]+-dev-[0-9]+)-linux-x64\.tar\.gz'
+from_pattern = "-dev-"
+to_pattern = ".dev."
