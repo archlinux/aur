@@ -1,6 +1,6 @@
 pkgbase = loop-bin
 	pkgdesc = Lightning Loop is a non-custodial service offered by Lightning Labs that makes it easy to move bitcoin into and out of the Lightning Network.
-	pkgver = 0.36.1_beta
+	pkgver = 0.36.2_beta
 	pkgrel = 1
 	url = https://github.com/lightninglabs/loop
 	arch = any
@@ -8,13 +8,13 @@ pkgbase = loop-bin
 	depends = lnd
 	provides = loop
 	provides = loopd
-	source = https://github.com/lightninglabs/loop/releases/download/v0.36.1-beta/loop-linux-amd64-v0.36.1-beta.tar.gz
-	source = manifest-v0.36.1-beta.txt.sig::https://github.com/lightninglabs/loop/releases/download/v0.36.1-beta/manifest-v0.36.1-beta.txt.sig
-	source = https://github.com/lightninglabs/loop/releases/download/v0.36.1-beta/manifest-v0.36.1-beta.txt
+	source = https://github.com/lightninglabs/loop/releases/download/v0.36.2-beta/loop-linux-amd64-v0.36.2-beta.tar.gz
+	source = manifest-v0.36.2-beta.txt.sig::https://github.com/lightninglabs/loop/releases/download/v0.36.2-beta/manifest-v0.36.2-beta.txt.sig
+	source = https://github.com/lightninglabs/loop/releases/download/v0.36.2-beta/manifest-v0.36.2-beta.txt
 	validpgpkeys = DE23E73BFA8A0AD5587D2FCDE80D2F3F311FD87E
 	validpgpkeys = E80D2F3F311FD87E
-	sha256sums = 0b374f270ad9d74d8f7888910435d15156bdd88ff2dde2b3638524290a313575
+	sha256sums = 4a609f286b5ede1ed50841d3f9494a651f9ba5baad7b26fb8704c9e7a2b08149
 	sha256sums = SKIP
-	sha256sums = 4d44e0482f4f78a6cc7e280e5a81e728296d2866f1c60fc142221edea6a22930
+	sha256sums = 9994a8ee5648cc41b50add96ef51c7fe7b201dd1e0ecb26f7c0819594b44d154
 
 pkgname = loop-bin
