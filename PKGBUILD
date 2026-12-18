@@ -1,13 +1,13 @@
 # Maintainer: Felix Mujkanovic <felix@cinecred.com>
 pkgname=cinecred
-pkgver=1.9.1
+pkgver=1.9.2
 pkgrel=1
 pkgdesc="Create beautiful film credits without the pain"
 arch=('x86_64')
 url="https://cinecred.com"
 license=('GPL3')
 source=("https://cinecred.com/dl/$pkgver/cinecred-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('2889bb28982e3144acef99938a42529647faf3195ff9b5f107772e21d7b3eb1e')
+sha256sums=('f17da54bdb44bf3fb75cf0ca3d7279139705f40e7513c336352de73f920ef4e7')
 
 package() {
 	mkdir -p "$pkgdir/opt/"

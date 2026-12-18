@@ -1,11 +1,11 @@
 pkgbase = cinecred
 	pkgdesc = Create beautiful film credits without the pain
-	pkgver = 1.9.1
+	pkgver = 1.9.2
 	pkgrel = 1
 	url = https://cinecred.com
 	arch = x86_64
 	license = GPL3
-	source = https://cinecred.com/dl/1.9.1/cinecred-1.9.1-linux-x86_64.tar.gz
-	sha256sums = 2889bb28982e3144acef99938a42529647faf3195ff9b5f107772e21d7b3eb1e
+	source = https://cinecred.com/dl/1.9.2/cinecred-1.9.2-linux-x86_64.tar.gz
+	sha256sums = f17da54bdb44bf3fb75cf0ca3d7279139705f40e7513c336352de73f920ef4e7
 
 pkgname = cinecred
