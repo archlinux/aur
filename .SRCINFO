@@ -1,15 +1,17 @@
 pkgbase = gprof2dot
 	pkgdesc = A Python script to convert the output from many profilers into a dot graph.
-	pkgver = 2025.04.14
+	pkgver = 2026.12.05
 	pkgrel = 1
 	url = https://github.com/jrfonseca/gprof2dot/
 	arch = any
 	license = LGPL-3.0-only
+	makedepends = python-build
+	makedepends = python-installer
 	makedepends = python-setuptools
 	depends = python
 	depends = graphviz
 	provides = gprof2dot
-	source = https://github.com/jrfonseca/gprof2dot/archive/refs/tags/2025.04.14.tar.gz
-	sha256sums = 47521b4fb13edeceb6af45503d1af84165fe84866a06c50e738e8a0b7a7bd924
+	source = https://github.com/jrfonseca/gprof2dot//archive/refs/tags/2026.12.05.tar.gz
+	b2sums = 56a7bf341402dd8a6ea742c74b44ae43769380d0d6e2951111583087274944e2d626adf379f2c38cda850f7351a520b7f8d088f9c982b1caaf455828c8befc49
 
 pkgname = gprof2dot
