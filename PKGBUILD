@@ -7,7 +7,7 @@
 # 14.04.2026 dj_pask new mantainer
 
 pkgname=boosteroid
-pkgver=1.10.24
+pkgver=1.10.26
 pkgrel=1
 pkgdesc="Boosteroid client desktop"
 arch=('x86_64')
@@ -27,8 +27,8 @@ source=(
   "${_custom_name}.md5::https://boosteroid.com/linux/installer/boosteroid-install-x64.md5"
   boosteroid.sh
 )
-md5sums=('7f74bee749b81fd375924e15dc3c0c4c'
-         '826b2c36b3eb93849f81b1fc488252e5'
+md5sums=('af4d12a51897603eaf72f9ead2ad478c'
+         'd134327865e8f0db42d77e0637031704'
          '033cc5b68298d0fe7d36887b5db6f200')
 noextract=("${_custom_name}.deb")
 
