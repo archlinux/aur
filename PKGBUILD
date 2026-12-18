@@ -1,11 +1,13 @@
-# Maintainer: Diab Neiroukh <public at thezest dot dev>
+# Maintainer: Fermín Olaiz <fermin@olaiz.net>
+# Contributor: Diab Neiroukh <public at thezest dot dev>
 
 pkgname="ssacli-bin"
 pkgver="6.60_8.0"
 pkgrel=1
 arch=("x86_64")
 pkgdesc="HPE Smart Storage Administrator CLI"
-license=("custom")
+url="https://downloads.linux.hpe.com/SDR/project/mcp/"
+license=("LicenseRef-HPE-ssacli")
 depends=("bash")
 provides=("ssacli")
 source=("https://downloads.linux.hpe.com/SDR/repo/mcp/Alma/10/x86_64/current/${pkgname//-bin/}-${pkgver//_/-}.x86_64.rpm")
