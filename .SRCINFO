@@ -1,6 +1,6 @@
 pkgbase = macrohard-todo-bin
 	pkgdesc = MacroHard Todo - a local-first task manager
-	pkgver = 0.2.3
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/lei-ctyh/MacroHardTodo
 	arch = x86_64
