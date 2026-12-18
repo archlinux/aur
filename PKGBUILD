@@ -3,14 +3,16 @@ pkgname=lenovo-legion-linux-toolkit-release
 srcname=LenovoLegion
 # Development package of the current state of the repository (the release package is lenovo-legion-linux-toolkit-release
 # in the AUR, built from the tag release/<version>), version by pkgver(): <last release>.r<commits>.g<commit>
-pkgver=2.30.0
+pkgver=2.31.0
 pkgrel=1
 pkgdesc="Lenovo Legion Linux Toolkit - for Lenovo Legion laptops"
 arch=("x86_64")
 url="git+https://github.com/bolekjar/lenovo-legion-linux-toolkit.git#tag=release/${pkgver}"
 license=('GPL3')
-depends=("qt6-base" "qt6-5compat" "dkms" "make" "gcc" "qt6-declarative" "protobuf" "hidapi" "cuda" "pkgconf" "rust" "nvidia-utils")
-makedepends=("git")
+# make, gcc: DKMS builds the kernel modules for every new kernel; cuda: only nvml.h and the stub library for the build
+depends=("qt6-base" "qt6-5compat" "qt6-declarative" "protobuf" "hidapi" "dkms" "make" "gcc")
+makedepends=("git" "cuda" "rust" "pkgconf")
+optdepends=("nvidia-utils: NVIDIA GPU (NVML module: clocks, power, temperature, clock offsets)")
 conflicts=("lenovo-legion-linux-toolkit")
 source=("$pkgname-$pkgver::$url")
 sha256sums=('SKIP')
@@ -26,7 +28,6 @@ package() {
   mkdir -p $pkgdir/usr/lib/sysusers.d/
   mkdir -p $pkgdir/usr/lib/tmpfiles.d/
   mkdir -p $pkgdir/etc/modprobe.d/
-  mkdir -p $pkgdir/etc/modules-load.d/
   mkdir -p $pkgdir/usr/share/applications/
   mkdir -p $pkgdir/etc/udev/rules.d/
   mkdir -p $pkgdir/usr/share/dbus-1/system.d/
@@ -42,7 +43,6 @@ package() {
 
   #settings
   cp $srcdir/$pkgname-$pkgver/$srcname-dkms/blacklist-lenovo-legion.conf $pkgdir/etc/modprobe.d/
-  cp $srcdir/$pkgname-$pkgver/$srcname-dkms/lenovo-legion.conf $pkgdir/etc/modules-load.d/
   cp $srcdir/$pkgname-$pkgver/$srcname-dkms/99-rapl-readonly.rules $pkgdir/etc/udev/rules.d
   cp $srcdir/$pkgname-$pkgver/$srcname-dkms/rapl-readonly.sh $pkgdir/opt/$pkgname-$pkgver/
   chmod 755 $pkgdir/opt/$pkgname-$pkgver/rapl-readonly.sh

@@ -1,26 +1,26 @@
 pkgbase = lenovo-legion-linux-toolkit-release
 	pkgdesc = Lenovo Legion Linux Toolkit - for Lenovo Legion laptops
-	pkgver = 2.30.0
+	pkgver = 2.31.0
 	pkgrel = 1
-	url = git+https://github.com/bolekjar/lenovo-legion-linux-toolkit.git#tag=release/2.30.0
+	url = git+https://github.com/bolekjar/lenovo-legion-linux-toolkit.git#tag=release/2.31.0
 	install = default.install
 	arch = x86_64
 	license = GPL3
 	makedepends = git
+	makedepends = cuda
+	makedepends = rust
+	makedepends = pkgconf
 	depends = qt6-base
 	depends = qt6-5compat
-	depends = dkms
-	depends = make
-	depends = gcc
 	depends = qt6-declarative
 	depends = protobuf
 	depends = hidapi
-	depends = cuda
-	depends = pkgconf
-	depends = rust
-	depends = nvidia-utils
+	depends = dkms
+	depends = make
+	depends = gcc
+	optdepends = nvidia-utils: NVIDIA GPU (NVML module: clocks, power, temperature, clock offsets)
 	conflicts = lenovo-legion-linux-toolkit
-	source = lenovo-legion-linux-toolkit-release-2.30.0::git+https://github.com/bolekjar/lenovo-legion-linux-toolkit.git#tag=release/2.30.0
+	source = lenovo-legion-linux-toolkit-release-2.31.0::git+https://github.com/bolekjar/lenovo-legion-linux-toolkit.git#tag=release/2.31.0
 	sha256sums = SKIP
 
 pkgname = lenovo-legion-linux-toolkit-release
