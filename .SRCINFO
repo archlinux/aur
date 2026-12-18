@@ -8,7 +8,7 @@
 #  */
 pkgbase = helium-browser-bin
 	pkgdesc = Private, fast, and honest web browser based on Chromium (Latest/Stable)
-	pkgver = 0.23.3.1
+	pkgver = 0.23.4.1
 	pkgrel = 1
 	url = https://github.com/imputnet/helium-linux
 	arch = x86_64
@@ -32,23 +32,23 @@ pkgbase = helium-browser-bin
 	optdepends = kwallet: support for storing passwords in KWallet on Plasma
 	optdepends = qt5-base: support for Qt themes
 	optdepends = upower: Battery Status API support
-	provides = helium-browser-beta-bin=0.23.3.1
+	provides = helium-browser-beta-bin=0.23.4.1
 	conflicts = helium-browser-beta-bin
 	options = !strip
 	source = 0001-update-wrapper-arch.patch
 	source = 0002-align-desktop-entry.patch
-	source = LICENSE.ungoogled_chromium::https://raw.githubusercontent.com/imputnet/helium-linux/0.23.3.1/LICENSE.ungoogled_chromium
+	source = LICENSE.ungoogled_chromium::https://raw.githubusercontent.com/imputnet/helium-linux/0.23.4.1/LICENSE.ungoogled_chromium
 	validpgpkeys = BE677C1989D35EAB2C5F26C9351601AD01D6378E
 	sha256sums = 3846be557da5202267fc4d8a45572f4cedcd95e82d4e62e998c4486fed311314
 	sha256sums = b1253d30764b6586b05161b793b728ffee442cebf875e2074eedf2da5140036f
 	sha256sums = 9539b394e4179952698894bd62ef6566b6804ab0ff360dcf3a511cfaf7f78c4d
-	source_x86_64 = helium-0.23.3.1-x86_64_linux.tar.xz::https://github.com/imputnet/helium-linux/releases/download/0.23.3.1/helium-0.23.3.1-x86_64_linux.tar.xz
-	source_x86_64 = helium-0.23.3.1-x86_64_linux.tar.xz.asc::https://github.com/imputnet/helium-linux/releases/download/0.23.3.1/helium-0.23.3.1-x86_64_linux.tar.xz.asc
-	sha256sums_x86_64 = e6643a15192e4f545a5d456e1f0e1e3ff770f835864a83186e44cd526bed4263
+	source_x86_64 = helium-0.23.4.1-x86_64_linux.tar.xz::https://github.com/imputnet/helium-linux/releases/download/0.23.4.1/helium-0.23.4.1-x86_64_linux.tar.xz
+	source_x86_64 = helium-0.23.4.1-x86_64_linux.tar.xz.asc::https://github.com/imputnet/helium-linux/releases/download/0.23.4.1/helium-0.23.4.1-x86_64_linux.tar.xz.asc
+	sha256sums_x86_64 = 05ecfa04c5a3297046156afccb72c3962d2108fa46d9566399e03a763d3fd3fa
 	sha256sums_x86_64 = SKIP
-	source_aarch64 = helium-0.23.3.1-arm64_linux.tar.xz::https://github.com/imputnet/helium-linux/releases/download/0.23.3.1/helium-0.23.3.1-arm64_linux.tar.xz
-	source_aarch64 = helium-0.23.3.1-arm64_linux.tar.xz.asc::https://github.com/imputnet/helium-linux/releases/download/0.23.3.1/helium-0.23.3.1-arm64_linux.tar.xz.asc
-	sha256sums_aarch64 = 46788d5e677efd2a4179b58635bdefef7a35cd6d11f497768a65e1b435faf869
+	source_aarch64 = helium-0.23.4.1-arm64_linux.tar.xz::https://github.com/imputnet/helium-linux/releases/download/0.23.4.1/helium-0.23.4.1-arm64_linux.tar.xz
+	source_aarch64 = helium-0.23.4.1-arm64_linux.tar.xz.asc::https://github.com/imputnet/helium-linux/releases/download/0.23.4.1/helium-0.23.4.1-arm64_linux.tar.xz.asc
+	sha256sums_aarch64 = 3a7c85705098e1cf9ec539686e954a7eab4ab1a639402d1f1bd9e52410bb410f
 	sha256sums_aarch64 = SKIP
 
 pkgname = helium-browser-bin
