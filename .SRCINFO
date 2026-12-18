@@ -1,7 +1,8 @@
 pkgbase = crychic-git
 	pkgdesc = Crychic Matrix client
-	pkgver = 0.1.0
+	pkgver = 0
 	pkgrel = 1
+	epoch = 1
 	url = https://github.com/crychic-dev/crychic
 	arch = x86_64
 	arch = aarch64

@@ -1,7 +1,8 @@
 # Maintainer: Aleksana <me@aleksana.moe>
 
 pkgname=crychic-git
-pkgver=0.1.0
+pkgver=0
+epoch=1
 pkgrel=1
 pkgdesc='Crychic Matrix client'
 arch=('x86_64' 'aarch64')
@@ -44,7 +45,8 @@ pkgver() {
   if git describe --long --tags --abbrev=7 --match 'v*' >/dev/null 2>&1; then
     git describe --long --tags --abbrev=7 --match 'v*' | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
   else
-    printf '%s.r%s.g%s' "$(tr -d '[:space:]' < VERSION | tr '+-' '__')" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+    # main's VERSION is canary; epoch 1 keeps 0.rN above the 0.1.0.rN builds before it.
+    printf '0.r%s.g%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
   fi
 }
 
