@@ -1,8 +1,8 @@
 # Maintainer: guglovich <https://github.com/guglovich>
-# Created with assistance from DeepSeek V4.1 Flash Free.
+# Created with assistance from Hy4 flash.
 pkgname=transmission-remote-slint
 pkgver=0.7.2
-pkgrel=2
+pkgrel=3
 pkgdesc="Lightweight Transmission BitTorrent GUI built with Slint (no GTK)"
 arch=('x86_64')
 url="https://github.com/guglovich/Transmission-Remote-Slint"
@@ -62,7 +62,9 @@ PYEOF
 check() {
     cd "Transmission-Remote-Slint-${pkgver}"
     export CARGO_HOME="$srcdir/cargo-home"
-    cargo test --frozen --release 2>/dev/null || true
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    cargo test --frozen --release
 }
 
 package() {
