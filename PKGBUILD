@@ -1,7 +1,7 @@
 # Maintainer: Josh Ellithorpe <quest@mac.com>
 
 pkgname=mytonwallet-appimage
-pkgver=26.12.1
+pkgver=26.12.2
 pkgrel=1
 pkgdesc="Feature rich TON wallet"
 provides=('mytonwallet')
@@ -16,7 +16,7 @@ _srcname=MyWallet-${pkgver}-x86_64.AppImage
 source=(
   "${_srcname}::https://github.com/mytonwallet-org/mytonwallet/releases/download/v${pkgver}/${_filename}"
 )
-sha256sums=('11ea9add9f7fc98d3c0ff3453d0fa1929bd757176347bcf104ccc3e2d01c4713')
+sha256sums=('bacac39909ecbf6cfd07feede4524dd42942af108e6b42ff558cfe631505ecf2')
 
 prepare() {
   cd "${srcdir}"
