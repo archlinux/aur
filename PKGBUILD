@@ -9,7 +9,7 @@
 
 pkgname=hpd-handheld-power-daemon-bin
 _realname=hpd-handheld-power-daemon
-pkgver=3.3.0
+pkgver=3.3.1
 # pkgrel is static (not a placeholder): reset to 1 when bumping pkgver,
 # increment for packaging-only respins of the same version.
 pkgrel=1
@@ -24,7 +24,7 @@ backup=('etc/hpd/config.toml.example')
 install="hpd.install"
 options=(!strip !debug)
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/hpd-$pkgver-x86_64-linux.tar.gz")
-sha256sums=('4c36e6cb0401bacdee89c9705b187a0083bf6929b42ad28e58f476dcea4be370')
+sha256sums=('566f005128070db1ba4d35a235badf5e84e1fcbc5e5fd8d4ea74ccec3a801a22')
 
 package() {
     cd "hpd-$pkgver-x86_64-linux"
