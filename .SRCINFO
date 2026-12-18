@@ -1,7 +1,7 @@
 pkgbase = terraform-local
 	pkgdesc = Thin wrapper script to run Terraform against LocalStack
-	pkgver = 0.26.0
-	pkgrel = 2
+	pkgver = 0.27.0
+	pkgrel = 1
 	url = https://github.com/localstack/terraform-local
 	arch = any
 	license = Apache-2.0
@@ -14,7 +14,7 @@ pkgbase = terraform-local
 	depends = python-hcl2>=8
 	depends = python-packaging
 	optdepends = terraform: to run terraform commands
-	source = terraform-local-0.26.0.tar.gz::https://files.pythonhosted.org/packages/b9/f7/7d128b483dfd03d178c37eedc8c9329d7ee0abc4781bcfe5a0069ee63d79/terraform_local-0.26.0.tar.gz
-	sha256sums = 958abac78c40b15fca6edcd833a9706a28e1cc861cb713e3fed5def345d518b8
+	source = terraform-local-0.27.0.tar.gz::https://files.pythonhosted.org/packages/50/64/3b861b38e6b3a88f8ed176390bbb804cd790a48dde86cd8468112e48f713/terraform_local-0.27.0.tar.gz
+	sha256sums = 0f6786aa1205ed07a23427b96b89cb9bac73859a495528d7ff0327400569bf4e
 
 pkgname = terraform-local
