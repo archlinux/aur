@@ -1,48 +1,54 @@
 # Maintainer: AzPepoze <https://github.com/AzPepoze>
 pkgname=gdrive-bisync-git
-pkgver=r1.0000000
+_name=gdrive-bisync
+pkgver=0.1.6.r0.g0000000
 pkgrel=1
-pkgdesc="Bidirectional synchronization with Google Drive"
+pkgdesc='Two-way sync between a local folder and Google Drive, with a terminal UI (latest commit)'
 arch=('x86_64' 'aarch64')
-url="https://github.com/AzPepoze/gdrive-bisync"
-license=('MIT')
+url='https://github.com/AzPepoze/gdrive-bisync'
+license=('unknown')
 depends=('glibc')
-makedepends=('git' 'go')
-provides=("gdrive-bisync")
-conflicts=("gdrive-bisync")
-install="gdrive-bisync-git.install"
-source=("${pkgname%-git}::git+https://github.com/AzPepoze/gdrive-bisync.git")
-sha256sums=('SKIP')
+makedepends=('go' 'git')
+provides=("$_name")
+conflicts=("$_name")
+# GDRIVE_BISYNC_SOURCE lets contributors build from a local clone instead of GitHub.
+source=("$_name::git+${GDRIVE_BISYNC_SOURCE:-$url.git}"
+        'gdrive-bisync.service')
+sha256sums=('SKIP'
+            '82d268a8161ffec5d8f6c0073ff057c663d8b56d9cfd38d185d5649df4911149')
 
 pkgver() {
-  cd "$srcdir/${pkgname%-git}"
-  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+  cd "$_name"
+  git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+prepare() {
+  cd "$_name"
+  export GOPATH="$srcdir/gopath"
+  go mod download
 }
 
 build() {
-  echo "==> Compiling gdrive-bisync..."
-  cd "$srcdir/${pkgname%-git}"
-  export GOPATH="$srcdir/go-path"
-  export GOCACHE="$srcdir/go-build"
-  export CGO_ENABLED=0
-  
-  case "$CARCH" in
-    x86_64)
-      export GOARCH=amd64
-      ;;
-    aarch64)
-      export GOARCH=arm64
-      ;;
-  esac
-  
-  export GOOS=linux
-  go build -trimpath -ldflags="-s -w" -o "gdrive-bisync" cmd/gdrive-bisync/main.go
+  cd "$_name"
+  export GOPATH="$srcdir/gopath"
+  export CGO_CPPFLAGS="$CPPFLAGS"
+  export CGO_CFLAGS="$CFLAGS"
+  export CGO_CXXFLAGS="$CXXFLAGS"
+  export CGO_LDFLAGS="$LDFLAGS"
+  export GOFLAGS='-buildmode=pie -trimpath -mod=readonly -modcacherw'
+  go build -ldflags "-linkmode=external" -o "$_name" ./cmd/gdrive-bisync
+}
+
+check() {
+  cd "$_name"
+  export GOPATH="$srcdir/gopath"
+  go test ./...
 }
 
 package() {
-  echo "==> Installing files to package directory..."
-  cd "$srcdir/${pkgname%-git}"
-  
-  install -Dm755 "gdrive-bisync" "$pkgdir/usr/bin/gdrive-bisync"
-  install -Dm644 "config/config.example.json" "$pkgdir/usr/share/gdrive-bisync/config/config.example.json"
+  cd "$_name"
+  install -Dm755 "$_name" "$pkgdir/usr/bin/$_name"
+  install -Dm644 "$srcdir/gdrive-bisync.service" "$pkgdir/usr/lib/systemd/user/gdrive-bisync.service"
+  install -Dm644 config/config.example.json "$pkgdir/usr/share/doc/$_name/config.example.json"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$_name/README.md"
 }

@@ -1,0 +1,14 @@
+[Unit]
+Description=gdrive-bisync - Google Drive Bidirectional Sync
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/gdrive-bisync
+Restart=on-failure
+RestartSec=10s
+
+[Install]
+WantedBy=default.target
