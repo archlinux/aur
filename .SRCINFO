@@ -1,0 +1,31 @@
+pkgbase = tammy-bin
+	pkgdesc = Matrix messenger based on Trixnity Messenger
+	pkgver = 26.12.2
+	pkgrel = 1
+	url = https://tammy.connect2x.de
+	arch = x86_64
+	license = AGPL-3.0-or-later
+	depends = alsa-lib
+	depends = fontconfig
+	depends = freetype2
+	depends = glibc
+	depends = libglvnd
+	depends = libstdc++
+	depends = libx11
+	depends = libxext
+	depends = libxi
+	depends = libxkbcommon
+	depends = libxrender
+	depends = libxtst
+	depends = ttf-font
+	depends = wayland
+	depends = xdg-utils
+	depends = zlib
+	provides = tammy=26.12.2
+	conflicts = tammy
+	options = !strip
+	options = !debug
+	source = https://gitlab.com/api/v4/projects/61851918/packages/generic/Tammy-Linux-x64.zip/26.12.2/Tammy-Linux-x64-26.12.2.zip
+	sha256sums = 29ad41879685541ec3a21dd1b9b3828fdf7e20e25ce9687fed9db7f6973e0fe1
+
+pkgname = tammy-bin
