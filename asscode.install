@@ -39,8 +39,10 @@ setup() {
         set_aside_local_copy "$user" || true
     fi
     cat <<'EOF'
-AssCode is installed. Open it, sign in to Claude or Codex under Settings, and send a message: the first one for each
-provider runs a short safety check inside the app.
+AssCode is installed. Manage provider sign-ins under Settings.
+Claude usage bars now require Claude Code's status line. The meter cannot confirm that paid extra usage is off.
+AssCode blocks Claude jobs when checking this report. See /usr/share/doc/asscode/docs/providers.md.
+Claude Code status line helper at /usr/share/plasma/plasmoids/local.usagemeter/contents/helper/claude_statusline.py
 Optional web search for models (SearXNG, per user): /usr/share/asscode/install-web-search.sh
 A copy of the Usage Meter widget in ~/.local/share/plasma/plasmoids/local.usagemeter overrides the packaged one;
 remove it to use the packaged widget.

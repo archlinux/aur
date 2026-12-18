@@ -1,6 +1,6 @@
 # Maintainer: TheAssFoundation <https://github.com/TheAssFoundation>
 pkgname=asscode
-pkgver=1.0.9
+pkgver=1.0.10
 pkgrel=1
 pkgdesc="Coding-agent workspace for Claude, Codex and Ollama with sandboxed tools and optional desktop commands"
 arch=('x86_64')
@@ -19,9 +19,9 @@ optdepends=('claude-code: Claude models on your Claude plan (the claude command)
             'plasma-workspace: the Usage Meter widget (local.usagemeter) for the panel or desktop')
 install=asscode.install
 # Pin the reviewed source independently of moving branches and release tags.
-_commit=8150d6f781e1343c0c9a75212196ad685a5b9185
+_commit=fcad939648fca268ff763a27daf62ec76108a5b4
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/TheAssFoundation/asscode/tar.gz/$_commit")
-sha256sums=('bfc5e1010d5d09e32a8eea47afa72845de62550a3eac4421da82b21455dcb5ac')
+sha256sums=('97d36a36b9d5c18d8be326009b6ba9c596005f13abfbf6322d0a5275a4e6064f')
 options=('!lto')
 
 prepare() {
@@ -47,6 +47,7 @@ check() {
     _build_env
     test "$(target/release/asscode-desktop --version)" = "AssCode $pkgver-$pkgrel"
     test "$(target/release/asscode --version | python -c 'import json,sys; print(json.load(sys.stdin)["version"])')" = "$pkgver-$pkgrel"
+    python -B -m unittest discover -s usage-meter/tests
     # The parts that need no sandbox, display or model: policy, store and provider logic.
     cargo test --frozen --release -p asscode-policy -p asscode-store -p asscode-providers
     cargo test --frozen --release -p asscode-app theme::stylesheet_tests
@@ -66,6 +67,7 @@ package() {
     install -Dm644 packaging/asscode-usage-meter.service "$pkgdir/usr/lib/systemd/user/asscode-usage-meter.service"
     install -Dm644 README.md "$pkgdir/usr/share/doc/asscode/README.md"
     cp -r docs "$pkgdir/usr/share/doc/asscode/docs"
+    install -Dm644 usage-meter/README.md "$pkgdir/usr/share/doc/asscode/usage-meter/README.md"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/asscode/LICENSE"
     cp -r crates/asscode-app/assets/mineral "$pkgdir/usr/share/licenses/asscode/"
     chmod -R u=rwX,go=rX "$pkgdir/usr/share/licenses/asscode/mineral"
