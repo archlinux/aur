@@ -1,6 +1,6 @@
 pkgbase = cineo-bin
 	pkgdesc = Native media center for Stremio-protocol addons (prebuilt release)
-	pkgver = 1.13.4
+	pkgver = 1.13.5
 	pkgrel = 1
 	url = https://github.com/mdmrk/cineo
 	arch = x86_64
@@ -23,17 +23,17 @@ pkgbase = cineo-bin
 	depends = libva
 	optdepends = pipewire-alsa: audio through PipeWire
 	optdepends = xdg-utils: open stremio:// and cineo:// links
-	provides = cineo=1.13.4
+	provides = cineo=1.13.5
 	conflicts = cineo
 	options = !strip
 	options = !debug
-	source = cineo-1.13.4.gz::https://github.com/mdmrk/cineo/releases/download/v1.13.4/cineo-x86_64-linux.gz
-	source = cineo-1.13.4.png::https://github.com/mdmrk/cineo/releases/download/v1.13.4/cineo.png
-	source = cineo-licenses-1.13.4.zip::https://github.com/mdmrk/cineo/releases/download/v1.13.4/cineo-licenses.zip
+	source = cineo-1.13.5.gz::https://github.com/mdmrk/cineo/releases/download/v1.13.5/cineo-x86_64-linux.gz
+	source = cineo-1.13.5.png::https://github.com/mdmrk/cineo/releases/download/v1.13.5/cineo.png
+	source = cineo-licenses-1.13.5.zip::https://github.com/mdmrk/cineo/releases/download/v1.13.5/cineo-licenses.zip
 	source = cineo.desktop
-	sha256sums = 1b936491a75460b47bd7796dd3fe6bc898bf83a8c82485bad64d61c6ba155827
+	sha256sums = 2109f496c029862fddb0705113017018d81076ce92447d636003ce71e3e78eeb
 	sha256sums = 9a06cfd88c63d0a4e19406806f9edf568bac413e01f8206d4a5cfaa520562ea9
-	sha256sums = d361c53d41b88d9861f0500baeba1cbc4bfa333f6417f6a7b2f709eccc9aabaa
+	sha256sums = 37a0ba98fcfe97a51db702e2fd4cf4c0185ac26f7b6f2448738c79b319effc81
 	sha256sums = 43c5ee6450e42cc7b7d79dece751bbc8400b7720b7fb8a7537ee8e01c370b460
 
 pkgname = cineo-bin
