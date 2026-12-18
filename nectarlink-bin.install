@@ -1,0 +1,8 @@
+post_install() {
+    echo ">> Optional: the phone webcam needs v4l2loopback."
+    echo ">> Fingerprint unlock on Linux is opt-in: see NectarLink docs, Linux Phone Unlock."
+}
+
+post_upgrade() {
+    post_install
+}
