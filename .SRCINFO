@@ -1,6 +1,6 @@
 pkgbase = spiceai-bin
 	pkgdesc = Add a real-time analytics node to your operational database
-	pkgver = 2.4.4
+	pkgver = 2.4.5
 	pkgrel = 1
 	url = https://github.com/spiceai/spiceai
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = spiceai-bin
 	provides = spiceai
 	conflicts = spiceai
 	options = !debug
-	source = spiceai-bin-2.4.4-LICENSE::https://raw.githubusercontent.com/spiceai/spiceai/v2.4.4/LICENSE
+	source = spiceai-bin-2.4.5-LICENSE::https://raw.githubusercontent.com/spiceai/spiceai/v2.4.5/LICENSE
 	sha256sums = 84f1b133d14b3604a6d864653b12c4c7cc31bf2cbe96ad27cb6b05cd021dca4a
-	source_x86_64 = spiceai-bin-2.4.4-x86_64.tar.gz::https://github.com/spiceai/spiceai/releases/download/v2.4.4/spice_linux_x86_64.tar.gz
-	sha256sums_x86_64 = b5fd0fa68175ff0804f0a6b97ba73f8e7847cf20cbfff8429386af308df14023
-	source_aarch64 = spiceai-bin-2.4.4-aarch64.tar.gz::https://github.com/spiceai/spiceai/releases/download/v2.4.4/spice_linux_aarch64.tar.gz
-	sha256sums_aarch64 = bb93e6025bc22a4789cf6241e6ea727e02ab469f0cc607b9e732b55dfd2ad495
+	source_x86_64 = spiceai-bin-2.4.5-x86_64.tar.gz::https://github.com/spiceai/spiceai/releases/download/v2.4.5/spice_linux_x86_64.tar.gz
+	sha256sums_x86_64 = 38c991131c41d12f6ec129a7314c98559f6ab35d5eff2e883f5dcfb1acb0bda2
+	source_aarch64 = spiceai-bin-2.4.5-aarch64.tar.gz::https://github.com/spiceai/spiceai/releases/download/v2.4.5/spice_linux_aarch64.tar.gz
+	sha256sums_aarch64 = 5682a09cc9133f4c7fb03aec505dcbc421f627a5fd1ffb7a0deb4c6af163a387
 
 pkgname = spiceai-bin
