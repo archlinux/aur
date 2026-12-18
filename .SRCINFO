@@ -1,7 +1,7 @@
 pkgbase = denise-git
 	pkgdesc = Highly accurate C64/Amiga emulator - Git version
-	pkgver = 2.4.r34.g15220c4
-	pkgrel = 2
+	pkgver = 3.0.r2.g8f91115
+	pkgrel = 1
 	epoch = 2
 	url = https://sourceforge.net/projects/deniseemu/
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = denise-git
 	depends = gtk3
 	provides = denise
 	conflicts = denise
-	source = git+https://bitbucket.org/piciji/denise.git
+	source = git+https://github.com/piciji/denise.git
 	sha256sums = SKIP
 
 pkgname = denise-git
