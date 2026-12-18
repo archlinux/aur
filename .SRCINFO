@@ -1,7 +1,7 @@
 pkgbase = discord-phoenix-sunbird-prerelease-bin
 	pkgdesc = Discord Phoenix (development channel) with the Sunbird pre-release runtime
-	pkgver = 2.0.101686
-	pkgrel = 3
+	pkgver = 2.0.101991
+	pkgrel = 1
 	url = https://github.com/sunbird-tools/sunbird
 	arch = x86_64
 	license = LicenseRef-custom
@@ -44,23 +44,23 @@ pkgbase = discord-phoenix-sunbird-prerelease-bin
 	optdepends = gst-plugins-base-libs: GStreamer media capture support
 	optdepends = libpipewire: Wayland screen sharing and PipeWire audio capture
 	optdepends = xdg-desktop-portal: Wayland screen sharing, screenshots, and global shortcuts
-	provides = discord-phoenix=2.0.101686
-	provides = discord-phoenix-sunbird=2.0.101686
+	provides = discord-phoenix=2.0.101991
+	provides = discord-phoenix-sunbird=2.0.101991
 	conflicts = discord-phoenix
 	conflicts = discord-phoenix-bin
 	conflicts = discord-phoenix-sunbird
 	conflicts = discord-phoenix-sunbird-bin
-	noextract = discord-phoenix-2.0.101686.distro
+	noextract = discord-phoenix-2.0.101991.distro
 	noextract = sunbird-prerelease-2026.12.14.1351-3317fb429-pre.1797256318.tar.gz
 	options = !strip
 	options = !debug
-	source = discord-phoenix-2.0.101686.distro::https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101686/full.distro
+	source = discord-phoenix-2.0.101991.distro::https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101991/full.distro
 	source = sunbird-prerelease-2026.12.14.1351-3317fb429-pre.1797256318.tar.gz::https://github.com/sunbird-tools/sunbird/releases/download/prerelease-build/site.tar.gz
 	source = sunbird-LICENSE-3317fb429cc7577b4db40038a862e60a0e5d6776::https://raw.githubusercontent.com/sunbird-tools/sunbird/3317fb429cc7577b4db40038a862e60a0e5d6776/LICENSE
 	source = discord-phoenix.desktop
 	source = sunbird-launcher.sh
 	source = com.discord.libdiscord-512.png
-	b2sums = c9e4683f1b770ea55f8c28b887fd25513f7087c712eab890359fccd630d61b8483eb39441f144b52057256058bd812a736ab0a789a1fc524b2d398510115bd5b
+	b2sums = 8053b48eff5b8347c3788ac6c07b3814da98a8e2dbbc9de753fdd60fb03f12ed6d21abb2904f5c631db64f9641e38f72c5fa62f0871e23d131e5f7fce9cfd699
 	b2sums = SKIP
 	b2sums = 9dad35d859486784d89919d58f8046fcd4ed194355b4c4da911b1f566e9844a28ff9f6344862e654ae7f6e95c5619c9e5d4b3fc00f818c73a97e3f7c946c43e9
 	b2sums = 80d5a1f7869a7888840700a6ca1fcaf04a67f9b4d1be2584bc7f41f72957b27d709bfc579aafc2cac952ba795bece29b0b5f084fae44fe05572afce88f1a11f2
