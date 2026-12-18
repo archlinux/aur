@@ -1,6 +1,6 @@
 pkgbase = reductstore-bin
 	pkgdesc = Time-indexed object storage for robotics and industrial IoT
-	pkgver = 1.21.10
+	pkgver = 1.21.11
 	pkgrel = 1
 	url = https://github.com/reductstore/reductstore
 	arch = x86_64
@@ -11,11 +11,11 @@ pkgbase = reductstore-bin
 	provides = reductstore
 	conflicts = reductstore
 	options = !debug
-	source = reductstore-bin-1.21.10-LICENSE::https://raw.githubusercontent.com/reductstore/reductstore/v1.21.10/LICENSE
+	source = reductstore-bin-1.21.11-LICENSE::https://raw.githubusercontent.com/reductstore/reductstore/v1.21.11/LICENSE
 	sha256sums = c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
-	source_x86_64 = reductstore-bin-1.21.10-x86_64.tar.gz::https://github.com/reductstore/reductstore/releases/download/v1.21.10/reductstore.x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = d8acec2f6ca21e79b0c0ea98ebd6be579487f484baf27aeeb42ba1c3dd60af49
-	source_aarch64 = reductstore-bin-1.21.10-aarch64.tar.gz::https://github.com/reductstore/reductstore/releases/download/v1.21.10/reductstore.aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = cde207fdb2d48f578bc0ce3ac3a769a2f8359d37eef816033e20a7058cb96e3c
+	source_x86_64 = reductstore-bin-1.21.11-x86_64.tar.gz::https://github.com/reductstore/reductstore/releases/download/v1.21.11/reductstore.x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 10b795bff46fedf012a98704d94546bf172dba6c932f6c2eefda385d3ca9efc5
+	source_aarch64 = reductstore-bin-1.21.11-aarch64.tar.gz::https://github.com/reductstore/reductstore/releases/download/v1.21.11/reductstore.aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 19376001d6f08705bf4e9e7deaccd06666ffdace0fa1dbab24b0f015fa12bad4
 
 pkgname = reductstore-bin
