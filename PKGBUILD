@@ -2,12 +2,12 @@
 
 pkgname=dx-rust-bin
 _pkgname=dx-rust
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 _tag="v${pkgver}"
 # Upstream's Linux asset has no version in its name, so the download is
 # renamed below to keep versions apart.
-_asset="dxrust-14-linux-x64.tar.gz"
+_asset="dxrust-linux-x64-15.tar.gz"
 _installdir="/opt/${_pkgname}"
 pkgdesc="Deus Ex rebuilt from scratch in Rust on the Bevy engine (prebuilt release, needs your own Deus Ex: GOTY)"
 arch=('x86_64')
@@ -40,7 +40,7 @@ source=(
   "${_pkgname}.desktop"
 )
 noextract=("${_pkgname}-${pkgver}-linux.tar.xz")
-sha256sums=('c6332b427309136b3c238f100b296e05b1b78187b05cd8069236e7228936bbbe'
+sha256sums=('aade847027c2331815846b4d764e6168088510b25e0aec4cfeef4fb49f567480'
             'c8cf5930f4aa89e38e1463d58ee3059894d024b0f6a28fc2db9113d749faa105'
             '292667d49ea4e8b11d048b38c9c0e5b52b6e0c5e3a62b6a9b986fad00a712d8f')
 
