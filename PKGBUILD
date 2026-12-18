@@ -3,8 +3,8 @@
 # scripts/gen-aur-pkgbuild.sh — edit the template, not AUR directly.
 
 pkgname=itgray-bin
-pkgver=0.2.0beta1
-_tagver=0.2.0-beta.1
+pkgver=0.2.1beta1
+_tagver=0.2.1-beta.1
 pkgrel=1
 pkgdesc="ITG Ray - VLESS/sing-box VPN client with a privileged TUN helper (prebuilt)"
 arch=('x86_64')
@@ -20,7 +20,7 @@ install=itgray-bin.install
 # info to split out.
 options=('!strip' '!debug' '!lto')
 source=("https://github.com/IvanTopGaming/ITG_Ray/releases/download/v${_tagver}/ITGRay-${_tagver}-linux-x64.tar.gz")
-sha256sums=('877730d0fc20686e76b3e04f4ce009614c12379f43145ed0fc1f2c1c3ef2917e')
+sha256sums=('42424d44895d53e61387fe230e79c22fad2975b17ed065ff94c79bc9cbc85fce')
 
 package() {
   local src="${srcdir}/ITGRay-${_tagver}-linux-x64"
