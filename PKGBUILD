@@ -1,6 +1,6 @@
 # Maintainer: Shreyan Parajuli <shreyanparajuli@sysnefo.com>
 pkgname=vsrustium-bin
-pkgver=1.150.0.1
+pkgver=1.151.0.3
 pkgrel=1
 pkgdesc="Native Rust-based VS Code alternative"
 arch=('x86_64')
@@ -11,7 +11,7 @@ provides=('rscode')
 conflicts=('rscode')
 options=('!strip')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/RSCode-$pkgver-linux-x64.tar.gz")
-sha256sums=('22b06ee8439a5302f0fd0e7e865535c5b340b463c90899e2a5ec73a74c372efc')
+sha256sums=('f1c11e70d9857971323be5ad422f29fbeb831322c441c749c20f9b66b268187d')
 
 package() {
     install -dm755 "$pkgdir/opt/rscode"
