@@ -1,7 +1,7 @@
 # Maintainer: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=opensky-bin
 _pkgname=Opensky
-pkgver=0.6.0
+pkgver=0.9.1
 _electronversion=45
 pkgrel=1
 pkgdesc="Control your desktop by voice or text."
@@ -13,19 +13,22 @@ provides=("${pkgname%-bin}=${pkgver}")
 conflicts=("${pkgname%-bin}")
 depends=(
 	"electron${_electronversion}"
-)
-makedepends=(
-	'gendesk'
+	'python'
+	'python-gobject'
+	'gstreamer'
+	'gst-plugins-base-libs'
 )
 options=(
 	'!emptydirs'
 )
 source=(
-	"${pkgname%-bin}-${pkgver}.tar.gz::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x64.tar.gz"
+	"${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x64.AppImage"
+	"LICENSE-${pkgver}::https://raw.githubusercontent.com/saadkamal/opensky/v${pkgver}/LICENSE"
 	"${pkgname%-bin}.js"
 	"${pkgname%-bin}.sh"
 )
-sha256sums=('ecdf2d06660a7a69bc1ad801c9d63bf908eb166598f10677ff2b7e67785817d4'
+sha256sums=('3173b5abae27295ff617d6908772c3e0dc32de85f9d35c9c0248364ffa71fac1'
+            '0e9f947fde9cfce1a29b679842c7ae8d57f905a95d367957209f173ef9a37814'
             'a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
             '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 _get_app_dir() {
@@ -39,7 +42,7 @@ _check_electron_version() {
 	echo -e "Electron version: \033[1;32m${_ev}\033[0m"
 }
 _delete_other_arch_files() {
-	_arch_regex='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32'; _target_dir="$(_get_app_dir)/resources"
+	_arch_regex='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32'; _target_dir="${_app_dir}/resources"
 	[[ ${CARCH:-} == aarch64 ]] && _arch_regex+='|x64|amd64|x86_64' || _arch_regex+='|arm64|aarch64|armv[67]l?'
 	_regex_full=".*/([^/]*[^[:alnum:]])?(${_arch_regex})([^[:alnum:]].*)?$"
 	find "${_target_dir}" -mindepth 1 -regextype posix-extended \
@@ -49,7 +52,7 @@ _delete_other_arch_files() {
 }
 makedepends+=('imagemagick')
 _generate_icons() {
-	_src="${_app_dir}/resources/assets/icon.png"
+	_src="${_app_dir}/usr/share/icons/hicolor/1024x1024/apps/${pkgname%-bin}.png"
 	_dir="${pkgdir}/usr/share/icons/hicolor"
 	_max=$(magick identify -format '%[fx:min(w,h)]' "$_src") || return 1
 	for _size in 16 24 32 48 64 96 128 256 512 1024; do
@@ -61,18 +64,18 @@ _generate_icons() {
 	done
 }
 prepare() {
-	_app_dir="$(_get_app_dir)"
-	_check_electron_version
 	sed -i -e "
 	s/@electronversion@/${_electronversion}/g
 	s/@appname@/${pkgname%-bin}/g
 	" "${srcdir}/${pkgname%-bin}.sh"
-	gendesk -q -f -n \
-		--pkgname="${pkgname%-bin}" \
-		--pkgdesc="${pkgdesc}" \
-		--categories="Utility" \
-		--name="${_pkgname}" \
-		--exec="${pkgname%-bin} %U"
+	chmod +x "${srcdir}/${pkgname%-bin}-${pkgver}-${CARCH}.AppImage"
+	rm -rf "${srcdir}/squashfs-root"
+	"${srcdir}/${pkgname%-bin}-${pkgver}-${CARCH}.AppImage" --appimage-extract > /dev/null
+	_app_dir="$(_get_app_dir)"
+	_check_electron_version
+	sed -i "s/^Exec=.*/Exec=${pkgname%-bin} %U/g" "${_app_dir}/${pkgname%-bin}.desktop"
+	_delete_other_arch_files
+	find "${_app_dir}/resources" -type d -exec chmod 755 {} +
 }
 package() {
 	_app_dir="$(_get_app_dir)"
@@ -80,6 +83,6 @@ package() {
 	install -Dm644 "${srcdir}/${pkgname%-bin}.js" -t "${pkgdir}/usr/lib/${pkgname%-bin}"
 	cp -a "${_app_dir}/resources/." "${pkgdir}/usr/lib/${pkgname%-bin}/"
 	_generate_icons
-	install -Dm644 "${srcdir}/${pkgname%-bin}.desktop" -t "${pkgdir}/usr/share/applications"
-	install -Dm644 "${_app_dir}/resources/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}"
+	install -Dm644 "${_app_dir}/${pkgname%-bin}.desktop" -t "${pkgdir}/usr/share/applications"
+	install -Dm644 "${srcdir}/LICENSE-${pkgver}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
