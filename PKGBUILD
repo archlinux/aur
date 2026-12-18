@@ -2,7 +2,7 @@
 
 pkgname=qrookie-fix
 pkgver=0.4.2
-pkgrel=8
+pkgrel=9
 pkgdesc='Download and install Quest games from ROOKIE (fixed) Public Mirror'
 arch=('x86_64')
 url='https://github.com/SerShef/QRookie'
@@ -21,7 +21,7 @@ depends=(
   android-apktool
 )
 makedepends=(cmake extra-cmake-modules)
-provides=('QRookie' 'qrookie-vrp')
+provides=('qrookie')
 conflicts=('qrookie-vrp')
 replaces=('qrookie-vrp')
 source=("QRookie-${pkgver}-fix6-source.tar.gz::https://github.com/SerShef/QRookie/releases/download/v${pkgver}-fix6/QRookie-${pkgver}-fix6-source.tar.gz")
