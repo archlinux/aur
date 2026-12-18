@@ -1,7 +1,7 @@
 # Maintainer: Alex Indigo <iam@alexindigo.com>
 
 pkgname=iput
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc='iPod sync tool for music and music videos'
 arch=('x86_64')
@@ -12,7 +12,7 @@ makedepends=('cmake>=3.28' 'ninja' 'qt6-tools')
 conflicts=('iput-git' 'iput-bin')
 options=('!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('71445b79f38a8116efc092bd4ab8124b725ad68676bf14ff45d2554af6ddc93e')
+sha256sums=('dc2e19dc6e8843f37806c2b885fa3ce028eff6781a0e5bf8d2a62ab5d014f608')
 
 build() {
     cd "$srcdir"
