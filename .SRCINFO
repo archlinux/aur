@@ -10,8 +10,8 @@ pkgbase = lumo-code-bin
 	conflicts = lumo-code
 	options = !debug
 	source_x86_64 = https://lumo.protondownload.com/code/0.6.9/lumo-x86_64-unknown-linux-musl.tar.gz
-	sha512sums_x86_64 = 1ba4eed584f85d40bcb4017ccb83b8e7f197df341c8b5d8a0d5a78a27b2b8d40b6fb67953d56587971dd4044b71727646ced0ca9243ed13d5c841576c129016e
+	sha512sums_x86_64 = ac076ff912c4da3632b57c90356d0bfd784660a8859c3d0bb9e09d8d97a0f443a20ac6696e726e15ca7c59e036f013be0608b310cec1969d77219876a4afc5a8
 	source_aarch64 = https://lumo.protondownload.com/code/0.6.9/lumo-aarch64-unknown-linux-musl.tar.gz
-	sha512sums_aarch64 = 1d48488238e57dbe30e0104f21b25affcf4f64d332cf2e84e433a70a31608b5d04394c1afeade9294e255ac5388731503863a4a210cc299588aa508232ffba82
+	sha512sums_aarch64 = 6bce505204c5d03cb88cd136a2fc8dbe670e905787008ff8b621ad56a7acfc1ecbc21452dd174279184ce48853351e39694fe791a48e4a1b70efa98f7411c034
 
 pkgname = lumo-code-bin
