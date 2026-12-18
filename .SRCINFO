@@ -1,9 +1,10 @@
 pkgbase = openvpn-auth-oauth2
 	pkgdesc = A Plugin/management interface client for OpenVPN server to handle an OIDC based single sign-on (SSO) auth flows
-	pkgver = 2.4.0
+	pkgver = 2.4.1
 	pkgrel = 1
 	url = https://github.com/jkroepke/openvpn-auth-oauth2
 	arch = x86_64
+	arch = x86_64_v3
 	arch = aarch64
 	license = MIT
 	makedepends = go
@@ -11,7 +12,7 @@ pkgbase = openvpn-auth-oauth2
 	depends = openvpn>=2.6.2
 	backup = etc/conf.d/openvpn-auth-oauth2
 	backup = etc/openvpn-auth-oauth2/config.yaml
-	source = openvpn-auth-oauth2-2.4.0.tar.gz::https://codeload.github.com/jkroepke/openvpn-auth-oauth2/tar.gz/refs/tags/v2.4.0
-	sha256sums = 1e4104f2489ca5decaf52d45952ff3355852f4d5e96bd6a85627ca452bf15de3
+	source = openvpn-auth-oauth2-2.4.1.tar.gz::https://codeload.github.com/jkroepke/openvpn-auth-oauth2/tar.gz/refs/tags/v2.4.1
+	sha256sums = 994cadec8326348f842f0cf3316f1eae753adef9a058d78ec0a6e2191de9bdda
 
 pkgname = openvpn-auth-oauth2

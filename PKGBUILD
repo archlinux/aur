@@ -2,17 +2,17 @@
 # Contributor: Shalygin Konstantin <k0ste@k0ste.ru>
 
 pkgname='openvpn-auth-oauth2'
-pkgver='2.4.0'
+pkgver='2.4.1'
 pkgrel='1'
 pkgdesc='A Plugin/management interface client for OpenVPN server to handle an OIDC based single sign-on (SSO) auth flows'
-arch=('x86_64' 'aarch64')
+arch=('x86_64' 'x86_64_v3' 'aarch64')
 _uri="github.com/jkroepke"
 url="https://${_uri}/${pkgname}"
 license=('MIT')
 makedepends=('go' 'git')
 depends=('openvpn>=2.6.2')
 source=("${pkgname}-${pkgver}.tar.gz::https://codeload.${_uri}/${pkgname}/tar.gz/refs/tags/v${pkgver}")
-sha256sums=('1e4104f2489ca5decaf52d45952ff3355852f4d5e96bd6a85627ca452bf15de3')
+sha256sums=('994cadec8326348f842f0cf3316f1eae753adef9a058d78ec0a6e2191de9bdda')
 backup=("etc/conf.d/${pkgname}"
 	"etc/${pkgname}/config.yaml")
 
