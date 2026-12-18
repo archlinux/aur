@@ -1,0 +1,15 @@
+pkgbase = meros-evidence-index
+	pkgdesc = Index Markdown evidence, inspect backlinks and recover local Meros index snapshots
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/MCB-SMART-BOY/meros
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	makedepends = cargo
+	depends = glibc
+	depends = gcc-libs
+	source = https://github.com/MCB-SMART-BOY/meros/releases/download/v0.3.0/meros-0.3.0-source.tar.gz
+	sha256sums = b337a76e3a281cb6f681ae0abcfc2ad6a490cdf5115e384cc1b27059f09f8aec
+
+pkgname = meros-evidence-index
