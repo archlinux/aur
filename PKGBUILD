@@ -5,16 +5,15 @@ _targetkernelver=6.18
 # Pin kernel sources to a stable tag: the linux-X.Y.y branch moves and breaks checksums
 _kerneltag=v6.18.68
 pkgver=6.18.r41.0a57a52
-pkgrel=3
+pkgrel=4
 pkgdesc="Patched hpsa driver enabling HBA mode on some HP Smart Array controllers (6.18 kernels, e.g. linux-lts)"
 arch=('any')
 url="https://github.com/im-0/hpsahba"
 license=('GPL-2.0-only')
 # The bundled hpsa sources are from ${_targetkernelver}.y; dkms.conf restricts the build to
 # those kernels (BUILD_EXCLUSIVE_KERNEL) instead of pinning a kernel package here
-depends=('dkms')
-optdepends=('linux-lts-headers: build the module for linux-lts'
-            'hpsahba: tool to enable/disable HBA mode on the controller')
+depends=('dkms' 'linux-lts-headers')
+optdepends=('hpsahba: tool to enable/disable HBA mode on the controller')
 makedepends=('git')
 source=("${pkgname}::git+${url}.git#commit=0a57a528dd5cd52214df91e4e9efd197aaa07d68"
         "hpsa-${_kerneltag}.h::https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/plain/drivers/scsi/hpsa.h?h=${_kerneltag}"
