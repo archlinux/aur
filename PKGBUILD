@@ -1,7 +1,7 @@
 # Maintainer: thelooter <evekolb2204@gmail.com>
 
 pkgname=gcx
-pkgver=1.11.0
+pkgver=1.12.0
 pkgrel=1
 pkgdesc='A CLI for managing Grafana Cloud resources, optimized for agentic usage'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('Apache-2.0')
 makedepends=('go>=1.26.3')
 options=('!debug')  # The Go toolchain ships statically-linked binaries without DWARF in a separate package.
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('d319096fe001b271a49dc6a9a41bc8db4063644143a1da8c310929130875fe93')
+sha256sums=('477d193599aaaa4d76d4a768804a55eb1b5975c9169bd89d5103c3b8b4f4301d')
 
 prepare() {
 	cd "$pkgname-$pkgver"

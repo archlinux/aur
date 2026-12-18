@@ -1,6 +1,6 @@
 pkgbase = gcx
 	pkgdesc = A CLI for managing Grafana Cloud resources, optimized for agentic usage
-	pkgver = 1.11.0
+	pkgver = 1.12.0
 	pkgrel = 1
 	url = https://github.com/grafana/gcx
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = gcx
 	license = Apache-2.0
 	makedepends = go>=1.26.3
 	options = !debug
-	source = gcx-1.11.0.tar.gz::https://github.com/grafana/gcx/archive/refs/tags/v1.11.0.tar.gz
-	sha256sums = d319096fe001b271a49dc6a9a41bc8db4063644143a1da8c310929130875fe93
+	source = gcx-1.12.0.tar.gz::https://github.com/grafana/gcx/archive/refs/tags/v1.12.0.tar.gz
+	sha256sums = 477d193599aaaa4d76d4a768804a55eb1b5975c9169bd89d5103c3b8b4f4301d
 
 pkgname = gcx
