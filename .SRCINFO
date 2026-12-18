@@ -1,6 +1,6 @@
 pkgbase = single-file-cli-bin
 	pkgdesc = CLI tool for saving a faithful copy of a complete web page in a single HTML file
-	pkgver = 2.38.0
+	pkgver = 2.38.1
 	pkgrel = 1
 	url = https://github.com/gildas-lormeau/single-file-cli
 	arch = x86_64
@@ -11,13 +11,13 @@ pkgbase = single-file-cli-bin
 	provides = single-file
 	conflicts = single-file-cli
 	options = !strip
-	source = README-2.38.0.md::https://raw.githubusercontent.com/gildas-lormeau/single-file-cli/v2.38.0/README.MD
-	source = LICENSE-2.38.0::https://raw.githubusercontent.com/gildas-lormeau/single-file-cli/v2.38.0/LICENSE
+	source = README-2.38.1.md::https://raw.githubusercontent.com/gildas-lormeau/single-file-cli/v2.38.1/README.MD
+	source = LICENSE-2.38.1::https://raw.githubusercontent.com/gildas-lormeau/single-file-cli/v2.38.1/LICENSE
 	sha256sums = b3829e27897e1bcf34c8a1e370f70862092c7f169e2703568b38023047aadb71
 	sha256sums = 8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
-	source_x86_64 = single-file-x86_64-2.38.0::https://github.com/gildas-lormeau/single-file-cli/releases/download/v2.38.0/single-file-x86_64-linux
-	sha256sums_x86_64 = 48f79e512814ef2945b2dcc1eea8c2d60e01884e86000faac942b4cc950274f2
-	source_aarch64 = single-file-aarch64-2.38.0::https://github.com/gildas-lormeau/single-file-cli/releases/download/v2.38.0/single-file-aarch64-linux
-	sha256sums_aarch64 = a0d3f03a721468111993e80d8288088281c64f39f810e0d7874bc4360a488366
+	source_x86_64 = single-file-x86_64-2.38.1::https://github.com/gildas-lormeau/single-file-cli/releases/download/v2.38.1/single-file-x86_64-linux
+	sha256sums_x86_64 = 8a4d752a4e7a6014caaa05a9164a81a32af3f3fd79e1d09bb9e098e79d37607f
+	source_aarch64 = single-file-aarch64-2.38.1::https://github.com/gildas-lormeau/single-file-cli/releases/download/v2.38.1/single-file-aarch64-linux
+	sha256sums_aarch64 = 29bd1e44800eb5147d7c93f9775b18dd52a0c1e31f03e4a2cf42d98fa503d465
 
 pkgname = single-file-cli-bin
