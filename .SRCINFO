@@ -1,6 +1,6 @@
 pkgbase = mc-router-bin
 	pkgdesc = Route Minecraft client connections to backend servers by requested address
-	pkgver = 1.57.4
+	pkgver = 1.58.0
 	pkgrel = 1
 	url = https://github.com/itzg/mc-router
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = mc-router-bin
 	provides = mc-router
 	conflicts = mc-router
 	options = !debug
-	source_x86_64 = mc-router-bin-1.57.4-x86_64.tar.gz::https://github.com/itzg/mc-router/releases/download/v1.57.4/mc-router_1.57.4_linux_amd64.tar.gz
-	sha256sums_x86_64 = 2b0f33dc987cef606898818a7a3fb214fbf4e928ebcd62609d6fbc0506afd4d8
-	source_aarch64 = mc-router-bin-1.57.4-aarch64.tar.gz::https://github.com/itzg/mc-router/releases/download/v1.57.4/mc-router_1.57.4_linux_arm64.tar.gz
-	sha256sums_aarch64 = 04c591ec9345d5143562bdad7fbc0ae3f69725698e81c795d234f137c7a77f05
+	source_x86_64 = mc-router-bin-1.58.0-x86_64.tar.gz::https://github.com/itzg/mc-router/releases/download/v1.58.0/mc-router_1.58.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = eeb8c48866d5e8f0df211534f6b6ef4d2169a7f998a159d0e7ab1860a4dc7f97
+	source_aarch64 = mc-router-bin-1.58.0-aarch64.tar.gz::https://github.com/itzg/mc-router/releases/download/v1.58.0/mc-router_1.58.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 54e79f7cae8b46a7b18ff1680bc903e9c2b2b84c15363f1612d694bc1e390f8d
 
 pkgname = mc-router-bin
