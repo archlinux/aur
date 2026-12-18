@@ -1,6 +1,6 @@
 pkgbase = infinispan-cli-bin
 	pkgdesc = Command-line interface for Infinispan data grid
-	pkgver = 16.4.0.Dev01
+	pkgver = 16.4.0.Dev02
 	pkgrel = 1
 	url = https://infinispan.org
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = infinispan-cli-bin
 	license = Apache-2.0
 	provides = infinispan-cli
 	conflicts = infinispan-cli
-	source_x86_64 = infinispan-cli-bin-16.4.0.Dev01-x86_64.zip::https://github.com/infinispan/infinispan/releases/download/16.4.0.Dev01/infinispan-cli-16.4.0.Dev01-linux-x86_64.zip
-	sha256sums_x86_64 = 356f497ddde0841aedfe17fdb6aefa5c2a047df90609ace29f2a91f3ccae734c
-	source_aarch64 = infinispan-cli-bin-16.4.0.Dev01-aarch64.zip::https://github.com/infinispan/infinispan/releases/download/16.4.0.Dev01/infinispan-cli-16.4.0.Dev01-linux-aarch_64.zip
-	sha256sums_aarch64 = 688c5280b83eca33cb802bc68134feca1a4c609957f7a2413becd6d98e7b3cce
+	source_x86_64 = infinispan-cli-bin-16.4.0.Dev02-x86_64.zip::https://github.com/infinispan/infinispan/releases/download/16.4.0.Dev02/infinispan-cli-16.4.0.Dev02-linux-x86_64.zip
+	sha256sums_x86_64 = f966134298331dcfd4ac2c0ce5ad0d76e18fc74f0407c7c071884da11fa92db1
+	source_aarch64 = infinispan-cli-bin-16.4.0.Dev02-aarch64.zip::https://github.com/infinispan/infinispan/releases/download/16.4.0.Dev02/infinispan-cli-16.4.0.Dev02-linux-aarch_64.zip
+	sha256sums_aarch64 = fde34f8bd2d29e967d35277b828a83eac6ffaf67c3db20f0c3a57d5dfa4c6b8f
 
 pkgname = infinispan-cli-bin

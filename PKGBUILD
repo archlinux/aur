@@ -1,6 +1,6 @@
 # Maintainer: Infinispan Team <aur@infinispan.org>
 pkgname=infinispan-cli-bin
-pkgver=16.4.0.Dev01
+pkgver=16.4.0.Dev02
 pkgrel=1
 pkgdesc='Command-line interface for Infinispan data grid'
 arch=('x86_64' 'aarch64')
@@ -10,8 +10,8 @@ provides=('infinispan-cli')
 conflicts=('infinispan-cli')
 source_x86_64=("${pkgname}-${pkgver}-x86_64.zip::https://github.com/infinispan/infinispan/releases/download/${pkgver}/infinispan-cli-${pkgver}-linux-x86_64.zip")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.zip::https://github.com/infinispan/infinispan/releases/download/${pkgver}/infinispan-cli-${pkgver}-linux-aarch_64.zip")
-sha256sums_x86_64=('356f497ddde0841aedfe17fdb6aefa5c2a047df90609ace29f2a91f3ccae734c')
-sha256sums_aarch64=('688c5280b83eca33cb802bc68134feca1a4c609957f7a2413becd6d98e7b3cce')
+sha256sums_x86_64=('f966134298331dcfd4ac2c0ce5ad0d76e18fc74f0407c7c071884da11fa92db1')
+sha256sums_aarch64=('fde34f8bd2d29e967d35277b828a83eac6ffaf67c3db20f0c3a57d5dfa4c6b8f')
 
 package() {
   if [[ "$CARCH" == "x86_64" ]]; then
