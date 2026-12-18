@@ -1,6 +1,6 @@
 pkgbase = python-gpy
 	pkgdesc = Gaussian processes framework in python
-	pkgver = 1.16.0
+	pkgver = 1.16.1
 	pkgrel = 1
 	url = https://github.com/SheffieldML/GPy
 	arch = any
@@ -26,7 +26,7 @@ pkgbase = python-gpy
 	optdepends = python-mpi4py
 	optdepends = python-plotly
 	optdepends = python-sphinx
-	source = https://github.com/SheffieldML/GPy/archive/refs/tags/v1.16.0.tar.gz
-	sha256sums = 199807fe95c37c64b13634d68dd244134c0bc88da769d8ccd994ef1064cb704b
+	source = https://github.com/SheffieldML/GPy/archive/refs/tags/v1.16.1.tar.gz
+	sha256sums = e86accb8470874ba194b6910484a37617c4f8e7371b9b2e3a47ccc490f650dd4
 
 pkgname = python-gpy

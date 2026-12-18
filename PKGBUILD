@@ -3,7 +3,7 @@
 
 pkgname=python-gpy
 _name=GPy
-pkgver=1.16.0
+pkgver=1.16.1
 pkgrel=1
 pkgdesc="Gaussian processes framework in python"
 arch=("any")
@@ -37,7 +37,7 @@ makedepends=(
   'python-poetry-core'
 )
 source=("https://github.com/SheffieldML/GPy/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('199807fe95c37c64b13634d68dd244134c0bc88da769d8ccd994ef1064cb704b')
+sha256sums=('e86accb8470874ba194b6910484a37617c4f8e7371b9b2e3a47ccc490f650dd4')
 
 prepare() {
     cd "GPy-${pkgver}"
