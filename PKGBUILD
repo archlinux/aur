@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=jscpd-bin
-pkgver=5.4.3
+pkgver=5.4.4
 pkgrel=1
 pkgdesc="Copy/paste detector for source code"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/jscpd-linux-x64-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/jscpd-linux-arm64-gnu.tar.gz")
-sha256sums_x86_64=('a19d719331b21a047a7537f982566dabcf6d6e5f51581c3b80d9c420979cc92c')
-sha256sums_aarch64=('221a62a254ab4cc42f26e076943ca79ecd311ae41646a76a08e4b790ed8c5fbe')
+sha256sums_x86_64=('14c45e3a679b358548d7c27b2c495bb24cd11bd2619b65cbe4dacffca9655941')
+sha256sums_aarch64=('3cfb392fbc50bc7eb095dee131e59816cc6b7f9c2ecc67bcf0908550b4155d83')
 
 package() {
   install -Dm755 "jscpd" "${pkgdir}/usr/bin/jscpd"
