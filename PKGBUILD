@@ -1,54 +1,57 @@
 # Maintainer: robertfoster
 pkgname=omniphony-studio-bin
-_pkgname="${pkgname%-bin}"
-_appname="Omniphony Studio"
-pkgver=0.6.0 # renovate: datasource=github-releases depName=mgth/Omniphony extractVersion=^v(?<version>\d.+)$
+_pkgname=omniphony-studio-egui
+pkgver=0.8.0 # renovate: datasource=github-releases depName=mgth/Omniphony extractVersion=^v(?<version>\d.+)$
 pkgrel=1
-pkgdesc="Omniphony Studio (Tauri) control and 3D visualization UI for the orender spatial audio engine (binary release)"
+pkgdesc="Omniphony Studio native (egui) control and 3D visualization UI for the orender spatial audio engine (binary release)"
 arch=('x86_64')
 url="https://github.com/mgth/Omniphony"
 license=('GPL-3.0-only')
-depends=('cairo' 'dbus' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3' 'hicolor-icon-theme'
-  'libgcc' 'libsoup3' 'librsvg' 'pipewire' 'wayland' 'webkit2gtk-4.1'
-  'libayatana-appindicator') # dlopen()ed for the tray icon
-optdepends=('harletty-bridge: decode compressed/object-audio formats via the orender bridge plugin')
-provides=("${_pkgname}")
-conflicts=("${_pkgname}" 'orender')
+# the release archive bundles its own orender (built from the same commit);
+# it links libpipewire. wgpu/winit dlopen() the graphics stack: Vulkan (or EGL
+# as fallback) for rendering, Wayland or X11 for the window system, and
+# xkbcommon for keyboard handling
+depends=('glibc' 'hicolor-icon-theme' 'libgcc' 'pipewire'
+  'libglvnd' 'libx11' 'libxcb' 'libxcursor' 'libxi' 'libxkbcommon'
+  'libxkbcommon-x11' 'vulkan-icd-loader' 'wayland')
+optdepends=('harletty-bridge: decode compressed/object-audio formats via the orender bridge plugin'
+  'noto-fonts-cjk: Japanese and Chinese labels'
+  'vulkan-driver: GPU rendering through Vulkan (otherwise wgpu falls back to OpenGL/EGL)'
+  'xdg-desktop-portal: native file dialogs (layout import and export)')
+provides=("${_pkgname}" "${pkgname%-bin}" "${_pkgname}-bin")
+conflicts=("${_pkgname}" "${pkgname%-bin}" "${_pkgname}-bin")
+replaces=("${_pkgname}-bin")
 options=('!debug')
-source=("LICENSE-${pkgver}::https://raw.githubusercontent.com/mgth/Omniphony/v${pkgver}/LICENSE"
-  "${url}/releases/download/v${pkgver}/Omniphony.Studio_${pkgver}_amd64.deb")
-noextract=("Omniphony.Studio_${pkgver}_amd64.deb")
-
-prepare() {
-  mkdir -p "${srcdir}/deb"
-  bsdtar -xOf "${srcdir}/Omniphony.Studio_${pkgver}_amd64.deb" 'data.tar.*' |
-    bsdtar -xf - -C "${srcdir}/deb"
-
-  # upstream leaves Categories empty, so menus file the launcher under "Other"
-  sed -i 's/^Categories=.*/Categories=AudioVideo;Audio;/' \
-    "${srcdir}/deb/usr/share/applications/${_appname}.desktop"
-}
+source=("${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linux-${CARCH}.tar.gz"
+  "${_pkgname}-${pkgver}.png::https://raw.githubusercontent.com/mgth/Omniphony/v${pkgver}/omniphony-studio-egui/assets/icons/128x128.png"
+  "${_pkgname}.desktop")
 
 package() {
-  cd "${srcdir}/deb/usr"
+  cd "${_pkgname}-v${pkgver}-linux-${CARCH}"
 
-  install -Dm755 -t "${pkgdir}/usr/bin" bin/omniphony-studio bin/orender
+  # Studio finds orender, layouts/ and assets/ next to its own executable
+  # (core/src/host/bundle.rs, core/src/host/commands/orender.rs), via
+  # current_exe(): /proc/self/exe resolves the /usr/bin symlink, so the whole
+  # bundle lives under /opt and /usr/bin/orender stays free for other packages
+  local _opt="${pkgdir}/opt/${_pkgname}"
+  install -Dm755 -t "${_opt}" "${_pkgname}" orender
+  install -Dm644 -t "${_opt}/assets" assets/*
+  install -Dm644 -t "${_opt}/layouts" layouts/*.yaml
+  install -Dm644 -t "${_opt}/layouts/legacy" layouts/legacy/*.yaml
 
-  # Tauri resource dir; the exact path (spaces included) is what the app looks up
-  install -dm755 "${pkgdir}/usr/lib"
-  cp -R --no-preserve=ownership "lib/${_appname}" "${pkgdir}/usr/lib/"
-  find "${pkgdir}/usr/lib/${_appname}" -type d -exec chmod 755 {} +
-  find "${pkgdir}/usr/lib/${_appname}" -type f -exec chmod 644 {} +
-  chmod 755 "${pkgdir}/usr/lib/${_appname}/engine/liborender.so.0"
+  install -d "${pkgdir}/usr/bin"
+  ln -s "/opt/${_pkgname}/${_pkgname}" "${pkgdir}/usr/bin/${_pkgname}"
+  # former Tauri Studio command name
+  ln -s "${_pkgname}" "${pkgdir}/usr/bin/${pkgname%-bin}"
 
-  install -Dm644 "share/applications/${_appname}.desktop" \
+  install -Dm644 "${srcdir}/${_pkgname}.desktop" \
     "${pkgdir}/usr/share/applications/${_pkgname}.desktop"
-  install -Dm644 -t "${pkgdir}/usr/share/icons/hicolor/512x512/apps" \
-    share/icons/hicolor/512x512/apps/omniphony-studio.png
+  install -Dm644 "${srcdir}/${_pkgname}-${pkgver}.png" \
+    "${pkgdir}/usr/share/icons/hicolor/128x128/apps/${_pkgname}.png"
 
-  install -Dm644 "${srcdir}/LICENSE-${pkgver}" \
-    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
-            '3778249ce9d3fb0b341f720876e371294c6993814f3668dda58e32cd5d7c2b71')
+sha256sums=('be1745b10a5f093cd0a900870c8e28d16823c0c185adac805e7ee08855084ae6'
+            'fceeadfb485429ccb5c2ec55b65c2106fe8f47d31c9af6f00f576ac6999a6aec'
+            '2d0cfe5e59c1f8691c7235b54a4a8c0e3d81668af8de87f60e24720aa5e37b9e')
