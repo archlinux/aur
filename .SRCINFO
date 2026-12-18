@@ -1,6 +1,6 @@
 pkgbase = session-desktop-bin
 	pkgdesc = Private messaging from your desktop
-	pkgver = 1.19.1
+	pkgver = 1.19.2
 	pkgrel = 1
 	url = https://getsession.org
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = session-desktop-bin
 	provides = session-desktop
 	conflicts = session-desktop
 	options = !strip
-	source = https://github.com/session-foundation/session-desktop/releases/download/v1.19.1/session-desktop-linux-amd64-1.19.1.deb
-	sha256sums = de4eace485b7809e6759b9848a3651d3f080dcca9ee1ef984c045b1b110f3219
+	source = https://github.com/session-foundation/session-desktop/releases/download/v1.19.2/session-desktop-linux-amd64-1.19.2.deb
+	sha256sums = 324844989191ed709ae342b0e0027d25cc28f41ec209100785930dad98b4794a
 
 pkgname = session-desktop-bin
