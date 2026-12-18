@@ -1,5 +1,5 @@
 pkgname=snowflake-pt-client-bin
-pkgver=2.15.4
+pkgver=2.15.5
 pkgrel=1
 pkgdesc='Pluggable Transport using WebRTC, inspired by Flashproxy'
 url=https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake
@@ -10,10 +10,10 @@ optdepends=(torbrowser-launcher)
 backup=(etc/tor/snowflake)
 install=$pkgname.install
 options=(!debug)
-source=(snowflake-v$pkgver.tar.gz::$url/-/jobs/1838202/artifacts/raw/snowflake-v$pkgver.tar.gz
+source=(snowflake-v$pkgver.tar.gz::$url/-/jobs/1899467/artifacts/raw/snowflake-v$pkgver.tar.gz
         snowflake)
-b2sums=(b311f3ac497d2dcf30a7f6fdcde40a363443d524c16bb511ba9c0c67bf741e76fc8a60f56d97bca8da7cbfecdc9eac3d81c32e9f20b8466b4fdebaac211035fa
-        07e13ed1a95751ec66396a9af1d5977dc6e5bc1a6cf10731819db16f40186778beac73fcd6cf09711326bbbf2fb185eb33f1798a670785474a6458ee2ce95fbe)
+b2sums=(686c4352d063a52787e21d4eacc7f65d099c22236c71fa77def4520d5ffba2cde46f7e9ed10c8648114dffdc98b1bfca5729036109852d6dc432f284bd60fa85
+        bea7b65494bb5cce0899ed2fbd3f3122527e8d1dcae9f647305eed6333c1d4136ddd4cc107de5e5405129ee2fc6f1c9370ee79a7ff9e5f63e9d253d73c7284da)
 
 package() {
     install -Dm 755 snowflake-v$pkgver/client/client $pkgdir/usr/bin/snowflake-client
