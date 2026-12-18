@@ -1,6 +1,6 @@
 pkgbase = instatic-bin
 	pkgdesc = The open-source alternative to Webflow, Framer and WordPress
-	pkgver = 0.0.24
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/CoreBunch/Instatic
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = instatic-bin
 	provides = instatic
 	conflicts = instatic
 	options = !debug
-	source_x86_64 = instatic-bin-0.0.24-x86_64.tar.gz::https://github.com/CoreBunch/Instatic/releases/download/v0.0.24/instatic-server-0.0.24-linux-x64.tar.gz
-	sha256sums_x86_64 = 9e95397f5478b4531192cb485be9934c7d4fea07c80e174292dde25c8079eaba
+	source_x86_64 = instatic-bin-1.0.0-x86_64.tar.gz::https://github.com/CoreBunch/Instatic/releases/download/v1.0.0/instatic-server-1.0.0-linux-x64.tar.gz
+	sha256sums_x86_64 = 8ad833848d2cf3aa63bb61c9603d5986e908fb410e6556a5a365f399c7b8f23f
 
 pkgname = instatic-bin
