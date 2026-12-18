@@ -1,26 +1,29 @@
 # Maintainer: FXS <admin@fxs.life>
 pkgname=rustle
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc="A modern music player built with Rust and iced, supporting NetEase Cloud Music"
 arch=('x86_64')
 url="https://github.com/Fei-xiangShi/Rustle"
 license=('AGPL-3.0-or-later')
-depends=(
-    'dbus'
-    'alsa-lib'
-)
-makedepends=(
-    'rust'
-    'cargo'
-)
+_build_pipewire=true
+depends=('alsa-lib')
+makedepends=('cargo')
 optdepends=(
-    'libpulse: PulseAudio support'
-    'pipewire-pulse: PipeWire audio support'
+    'dbus: System tray and MPRIS media controls'
+    'ffmpeg: Fallback decoding for local Ogg, Opus and WMA files'
+    'pipewire-alsa: Route ALSA playback through PipeWire'
+    'pulseaudio-alsa: Route ALSA playback through PulseAudio'
     'vulkan-icd-loader: GPU acceleration'
 )
+_packages=(-p rustle)
+if [[ $_build_pipewire == true ]]; then
+    makedepends+=('clang' 'libpipewire')
+    optdepends+=('libpipewire: Native device monitoring with a running PipeWire service')
+    _packages+=(-p rustle-pipewire)
+fi
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('fc068a73b593fd4f0f4d822f7f03b317d510508587755cd30d68f2f4d249b2f4')
+sha256sums=('61a6e42ba08a2a74f1b8c83e8eb7730314e2bdab9e395cedd5369baecdd835c1')
 
 prepare() {
     cd "Rustle-$pkgver"
@@ -32,13 +35,13 @@ build() {
     cd "Rustle-$pkgver"
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
-    cargo build --frozen --release
+    cargo build --frozen --release "${_packages[@]}" --bins
 }
 
 check() {
     cd "Rustle-$pkgver"
     export RUSTUP_TOOLCHAIN=stable
-    cargo test --frozen
+    cargo test --frozen "${_packages[@]}"
 }
 
 package() {
@@ -46,6 +49,9 @@ package() {
 
     # Install binary
     install -Dm755 "target/release/$pkgname" "$pkgdir/usr/bin/$pkgname"
+    if [[ $_build_pipewire == true ]]; then
+        install -Dm755 target/release/rustle-pipewire "$pkgdir/usr/libexec/rustle-pipewire"
+    fi
 
     # Install desktop metadata and icon
     install -Dm644 "packaging/linux/life.fxs.rustle.desktop" \
