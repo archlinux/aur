@@ -2,7 +2,7 @@
 
 pkgname=tiny-poe2smoother-bin
 _pkgname=tiny-poe2smoother
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=1
 pkgdesc="Desktop app for reducing selected visual and sound effects in Path of Exile 2"
 arch=('x86_64')
@@ -29,7 +29,7 @@ source_x86_64=(
   "poe2smoother-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/poe2smoother-linux-x86_64.tar.gz"
   "LICENSE-$pkgver::https://raw.githubusercontent.com/kengzzzz/tiny-poe2smoother/v$pkgver/LICENSE"
 )
-sha256sums_x86_64=('a107ebddf2bb61352ed875cb739e702df178d0c54c2bab0b11eae957da47d12e'
+sha256sums_x86_64=('2a79e66b7f5c8af723f40697f612f034b0080b2245cb45cf9cdab374275ada96'
                    '1f88511148f9afc5b1f99d4e21e0f6517011f340c46db5e437b1c5e928e14454')
 
 package() {
