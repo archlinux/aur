@@ -5,7 +5,7 @@ _appname=teams-for-linux
 pkgname="${_appname}-electron-bin"
 pkgver=2.35.1
 _electronversion=45
-pkgrel=1
+pkgrel=2
 pkgdesc="Unofficial Microsoft Teams for Linux client."
 arch=(
 	'aarch64'
@@ -45,6 +45,15 @@ _check_electron_version() {
 	[[ "$_ev" != "$_electronversion" ]] && { echo -e "Electron version mismatch: \033[1;31m${_ev}\033[0m (declared \033[1;32m${_electronversion}\033[0m); update _electronversion and regenerate .SRCINFO"; error "aborting"; exit 1; }
 	echo -e "Electron version: \033[1;32m${_ev}\033[0m"
 }
+_delete_other_arch_files() {
+	_arch_regex='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32'; _target_dir="${_app_dir}/resources"
+	[[ ${CARCH:-} == aarch64 ]] && _arch_regex+='|x64|amd64|x86_64' || _arch_regex+='|arm64|aarch64|armv[67]l?'
+	_regex_full=".*/([^/]*[^[:alnum:]])?(${_arch_regex})([^[:alnum:]].*)?$"
+	find "${_target_dir}" -mindepth 1 -regextype posix-extended \
+		\( -ipath '*/assets/*' -o -ipath '*/icons/*' -o -ipath '*/locales/*' -o -ipath '*.appiconset*' -o -ipath '*.iconset*' \) -prune -o \
+		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "${_regex_full}" \
+		-o \( -type f -iregex '.*/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' \) \) -prune -exec rm -rf -- {} +
+}
 _install_icons() {
 	_search_dir="${1:-$srcdir}"; _app_name="${pkgname%-bin}"
 	while IFS= read -r -d '' _icon; do
@@ -54,17 +63,8 @@ _install_icons() {
 			[[ $_icon_size =~ ^[0-9]+x[0-9]+$ ]] || _icon_size=scalable
 		}
 		install -Dm644 "$_icon" "${pkgdir}/usr/share/icons/hicolor/${_icon_size}/apps/${_app_name}.${_icon_ext}"
-	done < <(find "$_search_dir" $ -path '*icons/hicolor/*' -o -path '*/share/pixmaps/*' $ \
-		-type f $ -name '*.png' -o -name '*.svg' $ -print0 2>/dev/null)
-}
-_delete_other_arch_files() {
-	_arch_regex='darwin|macos|osx|android|bsd|musl|loong|riscv|win32|win64|ia32'; _target_dir="$(_get_app_dir)/resources"
-	[[ ${CARCH:-} == aarch64 ]] && _arch_regex+='|x64|amd64|x86_64' || _arch_regex+='|arm64|aarch64|armv[67]l?'
-	_regex_full=".*/([^/]*[^[:alnum:]])?(${_arch_regex})([^[:alnum:]].*)?$"
-	find "${_target_dir}" -mindepth 1 -regextype posix-extended \
-		\( -ipath '*/assets/*' -o -ipath '*/icons/*' -o -ipath '*/locales/*' -o -ipath '*.appiconset*' -o -ipath '*.iconset*' \) -prune -o \
-		\( \( -type d -o \( -type f \( -name '*.node' -o -name '*.so*' -o -name '*.dll' -o -name '*.dylib' -o -name '*.exe' -o -name '*.lib' \) \) \) -iregex "${_regex_full}" \
-		-o \( -type f -iregex '.*/(app-update\.yml|default_app\.asar|package-type|apparmor-profile)$' \) \) -prune -exec rm -rf -- {} +
+	done < <(find "$_search_dir" \( -path '*icons/hicolor/*' -o -path '*/share/pixmaps/*' \) \
+		-type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
 }
 prepare() {
 	sed -i -e "
@@ -75,7 +75,7 @@ prepare() {
 	_app_dir="$(_get_app_dir)"
 	_check_electron_version
 	sed -i -e "
-		s/^Exec=.*/Exeec=${pkgname%-bin} %U/g
+		s/^Exec=.*/Exec=${pkgname%-bin} %U/g
 		s/^Icon=.*/Icon=${pkgname%-bin}/g
 	" "${srcdir}/usr/share/applications/${_appname}.desktop"
 	_delete_other_arch_files

@@ -1,7 +1,7 @@
 pkgbase = teams-for-linux-electron-bin
 	pkgdesc = Unofficial Microsoft Teams for Linux client.
 	pkgver = 2.35.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://ismaelmartinez.github.io/teams-for-linux/
 	arch = aarch64
 	arch = x86_64
