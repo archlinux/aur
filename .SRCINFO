@@ -1,6 +1,6 @@
 pkgbase = capcut-cli
 	pkgdesc = Unofficial CLI for editing CapCut and JianYing projects
-	pkgver = 0.39.1
+	pkgver = 0.39.2
 	pkgrel = 1
 	url = https://github.com/renezander030/capcut-cli
 	arch = any
@@ -8,8 +8,8 @@ pkgbase = capcut-cli
 	makedepends = npm
 	depends = nodejs
 	optdepends = python: helper scripts
-	noextract = capcut-cli-0.39.1.tgz
-	source = capcut-cli-0.39.1.tgz::https://registry.npmjs.org/capcut-cli/-/capcut-cli-0.39.1.tgz
-	sha256sums = f64fb84cd5a2db40a20c1e10642140162eabbd48686d4baf132bad11c09788e8
+	noextract = capcut-cli-0.39.2.tgz
+	source = capcut-cli-0.39.2.tgz::https://registry.npmjs.org/capcut-cli/-/capcut-cli-0.39.2.tgz
+	sha256sums = 761b2fd968c7b2059a769db4534f490846ebbed0aca7ca2b96179a7ae2feee13
 
 pkgname = capcut-cli
