@@ -1,7 +1,7 @@
 # nimbra-bin
-# depends: DT_NEEDED union of installed ELFs (main binary + bundled usr/lib/nimbra WPE runtime, RUNPATH $ORIGIN/../lib/nimbra) minus bundled sonames, plus by-name libvulkan/libEGL, from nimbra 0.1.70 deb, resolved against core+extra 2026-12-17
+# depends: DT_NEEDED union of installed ELFs (main binary + bundled usr/lib/nimbra WPE runtime, RUNPATH $ORIGIN/../lib/nimbra) minus bundled sonames, plus by-name libvulkan/libEGL, from nimbra 0.1.71 deb, resolved against core+extra 2026-12-18
 pkgname=nimbra-bin
-pkgver=0.1.70
+pkgver=0.1.71
 pkgrel=1
 pkgdesc="A calm, fast email client"
 arch=('x86_64')
@@ -54,7 +54,7 @@ optdepends=('gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray
 makedepends=('xz'
              'zstd')
 source=("nimbra_${pkgver}_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v${pkgver}/nimbra_${pkgver}_amd64.deb")
-sha256sums=('6d67719cdaed51e4bbe0f1c589ff36746ae989dee9955a2587f96744582bd4ab')
+sha256sums=('850d72eb3a21c6d7794360b770e1d77ecf4a6eda817106ad708e3edfb02deb3a')
 prepare() {
     local deb="${srcdir}/nimbra_${pkgver}_amd64.deb"
     rm -rf "${srcdir}/extract"
