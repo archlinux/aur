@@ -1,7 +1,7 @@
 # Maintainer: thelooter <evekolb2204@gmail.com>
 
 pkgname=gcx-bin
-pkgver=1.11.0
+pkgver=1.12.0
 pkgrel=1
 pkgdesc='A CLI for managing Grafana Cloud resources, optimized for agentic usage (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ conflicts=('gcx')
 options=('!strip' '!debug')
 source_x86_64=("$pkgname-$pkgver-x86_64.tar.gz::$url/releases/download/v$pkgver/gcx_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::$url/releases/download/v$pkgver/gcx_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('f089aa5409685aa2de6492dd5b723e5a5e8f5dddf884bfe83595662cf5927781')
-sha256sums_aarch64=('f4a4692225a9308f7270ec61c090f4dc7afbac7da4411299760613de50ed2df4')
+sha256sums_x86_64=('dd994919ddfb39d784ff24dcda21c003e94760a70576992e7574a47582eb340c')
+sha256sums_aarch64=('a405c1c1d5a0fdd98b3bca1102a72970636c7fbacab32e48e9a517b571dc2dcb')
 
 package() {
 	# The release tarball extracts its files (gcx, LICENSE, README.md,
