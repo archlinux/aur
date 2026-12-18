@@ -1,6 +1,6 @@
 pkgbase = tigrisfs-bin
 	pkgdesc = High performance FUSE filesystem for AI workloads with S3 compatible backends
-	pkgver = 1.2.7
+	pkgver = 1.2.8
 	pkgrel = 1
 	url = https://github.com/tigrisdata/tigrisfs
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = tigrisfs-bin
 	provides = tigrisfs
 	conflicts = tigrisfs
 	options = !debug
-	source_x86_64 = tigrisfs-bin-1.2.7-x86_64.tar.gz::https://github.com/tigrisdata/tigrisfs/releases/download/v1.2.7/tigrisfs_1.2.7_linux_amd64.tar.gz
-	sha256sums_x86_64 = 2275b480ba1d16489cd281656f58b427bb3e94aff8c7cfed703a0aec285edd14
-	source_aarch64 = tigrisfs-bin-1.2.7-aarch64.tar.gz::https://github.com/tigrisdata/tigrisfs/releases/download/v1.2.7/tigrisfs_1.2.7_linux_arm64.tar.gz
-	sha256sums_aarch64 = 3cd4b06a85495a02c9c9d6afd6bbf78b1dcbf90be7bbccf04cb8177dca4dbcf3
+	source_x86_64 = tigrisfs-bin-1.2.8-x86_64.tar.gz::https://github.com/tigrisdata/tigrisfs/releases/download/v1.2.8/tigrisfs_1.2.8_linux_amd64.tar.gz
+	sha256sums_x86_64 = b9ac2d7c1c7e63e0020a5a24818de225589cee03f42040217b80dc8237aa4b03
+	source_aarch64 = tigrisfs-bin-1.2.8-aarch64.tar.gz::https://github.com/tigrisdata/tigrisfs/releases/download/v1.2.8/tigrisfs_1.2.8_linux_arm64.tar.gz
+	sha256sums_aarch64 = 893ee40681f10c523959610005756c6a5dbca54b66fc8886d7c77bfb53096e8c
 
 pkgname = tigrisfs-bin
