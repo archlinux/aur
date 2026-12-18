@@ -6,7 +6,7 @@ pkgname=rediff-desktop-git
 # The version IS the commit identity, stamped per push by
 # .github/workflows/aur-git.yml — makepkg --printsrcinfo never evaluates
 # pkgver(), so this static line is what both .SRCINFO and builds see.
-pkgver=r72.g042e5da
+pkgver=r72.g680ccbe
 pkgrel=1
 pkgdesc="Desktop front-end for rediff — review and refine AI-assisted code changes in git repositories"
 arch=('x86_64')
@@ -31,9 +31,11 @@ sha256sums=('SKIP')
 
 build() {
   cd "$pkgname"
-  # No --locked: a -git package tracks HEAD, and the committed lockfile
-  # may lag behind Cargo.toml changes.
-  cargo build --release -p rediff-desktop
+  # Fresh target tree: paru reuses $srcdir across builds, and a stale cargo
+  # fingerprint state once left the tree-sitter runtime off the link line.
+  rm -rf target
+  # --locked: build the dependency set the lockfile and CI agree on.
+  cargo build --release --locked -p rediff-desktop
 }
 
 package() {
