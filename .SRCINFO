@@ -1,24 +1,31 @@
 pkgbase = gnome-shell-extension-gtk4-desktop-icons-ng
-	pkgdesc = GTK4 desktop icons extension fork for GNOME Shell 50, 51 with Desktop Widget support
-	pkgver = 100.33
+	pkgdesc = GTK4 desktop icons extension fork for GNOME Shell 50, 51, with Desktop Widget support
+	pkgver = 100.34
 	pkgrel = 1
 	url = https://extensions.gnome.org/extension/5263/gtk4-desktop-icons-ng-ding
+	install = adw-ding.install
 	arch = any
 	license = GPL3
 	makedepends = git
 	makedepends = meson
-	depends = gnome-shell
+	makedepends = glib2
+	makedepends = gettext
+	makedepends = python
+	depends = gnome-shell>=1:50
+	depends = gnome-shell<1:52
+	depends = file-roller
 	depends = nautilus
-	optdepends = file-roller: Work with compressed files
-	optdepends = webkitgtk-6.0: HTML widget support
-	optdepends = libgtop: System monitor widget support
+	optdepends = nodejs: build-time JS tooling
+	optdepends = webkit: HTML widget support
 	provides = gnome-shell-extension-desktop-icons-ng
 	provides = gnome-shell-extension-desktop-icons-ng-git
 	provides = gnome-shell-extension-desktop-icons
 	conflicts = gnome-shell-extension-desktop-icons-ng
 	conflicts = gnome-shell-extension-desktop-icons-ng-git
 	conflicts = gnome-shell-extension-desktop-icons
-	source = git+https://gitlab.com/smedius/desktop-icons-ng.git#commit=b092212be9a6659036f26ab5012527f60bd3760c
+	conflicts = app-adw-ding
+	backup = etc/apparmor.d/adw-desktop-icons
+	source = git+https://gitlab.com/smedius/desktop-icons-ng.git#commit=4a340d1741a961f4973cacd13534790f220c8e44
 	sha256sums = SKIP
 
 pkgname = gnome-shell-extension-gtk4-desktop-icons-ng
