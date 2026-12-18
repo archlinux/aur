@@ -1,6 +1,6 @@
 pkgbase = kilo-bin
 	pkgdesc = The AI coding agent built for the terminal.
-	pkgver = 7.9.0
+	pkgver = 7.10.0
 	pkgrel = 1
 	url = https://github.com/Kilo-Org/kilocode
 	arch = aarch64
@@ -12,9 +12,9 @@ pkgbase = kilo-bin
 	conflicts = kilo
 	options = !debug
 	options = !strip
-	source_aarch64 = kilo-bin_7.9.0_aarch64.tar.gz::https://github.com/Kilo-Org/kilocode/releases/download/v7.9.0/kilo-linux-arm64.tar.gz
-	sha256sums_aarch64 = 6a3d20acaf71092131201ecc3e7644f7f93394e2c2c280e39172816a241b5d0e
-	source_x86_64 = kilo-bin_7.9.0_x86_64.tar.gz::https://github.com/Kilo-Org/kilocode/releases/download/v7.9.0/kilo-linux-x64.tar.gz
-	sha256sums_x86_64 = eccc34f8d4cfbbc84390cd365f500b85e6de35c9d8b7064d97dec44af1279ff8
+	source_aarch64 = kilo-bin_7.10.0_aarch64.tar.gz::https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-linux-arm64.tar.gz
+	sha256sums_aarch64 = 4a5c5fe9900e0a863db046b84365fa70cbaff4dce7876a31f67098dc179477f4
+	source_x86_64 = kilo-bin_7.10.0_x86_64.tar.gz::https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-linux-x64.tar.gz
+	sha256sums_x86_64 = 914166e6a3dd6b421a239483e3dd5dac56b027cd6c59d5de3982a5ee79113c6a
 
 pkgname = kilo-bin
