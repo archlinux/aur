@@ -1,6 +1,6 @@
 pkgbase = dbrust-bin
 	pkgdesc = Lightweight database desktop client (PostgreSQL, SQL Server, ClickHouse, Redis, MongoDB, SQLite) - prebuilt
-	pkgver = 0.1.5
+	pkgver = 0.1.6
 	pkgrel = 1
 	url = https://github.com/edoaurahman/DbRust
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = dbrust-bin
 	conflicts = dbrust
 	options = !strip
 	options = !debug
-	source = https://github.com/edoaurahman/DbRust/releases/download/v0.1.5/dbrust-0.1.5-x86_64-linux.tar.gz
-	sha256sums = SKIP
+	source = https://github.com/edoaurahman/DbRust/releases/download/v0.1.6/dbrust-0.1.6-x86_64-linux.tar.gz
+	sha256sums = d57476c8c5fcae116c5476ae5b77e16f6fa45deb7ff8ffb28456bf1aa149099b
 
 pkgname = dbrust-bin

@@ -1,6 +1,6 @@
 # Maintainer: Ridho Aulia' Rahman <edoaurahman@gmail.com>
 pkgname=dbrust-bin
-pkgver=0.1.5
+pkgver=0.1.6
 pkgrel=1
 pkgdesc="Lightweight database desktop client (PostgreSQL, SQL Server, ClickHouse, Redis, MongoDB, SQLite) - prebuilt"
 arch=('x86_64')
@@ -19,7 +19,7 @@ provides=('dbrust')
 conflicts=('dbrust')
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/dbrust-$pkgver-x86_64-linux.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('d57476c8c5fcae116c5476ae5b77e16f6fa45deb7ff8ffb28456bf1aa149099b')
 
 package() {
   cd "dbrust-$pkgver-x86_64-linux"
