@@ -1,17 +1,17 @@
 pkgbase = openvpn-otp
 	pkgdesc = This plugin adds support for TOTP and HOTP tokens (like Google Authenticator) for OpenVPN
 	pkgver = 1.0
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/evgeny-gridasov/openvpn-otp
 	arch = any
 	license = GPL
 	makedepends = openssl
 	depends = openvpn
-	source = https://github.com/evgeny-gridasov/openvpn-otp/archive/v1.0.tar.gz
+	source = openvpn-otp-1.0.tar.gz::https://codeload.github.com/evgeny-gridasov/openvpn-otp/tar.gz/refs/tags/v1.0
 	source = https://github.com/evgeny-gridasov/openvpn-otp/pull/35.patch
 	source = https://github.com/evgeny-gridasov/openvpn-otp/pull/41.patch
-	md5sums = 3ff2b8f9cc054ccac31f99e9ee704f67
-	md5sums = b199454e79e9c9cb962cbde9626429a0
-	md5sums = 0a90d12752229ac283c9adb975ca9eac
+	sha256sums = bbc68ff0e8b6b52c9d3b8b0516f34660392d7f4f79df4cb6c5c1811da16d6899
+	sha256sums = f68add4508d223ae6daec9f8ae9e1108edf6c60af0b02f8c190ca0c4cff48fa7
+	sha256sums = 0f7108d97b80b8aa0a9dcc02399dfad7c4a367fdef9f0fb3c887fce4d226e021
 
 pkgname = openvpn-otp

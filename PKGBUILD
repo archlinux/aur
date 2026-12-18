@@ -3,38 +3,44 @@
 
 pkgname='openvpn-otp'
 pkgver='1.0'
-pkgrel='4'
+pkgrel='5'
 pkgdesc='This plugin adds support for TOTP and HOTP tokens (like Google Authenticator) for OpenVPN'
 arch=('any')
-url="https://github.com/evgeny-gridasov/${pkgname}"
+_uri="github.com/evgeny-gridasov/${pkgname}"
+url="https://${_uri}"
 license=('GPL')
 depends=('openvpn')
-source=("${url}/archive/v${pkgver}.tar.gz"
+makedepends=('openssl')
+source=("${pkgname}-${pkgver}.tar.gz::https://codeload.${_uri}/tar.gz/refs/tags/v${pkgver}"
 	"${url}/pull/35.patch"
 	"${url}/pull/41.patch")
-makedepends=('openssl')
-md5sums=('3ff2b8f9cc054ccac31f99e9ee704f67'
-         'b199454e79e9c9cb962cbde9626429a0'
-         '0a90d12752229ac283c9adb975ca9eac')
+sha256sums=('bbc68ff0e8b6b52c9d3b8b0516f34660392d7f4f79df4cb6c5c1811da16d6899'
+            'f68add4508d223ae6daec9f8ae9e1108edf6c60af0b02f8c190ca0c4cff48fa7'
+            '0f7108d97b80b8aa0a9dcc02399dfad7c4a367fdef9f0fb3c887fce4d226e021')
 
 prepare() {
-  cd "${srcdir}/${pkgname}-${pkgver}"
-  patch -p1 -i "${srcdir}/35.patch"
-  patch -p1 -i "${srcdir}/41.patch"
+  cd "${pkgname}-${pkgver}"
+  for e in "${srcdir}/"*".patch"
+    do
+    echo "Apply patch: ${e}"
+    patch -p1 -i "${e}"
+  done
+}
 
+build() {
+  cd "${pkgname}-${pkgver}"
+  export CFLAGS="${CFLAGS} ${DEBUG_CFLAGS}"
+  export CXXLAGS="${CXXFLAGS} ${DEBUG_CXXFLAGS}"
+  export LDFLAGS="${LDFLAGS}"
   ./autogen.sh
   ./configure \
     --prefix="/usr" \
     --with-openvpn-plugin-dir="/usr/lib/openvpn/plugins"
-}
-
-build() {
-  cd "${srcdir}/${pkgname}-${pkgver}"
   make
 }
 
 package() {
-  cd "${srcdir}/${pkgname}-${pkgver}"
+  cd "${pkgname}-${pkgver}"
   make DESTDIR="${pkgdir}" install
   libtool --finish "${pkgdir}/usr/lib/openvpn/plugins"
 }
