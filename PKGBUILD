@@ -5,7 +5,7 @@ _gitname=atmosphera
 pkgname=atmosphera-git
 _release_ver=0.12.0.r0
 pkgver=0.6.0.r0.g0000000
-pkgrel=18
+pkgrel=19
 install=atmosphera-git.install
 pkgdesc="Atmosphera - a customizable desktop shell for Niri and Hyprland, built with Quickshell (git version)"
 arch=('any')
@@ -49,6 +49,7 @@ optdepends=(
   'python-dateutil: recurring monthly/yearly calendar events'
   'qt6-webengine: PDF previews in the file chooser'
   'syntax-highlighting: syntax colors in the QML Playground editor'
+  'fuse-overlayfs: Developer Mode copy-on-write shell overrides'
 )
 provides=('atmosphera' 'xdg-desktop-portal-impl')
 conflicts=('atmosphera')
@@ -123,4 +124,6 @@ package() {
   # Supervised shell as a systemd user service (DMS pattern); activated per
   # compositor via `atmosphera setup <wm>` (add-wants), never force-enabled.
   install -Dm644 Scripts/systemd/atmosphera.service "$pkgdir/usr/lib/systemd/user/atmosphera.service"
+  install -Dm644 Scripts/systemd/atmosphera-devmode-mount.service "$pkgdir/usr/lib/systemd/user/atmosphera-devmode-mount.service"
+  chmod 755 "$pkgdir/etc/xdg/quickshell/atmosphera/Scripts/bash/"{atmosphera-launch,atmosphera-dev}
 }
