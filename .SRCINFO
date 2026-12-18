@@ -1,6 +1,6 @@
 pkgbase = clip-cli-bin
 	pkgdesc = System clipboard bridge for the terminal - pipe content in, paste content out
-	pkgver = 3.0.2
+	pkgver = 3.1.0
 	pkgrel = 1
 	url = https://github.com/someoneonsmile/clip
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = clip-cli-bin
 	conflicts = clip-bin
 	options = !strip
 	options = !debug
-	source_x86_64 = clip-3.0.2-x86_64-linux-gnu.tar.gz::https://github.com/someoneonsmile/clip/releases/download/v3.0.2/clip-x86_64-linux-gnu.tar.gz
+	source_x86_64 = clip-3.1.0-x86_64-linux-gnu.tar.gz::https://github.com/someoneonsmile/clip/releases/download/v3.1.0/clip-x86_64-linux-gnu.tar.gz
 	sha256sums_x86_64 = SKIP
-	source_aarch64 = clip-3.0.2-aarch64-linux-gnu.tar.gz::https://github.com/someoneonsmile/clip/releases/download/v3.0.2/clip-aarch64-linux-gnu.tar.gz
+	source_aarch64 = clip-3.1.0-aarch64-linux-gnu.tar.gz::https://github.com/someoneonsmile/clip/releases/download/v3.1.0/clip-aarch64-linux-gnu.tar.gz
 	sha256sums_aarch64 = SKIP
 
 pkgname = clip-cli-bin
