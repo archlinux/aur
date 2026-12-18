@@ -6,8 +6,8 @@
 pkgbase=webstorm-eap
 pkgname=(webstorm-eap webstorm-eap-jre)
 _pkgname=WebStorm
-pkgver=263.8311.213
-_pkgver=2026.3.1
+pkgver=263.9005.87
+_pkgver=2026.3.2
 pkgrel=1
 pkgdesc="JavaScript IDE and HTML editor. Early Access Program."
 arch=('x86_64')
@@ -19,9 +19,9 @@ source=(https://download.jetbrains.com/webstorm/${_pkgname}-${_pkgver}.tar.gz
   jetbrains-webstorm-eap.desktop
   ${_pkgname}_license.txt)
 
-sha512sums=('6f908d29bebb79bf8ba5698e37678d4912309c2c79ff5d2a26c275cf91480e64f109fed7de31a07b5ea6b7c678087927cd8dedd0a465a235f65160b5055d3ce0'
-            'ec23fd12819b10e328e93d4f176b108c3e34ca12f19148d576541b6ea348f8e797a14294819b0714e9bbc5cc11e7485f534825aaa21dd6ba79740f071c391f15'
-            '1f8d58d9ede3631e7cc78a73dfc1687b0b9f9c134e0142c31cb606d0f82835d81f1ede7afb7c55b266283660b6e23f58c3580b39e220cc43a00bb3a6dd2cf804')
+sha512sums=('76b5ce522c232717e06cd98488e218f34fc06884e5ae256fbd80950077d45f2405891ccd02e5285ead28b51a81c36843d498fe2c405a52718cc441a070f10104'
+  'ec23fd12819b10e328e93d4f176b108c3e34ca12f19148d576541b6ea348f8e797a14294819b0714e9bbc5cc11e7485f534825aaa21dd6ba79740f071c391f15'
+  '1f8d58d9ede3631e7cc78a73dfc1687b0b9f9c134e0142c31cb606d0f82835d81f1ede7afb7c55b266283660b6e23f58c3580b39e220cc43a00bb3a6dd2cf804')
 
 prepare() {
   cd "${srcdir}/${_pkgname}-${pkgver}"
