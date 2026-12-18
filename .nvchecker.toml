@@ -1,0 +1,4 @@
+[parkland-bin]
+source = "git"
+git = "https://github.com/flatpark/parkland.git"
+prefix = "v"
