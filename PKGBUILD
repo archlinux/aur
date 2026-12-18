@@ -64,7 +64,7 @@ package() {
   # Every top-level QML module directory has to be listed here. Missing one
   # doesn't fail the build — it fails at runtime, on the user's machine,
   # with `module "qs.<Name>" is not installed`.
-  cp -r shell.qml greeter.qml Commons Services Modules Widgets Assets bin "$dest/"
+  cp -r shell.qml greeter.qml Commons Services Modules Widgets Assets bin plugins "$dest/"
 
   # The settings panel's Home and About tabs read this, since there's no .git to ask here.
   echo "v$pkgver" > "$dest/version"
