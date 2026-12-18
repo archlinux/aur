@@ -2,8 +2,8 @@
 
 pkgname=qtl-seq
 _name=QTL-seq
-pkgver=3.0.0
-pkgrel=2
+pkgver=3.0.1
+pkgrel=1
 pkgdesc='Pipeline for bulk segregant analysis. https://doi.org/10.7717/peerj.13170'
 arch=('any')
 url="https://github.com/YuSugihara/QTL-seq"
@@ -29,7 +29,7 @@ makedepends=(
             )
 options=(!emptydirs)
 source=($_name-$pkgver.tar.gz::"https://github.com/YuSugihara/QTL-seq/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a8d1049807b483fe93d6fec9307d8161c7729c823d9ac4552245c4cd2613940a')
+sha256sums=('9ef447dec2801324bd63ba661fd044fd7c396dec8d096ea836c904213fa97934')
 
 build() {
   cd "$srcdir/$_name-$pkgver"

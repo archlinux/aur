@@ -1,7 +1,7 @@
 pkgbase = qtl-seq
 	pkgdesc = Pipeline for bulk segregant analysis. https://doi.org/10.7717/peerj.13170
-	pkgver = 3.0.0
-	pkgrel = 2
+	pkgver = 3.0.1
+	pkgrel = 1
 	url = https://github.com/YuSugihara/QTL-seq
 	arch = any
 	license = GPL-3.0-or-later
@@ -21,7 +21,7 @@ pkgbase = qtl-seq
 	optdepends = mutmap: identify causative mutations responsible for phenotype
 	optdepends = snpeff: legacy variant annotation
 	options = !emptydirs
-	source = QTL-seq-3.0.0.tar.gz::https://github.com/YuSugihara/QTL-seq/archive/refs/tags/v3.0.0.tar.gz
-	sha256sums = a8d1049807b483fe93d6fec9307d8161c7729c823d9ac4552245c4cd2613940a
+	source = QTL-seq-3.0.1.tar.gz::https://github.com/YuSugihara/QTL-seq/archive/refs/tags/v3.0.1.tar.gz
+	sha256sums = 9ef447dec2801324bd63ba661fd044fd7c396dec8d096ea836c904213fa97934
 
 pkgname = qtl-seq
