@@ -38,6 +38,7 @@ const INTL_REPLACEMENTS = [
   ['https://platform.minimaxi.com', 'https://platform.minimax.io'],
   ['https://www.minimaxi.com', 'https://www.minimax.io'],
   ['https://code.minimax.cn', 'https://code.minimax.io'],
+  ['wss://code.minimax.cn', 'wss://code.minimax.io'],
   ['https://share.mcode.cn', 'https://share.mcode.io'],
   ['REGION:"cn"', 'REGION:"overseas"'],
   ['NEXT_PUBLIC_LOCALE="zh"', 'NEXT_PUBLIC_LOCALE="en"'],
@@ -96,14 +97,14 @@ function patchIntl(rel, source) {
   }
   // Up to 3.1.11 the Windows installer carried a duplicated region module
   // (webpack module 58291) exporting a1/isOverseas; the overseas build needs
-  // that flag flipped. Minified variable names differ per chunk, so resolve
-  // the export name first. 3.1.12 ships separate per-region installers and has
-  // no such module, in which case the region is asserted on .env.local below.
-  if (out.includes('58291:function')) {
+  // that flag flipped. Since 3.1.12 the region comes from the channel-specific
+  // installer, and 3.1.27 reuses webpack id 58291 for the platform constants
+  // module, so only an a1 export marks the legacy region module.
+  const start = out.indexOf('58291:function');
+  const legacyA1 = start < 0 ? null : out.slice(start, start + 1200).match(/a1:function\(\)\{return (\w+)\}/);
+  if (legacyA1) {
     regionModuleSeen++;
-    const start = out.indexOf('58291:function');
-    const match = out.slice(start, start + 1200).match(/a1:function\(\)\{return (\w+)\}/);
-    if (!match) throw new Error(`a1 export not found in ${rel}`);
+    const match = legacyA1;
     const name = match[1];
     const assign = new RegExp(`(?<![\\w$])${name}=!(\\d)`);
     const found = assign.exec(out.slice(start));
@@ -210,11 +211,19 @@ function main() {
     const envItem = packed.find((i) => i.rel === '.env.local');
     if (!envItem || !envItem.patched) throw new Error('.env.local missing from the payload');
     const envText = envItem.patched.toString('utf8');
-    if (!envText.includes('https://agent.minimax.io')) {
+    // 3.1.27 的 .env.local 不再列 agent 端点，只保留业务域名、登录与 WebSocket。
+    if (!envText.includes('NEXT_PUBLIC_DOMAIN_URL="https://code.minimax.io"')) {
       throw new Error('.env.local still points at the cn domain');
     }
     if (envText.includes('minimax.cn')) {
       throw new Error('.env.local still references minimax.cn endpoints');
+    }
+    // 3.1.27 dropped the isOverseas export and derives the region from the
+    // build-time REGION constant in every chunk; make sure none survived.
+    const stillCn = packed.filter(
+      (i) => i.patched && i.patched.toString('utf8').includes('REGION:"cn"'));
+    if (stillCn.length) {
+      throw new Error(`REGION:"cn" left in ${stillCn.map((i) => i.rel).join(', ')}`);
     }
   }
 
