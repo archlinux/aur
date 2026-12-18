@@ -1,7 +1,7 @@
 # Maintainer: 3ri4nG0ld <brianldg92@gmail.com>
 pkgname=epixnet
 _reponame=EpixNet
-pkgver=0.7.4
+pkgver=0.7.6
 pkgrel=1
 _ffver="153.9.0esr"
 pkgdesc="Decentralized peer-to-peer web platform (node, browser launcher, and EVX worker)"
@@ -41,7 +41,7 @@ _archive="${_reponame}-${pkgver}"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
 source_x86_64=("firefox-${_ffver}-x86_64.tar.xz::https://download-installer.cdn.mozilla.net/pub/firefox/releases/${_ffver}/linux-${CARCH}/en-US/firefox-${_ffver}.tar.xz")
 source_aarch64=("firefox-${_ffver}-aarch64.tar.xz::https://download-installer.cdn.mozilla.net/pub/firefox/releases/${_ffver}/linux-${CARCH}/en-US/firefox-${_ffver}.tar.xz")
-sha256sums=('1e81a3503eb782d7eb7d18024467eaebff31760c7e0921ea930daa6484d7a4f5')
+sha256sums=('81623c670a92ec264b76968e9bce3a02b651009cb9b7033e518dcafc7b4cc535')
 sha256sums_x86_64=('59d3245692ab4522bac50a8fe06d55e5783f95fe0bae9416bc93b113d3d8bc99')
 sha256sums_aarch64=('87a3d06b0737258f1722ec0453897a5a375ecd69f76aa0cee119e49b400dfdc4')
 
