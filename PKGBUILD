@@ -4,14 +4,14 @@
 # - Sirish <aditya [at] saky [dot] in>
 
 pkgname=lavacli
-pkgver=3.3.0
+pkgver=3.4.0
 pkgrel=1
 pkgdesc="Command line interface for LAVA"
 arch=('any')
 url="https://gitlab.com/lava/lavacli"
 license=('AGPL3')
 source=("$url/-/archive/v$pkgver/lavacli-v$pkgver.tar.gz")
-sha256sums=('78eb4f28b0a8489f4f3f62bebda0a099dfb317f6a5eeb4197757e2d07b727859')
+sha256sums=('df1d2c55c49ab374a97d461a001378de0d753a18ae1860742128359775dba801')
 depends=(python python-{aiohttp,jinja,requests,ruamel-yaml,voluptuous})
 makedepends=(python-build python-installer python-setuptools python-wheel)
 
