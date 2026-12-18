@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=MK8-online
+Comment=Prepare and run MK8 Deluxe locally
+Exec=MK8-online
+Icon=io.github.mk8online.launcher
+Categories=Game;
+Terminal=false

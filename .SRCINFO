@@ -1,0 +1,22 @@
+pkgbase = mk8-online-bin
+	pkgdesc = Experimental static recompilation of Mario Kart 8 deluxe for online play. (Binary version)
+	pkgver = 0.8.0
+	pkgrel = 1
+	url = https://github.com/Vnnc1/MK8-online
+	arch = x86_64
+	license = GPL-3.0-or-later
+	license = GPL3
+	license = MIT
+	license = LGPL-2.1-or-later
+	depends = vulkan-driver
+	depends = gtk3
+	depends = libsoup3
+	depends = webkit2gtk-4.1
+	provides = mk8-online
+	conflicts = mk8-online
+	source = mk8-online-bin-0.8.0.tar.gz::https://github.com/Vnnc1/MK8-online/releases/download/v0.8.0/MK8-online-0.8.0-linux-x86_64.tar.gz
+	source = io.github.mk8online.launcher.desktop
+	sha256sums = b0ad33d802302ce87d904a589dcf374c17db4922737151b97a801e5118e36b48
+	sha256sums = SKIP
+
+pkgname = mk8-online-bin
