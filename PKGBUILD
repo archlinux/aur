@@ -25,8 +25,7 @@ makedepends=(cmake extra-cmake-modules)
 provides=(QRookie)
 source=("https://github.com/glaumar/QRookie/archive/refs/tags/v${pkgver}.tar.gz"
   qrookie-mirror-fix.patch)
-sha256sums=('e837e63a357c5ba08378fc5459ef966cc0617036e90ef2cf8717424a017c53c5'
-            '751885281d1354630762f7e1d14e848a2793476e66b1e8abffbc6b5641a9103d')
+sha256sums=('e837e63a357c5ba08378fc5459ef966cc0617036e90ef2cf8717424a017c53c5')
 
 prepare() {
   cd "QRookie-${pkgver}"
