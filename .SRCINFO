@@ -1,6 +1,6 @@
 pkgbase = koda-desktop-bin
 	pkgdesc = Koda AI desktop client (prebuilt AppImage)
-	pkgver = 2.0.0
+	pkgver = 2.3.0
 	pkgrel = 1
 	url = https://www.kodacode.ru/
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = koda-desktop-bin
 	provides = koda-desktop
 	conflicts = koda-desktop
 	options = !strip
-	source_x86_64 = Koda-Desktop-2.0.0.AppImage::https://nexus.kodacode.online/repository/koda-desktop/tags/v2.0.0/linux/Koda-Desktop-2.0.0.AppImage
-	sha256sums_x86_64 = 62a2321a24bcca2b64792b2ac54d94f5518d5cfc8735017dceb123113dd177e5
+	source_x86_64 = Koda-Desktop-2.3.0.AppImage::https://nexus.kodacode.online/repository/koda-desktop/tags/v2.3.0/linux/Koda-Desktop-2.3.0.AppImage
+	sha256sums_x86_64 = 902f3a285530fab197aaf5b5f9272be322e1d1af67a3e66dd04104c73fcbf32b
 
 pkgname = koda-desktop-bin
