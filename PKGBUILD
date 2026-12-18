@@ -1,6 +1,6 @@
 # Maintainer: hyperpuncher
 pkgname=leantube-bin
-pkgver=0.16.0
+pkgver=0.17.0
 pkgrel=1
 pkgdesc='lightweight native YouTube client for TV and desktop'
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ conflicts=('leantube')
 options=('!strip' '!debug')
 source_x86_64=("$pkgname-$pkgver-linux-x64.tar.zst::$url/releases/download/v$pkgver/leantube-linux-x64.tar.zst")
 source_aarch64=("$pkgname-$pkgver-linux-arm64.tar.zst::$url/releases/download/v$pkgver/leantube-linux-arm64.tar.zst")
-sha256sums_x86_64=('a67d2badfa08d9dd8ee16c56bec1544f11bf7943db57554010a55fd9dea93477')
-sha256sums_aarch64=('420136932f26983d0e7cbc9339585a2d8eb53e806819c69df8a66b3663382ae1')
+sha256sums_x86_64=('a746314086c8ce6be1f67663cc9c2859910936192f7f1a9670167877b7221ff0')
+sha256sums_aarch64=('58aaa4e479e8b09751a7fd9976f8443f805f2ffc8eee52affd8ceda56782bd82')
 
 package() {
 	cd "$srcdir" || return 1
