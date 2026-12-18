@@ -1,6 +1,6 @@
 # Maintainer: Sandwich Farm <maintainers@sandwich.farm>
 pkgname=hyprlax
-pkgver=2.2.8
+pkgver=2.2.9
 pkgrel=1
 pkgdesc="Smooth parallax wallpaper animation for Hyprland and other Wayland compositors"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ optdepends=(
   'niri: Niri scrollable workspaces'
 )
 source=("hyprlax-v${pkgver}.tar.gz::https://github.com/sandwichfarm/hyprlax/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('8509e51939b014f146695df8d969b463ea2da5eed0d15548d36257efc6a720ce')
+sha256sums=('ce042dcbb001bea49b734bce7fddc2effba16fb346d696d15f561a5d1a9a6a0b')
 
 build() {
   cd "${srcdir}/hyprlax-${pkgver}"
