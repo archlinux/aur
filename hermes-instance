@@ -12,6 +12,7 @@ Commands:
   disable      Disable service
   remove       Stop, disable, remove user, home and generated files
   regenerate   Regenerate hardening from config
+  credentials  Manage per-instance WebApp credentials
 
 Options:
   --now        Start/stop the service immediately
@@ -28,6 +29,9 @@ Examples:
   hermes-instance regenerate --all
   hermes-instance disable --now hermes-work
   hermes-instance remove hermes-work
+  hermes-instance credentials init hermes
+  hermes-instance credentials rotate hermes
+  hermes-instance credentials status hermes
 
 Run "hermes-instance remove NAME" before uninstalling this package,
 otherwise generated files are cleaned up by the package post-remove hook.
@@ -38,6 +42,19 @@ EOF
 [[ $# -ge 1 ]] || usage
 ACTION=$1
 shift
+
+if [[ "$ACTION" == credentials ]]; then
+    [[ $# -eq 2 ]] || usage
+
+    case "$1" in
+        init|rotate|status)
+            exec /usr/bin/python -I "$GENERATOR" credentials "$1" "$2"
+            ;;
+        *)
+            usage
+            ;;
+    esac
+fi
 
 NOW=0
 DASHBOARD=0

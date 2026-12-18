@@ -1,6 +1,6 @@
 # john git@johne.lanlabs.org
 pkgname=hermes-agent-hardening
-pkgver=0.1.8
+pkgver=0.1.9
 pkgrel=1
 pkgdesc="System hardening for Hermes Agent instances"
 arch=('any')
@@ -28,12 +28,12 @@ sha256sums=('067eae12f1b9fd0ec6920210d547ee7756344e82be8818852bde7f56144e4f00'
             '5834b2c66d2229f6b6012cf73c3772817edad817e09d6086d1466835993902d3'
             'e03d3e25e18a6dbff50161131cae68c2c66970b33257595593da795a6110af77'
             'ad5325226cb7ce8f6d69ad73bd6a8c364e7698d79514640eac5ff84a1b1b9106'
-            '5f6338107b5a2d85c94169a99c91978c1731dfc86d04254be0ab6d55caf19ad9'
-            '83130181f3dc53f1f081018a856f52b442b315b2c4c507f10a996a0973eff55e'
+            '427e356435519a56358096d1819196c54c512d32f5c025e3fa1744b9cccede0a'
+            '0ce26cfcbd4bd0e725af426114eb945187405686e13fd219753ace28aeb6e675'
             'f93db1ca1b362b17dbd649d647b99e0681b6a4674456d787a1df633332622694'
             '0e793147e5d3310a26e69f56fa75e05c44f6dc602c14e483298dc399c993d5b1'
             'a19d914cfe0ee5ae6d1e44fc7d56bb9ac0af4abe5f3c7e6dd933a48527422465'
-            '382ae1efa214fec68b336299452086b96fc13524f06fa21707ed00318c57c6b4')
+            'd79997a4d6fcad1ea8699778802993e5a19b8b51000a040dec5b3d425d124215')
 options=('!debug' '!strip')
 
 check() {
@@ -83,4 +83,8 @@ package() {
 
     install -Dm644 README.md \
         "$pkgdir/usr/share/doc/$pkgname/README.md"
+
+    # Per-instance credentials (generated locally, never packaged)
+    install -dm700 \
+        "$pkgdir/etc/hermes-agent-hardening/credentials"
 }

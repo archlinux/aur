@@ -7,12 +7,19 @@ Usage:
     hermes-hardening-config remove NAME
     hermes-hardening-config --check-config
 """
+import base64
+import getpass
+import hashlib
 import json
 import os
 import pwd
+import re
+import secrets
 import shutil
+import stat
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from string import Template
 
@@ -21,6 +28,7 @@ ROOT = Path(os.environ.get("HERMES_HARDENING_ROOT", "/"))
 CONFIG_DIR = ROOT / "etc/hermes-agent-hardening"
 DEFAULT_CONF = CONFIG_DIR / "default.conf"
 INSTANCES_DIR = CONFIG_DIR / "instances"
+CREDENTIALS_DIR = CONFIG_DIR / "credentials"
 
 SHARE_DIR = Path("/usr/share/hermes-agent-hardening")
 APPARMOR_TMPL = SHARE_DIR / "hermes-agent-hardening.apparmor.tmpl"
@@ -165,6 +173,125 @@ def generate_apparmor(instance, cfg):
     run(f"apparmor_parser -r {rooted(f'/etc/apparmor.d/hermes-agent-hardening-{instance}')}")
 
 
+def credential_path(instance):
+    if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.-]*", instance):
+        raise SystemExit("Invalid instance name")
+    return CREDENTIALS_DIR / f"{instance}.env"
+
+
+def generate_credentials_dropin(instance):
+    path = credential_path(instance)
+    gw_dir = f"/etc/systemd/system/hermes-gateway@{instance}.service.d"
+
+    if path.is_file():
+        write(
+            f"{gw_dir}/80-credentials.conf",
+            "[Service]\n"
+            "EnvironmentFile=/etc/hermes-agent-hardening/credentials/%i.env\n",
+        )
+
+
+def credentials(action, instance):
+    if os.geteuid() != 0:
+        raise SystemExit("Credential management requires root")
+
+    path = credential_path(instance)
+    get_uid(instance)
+
+    if action not in ("init", "rotate", "status"):
+        raise SystemExit("Invalid credential action")
+
+    directory = CREDENTIALS_DIR.lstat()
+
+    if (
+        not stat.S_ISDIR(directory.st_mode)
+        or directory.st_uid != 0
+        or directory.st_gid != 0
+        or stat.S_IMODE(directory.st_mode) != 0o700
+    ):
+        raise SystemExit("Unsafe credentials directory")
+
+    exists = os.path.lexists(path)
+
+    if exists:
+        info = path.lstat()
+        if (
+            not stat.S_ISREG(info.st_mode)
+            or info.st_uid != 0
+            or info.st_gid != 0
+            or stat.S_IMODE(info.st_mode) != 0o600
+        ):
+            raise SystemExit("Unsafe credential file")
+
+    if action == "status":
+        print(f"Instance: {instance}")
+        print(f"Credentials: {'present' if exists else 'absent'}")
+        if exists:
+            print("Permissions: root:root 0600")
+        return
+
+    if action == "init" and exists:
+        raise SystemExit("Credentials already exist; use rotate")
+
+    if action == "rotate" and not exists:
+        raise SystemExit("Credentials missing; use init")
+
+    if not sys.stdin.isatty():
+        raise SystemExit("An interactive terminal is required")
+
+    password = getpass.getpass("New WebApp password: ")
+    confirm = getpass.getpass("Confirm password: ")
+
+    if not password or password != confirm:
+        raise SystemExit("Passwords empty or do not match")
+
+    salt = secrets.token_bytes(16)
+    digest = hashlib.scrypt(
+        password.encode(),
+        salt=salt,
+        n=16384,
+        r=8,
+        p=1,
+        dklen=32,
+    )
+
+    def b64(value):
+        return base64.b64encode(value).decode()
+
+    password_hash = (
+        f"scrypt$16384$8$1${b64(salt)}${b64(digest)}"
+    )
+    secret = b64(secrets.token_bytes(32))
+
+    content = (
+        f"HERMES_DASHBOARD_BASIC_AUTH_PASSWORD_HASH='{password_hash}'\n"
+        f"HERMES_DASHBOARD_BASIC_AUTH_SECRET='{secret}'\n"
+    )
+
+    fd, tmp = tempfile.mkstemp(dir=CREDENTIALS_DIR)
+
+    try:
+        with os.fdopen(fd, "w") as f:
+            os.fchown(f.fileno(), 0, 0)
+            os.fchmod(f.fileno(), 0o600)
+            f.write(content)
+            f.flush()
+            os.fsync(f.fileno())
+
+        if action == "init":
+            os.link(tmp, path)
+        else:
+            os.replace(tmp, path)
+    finally:
+        Path(tmp).unlink(missing_ok=True)
+
+    generate_credentials_dropin(instance)
+    subprocess.run(["systemctl", "daemon-reload"], check=True)
+
+    print(f"Credentials updated for {instance}.")
+    print(f"Apply with: systemctl restart hermes-gateway@{instance}.service")
+
+
 def generate_systemd(instance, uid, cfg):
     limits = cfg["Limits"]
     allow = as_list(cfg["Network"].get("Allow"))
@@ -239,6 +366,8 @@ def generate_systemd(instance, uid, cfg):
     slice_network = f"[Slice]\n{allow_lines}IPAddressDeny={NETWORK_DENY}\n"
 
     write(f"{slice_dir}/60-network.conf", slice_network)
+
+    generate_credentials_dropin(instance)
 
 def generate_sudoers(instance):
     path = f"/etc/sudoers.d/hermes-logs-{instance}"
@@ -338,6 +467,8 @@ def main():
         generate(args[1])
     elif len(args) == 2 and args[0] == "remove":
         remove(args[1])
+    elif len(args) == 3 and args[0] == "credentials":
+        credentials(args[1], args[2])
     elif args and args[0] == "--check-config":
         sys.exit(check_config())
     else:

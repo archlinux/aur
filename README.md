@@ -49,6 +49,50 @@ session manager runs at boot):
 sudo hermes-instance enable --now --dashboard hermes
 ```
 
+## WebApp credentials
+
+Credentials are managed independently for each gateway instance.
+
+Initialize:
+
+```sh
+hermes-instance credentials init hermes
+```
+
+Rotate password and signing secret:
+
+```sh
+hermes-instance credentials rotate hermes
+```
+
+Check credential file presence and permissions:
+
+```sh
+hermes-instance credentials status hermes
+```
+
+Restart the gateway after creating or rotating credentials:
+
+```sh
+systemctl restart hermes-gateway@hermes.service
+```
+
+Credentials are stored in:
+
+    /etc/hermes-agent-hardening/credentials/NAME.env
+
+The directory is root-owned (0700) and files are root-owned (0600).
+
+Credentials are never generated or rotated during package upgrades
+or hardening regeneration.
+
+After migrating an existing instance and verifying authentication,
+remove dashboard.basic_auth.password_hash, password (if present),
+and secret from config.yaml. Retain the username.
+
+Credential files survive instance removal and must be removed
+explicitly before reusing an instance name.
+
 ## Configuration
 
 Global defaults live in `/etc/hermes-agent-hardening/default.conf`.
