@@ -1,0 +1,19 @@
+pkgbase = rpak-bin
+	pkgdesc = flatpak wrapper with parallel extra-data downloads and cleanup
+	pkgver = 0.5.2
+	pkgrel = 1
+	url = https://github.com/flatpark/rpak
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = flatpak
+	provides = rpak=0.5.2
+	conflicts = rpak
+	source = LICENSE::https://github.com/flatpark/rpak/raw/refs/tags/v0.5.2/LICENSE
+	sha256sums = 5f573f55fca363d825b4dea06e75710d51a3dc6ca0237ecc2982ceb11b8db972
+	source_x86_64 = rpak-0.5.2::https://github.com/flatpark/rpak/releases/download/v0.5.2/rpak-linux-x86_64
+	sha256sums_x86_64 = bd64ab4a82271483bc5adba8c077e85b9578bbe8710d2707c468e772e254fb41
+	source_aarch64 = rpak-0.5.2::https://github.com/flatpark/rpak/releases/download/v0.5.2/rpak-linux-aarch64
+	sha256sums_aarch64 = 012ca404f2d77f08c6eafaa80cbe2a1dca7c6627f2806eaf229c19bfb5e521b3
+
+pkgname = rpak-bin
