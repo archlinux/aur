@@ -1,15 +1,17 @@
 pkgbase = tzclock
 	pkgdesc = Cairo clock to display the time around the world
-	pkgver = 4.7
+	pkgver = 4.9
 	pkgrel = 1
 	url = https://theknight.co.uk
 	changelog = CHANGELOG
 	arch = x86_64
+	arch = armv7h
+	arch = aarch64
 	license = GPL-3.0-only
 	depends = gtk3
 	depends = libnotify
 	depends = libdial
-	source = tzclock-4.7.tar.bz2::https://theknight.co.uk/releases/Source/tzclock-4.7.tar.bz2
-	sha256sums = ff9fe076ab306c8ebb68bbe4797726f24a67b8cd5fddb926f745c38b0d136cce
+	source = tzclock-4.9.tar.bz2::https://theknight.co.uk/releases/Source/tzclock-4.9.tar.bz2
+	sha256sums = d922a8a47dfb7a5d9c3ce7fb4d4449cab3702d6b33dc684aa2181f884abdefc0
 
 pkgname = tzclock
