@@ -5,7 +5,7 @@
 # Maintainer: Matheus <matheusgwdl@protonmail.com>
 # Contributor: Matheus <matheusgwdl@protonmail.com>
 
-readonly _version_frappe="v16.66.0"
+readonly _version_frappe="v16.67.0"
 
 pkgname="erpnext"
 pkgver="16.64.0"
