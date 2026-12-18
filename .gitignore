@@ -1,0 +1,4 @@
+pkg
+src
+basalt
+*.pkg.tar.zst
