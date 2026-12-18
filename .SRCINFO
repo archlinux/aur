@@ -1,6 +1,6 @@
 pkgbase = mise-musl-bin
 	pkgdesc = Portable musl build of mise: dev tools, env vars, task runner
-	pkgver = 2026.12.10
+	pkgver = 2026.12.11
 	pkgrel = 1
 	url = https://github.com/jdx/mise
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = mise-musl-bin
 	conflicts = rtx
 	replaces = rtx
 	options = !debug
-	source_x86_64 = https://github.com/jdx/mise/releases/download/v2026.12.10/mise-v2026.12.10-linux-x64-musl.tar.xz
-	sha256sums_x86_64 = b4c90794ac821426689c750f39d91e1599d58e1a9af8c8cf3081472aaa0c3347
-	source_aarch64 = https://github.com/jdx/mise/releases/download/v2026.12.10/mise-v2026.12.10-linux-arm64-musl.tar.xz
-	sha256sums_aarch64 = 4d61a2eb24f2107855f8bf41dea3080455bad44505631bbd1ac893dd4de52e5c
+	source_x86_64 = https://github.com/jdx/mise/releases/download/v2026.12.11/mise-v2026.12.11-linux-x64-musl.tar.xz
+	sha256sums_x86_64 = a45eec7818f829684ce444eda5db1c622e3a09b94fd92aa57984771d0c2688fc
+	source_aarch64 = https://github.com/jdx/mise/releases/download/v2026.12.11/mise-v2026.12.11-linux-arm64-musl.tar.xz
+	sha256sums_aarch64 = 7b37374cbc5c8770ce3a042f9ceaacc876a6a469fc39140cbcaafa18a4c09d2f
 
 pkgname = mise-musl-bin
