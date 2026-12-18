@@ -2,7 +2,7 @@
 
 pkgname=python-cos-python-sdk-v5
 _pkgname=${pkgname/python-}
-pkgver=1.9.46
+pkgver=1.9.47
 pkgrel=1
 pkgdesc="腾讯云COSV5Python SDK"
 arch=('any')
@@ -16,7 +16,7 @@ depends=('python-requests'
          'python-pycryptodome')
 makedepends=('python-setuptools')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/tencentyun/cos-python-sdk-v5/archive/V${pkgver}.tar.gz")
-sha256sums=('61f367284dadf247859eb20ce4741cee8f0ac49ac8e2d4ad8fda147ae146aba1')
+sha256sums=('408cb11e01707ca271026553bee903aa8c38e536ed0ca19de3b437e29c021031')
 
 build() {
   cd $_pkgname-$pkgver
