@@ -1,6 +1,6 @@
 pkgbase = fscan
 	pkgdesc = An intranet comprehensive scanning tool
-	pkgver = 2.2.3
+	pkgver = 2.2.4
 	pkgrel = 1
 	url = https://github.com/shadow1ng/fscan
 	arch = i686
@@ -10,7 +10,7 @@ pkgbase = fscan
 	license = MIT
 	makedepends = go
 	depends = glibc
-	source = fscan-2.2.3.tar.gz::https://github.com/shadow1ng/fscan/archive/v2.2.3.tar.gz
-	sha256sums = 8d72d890d2c2e165a3cf5c511f89e7c421352536e19cdd0e84e924c7594a6439
+	source = fscan-2.2.4.tar.gz::https://github.com/shadow1ng/fscan/archive/v2.2.4.tar.gz
+	sha256sums = 5d99c0a86eedf193b9c3844eb198f35ce1588f2b39eea622e86c7cc9d0b0a0bb
 
 pkgname = fscan
