@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Keyboard-first desktop Git client in Rust + GPUI"
 
-pkgver=1.7.2
+pkgver=1.7.3
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -32,8 +32,8 @@ source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/downloa
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-linux-${arch[1]}.tar.gz")
 sha256sums=('991f14b8c10428cb89f0b9592049094022b4b844fca896c573b86df776870051'
             '4dceb15afbd70286259a0c40c6d4b323e259cb79d6d3feda44609c455e84793e')
-sha256sums_x86_64=('c19b3fe656fe9ed1c6abcf26654e84061214eac7280ea517e9acf1c2ded63365')
-sha256sums_aarch64=('fde9b03b1bb18acd6be47ef265082e47fdf32086fb9eeff164aef0865bd9b2a4')
+sha256sums_x86_64=('45ccfb2f99256ccebc7f5762367087c035f19d83cd8646b68770e115fd0bc7ea')
+sha256sums_aarch64=('2694a6e591225728d2068208c0a448dfd92213c291c120af558fea481d1bc51b')
 
 
 prepare() {
