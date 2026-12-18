@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=mcp-inspector
-pkgver=2.19.0
+pkgver=2.20.0
 pkgrel=1
 pkgdesc='Visual testing tool for MCP servers'
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ depends=('glibc' 'libgcc' 'nodejs')
 makedepends=('npm')
 source=("https://registry.npmjs.org/@modelcontextprotocol/inspector/-/inspector-${pkgver}.tgz"
         "${pkgname}-${pkgver}-package-lock.json::https://raw.githubusercontent.com/modelcontextprotocol/inspector/${pkgver}/package-lock.json")
-sha256sums=('3c5512bcbce51de3c0c7a158519d2361a86b7a26ff58a7b311d8632ff246c88c'
-            'a13f9f9bbb35933a0a254e578a1e4dbfa6adbc8dacb5dce74ccb5771656107c0')
+sha256sums=('6b7025dbfbc8ac6618277d5a96f2c574adce1c418ab4e30eb5d741a408d78bc4'
+            '626c7c4433bc67d145436160cccddb005e98eb6b62c5bf82f274b9b3dbaa6bf1')
 
 prepare() {
   cd package
