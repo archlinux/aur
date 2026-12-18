@@ -1,6 +1,6 @@
 # Maintainer: Michal Skorupka <michal@skorupka.me>
 pkgname=superfar
-pkgver=0.9.9
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="Dual-pane file manager: Directory Opus workflow, Thunar weight, FAR-style function keys"
 arch=('x86_64' 'aarch64')
@@ -18,7 +18,7 @@ optdepends=('gvfs: trash, mounts, network shares, administrator access'
             'xdg-terminal-exec: F4 and the command line in your terminal')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('deddaa593186db68d725a323d7b5ceb9b27fa9468b4b33e70505147a55bab3af')
+sha256sums=('82a99fc2b565a6e1e305dc9bcff6383189c15d160502f495d31121c9fd9f9a81')
 
 build() {
   cmake -S "$pkgname-$pkgver" -B build -G Ninja \
@@ -27,8 +27,8 @@ build() {
 }
 
 check() {
-  # Natural sort follows the locale; a C locale sorts by byte value.
-  LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 ctest --test-dir build --output-on-failure
+  # Names are UTF-8; C.UTF-8 is there on every system, generated or not.
+  LANG=C.UTF-8 LC_ALL=C.UTF-8 ctest --test-dir build --output-on-failure
 }
 
 package() {

@@ -1,6 +1,6 @@
 pkgbase = superfar
 	pkgdesc = Dual-pane file manager: Directory Opus workflow, Thunar weight, FAR-style function keys
-	pkgver = 0.9.9
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/crustovsky/superfar
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = superfar
 	optdepends = bat: syntax colours in the viewer and the preview
 	optdepends = xdg-terminal-exec: F4 and the command line in your terminal
 	options = !debug
-	source = superfar-0.9.9.tar.gz::https://github.com/crustovsky/superfar/archive/refs/tags/v0.9.9.tar.gz
-	sha256sums = deddaa593186db68d725a323d7b5ceb9b27fa9468b4b33e70505147a55bab3af
+	source = superfar-1.0.0.tar.gz::https://github.com/crustovsky/superfar/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = 82a99fc2b565a6e1e305dc9bcff6383189c15d160502f495d31121c9fd9f9a81
 
 pkgname = superfar
