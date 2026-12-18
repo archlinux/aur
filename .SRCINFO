@@ -1,6 +1,6 @@
 pkgbase = ytm-rs-nightly-bin
 	pkgdesc = Native YouTube Music client (nightly binary build)
-	pkgver = 0.4.3nightly.20261217
+	pkgver = 0.4.3nightly.20261218
 	pkgrel = 1
 	url = https://github.com/grapedjuice/ytm-rs
 	arch = x86_64
@@ -22,12 +22,12 @@ pkgbase = ytm-rs-nightly-bin
 	depends = libxkbcommon-x11
 	depends = webkit2gtk-4.1
 	optdepends = libpulse: song recognition via parec
-	provides = ytm-rs=1:0.4.3nightly.20261217
+	provides = ytm-rs=1:0.4.3nightly.20261218
 	conflicts = ytm-rs
-	noextract = ytm-rs-0.4.3.nightly.20261217-1-x86_64.pkg.tar.zst
+	noextract = ytm-rs-0.4.3.nightly.20261218-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = https://github.com/grapedjuice/ytm-rs/releases/download/v0.4.3-nightly.20261217/ytm-rs-0.4.3.nightly.20261217-1-x86_64.pkg.tar.zst
-	sha256sums = 9dcf2e0dd208af937f72722f76664280210b2aa2bd940f0e16b291a69e570406
+	source = https://github.com/grapedjuice/ytm-rs/releases/download/v0.4.3-nightly.20261218/ytm-rs-0.4.3.nightly.20261218-1-x86_64.pkg.tar.zst
+	sha256sums = 66ed93c457abc9ff11bb5abfc3e0cc8ac47a514466ade991396bb91fdc05dc9e
 
 pkgname = ytm-rs-nightly-bin
