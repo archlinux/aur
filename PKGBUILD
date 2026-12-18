@@ -1,28 +1,22 @@
 # Mantenedor: Felipe Alfonso Gonzalez <f.alfonso@res-ear.ch>
 pkgname=upd8all
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Upd8All: Simplify package updates on Arch Linux with one command. Supports Pacman, Yay, and Homebrew."
 arch=('x86_64')
 url="https://github.com/felipealfonsog/Upd8All"
-license=('BSD 3-Clause')
-depends=('python')
+license=('BSD-3-Clause')
+depends=('python' 'pacman' 'sudo')
 
 source=("https://github.com/felipealfonsog/Upd8All/archive/refs/tags/v.${pkgver}.tar.gz")
-sha256sums=('ddb974c52e247f3d03189fabbdb7e9fbc5708a08395d75238181273237c10226')
+sha256sums=('13ecdc1e07dc6ff4a2eb2442fb3fc001e24fb9c8482a569f42fda6b5c7e1ed26')
 
-prepare() {
-  tar xf "v.${pkgver}.tar.gz" -C "$srcdir" --strip-components=1
-}
 
 package() {
-  # Instalar el script Python
-  install -Dm755 "$srcdir"/Upd8All-v."${pkgver}"/src/upd8all_updater.py "${pkgdir}/usr/local/bin/upd8all.py"
-  
-  # Crear un script shell para ejecutar upd8all.py y copiarlo a /usr/local/bin
-  echo '#!/bin/bash' > upd8all
-  echo 'python /usr/local/bin/upd8all.py "$@"' >> upd8all
-  chmod +x upd8all
-  install -Dm755 upd8all "${pkgdir}/usr/local/bin/upd8all"
+  cd "$srcdir/Upd8All-v.$pkgver"
+  install -Dm644 src/upd8all_updater.py "$pkgdir/usr/lib/upd8all/upd8all.py"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/upd8all/LICENSE"
+  install -d "$pkgdir/usr/bin"
+  printf '%s\n' '#!/bin/sh' 'exec /usr/bin/python -u /usr/lib/upd8all/upd8all.py "$@"' > "$pkgdir/usr/bin/upd8all"
+  chmod 755 "$pkgdir/usr/bin/upd8all"
 }
-
