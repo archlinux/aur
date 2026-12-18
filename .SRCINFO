@@ -1,7 +1,7 @@
 pkgbase = dropshade
-	pkgdesc = A drop-down terminal for Linux
+	pkgdesc = A modern drop-down terminal, written in Rust and built on iced and alacritty_terminal. Uses layer-shell where available — ships a GNOME Shell extension. Global hotkey, tray icon, GPU (wgpu) or CPU (tiny-skia) rendering.
 	pkgver = 0.16.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/samuelba/dropshade
 	arch = x86_64
 	arch = aarch64
@@ -9,6 +9,7 @@ pkgbase = dropshade
 	license = GPL-2.0-or-later
 	checkdepends = ttf-dejavu
 	makedepends = cargo
+	makedepends = git
 	depends = glibc
 	depends = libgcc
 	depends = libxkbcommon
@@ -22,7 +23,7 @@ pkgbase = dropshade
 	optdepends = libxrandr: X11 sessions
 	options = !debug
 	options = !lto
-	source = dropshade-0.16.1.tar.gz::https://github.com/samuelba/dropshade/archive/refs/tags/v0.16.1.tar.gz
-	sha256sums = f215089e9d5969e7de78877fed7c3fcca0d2a57749964a82c40fd29c67b9e682
+	source = dropshade::git+https://github.com/samuelba/dropshade.git#tag=v0.16.1
+	sha256sums = SKIP
 
 pkgname = dropshade

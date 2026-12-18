@@ -1,14 +1,14 @@
 # Maintainer: Wabuo <6383080+Wabuo@users.noreply.github.com>
-# Contributor: Samuel Bachmann <samuel.bachmann@gmail.com>
+# Contributor: Samuel Bachmann <samuel.bachmann@gmail.com>     # upstream dev of dropshade
 pkgname=dropshade
 pkgver=0.16.1 # x-release-please-version
-pkgrel=1
-pkgdesc="A drop-down terminal for Linux"
+pkgrel=2
+pkgdesc="A modern drop-down terminal, written in Rust and built on iced and alacritty_terminal. Uses layer-shell where available — ships a GNOME Shell extension. Global hotkey, tray icon, GPU (wgpu) or CPU (tiny-skia) rendering."
 arch=('x86_64' 'aarch64')
 url="https://github.com/samuelba/dropshade"
 license=('MIT' 'GPL-2.0-or-later')
 depends=('glibc' 'libgcc' 'libxkbcommon' 'wayland' 'hicolor-icon-theme')
-makedepends=('cargo')
+makedepends=('cargo' 'git')
 checkdepends=('ttf-dejavu')
 optdepends=(
     'vulkan-icd-loader: GPU rendering instead of the CPU fallback'
@@ -19,33 +19,34 @@ optdepends=(
     'libxrandr: X11 sessions'
 )
 options=('!debug' '!lto')
-# GitHub tag source tarball. Not covered by upstream's minisigned release SHA256SUMS
-# (those cover release assets only), so integrity is pinned by this sha256.
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('f215089e9d5969e7de78877fed7c3fcca0d2a57749964a82c40fd29c67b9e682')
+# Git tag source: git object hashes pin the content, so a regenerated GitHub
+# archive cannot change it under us. SKIP is the legal checksum for VCS sources;
+# the tag can only move if upstream moves it.
+source=("$pkgname::git+$url.git#tag=v$pkgver")
+sha256sums=('SKIP')
 
 prepare() {
-    cd "$pkgname-$pkgver"
+    cd "$pkgname"
     export RUSTUP_TOOLCHAIN=stable
     cargo fetch --locked --target "$(rustc --print host-tuple)"
 }
 
 build() {
-    cd "$pkgname-$pkgver"
+    cd "$pkgname"
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
     cargo build --frozen --release -p dropshade
 }
 
 check() {
-    cd "$pkgname-$pkgver"
+    cd "$pkgname"
     export RUSTUP_TOOLCHAIN=stable
     export CARGO_TARGET_DIR=target
     cargo test --frozen --workspace
 }
 
 package() {
-    cd "$pkgname-$pkgver"
+    cd "$pkgname"
     local app_id=dev.samuelba.Dropshade
     local extension="$pkgdir/usr/share/gnome-shell/extensions/dropshade@samuelba.dev"
 
