@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=greenmask-git
-pkgver=r655.df3ca73
+pkgver=r668.f061252
 pkgrel=1
 pkgdesc='PostgreSQL dump, anonymization and restore tool (git version)'
 arch=('x86_64' 'aarch64')
