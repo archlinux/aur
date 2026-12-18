@@ -1,6 +1,6 @@
 pkgbase = pane-bin
 	pkgdesc = Terminal-native AI agent manager — any provider, one unified interface
-	pkgver = 2.4.286
+	pkgver = 2.4.287
 	pkgrel = 1
 	url = https://github.com/dcouple/Pane
 	arch = x86_64
@@ -9,12 +9,12 @@ pkgbase = pane-bin
 	depends = fuse2
 	provides = pane
 	conflicts = pane
-	noextract = Pane-2.4.286-linux-x86_64.AppImage
+	noextract = Pane-2.4.287-linux-x86_64.AppImage
 	options = !strip
 	options = !debug
-	source_x86_64 = Pane-2.4.286-linux-x86_64.AppImage::https://github.com/greenfield-inc/Pane/releases/download/v2.4.286/Pane-2.4.286-linux-x86_64.AppImage
-	sha256sums_x86_64 = 886e11ca53d39a4d6f6d2c980f4c5445f4e7df773038efa1c5ab1266e9769281
-	source_aarch64 = Pane-2.4.286-linux-arm64.AppImage::https://github.com/greenfield-inc/Pane/releases/download/v2.4.286/Pane-2.4.286-linux-arm64.AppImage
-	sha256sums_aarch64 = bde36ddce4b6a4f44b378762e637963e1e4aacce2f405ead1367b6bb154d128b
+	source_x86_64 = Pane-2.4.287-linux-x86_64.AppImage::https://github.com/greenfield-inc/Pane/releases/download/v2.4.287/Pane-2.4.287-linux-x86_64.AppImage
+	sha256sums_x86_64 = 60b9f19458893f8ac2cd4c451790174733c3b9f6dae1c71526b03a22a2683c1c
+	source_aarch64 = Pane-2.4.287-linux-arm64.AppImage::https://github.com/greenfield-inc/Pane/releases/download/v2.4.287/Pane-2.4.287-linux-arm64.AppImage
+	sha256sums_aarch64 = 6408eef83870381c2bd90cab4d7a3b747fd3af4d58ac1028abadaf642d9d8fab
 
 pkgname = pane-bin
