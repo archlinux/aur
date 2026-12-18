@@ -1,14 +1,14 @@
 pkgname=giligili
-pkgver=0.1.19
+pkgver=0.1.20
 pkgrel=1
 pkgdesc='A native Bilibili desktop client'
 arch=(x86_64)
-url='https://github.com/mengdehong/GiliGili'
+url='https://giligili.wenmou.top/'
 license=('MIT')
 depends=(fontconfig glib-networking glib2 glibc libcrypto.so libgcc libglvnd 'libmpv.so=2-64' libssl.so libxcb libxkbcommon libxkbcommon-x11 mesa mpv openssl wayland)
 makedepends=(git rust)
 options=(!debug !lto !strip)
-source=("$pkgname::git+$url.git#commit=33c8b6b07ef676a5dfa7cbaf3fe815169651e014")
+source=("$pkgname::git+https://github.com/mengdehong/GiliGili.git#commit=1698eba3d1d3e61ebbbcfe17190431401ce3f39d")
 sha256sums=(SKIP)
 _cargo_profile=dist
 
@@ -19,7 +19,7 @@ prepare() {
 
 build() {
     cd "$srcdir/$pkgname"
-    GILIGILI_RIFE_PUBLIC_KEY=4vYbEXrQsBzI162mzScN4wDRkEGLLi99alP6G2Z/d3I= cargo build --frozen --profile "$_cargo_profile" --package giligili --bin giligili
+    GILIGILI_RIFE_PUBLIC_KEY=faYms3Ts/XPXiDB7DLnzgK3usOhRuvNv67UCFyqTfxE= cargo build --frozen --profile "$_cargo_profile" --package giligili --bin giligili
 }
 
 package() {
