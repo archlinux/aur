@@ -1,6 +1,6 @@
 # Maintainer: FXS <admin@fxs.life>
 pkgname=rustle
-pkgver=0.5.8
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="A modern music player built with Rust and iced, supporting NetEase Cloud Music"
 arch=('x86_64')
@@ -20,7 +20,7 @@ optdepends=(
     'vulkan-icd-loader: GPU acceleration'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('fc068a73b593fd4f0f4d822f7f03b317d510508587755cd30d68f2f4d249b2f4')
 
 prepare() {
     cd "Rustle-$pkgver"
