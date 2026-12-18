@@ -1,0 +1,14 @@
+pkgbase = ya-nec-git
+	pkgdesc = Yet Another NEC hamradio antennas calculator, by Costantino IC8TEM (precompiled)
+	pkgver = 1.11.3
+	pkgrel = 1
+	url = https://github.com/ic8tem/YA-NEC
+	arch = x86_64
+	arch = aarch64
+	license = GPL3
+	makedepends = curl
+	provides = ya-nec
+	conflicts = ya-nec
+	options = !strip
+
+pkgname = ya-nec-git
