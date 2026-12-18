@@ -2,7 +2,7 @@
 # Contributor: Xwang <xwaang1976@gmail.com>
 
 pkgname=openmodelica-git
-pkgver=r40999.5d2aeeaf45
+pkgver=r41008.451e9faade
 pkgrel=1
 pkgdesc="Open-source Modelica-based modeling and simulation environment (git)"
 arch=('x86_64')
@@ -43,7 +43,7 @@ build() {
   fi
   # the proxy needs a default stable to run because rust-toolchain.toml is absent
   rustup default stable
-  cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DOM_USE_CCACHE=OFF -B build .
+  cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DOM_USE_CCACHE=OFF -DOM_UNITY_BUILD=ON -B build .
   cmake --build build
 }
  
@@ -56,5 +56,4 @@ package() {
   rm -rf "${pkgdir}"/usr/share/cmake
   rm -r "${pkgdir}"/usr/include/{FMI*,JM}
   rm -r "${pkgdir}"/home
-  rm -f "${pkgdir}"/usr/bin/lld
 }
