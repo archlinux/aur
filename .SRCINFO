@@ -1,20 +1,15 @@
 pkgbase = qdmenu
 	pkgdesc = A QML launcher similar to dmenu
-	pkgver = v1.0.71.g146bafb
+	pkgver = v2.0
 	pkgrel = 1
 	url = https://github.com/bayi/qdmenu
-	arch = i686
 	arch = x86_64
 	license = MIT
 	makedepends = git
-	makedepends = make
-	depends = qt5-base
-	depends = qt5-declarative
-	depends = qt5-svg
-	depends = qt5-location
-	depends = qt5-quickcontrols2
-	provides = qdmenu
-	conflicts = qdmenu
+	makedepends = cmake
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-svg
 	source = qdmenu::git+https://github.com/bayi/qdmenu.git
 	md5sums = SKIP
 

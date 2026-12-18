@@ -1,17 +1,15 @@
 # Maintainer: Balázs Batári <bayi@bayi.hu>
 pkgname=qdmenu
-pkgver=v1.0.71.g146bafb
+pkgver=v2.0
 pkgrel=1
 pkgdesc="A QML launcher similar to dmenu"
-arch=('i686' 'x86_64')
+arch=('x86_64')
 url=https://github.com/bayi/qdmenu
 license=('MIT')
-depends=('qt5-base' 'qt5-declarative' 'qt5-svg' 'qt5-location' 'qt5-quickcontrols2')
-makedepends=('git' 'make')
+depends=('qt6-base' 'qt6-declarative' 'qt6-svg')
+makedepends=('git' 'cmake')
 source=("$pkgname::git+https://github.com/bayi/qdmenu.git")
 md5sums=('SKIP')
-provides=("$pkgname")
-conflicts=("$pkgname")
 
 pkgver() {
   cd "$srcdir/$pkgname"
@@ -19,12 +17,11 @@ pkgver() {
 }
 
 build() {
-    cd "$srcdir/$pkgname"
-    qmake
-    make
+  cmake -B build -S "$pkgname" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build build
 }
 
 package() {
-    cd "$srcdir/$pkgname"
-    install -Dm755 "$srcdir/$pkgname/qdmenu" "$pkgdir/usr/bin/qdmenu"
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 "$pkgname/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
