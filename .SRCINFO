@@ -1,24 +1,28 @@
 pkgbase = dnsshotgun-git
 	pkgdesc = High-performance realistic DNS benchmarking tool
-	pkgver = 20240219.r31.f0aec1a
+	pkgver = 20240219.r131.60b34a8
 	pkgrel = 1
 	url = https://gitlab.nic.cz/knot/shotgun
 	arch = x86_64
-	license = GPL3
+	license = GPL-3.0-or-later
+	license = MPL-2.0
 	makedepends = cmake
 	makedepends = git
 	depends = dnsjit
+	depends = glibc
+	depends = gnutls
 	depends = libnghttp2
 	depends = libngtcp2
 	depends = libuv
 	depends = python
+	depends = python-cycler
 	depends = python-jinja
 	depends = python-matplotlib
 	depends = python-toml
 	optdepends = wireshark-cli: needed by some PCAP pre-processing scripts
-	provides = dnsshotgun
+	provides = dnsshotgun=20240219.r131.60b34a8
 	conflicts = dnsshotgun
-	source = git+https://gitlab.nic.cz/knot/shotgun.git
+	source = dnsshotgun::git+https://gitlab.nic.cz/knot/shotgun.git
 	sha256sums = SKIP
 
 pkgname = dnsshotgun-git
