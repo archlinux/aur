@@ -1,5 +1,5 @@
-# Maintainer: Samuel Bachmann <samuel.bachmann@gmail.com>
-# Contributor: Wabuo <Spam [.] Wabuo [at] GoogleMail [.] Com>
+# Maintainer: Wabuo <6383080+Wabuo@users.noreply.github.com>
+# Contributor: Samuel Bachmann <samuel.bachmann@gmail.com>
 pkgname=dropshade
 pkgver=0.16.1 # x-release-please-version
 pkgrel=1
