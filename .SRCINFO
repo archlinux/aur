@@ -1,0 +1,19 @@
+pkgbase = tgmedia
+	pkgdesc = TUI/CLI downloader of media (video, photos, music) from Telegram channels
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/badlinuxuser/tgmedia
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-poetry-core
+	depends = python
+	depends = python-telethon
+	depends = python-rich
+	optdepends = python-cryptg: faster encryption, noticeably speeds up downloads
+	optdepends = python-python-socks: proxy support (socks4, socks5, http)
+	source = tgmedia-1.0.0.tar.gz::https://files.pythonhosted.org/packages/source/t/tgmedia/tgmedia-1.0.0.tar.gz
+	sha256sums = f2f58337af9de6d7ef4d344586cc7cfb71dd7764b289d415f50a17f0158e34e3
+
+pkgname = tgmedia
