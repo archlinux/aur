@@ -2,7 +2,7 @@
 # Contributor: le0nxx <leonlawxx@outlook.sg>
 
 pkgname=rayburst
-pkgver=4.1.3
+pkgver=4.1.4
 pkgrel=1
 pkgdesc="A full-featured download manager rebuilt with Tauri 2, Vue 3, and Rust"
 arch=(x86_64 aarch64)
@@ -28,7 +28,7 @@ replaces=(motrix-next)
 options=(!lto)
 install=rayburst.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('30f64331f69eaae228e64c068c89b790b4514157abc0eaa7ed1cc6eb728eb64b')
+sha256sums=('74697259c46af9038f5144bb9f1c5b783c96a646d499df740910566fabc23b43')
 
 
 prepare() {
