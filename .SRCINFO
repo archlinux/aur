@@ -1,7 +1,7 @@
 pkgbase = mesa-clang-v3-bin
 	pkgdesc = Argonforge Clang-built Mesa for x86-64-v3 (prebuilt)
 	pkgver = 25.0.7.2deb13u1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/argonforge/mesa-builds
 	arch = x86_64
 	license = MIT
@@ -15,6 +15,8 @@ pkgbase = mesa-clang-v3-bin
 	depends = libxext
 	depends = libxshmfence
 	depends = libxxf86vm
+	depends = libunwind
+	depends = llvm19-libs
 	provides = mesa
 	provides = libgl
 	provides = libgles
@@ -26,7 +28,7 @@ pkgbase = mesa-clang-v3-bin
 	options = !strip
 	source = mesa-v25.0.7-2+deb13u1-x86-64-v3.tar.zst::https://github.com/argonforge/mesa-builds/releases/download/v25.0.7-2+deb13u1/mesa-v25.0.7-2+deb13u1-x86-64-v3.tar.zst
 	source = LICENSE::https://raw.githubusercontent.com/argonforge/mesa-builds/master/LICENSE
-	sha256sums = SKIP
-	sha256sums = SKIP
+	sha256sums = 65ac20a2680cf26def960f64e0ed01d76846dff89ef8f0857ef8d2901aeb51a0
+	sha256sums = 01470cea2f6856abfbdc6702a6e59d390d39804457fb91ed8b8e147c0dd9b701
 
 pkgname = mesa-clang-v3-bin
