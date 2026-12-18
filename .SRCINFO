@@ -1,6 +1,6 @@
 pkgbase = pipelex
 	pkgdesc = Open-source language for AI Agents to create and run repeatable AI workflows
-	pkgver = 0.139.0
+	pkgver = 0.142.0
 	pkgrel = 1
 	url = https://github.com/Pipelex/pipelex
 	arch = any
@@ -55,7 +55,7 @@ pkgbase = pipelex
 	depends = python-mthds
 	depends = python-pipelex-tools
 	provides = pipelex
-	source = https://files.pythonhosted.org/packages/source/p/pipelex/pipelex-0.139.0.tar.gz
-	sha256sums = 7ce7efbb7e52c0af85e3726fac092d1bffd3b779b866f39f2c230f8c190fcf9a
+	source = https://files.pythonhosted.org/packages/source/p/pipelex/pipelex-0.142.0.tar.gz
+	sha256sums = 443c9fc3fb2e699184ba831ff09f20a00751bfe47a1d794a8dfc99a5958a10d0
 
 pkgname = pipelex
