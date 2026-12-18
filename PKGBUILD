@@ -1,7 +1,7 @@
 # Maintainer: Mr.Zero88 <huesmann.mats+aur@gmail.com>
 
 pkgname=openvr-ignition-bin
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 pkgdesc="Allows you to run Windows-only SteamVR drivers on Linux, using Wine/Proton"
 arch=('x86_64')
@@ -11,7 +11,7 @@ source=(
   "ignition-$pkgver.zip::https://github.com/BnuuySolutions/Ignition/releases/download/v$pkgver/Ignition-Linux-Windows.zip"
 )
 sha512sums=(
-  'a28c92aadc8cabdc8daff029acb1d6cb89b363ba999d33641b69ec85cc9877947879f0fb4b0613002eb436f89ec985f1e8dd8d6bbfe6f595929873b3fc5c4935'
+  '79d3553449c9ead90244dfc8c493c94c17aa5792591bb2eb74b4786f9f4de73e5825ab2d64b64d6c3c70af644b2ad69aa9f95f0ff2ab70400d347fbc77b0ddf9'
 )
 provides=('openvr-ignition')
 conflicts=('openvr-ignition')
