@@ -1,7 +1,7 @@
 # Maintainer: tsndr <mail@tobias-schneider.io>
 pkgname=dbased-bin
 _pkgname=dbased
-pkgver=0.3.4
+pkgver=0.3.5
 pkgrel=1
 pkgdesc="Clean Libadwaita GUI Database Client for MySQL and PostgreSQL (prebuilt binary)"
 arch=('x86_64')
@@ -21,7 +21,7 @@ provides=('dbased')
 conflicts=('dbased')
 options=('!strip' '!debug')
 source=("${_pkgname}-${pkgver}-linux-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('33f7e00ee4a7911bac4855376a59e7d37bc43715d5d994bec79d840d4263fcd1')
+sha256sums=('3d1a1529c9c00d7bf1973911c538a526fce876f3b7a57e7b5e14163023ef0280')
 
 package() {
     cd "${_pkgname}-${pkgver}-linux-x86_64"
