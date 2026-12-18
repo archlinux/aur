@@ -1,0 +1,13 @@
+pkgbase = sharp-mx-c55-10-ps
+	pkgdesc = PPD files for Sharp PostScript Printers (BP-50C55 to BP-70C65)
+	pkgver = 1.7
+	pkgrel = 1
+	url = https://global.sharp
+	arch = i686
+	arch = x86_64
+	license = LicenseRef-Sharp
+	depends = cups
+	source = https://global.sharp/restricted/print/mfpdl/sites/default/files/Global_Download_Data/11356/sharp-1.7-mx-c55-10-ps.tar.gz
+	sha512sums = e657df040e3c90b36ef1a1dad9080a430ff171c3bfef746a180bab597846a9af8bcac13f1b15d7ee48d5be12545601899ae54e753c30b504f8ed49697613d87e
+
+pkgname = sharp-mx-c55-10-ps
