@@ -8,10 +8,10 @@
 # /usr/bin/weft
 pkgname=weft-vpn
 _name=weft
-pkgver=0.1.3
+pkgver=0.2.4
 pkgrel=1
 pkgdesc='Post-quantum overlay network: a mesh VPN with certificates, relays and a firewall'
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 url='https://github.com/justusjz/weft'
 license=('Apache-2.0')
 depends=('glibc' 'libgcc')
@@ -22,7 +22,7 @@ conflicts=('weft' 'weft-bin')
 # it constant-time (see build()).
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('797cbc9929f7bf4d7ee296c4c21bf3aef67f61dc4bc98d8341a873b23d2794ab')
+sha256sums=('2f79be0b44127aff0788b7e7f8ddbd06a1b053b06af4db149db9015d8bc5e8aa')
 
 prepare() {
   cd "$_name-$pkgver"

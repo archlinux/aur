@@ -1,9 +1,10 @@
 pkgbase = weft-vpn
 	pkgdesc = Post-quantum overlay network: a mesh VPN with certificates, relays and a firewall
-	pkgver = 0.1.3
+	pkgver = 0.2.4
 	pkgrel = 1
 	url = https://github.com/justusjz/weft
 	arch = x86_64
+	arch = aarch64
 	license = Apache-2.0
 	makedepends = cargo
 	depends = glibc
@@ -12,7 +13,7 @@ pkgbase = weft-vpn
 	conflicts = weft-bin
 	options = !lto
 	options = !debug
-	source = weft-vpn-0.1.3.tar.gz::https://github.com/justusjz/weft/archive/refs/tags/v0.1.3.tar.gz
-	sha256sums = 797cbc9929f7bf4d7ee296c4c21bf3aef67f61dc4bc98d8341a873b23d2794ab
+	source = weft-vpn-0.2.4.tar.gz::https://github.com/justusjz/weft/archive/refs/tags/v0.2.4.tar.gz
+	sha256sums = 2f79be0b44127aff0788b7e7f8ddbd06a1b053b06af4db149db9015d8bc5e8aa
 
 pkgname = weft-vpn
