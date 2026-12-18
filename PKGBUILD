@@ -1,16 +1,27 @@
 # Maintainer: J. Nathanael Philipp (jnphilipp) <nathanael@philipp.land>
 
 pkgname=nitrokey-app2
-pkgver=2.5.2
+pkgver=2.8.0
 pkgrel=1
-pkgdesc='Nitrokey management application for Nitrokey 3 devices'
-arch=('any')
-url='https://github.com/Nitrokey/nitrokey-app2'
-license=('Apache-2.0')
-depends=('python-nitrokey' 'pyside6' 'python-qt-material' 'qt6-tools' 'qt6-svg' 'python-pyudev' 'hicolor-icon-theme' 'python-usb_monitor')
-makedepends=('python-poetry')
+pkgdesc="Nitrokey management application for Nitrokey 3 devices"
+arch=("any")
+url="https://github.com/Nitrokey/nitrokey-app2"
+license=("Apache-2.0")
+depends=(
+    "hicolor-icon-theme"
+    "pyside6"
+    "python-click"
+    "python-fido2"
+    "python-nitrokey"
+    "python-pyudev"
+    "python-qt-material"
+    "python-usb_monitor"
+    "qt6-svg"
+    "qt6-tools"
+)
+makedepends=(python-{build,installer,poetry})
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('9513d6cb8305aadd05fa62c1e8e647a209ffa4135d22c655b28e84fd65d0cd8f')
+sha256sums=("2dd7bee7e451e63a10159197423394346cbdcf2196fa152d23ad5712a05abe12")
 
 build() {
 	cd ${pkgname}-${pkgver}
