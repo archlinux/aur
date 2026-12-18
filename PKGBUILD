@@ -1,7 +1,6 @@
 # Maintainer: hawkeye116477 <hawkeye11647 at gmail dot com>
 pkgname=steamachievementnotifier
-pkgver=2.0.2
-_electron=electron45
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="Shows fully customisable notifications when you unlock any achievement on Steam"
 arch=('x86_64')
@@ -10,7 +9,7 @@ license=('LicenseRef-unknown')
 provides=("${pkgname}=${pkgver}")
 conflicts=("${pkgname}")
 depends=(
-    "${_electron}"
+    "electron>=44"
 )
 makedepends=(
     'asar'
@@ -26,7 +25,7 @@ sha256sums=('SKIP')
 build() {
   cd "$pkgname"
   HOME="${srcdir}/.electron-gyp" npm install
-  npx tsc --build --clean && npx tsc && ./node_modules/.bin/electron-builder --linux --x64 --dir -c.electronDist=/usr/lib/$_electron/ -c.electronVersion=$(cat /usr/lib/$_electron/version)
+  npx tsc --build --clean && npx tsc && ./node_modules/.bin/electron-builder --linux --x64 --dir -c.electronDist=/usr/lib/electron/ -c.electronVersion=$(cat /usr/lib/electron/version)
 }
 
 package() {
@@ -35,7 +34,7 @@ package() {
     cp -rf _release/linux-unpacked/resources/* "${pkgdir}/usr/lib/${pkgname}/"
     install -Dm755 /dev/stdin "${pkgdir}/usr/bin/${pkgname}" <<EOF
 #!/usr/bin/bash
-exec $_electron /usr/lib/${pkgname}/app.asar --no-sandbox "\$@"
+exec electron /usr/lib/${pkgname}/app.asar --no-sandbox "\$@"
 EOF
 
     for i in 32 512; do
