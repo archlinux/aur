@@ -1,6 +1,6 @@
 pkgbase = jdk25-openj9-bin
 	pkgdesc = IBM Semeru OpenJ9 with openjdk25
-	pkgver = 25.0.5.0
+	pkgver = 25.0.5.10
 	pkgrel = 1
 	url = https://developer.ibm.com/languages/java/semeru-runtimes/downloads
 	arch = x86_64
@@ -24,7 +24,7 @@ pkgbase = jdk25-openj9-bin
 	provides = java-runtime-headless=25
 	provides = java-runtime-headless-openjdk=25
 	conflicts = jdk25-openj9
-	source = https://github.com/ibmruntimes/semeru25-binaries/releases/download/jdk-25.0.5.0/ibm-semeru-open-jdk_x64_linux_25.0.5.0.tar.gz
-	sha256sums = cb52686cd841bb76b55b66dabcbf890a303169158aa4bb10fa61040bf462f9b1
+	source = https://github.com/ibmruntimes/semeru25-binaries/releases/download/jdk-25.0.5.10/ibm-semeru-open-jdk_x64_linux_25.0.5.10.tar.gz
+	sha256sums = 01f6e6f694d6c24e3f10680dea6b4e640519a4a7fe3a44b5b327346ba0a16c4a
 
 pkgname = jdk25-openj9-bin
