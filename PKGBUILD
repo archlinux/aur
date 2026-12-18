@@ -3,7 +3,7 @@
 
 pkgname='smartctl_exporter'
 pkgver='0.15.0'
-pkgrel='1'
+pkgrel='2'
 pkgdesc='Prometheus exporter for S.M.A.R.T. metrics using smartctl'
 arch=('x86_64' 'aarch64')
 _uri="github.com/prometheus-community"
@@ -16,13 +16,17 @@ source=("${pkgname}-${pkgver}.tar.gz::https://codeload.${_uri}/${pkgname}/tar.gz
 	"${pkgname}.service"
 	"${pkgname}.sysusers"
 	"${url}/pull/290.patch"
-	"${url}/pull/293.patch")
+	"${url}/pull/293.patch"
+	"${url}/pull/397.patch"
+	"${url}/pull/398.patch")
 sha256sums=('19cda1ade2751c0b4b1ace67773234fecdea2827fb9325e255af2774f0e36435'
             '511edb35835b2973bf3103bc9158dfa1541df428c4c3aea39130371e01c657f7'
             '3996649590d84e1870f89adddbd7a2a683d629151b799c5f1f87c1e2e7f5cf10'
             '5e6201273dee78f4fad265209cc539472c5ef66ed77d334d4071a1661f1b40cd'
-            'd09008a90977d6d5eb3384a97e49af2393ea583ae07a512594901bf8ddeb2dae'
-            'de378881ea8a1f693381cd6a6ad56d09b3a09c78d1a5a9dfa829f3a4933d1a3b')
+            '653d6c758382055f9f52cdb308018932e8ee56daf9a6baa22e7a3cbf822f571d'
+            'de378881ea8a1f693381cd6a6ad56d09b3a09c78d1a5a9dfa829f3a4933d1a3b'
+            '123e69b4b46f7442c39970f0475e4c2b9c66386da960602336a388851bb04272'
+            'f68d76189c95dd0e618229f96b2b52abf9f9dbbe050d351980881aee4bd256a1')
 backup=("etc/conf.d/${pkgname}")
 
 prepare() {

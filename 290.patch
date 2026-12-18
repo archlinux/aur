@@ -15,7 +15,7 @@ Signed-off-by: Konstantin Shalygin <k0ste@k0ste.ru>
  2 files changed, 19 insertions(+), 35 deletions(-)
 
 diff --git a/main.go b/main.go
-index df5dd31..def0d79 100644
+index df5dd31f..def0d79f 100644
 --- a/main.go
 +++ b/main.go
 @@ -14,7 +14,6 @@
@@ -110,7 +110,7 @@ index df5dd31..def0d79 100644
  	}
  }
 diff --git a/readjson.go b/readjson.go
-index 4e389e1..b5ea46e 100644
+index 4e389e14..b5ea46e6 100644
 --- a/readjson.go
 +++ b/readjson.go
 @@ -69,13 +69,13 @@ func readSMARTctl(logger *slog.Logger, device Device, wg *sync.WaitGroup) {
