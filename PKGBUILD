@@ -1,5 +1,5 @@
 pkgname=fenriz-bin
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc="A fast, stable tiling Wayland compositor (Binary Release)"
 arch=('x86_64')
@@ -12,7 +12,7 @@ optdepends=('xorg-xwayland: X11 application support'
 provides=('fenriz')
 conflicts=('fenriz' 'fenriz-git')
 source=("${url}/releases/download/v${pkgver}/fenriz-${pkgver}.tar.gz")
-sha256sums=('91204559aae111480ba37229590de562540c0d2bb1c33973c997196a9639accf')
+sha256sums=('ff39e407704b5cacbd29035d91b5a491d5024389a240cfc48642baf4887b70ad')
 
 package() {
     cd "fenriz-${pkgver}"
