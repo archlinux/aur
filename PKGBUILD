@@ -41,7 +41,7 @@ arch=('any')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ultralytics/ultralytics/archive/refs/tags/v${pkgver}.tar.gz"
         "ultralytics-rocm-nms.patch")
 sha256sums=('3f318659750e36e1ed820bd454660b2eb9e7e51eef4383888d340e032cf0d3dc'
-            '45028632b1e66007f1bce9ee7d92057f071deafacfa2612b7a74f71f69f7d3f4')
+            '915855a4af748abe4e80fcafb93e67b9635a9787b37910c3bb94efed0bb2ff4d')
 
 prepare() {
   cd "${_pkgdir}"

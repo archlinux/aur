@@ -1,6 +1,6 @@
 --- a/ultralytics/utils/nms.py
 +++ b/ultralytics/utils/nms.py
-@@ -150,11 +150,25 @@
+@@ -156,4 +156,18 @@
      return (output, keepi) if return_idxs else output
  
  
@@ -18,12 +18,13 @@
 +    return True
 +
 +
- def nms_boxes(boxes: torch.Tensor, scores: torch.Tensor, iou: float, rotated: bool = False) -> torch.Tensor:
-     """Suppress boxes already offset by class, with torchvision's kernel only for sets large enough to need it."""
-     if rotated:
-         return TorchNMS.fast_nms(boxes, scores, iou, iou_func=batch_probiou)
--    if len(boxes) > TORCHVISION_NMS_MIN and boxes.device.type != "xpu":  # torchvision has no XPU kernel
-+    if len(boxes) > TORCHVISION_NMS_MIN and _has_torchvision_nms(boxes):
+ def nms_boxes(
+@@ -175,7 +189,7 @@
+         indices = order[keep]
+     elif rotated:
+         indices = TorchNMS.fast_nms(boxes, scores, iou, iou_func=batch_probiou)
+-    elif len(boxes) > TORCHVISION_NMS_MIN and boxes.device.type != "xpu":  # torchvision has no XPU kernel
++    elif len(boxes) > TORCHVISION_NMS_MIN and _has_torchvision_nms(boxes):
          import torchvision
  
-         return torchvision.ops.nms(boxes, scores, iou)
+         indices = torchvision.ops.nms(boxes, scores, iou)
