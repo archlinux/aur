@@ -1,6 +1,6 @@
 # Maintainer: Xerusion <arch@xerusion.me>
 pkgname="mossp"
-pkgver="26.9.0"
+pkgver="26.12.0"
 pkgrel="1"
 pkgdesc="open-source music player using iced and gstreamer"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('GPL-3.0-or-later')
 depends=('gstreamer' 'gst-plugins-base' 'gst-plugins-good')
 makedepends=('cargo')
 source=("https://codeberg.org/xerusion/mossp/archive/${pkgver}.tar.gz")
-sha256sums=('a95dc31d63111dd8aa598f36549749ba1123622e517a48f9ba1035d32253c15c')
+sha256sums=('de7e15c3ddbaa7b12a8d015f1a748572d45886864289177e5a80dbf3a8ffbeca')
 prepare() {
     cd "$srcdir/$pkgname"
     export RUSTUP_TOOLCHAIN=stable

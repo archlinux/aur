@@ -1,6 +1,6 @@
 pkgbase = mossp
 	pkgdesc = open-source music player using iced and gstreamer
-	pkgver = 26.9.0
+	pkgver = 26.12.0
 	pkgrel = 1
 	url = https://mossp.org
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = mossp
 	depends = gstreamer
 	depends = gst-plugins-base
 	depends = gst-plugins-good
-	source = https://codeberg.org/xerusion/mossp/archive/26.9.0.tar.gz
-	sha256sums = a95dc31d63111dd8aa598f36549749ba1123622e517a48f9ba1035d32253c15c
+	source = https://codeberg.org/xerusion/mossp/archive/26.12.0.tar.gz
+	sha256sums = de7e15c3ddbaa7b12a8d015f1a748572d45886864289177e5a80dbf3a8ffbeca
 
 pkgname = mossp
