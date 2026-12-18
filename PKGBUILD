@@ -1,7 +1,7 @@
 # Maintainer:  Radu Potop <radu at wooptoo dot com>
 
 pkgname=(zoho-cliq zoho-cliq-electron)
-pkgver=1.8.5
+pkgver=1.8.8
 pkgrel=1
 pkgdesc='Zoho Cliq communication software'
 arch=('x86_64')
@@ -14,7 +14,7 @@ optdepends=('libappindicator-gtk3: Systray indicator support'
 source=(
     "https://downloads.zohocdn.com/chat-desktop/linux/cliq_${pkgver}_amd64.deb"
 )
-sha256sums=('c668a486c559de62115d342285d1366bd321aeffe053cd023c8bed7c24853d26')
+sha256sums=('d40c334c26266e65d6639c543deb6eaf475106795be78eb6a3ae8f88119973c4')
 
 package_zoho-cliq() {
     conflicts=('zoho-cliq-electron')
