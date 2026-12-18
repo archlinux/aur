@@ -1,6 +1,6 @@
 pkgbase = libinput-nowacom-git
 	pkgdesc = Input device management and event handling library - compiled without support for wacom tablets
-	pkgver = 1.30.0.r7.gdb6a0466
+	pkgver = 1.33.1.r0.g74f13256
 	pkgrel = 1
 	url = https://gitlab.freedesktop.org/libinput/libinput
 	arch = x86_64
@@ -21,6 +21,6 @@ pkgbase = libinput-nowacom-git
 	provides = libinput
 	conflicts = libinput
 	source = git+https://gitlab.freedesktop.org/libinput/libinput
-	sha256sums = SKIP
+	b2sums = SKIP
 
 pkgname = libinput-nowacom-git
