@@ -1,0 +1,34 @@
+_yafu_tune_msg() {
+	cat <<'EOF'
+==> yafu reads yafu.ini only from the current directory. The packaged
+    defaults are in /etc/yafu/yafu.ini: copy it to the directory you run
+    yafu from.
+
+==> Without tuning data for your CPU, factor() switches from SIQS to NFS
+    at 95 digits. To measure the switch point on this machine, run tune()
+    once, in an empty directory, with the thread count you normally use:
+
+        mkdir yafu-tune && cd yafu-tune
+        cp /etc/yafu/yafu.ini .
+        echo 'tune()' | yafu -threads <N>
+        sudo cp yafu.ini /etc/yafu/yafu.ini
+
+    tune() times SIQS and NFS jobs and adds a tune_info line for this CPU
+    to ./yafu.ini. It takes about 5 minutes on 16 threads of a Core Ultra
+    9 275HX, longer with fewer. Its NFS part needs the ggnfs lattice
+    sievers (optional dependency). pacman keeps your /etc/yafu/yafu.ini
+    on upgrades.
+EOF
+}
+
+post_install() {
+	_yafu_tune_msg
+}
+
+post_upgrade() {
+	# Repeat the hint only while yafu.ini has no tuning data for this CPU.
+	cpu=$(sed -n 's/^model name[[:space:]]*:[[:space:]]*//p' /proc/cpuinfo | head -n 1)
+	if [ -z "$cpu" ] || ! grep '^tune_info=' /etc/yafu/yafu.ini 2>/dev/null | grep -qF "$cpu"; then
+		_yafu_tune_msg
+	fi
+}
