@@ -1,6 +1,6 @@
 pkgbase = discord-phoenix
 	pkgdesc = Discord Phoenix (development channel) desktop client with the account access gate patched
-	pkgver = 2.0.101686
+	pkgver = 2.0.101991
 	pkgrel = 1
 	url = https://github.com/Vendicated/DiscordPhoenixPatcher
 	arch = x86_64
@@ -23,8 +23,8 @@ pkgbase = discord-phoenix
 	source = discord-phoenix.desktop
 	sha256sums = SKIP
 	sha256sums = 8be0fce0efb4bed7fe51d6b7f2508e9631347f7bf95d8a17103c0b07c5ad3e7e
-	source_x86_64 = full.distro-2.0.101686::https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101686/full.distro
-	sha256sums_x86_64 = 253df6c909d67dcc0086a0ddc2b946dd1f8fbd455010093b89b55af6723a4e2c
+	source_x86_64 = full.distro-2.0.101991::https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.101991/full.distro
+	sha256sums_x86_64 = 9f61eb27b665b2cdb22d77c286f62041c1a603a37b678565e51e9d8d95f1e141
 	source_aarch64 = full.distro-2.0.2::https://development.dl2.discordapp.net/distro/phoenix/development/linux/arm64/2.0.2/full.distro
 	sha256sums_aarch64 = 86d0af33f9defaaae2e30450b5edc7518e26c1c74f3fedf28d051ff59846c403
 
