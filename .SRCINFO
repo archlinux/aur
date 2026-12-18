@@ -1,6 +1,6 @@
 pkgbase = cloudflare-cf
 	pkgdesc = Agentic command-line interface for the entire Cloudflare API
-	pkgver = 1.1.0
+	pkgver = 1.2.0
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/cloudflare/cf
@@ -16,10 +16,10 @@ pkgbase = cloudflare-cf
 	optdepends = xdg-utils: open the browser for OAuth login
 	conflicts = cloudfoundry-cli
 	conflicts = cloudfoundry6-cli
-	noextract = cf-1.1.0.tgz
+	noextract = cf-1.2.0.tgz
 	options = !strip
 	options = !debug
-	source = cf-1.1.0.tgz::https://registry.npmjs.org/cf/-/cf-1.1.0.tgz
-	sha256sums = c182ed45982e23f50ee88f0c75602b8a40d775a6b847f2b7c4f05fe78dc1e081
+	source = cf-1.2.0.tgz::https://registry.npmjs.org/cf/-/cf-1.2.0.tgz
+	sha256sums = ac12d50a31fe51359c298632cf9a74670194366dbf414bcfb2c304b99907a951
 
 pkgname = cloudflare-cf
