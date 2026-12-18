@@ -1,6 +1,6 @@
 # Maintainer: eDEX-OS <edex-de@github.com>
 pkgname=edex-de
-pkgver=3.4.0
+pkgver=4.0.0
 pkgrel=1
 pkgdesc="eDEX-DE — sci-fi desktop shell for Hyprland (Rust + wgpu); installs as a session next to your desktop"
 arch=('x86_64')
@@ -38,7 +38,7 @@ depends=(
     'playerctl'
     'libnotify'
 )
-makedepends=('rust' 'cargo' 'git' 'librsvg' 'pkgconf' 'vulkan-headers')
+makedepends=('rust' 'cargo' 'git' 'librsvg' 'pkgconf' 'vulkan-headers' 'cmake' 'clang')
 optdepends=(
     'tailscale: Tailscale controls in the privacy panel'
     'tor: Tor modes in the privacy panel'
@@ -54,11 +54,17 @@ optdepends=(
     'greetd: the eDEX login screen (optional; any display manager works)'
     'greetd-tuigreet: text fallback for the eDEX login screen'
     'cage: kiosk compositor that runs the eDEX login screen'
+    'gpu-screen-recorder: screen recording (quick toggle, SUPER+SHIFT+R)'
+    'wf-recorder: screen recording when gpu-screen-recorder is missing'
+    'jq: window screenshots shared with Aetheris'
+    'inter-font: the Modern preset UI font'
 )
+# aws-lc-sys (rustls crypto) builds C code; makepkg's LTO flags break linking it.
+options=('!lto')
 install=edex-de.install
 backup=('etc/edex-greeter/greeter.toml')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/eDEX-OS/eDEX-DE/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('36f176917df73882c07e93dbfd7fb97560b7f79f3c931d8ac692ea84b92abd7b')
+sha256sums=('e542486615fdabdd9e73b3c0fb04609f98740460e72493ff423ee3132ac4e73e')
 
 build() {
     cd "eDEX-DE-${pkgver}"
@@ -83,7 +89,8 @@ package() {
     install -Dm644 -t "$pkgdir/usr/share/applications" packaging/applications/*.desktop
     install -Dm644 packaging/session/edex-de-portals.conf "$pkgdir/usr/share/xdg-desktop-portal/edex-de-portals.conf"
     install -Dm644 packaging/systemd/edex-de.service "$pkgdir/usr/lib/systemd/user/edex-de.service"
-    install -Dm644 packaging/tmpfiles/edex-greeter.conf "$pkgdir/usr/lib/tmpfiles.d/edex-greeter.conf"
+    # Only for the optional eDEX login screen (needs the greeter user from greetd).
+    install -Dm644 packaging/tmpfiles/edex-greeter.conf "$pkgdir/usr/share/edex-de/greetd/edex-greeter.tmpfiles"
     install -Dm644 packaging/polkit/50-edex-greeter-power.rules "$pkgdir/usr/share/polkit-1/rules.d/50-edex-greeter-power.rules"
     install -Dm644 packaging/greeter/greeter.toml "$pkgdir/etc/edex-greeter/greeter.toml"
     install -Dm644 packaging/greetd/config.toml "$pkgdir/usr/share/edex-de/greetd/config.toml"
@@ -91,6 +98,7 @@ package() {
         "$pkgdir/usr/share/edex-de/backgrounds" "$pkgdir/usr/share/edex-de/skel"
     install -m644 themes/*.toml "$pkgdir/usr/share/edex-de/themes/"
     cp -r share/hypr/. "$pkgdir/usr/share/edex-de/hypr/"
+    install -Dm644 -t "$pkgdir/usr/share/edex-de/presets" share/presets/*.toml
     install -m644 share/skel/hyprland.lua "$pkgdir/usr/share/edex-de/skel/hyprland.lua"
     install -m644 assets/generated/backgrounds/*.png "$pkgdir/usr/share/edex-de/backgrounds/"
     for s in 32 48 64 128 256 512; do
