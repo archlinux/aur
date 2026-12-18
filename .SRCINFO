@@ -1,6 +1,6 @@
 pkgbase = td-system-tools
 	pkgdesc = Tools for Basic System Management
-	pkgver = 3.0.0
+	pkgver = 3.0.1
 	pkgrel = 1
 	url = https://github.com/dreibh/system-tools
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = td-system-tools
 	conflicts = td-system-tools
 	conflicts = system-tools
 	options = !debug
-	source = td-system-tools::git+https://github.com/dreibh/system-tools.git#tag=td-system-tools-3.0.0
-	sha256sums = 73967cee8010c7e1850fbcf9450ea780fa4e40db15ddc391e01456df451947f0
+	source = td-system-tools::git+https://github.com/dreibh/system-tools.git#tag=td-system-tools-3.0.1
+	sha256sums = 8b73d6d7a7b88013366dfef8897bfc7c3f027774eb925c851ffed756ac27b4ec
 
 pkgname = td-system-tools
