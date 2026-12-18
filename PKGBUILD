@@ -4,10 +4,10 @@
 
 _pkgname=x-transformers
 pkgname=python-x-transformers
-pkgver=2.35.2
+pkgver=2.35.3
 pkgrel=1
-# Upstream does not tag releases. Pin the commit that set version 2.35.2.
-_commit=ce53117c389496f26bdeff09a0f52eac2721277a
+# Upstream does not tag releases. Pin the commit that set version 2.35.3.
+_commit=627e5f78acafa5722181535ee268735cf77663cc
 pkgdesc="A concise but complete full-attention transformer with a set of promising experimental features from various papers"
 arch=('any')
 url="https://github.com/lucidrains/x-transformers"
@@ -33,7 +33,7 @@ optdepends=(
     'python-setuptools: TorchInductor compilation used by UniversalPretrainWrapper'
 )
 source=("$pkgname-$_commit.tar.gz::$url/archive/$_commit.tar.gz")
-sha256sums=('b2ff8846df287dbc52825c864a76b85bfd9876bd9c65c5376e98ae27d590ad88')
+sha256sums=('eeea354ecef0f386d281ebaca93f74abac9784737c441b42a1a356d9932739b6')
 
 build() {
     cd "$_pkgname-$_commit"
