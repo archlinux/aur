@@ -1,7 +1,7 @@
 # Maintainer: kregonia <jiangchenglu2004@gmail.com>
 
 pkgname=babry-bin
-pkgver=0.6.3
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="Smart boundary-aware screenshot tool with a graphical workbench for Linux Wayland and X11"
 arch=('x86_64')
@@ -18,7 +18,7 @@ provides=('babry')
 conflicts=('babry')
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/babry-amd64-linux-v${pkgver}.tar.gz")
-sha256sums_x86_64=('a3e3bbb4478325b1d63054fec43b40d13025fb947d1fc3794dba555bb138124e')
+sha256sums_x86_64=('9981473bcaf997c6151b55a215549ae4d6c6e4f5130a42ac50e1ba65e70f47a8')
 
 package() {
     local dist="${srcdir}/babry-amd64-linux-v${pkgver}"
@@ -28,6 +28,11 @@ package() {
     for binary in babry babry-gui; do
         install -Dm755 "${dist}/bin/${binary}" "${pkgdir}/usr/lib/babry/${binary}"
     done
+    install -Dm644 "${dist}/bin/themes/default/theme.toml" \
+        "${pkgdir}/usr/lib/babry/themes/default/theme.toml"
+    install -Dm755 "${dist}/bin/themes/default/libbabry_hud.so" \
+        "${pkgdir}/usr/lib/babry/themes/default/libbabry_hud.so"
+    ln -s ../../babry-gui "${pkgdir}/usr/lib/babry/themes/default/console"
     install -Dm755 "${dist}/babry-launch" "${pkgdir}/usr/lib/babry/babry-launch"
     install -d "${pkgdir}/usr/bin"
     ln -s ../lib/babry/babry-launch "${pkgdir}/usr/bin/babry"

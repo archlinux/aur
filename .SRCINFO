@@ -1,6 +1,6 @@
 pkgbase = babry-bin
 	pkgdesc = Smart boundary-aware screenshot tool with a graphical workbench for Linux Wayland and X11
-	pkgver = 0.6.3
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/kregonia/babry
 	arch = x86_64
@@ -25,7 +25,7 @@ pkgbase = babry-bin
 	conflicts = babry
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/kregonia/babry/releases/download/v0.6.3/babry-amd64-linux-v0.6.3.tar.gz
-	sha256sums_x86_64 = a3e3bbb4478325b1d63054fec43b40d13025fb947d1fc3794dba555bb138124e
+	source_x86_64 = https://github.com/kregonia/babry/releases/download/v0.7.1/babry-amd64-linux-v0.7.1.tar.gz
+	sha256sums_x86_64 = 9981473bcaf997c6151b55a215549ae4d6c6e4f5130a42ac50e1ba65e70f47a8
 
 pkgname = babry-bin
