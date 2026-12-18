@@ -1,23 +1,23 @@
 pkgbase = parula-bin
 	pkgdesc = New full-featured desktop email, chat and video conference client.
-	pkgver = 0.9.43
+	pkgver = 0.9.44
 	pkgrel = 1
 	url = https://parula.app
 	arch = aarch64
 	arch = x86_64
 	license = LicenseRef-EUPL-1.2
 	depends = electron41
-	provides = parula=0.9.43
+	provides = parula=0.9.44
 	conflicts = parula
-	source = LICENSE-0.9.43::https://raw.githubusercontent.com/parula-app/parula/v0.9.43/LICENSE
+	source = LICENSE-0.9.44::https://raw.githubusercontent.com/parula-app/parula/v0.9.44/LICENSE
 	source = parula.js
 	source = parula.sh
 	sha256sums = b235d2b5410c8a5f6d176a8dfbf3afaadb7165d27659285d1916fe7e0044aa89
-	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
-	source_aarch64 = parula-0.9.43-aarch64.pacman::https://github.com/parula-app/parula/releases/download/v0.9.43/parula-0.9.43-aarch64.pacman
-	sha256sums_aarch64 = b9270345d0c225025d35b7392950f3134a7617fa972d0c73f59f858340619e61
-	source_x86_64 = parula-0.9.43-x86_64.pacman::https://github.com/parula-app/parula/releases/download/v0.9.43/parula-0.9.43.pacman
-	sha256sums_x86_64 = a1d208b81bc3c89b0d5186ddeeea2a39d3bf5b7e404a0dd2fa1115ca489757fe
+	source_aarch64 = parula-0.9.44-aarch64.pacman::https://github.com/parula-app/parula/releases/download/v0.9.44/parula-0.9.44-aarch64.pacman
+	sha256sums_aarch64 = 2b6a99a18d6ce4dd8138606784cca1e0f9bc8d5808a6f67a55198cdc7b7ac6a8
+	source_x86_64 = parula-0.9.44-x86_64.pacman::https://github.com/parula-app/parula/releases/download/v0.9.44/parula-0.9.44.pacman
+	sha256sums_x86_64 = 24d956f4b129e98f3a460360ee5b799146ea2602a27b8a94cc8a4e09036e6703
 
 pkgname = parula-bin
