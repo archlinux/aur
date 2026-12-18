@@ -1,6 +1,6 @@
 pkgbase = stoat-desktop-git
 	pkgdesc = Stoat for Desktop.
-	pkgver = 1.6.0.r1.g3cda890
+	pkgver = 1.7.0.r0.ge1724ed
 	pkgrel = 1
 	url = https://stoat.chat/
 	arch = aarch64
@@ -14,13 +14,13 @@ pkgbase = stoat-desktop-git
 	makedepends = imagemagick
 	depends = electron44
 	depends = libpipewire
-	provides = stoat-desktop=1.6.0
+	provides = stoat-desktop=1.7.0
 	conflicts = stoat-desktop
 	source = stoat-desktop.git::git+https://github.com/stoatchat/for-desktop.git
 	source = stoat-desktop.js
 	source = stoat-desktop.sh
 	sha256sums = SKIP
-	sha256sums = 4e629b50633624a4092c6d105aa2300bb0b1c7d979599a843b4468d903886f3b
+	sha256sums = a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218
 	sha256sums = 739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97
 
 pkgname = stoat-desktop-git
