@@ -1,0 +1,25 @@
+pkgbase = bughex
+	pkgdesc = Hexagonal bug strategy game for two, compatible with Hive: a port of the Mzinga engine and AI, with network play against phones and computers
+	pkgver = 0.2.1
+	pkgrel = 1
+	url = https://github.com/sergiodavies/BugHex
+	arch = x86_64
+	license = GPL-3.0-or-later
+	license = MIT
+	license = Apache-2.0
+	makedepends = jdk21-openjdk
+	depends = java-runtime>=17
+	depends = hicolor-icon-theme
+	depends = fontconfig
+	depends = freetype2
+	depends = libxrender
+	depends = libxtst
+	depends = libxi
+	source = bughex-0.2.1.tar.gz::https://github.com/sergiodavies/BugHex/archive/refs/tags/v0.2.1.tar.gz
+	source = bughex.sh
+	source = bughex.desktop
+	sha256sums = 74e9d749c0cc7eebb2a070ef2ef02f1358307ab5f69e229fb1190ee3138dd2a0
+	sha256sums = 8e8889282950e43069f86a69ace4fb3c0f1a604bb0f437d587d7b880e3735a27
+	sha256sums = 0e3912d301864ce83acfbc1ab8c32bb342e016467af9ebcc3722aade6e391d37
+
+pkgname = bughex
