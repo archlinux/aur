@@ -10,7 +10,7 @@ pkgname=(
   'python-ctranslate2-cuda'
 )
 pkgbase=ctranslate2-cuda
-pkgver=4.9.3
+pkgver=4.9.4
 pkgrel=1
 pkgdesc="A C++ and Python library for efficient inference with Transformer models (with CUDA)."
 arch=('x86_64')
@@ -38,7 +38,7 @@ source=("git+https://github.com/OpenNMT/CTranslate2.git#tag=v$pkgver"
         'git+https://github.com/google/ruy.git'
         'git+https://github.com/pytorch/cpuinfo.git'
         'git+https://github.com/NVIDIA/cutlass.git')
-sha256sums=('546f92ed3f3e3bbe4cbc2094069ef8fef1a6ae6cb91ac6dc26f9bfca946f0b9e'
+sha256sums=('8867a7df42153640c0c326864f168d432dbaa510291f85f8df65c97ff39e810a'
             'SKIP'
             'SKIP'
             'SKIP'
