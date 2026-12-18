@@ -2,7 +2,7 @@
 
 pkgname=qrookie-fix
 pkgver=0.4.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Download and install Quest games from ROOKIE Public Mirror'
 arch=('x86_64')
 url='https://github.com/SerShef/QRookie'
@@ -24,12 +24,12 @@ makedepends=(cmake extra-cmake-modules)
 provides=('QRookie' 'qrookie-vrp')
 conflicts=('qrookie-vrp')
 replaces=('qrookie-vrp')
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/SerShef/QRookie/archive/refs/tags/v${pkgver}-fix.tar.gz")
-sha256sums=('58222ab140c3d34d6e3754da071b2d94dcd02ccf54b64a1b71b140e72166d159')
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/SerShef/QRookie/archive/refs/tags/v${pkgver}-fix2.tar.gz")
+sha256sums=('11fddbbfbc4c53984df7cc741e1e350dabe477f01b9f88fe9d500cfede80a28a')
 
 build() {
-  cmake -B build -S "QRookie-${pkgver}-fix" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
-  cmake --build build --target QRookie
+  cmake -B build -S "QRookie-${pkgver}-fix2" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build build --target qrookie
 }
 
 package() {
