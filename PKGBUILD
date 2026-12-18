@@ -1,12 +1,12 @@
 # Maintainer: ROllerozxa <rollerozxa@voxelmanip.se>
 pkgname=principia-git
-pkgver=r668.cc6e7f64
+pkgver=r964.2b7f0c3e
 pkgrel=1
 pkgdesc="Physics-based sandbox building game."
 url='https://github.com/Bithack/principia/'
 arch=('x86_64' 'i686')
 license=('bsd-3')
-depends=('gtk3' 'curl' 'libpng' 'libjpeg-turbo' 'freetype2' 'sdl3' 'xdg-utils')
+depends=('curl' 'libpng' 'libjpeg-turbo' 'freetype2' 'sdl3' 'xdg-utils')
 makedepends=('clang' 'git' 'cmake' 'ninja')
 provides=("principia")
 conflicts=("principia")
@@ -25,7 +25,12 @@ build() {
 	mkdir -p build
 	cd build
 	# Upstream recommends building with Clang
-	cmake .. -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_INSTALL_PREFIX=/usr -G Ninja
+	cmake .. \
+		-DCMAKE_BUILD_TYPE=RelWithDebInfo \
+		-DCMAKE_C_COMPILER=/usr/bin/clang \
+		-DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-G Ninja
 	ninja
 }
 

@@ -1,6 +1,6 @@
 pkgbase = principia-git
 	pkgdesc = Physics-based sandbox building game.
-	pkgver = r668.cc6e7f64
+	pkgver = r964.2b7f0c3e
 	pkgrel = 1
 	url = https://github.com/Bithack/principia/
 	arch = x86_64
@@ -10,7 +10,6 @@ pkgbase = principia-git
 	makedepends = git
 	makedepends = cmake
 	makedepends = ninja
-	depends = gtk3
 	depends = curl
 	depends = libpng
 	depends = libjpeg-turbo
