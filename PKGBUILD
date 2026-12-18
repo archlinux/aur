@@ -4,9 +4,9 @@
 # Squelch release, bump _squelch and keep depends and the whisper.cpp commit in
 # step with Squelch's PKGBUILD.
 pkgname=nullspace
-pkgver=1.2.6
+pkgver=1.2.7
 pkgrel=1
-_squelch=0.13.2
+_squelch=0.13.3
 pkgdesc='Tasks, notes, screen captures, voice notes and dictation from one key'
 arch=('x86_64')
 url='https://github.com/ieatfood314/nullspace'
@@ -26,8 +26,8 @@ conflicts=('squelch')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/desktop-v$pkgver.tar.gz"
         "squelch-$_squelch.tar.gz::https://github.com/ieatfood314/squelch/archive/refs/tags/v$_squelch.tar.gz"
         "whisper.cpp::git+https://github.com/ggml-org/whisper.cpp.git#commit=0c7be696371069e0baa2515ed7aa08d5a5473aa6")
-sha256sums=('c28534a1e69c4f849ae144eca231805daccb4c9bcce6c57569d11d63d8ce8b5d'
-            '9fc5aed333e01c4b166fe37ecc548470ee056be72891df3bec3c2da333afc0a3'
+sha256sums=('45e95cd9b026045feade0370637ef5d8b8ac101c952c4d2d827bb644e08c9841'
+            'cccd63be15664a81086469b00e1b94b847af197a7629dd5f963e1058e9905461'
             'SKIP')
 options=('!debug')
 
