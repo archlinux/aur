@@ -3,7 +3,7 @@
 
 _pkgname="otel-tui"
 pkgname="${_pkgname}-bin"
-pkgver=0.7.5
+pkgver=0.7.6
 pkgrel=1
 pkgdesc="A terminal OpenTelemetry viewer inspired by otel-desktop-viewer"
 arch=('aarch64' 'x86_64')
@@ -15,9 +15,8 @@ options=('!debug')
 _pkgsrc="${_pkgname}-${pkgver}"
 source_aarch64=("${_pkgsrc}-aarch64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_arm64.tar.gz")
 source_x86_64=("${_pkgsrc}-x86_64.tar.gz::${url}/releases/download/v${pkgver}/${_pkgname}_Linux_x86_64.tar.gz")
-sha256sums_aarch64=('b627a7bbf5d6be7aed1fdd36e6cee935edd590b5be4cb9b124bd0450dd75bb63')
-sha256sums_x86_64=('dd10bfa12b6713a2d51d7a094644ff61a2467856fc93d3acecfe741a124ca896')
-#sha256sums_i686=('31b5ff706871a3cda4cf10ed0c539fb7464cee0664149d47e4d56b58027726e8')
+sha256sums_aarch64=('bb9cc5efddfa91ba06c9dc7b39f07a67ca6fbe2b4ab62e97ed8be2ca721ac3e3')
+sha256sums_x86_64=('1fffba2004cc079e53ed30cf7f45103db0b498f46776233877b02ce85d2f5f0d')
 
 package() {
   cd "${srcdir}"
