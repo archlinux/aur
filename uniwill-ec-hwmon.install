@@ -1,7 +1,7 @@
 post_install() {
 	dkms add -m uniwill-ec-hwmon -v 0.1.1 || true
 	dkms build -m uniwill-ec-hwmon -v 0.1.1
-	dkms install -m uniwill-ec-hwmon -v 0.1.1
+	dkms install --force -m uniwill-ec-hwmon -v 0.1.1
 	depmod -a
 	echo "uniwill-ec-hwmon: read-only fan RPM/temps via ACPI-WMI."
 	echo "Verify with: sensors | grep -A8 uniwill_ec"
@@ -17,7 +17,7 @@ post_upgrade() {
 	done
 	dkms add -m uniwill-ec-hwmon -v 0.1.1 || true
 	dkms build -m uniwill-ec-hwmon -v 0.1.1
-	dkms install -m uniwill-ec-hwmon -v 0.1.1
+	dkms install --force -m uniwill-ec-hwmon -v 0.1.1
 	depmod -a
 }
 
