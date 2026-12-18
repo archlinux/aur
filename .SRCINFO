@@ -1,6 +1,6 @@
 pkgbase = rustqc-bin
 	pkgdesc = Fast quality control tools for genomic sequencing data
-	pkgver = 0.2.1
+	pkgver = 1.0.0
 	pkgrel = 1
 	url = https://github.com/seqeralabs/RustQC
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = rustqc-bin
 	provides = rustqc
 	conflicts = rustqc
 	options = !debug
-	source_x86_64 = rustqc-bin-0.2.1-x86_64.tar.gz::https://github.com/seqeralabs/RustQC/releases/download/v0.2.1/rustqc-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 2fa72e96a4dbeae06eaf53f3f75850ba4f8b82b086d09e736c4e214078bf804a
-	source_aarch64 = rustqc-bin-0.2.1-aarch64.tar.gz::https://github.com/seqeralabs/RustQC/releases/download/v0.2.1/rustqc-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 036cc392672d6aa31e42fc1eaf37c5b8a591bcfc91505e1405666f424f3b0769
+	source_x86_64 = rustqc-bin-1.0.0-x86_64.tar.gz::https://github.com/seqeralabs/RustQC/releases/download/v1.0.0/rustqc-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 55cf3cbbda5affcb1ba588e8fe97ea0d5220fe3ccd297ef7e4aca35bc99bf358
+	source_aarch64 = rustqc-bin-1.0.0-aarch64.tar.gz::https://github.com/seqeralabs/RustQC/releases/download/v1.0.0/rustqc-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 0a488d6064601656ca45540ec8caf3c9dd6c6f9b3bf7fd40331d436ed6b230be
 
 pkgname = rustqc-bin

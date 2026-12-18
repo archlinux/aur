@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=rustqc-bin
-pkgver=0.2.1
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="Fast quality control tools for genomic sequencing data"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/rustqc-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/rustqc-linux-aarch64.tar.gz")
-sha256sums_x86_64=('2fa72e96a4dbeae06eaf53f3f75850ba4f8b82b086d09e736c4e214078bf804a')
-sha256sums_aarch64=('036cc392672d6aa31e42fc1eaf37c5b8a591bcfc91505e1405666f424f3b0769')
+sha256sums_x86_64=('55cf3cbbda5affcb1ba588e8fe97ea0d5220fe3ccd297ef7e4aca35bc99bf358')
+sha256sums_aarch64=('0a488d6064601656ca45540ec8caf3c9dd6c6f9b3bf7fd40331d436ed6b230be')
 
 package() {
   local _dir
