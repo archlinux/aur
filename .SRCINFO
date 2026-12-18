@@ -1,6 +1,6 @@
 pkgbase = whodb-cli-bin
 	pkgdesc = Database management CLI with a TUI and an MCP server (prebuilt)
-	pkgver = 0.142.0
+	pkgver = 0.144.0
 	pkgrel = 1
 	url = https://github.com/clidey/whodb
 	install = whodb-cli.install
@@ -9,19 +9,19 @@ pkgbase = whodb-cli-bin
 	arch = armv7h
 	license = Apache-2.0
 	depends = glibc
-	provides = whodb-cli=0.142.0
+	provides = whodb-cli=0.144.0
 	conflicts = whodb-cli
-	source = whodb-0.142.0-NOTICE::https://raw.githubusercontent.com/clidey/whodb/0.142.0/NOTICE
+	source = whodb-0.144.0-NOTICE::https://raw.githubusercontent.com/clidey/whodb/0.144.0/NOTICE
 	sha256sums = 37540f248340b95d3a57125a8c5bda9a5a5cd332ec747d0ca15e2d7b83c5f4c0
-	source_x86_64 = whodb-cli-0.142.0-linux-amd64::https://github.com/clidey/whodb/releases/download/0.142.0/whodb-cli-linux-amd64
+	source_x86_64 = whodb-cli-0.144.0-linux-amd64::https://github.com/clidey/whodb/releases/download/0.144.0/whodb-cli-linux-amd64
 	depends_x86_64 = libgcc
 	depends_x86_64 = libstdc++
-	sha256sums_x86_64 = b0509541cc75489e71584b90e8d546ef6b5c439a1e1fd9fe20d87ef707e1bc76
-	source_aarch64 = whodb-cli-0.142.0-linux-arm64::https://github.com/clidey/whodb/releases/download/0.142.0/whodb-cli-linux-arm64
+	sha256sums_x86_64 = bc9b8408123989fb44453bbb973604a8944361c8ced9dca710cee9e35df3b0fb
+	source_aarch64 = whodb-cli-0.144.0-linux-arm64::https://github.com/clidey/whodb/releases/download/0.144.0/whodb-cli-linux-arm64
 	depends_aarch64 = libgcc
 	depends_aarch64 = libstdc++
-	sha256sums_aarch64 = 88dbc58670b0f7a31a970215485b246ae44f084e6209893a2809997695901e72
-	source_armv7h = whodb-cli-0.142.0-linux-armv7::https://github.com/clidey/whodb/releases/download/0.142.0/whodb-cli-linux-armv7
-	sha256sums_armv7h = bce994a329d0142474e1efbd8e33186af663800288ec77f1324c76e37aea7004
+	sha256sums_aarch64 = 79d1f9d504419549d0129a580730141a0e29a2d7ba20c9cf5db71bb06cfd566c
+	source_armv7h = whodb-cli-0.144.0-linux-armv7::https://github.com/clidey/whodb/releases/download/0.144.0/whodb-cli-linux-armv7
+	sha256sums_armv7h = 924339b86709ad8575148d183ce5c3186a0c97efabedd12f7ec313b58950e58b
 
 pkgname = whodb-cli-bin

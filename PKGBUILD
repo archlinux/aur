@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=whodb-cli-bin
-pkgver=0.142.0
+pkgver=0.144.0
 _cli=whodb-cli
 pkgrel=1
 pkgdesc='Database management CLI with a TUI and an MCP server (prebuilt)'
@@ -20,9 +20,9 @@ source_x86_64=("${_cli}-${pkgver}-linux-amd64::${_release}/${_cli}-linux-amd64")
 source_aarch64=("${_cli}-${pkgver}-linux-arm64::${_release}/${_cli}-linux-arm64")
 source_armv7h=("${_cli}-${pkgver}-linux-armv7::${_release}/${_cli}-linux-armv7")
 sha256sums=('37540f248340b95d3a57125a8c5bda9a5a5cd332ec747d0ca15e2d7b83c5f4c0')
-sha256sums_x86_64=('b0509541cc75489e71584b90e8d546ef6b5c439a1e1fd9fe20d87ef707e1bc76')
-sha256sums_aarch64=('88dbc58670b0f7a31a970215485b246ae44f084e6209893a2809997695901e72')
-sha256sums_armv7h=('bce994a329d0142474e1efbd8e33186af663800288ec77f1324c76e37aea7004')
+sha256sums_x86_64=('bc9b8408123989fb44453bbb973604a8944361c8ced9dca710cee9e35df3b0fb')
+sha256sums_aarch64=('79d1f9d504419549d0129a580730141a0e29a2d7ba20c9cf5db71bb06cfd566c')
+sha256sums_armv7h=('924339b86709ad8575148d183ce5c3186a0c97efabedd12f7ec313b58950e58b')
 
 package() {
   install -Dm755 "${_cli}-${pkgver}"-linux-* "${pkgdir}/usr/bin/whodb"
