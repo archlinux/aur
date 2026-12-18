@@ -1,6 +1,6 @@
 pkgbase = hk-bin
 	pkgdesc = Git hooks and project lints
-	pkgver = 2.17.0
+	pkgver = 2.18.0
 	pkgrel = 1
 	url = https://github.com/jdx/hk
 	arch = x86_64
@@ -11,13 +11,13 @@ pkgbase = hk-bin
 	depends = pkl
 	provides = hk
 	conflicts = hk
-	source = LICENSE-2.17.0::https://raw.githubusercontent.com/jdx/hk/v2.17.0/LICENSE
-	source = README-2.17.0.md::https://raw.githubusercontent.com/jdx/hk/v2.17.0/README.md
+	source = LICENSE-2.18.0::https://raw.githubusercontent.com/jdx/hk/v2.18.0/LICENSE
+	source = README-2.18.0.md::https://raw.githubusercontent.com/jdx/hk/v2.18.0/README.md
 	sha256sums = 4580e1e27578e6fb28a76385413b4504b3b57d88b75f634a87d3b42c4eb6a459
 	sha256sums = 16c02924c85fd39b7830995695af389bf494b1060e207a737b63d7717c176851
-	source_x86_64 = hk-x86_64-2.17.0.tar.gz::https://github.com/jdx/hk/releases/download/v2.17.0/hk-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 4b26bcfcd51d96dbaa40ef0e879a3c2bb85afdc8a02a5d0557b16a81d1de6ea8
-	source_aarch64 = hk-aarch64-2.17.0.tar.gz::https://github.com/jdx/hk/releases/download/v2.17.0/hk-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 4047c05417dc301a932798982522f14f72a78cdc860eeb599b89bcf077c93e8a
+	source_x86_64 = hk-x86_64-2.18.0.tar.gz::https://github.com/jdx/hk/releases/download/v2.18.0/hk-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = f9e7474101c07082c5c2f527a133099429d744fe82d8cc5f61f58e5e1095e6dd
+	source_aarch64 = hk-aarch64-2.18.0.tar.gz::https://github.com/jdx/hk/releases/download/v2.18.0/hk-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = d5e23a3802b83561bee53e7857ba770992a38b69618ee2c6e191e3255e68a521
 
 pkgname = hk-bin
