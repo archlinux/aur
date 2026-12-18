@@ -2,8 +2,8 @@
 
 pkgname=qrookie-fix
 pkgver=0.4.2
-pkgrel=7
-pkgdesc='Download and install Quest games from ROOKIE Public Mirror'
+pkgrel=8
+pkgdesc='Download and install Quest games from ROOKIE (fixed) Public Mirror'
 arch=('x86_64')
 url='https://github.com/SerShef/QRookie'
 license=('GPL-3.0-or-later')
