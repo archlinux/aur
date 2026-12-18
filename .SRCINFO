@@ -1,0 +1,22 @@
+pkgbase = whatcable-linux-cli-git
+	pkgdesc = Inspect USB devices, cable capabilities and USB-C Power Delivery from the command line
+	pkgver = r28.g10c2ba1
+	pkgrel = 1
+	url = https://github.com/vzaliva/whatcable-linux-cli
+	arch = x86_64
+	license = MIT
+	checkdepends = python
+	makedepends = cmake
+	makedepends = git
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = systemd-libs
+	optdepends = hwdata: resolve USB vendor names using usb.ids
+	provides = whatcable-linux-cli=r28.g10c2ba1
+	conflicts = whatcable-linux-cli
+	conflicts = whatcable-linux
+	source = git+https://github.com/vzaliva/whatcable-linux-cli.git
+	sha256sums = SKIP
+
+pkgname = whatcable-linux-cli-git
