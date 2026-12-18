@@ -2,7 +2,7 @@
 # Contributor: Noeljnuior <liamgliamgmailcom>
 
 pkgname=nextcloud-spreed-signaling
-pkgver=2.2.0
+pkgver=2.2.1
 pkgrel=1
 pkgdesc='Standalone signaling server for Nextcloud Talk'
 arch=(any)
@@ -14,7 +14,7 @@ install=nextcloud-spreed-signaling.install
 depends=()
 optdepends=(nats-server janus-gateway)
 source=(https://github.com/strukturag/nextcloud-spreed-signaling/releases/download/v"$pkgver/nextcloud-spreed-signaling-v$pkgver".tar.gz)
-sha256sums=('18ba0b8d741159b6bc5bdda0125a89cdc4e70926556f63b6741b74bec38288e9')
+sha256sums=('4581e8dcf6a8a61f6f4aced818f8366a11dd6e7d109c708c97d5008e67a84e91')
 
 build() {
 	cd "$srcdir"/"$pkgname-v$pkgver" || exit
