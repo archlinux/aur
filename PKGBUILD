@@ -4,7 +4,7 @@
 
 pkgname=mingw-w64-frei0r-plugins
 _pkgname=frei0r-plugins
-pkgver=3.9.0
+pkgver=3.9.1
 pkgrel=1
 pkgdesc='Collection of video effect plugins (mingw-w64)'
 arch=(any)
@@ -25,9 +25,9 @@ makedepends=(
 )
 source=("git+https://github.com/dyne/frei0r#tag=v$pkgver"
         'sse2-guard.patch')
-sha256sums=('aa0ddfd83d6241c51e32fbe5638b53fa532b85440ee310914893031cc3afb44f'
+sha256sums=('0cb88aad22171a1b348f268826d075ff0912447a001420593b19236c1c950579'
             'd728c54d16d5049991c61c3f832fcdcffe0a315164de6f9d4e5ad85030d8d641')
-b2sums=('aed841fa4940b00b3b6fc4cf2f51a7c14909e2c2080a1c905f3855794a6a956a92420dfdbf490365f2f85a0efb4052f091cf0c2a3e4f48911ccae3ef1a4c4787'
+b2sums=('5382295faa5835cccee1c9f940772f965063e3c156acf54b8acd8213e7d10402afce144101584010e194e97c555c0eed41f2a8b1dff6e7083c7b80eaed98ad6e'
 	'b5158b6ad08849484d2c1df1ea002a0d547bc06c765af60397bc5349c49b76efc63d843eedb6dcb521a5c0d496e027b944d5750dd1a4e7d633bea38acf9e8037')
 validpgpkeys=(6113D89CA825C5CEDD02C87273B35DA54ACB7D10) # Denis Roio (Jaromil)
 
