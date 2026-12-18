@@ -3,7 +3,7 @@
 # Debian 13 and verified on Arch Linux by the release workflow).
 pkgname=bitter-browser-bin
 _pkgname=bitter-browser
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=1
 pkgdesc='Focused, native web browser for the Linux desktop (prebuilt binary)'
 arch=('x86_64')
@@ -24,7 +24,7 @@ provides=("$_pkgname=$pkgver")
 conflicts=("$_pkgname" 'bitter-browser-git')
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/bernardopg/bitter-browser/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.xz")
-sha256sums_x86_64=('f76d6acdb5e90de4decc0a2ad7ad7cb5d72b26b5953b514bfae9c3877892b6d2')
+sha256sums_x86_64=('243182d566efd8fbab4785479dea59ce47c197187e3e28a70248af1eecc7880a')
 
 package() {
     cd "$_pkgname-$pkgver-linux-$CARCH"
