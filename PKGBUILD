@@ -8,20 +8,19 @@ provides=('deadsync')
 conflicts=('deadsync' 'deadsync-git')
 depends=(
     'vulkan-icd-loader'
-    'libgl'
+    'libegl'
     'libudev.so'
-    'libasound.so'
+    'alsa-lib'
     'hicolor-icon-theme'
     'libxcb'
     'libdbus-1.so'
-    # dlopen'd by winit; X11 is the fallback even in Wayland sessions
+    # dlopen'd; Wayland if WAYLAND_DISPLAY is set, else X11, with no fallback between them
+    'wayland'
     'libx11'
-    'libxcursor'
-    'libxi'
-    'libxkbcommon-x11'
+    'libxkbcommon'
+    'libxrandr'
 )
 optdepends=(
-    'wayland: native Wayland session support'
     'libpulse: PulseAudio audio backend'
     'jack: JACK audio backend'
     'zenity: folder picker when the XDG portal is unavailable'
@@ -29,14 +28,14 @@ optdepends=(
 options=('!strip')
 install="${pkgname}.install"
 
-pkgver=0.6.1641
-pkgrel=2
+pkgver=0.6.1698
+pkgrel=1
 
 # NOTE: aarch64 releases use "arm64" in the asset filename, not "aarch64".
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/pnn64/deadsync/releases/download/v${pkgver}/deadsync-v${pkgver}-x86_64-linux.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::https://github.com/pnn64/deadsync/releases/download/v${pkgver}/deadsync-v${pkgver}-arm64-linux.tar.gz")
-sha256sums_x86_64=('82a1226504b75e988a321c8e7fb592c1f4bfc251fdf4f05924652b2cbd850f3e')
-sha256sums_aarch64=('e058b145d2ffbde311ebb6d0d7ba2d1393323a2899e8af34daa07f592d1dbf16')
+sha256sums_x86_64=('b5f400bfd10af970975e73aa76348cb082895aaddcc21dc3e40e82803cf0771e')
+sha256sums_aarch64=('c36d6d1b905fed42b69d0f53bd0522489de0020ce329d0e627b25ad50c73cf9d')
 
 package() {
     # The release tarball always extracts to a single "deadsync/" subdirectory.
