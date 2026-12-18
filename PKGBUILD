@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=opencode-desktop-bin
-pkgver=2.6.1
+pkgver=2.6.4
 pkgrel=1
 pkgdesc="OpenCode desktop client"
 arch=('x86_64' 'aarch64')
@@ -30,8 +30,8 @@ latestver() {
 
 source_x86_64=("opencode-desktop-${pkgver}-linux-amd64.deb::https://opencode.ai/files/bin/${pkgver}/opencode-desktop-linux-amd64.deb")
 source_aarch64=("opencode-desktop-${pkgver}-linux-arm64.deb::https://opencode.ai/files/bin/${pkgver}/opencode-desktop-linux-arm64.deb")
-sha256sums_x86_64=('e0e3860a9c898258d00994b42cfae01e8101f2bcf53b79e10810d8d501d54bb9')
-sha256sums_aarch64=('c4a496af7d469dcb0e0a9f6477b55ab9a51ceb762842de192bc785b92b7764f1')
+sha256sums_x86_64=('a78c13757363e961c85a11ca5550fae7ded5f4aa62de9b7a8b9ec9a910b2c011')
+sha256sums_aarch64=('d2e7e55e8e39985de0b405662ef96ed9b7711270a8bd694ab4914425b9079dc6')
 
 package() {
   local _debarch=amd64
