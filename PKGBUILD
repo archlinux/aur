@@ -40,18 +40,15 @@ provides=(
 	"libgvm_util.so=${pkgver::2}-64")
 replaces=('openvas-libraries')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz"
-        "$pkgname-$pkgver.tar.gz.asc::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz.asc"
-        "0001-osp_timeout.patch")
+        "$pkgname-$pkgver.tar.gz.asc::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz.asc")
 sha512sums=('bca7d423f1638a4c111b7494e37aeee84c90599ed930706c1462fbbb741b2b6f636293ec4169c49ec379413c72f7d2fcbf5da3bc0d66882f91321e795fe43660'
-            'SKIP'
-            '7e695991acb8c34d987439c9e8d3b46030dce5c78b413cbf293442e4cb1df11e37a27f443cabf6c979261728828ed6d04339d8e20d4bb20826bbc1e2c94e3f3f')
+            'SKIP')
 validpgpkeys=('8AE4BE429B60A59B311C2E739823FAA60ED1E580') # GVM Transfer Integrity
 
 
 prepare() {
 	cd "$pkgname-$pkgver"
 	sed -i '/-Werror/d' CMakeLists.txt
-    patch -Np2 -i "${srcdir}"/0001-osp_timeout.patch
 }
 
 build() {
