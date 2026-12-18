@@ -1,0 +1,6 @@
+pkg/
+src/
+rusty-teams/
+*.pkg.tar.*
+*.zip
+*.log
