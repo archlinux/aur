@@ -3,7 +3,7 @@ pkgname=stoat-desktop-bin
 _pkgname=Stoat
 pkgver=1.7.0
 _electronversion=44
-pkgrel=1
+pkgrel=2
 pkgdesc="Stoat for Desktop."
 arch=(
 	'aarch64'
@@ -27,7 +27,7 @@ source=(
 source_aarch64=("${pkgname%-bin}-${pkgver}-aarch64.AppImage::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-anylinux-aarch64.AppImage")
 source_x86_64=("${pkgname%-bin}-${pkgver}-x86_64.AppImage::${_ghurl}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-anylinux-x86_64.AppImage")
 sha256sums=('a110ef36cd7a1bedb46b8d137f3a5e273d11c78cc1d24ce78983319ae70fa218'
-            '739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
+			'739eaf5396ac7f1373d907904f068e8a10a18ef91af7c35ca05adbff46322c97')
 sha256sums_aarch64=('6766e3c95bf00edb9cda99de0854f8d2f01cab285cb225353273d2606f0ca6c7')
 sha256sums_x86_64=('fde330fa8bbfcca3e8e579e1c02fa9380a764ac7c68a301c97cb916bd36a384c')
 _get_app_dir() {
@@ -62,7 +62,6 @@ _install_icons() {
 		-type f \( -name '*.png' -o -name '*.svg' \) -print0 2>/dev/null)
 }
 prepare() {
-	_app_dir="$(_get_app_dir)"
 	sed -i -e "
 		s/@electronversion@/${_electronversion}/g
 		s/@appname@/${pkgname%-bin}/g
@@ -70,6 +69,7 @@ prepare() {
 	rm -rf "${srcdir}/squashfs-root"
 	chmod +x "${srcdir}/${pkgname%-bin}-${pkgver}-${CARCH}.AppImage"
 	"${srcdir}/${pkgname%-bin}-${pkgver}-${CARCH}.AppImage" --appimage-extract > /dev/null
+	_app_dir="$(_get_app_dir)"
 	_check_electron_version
 	sed -i "s/^Icon=.*/Icon=${pkgname%-bin}/g" "${srcdir}/AppDir/chat.stoat.StoatDesktop.desktop"
 	_delete_other_arch_files
