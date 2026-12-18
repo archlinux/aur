@@ -1,6 +1,6 @@
 # Maintainer: Jordon de Hoog <jordon.dehoog@gmail.com>
 pkgname=dfdu
-pkgver=0.6.3
+pkgver=0.6.4
 pkgrel=1
 pkgdesc="Disk usage browser for the terminal"
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ depends=('gcc-libs' 'glibc')
 makedepends=('cargo')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c7c201e98c78f2e9a4eb6eed996e53460f06549ddc6ae3ed3f269a517540de7e')
+sha256sums=('46044b3eabdb633492086a9664810defc4a4349ce399c654c9cb067dab693d5a')
 
 prepare() {
     cd "$pkgname-$pkgver"
