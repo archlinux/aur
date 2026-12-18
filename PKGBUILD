@@ -3,7 +3,7 @@
 pkgbase=ankaios
 pkgname=(ankaios-server ankaios-agent ankaios-cli ankaios)
 groups=(ankaios)
-pkgver=1.1.0
+pkgver=1.1.1
 pkgrel=1
 arch=('x86_64' 'aarch64')
 url="https://eclipse-ankaios.github.io/ankaios"
@@ -12,7 +12,7 @@ depends=('libgcc' 'glibc')
 makedepends=('cargo' 'protobuf' 'help2man')
 source=("$pkgbase-$pkgver.tar.gz::https://github.com/eclipse-ankaios/ankaios/archive/refs/tags/v$pkgver.tar.gz"
 	'ankaios.sysusers')
-b2sums=('62f2d2e09644d85f604988d8dd4850e5abb4328a2d203baca8a34326063257d721d75f7fada8d2cd4ebc8f33ed30ff3b8e2dd36ec769f6a5b1fe7def95842784'
+b2sums=('f29545c137995e41565e06bc07ea2696e9251cad6a8a7071b4e13a1a94de936940eae03b67701a7155c907dfe14dc1fd28ffcb65ae6b892e1419be26682e1595'
         'f8f40d8b3c5e67941d3cd8294ef388eca34ee10e4dd0711f0f842d8e881b856478bf08d9a057f659f190bd81ecd4791ec9873723e946bec0723f897bce6f2436')
 
 prepare() {
