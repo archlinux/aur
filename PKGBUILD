@@ -1,7 +1,7 @@
 # Maintainer: Atmosphera App <atmosphera-app@proton.me>
 
 pkgname=atmosphera
-pkgver=0.15.5
+pkgver=0.15.6
 pkgrel=1
 _gitname="$pkgname-$pkgver"
 pkgdesc="Atmosphera - a customizable desktop shell for Niri and Hyprland, built with Quickshell"
@@ -46,12 +46,13 @@ optdepends=(
   'python-dateutil: recurring monthly/yearly calendar events'
   'qt6-webengine: PDF previews in the file chooser'
   'syntax-highlighting: syntax colors in the QML Playground editor'
+  'fuse-overlayfs: Developer Mode copy-on-write shell overrides'
 )
 provides=('atmosphera' 'xdg-desktop-portal-impl')
 conflicts=('atmosphera-git')
 install=atmosphera.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('3dccb0e61880c2b78a9b4563696bb5bacd839d9a8d36919118a92b94a56f4426')
+sha256sums=('8d3484281a8cadac6080d920216905de55eec64bed0d1418cb52be8bc66fd6e4')
 
 package() {
   cd "$srcdir/$_gitname"
@@ -107,4 +108,6 @@ package() {
   # Supervised shell as a systemd user service (DMS pattern); activated per
   # compositor via `atmosphera setup <wm>` (add-wants), never force-enabled.
   install -Dm644 Scripts/systemd/atmosphera.service "$pkgdir/usr/lib/systemd/user/atmosphera.service"
+  install -Dm644 Scripts/systemd/atmosphera-devmode-mount.service "$pkgdir/usr/lib/systemd/user/atmosphera-devmode-mount.service"
+  chmod 755 "$pkgdir/etc/xdg/quickshell/atmosphera/Scripts/bash/"{atmosphera-launch,atmosphera-dev}
 }

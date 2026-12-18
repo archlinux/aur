@@ -1,6 +1,6 @@
 pkgbase = atmosphera
 	pkgdesc = Atmosphera - a customizable desktop shell for Niri and Hyprland, built with Quickshell
-	pkgver = 0.15.5
+	pkgver = 0.15.6
 	pkgrel = 1
 	url = https://github.com/atmosphera-dev/atmosphera
 	install = atmosphera.install
@@ -40,10 +40,11 @@ pkgbase = atmosphera
 	optdepends = python-dateutil: recurring monthly/yearly calendar events
 	optdepends = qt6-webengine: PDF previews in the file chooser
 	optdepends = syntax-highlighting: syntax colors in the QML Playground editor
+	optdepends = fuse-overlayfs: Developer Mode copy-on-write shell overrides
 	provides = atmosphera
 	provides = xdg-desktop-portal-impl
 	conflicts = atmosphera-git
-	source = atmosphera-0.15.5.tar.gz::https://github.com/atmosphera-dev/atmosphera/archive/refs/tags/v0.15.5.tar.gz
-	sha256sums = 3dccb0e61880c2b78a9b4563696bb5bacd839d9a8d36919118a92b94a56f4426
+	source = atmosphera-0.15.6.tar.gz::https://github.com/atmosphera-dev/atmosphera/archive/refs/tags/v0.15.6.tar.gz
+	sha256sums = 8d3484281a8cadac6080d920216905de55eec64bed0d1418cb52be8bc66fd6e4
 
 pkgname = atmosphera
