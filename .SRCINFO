@@ -1,0 +1,36 @@
+pkgbase = d-modem-git
+	pkgdesc = Open V.92 softmodem suite: dmodemd, dmodem-ari, dmodem-capid and libdmodem (git)
+	pkgver = 1.0.0.r1282.g8e7ec95
+	pkgrel = 1
+	url = https://github.com/D-Modem/D-Modem
+	arch = x86_64
+	license = AGPL-3.0-only
+	license = BSD-3-Clause
+	license = Unicode-3.0
+	checkdepends = gtest
+	checkdepends = libtiff
+	makedepends = clang
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = git
+	makedepends = pkgconf
+	depends = glibc
+	depends = gcc-libs
+	depends = openssl
+	depends = alsa-lib
+	depends = libusb
+	depends = python
+	optdepends = systemd: for dmodem-ari.service
+	provides = dmodem
+	conflicts = dmodem
+	options = staticlibs
+	source = D-Modem::git+https://github.com/D-Modem/D-Modem.git#branch=main
+	source = re-v4.13.0-dmodem.2.tar.gz::https://github.com/D-Modem/re/archive/refs/tags/v4.13.0-dmodem.2.tar.gz
+	source = LICENSE.smartlink
+	source = LICENSE.unicode
+	sha256sums = SKIP
+	sha256sums = c377e5103b39ecf75f679ad12d8fe5a95aed00ea337614447fb2fdf2e7380e57
+	sha256sums = 5ad6dcd5fd70e29d92bb43ff2a65b3546c351af87dd3d975f9225ffaaec42ac2
+	sha256sums = c684845ee392d3d12dbb20c8afa6425500507604906d183ce56da54a53b78534
+
+pkgname = d-modem-git
