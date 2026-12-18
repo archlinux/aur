@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=dtctl-bin
-pkgver=0.49.0
+pkgver=0.50.0
 pkgrel=1
 pkgdesc="Manage Dynatrace platform resources from the command line"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/dtctl_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/dtctl_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('8f53285c8efa1d68466ea5651d157ffb23f0d6d8c621d0b2399b3a546929be69')
-sha256sums_aarch64=('94cced04a87e96a3eef8ccebfd79708a6494a7fddcf0b4fab722d860f35315fe')
+sha256sums_x86_64=('9f96179432f9c95ce5abda76b2109250760d2b6e2a9775ddcfc42604a377f20d')
+sha256sums_aarch64=('69187574aa2f9d2b03ceb7a9d3359be976146dd8c609e554b0d751b699e9c478')
 
 package() {
   install -Dm755 "dtctl" "${pkgdir}/usr/bin/dtctl"
