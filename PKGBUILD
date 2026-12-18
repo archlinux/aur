@@ -3,7 +3,7 @@
 _pkgauthor=goretk
 _pkgname=redress
 pkgname=${_pkgname}-bin
-pkgver=1.2.108
+pkgver=1.2.109
 _pkgvername=v${pkgver}
 pkgrel=1
 pkgdesc="A tool for analyzing stripped Go binaries"
@@ -18,7 +18,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tar.gz::${url}/releases/download/${_pkgvername}/${_pkgname}-${_pkgvername}-linux-${_barch[0]}.tar.gz")
-sha256sums_x86_64=('c6ac099bbf7a4fa1a0013c57345a033b2ac49e076bddeed21d9b455900aa3661')
+sha256sums_x86_64=('4494978ffa9901d4a5218f8154d1233923051a2cfad40e96d71848624801d463')
 
 
 package() {
