@@ -6,3 +6,7 @@
 !PKGBUILD
 !.SRCINFO
 !minisign.pub
+!LICENSE
+!REUSE.toml
+!LICENSES/
+!LICENSES/**
