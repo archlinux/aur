@@ -1,6 +1,6 @@
 # Maintainer: Jeff Hagadorn <noreply@github.com>
 pkgname=z13ctl-bin
-pkgver=1.4.4
+pkgver=1.4.5
 pkgrel=1
 pkgdesc='CLI and daemon for ASUS ROG Flow Z13 hardware control'
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('glibc')
 optdepends=('ryzen_smu-dkms-git: CPU undervolting via Curve Optimizer')
 install=z13ctl-bin.install
 source=("https://github.com/dahui/z13ctl/releases/download/v${pkgver}/z13ctl_${pkgver}_linux_amd64.tar.gz")
-sha256sums=('10e193da163f055658b4aeb3932901c043ed052da06288d32762f877187c3301')
+sha256sums=('69018fafde1afb7f604743aef5883eddece22f5dc9fbbb698c680e608b92df42')
 
 package() {
     # Fix hardcoded path from v1.0.0 tarball (no-op for future releases)
