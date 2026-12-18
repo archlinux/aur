@@ -7,7 +7,7 @@ pkgname=sonora-nightly-bin
 _pkgname=sonora
 pkgver=0.54.0.nightly.20261218
 pkgrel=1
-_commit=7c443eca329b02ef16b4da15ad50a4b884b2dd5e
+_commit=26d555632ae01312149b15b4e56dfb75efb81da7
 pkgdesc='A native, familiar music streaming client (nightly build of main)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/sonorahq/sonora'
@@ -27,9 +27,9 @@ source=("${_pkgname}-${_commit}.tar.gz::${url}/archive/${_commit}.tar.gz"
         "sonora-build-${pkgver}.json::${url}/releases/download/nightly-build/sonora-build.json")
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${url}/releases/download/nightly-build/sonora-nightly-x86_64-unknown-linux-gnu")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${url}/releases/download/nightly-build/sonora-nightly-aarch64-unknown-linux-gnu")
-sha256sums=('af726a70964b4993c225ea7fa6859ab025034d2ab7bde20502d468a0c05ffcf9' 'e458a3e4d49c509d21d3c9b953dde2e530aaf27887fc18eb814440d45d1aae73')
-sha256sums_x86_64=('bf5ae0fdcc4a733f031ede10d9593695670ef02f277c5b25317e9d6b9f977a95')
-sha256sums_aarch64=('92e7ceeac6fd07d0240058ea4198a82091b2a26d9b65f33b4034ae00cf13cc76')
+sha256sums=('d093f3e71ad1402ea2919a47c807a9c15b1867c53ae807db9d74984ed54e99c5' 'e82704a1c76d9b67039f430e74023980919e9c7736bc2bf169f4180b7f4c1b53')
+sha256sums_x86_64=('d82e41f268a81e1acf7a1ddf6d95ba25884e62f8e48d493c46add04fea1c82ef')
+sha256sums_aarch64=('034c7e457ce97ff8765051c99246948e682bae8ba8ab117fe183d32a9a7a5ccd')
 
 package() {
   cd "${_pkgname}-${_commit}"
@@ -61,17 +61,5 @@ package() {
       "${pkgdir}/usr/share/icons/hicolor/${size}/apps/sonora.png"
   done
 
-  install -Dm644 COPYING "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-  install -Dm644 docs/THIRD-PARTY.md "${pkgdir}/usr/share/licenses/${pkgname}/THIRD-PARTY.md"
-  install -Dm644 assets/fonts/LICENSE.txt \
-    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.Inter"
-  install -Dm644 assets/icons/LICENSE \
-    "${pkgdir}/usr/share/licenses/${pkgname}/icons/LICENSE"
-
-  for licence in assets/icons/*/LICENSE; do
-    local pack
-    pack=$(basename "$(dirname "${licence}")")
-    install -Dm644 "${licence}" \
-      "${pkgdir}/usr/share/licenses/${pkgname}/icons/LICENSE.${pack}"
-  done
+  bash scripts/install-licenses.sh "${pkgdir}/usr/share/licenses/${pkgname}"
 }
