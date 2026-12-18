@@ -22,6 +22,7 @@ depends=("glibc"
          "libgcc")
 conflicts=("minlib")
 
+
 prepare() {
   # Checkout sanmake
   cd "sanmake"
@@ -31,12 +32,13 @@ prepare() {
   # Checkout minlib
   cd "../minlib"
   git fetch
-  #git switch --detach v0.0.2
+  git switch --detach v0.0.2
   
   # Create sanmake submodule symlink
   rmdir "dist/submodules/sanmake" || rm "dist/submodules/sanmake"
   ln -vs "../../../sanmake" "dist/submodules/sanmake"
 }
+
 
 build() {
   export "CFLAGS=${CFLAGS} -DNDEBUG"
@@ -58,6 +60,7 @@ build() {
   cmake "${cmake_options[@]}" -B "build"
   cmake --build "build"
 }
+
 
 package() {
   DESTDIR="${pkgdir}" cmake --install "build"
