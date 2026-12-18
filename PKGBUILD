@@ -5,7 +5,7 @@ _pkgname=rust
 pkgname=mingw-w64-rust-bin
 _prefix=opt/rust
 pkgver=1.100.1
-pkgrel=2
+pkgrel=3
 pkgdesc="Systems programming language focused on safety, speed and concurrency (mingw-w64)"
 arch=('x86_64')
 url="https://www.rust-lang.org"
@@ -24,7 +24,8 @@ source=("https://static.rust-lang.org/dist/cargo-${pkgver}-x86_64-unknown-linux-
         "https://static.rust-lang.org/dist/rustc-${pkgver}-x86_64-unknown-linux-gnu.tar.xz"{,.asc}
         "https://static.rust-lang.org/dist/rust-std-${pkgver}-x86_64-unknown-linux-gnu.tar.xz"{,.asc}
         "https://static.rust-lang.org/dist/rust-std-${pkgver}-i686-pc-windows-gnu.tar.xz"{,.asc}
-        "https://static.rust-lang.org/dist/rust-std-${pkgver}-x86_64-pc-windows-gnu.tar.xz"{,.asc})
+        "https://static.rust-lang.org/dist/rust-std-${pkgver}-x86_64-pc-windows-gnu.tar.xz"{,.asc}
+        "mingw-w64-rust-bin.install")
 b2sums=('8accc9a36e2196e427902addbab42eeb1ae225c886aa7f11c3a8ffd4eb7bf13fd21a5c57d15f1ce3d78784a9d85730f2ec7b3bb21eb93d2cb5b1e85df4431495'
         'SKIP'
         '1df13223f4632cced38f5bcf0fee022302766454d2b187f3ebf32a357b40e89a2de2706cd6204f718d8360ece8168ff1b8a51cdd323f27c4f0c8b5036c404938'
@@ -34,8 +35,10 @@ b2sums=('8accc9a36e2196e427902addbab42eeb1ae225c886aa7f11c3a8ffd4eb7bf13fd21a5c5
         'e3433480fb0d71c170ff5a606c6b55a90f8beca8ba98c8e57e37351c5615c962a8c063cbd9bcba1b6302967d220415b59f1472296a2d7b63362e933bd1a2f98e'
         'SKIP'
         'f4b7b6b69bb2aaa00fc276e9bd85b282f616214a269a06678861a4368eeeb887eaba0dcc4961cbe362242fc64974954f011a462eb8ac012586b37b646f476262'
-        'SKIP')
+        'SKIP'
+        '5a56d55f0a1c61a3a22f45af5c2ae5b2f2fe52339054fee3c72524e79e7abdbb8242f12df55cc6f44db6057576e0cffc854449c33d49d0a98fcec3446609cb3f')
 validpgpkeys=('108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE') # Rust Language (Tag and Release Signing Key) <rust-key@rust-lang.org>
+install=mingw-w64-rust-bin.install
 
 prepare() {
   cd ${srcdir}

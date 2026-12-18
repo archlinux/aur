@@ -1,0 +1,22 @@
+# pacman does not change permissions on existing directories;
+# versions prior to 1.100.1-2 created /opt/rust/cargo as 0777.
+post_install() {
+  if [ -d /opt/rust/cargo ]; then
+    chown root:root /opt/rust/cargo
+    chmod 0755 /opt/rust/cargo
+    local found
+    found="$(find /opt/rust/cargo -mindepth 1 ! -user root -prune -ls 2>/dev/null | head -n 20)"
+    if [ -n "$found" ]; then
+      echo ">>> /opt/rust/cargo was writable by every user in older versions and contains"
+      echo ">>> files not owned by root. They were kept, since some may still be needed."
+      echo ">>> Please review them, and remove any you do not trust:"
+      echo ">>>   find /opt/rust/cargo -mindepth 1 ! -user root -prune"
+      echo ">>> First 20 untrusted entries:"
+      echo "$found" | sed 's/^/>>> /'
+    fi
+  fi
+}
+
+post_upgrade() {
+  post_install
+}
