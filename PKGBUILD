@@ -13,7 +13,7 @@ pkgver=0.7.0.r1.g2c853bf
 pkgrel=1
 pkgdesc="Configure game controller lighting, sticks, triggers and buttons on Linux"
 arch=('any')
-url="https://github.com/broroeror/gamesir-linux-tools"
+url="https://github.com/broroeror/deadband"
 license=('MIT')
 # NOTE: the Qt binding is packaged as `pyside6`, NOT `python-pyside6` (which does
 # not exist). A dev box with pyside6 already installed hides this -- it only shows
@@ -26,7 +26,10 @@ provides=('deadband')
 # second, now-broken launcher installed alongside.
 conflicts=('deadband' 'gamesir-cyclone2-git' 'gamesir-cyclone2')
 replaces=('gamesir-cyclone2-git' 'gamesir-cyclone2')
-source=("$pkgname::git+${url}.git")                          # <-- VCS source
+# The repo's old address on purpose: GitHub redirects it to the renamed repo, and
+# makepkg refuses to update a cached clone whose address changed ("is not a clone
+# of"), which would break every existing install's next update.
+source=("$pkgname::git+https://github.com/broroeror/gamesir-linux-tools.git")  # <-- VCS source
 sha256sums=('SKIP')
 
 pkgver() {
