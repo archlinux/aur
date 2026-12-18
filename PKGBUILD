@@ -6,7 +6,7 @@ pkgname=rediff-desktop-git
 # The version IS the commit identity, stamped per push by
 # .github/workflows/aur-git.yml — makepkg --printsrcinfo never evaluates
 # pkgver(), so this static line is what both .SRCINFO and builds see.
-pkgver=r72.gf34441c
+pkgver=r72.g8015e51
 pkgrel=1
 pkgdesc="Desktop front-end for rediff — review and refine AI-assisted code changes in git repositories"
 arch=('x86_64')
@@ -34,7 +34,11 @@ depends=('gcc-libs' 'git' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11')
 # the two is enough; desktop systems ship both.
 optdepends=('vulkan-icd-loader: Vulkan loader for wgpu rendering'
   'mesa: OpenGL fallback driver for wgpu rendering')
-makedepends=('cargo' 'git')
+# Build-time system libraries: fontconfig.pc for zed-font-kit's build
+# script, and the libxkbcommon{,-x11} .so symlinks the final link
+# resolves its direct #[link]s against (Arch has no -dev split; the
+# runtime packages carry the symlinks).
+makedepends=('cargo' 'fontconfig' 'git' 'libxkbcommon' 'libxkbcommon-x11')
 source=("$pkgname::git+$url.git")
 sha256sums=('SKIP')
 
