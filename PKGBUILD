@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=goiabada-bin
-pkgver=1.15.0
+pkgver=1.16.0
 pkgrel=1
 pkgdesc="OAuth2 and OpenID Connect server"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/leodip/
 source_x86_64=("${pkgname}-${pkgver}-x86_64.zip::${_dl}/goiabada-${pkgver}-linux-amd64.zip")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.zip::${_dl}/goiabada-${pkgver}-linux-arm64.zip")
 sha256sums=('d51f2335903ef820bcbbe3cb34f94cd53344eccb9328dd349e8f26fac804ae1d')
-sha256sums_x86_64=('c246b213971d9aecf95798b9a98f8eac2629f546934f874aabbac4710bf25693')
-sha256sums_aarch64=('7ed680bd4701422cce717e5069c79019e1cd07d9a0b3b8d47305a0c6aa968277')
+sha256sums_x86_64=('8a66c0c2cc488783f5d530a6317049030fb3cea92de4b2448b3c681d699e659b')
+sha256sums_aarch64=('eadfc7ac2b87c5c1d37f705bbbc42db36566b4ad35a62e13f2fad7982e537a84')
 
 package() {
   install -Dm755 "goiabada-authserver" "${pkgdir}/usr/bin/goiabada-authserver"
