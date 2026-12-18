@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=telert
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="Alerts when commands finish, code runs or system events happen"
 arch=('any')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=('python' 'python-beautifulsoup4' 'python-ping3' 'python-psutil' 'python-requests')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
 source=("https://files.pythonhosted.org/packages/source/t/telert/telert-${pkgver}.tar.gz")
-sha256sums=('552993f5131497278ed932a399c8c82c02ca4726448093e3e905e100e7cb7ca0')
+sha256sums=('03e485f46580eab478c45244b7830d552b7a02d256e75927800d0bb32b2a44ff')
 
 build() {
   cd "telert-${pkgver}"
