@@ -1,6 +1,6 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=playwright-mcp
-pkgver=0.0.87
+pkgver=0.0.88
 pkgrel=1
 pkgdesc="MCP server that provides browser automation capabilities using Playwright"
 arch=('any')
@@ -14,7 +14,7 @@ optdepends=(
 )
 _npmname="@playwright/mcp"
 source=("$pkgname-$pkgver.tgz::https://registry.npmjs.org/${_npmname}/-/mcp-${pkgver}.tgz")
-sha256sums=('f5edce9e8ec1bc03bf6450f2923fba1749e4ce9681969a3426a721fcb7fa3033')
+sha256sums=('65a5a2034dadf3f21950a132027e93d8b88f18237caee0f34eee3d347b09c4a7')
 noextract=("$pkgname-$pkgver.tgz")
 
 latestver() {
