@@ -1,10 +1,9 @@
 # Maintainer: Smoolak <smoolak@gmail.com>
 
 pkgname=python-ai-dynamo-runtime
-pkgver=1.7.1
-pkgrel=2
-_commit=c3420db28514c60335e7bb1dc514f084bf2c51c3
-_kernel_commit=b83b1d9304ebfc624709ac46db32b1b6f1ff1615
+pkgver=1.8.0
+pkgrel=1
+_commit=96860ccd59476b3531cde661bd4e381aab0fd16f
 pkgdesc='NVIDIA Dynamo inference framework runtime (Rust/pyo3 core)'
 arch=('x86_64')
 url='https://github.com/ai-dynamo/dynamo'
@@ -30,7 +29,7 @@ depends=(
 )
 optdepends=(
   # Upstream requires AISimulate only on Python <3.14; it has no Arch/AUR provider.
-  'python-aisim=0.14.0b1: AIS mocker performance modeling (currently unavailable in Arch/AUR)'
+  'python-aisim=0.15.0: AIS mocker performance modeling (currently unavailable in Arch/AUR)'
   'python-nixl: Python NIXL connector support (also supplies NumPy and PyTorch)'
   'python-transformers: logits-processing examples'
 )
@@ -87,22 +86,16 @@ checkdepends=(
 )
 source=(
   "git+https://github.com/ai-dynamo/dynamo.git#commit=${_commit}"
-  "vectorized_copy-${_kernel_commit}.fatbin::https://raw.githubusercontent.com/ai-dynamo/dynamo/${_kernel_commit}/lib/llm/src/block_manager/block/transfer/kernels/vectorized_copy.fatbin"
   'python314-test-cleanup.patch'
   'demand-driven-test-drop-order.patch'
-  'ffmpeg-91-cargo-lock.patch'
-  'ffmpeg-91-cc-lock.patch'
   'lazy-ais-planner.patch'
-  "dynamo-2p_10-${_commit}.mp4::https://media.githubusercontent.com/media/ai-dynamo/dynamo/${_commit}/lib/llm/tests/data/media/2p_10.mp4"
+  "dynamo-2p_10-${_commit}.mp4::https://media.githubusercontent.com/media/ai-dynamo/dynamo/${_commit}/lib/frontend/llm/tests/data/media/2p_10.mp4"
 )
 sha256sums=(
   'SKIP'
-  'b2119000573efab28d15b7fddd9a48816ad545e199ec821e9092dd0bd69c1508'
   '25350951a0d4d333243087226ba944af2ff4e31dc5d68bb7cc6a1deab3c432ec'
   'a2ae71fe7bb62581614ec4d223a5b739fd54ed678eb493632893c7e084a72126'
-  '3c8d1594fae602cc8a9a8bd28b7352b0d9e4f474a361886a9984a6a92be2d73c'
-  '15043b5a1149cface68400b48c5671a855b9e73f91979cc78f03c35140aa064a'
-  'f0fe4c02695582ca7b3a4e361741df58b77f34a844dd9ee21dea53d98ffd42d0'
+  'dd9aca0628e6e0d93bac347abc1d6f519bc79a153358601c4175439e3d2f8ed1'
   'ccf744a1e29f99d50d4988637f90a7d1110f3387ea059589c994a8f8ebdc25d4'
 )
 
@@ -110,18 +103,10 @@ pkgver() { echo "$pkgver"; }
 
 prepare() {
   cd dynamo
-  # Preserve the single approved binary from its original, explicitly pinned
-  # source revision. Reject any change to the copy bundled by this release.
-  local kernel=lib/llm/src/block_manager/block/transfer/kernels/vectorized_copy.fatbin
-  cmp "$kernel" "$srcdir/vectorized_copy-${_kernel_commit}.fatbin"
-  install -m644 "$srcdir/vectorized_copy-${_kernel_commit}.fatbin" "$kernel"
   # 1.4.2 replaced the eager generator adapter with a demand-driven stream.
   # Drop the obsolete Rust/cancellation-test patch and keep resource cleanup.
   patch -Np1 --fuzz=0 -i "$srcdir/python314-test-cleanup.patch"
   patch -Np1 --fuzz=0 -i "$srcdir/demand-driven-test-drop-order.patch"
-  # Use the released Rust bindings that support Arch's FFmpeg 9.1 headers.
-  patch -Np1 --fuzz=0 -i "$srcdir/ffmpeg-91-cargo-lock.patch"
-  patch -Np1 --fuzz=0 -i "$srcdir/ffmpeg-91-cc-lock.patch"
 
   cd lib/bindings/python
   # maturin's build-requires lists the pip 'patchelf'; Arch provides the binary
@@ -130,7 +115,7 @@ prepare() {
   # Trial Arch's Pydantic 2.14 with the retained binding and runtime suites.
   sed -i 's/pydantic>=2\.10\.6,<=2\.13\.5/pydantic>=2.10.6,<2.15/' pyproject.toml
   # Match the feature set used by upstream's production runtime wheel.  Cargo
-  # defaults to an intentionally lean library build. Match the common 1.7.0
+  # defaults to an intentionally lean library build. Match the common 1.8.0
   # production flags in container/templates/wheel_builder.Dockerfile, including
   # the renamed mm-routing feature and the slot/selection/AIC services.
   python - <<'PY'
@@ -185,9 +170,9 @@ from pathlib import Path
 import sys
 path = Path(sys.argv[1])
 text = path.read_text()
-eager = "from aisimulate.runner import canonical_performance_config\n\n"
+eager = "from aisim.runner import canonical_performance_config\n\n"
 call = "    return canonical_performance_config(config, worker_type=worker_type)"
-lazy = "    from aisimulate.runner import canonical_performance_config\n\n"
+lazy = "    from aisim.runner import canonical_performance_config\n\n"
 if lazy + call not in text:
     assert text.count(eager) == text.count(call) == 1
     path.write_text(text.replace(eager, "", 1).replace(call, lazy + call, 1))
@@ -414,7 +399,7 @@ PYFORKREPORT
     python -m pytest -s -o addopts='' --basetemp="$pytest_tmp/deprecated-nats" \
       tests/test_deprecated_enable_nats.py || test_failure=1
   # Git stores an LFS pointer. Use the verified upstream clip for HTTP tests.
-  install -m644 "$srcdir/dynamo-2p_10-${_commit}.mp4" "$srcdir/dynamo/lib/llm/tests/data/media/2p_10.mp4"
+  install -m644 "$srcdir/dynamo-2p_10-${_commit}.mp4" "$srcdir/dynamo/lib/frontend/llm/tests/data/media/2p_10.mp4"
   mkdir -p "$pytest_tmp"
   GRPC_PYTHON_DISABLE_ABSL_INIT_LOG=1 ENABLE_ISOLATED_ETCD_AND_NATS=0 \
   PYTHONPATH="$test_root$site_packages:${srcdir}/dynamo/components/src" \
@@ -423,9 +408,9 @@ PYFORKREPORT
   mkdir -p "$pytest_tmp"
   # These cases exercise the optional AISimulate Python distribution itself:
   # every test in test_replay_ais_integration.py and the five AIS capacity
-  # cases import aisimulate_core or its estimator fixture, and two replay
+  # cases import aisim_core or its estimator fixture, and two replay
   # capacity cases normalize an AIS perf-model mocker configuration, which the
-  # extension delegates to aisimulate_core.sdk. AISimulate has no Arch/AUR
+  # extension delegates to aisim_core.sdk. AISimulate has no Arch/AUR
   # provider and upstream requires it only on Python <3.14. The Rust
   # ais-forward-pass suite, the AIS helper unit tests and every other binding
   # test remain in scope; guarded AIS tests skip themselves as upstream intends.
