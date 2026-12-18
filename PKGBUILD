@@ -1,6 +1,6 @@
 pkgname=xfce4-volumed-pulse-git
 pkgdesc='A volume keys control daemon for Xfce using pulseaudio'
-pkgver=r192.9479fb3
+pkgver=r193.b6f1f87
 pkgrel=1
 arch=('x86_64')
 license=('GPL3')
