@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=soba-bin
-pkgver=1.5.7
+pkgver=1.5.8
 pkgrel=1
 pkgdesc="Automated, encrypted backups of Git repositories from many hosting services"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/jonhadf
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/soba_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/soba_linux_arm64.tar.gz")
 sha256sums=('159e63eece009f4c313d97d76813cb9eb0f33fb04002e5612f4e7ac1a3c43dc6')
-sha256sums_x86_64=('a8921553d89fbfbbd454b0d9417e92d2d1a85a1abe150217cda7e6448304354b')
-sha256sums_aarch64=('6ffa3280f2f0f2cf5239cce2b5c9d46c02d61701e03f03654b33390a77366a54')
+sha256sums_x86_64=('32abe23c05395a507258e9c00460bbf116604e130900f4777974df7fedc2d439')
+sha256sums_aarch64=('52a394c69db46024ff6388a515303e57728339fe44c9a06cc6478dd74f1c49b2')
 
 package() {
   install -Dm755 "soba" "${pkgdir}/usr/bin/soba"
