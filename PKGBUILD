@@ -1,7 +1,7 @@
 # Maintainer: Anand Pant
 
 pkgname=foundry-cli-bin
-pkgver=0.2.38
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Foundry DevOps automation CLI"
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=('foundry-cli')
 conflicts=('foundry-cli')
 
 _asset="foundry-cli_${pkgver}_linux_amd64.tar.gz"
-_sha256='36547633325fe63cbd1d60dca48a16c1ca82097715c8048455c59bac948c9282'
+_sha256='88e228cf4725886ee350274fad7c3db0360cea6874b3b6440ca5e861ac9b3534'
 
 prepare() {
   gh release download "v${pkgver}" \
@@ -24,34 +24,20 @@ prepare() {
     --dir . --clobber
 
   echo "${_sha256}  ${_asset}" | sha256sum -c
-  tar xzf "${_asset}"
+  tar xzf "${_asset}" LICENSE README.md bin/foundry-cli-ts libexec/cli-ts
 }
 
 package() {
   local prefix="${pkgdir}/usr/lib/foundry-cli"
-  install -Dm755 foundry-cli "${prefix}/bin/foundry-cli-go"
   install -Dm755 bin/foundry-cli-ts "${prefix}/bin/foundry-cli-ts"
-  cp -R libexec "${prefix}/libexec"
-  if [[ -d templates ]]; then
-    cp -R templates "${pkgdir}/usr/lib/foundry-cli/"
-
-    if [[ ! -f "${pkgdir}/usr/lib/foundry-cli/templates/README.md" ]]; then
-      install -Dm644 /dev/stdin \
-        "${pkgdir}/usr/lib/foundry-cli/templates/README.md" <<'EOT'
-# templates
-EOT
-    fi
-  fi
+  install -dm755 "${prefix}/libexec"
+  cp -R libexec/cli-ts "${prefix}/libexec/cli-ts"
 
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
-  if [[ -f NOTICE ]]; then
-    install -Dm644 NOTICE "${pkgdir}/usr/share/licenses/${pkgname}/NOTICE"
-  fi
   install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 
   install -dm755 "${pkgdir}/usr/bin"
   local name
-  ln -s ../lib/foundry-cli/bin/foundry-cli-go "${pkgdir}/usr/bin/foundry-cli-go"
   for name in foundry-cli-ts foundry-cli fcli; do
     ln -s ../lib/foundry-cli/bin/foundry-cli-ts "${pkgdir}/usr/bin/${name}"
   done
