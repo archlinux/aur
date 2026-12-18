@@ -1,7 +1,7 @@
 # Maintainer: w568w <w568w at outlook dot com>
 
 pkgname=qqtui
-pkgver=0.1.9
+pkgver=0.1.10
 pkgrel=1
 pkgdesc='Terminal frontend using the native Linux QQ service'
 arch=('x86_64')
@@ -9,7 +9,7 @@ url='https://github.com/w568w/qqtui'
 license=('MPL-2.0')
 depends=('glibc' 'gcc-libs' 'sqlite>=3.51.2' 'systemd' 'dbus' 'xorg-server-xvfb'
          'xorg-xauth' 'xorg-xkbcomp' 'tigervnc' 'novnc'
-         'linuxqq=5:3.2.36_55123')
+         'linuxqq=5:3.2.36_55539')
 options=('!lto')
 makedepends=('cargo')
 checkdepends=('nodejs' 'python')
@@ -20,7 +20,7 @@ optdepends=('kitty: inline images and animations'
             'xclip: X11 clipboard'
             'xdg-utils: open files and links in external applications')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('17b74d8378362da3d1b56f1c3bc20a70b3831d8c06957045c17fac28b62091fc')
+sha256sums=('1c9ff52f74239a202ff312fd70466aa7b5261850da86c83e55b1fe8e79066284')
 
 prepare() {
   cd "qqtui-$pkgver"
