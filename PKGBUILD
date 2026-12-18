@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=mcp-grafana
-pkgver=2.7.0
+pkgver=2.10.0
 pkgrel=1
 pkgdesc='MCP server for Grafana'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc')
 makedepends=('go')
 install=mcp-grafana.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('1044789f07974b40f39e7edf42d03ca19b30b88d546765809d9a29d9dd307034')
+sha256sums=('71a5043934aba67fbb68b8646ca67dd11b616a41d8201e51765c1dfa46a282dd')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
