@@ -1,7 +1,7 @@
 # Maintainer: Chris Billington <chrisjbillington@gmail.com>
 _pkgname=linux-lts
 _pkgver=6.18.68
-_pkgrel=1
+_pkgrel=2
 pkgbase="${_pkgname}-versioned-bin"
 _KERNNAME="${_pkgver}-${_pkgrel}-lts"
 _versioned_pkgname="linux${_pkgver}-${_pkgrel}-lts"
@@ -19,9 +19,9 @@ arch=(x86_64)
 license=(GPL2)
 options=('!strip')
 
-_kernpkg=linux-lts-6.18.68-1-x86_64.pkg.tar.zst
-_headerspkg=linux-lts-headers-6.18.68-1-x86_64.pkg.tar.zst
-_docspkg=linux-lts-docs-6.18.68-1-x86_64.pkg.tar.zst
+_kernpkg=linux-lts-6.18.68-2-x86_64.pkg.tar.zst
+_headerspkg=linux-lts-headers-6.18.68-2-x86_64.pkg.tar.zst
+_docspkg=linux-lts-docs-6.18.68-2-x86_64.pkg.tar.zst
 
 source=("https://archive.archlinux.org/packages/.all/${_kernpkg}"
         "https://archive.archlinux.org/packages/.all/${_headerspkg}"
@@ -29,9 +29,9 @@ source=("https://archive.archlinux.org/packages/.all/${_kernpkg}"
 
 noextract=("${source[@]##*/}")
 
-sha256sums=('e9b1089712f23939c23d22d27445065617d1ce49ddffea0778ee679c47e2f8d4'
-            '67b4ca9665083163aca1f222bb98279b02775a42505925d37127aa97358a32bd'
-            'a880ef7f97b9296c3af308963fac14170f627eb180f64c4a61367513c16d4d68')
+sha256sums=('3b152a932b41ae041dbd412dff7fa72a5d9218fd4c5c3e4f641434033b9a34ee'
+            '8fc6bf75ca0888945784107cd529196837f18ff7077db9d06e600816c7581d60'
+            'b3dd2535c55c86fc71167b58189e8153d1763ef8721bc91212934a1a7714570c')
 
 package_linux-lts-versioned-bin() {
   pkgdesc="Metapackage depending on ${_versioned_pkgname}-bin"  
@@ -49,7 +49,7 @@ package_linux-lts-versioned-docs-bin() {
   depends=("${_versioned_pkgname}-docs-bin")
 }
 
-package_linux6.18.68-1-lts-bin() {
+package_linux6.18.68-2-lts-bin() {
   pkgdesc="The LTS Linux kernel and modules, version ${_KERNNAME}"
   depends=(coreutils
            initramfs
@@ -70,7 +70,7 @@ package_linux6.18.68-1-lts-bin() {
   mv "${pkgdir}/usr/share/licenses/"{"${_pkgname}","${_versioned_pkgname}-bin"}
 }
 
-package_linux6.18.68-1-lts-headers-bin() {
+package_linux6.18.68-2-lts-headers-bin() {
   pkgdesc="Headers and scripts for building modules for the LTS Linux kernel ${_KERNNAME}"
   depends=(binutils
            glibc
@@ -89,7 +89,7 @@ package_linux6.18.68-1-lts-headers-bin() {
   mv "${pkgdir}/usr/share/licenses/"{"${_pkgname}-headers","${_versioned_pkgname}-headers-bin"}
 }
 
-package_linux6.18.68-1-lts-docs-bin() {
+package_linux6.18.68-2-lts-docs-bin() {
   pkgdesc="Documentation for the LTS Linux kernel ${_KERNNAME}"
   conflicts=("${_pkgname}-docs")
   tar -xf "${_docspkg}" -C "${pkgdir}"
