@@ -1,10 +1,10 @@
 # Maintainer: darkmagicsauce <caitlyn dot williams at proton dot me>
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 
-pkgname=nodejs-lts-iron-bin
-_pkgname=${pkgname%-bin}
+_pkgname=nodejs-lts-iron
+pkgname=${_pkgname}-bin
 pkgver=20.20.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Evented I/O for V8 javascript (LTS release: Iron)"
 arch=('x86_64' 'armv7h' 'aarch64')
 url="https://nodejs.org"
@@ -30,8 +30,8 @@ depends=( # deps based on Arch packaging - https://gitlab.archlinux.org/archlinu
 )
 
 optdepends=('npm: nodejs package manager')
-conflicts=("${_pkgname}" nodejs)
 provides=("nodejs=$pkgver")
+conflicts=('nodejs')
 
 source_x86_64=("${_pkgname}_${pkgver}_x86_64.tar.xz::https://nodejs.org/dist/v${pkgver}/node-v${pkgver}-linux-x64.tar.xz")
 source_armv7h=("${_pkgname}_${pkgver}_armv7h.tar.xz::https://nodejs.org/dist/v${pkgver}/node-v${pkgver}-linux-armv7l.tar.xz")
