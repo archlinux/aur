@@ -1,6 +1,6 @@
 # Maintainer: Victor Coscrato <vcoscrato@users.noreply.github.com>
 pkgname=speshell-system-bin
-pkgver=r72.g86b1417
+pkgver=r75.g15040e8
 pkgrel=1
 pkgdesc="Plan and apply declarative Arch Linux configurations"
 url="https://github.com/vcoscrato/speshell"
@@ -33,8 +33,8 @@ optdepends=(
   'paru: AUR packages (or yay)'
 )
 options=('!strip' '!debug')
-source=('https://github.com/vcoscrato/speshell/releases/download/r72.g86b1417/speshell-system-r72.g86b1417-x86_64.tar.zst')
-sha256sums=('2200f46a5fd84a1e1b13758bebc30cafe9fbc35c9e4892639b3be90c6670bd82')
+source=('https://github.com/vcoscrato/speshell/releases/download/r75.g15040e8/speshell-system-r75.g15040e8-x86_64.tar.zst')
+sha256sums=('e16cc8f470570fb0f800caf6f6fd99206e361faf900074b4d7b7137716b2510c')
 
 package() {
   cp -a usr "$pkgdir/"
