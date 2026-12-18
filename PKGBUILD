@@ -2,7 +2,7 @@
 
 pkgname=python-megatron-core
 _pkgname=Megatron-LM
-pkgver=0.20.1
+pkgver=0.21.0
 pkgrel=1
 _archive="$_pkgname-core_v$pkgver"
 pkgdesc='NVIDIA Megatron-Core: GPU-optimized building blocks for training transformer models at scale'
@@ -73,7 +73,7 @@ optdepends=(
     'python-wget: Hugging Face tokenizer downloads'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/core_v$pkgver.tar.gz")
-sha256sums=('4fa06d7ce036baaa5a81c5070b3a88b4205c0399cb2cb1359c5daa1909400115')
+sha256sums=('b981f68e8c5b187859af9fbd7e4ae63b4f6137785fba6d751c1f3efc209aa651')
 
 build() {
     cd "$_archive"

@@ -1,6 +1,6 @@
 pkgbase = python-megatron-core
 	pkgdesc = NVIDIA Megatron-Core: GPU-optimized building blocks for training transformer models at scale
-	pkgver = 0.20.1
+	pkgver = 0.21.0
 	pkgrel = 1
 	url = https://github.com/NVIDIA/Megatron-LM
 	arch = x86_64
@@ -61,7 +61,7 @@ pkgbase = python-megatron-core
 	optdepends = python-wandb: experiment logging
 	optdepends = python-wget: Hugging Face tokenizer downloads
 	options = !strip
-	source = python-megatron-core-0.20.1.tar.gz::https://github.com/NVIDIA/Megatron-LM/archive/refs/tags/core_v0.20.1.tar.gz
-	sha256sums = 4fa06d7ce036baaa5a81c5070b3a88b4205c0399cb2cb1359c5daa1909400115
+	source = python-megatron-core-0.21.0.tar.gz::https://github.com/NVIDIA/Megatron-LM/archive/refs/tags/core_v0.21.0.tar.gz
+	sha256sums = b981f68e8c5b187859af9fbd7e4ae63b4f6137785fba6d751c1f3efc209aa651
 
 pkgname = python-megatron-core
