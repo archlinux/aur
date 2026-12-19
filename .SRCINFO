@@ -1,6 +1,6 @@
 pkgbase = sniplab
 	pkgdesc = Filesystem-native snippet library and terminal CLI
-	pkgver = 0.7.0
+	pkgver = 0.7.1
 	pkgrel = 1
 	url = https://github.com/gitkeniwo/snip
 	arch = x86_64
@@ -10,10 +10,10 @@ pkgbase = sniplab
 	depends = gcc-libs
 	provides = snip
 	conflicts = sniplab-bin
-	source = sniplab-0.7.0.tar.gz::https://github.com/gitkeniwo/snip/releases/download/v0.7.0/sniplab-0.7.0.tar.gz
-	source = sniplab-0.7.0.tar.gz.asc::https://github.com/gitkeniwo/snip/releases/download/v0.7.0/sniplab-0.7.0.tar.gz.asc
+	source = sniplab-0.7.1.tar.gz::https://github.com/gitkeniwo/snip/releases/download/v0.7.1/sniplab-0.7.1.tar.gz
+	source = sniplab-0.7.1.tar.gz.asc::https://github.com/gitkeniwo/snip/releases/download/v0.7.1/sniplab-0.7.1.tar.gz.asc
 	validpgpkeys = F5B9349D9BDA6EA3327F30BE1DB2F97660CA8B2D
-	sha256sums = 368bc4c2b72d40d23d8f2d8838e404f0c31df6013c66a7c691f1508295d0a3a7
+	sha256sums = 9c7a793da82bb1733d4584ac9e51136ac0bbcbc3c261316c043ce6aaa7421019
 	sha256sums = SKIP
 
 pkgname = sniplab
