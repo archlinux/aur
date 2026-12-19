@@ -1,7 +1,7 @@
 # Maintainer: Refutationalist <archlinux@sammulvey.com>
 pkgname=xen-qemu
 _srcname=qemu
-pkgver=11.0.0
+pkgver=11.2.0
 pkgrel=1
 pkgdesc="A xen-specific QEMU, built to qemu-builtin standards"
 arch=("x86_64")
@@ -14,19 +14,15 @@ conflicts=(xen-qemu-builtin)
 replaces=(xen-qemu-builtin)
 source=(
 	https://download.qemu.org/qemu-${pkgver}.tar.xz{,.sig}
-	qemu-create-xenfv-alias.patch
 )
-sha512sums=('3a047385374cce2fc0d58abbe0d52531ca629f3d25d60b107e1c97372e7ed9caaa5337719d140d0f936b0425d872c0fd77048ef2c13d89295a4c1e650d9daa60'
-            'SKIP'
-            '1c926a949c3450849a946c7782e5fe2a29a6db769ced32c4c32e991050dbb3b537d2db170dd77ddbeea8d8ad8880248c406f90c7401e9c4bb46139b41b0a5a02')
 
+sha512sums=('81fba40ce491f8f1078a76214936af2e3973cc124264800a26e0dd0b6fb2321e8127fea3e1176dd7b3fdedb109deb06c315e696f711f9496bf9bd9135b574fd1'
+            'SKIP')
 
 validpgpkeys=('CEACC9E15534EBABB82D3FA03353C9CEF108B584') # Michael Roth <flukshun@gmail.com>
 
 prepare() {
-	cd "${srcdir}/${_srcname}-${pkgver}"
-	patch -p1 < ../qemu-create-xenfv-alias.patch
-
+	return 0
 }
 
 
