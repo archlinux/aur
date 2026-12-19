@@ -7,6 +7,8 @@ pkgbase = fwbridge
 	license = GPL-3.0-or-later
 	makedepends = cargo
 	depends = glibc
+	conflicts = fwbridge-bin
+	conflicts = fwbridge-git
 	source = fwbridge-0.1.0.tar.gz::https://github.com/gimgiwer/fwbridge/archive/refs/tags/v0.1.0.tar.gz
 	sha256sums = 00aadca66f4f7c06b9fb9a720d303aa5007b87b79ccddedbc10c00a9747b0711
 

@@ -8,6 +8,7 @@ url='https://github.com/gimgiwer/fwbridge'
 license=('GPL-3.0-or-later')
 depends=('glibc')
 makedepends=('cargo')
+conflicts=('fwbridge-bin' 'fwbridge-git')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/gimgiwer/fwbridge/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('00aadca66f4f7c06b9fb9a720d303aa5007b87b79ccddedbc10c00a9747b0711')
 
