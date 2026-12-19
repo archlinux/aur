@@ -1,6 +1,6 @@
 pkgbase = openclaw-git
 	pkgdesc = Personal AI assistant that runs on your own devices (Bun build, highly optimized)
-	pkgver = 2026.12.1.r136047.g7f2bb7f9646e
+	pkgver = 2026.12.15.r146287.g24edf0a5d621
 	pkgrel = 1
 	url = https://github.com/openclaw/openclaw
 	arch = x86_64
@@ -37,7 +37,7 @@ pkgbase = openclaw-git
 	sha256sums = 273910e58f512a4f1d59fe2cde328d7abc68f720f5e6e98a23a06a43c3eb9599
 	sha256sums = 63e557c01ca78e392ac17f37538faff9be6e568bb6d8b33980c8836197fd06ad
 	sha256sums = 34fa95679d51f4d5be120e98714f8b580689e57bef6eb031dcf35c0b26948e7d
-	sha256sums = f7226d4fa28c8708f9e7146935579b758a4b77c9a53eff6b9d365161ab58456f
+	sha256sums = 0ee6c7c904bc9bfcb2c7cfae8ce99b13ff5c0d86b46dfb1811d8f7448fe49ad0
 	sha256sums = 9c5b93702b739c42ebe71376c417a9b7118db055a5b44d74ebf608ecc5915beb
 	sha256sums = cdaf01acb58af62348c6f669f8b77675f66428a8ae41b4b4e371739492fb05c6
 	sha256sums = 025de14715ac9508517d3461f0c35e289c545353443f5cab312a091b630e8b3a

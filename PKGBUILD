@@ -5,7 +5,7 @@ pkgname=openclaw-git
 # Fallback base version only if package.json is unreadable (history rewrites make
 # git-describe tags unreliable; see pkgver()).
 _pkgver=2026.7.2
-pkgver=2026.12.1.r136047.g7f2bb7f9646e
+pkgver=2026.12.15.r146287.g24edf0a5d621
 pkgrel=1
 pkgdesc="Personal AI assistant that runs on your own devices (Bun build, highly optimized)"
 arch=('x86_64')
@@ -36,7 +36,7 @@ sha256sums=('SKIP'
             '273910e58f512a4f1d59fe2cde328d7abc68f720f5e6e98a23a06a43c3eb9599'
             '63e557c01ca78e392ac17f37538faff9be6e568bb6d8b33980c8836197fd06ad'
             '34fa95679d51f4d5be120e98714f8b580689e57bef6eb031dcf35c0b26948e7d'
-            'f7226d4fa28c8708f9e7146935579b758a4b77c9a53eff6b9d365161ab58456f'
+            '0ee6c7c904bc9bfcb2c7cfae8ce99b13ff5c0d86b46dfb1811d8f7448fe49ad0'
             '9c5b93702b739c42ebe71376c417a9b7118db055a5b44d74ebf608ecc5915beb'
             'cdaf01acb58af62348c6f669f8b77675f66428a8ae41b4b4e371739492fb05c6'
             '025de14715ac9508517d3461f0c35e289c545353443f5cab312a091b630e8b3a'
@@ -91,7 +91,7 @@ NODE_ENGINE
     sed -i "s/@PKGNAME@/$pkgname/g" "${srcdir}/openclaw.install"
 
     # @openclaw/fs-safe comes from the registry during bun install, at the
-    # version package.json pins (currently 0.18.2). Building the fs-safe git
+    # version package.json pins (currently 0.28.2). Building the fs-safe git
     # checkout instead compiles a newer incompatible release and requires the
     # wasm32-unknown-unknown Rust target, which is not a makedepend. That
     # source build aborted prepare() before OpenClaw itself compiled.
@@ -234,9 +234,11 @@ package() {
       \) -exec rm -rf {} + 2>/dev/null || true
     
     echo "Pruning development tools and caches..."
-    # We MUST keep typescript and tsx as they are used for runtime plugin loading and code tools.
-    # (vite is removed later in the aggressive cleanup pass — it is not needed at runtime.)
-    rm -rf node_modules/@typescript node_modules/tsdown node_modules/@rolldown node_modules/rolldown node_modules/@oxlint node_modules/oxlint node_modules/@oxlint-tsgolint node_modules/oxlint-tsgolint node_modules/@oxfmt node_modules/oxfmt node_modules/esbuild node_modules/@esbuild node_modules/vitest node_modules/@vitest node_modules/jscpd node_modules/madge node_modules/.cache
+    # Keep typescript, tsx, and esbuild. Plugin doctor contracts are .ts files
+    # (for example whatsapp/doctor-contract-api.ts) and the runtime spawns
+    # esbuild/bin/esbuild to load them. @esbuild/linux-x64 is the binary that
+    # wrapper executes. vite is removed later; it is not needed at runtime.
+    rm -rf node_modules/@typescript node_modules/tsdown node_modules/@rolldown node_modules/rolldown node_modules/@oxlint node_modules/oxlint node_modules/@oxlint-tsgolint node_modules/oxlint-tsgolint node_modules/@oxfmt node_modules/oxfmt node_modules/vitest node_modules/@vitest node_modules/jscpd node_modules/madge node_modules/.cache
     
     echo "Aggressive removal of native binaries + runtime-irrelevant bloat..."
     # This is deliberately broad because the final package is a self-contained runtime,
@@ -833,10 +835,10 @@ const buildTree = process.env.OPENCLAW_HOIST_FROM || "";
 
 const buildOnly = new Set([
   "@typescript", "tsdown", "@rolldown", "rolldown", "@oxlint", "oxlint",
-  "@oxlint-tsgolint", "oxlint-tsgolint", "@oxfmt", "oxfmt", "esbuild",
-  "@esbuild", "vitest", "@vitest", "jscpd", "madge", "vite", "unrun",
+  "@oxlint-tsgolint", "oxlint-tsgolint", "@oxfmt", "oxfmt",
+  "vitest", "@vitest", "jscpd", "madge", "vite", "unrun",
 ]);
-const required = new Set(["@openclaw/fs-safe", "@openclaw/proc-safe", "@openclaw/proxyline"]);
+const required = new Set(["@openclaw/fs-safe", "@openclaw/proc-safe", "@openclaw/proxyline", "esbuild"]);
 
 function storeDir(name, version) {
   const base = (name.startsWith("@") ? name.replace("/", "+") : name) + "@" + version;
@@ -853,7 +855,8 @@ function linkOptionalNatives(pkgJsonPath) {
     return;
   }
   for (const [dep, depVersion] of Object.entries(pkg.optionalDependencies || {})) {
-    if (typeof depVersion !== "string" || !dep.endsWith("-linux-x64-gnu")) continue;
+    if (typeof depVersion !== "string") continue;
+    if (!dep.endsWith("-linux-x64-gnu") && !dep.endsWith("-linux-x64")) continue;
     linkPackage(dep, depVersion, true);
   }
 }
@@ -874,7 +877,10 @@ function restoreFromBuildTree(name) {
 function linkPackage(name, version, mustExist) {
   if (buildOnly.has(name)) return;
   const destDir = path.join("node_modules", name);
-  if (fs.existsSync(destDir)) return;
+  if (fs.existsSync(destDir)) {
+    linkOptionalNatives(path.join(destDir, "package.json"));
+    return;
+  }
   const target = storeDir(name, version);
   if (target && fs.existsSync(path.join(target, "package.json"))) {
     fs.mkdirSync(path.dirname(destDir), { recursive: true });
@@ -903,6 +909,10 @@ HOIST_DEPS
 
     if [[ ! -f node_modules/@openclaw/fs-safe/package.json || ! -f node_modules/@openclaw/proc-safe/package.json || ! -f node_modules/@openclaw/proxyline/package.json ]]; then
         echo "error: @openclaw/fs-safe, proc-safe, or proxyline is not resolvable after packaging" >&2
+        return 1
+    fi
+    if [[ ! -f node_modules/esbuild/bin/esbuild || ! -f node_modules/@esbuild/linux-x64/package.json ]]; then
+        echo "error: esbuild or @esbuild/linux-x64 is not resolvable after packaging" >&2
         return 1
     fi
 

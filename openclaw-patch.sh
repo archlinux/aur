@@ -39,28 +39,27 @@ node -e '
     const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
 
     // --- HOISTING ---
-    // Runtime pins (keep these explicit — they fix Arch/Bun install issues).
+    // Runtime pins. The version already in root package.json wins.
+    // These fallbacks are used only when that name is absent. They match
+    // current main: unscoped baileys rc14, and the extensions/acpx agent
+    // packages. axios, follow-redirects, and @hono/node-server stay
+    // transitive (pnpm overrides, copied into bun overrides below).
     const hoistMap = {
-        "node-edge-tts": "1.2.10",
-        "playwright-core": "1.60.0",
-        "grammy": "1.43.0",
-        "@whiskeysockets/baileys": "7.0.0-rc11",
-        "@homebridge/ciao": "1.3.8",
-        "@grammyjs/runner": "2.0.3",
+        "node-edge-tts": "1.2.12",
+        "playwright-core": "1.64.1",
+        "grammy": "1.48.0",
+        "baileys": "7.0.0-rc14",
+        "@homebridge/ciao": "1.3.12",
         "@grammyjs/transformer-throttler": "1.2.1",
         "jimp": "1.6.1",
-        "hono": "4.12.21",
-        "@hono/node-server": "1.19.14",
-        "axios": "1.16.1",
-        "follow-redirects": "1.16.0",
-        "acpx": "0.8.0",
-        "@agentclientprotocol/claude-agent-acp": "0.36.1",
-        "@zed-industries/codex-acp": "0.14.0",
-        "https-proxy-agent": "9.0.0",
-        "undici": "8.3.0",
-        "jsdom": "29.1.1",
-        "zod": "4.4.1",
-        "@openclaw/proxyline": "0.3.3"
+        "acpx": "0.26.0",
+        "@agentclientprotocol/claude-agent-acp": "0.99.1",
+        "@agentclientprotocol/codex-acp": "2.3.0",
+        "undici": "8.14.1",
+        "jsdom": "30.1.3",
+        "zod": "4.6.7",
+        "@openclaw/proxyline": "0.4.3",
+        "@audio/decode": "4.4.0"
     };
 
     pkg.dependencies = pkg.dependencies || {};
@@ -98,6 +97,17 @@ node -e '
         pkg.resolutions = Object.assign({}, pkg.resolutions || {}, pkg.pnpm.overrides);
         pkg.overrides = Object.assign({}, pkg.overrides || {}, pkg.pnpm.overrides);
     }
+    // The deprecated audio-decode 3.12.0 alias must not be installed. Any
+    // remaining request, including Baileys optional peer, resolves to
+    // @audio/decode 4.4.0.
+    const audioDecodeAlias = { "audio-decode": "npm:@audio/decode@4.4.0" };
+    // Upstream is on OpenTelemetry 2.12.1 / sdk-node 0.223.2. That set is not
+    // deprecated. Forcing 2.12.2 here disagrees with the sdk-node exact deps.
+    const depFixes = Object.assign({}, audioDecodeAlias, {
+        "rolldown-plugin-dts": "0.31.2"
+    });
+    pkg.resolutions = Object.assign({}, pkg.resolutions || {}, depFixes);
+    pkg.overrides = Object.assign({}, pkg.overrides || {}, depFixes);
 
     // --- TRUSTED DEPENDENCIES ---
     // Bun only runs lifecycle scripts for packages listed here. rolldown and
@@ -115,7 +125,7 @@ node -e '
         "@matrix-org/matrix-sdk-crypto-nodejs",
         "@tloncorp/api",
         "@tloncorp/tlon-skill",
-        "@whiskeysockets/baileys",
+        "baileys",
         "@whiskeysockets/libsignal-node",
         "authenticate-pam",
         "node-llama-cpp",
@@ -218,15 +228,143 @@ node -e '
     console.log("Rewrote openclaw file: refs in " + fixed + " package.json file(s).");
 '
 
-# Remove lockfiles to force Bun to resolve workspaces from scratch and avoid conflicts
-echo "Removing pre-existing lockfiles to force workspace resolution..."
-rm -f bun.lock bun.lockb pnpm-lock.yaml npm-shrinkwrap.json
+# WhatsApp and the Baileys override pin the deprecated audio-decode name.
+# The decoder API used by the waveform patch is the same on @audio/decode 4.4.0.
+echo "Switching audio-decode pins to @audio/decode 4.4.0..."
+node << 'EOF'
+const fs = require("fs");
+const path = require("path");
+
+function walk(dir, out = []) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (ent.name === "node_modules" || ent.name === ".git") continue;
+        const full = path.join(dir, ent.name);
+        if (ent.isDirectory()) walk(full, out);
+        else if (ent.name === "package.json") out.push(full);
+    }
+    return out;
+}
+
+let changed = 0;
+for (const pkgPath of walk(process.cwd())) {
+    let pkg;
+    try { pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8")); }
+    catch { continue; }
+    const versionBumps = {
+        "@opentelemetry/sdk-node": ["0.223.0", "0.223.2"],
+        "@opentelemetry/api-logs": ["0.223.0", "0.223.2"],
+        "@opentelemetry/sdk-logs": ["0.223.0", "0.223.2"],
+        "@opentelemetry/configuration": ["0.223.0", "0.223.2"],
+        "@opentelemetry/exporter-logs-otlp-grpc": ["0.223.0", "0.223.2"],
+        "@opentelemetry/exporter-logs-otlp-http": ["0.223.0", "0.223.2"],
+        "@opentelemetry/exporter-logs-otlp-proto": ["0.223.0", "0.223.2"],
+        "@opentelemetry/exporter-metrics-otlp-grpc": ["0.223.0", "0.223.2"],
+        "@opentelemetry/exporter-metrics-otlp-http": ["0.223.0", "0.223.2"],
+        "@opentelemetry/exporter-metrics-otlp-proto": ["0.223.0", "0.223.2"],
+        "@opentelemetry/exporter-prometheus": ["0.223.0", "0.223.2"],
+        "@opentelemetry/exporter-trace-otlp-grpc": ["0.223.0", "0.223.2"],
+        "@opentelemetry/exporter-trace-otlp-http": ["0.223.0", "0.223.2"],
+        "@opentelemetry/exporter-trace-otlp-proto": ["0.223.0", "0.223.2"],
+        "@opentelemetry/exporter-zipkin": ["2.12.0", "2.12.1"],
+        "@opentelemetry/instrumentation": ["0.223.0", "0.223.2"],
+        "@opentelemetry/otlp-exporter-base": ["0.223.0", "0.223.2"],
+        "@opentelemetry/otlp-grpc-exporter-base": ["0.223.0", "0.223.2"],
+        "@opentelemetry/context-async-hooks": ["2.12.0", "2.12.1"],
+        "@opentelemetry/core": ["2.12.0", "2.12.1"],
+        "@opentelemetry/propagator-b3": ["2.12.0", "2.12.1"],
+        "@opentelemetry/propagator-jaeger": ["2.12.0", "2.12.1"],
+        "@opentelemetry/resources": ["2.12.0", "2.12.1"],
+        "@opentelemetry/sdk-metrics": ["2.12.0", "2.12.1"],
+        "@opentelemetry/sdk-trace": ["2.12.0", "2.12.1"],
+        "@opentelemetry/sdk-trace-base": ["2.12.0", "2.12.1"],
+        "@opentelemetry/sdk-trace-node": ["2.12.0", "2.12.1"]
+    };
+    let touched = false;
+    for (const section of ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"]) {
+        const bag = pkg[section];
+        if (!bag || typeof bag !== "object") continue;
+        if (typeof bag["audio-decode"] === "string") {
+            bag["@audio/decode"] = "4.4.0";
+            delete bag["audio-decode"];
+            touched = true;
+        }
+        for (const [name, [from, to]] of Object.entries(versionBumps)) {
+            if (bag[name] === from) {
+                bag[name] = to;
+                touched = true;
+            }
+        }
+    }
+    if (!touched) continue;
+    const text = JSON.stringify(pkg, null, 2) + "\n";
+    fs.writeFileSync(pkgPath, text);
+    changed++;
+    console.log("  " + path.relative(process.cwd(), pkgPath));
+}
+console.log("Switched audio-decode in " + changed + " package.json file(s).");
+EOF
+python3 - << 'PY'
+from pathlib import Path
+path = Path("pnpm-workspace.yaml")
+text = path.read_text()
+replacements = {
+    '"baileys>audio-decode": 3.12.0': '"baileys>@audio/decode": 4.4.0',
+    # tsdown accepts ^0.28.8. 0.31.2 uses the unified yuku package and
+    # oxc-resolver, so the split yuku-* packages and dts-resolver are not installed.
+    '"tsdown>rolldown-plugin-dts": 0.28.8': '"tsdown>rolldown-plugin-dts": 0.31.2',
+}
+# 2.12.0 is the deprecated OpenTelemetry release. Current main already pins
+# 2.12.1, which sdk-node 0.223.2 depends on. Either pin is acceptable.
+otel_ok = ("2.12.0", "2.12.1", "2.12.2")
+otel_keys = (
+    '"@opentelemetry/core":',
+    '"@opentelemetry/propagator-jaeger":',
+)
+missing = []
+for old, new in replacements.items():
+    if old in text:
+        text = text.replace(old, new, 1)
+    elif new not in text:
+        missing.append(old)
+for key in otel_keys:
+    if any((key + " " + ver) in text for ver in otel_ok):
+        if (key + " 2.12.0") in text:
+            text = text.replace(key + " 2.12.0", key + " 2.12.1", 1)
+    else:
+        missing.append(key + " 2.12.0")
+if missing:
+    raise SystemExit("pnpm-workspace.yaml is missing: " + ", ".join(missing))
+# These releases are newer than the 7-day minimumReleaseAge cutoff.
+# Bun is already invoked with --minimum-release-age=0. pnpm still reads
+# this list, and a strict miss aborts the UI install.
+header = "minimumReleaseAgeExclude:\n"
+excludes = [
+    '  - "@opentelemetry/*"\n',
+    '  - "rolldown-plugin-dts"\n',
+    '  - "yuku"\n',
+    '  - "@yuku-toolchain/*"\n',
+]
+if header not in text:
+    raise SystemExit("pnpm-workspace.yaml has no minimumReleaseAgeExclude")
+for line in excludes:
+    if line not in text:
+        text = text.replace(header, header + line, 1)
+path.write_text(text)
+PY
+
+# Drop Bun/npm lockfiles so this install resolves the patched package.json.
+# Keep pnpm-lock.yaml until bun install finishes: the prepare script hashes it
+# while generating gateway protocol validators. The build does not use that
+# lock (worker-deploy is disabled), so it is removed after install.
+echo "Removing pre-existing Bun and npm lockfiles..."
+rm -f bun.lock bun.lockb npm-shrinkwrap.json
 
 # 4. Run bun install with hoisted linker to correctly flatten workspace dependencies.
 # --minimum-release-age=0: upstream's 7-day cooldown (pnpm-workspace.yaml /
 # .npmrc min-release-age) rejects packages this git snapshot intentionally
 # depends on, including @openclaw/fs-safe. Arch -git builds track that tree.
 bun install --linker hoisted --minimum-release-age=0
+rm -f pnpm-lock.yaml
 
 # Fail fast if the tsdown toolchain did not land. A broken .bin symlink with a
 # missing package root is exactly what makes the tsdown-build step produce no dist.
@@ -241,6 +379,97 @@ if [[ ! -d node_modules/unrun ]]; then
     exit 1
 fi
 echo "Verified tsdown toolchain: $(node -pe 'require("./node_modules/tsdown/package.json").version') + unrun $(node -pe 'require("./node_modules/unrun/package.json").version')"
+
+# bun install does not apply pnpm patchedDependencies. rc14's recorded patch
+# is what the WhatsApp plugin expects: @audio/decode channelData, Node HTTP
+# uploads under Bun, and pipeline() for a body that ends early. The recorded
+# file still names audio-decode; rewrite that hunk onto @audio/decode 4.4.0
+# before applying it. @audio/decode returns { channelData, sampleRate }.
+if [[ ! -d node_modules/baileys ]]; then
+    echo "error: bun install did not provide node_modules/baileys" >&2
+    exit 1
+fi
+if [[ ! -f patches/baileys@7.0.0-rc14.patch ]]; then
+    echo "error: missing patches/baileys@7.0.0-rc14.patch" >&2
+    exit 1
+fi
+baileys_ver="$(node -pe 'require("./node_modules/baileys/package.json").version')"
+if [[ "$baileys_ver" != "7.0.0-rc14" ]]; then
+    echo "error: node_modules/baileys is $baileys_ver, expected 7.0.0-rc14" >&2
+    exit 1
+fi
+python3 - << 'PY'
+from pathlib import Path
+path = Path("patches/baileys@7.0.0-rc14.patch")
+text = path.read_text()
+old = """@@ -209,7 +209,7 @@ export async function getAudioWaveform(buffer, logger) {
+             audioData = await toBuffer(buffer);
+         }
+         const audioBuffer = await decoder(audioData);
+-        const rawData = audioBuffer.getChannelData(0); // We only need to work with one channel of data
++        const rawData = audioBuffer.channelData[0]; // We only need to work with one channel of data
+         const samples = 64; // Number of samples we want to have in our final data set
+         const blockSize = Math.floor(rawData.length / samples); // the number of samples in each subdivision
+         const filteredData = [];
+"""
+new = """@@ -196,20 +196,20 @@ export async function getAudioWaveform(buffer, logger) {
+ export async function getAudioWaveform(buffer, logger) {
+     try {
+         // @ts-ignore
+-        const { default: decoder } = await import('audio-decode');
++        const { default: decoder } = await import('@audio/decode');
+         let audioData;
+         if (Buffer.isBuffer(buffer)) {
+             audioData = buffer;
+         }
+         else if (typeof buffer === 'string') {
+             const rStream = createReadStream(buffer);
+             audioData = await toBuffer(rStream);
+         }
+         else {
+             audioData = await toBuffer(buffer);
+         }
+         const audioBuffer = await decoder(audioData);
+-        const rawData = audioBuffer.getChannelData(0); // We only need to work with one channel of data
++        const rawData = audioBuffer.channelData[0]; // We only need to work with one channel of data
+         const samples = 64; // Number of samples we want to have in our final data set
+         const blockSize = Math.floor(rawData.length / samples); // the number of samples in each subdivision
+         const filteredData = [];
+"""
+if old in text:
+    text = text.replace(old, new, 1)
+elif "import('@audio/decode')" not in text:
+    raise SystemExit("baileys patch is missing the waveform hunk")
+old_peer = '+    "audio-decode": "^3.12.0",'
+new_peer = '+    "@audio/decode": "^4.4.0",'
+if old_peer in text:
+    text = text.replace(old_peer, new_peer, 1)
+elif new_peer not in text:
+    raise SystemExit("baileys patch is missing the audio-decode peer hunk")
+meta = """@@ -124,7 +124,7 @@
+   "peerDependenciesMeta": {
+-    "audio-decode": {
++    "@audio/decode": {
+       "optional": true
+     },
+     "jimp": {
+       "optional": true
+     },
+"""
+if meta not in text:
+    text = text.rstrip() + "\n" + meta
+    if not text.endswith("\n"):
+        text += "\n"
+path.write_text(text)
+PY
+if ! grep -q 'channelData\[0\]' node_modules/baileys/lib/Utils/messages-media.js; then
+    patch -d node_modules/baileys -p1 --forward --batch --fuzz=0 < patches/baileys@7.0.0-rc14.patch
+fi
+if ! grep -q "import('@audio/decode')" node_modules/baileys/lib/Utils/messages-media.js; then
+    echo "error: baileys still imports audio-decode" >&2
+    exit 1
+fi
+echo "Using patched baileys $baileys_ver"
 
 # 5. Complex source patches
 echo "Running complex source patches..."
