@@ -1,11 +1,11 @@
 # Maintainer: Teez <dmedoro13@gmail.com>
 pkgname=crux-shell
-pkgver=0.5.3
+pkgver=0.5.4
 pkgrel=1
 pkgdesc="A personal QuickShell desktop shell for Hyprland"
 arch=('any')
 url="https://github.com/teezlabs/crux-shell"
-license=('MIT')
+license=('MIT' 'CC-BY-4.0')  # CC-BY-4.0: the bundled Pixora icons
 depends=(
   'quickshell'
   'matugen'
@@ -28,7 +28,7 @@ optdepends=(
   'wf-recorder: Control Center RECORD action tile'
   'hyprpicker: Control Center COLOR action tile'
   'imagemagick: downscaled thumbnails so the wallpaper browser opens fast'
-  'kitty: themed by the wallpaper-driven color pipeline'
+  'kitty: themed by the wallpaper-driven color pipeline, and the terminal for account passwords'
   'gtk3: themed by the wallpaper-driven color pipeline'
   'gtk4: themed by the wallpaper-driven color pipeline'
   'qt6ct: themed by the wallpaper-driven color pipeline'
@@ -37,13 +37,12 @@ optdepends=(
   'starship: themed by the wallpaper-driven color pipeline'
   'vesktop: themed by the wallpaper-driven color pipeline'
   'sddm: crux ships a matching SDDM login theme (not installed by this package — see the crux repos SKILL.md/notes.md for the manual system-wide setup)'
-  'greetd: the crux login screen (greeter.qml); see the README'
   'sudo: passwordless DNS-provider switching in the Wifi popup (falls back to a polkit prompt every time without it)'
 )
 conflicts=('crux-shell-git')
 backup=('etc/sudoers.d/crux-dns')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e8433a020909ad3489eb19d4c57123ad89554a4af4addaa11ee7d4f921833a91')
+sha256sums=('2bff0996b0e7b7016e65a5d5bb8d9cbec41ecfcd7987be54b48cadb8747e9d3e')
 
 package() {
   cd "$pkgname-$pkgver"
@@ -58,7 +57,7 @@ package() {
   # Every top-level QML module directory has to be listed here. Missing one
   # doesn't fail the build — it fails at runtime, on the user's machine,
   # with `module "qs.<Name>" is not installed`.
-  cp -r shell.qml greeter.qml Commons Services Modules Widgets Assets bin plugins "$dest/"
+  cp -r shell.qml Commons Services Modules Widgets Assets bin plugins "$dest/"
 
   # The settings panel's Home and About tabs read this, since there's no .git to ask here.
   echo "v$pkgver" > "$dest/version"
@@ -79,8 +78,4 @@ package() {
 
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 
-  # The login screen's greetd and compositor configs. greetd's own /etc/greetd/config.toml is left to the
-  # user (it belongs to the greetd package), and the compositor config is read from here so it updates with crux.
-  install -Dm644 packaging/greetd/config.toml "$pkgdir/usr/share/crux/greetd/config.toml"
-  install -Dm644 packaging/greetd/crux-hyprland.lua "$pkgdir/usr/share/crux/greetd/crux-hyprland.lua"
 }
