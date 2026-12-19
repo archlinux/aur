@@ -1,0 +1,4 @@
+[reminal]
+source = "git"
+git = "https://github.com/harshalgajjar/Reminal.git"
+prefix = "v"
