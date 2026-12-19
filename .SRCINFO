@@ -1,6 +1,6 @@
 pkgbase = max-bin
 	pkgdesc = MAX messenger.
-	pkgver = 26.44.1.85905
+	pkgver = 26.45.1.86694
 	pkgrel = 1
 	url = https://max.ru
 	arch = x86_64
@@ -28,7 +28,7 @@ pkgbase = max-bin
 	conflicts = max
 	options = !strip
 	options = !debug
-	source_x86_64 = https://download.max.ru/linux/rpm/el/9/x86_64/MAX-26.44.1.85905.rpm
-	sha256sums_x86_64 = 46218b0ab4b0e39c1e38bcf3c884c47cf74ded9c6f5f08357f490524964b400f
+	source_x86_64 = https://download.max.ru/linux/rpm/el/9/x86_64/MAX-26.45.1.86694.rpm
+	sha256sums_x86_64 = d8aaa8a05996c88253c2c6c59c535d9d66ab5fb58170fc73792330842854748f
 
 pkgname = max-bin
