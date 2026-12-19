@@ -1,7 +1,7 @@
 # Maintainer: javy
 
 pkgname=archbeg
-pkgver=0.2.3
+pkgver=0.2.4
 pkgrel=2
 pkgdesc="Software to use AUR (Arch User Repository) outside AUR."
 arch=('x86_64')
@@ -12,7 +12,7 @@ makedepends=('gcc')
 provides=("${pkgname}")
 conflicts=("${pkgname}")
 source=("$pkgname::git+$url.git#tag=$pkgver")
-sha512sums=('835f8884a7d571b93592bbc827d1856ecda7b39e7421bce9bbeb55f68bc1e384a4f9a18855c9e12338167f53dfea6f138c0eb37fda92bf7225815246f92584a6')
+sha512sums=('6f5196d0ca2d1b5ddeb5f07b79d40267b6e172024c746c50b3e75aac76c2ebc73c68abccbc4d8cc85d408f764a24a05e2f7d35a8a54a38c59e0e783f9008f5ad')
 
 build() {
   cd "$pkgname"
