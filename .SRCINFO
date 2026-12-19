@@ -1,6 +1,6 @@
 pkgbase = cc-switch
 	pkgdesc = All-in-One assistant tool for Claude Code, Codex, OpenCode, openclaw & Gemini CLI
-	pkgver = 4.0.58
+	pkgver = 4.0.59
 	pkgrel = 1
 	url = https://github.com/farion1231/cc-switch
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = cc-switch
 	depends = openssl
 	depends = pango
 	depends = webkit2gtk-4.1
-	source = cc-switch-4.0.58.tar.gz::https://github.com/farion1231/cc-switch/archive/refs/tags/v4.0.58.tar.gz
-	sha256sums = fad0ad9b12a2b58f37380667f96821572a6677917e21bc815b5142060991047d
+	source = cc-switch-4.0.59.tar.gz::https://github.com/farion1231/cc-switch/archive/refs/tags/v4.0.59.tar.gz
+	sha256sums = 812bf2d6714cead6e2d01aa2192ba6112735626a5d31f8a970517e0059eaf4c4
 
 pkgname = cc-switch
