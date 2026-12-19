@@ -2,7 +2,7 @@
 pkgname=dvdoc
 _name="${pkgname}s"
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A simple cli documentation program that utilizes the documentation you already have"
 arch=('x86_64' 'aarch64')
 url="https://github.com/mward25/$_name"
@@ -17,7 +17,7 @@ depends=(
 	'brotli'
 	'httrack'
 )
-makedepends=('cargo')
+makedepends=('cargo' 'clang')
 source=("$_name-$pkgver.tar.gz::https://github.com/mward25/$_name/archive/refs/tags/v${pkgver}.tar.gz")
 sha256sums=('655763817c044794be84ca9d4e8340901130c59f45db2b71116790996c8322df')
 _src_env() {

@@ -1,12 +1,13 @@
 pkgbase = dvdoc
 	pkgdesc = A simple cli documentation program that utilizes the documentation you already have
 	pkgver = 0.3.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mward25/dvdocs
 	arch = x86_64
 	arch = aarch64
 	license = GPL-3.0-or-later
 	makedepends = cargo
+	makedepends = clang
 	depends = glibc
 	depends = libgcc
 	depends = libcrypto-awslc
