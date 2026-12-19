@@ -4,20 +4,20 @@ _dotnet_ver=10.0
 _reponame=SyncClipboard
 _pkgname="${_reponame,,}"
 pkgname="${_pkgname}-server"
-pkgver=3.3.5
+pkgver=3.3.6
 pkgrel=1
 pkgdesc="Cross-Platform Cipboard Syncing Solution (Server)"
 arch=("x86_64" "aarch64")
 url="https://github.com/Jeric-X/${_reponame}"
 license=("MIT")
 depends=("aspnet-runtime-${_dotnet_ver}")
-makedepends=("aspnet-targeting-pack"  "dotnet-sdk-${_dotnet_ver}")
+makedepends=("aspnet-targeting-pack-${_dotnet_ver}"  "dotnet-sdk-${_dotnet_ver}")
 backup=("etc/${_pkgname}/"appsettings{,.Development}.json)
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
         "${_pkgname}.service"
         "${_pkgname}.sysusers"
         "${_pkgname}.tmpfiles")
-sha256sums=('172202743771deb44eab2890218869dcb9f7bbdd1583ff8b36d26da6a8b0a95e'
+sha256sums=('b42e7667a702ab362f594f09fd1650490ea5d3059e05d7ae00fc122dd0ccdc4f'
             '9c199944b31282e093bcb530f3c81b624970bae515f08fb1b5614b6ab8c973e9'
             'c926ecd545f945ac27cf4b2e54004f0d6847d58f012b9dda5b4e8416523e991c'
             'bf6ce00dbedafc8b2874818138c37d8371cb165721c5b88293c64f216cee1c66')
