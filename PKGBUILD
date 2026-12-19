@@ -55,7 +55,7 @@ pkgver() {
 
 source=("${_pkgname}::git+https://gitlab.com/ananicy-cpp/ananicy-cpp.git")
 sha512sums=('SKIP')
-provides=('nordix-optimized-ananicy-cpp' 'ananicy-cpp-git')
+provides=('nordix-optimized-ananicy-cpp' 'ananicy-cpp-git' 'ananicy-cpp')
 conflicts=('ananicy-cpp' 'ananicy-cpp-git')
 
 
