@@ -1,0 +1,1 @@
+d /var/lib/logcheck 0750 logcheck logcheck -

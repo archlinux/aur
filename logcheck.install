@@ -1,0 +1,6 @@
+post_install() {
+  cat <<'MSG'
+==> Set SENDMAILTO in /etc/logcheck/logcheck.conf, then start the hourly check:
+      systemctl enable --now logcheck.timer
+MSG
+}

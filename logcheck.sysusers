@@ -1,0 +1,3 @@
+u logcheck - "logcheck system account" /var/lib/logcheck
+m logcheck adm
+m logcheck systemd-journal
