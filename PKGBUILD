@@ -3,7 +3,7 @@
 # Generated blocks are rewritten by packaging/sync-pkgbuild.py; do not edit them by hand.
 
 pkgname=qtgmc-6ui
-pkgver=0.4.2
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="QTGMC deinterlacer for archival video (VapourSynth) with a Qt6 GUI"
 arch=(x86_64)
@@ -22,7 +22,7 @@ _extra_licenses=('zimg-1ad1895d5ff0bbe69c61243f9996aede713d1b5f.tar.gz|COPYING|r
 
 # BEGIN generated: plugin-deps (packaging/sync-pkgbuild.py from packaging/plugins/plugins.json)
 _plugin_set=all
-_plugin_depends=(fftw libgcc libstdc++ glibc llvm22-libs zimg)
+_plugin_depends=(fftw libgcc libstdc++ glibc llvm22-libs)
 _plugin_makedepends=(cmake llvm22 make meson ninja patch)
 # END generated: plugin-deps
 
@@ -67,7 +67,7 @@ else
   source=("$_srcname.tar.gz::$url/archive/v$pkgver.tar.gz")
 fi
 # set by sync-pkgbuild.py --project-sha256 (never updpkgsums)
-_project_sha256='3d8e3c51d2e11a8090a1bfb4c9529e2c33110c51d6190c9a27c27c57d8474d23'
+_project_sha256='657548a9bb217d639b537bf44a1a7d5819ea83121588a8dcf5023fe91cccb897'
 sha256sums=("$_project_sha256")
 
 # BEGIN generated: plugin-sources (packaging/sync-pkgbuild.py from packaging/plugins/plugins.json)
@@ -83,9 +83,9 @@ noextract+=('zimg-1ad1895d5ff0bbe69c61243f9996aede713d1b5f.tar.gz')
 source+=('graphengine-cb5b2ce13384ec2491f0c37256ea210034799f69.tar.gz::https://github.com/sekrit-twc/graphengine/archive/cb5b2ce13384ec2491f0c37256ea210034799f69.tar.gz')  # resize2
 sha256sums+=('663bc958094280e3dabfa76a408296a51f5222f56115fd7782eae737edeaa179')
 noextract+=('graphengine-cb5b2ce13384ec2491f0c37256ea210034799f69.tar.gz')
-source+=('mvutensils-v9.tar.gz::https://github.com/myrsloik/mvutensils/archive/refs/tags/v9.tar.gz')  # mvutensils
-sha256sums+=('5b4fa7dc6e6278c3bd2acd15be222e253e47c30cfa898619c2a02effd6de7dff')
-noextract+=('mvutensils-v9.tar.gz')
+source+=('mvutensils-v11.tar.gz::https://github.com/myrsloik/mvutensils/archive/refs/tags/v11.tar.gz')  # mvutensils
+sha256sums+=('0dbb3429a9bf9ff00e77cd5e46a83ec29a2b875b496bb32eb892e88dbc5b96c1')
+noextract+=('mvutensils-v11.tar.gz')
 source+=('znedi3-r3.3.tar.gz::https://github.com/sekrit-twc/znedi3/archive/refs/tags/r3.3.tar.gz')  # znedi3
 sha256sums+=('206ac0e98f6152a7dc852e004c00c4294900deea77a6b53102e6e5d50e78f77c')
 noextract+=('znedi3-r3.3.tar.gz')
@@ -119,12 +119,12 @@ noextract+=('dfttest2-11.1.1-py3-none-any.whl')
 # END generated: plugin-sources
 
 # BEGIN generated: python (packaging/sync-pkgbuild.py from uv.lock)
-source+=('jetpytools-3.2.0-py3-none-any.whl::https://files.pythonhosted.org/packages/c3/13/c0241774de10eddb51c7b7c92b9c21d6af130989ffa36d7bdb63dd290f87/jetpytools-3.2.0-py3-none-any.whl')  # jetpytools 3.2.0
-sha256sums+=('848594ca3eba0e8d1fd3a87ade3a05956c056172cbc0ac914e0920aa1befbe85')
-noextract+=('jetpytools-3.2.0-py3-none-any.whl')
-source+=('vsjetpack-2.2.7-py3-none-any.whl::https://files.pythonhosted.org/packages/4e/e7/63b370224de373056584873285b07ac1cffe2d6bb72a212255d4a2edfa81/vsjetpack-2.2.7-py3-none-any.whl')  # vsjetpack 2.2.7
-sha256sums+=('2ec71bc8ddacf9daaf724c2ce3b3ae609de3785404901c1cff6df334956374f7')
-noextract+=('vsjetpack-2.2.7-py3-none-any.whl')
+source+=('jetpytools-3.3.2-py3-none-any.whl::https://files.pythonhosted.org/packages/db/74/a26f07ec55a6dfdcdd0635a324b2cd7d5f53066f272bbf6ce9d5d47c1037/jetpytools-3.3.2-py3-none-any.whl')  # jetpytools 3.3.2
+sha256sums+=('f1db42348d2276fac6c42c6742c786d6a51d26c9933d94525e02531e65033983')
+noextract+=('jetpytools-3.3.2-py3-none-any.whl')
+source+=('vsjetpack-3.0.0-py3-none-any.whl::https://files.pythonhosted.org/packages/2b/18/e0e105ff148c18e8c42ba20e3b71ff58c5e36e0066e0e138f96451bf7b57/vsjetpack-3.0.0-py3-none-any.whl')  # vsjetpack 3.0.0
+sha256sums+=('c60086b69b7cec25284f421e299c27fbc47682a23aaade984b51eed637c31de3')
+noextract+=('vsjetpack-3.0.0-py3-none-any.whl')
 # END generated: python
 
 build() {
