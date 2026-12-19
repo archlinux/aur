@@ -14,8 +14,8 @@
 # 包名带 -bin：AUR 的规矩，有源码而装的是编好的程序的包要这么叫。它提供 litemiyu，和 Release 上那个 Arch 的包
 # （litemiyu-<版本>-<架构>.pkg.tar.zst，包名 litemiyu）装的是同一个文件，两个不能同时装。
 pkgname=litemiyu-bin
-_version=2026.12.2
-pkgver=2026.12.2
+_version=2026.12.3
+pkgver=2026.12.3
 pkgrel=1
 # namcap 不许说明里带包名（照子串比）：这里不写 litemiyu。
 pkgdesc='Extremely Lightweight TUI Agent Harness, yet user-friendly and capable enough for everyday work.'
@@ -28,8 +28,8 @@ conflicts=('litemiyu')
 options=('!strip' '!debug')
 source_x86_64=("litemiyu-${_version}-linux-x86_64.tar.gz::${url}/releases/download/v${_version}/litemiyu-${_version}-linux-x86_64.tar.gz")
 source_aarch64=("litemiyu-${_version}-linux-aarch64.tar.gz::${url}/releases/download/v${_version}/litemiyu-${_version}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('daadad194f5989bdfb2df3950d191916d868957e8ce8200c9576d3793fc6eeb0')
-sha256sums_aarch64=('18cf81b1480589055ee37afa9fbe53969f0fa75127eeeabd169b35807905c64e')
+sha256sums_x86_64=('a1c026f86332d80f9359a098a8af002563297eb84aaa317bd2754529daa17079')
+sha256sums_aarch64=('928047844edc41bce90c70d50c2a6915f419aecbe6ec7f44fdcf9268ad510627')
 
 package() {
   local dir="litemiyu-${_version}-linux-${CARCH}"
