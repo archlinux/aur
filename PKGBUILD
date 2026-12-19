@@ -1,7 +1,7 @@
 # Maintainer: Oguz Kagan Eren <oguzkaganeren@gmail.com>
 pkgname=sennheiser-control-git
 _pkgname=sennheiser-control
-pkgver=0.1.0.r2.g1a58d49
+pkgver=0.1.0.r16.g2d3746a
 pkgrel=1
 pkgdesc="Local Bluetooth GAIA v3 controller for Sennheiser MOMENTUM 4/5, MTW 4/5, and ACCENTUM headsets built with Rust and gpui-kit"
 arch=('x86_64' 'aarch64')
@@ -24,7 +24,9 @@ makedepends=(
   'pkgconf'
 )
 optdepends=(
-  'bluez-utils: Bluetooth device discovery via bluetoothctl'
+  'bluez-utils: fallback Bluetooth discovery via bluetoothctl if BlueZ D-Bus is unavailable'
+  'libnotify: fallback desktop notifications via notify-send if session D-Bus is unavailable'
+  'pipewire: live BlueZ codec readout and per-app ANC/EQ automation via pw-dump'
 )
 provides=("$_pkgname")
 conflicts=("$_pkgname")
