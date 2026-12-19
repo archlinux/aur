@@ -1,6 +1,6 @@
 # Maintainer: Mészáros Zoltán <contact.mesonotes@gmail.com>
 pkgname=mesonotes-bin
-pkgver=1.2.35
+pkgver=1.2.36
 pkgrel=1
 pkgdesc="A hobby notes app built on one principle: your data is your property"
 arch=('x86_64')
@@ -12,10 +12,11 @@ provides=('mesonotes')
 conflicts=('mesonotes')
 options=('!strip' '!debug')
 source=("mesonotes-${pkgver}-amd64.deb::https://gitlab.com/api/v4/projects/linuxmind%2Fmesonotes/packages/generic/mesonotes/${pkgver}/mesonotes-${pkgver}-amd64.deb")
-sha256sums=('9ec87d0bc8466afd07d1229936c0cd2d4b2bad7a88119fe7a9d2a1fc81186dbb')
+sha256sums=('7fecd6489cfaea2f799dbf800952c230d864f9d808f210a56e2e38bc034add4e')
 
 package() {
   bsdtar -xf data.tar.xz -C "$pkgdir"
+  chmod -R u=rwX,go=rX "$pkgdir/opt/MesoNotes"
   install -d "$pkgdir/usr/bin"
   ln -s /opt/MesoNotes/mesonotes "$pkgdir/usr/bin/mesonotes"
 }
