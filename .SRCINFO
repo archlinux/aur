@@ -1,6 +1,6 @@
 pkgbase = kiri-screenshot-bin
 	pkgdesc = Screenshot, annotation, OCR and screen recording workspace
-	pkgver = 1.7.1
+	pkgver = 1.7.2
 	pkgrel = 1
 	url = https://github.com/yuxino/Kiri
 	arch = x86_64
@@ -44,9 +44,9 @@ pkgbase = kiri-screenshot-bin
 	conflicts = kiri-bin
 	conflicts = kiri-desktop-bin
 	conflicts = kiri-git
-	noextract = kiri_1.7.1_amd64.deb
+	noextract = kiri_1.7.2_amd64.deb
 	options = !strip
-	source = kiri_1.7.1_amd64.deb::https://github.com/yuxino/Kiri/releases/download/v1.7.1/kiri_1.7.1_amd64.deb
-	sha256sums = b5ef9929116263c304733db7dc0da2035e6eb30166ff7185d768be3fb16b7f1c
+	source = kiri_1.7.2_amd64.deb::https://github.com/yuxino/Kiri/releases/download/v1.7.2/kiri_1.7.2_amd64.deb
+	sha256sums = f1c2300d16b86d0dac4da96ab9f2c78da08cc8d01bffa9d9e2f47a2ff6fd537d
 
 pkgname = kiri-screenshot-bin
