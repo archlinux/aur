@@ -1,0 +1,16 @@
+pkgbase = codex-desktop-patcher-git
+	pkgdesc = ASAR patcher for Linux Codex Desktop (latest git revision)
+	pkgver = 2026.12.19.r0.ga1c5a21
+	pkgrel = 1
+	url = https://github.com/gimgiwer/codex-desktop-patcher
+	arch = any
+	license = GPL-3.0-or-later
+	depends = python
+	optdepends = chatgpt-desktop: target Codex Desktop installation
+	provides = codex-desktop-patcher
+	conflicts = codex-desktop-patcher
+	conflicts = codex-desktop-patcher-bin
+	source = codex-desktop-patcher-git::git+https://github.com/gimgiwer/codex-desktop-patcher.git
+	sha256sums = SKIP
+
+pkgname = codex-desktop-patcher-git
