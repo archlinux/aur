@@ -1,6 +1,6 @@
 pkgbase = spartanport-bin
 	pkgdesc = God of War III Remastered native PC port (requires your own game dump)
-	pkgver = 3.2.0
+	pkgver = 3.2.1
 	pkgrel = 1
 	url = https://github.com/FelipePrado0/SpartanPort
 	arch = x86_64
@@ -13,10 +13,10 @@ pkgbase = spartanport-bin
 	provides = gow3-pc
 	conflicts = gow3-pc
 	options = !strip
-	source = spartanport-x86_64-3.2.0.AppImage::https://github.com/FelipePrado0/SpartanPort/releases/download/windows-v3.2.0/spartanport-x86_64.AppImage
+	source = spartanport-x86_64-3.2.1.AppImage::https://github.com/FelipePrado0/SpartanPort/releases/download/windows-v3.2.1/spartanport-x86_64.AppImage
 	source = spartanport
 	source = spartanport.desktop
-	sha256sums = 5e1babd8cc1b8929ffd7bf90efaab0e80b770f0bb2405e8b78de7ea4f18cb349
+	sha256sums = 2a6c53815c2c548eee4a9e63050a50f02e0304c425f37c1f5ec3e843bd94dd54
 	sha256sums = a344050159e31016e29824a511272f0a203ee7d12f4fbd817e9a1113c3e4cc54
 	sha256sums = 9b98973606a4c2a170700adfe6e3abeba6375db72c4dd5b148f2a105139d6f31
 
