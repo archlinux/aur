@@ -1,6 +1,6 @@
 pkgbase = mozc
 	pkgdesc = The Open Source edition of Google Japanese Input
-	pkgver = 3.34.6345
+	pkgver = 3.35.6354
 	pkgrel = 1
 	url = https://github.com/google/mozc
 	install = mozc.install
@@ -41,7 +41,7 @@ pkgbase = mozc
 	noextract = 2025-01-25.zip
 	noextract = jigyosyo-20260403.zip
 	noextract = ken_all-20260403.zip
-	source = git+https://github.com/google/mozc.git#commit=18e76511af9371a9a4409b1d13c3e30884b53e9c
+	source = git+https://github.com/google/mozc.git#commit=0136c35782536cb43d710575c311cd4185982738
 	source = git+https://github.com/bazelbuild/bazel-central-registry.git#commit=b0cb0e8ec70689252e3b35f109ffa4a32329b900
 	source = https://github.com/bazelbuild/bazel/releases/download/9.0.2/bazel-9.0.2-linux-x86_64
 	source = https://github.com/abseil/abseil-cpp/releases/download/20260107.1/abseil-cpp-20260107.1.tar.gz
@@ -73,7 +73,7 @@ pkgbase = mozc
 	source = https://github.com/hiroyuki-komatsu/japanese-usage-dictionary/archive/refs/tags/2025-01-25.zip
 	source = jigyosyo-20260403.zip::https://github.com/hiroyuki-komatsu/japanpost_zipcode/raw/621d059fbcbfae17bfca15b439692bae934268c3/jigyosyo.zip
 	source = ken_all-20260403.zip::https://github.com/hiroyuki-komatsu/japanpost_zipcode/raw/621d059fbcbfae17bfca15b439692bae934268c3/ken_all.zip
-	b2sums = 3a70979fb269fe21ae5bf4b2e614ada49be7132340e8cd4f2fdf0c1163d7223479b98e0e1193fde00ede88626353914ca0850deb00d52eb7eaf55c5f7d1ff4fd
+	b2sums = b17ab97b5fbef344fedc9d3e094705de01fcdaef39d2722d5868aab6020e8b91096632fed5b3c96b6319e9881b622a5a4608e75327ca7ee1a7299f390dce7a42
 	b2sums = 0fa68a06d930796445f215ecb16a7dba7bf9cae1004318c766269fd403ba3a44bc46035672949fc3731cf9cf778630291a078fda98ef46dce1f1c27f08b02bbb
 	b2sums = 83457d476468763e9e94ce6ea3ee7abf9ad123887e24c304067993922f0b4430786da797c27bf5b15acba57a30c5c7472fd0ff285089368b9b51ce085f33c254
 	b2sums = 1c0814eefb6181a82437128c9d3c08dec0540c2353b8a317204c49b1510b311173897de4a737da6f0cc034bf1b23717dea54f0338e3794f6a56f7292f53937bc
