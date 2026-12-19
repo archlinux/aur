@@ -1,7 +1,7 @@
 # Maintainer: allddd <me (at) allddd (dot) onl>
 
 pkgname=tuptime
-pkgver=5.2.6
+pkgver=5.2.7
 pkgrel=1
 pkgdesc='Historical and statistical system uptime reporting'
 arch=('any')
@@ -11,7 +11,7 @@ depends=('python')
 source=("${url}/archive/${pkgver}/${pkgname}-${pkgver}.tar.gz"
         "${pkgname}.sysusers"
         "${pkgname}.tmpfiles")
-sha256sums=('e7a1b695f037f87e309856c6678d8ee74d20ba3f1e4d2c1311b9982d612ba725'
+sha256sums=('6eb374c57ebc3ddbbcfdd5a6f59761b9b1af0a15793fe468e6cad952760b5e39'
             '5a8c0a9c26df2f2a2356021784b03674b764d608ec4220138e4c5032bb74a3bb'
             '1364cd0e16b017b6d2cc19a873b63ee1ac07f56fbc4641b5ed9f07b5bf37be82')
 install=${pkgname}.install
