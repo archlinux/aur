@@ -1,6 +1,6 @@
 pkgbase = pupdate
 	pkgdesc = Pupdate, a thing for updating your Analogue Pocket
-	pkgver = 5.12.1
+	pkgver = 5.12.2
 	pkgrel = 2
 	url = https://mattpannella.github.io/pupdate
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = pupdate
 	depends = gcc-libs
 	depends = glibc
 	conflicts = pupdate-bin
-	source = pupdate-5.12.1.tar.gz::https://github.com/mattpannella/pupdate/archive/refs/tags/5.12.1.tar.gz
-	sha256sums = cfce7be881f0875d8410767e6e7f4c1045f3b0e74e9260c341f8d42f7fb05d38
+	source = pupdate-5.12.2.tar.gz::https://github.com/mattpannella/pupdate/archive/refs/tags/5.12.2.tar.gz
+	sha256sums = c872764bd415a2ad94e37d65a1109becfc9713133e2787484f45be1c6436b85c
 
 pkgname = pupdate
