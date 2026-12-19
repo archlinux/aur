@@ -1,39 +1,10 @@
-# Identical to packaging/aur/cordial/cordial.install apart from the filename:
-# the note is about the engine Cordial runs, not about whichever package or
-# build supplied it, so it must not drift between the three packages. Said
-# here as well as in the pkgdesc, because a package registry is where a false
-# promise costs most: someone installs, launches, gets a dialog they did not
-# expect, and files a bug against a maintainer rather than reading a README.
-
-_note() {
-  cat <<'MSG'
-
-Cordial ships no Roblox build. On first run it offers to fetch one, and
-installs it only if Roblox's own signing certificate signed it.
-
-Roblox publishes no Android binary of its own -- its endpoint answers
-supportsAndroidBinaries: false -- so the build comes from a third-party mirror,
-and Cordial keeps its own copy of it. If you would rather use Sober's build, or
-an APK you already have, Settings > Roblox can copy either in. Cordial does not
-follow Sober's updates after that.
-
-Start it with `cordial-shell`, or from your application list. `cordial-run` is
-the loader the shell launches and is not what you run by hand.
-
-Cordial is early. You can sign in, load an experience, play with keyboard and
-mouse, type into text fields and hear sound. Not working: voice chat, and on
-roughly one launch in three a signed-in client reaches the home screen and
-freezes -- reopening usually works.
-https://github.com/luohoa97/cordial#readme says which claims were measured and
-how.
-
-MSG
-}
-
 post_install() {
-  _note
-}
+  cat <<'MSG'
+Cordial ships no Roblox build. On first run it offers to download Roblox's
+Android build from a third-party mirror, and installs it only if Roblox's own
+certificate signed it. Settings > Roblox can use an APK you already have.
 
-post_upgrade() {
-  :
+Start it with `cordial`, or from your application list.
+Known problems: https://github.com/luohoa97/cordial#status
+MSG
 }
