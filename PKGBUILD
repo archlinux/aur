@@ -1,6 +1,6 @@
 # Maintainer: Rui Jiang <https://github.com/ruiiiijiiiiang>
 pkgname=rs-top
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
 pkgdesc="A lightweight, agentless, and read-only remote system monitor with a TUI dashboard"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('gcc-libs' 'openssh')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('023a4331acd5ca33d6045756c9054166c9441d7cd95c287317b1817b0b2bd00b')
+sha256sums=('7835b758e6d153f9a02794177815ff342fc61f760e14e3b0c04bf9fc307fa51a')
 
 prepare() {
   cd "$pkgname-$pkgver"

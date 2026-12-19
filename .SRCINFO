@@ -1,6 +1,6 @@
 pkgbase = rs-top
 	pkgdesc = A lightweight, agentless, and read-only remote system monitor with a TUI dashboard
-	pkgver = 0.1.3
+	pkgver = 0.1.4
 	pkgrel = 1
 	url = https://github.com/ruiiiijiiiiang/rs-top
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = rs-top
 	makedepends = cargo
 	depends = gcc-libs
 	depends = openssh
-	source = rs-top-0.1.3.tar.gz::https://github.com/ruiiiijiiiiang/rs-top/archive/v0.1.3.tar.gz
-	sha256sums = 023a4331acd5ca33d6045756c9054166c9441d7cd95c287317b1817b0b2bd00b
+	source = rs-top-0.1.4.tar.gz::https://github.com/ruiiiijiiiiang/rs-top/archive/v0.1.4.tar.gz
+	sha256sums = 7835b758e6d153f9a02794177815ff342fc61f760e14e3b0c04bf9fc307fa51a
 
 pkgname = rs-top
