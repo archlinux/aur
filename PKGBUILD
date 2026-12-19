@@ -17,6 +17,7 @@ prepare() {
   cd "OpenModelica-v${pkgver}"
   curl -L https://github.com/OpenModelica/OpenModelica/pull/15916.patch | patch -p1
   curl -L https://github.com/OpenModelica/OpenModelica/pull/15991.patch | patch -p1
+  curl -L https://github.com/OpenModelica/OpenModelica/pull/18666.patch | patch -p1
 }
 
 build() {
