@@ -1,6 +1,6 @@
 pkgbase = soldr
 	pkgdesc = leverage crgx and zccache to run Rust tools with cached results
-	pkgver = 0.9.67
+	pkgver = 0.9.69
 	pkgrel = 1
 	url = https://github.com/zackees/soldr
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = soldr
 	depends = glibc
 	depends = libgcc
 	depends = rustup
-	source = https://github.com/zackees/soldr/archive/refs/tags/v0.9.67/soldr-0.9.67.tar.gz
-	sha256sums = 6aaa3148a30ff85b40eb1b99c5f18366a99ccc02d4270866f3dee9a2c3fb0645
+	source = https://github.com/zackees/soldr/archive/refs/tags/v0.9.69/soldr-0.9.69.tar.gz
+	sha256sums = afa19bf9ee7072fc65f1b1d45d53d432959dcb658b3444404a156f3d3ba940a8
 
 pkgname = soldr
 	depends = glibc
