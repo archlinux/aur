@@ -1,11 +1,11 @@
 pkgbase = open-wallpaper-engine
 	pkgdesc = Open source scene renderer, mostly for linux.
-	pkgver = 0.4.2
+	pkgver = 0.4.3
 	pkgrel = 1
 	url = https://github.com/waywallen/open-wallpaper-engine
 	arch = x86_64
 	license = GPL-2.0-only
-	makedepends = lito
+	makedepends = lito>=0.8.22
 	makedepends = cmake>4.3.1
 	makedepends = ninja
 	makedepends = git
@@ -34,17 +34,11 @@ pkgbase = open-wallpaper-engine
 	depends = harfbuzz
 	optdepends = openal: For Scene spatial audio
 	options = !lto
-	source = git+https://github.com/waywallen/open-wallpaper-engine.git#tag=v0.4.2
-	source = git+https://github.com/hypengw/wavsen.git#commit=2a810450ab10ff44945e0d8643643950517fcfd4
-	source = git+https://github.com/vecren/vrento.git#commit=ff275e2a8b837ef15d80486fb3534b0cfda2c857
-	source = git+https://github.com/vecren/vectext.git#commit=99e9ebf81f39199c979c61c2201beb991292e5bf
-	source = git+https://github.com/vecren/vui.git#commit=9ff6133b5f0bf128b2eca1738c85e3b7c562b8b1
+	source = git+https://github.com/waywallen/open-wallpaper-engine.git#tag=v0.4.3
+	source = git+https://github.com/hypengw/wavsen.git#commit=7b926272d6408bebbaf18f62a49d12ead3fc25ce
 	source = 0001-lito-Use-system-cef.patch
-	sha256sums = 49446ca620a3d99d4910106bbe8cd35f297064d57a1eaa31a57e84422e8495e5
-	sha256sums = 00afbef15bcb188c33d1c1758f7b8b3d018e3b8e8dc2336407e36f0915b805c0
-	sha256sums = e387b135703bd610326653e1d2c3f53a89be152b6f9cf52c999b44b8051065b2
-	sha256sums = 030b1336fe97995e7284d3b325ef0f14d508ff6fb1dd48202e9bf5afa02e6f1b
-	sha256sums = b4c5241c6b3c74fd4dd084c93917f405501aaad3362f9db0dac2dbbf5d3b2d8d
+	sha256sums = 0cbf313f8d182c93c7609998bb5de1fb6805d1b37394b1972d5cc879d6591b42
+	sha256sums = 4bc474ee5d4947b98e61926e0e29376a01f525a33a0733111ad36ab48bc84d76
 	sha256sums = d2670b5679973ce492adccbd3761066da6a147fb0d162c004cfb3f0b93210f91
 
 pkgname = open-wallpaper-engine
