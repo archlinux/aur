@@ -49,8 +49,11 @@ source_x86_64=("${_pkgname}-linux-x64.tgz::https://github.com/microsoft/TypeScri
 sha256sums_x86_64=("aebf2043dea481bfe914e5c5243c3cd988ab3b390a412340de0f96583938e866")
 
 prepare() {
-	cd "${srcdir}/package"
-	gpg --verify lib/tsc.sig lib/tsc
+	# verify against the microsoft key (fetched by full fingerprint) in a throwaway keyring, so the user's own is untouched
+	export GNUPGHOME="${srcdir}/gnupg"
+	install -dm700 "${GNUPGHOME}"
+	gpg --batch --keyserver hkps://keyserver.ubuntu.com --recv-keys "${validpgpkeys[0]}"
+	gpg --batch --status-fd 1 --verify "${srcdir}/package/lib/tsc.sig" "${srcdir}/package/lib/tsc" | grep -q "^\[GNUPG:\] VALIDSIG ${validpgpkeys[0]}"
 }
 
 package() {
