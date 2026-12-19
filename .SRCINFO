@@ -1,57 +1,57 @@
 pkgbase = skwir-bin
 	pkgdesc = An augmented file manager, for humans and agents (the release build)
-	pkgver = 0.9.3
+	pkgver = 0.10.0
 	pkgrel = 1
 	url = https://skwir.org
 	arch = x86_64
 	license = Apache-2.0
-	noextract = skwir-base-0.9.3-1-x86_64.pkg.tar.zst
-	noextract = skwir-documents-0.9.3-1-x86_64.pkg.tar.zst
-	noextract = skwir-media-0.9.3-1-x86_64.pkg.tar.zst
-	noextract = skwir-maps-models-0.9.3-1-x86_64.pkg.tar.zst
-	noextract = skwir-remote-0.9.3-1-x86_64.pkg.tar.zst
-	noextract = skwir-tools-0.9.3-1-x86_64.pkg.tar.zst
-	noextract = skwir-print-0.9.3-1-x86_64.pkg.tar.zst
-	noextract = skwir-heif-0.9.3-1-x86_64.pkg.tar.zst
-	noextract = skwir-tree-sitter-0.9.3-1-x86_64.pkg.tar.zst
-	noextract = skwir-wasm-0.9.3-1-x86_64.pkg.tar.zst
-	noextract = skwir-poppler-0.9.3-1-x86_64.pkg.tar.zst
-	noextract = skwir-mupdf-0.9.3-1-x86_64.pkg.tar.zst
-	noextract = skwir-0.9.3-1-x86_64.pkg.tar.zst
-	noextract = skwir-full-0.9.3-1-x86_64.pkg.tar.zst
-	noextract = skwir-minimal-0.9.3-1-x86_64.pkg.tar.zst
+	noextract = skwir-base-0.10.0-1-x86_64.pkg.tar.zst
+	noextract = skwir-documents-0.10.0-1-x86_64.pkg.tar.zst
+	noextract = skwir-media-0.10.0-1-x86_64.pkg.tar.zst
+	noextract = skwir-maps-models-0.10.0-1-x86_64.pkg.tar.zst
+	noextract = skwir-remote-0.10.0-1-x86_64.pkg.tar.zst
+	noextract = skwir-tools-0.10.0-1-x86_64.pkg.tar.zst
+	noextract = skwir-print-0.10.0-1-x86_64.pkg.tar.zst
+	noextract = skwir-heif-0.10.0-1-x86_64.pkg.tar.zst
+	noextract = skwir-tree-sitter-0.10.0-1-x86_64.pkg.tar.zst
+	noextract = skwir-wasm-0.10.0-1-x86_64.pkg.tar.zst
+	noextract = skwir-poppler-0.10.0-1-x86_64.pkg.tar.zst
+	noextract = skwir-mupdf-0.10.0-1-x86_64.pkg.tar.zst
+	noextract = skwir-0.10.0-1-x86_64.pkg.tar.zst
+	noextract = skwir-full-0.10.0-1-x86_64.pkg.tar.zst
+	noextract = skwir-minimal-0.10.0-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = skwir-base-0.9.3-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.9.3/skwir-base-0.9.3-1-x86_64.pkg.tar.zst
-	source = skwir-documents-0.9.3-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.9.3/skwir-documents-0.9.3-1-x86_64.pkg.tar.zst
-	source = skwir-media-0.9.3-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.9.3/skwir-media-0.9.3-1-x86_64.pkg.tar.zst
-	source = skwir-maps-models-0.9.3-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.9.3/skwir-maps-models-0.9.3-1-x86_64.pkg.tar.zst
-	source = skwir-remote-0.9.3-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.9.3/skwir-remote-0.9.3-1-x86_64.pkg.tar.zst
-	source = skwir-tools-0.9.3-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.9.3/skwir-tools-0.9.3-1-x86_64.pkg.tar.zst
-	source = skwir-print-0.9.3-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.9.3/skwir-print-0.9.3-1-x86_64.pkg.tar.zst
-	source = skwir-heif-0.9.3-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.9.3/skwir-heif-0.9.3-1-x86_64.pkg.tar.zst
-	source = skwir-tree-sitter-0.9.3-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.9.3/skwir-tree-sitter-0.9.3-1-x86_64.pkg.tar.zst
-	source = skwir-wasm-0.9.3-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.9.3/skwir-wasm-0.9.3-1-x86_64.pkg.tar.zst
-	source = skwir-poppler-0.9.3-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.9.3/skwir-poppler-0.9.3-1-x86_64.pkg.tar.zst
-	source = skwir-mupdf-0.9.3-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.9.3/skwir-mupdf-0.9.3-1-x86_64.pkg.tar.zst
-	source = skwir-0.9.3-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.9.3/skwir-0.9.3-1-x86_64.pkg.tar.zst
-	source = skwir-full-0.9.3-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.9.3/skwir-full-0.9.3-1-x86_64.pkg.tar.zst
-	source = skwir-minimal-0.9.3-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.9.3/skwir-minimal-0.9.3-1-x86_64.pkg.tar.zst
-	sha256sums = 235850ed8846222475035b90530b09def92b13151bf947c5ebeb51b4a954a6d2
-	sha256sums = e38d716e6e62d0ec56e5f4b618cc1472e11653e9ee8908dc71e21aeb8b59f5ff
-	sha256sums = e0a5bb08c5082d7a0bdc363ae965ef2024ef00cfff06b6c7ac6fc5e4ad8721c5
-	sha256sums = 41f76abe595aadbfc74234fa91ee8fae6801c0203e034eedb334d186e128ca86
-	sha256sums = 3863d7500eef537997ca7d21a20e1fc7a2f921291790fb96ae11940ebd8ec380
-	sha256sums = a1c72e705377da5c13a9254cda7222f6301659d0f75006021184cd3876235bf5
-	sha256sums = 53dac6d06ad7956d82469aa76e68b00da810ff1b06a6af8a8e1c8b47151031bf
-	sha256sums = b0f7721aeb570971e09be330a5f4b498cce4e6eebe045c145eefd6ce66216eb8
-	sha256sums = 97ba3ed2a9e22b83a12fadec782527f44822384a4bd4a6b879787894f26e550d
-	sha256sums = a79c13831b657d8f34e501254974fa45f5e93bbe8d220aafd0eac933829d3311
-	sha256sums = 7c48e134ebc06b0d7a0efc3a4b20a4a7e3d7f7903b556a319b59fe5343e944cf
-	sha256sums = c359347a13ac12e9bc71806c9c9c2f5439580785fe96f8606ba2662f86f4b102
-	sha256sums = e66ad57d501b3f447db7f489c66667fc45079c97b93aba1ea28872e6ec6be8fa
-	sha256sums = eed8e68720ee254d59729ba565fd33c187da9b641acf27852868a8a41e2bbaf5
-	sha256sums = 8c62278d9beb6395e7e38da36549393b6b0e7f83294a16049cf309635cae6dfd
+	source = skwir-base-0.10.0-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.10.0/skwir-base-0.10.0-1-x86_64.pkg.tar.zst
+	source = skwir-documents-0.10.0-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.10.0/skwir-documents-0.10.0-1-x86_64.pkg.tar.zst
+	source = skwir-media-0.10.0-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.10.0/skwir-media-0.10.0-1-x86_64.pkg.tar.zst
+	source = skwir-maps-models-0.10.0-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.10.0/skwir-maps-models-0.10.0-1-x86_64.pkg.tar.zst
+	source = skwir-remote-0.10.0-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.10.0/skwir-remote-0.10.0-1-x86_64.pkg.tar.zst
+	source = skwir-tools-0.10.0-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.10.0/skwir-tools-0.10.0-1-x86_64.pkg.tar.zst
+	source = skwir-print-0.10.0-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.10.0/skwir-print-0.10.0-1-x86_64.pkg.tar.zst
+	source = skwir-heif-0.10.0-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.10.0/skwir-heif-0.10.0-1-x86_64.pkg.tar.zst
+	source = skwir-tree-sitter-0.10.0-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.10.0/skwir-tree-sitter-0.10.0-1-x86_64.pkg.tar.zst
+	source = skwir-wasm-0.10.0-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.10.0/skwir-wasm-0.10.0-1-x86_64.pkg.tar.zst
+	source = skwir-poppler-0.10.0-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.10.0/skwir-poppler-0.10.0-1-x86_64.pkg.tar.zst
+	source = skwir-mupdf-0.10.0-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.10.0/skwir-mupdf-0.10.0-1-x86_64.pkg.tar.zst
+	source = skwir-0.10.0-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.10.0/skwir-0.10.0-1-x86_64.pkg.tar.zst
+	source = skwir-full-0.10.0-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.10.0/skwir-full-0.10.0-1-x86_64.pkg.tar.zst
+	source = skwir-minimal-0.10.0-1-x86_64.pkg.tar.zst::https://github.com/skwir-org/skwir/releases/download/v0.10.0/skwir-minimal-0.10.0-1-x86_64.pkg.tar.zst
+	sha256sums = e438daef6a7a4006ee0e5ef2d13babfa99d57f6e9429ce84f89f7e4e17018c09
+	sha256sums = 64625e94e86e989e6f5053e7c63907b4ae94fe8f8a4d089ce5707303c1840d6d
+	sha256sums = 54784cd5dd8992ab09fb9128805b8da333e852fc97102fab0633d51f286dbc65
+	sha256sums = 448c13f8c7a49c56eb3b619adf7fd146b4478959a334c378d3b8de89bdf0a382
+	sha256sums = 1caa28280621f410596fc5cdfad6c106d5d9c7b34c844dc5b473cb9bce5e4e92
+	sha256sums = d8ee583918d9665535fdc358e6d18c54d1cff02c7098087bb21877c302ea9a28
+	sha256sums = 18e349997d69ab7b7d75828ff88869f45fd601f551be007edd562f13e3f0bded
+	sha256sums = f2469b51df036ca5fad880b3129b5e453a62d6361aefa658d9ed7a8aa224c894
+	sha256sums = 82502d937ef5a3845b83ff43b972cda5aff307b721c6c03f7b0653898b563911
+	sha256sums = ccb06dcd33c94d2ca5aba2b2dfefa90efe156b0178ad082532223adfe685d310
+	sha256sums = 6a1e9c57b1175b205cf8b01a4b666393a5afb79b44b181af97a265c0316245f7
+	sha256sums = 95c411ef41963c79ab97f3d51de40a2e1575247fb7cedca40fdadd0ff6c752d6
+	sha256sums = 1704cafc83b44c00d9252b341b8a1e336de1c997a8c4bc470c352a2752f8f7a7
+	sha256sums = 1ebe8682144f0d02fbad57f2ad2b31d478fab3b45a37be86e14a99daf1db5774
+	sha256sums = 3bf98d780717b207e04aeba4f889da8eb4a6fecc12f54cfb20c699bc16a4abf6
 
 pkgname = skwir-base-bin
 	pkgdesc = An augmented file manager, for humans and agents: the program alone
@@ -73,7 +73,7 @@ pkgname = skwir-base-bin
 	optdepends = udisks2: unmounting volumes from the sidebar
 	optdepends = inter-font: skwir's own interface font, when chosen
 	optdepends = ttf-jetbrains-mono: skwir's own code font, when chosen
-	provides = skwir-base=0.9.3
+	provides = skwir-base=0.10.0
 	conflicts = skwir-base
 	conflicts = skwir-minimal<0.9.2
 	replaces = skwir-minimal-bin<0.9.2
@@ -84,21 +84,21 @@ pkgname = skwir-documents-bin
 	license = BSD-3-Clause
 	license = GPL-3.0-only
 	license = OFL-1.1
-	depends = skwir-base-bin=0.9.3
-	depends = skwir-print-bin=0.9.3
+	depends = skwir-base-bin=0.10.0
+	depends = skwir-print-bin=0.10.0
 	depends = libgcc
 	depends = glibc
 	depends = djvulibre
 	optdepends = libreoffice-fresh: office documents shown as pages
 	optdepends = pandoc-cli: text documents read by Pandoc
-	provides = skwir-documents=0.9.3
+	provides = skwir-documents=0.10.0
 	conflicts = skwir-documents
 	conflicts = skwir-mermaid<0.7.3
 	conflicts = skwir-math<0.7.3
 
 pkgname = skwir-media-bin
 	pkgdesc = skwir's audio and video player, through GStreamer
-	depends = skwir-base-bin=0.9.3
+	depends = skwir-base-bin=0.10.0
 	depends = libgcc
 	depends = glibc
 	depends = gstreamer
@@ -108,23 +108,23 @@ pkgname = skwir-media-bin
 	depends = gst-libav
 	optdepends = gst-plugins-bad: more audio and video formats
 	optdepends = gst-plugins-ugly: more audio and video formats
-	provides = skwir-media=0.9.3
+	provides = skwir-media=0.10.0
 	conflicts = skwir-media
 
 pkgname = skwir-maps-models-bin
 	pkgdesc = skwir's 3D models, drawings and G-code drawn in its previews
 	license = Apache-2.0
 	license = LGPL-2.1-only
-	depends = skwir-base-bin=0.9.3
+	depends = skwir-base-bin=0.10.0
 	depends = libgcc
 	depends = glibc
 	optdepends = perl-image-exiftool: writing and removing pictures locations
-	provides = skwir-maps-models=0.9.3
+	provides = skwir-maps-models=0.10.0
 	conflicts = skwir-maps-models
 
 pkgname = skwir-remote-bin
 	pkgdesc = skwir's remote folders, through sshfs and GVfs, and the phones KDE holds
-	depends = skwir-base-bin=0.9.3
+	depends = skwir-base-bin=0.10.0
 	depends = libgcc
 	depends = glibc
 	depends = fuse3
@@ -140,102 +140,102 @@ pkgname = skwir-remote-bin
 	optdepends = rsync: copies to and from sftp servers in batches
 	optdepends = avahi: servers nearby, a NAS or a Mac
 	optdepends = wsdd: Windows PCs nearby
-	provides = skwir-remote=0.9.3
+	provides = skwir-remote=0.10.0
 	conflicts = skwir-remote
 
 pkgname = skwir-tools-bin
 	pkgdesc = skwir's tools: Git's state and histories beside the files
-	depends = skwir-base-bin=0.9.3
-	depends = skwir-print-bin=0.9.3
+	depends = skwir-base-bin=0.10.0
+	depends = skwir-print-bin=0.10.0
 	depends = libgcc
 	depends = glibc
-	provides = skwir-tools=0.9.3
+	provides = skwir-tools=0.10.0
 	conflicts = skwir-tools
 
 pkgname = skwir-print-bin
 	pkgdesc = skwir's printing, booklets and Smaller copies
-	depends = skwir-base-bin=0.9.3
+	depends = skwir-base-bin=0.10.0
 	depends = libgcc
 	depends = glibc
-	provides = skwir-print=0.9.3
+	provides = skwir-print=0.10.0
 	conflicts = skwir-print
 
 pkgname = skwir-heif-bin
 	pkgdesc = HEIC and AVIF pictures read by libheif for skwir
-	depends = skwir-base-bin=0.9.3
+	depends = skwir-base-bin=0.10.0
 	depends = libgcc
 	depends = glibc
 	depends = libheif
-	provides = skwir-heif=0.9.3
+	provides = skwir-heif=0.10.0
 	conflicts = skwir-heif
 
 pkgname = skwir-tree-sitter-bin
 	pkgdesc = Code colored in skwir by the tree-sitter grammars editors installed
-	depends = skwir-base-bin=0.9.3
+	depends = skwir-base-bin=0.10.0
 	depends = libgcc
 	depends = glibc
-	provides = skwir-tree-sitter=0.9.3
+	provides = skwir-tree-sitter=0.10.0
 	conflicts = skwir-tree-sitter
 
 pkgname = skwir-wasm-bin
 	pkgdesc = skwir's plugins from outside that run as WebAssembly modules
-	depends = skwir-base-bin=0.9.3
+	depends = skwir-base-bin=0.10.0
 	depends = libgcc
 	depends = glibc
-	provides = skwir-wasm=0.9.3
+	provides = skwir-wasm=0.10.0
 	conflicts = skwir-wasm
 
 pkgname = skwir-poppler-bin
 	pkgdesc = skwir's PDF reader through Poppler
 	license = GPL-3.0-only
-	depends = skwir-base-bin=0.9.3
+	depends = skwir-base-bin=0.10.0
 	depends = libgcc
 	depends = glibc
 	depends = poppler-glib
 	depends = cairo
 	depends = glib2
-	provides = skwir-poppler=0.9.3
+	provides = skwir-poppler=0.10.0
 	conflicts = skwir-poppler
 
 pkgname = skwir-mupdf-bin
 	pkgdesc = skwir's MuPDF engine: PDFs, and books laid out into pages
 	license = AGPL-3.0-or-later
-	depends = skwir-base-bin=0.9.3
+	depends = skwir-base-bin=0.10.0
 	depends = libgcc
 	depends = glibc
-	provides = skwir-mupdf=0.9.3
+	provides = skwir-mupdf=0.10.0
 	conflicts = skwir-mupdf
 
 pkgname = skwir-bin
-	depends = skwir-base-bin=0.9.3
-	depends = skwir-documents-bin=0.9.3
-	depends = skwir-media-bin=0.9.3
-	depends = skwir-maps-models-bin=0.9.3
-	depends = skwir-remote-bin=0.9.3
-	depends = skwir-tools-bin=0.9.3
-	depends = skwir-print-bin=0.9.3
-	depends = skwir-heif-bin=0.9.3
-	depends = skwir-tree-sitter-bin=0.9.3
+	depends = skwir-base-bin=0.10.0
+	depends = skwir-documents-bin=0.10.0
+	depends = skwir-media-bin=0.10.0
+	depends = skwir-maps-models-bin=0.10.0
+	depends = skwir-remote-bin=0.10.0
+	depends = skwir-tools-bin=0.10.0
+	depends = skwir-print-bin=0.10.0
+	depends = skwir-heif-bin=0.10.0
+	depends = skwir-tree-sitter-bin=0.10.0
 	optdepends = skwird: name searches answered from an index kept current
 	optdepends = skwir-full-bin: the other PDF engines, WebAssembly plugins, more audio and video formats
-	provides = skwir=0.9.3
+	provides = skwir=0.10.0
 	conflicts = skwir
 
 pkgname = skwir-full-bin
 	pkgdesc = An augmented file manager, for humans and agents, with everything it can use
-	depends = skwir-bin=0.9.3
-	depends = skwir-wasm-bin=0.9.3
-	depends = skwir-poppler-bin=0.9.3
-	depends = skwir-mupdf-bin=0.9.3
+	depends = skwir-bin=0.10.0
+	depends = skwir-wasm-bin=0.10.0
+	depends = skwir-poppler-bin=0.10.0
+	depends = skwir-mupdf-bin=0.10.0
 	depends = gst-plugins-bad
 	depends = gst-plugins-ugly
 	optdepends = skwird: name searches answered from an index kept current
-	provides = skwir-full=0.9.3
+	provides = skwir-full=0.10.0
 	conflicts = skwir-full
 
 pkgname = skwir-minimal-bin
 	pkgdesc = A transitional package: skwir-minimal is skwir-base now; before removing it, keep skwir-base-bin: sudo pacman -D --asexplicit skwir-base-bin
 	install = skwir-minimal-bin.install
-	depends = skwir-base-bin>=0.9.3
-	provides = skwir-minimal=0.9.3
+	depends = skwir-base-bin>=0.10.0
+	provides = skwir-minimal=0.10.0
 	conflicts = skwir-minimal
