@@ -1,6 +1,6 @@
 pkgbase = agent-sessions-bin
 	pkgdesc = Desktop GUI to browse and manage agentic coding sessions (Claude Code, Codex CLI, OpenCode)
-	pkgver = 1.7.6
+	pkgver = 1.8.0
 	pkgrel = 1
 	url = https://github.com/ginkcodex/agent-sessions
 	arch = x86_64
@@ -18,9 +18,9 @@ pkgbase = agent-sessions-bin
 	options = !debug
 	source = LICENSE
 	sha256sums = ffcca38841adb694b6f380647e15f17c446a4d1656fed51a1e2041d064c94cc8
-	source_x86_64 = agent-sessions-1.7.6-x86_64.deb::https://github.com/ginkcodex/agent-sessions/releases/download/v1.7.6/agent-sessions_1.7.6_amd64.deb
-	sha256sums_x86_64 = 566e1615b9c0e23fe8685bd3d1a124ceb2a7966f4e97c666a4c38f3e245ba109
-	source_aarch64 = agent-sessions-1.7.6-aarch64.deb::https://github.com/ginkcodex/agent-sessions/releases/download/v1.7.6/agent-sessions_1.7.6_arm64.deb
-	sha256sums_aarch64 = 700e2ff4c947808da595fe8b785ea2916f30e71950337ef8923ac3943db44322
+	source_x86_64 = agent-sessions-1.8.0-x86_64.deb::https://github.com/ginkcodex/agent-sessions/releases/download/v1.8.0/agent-sessions_1.8.0_amd64.deb
+	sha256sums_x86_64 = 27ced1a7fd551f8dd851eb65e1e9909e42ac61b9c6f99731877e0e1b2772685a
+	source_aarch64 = agent-sessions-1.8.0-aarch64.deb::https://github.com/ginkcodex/agent-sessions/releases/download/v1.8.0/agent-sessions_1.8.0_arm64.deb
+	sha256sums_aarch64 = 7bd7e92b9da192828f66dd2af70420846960992f4d4a3f9dd9b13354c0801c59
 
 pkgname = agent-sessions-bin
