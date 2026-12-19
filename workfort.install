@@ -1,5 +1,18 @@
 # SPDX-License-Identifier: Apache-2.0
 
+_background_hint() {
+    cat <<'MSG'
+==> WorkFort can run in the background with a top-bar / tray icon, so
+==> notifications keep arriving while the window is closed. To start it at
+==> login (opt-in):
+==>   systemctl --user enable --now workfort
+MSG
+}
+
+post_install() {
+    _background_hint
+}
+
 post_upgrade() {
     # 0.21.0 moved the headless service shell/proxy (scope-server) from
     # /usr/bin/workfort to /usr/bin/workfort-server; /usr/bin/workfort is now
@@ -11,5 +24,9 @@ post_upgrade() {
 ==> Update any systemd units, scripts or aliases that ran /usr/bin/workfort
 ==> as the headless server to use /usr/bin/workfort-server instead.
 MSG
+    fi
+    # The user service arrived after 0.54.0.
+    if [ "$(vercmp "$2" 0.54.0)" -le 0 ]; then
+        _background_hint
     fi
 }

@@ -4,7 +4,7 @@
 # WorkFort desktop app (Tauri + WebKitGTK) at /usr/bin/workfort, plus the
 # headless service shell/proxy (scope-server) at /usr/bin/workfort-server.
 pkgname=workfort
-pkgver=0.54.0
+pkgver=0.55.0
 pkgrel=1
 pkgdesc='Desktop app for Sharkfin chat and fort services, plus the headless service shell'
 arch=('x86_64' 'aarch64')
@@ -19,9 +19,13 @@ license=('Apache-2.0')
 #                     MP3 (mpg123, mpegaudioparse), AAC parse, autoaudiosink
 #                     and PulseAudio sink.
 #   gst-libav:        H.264 and AAC decoders (avdec_h264, avdec_aac).
+# libayatana-appindicator: the top-bar / tray icon (StatusNotifierItem, e.g.
+#   Waybar's tray). Tauri loads libayatana-appindicator3.so.1 at run time, so
+#   ldd does not list it.
 depends=('webkit2gtk-4.1' 'gtk3' 'libsoup3' 'glib2' 'cairo' 'pango'
          'gdk-pixbuf2' 'at-spi2-core' 'hicolor-icon-theme' 'gcc-libs' 'glibc'
-         'gst-plugins-base' 'gst-plugins-good' 'gst-libav')
+         'gst-plugins-base' 'gst-plugins-good' 'gst-libav'
+         'libayatana-appindicator')
 optdepends=('xdg-utils: open sign-in in the default browser'
             'libnotify: desktop notification daemon client')
 makedepends=('rust' 'cargo' 'nodejs' 'pnpm' 'pkg-config')
@@ -32,7 +36,7 @@ options=('!lto')
 # 0.21.0 repurposed /usr/bin/workfort (headless server -> desktop app).
 install=workfort.install
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('b739a59d45614fd151c79b820b09e4c1d562064edc1615d49500752b35d59b6d')
+sha256sums=('2dd9eaf1b5ace92a3bbbd053e871f73113eb442f3a9314b63d27a57f38928979')
 
 # User tool managers (mise) put shims ahead of /usr/bin. Cargo runs rustc from
 # inside git dependency checkouts (~/.cargo/git/checkouts/...), where a mise
@@ -91,6 +95,9 @@ package() {
     install -Dm755 target/release/scope-server "${pkgdir}/usr/bin/workfort-server"
     install -Dm644 src-tauri/linux/workfort.desktop \
         "${pkgdir}/usr/share/applications/workfort.desktop"
+    # Opt-in background service: systemctl --user enable --now workfort
+    install -Dm644 src-tauri/linux/workfort.service \
+        "${pkgdir}/usr/lib/systemd/user/workfort.service"
     local size src
     for size in 32 64 128 256 512; do
         case "${size}" in
