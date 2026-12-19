@@ -6,9 +6,7 @@
 #    )                     you are most welcome                         )
 #   (                                                                  (
 #    )                        Nordix project                            )
-#   (           https://github.com/jimmykallhagen/Nordix               (
-#    )          https://github.com/jimmykallhagen/Yggdrasil             )
-#   (           https://gitlab.com/TheEnchantedPotato/nordix           (
+#   (           https://codeberg.org/nordix/Nordix-Linux               (
 #    )                                                                  )
 #   ##==================================================================##
 
