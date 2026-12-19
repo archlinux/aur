@@ -1,7 +1,7 @@
 # Maintainer: Rolv Apneseth <rolv.apneseth@gmail.com>
 
 pkgname=rofi-games
-pkgver=1.19.0
+pkgver=1.20.0
 pkgrel=1
 pkgdesc='A rofi plugin which adds a mode to list available games for launch along with their box art'
 arch=('x86_64')
@@ -10,7 +10,7 @@ license=('AGPL-3.0-only')
 depends=('rofi' 'cairo' 'glibc' 'gcc-libs' 'glib2' 'sqlite')
 makedepends=('rust' 'just')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha512sums=('7513f76df7d4f08c4876e826a55d2f08b9cd082253b0e8708da7e532298b7f0cc2a0d694fa4b561cb04d159741d56a4e9ac193bb653921980bdc3d4bab706170')
+sha512sums=('0486bd0fc0fe6aa7900b48a5251bb124dae2790790b714b582dac4ea3a3c487e44163887c4ed30d2226abfd0b893e96a29f7e7444722c7ed78743709897dc604')
 options=(!debug !lto)
 
 prepare() {
