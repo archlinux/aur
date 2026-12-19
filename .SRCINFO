@@ -1,0 +1,22 @@
+pkgbase = parcagpu
+	pkgdesc = CUDA CUPTI profiling library with USDT probes for Parca
+	pkgver = 0.4.2
+	pkgrel = 1
+	url = https://github.com/parca-dev/parcagpu
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = systemtap
+	depends = cuda
+	depends = nvidia-utils
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	options = !lto
+	source = parcagpu-0.4.2.tar.gz::https://github.com/parca-dev/parcagpu/archive/refs/tags/v0.4.2.tar.gz
+	source = proton-bfc06a7e18f129da8832a433f993700036121daa.tar.gz::https://github.com/parca-dev/proton/archive/bfc06a7e18f129da8832a433f993700036121daa.tar.gz
+	sha256sums = 3c952a3d2d8116e796073c6b838e1b07b03e66accf8a732d48270a8a58d32a02
+	sha256sums = 89f19144577b9c23a9c016895daca96718f2546eec32d85469ece9ab9cd21fb2
+
+pkgname = parcagpu
