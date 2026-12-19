@@ -1,6 +1,6 @@
 # Maintainer: TODO <TODO>
 pkgname=kata-all-bin
-pkgver=4.4.0
+pkgver=4.5.0
 pkgrel=1
 pkgdesc='Kata Containers - lightweight VMs for container isolation (prebuilt binaries)'
 arch=('x86_64' 'aarch64')
@@ -27,11 +27,11 @@ source_aarch64=(
     "https://github.com/kata-containers/kata-containers/releases/download/${pkgver}/kata-containers-${pkgver}-vendor.tar.gz"
 )
 sha256sums=('7f19328f600392d50062f3a760af5c603699831d81ae0b6363dfaf9fac61fba1')
-sha256sums_x86_64=('ccbc0cbc591089d0c57012b78da64b23ef43e0bac0f869dc7bfebe8588c33986'
-                   'bec610d4e01eb97eb41f1f00848e44fdf0d3422a881b2b751abe867a656ee40b')
-sha256sums_aarch64=('9dd4407d4b756858fe9ce33322a605f5a932743839a8ec47108e8513dcc3aaa3'
-                    '649abcdf4377601453955cf77ce77bef939f905883521a6922be8b7262ed7b28'
-                    '65fc33dfe98f79e07b3fdf9edce35b729cd0460f115709a16f69426e6ec1f774')
+sha256sums_x86_64=('959bbddf993cfb1d6ea2be6f1247f580d0ce6a27e6e1f63a9622b0cb751e10ad'
+                   '82f36cb797585149cf2c1f248f1aad05836a065ff718e8459baf3301f7b2c62e')
+sha256sums_aarch64=('d973644884a1fcb3bcb754479695b0606c565a71ecfb1c2e8e7470b06df0528f'
+                    '0200a33935c4c1c31e613ab4c9b19c98e4ada3d4ca7b3fda1944dc9deb8f62dc'
+                    'a868356a0d72cfc6485a37d8b54cf49b3911a5659770b048494582a3ac63a9fd')
 
 prepare() {
     if [[ "$CARCH" == "aarch64" ]]; then
