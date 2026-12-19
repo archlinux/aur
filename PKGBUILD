@@ -2,13 +2,13 @@
 _pkgname=gamescope-gui
 pkgname=gamescope-gui-git
 pkgver=r46.d8e21da
-pkgrel=1
+pkgrel=2
 pkgdesc='GUI that builds gamescope launch options for Steam (git main)'
 arch=('any')
 url='https://github.com/madic-creates/gamescope-gui'
 license=('MIT')
 depends=('python' 'pyside6' 'python-yaml')
-makedepends=('git' 'python-build' 'python-installer' 'python-hatchling')
+makedepends=('git' 'python-build' 'python-installer' 'python-hatchling' 'python-hatch-vcs')
 optdepends=('gamescope: the compositor this tool configures')
 provides=("$_pkgname")
 conflicts=("$_pkgname")
