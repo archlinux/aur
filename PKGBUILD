@@ -1,5 +1,5 @@
 pkgname=gnome-shell-extension-better-tray-icons
-pkgver=3.5.3
+pkgver=3.5.4
 pkgrel=1
 pkgdesc="Brings tray icons back to the GNOME top panel, with an overflow popup behind a toggle button, per-app renaming and icon overrides, configurable click actions and settings sync. Wayland only."
 arch=('any')
@@ -10,7 +10,7 @@ makedepends=('gettext')
 conflicts=("${pkgname}-git")
 _uuid='BetterTrayIcons@nexaknight.com'
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('7331cd8e8b9a5ba6f5de31fba7e318aff9e59eadc262b265a3a6cf87f42af65c')
+sha256sums=('35c23a99e962f3828b4650726fc26c3e3e5614133bf4e4a7a45e0799657d83d1')
 
 build() {
   make -C "BetterTrayIcons-${pkgver}" pack
