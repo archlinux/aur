@@ -3,13 +3,13 @@
 _pkgname_base=redlib
 _pkgname=$_pkgname_base-nachtalb
 pkgname=$_pkgname-git
-pkgver=2026.1123.1.r14.g2cf3ec5
+pkgver=2026.1123.1.r43.g2166a1c
 pkgrel=1
 pkgdesc='Private front-end for Reddit'
 url='https://github.com/Nachtalb/redlib'
 arch=('x86_64')
 license=('AGPL-3.0')
-makedepends=('cargo' 'git')
+makedepends=('cargo' 'git' 'clang')
 provides=($_pkgname_base)
 conflicts=($_pkgname_base $_pkgname)
 source=("$_pkgname_base::git+$url")
