@@ -1,0 +1,20 @@
+pkgbase = mboxgrep
+	pkgdesc = Search mbox, MH and Maildir mailboxes with regular expressions
+	pkgver = 0.7.13
+	pkgrel = 1
+	url = https://mboxgrep.org/
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0-or-later
+	makedepends = git
+	makedepends = texinfo
+	depends = bzip2
+	depends = glibc
+	depends = pcre2
+	depends = zlib
+	source = git+https://git.datatipp.se/dspiljar/mboxgrep.git#tag=0.7.13
+	source = pcre2-8bit.patch
+	sha256sums = aeb1c243827bfa1106221401231557be25f6bad40de1cc743925575217ba16c3
+	sha256sums = 368a0896526e0e71a8e71cb79cc662016716dc1d939409c6ddc9f070d6b48ae1
+
+pkgname = mboxgrep

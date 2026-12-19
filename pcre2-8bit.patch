@@ -1,0 +1,47 @@
+Perl regular expressions (-P) matched the wrong messages: 8-bit strings were
+passed to the 32-bit PCRE2 library, and patterns with groups never matched.
+
+--- a/configure.ac
++++ b/configure.ac
+@@ -41,11 +41,11 @@
+ 
+ 	if test "$PCRE2_CONFIG"; then
+ 	   CFLAGS="$CFLAGS `$PCRE2_CONFIG --cflags`"
+-	   LIBS="$LIBS `$PCRE2_CONFIG --libs32`"
++	   LIBS="$LIBS `$PCRE2_CONFIG --libs8`"
+ 
+ 	   AC_LINK_IFELSE(
+ 	   [
+-#define PCRE2_CODE_UNIT_WIDTH 32
++#define PCRE2_CODE_UNIT_WIDTH 8
+ #include <pcre2.h>
+ 
+ int main ()
+--- a/src/re.c
++++ b/src/re.c
+@@ -22,7 +22,7 @@
+ #include <string.h>
+ #include <regex.h>
+ #ifdef HAVE_LIBPCRE2
+-#  define PCRE2_CODE_UNIT_WIDTH 32
++#  define PCRE2_CODE_UNIT_WIDTH 8
+ #  include <pcre2.h>
+ #endif /* HAVE_LIBPCRE2 */
+ #include "mboxgrep.h"
+@@ -63,14 +63,11 @@
+   if (config.headers)
+     config.res1 =
+       pcre2_match ((pcre2_code *) config.pcre_pattern,
+-                   (PCRE2_SPTR) msg->headers, (int) strlen (msg->headers), 0, 0, config.match_data, NULL);
++                   (PCRE2_SPTR) msg->headers, (int) strlen (msg->headers), 0, 0, config.match_data, NULL) < 0;
+   if (config.body)
+     config.res2 =
+       pcre2_match ((pcre2_code *) config.pcre_pattern,
+-                   (PCRE2_SPTR) msg->body, (int) strlen (msg->body), 0, 0, config.match_data, NULL);
+-
+-  config.res1 = config.res1 ^ 1;
+-  config.res2 = config.res2 ^ 1;
++                   (PCRE2_SPTR) msg->body, (int) strlen (msg->body), 0, 0, config.match_data, NULL) < 0;
+ }
+ #endif /* HAVE_LIBPCRE2 */
+ 
