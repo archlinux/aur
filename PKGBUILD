@@ -3,7 +3,7 @@
 # Maintainer: Stas Zhuk <stas.zhuk@ddev.com>
 
 pkgname='ddev-test-gui-edge-bin'
-pkgver=1.110.1
+pkgver=1.110.2
 pkgrel=1
 pkgdesc='Experimental GUI app for DDEV, with a window and a tray menu (edge)'
 url='https://github.com/ddev/ddev'
@@ -15,10 +15,10 @@ depends=('ddev' 'glib2' 'glibc' 'gtk4' 'hicolor-icon-theme' 'libsoup3' 'libx11' 
 optdepends=('gnome-shell-extension-appindicator: tray icon on GNOME' 'xdg-utils: open links, folders and editors')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/ddev-test/ddev/releases/download/v${pkgver}/ddev_linux-arm64.v${pkgver}.tar.gz")
-sha256sums_aarch64=('ed420a70897eae77e768237ac304aea51ccc03f1d10fafacc16f2cb2b9f1a082')
+sha256sums_aarch64=('707097b5a7eac86a6b8883c2dbab999e530e3936c53731646dd52cb854337270')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/ddev-test/ddev/releases/download/v${pkgver}/ddev_linux-amd64.v${pkgver}.tar.gz")
-sha256sums_x86_64=('cb3cfbec9bbf2e9b89bd827174a84660d17142eff55c10bb0a9b8a4ce6685c2f')
+sha256sums_x86_64=('88899377db672dd5b291f2abb420d548aa245472c6d478ee4de5cc8696ecc457')
 
 package() {
   install -Dm755 "./ddev-gui" "${pkgdir}/usr/bin/ddev-gui"
