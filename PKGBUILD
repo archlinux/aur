@@ -2,7 +2,7 @@
 
 pkgname=ddc-controls-bin
 _pkgname=ddc-controls
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='GTK3 monitor control panel for DDC/CI (libddcci) and backlights, with a waybar module (prebuilt)'
 arch=('x86_64')
@@ -28,7 +28,7 @@ conflicts=("$_pkgname")
 # Built by the upstream release workflow; libddcci is linked in statically.
 options=('!debug')
 source=("$_pkgname-$pkgver-x86_64-linux.tar.gz::$url/releases/download/$pkgver/$_pkgname-$pkgver-x86_64-linux.tar.gz")
-sha256sums=('9ec3c88f3f2cac670d95f03dd6d0b9ddfc353aca6c4a1e26235448d730d871be')
+sha256sums=('a5107703da9cfc51fc07cf44c55725e3fbba858e092250e3206291d1794a81b1')
 
 package() {
   cd "$_pkgname-$pkgver-x86_64-linux"

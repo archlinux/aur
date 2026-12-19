@@ -1,6 +1,6 @@
 pkgbase = ddc-controls-bin
 	pkgdesc = GTK3 monitor control panel for DDC/CI (libddcci) and backlights, with a waybar module (prebuilt)
-	pkgver = 0.1.0
+	pkgver = 0.1.1
 	pkgrel = 1
 	url = https://github.com/TheElevatedOne/ddc-controls
 	arch = x86_64
@@ -16,10 +16,10 @@ pkgbase = ddc-controls-bin
 	optdepends = brightnessctl: control backlight panels without DDC/CI
 	optdepends = i2c-tools: i2c group and /dev/i2c-* permissions for DDC/CI
 	optdepends = waybar: status bar module (ddc-controls waybar)
-	provides = ddc-controls=0.1.0
+	provides = ddc-controls=0.1.1
 	conflicts = ddc-controls
 	options = !debug
-	source = ddc-controls-0.1.0-x86_64-linux.tar.gz::https://github.com/TheElevatedOne/ddc-controls/releases/download/0.1.0/ddc-controls-0.1.0-x86_64-linux.tar.gz
-	sha256sums = 9ec3c88f3f2cac670d95f03dd6d0b9ddfc353aca6c4a1e26235448d730d871be
+	source = ddc-controls-0.1.1-x86_64-linux.tar.gz::https://github.com/TheElevatedOne/ddc-controls/releases/download/0.1.1/ddc-controls-0.1.1-x86_64-linux.tar.gz
+	sha256sums = a5107703da9cfc51fc07cf44c55725e3fbba858e092250e3206291d1794a81b1
 
 pkgname = ddc-controls-bin
