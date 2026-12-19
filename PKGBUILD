@@ -3,9 +3,9 @@
 # Repack of upstream's official Arch package. "_acnrev" is upstream's desktop
 # build revision embedded in the asset name; upstream increments it on every
 # desktop release — bump it together with pkgver.
-_acnrev=111
+_acnrev=112
 pkgname=magnitude-desktop
-pkgver=0.3.40
+pkgver=0.3.41
 pkgrel=1
 pkgdesc="Discover and run local models"
 arch=('x86_64')
@@ -18,7 +18,7 @@ depends=('alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'glib2' 'glibc>=2.34'
          'util-linux' 'xdg-utils')
 install=magnitude-desktop.install
 source=("magnitude-desktop-$pkgver-${_acnrev}-x86_64.pkg.tar.zst::https://github.com/magnitudedev/magnitude/releases/download/%40magnitudedev%2Fcli%40$pkgver/magnitude-desktop-$pkgver-${_acnrev}-x86_64.pkg.tar.zst")
-sha256sums=('2d56667c56b57fbf5a79597c525d1c7a59e9a1f44c7fd29cf5340adb4c6645c6')
+sha256sums=('c20de5ef8232ae503f77fcd41b107a4ed76a29fe4bb95352d7c2927859b46828')
 options=('!strip' '!debug')
 
 package() {
