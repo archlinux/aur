@@ -2,7 +2,7 @@
 
 pkgname=groma-bin
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Keep your architecture as Markdown in Git"
 arch=('x86_64' 'aarch64')
 url="https://github.com/mrlesk/groma.md"
@@ -20,6 +20,7 @@ sha256sums_x86_64=('1c50b3d952e9f6d66086096f9b75c6b9fe33ffc8019ff42f054b7a1a7438
 sha256sums_aarch64=('b605966b5d1eef10c37ba253665249205e12504e7096ef495fdc5a161ed3efea')
 
 package() {
-  install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/groma-bun"
+  install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/groma"
+  ln -s groma "${pkgdir}/usr/bin/groma-bun"
   install -Dm644 "${srcdir}/${pkgname}-${pkgver}-LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }

@@ -1,7 +1,7 @@
 pkgbase = groma-bin
 	pkgdesc = Keep your architecture as Markdown in Git
 	pkgver = 1.0.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/mrlesk/groma.md
 	arch = x86_64
 	arch = aarch64
