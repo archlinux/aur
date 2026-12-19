@@ -5,7 +5,7 @@
 
 pkgname=('python-ultralytics')
 _pkgname='ultralytics'
-pkgver=8.4.249
+pkgver=8.4.250
 _pkgdir=${_pkgname}-${pkgver}
 pkgrel=1
 pkgdesc="Object detection, multi-object tracking, instance segmentation, pose estimation and image classification."
@@ -40,7 +40,7 @@ license=('AGPL-3.0-or-later')
 arch=('any')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/ultralytics/ultralytics/archive/refs/tags/v${pkgver}.tar.gz"
         "ultralytics-rocm-nms.patch")
-sha256sums=('deff55300fe753b8e829d58e8d1c40db939b5dcaa54197366078095faa222c4a'
+sha256sums=('3d3d61af5d0856e2db069f364163e90778c05185a2b4a5cc8f5fd644d7c7ce5a'
             '915855a4af748abe4e80fcafb93e67b9635a9787b37910c3bb94efed0bb2ff4d')
 
 prepare() {
