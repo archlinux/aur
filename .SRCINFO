@@ -1,0 +1,19 @@
+pkgbase = monospace-bin
+	pkgdesc = Draw ASCII and Unicode diagrams in the terminal
+	pkgver = 0.1.11
+	pkgrel = 1
+	url = https://github.com/andresmoschini/monospace
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	provides = monospace
+	conflicts = monospace
+	options = !debug
+	source_x86_64 = monospace-bin-0.1.11-x86_64.tar.gz::https://github.com/andresmoschini/monospace/releases/download/v0.1.11/monospace-v0.1.11-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 1f1fa4473ab93f80057c6c3e7f84fab42e0be7aa770d9d4e9bdf377f4df2d6dc
+	source_aarch64 = monospace-bin-0.1.11-aarch64.tar.gz::https://github.com/andresmoschini/monospace/releases/download/v0.1.11/monospace-v0.1.11-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = fbeeafcf5713b41452f5cf8365cf4a1330f30be6c7b7cc902ef7bed198147131
+
+pkgname = monospace-bin
