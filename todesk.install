@@ -1,6 +1,8 @@
 # 4.9.8.1 起上游新增 /opt/todesk/lib，内置 xcb / pipewire 兜底库。
-# 与上游 deb postinst 同逻辑：系统已有同名库就忽略，缺才在 bin/ 建软链
-# （ToDesk 的 RPATH 是 $ORIGIN，即 /opt/todesk/bin）。
+# 与上游 deb postinst 的 configure_xcb_libraries 同逻辑：系统已有同架构同名库就忽略，
+# 缺才在 bin/ 建软链（ToDesk 的 RPATH 是 $ORIGIN，即 /opt/todesk/bin）。
+# 5.2.5.0 起上游额外核对 ELF 架构（e_machine，偏移 18 的 2 字节），
+# 避免把 multilib 里同名的 32 位库误当成系统已提供。
 _todesk_bundled_libs=(
   libxcb-keysyms.so.1
   libxcb-icccm.so.4
@@ -9,17 +11,40 @@ _todesk_bundled_libs=(
   libpipewire-0.3.so.0
 )
 
+_todesk_elf_arch() {
+  od -An -tx1 -j18 -N2 -- "$1" 2>/dev/null || return 1
+}
+
+_todesk_system_has_lib() {
+  local lib=$1 want_arch=$2 libpath
+  while IFS= read -r libpath; do
+    case "$libpath" in
+      /opt/todesk/*) continue ;;
+    esac
+    [ -r "${libpath}" ] || continue
+    if [ "$(_todesk_elf_arch "${libpath}")" = "${want_arch}" ]; then
+      return 0
+    fi
+  done < <(ldconfig -p 2>/dev/null | awk -v n="${lib}" '$1 == n { print $NF }')
+  return 1
+}
+
 _todesk_link_bundled_libs() {
-  local lib dest
+  local lib dest target want_arch
+  want_arch=$(_todesk_elf_arch /opt/todesk/bin/ToDesk)
   for lib in "${_todesk_bundled_libs[@]}"; do
     dest="/opt/todesk/bin/${lib}"
+    target="../lib/${lib}"
+    # 先清掉自己以前建的软链，再按当前系统情况决定是否重建（与上游一致）
+    if [ -L "${dest}" ] && [ "$(readlink "${dest}")" = "${target}" ]; then
+      rm -f -- "${dest}"
+    fi
     [ -r "/opt/todesk/lib/${lib}" ] || continue
-    if ldconfig -p 2>/dev/null | awk -v n="${lib}" \
-        '$1 == n && $NF !~ /^\/opt\/todesk\// { f = 1 } END { exit !f }'; then
+    if [ -n "${want_arch}" ] && _todesk_system_has_lib "${lib}" "${want_arch}"; then
       continue
     fi
     if [ ! -e "${dest}" ] && [ ! -L "${dest}" ]; then
-      ln -s "../lib/${lib}" "${dest}"
+      ln -s "${target}" "${dest}"
     fi
   done
 }
