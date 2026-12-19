@@ -1,6 +1,6 @@
 pkgbase = tauritavern-canary-bin
 	pkgdesc = A Tauri-based frontend for SillyTavern
-	pkgver = 20261215
+	pkgver = 20261219
 	pkgrel = 1
 	url = https://github.com/Darkatse/TauriTavern
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = tauritavern-canary-bin
 	provides = tauritavern
 	conflicts = tauritavern
 	options = !debug
-	source = https://github.com/Darkatse/TauriTavern/releases/download/Canary/TauriTavern-20261215-canary-linux-x64.deb
-	sha256sums = c069d4612641fee64f89006ea079c8e45e396e1f7e658eca5b7e03e9e876e07c
+	source = https://github.com/Darkatse/TauriTavern/releases/download/Canary/TauriTavern-20261219-canary-linux-x64.deb
+	sha256sums = 192124796d66ad4c948ad51f220ec4674e162178fc12f2a5df952c4d2b4224d9
 
 pkgname = tauritavern-canary-bin
