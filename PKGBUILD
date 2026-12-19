@@ -1,7 +1,7 @@
 # Maintainer: Paseo Bun contributors
 pkgname=paseo-bun
-pkgver=0.21.6
-pkgrel=2
+pkgver=0.22.0
+pkgrel=1
 pkgdesc='Paseo desktop and daemon with native Bun AOT, Elysia, Tauri v2 and UI performance patches'
 arch=('x86_64')
 url='https://github.com/maci0/paseo-bun'
@@ -11,7 +11,7 @@ makedepends=('bun' 'nodejs>=24' 'npm' 'rust' 'pkgconf')
 optdepends=('openssh: SSH connections and Git remotes')
 conflicts=('paseo-bun-bin')
 options=('!strip' '!debug')
-_commit=59eda79eb311294fb60e1906899517573e3055bd
+_commit=d42c3d641e199f4962f97ffd8b32540b98555667
 source=("paseo-bun-source::git+https://github.com/maci0/paseo.git#commit=${_commit}")
 sha256sums=('SKIP')
 
@@ -23,7 +23,7 @@ prepare() {
     printf '%s\n' 'Bun 1.5.0 or later must be first in PATH (see docs/bun.md).' >&2
     return 1
   fi
-  npm ci --ignore-scripts --no-audit --no-fund
+  npm ci --ignore-scripts --no-audit --no-fund --allow-remote=root
   bun run postinstall
 }
 
