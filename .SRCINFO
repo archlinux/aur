@@ -1,6 +1,6 @@
 pkgbase = full-upgrade
 	pkgdesc = Orquestrador Bash modular para atualizar, manter e auditar máquinas Arch Linux
-	pkgver = 4.14.0
+	pkgver = 4.14.1
 	pkgrel = 1
 	url = https://github.com/bernardopg/full-upgrade
 	arch = any
@@ -28,7 +28,7 @@ pkgbase = full-upgrade
 	optdepends = btrfs-progs: snapshots e doctor de saúde btrfs
 	optdepends = snapper: snapshots pré-upgrade em btrfs
 	optdepends = smartmontools: doctor SMART de discos
-	source = full-upgrade-4.14.0.tar.gz::https://github.com/bernardopg/full-upgrade/archive/refs/tags/v4.14.0.tar.gz
-	sha256sums = 9f5a6326d2709fb8f32f4388a82f12e2988fa3c498cb29ae961dcf8a17aecc8a
+	source = full-upgrade-4.14.1.tar.gz::https://github.com/bernardopg/full-upgrade/archive/refs/tags/v4.14.1.tar.gz
+	sha256sums = 0faa0f10e66794f38acf20409eece4320ae5da68d5c5c42413be0d432f7c2e17
 
 pkgname = full-upgrade
