@@ -3,7 +3,7 @@
 _pkgauthor=sigoden
 _pkgname=proxyfor
 pkgname=${_pkgname}-bin
-pkgver=0.5.0
+pkgver=0.6.0
 pkgrel=1
 pkgdesc="A powerful and flexible proxy CLI for capturing and inspecting HTTP(S) and WS(S) traffic, with TUI and WebUI"
 
@@ -26,12 +26,12 @@ source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-${arc
 source_i686=("${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-${arch[0]}-unknown-linux-musl.tar.gz")
 source_aarch64=("${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-${arch[0]}-unknown-linux-musl.tar.gz")
 
-sha256sums=('463837e286572fbf3a9dabd8b91b0fca2fa5609c41a183972550a53ea81d7e9b'
+sha256sums=('5e60d2d124cd4c3f5ab893704f324a4cbe5dabdf71f8d364197f48cf4f231a90'
             '5af431a6a9869052e2be4e71ccd731c7efe45dca47eaca84d4d1fb38f134cb79'
             'c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4')
-sha256sums_x86_64=('4e1bc8ae218a3ae4695434d2463059d4c4bf8268c6b5ee9545e66caacd4b1589')
-sha256sums_i686=('4e1bc8ae218a3ae4695434d2463059d4c4bf8268c6b5ee9545e66caacd4b1589')
-sha256sums_aarch64=('4e1bc8ae218a3ae4695434d2463059d4c4bf8268c6b5ee9545e66caacd4b1589')
+sha256sums_x86_64=('e903b0ebd3b7ebf1112847d637fb328629676e453aa759e6473ec69921a0fda7')
+sha256sums_i686=('e903b0ebd3b7ebf1112847d637fb328629676e453aa759e6473ec69921a0fda7')
+sha256sums_aarch64=('e903b0ebd3b7ebf1112847d637fb328629676e453aa759e6473ec69921a0fda7')
 
 
 package() {
