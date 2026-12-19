@@ -1,6 +1,6 @@
 pkgbase = rofi-nerdy
 	pkgdesc = Nerd font icon selector plugin for rofi
-	pkgver = 0.0.9
+	pkgver = 0.0.10
 	pkgrel = 1
 	url = https://github.com/rolv-apneseth/rofi-nerdy
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = rofi-nerdy
 	optdepends = xdotool: X11 - insert icon
 	options = !debug
 	options = !lto
-	source = rofi-nerdy-0.0.9.tar.gz::https://github.com/rolv-apneseth/rofi-nerdy/archive/v0.0.9.tar.gz
-	sha512sums = 2573ae613f2b416acb55ebef224d6f410b6fb7c67fc6d4a4ed544e38955a1e2edd5a67b0dd2c3fbe400bb39829c81fcc7a6fe71d8d960364e16d714486329083
+	source = rofi-nerdy-0.0.10.tar.gz::https://github.com/rolv-apneseth/rofi-nerdy/archive/v0.0.10.tar.gz
+	sha512sums = 7c877529bde0306fa62810fbb802ecba855850d60f32cea65a8eb42769fec206b121b5d1fa5f750358950131fd2b67190054002433b81846004eb0a0526094ad
 
 pkgname = rofi-nerdy
