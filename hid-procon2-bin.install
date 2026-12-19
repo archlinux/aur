@@ -1,0 +1,11 @@
+post_install() {
+  udevadm control --reload-rules 2>/dev/null || true
+  udevadm trigger 2>/dev/null || true
+  echo "To run hid-procon2 at boot: sudo systemctl enable --now hid-procon2"
+  echo "To calibrate sticks and gyro: hid-procon2 calibrate"
+}
+
+post_upgrade() {
+  udevadm control --reload-rules 2>/dev/null || true
+  udevadm trigger 2>/dev/null || true
+}

@@ -1,0 +1,19 @@
+pkgbase = hid-procon2-bin
+	pkgdesc = Linux userspace HID driver for the Nintendo Switch 2 Pro Controller (prebuilt binary)
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/dalmatheo/hid-procon2
+	install = hid-procon2-bin.install
+	arch = x86_64
+	license = MIT
+	depends = glibc
+	depends = gcc-libs
+	optdepends = bluez: Bluetooth Low Energy (BLE) controller support
+	provides = hid-procon2
+	conflicts = hid-procon2
+	options = !debug
+	options = !strip
+	source = hid-procon2-v0.1.1-x86_64.tar.gz::https://github.com/dalmatheo/hid-procon2/releases/download/v0.1.1/hid-procon2-v0.1.1-x86_64.tar.gz
+	sha256sums = 2f09e891cef68ce85b3562a1e49354623e01e159c331e7d41da6444f28860d8d
+
+pkgname = hid-procon2-bin
