@@ -1,15 +1,16 @@
 pkgbase = xl-view
 	pkgdesc = Minimalist HDR image viewer optimized for large images.
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/andrinbr/xl-view
 	arch = x86_64
+	arch = aarch64
 	license = GPL-3.0-only
 	makedepends = rust
 	makedepends = cargo
 	depends = libgcc
 	depends = glibc
-	source = xl-view-0.6.0.tar.gz::https://github.com/andrinbr/xl-view/archive/refs/tags/v0.6.0.tar.gz
-	sha256sums = f6f341d6d8bbc671dcc908c2e5cb352496c81798395408d01a4694fb8e65b60e
+	source = xl-view-0.7.0.tar.gz::https://github.com/andrinbr/xl-view/archive/refs/tags/v0.7.0.tar.gz
+	sha256sums = 252ded51997b47e3347aae42b14d823616c7c6ff3a72f9a363e49ce9de4c56da
 
 pkgname = xl-view

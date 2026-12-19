@@ -1,16 +1,16 @@
 # Maintainer: Patrick Northon <northon_patrick3@yahoo.ca>
 
 pkgname=xl-view
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=1
 pkgdesc='Minimalist HDR image viewer optimized for large images.'
 url="https://github.com/andrinbr/${pkgname}"
 license=('GPL-3.0-only')
 depends=('libgcc' 'glibc')
 makedepends=('rust' 'cargo')
-arch=('x86_64')
+arch=('x86_64' 'aarch64')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('f6f341d6d8bbc671dcc908c2e5cb352496c81798395408d01a4694fb8e65b60e')
+sha256sums=('252ded51997b47e3347aae42b14d823616c7c6ff3a72f9a363e49ce9de4c56da')
 
 _srcdir="${pkgname}-${pkgver}"
 
