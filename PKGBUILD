@@ -1,7 +1,7 @@
 pkgname=strm
 _pkgname=strm-cli
 pkgver=1
-pkgrel=1
+pkgrel=2
 pkgdesc="A command-line interface for strumati"
 arch=('x86_64' 'aarch64')
 url="https://github.com/strumati/strm-cli"
