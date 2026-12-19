@@ -7,12 +7,12 @@
 pkgname=eclipse-platform
 pkgver=4.42
 _pkgbuild=202611252300
-pkgrel=1
+pkgrel=2
 pkgdesc="A minimal installation suitable for complete per-user customization with the built-in Eclipse package manager"
 url="https://www.eclipse.org"
 arch=("x86_64")
 license=("EPL")
-depends=("java-runtime>=25" "unzip" "webkit2gtk")
+depends=("java-runtime>=25" "unzip" "webkit2gtk-4.1")
 optdepends=()
 conflicts=("eclipse-common")
 provides=("eclipse=$pkgver")
