@@ -3,8 +3,8 @@
 # Previous maintainer: Joel Teichroeb <joel@teichroeb.net>
 
 pkgname=rr-git
-pkgver=5.8.0.r217.g4e7d76ee
-pkgrel=2
+pkgver=5.10.0.r147.g4d578ef4
+pkgrel=1
 pkgdesc='Record and Replay framework: lightweight recording and deterministic debugging'
 arch=(i686 x86_64 aarch64)
 url='https://rr-project.org/'

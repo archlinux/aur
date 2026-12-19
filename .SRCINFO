@@ -1,7 +1,7 @@
 pkgbase = rr-git
 	pkgdesc = Record and Replay framework: lightweight recording and deterministic debugging
-	pkgver = 5.8.0.r217.g4e7d76ee
-	pkgrel = 2
+	pkgver = 5.10.0.r147.g4d578ef4
+	pkgrel = 1
 	url = https://rr-project.org/
 	arch = i686
 	arch = x86_64
@@ -18,7 +18,7 @@ pkgbase = rr-git
 	makedepends = python-pexpect
 	depends = gdb
 	depends = capnproto
-	provides = rr=5.8.0.r217.g4e7d76ee
+	provides = rr=5.10.0.r147.g4d578ef4
 	conflicts = rr
 	options = !strip
 	source = git+https://github.com/rr-debugger/rr.git
