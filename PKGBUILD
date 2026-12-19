@@ -1,7 +1,7 @@
 # Maintainer: Vitaliy VVS Star <vitaliy <dot> star <at> Gmail-DOT-Com>
 
 pkgname=nanobot-ai-bin
-pkgver=0.4.1
+pkgver=0.5.1
 pkgrel=1
 pkgdesc="Python framework for building personal AI agents with tools, memory and WebUI"
 arch=('x86_64')
@@ -14,8 +14,8 @@ options=('!strip' '!emptydirs')
 install="$pkgname.install"
 _wheel="nanobot_ai-${pkgver}-py3-none-manylinux_2_17_x86_64.whl"
 noextract=("$_wheel")
-source=("$_wheel::https://files.pythonhosted.org/packages/27/47/972e61cfb71ed6f2393f93a0034348667973f8820a938e3cfd8a06200be0/nanobot_ai-${pkgver}-py3-none-manylinux_2_17_x86_64.whl")
-sha256sums=('5eadd2f105481965e83f37e808593bc4cc8efcf81adb646abc01598afc2fe0de')
+source=("$_wheel::https://files.pythonhosted.org/packages/6f/92/b0d8c690c40a7082ef8d0a01b3ea8fcda6f81d473736bb7d766787d558e7/nanobot_ai-${pkgver}-py3-none-manylinux_2_17_x86_64.whl")
+sha256sums=('05ddf3bce83b302414a0792efb8416b26fd9534ee97a34c22dc312cc3ebd4e3b')
 
 _appdir=/usr/lib/nanobot-ai
 

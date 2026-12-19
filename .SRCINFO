@@ -1,6 +1,6 @@
 pkgbase = nanobot-ai-bin
 	pkgdesc = Python framework for building personal AI agents with tools, memory and WebUI
-	pkgver = 0.4.1
+	pkgver = 0.5.1
 	pkgrel = 1
 	url = https://github.com/HKUDS/nanobot
 	install = nanobot-ai-bin.install
@@ -9,10 +9,10 @@ pkgbase = nanobot-ai-bin
 	depends = python
 	provides = nanobot-ai
 	conflicts = nanobot-ai
-	noextract = nanobot_ai-0.4.1-py3-none-manylinux_2_17_x86_64.whl
+	noextract = nanobot_ai-0.5.1-py3-none-manylinux_2_17_x86_64.whl
 	options = !strip
 	options = !emptydirs
-	source = nanobot_ai-0.4.1-py3-none-manylinux_2_17_x86_64.whl::https://files.pythonhosted.org/packages/27/47/972e61cfb71ed6f2393f93a0034348667973f8820a938e3cfd8a06200be0/nanobot_ai-0.4.1-py3-none-manylinux_2_17_x86_64.whl
-	sha256sums = 5eadd2f105481965e83f37e808593bc4cc8efcf81adb646abc01598afc2fe0de
+	source = nanobot_ai-0.5.1-py3-none-manylinux_2_17_x86_64.whl::https://files.pythonhosted.org/packages/6f/92/b0d8c690c40a7082ef8d0a01b3ea8fcda6f81d473736bb7d766787d558e7/nanobot_ai-0.5.1-py3-none-manylinux_2_17_x86_64.whl
+	sha256sums = 05ddf3bce83b302414a0792efb8416b26fd9534ee97a34c22dc312cc3ebd4e3b
 
 pkgname = nanobot-ai-bin
