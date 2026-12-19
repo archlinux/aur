@@ -1,0 +1,14 @@
+pkgbase = svn2cl
+	pkgdesc = Generate a GNU-style ChangeLog from a Subversion repository log
+	pkgver = 0.14
+	pkgrel = 1
+	url = https://arthurdejong.org/svn2cl/
+	arch = any
+	license = BSD-3-Clause
+	depends = libxslt
+	depends = sh
+	depends = subversion
+	source = https://arthurdejong.org/svn2cl/svn2cl-0.14.tar.gz
+	sha256sums = a1beb1ee03c7247c2f89792ac5bf91cb4e5ee9bdee839e2208ec9f3aacd738f2
+
+pkgname = svn2cl
