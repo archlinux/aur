@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=evener-bin
-pkgver=0.3.47
+pkgver=0.3.48
 pkgrel=1
 pkgdesc="Coding agent with native tool-calling for OpenAI, Anthropic and Google models"
 arch=('x86_64')
@@ -12,7 +12,7 @@ conflicts=("${pkgname%-bin}")
 options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/evener_linux_amd64.tar.gz")
-sha256sums_x86_64=('e95a757e17b7506d38173541b67f7903246c9615fbf298d139ebbfc385ec0372')
+sha256sums_x86_64=('57c1c69848dc0f0db2a244d1ef6decb9a5e3195d4cb2b3d3872279faf23b5e89')
 
 package() {
   install -Dm755 "evener_linux_amd64/evener" "${pkgdir}/usr/bin/evener"
