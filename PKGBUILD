@@ -12,10 +12,10 @@ provides=('stubidp')
 conflicts=('stubidp')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/cerberauth/stubidp/releases/download/v${pkgver}/stubidp_Linux_arm64.tar.gz")
-sha256sums_aarch64=('f350cc7b3d02a0e935b502f2e696273229455527a5473f533eb082128ac38a3b')
+sha256sums_aarch64=('ba74c4747346e37bb5600672e758b38285ca440e9b6aeb401cc3b6fbd93cd61b')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/cerberauth/stubidp/releases/download/v${pkgver}/stubidp_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('f2b6d59ae113f2123458c1b8ed4916d5ccb49fedbf7d3c83769545f4c14fe490')
+sha256sums_x86_64=('3ff8aae02db350ed316cb7323d8c68056f2845848668efa80f356bd29853b432')
 
 package() {
   install -Dm755 "./stubidp" "${pkgdir}/usr/bin/stubidp"
