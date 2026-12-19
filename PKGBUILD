@@ -76,4 +76,6 @@ package() {
     install -Dm644 resources/settings/io.github.igalmarino.pila.Settings.desktop \
         -t "$pkgdir/usr/share/applications"
     install -Dm644 docs/pila-settings.1 -t "$pkgdir/usr/share/man/man1"
+    install -Dm644 resources/licenses/pila-settings.txt \
+        "$pkgdir/usr/share/licenses/pila-settings/third-party.txt"
 }
