@@ -1,0 +1,20 @@
+pkgbase = agent-monitor-bin
+	pkgdesc = Read-only terminal monitor for running AI coding agents
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/danielfnfaria/agent-manager
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	depends = sqlite
+	provides = agent-monitor
+	conflicts = agent-monitor
+	options = !debug
+	source_x86_64 = agent-monitor-bin-0.1.0-x86_64.tar.gz::https://github.com/danielfnfaria/agent-manager/releases/download/v0.1.0/agent-monitor-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = aeaa9fc6288987766818643e00dbe5232ea995cfdd9a8bdf4d1e7bbb56460e43
+	source_aarch64 = agent-monitor-bin-0.1.0-aarch64.tar.gz::https://github.com/danielfnfaria/agent-manager/releases/download/v0.1.0/agent-monitor-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 5faeef8728cd13b1b0344dd0e7507702c9e69d290bd9b9898dce35abed38941f
+
+pkgname = agent-monitor-bin
