@@ -1,6 +1,6 @@
 pkgbase = hid-atk-dkms
 	pkgdesc = Battery, voltage and wireless link reporting for ATK mice
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/Hekzory/hid-atk
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = hid-atk-dkms
 	depends = dkms
 	optdepends = upower: desktop battery status
 	optdepends = lm_sensors: read voltage with sensors
-	source = hid-atk-0.5.0.tar.gz::https://github.com/Hekzory/hid-atk/archive/refs/tags/v0.5.0.tar.gz
-	sha256sums = aea860c4b02ebef5d5c659e9ef1f1d6be751202cd71f88afe218a03a27067ce4
+	source = hid-atk-0.6.0.tar.gz::https://github.com/Hekzory/hid-atk/archive/refs/tags/v0.6.0.tar.gz
+	sha256sums = 6352c6912a6c529391e049a244f43f596f03c5e662f2b29ac8cdc98c70777641
 
 pkgname = hid-atk-dkms
