@@ -1,7 +1,7 @@
 pkgbase = freeclaw
 	pkgdesc = Community fork of OpenClaw with local inference improvements
 	pkgver = 37
-	pkgrel = 1
+	pkgrel = 2
 	url = https://codeberg.org/LuminaNAO/freeclaw
 	arch = x86_64
 	license = MIT
