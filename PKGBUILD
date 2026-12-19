@@ -3,7 +3,7 @@
 
 _name=dspy
 pkgname=python-$_name
-pkgver=3.5.0
+pkgver=3.5.1
 pkgrel=1
 pkgdesc="The framework for programming (not prompting) language models"
 arch=('any')
@@ -23,7 +23,6 @@ depends=(
     'python-numpy'
     # The public FAISS Python loader imports packaging.version.
     'python-packaging'
-    'python-orjson'
     'python-pydantic'
     'python-pydantic-core'
     'python-regex'
@@ -52,6 +51,7 @@ checkdepends=(
     'python-pillow'
     'python-pytest'
     'python-pytest-asyncio'
+    'python-pytest-codspeed'
     'python-pytest-mock'
     'python-pytest-socket'
 )
@@ -86,7 +86,7 @@ optdepends=(
 source=("$_name-$pkgver.tar.gz::https://github.com/stanfordnlp/dspy/archive/refs/tags/$pkgver.tar.gz"
         litellm-header-merge.patch
         httpmessage-fixture.patch)
-sha256sums=('c4ecb7beb771ea8a768245b9de6c5e9e97fd4c391c43f8e50d38f99086fd55d5'
+sha256sums=('75d6f24e7caa5dc66d56ca99fccabf09405b1ba2ea8d5e6554f20a33f825484e'
             '15a36665184a1216655aa64aff36fc2ff37231dbc1a5b4d4b217ce1cbbda0432'
             '476ead35129de3d724c22fd4bc60c846180a83058d996588e8ea9fe7de2a04e9')
 
@@ -94,9 +94,9 @@ prepare() {
     cd "$srcdir/$_name-$pkgver"
     patch -Np1 -i "$srcdir/litellm-header-merge.patch"
     patch -Np1 --fuzz=0 -i "$srcdir/httpmessage-fixture.patch"
-    # Upstream's publish workflow replaces the tag's 3.4.1 placeholders.
-    sed -i -E 's/^version *= *"3\.4\.1"/version = "3.5.0"/' pyproject.toml
-    sed -i -E 's/__version__ *= *"3\.4\.1"/__version__ = "3.5.0"/' dspy/__metadata__.py
+    # Upstream's publish workflow replaces the tag's 3.5.0 placeholders.
+    sed -i -E 's/^version *= *"3\.5\.0"/version = "3.5.1"/' pyproject.toml
+    sed -i -E 's/__version__ *= *"3\.5\.0"/__version__ = "3.5.1"/' dspy/__metadata__.py
 }
 
 build() {
@@ -163,7 +163,7 @@ PY
     PYTHONPATH="$_staged:$_checkroot/suite" \
         "$_python" -P -m pytest -c pyproject.toml -o addopts= \
         -p anyio.pytest_plugin -p pytest_asyncio.plugin -p pytest_mock \
-        -p pytest_socket -p dspy_offline_plugin --disable-socket \
+        -p pytest_socket -p pytest_codspeed.plugin -p dspy_offline_plugin --disable-socket \
         --allow-hosts=127.0.0.1,localhost --allow-unix-socket \
         --import-mode=importlib -ra -v tests
 
@@ -179,7 +179,7 @@ from dspy.utils import DummyLM
 assert Path(dspy.__file__).resolve().is_relative_to(
     Path(os.environ["DSPY_STAGED_ROOT"]).resolve()
 )
-assert dspy.__version__ == "3.5.0"
+assert dspy.__version__ == "3.5.1"
 
 lm = DummyLM([{"plan": "add two and two", "answer": "4"}])
 with dspy.context(lm=lm):
