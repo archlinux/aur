@@ -1,6 +1,6 @@
 pkgbase = snx-rs
 	pkgdesc = Rust client for Checkpoint VPN tunnels
-	pkgver = 6.8.0
+	pkgver = 6.9.0
 	pkgrel = 1
 	url = https://github.com/ancwrd1/snx-rs
 	arch = x86_64
@@ -8,8 +8,8 @@ pkgbase = snx-rs
 	makedepends = cargo
 	makedepends = gtk4
 	makedepends = webkitgtk-6.0
-	source = snx-rs-6.8.0.tar.gz::https://github.com/ancwrd1/snx-rs/archive/refs/tags/v6.8.0.tar.gz
-	sha256sums = 4d2717bd0cd1582081a70d6a5af7ee20fc49105ea38af312537b5c44c66675cd
+	source = snx-rs-6.9.0.tar.gz::https://github.com/ancwrd1/snx-rs/archive/refs/tags/v6.9.0.tar.gz
+	sha256sums = 71281b31b626cb07ea92512cf3c8f2b2336abfb8b1b57952f5832aeeb4f1bc98
 
 pkgname = snx-rs-headless
 	depends = glibc
