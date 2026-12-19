@@ -2,8 +2,8 @@
 # Created with assistance from DeepSeek V4.1 Flash.
 
 pkgname=tun2proxy
-pkgver=0.8.9
-pkgrel=2
+pkgver=0.8.10
+pkgrel=1
 pkgdesc="Tunnel (TUN) interface for SOCKS and HTTP proxies"
 url='https://github.com/tun2proxy/tun2proxy'
 arch=('x86_64' 'i686' 'aarch64' 'armv7h')
@@ -12,12 +12,13 @@ depends=('glibc' 'gcc-libs')
 makedepends=(cargo)
 options=('!debug')
 source=("https://github.com/tun2proxy/${pkgname}/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz")
-sha256sums=('a1795d702b41b0be24de1db0090c5ee15e26799071db637ab475ae850fdea9bd')
+sha256sums=('e8c23c1754a2cb5a4ce956beb2dae6f0f65159e16eaf035147a77f6137c692d8')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
   export CARGO_HOME="$srcdir/cargo-home"
   export CARGO_TARGET_DIR="$srcdir/cargo-target"
+  export RUSTUP_TOOLCHAIN=stable
   cargo fetch --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 

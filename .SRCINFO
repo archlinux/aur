@@ -1,7 +1,7 @@
 pkgbase = tun2proxy
 	pkgdesc = Tunnel (TUN) interface for SOCKS and HTTP proxies
-	pkgver = 0.8.9
-	pkgrel = 2
+	pkgver = 0.8.10
+	pkgrel = 1
 	url = https://github.com/tun2proxy/tun2proxy
 	arch = x86_64
 	arch = i686
@@ -12,7 +12,7 @@ pkgbase = tun2proxy
 	depends = glibc
 	depends = gcc-libs
 	options = !debug
-	source = https://github.com/tun2proxy/tun2proxy/archive/v0.8.9/tun2proxy-0.8.9.tar.gz
-	sha256sums = a1795d702b41b0be24de1db0090c5ee15e26799071db637ab475ae850fdea9bd
+	source = https://github.com/tun2proxy/tun2proxy/archive/v0.8.10/tun2proxy-0.8.10.tar.gz
+	sha256sums = e8c23c1754a2cb5a4ce956beb2dae6f0f65159e16eaf035147a77f6137c692d8
 
 pkgname = tun2proxy
