@@ -4,7 +4,7 @@
 pkgname=microsandbox
 pkgdesc="Easy, fast and local-first microVM runtime"
 
-pkgver=0.8.6
+pkgver=0.8.7
 pkgrel=1
 
 arch=('x86_64' 'aarch64')
