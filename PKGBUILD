@@ -3,7 +3,7 @@
 # Contributor: Donald Webster <fryfrog@gmail.com>
 
 pkgname=jackett-bin
-pkgver=0.25.212
+pkgver=0.25.221
 pkgrel=1
 pkgdesc='Use many torrent trackers with software that supports torznab/potato feeds.'
 arch=(x86_64 aarch64 armv7h)
@@ -34,9 +34,9 @@ source_armv7h=("Jackett.Binaries.LinuxARM32-${pkgver}.tar.gz::${url}/releases/do
 sha256sums=('4cb8d61d3a7a85595af0d347e14729056cecdcbd96640a10ba7c0c02da4a3741'
             'f865c06ffd21a12d37bf05953d9b483819c0f4e43d243a56db33986113fc40e4'
             '64022e15565a609f449090f02d53ee90ef95cffec52ae14f99e4e2132b6cffe1')
-sha256sums_x86_64=('acd37a3cd85e8dafdee645080025ad5b49531f99c5c86c900a2adf05c3a50fa8')
-sha256sums_aarch64=('3eab290701b34deda3bbeafd2a5aa68d957886ba861bfdd45c158a90a5c447e9')
-sha256sums_armv7h=('46661973221d45600ee16dc623886a23ce4353d86fbf7ae3698bfceb8377eca1')
+sha256sums_x86_64=('3583496ccbf18dde2979724490a32df2ac7ba8cc496ba45e7bd70c990e926f43')
+sha256sums_aarch64=('97df21b4e35a29e1787ea23e1dfc98752e2be987615edc667fcf69e9d979b737')
+sha256sums_armv7h=('f2818d86775b8404dc267411ba04e085cbdd8a00a6565a955dceda5f0f31ff76')
 
 package() {
   cd "${srcdir}"
