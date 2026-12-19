@@ -1,6 +1,6 @@
 # Maintainer: Gildedboy
 pkgname=ani-cli-mx
-pkgver=3.0.13
+pkgver=3.0.14
 pkgrel=1
 pkgdesc='Command-line anime streaming helper for Mexico-oriented provider support'
 arch=('any')
@@ -8,8 +8,8 @@ url='https://github.com/Gildedboy/ani-cli-mx'
 license=('GPL')
 depends=('bash' 'curl' 'gawk' 'grep' 'openssl' 'sed' 'fzf' 'mpv' 'python' 'yt-dlp')
 optdepends=('aria2: parallel video downloads')
-source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Gildedboy/ani-cli-mx/archive/refs/tags/v3.0.13.tar.gz")
-sha256sums=('b53caed8df821daa9d5fe94b1585055c721e5f7febfc1adbec4ca3fbe04c9ddf')
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Gildedboy/ani-cli-mx/archive/refs/tags/v3.0.14.tar.gz")
+sha256sums=('4fe4833c0d2a84ef4a87087aae58e526f417b1cd058e6d2e6c7397a4a6443060')
 
 package() {
   cd "${srcdir}"/ani-cli-mx-*/
