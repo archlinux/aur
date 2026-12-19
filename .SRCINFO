@@ -1,6 +1,6 @@
 pkgbase = keybr-tui-bin
 	pkgdesc = Adaptive touch-typing practice that finds the keys slowing you down and drills them
-	pkgver = 0.3.2
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/y0sif/keybr-tui
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = keybr-tui-bin
 	provides = keybr-tui
 	conflicts = keybr-tui
 	options = !debug
-	source_x86_64 = keybr-tui-bin-0.3.2-x86_64.tar.gz::https://github.com/y0sif/keybr-tui/releases/download/v0.3.2/keybr-tui-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = c43f8028332da1ebcc1ec7e4e925898d0acc716ccfd59e85de4227dbba37b26c
+	source_x86_64 = keybr-tui-bin-0.4.0-x86_64.tar.gz::https://github.com/y0sif/keybr-tui/releases/download/v0.4.0/keybr-tui-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 0fd5e49710b61097b881e3c932cd5017e26b597c249c7e50bde517d77d07fd1f
 
 pkgname = keybr-tui-bin
