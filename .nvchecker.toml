@@ -1,0 +1,5 @@
+[proxyfor-bin]
+source = "github"
+github = "sigoden/proxyfor"
+use_latest_release = true
+prefix = "v"
