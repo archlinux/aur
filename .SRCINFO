@@ -1,6 +1,6 @@
 pkgbase = aerial-lock
 	pkgdesc = Wayland video session lock with idle integration and automatic content service
-	pkgver = 0.5.2
+	pkgver = 0.5.3
 	pkgrel = 1
 	url = https://github.com/atmosphera-dev/aerial-lock
 	install = aerial-lock.install
@@ -35,7 +35,7 @@ pkgbase = aerial-lock
 	optdepends = elogind: logind integration without systemd (unverified)
 	conflicts = aerial-lock-git
 	backup = etc/pam.d/aerial-lock
-	source = aerial-lock-0.5.2.tar.gz::https://github.com/atmosphera-dev/aerial-lock/archive/refs/tags/v0.5.2.tar.gz
-	sha256sums = 24fa2f136efa20ba537e695df3230f5dc3ed362682c8a22410aa68e1e73eea63
+	source = aerial-lock-0.5.3.tar.gz::https://github.com/atmosphera-dev/aerial-lock/archive/refs/tags/v0.5.3.tar.gz
+	sha256sums = b62a88bad4c267a3c5450b67a66b242dc7926160f7a05af9441251b0c613b0fb
 
 pkgname = aerial-lock
