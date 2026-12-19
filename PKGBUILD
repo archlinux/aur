@@ -32,7 +32,7 @@
 #   The built-in updater only opens the release download page on Linux, so updates come through the AUR.
 #   This package is not kurocat/kurocat-bin on the AUR, which package a different, unrelated KuroCat project.
 pkgname='kurocat-pet-bin'
-pkgver='5.2.6'
+pkgver='5.2.7'
 pkgrel=1
 pkgdesc='Desktop typing cat pet and AI companion over MCP'
 arch=('x86_64')
@@ -46,9 +46,9 @@ conflicts=()
 replaces=()
 options=('!strip' '!debug')
 backup=()
-source=('KuroCat-v5.2.6-linux-amd64.deb::https://github.com/qianyiai/KuroCat/releases/download/v5.2.6/KuroCat-v5.2.6-linux-amd64.deb')
-sha256sums=('00c14e28f8175c0aeb9a9e2d28e7ba25a312e9be2d8f8ec782d19bed949a0559')
-noextract=('KuroCat-v5.2.6-linux-amd64.deb')
+source=('KuroCat-v5.2.7-linux-amd64.deb::https://github.com/qianyiai/KuroCat/releases/download/v5.2.7/KuroCat-v5.2.7-linux-amd64.deb')
+sha256sums=('05ce854f6dab08b393583ada83e18b00ed1c5d1fc9d8a0cb6ef03ac6f3aa929e')
+noextract=('KuroCat-v5.2.7-linux-amd64.deb')
 
 prepare() {
 cd "$srcdir"
