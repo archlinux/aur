@@ -1,0 +1,5 @@
+[gitunia-bin]
+source = "github"
+github = "Aleksanderis/Gitunia"
+use_latest_release = true
+prefix = "v"
