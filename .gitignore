@@ -1,0 +1,6 @@
+# Everything but the package source itself
+*
+!.gitignore
+!.SRCINFO
+!LICENSE
+!PKGBUILD
