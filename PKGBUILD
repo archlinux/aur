@@ -1,7 +1,7 @@
 # Maintainer: Aaron Friesen <aaron@frie.dev>
 # shellcheck shell=bash disable=SC2034,SC2154,SC2164
 pkgname=nlarn
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="A remake of the roguelike game Larn"
 arch=('x86_64')
@@ -11,7 +11,7 @@ depends=(glib2 glibc libgcc ncurses zlib)
 makedepends=(gcc gettext make)
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/nlarn/nlarn/releases/download/NLarn-$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('8f265e30d22c2f366178b0e4133eea852acf697f5b1999e7fa0425026d4fc7cf')
+sha256sums=('cee43fe70b8c76546acaa0240f73ee914a3fbf1734780da80a8fa4f334121740')
 
 build() {
 	cd "$pkgname-$pkgver"

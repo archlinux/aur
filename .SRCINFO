@@ -1,6 +1,6 @@
 pkgbase = nlarn
 	pkgdesc = A remake of the roguelike game Larn
-	pkgver = 0.8.0
+	pkgver = 0.8.1
 	pkgrel = 1
 	url = https://nlarn.github.io
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = nlarn
 	depends = ncurses
 	depends = zlib
 	options = !debug
-	source = nlarn-0.8.0.tar.gz::https://github.com/nlarn/nlarn/releases/download/NLarn-0.8.0/nlarn-0.8.0.tar.gz
-	sha256sums = 8f265e30d22c2f366178b0e4133eea852acf697f5b1999e7fa0425026d4fc7cf
+	source = nlarn-0.8.1.tar.gz::https://github.com/nlarn/nlarn/releases/download/NLarn-0.8.1/nlarn-0.8.1.tar.gz
+	sha256sums = cee43fe70b8c76546acaa0240f73ee914a3fbf1734780da80a8fa4f334121740
 
 pkgname = nlarn
