@@ -1,0 +1,16 @@
+pkgbase = marmot-bin
+	pkgdesc = Open-source data catalog with a CLI and server in one binary
+	pkgver = 0.16.3
+	pkgrel = 1
+	url = https://marmotdata.io
+	license = MIT
+	conflicts = marmot
+	provides = marmot
+	arch = aarch64
+	source_aarch64 = marmot-bin_0.16.3_aarch64.tar.gz::https://github.com/marmotdata/marmot/releases/download/v0.16.3/marmot_0.16.3_linux_arm64.tar.gz
+	sha256sums_aarch64 = 41b93616390ecd5ec6162473ebca4ef98f190802f609c9fb73aa7d843215ba71
+	arch = x86_64
+	source_x86_64 = marmot-bin_0.16.3_x86_64.tar.gz::https://github.com/marmotdata/marmot/releases/download/v0.16.3/marmot_0.16.3_linux_amd64.tar.gz
+	sha256sums_x86_64 = e6536827b3d1899a0347a9c5c3b786d5346aba8b6245dbef2f98cb293196fbe8
+	
+pkgname = marmot-bin
