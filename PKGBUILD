@@ -1,6 +1,6 @@
 _pkgname="avia-client"
 pkgname="${_pkgname}-bin"
-pkgver="1.8.4"
+pkgver="1.8.5"
 pkgrel=1
 pkgdesc="The Stoat Client you actually want"
 license=( 'AGPL-3.0-or-later' )
@@ -10,7 +10,7 @@ source_x86_64=("${_pkgname}.zip::${url}/releases/download/${pkgver}/AviaClient-l
                "avia-client.desktop"
                "avia-client.sh")
 
-sha256sums_x86_64=('2c9ad993b19857004e2e33ba6926610a9c9c3c707546e8cc514a6b41dc4ee6de'
+sha256sums_x86_64=('9a62fa6b04d4125787f67cb0ab4d44518e93f4bc1d7a56822395e171ddd1dbba'
                    '1de3db56b7395f6f7c040e1f4ef794c1541275b60faf8cad94d1ddf2274fecfe'
                    '7470cc1f570087a48f432174a49c880e5424796cf79dccb5fac8a5354042d8e3')
 conflicts=( 'avia-client' 'avia-client-git' )
