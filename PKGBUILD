@@ -1,7 +1,7 @@
 # Maintainer: gimgiwer <gimgiwer@gmail.com>
 pkgname=codex-desktop-patcher
-pkgver=2026.12.19.1
-pkgrel=1
+pkgver=2026.12.19
+pkgrel=2
 pkgdesc='ASAR patcher for Linux Codex Desktop (Fast mode and codex-lb dictation)'
 arch=('any')
 url='https://github.com/gimgiwer/codex-desktop-patcher'
@@ -11,7 +11,7 @@ optdepends=('chatgpt-desktop: target Codex Desktop installation')
 checkdepends=('python-pytest')
 install="$pkgname.install"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('786d022a91c4c1e216480e3935544f4095a1f7b13e0d0876e4dce073d10695c4')
+sha256sums=('38bcce4bf021b247774eacaee6aa146c70f5148aeb51f7ef9bbe634397a9bba8')
 
 check() {
   cd "$pkgname-$pkgver"
