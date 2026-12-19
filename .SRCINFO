@@ -1,0 +1,16 @@
+pkgbase = ghidra-extension-symbolic-summary-z3
+	pkgdesc = Z3-backed symbolic execution summaries for Ghidra (installs the bundled extension)
+	pkgver = 1
+	pkgrel = 1
+	url = https://github.com/NationalSecurityAgency/ghidra
+	arch = any
+	license = Apache-2.0
+	depends = ghidra
+	source = update-extension
+	source = ghidra-extension-symbolic-summary-z3.hook
+	source = ghidra-extension-symbolic-summary-z3-disable.hook
+	sha256sums = e2b440e926a8ecc5e4b06e9257ee3270269fdf6da7eb163958767d30b51ef72d
+	sha256sums = 84c840363988c62610b3d9b6769a96c2735c7ecf70df12e56870782acefe0c91
+	sha256sums = 10d0286de054b6b9206adf19c147add7c2a70263581f23a3eb20e8d7164604e4
+
+pkgname = ghidra-extension-symbolic-summary-z3

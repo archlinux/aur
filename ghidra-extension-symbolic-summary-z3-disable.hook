@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Remove
+Type = Package
+Target = ghidra
+Target = ghidra-extension-symbolic-summary-z3
+
+[Action]
+Description = Disabling Ghidra's bundled SymbolicSummaryZ3 extension...
+When = PreTransaction
+Exec = /usr/share/ghidra-extension-symbolic-summary-z3/update-extension disable
