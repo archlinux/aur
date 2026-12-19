@@ -1,6 +1,6 @@
 # Maintainer: TatsuyaM2667 <https://github.com/TatsuyaM2667>
 pkgname=kuraokami-git
-pkgver=r64.6013004
+pkgver=r69.ec2e51b
 pkgrel=1
 pkgdesc="Tiny, fast, power-friendly, animation-focused GPU terminal emulator written in Odin"
 arch=('x86_64' 'aarch64')
@@ -16,13 +16,13 @@ provides=('kuraokami')
 conflicts=('kuraokami')
 # The Odin compiler is pinned to the release kuraokami is developed with
 # (the repo package may lag behind or change std APIs).
-_odin=dev-2026-08
+_odin=dev-2026-11
 source=("git+https://github.com/TatsuyaM2667/kuraokami.git")
 source_x86_64=("odin-$_odin-x86_64.tar.gz::https://github.com/odin-lang/Odin/releases/download/$_odin/odin-linux-amd64-$_odin.tar.gz")
 source_aarch64=("odin-$_odin-aarch64.tar.gz::https://github.com/odin-lang/Odin/releases/download/$_odin/odin-linux-arm64-$_odin.tar.gz")
 sha256sums=('SKIP')
-sha256sums_x86_64=('d858c0a182bb28d7b04b04dbb8aed592a9c96c84e4400ee917c74b45848a4d87')
-sha256sums_aarch64=('dea1607f593f6ec2cecf084a6ee9ae9571adc5f5ef0624055efbc9cd57b9dd66')
+sha256sums_x86_64=('65c9f6e97d6f8a30930e151f270ce5aeaa98fe8b2ba49fe067394e2af04f7618')
+sha256sums_aarch64=('5bdba22447ea46a99765235e401c2ad83930f967f987aab1531ed76c3aa7ea3b')
 
 pkgver() {
 	cd kuraokami
