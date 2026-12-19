@@ -1,0 +1,13 @@
+Setuptools requires extension source paths relative to the project directory.
+
+--- a/setup.py
++++ b/setup.py
+@@ -3,7 +3,7 @@
+ # Available at setup time due to pyproject.toml
+ from setuptools import setup, Extension
+ 
+-_DIR = Path(__file__).parent
++_DIR = Path(".")
+ _FRONTEND_DIR = _DIR / "tensorflow" / "lite" / "experimental" / "microfrontend" / "lib"
+ _KISSFFT_DIR = _DIR / "kissfft"
+ _INCLUDE_DIR = _DIR

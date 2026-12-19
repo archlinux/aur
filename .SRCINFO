@@ -1,0 +1,22 @@
+pkgbase = python-pymicro-features
+	pkgdesc = Streaming audio features from the TensorFlow Lite Micro frontend
+	pkgver = 2.0.2
+	pkgrel = 1
+	url = https://github.com/rhasspy/pymicro-features
+	arch = x86_64
+	license = Apache-2.0
+	license = BSD-3-Clause
+	checkdepends = python-pytest
+	checkdepends = python-syrupy
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = glibc
+	source = pymicro-features-2.0.2.tar.gz::https://github.com/rhasspy/pymicro-features/archive/refs/tags/v2.0.2.tar.gz
+	source = relative-sources.patch
+	sha256sums = 142b3b655907b061340a2057b24efbbd4c600a88808b77bc4d33a213bfc46217
+	sha256sums = a8386ccf6aab21167e09cf87dbac15f8b6c4e5251419731584718ad9a2015f7a
+
+pkgname = python-pymicro-features
