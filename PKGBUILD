@@ -1,6 +1,6 @@
 # Maintainer: TheAssFoundation <356856693+TheAssFoundation@users.noreply.github.com>
 pkgname=mineral-glass
-pkgver=0.4.3
+pkgver=0.4.4
 pkgrel=1
 pkgdesc='Mineral Glass for Plasma Wayland with MineralCursorGL, Glass Text Clock and Tahoe Launcher'
 arch=('x86_64')
@@ -46,6 +46,7 @@ package() {
     local data="$pkgdir/usr/share" effects="$pkgdir/usr/lib/qt6/plugins/kwin/effects"
     install -Dm644 "$pkgname/README.md" "$data/doc/$pkgname/README.md"
     test -s "$data/mineral-glass/package-managed"
+    test -s "$data/kwin/decorations/org.mineralglass.centered/contents/ui/main.qml"
     test -s "$effects/plugins/liquidglass.so"
     test -s "$effects/configs/kwin_liquidglass_config.so"
     test -s "$pkgdir/usr/lib/qt6/qml/org/mineralgl/libmineralglwidgets.so"
