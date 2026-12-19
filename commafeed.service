@@ -1,14 +1,14 @@
 [Unit]
-Description=Commafeed (@DB)
+Description=Commafeed
 After=network-online.target
 Wants=network-online.target
 
 [Service]
-User=commafeed-@DB
-Group=commafeed-@DB
-WorkingDirectory=/var/lib/commafeed-@DB
-Environment=QUARKUS_CONFIG_LOCATIONS=file:/etc/commafeed-@DB/application.properties
-ExecStart=/usr/bin/commafeed-@DB
+User=commafeed
+Group=commafeed
+WorkingDirectory=/var/lib/commafeed
+Environment=QUARKUS_CONFIG_LOCATIONS=file:/etc/commafeed/application.properties
+ExecStart=/usr/bin/commafeed
 SuccessExitStatus=143
 
 [Install]

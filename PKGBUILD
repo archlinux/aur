@@ -1,38 +1,33 @@
 # Maintainer: D. Can Celasun <can[at]dcc[dot]im>
-pkgbase=commafeed
-pkgver=7.7.2
+pkgname=commafeed
+pkgver=8.0.0
 pkgrel=1
 pkgdesc="Google Reader inspired self-hosted personal RSS reader (native standalone version)"
 url="https://github.com/Athou/commafeed"
 arch=('x86_64')
 license=('APACHE-2.0')
 makedepends=('mandrel-bin')
-source=("${pkgbase}-${pkgver}.tar.gz::https://github.com/Athou/${pkgbase}/archive/refs/tags/${pkgver}.tar.gz"
-        "${pkgbase}.service"
+replaces=('commafeed-h2' 'commafeed-postgresql' 'commafeed-mysql' 'commafeed-mariadb')
+conflicts=('commafeed-h2' 'commafeed-postgresql' 'commafeed-mysql' 'commafeed-mariadb')
+backup=("etc/${pkgname}/application.properties")
+install="${pkgname}.install"
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Athou/${pkgname}/archive/refs/tags/${pkgver}.tar.gz"
+        "${pkgname}.service"
         "sysusers.conf"
         "tmpfiles.conf")
-sha256sums=('9ca4a0c7c5db9b90907e7bddc8e558de7c3d02a366fa4aa0884ec32e4c669355'
-            '641bab749ec500066cb4a5ba6166d7c54f7b8ced3793642ab9def9fb0761e4ea'
-            'eaa6119233a119392d492d5a3fa279ac713cf6e05d77ac05642443cdfa9d9eba'
-            'dd193164f0b50f9f83f39b8644a62d56bff3aecf45f74d927b2034a49c2dbcf2')
+sha256sums=('30d68fb7fbd8cd5af32ebcb7184668470e6b540eb9007fa95a954e86a6506e64'
+            '2668c71f722cad92fa649f130512ecd980a80767ac2809925002b9251b9d24d3'
+            'a893da22f256b1e696d59ea97158fd0cd29e0a2182037d703f4b0b42b4610ac3'
+            'b661db668a2455443f9b15cfa275ba12cb2e80f855e0df3975e01264c9bdaf5c')
 
 build() {
-  cd "${srcdir}"/${pkgbase}-${pkgver}
+  cd "${srcdir}"/${pkgname}-${pkgver}
   export JAVA_HOME=/usr/lib/jvm/java-25-mandrel/
   export GRAALVM_HOME=/usr/lib/jvm/java-25-mandrel/
-  for db in h2 postgresql mysql mariadb; do
-     ./mvnw package -P${db} -Pnative -DskipTests
-  done
+  ./mvnw package -Pnative -DskipTests
 }
 
-_package() {
-  db=$1
-  _db=${db,,}
-
-  pkgdesc="Google Reader inspired self-hosted personal RSS reader (${db} database)"
-  backup=("etc/${pkgname}/application.properties")
-  install="${pkgbase}.install"
-
+package() {
   # The config lives in /etc so that etckeeper and friends can track it, and is
   # pulled in via QUARKUS_CONFIG_LOCATIONS in the service unit. Sources loaded
   # that way inherit the ordinal of whatever set the property (300, for an
@@ -43,33 +38,15 @@ _package() {
     printf '# Do not remove, this keeps the settings below at a higher priority\n'
     printf '# than the built-in defaults, but below environment variables.\n'
     printf 'config_ordinal=270\n\n'
-    cat "${srcdir}"/${pkgbase}-${pkgver}/commafeed-server/target/quarkus-generated-doc/application.properties
+    cat "${srcdir}"/${pkgname}-${pkgver}/commafeed-server/target/quarkus-generated-doc/application.properties
   } > "${pkgdir}"/etc/${pkgname}/application.properties
-  # tmpfiles.d hands this to the commafeed-${_db} group; never world-readable
+  # tmpfiles.d hands this to the commafeed group; never world-readable
   chmod 640 "${pkgdir}"/etc/${pkgname}/application.properties
 
-  install -Dm755 "${srcdir}"/${pkgbase}-${pkgver}/commafeed-server/target/${pkgbase}-${pkgver}-${_db}-linux-x86_64-runner \
+  install -Dm755 "${srcdir}"/${pkgname}-${pkgver}/commafeed-server/target/${pkgname}-${pkgver}-linux-x86_64-runner \
     "${pkgdir}"/usr/bin/${pkgname}
 
-  install -dm755 "${pkgdir}"/usr/lib/sysusers.d
-  install -dm755 "${pkgdir}"/usr/lib/tmpfiles.d
-  install -dm755 "${pkgdir}"/usr/lib/systemd/system
-  cat "${srcdir}"/sysusers.conf \
-    | sed -e "s|@DB|${_db}|g" \
-    > "${pkgdir}"/usr/lib/sysusers.d/${pkgname}.conf
-  cat "${srcdir}"/tmpfiles.conf \
-    | sed -e "s|@DB|${_db}|g" \
-    > "${pkgdir}"/usr/lib/tmpfiles.d/${pkgname}.conf
-  cat "${srcdir}"/${pkgbase}.service \
-    | sed -e "s|@DB|${_db}|g" \
-    > "${pkgdir}"/usr/lib/systemd/system/${pkgname}.service
+  install -Dm644 "${srcdir}"/sysusers.conf "${pkgdir}"/usr/lib/sysusers.d/${pkgname}.conf
+  install -Dm644 "${srcdir}"/tmpfiles.conf "${pkgdir}"/usr/lib/tmpfiles.d/${pkgname}.conf
+  install -Dm644 "${srcdir}"/${pkgname}.service "${pkgdir}"/usr/lib/systemd/system/${pkgname}.service
 }
-
-for _db in H2 postgresql mysql mariadb; do
-    _pkgname=commafeed-${_db,,}
-    pkgname+=(${_pkgname})
-    
-    eval "package_${_pkgname}() {
-      _package ${_db}
-    }"
-done

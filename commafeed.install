@@ -1,8 +1,28 @@
-post_upgrade() {
-    printf "The configuration file has moved to /etc/commafeed-<database>/application.properties\n"
-    printf "If you had customized the old file, pacman has preserved it as\n"
-    printf "/var/lib/commafeed-<database>/config/application.properties.pacsave\n"
-    printf "Copy your settings over to the new location and restart the service.\n\n"
-    printf "Note: the new file starts with a config_ordinal=270 line. Keep it, or your\n"
-    printf "settings will not take priority over the built-in defaults.\n"
+# Replacing the old commafeed-<database> packages runs post_install, not
+# post_upgrade, so the 7.x -> 8.x migration notice lives here.
+post_install() {
+    old=
+    for d in /var/lib/commafeed-* /etc/commafeed-*; do
+        [ -d "$d" ] && old="$d" && break
+    done
+    [ -n "$old" ] || return 0
+
+    printf "CommaFeed 8 ships one package for all databases and replaces commafeed-<database>.\n"
+    printf "Leftovers from the old package were found (e.g. %s). To migrate:\n\n" "$old"
+    printf "1. Switch services:\n"
+    printf "     systemctl disable --now commafeed-<database>.service\n"
+    printf "     systemctl enable commafeed.service\n"
+    printf "2. Move your data (H2 users: this holds your database, without it you start empty):\n"
+    printf "     mv /var/lib/commafeed-<database>/* /var/lib/commafeed/\n"
+    printf "     systemd-tmpfiles --create commafeed.conf\n"
+    printf "3. Copy your settings from /etc/commafeed-<database>/application.properties(.pacsave)\n"
+    printf "   to /etc/commafeed/application.properties. Keep its config_ordinal=270 line.\n"
+    printf "4. PostgreSQL, MySQL and MariaDB users (and H2 users who changed these) must rename:\n"
+    printf "     quarkus.datasource.jdbc.url  -> quarkus.datasource.<database>.jdbc.url\n"
+    printf "     quarkus.datasource.username  -> quarkus.datasource.<database>.username\n"
+    printf "     quarkus.datasource.password  -> quarkus.datasource.<database>.password\n"
+    printf "   CommaFeed refuses to start while the old keys are set.\n"
+    printf "5. Start the service, then optionally remove the old directories and the\n"
+    printf "   commafeed-<database> user and group (userdel commafeed-<database>).\n\n"
+    printf "See https://github.com/Athou/commafeed/releases/tag/8.0.0 for details.\n"
 }
