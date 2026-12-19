@@ -1,6 +1,6 @@
 pkgbase = sox_ng2-bin
 	pkgdesc = Yet another Swiss Army Knife of sound processing utilities
-	pkgver = 15.1.0
+	pkgver = 15.1.1
 	pkgrel = 1
 	url = https://codeberg.org/sox_ng/sox_ng2
 	arch = aarch64
@@ -9,11 +9,11 @@ pkgbase = sox_ng2-bin
 	license = LGPL-2.1-or-later
 	depends = glibc
 	depends = libasound.so
-	provides = sox_ng2=15.1.0
+	provides = sox_ng2=15.1.1
 	conflicts = sox_ng2
-	source_aarch64 = sox_ng2-bin-15.1.0-aarch64.tar.gz::https://codeberg.org/sox_ng/sox_ng2/releases/download/sox_ng2-15.1.0/sox_ng2-15.1.0-linux-arm64.tar.gz
-	sha256sums_aarch64 = 3ebfdb2ad29032811caec8e1d9dc0b6011cb27a2c3fa48efebbc12e8a5c9f94a
-	source_x86_64 = sox_ng2-bin-15.1.0-x86_64.tar.gz::https://codeberg.org/sox_ng/sox_ng2/releases/download/sox_ng2-15.1.0/sox_ng2-15.1.0-linux-x64.tar.gz
-	sha256sums_x86_64 = 05f33a0c55b8bb39c615b21cf3d281aaa066b4ca507806add6d786f72bd079dd
+	source_aarch64 = sox_ng2-bin-15.1.1-aarch64.tar.gz::https://codeberg.org/sox_ng/sox_ng2/releases/download/sox_ng2-15.1.1/sox_ng2-15.1.1-linux-arm64.tar.gz
+	sha256sums_aarch64 = fd61f8c84aa6307f416a6bddf8493c914938e20392524271b561fb3c4dc47682
+	source_x86_64 = sox_ng2-bin-15.1.1-x86_64.tar.gz::https://codeberg.org/sox_ng/sox_ng2/releases/download/sox_ng2-15.1.1/sox_ng2-15.1.1-linux-x64.tar.gz
+	sha256sums_x86_64 = 2c138a3dae171d8d982f73d9b8f4b93a9f6e7503ca7031b5fb44a903b04a22fc
 
 pkgname = sox_ng2-bin
