@@ -1,0 +1,22 @@
+pkgbase = hark-bin
+	pkgdesc = Light podcast player for RSS feeds with its own audio engine
+	pkgver = 0.1.10
+	pkgrel = 1
+	url = https://github.com/junaydirfan/hark
+	arch = x86_64
+	license = MIT OR Apache-2.0
+	depends = alsa-lib
+	depends = glibc
+	depends = libgcc
+	depends = openssl-3
+	provides = hark
+	conflicts = hark
+	options = !debug
+	source = hark-bin-0.1.10-LICENSE-MIT::https://raw.githubusercontent.com/junaydirfan/hark/8b315abcb514dfb9dc2b6dfb49b197a48c798fcb/LICENSE-MIT
+	source = hark-bin-0.1.10-LICENSE-APACHE::https://raw.githubusercontent.com/junaydirfan/hark/8b315abcb514dfb9dc2b6dfb49b197a48c798fcb/LICENSE-APACHE
+	sha256sums = 6514c0d1bfc0374d11baa1d33a3bef2a9088fe868b6c7d19fcaf7977c5ccbdd2
+	sha256sums = c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c
+	source_x86_64 = hark-bin-0.1.10-x86_64.tar.gz::https://github.com/junaydirfan/hark/releases/download/v0.1.10/hark-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 1f3fec9d698f9c3d253b1be0e99782323a8eead20e5549dceea2b000b6a11fef
+
+pkgname = hark-bin
