@@ -1,3 +1,22 @@
+diff --git a/compile.mk b/compile.mk
+index a2aaa387..ccb4ba7d 100644
+--- a/compile.mk
++++ b/compile.mk
+@@ -90,9 +90,12 @@ build/%.mm.o: %.mm
+ 	@mkdir -p $(@D)
+ 	$(CXX) $(CXXFLAGS) -c -o $@ $<
+ 
+-build/%.bin.o: %
++build/%.bin.c: %
+ 	@mkdir -p $(@D)
+-	xxd -i $< | $(CC) $(CFLAGS) -c -o $@ -xc -
++	xxd -i $< > $@
++
++build/%.bin.o: build/%.bin.c
++	$(CC) $(CFLAGS) -c -o $@ $<
+ 
+ build/%.html: %.md
+ 	markdown $< > $@
 diff --git a/plugin.mk b/plugin.mk
 index e2630f67..8f66bb80 100644
 --- a/plugin.mk
@@ -34,7 +53,7 @@ index e2630f67..8f66bb80 100644
  	RACK_USER_DIR ?= $(XDG_DATA_HOME)/Rack2
  endif
 diff --git a/src/plugin.cpp b/src/plugin.cpp
-index 3be598cb..0c217796 100644
+index 6dd0b512..ff67bf9b 100644
 --- a/src/plugin.cpp
 +++ b/src/plugin.cpp
 @@ -292,6 +292,9 @@ void init() {
