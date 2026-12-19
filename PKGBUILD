@@ -1,7 +1,7 @@
 # Maintainer: kregonia <jiangchenglu2004@gmail.com>
 
 pkgname=babry-bin
-pkgver=0.7.3
+pkgver=0.7.4
 pkgrel=1
 pkgdesc="Smart boundary-aware screenshot tool with a graphical workbench for Linux Wayland and X11"
 arch=('x86_64')
@@ -21,7 +21,7 @@ provides=('babry')
 conflicts=('babry')
 options=('!strip' '!debug')
 source_x86_64=("${url}/releases/download/v${pkgver}/babry-amd64-linux-v${pkgver}.tar.gz")
-sha256sums_x86_64=('75bdc34c058830a99d83fcbb914fbbb8b050c3914c35138dd8cf332998e0de2c')
+sha256sums_x86_64=('f99a7644b2ea5c123be8aa5479a72ddc2a3dde78a5943c38a53542fc3266a4f7')
 
 package() {
     local dist="${srcdir}/babry-amd64-linux-v${pkgver}"
@@ -40,8 +40,7 @@ package() {
         "${pkgdir}/usr/lib/babry/themes/snipaste/theme.toml"
     install -Dm755 "${dist}/bin/themes/snipaste/libbabry_hud.so" \
         "${pkgdir}/usr/lib/babry/themes/snipaste/libbabry_hud.so"
-    install -Dm755 "${dist}/bin/themes/snipaste/console" \
-        "${pkgdir}/usr/lib/babry/themes/snipaste/console"
+    ln -s ../../babry-gui "${pkgdir}/usr/lib/babry/themes/snipaste/console"
     install -Dm755 "${dist}/babry-launch" "${pkgdir}/usr/lib/babry/babry-launch"
     install -d "${pkgdir}/usr/bin"
     ln -s ../lib/babry/babry-launch "${pkgdir}/usr/bin/babry"
