@@ -1,7 +1,7 @@
 pkgbase = paceman-bin
 	pkgdesc = Standalone application or Julti plugin to track and upload runs to PaceMan.gg.
 	pkgver = 0.7.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/PaceMan-MCSR/PaceMan-Tracker
 	arch = x86_64
 	license = MIT

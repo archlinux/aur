@@ -3,7 +3,7 @@
 _pkgname=paceman
 pkgname=${_pkgname}-bin
 pkgver=0.7.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Standalone application or Julti plugin to track and upload runs to PaceMan.gg.'
 arch=('x86_64')
 url='https://github.com/PaceMan-MCSR/PaceMan-Tracker'
@@ -23,7 +23,7 @@ sha256sums=('763ad63b17eab432636c227bbd005fc10878ad4f559efdb934499577bc2d3d1a'
 package() {
   cd "$srcdir"
 
-  install -dm755 "${pkgdir}/usr/sahre/${_pkgname}"
+  install -dm755 "${pkgdir}/usr/share/${_pkgname}"
   install -Dm755 "launcher.sh" "${pkgdir}/usr/bin/paceman"
   install -Dm755 "paceman-tracker-${pkgver}.jar" "${pkgdir}/usr/share/${_pkgname}/paceman.jar"
   install -Dm755 "paceman.desktop" "${pkgdir}/usr/share/applications/paceman.desktop"
