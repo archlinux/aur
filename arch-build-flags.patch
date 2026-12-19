@@ -1,0 +1,36 @@
+Keep extension sources relative for setuptools and honor distribution build flags.
+
+--- a/setup.py
++++ b/setup.py
+@@ -3,7 +3,7 @@
+ # Available at setup time due to pyproject.toml
+ from setuptools import setup, Extension
+ 
+-_DIR = Path(__file__).parent
++_DIR = Path(".")
+ _MICROVAD_DIR = _DIR / "micro_vad"
+ _FRONTEND_DIR = (
+     _MICROVAD_DIR / "tensorflow" / "lite" / "experimental" / "microfrontend" / "lib"
+@@ -38,19 +38,9 @@
+ sources.append(_KISSFFT_DIR / "kiss_fft.cc")
+ sources.append(_KISSFFT_DIR / "tools" / "kiss_fftr.cc")
+ 
+-# Portability-neutral codegen optimizations only.
+-# These change how baseline instructions are scheduled/inlined; they do NOT
+-# raise the instruction-set floor (no -march/-mtune), so wheels keep running
+-# on the widest range of CPUs. -ffast-math is intentionally omitted: without
+-# it, -O3 output is bit-identical to -O2 (no FP reduction reordering).
+-flags = [
+-    "-DFIXED_POINT=16",
+-    "-O3",
+-    "-funroll-loops",
+-    "-fno-math-errno",
+-    "-flto",
+-]
+-link_flags = ["-flto", "-s"]
++# Respect distribution compiler, LTO and strip settings.
++flags = ["-DFIXED_POINT=16"]
++link_flags = []
+ ext_modules = [
+     Extension(
+         name="micro_vad_cpp",
