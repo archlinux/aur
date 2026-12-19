@@ -3,6 +3,7 @@ pkgbase = strm
 	pkgver = 1
 	pkgrel = 2
 	url = https://github.com/strumati/strm-cli
+	install = strm.install
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0
