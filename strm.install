@@ -1,0 +1,7 @@
+post_install() {
+    chown -R 1000:1000 /usr/share/strm-cli/
+}
+
+post_upgrade() {
+    chown -R 1000:1000 /usr/share/strm-cli/
+}

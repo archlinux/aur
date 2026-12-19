@@ -10,6 +10,7 @@ depends=('nodejs')
 makedepends=('git' 'gcc')
 provides=('strm-cli')
 conflicts=('strm-cli')
+install=strm.install
 
 source=("git+https://github.com/strumati/strm-cli.git")
 sha256sums=('SKIP')
