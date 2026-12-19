@@ -1,0 +1,20 @@
+pkgbase = libunilog
+	pkgdesc = Unified logging and structured error library for Vitis AI
+	pkgver = 5.0.0
+	pkgrel = 1
+	url = https://github.com/Xilinx/Vitis-AI
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = python
+	makedepends = boost
+	depends = google-glog
+	depends = boost-libs
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	source = libunilog-77cb9e6ad6749de55cf6de8d4959b1cb4b27020e.tar.gz::https://github.com/Xilinx/Vitis-AI/archive/77cb9e6ad6749de55cf6de8d4959b1cb4b27020e.tar.gz
+	sha256sums = dbea6bd955ac7bd9ada3c6bd8ed1f3f27d5229607bc646548273caf926bd5760
+
+pkgname = libunilog
