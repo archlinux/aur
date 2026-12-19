@@ -1,0 +1,34 @@
+--- a/src/tbprofile.rs
++++ b/src/tbprofile.rs
+@@ -22,6 +22,9 @@
+     ".thunderbird",
+     #[cfg(not(any(windows, target_os = "macos")))]
+     ".mozilla-thunderbird",
++    // XDG default, if XDG_CONFIG_HOME is not set.
++    #[cfg(not(any(windows, target_os = "macos")))]
++    ".config/thunderbird",
+ 
+     // macOS: prefix with $HOME.
+     #[cfg(target_os = "macos")]
+@@ -214,7 +217,21 @@
+             }
+         }
+ 
++        // Unlike the entries in PROFILES_INI, this is an absolute path.
++        // It can be handled the same way below, because PathBuf::push
++        // replaces the whole path (here: $HOME) if its argument is
++        // absolute.
++        let xdg_config = if cfg!(any(windows, target_os = "macos")) {
++            None
++        } else {
++            std::env::var_os("XDG_CONFIG_HOME")
++                .map(PathBuf::from)
++                .filter(|dir| dir.is_absolute())
++                .map(|dir| dir.join("thunderbird"))
++        };
++
+         let dirs: Vec<_> = PROFILES_INI.iter().map(PathBuf::from)
++            .chain(xdg_config)
+             .flat_map(|suffix| -> Box<dyn Iterator<Item = PathBuf>>
+         {
+             let mut profiles_ini = base.clone();
