@@ -2,16 +2,16 @@
 
 pkgname=slskd
 pkgver=0.26.2
-pkgrel=4
+pkgrel=5
 pkgdesc='A modern client-server application for the Soulseek file sharing network'
 url='https://github.com/slskd/slskd'
 arch=('x86_64' 'aarch64' 'armv7h')
 license=('AGPL3')
 depends=(
-	'aspnet-runtime'
+	'aspnet-runtime-10.0'
 )
 makedepends=(
-	'dotnet-sdk'
+	'dotnet-sdk-10.0'
 	'nodejs'
 	'npm'
 	'git'
@@ -32,6 +32,19 @@ sha256sums=('6ce85d49cc6cae4864e1e048079c633c99fd1f1c182b7e901e041d40b1207ac6'
 			'SKIP'
 			'SKIP'
 )
+
+prepare() {
+	cd "$srcdir/$pkgname-$pkgver/src/slskd"
+
+	cat > global.json <<EOF
+{
+  "sdk": {
+    "version": "10.0.100",
+    "rollForward": "latestFeature"
+  }
+}
+EOF
+}
 
 build() {
 	cd "$srcdir/$pkgname-$pkgver"
@@ -55,6 +68,7 @@ build() {
 		*) error "Unsupported architecture: $arch"; return 1 ;;
 	esac
 
+	export DOTNET_CLI_TELEMETRY_OPTOUT=1
 	dotnet publish \
 		   --configuration Release \
 		   --runtime "$rid" \
