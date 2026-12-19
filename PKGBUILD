@@ -10,32 +10,32 @@
 _pkgname=RadianceOpenCast
 pkgname=radiance-inference-opencast
 pkgver=6.5.0
-pkgrel=1
+pkgrel=2
 pkgdesc="OpenCast CAST-v6.5 kernel plugin for radiance-inference (geodesic steering, multi-prototype token gates, .ocast v1/v2)"
 arch=('x86_64')
 url="https://github.com/Code000-211/RadianceOpenCast"
 license=('Apache-2.0')
 # HARD PIN: radiance's plugin loader compares rad_plugin_abi_version against its own
 # (core/plugin/loader.cpp: "plugin '%s' was built against ABI version %u; this engine is
-# version %u -- refused"). radiance 2.10.1 is ABI 51 (abi/rad_abi.h RAD_ABI_VERSION 51u)
+# version %u -- refused"). radiance 2.11.0 is ABI 52 (abi/rad_abi.h RAD_ABI_VERSION 52u)
 # and this .so is compiled against /usr/include/radiance at BUILD time, so it is only
-# valid for ABI-51 engines. The related silent failure mode: a build where HIP/ROCm is
+# valid for ABI-52 engines. The related silent failure mode: a build where HIP/ROCm is
 # not found produces a host-only opencast.so that installs and loads fine but whose
 # reference kernels are refused for serving -- so the HIP toolchain is a makedepends,
 # and check() runs the ABI/dlopen test. When radiance bumps RAD_ABI_VERSION, rebuild
 # this package against the new headers and bump the pin; do NOT widen it.
 # The pin is an exact pkgver match, pkgrel-insensitive (alpm compares epoch:pkgver for
-# the '=' modifier), so it is satisfied by 2.10.1-1 and 2.10.1-2 alike -- verified with
-# `pacman -T 'radiance-inference=2.10.1'` against a 2.10.1-2 install.
+# the '=' modifier), so it is satisfied by 2.11.0-1 and 2.11.0-2 alike -- verified with
+# `pacman -T 'radiance-inference=2.11.0'` against a 2.11.0-1 install.
 # The engine is also a BUILD-time requirement: find_package(radiance) reads
 # /usr/lib/cmake/radiance and the headers under /usr/include/radiance, so it is listed in
 # makedepends as well as depends. makepkg -s resolves both arrays, but a build env seeded
 # from makedepends only (mkarchroot -m, CI images) would otherwise fail at configure.
 # AUR-dep-on-AUR: radiance-inference is itself an AUR package, so a clean-chroot builder
 # builds the engine first and serves it from its own local repo; carrying the same
-# =2.10.1 pin in both arrays keeps the ABI-51 contract honest on both sides.
-depends=('radiance-inference=2.10.1' 'python')
-makedepends=('radiance-inference=2.10.1' 'cmake' 'ninja' 'rocm-hip-sdk')
+# =2.11.0 pin in both arrays keeps the ABI-52 contract honest on both sides.
+depends=('radiance-inference=2.11.0' 'python')
+makedepends=('radiance-inference=2.11.0' 'cmake' 'ninja' 'rocm-hip-sdk')
 # HIP objects + gcc LTO link silently drops the plugin's exported symbols
 # (same stance as the radiance-inference PKGBUILD itself).
 options=('!lto')
