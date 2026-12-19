@@ -1,7 +1,7 @@
 # Maintainer: Smoolak <smoolak@gmail.com>
 
 pkgname=python-crewai-cli
-pkgver=1.15.53
+pkgver=1.15.54
 pkgrel=1
 pkgdesc="CLI for CrewAI: scaffold, run, deploy and manage AI agent crews"
 arch=('any')
@@ -36,7 +36,7 @@ checkdepends=('python-pytest')
 _archive="crewAI-$pkgver"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz"
         textual-runtime.patch check-textual-runtime.py)
-sha256sums=('9922569caee901b0758e1314517e45fd1a76e39c4f2abb7713c7f72058fcafea'
+sha256sums=('f1998313a175330d63163e0c4dd5c4dbd2186efaa9864d8a52545102d66f056e'
             '68b672b81a8dcd870fc3b36df04b02b34e8d4b6dc6be7350a3935d2b7b21ba03'
             'fa7e5b5bbd68aebaa49fc2dd15d731c467a2adc46a4ca2bd17fda47400ea8585')
 
