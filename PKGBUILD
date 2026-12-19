@@ -4,7 +4,7 @@
 pkgname=openspace-git
 _pkgname=OpenSpace
 _vcpkg_commit='04a9d8e5212d01ee1dd9478eadd9caade4f8b0d4'
-pkgver=v0.20.0.1089.g924e0fb1f6
+pkgver=v0.20.0.1274.g471464b380
 pkgrel=1
 pkgdesc="OpenSpace is an open source, non-commercial, and freely available interactive data visualization software designed to visualize the entire known universe and portray our ongoing efforts to investigate the cosmos"
 arch=('x86_64')
@@ -17,14 +17,12 @@ source=("git+https://github.com/OpenSpace/OpenSpace.git#branch=master"
 	"vcpkg-${_vcpkg_commit}.tar.gz::https://github.com/microsoft/vcpkg/archive/${_vcpkg_commit}.tar.gz"
 	"open-space"
 	"update-cfg.patch"
-	"globebrowsingmodule.patch"
 	"fix-soloud-system-alsa.patch"
 	)
 sha256sums=('SKIP'
 			'SKIP' # vcpkg archive pinned to _vcpkg_commit
 			48f9ad3ab1ffc9ef6172cdba1b7bf1d0c36127723d3e73bb7beb273f1d0a54af
 		    776d986d6592fbedddaaa79385d3e42b39e1bd1ae9480404559410bcc930c963
-		    608d02fe1828d5bdc9f5cf20b02d1294b216212ccf0402b4922eacdade1e1088
 		    81a96d64d2ba2eb5f50d184af23d64ac389418912320265e6f3f593625c5ca6e
 		    )
 
