@@ -1,7 +1,7 @@
 # Maintainer: Sebastian Kunze <mail at sebastiankunze dot de>
 
 pkgname=tfswitch
-pkgver=1.21.0
+pkgver=1.22.0
 pkgrel=1
 pkgdesc='A command line tool to switch between different versions of terraform.'
 arch=('x86_64')
@@ -9,7 +9,7 @@ url='https://github.com/warrensbox/terraform-switcher'
 license=('MIT')
 makedepends=('go')
 source=("$url/archive/v$pkgver.tar.gz")
-sha256sums=('d439d200b2ba3c2477da073a1de6e8103efb8740cdab9d7eb0ec5c70dc697a56')
+sha256sums=('1d3dad0361b2b824a56f11956f9f7c8791aecaa8123285b70a8af9533e74f297')
 
 build() {
   cd "terraform-switcher-$pkgver"

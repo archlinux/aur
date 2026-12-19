@@ -1,12 +1,12 @@
 pkgbase = tfswitch
 	pkgdesc = A command line tool to switch between different versions of terraform.
-	pkgver = 1.21.0
+	pkgver = 1.22.0
 	pkgrel = 1
 	url = https://github.com/warrensbox/terraform-switcher
 	arch = x86_64
 	license = MIT
 	makedepends = go
-	source = https://github.com/warrensbox/terraform-switcher/archive/v1.21.0.tar.gz
-	sha256sums = d439d200b2ba3c2477da073a1de6e8103efb8740cdab9d7eb0ec5c70dc697a56
+	source = https://github.com/warrensbox/terraform-switcher/archive/v1.22.0.tar.gz
+	sha256sums = 1d3dad0361b2b824a56f11956f9f7c8791aecaa8123285b70a8af9533e74f297
 
 pkgname = tfswitch
