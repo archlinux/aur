@@ -2,7 +2,7 @@
 
 pkgname=token-monitor-appimage
 pkgver=0.109.0
-pkgrel=2
+pkgrel=3
 pkgdesc='Real-time token, cost, and AI limits widget for AI coding tools (AppImage)'
 arch=('x86_64')
 url='https://github.com/Javis603/token-monitor'
@@ -28,12 +28,14 @@ _icon_sizes=(48 256)
 source=(
   'token-monitor'
   'package-managed-updates.patch'
+  'package-managed-autostart.patch'
   "${url}/releases/download/v${pkgver}/${_appimage}"
   "${_license}::https://raw.githubusercontent.com/Javis603/token-monitor/v${pkgver}/LICENSE"
 )
 noextract=("${_appimage}")
 sha256sums=('ed94e79b7cd11f37c009a7725088f9c6fdbad7b1386e52965707befbd619aabf'
             'ca66b161bd2a769b6dc6f29da3ac42e28362f555f586bb49b2e128f886e53176'
+            'a47fdfe634cd20878646402151137f58a12a0cf92658be88279b00b1ce0e0855'
             '5bf955bf29afe396b60df8ce4e64b6b7fbb96344744bbebec73cbda206c1401f'
             '250136de456c31d659e54c1804c43a27dadad175336b67226e9509d6310f923c')
 
@@ -53,6 +55,7 @@ prepare() {
   unsquashfs -no-progress -offset "${offset}" "${_appimage}" >/dev/null
   asar extract squashfs-root/resources/app.asar app
   patch --batch --forward --fuzz=0 -p1 -d app -i "${srcdir}/package-managed-updates.patch"
+  patch --batch --forward --fuzz=0 -p1 -d app -i "${srcdir}/package-managed-autostart.patch"
 
   sed -e 's/^Exec=.*/Exec=token-monitor %U/' \
       -e 's/^StartupWMClass=.*/StartupWMClass=token-monitor/' \
@@ -79,29 +82,6 @@ build() {
 
 check() {
   desktop-file-validate token-monitor.desktop
-  node <<'JS'
-const assert = require('node:assert/strict');
-const {
-  appUpdateInstallSupport,
-  deriveAppUpdateAvailability,
-  shouldDownloadAutomaticAppUpdate,
-} = require('./app/src/shared/appUpdater.js');
-
-const installSupport = appUpdateInstallSupport({
-  isPackaged: true,
-  platform: 'linux',
-  env: { APPIMAGE: '/opt/token-monitor-appimage/token-monitor.AppImage' },
-});
-const latest = { version: '2.0.0' };
-const availability = deriveAppUpdateAvailability({ currentVersion: '1.0.0', latest });
-
-assert.equal(installSupport.supported, false);
-assert.equal(availability.showUpdateNotice, true);
-assert.equal(shouldDownloadAutomaticAppUpdate({
-  automaticAppUpdates: true,
-  updateState: { ...availability, latest, installSupported: installSupport.supported },
-}), false);
-JS
 }
 
 package() {

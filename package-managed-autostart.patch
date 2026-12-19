@@ -1,0 +1,50 @@
+--- a/src/electron/linuxAutostart.js
++++ b/src/electron/linuxAutostart.js
+@@ -2,14 +2,15 @@
+
+ // Linux "start at login" for AppImage builds. Electron's app.setLoginItemSettings
+ // is a no-op on Linux, so we manage an XDG autostart entry ourselves:
+-// ~/.config/autostart/token-monitor.desktop pointing Exec= at $APPIMAGE
+-// (the absolute path the AppImage runtime exports for the running image).
++// ~/.config/autostart/token-monitor.desktop.
+
+ const fs = require('fs');
+ const os = require('os');
+ const path = require('path');
+
+ const DESKTOP_FILE_NAME = 'token-monitor.desktop';
++const PACKAGE_APPIMAGE = '/opt/token-monitor-appimage/token-monitor.AppImage';
++const PACKAGE_LAUNCHER = '/usr/bin/token-monitor';
+
+ function autostartSupported({ platform = process.platform, env = process.env } = {}) {
+   return platform === 'linux' && Boolean(env.APPIMAGE);
+@@ -31,11 +32,13 @@
+ }
+
+ function desktopFileContents(appImagePath) {
++  const packageManaged = appImagePath === PACKAGE_APPIMAGE;
+   return [
+     '[Desktop Entry]',
+     'Type=Application',
+     'Name=Token Monitor',
+-    `Exec=${quoteExecArgument(appImagePath)}`,
++    `Exec=${quoteExecArgument(packageManaged ? PACKAGE_LAUNCHER : appImagePath)}`,
++    ...(packageManaged ? [`TryExec=${PACKAGE_LAUNCHER}`, 'Icon=token-monitor'] : []),
+     'X-GNOME-Autostart-enabled=true',
+     ''
+   ].join('\n');
+@@ -46,8 +49,12 @@
+   if (!env.APPIMAGE) return false;
+   try {
+     const contents = fs.readFileSync(desktopFilePath({ env }), 'utf8');
+-    const execLine = contents.split(/\r?\n/).find((line) => line.startsWith('Exec='));
+-    return execLine === `Exec=${quoteExecArgument(env.APPIMAGE)}`;
++    const lines = contents.split(/\r?\n/);
++    if (lines.some((line) => /^(Hidden\s*=\s*true|X-GNOME-Autostart-enabled\s*=\s*false)\s*$/.test(line))) return false;
++    const execLine = lines.find((line) => line.startsWith('Exec='));
++    // Keep entries that already point directly to the installed AppImage working.
++    return execLine === `Exec=${quoteExecArgument(env.APPIMAGE)}` ||
++      (env.APPIMAGE === PACKAGE_APPIMAGE && execLine === `Exec=${quoteExecArgument(PACKAGE_LAUNCHER)}`);
+   }
+   catch (_) { return false; }
+ }
