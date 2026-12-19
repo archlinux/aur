@@ -1,6 +1,6 @@
 pkgbase = pureref
 	pkgdesc = Reference Image Viewer
-	pkgver = 2.1.4
+	pkgver = 2.1.5
 	pkgrel = 1
 	url = http://www.pureref.com
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = pureref
 	depends = fuse2
 	options = !debug
 	options = !strip
-	source = pureref-2.1.4.deb::https://www.pureref.com/files/build.php?build=LINUX64.deb&version=2.1.4&downloadKey=%2F8kzznHx6jCT1nsAMBwJXQ%3D%3D
-	b2sums = b4ad2604118f03b16f91e5db4f287432561ff153bc4862734220ea534a7a51a4edce6087efcd73f11b5d120a7d621af5b7c11f019541e85cd2b9902c0ee994fc
+	source = pureref-2.1.5.deb::https://www.pureref.com/files/build.php?build=LINUX64.deb&version=2.1.5&downloadKey=L7D3Xnw4jXE2ywjJIytGXg%3D%3D
+	b2sums = 2b3eca567b6ac981d007f8f9b1026b8674c8bb5315508c38ca4aefcf3f2ab34b2463ff81187e5be4d7df7595ae4d0626e8a1fb86c7a65d02be6e2c7bce33ba79
 
 pkgname = pureref
