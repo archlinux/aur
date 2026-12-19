@@ -6,7 +6,7 @@
 # stay identical to packaging/aur/cordial/PKGBUILD.
 
 pkgname=cordial-git
-pkgver=0.35.3.r19.g82b4a28
+pkgver=0.35.4.r13.g7ec7c05
 pkgrel=1
 pkgdesc="Run Roblox's official Android build natively (downloaded on first run)"
 arch=('x86_64')
@@ -28,7 +28,6 @@ depends=(
   # Found with dlopen or dlsym at run time, so namcap cannot see them.
   'fontconfig'
   'libglvnd'
-  'libpipewire'
   'libxkbcommon'
   'vulkan-icd-loader'
   'wayland'
@@ -46,6 +45,7 @@ makedepends=(
   # Headers for the audio backends. Without them the build still succeeds, with
   # that backend compiled out and no sound from it.
   'alsa-lib'
+  'libpipewire'
   'libpulse'
 )
 # deno runs the plugin tests, which skip themselves without it. The rest are for
@@ -61,8 +61,8 @@ optdepends=(
   'android-tools: copy the Quest build off a headset for Play in VR'
   'bubblewrap: kernel sandbox for plugins'
   'deno: run plugins, which are all off until you allow one'
-  'ffmpeg: gameplay recording'
   'gamemode: performance CPU governor while playing'
+  'libpipewire: sound through PipeWire'
   'libpulse: sound through PulseAudio'
   'libx11: X11 session support'
   'libxinerama: choose a monitor under X11'
