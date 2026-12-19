@@ -1,8 +1,8 @@
 # Maintainer: Timur Bagautdinov <mr.bagautdinov14 at gmail dot com>
 
 pkgname="meitou-launcher"
-pkgver=1.26.2
-pkgrel=2
+pkgver=1.27.0
+pkgrel=1
 pkgdesc="Launcher for open-source reimplementation of the Kenshi engine in C# / .NET 11 using a custom Vulkan renderer. Needs your own copy of Kenshi."
 url="https://github.com/VlcekM/MeitouClient"
 license=("GPL-3.0-or-later")
@@ -17,7 +17,7 @@ source=(
     "MeitouLauncher.desktop"
 )
 sha256sums=(
-    "6c960af7b369b7f5b3efe5ec05f0e4ca6bb827f8f58ea7d50419978fd811e9e7"
+    "91a27e0f9e88a4258a7710648bda30b7168678ca28c8dac1d2d8424b4ae03683"
     "8b2414ef56db5879c89c37a9ff20d7e9b2a2c4f7ae937d52db34a26f48205b64"
 )
 
