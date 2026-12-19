@@ -1,0 +1,4 @@
+[tree-sitter-d2]
+source = "git"
+git = "https://github.com/ravsii/tree-sitter-d2.git"
+prefix = "v"

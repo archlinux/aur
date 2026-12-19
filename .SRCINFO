@@ -1,16 +1,17 @@
 pkgbase = tree-sitter-d2
 	pkgdesc = Tree Sitter grammar for d2lang
-	pkgver = 0.7.2
-	pkgrel = 2
+	pkgver = 0.11.0
+	pkgrel = 1
 	url = https://github.com/ravsii/tree-sitter-d2
 	arch = x86_64
 	license = MIT
 	checkdepends = tree-sitter-cli
 	makedepends = tree-sitter-cli
+	makedepends = nodejs
 	depends = glibc
 	depends = tree-sitter
-	source = tree-sitter-d2-0.7.2.tar.gz::https://github.com/ravsii/tree-sitter-d2/archive/refs/tags/v0.7.2.tar.gz
-	sha256sums = 7df50a08ca19b20ee11843b1842b615f3a907182f7e38a5b2ff73e85260ab8bd
+	source = tree-sitter-d2-0.11.0.tar.gz::https://github.com/ravsii/tree-sitter-d2/archive/refs/tags/v0.11.0.tar.gz
+	sha256sums = 32f7ce5d0cf130d3788c603376ef912d1dec39d6afeac33a236249243d8f4929
 
 pkgname = tree-sitter-d2
 
