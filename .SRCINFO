@@ -1,0 +1,17 @@
+pkgbase = adept-math
+	pkgdesc = Automatic differentiation and array library for C++
+	pkgver = 2.1.3
+	pkgrel = 1
+	url = https://github.com/rjhogan/Adept-2
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = gcc-fortran
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = blas
+	depends = lapack
+	source = adept-math-2.1.3.tar.gz::https://github.com/rjhogan/Adept-2/archive/refs/tags/v2.1.3.tar.gz
+	sha256sums = 7a982e537db456df90a32d81b95d40cb69448fb41f78ca0f678f51e35d68118b
+
+pkgname = adept-math
