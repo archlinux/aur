@@ -7,7 +7,7 @@ _archive_suffix=cli
 pkgname=${_pkgname}-bin
 pkgdesc="A fast, configurable and intuitive fuzzy searcher"
 
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 _pkgvername=v${pkgver}
 
@@ -31,8 +31,8 @@ source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.txz::${url}/releases/download/
 sha256sums=('cd3bce9ea4203857df2ae6230cfb8167958deb33da0c1143cbc6aa2d2198d86b'
             '3b8d16373a6cff0f012fef7213b72d0417816b89b32ddf990936d276b640663c'
             'de1498f0bbc93466da8b116bd40c52c76c19fd26b40fc073891a123682cb41b6')
-sha256sums_x86_64=('588c915d2cdcf08d321c12da5ef04caa549511df01820c23f0c93b796c28e31d')
-sha256sums_aarch64=('8d9ff2acfc080f88756500751caa4ad0323e83ab1f54cc713ff20b64f82bbbea')
+sha256sums_x86_64=('ab1ea071201d3a9a92bd6d998d9f949cecc581d97e22fec2fbce0bd8ceb47a94')
+sha256sums_aarch64=('d106175029f8973ad47ca9909dc234554343e39557af1bc86629d08a024760e5')
 
 
 case ${CARCH} in
