@@ -2,9 +2,9 @@
 
 pkgname=python-unsloth
 _pkgname=unsloth
-pkgver=2026.12.11
-# Pin the commit that introduces version 2026.12.11 in unsloth/_version.py.
-_commit=27de285ee1d88e44af09d4ed0c5a764993800d72
+pkgver=2026.12.13
+# Pin the commit that introduces version 2026.12.13 in unsloth/_version.py.
+_commit=1abca749e38e35fbded4a576ace9cd7dd2e6b3a2
 _source="${_pkgname}-${_commit}"
 pkgrel=1
 pkgdesc="2-5x faster LLM fine-tuning with 70% less memory"
@@ -21,7 +21,7 @@ depends=(
     'glibc'
     'gcc-libs'
     'python'
-    'python-unsloth-zoo>=2026.12.9'
+    'python-unsloth-zoo>=2026.12.10'
     'python-pytorch>=2.4'
     'python-pytorch<2.16'
     'python-torchvision'
@@ -200,7 +200,7 @@ source=(
     'oxc-notice-c71d239df91726fc519c.txt::https://raw.githubusercontent.com/cloudwego/sonic-rs/41ae6e8a5962da26eab34432d1412f35ea6d199e/licenses/LICENSE-sonic'
 )
 sha256sums=(
-    'cc91f552659955034548cb4e1b64627a2542052337671f650d84fff47c0e1767'
+    '1da5ffa034dd9d1df1177ba51d895a861afb980722ff48798edae924bd0f31ee'
     '25fd9c2f251904b0ff5547c3b6023b22295028ebb33d436f2070dc395965fe1a'
     '7a6a453af08875e984ef1addb673122b0232bf3979c282435a96111e1183aa3f'
     '6f76ab18ae09ee637f89058bedafcf3c031f31e289922e78e23d83af9c3b4fba'
