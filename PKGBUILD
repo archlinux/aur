@@ -1,13 +1,13 @@
 # Maintainer: Deposite Pirate <dpirate at metalpunks dot info>
 #
-# Upstream: https://git.metalpunks.info/arch-ports
+# Upstream: https://codeberg.org/dptpirate/arch-ports
 #
 # vim: ts=2 sw=2
 
 _pkgname=youtube
 pkgname=youtubedr
-pkgver=2.10.6
-pkgrel=2
+pkgver=2.10.8
+pkgrel=1
 pkgdesc="Download YouTube videos"
 arch=('x86_64' 'aarch64' 'i686' 'armv7h')
 url='https://github.com/kkdai/youtube'
