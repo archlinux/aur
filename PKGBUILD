@@ -1,7 +1,7 @@
 # Maintainer: Paseo Bun contributors
 pkgname=paseo-bun
 pkgver=0.21.6
-pkgrel=1
+pkgrel=2
 pkgdesc='Paseo desktop and daemon with native Bun AOT, Elysia, Tauri v2 and UI performance patches'
 arch=('x86_64')
 url='https://github.com/maci0/paseo-bun'
@@ -11,7 +11,7 @@ makedepends=('bun' 'nodejs>=24' 'npm' 'rust' 'pkgconf')
 optdepends=('openssh: SSH connections and Git remotes')
 conflicts=('paseo-bun-bin')
 options=('!strip' '!debug')
-_commit=fbbcefffcb4111dd96d048e23bacfdaf4ea3c82a
+_commit=59eda79eb311294fb60e1906899517573e3055bd
 source=("paseo-bun-source::git+https://github.com/maci0/paseo.git#commit=${_commit}")
 sha256sums=('SKIP')
 
@@ -20,7 +20,7 @@ prepare() {
   local _help
   _help=$(bun compile --help 2>&1) || _help=''
   if [[ $_help != *'--aot-allow-code-from-disk'* ]]; then
-    printf '%s\n' 'An AOT-capable Bun compiler must be first in PATH (see docs/bun.md).' >&2
+    printf '%s\n' 'Bun 1.5.0 or later must be first in PATH (see docs/bun.md).' >&2
     return 1
   fi
   npm ci --ignore-scripts --no-audit --no-fund
