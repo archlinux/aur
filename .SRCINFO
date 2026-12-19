@@ -1,6 +1,6 @@
 pkgbase = python-tinytag
 	pkgdesc = Read music meta data and length of MP3, OGG, FLAC and Wave files
-	pkgver = 2.3.2
+	pkgver = 2.3.4
 	pkgrel = 1
 	url = https://pypi.python.org/pypi/tinytag/
 	arch = any
@@ -11,7 +11,7 @@ pkgbase = python-tinytag
 	makedepends = python-wheel
 	makedepends = python-flit-core>=3.2.0-1
 	depends = python>=3.7.0-1
-	source = https://github.com/devsnd/tinytag/archive/2.3.2.tar.gz
-	sha256sums = 9712c0b7560df5905c12ceab676ec216f09cc18fd3485f33dd4ed85acea7d609
+	source = https://github.com/devsnd/tinytag/archive/2.3.4.tar.gz
+	sha256sums = 6242169512dd1881d2ad43d8b5cc29d2194bd0e1349959f1e69f68435d45f289
 
 pkgname = python-tinytag
