@@ -11,8 +11,7 @@ depends=(
   'ffmpeg4.4'
   'lttng-ust2.12')
 makedepends=(
-  'dotnet-sdk-bin<=12.0.0' # here is a sdk without dotnet version desc，it will be denger，but now is no more select
-  'dotnet-sdk-bin>=11.0.0'
+  'dotnet-sdk-11.0'
   'git'
   'python')
 source=(
