@@ -6,8 +6,8 @@ pkgbase=xorg-server-phoenix
 pkgname=('xorg-server-phoenix' 'xorg-server-xephyr-phoenix' 'xorg-server-xvfb-phoenix' 'xorg-server-xnest-phoenix'
          'xorg-server-common-phoenix' 'xorg-server-devel-phoenix' 'xorg-server-src-phoenix')
 pkgver=26.1.99.1
-pkgrel=22
-_commit=86b61e44a5cb102174bc62e08ec58ba59fb7709d
+pkgrel=23
+_commit=995682bc832756594074d84e734d8dd8b4deec24
 _srcname=xserver-${_commit}
 _upstreamname=xorg-server
 arch=('x86_64')
@@ -39,7 +39,7 @@ source=(${_upstreamname}-${_commit}.tar.gz::https://github.com/dec05eba/xserver/
         xvfb-run # with updates from FC master
         xvfb-run.1
 )
-sha512sums=('ac7d8ca4cae129323c90d7876240e8b3526838cf9e8d54c036f772337cbc191e5f6baf8f79e4691911d5705ddd5ac5766327b0213038e0d0a9d562125fcab04d'
+sha512sums=('753195983e64ec8aebcdd657e65433c4655b73323399c99c78475fb76011f9224c7f9b985686334d02137ea79628b88cb1769986baaf476b7f35043dff899a88'
             '672375cb5028ba9cda286e317d17bd8c9a9039483e7f79c21f223fd08ba07655729e9f59a082f4b8f5d8de45a77a9e9affce1002fb8c6657e26ef1a490654e49'
             'de5e2cb3c6825e6cf1f07ca0d52423e17f34d70ec7935e9dd24be5fb9883bf1e03b50ff584931bd3b41095c510ab2aa44d2573fd5feaebdcb59363b65607ff22')
 
