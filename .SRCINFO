@@ -1,6 +1,6 @@
 pkgbase = shiorii-bin
 	pkgdesc = Modern offline-first eBook library manager built with Tauri, React, and Rust
-	pkgver = 1.0.44
+	pkgver = 1.0.45
 	pkgrel = 1
 	url = https://github.com/vinayydv3695/Shiori-releases
 	arch = x86_64
@@ -27,7 +27,7 @@ pkgbase = shiorii-bin
 	conflicts = shiori-rin-bin
 	conflicts = shiori-ebook
 	conflicts = shiori-ebook-bin
-	source = Shiori_1.0.44_linux_amd64.tar.gz::https://github.com/vinayydv3695/Shiori-releases/releases/download/v1.0.44/Shiori_1.0.44_linux_amd64.tar.gz
-	sha256sums = 6952e72661f2cc045115a9687282b9b9beac5f671e863aef9beab88836e1c551
+	source = Shiori_1.0.45_linux_amd64.tar.gz::https://github.com/vinayydv3695/Shiori-releases/releases/download/v1.0.45/Shiori_1.0.45_linux_amd64.tar.gz
+	sha256sums = 319f686cb48d4895a8dfb8e84e454888cae938eab47de918403d752ddc1930ae
 
 pkgname = shiorii-bin
