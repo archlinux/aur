@@ -3,7 +3,7 @@
 
 pkgname=wolfssl-jni
 _pkgname="${pkgname%-jni}"
-pkgver=5.9.4
+pkgver=5.9.6
 pkgrel=1
 pkgdesc='Lightweight, portable, C-language-based SSL/TLS library (with jni support)'
 arch=(x86_64 aarch64 armv7h)
@@ -22,7 +22,7 @@ conflicts=(wolfssl)
 source=(
   ${pkgname}-${pkgver}-stable.tar.gz::https://github.com/${_pkgname}/${_pkgname}/archive/refs/tags/v${pkgver}-stable.tar.gz
 )
-sha256sums=('7256bfc89b183a75183806c7debfa203443873b0b4a562e1b80d68e01b45ac57')
+sha256sums=('e22c032dd03c637f27907b56284d5f17cd3d811ec149fe25cefc6909179a56a2')
 validpgpkeys=(
   A2A48E7BCB96C5BECB987314EBC80E415CA29677 # wolfSSL <secure@wolfssl.com>
 )
