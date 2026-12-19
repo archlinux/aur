@@ -1,0 +1,19 @@
+pkgbase = uefictl
+	pkgdesc = Show UEFI settings as they appear in the firmware setup menu
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/madmoh/uefictl
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	conflicts = uefictl-git
+	conflicts = uefictl-bin
+	options = !debug
+	options = !lto
+	source = uefictl-0.1.0.tar.gz::https://github.com/madmoh/uefictl/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = bdac7ea66d61e49ef020f883bd6fced9802947090a7884842d9171ad368145fc
+
+pkgname = uefictl
