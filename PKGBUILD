@@ -1,6 +1,6 @@
 # Maintainer: Mohamed Sobh <m@sobh.dev>
 pkgname=upkg
-pkgver=0.2.1 # x-release-please-version
+pkgver=0.3.0 # x-release-please-version
 pkgrel=1
 pkgdesc='One package command and package catalog for Arch, Void, Debian, Fedora, and OpenBSD'
 arch=('any')
@@ -18,7 +18,7 @@ optdepends=(
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
 # The release workflow sets the checksum before publishing to the AUR.
-sha256sums=('2e3a43fb9a7f0dfc5be45b0faa1c39b738c99e8f2e6ea6113ed22272dbdb94a9')
+sha256sums=('7de89ff5a483e61fe06b28b04f2c7e54e00e748f787a610d1f25cca4795a5b49')
 
 check() {
 	cd "$pkgname-$pkgver"
