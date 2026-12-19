@@ -2,8 +2,8 @@
 # Contributor: Slithery <aur [at] slithery [dot] uk>
 
 pkgname=linode-cli
-pkgver=5.70.0
-_pkgver=release-20261028
+pkgver=5.72.0
+_pkgver=release-20261218
 pkgrel=1
 pkgdesc="Linode API wrapper"
 arch=('any')
@@ -24,8 +24,8 @@ install="${pkgname}".install
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/${pkgname%%-*}/${pkgname}/archive/v${pkgver}.tar.gz"
         "${pkgname%%-*}-api-openapi-${_pkgver}.tar.gz::https://github.com/${pkgname%%-*}/${pkgname%%-*}-api-openapi/archive/refs/tags/${_pkgver}.tar.gz")
 noextract=("${pkgname%%-*}-api-openapi-${_pkgver}.tar.gz")
-sha512sums=('2a0cc05c212316ce744064d893460eba04cc86d63f148fccdfcbecbecec146b1ad275e43007dffa731e52a219f21b3162cc5e289f61592a4422cce9af4516ed2'
-            '7abb5b53d96409fae5aabda6b38d9b3ee4d801e6fdafdde56863bd61e8e01a11089c17d2931e52a83eaa1fb2ca28b110bafc045efeb8886131568c15d61bf219')
+sha512sums=('6cf4f22a1dbf09d3fbf4c864edc7810dc61ed3c30538fdc3771c138e25479342c3f4a7789a0673d4144ddfdf4bfa33d20ecc2f659dc55ea6b3e27a163b5e5f77'
+            'bd815efb2495d821757ebbd875d61d07387809988316dee0f1bc41e443cfef489352f6207a883fcae4ceba93264c82284a71ec801f8da351bc06c750d67f2031')
 
 prepare() {
   # Extract API spec
