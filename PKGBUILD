@@ -1,7 +1,7 @@
 # Maintainer: gimgiwer <gimgiwer@gmail.com>
 pkgname=codex-desktop-patcher-bin
 pkgver=2026.12.19
-pkgrel=2
+pkgrel=3
 pkgdesc='ASAR patcher for Linux Codex Desktop (Fast mode and codex-lb dictation)'
 arch=('any')
 url='https://github.com/gimgiwer/codex-desktop-patcher'
@@ -16,7 +16,7 @@ source=(
   "LICENSE::$url/raw/v$pkgver/LICENSE"
 )
 sha256sums=(
-  '36e07da2fe2dba441537523005841ddd8db2cc4fa65177e3f3885e1e7078aee6'
+  'fb6755409c7e6b35045319e2b10242d09b5660ea12365e8a702222103075ac93'
   '05ee0486a81778aebaedb28802b745e685566777ca2f3506af77e612a3746b48'
   'fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0'
 )

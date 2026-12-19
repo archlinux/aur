@@ -1,7 +1,7 @@
 pkgbase = codex-desktop-patcher-bin
 	pkgdesc = ASAR patcher for Linux Codex Desktop (Fast mode and codex-lb dictation)
 	pkgver = 2026.12.19
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/gimgiwer/codex-desktop-patcher
 	install = codex-desktop-patcher-bin.install
 	arch = any
@@ -13,7 +13,7 @@ pkgbase = codex-desktop-patcher-bin
 	source = codex-desktop-patcher-bin-2026.12.19::https://github.com/gimgiwer/codex-desktop-patcher/releases/download/v2026.12.19/codex-desktop-patcher-linux-x86_64
 	source = 95-codex-desktop-patcher.hook::https://github.com/gimgiwer/codex-desktop-patcher/raw/v2026.12.19/hooks/95-codex-desktop-patcher.hook
 	source = LICENSE::https://github.com/gimgiwer/codex-desktop-patcher/raw/v2026.12.19/LICENSE
-	sha256sums = 36e07da2fe2dba441537523005841ddd8db2cc4fa65177e3f3885e1e7078aee6
+	sha256sums = fb6755409c7e6b35045319e2b10242d09b5660ea12365e8a702222103075ac93
 	sha256sums = 05ee0486a81778aebaedb28802b745e685566777ca2f3506af77e612a3746b48
 	sha256sums = fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0
 
