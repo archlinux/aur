@@ -1,21 +1,21 @@
 pkgbase = rigwatch-bin
 	pkgdesc = Live terminal dashboard for CPU, GPU, RAM and disk on your servers, over SSH
-	pkgver = 0.0.22
+	pkgver = 0.0.23
 	pkgrel = 1
 	url = https://github.com/allisonhere/rigwatch
 	arch = x86_64
 	arch = aarch64
 	license = MIT
-	provides = rigwatch=0.0.22
+	provides = rigwatch=0.0.23
 	conflicts = rigwatch
 	conflicts = rigwatch-git
 	options = !strip
 	options = !debug
-	source = LICENSE-0.0.22::https://github.com/allisonhere/rigwatch/raw/v0.0.22/LICENSE
+	source = LICENSE-0.0.23::https://github.com/allisonhere/rigwatch/raw/v0.0.23/LICENSE
 	sha256sums = 562ddc22d91b96be9f67019b365a7f1e705a305c1749660f92b5502d75f72c2b
-	source_x86_64 = rigwatch-bin-0.0.22-x86_64.tar.gz::https://github.com/allisonhere/rigwatch/releases/download/v0.0.22/rigwatch-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 3831e69cac97ac2b55d33a560993b8353f7792814ede623435c71049e8284eed
-	source_aarch64 = rigwatch-bin-0.0.22-aarch64.tar.gz::https://github.com/allisonhere/rigwatch/releases/download/v0.0.22/rigwatch-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 31aa9ef7f251dfa4d5228e6d4e9d29cc79f1403e300feb8a3493ad17dd453674
+	source_x86_64 = rigwatch-bin-0.0.23-x86_64.tar.gz::https://github.com/allisonhere/rigwatch/releases/download/v0.0.23/rigwatch-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 74f0f5619dcf53f6c1b6c144d9c65ba287a1fbe129eea7c6e9d95e565517f471
+	source_aarch64 = rigwatch-bin-0.0.23-aarch64.tar.gz::https://github.com/allisonhere/rigwatch/releases/download/v0.0.23/rigwatch-linux-aarch64.tar.gz
+	sha256sums_aarch64 = f144b176264391855596f24eaaab0eb28d9126dfc66dec2c35112bf9683e5978
 
 pkgname = rigwatch-bin
