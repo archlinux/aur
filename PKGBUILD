@@ -2,7 +2,7 @@
 
 pkgname=andbible-dev-bin
 _pkgname=andbible
-pkgver=6.0.1294
+pkgver=6.0.1295
 pkgrel=1
 # Upstream tags releases as <channel>-<build>, e.g. beta-1257.
 _channel=production
@@ -27,7 +27,7 @@ conflicts=("$_pkgname")
 # Prebuilt jpackage image with its own Java runtime and Chromium (CEF).
 options=('!strip' '!debug')
 source=("https://github.com/AndBible/and-bible/releases/download/${_channel}-${_build}/${_pkgname}-desktop-${_channel}-${_build}-amd64.deb")
-sha256sums=('2dafbce401c5913d4c73043aa92c696fc8e29de5112ffb9cdc99c3767bed01fb')
+sha256sums=('b677fe1d14de27c8abd6c6dfcaabf0cadd661c0f2a7edc33cb485d4e73bccb22')
 
 package() {
   bsdtar -xf data.tar.xz -C "$pkgdir"
