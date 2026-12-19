@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = ghidra
+Target = ghidra-extension-jython
+
+[Action]
+Description = Enabling Ghidra's bundled Jython extension...
+When = PostTransaction
+Exec = /usr/share/ghidra-extension-jython/update-extension enable

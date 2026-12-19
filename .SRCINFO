@@ -1,0 +1,16 @@
+pkgbase = ghidra-extension-jython
+	pkgdesc = Jython 2.x scripting for Ghidra (installs the bundled extension)
+	pkgver = 1
+	pkgrel = 1
+	url = https://github.com/NationalSecurityAgency/ghidra
+	arch = any
+	license = Apache-2.0
+	depends = ghidra
+	source = update-extension
+	source = ghidra-extension-jython.hook
+	source = ghidra-extension-jython-disable.hook
+	sha256sums = edec9af2bc30b7bdcaa1b4ff8e96a945d10ea17b6862d2fdc126b22d816cda5d
+	sha256sums = 8ef30652441b364c18e1805a8723effe22696609d02d7416a2b3ec0006cf6bbf
+	sha256sums = 72451b0b50d6056e6a1695973374f9d2c2548eafd5826f366b0a96c32315f561
+
+pkgname = ghidra-extension-jython

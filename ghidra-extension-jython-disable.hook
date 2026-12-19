@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Remove
+Type = Package
+Target = ghidra
+Target = ghidra-extension-jython
+
+[Action]
+Description = Disabling Ghidra's bundled Jython extension...
+When = PreTransaction
+Exec = /usr/share/ghidra-extension-jython/update-extension disable

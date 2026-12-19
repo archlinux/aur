@@ -1,0 +1,39 @@
+#!/bin/sh
+# Enables or disables the Jython extension that ghidra ships as an uninstalled
+# archive, so the extension is present exactly while both packages are.
+
+set -eu
+
+extension=/opt/ghidra/Ghidra/Extensions/Jython
+archives=/opt/ghidra/Extensions/Ghidra
+
+case "${1:-}" in
+  disable)
+    rm -rf "$extension"
+    exit 0
+    ;;
+  enable) ;;
+  *)
+    echo "usage: $0 enable|disable" >&2
+    exit 2
+    ;;
+esac
+
+set -- "$archives"/*_Jython.zip
+if [ ! -f "$1" ]; then
+  echo "error: no Jython extension archive in $archives; is ghidra installed?" >&2
+  exit 1
+fi
+archive=$1
+
+staging=$(mktemp -d)
+trap 'rm -rf "$staging"' EXIT
+bsdtar -xf "$archive" -C "$staging"
+if [ ! -d "$staging/Jython" ]; then
+  echo "error: $archive does not contain a Jython extension" >&2
+  exit 1
+fi
+# Root's umask must not decide whether ordinary users can load the extension.
+chmod -R a+rX "$staging/Jython"
+rm -rf "$extension"
+mv "$staging/Jython" "$extension"
