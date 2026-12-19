@@ -1,7 +1,7 @@
 # Maintainer: Nakildias <nakildiaspro@gmail.com>
 pkgname=sc0710-dkms-git
 _pkgname=sc0710
-pkgver=2026.12.07.1.r263.73fbf2e
+pkgver=2026.12.18.1.r270.b1f213c
 pkgrel=1
 pkgdesc="DKMS driver for Elgato 4K60 Pro MK.2, 4K Pro, and Cam Link Pro capture cards"
 arch=('x86_64')
