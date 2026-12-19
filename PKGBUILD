@@ -2,7 +2,7 @@
 # Maintainer: Emmanuel Gautier <emmanuel@cerberauth.com>
 
 pkgname='stubidp-bin'
-pkgver=0.6.0
+pkgver=0.8.0
 pkgrel=1
 pkgdesc='A mock OpenID Connect server for developers. Zero config, instant OIDC.'
 url='https://www.cerberauth.com/docs/stubidp/'
@@ -12,10 +12,10 @@ provides=('stubidp')
 conflicts=('stubidp')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/cerberauth/stubidp/releases/download/v${pkgver}/stubidp_Linux_arm64.tar.gz")
-sha256sums_aarch64=('7cbbb503009234be23a8de0fb760a4b4f7a0f97973f803319e71210369a06d8d')
+sha256sums_aarch64=('f350cc7b3d02a0e935b502f2e696273229455527a5473f533eb082128ac38a3b')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/cerberauth/stubidp/releases/download/v${pkgver}/stubidp_Linux_x86_64.tar.gz")
-sha256sums_x86_64=('8e44cbad0963e56affb6ddaecc5fb7b518f775221b127b0383a494974a28d029')
+sha256sums_x86_64=('f2b6d59ae113f2123458c1b8ed4916d5ccb49fedbf7d3c83769545f4c14fe490')
 
 package() {
   install -Dm755 "./stubidp" "${pkgdir}/usr/bin/stubidp"
