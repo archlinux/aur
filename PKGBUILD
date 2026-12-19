@@ -1,7 +1,7 @@
 # Maintainer: Pavel Dobiáš <mail at paveldobias dot eu>
 
 pkgname=cubyz
-pkgver=0.4.2
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='An open-world adventure game where creativity knows no bounds!'
 arch=('x86_64' 'aarch64')
@@ -22,8 +22,8 @@ source=(
   "$pkgname-$pkgver.zip::https://github.com/PixelGuys/Cubyz/archive/refs/tags/$pkgver.zip"
 )
 sha256sums=('3799316ca24be445daa96fda427f71e67d895ec00b33a93b3e62991e2fc30b6b'
-            'ec3d1bc6c14c1d0c3cbfaf1a998301d81ad28ce1ead86186a49a67d0b8e5873b'
-            'd9c649f0c9a022c473c724ec406449d4d7426327b138b614bde8a2d8791ce6db')
+  'ec3d1bc6c14c1d0c3cbfaf1a998301d81ad28ce1ead86186a49a67d0b8e5873b'
+  '8b9e7bf761ad0c4a1a66e2d524cf1fa3a248144898ef54495876e0399914974b')
 
 build() {
   cd "$srcdir/Cubyz-$pkgver"
