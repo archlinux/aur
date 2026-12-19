@@ -1,6 +1,6 @@
 pkgbase = ffind-rs-bin
 	pkgdesc = High-performance, multi-threaded file finder for Linux with gitignore support and fuzzy matching (prebuilt binary)
-	pkgver = 0.5.3
+	pkgver = 0.5.4
 	pkgrel = 1
 	url = https://github.com/f-toolbox/ffind
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = ffind-rs-bin
 	provides = ffind
 	conflicts = ffind
 	conflicts = ffind-rs
-	source = ffind-rs-bin-0.5.3.tar.gz::https://github.com/f-toolbox/ffind/releases/download/v0.5.3/ffind-v0.5.3-x86_64-linux-musl.tar.gz
-	sha256sums = dd3620dbb99192733d55df36f07379574f7ecf23106ad83a7401092f15f1133d
+	source = ffind-rs-bin-0.5.4.tar.gz::https://github.com/f-toolbox/ffind/releases/download/v0.5.4/ffind-v0.5.4-x86_64-linux-musl.tar.gz
+	sha256sums = 0e38c52b6905798ff529567b591cdf48384193a94112c2490d0598c080ba1bb6
 
 pkgname = ffind-rs-bin
