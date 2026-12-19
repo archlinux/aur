@@ -2,7 +2,7 @@
 
 _pkgname=gufo
 pkgname=${_pkgname}-git
-pkgver=0.37.0.r38.gb2533447
+pkgver=0.43.0.r49.g1d8b64065
 pkgrel=1
 pkgdesc="The Open Source Strix Halo AI engine (git version)."
 arch=(x86_64)
@@ -40,6 +40,7 @@ makedepends=(
   pkgconf
   rocm-llvm
   rocprim
+  rocprofiler-sdk
   rocwmma
   xrt
 )
