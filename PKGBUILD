@@ -4,7 +4,7 @@
 # WorkFort desktop app (Tauri + WebKitGTK) at /usr/bin/workfort, plus the
 # headless service shell/proxy (scope-server) at /usr/bin/workfort-server.
 pkgname=workfort
-pkgver=0.53.2
+pkgver=0.54.0
 pkgrel=1
 pkgdesc='Desktop app for Sharkfin chat and fort services, plus the headless service shell'
 arch=('x86_64' 'aarch64')
@@ -32,7 +32,7 @@ options=('!lto')
 # 0.21.0 repurposed /usr/bin/workfort (headless server -> desktop app).
 install=workfort.install
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('761843c5a15ec63762dcb78d651c80fa7ef3d7c4d1be0f6d5ac995bf29d1e356')
+sha256sums=('b739a59d45614fd151c79b820b09e4c1d562064edc1615d49500752b35d59b6d')
 
 # User tool managers (mise) put shims ahead of /usr/bin. Cargo runs rustc from
 # inside git dependency checkouts (~/.cargo/git/checkouts/...), where a mise
