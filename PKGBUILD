@@ -5,7 +5,7 @@ pkgrel=1
 pkgdesc="A personal QuickShell desktop shell for Hyprland"
 arch=('any')
 url="https://github.com/teezlabs/crux-shell"
-license=('MIT')
+license=('MIT' 'CC-BY-4.0')  # CC-BY-4.0: the bundled Pixora icons
 depends=(
   'quickshell'
   'matugen'
@@ -28,7 +28,7 @@ optdepends=(
   'wf-recorder: Control Center RECORD action tile'
   'hyprpicker: Control Center COLOR action tile'
   'imagemagick: downscaled thumbnails so the wallpaper browser opens fast'
-  'kitty: themed by the wallpaper-driven color pipeline'
+  'kitty: themed by the wallpaper-driven color pipeline, and the terminal for account passwords'
   'gtk3: themed by the wallpaper-driven color pipeline'
   'gtk4: themed by the wallpaper-driven color pipeline'
   'qt6ct: themed by the wallpaper-driven color pipeline'
