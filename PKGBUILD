@@ -2,7 +2,7 @@
 
 _pkgname=wallcycle
 pkgname="${_pkgname}-git"
-pkgver=1.1.0.r79.g2e58d60
+pkgver=1.1.0.r80.g8cd920c
 pkgrel=1
 pkgdesc="Wallpaper slideshow with real-time clock overlay, GLSL shaders, and screensaver"
 arch=('x86_64' 'aarch64')
