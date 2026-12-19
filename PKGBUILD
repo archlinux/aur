@@ -1,15 +1,15 @@
 # Maintainer: Ultimate Bug Scanner AUR package
 pkgname=ultimate_bug_scanner
-pkgver=5.5.26
+pkgver=5.5.28
 pkgrel=1
 pkgdesc="Ultimate Bug Scanner meta-runner for multi-language bug scanning"
 arch=('any')
 url="https://github.com/Dicklesworthstone/ultimate_bug_scanner"
 license=('MIT')
-depends=('bash' 'coreutils' 'curl' 'git' 'jq' 'ripgrep' 'python>=3.9' 'findutils' 'sed' 'gawk' 'grep' 'unzip' 'rsync' 'tar')
+depends=('bash' 'coreutils' 'curl' 'git' 'jq' 'ripgrep' 'python>=3.9' 'python-yaml' 'nodejs' 'findutils' 'sed' 'gawk' 'grep' 'unzip' 'rsync' 'tar')
 optdepends=('ast-grep: AST-powered JavaScript/TypeScript rules (auto-downloaded if absent)')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Dicklesworthstone/ultimate_bug_scanner/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('94ea7a42f8635dcf195942676e76b2a0c75fa3f3aad3b3a3a30da5ae82f9442e')
+sha256sums=('38fa9e123cdda3768092103a1ab1d36a1aa9978cf5a762310a1b037d62e4e9eb')
 
 prepare() {
   cd "$srcdir/ultimate_bug_scanner-$pkgver"

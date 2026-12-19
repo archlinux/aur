@@ -1,6 +1,6 @@
 pkgbase = ultimate_bug_scanner
 	pkgdesc = Ultimate Bug Scanner meta-runner for multi-language bug scanning
-	pkgver = 5.5.26
+	pkgver = 5.5.28
 	pkgrel = 1
 	url = https://github.com/Dicklesworthstone/ultimate_bug_scanner
 	arch = any
@@ -12,6 +12,8 @@ pkgbase = ultimate_bug_scanner
 	depends = jq
 	depends = ripgrep
 	depends = python>=3.9
+	depends = python-yaml
+	depends = nodejs
 	depends = findutils
 	depends = sed
 	depends = gawk
@@ -20,7 +22,7 @@ pkgbase = ultimate_bug_scanner
 	depends = rsync
 	depends = tar
 	optdepends = ast-grep: AST-powered JavaScript/TypeScript rules (auto-downloaded if absent)
-	source = ultimate_bug_scanner-5.5.26.tar.gz::https://github.com/Dicklesworthstone/ultimate_bug_scanner/archive/refs/tags/v5.5.26.tar.gz
-	sha256sums = 94ea7a42f8635dcf195942676e76b2a0c75fa3f3aad3b3a3a30da5ae82f9442e
+	source = ultimate_bug_scanner-5.5.28.tar.gz::https://github.com/Dicklesworthstone/ultimate_bug_scanner/archive/refs/tags/v5.5.28.tar.gz
+	sha256sums = 38fa9e123cdda3768092103a1ab1d36a1aa9978cf5a762310a1b037d62e4e9eb
 
 pkgname = ultimate_bug_scanner
