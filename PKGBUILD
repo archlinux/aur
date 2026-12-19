@@ -3,7 +3,7 @@
 pkgname=dnsink
 # The version as upstream tags it. pkgver can't have a hyphen; without it,
 # pacman still sorts 0.2.0dev.1 before 0.2.0rc.2 before 0.2.0.
-_pkgver=0.2.0
+_pkgver=0.3.0
 pkgver=${_pkgver/-/}
 pkgrel=1
 pkgdesc='Caching, recursive DNS resolver with DNSSEC, encrypted DNS, local names and ad blocking'
@@ -17,7 +17,7 @@ backup=(etc/dnsink/dnsink.toml)
 # by rustc. Rust's own LTO is still on.
 options=(!lto)
 source=("$pkgname-$_pkgver.tar.gz::$url/archive/refs/tags/v$_pkgver.tar.gz")
-sha256sums=('70edc875b0afb7c5e0a087acd74ecfdd76d2b7375eb3b9f6f4d1eb82241a5f4d')
+sha256sums=('0cf4a97ce87c3b1f6e88c48a37ba9271531e5d1c805fa1441a05a2117be7a6d2')
 
 prepare() {
   cd "$pkgname-$_pkgver"
