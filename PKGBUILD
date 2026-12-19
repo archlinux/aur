@@ -1,7 +1,7 @@
 # Maintainer: xTom <packages@xtom.com>
 # Maintainer: Xiufeng Guo <i@m.ac>
 pkgname=rdap
-pkgver=1.1.1
+pkgver=1.1.4
 pkgrel=1
 pkgdesc="RDAP (Registration Data Access Protocol) client and API server"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ backup=('etc/default/rdap')
 makedepends=('cargo' 'cmake')
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::https://github.com/xtomcom/rdap/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('8346ff09e6c7b88030523fb410153451de06c7ae1bd023c3122ea819047f647c')
+sha256sums=('cca6372ba3efae7b3c62bd56822b7adf6b8e5636d6eaba5b01c6a2ce27035940')
 
 prepare() {
     cd "$pkgname-$pkgver"
