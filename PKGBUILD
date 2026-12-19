@@ -4,14 +4,14 @@
 pkgname=microsandbox
 pkgdesc="Easy, fast and local-first microVM runtime"
 
-pkgver=0.8.5
-pkgrel=2
+pkgver=0.8.6
+pkgrel=1
 
 arch=('x86_64' 'aarch64')
 
 url="https://microsandbox.dev"
 license=('Apache-2.0' 'GPL-2.0-only' 'LGPL-2.1-only')
-provides=(msb)
+provides=('msb')
 
 makedepends=('clang' 'rust' 'rust-musl' 'git' 'bc' 'python-pyelftools')
 depends=('glibc' 'libgcc' 'bzip2')
