@@ -1,13 +1,13 @@
 pkgbase = hypr-cycle
 	pkgdesc = A fast and monitor-aware workspace cycler for Hyprland, written in Rust
-	pkgver = 0.5.1
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/christopherdolan/hypr-cycle.git
 	arch = x86_64
 	license = MIT
 	provides = hypr-cycle-git
 	conflicts = hypr-cycle-git
-	source = hypr-cycle-0.5.1::https://github.com/christopherdolan/hypr-cycle/releases/download/v0.5.1/hypr-cycle
-	sha256sums = a477758fc3c7dbb19e4b09a1688e88346f0eaf246054815d3281b85c02f9ffc0
+	source = hypr-cycle-0.6.0::https://github.com/christopherdolan/hypr-cycle/releases/download/v0.6.0/hypr-cycle
+	sha256sums = 4dbc8d7b5780564e59f5829ebff77e271b764219bed703520a01cedc9e91282e
 
 pkgname = hypr-cycle
