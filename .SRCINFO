@@ -1,11 +1,11 @@
 pkgbase = eve-preview-manager-beta
 	pkgdesc = EVE Online window preview manager (beta)
-	pkgver = 1.9.1beta1
+	pkgver = 1.10.0beta1
 	pkgrel = 1
 	url = https://github.com/h0lylag/EVE-Preview-Manager
 	arch = x86_64
 	license = MIT
-	makedepends = rust>=1:1.97.1
+	makedepends = rust>=1:1.100.1
 	makedepends = pkgconf
 	depends = dbus
 	depends = fontconfig
@@ -20,10 +20,10 @@ pkgbase = eve-preview-manager-beta
 	depends = libxkbcommon
 	depends = libxkbcommon-x11
 	depends = libxrandr
-	provides = eve-preview-manager=1.9.1beta1
+	provides = eve-preview-manager=1.10.0beta1
 	conflicts = eve-preview-manager
 	options = !debug
-	source = eve-preview-manager-beta-1.9.1-beta.1.tar.gz::https://github.com/h0lylag/EVE-Preview-Manager/archive/refs/tags/v1.9.1-beta.1.tar.gz
-	sha256sums = cf964e6caf69e5550ece232488e76c3c1c6c76051cf869aaef4f46ac2dd3b70a
+	source = eve-preview-manager-beta-1.10.0-beta.1.tar.gz::https://github.com/h0lylag/EVE-Preview-Manager/archive/refs/tags/v1.10.0-beta.1.tar.gz
+	sha256sums = 059e023dd14033068961523e46faca9dd11c5810ec806abfb01f5530189b97de
 
 pkgname = eve-preview-manager-beta

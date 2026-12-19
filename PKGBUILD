@@ -1,9 +1,9 @@
 # Maintainer: h0lylag <h0lylag@gravemind.sh>
 
 pkgname=eve-preview-manager-beta
-pkgver=1.9.1beta1
+pkgver=1.10.0beta1
 pkgrel=1
-_upstream_version=1.9.1-beta.1
+_upstream_version=1.10.0-beta.1
 pkgdesc="EVE Online window preview manager (beta)"
 arch=('x86_64')
 url="https://github.com/h0lylag/EVE-Preview-Manager"
@@ -12,11 +12,11 @@ options=('!debug')
 depends=('dbus' 'fontconfig' 'glibc' 'hicolor-icon-theme' 'libgcc' 'libglvnd'
          'libx11' 'libxcb' 'libxcursor' 'libxi' 'libxkbcommon' 'libxkbcommon-x11'
          'libxrandr')
-makedepends=('rust>=1:1.97.1' 'pkgconf')
+makedepends=('rust>=1:1.100.1' 'pkgconf')
 provides=("eve-preview-manager=$pkgver")
 conflicts=('eve-preview-manager')
 source=("${pkgname}-${_upstream_version}.tar.gz::https://github.com/h0lylag/EVE-Preview-Manager/archive/refs/tags/v${_upstream_version}.tar.gz")
-sha256sums=('cf964e6caf69e5550ece232488e76c3c1c6c76051cf869aaef4f46ac2dd3b70a')
+sha256sums=('059e023dd14033068961523e46faca9dd11c5810ec806abfb01f5530189b97de')
 
 prepare() {
   cd "EVE-Preview-Manager-${_upstream_version}"
@@ -29,6 +29,7 @@ build() {
   cd "EVE-Preview-Manager-${_upstream_version}"
   export CARGO_HOME="$srcdir/cargo-home"
   export CARGO_TARGET_DIR=target
+  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=/build"
   cargo build --frozen --release --all-features
 }
 
@@ -36,6 +37,7 @@ check() {
   cd "EVE-Preview-Manager-${_upstream_version}"
   export CARGO_HOME="$srcdir/cargo-home"
   export CARGO_TARGET_DIR=target
+  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=/build"
   cargo test --frozen --all-features
 }
 
