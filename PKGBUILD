@@ -4,7 +4,7 @@ _pkgauthor=dolthub
 _pkgname=doltgresql
 _pkgexec=doltgres
 pkgname=${_pkgname}-bin
-pkgver=1.5.5
+pkgver=1.5.6
 _pkgvername=v${pkgver}
 pkgrel=1
 pkgdesc="Version Controlled PostgreSQL"
@@ -21,8 +21,8 @@ source=("README-${pkgver}.md::${_urlraw}/README.md")
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-linux-${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgname}-${arch[1]}-${pkgver}.tgz::${url}/releases/download/${_pkgvername}/${_pkgname}-linux-${_barch[1]}.tar.gz")
 sha256sums=('88dcfe25ae496f9ce3cd58757c2265e863ab686ca7618afceb3c9955209fc677')
-sha256sums_x86_64=('3084136904ff95bbfd18df4aad43aca39b0e8364ee542984478793f0486455cd')
-sha256sums_aarch64=('54da7cf1aa509dd2d88024d54de7eec6505b97b1629a0c5b0e628ebb68775e42')
+sha256sums_x86_64=('9f0ac4b79a8dd7716a4061ec320474e6edbbac37a7a7a61bfaf58bde9bfac241')
+sha256sums_aarch64=('bc66999dbf8fe45d32503fd6f5909fec65bd25020e5efa55e46ec46c06eed646')
 
 case ${CARCH} in
 
