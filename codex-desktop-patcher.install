@@ -1,0 +1,14 @@
+post_install() {
+  cat <<'EOF'
+==> Run once to patch an already-installed Codex Desktop:
+    sudo codex-desktop-patcher apply
+==> Future chatgpt-desktop upgrades are patched automatically by the pacman hook.
+EOF
+}
+
+post_remove() {
+  cat <<'EOF'
+==> To restore the original Codex Desktop ASAR files, reinstall chatgpt-desktop
+    or copy the .orig backups from /var/lib/codex-desktop-patcher/backups/.
+EOF
+}
