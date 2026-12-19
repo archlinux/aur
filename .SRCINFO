@@ -1,6 +1,6 @@
 pkgbase = speshell-bin
 	pkgdesc = A desktop shell for Wayland: a bar and its panels, a launcher, and animated themes
-	pkgver = r79.gd3a3200
+	pkgver = r80.gf801679
 	pkgrel = 1
 	url = https://github.com/vcoscrato/speshell
 	arch = x86_64
@@ -52,7 +52,7 @@ pkgbase = speshell-bin
 	conflicts = speshell
 	options = !strip
 	options = !debug
-	source = https://github.com/vcoscrato/speshell/releases/download/r79.gd3a3200/speshell-r79.gd3a3200-x86_64.tar.zst
-	sha256sums = c711525d13e9373d6e85fe930263661fa6cd13661af2da5c0f45f660ae2bd2d2
+	source = https://github.com/vcoscrato/speshell/releases/download/r80.gf801679/speshell-r80.gf801679-x86_64.tar.zst
+	sha256sums = 9db39fbda37db1cc734807cf155dedce0fa130280e5b7a71a39c86ef73cbeb16
 
 pkgname = speshell-bin
