@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=fallow
-pkgver=3.59.0
+pkgver=3.59.1
 pkgrel=1
 pkgdesc='Codebase intelligence for TypeScript and JavaScript'
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ makedepends=('cargo')
 options=('!lto')
 install=fallow.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('e073357e5fadecd8616f3605450f50a7cff79ea93714850c3117bcbf97d685f0')
+sha256sums=('858a28c4c336ea085891d8f3a5d61cc850f4bd2ff00a865b608a674bb6fbb753')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
