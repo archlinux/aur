@@ -1,7 +1,7 @@
 # Maintainer: npil <npil>
 # Contributor: fossdd <fossdd@pwned.life>
 pkgname=lyrebird-proxy
-pkgver=0.10.1
+pkgver=0.10.2
 pkgrel=1
 pkgdesc="pluggable transport proxy for Tor, implementing obfs4"
 url="https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird"
@@ -9,7 +9,8 @@ license=('BSD-3-Clause' 'GPL-3.0-or-later')
 arch=('x86_64' 'aarch64' 'armv7h')
 depends=('glibc')
 makedepends=('go' 'git')
-source=("$pkgname::git+$url.git#tag=$pkgver?signed")
+_commit=0b5d00a0abb2ba558b242713be19a96b377a64fd  # 0.10.2 is a lightweight tag; the commit is signed
+source=("$pkgname::git+$url.git#commit=$_commit?signed")
 sha256sums=('SKIP')  # validate against upstream's PGP signature instead
 validpgpkeys=(
   '40BBCBED223F5EB2A03EF657D7D7A110ABC79A6C'  # Shelikhoo <shelikhoo@torproject.org>
