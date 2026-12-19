@@ -1,6 +1,6 @@
 # Maintainer: João Vitor Polverari <dev at ayru dot dev>
 pkgname=marmota-daily-git
-pkgver=2.0.0.r2.g12f3254
+pkgver=3.0.3.r19.g9032824
 pkgrel=1
 pkgdesc='Daily note templating system'
 arch=('x86_64' 'aarch64')

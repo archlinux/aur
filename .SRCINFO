@@ -1,6 +1,6 @@
 pkgbase = marmota-daily-git
 	pkgdesc = Daily note templating system
-	pkgver = 2.0.0.r2.g12f3254
+	pkgver = 3.0.3.r19.g9032824
 	pkgrel = 1
 	url = https://github.com/B3ella/marmota
 	arch = x86_64
