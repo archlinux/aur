@@ -1,0 +1,14 @@
+pkgbase = mig-parted
+	pkgdesc = Declarative configuration and inspection of NVIDIA MIG devices
+	pkgver = 0.15.2
+	pkgrel = 1
+	url = https://github.com/NVIDIA/mig-parted
+	arch = x86_64
+	license = Apache-2.0
+	makedepends = go
+	depends = glibc
+	depends = nvidia-utils
+	source = mig-parted-0.15.2.tar.gz::https://github.com/NVIDIA/mig-parted/archive/refs/tags/v0.15.2.tar.gz
+	sha256sums = 793583a6fd1faeff55daffe4203e79f4ad856dc082ee0408aca28d6b07d7b130
+
+pkgname = mig-parted
