@@ -1,6 +1,6 @@
 # Maintainer: LEV7n <levinez.michael@gmail.com>
 pkgname=arena.ai
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Unofficial lightweight standalone desktop client for arena.ai (WebKitGTK, zero Electron)"
 arch=('x86_64' 'aarch64')
