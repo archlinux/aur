@@ -1,0 +1,16 @@
+pkgbase = ldapscripts
+	pkgdesc = Shell scripts to manage POSIX users, groups and machines in an LDAP directory
+	pkgver = 2.0.8
+	pkgrel = 1
+	url = http://ldapscripts.sourceforge.net/
+	arch = any
+	license = GPL-2.0-or-later
+	depends = openldap
+	depends = sh
+	depends = sharutils
+	backup = etc/ldapscripts/ldapscripts.conf
+	backup = etc/ldapscripts/ldapscripts.passwd
+	source = https://downloads.sourceforge.net/ldapscripts/ldapscripts-2.0.8.tgz
+	sha256sums = 7db3848501f257a10417c9bcfc0b70b76d0a8093eb993f2354925e156c3419ff
+
+pkgname = ldapscripts
