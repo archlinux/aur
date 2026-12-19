@@ -1,6 +1,6 @@
 # Maintainer: Sam Mulvey <archlinux@sammulvey.com>
 pkgname=xen-edk2
-pkgver=202602
+pkgver=202611
 pkgrel=1
 pkgdesc="UEFI firmware for xen hypervisor from edk2"
 arch=("x86_64")
@@ -47,7 +47,7 @@ source=(
 )
 
 sha256sums=('53f8b4499acbfd7fe14fdab67df321faabcb97c2964ee5ac90d01e1434942224'
-            '0d35069345f7d63e833d6a5133d8a066d001730c194ce8ad7fc74918881486cc'
+            '6c65948a1e6d2d958908cc5b60a6ec1b2e0087f84c14abc81e975837ca0cb662'
             'SKIP'
             'SKIP'
             'SKIP'
@@ -73,7 +73,6 @@ sha256sums=('53f8b4499acbfd7fe14fdab67df321faabcb97c2964ee5ac90d01e1434942224'
             'SKIP'
             'SKIP'
             'SKIP')
-
 
 
 prepare() {
