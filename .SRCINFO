@@ -1,6 +1,6 @@
 pkgbase = bay-browser-bin
 	pkgdesc = A fast browser with your tabs in a sidebar, on Chromium
-	pkgver = 1.0.1
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://baybrowser.in
 	arch = x86_64
@@ -15,12 +15,17 @@ pkgbase = bay-browser-bin
 	depends = mesa
 	depends = nss
 	depends = xdg-utils
+	depends = fontconfig
+	depends = freetype2
+	depends = libglvnd
+	depends = libxkbcommon-x11
+	depends = wayland
 	optdepends = kwallet: keep saved passwords in KWallet
 	provides = bay-browser
 	conflicts = bay-browser
 	options = !strip
 	options = !debug
-	source = https://github.com/krishkalaria12/bay/releases/download/linux-v1.0.1/bay-1.0.1-linux-x64.tar.xz
-	sha256sums = 81f00fb97eaf3badc89a07593b8936fbecbb6889a73625e5e62a43dc96a4ce16
+	source = https://github.com/krishkalaria12/bay/releases/download/linux-v1.1.0/bay-1.1.0-linux-x64.tar.xz
+	sha256sums = 387ab669a3958d9964b1861310a55189eab313d22aad6f5de8e5db1fa058c637
 
 pkgname = bay-browser-bin
