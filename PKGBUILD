@@ -29,7 +29,7 @@ makedepends=(
 conflicts=('cockatrice-client-stable' 'cockatrice-client-git' 'cockatrice')
 provides=('cockatrice-client')
 
-source=("https://github.com/Cockatrice/Cockatrice/archive/refs/tags/2026-11-23-Development-3.2.0-beta.4.zip")
+source=("https://github.com/Cockatrice/Cockatrice/archive/refs/tags/2026-12-17-Development-3.2.0-beta.7.zip")
 sha256sums=('SKIP')
 
 build() {
