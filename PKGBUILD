@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A modern music player for the terminal"
 
-pkgver=0.1.16
+pkgver=0.1.17
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,7 +30,7 @@ install="${_appname}.install"
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
-sha256sums_x86_64=('f9d86627b8554c9719177f2c8b376e16a6133a6d410c276cea44aade180670a7')
+sha256sums_x86_64=('99c69c8b995bd9f2770af1f02771a64f9f2556ab942197e9507b573c4fd2b78f')
 
 
 package() {
