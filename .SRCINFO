@@ -1,7 +1,7 @@
 pkgbase = dropshade-bin
 	pkgdesc = A modern drop-down terminal, written in Rust and built on iced and alacritty_terminal. Uses layer-shell where available — ships a GNOME Shell extension. Global hotkey, tray icon, GPU (wgpu) or CPU (tiny-skia) rendering.
 	pkgver = 0.16.1
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/samuelba/dropshade
 	arch = x86_64
 	arch = aarch64

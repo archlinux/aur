@@ -3,7 +3,7 @@
 pkgname=dropshade-bin
 _name=dropshade
 pkgver=0.16.1 # x-release-please-version
-pkgrel=2
+pkgrel=3
 pkgdesc="A modern drop-down terminal, written in Rust and built on iced and alacritty_terminal. Uses layer-shell where available — ships a GNOME Shell extension. Global hotkey, tray icon, GPU (wgpu) or CPU (tiny-skia) rendering."
 arch=('x86_64' 'aarch64')
 url="https://github.com/samuelba/dropshade"
