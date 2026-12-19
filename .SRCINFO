@@ -1,0 +1,36 @@
+pkgbase = waoden-git
+	pkgdesc = Desktop GUI client for managing Linux packages
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Skiftsu/waoden
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = git
+	makedepends = cmake>=4.0
+	makedepends = ninja
+	makedepends = qt6-tools
+	makedepends = vulkan-headers
+	depends = cmark-gfm
+	depends = fontconfig
+	depends = glib2
+	depends = libarchive
+	depends = libgcc
+	depends = libqtxdg
+	depends = libstdc++
+	depends = man
+	depends = nvtop>=3.3.2
+	depends = qcoro
+	depends = qt6-base>=6.10
+	depends = qt6-declarative
+	depends = qt6-svg
+	depends = resvg
+	depends = syntax-highlighting
+	depends = systemd-libs
+	depends = yaml-cpp
+	depends = zlib
+	provides = waoden
+	conflicts = waoden
+	source = waoden-git::git+https://github.com/Skiftsu/waoden.git
+	sha256sums = SKIP
+
+pkgname = waoden-git
