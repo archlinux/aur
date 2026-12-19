@@ -1,6 +1,6 @@
 pkgbase = leolock
 	pkgdesc = LeoLock - 安全的文件加密解密工具
-	pkgver = 1.1.2
+	pkgver = 1.2.2
 	pkgrel = 1
 	url = https://github.com/lxp731/leolock
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = leolock
 	makedepends = tar
 	makedepends = zstd
 	depends = glibc
-	source = leolock_1.1.2_amd64.deb::https://github.com/lxp731/leolock/releases/download/v1.1.2/leolock_1.1.2_amd64.deb
-	sha256sums = 3fb9e0568bd48ba5a37a7025a61c7e28d8b8b518a9cb8b072e7ceb23667e76bb
+	source = leolock_1.2.2_amd64.deb::https://github.com/lxp731/leolock/releases/download/v1.2.2/leolock_1.2.2_amd64.deb
+	sha256sums = 610995df8c0e32ebc6e3d992af37f60b4bfc965a7026007486a58f4552751d29
 
 pkgname = leolock
