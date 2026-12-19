@@ -2,8 +2,8 @@
 # Contributor: kuro <kuro@kuro.moe>
 
 pkgname=tofu-extension
-pkgver=0.3.1
-pkgrel=2
+pkgver=0.4.0
+pkgrel=1
 pkgdesc="Tofu Extension — Japanese dictionary, translation, TTS, and Anki for Vicinae and Raycast"
 arch=('any')
 url="https://github.com/kurojs/tofu-extension"
