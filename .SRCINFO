@@ -1,0 +1,22 @@
+pkgbase = dreamm
+	pkgdesc = Bespoke emulator for LucasArts, Lucasfilm, and Lucas Learning games
+	pkgver = 4.0
+	pkgrel = 1
+	url = https://dreamm.aarongiles.com/
+	arch = x86_64
+	arch = aarch64
+	license = custom:proprietary
+	depends = alsa-lib
+	depends = curl
+	depends = sdl2
+	depends = util-linux-libs
+	optdepends = xdg-utils: open web links and folders from the UI
+	options = !strip
+	source = dreamm.desktop
+	sha256sums = a9bbf7b12754e8e05989af7a973afe70d6ee6267de43f1afe630280232568c73
+	source_x86_64 = https://dreamm.aarongiles.com/releases/dreamm-4.0-linux-x64.tgz
+	sha256sums_x86_64 = fecb5daf6c6d438fa72a46180ee81a1d55c79973db18142e684ba197096b8044
+	source_aarch64 = https://dreamm.aarongiles.com/releases/dreamm-4.0-linux-arm64.tgz
+	sha256sums_aarch64 = a22761289bcd4bb1c49f9de5b374836facbeb76b31d721c57a707f05bfbc6ae4
+
+pkgname = dreamm

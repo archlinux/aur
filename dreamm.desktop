@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=DREAMM
+GenericName=LucasArts Game Emulator
+Comment=Bespoke emulator for LucasArts, Lucasfilm, and Lucas Learning games
+Exec=dreamm
+Icon=dreamm
+Terminal=false
+Categories=Game;Emulator;
+Keywords=LucasArts;Lucasfilm;Lucas Learning;DOS;SCUMM;emulator;
+StartupNotify=true
