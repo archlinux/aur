@@ -1,6 +1,6 @@
 pkgbase = pace-notes-bin
 	pkgdesc = Local dashboard for sim rally practice: seat time, stage runs, telemetry traces and rally results
-	pkgver = 0.1.29
+	pkgver = 0.1.37
 	pkgrel = 1
 	url = https://github.com/Jbsco/paceNotes
 	install = pace-notes-bin.install
@@ -10,7 +10,7 @@ pkgbase = pace-notes-bin
 	depends = util-linux
 	provides = pace-notes
 	conflicts = pace-notes
-	source = https://github.com/Jbsco/paceNotes/releases/download/v0.1.29/pace-notes-v0.1.29.tar.gz
-	sha256sums = b06d20a886516d5850ec7b57270c365fa12e2f9ec2001ab2c4df4c162f945f86
+	source = https://github.com/Jbsco/paceNotes/releases/download/v0.1.37/pace-notes-v0.1.37.tar.gz
+	sha256sums = 3f3291e4a1e915d32e0ded85830062c54bafbf476fdc0a0efb4a8e4c6a0d2278
 
 pkgname = pace-notes-bin
