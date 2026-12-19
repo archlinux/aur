@@ -1,7 +1,7 @@
 # Maintainer: MeoArch <https://github.com/QwQdoge>
-_srcdir=meo-kde-bdd6e85d0fb8e3366ef3e50d78d0ca9bef3da674
+_srcdir=meo-kde-fc6f2066cd556a1fd5b6a54782a08f2b07a30655
 pkgname=meo-desktop-beta
-pkgver=0.5.1beta4
+pkgver=0.5.1beta5
 pkgrel=1
 pkgdesc="Meo Desktop integration for MeoArch, powered by KDE Plasma (Beta channel)"
 arch=('x86_64')
@@ -24,7 +24,7 @@ optdepends=('meo-plasma-login-manager: MeoArch login experience; the Meo session
             'prelockd: optional bounded desktop memory locking (disabled by default)'
             'fcitx5-configtool: advanced Fcitx configuration fallback')
 options=('!debug')
-provides=('meo-kde-runtime=0.5.0' 'meo-desktop=0.5.1beta4')
+provides=('meo-kde-runtime=0.5.0' 'meo-desktop=0.5.1beta5')
 conflicts=('meo-kde-runtime' 'meo-desktop')
 replaces=('meo-kde-runtime')
 install=meo-desktop.install
@@ -33,8 +33,8 @@ install=meo-desktop.install
 # pacman writes the reviewed package payload as .pacnew and the install hook
 # below atomically adopts it during the same transaction.
 backup=('usr/lib/qt6/plugins/org.kde.kdecoration3/org.meo.decoration.so')
-source=('meo-kde-bdd6e85d0fb8e3366ef3e50d78d0ca9bef3da674.tar.gz::https://codeload.github.com/QwQdoge/meo-kde/tar.gz/bdd6e85d0fb8e3366ef3e50d78d0ca9bef3da674')
-sha256sums=('e09460cab2755025954ff3c8bcf789fb4d79d636678d20b1f267495a00ea24a0')
+source=('meo-kde-fc6f2066cd556a1fd5b6a54782a08f2b07a30655.tar.gz::https://codeload.github.com/QwQdoge/meo-kde/tar.gz/fc6f2066cd556a1fd5b6a54782a08f2b07a30655')
+sha256sums=('653ea50c4f138a201e475f5c15b13f83531e5de97c57bb2e70469155ca15d6a5')
 
 # The release renderer supplies a pinned source tree as $srcdir/$_srcdir. This
 # recipe intentionally never reads a developer sibling checkout.
@@ -78,6 +78,20 @@ package() {
       cp -a "$source/plasmoids/$plasmoid" "$pkgdir/usr/share/plasma/plasmoids/"
   done
   install -m644 "$source"/themes/color-schemes/*.colors "$pkgdir/usr/share/color-schemes/"
+  if [ -d "$source/themes/kwin/effects" ]; then
+    install -d "$pkgdir/usr/share/kwin/effects"
+    for kwin_effect in meo_pop meo_minimize; do
+      [ ! -d "$source/themes/kwin/effects/$kwin_effect" ] || \
+        cp -a "$source/themes/kwin/effects/$kwin_effect" "$pkgdir/usr/share/kwin/effects/"
+    done
+  fi
+  if [ -d "$source/themes/cursors" ]; then
+    install -d "$pkgdir/usr/share/icons"
+    for cursor_theme in Fluent-cursors Fluent-dark-cursors; do
+      [ ! -d "$source/themes/cursors/$cursor_theme" ] || \
+        cp -a "$source/themes/cursors/$cursor_theme" "$pkgdir/usr/share/icons/"
+    done
+  fi
   install -m644 "$source"/assets/fonts/*.ttf "$pkgdir/usr/share/fonts/meo/"
   install -Dm644 "$source/LICENSE" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
@@ -100,6 +114,8 @@ package() {
   install -Dm644 "$source/assets/icons/meoarch-logo.svg" "$pkgdir/usr/share/pixmaps/meoarch-logo.svg"
   install -Dm644 "$source/assets/icons/meoarch-logo.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/meoarch-logo.svg"
   install -Dm755 "$source/tools/theme/apply-meo-mode.sh" "$pkgdir/usr/bin/meo-theme-mode"
+  [ ! -f "$source/tools/theme/meo-cursor-accent.py" ] || \
+    install -Dm755 "$source/tools/theme/meo-cursor-accent.py" "$pkgdir/usr/bin/meo-cursor-accent"
   install -Dm755 "$source/tools/theme/apply-meo-desktop.sh" "$pkgdir/usr/bin/meo-desktop-apply"
   install -Dm755 "$source/tools/shell/apply-meo-panel-layout.sh" "$pkgdir/usr/bin/meo-desktop-layout"
   install -Dm755 "$source/tools/input-method/meo-input-method.sh" "$pkgdir/usr/bin/meo-input-method"
@@ -115,6 +131,14 @@ package() {
   if [ -f "$source/defaults/kde/kglobalshortcutsrc" ]; then
     install -Dm644 "$source/defaults/kde/kglobalshortcutsrc" \
       "$pkgdir/usr/share/meo-desktop/session-defaults/kglobalshortcutsrc"
+  fi
+  if [ -f "$source/defaults/kde/kcminputrc" ]; then
+    install -Dm644 "$source/defaults/kde/kcminputrc" \
+      "$pkgdir/usr/share/meo-desktop/session-defaults/kcminputrc"
+  fi
+  if [ -f "$source/defaults/kde/klaunchrc" ]; then
+    install -Dm644 "$source/defaults/kde/klaunchrc" \
+      "$pkgdir/usr/share/meo-desktop/session-defaults/klaunchrc"
   fi
   install -Dm644 "$source/defaults/kwin/kwinrc" \
     "$pkgdir/usr/share/meo-desktop/session-defaults/kwinrc"
