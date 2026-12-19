@@ -7,7 +7,7 @@
 # Contributor: Andrea Cattaneo <andrea.cattaneo.dev@gmail.com>
 
 pkgname=genymotion
-pkgver=3.11.0
+pkgver=3.12.0
 pkgrel=1
 pkgdesc="Complete set of tools that provides a virtual environment for Android."
 arch=('x86_64')
@@ -21,7 +21,7 @@ options=('!strip')
 source=("genymotion.desktop"
         "https://dl.genymotion.com/releases/genymotion-${pkgver}/${pkgname}-${pkgver}-linux_x64.run")
 sha256sums=('cfe3db36490d38a0331a64f50e85c432994e4543f48d2719e7feaee9f442f6e1'
-            '8cd727af40b437a50674df6a66a4671599c986ea3f16de63fc21bbb394ca052f')
+            'c9472f25db3fc39944ce821dcc41826a695ed1c3e4e1d03ebff7faf924638747')
 
 package(){
   install -d "${pkgdir}/opt/${pkgname}"
