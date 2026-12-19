@@ -1,6 +1,6 @@
 pkgbase = deepskystacker-git
 	pkgdesc = Register and stack deep sky astrophotography images (git version)
-	pkgver = 6.3.0_r2_g8a39244
+	pkgver = 6.3.0_r5_g770935e
 	pkgrel = 1
 	url = https://github.com/TheElevatedOne/DSSP
 	arch = x86_64
