@@ -9,7 +9,7 @@
 # attaches the result to the GitHub release, which cordial-bin then repackages.
 
 pkgname=cordial
-pkgver=0.35.3
+pkgver=0.35.4
 pkgrel=1
 pkgdesc="Run Roblox's official Android build natively (downloaded on first run)"
 arch=('x86_64')
@@ -31,7 +31,6 @@ depends=(
   # Found with dlopen or dlsym at run time, so namcap cannot see them.
   'fontconfig'
   'libglvnd'
-  'libpipewire'
   'libxkbcommon'
   'vulkan-icd-loader'
   'wayland'
@@ -49,6 +48,7 @@ makedepends=(
   # Headers for the audio backends. Without them the build still succeeds, with
   # that backend compiled out and no sound from it.
   'alsa-lib'
+  'libpipewire'
   'libpulse'
 )
 # deno runs the plugin tests, which skip themselves without it. The rest are for
@@ -66,6 +66,7 @@ optdepends=(
   'deno: run plugins, which are all off until you allow one'
   'ffmpeg: gameplay recording'
   'gamemode: performance CPU governor while playing'
+  'libpipewire: sound through PipeWire'
   'libpulse: sound through PulseAudio'
   'libx11: X11 session support'
   'libxinerama: choose a monitor under X11'
@@ -95,7 +96,7 @@ source=(
 )
 # The first covers the commit the tag names, so a moved tag fails here. It can
 # only be written after tagging, because this file is in that commit.
-sha256sums=('1fdac2d6d53a38e1263ab5287971cd5a698f2fc9db7e138673e7929046483571'
+sha256sums=('0cc2f0c95ea6599138daed6e6b6524482d4cc5a58388881cba08b6daf30c3f2b'
             'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP'
             'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
