@@ -1,0 +1,26 @@
+--- a/libavcodec/codec_desc.c
++++ b/libavcodec/codec_desc.c
+@@ -2017,6 +2017,13 @@ static const AVCodecDescriptor codec_descriptors[] = {
+         .long_name = NULL_IF_CONFIG_SMALL("Infinity IMM6"),
+         .props     = AV_CODEC_PROP_LOSSY | AV_CODEC_PROP_REORDER,
+     },
++    {
++        .id        = AV_CODEC_ID_AV2,
++        .type      = AVMEDIA_TYPE_VIDEO,
++        .name      = "av2",
++        .long_name = NULL_IF_CONFIG_SMALL("Alliance for Open Media AV2"),
++        .props     = AV_CODEC_PROP_LOSSY | AV_CODEC_PROP_LOSSLESS,
++    },
+ 
+     /* various PCM "codecs" */
+     {
+--- a/libavcodec/codec_id.h
++++ b/libavcodec/codec_id.h
+@@ -327,6 +327,7 @@ enum AVCodecID {
+     AV_CODEC_ID_ASTC,
+     AV_CODEC_ID_RW2,
+     AV_CODEC_ID_IMM6,
++    AV_CODEC_ID_AV2,
+ 
+     /* various PCM "codecs" */
+     AV_CODEC_ID_FIRST_AUDIO = 0x10000,     ///< A dummy id pointing at the start of audio codecs
