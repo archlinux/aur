@@ -1,6 +1,6 @@
 pkgbase = rawmakase
 	pkgdesc = Lightroom-compatible RAW photo editor
-	pkgver = 0.13.1
+	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://rawmakase.com/
 	arch = x86_64
@@ -10,8 +10,8 @@ pkgbase = rawmakase
 	depends = libgcc
 	depends = libraw
 	options = !lto
-	source = https://github.com/pch/rawmakase/archive/refs/tags/v0.13.1/rawmakase-0.13.1.tar.gz
-	sha256sums = 5c7c36cace2924b84edb82343b257df274e9d0f390f5d0ed3b8430db7f92305a
+	source = https://github.com/pch/rawmakase/archive/refs/tags/v0.14.0/rawmakase-0.14.0.tar.gz
+	sha256sums = d723d953dc4e085555b5cc3a2080785d13dba2eb48e3b906fa9bd575391ebb60
 
 pkgname = rawmakase
 	depends = glibc
