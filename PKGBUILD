@@ -4,12 +4,15 @@
 # directory to the AUR as-is, and fill in the checksum after each release.
 
 pkgname=rediff-desktop-bin
-pkgver=0.0.1
+pkgver=0.0.2
 pkgrel=1
 pkgdesc="Desktop front-end for rediff — review and refine AI-assisted code changes in git repositories"
 arch=('x86_64')
 url="https://github.com/s3rius/rediff"
 license=('MIT')
+# This package and the -git one install the same files (binary, desktop
+# entry, icons) and cannot coexist.
+conflicts=('rediff-desktop-git')
 # The link closure of the built binary, mapped to packages:
 #   libgcc_s.so.1         gcc-libs  (Rust unwinding runtime)
 #   libxcb.so.1           libxcb    (also provides libxcb-xkb.so.1 and
@@ -26,7 +29,7 @@ optdepends=('vulkan-icd-loader: Vulkan loader for wgpu rendering'
 source=("https://github.com/s3rius/rediff/releases/download/$pkgver/rediff-desktop-$pkgver-x86_64.tar.gz")
 # Filled in with the real digest by the release workflow's aur-sync job on
 # the AUR copy after every release; this in-repo template stays SKIP.
-sha256sums=('7f593c5aa9b055e02f0f4a6dca5c9902dc8f9d089011c7c438048a0619f3979b')
+sha256sums=('11924241ac57368c43698aeb30e5e9e5737d975ecf7dcd407994581337da4e99')
 
 package() {
   install -Dm755 usr/bin/rediff-desktop \
