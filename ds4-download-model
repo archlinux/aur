@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+# Keep the upstream script and its support files together, even in a staged install.
+bin_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+downloader=$bin_dir/../share/dwarfstar/download_model.sh
+case ${1-} in
+    ''|-h|--help|help|mistral5) exec /bin/sh "$downloader" "$@" ;;
+esac
+
+# XDG base directories must be absolute.
+case ${XDG_DATA_HOME:-} in
+    /*) data_home=$XDG_DATA_HOME ;;
+    *) data_home=$HOME/.local/share ;;
+esac
+model_home=$data_home/dwarfstar
+case ${DS4_GGUF_DIR:-} in
+    '') DS4_GGUF_DIR=$model_home/gguf ;;
+    /*) ;;
+    *) DS4_GGUF_DIR=$PWD/$DS4_GGUF_DIR ;;
+esac
+export DS4_GGUF_DIR
+mkdir -p -- "$model_home"
+# Upstream updates ds4flash.gguf in its working directory.
+cd -- "$model_home"
+exec /bin/sh "$downloader" "$@"
