@@ -17,7 +17,7 @@ pkgbase = dnsjit-git
 	depends = xz
 	depends = zlib
 	depends = zstd
-	provides = dnsjit
+	provides = dnsjit=1.7.0.r0.cce6a7d
 	conflicts = dnsjit
 	source = git+https://codeberg.org/DNS-OARC/dnsjit.git
 	sha256sums = SKIP

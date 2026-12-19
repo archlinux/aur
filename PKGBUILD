@@ -23,7 +23,7 @@ depends=(
 makedepends=(
     'git'
     )
-provides=("${pkgname%-git}")
+provides=("${pkgname%-git}=${pkgver}")
 conflicts=("${pkgname%-git}")
 source=("git+https://codeberg.org/DNS-OARC/${pkgname%-git}.git")
 sha256sums=('SKIP')
