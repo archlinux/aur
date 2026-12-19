@@ -2,7 +2,7 @@
 _pkgname=cubyz
 
 pkgname=cubyz-bin
-pkgver=0.4.2
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Open source voxel sandbox game"
 arch=("x86_64" "aarch64")
@@ -14,9 +14,9 @@ source=("$_pkgname.desktop"
 md5sums=("c2ef0d9256c5213e3a8d3a28117f65bd"
          "945afd003b39ee45a36ad50b2e9ca9e5")
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::$url/releases/download/$pkgver/Linux-x86_64.tar.gz")
-sha256sums_x86_64=("93abb55dd6e98410af1b1ff28d678d948dfeaba51c35cbc1a4231c00d03b9f98")
+sha256sums_x86_64=("c331646d8bf54038cb357659c3426f352151111468f5c5ad03a0fc2f75e17c82")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.tar.gz::$url/releases/download/$pkgver/Linux-aarch64.tar.gz")
-sha256sums_aarch64=("d405b616cb2f42c218e36f2999f16d2eb976f7b4e9f83ab33935d35f94d55fe2")
+sha256sums_aarch64=("1f45b36dd7acf3e6506a8b176371474c9dd3290c9969d12ab093906a263b1cdb")
 
 package() {
 	# Copy application icon, .desktop file and launcher script
