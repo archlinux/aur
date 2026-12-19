@@ -1,6 +1,6 @@
 pkgbase = haven-desktop-bin
 	pkgdesc = Matrix chat and social client, built on Element Web/Desktop (prebuilt binary)
-	pkgver = 0.13.0
+	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://github.com/Haven-Organization/haven-desktop
 	install = haven-desktop-bin.install
@@ -24,9 +24,9 @@ pkgbase = haven-desktop-bin
 	conflicts = haven-desktop
 	options = !strip
 	options = !debug
-	source = haven-desktop-0.13.0.pacman::https://github.com/Haven-Organization/haven-desktop/releases/download/haven-v0.13.0/Haven-linux-x64.pacman
-	source = LICENSE::https://raw.githubusercontent.com/Haven-Organization/haven-desktop/haven-v0.13.0/LICENSE
-	sha256sums = a45a94451c212fe5ed78588f1d886bc60ee2684488ccbe04910148dda0f08aa1
+	source = haven-desktop-0.14.0.pacman::https://github.com/Haven-Organization/haven-desktop/releases/download/haven-v0.14.0/Haven-linux-x64.pacman
+	source = LICENSE::https://raw.githubusercontent.com/Haven-Organization/haven-desktop/haven-v0.14.0/LICENSE
+	sha256sums = 9f5ad27773073a3c3ca7e4fa889e4ef7df4c1223bc8b1643b6a46f122d730e7a
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
 
 pkgname = haven-desktop-bin

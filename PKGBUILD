@@ -1,6 +1,6 @@
 # Maintainer: Haven Software <havensoftware@zohomail.com>
 pkgname=haven-desktop-bin
-pkgver=0.13.0
+pkgver=0.14.0
 pkgrel=1
 pkgdesc="Matrix chat and social client, built on Element Web/Desktop (prebuilt binary)"
 arch=('x86_64')
@@ -27,7 +27,7 @@ depends=(
 )
 source=("haven-desktop-${pkgver}.pacman::https://github.com/Haven-Organization/haven-desktop/releases/download/haven-v${pkgver}/Haven-linux-x64.pacman"
         "LICENSE::https://raw.githubusercontent.com/Haven-Organization/haven-desktop/haven-v${pkgver}/LICENSE")
-sha256sums=('a45a94451c212fe5ed78588f1d886bc60ee2684488ccbe04910148dda0f08aa1'
+sha256sums=('9f5ad27773073a3c3ca7e4fa889e4ef7df4c1223bc8b1643b6a46f122d730e7a'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 install=haven-desktop-bin.install
 
