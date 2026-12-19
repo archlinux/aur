@@ -1,12 +1,12 @@
 pkgbase = tdocker
 	pkgdesc = A minimalistic terminal UI for everyday Docker operations
-	pkgver = 0.7.3
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/pivovarit/tdocker
 	arch = x86_64
 	license = MIT
 	makedepends = go
-	source = https://github.com/pivovarit/tdocker/archive/refs/tags/v0.7.3.tar.gz
-	sha256sums = 12d1a6117abbc9a4dfc082ed92ad6ee92d802d106c372fabb2232646fc917559
+	source = https://github.com/pivovarit/tdocker/archive/refs/tags/v0.8.0.tar.gz
+	sha256sums = d5291160855a99db830eec37ebb44916cdb0efeaec748b96f111570f4b5a6c42
 
 pkgname = tdocker

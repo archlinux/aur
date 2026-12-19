@@ -2,7 +2,7 @@
 # Maintainer:  Radu Potop <radu at wooptoo dot com>
 
 pkgname=tdocker
-pkgver=0.7.3
+pkgver=0.8.0
 pkgrel=1
 pkgdesc='A minimalistic terminal UI for everyday Docker operations'
 arch=('x86_64')
@@ -10,7 +10,7 @@ url="https://github.com/pivovarit/tdocker"
 license=('MIT')
 source=("${url}/archive/refs/tags/v${pkgver}.tar.gz")
 makedepends=('go')
-sha256sums=('12d1a6117abbc9a4dfc082ed92ad6ee92d802d106c372fabb2232646fc917559')
+sha256sums=('d5291160855a99db830eec37ebb44916cdb0efeaec748b96f111570f4b5a6c42')
 
 build() {
     cd "${srcdir}/$pkgname-$pkgver"
