@@ -5,14 +5,14 @@
 # Contributor: Jesus Jerez <jhuss@archlinux.org.ve>
 
 pkgname=eclipse-platform
-pkgver=4.40
-_pkgbuild=202606010713
+pkgver=4.42
+_pkgbuild=202611252300
 pkgrel=1
 pkgdesc="A minimal installation suitable for complete per-user customization with the built-in Eclipse package manager"
 url="https://www.eclipse.org"
 arch=("x86_64")
 license=("EPL")
-depends=("java-runtime>=21" "unzip" "webkit2gtk")
+depends=("java-runtime>=25" "unzip" "webkit2gtk")
 optdepends=()
 conflicts=("eclipse-common")
 provides=("eclipse=$pkgver")
@@ -25,7 +25,7 @@ source=(
 )
 
 sha512sums=(
-  "1162c9101defa21c8e57315f422450c6a812703ba0e5dfdf39942ce96a5e2f9bf3ddeebab167bc0ef4a45ebd14903995c271f97eb98e001c863546fb29eb07e8"
+  "f1666fe7a1aff06430037b43c8d14787d0efeda89ef96c2bbcbf362adc5a133d82160c10abc7511bdd6d90c1d864c4cbaf2e2115bad0165b85f13b5be904c0e2"
   "5d0068de0b134468d6a9f0c2be1ac7a8253152cac9e9561ba32c0bc11bb503dbcc7dba64ff3989179c3276bac9153bae46205d86978442a067837eb8677c384d"
   "44b1427e884dc455726ef93276c800f7f0079c5008dd67e55084bb73f4b9e095397f126230ecdc506cb576a5747d18e216f531bf99876a0f9457d8cd5abed9d2"
 )
