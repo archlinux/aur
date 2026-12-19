@@ -3,7 +3,7 @@
 _pkgauthor=walles
 _pkgname=moor
 pkgname=${_pkgname}-bin
-pkgver=2.19.10
+pkgver=2.20.0
 pkgrel=1
 pkgdesc="A pager designed to just do the right thing without any configuration"
 
@@ -26,13 +26,13 @@ source=("${_pkgname}-${pkgver}.1::${_urlraw}/${_pkgname}.1"
 source_x86_64=("${_pkgname}-${arch[0]}-${pkgver}::${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linux-${_barch[0]}")
 source_i686=("${_pkgname}-${arch[1]}-${pkgver}::${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linux-${_barch[1]}")
 source_aarch64=("${_pkgname}-${arch[2]}-${pkgver}::${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linux-${_barch[2]}")
-sha256sums=('c25e0ade5ca0a9b13076f4909c1700e4a51383832be938b23876eabc386c60cc'
+sha256sums=('75166a413d0debb0f0f65c13763e361a20e8033ad9c7b319f63932175903007d'
             'f5f073e5c2be82c3e2cb7e0b67a5a72c7f563f08bf7e45da3ed05b8c1358d45c'
             '663fec717c38f524c8e5c707ea17bd5d6ac92433f1487ade5f0e6fdebfee1358'
-            '9266fe157592e7f83319f30bcc8a0b472d21594f92502e8af64bd8d3abda5659')
-sha256sums_x86_64=('80ee8c2e9799cc583c3f2688de3cd4fa2fdf8a0817c8f2b5e45456a622dca5e5')
-sha256sums_i686=('6ba6b779332af8e40d782d15bfc7586c1ca6ad2663a1d287374a737238de0fbb')
-sha256sums_aarch64=('8349e16598a66b29c43fd1a6cc408b3ed3d4590fcf0619b87d4cf853451afa6a')
+            'a71f2d8ffddf3aff2d0088328d77812e93ef33a489d832abcbee8935768dd819')
+sha256sums_x86_64=('46ca8825b7c4b02b0e92a106479755b6a066b008b80e176dafe929d2c0a13d60')
+sha256sums_i686=('83a1e1476e41baceb5012b547399d444792295407b4a226bdcb6a4457a2c7c5d')
+sha256sums_aarch64=('d7be78b51ef4582b6bffc3b02fe62b1d24c853bf42ad74160f80f221273fb978')
 
 
 package() {
