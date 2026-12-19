@@ -2,7 +2,7 @@
 
 pkgname=umbriel-git
 pkgver=0.1.0.r1225.2339fc3
-pkgrel=3
+pkgrel=4
 epoch=1
 pkgdesc='A Wayland compositor designed for daily use, with scrolling, dwindle, and master layouts, per-output workspaces, window rules, blur, shadows, and fluid animations'
 arch=('x86_64' 'aarch64')
@@ -19,6 +19,7 @@ depends=(
   'libei>=1.3'
   'libglvnd'
   'libinput'
+  'libpng'
   'libudev.so'
   'libxcb'
   'libxkbcommon'
