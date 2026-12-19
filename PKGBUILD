@@ -13,7 +13,7 @@ depends=(
   'libxcb' 'libxcomposite' 'libxdamage' 'libxext' 'libxfixes' 'libxkbcommon'
   'libxrandr' 'mesa' 'nspr' 'nss' 'pango' 'systemd-libs' 'util-linux'
 )
-makedepends=('asar' 'squashfs-tools')
+makedepends=('asar' 'imagemagick' 'squashfs-tools')
 checkdepends=('desktop-file-utils')
 optdepends=('libsecret: desktop keyring support'
             'xdg-utils: opening external URLs and files')
@@ -24,6 +24,7 @@ options=('!strip' '!debug')
 _appimage=Token-Monitor-${pkgver}.AppImage
 _license=token-monitor-${pkgver}-LICENSE
 _icon=usr/share/icons/hicolor/1024x1024/apps/token-monitor.png
+_icon_sizes=(48 256)
 source=(
   'token-monitor'
   'package-managed-updates.patch'
@@ -54,11 +55,17 @@ prepare() {
   patch --batch --forward --fuzz=0 -p1 -d app -i "${srcdir}/package-managed-updates.patch"
 
   sed -e 's/^Exec=.*/Exec=token-monitor %U/' \
+      -e 's/^StartupWMClass=.*/StartupWMClass=token-monitor/' \
       -e '/^X-AppImage-Version=/d' \
       squashfs-root/token-monitor.desktop > token-monitor.desktop
 }
 
 build() {
+  local size
+  for size in "${_icon_sizes[@]}"; do
+    magick "squashfs-root/${_icon}" -resize "${size}x${size}" -strip "token-monitor-${size}.png"
+  done
+
   rm -rf -- patched.asar.unpacked
   asar pack app patched.asar --unpack-dir 'node_modules/{@koromix,@tokscale,tokscale}'
 
@@ -101,7 +108,14 @@ package() {
   install -Dm755 token-monitor.AppImage "${pkgdir}/opt/${pkgname}/token-monitor.AppImage"
   install -Dm755 token-monitor "${pkgdir}/usr/bin/token-monitor"
   install -Dm644 token-monitor.desktop "${pkgdir}/usr/share/applications/token-monitor.desktop"
-  install -Dm644 "squashfs-root/${_icon}" "${pkgdir}/${_icon}"
+
+  local size
+  for size in "${_icon_sizes[@]}"; do
+    install -Dm644 "token-monitor-${size}.png" \
+      "${pkgdir}/usr/share/icons/hicolor/${size}x${size}/apps/token-monitor.png"
+  done
+  install -Dm644 "squashfs-root/${_icon}" \
+    "${pkgdir}/usr/share/icons/hicolor/512x512@2/apps/token-monitor.png"
 
   install -Dm644 "${_license}" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
   install -m644 squashfs-root/LICENSE.electron.txt squashfs-root/LICENSES.chromium.html \
