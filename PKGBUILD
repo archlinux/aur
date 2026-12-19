@@ -6,7 +6,7 @@ _appname=${_gitname,,}
 pkgname=${_appname}-bin
 pkgdesc="Keyboard-first terminal Git client: commit graph, branches, worktrees, vim-style keys"
 
-pkgver=0.24.1
+pkgver=0.25.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('bd21451fbed9441a0c00b1e5c2cb05ec5274028f5529a1f4909bdb37d7d78772')
-sha256sums_aarch64=('79ee12c2afe9bd2f23688e743e016ce1a3411ff9604506735affcc1a0865a232')
+sha256sums_x86_64=('72822ba437095cd581ede3525c5ecce960528544efb5b2ee66a922476e96f5bc')
+sha256sums_aarch64=('c3fb66eca1d918b2fcc6ff4c4cbe5af993bb18631d0cd22bce3ff61dbaca71e6')
 
 
 case ${CARCH} in
