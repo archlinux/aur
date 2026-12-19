@@ -1,0 +1,5 @@
+[geeratya-bin]
+source = "github"
+github = "Aleksanderis/Geeratya"
+use_latest_release = true
+prefix = "v"
