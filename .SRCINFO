@@ -1,0 +1,21 @@
+pkgbase = toulbar2
+	pkgdesc = Exact solver for cost function networks, weighted CSPs and graphical models
+	pkgver = 1.4.0
+	pkgrel = 1
+	url = https://github.com/toulbar2/toulbar2
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = boost
+	makedepends = cmake
+	depends = boost-libs
+	depends = glibc
+	depends = gmp
+	depends = jemalloc
+	depends = libgcc
+	depends = libstdc++
+	depends = xz
+	source = toulbar2-1.4.0.tar.gz::https://github.com/toulbar2/toulbar2/archive/refs/tags/v1.4.0.tar.gz
+	sha256sums = e7a6f122995a4e11c48301d74dfd1626d355498038f9956385e367a786d26b66
+
+pkgname = toulbar2
