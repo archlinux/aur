@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Fast, modern, and intuitive terminal editor with a rope-based buffer"
 
-pkgver=0.6.4
+pkgver=0.6.5
 pkgrel=1
 _gitversion=${pkgver}
 
@@ -28,8 +28,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('93d6693f34267c79a9c90360e12f6255fee7a4f8ce57eb457d2ebb42f3abd18e')
-sha256sums_aarch64=('21bd8d4e6b0d736b3c63cc971b44beda36e52b0716f09b3029b41c800da262ea')
+sha256sums_x86_64=('750e58da15166a70a5178b30a24a56ee93e1e73bd76e5a965e6766614778c353')
+sha256sums_aarch64=('b019e5a16ac8f6d0042e26c2a0978d8c7e2afdde22ace353d2d31ed76f7bfdd9')
 
 
 case ${CARCH} in
