@@ -1,6 +1,6 @@
 pkgbase = astrlink-bin
 	pkgdesc = A local privacy gateway for AI agents
-	pkgver = 0.3.17
+	pkgver = 0.3.18
 	pkgrel = 1
 	url = https://astrlink.com
 	arch = x86_64
@@ -17,10 +17,10 @@ pkgbase = astrlink-bin
 	optdepends = gtk-layer-shell: for the window hints that some desktops use
 	provides = astrlink
 	conflicts = astrlink
-	noextract = astrlink_0.3.17_amd64.deb
+	noextract = astrlink_0.3.18_amd64.deb
 	options = !strip
 	options = !debug
-	source_x86_64 = astrlink_0.3.17_amd64.deb::https://github.com/Calcium-Ion/AstrLink/releases/download/v0.3.17/astrlink_0.3.17_amd64.deb
-	sha256sums_x86_64 = 99db3728b01b843aecdda26848b19aee00764e39f85f9ab302f9237cfcd2225e
+	source_x86_64 = astrlink_0.3.18_amd64.deb::https://github.com/Calcium-Ion/AstrLink/releases/download/v0.3.18/astrlink_0.3.18_amd64.deb
+	sha256sums_x86_64 = 2460ae039954b898a9eca8a5f3db175a477091593d0921d53494fc7382c68c9c
 
 pkgname = astrlink-bin
