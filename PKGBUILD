@@ -3,7 +3,7 @@ pkgname=tapauth-git
 # Placeholder only: makepkg recomputes this from the checked-out source via
 # pkgver(), and the AUR sync workflow rewrites it on every push to main so AUR
 # helpers see a new version and offer the update.
-pkgver=0.12.0.r16.g75c00e5
+pkgver=0.12.1.r0.gcfe3b2b
 pkgrel=1
 pkgdesc="Local smartphone-based authentication framework engine (Development/Git version)"
 arch=('x86_64' 'aarch64')

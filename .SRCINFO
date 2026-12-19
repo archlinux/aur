@@ -1,6 +1,6 @@
 pkgbase = tapauth-git
 	pkgdesc = Local smartphone-based authentication framework engine (Development/Git version)
-	pkgver = 0.12.0.r16.g75c00e5
+	pkgver = 0.12.1.r0.gcfe3b2b
 	pkgrel = 1
 	url = https://github.com/lolle2000la/tapauth
 	install = tapauth-git.install
