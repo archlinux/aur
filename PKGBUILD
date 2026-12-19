@@ -1,7 +1,7 @@
 # Maintainer: Lev Levitsky <levlev@mail.ru>
 pkgbase='percolator-bin'
 pkgname='percolator'
-pkgver=4.00.01
+pkgver=4.00.02
 pkgrel=1
 pkgdesc="Software for postprocessing of shotgun proteomics data"
 arch=('x86_64')
@@ -12,7 +12,7 @@ makedepends=()
 conflicts=('percolator-git')
 source=("ubuntu-packages.zip::https://github.com/percolator/percolator/releases/download/rel-${pkgver//./-}/ubuntu-packages.zip"
         "license.txt::https://raw.githubusercontent.com/percolator/percolator/rel-${pkgver//./-}/license.txt")
-sha256sums=('83a19401babb08eff65eaeaa223539949fd627a02bb2e542dddc95be21e65c47'
+sha256sums=('e85bad1d7c99e7858a30a882d2244c1f10b359d93bdf1447c9b49b18b86bd814'
             '47af14373dcd046971a95e3c1d5cf9a9612aae9efa9545b66311f942c7902d1a')
 
 # The release ships the deb inside ubuntu-packages.zip; note the deb

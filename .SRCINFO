@@ -1,6 +1,6 @@
 pkgbase = percolator-bin
 	pkgdesc = Software for postprocessing of shotgun proteomics data
-	pkgver = 4.00.01
+	pkgver = 4.00.02
 	pkgrel = 1
 	url = https://github.com/percolator/percolator
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = percolator-bin
 	depends = gcc-libs
 	depends = unzip
 	conflicts = percolator-git
-	source = ubuntu-packages.zip::https://github.com/percolator/percolator/releases/download/rel-4-00-01/ubuntu-packages.zip
-	source = license.txt::https://raw.githubusercontent.com/percolator/percolator/rel-4-00-01/license.txt
-	sha256sums = 83a19401babb08eff65eaeaa223539949fd627a02bb2e542dddc95be21e65c47
+	source = ubuntu-packages.zip::https://github.com/percolator/percolator/releases/download/rel-4-00-02/ubuntu-packages.zip
+	source = license.txt::https://raw.githubusercontent.com/percolator/percolator/rel-4-00-02/license.txt
+	sha256sums = e85bad1d7c99e7858a30a882d2244c1f10b359d93bdf1447c9b49b18b86bd814
 	sha256sums = 47af14373dcd046971a95e3c1d5cf9a9612aae9efa9545b66311f942c7902d1a
 
 pkgname = percolator
