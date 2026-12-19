@@ -1,6 +1,6 @@
 pkgbase = ecapture-bin
 	pkgdesc = Capturing SSL/TLS plaintext without a CA certificate using eBPF. (Binary package from GitHub Releases)
-	pkgver = 2.12.1
+	pkgver = 2.12.2
 	pkgrel = 1
 	url = https://ecapture.cc/
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = ecapture-bin
 	license = Apache-2.0
 	provides = ecapture
 	conflicts = ecapture
-	source_x86_64 = https://github.com/gojue/ecapture/releases/download/v2.12.1/ecapture-v2.12.1-linux-amd64.tar.gz
-	sha256sums_x86_64 = 1546164463f1fd37c6fc331f930e583344b0c556422ac11a4b03cd9dfaed4cb8
-	source_aarch64 = https://github.com/gojue/ecapture/releases/download/v2.12.1/ecapture-v2.12.1-linux-arm64.tar.gz
-	sha256sums_aarch64 = 26bcc95219e7860b3a88a4079473cd6b625583d5b3e2269ad5a42ef6fa2d8345
+	source_x86_64 = https://github.com/gojue/ecapture/releases/download/v2.12.2/ecapture-v2.12.2-linux-amd64.tar.gz
+	sha256sums_x86_64 = 61e72e21dd1b8c2460c6e45a6f72bd696fa1e61cf2c5061906a4fa0c1fc8c3f4
+	source_aarch64 = https://github.com/gojue/ecapture/releases/download/v2.12.2/ecapture-v2.12.2-linux-arm64.tar.gz
+	sha256sums_aarch64 = 62efb66aadacf554ca29e7c4e13e300bcf27d9245e852a75461676231614022c
 
 pkgname = ecapture-bin
