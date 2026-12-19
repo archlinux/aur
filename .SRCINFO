@@ -1,0 +1,15 @@
+pkgbase = cppnumericalsolvers
+	pkgdesc = Header-only C++ numerical optimization solvers using Eigen
+	pkgver = 2.0.0
+	pkgrel = 1
+	url = https://github.com/PatWie/CppNumericalSolvers
+	arch = any
+	license = MIT
+	checkdepends = gtest
+	makedepends = cmake
+	makedepends = ninja
+	depends = eigen
+	source = cppnumericalsolvers-a48e4e719a03803b8d952842a84ed64db5b096b7.tar.gz::https://github.com/PatWie/CppNumericalSolvers/archive/a48e4e719a03803b8d952842a84ed64db5b096b7.tar.gz
+	sha256sums = adad4818696ac22f6770ba2dafe16d2c656f2113b71cef271f1791a19439fb17
+
+pkgname = cppnumericalsolvers
