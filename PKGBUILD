@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Compiler, language server and package manager of the Zeen language"
 
-pkgver=0.8.0
+pkgver=0.8.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -27,8 +27,8 @@ options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${pkgver}-${_barch[1]}.tar.gz")
-sha256sums_x86_64=('28a9063b1169d04d0feecc124754add0128e0e0d27e44993810f1b9ec07c9bfd')
-sha256sums_aarch64=('49a0689408298b4aca9c4bc14637f0bb1dd973e42c02a3fb138aa92475d13c3c')
+sha256sums_x86_64=('4f0fefd9fccc50caccae9c97e66e359d0619fd61c556b2bd9e9fa055f6b0d07d')
+sha256sums_aarch64=('81ae089804fa7b3ccee9ccb36d4bfb3d9112c695da33d063f36bbc75836c19e5')
 
 
 case ${CARCH} in
