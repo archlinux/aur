@@ -2,7 +2,7 @@
 # Contributor: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=limma
-_pkgver=4.0.0
+_pkgver=4.0.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -30,8 +30,8 @@ optdepends=(
   r-vsn
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('09367a161c6d8198638bc43b04c9961c')
-b2sums=('41337a92eda7995e210f3054c9c37e4ac0b8f7b5019d67f1708f0e5ce1e3cf611863d7d7688fc7dd285371548f04ea22032489282e39eedc44fc4e7baa882cc1')
+md5sums=('ad3b68881b57bb3a63f16898ed25f37f')
+b2sums=('1038accef625af90993ce116761b1322376fb399a1d70d0d25586cfceb092d4f8a75a4d98a6fc9f013e03f1c13ccf33e02c1dc84db7b4a4713184df54a81ed8d')
 
 build() {
   mkdir build
