@@ -9,7 +9,7 @@
 # attaches the result to the GitHub release, which cordial-bin then repackages.
 
 pkgname=cordial
-pkgver=0.35.4
+pkgver=0.36.0
 pkgrel=1
 pkgdesc="Run Roblox's official Android build natively (downloaded on first run)"
 arch=('x86_64')
@@ -64,7 +64,6 @@ optdepends=(
   'android-tools: copy the Quest build off a headset for Play in VR'
   'bubblewrap: kernel sandbox for plugins'
   'deno: run plugins, which are all off until you allow one'
-  'ffmpeg: gameplay recording'
   'gamemode: performance CPU governor while playing'
   'libpipewire: sound through PipeWire'
   'libpulse: sound through PulseAudio'
@@ -96,7 +95,7 @@ source=(
 )
 # The first covers the commit the tag names, so a moved tag fails here. It can
 # only be written after tagging, because this file is in that commit.
-sha256sums=('0cc2f0c95ea6599138daed6e6b6524482d4cc5a58388881cba08b6daf30c3f2b'
+sha256sums=('9eb3bac3edad4f0db792690840154ed4db3f7ca91a1d419193ccb5c9063c3c08'
             'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP'
             'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
