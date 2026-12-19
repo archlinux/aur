@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A free, privacy-first automatic file organizer that quietly sorts your Downloads folder from the system tray"
 
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -28,9 +28,9 @@ options=(!strip)
 source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/${_appname^}_${pkgver}_${_barch[0]}.deb")
-sha256sums=('a708fc6797dc4b0f508272f064213760828d4a687eef8ad1c68febc89d4e7ee7'
+sha256sums=('40cae7cbb67f8f4960c6311e37807bd6233b33d6f50e3ee4435aac36a3dbb3fe'
             'e27f44e9a62cf3ec22d9e2fe734772fa1b96e24459c3a3fb3957797824c3b5d1')
-sha256sums_x86_64=('ae47db65e7b10731a5bc0ebd97267589d131d939caa088a5c754a33838fa9394')
+sha256sums_x86_64=('6ebc2f158be8cba31375214c54990ab7fc0b02badec0607b3bf7401ccdb352b0')
 
 
 package() {
