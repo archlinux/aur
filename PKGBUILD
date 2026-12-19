@@ -1,4 +1,5 @@
-# Maintainer: Mark Wagie <mark dot wagie at proton dot me>
+# Maintainer:
+# Contributor: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=zsync2
 _pkgver=2.0.0-alpha-1-20250926
 pkgver=${_pkgver//-/.}
@@ -28,7 +29,7 @@ build() {
     -DCMAKE_INSTALL_PREFIX='/usr' \
     -DUSE_SYSTEM_CPR='ON' \
     -DUSE_SYSTEM_ARGS='ON' \
-    -Wno-dev
+    -Wno-author
   cmake --build build
 }
 
