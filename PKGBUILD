@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=pi-ext-commandcode
-pkgver=0.8.10
+pkgver=0.8.11
 pkgrel=1
 pkgdesc='Command Code provider for the Pi coding agent (unofficial community integration)'
 arch=('any')
@@ -14,7 +14,7 @@ _piname=pi-commandcode-provider
 _npmname=pi-commandcode-provider
 
 source=("${_npmname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/${_npmname}-${pkgver}.tgz")
-sha256sums=('3672969ac6ea5d012c1d16fa975c7bf720aa45136e99c199138e8e2246fd2edc')
+sha256sums=('16b820798f54994555290ac329906c2b17ff0eb52e61b071950a5c186164350a')
 
 latestver() {
   curl -fsSL "https://registry.npmjs.org/${_npmname}/latest" | jq -r '.version'
