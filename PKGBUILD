@@ -11,7 +11,7 @@
 # shellcheck disable=SC2034,SC2128,SC2154
 pkgbase=tessera-tiling-bin
 pkgname=(tessera-tiling-bin tessera-tiling-ui-gtk-bin tessera-tiling-ui-qt-bin)
-pkgver=0.1.0alpha.4
+pkgver=1.0.0alpha.1
 pkgrel=1
 pkgdesc='Tiling application for Linux desktops, prebuilt binaries'
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ options=('!strip' '!debug')
 # forbids hyphens there. The hyphen is dropped (not underscored) on purpose:
 # vercmp orders 0.1.0alpha.1 < 0.1.0, so an alpha install upgrades to stable,
 # while 0.1.0_alpha.1 > 0.1.0 would block that upgrade.
-_tag=0.1.0-alpha.4
+_tag=1.0.0-alpha.1
 _release="https://github.com/tessera-tiling/tessera-tiling/releases/download/$_tag"
 # `tessera.service` is the unit of the release the tarball leaves out (its ExecStart names
 # /usr/bin/tessera, which no portable layout has); it sits next to this file in the AUR.
@@ -31,8 +31,8 @@ source=('tessera.service')
 source_x86_64=("tessera-$_tag-linux-x86_64.tar.gz::$_release/tessera-$_tag-linux-x86_64.tar.gz")
 source_aarch64=("tessera-$_tag-linux-aarch64.tar.gz::$_release/tessera-$_tag-linux-aarch64.tar.gz")
 sha256sums=('cc099d337e2fd2443547c07a77acfcff3f619172d38a9f9edafccc954d16c360') # template marker: the release workflow writes the real checksum
-sha256sums_x86_64=('322530841e69b3f1bbdec8a710a7f7ffcb4a68070c9b0a67f37c06091ba2b159') # template marker
-sha256sums_aarch64=('279673c97424ea1a031541039a568497637fa00da9776cbfbb4df16579ecce8a') # template marker
+sha256sums_x86_64=('9590499be7d3910dbda2be5a6f960cb229a48d5a454299135cc76dccc0fde93e') # template marker
+sha256sums_aarch64=('3a3d9a2a12fb87fa10d4bde9618c46420b9ede0876c61c1f044706aa111d8ec6') # template marker
 
 _payload() {
     cd "$srcdir/tessera-$_tag-linux-$CARCH" || return
