@@ -1,7 +1,7 @@
 # Maintainer: Martins Mozeiko <martins.mozeiko@gmail.com>
 
 pkgname=ownfoil
-pkgver=2.5.0
+pkgver=2.5.1
 pkgrel=1
 pkgdesc='Switch library manager, with a self-hosted Tinfoil Shop'
 arch=('any')
@@ -31,7 +31,7 @@ source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz"
         'ownfoil.sysusers'
         'ownfoil.tmpfiles'
 )
-sha256sums=('5ef970efc32fe7625fa5e0810a8b5075b5be92a4e4d6dcf6be6e7c42988e8c8e'
+sha256sums=('985b23ae152847986dc55431585ce1e6accaf76ae19294d9434c082c64e23171'
             '6125cf80726fc954208f5daf6dfce3836f94ed019d307454185ca7414021f11f'
             'aee7a6c72d655e29365fe266165ffb714666507a9536871500ced59e0f5d992f'
             'abe899a8eecb080f3b938c2441e09838a539f6bfc00e8207ade74bb18c1a5a12')
