@@ -6,7 +6,7 @@ _appname=DashBeam
 pkgname=${_appname,,}-bin
 pkgdesc="Send files and folders anywhere in the world without storing in cloud"
 
-pkgver=0.7.3
+pkgver=0.7.4
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,10 +30,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.deb")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[1]}.deb")
-sha256sums=('b08cbc85a62fa0c11424778e3c9d233935aff078b4dde48455470e74934f57f6'
+sha256sums=('20a5a716003cb0a9c3b3b42af173e7a391807e21babb82554ee5a3ba0553b79b'
             '4df3c306dddaaf4baffdff5ca820cc679ac8cd6dc263c6a74517783e42fa7a3b')
-sha256sums_x86_64=('9b8a6338b1b5be2938e6067ceb0eb53ef1515d6924f13d027ccbf0d9abeb1b0b')
-sha256sums_aarch64=('728c531ba5ca69830b21f67fed43fd7060522a5152ac45c3e845db121e731975')
+sha256sums_x86_64=('ef40cbbdb2041ecbd9a45f58c5e1db58ad677bb954f650bc246afec36b431842')
+sha256sums_aarch64=('67f6b1fe2731bea574358c2c28082b458333624e3693b91ce3e001514e4794d8')
 
 
 package() {
