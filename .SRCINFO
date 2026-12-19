@@ -1,0 +1,15 @@
+pkgbase = ccdiff
+	pkgdesc = Coloured diff that also marks the changed characters within a line
+	pkgver = 0.35
+	pkgrel = 1
+	url = https://metacpan.org/dist/App-ccdiff
+	arch = any
+	license = Artistic-2.0
+	checkdepends = perl-capture-tiny
+	depends = perl
+	depends = perl-algorithm-diff
+	options = !emptydirs
+	source = https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/App-ccdiff-0.35.tgz
+	sha256sums = 8bbf8e72023f50ded1bd4dc169fd0e4c052363eab795f98b9342d7e99b6caafc
+
+pkgname = ccdiff
