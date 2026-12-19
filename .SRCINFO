@@ -1,0 +1,21 @@
+pkgbase = vkfft
+	pkgdesc = GPU FFT library for Vulkan, CUDA, HIP, OpenCL and Level Zero
+	pkgver = 1.3.4
+	pkgrel = 1
+	url = https://github.com/DTolm/VkFFT
+	arch = any
+	license = MIT
+	checkdepends = gcc
+	checkdepends = opencl-headers
+	checkdepends = ocl-icd
+	optdepends = cuda: CUDA backend
+	optdepends = vulkan-headers: Vulkan backend headers
+	optdepends = glslang: Vulkan shader compilation
+	optdepends = opencl-headers: OpenCL backend headers
+	optdepends = ocl-icd: OpenCL backend loader
+	optdepends = hip-runtime-amd: HIP backend
+	optdepends = level-zero-loader: Level Zero backend
+	source = vkfft-v1.3.4.tar.gz::https://github.com/DTolm/VkFFT/archive/refs/tags/v1.3.4.tar.gz
+	sha256sums = b61055393adb3adc79009fe12401cbfbbdfba584e665e9c35fcbf4b32fb31f30
+
+pkgname = vkfft
