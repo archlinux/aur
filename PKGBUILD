@@ -4,7 +4,7 @@
 # Contributor: Clarence <xjh.azzbcc@gmail.com>
 pkgname="ocenaudio-bin"
 _pkgname=ocenaudio
-pkgver=3.22.3
+pkgver=3.22.4
 pkgrel=1
 pkgdesc="Cross-platform, easy to use, fast and functional audio editor"
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 
 source=("${_pkgname}-${pkgver}_x86_64.tar.zst::https://www.ocenaudio.com/downloads/index.php/ocenaudio_archlinux.pkg.tar.zst?version=v${pkgver}")
-sha512sums=('db2df473e118deeec734d20a12c3a2d08e422982b4f2d6a9896d9a32715da9a98c38a1886a837bee10b870df726719d238397154525932651e77300d57cf83c9')
+sha512sums=('5fcae100087c271022fdddb89eb20e94dac4c4b8ea6f7227a2e26853087850c156d9ba9c632f68c2a3dceadf52b15301eb99e300a847dfa7cbc669124be8b06b')
 
 package() {
   cp -r "$srcdir/opt" "$pkgdir/"
