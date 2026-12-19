@@ -1,27 +1,26 @@
 # Maintainer: TheAssFoundation <https://github.com/TheAssFoundation>
 pkgname=asscode
-pkgver=1.0.10
+pkgver=1.0.11
 pkgrel=1
 pkgdesc="Coding-agent workspace for Claude, Codex and Ollama with sandboxed tools and optional desktop commands"
 arch=('x86_64')
 url="https://github.com/TheAssFoundation/asscode"
-license=('GPL-3.0-or-later' 'GPL-3.0-only' 'AGPL-3.0-or-later' 'MIT')
+license=('GPL-3.0-or-later')
 # bubblewrap (the sandbox) and git (.git protection checks, job reviews) are run, not linked: namcap cannot see them.
-depends=('gtk4' 'glib2' 'graphene' 'sqlite' 'libgcc' 'libstdc++' 'glibc' 'bash' 'bubblewrap' 'git' 'hicolor-icon-theme'
-         'python' 'vulkan-icd-loader')
-makedepends=('cargo' 'vulkan-headers' 'shaderc' 'gcc')
+depends=('gtk4' 'glib2' 'graphene' 'sqlite' 'libgcc' 'glibc' 'bash' 'bubblewrap' 'git' 'hicolor-icon-theme'
+         'python')
+makedepends=('cargo' 'gcc')
 optdepends=('claude-code: Claude models on your Claude plan (the claude command)'
             'openai-codex: OpenAI models on your ChatGPT plan (the codex command)'
             'ollama: local models'
             'github-cli: GitHub sign-in, clone, push and pull requests'
             'espeak-ng: speech when a model tells you something'
-            'vulkan-driver: hardware Vulkan 1.3 rendering for Mineral Glass materials'
             'plasma-workspace: the Usage Meter widget (local.usagemeter) for the panel or desktop')
 install=asscode.install
 # Pin the reviewed source independently of moving branches and release tags.
-_commit=fcad939648fca268ff763a27daf62ec76108a5b4
+_commit=5c6d9710a42e2010a3fe9391e7c8ec9c5ecd50f5
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/TheAssFoundation/asscode/tar.gz/$_commit")
-sha256sums=('97d36a36b9d5c18d8be326009b6ba9c596005f13abfbf6322d0a5275a4e6064f')
+sha256sums=('fbcbedbe274191b4e1676e3921e2cde20bbef4c9dcc6b79f236fc16de0440e3d')
 options=('!lto')
 
 prepare() {
@@ -32,8 +31,6 @@ prepare() {
 
 _build_env() {
     export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
-    # QuickJS embeds __FILE__ from Cargo's absolute build directory in its assertions.
-    export CFLAGS="$CFLAGS -fmacro-prefix-map=$srcdir=."
 }
 
 build() {
@@ -50,7 +47,7 @@ check() {
     python -B -m unittest discover -s usage-meter/tests
     # The parts that need no sandbox, display or model: policy, store and provider logic.
     cargo test --frozen --release -p asscode-policy -p asscode-store -p asscode-providers
-    cargo test --frozen --release -p asscode-app theme::stylesheet_tests
+    cargo test --frozen --release -p asscode-app layout::sidebar_visibility_survives_restart
 }
 
 package() {
@@ -69,6 +66,4 @@ package() {
     cp -r docs "$pkgdir/usr/share/doc/asscode/docs"
     install -Dm644 usage-meter/README.md "$pkgdir/usr/share/doc/asscode/usage-meter/README.md"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/asscode/LICENSE"
-    cp -r crates/asscode-app/assets/mineral "$pkgdir/usr/share/licenses/asscode/"
-    chmod -R u=rwX,go=rX "$pkgdir/usr/share/licenses/asscode/mineral"
 }
