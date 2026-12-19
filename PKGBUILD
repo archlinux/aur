@@ -2,7 +2,7 @@
 
 pkgname=wish-agent-bin
 _pkgname=wish-agent
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=1
 pkgdesc="Self-hosted AI agent server and web app: long-lived sessions, shell tools and many model providers"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("wish-agent.service")
 source_x86_64=("$_pkgname-$pkgver-x86_64-unknown-linux-gnu.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("$_pkgname-$pkgver-aarch64-unknown-linux-gnu.tar.gz::$url/releases/download/v$pkgver/$_pkgname-$pkgver-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('932ff80ab90865dbeb39168c36293738af32ec5f197c7630930d0a54c2bac0d0')
-sha256sums_x86_64=('bcbd6f6e095fefdfb11cac3e44cb7173bb7d449daa3b53b5b84e4f3ce592f5d3')
-sha256sums_aarch64=('afecde6bfd3818926436843aeac7f66d177011a0cad6c584ea6801d80acefb66')
+sha256sums_x86_64=('4304bd82b56e15eb4cb7162c522d145d969ddea9c350bab07c23553ce8a1e45d')
+sha256sums_aarch64=('f14c4df4006f8e4bc37e70d69305716ae6132fe0690eb75eefa93cc33c9f35ff')
 
 package() {
   cd "$srcdir/$_pkgname-$pkgver-$CARCH-unknown-linux-gnu"
