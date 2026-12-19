@@ -1,0 +1,16 @@
+pkgbase = musicorderer-bin
+	pkgdesc = Rename music files to match official track listings from MusicBrainz (prebuilt)
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/decbr/MusicOrderer
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	provides = musicorderer=1.1.0
+	conflicts = musicorderer
+	source_x86_64 = https://github.com/decbr/MusicOrderer/releases/download/v1.1.0/musicorderer_1.1.0_linux_amd64.tar.gz
+	sha256sums_x86_64 = 3cd977406a3d755c6dfea098f695d11a55fa7efdcaf2ca80c72082c9ec941a09
+	source_aarch64 = https://github.com/decbr/MusicOrderer/releases/download/v1.1.0/musicorderer_1.1.0_linux_arm64.tar.gz
+	sha256sums_aarch64 = 1e4633b9d83c675688a6063968a25c8103babcf8d041560e79f7486325bfda21
+
+pkgname = musicorderer-bin
