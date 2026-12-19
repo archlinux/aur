@@ -1,0 +1,32 @@
+pkgbase = uu-linux-hybrid-bin
+	pkgdesc = Unofficial Linux client for NetEase UU using Rust and Wine
+	pkgver = 20261219.1
+	pkgrel = 1
+	url = https://github.com/Scarecrow928/uu-linux-hybrid
+	arch = x86_64
+	license = MIT
+	depends = bash
+	depends = sudo
+	depends = shadow
+	depends = glibc
+	depends = libgcc
+	depends = systemd
+	depends = wine
+	depends = libpcap
+	depends = 7zip
+	depends = bind
+	depends = ca-certificates
+	depends = curl
+	depends = iproute2
+	depends = nftables
+	depends = openssl
+	depends = slirp4netns
+	depends = util-linux
+	provides = uu-linux-hybrid=20261219.1
+	conflicts = uu-linux-hybrid
+	options = !debug
+	options = !lto
+	source = uu-linux-hybrid-20261219.1-arch-x86_64.tar.gz::https://github.com/Scarecrow928/uu-linux-hybrid/releases/download/v20261219.1/uu-linux-hybrid-20261219.1-arch-x86_64.tar.gz
+	sha256sums = d75b12aa8c438fad12611880ea7dae0acc39462f763a70a3d5c9c7e716ba5f52
+
+pkgname = uu-linux-hybrid-bin
