@@ -1,0 +1,22 @@
+pkgbase = forge-tui-bin
+	pkgdesc = Terminal workspace with a file manager, Git client, code search and embedded shell
+	pkgver = 0.7.2
+	pkgrel = 1
+	url = https://github.com/creature-studio/forge
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	depends = libgcc
+	optdepends = git: view and manage Git repositories
+	provides = forge-tui
+	conflicts = forge-tui
+	options = !debug
+	source = forge-tui-bin-0.7.2-LICENSE::https://raw.githubusercontent.com/creature-studio/forge/v0.7.2/LICENSE
+	sha256sums = bc43fd555713424bee7df82de5698d081b41e485dcf2fede48478260812d9999
+	source_x86_64 = forge-tui-bin-0.7.2-x86_64.tar.gz::https://github.com/creature-studio/forge/releases/download/v0.7.2/forge-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = ec00b6931d66bf0f983c1faa1697b7d5a3c0459bb7de596f0394022c21e3c402
+	source_aarch64 = forge-tui-bin-0.7.2-aarch64.tar.gz::https://github.com/creature-studio/forge/releases/download/v0.7.2/forge-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 659e59f7020da90c9c99d2cd4e94752092b5ee1ae190b07bad3b04de091786c2
+
+pkgname = forge-tui-bin
