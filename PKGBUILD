@@ -2,7 +2,7 @@
 
 pkgname=albumcraft-bin
 _pkgname=albumcraft
-pkgver=1.3.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc='Fast, simple photo organizer with a non-destructive editor (binary release)'
 arch=('x86_64')
@@ -143,7 +143,7 @@ sha256sums=('69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f'
             'c83b8120c50ccbd4c4f96edf53141bdd566ebb8f8e9227e415326aa1b1aba958'
             'cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19'
             'f5f280bbb2b287bc8e7de7e3852945a0ff50d1bbcb5ed42b6c7a568c546df171')
-sha256sums_x86_64=('7b178c769cec16f2cc092f42a2e72bd46576fc824b1c9b81e9feeda5748f7f7b')
+sha256sums_x86_64=('3071b11e34d6907ca9c75d7d5b1f4954dba322ca704b07972ac93bfdf53a79b1')
 
 package() {
   # The .deb's tree, as is: the program in /usr/bin, and the libraries
