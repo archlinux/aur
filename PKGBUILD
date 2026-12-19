@@ -2,7 +2,7 @@
 pkgname=equibop
 _pkgname=Equibop
 pkgdesc="A custom Discord desktop app with Equicord pre-installed"
-pkgver=3.3.6
+pkgver=3.3.7
 pkgrel=1
 arch=('x86_64' 'aarch64')
 url="https://github.com/Equicord/Equibop"
@@ -19,7 +19,7 @@ conflicts=('equibop-bin')
 source=("$url/archive/refs/tags/v${pkgver}.tar.gz"
         'equibop.desktop'
         'equibop.sh')
-sha256sums=('97dd06c88b7821645ffeab79d464d7fe3b6941f407de91dcfafa3b9a0198fc29'
+sha256sums=('f2c0dd17306df5de320888d2e57efdb443478d08785c1b39bbd6bd9f551754f7'
             '2df1651c56f3ac253b679db81500474f54e9887321db0daa4d3ac2a1ebad5f4d'
             '2b191fca6474ba8150c3f3627c83578129c6e5328effa8eb74d8f70f64f8f5ea')
 
