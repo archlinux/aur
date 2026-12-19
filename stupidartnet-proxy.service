@@ -1,0 +1,13 @@
+[Unit]
+Description=Art-Net hold-last-look proxy
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/stupidartnet-proxy/stupidartnet-proxy.env
+ExecStart=/usr/bin/stupidartnet-proxy
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

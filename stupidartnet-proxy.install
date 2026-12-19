@@ -1,0 +1,8 @@
+post_install() {
+  cat <<'MSG'
+==> Copy the config template and set STUPIDARTNET_TARGET_IP:
+      mkdir -p ~/.config/stupidartnet-proxy
+      cp /usr/share/stupidartnet-proxy/stupidartnet-proxy.env ~/.config/stupidartnet-proxy/
+      systemctl --user enable --now stupidartnet-proxy.service
+MSG
+}
