@@ -2,7 +2,7 @@
 
 _pkgname='aquilum'
 pkgname="${_pkgname}-bin"
-pkgver=0.4.4
+pkgver=0.4.5
 pkgrel=1
 pkgdesc="Fast local-first Markdown knowledge base with live preview, search, graph, Dataview, book reader, and MCP"
 arch=('x86_64')
@@ -11,7 +11,7 @@ license=('AGPL-3.0-only')
 provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 source_x86_64=("${url}/releases/download/v${pkgver}/Aquilum_${pkgver}_amd64.deb")
-sha256sums_x86_64=('cc3e5bbefb779c3f4334090d21ba6bf32c762591b4e14ab0a7a3a5ee4f7585ca')
+sha256sums_x86_64=('abd82b0ec7a2391caa8e2fdc5736d194abbcdf44f4f42e37ad340154b7c02f38')
 makedepends=('libarchive')
 depends=(
     'gst-plugins-base'     # Provides libgstvideo-1.0.so.0
@@ -48,15 +48,8 @@ depends=(
     'wayland'
 )
 
-prepare() {
-    mkdir -p "$srcdir/deb-extract"
-    bsdtar -xf "$srcdir/Aquilum_${pkgver}_amd64.deb" -C "$srcdir/deb-extract"
-    bsdtar -xf "$srcdir/deb-extract"/data.tar.* -C "$srcdir/deb-extract"
-}
-
 package() {
-    mkdir -p "$pkgdir"
-    cp -a "$srcdir/deb-extract/usr" "$pkgdir/"
+    bsdtar -xf "$srcdir"/data.tar.* -C "$pkgdir"
 }
 
 _update_pkg() {
