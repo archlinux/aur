@@ -9,7 +9,7 @@
 # kept in sync with the frank-geary source PKGBUILD.
 
 pkgname=frank-geary-bin
-pkgver=46.0_frank.9
+pkgver=46.0_frank.10
 pkgrel=1
 pkgdesc='GNOME Geary email client with FrankGeary workflow improvements, prebuilt binary'
 arch=('x86_64')
@@ -58,7 +58,7 @@ _tag="v${pkgver/_/-}"
 _asset="frank-geary-${pkgver}-x86_64.tar.zst"
 source=("${_asset}::${url}/releases/download/${_tag}/${_asset}")
 noextract=("${_asset}")
-sha256sums=('04ac1edc5f492c3c291b2ee840b827967c2b0b7a94a5d1fe901a898a90e57a31')
+sha256sums=('4ec0316515e3b110c66cdd80190ea203b3b5663495a8ad566fc2c27e0dc37c62')
 
 package() {
   bsdtar -xpf "${srcdir}/${_asset}" -C "${pkgdir}"
