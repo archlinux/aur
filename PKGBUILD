@@ -1,8 +1,8 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from Hy4 flash.
+# Created with assistance from DeepSeek V4.1 Flash.
 
 pkgname=tun2proxy-bin
-pkgver=0.8.9
+pkgver=0.8.10
 pkgrel=1
 pkgdesc="Tunnel (TUN) interface for SOCKS and HTTP proxies — prebuilt binary"
 arch=('x86_64' 'i686' 'aarch64' 'armv7h')
@@ -18,10 +18,10 @@ source_aarch64=("tun2proxy-aarch64.zip::https://github.com/tun2proxy/tun2proxy/r
 source_i686=("tun2proxy-i686.zip::https://github.com/tun2proxy/tun2proxy/releases/download/v${pkgver}/tun2proxy-i686-unknown-linux-musl.zip")
 source_armv7h=("tun2proxy-armv7h.zip::https://github.com/tun2proxy/tun2proxy/releases/download/v${pkgver}/tun2proxy-armv7-unknown-linux-musleabihf.zip")
 source=("LICENSE::https://raw.githubusercontent.com/tun2proxy/tun2proxy/master/LICENSE")
-sha256sums_x86_64=('8154095facb22fa0fc9620d69966da52eff61a19049cd18cd3f3236e54631385')
-sha256sums_aarch64=('d6773aa85fe79a57c7fd3877832b6bca2edbda02614d2a018819c48db4a20c1')
-sha256sums_i686=('b8bad1191433a5ce033c786f24f8e0ec39ab825015d0b6bde1155385bedbee22')
-sha256sums_armv7h=('2298986350158b094b600c209568ad1c91818f1667d98949c8736c141685d414')
+sha256sums_x86_64=('120bd1497cdf7f69d582cd55fe32e50dcb7b6d9e32d6db66ca234a3b6689e0c1')
+sha256sums_aarch64=('47ca271226396a1703ab73fa93f3233d1be8194e191657d2d6e2e8d0fe4e8499')
+sha256sums_i686=('b647acfa690b61b916e0a64a6772c5f0224e6ab7f8df668e2f1087871a2cdc27')
+sha256sums_armv7h=('64d558182109f656cbafdb021701298e3ff5a5ee7812b3835517a8a0698f1aa2')
 sha256sums=('8cddc80ccbbb14a8a3d7fee1fc1795d7fcd647f4c7063ad95246f9ff24b407c7')
 
 package() {
