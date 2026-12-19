@@ -1,7 +1,7 @@
 # Maintainer: Oguz Kaganer Eren <oguzkaganeren@gmail.com>
 
 pkgname=openrgb-ruler
-pkgver=3.1.0
+pkgver=3.3.0
 pkgrel=1
 pkgdesc="GUI for automated RGB lighting control rules via OpenRGB (Rust + GPUI Kit)"
 arch=('x86_64')
@@ -16,9 +16,15 @@ depends=(
   'libxkbcommon'
   'openrgb'
 )
+optdepends=(
+  'ffmpeg: sample colors from video wallpapers (Waywallen / Wallpaper Engine)'
+  'grim: screen color sampling for Ambient Sync on Wayland'
+  'imagemagick: screen color sampling for Ambient Sync on X11 (import)'
+  'xorg-xprop: active window detection fallback on X11'
+)
 install=${pkgname}.install
 source=("https://github.com/oguzkaganeren/openrgb-ruler/releases/download/v${pkgver}/openrgb-ruler-v${pkgver}-linux-x86_64.tar.gz")
-sha256sums=('e60e6aad62a2de77cc7e0ed3de2503f8fbce3f6a8ba6ca019bcc44f4c2e6058a')
+sha256sums=('c7770a6fdfe96f64ab58e565e7fed4b153c0767e9bac47d0616d46350e08b509')
 
 package() {
   install -Dm755 "${srcdir}/openrgb-ruler" \
