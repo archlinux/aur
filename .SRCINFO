@@ -1,6 +1,6 @@
 pkgbase = prime-agent-bin
 	pkgdesc = Self-improving RLM agent for coding workflows and long-running autonomous tasks
-	pkgver = 0.10.8
+	pkgver = 0.10.10
 	pkgrel = 1
 	url = https://github.com/PrimeIntellect-ai/prime-agent
 	arch = x86_64
@@ -12,13 +12,13 @@ pkgbase = prime-agent-bin
 	optdepends = git: repository workflows
 	provides = prime-agent
 	conflicts = prime-agent
-	noextract = prime-agent-0.10.8-x86_64.tar.gz
-	noextract = prime-agent-0.10.8-aarch64.tar.gz
+	noextract = prime-agent-0.10.10-x86_64.tar.gz
+	noextract = prime-agent-0.10.10-aarch64.tar.gz
 	options = !strip
 	options = !debug
-	source_x86_64 = prime-agent-0.10.8-x86_64.tar.gz::https://github.com/PrimeIntellect-ai/prime-agent/releases/download/v0.10.8/prime-agent-0.10.8-linux-x64.tar.gz
-	sha256sums_x86_64 = 4d0ef734295b92b0929178862f549224ef8ad951f87f03fdae69a65ac893da56
-	source_aarch64 = prime-agent-0.10.8-aarch64.tar.gz::https://github.com/PrimeIntellect-ai/prime-agent/releases/download/v0.10.8/prime-agent-0.10.8-linux-arm64.tar.gz
-	sha256sums_aarch64 = e056bb9087de7bfcea778fce9aed29c527e9a3d9cfa917356aafa867fc6560c9
+	source_x86_64 = prime-agent-0.10.10-x86_64.tar.gz::https://github.com/PrimeIntellect-ai/prime-agent/releases/download/v0.10.10/prime-agent-0.10.10-linux-x64.tar.gz
+	sha256sums_x86_64 = e9296ca88b4a452d2557b43121d9ef13854ea879cf64cb4bd2a92adc73c2a8e2
+	source_aarch64 = prime-agent-0.10.10-aarch64.tar.gz::https://github.com/PrimeIntellect-ai/prime-agent/releases/download/v0.10.10/prime-agent-0.10.10-linux-arm64.tar.gz
+	sha256sums_aarch64 = b4e87d833e01f18b890d3d49a8f5a1ba2b69a3ddd5b1591b19b9873a60f85527
 
 pkgname = prime-agent-bin
