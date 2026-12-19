@@ -4,7 +4,7 @@
 pkgname=undertalemodtool-avalonia-bin
 _pkgname=undertalemodtool-avalonia
 
-pkgver=2026.08.28
+pkgver=2026.12.20
 _pkgver=$(date +"%Y.%m.%d")
 pkgrel=1
 arch=('x86_64')
@@ -18,7 +18,7 @@ provides=("$_pkgname")
 options=("!strip" "!debug")
 
 source=(
-  "${_pkgname}-${_pkgver}.zip::https://nightly.link/luizzeroxis/UndertaleModTool/workflows/publish_gui_avalonia/avalonia/GUI-ubuntu-latest-Release-isBundled-true-isSingleFile-false.zip"
+  "${_pkgname}-${_pkgver}.zip::https://github.com/UnderminersTeam/UndertaleModTool/releases/download/nightly/CLI-ubuntu-latest-Debug-isBundled-true.zip"
   "${_pkgname}.desktop"
   "gamemaker-data.xml"
   "icon.png"
