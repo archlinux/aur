@@ -1,6 +1,6 @@
 pkgbase = frost-d77
 	pkgdesc = Wayland desktop shell and session locker written in Rust
-	pkgver = 0.2.5
+	pkgver = 0.2.6
 	pkgrel = 1
 	url = https://github.com/dani-77/frost
 	arch = x86_64
@@ -38,7 +38,7 @@ pkgbase = frost-d77
 	optdepends = matugen: wallpaper-based color palette
 	optdepends = curl: weather forecast
 	backup = etc/pam.d/frost-locker
-	source = frost-d77-0.2.5.tar.gz::https://github.com/dani-77/frost/archive/refs/tags/v0.2.5.tar.gz
-	sha256sums = c442c220213e8865db77ca1807550404832ce69937789b482459f52cd658ae74
+	source = frost-d77-0.2.6.tar.gz::https://github.com/dani-77/frost/archive/refs/tags/v0.2.6.tar.gz
+	sha256sums = 54d6a1ed36d7ca5b9792c93919b1068178b45294786766978b1a9b7c91e28b88
 
 pkgname = frost-d77
