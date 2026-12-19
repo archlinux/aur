@@ -2,16 +2,16 @@
 
 pkgname=imageglass
 _name=ImageGlass
-pkgver=10.0.6.906
+pkgver=10.1.0.1221
 pkgrel=1
 pkgdesc="A fast, open-source, modern image viewer for 90+ formats"
 arch=('x86_64')
 url="https://imageglass.org"
 license=('GPL-3.0-only')
-depends=('dotnet-runtime=10.0' 'fontconfig' 'glibc' 'libgomp' 'libgcc' 'libstdc++')
-makedepends=('dotnet-sdk=10.0')
+depends=('dotnet-runtime-11.0' 'fontconfig' 'glibc' 'libgomp' 'libstdc++')
+makedepends=('dotnet-sdk-11.0')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/d2phap/ImageGlass/archive/${pkgver}.tar.gz")
-sha256sums=('e9d8f4e5134c5ba39ee90030da6be7ae9b84af9d34c69b3640a652c98dab7e08')
+sha256sums=('b5d827c4ab1a366a1cd9876fa593b20658e90cccd5afe7e4ad2588e79fb202f4')
 
 build() {
     cd "${_name}-${pkgver}/source"
