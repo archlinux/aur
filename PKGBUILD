@@ -2,7 +2,7 @@
 
 pkgname=python-onnx-simplifier
 _pkgname=onnxsim
-pkgver=0.8.1
+pkgver=0.9.0
 pkgrel=1
 pkgdesc='Simplify your ONNX model by removing redundant operators'
 arch=('x86_64')
@@ -37,15 +37,18 @@ checkdepends=(
 )
 optdepends=(
     'python-pytorch: export and simplify PyTorch models with onnxsim.test_utils'
+    'python-onnxscript: export PyTorch models with onnxsim.export_torch'
+    'python-onnx-ir: symbolic model analysis with onnx-shape-inference'
 )
 provides=('python-onnxsim')
 # The stable-ABI wheel contains no usable debug symbols; makepkg would
 # otherwise create an empty debug package with a dangling build-id symlink.
 options=('!debug')
-_optimizer_commit=8c13b168c37e74b610d0cccba4e9e01618c612a7
-_onnx_commit=281e5e6accfd6113fd57d819ce47f32a937bb106
-_blake3_commit=77b257eee7da5cd608eaf6be8343d3a4c9776af2
-_optimizer_onnx_commit=a675fda12e0cbd4cca3bf33a59c54cf1f469658e
+_optimizer_commit=d1b2bf65044837b9b1590fbdb7b1e4eb0892c090
+_onnx_commit=032cfca707c112fc37b41979fb772f5c9ae5925c
+_blake3_commit=f3149ec5bb5449af877ba20377a11008ff499fa2
+_optimizer_blake3_commit=77b257eee7da5cd608eaf6be8343d3a4c9776af2
+_optimizer_onnx_commit=c3b180f3dfe417e38d1d9057cce9005f921ac01b
 _protobuf_version=31.1
 _abseil_version=20250127.0
 source=(
@@ -56,6 +59,7 @@ source=(
     "abseil-cpp-$_abseil_version.tar.gz::https://github.com/abseil/abseil-cpp/archive/refs/tags/$_abseil_version.tar.gz"
     "blake3-$_blake3_commit.tar.gz::https://github.com/BLAKE3-team/BLAKE3/archive/$_blake3_commit.tar.gz"
     "onnx-$_optimizer_onnx_commit.tar.gz::https://github.com/onnxsim/onnx/archive/$_optimizer_onnx_commit.tar.gz"
+    "blake3-$_optimizer_blake3_commit.tar.gz::https://github.com/BLAKE3-team/BLAKE3/archive/$_optimizer_blake3_commit.tar.gz"
     'offline-torchvision-tests.patch'
     'portable-qat-oracles.patch'
     'fresh-process-rss.patch'
@@ -70,13 +74,14 @@ source=(
     'qat-reference-before_activation-backend.py::https://raw.githubusercontent.com/onnxsim/onnxsim/ad43614b4d115f828a9feba07591171f8c7d5335/onnxsim/backend.py'
 )
 sha256sums=(
-    '3527db9be7565d2ac6fb3b136ae3c3832e20327954b283a18971a83b7a814b22'
-    '5a852d030e7a8e136e787e98ba0fc7cc773c1583d4a07f6ff83a28ea8125228b'
-    'e3ed4d657de0f3bc465117021e38271b7581f2f531811fce3cb766230ae25ad6'
+    '29666e46e08c9ada5af1aaf168c0f66bb95d2bab189864511c48747be8504a31'
+    'd6292c7cadc9b23e2bedfecaa2820b19a547b3abacd5917cdb0ac6d3135056bd'
+    'b1efc2b21cbbdf15a3ed6b4596301ad319244b3a1b786d0d69a7fc5694be4153'
     '12bfd76d27b9ac3d65c00966901609e020481b9474ef75c7ff4601ac06fa0b82'
     '16242f394245627e508ec6bb296b433c90f8d914f73b9c026fddb905e27276e8'
+    '92acc8eaef2623ee54bf527454fcc56255cd0a9bfe153ca3e722d367c74b1c4a'
+    '276d91f16b6c1dda5153e535ff284df24acecec3b3a8b65419d3fe6c69c701a5'
     '82ffb1a26829fa1ad735cb60f64508fa3e6765ec015e6fefbcb7ae0503723506'
-    '17d18591f836815166e992ec52ce65201327c6288b23072e9a24578fe18c35c9'
     '7bdac7e41b8d71f409c2c030e37afdf429308f16015c79611d58f6c4039b68a4'
     'a162ba33a99c823a7472e53113c5194b6c86d8610e5d768ca35e7172a2cd1c30'
             'a55900e75f7738e115d113b92f77e146c65d23fef559be39a564d9f127eef215'
@@ -95,7 +100,7 @@ prepare() {
     cd "$_pkgname-$pkgver"
 
     # GitHub release archives do not include submodules. Populate the exact
-    # commits recorded by the v0.8.1 tag from separately checksummed sources.
+    # commits recorded by the v0.9.0 tag from separately checksummed sources.
     rm -rf third_party/onnx-optimizer third_party/onnx third_party/blake3
     install -d third_party/onnx-optimizer third_party/onnx third_party/blake3
     cp -a "$srcdir/optimizer-$_optimizer_commit/." third_party/onnx-optimizer/
@@ -104,12 +109,8 @@ prepare() {
     cp -a "$srcdir/onnx-$_optimizer_onnx_commit/." third_party/onnx-optimizer/third_party/onnx/
     cp -a "$srcdir/BLAKE3-$_blake3_commit/." third_party/blake3/
     install -d third_party/onnx-optimizer/third_party/blake3
-    cp -a "$srcdir/BLAKE3-$_blake3_commit/." third_party/onnx-optimizer/third_party/blake3/
+    cp -a "$srcdir/BLAKE3-$_optimizer_blake3_commit/." third_party/onnx-optimizer/third_party/blake3/
 
-    # Shape(start/end) creates a sliced dimension vector. The optimizer must
-    # index that vector, not the unsliced input dimensions, for a later Slice.
-    sed -i 's/const auto \&d = dims_of_shape_node_input\[slice_start\];/const auto \&d = result_of_shape_op[slice_start];/g' \
-        third_party/onnx-optimizer/onnxoptimizer/passes/eliminate_slice_after_shape.h
     # Reshape is only composable when the second shape does not copy zero
     # dimensions from the intermediate tensor. Unknown shapes may contain
     # such zeros too; preserve the first reshape unless safety is proven.
@@ -181,7 +182,7 @@ def test_consecutive_reshape_zero_copies_intermediate_dimension(dynamic):
         np.testing.assert_array_equal(session.run(None,feed)[0],x.reshape(3,8))
 PY
 
-    # The release archive's VERSION file is stale (0.6.2).
+    # The release archive's VERSION file is stale (0.8.1).
     printf '%s\n' "$pkgver" > VERSION
 
     # torchvision's deprecated pretrained=False leaves pretrained backbone
@@ -220,7 +221,10 @@ check() {
     cp -a tests "$srcdir/test-run/"
     # QNN tests import their source-shipped helpers before applying the
     # upstream unavailable-provider skip. Preserve that relative layout.
-    cp -a scripts docs bench tools "$srcdir/test-run/"
+    cp -a scripts docs benchmarks examples tools "$srcdir/test-run/"
+    # The large-model test still imports its generator from bench/ after
+    # upstream moved it to docs/bench/. Preserve the original memory limit.
+    ln -s docs/bench "$srcdir/test-run/bench"
     # Source-only fixtures and mock compiler-command helpers are not Python
     # implementation substitutes; tests still import the staged wheel.
     cp onnxsim/qat_parity_fixtures.txt "$srcdir/test-root$_site_packages/onnxsim/"
