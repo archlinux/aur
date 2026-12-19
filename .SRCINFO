@@ -1,6 +1,6 @@
 pkgbase = yeet-bin
 	pkgdesc = yeet daemon and associated tools
-	pkgver = 0.26.0
+	pkgver = 0.27.0
 	pkgrel = 1
 	url = https://yeet.cx/
 	install = yeet.install
@@ -9,13 +9,13 @@ pkgbase = yeet-bin
 	license = BSD3
 	options = !debug
 	validpgpkeys = F537B2E78670F4F6C75D0E997FE0E3E7218228E6
-	source_x86_64 = https://pkgs.yeet.cx/archlinux/os/x86_64/stable/yeet-0.26.0-1-x86_64.pkg.tar.zst
-	source_x86_64 = https://pkgs.yeet.cx/archlinux/os/x86_64/stable/yeet-0.26.0-1-x86_64.pkg.tar.zst.sig
-	sha256sums_x86_64 = 4e413ee94cd2b121f285507456ed40396dbbe788e2531130519caa410045d877
+	source_x86_64 = https://pkgs.yeet.cx/archlinux/os/x86_64/stable/yeet-0.27.0-1-x86_64.pkg.tar.zst
+	source_x86_64 = https://pkgs.yeet.cx/archlinux/os/x86_64/stable/yeet-0.27.0-1-x86_64.pkg.tar.zst.sig
+	sha256sums_x86_64 = 396711eeff1467b7d5d52078fc2126bad619777ecd509a64e645c5f81faea870
 	sha256sums_x86_64 = SKIP
-	source_aarch64 = https://pkgs.yeet.cx/archlinux/os/aarch64/stable/yeet-0.26.0-1-aarch64.pkg.tar.zst
-	source_aarch64 = https://pkgs.yeet.cx/archlinux/os/aarch64/stable/yeet-0.26.0-1-aarch64.pkg.tar.zst.sig
-	sha256sums_aarch64 = 8238233e88a424e052f8d6fa35ee7ea9780d72406eed7c7e404aec95c8fb702b
+	source_aarch64 = https://pkgs.yeet.cx/archlinux/os/aarch64/stable/yeet-0.27.0-1-aarch64.pkg.tar.zst
+	source_aarch64 = https://pkgs.yeet.cx/archlinux/os/aarch64/stable/yeet-0.27.0-1-aarch64.pkg.tar.zst.sig
+	sha256sums_aarch64 = 534ad019517564a59a0c910098445f1118b55a8cc8be85887d4992b23490cc7d
 	sha256sums_aarch64 = SKIP
 
 pkgname = yeet-bin
