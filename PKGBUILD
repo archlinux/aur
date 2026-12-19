@@ -10,10 +10,10 @@
 
 pkgbase=gdal-ecw
 _pkgbase=gdal
-provides=('gdal=3.13.2')
+provides=('gdal=3.13.4')
 conflicts=('gdal')
 pkgname=('gdal-ecw' 'python-gdal-ecw')
-pkgver=3.13.2
+pkgver=3.13.4
 pkgrel=1
 pkgdesc="A translator library for raster and vector geospatial data formats, with support to ECW format. Based on gdal-hdf4 AUR package."
 arch=(x86_64)
@@ -38,7 +38,7 @@ makedepends=(cmake opencl-headers python-setuptools python-numpy
              # ogdi
 changelog=$_pkgbase.changelog
 source=(https://download.osgeo.org/${_pkgbase}/${pkgver}/${_pkgbase}-${pkgver}.tar.xz)
-b2sums=('6c22f3a19b28c67c03db83b8138283955371d1a939a1cfdeadd2fa646fa8fb760961f227ba4c819cb2386bc372371352a8c5e45c35ed552d91738590cee22013')
+b2sums=('ad8196fc367e95c7583a61da68066fbe2316a72d144bc69f1f6f907a6051764e74d2e7412fcc0a0021203d57d7e3523c44394486c156ae6b2e75e27179435fc4')
 
 build() {
   opt_libs=""
