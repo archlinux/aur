@@ -1,7 +1,7 @@
 pkgbase = codex-desktop-patcher
 	pkgdesc = ASAR patcher for Linux Codex Desktop (Fast mode and codex-lb dictation)
 	pkgver = 2026.12.19
-	pkgrel = 5
+	pkgrel = 6
 	url = https://github.com/gimgiwer/codex-desktop-patcher
 	install = codex-desktop-patcher.install
 	arch = any
@@ -13,6 +13,6 @@ pkgbase = codex-desktop-patcher
 	conflicts = codex-desktop-patcher-bin
 	conflicts = codex-desktop-patcher-git
 	source = codex-desktop-patcher-2026.12.19.tar.gz::https://github.com/gimgiwer/codex-desktop-patcher/archive/refs/tags/v2026.12.19.tar.gz
-	sha256sums = bd101f90e65ce9620ed1ab1b9a7ce0365a41e3c3398f41580af6756e0e8dc5ff
+	sha256sums = de4880af66cbf1722438314bee794a367738914c70f314c73f9a58459aef8863
 
 pkgname = codex-desktop-patcher
