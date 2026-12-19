@@ -3,10 +3,10 @@
 _pkgname=shit
 pkgname=shit-git
 pkgver=r90.bb326fb
-pkgrel=1
+pkgrel=2
 pkgdesc="Simple file server in Go (latest git)"
 arch=('x86_64' 'aarch64' 'pentium4' 'riscv64' 'loong64')
-url="https://github.com/notwithering/shit"
+url="https://git.wthr.ing/shit"
 license=('MIT')
 depends=('glibc')
 makedepends=('go' 'git')
