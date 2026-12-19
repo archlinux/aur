@@ -1,0 +1,22 @@
+pkgbase = estisketch
+	pkgdesc = 2D/30 architectural drafting and construction estimation tool
+	pkgver = 1.1.1
+	pkgrel = 1
+	url = https://github.com/andyswings/EstiSketch
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	depends = pango
+	depends = python
+	depends = python-cairo
+	depends = python-gobject
+	depends = python-numpy
+	source = https://github.com/andyswings/EstiSketch/archive/1.1.1/EstiSketch-1.1.1.tar.gz
+	sha256sums = 0b923d1473fde154153a8134683c92841fd92131976495afb39f73cc5c366ede
+
+pkgname = estisketch

@@ -1,0 +1,4 @@
+[estisketch]
+source = "git"
+git = "https://github.com/andyswings/EstiSketch.git"
+prefix = "v"
