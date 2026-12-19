@@ -1,0 +1,60 @@
+From 57f7d9ab66230570bf3e08e73b5e2f108d72abe8 Mon Sep 17 00:00:00 2001
+From: Daniel Collins <solemnwarning@solemnwarning.net>
+Date: Sat, 19 Dec 2026 17:11:11 +0000
+Subject: [PATCH] Fix build against wxWidgets 3.4.0 (#292).
+
+---
+ wxLua/bindings/wxwidgets/wxaui_aui.i      |  2 +-
+ wxLua/bindings/wxwidgets/wxcore_windows.i | 14 +++++++-------
+ 2 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/wxLua/bindings/wxwidgets/wxaui_aui.i b/wxLua/bindings/wxwidgets/wxaui_aui.i
+index 1baddc1d..9e0a8bb0 100644
+--- a/wxLua/bindings/wxwidgets/wxaui_aui.i
++++ b/wxLua/bindings/wxwidgets/wxaui_aui.i
+@@ -470,7 +470,7 @@ class %delete wxAuiSimpleTabArt : public wxAuiTabArt
+
+ class wxAuiTabCtrl : public wxControl //, public wxAuiTabContainer
+ {
+-    wxAuiTabCtrl(wxWindow* parent,  wxWindowID id = wxID_ANY, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxDefaultSize, long style = 0);
++    !%wxchkver_3_4_0 wxAuiTabCtrl(wxWindow* parent,  wxWindowID id = wxID_ANY, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxDefaultSize, long style = 0);
+
+     void SetArtProvider(%ungc wxAuiTabArt* art);
+     wxAuiTabArt* GetArtProvider() const;
+diff --git a/wxLua/bindings/wxwidgets/wxcore_windows.i b/wxLua/bindings/wxwidgets/wxcore_windows.i
+index fea6a0f0..d3eb6667 100644
+--- a/wxLua/bindings/wxwidgets/wxcore_windows.i
++++ b/wxLua/bindings/wxwidgets/wxcore_windows.i
+@@ -915,8 +915,8 @@ class wxScrollHelper
+     virtual void OnDraw(wxDC& dc);
+     virtual void DoPrepareDC(wxDC& dc);
+     wxWindow *GetTargetWindow() const;
+-    void HandleOnChar(wxKeyEvent& event);
+-    void HandleOnPaint(wxPaintEvent& event);
++    !%wxchkver_3_4_0 void HandleOnChar(wxKeyEvent& event);
++    !%wxchkver_3_4_0 void HandleOnPaint(wxPaintEvent& event);
+     virtual void SetScrollbars(int pixelsPerUnitX, int pixelsPerUnitY, int noUnitsX, int noUnitsY, int xPos = 0, int yPos = 0, bool noRefresh = false );
+     virtual void Scroll(int x, int y);
+     virtual void Scroll(const wxPoint& pt);
+@@ -940,17 +940,17 @@ class wxScrollHelper
+     //void DoCalcScrolledPosition(int x, int y, int *xx, int *yy) const;
+     //void DoCalcUnscrolledPosition(int x, int y, int *xx, int *yy) const;
+     virtual void AdjustScrollbars();
+-    int CalcScrollInc(wxScrollWinEvent& event);
++    !%wxchkver_3_4_0 int CalcScrollInc(wxScrollWinEvent& event);
+     void SetTargetWindow(wxWindow *target);
+     void SetTargetRect(const wxRect& rect);
+     wxRect GetTargetRect() const;
+     bool IsAutoScrolling() const;
+     void StopAutoScrolling();
+     virtual bool SendAutoScrollEvents(wxScrollWinEvent& event) const;
+-    void HandleOnScroll(wxScrollWinEvent& event);
+-    void HandleOnSize(wxSizeEvent& event);
+-    void HandleOnMouseEnter(wxMouseEvent& event);
+-    void HandleOnMouseLeave(wxMouseEvent& event);
++    !%wxchkver_3_4_0 void HandleOnScroll(wxScrollWinEvent& event);
++    !%wxchkver_3_4_0 void HandleOnSize(wxSizeEvent& event);
++    !%wxchkver_3_4_0 void HandleOnMouseEnter(wxMouseEvent& event);
++    !%wxchkver_3_4_0 void HandleOnMouseLeave(wxMouseEvent& event);
+ #endif
+ };
