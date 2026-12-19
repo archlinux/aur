@@ -35,6 +35,7 @@ pkgbase = openmodelica-git
 	depends = qt6-5compat
 	depends = qt6-quick3d
 	depends = zip
+	depends = python-lxml
 	provides = openmodelica
 	provides = openmodelica-omc
 	conflicts = openmodelica
