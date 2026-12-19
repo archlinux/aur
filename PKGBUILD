@@ -1,6 +1,6 @@
 # Maintainer: hina <192247746+Hinikaa@users.noreply.github.com>
 pkgname=tileroot
-pkgver=0.5.1
+pkgver=0.5.2
 pkgrel=1
 pkgdesc="Save and restore tiling WM layouts across sway, Hyprland, and i3"
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('glibc' 'libstdc++' 'libgcc' 'libx11')
 makedepends=('gcc' 'make' 'nlohmann-json')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Hinikaa/tileroot/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('b9f23ec5a34ce5ce33dea5a67bc45a29121cd44acda5e8c8bacdca3a1a53e710')
+sha256sums=('307ab3d35d6abb08a1d58b14375421c5838acf21755d7dcbc053b534947d3c8c')
 
 build() {
     cd "$pkgname-$pkgver"
