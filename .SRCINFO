@@ -1,7 +1,7 @@
 pkgbase = commafeed
 	pkgdesc = Google Reader inspired self-hosted personal RSS reader (native standalone version)
 	pkgver = 8.0.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/Athou/commafeed
 	install = commafeed.install
 	arch = x86_64
@@ -21,8 +21,8 @@ pkgbase = commafeed
 	source = sysusers.conf
 	source = tmpfiles.conf
 	sha256sums = 30d68fb7fbd8cd5af32ebcb7184668470e6b540eb9007fa95a954e86a6506e64
-	sha256sums = 2668c71f722cad92fa649f130512ecd980a80767ac2809925002b9251b9d24d3
+	sha256sums = c63a7f5f900c296de2c2773fdac0fc8f444670f232e4b0a845d4702d3be3b40f
 	sha256sums = a893da22f256b1e696d59ea97158fd0cd29e0a2182037d703f4b0b42b4610ac3
-	sha256sums = b661db668a2455443f9b15cfa275ba12cb2e80f855e0df3975e01264c9bdaf5c
+	sha256sums = fe2076cd9dde9887f1ce86e613688e186e03d2f10078a6c13408ef64f032177f
 
 pkgname = commafeed

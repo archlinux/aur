@@ -1,7 +1,7 @@
 # Maintainer: D. Can Celasun <can[at]dcc[dot]im>
 pkgname=commafeed
 pkgver=8.0.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Google Reader inspired self-hosted personal RSS reader (native standalone version)"
 url="https://github.com/Athou/commafeed"
 arch=('x86_64')
@@ -16,9 +16,9 @@ source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Athou/${pkgname}/archiv
         "sysusers.conf"
         "tmpfiles.conf")
 sha256sums=('30d68fb7fbd8cd5af32ebcb7184668470e6b540eb9007fa95a954e86a6506e64'
-            '2668c71f722cad92fa649f130512ecd980a80767ac2809925002b9251b9d24d3'
+            'c63a7f5f900c296de2c2773fdac0fc8f444670f232e4b0a845d4702d3be3b40f'
             'a893da22f256b1e696d59ea97158fd0cd29e0a2182037d703f4b0b42b4610ac3'
-            'b661db668a2455443f9b15cfa275ba12cb2e80f855e0df3975e01264c9bdaf5c')
+            'fe2076cd9dde9887f1ce86e613688e186e03d2f10078a6c13408ef64f032177f')
 
 build() {
   cd "${srcdir}"/${pkgname}-${pkgver}
@@ -28,11 +28,12 @@ build() {
 }
 
 package() {
-  # The config lives in /etc so that etckeeper and friends can track it, and is
-  # pulled in via QUARKUS_CONFIG_LOCATIONS in the service unit. Sources loaded
-  # that way inherit the ordinal of whatever set the property (300, for an
-  # environment variable), so pin it to 270 instead: above the built-in defaults
-  # (250) and $PWD/config (260), below environment variables and -D properties.
+  # The config lives in /etc so that etckeeper and friends can track it, and
+  # tmpfiles.d links it into the service's $PWD/config. Not QUARKUS_CONFIG_LOCATIONS:
+  # since 8.0.0 the database is picked from config sources that are read before
+  # those locations, so a datasource url set there is ignored and H2 is used.
+  # The ordinal stays pinned at 270: above the built-in defaults (250), below
+  # environment variables and -D properties.
   install -dm755 "${pkgdir}"/etc/${pkgname}
   {
     printf '# Do not remove, this keeps the settings below at a higher priority\n'

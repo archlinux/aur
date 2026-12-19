@@ -1,3 +1,17 @@
+post_upgrade() {
+    # 8.0.0-1 and -2 loaded the config in a way that hid the datasource url
+    # from CommaFeed, so every install ran on a fresh H2 database.
+    if [ "$(vercmp "$2" 8.0.0-3)" -lt 0 ]; then
+        printf "Earlier 8.0.0 packages ignored the datasource settings in\n"
+        printf "/etc/commafeed/application.properties and always used H2. Restart the service:\n"
+        printf "     systemctl restart commafeed.service\n"
+        printf "PostgreSQL, MySQL and MariaDB users: CommaFeed now uses your database again.\n"
+        printf "Changes made since upgrading went into /var/lib/commafeed/data (H2) instead,\n"
+        printf "which you can delete once the service is back on your database.\n"
+        printf "H2 users are not affected: /var/lib/commafeed/data is your database, keep it.\n"
+    fi
+}
+
 # Replacing the old commafeed-<database> packages runs post_install, not
 # post_upgrade, so the 7.x -> 8.x migration notice lives here.
 post_install() {

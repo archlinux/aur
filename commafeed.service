@@ -7,7 +7,6 @@ Wants=network-online.target
 User=commafeed
 Group=commafeed
 WorkingDirectory=/var/lib/commafeed
-Environment=QUARKUS_CONFIG_LOCATIONS=file:/etc/commafeed/application.properties
 ExecStart=/usr/bin/commafeed
 SuccessExitStatus=143
 
