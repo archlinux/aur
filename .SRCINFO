@@ -1,6 +1,6 @@
 pkgbase = ani-cli-mx
 	pkgdesc = Command-line anime streaming helper for Mexico-oriented provider support
-	pkgver = 3.0.14
+	pkgver = 3.0.15
 	pkgrel = 1
 	url = https://github.com/Gildedboy/ani-cli-mx
 	arch = any
@@ -16,7 +16,7 @@ pkgbase = ani-cli-mx
 	depends = python
 	depends = yt-dlp
 	optdepends = aria2: parallel video downloads
-	source = ani-cli-mx-3.0.14.tar.gz::https://github.com/Gildedboy/ani-cli-mx/archive/refs/tags/v3.0.14.tar.gz
-	sha256sums = 4fe4833c0d2a84ef4a87087aae58e526f417b1cd058e6d2e6c7397a4a6443060
+	source = ani-cli-mx-3.0.15.tar.gz::https://github.com/Gildedboy/ani-cli-mx/archive/refs/tags/v3.0.15.tar.gz
+	sha256sums = 43da92e70a5c05924d5ba71ec5f93ab6dbb5f19ea1ab98219b6913d9623bf6cc
 
 pkgname = ani-cli-mx
