@@ -3,7 +3,7 @@
 # pkgver and sha256sums are rewritten by the release workflow; .SRCINFO is
 # generated at publish time, so it is not kept in this repository.
 pkgname=gophertube
-pkgver=3.0.1
+pkgver=3.0.2
 pkgrel=1
 pkgdesc="Minimal terminal YouTube client"
 arch=('x86_64' 'aarch64' 'i686' 'armv7h')
@@ -14,7 +14,7 @@ optdepends=('ffmpeg: merge video and audio when downloading')
 makedepends=('go')
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('29f5a551a0bc30050f04f68a927badc0e081cd2b65e0b3a42809bfdc1b63bf5f')
+sha256sums=('90defa5aa5ad00990d8850d39c674392860db4587afa9f4e481057328e6cb528')
 
 prepare() {
   cd "$pkgname-$pkgver"
