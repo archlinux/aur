@@ -8,7 +8,7 @@
 # and a fresh .SRCINFO to the AUR, and commits it back to main.
 
 pkgname=ttymap
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=1
 pkgdesc='The world in your terminal. Pan it, tilt it into 3D, fly over it, and script all of it in Lua.'
 arch=('x86_64' 'aarch64')
@@ -22,7 +22,7 @@ makedepends=('cargo')
 # lua_* symbol comes back undefined at link time.
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('a4750908588d10205f7f3140bc8ae0ec912130f746cf946afab7b3f0eb330060')
+sha256sums=('459c2abc4c9aa83ffb797f8326170dfa36e8702509b45eb31e0dff0520988ed1')
 
 prepare() {
   cd "$pkgname-$pkgver"
@@ -36,14 +36,14 @@ build() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
-  cargo build --frozen --release
+  cargo build --frozen --profile dist
 }
 
 check() {
   cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   # The IPC round-trip test spawns the built binary; no network.
-  cargo test --frozen --release
+  cargo test --frozen --profile dist
 }
 
 package() {
@@ -52,7 +52,7 @@ package() {
   # never touches the live filesystem and never needs root. Its
   # cargo build is a cache hit on build()'s output (same
   # CARGO_TARGET_DIR), so nothing is fetched or recompiled here.
-  make install-system DESTDIR="$pkgdir" PREFIX=/usr
+  make install-system DESTDIR="$pkgdir" PREFIX=/usr PROFILE=dist
 
   install -Dm644 LICENSE-MIT "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
   install -Dm644 LICENSE-APACHE "$pkgdir/usr/share/licenses/$pkgname/LICENSE-APACHE"

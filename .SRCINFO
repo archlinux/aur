@@ -1,6 +1,6 @@
 pkgbase = ttymap
 	pkgdesc = The world in your terminal. Pan it, tilt it into 3D, fly over it, and script all of it in Lua.
-	pkgver = 0.12.0
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/Kohei-Wada/ttymap
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = ttymap
 	depends = git
 	depends = openssl
 	options = !lto
-	source = ttymap-0.12.0.tar.gz::https://github.com/Kohei-Wada/ttymap/archive/refs/tags/v0.12.0.tar.gz
-	sha256sums = a4750908588d10205f7f3140bc8ae0ec912130f746cf946afab7b3f0eb330060
+	source = ttymap-0.13.0.tar.gz::https://github.com/Kohei-Wada/ttymap/archive/refs/tags/v0.13.0.tar.gz
+	sha256sums = 459c2abc4c9aa83ffb797f8326170dfa36e8702509b45eb31e0dff0520988ed1
 
 pkgname = ttymap
