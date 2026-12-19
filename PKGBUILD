@@ -61,6 +61,7 @@ package() {
   install -dm755 "${pkgdir}/usr/share/applications"
   sed -e "s|{EXEC}|/usr/bin/irate_goose|g" \
       -e "s|{VERSION}|${pkgver}|g" \
+      -e "s|^Icon=.*|Icon=irate_goose|g" \
     "${_src}/data/barafu-irategoose.desktop.template" \
     > "${pkgdir}/usr/share/applications/irate_goose.desktop"
 
