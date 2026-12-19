@@ -24,6 +24,9 @@ makedepends=(
   'python-setuptools>=61.0.0'
   'git'
 )
+checkdepends=(
+  'python-pytest'
+)
 source=("git+$url#tag=$pkgver")
 b2sums=('97cebe00c43872324be2b50538b39cefce2e840f11c6727a7665fc14be352b8e1d8468d8e8be5620d536327ab54f2d5f3da0ced66a622ffdf8f92412991588d0')
 
@@ -34,6 +37,11 @@ prepare() {
 build() {
   cd "$_name"
   python -m build -wnx
+}
+
+check() {
+  cd "$_name"
+  pytest tests/test_{ccache,credential,encryption,keytab,kirbi,tgs_checksum,ticketer,url,version}.py
 }
 
 package() {
