@@ -3,7 +3,7 @@ pkgname=lenovo-legion-linux-toolkit-release
 srcname=LenovoLegion
 # Development package of the current state of the repository (the release package is lenovo-legion-linux-toolkit-release
 # in the AUR, built from the tag release/<version>), version by pkgver(): <last release>.r<commits>.g<commit>
-pkgver=2.31.1
+pkgver=2.31.2
 pkgrel=1
 pkgdesc="Lenovo Legion Linux Toolkit - for Lenovo Legion laptops"
 arch=("x86_64")
@@ -79,6 +79,9 @@ package() {
   # AppStream metadata (name, developer, license, description of the software centers)
   install -D -m 644 $srcdir/$pkgname-$pkgver/$srcname/$srcname-Application/io.github.bolekjar.LenovoLegion.metainfo.xml \
       $pkgdir/usr/share/metainfo/io.github.bolekjar.LenovoLegion.metainfo.xml
+  # icon of the menu entries and of the software centers
+  install -D -m 644 $srcdir/$pkgname-$pkgver/$srcname/$srcname-Application/LenovoLegionIco.png \
+      $pkgdir/usr/share/icons/hicolor/256x256/apps/io.github.bolekjar.LenovoLegion.png
 
   #command line interface
   # debug symbols for the debug package (makepkg option debug): the release profile of cargo strips them, also the ones
