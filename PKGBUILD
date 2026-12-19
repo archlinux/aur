@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=dagster-bin
-pkgver=1.13.34
+pkgver=1.13.35
 pkgrel=1
 pkgdesc="An orchestration platform for the development, production, and observation of data assets"
 arch=('x86_64')
@@ -14,7 +14,7 @@ _dl="${url}/releases/download/${pkgver}"
 source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/dagster-io/dagster/${pkgver}/LICENSE")
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.xz::${_dl}/create-dagster-x86_64-unknown-linux-gnu.tar.xz")
 sha256sums=('e25b0c5be442bdf543e3f179ef0ae6a5edef5f5c70524fce00a2a657f5d3ed9d')
-sha256sums_x86_64=('6348a413152a2b316f722055c74e202d824f650ac8e6d0a21e7b62faf99aa965')
+sha256sums_x86_64=('6d1fd0159bca15848417ad58349059cba3a49416385f5a2cdf4ec659f08456c2')
 
 package() {
   install -Dm755 "create-dagster-x86_64-unknown-linux-gnu/create-dagster" "${pkgdir}/usr/bin/create-dagster"

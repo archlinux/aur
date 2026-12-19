@@ -1,6 +1,6 @@
 pkgbase = dagster-bin
 	pkgdesc = An orchestration platform for the development, production, and observation of data assets
-	pkgver = 1.13.34
+	pkgver = 1.13.35
 	pkgrel = 1
 	url = https://github.com/dagster-io/dagster
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = dagster-bin
 	provides = dagster
 	conflicts = dagster
 	options = !debug
-	source = dagster-bin-1.13.34-LICENSE::https://raw.githubusercontent.com/dagster-io/dagster/1.13.34/LICENSE
+	source = dagster-bin-1.13.35-LICENSE::https://raw.githubusercontent.com/dagster-io/dagster/1.13.35/LICENSE
 	sha256sums = e25b0c5be442bdf543e3f179ef0ae6a5edef5f5c70524fce00a2a657f5d3ed9d
-	source_x86_64 = dagster-bin-1.13.34-x86_64.tar.xz::https://github.com/dagster-io/dagster/releases/download/1.13.34/create-dagster-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 6348a413152a2b316f722055c74e202d824f650ac8e6d0a21e7b62faf99aa965
+	source_x86_64 = dagster-bin-1.13.35-x86_64.tar.xz::https://github.com/dagster-io/dagster/releases/download/1.13.35/create-dagster-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = 6d1fd0159bca15848417ad58349059cba3a49416385f5a2cdf4ec659f08456c2
 
 pkgname = dagster-bin
