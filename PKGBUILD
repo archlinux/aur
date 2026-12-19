@@ -6,9 +6,9 @@
 # Contributor: Wilhelm Schuster <wilhelm [aT] wilhelm [.] re>
 # Contributor: The_Decryptor
 
-_commit=18a1f0f0d08eafc648af9373b088a364ed29e61b
+_commit=52a347613224200d184b8272815bc5fa8cdd5878
 pkgname=h2o-git
-pkgver=2.2.0.r9271.g18a1f0f
+pkgver=2.2.0.r9386.g52a3476
 pkgrel=1
 pkgdesc="Optimized HTTP server with support for HTTP/1.x and HTTP/2"
 arch=('i686' 'x86_64' 'aarch64')
@@ -34,7 +34,7 @@ source=("git+https://github.com/h2o/h2o.git#commit=${_commit}"
         #https://github.com/h2o/h2o/pull/3551.patch
 
         'h2o.service')
-sha256sums=('5a0370f4997ca4bbd00e067e16dcc21a9301852e74b4a6f04bd260d175c77d0b'
+sha256sums=('997ad877c2033dae20d36020c5256a4ffc5284a4f167ee89bff18feb1a6d1938'
             '930bed0a8b6d75973e21cacb4cfda6bcacf08bc6d1b504b5cc36f56f9d6bfaf8'
             '7fccdeb1a89134b48674764dc243f8967eb1234679e401af93e210fbf0934b62')
 backup=('etc/h2o.conf')
