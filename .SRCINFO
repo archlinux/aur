@@ -1,6 +1,6 @@
 pkgbase = euro-office-bin
 	pkgdesc = Office suite for documents, spreadsheets, presentations and PDFs, forked from ONLYOFFICE (upstream binary)
-	pkgver = 9.3.9
+	pkgver = 9.3.10
 	pkgrel = 1
 	url = https://github.com/Euro-Office/DesktopEditors
 	arch = x86_64
@@ -59,18 +59,18 @@ pkgbase = euro-office-bin
 	depends = zstd
 	optdepends = ttf-ms-fonts: Microsoft fonts
 	optdepends = xdg-user-dirs: --new-document-templates
-	provides = euro-office=9.3.9
+	provides = euro-office=9.3.10
 	provides = euro-office-desktopeditors
 	conflicts = euro-office
 	conflicts = euro-office-desktopeditors
-	noextract = euro-office-bin-9.3.9-x86_64.deb
-	noextract = euro-office-bin-9.3.9-aarch64.deb
+	noextract = euro-office-bin-9.3.10-x86_64.deb
+	noextract = euro-office-bin-9.3.10-aarch64.deb
 	options = !strip
 	options = !debug
 	options = !emptydirs
-	source_x86_64 = euro-office-bin-9.3.9-x86_64.deb::https://github.com/Euro-Office/DesktopEditors/releases/download/v9.3.9/euro-office-euro-office_9.3.9-0_amd64.deb
-	sha256sums_x86_64 = c9b78c3a452761b627592e956b56aecbf88d6485273cc525532bbdf73cd66003
-	source_aarch64 = euro-office-bin-9.3.9-aarch64.deb::https://github.com/Euro-Office/DesktopEditors/releases/download/v9.3.9/euro-office-euro-office_9.3.9-0_arm64.deb
-	sha256sums_aarch64 = 90377edba7f899e852ee87c79b24bb6ab382c812c119eb58ad2fa93a177e19c2
+	source_x86_64 = euro-office-bin-9.3.10-x86_64.deb::https://github.com/Euro-Office/DesktopEditors/releases/download/v9.3.10/euro-office-euro-office_9.3.10-0_amd64.deb
+	sha256sums_x86_64 = dc335d7579d6d4a01c2b55e9abbcf14e29ab4810b1f857af8e57a4a2ee4aeb2b
+	source_aarch64 = euro-office-bin-9.3.10-aarch64.deb::https://github.com/Euro-Office/DesktopEditors/releases/download/v9.3.10/euro-office-euro-office_9.3.10-0_arm64.deb
+	sha256sums_aarch64 = ff425d1b02e4fb634e96501433806cefb0509adf166ea472cd84f389e7c91735
 
 pkgname = euro-office-bin
