@@ -1,0 +1,42 @@
+Use distribution VkFFT headers and a CUDA-compatible C++17 host compiler.
+
+--- a/setup.py
++++ b/setup.py
+@@ -81,12 +81,12 @@
+             libdir = pjoin(home, 'lib64')
+         else:
+             libdir = pjoin(home, 'lib')
+-        extra_compile_args = ['-O3', '--ptxas-options=-v', '-std=c++14',
++        extra_compile_args = ['-O3', '--ptxas-options=-v', '-std=c++17',
+                               '--compiler-options=-fPIC',
+                               f'-DVKFFT_MAX_FFT_DIMENSIONS={VKFFT_MAX_FFT_DIMENSIONS}']
+         extra_link_args = ['--shared', '-L%s' % libdir]
+     cudaconfig = {'home': home, 'nvcc': nvcc,
+-                  'include_dirs': [pjoin(home, 'include'), 'src/VkFFT/vkFFT'],
++                  'include_dirs': [pjoin(home, 'include'), '/usr/include'],
+                   'extra_compile_args': extra_compile_args,
+                   'extra_link_args': extra_link_args}
+     if 'CONDA_PREFIX' in os.environ:
+@@ -100,9 +100,9 @@
+     Get the opencl configuration
+     :return:
+     """
+-    include_dirs = ['src/VkFFT/vkFFT']
++    include_dirs = ['/usr/include']
+     library_dirs = []
+-    extra_compile_args = ['-std=c++14', '-Wno-format-security',
++    extra_compile_args = ['-std=c++17', '-Wno-format-security',
+                           f'-DVKFFT_MAX_FFT_DIMENSIONS={VKFFT_MAX_FFT_DIMENSIONS}']
+     extra_link_args = None
+     if platform.system() == 'Darwin':
+@@ -147,8 +147,8 @@
+             self.compiler = unixccompiler.UnixCCompiler()
+             self.compiler.src_extensions.append('.cu')
+             tmp = CUDA['nvcc']  # .replace('\\\\','toto')
+-            self.compiler.set_executable('compiler_so', [tmp])
+-            self.compiler.set_executable('linker_so', [tmp])
++            self.compiler.set_executable('compiler_so', [tmp, '-ccbin', os.environ.get('CXX', 'g++')])
++            self.compiler.set_executable('linker_so', [tmp, '-ccbin', os.environ.get('CXX', 'g++')])
+             if platform.system() == "Windows":
+                 CUDA['extra_link_args'] += ['--shared', '-Xcompiler', '-MD']
+                 # pythonXX.lib must be in the linker paths
