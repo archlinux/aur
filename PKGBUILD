@@ -4,7 +4,7 @@
 # Contributor: Alexandre `Zopieux` Macabies <web+aur@zopieux.com>
 
 pkgname=ffdec
-pkgver=26.4.0
+pkgver=26.6.0
 pkgrel=1
 pkgdesc="Open Source Flash SWF decompiler and editor"
 arch=('any')
@@ -15,7 +15,7 @@ makedepends=('ant' 'java-environment>=8')
 source=("ffdec-$pkgver.tar.gz::https://github.com/jindrapetrik/jpexs-decompiler/archive/refs/tags/version$pkgver.tar.gz"
         'ffdec-script-regex-fix.patch'
         'ffdec.desktop')
-b2sums=('4c967afd3e85328f415302afe6625d74915f3ac4c2eff051019549cb08e26a1d12f8094ebf8021c885dd63d7f2be355458bfd9bd30bdca3d571796ed5b411f91'
+b2sums=('c04c40051b2a8fcb64f6f662e156e4523de779704f2a2a005cec6a703702a9a70c5451b65cad3589607a33f21d5212ab179f7adc30b94cce69c35eda58908e18'
         '4df2de2b0e9550205e97950bc39b4358332daa441b056752a02346974c3e36888f5af71bb5d5f8fd7a3d59e5cc140509698d48fec023067a9d21068edcc95a70'
         'fb07f5e2e0dab924b5e819f02ef374b827093978c698fdfaa301e4b520d0a06bfc172d5e32576846a113ed6ecc9198ee8cb2a0d58f932a01c188a72a86ac3692')
 
