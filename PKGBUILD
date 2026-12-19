@@ -2,8 +2,8 @@
 # Build from the repo root: PKGDEST=dist SRCDEST=dist makepkg -si
 
 pkgname=clawd-pet
-pkgver=0.2.2
-pkgrel=2
+pkgver=0.2.3
+pkgrel=1
 pkgdesc="Clawd mascot as a terminal Tamagotchi pet, with clawdsay cowfiles"
 url="https://github.com/code-irisnk/clawd-pet"
 license=('MIT')
@@ -12,10 +12,8 @@ depends=('python')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
 checkdepends=('cowsay')
 optdepends=('cowsay: clawdsay command')
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz"
-        "${pkgname}.1")
-sha256sums=('5095c8379e74b3b83fa902fa26e5b86faef2b71269598bdefc8b2093f7079247'
-            'fdb87f495aa4d0a8e62644e002b59094b431b07bae197f8746635782b378bacf')
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('24abe6da53ea74bbe58ad38b7d0f653ed1df5c6caea8049230d0d94ac0db2179')
 
 build() {
   cd "${pkgname}-${pkgver}"
@@ -42,7 +40,7 @@ package() {
       -e '/^SCRIPT_DIR=/d' -e '/^PROJECT_DIR=/d' bin/clawdsay \
     | install -Dm755 /dev/stdin "${pkgdir}/usr/bin/clawdsay"
 
-  install -Dm644 "${srcdir}/${pkgname}.1" "${pkgdir}/usr/share/man/man1/${pkgname}.1"
+  install -Dm644 "${pkgname}.1" "${pkgdir}/usr/share/man/man1/${pkgname}.1"
   ln -s "${pkgname}.1" "${pkgdir}/usr/share/man/man1/clawdsay.1"
 
   install -Dm644 README.md cows/ALIASES.md -t "${pkgdir}/usr/share/doc/${pkgname}/"

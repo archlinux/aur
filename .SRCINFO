@@ -1,7 +1,7 @@
 pkgbase = clawd-pet
 	pkgdesc = Clawd mascot as a terminal Tamagotchi pet, with clawdsay cowfiles
-	pkgver = 0.2.2
-	pkgrel = 2
+	pkgver = 0.2.3
+	pkgrel = 1
 	url = https://github.com/code-irisnk/clawd-pet
 	arch = any
 	license = MIT
@@ -12,9 +12,7 @@ pkgbase = clawd-pet
 	makedepends = python-wheel
 	depends = python
 	optdepends = cowsay: clawdsay command
-	source = clawd-pet-0.2.2.tar.gz::https://github.com/code-irisnk/clawd-pet/archive/refs/tags/v0.2.2.tar.gz
-	source = clawd-pet.1
-	sha256sums = 5095c8379e74b3b83fa902fa26e5b86faef2b71269598bdefc8b2093f7079247
-	sha256sums = fdb87f495aa4d0a8e62644e002b59094b431b07bae197f8746635782b378bacf
+	source = clawd-pet-0.2.3.tar.gz::https://github.com/code-irisnk/clawd-pet/archive/refs/tags/v0.2.3.tar.gz
+	sha256sums = 24abe6da53ea74bbe58ad38b7d0f653ed1df5c6caea8049230d0d94ac0db2179
 
 pkgname = clawd-pet
