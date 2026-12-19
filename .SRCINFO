@@ -1,6 +1,6 @@
 pkgbase = scriber
 	pkgdesc = Query, search, and analyze coding agent sessions across 21 harnesses (built from source)
-	pkgver = 0.18.2
+	pkgver = 0.18.3
 	pkgrel = 1
 	url = https://github.com/utensils/scriber
 	arch = x86_64
@@ -11,15 +11,15 @@ pkgbase = scriber
 	optdepends = bash-completion: Bash tab completion
 	optdepends = zsh-completions: Zsh tab completion (also auto-found via /usr/share/zsh/site-functions)
 	optdepends = fish: Fish tab completion
-	provides = scriber=0.18.2
-	provides = claudex=0.18.2
+	provides = scriber=0.18.3
+	provides = claudex=0.18.3
 	conflicts = scriber-bin
 	conflicts = scriber-git
 	conflicts = claudex
 	conflicts = claudex-bin
 	conflicts = claudex-git
 	options = !lto
-	source = https://github.com/utensils/scriber/archive/refs/tags/v0.18.2.tar.gz
-	sha256sums = 202b0bb4d59293d8676466dc0bb0ac1e1137c883cd8aaa0de77d7d6729ce15fc
+	source = https://github.com/utensils/scriber/archive/refs/tags/v0.18.3.tar.gz
+	sha256sums = 4c4a5728b1c8f12c6bd5d9a736307952775cca6b25790bf3aaa6f998c93477cf
 
 pkgname = scriber
