@@ -44,8 +44,8 @@ sha256sums=('d84008739b872deebfbcdade8086a8d0dc0707dce09b3c0940b0db7664d1b494'
             '3127acea99660fc6b427b2167f03352735a828633b333c9078a9690a4b0a897d'
             '15e00aa9cf49fec7f0a929bc89db88ed147fb5c98dbe94c620f503acf9a2fb28'
             'fcd3b2497016656548768f832d7dd5fcd62e5343eaa00b9a344eb434f8f67877'
-            'ae811cb8187e9c0734b43a618a7bb521b195c25c2aebfd654541c4105b9f01dd'
-            '7ddbb6b0a46488d86a95dd89af51e328d5110fefc18ce8c53f6eb5def2956793'
+            '6c93d2cfc0200b1c4b90f3a833051b06ff4c865bb534fa36ae59c0688b738bce'
+            'a408d82e4b90bbb0520d23845a6d98c7999ea7cd3ec53dcaa7fb10aa312f50b4'
             '182e6e4ad6b1032453bc83d89219a923ad4bc4d9105b8685a468e38cc603e41d'
             '894d2d741607a2b38fb23cdb82acf8459c078cac92c851d8581de890cf7bccfe'
             '952f3ae8fb865b676a6dba397446e577ca90a8aedf7613fdbf4ffd314182f7a2'
@@ -60,7 +60,7 @@ prepare() {
     "app-${pkgver}/resources/*" >/dev/null
   asar extract "payload/app-${pkgver}/resources/app.asar" app
   rm -f app/src/gemini_native.node app/assets/icon.ico
-  node prepare.cjs app linux-patches.json
+  node prepare.cjs app linux-patches.json "${pkgver}"
   install -Dm644 linux.cjs app/src/linux.cjs
   cargo fetch --locked --target "${CARCH}-unknown-linux-gnu"
 }
