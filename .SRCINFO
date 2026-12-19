@@ -1,5 +1,5 @@
 pkgbase = radiance-inference-opencast
-	pkgdesc = OpenCast CAST-v6.5 kernel plugin for radiance-inference (geodesic steering, multi-prototype token gates, .ocast v1/v2)
+	pkgdesc = OpenCast CAST-v6.5 kernel plugin, TTC proxy, .ocast CLI for radiance-inference
 	pkgver = 6.5.0
 	pkgrel = 2
 	url = https://github.com/Code000-211/RadianceOpenCast

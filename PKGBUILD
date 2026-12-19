@@ -11,7 +11,7 @@ _pkgname=RadianceOpenCast
 pkgname=radiance-inference-opencast
 pkgver=6.5.0
 pkgrel=2
-pkgdesc="OpenCast CAST-v6.5 kernel plugin for radiance-inference (geodesic steering, multi-prototype token gates, .ocast v1/v2)"
+pkgdesc="OpenCast CAST-v6.5 kernel plugin, TTC proxy, .ocast CLI for radiance-inference"
 arch=('x86_64')
 url="https://github.com/Code000-211/RadianceOpenCast"
 license=('Apache-2.0')
@@ -58,6 +58,11 @@ build() {
   cmake -S . -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=RelWithDebInfo \
     -Dradiance_DIR=/usr/lib/cmake/radiance
+  # A silent host-only fallback installs/loads but cannot serve reference kernels.
+  if ! grep -q '^OPENCAST_WITH_HIP:BOOL=ON$' build/CMakeCache.txt; then
+    echo "HIP/ROCm toolchain not detected — refusing to build a host-only plugin" >&2
+    exit 1
+  fi
   cmake --build build
 }
 
