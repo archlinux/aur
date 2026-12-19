@@ -12,6 +12,7 @@ pkgbase = openmodelica-git
 	makedepends = qt6-tools
 	makedepends = git
 	makedepends = clang
+	makedepends = lld
 	makedepends = wasi-compiler-rt
 	depends = glibc
 	depends = libgcc
