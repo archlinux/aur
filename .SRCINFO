@@ -1,6 +1,6 @@
 pkgbase = entrance-git
 	pkgdesc = Enlightenment Display Manager
-	pkgver = 3.0.0_beta5.r31.gdb57b05
+	pkgver = 3.0.1.r42.gbe0c911
 	pkgrel = 1
 	url = http://www.enlightenment.org/
 	arch = i686
@@ -11,7 +11,7 @@ pkgbase = entrance-git
 	depends = efl
 	depends = xorg-xauth
 	depends = sudo
-	provides = entrance=3.0.0_beta5.r31.gdb57b05
+	provides = entrance=3.0.1.r42.gbe0c911
 	conflicts = entrance
 	backup = etc/entrance/entrance.conf
 	source = git+https://github.com/Obsidian-StudiosInc/entrance
