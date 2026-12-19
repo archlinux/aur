@@ -1,6 +1,6 @@
 pkgbase = modrinth-app-bin
 	pkgdesc = Minecraft mod manager and launcher from Modrinth (upstream binary)
-	pkgver = 0.24.2
+	pkgver = 0.25.0
 	pkgrel = 1
 	url = https://modrinth.com/app
 	arch = x86_64
@@ -24,10 +24,10 @@ pkgbase = modrinth-app-bin
 	optdepends = xorg-xrandr: for older Minecraft versions
 	provides = modrinth-app
 	conflicts = modrinth-app
-	noextract = modrinth-app-bin-0.24.2.deb
+	noextract = modrinth-app-bin-0.25.0.deb
 	options = !strip
 	options = !debug
-	source = modrinth-app-bin-0.24.2.deb::https://github.com/modrinth/code/releases/download/v0.24.2/Modrinth.App_0.24.2_amd64.deb
-	sha256sums = 9da9625ef6f5c6724c43bede641abe4ad6d6f1a3f6560b98e8b33d7ab4acf4d4
+	source = modrinth-app-bin-0.25.0.deb::https://github.com/modrinth/code/releases/download/v0.25.0/Modrinth.App_0.25.0_amd64.deb
+	sha256sums = aee85ab06693e1112889b855734e1cf5df5927030e2505013f4772d67443ee7d
 
 pkgname = modrinth-app-bin
