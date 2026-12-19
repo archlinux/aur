@@ -1,6 +1,6 @@
 pkgbase = rdap-bin
 	pkgdesc = RDAP (Registration Data Access Protocol) client and API server - prebuilt binary
-	pkgver = 1.1.1
+	pkgver = 1.1.4
 	pkgrel = 1
 	url = https://github.com/xtomcom/rdap
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = rdap-bin
 	options = !strip
 	options = !debug
 	backup = etc/default/rdap
-	source_x86_64 = rdap-bin-1.1.1-x86_64.deb::https://github.com/xtomcom/rdap/releases/download/v1.1.1/rdap_1.1.1_amd64.deb
-	sha256sums_x86_64 = 3fe2a40f161002d464a3e586a7fc8c2f9a580c012caa76bb6fe9b715e876dfbf
-	source_aarch64 = rdap-bin-1.1.1-aarch64.deb::https://github.com/xtomcom/rdap/releases/download/v1.1.1/rdap_1.1.1_arm64.deb
-	sha256sums_aarch64 = 70ca23c890386a3fbcb45eb48c11586cee858610be04e5886c45ecb757d5e1d4
+	source_x86_64 = rdap-bin-1.1.4-x86_64.deb::https://github.com/xtomcom/rdap/releases/download/v1.1.4/rdap_1.1.4_amd64.deb
+	sha256sums_x86_64 = 38c5270a9d192e6346c2248397400e4fcc226b3949da0b90c5ede9bc60b57c66
+	source_aarch64 = rdap-bin-1.1.4-aarch64.deb::https://github.com/xtomcom/rdap/releases/download/v1.1.4/rdap_1.1.4_arm64.deb
+	sha256sums_aarch64 = 1167812c54f4287a798676732d09cae0e232da72cef5907c7c72fb94d81eaaf0
 
 pkgname = rdap-bin
