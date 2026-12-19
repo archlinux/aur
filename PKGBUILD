@@ -1,5 +1,5 @@
 pkgname=klc
-pkgver=1.0.5
+pkgver=1.0.6
 pkgrel=1
 pkgdesc='Fixes text typed in the wrong keyboard layout and common typos'
 arch=('any')
@@ -10,7 +10,7 @@ optdepends=('wl-clipboard: clipboard on Wayland without Klipper'
             'xclip: clipboard on X11'
             'libnotify: desktop notifications')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c1e3ea3c9647d4a8258f12102fc5b1e71d6570d1da0d98ea58ff6d589ddf244a')
+sha256sums=('c6f14d55fe929f4785211d3652695066863f92a0dfa205375a31faaeb9fe48d3')
 
 package() {
   cd "$pkgname-$pkgver"
