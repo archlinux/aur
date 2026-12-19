@@ -1,7 +1,7 @@
 # Maintainer: xifan <xifan2333@gmail.com>
 pkgname=vremote-bin
 _pkgname=vremote
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc="Linux voice remote daemon, PipeWire virtual microphone, CLI and GUI"
 arch=('x86_64')
@@ -12,7 +12,7 @@ provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 options=(!strip)
 source_x86_64=("${url}/releases/download/v${pkgver}/${_pkgname}-${pkgver}-1-x86_64.pkg.tar.zst")
-sha256sums_x86_64=('37c9b16fdcebcb9cee915fc0ceaaa74faea38881d7ca98611464dd7e73828101')
+sha256sums_x86_64=('0336cbd0297f8778a19313b65018cc1d7fb8c0c25714ef1f93990da4eb5d67de')
 
 package() {
 	# Leave the upstream makepkg metadata behind.
