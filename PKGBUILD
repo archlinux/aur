@@ -13,7 +13,7 @@
 
 pkgname=mesa-rk35xx-git
 pkgdesc="an open-source implementation of the OpenGL specification, git version"
-pkgver=27.0.0_devel.235833.d3d6efeef62.d41d8cd
+pkgver=27.0.0_devel.236809.8deb2050a62.d41d8cd
 pkgrel=1
 arch=($CARCH)
 makedepends=(
@@ -384,7 +384,7 @@ build () {
         -D b_lto=false
         -D egl=enabled
 	-D egl-native-platform=auto
-        -D gallium-drivers=panfrost,virgl,svga,softpipe,llvmpipe,lima,zink,rocket,d3d12
+        -D gallium-drivers=panfrost,virgl,svga,softpipe,llvmpipe,lima,zink,rocket
         -D gallium-extra-hud=true
         -D gallium-rusticl=true
 	-D gallium-rusticl-enable-drivers=panfrost
