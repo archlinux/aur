@@ -3,7 +3,7 @@
 pkgbase=goland
 pkgname=(goland goland-jre)
 pkgver=2026.3.2
-pkgrel=1
+pkgrel=2
 arch=('x86_64' 'i686')
 url='https://www.jetbrains.com/go/'
 license=('custom:jetbrains')
@@ -12,7 +12,7 @@ options=('!strip')
 source=("https://download.jetbrains.com/go/${pkgbase}-${pkgver}.tar.gz"
         jetbrains-goland.desktop
         LICENSE)
-b2sums=('9aa1f954d4b327627aca21a93f12d3cd1f4996a8ee52368c800b664333efa516f04626fcf82ea52d4de1cb8128c86cac1b9623832dddab0161b62c9fda1810d3'
+b2sums=('5f72a6886c9f206cd0cebb390812ed0aa5c8b7bbbf8809181d673a47611ccfd1b7dfa8939a72a22bc25c170ba1df0f0cce9121466eed0abf41ee855e1d7d1149'
         'cd1f894e3364affc6ffc2aa4427d4466500934b5d382ee970cd8e0c4d485a4cb9b2eae91b06c10865e0823c2721557d539e220bbf000aad3e3916020c519b5f5'
         'dadaf0e67b598aa7a7a4bf8644943a7ee8ebf4412abb17cd307f5989e36caf9d0db529a0e717a9df5d9537b10c4b13e814b955ada6f0d445913c812b63804e77')
 
