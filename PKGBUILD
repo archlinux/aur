@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=hledger-textual
-pkgver=1.2.0
+pkgver=1.3.1
 pkgrel=1
 pkgdesc='terminal user interface for managing hledger journal transactions'
 arch=(any)
@@ -17,7 +17,7 @@ makedepends=(python-{build,installer,wheel}
              python-uv-build)
 _archive="${pkgname/-/_}-$pkgver"
 source=("https://files.pythonhosted.org/packages/source/${pkgname::1}/$pkgname/$_archive.tar.gz")
-sha256sums=('bb73f3a547ef91940d53cba1b68973676c45f1cc4e10c8c54f9e468758a490d1')
+sha256sums=('30b35bf9cbefbd269862c51c4d1288c2e15eafc19943de714dea0fc48848f570')
 
 prepare () {
 	cd "$_archive"
