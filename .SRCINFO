@@ -1,0 +1,29 @@
+pkgbase = dwarfstar-git
+	pkgdesc = Native inference engine for selected large language models (CUDA, git version)
+	pkgver = 0.r1192.gdd23541
+	pkgrel = 2
+	url = https://github.com/antirez/ds4
+	arch = x86_64
+	license = MIT AND Apache-2.0
+	makedepends = git
+	depends = bash
+	depends = coreutils
+	depends = glibc
+	depends = cuda
+	depends = libgcc
+	depends = libstdc++
+	depends = nvidia-utils
+	optdepends = curl: download models that use the HTTP downloader
+	optdepends = python: prepare or verify some model downloads
+	optdepends = python-huggingface-hub: download models that require the hf command
+	optdepends = chromium: browser integration for ds4-agent
+	conflicts = dwarfstar
+	conflicts = ds4-rocm-git
+	options = !lto
+	source = ds4::git+https://github.com/antirez/ds4.git#branch=main
+	source = ds4-download-model
+	sha256sums = SKIP
+	sha256sums = dd1931a01552c7838b5dd1b0aeb6fae192aff834c2d4d5090381c1a97e392e22
+
+pkgname = dwarfstar-git
+	provides = dwarfstar=0.r1192.gdd23541
