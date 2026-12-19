@@ -1,6 +1,6 @@
 pkgbase = practal-bin
 	pkgdesc = A practical fork of Fractal, the Matrix messaging app for GNOME
-	pkgver = 14.3.1
+	pkgver = 14.3.19
 	pkgrel = 1
 	url = https://github.com/bjesus/practal
 	arch = x86_64
@@ -35,7 +35,7 @@ pkgbase = practal-bin
 	optdepends = gst-plugins-good: for video support
 	provides = practal
 	conflicts = practal
-	source = practal-14.3.1-x86_64.tar.zst::https://github.com/bjesus/practal/releases/download/v14.3.1/practal-linux-x86_64.tar.zst
-	sha256sums = 61f5f0a94d869ae2c3e52722e19240f61e868e36d2bf609f24dd58425f796e18
+	source = practal-14.3.19-x86_64.tar.zst::https://github.com/bjesus/practal/releases/download/v14.3.19/practal-linux-x86_64.tar.zst
+	sha256sums = 5dc68dc0d44deac62ff084d986d96d2f600432ee3005c1dc87588247d8d6a211
 
 pkgname = practal-bin
