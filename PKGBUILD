@@ -5,7 +5,7 @@
 
 _pkgname='desktop-plus'
 pkgname="${_pkgname}-bin"
-pkgver=4.0.0.0
+pkgver=4.0.2.0
 pkgrel=1
 pkgdesc="GitHub Desktop fork with extra features and improvements (binary release)."
 arch=('x86_64' 'aarch64')
@@ -37,8 +37,8 @@ sha256sums=(
     'a49191aebdf7c21d7605778e94d1490fcde9af0cb695aaf0d7f30e1214fe0c6c'
     'ccf8e189b15a46a00363c7a40299762ef313827aa4809140f7940c5801db2e27'
 )
-sha256sums_x86_64=('157430e8cc09f078e8fd822cd103f98bea2592d9ff5774076bce38ad151ab3d1')
-sha256sums_aarch64=('bd81b3a330b9ddf8d09227527af781f53177155e5de3f63b2b13e79f5ba6cb5d')
+sha256sums_x86_64=('9e5250a62ec0b1432b5e49e8a6278b7b3938e9603018980e7fa04bf639a750ff')
+sha256sums_aarch64=('c5923c90c9314ccaa3ac18b893036f1632d6c48ab1593cde0384d840311d314c')
 package() {
     INSTALL_DIR="$pkgdir/opt/${_pkgname}"
 
