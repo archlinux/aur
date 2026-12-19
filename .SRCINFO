@@ -1,0 +1,15 @@
+pkgbase = autofa
+	pkgdesc = NVIDIA toolkit for automated failure analysis of AI model and agent harness evaluation traces
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/NVIDIA/AutoFA
+	arch = x86_64
+	license = Apache-2.0
+	license = CC-BY-4.0
+	depends = python
+	optdepends = libreoffice: Office document artifact rendering
+	optdepends = ffmpeg: audio and video artifact inspection
+	source = autofa-0.1.0.tar.gz::https://github.com/NVIDIA/AutoFA/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 2b8ab0c92155c5eacdb2204fd695fe504d91d21a2ac7f19cbf6967055f09bfcb
+
+pkgname = autofa
