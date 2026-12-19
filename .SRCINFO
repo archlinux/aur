@@ -1,6 +1,6 @@
 pkgbase = sekhmetx-bin
 	pkgdesc = Fast native DICOM viewer (2D, MPR, 3D, study comparison), a Rust port of IsiX/Horos
-	pkgver = 0.9.12
+	pkgver = 0.9.48
 	pkgrel = 1
 	url = https://github.com/CosmicTaco22/SekhmetX
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = sekhmetx-bin
 	conflicts = sekhmetx
 	options = !strip
 	options = !debug
-	source = sekhmetx-0.9.12.tar.gz::https://github.com/CosmicTaco22/SekhmetX/releases/download/v0.9.12/sekhmetx-v0.9.12-linux-x86_64.tar.gz
-	sha256sums = 98f9c0271f94fb957b4d5611f93a1fb2ec6ee4caff8c2cf8856bc6f2dedae4b2
+	source = sekhmetx-0.9.48.tar.gz::https://github.com/CosmicTaco22/SekhmetX/releases/download/v0.9.48/sekhmetx-v0.9.48-linux-x86_64.tar.gz
+	sha256sums = 753cff2f7e2087f96177be8f58d39e557fcbbf9ced4884df8fdf8117c093b01f
 
 pkgname = sekhmetx-bin

@@ -2,7 +2,7 @@
 
 pkgname=sekhmetx-bin
 _pkgname=sekhmetx
-pkgver=0.9.12
+pkgver=0.9.48
 pkgrel=1
 pkgdesc='Fast native DICOM viewer (2D, MPR, 3D, study comparison), a Rust port of IsiX/Horos'
 arch=('x86_64')
@@ -29,7 +29,7 @@ provides=("$_pkgname")
 conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source=("$_pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$_pkgname-v$pkgver-linux-x86_64.tar.gz")
-sha256sums=('98f9c0271f94fb957b4d5611f93a1fb2ec6ee4caff8c2cf8856bc6f2dedae4b2')
+sha256sums=('753cff2f7e2087f96177be8f58d39e557fcbbf9ced4884df8fdf8117c093b01f')
 
 package() {
   cd "$_pkgname"
