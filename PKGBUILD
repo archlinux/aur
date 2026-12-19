@@ -2,7 +2,7 @@
 _github_user_name='sevaa'
 pkgname=dwex
 pkgver=4.92
-pkgrel=1
+pkgrel=2
 pkgdesc='GUI viewer for DWARF debug information'
 arch=('any')
 url="https://github.com/${_github_user_name}/${pkgname}"
@@ -11,7 +11,6 @@ depends=(
     'hicolor-icon-theme>=0.18'
     'python>=3.6.1'
     'python-importlib-metadata>=9.0'
-    'python-pkg_resources>=81.0'
     'python-pyelftools>=0.32'
     'python-pyqt6>=6.9'
     'qt6-svg>=6.9')
