@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=PaceMan AA
+Comment=Standalone application or Julti/Jingle plugin to track AA runs for PaceMan.gg.
+Exec=paceman-aa
+Icon=paceman-aa
+Terminal=false
+Type=Application
+Categories=Game;Utility;

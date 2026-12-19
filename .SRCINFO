@@ -1,0 +1,21 @@
+pkgbase = paceman-aa-bin
+	pkgdesc = Standalone application or Julti/Jingle plugin to track AA runs for PaceMan.gg.
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://github.com/PaceMan-MCSR/PaceMan-AA-Tracker
+	arch = x86_64
+	license = MIT
+	depends = java-runtime
+	provides = paceman
+	conflicts = paceman-aa
+	conflicts = paceman-aa-git
+	source = paceman-aa-tracker-0.4.0.jar::https://github.com/PaceMan-MCSR/PaceMan-AA-Tracker/releases/download/v0.4.0/paceman-aa-tracker-0.4.0.jar
+	source = launcher.sh
+	source = paceman-aa.desktop
+	source = icon.png
+	sha256sums = 84784e328a3c8b272498604a39c37d7dc67a0a3d64895f3b7d2c66b997fc0153
+	sha256sums = 211ac3eceac53bf207ca9f08abb11c6908e5b7af532e0d81a2aa5a193e5a6e87
+	sha256sums = f0d4f43751f107955981867aa55a6df094e02b8f950199885730d0efd337bebb
+	sha256sums = 1b289e084844c8f6a59399a6ca951160cbfbfed92c8e7787ee7df0ff183d739f
+
+pkgname = paceman-aa-bin
