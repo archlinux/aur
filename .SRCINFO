@@ -1,0 +1,16 @@
+pkgbase = g10k
+	pkgdesc = r10k fork in golang
+	pkgver = 0.12.0
+	pkgrel = 1
+	url = https://github.com/voxpupuli/g10k
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	makedepends = git
+	makedepends = go
+	depends = glibc
+	source = https://github.com/voxpupuli/g10k/archive/v0.12.0/g10k-0.12.0.tar.gz
+	sha512sums = b7725fe5668bc9fcc4b1aa99fcfd327f974af553f3bba823d8aab500301071397b0e5f499b91143278dc71251b857f72fe152235e794263564eb65f635f4c376
+	b2sums = de2bbee6c5dad2713f7e7a84398094e383e81907edf8104570e3da434cfb9ac81ed8eb7946f7289dc3de189ee5f7224c72b51cf1c77b8563d7d6b9f90c821e87
+
+pkgname = g10k
