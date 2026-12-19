@@ -2,7 +2,7 @@
 
 pkgname=ani2xcursor-bin
 _pkgname=ani2xcursor
-pkgver=1.6.0
+pkgver=1.7.0
 pkgrel=1
 pkgdesc="Convert Windows animated cursor themes to Linux Xcursor format (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -18,9 +18,9 @@ provides=("${_pkgname}")
 conflicts=("${_pkgname}")
 
 source_x86_64=("${_pkgname}-v${pkgver}-linux-x86_64.AppImage::${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linux-x86_64.AppImage")
-sha256sums_x86_64=('9ae4c9855061622e6007bf5f2d1f0713c56daf8451e239b843d00389b6235b6b')
+sha256sums_x86_64=('7b4eafd9c4c0ea4b79ab10d0a0029cf43db512d9db488e89f618e044b22627f6')
 source_aarch64=("${_pkgname}-v${pkgver}-linux-aarch64.AppImage::${url}/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-linux-aarch64.AppImage")
-sha256sums_aarch64=('170e4e8f84cc5733eeb287aa54e3daf28a304e8942ad915b385ed8a878d54d9b')
+sha256sums_aarch64=('2ed33c96c9edf5b349939d8923811a40aa45ec00fd17c8305c33c91ff79c66cc')
 
 prepare() {
   cd "$srcdir"
