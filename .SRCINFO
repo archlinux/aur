@@ -1,17 +1,22 @@
 pkgbase = patchy-image-editor-bin
-	pkgdesc = PSD-oriented image editor repackaged from the upstream Flatpak bundle
+	pkgdesc = Open-source image editor focused on PSD compatibility (binary release)
 	pkgver = 1.57
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/SethRobinson/Patchy
 	arch = x86_64
 	license = MIT
 	makedepends = ostree
+	makedepends = patchelf
 	depends = qt6-base
 	depends = qt6-declarative
 	depends = qt6-imageformats
 	depends = qt6-svg
+	optdepends = gegl: GEGL filters
 	optdepends = kimageformats: additional image formats, including HEIC/HEIF
+	optdepends = libgphoto2: import from cameras
 	optdepends = libheif: HEIC/HEIF codec support
+	optdepends = onnxruntime-cpu: Object Selection
+	optdepends = sane: import from scanners
 	provides = patchy-image-editor=1.57
 	conflicts = patchy-image-editor-git
 	options = !debug

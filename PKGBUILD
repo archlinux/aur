@@ -1,7 +1,7 @@
 pkgname=patchy-image-editor-bin
 pkgver=1.57
-pkgrel=1
-pkgdesc="PSD-oriented image editor repackaged from the upstream Flatpak bundle"
+pkgrel=2
+pkgdesc="Open-source image editor focused on PSD compatibility (binary release)"
 arch=('x86_64')
 url="https://github.com/SethRobinson/Patchy"
 license=('MIT')
@@ -11,10 +11,14 @@ depends=(
   'qt6-imageformats'
   'qt6-svg'
 )
-makedepends=('ostree')
+makedepends=('ostree' 'patchelf')
 optdepends=(
+  'gegl: GEGL filters'
   'kimageformats: additional image formats, including HEIC/HEIF'
+  'libgphoto2: import from cameras'
   'libheif: HEIC/HEIF codec support'
+  'onnxruntime-cpu: Object Selection'
+  'sane: import from scanners'
 )
 provides=("patchy-image-editor=${pkgver}")
 conflicts=('patchy-image-editor-git')
@@ -39,24 +43,48 @@ prepare() {
     return 1
   }
   ostree --repo="${repo}" checkout --user-mode --union "${commit}" patchy-flatpak
+  patchelf --remove-rpath patchy-flatpak/files/bin/patchy
 }
 
 check() {
   local appdir="${srcdir}/patchy-flatpak/files"
+  local binary
 
-  ldd -r "${appdir}/bin/patchy" > patchy-ldd.log
-  if grep -Eq 'not found|undefined symbol' patchy-ldd.log; then
-    cat patchy-ldd.log
-    return 1
-  fi
-  QT_QPA_PLATFORM=offscreen \
+  for binary in patchy patchy-gegl-host; do
+    ldd -r "${appdir}/bin/${binary}" > "${binary}-ldd.log"
+    if grep -Eq 'not found|undefined symbol' "${binary}-ldd.log"; then
+      cat "${binary}-ldd.log"
+      return 1
+    fi
+  done
+  PATCHY_NO_UPDATE_CHECK=1 QT_QPA_PLATFORM=offscreen \
     "${appdir}/bin/patchy" --version | grep -Fx "Patchy ${pkgver}"
 }
 
 package() {
   local appdir="${srcdir}/patchy-flatpak/files"
+  local libdir="${pkgdir}/usr/lib/patchy"
 
-  install -Dm755 "${appdir}/bin/patchy" "${pkgdir}/usr/bin/patchy"
+  # Patchy finds its helpers beside its binary and its data at
+  # <binary folder>/../share/patchy, so the binary stays in its own prefix.
+  install -Dm755 -t "${libdir}/bin" "${appdir}/bin/patchy" "${appdir}/bin/patchy-gegl-host"
+  ln -s /usr/share "${libdir}/share"
+  ln -s /usr/bin/patchy-mcp "${libdir}/bin/patchy-mcp"
+
+  # The GEGL filters load libgegl from <binary folder>/gegl/lib and take the
+  # module, extension and catalog folders beside it. Use the Arch packages.
+  install -d "${libdir}/bin/gegl/lib" "${libdir}/bin/gegl/share"
+  ln -s /usr/lib/libgegl-0.4.so.0 /usr/lib/gegl-0.4 /usr/lib/babl-0.1 "${libdir}/bin/gegl/lib/"
+  ln -s /usr/share/locale "${libdir}/bin/gegl/share/locale"
+
+  # pacman updates Patchy, so turn off its own update check.
+  install -d "${pkgdir}/usr/bin"
+  printf '%s\n' '#!/bin/sh' 'PATCHY_NO_UPDATE_CHECK=1 exec /usr/lib/patchy/bin/patchy "$@"' \
+    > "${pkgdir}/usr/bin/patchy"
+  printf '%s\n' '#!/bin/sh' 'exec /usr/bin/patchy --mcp-connector "$@"' \
+    > "${pkgdir}/usr/bin/patchy-mcp"
+  chmod 755 "${pkgdir}/usr/bin/patchy" "${pkgdir}/usr/bin/patchy-mcp"
+
   install -d "${pkgdir}/usr/share"
   cp -a "${appdir}/share/applications" "${pkgdir}/usr/share/"
   cp -a "${appdir}/share/icons" "${pkgdir}/usr/share/"
