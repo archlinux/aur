@@ -1,6 +1,6 @@
 pkgbase = gonzo-bin
 	pkgdesc = TUI log analysis tool
-	pkgver = 0.5.1
+	pkgver = 0.5.2
 	pkgrel = 1
 	url = https://github.com/control-theory/gonzo
 	arch = x86_64
@@ -8,11 +8,11 @@ pkgbase = gonzo-bin
 	license = MIT
 	provides = gonzo
 	conflicts = gonzo
-	source = USAGE_GUIDE-0.5.1.md::https://raw.githubusercontent.com/control-theory/gonzo/v0.5.1/USAGE_GUIDE.md
+	source = USAGE_GUIDE-0.5.2.md::https://raw.githubusercontent.com/control-theory/gonzo/v0.5.2/USAGE_GUIDE.md
 	sha256sums = e3fb0ea02106a00410dfc37627c946119cc5117f2e73d365ac33d777a56e4a51
-	source_x86_64 = gonzo-x86_64-0.5.1.tgz::https://github.com/control-theory/gonzo/releases/download/v0.5.1/gonzo-0.5.1-linux-amd64.tar.gz
-	sha256sums_x86_64 = d43c2c17dd2e59e82b069c79eff5de6316b398bbafac61a2a7ba64e355215eff
-	source_aarch64 = gonzo-aarch64-0.5.1.tgz::https://github.com/control-theory/gonzo/releases/download/v0.5.1/gonzo-0.5.1-linux-arm64.tar.gz
-	sha256sums_aarch64 = 9d30fe23d9d6b2289bfd69637e1dafd42ddc271ff5250e3b16c9afa41dba64eb
+	source_x86_64 = gonzo-x86_64-0.5.2.tgz::https://github.com/control-theory/gonzo/releases/download/v0.5.2/gonzo-0.5.2-linux-amd64.tar.gz
+	sha256sums_x86_64 = 591e16e18f1225f9d0c19547c92e00c7f8fb7903719d0f3a5bd7d09b09140589
+	source_aarch64 = gonzo-aarch64-0.5.2.tgz::https://github.com/control-theory/gonzo/releases/download/v0.5.2/gonzo-0.5.2-linux-arm64.tar.gz
+	sha256sums_aarch64 = cd6dbfcf26cfe9a518db2744dac67ba76e10110aa39ff8a7bcdc75504c81dc88
 
 pkgname = gonzo-bin
