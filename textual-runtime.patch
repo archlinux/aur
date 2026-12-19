@@ -1,6 +1,6 @@
 --- a/src/crewai_cli/__init__.py
 +++ b/src/crewai_cli/__init__.py
-@@ -1 +1,31 @@
+@@ -0,0 +1,30 @@
 +def _check_textual_runtime():
 +    # AUR VCS providers may expose an unversioned capability. Validate the
 +    # upstream semantic minimum and Textual's installed base dependencies.
@@ -31,4 +31,3 @@
 +_check_textual_runtime()
 +del _check_textual_runtime
 +
- __version__ = "1.15.53"

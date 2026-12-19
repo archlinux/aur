@@ -37,11 +37,12 @@ _archive="crewAI-$pkgver"
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz"
         textual-runtime.patch check-textual-runtime.py)
 sha256sums=('f1998313a175330d63163e0c4dd5c4dbd2186efaa9864d8a52545102d66f056e'
-            '68b672b81a8dcd870fc3b36df04b02b34e8d4b6dc6be7350a3935d2b7b21ba03'
+            '36ff55f1c506c135bb6e8c55d674ea87baaabdede3ce373e29e6d7dc82f6a023'
             'fa7e5b5bbd68aebaa49fc2dd15d731c467a2adc46a4ca2bd17fda47400ea8585')
 
 prepare() {
     cd "$_archive/lib/cli"
+    grep -Fxq "__version__ = \"$pkgver\"" src/crewai_cli/__init__.py
     patch -Np1 --fuzz=0 -i "$srcdir/textual-runtime.patch"
     # Exercise the installed CLI with Arch's Python 3.14 and newer Pydantic/Tomli.
     sed -i 's/requires-python = ">=3.10, <3.14"/requires-python = ">=3.10"/' pyproject.toml
