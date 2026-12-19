@@ -2,7 +2,7 @@
 # Written by .github/workflows/aur.yml from packaging/aur/PKGBUILD.in
 # in https://github.com/exceptionptr/exilix; change it there.
 pkgname=exilix-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Exile UI for Path of Exile 2 on Linux: campaign guide, zone layouts, item info and poe.ninja prices"
 arch=('x86_64')
@@ -16,7 +16,7 @@ options=('!strip' '!debug')
 # installed by pacman, so the app points to the package manager for updates.
 source=("exilix-release-${pkgver}.pkg.tar.zst::https://github.com/exceptionptr/exilix/releases/download/v${pkgver}/exilix-bin-${pkgver}-1-x86_64.pkg.tar.zst")
 noextract=("exilix-release-${pkgver}.pkg.tar.zst")
-sha256sums=('259a93025bf81cd848077f039d00088cf6ce74b60cb8c439b04b2f44fb000808')
+sha256sums=('7f0cc3ad85701e310cc16a6fc5300eb3cbe2ce0d3c959f4a184b981518d2a7cd')
 
 package() {
   bsdtar -xf "exilix-release-${pkgver}.pkg.tar.zst" -C "$pkgdir" --exclude '.*'
