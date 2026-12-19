@@ -6,21 +6,21 @@
 
 pkgname=aurcache-server
 pkgver=0.6.0
-pkgrel=6
+pkgrel=7
 pkgdesc="Build server and pacman repository for Arch Linux packages from the AUR"
 arch=(x86_64 aarch64 armv7h)
 url="https://github.com/Lukas-Heiligenbrunner/AURCache"
 license=(MIT)
 # alpm-pkgbuild-bridge is what parses a PKGBUILD; without it every package add
 # fails. The server runs it through aurcache-sandbox, both by absolute path,
-# and the two speak an interface that changes with them (`aurcache-sandbox
-# parse ...`), so the sandbox is pinned to this release: a partial upgrade
-# would otherwise refuse every parse until both match.
+# and the two speak an interface (`aurcache-sandbox parse ...`) that only
+# grows within a major version. The sandbox is released on its own, so this
+# is a lower bound: raise it when the server needs a newer sandbox.
 # libgit2 and xz are what the binary actually links (`ldd` on the built
 # artifact, not guesswork): libgit2-sys uses the system library when it finds
 # one, which on Arch it does. openssl is deliberately absent -- the TLS stack
 # here is rustls over aws-lc-rs/ring, and nothing links libssl.
-depends=(gcc-libs libgit2 xz alpm-pkgbuild-bridge "aurcache-sandbox=$pkgver")
+depends=(gcc-libs libgit2 xz alpm-pkgbuild-bridge 'aurcache-sandbox>=0.6.0')
 # rust-wasm supplies the wasm32-unknown-unknown std the frontend compiles
 # against. The JS glue needs no wasm-bindgen command: the build generates it
 # with the wasm-bindgen library, pinned in Cargo.lock beside the crate.
