@@ -9,7 +9,7 @@
 _pkgname=minicom
 pkgname=minicom-ble
 pkgver=2.11.1
-pkgrel=2
+pkgrel=3
 pkgdesc='minicom with a BLE serial mode (GATT write/notify characteristics via BlueZ), plus UI hang fixes'
 arch=('x86_64')
 url='https://salsa.debian.org/minicom-team/minicom'
@@ -19,6 +19,7 @@ depends=(
   'glibc'
   'ncurses' 'libncursesw.so'
   'systemd-libs' 'libsystemd.so')
+makedepends=('autoconf' 'automake' 'pkgconf')
 optdepends=('lrzsz: for xmodem, ymodem and zmodem file transfer protocols'
             'bluez: for the BLE serial mode (minicom --ble)')
 provides=("${_pkgname}=${pkgver}")
@@ -35,7 +36,8 @@ source=("${_pkgname}-${pkgver}.tar.gz::https://salsa.debian.org/minicom-team/min
         '0007-Add-BLE-serial-mode.patch'
         '0008-Default-the-logfile-to-tmp-minicom.log.patch'
         '0009-ble-Receive-notifications-through-AcquireNotify.patch'
-        '0010-ble-Keep-a-shared-link-up-when-exiting.patch')
+        '0010-ble-Keep-a-shared-link-up-when-exiting.patch'
+        '0011-ble-Check-BlueZ-before-starting-the-UI.patch')
 sha256sums=('b296b0e5795ca143fb1ffa78f46fd294daddfccd720faf9909a842d2f70c564e'
             '4b00e97cadeb51e2cacba7114d2572dbe671b00f0f6695df96aa0ea0dab68c15'
             '329d949e938aa519948ad66c0b680d3af0fbbed8fd392c7fe4dad254fafab804'
@@ -46,7 +48,8 @@ sha256sums=('b296b0e5795ca143fb1ffa78f46fd294daddfccd720faf9909a842d2f70c564e'
             '8a83ea0d1185ba6adecab95d786d7bc1fa4c0ceeff72d3bf9d1f9108e76e0b59'
             'a945ed38bce24c1d02ed06456d26457358cccea4d5f97f1221b8a03a16fe2fad'
             'b45ed635ac2678155ad48e3ad59ebb849b7326f9d72b06cb3413f499434cee17'
-            '8e6d7fd3a9dafc04c1a76f9b0c74ede8fd8ccd3db816629eb7f4c12aae332ec9')
+            '8e6d7fd3a9dafc04c1a76f9b0c74ede8fd8ccd3db816629eb7f4c12aae332ec9'
+            '0fb5136ee5d012d0839073bf5c5dd9d31888d1a3015b6b3eb177c5e20ef95388')
 
 prepare() {
   cd "${_pkgname}-${pkgver}"
@@ -72,6 +75,7 @@ prepare() {
   patch -Np1 -i ../0009-ble-Receive-notifications-through-AcquireNotify.patch
   # BLE: on exit, don't drop a link another program still uses.
   patch -Np1 -i ../0010-ble-Keep-a-shared-link-up-when-exiting.patch
+  patch -Np1 -i ../0011-ble-Check-BlueZ-before-starting-the-UI.patch
 
   # 0007 and 0008 touch configure.ac and src/Makefile.am
   autoreconf -fi

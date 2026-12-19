@@ -1,0 +1,68 @@
+diff --git a/src/ble.c b/src/ble.c
+index ce86c8e..1126f85 100644
+--- a/src/ble.c
++++ b/src/ble.c
+@@ -329,7 +329,7 @@ static const char *errtext(const sd_bus_error *e, int r)
+ 
+   if (!strcmp(n, SD_BUS_ERROR_SERVICE_UNKNOWN) ||
+       !strcmp(n, SD_BUS_ERROR_NAME_HAS_NO_OWNER))
+-    return _("bluetoothd is not running (try: systemctl start bluetooth)");
++    return _("BlueZ unavailable. Install bluez (sudo pacman -S bluez) and start bluetooth (sudo systemctl start bluetooth).");
+   if (!strcmp(n, SD_BUS_ERROR_ACCESS_DENIED))
+     return _("access to BlueZ denied by the D-Bus policy");
+   if (!strcmp(n, SD_BUS_ERROR_NO_REPLY) || !strcmp(n, SD_BUS_ERROR_TIMEOUT) ||
+@@ -353,6 +353,28 @@ static const char *errtext(const sd_bus_error *e, int r)
+   return buf;
+ }
+ 
++/* Let D-Bus activate bluetoothd if possible before entering terminal mode. */
++int ble_check_bluez(void)
++{
++  sd_bus_error err = SD_BUS_ERROR_NULL;
++  sd_bus *bus = NULL;
++  int r = sd_bus_open_system(&bus);
++
++  if (r < 0) {
++    fprintf(stderr, _("minicom: BLE: cannot connect to the system bus: %s\n"),
++            strerror(-r));
++    return r;
++  }
++
++  r = sd_bus_call_method(bus, BLUEZ, "/", "org.freedesktop.DBus.Peer",
++                         "Ping", &err, NULL, NULL);
++  if (r < 0)
++    fprintf(stderr, _("minicom: BLE: cannot talk to BlueZ: %s\n"), errtext(&err, r));
++  sd_bus_error_free(&err);
++  sd_bus_flush_close_unref(bus);
++  return r;
++}
++
+ /* "Name (AA:BB:...)" or just the address. */
+ static void make_label(char *buf, size_t sz, const char *name, const char *addr)
+ {
+diff --git a/src/ble.h b/src/ble.h
+index 8b8e5f5..8ecc555 100644
+--- a/src/ble.h
++++ b/src/ble.h
+@@ -16,6 +16,8 @@
+ #define BLE_DEFAULT_WRITE_UUID "6e400002-b5a3-f393-e0a9-e50e24dcca9e"
+ #define BLE_DEFAULT_READ_UUID  "6e400003-b5a3-f393-e0a9-e50e24dcca9e"
+ 
++int ble_check_bluez(void);
++
+ /*
+  * Run the BLE device/characteristic selection UI (the window system must
+  * be initialized), connect, and start the bridge process that relays
+diff --git a/src/minicom.c b/src/minicom.c
+index feee879..99202cf 100644
+--- a/src/minicom.c
++++ b/src/minicom.c
+@@ -1657,6 +1657,8 @@ int main(int argc, char **argv)
+       fprintf(stderr, _("minicom: --ble cannot be used with --setup\n"));
+       exit(1);
+     }
++    if (ble_check_bluez() < 0)
++      exit(1);
+   } else
+ #endif
+   if (dial_tty == NULL) {
