@@ -1,12 +1,12 @@
 # Maintainer: Kim DaeHyun <kernalix7@kodenet.io>
 #
-# This PKGBUILD is a template. The __PKGVER__ / __SHA256__ placeholders are
-# stamped by .github/workflows/aur-publish.yml on tag push (v*.*.*) before
-# the file is pushed to ssh://aur@aur.archlinux.org/winpodx.git. Do not hand-
+# This template is stamped by .github/workflows/aur-publish.yml on tag push
+# before publishing to ssh://aur@aur.archlinux.org/winpodx.git. Do not
 # edit the placeholders in-tree.
 
 pkgname=winpodx
-pkgver=0.12.1
+pkgver=0.13.0
+_source_tag=v0.13.0
 pkgrel=1
 pkgdesc="Windows app integration for Linux desktop (Podman/FreeRDP RemoteApp)"
 arch=('any')
@@ -29,17 +29,17 @@ makedepends=(
   'python-hatchling'
   'python-wheel'
 )
-source=("$pkgname-$pkgver.tar.gz::https://github.com/kernalix7/winpodx/archive/v$pkgver.tar.gz")
-sha256sums=('fb6f5b8a4bdd4aa56120ed9a8643aa7f3af4227e798cf36e0b8acd8085981032')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/kernalix7/winpodx/archive/${_source_tag}.tar.gz")
+sha256sums=('c748b72ed106954adbd56448cee3589354d610be102c82a7ddd0d261e6624a21')
 install=winpodx.install
 
 build() {
-  cd "$pkgname-$pkgver"
+  cd "$pkgname-${_source_tag#v}"
   python -m build --wheel --no-isolation
 }
 
 package() {
-  cd "$pkgname-$pkgver"
+  cd "$pkgname-${_source_tag#v}"
   python -m installer --destdir="$pkgdir" dist/*.whl
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm644 THIRD_PARTY_LICENSES.md "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY_LICENSES.md"

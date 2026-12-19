@@ -1,6 +1,6 @@
 pkgbase = winpodx
 	pkgdesc = Windows app integration for Linux desktop (Podman/FreeRDP RemoteApp)
-	pkgver = 0.12.1
+	pkgver = 0.13.0
 	pkgrel = 1
 	url = https://github.com/kernalix7/winpodx
 	install = winpodx.install
@@ -17,7 +17,7 @@ pkgbase = winpodx
 	optdepends = podman: default container backend
 	optdepends = docker: alternative container backend
 	optdepends = pyside6: Qt6 GUI and system tray
-	source = winpodx-0.12.1.tar.gz::https://github.com/kernalix7/winpodx/archive/v0.12.1.tar.gz
-	sha256sums = fb6f5b8a4bdd4aa56120ed9a8643aa7f3af4227e798cf36e0b8acd8085981032
+	source = winpodx-0.13.0.tar.gz::https://github.com/kernalix7/winpodx/archive/v0.13.0.tar.gz
+	sha256sums = c748b72ed106954adbd56448cee3589354d610be102c82a7ddd0d261e6624a21
 
 pkgname = winpodx
