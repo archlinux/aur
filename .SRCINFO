@@ -1,6 +1,6 @@
 pkgbase = seppia-bin
 	pkgdesc = Bare-metal C++20/CUDA LLM inference engine for Qwen4-35B-A3B and Inkling-2-Mini
-	pkgver = 0.7.0
+	pkgver = 0.8.0
 	pkgrel = 1
 	url = https://github.com/sfumato-ai/seppia
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = seppia-bin
 	depends = gcc-libs
 	optdepends = nvidia-utils: CUDA driver runtime
 	options = !debug
-	source = 0.7.0-seppia-linux-x86_64-cu134.tar.gz::https://github.com/sfumato-ai/seppia/releases/download/v0.7.0/seppia-linux-x86_64-cu134.tar.gz
-	sha256sums = bcc246e9561e43267b983eecef1c223d0805ac70c013a68a7b418cfccfe789d5
+	source = 0.8.0-seppia-linux-x86_64-cu134.tar.gz::https://github.com/sfumato-ai/seppia/releases/download/v0.8.0/seppia-linux-x86_64-cu134.tar.gz
+	sha256sums = 11d24eec4afa692e0ddb234967bb1f893d4e14f01f2dff23169b180423289f9f
 
 pkgname = seppia-bin
