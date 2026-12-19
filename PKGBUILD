@@ -6,12 +6,15 @@ pkgname=rediff-desktop-git
 # The version IS the commit identity, stamped per push by
 # .github/workflows/aur-git.yml — makepkg --printsrcinfo never evaluates
 # pkgver(), so this static line is what both .SRCINFO and builds see.
-pkgver=r76.g5b54d78
+pkgver=r77.g3bd2f13
 pkgrel=1
 pkgdesc="Desktop front-end for rediff — review and refine AI-assisted code changes in git repositories"
 arch=('x86_64')
 url="https://github.com/s3rius/rediff"
 license=('MIT')
+# This package and the -bin one install the same files (binary, desktop
+# entry, icons) and cannot coexist.
+conflicts=('rediff-desktop-bin')
 # Opt out of makepkg's global `lto` option: when enabled it appends
 # -flto=auto to CFLAGS/CXXFLAGS/LDFLAGS (buildenv/lto.sh + LTOFLAGS), and
 # cc-rs forwards CFLAGS to the C compiler. The vendored tree-sitter runtime,
