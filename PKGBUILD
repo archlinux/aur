@@ -1,7 +1,7 @@
 # Maintainer: Martin Rys <https://rys.rs/contact>
 
 pkgname=samrewritten
-pkgver=1.6.5
+pkgver=1.6.8
 pkgrel=1
 pkgdesc="Unlock achievements and stats on Steam, and more!"
 url="https://github.com/PaulCombal/SamRewritten"
@@ -11,7 +11,7 @@ depends=('gtk4')
 makedepends=('cargo' 'pkg-config')
 optdepends=('libadwaita: for Adwaita styling')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/PaulCombal/SamRewritten/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('d85caacc8c9fd72bf4eab842c4105cb7afe655e29f8258f050d89847f5ad769c')
+sha256sums=('7e3bb780f75a4a9cdee11d45e5660c64447d96f378e38053403258fe46e1f120')
 
 prepare() {
 	cd "${srcdir}/SamRewritten-${pkgver}"

@@ -1,6 +1,6 @@
 pkgbase = samrewritten
 	pkgdesc = Unlock achievements and stats on Steam, and more!
-	pkgver = 1.6.5
+	pkgver = 1.6.8
 	pkgrel = 1
 	url = https://github.com/PaulCombal/SamRewritten
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = samrewritten
 	makedepends = pkg-config
 	depends = gtk4
 	optdepends = libadwaita: for Adwaita styling
-	source = samrewritten-1.6.5.tar.gz::https://github.com/PaulCombal/SamRewritten/archive/refs/tags/v1.6.5.tar.gz
-	sha256sums = d85caacc8c9fd72bf4eab842c4105cb7afe655e29f8258f050d89847f5ad769c
+	source = samrewritten-1.6.8.tar.gz::https://github.com/PaulCombal/SamRewritten/archive/refs/tags/v1.6.8.tar.gz
+	sha256sums = 7e3bb780f75a4a9cdee11d45e5660c64447d96f378e38053403258fe46e1f120
 
 pkgname = samrewritten
