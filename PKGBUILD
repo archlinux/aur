@@ -19,6 +19,13 @@ backup=('etc/named.conf'
         'var/named/127.0.0.zone'
         'var/named/localhost.zone'
         'var/named/localhost.ip6.zone')
+# Optional: makepkg clones the full repo (~400 MB). It reuses an existing
+# mirror, so a shallow one (~30 MB) can be pre-seeded in $SRCDEST (default:
+# this directory) before the first build. Without the explicit refspec a bare
+# clone never advances main.
+#   git clone --bare --single-branch --branch main --depth=1000 \
+#     https://gitlab.isc.org/isc-projects/bind9.git bind9
+#   git -C bind9 config remote.origin.fetch '+refs/heads/main:refs/heads/main'
 source=("git+https://gitlab.isc.org/isc-projects/${_reponame}.git#branch=main"
         'tmpfiles.conf'
         'sysusers.conf'
