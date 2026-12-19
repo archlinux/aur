@@ -3,7 +3,7 @@
 
 pkgauthor="royreznik"
 pkgname="rexi"
-pkgver=1.2.1
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="Terminal UI for Regex Testing"
 
@@ -15,7 +15,7 @@ makedepends=('python-build' 'python-installer' 'python-wheel' 'python-poetry-cor
 depends=('python' 'python-textual' 'python-colorama' 'python-typer')
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha512sums=('ef7e7adcd51b3f23ec0e5dd64c9fec1767e33e53bfa4421fc193f85930c334125c9093e5ff88304f9a0384a112dbbaba756cc9fb667d4ff3974654aa45ac66df')
+sha512sums=('3a6863efb3f5b63423b32f6d04e6b9ebd73e5adfef1f6a971b27578775da28ee111fd90ccaac9c106c838431a3d0109a2b58d633fe187a3a89fd18d775a442d1')
 
 build() {
 	cd ${pkgname}-${pkgver}
