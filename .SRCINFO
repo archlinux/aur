@@ -1,7 +1,7 @@
 pkgbase = fake-systemd-bin
 	pkgdesc = systemctl and journalctl compatibility layer for systems without systemd (prebuilt static binary)
 	pkgver = 0.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/0cool-f/fake-systemd
 	arch = x86_64
 	arch = aarch64
@@ -9,7 +9,7 @@ pkgbase = fake-systemd-bin
 	provides = fake-systemd
 	provides = systemctl
 	conflicts = fake-systemd
-	conflicts = systemd
+	conflicts = systemd>0
 	options = !strip
 	options = !debug
 	source_x86_64 = https://github.com/0cool-f/fake-systemd/releases/download/v0.2.0/fake-systemd-0.2.0-x86_64-linux-musl.tar.gz

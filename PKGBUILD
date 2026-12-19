@@ -2,13 +2,14 @@
 # Maintainer: Fabio Di Giorgio <ravnos at duck dot com>
 pkgname=fake-systemd-bin
 pkgver=0.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc='systemctl and journalctl compatibility layer for systems without systemd (prebuilt static binary)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/0cool-f/fake-systemd'
 license=('GPL-3.0-or-later')
 provides=('fake-systemd' 'systemctl')
-conflicts=('fake-systemd' 'systemd')
+# The version bound leaves out the unversioned systemd that Artix's artix-archlinux-support provides.
+conflicts=('fake-systemd' 'systemd>0')
 options=('!strip' '!debug')
 source_x86_64=("https://github.com/0cool-f/fake-systemd/releases/download/v$pkgver/fake-systemd-$pkgver-x86_64-linux-musl.tar.gz")
 source_aarch64=("https://github.com/0cool-f/fake-systemd/releases/download/v$pkgver/fake-systemd-$pkgver-aarch64-linux-musl.tar.gz")
