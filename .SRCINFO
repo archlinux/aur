@@ -9,6 +9,7 @@ pkgbase = haven-desktop-git
 	makedepends = git
 	makedepends = nodejs
 	makedepends = npm
+	makedepends = python
 	makedepends = libxcrypt-compat
 	depends = gtk3
 	depends = nss

@@ -31,7 +31,7 @@ depends=(
 # matrix-seshat (local encrypted-room message search) comes from upstream's prebuilt
 # @matrix-org/seshat-linux-x64 package, the same module every Haven release ships, so no Rust
 # toolchain is needed.
-makedepends=('git' 'nodejs' 'npm' 'libxcrypt-compat')
+makedepends=('git' 'nodejs' 'npm' 'python' 'libxcrypt-compat')
 source=("${pkgname%-git}::git+https://github.com/Haven-Organization/haven-desktop.git#branch=develop")
 sha256sums=('SKIP')
 install=haven-desktop-git.install
@@ -79,8 +79,10 @@ prepare() {
         # project - a native-module rebuild pass this build doesn't need, and one that spiked
         # memory hard enough to get the build OOM-killed.
         pnpm install --frozen-lockfile=false --ignore-scripts
-        # setup.sh runs this itself on the other path.
+        # setup.sh runs these itself on the other path.
         node "$srcdir/${pkgname%-git}/scripts/fetch-ruffle.mjs"
+        # The Fediverse, Bluesky and Nostr apps, exported from the latest commit of each bridge.
+        bash "$srcdir/${pkgname%-git}/scripts/fetch-bridge-widgets.sh"
     fi
 }
 
