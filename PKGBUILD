@@ -9,8 +9,12 @@ pkgdesc='Record and Replay framework: lightweight recording and deterministic de
 arch=(i686 x86_64 aarch64)
 url='https://rr-project.org/'
 license=('MIT' 'BSD-2-Clause' 'FSFAP' 'CC0-1.0' 'snprintf')
-depends=('gdb' 'capnproto')
-makedepends=('git' 'cmake' 'gdb' 'ninja' 'python-pexpect')
+depends=('gdb' 'capnproto' 'glibc' 'libgcc' 'libstdc++' 'zlib' 'zstd')
+optdepends=(
+  'python: for rr-collect-symbols.py'
+  'bash: for signal-rr-recording.sh'
+)
+makedepends=('git' 'cmake' 'ninja' 'python-pexpect')
 source=("git+https://github.com/rr-debugger/rr.git")
 sha256sums=('SKIP')
 provides=("rr=${pkgver}")
