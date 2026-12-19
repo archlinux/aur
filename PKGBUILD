@@ -1,7 +1,7 @@
 # Maintainer: Rolv Apneseth <rolv.apneseth@gmail.com>
 
 pkgname=rgd
-pkgver=1.6.0
+pkgver=1.7.0
 pkgrel=1
 pkgdesc="Installed game detection utility for Linux"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ depends=(
 )
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha512sums=('03700a651dd2b5d604c5fd0eb45924ed8d56d02c0fa0a39d875e12add98b4e626cc5dfa2188168d543966e1f68bb4bc3bfeae3cad69763d25df3c84b76641903')
+sha512sums=('352914963f80ec80fdaa4c3018e6d594db684188f77f399f81234b2e6e2ff22c9aa816cd90f6d2003b635519867fb62eaf91a36e5c6ed184518316209ffa9946')
 options=(!debug !lto)
 
 prepare() {
@@ -32,7 +32,14 @@ build() {
 
 package() {
     cd "$pkgname-$pkgver" || exit
+    # Binary
     install -Dm 755 "target/release/$pkgname" -t "$pkgdir/usr/bin"
+    # Readme
     install -Dm 644 README.md -t "$pkgdir/usr/share/doc/$pkgname"
+    # License
     install -Dm 644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+    # Completions
+    install -Dm 644 completions/rgd.bash.in "$pkgdir/usr/share/bash-completion/completions/rgd"
+    install -Dm 644 completions/rgd.zsh.in "$pkgdir/usr/share/zsh/site-functions/_rgd"
+    install -Dm 644 completions/rgd.fish.in "$pkgdir/usr/share/fish/vendor_completions.d/rgd.fish"
 }
