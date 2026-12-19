@@ -1,7 +1,7 @@
 # Maintainer: Daniel Azevedo <daniazevedo77@posteo.net>
 
 pkgname=amorphis
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Screen locker and idle daemon for Wayland and X11"
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ backup=('etc/pam.d/amorphis')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         'amorphis.pam')
-sha256sums=('b0bdf4d1ec09b2da367fea9a1c5492783341f45de4b00265241a43fc27ab8c67'
+sha256sums=('2b795ea4a1ef23b81f911cfe7a318a7e0ef64f05aedd0e024cd45f13e75b4010'
             'b23a0ff8022f51f692b498fb3c78d467ea6575e0ccf9d42fc4172ff539116a9a')
 
 prepare() {
