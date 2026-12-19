@@ -2,7 +2,7 @@
 
 _base=chisel
 pkgname=chisel-jpillora
-pkgver=v1.12.0
+pkgver=v1.13.1
 pkgrel=1
 pkgdesc="Chisel is a fast TCP/UDP tunnel, transported over HTTP, secured via SSH. Single executable including both client and server."
 arch=(any)
@@ -12,7 +12,7 @@ source=("README_${pkgver}.md::https://raw.githubusercontent.com/jpillora/chisel/
         "LICENSE_${pkgver}::https://raw.githubusercontent.com/jpillora/chisel/$pkgver/LICENSE")
 
 makedepends=('github-cli' 'gzip')
-sha512sums=('ce394470c2da06fd7ac110a1ba0b4ba7606fb2814094da66983dd16cae8a10be2af74dead5f9fc458e41afbe82e74dec64f2665fcbdee1277ab5a111d25dea9e'
+sha512sums=('af7a2840c778f1de7c494a624451320599502fac6f45837d5af73e458ca63ff81f6f7de3c20a5f7abbcb9b2198c24c99204a96a038ba690ce3e0ff3a16d7dab2'
             '3578e4ff3bf6bf2cbe3f595ed648dadf6d82046b1b2ab53878aa9d67bc29a5ae9cd0713cc9291508f846f279418452d6cc88021e3bbe5e3f66949b07df6b507e')
 conflicts=('chisel-tunnel' 'chisel-tunnel-bin')
 provides=('chisel-jpillora')
