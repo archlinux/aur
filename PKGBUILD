@@ -1,6 +1,6 @@
 # Maintainer: bodhi.zazen
 pkgname=fortune-mod-origin
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Cosmological, philosophical, scientific, and literary dimensions of existence for fortune-mod"
 arch=('any')
@@ -11,7 +11,7 @@ optdepends=(
     'zenity: alternative plain-text dialog frontend'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/-/archive/v$pkgver/origin-v$pkgver.tar.gz")
-sha256sums=('c5cd2d4a01f0a603146cc2926e5ed8e511110fc9fb933cbda85866d95103b0b7')
+sha256sums=('430ecab78690e585556d09a3665d4f263b441a9a638f4eee128ddcb38e1fca23')
 
 package() {
     cd "$srcdir/origin-v$pkgver"
