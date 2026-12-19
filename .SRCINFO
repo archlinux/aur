@@ -1,0 +1,22 @@
+pkgbase = whisrs-vulkan-bin
+	pkgdesc = Linux-first voice-to-text dictation tool, written in Rust (Vulkan, prebuilt binary)
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/y0sif/whisrs
+	arch = x86_64
+	license = MIT
+	depends = gcc-libs
+	depends = alsa-lib
+	depends = libxkbcommon
+	depends = vulkan-icd-loader
+	depends = vulkan-driver
+	provides = whisrs
+	conflicts = whisrs
+	conflicts = whisrs-git
+	noextract = whisrs-vulkan-bin-0.3.0-1-x86_64.pkg.tar.zst
+	options = !strip
+	options = !debug
+	source_x86_64 = whisrs-vulkan-bin-0.3.0-1-x86_64.pkg.tar.zst::https://github.com/rinnein/auto-aur/releases/download/whisrs/whisrs-vulkan-bin-0.3.0-1-x86_64.pkg.tar.zst
+	sha256sums_x86_64 = db2d06d0e44c69efe6ddd182f548299d9c6fc417c9c314df68b70f6501c79e01
+
+pkgname = whisrs-vulkan-bin
