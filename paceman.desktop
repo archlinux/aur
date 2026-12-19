@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=PaceMan
+Comment=Standalone application or Julti plugin to track and upload runs to PaceMan.gg.
+Exec=paceman
+Icon=paceman
+Terminal=false
+Type=Application
+Categories=Game;Utility;
