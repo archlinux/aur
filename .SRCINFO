@@ -1,6 +1,6 @@
 pkgbase = twingate
 	pkgdesc = Zero trust remote access client for resource and networks, based on twingate-bin
-	pkgver = 2026.324.7275
+	pkgver = 2026.351.7407
 	pkgrel = 1
 	url = https://twingate.com
 	install = twingate.install
@@ -10,10 +10,10 @@ pkgbase = twingate
 	depends = systemd
 	depends = cryptsetup
 	depends = dbus
-	noextract = twingate-2026.324.7275-x86_64.tar.zst
-	source_x86_64 = twingate-2026.324.7275-x86_64.tar.zst::https://binaries.twingate.com/client/linux/ARCH/x86_64/stable/twingate-amd64.pkg.tar.zst
-	sha256sums_x86_64 = d41b6e93a98791937aca1cda184ec050376960bfafadb89c21b7c7e0df536d87
-	source_aarch64 = twingate-2026.324.7275-aarch64.tar.zst::https://binaries.twingate.com/client/linux/ARCH/aarch64/stable/twingate-arm64.pkg.tar.zst
-	sha256sums_aarch64 = 379a926c43f9f38c9b0e22c59ad0a57843b6f73d4d45113ffee85414dff641c1
+	noextract = twingate-2026.351.7407-x86_64.tar.zst
+	source_x86_64 = twingate-2026.351.7407-x86_64.tar.zst::https://binaries.twingate.com/client/linux/ARCH/x86_64/stable/twingate-amd64.pkg.tar.zst
+	sha256sums_x86_64 = 97a43e27c2cebbc652e20b0ea69dad193528b0a365307f7408fd51a4c955f380
+	source_aarch64 = twingate-2026.351.7407-aarch64.tar.zst::https://binaries.twingate.com/client/linux/ARCH/aarch64/stable/twingate-arm64.pkg.tar.zst
+	sha256sums_aarch64 = 7e3e74a054faab898d46fed9032285926264fab91df49cec707f83b0331d5718
 
 pkgname = twingate
