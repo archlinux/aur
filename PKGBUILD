@@ -1,6 +1,6 @@
 # Maintainer: Grant Moyer <dev@grantmoyer.com>
 pkgname=openocd-esp32-bin
-pkgver=0.12.0_esp32_20260831
+pkgver=0.12.0_esp32_20261216
 pkgrel=1
 pkgdesc='OpenOCD branch with ESP32 JTAG support'
 arch=('x86_64')
@@ -10,7 +10,7 @@ depends=('libftdi-compat' 'libusb' 'hidapi')
 provides=('openocd' 'openocd-esp32')
 conflicts=('openocd' 'openocd-esp32')
 source=("https://github.com/espressif/openocd-esp32/releases/download/v${pkgver//_/-}/openocd-esp32-linux-amd64-${pkgver//_/-}.tar.gz")
-sha256sums=('89dcf8efc32296fa5c1f1cfb0268b82a2f14ce9b9cdcf76e817c51365aee6e5a')
+sha256sums=('9147694299d9b756f576152bd94ff2248853255609862f920701f092da62e6b2')
 
 package() {
 	cp -r "openocd-esp32" "$pkgdir/usr"
