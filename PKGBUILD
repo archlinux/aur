@@ -2,9 +2,11 @@
 
 # Binary repackage of Microsoft's official DirectX Shader Compiler (DXC) Linux
 # redistributable tarball. Source: microsoft/DirectXShaderCompiler releases.
+# Unofficial package: not affiliated with or endorsed by Microsoft. Provided
+# as-is for convenience.
 pkgname=dxc-bin
 pkgver=1.10.2611
-pkgrel=2
+pkgrel=3
 pkgdesc="Microsoft DirectX Shader Compiler (dxc/dxv) and DXIL libraries (binary redistributable)"
 arch=('x86_64')
 url="https://github.com/microsoft/DirectXShaderCompiler"

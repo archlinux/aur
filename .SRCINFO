@@ -1,7 +1,7 @@
 pkgbase = dxc-bin
 	pkgdesc = Microsoft DirectX Shader Compiler (dxc/dxv) and DXIL libraries (binary redistributable)
 	pkgver = 1.10.2611
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/microsoft/DirectXShaderCompiler
 	arch = x86_64
 	license = NCSA
