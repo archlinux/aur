@@ -1,7 +1,7 @@
 # Maintainer: Trumpetrespas <milesward2004 [at] gmail [dot] com>
 pkgname=dvdoc-git
 _name="${pkgname%-git}s"
-pkgver=v0.3.0.r9.6e8e052
+pkgver=v0.3.0.r14.a7ee2cf
 pkgrel=1
 pkgdesc="A simple cli documentation program that utilizes the documentation you already have. Git version."
 arch=('x86_64' 'aarch64')
@@ -19,7 +19,7 @@ depends=(
 	'brotli'
 	'httrack'
 )
-makedepends=('cargo' 'git')
+makedepends=('cargo' 'git' 'clang')
 source=("$_name::git+https://github.com/mward25/$_name.git")
 sha256sums=('SKIP')
 _src_env() {
