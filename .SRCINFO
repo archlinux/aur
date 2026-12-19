@@ -1,6 +1,6 @@
 pkgbase = concord-bin
 	pkgdesc = A feature-rich TUI client for Discord
-	pkgver = 2.7.4
+	pkgver = 2.8.0
 	pkgrel = 1
 	url = https://github.com/chojs23/concord
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = concord-bin
 	provides = concord
 	conflicts = concord
 	options = !strip
-	source_x86_64 = concord-x86_64-2.7.4.txz::https://github.com/chojs23/concord/releases/download/v2.7.4/concord-x86_64-unknown-linux-gnu.tar.xz
-	sha256sums_x86_64 = 39766c45622db96054fc0e0e60d7f8a6f4a5b7d537a08b8b194359fb8d6e918b
-	source_aarch64 = concord-aarch64-2.7.4.txz::https://github.com/chojs23/concord/releases/download/v2.7.4/concord-aarch64-unknown-linux-gnu.tar.xz
-	sha256sums_aarch64 = ad8318990c777bd44e6b7dddd3a5613a81905998ec37ca561cb0bb345e4de3c4
+	source_x86_64 = concord-x86_64-2.8.0.txz::https://github.com/chojs23/concord/releases/download/v2.8.0/concord-x86_64-unknown-linux-gnu.tar.xz
+	sha256sums_x86_64 = afefab76f1661dd2948cc77b4157d818d38fb542fa8d02aca1d4a79904bb39bd
+	source_aarch64 = concord-aarch64-2.8.0.txz::https://github.com/chojs23/concord/releases/download/v2.8.0/concord-aarch64-unknown-linux-gnu.tar.xz
+	sha256sums_aarch64 = d80860459e8232ad2943a01fba5890dececbdddc483e1ee8a152e1a7434a0118
 
 pkgname = concord-bin
