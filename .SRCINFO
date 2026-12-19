@@ -1,6 +1,6 @@
 pkgbase = your-szu-life-git
 	pkgdesc = 泥深 - 你的SZU助手
-	pkgver = 0.18.8.rfeddaae
+	pkgver = 0.18.9.raf37d11
 	pkgrel = 1
 	url = https://github.com/rinnein/your-szu-life
 	arch = x86_64
