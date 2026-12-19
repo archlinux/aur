@@ -6,7 +6,7 @@ _appname=${_gitname%-cli}
 pkgname=${_gitname}-bin
 pkgdesc="CLI tool for saving a faithful copy of a complete web page in a single HTML file"
 
-pkgver=2.38.1
+pkgver=2.38.2
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,10 +30,10 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.MD"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[1]}")
-sha256sums=('b3829e27897e1bcf34c8a1e370f70862092c7f169e2703568b38023047aadb71'
+sha256sums=('fcdacdde376d9996cc13f276f4a8ff6cd41a1ed294517fd24e2d4d4ed4306749'
             '8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef')
-sha256sums_x86_64=('8a4d752a4e7a6014caaa05a9164a81a32af3f3fd79e1d09bb9e098e79d37607f')
-sha256sums_aarch64=('29bd1e44800eb5147d7c93f9775b18dd52a0c1e31f03e4a2cf42d98fa503d465')
+sha256sums_x86_64=('3b0bb8847d8afb718fedbbf87cfe94dd1944b67c72c6a688329f3351a22f8f7f')
+sha256sums_aarch64=('cfcda3cf5f9b58f2a5f62116558f90b13004cd50023ef2ef305b352d3904091f')
 
 
 package() {
