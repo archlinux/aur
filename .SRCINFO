@@ -1,14 +1,11 @@
 pkgbase = agent-glovebox
 	pkgdesc = Hardware-isolated, firewalled microVM sandbox for AI agent evals and coding
-	pkgver = 0.120.0
+	pkgver = 0.121.0
 	pkgrel = 1
 	url = https://github.com/AlexanderMattTurner/agent-glovebox
 	install = agent-glovebox.install
 	arch = x86_64
-	arch = aarch64
 	license = Apache-2.0
-	makedepends = curl
-	makedepends = python
 	depends = bash>=5
 	depends = systemd
 	depends = git
@@ -19,10 +16,17 @@ pkgbase = agent-glovebox
 	depends = sudo
 	depends = curl>=7.75
 	depends = iproute2
+	depends = containerd
+	depends = device-mapper
+	depends = e2fsprogs
+	depends = iptables
+	depends = jq
+	depends = util-linux
 	optdepends = nodejs
+	noextract = agent-glovebox-0.121.0-1-x86_64.pkg.tar.zst
 	options = !strip
 	options = !debug
-	source = agent-glovebox-0.120.0.tar.gz::https://github.com/AlexanderMattTurner/agent-glovebox/releases/download/v0.120.0/agent-glovebox-0.120.0.tar.gz
-	sha256sums = 124fb6440a90c8eda8a9b9dfed108bca83c47515ed2bfbd26048703baaf3330b
+	source = https://github.com/AlexanderMattTurner/agent-glovebox/releases/download/v0.121.0/agent-glovebox-0.121.0-1-x86_64.pkg.tar.zst
+	sha256sums = 26d36632317d04aecff50b4194f1b0fca6021ddebbdd4fd2bffade4533fa84bc
 
 pkgname = agent-glovebox
