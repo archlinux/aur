@@ -1,0 +1,37 @@
+pkgbase = ruston-mail-bin
+	pkgdesc = Unofficial native desktop client for Proton Mail written in Rust
+	pkgver = 0.12.0
+	pkgrel = 1
+	url = https://github.com/luiscuellar31/ruston-mail
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = 7zip
+	depends = dbus
+	depends = fontconfig
+	depends = gcc-libs
+	depends = glibc
+	depends = hicolor-icon-theme
+	depends = libglvnd
+	depends = libx11
+	depends = libxcb
+	depends = libxcursor
+	depends = libxi
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = libxrender
+	depends = wayland
+	optdepends = org.freedesktop.secrets: store credentials securely in the system keyring
+	optdepends = xdg-desktop-portal: native file dialogs for attachments
+	provides = ruston-mail=0.12.0
+	conflicts = ruston-mail
+	noextract = ruston-mail-0.12.0-x86_64.AppImage
+	noextract = ruston-mail-0.12.0-aarch64.AppImage
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/luiscuellar31/ruston-mail/releases/download/v0.12.0/ruston-mail-0.12.0-x86_64.AppImage
+	b2sums_x86_64 = 952173791f6d4e104fe7b2b26dd8666e1ac0827e4d090a52a45ec35922c8b4803d6a9b177282160f8da2cbde0cfc007f5d0bbdd5a8ec9990df30bfd183ae67a5
+	source_aarch64 = https://github.com/luiscuellar31/ruston-mail/releases/download/v0.12.0/ruston-mail-0.12.0-aarch64.AppImage
+	b2sums_aarch64 = ebb753761be4b068096a7de478426d1e6f54aac99863053e1e89e272f19f506ee1584c939e4775de7d01913d3b0cf0f19818e84d476fbf343ee7416b468d96e7
+
+pkgname = ruston-mail-bin
