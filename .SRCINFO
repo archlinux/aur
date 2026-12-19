@@ -1,0 +1,15 @@
+pkgbase = ass-reconnect
+	pkgdesc = Restore previously connected trusted Bluetooth devices on graphical login
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/TheAssFoundation/ass-reconnect
+	arch = any
+	license = MIT
+	checkdepends = dbus
+	depends = bluez
+	depends = python-gobject
+	depends = systemd
+	source = ass-reconnect-0.1.1.tar.gz::https://codeload.github.com/TheAssFoundation/ass-reconnect/tar.gz/refs/tags/v0.1.1
+	sha256sums = fafc2ab6785023eeae326be9204f39b2124a5ea78753676a7253a343c445833b
+
+pkgname = ass-reconnect
