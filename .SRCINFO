@@ -1,6 +1,6 @@
 pkgbase = firefox-nightly-i18n-hsb
 	pkgdesc = Upper Sorbian language pack for Firefox Nightly
-	pkgver = 164.0a1.20261218.213829
+	pkgver = 164.0a1.20261219.085230
 	pkgrel = 1
 	url = https://www.mozilla.org/firefox/
 	arch = any
@@ -9,8 +9,8 @@ pkgbase = firefox-nightly-i18n-hsb
 	license = GPL
 	license = LGPL
 	depends = firefox-nightly
-	noextract = firefox-nightly-i18n-hsb-164.0a1.20261218.213829.xpi
-	source = firefox-nightly-i18n-hsb-164.0a1.20261218.213829.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.hsb.langpack.xpi
-	sha256sums = b310f0303b729a66c7b9a8dcf0ccfaa2af9b3dfbcd0250f29b274fe6116f079c
+	noextract = firefox-nightly-i18n-hsb-164.0a1.20261219.085230.xpi
+	source = firefox-nightly-i18n-hsb-164.0a1.20261219.085230.xpi::https://ftp.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.hsb.langpack.xpi
+	sha256sums = cb1621dbe9b7d45c52854612f4ac30897327054f83964f292e3d8e7f7ecfeb8e
 
 pkgname = firefox-nightly-i18n-hsb
