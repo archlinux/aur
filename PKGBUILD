@@ -1,6 +1,6 @@
 # Maintainer: MCB-SMART-BOY <2720838051@qq.com>
 pkgname=mcbtodo
-pkgver=0.4.1
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Local-first task and workflow manager with terminal and desktop interfaces'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ depends=('glibc' 'gcc-libs' 'systemd' 'libxkbcommon' 'libxkbcommon-x11' 'fontcon
          'vulkan-icd-loader' 'vulkan-driver')
 makedepends=('cargo')
 source=("$pkgname-$pkgver-source.tar.gz::$url/releases/download/v$pkgver/mcbtodo-$pkgver-source.tar.gz")
-sha256sums=('bf43c58fc2d69f7ee2ae50bf686afdc75bb044d7ceb7d94ccc16a45804b5faef')
+sha256sums=('351dbcb8606bffb7bf851e43a266b8614a5902dde7c88abd98401ef79558ffb1')
 
 build() {
   cd "$srcdir/mcbtodo-$pkgver"
@@ -20,7 +20,7 @@ build() {
   cargo build --locked --release --target-dir target --bins \
     -p mcbtodo -p mcbtodo-daemon -p mcbtodo-worker
 
-  cargo build --locked --release --manifest-path gui/Cargo.toml \
+  cargo build --locked --release --manifest-path desktop/Cargo.toml \
     --target-dir "$PWD/target" --bin mcbtodo-gui
 }
 
