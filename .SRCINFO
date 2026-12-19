@@ -1,0 +1,25 @@
+pkgbase = python-pyclustering
+	pkgdesc = Clustering algorithms with a native C++ computational core
+	pkgver = 0.10.1.2
+	pkgrel = 1
+	url = https://github.com/annoviko/pyclustering
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	depends = python
+	depends = python-numpy
+	depends = python-scipy
+	depends = python-matplotlib
+	depends = python-pillow
+	depends = libgcc
+	depends = libstdc++
+	depends = glibc
+	source = python-pyclustering-5b80a676a2918dbf4b8efc600520332be058aaec.tar.gz::https://github.com/annoviko/pyclustering/archive/5b80a676a2918dbf4b8efc600520332be058aaec.tar.gz
+	sha256sums = 5fc02a59be3458f21a90c1cd3a762762f510c8bc755805a70bbae7276bbb382b
+
+pkgname = python-pyclustering
