@@ -2,7 +2,7 @@
 # Upstream: https://github.com/elboletaire/manga-downloader
 
 pkgname=manga-downloader-bin
-pkgver=29.1.0
+pkgver=29.0.0
 pkgrel=1
 pkgdesc="CLI tool to download manga and comics from 595+ websites"
 arch=('x86_64' 'aarch64' 'i686')
