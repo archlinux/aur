@@ -1,0 +1,20 @@
+pkgbase = zsharpend
+	pkgdesc = Zsharpend, a programming language: the whetstone compiler, the wpp native compiler, the zap package tool and zspp
+	pkgver = 0.1.1
+	pkgrel = 1
+	url = https://github.com/trail-b1az3r/z-nd
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cargo
+	depends = glibc
+	depends = gcc-libs
+	provides = whetstone
+	provides = wpp
+	options = !strip
+	options = !debug
+	options = !lto
+	source = zsharpend-0.1.1.tar.gz::https://github.com/trail-b1az3r/z-nd/archive/4e09747a6390abd0bca53c014b9e47bcc30f6b76.tar.gz
+	sha256sums = ff060e7c60d2a63cfc78b1fd68f823c22bd5b5ea3ff09376b006762ce5769c7d
+
+pkgname = zsharpend
