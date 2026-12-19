@@ -2,7 +2,7 @@
 
 _pkgname=playontv
 pkgname=${_pkgname}-git
-pkgver=1.1.0.1.r65.g8919ec9
+pkgver=1.1.0.1.r66.gc4db84c
 pkgrel=1
 pkgdesc="10-foot TV launcher built in Lazarus/FPC (Qt6) with remote, built-in gamepad mouse, and PWA support"
 arch=('x86_64' 'aarch64')
