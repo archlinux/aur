@@ -50,8 +50,8 @@ package() {
 		find "${pkgdir}/usr/bin" -type f -executable -exec strip $STRIP_BINARIES {} + || :
 	fi
 	cd ..
-	install -D LICENSE "${pkgdir}/usr/share/licenses/rr/LICENSE"
+	install -D LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 	# notices of bundled code with uncommon licenses are not part of LICENSE
-	awk 'NR==1,/\*\//' third-party/proc-service/proc_service.h > "${pkgdir}/usr/share/licenses/rr/LICENSE.proc-service"
-	awk '{print} /\*\//{if (++n == 2) exit}' third-party/snprintf/snprintf.c > "${pkgdir}/usr/share/licenses/rr/LICENSE.snprintf"
+	awk 'NR==1,/\*\//' third-party/proc-service/proc_service.h > "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.proc-service"
+	awk '{print} /\*\//{if (++n == 2) exit}' third-party/snprintf/snprintf.c > "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.snprintf"
 }
