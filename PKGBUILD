@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=pi-ext-workspace-history
-pkgver=0.5.3
+pkgver=0.5.4
 pkgrel=1
 pkgdesc='Undo and redo for the Pi coding agent: rewinds files and conversation together'
 arch=('any')
@@ -16,7 +16,7 @@ _piname=pi-workspace-history
 _npmname=pi-workspace-history
 
 source=("${_npmname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/${_npmname}-${pkgver}.tgz")
-sha256sums=('8cffbebe13a306a6ca18e16d3d35f3c8f9a52d96b07c40f751045b45ac467f31')
+sha256sums=('14044fc32c8322760e23a08f41ef93714f80827af0dc0d4e10fccf9f0e9a361a')
 
 latestver() {
   curl -fsSL "https://registry.npmjs.org/${_npmname}/latest" | jq -r '.version'
