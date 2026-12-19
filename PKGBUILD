@@ -1,7 +1,7 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=carve-rs
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc='Rust parser and HTML renderer for the Carve markup language'
 arch=(x86_64)
@@ -12,7 +12,7 @@ depends=(glibc # libc.so
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$url/archive/refs/tags/$pkgver/$_archive.tar.gz")
-sha256sums=('b24755cd6f6da78cefc7eb27e95d61e328c592b613bc751ccc613832d9773e36')
+sha256sums=('e966297063c1d293fde5abb5c601b7d922d110c7e26d3fb1d43d35aa4c7d1148')
 
 _srcenv() {
 	cd "$_archive"
