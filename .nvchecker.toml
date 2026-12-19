@@ -1,5 +1,5 @@
-[zelynic-bin]
+[zyntralium-bin]
 source = "github"
-github = "oxyzenQ/zelynic"
+github = "oxyzenQ-systems/zyntralium"
 use_latest_release = true
 prefix = "v"
