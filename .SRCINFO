@@ -1,16 +1,16 @@
 pkgbase = python-type-enforced
 	pkgdesc = Check if type annotations correspond the reality at runtime
-	pkgver = 2.6.0
+	pkgver = 2.14.0
 	pkgrel = 1
 	url = https://github.com/connor-makowski/type_enforced
-	arch = any
+	arch = x86_64
 	license = MIT
+	makedepends = nanobind
 	makedepends = python-build
 	makedepends = python-installer
-	makedepends = python-setuptools
-	makedepends = python-wheel
+	makedepends = python-scikit-build-core
 	depends = python
-	source = python-type-enforced-2.6.0.tar.gz::https://github.com/connor-makowski/type_enforced/archive/refs/tags/2.6.0.tar.gz
-	sha256sums = 7a1e83fc7d1161af4ce405206f1d58471b2150f8366a4911a9de835431c2c61b
+	source = python-type-enforced-2.14.0.tar.gz::https://github.com/connor-makowski/type_enforced/archive/refs/tags/2.14.0.tar.gz
+	sha256sums = 7ae0fa549c17b10a576af54a07b883171d8cc0e88fd2e4c7d4606a68f55b6244
 
 pkgname = python-type-enforced
