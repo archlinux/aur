@@ -3,7 +3,7 @@
 
 pkgname=spartanport-bin
 _pkgname=${pkgname%-*}
-pkgver=3.1.0
+pkgver=3.2.0
 pkgrel=1
 pkgdesc="God of War III Remastered native PC port (requires your own game dump)"
 arch=('x86_64')
@@ -16,7 +16,7 @@ options=('!strip')
 source=("spartanport-x86_64-${pkgver}.AppImage"::"https://github.com/FelipePrado0/SpartanPort/releases/download/windows-v${pkgver}/spartanport-x86_64.AppImage"
         "${_pkgname}"
         "${_pkgname}.desktop")
-sha256sums=('f0283807e56f4acc8cc7e5a4a0f5617086887e163111a5cc6f5f3f7ce312b941'
+sha256sums=('5e1babd8cc1b8929ffd7bf90efaab0e80b770f0bb2405e8b78de7ea4f18cb349'
             'a344050159e31016e29824a511272f0a203ee7d12f4fbd817e9a1113c3e4cc54'
             '9b98973606a4c2a170700adfe6e3abeba6375db72c4dd5b148f2a105139d6f31')
 
