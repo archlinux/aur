@@ -1,0 +1,12 @@
+pkgbase = ghidra-extension-hexagon-bin
+	pkgdesc = Qualcomm Hexagon QDSP6 processor for Ghidra
+	pkgver = 0.10.0_12.2
+	pkgrel = 1
+	url = https://github.com/CUB3D/ghidra-hexagon-sleigh
+	arch = any
+	license = GPL-3.0-only
+	depends = ghidra
+	source = hexagon-0.10.0_12.2.zip::https://github.com/CUB3D/ghidra-hexagon-sleigh/releases/download/v0.10.0/ghidra_12.2_PUBLIC_20261104_Hexagon_U.zip
+	sha256sums = a93e45917317daee04fafc08a0fb332cc3e3f572efa2112086f0cce72a1c9f9f
+
+pkgname = ghidra-extension-hexagon-bin
