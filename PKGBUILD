@@ -2,10 +2,10 @@
 
 pkgname=visual-studio-code-bin
 _pkgname=visual-studio-code
-pkgver=1.150.0
+pkgver=1.151.1
 pkgrel=1
 pkgdesc="Visual Studio Code (vscode): Editor for building and debugging modern web and cloud applications (official binary version)"
-arch=('x86_64' 'aarch64' 'armv7h')
+arch=('x86_64' 'aarch64')
 url="https://code.visualstudio.com/"
 license=('custom: commercial')
 provides=('code' 'vscode')
@@ -28,11 +28,9 @@ optdepends=('glib2: Needed for move to trash functionality'
 source=(${_pkgname}-bin.sh)
 source_x86_64=(code_${pkgver}_amd64.deb::https://update.code.visualstudio.com/${pkgver}/linux-deb-x64/stable)
 source_aarch64=(code_${pkgver}_arm64.deb::https://update.code.visualstudio.com/${pkgver}/linux-deb-arm64/stable)
-source_armv7h=(code_${pkgver}_armhf.deb::https://update.code.visualstudio.com/${pkgver}/linux-deb-armhf/stable)
 sha256sums=('bd0d9edf69283ebdf4e73e0a7b168d2fcf50acbd01f63674cad93ed4fe42fdad')
-sha256sums_x86_64=('62f0f3444fd6da00b5cbb5112e35c32d974913be7d19aa9c3b42eafc20dd706e')
-sha256sums_aarch64=('1993b01db5776d0bdfa79244ff74debd0328fa37ce0f99260bc58532a74825a3')
-sha256sums_armv7h=('512bba5736d06a630f52b966c1474b6d554b12938f4cfbb2bb9fe73150786076')
+sha256sums_x86_64=('a640c30d7111d6d0bddf9e8aa3ebec9a9a541a43d2299453eb75ad77123f7d93')
+sha256sums_aarch64=('16d0eb1e2c41cb04c049dfb140017bc4123321b2408388ef57f3ef1f384945ee')
 
 package() {
   bsdtar -xf data.tar.xz -C "${pkgdir}/"
