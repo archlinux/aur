@@ -13,7 +13,7 @@ conflicts=('hid-procon2-bin')
 options=('!debug' '!lto')
 install=hid-procon2.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/dalmatheo/hid-procon2/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e88fc4da0eb0c6dbb27ee6875130b4c3f6537a442cd59410414bc76bf75ab819')
+sha256sums=('8ba0e5d6f575c86b82fd49dca15973caf0ad692435226b547567dfa826496ec5')
 
 prepare() {
   cd "$srcdir/$pkgname-$pkgver"
