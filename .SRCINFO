@@ -1,0 +1,24 @@
+pkgbase = better-selector-bin
+	pkgdesc = Screen-share picker for xdg-desktop-portal-hyprland that remembers what each app shares (prebuilt)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/TheElevatedOne/better-selector
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = cairo
+	depends = gcc-libs
+	depends = glib2
+	depends = glibc
+	depends = gtk3
+	depends = wayland
+	optdepends = slurp: share a region of a screen
+	optdepends = xdg-desktop-portal-hyprland: the portal of Hyprland, which starts the picker
+	optdepends = xdg-desktop-portal-wlr: the portal of wlroots compositors, which starts the picker with --wlr
+	provides = better-selector=0.1.0
+	conflicts = better-selector
+	options = !debug
+	options = !strip
+	source_x86_64 = https://github.com/TheElevatedOne/better-selector/releases/download/0.1.0/better-selector-0.1.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 33c7af0a761020e375b0388a2b84f76d76ede6ddcc759d601d3d65e821cf349a
+
+pkgname = better-selector-bin
