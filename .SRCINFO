@@ -1,6 +1,6 @@
 pkgbase = deepseek-harness-desktop
 	pkgdesc = DeepSeek Harness desktop application (Electron shell and bundled dsh runtime)
-	pkgver = 0.3.0rc.2
+	pkgver = 0.3.0rc.4
 	pkgrel = 1
 	url = https://github.com/deepseek-ai/deepseek-harness
 	install = deepseek-harness-desktop.install
@@ -35,7 +35,7 @@ pkgbase = deepseek-harness-desktop
 	optdepends = kdialog: native directory dialogs on Plasma
 	options = !strip
 	options = !debug
-	source = deepseek-harness-desktop::git+https://github.com/deepseek-ai/deepseek-harness.git#tag=dsh-v0.3.0-rc.2
+	source = deepseek-harness-desktop::git+https://github.com/deepseek-ai/deepseek-harness.git#tag=dsh-v0.3.0-rc.4
 	source = linux-desktop.patch
 	sha256sums = SKIP
 	sha256sums = 0270b69505cb2c520bf4d585931cbad1daf678168d57035e9497145687f2d1a0
