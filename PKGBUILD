@@ -1,7 +1,7 @@
 # Maintainer: taotieren <admin@taotieren.com>
 
 pkgname=libpldm
-pkgver=0.18.0
+pkgver=0.19.0
 pkgrel=1
 epoch=
 pkgdesc="This is a library which deals with the encoding and decoding of PLDM messages."
@@ -32,7 +32,7 @@ install=
 changelog=
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
 noextract=()
-sha256sums=('4e1d45ebacd2ae9b516c395468121ebd35c21cb5160207be68b6e0a073c15b02')
+sha256sums=('c7154c16bc44f78c034d9704b91a1357cac546583c2b133c5f78a0574c369565')
 #validpgpkeys=()
 
 prepare() {
