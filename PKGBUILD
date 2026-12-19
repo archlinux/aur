@@ -2,7 +2,7 @@
 
 pkgname=panda-reader-bin
 _pkgname=panda-reader
-pkgver=0.2.14
+pkgver=0.2.15
 pkgrel=1
 pkgdesc="A fast, local-first RSS reader built with Rust and GPUI"
 arch=('x86_64')
@@ -23,11 +23,11 @@ source=(
 )
 source_x86_64=("$_gh/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64.tar.gz")
 
-sha256sums=(
-    '254e1f6b554419c4a28586882d79e568deebb3eadb0e179896ff94f28b58298e'
-    'b58e19a98ba01f9cb801edf8b6272388371d3d883a313fae00d07e04ae4a89a2'
+b2sums=(
+    'f8ef69f7e471174a5f5a64a4d634ecf6de332ced38b525ea273589a07cecfbd887a08b51f3e8929d8fd365e47df5915d536ffcdf39334a68d38a77adcf5298af'
+    '77784b04430b0ad02ce2b90f693cbedd9adc052275b4bf438df3f57cfb601e2b62b5c8f106bf4879855d9b1422fb82e11d35ed18ccb2c4c3d41c72f0202c3c9f'
 )
-sha256sums_x86_64=('43e10187c7456220b4855c53418211e703dbc46d0301a3839b055c34276c15d5')
+b2sums_x86_64=('f0cde03b532f248c92367b738448a0805c2976e254d1776c0d1caaa0799b09273041cc34d814661456ce9daf71fc711fd312416a4f037fc81641bdba8c46aca8')
 
 package() {
     install -Dm644 $_pkgname.desktop -t "$pkgdir/usr/share/applications/"
