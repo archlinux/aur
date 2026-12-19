@@ -1,7 +1,7 @@
 # Maintainer: Gillwilljam <gillbilljam@gmail.com>
 pkgname=mk8-online-bin 
 _name=MK8-online
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 epoch=
 pkgdesc="Experimental static recompilation of Mario Kart 8 deluxe for online play. (Binary version)"
@@ -20,7 +20,8 @@ options=()
 source=("$pkgname-$pkgver.tar.gz::${url}/releases/download/v$pkgver/$_name-${pkgver}-linux-$CARCH.tar.gz"
 	"io.github.mk8online.launcher.desktop")
 noextract=()
-sha256sums=('b0ad33d802302ce87d904a589dcf374c17db4922737151b97a801e5118e36b48' 'SKIP') 
+sha256sums=('00b673d611c5410799372506e987bc07ae40cde68746ecc0a4ca00c3721ef7f9'
+            'SKIP')
 
 package() {
     cd "$srcdir/" 
