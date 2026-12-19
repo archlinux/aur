@@ -13,7 +13,7 @@
 # development version built from git HEAD, use openkingdoms-git.
 
 pkgname=openkingdoms
-pkgver=0.5.8
+pkgver=0.8.2
 pkgrel=1
 pkgdesc='Open-source engine for Total Annihilation: Kingdoms (1999). Requires you own the original game.'
 arch=('x86_64')
@@ -39,12 +39,15 @@ sha256sums=('SKIP')
 
 build() {
     cd "${srcdir}/${_srcname}"
-    # TAK_GAME_DIR is deliberately left empty: a package must not bake in one
-    # user's path. The engine asks for the folder on first run and remembers it.
+    # TAK_GAME_DIR and TAK_DATA_DIR are deliberately left empty, as upstream's
+    # release build does: a package must not bake in one user's path or the build
+    # machine's source tree. The engine asks for the folder on first run and
+    # remembers it.
     cmake -B build -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/usr \
-        -DTAK_GAME_DIR=
+        -DTAK_GAME_DIR= \
+        -DTAK_DATA_DIR=
     cmake --build build
 }
 
@@ -68,6 +71,7 @@ package() {
     install -Dm644 docs/ASSETS.md "${pkgdir}/usr/share/doc/${pkgname}/ASSETS.md"
     install -Dm644 docs/MODDING.md "${pkgdir}/usr/share/doc/${pkgname}/MODDING.md"
     install -Dm644 docs/MULTIPLAYER.md "${pkgdir}/usr/share/doc/${pkgname}/MULTIPLAYER.md"
+    install -Dm644 docs/ENHANCEMENTS.md "${pkgdir}/usr/share/doc/${pkgname}/ENHANCEMENTS.md"
 
     # No icon is shipped: the game's own icon lives in the original data, which
     # is copyrighted and must not be redistributed. A stock category icon is used.
