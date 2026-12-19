@@ -12,6 +12,7 @@ depends=(glibc mesa-utils gcc-libs java-runtime libarchive libgl pciutils qrenco
 makedepends=(cmake extra-cmake-modules git jdk8-temurin ninja scdoc ghc-filesystem gamemode vulkan-headers)
 provides=('elyprismlauncher')
 conflicts=('elyprismlauncher')
+replaces=('elyprismlauncher')
 optdepends=('glfw: to use system GLFW libraries'
             'openal: to use system OpenAL libraries'
             'visualvm: Profiling support'
@@ -20,7 +21,7 @@ optdepends=('glfw: to use system GLFW libraries'
             'flite: minecraft voice narration'
 )
 source=("https://github.com/ElyPrismLauncher/Launcher/releases/download/${_pkgver}/PineconeMC-${_pkgver}.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('736ffa31fe8c5e4f5c2ee8fd9130fa20d7dc02f828593b0c5f449f41d9d8f4c1')
 
 build()
 {
