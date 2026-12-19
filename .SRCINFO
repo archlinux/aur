@@ -1,6 +1,6 @@
 pkgbase = lurviko
 	pkgdesc = Qt Quick file manager with media libraries, cloud storage and an encrypted vault
-	pkgver = 1.7.2
+	pkgver = 1.7.3
 	pkgrel = 1
 	url = https://github.com/G-grbz/Lurviko
 	install = lurviko.install
@@ -68,7 +68,7 @@ pkgbase = lurviko
 	optdepends = kio-admin: authenticated administrator locations
 	optdepends = polkit: administrator authentication for permissions, Samba password and share status
 	optdepends = xdg-desktop-portal: optional system-wide native Open/Save dialogs
-	source = Lurviko-1.7.2-1.tar::https://github.com/G-grbz/Lurviko/releases/download/v1.7.2/Lurviko-1.7.2.tar
-	sha256sums = 806d443f78f65710a546c805fcbf2a737c066ddfea7d44c93a17d1c58ac2ed2d
+	source = Lurviko-1.7.3-1.tar::https://github.com/G-grbz/Lurviko/releases/download/v1.7.3/Lurviko-1.7.3.tar
+	sha256sums = 51faac3040d3077eb0ab83e504f99a1446213a53c7930b9331986fde459125be
 
 pkgname = lurviko

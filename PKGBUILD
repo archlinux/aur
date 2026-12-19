@@ -2,7 +2,7 @@
 # Maintainer: G-grbz <gkhn.gurbuz@hotmail.com>
 
 pkgname=lurviko
-pkgver=1.7.2
+pkgver=1.7.3
 pkgrel=1
 pkgdesc='Qt Quick file manager with media libraries, cloud storage and an encrypted vault'
 arch=('x86_64')
@@ -52,8 +52,8 @@ optdepends=(
 )
 install=lurviko.install
 source=("Lurviko-${pkgver}-${pkgrel}.tar::${url}/releases/download/v${pkgver}/Lurviko-${pkgver}.tar")
-# SHA-256 of the reproducible v1.7.2 source archive.
-sha256sums=('806d443f78f65710a546c805fcbf2a737c066ddfea7d44c93a17d1c58ac2ed2d')
+# SHA-256 of the reproducible v1.7.3 source archive.
+sha256sums=('51faac3040d3077eb0ab83e504f99a1446213a53c7930b9331986fde459125be')
 
 prepare() {
   # Installed workers are found in /usr/share/Lurviko. Do not embed the
@@ -92,7 +92,8 @@ build() {
 
 check() {
   cd "Lurviko-${pkgver}"
-  LURVIKO_TEST_BUILD_DIR="${srcdir}/build" bash .github/scripts/run-headless-tests.sh
+  # The QML runner only recognises the harmless PipeWire warning in English.
+  LC_ALL=C.UTF-8 LURVIKO_TEST_BUILD_DIR="${srcdir}/build" bash .github/scripts/run-headless-tests.sh
   desktop-file-validate "${srcdir}/build/lurviko.desktop"
 }
 
