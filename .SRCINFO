@@ -1,6 +1,6 @@
 pkgbase = nightcap
 	pkgdesc = Android x86-64 Roblox compatibility runtime for Linux
-	pkgver = 0.6.1
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/CoderDayton/nightcap
 	arch = x86_64
@@ -32,6 +32,7 @@ pkgbase = nightcap
 	depends = libyaml
 	depends = minizip
 	depends = openssl
+	depends = openxr
 	depends = sdl3>=3.4
 	depends = sdl3_ttf
 	depends = vulkan-icd-loader
@@ -44,7 +45,13 @@ pkgbase = nightcap
 	conflicts = nightcap-git
 	options = !debug
 	options = !lto
-	source = nightcap::git+https://github.com/CoderDayton/nightcap.git#tag=v0.6.1
+	source = nightcap::git+https://github.com/CoderDayton/nightcap.git#tag=v0.7.0
+	source = smaa-AreaTex-71c806a838bdd7d517df19192a20f0c61b3ca29d.h::https://raw.githubusercontent.com/iryoku/smaa/71c806a838bdd7d517df19192a20f0c61b3ca29d/Textures/AreaTex.h
+	source = smaa-SearchTex-71c806a838bdd7d517df19192a20f0c61b3ca29d.h::https://raw.githubusercontent.com/iryoku/smaa/71c806a838bdd7d517df19192a20f0c61b3ca29d/Textures/SearchTex.h
+	source = smaa-LICENSE-71c806a838bdd7d517df19192a20f0c61b3ca29d.txt::https://raw.githubusercontent.com/iryoku/smaa/71c806a838bdd7d517df19192a20f0c61b3ca29d/LICENSE.txt
 	sha256sums = SKIP
+	sha256sums = 1933bf43ce86ba71f7ed5f0fa94b148610c634dc3395b9bc67a817d51ee73af2
+	sha256sums = 1fac315ab5f87b60083c9b8387af17f056204d3d1bf21500f2acc5b3e8c1a37a
+	sha256sums = 2b848b67ba50ac40b53e11cf1ccdaee2a190ca83b4652cba695a5f1ce81f52ae
 
 pkgname = nightcap
