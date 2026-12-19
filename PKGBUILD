@@ -13,6 +13,7 @@ optdepends=(
 	'curl: Repology lookups and catalog update'
 	'jq: Repology lookups and catalog update'
 	'yay: installing AUR packages'
+	'paru: installing AUR packages'
 	'pacman-contrib: prune keeping package versions'
 	'expac: catalog update'
 	'github-cli: catalog update for GitHub repositories'
@@ -39,5 +40,5 @@ check() {
 
 package() {
 	cd "$_pkgname"
-	sh install.sh -p /usr -d "$pkgdir"
+	sh install.sh -s -p /usr -d "$pkgdir"
 }

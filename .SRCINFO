@@ -15,6 +15,7 @@ pkgbase = upkg-git
 	optdepends = curl: Repology lookups and catalog update
 	optdepends = jq: Repology lookups and catalog update
 	optdepends = yay: installing AUR packages
+	optdepends = paru: installing AUR packages
 	optdepends = pacman-contrib: prune keeping package versions
 	optdepends = expac: catalog update
 	optdepends = github-cli: catalog update for GitHub repositories
