@@ -1,7 +1,7 @@
 # Maintainer: João Vitor Polverari <dev at ayru dot dev>
 pkgname=marmota-daily
-pkgver=2.0.0
-pkgrel=2
+pkgver=3.0.3
+pkgrel=1
 pkgdesc='Daily note templating system'
 arch=('x86_64' 'aarch64')
 url='https://github.com/B3ella/marmota'
@@ -9,7 +9,7 @@ license=('MIT')
 depends=('glibc' 'libgcc')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('856b066e898314b19bf2f7c49aaf01029d93c5ef0aaf7a1209ecd8f263327e7d')
+sha256sums=('b1b359aeea5a31facb7d9e0c4c94f8f04e9f96e6c8efb68d272ac1b4630b2cde')
 
 prepare() {
   cd "marmota-$pkgver"

@@ -1,7 +1,7 @@
 pkgbase = marmota-daily
 	pkgdesc = Daily note templating system
-	pkgver = 2.0.0
-	pkgrel = 2
+	pkgver = 3.0.3
+	pkgrel = 1
 	url = https://github.com/B3ella/marmota
 	arch = x86_64
 	arch = aarch64
@@ -9,7 +9,7 @@ pkgbase = marmota-daily
 	makedepends = cargo
 	depends = glibc
 	depends = libgcc
-	source = marmota-daily-2.0.0.tar.gz::https://github.com/B3ella/marmota/archive/v2.0.0.tar.gz
-	sha256sums = 856b066e898314b19bf2f7c49aaf01029d93c5ef0aaf7a1209ecd8f263327e7d
+	source = marmota-daily-3.0.3.tar.gz::https://github.com/B3ella/marmota/archive/v3.0.3.tar.gz
+	sha256sums = b1b359aeea5a31facb7d9e0c4c94f8f04e9f96e6c8efb68d272ac1b4630b2cde
 
 pkgname = marmota-daily
