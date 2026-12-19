@@ -1,6 +1,6 @@
 # Maintainer: HamRadioOnline
 pkgname=airscout-rs-git
-pkgver=1.4.5.1.003.r80.g95b1921
+pkgver=1.4.5.1.003.r81.gb424423
 pkgrel=1
 pkgdesc="Aircraft tracking and aircraft scatter prediction for amateur radio (git)"
 arch=('x86_64' 'aarch64' 'armv7h' 'i686')
@@ -30,7 +30,11 @@ build() {
 package() {
     cd "${srcdir}/airscout-rs"
     mkdir -p stage/bin
-    for program in airscout airscout-planeserver airscout-cli catcheck elevation-tile-gen maptile-gen; do
+    local programs=(airscout airscout-planeserver airscout-cli catcheck elevation-tile-gen maptile-gen)
+    if [[ -f crates/airscout/src/bin/rainscout.rs ]]; then
+        programs+=(airscout-viewclient rainscout)
+    fi
+    for program in "${programs[@]}"; do
         cp "target/release/${program}" "stage/bin/${program}"
     done
     cp README.md LICENSE NOTICE stage/
