@@ -5,7 +5,7 @@ pkgbase = lenovo-legion-linux-toolkit-release
 	url = git+https://github.com/bolekjar/lenovo-legion-linux-toolkit.git#tag=release/2.31.4
 	install = default.install
 	arch = x86_64
-	license = GPL3
+	license = GPL-2.0-only
 	makedepends = git
 	makedepends = cuda
 	makedepends = rust

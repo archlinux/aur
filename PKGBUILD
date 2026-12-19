@@ -8,7 +8,7 @@ pkgrel=1
 pkgdesc="Lenovo Legion Linux Toolkit - for Lenovo Legion laptops"
 arch=("x86_64")
 url="git+https://github.com/bolekjar/lenovo-legion-linux-toolkit.git#tag=release/${pkgver}"
-license=('GPL3')
+license=('GPL-2.0-only')
 # make, gcc: DKMS builds the kernel modules for every new kernel; cuda: only nvml.h and the stub library for the build
 depends=("qt6-base" "qt6-5compat" "qt6-declarative" "protobuf" "hidapi" "dkms" "make" "gcc")
 makedepends=("git" "cuda" "rust" "pkgconf")
