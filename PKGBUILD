@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=pi-ext-better-render
-pkgver=0.6.0
+pkgver=0.6.1
 pkgrel=1
 pkgdesc='Streaming-first rich Markdown, code and math rendering for the Pi coding agent TUI'
 arch=('x86_64')
@@ -27,7 +27,7 @@ _piname=pi-better-render
 _npmname=pi-better-render
 
 source=("${_npmname}-${pkgver}.tgz::https://registry.npmjs.org/${_npmname}/-/${_npmname}-${pkgver}.tgz")
-sha256sums=('8b31f1f3b7c271fa4b8eef322598496e20053d251c8af166efc979985d2b8550')
+sha256sums=('b1f4d124066ccc7064505d36137e8a669938ca1c4f25daff8e9a30094d52cf5e')
 
 latestver() {
   curl -fsSL "https://registry.npmjs.org/${_npmname}/latest" | jq -r '.version'

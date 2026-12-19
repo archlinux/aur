@@ -1,6 +1,6 @@
 pkgbase = pi-ext-better-render
 	pkgdesc = Streaming-first rich Markdown, code and math rendering for the Pi coding agent TUI
-	pkgver = 0.6.0
+	pkgver = 0.6.1
 	pkgrel = 1
 	url = https://github.com/JeffeyChou/pi-better-render
 	install = pi-ext-better-render.install
@@ -15,7 +15,7 @@ pkgbase = pi-ext-better-render
 	optdepends = npm: Mermaid diagrams, whose renderer is installed on first use
 	options = !strip
 	options = !debug
-	source = pi-better-render-0.6.0.tgz::https://registry.npmjs.org/pi-better-render/-/pi-better-render-0.6.0.tgz
-	sha256sums = 8b31f1f3b7c271fa4b8eef322598496e20053d251c8af166efc979985d2b8550
+	source = pi-better-render-0.6.1.tgz::https://registry.npmjs.org/pi-better-render/-/pi-better-render-0.6.1.tgz
+	sha256sums = b1f4d124066ccc7064505d36137e8a669938ca1c4f25daff8e9a30094d52cf5e
 
 pkgname = pi-ext-better-render
