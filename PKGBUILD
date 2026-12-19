@@ -7,7 +7,7 @@
 # after the release exists: packaging/aur/PUBLISHING.md.
 
 pkgname=cordial-bin
-pkgver=0.35.4
+pkgver=0.36.0
 pkgrel=1
 pkgdesc="Run Roblox's official Android build natively (downloaded on first run)"
 arch=('x86_64')
@@ -41,7 +41,6 @@ optdepends=(
   'android-tools: copy the Quest build off a headset for Play in VR'
   'bubblewrap: kernel sandbox for plugins'
   'deno: run plugins, which are all off until you allow one'
-  'ffmpeg: gameplay recording'
   'gamemode: performance CPU governor while playing'
   'libpipewire: sound through PipeWire'
   'libpulse: sound through PulseAudio'
@@ -58,7 +57,7 @@ install="$pkgname.install"
 # CI's makepkg already stripped the binaries.
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/cordial-$pkgver-1-$CARCH.pkg.tar.zst")
-sha256sums=('82500e022dd3e345983852fac16f205a63dc22365e0a84665c2277a2c6f310c7')
+sha256sums=('1a63f8e2de61fe9db98eed1298ab3751dd4f1af62c534d1109f7de8ff7aa3fea')
 
 package() {
   # Only usr/: the artifact's own .PKGINFO, .MTREE and .INSTALL stay behind.
