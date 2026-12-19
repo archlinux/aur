@@ -1,7 +1,7 @@
 # Maintainer: Andrew Lin <andrewlin16 at gmail dot com>
 # Contributor: Simon Thorpe <simon at hivetechnology dot com dot au>
 pkgname=openmpt
-pkgver=1.32.12.00
+pkgver=1.32.13.00
 pkgrel=1
 pkgdesc="Open-source audio module tracker"
 arch=('i686' 'x86_64')
@@ -26,8 +26,8 @@ sha256sums=(
   '602639496997a74fab0914b1cff519dff207524ba0adf516ecc55466a4e83253'
   '44065d91a46203dae1378d6d99e70d882d28f66e3a584236242937856a9a8d56'
 )
-sha256sums_i686=('db4040a0d75bd4bfbddfa792a482830ff7f924fd3443c19165dec1b773302121')
-sha256sums_x86_64=('6f31386fc95754a8cb33c5d4d8e54bd03f61070d3d6bcdc60762365ba3ce0daf')
+sha256sums_i686=('907a967fb4784b93de15c33bcbc1b147cc725138ce19405bfd994907fcdd5776')
+sha256sums_x86_64=('e8c81fd21fec487236a2902c2b2ff12002a21e25a17c94a5d6a98f3427abe97b')
 
 prepare() {
   cd "$srcdir"
