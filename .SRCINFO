@@ -1,0 +1,20 @@
+pkgbase = tuitree-bin
+	pkgdesc = Terminal dashboard for Git worktrees and their GitHub pull requests
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/8thlyr/tuitree
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = git
+	depends = glibc
+	optdepends = github-cli: show pull requests
+	provides = tuitree
+	conflicts = tuitree
+	options = !debug
+	source_x86_64 = tuitree-bin-0.1.0-x86_64.tar.gz::https://github.com/8thlyr/tuitree/releases/download/v0.1.0/tuitree-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 66c0f4c1a0b9a71b4810f9aaf949e59d1c88757464df856cfe4b6bc410bbbe7d
+	source_aarch64 = tuitree-bin-0.1.0-aarch64.tar.gz::https://github.com/8thlyr/tuitree/releases/download/v0.1.0/tuitree-v0.1.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 04645eb4c28391b3bed53ef8f3cacc713a6513d18024039ba03817124418b4ef
+
+pkgname = tuitree-bin
