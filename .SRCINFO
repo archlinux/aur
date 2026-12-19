@@ -1,10 +1,10 @@
 pkgbase = kwebbol-bin
 	pkgdesc = A desktop client for WhatsApp (release binary)
 	pkgver = 0.1.0alpha8
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/remcostoeten/kwebbol
 	arch = x86_64
-	license = LicenseRef-unknown
+	license = MIT
 	depends = alsa-lib
 	depends = dbus
 	depends = gcc-libs
@@ -20,6 +20,8 @@ pkgbase = kwebbol-bin
 	conflicts = kwebbol
 	options = !strip
 	options = !debug
+	source = LICENSE::https://raw.githubusercontent.com/remcostoeten/kwebbol/880bb2f70d453773a22dede87745901cdbb03f4e/LICENSE
+	sha256sums = 7e25a48e1220f1ad679307b851ddeba2d7951a5c956eae06d2055928fd68a556
 	source_x86_64 = kwebbol-0.1.0-alpha.8-linux-x64.tar.gz::https://github.com/remcostoeten/kwebbol/releases/download/v0.1.0-alpha.8/kwebbol-0.1.0-alpha.8-linux-x64.tar.gz
 	sha256sums_x86_64 = 76514d7843ed246384a261f8d1a878e78e3643e0f1ea44d9d5dbc5583a94c25d
 
