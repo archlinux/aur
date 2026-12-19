@@ -1,7 +1,7 @@
 # Maintainer: novica <nnovica@gmail.com>
 
 pkgname=arf
-pkgver=0.7.3 # renovate: datasource=github-releases depName=eitsupi/arf
+pkgver=0.7.4 # renovate: datasource=github-releases depName=eitsupi/arf
 pkgrel=1
 pkgdesc="A modern R console"
 url="https://github.com/eitsupi/arf"
@@ -33,4 +33,4 @@ package() {
   install -Dm644 "${srcdir}/arf-${pkgver}/LICENSE.md" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
 
-sha512sums=('8fde92b3859e9c5bc7998848f323eca5ca2de7da62a4a334d8416b11e7028840970e894b610b5ec12ef55e74ff601d24861362a5d622307c3214fb9d560e6264')
+sha512sums=('684569a138374c9dd6cdaaeeda7fd52eb85ae17c9a4a11ba3cbd7ab4052402ae6ac86623d4c504d29422bcbdcaa144d32ee3e90125734bf3c5b1cf8f6f5efbdd')

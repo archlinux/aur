@@ -1,6 +1,6 @@
 pkgbase = arf
 	pkgdesc = A modern R console
-	pkgver = 0.7.3
+	pkgver = 0.7.4
 	pkgrel = 1
 	url = https://github.com/eitsupi/arf
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = arf
 	conflicts = arf-bin
 	options = !lto
 	options = !debug
-	source = arf-0.7.3.tar.gz::https://github.com/eitsupi/arf/archive/v0.7.3.tar.gz
-	sha512sums = 8fde92b3859e9c5bc7998848f323eca5ca2de7da62a4a334d8416b11e7028840970e894b610b5ec12ef55e74ff601d24861362a5d622307c3214fb9d560e6264
+	source = arf-0.7.4.tar.gz::https://github.com/eitsupi/arf/archive/v0.7.4.tar.gz
+	sha512sums = 684569a138374c9dd6cdaaeeda7fd52eb85ae17c9a4a11ba3cbd7ab4052402ae6ac86623d4c504d29422bcbdcaa144d32ee3e90125734bf3c5b1cf8f6f5efbdd
 
 pkgname = arf
