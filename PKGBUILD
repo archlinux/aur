@@ -8,7 +8,7 @@ license=(MIT)
 options=(!debug !lto)
 depends=(bash sudo shadow glibc libgcc systemd wine libpcap 7zip bind ca-certificates curl iproute2 nftables openssl slirp4netns util-linux)
 source=("uu-linux-hybrid-20261219.1.tar.gz::$url/archive/refs/tags/v20261219.1.tar.gz")
-sha256sums=('31e28ee3b4fb630bc6ef9b7736874446abbcfab2e096495584f70b745058dc06')
+sha256sums=('7c899f569d919bf50d8060e05c1cf3a5eadd98f515e393ec18a0a54c498d2de4')
 makedepends=(rust mingw-w64-gcc nodejs npm perl)
 
 prepare() {

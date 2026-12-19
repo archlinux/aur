@@ -30,6 +30,6 @@ pkgbase = uu-linux-hybrid
 	options = !debug
 	options = !lto
 	source = uu-linux-hybrid-20261219.1.tar.gz::https://github.com/Scarecrow928/uu-linux-hybrid/archive/refs/tags/v20261219.1.tar.gz
-	sha256sums = 31e28ee3b4fb630bc6ef9b7736874446abbcfab2e096495584f70b745058dc06
+	sha256sums = 7c899f569d919bf50d8060e05c1cf3a5eadd98f515e393ec18a0a54c498d2de4
 
 pkgname = uu-linux-hybrid
