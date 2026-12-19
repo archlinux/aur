@@ -1,7 +1,7 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 
 pkgname=proton-drive-for-linux
-pkgver=4.4.0
+pkgver=4.4.1
 pkgrel=1
 pkgdesc="Unofficial Proton Drive client: files-on-demand FUSE mount, CLI, GTK4 app and tray"
 arch=('x86_64')
@@ -27,7 +27,7 @@ options=('!lto')
 install=proton-drive.install
 source=("$pkgname-$pkgver.tar.gz::$_repo/archive/refs/tags/v$pkgver.tar.gz"
         "basemap-v1.pmtiles::https://github.com/narrrl/proton-rs/releases/download/basemap-v1/basemap-v1.pmtiles")
-sha256sums=('6501e41bb4fb74350e05ef1fc5661736c86aba4b5eeb56aad0317889f2a5220d'
+sha256sums=('167e9e090f51766618d8e321db079d1de9bbaea34304602178988328c89f08ea'
             'ce9acab1b7ed7f15b23e2365b1b6a580db79f4bc4421851ee673eff4c920d280')
 
 _srcname="proton-drive-linux-$pkgver"
@@ -70,6 +70,10 @@ package() {
 
   install -Dm644 packaging/io.narl.proton-drive-linux.desktop \
     "$pkgdir/usr/share/applications/io.narl.proton-drive-linux.desktop"
+  install -Dm644 packaging/io.narl.proton-drive-linux-docs.desktop \
+    "$pkgdir/usr/share/applications/io.narl.proton-drive-linux-docs.desktop"
+  install -Dm644 packaging/io.narl.proton-drive-linux.mime.xml \
+    "$pkgdir/usr/share/mime/packages/io.narl.proton-drive-linux.xml"
   install -Dm644 packaging/io.narl.proton-drive-linux-tray.desktop \
     "$pkgdir/etc/xdg/autostart/io.narl.proton-drive-linux-tray.desktop"
   install -Dm644 packaging/io.narl.proton-drive-linux.svg \
