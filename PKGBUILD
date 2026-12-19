@@ -1,20 +1,24 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=mhsmm
-_pkgver=0.4.21
+_pkgver=0.5.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
-pkgrel=2
+pkgrel=1
 pkgdesc="Inference for Hidden Markov and Semi-Markov Models"
 arch=(x86_64)
 url="https://cran.r-project.org/package=$_pkgname"
 license=('GPL-2.0-or-later')
 depends=(
   r-mvtnorm
+  r-rcpp
+)
+optdepends=(
+  r-tinytest
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('f31ad965a28d4a6fe83ecd659ee53cad')
-b2sums=('8491e1fbf2bf490355ce93ed9d78d75f79921623f07cc4303987e4eb819e33dff69b51f79a0976f9503eedb2df7bb6e0169f5742e4c1f0b1e60e3a8a4a42625d')
+md5sums=('a1986da37d25438970acecae986be0c5')
+b2sums=('78bf39a41f8c48151da1310b0a0e00c7872e1d8f0ddab5bb4b5eed011e138754924bc39390fdafc061da68685941668d8be590952dc66abf3b309b7fc77cbfe5')
 
 build() {
   mkdir build
