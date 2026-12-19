@@ -1,6 +1,6 @@
 pkgbase = lsoff
 	pkgdesc = CLI / TUI that lists listening TCP/UDP ports
-	pkgver = 0.1.6
+	pkgver = 0.1.7
 	pkgrel = 1
 	url = https://github.com/yutat23/lsoff
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = lsoff
 	makedepends = go
 	provides = lsoff
 	options = !strip
-	source = lsoff-0.1.6.tgz::https://github.com/yutat23/lsoff/archive/v0.1.6.tar.gz
-	sha256sums = d6acf3cace6fce7d56e02c3310023fb9bebf82d8a99ff672f1c4270141c25641
+	source = lsoff-0.1.7.tgz::https://github.com/yutat23/lsoff/archive/v0.1.7.tar.gz
+	sha256sums = 13357a333afe2b5da2ee676d9cb5197d5fc7706d36e2a70f6fbc95dbfde2c514
 
 pkgname = lsoff
