@@ -1,12 +1,12 @@
 pkgbase = exa-mcp-server
 	pkgdesc = MCP server exposing Exa web search and web crawling tools
-	pkgver = 3.5.2
+	pkgver = 3.7.0
 	pkgrel = 1
 	url = https://exa.ai/docs/reference/exa-mcp
 	arch = any
 	license = MIT
 	depends = nodejs
-	source = https://registry.npmjs.org/exa-mcp-server/-/exa-mcp-server-3.5.2.tgz
-	sha256sums = ecbf8622d81365a329668945a74ee6965baae2c578f39903616884017661e06c
+	source = https://registry.npmjs.org/exa-mcp-server/-/exa-mcp-server-3.7.0.tgz
+	sha256sums = 5e256f8d5cfcc54c95b24613d92ca1e8546b6e2b34c01aae10a7afb4e41440ad
 
 pkgname = exa-mcp-server

@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=exa-mcp-server
-pkgver=3.5.2
+pkgver=3.7.0
 pkgrel=1
 pkgdesc="MCP server exposing Exa web search and web crawling tools"
 arch=('any')
@@ -9,7 +9,7 @@ url="https://exa.ai/docs/reference/exa-mcp"
 license=('MIT')
 depends=('nodejs')
 source=("https://registry.npmjs.org/${pkgname}/-/${pkgname}-${pkgver}.tgz")
-sha256sums=('ecbf8622d81365a329668945a74ee6965baae2c578f39903616884017661e06c')
+sha256sums=('5e256f8d5cfcc54c95b24613d92ca1e8546b6e2b34c01aae10a7afb4e41440ad')
 
 latestver() {
     curl -fsSL "https://registry.npmjs.org/${pkgname}/latest" | jq -r '.version'
