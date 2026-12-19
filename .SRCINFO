@@ -1,6 +1,6 @@
 pkgbase = subrosa-bin
 	pkgdesc = Rust build and project tooling from Rebased
-	pkgver = 0.2.0
+	pkgver = 0.3.0
 	pkgrel = 1
 	url = https://github.com/rebasedinc/subrosa
 	arch = x86_64
@@ -13,9 +13,9 @@ pkgbase = subrosa-bin
 	conflicts = subrosa-git
 	options = !strip
 	options = !debug
-	source_x86_64 = subrosa-bin-0.2.0-x86_64.tar.gz::https://github.com/rebasedinc/subrosa/releases/download/subrosa-v0.2.0/subrosa-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = d9152fc79c66163e109b716ae53f7a7c6f5ddd40cddba7931e923feee6076105
-	source_aarch64 = subrosa-bin-0.2.0-aarch64.tar.gz::https://github.com/rebasedinc/subrosa/releases/download/subrosa-v0.2.0/subrosa-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 5f31d7e054a67ff877918fc5a36dcea26648818a2b534a5d2371fe19285e052a
+	source_x86_64 = subrosa-bin-0.3.0-x86_64.tar.gz::https://github.com/rebasedinc/subrosa/releases/download/subrosa-v0.3.0/subrosa-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 8c1d34aa41d61451289e26188788dd5b929065e9d93ed0de86f057e4273e7d37
+	source_aarch64 = subrosa-bin-0.3.0-aarch64.tar.gz::https://github.com/rebasedinc/subrosa/releases/download/subrosa-v0.3.0/subrosa-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 96461f0275af143e923b8eae0a78accce0e8e53b07acda911044e7e35965062b
 
 pkgname = subrosa-bin

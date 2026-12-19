@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=subrosa-bin
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Rust build and project tooling from Rebased"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ _archive_aarch64="subrosa-aarch64-unknown-linux-gnu.tar.gz"
 
 source_x86_64=("subrosa-bin-${pkgver}-x86_64.tar.gz::${_releases_url}/${_archive_x86_64}")
 source_aarch64=("subrosa-bin-${pkgver}-aarch64.tar.gz::${_releases_url}/${_archive_aarch64}")
-sha256sums_x86_64=('d9152fc79c66163e109b716ae53f7a7c6f5ddd40cddba7931e923feee6076105')
-sha256sums_aarch64=('5f31d7e054a67ff877918fc5a36dcea26648818a2b534a5d2371fe19285e052a')
+sha256sums_x86_64=('8c1d34aa41d61451289e26188788dd5b929065e9d93ed0de86f057e4273e7d37')
+sha256sums_aarch64=('96461f0275af143e923b8eae0a78accce0e8e53b07acda911044e7e35965062b')
 
 package() {
     local _target
