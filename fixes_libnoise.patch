@@ -28,13 +28,14 @@ index 11e2d08..fc90d14 100644
 @@ -1,3 +1,3 @@
 -#include <libnoise/module/modulebase.h>
 +#include <noise/module/modulebase.h>
- 
- #include "FuzzySkin.hpp"
-@@ -13,6 +13,6 @@
+ #include <memory>
+ #include <algorithm>
+@@ -27,7 +27,7 @@
  
  #include "FuzzySkin.hpp"
  
 -#include "libnoise/noise.h"
 +#include "noise/noise.h"
- #include <functional>
+
+ // #define DEBUG_FUZZY
  

@@ -1,19 +1,19 @@
 # Maintainer: lod <aur@cyber-anlage.de>
 
 pkgname=orca-slicer-git
-pkgver=2.5.0.r32952.95a2732
+pkgver=2.6.0.r33871.3e1f6ed
 pkgrel=1
 pkgdesc="G-code generator for 3D printers (Bambu, Prusa, Voron, VzBot, RatRig, Creality, etc.)"
 arch=('x86_64')
 url="https://github.com/OrcaSlicer/OrcaSlicer"
 license=('AGPL-3.0-only')
 depends=('assimp' 'bash' 'cairo' 'curl' 'dbus' 'draco' 'expat' 'ffmpeg' 'fontconfig' 'gdk-pixbuf2' 'glib2' 'glibc' 'glfw' 'gmp' 'gspell' 
-         'gst-plugins-bad-libs' 'gstreamer' 'gtk3' 'hicolor-icon-theme' 'icu' 'imath' 'libdatachannel' 'libgcc' 'libglvnd' 'libjpeg-turbo'
-         'libnoise' 'libpng' 'libspnav' 'libstdc++' 'libx11' 'libxkbcommon' 'mesa' 'mesa-utils' 'mpfr' 'nlopt' 'opencascade' 'opencv'
-         'onetbb' 'openssl' 'openvdb' 'pango' 'python' 'python-matplotlib' 'python-numpy' 'python-shapely' 'python-trimesh' 'qhull' 'uv'
+         'gst-plugins-bad-libs' 'gstreamer' 'gtk3' 'hicolor-icon-theme' 'icu' 'libdatachannel' 'libgcc' 'libglvnd' 'libjpeg-turbo'
+         'libnoise' 'libpng' 'libspnav' 'libstdc++' 'libx11' 'libxkbcommon' 'mesa' 'mesa-utils' 'mpfr' 'nlopt' 'opencv'
+         'onetbb' 'openssl' 'pango' 'python' 'python-matplotlib' 'python-numpy' 'python-shapely' 'python-trimesh' 'qhull' 'uv'
          'wayland' 'webkit2gtk-4.1' 'zlib')
 makedepends=('cereal' 'cgal' 'cmake' 'eigen' 'extra-cmake-modules' 'git' 'glew' 'libigl' 'libmspack' 'm4' 'ninja'
-             'opencsg' 'pkgconf' 'python-numpy' 'superlu' 'wayland-protocols')
+             'opencsg' 'pkgconf' 'superlu' 'wayland-protocols')
 optdepends=('nvidia-utils: for querying driver version')
 options=('!debug' '!emptydirs')
 provides=('orca-slicer')
@@ -31,9 +31,9 @@ b2sums=('SKIP'
         '25eb7be624db4074fc5840a6904187f9bbf3f8ed96b14430f7fdc8bcc9ebb0ce9ad033fbe1fde51a905baf8f87693ebc33b4c82a9200f561e7b593e5bffab02f'
         'e1fd371a17b0e37e9bff77dffa5750ae38f4dcbf215b803564a3ce590bb6782001b045377e268461102dc73fa7a210413cc8db7df05267758676d67e64cba45e'
         'd6837b59b4e209eac9042644d5ed55cf63080e4662e3314b9fc21e9cf8484f2a86ee52690547c51f09935aecb8aab370939dc6d15ab7b50c871a3a17bfe66ebb'
-        'fe9e3e8d55480f6b1b6644e66b027efa48d8f04da5657f10d64b44f4fb443efe7d349de37e10da0f78d592eb9dd613785a8de7778931ac3ed54ea7748496266f'
+        '61b301ae2f7d7509f799e67180d7475d9424e508034b11875ece3552aef5d78c44d7611e2187e53199525fb6e88608769351a9f353c1d757c86fe57ecc78e75c'
         '4744568a2f2d8225360177f8acb4b5aebf2cb4fd4cbd31d78dea545fe72fbd647821d2366b159ba49650b44b605bc223bbf95f81777f912366d2fe1cbfc5a849'
-        'ce8a8d4542b31054f6664595cafaecf9ebb4f5470c3639eaa50cb2c50ffc39639860fe16be833df4ed6c4565b294e6601ca7aaf747ac97995e9aac35fa8440e7'
+        '51bf1cc844bd380287a16bcac9176ad1e0dfdc8a4ae559bf468d752474ae7a0804c300db434d3c9ad1f7bffd71e1fc29abe3f5b5011977a7575734332a266097'
         '029f30d3328ead1ed8784f11529b0132739b74712400de88200e6f1e42de6f1802b45ba6cdb37dbed60baa0a5440e3c8f5ec459006bf3fc8d54974283bcec9d2'
         '793fc3cbf42d3ce14d5036a5ba885c513aca49679f1591b9386f92ad7c5825c5632dbaba51e598fd161160f24f6b5747b78539227048779208dd85da7f27f474')
 

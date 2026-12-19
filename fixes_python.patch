@@ -91,7 +91,7 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
          PyConfig config;
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
-@@ -360,21 +360,21 @@
+@@ -452,21 +452,21 @@
          COMMAND ln -sfn "${SLIC3R_RESOURCES_DIR}" "${BIN_RESOURCES_DIR}"
          COMMENT "Symlinking the resources directory into the build tree"
          VERBATIM)
@@ -125,6 +125,6 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
 +    #         COMMENT "Copying bundled uv into the build tree"
 +    #         VERBATIM)
 +    # endif()
- endif ()
- 
- # Slic3r binary install target. Default build type is release in case no CMAKE_BUILD_TYPE is provided.
+     if (CMAKE_MACOSX_BUNDLE)
+         # Sparkle is linked by libslic3r_gui and loaded through the rpath
+         # @executable_path/../Frameworks, so the framework has to sit inside the bundle.
