@@ -1,0 +1,7 @@
+post_install() {
+  cat <<'MSG'
+==> To use the module, add these lines to /etc/httpd/conf/httpd.conf:
+      LoadModule evasive_module modules/mod_evasive24.so
+      Include conf/extra/mod_evasive.conf
+MSG
+}
