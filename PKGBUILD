@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=groma-bin
-pkgver=0.8.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="Keep your architecture as Markdown in Git"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/mrlesk/
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/groma-bun-linux-x64-baseline")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/groma-bun-linux-arm64")
 sha256sums=('b97c251e502d39094c7110c14f1c912d5b0cd30c4b03cd30b4f7a9f776960c48')
-sha256sums_x86_64=('c40675ccd7c41372fbef98fbb1d708ff7089e8ea8602ad56618061f2b2a85808')
-sha256sums_aarch64=('9d21e821544bd61ed910403e49662e34f30c9e9159920889d743e13fdb809f83')
+sha256sums_x86_64=('1c50b3d952e9f6d66086096f9b75c6b9fe33ffc8019ff42f054b7a1a7438877b')
+sha256sums_aarch64=('b605966b5d1eef10c37ba253665249205e12504e7096ef495fdc5a161ed3efea')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/groma-bun"
