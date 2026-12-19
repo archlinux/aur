@@ -24,6 +24,7 @@ pkgname = fcitx5-lotus-git
 	depends = libevdev
 	depends = libinput
 	depends = libnotify
+	depends = libx11
 	depends = libxcb
 	depends = hicolor-icon-theme
 	depends = glibc
