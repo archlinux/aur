@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Rapid Mapping Device
+GenericName=Map Editor
+Comment=Map editor for Space Station 13
+Exec=rmde %F
+Icon=rapid-mapping-device
+Terminal=false
+Categories=Development;
+Keywords=ss13;byond;dmm;map;
