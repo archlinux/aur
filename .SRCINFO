@@ -1,6 +1,6 @@
 pkgbase = microsandbox-bin
 	pkgdesc = Easy, fast and local-first microVM runtime
-	pkgver = 0.8.6
+	pkgver = 0.8.7
 	pkgrel = 1
 	url = https://microsandbox.dev
 	arch = x86_64
@@ -12,13 +12,13 @@ pkgbase = microsandbox-bin
 	provides = msb
 	conflicts = microsandbox
 	options = !strip
-	source = README-0.8.6.md::https://raw.githubusercontent.com/superradcompany/microsandbox/v0.8.6/README.md
-	source = LICENSE-0.8.6::https://raw.githubusercontent.com/superradcompany/microsandbox/v0.8.6/LICENSE
+	source = README-0.8.7.md::https://raw.githubusercontent.com/superradcompany/microsandbox/v0.8.7/README.md
+	source = LICENSE-0.8.7::https://raw.githubusercontent.com/superradcompany/microsandbox/v0.8.7/LICENSE
 	sha256sums = 5929836be695fde97c3172f4d88bd5d2ad9215d7fb9a366ce6a091981a54b90c
 	sha256sums = a276ca3381fefb9cde42fccae847856085c76027557d62eee83f057eb6c53433
-	source_x86_64 = microsandbox-x86_64-0.8.6.tgz::https://github.com/superradcompany/microsandbox/releases/download/v0.8.6/microsandbox-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 10e2fcf3b43a873d002d2aecb30c3ed1fe9a595ff3968df99598f04d7aa6fb76
-	source_aarch64 = microsandbox-aarch64-0.8.6.tgz::https://github.com/superradcompany/microsandbox/releases/download/v0.8.6/microsandbox-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 3fe6a7b7330f87ba09d1010207a5ec9a1280c9629c4062950c1de2b310f92091
+	source_x86_64 = microsandbox-x86_64-0.8.7.tgz::https://github.com/superradcompany/microsandbox/releases/download/v0.8.7/microsandbox-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 7a7b6914f58bc0806585b128ce99b26088b2572a42be87531ef4424281b42572
+	source_aarch64 = microsandbox-aarch64-0.8.7.tgz::https://github.com/superradcompany/microsandbox/releases/download/v0.8.7/microsandbox-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 32df073f60645ba4be28b10beac30b47b6ea2d1511d42064efc9a49cdf7ead6d
 
 pkgname = microsandbox-bin
