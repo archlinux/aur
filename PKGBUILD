@@ -2,7 +2,7 @@
 # Contributor: Sergej Pupykin <pupykin.s+arch@gmail.com>
 
 pkgname=sentry-relay
-pkgver=26.12.0
+pkgver=26.12.1
 pkgrel=1
 pkgdesc="Sentry relay"
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('zlib' 'gcc-libs')
 makedepends=('cargo' 'git' 'cmake')
 source=("git+https://github.com/getsentry/relay/#tag=$pkgver"
 	"sentry-relay.service")
-sha512sums=('1f6b166503906276555ee7107d26c30aeef50168f05886d9e623c6676ccdbe7fe6727ed0ea7d086c11402eba49bc92c0adc33ddefa91473139d3e019496f3344'
+sha512sums=('521d24317c0494d564f0847460d3200a538b6d2e2dfc250359cbd30366d3ca7e4fcf84e2a2c10616e509170ac57c8b2f45beff57eba710ff97e19972a0735d62'
             '849b2fd41dad7f89b47fdba2729e83d92a6bfa63e9bd5507607d7c4cf498e051a14f07597f2cc6f415297ecb94a8619d21f370d2f38d04c5fa993e5c5d691cb6')
 
 prepare() {
