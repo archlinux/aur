@@ -2,7 +2,7 @@
 
 _pkgname='systemrescue'
 pkgname='libvirt-iso-systemrescue-bin'
-pkgver=13.03
+pkgver=13.04
 pkgrel=1
 pkgdesc='Official SystemRescue live recovery ISO for libvirt'
 arch=('x86_64')
@@ -23,7 +23,7 @@ source=(
 )
 noextract=("${_archive}")
 sha512sums=(
-	'2be1fcc2c70ebe863e96d8df115098204495f64c321f01b6a04434367967f636a91b91e4ecb7eb4ea34e1bd9321cd5b6107b49e905a59a4fcae98e6d9d7b57c9'
+	'c2f17cd213916715b7fde4669ed831e2bca4269faad8e3605480689ee837534e4061e7a2c89842cfdbe48766f01fa1990ad6f4fa8e9fb38d01921b6a37ef8841'
 	'SKIP'
 	'SKIP'
 	'SKIP'
