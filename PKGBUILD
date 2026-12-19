@@ -11,7 +11,7 @@ depends=(
   'ffmpeg4.4'
   'lttng-ust2.12')
 makedepends=(
-  'dotnet-sdk'
+  'dotnet-sdk>=11.0'
   'git'
   'python')
 source=(
