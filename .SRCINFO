@@ -1,6 +1,6 @@
 pkgbase = gftools
 	pkgdesc = Misc tools for working with the Google Fonts library
-	pkgver = 0.10.10
+	pkgver = 0.10.11
 	pkgrel = 1
 	url = https://github.com/googlefonts/gftools
 	arch = any
@@ -51,7 +51,7 @@ pkgbase = gftools
 	depends = python-vharfbuzz
 	depends = python-vttlib
 	depends = statmake
-	source = https://files.pythonhosted.org/packages/source/g/gftools/gftools-0.10.10.tar.gz
-	sha256sums = 658c9a4889680f9de7df78111dea3d4d2abaaaa90da65fc35a44698c2dbec0d7
+	source = https://files.pythonhosted.org/packages/source/g/gftools/gftools-0.10.11.tar.gz
+	sha256sums = 618d9309da78a6e0135b2a4e1742ff2330e7cf263ce23d195ad6595bba4cb9ee
 
 pkgname = gftools

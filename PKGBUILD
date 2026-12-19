@@ -2,7 +2,7 @@
 # Contributor: txtsd <aur.archlinux@ihavea.quest>
 
 pkgname=gftools
-pkgver=0.10.10
+pkgver=0.10.11
 pkgrel=1
 pkgdesc='Misc tools for working with the Google Fonts library'
 arch=(any)
@@ -55,7 +55,7 @@ makedepends=(python-{build,installer,wheel}
              python-setuptools-scm)
 _archive="$pkgname-$pkgver"
 source=("https://files.pythonhosted.org/packages/source/${pkgname::1}/$pkgname/$_archive.tar.gz")
-sha256sums=('658c9a4889680f9de7df78111dea3d4d2abaaaa90da65fc35a44698c2dbec0d7')
+sha256sums=('618d9309da78a6e0135b2a4e1742ff2330e7cf263ce23d195ad6595bba4cb9ee')
 
 build() {
 	cd "$_archive"
