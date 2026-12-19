@@ -2,7 +2,7 @@
 
 pkgname=metavr-bin
 _pkgname=metavr
-pkgver=1.12.0.48.6
+pkgver=1.12.1.48.12
 pkgrel=1
 pkgdesc='Meta VR CLI (formerly hzdb): Quest device management, app installs, logs, profiling, Store uploads and an MCP server'
 arch=(x86_64)
@@ -19,10 +19,10 @@ options=(!strip !debug)
 # Each build has its own CDN id. To update, read version, url and sha256 from the
 # Linux x86_64 feed: https://www.oculus.com/binary-info/26339444969052064/latest/
 # (the same values npm's @meta-quest/metavr bakes into download.js).
-_binid=29514068244923038
+_binid=29561010683562127
 source=("$_pkgname-$pkgver.zip::https://securecdn.oculus.com/binaries/download/?id=$_binid"
         LICENSE)
-sha256sums=('c667d4e064b60667ec875183e819c319e2561d48d7c792593fb47dba003dc201'
+sha256sums=('3b57eba1b1dad3f6b5bdae9a01a5def9478be6af4ef951690c110a070c755da2'
             '411a1f6015eccf621d17803aac96342fa79302b17378790a8e2c323fc1a9d7df')
 
 package() {

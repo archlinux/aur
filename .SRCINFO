@@ -1,6 +1,6 @@
 pkgbase = metavr-bin
 	pkgdesc = Meta VR CLI (formerly hzdb): Quest device management, app installs, logs, profiling, Store uploads and an MCP server
-	pkgver = 1.12.0.48.6
+	pkgver = 1.12.1.48.12
 	pkgrel = 1
 	url = https://developers.meta.com/vr/downloads/package/meta-vr-cli/
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = metavr-bin
 	conflicts = metavr
 	options = !strip
 	options = !debug
-	source = metavr-1.12.0.48.6.zip::https://securecdn.oculus.com/binaries/download/?id=29514068244923038
+	source = metavr-1.12.1.48.12.zip::https://securecdn.oculus.com/binaries/download/?id=29561010683562127
 	source = LICENSE
-	sha256sums = c667d4e064b60667ec875183e819c319e2561d48d7c792593fb47dba003dc201
+	sha256sums = 3b57eba1b1dad3f6b5bdae9a01a5def9478be6af4ef951690c110a070c755da2
 	sha256sums = 411a1f6015eccf621d17803aac96342fa79302b17378790a8e2c323fc1a9d7df
 
 pkgname = metavr-bin
