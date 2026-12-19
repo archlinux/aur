@@ -11,7 +11,7 @@
 
 pkgbase=hotaru
 pkgname=(hotaru hotaru-gui)
-pkgver=2.4.0
+pkgver=2.4.1
 pkgrel=1
 pkgdesc='RGB lighting and AIO cooler control for Linux'
 arch=('x86_64')
@@ -26,7 +26,7 @@ makedepends=('go' 'libglvnd' 'libx11' 'libxcursor' 'libxrandr' 'libxinerama'
 # it should not mean reading two shell functions.
 depends=('glibc')
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('5d9886f0972876eb3e0193db4b005c8b9271815988c7a9c57cb1f77c512ac237')
+sha256sums=('96912063636ba1b4ebfafb4524ab60187c4554f3decfb2ec62d06d6e1c9319d2')
 
 _module='github.com/ushineko/hotaru'
 

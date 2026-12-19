@@ -1,6 +1,6 @@
 pkgbase = hotaru
 	pkgdesc = RGB lighting and AIO cooler control for Linux
-	pkgver = 2.4.0
+	pkgver = 2.4.1
 	pkgrel = 1
 	url = https://github.com/ushineko/hotaru
 	arch = x86_64
@@ -16,8 +16,8 @@ pkgbase = hotaru
 	makedepends = libxkbcommon
 	makedepends = wayland
 	depends = glibc
-	source = hotaru-2.4.0.tar.gz::https://github.com/ushineko/hotaru/archive/refs/tags/v2.4.0.tar.gz
-	sha256sums = 5d9886f0972876eb3e0193db4b005c8b9271815988c7a9c57cb1f77c512ac237
+	source = hotaru-2.4.1.tar.gz::https://github.com/ushineko/hotaru/archive/refs/tags/v2.4.1.tar.gz
+	sha256sums = 96912063636ba1b4ebfafb4524ab60187c4554f3decfb2ec62d06d6e1c9319d2
 
 pkgname = hotaru
 	optdepends = nvidia-utils: GPU temperature on the dashboard
