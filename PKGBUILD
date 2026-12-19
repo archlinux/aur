@@ -1,6 +1,6 @@
 # Maintainer: Nomadcxx <https://github.com/Nomadcxx/NZBduck>
 pkgname=nzbduck
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='Linux-first Usenet downloader with strict disk accounting and SABnzbd API compatibility'
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ optdepends=('par2cmdline-turbo: faster SIMD PAR2 verification and repair')
 makedepends=('go>=1.26' 'nodejs' 'npm' 'gcc')
 options=('!lto' '!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('7f73e7cc3166383a00853a3468289a3a67e3e079cbcf6a693dd33248f36f10ed')
+sha256sums=('4b25b6c4e8f7be2b3dab23050c01e7dccfb1c448ad60b59b5aa3b2b7f78c3326')
 
 build() {
   cd "${srcdir}/NZBduck-${pkgver}"
