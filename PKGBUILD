@@ -17,7 +17,7 @@ pkgname=herta-bin
 _appname=${pkgname%-bin}
 _electronversion=43
 _appdir="/usr/lib/${pkgname}"
-pkgver=0.1.12
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="The self that uses the agent - desktop companion (AppImage payload, system Electron)"
 arch=('x86_64')
@@ -44,7 +44,7 @@ source=(
     "${_appname}.sh"
     "herta.desktop"
 )
-sha256sums=('9e077e66e8a96683c878f756c5cbcbbdc9f0311a760267dddb95eda71234c442'
+sha256sums=('d0e578738937261004f12da0a5b9f464666f5462da8cffac0b720b8b4db1e1e5'
             'SKIP'
             'SKIP')
 
