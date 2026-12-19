@@ -1,6 +1,6 @@
 pkgbase = pocketbase-bin
 	pkgdesc = Open Source realtime backend in 1 file
-	pkgver = 0.43.2
+	pkgver = 0.43.3
 	pkgrel = 1
 	url = https://pocketbase.io
 	arch = x86_64
@@ -9,11 +9,11 @@ pkgbase = pocketbase-bin
 	license = MIT
 	provides = pocketbase
 	conflicts = pocketbase
-	source_x86_64 = https://ganigeorgiev.com/meta/pocketbase/pocketbase/download/v0.43.2/pocketbase_0.43.2_linux_amd64.zip
-	sha256sums_x86_64 = ad75acc4f76c442cc9e3dea5ba412df7cf913736ce84c9daa88034742729c3fc
-	source_aarch64 = https://ganigeorgiev.com/meta/pocketbase/pocketbase/download/v0.43.2/pocketbase_0.43.2_linux_arm64.zip
-	sha256sums_aarch64 = ea2bb27b116a6a7b3189ade3c1f1e1e02112bd34d22f60835d9e9300fa6b3301
-	source_armv7h = https://ganigeorgiev.com/meta/pocketbase/pocketbase/download/v0.43.2/pocketbase_0.43.2_linux_armv7.zip
-	sha256sums_armv7h = 75bedb97017d3717bc11a745d824e883e2548c3d97b6cddc5d4f5ea61e9a647f
+	source_x86_64 = https://ganigeorgiev.com/meta/pocketbase/pocketbase/download/v0.43.3/pocketbase_0.43.3_linux_amd64.zip
+	sha256sums_x86_64 = 9e34bd66faa6fbb972d17964f980a47947c1f1e8175edaecc9ad02845f07f607
+	source_aarch64 = https://ganigeorgiev.com/meta/pocketbase/pocketbase/download/v0.43.3/pocketbase_0.43.3_linux_arm64.zip
+	sha256sums_aarch64 = 003b7f6a7046bd6643df71cb9f467e452b64c0a57294ba84f71966e409a7e366
+	source_armv7h = https://ganigeorgiev.com/meta/pocketbase/pocketbase/download/v0.43.3/pocketbase_0.43.3_linux_armv7.zip
+	sha256sums_armv7h = 1db11c31258a5ad67c5dbaf479b918a51383951a4f96a979288165573154aac6
 
 pkgname = pocketbase-bin
