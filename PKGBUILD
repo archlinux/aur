@@ -6,10 +6,10 @@
 # written in the same build); the licence files are the release tag's.
 
 pkgname=vmchamp-bin
-_tag=v0.1.0-beta.3
-pkgver=0.1.0beta.3
+_tag=v0.1.0-beta.4
+pkgver=0.1.0beta.4
 pkgrel=1
-pkgdesc='Sandboxed VMs and containers for projects, tests and AI agents (QEMU embedded)'
+pkgdesc='Simple and fast sandboxed VMs and containers for your projects, quick tests or AI agents. Single static binary, no dependencies.'
 arch=('x86_64')
 url='https://github.com/wubbl0rz/VmChamp'
 license=('GPL-3.0-only')
@@ -24,10 +24,10 @@ source=("vmchamp-${pkgver}::${url}/releases/download/${_tag}/vmchamp-linux-amd64
         "LICENSE-${pkgver}::https://raw.githubusercontent.com/wubbl0rz/VmChamp/${_tag}/LICENSE"
         "THIRD-PARTY.md-${pkgver}::https://raw.githubusercontent.com/wubbl0rz/VmChamp/${_tag}/THIRD-PARTY.md"
         "THIRD-PARTY-GO.txt-${pkgver}::${url}/releases/download/${_tag}/THIRD-PARTY-GO.txt")
-sha256sums=('ac10d8ccb25ef1df9d9943c722db9206a2d2d3f45ae1541765b95618e460f35e'
+sha256sums=('9e5b5faad9b09f3d55f501d53cea4f25ecf6b16234640279e466d71fd157075b'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
-            '287c1147f04db55db60b45b4ed7f5df8f6282fc3612a61659e7b9df5bc11195f'
-            'f53ac5912dfa7a2131f2a6cfec6efd4ca7d39d1edf49ee2a29e89d120226e397')
+            '40ec25e71c5679b0cafc583599913c289107f1522df9c377a9596cbdcca60802'
+            '00e12e0ab342d3adcb85ddaa01c1411059e9293348a76e03e8021c3f875d5b35')
 
 package() {
   install -Dm755 "vmchamp-${pkgver}" "${pkgdir}/usr/bin/vmchamp"

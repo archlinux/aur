@@ -1,23 +1,23 @@
 pkgbase = vmchamp-bin
-	pkgdesc = Sandboxed VMs and containers for projects, tests and AI agents (QEMU embedded)
-	pkgver = 0.1.0beta.3
+	pkgdesc = Simple and fast sandboxed VMs and containers for your projects, quick tests or AI agents. Single static binary, no dependencies.
+	pkgver = 0.1.0beta.4
 	pkgrel = 1
 	url = https://github.com/wubbl0rz/VmChamp
 	arch = x86_64
 	license = GPL-3.0-only
 	optdepends = docker: container machines
 	optdepends = podman: container machines (rootless)
-	provides = vmchamp=0.1.0beta.3
+	provides = vmchamp=0.1.0beta.4
 	conflicts = vmchamp
 	options = !strip
 	options = !debug
-	source = vmchamp-0.1.0beta.3::https://github.com/wubbl0rz/VmChamp/releases/download/v0.1.0-beta.3/vmchamp-linux-amd64
-	source = LICENSE-0.1.0beta.3::https://raw.githubusercontent.com/wubbl0rz/VmChamp/v0.1.0-beta.3/LICENSE
-	source = THIRD-PARTY.md-0.1.0beta.3::https://raw.githubusercontent.com/wubbl0rz/VmChamp/v0.1.0-beta.3/THIRD-PARTY.md
-	source = THIRD-PARTY-GO.txt-0.1.0beta.3::https://github.com/wubbl0rz/VmChamp/releases/download/v0.1.0-beta.3/THIRD-PARTY-GO.txt
-	sha256sums = ac10d8ccb25ef1df9d9943c722db9206a2d2d3f45ae1541765b95618e460f35e
+	source = vmchamp-0.1.0beta.4::https://github.com/wubbl0rz/VmChamp/releases/download/v0.1.0-beta.4/vmchamp-linux-amd64
+	source = LICENSE-0.1.0beta.4::https://raw.githubusercontent.com/wubbl0rz/VmChamp/v0.1.0-beta.4/LICENSE
+	source = THIRD-PARTY.md-0.1.0beta.4::https://raw.githubusercontent.com/wubbl0rz/VmChamp/v0.1.0-beta.4/THIRD-PARTY.md
+	source = THIRD-PARTY-GO.txt-0.1.0beta.4::https://github.com/wubbl0rz/VmChamp/releases/download/v0.1.0-beta.4/THIRD-PARTY-GO.txt
+	sha256sums = 9e5b5faad9b09f3d55f501d53cea4f25ecf6b16234640279e466d71fd157075b
 	sha256sums = 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
-	sha256sums = 287c1147f04db55db60b45b4ed7f5df8f6282fc3612a61659e7b9df5bc11195f
-	sha256sums = f53ac5912dfa7a2131f2a6cfec6efd4ca7d39d1edf49ee2a29e89d120226e397
+	sha256sums = 40ec25e71c5679b0cafc583599913c289107f1522df9c377a9596cbdcca60802
+	sha256sums = 00e12e0ab342d3adcb85ddaa01c1411059e9293348a76e03e8021c3f875d5b35
 
 pkgname = vmchamp-bin
