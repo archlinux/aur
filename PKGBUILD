@@ -1,6 +1,6 @@
 # Maintainer: Luca Auer <lolle2000.la+tapauth@gmail.com>
 pkgname=tapauth
-pkgver=0.12.0
+pkgver=0.12.1
 pkgrel=1
 pkgdesc="Local smartphone-based authentication framework engine"
 arch=('x86_64' 'aarch64')
@@ -12,7 +12,7 @@ optdepends=('firewalld: preferred firewall backend for pairing'
 makedepends=('cargo' 'rust' 'protobuf' 'clang')
 install=tapauth.install
 source=("$pkgname-$pkgver.tar.gz::https://github.com/lolle2000la/tapauth/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('ce0e63c3d8dd424e8ad09693eb213e4d90adacdd214747797ecc5a7cd3f97692')
+sha256sums=('21dd6014449a5897b42bcf719b7c94759e07a239fa7733629c5b5e964bb82e01')
 
 prepare() {
   cd "$srcdir/$pkgname-$pkgver"
