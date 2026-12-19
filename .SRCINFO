@@ -1,0 +1,18 @@
+pkgbase = oxysol-bin
+	pkgdesc = Solitaire collection with Klondike, Spider, FreeCell, Pyramid and more
+	pkgver = 0.6.101
+	pkgrel = 1
+	url = https://github.com/beoArcha/oXyFlow.Solitaire
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	license = OFL-1.1
+	provides = oxysol
+	conflicts = oxysol
+	options = !debug
+	source_x86_64 = oxysol-bin-0.6.101-x86_64.tar.gz::https://github.com/beoArcha/oXyFlow.Solitaire/releases/download/v0.6.101/oxysol-v0.6.101-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 6c1ae30949fa130923a070e98e8722427a496115a19a2d761a567d843745c25d
+	source_aarch64 = oxysol-bin-0.6.101-aarch64.tar.gz::https://github.com/beoArcha/oXyFlow.Solitaire/releases/download/v0.6.101/oxysol-v0.6.101-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 70eb3f6833548b2b4049f9376483b673b27dc0916de4ffe31107be057df100a5
+
+pkgname = oxysol-bin
