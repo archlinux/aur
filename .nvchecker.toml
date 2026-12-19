@@ -1,0 +1,5 @@
+[assho-bin]
+source = "github"
+github = "allisonhere/assho"
+use_latest_release = true
+prefix = "v"

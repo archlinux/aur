@@ -1,0 +1,20 @@
+pkgbase = assho-bin
+	pkgdesc = A fast, beautiful TUI for managing and connecting to your SSH hosts
+	pkgver = 0.2.1
+	pkgrel = 1
+	url = https://github.com/allisonhere/assho
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = openssh
+	provides = assho
+	conflicts = assho
+	options = !strip
+	source = README-0.2.1.md::https://raw.githubusercontent.com/allisonhere/assho/v0.2.1/README.md
+	sha256sums = 6515bc05d3be81f2dbde8a69be2b73309bb97186b85f007564cbca5256b442e8
+	source_x86_64 = assho-x86_64-0.2.1::https://github.com/allisonhere/assho/releases/download/v0.2.1/assho-linux-amd64
+	sha256sums_x86_64 = ce5fbe8e5d58709c4447fe8a8ef0c951afc9208800e78df2e19320ee51bcae40
+	source_aarch64 = assho-aarch64-0.2.1::https://github.com/allisonhere/assho/releases/download/v0.2.1/assho-linux-arm64
+	sha256sums_aarch64 = 8119e7f7dc05e67e779cffc4c635fdd6c28d56d2bf70ea9ebcddf9baa0c1b98a
+
+pkgname = assho-bin
