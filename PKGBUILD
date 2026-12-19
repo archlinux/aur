@@ -1,8 +1,8 @@
 # nimbra-bin
-# depends: DT_NEEDED union of installed ELFs (main binary + bundled usr/lib/nimbra WPE runtime, RUNPATH $ORIGIN/../lib/nimbra) minus bundled sonames, plus by-name libvulkan/libEGL, from nimbra 0.1.74 deb, resolved against core+extra 2026-12-19
+# depends: DT_NEEDED union of installed ELFs (main binary + bundled usr/lib/nimbra WPE runtime, RUNPATH $ORIGIN/../lib/nimbra) minus bundled sonames, plus by-name libvulkan/libEGL, from nimbra 0.1.75 deb, resolved against core+extra 2026-12-19
 pkgname=nimbra-bin
-pkgver=0.1.74
-pkgrel=1
+pkgver=0.1.75
+pkgrel=2
 pkgdesc="A calm, fast email client"
 arch=('x86_64')
 url="https://nimbra.me"
@@ -50,11 +50,12 @@ optdepends=('gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray
             'networkmanager: network state change notifications'
             'vulkan-radeon: AMD GPU Vulkan ICD for the wgpu renderer'
             'vulkan-intel: Intel GPU Vulkan ICD for the wgpu renderer'
-            'vulkan-swrast: lavapipe software Vulkan ICD fallback for wgpu')
+            'vulkan-swrast: lavapipe software Vulkan ICD fallback for wgpu'
+            'hunspell-en_us: English (US) dictionary for the WebKit enchant hunspell spellchecker')
 makedepends=('xz'
              'zstd')
 source=("nimbra_${pkgver}_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v${pkgver}/nimbra_${pkgver}_amd64.deb")
-sha256sums=('8d6e3c7959c2e7b46965e138836cae34cdf1536bdba4d446f069a4c428f4cafe')
+sha256sums=('4cbb34484fe142e9a9b99a93b6b2a06e7c49d9a3aa906e4e0314f5437d8e98fd')
 prepare() {
     local deb="${srcdir}/nimbra_${pkgver}_amd64.deb"
     rm -rf "${srcdir}/extract"

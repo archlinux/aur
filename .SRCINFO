@@ -1,7 +1,7 @@
 pkgbase = nimbra-bin
 	pkgdesc = A calm, fast email client
-	pkgver = 0.1.74
-	pkgrel = 1
+	pkgver = 0.1.75
+	pkgrel = 2
 	url = https://nimbra.me
 	arch = x86_64
 	license = MIT
@@ -49,9 +49,10 @@ pkgbase = nimbra-bin
 	optdepends = vulkan-radeon: AMD GPU Vulkan ICD for the wgpu renderer
 	optdepends = vulkan-intel: Intel GPU Vulkan ICD for the wgpu renderer
 	optdepends = vulkan-swrast: lavapipe software Vulkan ICD fallback for wgpu
+	optdepends = hunspell-en_us: English (US) dictionary for the WebKit enchant hunspell spellchecker
 	provides = nimbra
 	conflicts = nimbra
-	source = nimbra_0.1.74_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v0.1.74/nimbra_0.1.74_amd64.deb
-	sha256sums = 8d6e3c7959c2e7b46965e138836cae34cdf1536bdba4d446f069a4c428f4cafe
+	source = nimbra_0.1.75_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v0.1.75/nimbra_0.1.75_amd64.deb
+	sha256sums = 4cbb34484fe142e9a9b99a93b6b2a06e7c49d9a3aa906e4e0314f5437d8e98fd
 
 pkgname = nimbra-bin
