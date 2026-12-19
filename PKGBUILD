@@ -7,13 +7,13 @@ pkgver=5.8.0.r217.g4e7d76ee
 pkgrel=2
 pkgdesc='Record and Replay framework: lightweight recording and deterministic debugging'
 arch=(i686 x86_64 aarch64)
-url='http://rr-project.org/'
+url='https://rr-project.org/'
 license=('MIT' 'BSD-2-Clause' 'FSFAP' 'CC0-1.0' 'snprintf')
 depends=('gdb' 'capnproto')
 makedepends=('git' 'cmake' 'gdb' 'ninja' 'python-pexpect')
 source=("git+https://github.com/rr-debugger/rr.git")
-sha1sums=('SKIP')
-provides=('rr')
+sha256sums=('SKIP')
+provides=("rr=${pkgver}")
 conflicts=('rr')
 options=(!strip)
 
