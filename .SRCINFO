@@ -1,6 +1,6 @@
 pkgbase = snippit
 	pkgdesc = Desktop clip-trimming tool with live multi-track audio mixing and lossless export (Tauri + React)
-	pkgver = 1.4.0
+	pkgver = 1.4.1
 	pkgrel = 1
 	url = https://github.com/mikilimj/Snippit
 	arch = x86_64
@@ -17,9 +17,9 @@ pkgbase = snippit
 	depends = gst-libav
 	depends = hicolor-icon-theme
 	options = !lto
-	source = snippit-1.4.0.tar.gz::https://github.com/mikilimj/Snippit/archive/refs/tags/v1.4.0.tar.gz
+	source = snippit-1.4.1.tar.gz::https://github.com/mikilimj/Snippit/archive/refs/tags/v1.4.1.tar.gz
 	source = snippit.desktop
-	sha256sums = c5332f7a25ba56bcfaae4edf1faaaed1cc3303611bafff1056e9e460fb86df98
+	sha256sums = 6ced56775142190d0c25dc4061ef05123f54c1d6039e3bfab125178421547254
 	sha256sums = 9a05c74e25b18ccdcdc1dc89cb0471a73203780fccea90a061d4b771c95f97a0
 
 pkgname = snippit

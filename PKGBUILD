@@ -2,7 +2,7 @@
 # pkgver is bumped automatically by .github/workflows/build.yml on each
 # GitHub release; checksums are refreshed there with updpkgsums.
 pkgname=snippit
-pkgver=1.4.0
+pkgver=1.4.1
 pkgrel=1
 pkgdesc="Desktop clip-trimming tool with live multi-track audio mixing and lossless export (Tauri + React)"
 arch=('x86_64')
@@ -16,7 +16,7 @@ makedepends=('cargo' 'nodejs' 'npm')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "snippit.desktop")
-sha256sums=('c5332f7a25ba56bcfaae4edf1faaaed1cc3303611bafff1056e9e460fb86df98'
+sha256sums=('6ced56775142190d0c25dc4061ef05123f54c1d6039e3bfab125178421547254'
             '9a05c74e25b18ccdcdc1dc89cb0471a73203780fccea90a061d4b771c95f97a0')
 
 prepare() {
