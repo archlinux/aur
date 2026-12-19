@@ -1,6 +1,6 @@
 pkgbase = nightcap-git
 	pkgdesc = Android x86-64 Roblox compatibility runtime for Linux
-	pkgver = 0.6.1.r536.g212a805
+	pkgver = 0.7.0.r557.gb2bd78f
 	pkgrel = 1
 	url = https://github.com/CoderDayton/nightcap
 	arch = x86_64
