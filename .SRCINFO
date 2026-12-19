@@ -1,6 +1,6 @@
 pkgbase = pluto-photos-bin
 	pkgdesc = Desktop photo library manager with face detection, smart albums, map view, and cloud import
-	pkgver = 2.6.13
+	pkgver = 2.6.15
 	pkgrel = 1
 	url = https://plutophotos.com
 	arch = x86_64
@@ -14,10 +14,10 @@ pkgbase = pluto-photos-bin
 	conflicts = pluto-photos
 	options = !strip
 	options = !debug
-	source = pluto-photos-2.6.13.AppImage::https://plutophotos.com/downloads/pluto-photos-2.6.13.AppImage
+	source = pluto-photos-2.6.15.AppImage::https://plutophotos.com/downloads/pluto-photos-2.6.15.AppImage
 	source = pluto-photos.desktop
-	noextract = pluto-photos-2.6.13.AppImage
-	sha256sums = 3a80009de4fb2717e32925aae41c88966b750f6790d29f3526c2094af38f415e
+	noextract = pluto-photos-2.6.15.AppImage
+	sha256sums = 77329b227e303e5e793f4f772e370df82f91410241b53f3587548b41ba2fc8ea
 	sha256sums = 39dbd52edef2592f66dfb7fbbf471b62f547457288565e23759584f74606b46b
 
 pkgname = pluto-photos-bin
