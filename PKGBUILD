@@ -1,5 +1,5 @@
 pkgname=extera-next-bin
-pkgver=26.6.2
+pkgver=26.6.3
 pkgrel=1
 pkgdesc="A Matrix client built for the modern age"
 arch=('x86_64')
