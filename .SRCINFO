@@ -1,0 +1,35 @@
+pkgbase = waoden-bin
+	pkgdesc = Desktop GUI client for managing Linux packages
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Skiftsu/waoden
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = cmark-gfm
+	depends = fontconfig
+	depends = glib2
+	depends = libarchive
+	depends = libgcc
+	depends = libqtxdg
+	depends = libstdc++
+	depends = man
+	depends = nvtop>=3.3.2
+	depends = qcoro
+	depends = qt6-base>=6.10
+	depends = qt6-declarative
+	depends = qt6-svg
+	depends = resvg
+	depends = syntax-highlighting
+	depends = systemd-libs
+	depends = yaml-cpp
+	depends = zlib
+	provides = waoden
+	conflicts = waoden
+	source = waoden-0.1.0::https://github.com/Skiftsu/waoden/releases/download/v0.1.0/waoden
+	source = waoden.desktop
+	source = icon.svg
+	sha256sums = 29156d8ca154e03693e3b66b5273f330b507d026953ec412a568cd9f2c602d0a
+	sha256sums = 84d8626592c2fe2986ac644727a2eb13b4172d939da8a80e8f742d64b0a518c9
+	sha256sums = ae18534f2918da63f8ec1048c30e13b159e736f888246595f4dbbb947d647caf
+
+pkgname = waoden-bin

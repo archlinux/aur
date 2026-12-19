@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=0.1
+Name=Waoden
+GenericName=Waoden
+Exec=waoden
+Icon=waoden
+Terminal=false
+Categories=System;Settings;PackageManager;
+Keywords=package;pacman;aur;arch;install;update;system;monitor;process;
+StartupWMClass=Waoden
