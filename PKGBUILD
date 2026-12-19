@@ -9,8 +9,9 @@
 # Contributor: Christoph Vigano <mail@cvigano.de>
 
 pkgname=st-community-git
-pkgver=0.9+9846a56
-pkgrel=2
+pkgver=0.9.3.r51.g1dd8d69
+pkgrel=1
+epoch=1
 pkgdesc='A simple virtual terminal emulator for X, with community patches included.'
 arch=('i686' 'x86_64' 'armv7h')
 license=('MIT')
@@ -32,7 +33,7 @@ pkgver() {
   cd "$_sourcedir"
 
   source ./version
-  echo "$ver+$rev"
+  printf '%s.r%s.g%s' "$ver" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
 }
 
 prepare() {
