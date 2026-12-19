@@ -3,7 +3,7 @@
 
 pkgname=paccor-bin
 _pkgname=paccor
-pkgver=2.0r21
+pkgver=2.0r22
 pkgrel=1
 pkgdesc='Platform Attribute Certificate Creator: gather components, create, sign and validate TCG Platform Certificates'
 arch=('x86_64')
@@ -21,7 +21,7 @@ conflicts=("$_pkgname")
 # scripts/{Pcie,Smbios,Storage}Cli are .NET single-file executables: stripping corrupts them.
 options=('!strip' '!debug')
 source=("$_pkgname-$pkgver.zip::$url/releases/download/v$pkgver/$_pkgname.$pkgver.linux-x64.zip")
-sha256sums=('c075743636827efebff592d6c3975090105111e73c8caa3d3b326f01212320b7')
+sha256sums=('1ab9d1ab2e5b40b4215fdefc1523ddfccb6d7a76cdf5a217339d1eaab440dadf')
 
 package() {
     cd "$_pkgname-$pkgver"
