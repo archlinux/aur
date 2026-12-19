@@ -5,7 +5,7 @@
 # $pkgver-$_tarball: two releases otherwise land on the same file name in a
 # local build directory and the second build fails on a stale checksum.
 pkgname=thinkwatch-core-bin
-pkgver=0.105.1
+pkgver=0.106.0
 pkgrel=1
 pkgdesc="Gateway engine for Claude Code, Codex and other AI clients (server build of twcore)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ options=('!debug')
 depends=('glibc' 'gcc-libs')
 _tarball="twcore-x86_64-unknown-linux-gnu.tar.gz"
 source=("$pkgver-$_tarball::https://github.com/ThinkWatchProject/ThinkWatch-Core/releases/download/v$pkgver/$_tarball")
-sha256sums=('55bb6aa968257ff6061e85987675f5bba4f9ea94baaa3ecb6fd541cfc334d0b8')
+sha256sums=('352e54c82303b19b270701d53158d11c5fb58afd12aedb9a5f627c52d2a9b018')
 
 package() {
   cd "$srcdir/twcore-x86_64-unknown-linux-gnu"
