@@ -1,6 +1,6 @@
 pkgbase = vmpal-bin
 	pkgdesc = Virtual machines, containers and remote computers on Linux, with a desktop app for AI agents
-	pkgver = 0.1.22
+	pkgver = 0.1.23
 	pkgrel = 1
 	url = https://vmpal.com
 	arch = x86_64
@@ -26,9 +26,9 @@ pkgbase = vmpal-bin
 	noextract = VMPal-aarch64.AppImage
 	options = !strip
 	options = !debug
-	source_x86_64 = VMPal-x86_64.AppImage::https://files.vmpal.com/linux/22/VMPal-x86_64.AppImage
-	sha256sums_x86_64 = 9af5b424678f1c25183471becb1f5913078b77e11543716527f8ab23ae5d7d55
-	source_aarch64 = VMPal-aarch64.AppImage::https://files.vmpal.com/linux/22/VMPal-aarch64.AppImage
-	sha256sums_aarch64 = d17978507e8121e2ec3b22c3862f92cbdb457b6ee3660dbf3470ba15a1b479e2
+	source_x86_64 = VMPal-x86_64.AppImage::https://files.vmpal.com/linux/23/VMPal-x86_64.AppImage
+	sha256sums_x86_64 = ce56bb022858011731d50f8f89b1991385d61f8ee5649583ed168889633a38e1
+	source_aarch64 = VMPal-aarch64.AppImage::https://files.vmpal.com/linux/23/VMPal-aarch64.AppImage
+	sha256sums_aarch64 = f5f405f70e004ede59214a00e69eed1cfb2b51c16fdf8cdae9ea0bb6dfca7802
 
 pkgname = vmpal-bin
