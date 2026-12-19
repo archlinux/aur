@@ -1,6 +1,6 @@
 pkgname=uzdoom-bin
-pkgver=5.0.3
-pkgrel=3
+pkgver=5.0.4
+pkgrel=1
 pkgdesc='A fork of GZDoom, a feature-centric fork of ZDoom'
 arch=('x86_64')
 url="https://github.com/UZDoom/UZDoom"
@@ -10,7 +10,7 @@ conflicts=("uzdoom")
 provides=("uzdoom")
 makedepends=('unzip')
 sha256sums=('ad06218ce106dad785fac3c955fce5176addf183b7520d0f2673392c297d05ad')
-sha256sums_x86_64=('9c5166febc09cbf80c24612a78829037c953f38c4d986e36f8475ddd507e0228')
+sha256sums_x86_64=('b96eb14442581212600408bc6e37b9a3fa809515383a6ba1a88e749deda94543')
 source=("uzdoom")
 source_x86_64=("$url/releases/download/$pkgver/Linux-UZDoom-Release-x86_64.AppImage")
 
