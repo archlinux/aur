@@ -1,0 +1,7 @@
+post_install() {
+  cat <<'MSG'
+==> 9remote opens this machine's terminals, files and desktop to paired devices.
+    On start it also adds its MCP server and hooks to the settings of coding
+    agents in your home directory (~/.claude.json, ~/.codex, ~/.cursor, ...).
+MSG
+}
