@@ -12,7 +12,7 @@ conflicts=('hid-procon2')
 options=('!debug' '!strip')
 install=hid-procon2-bin.install
 source=("hid-procon2-v$pkgver-x86_64.tar.gz::https://github.com/dalmatheo/hid-procon2/releases/download/v$pkgver/hid-procon2-v$pkgver-x86_64.tar.gz")
-sha256sums=('a8cbb3000d025543757a1b6a50ea32f5f637cc4493ece00e328da902cee61f49')
+sha256sums=('4fd30c483ace72a5b7ce8d8042fed2c011c53a3dba51f9eb6819d82b5614d691')
 
 package() {
   cd "$srcdir/hid-procon2"
