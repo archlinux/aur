@@ -2,7 +2,7 @@
 # Contributor: Samuel Bachmann <samuel.bachmann@gmail.com>     # upstream dev of dropshade
 pkgname=dropshade
 pkgver=0.16.1 # x-release-please-version
-pkgrel=2
+pkgrel=3
 pkgdesc="A modern drop-down terminal, written in Rust and built on iced and alacritty_terminal. Uses layer-shell where available — ships a GNOME Shell extension. Global hotkey, tray icon, GPU (wgpu) or CPU (tiny-skia) rendering."
 arch=('x86_64' 'aarch64')
 url="https://github.com/samuelba/dropshade"
@@ -20,10 +20,9 @@ optdepends=(
 )
 options=('!debug' '!lto')
 # Git tag source: git object hashes pin the content, so a regenerated GitHub
-# archive cannot change it under us. SKIP is the legal checksum for VCS sources;
 # the tag can only move if upstream moves it.
 source=("$pkgname::git+$url.git#tag=v$pkgver")
-sha256sums=('SKIP')
+sha256sums=('e9f7d112dfb04e719688de561ae10a9de15fd000b02c0140a221acb7ba8fdff9')
 
 prepare() {
     cd "$pkgname"
