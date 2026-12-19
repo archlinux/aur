@@ -21,3 +21,9 @@ path = [
 ]
 SPDX-FileCopyrightText = "Arch Linux contributors"
 SPDX-License-Identifier = "0BSD"
+
+# Backported upstream fixes; both patches are upstream-licensed.
+[[annotations]]
+path = "*.patch"
+SPDX-FileCopyrightText = "RecoilEngine contributors"
+SPDX-License-Identifier = "GPL-2.0-or-later"
