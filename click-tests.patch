@@ -1,0 +1,13 @@
+Click 8.2 removed mix_stderr; stdout and stderr are always captured separately.
+
+--- a/tests/test_files_to_prompt.py
++++ b/tests/test_files_to_prompt.py
+@@ -235,7 +235,7 @@
+ 
+ 
+ def test_binary_file_warning(tmpdir):
+-    runner = CliRunner(mix_stderr=False)
++    runner = CliRunner()
+     with tmpdir.as_cwd():
+         os.makedirs("test_dir")
+         with open("test_dir/binary_file.bin", "wb") as f:
