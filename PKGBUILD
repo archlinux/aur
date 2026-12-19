@@ -9,7 +9,7 @@ license=('MIT')
 depends=('gtk4' 'librsvg' 'libdbusmenu-gtk3')
 provides=('menutray-rs=0.1.3')
 source_x86_64=("menutray-rs-0.1.3-x86_64.tar.gz::https://github.com/zsh-ncursed/menutray-rs/releases/download/v0.1.3/menutray-rs-0.1.3-x86_64.tar.gz")
-sha256sums_x86_64=('8f8969ceb51c39e946f8661cfdbb5d5a16a1082e80fbd21a17f03be18f1e616f')
+sha256sums_x86_64=('4d3f1a125ba240a2c9848e43b176f5a124244a66f7188033052aa818ace931cf')
 
 package() {
   install -Dm755 "$srcdir/menutray-rs-0.1.3-x86_64/menutray-rs" \
