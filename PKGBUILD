@@ -1,6 +1,6 @@
 # Maintainer: MeoArch <https://github.com/QwQdoge>
 pkgname=omnistore-bin-beta
-pkgver=0.2.1beta3
+pkgver=0.2.1beta4
 pkgrel=1
 pkgdesc="OmniStore software manager for MeoArch (Beta channel)"
 arch=('x86_64')
@@ -13,21 +13,21 @@ makedepends=('patchelf')
 optdepends=('meo-release: shared MeoArch application catalog and channel integration'
             'meo-account>=0.1.0-8: system AI connections and remembered catalog consent'
             'flatpak: install applications from Flatpak remotes')
-provides=('omnistore' 'omnistore-bin=0.2.1beta3')
+provides=('omnistore' 'omnistore-bin=0.2.1beta4')
 conflicts=('omnistore' 'omnistore-git' 'omnistore-bin')
-source=('43f977d819c03b33dce57110435b225277a96904::https://codeload.github.com/QwQdoge/OmniStore/tar.gz/43f977d819c03b33dce57110435b225277a96904'
+source=('f468602b917de0de1d657548d115aead66dd36d8::https://codeload.github.com/QwQdoge/OmniStore/tar.gz/f468602b917de0de1d657548d115aead66dd36d8'
         'org.meo.OmniStore.json'
         'omnistore.desktop'
         'verify_release_exporter_contract.py::https://raw.githubusercontent.com/QwQdoge/OmniStore/64c861ccafa067e77efb67df11598cd0ec6862a0/verify_release_exporter_contract.py')
-sha256sums=('f9fb1b9adce5780d7357dea4a9a6321202696f997e603dc8d3245d7c0e8d5f86'
+sha256sums=('8706ba5c32d4d4c460de9972e61c4b0a8a92d28130a68037381a11e0a413bdca'
             'bb9f5e8267d2106ffed2927047df4dc0a2037a65c5b50002b51a2cf213484e1d'
             '50279aede8e00311980b46812ef4eaaf2ca33b8100d9bbb5850c9017a3df1904'
             'd4b7694e512898a32907be3a4fdf76ffba994b001ae2c957c0533b31b59c0773')
-noextract=('43f977d819c03b33dce57110435b225277a96904')
+noextract=('f468602b917de0de1d657548d115aead66dd36d8')
 
 prepare() {
   mkdir -p "$srcdir/release_bundle"
-  bsdtar -xf "$srcdir/43f977d819c03b33dce57110435b225277a96904" -C "$srcdir/release_bundle"
+  bsdtar -xf "$srcdir/f468602b917de0de1d657548d115aead66dd36d8" -C "$srcdir/release_bundle"
   test -x "$srcdir/release_bundle/backends/python_server"
   test -x "$srcdir/release_bundle/omnistore-native"
   test -f "$srcdir/release_bundle/data/systemd/user/omnistore-task.service"
