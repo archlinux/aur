@@ -1,6 +1,6 @@
 pkgbase = asscode
 	pkgdesc = Coding-agent workspace for Claude, Codex and Ollama with sandboxed tools and optional desktop commands
-	pkgver = 1.0.12
+	pkgver = 1.0.13
 	pkgrel = 1
 	url = https://github.com/TheAssFoundation/asscode
 	install = asscode.install
@@ -26,7 +26,7 @@ pkgbase = asscode
 	optdepends = espeak-ng: speech when a model tells you something
 	optdepends = plasma-workspace: the Usage Meter widget (local.usagemeter) for the panel or desktop
 	options = !lto
-	source = asscode-c8cf1c4afd57edf0ee981771641a7cf04b86e8e7.tar.gz::https://codeload.github.com/TheAssFoundation/asscode/tar.gz/c8cf1c4afd57edf0ee981771641a7cf04b86e8e7
-	sha256sums = f73fce1822c0a45afca609700f1ec26b20e00febcbb957e7a192a799ee0ba20a
+	source = asscode-50dec8aef6ba9b9b649a94dd0be2265afa68bbe5.tar.gz::https://codeload.github.com/TheAssFoundation/asscode/tar.gz/50dec8aef6ba9b9b649a94dd0be2265afa68bbe5
+	sha256sums = 2a59108d939a20959578e4cd68b513450378d8259c94efdd96b857ac63ba695e
 
 pkgname = asscode
