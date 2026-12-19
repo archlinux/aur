@@ -1,6 +1,6 @@
 pkgbase = miniconda3
 	pkgdesc = Mini version of Anaconda Python distribution
-	pkgver = 26.7.1.1
+	pkgver = 26.10.0.0
 	pkgrel = 1
 	url = https://conda.io/en/latest/miniconda
 	install = miniconda3.install
@@ -11,9 +11,9 @@ pkgbase = miniconda3
 	options = !strip
 	options = libtool
 	options = staticlibs
-	source_x86_64 = https://repo.anaconda.com/miniconda/Miniconda3-py313_26.7.1-1-Linux-x86_64.sh
-	sha512sums_x86_64 = 9b59b0ec4225ad166faa008e16311078378d86f3d0868c06293ad2d1516e571db9f03e57674f1f231b32b43c7027b2ce60c76f524f045e57fbbe17e4d280a98b
-	source_aarch64 = https://repo.anaconda.com/miniconda/Miniconda3-py313_26.7.1-1-Linux-aarch64.sh
-	sha512sums_aarch64 = 256fcc3654c76038d913aa8e441305cd446046e4d93f753b16b7a0d34e0d15f4fcc5a6c22b68feb02a612e3080d8095f15993d08a33f98dcdfa6edff35216bc7
+	source_x86_64 = https://repo.anaconda.com/miniconda/Miniconda3-py313_26.10.0-0-Linux-x86_64.sh
+	sha512sums_x86_64 = 4c8e2c1686e948b33a998d0d55e60e8c0f2484a960b66dfd47838acf9d4cdc53f91dd0d7249da123a0103c273f76dd52197de9c75457b470c5e6c7f20115a0bc
+	source_aarch64 = https://repo.anaconda.com/miniconda/Miniconda3-py313_26.10.0-0-Linux-aarch64.sh
+	sha512sums_aarch64 = 9b9cd78b7558a94313fd9a53c368eab437db645996f64bccf38fcd341f491b109bf8346b652ba498caf58f3fe0c621ccbe0f3e65f079681781d38be25fb8ad0f
 
 pkgname = miniconda3
