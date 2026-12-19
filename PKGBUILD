@@ -1,7 +1,7 @@
 # Maintainer: jinzhongjia <mail@nvimer.org>
 
 pkgname=deepcode-cli
-pkgver=0.7.1
+pkgver=0.7.2
 pkgrel=1
 pkgdesc="Terminal AI coding assistant optimized for the deepseek-v4 model (deep thinking, agent skills, MCP)"
 # 0.4.0 keeps sharp external to the JS bundle; its native addon is platform-specific.
@@ -15,7 +15,7 @@ conflicts=('deepcode-cli-bin')
 # sharp ships prebuilt native dependencies, not useful split debug sources.
 options=('!strip' '!debug')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('012278a72b539ddcc072617d57f968f9e414d7597b9467368ba8c3aab5043993')
+sha256sums=('b96f1826d1ca6c8e5e7d06efaaec6a745f2f49d73ce4c08dfecfb0f67e722078')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
