@@ -1,6 +1,6 @@
 # Maintainer: TheAssFoundation <https://github.com/TheAssFoundation>
 pkgname=asscode
-pkgver=1.0.11
+pkgver=1.0.12
 pkgrel=1
 pkgdesc="Coding-agent workspace for Claude, Codex and Ollama with sandboxed tools and optional desktop commands"
 arch=('x86_64')
@@ -18,9 +18,9 @@ optdepends=('claude-code: Claude models on your Claude plan (the claude command)
             'plasma-workspace: the Usage Meter widget (local.usagemeter) for the panel or desktop')
 install=asscode.install
 # Pin the reviewed source independently of moving branches and release tags.
-_commit=5c6d9710a42e2010a3fe9391e7c8ec9c5ecd50f5
+_commit=c8cf1c4afd57edf0ee981771641a7cf04b86e8e7
 source=("$pkgname-$_commit.tar.gz::https://codeload.github.com/TheAssFoundation/asscode/tar.gz/$_commit")
-sha256sums=('fbcbedbe274191b4e1676e3921e2cde20bbef4c9dcc6b79f236fc16de0440e3d')
+sha256sums=('f73fce1822c0a45afca609700f1ec26b20e00febcbb957e7a192a799ee0ba20a')
 options=('!lto')
 
 prepare() {
@@ -47,6 +47,7 @@ check() {
     python -B -m unittest discover -s usage-meter/tests
     # The parts that need no sandbox, display or model: policy, store and provider logic.
     cargo test --frozen --release -p asscode-policy -p asscode-store -p asscode-providers
+    cargo test --frozen --release -p asscode-core --lib chat::attachment::tests
     cargo test --frozen --release -p asscode-app layout::sidebar_visibility_survives_restart
 }
 
