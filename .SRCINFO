@@ -1,7 +1,7 @@
 pkgbase = strm
 	pkgdesc = A command-line interface for strumati
 	pkgver = 1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/strumati/strm-cli
 	arch = x86_64
 	arch = aarch64
