@@ -1,21 +1,24 @@
 pkgname=nekomote
-pkgver=0.7.2
+pkgver=0.7.3
 pkgrel=1
 pkgdesc="Lightweight native interactive NEKOPARA (E-mote) anime wallpaper engine for Linux."
 arch=(x86_64)
 url=https://www.nekopara.uk/archives/NekoMote.html
 license=(AGPL-3.0-only)
-depends=(glibc libgcc libstdc++ libglvnd wayland vulkan-icd-loader fontconfig libpng zlib libpulse glfw)
+depends=(glibc libgcc libstdc++ libglvnd wayland vulkan-icd-loader fontconfig libpng zlib libpulse glfw
+         flac dbus)
 makedepends=(git cmake extra-cmake-modules nlohmann-json vulkan-headers glslang python-jinja
-             libplasma fast_float stb glad libxrandr qt6-tools)
+             libplasma fast_float stb glad libxrandr qt6-tools glib2 gettext)
 checkdepends=(catch2 python-pillow nodejs)
 optdepends=('libplasma: Use the KDE Wallpaper'
             'python: Extract assets from Nekopara Game'
             "nekomote-assets: Managed assets"
-            'libxrandr: Using wallpaper in the X11 session')
+            'libxrandr: Using wallpaper in the X11 session'
+            'libx11: Using wallpaper in the X11 session'
+            'libxext: Using wallpaper in the X11 session')
 source=("git+https://github.com/Chocola-X/NekoMote.git#tag=v${pkgver}"
         "0003-fix-test-flags.diff")
-sha256sums=('e26d3e045cb21a479bccd7108d02ad1764c857f89e60e732513f4c890bc02850'
+sha256sums=('75784000119808086d5287b5683f0b5fe45970a2717f860db7c379aae80ce836'
             'ea311d5381df1d1076ee728d25309322738b83fb72531c2072a76b78acc862ad')
 
 
@@ -40,6 +43,7 @@ build() {
         -DNEKOMOTE_QT_MAJOR=6 \
         -DNEKOMOTE_BUILD_PLASMA=ON \
         -DNEKOMOTE_BUILD_LAYER_SHELL=ON \
+        -DNEKOMOTE_BUILD_GNOME45=ON \
         -DNEKOMOTE_BUILD_X11=ON \
         -DNEKOMOTE_BUILD_PLASMA_PROBE=OFF \
         -DNEKOMOTE_BUILD_VULKAN=ON \
