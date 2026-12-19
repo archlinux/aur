@@ -1,0 +1,32 @@
+pkgbase = mcbtodo-bin
+	pkgdesc = Local-first task and workflow manager with terminal and desktop interfaces (prebuilt)
+	pkgver = 0.5.0
+	pkgrel = 1
+	url = https://github.com/MCB-SMART-BOY/mcbtodo
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	depends = glibc
+	depends = gcc-libs
+	depends = systemd
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = fontconfig
+	depends = freetype2
+	depends = noto-fonts
+	depends = noto-fonts-cjk
+	depends = wayland
+	depends = libxcb
+	depends = libx11
+	depends = vulkan-icd-loader
+	depends = vulkan-driver
+	provides = mcbtodo=0.5.0
+	conflicts = mcbtodo
+	options = !strip
+	options = !debug
+	source_x86_64 = mcbtodo-desktop-0.5.0-linux-x86_64.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo/releases/download/v0.5.0/mcbtodo-desktop-linux-x86_64.tar.gz
+	sha256sums_x86_64 = e93d27c6028599d34efd2a8ac00d78d71cf0bc465348ce239be8750cce97694c
+	source_aarch64 = mcbtodo-desktop-0.5.0-linux-aarch64.tar.gz::https://github.com/MCB-SMART-BOY/mcbtodo/releases/download/v0.5.0/mcbtodo-desktop-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 1d37890d5f3044244681fc767bf112ca7cfd7facfed6f0fbba53ea17928f7d1a
+
+pkgname = mcbtodo-bin
