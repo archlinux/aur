@@ -2,7 +2,7 @@
 # Contributor: Soukyuu <chrno-sphered at hotmail dot com>
 # Contributor: archtux <antonio dot arias99999 at gmail dot com>
 pkgname=deadbeef-git
-pkgver=r12100.140f284cd
+pkgver=r12531.7baf11075
 pkgrel=1
 pkgdesc="A GTK+ audio player for GNU/Linux (devel branch)"
 url="https://deadbeef.sourceforge.io/"
@@ -13,7 +13,7 @@ license=('GPL-2.0-or-later'
 depends=('hicolor-icon-theme' 'jansson' 'libblocksruntime' 'libdispatch')
 makedepends=('alsa-lib' 'curl' 'faad2' 'flac' 'git' 'intltool' 'imlib2' 'libcddb' 'libcdio' 'libmad' 'libpulse'
              'libsamplerate' 'libvorbis' 'libx11' 'libzip' 'wavpack' 'yasm'
-             'ffmpeg' 'gtk3' 'clang' 'libpipewire' 'glib2')
+             'ffmpeg' 'gtk3' 'clang' 'libpipewire' 'glib2' 'meson')
 optdepends=('gtk3: for the GTK3 interface'
             'libsamplerate: for dsp_libsrc plugin (resampler)'
             'libsm: optional dependency for gtkui session client support'
@@ -58,15 +58,14 @@ prepare() {
 build() {
   cd "$srcdir/deadbeef"
 
-  ./autogen.sh
-  CC=clang CXX=clang++ ./configure --prefix=/usr
-  make
+  CC=clang CXX=clang++ OBJC=clang meson setup build --prefix /usr
+  meson compile -C build
 }
 
 package() {
   cd "$srcdir/deadbeef"
 
-  make DESTDIR="$pkgdir" install
+  DESTDIR="$pkgdir" meson install -C build
   install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
 }
 
