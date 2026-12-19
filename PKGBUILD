@@ -1,6 +1,6 @@
 # Maintainer: MCB-SMART-BOY <2720838051@qq.com>
 pkgname=mcbtodo
-pkgver=0.2.3
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Local-first task and workflow manager with a terminal interface'
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ license=('Apache-2.0')
 depends=('glibc' 'gcc-libs')
 makedepends=('cargo')
 source=("$pkgname-$pkgver-source.tar.gz::$url/releases/download/v$pkgver/mcbtodo-$pkgver-source.tar.gz")
-sha256sums=('61b4d3473e0cb7ac04ed9eb37457f2bb516643f3a9efc53c79fa290af76ead74')
+sha256sums=('00b14d0b2907b4be61b2906ceb83c261d1d1032a6868b7b8a36d3d52222dc396')
 
 build() {
   cd "$srcdir/mcbtodo-$pkgver"
@@ -27,4 +27,5 @@ package() {
   install -Dm644 apps/mcbtodo-daemon/assets/mcbtodo-daemon.service \
     "$pkgdir/usr/lib/systemd/user/mcbtodo-daemon.service"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 docs/third-party-notices.md "$pkgdir/usr/share/licenses/$pkgname/third-party-notices.md"
 }
