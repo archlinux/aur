@@ -1,0 +1,18 @@
+pkgbase = lazyframe-bin
+	pkgdesc = A terminal video editor for everyday ffmpeg tasks
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/programmersd21/lazyframe
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = ffmpeg
+	provides = lazyframe
+	conflicts = lazyframe
+	options = !strip
+	source_x86_64 = lazyframe-x86_64-1.1.0.tgz::https://github.com/programmersd21/lazyframe/releases/download/v1.1.0/lazyframe-v1.1.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = c002ca2b3ee33febdb88e31f7b43056cf3588662829bb23fc95cebd5ac5cfc02
+	source_aarch64 = lazyframe-aarch64-1.1.0.tgz::https://github.com/programmersd21/lazyframe/releases/download/v1.1.0/lazyframe-v1.1.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 8e63d1a7e02236d89ed0dc5bf34b4995d72b78ff01f1f0525a6e52c161c53740
+
+pkgname = lazyframe-bin

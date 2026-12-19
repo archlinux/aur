@@ -1,0 +1,5 @@
+[lazyframe-bin]
+source = "github"
+github = "programmersd21/lazyframe"
+use_latest_release = true
+prefix = "v"
