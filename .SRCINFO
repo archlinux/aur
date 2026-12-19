@@ -1,6 +1,6 @@
 pkgbase = fcitx5-lotus
 	pkgdesc = Vietnamese input method for fcitx5
-	pkgver = 7.1.0
+	pkgver = 7.1.1
 	pkgrel = 1
 	url = https://github.com/LotusInputMethod/fcitx5-lotus
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = fcitx5-lotus
 	makedepends = extra-cmake-modules
 	makedepends = gcc
 	makedepends = git
-	source = git+https://github.com/LotusInputMethod/fcitx5-lotus.git#tag=v7.1.0
+	source = git+https://github.com/LotusInputMethod/fcitx5-lotus.git#tag=v7.1.1
 	sha256sums = SKIP
 
 pkgname = fcitx5-lotus
@@ -23,6 +23,7 @@ pkgname = fcitx5-lotus
 	depends = libevdev
 	depends = libinput
 	depends = libnotify
+	depends = libx11
 	depends = libxcb
 	depends = hicolor-icon-theme
 	depends = glibc
