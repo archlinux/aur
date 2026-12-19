@@ -4,7 +4,7 @@
 
 _pkgname="aqua"
 pkgname="${_pkgname}-bin"
-pkgver=2.66.2
+pkgver=2.66.3
 pkgrel=1
 pkgdesc="Declarative CLI version manager"
 arch=('x86_64' 'aarch64')
@@ -35,11 +35,11 @@ source=("${_pkgsrc}-checksums.txt::${_url}/releases/download/v${pkgver}/${_pkgsr
         "${_pkgsrc}-multiple.intoto.jsonl::${_url}/releases/download/v${pkgver}/multiple.intoto.jsonl")
 source_x86_64=("${_pkgsrc}-${arch[0]}.tar.gz::${_url}/releases/download/v${pkgver}/${_pkgname}_linux_${_barch[0]}.tar.gz")
 source_aarch64=("${_pkgsrc}-${arch[1]}.tar.gz::${_url}/releases/download/v${pkgver}/${_pkgname}_linux_${_barch[1]}.tar.gz")
-sha256sums=('f3ef35641efa8c299e06c99c7c01c76084f9a6c7699e8ec0230952a761e8a057'
-            '730a69d145022412b52e1ecfbe7a0c0959f6fdea1a2c50e54bdede32f0ac917e'
-            '960f732fb0f94dfb7ca28fcaf0bbc510c8edd4f7127aa9ae5a5a73263502338d')
-sha256sums_x86_64=('6ab64b9e5b630c18bdb19a0c9dc09acc7948e7178da486f7735106fe4aefbbcc')
-sha256sums_aarch64=('b4db3660ed97b99dfc1212485f63240ea40fc4825d1160523ad214fd06ea53d8')
+sha256sums=('2ff995446518cd4f60d214e50a0a51eb5c9bc0a33e4165f976533bd4559c93e7'
+            '0a679e662ba37a843a38f300b167c480002c2c9e362d9be8f87d28f47b0446d3'
+            '9e65c4d6c59f1a832aa5373146d66b2680859710b691b02c9d0c8dc8257644ed')
+sha256sums_x86_64=('64c8b86be44e6db0c504c7510442052213edaaa86b95b11ed0b428f1a3773910')
+sha256sums_aarch64=('71b67f64191212fd81f9b01731026329eb6d104a7d3df4f5600f31945753c8a4')
 
 verify() {
   export COSIGN_EXPERIMENTAL=true
