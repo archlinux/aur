@@ -18,7 +18,7 @@ provides=("$_pkgname")
 options=("!strip" "!debug")
 
 source=(
-  "${_pkgname}-${_pkgver}.zip::https://github.com/UnderminersTeam/UndertaleModTool/releases/download/nightly/CLI-ubuntu-latest-Debug-isBundled-true.zip"
+  "${_pkgname}-${_pkgver}.zip::$(curl -s https://nightly.link/luizzeroxis/UndertaleModTool/workflows/publish_gui_avalonia/avalonia?preview | grep -o 'https://nightly\.link/luizzeroxis/UndertaleModTool/workflows/publish_gui_avalonia/avalonia/UndertaleModToolAvalonia-ubuntu-latest-[0-9a-f]\+\.zip' | head -1)"
   "${_pkgname}.desktop"
   "gamemaker-data.xml"
   "icon.png"
