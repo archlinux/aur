@@ -1,6 +1,6 @@
 pkgbase = sourcemod-dev
 	pkgdesc = SourceMod, the scripting and administration platform for Source engine game servers (development builds)
-	pkgver = 1.13.0.7517
+	pkgver = 1.13.0.7519
 	pkgrel = 1
 	url = https://www.sourcemod.net
 	arch = x86_64
@@ -12,7 +12,7 @@ pkgbase = sourcemod-dev
 	makedepends = git
 	makedepends = python
 	makedepends = zlib
-	source = git+https://github.com/alliedmodders/sourcemod.git#tag=1.13.0.7517
+	source = git+https://github.com/alliedmodders/sourcemod.git#tag=1.13.0.7519
 	source = git+https://github.com/alliedmodders/amtl.git
 	source = git+https://github.com/alliedmodders/sourcepawn.git
 	source = git+https://github.com/google/googletest.git
@@ -37,7 +37,7 @@ pkgbase = sourcemod-dev
 	source = sourcemod-plugins-relative-path.patch
 	source = source-sdk.txt
 	source = spcomp.sh
-	sha512sums = 949003ce0d720deae3eada3e7ea654b4582a82de6f83bd0def1ae8cdcd894cc56f0b5097d0d1f220ae0eda92144f96d545a302d9d789d39cb6be847fb52bd8c6
+	sha512sums = 3a85888b270a3f4df6cd783edf027e32535f96daee2b5bf4306c848ff2618ce0a108c7b673d3f961550f8589f917e313510d940915b35a290e9fe6cf99fe1ace
 	sha512sums = SKIP
 	sha512sums = SKIP
 	sha512sums = SKIP
@@ -51,7 +51,7 @@ pkgbase = sourcemod-dev
 	sha512sums = 2bbf37d5b0918cb3fa576e7b44537b2bd6b6feecb193a9bfd25d107e875cc4c8f9b7c92e3446649509f0e9b2d1d791e3f4880794603094b8d46c0602d358ce0e
 	sha512sums = 561d8768979ad1af37a8988d63115d91be9098171030c8c97089d774fe8212aad2a80932708a2ac3161d5da5edbc710abf917a4cedd861e9b6b09a4e89f2cd27
 	sha512sums = 45453da3489806c4acedcff7876fad632a9e8d9390c21f75c4386f2019f3d7598e04b620b57cec6ccd82623394b36ee5481f41122b6c7deac22a64bad1698f79
-	sha512sums = eba2aead936cc6b544c341c1b83fc25af17e876f84ff57a998fc11eda4fa6f30a2bd3ef9db4a15b7d9bcd1d3ea847e0929dc23a078b884d0cf5d40fbd835f676
+	sha512sums = a49ff7ba32ea2a09e7cb40f070a142ce338512a011056da563fd9b0c49352182c188b0958ba4845226ebabee7b6c149ebb44af7ce4a8f5bf9b4831f007cb805e
 	sha512sums = 7d44b791fa1298810c95736017d90632a7f293ee18fc27c3ddf7f702fc023ee381f06e125e75a45fd02171e1e0fc47f89a10d322e620395fdf3ab4e27a4b1113
 	sha512sums = 0d099ef8459feb0ccb4df4bcc7a447ab22a8bc20dccfe7d41ab7bc01fec89955616ab5d223ec02b5490b45b67de12f6119000ec28e04d8bac9c70957f0115e0a
 	sha512sums = ec7b87123e13badefd397af96f9d5827473b5ce9b879ad5b58d4e6073efe7ea9875bcb845c0b367dc802ab871552af6636b50ad29c7a365783929f43a5701ee9
@@ -62,7 +62,7 @@ pkgbase = sourcemod-dev
 	sha512sums = f4e07de3fcc806cfa3387f32132c3db99a2b51681c3c8d0987e5daaa881ceb459b67d9d549ddec691f41f0cda14168fc65ae468fec72c15fb38c0323c1ba654e
 	sha512sums = f427709e7137dd0249070ffa3aedaf9c04b434172d56d8d453ada2d0c439c2b31a9c82551da5c993468fc286edba756d86073268894394ba5190fc1475ca09b3
 	sha512sums = 3a4c60a485304553ee1ca87ac0e96ba636cb8f0a311c71a0a73b3926964a3ff700c7cca6d24ddef04547dd90bd58f6dec26d137da6286d1c409ebcd6e6ed2bf2
-	b2sums = 26ed1a7932978a3a289784fcb1f9307f5b8cacc3ffff9e9e675c5cbdbaa9d8cc67a6834ec4b46d8ec539a1a2fdbce7a2e2b5e046d842b6b84bcb0a2660052ade
+	b2sums = 816e6a8757e59b5c2de2e6e625812a377488650e0a634619c022eadde555a230ae9493ace63350e173e4f209f8b1823b07860d7d9f6ea9325faf1116350687ca
 	b2sums = SKIP
 	b2sums = SKIP
 	b2sums = SKIP
@@ -76,7 +76,7 @@ pkgbase = sourcemod-dev
 	b2sums = 514c5aad91735629f63689e37e5631855fdad22ec644c1abb3fe356c49638fc755b51fe75c322f4afb2b75332cdc6d767b8345e177d1c8ab36198c80a478e9ba
 	b2sums = de313dca87e5753b3a673587798d47c1259297cf9d22e5951a0e41f8b1055b2d806f36352f1b1228410c2a981e34e1c515fac1d0c41bf892e4ceb0221ff7a1c4
 	b2sums = 681e09df711c79ed4e1cde460afdb15c089c1a784e3fe2fe8b3475ada4a48105924c2c23c9a03165f8f59f39a2b2d4707dece21919bc907df7e257df16092c3f
-	b2sums = 5d1fbca72e2da61aea85526e9d0c3661084833bbe79d4b807d04bf4e77ae8a83ee2edcef6376eae01e874d8dce271842e470424fc8704c90198387df4fae5d3f
+	b2sums = a8dccd0a2a9e7e594e4e1ddc027da5fb562e64ebca857e34ef603c873f79feb5e69da744b90770edd4624a1d8fb37b95ab4570d9a135b335fd0a1f7b48654ca0
 	b2sums = e9bbde3a7c72236c2b7f9cea23a49683264d6c1646cfb88310ebf3c20b435f5eaf05d689e8f334a19c2fdd2a27f25386aab09667ac91971256208e2e0ef0c184
 	b2sums = 5b706c6b3f4157bc817c95ab499f0d1f980c2b7d04a3057d502d86a6f1abe90c961f2a6335f102e68bc6edfe4bb4d25aae8bbe5edbf942c8dd36d83e0357084b
 	b2sums = f19c6c50dc6567bb97cd18e2fb837fa7b17183de8a96bc44f000973ba79a8b52a2f11d8313c802cb8b7cf667edda594cbbb92ef9aa9915b85693fac06ebddffe
@@ -118,7 +118,7 @@ pkgname = sourcemod-dev-scripting
 	depends = libstdc++
 	depends = zlib
 	provides = spcomp
-	provides = sourcemod-scripting=1.13.0.7517
+	provides = sourcemod-scripting=1.13.0.7519
 	conflicts = spcomp
 	conflicts = sourcemod-scripting
 
@@ -138,23 +138,23 @@ pkgname = sourcemod-dev
 	depends = glibc
 	depends = lib32-gcc-libs
 	depends = lib32-glibc
+	depends = lib32-pcre2
 	depends = lib32-sqlite
 	depends = lib32-zlib
 	depends = metamod-source
+	depends = pcre2
 	depends = sqlite
 	depends = zlib
 	optdepends = lib32-mariadb-connector-c: the MySQL extension, 32-bit servers
 	optdepends = mariadb-libs: the MySQL extension, 64-bit servers
 	optdepends = lib32-postgresql-libs: the PostgreSQL extension, 32-bit servers
 	optdepends = postgresql-libs: the PostgreSQL extension, 64-bit servers
-	optdepends = lib32-pcre2: the regex extension, 32-bit servers
-	optdepends = pcre2: the regex extension, 64-bit servers
 	optdepends = lib32-curl: the webternet extension of the updater, 32-bit servers
 	optdepends = curl: the webternet extension of the updater, 64-bit servers
 	optdepends = lib32-libmaxminddb: the GeoIP extension, 32-bit servers
 	optdepends = libmaxminddb: the GeoIP extension, 64-bit servers
 	optdepends = geoipupdate: the GeoLite2 City database of the GeoIP extension
-	provides = sourcemod=1.13.0.7517
+	provides = sourcemod=1.13.0.7519
 	conflicts = sourcemod
 
 pkgname = sourcemod-dev-src
@@ -168,5 +168,5 @@ pkgname = sourcemod-dev-src
 	license = BSL-1.0
 	license = MIT
 	license = RSA-MD
-	provides = sourcemod-src=1.13.0.7517
+	provides = sourcemod-src=1.13.0.7519
 	conflicts = sourcemod-src

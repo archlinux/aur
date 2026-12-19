@@ -1,51 +1,51 @@
-diff --git a/extensions/regex/AMBuilder b/extensions/regex/AMBuilder
-index 0aa9b77..7ba49df 100644
---- a/extensions/regex/AMBuilder
-+++ b/extensions/regex/AMBuilder
-@@ -11,23 +11,23 @@ for cxx in builder.targets:
-   elif binary.compiler.family == 'msvc':
-     binary.compiler.cxxflags += ['/GR-']
+diff --git a/core/logic/regex/AMBuilder b/core/logic/regex/AMBuilder
+index 0b0ee75a..5784da44 100644
+--- a/core/logic/regex/AMBuilder
++++ b/core/logic/regex/AMBuilder
+@@ -6,23 +6,23 @@ module.compiler.cxxincludes += [
+   builder.currentSourcePath,
+ ]
  
-+  # PCRE2's 8-bit library, static from lib_<platform> (see README.md), or the system's on Linux
-   arch = binary.compiler.target.arch
--  if binary.compiler.target.platform == 'linux':
--    if arch == 'x86':
--      path = os.path.join(builder.sourcePath, 'extensions', 'regex', 'lib_linux', 'libpcre.a')
--    elif arch == 'x86_64':
--      path = os.path.join(builder.sourcePath, 'extensions', 'regex', 'lib_linux64', 'libpcre.a')
--  elif binary.compiler.target.platform == 'windows':
--    if arch == 'x86':
--      path = os.path.join(builder.sourcePath, 'extensions', 'regex', 'lib_win', 'pcre.lib')
--    elif arch == 'x86_64':
--      path = os.path.join(builder.sourcePath, 'extensions', 'regex', 'lib_win64', 'pcre.lib')
--  elif binary.compiler.target.platform == 'mac':
--    if arch == 'x86':
--      path = os.path.join(builder.sourcePath, 'extensions', 'regex', 'lib_darwin', 'libpcre.a')
--    elif arch == 'x86_64':
--      path = os.path.join(builder.sourcePath, 'extensions', 'regex', 'lib_darwin64', 'libpcre.a')
--  binary.compiler.postlink += [path]
-+  platform = binary.compiler.target.platform
-+  if platform == 'windows':
-+    libdir, lib = 'lib_win64' if arch == 'x86_64' else 'lib_win', 'pcre2-8-static.lib'
-+  else:
-+    libdir = {'linux': 'lib_linux', 'mac': 'lib_darwin'}[platform] + ('64' if arch == 'x86_64' else '')
-+    lib = 'libpcre2-8.a'
-+  path = os.path.join(builder.sourcePath, 'extensions', 'regex', libdir, lib)
-+  if os.path.exists(path):
-+    binary.compiler.defines += ['PCRE2_STATIC']
-+    binary.compiler.cxxincludes += [os.path.join(builder.sourcePath, 'extensions', 'regex', libdir)]
-+    binary.compiler.postlink += [path]
-+  elif platform == 'linux':
-+    binary.compiler.postlink += ['-lpcre2-8']
-+  else:
-+    raise Exception('PCRE2 not found: ' + path)
++# PCRE2's 8-bit library, static from lib_<platform> (see README.md), or the system's on Linux
+ arch = module.compiler.target.arch
+-if module.compiler.target.platform == 'linux':
+-  if arch == 'x86':
+-    path = os.path.join(builder.sourcePath, 'core', 'logic', 'regex', 'lib_linux', 'libpcre.a')
+-  elif arch == 'x86_64':
+-    path = os.path.join(builder.sourcePath, 'core', 'logic', 'regex', 'lib_linux64', 'libpcre.a')
+-elif module.compiler.target.platform == 'windows':
+-  if arch == 'x86':
+-    path = os.path.join(builder.sourcePath, 'core', 'logic', 'regex', 'lib_win', 'pcre.lib')
+-  elif arch == 'x86_64':
+-    path = os.path.join(builder.sourcePath, 'core', 'logic', 'regex', 'lib_win64', 'pcre.lib')
+-elif module.compiler.target.platform == 'mac':
+-  if arch == 'x86':
+-    path = os.path.join(builder.sourcePath, 'core', 'logic', 'regex', 'lib_darwin', 'libpcre.a')
+-  elif arch == 'x86_64':
+-    path = os.path.join(builder.sourcePath, 'core', 'logic', 'regex', 'lib_darwin64', 'libpcre.a')
+-binary.compiler.linkflags += [path]
++platform = module.compiler.target.platform
++if platform == 'windows':
++  libdir, lib = 'lib_win64' if arch == 'x86_64' else 'lib_win', 'pcre2-8-static.lib'
++else:
++  libdir = {'linux': 'lib_linux', 'mac': 'lib_darwin'}[platform] + ('64' if arch == 'x86_64' else '')
++  lib = 'libpcre2-8.a'
++path = os.path.join(builder.sourcePath, 'core', 'logic', 'regex', libdir, lib)
++if os.path.exists(path):
++  module.compiler.defines += ['PCRE2_STATIC']
++  module.compiler.cxxincludes += [os.path.join(builder.sourcePath, 'core', 'logic', 'regex', libdir)]
++  binary.compiler.linkflags += [path]
++elif platform == 'linux':
++  binary.compiler.linkflags += ['-lpcre2-8']
++else:
++  raise Exception('PCRE2 not found: ' + path)
  
-   binary.sources += [
-     'extension.cpp',
-diff --git a/extensions/regex/CRegEx.cpp b/extensions/regex/CRegEx.cpp
-index 06a50dc..368cb5c 100644
---- a/extensions/regex/CRegEx.cpp
-+++ b/extensions/regex/CRegEx.cpp
+ module.sources += [
+   'extension.cpp',
+diff --git a/core/logic/regex/CRegEx.cpp b/core/logic/regex/CRegEx.cpp
+index 06a50dca..368cb5c6 100644
+--- a/core/logic/regex/CRegEx.cpp
++++ b/core/logic/regex/CRegEx.cpp
 @@ -29,11 +29,9 @@
   * Version: $Id$
   */
@@ -224,10 +224,10 @@ index 06a50dc..368cb5c 100644
  			return -1;
  		}
  	}
-diff --git a/extensions/regex/CRegEx.h b/extensions/regex/CRegEx.h
-index 8a08857..bb908ab 100644
---- a/extensions/regex/CRegEx.h
-+++ b/extensions/regex/CRegEx.h
+diff --git a/core/logic/regex/CRegEx.h b/core/logic/regex/CRegEx.h
+index 8a088575..bb908ab7 100644
+--- a/core/logic/regex/CRegEx.h
++++ b/core/logic/regex/CRegEx.h
 @@ -33,6 +33,9 @@
  #ifndef _INCLUDE_CREGEX_H
  #define _INCLUDE_CREGEX_H
@@ -254,10 +254,10 @@ index 8a08857..bb908ab 100644
  };
  
  #endif //_INCLUDE_CREGEX_H
-diff --git a/extensions/regex/README.md b/extensions/regex/README.md
-index 5c3ba18..56d8455 100644
---- a/extensions/regex/README.md
-+++ b/extensions/regex/README.md
+diff --git a/core/logic/regex/README.md b/core/logic/regex/README.md
+index 5c3ba180..efcbc070 100644
+--- a/core/logic/regex/README.md
++++ b/core/logic/regex/README.md
 @@ -1,24 +1,30 @@
 -# PCRE Build Instructions
 -As of writing, we're using pcre v8.44
@@ -267,7 +267,7 @@ index 5c3ba18..56d8455 100644
 -https://ftp.pcre.org/pub/pcre/
 +https://github.com/PCRE2Project/pcre2/releases
 +
-+The extension links the static 8-bit library, `libpcre2-8.a` (`pcre2-8-static.lib` on Windows),
++SourceMod links the static 8-bit library, `libpcre2-8.a` (`pcre2-8-static.lib` on Windows),
 +from `lib_<platform>` (`lib_linux`, `lib_linux64`, `lib_darwin`, `lib_darwin64`, `lib_win`,
 +`lib_win64`), with `pcre2.h` next to it. Without it, on Linux, it links the system's
 +`libpcre2-8`.
@@ -297,20 +297,20 @@ index 5c3ba18..56d8455 100644
  
 -`./configure --enable-unicode-properties --enable-jit --disable-shared --enable-utf && make`
 +`./configure --enable-jit --disable-shared && make`
-diff --git a/extensions/regex/extension.cpp b/extensions/regex/extension.cpp
-index 0483dba..f8e8fe3 100644
---- a/extensions/regex/extension.cpp
-+++ b/extensions/regex/extension.cpp
-@@ -32,8 +32,6 @@
- #include <sourcemod_version.h>
- #include "extension.h"
- #include <sh_string.h>
+diff --git a/core/logic/regex/extension.cpp b/core/logic/regex/extension.cpp
+index 17b68221..dae1c85b 100644
+--- a/core/logic/regex/extension.cpp
++++ b/core/logic/regex/extension.cpp
+@@ -33,8 +33,6 @@
+ #include "common_logic.h"
+ #include "NativeOwner.h"
+ #include <am-string.h>
 -#include "pcre.h"
 -#include "posix_map.h"
  #include "CRegEx.h"
- using namespace SourceHook;
  
-@@ -86,8 +84,8 @@ static cell_t CompileRegex(IPluginContext *pCtx, const cell_t *params)
+ /**
+@@ -72,8 +70,8 @@ static cell_t CompileRegex(IPluginContext *pCtx, const cell_t *params)
  		cell_t *eError;
  		pCtx->LocalToPhysAddr(params[5], &eError);
  		const char *err = x->mError;
@@ -321,10 +321,10 @@ index 0483dba..f8e8fe3 100644
  		pCtx->StringToLocal(params[3], params[4], err ? err:"unknown");
  		delete x;
  		return 0;
-diff --git a/extensions/regex/posix_map.h b/extensions/regex/posix_map.h
-index 42d3669..1eabbb4 100644
---- a/extensions/regex/posix_map.h
-+++ b/extensions/regex/posix_map.h
+diff --git a/core/logic/regex/posix_map.h b/core/logic/regex/posix_map.h
+index 42d36694..1eabbb4e 100644
+--- a/core/logic/regex/posix_map.h
++++ b/core/logic/regex/posix_map.h
 @@ -1,10 +1,14 @@
  #pragma once
  
@@ -671,7 +671,7 @@ index 42d3669..1eabbb4 100644
 +	return true;
 +}
 diff --git a/plugins/include/regex.inc b/plugins/include/regex.inc
-index a62bbcb..c859e74 100644
+index a62bbcbc..f43b939d 100644
 --- a/plugins/include/regex.inc
 +++ b/plugins/include/regex.inc
 @@ -36,8 +36,9 @@
@@ -681,7 +681,7 @@ index a62bbcb..c859e74 100644
 - * @section     Flags for compiling regex expressions.  These come directly from the
 - * pcre library and can be used in MatchRegex and CompileRegex.
 + * @section     Flags for compiling regex expressions.  These are the option bits of the
-+ * pcre library (PCRE 1), which the extension translates for PCRE2, and can be used in MatchRegex
++ * pcre library (PCRE 1), which SourceMod translates for PCRE2, and can be used in MatchRegex
 + * and CompileRegex.
   */
  #define PCRE_CASELESS           0x00000001 /* Ignore Case */

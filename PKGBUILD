@@ -7,7 +7,7 @@ pkgname=(sourcemod-dev-scripting sourcemod-dev sourcemod-dev-src)
 # SourceMod's development builds: the tags of master's builds (1.13, released by upstream as
 # prereleases), <version>.<build>, the build being the number of commits, which SourceMod's
 # versioning counts with git
-pkgver=1.13.0.7517
+pkgver=1.13.0.7519
 pkgrel=1
 pkgdesc="SourceMod, the scripting and administration platform for Source engine game servers (development builds)"
 arch=(x86_64 aarch64)
@@ -67,7 +67,7 @@ source=("git+https://github.com/alliedmodders/sourcemod.git#tag=$_tag"
   sourcemod-plugins-relative-path.patch
   source-sdk.txt
   spcomp.sh)
-sha512sums=('949003ce0d720deae3eada3e7ea654b4582a82de6f83bd0def1ae8cdcd894cc56f0b5097d0d1f220ae0eda92144f96d545a302d9d789d39cb6be847fb52bd8c6'
+sha512sums=('3a85888b270a3f4df6cd783edf027e32535f96daee2b5bf4306c848ff2618ce0a108c7b673d3f961550f8589f917e313510d940915b35a290e9fe6cf99fe1ace'
   'SKIP'
   'SKIP'
   'SKIP'
@@ -81,7 +81,7 @@ sha512sums=('949003ce0d720deae3eada3e7ea654b4582a82de6f83bd0def1ae8cdcd894cc56f0
   '2bbf37d5b0918cb3fa576e7b44537b2bd6b6feecb193a9bfd25d107e875cc4c8f9b7c92e3446649509f0e9b2d1d791e3f4880794603094b8d46c0602d358ce0e'
   '561d8768979ad1af37a8988d63115d91be9098171030c8c97089d774fe8212aad2a80932708a2ac3161d5da5edbc710abf917a4cedd861e9b6b09a4e89f2cd27'
   '45453da3489806c4acedcff7876fad632a9e8d9390c21f75c4386f2019f3d7598e04b620b57cec6ccd82623394b36ee5481f41122b6c7deac22a64bad1698f79'
-  'eba2aead936cc6b544c341c1b83fc25af17e876f84ff57a998fc11eda4fa6f30a2bd3ef9db4a15b7d9bcd1d3ea847e0929dc23a078b884d0cf5d40fbd835f676'
+  'a49ff7ba32ea2a09e7cb40f070a142ce338512a011056da563fd9b0c49352182c188b0958ba4845226ebabee7b6c149ebb44af7ce4a8f5bf9b4831f007cb805e'
   '7d44b791fa1298810c95736017d90632a7f293ee18fc27c3ddf7f702fc023ee381f06e125e75a45fd02171e1e0fc47f89a10d322e620395fdf3ab4e27a4b1113'
   '0d099ef8459feb0ccb4df4bcc7a447ab22a8bc20dccfe7d41ab7bc01fec89955616ab5d223ec02b5490b45b67de12f6119000ec28e04d8bac9c70957f0115e0a'
   'ec7b87123e13badefd397af96f9d5827473b5ce9b879ad5b58d4e6073efe7ea9875bcb845c0b367dc802ab871552af6636b50ad29c7a365783929f43a5701ee9'
@@ -92,7 +92,7 @@ sha512sums=('949003ce0d720deae3eada3e7ea654b4582a82de6f83bd0def1ae8cdcd894cc56f0
   'f4e07de3fcc806cfa3387f32132c3db99a2b51681c3c8d0987e5daaa881ceb459b67d9d549ddec691f41f0cda14168fc65ae468fec72c15fb38c0323c1ba654e'
   'f427709e7137dd0249070ffa3aedaf9c04b434172d56d8d453ada2d0c439c2b31a9c82551da5c993468fc286edba756d86073268894394ba5190fc1475ca09b3'
   '3a4c60a485304553ee1ca87ac0e96ba636cb8f0a311c71a0a73b3926964a3ff700c7cca6d24ddef04547dd90bd58f6dec26d137da6286d1c409ebcd6e6ed2bf2')
-b2sums=('26ed1a7932978a3a289784fcb1f9307f5b8cacc3ffff9e9e675c5cbdbaa9d8cc67a6834ec4b46d8ec539a1a2fdbce7a2e2b5e046d842b6b84bcb0a2660052ade'
+b2sums=('816e6a8757e59b5c2de2e6e625812a377488650e0a634619c022eadde555a230ae9493ace63350e173e4f209f8b1823b07860d7d9f6ea9325faf1116350687ca'
   'SKIP'
   'SKIP'
   'SKIP'
@@ -106,7 +106,7 @@ b2sums=('26ed1a7932978a3a289784fcb1f9307f5b8cacc3ffff9e9e675c5cbdbaa9d8cc67a6834
   '514c5aad91735629f63689e37e5631855fdad22ec644c1abb3fe356c49638fc755b51fe75c322f4afb2b75332cdc6d767b8345e177d1c8ab36198c80a478e9ba'
   'de313dca87e5753b3a673587798d47c1259297cf9d22e5951a0e41f8b1055b2d806f36352f1b1228410c2a981e34e1c515fac1d0c41bf892e4ceb0221ff7a1c4'
   '681e09df711c79ed4e1cde460afdb15c089c1a784e3fe2fe8b3475ada4a48105924c2c23c9a03165f8f59f39a2b2d4707dece21919bc907df7e257df16092c3f'
-  '5d1fbca72e2da61aea85526e9d0c3661084833bbe79d4b807d04bf4e77ae8a83ee2edcef6376eae01e874d8dce271842e470424fc8704c90198387df4fae5d3f'
+  'a8dccd0a2a9e7e594e4e1ddc027da5fb562e64ebca857e34ef603c873f79feb5e69da744b90770edd4624a1d8fb37b95ab4570d9a135b335fd0a1f7b48654ca0'
   'e9bbde3a7c72236c2b7f9cea23a49683264d6c1646cfb88310ebf3c20b435f5eaf05d689e8f334a19c2fdd2a27f25386aab09667ac91971256208e2e0ef0c184'
   '5b706c6b3f4157bc817c95ab499f0d1f980c2b7d04a3057d502d86a6f1abe90c961f2a6335f102e68bc6edfe4bb4d25aae8bbe5edbf942c8dd36d83e0357084b'
   'f19c6c50dc6567bb97cd18e2fb837fa7b17183de8a96bc44f000973ba79a8b52a2f11d8313c802cb8b7cf667edda594cbbb92ef9aa9915b85693fac06ebddffe'
@@ -174,9 +174,10 @@ prepare() {
   # The PostgreSQL extension with the system's libpq, linked dynamically, instead of a static 18.4
   # upstream: none, the system's library instead of a bundled one
   patch -Np1 -i "$srcdir/pgsql-libpq.patch"
-  # The regex extension with the system's PCRE2, linked dynamically, instead of a static PCRE 8.44
-  # (PCRE 1, end of life): translates regex.inc's PCRE flags and error codes
-  # upstream: workaround alliedmodders/sourcemod#2570
+  # The regex natives, part of the core since alliedmodders/sourcemod#2656, with the system's PCRE2,
+  # linked dynamically, instead of a static PCRE 8.44 (PCRE 1, end of life): translates regex.inc's
+  # PCRE flags and error codes (alliedmodders/sourcemod#2570, a port to a bundled PCRE2, was closed)
+  # upstream: none, the system's PCRE2 instead of a bundled PCRE 1
   patch -Np1 -i "$srcdir/regex-pcre2.patch"
   # The webternet extension, which the updater downloads with, with the system's libcurl, linked
   # dynamically, instead of a static curl 7.19 without TLS; the update server over HTTPS
@@ -215,8 +216,8 @@ prepare() {
 
   # Nothing prebuilt: the libraries of PCRE and libpq with their old headers, and tools the build
   # doesn't use
-  rm -r extensions/regex/lib_* extensions/pgsql/lib_*
-  rm extensions/regex/pcre.h
+  rm -r core/logic/regex/lib_* extensions/pgsql/lib_*
+  rm core/logic/regex/pcre.h
   rm -r extensions/curl/curl-src extensions/sqlite/sqlite-source sourcepawn/third_party/zlib
   rm extensions/pgsql/{libpq-fe.h,postgres_ext.h}
   rm extensions/geoip/{data-pool.{c,h},maxminddb{.c,.h,_config.h,-compat-util.h},osdefs.h}
@@ -364,7 +365,7 @@ package_sourcemod-dev-scripting() {
 package_sourcemod-dev() {
   pkgdesc="SourceMod, the scripting and administration platform for Source engine game servers, for the games of hl2sdk with Linux servers (development builds)"
   arch=(x86_64)
-  # SourceMod: GPL 3.0 with SourceMod's exceptions. SourcePawn, AMTL and the regex extension's
+  # SourceMod: GPL 3.0 with SourceMod's exceptions. SourcePawn, AMTL and the regex natives'
   # error table of PCRE2 (BSD 3-clause, SourcePawn's licence file the zlib licence), SourceHook of
   # Metamod:Source and DHooks' DynamicHooks (zlib licence), SafetyHook (Boost), Zydis, Zycore,
   # mimalloc and core's alphanum comparison (MIT), the MD5 code of SourcePawn's VM and the updater
@@ -379,8 +380,8 @@ package_sourcemod-dev() {
     RSA-MD
     LicenseRef-Source-SDK
   )
-  # The games' 32-bit and 64-bit servers: SourcePawn's zlib, and SQLite of clientprefs' default
-  # storage; bash for compile.sh. Metamod:Source of the same build as metamod-source-src, whose
+  # The games' 32-bit and 64-bit servers: SourcePawn's zlib, PCRE2 of the core's regex natives, and
+  # SQLite of clientprefs' default storage; bash for compile.sh. Metamod:Source of the same build as metamod-source-src, whose
   # interfaces are versioned and stay compatible, like SourceMod's for extensions: 1.12, which
   # SourceMod's own 1.13 builds use too.
   depends=(
@@ -389,15 +390,16 @@ package_sourcemod-dev() {
     glibc
     lib32-gcc-libs
     lib32-glibc
+    lib32-pcre2
     lib32-sqlite
     lib32-zlib
     metamod-source
+    pcre2
     sqlite
     zlib
   )
   # The database clients of the MySQL and PostgreSQL extensions, which SourceMod loads when a plugin
-  # connects through them, PCRE2 of the regex extension, which loads with a plugin that uses it (none
-  # of SourceMod's), and curl of the webternet extension, which loads with the updater (disabled in
+  # connects through them, curl of the webternet extension, which loads with the updater (disabled in
   # core.cfg), and libmaxminddb of the GeoIP extension, which loads with a plugin that uses it (none
   # of SourceMod's): 32-bit for the 32-bit servers, 64-bit for the 64-bit ones
   optdepends=(
@@ -405,8 +407,6 @@ package_sourcemod-dev() {
     'mariadb-libs: the MySQL extension, 64-bit servers'
     'lib32-postgresql-libs: the PostgreSQL extension, 32-bit servers'
     'postgresql-libs: the PostgreSQL extension, 64-bit servers'
-    'lib32-pcre2: the regex extension, 32-bit servers'
-    'pcre2: the regex extension, 64-bit servers'
     'lib32-curl: the webternet extension of the updater, 32-bit servers'
     'curl: the webternet extension of the updater, 64-bit servers'
     'lib32-libmaxminddb: the GeoIP extension, 32-bit servers'
@@ -464,7 +464,7 @@ package_sourcemod-dev-src() {
   # The tree of the build after prepare(), with its submodules (AMTL, SourcePawn, the SDK
   # manifests, SafetyHook with the regenerated Zydis, SourcePawn's mimalloc and capstone), without
   # the builds and git's files, read-only: builds against it write into their own build folders.
-  # Without tools/ (maintainer scripts and a PCRE 8 source for building the regex extension's old
+  # Without tools/ (maintainer scripts and a PCRE 8 source for building the regex natives' old
   # library), AMTL's and SourcePawn's googletest, only for their tests, SourcePawn's AMTL, an empty
   # submodule (SourceMod builds it with its own), and mimalloc's prebuilt Windows DLLs (bin/).
   install -d "$pkgdir/usr/src/sourcemod"
