@@ -1,6 +1,6 @@
 pkgbase = divemakeup-bin
 	pkgdesc = Real-time visual desktop tutor and AI computer-use companion (Linux preview)
-	pkgver = 0.5.1
+	pkgver = 0.5.3
 	pkgrel = 1
 	url = https://dive.makeup
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = divemakeup-bin
 	conflicts = divemakeup
 	options = !strip
 	options = !debug
-	source_x86_64 = divemakeup-bin-0.5.1-x86_64.tar.gz::https://github.com/web-casa/divemakeup/releases/download/v0.5.1/DiveMakeup-0.5.1-linux-amd64-preview.tar.gz
-	sha256sums_x86_64 = c4aba36acec14935ef3e90130d43ac216ccfd62e18658ab737ed59bee951d1a9
-	source_aarch64 = divemakeup-bin-0.5.1-aarch64.tar.gz::https://github.com/web-casa/divemakeup/releases/download/v0.5.1/DiveMakeup-0.5.1-linux-arm64-preview.tar.gz
-	sha256sums_aarch64 = a1d7ae9731fe928f333f346ab652724c3c1d6956c58f0e3781d7009dc5113b3a
+	source_x86_64 = divemakeup-bin-0.5.3-x86_64.tar.gz::https://github.com/web-casa/divemakeup/releases/download/v0.5.3/DiveMakeup-0.5.3-linux-amd64-preview.tar.gz
+	sha256sums_x86_64 = 8a91c02ec0c52a7a10d86e53ece9289639bfe4e48a84db27f7ddb552fd7b5ecb
+	source_aarch64 = divemakeup-bin-0.5.3-aarch64.tar.gz::https://github.com/web-casa/divemakeup/releases/download/v0.5.3/DiveMakeup-0.5.3-linux-arm64-preview.tar.gz
+	sha256sums_aarch64 = 15163761f3f74b32df484aee78f9db36ca802402fe94ad9ca38258c4f49ba99e
 
 pkgname = divemakeup-bin
