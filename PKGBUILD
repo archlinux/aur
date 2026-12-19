@@ -5,7 +5,7 @@
 
 pkgname=divvy-git
 _pkgname=divvy
-pkgver=0.3.4.r0.g8b5f122
+pkgver=0.3.5.r0.g5268472
 pkgrel=1
 pkgdesc='Path of Exile 2 price-check overlay (development version)'
 arch=('x86_64' 'aarch64')
