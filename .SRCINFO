@@ -1,0 +1,17 @@
+pkgbase = gloo
+	pkgdesc = Collective communications for distributed machine learning
+	pkgver = 0.0.20261208.gf516f78
+	pkgrel = 1
+	url = https://github.com/pytorch/gloo
+	arch = x86_64
+	license = BSD-3-Clause
+	checkdepends = gtest
+	makedepends = cmake
+	makedepends = ninja
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	source = gloo-0.0.20261208.gf516f78.tar.gz::https://github.com/pytorch/gloo/archive/f516f7802acd854a69deea3dd91639709384d890.tar.gz
+	sha256sums = fbdd94529bcebe19e06bcc3d876c828b31a51e274a79950203fdb994730e79c5
+
+pkgname = gloo
