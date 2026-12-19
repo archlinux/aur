@@ -1,0 +1,19 @@
+pkgbase = python-cotengrust
+	pkgdesc = Rust contraction ordering algorithms for tensor networks
+	pkgver = 0.2.1
+	pkgrel = 1
+	url = https://github.com/jcmgray/cotengrust
+	arch = x86_64
+	license = AGPL-3.0-only
+	checkdepends = python-pytest
+	makedepends = rust
+	makedepends = python-maturin
+	makedepends = python-installer
+	depends = python
+	depends = glibc
+	depends = libgcc
+	options = !lto
+	source = python-cotengrust-0.2.1.tar.gz::https://github.com/jcmgray/cotengrust/archive/refs/tags/v0.2.1.tar.gz
+	sha256sums = 9f22e4f9b919e6c19a4da2d351ae8253c63c3fc63dd7fe9e2e97ad76b49d726a
+
+pkgname = python-cotengrust
