@@ -3,7 +3,7 @@
 # Contributor: adiprasetya <ignilium.inc@gmail.com>
 
 pkgname=mihomo-bin
-pkgver=1.19.34
+pkgver=1.19.35
 pkgrel=1
 pkgdesc="Binary version of mihomo."
 arch=("i686" "x86_64" "armv7h" "aarch64" "loong64" "riscv64")
@@ -34,12 +34,12 @@ source_riscv64=("${pkgname}-riscv64-${pkgver}.gz::${url}/releases/download/v${pk
 sha256sums=('b4b011a4b5670b09cc7d21a73cbaf47e038ff3f504deb16afab460555572f3a4'
             'b4b011a4b5670b09cc7d21a73cbaf47e038ff3f504deb16afab460555572f3a4'
             '65696f4b2ac4ec31987b3783b712a2452418cbe464c23b648fca2a515e478377')
-sha256sums_i686=('035c37e926a396bffacf4109caab451df891b8c32978238f3757e2b788715287')
-sha256sums_x86_64=('2763f5b414527f7baf6dc57e3f82f3ab561eedf34bfd7c2f2cde1f7e592efe06')
-sha256sums_armv7h=('aa5e51572e29ce22ace7b6e28e611e1f1f635210d76420d161ce12a5431bf93e')
-sha256sums_aarch64=('daaf78a6240a282cdfd75bcbf98fe321f6bd52765cc29e79f344191198f0b50f')
-sha256sums_loong64=('011c4f38152a976ad79cb0fec07444cbc725089a4a3bb71fa268f4639db9d751')
-sha256sums_riscv64=('0778b1f9c3449be12071c5f5c59b7599009158d0ebe92856f5f3d81f22704d62')
+sha256sums_i686=('139ca52dd4514cbe27e49643885005e82058e9a52ec966d71ee4bf971a901423')
+sha256sums_x86_64=('798912cbd19709af3851cfa774870c60750f6475d78dbf3379b56c68cd81ed6f')
+sha256sums_armv7h=('d25c93042cbb908e84b48a02eb048fd134954d275b79fbe60d1da726614c8a68')
+sha256sums_aarch64=('c905e5b269be631c0b0335ea23e26693d168f01ffc6bedcd818f6e7fa86fcf94')
+sha256sums_loong64=('2a24a924aab21c619ea53bd9bdbadd568f5c847f75c4636a57140d0e4db97a22')
+sha256sums_riscv64=('f74ab5c0cff22580fd1f2cbf50420261cc624b290d41fde659eec0b79a1bc40c')
 
 package() {
     cd "${srcdir}"
