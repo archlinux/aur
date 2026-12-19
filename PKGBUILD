@@ -2,6 +2,7 @@
 
 pkgname=bisemutium-git
 _pkgname=bisemutium
+epoch=1
 pkgver=r1.360a3e1
 pkgrel=1
 pkgdesc='Procedurally generated mathematical flowers in LuaLaTeX pages'
