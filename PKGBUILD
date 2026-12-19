@@ -1,26 +1,34 @@
 # Maintainer: Mark Wagie <mark dot wagie at proton dot me>
 pkgname=appmanager
 _app_id=com.github.AppManager
-pkgver=3.8.0
-pkgrel=2
+pkgver=4.0.0
+pkgrel=1
+_zsync_rs_ver=0.3.0
 pkgdesc="MacOS style AppImage installer and management application"
 arch=('x86_64')
 url="https://github.com/kem-a/AppManager"
 license=('GPL-3.0-or-later')
 depends=(
+  'bubblewrap'
   'ca-certificates-utils'
   'dwarfs'
+  'fuse3'
+  'glib-networking'
   'gnutls'
   'gtk4'
   'json-glib'
   'libadwaita'
   'libgee'
+  'libseccomp'
   'libsecret'
   'libsoup3'
   'squashfs-tools'
-  'zsync2'
+  'squashfuse'
+  'wayland'
+  'xdg-dbus-proxy'
 )
 makedepends=(
+  'cargo'
   'meson'
   'vala'
 )
@@ -29,24 +37,49 @@ checkdepends=(
   'desktop-file-utils'
 )
 optdepends=('appimage-thumbnailer: generate thumbnails for AppImages')
-source=("AppManager-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('458bee9edbfa6e6abf1a3d5c2aadfedbee125e4fdf79721a6b45cf34d5c666c3')
+source=("AppManager-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+        "https://static.crates.io/crates/zsync-rs/zsync-rs-${_zsync_rs_ver}.zip")
+noextract=("zsync-rs-${_zsync_rs_ver}.zip")
+sha256sums=('b9395b521a9ccf9e048fe9a16da03bb91df7b3769f5551557406cfbc8242b769'
+            'adcdeb2c59a85783aa6062d6d27d09d4693c98b3f03f64c120af0b9fa7bb8a0e')
+
+prepare() {
+  mkdir -p "zsync-rs-${_zsync_rs_ver}"
+  bsdtar xf "zsync-rs-${_zsync_rs_ver}.zip" -C "zsync-rs-${_zsync_rs_ver}"
+
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --manifest-path "zsync-rs-${_zsync_rs_ver}/Cargo.toml" \
+    --locked --target host-tuple
+}
 
 build() {
+  pushd "zsync-rs-${_zsync_rs_ver}"
+  CFLAGS+=" -ffat-lto-objects"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release --bin zsync
+  popd
+
   arch-meson "AppManager-$pkgver" build \
     -Dbundle_dwarfs=false \
     -Dbundle_zsync=false \
-    -Dbundle_unsquashfs=false
+    -Dbundle_unsquashfs=false \
+    -Dbundle_squashfuse=false \
+    -Dseccomp=enabled \
+    -Dwayland_security_context=enabled
   meson compile -C build
 }
 
 check() {
-  appstreamcli validate --no-net "AppManager-$pkgver/data/${_app_id}.metainfo.xml" || :
+  appstreamcli validate --no-net "AppManager-$pkgver/data/${_app_id}.metainfo.xml"
   desktop-file-validate "build/data/${_app_id}.desktop"
 }
 
 package() {
   meson install -C build --no-rebuild --destdir "$pkgdir"
+
+  install -Dm755 "zsync-rs-${_zsync_rs_ver}/target/release/zsync" \
+    "$pkgdir/usr/bin/zsync-rs"
 
   # Remove compiled schemas
   rm -v "$pkgdir/usr/share/glib-2.0/schemas/gschemas.compiled"
