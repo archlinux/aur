@@ -2,7 +2,7 @@
 # Upstream: https://github.com/liostech/lioside
 
 pkgname=lioside
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc="Native embedded firmware IDE with PlatformIO, Lioslab 2D simulator, and ACP AI assistant"
 arch=('x86_64' 'aarch64')
@@ -46,7 +46,7 @@ source=(
   '99-lioside-udev.rules'
 )
 sha256sums=(
-  '415c048aace92583ac864a4da2bddbe9a6649491c90423cb92dc7284f68af83e'
+  'b2223629794b9684ff7ab5327eb8a2fe5dcdfa88c08da06b37307b9d325b37c4'
   '6b2028d2915d2dd917a59fdb6d637988a63dde7950fb85cb6c79cc02ec747846'
   '72234288b00834e06335b98384f496256765a7cc116251c17e72b600acfbc1c1'
 )
