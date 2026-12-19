@@ -1,12 +1,12 @@
 # Maintainer: AlphaLynx <alphalynx at alphalynx dot dev>
 
 pkgname=kiro-ide
-pkgver=1.7.43
+pkgver=1.7.61
 pkgrel=1
 epoch=2
 pkgdesc='An agentic AI IDE with spec-driven development from prototype to production'
 arch=(x86_64)
-url='https://kiro.dev/'
+url=https://kiro.dev/
 # By downloading and using Kiro, you agree to the following:
 #   AWS Customer Agreement: https://aws.amazon.com/agreement/
 #   AWS Intellectual Property License: https://aws.amazon.com/legal/aws-ip-license-terms/
@@ -52,8 +52,8 @@ source=($pkgname-$pkgver.deb::$_baseurl/$pkgname-$pkgver-stable-linux-x64.deb
         $pkgname-$pkgver-deb-signature.bin::$_baseurl/signature.bin
         $pkgname-$pkgver-certificate.pem::$_baseurl/certificate.pem
         Kiro-LICENSE.txt)
-b2sums=('6d4fe6642cd399228b736045d6936ea3c0c375a851179400ac6b397e256724bf5a924abfaaf737b27eba3d79643522ccffc488cb60ea22a21fc2b09fb69f2927'
-        '653d01483ac2131e3876005d9e70c5b36e0e0d964c1a4aa5f5c68ae7476ebf3e24a0a70242bdd65642b454b6848a9cda88e0fe06a69c7009771f86327eec4b0e'
+b2sums=('3023a7e6bd9b0d0257c91674ce042d31d8fe54db04c42d4daca6b8ffbdc20480c419bac2113e7d171a68c5879236a8e09e83bd72b6f0f9d3dfd5116a409fbb17'
+        'cc2182f60241a6709981e4caada162ac2b5941a3f01b91075429b192d1771daf7c7f2ff91a0c48eca9b1e6b98c1c31d9e2788925cee3e5a1790a246f730f5faa'
         '4cba4d51523a883653b28e04abc4a0e444d7672636153be9c99058b4469137ab2c591466d9452c5471e1577c6ce9a54edca28f14c01e6d66b36b72eb53f92bc8'
         '4fee11387ffa92e8fba85ca53dcd51906efb5aa0d581002510a66e63916e439c836539de374db5e5b5a4470a1790b6dc0348e7ceb555a8de4dd5210b6c0f7a01')
 
