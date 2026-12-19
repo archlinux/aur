@@ -3,7 +3,7 @@
 _appauthor=takashialpha
 _appname=swagsh
 pkgname=${_appname}
-pkgver=0.8.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="A fast, minimal, modern Linux shell. Named after swag, slang for stylish flair."
 arch=('x86_64')
@@ -19,7 +19,7 @@ depends=('glibc' 'libgcc')
 install=${_appname}.install
 
 source_x86_64=("${pkgname}-${arch[0]}-${pkgver}.tgz::${url}/archive/v${pkgver}.tar.gz")
-sha256sums_x86_64=('ec5f8ce70660b279d059cd7431777e856b2ac729d8af7ac144f9b54549c8f124')
+sha256sums_x86_64=('dcdd5eb21e01eaeb2005a0347b9e49a3f0de07c463e812c57a28f250acb2338d')
 
 prepare() {
 	cd "${srcdir}/${pkgname}-${pkgver}" || exit
