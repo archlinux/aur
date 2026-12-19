@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=prismlauncher-ore-ui-themes
-pkgver=1.1
+pkgver=1.2
 pkgrel=1
 pkgdesc="Minecraft Bedrock-inspired Ore UI theme and icon pack for Prism Launcher"
 arch=('any')
@@ -10,7 +10,7 @@ license=('MIT')
 optdepends=('prismlauncher: the launcher these themes are for')
 install=ore-ui.install
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('307962fd07b1d36f5ff1503d858ec07944fc36a738c7ea716f0e72a00781839c')
+sha256sums=('25f13ae62f770f82c0b6fc1e5af97b41008090ecd2e0b225bb940e68b5c0507d')
 
 latestver() {
     curl -fsSL "https://api.github.com/repos/ninsent/Ore-UI-theme-pack/releases/latest" |

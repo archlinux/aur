@@ -1,13 +1,13 @@
 pkgbase = prismlauncher-ore-ui-themes
 	pkgdesc = Minecraft Bedrock-inspired Ore UI theme and icon pack for Prism Launcher
-	pkgver = 1.1
+	pkgver = 1.2
 	pkgrel = 1
 	url = https://github.com/ninsent/Ore-UI-theme-pack
 	install = ore-ui.install
 	arch = any
 	license = MIT
 	optdepends = prismlauncher: the launcher these themes are for
-	source = prismlauncher-ore-ui-themes-1.1.tar.gz::https://github.com/ninsent/Ore-UI-theme-pack/archive/refs/tags/1.1.tar.gz
-	sha256sums = 307962fd07b1d36f5ff1503d858ec07944fc36a738c7ea716f0e72a00781839c
+	source = prismlauncher-ore-ui-themes-1.2.tar.gz::https://github.com/ninsent/Ore-UI-theme-pack/archive/refs/tags/1.2.tar.gz
+	sha256sums = 25f13ae62f770f82c0b6fc1e5af97b41008090ecd2e0b225bb940e68b5c0507d
 
 pkgname = prismlauncher-ore-ui-themes
