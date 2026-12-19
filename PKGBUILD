@@ -2,7 +2,7 @@
 
 pkgname=kicad-hq
 _name=${pkgname%-hq}
-pkgver=10.0.6
+pkgver=10.0.9
 pkgrel=1
 pkgdesc="Electronic schematic and printed circuit board (PCB) design tools"
 arch=($CARCH)
@@ -14,6 +14,7 @@ depends=(
   glib2
   glm
   glu
+  grpc
   libcairo.so
   libcurl.so
   libgcc_s.so
@@ -63,7 +64,7 @@ optdepends=(
 conflicts=(${pkgname} 'kicad' 'kicad-bzr')
 provides=(${pkgname} 'kicad' 'kicad-bzr')
 source=("${pkgname}::git+https://gitlab.com/kicad-hq/kicad.git#tag=${pkgver}")
-sha256sums=('e3ac77feb5ff9f99e4784804ce21f206316c9acb17274bb4f899f516ba7d4fc1')
+sha256sums=('896e052ea051a60d3ea2971b5b6b9de0a51fe6339540cfe81ead5b3bd8c33fb5')
 
 prepare() {
     git -C "${srcdir}/${pkgname}" clean -dfx
