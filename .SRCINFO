@@ -1,0 +1,23 @@
+pkgbase = python-truncnorm
+	pkgdesc = Moments of truncated multivariate normal distributions
+	pkgver = 0.0.2
+	pkgrel = 1
+	url = https://github.com/jluttine/truncnorm
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	makedepends = python-setuptools-scm
+	depends = python
+	depends = python-numpy
+	depends = python-scipy
+	source = python-truncnorm-c9f482caf38501290890a919f6e157dcea171cda.tar.gz::https://github.com/jluttine/truncnorm/archive/c9f482caf38501290890a919f6e157dcea171cda.tar.gz
+	source = variance-scale.patch
+	source = check-numerics.py
+	sha256sums = af993290f24d563bc07c994f69575d5d9f555e8aea93a55989d7fc446ba4bf3c
+	sha256sums = 9ee4dcda9442889d4929d10995d09251836bf1f718455995cb7bb0aa2aa46aa2
+	sha256sums = 6eeff73f8630782b4ea6870451a45df6b339bf7dca319f78719f6627b25f2ea7
+
+pkgname = python-truncnorm

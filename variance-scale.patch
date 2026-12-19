@@ -1,0 +1,20 @@
+--- a/truncnorm/truncnorm.py
++++ b/truncnorm/truncnorm.py
+@@ -31,7 +31,7 @@
+             return 1
+ 
+         if N == 1:
+-            return stats.norm.cdf(b, mu, Sigma[...,0])[...,0]
++            return stats.norm.cdf(b, mu, np.sqrt(Sigma)[...,0])[...,0]
+ 
+         # If only upper bound, we can compute P(x<=b) with a single evaluation
+         # of CDF
+@@ -206,7 +206,7 @@
+     # Base case for 1D, that is, scalars
+     if N == 1:
+         Fs = []
+-        L = integral(mu, Sigma, a, b)
++        L = np.asarray(integral(mu, Sigma, a, b))
+         Fs.append(L)
+         s2 = Sigma[...,0]
+         s = np.sqrt(s2)
