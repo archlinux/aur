@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="Module-first C++ build tool with manifest."
 
-pkgver=0.8.21
+pkgver=0.8.22
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -30,8 +30,8 @@ source=("README-${pkgver}.md::${_ghurlraw}/README.md")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[0]}.tar.gz")
 source_aarch64=("${_appname}-${arch[1]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_gitname}-${_gitversion}-${_barch[1]}.tar.gz")
 sha256sums=('5633a900b94f808709402f67568e210da9756e330a84bb7b317445a40470a25a')
-sha256sums_x86_64=('ec3da3b0ef8950212b9d31728812384226ba41338a1d6e30d35fb184dcbbaadb')
-sha256sums_aarch64=('e88e6d7ffd5d48e785ea4ef7f441b6915b964cf7bb2bb6a2f4c04ec131da99f7')
+sha256sums_x86_64=('93107a3a1baac18440019866fe2cbb9ee14ea120619e5a873f8447624b3484a7')
+sha256sums_aarch64=('68c9d1131ac40891406d32bf4305cee7238b8713fe343215ec8684d2d346c4a2')
 
 
 case ${CARCH} in
