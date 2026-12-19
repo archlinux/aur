@@ -1,12 +1,11 @@
 # Maintainer: temidaradev <temidaradev@proton.me>
 pkgname=kopuz
-pkgver=1.2.1
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="A modern music player, with the kopuzd daemon it runs on"
 arch=('x86_64')
 url="https://kopuz.moe"
 license=('EUPL-1.2')
-# Kopuz Legacy runs on the same daemon, and depends on it by this name.
 provides=('kopuzd')
 depends=(
     'ca-certificates'
@@ -27,10 +26,9 @@ optdepends=(
     'ffmpeg: converting YouTube downloads to MP3, FLAC or WAV'
 )
 options=('!lto')
-# The release's own source tarball: GitHub's tag archive leaves out the frontend submodules.
 source=("kopuz-$pkgver.tar.gz::https://github.com/Kopuz-org/kopuz/releases/download/v$pkgver/kopuz-$pkgver-src.tar.gz")
 # Filled in at publish time from the tag's source tarball.
-sha256sums=('ba1c7985562c5cce02171c77a518b7a2f1549c9a8d51684a5d789734e76f2a5d')
+sha256sums=('1013121bd79e83b67b8ace79150c396ba3e9393f56bcf2ea7e86b8ca948108bf')
 
 prepare() {
     cd "kopuz-$pkgver"
