@@ -1,19 +1,19 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=norte
-pkgver=0.3.0alpha.16
+pkgver=1.0.0beta.1
 pkgrel=1
-_tag="v0.3.0-alpha.16"
+_tag="v1.0.0-beta.1"
 _srcdir="norte-${_tag#v}"
 pkgdesc="Two-pane file manager on one Rust core: terminal, native window, CLI and MCP server for AI agents"
 arch=('x86_64' 'aarch64')
 url="https://github.com/compilando/norte"
-license=('AGPL-3.0-or-later')
+license=('AGPL-3.0-only')
 depends=('glibc' 'libgcc')
 makedepends=('cargo')
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${_tag}.tar.gz")
-sha256sums=('0f1b751a3f5a944a2c37339e9d62d362eaadbb7bf734cb066fdc94c55ffa2a95')
+sha256sums=('7babd802456293dfcc2d40e820f95a4de52c73c2d0d5e113ef9b165cbd8ff411')
 
 prepare() {
   cd "${_srcdir}"
