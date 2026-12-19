@@ -1,6 +1,6 @@
 pkgbase = python-azure-cognitiveservices-speech
 	pkgdesc = Microsoft Cognitive Services Speech SDK for Python.
-	pkgver = 1.53.1
+	pkgver = 1.53.2
 	pkgrel = 1
 	url = https://pypi.org/project/azure-cognitiveservices-speech
 	arch = x86_64
@@ -24,11 +24,11 @@ pkgbase = python-azure-cognitiveservices-speech
 	depends = zlib
 	depends = zstd
 	depends = bzip2
-	noextract = azure_cognitiveservices_speech-1.53.1-py3-none-manylinux1_x86_64.whl
-	noextract = azure_cognitiveservices_speech-1.53.1-py3-none-manylinux2014_aarch64.whl
-	source_x86_64 = https://files.pythonhosted.org/packages/py3/a/azure-cognitiveservices-speech/azure_cognitiveservices_speech-1.53.1-py3-none-manylinux1_x86_64.whl
-	sha256sums_x86_64 = 64b6b4ea96646066dfb53b56e50ce8229ac6d22e8e188a73827ccb50136d2a78
-	source_aarch64 = https://files.pythonhosted.org/packages/py3/a/azure-cognitiveservices-speech/azure_cognitiveservices_speech-1.53.1-py3-none-manylinux2014_aarch64.whl
-	sha256sums_aarch64 = 51d437cf90f7f838e494111e391c2e6fd35b5be3d3020b13f0edf5932b617236
+	noextract = azure_cognitiveservices_speech-1.53.2-py3-none-manylinux1_x86_64.whl
+	noextract = azure_cognitiveservices_speech-1.53.2-py3-none-manylinux2014_aarch64.whl
+	source_x86_64 = https://files.pythonhosted.org/packages/py3/a/azure-cognitiveservices-speech/azure_cognitiveservices_speech-1.53.2-py3-none-manylinux1_x86_64.whl
+	sha256sums_x86_64 = db3aef790e556adb3227d33e32d0b86893d245e55787a5d811f91ef3475cf4be
+	source_aarch64 = https://files.pythonhosted.org/packages/py3/a/azure-cognitiveservices-speech/azure_cognitiveservices_speech-1.53.2-py3-none-manylinux2014_aarch64.whl
+	sha256sums_aarch64 = 1397c3fe9754c985e64f3aa0c6f6f184545dedb149f2714a6e4820adddf90fd1
 
 pkgname = python-azure-cognitiveservices-speech

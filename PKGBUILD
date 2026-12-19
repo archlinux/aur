@@ -2,7 +2,7 @@
 
 _name=azure-cognitiveservices-speech
 pkgname=python-$_name
-pkgver=1.53.1
+pkgver=1.53.2
 pkgrel=1
 pkgdesc='Microsoft Cognitive Services Speech SDK for Python.'
 arch=('x86_64' 'aarch64')
@@ -30,8 +30,8 @@ source_x86_64=("https://files.pythonhosted.org/packages/py3/${_name:0:1}/$_name/
 source_aarch64=("https://files.pythonhosted.org/packages/py3/${_name:0:1}/$_name/${_name//-/_}-$pkgver-py3-none-manylinux2014_aarch64.whl")
 noextract=("${_name//-/_}-$pkgver-py3-none-manylinux1_x86_64.whl"
            "${_name//-/_}-$pkgver-py3-none-manylinux2014_aarch64.whl")
-sha256sums_x86_64=('64b6b4ea96646066dfb53b56e50ce8229ac6d22e8e188a73827ccb50136d2a78')
-sha256sums_aarch64=('51d437cf90f7f838e494111e391c2e6fd35b5be3d3020b13f0edf5932b617236')
+sha256sums_x86_64=('db3aef790e556adb3227d33e32d0b86893d245e55787a5d811f91ef3475cf4be')
+sha256sums_aarch64=('1397c3fe9754c985e64f3aa0c6f6f184545dedb149f2714a6e4820adddf90fd1')
 
 package() {
   python -m installer --destdir="$pkgdir" *.whl
