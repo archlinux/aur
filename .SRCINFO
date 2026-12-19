@@ -1,7 +1,7 @@
 pkgbase = channel
 	pkgdesc = An input manager for the river compositor
-	pkgver = 0.5.2
-	pkgrel = 2
+	pkgver = 0.5.3
+	pkgrel = 1
 	url = https://codeberg.org/sivecano/channel
 	arch = x86_64
 	license = GPL3
@@ -11,7 +11,7 @@ pkgbase = channel
 	depends = libxkbcommon
 	depends = river
 	depends = glibc
-	source = channel::git+https://codeberg.org/sivecano/channel.git#tag=0.5.2
-	sha256sums = b6fe29077350edfd1de7932ca5f83b04a9d0ae8c4e583825b43ed1346b85be97
+	source = channel::git+https://codeberg.org/sivecano/channel.git#tag=0.5.3
+	sha256sums = 6c77746303bb95d62f551da91ebac0c0ad29dcf14e1f636831d553c1428fcb2b
 
 pkgname = channel
