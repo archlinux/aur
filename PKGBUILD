@@ -1,7 +1,7 @@
 # Maintainer: Nils Pukropp <contact@narl.io>
 
 pkgname=proton-drive-for-linux-bin
-pkgver=4.4.0
+pkgver=4.4.1
 pkgrel=1
 pkgdesc="Unofficial Proton Drive client: FUSE files-on-demand mount, CLI, GTK4 app, tray (binaries)"
 arch=('x86_64')
@@ -29,7 +29,7 @@ _tag="v$pkgver"
 # (desktop files, icon, user service, translations, completions) in a /usr-like
 # tree under one directory.
 source=("proton-drive-linux-$pkgver-x86_64.tar.gz::$_repo/releases/download/$_tag/proton-drive-linux-$pkgver-x86_64.tar.gz")
-sha256sums=('1fcc792aa47f93da88aa6140d140ed9d2cdfc2449ada5d555b407eb348515cd8')
+sha256sums=('144af32d7309e19388ae6e37781ad3a55daff53b46001241a564d9110628a713')
 
 package() {
   cd "$srcdir/proton-drive-linux-$pkgver-x86_64"
@@ -40,6 +40,10 @@ package() {
 
   install -Dm644 share/applications/io.narl.proton-drive-linux.desktop \
     "$pkgdir/usr/share/applications/io.narl.proton-drive-linux.desktop"
+  install -Dm644 share/applications/io.narl.proton-drive-linux-docs.desktop \
+    "$pkgdir/usr/share/applications/io.narl.proton-drive-linux-docs.desktop"
+  install -Dm644 share/mime/packages/io.narl.proton-drive-linux.xml \
+    "$pkgdir/usr/share/mime/packages/io.narl.proton-drive-linux.xml"
   install -Dm644 etc/xdg/autostart/io.narl.proton-drive-linux-tray.desktop \
     "$pkgdir/etc/xdg/autostart/io.narl.proton-drive-linux-tray.desktop"
   install -Dm644 share/icons/hicolor/scalable/apps/io.narl.proton-drive-linux.svg \
