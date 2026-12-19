@@ -2,7 +2,7 @@
 
 pkgname=cc-manager-git
 _pkgname=cc-manager
-pkgver=0.1.0_r1_g3f58f1e
+pkgver=0.1.1_r1_g555bb8f
 pkgrel=1
 pkgdesc='Terminal dashboard that runs all your Claude Code sessions in one terminal, hosted by tmux (git version)'
 arch=('x86_64' 'aarch64')
