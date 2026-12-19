@@ -28,7 +28,7 @@ source=(
 	"$pkgname.desktop"
 )
 sha256sums=('a36b2bbf7d2ddceffd602fc38b52ea07ec94b596d46f98c101f5cb9bc0f81e7c'
-            'e87a960d9704167d4877e54d8b9bf11b7df970075b1ec9c701746171b5d12eaa')
+            '6797a0baaa890502f739345dcc1249b2df9859459dc0fc987c46d2d89b6b8cc2')
 
 prepare() {
 	cd "$_srcname"
