@@ -1,7 +1,7 @@
 # Maintainer: Javier Tia <floss@jetm.me>
 _pkgauthor=avocado-linux
 pkgname=avocado-cli
-pkgver=1.2.0
+pkgver=1.3.0
 pkgrel=1
 pkgdesc='Command line interface for Avocado Linux'
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=('avocado')
 # (undefined aws_lc_* symbols). Disabling LTO keeps aws-lc's C symbols real.
 options=('!lto')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/${pkgver}.tar.gz")
-sha256sums=('e5b0860297502d40a52d4159391c7c979401ecdd797c70807dbffb66a2e6ad62')
+sha256sums=('cd7c8d7181ae5cab1a8e1e458a377d698a872824eb24dc91990379c503c4604f')
 
 build() {
   cd "${srcdir}/${pkgname}-${pkgver}"
