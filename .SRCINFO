@@ -1,6 +1,6 @@
 pkgbase = babry-bin
 	pkgdesc = Smart boundary-aware screenshot tool with a graphical workbench for Linux Wayland and X11
-	pkgver = 0.7.1
+	pkgver = 0.7.3
 	pkgrel = 1
 	url = https://github.com/kregonia/babry
 	arch = x86_64
@@ -17,6 +17,9 @@ pkgbase = babry-bin
 	depends = wayland
 	depends = wl-clipboard
 	optdepends = libnotify: desktop notifications
+	optdepends = libjxl: save screenshots in JXL format (cjxl)
+	optdepends = libjpeg-turbo: save screenshots in JPG format (cjpeg)
+	optdepends = imagemagick: fallback encoder for JXL and JPG saving
 	optdepends = python: install and run the built-in OCR engines
 	optdepends = xdg-desktop-portal: file chooser for the graphical workbench
 	optdepends = zenity: save-as dialog for pinned images and custom OCR names and commands
@@ -25,7 +28,7 @@ pkgbase = babry-bin
 	conflicts = babry
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/kregonia/babry/releases/download/v0.7.1/babry-amd64-linux-v0.7.1.tar.gz
-	sha256sums_x86_64 = 9981473bcaf997c6151b55a215549ae4d6c6e4f5130a42ac50e1ba65e70f47a8
+	source_x86_64 = https://github.com/kregonia/babry/releases/download/v0.7.3/babry-amd64-linux-v0.7.3.tar.gz
+	sha256sums_x86_64 = 75bdc34c058830a99d83fcbb914fbbb8b050c3914c35138dd8cf332998e0de2c
 
 pkgname = babry-bin
