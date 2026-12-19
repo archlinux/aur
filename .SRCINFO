@@ -1,13 +1,13 @@
 pkgbase = jcode-bin
 	pkgdesc = AI coding agent powered by Claude and ChatGPT
-	pkgver = 1.11.5
+	pkgver = 1.11.6
 	pkgrel = 1
 	url = https://github.com/1jehuang/jcode
 	arch = x86_64
 	license = MIT
 	provides = jcode
 	conflicts = jcode
-	source = https://github.com/1jehuang/jcode/releases/download/v1.11.5/jcode-linux-x86_64.tar.gz
-	sha256sums = 35e736a902832d13fcf52f07365ac9ecb55724d76cef51cb8076f727bf076506
+	source = https://github.com/1jehuang/jcode/releases/download/v1.11.6/jcode-linux-x86_64.tar.gz
+	sha256sums = 0ea61d6f6fbbf8bae893b0a4bbba723f1d40873ac95a8a8752492ffb3d1af150
 
 pkgname = jcode-bin
