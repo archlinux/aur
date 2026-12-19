@@ -24,7 +24,7 @@ _appname=${_gitname,,}
 pkgname=${_appname}-bin
 pkgdesc="Status Bar written in Rust"
 
-pkgver=0.1.0.5
+pkgver=0.1.0.6
 pkgrel=1
 _gitversion=$(format_version "${pkgver}")
 
@@ -45,7 +45,7 @@ depends=('glibc' 'libgcc' 'dbus')
 options=('!strip')
 
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.tgz::${_ghurl}/releases/download/${_gitversion}/${_appname}-${_barch[0]}.tar.gz")
-sha256sums_x86_64=('e20b0fa17893d07bf73aefb09ba5ca4b685a9913ad8349f74c512c2c10fe5e59')
+sha256sums_x86_64=('ff00f5cda9939029e4fd806e31f6800e727dd0f7a4413de8d6cc779993fccc8d')
 
 
 package() {
