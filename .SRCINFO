@@ -1,0 +1,24 @@
+pkgbase = scanned
+	pkgdesc = Keyboard-first document scanner for Omarchy, from SANE scanner to PDF
+	pkgver = 0.2.0
+	pkgrel = 1
+	url = https://github.com/alchemy/scanned
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = gcc
+	makedepends = make
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-svg
+	depends = qt6-wayland
+	depends = xdg-desktop-portal
+	depends = sane
+	depends = sane-airscan
+	optdepends = ipp-usb: driverless scanners connected over USB
+	conflicts = omascan
+	replaces = omascan
+	source = scanned-0.2.0.tar.gz::https://github.com/alchemy/scanned/archive/refs/tags/v0.2.0.tar.gz
+	sha256sums = e889235d5424e79e95c14cbb4d58fc54ed496d546a8431cabe8f1eea2329da14
+
+pkgname = scanned
