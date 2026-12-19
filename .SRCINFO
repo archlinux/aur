@@ -1,6 +1,6 @@
 pkgbase = voltius-bin
 	pkgdesc = Local-first SSH/SFTP/Serial client with E2EE sync, plugins, and no account required (prebuilt binary)
-	pkgver = 0.97.0
+	pkgver = 0.98.0
 	pkgrel = 1
 	url = https://github.com/VoltiusApp/voltius
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = voltius-bin
 	depends = hicolor-icon-theme
 	provides = voltius
 	conflicts = voltius
-	source_x86_64 = voltius-bin-0.97.0-x86_64.deb::https://github.com/VoltiusApp/voltius/releases/download/v0.97.0/Voltius_0.97.0_amd64.deb
-	sha256sums_x86_64 = d9c65bf61e66473afececd07b9b343b8f909f3082d82329ca4ffb5742cd2675c
-	source_aarch64 = voltius-bin-0.97.0-aarch64.deb::https://github.com/VoltiusApp/voltius/releases/download/v0.97.0/Voltius_0.97.0_arm64.deb
-	sha256sums_aarch64 = a4e2f31ba1401434de60a7d7805179b3fdf7510b25a277456f9ab61faa1074ae
+	source_x86_64 = voltius-bin-0.98.0-x86_64.deb::https://github.com/VoltiusApp/voltius/releases/download/v0.98.0/Voltius_0.98.0_amd64.deb
+	sha256sums_x86_64 = da28d22d4973de5218856d8d581d8e88a9400e6882fecd92beb9549993464759
+	source_aarch64 = voltius-bin-0.98.0-aarch64.deb::https://github.com/VoltiusApp/voltius/releases/download/v0.98.0/Voltius_0.98.0_arm64.deb
+	sha256sums_aarch64 = 08eb050108a47b4a27c9ead753c228f1cf9683e93aacfb938f50faf47baba6f3
 
 pkgname = voltius-bin
