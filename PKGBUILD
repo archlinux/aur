@@ -2,9 +2,9 @@
 
 pkgname=csaw-bin
 _name=${pkgname%-bin}
-pkgver=0.13.1
+pkgver=0.13.2
 pkgrel=1
-pkgdesc="AI context as a dependency for Claude Code and Codex: git-sourced, per-project, locked, audited."
+pkgdesc="AI context as a dependency for Claude Code and Codex: git-sourced, per-project, locked, audited"
 arch=('x86_64')
 url="https://github.com/NicholasCullenCooper/csaw"
 license=(MIT)
@@ -12,7 +12,7 @@ depends=()
 optdepends=()
 conflicts=(csaw)
 source=("${url}/releases/download/v${pkgver}/${_name}_${pkgver}_linux_amd64.tar.gz")
-sha256sums=('2fbd4e49e77e405a64de1229ae0d722ad10279ce437c9e1892912fb01a7e0404')
+sha256sums=('8a3d3c8afc49269cea41a614e9f980bb2185080a8775cc813f1c061ff94a708e')
 
 prepare() {
   for shell in bash zsh fish; do
