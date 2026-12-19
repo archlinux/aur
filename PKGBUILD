@@ -14,8 +14,8 @@ optdepends=(
   'xdg-utils: open links in the default browser'
 )
 
-# ring's C/assembly objects cannot be linked with makepkg's GCC LTO flags
-# when Rust links the final executable using lld.
+# Keep makepkg's GCC LTO disabled for native cryptography objects linked
+# by Rust/lld; Cargo's release-profile LTO remains enabled.
 options=('!lto')
 
 conflicts=('jerc-bin')
