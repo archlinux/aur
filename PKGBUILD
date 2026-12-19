@@ -161,7 +161,7 @@ _minor=9
 #_rcver=rc8
 pkgver=${_major}.${_minor}
 _tagrel=1
-pkgrel=1
+pkgrel=2
 _srcname=cachyos-${_major}.${_minor}-${_tagrel}
 pkgdesc='Linux BORE scheduler and hardened Kernel by CachyOS with other patches and improvements'
 _kernver="$pkgver-$pkgrel"
@@ -237,7 +237,8 @@ fi
 if [ "$_build_nvidia_open" = "yes" ]; then
     source+=("https://download.nvidia.com/XFree86/${_nv_open_pkg%"-$_nv_ver"}/${_nv_open_pkg}.tar.xz"
              "${_patchsource}/misc/nvidia/0001-fix-dsc-correct-RC-parameter-tables-to-match-VESA-DS.patch"
-             "${_patchsource}/misc/nvidia/0002-fix-dp-add-Bigscreen-Beyond-VR-headset-to-WAR-databa.patch")
+             "${_patchsource}/misc/nvidia/0002-fix-dp-add-Bigscreen-Beyond-VR-headset-to-WAR-databa.patch"
+             "${_patchsource}/misc/nvidia/0006-fix-rmapi-insert-DMA-mapping-before-DevMemoryTable-e.patch")
 fi
 
 if [ "$_build_nvidia_580xx" = "yes" ]; then
@@ -801,5 +802,5 @@ done
 b2sums=('dd6d5bf09ed0edafd56b8a4421aa9c431e3d169bb3701ad377240edc674ae49b3a92df396a3a2f4b791fbafb6391aeb62f488054285e7910d0c93e75531e214d'
         'SKIP'
         'a037870de32fe2c4cb68a1a1ec8609bc8edfe049a9bd90337a7b2235d37994dacb5cf82928ce194d8d370b87728f0f715dca99387afeb22fcf723f5511211fa4'
-        '355a279dea4edf0148cc6499b770bb6d07c55623ea334e6b0db52eba746454d5afafe58bbcf357c9bc53aaa1319a610cd167dba77f6c866835077aed85a2d45c'
+        '3470b597d98b365656f3685dfed5dc37c0ecfea68c248659e0f95f467fb8302df7c30ee58efcedbadb820743407cec04740a68736700de1ac9074cc050287135'
         'df724d565e26a78cf16ac9ce9f39f164f3964147bcc5a20de60b22d9eefeb1dc4a3703a73e36635f8037be073dbb79769b5a664f0214e558dc342f852c75a7f2')
