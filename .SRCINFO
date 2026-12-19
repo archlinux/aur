@@ -1,6 +1,6 @@
 pkgbase = cli-proxy-api-bin
 	pkgdesc = Proxy server providing OpenAI/Gemini/Claude compatible API interfaces
-	pkgver = 8.1.31
+	pkgver = 8.1.32
 	pkgrel = 1
 	url = https://github.com/router-for-me/CLIProxyAPI
 	install = cli-proxy-api-bin.install
@@ -12,9 +12,9 @@ pkgbase = cli-proxy-api-bin
 	options = !strip
 	source = cli-proxy-api.service
 	sha256sums = e303e0a3dc106f83aac76b1d2a7dfd891bbeccf5b668bbfb559cc69beb53cf2e
-	source_x86_64 = cli-proxy-api-bin-8.1.31-x86_64.tar.gz::https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.31/CLIProxyAPI_8.1.31_linux_amd64.tar.gz
-	sha256sums_x86_64 = bda7e6a0c1f706afeef2034e4493972c2422a53748c3d843543ec4ea4aca3bb6
-	source_aarch64 = cli-proxy-api-bin-8.1.31-aarch64.tar.gz::https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.31/CLIProxyAPI_8.1.31_linux_aarch64.tar.gz
-	sha256sums_aarch64 = a7c829d109a723defd29961f2a5f372c625cacadb30eb68658f4656770993b23
+	source_x86_64 = cli-proxy-api-bin-8.1.32-x86_64.tar.gz::https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.32/CLIProxyAPI_8.1.32_linux_amd64.tar.gz
+	sha256sums_x86_64 = cad096f8c2dc56615f5391edaa446d8c97a1b784536cb6f3ed9f163c7c620e6a
+	source_aarch64 = cli-proxy-api-bin-8.1.32-aarch64.tar.gz::https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.32/CLIProxyAPI_8.1.32_linux_aarch64.tar.gz
+	sha256sums_aarch64 = ec798323c011688fce1032803fd9dcffa1068f92dca75523233f76c85f5e58da
 
 pkgname = cli-proxy-api-bin
