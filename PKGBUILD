@@ -1,7 +1,7 @@
 # Maintainer: Ismet Togay <ismet.togay at gmail dot com>
 
 pkgname=command-code
-pkgver=1.98.1
+pkgver=1.99.0
 pkgrel=1
 pkgdesc='AI coding agent that continuously learns your coding taste'
 arch=('x86_64')
@@ -13,7 +13,7 @@ options=(!strip)
 noextract=("${pkgname}-${pkgver}.tgz")
 source=("$pkgname-$pkgver.tgz::https://registry.npmjs.org/$pkgname/-/$pkgname-$pkgver.tgz"
         "LICENSE-command-code")
-sha512sums=('37060ac1ca284e244ddcbb6ba108ed4522a19e3ad04df399be69ae23e5a48b768879b9d60e0fabb8fb2d11d922b83c5c3a92a6427991d12eff0856c2226d5c15'
+sha512sums=('aac6b101bfb5c71cd5e9cc0dd1bc0211dceab95593c42d6a78aaa353dc19e073bd0579392a855c40e7dbbef77f51a86bc39d76d8c9afe6eb0a06d4a90f81473c'
             '3a21c0ece6566af238a2f34cf9ca9a5453b992e828a09bbe1a9c5ce0fda8d7ba382bcbdf7b2eb5563009af6f8ba71f2dbeca7b66ac9bcb148ef0dca25788ad13')
 
 package() {
