@@ -1,8 +1,8 @@
 # Maintainer: Caleb Maclennan <caleb@alerque.com>
 
 pkgname=projclean
-pkgver=0.9.0
-pkgrel=2
+pkgver=0.10.0
+pkgrel=1
 pkgdesc='project dependencies & build artifacts cleanup tool'
 arch=(x86_64)
 url="https://github.com/sigoden/$pkgname"
@@ -12,7 +12,7 @@ depends=(gcc-libs
 makedepends=(cargo)
 _archive="$pkgname-$pkgver"
 source=("$url/archive/v$pkgver/$_archive.tar.gz")
-sha256sums=('dff2686b8dbe1c2ab0589fecf4f611a7777d7e5d7c6876868126c63daaf50daf')
+sha256sums=('01ea833e125128097d5cdf28f84ec397eea4011cec02a9e86d2983514c918425')
 
 _srcenv() {
 	cd "$_archive"

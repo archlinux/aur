@@ -1,7 +1,7 @@
 pkgbase = projclean
 	pkgdesc = project dependencies & build artifacts cleanup tool
-	pkgver = 0.9.0
-	pkgrel = 2
+	pkgver = 0.10.0
+	pkgrel = 1
 	url = https://github.com/sigoden/projclean
 	arch = x86_64
 	license = MIT
@@ -9,7 +9,7 @@ pkgbase = projclean
 	makedepends = cargo
 	depends = gcc-libs
 	depends = glibc
-	source = https://github.com/sigoden/projclean/archive/v0.9.0/projclean-0.9.0.tar.gz
-	sha256sums = dff2686b8dbe1c2ab0589fecf4f611a7777d7e5d7c6876868126c63daaf50daf
+	source = https://github.com/sigoden/projclean/archive/v0.10.0/projclean-0.10.0.tar.gz
+	sha256sums = 01ea833e125128097d5cdf28f84ec397eea4011cec02a9e86d2983514c918425
 
 pkgname = projclean
