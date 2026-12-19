@@ -1,0 +1,24 @@
+pkgbase = prometheus-node-exporter-collectors-git
+	pkgdesc = Textfile collector scripts for the Prometheus node exporter
+	pkgver = r252.7ce4dfc
+	pkgrel = 1
+	url = https://github.com/prometheus-community/node-exporter-textfile-collector-scripts
+	arch = any
+	license = Apache-2.0
+	makedepends = git
+	depends = bash
+	optdepends = ipmitool: ipmitool collector
+	optdepends = lvm2: lvm-prom-collector
+	optdepends = moreutils: sponge, to write the metrics file atomically
+	optdepends = nvme-cli: nvme_metrics.py
+	optdepends = pacman-contrib: pending updates in pacman.sh
+	optdepends = prometheus-node-exporter: serve the collected metrics
+	optdepends = python: Python collectors
+	optdepends = python-prometheus_client: Python collectors
+	optdepends = smartmontools: smartmon.sh and smartmon.py
+	provides = prometheus-node-exporter-collectors
+	conflicts = prometheus-node-exporter-collectors
+	source = prometheus-node-exporter-collectors-git::git+https://github.com/prometheus-community/node-exporter-textfile-collector-scripts.git
+	sha256sums = SKIP
+
+pkgname = prometheus-node-exporter-collectors-git
