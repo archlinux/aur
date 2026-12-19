@@ -1,21 +1,21 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 pkgname=bald-bin
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='Linker for ELF, Mach-O, PE/COFF, and WebAssembly (upstream binary)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/kevinheavey/bald'
 license=('MIT')
-depends=('glibc' 'libgcc')
+depends=('glibc')
 optdepends=('llvm-libs: linking LLVM bitcode' 'llvm: building an LTO helper for the local LLVM SDK' 'clang: compiling an LTO helper')
 provides=("${pkgname%-bin}=$pkgver")
 conflicts=("${pkgname%-bin}")
 # Preserve upstream's symbol table for profiling the linker itself.
 options=('!strip' '!debug')
-source_x86_64=("${url}/releases/download/v${pkgver}/bald-linker-bald-linux-x64-gnu-${pkgver}.tgz")
-source_aarch64=("${url}/releases/download/v${pkgver}/bald-linker-bald-linux-arm64-gnu-${pkgver}.tgz")
-sha256sums_x86_64=('a738890ea0167fcf26f0ea044f14b94157a604125526ba1acfe9169d1d2998c6')
-sha256sums_aarch64=('499ea09c51653c091db1a296ad894c13c195d2e25a64ce15c4fb8b2d592bae0d')
+source_x86_64=("${url}/releases/download/v${pkgver}/bald-x86_64-unknown-linux-gnu-v${pkgver}.tgz")
+source_aarch64=("${url}/releases/download/v${pkgver}/bald-aarch64-unknown-linux-gnu-v${pkgver}.tgz")
+sha256sums_x86_64=('4b2934f4f9345bf8509afef316e84899ee510df3d4939bd8e357d6cb39f083f7')
+sha256sums_aarch64=('e50d37a2df034b153bf79c2d45b2a93d5f26963a67af41dc939eb7d95965f41b')
 
 package() {
   cd package
