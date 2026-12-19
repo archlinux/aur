@@ -1,7 +1,7 @@
 # Maintainer: AlphaLynx <alphalynx at alphalynx dot dev>
 
 pkgname=proton-pass-cli
-pkgver=2.8.1
+pkgver=2.8.2
 pkgrel=1
 pkgdesc='A command-line interface for Proton Pass'
 arch=(aarch64 x86_64)
@@ -10,7 +10,7 @@ license=(GPL-3.0-or-later)
 depends=(glibc libgcc sqlcipher)
 makedepends=(cargo git)
 source=($pkgname::git+https://github.com/protonpass/pass-cli.git#tag=$pkgver)
-b2sums=('69165c3e84cc8db354095d7764dc4a387e60ec35540b0c88872914121372d791a65b25c5afbfe3e5d0fdea7960cff062a69323a4df3630bd265721b5b01b4376')
+b2sums=('3929d1313a2c9c72a22907ef8453b6217d9cfd9e136ec28564aed7cf3e80c0358d80dfaf2fd427d027ff7cbe4935970cfcec119343db975b30d196528ace86b0')
 
 prepare() {
     cd $pkgname
