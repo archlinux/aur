@@ -1,6 +1,6 @@
 pkgbase = browsers-bin
 	pkgdesc = Open the right browser at the right time
-	pkgver = 1.0.7
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://browsers.software
 	arch = x86_64
@@ -8,9 +8,9 @@ pkgbase = browsers-bin
 	license = MIT
 	makedepends = desktop-file-utils
 	makedepends = xdg-utils
-	provides = browsers=1.0.7
+	provides = browsers=1.1.0
 	conflicts = browsers-git
-	source = browsers_linux-1.0.7.tar.xz::https://github.com/Browsers-software/browsers/releases/download/1.0.7/browsers_linux.tar.xz
-	sha256sums = 37f2df62f104aa34a3100d4f4fb3f608c8bd1161ac309b2544d83b4fa4034eec
+	source = browsers_linux-1.1.0.tar.xz::https://github.com/Browsers-software/browsers/releases/download/1.1.0/browsers_linux.tar.xz
+	sha256sums = 9b563efe97e4c9ab2153533bb45f465eb82f74d475d394f673413a18c7df88ac
 
 pkgname = browsers-bin
