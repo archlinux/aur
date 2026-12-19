@@ -21,7 +21,7 @@ _ghurl="https://github.com/${_gitauthor}/${_gitname}"
 _ghurlraw="https://raw.githubusercontent.com/${_gitauthor}/${_gitname}/${_gitversion}"
 url=${_ghurl}
 
-license=('AGPL-3.0-only' 'Commercial')
+license=('AGPL-3.0-only' 'LicenseRef-Commercial')
 
 provides=("${_appname}")
 conflicts=("${pkgname%-bin}")
