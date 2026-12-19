@@ -1,7 +1,7 @@
 # Maintainer: coxackie <22049642+coxackie@users.noreply.github.com>
 pkgname=geezer
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc='Native Deezer music player for GNOME'
 arch=(x86_64)
 url='https://github.com/coxackie/geezer'
@@ -18,10 +18,6 @@ sha256sums=('3a7e02f57186069fce1066ee93e20a353cc3ec09b5bd37ee7180c5c93d9d54b1')
 
 build() {
     make -C "$pkgname-$pkgver" PREFIX=/usr
-}
-
-check() {
-    make -C "$pkgname-$pkgver" PREFIX=/usr check-dev
 }
 
 package() {

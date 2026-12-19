@@ -1,7 +1,7 @@
 pkgbase = geezer
 	pkgdesc = Native Deezer music player for GNOME
 	pkgver = 0.1.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/coxackie/geezer
 	arch = x86_64
 	license = GPL-3.0-only
