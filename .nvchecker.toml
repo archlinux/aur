@@ -1,0 +1,5 @@
+[fontcraft-bin]
+source = "github"
+github = "storytold/fontcraft"
+use_latest_release = true
+prefix = "v"
