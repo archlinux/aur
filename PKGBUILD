@@ -1,44 +1,62 @@
 # Maintainer: Alex S. <shantanna_at_hotmail_dot_com>
 
 pkgname=freellmapi-desktop-bin
-pkgver=0.16.77
+pkgver=0.16.78
 pkgrel=1
 pkgdesc="FreeLLMAPI menu-bar app — local OpenAI-compatible LLM router"
 arch=('x86_64')
 url="https://github.com/tashfeenahmed/freellmapi"
-license=('custom')
+license=('MIT')
+depends=(
+  'alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'gcc-libs' 'glib2' 'glibc'
+  'gtk3' 'hicolor-icon-theme' 'libcups' 'libnotify' 'libsecret' 'libx11' 'libxcb'
+  'libxcomposite' 'libxdamage' 'libxext' 'libxfixes' 'libxkbcommon' 'libxrandr'
+  'mesa' 'nspr' 'nss' 'pango' 'systemd-libs' 'xdg-utils'
+)
 options=(!strip)
-_appimage="FreeLLMAPI-${pkgver}.AppImage"
+_appdeb="freellmapi-desktop_${pkgver}_amd64.deb"
 
-source=("FreeLLMAPI-${pkgver}.AppImage::https://github.com/tashfeenahmed/freellmapi/releases/download/v${pkgver}/FreeLLMAPI-${pkgver}.AppImage")
-sha256sums=('917e98284703182d3e025519b786f33ddf72d08ac4edfca9414e6c46b08ffa8f')
+source=(
+  "${_appdeb}::https://github.com/tashfeenahmed/freellmapi/releases/download/v${pkgver}/${_appdeb}"
+  "LICENSE::https://raw.githubusercontent.com/tashfeenahmed/freellmapi/v${pkgver}/LICENSE"
+)
+noextract=("${_appdeb}")
+sha256sums=('11e850d443375f649cc40e877731b12cb06e3f9adea63fba407a7ce7bca5311c'
+            'd32d45dfea4847f158db264ae8afb67f1a390e4f28cf18bf088a564f44c7f0b9')
+
 prepare() {
   cd "${srcdir}"
-  chmod +x "${_appimage}"
-  "./${_appimage}" --appimage-extract >/dev/null 2>&1
+  bsdtar -xf "${_appdeb}" data.tar.xz
+  bsdtar -xf data.tar.xz
 }
 
 package() {
   cd "${srcdir}"
+
   install -d "${pkgdir}/opt/${pkgname}"
-  cp -a squashfs-root/. "${pkgdir}/opt/${pkgname}/"
+  cp -a opt/FreeLLMAPI/. "${pkgdir}/opt/${pkgname}/"
   chmod -R a+rX "${pkgdir}/opt/${pkgname}"
+  chmod 4755 "${pkgdir}/opt/${pkgname}/chrome-sandbox"
 
   install -d "${pkgdir}/usr/bin"
   cat > "${pkgdir}/usr/bin/freellmapi-desktop" <<'EOF'
 #!/bin/sh
-exec /opt/freellmapi-desktop-bin/freellmapi-desktop --no-sandbox "$@"
+unset APPIMAGE
+exec /opt/freellmapi-desktop-bin/freellmapi-desktop "$@"
 EOF
   chmod 755 "${pkgdir}/usr/bin/freellmapi-desktop"
 
   install -d "${pkgdir}/usr/share/applications"
-  sed 's|^Exec=.*|Exec=freellmapi-desktop %U|' squashfs-root/freellmapi-desktop.desktop > "${pkgdir}/usr/share/applications/freellmapi-desktop.desktop"
+  sed 's|^Exec=.*|Exec=freellmapi-desktop %U|' \
+    usr/share/applications/freellmapi-desktop.desktop \
+    > "${pkgdir}/usr/share/applications/freellmapi-desktop.desktop"
   chmod 644 "${pkgdir}/usr/share/applications/freellmapi-desktop.desktop"
 
-  if [[ -d squashfs-root/usr/share/icons ]]; then
-    cp -a squashfs-root/usr/share/icons/. "${pkgdir}/usr/share/icons/"
-    chmod -R a+rX "${pkgdir}/usr/share/icons"
-  fi
-  install -Dm644 squashfs-root/freellmapi-desktop.png \
+  install -Dm644 usr/share/icons/hicolor/1024x1024/apps/freellmapi-desktop.png \
+    "${pkgdir}/usr/share/icons/hicolor/1024x1024/apps/freellmapi-desktop.png"
+  install -Dm644 usr/share/icons/hicolor/1024x1024/apps/freellmapi-desktop.png \
     "${pkgdir}/usr/share/pixmaps/freellmapi-desktop.png"
+
+  install -Dm644 LICENSE \
+    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
