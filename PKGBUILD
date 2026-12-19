@@ -1,7 +1,7 @@
 # Maintainer: Georg Nagel <g.schlmm at gmail dot com>
 
 pkgname=livekit-cli
-pkgver=3.0.1
+pkgver=3.0.2
 pkgrel=1
 pkgdesc='LiveKit CLI: command line utilities that interacts with LiveKit'
 arch=(x86_64)
@@ -13,7 +13,7 @@ source=(
   "https://github.com/livekit/livekit-cli/archive/refs/tags/v${pkgver}.tar.gz"
 )
 sha256sums=(
-  '75441a4291322d8d550cbcb1f722c60cc2cfc45bc6c65235025c2bca3ca25e5a'
+  '23ab68482a7ab1bc8c8ef01fcd019f03d8ff720f419c7e4a721b0c2f02d3bcd5'
 )
 
 build() {
