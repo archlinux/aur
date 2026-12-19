@@ -2,7 +2,7 @@
 # Contributor: sukanka <su975853527@gmail.com>
 
 _pkgname=this.path
-_pkgver=2.8.0
+_pkgver=2.9.0
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -19,8 +19,8 @@ optdepends=(
   r-rprojroot
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('8335a514c8043f7d299acc1a822c573c')
-b2sums=('65ec443fb25c54eae67d1982e28491f11982c1773dbfe43f8ecfb25d439cffa67bb37b81a63c5e0cd8ea68575007e46688bf4b66bfda0363bc29cfd060b10b26')
+md5sums=('f2cdd4e511506a93e539644e9a4cd719')
+b2sums=('432787ee327710328f8bb2ea490f0ee19041c1191d875b4ee3f48c272055c8358b00ec7a9eb8744cdf5cfd4419f332b0988d26a96b5abb27e5bd7bff00cc7392')
 
 build() {
   mkdir build
