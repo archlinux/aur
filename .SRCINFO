@@ -1,6 +1,6 @@
 pkgbase = cordial-bin
 	pkgdesc = Run Roblox's official Android build natively (downloaded on first run)
-	pkgver = 0.35.3
+	pkgver = 0.35.4
 	pkgrel = 1
 	url = https://github.com/luohoa97/cordial
 	install = cordial-bin.install
@@ -19,7 +19,6 @@ pkgbase = cordial-bin
 	depends = webkitgtk-6.0
 	depends = fontconfig
 	depends = libglvnd
-	depends = libpipewire
 	depends = libxkbcommon
 	depends = vulkan-icd-loader
 	depends = wayland
@@ -31,6 +30,7 @@ pkgbase = cordial-bin
 	optdepends = deno: run plugins, which are all off until you allow one
 	optdepends = ffmpeg: gameplay recording
 	optdepends = gamemode: performance CPU governor while playing
+	optdepends = libpipewire: sound through PipeWire
 	optdepends = libpulse: sound through PulseAudio
 	optdepends = libx11: X11 session support
 	optdepends = libxinerama: choose a monitor under X11
@@ -38,11 +38,11 @@ pkgbase = cordial-bin
 	optdepends = openxr: Play in VR
 	optdepends = org.freedesktop.secrets: keep sign-ins in a keyring instead of a file
 	optdepends = vkbasalt: sharpening and anti-aliasing
-	provides = cordial=0.35.3
+	provides = cordial=0.35.4
 	conflicts = cordial
 	options = !strip
 	options = !debug
-	source = https://github.com/luohoa97/cordial/releases/download/v0.35.3/cordial-0.35.3.r0.g7160192-1-x86_64.pkg.tar.zst
-	sha256sums = c1468cc59e7c1ba6d9442f7b4379331e2b5d725f226d918d077cd2bcfa5a0439
+	source = https://github.com/luohoa97/cordial/releases/download/v0.35.4/cordial-0.35.4-1-x86_64.pkg.tar.zst
+	sha256sums = 82500e022dd3e345983852fac16f205a63dc22365e0a84665c2277a2c6f310c7
 
 pkgname = cordial-bin

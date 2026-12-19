@@ -7,7 +7,7 @@
 # after the release exists: packaging/aur/PUBLISHING.md.
 
 pkgname=cordial-bin
-pkgver=0.35.3
+pkgver=0.35.4
 pkgrel=1
 pkgdesc="Run Roblox's official Android build natively (downloaded on first run)"
 arch=('x86_64')
@@ -29,7 +29,6 @@ depends=(
   # Found with dlopen or dlsym at run time, so namcap cannot see them.
   'fontconfig'
   'libglvnd'
-  'libpipewire'
   'libxkbcommon'
   'vulkan-icd-loader'
   'wayland'
@@ -44,6 +43,7 @@ optdepends=(
   'deno: run plugins, which are all off until you allow one'
   'ffmpeg: gameplay recording'
   'gamemode: performance CPU governor while playing'
+  'libpipewire: sound through PipeWire'
   'libpulse: sound through PulseAudio'
   'libx11: X11 session support'
   'libxinerama: choose a monitor under X11'
@@ -57,10 +57,8 @@ conflicts=('cordial')
 install="$pkgname.install"
 # CI's makepkg already stripped the binaries.
 options=('!strip' '!debug')
-# 0.35.3 is the last release whose file name carries .r0.g<commit>; drop that
-# part from the URL at the next bump.
-source=("$url/releases/download/v$pkgver/cordial-$pkgver.r0.g7160192-1-$CARCH.pkg.tar.zst")
-sha256sums=('c1468cc59e7c1ba6d9442f7b4379331e2b5d725f226d918d077cd2bcfa5a0439')
+source=("$url/releases/download/v$pkgver/cordial-$pkgver-1-$CARCH.pkg.tar.zst")
+sha256sums=('82500e022dd3e345983852fac16f205a63dc22365e0a84665c2277a2c6f310c7')
 
 package() {
   # Only usr/: the artifact's own .PKGINFO, .MTREE and .INSTALL stay behind.
