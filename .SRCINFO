@@ -1,15 +1,15 @@
 pkgbase = pandacode
 	pkgdesc = Lightweight coding agent workspace
-	pkgver = 0.3.196
+	pkgver = 0.3.197
 	pkgrel = 1
 	url = https://github.com/aicodeking/pandacode
 	arch = x86_64
 	arch = aarch64
 	license = custom
 	options = !strip
-	source_x86_64 = PandaCode-Linux-x86_64.AppImage::https://github.com/aicodeking/pandacode/releases/download/v0.3.196/PandaCode-Linux-x86_64.AppImage
-	sha256sums_x86_64 = defe016771351106874210d2320925021a594b2f2af082be3dfcd99438c84947
-	source_aarch64 = PandaCode-Linux-aarch64.AppImage::https://github.com/aicodeking/pandacode/releases/download/v0.3.196/PandaCode-Linux-aarch64.AppImage
-	sha256sums_aarch64 = 0257fc22b6638cd9aa7f06c021d25747b8394a81e716a5c56debfc635def90e9
+	source_x86_64 = PandaCode-Linux-x86_64.AppImage::https://github.com/aicodeking/pandacode/releases/download/v0.3.197/PandaCode-Linux-x86_64.AppImage
+	sha256sums_x86_64 = 95feabd077a8b5a100f5fe93a289c8e486d5e7529ea2722c94b340c73a564d96
+	source_aarch64 = PandaCode-Linux-aarch64.AppImage::https://github.com/aicodeking/pandacode/releases/download/v0.3.197/PandaCode-Linux-aarch64.AppImage
+	sha256sums_aarch64 = 2ce3637f8a7ae27bc1084745356cc70879fe16997dbdd9c143dc97bdca484455
 
 pkgname = pandacode
