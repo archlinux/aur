@@ -6,7 +6,7 @@
 _gitauthor=KrishnaSSH
 _appname=gophertube
 pkgname=${_appname}-bin
-pkgver=3.0.1
+pkgver=3.0.2
 pkgrel=1
 pkgdesc="Minimal terminal YouTube client (prebuilt binary)"
 arch=('x86_64' 'i686' 'aarch64' 'armv7h')
@@ -32,10 +32,10 @@ source_armv7h=("${_appname}-armv7h-${pkgver}::${_ghrel}-linux-arm-v${pkgver}")
 sha256sums=('c083521991e4c986393413a5786c9389a6406fba6e96d7b7de8941c2b183a705'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
             'c899cda2d20e3dfc5ec88c94ee4d96ce60712e1e98015ae1655693035dd6a7df')
-sha256sums_x86_64=('20190a4a2f1f14f9ec35eb3b9004bbc9596c5cef5bd40b4859b307e2ad3daa9f')
-sha256sums_i686=('1e82254cc00b2461fa2a7c2cec4f35a8cfc23066e5e622fc96cebfe839f3b842')
-sha256sums_aarch64=('a5193d1a163be5746663d886561f5fc88868e7f948da8da01815ebf9e41689db')
-sha256sums_armv7h=('0187ca639222c81ba9ad64caa2e7cbb62302487a9502b3206697cb34dd1d3808')
+sha256sums_x86_64=('a2539e9047c4396082b39443dc1e6cc11d2d444cf803729886afef6eb9336e7f')
+sha256sums_i686=('e346652010e7dcc72b242c71b4fb71a5120b8c6ea2b74bf82c5300799ea60d96')
+sha256sums_aarch64=('5dbbca216933131ad58a31f94bebc18cb9c7ef483836fbb79389c18ac5e903d6')
+sha256sums_armv7h=('5ca1c92b980e75de219749937a7522dfc7d843b027aabdb5702ba01667567288')
 
 package() {
   install -Dm755 "${_appname}-${CARCH}-${pkgver}" "${pkgdir}/usr/bin/${_appname}"
