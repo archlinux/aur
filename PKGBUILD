@@ -2,11 +2,11 @@
 
 pkgname=proton-authenticator-bin
 _name=${pkgname%-bin}
-pkgver=1.1.6
-pkgrel=2
+pkgver=1.1.7
+pkgrel=1
 pkgdesc='2FA app from Proton to securely sync and backup 2FA codes'
 arch=(x86_64)
-url='https://proton.me/authenticator'
+url=https://proton.me/authenticator
 license=(GPL-3.0-or-later)
 depends=(cairo
          dbus
@@ -21,8 +21,8 @@ depends=(cairo
 provides=($_name)
 conflicts=($_name)
 source_x86_64=(https://proton.me/download/authenticator/linux/ProtonAuthenticator_${pkgver}_amd64.deb)
-sha512sums_x86_64=('b438e6cc14a7c7fd22decd8e7bd00b11e2c3b5f490e8a3a751f3c8d9a2952604a974a50eda8f119aace88596266c6b446d72dfd3b840ee565d52fee7fe57d6d0')
-b2sums_x86_64=('823145b37b9c09d63a18811693efaf7f34bc837b3795ba1a3b74099f481e9aadcfd289286b5b9b9b9b26b05610c694c4b291d51aafb24fcadf36b7338af8956b')
+sha512sums_x86_64=('6d4306b4c3ee09cbf567063218169266b0690b38c8e33606e3837c3a3808bbf08735d53051b6b5295312a272ca7b6048825b0d69c382fd90ae4397436bdf664a')
+b2sums_x86_64=('c04c91b5f4a1ee8b2467599ab2e7069f085fdae6455610e1df980b2c02872cf043be1eaf8dd07583c3f25bbec9b55f4f5c602e865973b216d47954d928a64443')
 
 prepare() {
     tar -xf data.tar.gz
