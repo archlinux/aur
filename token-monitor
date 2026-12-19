@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /opt/token-monitor-appimage/token-monitor.AppImage "$@"
