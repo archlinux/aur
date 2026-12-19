@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=endstate-bin
-pkgver=2.35.3
+pkgver=2.35.4
 pkgrel=1
 pkgdesc="Reinstall apps and restore settings on a fresh machine from one file"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/Artexis
 source_x86_64=("${pkgname}-${pkgver}-x86_64::${_dl}/endstate-linux-amd64")
 source_aarch64=("${pkgname}-${pkgver}-aarch64::${_dl}/endstate-linux-arm64")
 sha256sums=('58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd')
-sha256sums_x86_64=('2ca42c30d2b56e7f176c303a6c8175a34061292a5375bb9a7f4e9309fca513ad')
-sha256sums_aarch64=('7cf44d03f67d37ba4701417e575117063a93a2eeb13fcffe183a3181383e90eb')
+sha256sums_x86_64=('6ae58b0b5d44f592c46f66382b2388b0341b0d7aa21199a76ddf34f09b232456')
+sha256sums_aarch64=('b6682c3071a2ee9413b3290b82c2e69a7aaa2fb6529436d43345047ccfc457b0')
 
 package() {
   install -Dm755 "${pkgname}-${pkgver}-${CARCH}" "${pkgdir}/usr/bin/endstate"
