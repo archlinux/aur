@@ -1,13 +1,13 @@
 pkgbase = avia-client-git
 	pkgdesc = The Stoat Client you actually want
-	pkgver = 1.8.4.r14.g796984a
+	pkgver = 1.8.5.r0.g796984a
 	pkgrel = 1
 	url = https://github.com/AvaLilac/for-desktop
 	arch = x86_64
 	license = AGPL-3.0-or-later
 	makedepends = git
 	makedepends = nodejs
-	makedepends = pnpm-bin
+	makedepends = pnpm
 	makedepends = rust
 	conflicts = avia-client-bin
 	conflicts = avia-client
