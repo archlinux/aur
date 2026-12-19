@@ -1,6 +1,6 @@
 #!/usr/bin/fish
 
-set -l package (curl -sLf https://dl.google.com/android/repository/repository2-1.xml | yq -p xml --xml-keep-namespace=false --xml-attribute-prefix="" -o json -I0 '.sdk-repository.remotePackage[] | select(.path == "platform-tools")')
+set -l package (curl -sLf https://dl.google.com/android/repository/repository2-1.xml | yq -p xml --xml-keep-namespace=false --xml-attribute-prefix="" -o json -I0 '.sdk-repository.remotePackage | map(select(.path == "platform-tools"))[0]')
 or echo "Network request failed" && exit 1
 set -l pkgver (echo $package | jq -r '.revision | join(".")')
 set -l checksum (echo $package | jq -r '.archives.archive[] | select(.["host-os"] == "linux").complete.checksum')
