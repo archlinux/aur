@@ -1,6 +1,6 @@
 _pkgname=ddns-go
 pkgname=${_pkgname}-bin
-pkgver="6.18.2"
+pkgver="6.18.3"
 pkgrel="1"
 pkgdesc='A simple, easy-to-use ddns service optimized for Chinese Mainland users'
 license=('MIT')
@@ -36,17 +36,17 @@ source_riscv64=("${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux
 # https://github.com/jeessy2/ddns-go/releases/download/v$pkgver/checksums.txt
 sha256sums=('4a8086b2ef19c1c2f9c60f7cae5b852e6ce4a28a11709065f5099f001f8b6934'
             'caf121192d465753c553163c8cd6fe56b3a5d27edf9fbce489bb3c1e7c27fe65')
-sha256sums_x86_64=('cbe27f30be6449f22a544e9feb4c964d91e0d55e7570635c61dc5997d75a7b59')
-sha256sums_i686=('f95fa961132194818d275608f7866f94b442372bb9a33e93db4bb317ddefec35')
-sha256sums_aarch64=('98ab717c0519096f98dbca59f423092e038e4ced5d284d086438437c3b3a3173')
-sha256sums_armv7h=('ca98069d00f8c7dd50ef00f5dd7f63df1128185abd7374fd64fb9554bac8b056')
-sha256sums_armv6h=('8bd984535e210cbddc825f13750f8cafc1074cd5f28d27d88f0cd7b044fe1f8a')
-sha256sums_armv5tel=('a12d570145734edd9950c47e6d4f8cfa844591286319499821fe4b2324346780')
-sha256sums_mips=('d42bce7553a9225b00e72e2bc51d727a948d938d48bcf67de5d3333e8494526b')
-sha256sums_mipsel=('f2f821075d994b3348c9b0d2ed28779196c59c3e8825234ae609a9a27a7cc74b')
-sha256sums_mips64=('e6d43d7ccb4f8a120b1b16902967e4bb1ea6206cc4ea749af55f22e36b22e37a')
-sha256sums_mips64el=('94ac1e2cfa2869a10f5344ade4c7ee016d36e9c3b7172445fbf5fa2a6a9a505a')
-sha256sums_riscv64=('1ddb1925e6a741b9800b8760e0962cc6ceea595386073a725f96213347d373da')
+sha256sums_x86_64=('1983c3086eb284670647040e6be2a36849446fe5dc2159b3d1a689193e5d1871')
+sha256sums_i686=('3762ad3586fde9ab67c4917a7fba29453d1ce55492adfd786db66529c5bb398e')
+sha256sums_aarch64=('8438b1abdcec9e93d3ed1e226f23a34123e90d98148a0cdb8d47734a74ca945e')
+sha256sums_armv7h=('a1bfdae380bfc7cb0d2197bbc6db2c8c8ea0c0b7da88297e2e56d28dab98b538')
+sha256sums_armv6h=('32772bbc715341ae7f7ac0173af79561b54fe158ab23e0e3c367ff7701a682a6')
+sha256sums_armv5tel=('dcceaf9dcce5665d196e18c85c4eafe724ecfe3c66c6bd97e74aec1b6afad32b')
+sha256sums_mips=('ae322cace75d5e987a8b2d03cd9171f7980a5e3bb23a4b096ae87415fc7ccfd4')
+sha256sums_mipsel=('f67d34f654f4bf9d586246d6ec529dccae46bfee0622cdc0de1732ac38e08fc1')
+sha256sums_mips64=('40864ea886693c426e46fc9e931b9caa9c2dbea0eefd2181dce03202a392a5cc')
+sha256sums_mips64el=('a3afa6e156adb1917902a816f55f0ba0e68edd5a28f1c09cd70b5cc1edefc0bd')
+sha256sums_riscv64=('88b6b51e5739d1983c31f873be460921dcc5021773f8efc6164c83226e2e7a67')
 install=ddns-go.install
 
 package() {
