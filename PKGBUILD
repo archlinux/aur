@@ -1,8 +1,8 @@
 # Maintainer: Yurin <liyulin.china@gmail.com>
 
 pkgname=waywallen-bin
-_pkgver=0.7.1
-_commit=3f63905
+_pkgver=0.7.2
+_commit=c919132
 pkgver=${_pkgver}.${_commit}
 pkgrel=1
 pkgdesc="Wallpaper manager for Wayland (prebuilt AppImage)"
@@ -18,7 +18,7 @@ _appimage="waywallen-${_pkgver}-x86_64.AppImage"
 _tag="v${_pkgver}"
 source=("${_appimage}::https://github.com/waywallen/waywallen/releases/download/${_tag}/${_appimage}")
 noextract=("${_appimage}")
-sha256sums=('7a82f2de03827287f0a79180415037d4b6724e3ed2a177d5042e190acf94fa19')
+sha256sums=('576984f081dec9b990110c6f577ab4a6b0e2835ed4058cc7cd25f474f8c37338')
 
 prepare() {
   chmod +x "${_appimage}"
