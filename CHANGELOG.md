@@ -9,6 +9,12 @@ If this project saves you or your company time, consider [sponsoring](https://gi
 
 <!-- ## [Unreleased] -->
 
+## [2.28.1] - 2026-12-18
+
+### Fixed
+- Disabling and stopping a service makes it disappear from the filtered list
+[Issue 95](https://github.com/plrigaux/sysd-manager/issues/95)
+
 ## [2.28.0] - 2026-12-18
 
 ### Changed
