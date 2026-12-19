@@ -6,7 +6,7 @@
 # pkgver and sha256sums are rewritten and pushed to the AUR by the release workflow
 # (publish-aur-oversea in .github/workflows/apply-release.yml). Do not edit them by hand.
 pkgname=aceround-apply-bin
-pkgver=0.3.13
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="AceRound Auto Apply — AI job applications on company career sites, in your own browser, with every step visible"
 arch=('x86_64')
@@ -19,7 +19,7 @@ options=('!strip' '!debug')
 install="${pkgname}.install"
 source=("aceround-apply-${pkgver}-amd64.deb::https://dl.aceround.app/apply/aceround-apply-${pkgver}-amd64.deb")
 noextract=("aceround-apply-${pkgver}-amd64.deb")
-sha256sums=('2ed5cab22183e43c6a7d8a2be6f95078a26b01584f141eebeb075e7455a73759')
+sha256sums=('470bdd4dae6a4ff2a76da42ead282b3eb63c1582dfbe3fa6597dd3f499d0aa7f')
 
 package() {
   cd "$srcdir"
