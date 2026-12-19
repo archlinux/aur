@@ -11,7 +11,7 @@ _basalt_models=all
 _prefix=/usr/lib/basalt
 
 pkgname=basalt-inference
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc='Local inference engine optimized for NVIDIA Blackwell (sm_120)'
 arch=(x86_64)
@@ -24,7 +24,7 @@ conflicts=(basalt-inference-git)
 install=basalt-inference.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         basalt-inference.service)
-sha256sums=('f4e063a2297a0a53051f456966b6353409496c1eb0dc5b8528dbcbb797a4757a'
+sha256sums=('15e2f3114362bf5127e1adbef4c054b7e954b01ea48f361939e24c2eb30b7aba'
             'fe5fd2d9ce5edc62f0fd85db012b515f37086b4d2fc68a29bc89d6f7c6f708ff')
 
 build() {
