@@ -79,9 +79,12 @@ prepare() {
     local src="OnAir-$pkgver"
     # 5.1 crash: ui2_shell modeList() builds std::string from tr(m.sub);
     # four built-in modes leave sub null, so guard it (the new UI aborts with
-    # "basic_string: construction from null is not valid").
-    sed -i 's/const std::string subFull = hid ? std::string() : std::string(tr(m.sub));/const std::string subFull = (hid || !m.sub) ? std::string() : std::string(tr(m.sub));/' "$src/app/ui/ui2_shell.cpp"
-    grep -qF 'const std::string subFull = (hid || !m.sub)' "$src/app/ui/ui2_shell.cpp" || return 1
+    # "basic_string: construction from null is not valid"). 5.3 rewrote the
+    # interface and removed that line, so only patch it when it is present.
+    if grep -qF 'const std::string subFull = hid ? std::string() : std::string(tr(m.sub));' "$src/app/ui/ui2_shell.cpp"; then
+        sed -i 's/const std::string subFull = hid ? std::string() : std::string(tr(m.sub));/const std::string subFull = (hid || !m.sub) ? std::string() : std::string(tr(m.sub));/' "$src/app/ui/ui2_shell.cpp"
+        grep -qF 'const std::string subFull = (hid || !m.sub)' "$src/app/ui/ui2_shell.cpp" || return 1
+    fi
     grep -rq 'install-udev-rules' "$src/app" "$src/core" --include='*.cpp' --include='*.h' || {
         echo 'onair: no dangling udev-script hints found, nothing to rewrite'
         return 0
