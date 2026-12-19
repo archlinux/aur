@@ -1,14 +1,13 @@
 pkgbase = buku
 	pkgdesc = Bookmark manager like a text-based mini-web
 	pkgver = 5.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/jarun/buku
 	arch = any
 	license = GPL3
 	makedepends = python-setuptools
 	makedepends = python-build
 	makedepends = python-installer
-	makedepends = python-wheel
 	depends = ca-certificates
 	depends = python-beautifulsoup4
 	depends = python-cryptography

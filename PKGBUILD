@@ -7,7 +7,7 @@
 
 pkgname=buku
 pkgver=5.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Bookmark manager like a text-based mini-web"
 arch=('any')
 url="https://github.com/jarun/buku"
@@ -18,9 +18,8 @@ depends=('ca-certificates'
   'python-html5lib'
   'python-urllib3')
 makedepends=('python-setuptools'
-  'python-build'
-  'python-installer'
-  'python-wheel')
+   'python-build'
+   'python-installer')
 optdepends=('wl-clipboard: to copy text in wayland'
   'xsel: to copy text in xorg'
   'xclip: to copy text in xorg')
