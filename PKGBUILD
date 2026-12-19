@@ -1,27 +1,29 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=svMisc
-_pkgver=1.4.3
+_pkgver=1.6.1
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
-pkgdesc="Miscellaneous Functions for 'SciViews::R'"
+pkgdesc="'SciViews::R' - Miscellaneous Functions"
 arch=(any)
 url="https://cran.r-project.org/package=$_pkgname"
 license=('GPL-2.0-only')
 depends=(
   r-cli
+  r-lifecycle
   r-rlang
 )
 optdepends=(
+  r-covr
   r-knitr
   r-rmarkdown
   r-spelling
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('e35aef4cb07d2dea8a51fc92fda3fbde')
-b2sums=('1d972aafa723b873c6dfa5715db6ac6a4798b906459b0c59e2b975f61c8340767ecd278448528412f1ab464fa7c65d90b475b90713d068d6271ce0ac460e7286')
+md5sums=('e51723fe574a649937bbada321ca7204')
+b2sums=('3e27fc4f99fcb32315ea050ef967fe011986874b83c5332561e1e1e70f4dd88ea927b16a88f81ddb433294df4ed918acb24a94d15689a1124c0d112b39a2da84')
 
 build() {
   mkdir build
