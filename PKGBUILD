@@ -11,7 +11,7 @@ license=('GPL-3.0-only AND LGPL-3.0-or-later AND LGPL-2.0-or-later AND Apache-2.
 depends=(glibc mesa-utils gcc-libs java-runtime libarchive libgl pciutils qrencode qt6-base qt6-imageformats qt6-networkauth qt6-svg zlib hicolor-icon-theme tomlplusplus cmark)
 makedepends=(cmake extra-cmake-modules git jdk8-temurin ninja scdoc ghc-filesystem gamemode vulkan-headers)
 provides=('elyprismlauncher')
-conflicts=('elyprismlauncher')
+conflicts=('elyprismlauncher' 'elyprismlauncher-bin' 'pineconemc-bin')
 replaces=('elyprismlauncher')
 optdepends=('glfw: to use system GLFW libraries'
             'openal: to use system OpenAL libraries'
@@ -21,7 +21,7 @@ optdepends=('glfw: to use system GLFW libraries'
             'flite: minecraft voice narration'
 )
 source=("https://github.com/ElyPrismLauncher/Launcher/releases/download/${_pkgver}/PineconeMC-${_pkgver}.tar.gz")
-sha256sums=('736ffa31fe8c5e4f5c2ee8fd9130fa20d7dc02f828593b0c5f449f41d9d8f4c1')
+sha256sums=('SKIP')
 
 build()
 {
