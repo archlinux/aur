@@ -1,7 +1,7 @@
 # Maintainer: sen
 
 pkgname=dualsensectl-gui
-pkgver=1.3
+pkgver=1.4
 pkgrel=1
 pkgdesc="Desktop GUI for dualsensectl: lightbar, LEDs, audio, adaptive triggers and Xbox 360 emulation for a PS5 DualSense"
 arch=('x86_64' 'aarch64')
@@ -23,7 +23,7 @@ depends=(
 )
 makedepends=('cargo' 'git')
 source=("$pkgname::git+$url.git#tag=v$pkgver")
-sha256sums=('9f9d424402ad0fdcad2bda7f56e4898d468863d3f5f4d60d17f0d314ddbe9b8e')
+sha256sums=('a67fca50142f838a98222c204bdb1051dd28b8b1908313d6ee0fc37dd33866bb')
 
 prepare() {
   cd "$pkgname"
