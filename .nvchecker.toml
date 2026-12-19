@@ -1,0 +1,5 @@
+[nameinator]
+source = 'github'
+github = 'mwiora/NAMEinator'
+use_max_tag = true
+prefix = 'v'

@@ -2,7 +2,7 @@
 
 pkgname=nameinator
 _pkgname=NAMEinator
-pkgver=0.0.6
+pkgver=0.1.0
 pkgrel=1
 pkgdesc='Open-source DNS benchmark utility - successor of namebench'
 arch=('x86_64')
@@ -11,7 +11,7 @@ license=('Apache')
 depends=('bind-tools')
 makedepends=('go' 'git')
 source=("https://github.com/mwiora/NAMEinator/archive/v${pkgver}/NAMEinator-${pkgver}.tar.gz")
-b2sums=('fc679222ca053b533dea74fa838416ef09bb51d56c52e7be7961c0c5e91c7bddb826f8fc8fe06e695a30b3c0f76144eb01afeb2084ff85cef9572fa4a8a28dfd')
+b2sums=('153993ef85daa3a565c44e8f8042a91d5a0335d0db1c55235a2d8021cbd1c3340e1e87e6aa50a6498f1ff9eef7ae8884818ebd4d387887d89d84189e3b63fab8')
 
 build() {
   cd ${_pkgname}-${pkgver}
