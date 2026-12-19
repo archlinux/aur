@@ -1,16 +1,17 @@
 # Maintainer: MCB-SMART-BOY <2720838051@qq.com>
 pkgname=mcbtodo
-pkgver=0.3.1
+pkgver=0.4.1
 pkgrel=1
 pkgdesc='Local-first task and workflow manager with terminal and desktop interfaces'
 arch=('x86_64' 'aarch64')
 url='https://github.com/MCB-SMART-BOY/mcbtodo'
 license=('Apache-2.0')
 depends=('glibc' 'gcc-libs' 'systemd' 'libxkbcommon' 'libxkbcommon-x11' 'fontconfig'
-         'freetype2' 'wayland' 'libxcb' 'libx11' 'vulkan-icd-loader' 'vulkan-driver')
+         'freetype2' 'noto-fonts' 'noto-fonts-cjk' 'wayland' 'libxcb' 'libx11'
+         'vulkan-icd-loader' 'vulkan-driver')
 makedepends=('cargo')
 source=("$pkgname-$pkgver-source.tar.gz::$url/releases/download/v$pkgver/mcbtodo-$pkgver-source.tar.gz")
-sha256sums=('f34757880cce325b67904d4a7b333c15e62475f2d0fbe4f570bfbbb1fb662f46')
+sha256sums=('bf43c58fc2d69f7ee2ae50bf686afdc75bb044d7ceb7d94ccc16a45804b5faef')
 
 build() {
   cd "$srcdir/mcbtodo-$pkgver"
