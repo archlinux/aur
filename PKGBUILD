@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=arcane-cli-bin
-pkgver=3.4.0
+pkgver=3.4.1
 pkgrel=1
 pkgdesc='Official command line interface for Arcane, modern Docker management (prebuilt)'
 arch=('x86_64' 'aarch64' 'armv7h' 'riscv64')
@@ -14,10 +14,10 @@ source_x86_64=("arcane-cli-${pkgver}-x86_64.tar.gz::${_release}/arcane-cli_linux
 source_aarch64=("arcane-cli-${pkgver}-aarch64.tar.gz::${_release}/arcane-cli_linux_arm64.tar.gz")
 source_armv7h=("arcane-cli-${pkgver}-armv7h.tar.gz::${_release}/arcane-cli_linux_armv7.tar.gz")
 source_riscv64=("arcane-cli-${pkgver}-riscv64.tar.gz::${_release}/arcane-cli_linux_riscv64.tar.gz")
-sha256sums_x86_64=('0aa4d57454e69d18f3c1f356ffa5fee358b555f2e2516bb18e3a3ab69a0848b4')
-sha256sums_aarch64=('940e3cee5011b2f48d4cdad8f78a3cc154a7443b17a3c9d34008ebe4eb5ffd8c')
-sha256sums_armv7h=('45a0724cc70eabf0cf059e30c9fe661328a593a13dc386623f80a976a2ba7428')
-sha256sums_riscv64=('a8932ebfe520eb767a8df3f421b4f8ed92d7a9fac66de051ba22c3306b745c4a')
+sha256sums_x86_64=('2405302614631d6aad73015135fdbb813080c3f0e101e5bb7e1c60834f634b80')
+sha256sums_aarch64=('3a91ba4f3a95dcacc6c218ff8267d44b69365542f969039cee39d36f33161966')
+sha256sums_armv7h=('2eb8ead29e022997521b00ce8217983bcd9fb6a56e961b1f4cdc87f48813ed53')
+sha256sums_riscv64=('aa6a0aa78eb6264d43b358b4f26ac4face4140b29951c39274420063298d8f7e')
 
 build() {
   for shell in bash fish zsh; do
