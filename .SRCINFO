@@ -1,6 +1,6 @@
 pkgbase = modrinth-enhanced-bin
 	pkgdesc = Modrinth App without ads or telemetry, with offline and Ely.by accounts and Linux fixes (upstream binary)
-	pkgver = 0.24.2
+	pkgver = 0.25.0
 	pkgrel = 1
 	url = https://github.com/Felitendo/Modrinth-Enhanced
 	arch = x86_64
@@ -25,13 +25,13 @@ pkgbase = modrinth-enhanced-bin
 	optdepends = xorg-xrandr: for older Minecraft versions
 	provides = modrinth-enhanced
 	conflicts = modrinth-enhanced
-	noextract = modrinth-enhanced-bin-0.24.2.deb
+	noextract = modrinth-enhanced-bin-0.25.0.deb
 	options = !strip
 	options = !debug
-	source = modrinth-enhanced-bin-0.24.2.deb::https://github.com/Felitendo/Modrinth-Enhanced/releases/download/v0.24.2/Modrinth.Enhanced_0.24.2_amd64.deb
+	source = modrinth-enhanced-bin-0.25.0.deb::https://github.com/Felitendo/Modrinth-Enhanced/releases/download/v0.25.0/Modrinth.Enhanced_0.25.0_amd64.deb
 	source = vblank-shim.c
 	source = modrinth-enhanced.sh
-	sha256sums = b04c22bd1acb90d05afe73507e0137d8ccc68017de9a10b79330811d4b668d18
+	sha256sums = 3e808e6d970b6cef10286b838cf607298066f7ab8767c8ee31af63312ae3691e
 	sha256sums = 0190921b8ff2fb1deec3209cba71c01541ca1f013e3ba41680f1636e185fd455
 	sha256sums = b24872f82645c52ee4804599cd678d138876fb193c754403fa9c5cf92bd745b9
 
