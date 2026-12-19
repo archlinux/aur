@@ -1,6 +1,6 @@
 pkgbase = librepaper
 	pkgdesc = A free collaborative writing, editing, and commenting platform
-	pkgver = 0.0.104
+	pkgver = 0.0.105
 	pkgrel = 1
 	url = https://github.com/LibrePaper/librepaper
 	arch = x86_64
@@ -26,7 +26,7 @@ pkgbase = librepaper
 	conflicts = librepaper-bin
 	options = !lto
 	options = !debug
-	source = librepaper-0.0.104.tar.gz::https://github.com/LibrePaper/librepaper/archive/v0.0.104.tar.gz
-	sha512sums = aba7967c1c7c320f32ed151fce5d71469edeefd5a2ca08e7e6a61fe7b7788828eecf686a99c4a058ca20dd6a34a137f8dfe49371d1de4d887901209fb524c8ae
+	source = librepaper-0.0.105.tar.gz::https://github.com/LibrePaper/librepaper/archive/v0.0.105.tar.gz
+	sha512sums = eb4a286c7ef5644104c1c4fa5e7c8c8a11a8d7ef4175e696c638c6de844a6cb91cb8c220c62c973b17cb2d5130cb6af9d39f1db394fcec0a483fa86d31a89b8d
 
 pkgname = librepaper
