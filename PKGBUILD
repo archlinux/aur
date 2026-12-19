@@ -2,7 +2,7 @@
 # Maintainer: Ryan Kes <alias+aur@ryankes.eu>
 
 pkgname='backup-git-repos-bin'
-pkgver=1.15.15
+pkgver=1.15.16
 pkgrel=1
 pkgdesc='Backs up every repository on a self-hosted GitLab or Forgejo instance, or a GitHub.com account, to a local, restorable copy.'
 url='https://github.com/alrayyes/backup-git-repos'
@@ -12,10 +12,10 @@ provides=('backup-git-repos')
 conflicts=('backup-git-repos')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/alrayyes/backup-git-repos/releases/download/v${pkgver}/backup-git-repos_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('74a18d927bb652ef9a25e980c7c3389212f0ada3867b018edfbe4b7d925483e2')
+sha256sums_aarch64=('0638628bc2cb6255258b626d008f45b70e9bfb6a6df1f54f1a123c2f65e98f5a')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/alrayyes/backup-git-repos/releases/download/v${pkgver}/backup-git-repos_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('a4094070a4d3c0b4b0e0e2f7d5658fec49534445c15fd4e8b16cf3b9117e0707')
+sha256sums_x86_64=('531397e4c8c2b8cf43780feec58cd5b6cd4f12609240e0ccd938a312f443532c')
 
 package() {
   install -Dm755 ./backup-git-repos "${pkgdir}/usr/bin/backup-git-repos"
