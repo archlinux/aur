@@ -1,7 +1,7 @@
 pkgbase = shotori
 	pkgdesc = Wayland-native screenshot tool with annotations, pins, long-capture, and on-device OCR
-	pkgver = 0.20.1
-	pkgrel = 2
+	pkgver = 0.21.0
+	pkgrel = 1
 	url = https://shotori.mengh04.top
 	arch = x86_64
 	arch = aarch64
@@ -10,6 +10,8 @@ pkgbase = shotori
 	makedepends = fontconfig
 	makedepends = freetype2
 	makedepends = pkgconf
+	depends = gtk4>=4.14
+	depends = gtk4-layer-shell
 	depends = gcc-libs
 	depends = glibc
 	depends = hicolor-icon-theme
@@ -21,7 +23,7 @@ pkgbase = shotori
 	optdepends = vulkan-driver: GPU rendering backend
 	optdepends = xdg-desktop-portal: native Save As file dialog
 	options = !lto
-	source = shotori-0.20.1.tar.gz::https://github.com/shotori-screenshot/shotori/archive/refs/tags/v0.20.1.tar.gz
-	sha256sums = 469782388c4e64f48e389763a1baaf4f00de94dfd27aa8b2db15ad49f0d9d0a3
+	source = shotori-0.21.0.tar.gz::https://github.com/shotori-screenshot/shotori/archive/refs/tags/v0.21.0.tar.gz
+	sha256sums = d4823d853233101a8b1b67725ebcdc4b6ab72bd92385555bac2601203fca459f
 
 pkgname = shotori
