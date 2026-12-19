@@ -1,7 +1,7 @@
 # Maintainer: hyperpuncher
 pkgname=darkline-bin
-pkgver=0.0.0.dev.288
-pkgrel=2
+pkgver=1.1.0
+pkgrel=1
 pkgdesc='Native PDF reader, editor, and CLI built in Rust'
 arch=('x86_64' 'aarch64')
 url='https://github.com/anomalyco/darkline'
@@ -20,13 +20,11 @@ optdepends=(
 )
 provides=("darkline=${pkgver}")
 conflicts=('darkline')
-options=('!debug')
-_pkgver="${pkgver/.dev./-dev-}"
-_checksums_url='https://anoma.ly/release/darkline/cli/dev/sha256sums'
-source_x86_64=("https://anoma.ly/release/darkline/files/baf17b1f0f57b760bc71230f8042dc60c7674e127f9c0c6be64e41e8e4abb503/darkline-${_pkgver}-linux-x64.tar.gz")
-source_aarch64=("https://anoma.ly/release/darkline/files/fe99fc975c010baf35e8b097857c8ef7873c943e9e6d0bbededd36858e77440f/darkline-${_pkgver}-linux-arm64.tar.gz")
-sha256sums_x86_64=('baf17b1f0f57b760bc71230f8042dc60c7674e127f9c0c6be64e41e8e4abb503')
-sha256sums_aarch64=('fe99fc975c010baf35e8b097857c8ef7873c943e9e6d0bbededd36858e77440f')
+options=('!strip' '!debug')
+source_x86_64=("${url}/releases/download/v${pkgver}/darkline-${pkgver}-linux-x64.tar.gz")
+source_aarch64=("${url}/releases/download/v${pkgver}/darkline-${pkgver}-linux-arm64.tar.gz")
+sha256sums_x86_64=('8f2e1c04f157dd8c1e441292ebc35bc361424d1b9cabf0662bbf9c9b038ffd4a')
+sha256sums_aarch64=('807416bda4db4bcea45a2b7f9d540b545a76e4e054a3ff8a7601c3da47fb98c9')
 
 package() {
 	install -Dm755 "${srcdir}/darkline" "${pkgdir}/usr/bin/darkline"
