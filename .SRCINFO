@@ -1,6 +1,6 @@
 pkgbase = dream-prompter
 	pkgdesc = AI-powered GIMP plugin for image generation and editing using multiple Replicate models
-	pkgver = 1.7.0
+	pkgver = 1.8.0
 	pkgrel = 1
 	url = https://github.com/zquestz/dream-prompter
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = dream-prompter
 	depends = python-replicate-git
 	provides = dream-prompter
 	conflicts = dream-prompter
-	source = dream-prompter-1.7.0.tar.gz::https://github.com/zquestz/dream-prompter/archive/refs/tags/1.7.0.tar.gz
-	sha256sums = ac7e5a760a75fa639d47ea37e43b90f1eeccbafaef3b8dcb957617abfe746ffc
+	source = dream-prompter-1.8.0.tar.gz::https://github.com/zquestz/dream-prompter/archive/refs/tags/1.8.0.tar.gz
+	sha256sums = 1951f41f6d0fb2cc92fa7a3438fe88486760ab6da98a46d3d2aaf3988c0aee6d
 
 pkgname = dream-prompter
