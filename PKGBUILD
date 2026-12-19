@@ -1,7 +1,7 @@
 # Maintainer: RiverOnVenus <aur@zhui.dev>
 
 pkgname=claude-cage-bin
-pkgver=0.2.5
+pkgver=0.2.6
 pkgrel=1
 pkgdesc='Isolated Claude development workspace with a local virtual machine'
 arch=('x86_64')
@@ -23,7 +23,7 @@ optdepends=(
 provides=("claude-cage=$pkgver")
 conflicts=('claude-cage')
 source=("Cage-${pkgver}-linux-amd64.deb::${url}/releases/download/v${pkgver}/Cage-${pkgver}-linux-amd64.deb")
-sha256sums=('cef4dfef2b5e34e96ad37c34ee9002faf3ad62d705391f63c5c6bb3a09b43e44')
+sha256sums=('8cb2378c99e4a3be851ae0fd3aa1e9529aabeb153d8f07b28759bf8fdbb75d87')
 
 prepare() {
   bsdtar -xf "Cage-${pkgver}-linux-amd64.deb" -C "$srcdir" 'data.tar.*'
