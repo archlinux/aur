@@ -1,0 +1,26 @@
+pkgbase = kwebbol-bin
+	pkgdesc = A desktop client for WhatsApp (release binary)
+	pkgver = 0.1.0alpha8
+	pkgrel = 1
+	url = https://github.com/remcostoeten/kwebbol
+	arch = x86_64
+	license = LicenseRef-unknown
+	depends = alsa-lib
+	depends = dbus
+	depends = gcc-libs
+	depends = glibc
+	depends = libxcb
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = vulkan-icd-loader
+	depends = wayland
+	optdepends = org.freedesktop.secrets: keeps the database key, such as gnome-keyring or kwallet
+	optdepends = ffmpeg: voice notes, sending videos and GIFs, and the camera test
+	provides = kwebbol
+	conflicts = kwebbol
+	options = !strip
+	options = !debug
+	source_x86_64 = kwebbol-0.1.0-alpha.8-linux-x64.tar.gz::https://github.com/remcostoeten/kwebbol/releases/download/v0.1.0-alpha.8/kwebbol-0.1.0-alpha.8-linux-x64.tar.gz
+	sha256sums_x86_64 = 76514d7843ed246384a261f8d1a878e78e3643e0f1ea44d9d5dbc5583a94c25d
+
+pkgname = kwebbol-bin
