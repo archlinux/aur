@@ -1,0 +1,68 @@
+--- a/src/shared/appUpdater.js
++++ b/src/shared/appUpdater.js
+@@ -58,7 +58,7 @@
+       : { supported: true, reason: '' };
+   }
+   if (platform === 'linux') {
+-    return env?.APPIMAGE ? { supported: true, reason: '' } : { supported: false, reason: 'linux-not-appimage' };
++    return { supported: false, reason: 'linux-package-managed' };
+   }
+   return { supported: false, reason: 'unsupported-platform' };
+ }
+--- a/src/electron/main.js
++++ b/src/electron/main.js
+@@ -7610,7 +7610,7 @@
+ }
+
+ async function checkAppUpdateProvider() {
+-  if (!app.isPackaged) return checkLatestRelease(app.getVersion());
++  if (!app.isPackaged || process.platform === 'linux') return checkLatestRelease(app.getVersion());
+   const checkedAt = new Date().toISOString();
+   configureNativeAppUpdater();
+   const result = await autoUpdater.checkForUpdates();
+@@ -7887,6 +7887,7 @@
+ }
+
+ async function installDownloadedAppUpdate() {
++  if (!appUpdateInstallSupport({ isPackaged: app.isPackaged }).supported) return deriveAppUpdateState();
+   // The other half of the same rule. Refusing new operations during the install
+   // only holds the boundary if nothing was already running when it started, and a
+   // check begun a moment earlier would still be reporting on the shared event.
+--- a/src/electron/renderer/appUpdatePresentation.js
++++ b/src/electron/renderer/appUpdatePresentation.js
+@@ -8,7 +8,8 @@
+   const UNSUPPORTED_DESCRIPTION_KEYS = {
+     unpackaged: 'settings.appUpdate.automaticUnsupportedUnpackaged',
+     'windows-portable': 'settings.appUpdate.automaticUnsupportedWindowsPortable',
+-    'linux-not-appimage': 'settings.appUpdate.automaticUnsupportedLinux'
++    'linux-not-appimage': 'settings.appUpdate.automaticUnsupportedLinux',
++    'linux-package-managed': 'settings.appUpdate.packageManaged'
+   };
+
+   function automaticAppUpdateControlState({
+--- a/src/electron/renderer/i18n.js
++++ b/src/electron/renderer/i18n.js
+@@ -2812,6 +2812,7 @@
+       'settings.appUpdate.automaticUnsupportedUnpackaged': 'Automatic downloads are available in packaged builds.',
+       'settings.appUpdate.automaticUnsupportedWindowsPortable': "Automatic downloads aren't available in the portable build. Use View release to update manually.",
+       'settings.appUpdate.automaticUnsupportedLinux': 'Automatic downloads require the AppImage build.',
++      'settings.appUpdate.packageManaged': 'Update Token Monitor through your system package manager.',
+       'settings.appUpdate.latest': 'Latest',
+       'settings.appUpdate.check': 'Check for updates',
+       'settings.appUpdate.close': 'Close',
+@@ -5723,6 +5724,7 @@
+       'settings.appUpdate.automaticUnsupportedUnpackaged': '自動下載僅適用於已封裝版本。',
+       'settings.appUpdate.automaticUnsupportedWindowsPortable': 'Portable 版本不支援自動下載，請透過「查看 release」手動更新。',
+       'settings.appUpdate.automaticUnsupportedLinux': '自動下載需要使用 AppImage 版本。',
++      'settings.appUpdate.packageManaged': '請使用系統套件管理員更新 Token Monitor。',
+       'settings.appUpdate.latest': '最新版本',
+       'settings.appUpdate.check': '檢查更新',
+       'settings.appUpdate.close': '關閉',
+@@ -8634,6 +8636,7 @@
+       'settings.appUpdate.automaticUnsupportedUnpackaged': '自动下载仅适用于已打包版本。',
+       'settings.appUpdate.automaticUnsupportedWindowsPortable': 'Portable 版本不支持自动下载，请通过“查看 release”手动更新。',
+       'settings.appUpdate.automaticUnsupportedLinux': '自动下载需要使用 AppImage 版本。',
++      'settings.appUpdate.packageManaged': '请使用系统包管理器更新 Token Monitor。',
+       'settings.appUpdate.latest': '最新版本',
+       'settings.appUpdate.check': '检查更新',
+       'settings.appUpdate.close': '关闭',
