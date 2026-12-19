@@ -1,16 +1,23 @@
 # Maintainer: Rotko Networks <noc@rotko.net>
 pkgname=warlok-bin
-pkgver=0.9.8
+pkgver=0.9.9
 pkgrel=1
-pkgdesc="Free multiplayer arena brawler: knock warlocks into the lava (WC3 Warlocks spirit, free party rave theme)"
+pkgdesc="Free 240Hz+ native multiplayer arena brawler: knock warlocks into the lava (pure-Rust wgpu Vulkan/OpenGL)"
 arch=('x86_64')
 url="https://warlok.xyz"
 license=('LicenseRef-proprietary')
 provides=('warlok')
 conflicts=('warlok')
-depends=('webkit2gtk-4.1' 'gtk3' 'libsoup3' 'hicolor-icon-theme')
+depends=('alsa-lib' 'vulkan-icd-loader' 'hicolor-icon-theme')
+optdepends=(
+    'vulkan-radeon: AMD Vulkan driver'
+    'vulkan-intel: Intel Vulkan driver'
+    'nvidia-utils: NVIDIA Vulkan driver'
+    'mesa: OpenGL fallback'
+)
+options=('!debug')
 source=("warlok-linux-x64-$pkgver.tar.gz::https://github.com/rotkonetworks/warlok-releases/releases/download/desktop-v$pkgver/warlok-linux-x64.tar.gz")
-sha256sums=('11ed7ff859c35dc53ac61620234dc1b2da2581b818339e6d41f84e3068c5cbd3')
+sha256sums=('107c6f51b42818b83df5cd9c94d59e0780b681bea20170adb04e15fcdeca0556')
 
 package() {
     install -Dm755 "$srcdir/warlok/warlok" "$pkgdir/usr/bin/warlok"
@@ -26,6 +33,6 @@ Icon=warlok
 Terminal=false
 Categories=Game;ActionGame;
 Keywords=warlock;arena;brawler;moba;dota;rave;
-StartupWMClass=warlok-app
+StartupWMClass=warlok
 DESKTOP
 }
