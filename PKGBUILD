@@ -1,6 +1,6 @@
 # Maintainer: eDEX-OS <edex-de@github.com>
 pkgname=edex-de
-pkgver=4.7.3
+pkgver=4.7.4
 pkgrel=1
 pkgdesc="eDEX-DE — sci-fi desktop shell for Hyprland (Rust + wgpu); installs as a session next to your desktop"
 arch=('x86_64')
@@ -37,11 +37,13 @@ depends=(
     'slurp'
     'playerctl'
     'libnotify'
+    'tor'
+    'nftables'
+    'acl'
 )
 makedepends=('rust' 'cargo' 'git' 'librsvg' 'pkgconf' 'vulkan-headers' 'cmake' 'clang')
 optdepends=(
     'tailscale: Tailscale controls in the privacy panel'
-    'tor: Tor modes in the privacy panel'
     'lyrebird: obfs4 bridges'
     'snowflake-pt-client: Snowflake bridges'
     'fprintd: fingerprint enrolment and login'
@@ -65,7 +67,7 @@ options=('!lto')
 install=edex-de.install
 backup=('etc/edex-greeter/greeter.toml')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/eDEX-OS/eDEX-DE/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('e58d1ec1608101aa3f05353d448949ea33f224561ca809c833fc8592bdb806ff')
+sha256sums=('dcf3b76e351ea1515b8b71d99f945de8d4b03ee2369a2ddc65a4989fdbfeaf42')
 
 build() {
     cd "eDEX-DE-${pkgver}"
@@ -115,4 +117,11 @@ package() {
     install -Dm644 docs/architecture.md "$pkgdir/usr/share/doc/$pkgname/architecture.md"
     install -Dm644 docs/ipc.md "$pkgdir/usr/share/doc/$pkgname/ipc.md"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    # Tor modes: eDEX's own tor instance, the mode/bridge helpers (pkexec, polkit rule for wheel)
+    # and the transparent-mode firewall template.
+    install -Dm755 -t "$pkgdir/usr/bin" packaging/tor/edex-tor-mode packaging/tor/edex-tor-bridges
+    install -Dm644 -t "$pkgdir/usr/share/edex-de/tor" packaging/tor/torrc packaging/tor/transparent.nft packaging/tor/snowflake-bridges.conf
+    install -Dm644 -t "$pkgdir/usr/lib/systemd/system" packaging/tor/edex-tor.service packaging/tor/edex-tor-mode.service
+    install -Dm644 packaging/tor/edex-de-tor.tmpfiles "$pkgdir/usr/lib/tmpfiles.d/edex-de-tor.conf"
+    install -Dm644 packaging/tor/50-edex-de-tor.rules "$pkgdir/usr/share/polkit-1/rules.d/50-edex-de-tor.rules"
 }
