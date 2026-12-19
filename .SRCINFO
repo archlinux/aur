@@ -1,6 +1,6 @@
 pkgbase = gitcraft-bin
 	pkgdesc = A graphical Git client (prebuilt release)
-	pkgver = 0.1.77
+	pkgver = 0.1.78
 	pkgrel = 1
 	url = https://github.com/ThyMystifiedSky/GitCraft
 	arch = x86_64
@@ -22,13 +22,13 @@ pkgbase = gitcraft-bin
 	optdepends = vulkan-icd-loader: Vulkan rendering (requires a compatible Vulkan driver)
 	optdepends = xdg-desktop-portal: desktop integration and native file dialogs
 	optdepends = xdg-utils: open links in the default browser
-	provides = gitcraft=0.1.77
+	provides = gitcraft=0.1.78
 	conflicts = gitcraft
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/ThyMystifiedSky/GitCraft/releases/download/v0.1.77/git-craft-0.1.77-1.x86_64.rpm
-	sha256sums_x86_64 = 158762f810d609f276ed1c145b80799bcb779570b9acc7d022ef18e6a977678f
-	source_aarch64 = https://github.com/ThyMystifiedSky/GitCraft/releases/download/v0.1.77/git-craft-0.1.77-1.aarch64.rpm
-	sha256sums_aarch64 = 6f51e62d538a2bdd568da780ff7029a49d3b007a6db01fdce906f6056bdebe0e
+	source_x86_64 = https://github.com/ThyMystifiedSky/GitCraft/releases/download/v0.1.78/git-craft-0.1.78-1.x86_64.rpm
+	sha256sums_x86_64 = 2297c292f7dc70066fd202447876a3b059471b2dad76dda348831e4b890bf19d
+	source_aarch64 = https://github.com/ThyMystifiedSky/GitCraft/releases/download/v0.1.78/git-craft-0.1.78-1.aarch64.rpm
+	sha256sums_aarch64 = b936248ad2ef3e45fb787573e2b4a876b51c68eddf8e0054bc25ae22a33d7715
 
 pkgname = gitcraft-bin
