@@ -5,7 +5,7 @@ pkgname=todesk-bin
 _pkgname=${pkgname%-bin}
 _binaryname=ToDesk
 pkgver=5.2.5.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Remote control and team work"
 arch=('x86_64' 'aarch64')
 url="https://www.todesk.com/"
@@ -59,31 +59,7 @@ package() {
   cd ${srcdir}/build/
 
   # binary wrapper
-  # 上游 deb 自带的 wrapper 写死 GDK_BACKEND=x11。Wayland 会话下 ToDesk（GTK3）走 XWayland 时，
-  # 主界面元素状态变化（按钮背景变色等）会白闪 —— KWin 6.8 + Intel 核显的合成路径会贴出
-  # 尚未绘制完成的 buffer。改成运行时判断：Wayland 会话走原生 Wayland，X11 会话保持上游默认。
-  install -dm755 "${pkgdir}/usr/bin"
-  cat > "${pkgdir}/usr/bin/${_pkgname}" <<'WRAPPER_EOF'
-#!/bin/bash
-# ToDesk 启动器：按当前会话类型选择 GDK 后端
-#   wayland -> 原生 Wayland，绕开 XWayland 合成导致的主界面闪烁
-#   x11     -> 保持上游默认行为
-export TODESK_PACK_NAME=todesk
-export LIBVA_DRIVER_NAME=iHD
-export LIBVA_DRIVERS_PATH=/opt/todesk/bin
-
-case "${XDG_SESSION_TYPE:-}" in
-  wayland) _gdk_backend=wayland ;;
-  x11)     _gdk_backend=x11 ;;
-  *) if [ -n "${WAYLAND_DISPLAY:-}" ]; then _gdk_backend=wayland
-     else _gdk_backend=x11; fi ;;
-esac
-export GDK_BACKEND="${_gdk_backend}"
-unset _gdk_backend
-
-exec /opt/todesk/bin/ToDesk "$@"
-WRAPPER_EOF
-  chmod 755 "${pkgdir}/usr/bin/${_pkgname}"
+  install -Dm755 usr/local/bin/${_pkgname} -t ${pkgdir}/usr/bin/
 
   # binary & scripts
   install -Dm755 opt/${_pkgname}/bin/${_binaryname}{,_Service,_Session} -t ${pkgdir}/opt/${_pkgname}/bin
