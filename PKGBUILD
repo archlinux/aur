@@ -1,7 +1,7 @@
 # Maintainer: Sqrilizz <https://github.com/Sqrilizz>
 
 pkgname=frm-rs
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Fast, safe multi-threaded rm replacement for Linux"
 arch=(x86_64)
