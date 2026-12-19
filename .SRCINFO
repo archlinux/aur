@@ -1,6 +1,6 @@
 pkgbase = hpd-handheld-power-daemon
 	pkgdesc = Linux system daemon for handheld PCs: TDP, charge, profile, fan (ROG Ally family)
-	pkgver = 3.3.2
+	pkgver = 3.3.3
 	pkgrel = 1
 	url = https://github.com/CiroDev-Git/hpd-handheld-power-daemon
 	install = hpd.install
@@ -16,7 +16,7 @@ pkgbase = hpd-handheld-power-daemon
 	conflicts = power-profiles-daemon
 	options = !debug
 	backup = etc/hpd/config.toml.example
-	source = hpd-handheld-power-daemon-3.3.2.tar.gz::https://github.com/CiroDev-Git/hpd-handheld-power-daemon/archive/v3.3.2.tar.gz
-	sha256sums = abcab675e195229cf27f7fc2de00f8a49ff00ce74da4369aafa0ad2939bfba48
+	source = hpd-handheld-power-daemon-3.3.3.tar.gz::https://github.com/CiroDev-Git/hpd-handheld-power-daemon/archive/v3.3.3.tar.gz
+	sha256sums = a19a63164b264ccc38b2ec41969cd4d3d4d8ae31bdac9e8ab7155235d30a6dd8
 
 pkgname = hpd-handheld-power-daemon
