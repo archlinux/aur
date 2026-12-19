@@ -1,0 +1,4 @@
+[dvdoc-git]
+source = "git"
+git = "https://github.com/mward25/dvdocs.git"
+prefix = "v"
