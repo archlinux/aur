@@ -1,13 +1,13 @@
 # Maintainer: Scott Harrison <scott.aur@scottrix.co.uk>
 #
 pkgname=immichfs
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Fuse filesystem for immich"
 arch=('x86_64')
 url="https://codeberg.org/scottrix/immichfs"
 license=('MIT')
-depends=('python' 'python-fusepy')
+depends=('python' 'python-fusepy' 'python-requests')
 source=("git+https://codeberg.org/scottrix/immichfs.git#tag=$pkgver")
 sha256sums=('SKIP')
 
