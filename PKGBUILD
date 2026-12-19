@@ -7,10 +7,11 @@ arch=('x86_64')
 url="https://codeberg.org/DNS-OARC/dnsjit"
 license=('GPL-3.0-or-later')
 depends=(
-    'gcc-libs'
     'glibc'
     'gnutls'
+    # not linked, but installed header dnsjit/core/channel.h includes <ck_ring.h>
     'libck'
+    'libgcc'
     'libpcap'
     'lmdb'
     'luajit'
@@ -20,7 +21,6 @@ depends=(
     'zstd'
     )
 makedepends=(
-    'autoconf'
     'git'
     )
 provides=("${pkgname%-git}")
