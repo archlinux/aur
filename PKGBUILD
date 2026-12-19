@@ -2,7 +2,7 @@
 
 _pkgname=playontv
 pkgname=${_pkgname}-git
-pkgver=0.9.9.2.r44.g0000000
+pkgver=1.1.0.1.r65.g8919ec9
 pkgrel=1
 pkgdesc="10-foot TV launcher built in Lazarus/FPC (Qt6) with remote, built-in gamepad mouse, and PWA support"
 arch=('x86_64' 'aarch64')
@@ -48,12 +48,75 @@ build() {
   [ -z "${_appver}" ] && _appver="${pkgver}"
   printf "const\n  APP_VERSION = '%s';\n  GITHUB_REPO = 'nightranger73/PlayOnTV';\n" "${_appver}" > version.inc
   mkdir -p "${srcdir}/lazconfig"
-  lazbuild -B \
+
+  if ! lazbuild -B \
     --lazarusdir=/usr/lib/lazarus \
     --primary-config-path="${srcdir}/lazconfig" \
     --widgetset=qt6 \
     --build-mode=Release \
-    PlayOnTV.lpi
+    PlayOnTV.lpi; then
+    echo "Prebuilt LCL/Qt6 units in /usr/lib/lazarus are out of sync with FPC ($(fpc -iV)); rebuilding Lazarus LCL packages locally..."
+    local _target _lazlocal _entry _base
+    _target="$(fpc -iTP)-$(fpc -iTO)"
+    _lazlocal="${srcdir}/lazarus-local"
+    rm -rf "${_lazlocal}" "${srcdir}/lazconfig-local"
+    mkdir -p "${_lazlocal}/components" "${srcdir}/lazconfig-local"
+
+    for _entry in /usr/lib/lazarus/*; do
+      _base="${_entry##*/}"
+      case "${_base}" in
+        packager|components|lcl) ;;
+        *) ln -s "${_entry}" "${_lazlocal}/${_base}" ;;
+      esac
+    done
+    for _entry in /usr/lib/lazarus/components/*; do
+      _base="${_entry##*/}"
+      case "${_base}" in
+        lazutils|freetype) cp -a "${_entry}" "${_lazlocal}/components/${_base}" ;;
+        *) ln -s "${_entry}" "${_lazlocal}/components/${_base}" ;;
+      esac
+    done
+    cp -a /usr/lib/lazarus/packager "${_lazlocal}/packager"
+    cp -a /usr/lib/lazarus/lcl "${_lazlocal}/lcl"
+    chmod -R u+w "${_lazlocal}/packager" "${_lazlocal}/components/lazutils" "${_lazlocal}/lcl"
+    if [ -d "${_lazlocal}/components/freetype" ]; then
+      chmod -R u+w "${_lazlocal}/components/freetype"
+    fi
+
+    if [ -f "${_lazlocal}/packager/registration/fcl.lpk" ]; then
+      rm -rf "${_lazlocal}/packager/units/${_target}"/*
+      lazbuild -B --lazarusdir="${_lazlocal}" --primary-config-path="${srcdir}/lazconfig-local" --widgetset=qt6 "${_lazlocal}/packager/registration/fcl.lpk"
+    fi
+    if [ -f "${_lazlocal}/components/lazutils/lazutils.lpk" ]; then
+      rm -rf "${_lazlocal}/components/lazutils/lib/${_target}"/*
+      lazbuild -B --lazarusdir="${_lazlocal}" --primary-config-path="${srcdir}/lazconfig-local" --widgetset=qt6 "${_lazlocal}/components/lazutils/lazutils.lpk"
+    fi
+    if [ -f "${_lazlocal}/components/freetype/freetypelaz.lpk" ] || [ -f "${_lazlocal}/components/freetype/lazfreetype.lpk" ]; then
+      rm -rf "${_lazlocal}/components/freetype/lib/${_target}"/*
+      if [ -f "${_lazlocal}/components/freetype/freetypelaz.lpk" ]; then
+        lazbuild -B --lazarusdir="${_lazlocal}" --primary-config-path="${srcdir}/lazconfig-local" --widgetset=qt6 "${_lazlocal}/components/freetype/freetypelaz.lpk"
+      fi
+      if [ -f "${_lazlocal}/components/freetype/lazfreetype.lpk" ]; then
+        lazbuild -B --lazarusdir="${_lazlocal}" --primary-config-path="${srcdir}/lazconfig-local" --widgetset=qt6 "${_lazlocal}/components/freetype/lazfreetype.lpk"
+      fi
+    fi
+    if [ -f "${_lazlocal}/lcl/lclbase.lpk" ]; then
+      rm -f "${_lazlocal}/lcl/units/${_target}"/*.ppu "${_lazlocal}/lcl/units/${_target}"/*.o "${_lazlocal}/lcl/units/${_target}"/*.compiled
+      lazbuild -B --lazarusdir="${_lazlocal}" --primary-config-path="${srcdir}/lazconfig-local" --widgetset=qt6 "${_lazlocal}/lcl/lclbase.lpk"
+    fi
+    if [ -f "${_lazlocal}/lcl/interfaces/lcl.lpk" ]; then
+      rm -rf "${_lazlocal}/lcl/units/${_target}/qt6"/*
+      lazbuild -B --lazarusdir="${_lazlocal}" --primary-config-path="${srcdir}/lazconfig-local" --widgetset=qt6 "${_lazlocal}/lcl/interfaces/lcl.lpk"
+    fi
+
+    rm -rf "lib/${_target}"
+    lazbuild -B \
+      --lazarusdir="${_lazlocal}" \
+      --primary-config-path="${srcdir}/lazconfig-local" \
+      --widgetset=qt6 \
+      --build-mode=Release \
+      PlayOnTV.lpi
+  fi
 }
 
 package() {
