@@ -3,7 +3,7 @@
 _pkgauthor=jpillora
 _pkgname=chisel
 pkgname=${_pkgname}-bin
-pkgver=1.13.0
+pkgver=1.13.1
 pkgrel=1
 pkgdesc='A fast TCP/UDP tunnel over HTTP'
 url="https://github.com/${_pkgauthor}/${_pkgname}"
@@ -24,10 +24,10 @@ source_i686=("${_pkgname}-${arch[1]}-${pkgver}.gz::${url}/releases/download/v${p
 source_aarch64=("${_pkgname}-${arch[2]}-${pkgver}.gz::${url}/releases/download/v${pkgver}/${_pkgname}_${pkgver}_linux_${_barch[2]}.gz")
 
 sha256sums=('445b61eeea1445c155ad63e1c47b1abfa80a922f2f133577f19c12bf9582c0ff'
-            '95df2e9dcd7bd3584cead15caf8405b52320a60997faab1170e0aaf247e77a08')
-sha256sums_x86_64=('902a38e824bfb4d4e428faa45607a9b71fc74ff28bf1392cf8121650061c6971')
-sha256sums_i686=('cdc1898d91f9762ab5ed4d27be4d40a32cc1f4d0a36177ae4665113007b1422d')
-sha256sums_aarch64=('a23daaa1635741f8ef56a44e0506abcdf97251c03bb42433241bbb6c549814e4')
+            '2713633fe114fbb8e4ca946802f63ee4a2574ed1893c1b50d4850da1ceec215a')
+sha256sums_x86_64=('7bf37f8e577d702eecf8c479d56a8aef14f75a34e46d0c91f5072dca47be4c61')
+sha256sums_i686=('e6915be329c70f7815cb9c8124ca30d5497d08cf63d1a7d18ee2a307e71cb404')
+sha256sums_aarch64=('6b820301588e7ba20929d9305a687cd8a960ba6fd087dcdf4c9616d2c995bc6b')
 
 
 package() {
