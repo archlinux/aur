@@ -1,0 +1,39 @@
+pkgbase = tonewood
+	pkgdesc = Headless PipeWire audio effects engine and controller
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/coxackie/tonewood
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = ladspa
+	makedepends = glib2>=2.80
+	makedepends = gtk4>=1:4.18
+	makedepends = libadwaita>=1:1.7
+	makedepends = cairo
+	makedepends = pango
+	depends = glibc
+	depends = libpipewire>=1:1.6.8
+	depends = pipewire>=1:1.6.8
+	depends = pipewire-audio>=1:1.6.8
+	depends = libsndfile
+	depends = wireplumber>=0.5.17
+	source = https://github.com/coxackie/tonewood/releases/download/0.1.0/tonewood-0.1.0.tar.gz
+	sha256sums = 3bb38c11bf72cf0eaf2baf2066514a9b313e8713ba62117be423fd2541254205
+
+pkgname = tonewood
+	optdepends = systemd: Start at Login and optional System Output supervision
+	conflicts = tonewood-git
+
+pkgname = tonewood-gtk
+	pkgdesc = GTK client and optional GNOME Shell top-bar controls for Tonewood
+	depends = tonewood=0.1.0-1
+	depends = glibc
+	depends = libgcc
+	depends = glib2>=2.80
+	depends = gtk4>=1:4.18
+	depends = libadwaita>=1:1.7
+	depends = cairo
+	depends = pango
+	depends = hicolor-icon-theme
+	optdepends = gnome-shell: top-bar controls for GNOME Shell 51
+	conflicts = tonewood-gtk-git
