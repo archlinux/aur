@@ -1,4 +1,4 @@
-# Maintainer: Wabuo <Spam [.] Wabuo [at] GoogleMail [.] Com>
+# Maintainer: Wabuo <6383080+Wabuo@users.noreply.github.com>
 # Contributor: zxp19821005 <zxp19821005 at 163 dot com>
 pkgname=bar-lobby-git
 ### ↓↓↓ This needs to be set manually, the correct version will be displayed during build, update manually if needed!
