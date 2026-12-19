@@ -1,7 +1,7 @@
 pkgname=uefictl-bin
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
-pkgdesc="Show UEFI settings as they appear in the firmware setup menu (upstream binary)"
+pkgdesc="Show the motherboard firmware (UEFI or legacy BIOS) settings as the setup menu shows them (binary release)"
 arch=('x86_64')
 url="https://github.com/madmoh/uefictl"
 license=('MIT')
@@ -13,7 +13,7 @@ source=(
   "uefictl-${pkgver}-x86_64::${url}/releases/download/v${pkgver}/uefictl"
   "uefictl-${pkgver}-LICENSE::https://raw.githubusercontent.com/madmoh/uefictl/v${pkgver}/LICENSE"
 )
-sha256sums=('d7c32cd7cb1fe2d2db6d61632886c454f433d913159d11192c48118991e0c223'
+sha256sums=('e9b82499b95a9a4e816d45434a3e1c054ea0e612e62d5151d6251be5e538cd06'
             'b0d856406ae0cccdb779efae1b2ce46db8ee5b7e5e889b314d494c847a85a731')
 
 package() {
