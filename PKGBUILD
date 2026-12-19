@@ -19,6 +19,7 @@ url=${_ghurl}
 
 license=('MIT')
 
+depends=('git')
 provides=("${_appname}")
 conflicts=("${pkgname%-bin}")
 

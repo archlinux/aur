@@ -5,6 +5,7 @@ pkgbase = gitnibble-bin
 	url = https://github.com/programmersd21/gitnibble
 	arch = x86_64
 	license = MIT
+	depends = git
 	provides = gitnibble
 	conflicts = gitnibble
 	options = !strip
