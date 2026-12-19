@@ -1,0 +1,17 @@
+pkgbase = lbfgspp
+	pkgdesc = Header-only C++ library for L-BFGS and box-constrained optimization
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://github.com/yixuan/LBFGSpp
+	arch = any
+	license = MIT
+	makedepends = cmake
+	depends = eigen>=3.0
+	source = LBFGSpp-0.4.0.tar.gz::https://github.com/yixuan/LBFGSpp/archive/refs/tags/v0.4.0.tar.gz
+	source = cmake-checks.patch
+	source = eigen5.patch
+	sha256sums = 39c4aaebd8b94ccdc98191d51913a31cddd618cc0869d99f07a4b6da83ca6254
+	sha256sums = ea0e5fa5e6f55407fa9cb83425509c32d691f2cfe58ffcf021b753e34b5f68b6
+	sha256sums = 292a0e68d3c653e41f11ba7e5c1c11f7101b81c9f86c45688260fc82510612f0
+
+pkgname = lbfgspp

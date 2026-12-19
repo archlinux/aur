@@ -1,0 +1,31 @@
+Eigen 5 keeps the Eigen3 CMake target but rejects a requested major version of 3.
+Discover that target without a major-version request and retain the >=3.0 check.
+Apply the same rule to installed consumers.
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -38,7 +38,10 @@
+ # | FIND EXTERNAL LIBRARIES |
+ # + ----------------------- +
+ 
+-find_package(Eigen3 3.0 REQUIRED)
++find_package(Eigen3 REQUIRED)
++if(Eigen3_VERSION VERSION_LESS 3.0)
++  message(FATAL_ERROR "LBFGSpp requires Eigen >= 3.0")
++endif()
+ target_link_libraries(lbfgspp INTERFACE Eigen3::Eigen)
+ message("-- Eigen3 version: " ${EIGEN3_VERSION_STRING})
+ 
+--- a/config.cmake.in
++++ b/config.cmake.in
+@@ -1,6 +1,9 @@
+ # Dependencies
+ include(CMakeFindDependencyMacro)
+ 
+-find_dependency(Eigen3 3.0 REQUIRED)
++find_dependency(Eigen3 REQUIRED)
++if(Eigen3_VERSION VERSION_LESS 3.0)
++  message(FATAL_ERROR "LBFGSpp requires Eigen >= 3.0")
++endif()
+ 
+ include(${CMAKE_CURRENT_LIST_DIR}/lbfgspp-targets.cmake)
