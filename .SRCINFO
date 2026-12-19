@@ -1,7 +1,7 @@
 pkgbase = sshportal
 	pkgdesc = Transparent SSH bastion daemon
-	pkgver = 1.31.4
-	pkgrel = 2
+	pkgver = 1.31.7
+	pkgrel = 1
 	url = https://github.com/alterway/sshportal
 	arch = x86_64
 	arch = armv7h
@@ -9,10 +9,10 @@ pkgbase = sshportal
 	license = Apache-2.0
 	makedepends = go
 	depends = glibc
-	source = sshportal-1.31.4.tar.gz::https://github.com/alterway/sshportal/archive/v1.31.4.tar.gz
+	source = sshportal-1.31.7.tar.gz::https://github.com/alterway/sshportal/archive/v1.31.7.tar.gz
 	source = sshportal.service
 	source = sshportal.confd
-	sha256sums = afbdd6c938aaafd488b97ef52733c7f853d8d5ae27776b3def2692aa388fba03
+	sha256sums = 9ba05efd7556442ae44870dd1f6bbf99b5aca16dc017c22269911f10be6e55c4
 	sha256sums = bd5294d5d810491e15d7010e26128a415f0c0ce6e88f162f24efe4df5e3d0380
 	sha256sums = ebe1be4e1e6911a154e0e0f2b1e289b20260774dbab9186c067e2ad11dfc86d0
 
