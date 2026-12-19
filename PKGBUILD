@@ -2,7 +2,7 @@
 
 pkgname=ddc-controls-git
 _pkgname=ddc-controls
-pkgver=0.1.0_r7_g2ab4ebf
+pkgver=0.1.1_r0_g996899d
 pkgrel=1
 pkgdesc='GTK3 monitor control panel for DDC/CI (libddcci) and backlights, with a waybar module (git version)'
 arch=('x86_64' 'aarch64')
