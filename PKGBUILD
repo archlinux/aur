@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=zeron-bin
-pkgver=0.3.32
+pkgver=0.3.33
 pkgrel=1
 pkgdesc="A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents"
 arch=('x86_64' 'aarch64')
@@ -22,8 +22,8 @@ options=('!strip' '!debug')
 
 source_x86_64=("zeron-${pkgver}-linux-x86_64.tar.gz::https://github.com/zeronsh/zeron/releases/download/v${pkgver}/zeron-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("zeron-${pkgver}-linux-aarch64.tar.gz::https://github.com/zeronsh/zeron/releases/download/v${pkgver}/zeron-${pkgver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('a448d032a72ccea2bb1f4fb98c6872793f8ec2c3c055b67990aedbdd3e0c1b1d')
-sha256sums_aarch64=('4b4b1d0c52893fdce3b680d7585ebbe6ea4cf850e64134256b3cf53ee046e9ba')
+sha256sums_x86_64=('194dc8c78fb9ee39e6836bc484d2e7209b63c585febee0ef3d3ed5ba81f7e8a2')
+sha256sums_aarch64=('27c363d385ae08833e70a805ffd126a0e42f02223cd15d36d455791c7f93b011')
 
 package() {
     local _appdir="zeron-${pkgver}-linux-${CARCH}"
