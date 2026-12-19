@@ -1,6 +1,6 @@
 pkgbase = dnsjit-git
 	pkgdesc = Engine for capturing, parsing and replaying DNS
-	pkgver = 1.5.1.r1.eadc4ad
+	pkgver = 1.7.0.r0.cce6a7d
 	pkgrel = 1
 	url = https://codeberg.org/DNS-OARC/dnsjit
 	arch = x86_64
