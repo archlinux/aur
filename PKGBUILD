@@ -1,7 +1,7 @@
 # Maintainer: Yakov Till <yakov.till@gmail.com>
 
 pkgname=bladebro
-pkgver=4.9.2
+pkgver=4.9.3
 pkgrel=1
 pkgdesc='Agentic browser driver for AI: five MCP tools over a real Chromium session'
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ optdepends=(
 conflicts=('bladebro-bin')
 
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('25e69839abf633da86be702ff3f4e7edd79f2a0f75b91f93b999cb889758187c')
+sha256sums=('c7be5f261a9589ea40295063d8ada963abfaa67f907ae46418396bf1179bb2a5')
 
 latestver() {
   gh api repos/dondai44423/bladebro/releases/latest --jq .tag_name |

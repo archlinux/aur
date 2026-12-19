@@ -1,6 +1,6 @@
 pkgbase = bladebro
 	pkgdesc = Agentic browser driver for AI: five MCP tools over a real Chromium session
-	pkgver = 4.9.2
+	pkgver = 4.9.3
 	pkgrel = 1
 	url = https://github.com/dondai44423/bladebro
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = bladebro
 	optdepends = xvfb: virtual display for hosts without one
 	optdepends = xfwm4: window manager, so a headful Xvfb session has frame extents
 	conflicts = bladebro-bin
-	source = bladebro-4.9.2.tar.gz::https://github.com/dondai44423/bladebro/archive/refs/tags/v4.9.2.tar.gz
-	sha256sums = 25e69839abf633da86be702ff3f4e7edd79f2a0f75b91f93b999cb889758187c
+	source = bladebro-4.9.3.tar.gz::https://github.com/dondai44423/bladebro/archive/refs/tags/v4.9.3.tar.gz
+	sha256sums = c7be5f261a9589ea40295063d8ada963abfaa67f907ae46418396bf1179bb2a5
 
 pkgname = bladebro
