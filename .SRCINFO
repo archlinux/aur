@@ -1,7 +1,7 @@
 pkgbase = vcvrack-valley
 	pkgdesc = Valley VCV Rack modules
 	pkgver = 2.4.5
-	pkgrel = 1
+	pkgrel = 2
 	url = https://valleyaudio.github.io
 	arch = aarch64
 	arch = x86_64
@@ -10,6 +10,7 @@ pkgbase = vcvrack-valley
 	license = GPL-3.0-or-later
 	makedepends = git
 	makedepends = simde
+	makedepends = xxd
 	makedepends = zstd
 	depends = gcc-libs
 	depends = vcvrack
