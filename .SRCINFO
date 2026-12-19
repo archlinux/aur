@@ -1,6 +1,6 @@
 pkgbase = hpd-handheld-power-daemon-bin
 	pkgdesc = Linux system daemon for handheld PCs: TDP, charge, profile, fan (prebuilt x86_64)
-	pkgver = 3.3.1
+	pkgver = 3.3.2
 	pkgrel = 1
 	url = https://github.com/CiroDev-Git/hpd-handheld-power-daemon
 	install = hpd.install
@@ -9,13 +9,13 @@ pkgbase = hpd-handheld-power-daemon-bin
 	depends = dbus
 	depends = polkit
 	depends = systemd
-	provides = hpd-handheld-power-daemon=3.3.1
+	provides = hpd-handheld-power-daemon=3.3.2
 	conflicts = hpd-handheld-power-daemon
 	conflicts = power-profiles-daemon
 	options = !strip
 	options = !debug
 	backup = etc/hpd/config.toml.example
-	source = hpd-handheld-power-daemon-bin-3.3.1.tar.gz::https://github.com/CiroDev-Git/hpd-handheld-power-daemon/releases/download/v3.3.1/hpd-3.3.1-x86_64-linux.tar.gz
-	sha256sums = 566f005128070db1ba4d35a235badf5e84e1fcbc5e5fd8d4ea74ccec3a801a22
+	source = hpd-handheld-power-daemon-bin-3.3.2.tar.gz::https://github.com/CiroDev-Git/hpd-handheld-power-daemon/releases/download/v3.3.2/hpd-3.3.2-x86_64-linux.tar.gz
+	sha256sums = 1da65cdda389e057598b7a432b8df0c10f5e88579e65885f5095933fc865deac
 
 pkgname = hpd-handheld-power-daemon-bin
