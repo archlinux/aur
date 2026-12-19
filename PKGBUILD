@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=manyacg-bin
-pkgver=1.25.1
+pkgver=1.27.0
 pkgrel=1
 pkgdesc="Collect, organize and share anime artworks"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/krau/Ma
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/manyacg-v${pkgver}-linux-amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/manyacg-v${pkgver}-linux-arm64.tar.gz")
 sha256sums=('8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef')
-sha256sums_x86_64=('1b043bf3e96a9ca26260d8e8e8548ca7cba0ad8f8989f46553a6c9ca8a9a4138')
-sha256sums_aarch64=('b6891a48d4503e61066713fb0e5c64ac345f72587b13a938934eae82216ef6b5')
+sha256sums_x86_64=('299fe5c925a6e7acf7ea2b3e5696cd3526421c09e608aa7438ba54028f16fefb')
+sha256sums_aarch64=('d33a44f3c324e7ac16e35aa90587fa4dde64079033bf7543053d6b76f5c858d1')
 
 package() {
   install -Dm755 "manyacg" "${pkgdir}/usr/bin/manyacg"
