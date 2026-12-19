@@ -9,7 +9,7 @@ const {execFileSync} = require('node:child_process');
 const application = path.resolve(process.argv[2]);
 const rules = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
 const main = fs.readFileSync(path.join(application, 'src/main.js'));
-const expected = 'e6a5720cd07e800e76e217f7a28990f0f79fb2a53042730d7b48caf5c6a191a7';
+const expected = '81a6d4cea92c84d3d8e96073b6ba9bdf62127d06b2aeb6f0d032a6613958edd2';
 if (createHash('sha256').update(main).digest('hex') !== expected) {
   throw new Error('The upstream main bundle changed. Review the ast-grep rules.');
 }

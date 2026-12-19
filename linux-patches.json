@@ -4,112 +4,112 @@
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "function Ir() { $$$BODY }"},
-    "fix": "function Ir() { return require(\"./linux.cjs\").logFile(); }"
+    "rule": {"pattern": "function Xr() { $$$BODY }"},
+    "fix": "function Xr() { return require(\"./linux.cjs\").logFile(); }"
   },
   {
     "id": "linux-crash-directory",
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "function cO($$$ARGS) { $$$BODY }"},
-    "fix": "function cO($$$ARGS) { return require(\"./linux.cjs\").crashDir(); }"
+    "rule": {"pattern": "function qx($$$ARGS) { $$$BODY }"},
+    "fix": "function qx($$$ARGS) { return require(\"./linux.cjs\").crashDir(); }"
   },
   {
     "id": "linux-start-helper",
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "function yO($CALLBACK) { $$$BODY }"},
-    "fix": "function yO($CALLBACK) { wo = $CALLBACK; Nr = true; require(\"./linux.cjs\").start(TG, Z, g); }"
+    "rule": {"pattern": "function eP($CALLBACK) { $$$BODY }"},
+    "fix": "function eP($CALLBACK) { Jo = $CALLBACK; eo = true; require(\"./linux.cjs\").start(MV, oe, v); }"
   },
   {
     "id": "linux-send-helper",
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "function dn($MESSAGE) { $$$BODY }"},
-    "fix": "function dn($MESSAGE) { return require(\"./linux.cjs\").send($MESSAGE); }"
+    "rule": {"pattern": "function yn($MESSAGE) { $$$BODY }"},
+    "fix": "function yn($MESSAGE) { return require(\"./linux.cjs\").send($MESSAGE); }"
   },
   {
     "id": "linux-stop-helper",
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "function nf() { $$$BODY }"},
-    "fix": "function nf() { require(\"./linux.cjs\").stop(); Nr = false; }"
+    "rule": {"pattern": "function Hf() { $$$BODY }"},
+    "fix": "function Hf() { require(\"./linux.cjs\").stop(); eo = false; }"
   },
   {
     "id": "linux-check-updates",
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "async function Qw($$$ARGS) { $$$BODY }"},
-    "fix": "async function Qw($$$ARGS) { return require(\"./linux.cjs\").updates(); }"
+    "rule": {"pattern": "async function yE($$$ARGS) { $$$BODY }"},
+    "fix": "async function yE($$$ARGS) { return require(\"./linux.cjs\").updates(); }"
   },
   {
     "id": "linux-install-updates",
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "async function Zw($$$ARGS) { $$$BODY }"},
-    "fix": "async function Zw($$$ARGS) { return require(\"./linux.cjs\").updates(); }"
+    "rule": {"pattern": "async function _E($$$ARGS) { $$$BODY }"},
+    "fix": "async function _E($$$ARGS) { return require(\"./linux.cjs\").updates(); }"
   },
   {
     "id": "linux-disable-update-timer",
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "function ou($$$ARGS) { $$$BODY }"},
-    "fix": "function ou($$$ARGS) {}"
+    "rule": {"pattern": "function Gu($$$ARGS) { $$$BODY }"},
+    "fix": "function Gu($$$ARGS) {}"
   },
   {
     "id": "linux-disable-update-notifications",
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "function uk($$$ARGS) { $$$BODY }"},
-    "fix": "function uk($$$ARGS) {}"
+    "rule": {"pattern": "function eD($$$ARGS) { $$$BODY }"},
+    "fix": "function eD($$$ARGS) {}"
   },
   {
     "id": "linux-disable-staged-update",
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "function Ds() { $$$BODY }"},
-    "fix": "function Ds() { return null; }"
+    "rule": {"pattern": "function ua() { $$$BODY }"},
+    "fix": "function ua() { return null; }"
   },
   {
     "id": "linux-autostart-status",
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "async function nx() { $$$BODY }"},
-    "fix": "async function nx() { return require(\"./linux.cjs\").autostartStatus(); }"
+    "rule": {"pattern": "async function jP() { $$$BODY }"},
+    "fix": "async function jP() { return require(\"./linux.cjs\").autostartStatus(); }"
   },
   {
     "id": "linux-location-status",
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "async function Mg() { $$$BODY }"},
-    "fix": "async function Mg() { return false; }"
+    "rule": {"pattern": "async function Bm() { $$$BODY }"},
+    "fix": "async function Bm() { return false; }"
   },
   {
     "id": "linux-reserved-shortcuts",
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "function pb() { $$$BODY }"},
-    "fix": "function pb() { return []; }"
+    "rule": {"pattern": "function DE() { $$$BODY }"},
+    "fix": "function DE() { return []; }"
   },
   {
     "id": "linux-shortcut-validation",
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "function Xk($$$ARGS) { $$$BODY }"},
-    "fix": "function Xk($$$ARGS) { return false; }"
+    "rule": {"pattern": "function GD($$$ARGS) { $$$BODY }"},
+    "fix": "function GD($$$ARGS) { return false; }"
   },
   {
     "id": "linux-default-shortcut-config",
@@ -124,8 +124,8 @@
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "function Qk() { $$$BODY }"},
-    "fix": "function Qk() { return \"Ctrl+Alt+G\"; }"
+    "rule": {"pattern": "function VD() { $$$BODY }"},
+    "fix": "function VD() { return \"Ctrl+Alt+G\"; }"
   },
   {
     "id": "linux-desktop-identity",
@@ -140,7 +140,7 @@
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": {"context": "let $DISABLED = x === \"dev\" && !Yd()", "selector": "variable_declarator"}},
+    "rule": {"pattern": {"context": "let $DISABLED = x === \"dev\" && !Df()", "selector": "variable_declarator"}},
     "fix": "$DISABLED = true"
   },
   {
@@ -148,7 +148,7 @@
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "$WINDOW.webContents.send(\"settings:open-at-login-status\", {enabled: $ENABLED, blocked: uf() && !$ENABLED})"},
+    "rule": {"pattern": "$WINDOW.webContents.send(\"settings:open-at-login-status\", {enabled: $ENABLED, blocked: Yf() && !$ENABLED})"},
     "fix": "$WINDOW.webContents.send(\"settings:open-at-login-status\", {enabled: $ENABLED, blocked: false})"
   },
   {
@@ -158,41 +158,41 @@
     "metadata": {"expectedMatches": "1"},
     "rule": {
       "pattern": "$WINDOW.on(\"close\", $EVENT => { $$$BODY })",
-      "inside": {"pattern": "function iS() { $$$INIT }", "stopBy": "end"}
+      "inside": {"pattern": "function Tf() { $$$INIT }", "stopBy": "end"}
     },
-    "fix": "$WINDOW.on(\"close\", $EVENT => { if (require(\"./linux.cjs\").closeToTray($EVENT)) { Ld(); lc(); return; } $$$BODY })"
+    "fix": "$WINDOW.on(\"close\", $EVENT => { if (require(\"./linux.cjs\").closeToTray($EVENT)) { bf(); Kc(); return; } $$$BODY })"
   },
   {
     "id": "linux-stc-inject",
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "async function c1($TEXT, $TARGET) { $$$BODY }"},
-    "fix": "async function c1($TEXT, $TARGET) { if (!$TEXT) return true; let n = pe(); if (!n) return false; if ($TARGET && !zR($TARGET)) return false; return fY(n, $TEXT); }"
+    "rule": {"pattern": "async function tB($TEXT, $TARGET) { $$$BODY }"},
+    "fix": "async function tB($TEXT, $TARGET) { if (!$TEXT) return true; let n = Ee(); if (!n) return false; if ($TARGET && !u0($TARGET)) return false; return jX(n, $TEXT); }"
   },
   {
     "id": "linux-open-settings",
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "async function Si($KIND) { $$$BODY }"},
-    "fix": "async function Si($KIND) { return require(\"./linux.cjs\").openSettings($KIND); }"
+    "rule": {"pattern": "async function Mi($KIND) { $$$BODY }"},
+    "fix": "async function Mi($KIND) { return require(\"./linux.cjs\").openSettings($KIND); }"
   },
   {
     "id": "linux-display-capture-consent",
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "async function uH($DECISION, $WC) { $$$BODY }"},
-    "fix": "async function uH($DECISION, $WC) { if (require(\"./linux.cjs\").allowDisplayCapture($DECISION)) return; $$$BODY }"
+    "rule": {"pattern": "async function lG($DECISION, $WC) { $$$BODY }"},
+    "fix": "async function lG($DECISION, $WC) { if (require(\"./linux.cjs\").allowDisplayCapture($DECISION)) return; $$$BODY }"
   },
   {
     "id": "linux-display-media-handler",
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "function sH($REQ, $CB) { $$$BODY }"},
-    "fix": "function sH($REQ, $CB) { return require(\"./linux.cjs\").handleDisplayMedia($REQ, $CB, gs(iH($REQ.frame))); }"
+    "rule": {"pattern": "function rG($REQ, $CB) { $$$BODY }"},
+    "fix": "function rG($REQ, $CB) { return require(\"./linux.cjs\").handleDisplayMedia($REQ, $CB, js(tG($REQ.frame))); }"
   },
   {
     "id": "linux-display-media-system-picker",
@@ -200,26 +200,26 @@
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "2"},
     "rule": {
-      "pattern": "$SESSION?.setDisplayMediaRequestHandler(($REQ, $CB) => { sH($REQ, $CB) })",
-      "inside": {"pattern": "function dH($$$ARGS) { $$$BODY }", "stopBy": "end"}
+      "pattern": "$SESSION?.setDisplayMediaRequestHandler(($REQ, $CB) => { rG($REQ, $CB) })",
+      "inside": {"pattern": "function cG($$$ARGS) { $$$BODY }", "stopBy": "end"}
     },
-    "fix": "$SESSION?.setDisplayMediaRequestHandler(($REQ, $CB) => { sH($REQ, $CB) }, { useSystemPicker: true })"
+    "fix": "$SESSION?.setDisplayMediaRequestHandler(($REQ, $CB) => { rG($REQ, $CB) }, { useSystemPicker: true })"
   },
   {
     "id": "linux-list-window-sources",
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "async function z7() { $$$BODY }"},
-    "fix": "async function z7() { return require(\"./linux.cjs\").listWindowSources(); }"
+    "rule": {"pattern": "async function EQ() { $$$BODY }"},
+    "fix": "async function EQ() { return require(\"./linux.cjs\").listWindowSources(); }"
   },
   {
     "id": "linux-capture-window-source",
     "language": "JavaScript",
     "files": ["src/main.js"],
     "metadata": {"expectedMatches": "1"},
-    "rule": {"pattern": "async function j7($ID) { $$$BODY }"},
-    "fix": "async function j7($ID) { return require(\"./linux.cjs\").captureWindowSource($ID); }"
+    "rule": {"pattern": "async function RQ($ID) { $$$BODY }"},
+    "fix": "async function RQ($ID) { return require(\"./linux.cjs\").captureWindowSource($ID); }"
   },
   {
     "id": "linux-package-metadata",
@@ -235,7 +235,7 @@
         {"has": {"pattern": {"context": "{\"license\": \"$LICENSE\"}", "selector": "pair"}, "stopBy": "end"}}
       ]
     },
-    "fix": "{\n  \"name\": \"$NAME\",\n  \"version\": \"1.27.4\",\n  \"description\": \"Google Gemini desktop client with Linux integration\",\n  \"main\": \"$MAIN\",\n  \"private\": true,\n  \"author\": \"$AUTHOR\",\n  \"license\": \"$LICENSE\",\n  \"desktopName\": \"com.google.Gemini.desktop\",\n  \"productName\": \"Gemini\"\n}"
+    "fix": "{\n  \"name\": \"$NAME\",\n  \"version\": \"1.29.2\",\n  \"description\": \"Google Gemini desktop client with Linux integration\",\n  \"main\": \"$MAIN\",\n  \"private\": true,\n  \"author\": \"$AUTHOR\",\n  \"license\": \"$LICENSE\",\n  \"desktopName\": \"com.google.Gemini.desktop\",\n  \"productName\": \"Gemini\"\n}"
   },
   {
     "id": "linux-narrow-settings-layout",
