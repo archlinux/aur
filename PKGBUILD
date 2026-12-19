@@ -1,7 +1,7 @@
 # Maintainer: MCB-SMART-BOY <2720838051@qq.com>
 pkgname=meros-evidence-index
 pkgver=0.3.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Index Markdown evidence, inspect backlinks and recover local Meros index snapshots'
 arch=('x86_64' 'aarch64')
 url='https://github.com/MCB-SMART-BOY/meros'
@@ -13,11 +13,13 @@ sha256sums=('60ad5218de6728b772460ce320b1e793c14c7da8e7f6a6387953bfa574c9e7aa')
 
 build() {
   cd "meros-$pkgver/tools/evidence-index"
+  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir/meros-$pkgver=/usr/src/meros-$pkgver"
   cargo build --release --locked --target-dir target
 }
 
 check() {
   cd "meros-$pkgver/tools/evidence-index"
+  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir/meros-$pkgver=/usr/src/meros-$pkgver"
   cargo test --release --locked --target-dir target
 }
 

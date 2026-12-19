@@ -1,7 +1,7 @@
 pkgbase = meros-evidence-index
 	pkgdesc = Index Markdown evidence, inspect backlinks and recover local Meros index snapshots
 	pkgver = 0.3.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/MCB-SMART-BOY/meros
 	arch = x86_64
 	arch = aarch64
