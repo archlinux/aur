@@ -3,12 +3,12 @@
 _pkgname=ducksforducks
 pkgname=$_pkgname-git
 pkgver=r10.35a11da
-pkgrel=1
+pkgrel=2
 pkgdesc='Ducks for Ducks is a simple proxy service to geeksforgeeks.org'
 url='https://git.private.coffee/PrivateCoffee/ducksforducks'
 arch=('any')
 makedepends=('git')
-depends=('gunicorn')
+depends=('gunicorn' 'python-flask' 'python-beautifulsoup4')
 provides=($_pkgname)
 conflicts=($_pkgname)
 source=(
