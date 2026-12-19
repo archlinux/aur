@@ -3,12 +3,12 @@
 # Contributor: puleiya <ninettristan@gmail.com>
 pkgname=zedpro
 pkgver=2026.3.6
-pkgrel=1
+pkgrel=2
 pkgdesc="Zed! Encrypted containers manager"
 arch=("x86_64")
 url="http://www.primx.eu"
 license=("Prim'X")
-depends=("libxslt" "qt5-base" "hicolor-icon-theme" "libldap-2.5")
+depends=("libxml2-legacy" "libxslt" "qt5-base" "hicolor-icon-theme" "libldap-2.5")
 makedepends=("unzip")
 conflicts=("zedfree")
 options=("!strip" "!emptydirs")
