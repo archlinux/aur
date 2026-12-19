@@ -1,7 +1,7 @@
 # Maintainer: Satyam Jha <satyam_jha at zohomail dot in>
 
 pkgname=oinkoin-bin
-pkgver=1.20.0
+pkgver=1.22.0
 pkgrel=1
 pkgdesc="An offline Privacy focused expense tracker"
 arch=('x86_64')
@@ -11,9 +11,9 @@ depends=('sqlite' 'gtk3' 'glib2')
 options=('!strip')
 provides=('oinkoin')
 conflicts=('oinkoin')
-_appimage="piggybank-1.20.0+8168-linux.AppImage"
+_appimage="piggybank-1.22.0+8170-linux.AppImage"
 source=("${_appimage}::${url}/releases/download/${pkgver}/${_appimage}")
-sha256sums=('fc5654d27b1609f9c6f3bf5879dc3d5b9ea1dd29af44c962d614e3276852e238')
+sha256sums=('c8025dadf278564c28db96315da5392545d3af40999809c4507fbbf5463caf97')
 
 prepare() {
     chmod +x "${_appimage}"
