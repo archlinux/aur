@@ -1,6 +1,6 @@
 pkgbase = stress_solver
 	pkgdesc = Structural analysis solver for CIVILSOFT Plus .DAT files.
-	pkgver = 1.0.0
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/bokic/stress
 	arch = x86_64
@@ -10,10 +10,11 @@ pkgbase = stress_solver
 	arch = aarch64
 	license = MIT
 	makedepends = cmake
+	makedepends = ninja
 	makedepends = gcc
 	depends = glibc
 	options = !debug
-	source = stress_solver-1.0.0.tar.gz::https://github.com/bokic/stress_solver/archive/refs/tags/1.0.0.tar.gz
-	sha512sums = 26c60496c7ab9914e16af6e9a105dc2d4432f20515b7189dd80b6e0218a91dbc25cd983d2d0a0f04ca3ed145129523abaf8b0385fcd003e8eed61a3cd89e0166
+	source = stress_solver-1.1.0.tar.gz::https://github.com/bokic/stress_solver/archive/refs/tags/1.1.0.tar.gz
+	sha512sums = ab9ea7a0c401b0eae259a4aaa6907bb0ab4c70eb83d5eec7fb6f356ec8868c3081d9b15b6e625a95b2682e18caa97b25e20716014a88d7f6bc11e79070659b32
 
 pkgname = stress_solver
