@@ -1,0 +1,30 @@
+# Stop daemons of the old version so the next command starts the new one.
+# A daemon run by the systemd user unit is restarted instead, because
+# `screepy quit` would leave the unit stopped (Restart=on-failure).
+_screepy_stop_daemons() {
+  local sock run uid user display bus
+  for sock in /run/user/*/screepy-*.sock; do
+    [ -S "$sock" ] || continue
+    run=${sock%/*}
+    uid=${run##*/}
+    user=$(getent passwd "$uid" | cut -d: -f1)
+    [ -n "$user" ] || continue
+    display=${sock##*/screepy-}
+    display=${display%.sock}
+    bus="unix:path=$run/bus"
+    if [ -S "$run/bus" ] && runuser -u "$user" -- env XDG_RUNTIME_DIR="$run" \
+        DBUS_SESSION_BUS_ADDRESS="$bus" \
+        systemctl --user -q is-active screepy.service 2>/dev/null; then
+      runuser -u "$user" -- env XDG_RUNTIME_DIR="$run" \
+        DBUS_SESSION_BUS_ADDRESS="$bus" \
+        systemctl --user restart screepy.service >/dev/null 2>&1 || true
+    else
+      runuser -u "$user" -- env XDG_RUNTIME_DIR="$run" WAYLAND_DISPLAY="$display" \
+        timeout 10 /usr/bin/screepy quit >/dev/null 2>&1 || true
+    fi
+  done
+}
+
+post_upgrade() {
+  _screepy_stop_daemons
+}

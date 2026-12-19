@@ -1,8 +1,9 @@
 pkgbase = screepy
 	pkgdesc = Screenshot, screen recording, OCR and QR tool for Hyprland, Sway and other layer-shell Wayland compositors
 	pkgver = 0.1.18
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/erencanucarr/screepy
+	install = screepy.install
 	arch = x86_64
 	arch = aarch64
 	license = MIT

@@ -2,7 +2,7 @@
 
 pkgname=screepy
 pkgver=0.1.18
-pkgrel=1
+pkgrel=2
 pkgdesc="Screenshot, screen recording, OCR and QR tool for Hyprland, Sway and other layer-shell Wayland compositors"
 arch=('x86_64' 'aarch64')
 url="https://github.com/erencanucarr/screepy"
@@ -38,6 +38,7 @@ optdepends=(
   'xdg-desktop-portal-kde: screenshots on KDE Plasma'
 )
 options=('!lto')
+install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
 sha256sums=('e0df189ff44c78592f41bd3c6c7c2c4519d68596bc95ee0b954a0062dea17ea6')
 
