@@ -4,7 +4,7 @@
 # URL: https://github.com/wergosam/Pachul
 
 pkgname=pachul
-pkgver=2.4.1
+pkgver=2.4.2
 pkgrel=2
 pkgdesc="A modern, graphical Pacman/AUR front end for Arch Linux built with GTK4 and libadwaita"
 arch=('any')
@@ -35,7 +35,7 @@ source=(
     "io.github.wergosam.pachul.desktop"
     "io.github.wergosam.pachul-tray.desktop"
 )
-sha256sums=('7d030b1b8825ca3b6f2fc805079f974e2817709c6de93f7ba8c24a39eed6cdc1'
+sha256sums=('c56a832026d7c9f2edb368b595aee1acb6ae7a52fe4d348b5d941eb46a1ee632'
             '393ef45d284abe15a1def6dfbf8ad4b403b28687a3956898afa08ffcc648eb7a'
             'd314b53774132b2f9cbe2f5ad410831e326854970e4505d7b7b8e22f6b74d1b5')
 # The two .desktop files are local files: they must sit next to this PKGBUILD
