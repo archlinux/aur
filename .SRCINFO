@@ -1,0 +1,23 @@
+pkgbase = python-pymicro-wakeword
+	pkgdesc = Streaming microWakeWord detection
+	pkgver = 2.5.0
+	pkgrel = 1
+	url = https://github.com/OHF-Voice/pymicro-wakeword
+	arch = any
+	license = Apache-2.0
+	checkdepends = python-pytest
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	depends = python
+	depends = python-numpy
+	depends = python-tensorflow
+	depends = python-pymicro-features>=2
+	depends = python-pymicro-features<3
+	source = python-pymicro-wakeword-2.5.0.tar.gz::https://github.com/OHF-Voice/pymicro-wakeword/archive/refs/tags/v2.5.0.tar.gz
+	source = tensorflow_backend.py
+	sha256sums = dc6d3b79bb580603b8ef7d10dcae7ebdd337976077e6edc84151fe10c40db4ed
+	sha256sums = 60eef4d05ae609c3b65c9b7ebe60376f1421349f5d2f0b38866a472c0dbb6c2c
+
+pkgname = python-pymicro-wakeword
