@@ -21,6 +21,9 @@ makedepends=(
   'python-setuptools>=61.0.0'
   'git'
 )
+optdepends=(
+  'python-netifaces>=0.10.4: Server module'
+)
 source=("git+$url#tag=$pkgver")
 b2sums=('3c7c107e6d3102f0ecd51ae980b4c1b47184c84150160efd338a2dcfbd3d9f368592db821fa34bfbe5fd0c15c6f24443d46c541a9f74ccd616fe81442d49edc4')
 
