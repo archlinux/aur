@@ -1,6 +1,6 @@
 # Maintainer: Sandwich <sandwich@archworks.co>
 pkgname=mautrix-teams
-pkgver=34.1
+pkgver=34.2
 pkgrel=1
 pkgdesc="A Matrix-Microsoft Teams puppeting bridge"
 arch=('x86_64' 'aarch64')
@@ -17,7 +17,7 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         'mautrix-teams.tmpfiles')
 # sha256sums are recomputed by updpkgsums in the Publish AUR workflow before
 # the PKGBUILD is pushed to AUR; the committed values are intentionally SKIP.
-sha256sums=('340d63d7947ff54f137684731a13f131018da786b03065f47013b263dc85b81b'
+sha256sums=('a20a6d7255c097d5c79d246eb6280fcc56f47c6ae63e16452e67eaa865a05ecf'
             'aacb178c68e066e344a66a852fac5ee0bddb4ba5c28d3fe12dd5b3a38926444f'
             '06455386eb56393054ae9b467ebe9d78026d0e92d07e58040e6afd7ffaf0a0ba'
             '17c329e362b7caa7670f063461324db6f625b98043bad82b6c2db7544a37802c')
