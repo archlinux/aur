@@ -1,10 +1,10 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
 # Created with assistance from DeepSeek V4.1 Flash.
 pkgname=vykar-gui-bin
-pkgver=0.30.0
-pkgrel=2
+pkgver=0.31.0
+pkgrel=1
 pkgdesc="Desktop GUI for Vykar backup — Slint-based, with system tray and scheduled backups"
-arch=('x86_64' 'aarch64')
+arch=('x86_64')
 options=('!debug')
 url="https://github.com/borgbase/vykar"
 license=('GPL-3.0-only')
@@ -14,10 +14,10 @@ license=('GPL-3.0-only')
 depends=('fontconfig' 'freetype2' 'libgcc' 'libstdc++' 'glibc')
 provides=('vykar-gui')
 conflicts=('vykar-gui')
-source_x86_64=("vykar-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/borgbase/vykar/releases/download/v${pkgver}/vykar-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('1660d8e31e104ed302c13f7c4de602ec2bb0c1fe65c2dd861b129c2f648b3a80')
-source_aarch64=("vykar-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz::https://github.com/borgbase/vykar/releases/download/v${pkgver}/vykar-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_aarch64=('b32a20a74ab04c19f44ca9cc42f0d17bd9c73440b45dbb5a8fed5fea5c3d5bc4')
+# 0.31.0 ships the GUI in a separate asset (vykar-gui-...) and only for x86_64;
+# the generic vykar-v... archives now contain only the CLI and server.
+source=("vykar-gui-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz::https://github.com/borgbase/vykar/releases/download/v${pkgver}/vykar-gui-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
+sha256sums=('8c5c23bdd3fe4d979150cd5b6758446d009e5c6083f6e7ab866996089dac7de7')
 
 package() {
     cd "$srcdir"
