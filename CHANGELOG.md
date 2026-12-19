@@ -9,7 +9,7 @@ If this project saves you or your company time, consider [sponsoring](https://gi
 
 <!-- ## [Unreleased] -->
 
-## [2.28.1] - 2026-12-18
+## [2.28.2] - 2026-12-18
 
 ### Fixed
 - Disabling and stopping a service makes it disappear from the filtered list
