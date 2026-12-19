@@ -1,13 +1,15 @@
 # Maintainer: mengh04 <mengh04@users.noreply.github.com>
 pkgname=shotori-git
 _pkgname=shotori
-pkgver=0.20.1.r0.g8ba541f
+pkgver=0.21.0.r0.g7046a43
 pkgrel=1
 pkgdesc="Wayland-native screenshot tool with annotations, pins, long-capture, and on-device OCR (git)"
 arch=('x86_64' 'aarch64')
 url="https://shotori.mengh04.top"
 license=('MIT')
 depends=(
+    'gtk4>=4.14'
+    'gtk4-layer-shell'
     'gcc-libs'
     'glibc'
     'hicolor-icon-theme'
