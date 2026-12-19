@@ -1,0 +1,21 @@
+pkgbase = python-pyspike
+	pkgdesc = Spike train synchrony and distance metrics
+	pkgver = 0.9.0
+	pkgrel = 1
+	url = https://github.com/mariomulansky/PySpike
+	arch = x86_64
+	license = BSD-2-Clause
+	checkdepends = python-pytest
+	checkdepends = python-scipy
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	makedepends = cython
+	depends = python
+	depends = python-numpy
+	depends = glibc
+	source = python-pyspike-0.9.0.tar.gz::https://github.com/mariomulansky/PySpike/archive/refs/tags/v0.9.0.tar.gz
+	sha256sums = 9531c3aa4bb648a517d440724341ebce4baabc582af6b80c72b35b30ef6dc3fb
+
+pkgname = python-pyspike
