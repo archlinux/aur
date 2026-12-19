@@ -5,7 +5,7 @@
 # Contributor: Christoph Bayer <chrbayer@criby.de>
 
 pkgname=android-sdk-platform-tools-bin
-pkgver=37.0.1
+pkgver=37.0.4
 pkgrel=1
 pkgdesc="Android platform tools (binary from Google)"
 arch=("x86_64")
@@ -19,7 +19,7 @@ source=(
     "LICENSE"
 )
 sha1sums=(
-    "477254aa5f903c15cf51001717bdf347fb6b53e0"
+    "ea47cb02c83c6194957d618fe62c3d68bccd7f38"
     "efa68a6b3c661d18699d5c026771d5911cdc2f83"
 )
 

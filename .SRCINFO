@@ -1,6 +1,6 @@
 pkgbase = android-sdk-platform-tools-bin
 	pkgdesc = Android platform tools (binary from Google)
-	pkgver = 37.0.1
+	pkgver = 37.0.4
 	pkgrel = 1
 	url = https://developer.android.com/tools
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = android-sdk-platform-tools-bin
 	provides = android-tools
 	conflicts = adb
 	conflicts = android-tools
-	source = https://dl.google.com/android/repository/platform-tools_r37.0.1-linux.zip
+	source = https://dl.google.com/android/repository/platform-tools_r37.0.4-linux.zip
 	source = LICENSE
-	sha1sums = 477254aa5f903c15cf51001717bdf347fb6b53e0
+	sha1sums = ea47cb02c83c6194957d618fe62c3d68bccd7f38
 	sha1sums = efa68a6b3c661d18699d5c026771d5911cdc2f83
 
 pkgname = android-sdk-platform-tools-bin
