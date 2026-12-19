@@ -1,8 +1,8 @@
-# Maintainer: Wabuo <Spam [.] Wabuo [at] GoogleMail [.] Com>
+# Maintainer: Wabuo <6383080+Wabuo@users.noreply.github.com>
 
 pkgname=betterleaks
-pkgver=VERSION # This will be automatically updated by makepkg via pkgver()
-pkgrel=2
+pkgver=VERSION      # This will be automatically updated by makepkg via pkgver()
+pkgrel=3
 pkgdesc="Go-based secret scanner offering CEL rule evaluation and Gitleaks compatibility"
 arch=('x86_64' 'aarch64')
 url="https://github.com/betterleaks/betterleaks"

@@ -1,7 +1,7 @@
 pkgbase = betterleaks
 	pkgdesc = Go-based secret scanner offering CEL rule evaluation and Gitleaks compatibility
 	pkgver = VERSION
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/betterleaks/betterleaks
 	arch = x86_64
 	arch = aarch64
