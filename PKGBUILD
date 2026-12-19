@@ -3,14 +3,14 @@
 # Contributor: Christopher Arndt <aur -at -chrisarndt -dot- de>
 
 pkgname=neural-amp-modeler-lv2
-pkgver=0.2.3
+pkgver=0.2.4
 pkgrel=1
 pkgdesc='Neural Amp Modeler (NAM) LV2 plugin'
 arch=(aarch64 x86_64)
 url='https://github.com/mikeoliphant/neural-amp-modeler-lv2'
 license=(GPL-3.0-only BSD-3-Clause MIT)
 groups=(lv2-plugins pro-audio)
-depends=(glibc)
+depends=(glibc libgcc)
 makedepends=(clang cmake lv2 ninja)
 checkdepends=(lv2lint)
 optdepends=(
@@ -19,11 +19,13 @@ optdepends=(
 
 _plugin_uri="http://github.com/mikeoliphant/neural-amp-modeler-lv2"
 declare -g -A _modules=(
-  ["NeuralAudio"]="b1137e1db2d43670e7dcf6345ade7808613cac20"
-  ["NeuralAmpModelerCore"]="4c0ee78b71abd5eb20aec58562e7540f43caac3b"
+  ["NeuralAudio"]="5ccca52f92bc0ec96142f40e0df53a17c461d3cb"
+  ["NeuralAmpModelerCore"]="6c22f3f4aa3b13108cd2040296c856d077b7236b"
   ["RTNeural"]="5909c44909cd6100367f62cd04b348de85d57dbf"
   ["math_approx"]="f6d55e70f0c5e888d3a0c4e252b02b530210c78a"
   ["xsimd"]="a00c81f7b9e808a42aedcf7da2fbb1f9a636da34"
+  ["AudioDsp"]="48cf7928dc5a447d81247afc13b2549e9da431be"
+  ["eigen"]="bc3b39870ecb690a623a3f49149a358b95c5781d"
 )
 
 source=("$pkgname-$pkgver.tar.gz::https://github.com/mikeoliphant/$pkgname/archive/refs/tags/v$pkgver.tar.gz"
@@ -32,13 +34,17 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/mikeoliphant/$pkgname/archi
         "RTNeural-${_modules[RTNeural]}.tar.gz::https://github.com/mikeoliphant/RTNeural/archive/${_modules[RTNeural]}.tar.gz"
         "math_approx-${_modules[math_approx]}.tar.gz::https://github.com/Chowdhury-DSP/math_approx/archive/${_modules[math_approx]}.tar.gz"
         "xsimd-${_modules[xsimd]}.tar.gz::https://github.com/xtensor-stack/xsimd/archive/${_modules[xsimd]}.tar.gz"
+        "AudioDsp-${_modules[AudioDsp]}.tar.gz::https://github.com/mikeoliphant/AudioDsp/archive/${_modules[AudioDsp]}.tar.gz"
+        "eigen-${_modules[eigen]}.tar.gz::https://github.com/mikeoliphant/eigen/archive/${_modules[eigen]}.tar.gz"
 )
-sha256sums=('31fda69179c31afe8a909437cd447db40997b9bd1b372999475826d8b455bc98'
-            '70f9a5278c7803ede3389f918a38b835e13c9262f5c1ba7481ea43029005e25e'
-            '4e9998ae116c3805089165d7da8c5f79ee004771731fa44e47dde30f96eab276'
+sha256sums=('c812311eb9f0e069014ddd7af0dc318d27570b66c594301514142cfa535a137d'
+            '4d70429971679ceea44def2ee37e15a80bb2e009146618dec5ee332f56b1dff4'
+            'ca1f6b5b03846565c9699ee29c6b59e7d971ec5d35f8dadb95b9b2083ffa13f8'
             '76f7f6160e681acbb4dd1fff4cfc23a3b61f51f0df2f8b3b5449c010628e4013'
             '3c638ff556d7874c01ccc327a84b9b09ed2334846341195e3f0d26803418a432'
-            'f1c485107ae0b29069a88bf9619d2d93eaed8321ae03a83d7fc437da85d5b9fd')
+            'f1c485107ae0b29069a88bf9619d2d93eaed8321ae03a83d7fc437da85d5b9fd'
+            '0fb62e529cb1554a2d0c855a6f79b9dc9e8eb14cd243e4e86faf5bb6233abd20'
+            '5f6557d1aca6e959a4b955c55f2935261fd30de59c0c79e35bc6d5cbe1de22d1')
 
 prepare() {
   local mod
@@ -46,7 +52,7 @@ prepare() {
   test -d NeuralAudio && rmdir NeuralAudio
   test -f NeuralAudio || ln -s "$srcdir"/NeuralAudio-${_modules[NeuralAudio]} NeuralAudio
   cd NeuralAudio/deps
-  for mod in NeuralAmpModelerCore RTNeural math_approx; do
+  for mod in AudioDsp eigen math_approx NeuralAmpModelerCore RTNeural; do
     test -d $mod && rmdir $mod
     test -f $mod || ln -s "$srcdir"/$mod-${_modules[$mod]} $mod
   done
