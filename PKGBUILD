@@ -2,7 +2,7 @@
 # Installs the prebuilt Linux binary from the GitHub release (no compiling).
 pkgname=gputube-bin
 _name=gputube
-pkgver=0.53.40
+pkgver=0.53.41
 pkgrel=1
 pkgdesc='Lightweight, configurable YouTube desktop client: GPUI, embedded mpv, yt-dlp (prebuilt binary)'
 arch=('x86_64')
@@ -17,7 +17,7 @@ provides=("$_name" 'unbloatedtube' 'unbloated-youtube')
 conflicts=("$_name")
 options=('!strip')
 source=("$url/releases/download/v$pkgver/$_name-$pkgver-x86_64-linux.tar.gz")
-sha256sums=('0c711296cd45a290142be9081d9c10600940ebab923a41d66f526c68abd7936a')
+sha256sums=('64c385483de90fdd4091a288987c0ed9df79801e6008e42a9adfc5006c2e43e1')
 
 package() {
   cd "$_name-$pkgver-x86_64-linux"
