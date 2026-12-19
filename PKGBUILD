@@ -1,6 +1,6 @@
 # Maintainer: aliu <aaron! liu! 0130! at! gmail! dot! com! woohoo>
 pkgname=ipatool
-pkgver=2.3.2
+pkgver=2.8.1
 pkgrel=1
 pkgdesc="Command-line tool that allows searching and downloading app packages (known as ipa files) from the iOS App Store"
 arch=('x86_64' 'aarch64')
@@ -8,7 +8,7 @@ url="https://github.com/majd/ipatool"
 license=('MIT')
 makedepends=('go')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
-b2sums=('af8fba357e6942f738ff88cf967b4c56fe7afd1e4b46c8199e0b6058e337ca3a47b6e81113e09c59cb93c5ab871bf04ef514f5660be013bf7439b3b7c9934812')
+b2sums=('c0d3448bcf1cb3b6a8171746abcd2b3f7c09e024a9d9603d9f7e45600e7923084930246ff50f3724a948fb1e29df79026aa32cac307034b79344b84532241be2')
 
 build() {
 	export CGO_CPPFLAGS="${CPPFLAGS}"
