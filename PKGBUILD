@@ -6,7 +6,7 @@ _appname=${_gitname}
 pkgname=${_appname}-bin
 pkgdesc="A terminal that keeps your agents, servers and projects in view"
 
-pkgver=1.10.1
+pkgver=1.11.0
 pkgrel=1
 _gitversion=v${pkgver}
 
@@ -29,9 +29,9 @@ options=('!strip')
 source=("README-${pkgver}.md::${_ghurlraw}/README.md"
 		"LICENSE-${pkgver}::${_ghurlraw}/LICENSE")
 source_x86_64=("${_appname}-${arch[0]}-${pkgver}.deb::${_ghurl}/releases/download/${_gitversion}/${_appname}_${pkgver}_${_barch[0]}.deb")
-sha256sums=('b28af5b7905e8414e7b4058f8b68462aa72540b07b24a74169eb813b59f7ac11'
+sha256sums=('5d7a21934fd20998e1452e14f3282dbb099ce4043a2d5d48a9d6a833cbf48e36'
             'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30')
-sha256sums_x86_64=('01a939dbbc8ea73d52a8be2f1af23c73d1ca2796c5171b18ef8447da0603b574')
+sha256sums_x86_64=('1e6326f81c7a431e7e97f1e8404209d929f30dd3ecfee2bb6f43feb1e84a415e')
 
 
 package() {
