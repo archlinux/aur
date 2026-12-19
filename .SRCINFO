@@ -1,7 +1,7 @@
 pkgbase = marksman-git
 	pkgdesc = Write Markdown with code assist and intelligence in the comfort of your favourite editor.
-	pkgver = r533.5cee45b
-	pkgrel = 2
+	pkgver = r540.d14484d
+	pkgrel = 1
 	url = https://github.com/artempyanykh/marksman
 	arch = x86_64
 	arch = aarch64

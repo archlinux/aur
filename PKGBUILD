@@ -4,8 +4,8 @@ _sdk=11.0
 _branch=main
 _pkgname=marksman
 pkgname=${_pkgname}-git
-pkgver=r533.5cee45b
-pkgrel=2
+pkgver=r540.d14484d
+pkgrel=1
 pkgdesc="Write Markdown with code assist and intelligence in the comfort of your favourite editor."
 arch=('x86_64' 'aarch64')
 url="https://github.com/artempyanykh/${_pkgname}"
@@ -22,9 +22,9 @@ pkgver() {
 
 prepare() {
   cd "${srcdir}/${pkgname}"
-  # Retarget from .NET 9 to the packaged SDK version.
-  sed -i "s/9\.0\.100/${_sdk}.100/" global.json
-  sed -i "s/>net9\.0</>net${_sdk}</" */*.?sproj
+  # Retarget to the packaged SDK version.
+  sed -i -E "s/\"[0-9]+\.[0-9]+\.[0-9]+\"/\"${_sdk}.100\"/" global.json
+  sed -i -E "s/>net[0-9]+\.[0-9]+</>net${_sdk}</" */*.?sproj
 }
 
 build() {
@@ -32,8 +32,7 @@ build() {
   # Disable dotnet telemetry
   export DOTNET_CLI_TELEMETRY_OPTOUT=1
 
-  dotnet build --configuration Release Marksman.sln
-  dotnet publish --configuration Release Marksman.sln --output "$PWD"/publish
+  dotnet publish --configuration Release Marksman/Marksman.fsproj --output "$PWD"/publish
 }
 
 package() {
