@@ -1,7 +1,7 @@
 # Maintainer: 5unekku <swagalicious@awesomsauce.net>
 _pkgname=typescript
 pkgname=${_pkgname}-bin
-pkgver=7.0.2
+pkgver=7.1.2
 pkgrel=1
 pkgdesc="TypeScript is a superset of JavaScript that compiles to clean JavaScript output."
 arch=("armv7h" "aarch64" "loong64" "mips64el" "ppc64" "riscv64" "s390x" "x86_64")
@@ -24,29 +24,29 @@ noextract=()
 sha256sums=()
 validpgpkeys=("BC528686B50D79E339D3721CEB3E94ADBE1229CF")
 
-source_armv7h=("${_pkgname}-linux-arm.tgz::https://github.com/microsoft/TypeScript/releases/download/v7.0.2/${_pkgname}-linux-arm.tgz")
-sha256sums_armv7h=("33a15a7badb207a38957373c410b970319baac8960109232ab64502497caea06")
+source_armv7h=("${_pkgname}-linux-arm.tgz::https://github.com/microsoft/TypeScript/releases/download/v7.1.2/${_pkgname}-linux-arm.tgz")
+sha256sums_armv7h=("58bb5e65ebb43a4f432761db26c13c1eb0ac9e4bdc6db7710dd5ca9b47cf9bca")
 
-source_aarch64=("${_pkgname}-linux-arm64.tgz::https://github.com/microsoft/TypeScript/releases/download/v7.0.2/${_pkgname}-linux-arm64.tgz")
-sha256sums_aarch64=("c83d931ac9dd7549cde6e71246aa9d6a9812843023df3e277fe3b5dcf41dd0ea")
+source_aarch64=("${_pkgname}-linux-arm64.tgz::https://github.com/microsoft/TypeScript/releases/download/v7.1.2/${_pkgname}-linux-arm64.tgz")
+sha256sums_aarch64=("4a04ab4ee5df406b2de7fa09e8c32bdb6992d759cb7d646e176e19bbd8f2d7ea")
 
-source_loong64=("${_pkgname}-linux-loong64.tgz::https://github.com/microsoft/TypeScript/releases/download/v7.0.2/${_pkgname}-linux-loong64.tgz")
-sha256sums_loong64=("4d0a2d19f0563df4d12b1e4197a5aefc9827b2977aa48282e7647926085d3c1f")
+source_loong64=("${_pkgname}-linux-loong64.tgz::https://github.com/microsoft/TypeScript/releases/download/v7.1.2/${_pkgname}-linux-loong64.tgz")
+sha256sums_loong64=("1ee801b9a3f52c833a636e6431293a3b810df94db02c6cc3f08edd1cd7bc6bff")
 
-source_mips64el=("${_pkgname}-linux-mips64el.tgz::https://github.com/microsoft/TypeScript/releases/download/v7.0.2/${_pkgname}-linux-mips64el.tgz")
-sha256sums_mips64el=("6743a786c65e33b5b17d34bd9f2a66446dce95dc028cf21b6e6a975e7f576352")
+source_mips64el=("${_pkgname}-linux-mips64el.tgz::https://github.com/microsoft/TypeScript/releases/download/v7.1.2/${_pkgname}-linux-mips64el.tgz")
+sha256sums_mips64el=("2beba33f74db5015e4666a97e0f47d5a4edcfffbee67d7e26de63a1c613af3c3")
 
-source_ppc64=("${_pkgname}-linux-ppc64.tgz::https://github.com/microsoft/TypeScript/releases/download/v7.0.2/${_pkgname}-linux-ppc64.tgz")
-sha256sums_ppc64=("8c30ad95ff40cff8bba2ab294abde3bfee6fa12b2b649f80ec90ef3188842db1")
+source_ppc64=("${_pkgname}-linux-ppc64.tgz::https://github.com/microsoft/TypeScript/releases/download/v7.1.2/${_pkgname}-linux-ppc64.tgz")
+sha256sums_ppc64=("c89a34e93d4e00da159b8f44b6ec9f654cb0aad0ae47cae70c4a2dc9c7a876cc")
 
-source_riscv64=("${_pkgname}-linux-riscv64.tgz::https://github.com/microsoft/TypeScript/releases/download/v7.0.2/${_pkgname}-linux-riscv64.tgz")
-sha256sums_riscv64=("b5afba89cef6c1c9e6142893018fdbd04183abe1e281a710fe31bb9578d2dc72")
+source_riscv64=("${_pkgname}-linux-riscv64.tgz::https://github.com/microsoft/TypeScript/releases/download/v7.1.2/${_pkgname}-linux-riscv64.tgz")
+sha256sums_riscv64=("5055d242fc5df76bafe87cb4972b0cb734eee99340b58ac234b077a611f7fe6d")
 
-source_s390x=("${_pkgname}-linux-s390x.tgz::https://github.com/microsoft/TypeScript/releases/download/v7.0.2/${_pkgname}-linux-s390x.tgz")
-sha256sums_s390x=("badc50ce68cd84c462fcbddfe0c8a7acf9b16a334397cc73e889f6e783f1903d")
+source_s390x=("${_pkgname}-linux-s390x.tgz::https://github.com/microsoft/TypeScript/releases/download/v7.1.2/${_pkgname}-linux-s390x.tgz")
+sha256sums_s390x=("934bb8296fd2daa8ea9d1c5daa0ff4fa399fb07b2c0c0244d83d6e8de70b5f0c")
 
-source_x86_64=("${_pkgname}-linux-x64.tgz::https://github.com/microsoft/TypeScript/releases/download/v7.0.2/${_pkgname}-linux-x64.tgz")
-sha256sums_x86_64=("7ecad6f67377e831856367ab062ef394f21506a611405bf8ac0ff039348637d3")
+source_x86_64=("${_pkgname}-linux-x64.tgz::https://github.com/microsoft/TypeScript/releases/download/v7.1.2/${_pkgname}-linux-x64.tgz")
+sha256sums_x86_64=("aebf2043dea481bfe914e5c5243c3cd988ab3b390a412340de0f96583938e866")
 
 prepare() {
 	cd "${srcdir}/package"
