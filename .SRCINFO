@@ -1,6 +1,6 @@
 pkgbase = packettracer
 	pkgdesc = A cross-platform visual simulation tool designed by Cisco Systems that allows users to create network topologies and imitate modern computer network
-	pkgver = 9.0.1
+	pkgver = 9.2.0
 	pkgrel = 1
 	url = https://www.netacad.com/resources/lab-downloads
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = packettracer
 	depends = fuse2
 	options = !strip
 	options = !emptydirs
-	source = local://CiscoPacketTracer_901_Ubuntu_64bit.deb
-	sha512sums = c5525758fd1cbdbf59b4b8a2968073a614e4c0d89a987c6fbe8fa8568a46abbd6961f547ae682cc11248fc26af52c962aaa9c0a3a3905b7669ecfbe36a8d3e5d
+	source = local://CiscoPacketTracer_920_Ubuntu_64bit.deb
+	sha512sums = 4a6330bd1a150de483f2a666b83d0fc4d7c4ab3ecc4df2eaa0906e6b95f2c05e95ca90e1cad03da823df8562111244a85a751c1bbab7471fdaa92ab6b7c318b5
 pkgname = packettracer
 
