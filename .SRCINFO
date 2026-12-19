@@ -1,14 +1,14 @@
 pkgbase = xtensa-esp-elf-gdb-bin
 	pkgdesc = Espressif fork of GDB with support for Xtensa architechture ESP32 family chips
-	pkgver = 17.1_20260402
+	pkgver = 18.1_20261216
 	pkgrel = 1
 	url = https://github.com/espressif/binutils-gdb
 	arch = x86_64
 	license = GPL-3.0-or-later
-	optdepends = gdb-common=17.1: gdb python components for quality of life features
+	optdepends = gdb-common=18.1: gdb python components for quality of life features
 	provides = xtensa-esp-elf-gdb
 	conflicts = xtensa-esp-elf-gdb
-	source = https://github.com/espressif/binutils-gdb/releases/download/esp-gdb-v17.1_20260402/xtensa-esp-elf-gdb-17.1_20260402-x86_64-linux-gnu.tar.gz
-	sha256sums = 73bc6c4e50b06dceb60e94b53aded61b7769be3cf563572269d9c8d643db8e95
+	source = https://github.com/espressif/binutils-gdb/releases/download/esp-gdb-v18.1_20261216/xtensa-esp-elf-gdb-18.1_20261216-x86_64-linux-gnu.tar.gz
+	sha256sums = 3dd9408ed7c14ae673786b98c5918df06c419e7a11b0a9c5932c3e3ed6a1732f
 
 pkgname = xtensa-esp-elf-gdb-bin
