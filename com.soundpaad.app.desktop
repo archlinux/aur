@@ -16,4 +16,4 @@ Keywords=sound;pad;microphone;virtual;audio;soundboard;
 Keywords[ru]=звук;пэд;саундпад;саундпэд;микрофон;виртуальный;аудио;
 Keywords[zh_CN]=音效;麦克风;虚拟麦克风;音频;
 StartupNotify=true
-X-AppVersion=0.3.0
+X-AppVersion=0.3.1
