@@ -1,19 +1,19 @@
 # Maintainer: Breno Ramalho Lemes <breno@br-lemes.net>
 pkgname=kanata-bin
-pkgver=1.12.0
+pkgver=1.13.0
 pkgrel=1
 pkgdesc='Improve keyboard comfort and usability with advanced customization'
 arch=('x86_64')
 url='https://github.com/jtroo/kanata/'
 license=('LGPL-3.0-only')
 provides=('kanata')
-depends=('gcc-libs' 'glibc')
+depends=('gcc-libs' 'systemd-libs')
 source=(
 	"https://github.com/jtroo/kanata/releases/download/v${pkgver//_/-}/linux-binaries-x64.zip"
 	'https://github.com/jtroo/kanata/raw/main/LICENSE'
 )
 sha256sums=(
-	'0bedd91567c5d7c54679061baadc37e4f83fb71750003999bc1d11f2c9754f36'
+	'8b8ac0345bf2d4376b41366e4aa6b93dee6ff3af0d98f7a0848941440ecde6ef'
 	'a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b'
 )
 
