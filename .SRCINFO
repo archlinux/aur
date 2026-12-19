@@ -1,6 +1,6 @@
 pkgbase = hid-procon2-bin
 	pkgdesc = Linux userspace HID driver for the Nintendo Switch 2 Pro Controller (prebuilt binary)
-	pkgver = 0.1.1
+	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/dalmatheo/hid-procon2
 	install = hid-procon2-bin.install
@@ -13,7 +13,7 @@ pkgbase = hid-procon2-bin
 	conflicts = hid-procon2
 	options = !debug
 	options = !strip
-	source = hid-procon2-v0.1.1-x86_64.tar.gz::https://github.com/dalmatheo/hid-procon2/releases/download/v0.1.1/hid-procon2-v0.1.1-x86_64.tar.gz
-	sha256sums = 2f09e891cef68ce85b3562a1e49354623e01e159c331e7d41da6444f28860d8d
+	source = hid-procon2-v0.1.2-x86_64.tar.gz::https://github.com/dalmatheo/hid-procon2/releases/download/v0.1.2/hid-procon2-v0.1.2-x86_64.tar.gz
+	sha256sums = e6ab4516efe1f7962a18d68623c4fff2075bf416a9c721e524fc8486908ef8ab
 
 pkgname = hid-procon2-bin
