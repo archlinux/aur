@@ -1,0 +1,14 @@
+pkgbase = musicorderer
+	pkgdesc = Rename music files to match official track listings from MusicBrainz
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/decbr/MusicOrderer
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-only
+	makedepends = go
+	depends = glibc
+	source = musicorderer-1.1.0.tar.gz::https://github.com/decbr/MusicOrderer/archive/refs/tags/v1.1.0.tar.gz
+	sha256sums = 6ebf22a160ae27d9110ec3a75a39dbf7f222e3e6dd5a68e8d84ca82fd585c5d3
+
+pkgname = musicorderer
