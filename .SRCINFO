@@ -1,6 +1,6 @@
 pkgbase = pi-web
 	pkgdesc = Local browser UI for the pi coding agent
-	pkgver = 0.22.2
+	pkgver = 0.23.0
 	pkgrel = 1
 	url = https://github.com/agegr/pi-web
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = pi-web
 	optdepends = xdg-utils: automatically open the web interface in a browser
 	options = !debug
 	options = !strip
-	source = pi-web-0.22.2.tar.gz::https://github.com/agegr/pi-web/archive/refs/tags/v0.22.2.tar.gz
-	sha256sums = 4482078c116f75388d79e3085f05ba2ac359ef6edab2efbb024234cb254eff86
+	source = pi-web-0.23.0.tar.gz::https://github.com/agegr/pi-web/archive/refs/tags/v0.23.0.tar.gz
+	sha256sums = b38819ce3f6dfa6309698407233fe94303ebd657a3cc5bd66801a366ebc1d795
 
 pkgname = pi-web

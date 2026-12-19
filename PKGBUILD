@@ -1,7 +1,7 @@
 # Maintainer: Orion-zhen <https://github.com/Orion-zhen>
 
 pkgname=pi-web
-pkgver=0.22.2
+pkgver=0.23.0
 pkgrel=1
 pkgdesc='Local browser UI for the pi coding agent'
 arch=('any')
@@ -24,7 +24,7 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/agegr/pi-web/archive/refs/tags/v${pkgver}.tar.gz"
 )
 
-sha256sums=('4482078c116f75388d79e3085f05ba2ac359ef6edab2efbb024234cb254eff86')
+sha256sums=('b38819ce3f6dfa6309698407233fe94303ebd657a3cc5bd66801a366ebc1d795')
 
 build() {
   cd "${pkgname}-${pkgver}"
