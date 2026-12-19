@@ -1,0 +1,25 @@
+pkgbase = nzbduck
+	pkgdesc = Linux-first Usenet downloader with strict disk accounting and SABnzbd API compatibility
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/Nomadcxx/NZBduck
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = go>=1.26
+	makedepends = nodejs
+	makedepends = npm
+	makedepends = gcc
+	depends = bubblewrap
+	depends = util-linux
+	depends = coreutils
+	depends = unrar
+	depends = 7zip
+	depends = par2cmdline
+	optdepends = par2cmdline-turbo: faster SIMD PAR2 verification and repair
+	options = !lto
+	options = !debug
+	source = nzbduck-1.1.0.tar.gz::https://github.com/Nomadcxx/NZBduck/archive/refs/tags/v1.1.0.tar.gz
+	sha256sums = 7f73e7cc3166383a00853a3468289a3a67e3e079cbcf6a693dd33248f36f10ed
+
+pkgname = nzbduck
