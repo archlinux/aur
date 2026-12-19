@@ -2,7 +2,7 @@
 
 pkgname=kwant-bin
 _pkgname=kwant
-pkgver=0.12.22
+pkgver=0.12.24
 pkgrel=1
 pkgdesc="Self-hosted team of AI bots with shared chats, scheduled tasks and a mission board (server and CLI)"
 arch=('x86_64' 'aarch64')
@@ -17,8 +17,8 @@ source=("${_pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/alexse
 source_x86_64=("${_pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/kwnt-linux-x86_64.tar.gz")
 source_aarch64=("${_pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/kwnt-linux-aarch64.tar.gz")
 sha256sums=('0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0')
-sha256sums_x86_64=('06c6703dcb6e1a946b48dfbf55f062f0dcc7ecab7e97e31ec0930b385628f47c')
-sha256sums_aarch64=('a841d2a5014cc84c535955239fe6c76e57f3604e92e6919b1ca28c9ed1d9ab8e')
+sha256sums_x86_64=('dabc7a9611b63726ecd9b30bde827787bc1aa44983d3a12cb79e49609c6ddf40')
+sha256sums_aarch64=('2f347e8b371b6984b5023a5aed3c43336e2bdb7d8edba8caa8ab204f4d96a24a')
 
 package() {
   install -Dm755 kwnt -t "${pkgdir}/usr/bin"
