@@ -1,7 +1,7 @@
 # Maintainer: Matthias Meulien <orontee@gmail.com>
 
 pkgname=argos
-pkgver=1.18.1
+pkgver=1.19.7
 pkgrel=1
 pkgdesc="Light weight front-end for Mopidy music server"
 url="https://github.com/orontee/argos"
@@ -26,7 +26,7 @@ makedepends=(
 source=(
   "$pkgname-$pkgver.tar.gz::https://github.com/orontee/argos/archive/refs/tags/v$pkgver.tar.gz"
 )
-sha256sums=('6d76c7af7807a62c8aa462f0ec7699cc2bb4474ce5e4323c2827e456f816cf87')
+sha256sums=('0dd37508a8778756782dcfd09f4c5b689990115ceb6a77c5c27e5ee0d5ba8110')
 
 install=argos.install
 
