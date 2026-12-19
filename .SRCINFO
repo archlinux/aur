@@ -1,6 +1,6 @@
 pkgbase = runyte
 	pkgdesc = An editor-first, agent-ready terminal workspace for software development
-	pkgver = 0.5.0
+	pkgver = 0.6.0
 	pkgrel = 1
 	url = https://github.com/runyte/runyte
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = runyte
 	options = !lto
 	options = !strip
 	options = !debug
-	source = runyte-0.5.0.tgz::https://github.com/runyte/runyte/archive/v0.5.0.tar.gz
-	sha256sums = f5cefeb992f6ec144288d91c1b587435db917124c5d3679d888d975a14f4474a
+	source = runyte-0.6.0.tgz::https://github.com/runyte/runyte/archive/v0.6.0.tar.gz
+	sha256sums = b24e8b413ee80c318339b0870235921684d06aae0e9f6b7684708359c8076829
 
 pkgname = runyte
