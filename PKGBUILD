@@ -1,8 +1,8 @@
 # Maintainer: banana-bred  <j.forer@posteo.net>
 pkgname=tems-git
 _name="${pkgname%*-git}"
-pkgver=r1.a248415
-pkgrel=1
+pkgver=r5.ae820b4
+pkgrel=2
 epoch=
 pkgdesc="Terminal ElectroMagnetic Spectrum reference"
 arch=('x86_64')
@@ -22,7 +22,7 @@ pkgver() {
 
 build() {
 	cd "${srcdir}/${_name}"
-  gfortran $LDFLAGS -O2 -Wall -ffree-form -o "$_name" "main/$_name.f"
+  gfortran $LDFLAGS -O2 -Wall -ffree-form -o "$_name" "main/$_name.F90"
 }
 
 package() {
