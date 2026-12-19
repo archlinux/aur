@@ -4,16 +4,16 @@
 # Contributor: ponsfoot <cabezon dot hashimoto at gmail dot com>
 
 pkgname=emacs-mozc
-pkgver=3.34.6345
+pkgver=3.35.6354
 pkgrel=1
 pkgdesc='The Open Source edition of Google Japanese Input (Emacs module)'
 arch=('x86_64')
 url='https://github.com/google/mozc'
 license=('Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND MIT AND NAIST-2003 AND Unicode-3.0 AND LicenseRef-Okinawa-Dictionary')
-depends=('emacs' 'mozc>=3.34.6345')
+depends=('emacs' 'mozc>=3.35.6354')
 makedepends=('git')
 provides=('mozc-engine-module')
-source=('git+https://github.com/google/mozc.git#commit=18e76511af9371a9a4409b1d13c3e30884b53e9c'
+source=('git+https://github.com/google/mozc.git#commit=0136c35782536cb43d710575c311cd4185982738'
         # Bazel module repo (copy of https://bcr.bazel.build/)
         'git+https://github.com/bazelbuild/bazel-central-registry.git#commit=b0cb0e8ec70689252e3b35f109ffa4a32329b900'
         # Bazel binary
@@ -72,7 +72,7 @@ noextract=('bazel-9.0.2-linux-x86_64'
            'rules_swift.3.5.0.tar.gz'
            'tar.bzl-v0.5.1.tar.gz'
            'zlib-1.3.1.tar.gz')
-b2sums=('3a70979fb269fe21ae5bf4b2e614ada49be7132340e8cd4f2fdf0c1163d7223479b98e0e1193fde00ede88626353914ca0850deb00d52eb7eaf55c5f7d1ff4fd'
+b2sums=('b17ab97b5fbef344fedc9d3e094705de01fcdaef39d2722d5868aab6020e8b91096632fed5b3c96b6319e9881b622a5a4608e75327ca7ee1a7299f390dce7a42'
         '0fa68a06d930796445f215ecb16a7dba7bf9cae1004318c766269fd403ba3a44bc46035672949fc3731cf9cf778630291a078fda98ef46dce1f1c27f08b02bbb'
         '83457d476468763e9e94ce6ea3ee7abf9ad123887e24c304067993922f0b4430786da797c27bf5b15acba57a30c5c7472fd0ff285089368b9b51ce085f33c254'
         '1c0814eefb6181a82437128c9d3c08dec0540c2353b8a317204c49b1510b311173897de4a737da6f0cc034bf1b23717dea54f0338e3794f6a56f7292f53937bc'
