@@ -1,0 +1,4 @@
+#!/bin/sh
+# Launcher for the God of War III Remastered package.
+# Settings live in ~/.local/share/spartanport/spartanport.ini
+exec /opt/spartanport/AppRun "$@"
