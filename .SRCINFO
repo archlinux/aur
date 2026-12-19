@@ -1,6 +1,6 @@
 pkgbase = qucs-s-git
 	pkgdesc = Qucs-S provides GUI for different circuit simulation kernels.
-	pkgver = 26.2.0.r20.g266ba52b
+	pkgver = 26.2.0.r22.gac3dab32
 	pkgrel = 1
 	url = https://github.com/ra3xdh/qucs_s
 	arch = x86_64
