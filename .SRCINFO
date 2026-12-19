@@ -1,0 +1,16 @@
+pkgbase = vaultbook-lite
+	pkgdesc = Read-only Polymarket order book viewer, latency monitor and trade simulator
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/franvault/vaultbook-lite
+	arch = x86_64
+	arch = aarch64
+	license = MIT OR Apache-2.0
+	makedepends = cargo
+	depends = glibc
+	depends = libgcc
+	options = !lto
+	source = vaultbook-lite-0.1.0.tar.gz::https://github.com/franvault/vaultbook-lite/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 0d0568510d0fddc420d0a2a8a491a1efaf690bdf63984aeaa89ae8eacf50695f
+
+pkgname = vaultbook-lite
