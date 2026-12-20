@@ -1,7 +1,7 @@
 # Maintainer: RouHim
 
 pkgname=binvec
-pkgver=1.21.2
+pkgver=1.21.3
 pkgrel=1
 pkgdesc="A simple application to convert raster graphics to vector graphics"
 arch=('x86_64' 'aarch64' 'armv7h' 'armv6h')
@@ -10,7 +10,7 @@ license=('MIT')
 depends=()
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/RouHim/binvec/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('5d8427c50cc12a2e176232f62e0d5e0504d18f3464d44d62463e89b343955431')
+sha256sums=('9e4bfa35e37c88be112355d6966f8362fdbeefed84f0729b150ad5dd9ce911a8')
 
 build() {
   cd "$pkgname-$pkgver"
