@@ -20,7 +20,7 @@
 
 pkgname=exllamav3-rocm
 _wheelname=exllamav3
-pkgver=1.7.4
+pkgver=1.7.5
 pkgrel=1
 pkgdesc='Local LLM inference and EXL3 quantization library (ROCm Python stack)'
 arch=('x86_64')
@@ -66,9 +66,9 @@ optdepends=(
 provides=(exllamav3 python-exllamav3)
 conflicts=(exllamav3 python-exllamav3)
 source=(
-  "exllamav3-$pkgver-py3-none-any.whl::https://files.pythonhosted.org/packages/3d/7c/be3a2180206626e91002415e15f4f789ee679aec8418c5e295d28cde5652/exllamav3-1.7.4-py3-none-any.whl"
+  "exllamav3-$pkgver-py3-none-any.whl::https://files.pythonhosted.org/packages/76/19/a18d69bbe91624d4885af4f5134e4eab0793a1d77d312bd2dd230f924c9e/exllamav3-1.7.5-py3-none-any.whl"
 )
-sha512sums=('eb1c6826f24379ba8f2d93ba9aa7aa95365666e793301c575355b56c45b3442bd6687cf840ea01d8db9098f4ae795d38d287b704d54fe0df15674de85b05d08d')
+sha512sums=('ee2bce5e427a7b47c5c745dd4c2287c45facfe7dc13ec2cb596a660403df8b8488884a0bab26d39079cb055713c27b3be32494b75f4502ec6974341ea8c9e77f')
 
 package() {
   python -m installer --compile-bytecode=1 --destdir="$pkgdir" \
