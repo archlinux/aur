@@ -1,5 +1,5 @@
 pkgname=datacraft-bin
-pkgver=0.23.0
+pkgver=0.24.0
 pkgrel=1
 pkgdesc='Lightweight desktop client for SQL databases (precompiled release)'
 arch=('x86_64' 'aarch64')
@@ -29,8 +29,8 @@ source_aarch64=("$pkgname-$pkgver-aarch64.tar.gz::https://github.com/javy-fernan
 sha256sums=('773fa9c96dd0dbef887e39d0ed6177f141cce4d68e6041df77570aa3702dfa13'
             '4d7d9c95e7d7f2f0ebf76d5e0b344826b74e903a34028ee18ab54bb639e45906'
             '30f0c136e3c88e422d0791acd97238870f9054a9729bc34cf2ff0d4ed8cac4ad')
-sha256sums_x86_64=('e0253c34cb200908bffda9fe0a6d7e74a5c19e5301c70eeff8fc2d3f35574f39')
-sha256sums_aarch64=('6a279a7c277b1477041d2d6ef60fd3f0f5ab6dc4a9ae804b7d13d7d54c664cd7')
+sha256sums_x86_64=('9d11c479a4dca0307ebd89ef03e117ccec3afc7f02f7e2266ac5f2baa9010e53')
+sha256sums_aarch64=('6bb3130e4d2d4ff4bbde4943bc510d8479b0da94328278003e383faf303934e8')
 
 package() {
   install -Dm755 "$srcdir/DataCraft/datacraft" "$pkgdir/usr/bin/datacraft"
