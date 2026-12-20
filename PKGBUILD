@@ -1,6 +1,6 @@
 # Maintainer: Ulises Jeremias <ulisescf.24@gmail.com>
 pkgname=veasel-code-bin
-pkgver=0.155.0.next.0
+pkgver=0.156.0.next.0
 pkgrel=1
 pkgdesc="Veasel Code terminal CLI and TUI (not the Desktop app)"
 arch=('x86_64')
@@ -14,11 +14,13 @@ _tag="v${pkgver//.next./-next.}"
 source=(
   "veasel-Linux.tar.gz::https://github.com/veasel-labs/veasel/releases/download/${_tag}/veasel-Linux.tar.gz"
   "LICENSE::https://raw.githubusercontent.com/veasel-labs/veasel/${_tag}/LICENSE"
+  "veasel-serve.service"
 )
 noextract=('veasel-Linux.tar.gz')
 sha256sums=(
-  '3063f18aeb467ebe9be8846756f5b5b4c386e4d5fb3af86edc89f52f6b317294'
+  '65ca2e8c6c4156f1f6dcf8b9347b82b0ca94708f47a34cd34b3093fc1cd70611'
   'e150ff1e9cd21b388ec966f3d77ed4731e86e4731b17f127e879f72ff5b2e3d5'
+  'a1d8912d8e72bcbd6b459c70dba2b834f195a7fd7254501b102632df3d96b97d'
 )
 
 package() {
@@ -33,6 +35,7 @@ package() {
   install -Dm755 "${bundle}/veasel-tui" "${pkgdir}/usr/lib/veasel-code/veasel-tui"
   install -Dm644 "${bundle}/build.json" "${pkgdir}/usr/share/veasel-code/build.json"
   install -Dm644 "${srcdir}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 "${srcdir}/veasel-serve.service" "${pkgdir}/usr/lib/systemd/user/veasel-serve.service"
   install -d "${pkgdir}/usr/bin"
   ln -s /usr/lib/veasel-code/veasel "${pkgdir}/usr/bin/veasel"
 }

@@ -1,0 +1,13 @@
+[Unit]
+Description=Veasel Code local backend server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/veasel serve
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
