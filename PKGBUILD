@@ -7,7 +7,7 @@
 # after the release exists: packaging/aur/PUBLISHING.md.
 
 pkgname=cordial-bin
-pkgver=0.36.0
+pkgver=0.36.1
 pkgrel=1
 pkgdesc="Run Roblox's official Android build natively (downloaded on first run)"
 arch=('x86_64')
@@ -57,7 +57,7 @@ install="$pkgname.install"
 # CI's makepkg already stripped the binaries.
 options=('!strip' '!debug')
 source=("$url/releases/download/v$pkgver/cordial-$pkgver-1-$CARCH.pkg.tar.zst")
-sha256sums=('1a63f8e2de61fe9db98eed1298ab3751dd4f1af62c534d1109f7de8ff7aa3fea')
+sha256sums=('544913051f5c43f92b74fcf4b0ec2e7cc05e8fda9dd04c84779d227f4ae65a93')
 
 package() {
   # Only usr/: the artifact's own .PKGINFO, .MTREE and .INSTALL stay behind.
