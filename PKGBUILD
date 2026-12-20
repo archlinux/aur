@@ -2,8 +2,8 @@
 # Contributor: scarecrow <gorillaki at gmail dot com>
 
 pkgname=scid_vs_pc
-pkgver=4.27
-pkgrel=3
+pkgver=5.0
+pkgrel=1
 pkgdesc="Shane's Chess Information Database"
 arch=('i686' 'x86_64')
 url="http://scidvspc.sourceforge.net/"
@@ -20,7 +20,7 @@ source=("scid_vs_pc-$pkgver-$pkgrel.tgz::http://sourceforge.net/projects/scidvsp
         $pkgname.desktop
         $pkgname.install
         scidlet)
-md5sums=('0d7f2aa6a498f222e7dcfadb3598b0df'
+md5sums=('d3c4597895fb8f8b70050db55a5417e0'
          '48f02834420046d1ebd2de22f07ba87c'
          '1df155b3ff86a505dc51a29fa7bfc172'
          'c9ba274c986122ca4c1cd202431b64ce'
@@ -29,8 +29,6 @@ md5sums=('0d7f2aa6a498f222e7dcfadb3598b0df'
 prepare() {
     cd $srcdir/$pkgname-$pkgver
 
-    # Fix for tcl 8.6
-    sed -i 's/8.5/8.6/g' ./configure
     ./configure BINDIR=/usr/bin/ SHAREDIR=/usr/share/scid/ TCL_VERSION="8.6" OPTIMIZE="-O2 -funroll-loops"
 }
 
@@ -70,7 +68,13 @@ package() {
     cp sounds/* $pkgdir/usr/share/scid/sounds
 
     # Bases
-    install -m 666  bases/* $pkgdir/usr/share/scid/bases
+    install -m 644  bases/*.s?4 $pkgdir/usr/share/scid/bases
+    install -m 755 -d $pkgdir/usr/share/scid/bases/lichess
+    install -m 644 bases/lichess/* $pkgdir/usr/share/scid/bases/lichess
+
+    # Themes
+    install -m 755 -d $pkgdir/usr/share/scid/themes
+    cp -r themes/* $pkgdir/usr/share/scid/themes
 
     # Bitmaps
     cp bitmaps/* $pkgdir/usr/share/scid/bitmaps
