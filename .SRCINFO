@@ -1,0 +1,23 @@
+pkgbase = python-pyswarms
+	pkgdesc = Particle swarm optimization toolkit
+	pkgver = 1.3.0
+	pkgrel = 1
+	url = https://github.com/ljvmiranda921/pyswarms
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	depends = python
+	depends = python-numpy
+	depends = python-scipy
+	depends = python-matplotlib
+	depends = python-attrs
+	depends = python-tqdm
+	depends = python-yaml
+	source = python-pyswarms-1.3.0.tar.gz::https://github.com/ljvmiranda921/pyswarms/archive/refs/tags/v.1.3.0.tar.gz
+	sha256sums = 8ae477f52cdfbd0b0a5be86bc0c1d93b3d46d7d5359e8730373896f506667739
+
+pkgname = python-pyswarms
