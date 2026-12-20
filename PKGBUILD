@@ -1,7 +1,7 @@
 # Maintainer: Rodney van den Velden <rodney@dfagaming.nl>
 
 pkgname=advancely
-pkgver=1.9.0
+pkgver=1.9.1
 pkgrel=1
 pkgdesc="A highly customizable and interactive tool to track Minecraft progress."
 arch=('x86_64')
@@ -12,7 +12,7 @@ makedepends=(git cmake python-jsonschema python-jinja)
 provides=('advancely')
 conflicts=('advancely-bin' 'advancely-git')
 source=("git+$url#tag=v${pkgver}")
-sha256sums=('355aac7e09f12fb851dcfc4c3987913ea58ecc09f7919e03a47ecb7ae7235465')
+sha256sums=('4e42e63315c9aeac5c059ba80e61fb630c1a04b35f8f50b9c5d54731364cf7ef')
 
 build() {
   cd "$srcdir/Advancely"
