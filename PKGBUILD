@@ -6,7 +6,7 @@ pkgname=(
     'python-pyvideokit-cli'
     'python-pyvideokit-gui'
 )
-pkgver=0.4.4
+pkgver=0.4.5
 pkgrel=1
 pkgdesc="FFmpeg-based video processing tools"
 arch=('any')
