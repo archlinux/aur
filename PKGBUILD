@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=gocsv-bin
-pkgver=1.0.9
+pkgver=1.0.10
 pkgrel=1
 pkgdesc="Command-line CSV processing utility"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/aotimme
 source_x86_64=("${pkgname}-${pkgver}-x86_64.zip::${_dl}/gocsv-linux-amd64.zip")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.zip::${_dl}/gocsv-linux-arm64.zip")
 sha256sums=('a881934e68c810d9f959fd8ff069a3717372b0f914cf6130c84f83d6ef4420c5')
-sha256sums_x86_64=('becf1002c71a09b25087cdc61e2afa66e5cd96acd5bee3e73eee1b4279125b77')
-sha256sums_aarch64=('18c81ceec39f492169e853c7fc9f8d50b22b79981f420f72f2d46188dbdea083')
+sha256sums_x86_64=('e73bf931ad5869e948123bd3d954b99be9f4c0cc09bb3cbe41ea3d55f69b824b')
+sha256sums_aarch64=('91c5dac7314754ce9e072f8c880d80754ab635b3bcf9550ef7c84f6805cda7c3')
 
 package() {
   local _dir
