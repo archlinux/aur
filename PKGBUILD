@@ -1,7 +1,7 @@
 # Maintainer: duanluan <duanluan@outlook.com>
 
 pkgname=tessoa
-pkgver=0.33.2
+pkgver=0.34.0
 pkgrel=1
 pkgdesc='GPU-accelerated file manager with split panes, saved layouts, colored tags and multiple views'
 arch=('x86_64')
@@ -9,9 +9,9 @@ url='https://tessoa.cn/'
 license=('LicenseRef-Proprietary')
 depends=('vulkan-icd-loader' 'vulkan-driver' 'libx11' 'libxcb' 'libxcursor' 'libxi' 'libxkbcommon' 'wayland' 'hicolor-icon-theme')
 options=('!strip')
-# upstream etag: "245808fba02a03049e503875a8bcbe33-2"
+# upstream etag: "190745ca820ddb6ed6d0fb2d14d0c5b8-2"
 source=("tessoa-${pkgver}.tar.gz::https://download.tessoa.com/tessoa/latest/tessoa.tar.gz")
-sha256sums=('ff53057695dd4b3735d25550c6b000fdf8a67d1d8d3cd550b8a126949364c448')
+sha256sums=('475e68ce3a036e47c72a3d59cca8215c77b00ab3ca188fea3572cc739481d528')
 
 package() {
     install -Dm755 "${srcdir}/tessoa/tessoa" "${pkgdir}/usr/bin/tessoa"
