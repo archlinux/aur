@@ -3,7 +3,7 @@
 # Co-Maintainer: Olaf Wriggers <olaf@olwig.xyz>
 
 pkgname=grok-bot-bin
-pkgver=1.12.1
+pkgver=1.14.0
 pkgrel=1
 pkgdesc='Grok Bot desktop agent'
 arch=('x86_64')
@@ -32,7 +32,7 @@ provides=('sand' 'grok-bot')
 conflicts=('sand' 'grok-bot' 'grokbot-linux-port' 'grokbot-linux-port-bin')
 replaces=('grok-bot')
 options=('!strip' '!debug')
-_commit=b7c6a05d82b157970fbf2382ac471b2de739bf00
+_commit=ca06e62d39cec89bf1a79e14035cdf8ff12a959e
 source=(
     "grok-bot_${pkgver}_amd64.deb::https://downloads.cursor.com/grokbot/stable/${_commit}/linux/x64/grok-bot_${pkgver}_amd64.deb"
     grok-bot.sh
@@ -40,7 +40,7 @@ source=(
     extract-asar.py
 )
 sha256sums=(
-    '412f95bd0eb21f42869e26eeb2bd25f16fc202a6a767ea5251d096b5ced20709'
+    'dc618b029f72a2ed6c526e9aa051bfbdde933ec81883222b92e10cbcd4236d55'
     '9b3cccfada1dbe44ce794177181515aaf328603484327ef72a914234544bfbf8'
     '9ea1f1939677ec7364bc024ec4b87f8873ef41e6b1b5cec407d0a022ca3678f6'
     '86e6a9d2ce60f974c002a0187fdca7f111744ff4a1187dc70ba415fe6c715942'
