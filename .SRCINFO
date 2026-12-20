@@ -1,0 +1,14 @@
+pkgbase = rtl-ais
+	pkgdesc = AIS ship position receiver and decoder for RTL-SDR dongles
+	pkgver = 0.3.r78.gd84764b
+	pkgrel = 1
+	url = https://github.com/dgiardini/rtl-ais
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0-or-later
+	depends = glibc
+	depends = rtl-sdr
+	source = rtl-ais-d84764bd20d93de68d3275e4914f897adfb353cc.tar.gz::https://github.com/dgiardini/rtl-ais/archive/d84764bd20d93de68d3275e4914f897adfb353cc.tar.gz
+	sha256sums = d22ade5732eb611ab21a7b80a3278793a47a12bd77d8174d051a43a761c8e269
+
+pkgname = rtl-ais
