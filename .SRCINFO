@@ -1,0 +1,18 @@
+pkgbase = python-spafe
+	pkgdesc = Simplified Python Audio Features Extraction
+	pkgver = 0.3.3
+	pkgrel = 1
+	url = https://github.com/SuperKogito/spafe
+	arch = any
+	license = BSD-3-Clause
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = python-numpy
+	depends = python-scipy
+	source = https://files.pythonhosted.org/packages/3c/eb/86c0433f98b56870bd4a9548463ffa054302f01f6ca75151b7d364a1da7f/spafe-0.3.3.tar.gz
+	sha256sums = fc3034d8d74a3034decdf91cf6c81a07f4f13518e84d1a49503da0263ba4e760
+
+pkgname = python-spafe
