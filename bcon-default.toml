@@ -7,7 +7,11 @@
 [keybinds]
 # Hold display shortcuts for two seconds. Set a binding to [] to disable it.
 copy = ["ctrl+shift+c"]
+copy_last_output = []
+copy_url = []
+copy_path = []
 paste = ["ctrl+shift+v"]
+paste_single_line = []
 screenshot = [
     "ctrl+shift+s",
     "printscreen",
@@ -47,6 +51,11 @@ pane_left = ["ctrl+shift+left"]
 pane_right = ["ctrl+shift+right"]
 pane_up = ["ctrl+shift+up"]
 pane_down = ["ctrl+shift+down"]
+swap_pane = ["ctrl+shift+p"]
+swap_left = []
+swap_right = []
+swap_up = []
+swap_down = []
 resize_left = ["ctrl+shift+alt+left"]
 resize_right = ["ctrl+shift+alt+right"]
 resize_up = ["ctrl+shift+alt+up"]
@@ -56,6 +65,14 @@ new_tab = ["ctrl+shift+t"]
 close_tab = ["ctrl+shift+q"]
 next_tab = ["ctrl+pagedown"]
 prev_tab = ["ctrl+pageup"]
+toggle_last_tab = []
+toggle_last_pane = []
+move_tab_left = []
+move_tab_right = []
+toggle_split_orientation = []
+detach_pane = []
+join_tab_right = []
+join_tab_down = []
 
 [font]
 # main = ""                    # Monospace font name or path (e.g. "FiraCode")
@@ -176,7 +193,7 @@ prev_tab = ["ctrl+pageup"]
 # =============================================================================
 # [keyboard]
 # repeat_delay = 400        # Key repeat delay in milliseconds
-# repeat_rate = 30          # Key repeat rate in milliseconds
+# repeat_rate = 30          # Key repeat interval in ms, 0 disables repeat
 # xkb_layout = "us"         # XKB keyboard layout (e.g., "us", "jp", "de")
 # xkb_variant = ""          # XKB layout variant (e.g., "dvorak", "nodeadkeys")
 # xkb_options = ""          # XKB options (e.g., "ctrl:nocaps", "compose:ralt")
@@ -190,6 +207,7 @@ prev_tab = ["ctrl+pageup"]
 # tap_to_click = true        # Enable tap-to-click on touchpads
 # natural_scroll = false     # Enable natural (reverse) scrolling
 # disable_while_typing = true # Disable touchpad while typing
+# hide_after_ms = 0          # Hide an idle pointer after N ms, 0 disables
 
 # =============================================================================
 # Display Settings (Optional)
