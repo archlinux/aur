@@ -15,9 +15,9 @@ source_x86_64=("tarpi-$pkgver-x86_64::$url/releases/download/v$pkgver/tarpi-x86_
 source_aarch64=("tarpi-$pkgver-aarch64::$url/releases/download/v$pkgver/tarpi-aarch64-unknown-linux-gnu")
 source_armv7h=("tarpi-$pkgver-armv7h::$url/releases/download/v$pkgver/tarpi-armv7-unknown-linux-gnueabihf")
 sha256sums=('258e9e642861c1b29cda3340766a90177481ace23f47bf0b4e2960c90bc5d247')
-sha256sums_x86_64=('4ac48db3b8db2fc0b1b45564da9174d051bd7ce94a9d07adc289f5f2c712f5c7')
-sha256sums_aarch64=('3603b5ee9732479fd592e9ef168016b6f3b39f20f5fd108c5497cd850d291136')
-sha256sums_armv7h=('4b4394884d2bb4387b75f7d637fa9f7d28d118e56b42a6a8917af9e3724b0036')
+sha256sums_x86_64=('734d5bb35911f769af8090aafccae174e9f47466975b4502ab9b13343f50a2b1')
+sha256sums_aarch64=('6a991184adce5c1e168ba90d67cf7e363d641ee4253dda24e478bc10d15016fd')
+sha256sums_armv7h=('e1f7f4cfb8404696451ffffd86444d16480b197314091c787b82fd6f94ab0e4c')
 
 package() {
   case "$CARCH" in
