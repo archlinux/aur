@@ -1,6 +1,6 @@
 # Maintainer: Michael Schubert <mschu.dev at gmail> github.com/mschubert/PKGBUILDs
 pkgname=libsbml
-pkgver=5.21.2
+pkgver=5.22.0
 pkgrel=1
 pkgdesc="XML-based description language for computational models in systems biology"
 url="https://github.com/sbmlteam/libsbml"
@@ -11,7 +11,7 @@ optdepends=('python: Python bindings') # 'perl' 'ruby' 'java-runtime' 'octave' '
 makedepends=('cmake' 'swig' 'python') # 'perl' 'ruby' 'java-environment' 'octave' 'mono'
 options=('!libtool')
 source=($pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz)
-sha256sums=('7649262405660a16161db8324ae817e3509fca072c6a06a80d6487d30f97d3be')
+sha256sums=('6e873d9455ebb922e81e12ad7f16bd7f21a01851e973c5ee8118cc62842a6869')
 
 build() {
   cmake -S "$pkgname-$pkgver" -B "build-$pkgver" \

@@ -1,6 +1,6 @@
 pkgbase = libsbml
 	pkgdesc = XML-based description language for computational models in systems biology
-	pkgver = 5.21.2
+	pkgver = 5.22.0
 	pkgrel = 1
 	url = https://github.com/sbmlteam/libsbml
 	arch = i686
@@ -17,7 +17,7 @@ pkgbase = libsbml
 	depends = zlib
 	optdepends = python: Python bindings
 	options = !libtool
-	source = libsbml-5.21.2.tar.gz::https://github.com/sbmlteam/libsbml/archive/v5.21.2.tar.gz
-	sha256sums = 7649262405660a16161db8324ae817e3509fca072c6a06a80d6487d30f97d3be
+	source = libsbml-5.22.0.tar.gz::https://github.com/sbmlteam/libsbml/archive/v5.22.0.tar.gz
+	sha256sums = 6e873d9455ebb922e81e12ad7f16bd7f21a01851e973c5ee8118cc62842a6869
 
 pkgname = libsbml
