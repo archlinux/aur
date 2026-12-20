@@ -3,7 +3,7 @@
 # shellcheck disable=SC2034,SC2148,SC2154
 
 pkgname='dsr'
-pkgver=2.5.0
+pkgver=2.6.0
 pkgrel=1
 pkgdesc="Video compression tool"
 arch=('x86_64')
@@ -14,7 +14,7 @@ conflicts=("$pkgname")
 optdepends=('ffmpeg: needed for some encoders')
 source_x86_64=("$pkgname-$pkgver.zip::https://git.mylloon.fr/Anri/dsr/releases/download/$pkgver/dsr-linux-x64-$pkgver.zip"
                "https://git.mylloon.fr/Anri/dsr/raw/branch/main/image/icon.png")
-sha256sums_x86_64=('136478b799f0e6f35112a2ed037046e6830410b431efd4f42183bf98cab60642'
+sha256sums_x86_64=('f8252e60ff34d560d59b24cd0b32a87edf260747b57560059476dd20c510b3e5'
                    '4233e03f2fcfa583ccfe5358c8709b459f1f2e9048cad837bb93d69c92fba17f')
 
 package() {
