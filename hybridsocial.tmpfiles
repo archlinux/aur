@@ -1,0 +1,4 @@
+d /var/lib/hybridsocial 0750 hybridsocial hybridsocial
+d /var/lib/hybridsocial/uploads 0750 hybridsocial hybridsocial
+d /var/lib/hybridsocial/tmp 0750 hybridsocial hybridsocial
+z /etc/hybridsocial/hybridsocial.env 0640 root hybridsocial

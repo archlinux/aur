@@ -1,0 +1,20 @@
+[Unit]
+Description=HybridSocial web app
+After=network.target hybridsocial-backend.service
+
+[Service]
+Type=exec
+User=hybridsocial
+Group=hybridsocial
+WorkingDirectory=/usr/lib/hybridsocial/frontend
+EnvironmentFile=/etc/hybridsocial/hybridsocial.env
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=3000 INTERNAL_API_URL=http://127.0.0.1:4000 PROTOCOL_HEADER=x-forwarded-proto HOST_HEADER=x-forwarded-host ADDRESS_HEADER=x-forwarded-for XFF_DEPTH=1
+ExecStart=/usr/bin/node build
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

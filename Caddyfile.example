@@ -1,0 +1,22 @@
+# Minimal reverse proxy for HybridSocial, without upstream's WAF and
+# CrowdSec (see Caddyfile in this folder for their full setup).
+example.com {
+	@streaming path /api/v1/streaming/*
+	handle @streaming {
+		reverse_proxy 127.0.0.1:4000 {
+			flush_interval -1
+			transport http {
+				read_timeout 0
+			}
+		}
+	}
+
+	@api path /api/* /.well-known/* /nodeinfo/* /inbox /actor /users/* /actors/* /activities/* /posts/* /dm/* /oauth/* /media/* /proxy/* /robots.txt /sitemap.xml /sitemap/*
+	handle @api {
+		reverse_proxy 127.0.0.1:4000
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:3000
+	}
+}

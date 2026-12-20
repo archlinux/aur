@@ -1,0 +1,21 @@
+_env=/etc/hybridsocial/hybridsocial.env
+
+_secrets() {
+  sh /usr/share/hybridsocial/generate-secrets.sh "$_env" > /dev/null
+  if ! grep -q '^RELEASE_COOKIE=.' "$_env"; then
+    sed -i "s|^RELEASE_COOKIE=.*|RELEASE_COOKIE=$(openssl rand -hex 32)|" "$_env"
+  fi
+}
+
+post_install() {
+  _secrets
+  echo "==> Set PHX_HOST, ORIGIN and DATABASE_URL in $_env, then:"
+  echo "==>   systemctl enable --now hybridsocial-backend hybridsocial-frontend"
+  echo "==>   sudo -u hybridsocial hybridsocial eval 'Hybridsocial.Release.setup()'"
+  echo "==>   systemctl restart hybridsocial-backend"
+  echo "==> A reverse proxy example is in /usr/share/doc/hybridsocial/Caddyfile.example"
+}
+
+post_upgrade() {
+  _secrets
+}

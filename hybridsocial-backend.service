@@ -1,0 +1,24 @@
+[Unit]
+Description=HybridSocial backend
+After=network-online.target postgresql.service valkey.service nats-server.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=hybridsocial
+Group=hybridsocial
+WorkingDirectory=/var/lib/hybridsocial
+EnvironmentFile=/etc/hybridsocial/hybridsocial.env
+Environment=PHX_SERVER=true PORT=4000 HOME=/var/lib/hybridsocial RELEASE_TMP=/var/lib/hybridsocial/tmp UPLOADS_DIR=/var/lib/hybridsocial/uploads
+ExecStartPre=/usr/lib/hybridsocial/backend/bin/hybridsocial eval "Hybridsocial.Release.migrate()"
+ExecStart=/usr/lib/hybridsocial/backend/bin/hybridsocial start
+ExecStop=/usr/lib/hybridsocial/backend/bin/hybridsocial stop
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/hybridsocial
+
+[Install]
+WantedBy=multi-user.target
