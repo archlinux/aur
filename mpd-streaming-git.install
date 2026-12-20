@@ -1,0 +1,19 @@
+post_install() {
+  cat <<EOF
+==> To play from Tidal or Qobuz, log in once before starting MPD, as
+    the user MPD runs as.  For your own user (systemctl --user):
+
+        mpd-tidal-login --pkce ~/.config/mpd/tidal.json
+        mpd-qobuz-login ~/.config/mpd/qobuz.json
+
+    For the system service (user "mpd", which has no browser):
+
+        sudo -u mpd mpd-tidal-login --pkce /var/lib/mpd/tidal.json
+        sudo -u mpd mpd-qobuz-login --paste /var/lib/mpd/qobuz.json
+
+    Then add the "input" and "database" blocks of
+    /usr/share/doc/mpd/tidal/mpd.conf and
+    /usr/share/doc/mpd/qobuz/mpd.conf to your mpd.conf, with these
+    files as "session_file".  See the README.md next to each of them.
+EOF
+}
