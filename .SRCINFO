@@ -1,6 +1,6 @@
 pkgbase = cc-pane-bin
 	pkgdesc = Web version of CC-Panes, a multi-instance split-pane manager for Claude Code
-	pkgver = 0.13.10
+	pkgver = 0.13.11
 	pkgrel = 1
 	url = https://github.com/wuxiran/cc-pane
 	arch = x86_64
@@ -13,11 +13,11 @@ pkgbase = cc-pane-bin
 	provides = cc-pane
 	conflicts = cc-pane
 	options = !debug
-	source = cc-pane-bin-0.13.10-LICENSE::https://raw.githubusercontent.com/wuxiran/cc-pane/v0.13.10/LICENSE
+	source = cc-pane-bin-0.13.11-LICENSE::https://raw.githubusercontent.com/wuxiran/cc-pane/v0.13.11/LICENSE
 	sha256sums = 4e2b851b4f15c6ae5e92074b5019d25a4df77458dec9eed43747c052fc4bd385
-	source_x86_64 = cc-pane-bin-0.13.10-x86_64.tar.gz::https://github.com/wuxiran/cc-pane/releases/download/v0.13.10/cc-panes-web_0.13.10_linux-x86_64.tar.gz
-	sha256sums_x86_64 = 4ea07a3f27ab9b99340579d467dbbfd2c7a3ce81b4e7dca3529d9e5249b7f2e6
-	source_aarch64 = cc-pane-bin-0.13.10-aarch64.tar.gz::https://github.com/wuxiran/cc-pane/releases/download/v0.13.10/cc-panes-web_0.13.10_linux-aarch64.tar.gz
-	sha256sums_aarch64 = 46555b26f1bf97eab569608eb37da454e88cb0a8577918a8f5f0ba48000b0d0d
+	source_x86_64 = cc-pane-bin-0.13.11-x86_64.tar.gz::https://github.com/wuxiran/cc-pane/releases/download/v0.13.11/cc-panes-web_0.13.11_linux-x86_64.tar.gz
+	sha256sums_x86_64 = f5f73f25e7284a68f3b83d2323eb0b693ce5efe32ed7a4a2b8a25bdd3c26df6e
+	source_aarch64 = cc-pane-bin-0.13.11-aarch64.tar.gz::https://github.com/wuxiran/cc-pane/releases/download/v0.13.11/cc-panes-web_0.13.11_linux-aarch64.tar.gz
+	sha256sums_aarch64 = 584ae7c2876c54f25a84ca136e76ed2fa8888fa60a704760a4bf58a3496be3d6
 
 pkgname = cc-pane-bin
