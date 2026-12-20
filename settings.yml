@@ -1,0 +1,21 @@
+# SearXNG configuration for the Arch package.
+# Upstream defaults live in /usr/share/doc/searxng/ (searx/settings.yml);
+# only the values that need an Arch-specific choice are set here.
+use_default_settings: true
+
+server:
+    # Deliberately keep the upstream placeholder: a secret key must never be
+    # baked into a shared package. Set a unique value per instance, e.g. via
+    # `openssl rand -hex 32`, before exposing the instance publicly.
+    secret_key: "ultrasecretkey"
+    limiter: true
+
+# Arch's valkey package provides the virtual `redis` package. The default
+# loopback TCP URL works with either provider; no password is hard-coded here.
+valkey:
+    url: valkey://localhost:6379/0
+
+checker:
+    scheduling:
+        start_after: [300, 1800]
+        every: [86400, 90000]

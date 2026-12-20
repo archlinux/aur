@@ -1,0 +1,2 @@
+u searxng - "SearXNG metasearch engine" /var/lib/searxng
+m searxng valkey
