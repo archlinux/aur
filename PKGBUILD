@@ -1,7 +1,7 @@
 # Maintainer: czyt <czytcn@gmail.com>
 
 pkgname=nex-bin
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Terminal emulator with persistent sessions, tabs, and splits"
 arch=('x86_64')
@@ -14,7 +14,7 @@ options=('!strip' '!debug')
 
 _archive="nex-linux-x86_64.tar.gz"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::https://github.com/huacnlee/nex/releases/download/v${pkgver}/${_archive}")
-sha256sums_x86_64=('f23d9d58bb5fd9ca58205fd4e530beab22ba15a7859fbe7c5f0737e7075d8d83')
+sha256sums_x86_64=('1a04f83905d0cc0d2d6f77f814a3bdff5407526c2870e32a538046b2a45ff195')
 
 package() {
     # The NSH runtime resolves its nsh/ bundle relative to the canonical
