@@ -1,0 +1,29 @@
+pkgbase = owd
+	pkgdesc = Open Wireless Daemon, an iwd-compatible fork
+	pkgver = 3.12.r14.g89e84190
+	pkgrel = 1
+	url = https://github.com/open-wireless-daemon/owd
+	arch = x86_64
+	license = LGPL-2.1-or-later
+	checkdepends = openssl
+	makedepends = dbus
+	makedepends = python-docutils
+	makedepends = systemd
+	depends = ell
+	depends = glibc
+	depends = libgcc
+	depends = readline
+	depends = libreadline.so
+	optdepends = qrencode: display a QR code during DPP provisioning
+	provides = iwd=3.12.r14.g89e84190
+	conflicts = iwd
+	conflicts = owd-git
+	options = !lto
+	source = owd-89e841908883c939692c4dcf62e9c40bf71f34d4.tar.gz::https://github.com/open-wireless-daemon/owd/archive/89e841908883c939692c4dcf62e9c40bf71f34d4.tar.gz
+	source = https://www.kernel.org/pub/linux/libs/ell/ell-0.83.tar.xz
+	source = 0001-use-network-group-for-unprivileged-access.diff
+	sha256sums = b27a6b4cfae29b0ba0001e734b20ef73339fb858fa9a9a1dc2388de073566570
+	sha256sums = 39a562f5ab2768e69da1ffbb1f98a8eb3483baffc7d2ef6adc3705e4fd4e53fb
+	sha256sums = d5fb4fb864b7a0632117aa2039df535ab5c1d024ae618a1f09e34dfab8ee0cc7
+
+pkgname = owd
