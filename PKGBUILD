@@ -2,7 +2,7 @@
 # Contributor: Philipp A. <flying-sheep@web.de>
 # Contributor: Kyle Meyer <kyle@kyleam.com>
 pkgname=snakemake
-pkgver=9.27.1
+pkgver=9.27.2
 pkgrel=1
 pkgdesc='Python-based language and execution environment for GNU Make-like workflows'
 arch=(any)
@@ -41,21 +41,11 @@ depends=(
     'python-sqlmodel>=0.0.37'
 )
 makedepends=(python-setuptools python-build python-installer python-wheel python-setuptools-scm)
-optdepends=(
-    'python-pygments: For report generation'
-    'python-biopython: For GenBank/NCBI Entrez support'
-    'python-easywebdav: For WebDAV support'
-    'python-pysftp: For SFTP support'
-    'python-boto3: For AWS support'
-    'python-moto: For AWS support'
-    'python-dropbox: For Dropbox support'
-    'python-ftputil: For FTP support'
-    'python-xrootd: For XRootD support'
-    'slacker: For messaging'
-)
+# Remote storage is provided by plugins from https://snakemake.github.io/snakemake-plugin-catalog/
+optdepends=('python-pygments: For report generation')
 license=(MIT)
 source=("https://files.pythonhosted.org/packages/source/${pkgname::1}/$pkgname/$pkgname-$pkgver.tar.gz")
-sha256sums=('f772714bb4133f836f0b5c3124ed70ef954c223aa034d6fcaf0282a4bbb98a5e')
+sha256sums=('e2e1f0b38530d3a71534eabeed09b3be8904f2e5c84d50011f87b53c75b88a8f')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"

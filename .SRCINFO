@@ -1,6 +1,6 @@
 pkgbase = snakemake
 	pkgdesc = Python-based language and execution environment for GNU Make-like workflows
-	pkgver = 9.27.1
+	pkgver = 9.27.2
 	pkgrel = 1
 	url = https://snakemake.readthedocs.io
 	arch = any
@@ -47,16 +47,7 @@ pkgbase = snakemake
 	depends = python-conda-inject<2.0
 	depends = python-sqlmodel>=0.0.37
 	optdepends = python-pygments: For report generation
-	optdepends = python-biopython: For GenBank/NCBI Entrez support
-	optdepends = python-easywebdav: For WebDAV support
-	optdepends = python-pysftp: For SFTP support
-	optdepends = python-boto3: For AWS support
-	optdepends = python-moto: For AWS support
-	optdepends = python-dropbox: For Dropbox support
-	optdepends = python-ftputil: For FTP support
-	optdepends = python-xrootd: For XRootD support
-	optdepends = slacker: For messaging
-	source = https://files.pythonhosted.org/packages/source/s/snakemake/snakemake-9.27.1.tar.gz
-	sha256sums = f772714bb4133f836f0b5c3124ed70ef954c223aa034d6fcaf0282a4bbb98a5e
+	source = https://files.pythonhosted.org/packages/source/s/snakemake/snakemake-9.27.2.tar.gz
+	sha256sums = e2e1f0b38530d3a71534eabeed09b3be8904f2e5c84d50011f87b53c75b88a8f
 
 pkgname = snakemake
