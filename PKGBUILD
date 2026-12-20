@@ -2,7 +2,7 @@
 
 pkgname=rox-player
 pkgver=2.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Fast, composable music player written in rust (foobar2000 for the current year)"
 arch=('x86_64')
 url="https://github.com/zealsprince/rox"
@@ -88,4 +88,7 @@ package() {
   install -Dm644 "crates/rox/assets/app/rox.desktop" "$pkgdir/usr/share/applications/rox.desktop"
   
   install -Dm644 "crates/rox/assets/app/rox.png" "$pkgdir/usr/share/pixmaps/rox.png"
+
+  # File types: .roxw, .roxo, .roxp and .roxr open in rox
+  install -Dm644 "crates/rox/assets/app/com.zealsprince.rox.xml" "$pkgdir/usr/share/mime/packages/com.zealsprince.rox.xml"
 }
