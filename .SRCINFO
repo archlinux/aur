@@ -1,0 +1,33 @@
+pkgbase = theia-de-bare-git
+	pkgdesc = Theia Wayland compositor, no shell (bring your own bar)
+	pkgver = 4.34.4.r11.gef9b4b8
+	pkgrel = 1
+	url = https://github.com/Aion-Kosmos/TheiaDE
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = git
+	makedepends = rust
+	makedepends = pkgconf
+	depends = libinput
+	depends = libdrm
+	depends = mesa
+	depends = seatd
+	depends = systemd-libs
+	depends = libxkbcommon
+	depends = expat
+	optdepends = xdg-desktop-portal: file choosers and screen sharing
+	optdepends = xdg-desktop-portal-gtk: file chooser and app chooser
+	optdepends = xdg-desktop-portal-wlr: screen sharing and screenshots
+	optdepends = pipewire: audio and screen sharing
+	optdepends = wireplumber: audio session manager
+	optdepends = polkit: privilege prompts (run your own agent)
+	optdepends = xorg-xwayland: X11 application support
+	optdepends = waybar: a status bar
+	optdepends = mako: notifications
+	optdepends = hyprlock: a lock screen (any ext-session-lock locker works)
+	provides = theia-de-bare=4.34.4.r11.gef9b4b8
+	conflicts = theia-de-bare
+	source = theia-de-bare-git::git+https://github.com/Aion-Kosmos/TheiaDE.git
+	sha256sums = SKIP
+
+pkgname = theia-de-bare-git
