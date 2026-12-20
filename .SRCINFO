@@ -1,0 +1,121 @@
+pkgbase = brother-rjtdtj
+	pkgdesc = CUPS drivers for Brother RJ, TD and TJ label printers
+	pkgver = 1.0.0.21
+	pkgrel = 1
+	url = https://support.brother.com/
+	arch = x86_64
+	license = LicenseRef-Brother
+	depends = cups
+	depends = libcups
+	depends = glibc
+	depends = libusb
+	options = !strip
+	options = !debug
+	source = https://download.brother.com/welcome/dlfp100747/tgdlpr10021.zip
+	source = LICENSE
+	sha256sums = 671b6faa52bf5fa89b39804c09635f6d54b581c28557273ed74a3450aa8d2333
+	sha256sums = cdd1955a9996bc246ba54e84f0a5ccbfdf6623962b668188762389aa79ef9811
+
+pkgname = brother-rjtdtj-common
+	pkgdesc = Shared CUPS filter and backends for Brother RJ/TD/TJ printers
+	install = brother-rjtdtj.install
+
+pkgname = brother-rj2035b
+	pkgdesc = CUPS driver for the Brother RJ-2035B label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-rj2055wb
+	pkgdesc = CUPS driver for the Brother RJ-2055WB label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-rj3035b
+	pkgdesc = CUPS driver for the Brother RJ-3035B label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-rj3055wb
+	pkgdesc = CUPS driver for the Brother RJ-3055WB label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-td4420tn
+	pkgdesc = CUPS driver for the Brother TD-4420TN label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-td4520tn
+	pkgdesc = CUPS driver for the Brother TD-4520TN label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-td4650tnwb
+	pkgdesc = CUPS driver for the Brother TD-4650TNWB label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-td4650tnwbr
+	pkgdesc = CUPS driver for the Brother TD-4650TNWBR label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-td4750tnwb
+	pkgdesc = CUPS driver for the Brother TD-4750TNWB label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-td4750tnwbr
+	pkgdesc = CUPS driver for the Brother TD-4750TNWBR label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-tj4005dn
+	pkgdesc = CUPS driver for the Brother TJ-4005DN label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-tj4010tn
+	pkgdesc = CUPS driver for the Brother TJ-4010TN label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-tj4020tn
+	pkgdesc = CUPS driver for the Brother TJ-4020TN label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-tj4021tn
+	pkgdesc = CUPS driver for the Brother TJ-4021TN label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-tj4021tnr
+	pkgdesc = CUPS driver for the Brother TJ-4021TNR label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-tj4120tn
+	pkgdesc = CUPS driver for the Brother TJ-4120TN label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-tj4121tn
+	pkgdesc = CUPS driver for the Brother TJ-4121TN label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-tj4121tnr
+	pkgdesc = CUPS driver for the Brother TJ-4121TNR label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-tj4420tn
+	pkgdesc = CUPS driver for the Brother TJ-4420TN label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-tj4422tn
+	pkgdesc = CUPS driver for the Brother TJ-4422TN label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-tj4520tn
+	pkgdesc = CUPS driver for the Brother TJ-4520TN label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-tj4522tn
+	pkgdesc = CUPS driver for the Brother TJ-4522TN label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-tj4620tn
+	pkgdesc = CUPS driver for the Brother TJ-4620TN label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-tj6421tn
+	pkgdesc = CUPS driver for the Brother TJ-6421TN label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1
+
+pkgname = brother-tj6521tn
+	pkgdesc = CUPS driver for the Brother TJ-6521TN label printer
+	depends = brother-rjtdtj-common=1.0.0.21-1

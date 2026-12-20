@@ -1,0 +1,8 @@
+post_install() {
+  echo 'Restart CUPS to load the new printer drivers.'
+  echo 'Register your printer at http://localhost:631/.'
+}
+
+post_upgrade() {
+  post_install
+}
