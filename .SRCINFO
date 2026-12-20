@@ -1,7 +1,7 @@
 pkgbase = freebuff-desktop-bin
 	pkgdesc = Desktop app for the Freebuff coding agent
 	pkgver = 0.0.212
-	pkgrel = 4
+	pkgrel = 5
 	url = https://freebuff.com
 	arch = x86_64
 	license = MIT
@@ -39,6 +39,7 @@ pkgbase = freebuff-desktop-bin
 	depends = systemd-libs
 	depends = xdg-utils
 	depends = zlib
+	optdepends = bubblewrap: /usr/bin/bwrap sandbox for sponsored agent tasks on Linux
 	optdepends = dunst: notification daemon for sessions without one
 	optdepends = gnome-keyring: org.freedesktop.secrets credential storage
 	optdepends = gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray host on GNOME

@@ -2,7 +2,7 @@
 # depends: DT_NEEDED union + by-name loads (libsecret-1.so.0, libnotify.so.4, libEGL.so.1, libGL.so.1, libfontconfig.so.1, xdg-open) + system curl HTTPS trust from Freebuff 0.0.212 amd64 deb, resolved against core+extra 2026-12-18
 pkgname=freebuff-desktop-bin
 pkgver=0.0.212
-pkgrel=4
+pkgrel=5
 pkgdesc="Desktop app for the Freebuff coding agent"
 arch=('x86_64')
 url="https://freebuff.com"
@@ -39,7 +39,8 @@ depends=('alsa-lib'
          'systemd-libs'
          'xdg-utils'
          'zlib')
-optdepends=('dunst: notification daemon for sessions without one'
+optdepends=('bubblewrap: /usr/bin/bwrap sandbox for sponsored agent tasks on Linux'
+            'dunst: notification daemon for sessions without one'
             'gnome-keyring: org.freedesktop.secrets credential storage'
             'gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray host on GNOME'
             'intel-media-driver: Intel VA-API driver (iHD_drv_video.so) for hardware video decode on Broadwell and newer'
