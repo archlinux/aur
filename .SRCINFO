@@ -1,6 +1,6 @@
 pkgbase = pgconsole
 	pkgdesc = Web-based PostgreSQL editor with access control and audit logging
-	pkgver = 2.0.0
+	pkgver = 2.0.1
 	pkgrel = 1
 	url = https://github.com/pgplex/pgconsole
 	arch = any
@@ -8,7 +8,7 @@ pkgbase = pgconsole
 	makedepends = jq
 	makedepends = npm
 	depends = nodejs
-	source = https://registry.npmjs.org/@pgplex/pgconsole/-/pgconsole-2.0.0.tgz
-	sha256sums = 7707d4ab1dc6a3df6be55dc1a9efb95e219101d282c00a48516075c3542089ea
+	source = https://registry.npmjs.org/@pgplex/pgconsole/-/pgconsole-2.0.1.tgz
+	sha256sums = 27e1b4e5a78bf2142b32acf2e68231f22671e270d3a240545aedf3111715a823
 
 pkgname = pgconsole

@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=pgconsole
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="Web-based PostgreSQL editor with access control and audit logging"
 arch=('any')
@@ -10,7 +10,7 @@ license=('Apache-2.0')
 depends=('nodejs')
 makedepends=('jq' 'npm')
 source=("https://registry.npmjs.org/@pgplex/${pkgname}/-/${pkgname}-${pkgver}.tgz")
-sha256sums=('7707d4ab1dc6a3df6be55dc1a9efb95e219101d282c00a48516075c3542089ea')
+sha256sums=('27e1b4e5a78bf2142b32acf2e68231f22671e270d3a240545aedf3111715a823')
 
 # Modules the server bundle leaves external, as in upstream scripts/build-server.mjs
 _externals=('pg' 'postgres' 'express' '@libpg-query/parser' '@electric-sql/pglite' '@electric-sql/pglite-socket')
