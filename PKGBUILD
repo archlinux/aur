@@ -1,4 +1,4 @@
-# Maintainer: Mark Collins <tera_1225 [aaht] hotmail ðot com>
+# Maintainer: marcool04
 pkgname=imgdataopt-git
 _pkgname=imgdataopt
 pkgver=r73.5906ee3
