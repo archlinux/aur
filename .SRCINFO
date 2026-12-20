@@ -1,16 +1,15 @@
 pkgbase = uefictl-git
-	pkgdesc = Show UEFI settings as they appear in the firmware setup menu (Git version)
-	pkgver = 0.1.0.r0.g38dbdba
+	pkgdesc = Show the motherboard firmware (UEFI or legacy BIOS) settings as the setup menu shows them (git version)
+	pkgver = 0.2.0.r0.ge3ceed5
 	pkgrel = 1
 	url = https://github.com/madmoh/uefictl
 	arch = x86_64
-	arch = aarch64
 	license = MIT
 	makedepends = cargo
 	makedepends = git
 	depends = glibc
 	depends = libgcc
-	provides = uefictl=0.1.0.r0.g38dbdba
+	provides = uefictl=0.2.0.r0.ge3ceed5
 	conflicts = uefictl
 	conflicts = uefictl-bin
 	options = !debug
