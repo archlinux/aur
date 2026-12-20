@@ -1,6 +1,6 @@
 pkgbase = aimp
 	pkgdesc = Powerful free audio player, converter and tag editor (v6 Beta, Unstable)
-	pkgver = 6.00.3098
+	pkgver = 6.00.3103
 	pkgrel = 1
 	url = https://www.aimp.ru
 	changelog = changelog
@@ -19,9 +19,9 @@ pkgbase = aimp
 	optdepends = aimp-skins: external skins
 	provides = aimp
 	conflicts = aimp
-	source = https://aimp.ru/files/desktop/builds/aimp-6.00.3098rc1-1-x86_64.pkg.tar.zst
+	source = https://aimp.ru/files/desktop/builds/aimp-6.00.3103rc2-1-x86_64.pkg.tar.zst
 	source = changelog
-	sha256sums = 74b9aa7190a35a176d3c35402d034aceb24bbcc624d530236b4f9cc77c924cc2
-	sha256sums = 70550e419cbf649cd9c78816f307d7438b8b56c32aa7d827ab621fb02e3ed6c7
+	sha256sums = ce4c723d723b515b6d6ef4d076541bdc78bed649dac339f0d5a9104d92d0be96
+	sha256sums = 1798a71c9993b6745a3516d92763f9a0e9a643c7c9c99e629d677a18e5537252
 
 pkgname = aimp
