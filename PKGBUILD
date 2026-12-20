@@ -1,13 +1,14 @@
 # nimbra-bin
-# depends: DT_NEEDED union of installed ELFs (main binary + bundled usr/lib/nimbra WPE runtime, RUNPATH $ORIGIN/../lib/nimbra) minus bundled sonames, plus by-name libvulkan/libEGL, from nimbra 0.1.78 deb, resolved against core+extra 2026-12-20; license from payload copyright/metainfo (GPL-3.0-or-later)
+# depends: DT_NEEDED union of installed ELFs (main binary + bundled usr/lib/nimbra WPE runtime, RUNPATH $ORIGIN/../lib/nimbra) minus bundled sonames, plus by-name libvulkan/libEGL and /usr/bin/bwrap + /usr/bin/xdg-dbus-proxy sandbox helpers, from nimbra 0.1.79 deb, resolved against core+extra 2026-12-20; license from payload copyright/metainfo (GPL-3.0-or-later)
 pkgname=nimbra-bin
-pkgver=0.1.78
+pkgver=0.1.79
 pkgrel=1
 pkgdesc="A calm, fast email client"
 arch=('x86_64')
 url="https://nimbra.me"
 license=('GPL-3.0-or-later')
 depends=('at-spi2-core'
+         'bubblewrap'
          'ca-certificates-mozilla>=3.131.1'
          'expat'
          'fontconfig'
@@ -33,6 +34,7 @@ depends=('at-spi2-core'
          'openssl'
          'sqlite'
          'vulkan-icd-loader'
+         'xdg-dbus-proxy'
          'xz'
          'zlib')
 provides=('nimbra')
@@ -57,7 +59,7 @@ optdepends=('gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray
 makedepends=('xz'
              'zstd')
 source=("nimbra_${pkgver}_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v${pkgver}/nimbra_${pkgver}_amd64.deb")
-sha256sums=('61dbeca13aa5c24278013ebfee7dad5460a5601f39b0e1fd54bc5806e7cdc910')
+sha256sums=('1a79e992a36ea393fcb7ef0dbd76f09fe269ac8a2f319f7a100dc489038acab5')
 prepare() {
     local deb="${srcdir}/nimbra_${pkgver}_amd64.deb"
     rm -rf "${srcdir}/extract"
