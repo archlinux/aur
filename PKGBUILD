@@ -37,7 +37,7 @@
 #   The package ships its own Electron runtime; the system electron package is not used.
 #   Downloads go to the XDG download directory or $HOME/Music when no Downloads folder exists; scanned music folders are chosen by the user.
 pkgname='musicfree-bin'
-pkgver='1.0.1'
+pkgver='1.0.2'
 pkgrel=1
 pkgdesc='Plugin-based, customizable music player (prebuilt Debian binary)'
 arch=('x86_64')
@@ -51,9 +51,9 @@ conflicts=('musicfree-desktop' 'musicfree-desktop-bin')
 replaces=()
 options=('!strip' '!debug')
 backup=()
-source=('MusicFree-1.0.1-linux-amd64.deb::https://github.com/maotoumao/MusicFreeDesktop/releases/download/v1.0.1/MusicFree-1.0.1-linux-amd64.deb')
-sha256sums=('76650e05de10ed8fe0cb283fbf609b98641a2907b1ba3f2bce949c0d8e556430')
-noextract=('MusicFree-1.0.1-linux-amd64.deb')
+source=('MusicFree-1.0.2-linux-amd64.deb::https://github.com/maotoumao/MusicFreeDesktop/releases/download/v1.0.2/MusicFree-1.0.2-linux-amd64.deb')
+sha256sums=('4394c414fb5fefbf667ae64b3a4cc1aec7dd89350c87308f72071a47a1853983')
+noextract=('MusicFree-1.0.2-linux-amd64.deb')
 
 prepare() {
 cd "$srcdir"

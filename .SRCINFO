@@ -1,6 +1,6 @@
 pkgbase = musicfree-bin
 	pkgdesc = Plugin-based, customizable music player (prebuilt Debian binary)
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
 	url = https://musicfree.catcat.work/
 	arch = x86_64
@@ -40,10 +40,10 @@ pkgbase = musicfree-bin
 	provides = musicfree-desktop-bin
 	conflicts = musicfree-desktop
 	conflicts = musicfree-desktop-bin
-	noextract = MusicFree-1.0.1-linux-amd64.deb
+	noextract = MusicFree-1.0.2-linux-amd64.deb
 	options = !strip
 	options = !debug
-	source = MusicFree-1.0.1-linux-amd64.deb::https://github.com/maotoumao/MusicFreeDesktop/releases/download/v1.0.1/MusicFree-1.0.1-linux-amd64.deb
-	sha256sums = 76650e05de10ed8fe0cb283fbf609b98641a2907b1ba3f2bce949c0d8e556430
+	source = MusicFree-1.0.2-linux-amd64.deb::https://github.com/maotoumao/MusicFreeDesktop/releases/download/v1.0.2/MusicFree-1.0.2-linux-amd64.deb
+	sha256sums = 4394c414fb5fefbf667ae64b3a4cc1aec7dd89350c87308f72071a47a1853983
 
 pkgname = musicfree-bin
