@@ -1,0 +1,26 @@
+pkgbase = powerdeck-bin
+	pkgdesc = Set up and run Elgato Stream Decks, with animated keys and a GTK window (already built)
+	pkgver = 0.1.0.1
+	pkgrel = 1
+	url = https://github.com/flajann2/powerdeck
+	arch = x86_64
+	license = MIT
+	depends = cairo
+	depends = fontconfig
+	depends = glib2
+	depends = glibc
+	depends = gmp
+	depends = gtk4
+	depends = hicolor-icon-theme
+	depends = hidapi
+	depends = librsvg
+	depends = libwebp
+	depends = pango
+	provides = powerdeck=0.1.0.1
+	conflicts = powerdeck
+	options = !debug
+	options = !strip
+	source = https://github.com/flajann2/powerdeck/releases/download/v0.1.0.1/powerdeck-0.1.0.1-1-linux-x86_64.tar.gz
+	sha256sums = f1a30f72016c63422dab42e8b1f0f182e22880ae7c526ea510cb3e6056685523
+
+pkgname = powerdeck-bin
