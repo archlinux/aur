@@ -1,5 +1,5 @@
 pkgname=cockatrice-client-beta
-pkgver=3.2.0beta4
+pkgver=3.2.0beta7
 pkgrel=1
 pkgdesc='Open-source multiplatform program for playing tabletop card games over a network (development beta release)'
 arch=('x86_64')
@@ -22,7 +22,6 @@ depends=(
 
 makedepends=(
     'cmake'
-    'ninja'
     'qt6-tools'
 )
 
@@ -35,7 +34,7 @@ sha256sums=('SKIP')
 build() {
     cd "$srcdir"/*Cockatrice*
 
-    cmake -B build -S . -G Ninja \
+    cmake -B build -S . \
         -DCMAKE_BUILD_TYPE=None \
         -DCMAKE_INSTALL_PREFIX=/usr
 
