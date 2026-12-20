@@ -1,7 +1,7 @@
 # Maintainer: MCbabel <https://github.com/MCbabel>
 pkgname=steam-manifest-downloader-bin
 _pkgname=steam-manifest-downloader
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="Download Steam game depots and manifests with a native desktop app (precompiled)"
 arch=('x86_64')
@@ -25,7 +25,7 @@ source=(
   "${_pkgname}-${pkgver}.AppImage::${url}/releases/download/v${pkgver}/Steam.Manifest.Downloader_${pkgver}_amd64.AppImage"
   "LICENSE-${pkgver}::${url}/raw/v${pkgver}/LICENSE"
 )
-sha256sums=('a82288c5608184cf00b1a7786f055287f9909072a0e6e4b50f8f9e9cd8009958'
+sha256sums=('acd9e54b624a7c1d25879967256d77e7a8ac24053be92bd507649222993213f7'
             'f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505')
 noextract=("${_pkgname}-${pkgver}.AppImage")
 
