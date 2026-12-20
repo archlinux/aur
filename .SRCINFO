@@ -1,14 +1,18 @@
 pkgbase = python-csiread
-	pkgdesc = A **fast** channel state information parser for Intel, Atheros, Nexmon, ESP32 and PicoScenes in Python.
+	pkgdesc = A fast channel state information parser for Intel, Atheros, Nexmon, ESP32 and PicoScenes in Python
 	pkgver = 1.4.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/citysu/csiread
-	arch = any
-	license = custom:MIT License
+	arch = x86_64
+	license = MIT
+	makedepends = cython
 	makedepends = python-build
 	makedepends = python-installer
+	makedepends = python-setuptools
 	makedepends = python-wheel
+	depends = glibc
 	depends = python
+	depends = python-numpy
 	source = https://files.pythonhosted.org/packages/08/4c/94f9d0d788548e6fffbed0491ea7dbc1e83864491e37101c1a2d7cdc9ef4/csiread-1.4.1.tar.gz
 	sha256sums = 5159c81d160c4fa581acc58944bf29d34d712f40721469125a8573bd0f5bbcb7
 
