@@ -1,7 +1,7 @@
 # Maintainer: Your Name <your.email@example.com>
 # 把上面的名字和邮箱改成你自己的，再提交到 AUR。
 
-pkgname=scilab-bin
+pkgname=scilab-official-bin
 pkgver=2027.0.0
 pkgrel=1
 pkgdesc='Scientific software package for numerical computations (official prebuilt binary, full GUI)'

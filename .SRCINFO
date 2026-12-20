@@ -1,4 +1,4 @@
-pkgbase = scilab-bin
+pkgbase = scilab-official-bin
 	pkgdesc = Scientific software package for numerical computations (official prebuilt binary, full GUI)
 	pkgver = 2027.0.0
 	pkgrel = 1
@@ -25,4 +25,4 @@ pkgbase = scilab-bin
 	source = https://www.scilab.org/download/2027.0.0/scilab-2027.0.0.bin.x86_64-linux-gnu.tar.xz
 	sha256sums = 00fdc3068febee9fffe35f5460b49615dd511fc7a900d3ab7e65abf80227d586
 
-pkgname = scilab-bin
+pkgname = scilab-official-bin
