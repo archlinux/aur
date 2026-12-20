@@ -1,25 +1,22 @@
 # Maintainer: sprobie <sprobie1@gmail.com>
 
 pkgname=creamlinux-installer-bin
-pkgver=1.8.0
+pkgver=2.0.0
 pkgrel=1
 pkgdesc="CreamLinux is a GUI application for Linux that simplifies the management of DLC IDs in Steam games. It provides a user-friendly interface to install and configure CreamAPI (for native Linux games) and SmokeAPI (for Windows games running through Proton)."
 arch=('x86_64')
 url="https://github.com/Novattz/creamlinux-installer"
 license=('MIT')
 
-# These dependencies are based on namcap analysis of the pre-compiled binary.
 depends=(
-    'webkit2gtk-4.1'
-    'gtk3'
-    'libsoup3'
-    'openssl'
-    'glib2'
+    'freetype2'
+    'fontconfig'
     'glibc'
-    'cairo'
-    'gdk-pixbuf2'
     'libgcc'
-    'hicolor-icon-theme'
+    'libxcb'
+    'libxkbcommon'
+    'libxkbcommon-x11'
+
 )
 
 provides=("creamlinux")
@@ -28,32 +25,29 @@ conflicts=("creamlinux")
 # !debug is used because this is a pre-compiled binary; we cannot generate debug symbols.
 options=('!debug')
 
-sha256sums=('0cdbbcc997b5ad700123b07f5d967751f7900eb3f9f7f32e74b92e041480db10'
+sha256sums=('c32ef5f76cf1b9b3a726be35a8b5701b00433bb35744ded4bffe6fbcd2f7e742'
             '3acdaff189f797ae7b160a1e1d32081ba141599afc5a4210eba78ff182003977')
 
 source=(
-    "https://github.com/Novattz/creamlinux-installer/releases/download/v${pkgver}/Creamlinux_${pkgver}_amd64.deb"
+    "https://github.com/Novattz/creamlinux-installer/releases/download/v${pkgver}/creamlinux-x86_64-linux"
     "https://raw.githubusercontent.com/Novattz/creamlinux-installer/main/LICENSE.md"
 )
 
 package() {
-    bsdtar -xf "Creamlinux_${pkgver}_amd64.deb"
-    for f in data.tar.*; do
-        bsdtar -xf "${f}"
-    done
+    install -Dm755 "${srcdir}/creamlinux-x86_64-linux" "${pkgdir}/usr/bin/creamlinux" 
 
-    install -Dm755 "usr/bin/creamlinux" "${pkgdir}/usr/bin/creamlinux" 
+    mkdir -p "${pkgdir}/usr/share/applications"
+    echo \
+"[Desktop Entry]
+Type=Application
+Name=CreamLinux
+Comment=Install DLC unlockers into Steam games
+Exec=/usr/bin/creamlinux
+Icon=creamlinux
+Terminal=false
+Categories=Game;Utility;
+StartupWMClass=dev.tickbase.creamlinux" > ${pkgdir}/usr/share/applications/dev.tickbase.creamlinux.desktop
 
-    mkdir -p "${pkgdir}/usr/share/applications/"
-    sed -e 's|Icon=.*|Icon=creamlinux|' \
-        -e 's|Name\[.*\]=.*|Name=Creamlinux|' \
-        "usr/share/applications/Creamlinux.desktop" > "${pkgdir}/usr/share/applications/creamlinux.desktop"
-
-    local _icon_sizes=("128x128" "512x512" "256x256@2")
-    for _size in "${_icon_sizes[@]}"; do
-        install -Dm644 "usr/share/icons/hicolor/${_size}/apps/creamlinux.png" \
-                       "${pkgdir}/usr/share/icons/hicolor/${_size}/apps/creamlinux.png"
-    done
 
     install -Dm644 "${srcdir}/LICENSE.md" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
