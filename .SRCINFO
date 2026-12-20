@@ -1,6 +1,6 @@
 pkgbase = markra-bin
 	pkgdesc = AI-native WYSIWYG Markdown editor — local first, with native AI
-	pkgver = 1.7.4
+	pkgver = 2.14.14
 	pkgrel = 1
 	url = https://github.com/markrahq/markra
 	arch = x86_64
@@ -10,9 +10,9 @@ pkgbase = markra-bin
 	provides = markra
 	conflicts = markra
 	options = !debug
-	source = markra-bin-1.7.4.deb::https://github.com/markrahq/markra/releases/download/v1.7.4/Markra_1.7.4_linux_x64.deb
-	source = markra-bin-1.7.4-LICENSE::https://raw.githubusercontent.com/markrahq/markra/main/LICENSE
-	sha256sums = 257e8806557e1a64aca0a7753543f95e68e4a724f477008cded7a7cbbdec26f4
+	source = markra-bin-2.14.14.deb::https://github.com/markrahq/markra/releases/download/v2.14.14/Markra_2.14.14_linux_x64.deb
+	source = markra-bin-2.14.14-LICENSE::https://raw.githubusercontent.com/markrahq/markra/main/LICENSE
+	sha256sums = 55d4eda9ea90125fecf702688e8c32ec2fc66f0940220e4dfe500228a89915d0
 	sha256sums = 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0
 
 pkgname = markra-bin
