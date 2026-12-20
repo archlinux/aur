@@ -1,0 +1,37 @@
+pkgbase = utdr-soupgen-git
+	pkgdesc = Offline Undertale/Deltarune dialogue textbox generator (SoupGen)
+	pkgver = r244.9b64b6b
+	pkgrel = 3
+	url = https://github.com/SoupTaels/UTDR-SoupGen
+	arch = x86_64
+	license = GPL-3.0-only
+	makedepends = git
+	makedepends = npm
+	makedepends = nodejs>=22.13
+	makedepends = ffmpeg
+	makedepends = zip
+	makedepends = unzip
+	depends = glibc
+	depends = gcc-libs
+	depends = zlib
+	depends = libglvnd
+	depends = glu
+	depends = libx11
+	depends = libxext
+	depends = libxfixes
+	depends = libxrandr
+	depends = libxcursor
+	depends = libxi
+	depends = libxinerama
+	depends = libxxf86vm
+	depends = alsa-lib
+	depends = openal
+	depends = libpulse
+	depends = libcurl-gnutls
+	provides = utdr-soupgen
+	conflicts = utdr-soupgen
+	options = !strip
+	source = git+https://github.com/SoupTaels/UTDR-SoupGen.git
+	sha256sums = SKIP
+
+pkgname = utdr-soupgen-git
