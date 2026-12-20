@@ -1,6 +1,6 @@
 # Maintainer: mrfrok
 pkgname=anirust-bin
-pkgver=1.2.3
+pkgver=1.3.0
 pkgrel=1
 pkgdesc='Desktop client for Anixart with an mpv player (prebuilt)'
 arch=('x86_64' 'aarch64')
@@ -21,9 +21,9 @@ source=("$_metadata.desktop::https://raw.githubusercontent.com/mrFrok/AniRust/v$
         "$_metadata.metainfo.xml::https://raw.githubusercontent.com/mrFrok/AniRust/v$pkgver/packaging/linux/$_app_id.metainfo.xml")
 source_x86_64=("$url/releases/download/v$pkgver/anirust-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/anirust-$pkgver-linux-aarch64.tar.gz")
-sha256sums=('5ec162600363123a4fa2b624308b4ef6baa7e6e5457671daa7d844c6360d1f1c' 'a55841ee689e2f58082351b3b1ceccabff0457d1a2fa5990fa4a9a2796d7cd8a')
-sha256sums_x86_64=('210db3507ce934a3ce92dbe10bede27e9aa52d8e9cbad6f71aba67915c10e92e')
-sha256sums_aarch64=('d34b6bfd1f264d32d3c26e88d41a39a92cc3b23bf3e0bc1d076eeb48c09d76bf')
+sha256sums=('5ec162600363123a4fa2b624308b4ef6baa7e6e5457671daa7d844c6360d1f1c' '9b669ad97cdd7ddfdcd8a9a2758712a11ecd63f979e2998b127a6ddee16f64ce')
+sha256sums_x86_64=('7c20d7753dea92d2c5c77664dabdd6d6deea4b862a9c3318960b5b4c0981be86')
+sha256sums_aarch64=('cce7d48812d848bdcae505c2caafa69460a7330fd75b4b268476814eeb103854')
 
 package() {
   cd "anirust-$pkgver-linux-$CARCH"
