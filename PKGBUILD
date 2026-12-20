@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=rigtop-bin
-pkgver=0.37.0
+pkgver=0.38.0
 pkgrel=1
 pkgdesc="System monitor for workstations, laptops and NAS with storage health, per-process GPU memory"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/rigtop-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/rigtop-v${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('bb992a7dbfd17f16b2edacef4391cca0037de8f73bd435aa69ff19696673382d')
-sha256sums_aarch64=('7e9675ea47e4362dab4d14f8a78c99fa327db939eda7c49c91348d88a41735bd')
+sha256sums_x86_64=('12cd48b3c2f2d4f55f49265e7a21aa733bdd2da9b45be3900e90f1225d2aa20f')
+sha256sums_aarch64=('6c5f1b5208309664d887f05205a98958ee72e9f01d5a9d2ff6126c152f78c2c7')
 
 package() {
   local _dir
