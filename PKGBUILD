@@ -4,7 +4,7 @@
 # not pkgrel here. scripts/update_package.py selects the asset from the
 # release and rewrites source and sha256sums from SHA256SUMS.txt.
 pkgname=hearthstone-linux-gui-bin
-pkgver=0.4.1
+pkgver=0.4.2
 pkgrel=1
 pkgdesc='Native GTK4 Linux GUI manager for installing, logging into, and launching Hearthstone'
 arch=('x86_64')
@@ -16,8 +16,8 @@ depends=('glibc' 'gcc-libs' 'gtk4' 'libadwaita' 'glib2' 'gdk-pixbuf2' 'pango' 'x
 provides=('hearthstone-linux-gui')
 conflicts=('hearthstone-linux-gui' 'hearthstone-linux-gui-appimage')
 options=('!strip')
-source=("https://github.com/DawnMagnet/hearthstone-linux-gui/releases/download/v0.4.1/hearthstone-linux-gui-0.4.1-1-x86_64.pkg.tar.zst")
-sha256sums=('be31ec0b988a062481d47d33064005852ef6322516d3dcf523417539f8003543')
+source=("https://github.com/DawnMagnet/hearthstone-linux-gui/releases/download/v0.4.2/hearthstone-linux-gui-0.4.2-1-x86_64.pkg.tar.zst")
+sha256sums=('bcedd3d7670a73ce0c638b206b15ee0fa0d37f8d5e2f087d3c0f1f29334d6403')
 
 package() {
   shopt -s nullglob
