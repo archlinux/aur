@@ -1,6 +1,6 @@
 pkgbase = zero-term-bin
 	pkgdesc = Terminal tabs that survive, with your terminal's own scrollback (a tmux alternative)
-	pkgver = 0.7.7
+	pkgver = 0.7.9
 	pkgrel = 1
 	url = https://github.com/1ay1/zero
 	arch = x86_64
@@ -12,11 +12,11 @@ pkgbase = zero-term-bin
 	conflicts = zero-term
 	options = !strip
 	options = !debug
-	source = LICENSE-0.7.7::https://raw.githubusercontent.com/1ay1/zero/v0.7.7/LICENSE
+	source = LICENSE-0.7.9::https://raw.githubusercontent.com/1ay1/zero/v0.7.9/LICENSE
 	sha256sums = cfae02110e712488faf7ff7b2cb1f95131452887d7ed3fb784b51646d7c6b7d5
-	source_x86_64 = zero-0.7.7-x86_64::https://github.com/1ay1/zero/releases/download/v0.7.7/zero-linux-x86_64
-	sha256sums_x86_64 = dd0cc02c07930ade0413194c9b764bbcd603792e5b9fd7cd41f22134683846ad
-	source_aarch64 = zero-0.7.7-aarch64::https://github.com/1ay1/zero/releases/download/v0.7.7/zero-linux-aarch64
-	sha256sums_aarch64 = a898ec9aef56bc7d446d3c09a369599073c1a2888de5150a514ad3905673068d
+	source_x86_64 = zero-0.7.9-x86_64::https://github.com/1ay1/zero/releases/download/v0.7.9/zero-linux-x86_64
+	sha256sums_x86_64 = 445ca105c0159b5db6c302d3ba9163296b42971707f280502f179d9bf9ace343
+	source_aarch64 = zero-0.7.9-aarch64::https://github.com/1ay1/zero/releases/download/v0.7.9/zero-linux-aarch64
+	sha256sums_aarch64 = 8d61afbc968555c2a6bf8950e37c184e2a2ee52e8b2c3189a4bc3b884d36b150
 
 pkgname = zero-term-bin
