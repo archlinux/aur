@@ -1,0 +1,6 @@
+# AUR package repos carry only the recipe: everything else in this directory is
+# build output (src/, pkg/, the cached source archive, the built package).
+*
+!.gitignore
+!PKGBUILD
+!.SRCINFO
