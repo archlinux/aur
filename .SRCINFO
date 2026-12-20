@@ -1,8 +1,8 @@
 pkgbase = icaclient
 	pkgdesc = Citrix Workspace App (a.k.a. ICAClient, Citrix Receiver)
-	pkgver = 26.08.0.225
+	pkgver = 26.11.0.103
 	pkgrel = 1
-	url = https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html
+	url = https://docs.citrix.com/us/en/citrix-workspace-app-for-linux/citrix-workspace-app-for-linux.html
 	install = citrix-client.install
 	arch = x86_64
 	arch = aarch64
@@ -44,9 +44,9 @@ pkgbase = icaclient
 	sha256sums = a3bd74aaf19123cc550cde71b5870d7dacf9883b7e7a85c90e03b508426c16c4
 	sha256sums = 0e3a6c7cf7fa9eee7dcde7356e90ffa1cb312bffc0813a0bf123d2f918dc369d
 	sha256sums = 739da3fca95d07fc3076522acc6b6c1b12b988047bd2fb3c87e37231e49f2e1f
-	source_x86_64 = icaclient-x64-26.08.0.225.tar.gz::https://downloads.citrix.com/27152/linuxx64-26.08.0.225.tar.gz
-	sha256sums_x86_64 = 4231d4c2550656f89ca05b53d70543391dbf7a0c18bc44b4f85184758c5cbaa0
-	source_aarch64 = icaclient-arm64-26.08.0.225.tar.gz::https://downloads.citrix.com/27152/linuxarm64-26.08.0.225.tar.gz
-	sha256sums_aarch64 = bbcf1e8c76b655c4f9d46ec72b62de1c7fc4f8d7222f40fb57928092afb1c7c3
+	source_x86_64 = icaclient-x64-26.11.0.103.tar.gz::https://downloads.citrix.com/27664/linuxx64-26.11.0.103.tar.gz
+	sha256sums_x86_64 = e3d853ab082491b092f8291b77261fc0f75f1e792285de42f03be2f4ab8c933e
+	source_aarch64 = icaclient-arm64-26.11.0.103.tar.gz::https://downloads.citrix.com/27664/linuxarm64-26.11.0.103.tar.gz
+	sha256sums_aarch64 = 14e6d8f6b5fe9c10951026b49856810d8407bda955035396033d069362b621ae
 
 pkgname = icaclient

@@ -7,11 +7,12 @@
 # Contributor: Giorgio Azzinnaro <giorgio@azzinna.ro>
 
 pkgname=icaclient
-pkgver=26.08.0.225
+pkgver=26.11.0.103
 pkgrel=1
 pkgdesc="Citrix Workspace App (a.k.a. ICAClient, Citrix Receiver)"
 arch=(x86_64 aarch64)
-url='https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html'
+url='https://docs.citrix.com/us/en/citrix-workspace-app-for-linux/citrix-workspace-app-for-linux.html'
+_dl_url='https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-2611.html'
 license=(LicenseRef-Citrix)
 depends=(alsa-lib curl gst-plugins-base-libs libc++ libc++abi
          libsecret libvorbis libxaw libxml2-legacy libxp
@@ -24,7 +25,7 @@ options=(!strip)
 backup=('opt/Citrix/ICAClient/config/appsrv.ini'
 	'opt/Citrix/ICAClient/config/wfclient.ini'
 	'opt/Citrix/ICAClient/config/module.ini')
-_dl_urls_="$(curl -sL "$url" | grep -F ".tar.gz?__gda__")"
+_dl_urls_="$(curl -sL "$_dl_url" | grep -F ".tar.gz?__gda__")"
 _dl_urls="$(echo "$_dl_urls_" | grep -F "$pkgver.tar.gz?__gda__")"
 _source64=https:"$(echo "$_dl_urls" | sed -En 's|^.*rel="(//.*/linuxx64-[^"]*)".*$|\1|p')"
 _sourceaarch64=https:"$(echo "$_dl_urls" | sed -En 's|^.*rel="(//.*/linuxarm64-[^"]*)".*$|\1|p')"
@@ -46,8 +47,8 @@ sha256sums=('643427b6e04fc47cd7d514af2c2349948d3b45f536c434ba8682dcb1d4314736'
             'a3bd74aaf19123cc550cde71b5870d7dacf9883b7e7a85c90e03b508426c16c4'
             '0e3a6c7cf7fa9eee7dcde7356e90ffa1cb312bffc0813a0bf123d2f918dc369d'
             '739da3fca95d07fc3076522acc6b6c1b12b988047bd2fb3c87e37231e49f2e1f')
-sha256sums_x86_64=('4231d4c2550656f89ca05b53d70543391dbf7a0c18bc44b4f85184758c5cbaa0')
-sha256sums_aarch64=('bbcf1e8c76b655c4f9d46ec72b62de1c7fc4f8d7222f40fb57928092afb1c7c3')
+sha256sums_x86_64=('e3d853ab082491b092f8291b77261fc0f75f1e792285de42f03be2f4ab8c933e')
+sha256sums_aarch64=('14e6d8f6b5fe9c10951026b49856810d8407bda955035396033d069362b621ae')
 install=citrix-client.install
 
 package() {
