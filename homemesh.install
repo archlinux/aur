@@ -17,8 +17,11 @@ post_upgrade() {
 }
 
 pre_remove() {
-  if [ -e /etc/ssh/sshd_config.d/10-homemesh.conf ]; then
-    echo ">>> HomeMesh: udostępnianie jest nadal włączone (sshd tylko z kluczami)."
-    echo ">>> Żeby wrócić do ustawień sprzed HomeMesh, przed usunięciem uruchom: homemesh disable"
+  # homemesh <-> homemesh-git: the other package takes over, the settings stay.
+  # homemesh-switch.hook noted the package manager that is doing it.
+  if [ "$(cat /run/homemesh-switch 2>/dev/null)" = "$PPID" ]; then
+    rm -f /run/homemesh-switch
+    return 0
   fi
+  /usr/bin/homemesh package-removal "$PPID" || true
 }

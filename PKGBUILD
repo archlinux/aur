@@ -1,7 +1,7 @@
 # Maintainer: MikolajQ
 
 pkgname=homemesh
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=1
 pkgdesc='Open the home folders of your other computers in any file manager; pair them with a code'
 arch=('any')
@@ -23,11 +23,11 @@ optdepends=('gvfs: open the computers in Nautilus, Nemo, Thunar and Caja'
 options=('!strip' '!debug')
 install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('e08d3ef801c518682df01e214ab12a865e111426a6751e0132d2ac13b27bb4d3')
+sha256sums=('01853760c5f0f35fd61f78b03640fa15f6f5cb7b61ca6536bd11b2bd7b3b9a91')
 
 check() {
   cd "$pkgname-$pkgver"
-  # The full suite (make test: 254 tests, real sshd instances) runs before
+  # The full suite (make test: 296 tests, real sshd instances) runs before
   # every release. Here only whether this system's Python loads every
   # module and the helpers parse: a fraction of a second. The window needs
   # a display, so it is checked by compileall in package() alone.
@@ -46,6 +46,7 @@ EOF
 package() {
   cd "$pkgname-$pkgver"
   make -s DESTDIR="$pkgdir" PREFIX=/usr install
+  install -Dm644 packaging/arch/homemesh-switch.hook -t "$pkgdir/usr/share/libalpm/hooks/"
   install -Dm644 README.md README.pl.md -t "$pkgdir/usr/share/doc/$pkgname/"
   install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
   # Private module directory that users cannot write to: compile now so
