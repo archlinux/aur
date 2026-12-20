@@ -3,14 +3,17 @@
 # 打包对象：
 #   1) pujx233/wecom-linux 发布的官方 deb
 #      （企业微信 5.0.13.8035-8~rc12，内置私有 Wine 11.20）
-#   2) 本项目 wecom-x11-hook（屏幕共享黑屏修复，直接用已编译好的 wecom-x11-hook.so）
-#   3) 状态栏修复版 winex11.so（已编译好的私有 Wine winex11.drv，直接覆盖 deb 内的同名文件）
-# 性质：deb -> pacman 包的重打包 + hook 注入 + 修复 so 覆盖，不编译任何源码，不改 prefix。
+#   2) 修复版 winex11.so（已编译好的私有 Wine 11.20 winex11.drv，直接覆盖 deb 内同名文件）
+#      该 so 同时包含：
+#        - 截图/共享屏幕黑屏修复：C 版进程内取帧（Portal ScreenCast + PipeWire 编入 winex11.so）
+#        - 最小化到状态栏后单击还原/缩小修复
+# 性质：deb -> pacman 包的重打包 + 修复 so 覆盖 + launch.sh 注入一处取屏开关，
+#       不编译任何源码，不改 prefix；无需 LD_PRELOAD hook 或包装脚本。
 #
 
 pkgname=com.qq.wecom.spark
 pkgver=5.0.13.8035_8rc12
-pkgrel=6
+pkgrel=9
 pkgdesc='企业微信 5.0.13.8035，内置私有 Wine 11.20 的 Linux amd64 适配版|weixin.work|wxwork|linux 企业微信，好用如原生应用'
 arch=('x86_64')
 url='https://github.com/pujx233/wecom-linux'
@@ -23,19 +26,18 @@ _urlver='5.0.13.8035-8-rc12'
 _debname="com.qq.wecom.spark_${_debver}_amd64.deb"
 _appdir="/opt/apps/${pkgname}/files"
 
-# 两个预编译修复 so 合并成一个 tar.gz 上传；makepkg 自动解包到 $srcdir：
-#   wecom-x11-hook.so —— 屏幕共享黑屏修复 hook（本项目预编译产物）
-#   winex11.so        —— 状态栏单击还原/缩小修复（私有 Wine 11.20 winex11.drv）
+# 预编译修复 so 单独打成 tar.gz 上传；makepkg 自动解包到 $srcdir：
+#   winex11.so —— 私有 Wine 11.20 winex11.drv，含 C 版取屏 + 状态栏还原修复
+# C 版取屏已编入 so，不再需要 LD_PRELOAD 的 wecom-x11-hook.so。
 _sotar='wecom-fix-so.tar.gz'
-_hookso='wecom-x11-hook.so'
 _winex11so='winex11.so'
-
-# hook 的启动/回退脚本
-_hooklauncher='launch-wecom-x11hook.sh'
-_hookrollback='rollback.sh'
 
 # 聊天窗口点击附件 -> 宿主机默认程序（winebrowser -> xdg-open）的扩展名关联
 _nativereg='native-file-open.reg'
+# 让上面的 reg 真正生效：deb 只把 reg 放进 configs/ 但从不在启动时导入。
+# 这是一份 -8 原版 configure-prefix.py 的最小改动版，加入 native reg 的幂等导入
+# （首次或 reg 变更时 wine reg import，sha 记入 stamp，避免每次重复导入）。
+_configure='configure-prefix.py'
 
 # 依赖：按要求不声明。deb 的 Depends/Recommends 未映射到 pacman，
 # 安装时 pacman 不会检查也不会自动拉库，运行所需库需自行保证。
@@ -49,16 +51,14 @@ keywords=("wecom" "企业微信" "wxwork" "weixin.work" "wechat-work" "weixin")
 source_x86_64=(
   "https://github.com/pujx233/wecom-linux/releases/download/v${_urlver}/${_debname}"
   "${_sotar}"
-  "${_hooklauncher}"
-  "${_hookrollback}"
   "${_nativereg}"
+  "${_configure}"
 )
 sha256sums_x86_64=(
   'ddab69636a81872fe89a072f3b0ca1c812297b07965b4cd7ff8c2a1a1d864224'
-  '7fe796f596796f073e87f31ec4d8421371a657b792d1ddf72a96b685c6100ea4'
-  'ee822881b91a118194c159fc20a3997dafd9c3c3c6d3c70e130fa401bd168168'
-  '6ef90c241d643646b3500ed377568aa74f407b527d9a1c2b5639ba82385bd846'
+  'c0c5ef4e716561ebfb8370e14e82c7a40506a78fae46591fb6886feb78da32ff'
   '52f58186db615bf1a0c4ac4954d3dbfb3c61d35801c36910eb91c124f17b2d43'
+  '1e4e51434492bd8e2582ec2d91e11aae0f2b023e627d46c2db9765ab12a97b4e'
 )
 
 package() {
@@ -112,35 +112,37 @@ package() {
   install -m644 "${srcdir}/${_nativereg}" "${cfg}/${_nativereg}"
   rm -f "${cfg}/native-spreadsheet-open.reg"
 
-  # ---- 屏幕共享黑屏修复 hook ----
-  msg2 '安装 x11hook…'
-  install -d "${pkgdir}${_appdir}/x11hook"
-  install -m755 "${srcdir}/${_hookso}" "${pkgdir}${_appdir}/x11hook/"
-  install -m755 "${srcdir}/${_hooklauncher}" "${pkgdir}${_appdir}/x11hook/"
-  install -m755 "${srcdir}/${_hookrollback}" "${pkgdir}${_appdir}/x11hook/"
+  # 让 reg 在启动时真正导入：deb 原版 configure-prefix.py 只处理字体/DPI，
+  # 从不 import native-file-open.reg。用加了幂等导入逻辑的版本覆盖。
+  msg2 '安装带 native reg 启动时导入的 configure-prefix.py…'
+  local configure_dst="${pkgdir}${_appdir}/configure-prefix.py"
+  [[ -f ${configure_dst} ]] || error 'deb 内未找到 configure-prefix.py，上游路径已变化'
+  install -m755 "${srcdir}/${_configure}" "${configure_dst}"
 
-  # ---- 状态栏修复：覆盖私有 Wine 的 winex11.drv ----
-  # deb 内的 winex11.so 单击任务栏无法还原/缩小；用打过累计补丁的修复版直接覆盖。
+  # ---- C 版取屏 + 状态栏修复：覆盖私有 Wine 的 winex11.drv ----
+  # deb 内的 winex11.so 在 Wayland 下读整屏全黑，且单击任务栏无法还原/缩小；
+  # 用打过累计补丁（含状态栏修复）并编入 C 版进程内取帧的 so 直接覆盖。
   # 目标与运行时一致：wine/lib/wine/x86_64-unix/winex11.so
-  msg2 '安装状态栏修复版 winex11.so…'
+  msg2 '安装 C 版取屏 + 状态栏修复版 winex11.so…'
   local winex11_dst="${pkgdir}${_appdir}/wine/lib/wine/x86_64-unix/winex11.so"
   if [[ ! -f ${winex11_dst} ]]; then
     error 'deb 内未找到 winex11.so，上游路径已变化，请检查'
   fi
   install -m755 "${srcdir}/${_winex11so}" "${winex11_dst}"
 
-  msg2 '注入 hook 到 launch.sh…'
-  # 唯一改动：末尾 exec 从官方 launch-wecom.sh 换成 x11hook 包装脚本
+  # ---- 开启 C 版取屏：只需 launch.sh 里一行开关 ----
+  # 新 so 的 get_desktop_image() 以 WINE_X11_SCREENCAST 非空为启用条件；
+  # -8 官方无此变量。直接在 launch.sh 顶部注入 export，无需包装脚本/rollback。
+  msg2 '注入 C 版取屏开关…'
   local launcher="${pkgdir}${_appdir}/launch.sh"
-  # 留一份未改动副本，供 x11hook/rollback.sh 回退（pacman 包里没有 .bak）
-  install -m755 "${launcher}" "${pkgdir}${_appdir}/x11hook/launch.sh.orig"
-  sed -i \
-    -e 's|exec bash "\$root/template/wecom-compat/scripts/launch-wecom\.sh"|exec bash "$root/x11hook/launch-wecom-x11hook.sh"|' \
-    "${launcher}"
-
-  if ! grep -q 'x11hook/launch-wecom-x11hook.sh' "${launcher}"; then
-    error 'launch.sh 注入失败：上游脚本结构已变化，请检查 exec 行'
+  # 留一份未改动副本，回滚时 `cp launch.sh.orig-winefix launch.sh` 即可
+  install -m755 "${launcher}" "${launcher}.orig-winefix"
+  if ! grep -q 'WINE_X11_SCREENCAST' "${launcher}"; then
+    sed -i '/^set -euo pipefail$/a export WINE_X11_SCREENCAST=1' "${launcher}"
   fi
-  # 防止重复注入（幂等）
-  [[ $(grep -c 'launch-wecom' "${launcher}") -eq 1 ]] || error 'launch.sh 出现多处 launch-wecom 调用'
+  # 校验：开关已注入且官方 exec 行未被破坏
+  grep -q '^export WINE_X11_SCREENCAST=1$' "${launcher}" || \
+    error 'launch.sh 注入失败：未找到 set -euo pipefail，上游脚本结构已变化'
+  grep -q 'exec bash "\$root/template/wecom-compat/scripts/launch-wecom\.sh"' "${launcher}" || \
+    error 'launch.sh 官方 exec 行缺失，请检查上游脚本结构'
 }
