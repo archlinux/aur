@@ -1,0 +1,5 @@
+# Take the region lock off (hosts entries and nftables rules) when the package is removed, so the
+# game is never left blocked. Upgrades keep it.
+pre_remove() {
+    /usr/bin/make-your-choice helper disable >/dev/null 2>&1 || true
+}

@@ -1,15 +1,32 @@
 pkgbase = make-your-choice
-	pkgdesc = Dead by Daylight server region selector for Linux
-	pkgver = 2.8
+	pkgdesc = Pick the Dead by Daylight server regions you want to play on
+	pkgver = 3.1
 	pkgrel = 1
-	url = https://github.com/laewliet/make-your-choice
+	url = https://github.com/crweul/make-your-choice
+	install = make-your-choice.install
 	arch = x86_64
-	license = custom
+	license = GPL-3.0-or-later
 	makedepends = cargo
 	makedepends = git
-	depends = gtk4
+	depends = dbus
+	depends = fontconfig
+	depends = freetype2
+	depends = glibc
+	depends = libgcc
+	depends = libglvnd
+	depends = libstdc++
+	depends = libx11
+	depends = libxcb
+	depends = libxcursor
+	depends = libxi
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = libxrender
 	depends = polkit
-	source = git+https://github.com/laewliet/make-your-choice.git#tag=v2.8
+	depends = wayland
+	optdepends = nftables: Strict mode, which adds firewall rules so the game can’t fall back to a region you didn’t pick
+	options = !lto
+	source = git+https://github.com/crweul/make-your-choice.git#tag=v3.1
 	sha256sums = SKIP
 
 pkgname = make-your-choice
