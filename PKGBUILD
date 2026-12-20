@@ -73,6 +73,14 @@ prepare() {
         s/@electronversion@/${_electronversion}/g
         s/@appname@/qoder-cn-ide/g
     " "${srcdir}/qoder-cn-ide.sh" "${srcdir}/qoder-cn-ide.js"
+    # 系统 electron 不认识本包放在 /usr/lib/qoder-cn-ide 下的资源，全靠
+    # qoder-cn-ide.js 钩子改写 resourcesPath。启动脚本必须 --require 它、
+    # 钩子必须保留改写逻辑，上游改动任一处都会让包静默失去功能，直接让构建失败。
+    if ! grep -qF '"${_APPDIR}/qoder-cn-ide.js"' "${srcdir}/qoder-cn-ide.sh" ||
+        ! grep -qF 'process.resourcesPath' "${srcdir}/qoder-cn-ide.js"; then
+        echo "ERROR: 启动脚本未加载 qoder-cn-ide.js 钩子，或钩子缺少 resourcesPath 重写" >&2
+        return 1
+    fi
     sed -i "s/\/usr\/share\/qoder-cn-ide\///g" "${srcdir}/usr/share/applications/qoder-cn-ide"*.desktop
     # The launcher we ship lives in /usr/bin, so the rewritten Exec must not keep
     # the upstream /usr/share prefix.
