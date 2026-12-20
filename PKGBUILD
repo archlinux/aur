@@ -1,11 +1,11 @@
 # lito.lock
 _luato_commit=54e82be9a191dda866eeb6809b5081ca3af67c89
-_wavsen_commit=d1dadc03071c291fdc3b21b76ee51f4eb64d43a5
+_wavsen_commit=7b926272d6408bebbaf18f62a49d12ead3fc25ce
 _vecgltf_commit=9eb0c20c6e95fb21f9b74f8c027e8e7abd349137
-_vui_material3_commit=4570a089d319c449e8195ca91c515805ff10a214
+_vui_material3_commit=3a27e462da5d2c3d393428ea6d62172e52eb1637
 
 pkgname=waywallen
-pkgver=0.7.1
+pkgver=0.7.2
 pkgrel=1
 pkgdesc="Wallpaper Manager for Linux."
 arch=(x86_64)
@@ -13,7 +13,7 @@ url=https://github.com/waywallen/waywallen
 license=(MIT)
 depends=(libgcc libstdc++ glibc ffmpeg mesa sqlite vulkan-icd-loader wayland libx11 libxcb libxext
          libxkbcommon libxrandr libxrender fontconfig harfbuzz freetype2 expat icu openssl glslang
-         zstd lua)
+         zstd lua libjxl)
 makedepends=(git cmake cargo "lito>=0.8.21" "clang>=22" lld llvm vulkan-headers ninja protobuf)
 optdepends=('waywallen-display: Required for layer-shell based compositors')
 options=(!lto)
@@ -22,11 +22,11 @@ source=("git+https://github.com/waywallen/waywallen.git#tag=v$pkgver"
         "git+https://github.com/hypengw/wavsen.git#commit=$_wavsen_commit"
         "git+https://github.com/vecren/vecgltf.git#commit=$_vecgltf_commit"
         "git+https://github.com/vecren/vui-material3.git#commit=$_vui_material3_commit")
-sha256sums=('9b8e5edc778faaf1722661b6953de0343d520a8768bc84bcca37fc9b06ab4b32'
+sha256sums=('316e7aa83c1ccdb437f995336ec03bb6113e63ab994120f50f47b15c6f431b72'
             '5fb52d1018d8817b50efc42a3048eca51a09d9e8a16f5d3f88d01b8c680d7668'
-            'de15ba828e2d2d2e5db773faf8294c7d4e097d31bcb846d05b2063bd1040db71'
+            '4bc474ee5d4947b98e61926e0e29376a01f525a33a0733111ad36ab48bc84d76'
             '24c2961b2ea8c0783c300cbd8df965451b2c3755f86d47710ac003f05b027b41'
-            'a192f50f630852e2c81770b00b4cf0b8d424ac5522b86e56a8aceb32ab1d017f')
+            'bfbc61e38bfb37ea5a69c9373d08093661dd2a3dd545b1230d78fd67dd8e73f7')
 
 prepare() {
     cd "$pkgname"
