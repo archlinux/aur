@@ -1,7 +1,7 @@
 # Maintainer: agony <27015 at riseup dot net>
 
 pkgname=keep-sorted
-pkgver=0.11.1
+pkgver=0.12.0
 pkgrel=1
 pkgdesc='Language-agnostic formatter that sorts lines between two markers in a larger file'
 arch=('x86_64' 'aarch64')
@@ -10,7 +10,7 @@ license=('Apache-2.0')
 depends=('glibc')
 makedepends=('git' 'go')
 source=("${pkgname}::git+${url}.git#tag=v${pkgver}")
-sha256sums=('09bc7abc2542a6e4f01bf5a2627960eeea83d89d5b1c051ae7e0424d59a9a396')
+sha256sums=('4c7a20fda768902fe4ee11da63a70013637d03c2cfcca9c0442dd70a391b02a6')
 
 prepare() {
   cd "${pkgname}"
