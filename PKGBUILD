@@ -1,8 +1,8 @@
 # Maintainer: Max Roder <maxroder@mailbox.org>
 
 pkgname=screepy
-pkgver=0.1.18
-pkgrel=2
+pkgver=0.1.19
+pkgrel=1
 pkgdesc="Screenshot, screen recording, OCR and QR tool for Hyprland, Sway and other layer-shell Wayland compositors"
 arch=('x86_64' 'aarch64')
 url="https://github.com/erencanucarr/screepy"
@@ -40,7 +40,7 @@ optdepends=(
 options=('!lto')
 install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('e0df189ff44c78592f41bd3c6c7c2c4519d68596bc95ee0b954a0062dea17ea6')
+sha256sums=('49ae2fce8508474d9fc0d150346a7d70f48e16680ac1e2d55054c01bd0a5a7e7')
 
 prepare() {
   cd "$pkgname-$pkgver"
