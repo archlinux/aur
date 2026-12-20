@@ -1,3 +1,15 @@
+diff -Naur a/app/src/main/appIcon.ts b/app/src/main/appIcon.ts
+--- a/app/src/main/appIcon.ts
++++ b/app/src/main/appIcon.ts
+@@ -15,7 +15,7 @@
+   const image = (name: string) => {
+     const cached = images.get(name)
+     if (cached) return cached
+-    const file = app.isPackaged ? join(process.resourcesPath, `${name}.png`) : join(__dirname, '../../resources', `${name}.png`)
++    const file = join(__dirname, '../../resources', `${name}.png`)
+     const icon = nativeImage.createFromPath(file)
+     if (icon.isEmpty()) throw new Error(`App icon could not be loaded: ${file}`)
+     images.set(name, icon)
 diff -Naur a/app/src/main/loginItem.ts b/app/src/main/loginItem.ts
 --- a/app/src/main/loginItem.ts
 +++ b/app/src/main/loginItem.ts
@@ -29,7 +41,7 @@ diff -Naur a/app/src/main/loginItem.ts b/app/src/main/loginItem.ts
 diff -Naur a/app/src/main/mcp/paths.ts b/app/src/main/mcp/paths.ts
 --- a/app/src/main/mcp/paths.ts
 +++ b/app/src/main/mcp/paths.ts
-@@ -24,7 +24,7 @@
+@@ -41,7 +41,7 @@
  export function launchCommand(platform: string, packaged: boolean, execPath: string, env: Record<string, string | undefined>): string | undefined {
    if (!packaged) return undefined
    if (platform === 'win32') return execPath

@@ -2,8 +2,9 @@
 Type=Application
 Name=Yogurt
 Comment=AI meeting notes that stay on your computer
-Exec=yogurt
+Exec=yogurt %U
 Icon=yogurt
 Terminal=false
 StartupWMClass=yogurt
 Categories=Office;
+MimeType=x-scheme-handler/yogurt;

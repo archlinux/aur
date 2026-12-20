@@ -1,7 +1,7 @@
 # Maintainer: Giovanni Harting <539@idlegandalf.com>
 
 pkgname=yogurt
-pkgver=0.3.46
+pkgver=0.3.123
 pkgrel=1
 pkgdesc='AI meeting notes that stay on your computer'
 arch=(x86_64)
@@ -25,12 +25,12 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/FrigadeHQ/yogurt/archive/re
   system-install.patch
   yogurt.desktop
   yogurt.sh)
-b2sums=('aacf06e08df71424827fd3f96acf735add5754c7f0f29a5d6dfad87a171148791c75bf618fd1c5faf529fa2e5167c94d41f9f74746167eb430812a3bf3f3d792'
+b2sums=('d7a7ad472866622c4ea0b51230e4a514f50daeae96dcae7b878154e79716df4aa11a5f05074053cbf2e93abe400af11091d628ae9d8d21411e11e1bcae056fb7'
         '3cf4a45b6b1544b72cd7c623e206868fc9ee13d2a9608eec4092c896c1755787afbef206c9136d3b41d29c87929b077bdafb39ded96a615699df084b4a3d73b8'
         '176e7dbdb234269710a14541563bfe058e97692dbac9ab04340cf7c7ac3da6a71d990cd2129d26c7a374a3d2fcae3445b92b204fa4cbd420201b05afafd5c97e'
         '9cf9d06f5dddee12c1cdb3d906ecfc426a13d89866879d59cd826b7cf425be2941bb5e136e9e03de00b2237a615ccaa5775e244c61386b2dab0c5966f87d6556'
-        'db3caf2a31f25be523ddf3ea664ff6ae10f08f6cf604e85c8d051921d7189b00f944414b9dcbac6fa025313ca37b0296e89d4cca8989673072a18f1f9635e244'
-        '0bf401484fe7b438583e59d3e2beeca86455982e5138a3f08cbf85388b8a2336d5187576ffa0ca25dd51d754b91940ca4328ae5f89fe234f4b2d95a4f74f12c0'
+        'd160c1618a4e3baaa54658be77c20403cfbcb884bf2a0294626719175cc9fc89f7a7fe00355a4a81db34e25584a1c53fa4e8993f3f8febebd351199d76964ef0'
+        '907f85b306ba01d7d349c131e4f4774a9eb3eafdcf6ecdbc4f5dcdbef1b434c35415a5432e0d53b9fb24de4349516ae7f6abdcdb8ce4f55424b769c61c51d589'
         '76d904bce970359af83b3e2a0ccb6e0ae44eacb05a574bc224a9f834dcd99580ae917113c1697e9964fc67a044da8911976dbb6afd177445f15d6cbab0c64486')
 
 _env() {
@@ -47,7 +47,8 @@ _pinned() {
 prepare() {
   cd $pkgname-$pkgver
 
-  # upstream ties launch at login and the command AI apps start Yogurt with to $APPIMAGE
+  # upstream ties launch at login and the command AI apps start Yogurt with to
+  # $APPIMAGE, and reads the window icons from Electron's resources only
   patch -Np1 -i ../system-install.patch
 
   # stop when upstream moves a pin mirrored above: its build scripts would
@@ -97,10 +98,15 @@ package() {
   # musl build of a module whose glibc build is installed next to it
   rm -r "$lib"/node_modules/@node-llama-cpp/linux-x64-cuda* \
     "$lib"/node_modules/@reflink/reflink-linux-x64-musl
-  # the prebuilt llama.cpp libraries also search the working directory and
-  # the Vulkan SDK path of the machine that built them
-  find "$lib"/node_modules/@node-llama-cpp \( -name '*.so' -o -name '*.node' \) \
-    -exec patchelf --set-rpath '$ORIGIN' {} +
+  # the prebuilt llama.cpp and sherpa-onnx libraries also search the working
+  # directory and build paths of the machines that built them
+  find "$lib"/node_modules/{@node-llama-cpp,sherpa-onnx-linux-x64} \
+    \( -name '*.so' -o -name '*.node' \) -exec patchelf --set-rpath '$ORIGIN' {} +
+
+  # the window icon: the system Electron's resources have none, so the app
+  # falls back to build/ as in a source checkout
+  install -d "$lib"/build/icons
+  ln -s /usr/share/icons/hicolor/256x256/apps/$pkgname.png "$lib"/build/icons/256x256.png
 
   install -Dm755 "$srcdir"/yogurt.sh "$pkgdir"/usr/bin/$pkgname
   sed -i "s/@ELECTRON@/$_electron/" "$pkgdir"/usr/bin/$pkgname
