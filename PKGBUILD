@@ -1,27 +1,30 @@
-# Maintainer: bodhi.zazen
+# Maintainer: bodhi.zazen <bodhi.zazen@proton.me>
 pkgname=fortune-mod-blue-cliff
-pkgver=1.0.3
+pkgver=1.0.4
 pkgrel=1
 pkgdesc="The Blue Cliff Record (Hekiganroku / Biyan Lu) kōans and commentary reader for fortune-mod"
 arch=('any')
 url="https://gitlab.com/bodhi.zazen/blue-cliff-record"
 license=('GPL-3.0-or-later')
-depends=('fortune-mod' 'python' 'tk' 'poppler')
+depends=('fortune-mod' 'gawk' 'python' 'tk' 'poppler')
 optdepends=(
     'zenity: alternative plain-text dialog frontend'
     'noto-fonts-cjk: CJK brush-serif rendering for 碧巌録 header'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/-/archive/v$pkgver/blue-cliff-record-v$pkgver.tar.gz")
-sha256sums=('c38a070e64eaaf8c33effac570ba5423039587235af59683e95999ce754dd901')
+sha256sums=('5ff135f7ed69c82ed6c579a763fbcb001cb58072ee9ce87cde4a0c8b5a36af5f')
 
 package() {
     cd "$srcdir/blue-cliff-record-v$pkgver"
 
     install -Dm755 build_bluecliff.py "$pkgdir/usr/bin/build_bluecliff.py"
-    install -Dm755 blue-cliff-yad "$pkgdir/usr/bin/blue-cliff"
-    install -Dm755 blue-cliff-zenity "$pkgdir/usr/bin/blue-cliff-zenity"
+    install -Dm755 blue-cliff-minimal "$pkgdir/usr/bin/blue-cliff"
+    install -Dm755 blue-cliff-minimal "$pkgdir/usr/bin/blue-cliff-minimal"
+    install -Dm755 blue-cliff-yad "$pkgdir/usr/bin/blue-cliff-full"
 
-    sed 's|Exec=.*|Exec=/usr/bin/blue-cliff|' \
-        blue-cliff-yad.desktop > blue-cliff.desktop.pkg
-    install -Dm644 blue-cliff.desktop.pkg "$pkgdir/usr/share/applications/blue-cliff.desktop"
+    sed 's|^Exec=.*|Exec=/usr/bin/blue-cliff-minimal --gui|'         blue-cliff-minimal.desktop > blue-cliff-minimal.desktop.pkg
+    sed 's|^Exec=.*|Exec=/usr/bin/blue-cliff-full --gui|'         blue-cliff-full.desktop > blue-cliff-full.desktop.pkg
+
+    install -Dm644 blue-cliff-minimal.desktop.pkg "$pkgdir/usr/share/applications/blue-cliff-minimal.desktop"
+    install -Dm644 blue-cliff-full.desktop.pkg "$pkgdir/usr/share/applications/blue-cliff-full.desktop"
 }
