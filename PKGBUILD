@@ -5,7 +5,7 @@
 # published to the AUR and how to bump it (tools/aur/update.sh).
 
 pkgname=mcpp-bin
-pkgver=2026.12.20.1
+pkgver=2026.12.20.2
 pkgrel=1
 pkgdesc="Modern C++ build & package management tool (prebuilt binary)"
 arch=('x86_64' 'aarch64')
@@ -27,7 +27,7 @@ source=("mcpp-${pkgver}-openkal-bundle.tar.gz::${_relbase}/mcpp-${pkgver}-openka
         "mcpp.sh")
 # pkgver and the bundle's digest are written from the release manifest
 # (render_mcpp_bin.py); the values here are the template's.
-sha256sums=('bf959f46a6472148fc110ff9bcf5963a0bb9d7f36a266500a578b86a5deb41ab' 'SKIP')
+sha256sums=('cd9a3f85bf513d3ba3174d505aab0b4f1cebf93ff1b2ad7112e5061266e8de61' 'SKIP')
 
 package() {
     local _src="${srcdir}/mcpp-${pkgver}-openkal-bundle"
