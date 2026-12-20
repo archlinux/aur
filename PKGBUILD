@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=vize-bin
-pkgver=0.919.0
+pkgver=0.924.0
 pkgrel=1
 pkgdesc="Fast Vue.js toolchain"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/ubugeee
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/vize-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/vize-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('4e599bb8d73f48717952dab7ac683101cb21cb0584ab7bb3b851d80be82d726f')
-sha256sums_x86_64=('e62b04ff25be9889bdc3abaadc0e6e4f960286a165ec5466c73e1f280dd803e9')
-sha256sums_aarch64=('435109582732136f91b66aba1bc985035fd2827e4a28733edd7cb6b2d2de2ebe')
+sha256sums_x86_64=('9019e427b80896078c8c7f5e8993908596fc87c090cdfc3223476c37672f318e')
+sha256sums_aarch64=('ee13027bb4d4b2887c117e4af4bf162a4a27b381df53e4d2ae57a5ee27ffa73b')
 
 package() {
   install -Dm755 "vize" "${pkgdir}/usr/bin/vize"
