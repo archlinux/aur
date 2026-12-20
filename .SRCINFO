@@ -1,0 +1,23 @@
+pkgbase = kprint-bin
+	pkgdesc = Pluggable and configurable code formatter, forked from dprint (kjanat, prebuilt binary)
+	pkgver = 0.70.0
+	pkgrel = 1
+	url = https://dprint.kjanat.dev
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = glibc
+	provides = kprint=0.70.0
+	provides = dprint=0.70.0
+	conflicts = dprint
+	conflicts = dprint-git
+	conflicts = kprint
+	conflicts = kprint-git
+	source = LICENSE-0.70.0::https://raw.githubusercontent.com/kjanat/kprint/0.70.0/LICENSE
+	sha256sums = f49eac7bc59816a4b7fffd64914169ef46deb636f94b77eaa274e7352983c3fa
+	source_x86_64 = kprint-x86_64-0.70.0.zip::https://github.com/kjanat/kprint/releases/download/0.70.0/kprint-x86_64-unknown-linux-gnu.zip
+	sha256sums_x86_64 = 41844174953f7632c2dfaf56585d97289a2348298b22753e30c66756fef0b28e
+	source_aarch64 = kprint-aarch64-0.70.0.zip::https://github.com/kjanat/kprint/releases/download/0.70.0/kprint-aarch64-unknown-linux-gnu.zip
+	sha256sums_aarch64 = f844c35ff807600ca56cda205d2654a3b330a9518eae9655fa6c26a1204bd5d7
+
+pkgname = kprint-bin
