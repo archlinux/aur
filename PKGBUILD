@@ -2,7 +2,7 @@
 # Built from a release's source. The release workflow (.github/workflows/release.yml) fills in
 # pkgver and the checksum for each tag; beam-tv-bin is the same package, prebuilt.
 pkgname=beam-tv
-pkgver=0.9.0
+pkgver=0.10.0
 pkgrel=1
 pkgdesc="Beam: control LG, Samsung, Android/Google, Chromecast and DLNA TVs, Sonos, casting and a wireless 4K second screen from Linux"
 arch=('x86_64' 'aarch64')
@@ -23,12 +23,12 @@ optdepends=(
   'soco-cli: beam sonos commands beyond volume, mute and playback'
 )
 makedepends=('go')
-# Go parity and simulator tests still use these; the installed program does not.
-checkdepends=('python' 'jq' 'iproute2' 'openssl' 'dbus')
+# Native fixtures use these; the installed program does not.
+checkdepends=('jq' 'iproute2' 'openssl' 'dbus' 'git' 'nodejs' 'fish' 'zsh' 'procps-ng')
 conflicts=('beam-tv-git' 'beam-tv-bin')
 install=beam-tv.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c1ac9afed8c5713bd59457250646c860396310aaca94cff932c968b562616e39')
+sha256sums=('5cc2718af3fbd008ce7413bdd49f59a94c7e46f9bb410732a12b142a2667b2c1')
 
 build() {
   cd "$pkgname-$pkgver/core"
