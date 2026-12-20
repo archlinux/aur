@@ -1,6 +1,6 @@
 # Maintainer: robertfoster
 pkgname=rmpd-bin
-pkgver=0.22.0 # renovate: datasource=github-releases depName=M0Rf30/rmpd
+pkgver=0.22.1 # renovate: datasource=github-releases depName=M0Rf30/rmpd
 pkgrel=1
 pkgdesc="A flexible, powerful, server-side application for playing music"
 arch=('x86_64' 'aarch64')
@@ -18,8 +18,8 @@ source=("${pkgname%%-bin}.service::${url}/raw/${pkgver}/contrib/systemd/rmpd.ser
 source_x86_64=("${pkgname%%-bin}-${pkgver}-x86_64.tar.gz::${url}/releases/download/${pkgver}/${pkgname%%-bin}-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname%%-bin}-${pkgver}-aarch64.tar.gz::${url}/releases/download/${pkgver}/${pkgname%%-bin}-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
 sha256sums=('9335066109d9ba6da761b7f2b2d8c627c50c60b06eafb822fcc692f58b7fb677')
-sha256sums_x86_64=('ed94c372b92c40c311f9c1cdf82eb1aca3f0b07789dbad60e79ce2203aabf217')
-sha256sums_aarch64=('6f49be0193e46e26f540a14171ad4f15c85e485b5be9220d118d10be94f86cf3')
+sha256sums_x86_64=('7af60abb29bffa24539cd191835f8bde9982b2417a64e62939741893ee82688e')
+sha256sums_aarch64=('7328f5c9a5c596b090530dd21b54fd121bedf6d7a43b1e64253759c66eb68bad')
 
 package() {
   # Install binary
