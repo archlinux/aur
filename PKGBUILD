@@ -3,17 +3,17 @@
 
 pkgname=perl-mail-mbox-messageparser
 _dist=Mail-Mbox-MessageParser
-pkgver=1.5111
-pkgrel=3
+pkgver=1.5302
+pkgrel=1
 pkgdesc='A fast and simple mbox folder reader'
 arch=(any)
 license=(GPL-2.0-only)
 options=(!emptydirs)
-depends=(perl perl-filehandle-unget)
-checkdepends=(perl-file-slurper perl-text-diff)
+depends=(perl)
+optdepends=('lzip: read lzip-compressed mailboxes')
 url="https://metacpan.org/dist/$_dist"
 source=("$pkgname-$pkgver.tar.gz::https://cpan.metacpan.org/authors/id/D/DC/DCOPPIT/$_dist-$pkgver.tar.gz")
-b2sums=('d5c4e2974a3336088fcb69233c45972246972eb4f88c17b5d0fd205e300c8773c7e6cc6b401ca895c045f59c86c048f473cd2c5f46ff890f556db10965cc2f8b')
+b2sums=('aff05d4a81ed9ff84be069a8e34bda2f9f61507c8f01851fcab1def37c892c9b7f7b9e4fe2c8a94e5399313a2075943cb3241584230ea344989d6138a2f7f86a')
 
 build() {
   cd $_dist-$pkgver
@@ -27,8 +27,7 @@ check() {
   cd $_dist-$pkgver
   unset PERL5LIB PERL_MM_OPT PERL_LOCAL_LIB_ROOT
   export PERL_MM_USE_DEFAULT=1
-  # skip the generated t/000_standard__* author tests: Test::Compile is not in the repos
-  make test TEST_FILES='t/[a-z]*.t'
+  make test
 }
 
 package() {

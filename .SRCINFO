@@ -1,16 +1,14 @@
 pkgbase = perl-mail-mbox-messageparser
 	pkgdesc = A fast and simple mbox folder reader
-	pkgver = 1.5111
-	pkgrel = 3
+	pkgver = 1.5302
+	pkgrel = 1
 	url = https://metacpan.org/dist/Mail-Mbox-MessageParser
 	arch = any
 	license = GPL-2.0-only
-	checkdepends = perl-file-slurper
-	checkdepends = perl-text-diff
 	depends = perl
-	depends = perl-filehandle-unget
+	optdepends = lzip: read lzip-compressed mailboxes
 	options = !emptydirs
-	source = perl-mail-mbox-messageparser-1.5111.tar.gz::https://cpan.metacpan.org/authors/id/D/DC/DCOPPIT/Mail-Mbox-MessageParser-1.5111.tar.gz
-	b2sums = d5c4e2974a3336088fcb69233c45972246972eb4f88c17b5d0fd205e300c8773c7e6cc6b401ca895c045f59c86c048f473cd2c5f46ff890f556db10965cc2f8b
+	source = perl-mail-mbox-messageparser-1.5302.tar.gz::https://cpan.metacpan.org/authors/id/D/DC/DCOPPIT/Mail-Mbox-MessageParser-1.5302.tar.gz
+	b2sums = aff05d4a81ed9ff84be069a8e34bda2f9f61507c8f01851fcab1def37c892c9b7f7b9e4fe2c8a94e5399313a2075943cb3241584230ea344989d6138a2f7f86a
 
 pkgname = perl-mail-mbox-messageparser
