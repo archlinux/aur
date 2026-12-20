@@ -1,7 +1,7 @@
 pkgbase = smp-server
 	pkgdesc = SMP relay server for SimpleX Chat - private messaging without user identifiers
 	pkgver = 6.5.0
-	pkgrel = 3
+	pkgrel = 4
 	url = https://simplex.chat/docs/server.html
 	install = smp-server.install
 	arch = x86_64
@@ -20,10 +20,10 @@ pkgbase = smp-server
 	source = smp-server.sysusers
 	source = smp-server.tmpfiles
 	source = smp-server.ini
-	sha256sums = SKIP
-	sha256sums = SKIP
-	sha256sums = SKIP
-	sha256sums = SKIP
-	sha256sums = SKIP
+	sha256sums = a36cf033a257531f964d47718c432a93ede31b2ad7442dcb4424c449c4e1cfcb
+	sha256sums = c9c3ba27ac46e16d31df5a9c2eb67248729025adcbcbc564c72ab4f5fdec4e7f
+	sha256sums = d312279b013addc462742f7be042b0a03da6ce92f1bec7feb4e26d6b8cedced5
+	sha256sums = 5bcdba865552a717370c9b809376983ecb6f6cf8e01b9fd45720c403fdc0acb5
+	sha256sums = 5cadf430f8de7fd3eac5bce381c8cd68ba099e1c8e604b0b29fb4b1542c4fecd
 
 pkgname = smp-server

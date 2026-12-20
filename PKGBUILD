@@ -1,9 +1,9 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from GLM 5.3 Flash.
+# Created with assistance from DeepSeek V4.1 Flash.
 
 pkgname=smp-server
 pkgver=6.5.0
-pkgrel=3
+pkgrel=4
 pkgdesc="SMP relay server for SimpleX Chat - private messaging without user identifiers"
 arch=('x86_64' 'aarch64')
 url="https://simplex.chat/docs/server.html"
@@ -33,11 +33,11 @@ source=(
     "smp-server.ini"
 )
 sha256sums=(
-    'SKIP'
-    'SKIP'
-    'SKIP'
-    'SKIP'
-    'SKIP'
+    'a36cf033a257531f964d47718c432a93ede31b2ad7442dcb4424c449c4e1cfcb'
+    'c9c3ba27ac46e16d31df5a9c2eb67248729025adcbcbc564c72ab4f5fdec4e7f'
+    'd312279b013addc462742f7be042b0a03da6ce92f1bec7feb4e26d6b8cedced5'
+    '5bcdba865552a717370c9b809376983ecb6f6cf8e01b9fd45720c403fdc0acb5'
+    '5cadf430f8de7fd3eac5bce381c8cd68ba099e1c8e604b0b29fb4b1542c4fecd'
 )
 
 _ghc_ver="9.6.3"
@@ -77,7 +77,9 @@ package() {
     install -Dm644 "${srcdir}/smp-server.tmpfiles" \
         "${pkgdir}/usr/lib/tmpfiles.d/smp-server.conf"
 
-    # ini устанавливается в post_install только если файла ещё нет
-    install -Dm640 "${srcdir}/smp-server.ini" \
-        "${pkgdir}/etc/opt/simplex/smp-server.ini.new"
+    # The service is initialized with `smp-server init`, which generates
+    # /etc/opt/simplex/smp-server.ini itself. Ship the sample config as
+    # documentation instead of dropping a file into /etc.
+    install -Dm644 "${srcdir}/smp-server.ini" \
+        "${pkgdir}/usr/share/doc/${pkgname}/smp-server.ini.example"
 }

@@ -1,23 +1,4 @@
 post_install() {
-    systemd-sysusers smp-server.conf 2>/dev/null || true
-    systemd-tmpfiles --create smp-server.conf 2>/dev/null || true
-
-    # Не перезаписываем конфиг если он уже существует
-    if [[ ! -f /etc/opt/simplex/smp-server.ini ]]; then
-        mv /etc/opt/simplex/smp-server.ini.new \
-           /etc/opt/simplex/smp-server.ini 2>/dev/null || true
-    else
-        rm -f /etc/opt/simplex/smp-server.ini.new
-    fi
-
-    # Исправляем права на конфиги и ключи
-    if [[ -d /etc/opt/simplex ]]; then
-        chown -R smp:smp /etc/opt/simplex/ 2>/dev/null || true
-        chmod 600 /etc/opt/simplex/*.key 2>/dev/null || true
-        chmod 644 /etc/opt/simplex/*.crt 2>/dev/null || true
-        chmod 644 /etc/opt/simplex/*.ini 2>/dev/null || true
-    fi
-
     echo ""
     echo "======================================================================"
     echo " smp-server installed."
@@ -48,6 +29,7 @@ post_install() {
     echo "        --password='your-password' --fqdn=smp.example.com"
     echo ""
     echo " 1. Edit config:  /etc/opt/simplex/smp-server.ini"
+    echo "    (sample: /usr/share/doc/smp-server/smp-server.ini.example)"
     echo "    - [TRANSPORT] host: your domain"
     echo "    - [INFORMATION] fields for the server info page (optional)"
     echo ""
@@ -65,19 +47,8 @@ post_install() {
 }
 
 post_upgrade() {
-    if [[ -d /etc/opt/simplex ]]; then
-        chown -R smp:smp /etc/opt/simplex/ 2>/dev/null || true
-        chmod 600 /etc/opt/simplex/*.key 2>/dev/null || true
-        chmod 644 /etc/opt/simplex/*.crt 2>/dev/null || true
-        chmod 644 /etc/opt/simplex/*.ini 2>/dev/null || true
-    fi
     echo ""
     echo " smp-server upgraded — restart to apply: systemctl restart smp-server"
-}
-
-pre_remove() {
-    systemctl stop smp-server.service 2>/dev/null || true
-    systemctl disable smp-server.service 2>/dev/null || true
 }
 
 post_remove() {
