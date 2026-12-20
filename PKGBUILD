@@ -2,7 +2,7 @@
 # Maintainer: Roman <roman@lerchster.dev>
 
 pkgname='proton-cli-bin'
-pkgver=5.10.0
+pkgver=5.10.1
 pkgrel=1
 pkgdesc='Unofficial, end-to-end encrypted CLI for Proton Mail, Drive, Calendar, Pass, Meet and Contacts.'
 url='https://github.com/roman-16/proton-cli'
@@ -12,10 +12,10 @@ provides=('proton-cli')
 conflicts=('proton-cli')
 
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tar.gz::https://github.com/roman-16/proton-cli/releases/download/v${pkgver}/proton-cli_${pkgver}_linux_arm64.tar.gz")
-sha256sums_aarch64=('db4ca6d7fa38bd72b7640c2c2a1f079fed18210bdcc4f663521f5939f1e29774')
+sha256sums_aarch64=('a71f750a5acb82362ae0b6764dc6b5d0b88aabc213e2be4ba5f79762ca2f981e')
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tar.gz::https://github.com/roman-16/proton-cli/releases/download/v${pkgver}/proton-cli_${pkgver}_linux_amd64.tar.gz")
-sha256sums_x86_64=('423fb6c5287a47811c839b12549d4f4d66f5372478fbc45b3ec7dd21817cbd14')
+sha256sums_x86_64=('8f99873cc97515a0edbe05bb619b91f985e6a39123a89315df8ef4795dbe88d8')
 
 package() {
   install -Dm755 "./proton" "${pkgdir}/usr/bin/proton"
