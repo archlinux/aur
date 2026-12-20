@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=oxysol-bin
-pkgver=0.6.101
+pkgver=0.7.269
 pkgrel=1
 pkgdesc="Solitaire collection with Klondike, Spider, FreeCell, Pyramid and more"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/oxysol-v${pkgver}-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/oxysol-v${pkgver}-aarch64-unknown-linux-musl.tar.gz")
-sha256sums_x86_64=('6c1ae30949fa130923a070e98e8722427a496115a19a2d761a567d843745c25d')
-sha256sums_aarch64=('70eb3f6833548b2b4049f9376483b673b27dc0916de4ffe31107be057df100a5')
+sha256sums_x86_64=('e4cd4860eae88d8c5d329424d05eeb085b56f8960eb1bdcacd64aba1227993ad')
+sha256sums_aarch64=('48cfb8342fd664a6ecdcc3bd6de5c24ae0931ee6d54b49c64f08c4d79a9db47f')
 
 package() {
   cd "oxysol-v${pkgver}-${CARCH}-unknown-linux-musl"
