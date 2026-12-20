@@ -1,5 +1,5 @@
 pkgbase = cryptsetup-suspend
-	pkgdesc = Wipe LUKS volume keys from memory on system suspend
+	pkgdesc = Wipe LUKS disk encryption keys on suspend and resume dm-crypt devices on wake
 	pkgver = 0.1.2
 	pkgrel = 1
 	url = https://github.com/besendorf/cryptsetup-suspend-arch

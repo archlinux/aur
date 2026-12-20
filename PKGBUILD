@@ -4,7 +4,7 @@
 pkgname=cryptsetup-suspend
 pkgver=0.1.2
 pkgrel=1
-pkgdesc='Wipe LUKS volume keys from memory on system suspend'
+pkgdesc='Wipe LUKS disk encryption keys on suspend and resume dm-crypt devices on wake'
 arch=('x86_64' 'aarch64')
 _repo=cryptsetup-suspend-arch
 # Pin the source commit preceding this recipe, so the tag can include
