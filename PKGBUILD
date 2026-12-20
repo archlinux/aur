@@ -3,7 +3,7 @@
 pkgname=plasma6-applets-codexbar
 _pkgname=codexbar-plasmoid
 _plasmoid=com.github.psimaker.codexbar
-pkgver=0.8.0
+pkgver=0.8.1
 pkgrel=1
 pkgdesc="AI coding provider usage in your KDE Plasma 6 panel, a Plasma port of CodexBar"
 arch=('any')
@@ -13,7 +13,7 @@ depends=('libplasma' 'plasma-workspace' 'plasma5support' 'ksvg' 'kcmutils' 'kiri
          'qt6-declarative' 'codexbar-cli>=0.43.0')
 install="$pkgname.install"
 source=("$_pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0adcb0ca0385b3ee37bd4f685342f237e5aeba4c0f924fcae2dc84e454d50c1f')
+sha256sums=('013f6064efc9259322f4bf7723369441f5225f05ad43c3697f6342e2c4ba834a')
 
 package() {
   cd "$_pkgname-$pkgver"
