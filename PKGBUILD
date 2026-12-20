@@ -2,7 +2,7 @@
 
 pkgname=venera-prime-bin
 pkgdesc="A comic reader that support reading local and network comics. (Prime)"
-pkgver=2.8.4
+pkgver=2.8.5
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/venera-app/venera-prime"
@@ -11,7 +11,7 @@ depends=('at-spi2-core' 'cairo' 'fontconfig' 'gcc-libs' 'glib2' 'glibc' 'gdk-pix
 conflicts=('venera' 'venera-bin')
 options=('!debug')
 source=("${url}/releases/download/v${pkgver}/venera_${pkgver}_amd64.deb")
-sha256sums=('fbbf0cd809eef68c0496f08317d890fa9a48d8bdbc711aace577577de11da34e')
+sha256sums=('75c266339e130be1c8e7aeb493ef01a54b801d182987638bd282914f81f737c1')
 
 package() {
     tar -I zstd -xf data.tar.zst --numeric-owner -C "${pkgdir}/"
