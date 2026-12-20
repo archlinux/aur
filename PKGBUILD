@@ -1,7 +1,7 @@
 # Maintainer: Pekka Ristola <pekkarr [at] protonmail [dot] com>
 
 _pkgname=tidyseurat
-_pkgver=0.8.10
+_pkgver=0.8.11
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -41,8 +41,8 @@ optdepends=(
   r-testthat
 )
 source=("https://cran.r-project.org/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('ded8af83e9d864050a57418bd3b63158')
-b2sums=('fc68947373fa523ed7e1d7678e5ea38d61bd3b819ce6bf5d3aed73a5d67edfa4a532873c77d268d4b50f5a3045fd2ce8680948e8188094ede8e5a7d6118f88c1')
+md5sums=('03833d60c5074c34297d5d3405dd9c36')
+b2sums=('ca0aa036859c3c8f8d8fe6d00b52de442b202b202e11242968063ee9610849b83d93d9e5a916dc0773dfb0557d94e4a8e6370086c2c4b9c83edea2ad0fb39e34')
 
 build() {
   mkdir build
