@@ -1,7 +1,7 @@
 # Maintainer: Julien Virey <julien.virey@gmail.com>
 
 pkgname=pvetui
-pkgver=1.4.6
+pkgver=1.4.7
 pkgrel=1
 pkgdesc='A terminal user interface (TUI) for Proxmox VE'
 url='https://github.com/devnullvoid/pvetui'
@@ -12,7 +12,7 @@ depends=('glibc')
 makedepends=('git' 'go')
 optdepends=('kitty: Better terminal support' 'alacritty: Better terminal support')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('8edd62e2f929b1262c2e6c49a7f2dc2266a444e67d9308f2e85c13d76867ee30')
+sha256sums=('89e43d4710ae2db2860a084ccf93e36a897859152f02122d8aa9ae4b2b260001')
 
 prepare() {
   cd "${pkgname}-${pkgver}"
