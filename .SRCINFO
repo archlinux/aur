@@ -1,6 +1,6 @@
 pkgbase = fcitx5-git
 	pkgdesc = Next generation of fcitx
-	pkgver = 5.1.25.r0.g373a3ad
+	pkgver = 5.1.25.r1.gf21073d
 	pkgrel = 1
 	url = https://github.com/fcitx/fcitx5
 	arch = i686
