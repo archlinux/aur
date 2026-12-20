@@ -2,7 +2,7 @@
 pkgname=python-spafe
 _name=spafe
 pkgver=0.3.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Simplified Python Audio Features Extraction'
 arch=('any')
 url='https://github.com/SuperKogito/spafe'
@@ -15,6 +15,7 @@ sha256sums=('fc3034d8d74a3034decdf91cf6c81a07f4f13518e84d1a49503da0263ba4e760')
 prepare() {
   cd "${_name}-${pkgver}"
   printf 'numpy\nscipy\n' > requirements.txt
+  sed -i "s/find_packages()/find_packages(exclude=['tests', 'tests.*'])/" setup.py
 }
 
 build() {
@@ -25,4 +26,5 @@ build() {
 package() {
   cd "${_name}-${pkgver}"
   python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

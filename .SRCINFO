@@ -1,7 +1,7 @@
 pkgbase = python-spafe
 	pkgdesc = Simplified Python Audio Features Extraction
 	pkgver = 0.3.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/SuperKogito/spafe
 	arch = any
 	license = BSD-3-Clause
