@@ -1,6 +1,6 @@
 pkgbase = headset-tui-bin
 	pkgdesc = Waybar integration for HeadsetControl with an interactive TUI (pre-built binary)
-	pkgver = 1.0.0
+	pkgver = 1.0.0_2
 	pkgrel = 1
 	url = https://github.com/Henriklmao/headset-tui
 	arch = x86_64
@@ -9,7 +9,13 @@ pkgbase = headset-tui-bin
 	provides = headset-tui
 	conflicts = headset-tui
 	conflicts = headset-tui-git
-	source = headset-tui-bin-1.0.0::https://github.com/Henriklmao/headset-tui/releases/download/v1.0.0/headset-tui-v1.0.0-x86_64-linux-gnu
+	source = headset-tui-bin-1.0.0_2::https://github.com/Henriklmao/headset-tui/releases/download/v1.0.0-2/headset-tui-v1.0.0-2-x86_64-linux-gnu
+	source = headset-tui.desktop::https://github.com/Henriklmao/headset-tui/releases/download/v1.0.0-2/headset-tui.desktop
+	source = headset-tui.png::https://github.com/Henriklmao/headset-tui/releases/download/v1.0.0-2/headset-tui.png
+	source = headset-tui.svg::https://github.com/Henriklmao/headset-tui/releases/download/v1.0.0-2/headset-tui.svg
 	sha256sums = SKIP
+	sha256sums = 916ccf1d770cae3454457774ba998d07ff4f9e9ce88996ae599f2560ddff7516
+	sha256sums = f0222b3190d49cc4b637ec8bd19622dea810df53ce47d5a7a1e967b4a6ecd2a8
+	sha256sums = a237542dd076f7f8a77ffff8315b67499cdd2ef339c00a8cbbaea987720a9cb2
 
 pkgname = headset-tui-bin
