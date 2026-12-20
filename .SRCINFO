@@ -1,7 +1,8 @@
 pkgbase = rime-frost-git
 	pkgdesc = Rime 配置：白霜词库 | 蒹葭苍苍，白露为霜。基于雾凇拼音重制的，更纯净、词频准确、智能的词库。
-	pkgver = r717.b5f2546
+	pkgver = r16.035894d
 	pkgrel = 1
+	epoch = 1
 	url = https://github.com/gaboolic/rime-frost
 	arch = any
 	license = GPL-3.0-or-later
