@@ -1,12 +1,12 @@
 pkgname=rash-sh
-pkgver=0.8.3
+pkgver=0.8.4
 pkgrel=1
 pkgdesc='rash, the rat ass shell, is a rudimentary shell written in C'
 arch=(x86_64 i686 pentium4 armv7h aarch64)
 url='https://git.myriation.xyz/parker_macdonald/rash'
 license=(MIT)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/$pkgver.tar.gz")
-sha256sums=(f909d11fd3e03f9394b850d0005eb2a705ad41c6b554ba1fc07171cf09f7d276)
+sha256sums=(17448b43d56b041bf206fa4963dd02821b7f509fcfaa105ab691fb1838cce244)
 
 build() {
   cd rash
