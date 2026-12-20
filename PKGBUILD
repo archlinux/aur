@@ -2,7 +2,7 @@
 pkgname=weflow-bin
 # Upstream restarted numbering with WeFlow Lite after WeFlow 6.x.
 epoch=1
-pkgver=1.6.0
+pkgver=1.7.0
 pkgrel=1
 pkgdesc='WeFlow Lite desktop app for local WeChat history browsing, export and reports'
 arch=('x86_64')
@@ -19,7 +19,7 @@ _raw="https://raw.githubusercontent.com/hicccc77/WeFlow/v$pkgver"
 source=("$url/releases/download/v$pkgver/WeFlow-Lite-$pkgver-linux-x64.tar.gz"
         "weflow-lite-$pkgver.png::$_raw/apps/desktop/resources/icon.png"
         "weflow-lite-$pkgver.LICENSE::$_raw/LICENSE")
-sha256sums=('cc12714b2f77b0fce166d44b7ef96ee9bc9c97ce8cdb8e30b4819a0723c2949f'
+sha256sums=('b8fd72a05bf4f958f74d3357890e0371410dac4bcac20b5ac683e77aa38533c9'
             '6ff672e5210db8efc2b5ff7961aa19219e6cd70d8e17bd95db1c2aaa72a9640e'
             '9ce32add243d0296f85152eb573fff9e8bbb8dd3a6d9874dd4d2aa818e9c2724')
 
