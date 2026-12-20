@@ -1,4 +1,4 @@
-# Maintainer: Mark Collins <tera_1225 [aaht] hotmail ðot com>
+# Maintainer: marcool04
 pkgname=python-ttf2web
 _name="ttf2web"
 pkgver=0.9.3
