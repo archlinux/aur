@@ -2,7 +2,7 @@
 # Contributor: Luis Martinez <luis dot martinez at disroot dot org>
 
 pkgname=runa
-pkgver=0.16.2
+pkgver=0.16.3
 pkgrel=1
 pkgdesc="A fast and lightweight terminal file manager written in Rust"
 arch=('x86_64' 'aarch64')
@@ -11,7 +11,7 @@ license=('MIT' 'Apache-2.0')
 depends=('gcc-libs')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('5d72a40047f6366105635102df84124701d2ad1d0b69a0efb23418ba4320a57a')
+sha256sums=('dc7a5cb49c4bef0a09486595bdd73312f055df621c80a6b0e9c2cf3f46361350')
 
 prepare() {
     export RUSTUP_TOOLCHAIN=stable
