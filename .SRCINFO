@@ -1,0 +1,18 @@
+pkgbase = querymoon-bin
+	pkgdesc = Database client with an embedded Neovim
+	pkgver = 0.4.0
+	pkgrel = 1
+	url = https://github.com/bomgar/querymoon
+	arch = x86_64
+	license = Apache-2.0
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = neovim>=0.13
+	provides = querymoon
+	conflicts = querymoon
+	options = !debug
+	options = !strip
+	source = querymoon_0.4.0_amd64.deb::https://github.com/bomgar/querymoon/releases/download/v0.4.0/querymoon_0.4.0_amd64.deb
+	sha256sums = 7499d8b63c450708fe98a0d1904bb815195bd06012ba742d469cf7f0d4f82188
+
+pkgname = querymoon-bin

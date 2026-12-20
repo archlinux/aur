@@ -1,0 +1,19 @@
+# Maintainer: Patrick Haun
+
+pkgname=querymoon-bin
+pkgver=__PKGVER__
+pkgrel=__PKGREL__
+pkgdesc="Database client with an embedded Neovim"
+arch=('x86_64')
+url="https://github.com/bomgar/querymoon"
+license=('Apache-2.0')
+depends=('webkit2gtk-4.1' 'gtk3' 'neovim>=0.13')
+provides=('querymoon')
+conflicts=('querymoon')
+options=('!debug' '!strip')
+source=("querymoon___VERSION___amd64.deb::$url/releases/download/v__VERSION__/querymoon___VERSION___amd64.deb")
+sha256sums=('__SHA256__')
+
+package() {
+  bsdtar -xf data.tar.gz -C "$pkgdir"
+}
