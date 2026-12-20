@@ -1,6 +1,6 @@
 pkgbase = caelestia-lib
 	pkgdesc = Shared C++ library for Caelestia
-	pkgver = 0.0.5
+	pkgver = 0.1.0
 	pkgrel = 1
 	url = https://github.com/caelestia-dots/lib
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = caelestia-lib
 	optdepends = papirus-folders: folder icon theming
 	provides = caelestia-lib
 	conflicts = caelestia-lib-git
-	source = https://github.com/caelestia-dots/lib/releases/download/v0.0.5/caelestia-lib-v0.0.5.tar.gz
-	sha256sums = 796d04fb821533f0a761a7d3480927d856de1de41152c6cd331fd61f72a61080
+	source = https://github.com/caelestia-dots/lib/releases/download/v0.1.0/caelestia-lib-v0.1.0.tar.gz
+	sha256sums = 56b2e02bf3ade9d24ea828add3d8381d93c5b9244b21c2ba1c17d838aa76e0db
 
 pkgname = caelestia-lib
