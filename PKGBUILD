@@ -1,7 +1,7 @@
 # Maintainer: Praneeth Ashok Kumar <praneethashok14@gmail.com>
 pkgname=drift-browser-git
 _name=drift
-pkgver=0.1.0.r13.g0f8784c
+pkgver=0.1.0.r14.gba35ad4
 pkgrel=1
 pkgdesc="Drift: an Arc-inspired browser with its own from-scratch engine"
 arch=('x86_64' 'aarch64')
