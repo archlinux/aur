@@ -1,0 +1,17 @@
+pkgbase = rodger-git
+	pkgdesc = A CLI Resonite mod manager
+	pkgver = 0.11.1.r4.g8f702e5
+	pkgrel = 1
+	epoch = 0
+	url = https://codeberg.org/Raidriar/Rodger
+	install = rodger.install
+	arch = x86_64
+	license = GPL-3.0
+	makedepends = cargo
+	makedepends = git
+	provides = rodger
+	options = !lto
+	source = rodger-git::git+https://codeberg.org/Raidriar/Rodger
+	sha256sums = SKIP
+
+pkgname = rodger-git
