@@ -1,10 +1,11 @@
 # Maintainer: TomRhodan <tomrhodan at gmail dot com>
 pkgname=penguin-citizen-bin
 _pkgname=penguin-citizen
-pkgver=0.5.16
+pkgver=0.6.0
 pkgrel=1
-# Upstream uses Debian-style release suffix in tags (e.g. v0.5.4-0). Independent of pkgrel.
-_releasetag=1
+# Upstream tags are vX.Y.Z or vX.Y.Z-N (e.g. v0.5.4-0). _releasetag holds N, empty for a plain vX.Y.Z tag.
+# Independent of pkgrel.
+_releasetag=
 pkgdesc="A Linux management tool for Star Citizen — RSI Launcher GUI with Wine/Proton runner management"
 arch=('x86_64')
 url="https://github.com/TomRhodan/penguin-citizen"
@@ -29,8 +30,8 @@ optdepends=(
 provides=("$_pkgname")
 conflicts=("$_pkgname")
 options=('!strip' '!emptydirs')
-source=("$_pkgname-$pkgver-$_releasetag.deb::$url/releases/download/v${pkgver}-${_releasetag}/Penguin.Citizen_${pkgver}_amd64.deb")
-sha256sums=('909cf67cfc045b43d56a0ec46d4a107f53037d5a88372c87dc83942d60ae2c2a')
+source=("$_pkgname-$pkgver${_releasetag:+-$_releasetag}.deb::$url/releases/download/v${pkgver}${_releasetag:+-$_releasetag}/Penguin.Citizen_${pkgver}_amd64.deb")
+sha256sums=('45c0aa3ed00ea567c641e042b585bceba28936545432ded75714c3e6c12dcf32')
 
 package() {
     cd "$srcdir"
