@@ -1,6 +1,6 @@
 # Maintainer: Meza Chat <hello@meza.chat>
 pkgname=meza-desktop-bin
-pkgver=0.4.17
+pkgver=0.4.19
 pkgrel=1
 pkgdesc='Meza desktop client - real-time encrypted chat'
 arch=('x86_64')
@@ -25,7 +25,7 @@ options=('!strip' '!debug')
 source=(
   "${pkgname}-${pkgver}.AppImage::https://github.com/mezalabs/meza/releases/download/desktop-v${pkgver}/Meza-${pkgver}-linux-x86_64.AppImage"
 )
-sha256sums=('e1823ead26dade3a6e64dde30ae128a055b5946e75dd4898a926374d65bffeca')
+sha256sums=('975ee077813fec32c33a448e127686815bd9fe82fa2ab415238aaf4f583bb88d')
 
 prepare() {
   chmod +x "${pkgname}-${pkgver}.AppImage"
