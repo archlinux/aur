@@ -1,6 +1,6 @@
 pkgbase = quaver-astra-appimage
 	pkgdesc = Lightweight native-like Quaver Music client built with Go/GTK (AppImage)
-	pkgver = 12.85
+	pkgver = 13.1
 	pkgrel = 1
 	url = https://github.com/Team-Quaver/quaver-astra
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = quaver-astra-appimage
 	conflicts = quaver-astra-bin
 	options = !strip
 	options = !debug
-	source = Quaver-Astra-12.85-linux-amd64.AppImage::https://github.com/Team-Quaver/quaver-astra/releases/download/v12.85/Quaver-Astra-12.85-linux-amd64.AppImage
-	sha256sums = ea4d3b27507c7477ec5882a3d2f4d9b5397ff9220cde8d8067483e1984747a65
+	source = Quaver-Astra-13.1-linux-amd64.AppImage::https://github.com/Team-Quaver/quaver-astra/releases/download/v13.1/Quaver-Astra-13.1-linux-amd64.AppImage
+	sha256sums = 14ccf64c41ec073ddc1f36ddeed4d1c6de8fb413a11d1da6c1fcb4a7446c8574
 
 pkgname = quaver-astra-appimage
