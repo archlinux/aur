@@ -1,7 +1,7 @@
 # Maintainer: <tera_1225 @ hotmail ðot com>
 
 pkgname=vod2pod-rss
-pkgver=1.2.5
+pkgver=1.3.0
 pkgrel=1
 pkgdesc='Converts a YouTube or Twitch channel into a podcast (no docker)'
 url="https://github.com/madiele/vod2pod-rss/"
@@ -26,7 +26,7 @@ source=(
   "${pkgname}.service"
   "${pkgname}.env"
 )
-sha512sums=('2605a938f1f835059c656b5dcded33dbf0eeea9f499652e8c9fbe5daa06679a9edfd815e4f22cf06ac1e25bd091844a101eb52753fa138555de8007cf08da7c5'
+sha512sums=('844a7c84f926d37d27b80caf419a23e93a348e1e506e81a16989cbfe8023bc6951e22b081c56eda7f192da4cb23673899d7069c64ad7f6bd49357af80e27b3f7'
             '49ec0e7e55457ca7bfc856bb1f5b78935f996c0a57686c6e30e56487c2a4661c2d989612c46f2fda3f465242d078a98c4f507173f00cadaf0513293c5c9d34e1'
             '4548c418a31455eac659da3635bb36b7e2107ce4416743d8a102ed061a5e78890e1af3015382ff575e9c119b2abac1f07d94accbdacf556dea66187e3610f9a9')
 
