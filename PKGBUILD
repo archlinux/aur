@@ -2,7 +2,7 @@
 # Owner: ycftbwc
 
 pkgname=flowingside-bin
-pkgver=1.1.1
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="Fast, zero-hassle CLI download manager for links, torrents, SFTP, and video streams (prebuilt binary)"
 arch=('x86_64')
@@ -15,7 +15,7 @@ provides=('flowingside')
 conflicts=('flowingside')
 source=("$pkgname-$pkgver::$url/releases/download/v$pkgver/flowingside-linux-x86_64-arch"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/ycftbwc/flowingside/v$pkgver/LICENSE")
-sha256sums=('c704b7c479fe8571a543336df30d3c17eed19451b7168d3d9ab186e838a4fa52'
+sha256sums=('00202b280e343056d28d4e66dd3e8442ca444cbb034a80d9055148682c0afa88'
             '05164e26006d0bcade2bf2f77e15e03208e43e50a50c935157bb8f7faf0bf338')
 options=('!strip')
 
