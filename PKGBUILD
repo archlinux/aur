@@ -2,7 +2,7 @@
 
 pkgname=notecraft-bin
 _pkgname=notecraft
-pkgver=0.0.39
+pkgver=0.0.40
 pkgrel=1
 pkgdesc='Open-source native note-taking app, OneNote alternative (binary release)'
 arch=('x86_64' 'aarch64')
@@ -158,8 +158,8 @@ source_x86_64=("$_repo/releases/download/v$pkgver/$_pkgname-$pkgver-linux-x86_64
 source_aarch64=("$_repo/releases/download/v$pkgver/$_pkgname-$pkgver-linux-aarch64.tar.gz")
 sha256sums=('cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19'
             '7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297')
-sha256sums_x86_64=('c39165e8502dc211b32b66651afa3d84b827b5270586428cb505d0f1c9715855')
-sha256sums_aarch64=('09c19ab23371397ac9701354e8d24fc176ac813a21f740425493e07980f509df')
+sha256sums_x86_64=('af2f5e776fc0360fd12487be7be167bbc5d48b733835db8e78689fcdfd744002')
+sha256sums_aarch64=('69e081f1d62880ab69a9b9c897c743fdc863c516c2856e524c9e81cf1bd1dbe6')
 
 package() {
   cd "$_pkgname-$pkgver-linux-$CARCH"
