@@ -11,7 +11,7 @@ pkgbase = tarpi
 	depends = glibc
 	depends = gcc-libs
 	conflicts = tarpi-bin
-	source = tarpi-0.20.0.tar.gz::https://github.com/qxb3/tarpi/archive/refs/tags/v0.20.0.tar.gz
-	sha256sums = aaefef4d83c8914db6ccf2e34080b2253c2a892dfcb9d2453a9457564e306d5d
+	source = tarpi-0.20.1.tar.gz::https://github.com/qxb3/tarpi/archive/refs/tags/v0.20.1.tar.gz
+	sha256sums = 2ea3de110592af6c00d3b63e867207606bce60ad6b384f60f7967f75b1724ef0
 
 pkgname = tarpi
