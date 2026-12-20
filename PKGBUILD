@@ -1,13 +1,16 @@
 # Maintainer: Elton Fabricio
-# Pacote de lançamento: compila da tag v$pkgver do GitHub.
-# O sha256 é gravado pelo workflow de lançamento depois que a tag
-# existe (antes do primeiro lançamento ele fica SKIP de propósito:
-# não inventamos checksum de tarball que ainda não existe).
+# Pacote único do BigPDFView no AUR: baixa o tarball binário pronto
+# do GitHub Release (compilado no GitHub pelo workflow de lançamento)
+# e instala sem compilar nada na máquina do usuário. O sha256 é
+# gravado pelo workflow depois que o tarball existe (antes do
+# primeiro lançamento com binário ele fica SKIP de propósito: não
+# inventamos checksum do que ainda não existe).
 pkgname=bigpdfview
-pkgver=1.2.0
+pkgver=1.2.1
 pkgrel=1
-pkgdesc="Leitor de PDF rápido para Linux, focado em imprimir com as configurações desejadas (GTK4/libadwaita/Poppler)"
-arch=('x86_64' 'aarch64')
+pkgdesc="Leitor de PDF rápido para Linux, focado em imprimir com as configurações desejadas (GTK4/libadwaita/Poppler) — binário pronto, sem compilar"
+arch=('x86_64')
+url="https://github.com/eltonfabricio10/bigpdfview"
 license=('GPL-2.0-or-later')
 depends=('gtk4' 'libadwaita' 'poppler-glib' 'cairo' 'cups')
 optdepends=('tesseract: OCR de documentos escaneados (só-imagem)'
@@ -20,26 +23,28 @@ optdepends=('tesseract: OCR de documentos escaneados (só-imagem)'
             'tesseract-data-rus: OCR em russo'
             'tesseract-data-chi_sim: OCR em chinês simplificado'
             'tesseract-data-jpn: OCR em japonês')
-makedepends=('rust' 'pkgconf' 'python')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/eltonfabricio10/bigpdfview/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('e529c832c8b4f5655cf6e15cd2bfaa25c5aafa0c23a1483bb9809f60b3adfa91')
-
-build() {
-  cd "bigpdfview-$pkgver"  # pasta do tarball segue o nome do repositório
-  cargo build --release --locked --bin bigpdfview
-}
+# Binário já stripado no lançamento; makepkg não mexe nele.
+options=('!strip' '!debug')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/eltonfabricio10/bigpdfview/releases/download/v$pkgver/bigpdfview-$pkgver-linux-x86_64.tar.gz")
+sha256sums=('6fa8ef4d60921eee2f2f88c2113c8a1b804511d1f973532a8e737791bd91cab7')
 
 package() {
-  cd "bigpdfview-$pkgver"  # pasta do tarball segue o nome do repositório
-  install -Dm755 target/release/bigpdfview "$pkgdir/usr/bin/bigpdfview"
-  install -Dm644 data/io.bigpdfview.BigPdfView.desktop \
-    "$pkgdir/usr/share/applications/io.bigpdfview.BigPdfView.desktop"
+  cd "bigpdfview-$pkgver-linux-x86_64"
+  install -Dm755 bin/bigpdfview "$pkgdir/usr/bin/bigpdfview"
+  install -Dm644 share/applications/io.bigpdfview.BigPDFView.desktop \
+    "$pkgdir/usr/share/applications/io.bigpdfview.BigPDFView.desktop"
   for _size in 16 24 32 48 64 128 256 512; do
-    install -Dm644 "data/icons/hicolor/${_size}x${_size}/apps/io.bigpdfview.BigPdfView.png" \
-      "$pkgdir/usr/share/icons/hicolor/${_size}x${_size}/apps/io.bigpdfview.BigPdfView.png"
+    install -Dm644 "share/icons/hicolor/${_size}x${_size}/apps/io.bigpdfview.BigPDFView.png" \
+      "$pkgdir/usr/share/icons/hicolor/${_size}x${_size}/apps/io.bigpdfview.BigPDFView.png"
   done
-  install -Dm644 data/icons/hicolor/scalable/apps/io.bigpdfview.BigPdfView.svg \
-    "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.bigpdfview.BigPdfView.svg"
-  python3 scripts/compile-translations.py "$pkgdir/usr/share/locale"
-  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 share/icons/hicolor/scalable/apps/io.bigpdfview.BigPDFView.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.bigpdfview.BigPDFView.svg"
+  for _mo in share/locale/*/LC_MESSAGES/bigpdfview.mo; do
+    _lang="$(basename "$(dirname "$(dirname "$_mo")")")"
+    install -Dm644 "$_mo" "$pkgdir/usr/share/locale/$_lang/LC_MESSAGES/bigpdfview.mo"
+  done
+  install -Dm644 share/licenses/bigpdfview/LICENSE \
+    "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 share/doc/bigpdfview/README.md \
+    "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
