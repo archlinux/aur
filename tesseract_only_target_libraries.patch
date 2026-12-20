@@ -1,6 +1,9 @@
---- b/Makefile.am
-+++ a/Makefile.am
-@@ -5,7 +5,7 @@
+diff -pNaru5 a/Makefile.am b/Makefile.am
+--- a/Makefile.am	2026-12-19 13:40:37.000000000 -0500
++++ b/Makefile.am	2026-12-20 14:28:59.988590578 -0500
+@@ -4,11 +4,11 @@ ACLOCAL_AMFLAGS = -I m4
+ 
+ .PHONY: doc html install-langs ScrollView.jar install-jars pdf training
  
  CLEANFILES =
  
@@ -9,7 +12,11 @@
  if MINGW
  SUBDIRS += nsis
  endif
-@@ -61,19 +61,6 @@
+ 
+ EXTRA_DIST = README.md LICENSE sbom.spdx.json
+@@ -64,23 +64,10 @@ winsetup: training ScrollView.jar
+ endif
+ 
  pkgconfigdir = $(libdir)/pkgconfig
  pkgconfig_DATA = tesseract.pc
  
@@ -29,7 +36,11 @@
  # Rules for all subdirectories.
  
  noinst_HEADERS =
-@@ -709,37 +696,6 @@
+ noinst_LTLIBRARIES =
+ 
+@@ -712,60 +699,10 @@ endif
+ libtesseract_la_SOURCES += src/wordrec/render.cpp
+ libtesseract_la_SOURCES += src/wordrec/segsearch.cpp
  libtesseract_la_SOURCES += src/wordrec/wordclass.cpp
  endif
  
@@ -60,6 +71,25 @@
 -tesseract_LDADD += -ltiff
 -tesseract_LDADD += -lws2_32
 -endif
+-
+-if MINGW
+-# Windows version resource for all programs and for the library.
+-# It gives them a product name and a product version. The version is the
+-# same as for the installer (without the "v" of a version from git).
+-TESS_RC_FLAGS = -DTESS_RC_PRODUCT_VERSION=$(PACKAGE_VERSION:v%=%)
+-TESS_RC_FLAGS += -I$(top_builddir)/include
+-
+-tesseract_rc.o: $(top_srcdir)/src/tesseract.rc include/tesseract/version.h
+-	$(WINDRES) $(TESS_RC_FLAGS) -i $(top_srcdir)/src/tesseract.rc -o $@
+-
+-libtesseract_rc.o: $(top_srcdir)/src/tesseract.rc include/tesseract/version.h
+-	$(WINDRES) -DTESS_RC_DLL $(TESS_RC_FLAGS) -i $(top_srcdir)/src/tesseract.rc -o $@
+-
+-CLEANFILES += tesseract_rc.o libtesseract_rc.o
+-EXTRA_libtesseract_la_DEPENDENCIES = libtesseract_rc.o
+-libtesseract_la_LDFLAGS += -Wl,libtesseract_rc.o
+-tesseract_LDADD += tesseract_rc.o
+-endif
 -if ADD_RT
 -tesseract_LDADD += -lrt
 -endif
@@ -67,3 +97,5 @@
  # Rules for training tools.
  
  if ENABLE_TRAINING
+ 
+ training: $(trainingtools) | $(PROGRAMS)

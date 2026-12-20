@@ -6,7 +6,7 @@
 
 set -u
 pkgname=tesseract
-pkgver=5.5.5
+pkgver=5.5.6
 pkgrel=1
 pkgdesc='An OCR program'
 pkgdesc+=' (32-bit)'
@@ -29,8 +29,8 @@ options=('!debug')
 _pkgsrc="${pkgname}-${pkgver}"
 source=("${_pkgsrc}.tar.gz::${_url}/archive/refs/tags/${pkgver}.tar.gz"
         "${pkgname}_only_target_libraries.patch")
-sha256sums=('b02cf6f37cfc95be5bf7e4b2d39e51997b1ac41f7beb4e2bd16777bb67561c79'
-            'cebf0b3f6768ad483ad224f3b7d12ebfcb9a6002828d8133e85d14d4129bfd2c')
+sha256sums=('0344a7f4dee60cb59aa3898537db71e704657e7ed5d1ab3d4abf21f15c8a6cdd'
+            'c0fc035870b06a09de821ce40ee64746a6c97d548916de875c6179da9b49c7fd')
 
 _name="${pkgname}"
 pkgname="lib32-${pkgname}"
@@ -38,6 +38,8 @@ pkgname="lib32-${pkgname}"
 prepare() {
   cd "${_pkgsrc}"
   patch -Np1 -i "${srcdir}/${_name}_only_target_libraries.patch"
+  #cd ..; cp -pr "${_pkgsrc}" 'a'; ln -sr "${_pkgsrc}" 'b'; false
+  #diff -pNaru5 'a' 'b' > "0000-$RANDOM.patch"
 }
 
 build() {

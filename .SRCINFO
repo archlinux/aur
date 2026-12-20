@@ -1,6 +1,6 @@
 pkgbase = lib32-tesseract
 	pkgdesc = An OCR program (32-bit)
-	pkgver = 5.5.5
+	pkgver = 5.5.6
 	pkgrel = 1
 	url = https://github.com/tesseract-ocr/tesseract
 	arch = x86_64
@@ -10,12 +10,12 @@ pkgbase = lib32-tesseract
 	depends = lib32-glibc
 	depends = lib32-libarchive
 	depends = lib32-leptonica>=1.74
-	depends = tesseract>=5.5.5
-	provides = libtesseract.so=5.5.5
+	depends = tesseract>=5.5.6
+	provides = libtesseract.so=5.5.6
 	options = !debug
-	source = tesseract-5.5.5.tar.gz::https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.5.5.tar.gz
+	source = tesseract-5.5.6.tar.gz::https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.5.6.tar.gz
 	source = tesseract_only_target_libraries.patch
-	sha256sums = b02cf6f37cfc95be5bf7e4b2d39e51997b1ac41f7beb4e2bd16777bb67561c79
-	sha256sums = cebf0b3f6768ad483ad224f3b7d12ebfcb9a6002828d8133e85d14d4129bfd2c
+	sha256sums = 0344a7f4dee60cb59aa3898537db71e704657e7ed5d1ab3d4abf21f15c8a6cdd
+	sha256sums = c0fc035870b06a09de821ce40ee64746a6c97d548916de875c6179da9b49c7fd
 
 pkgname = lib32-tesseract
