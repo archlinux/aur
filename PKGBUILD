@@ -3,7 +3,7 @@
 # Submit by pushing this (plus the generated .SRCINFO) to ssh://aur@aur.archlinux.org/emutastic-bin.git
 #   makepkg --printsrcinfo > .SRCINFO
 pkgname=emutastic-bin
-pkgver=1.9.7
+pkgver=1.9.8
 pkgrel=1
 pkgdesc="Beautiful retro game library and emulation frontend (libretro)"
 arch=('x86_64')
@@ -18,7 +18,8 @@ conflicts=('emutastic')
 depends=('libvlc' 'vlc-plugins-base' 'vlc-plugin-ffmpeg' 'ffmpeg' 'sdl3' 'fontconfig')
 optdepends=('vlc-plugins-video-output: hardware-accelerated snap previews on some setups'
             'libsecret: keep the cloud-sync sign-in in the desktop keyring'
-            'vulkan-icd-loader: the Xbox core (Midway Verdant) draws with Vulkan')
+            'vulkan-icd-loader: the Xbox and Xbox 360 cores draw with Vulkan'
+            'gtk3: the Xbox 360 core (Xenia for Emutastic) loads it')
 options=('!strip')   # self-contained .NET bundle — stripping breaks it
 # The icon ships INSIDE the .dll as an Avalonia resource (not loose in the publish
 # tarball), so fetch it from the repo at the tag — same as LICENSE. %20 = the space
@@ -26,7 +27,7 @@ options=('!strip')   # self-contained .NET bundle — stripping breaks it
 source=("$url/releases/download/v$pkgver/Emutastic-$pkgver-linux-x64.tar.gz"
         "$url/raw/v$pkgver/LICENSE"
         "emutastic-logo.png::$url/raw/v$pkgver/src/Emutastic/Assets/banners%20and%20icons/emutastic-logo.png")
-sha256sums=('e1ec9efbb71082bd32d9b29507b93a227480127d115523c5172886d09396f9ea'
+sha256sums=('1d2496ae2de722bea9e47aae8a371b453d1a1454f22571b9b7aab5688cbdba36'
             'SKIP'
             'SKIP')
 # The release tarball unpacks flat (top-level "./"), which would mix the publish
