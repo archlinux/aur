@@ -1,4 +1,4 @@
-# Maintainer: Mark Collins <tera_1225 [aaht] hotmail ðot com>
+# Maintainer: marcool04
 pkgname=elan-simple-bin
 _name=elan-simple
 _upstream_name_caps="Simple-ELAN"
