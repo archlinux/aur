@@ -1,6 +1,6 @@
 pkgbase = libloot
 	pkgdesc = A library for the Load Order Optimisation Tool for Starfield, The Elder Scrolls (Morrowind and later) and Fallout (3 and later) games
-	pkgver = 0.29.7
+	pkgver = 0.29.8
 	pkgrel = 1
 	url = https://loot.github.io
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = libloot
 	makedepends = rust
 	depends = libgcc
 	depends = libstdc++
-	source = libloot-0.29.7.tar.gz::https://github.com/loot/libloot/archive/0.29.7.tar.gz
-	sha256sums = ed168a13ba42b353e6bb863f0b85f14295a951ec210b19ae8893b27c4681c7a6
+	source = libloot-0.29.8.tar.gz::https://github.com/loot/libloot/archive/0.29.8.tar.gz
+	sha256sums = 34c17c7606200b69df242f05fc4ea9446dc4c34ef813f84ae0c76c21cf631b7d
 
 pkgname = libloot
