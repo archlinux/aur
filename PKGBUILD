@@ -12,7 +12,7 @@ url="https://github.com/DoubleStyx/Renderide"
 license=('MIT')
 depends=('gstreamer' 'gst-plugins-base-libs' 'zenity')
 optdepends=('openxr: VR support')
-makedepends=('cargo' 'git' 'sccache')
+makedepends=('cargo' 'git')
 provides=('renderide')
 options=(!lto)
 install="renderide.install"
@@ -37,7 +37,6 @@ build() {
 	cd "$pkgname"
 	export RUSTUP_TOOLCHAIN=stable
 	export CARGO_TARGET_DIR=target
-	RUSTC_WRAPPER=sccache
 	cargo build --frozen --release --features video-textures
 }
 
