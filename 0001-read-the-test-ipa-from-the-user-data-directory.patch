@@ -1,0 +1,16 @@
+diff --git a/run.py b/run.py
+index 8638266..eafea28 100644
+--- a/run.py
++++ b/run.py
+@@ -40,7 +40,10 @@ USER_AGENT = (
+ )
+ MAGIC = 0x35467891
+ LOCALDEV_VPN_BUNDLE_ID = "com.jkcoxson.LocalDevVPN"
+-LOCALDEV_VPN_IPA = Path(__file__).resolve().parent / "apps" / "LocalDevVPN_1.3.0.c1f2.ipa"
++LOCALDEV_VPN_IPA = (
++    Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share"))
++    / "3ufpsync" / "apps" / "LocalDevVPN_1.3.0.c1f2.ipa"
++)
+ 
+ 
+ def normalize_udid(value: str) -> str:

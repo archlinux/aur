@@ -1,0 +1,4 @@
+#!/bin/sh
+# run.py resolves its bundled test IPA and requirements.txt relative to its own
+# location, so it must be executed from the installed data directory.
+exec python3 /usr/share/3ufpsync-git/run.py "$@"

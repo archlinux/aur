@@ -1,0 +1,19 @@
+pkgbase = 3ufpsync-git
+	pkgdesc = Reuse 3uTools' AirFair registration sync service to permasign delisted iOS apps
+	pkgver = r3.56eec83
+	pkgrel = 1
+	url = https://github.com/khanhduytran0/3uFPSync
+	arch = any
+	license = MIT
+	makedepends = git
+	depends = python
+	depends = python-requests
+	depends = python-pymobiledevice3
+	source = 3ufpsync-git::git+https://github.com/khanhduytran0/3uFPSync
+	source = 3ufpsync
+	source = 0001-read-the-test-ipa-from-the-user-data-directory.patch
+	sha256sums = SKIP
+	sha256sums = 5a459f747c01089142b89ca068b6256943a6b425e1c73a783ced2ecb86d5669e
+	sha256sums = 68b01f76022d854a92745a852c4419b29074ad0fa1c9e6a15f61066a6a009b39
+
+pkgname = 3ufpsync-git
