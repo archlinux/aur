@@ -1,6 +1,6 @@
 pkgbase = java-openjdk-ea-bin
 	pkgdesc = Java OpenJDK 28 Early-Access Build
-	pkgver = 28b28
+	pkgver = 28b29
 	pkgrel = 1
 	url = https://jdk.java.net/28
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = java-openjdk-ea-bin
 	provides = java-runtime-openjdk=28
 	provides = java-runtime-headless=28
 	provides = java-runtime-headless-openjdk=28
-	source = https://download.java.net/java/early_access/jdk28/28/GPL/openjdk-28-ea+28_linux-x64_bin.tar.gz
-	sha256sums = f5a9ad11616217b0a5da48437b330a613c7cae7b263365fc48ae068feedd7133
+	source = https://download.java.net/java/early_access/jdk28/29/GPL/openjdk-28-ea+29_linux-x64_bin.tar.gz
+	sha256sums = d7ae4b5a940e6b4f9c52ce67dad2c41041c205e22e722353c4b9b6c5873a1dd1
 
 pkgname = java-openjdk-ea-bin
