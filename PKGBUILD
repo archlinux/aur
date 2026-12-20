@@ -1,9 +1,9 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=derfinderPlot
-_pkgver=1.47.0
+_pkgver=1.48.4
 pkgname=r-${_pkgname,,}
-pkgver=1.47.0
+pkgver=1.48.4
 pkgrel=1
 pkgdesc='Plotting functions for derfinder'
 arch=('any')
@@ -40,7 +40,7 @@ optdepends=(
   r-txdb.hsapiens.ucsc.hg19.knowngene
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-sha256sums=('9e4422592d3ebb64c6d1557778bbeb6ce7b7d3b76dbe794fd10f1cd55d593ad6')
+sha256sums=('57909a0f26948eacf332a0648a51ed4e0bbc043a4b917cc83b1c8634041a1184')
 
 build() {
   R CMD INSTALL ${_pkgname}_${_pkgver}.tar.gz -l "${srcdir}"
