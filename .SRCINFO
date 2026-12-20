@@ -1,6 +1,6 @@
 pkgbase = sysinfoviewer
 	pkgdesc = SysMon — Clean, fast Linux system monitor with interactive visual disk usage analysis
-	pkgver = 1.1
+	pkgver = 1.2.0
 	pkgrel = 1
 	url = https://github.com/Magpiny/sysmon
 	arch = x86_64
@@ -20,7 +20,7 @@ pkgbase = sysinfoviewer
 	provides = sysmon
 	conflicts = sysmon
 	options = !debug
-	source = sysmon::git+https://github.com/Magpiny/sysmon.git#tag=v1.1
+	source = sysmon::git+https://github.com/Magpiny/sysmon.git#tag=v1.2.0
 	sha256sums = SKIP
 
 pkgname = sysinfoviewer

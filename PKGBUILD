@@ -1,6 +1,6 @@
 # Maintainer: Samuel Wanjare <wanjare@magpiny.dev>
 pkgname=sysinfoviewer
-pkgver=1.1
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="SysMon — Clean, fast Linux system monitor with interactive visual disk usage analysis"
 arch=('x86_64')
