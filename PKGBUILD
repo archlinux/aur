@@ -1,6 +1,6 @@
 # Maintainer: Cédric Connes <cedric.connes@gmail.com>
 pkgname=ibmcloud-cli
-pkgver=2.49.0
+pkgver=2.50.0
 pkgrel=1
 pkgdesc="Command line client for IBM Cloud"
 arch=('x86_64' 'i686' 'aarch64')
@@ -13,9 +13,9 @@ replaces=('bluemix-cli')
 source_x86_64=("https://download.clis.cloud.ibm.com/ibm-cloud-cli-dn/${pkgver}/binaries/IBM_Cloud_CLI_${pkgver}_linux_amd64.tgz")
 source_i686=("https://download.clis.cloud.ibm.com/ibm-cloud-cli-dn/${pkgver}/binaries/IBM_Cloud_CLI_${pkgver}_linux_386.tgz")
 source_aarch64=("https://download.clis.cloud.ibm.com/ibm-cloud-cli-dn/${pkgver}/binaries/IBM_Cloud_CLI_${pkgver}_linux_arm64.tgz")
-sha256sums_x86_64=('4df63ffd736bf475e72b6ca75698da3bb25780f947d03f1149d274da07f2c32e')
-sha256sums_i686=('b1a8846726f483c756572b526e589e04870449b2520715037a8536dbac3ae979')
-sha256sums_aarch64=('8c4df1ca97da0971ad46b2d051e69e216bddfd295afc63ee9a5dc3dc667927eb')
+sha256sums_x86_64=('2a9bd654c25e2b3f7cddc4cc6a5c8ceb8930dff770cf432ed1b818a787df8aed')
+sha256sums_i686=('eddaee52bfc55ddc85ef57ad65dfdf9205e62f4b02a33e6c9c0736c73a4630b5')
+sha256sums_aarch64=('6b24bed4b2d33d30a75e7471a337632e26aeb11326f58fddcbadd470eb16e477')
 
 package() {
   cd "${srcdir}/IBM_Cloud_CLI/"
