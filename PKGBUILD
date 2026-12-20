@@ -1,8 +1,8 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from Nemotron 3.5 Lightning 30B A3B.
+# Created with assistance from DeepSeek V4.1 Flash.
 
 pkgname=qlinux-device-manager
-pkgver=2.0.0
+pkgver=2.9.9
 pkgrel=1
 pkgdesc='Device manager and hardware information viewer for Linux, inspired by Windows Device Manager'
 arch=('x86_64')
@@ -14,8 +14,8 @@ optdepends=('qt6-base-dbus: cached UDisks2 storage metadata'
             'libdisplay-info: monitor EDID decoding'
             'qt6-tools: additional translation catalogs')
 makedepends=('cmake' 'pkgconf')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/birdie-github/QLinuxDeviceManager/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('0108726fd5dca59d7e217ee71e536eba8c69e5dbd822b81fc4ae92df64ea96b4')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/birdie-github/QLinuxDeviceManager/archive/refs/tags/$pkgver.tar.gz")
+sha256sums=('40904d26d954bdf74e111e9cb4c0ef034f7bb9ba2791c2cf53464195fd948c2b')
 
 build() {
     cmake -S "$srcdir/QLinuxDeviceManager-$pkgver" -B build \

@@ -1,6 +1,6 @@
 pkgbase = qlinux-device-manager
 	pkgdesc = Device manager and hardware information viewer for Linux, inspired by Windows Device Manager
-	pkgver = 2.0.0
+	pkgver = 2.9.9
 	pkgrel = 1
 	url = https://github.com/birdie-github/QLinuxDeviceManager
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = qlinux-device-manager
 	optdepends = kmod: installed-module metadata and fallback driver names
 	optdepends = libdisplay-info: monitor EDID decoding
 	optdepends = qt6-tools: additional translation catalogs
-	source = qlinux-device-manager-2.0.0.tar.gz::https://github.com/birdie-github/QLinuxDeviceManager/archive/refs/tags/v2.0.0.tar.gz
-	sha256sums = 0108726fd5dca59d7e217ee71e536eba8c69e5dbd822b81fc4ae92df64ea96b4
+	source = qlinux-device-manager-2.9.9.tar.gz::https://github.com/birdie-github/QLinuxDeviceManager/archive/refs/tags/2.9.9.tar.gz
+	sha256sums = 40904d26d954bdf74e111e9cb4c0ef034f7bb9ba2791c2cf53464195fd948c2b
 
 pkgname = qlinux-device-manager
