@@ -1,6 +1,6 @@
 # Maintainer: czyt <czytcn@gmail.com>
 pkgname=magpie-bin
-pkgver=0.1.6830
+pkgver=0.1.6847
 pkgrel=1
 pkgdesc="One place to pick every AI coding agent's model: Codex, Claude Code, Gemini CLI and more"
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ source_aarch64=(
 )
 sha256sums=('79d2c8444715d4bc453ec4f8a0aaf2051a4c1ee5ac08f5bd2e5848aef87c7572'
             '57437c6596e05a8fcfc42d4288c030aa00ed86b69fe35d464d69d7026150c704')
-sha256sums_x86_64=('681a0e87232d91c1038798127998e913417c8dc4d21fd30f6b3bae87d836ebe5')
-sha256sums_aarch64=('4f037cc79b47822c83e256159b0b1721e9f36a5c819a0099a10411250b92509f')
+sha256sums_x86_64=('8e4f082502fd4d6cc102baa668cb67cb0f6f7067923c6ad267979004a08ba089')
+sha256sums_aarch64=('bee9c3b4d55cf62f07d8ea75fbfa75ab26629de950ed8a448db3a5f23f0b97a6')
 
 package() {
     local _suffix
