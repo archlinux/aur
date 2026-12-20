@@ -1,6 +1,6 @@
 pkgbase = perles-bin
 	pkgdesc = Terminal UI kanban and query tool for Beads issue tracking
-	pkgver = 0.9.1
+	pkgver = 0.9.2
 	pkgrel = 1
 	url = https://github.com/zjrosen/perles
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = perles-bin
 	provides = perles
 	conflicts = perles
 	options = !debug
-	source_x86_64 = perles-bin-0.9.1-x86_64.tar.gz::https://github.com/zjrosen/perles/releases/download/v0.9.1/perles_0.9.1_linux_amd64.tar.gz
-	sha256sums_x86_64 = 6abf0179882e07a8ebe4878b8319a6fcb8464aac827c0f3f2d14169c45b46c35
-	source_aarch64 = perles-bin-0.9.1-aarch64.tar.gz::https://github.com/zjrosen/perles/releases/download/v0.9.1/perles_0.9.1_linux_arm64.tar.gz
-	sha256sums_aarch64 = 4258b16b8fd50a46c0a9a332ba8f96934d63c149c56e2611d67750ec015cabbd
+	source_x86_64 = perles-bin-0.9.2-x86_64.tar.gz::https://github.com/zjrosen/perles/releases/download/v0.9.2/perles_0.9.2_linux_amd64.tar.gz
+	sha256sums_x86_64 = 95f76dfbddb499bca985f7731563ee2e2df7a555940c133b98b312df8017f0ba
+	source_aarch64 = perles-bin-0.9.2-aarch64.tar.gz::https://github.com/zjrosen/perles/releases/download/v0.9.2/perles_0.9.2_linux_arm64.tar.gz
+	sha256sums_aarch64 = 9b424497cda1011dede4ef8ed551a9e8588e5e2f6d25265873c1187321833382
 
 pkgname = perles-bin
