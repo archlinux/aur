@@ -1,6 +1,6 @@
 pkgbase = gistui-bin
 	pkgdesc = A terminal UI for managing GitHub Gists
-	pkgver = 0.25.3
+	pkgver = 0.26.0
 	pkgrel = 1
 	url = https://github.com/akunzai/gistui
 	arch = x86_64
@@ -11,9 +11,9 @@ pkgbase = gistui-bin
 	provides = gistui
 	conflicts = gistui
 	options = !strip
-	source_x86_64 = gistui-x86_64-0.25.3.tgz::https://github.com/akunzai/gistui/releases/download/v0.25.3/gistui-v0.25.3-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 01b52cfe062e445dbf18cccb45556b83de282e41d956390f3b11fbca6c15b1de
-	source_aarch64 = gistui-aarch64-0.25.3.tgz::https://github.com/akunzai/gistui/releases/download/v0.25.3/gistui-v0.25.3-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = a9b14432b9fe5ed70fe4d4dd1956acc2889c8c5e03b3d971701055a37c9a17ac
+	source_x86_64 = gistui-x86_64-0.26.0.tgz::https://github.com/akunzai/gistui/releases/download/v0.26.0/gistui-v0.26.0-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = e080dfaea601c9ff4a3aa1801e7e213a41dd01d1f9e6917caaba33d4a1297eee
+	source_aarch64 = gistui-aarch64-0.26.0.tgz::https://github.com/akunzai/gistui/releases/download/v0.26.0/gistui-v0.26.0-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = e914d62991a3e193f8ac0fb9c06df16c27755ec588bda9c194796fa152dc150a
 
 pkgname = gistui-bin
