@@ -3,8 +3,8 @@
 
 pkgname=victoriametrics
 _name=VictoriaMetrics
-pkgver=1.156.0
-pkgrel=2
+pkgver=1.158.0
+pkgrel=1
 pkgdesc='Fast, cost-effective and scalable time series database'
 arch=(x86_64)
 url='https://victoriametrics.github.io'
@@ -17,7 +17,7 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/VictoriaMetrics/VictoriaMet
   'victoriametrics.default'
   'vmagent.service'
   'vmagent.default')
-b2sums=('699a9b3c19b23c36110767c255489efa22b85601f7f552bc02e9b98ac7597f815db2daf9861cd9aece777d82b30223369062a604e4e3597619f9d83b8827070b'
+b2sums=('b0eea8ccb626abacf74c5b33c68d1c518af5fe0bdf6240a5707cee531552a67725aceef62bc4fc1064b7b97d3f00f6e5e3c33b1c65d8f9f2712d32a8a8c929b8'
         '82b1c2b55b3c9f3d4deee12753820247ba1f4ac28a94cf16dad31ce091306875d392f7a7a0a56029d88101d7e75f7fefec392ac50d2447276850476f773d147d'
         '4405dc19795d2cbfa515e4750a2cad77c13611293176ff5aeec597f9905494902bd4496c1e90f1efe2d484e383adb39d034167673b9fe7de8b307b8cedf17b7f'
         '2f4e9fb19a0775dd965365a5b3f88e57f4f78e3141f71f627ad1019a5ac6405f72c4420c89381299b9ebc9e0cb1e30313a3996ed14477f3865c2c84311655fbd'
