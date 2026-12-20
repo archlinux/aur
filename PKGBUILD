@@ -1,7 +1,7 @@
 # Maintainer: Slashbunny <demodevil5[at]yahoo>
 
 pkgname=alertmanager-bin
-pkgver=0.34.2
+pkgver=0.35.0
 pkgrel=1
 pkgdesc="Alertmanager handles alerts sent by client applications such as the Prometheus server. It takes care of deduplicating, grouping, and routing them to the correct receiver integration (binary, not built from source)"
 arch=('x86_64' 'arm' 'armv6h' 'armv7h' 'aarch64')
@@ -19,11 +19,11 @@ source_armv6h=("https://github.com/prometheus/alertmanager/releases/download/v${
 source_armv7h=("https://github.com/prometheus/alertmanager/releases/download/v${pkgver}/alertmanager-${pkgver}.linux-armv7.tar.gz")
 source_aarch64=("https://github.com/prometheus/alertmanager/releases/download/v${pkgver}/alertmanager-${pkgver}.linux-arm64.tar.gz")
 sha256sums=('e70ba553dc0c632106c6424e9bad70324d54e10837e8183ca16c8dd53c804199')
-sha256sums_x86_64=('17ee14acd0f6ba6e25a436ff223d9c17ddd5cf484f543ad12f0932eaa89ba186')
-sha256sums_arm=('9dc7607408f178b6fe1fa987a7970a723c274fe00dd61ce171c2e15de324157b')
-sha256sums_armv6h=('63eef4d56d3933dd5bafc6aeec622bdd8a31aabbf0fecfeaa7f14b1d8be28a3e')
-sha256sums_armv7h=('ef98293019465aacb6020b8437e6863f799e9c3d170e5777e6298092408d28fc')
-sha256sums_aarch64=('5aaad82e3d167c30c06ce7d38677d2892a6f66f4c3613ea17af7481750fdd0b0')
+sha256sums_x86_64=('6c7752a903c40c8a749e0b29df9240437e4fbb8228068d0af8807377db32addd')
+sha256sums_arm=('1200685db0b0ee23726b7c7e9482ae0778f562a5ca95073c44e5c20fa8b39e31')
+sha256sums_armv6h=('6f5779c755c28d19d245d9a217b1fa26c960c59667eb6cad13248e7519c958e5')
+sha256sums_armv7h=('2074ce71497ae9eec112a11a2a47878cfa0b2fd304fb6814f654bd5172ffb269')
+sha256sums_aarch64=('b7a8a69f849c6f837348b05476195862152f9de8eae338eb36ab29801d341654')
 
 package() {
     case "$CARCH" in
