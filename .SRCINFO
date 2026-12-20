@@ -1,6 +1,6 @@
 pkgbase = pigment-launcher-git
 	pkgdesc = Roblox launcher and manager for Linux (drives the Sober runtime) — latest git
-	pkgver = 0.2.3.r0.ge00ca84
+	pkgver = 0.2.4.r1.ga39c668
 	pkgrel = 1
 	url = https://github.com/SpeeNotPee/Pigment
 	install = pigment-launcher-git.install
