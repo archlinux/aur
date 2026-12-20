@@ -1,6 +1,6 @@
 pkgbase = aurora-viewer-bin
 	pkgdesc = Free, open source Second Life viewer built in Rust with a Vulkan renderer (prebuilt release)
-	pkgver = 0.9.14
+	pkgver = 0.9.15
 	pkgrel = 1
 	url = https://aurora-viewer.org
 	arch = x86_64
@@ -41,9 +41,9 @@ pkgbase = aurora-viewer-bin
 	conflicts = aurora-viewer-git
 	options = !strip
 	options = !debug
-	source = https://github.com/Aurora-Viewer/Aurora-Viewer/releases/download/v0.9.14/Aurora-Viewer-v0.9.14-linux-x64.tar.gz
-	source = https://github.com/Aurora-Viewer/Aurora-Viewer/releases/download/v0.9.14/Aurora-Viewer-v0.9.14-linux-x64.tar.gz.sha256
-	sha256sums = 4226c0681f6a2344a5f4068a0870d8bf97373896c04536b748777f053a7ecfc6
-	sha256sums = b415cf3e25e3ff0bd987b03188a9405f0159d07fef43fe5a263bb7ac480290ca
+	source = https://github.com/Aurora-Viewer/Aurora-Viewer/releases/download/v0.9.15/Aurora-Viewer-v0.9.15-linux-x64.tar.gz
+	source = https://github.com/Aurora-Viewer/Aurora-Viewer/releases/download/v0.9.15/Aurora-Viewer-v0.9.15-linux-x64.tar.gz.sha256
+	sha256sums = b80db41ad32d6b42c1a97459dacee6cbe8957914afddd13170bb140dbbd583e9
+	sha256sums = b7698de521669beb737bd53d809b79ba1c01b714fd7846cd3a175d6dff60a60b
 
 pkgname = aurora-viewer-bin

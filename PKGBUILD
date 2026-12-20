@@ -1,7 +1,7 @@
 # Maintainer: Caleb Mignano <swagcalebwolf at gmail dot com>
 pkgname=aurora-viewer-bin
 _pkgname=aurora-viewer
-pkgver=0.9.14
+pkgver=0.9.15
 pkgrel=1
 pkgdesc="Free, open source Second Life viewer built in Rust with a Vulkan renderer (prebuilt release)"
 arch=('x86_64')
@@ -34,8 +34,8 @@ _dir="Aurora-Viewer-${_tag}-linux-x64"
 _rel="https://github.com/Aurora-Viewer/Aurora-Viewer/releases/download/${_tag}"
 source=("${_rel}/${_dir}.tar.gz"
         "${_rel}/${_dir}.tar.gz.sha256")
-sha256sums=('4226c0681f6a2344a5f4068a0870d8bf97373896c04536b748777f053a7ecfc6'
-            'b415cf3e25e3ff0bd987b03188a9405f0159d07fef43fe5a263bb7ac480290ca')
+sha256sums=('b80db41ad32d6b42c1a97459dacee6cbe8957914afddd13170bb140dbbd583e9'
+            'b7698de521669beb737bd53d809b79ba1c01b714fd7846cd3a175d6dff60a60b')
 
 prepare() {
   # Cross-check the tarball against upstream's published checksum
