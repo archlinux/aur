@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=holyarrs-bin
-pkgver=1.4.7
+pkgver=1.4.11
 pkgrel=1
 pkgdesc="One self-hosted app for your shows, movies and music"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ options=('!debug')
 _dl="${url}/releases/download/${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/holyarrs_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/holyarrs_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('8b218c5c9f9a15f7e37a5e30cb919f666c696ca5f7fe33d4ce0347074df9a700')
-sha256sums_aarch64=('acf4652473faf12faecc14d676e85c5829b68a6182de45582eadb17c5cc8d193')
+sha256sums_x86_64=('bf500ee573acb2e21cf504f0ca0b3d1bbf2b5554e1dd45566a46d5a72e390f22')
+sha256sums_aarch64=('7519da48b570cfbe7d870ed0b0cedb1525dc587cd9ecf91ee0c641c554646661')
 
 package() {
   local _dir
