@@ -1,6 +1,6 @@
-# Maintainer: cam <cam@legitbiz.xyz>
+# Maintainer: legit{biz} research <research at legitbiz dot xyz>
 pkgname=keyhound
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="High-speed secret, PII, and payment card scanner with in-memory archive support and interactive TUI"
 arch=('x86_64' 'aarch64')
@@ -8,11 +8,8 @@ url="https://github.com/legitbizXYZ/keyhound"
 license=('MIT')
 depends=('gcc-libs' 'git')
 makedepends=('cargo')
-# Option A (GitHub tag tarball):
-source=("$pkgname-$pkgver.tar.gz::https://github.com/legitbizXYZ/$pkgname/archive/refs/tags/v$pkgver.tar.gz")
-# Option B (crates.io tarball, once published on crates.io):
-# source=("$pkgname-$pkgver.tar.gz::https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate")
-sha256sums=('89c7deecd2427a68a5d643fc9cdd6603ff411038bc0efab0744e778988057241')
+source=("$pkgname-$pkgver.tar.gz::https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate")
+sha256sums=('03cda3bc373819b0ce3612b306bc139184c3ef97c3a2b01363138d946b8e9133')
 
 prepare() {
     cd "$pkgname-$pkgver"

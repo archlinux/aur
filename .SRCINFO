@@ -1,6 +1,6 @@
 pkgbase = keyhound
 	pkgdesc = High-speed secret, PII, and payment card scanner with in-memory archive support and interactive TUI
-	pkgver = 0.3.0
+	pkgver = 0.4.0
 	pkgrel = 1
 	url = https://github.com/legitbizXYZ/keyhound
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = keyhound
 	makedepends = cargo
 	depends = gcc-libs
 	depends = git
-	source = keyhound-0.3.0.tar.gz::https://github.com/legitbizXYZ/keyhound/archive/refs/tags/v0.3.0.tar.gz
-	sha256sums = 89c7deecd2427a68a5d643fc9cdd6603ff411038bc0efab0744e778988057241
+	source = keyhound-0.4.0.tar.gz::https://static.crates.io/crates/keyhound/keyhound-0.4.0.crate
+	sha256sums = 03cda3bc373819b0ce3612b306bc139184c3ef97c3a2b01363138d946b8e9133
 
 pkgname = keyhound
