@@ -1,0 +1,27 @@
+pkgbase = iput-cli
+	pkgdesc = iPod sync tool for music and music videos (CLI and daemon only)
+	pkgver = 0.1.7
+	pkgrel = 1
+	url = https://github.com/atmosphera-dev/iput
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cmake>=3.28
+	makedepends = ninja
+	depends = qt6-base>=6.8
+	depends = libgpod
+	depends = taglib>=2.0
+	depends = sqlite
+	depends = ffmpeg
+	depends = glib2
+	depends = udisks2
+	provides = iput-cli
+	conflicts = iput
+	conflicts = iput-bin
+	conflicts = iput-git
+	conflicts = iput-cli-bin
+	conflicts = iput-cli-git
+	options = !debug
+	source = iput-cli-0.1.7.tar.gz::https://github.com/atmosphera-dev/iput/archive/refs/tags/v0.1.7.tar.gz
+	sha256sums = ae49a73e72819f0025cdcbbc8962ab1aa32661db8b8587c9590b3a17c9e22402
+
+pkgname = iput-cli
