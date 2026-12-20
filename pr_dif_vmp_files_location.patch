@@ -15,17 +15,8 @@ index 7bbb85cd3..5a4246732 100644
  
 diff --git a/scst/src/dev_handlers/scst_vdisk.c b/scst/src/dev_handlers/scst_vdisk.c
 index 6aa576468..95b3d26b6 100644
---- a/scst/src/dev_handlers/scst_vdisk.c
-+++ b/scst/src/dev_handlers/scst_vdisk.c
-@@ -132,7 +132,7 @@
- 
- #define DEF_DPICZ		SCST_DPICZ_CHECK_ON_xPROT_0
- 
--#define DEF_DIF_FILENAME_TMPL	SCST_VAR_DIR "/dif_tags/%s.dif"
-+#define DEF_DIF_FILENAME_TMPL	SCST_VAR_DIR "/tp_dif_tags/%s.dif"
- 
- struct scst_vdisk_dev {
- 	uint64_t nblocks;
+--- a/scst/src/dev_handlers/scst_vdisk_priv.h
++++ b/scst/src/dev_handlers/scst_vdisk_priv.h
 @@ -238,6 +238,8 @@ struct scst_vdisk_dev {
  
  	int tgt_dev_cnt;
@@ -35,6 +26,17 @@ index 6aa576468..95b3d26b6 100644
  	char *dif_filename;
  
  	struct work_struct vdev_inq_changed_work;
+--- a/scst/src/dev_handlers/scst_vdisk_main.c
++++ b/scst/src/dev_handlers/scst_vdisk_main.c
+@@ -132,7 +132,7 @@
+ 
+ #define DEF_DPICZ		SCST_DPICZ_CHECK_ON_xPROT_0
+ 
+-#define DEF_DIF_FILENAME_TMPL	SCST_VAR_DIR "/dif_tags/%s.dif"
++#define DEF_DIF_FILENAME_TMPL	SCST_VAR_DIR "/tp_dif_tags/%s.dif"
+ 
+ struct scst_vdisk_dev {
+ 	uint64_t nblocks;
 @@ -1107,6 +1109,8 @@ static int vdisk_attach(struct scst_device *dev)
  
  	virt_dev->dev = dev;
@@ -191,7 +193,7 @@ index cfff018d9..e95801fe7 100644
 -	va_list args;
 -	char *pr_file_name = NULL, *bkp = NULL;
 +	char *bkp = NULL;
- 	int file_mode, res = -EINVAL;
+ 	int file_mode, res;
  
  	scst_assert_pr_mutex_held(dev);
  

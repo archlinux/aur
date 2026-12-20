@@ -23,13 +23,13 @@ pkgname=(scst-dkms
 
 _supported_linux=
 # uncomment this line if you use linux or custom build other kernel versions with "provides=(linux)"
-#_supported_linux="linux<7.1"
+#_supported_linux="linux<7.4"
 # multiple packages versionning checks are poorly handled by pacman still as I write this.
 # this package still is not compatible to newer version without upstream newer patches
 #	linux vanilla could be called "pkgname=linux-vanilla  ;provides=(linux)"
 
 # official release . commit pull stepping . patching stepping
-pkgver=3.10.5.7
+pkgver=3.10.16.7
 # do not flag out-of-date unless it is incompatible with latest kernel version, or an important upstream commit as been pushed
 
 # increase pkgrel as you customize this package, 0 worked well so far (should be 1 officially)
@@ -43,7 +43,7 @@ arch=('x86_64')
 license=(GPL-2.0-only)
 
 # no need for iscsi digest and version parsing patches since 1ba89c391e032aba5d4be3842a1682ed897b921a and 314659ed7c7b6ca3bad2f92d2cbddd4e452ddbf1
-source=("git+https://github.com/SCST-project/scst.git#commit=e2c57de2d5c10425cc35f76170928946bbef727c"
+source=("git+https://github.com/SCST-project/scst.git#commit=50671a55301d65205eab6384f4fb79079ab81739"
         'pr_dif_vmp_files_location.patch'
 #       'iscsi_kernel_digest.patch'
 #       'version_parsing.patch'
@@ -59,6 +59,11 @@ source=("git+https://github.com/SCST-project/scst.git#commit=e2c57de2d5c10425cc3
         'dkms-qla2x.conf'
         )
 # previously tested (I can only test iscsi target, but it does compile and load):
+#commit=6c8492fd7e5679b431d9a17290d7d02ab3e9448f
+#commit=06860723851d886548d432eecfdb4ad92e6974a0
+#commit=6f95ff0714b3cffcab9d5fc63fd0228cbc6f9198
+#commit=83745c0a2dbbdb0a5674fc1bb4e4d922bc38904b
+#commit=e2c57de2d5c10425cc35f76170928946bbef727c
 #commit=d18c8fc718ef8d9b017997597713b5feedea046b
 #commit=0731c421fdbddb2c820d51609bda5b803389017f
 #commit=08eaa7d5ee0a2547ea9b987dd7276619b4194e91
@@ -75,7 +80,7 @@ source=("git+https://github.com/SCST-project/scst.git#commit=e2c57de2d5c10425cc3
 
 sha512sums=(
   'SKIP'
-  'fbf75e1035bc83a12abb4714ac1692b8db1a9e2c335ca33ec54c224c9762c9a8e3b2f5d46eebb0f5d9e334fb71cac4632c60f27f86d4c1a18055401135b1f59f'
+  'fae30d3f763b5008c3c6033e67910c0bd4f425920bf403d861dc1af98084155a95d97a0271b230f2ca9301bd603a6e28429e80d048cb1f611150f9eaefba6120'
 # 'a31723be32b6848030d669048f4434bb21b382f5da98a3240342760619fac383c72606d1578f09add780055b4e26b01da1f3779aa39a5d8e774821f39346b9c1'
 # '7d810622b813270c02f38d904a8fc113dab4fd7a144e276238dbd038331733cb8d83a46fb953c8c5d7ea052aa5516441b8632b2c1ed0e8079dfd6108f023b47b'
   '4fa123bb0dc81537178be195e7dbc0da778bc347fe87e7e53a616fd0459863c661c2da5f08c8bcd498fd032e6c3f1530fafb5568be09cbfb99424ceee38167fc'
@@ -144,6 +149,9 @@ package_scst-dkms() {
   # note: KBUILD_EXTRA_SYMBOLS is not changed because it's natively built there
   sed -i 's@\s*-I\$(src)/\.\.@ -I$(src)@' ${_pkgbase}/scst/src/{,dev_handlers/}Kbuild
   sed -i '/SCST_INC_DIR\s*:=\s*\.\.\/include/c\SCST_INC_DIR := include' ${_pkgbase}/scst/src/Makefile
+  sed -i 's@\.\.\/scst/src/@./@' ${_pkgbase}/scst/src/Makefile
+  sed -i 's@/\.\./\.\.@@' ${_pkgbase}/scst/src/kunit/select.mk
+  sed -i 's@/scst/src/@/@' ${_pkgbase}/scst/src/kunit/select.mk
 
   # Copy source tree (including Makefile)
   cp -r ${_pkgbase}/scst/include "${dkmsdir}"/
@@ -223,7 +231,7 @@ package_scst-rdma-dkms() {
 
   # fix headers location
   sed -i 's@KBUILD_EXTRA_SYMBOLS\s*=\s*\$(src)/\.\./\.\./scst/src/@KBUILD_EXTRA_SYMBOLS = $(src)/scst-@
-          s@\s*-I\$(src)/\.\./\.\.@ -I$(src)@' ${_pkgbase}/srpt/src/Kbuild
+          s@\$(src)/\.\./\.\.@$(src)@' ${_pkgbase}/srpt/src/Kbuild
   sed -i '/SCST_DIR\s*:=\s*\$(shell echo "\$\$PWD")\/\.\.\/scst\/src/c\SCST_DIR := $(shell echo "$$PWD")/scst
           s@\$(shell pwd)/src@$(shell pwd)@' ${_pkgbase}/srpt/Makefile
 
@@ -265,8 +273,8 @@ package_scst-qla2x-dkms() {
   cp -r ${_pkgbase}/qla2x00t-32gbit/qla2x00-target "${dkmsdir}"/
   find -H ${_pkgbase}/qla2x00t-32gbit -mindepth 1 -maxdepth 1 -type f -exec cp {} "${dkmsdir}"/ \;
   ln -sf "scst/include/backport.h" "${dkmsdir}"/backport.h
-  rm "${dkmsdir}"/extract-qla2xxx-orig
-  rm "${dkmsdir}"/generate-in-tree-patches
+  #rm "${dkmsdir}"/extract-qla2xxx-orig
+  #rm "${dkmsdir}"/generate-in-tree-patches
   rm "${dkmsdir}"/Makefile_in-tree
   # Use scst-dkms base source directory
   ln -s "/usr/src/$_pkgbase-modules-${_scstver}/" "${dkmsdir}"/scst
@@ -292,16 +300,21 @@ package_scst-iscsi-dkms() {
   # fix headers location (and Makefile clean target)
   sed -i 's@KBUILD_EXTRA_SYMBOLS\s*=\s*\$(src)/\.\./\.\./scst/src/@KBUILD_EXTRA_SYMBOLS = $(src)/scst-@
           s@\s*-I\$(src)/\.\./\.\.@ -I$(src)@
+          s@\$(src)/\.\./\.\./scst/src@\$(src)/scst@
           s@\s*-I\$(src)/\.\.@ -I$(src)@' ${_pkgbase}/iscsi-scst/kernel/Kbuild
+  sed -i 's@\.\./scst/src@scst@' ${_pkgbase}/iscsi-scst/kernel/nthread_test.h
   sed -i 's@KBUILD_EXTRA_SYMBOLS\s*+=\s*\$(src)/\.\./\.\./\.\./scst/src/@KBUILD_EXTRA_SYMBOLS += $(src)/../scst-@
           s@\s*\$(src)/\.\./\.\./kernel@ $(src)/..@
           s@\s*-I\$(src)/\.\./\.\./\.\.@ -I$(src)/..@
+          s@\$(src)/\.\./\.\./\.\./scst/src@\$(src)/../scst@
           s@\s*-I\$(src)/\.\./\.\.@ -I$(src)/..@' ${_pkgbase}/iscsi-scst/kernel/isert-scst/Kbuild
+  sed -i 's@\.\./\.\./scst/src@scst@' ${_pkgbase}/iscsi-scst/kernel/isert-scst/iser_rdma_test.h
   sed -i '/SCST_DIR\s*:=\s*\$(shell echo "\$\$PWD")\/\.\.\/scst\/src/c\SCST_DIR := $(shell echo "$$PWD")/scst
           /KMOD\s*:=\s*\$(shell pwd)\/kernel/c\KMOD := $(shell pwd)
           s@kernel kernel/isert-scst@. isert-scst@
           /wait/d
           /\$(MAKE) -C usr \$@/d' ${_pkgbase}/iscsi-scst/Makefile
+  sed -i 's@\.\.\/scst/src/@scst/@' ${_pkgbase}/iscsi-scst/Makefile
 
   # Copy/clean source tree (including Makefile)
   cp -r ${_pkgbase}/iscsi-scst/conftest "${dkmsdir}"/
