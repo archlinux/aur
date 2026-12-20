@@ -1,0 +1,17 @@
+pkgbase = notepad-plus-plus-qt
+	pkgdesc = Notepad and source code editor (Qt port of Notepad++)
+	pkgver = 8.9.9.1
+	pkgrel = 1
+	url = https://github.com/Alexander-r/notepad-plus-plus.git
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cmake
+	depends = qt6-base
+	depends = qt6-5compat
+	depends = hunspell
+	depends = hicolor-icon-theme
+	depends = qtermwidget
+	source = notepad-plus-plus-8.9.9.1.tar.gz::https://codeload.github.com/Alexander-r/notepad-plus-plus/tar.gz/refs/tags/v8.9.9.1
+	sha256sums = 8311e54566d21e29da73fa70246e6061c1315ccab9a62cfe7248c19007865f22
+
+pkgname = notepad-plus-plus-qt
