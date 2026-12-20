@@ -4,7 +4,7 @@
 #
 # Plasma Fusion for Arch Linux (the AUR package plasma-fusion; this file in the Plasma Fusion
 # repository is its source of truth, docs/RELEASING.md). One split package: the shared themes,
-# widgets, icons, fonts and setup tools (any) and the six compiled parts (x86_64), built from the
+# widgets, icons, fonts and setup tools (any) and the seven compiled parts (x86_64), built from the
 # signed release tag. When the pacman hook recommends a rebuild, use the split package it names
 # (for example yay -S --rebuild plasma-fusion-navigation). The widget style needs plain Qt and
 # KConfig release numbers and a compatible KDE Frameworks series. Otherwise the login check
@@ -16,8 +16,8 @@
 # if that version differs or the compositor lacks the required offscreen opacity capability.
 pkgbase=plasma-fusion
 pkgname=(plasma-fusion plasma-fusion-decoration plasma-fusion-settings plasma-fusion-navigation plasma-fusion-quicklook
-         plasma-fusion-copytext plasma-fusion-style)
-pkgver=0.11.0
+         plasma-fusion-copytext plasma-fusion-style plasma-fusion-launcherentry)
+pkgver=0.12.0
 pkgrel=1
 pkgdesc="Plasma Fusion desktop for KDE Plasma 6"
 arch=(x86_64)
@@ -40,7 +40,7 @@ build() {
   QT_QPA_PLATFORM=offscreen bash generators/plymouth/build.sh "$srcdir/plymouth/plasma-fusion"
   bash packages/sddm-theme/build.sh "$srcdir/sddm"
   local p
-  for p in decoration kcm navigation quicklook style; do
+  for p in decoration kcm navigation quicklook style launcherentry; do
     cmake -S packages/$p-cpp -B "$srcdir/build-$p" -G Ninja -DCMAKE_BUILD_TYPE=None \
       -DCMAKE_INSTALL_PREFIX=/usr -DKDE_INSTALL_USE_QT_SYS_PATHS=ON -DBUILD_TESTING=OFF
     cmake --build "$srcdir/build-$p"
@@ -63,9 +63,15 @@ package_plasma-fusion() {
               'plasma-fusion-quicklook: Quick Look (Space in Dolphin previews files)'
               'plasma-fusion-copytext: copy text from the screen with an instant selection'
               'plasma-fusion-style: Plasma Fusion Qt 6 widget style plugin'
+              'plasma-fusion-launcherentry: live dock badges and download progress (Unity LauncherEntry)'
               'plasma-fusion-navigation: tablet navigation gestures (convertibles)'
               'qt6-multimedia: a video as the ambient wallpaper'
               'ffmpeg: plasma-fusion wallpaper-video fit'
+              'kde-gtk-config: sync colour schemes, fonts and window buttons to GTK apps'
+              'breeze-gtk: Breeze GTK base theme for plasma-fusion.css'
+              'xdg-desktop-portal-gtk: High Contrast portal key (org.freedesktop.appearance contrast)'
+              'plasma5-integration: Plasma colour schemes, icons and file dialogs for Qt 5 apps'
+              'breeze5: Breeze widget style fallback for Qt 5 apps'
               'pyside6: draw app icons with QtSvg (else librsvg)'
               'librsvg: draw app icons when pyside6 is missing'
               'plasma-keyboard: on-screen keyboard in tablet posture'
@@ -141,4 +147,11 @@ package_plasma-fusion-style() {
   pkgdesc="Plasma Fusion Qt 6 widget style plugin (PlasmaFusion)"
   depends=("plasma-fusion=$pkgver" breeze kconfig kcolorscheme kwindowsystem qt6-base gcc-libs glibc)
   DESTDIR="$pkgdir" cmake --install "$srcdir/build-style"
+}
+
+package_plasma-fusion-launcherentry() {
+  license=('GPL-2.0-or-later')
+  pkgdesc="Plasma Fusion Unity LauncherEntry QML module for live dock badges and progress"
+  depends=("plasma-fusion=$pkgver" qt6-base qt6-declarative gcc-libs glibc)
+  DESTDIR="$pkgdir" cmake --install "$srcdir/build-launcherentry"
 }
