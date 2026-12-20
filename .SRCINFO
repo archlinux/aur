@@ -1,0 +1,17 @@
+pkgbase = python-bbpb
+	pkgdesc = Decode and modify protobuf messages without their type definition
+	pkgver = 1.4.2
+	pkgrel = 1
+	url = https://github.com/nccgroup/blackboxprotobuf
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-poetry-core
+	makedepends = python-wheel
+	depends = python
+	depends = python-six
+	source = python-bbpb-1.4.2.tar.gz::https://github.com/nccgroup/blackboxprotobuf/archive/refs/tags/v1.4.2.tar.gz
+	sha256sums = 87bf0d5d182fae1fb9dbb4570e214072558fbfe164e02e89cabbe7892d93c7a9
+
+pkgname = python-bbpb
