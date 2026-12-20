@@ -1,0 +1,25 @@
+pkgbase = mianling-ai-bin
+	pkgdesc = 面灵AI — 实时面试辅助与在线笔试助手（社区支持版）
+	pkgver = 0.3.41
+	pkgrel = 1
+	url = https://www.mianlingai.com/doc/linux-support
+	install = mianling-ai-bin.install
+	arch = x86_64
+	license = LicenseRef-proprietary
+	depends = webkit2gtk-4.1
+	depends = gtk3
+	depends = libpulse
+	optdepends = spectacle: KDE Wayland 截屏
+	optdepends = grim: wlroots Wayland（Hyprland / Sway）截屏
+	optdepends = imagemagick: X11 截屏（import）
+	optdepends = maim: X11 截屏备选
+	optdepends = scrot: X11 截屏备选
+	provides = mianling-ai
+	conflicts = mianling-ai
+	noextract = mianling-exam-0.3.41-amd64.deb
+	options = !strip
+	options = !debug
+	source = mianling-exam-0.3.41-amd64.deb::https://storage2.maoertech.cn/desktop/mianling-exam-0.3.41-amd64.deb
+	sha256sums = 710cecb554b55b3493bda0cd4ea1f6537951d958d29589d24a8386b9e04abaff
+
+pkgname = mianling-ai-bin
