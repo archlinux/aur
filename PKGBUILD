@@ -1,6 +1,6 @@
 # Maintainer: Radhey Kalra <radheykalra901@gmail.com>
 pkgname=boxbox-bin
-pkgver=0.4.2
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='Native Linux file manager for local files and self-hosted BoxBox servers'
 arch=('x86_64')
@@ -15,12 +15,17 @@ optdepends=('udisks2: disks and removable drives in the sidebar'
             'gvfs-mtp: phones over MTP'
             'xclip: X11 file clipboard'
             'ffmpeg: video thumbnails'
-            'poppler: PDF thumbnails')
+            'poppler: PDF thumbnails'
+            'poppler-glib: PDF pages in Quick Look'
+            'gst-plugins-base: video and audio in Quick Look'
+            'gst-plugins-good: more video and audio formats in Quick Look'
+            'gst-libav: H.264, HEVC and other video formats in Quick Look'
+            'libarchive: Extract and Extract to… for archives')
 provides=('boxbox')
 conflicts=('boxbox')
 options=('!debug')
 # The AUR workflow replaces this with the released archive checksum.
-_archive_sha256=bd6f7e949d607b9f5a8a11b4787c8576f4159f9e889cf1203bb224e57c548d16
+_archive_sha256=e7d0ddbf6cc73c01ffdcba412090d73bc0e6bd67bb58814c00afcfb7b0fec5bf
 source=("$url/releases/download/v$pkgver/boxbox-desktop-v$pkgver-linux-amd64.tar.gz")
 sha256sums=("$_archive_sha256")
 

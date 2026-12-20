@@ -1,6 +1,6 @@
 pkgbase = boxbox-bin
 	pkgdesc = Native Linux file manager for local files and self-hosted BoxBox servers
-	pkgver = 0.4.2
+	pkgver = 0.5.0
 	pkgrel = 1
 	url = https://github.com/jR4dh3y/BoxBox
 	arch = x86_64
@@ -24,10 +24,15 @@ pkgbase = boxbox-bin
 	optdepends = xclip: X11 file clipboard
 	optdepends = ffmpeg: video thumbnails
 	optdepends = poppler: PDF thumbnails
+	optdepends = poppler-glib: PDF pages in Quick Look
+	optdepends = gst-plugins-base: video and audio in Quick Look
+	optdepends = gst-plugins-good: more video and audio formats in Quick Look
+	optdepends = gst-libav: H.264, HEVC and other video formats in Quick Look
+	optdepends = libarchive: Extract and Extract to… for archives
 	provides = boxbox
 	conflicts = boxbox
 	options = !debug
-	source = https://github.com/jR4dh3y/BoxBox/releases/download/v0.4.2/boxbox-desktop-v0.4.2-linux-amd64.tar.gz
-	sha256sums = bd6f7e949d607b9f5a8a11b4787c8576f4159f9e889cf1203bb224e57c548d16
+	source = https://github.com/jR4dh3y/BoxBox/releases/download/v0.5.0/boxbox-desktop-v0.5.0-linux-amd64.tar.gz
+	sha256sums = e7d0ddbf6cc73c01ffdcba412090d73bc0e6bd67bb58814c00afcfb7b0fec5bf
 
 pkgname = boxbox-bin
