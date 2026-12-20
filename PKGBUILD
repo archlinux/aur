@@ -1,7 +1,7 @@
 # Maintainer: Omkar Chandorkar <gotenksIN@aospa.co>
 
 pkgname=realfilter
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="PipeWire AEC and noise suppression plugins with LV2, offline CLI and settings window"
 arch=('x86_64')
@@ -14,8 +14,8 @@ makedepends=('clang' 'lld' 'llvm' 'cmake' 'pkgconf' 'lv2')
 # The workflow fills in its checksum when it publishes this recipe to the AUR.
 source=("realfilter-$pkgver.tar.gz::https://github.com/gotenksIN/realfilter/archive/v$pkgver.tar.gz"
         "realfilter-gui-$pkgver::https://github.com/gotenksIN/realfilter/releases/download/v$pkgver/realfilter-gui-$pkgver-x86_64-linux-gnu")
-sha256sums=('ce5796a7098c867ce0f8564f2b4a16362abea0befbd04ed15276afda43fce6c6'
-            'f17bdbe0f0a4dd8641cad8ed3f302500dc60567b67737d15ef342a738cd0c378')
+sha256sums=('c4151f0d82ad2cca7b5040b8f750954d4c74cfb27099ab90de0b4b5b17e23530'
+            '2fe51ca853e607fc71f7f529530bfcb37065eb24b27d46b0d27562c36e1f5475')
 
 build() {
 	cd "$srcdir/realfilter-$pkgver"
