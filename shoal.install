@@ -1,6 +1,6 @@
 post_install() {
     echo "Setting CAP_NET_RAW capabilities on /usr/bin/shoal..."
-    setcap 'cap_net_raw+eip' usr/bin/shoal
+    setcap 'cap_net_raw+eip' /usr/bin/shoal
 }
 
 post_upgrade() {
