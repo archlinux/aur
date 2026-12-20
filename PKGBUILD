@@ -2,7 +2,7 @@
 
 pkgname=lunduke-term
 pkgver=1.1.0
-pkgrel=3
+pkgrel=4
 # upstream tags a Debian-style packaging revision on top of the 1.1.0 release
 _rev=4
 # VT engine, statically linked -- pinned by third_party/ghostty-vt.pins
@@ -43,4 +43,10 @@ build() {
 
 package() {
 	meson install -C build --destdir "$pkgdir"
+	# ship both licenses: ours, and statically-linked libghostty-vt's MIT
+	install -Dm644 "$_srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+	bsdtar xOf "$srcdir/libghostty-vt-$_ghosttyver.tar.gz" \
+		"libghostty-vt-$_ghosttyver/LICENSE" |
+		install -Dm644 /dev/stdin \
+			"$pkgdir/usr/share/licenses/$pkgname/LICENSE.libghostty-vt"
 }
