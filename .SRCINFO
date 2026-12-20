@@ -1,6 +1,6 @@
 pkgbase = rhythmbox-session-restore
 	pkgdesc = Continuous folder shuffle plugin for Rhythmbox
-	pkgver = 1.3.0
+	pkgver = 1.4
 	pkgrel = 1
 	url = https://github.com/username227/Rhythmbox-Session-Restore
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = rhythmbox-session-restore
 	depends = rhythmbox
 	depends = libpeas
 	depends = python-gobject
-	source = rhythmbox-session-restore-1.3.0.tar.gz::https://github.com/username227/Rhythmbox-Session-Restore/archive/refs/tags/v1.3.0.tar.gz
-	sha256sums = 3ed4daa8bd4982f183ee195a5722841e27b29d3f8ae634359608aeb0fc8ca101
+	source = rhythmbox-session-restore-1.4.tar.gz::https://github.com/username227/Rhythmbox-Session-Restore/archive/refs/tags/v1.4.tar.gz
+	sha256sums = bbc9806d236ec0a1c0d30decc8092d24d9c4ae54af170dda700eb76e06bba883
 
 pkgname = rhythmbox-session-restore
