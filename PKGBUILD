@@ -1,4 +1,4 @@
-# Maintainer: Mark Collins <tera_1225 [aaht] hotmail ðot com>
+# Maintainer: marcool04
 pkgname=python-aletheia-probe
 _name="aletheia_probe" # replaced - with _
 pkgver=0.8.0
