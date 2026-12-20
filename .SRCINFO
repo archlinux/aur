@@ -1,6 +1,6 @@
 pkgbase = radarr-nightly-bin
 	pkgdesc = Movie organizer/manager for usenet and torrent users (nightly builds)
-	pkgver = 7.1.2.11099
+	pkgver = 7.2.0.11105
 	pkgrel = 1
 	url = https://radarr.video
 	install = radarr.install
@@ -40,11 +40,11 @@ pkgbase = radarr-nightly-bin
 	sha256sums = 25637c6496aa59673aada6acc6cf41025a5f12a844025ee41d8a6cc66b84b5c0
 	sha256sums = bb73e0c55711d7ddbf74140b3beb39cb8674ae92be8387c3dd8109bcd53faca8
 	sha256sums = c68efcb3778cb497d7c256dc97df7413ce09f07ea341e4d2683e7fee321cbcbb
-	source_x86_64 = Radarr.nightly.7.1.2.11099.linux-core-x64.tar.gz::https://radarr.servarr.com/v1/update/nightly/updatefile?version=7.1.2.11099&os=linux&runtime=netcore&arch=x64
-	sha256sums_x86_64 = 488b8705281f9d91a2130f46caff8cfc02811912129de6056e887a656a7ac856
-	source_aarch64 = Radarr.nightly.7.1.2.11099.linux-core-arm64.tar.gz::https://radarr.servarr.com/v1/update/nightly/updatefile?version=7.1.2.11099&os=linux&runtime=netcore&arch=arm64
-	sha256sums_aarch64 = 846755c9a36c35413434b2b3465e93dadec6d12d0822d1c4084da7f7559dd750
-	source_armv7h = Radarr.nightly.7.1.2.11099.linux-core-arm.tar.gz::https://radarr.servarr.com/v1/update/nightly/updatefile?version=7.1.2.11099&os=linux&runtime=netcore&arch=arm
-	sha256sums_armv7h = 92fc5acb04dcfd1a08890e7580dee076fc878645b34919fb80999fcdda5f44fe
+	source_x86_64 = Radarr.nightly.7.2.0.11105.linux-core-x64.tar.gz::https://radarr.servarr.com/v1/update/nightly/updatefile?version=7.2.0.11105&os=linux&runtime=netcore&arch=x64
+	sha256sums_x86_64 = d31979b8ac0aa24fae1ba9c89f446f8bb4f36a8f4e6fb3a05ed8f33a5d6cc96a
+	source_aarch64 = Radarr.nightly.7.2.0.11105.linux-core-arm64.tar.gz::https://radarr.servarr.com/v1/update/nightly/updatefile?version=7.2.0.11105&os=linux&runtime=netcore&arch=arm64
+	sha256sums_aarch64 = 7f5e8223255a1dc60037450c2bfb33bf4b43329e2e66700598be47140ec38f23
+	source_armv7h = Radarr.nightly.7.2.0.11105.linux-core-arm.tar.gz::https://radarr.servarr.com/v1/update/nightly/updatefile?version=7.2.0.11105&os=linux&runtime=netcore&arch=arm
+	sha256sums_armv7h = d8a845e89923f9925edfd3b50d62079d0630e029717f46bb9c200fac8470684b
 
 pkgname = radarr-nightly-bin
