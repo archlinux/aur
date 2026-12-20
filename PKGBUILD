@@ -1,7 +1,7 @@
 # Maintainer: Guoyi Zhang <guoyizhang at malacology dot net>
 
 _pkgname=AnVIL
-_pkgver=1.25.4
+_pkgver=1.26.2
 pkgname=r-${_pkgname,,}
 pkgver=${_pkgver//-/.}
 pkgrel=1
@@ -40,8 +40,8 @@ optdepends=(
   r-lifecycle
 )
 source=("https://bioconductor.org/packages/release/bioc/src/contrib/${_pkgname}_${_pkgver}.tar.gz")
-md5sums=('55ef5247fbf0cf291794c15e7dd7ea79')
-b2sums=('2eb1d6d27edf6313530ec5d63144b64c450accfcadf23acba0dfda1d6434c841f78deb1674270c38a72ac01775137c2e11b1f19ad02f58a3c2956320b49788e8')
+md5sums=('0cc4bfff8abfc39da09966bf76e9b48a')
+b2sums=('5ab42a16b7d0e3c45509b93d746aecac8b81609e43cfde23fa9965dcc674d40a40cbcfab5943e53f59c3aa69a8d368f1273d62317539bbf53572df25a1f2bced')
 
 build() {
   mkdir build
