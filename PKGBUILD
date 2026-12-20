@@ -3,7 +3,7 @@
 # Contributor: sum01 <sum01@protonmail.com>
 pkgname=sqlitecpp
 _dirname='SQLiteCpp'
-pkgver=3.3.3
+pkgver=3.4.0
 pkgrel=1
 pkgdesc='A smart and easy to use C++ SQLite3 wrapper.'
 arch=('i686' 'x86_64')
@@ -13,7 +13,7 @@ depends=('sqlite>=3.19')
 optdepends=('sqlcipher: for database encryption API')
 makedepends=('cmake>=3.1')
 source=("$pkgname-$pkgver::https://github.com/SRombauts/SQLiteCpp/archive/${pkgver}.tar.gz")
-sha512sums=('23193108faaca4c1c7b0a05178bfdbb772a4e14dc145af1b3a7b35efe05a94b07200bdd5551afde44ab5eb3c6aeabbd70cfb0d710dc2750a8280e06fba94c494')
+sha512sums=('416b0c671f3f2e4566089f80c36334ce9479e7204f28cacf8ce0549389c2b2a59bd1df8ef7089edd09e55eae9d0286b92871adfce6b16158d2574f49df57e21a')
 build() {
 	_has_sqlcipher='false'
 
