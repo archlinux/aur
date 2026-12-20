@@ -7,7 +7,7 @@
 # package in Arch Linux, then "aur" pushes it.
 
 pkgname=rpicard-bin
-pkgver=0.7.1
+pkgver=0.7.2
 pkgrel=1
 pkgdesc="Raspberry Pi SD card manager: back up, write, test, check and boot Pi SD cards in a virtual Pi"
 arch=('x86_64')
@@ -26,7 +26,7 @@ provides=('rpicard')
 conflicts=('rpicard')
 options=('!strip' '!debug')
 source=("https://rpicard.spectronet.org/downloads/v${pkgver}/rpicard-v${pkgver}-linux-amd64.tar.gz")
-sha256sums=('83e25fb2c2644d88108fd3ebd7afd80ce322459ede05ad39897e8a7a40ea2c5d')
+sha256sums=('b2143b6160f9711fd49832d3e39f76e89a1708fd80bc626da57b05fa79b4e5b5')
 
 package() {
   cd "rpicard-v${pkgver}-linux-amd64"
