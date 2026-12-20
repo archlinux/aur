@@ -1,11 +1,12 @@
 pkgbase = facadecode-bin
 	pkgdesc = High-performance agent collaboration framework: CLI plus MCP server for running and coordinating coding agents
 	pkgver = 0.1.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/y5ez3g/facadecode
 	arch = x86_64
 	arch = aarch64
 	license = MIT
+	checkdepends = file
 	optdepends = openssh: Agent Mesh 通过 SSH 连接多台机器
 	optdepends = claude-code: 由 facade 启动的 Claude Code agent
 	optdepends = codex-cli: 由 facade 启动的 Codex agent

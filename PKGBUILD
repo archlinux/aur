@@ -18,11 +18,12 @@
 
 pkgname=facadecode-bin
 pkgver=0.1.1
-pkgrel=1
+pkgrel=2
 pkgdesc='High-performance agent collaboration framework: CLI plus MCP server for running and coordinating coding agents'
 arch=('x86_64' 'aarch64')
 url='https://github.com/y5ez3g/facadecode'
 license=('MIT')
+checkdepends=('file')
 options=('!strip' '!debug')
 optdepends=(
   'openssh: Agent Mesh 通过 SSH 连接多台机器'
