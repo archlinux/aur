@@ -1,7 +1,7 @@
 pkgbase = python-samplerate
 	pkgdesc = Python wrapper for libsamplerate based on pybind11 and NumPy
 	pkgver = 0.2.4
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/tuxu/python-samplerate
 	arch = x86_64
 	license = MIT
@@ -12,9 +12,12 @@ pkgbase = python-samplerate
 	makedepends = python-wheel
 	makedepends = python-setuptools
 	makedepends = python-setuptools-scm
+	depends = glibc
+	depends = libgcc
+	depends = libstdc++
+	depends = libsamplerate
 	depends = python
 	depends = python-numpy
-	depends = libsamplerate
 	source = https://files.pythonhosted.org/packages/cf/c9/d73630d0c4b85d19d4d1e936a5a87a727567a54a445119c6f46563df5627/samplerate-0.2.4.tar.gz
 	sha256sums = c44dcb6fe680246f8f36588ba1f0fc7a0c5fbce710ad5e9b3812d88e8c39ac7d
 
