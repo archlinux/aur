@@ -1,0 +1,20 @@
+pkgbase = fbpanel3p-git
+	pkgdesc = a lightweight desktop panel based on fbpanel
+	pkgver = r59.738fe14
+	pkgrel = 1
+	url = https://github.com/berte/fbpanel3p
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = git
+	depends = gtk4
+	optdepends = gtk3: for the gtk3 backend
+	optdepends = libpulse: for the volume plugin
+	optdepends = libpipewire: for the volume plugin
+	provides = fbpanel3p
+	provides = fbpanel
+	conflicts = fbpanel3p
+	conflicts = fbpanel
+	source = git+https://github.com/berte/fbpanel3p.git#branch=fbpanel-gtk4-dev
+	md5sums = SKIP
+
+pkgname = fbpanel3p-git
