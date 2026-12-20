@@ -1,7 +1,7 @@
 # Maintainer: Julien Virey <julien.virey+aur@gmail.com>
 
 pkgname=penguin-mail
-pkgver=1.1.1
+pkgver=1.1.2
 pkgrel=1
 pkgdesc="Mail and calendar for Linux. Gmail and IMAP accounts, Google Calendar, contacts, OpenPGP and S/MIME"
 arch=('x86_64')
@@ -13,7 +13,7 @@ optdepends=('gnome-shell-extension-appindicator: tray icon on GNOME Shell'
             'bubblewrap: run assistant skill scripts')
 options=(!lto !debug)
 source=($pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz)
-sha256sums=('9c74b8200773bb4f68936ac05e6cecc1e7d16c4852331bdd2f441c88d5ca4bf0')
+sha256sums=('eb72c44b5b1b930d68dcc8fc582d2142e5a16d5bd22a631714ac559b08524097')
 
 prepare() {
   cd "$pkgname-$pkgver"
