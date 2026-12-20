@@ -1,10 +1,11 @@
 pkgbase = waybar-temp-fan-power
 	pkgdesc = Highly customizable Wayland bar for Sway and Wlroots based compositors (with temperature module fan and power support)
-	pkgver = 0.15.0
-	pkgrel = 2
+	pkgver = 0.16.0
+	pkgrel = 1
 	url = https://github.com/umtdg/Waybar
 	arch = x86_64
 	license = MIT
+	checkdepends = bash
 	makedepends = catch2
 	makedepends = cmake
 	makedepends = git
@@ -34,7 +35,7 @@ pkgbase = waybar-temp-fan-power
 	depends = upower
 	depends = wayland
 	optdepends = otf-font-awesome: Icons in the default configuration
-	provides = waybar-temp-fan-power=0.15.0
+	provides = waybar-temp-fan-power=0.16.0
 	conflicts = waybar
 	conflicts = waybar-git
 	backup = etc/xdg/waybar/config.jsonc
