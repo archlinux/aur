@@ -1,0 +1,16 @@
+pkgbase = pam_script
+	pkgdesc = PAM module that runs scripts at authentication, password change and session events
+	pkgver = 1.1.9
+	pkgrel = 1
+	url = https://github.com/jeroennijhof/pam_script
+	arch = x86_64
+	arch = aarch64
+	license = GPL-2.0-or-later
+	depends = coreutils
+	depends = glibc
+	depends = pam
+	depends = sh
+	source = pam_script-1.1.9.tar.gz::https://github.com/jeroennijhof/pam_script/archive/refs/tags/1.1.9.tar.gz
+	sha256sums = 0aab103d318e3048ccc6f8285950f99284c814f996d2dcbcae8f10d3b8bd8cfe
+
+pkgname = pam_script
