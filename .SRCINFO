@@ -1,8 +1,9 @@
 pkgbase = kettu-appimage-bin
 	pkgdesc = Desktop workbench for terminal coding agents, side by side (official Linux AppImage)
 	pkgver = 0.1.85
-	pkgrel = 1
+	pkgrel = 2
 	url = https://www.kettu.sh/
+	install = kettu-appimage-bin.install
 	arch = x86_64
 	arch = aarch64
 	license = AGPL-3.0-only

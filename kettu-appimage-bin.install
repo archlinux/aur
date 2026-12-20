@@ -1,0 +1,22 @@
+# 0.1.65～0.1.83 这几版把 /usr/lib/kettu 装成了 0700 root:root：AppImage 的
+# 根目录本身是 0700，package() 里 `cp -a` 把它带进了包。pacman 升级时只新增
+# 条目、不会修改已存在目录的权限，所以从坏版本升上来的机器会一直保持 0700，
+# 普通用户连 /usr/bin/kettu 都 exec 不了 —— 表现为菜单里点了没反应、任务栏
+# 里只有一个没图标的空条目。
+#
+# 这里在安装/升级后把目录树权限纠正过来；chrome-sandbox 的 setuid 位一并复核。
+_fix_kettu_perms() {
+  if [[ -d /usr/lib/kettu ]]; then
+    find /usr/lib/kettu -type d -exec chmod 755 {} + 2>/dev/null
+    [[ -f /usr/lib/kettu/chrome-sandbox ]] && chmod 4755 /usr/lib/kettu/chrome-sandbox
+  fi
+  return 0
+}
+
+post_install() {
+  _fix_kettu_perms
+}
+
+post_upgrade() {
+  _fix_kettu_perms
+}

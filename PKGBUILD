@@ -16,11 +16,12 @@
 
 pkgname=kettu-appimage-bin
 pkgver=0.1.85
-pkgrel=1
+pkgrel=2
 pkgdesc='Desktop workbench for terminal coding agents, side by side (official Linux AppImage)'
 arch=('x86_64' 'aarch64')
 url='https://www.kettu.sh/'
 license=('AGPL-3.0-only')
+install="${pkgname}.install"
 depends=(
   'alsa-lib'
   'at-spi2-core'
