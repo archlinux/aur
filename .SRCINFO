@@ -1,7 +1,7 @@
 pkgbase = fw-fanctrl-gui-bin
 	pkgdesc = Graphical fan curve editor and tray controller for fw-fanctrl on Framework laptops
 	pkgver = 0.2.0
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/jslay88/fw-fanctrl-gui
 	arch = x86_64
 	license = MIT
@@ -13,7 +13,6 @@ pkgbase = fw-fanctrl-gui-bin
 	depends = libxcb
 	depends = libxkbcommon
 	depends = libxkbcommon-x11
-	depends = vulkan-icd-loader
 	depends = wayland
 	optdepends = gnome-shell-extension-appindicator: tray icon support on GNOME Shell
 	optdepends = vulkan-driver: Vulkan rendering instead of OpenGL

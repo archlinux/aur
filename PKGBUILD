@@ -1,7 +1,7 @@
 # Maintainer: Justin Slay <justin.slay@gmail.com>
 pkgname=fw-fanctrl-gui-bin
 pkgver=0.2.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Graphical fan curve editor and tray controller for fw-fanctrl on Framework laptops"
 arch=('x86_64')
 url="https://github.com/jslay88/fw-fanctrl-gui"
@@ -15,7 +15,6 @@ depends=(
   'libxcb'
   'libxkbcommon'
   'libxkbcommon-x11'
-  'vulkan-icd-loader'
   'wayland'
 )
 optdepends=(
