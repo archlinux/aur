@@ -3,7 +3,7 @@
 pkgname=litunes-bin
 _pkgname=litunes
 pkgver=0.3.0
-pkgrel=1
+pkgrel=2
 pkgdesc="iOS/iPhone/iPad manager (iTunes/iMazing alternative): USB/Wi-Fi, AirPlay, iCloud"
 arch=('x86_64')
 url="https://github.com/molnari811023/LiTunes"
@@ -17,7 +17,9 @@ depends=(
   'xdg-utils'
   'gstreamer'
   'gst-libav'
+  'gst-plugins-base'
   'gst-plugins-good'
+  'gst-plugins-bad-libs'
   'avahi'
   'gphoto2'
   'icloud-rs-bin'
