@@ -1,6 +1,6 @@
 # Maintainer: Pol Rivero <aur at polrivero dot com>
 pkgname=doot-bin
-pkgver=0.7.0
+pkgver=0.7.1
 pkgrel=1
 pkgdesc="A fast, simple and intuitive dotfiles manager that just gets the job done (binary release)"
 arch=('x86_64' 'aarch64')
@@ -12,10 +12,10 @@ conflicts=('doot')
 depends=('git' 'git-crypt')
 optdepends=('diffutils: To display changes before overwriting a file')
 
-source_x86_64=("$pkgname-$pkgver-linux-x86_64::https://github.com/pol-rivero/doot/releases/download/0.7.0/doot-linux-x86_64")
-sha256sums_x86_64=('ad25b1d56f992f561179df70e28e892cfc3370d88b189ab2ddd9ae165c15de49')
-source_aarch64=("$pkgname-$pkgver-linux-arm64::https://github.com/pol-rivero/doot/releases/download/0.7.0/doot-linux-arm64")
-sha256sums_aarch64=('c1e755b3ad2ad45583eba0cf50f728e71952423c366a32cb88fd51aec8e6033a')
+source_x86_64=("$pkgname-$pkgver-linux-x86_64::https://github.com/pol-rivero/doot/releases/download/0.7.1/doot-linux-x86_64")
+sha256sums_x86_64=('f1896c0b22f5f931fa76b4c176f3d42e40357a748f5da9601a3dca60848f4691')
+source_aarch64=("$pkgname-$pkgver-linux-arm64::https://github.com/pol-rivero/doot/releases/download/0.7.1/doot-linux-arm64")
+sha256sums_aarch64=('b129b078e1d5607d2587ef201f504ea217e3b55daaadf5e61e8118469130881c')
 
 package() {
     # Install binary
