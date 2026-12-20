@@ -2,26 +2,40 @@
 
 # Maintainer: Soramane <soramane32 at gmail dot com>
 
-pkgname='caelestia-cli-git'
-pkgver=1.1.3.r31.g40fb35b
+_pkgname='caelestia-cli'
+pkgname="$_pkgname-git"
+pkgver=1.1.4.r6.g1f42851
 pkgrel=1
-pkgdesc='The main cli for the Caelestia dotfiles'
-arch=('any')
+pkgdesc='The official CLI for Caelestia'
+arch=('x86_64' 'aarch64')
 url='https://github.com/caelestia-dots/cli'
 license=('GPL-3.0-only')
-depends=('python' 'python-pillow' 'python-materialyoucolor' 'libnotify' 'swappy' 'grim' 'dart-sass'
-         'wl-clipboard' 'slurp' 'gpu-screen-recorder' 'dconf' 'cliphist' 'fuzzel' 'git' 'ffmpeg')
+depends=(
+    'caelestia-lib'
+    'glibc'
+    'gcc-libs'
+
+    # Qt modules
+    'qt6-base'
+    'qt6-wayland'
+    'qt6-imageformats'
+
+    # Terminal UI
+    'ftxui'
+
+    # Extra functionality
+    'wl-clipboard'
+    'xdg-utils'
+    'cliphist'
+    'fuzzel'
+    'git'
+)
 optdepends=('caelestia-shell: shell control and screenshot function')
-makedepends=('python-build' 'python-installer' 'python-hatch' 'python-hatch-vcs')
-provides=('caelestia-cli')
-conflicts=('caelestia-cli')
+makedepends=('cmake' 'ninja')
+provides=($_pkgname)
+conflicts=($_pkgname)
 source=("$pkgname::git+$url.git")
 sha256sums=('SKIP')
-install=message.install
-
-prepare() {
-	git -C "${srcdir}/${pkgname}" clean -dfx
-}
 
 pkgver() {
     cd "${srcdir}/${pkgname}"
@@ -30,11 +44,16 @@ pkgver() {
 
 build() {
     cd "${srcdir}/${pkgname}"
-    python -m build --wheel --no-isolation
+
+    cmake -B build -G Ninja \
+        -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DDISTRIBUTOR="AUR (package: $pkgname)"
+    cmake --build build
 }
 
 package() {
     cd "${srcdir}/${pkgname}"
-    python -m installer --destdir="$pkgdir" dist/*.whl
-    install -Dm644 ./completions/caelestia.fish "$pkgdir"/usr/share/fish/vendor_completions.d/caelestia.fish
+
+    DESTDIR="$pkgdir" cmake --install build
 }
