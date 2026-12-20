@@ -1,8 +1,8 @@
 # Maintainer: Alex Indigo <iam@alexindigo.com>
 
 pkgname=iput-git
-pkgver=0.1.4.r0.g6c597d094b96
-pkgrel=2
+pkgver=0.1.7.r0.gb53d81a393f0
+pkgrel=3
 pkgdesc='iPod sync tool for music and music videos'
 arch=('x86_64')
 url='https://github.com/atmosphera-dev/iput'
@@ -14,8 +14,8 @@ optdepends=(
     'xdg-desktop-portal-kde: file chooser for KDE Plasma'
 )
 makedepends=('cmake>=3.28' 'ninja' 'qt6-tools' 'git')
-provides=('iput')
-conflicts=('iput' 'iput-bin')
+provides=('iput' 'iput-cli')
+conflicts=('iput' 'iput-bin' 'iput-cli' 'iput-cli-bin' 'iput-cli-git')
 options=('!debug')
 source=("${pkgname}::git+${url}.git")
 sha256sums=('SKIP')
