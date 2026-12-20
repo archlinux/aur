@@ -1,12 +1,13 @@
 pkgbase = python-kthread
-	pkgdesc = Killable threads in Python!
+	pkgdesc = Killable threads in Python
 	pkgver = 0.2.3
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/munshigroup/kthread
 	arch = any
-	license = custom:MIT License
+	license = MIT
 	makedepends = python-build
 	makedepends = python-installer
+	makedepends = python-setuptools
 	makedepends = python-wheel
 	depends = python
 	source = https://files.pythonhosted.org/packages/18/9b/aa1b48c3cf6e1a914ee5eee1fed77cd7217fb0a35c07c345da4ec5215cae/kthread-0.2.3.tar.gz

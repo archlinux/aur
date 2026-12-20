@@ -20,5 +20,5 @@ build() {
 package() {
     cd "${srcdir}/${_module}-${pkgver}"
     python -m installer --destdir="${pkgdir}" dist/*.whl
-    install -Dm644 LICENSE "/usr/share/licenses//LICENSE"
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
