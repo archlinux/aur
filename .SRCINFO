@@ -1,6 +1,6 @@
 pkgbase = tremotesf
 	pkgdesc = Remote GUI for transmission-daemon
-	pkgver = 2.10.1
+	pkgver = 2.11.0
 	pkgrel = 0
 	url = https://github.com/equeim/tremotesf2
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = tremotesf
 	depends = hicolor-icon-theme
 	depends = libpsl
 	depends = breeze-icons
-	source = https://github.com/equeim/tremotesf2/releases/download/2.10.1/tremotesf-2.10.1.tar.zst
-	sha256sums = cb2f76054d0567061a33279b12c59782cb29f189f0412c353906a18aa83485af
+	source = https://github.com/equeim/tremotesf2/releases/download/2.11.0/tremotesf-2.11.0.tar.zst
+	sha256sums = 06eee256e3e422f474e0a7e8e6278f2f561ce322112c85913861bb5e277a2109
 
 pkgname = tremotesf
