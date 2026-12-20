@@ -1,7 +1,7 @@
 # Maintainer: patcito
 pkgbase=regina-app-bin
 pkgname=('regina-app-bin' 'regina-app-bin-debug')
-pkgver=0.1.68
+pkgver=0.1.70
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/patcito/regina"
@@ -10,12 +10,12 @@ options=('!strip' '!debug')
 _asset="regina-app-${pkgver}-1-x86_64.pkg.tar.zst"
 _debug_asset="regina-exact-linux-x86_64-debug-${pkgver}.tar.gz"
 source=(
-  "https://github.com/patcito/regina/releases/download/v0.1.68/${_asset}"
-  "${_debug_asset}::https://github.com/patcito/regina/releases/download/v0.1.68/regina-exact-linux-x86_64-debug.tar.gz"
+  "https://github.com/patcito/regina/releases/download/v0.1.70/${_asset}"
+  "${_debug_asset}::https://github.com/patcito/regina/releases/download/v0.1.70/regina-exact-linux-x86_64-debug.tar.gz"
 )
 sha256sums=(
-  'b3b5313b5b94a70c43203a3629664e8123758077677c71647b46ba0e9801a47e'
-  'af57a3c67b98c07b6651dfe31330fd338503cc43ababee0fce32d19544d84ca5'
+  '6016d187709de64227b486a5cbdc5cb450f120edb7d21ba173637e9e2a61aeac'
+  '51c23893304ede30c0e1f883cc540f6cbb58de4c0cef5b4c4a98d4eef36dd18d'
 )
 noextract=("${_asset}" "${_debug_asset}")
 
