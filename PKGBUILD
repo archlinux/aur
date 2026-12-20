@@ -1,4 +1,4 @@
-# Maintainer: Mark Collins <tera_1225 [aaht] hotmail ðot com>
+# Maintainer: marcool04
 # Contributor: Caltlgin Stsodaat <contact@fossdaily.xyz>
 
 _name='krop'
