@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 
 pkgname=picoforge-bin
-pkgver=0.10.2
+pkgver=0.11.0
 pkgrel=1
 pkgdesc='Desktop tool for configuring and managing Pico FIDO security keys (prebuilt binary)'
 arch=('x86_64' 'aarch64')
@@ -27,8 +27,8 @@ source_x86_64=("${_appimage_prefix}_x86-64.AppImage::$url/releases/download/v$pk
 source_aarch64=("${_appimage_prefix}_aarch64.AppImage::$url/releases/download/v$pkgver/${_appimage_prefix}_aarch64.AppImage")
 noextract=("${_appimage_prefix}_x86-64.AppImage" "${_appimage_prefix}_aarch64.AppImage")
 sha256sums=('d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee')
-sha256sums_x86_64=('22844cd08391a6249ac57d21c5de6ebc6a487003668902a64d13d1cc5ed133a2')
-sha256sums_aarch64=('b18557faf903d47167ead5c8b0dd6e4ad5e2f6c6f6b6534f4ebb203487b3bb18')
+sha256sums_x86_64=('a4c28f017f5f82c6e19c27b026c77379d2f46727fc0b91456419c27f983791d5')
+sha256sums_aarch64=('ca96832d6558fc9a996144e142b0c810d890b127978f2d363d00d112b2e87210')
 
 prepare() {
     # Extract once during packaging; installed programs do not need FUSE.
