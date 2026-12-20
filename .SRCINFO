@@ -3,6 +3,7 @@ pkgbase = forkfs-bin
 	pkgver = 0.2.8
 	pkgrel = 1
 	url = https://github.com/SUPERCILEX/forkfs
+	install = forkfs.install
 	arch = x86_64
 	arch = aarch64
 	license = Apache-2.0

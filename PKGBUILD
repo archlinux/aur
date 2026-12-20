@@ -24,6 +24,8 @@ conflicts=("${pkgname%-bin}")
 
 depends=('glibc' 'libgcc')
 
+install="${_appname}.install"
+
 options=('!strip')
 
 source=("README-${pkgver}.md::${_ghurlraw}/README.md"

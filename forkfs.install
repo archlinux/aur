@@ -1,0 +1,10 @@
+post_install() {
+    echo "Setting 'CAP_CHOWN & CAP_SYS_CHROOT & CAP_SYS_ADMIN & CAP_DAC_OVERRIDE & CAP_FOWNE & CAP_SETPCAP & CAP_MKNOD & CAP_LEASE & CAP_SETFCAP' capabilities on /usr/bin/forkfs..."
+    setcap 'cap_chown,cap_sys_chroot,cap_sys_admin,cap_dac_override,cap_fowner,cap_setpcap,cap_mknod,cap_lease,cap_setfcap+ep' /usr/bin/forkfs
+}
+
+post_upgrade() {
+    post_install "$1"
+}
+
+# vim:set ts=2 sw=2 et:
