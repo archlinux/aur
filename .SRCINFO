@@ -1,0 +1,38 @@
+pkgbase = python-flox
+	pkgdesc = Fast grouped reductions for NumPy, Dask and xarray
+	pkgver = 0.11.2
+	pkgrel = 1
+	url = https://github.com/xarray-contrib/flox
+	arch = any
+	license = Apache-2.0
+	checkdepends = python-pytest
+	checkdepends = python-pytest-xdist
+	checkdepends = python-hypothesis
+	checkdepends = python-dask
+	checkdepends = python-xarray
+	checkdepends = python-cftime
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-setuptools-scm
+	makedepends = python-wheel
+	makedepends = python-tzdata
+	depends = python
+	depends = python-numpy>=1.26
+	depends = python-pandas>=2.1
+	depends = python-numpy-groupies>=0.9.19
+	depends = python-scipy
+	depends = python-toolz
+	depends = python-packaging>=21.3
+	optdepends = python-dask: distributed array reductions
+	optdepends = python-xarray: labelled array reductions
+	optdepends = python-cachey: cache intermediate results
+	optdepends = python-sparse: sparse array reductions
+	optdepends = python-matplotlib: visualize group cohorts
+	optdepends = python-cftime: nonstandard calendars
+	source = python-flox-v0.11.2.tar.gz::https://github.com/xarray-contrib/flox/archive/refs/tags/v0.11.2.tar.gz
+	source = numpy-mode-scalar.patch
+	sha256sums = 384aa087ecb305b591ce53831b562054be25f6e17daad23f23827ed799d364cb
+	sha256sums = 8413a7faa209cf44da814c4732023037aa413bb7f4e97847abe44dc08947d232
+
+pkgname = python-flox

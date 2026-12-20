@@ -1,0 +1,46 @@
+Return scalar mode results for current NumPy and zero counts for empty sparse chunks rejected by newer numpy-groupies. Retained upstream mode/nanmode and sparse NaN reduction tests cover these consumer-side compatibility fixes.
+
+--- a/flox/aggregate_npg.py
++++ b/flox/aggregate_npg.py
+@@ -90,15 +90,23 @@
+ def _len(group_idx, array, engine, *, func, axis=-1, size=None, fill_value=None, dtype=None):
+     if array.dtype.kind in "US":
+         array = np.broadcast_to(np.array([1]), array.shape)
+-    result = _get_aggregate(engine).aggregate(
+-        group_idx,
+-        array,
+-        axis=axis,
+-        func=func,
+-        size=size,
+-        fill_value=0,
+-        dtype=np.int64,
+-    )
++    if group_idx.size == 0:
++        # An empty sparse chunk has no populated values to count. Newer
++        # numpy-groupies rejects empty group indices, so construct its counts.
++        shape = [0 if size is None else size] if axis is None else list(array.shape)
++        if axis is not None:
++            shape[axis] = 0 if size is None else size
++        result = np.zeros(shape, dtype=np.int64)
++    else:
++        result = _get_aggregate(engine).aggregate(
++            group_idx,
++            array,
++            axis=axis,
++            func=func,
++            size=size,
++            fill_value=0,
++            dtype=np.int64,
++        )
+     if fill_value is not None:
+         result = result.astype(np.array([fill_value]).dtype)
+         result[result == 0] = fill_value
+@@ -188,7 +196,7 @@
+     # npg splits `array` into object arrays for each group
+     # scipy.stats.mode does not like that
+     # here we cast back
+-    return mode(array.astype(dtype, copy=False), nan_policy=nan_policy, axis=-1, keepdims=True).mode
++    return mode(array.astype(dtype, copy=False), nan_policy=nan_policy, axis=-1, keepdims=False).mode
+ 
+ 
+ def mode(group_idx, array, engine, *, axis=-1, size=None, fill_value=None, dtype=None):
