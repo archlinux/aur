@@ -1,6 +1,6 @@
 pkgbase = piik-app-bin
 	pkgdesc = a free, open-source screen sharing tool
-	pkgver = 3.2.0
+	pkgver = 3.2.1
 	pkgrel = 1
 	url = https://piik.tv
 	arch = x86_64
@@ -16,9 +16,9 @@ pkgbase = piik-app-bin
 	provides = piik-app
 	conflicts = piik-app
 	conflicts = piik-app-git
-	source_x86_64 = piik-app-3.2.0-x64.zip::https://github.com/TNTcraftHIM/Piik/releases/download/v3.2.0/piik-app-linux-amd64.zip
-	sha256sums_x86_64 = 401fb71e5ce87844812e54691f08d54518b05808c2b224753b1d49c8b3c0659e
-	source_aarch64 = piik-app-3.2.0-aarch64.zip::https://github.com/TNTcraftHIM/Piik/releases/download/v3.2.0/piik-app-linux-arm64.zip
-	sha256sums_aarch64 = 0a44ebac419892697f2d54847a516b39ad9d958f1a37a25605753b7f1095b0f3
+	source_x86_64 = piik-app-3.2.1-x64.zip::https://github.com/TNTcraftHIM/Piik/releases/download/v3.2.1/piik-app-linux-amd64.zip
+	sha256sums_x86_64 = 94cfe668a20c34620538b78673345b1883f3ac6f08ad4982693e8e80a968e2db
+	source_aarch64 = piik-app-3.2.1-aarch64.zip::https://github.com/TNTcraftHIM/Piik/releases/download/v3.2.1/piik-app-linux-arm64.zip
+	sha256sums_aarch64 = 8dab88eb2842cb93d4913ce7cee9aae0760d0b9d6f9e0e7918a201b266dbb942
 
 pkgname = piik-app-bin
