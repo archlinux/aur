@@ -1,12 +1,12 @@
 pkgbase = linux-discord-rich-presence
 	pkgdesc = Customizable Discord Rich Presence client for Linux
-	pkgver = 3.3.0
+	pkgver = 3.4.0
 	pkgrel = 1
 	url = https://github.com/trickybestia/linux-discord-rich-presence
 	arch = x86_64
 	license = GPL3
 	makedepends = cargo
-	source = linux-discord-rich-presence-3.3.0.tar.gz::https://github.com/trickybestia/linux-discord-rich-presence/archive/v3.3.0.tar.gz
-	sha256sums = 7c0f768de3a595e1a306c65564e3cb25a31439927e61a02235784e47eda47ebc
+	source = linux-discord-rich-presence-3.4.0.tar.gz::https://github.com/trickybestia/linux-discord-rich-presence/archive/v3.4.0.tar.gz
+	sha256sums = 664bc9b38177f5cebeba09e4abaa9c18749de1554531d4149047f6f5a45027a0
 
 pkgname = linux-discord-rich-presence
