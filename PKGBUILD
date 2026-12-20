@@ -1,7 +1,7 @@
 # Maintainer: Tim Ebbeke <tim 06 tr (at) gmail dot com>
 
 pkgname=nui-sftp
-pkgver=1.13.0
+pkgver=1.14.0
 pkgrel=1
 pkgdesc="NUI-based SFTP application"
 arch=('x86_64')
@@ -62,9 +62,9 @@ source=(
     "${_cefdirectory}.tar.bz2::https://cef-builds.spotifycdn.com/cef_binary_${_cefversion//+/%2B}_linux64_minimal.tar.bz2"
 )
 sha256sums=(
-    '9738ebe87d283433df3f2f4e824623a407b5ca43d8c958909a3c697f8090e2e2'
+    '084c8125c43d59c3f0510d2c4dcbe9042522c5f68fd26d119a25de618621e49a'
     'cf0fc442069dfd28bd8b7769da6dfdca92111044ea9817197716ed9bfada3869'
-    '8fadf905b3a90286f01b88a74cc3fe008d3b0caddeb4a61f38e93d900b1172ec'
+    '032e6f4e61a5d5dfbd086693eeee40f07e8c6185f26e085d600728a11062723a'
     'c3000d1c405d083ecc8607908a1c211a1ea069c208a129de32d1fdf462381085'
 )
 
