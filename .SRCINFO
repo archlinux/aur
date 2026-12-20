@@ -1,6 +1,6 @@
 pkgbase = graphicle-bin
 	pkgdesc = Code graph and memory for repositories and coding agents, in one Rust program
-	pkgver = 0.1.26
+	pkgver = 0.1.27
 	pkgrel = 1
 	url = https://github.com/Graphicle-AI/graphicle
 	arch = x86_64
@@ -15,9 +15,9 @@ pkgbase = graphicle-bin
 	conflicts = graphicle
 	options = !strip
 	options = !debug
-	source_x86_64 = graphicle-0.1.26-x86_64.tar.gz::https://github.com/Graphicle-AI/graphicle/releases/download/v0.1.26/graphicle-0.1.26-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = 9e6a641cbd51046c221d46fa0db3c5a748f87949d933b27e80db1d7ed0f790c0
-	source_aarch64 = graphicle-0.1.26-aarch64.tar.gz::https://github.com/Graphicle-AI/graphicle/releases/download/v0.1.26/graphicle-0.1.26-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 6ff4394b334c9b0e0a5a58e07e726b34810569ab776b02d12e26b7424f841118
+	source_x86_64 = graphicle-0.1.27-x86_64.tar.gz::https://github.com/Graphicle-AI/graphicle/releases/download/v0.1.27/graphicle-0.1.27-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = e1117e1b376e9642838fce60cfb25551628f41eb686a1e1718ba533ebede195b
+	source_aarch64 = graphicle-0.1.27-aarch64.tar.gz::https://github.com/Graphicle-AI/graphicle/releases/download/v0.1.27/graphicle-0.1.27-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = d1211f9cc3ac79b1580064c1bf88af13de6749419e787fdf7a11b6d3207c0328
 
 pkgname = graphicle-bin
