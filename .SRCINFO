@@ -1,6 +1,6 @@
 pkgbase = warlok-bin
 	pkgdesc = Free 240Hz+ native multiplayer arena brawler: knock warlocks into the lava (pure-Rust wgpu Vulkan/OpenGL)
-	pkgver = 0.9.10
+	pkgver = 0.9.12
 	pkgrel = 1
 	url = https://warlok.xyz
 	arch = x86_64
@@ -15,7 +15,7 @@ pkgbase = warlok-bin
 	provides = warlok
 	conflicts = warlok
 	options = !debug
-	source = warlok-linux-x64-0.9.10.tar.gz::https://github.com/rotkonetworks/warlok-releases/releases/download/desktop-v0.9.10/warlok-linux-x64.tar.gz
-	sha256sums = f6a2c2d603100671fec9238a40c7658e1824c79207a92d2df665bce6f2bdb567
+	source = warlok-linux-x64-0.9.12.tar.gz::https://github.com/rotkonetworks/warlok-releases/releases/download/desktop-v0.9.12/warlok-linux-x64.tar.gz
+	sha256sums = 9620db88640dfd64433c1145119a3bf0c682cb26bfd18ae9cadf9a7f45c85150
 
 pkgname = warlok-bin
