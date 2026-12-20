@@ -2,14 +2,14 @@
 # Contributor: SteamedFish <steamedfish@hotmail.com>
 
 pkgname=ovital-map
-pkgver=10.6.0
+pkgver=10.7.6
 pkgrel=1
 install=ovital-map.install
 
 # 上游为每个架构给出不同的构建号，升级版本时必须同步核对
-_build_x86_64=34222
-_build_aarch64=34217
-_build_loong64=34217
+_build_x86_64=37285
+_build_aarch64=37285
+_build_loong64=37285
 
 pkgdesc="Ovital Map (奥维互动地图) - cross-platform map browser"
 arch=('x86_64' 'aarch64' 'loong64')
@@ -67,9 +67,9 @@ options=('!strip')
 source_x86_64=("Linux-x86_64-OMap-${pkgver}-build${_build_x86_64}.deb::https://cdn.ovital.com/pub/Linux-x86_64-OMap-${pkgver}-build${_build_x86_64}.deb")
 source_aarch64=("Linux-aarch64-OMap-${pkgver}-build${_build_aarch64}.deb::https://cdn.ovital.com/pub/Linux-aarch64-OMap-${pkgver}-build${_build_aarch64}.deb")
 source_loong64=("Linux-loongarch64-OMap-${pkgver}-build${_build_loong64}.deb::https://cdn.ovital.com/pub/Linux-loongarch64-OMap-${pkgver}-build${_build_loong64}.deb")
-b2sums_x86_64=('9ee49291c777a8d2cd8211cf6d7b139ef93cfa929adfe3086d1f281de0edb3d8bd09b0caaa3f1b108d127424970db755c1ff8ca128f593eeaa3c44981c6be15e')
-b2sums_aarch64=('b363ba1e997a5aadf2fad9cfbec05942dc8d39c0db977cd2e84455873e737df824103661bdb660a9231fc793678ac08ef2df0f58efc1cba62002d39b6579de04')
-b2sums_loong64=('d84411418ec1741c036d116ab62d0f8fc34a1ba4ff1fba748427a4229de37734bc021f364a03be6352ff0adff9da8e3b4a233cb407d73425f8bafa38abd8b5bc')
+b2sums_x86_64=('403b3fa212db72b741038ad9dae750201573e3cb5624b858470c12b5b14c07ecdb9fc26abb4f33d3c2f61741b626f42bd48c2f13a350dd1cb91b7e5032488d58')
+b2sums_aarch64=('fb23f75a89d4525dcccd11f12151e9f0dfc318f9de05039b9977a7ad06f66b9fd3dbce6e2e309651ab03466b65a58de76579b414c1f064eac43c672be377e552')
+b2sums_loong64=('ca26dace26e8ee6f5f4f8594ac2652d66b36ea7e9769cd2466b2f64be882e5cf6e0e6d2b0b1a454beb96a0bacd64000a2486189318620af1a225497da0300072')
 
 package() {
   local _debarch _build
