@@ -1,0 +1,18 @@
+pkgbase = hyphy
+	pkgdesc = Hypothesis testing on genetic sequences using phylogenies
+	pkgver = 2.5.103
+	pkgrel = 1
+	url = https://github.com/veg/hyphy
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = cmake
+	depends = cblas
+	depends = curl
+	depends = gcc-libs
+	depends = glibc
+	depends = zlib
+	source = hyphy-2.5.103.tar.gz::https://github.com/veg/hyphy/archive/refs/tags/2.5.103.tar.gz
+	sha256sums = e3602aa3add7f4d88c18038828bc49080a749dd377f9d41c92933fbf07d846c2
+
+pkgname = hyphy
