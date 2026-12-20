@@ -1,6 +1,6 @@
 pkgbase = cliproxy-rs-bin
 	pkgdesc = Local endpoint to use DeepSeek, GLM, Kimi and OpenRouter models in Codex CLI and Claude Code
-	pkgver = 0.4.7
+	pkgver = 0.4.8
 	pkgrel = 1
 	url = https://github.com/vayungodara/cliproxy-rs
 	arch = x86_64
@@ -12,9 +12,9 @@ pkgbase = cliproxy-rs-bin
 	provides = cliproxy-rs
 	conflicts = cliproxy-rs
 	options = !debug
-	source_x86_64 = cliproxy-rs-bin-0.4.7-x86_64.tar.gz::https://github.com/vayungodara/cliproxy-rs/releases/download/v0.4.7/cliproxy-0.4.7-x86_64-unknown-linux-gnu.tar.gz
-	sha256sums_x86_64 = a4b0bba1b3bfe45fd625b126c11231e07e797d33ac301ba1bad4b71549418743
-	source_aarch64 = cliproxy-rs-bin-0.4.7-aarch64.tar.gz::https://github.com/vayungodara/cliproxy-rs/releases/download/v0.4.7/cliproxy-0.4.7-aarch64-unknown-linux-gnu.tar.gz
-	sha256sums_aarch64 = 7c816e8930c02574f8fbc03e139b4ac8d7ce44b1e0d2ce60d830a6f086159cdc
+	source_x86_64 = cliproxy-rs-bin-0.4.8-x86_64.tar.gz::https://github.com/vayungodara/cliproxy-rs/releases/download/v0.4.8/cliproxy-0.4.8-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 4e74c6d1d04276e8b585de2e19403738e2c03a0da0743129f863e12fdc555b15
+	source_aarch64 = cliproxy-rs-bin-0.4.8-aarch64.tar.gz::https://github.com/vayungodara/cliproxy-rs/releases/download/v0.4.8/cliproxy-0.4.8-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 2488bc110fdd8b9b0627cb5c675ba8a210dff79e981e89beaec5cb679a137932
 
 pkgname = cliproxy-rs-bin

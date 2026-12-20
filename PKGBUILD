@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=cliproxy-rs-bin
-pkgver=0.4.7
+pkgver=0.4.8
 pkgrel=1
 pkgdesc="Local endpoint to use DeepSeek, GLM, Kimi and OpenRouter models in Codex CLI and Claude Code"
 arch=('x86_64' 'aarch64')
@@ -14,8 +14,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/cliproxy-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/cliproxy-${pkgver}-aarch64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('a4b0bba1b3bfe45fd625b126c11231e07e797d33ac301ba1bad4b71549418743')
-sha256sums_aarch64=('7c816e8930c02574f8fbc03e139b4ac8d7ce44b1e0d2ce60d830a6f086159cdc')
+sha256sums_x86_64=('4e74c6d1d04276e8b585de2e19403738e2c03a0da0743129f863e12fdc555b15')
+sha256sums_aarch64=('2488bc110fdd8b9b0627cb5c675ba8a210dff79e981e89beaec5cb679a137932')
 
 package() {
   local _dir
