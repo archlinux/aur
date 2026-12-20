@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=tomeshelf-bin
-pkgver=2.68
+pkgver=2.73
 pkgrel=1
 pkgdesc="Audiobookshelf client for audiobooks and podcasts, with terminal and desktop apps"
 arch=('x86_64' 'aarch64')
@@ -15,8 +15,8 @@ options=('!debug')
 _dl="${url}/releases/download/v${pkgver}"
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tar.gz::${_dl}/tomeshelf-${pkgver}-linux-x86_64.tar.gz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tar.gz::${_dl}/tomeshelf-${pkgver}-linux-aarch64.tar.gz")
-sha256sums_x86_64=('43f065318985c358aee0ee002889761b0763f85761ee17054822f2a8a073dc4a')
-sha256sums_aarch64=('06486503660d0f84fbbc4a013400db7d0ea4d768ce9003342b1d2acd8ecaca2a')
+sha256sums_x86_64=('925507f1ad9216496828e23da09536a46276b648844a8ebccc5ad9158728e2ce')
+sha256sums_aarch64=('3e6d91e9ec2708f3ddf2cbd7621b974b4fb0099883555239ce5ae0fedc6034bf')
 
 package() {
   cd "tomeshelf"
