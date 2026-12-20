@@ -12,8 +12,8 @@ options=('!strip' '!debug')
 
 source_x86_64=("evbunpack-x86_64-unknown-linux-gnu-${pkgver}.tar.gz::https://gitlab.com/api/v4/projects/vrdons%2Fevbunpack-rs/packages/generic/evbunpack/${pkgver}/evbunpack-x86_64-unknown-linux-gnu-${pkgver}.tar.gz")
 source_aarch64=("evbunpack-aarch64-unknown-linux-gnu-${pkgver}.tar.gz::https://gitlab.com/api/v4/projects/vrdons%2Fevbunpack-rs/packages/generic/evbunpack/${pkgver}/evbunpack-aarch64-unknown-linux-gnu-${pkgver}.tar.gz")
-sha256sums_x86_64=('6efc0d053d786255eb991072f36606ffb210ffc80566871e059b24beacad8ac4')
-sha256sums_aarch64=('b47fd640a0fe6754df95097c2c5b4cdb42b41250c0804342dade39fc831f5245')
+sha256sums_x86_64=('c5232c6d10627e321dd0e19c6d5527e1e955a10e58f6b4f6cd074aeb41329c17')
+sha256sums_aarch64=('a884f31df6aacb23fd2efaae880106ee2e8aeb9d177534a1086e213e5b6a8511')
 
 package() {
   install -Dm755 evbunpack "${pkgdir}/usr/bin/evbunpack"
