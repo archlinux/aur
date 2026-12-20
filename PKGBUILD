@@ -1,7 +1,7 @@
 # Maintainer: Amir Husayn Panahifar <ahp@panahifar.ir>
 
 pkgname=orca-agent-bin
-pkgver=0.6.3
+pkgver=0.6.4
 pkgrel=1
 pkgdesc="Terminal coding agent for DeepSeek"
 arch=('x86_64' 'aarch64')
@@ -16,8 +16,8 @@ source=("${pkgname}-${pkgver}-LICENSE::https://raw.githubusercontent.com/echovic
 source_x86_64=("${pkgname}-${pkgver}-x86_64.tgz::${_dl}/blade-ai-risso-${pkgver}-linux-x64.tgz")
 source_aarch64=("${pkgname}-${pkgver}-aarch64.tgz::${_dl}/blade-ai-risso-${pkgver}-linux-arm64.tgz")
 sha256sums=('ca3956b24fe4d01f280e49f616774a467372007a090ebe9f56b1df7dbfb1de86')
-sha256sums_x86_64=('889a67a1b8ba16ac12e29c7ee288cee66762c5b584e8c71c3f55cfed17aee10b')
-sha256sums_aarch64=('8243952e9f0d078b00fc0f79bc2bb2394a8114e538a55b410e7aadc9a4e5ecc9')
+sha256sums_x86_64=('e1170ca6238cee38b67482557ae254afb4c2c7a49ba2e3fbcd33f073d3c05912')
+sha256sums_aarch64=('12f93b9b7be9646f8c7803e58c64be36c9a093e65d5cab24fe7ce5b371010098')
 
 package() {
   local _dir
