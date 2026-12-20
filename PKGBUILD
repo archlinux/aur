@@ -1,6 +1,6 @@
 # Maintainer: Wryn (yage) Wagner yage@yage.io
 pkgname='scwrypts'
-pkgver=5.0.0
+pkgver=5.1.2
 pkgrel=1
 pkgdesc='devops script runner for local and CI'
 url='https://github.com/wrynegade/scwrypts.git'
@@ -51,4 +51,4 @@ package() {
 	ln -s "/usr/share/scwrypts/scwrypts" "$pkgdir/usr/bin/scwrypts"
 }
 
-sha256sums=('2ca9b192350c6f4dc624e7be136ed14965eeb5935ba04200e4345863d312c68b')
+sha256sums=('2d6cc1cdf9eec1f4347287e147e8d72533a71125c7fba5d0bec60649742831d0')

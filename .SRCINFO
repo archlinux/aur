@@ -1,6 +1,6 @@
 pkgbase = scwrypts
 	pkgdesc = devops script runner for local and CI
-	pkgver = 5.0.0
+	pkgver = 5.1.2
 	pkgrel = 1
 	url = https://github.com/wrynegade/scwrypts.git
 	arch = any
@@ -31,7 +31,7 @@ pkgbase = scwrypts
 	optdepends = postgresql-libs: postgresql support
 	optdepends = redis: redis support for cache and utilities
 	optdepends = yamllint: helm chart development
-	source = https://github.com/wrynegade/scwrypts/archive/refs/tags/v5.0.0.tar.gz
-	sha256sums = 2ca9b192350c6f4dc624e7be136ed14965eeb5935ba04200e4345863d312c68b
+	source = https://github.com/wrynegade/scwrypts/archive/refs/tags/v5.1.2.tar.gz
+	sha256sums = 2d6cc1cdf9eec1f4347287e147e8d72533a71125c7fba5d0bec60649742831d0
 
 pkgname = scwrypts
