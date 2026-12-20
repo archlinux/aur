@@ -11,6 +11,135 @@ mod portal;
 #[path = "native-x11.rs"]
 mod x11;
 
+pub(crate) mod glib {
+    use std::{
+        ffi::{CStr, c_char, c_int, c_void},
+        ops::Deref,
+        ptr::{self, NonNull},
+    };
+
+    macro_rules! opaque {
+        ($($vis:vis $name:ident),+ $(,)?) => {
+            $(
+                #[repr(C)]
+                $vis struct $name {
+                    _data: [u8; 0],
+                    _marker: ::std::marker::PhantomData<(*mut u8, ::std::marker::PhantomPinned)>,
+                }
+            )+
+        };
+    }
+    pub(crate) use opaque;
+
+    #[repr(C)]
+    pub struct GError {
+        pub domain: u32,
+        pub code: c_int,
+        pub message: *mut c_char,
+    }
+
+    unsafe extern "C" {
+        fn g_object_unref(object: *mut c_void);
+        fn g_free(memory: *mut c_void);
+        fn g_error_free(error: *mut GError);
+    }
+
+    /// Marker trait for GLib GObject subclasses released via `g_object_unref`.
+    pub trait IsGObject {}
+
+    /// Owned non-null GObject pointer; calls `g_object_unref` on drop.
+    pub struct GObject<T: IsGObject>(NonNull<T>);
+
+    impl<T: IsGObject> GObject<T> {
+        pub fn from_raw(ptr: *mut T) -> Option<Self> {
+            NonNull::new(ptr).map(Self)
+        }
+
+        pub fn as_ptr(&self) -> *mut T {
+            self.0.as_ptr()
+        }
+    }
+
+    impl<T: IsGObject> Drop for GObject<T> {
+        fn drop(&mut self) {
+            unsafe { g_object_unref(self.0.as_ptr().cast()) }
+        }
+    }
+
+    /// Owned non-null GLib-allocated struct; calls `g_free` on drop.
+    pub struct GBoxed<T>(NonNull<T>);
+
+    impl<T> GBoxed<T> {
+        pub fn from_raw(ptr: *mut T) -> Option<Self> {
+            NonNull::new(ptr).map(Self)
+        }
+    }
+
+    impl<T> Deref for GBoxed<T> {
+        type Target = T;
+
+        fn deref(&self) -> &T {
+            unsafe { self.0.as_ref() }
+        }
+    }
+
+    impl<T> Drop for GBoxed<T> {
+        fn drop(&mut self) {
+            unsafe { g_free(self.0.as_ptr().cast()) }
+        }
+    }
+
+    /// Takes ownership of a GLib-allocated UTF-8 string, truncates to `max_chars`, and frees it.
+    pub fn take_string(ptr: *mut c_char, max_chars: usize) -> String {
+        let Some(ptr) = NonNull::new(ptr) else {
+            return String::new();
+        };
+        unsafe {
+            let text = CStr::from_ptr(ptr.as_ptr())
+                .to_string_lossy()
+                .chars()
+                .take(max_chars)
+                .collect();
+            g_free(ptr.as_ptr().cast());
+            text
+        }
+    }
+
+    /// Out-parameter slot for `GError **` that always frees any reported error on drop.
+    pub struct GErrorSlot(*mut GError);
+
+    impl GErrorSlot {
+        pub fn new() -> Self {
+            Self(ptr::null_mut())
+        }
+
+        pub fn as_mut_ptr(&mut self) -> *mut *mut GError {
+            &mut self.0
+        }
+
+        pub fn take_message(&mut self, fallback: &str) -> String {
+            let Some(err) = NonNull::new(std::mem::replace(&mut self.0, ptr::null_mut())) else {
+                return fallback.to_string();
+            };
+            unsafe {
+                let msg = NonNull::new(err.as_ref().message)
+                    .map(|m| CStr::from_ptr(m.as_ptr()).to_string_lossy().into_owned())
+                    .unwrap_or_else(|| fallback.to_string());
+                g_error_free(err.as_ptr());
+                msg
+            }
+        }
+    }
+
+    impl Drop for GErrorSlot {
+        fn drop(&mut self) {
+            if !self.0.is_null() {
+                unsafe { g_error_free(self.0) }
+            }
+        }
+    }
+}
+
 #[napi(object)]
 #[derive(Default, Clone)]
 pub struct Bounds {

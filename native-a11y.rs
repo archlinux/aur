@@ -1,169 +1,304 @@
 // SPDX-License-Identifier: MIT
 // AT-SPI calls remain on the calling thread. Each scan has a time and node limit.
-use crate::{A11yElement, AppInfo, Bounds};
+use crate::{
+    A11yElement, AppInfo, Bounds,
+    glib::{self, GBoxed, GError, GObject, IsGObject},
+};
 use std::{
     collections::VecDeque,
-    ffi::{c_char, c_int, c_uint, c_void, CStr, CString},
+    ffi::{CStr, CString, c_char, c_int, c_uint},
     ptr,
     sync::{Mutex, OnceLock},
     time::{Duration, Instant},
 };
 
-type Ptr = *mut c_void;
-type ErrorOut = *mut Ptr;
-const ACTIVE: c_int = 1;
-const FOCUSED: c_int = 12;
-const SHOWING: c_int = 25;
 static LOCK: Mutex<()> = Mutex::new(());
 
+glib::opaque!(
+    AtspiAccessible,
+    AtspiStateSet,
+    AtspiComponent,
+    AtspiText,
+    AtspiEditableText,
+);
+
+impl IsGObject for AtspiAccessible {}
+impl IsGObject for AtspiStateSet {}
+impl IsGObject for AtspiComponent {}
+impl IsGObject for AtspiText {}
+impl IsGObject for AtspiEditableText {}
+
+type Accessible = GObject<AtspiAccessible>;
+type StateSet = GObject<AtspiStateSet>;
+type Component = GObject<AtspiComponent>;
+type Text = GObject<AtspiText>;
+type EditableText = GObject<AtspiEditableText>;
+
 #[repr(C)]
-struct Rect {
-    x: i32,
-    y: i32,
-    width: i32,
-    height: i32,
+#[derive(Copy, Clone)]
+enum AtspiState {
+    Active = 1,
+    Focused = 12,
+    Showing = 25,
 }
+
 #[repr(C)]
-struct Range {
-    start: i32,
-    end: i32,
+#[derive(Copy, Clone)]
+enum AtspiCoordType {
+    Screen = 0,
+}
+
+#[repr(C)]
+struct AtspiRect {
+    x: c_int,
+    y: c_int,
+    width: c_int,
+    height: c_int,
+}
+
+#[repr(C)]
+struct AtspiRange {
+    start_offset: c_int,
+    end_offset: c_int,
 }
 
 unsafe extern "C" {
     fn atspi_init() -> c_int;
     fn atspi_set_timeout(timeout: c_int, startup: c_int);
-    fn atspi_get_desktop(index: c_int) -> Ptr;
-    fn atspi_accessible_clear_cache_single(object: Ptr);
-    fn atspi_accessible_get_child_count(object: Ptr, error: ErrorOut) -> c_int;
-    fn atspi_accessible_get_child_at_index(object: Ptr, index: c_int, error: ErrorOut) -> Ptr;
-    fn atspi_accessible_get_name(object: Ptr, error: ErrorOut) -> *mut c_char;
-    fn atspi_accessible_get_role_name(object: Ptr, error: ErrorOut) -> *mut c_char;
-    fn atspi_accessible_get_state_set(object: Ptr) -> Ptr;
-    fn atspi_accessible_get_process_id(object: Ptr, error: ErrorOut) -> c_uint;
-    fn atspi_accessible_get_component_iface(object: Ptr) -> Ptr;
-    fn atspi_accessible_get_text_iface(object: Ptr) -> Ptr;
-    fn atspi_accessible_get_editable_text_iface(object: Ptr) -> Ptr;
-    fn atspi_state_set_contains(object: Ptr, state: c_int) -> c_int;
-    fn atspi_component_get_extents(object: Ptr, coord: c_int, error: ErrorOut) -> *mut Rect;
-    fn atspi_component_grab_focus(object: Ptr, error: ErrorOut) -> c_int;
-    fn atspi_text_get_caret_offset(object: Ptr, error: ErrorOut) -> c_int;
-    fn atspi_text_set_caret_offset(object: Ptr, offset: c_int, error: ErrorOut) -> c_int;
-    fn atspi_text_get_character_extents(
-        object: Ptr,
+    fn atspi_get_desktop(index: c_int) -> *mut AtspiAccessible;
+    fn atspi_accessible_clear_cache_single(object: *mut AtspiAccessible);
+    fn atspi_accessible_get_child_count(
+        object: *mut AtspiAccessible,
+        error: *mut *mut GError,
+    ) -> c_int;
+    fn atspi_accessible_get_child_at_index(
+        object: *mut AtspiAccessible,
+        index: c_int,
+        error: *mut *mut GError,
+    ) -> *mut AtspiAccessible;
+    fn atspi_accessible_get_name(
+        object: *mut AtspiAccessible,
+        error: *mut *mut GError,
+    ) -> *mut c_char;
+    fn atspi_accessible_get_role_name(
+        object: *mut AtspiAccessible,
+        error: *mut *mut GError,
+    ) -> *mut c_char;
+    fn atspi_accessible_get_state_set(object: *mut AtspiAccessible) -> *mut AtspiStateSet;
+    fn atspi_accessible_get_process_id(
+        object: *mut AtspiAccessible,
+        error: *mut *mut GError,
+    ) -> c_uint;
+    fn atspi_accessible_get_component_iface(object: *mut AtspiAccessible) -> *mut AtspiComponent;
+    fn atspi_accessible_get_text_iface(object: *mut AtspiAccessible) -> *mut AtspiText;
+    fn atspi_accessible_get_editable_text_iface(
+        object: *mut AtspiAccessible,
+    ) -> *mut AtspiEditableText;
+    fn atspi_state_set_contains(object: *mut AtspiStateSet, state: AtspiState) -> c_int;
+    fn atspi_component_get_extents(
+        object: *mut AtspiComponent,
+        coord: AtspiCoordType,
+        error: *mut *mut GError,
+    ) -> *mut AtspiRect;
+    fn atspi_component_grab_focus(
+        object: *mut AtspiComponent,
+        error: *mut *mut GError,
+    ) -> c_int;
+    fn atspi_text_get_caret_offset(object: *mut AtspiText, error: *mut *mut GError) -> c_int;
+    fn atspi_text_set_caret_offset(
+        object: *mut AtspiText,
         offset: c_int,
-        coord: c_int,
-        error: ErrorOut,
-    ) -> *mut Rect;
-    fn atspi_text_get_text(object: Ptr, start: c_int, end: c_int, error: ErrorOut) -> *mut c_char;
-    fn atspi_text_get_n_selections(object: Ptr, error: ErrorOut) -> c_int;
-    fn atspi_text_get_selection(object: Ptr, index: c_int, error: ErrorOut) -> *mut Range;
-    fn atspi_editable_text_delete_text(
-        object: Ptr,
+        error: *mut *mut GError,
+    ) -> c_int;
+    fn atspi_text_get_character_extents(
+        object: *mut AtspiText,
+        offset: c_int,
+        coord: AtspiCoordType,
+        error: *mut *mut GError,
+    ) -> *mut AtspiRect;
+    fn atspi_text_get_text(
+        object: *mut AtspiText,
         start: c_int,
         end: c_int,
-        error: ErrorOut,
+        error: *mut *mut GError,
+    ) -> *mut c_char;
+    fn atspi_text_get_n_selections(object: *mut AtspiText, error: *mut *mut GError) -> c_int;
+    fn atspi_text_get_selection(
+        object: *mut AtspiText,
+        index: c_int,
+        error: *mut *mut GError,
+    ) -> *mut AtspiRange;
+    fn atspi_editable_text_delete_text(
+        object: *mut AtspiEditableText,
+        start: c_int,
+        end: c_int,
+        error: *mut *mut GError,
     ) -> c_int;
     fn atspi_editable_text_insert_text(
-        object: Ptr,
+        object: *mut AtspiEditableText,
         position: c_int,
         text: *const c_char,
         length: c_int,
-        error: ErrorOut,
+        error: *mut *mut GError,
     ) -> c_int;
-    fn g_object_unref(object: Ptr);
-    fn g_free(memory: Ptr);
 }
 
-struct Object(Ptr);
-impl Drop for Object {
-    fn drop(&mut self) {
-        unsafe { g_object_unref(self.0) }
-    }
-}
-impl Object {
-    // Every pointer accepted here is an owned GObject reference from libatspi.
-    fn owned(pointer: Ptr) -> Option<Self> {
-        if pointer.is_null() {
-            None
-        } else {
-            Some(Self(pointer))
-        }
-    }
-    fn accessible(pointer: Ptr) -> Option<Self> {
-        let object = Self::owned(pointer)?;
-        unsafe {
-            // Keep the default cache mask. Disabling it can cause a recursive
-            // GetState call while libatspi handles the initial GetItems reply.
-            // Invalidate this object so each scan reads current properties.
-            atspi_accessible_clear_cache_single(object.0);
-        }
-        Some(object)
-    }
-    fn count(&self) -> i32 {
-        unsafe { atspi_accessible_get_child_count(self.0, ptr::null_mut()).clamp(0, 256) }
-    }
-    fn child(&self, index: i32) -> Option<Self> {
-        Self::accessible(unsafe {
-            atspi_accessible_get_child_at_index(self.0, index, ptr::null_mut())
-        })
-    }
-    fn state(&self, state: i32) -> bool {
-        Self::owned(unsafe { atspi_accessible_get_state_set(self.0) })
-            .is_some_and(|set| unsafe { atspi_state_set_contains(set.0, state) != 0 })
-    }
-    fn name(&self) -> String {
-        owned_string(unsafe { atspi_accessible_get_name(self.0, ptr::null_mut()) })
-    }
-    fn role(&self) -> String {
-        owned_string(unsafe { atspi_accessible_get_role_name(self.0, ptr::null_mut()) })
-    }
-    fn text(&self) -> Option<Self> {
-        if self.role().contains("password") {
-            return None;
-        }
-        Self::owned(unsafe { atspi_accessible_get_text_iface(self.0) })
-    }
-    fn bounds(&self) -> Bounds {
-        Self::owned(unsafe { atspi_accessible_get_component_iface(self.0) })
-            .and_then(|c| {
-                owned_rect(unsafe { atspi_component_get_extents(c.0, 0, ptr::null_mut()) })
-            })
-            .unwrap_or_default()
-    }
-}
-
-fn owned_string(pointer: *mut c_char) -> String {
-    if pointer.is_null() {
-        return String::new();
-    }
-    // libatspi returns a NUL-terminated, GLib-allocated UTF-8 string.
-    unsafe {
-        let text = CStr::from_ptr(pointer)
-            .to_string_lossy()
-            .chars()
-            .take(4096)
-            .collect();
-        g_free(pointer.cast());
-        text
-    }
-}
-fn owned_rect(pointer: *mut Rect) -> Option<Bounds> {
-    if pointer.is_null() {
-        return None;
-    }
-    unsafe {
-        let r = &*pointer;
-        let result = Bounds {
+impl From<&AtspiRect> for Bounds {
+    fn from(r: &AtspiRect) -> Self {
+        Self {
             x: r.x,
             y: r.y,
             width: r.width,
             height: r.height,
-        };
-        g_free(pointer.cast());
-        Some(result)
+        }
     }
 }
-fn desktop() -> Option<Object> {
+
+impl Accessible {
+    fn from_accessible(pointer: *mut AtspiAccessible) -> Option<Self> {
+        let object = Self::from_raw(pointer)?;
+        unsafe {
+            // Keep the default cache mask. Disabling it can cause a recursive
+            // GetState call while libatspi handles the initial GetItems reply.
+            // Invalidate this object so each scan reads current properties.
+            atspi_accessible_clear_cache_single(object.as_ptr());
+        }
+        Some(object)
+    }
+
+    fn count(&self) -> i32 {
+        unsafe { atspi_accessible_get_child_count(self.as_ptr(), ptr::null_mut()).clamp(0, 256) }
+    }
+
+    fn child(&self, index: i32) -> Option<Self> {
+        Self::from_accessible(unsafe {
+            atspi_accessible_get_child_at_index(self.as_ptr(), index, ptr::null_mut())
+        })
+    }
+
+    fn process_id(&self) -> u32 {
+        unsafe { atspi_accessible_get_process_id(self.as_ptr(), ptr::null_mut()) }
+    }
+
+    fn state(&self, state: AtspiState) -> bool {
+        StateSet::from_raw(unsafe { atspi_accessible_get_state_set(self.as_ptr()) })
+            .is_some_and(|set| set.contains(state))
+    }
+
+    fn name(&self) -> String {
+        glib::take_string(
+            unsafe { atspi_accessible_get_name(self.as_ptr(), ptr::null_mut()) },
+            4096,
+        )
+    }
+
+    fn role(&self) -> String {
+        glib::take_string(
+            unsafe { atspi_accessible_get_role_name(self.as_ptr(), ptr::null_mut()) },
+            4096,
+        )
+    }
+
+    fn component(&self) -> Option<Component> {
+        Component::from_raw(unsafe { atspi_accessible_get_component_iface(self.as_ptr()) })
+    }
+
+    fn text(&self) -> Option<Text> {
+        if self.role().contains("password") {
+            return None;
+        }
+        Text::from_raw(unsafe { atspi_accessible_get_text_iface(self.as_ptr()) })
+    }
+
+    fn editable_text(&self) -> Option<EditableText> {
+        EditableText::from_raw(unsafe { atspi_accessible_get_editable_text_iface(self.as_ptr()) })
+    }
+
+    fn bounds(&self) -> Bounds {
+        self.component()
+            .and_then(|c| c.extents())
+            .unwrap_or_default()
+    }
+}
+
+impl StateSet {
+    fn contains(&self, state: AtspiState) -> bool {
+        unsafe { atspi_state_set_contains(self.as_ptr(), state) != 0 }
+    }
+}
+
+impl Component {
+    fn extents(&self) -> Option<Bounds> {
+        GBoxed::from_raw(unsafe {
+            atspi_component_get_extents(self.as_ptr(), AtspiCoordType::Screen, ptr::null_mut())
+        })
+        .map(|r| Bounds::from(&*r))
+    }
+
+    fn grab_focus(&self) -> bool {
+        unsafe { atspi_component_grab_focus(self.as_ptr(), ptr::null_mut()) != 0 }
+    }
+}
+
+impl Text {
+    fn caret_offset(&self) -> Option<i32> {
+        let offset = unsafe { atspi_text_get_caret_offset(self.as_ptr(), ptr::null_mut()) };
+        (offset >= 0).then_some(offset)
+    }
+
+    fn set_caret_offset(&self, offset: i32) -> bool {
+        unsafe { atspi_text_set_caret_offset(self.as_ptr(), offset, ptr::null_mut()) != 0 }
+    }
+
+    fn character_extents(&self, offset: i32) -> Option<Bounds> {
+        GBoxed::from_raw(unsafe {
+            atspi_text_get_character_extents(
+                self.as_ptr(),
+                offset,
+                AtspiCoordType::Screen,
+                ptr::null_mut(),
+            )
+        })
+        .map(|r| Bounds::from(&*r))
+    }
+
+    fn get_text(&self, start: i32, end: i32) -> String {
+        glib::take_string(
+            unsafe { atspi_text_get_text(self.as_ptr(), start, end, ptr::null_mut()) },
+            4096,
+        )
+    }
+
+    fn selection_range(&self) -> Option<(i32, i32)> {
+        if unsafe { atspi_text_get_n_selections(self.as_ptr(), ptr::null_mut()) } <= 0 {
+            return None;
+        }
+        let range =
+            GBoxed::from_raw(unsafe { atspi_text_get_selection(self.as_ptr(), 0, ptr::null_mut()) })?;
+        let (start, end) = (range.start_offset, range.end_offset);
+        (start >= 0 && end > start).then_some((start, end))
+    }
+}
+
+impl EditableText {
+    fn delete_text(&self, start: i32, end: i32) -> bool {
+        unsafe { atspi_editable_text_delete_text(self.as_ptr(), start, end, ptr::null_mut()) != 0 }
+    }
+
+    fn insert_text(&self, position: i32, text: &CStr, byte_len: i32) -> bool {
+        unsafe {
+            atspi_editable_text_insert_text(
+                self.as_ptr(),
+                position,
+                text.as_ptr(),
+                byte_len,
+                ptr::null_mut(),
+            ) != 0
+        }
+    }
+}
+
+fn desktop() -> Option<Accessible> {
     static INITIALIZED: OnceLock<bool> = OnceLock::new();
     if !*INITIALIZED.get_or_init(|| unsafe {
         atspi_set_timeout(100, 500);
@@ -171,10 +306,10 @@ fn desktop() -> Option<Object> {
     }) {
         return None;
     }
-    Object::accessible(unsafe { atspi_get_desktop(0) })
+    Accessible::from_accessible(unsafe { atspi_get_desktop(0) })
 }
 
-fn active_frame() -> Option<(Object, String, u32, i32)> {
+fn active_frame() -> Option<(Accessible, String, u32, i32)> {
     let root = desktop()?;
     let deadline = Instant::now() + Duration::from_millis(350);
     for app_index in 0..root.count() {
@@ -191,16 +326,15 @@ fn active_frame() -> Option<(Object, String, u32, i32)> {
             let Some(frame) = app.child(frame_index) else {
                 continue;
             };
-            if frame.state(ACTIVE) {
-                let pid = unsafe { atspi_accessible_get_process_id(app.0, ptr::null_mut()) };
-                return Some((frame, app.name(), pid, frame_index));
+            if frame.state(AtspiState::Active) {
+                return Some((frame, app.name(), app.process_id(), frame_index));
             }
         }
     }
     None
 }
 
-fn scan(root: Object, focused_only: bool) -> Vec<Object> {
+fn scan(root: Accessible, focused_only: bool) -> Vec<Accessible> {
     let deadline = Instant::now() + Duration::from_millis(350);
     let mut queue = VecDeque::from([(root, 0)]);
     let mut result = Vec::new();
@@ -210,7 +344,7 @@ fn scan(root: Object, focused_only: bool) -> Vec<Object> {
             break;
         }
         visited += 1;
-        if focused_only && node.state(FOCUSED) {
+        if focused_only && node.state(AtspiState::Focused) {
             return vec![node];
         }
         if depth < 24 {
@@ -221,10 +355,10 @@ fn scan(root: Object, focused_only: bool) -> Vec<Object> {
                 if Instant::now() >= deadline {
                     break;
                 }
-                if let Some(child) = node.child(index) {
-                    if child.state(SHOWING) {
-                        queue.push_back((child, depth + 1));
-                    }
+                if let Some(child) = node.child(index)
+                    && child.state(AtspiState::Showing)
+                {
+                    queue.push_back((child, depth + 1));
                 }
             }
         }
@@ -234,7 +368,8 @@ fn scan(root: Object, focused_only: bool) -> Vec<Object> {
     }
     result
 }
-fn focused() -> Option<Object> {
+
+fn focused() -> Option<Accessible> {
     scan(active_frame()?.0, true).pop()
 }
 
@@ -253,38 +388,21 @@ pub fn foreground() -> Option<AppInfo> {
         bounds: frame.bounds(),
     })
 }
+
 pub fn caret() -> Option<Bounds> {
     let _guard = LOCK.lock().ok()?;
     let text = focused()?.text()?;
-    let offset = unsafe { atspi_text_get_caret_offset(text.0, ptr::null_mut()) };
-    if offset < 0 {
-        return None;
-    }
-    owned_rect(unsafe { atspi_text_get_character_extents(text.0, offset, 0, ptr::null_mut()) })
-        .filter(|r| r.height > 0)
+    let offset = text.caret_offset()?;
+    text.character_extents(offset).filter(|r| r.height > 0)
 }
-fn selection_range(text: &Object) -> Option<(i32, i32)> {
-    unsafe {
-        if atspi_text_get_n_selections(text.0, ptr::null_mut()) <= 0 {
-            return None;
-        }
-        let range = atspi_text_get_selection(text.0, 0, ptr::null_mut());
-        if range.is_null() {
-            return None;
-        }
-        let result = ((*range).start, (*range).end);
-        g_free(range.cast());
-        (result.0 >= 0 && result.1 > result.0).then_some(result)
-    }
-}
+
 pub fn selection() -> Option<String> {
     let _guard = LOCK.lock().ok()?;
     let text = focused()?.text()?;
-    let (start, end) = selection_range(&text)?;
-    Some(owned_string(unsafe {
-        atspi_text_get_text(text.0, start, end.min(start + 4096), ptr::null_mut())
-    }))
+    let (start, end) = text.selection_range()?;
+    Some(text.get_text(start, end.min(start + 4096)))
 }
+
 pub fn elements() -> Vec<A11yElement> {
     let Ok(_guard) = LOCK.lock() else {
         return Vec::new();
@@ -298,9 +416,7 @@ pub fn elements() -> Vec<A11yElement> {
         .map(|node| {
             let value = node
                 .text()
-                .map(|text| {
-                    owned_string(unsafe { atspi_text_get_text(text.0, 0, 1024, ptr::null_mut()) })
-                })
+                .map(|text| text.get_text(0, 1024))
                 .unwrap_or_default();
             A11yElement {
                 role: node.role(),
@@ -312,6 +428,7 @@ pub fn elements() -> Vec<A11yElement> {
         })
         .collect()
 }
+
 pub fn focus(handle: &str) -> bool {
     let Ok(_guard) = LOCK.lock() else {
         return false;
@@ -333,20 +450,20 @@ pub fn focus(handle: &str) -> bool {
         let Some(app) = root.child(i) else {
             continue;
         };
-        if unsafe { atspi_accessible_get_process_id(app.0, ptr::null_mut()) } != pid {
+        if app.process_id() != pid {
             continue;
         }
         let Some(frame) = app.child(index) else {
             return false;
         };
-        if frame.state(ACTIVE) {
+        if frame.state(AtspiState::Active) {
             return true;
         }
-        return Object::owned(unsafe { atspi_accessible_get_component_iface(frame.0) })
-            .is_some_and(|c| unsafe { atspi_component_grab_focus(c.0, ptr::null_mut()) != 0 });
+        return frame.component().is_some_and(|c| c.grab_focus());
     }
     false
 }
+
 pub fn insert(value: &str) -> bool {
     let Ok(_guard) = LOCK.lock() else {
         return false;
@@ -354,43 +471,27 @@ pub fn insert(value: &str) -> bool {
     let Some(node) = focused() else {
         return false;
     };
-    let Some(text) = node.text() else {
-        return false;
-    };
-    let Some(edit) = Object::owned(unsafe { atspi_accessible_get_editable_text_iface(node.0) })
-    else {
+    let (Some(text), Some(edit)) = (node.text(), node.editable_text()) else {
         return false;
     };
     let Ok(value_c) = CString::new(value) else {
         return false;
     };
-    let mut position = unsafe { atspi_text_get_caret_offset(text.0, ptr::null_mut()) };
-    if position < 0 {
+    let Ok(byte_len) = i32::try_from(value.len()) else {
         return false;
-    }
-    if let Some((start, end)) = selection_range(&text) {
-        if unsafe { atspi_editable_text_delete_text(edit.0, start, end, ptr::null_mut()) } == 0 {
+    };
+    let Some(mut position) = text.caret_offset() else {
+        return false;
+    };
+    if let Some((start, end)) = text.selection_range() {
+        if !edit.delete_text(start, end) {
             return false;
         }
         position = start;
     }
-    let inserted = unsafe {
-        atspi_editable_text_insert_text(
-            edit.0,
-            position,
-            value_c.as_ptr(),
-            value.len() as i32,
-            ptr::null_mut(),
-        ) != 0
-    };
+    let inserted = edit.insert_text(position, &value_c, byte_len);
     if inserted {
-        unsafe {
-            atspi_text_set_caret_offset(
-                text.0,
-                position + value.chars().count() as i32,
-                ptr::null_mut(),
-            );
-        }
+        text.set_caret_offset(position + value.chars().count() as i32);
     }
     inserted
 }
