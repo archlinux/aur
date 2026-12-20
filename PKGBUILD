@@ -3,7 +3,7 @@
 # https://github.com/Felitendo/PKGBUILDS
 
 pkgname=bottles-opener
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Double-click a file and it opens in its Windows program, inside its Bottles bottle"
 arch=('any')
@@ -19,7 +19,7 @@ optdepends=('bottles: Bottles itself (the Flatpak works too)'
             'flatpak: open files with the Bottles Flatpak')
 install="${pkgname}.install"
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('c8289f0941d9355993f4912bb69aea2fd916c1ba706ee15e497459de296bd639')
+sha256sums=('625400f1b126cf8e699032a827607190681e7bac79719f247d0dff778ea0c737')
 
 build() {
   # pass the version being packaged so `bottles-opener --version` cannot drift
