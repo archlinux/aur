@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Ultimate Vocal Remover 6
+GenericName=Audio Source Separator
+Comment=Separate vocals and instruments from audio tracks using AI models
+Exec=uvr6
+Icon=uvr6
+Terminal=false
+Categories=AudioVideo;Audio;
+StartupWMClass=uvr6
