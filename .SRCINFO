@@ -1,0 +1,24 @@
+pkgbase = python-bayespy
+	pkgdesc = Variational Bayesian inference and probabilistic graphical models
+	pkgver = 0.6.6
+	pkgrel = 1
+	url = https://bayespy.org
+	arch = any
+	license = MIT
+	checkdepends = python-pytest
+	checkdepends = python-matplotlib
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-wheel
+	makedepends = python-setuptools
+	depends = python
+	depends = python-numpy
+	depends = python-scipy
+	depends = python-h5py
+	depends = python-truncnorm
+	optdepends = python-matplotlib: plotting
+	optdepends = python-nose: upstream testing helpers
+	source = python-bayespy-76db9211526ce448cb0f4ccb778c640da9763ce9.tar.gz::https://github.com/bayespy/bayespy/archive/76db9211526ce448cb0f4ccb778c640da9763ce9.tar.gz
+	sha256sums = 715c8524b177786a9ef2e4399046b490e6db2dba60853a3236888f6cfcc23294
+
+pkgname = python-bayespy
