@@ -1,9 +1,9 @@
 # Maintainer: guglovich <guglovich164@gmail.com>
-# Created with assistance from GLM 5.3 Flash.
+# Created with assistance from DeepSeek V4.1 Flash.
 
 pkgname=xftp-server
 pkgver=6.5.0
-pkgrel=4
+pkgrel=5
 pkgdesc="XFTP relay server for SimpleX Chat - private file transfer without metadata"
 arch=('x86_64' 'aarch64')
 url="https://simplex.chat/docs/xftp-server.html"
@@ -25,6 +25,7 @@ optdepends=(
 keywords=('simplex' 'simplex-chat' 'simplex-server' 'xftp' 'file-transfer' 'privacy')
 
 options=('!debug')
+
 install=xftp-server.install
 
 source=(
@@ -35,11 +36,11 @@ source=(
     "xftp-server.ini"
 )
 sha256sums=(
-    'SKIP'
-    'SKIP'
-    'SKIP'
-    'SKIP'
-    'SKIP'
+    'a36cf033a257531f964d47718c432a93ede31b2ad7442dcb4424c449c4e1cfcb'
+    '59dbd4b0623368aa77ad1463160d571010dc37761aea75221626d32db99f519e'
+    '2051b0dd85fa6cd7a0feecd9e7206f5dc94ff4ab185330be2c04fd35eb8671de'
+    '0076ba293a14e33aae061770b4f71b893bd1dde074cb32d7ee0b704b9d726518'
+    '124a49b7604a48ae201618bfc99ceaecbbc4897cf53baadd359e4385b00613a3'
 )
 
 _ghc_ver="9.6.3"
@@ -77,7 +78,9 @@ package() {
     install -Dm644 "${srcdir}/xftp-server.tmpfiles" \
         "${pkgdir}/usr/lib/tmpfiles.d/xftp-server.conf"
 
-    # ini устанавливается в post_install только если файла ещё нет
-    install -Dm640 "${srcdir}/xftp-server.ini" \
-        "${pkgdir}/etc/opt/simplex-xftp/file-server.ini.new"
+    # The service is initialized with `xftp-server init`, which generates
+    # /etc/opt/simplex-xftp/file-server.ini itself. Ship the sample config as
+    # documentation instead of dropping a file into /etc.
+    install -Dm644 "${srcdir}/xftp-server.ini" \
+        "${pkgdir}/usr/share/doc/${pkgname}/file-server.ini.example"
 }

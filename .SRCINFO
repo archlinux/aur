@@ -1,7 +1,7 @@
 pkgbase = xftp-server
 	pkgdesc = XFTP relay server for SimpleX Chat - private file transfer without metadata
 	pkgver = 6.5.0
-	pkgrel = 4
+	pkgrel = 5
 	url = https://simplex.chat/docs/xftp-server.html
 	install = xftp-server.install
 	arch = x86_64
@@ -20,10 +20,10 @@ pkgbase = xftp-server
 	source = xftp-server.sysusers
 	source = xftp-server.tmpfiles
 	source = xftp-server.ini
-	sha256sums = SKIP
-	sha256sums = SKIP
-	sha256sums = SKIP
-	sha256sums = SKIP
-	sha256sums = SKIP
+	sha256sums = a36cf033a257531f964d47718c432a93ede31b2ad7442dcb4424c449c4e1cfcb
+	sha256sums = 59dbd4b0623368aa77ad1463160d571010dc37761aea75221626d32db99f519e
+	sha256sums = 2051b0dd85fa6cd7a0feecd9e7206f5dc94ff4ab185330be2c04fd35eb8671de
+	sha256sums = 0076ba293a14e33aae061770b4f71b893bd1dde074cb32d7ee0b704b9d726518
+	sha256sums = 124a49b7604a48ae201618bfc99ceaecbbc4897cf53baadd359e4385b00613a3
 
 pkgname = xftp-server

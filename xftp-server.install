@@ -1,35 +1,4 @@
 post_install() {
-    systemd-sysusers xftp-server.conf 2>/dev/null || true
-    systemd-tmpfiles --create xftp-server.conf 2>/dev/null || true
-
-    # Создаём директорию если нет
-    mkdir -p /etc/opt/simplex-xftp 2>/dev/null || true
-    mkdir -p /var/opt/simplex-xftp 2>/dev/null || true
-    mkdir -p /srv/xftp 2>/dev/null || true
-
-    # Не перезаписываем конфиг если он уже существует
-    if [[ ! -f /etc/opt/simplex-xftp/file-server.ini ]]; then
-        # Пробуем восстановить из pacsave
-        if [[ -f /etc/opt/simplex-xftp/file-server.ini.pacsave ]]; then
-            mv /etc/opt/simplex-xftp/file-server.ini.pacsave \
-               /etc/opt/simplex-xftp/file-server.ini 2>/dev/null || true
-        elif [[ -f /etc/opt/simplex-xftp/file-server.ini.new ]]; then
-            mv /etc/opt/simplex-xftp/file-server.ini.new \
-               /etc/opt/simplex-xftp/file-server.ini 2>/dev/null || true
-        fi
-    fi
-    rm -f /etc/opt/simplex-xftp/file-server.ini.new
-
-    # Исправляем права на конфиги и ключи
-    if [[ -d /etc/opt/simplex-xftp ]]; then
-        chown -R xftp:xftp /etc/opt/simplex-xftp/ 2>/dev/null || true
-        chmod 600 /etc/opt/simplex-xftp/*.key 2>/dev/null || true
-        chmod 644 /etc/opt/simplex-xftp/*.crt 2>/dev/null || true
-        chmod 644 /etc/opt/simplex-xftp/*.ini 2>/dev/null || true
-    fi
-    chown -R xftp:xftp /var/opt/simplex-xftp/ 2>/dev/null || true
-    chown -R xftp:xftp /srv/xftp/ 2>/dev/null || true
-
     echo ""
     echo "======================================================================"
     echo " xftp-server installed."
@@ -58,9 +27,11 @@ post_install() {
     echo "    With upload password:"
     echo "    sudo -u xftp xftp-server init -l --fqdn=xftp.example.com \\"
     echo "        -q 20gb -p /srv/xftp/"
+    echo ""
     echo "    Then set create_password in /etc/opt/simplex-xftp/file-server.ini"
     echo ""
     echo " 1. Edit config:  /etc/opt/simplex-xftp/file-server.ini"
+    echo "    (sample: /usr/share/doc/xftp-server/file-server.ini.example)"
     echo "    - [TRANSPORT] host: your domain"
     echo "    - [TRANSPORT] port: 5244 (default)"
     echo ""
@@ -78,39 +49,8 @@ post_install() {
 }
 
 post_upgrade() {
-    # Создаём директории если нет
-    mkdir -p /etc/opt/simplex-xftp 2>/dev/null || true
-    mkdir -p /var/opt/simplex-xftp 2>/dev/null || true
-    mkdir -p /srv/xftp 2>/dev/null || true
-
-    # Восстанавливаем конфиг из pacsave если нет текущего
-    if [[ ! -f /etc/opt/simplex-xftp/file-server.ini ]]; then
-        if [[ -f /etc/opt/simplex-xftp/file-server.ini.pacsave ]]; then
-            mv /etc/opt/simplex-xftp/file-server.ini.pacsave \
-               /etc/opt/simplex-xftp/file-server.ini 2>/dev/null || true
-        elif [[ -f /etc/opt/simplex-xftp/file-server.ini.new ]]; then
-            mv /etc/opt/simplex-xftp/file-server.ini.new \
-               /etc/opt/simplex-xftp/file-server.ini 2>/dev/null || true
-        fi
-    fi
-    rm -f /etc/opt/simplex-xftp/file-server.ini.new
-
-    # Исправляем права
-    if [[ -d /etc/opt/simplex-xftp ]]; then
-        chown -R xftp:xftp /etc/opt/simplex-xftp/ 2>/dev/null || true
-        chmod 600 /etc/opt/simplex-xftp/*.key 2>/dev/null || true
-        chmod 644 /etc/opt/simplex-xftp/*.crt 2>/dev/null || true
-        chmod 644 /etc/opt/simplex-xftp/*.ini 2>/dev/null || true
-    fi
-    chown -R xftp:xftp /var/opt/simplex-xftp/ 2>/dev/null || true
-    chown -R xftp:xftp /srv/xftp/ 2>/dev/null || true
     echo ""
     echo " xftp-server upgraded — restart to apply: systemctl restart xftp-server"
-}
-
-pre_remove() {
-    systemctl stop xftp-server.service 2>/dev/null || true
-    systemctl disable xftp-server.service 2>/dev/null || true
 }
 
 post_remove() {
