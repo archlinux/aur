@@ -1,75 +1,67 @@
-# Maintainer: envolution
-# Contributor: David Garfias <dgarfiasme@gmail.com>
-# Contributor: ffcc <ffercc at gmail dot com>
-# Contributor: George Eleftheriou <eleftg>
-# Contributor: Marcel Hasler <mahasler at gmail dot com>
-# shellcheck shell=bash disable=SC2034,SC2154
+# Maintainer: Your Name <your.email@example.com>
+# 把上面的名字和邮箱改成你自己的，再提交到 AUR。
 
 pkgname=scilab-bin
-_pkgname=${pkgname%-bin}
-pkgver=2026.0.0
+pkgver=2027.0.0
 pkgrel=1
-pkgdesc="a powerful computing environment for engineering and scientific applications."
-arch=("x86_64")
-license=("GPL-2.0-or-later")
-url="https://www.scilab.org"
-# Standalone package
+pkgdesc='Scientific software package for numerical computations (official prebuilt binary, full GUI)'
+arch=('x86_64')
+url='https://www.scilab.org'
+license=('GPL-2.0-only' 'CECILL-2.1' 'BSD-3-Clause')
 depends=(
-  ncurses5-compat-libs
-  hicolor-icon-theme
-  freetype2
-  zlib
-  ruby
-  alsa-lib
-  cairo
-  pango
-  dbus
-  libxrandr
-  libx11
-  libxi
-  libxext
-  nss
-  libdrm
-  java-runtime
-  python
-  libxtst
-  nspr
-  libxkbcommon
-  libxxf86vm
-  libcups
-  glib2
-  libxdamage
-  libxcursor
-  libxrender
-  libxcb
-  libxcomposite
-  expat
-  mesa
-  perl
-  libxfixes
-  at-spi2-core)
-conflicts=(scilab)
-provides=(scilab)
-options=(!strip)
-# From Scilab downloads page (https://www.scilab.org/download/)
-source=("https://www.scilab.org/download/${pkgver}/${_pkgname}-${pkgver}.bin.${CARCH}-linux-gnu.tar.xz")
-sha256sums=('800b5a8f5c1e4e1ced1618e245b7e6a9d420d1732ab94e8b5f913f05e1be8a57')
+  'bash'
+  'gcc-libs'
+  'glibc'
+  'libarchive'
+  'libxslt'
+  'arpack'
+  'pcre2'
+  'fftw'
+  'openssl-1.1'
+  'fmt'
+  'hicolor-icon-theme'
+)
+optdepends=('xdg-utils: open .sci/.sce files from file managers')
+provides=('scilab')
+conflicts=('scilab')
+options=('!strip')
+source=("https://www.scilab.org/download/${pkgver}/scilab-${pkgver}.bin.x86_64-linux-gnu.tar.xz")
+sha256sums=('00fdc3068febee9fffe35f5460b49615dd511fc7a900d3ab7e65abf80227d586')
 
-package() {
-  install -d "${pkgdir}/opt"
-  mkdir -p "${pkgdir}/usr/bin"
-  cp -a "${srcdir}/${_pkgname}-${pkgver}" "${pkgdir}/opt/${_pkgname}"
-  ln -s "/usr/lib/jvm/java-8-openjdk/jre" "${pkgdir}/opt/${_pkgname}/thirdparty/java"
-  cd "${srcdir}/${_pkgname}-${pkgver}"
-  install -Dm 644 COPYING "${pkgdir}/usr/share/licenses/${_pkgname}/COPYING"
-  install -d "${pkgdir}/usr/share/applications"
-  install -Dm 644 share/applications/*.desktop "${pkgdir}/usr/share/applications"
-  install -d "${pkgdir}/usr/share/icons"
-  cp -a share/icons/hicolor "${pkgdir}/usr/share/icons"
-  for _executable in scilab scilab-cli scilab-adv-cli scinotes xcos; do
-    ln -s "${instdir}/opt/scilab/bin/${_executable}" "${pkgdir}/usr/bin/${_executable}"
-  done
+build() {
+  # 官方二进制无需编译
+  :
 }
 
-# vim: ts=2 sw=2 et:
-# vim:set ts=2 sw=2 et:
+package() {
+  local _src="${srcdir}/scilab-${pkgver}"
+
+  # 官方 tarball 是"自包含前缀"布局：bin/ lib/ share/ thirdparty/。
+  # bin/scilab 脚本会顺着 /usr/bin 的 symlink 找到真实位置，
+  # 再按 ../thirdparty 和 ../share/scilab 推断 SCIBINARYBASE。
+  # 因此整体装到 /opt/scilab，而不是拆分到 /usr/share /usr/lib。
+  install -dm755 "${pkgdir}/opt"
+  # fakeroot 下不能保留文件所有权，用 --no-preserve=ownership 避免 chown 失败
+  cp -a --no-preserve=ownership "${_src}" "${pkgdir}/opt/scilab"
+
+  # 命令行入口：软链接到 /opt/scilab/bin，脚本自己解析真实路径
+  install -dm755 "${pkgdir}/usr/bin"
+  local _bin
+  for _bin in scilab scilab-cli scilab-adv-cli scinotes xcos modelicac modelicat XML2Modelica; do
+    ln -s "/opt/scilab/bin/${_bin}" "${pkgdir}/usr/bin/${_bin}"
+  done
+
+  # 桌面集成：这些目录必须放到系统路径才会被扫描到
+  install -dm755 "${pkgdir}/usr/share/applications"
+  install -m644 "${_src}"/share/applications/*.desktop -t "${pkgdir}/usr/share/applications/"
+
+  install -dm755 "${pkgdir}/usr/share/icons"
+  cp -a --no-preserve=ownership "${_src}/share/icons/hicolor" "${pkgdir}/usr/share/icons/"
+
+  install -dm755 "${pkgdir}/usr/share/mime/packages"
+  install -m644 "${_src}/share/mime/packages/scilab.xml" "${pkgdir}/usr/share/mime/packages/"
+
+  # 许可证文件
+  install -dm755 "${pkgdir}/usr/share/licenses/${pkgname}"
+  install -m644 "${_src}"/COPYING "${_src}"/ACKNOWLEDGEMENTS -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+}
