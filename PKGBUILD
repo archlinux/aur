@@ -1,7 +1,7 @@
 # Maintainer: Arian Pieroni <rizelloyd@gmail.com>
 
 pkgname=kryshell
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="A cross-platform shell with Bash syntax, smart completions and a POSIX mode"
 arch=('x86_64' 'aarch64')
@@ -15,7 +15,7 @@ conflicts=('kryshell-bin')
 options=('!debug')
 install=$pkgname.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('d103ca362630cad823c9a0f5ed58ac4614677f956a52c71a6367215ac73319eb')
+sha256sums=('0a4ddf1f705c5498242f6aef093a6a52922b09fb4ebdd1e108f61ceb9f96f838')
 
 prepare() {
 	cd "$pkgname-$pkgver"

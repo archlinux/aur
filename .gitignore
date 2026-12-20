@@ -1,0 +1,6 @@
+# Only package files belong in the AUR repo; ignore downloaded sources and build output.
+*
+!.gitignore
+!PKGBUILD
+!.SRCINFO
+!*.install
