@@ -1,6 +1,6 @@
 pkgbase = stacks-game
 	pkgdesc = Color-and-number-matching card game for GNOME
-	pkgver = 1.0.0
+	pkgver = 1.1.0
 	pkgrel = 1
 	url = https://github.com/workonfire/Stacks
 	arch = any
@@ -14,7 +14,7 @@ pkgbase = stacks-game
 	depends = python-gobject
 	depends = python-stackslib
 	depends = python-websockets
-	source = Stacks-1.0.0.tar.gz::https://github.com/workonfire/Stacks/archive/refs/tags/v1.0.0.tar.gz
-	sha256sums = 32d959ce08342f26f6342d17abab1eaf5d64f2fe5a4f07ce63592a49866a293e
+	source = Stacks-1.1.0.tar.gz::https://github.com/workonfire/Stacks/archive/refs/tags/v1.1.0.tar.gz
+	sha256sums = b42a221bc94ce2cf8a2ab04cbc55e1e7fd61ac27e59ed469555387c74f97f17e
 
 pkgname = stacks-game

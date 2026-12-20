@@ -2,7 +2,7 @@
 
 _pkgname=Stacks
 pkgname=stacks-game
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="Color-and-number-matching card game for GNOME"
 arch=('any')
@@ -22,7 +22,7 @@ makedepends=(
     'meson'
 )
 source=("${_pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('32d959ce08342f26f6342d17abab1eaf5d64f2fe5a4f07ce63592a49866a293e')
+sha256sums=('b42a221bc94ce2cf8a2ab04cbc55e1e7fd61ac27e59ed469555387c74f97f17e')
 
 build() {
     arch-meson "$srcdir/${_pkgname}-${pkgver}" build
