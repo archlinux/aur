@@ -1,6 +1,6 @@
 pkgbase = flowingside-bin
-	pkgdesc = Fast, zero-hassle CLI download manager for links, torrents, SFTP, and video streams (prebuilt binary)
-	pkgver = 1.2.0
+	pkgdesc = Fast, zero-hassle CLI download manager for links, torrents, Soulseek, SFTP, and video streams (prebuilt binary)
+	pkgver = 2.0.0
 	pkgrel = 1
 	url = https://github.com/ycftbwc/flowingside
 	arch = x86_64
@@ -19,9 +19,9 @@ pkgbase = flowingside-bin
 	provides = flowingside
 	conflicts = flowingside
 	options = !strip
-	source = flowingside-bin-1.2.0::https://github.com/ycftbwc/flowingside/releases/download/v1.2.0/flowingside-linux-x86_64-arch
-	source = LICENSE-1.2.0::https://raw.githubusercontent.com/ycftbwc/flowingside/v1.2.0/LICENSE
-	sha256sums = 00202b280e343056d28d4e66dd3e8442ca444cbb034a80d9055148682c0afa88
+	source = flowingside-bin-2.0.0::https://github.com/ycftbwc/flowingside/releases/download/v2.0.0/flowingside-linux-x86_64-arch
+	source = LICENSE-2.0.0::https://raw.githubusercontent.com/ycftbwc/flowingside/v2.0.0/LICENSE
+	sha256sums = df560b59aa0961540bef911742cb3253499599d56d8a8acb62b4ed5964e48552
 	sha256sums = 05164e26006d0bcade2bf2f77e15e03208e43e50a50c935157bb8f7faf0bf338
 
 pkgname = flowingside-bin
