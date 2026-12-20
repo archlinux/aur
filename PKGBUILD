@@ -1,6 +1,6 @@
 # Maintainer: kohii <kohii.tokyo@gmail.com>
 pkgname=smoothcsv-bin
-pkgver=3.27.1
+pkgver=3.27.2
 pkgrel=1
 pkgdesc="A powerful and intuitive CSV editor built for real work"
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ source=("LICENSE-SmoothCSV.md")
 source_x86_64=("SmoothCSV_${pkgver}_amd64.deb::https://github.com/kohii/smoothcsv3/releases/download/v${pkgver}/SmoothCSV_${pkgver}_amd64.deb")
 source_aarch64=("SmoothCSV_${pkgver}_arm64.deb::https://github.com/kohii/smoothcsv3/releases/download/v${pkgver}/SmoothCSV_${pkgver}_arm64.deb")
 sha256sums=('b6a5ef347dba58db0b247e5d0e51aa8996a9668fe70171cc8624177af5e297a9')
-sha256sums_x86_64=('d73d8151775492378f68616aa617ce6a42032ec4f27116486aa0c5fc825ec415')
-sha256sums_aarch64=('1360a8a7b6e25470d25737ffebd4ee75030ea0d4db24aafa7bc49a24c28af8c1')
+sha256sums_x86_64=('14bfab1dac81509331df69ddf9f3ff175f16a2c04811f809c4c0dc1a7ca57254')
+sha256sums_aarch64=('57157ad3e48ee4657bd81b24510ba9ea9ef883344c74e2747396e3ad6765e80d')
 
 package() {
   local deb_arch
