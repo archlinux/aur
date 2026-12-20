@@ -1,6 +1,6 @@
 pkgbase = equibop-bin
 	pkgdesc = A custom Discord desktop app with Equicord pre-installed (binary release)
-	pkgver = 3.3.7
+	pkgver = 3.3.8
 	pkgrel = 1
 	url = https://github.com/Equicord/Equibop
 	arch = aarch64
@@ -9,18 +9,18 @@ pkgbase = equibop-bin
 	depends = alsa-lib
 	depends = gtk3
 	depends = nss
-	provides = equibop=3.3.7
-	provides = equibop-desktop=3.3.7
+	provides = equibop=3.3.8
+	provides = equibop-desktop=3.3.8
 	conflicts = equibop
 	conflicts = equibop-desktop
 	options = !strip
 	source = equibop.sh
-	source = icon.png::https://raw.githubusercontent.com/Equicord/Equibop/v3.3.7/static/icon.png
+	source = icon.png::https://raw.githubusercontent.com/Equicord/Equibop/v3.3.8/static/icon.png
 	sha256sums = 2b191fca6474ba8150c3f3627c83578129c6e5328effa8eb74d8f70f64f8f5ea
 	sha256sums = 280156676d268d80f65ea3e592bacdd0df5bd78e69872211c624fa07ea062cb8
-	source_aarch64 = equibop-3.3.7-aarch64.tar.gz::https://github.com/Equicord/Equibop/releases/download/v3.3.7/equibop-3.3.7-arm64.tar.gz
-	sha256sums_aarch64 = e40677515404247587e6a84fcc072d571c4b7074394167d427b87883b042189f
-	source_x86_64 = equibop-3.3.7-x86_64.tar.gz::https://github.com/Equicord/Equibop/releases/download/v3.3.7/equibop-3.3.7.tar.gz
-	sha256sums_x86_64 = 5d37ad4d09a50b5be44e7bfbc3048c389aac3a50b941cfe49427b44e5a420bba
+	source_aarch64 = equibop-3.3.8-aarch64.tar.gz::https://github.com/Equicord/Equibop/releases/download/v3.3.8/equibop-3.3.8-arm64.tar.gz
+	sha256sums_aarch64 = a175e726f8a255ee14c49b9be3eca27c9d7b06588ce0e418fda4aa08d6ce5b2b
+	source_x86_64 = equibop-3.3.8-x86_64.tar.gz::https://github.com/Equicord/Equibop/releases/download/v3.3.8/equibop-3.3.8.tar.gz
+	sha256sums_x86_64 = 71b3e13f57305dec4bf00a5466b2410a6921fa56fd9fde4f4375211179fff059
 
 pkgname = equibop-bin
