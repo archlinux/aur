@@ -5,7 +5,7 @@
 # the source of truth to copy from. See ../README.md for the publish
 # procedure and how to bump pkgver for a new release.
 pkgname=tesseract-matrix
-pkgver=0.9.10
+pkgver=0.9.11
 pkgrel=1
 pkgdesc="Cross-platform Matrix chat client"
 arch=('x86_64')
@@ -42,7 +42,7 @@ makedepends=(
     'wayland'            # xdg-activation Wayland window focus (find_library at configure time)
 )
 source=("$pkgname-$pkgver.tar.gz::https://github.com/surakin/tesseract/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('41cbbb4c2e6ead524b521662b0f1a31f83bfee8c148773e00877d4e95f51db70')
+sha256sums=('8abe71862edb13f4e24f4fcd12c9574b5070c3e2c0c3108088e57a7ae06a215f')
 
 build() {
     cmake -S "tesseract-$pkgver" -B build -G Ninja \
