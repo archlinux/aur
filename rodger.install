@@ -1,0 +1,7 @@
+post_upgrade() {
+  # Notify the user they may need to reset rodger.
+  echo ""
+  echo ">>    In case of breaking changes, you may need to run:"
+  echo ">>    `rodger reset && rodger setup`"
+  echo ""
+}
