@@ -1,6 +1,6 @@
 pkgbase = mimo-desktop-intl-bin
 	pkgdesc = Xiaomi MiMo AI desktop client with built-in AI assistant (official overseas Linux build)
-	pkgver = 26.1209.91715
+	pkgver = 26.1218.181730
 	pkgrel = 1
 	url = https://mimo-ai.xiaomimimo.com/desktop/
 	install = mimo-desktop-intl-bin.install
@@ -21,9 +21,9 @@ pkgbase = mimo-desktop-intl-bin
 	depends = util-linux-libs
 	depends = xdg-utils
 	optdepends = libappindicator-gtk3: tray icon support
-	provides = mimo-desktop-ai=26.1209.91715
+	provides = mimo-desktop-ai=26.1218.181730
 	conflicts = mimo-desktop-ai
-	noextract = XiaomiMiMo-AI-26.1209.91715-x64.10001.deb
+	noextract = XiaomiMiMo-AI-26.1218.181730-x64.10001.deb
 	options = !strip
 	source = mimo-desktop-intl-bin.sh
 	source = envguard.c
@@ -47,7 +47,7 @@ pkgbase = mimo-desktop-intl-bin
 	sha256sums = 71d77d37e5808842fdb8dd5d34eb36daffc09e4cbf478019222f688c04a13f57
 	sha256sums = ca9add6d4d8c5dfa68b7412938ddcb4812f4bfb884888b9a9bddfbefb8de0486
 	sha256sums = 34d2108a34562d28f4283dc74330ac9a93945b23053d3dfd1b8af01159f2a7fa
-	source_x86_64 = XiaomiMiMo-AI-26.1209.91715-x64.10001.deb::https://mimocode-cdn.xiaomimimo.com/mimocode/mimodesktopai/XiaomiMiMo-AI-26.1209.91715-x64.10001.deb
-	sha256sums_x86_64 = 1cfa5d72ba2a03adb43f16e1fc57a658c92a0c83d865546bad1220d6fc0bbb2e
+	source_x86_64 = XiaomiMiMo-AI-26.1218.181730-x64.10001.deb::https://mimocode-cdn.xiaomimimo.com/mimocode/mimodesktopai/XiaomiMiMo-AI-26.1218.181730-x64.10001.deb
+	sha256sums_x86_64 = 6359e135ac5f8bbc9195c4e2b4f94c4cf2bc577da77166ca2af58f9c5a01508e
 
 pkgname = mimo-desktop-intl-bin
