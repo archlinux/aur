@@ -1,11 +1,11 @@
 # Maintainer: wanger <310779211wym@gmail.com>
 pkgname=mineral
-pkgver=0.6.1
+pkgver=0.6.2
 pkgrel=1
 pkgdesc="A multi-source TUI music player in Rust — ratatui frontend, pluggable channel backends, real streaming playback with lyrics & spectrum."
 arch=('x86_64')
 url="https://github.com/10knamesmore/Mineral"
-license=('MIT')
+license=('AGPL-3.0-or-later')
 options=(!lto !debug)
 depends=('alsa-lib' 'openssl' 'zlib' 'gcc-libs')
 makedepends=('cargo' 'cmake' 'nasm')
@@ -14,7 +14,7 @@ makedepends=('cargo' 'cmake' 'nasm')
 # release.yml 正式发版渲染时强制清空(新 tag 已含修复,残留 patch 会二次 apply 失败)。
 _patches=()
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz" "${_patches[@]}")
-sha256sums=('8221345e70e5fa66b2ce512a7cc91a0ba087cee71237f4f6f088f7d558ecb775')
+sha256sums=('2c3a48b4fa58c608f00928046d9a83886d2cbef78acabcd1fb4a69886db8cc88')
 
 prepare() {
     cd "Mineral-$pkgver"

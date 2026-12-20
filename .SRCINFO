@@ -1,10 +1,10 @@
 pkgbase = mineral
 	pkgdesc = A multi-source TUI music player in Rust — ratatui frontend, pluggable channel backends, real streaming playback with lyrics & spectrum.
-	pkgver = 0.6.1
+	pkgver = 0.6.2
 	pkgrel = 1
 	url = https://github.com/10knamesmore/Mineral
 	arch = x86_64
-	license = MIT
+	license = AGPL-3.0-or-later
 	makedepends = cargo
 	makedepends = cmake
 	makedepends = nasm
@@ -14,7 +14,7 @@ pkgbase = mineral
 	depends = gcc-libs
 	options = !lto
 	options = !debug
-	source = mineral-0.6.1.tar.gz::https://github.com/10knamesmore/Mineral/archive/refs/tags/v0.6.1.tar.gz
-	sha256sums = 8221345e70e5fa66b2ce512a7cc91a0ba087cee71237f4f6f088f7d558ecb775
+	source = mineral-0.6.2.tar.gz::https://github.com/10knamesmore/Mineral/archive/refs/tags/v0.6.2.tar.gz
+	sha256sums = 2c3a48b4fa58c608f00928046d9a83886d2cbef78acabcd1fb4a69886db8cc88
 
 pkgname = mineral
