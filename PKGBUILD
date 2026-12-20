@@ -1,12 +1,12 @@
 # nimbra-bin
-# depends: DT_NEEDED union of installed ELFs (main binary + bundled usr/lib/nimbra WPE runtime, RUNPATH $ORIGIN/../lib/nimbra) minus bundled sonames, plus by-name libvulkan/libEGL, from nimbra 0.1.75 deb, resolved against core+extra 2026-12-19
+# depends: DT_NEEDED union of installed ELFs (main binary + bundled usr/lib/nimbra WPE runtime, RUNPATH $ORIGIN/../lib/nimbra) minus bundled sonames, plus by-name libvulkan/libEGL, from nimbra 0.1.78 deb, resolved against core+extra 2026-12-20; license from payload copyright/metainfo (GPL-3.0-or-later)
 pkgname=nimbra-bin
-pkgver=0.1.75
-pkgrel=2
+pkgver=0.1.78
+pkgrel=1
 pkgdesc="A calm, fast email client"
 arch=('x86_64')
 url="https://nimbra.me"
-license=('MIT')
+license=('GPL-3.0-or-later')
 depends=('at-spi2-core'
          'ca-certificates-mozilla>=3.131.1'
          'expat'
@@ -38,6 +38,8 @@ depends=('at-spi2-core'
 provides=('nimbra')
 conflicts=('nimbra')
 optdepends=('gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray host on GNOME'
+            'packagekit: org.freedesktop.PackageKit in-app system update checks'
+            'power-profiles-daemon: org.freedesktop.UPower.PowerProfiles power-mode awareness'
             'plasma-desktop: org.kde.StatusNotifierItem tray host on KDE Plasma'
             'waybar: org.kde.StatusNotifierItem tray host on wlroots compositors'
             'gnome-keyring: org.freedesktop.secrets credential storage'
@@ -55,7 +57,7 @@ optdepends=('gnome-shell-extension-appindicator: org.kde.StatusNotifierItem tray
 makedepends=('xz'
              'zstd')
 source=("nimbra_${pkgver}_amd64.deb::https://github.com/nimbra-mail/desktop/releases/download/v${pkgver}/nimbra_${pkgver}_amd64.deb")
-sha256sums=('4cbb34484fe142e9a9b99a93b6b2a06e7c49d9a3aa906e4e0314f5437d8e98fd')
+sha256sums=('61dbeca13aa5c24278013ebfee7dad5460a5601f39b0e1fd54bc5806e7cdc910')
 prepare() {
     local deb="${srcdir}/nimbra_${pkgver}_amd64.deb"
     rm -rf "${srcdir}/extract"
