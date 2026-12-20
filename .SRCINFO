@@ -1,6 +1,6 @@
 pkgbase = anytype-electron-bin
 	pkgdesc = Operating environment for the new internet. Anytype is a next generation software that breaks down barriers between applications, gives back privacy and data ownership to users.
-	pkgver = 0.57.7
+	pkgver = 0.58.0
 	pkgrel = 1
 	url = https://anytype.io/
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = anytype-electron-bin
 	provides = anytype
 	conflicts = anytype
 	conflicts = anytype-legacy
-	source = https://github.com/anyproto/anytype-ts/releases/download/v0.57.7/anytype_0.57.7_amd64.deb
-	sha256sums = 16bc801362d586c16739ba8569bf9ce8ef80af59739887ac814a12233a9a984a
+	source = https://github.com/anyproto/anytype-ts/releases/download/v0.58.0/anytype_0.58.0_amd64.deb
+	sha256sums = c20fada05e60e9412dd474575ac3deb6483c6257b048ddda48efbb2ee2215bf4
 
 pkgname = anytype-electron-bin

@@ -16,7 +16,7 @@
 # Thanks.
 #                                            
 pkgname=anytype-electron-bin
-pkgver=0.57.7
+pkgver=0.58.0
 pkgrel=1
 pkgdesc="Operating environment for the new internet. Anytype is a next generation software that breaks down barriers between applications, gives back privacy and data ownership to users."
 arch=('x86_64')
@@ -32,7 +32,7 @@ conflicts=('anytype'
 source=(
 	"https://github.com/anyproto/anytype-ts/releases/download/v${pkgver}/anytype_${pkgver}_amd64.deb"
 )
-sha256sums=('16bc801362d586c16739ba8569bf9ce8ef80af59739887ac814a12233a9a984a')
+sha256sums=('c20fada05e60e9412dd474575ac3deb6483c6257b048ddda48efbb2ee2215bf4')
 
 package() {
 	bsdtar -xf data.tar.* -C "$pkgdir"
